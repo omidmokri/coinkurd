@@ -37,6 +37,18 @@ namespace Entekhab
 
         public static bool Rtl => Lang != "en";
 
+        /// <summary>the site speaks 66 languages; the app's own few words are in four of them. Any other language the
+        /// reader picked on the site gets the English words (left to right), never Persian by mistake.</summary>
+        public static string Known(string l)
+        {
+            l = (l ?? "").Trim().ToLowerInvariant();
+            if (l.Length == 0) return null;
+            if (l.StartsWith("ckb")) return "ckb";
+            if (l == "fa" || l.StartsWith("fa-")) return "fa";
+            if (l == "ar" || l.StartsWith("ar-")) return "ar";
+            return "en";
+        }
+
         /// <summary>first run: the language Windows speaks, else Persian</summary>
         public static string FromWindows()
         {
