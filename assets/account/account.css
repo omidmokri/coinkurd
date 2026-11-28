@@ -166,3 +166,24 @@
 }
 html.nx-lite .ek-acct *,html.nx-lite .ek-acct *::before,html.nx-lite .ek-ac.ek-ac-out::before{animation-iteration-count:1!important}
 html.nx-lite .ek-acct .ek-ac-t.is-busy .ek-ac-spin{animation-iteration-count:infinite!important}
+
+/* ------------------------------------------------------------ signed in: one small button, the panel folds behind it */
+.ek-ac-bar{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+[dir=ltr] .ek-ac-bar{align-items:flex-end}
+.ek-ac-mng{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 16px 6px 8px;border-radius:999px;cursor:pointer;
+  font:inherit;font-size:.88rem;color:var(--ink,#e8eef0);background:rgba(255,255,255,.04);border:1px solid var(--line,rgba(255,255,255,.12));
+  transition:border-color .25s var(--ac-e),background .25s var(--ac-e),transform .25s var(--ac-e)}
+[dir=rtl] .ek-ac-mng{padding:6px 8px 6px 16px}
+.ek-ac-mng:hover{border-color:rgba(247,147,26,.55);background:rgba(247,147,26,.08)}
+.ek-ac-mng:focus-visible,.ek-ac-x:focus-visible{outline:2px solid var(--ac-or);outline-offset:2px}
+.ek-ac-mng:active{transform:scale(.97)}
+.ek-ac-mi{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#1b0d00;
+  background:radial-gradient(circle at 35% 30%,#ffe2a6,var(--ac-or) 55%,#a24c00)}
+.ek-ac-mi svg{width:19px;height:19px}
+.ek-ac-dotok{position:absolute;inset-block-end:-1px;inset-inline-end:-1px;width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 2px var(--bg,#0b0f12)}
+.ek-ac-bar .ek-ac-msg{margin:0;max-width:100%}
+.ek-ac-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ek-ac-top .ek-ac-h{margin:0}
+.ek-ac-x{flex:none;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:22px;line-height:1;color:var(--mute,#9aa);
+  background:transparent;border:1px solid var(--line,rgba(255,255,255,.12))}
+.ek-ac-x:hover{color:var(--ink,#fff);border-color:rgba(247,147,26,.55)}
