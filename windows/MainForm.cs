@@ -231,9 +231,9 @@ namespace Entekhab
         {
             try
             {
-                var r = await web.CoreWebView2.ExecuteScriptAsync("(function(){try{return localStorage.getItem('ek_ar')==='1'?'ar':(localStorage.getItem('ck_lang')||'fa')}catch(e){return ''}})()");
-                var l = (r ?? "").Trim('"');
-                if ((l == "fa" || l == "ckb" || l == "ar" || l == "en") && l != S.Lang) { S.Lang = l; BuildTray(); }
+                var r = await web.CoreWebView2.ExecuteScriptAsync("(function(){try{return localStorage.getItem('ek_ar')==='1'?'ar':(localStorage.getItem('ck_lang')||document.documentElement.lang||'fa')}catch(e){return ''}})()");
+                var l = S.Known((r ?? "").Trim('"'));
+                if (l != null && l != S.Lang) { S.Lang = l; BuildTray(); }
             }
             catch { }
         }
@@ -324,7 +324,7 @@ namespace Entekhab
             {
                 if (!File.Exists(SettingsFile)) return;
                 var kv = File.ReadAllLines(SettingsFile).Select(l => l.Split(new[] { '=' }, 2)).Where(p => p.Length == 2).ToDictionary(p => p[0], p => p[1]);
-                if (kv.TryGetValue("lang", out var l) && new[] { "fa", "ckb", "ar", "en" }.Contains(l)) S.Lang = l;
+                if (kv.TryGetValue("lang", out var l) && S.Known(l) != null) S.Lang = S.Known(l);
                 if (kv.TryGetValue("bounds", out var b))
                 {
                     var n = b.Split(',').Select(int.Parse).ToArray();
