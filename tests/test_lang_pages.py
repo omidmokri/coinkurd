@@ -80,7 +80,7 @@ def main():
               f"{n}")
         check("both Kurdish dialects have their own home page",
               os.path.isfile(os.path.join(root, "ckb", "index.html")) and os.path.isfile(os.path.join(root, "kmr", "index.html")))
-        check("50 languages counting Kurdish once", len({("ku" if c in ("ckb", "kmr") else c) for c in pro_langs.BY}) == 50)
+        check("66 languages counting Kurdish once", len({("ku" if c in ("ckb", "kmr") else c) for c in pro_langs.BY}) == pro_langs.LANG_COUNT == 66)
         de = read(root, "de/index.html")
         check("html lang of the copy", '<html lang="de" dir="ltr" data-lp="de">' in de)
         check("title translated from the dictionary", "<title>Krypto-Analyse | Entekhab</title>" in de, de[:400])
