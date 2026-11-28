@@ -190,8 +190,8 @@
         var ex = rest.filter(function (p) { return !p._b && !used[p.category]; })[0];
         if (ex) { ex._x = 1; out.push(ex); rest.splice(rest.indexOf(ex), 1); continue; }
       }
-      var bi = 0, bs = -1e9; rest.slice(0, 40).forEach(function (p, i) { var v = p._s * Math.pow(.6, used[p.category] || 0); if (v > bs) { bs = v; bi = i; } });
-      var pk = rest.splice(bi, 1)[0]; used[pk.category] = (used[pk.category] || 0) + 1; out.push(pk);
+      var bi = 0, bs = -1e9; rest.slice(0, 40).forEach(function (p, i) { var v = p._s * Math.pow(.6, used[p.category] || 0) * Math.pow(.7, (p._b && used[p._b.k]) || 0); if (v > bs) { bs = v; bi = i; } });
+      var pk = rest.splice(bi, 1)[0]; used[pk.category] = (used[pk.category] || 0) + 1; if (pk._b) used[pk._b.k] = (used[pk._b.k] || 0) + 1; out.push(pk);
     }
     return { list: out, W: W, more: pool.length > out.length };
   }
@@ -256,7 +256,7 @@
   }
 
   function renderMine() {
-    if (!$('#mine')) return;
+    if (!$('#mnF')) return;
     try { renderQuote(); } catch (x) { console.error(x); }
     try { renderJournal(); } catch (x) { console.error(x); }
     posts().then(function (all) {
