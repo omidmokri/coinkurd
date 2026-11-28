@@ -10,7 +10,7 @@
   var UA = navigator.userAgent || '';
   var inApp = /; wv\)|FBAN|FBAV|Instagram|Line\/|Telegram|MicroMessenger/i.test(UA);
   var hasPasskey = !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create);
-  var me = null, msg = null, busy = false, pend = null, entered = false, msgShown = null, confirmDel = false, emailOpen = false, pendingEmail = null, lastResult = null, open = false;
+  var me = null, msg = null, busy = false, pend = null, entered = false, msgShown = null, confirmDel = false, emailOpen = false, pendingEmail = null, lastResult = null;
 
   function lang() {
     var l = (document.documentElement.lang || 'fa').toLowerCase();
@@ -293,27 +293,10 @@
     var L = t(), dir = lang() === 'en' ? 'ltr' : 'rtl';
     root.hidden = false; root.setAttribute('dir', dir);
     root.textContent = '';
-    // Signed in, the account panel stays folded behind one small "manage account" button, so the page leads with the
-    // person's own space; a choice that needs them (joining, an emailed link) still opens it by itself.
-    if (me && me.signedIn && !me.askJoin && !pendingEmail && !open) {
-      var gs = document.createElementNS(SVGNS, 'svg'); gs.setAttribute('viewBox', '0 0 24 24'); gs.setAttribute('aria-hidden', 'true');
-      var gp = document.createElementNS(SVGNS, 'path'); gp.setAttribute('fill', 'currentColor');
-      gp.setAttribute('d', 'M10 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM3 19.5C3 16 6.1 13 10 13c1 0 2 .2 2.9.6A6 6 0 0 0 12.4 21H4a1 1 0 0 1-1-1zM18 13l.5 1.3 1.4.3.1 1.4 1.1.9-.6 1.3.6 1.3-1.1.9-.1 1.4-1.4.3L18 23l-1.3-.5-1.3.5-.5-1.3-1.4-.3-.1-1.4-1.1-.9.6-1.3-.6-1.3 1.1-.9.1-1.4 1.4-.3.5-1.3 1.3.5zm-1.3 3.2a1.9 1.9 0 1 0 2.6 2.6 1.9 1.9 0 0 0-2.6-2.6z');
-      gs.appendChild(gp);
-      var bar = el('div', { class: 'ek-ac-bar' }, [el('button', { type: 'button', class: 'ek-ac-mng', 'aria-expanded': 'false', title: L.manageHint,
-        on: { click: function () { open = true; render(); var c = root.querySelector('.ek-ac-x'); if (c) c.focus(); } } },
-        [el('span', { class: 'ek-ac-mi' }, [gs, el('i', { class: 'ek-ac-dotok', 'aria-hidden': 'true' })]), el('span', { text: L.manage })])]);
-      if (msg) bar.appendChild(el('p', { class: 'ek-ac-msg ek-ac-' + msg.kind + (msgShown !== msg ? ' pop' : ''), role: msg.kind === 'err' ? 'alert' : 'status', text: typeof msg.text === 'function' ? msg.text() : msg.text }));
-      msgShown = msg; entered = true;
-      root.appendChild(bar); return;
-    }
     var card = el('div', { class: 'card ek-ac' + (me && !me.signedIn ? ' ek-ac-out' : '') });
     if (me && !entered) { card.classList.add('ek-ac-enter'); entered = true; }
     if (!busy) pend = null;
-    if (!me || !me.signedIn) card.appendChild(hero(L));
-    else card.appendChild(el('div', { class: 'ek-ac-top' }, [el('h3', { class: 'ek-ac-h', text: L.manage }),
-      me.askJoin || pendingEmail ? null : el('button', { type: 'button', class: 'ek-ac-x', 'aria-label': L.close, title: L.close, text: '×',
-        on: { click: function () { open = false; msg = null; render(); var b = root.querySelector('.ek-ac-mng'); if (b) b.focus(); } } })]));
+    if (!me || !me.signedIn) card.appendChild(hero(L)); else card.appendChild(el('h3', { class: 'ek-ac-h', text: L.title }));
     if (!me) { card.appendChild(el('p', { class: 'ek-ac-mute', text: '…' })); root.appendChild(card); return; }
 
     if (pendingEmail) {
@@ -395,7 +378,7 @@
   window.addEventListener('pageshow', function (ev) { if (ev.persisted && busy) { busy = false; pend = null; render(); } });
   new MutationObserver(function () { render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   window.addEventListener('ek:sync', function () { if (me && me.signedIn && !busy) render(); });
-  window.addEventListener('ek:signedout', function () { open = false; load(); });
+  window.addEventListener('ek:signedout', function () { load(); });
 
   var job = arrivals();
   render();
