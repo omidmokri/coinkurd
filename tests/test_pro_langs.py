@@ -53,7 +53,7 @@ def main():
     ok("menu order: both Kurdish first — this site's own language", [x[0] for x in PL.LANGS[:2]] == ["ckb", "kmr"])
     rest = [x[2] for x in PL.LANGS[2:]]
     ok("…and every other language by English name, Persian and Arabic among them", rest == sorted(rest), rest[:6])
-    ok("right to left: Kurdish, Persian, Arabic, Hebrew, Urdu — and only those", sorted(x[0] for x in PL.LANGS if x[5] == "rtl") == ["ar", "ckb", "fa", "iw", "ur"])
+    ok("right to left: Kurdish, Persian, Arabic, Balochi, Hebrew, Pashto, Urdu — and only those", sorted(x[0] for x in PL.LANGS if x[5] == "rtl") == ["ar", "bal", "ckb", "fa", "iw", "ps", "ur"])
     ok("paths are URL-safe and unique", all(re.fullmatch(r"[a-z]{2,3}", x[0]) for x in PL.LANGS) and len({x[0] for x in PL.LANGS}) == len(PL.LANGS))
     js = subprocess.run(["node", "-e", "global.window=globalThis;require(process.argv[1]);process.stdout.write(JSON.stringify({L:PRO.LANGS.length,"
                          "teh:PRO.CCCUR[PRO.TZCC['Asia/Tehran']],sof:PRO.CCCUR[PRO.TZCC['Europe/Sofia']],kol:PRO.CCCUR[PRO.TZCC['Asia/Kolkata']],cal:PRO.CCCUR[PRO.TZCC['Asia/Calcutta']],"

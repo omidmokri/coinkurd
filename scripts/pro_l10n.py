@@ -93,7 +93,7 @@ SCRIPT_BCP = {
     "ru": r"[Ѐ-ӿ]", "uk": r"[Ѐ-ӿ]", "bg": r"[Ѐ-ӿ]", "sr": r"[Ѐ-ӿ]", "mk": r"[Ѐ-ӿ]", "be": r"[Ѐ-ӿ]",
     "kk": r"[Ѐ-ӿ]", "ky": r"[Ѐ-ӿ]", "tg": r"[Ѐ-ӿ]", "mn": r"[Ѐ-ӿ]",
     "el": r"[Ͱ-Ͽ]", "he": r"[֐-׿]", "iw": r"[֐-׿]", "yi": r"[֐-׿]",
-    "ur": r"[؀-ۿ]", "ps": r"[؀-ۿ]", "sd": r"[؀-ۿ]", "ug": r"[؀-ۿ]",
+    "ur": r"[؀-ۿ]", "ps": r"[؀-ۿ]", "bal": r"[؀-ۿ]", "sd": r"[؀-ۿ]", "ug": r"[؀-ۿ]",
     "hi": r"[ऀ-ॿ]", "mr": r"[ऀ-ॿ]", "ne": r"[ऀ-ॿ]", "bn": r"[ঀ-৿]", "as": r"[ঀ-৿]", "pa": r"[਀-੿]",
     "gu": r"[઀-૿]", "or": r"[଀-୿]", "ta": r"[஀-௿]", "te": r"[ఀ-౿]", "kn": r"[ಀ-೿]", "ml": r"[ഀ-ൿ]",
     "si": r"[඀-෿]", "th": r"[฀-๿]", "lo": r"[຀-໿]", "my": r"[က-႟]", "km": r"[ក-៿]",
@@ -105,7 +105,7 @@ for _r in pro_langs.LANGS:
     if _r[0] not in SCRIPT and _b in SCRIPT_BCP and _r[0] in pro_langs.NEW:
         SCRIPT[_r[0]] = SCRIPT_BCP[_b]
 # languages written in the Arabic script themselves: Arabic letters in their translations are right, not a slip
-ARABIC_OK = {r[0] for r in pro_langs.LANGS if r[3].split("-")[0].lower() in ("ar", "fa", "ckb", "ur", "ps", "sd", "ug", "ks", "prs")}
+ARABIC_OK = {r[0] for r in pro_langs.LANGS if r[3].split("-")[0].lower() in ("ar", "fa", "ckb", "ur", "ps", "bal", "sd", "ug", "ks", "prs")}
 ARABIC = re.compile(r"[؀-ۿ]")
 PH = re.compile(r"\{(\w+)\}")
 TAG = re.compile(r"<[^>]+>")
@@ -118,7 +118,7 @@ SEO_EN = {
                  "indicators, bar replay, backtests, price alerts and the economic calendar."),
     "seo.ogt": "Entekhab live market — the crypto analysis desk",
     "seo.ogd": ("Every Binance coin in your own currency; up to 16 charts, 17 chart types, 70 indicators, replay, "
-                "backtests, alerts and the economic calendar — free, in 50 languages."),
+                "backtests, alerts and the economic calendar — free, in 66 languages."),
     "seo.app": "Entekhab live market",
     "seo.noscript": "This workspace needs JavaScript.",
 }
@@ -337,7 +337,7 @@ def quota_day(now=None):
 
 # One pool of keys serves both translating jobs, so a ceiling on the pool and a split between them is the whole
 # budget. The site's own languages come first: the market pages are about 98% translated and need only topping up,
-# while the site is near 16% and is the side being carried to 50 languages. Before this the two had separate caps
+# while the site is near 16% and is the side being carried to 66 languages. Before this the two had separate caps
 # against one counter -- 1140 for the site, 1600 for the market -- so the site was cut off first and the market
 # went on spending, which is backwards.
 PER_KEY = int(os.environ.get("L10N_PER_KEY", "80"))   # Gemini calls a quota day a key, for both jobs together
