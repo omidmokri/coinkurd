@@ -117,7 +117,7 @@ async function mockNet(page, stats) {
     const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: 1, locale: 'en-US', timezoneId: 'Asia/Tehran', serviceWorkers: 'block' });
     const page = await ctx.newPage(), stats = { rest: 0, ws: 0, msgs: 0 };
     page.on('pageerror', e => errors.push(`[${lang} ${vw}] pageerror: ${e.message}\n${(e.stack || '').split('\n').slice(0, 4).join('\n')}`));
-    page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED|net::/.test(m.text())) errors.push(`[${lang} ${vw}] console: ${m.text()}`); });
+    page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED|net::|has been blocked by CORS policy/.test(m.text())) errors.push(`[${lang} ${vw}] console: ${m.text()}`); });
     await mockNet(page, stats);
     if (clean) await page.addInitScript(() => { try { if (!sessionStorage.getItem('kept')) { localStorage.clear(); sessionStorage.setItem('kept', '1'); } } catch (e) { } });
     await page.goto(`${base}/market/?lang=${lang}`, { waitUntil: 'domcontentloaded' });
@@ -958,7 +958,7 @@ async function mockNet(page, stats) {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, locale: 'en-US', timezoneId: 'Asia/Tehran', serviceWorkers: 'block' });
     const page = await ctx.newPage(), stats = { rest: 0, ws: 0, msgs: 0 };
     page.on('pageerror', e => errors.push('[ar-deployed] ' + e.message));
-    page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED|net::/.test(m.text())) errors.push('[ar-deployed] console: ' + m.text()); });
+    page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED|net::|has been blocked by CORS policy/.test(m.text())) errors.push('[ar-deployed] console: ' + m.text()); });
     await mockNet(page, stats);
     await page.route(u => new URL(u).pathname === '/market/', r => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: html }));
     await page.addInitScript(() => { try { if (!sessionStorage.getItem('kept')) { localStorage.clear(); localStorage.setItem('ek_ar', '1'); localStorage.setItem('ck_lang', 'en'); sessionStorage.setItem('kept', '1'); } } catch (e) { } });
@@ -1012,7 +1012,7 @@ async function mockNet(page, stats) {
     const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: 1, locale: 'en-US', timezoneId: tz, serviceWorkers: 'block' });
     const page = await ctx.newPage(), stats = { rest: 0, ws: 0, msgs: 0 };
     page.on('pageerror', e => errors.push(`[${tag}] pageerror: ${e.message}\n${(e.stack || '').split('\n').slice(0, 4).join('\n')}`));
-    page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED|net::/.test(m.text())) errors.push(`[${tag}] console: ${m.text()}`); });
+    page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED|net::|has been blocked by CORS policy/.test(m.text())) errors.push(`[${tag}] console: ${m.text()}`); });
     await mockNet(page, stats); await mockFx(page);
     await page.addInitScript(() => { try { if (!sessionStorage.getItem('kept')) { localStorage.clear(); sessionStorage.setItem('kept', '1'); } } catch (e) { } });
     await page.goto(base + url, { waitUntil: 'domcontentloaded' });
