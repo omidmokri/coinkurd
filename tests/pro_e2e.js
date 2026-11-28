@@ -1446,6 +1446,27 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     await shot(page, `87_odm_chart_${lang}_${vw}`);
     await open(); await btn('odHide'); await page.waitForTimeout(100);
     ok(`[${tag}] the levels can be hidden again`, (await page.evaluate(() => PRO.odmLinesShown())) === 0, '');
+    /* the ODM book's ideas: one tick each; every group's "all" pressed, the test run, then every group's "none" */
+    await page.waitForFunction(() => window.PRO.odmx && window.PRO.odmx.LIST.length > 300, null, { timeout: 20000 }).catch(() => {});
+    await page.keyboard.press('Escape'); await page.waitForTimeout(200); if (!(await page.$('.pm-odm'))) await open();
+    const ox0 = await page.evaluate(() => { const s = document.querySelector('.pm-oxsec'); if (!s) return null; s.open = true; s.querySelectorAll('.pm-oxcat').forEach(g => { g.open = true; }); return { cats: s.querySelectorAll('.pm-oxcat').length, rows: s.querySelectorAll('.pm-oxr').length, n: PRO.odmx.LIST.length }; });
+    ok(`[${tag}] the book's ideas: one tick each, in their groups`, ox0 && ox0.cats >= 16 && ox0.rows === ox0.n && ox0.n > 300, JSON.stringify(ox0));
+    if (ox0) {
+      await page.evaluate(() => document.querySelector('.pm-oxsec').scrollIntoView({ block: 'start' })); await page.waitForTimeout(150);
+      await shot(page, `88_odm_ideas_${lang}_${vw}`);
+      for (const b of await page.$$('.pm-oxcat button[data-a="all"]')) { await b.scrollIntoViewIfNeeded(); await b.click(); }
+      await page.waitForTimeout(1000); await btn('odTest'); await page.waitForTimeout(6000);
+      const ox1 = await page.evaluate(() => { const e = PRO.app.T('oxErr').slice(0, 12), b = [...document.querySelectorAll('.pm-oxi')]; return { on: document.querySelectorAll('.pm-oxr input[type=checkbox]:checked').length, out: b.length, err: b.filter(x => x.textContent.includes(e)).map(x => x.getAttribute('data-ox')) }; });
+      ok(`[${tag}] with every idea ticked and the test run, the ideas show their boxes and none fails`, ox1.on === ox0.n && ox1.out >= ox0.n * 0.85 && ox1.err.length === 0, JSON.stringify(ox1));
+      await page.evaluate(() => { const o = document.querySelector('.pm-oxout'); if (o) o.scrollIntoView({ block: 'start' }); }); await page.waitForTimeout(200);
+      await shot(page, `89_odm_ideas_on_${lang}_${vw}`);
+      await page.evaluate(() => { const o = document.querySelectorAll('.pm-oxout'); if (o.length > 1) o[o.length - 1].scrollIntoView({ block: 'start' }); }); await page.waitForTimeout(200);
+      await shot(page, `89b_odm_ideas_test_${lang}_${vw}`);
+      for (const b of await page.$$('.pm-oxcat button[data-a="none"]')) { await b.scrollIntoViewIfNeeded(); await b.click(); }
+      await page.waitForTimeout(800);
+      const ox2 = await page.evaluate(() => ({ on: document.querySelectorAll('.pm-oxr input[type=checkbox]:checked').length, out: document.querySelectorAll('.pm-oxi').length, cls: [...document.querySelector('.pm-odm').classList].filter(c => /^pm-ox-/.test(c)) }));
+      ok(`[${tag}] with every idea unticked, nothing of them is left`, ox2.on === 0 && ox2.out === 0 && ox2.cls.length === 0, JSON.stringify(ox2));
+    }
     ok(`[${tag}] no JS errors in the ODM checks`, errors.length === e0, errors.slice(e0).join(' || '));
     await ctx.close();
   }
