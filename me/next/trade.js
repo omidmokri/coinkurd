@@ -126,7 +126,7 @@
     var T3 = t(), dt = $('#mxDate'); if (dt) { try { dt.textContent = new Date().toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch (x) { } }
     $('#mxTabs').innerHTML = TABS.map(function (k) { return '<button type="button" role="tab" data-tab="' + k + '">' + e(T3.tabs[k]) + '</button>'; }).join('');
     $('#mxTabs').querySelectorAll('[data-tab]').forEach(function (b) {
-      b.onclick = function () { show(b.dataset.tab); history.replaceState(null, '', '#' + b.dataset.tab); };
+      b.onclick = function () { show(b.dataset.tab); history.replaceState(null, '', '#' + b.dataset.tab); var tb = $('#mxTabs'), y = tb.getBoundingClientRect().top + scrollY - 70; if (scrollY > y) scrollTo({ top: y, behavior: 'smooth' }); };
       b.onkeydown = function (ev) { var i = TABS.indexOf(b.dataset.tab), d = ev.key === 'ArrowLeft' ? 1 : ev.key === 'ArrowRight' ? -1 : 0; if (L3() === 'en') d = -d; if (!d) return; ev.preventDefault(); var n = TABS[(i + d + 4) % 4]; show(n); var nb = $('#mxTabs [data-tab="' + n + '"]'); if (nb) nb.focus(); };
     });
     var IDs = ideas(), P = paper(), LP = livePos(), PL = plans().filter(function (p) { return p.status === 'active'; }), J = arr('ek_journal');
