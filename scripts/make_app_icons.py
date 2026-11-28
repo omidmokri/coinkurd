@@ -3,7 +3,8 @@
 
 Owner 2026-11-26: "فقط اسم انتخاب ساده و بدون بکگراند همه جا".
 Source: assets/logo-hero.webp (transparent). Writes the PWA icons, the Android
-launcher/splash images and the Windows logo/ico, and makes the Android adaptive
+launcher/splash images, the Windows logo/ico, the browser extension's icons and the
+site's favicons, and makes the Android adaptive
 icon background transparent.
 """
 import os, re
@@ -47,6 +48,14 @@ t = open(cx, encoding="utf-8").read()
 t2 = re.sub(r'(<color name="icon_bg">)#[0-9A-Fa-f]+(</color>)', r"\g<1>#00000000\g<2>", t)
 open(cx, "w", encoding="utf-8").write(t2)
 print("icon_bg ->", "#00000000" if t2 != t else "unchanged")
+
+# the browser extension (toolbar, extensions page, popup header, notifications) and the site's favicons
+for s in (16, 32, 48, 128):
+    save(("chrome-extension", "src", "icons", f"icon{s}.png"), s, s, .98 if s <= 32 else .94)
+save(("assets", "favicon-16.png"), 16, 16, .98)
+save(("assets", "favicon-32.png"), 32, 32, .98)
+logo(48, 48, .98).save(P("favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
+print("wrote favicon.ico")
 
 save(("windows", "logo.png"), 256, 256, .94)
 big = logo(256, 256, .92)
