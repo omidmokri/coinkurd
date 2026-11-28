@@ -347,9 +347,14 @@
       if (!j || !/^\d+(\.\d+)*$/.test(j.version || '') || !/^[\w.-]+\.apk$/.test(j.file || '') || cmpV(j.version, mv[1]) <= 0) return;
       var seen = String(ls.get('ek_upd_seen') || '').split('|');
       if (seen[0] === j.version && Date.now() - (+seen[1] || 0) < 3 * 864e5) return;
+      /* a version below reinstall_below was signed with another key: Android will not install the new one over it,
+         so those readers are told to remove this app first and are sent to the install guide, not straight to the file */
+      var re = /^\d+(\.\d+)*$/.test(j.reinstall_below || '') && cmpV(j.reinstall_below, mv[1]) > 0;
       var a = d.createElement('div'); a.id = 'eka'; a.className = 'ek-upd'; a.setAttribute('role', 'dialog'); a.setAttribute('aria-label', 'Entekhab app update');
       a.innerHTML = '<img src="/assets/icon-192.png" alt="" width="42" height="42"><p>' + tri('نسخهٔ تازهٔ اپ آماده است', 'وەشانی نوێی ئەپ ئامادەیە', 'App update available', 'b') +
-        tri('نسخهٔ ' + j.version + ' — روی نسخهٔ فعلی نصب می‌شود', 'وەشانی ' + j.version + ' — لەسەر وەشانی ئێستا دادەمەزرێت', 'Version ' + j.version + ' installs over this one') + '</p><a href="/app/' + j.file + '">' +
+        (re ? tri('نسخهٔ ' + j.version + ' — اول این اپ را حذف کنید، بعد نسخهٔ تازه را نصب کنید', 'وەشانی ' + j.version + ' — سەرەتا ئەم ئەپە بسڕەوە، پاشان وەشانە نوێیەکە دابمەزرێنە', 'Version ' + j.version + ' — remove this app first, then install the new one')
+            : tri('نسخهٔ ' + j.version + ' — روی نسخهٔ فعلی نصب می‌شود', 'وەشانی ' + j.version + ' — لەسەر وەشانی ئێستا دادەمەزرێت', 'Version ' + j.version + ' installs over this one')) +
+        '</p><a href="' + (re ? '/app/#android' : '/app/' + j.file) + '">' +
         tri('به‌روزرسانی', 'نوێکردنەوە', 'Update') + '</a><button type="button" aria-label="close">' + X('close') + '</button>';
       d.body.appendChild(a); label(chromeLang || cur());
       var bye = function () { ls.set('ek_upd_seen', j.version + '|' + Date.now()); a.remove(); };
