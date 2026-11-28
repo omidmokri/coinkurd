@@ -1,0 +1,240 @@
+/* ODM book ideas: the list of ticks and each idea's result box */
+.pm-oxsec .pm-oxq{margin:2px 0 4px}
+.pm-oxcats{display:flex;flex-direction:column;gap:6px}
+.pm-oxcat{border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.pm-oxcat>summary{cursor:pointer;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+.pm-oxcat>summary small{color:var(--mute);font-weight:500;margin-inline-start:auto}
+.pm-oxall{gap:6px;margin:6px 0}
+.pm-oxl{display:flex;flex-direction:column;gap:2px}
+.pm-oxr{padding:3px 0;border-top:1px dashed var(--line)}
+.pm-oxr:first-child{border-top:0}
+.pm-oxr .pm-odfc{display:flex;align-items:flex-start;gap:6px;font-size:12.5px;line-height:1.5}
+.pm-oxn{flex:none;min-width:30px;font:600 10.5px/1.6 ui-monospace,monospace;color:var(--acc);border:1px solid var(--line);border-radius:6px;text-align:center;padding:0 4px;direction:ltr}
+.pm-oxin{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px;padding-inline-start:26px}
+.pm-oxin:empty{display:none}
+.pm-oxin .pm-cf{min-width:110px;flex:1 1 110px;max-width:220px}
+.pm-oxout{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.pm-oxout>h4{margin:0;font-size:13px}
+.pm-oxi{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;min-width:0;overflow-wrap:anywhere}
+.pm-oxi>h5{margin:0;font-size:12.5px;display:flex;align-items:center;gap:6px}
+.pm-oxi table{width:100%;border-collapse:collapse;font-size:12px}
+.pm-oxi .pm-odtw,.pm-oxi table{display:block;overflow-x:auto}
+.pm-oxsp{width:100%;height:56px;display:block}
+.pm-oxsp path,.pm-oxsp polyline{fill:none;stroke:var(--acc);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.pm-oxsp .b,.pm-oxsp line{stroke:var(--mute);stroke-dasharray:3 3;stroke-width:1;vector-effect:non-scaling-stroke}
+.pm-oxsp .v2{stroke:var(--dn)}
+.pm-oxbars{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.pm-oxbar{display:grid;grid-template-columns:minmax(70px,38%) 1fr auto;align-items:center;gap:6px}
+.pm-oxbar>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm-oxbar>i{display:block;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.pm-oxbar>i>b{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pm-oxbar.up>i>b{background:var(--up)}.pm-oxbar.dn>i>b{background:var(--dn)}
+.pm-oxck{display:flex;flex-direction:column;gap:4px;font-size:12.5px}
+.pm-oxck label{display:flex;gap:6px;align-items:flex-start;cursor:pointer}
+.pm-oxul{margin:0;padding-inline-start:18px;font-size:12.5px;line-height:1.6}
+.pm-oxtx textarea{width:100%;resize:vertical;min-height:44px}
+
+/* idea 313: the break reminder banner at the top of the ODM dialog */
+.pm-odm.pm-ox-brk .pm-oxbrk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; padding: 8px 12px; border: 1px solid var(--pm-line, rgba(127, 127, 127, .35)); border-radius: 10px; background: var(--pm-card, rgba(127, 127, 127, .12)); font-size: .95em; }
+.pm-odm.pm-ox-brk .pm-oxbrk[hidden] { display: none; }
+.pm-odm.pm-ox-brk .pm-oxbrk span { flex: 1 1 200px; }
+
+/* ODM book idea 126 (group "plan"): plan without the price in view. Every rule sits under .pm-odm.pm-ox-blind, the class
+   its tick puts on the dialog. While the plan is being written the result panels beside it are hidden; the "show" button
+   (class pm-ox-blind-open on the dialog) brings them back. The chart itself is not touched. */
+.pm-odm.pm-ox-blind:not(.pm-ox-blind-open) .pm-odout,
+.pm-odm.pm-ox-blind:not(.pm-ox-blind-open) .pm-odx { display: none; }
+.pm-odm .pm-oxblindbtn { margin: 0 0 10px; }
+
+/* idea 99: the shortcut list inside the ODM dialog */
+.pm-odm .pm-oxkeys { position: sticky; top: 8px; z-index: 5; margin: 0 0 10px; padding: 10px 14px; border: 1px solid var(--pm-line, rgba(127, 127, 127, .35)); border-radius: 10px; background: var(--pm-card, rgba(127, 127, 127, .14)); font-size: .95em; }
+.pm-odm .pm-oxkeys[hidden] { display: none; }
+.pm-odm .pm-oxkeys ul { margin: 6px 0 0; padding: 0; list-style: none; }
+.pm-odm .pm-oxkeys kbd { display: inline-block; min-width: 1.6em; padding: 0 6px; text-align: center; border: 1px solid var(--pm-line, rgba(127, 127, 127, .5)); border-radius: 5px; font: inherit; font-weight: 600; }
+/* idea 100: the printed sheet is hidden on screen and is the only thing shown when printing */
+.pm-ox-psheet { display: none; }
+@media print {
+  body.pm-ox-printing > *:not(.pm-ox-psheet) { display: none !important; }
+  body.pm-ox-printing .pm-ox-psheet { display: block !important; position: static; margin: 0; padding: 0; color: #000; background: #fff; font: 12pt/1.5 system-ui, sans-serif; }
+  .pm-ox-psheet h1 { font-size: 18pt; margin: 0 0 8pt; }
+  .pm-ox-psheet h2 { font-size: 13pt; margin: 14pt 0 4pt; }
+  .pm-ox-psheet table { border-collapse: collapse; width: 100%; page-break-inside: avoid; }
+  .pm-ox-psheet th, .pm-ox-psheet td { border-bottom: 1px solid #bbb; padding: 3pt 6pt; text-align: start; }
+  .pm-ox-psheet th { font-weight: 600; width: 45%; }
+  .pm-ox-psheet p { margin: 4pt 0; white-space: pre-wrap; }
+}
+
+/* ODM book ideas 276-304 (group "ui"). Every rule sits under .pm-odm.pm-ox-<name>, the class its tick puts on the dialog, so
+   unticked it changes nothing. Colours come from the page's own variables (--acc --up --dn --mute --line), with a light version
+   under #pro.pm-light, and every side-dependent rule uses logical properties so right-to-left pages mirror by themselves. */
+
+/* ---- panels the ideas add at the top of the dialog (also marked data-oxui) */
+.pm-odm.pm-ox-shape .pm-oxui,.pm-odm.pm-ox-sr .pm-oxui,.pm-odm.pm-ox-digits .pm-oxui,.pm-odm.pm-ox-card .pm-oxui,.pm-odm.pm-ox-level .pm-oxui,.pm-odm.pm-ox-find .pm-oxui,.pm-odm.pm-ox-focus .pm-oxui,.pm-odm.pm-ox-changes .pm-oxui,.pm-odm.pm-ox-progress .pm-oxui,.pm-odm.pm-ox-fpre .pm-oxui,.pm-odm.pm-ox-timed .pm-oxui,.pm-odm.pm-ox-reset .pm-oxui,.pm-odm.pm-ox-blocks .pm-oxui,.pm-odm.pm-ox-lite .pm-oxui,.pm-odm.pm-ox-ckb .pm-oxui,.pm-odm.pm-ox-cal .pm-oxui,.pm-odm.pm-ox-contrast .pm-oxui,.pm-odm.pm-ox-alerts .pm-oxui,.pm-odm.pm-ox-silent .pm-oxui{background:#141416;border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+#pro.pm-light .pm-odm.pm-ox-shape .pm-oxui,#pro.pm-light .pm-odm.pm-ox-sr .pm-oxui,#pro.pm-light .pm-odm.pm-ox-digits .pm-oxui,#pro.pm-light .pm-odm.pm-ox-card .pm-oxui,#pro.pm-light .pm-odm.pm-ox-level .pm-oxui,#pro.pm-light .pm-odm.pm-ox-find .pm-oxui,#pro.pm-light .pm-odm.pm-ox-focus .pm-oxui,#pro.pm-light .pm-odm.pm-ox-changes .pm-oxui,#pro.pm-light .pm-odm.pm-ox-progress .pm-oxui,#pro.pm-light .pm-odm.pm-ox-fpre .pm-oxui,#pro.pm-light .pm-odm.pm-ox-timed .pm-oxui,#pro.pm-light .pm-odm.pm-ox-reset .pm-oxui,#pro.pm-light .pm-odm.pm-ox-blocks .pm-oxui,#pro.pm-light .pm-odm.pm-ox-lite .pm-oxui,#pro.pm-light .pm-odm.pm-ox-ckb .pm-oxui,#pro.pm-light .pm-odm.pm-ox-cal .pm-oxui,#pro.pm-light .pm-odm.pm-ox-contrast .pm-oxui,#pro.pm-light .pm-odm.pm-ox-alerts .pm-oxui,#pro.pm-light .pm-odm.pm-ox-silent .pm-oxui{background:#f6f6f3}
+.pm-odm.pm-ox-shape .pm-oxui .pm-odhint,.pm-odm.pm-ox-sr .pm-oxui .pm-odhint,.pm-odm.pm-ox-digits .pm-oxui .pm-odhint,.pm-odm.pm-ox-card .pm-oxui .pm-odhint,.pm-odm.pm-ox-level .pm-oxui .pm-odhint,.pm-odm.pm-ox-find .pm-oxui .pm-odhint,.pm-odm.pm-ox-focus .pm-oxui .pm-odhint,.pm-odm.pm-ox-changes .pm-oxui .pm-odhint,.pm-odm.pm-ox-progress .pm-oxui .pm-odhint,.pm-odm.pm-ox-fpre .pm-oxui .pm-odhint,.pm-odm.pm-ox-timed .pm-oxui .pm-odhint,.pm-odm.pm-ox-reset .pm-oxui .pm-odhint,.pm-odm.pm-ox-blocks .pm-oxui .pm-odhint,.pm-odm.pm-ox-lite .pm-oxui .pm-odhint,.pm-odm.pm-ox-ckb .pm-oxui .pm-odhint,.pm-odm.pm-ox-cal .pm-oxui .pm-odhint,.pm-odm.pm-ox-contrast .pm-oxui .pm-odhint,.pm-odm.pm-ox-alerts .pm-oxui .pm-odhint,.pm-odm.pm-ox-silent .pm-oxui .pm-odhint{margin:0}
+.pm-odm.pm-ox-shape .pm-oxui .pm-btn,.pm-odm.pm-ox-sr .pm-oxui .pm-btn,.pm-odm.pm-ox-digits .pm-oxui .pm-btn,.pm-odm.pm-ox-card .pm-oxui .pm-btn,.pm-odm.pm-ox-level .pm-oxui .pm-btn,.pm-odm.pm-ox-find .pm-oxui .pm-btn,.pm-odm.pm-ox-focus .pm-oxui .pm-btn,.pm-odm.pm-ox-changes .pm-oxui .pm-btn,.pm-odm.pm-ox-progress .pm-oxui .pm-btn,.pm-odm.pm-ox-fpre .pm-oxui .pm-btn,.pm-odm.pm-ox-timed .pm-oxui .pm-btn,.pm-odm.pm-ox-reset .pm-oxui .pm-btn,.pm-odm.pm-ox-blocks .pm-oxui .pm-btn,.pm-odm.pm-ox-lite .pm-oxui .pm-btn,.pm-odm.pm-ox-ckb .pm-oxui .pm-btn,.pm-odm.pm-ox-cal .pm-oxui .pm-btn,.pm-odm.pm-ox-contrast .pm-oxui .pm-btn,.pm-odm.pm-ox-alerts .pm-oxui .pm-btn,.pm-odm.pm-ox-silent .pm-oxui .pm-btn{align-self:flex-start}
+.pm-odm.pm-ox-shape .pm-oxui .pm-row,.pm-odm.pm-ox-sr .pm-oxui .pm-row,.pm-odm.pm-ox-digits .pm-oxui .pm-row,.pm-odm.pm-ox-card .pm-oxui .pm-row,.pm-odm.pm-ox-level .pm-oxui .pm-row,.pm-odm.pm-ox-find .pm-oxui .pm-row,.pm-odm.pm-ox-focus .pm-oxui .pm-row,.pm-odm.pm-ox-changes .pm-oxui .pm-row,.pm-odm.pm-ox-progress .pm-oxui .pm-row,.pm-odm.pm-ox-fpre .pm-oxui .pm-row,.pm-odm.pm-ox-timed .pm-oxui .pm-row,.pm-odm.pm-ox-reset .pm-oxui .pm-row,.pm-odm.pm-ox-blocks .pm-oxui .pm-row,.pm-odm.pm-ox-lite .pm-oxui .pm-row,.pm-odm.pm-ox-ckb .pm-oxui .pm-row,.pm-odm.pm-ox-cal .pm-oxui .pm-row,.pm-odm.pm-ox-contrast .pm-oxui .pm-row,.pm-odm.pm-ox-alerts .pm-oxui .pm-row,.pm-odm.pm-ox-silent .pm-oxui .pm-row{display:flex;flex-wrap:wrap;gap:6px}
+.pm-odm.pm-ox-reset .pm-oxul,.pm-odm.pm-ox-alerts .pm-oxul{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:3px;font-size:12px;line-height:1.6}
+
+/* 276 shapes besides colours */
+.pm-odm.pm-ox-shape .pm-cor small::before,.pm-odm.pm-ox-shape .pm-odtop span::before,.pm-odm.pm-ox-shape .pm-odt td::before,.pm-odm.pm-ox-shape .pm-cw2::before{margin-inline-end:.35em;font-style:normal;font-weight:700}
+.pm-odm.pm-ox-shape .pm-cor.up small::before,.pm-odm.pm-ox-shape .pm-odtop .up::before,.pm-odm.pm-ox-shape .pm-odt td.up::before{content:"\25B2"}
+.pm-odm.pm-ox-shape .pm-cor.dn small::before,.pm-odm.pm-ox-shape .pm-odtop .dn::before,.pm-odm.pm-ox-shape .pm-odt td.dn::before{content:"\25BC"}
+.pm-odm.pm-ox-shape .pm-cor.warn small::before,.pm-odm.pm-ox-shape .pm-cw2::before{content:"\25C6"}
+.pm-odm.pm-ox-shape .pm-cw2.hard::before{content:"\25A0"}
+.pm-odm.pm-ox-shape .pm-cor.warn,.pm-odm.pm-ox-shape .pm-cw2{border-style:dashed}
+.pm-odm.pm-ox-shape .pm-cor.dn,.pm-odm.pm-ox-shape .pm-cw2.hard{border-width:2px;border-style:solid}
+.pm-odm.pm-ox-shape .pm-cor.up{border-inline-start:4px solid var(--up)}
+.pm-odm.pm-ox-shape .pm-cor.dn{border-inline-start:4px solid var(--dn)}
+
+/* 277 text in three sizes (zoom keeps every row and number in proportion; the fallback below is for browsers without zoom) */
+.pm-odm.pm-ox-size-s{zoom:.9}
+.pm-odm.pm-ox-size-l{zoom:1.18}
+.pm-odm.pm-ox-size .pm-cor b{overflow-wrap:anywhere}
+.pm-odm.pm-ox-size .pm-tw{overflow-x:auto}
+@supports not (zoom:1){
+  .pm-odm.pm-ox-size-l .pm-in,.pm-odm.pm-ox-size-l .pm-cor b,.pm-odm.pm-ox-size-l .pm-cor small,.pm-odm.pm-ox-size-l .pm-odhint,.pm-odm.pm-ox-size-l .pm-odsec summary,.pm-odm.pm-ox-size-l .pm-odsec h4,.pm-odm.pm-ox-size-l .pm-btn,.pm-odm.pm-ox-size-l .pm-cf span,.pm-odm.pm-ox-size-l .pm-odt td,.pm-odm.pm-ox-size-l .pm-odt th{font-size:1.18em}
+  .pm-odm.pm-ox-size-s .pm-in,.pm-odm.pm-ox-size-s .pm-cor b,.pm-odm.pm-ox-size-s .pm-cor small,.pm-odm.pm-ox-size-s .pm-odhint,.pm-odm.pm-ox-size-s .pm-odsec summary,.pm-odm.pm-ox-size-s .pm-odsec h4,.pm-odm.pm-ox-size-s .pm-btn,.pm-odm.pm-ox-size-s .pm-cf span,.pm-odm.pm-ox-size-s .pm-odt td,.pm-odm.pm-ox-size-s .pm-odt th{font-size:.9em}
+}
+
+/* 278 the summary region is read by screen readers and not drawn */
+.pm-odm.pm-ox-sr .pm-oxsr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* 279 the main buttons at the thumb, on small screens */
+@media (max-width:900px){
+  .pm-odm.pm-ox-dock .pm-odact{position:sticky;bottom:0;z-index:6;background:var(--card,#111113);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));margin-inline:-4px}
+  #pro.pm-light .pm-odm.pm-ox-dock .pm-odact{background:#fff}
+  .pm-odm.pm-ox-dock .pm-odact .pm-btn{min-height:44px}
+  .pm-odm.pm-ox-dock-r .pm-odact{justify-content:flex-end}
+  .pm-odm.pm-ox-dock-l .pm-odact{justify-content:flex-start}
+  .pm-odm.pm-ox-dock-r:dir(rtl) .pm-odact{justify-content:flex-start}
+  .pm-odm.pm-ox-dock-l:dir(rtl) .pm-odact{justify-content:flex-end}
+}
+
+/* 280 numbers keep their left-to-right order inside a right-to-left page */
+.pm-odm.pm-ox-digits .pm-cor b,.pm-odm.pm-ox-digits .pm-odt td,.pm-odm.pm-ox-digits .pm-odtop bdi{direction:ltr;unicode-bidi:isolate;text-align:start}
+
+/* 281 warm night: dimmer, warmer colours inside the dialog (no filters, so nothing that sticks or floats is affected) */
+.pm-odm.pm-ox-warm.pm-ox-warm-on{--acc:#e6a05a;--mute:#b3a08a;--line:rgba(255,214,170,.14);--up:#9fd18b;--dn:#e8806a;background:#16110c;color:#e9d9c3;border-radius:14px;padding:10px}
+.pm-odm.pm-ox-warm.pm-ox-warm-on .pm-odsec,.pm-odm.pm-ox-warm.pm-ox-warm-on .pm-oxui,.pm-odm.pm-ox-warm.pm-ox-warm-on .pm-odtop{background:#1d1610;border-color:var(--line);color:#e9d9c3}
+.pm-odm.pm-ox-warm.pm-ox-warm-on .pm-cor{background:#211912;border-color:var(--line)}
+.pm-odm.pm-ox-warm.pm-ox-warm-on .pm-in{background:#140f0a;color:#f0e2cd;border-color:rgba(255,214,170,.22)}
+.pm-odm.pm-ox-warm.pm-ox-warm-on .pm-cw2{background:rgba(230,160,90,.12);border-color:rgba(230,160,90,.35);color:#f0cf9e}
+.pm-odm.pm-ox-warm.pm-ox-warm-on .pm-btn{background:#2a2016;color:#f0e2cd;border-color:rgba(255,214,170,.22)}
+.pm-odm.pm-ox-warm.pm-ox-warm-on .pm-btn.pri{background:var(--acc);color:#1b1208}
+
+/* 282 the status card: it takes the place of the one-line summary, on the same sticky line */
+.pm-odm.pm-ox-card .pm-odtop{display:none}
+.pm-odm.pm-ox-card .pm-oxcard{position:sticky;top:-10px;z-index:3;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px 12px}
+.pm-odm.pm-ox-card .pm-oxcard .pm-odhint{grid-column:1/-1}
+.pm-odm.pm-ox-card .pm-oxcell{display:flex;flex-direction:column;gap:1px;min-width:0}
+.pm-odm.pm-ox-card .pm-oxcell small{font-size:10.5px;color:var(--mute)}
+.pm-odm.pm-ox-card .pm-oxcell b{font-size:13.5px;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.pm-odm.pm-ox-card .pm-oxcell.up b{color:var(--up)}.pm-odm.pm-ox-card .pm-oxcell.dn b{color:var(--dn)}
+.pm-odm.pm-ox-shape .pm-oxcell.up b::before{content:"\25B2 "}.pm-odm.pm-ox-shape .pm-oxcell.dn b::before{content:"\25BC "}
+
+/* 283 three levels of the page: the full view hides nothing; the box with the ticks of the ideas is always shown */
+.pm-odm.pm-ox-level .pm-oxlvl .pm-btn[aria-pressed=true]{border-color:var(--acc)}
+.pm-odm.pm-ox-lvl-1 .pm-odin>:not([data-ods=odAcc]):not([data-ods=odEnt]):not([data-ods=odStop]):not([data-ods=odExit]):not(.pm-oxsec):not([data-oxui]),
+.pm-odm.pm-ox-lvl-1 .pm-odx,.pm-odm.pm-ox-lvl-1 .pm-odwhy{display:none}
+.pm-odm.pm-ox-lvl-2 .pm-odin>.pm-odmore:not(.pm-oxsec):not(.pm-odfeat),.pm-odm.pm-ox-lvl-2 .pm-odwhy{display:none}
+
+/* 284 the search: results and the mark on the tick that was found */
+.pm-odm.pm-ox-find .pm-oxres{display:flex;flex-direction:column;gap:4px}
+.pm-odm.pm-ox-find .pm-oxrow{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:start;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;font:inherit}
+.pm-odm.pm-ox-find .pm-oxrow:hover,.pm-odm.pm-ox-find .pm-oxrow:focus-visible{border-color:var(--acc);background:rgba(247,147,26,.08)}
+.pm-odm.pm-ox-find .pm-oxrow small{color:var(--mute);font-size:11px;line-height:1.5}
+.pm-odm.pm-ox-find .pm-ox-hit{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px;background:rgba(247,147,26,.14)}
+
+/* 285 less motion */
+.pm-odm.pm-ox-calm,.pm-odm.pm-ox-calm *,.pm-odm.pm-ox-calm *::before,.pm-odm.pm-ox-calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+/* 286 a clear focus ring on everything that takes the keyboard, and a skip link that shows when it has focus */
+.pm-odm.pm-ox-focus :is(input,select,textarea,button,summary,a,[tabindex]):focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+.pm-odm.pm-ox-focus input[type=checkbox]:focus-visible{outline-offset:3px}
+.pm-odm.pm-ox-focus .pm-oxskip{position:absolute;inset-inline-start:-9999px}
+.pm-odm.pm-ox-focus .pm-oxskip:focus-within{position:static}
+
+/* 287 the table beside a chart */
+.pm-odm.pm-ox-tables .pm-oxtw{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;margin:4px 0}
+.pm-odm.pm-ox-tables .pm-oxtw>div{flex:1 1 100%;min-width:0}
+.pm-odm.pm-ox-tables .pm-oxtw .pm-tw{max-height:220px;overflow:auto}
+
+/* 288 a dot on each field changed since the last history test */
+.pm-odm.pm-ox-changes .pm-ox-chg{position:relative;box-shadow:inset 3px 0 0 var(--acc);border-radius:6px}
+.pm-odm.pm-ox-changes .pm-ox-chg:dir(rtl){box-shadow:inset -3px 0 0 var(--acc)}
+.pm-odm.pm-ox-changes .pm-ox-chg::after{content:"\25CF";position:absolute;inset-block-start:0;inset-inline-end:2px;color:var(--acc);font-size:9px;line-height:1.2}
+
+/* 289 and 291 progress bars */
+.pm-odm.pm-ox-progress .pm-oxpb,.pm-odm.pm-ox-timed .pm-oxpb{height:8px;border-radius:4px;background:rgba(128,128,128,.22);overflow:hidden}
+.pm-odm.pm-ox-progress .pm-oxpb>i,.pm-odm.pm-ox-timed .pm-oxpb>i{display:block;height:100%;width:0;background:var(--acc);border-radius:4px}
+.pm-odm.pm-ox-progress .pm-oxprog.pm-oxdone .pm-oxpb>i{background:var(--up)}
+.pm-odm.pm-ox-shape .pm-oxprog.pm-oxdone b::after{content:" \25B2"}
+
+/* 290 the small preview beside a filter tick */
+.pm-odm.pm-ox-fpre .pm-oxmini{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:2px 0 4px;padding-inline-start:26px;font-size:11px;color:var(--mute)}
+.pm-odm.pm-ox-fpre .pm-oxmini em{font-style:normal;color:var(--acc)}
+.pm-odm.pm-ox-fpre .pm-oxmini.pm-oxstale{opacity:.5}
+.pm-odm.pm-ox-fpre .pm-oxms{width:60px;height:18px;flex:none}
+.pm-odm.pm-ox-fpre .pm-oxms polyline{fill:none;stroke-width:1.4;vector-effect:non-scaling-stroke}
+.pm-odm.pm-ox-fpre .pm-oxms polyline.b{stroke:var(--mute);stroke-dasharray:3 2}
+.pm-odm.pm-ox-fpre .pm-oxms polyline.w{stroke:var(--acc)}
+
+/* 292 the reset buttons of the sections */
+.pm-odm.pm-ox-reset .pm-oxrs{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.pm-odm.pm-ox-reset .pm-oxrs>.pm-btn{opacity:.85}
+
+/* 293 presentation mode: larger text, bold frames, a big pointer, folded extras */
+.pm-odm.pm-ox-present{zoom:1.25}
+.pm-odm.pm-ox-present .pm-cor{border-width:2px}
+.pm-odm.pm-ox-present .pm-cor:hover,.pm-odm.pm-ox-present .pm-odsec:hover{outline:3px solid var(--acc);outline-offset:2px}
+.pm-odm.pm-ox-present :is(input,select,textarea,button,summary,a,label){cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><circle cx='16' cy='16' r='13' fill='rgba(247,147,26,.25)' stroke='%23f7931a' stroke-width='3'/></svg>") 16 16,pointer}
+.pm-odm.pm-ox-present :is(input,select,textarea,button,summary,a,[tabindex]):focus-visible{outline:4px solid var(--acc);outline-offset:3px}
+@supports not (zoom:1){.pm-odm.pm-ox-present .pm-in,.pm-odm.pm-ox-present .pm-cor b,.pm-odm.pm-ox-present .pm-cor small,.pm-odm.pm-ox-present .pm-odhint,.pm-odm.pm-ox-present .pm-btn,.pm-odm.pm-ox-present .pm-odt td{font-size:1.25em}}
+
+/* 295 the message at the block it belongs to */
+.pm-odm.pm-ox-fielderr .pm-oxfe{display:flex;flex-direction:column;gap:2px;padding:7px 10px;border-radius:9px;background:rgba(255,90,77,.1);border:1px solid rgba(255,90,77,.4);font-size:12px;line-height:1.6}
+.pm-odm.pm-ox-fielderr .pm-oxfe b{color:var(--dn);font-weight:600}
+#pro.pm-light .pm-odm.pm-ox-fielderr .pm-oxfe b{color:#a3170c}
+.pm-odm.pm-ox-fielderr .pm-ox-bad{border-color:rgba(255,90,77,.55)}
+
+/* 296 the order and folding of blocks */
+.pm-odm.pm-ox-blocks .pm-oxbc{display:flex;gap:4px;align-items:center;justify-content:flex-end}
+.pm-odm.pm-ox-blocks .pm-oxbc .pm-btn,.pm-odm.pm-ox-blocks .pm-oxdrag{padding:2px 8px;min-width:30px;line-height:1.4}
+.pm-odm.pm-ox-blocks .pm-oxdrag{cursor:grab;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:8px}
+.pm-odm.pm-ox-blocks .pm-ox-fold>:not(h4):not(summary):not(.pm-oxbc){display:none}
+
+/* 297 light version: no drawn charts or decorative icons, gradients and shadows */
+.pm-odm.pm-ox-lite svg.pm-oxsp,.pm-odm.pm-ox-lite .pm-odpi,.pm-odm.pm-ox-lite .pm-oxms{display:none}
+.pm-odm.pm-ox-lite *{box-shadow:none!important;text-shadow:none!important;background-image:none!important}
+
+/* 298 Sorani: a font stack with ڵ ڕ ۆ ێ ە and a taller line */
+.pm-odm.pm-ox-ckb{font-family:"Vazirmatn","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif}
+.pm-odm.pm-ox-ckb :is(.pm-in,.pm-btn,.pm-odhint,.pm-cor,.pm-cw2,.pm-odsec,summary,label,td,th,p,li){font-family:inherit}
+.pm-odm.pm-ox-ckb:dir(rtl){line-height:1.9}
+.pm-odm.pm-ox-ckb:dir(rtl) .pm-odhint,.pm-odm.pm-ox-ckb:dir(rtl) .pm-cw2{line-height:2}
+
+/* 300 the contrast check */
+.pm-odm.pm-ox-contrast .pm-oxcon .pm-btn{margin-inline-start:6px}
+
+/* 301 the alert centre */
+.pm-odm.pm-ox-alerts .pm-oxac ul{list-style:none;padding:0}
+.pm-odm.pm-ox-alerts .pm-oxac li{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}
+.pm-odm.pm-ox-alerts .pm-oxac li>span:nth-child(2){flex:1 1 180px;min-width:0}
+.pm-odm.pm-ox-alerts .pm-oxac .pm-btn{padding:1px 8px}
+.pm-odm.pm-ox-alerts .pm-oxl3 .pm-oxg{color:var(--dn)}.pm-odm.pm-ox-alerts .pm-oxl2 .pm-oxg{color:var(--acc)}.pm-odm.pm-ox-alerts .pm-oxl1 .pm-oxg{color:var(--mute)}
+.pm-odm.pm-ox-alerts .pm-ox-folded{display:none}
+
+/* 303 the banner for strong warnings */
+.pm-odm.pm-ox-silent .pm-oxbn{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:10px;background:#a3170c;color:#fff;border:2px solid #ff5a4d;font-weight:600;line-height:1.6}
+.pm-odm.pm-ox-silent .pm-oxbn>div{flex:1;min-width:0}
+.pm-odm.pm-ox-silent .pm-oxbn::before{content:"\25A0";font-size:14px;line-height:1.5}
+.pm-odm.pm-ox-silent .pm-oxbn .pm-btn{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.5)}
+.pm-odm.pm-ox-silent .pm-oxbn[hidden]{display:none}
+
+/* 304 the formula under a number, and a hint that the cards can be pressed */
+.pm-odm.pm-ox-prov .pm-odout .pm-cor[data-oxp]{cursor:help}
+.pm-odm.pm-ox-prov .pm-odout .pm-cor[data-oxp] small::after{content:"\0192";margin-inline-start:6px;color:var(--acc);font-style:italic;font-weight:700}
+.pm-odm.pm-ox-prov .pm-oxpop{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;padding:9px 11px;border-radius:10px;background:rgba(247,147,26,.07);border:1px solid rgba(247,147,26,.35);font-size:12.5px;line-height:1.7}
+.pm-odm.pm-ox-prov .pm-oxpop p{margin:0}
+.pm-odm.pm-ox-prov .pm-oxpop .pm-btn{align-self:flex-start}
