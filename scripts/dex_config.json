@@ -1,0 +1,11 @@
+{
+  "_note": "Settings for /dex/ (scripts/build_dex.py). receiver must equal swap_config.json's donate address (the Zagros wallet); the build refuses anything else. hl_fee_tenth_bps: Hyperliquid builder fee in tenths of a basis point (50 = 0.05%, Hyperliquid's cap on perps is 100). cow_fee_bps: CoW Protocol partner fee in basis points (30 = 0.3%, CoW's cap is 100). blocked: ISO country codes, or country-region codes as dYdX's geo service reports them, closed off for each venue; read from each venue's own terms on 2026-11-26.",
+  "receiver": "0xe9D4C279e2c6BBf170Cbe5d54719Aa6A4A0253d0",
+  "hl_fee_tenth_bps": 50,
+  "cow_fee_bps": 30,
+  "blocked": {
+    "hl": ["US", "CA-ON", "IR", "CU", "KP", "SY", "RU", "BY", "UA-43", "UA-40", "UA-14", "UA-09"],
+    "cow": ["IR", "CU", "KP", "SY", "RU", "BY", "MM", "UA-43", "UA-40", "UA-14", "UA-09"]
+  },
+  "cow_chains": [1, 42161, 8453, 100, 137, 43114, 56, 59144]
+}

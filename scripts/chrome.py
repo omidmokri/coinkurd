@@ -247,6 +247,8 @@ NAV = [
          L("حجم پوزیشن، ریسک، تبدیل و مقایسه", "قەبارەی پۆزیشن، ڕیسک، گۆڕین و بەراورد", "Position size, risk, converter, compare")),
         ("/unlocks/", "calendar", L("آنلاک توکن‌ها", "کردنەوەی تۆکنەکان", "Token unlocks"),
          L("چه توکنی کِی از قفل درمی‌آید و چقدر", "چ تۆکنێک کەی لە قوفڵ دەردەچێت و چەند", "Which tokens unlock, when and how many")),
+        ("/dex/", "globe", L("معامله در صرافی غیرمتمرکز", "مامەڵە لە ئاڵوگۆڕگەی نامەرکەزی", "Trade on a DEX"),
+         L("Hyperliquid و CoW Swap با کیف پول خودتان", "Hyperliquid و CoW Swap بە جزدانی خۆت", "Hyperliquid and CoW Swap from your own wallet")),
         ("/safety/", "shield", L("بررسی امنیت توکن", "پشکنینی ئاسایشی تۆکن", "Token safety check"),
          L("هانی‌پات، مالیات معامله و نقدینگی", "هانی‌پۆت، باجی مامەڵە و نەختینە", "Honeypot, trading tax and liquidity")),
         ("/me/", "user", L("فضای من", "بۆشاییی من", "My space"),
@@ -557,6 +559,7 @@ CSP = ("default-src 'self'; "
        # Read-only public endpoints, no key and no cookie; Binance, Bybit and OKX are already above.
        "https://api.exchange.coinbase.com https://api.kraken.com "
        "https://api.gopluslabs.io https://api.dexscreener.com https://open.er-api.com https://entekhab-tv.omid-mokri.workers.dev "   # Pine Studio: the TradingView alert feed
+       "https://api.dydx.exchange https://api.cow.fi "     # /dex/: dYdX's public geo check and CoW Protocol's order book (Hyperliquid is above)
        "https://api.entekhab.net "     # the optional account (sign-in + sync): cloudflare/account, switched on in assets/account/config.js
        
        "https://dashboard-api.tgju.org https://api.tgju.org https://call2.tgju.org https://call3.tgju.org https://call4.tgju.org; "
@@ -661,7 +664,7 @@ def inject_doc(doc, lang="fa", credits_from_footer=True):
 
 STATIC = ["about", "battle", "developers", "dna", "indicators", "lab", "me", "safety", "status", "terminal", "tools", "unlocks",
           "privacy", "terms", "trade-bot", "market", "heatmap", "bubbles", "money-flow", "liquidity", "etf", "bitcoin", "calendar",
-          "world"]   # /world/: scripts/build_world.py   # the market map: scripts/build_mm.py          # /app/ is built by scripts/build_apps.py
+          "world", "dex"]   # /dex/: scripts/build_dex.py   # /world/: scripts/build_world.py   # the market map: scripts/build_mm.py          # /app/ is built by scripts/build_apps.py
 
 
 # the Observatory (/charts/ and one folder per chart): scripts/build_obs.py names its own folders
