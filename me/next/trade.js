@@ -69,7 +69,12 @@
   function pct(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + hN(Math.abs(v).toFixed(Math.abs(v) >= 10 ? 1 : 2)) + (L3() === 'en' ? '%' : '٪'); }
   function usd(v) { var a = Math.abs(v); return (v > 0 ? '+' : v < 0 ? '−' : '') + hN((a >= 1000 ? a.toFixed(0) : a.toFixed(2)).replace(/\B(?=(\d{3})+(?!\d))/g, L3() === 'en' ? ',' : '٬')) + ' $'; }
   function loc() { return L3() === 'en' ? 'en-GB' : L3() === 'ckb' ? 'ckb-IQ' : 'fa-IR'; }
-  function when(ms, long) { try { return new Date(ms).toLocaleString(loc(), long ? { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' } : { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (x) { return new Date(ms).toISOString().slice(0, 16).replace('T', ' '); } }
+  /* Sorani has no date names in most browsers' built-in data, so its dates are written here (Gregorian, as in Kurdistan) */
+  var KM = ['کانوونی دووەم', 'شوبات', 'ئازار', 'نیسان', 'ئایار', 'حوزەیران', 'تەممووز', 'ئاب', 'ئەیلوول', 'تشرینی یەکەم', 'تشرینی دووەم', 'کانوونی یەکەم'],
+    KW = ['یەکشەممە', 'دووشەممە', 'سێشەممە', 'چوارشەممە', 'پێنجشەممە', 'هەینی', 'شەممە'];
+  function kd(ms, o) { var d = new Date(ms), z = function (n) { return hN((n < 10 ? '0' : '') + n); };
+    return (o.weekday ? KW[d.getDay()] + '، ' : '') + hN(d.getDate()) + 'ی ' + KM[d.getMonth()] + (o.year ? ' ' + hN(d.getFullYear()) : '') + (o.hour ? '، ' + z(d.getHours()) + ':' + z(d.getMinutes()) : ''); }
+  function when(ms, long) { if (L3() === 'ckb') return kd(ms, { weekday: long, hour: 1 }); try { return new Date(ms).toLocaleString(loc(), long ? { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' } : { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (x) { return new Date(ms).toISOString().slice(0, 16).replace('T', ' '); } }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function arr(k) { var a = ls.get(k, []); return Array.isArray(a) ? a : []; }
 
@@ -123,7 +128,7 @@
     show(s || 'today');
   }
   function renderTop() {
-    var T3 = t(), dt = $('#mxDate'); if (dt) { try { dt.textContent = new Date().toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch (x) { } }
+    var T3 = t(), dt = $('#mxDate'); if (dt) { try { dt.textContent = L3() === 'ckb' ? kd(Date.now(), { weekday: 1, year: 1 }) : new Date().toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch (x) { } }
     $('#mxTabs').innerHTML = TABS.map(function (k) { return '<button type="button" role="tab" data-tab="' + k + '">' + e(T3.tabs[k]) + '</button>'; }).join('');
     $('#mxTabs').querySelectorAll('[data-tab]').forEach(function (b) {
       b.onclick = function () { show(b.dataset.tab); history.replaceState(null, '', '#' + b.dataset.tab); var tb = $('#mxTabs'), y = tb.getBoundingClientRect().top + scrollY - 70; if (scrollY > y) scrollTo({ top: y, behavior: 'smooth' }); };
