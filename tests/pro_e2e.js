@@ -1473,6 +1473,12 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     /* the box is placed for the view it was first drawn in: after zooming out, place it again for this view */
     await page.evaluate(() => { const L = PRO.odmLive(); if (L) { L.st.anchor = 0; L.st.zEnd = 0; PRO.app.active().ovl.update(); } }); await page.waitForTimeout(200);
     const live = () => page.evaluate(() => { const L = PRO.odmLive(); if (!L) return null; const c = PRO.app.active(), r = c.box.getBoundingClientRect(); return { plan: { err: L.plan.err || null, stop: L.plan.stop, avg: L.plan.avg, risk: L.plan.risk, qty: L.plan.qty, nx: L.plan.exits ? L.plan.exits.length : 0, nf: L.plan.fills ? L.plan.fills.length : 0 }, st: JSON.parse(JSON.stringify(L.st)), levels: L.levels, pick: L.pick, box: { l: r.left, t: r.top, w: r.width, h: r.height }, pl: c.main.priceLines().length, hud: (document.querySelector('.pm-odhud .pm-odhs') || {}).textContent || '', msg: (document.querySelector('.pm-odhud .pm-odhm') || {}).textContent || '', msgDn: !!document.querySelector('.pm-odhud .pm-odhm.dn'), range: JSON.stringify(c.chart.timeScale().getVisibleLogicalRange()) }; });
+    /* the panel starts folded into a small pill at the chart's bottom corner; one tap opens it */
+    const pil = await page.evaluate(() => { const h = document.querySelector('.pm-odhud'), p = h && h.querySelector('.pm-odpill'), c = PRO.app.active().box.getBoundingClientRect(); if (!p) return null; const r = h.getBoundingClientRect(), pr = p.getBoundingClientRect(); return { pill: h.classList.contains('pill'), vis: getComputedStyle(p).display !== 'none', fig: getComputedStyle(h.querySelector('.pm-odhs')).display, btns: getComputedStyle(h.querySelector('.pm-odhb')).display, w: Math.round(r.width), h: Math.round(r.height), low: r.bottom > c.bottom - 80, tap: pr.height >= 32, exp: p.getAttribute('aria-expanded'), txt: p.textContent, pl: PRO.app.active().main.priceLines().length, n: PRO.odmLive().levels.length }; });
+    ok(`[${tag}] the ODM panel opens folded: a small pill low on the chart, with the risk and the reward in R, and every level still drawn`, pil && pil.pill && pil.vis && pil.fig === 'none' && pil.btns === 'none' && pil.w < 260 && pil.h <= 46 && pil.low && pil.tap && pil.exp === 'false' && /ODM/.test(pil.txt) && /R/.test(pil.txt) && pil.pl === pil.n, JSON.stringify(pil));
+    if (lang === 'fa') ok(`[${tag}] the pill shows Persian digits, with the minus sign before the number`, /\u2212[\u06F0-\u06F9]/.test(pil.txt) && !/[0-9]/.test(pil.txt.replace(/ODM/, '')), pil.txt);
+    await shot(page, `88p_odm_pill_${lang}_${vw}`);
+    await page.click('.pm-odhud .pm-odpill'); await page.waitForTimeout(120);
     let L0 = await live();
     const hb = await page.evaluate(() => { const h = document.querySelector('.pm-odhud'), c = PRO.app.active().box.getBoundingClientRect(); if (!h) return null; const r = h.getBoundingClientRect(); return { in: r.left >= c.left - 1 && r.right <= c.right + 1 && r.bottom <= c.bottom + 1 && r.top >= c.top, btn: h.querySelectorAll('[data-pk]').length, open: !!h.querySelector('[data-a="open"]'), undo: h.querySelector('[data-a="undo"]').disabled, dir: h.dir, h: r.height, w: r.width }; });
     ok(`[${tag}] "Show on chart" draws every level as a price line and opens the panel on the chart`, L0 && L0.levels.length >= 7 && L0.pl === L0.levels.length && hb && hb.in && hb.btn === 3 && hb.open && hb.undo && /SL/.test(L0.hud), JSON.stringify({ n: L0 && L0.levels.length, pl: L0 && L0.pl, hb }));
@@ -1488,12 +1494,20 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     const mvd = await page.evaluate(() => { const h = document.querySelector('.pm-odhud'), r = h.getBoundingClientRect(), c = PRO.app.active().el.getBoundingClientRect(), u = JSON.parse(localStorage.getItem('ek_pro_odmui') || '{}'); return { top: Math.round(r.top - c.top), in: r.left >= c.left - 1 && r.right <= c.right + 1 && r.top >= c.top - 1 && r.bottom <= c.bottom + 1, x: u.x, y: u.y, moved: h.classList.contains('moved') }; });
     ok(`[${tag}] the panel can be dragged by its grip to another place on the chart, stays inside it and keeps that place`, mvd.moved && mvd.in && mvd.top < 160 && mvd.y > 0 && mvd.y < 0.45, JSON.stringify(mvd));
     await shot(page, `88b_odm_panel_moved_${lang}_${vw}`);
-    await page.click('.pm-odhud [data-a="min"]'); await page.waitForTimeout(80);
-    const fold = await page.evaluate(() => { const h = document.querySelector('.pm-odhud'); return { min: h.classList.contains('min'), msg: getComputedStyle(h.querySelector('.pm-odhm')).display, fig: getComputedStyle(h.querySelector('.pm-odhs')).display, saved: JSON.parse(localStorage.getItem('ek_pro_odmui') || '{}').min }; });
-    await page.click('.pm-odhud [data-a="min"]'); await page.waitForTimeout(60);
+    const hlp0 = await page.evaluate(() => getComputedStyle(document.querySelector('.pm-odhud .pm-odhm')).display);
+    await page.click('.pm-odhud [data-a="help"]'); await page.waitForTimeout(60);
+    const hlp1 = await page.evaluate(() => ({ d: getComputedStyle(document.querySelector('.pm-odhud .pm-odhm')).display, t: document.querySelector('.pm-odhud .pm-odhm').textContent }));
+    await page.click('.pm-odhud [data-a="help"]'); await page.waitForTimeout(60);
+    ok(`[${tag}] the long how-to sits behind the ? button`, hlp0 === 'none' && hlp1.d !== 'none' && hlp1.t.length > 10, JSON.stringify({ hlp0, hlp1 }));
+    const pre = await live();
+    await page.click('.pm-odhud [data-a="min"]'); await page.waitForTimeout(100);
+    const fold = await page.evaluate(() => { const h = document.querySelector('.pm-odhud'), r = h.getBoundingClientRect(), c = PRO.app.active().box.getBoundingClientRect(); return { pill: h.classList.contains('pill'), moved: h.classList.contains('moved'), low: r.bottom > c.bottom - 80, fig: getComputedStyle(h.querySelector('.pm-odhs')).display }; });
+    const aft = await live();
+    ok(`[${tag}] folding the panel leaves the plan and every line exactly as they were, and docks the pill at the bottom corner`, fold.pill && !fold.moved && fold.low && fold.fig === 'none' && aft.pl === pre.pl && aft.plan.risk === pre.plan.risk && aft.plan.stop === pre.plan.stop && aft.plan.qty === pre.plan.qty && JSON.stringify(aft.levels) === JSON.stringify(pre.levels), JSON.stringify({ fold, pl: [pre.pl, aft.pl] }));
+    await page.click('.pm-odhud .pm-odpill'); await page.waitForTimeout(100);
     await page.dblclick('.pm-odhud [data-a="mv"]'); await page.waitForTimeout(120);
-    const bk = await page.evaluate(() => ({ moved: document.querySelector('.pm-odhud').classList.contains('moved'), x: JSON.parse(localStorage.getItem('ek_pro_odmui') || '{}').x, min: document.querySelector('.pm-odhud').classList.contains('min') }));
-    ok(`[${tag}] folding keeps only the figures; a double tap on the grip puts the panel back in its place`, fold.min && fold.msg === 'none' && fold.fig !== 'none' && fold.saved === true && !bk.moved && bk.x == null && !bk.min, JSON.stringify({ fold, bk }));
+    const bk = await page.evaluate(() => ({ moved: document.querySelector('.pm-odhud').classList.contains('moved'), x: JSON.parse(localStorage.getItem('ek_pro_odmui') || '{}').x, pill: document.querySelector('.pm-odhud').classList.contains('pill') }));
+    ok(`[${tag}] the pill opens the panel again; a double tap on the grip puts it back in its place`, !bk.moved && bk.x == null && !bk.pill, JSON.stringify({ bk }));
     /* the plan drawn as a position: green from the average entry to the last target, red to the stop, from a candle to the right edge */
     const zone = () => page.evaluate(() => PRO.odmZone());
     const Zn = await zone();
@@ -1773,6 +1787,7 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
       if (phone) { await tap(S.box.l + (Z.x0 + Z.x1) / 2, S.box.t + (Z.top + Z.ya) / 2); await tdrag(hx, hy, dx, 0); } else await mdrag(hx, hy, dx, 0);
       const S2 = await st();
       ok(`[${tag}] dragging the handle on the right edge resizes the box and leaves its start and the levels as they were`, S2.Z && Math.abs((S2.Z.x1 - Z.x1) - dx) < 16 && Math.abs(S2.Z.x0 - Z.x0) < 2 && S2.Z.anchor === Z.anchor && S2.stop === S.stop && Math.abs(S2.from - S.from) < 0.5, JSON.stringify({ x1: Z.x1, x1b: S2.Z && S2.Z.x1, dx, x0: Z.x0, x0b: S2.Z && S2.Z.x0, f: [S.from, S2.from] }));
+      if (await page.$('.pm-odhud.pill')) { await page.click('.pm-odhud .pm-odpill'); await page.waitForTimeout(80); }
       const extT = await T('odExt');
       const eb = await page.evaluate(() => { const b = document.querySelector('.pm-odhud [data-a="ext"]'); if (!b) return null; const r = b.getBoundingClientRect(); return { t: b.title, p: b.getAttribute('aria-pressed'), x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; });
       ok(`[${tag}] the panel has an "extend to the right edge" button`, eb && eb.t === extT && eb.p === 'false' && eb.w >= (phone ? 28 : 22), JSON.stringify(eb));
