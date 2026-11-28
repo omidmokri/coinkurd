@@ -13,6 +13,10 @@
 "0f82d55655",
 "<b>Timeframe detik:</b> 1, 5, 10, 15, dan 30 detik serta timeframe kustom apa pun (7 detik, 45 menit, 3 jam…) hingga bulanan."
 ],
+"about.1797685764": [
+"1797685764",
+"<b>66 bahasa dan mata uang Anda sendiri:</b> ruang kerja dalam bahasa Kurdi, Persia, Arab, Inggris, dan 62 bahasa lainnya, masing-masing di alamatnya sendiri (/market/de/, /market/jp/ …); setiap koin Binance dalam mata uang Anda (euro, lira, rupee, yen, dan sekitar 150 lainnya), dihitung seperti toman dari kurs referensi harian, atau dari kurs Anda sendiri untuk satu tether atau satu dolar."
+],
 "about.21c406ffc0": [
 "21c406ffc0",
 "<b>Multi-chart:</b> 1 hingga 16 chart dalam satu layar, masing-masing dengan koin dan timeframe sendiri; sinkronkan simbol, timeframe, kursor silang, waktu, dan indikator."
@@ -1573,6 +1577,86 @@
 "c3328c39b0",
 "Teks"
 ],
+"edu_odAvg": [
+"d2ed006d54",
+"Harga rata-rata dari semua entry, dibobot berdasarkan ukuran."
+],
+"edu_odBest": [
+"e6cf76804a",
+"Hasil yang diperoleh rencana jika setiap target tercapai. R adalah hasil tersebut dibagi dengan risk."
+],
+"edu_odDAvg": [
+"e4f40f8a62",
+"Hasil rata-rata per percobaan, dalam R. Di atas 0 berarti memiliki keunggulan."
+],
+"edu_odDMed": [
+"d7c640eba7",
+"Hasil tengah: separuh percobaan lebih baik, separuh lebih buruk."
+],
+"edu_odDWin": [
+"25878c14c5",
+"Porsi percobaan masa lalu yang berakhir profit."
+],
+"edu_odIs": [
+"a8395fc330",
+"Bagian awal dari histori."
+],
+"edu_odKelly": [
+"d82d214535",
+"Ukuran taruhan yang menumbuhkan uang paling cepat, dikurangi seperempat demi keamanan."
+],
+"edu_odLiqDist": [
+"4dd03a550d",
+"Seberapa jauh likuidasi, dalam % dan panjang stop. Di bawah 1× stop tidak ada gunanya."
+],
+"edu_odLiqS": [
+"ba04210a20",
+"Seberapa mudah order book menerima ukuran Anda. Rendah berarti slippage nyata."
+],
+"edu_odMc95": [
+"e8280ec5c6",
+"Dalam 95% dari 2000 uji acak, kejatuhan dari puncak tetap berada di bawah ini."
+],
+"edu_odMcLoss": [
+"2dfe12f027",
+"Porsi uji acak yang berakhir di bawah saldo awal."
+],
+"edu_odOos": [
+"4fdc26df1c",
+"Bagian akhir dari histori, tidak digunakan untuk menilai rencana: pemeriksaan yang jujur."
+],
+"edu_odScore": [
+"1f9ad6f4d3",
+"Satu angka untuk keseluruhan rencana. Di atas 70 solid, di bawah 40 lemah."
+],
+"edu_odStopAt": [
+"c5400a65e2",
+"Harga di mana rencana mengakui bahwa posisinya salah dan melakukan exit."
+],
+"edu_odZone": [
+"65ead0aa0f",
+"Hanya entry hingga harga ini untuk menjaga reward to risk minimum Anda."
+],
+"edu_rcBE": [
+"a56f6b2e7c",
+"Harga di mana perdagangan tidak untung maupun rugi setelah dikurangi fee."
+],
+"edu_rcLiqS": [
+"a64d9e16fb",
+"Tempat exchange akan menutup paksa posisi. Perkiraan yang disederhanakan."
+],
+"edu_rcMargin": [
+"b7f67c46b1",
+"Uang yang dikunci exchange untuk menahan posisi."
+],
+"edu_rcMaxLoss": [
+"e4ac22dfdf",
+"Kerugian maksimum dari rencana ini pada stop, sudah termasuk fee dan slippage."
+],
+"edu_rcQty": [
+"c5291dc2d5",
+"Berapa banyak koin yang harus dibeli atau dijual agar stop merugi tepat sebesar risk Anda."
+],
 "emoEmojis": [
 "ac171aacfa",
 "Emoji"
@@ -1934,8 +2018,8 @@
 "70 indikator bawaan dengan pengaturannya, template siap pakai, dan lapisan Entekhab: postingan Coin_Kurd, sinyal Kurdistani, dan berita pada chart."
 ],
 "h_lang": [
-"37567dadd5",
-"Tombol bola dunia membuka 50 bahasa, masing-masing di alamatnya sendiri (/market/de/, /market/jp/ …). Workspace, daftar, dan peringatan Anda tetap sama di setiap bahasa."
+"476e6a1182",
+"Tombol bola dunia membuka 66 bahasa, masing-masing di alamatnya sendiri (/market/de/, /market/jp/ …). Workspace, daftar, dan peringatan Anda tetap sama di setiap bahasa."
 ],
 "h_lay": [
 "bfabae964e",
@@ -3765,13 +3849,37 @@
 "4d34373477",
 "Alert untuk setiap level"
 ],
+"odAltM": [
+"569bbd757e",
+"Market"
+],
+"odAltNote": [
+"c07a846dba",
+"Rencana dan risk yang sama selama sekitar jumlah candle yang sama. ★ adalah chart ini."
+],
+"odAltT": [
+"ce5827d3e9",
+"Koin dan timeframe lainnya"
+],
 "odAmb": [
 "7802cc464b",
 "Bar tidak jelas"
 ],
+"odAmbFixed": [
+"d69dd3c03d",
+"{n} kasus candle-sama direplay ulang dengan candle {tf} untuk melihat level mana yang lebih dulu tercapai. Masih belum jelas: {u} (stop terkena lebih dulu di sana)."
+],
+"odAmbKeep": [
+"b29f8da37f",
+"Ketika satu candle mencapai stop sekaligus target, stop diambil lebih dulu (kasus terburuk), karena candle yang lebih kecil tidak tersedia."
+],
 "odAmbTip": [
 "bb7b5e1048",
 "Bar tempat satu candle mencapai dua level. Candle tidak dapat menunjukkan mana yang tercapai lebih dulu, jadi yang lebih buruk yang diambil."
+],
+"odApplied": [
+"5593ba1051",
+"Diterapkan pada rencana"
 ],
 "odAt": [
 "1030b5c14f",
@@ -3833,6 +3941,18 @@
 "9cd499490a",
 "ODM"
 ],
+"odBudgetCut": [
+"4db242a792",
+"Risk dipotong ke {p}% (dari {q}%) agar stop tetap berada di dalam batas rugi hari ini."
+],
+"odBudgetHit": [
+"ebb37d62df",
+"Batas rugi hari ini sebesar {c}% sudah habis. Tidak ada risk baru hari ini: rencana tetap di nol."
+],
+"odChecking": [
+"010d0bfa4f",
+"Memeriksa candle yang lebih kecil dan histori pendanaan exchange…"
+],
 "odClearedAl": [
 "10dc663b4f",
 "{m} alert ODM dihapus."
@@ -3840,6 +3960,134 @@
 "odClearedBoth": [
 "2e93b431cb",
 "{n} level dan {m} alert ODM dihapus."
+],
+"odCol": [
+"96f95815fc",
+"Warna dan panel"
+],
+"odColDone": [
+"b41a939e1c",
+"Warna dan posisi panel kembali ke default."
+],
+"odColHint": [
+"9326e5176a",
+"Warna Anda untuk target dan stop, pada garis dan kotak. Seret ✥ pada panel untuk memindahkannya ke mana saja di chart; ketuk dua kali ✥ untuk mengembalikannya."
+],
+"odColReset": [
+"9d242fe13c",
+"Warna dan posisi default"
+],
+"odColSl": [
+"9e253470c8",
+"Stop"
+],
+"odColTp": [
+"d35260a00f",
+"Target"
+],
+"odConf": [
+"8f79a024e5",
+"Kepercayaan (0-100)"
+],
+"odConfBrier": [
+"9945498284",
+"Skor Brier {b} (0 sempurna, 0.25 tebakan koin)."
+],
+"odConfFew": [
+"2a3a756218",
+"{n} rencana dengan kepercayaan dan hasil. Diperlukan lima."
+],
+"odConfGot": [
+"b273fb2877",
+"Menang"
+],
+"odConfSaid": [
+"f105abd54a",
+"Anda bilang"
+],
+"odConfT": [
+"f4abb9447e",
+"Kalibrasi kepercayaan"
+],
+"odDAmb": [
+"b18f98e864",
+"{n} candle mencapai stop dan target secara bersamaan; stop diambil lebih dulu di sana."
+],
+"odDAvg": [
+"5f5718013f",
+"Rata-rata R"
+],
+"odDE_exits": [
+"98041defb4",
+"Setiap target"
+],
+"odDE_stop": [
+"c78fcdbd53",
+"Stop sebelum target apa pun"
+],
+"odDE_time": [
+"f3c26a5204",
+"Ditutup oleh jam pasir"
+],
+"odDE_timeout": [
+"d43944b3d6",
+"Masih open setelah {h} candle"
+],
+"odDE_tpStop": [
+"8a1b63d1a9",
+"Target, lalu stop atau break-even"
+],
+"odDE_trail": [
+"5b20595c1d",
+"Trailing stop"
+],
+"odDHEnds": [
+"0a7ff75f26",
+"Bagaimana trade berakhir"
+],
+"odDMed": [
+"ac6a66c90f",
+"Median R"
+],
+"odDN": [
+"597b1092b3",
+"Trade"
+],
+"odDNone": [
+"f3831854b2",
+"Histori tidak cukup untuk mengulangi rencana ini. Muat lebih banyak candle."
+],
+"odDNoneN": [
+"797c220ff3",
+"{n} tidak pernah terisi"
+],
+"odDNote": [
+"a95e50d81d",
+"Dari setiap candle, rencana dipindahkan ke penutupan candle tersebut (ukuran menjaga risk uang yang sama) dan dijalankan selama paling banyak {h} candle dengan fee, slippage, dan pendanaan; percobaan berikutnya dimulai dari tempat berakhirnya percobaan terakhir, sehingga trade tidak pernah tumpang tindih. Risiko Monte Carlo adalah {rp}% dari akun pada setiap trade. Masa lalu tidak menjanjikan masa depan."
+],
+"odDProb": [
+"826b07e8e3",
+"Peluang"
+],
+"odDWin": [
+"79bcb3dd18",
+"Win rate"
+],
+"odDayCap": [
+"6e36e54b65",
+"Batas rugi harian (%)"
+],
+"odDayLeft": [
+"84eb1ce8fe",
+"Sisa anggaran hari ini"
+],
+"odDayLost": [
+"9d92edb52b",
+"Rugi hari ini"
+],
+"odDistT": [
+"ff1f959e32",
+"Rencana diulang sepanjang histori"
 ],
 "odDragAt": [
 "6eb2b7cc85",
@@ -3953,6 +4201,10 @@
 "f80c25cfd5",
 "Semua exit"
 ],
+"odEnd_expired": [
+"ca982e9905",
+"Kadaluarsa sebelum entry"
+],
 "odEnd_flat": [
 "88d86b7721",
 "Ditutup"
@@ -3968,6 +4220,10 @@
 "odEnd_stop": [
 "9e253470c8",
 "Stop-loss"
+],
+"odEnd_time": [
+"58fcbeaf65",
+"Time exit"
 ],
 "odEnd_trail": [
 "5b20595c1d",
@@ -3989,9 +4245,17 @@
 "19172e9e47",
 "Entry"
 ],
+"odEv_expired": [
+"5a8c38edac",
+"Rencana kadaluarsa"
+],
 "odEv_stop": [
 "9e253470c8",
 "Stop-loss"
+],
+"odEv_time": [
+"58fcbeaf65",
+"Time exit"
 ],
 "odEv_trail": [
 "4c9c67fc6d",
@@ -4004,6 +4268,10 @@
 "odExitHint": [
 "a9498bb911",
 "Hingga 8 langkah. Masing-masing menutup porsi pada suatu harga, pada persentase dari rata-rata entry, atau pada kelipatan R."
+],
+"odExpN": [
+"10c578c8ed",
+"Kedaluwarsa rencana membatalkan {n} percobaan sebelum ada yang terisi."
 ],
 "odExt": [
 "a4b2498fcd",
@@ -4021,6 +4289,142 @@
 "cd67a03b67",
 "Posisi sekarang berjalan ke tepi kanan."
 ],
+"odF_alt": [
+"ce5827d3e9",
+"Koin dan timeframe lainnya"
+],
+"odF_budget": [
+"cd3ab840d6",
+"Anggaran rugi harian"
+],
+"odF_conf": [
+"f4abb9447e",
+"Kalibrasi kepercayaan"
+],
+"odF_crowd": [
+"c7e7ec218c",
+"Filter kerumunan pendanaan"
+],
+"odF_edu": [
+"1c7c49b86d",
+"Pelajari istilahnya"
+],
+"odF_emerg": [
+"27d1919a72",
+"Rencana pemindahan darurat"
+],
+"odF_expire": [
+"e0c2ed280a",
+"Kedaluwarsa rencana"
+],
+"odF_hour": [
+"a4111d4bad",
+"Time exit (jam pasir)"
+],
+"odF_hunt": [
+"0fc6cfadc6",
+"Peta stop-hunt"
+],
+"odF_journal": [
+"de0d1404f6",
+"Jurnal otomatis"
+],
+"odF_kelly": [
+"c7c8413952",
+"Risk Kelly fraksional"
+],
+"odF_liq": [
+"f4894da1b5",
+"Likuiditas dan slippage nyata"
+],
+"odF_liqc": [
+"d6579e4dc0",
+"Target pada klaster likuidasi"
+],
+"odF_lvl": [
+"af7a71eeb1",
+"Memori level"
+],
+"odF_mae": [
+"0491dd0bfa",
+"Stop berbasis data (MAE)"
+],
+"odF_mem": [
+"771d89d67a",
+"Memori perilaku"
+],
+"odF_mtf": [
+"9ab7cbd2b8",
+"Persetujuan timeframe"
+],
+"odF_news": [
+"3eef56ba5e",
+"Peringatan berita"
+],
+"odF_regime": [
+"44f3783aa4",
+"Peta rezim market"
+],
+"odF_regret": [
+"d35b00dfb6",
+"Faktor penyesalan"
+],
+"odF_scale": [
+"f94485a930",
+"Entry berskala cerdas"
+],
+"odF_score": [
+"8885819be0",
+"Skor kualitas rencana"
+],
+"odF_split": [
+"2129caf43a",
+"Pengoptimal pembagian target"
+],
+"odF_stress": [
+"b9032d483b",
+"Uji stres crash"
+],
+"odF_struct": [
+"f4d2a973b2",
+"Filter struktur market"
+],
+"odF_trend": [
+"44a07872cc",
+"Filter tren"
+],
+"odF_twin": [
+"551f9dac2d",
+"Kembaran negatif"
+],
+"odF_vol": [
+"238767dabb",
+"Filter noise (ATR)"
+],
+"odF_volu": [
+"ebb30a6838",
+"Filter volume dan VWAP"
+],
+"odF_whatif": [
+"dd17b9f129",
+"Bagaimana jika saya masuk saat itu?"
+],
+"odF_zone": [
+"f16caa6fee",
+"Zona entry"
+],
+"odFeatHint": [
+"7c0964efe1",
+"Alat yang dicentang berfungsi dan hasilnya masuk ke dalam angka: risk, pengujian, Monte Carlo. Jika tidak dicentang, tidak ada yang berubah."
+],
+"odFeatT": [
+"0d3a60841b",
+"Alat: centang untuk menggunakan"
+],
+"odFew": [
+"b4ecc83d28",
+"Hanya {n} trade: terlalu sedikit untuk kesimpulan yang kuat (30 atau lebih lebih baik). Muat lebih banyak histori atau gunakan timeframe yang lebih kecil."
+],
 "odFillNote": [
 "c87b4a2a0a",
 "Rata-rata sejauh ini: rata-rata entry Anda setelah langkah ini terisi. Kerugian di SL: apa yang Anda rugikan jika stop-loss tersentuh tepat setelah langkah ini terisi, termasuk biaya transaksi dan slippage."
@@ -4029,13 +4433,217 @@
 "b9cade220e",
 "Entry terisi"
 ],
+"odFiltH": [
+"d7decf1aa2",
+"Filter"
+],
+"odFiltNote": [
+"52dd5149aa",
+"Setiap filter melewati awal waktu saat memberikan peringatan, pada pengujian yang sama, dibagi pada tanggal yang sama. Filter dihitung membantu hanya jika menaikkan rata-rata R in-sample dan out-of-sample sebesar 0.05R atau lebih dengan setidaknya 20 trade out-of-sample. Kerumunan diuji pada histori pendanaan; open interest ditampilkan untuk hari ini saja."
+],
+"odFiltNowH": [
+"e3b8204056",
+"Sekarang"
+],
+"odFiltNowW": [
+"32b2ab623a",
+"Saat ini peringatan ini aktif: {l}"
+],
+"odFiltOn": [
+"9bfc9a1a90",
+"Filter yang dicentang melewati awal waktu yang diperingatkan: {l}"
+],
+"odFiltT": [
+"abb1e2e343",
+"Filter: apakah benar-benar membantu?"
+],
+"odFiltVH": [
+"7f6e5a6efa",
+"Keputusan"
+],
+"odFiltV_few": [
+"a0b9acbfe4",
+"Terlalu sedikit trade"
+],
+"odFiltV_helps": [
+"8fe0af9ac5",
+"Membantu"
+],
+"odFiltV_na": [
+"d802d232a8",
+"Tidak ada data"
+],
+"odFiltV_no": [
+"b83a0240da",
+"Tidak membantu"
+],
+"odFiltWithH": [
+"24e046f7ee",
+"R out-of-sample: dengan · tanpa"
+],
+"odFilt_crowd": [
+"91a7e26b8e",
+"Kerumunan pendanaan"
+],
+"odFilt_struct": [
+"9196fcd376",
+"Stop di belakang struktur market"
+],
+"odFilt_trend": [
+"ee44d57730",
+"Tren (EMA 200 + ADX/DI)"
+],
+"odFilt_vol": [
+"eea805ffdb",
+"Stop di luar 1 ATR (noise)"
+],
+"odFilt_volu": [
+"986b4e9ddb",
+"Volume dan VWAP"
+],
 "odFromStart": [
 "fe112c8cee",
 "langsung saat ini"
 ],
+"odFtip_budget": [
+"35e2a3c46a",
+"Membatasi risiko pada sisa batas rugi hari ini, dan menghentikan rencana saat batas tersebut habis."
+],
+"odFtip_conf": [
+"739f07f836",
+"Membandingkan keyakinan yang Anda berikan pada setiap rencana dengan apa yang terjadi, khusus di browser ini."
+],
+"odFtip_crowd": [
+"c8a64139c6",
+"Melewatkan awal posisi di mana pendanaan berada di 20% teratas untuk posisi long (20% terbawah untuk short): sisi yang terlalu ramai."
+],
+"odFtip_edu": [
+"70809d6522",
+"Menambahkan garis pendek di bawah setiap angka mengenai artinya."
+],
+"odFtip_emerg": [
+"2cb5c93cf6",
+"Dampak pergerakan mendadak sebesar X% pada posisi penuh, dan tindakan yang harus dilakukan saat itu."
+],
+"odFtip_expire": [
+"0990cbbe15",
+"Membatalkan rencana jika, sebelum tereksekusi, sebuah candle ditutup melewati stop atau melewati target pertama. Memasuki uji coba."
+],
+"odFtip_hour": [
+"41459c180a",
+"Menutup sisa posisi setelah N candle jika tidak ada target yang tercapai. Memasuki uji coba dan rencana."
+],
+"odFtip_hunt": [
+"3b780a1a46",
+"Menghitung wick yang menembus stop Anda dan ditutup kembali: tempat stop diburu."
+],
+"odFtip_journal": [
+"d75d12f403",
+"Menyimpan setiap rencana yang disimpan beserta gambar chart dan alasan Anda, khusus di browser ini, dengan laporan bulanan."
+],
+"odFtip_kelly": [
+"3040c6e28b",
+"Menggunakan seperempat dari risiko Kelly dalam Monte Carlo, hanya ketika out-of-sample bertahan dan terdapat 30 trade."
+],
+"odFtip_liq": [
+"e0214ab58c",
+"Membaca order book dan memasukkan slippage riil dari ukuran posisi Anda ke dalam rencana."
+],
+"odFtip_liqc": [
+"43ba153596",
+"Klaster likuidasi estimasi dari trader lain; target di dekat klaster ditawari pergerakan ke arahnya."
+],
+"odFtip_lvl": [
+"54c21a8f3d",
+"Menemukan level di mana harga berbalik secara berulang; target yang berada tepat di belakang level ditawari pergerakan tepat sebelum level tersebut."
+],
+"odFtip_mae": [
+"011e3f834c",
+"Stop yang dibutuhkan oleh trade pemenang Anda: seberapa jauh harga berlawanan sebelum akhirnya menang."
+],
+"odFtip_mem": [
+"2f591f97be",
+"Memberitahu Anda bagaimana kinerja rencana masa lalu Anda dengan titik lemah yang sama, khusus di browser ini."
+],
+"odFtip_mtf": [
+"49777b9010",
+"Tren pada timeframe ini dan dua timeframe di atasnya, serta berapa banyak yang sejalan dengan posisi Anda."
+],
+"odFtip_news": [
+"0aabab77e0",
+"Memperingatkan berita berdampak tinggi AS dalam rentang waktu rencana."
+],
+"odFtip_regime": [
+"42a6630853",
+"Hasil masa lalu rencana di setiap rezim: tren naik, turun, atau konsolidasi, volatilitas tinggi atau rendah."
+],
+"odFtip_regret": [
+"495df6b44d",
+"Membandingkan hasil yang akan didapat jika rencana yang ditutup diikuti dibandingkan dengan apa yang sebenarnya Anda lakukan."
+],
+"odFtip_scale": [
+"95bd256eb7",
+"Seberapa besar kemungkinan setiap entry tercapai, berdasarkan riwayat, dan porsi saham yang mengikuti peluang tersebut."
+],
+"odFtip_score": [
+"f7ed175cfc",
+"Satu angka dari 0 hingga 100 untuk rencana: rasio reward terhadap risk, out-of-sample R, ketahanan, ukuran sampel, filter, likuidasi, kembar."
+],
+"odFtip_split": [
+"a669474374",
+"Mencoba setiap pembagian porsi target dalam langkah 10% dan menampilkan yang terbaik, yang diuji secara out-of-sample."
+],
+"odFtip_stress": [
+"23a894ebcc",
+"Rencana Anda terhadap candle terburuk di chart ini, termasuk gap."
+],
+"odFtip_struct": [
+"6eb1d2656c",
+"Melewatkan awal posisi di mana stop tidak berada di luar swing low (atau swing high untuk short) 20 candle terakhir."
+],
+"odFtip_trend": [
+"e55bd96e86",
+"Melewatkan awal uji coba yang melawan tren EMA 200, atau saat ADX di bawah 20 atau DMI menunjuk ke arah sebaliknya."
+],
+"odFtip_twin": [
+"93488109a0",
+"Rencana yang sama ke arah berlawanan. Jika kembarannya menghasilkan hal yang sama, arah Anda tidak memberikan nilai tambah."
+],
+"odFtip_vol": [
+"e918f0c739",
+"Melewatkan awal posisi di mana stop lebih dekat dari satu ATR, di dalam noise normal."
+],
+"odFtip_volu": [
+"c2efba1246",
+"Melewatkan awal posisi dengan volume di bawah rata-rata 20 candle atau di sisi yang salah dari VWAP 20 candle."
+],
+"odFtip_whatif": [
+"30d5d84b41",
+"Menjalankan rencana dari tanggal yang Anda pilih, pada riwayat riil."
+],
+"odFtip_zone": [
+"c032e090b7",
+"Seberapa jauh harga dapat bergerak sebelum entry dan tetap memberikan reward terhadap risk minimum Anda."
+],
 "odFund": [
 "44fad8f1d2",
 "Funding (+ diterima, − dibayar)"
+],
+"odFundPaid": [
+"9b3b340ed0",
+"Pendanaan dibayar"
+],
+"odFundSrc_binance": [
+"a67a43ac08",
+"Pendanaan: tingkat riil yang dibebankan Binance Futures pada setiap waktu pendanaan."
+],
+"odFundSrc_bybit": [
+"fa6b692150",
+"Pendanaan: tingkat riil yang dibebankan Bybit pada setiap waktu pendanaan."
+],
+"odFundSrc_form": [
+"0840617cd3",
+"Pendanaan: tingkat tetap dari formulir, pada setiap interval pendanaan (riwayat exchange tidak memberikan data)."
 ],
 "odGBuild": [
 "e2a08aa341",
@@ -4061,6 +4669,10 @@
 "8aa7d50c3e",
 "Pandu saya, langkah demi langkah"
 ],
+"odH": [
+"aa2f0018b4",
+"Maksimum candle per trade (ulang uji)"
+],
 "odHEnds": [
 "5cbaf8a928",
 "Setiap skenario akhir (semua entry terisi)"
@@ -4081,6 +4693,10 @@
 "e0eb5bd64c",
 "Sembunyikan dari chart"
 ],
+"odHold": [
+"497943808e",
+"Bagian out-of-sample mempertahankan tanda yang sama dan setidaknya setengah dari rata-rata R in-sample, sehingga hasilnya tidak sekadar disesuaikan dengan masa lalu."
+],
 "odHow": [
 "c54859aa22",
 "Bagaimana ini berakhir"
@@ -4089,9 +4705,29 @@
 "19172e9e47",
 "Entry"
 ],
+"odHudHelp": [
+"2f6812d14c",
+"Fungsi panel ini"
+],
+"odHudMax": [
+"5c6b6965dc",
+"Bentangkan panel"
+],
+"odHudMin": [
+"4c9e047c17",
+"Ciutkan panel"
+],
+"odHudMove": [
+"568f4cbc99",
+"Pindahkan panel (ketuk dua kali untuk mengembalikannya)"
+],
 "odHudOpen": [
 "b7b747a7cf",
 "Buka ODM"
+],
+"odHudPosReset": [
+"f99d519547",
+"Panel sudah kembali ke tempatnya."
 ],
 "odHudS": [
 "9e253470c8",
@@ -4105,6 +4741,62 @@
 "61ad50a9b9",
 "Target"
 ],
+"odHunt": [
+"3fd953ad68",
+"Perburuan stop di stop Anda"
+],
+"odHuntTip": [
+"d300a3c2bc",
+"Candle dari 300 candle terakhir yang wick-nya menembus stop Anda dan ditutup kembali di sisi Anda."
+],
+"odHuntW": [
+"3920c044eb",
+"{n} wick menembus stop ini dan ditutup kembali, yang terdalam ke {p}. Stop di luar batas tersebut lebih aman dari perburuan stop."
+],
+"odIs": [
+"3d35e2453b",
+"In-sample (70% pertama)"
+],
+"odJrMonth": [
+"082bc378cd",
+"Bulan"
+],
+"odJrNone": [
+"df0d7abca1",
+"Belum ada rencana tersimpan pada koin ini. Centang jurnal, lalu simpan rencana."
+],
+"odJrNote": [
+"8181de5dd2",
+"Disimpan di browser ini saja. Hasil dijalankan pada chart ini sejak waktu setiap rencana disimpan."
+],
+"odJrPlans": [
+"cf2e5f26fe",
+"Rencana"
+],
+"odJrT": [
+"57d7f743bb",
+"Jurnal"
+],
+"odJrWL": [
+"528ff4855e",
+"Menang / kalah"
+],
+"odKelly": [
+"8aa861f667",
+"Risiko yang disarankan (¼ Kelly)"
+],
+"odKellyNo": [
+"f51be18cb8",
+"Tidak ada saran: belum ada keunggulan yang terbukti"
+],
+"odKellyTip": [
+"ea894005e5",
+"Kelly Penuh {k}% dari {w}% kemenangan pada {b}:1. Seperempat darinya, maksimal 2%, dan hanya ketika bagian out-of-sample bertahan."
+],
+"odKellyUsed": [
+"ff871817ba",
+"Monte Carlo menggunakan risiko Kelly sebesar {p}%."
+],
 "odLAvg": [
 "97e77871b5",
 "rata-rata"
@@ -4116,6 +4808,42 @@
 "odLTrail": [
 "bc39eaf623",
 "Awal trailing"
+],
+"odLiqDist": [
+"18f25a3d69",
+"Jarak likuidasi"
+],
+"odLiqDistTip": [
+"b964c0de64",
+"Seberapa jauh estimasi likuidasi yang disederhanakan dari entry rata-rata, dalam % dan dalam jarak stop. Di bawah 1× berarti likuidasi terjadi sebelum stop."
+],
+"odLiqNo": [
+"255c68d19d",
+"Tidak ada order book untuk koin ini"
+],
+"odLiqS": [
+"76a3e625b1",
+"Likuiditas"
+],
+"odLiqThin": [
+"1348427d81",
+"Order book terlalu tipis untuk mengeksekusi ukuran ini pada harga market. Bagi ukurannya atau kurangi ukurannya."
+],
+"odLiqTip": [
+"c805cbeb8a",
+"Order book spot Binance saat ini: slippage dari eksekusi ukuran penuh Anda pada harga market. 100 = tidak ada, 0 = 1% atau lebih."
+],
+"odLiqcAt": [
+"7a420cf86f",
+"{tp} berada di dekat klaster likuidasi estimasi pada {to} (kekuatan {w}%). Harga cenderung mencapai titik-titik ini."
+],
+"odLiqcNone": [
+"872abb47a5",
+"Tidak ada target yang berada di dekat klaster likuidasi estimasi."
+],
+"odLiqcNote": [
+"ae3d4c4ed2",
+"Klaster diestimasi dari harga terkini, volume, dan leverage umum, bukan dari data exchange."
 ],
 "odLossIf": [
 "9f9abd5a30",
@@ -4129,17 +4857,141 @@
 "8a983821d2",
 "Rugi pada SL"
 ],
+"odLvlNone": [
+"ecf8fe3e70",
+"Tidak ada target yang berada tepat di belakang level kuat ({n} level digunakan 3 kali atau lebih)."
+],
+"odLvlNudge": [
+"6c791720b7",
+"{tp} berada tepat di belakang level di mana harga berbalik sebanyak {t} kali ({lv}). Disarankan: {to}."
+],
+"odMaeDone": [
+"0baa66be86",
+"Stop diset ke {p}"
+],
+"odMaeFew": [
+"c49e057800",
+"Trade pemenang terlalu sedikit ({n}) untuk stop berbasis data."
+],
+"odMaeS": [
+"e03757aed7",
+"Stop berbasis data"
+],
+"odMaeT": [
+"fcbe68a95f",
+"Stop dari posisi pemenang Anda (MAE)"
+],
+"odMaeTip": [
+"508cfff956",
+"90% dari {n} pemenang mengalami pergerakan melawan paling banyak {p}R sebelum menang; stop ini 10% di luar batas tersebut."
+],
+"odMaeUse": [
+"a1524c4640",
+"Gunakan stop ini"
+],
+"odMc95": [
+"ba1fd78b24",
+"Kasus buruk (95%)"
+],
+"odMcLoss": [
+"ed29137e92",
+"Peluang berakhir rugi"
+],
+"odMcMed": [
+"0d2e9aed85",
+"Drawdown tipikal"
+],
+"odMcT": [
+"ce749f4f95",
+"Monte Carlo (2.000 order acak dari trade ini)"
+],
+"odMcWorst": [
+"9d3c025b29",
+"Drawdown terburuk"
+],
+"odMemLine": [
+"618bea7afe",
+"{n} rencana terakhir Anda di sini dengan {f}: {w} menang. Layak dilihat kembali."
+],
+"odMemNone": [
+"2d7c400cd0",
+"Belum ada rencana tersimpan di sini. Simpan rencana untuk membangun memori ini."
+],
+"odMemOk": [
+"5f5608890c",
+"Tidak ada titik lemah berulang pada rencana masa lalu Anda di sini."
+],
+"odMem_against": [
+"f046ad014a",
+"trade melawan tren"
+],
+"odMem_noise": [
+"7321c76932",
+"stop di bawah 1 ATR"
+],
 "odMore": [
 "e4cd862519",
 "Funding, dan hasil pada harga berapa pun"
+],
+"odMtf": [
+"18813d542c",
+"Kesesuaian dengan posisi Anda"
+],
+"odMtfDn": [
+"bf93e5ce8b",
+"Turun"
+],
+"odMtfNote": [
+"6d36d74173",
+"Tren: close melawan EMA 200, dengan DMI menunjuk ke arah yang sama."
+],
+"odMtfRange": [
+"a16c5bbe4b",
+"Konsolidasi"
+],
+"odMtfT": [
+"9ab7cbd2b8",
+"Kesesuaian timeframe"
+],
+"odMtfTf": [
+"85decb73d1",
+"Timeframe"
+],
+"odMtfTr": [
+"dae07c6ee8",
+"Tren"
+],
+"odMtfUp": [
+"2038bdec92",
+"Naik"
+],
+"odNewsNo": [
+"7425cc2f91",
+"Kalender berita tidak dapat dibaca saat ini."
+],
+"odNewsNone": [
+"3235ef16c1",
+"Tidak ada berita berdampak tinggi AS dalam {h} candle berikutnya."
+],
+"odNewsW": [
+"be9b902eb7",
+"{n} berita berdampak tinggi dalam {h} candle berikutnya: {l}. Spread melebar dan stop mengalami slippage di sekitarnya."
 ],
 "odNoBars": [
 "512041531e",
 "Tidak cukup bar yang ditutup pada chart ini."
 ],
+"odNoHold": [
+"9f1446172b",
+"Bagian out-of-sample berkinerja jauh lebih buruk daripada bagian in-sample. Rencana mungkin disesuaikan secara berlebihan (overfitted) pada rentang riwayat ini, jadi jangan percaya pada rata-ratanya."
+],
 "odNote": [
 "757cb878a7",
 "Alat perencanaan: ini tidak menempatkan order dan bukan nasihat. Harga dalam satuan chart. Likuidasi adalah estimasi yang disederhanakan."
+],
+"odOI": [
+"ba12979c00",
+"Open interest, 24 jam terakhir: {p}"
 ],
 "odO_atr": [
 "e3ea806c1a",
@@ -4168,6 +5020,10 @@
 "odO_short": [
 "0fe7d82f25",
 "Short"
+],
+"odOos": [
+"77aaa44602",
+"Out-of-sample (30% terakhir)"
 ],
 "odOpenNow": [
 "309ae4fd1a",
@@ -4209,6 +5065,78 @@
 "8544a47725",
 "Profit"
 ],
+"odRegBad": [
+"932f8ac53b",
+"Sekarang: {r}. Pada rezim ini rencana mengalami rata-rata kerugian ({a}R dari {n} trade). Pikirkan kembali."
+],
+"odRegFew": [
+"687f5a2838",
+"Terlalu sedikit trade pada rezim hari ini untuk menilainya. ★ adalah saat ini."
+],
+"odRegGood": [
+"ca525f59df",
+"Sekarang: {r}. Pada rezim ini rencana menghasilkan rata-rata {a}R dari {n} trade."
+],
+"odRegH": [
+"0b655e2471",
+"Rezim"
+],
+"odRegT": [
+"44f3783aa4",
+"Peta rezim pasar"
+],
+"odReg_downHi": [
+"3baff281ca",
+"Tren turun, volatilitas tinggi"
+],
+"odReg_downLo": [
+"8e1fa32a52",
+"Tren turun, volatilitas rendah"
+],
+"odReg_rangeHi": [
+"c5d2838963",
+"Konsolidasi, volatilitas tinggi"
+],
+"odReg_rangeLo": [
+"17b567a459",
+"Konsolidasi, volatilitas rendah"
+],
+"odReg_upHi": [
+"210fc6a417",
+"Tren naik, volatilitas tinggi"
+],
+"odReg_upLo": [
+"6a782a6015",
+"Tren naik, volatilitas rendah"
+],
+"odRegret": [
+"277e934fc3",
+"Anda vs rencana"
+],
+"odRegretBad": [
+"27894ac267",
+"Mengikuti rencana akan menghasilkan {g}R lebih banyak per trade secara rata-rata."
+],
+"odRegretFew": [
+"ea75d295c5",
+"{n} rencana tertutup dengan harga exit dan entri jurnal. Diperlukan tiga rencana."
+],
+"odRegretN": [
+"c01e7b8942",
+"Lebih buruk dari rencana"
+],
+"odRegretOk": [
+"e21bf1ab8d",
+"Hasil Anda kurang lebih sama dengan rencana, atau lebih baik."
+],
+"odRegretT": [
+"d35b00dfb6",
+"Faktor regret"
+],
+"odRegretTip": [
+"8d41135dc3",
+"R riil Anda dikurangi R rencana, secara rata-rata, untuk rencana yang ditutup."
+],
 "odRemove": [
 "d8b9bdb3bb",
 "Hapus posisi dari grafik"
@@ -4225,6 +5153,10 @@
 "8dca1dc79e",
 "Level tersebut tidak sesuai dengan rencana, jadi kembali ke posisi semula:"
 ],
+"odRrMin": [
+"991b0ef3d8",
+"Reward terhadap risk minimum"
+],
 "odRun": [
 "b1b392607d",
 "Jalankan"
@@ -4240,6 +5172,26 @@
 "odSave": [
 "0eee2d3fa4",
 "Simpan ke papan risiko"
+],
+"odSc_filt": [
+"96e578211a",
+"Filter"
+],
+"odSc_holds": [
+"b1c8168d6a",
+"Bertahan"
+],
+"odSc_liq": [
+"0014ab3d15",
+"Likuidasi"
+],
+"odSc_n": [
+"58fabfa708",
+"Sampel"
+],
+"odSc_oos": [
+"9238bb6a3d",
+"Out of sample"
 ],
 "odSc_rr": [
 "c04b2d3e05",
@@ -7830,8 +8782,8 @@
 "Workspace ini memerlukan JavaScript."
 ],
 "seo.ogd": [
-"f4fb507c2c",
-"Setiap koin Binance dalam mata uang Anda sendiri; hingga 16 chart, 17 tipe chart, 70 indikator, replay, backtest, alert, dan kalender ekonomi — gratis, dalam 50 bahasa."
+"98e4e78d60",
+"Setiap koin Binance dalam mata uang Anda sendiri; hingga 16 chart, 17 jenis chart, 70 indikator, replay, backtest, peringatan, dan kalender ekonomi — gratis, dalam 66 bahasa."
 ],
 "seo.ogt": [
 "260e25d01e",

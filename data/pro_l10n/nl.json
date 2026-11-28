@@ -4049,9 +4049,141 @@
 "fe112c8cee",
 "direct"
 ],
+"odFtip_budget": [
+"35e2a3c46a",
+"Beperkt het risico tot wat er over is van het verlieslimiet van vandaag, en stopt het plan wanneer dit op is."
+],
+"odFtip_conf": [
+"739f07f836",
+"Vergeleken met wat er is gebeurd, vergelijkt dit het vertrouwen dat je elk plan geeft, alleen in deze browser."
+],
+"odFtip_crowd": [
+"c8a64139c6",
+"Slaat starts over waarbij funding in de top 20% staat voor een long (bodem 20% voor een short): een crowded kant."
+],
+"odFtip_edu": [
+"70809d6522",
+"Voegt een korte regel toe onder elk cijfer over wat het betekent."
+],
+"odFtip_emerg": [
+"2cb5c93cf6",
+"Wat een plotselinge beweging van X% doet met de volledige positie, en wat je dan moet doen."
+],
+"odFtip_expire": [
+"0990cbbe15",
+"Annuleert het plan als, vóór enige uitvoering, een candle sluit voorbij de stop of voorbij het eerste target. Gaat de test in."
+],
+"odFtip_hour": [
+"41459c180a",
+"Sluit wat er over is na N candles als er geen target is geraakt. Gaat de test en het plan in."
+],
+"odFtip_hunt": [
+"3b780a1a46",
+"Telt de wicks die door je stop gingen en terug sluiten: waar stops gehunt worden."
+],
+"odFtip_journal": [
+"d75d12f403",
+"Bewaart elk opgeslagen plan met een grafiekafbeelding en je reden, alleen in deze browser, met een maandelijks rapport."
+],
+"odFtip_kelly": [
+"3040c6e28b",
+"Gebruikt een kwart van het Kelly-risico in de Monte Carlo, alleen wanneer out-of-sample standhoudt en er 30 trades zijn."
+],
+"odFtip_liq": [
+"e0214ab58c",
+"Leest het orderboek en zet de echte slippage van je grootte in het plan."
+],
+"odFtip_liqc": [
+"43ba153596",
+"Geschatte liquidatieclusters van andere traders; een target nabij een cluster krijgt een beweging ernaartoe aangeboden."
+],
+"odFtip_lvl": [
+"54c21a8f3d",
+"Vindt de niveaus waar de prijs keer op keer omkeerde; een target net achter een niveau krijgt een beweging aangeboden tot net ervoor."
+],
+"odFtip_mae": [
+"011e3f834c",
+"De stop die je winnende trades nodig hadden: hoe ver ze tegen je integen voordat ze wonnen."
+],
+"odFtip_mem": [
+"2f591f97be",
+"Vertelt hoe je eerdere plannen met dezelfde zwakke plek presteerden, alleen in deze browser."
+],
+"odFtip_mtf": [
+"49777b9010",
+"De trend op deze timeframe en de volgende twee daarboven, en hoeveel er overeenkomen met jouw kant."
+],
+"odFtip_news": [
+"0aabab77e0",
+"Waarschuwt voor Amerikaanse nieuwsberichten met grote impact binnen het tijdvenster van het plan."
+],
+"odFtip_regret": [
+"495df6b44d",
+"Vergeleken met wat je werkelijk deed, vergelijkt dit wat je gesloten plannen hadden opgeleverd als ze waren gevolgd."
+],
+"odFtip_scale": [
+"95bd256eb7",
+"Hoe waarschijnlijk het is dat elke entry wordt bereikt, op basis van historie, en deelt de shares die die kansen volgen."
+],
+"odFtip_score": [
+"f7ed175cfc",
+"Één getal van 0 tot 100 voor het plan: reward-to-risk, out-of-sample R, robuustheid, samplegrootte, filters, liquidatie, twin."
+],
+"odFtip_split": [
+"a669474374",
+"Probeert elke opsplitsing van de shares van de targets in stappen van 10% en toont de beste, gecontroleerd out-of-sample."
+],
+"odFtip_stress": [
+"23a894ebcc",
+"Jouw plan tegen de slechtste candles van deze grafiek, inclusief gaps."
+],
+"odFtip_struct": [
+"6eb1d2656c",
+"Slaat starts over waarbij de stop niet voorbij de swing low (of swing high voor een short) van de laatste 20 candles ligt."
+],
+"odFtip_trend": [
+"e55bd96e86",
+"Slaat teststarts over tegen de EMA 200-trend in, of waar ADX onder de 20 is of DI de andere kant op wijst."
+],
+"odFtip_twin": [
+"93488109a0",
+"Hetzelfde plan in de tegenovergestelde richting. Als de twin het net zo goed doet, voegt jouw richting niets toe."
+],
+"odFtip_vol": [
+"e918f0c739",
+"Slaat starts over waarbij de stop dichterbij is dan één ATR, binnen de normale ruis."
+],
+"odFtip_volu": [
+"c2efba1246",
+"Slaat starts over met volume onder het 20-candle gemiddelde of aan de verkeerde kant van de 20-candle VWAP."
+],
+"odFtip_whatif": [
+"30d5d84b41",
+"Loopt het plan door vanaf een datum die je kiest, op echte historie."
+],
+"odFtip_zone": [
+"c032e090b7",
+"Hoe ver de prijs kan lopen voor de entry en nog steeds je minimale reward-to-risk kan opleveren."
+],
 "odFund": [
 "44fad8f1d2",
 "Funding (+ ontvangen, − betaald)"
+],
+"odFundPaid": [
+"9b3b340ed0",
+"Betaalde funding"
+],
+"odFundSrc_binance": [
+"a67a43ac08",
+"Funding: de echte tarieven die Binance Futures in rekening bracht op elk fundingtijdstip."
+],
+"odFundSrc_bybit": [
+"fa6b692150",
+"Funding: de echte tarieven die Bybit in rekening bracht op elk fundingtijdstip."
+],
+"odFundSrc_form": [
+"0840617cd3",
+"Funding: het vaste tarief uit het formulier, bij elk fundinginterval (de historie van de exchange gaf geen antwoord)."
 ],
 "odGBuild": [
 "e2a08aa341",
@@ -4077,6 +4209,10 @@
 "8aa7d50c3e",
 "Begeleid me, stap voor stap"
 ],
+"odH": [
+"aa2f0018b4",
+"Max candles per trade (herhaal test)"
+],
 "odHEnds": [
 "5cbaf8a928",
 "Elke uitkomst (alle entries gevuld)"
@@ -4097,6 +4233,10 @@
 "e0eb5bd64c",
 "Verberg van grafiek"
 ],
+"odHold": [
+"497943808e",
+"Het out-of-sample gedeelte behoudt hetzelfde teken en ten minste de helft van het in-sample gemiddelde R, zodat het resultaat niet alleen is gefit op het verleden."
+],
 "odHow": [
 "c54859aa22",
 "Hoe het eindigt"
@@ -4105,9 +4245,29 @@
 "19172e9e47",
 "Entry"
 ],
+"odHudHelp": [
+"2f6812d14c",
+"Wat dit paneel doet"
+],
+"odHudMax": [
+"5c6b6965dc",
+"Vouw het paneel uit"
+],
+"odHudMin": [
+"4c9e047c17",
+"Vouw het paneel in"
+],
+"odHudMove": [
+"568f4cbc99",
+"Verplaats het paneel (dubbeltik om terug te zetten)"
+],
 "odHudOpen": [
 "b7b747a7cf",
 "Open ODM"
+],
+"odHudPosReset": [
+"f99d519547",
+"Het paneel staat weer op zijn plek."
 ],
 "odHudS": [
 "9e253470c8",
@@ -4121,6 +4281,62 @@
 "61ad50a9b9",
 "Target"
 ],
+"odHunt": [
+"3fd953ad68",
+"Stop hunts bij je stop"
+],
+"odHuntTip": [
+"d300a3c2bc",
+"Candles van de laatste 300 waarvan de wick door je stop ging en aan jouw kant terug closede."
+],
+"odHuntW": [
+"3920c044eb",
+"{n} wicks gingen door deze stop en sloten terug, de diepste naar {p}. Een stop daarbuiten is veiliger voor hunts."
+],
+"odIs": [
+"3d35e2453b",
+"In-sample (eerste 70%)"
+],
+"odJrMonth": [
+"082bc378cd",
+"Maand"
+],
+"odJrNone": [
+"df0d7abca1",
+"Nog geen opgeslagen plannen op deze coin. Vink het journal aan en sla dan een plan op."
+],
+"odJrNote": [
+"8181de5dd2",
+"Wordt alleen in deze browser bewaard. Resultaten worden op deze grafiek doorgelopen vanaf het moment dat elk plan werd opgeslagen."
+],
+"odJrPlans": [
+"cf2e5f26fe",
+"Plannen"
+],
+"odJrT": [
+"57d7f743bb",
+"Journal"
+],
+"odJrWL": [
+"528ff4855e",
+"Gewonnen / verloren"
+],
+"odKelly": [
+"8aa861f667",
+"Voorgesteld risico (¼ Kelly)"
+],
+"odKellyNo": [
+"f51be18cb8",
+"Geen voorstel: nog geen bewezen edge"
+],
+"odKellyTip": [
+"ea894005e5",
+"Volle Kelly {k}% van {w}% wins bij {b}:1. Een kwart daarvan, maximaal 2%, en alleen wanneer het out-of-sample gedeelte standhoudt."
+],
+"odKellyUsed": [
+"ff871817ba",
+"De Monte Carlo gebruikt het Kelly-risico van {p}%."
+],
 "odLAvg": [
 "97e77871b5",
 "gem."
@@ -4132,6 +4348,42 @@
 "odLTrail": [
 "bc39eaf623",
 "Trail start"
+],
+"odLiqDist": [
+"18f25a3d69",
+"Liquidatie-afstand"
+],
+"odLiqDistTip": [
+"b964c0de64",
+"Hoe ver de vereenvoudigde geschatte liquidatie van de gemiddelde entry is, in % en in stopafstanden. Onder 1× betekent dat deze voor de stop komt."
+],
+"odLiqNo": [
+"255c68d19d",
+"Geen orderboek voor deze coin"
+],
+"odLiqS": [
+"76a3e625b1",
+"Liquiditeit"
+],
+"odLiqThin": [
+"1348427d81",
+"Het orderboek is te dun om deze grootte tegen market te vullen. Splits het of verlaag de grootte."
+],
+"odLiqTip": [
+"c805cbeb8a",
+"Binance spot orderboek nu: de slippage van het vullen van je volledige grootte tegen market. 100 = geen, 0 = 1% of meer."
+],
+"odLiqcAt": [
+"7a420cf86f",
+"{tp} is nabij een geschat liquidatiecluster op {to} (sterkte {w}%). De prijs heeft de neiging deze te bereiken."
+],
+"odLiqcNone": [
+"872abb47a5",
+"Geen target bevindt zich nabij een geschat liquidatiecluster."
+],
+"odLiqcNote": [
+"ae3d4c4ed2",
+"Clusters worden geschat op basis van recente prijzen, volume en veelgebruikte hefboom, niet op basis van exchangedata."
 ],
 "odLossIf": [
 "9f9abd5a30",
@@ -4145,17 +4397,141 @@
 "8a983821d2",
 "Verlies bij SL"
 ],
+"odLvlNone": [
+"ecf8fe3e70",
+"Geen target zit net achter een sterk niveau ({n} niveaus 3 keer of vaker gebruikt)."
+],
+"odLvlNudge": [
+"6c791720b7",
+"{tp} zit net achter een niveau waar de prijs {t} keer omkeerde ({lv}). Voorgesteld: {to}."
+],
+"odMaeDone": [
+"0baa66be86",
+"Stop ingesteld op {p}"
+],
+"odMaeFew": [
+"c49e057800",
+"Te weinig winnende trades ({n}) voor een datagebaseerde stop."
+],
+"odMaeS": [
+"e03757aed7",
+"Datagebaseerde stop"
+],
+"odMaeT": [
+"fcbe68a95f",
+"Stop van je winnaars (MAE)"
+],
+"odMaeTip": [
+"508cfff956",
+"90% van de {n} winnaars ging maximaal {p}R tegen zich in voordat ze wonnen; deze stop ligt daar 10% voorbij."
+],
+"odMaeUse": [
+"a1524c4640",
+"Gebruik deze stop"
+],
+"odMc95": [
+"ba1fd78b24",
+"Slecht geval (95%)"
+],
+"odMcLoss": [
+"ed29137e92",
+"Kans om te eindigen met verlies"
+],
+"odMcMed": [
+"0d2e9aed85",
+"Typische drawdown"
+],
+"odMcT": [
+"ce749f4f95",
+"Monte Carlo (2.000 willekeurige orders van deze trades)"
+],
+"odMcWorst": [
+"9d3c025b29",
+"Slechtste drawdown"
+],
+"odMemLine": [
+"618bea7afe",
+"Je laatste {n} plannen hier met {f}: {w} gewonnen. Waard om nog eens naar te kijken."
+],
+"odMemNone": [
+"2d7c400cd0",
+"Nog geen opgeslagen plannen hier. Sla plannen op om dit geheugen op te bouwen."
+],
+"odMemOk": [
+"5f5608890c",
+"Geen herhaalde zwakke plek in je eerdere plannen hier."
+],
+"odMem_against": [
+"f046ad014a",
+"de trade tegen de trend in"
+],
+"odMem_noise": [
+"7321c76932",
+"een stop onder 1 ATR"
+],
 "odMore": [
 "e4cd862519",
 "Funding, en het resultaat bij elke prijs"
+],
+"odMtf": [
+"18813d542c",
+"Overeenstemming met jouw kant"
+],
+"odMtfDn": [
+"bf93e5ce8b",
+"Omlaag"
+],
+"odMtfNote": [
+"6d36d74173",
+"Trend: close tegen EMA 200 in, met DI die dezelfde kant op wijst."
+],
+"odMtfRange": [
+"a16c5bbe4b",
+"Range"
+],
+"odMtfT": [
+"9ab7cbd2b8",
+"Timeframe-overeenstemming"
+],
+"odMtfTf": [
+"85decb73d1",
+"Timeframe"
+],
+"odMtfTr": [
+"dae07c6ee8",
+"Trend"
+],
+"odMtfUp": [
+"2038bdec92",
+"Omhoog"
+],
+"odNewsNo": [
+"7425cc2f91",
+"De nieuwskalender kon op dit moment niet worden gelezen."
+],
+"odNewsNone": [
+"3235ef16c1",
+"Geen nieuws met hoge impact in de komende {h} candles."
+],
+"odNewsW": [
+"be9b902eb7",
+"{n} berichten met hoge impact in de komende {h} candles: {l}. Spreads worden breder en stops slippen daaromheen."
 ],
 "odNoBars": [
 "512041531e",
 "Niet genoeg gesloten bars op deze grafiek."
 ],
+"odNoHold": [
+"9f1446172b",
+"Het out-of-sample gedeelte presteert veel slechter dan het in-sample gedeelte. Het plan is mogelijk gefit op dit stuk historie, dus vertrouw niet op het gemiddelde."
+],
 "odNote": [
 "757cb878a7",
 "Een planningstool: het plaatst geen order en is geen advies. Prijzen zijn in de eenheden van de grafiek. Liquidatie is een vereenvoudigde schatting."
+],
+"odOI": [
+"ba12979c00",
+"Open interest, laatste 24u: {p}"
 ],
 "odO_atr": [
 "e3ea806c1a",
@@ -4184,6 +4560,10 @@
 "odO_short": [
 "0fe7d82f25",
 "Short"
+],
+"odOos": [
+"77aaa44602",
+"Out-of-sample (laatste 30%)"
 ],
 "odOpenNow": [
 "309ae4fd1a",
@@ -4225,6 +4605,78 @@
 "8544a47725",
 "Winst"
 ],
+"odRegBad": [
+"932f8ac53b",
+"Nu: {r}. In dit regime verloor het plan gemiddeld ({a}R over {n} trades). Denk twee keer na."
+],
+"odRegFew": [
+"687f5a2838",
+"Te weinig trades in het regime van vandaag om dit te beoordelen. ★ is nu."
+],
+"odRegGood": [
+"ca525f59df",
+"Nu: {r}. In dit regime behaalde het plan gemiddeld {a}R over {n} trades."
+],
+"odRegH": [
+"0b655e2471",
+"Regime"
+],
+"odRegT": [
+"44f3783aa4",
+"Marktregimekaart"
+],
+"odReg_downHi": [
+"3baff281ca",
+"Trend omlaag, hoge volatiliteit"
+],
+"odReg_downLo": [
+"8e1fa32a52",
+"Trend omlaag, lage volatiliteit"
+],
+"odReg_rangeHi": [
+"c5d2838963",
+"Range, hoge volatiliteit"
+],
+"odReg_rangeLo": [
+"17b567a459",
+"Range, lage volatiliteit"
+],
+"odReg_upHi": [
+"210fc6a417",
+"Trend omhoog, hoge volatiliteit"
+],
+"odReg_upLo": [
+"6a782a6015",
+"Trend omhoog, lage volatiliteit"
+],
+"odRegret": [
+"277e934fc3",
+"Jij vs het plan"
+],
+"odRegretBad": [
+"27894ac267",
+"Het volgen van het plan zou gemiddeld {g}R meer per trade hebben opgeleverd."
+],
+"odRegretFew": [
+"ea75d295c5",
+"{n} gesloten plannen met een exitprijs en een journal-notering. Er zijn er drie nodig."
+],
+"odRegretN": [
+"c01e7b8942",
+"Slechter dan het plan"
+],
+"odRegretOk": [
+"e21bf1ab8d",
+"Je deed het ongeveer net zo goed als het plan, of beter."
+],
+"odRegretT": [
+"d35b00dfb6",
+"Regret-factor"
+],
+"odRegretTip": [
+"8d41135dc3",
+"Jouw werkelijke R minus de R van het plan, gemiddeld, voor gesloten plannen."
+],
 "odRemove": [
 "d8b9bdb3bb",
 "Verwijder de positie van de grafiek"
@@ -4241,6 +4693,10 @@
 "8dca1dc79e",
 "Dat niveau past niet in het plan, dus het ging terug:"
 ],
+"odRrMin": [
+"991b0ef3d8",
+"Minimale reward-to-risk"
+],
 "odRun": [
 "b1b392607d",
 "Run"
@@ -4256,6 +4712,26 @@
 "odSave": [
 "0eee2d3fa4",
 "Opslaan naar risicobord"
+],
+"odSc_filt": [
+"96e578211a",
+"Filters"
+],
+"odSc_holds": [
+"b1c8168d6a",
+"Holds"
+],
+"odSc_liq": [
+"0014ab3d15",
+"Liquidatie"
+],
+"odSc_n": [
+"58fabfa708",
+"Sample"
+],
+"odSc_oos": [
+"9238bb6a3d",
+"Out of sample"
 ],
 "odSelHint": [
 "b5f9d58f07",
