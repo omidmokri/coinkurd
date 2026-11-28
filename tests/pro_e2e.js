@@ -1454,7 +1454,7 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     if (ox0) {
       await page.evaluate(() => document.querySelector('.pm-oxsec').scrollIntoView({ block: 'start' })); await page.waitForTimeout(150);
       await shot(page, `88_odm_ideas_${lang}_${vw}`);
-      for (const b of await page.$$('.pm-oxcat button[data-a="all"]')) { await b.evaluate(x => x.scrollIntoView({ block: "center" })); await b.click(); }
+      for (const b of await page.$$('.pm-oxcat button[data-a="all"]')) { await b.evaluate(x => x.scrollIntoView({ block: "start" })); await page.waitForTimeout(60); await b.click(); }
       await page.waitForTimeout(1000); await btn('odTest'); await page.waitForTimeout(6000);
       const ox1 = await page.evaluate(() => { const e = PRO.app.T('oxErr').slice(0, 12), b = [...document.querySelectorAll('.pm-oxi')]; return { on: document.querySelectorAll('.pm-oxr input[type=checkbox]:checked').length, out: b.length, err: b.filter(x => x.textContent.includes(e)).map(x => x.getAttribute('data-ox')) }; });
       ok(`[${tag}] with every idea ticked and the test run, the ideas show their boxes and none fails`, ox1.on === ox0.n && ox1.out >= ox0.n * 0.85 && ox1.err.length === 0, JSON.stringify(ox1));
@@ -1462,7 +1462,7 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
       await shot(page, `89_odm_ideas_on_${lang}_${vw}`);
       await page.evaluate(() => { const o = document.querySelectorAll('.pm-oxout'); if (o.length > 1) o[o.length - 1].scrollIntoView({ block: 'start' }); }); await page.waitForTimeout(200);
       await shot(page, `89b_odm_ideas_test_${lang}_${vw}`);
-      for (const b of await page.$$('.pm-oxcat button[data-a="none"]')) { await b.evaluate(x => x.scrollIntoView({ block: "center" })); await b.click(); }
+      for (const b of await page.$$('.pm-oxcat button[data-a="none"]')) { await b.evaluate(x => x.scrollIntoView({ block: "start" })); await page.waitForTimeout(60); await b.click(); }
       await page.waitForTimeout(800);
       const ox2 = await page.evaluate(() => ({ on: document.querySelectorAll('.pm-oxr input[type=checkbox]:checked').length, out: document.querySelectorAll('.pm-oxi').length, cls: [...document.querySelector('.pm-odm').classList].filter(c => /^pm-ox-/.test(c)) }));
       ok(`[${tag}] with every idea unticked, nothing of them is left`, ox2.on === 0 && ox2.out === 0 && ox2.cls.length === 0, JSON.stringify(ox2));
