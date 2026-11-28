@@ -322,6 +322,20 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-11-28 · /dex/ trading on Hyperliquid and CoW Swap (owner's request in chat)
+- **Trade from your own wallet:** `/dex/` now trades perpetuals on Hyperliquid and swaps tokens on CoW Protocol. The
+  site holds no funds and no key: CoW orders and approvals are signed in the visitor's wallet (exact-amount approve);
+  Hyperliquid orders are signed by an API wallet the visitor approves (trade only, no withdraw), its key only in tab
+  memory. Code: `assets/dex/dex.js` (UI), `dexcore.js` (actions, EIP-712, CoW amounts), `dexlib.js` (noble + msgpack
+  bundle; entry in `tests/fixtures/dexlib_entry.js`).
+- **Fees to the Zagros wallet** through each venue's own program: Hyperliquid builder fee 0.05% (only once the Zagros
+  wallet has ≥100 USDC on Hyperliquid, which needs the owner's deposit; until then the page charges 0 and sends no
+  builder), CoW partner fee 0.3% (CoW keeps 25%, paid weekly). Shown before any signature. Settings:
+  `scripts/dex_config.json`; the build refuses any receiver other than swap_config's donate address.
+- **Geoblocking respected:** each venue's barred places (Iran on both) are closed off from dYdX's public geo service,
+  failing closed; an attestation box comes first; the page offers no way around it.
+- Tests: `node tests/test_dex.js` (vectors from the official Python SDK and cow-sdk), `tests/dex_e2e.mjs` (38 checks,
+  mocked APIs + fake wallet). Left for later: more venues, CORS of the live APIs to confirm after deploy.
 ### 2026-11-27 · Real space: the home Earth, the /station/ world and Nima on support (owner's request in chat, not by the loop)
 - Why: the owner wanted a real-space look (reference: visualizebitcoin.org/world), a separate game world outside the main site and a better support mascot from his own two mask pictures. He saw the preview first and said publish.
 - Home: `assets/space/nx-earth.js` + `nx-earth.css` (EARTH_VER in chrome.py, `html.ek-earth` set by UI2_TAG on the home page) put a real three.js Earth (`assets/space/space.js`, NASA-style textures, stars from stars.b64.txt) where the coin and galaxy stood. nx-lite, save-data, ≤1 GB memory or no WebGL keep only the still picture (`earth-still*.webp`, also the first paint). If nxEarth is missing the old coin runs as before. Panels, data and buttons unchanged.
