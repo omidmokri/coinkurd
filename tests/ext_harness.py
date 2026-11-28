@@ -153,7 +153,7 @@ def shots(out_dir=None):
             pg.set_content(f"""<!doctype html><html dir="rtl" lang="fa"><head><meta charset="utf-8"><style>
               @font-face{{font-family:V;font-weight:400;src:url('{base}/fonts/Vazirmatn-Regular.ttf')}}@font-face{{font-family:V;font-weight:700;src:url('{base}/fonts/Vazirmatn-Bold.ttf')}}@font-face{{font-family:V;font-weight:900;src:url('{base}/fonts/Vazirmatn-Black.ttf')}}
               body{{margin:0;width:1280px;height:800px;background:radial-gradient(circle at 15% 0%,#3a2608 0,#0b0b0c 46%,#060606 100%);font-family:V,Tahoma,sans-serif;color:#f4f4f2;display:flex;align-items:center;justify-content:space-between;padding:0 90px;box-sizing:border-box;overflow:hidden}}
-              .t{{width:560px}} .t img{{width:118px;height:118px;border-radius:28px;box-shadow:0 10px 40px rgba(247,147,26,.28),0 0 0 1px rgba(247,147,26,.35)}}
+              .t{{width:560px}} .t img{{display:block;width:118px;height:118px}}
               h1{{font-size:46px;font-weight:900;line-height:1.4;margin:22px 0 12px;color:#f7931a;white-space:nowrap}} p{{font-size:25px;line-height:1.8;margin:0 0 18px;color:#e8e6e1}}
               ul{{margin:0;padding-inline-start:30px;font-size:23px;line-height:2;color:#cfcdc8}}
               .ph{{width:380px;border-radius:26px;overflow:hidden;border:1px solid rgba(247,147,26,.35);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 8px rgba(255,255,255,.03)}} .ph img{{display:block;width:380px}}
@@ -179,7 +179,7 @@ def shots(out_dir=None):
         pg.set_content(f"""<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
           @font-face{{font-family:V;font-weight:900;src:url('{base}/fonts/Vazirmatn-Black.ttf')}}@font-face{{font-family:V;font-weight:400;src:url('{base}/fonts/Vazirmatn-Regular.ttf')}}
           body{{margin:0;width:440px;height:280px;background:radial-gradient(circle at 50% 0%,#3a2608,#0b0b0c 70%);font-family:V,Tahoma,sans-serif;color:#f4f4f2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden}}
-          img{{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 34px rgba(247,147,26,.3),0 0 0 1px rgba(247,147,26,.35)}} b{{font-size:30px;font-weight:900;color:#f7931a}} span{{font-size:16px;color:#cfcdc8}}
+          img{{width:112px;height:112px}} b{{font-size:30px;font-weight:900;color:#f7931a}} span{{font-size:16px;color:#cfcdc8}}
         </style></head><body><img src="{base}/chrome-extension/src/icons/icon128.png" alt=""><b>انتخاب | Entekhab</b><span>قیمت کریپتو، گزارش بازار و دانشنامه</span></body></html>""", wait_until="load")
         pg.wait_for_timeout(400)
         pg.screenshot(path=os.path.join(out_dir, "promo-440x280.png"))

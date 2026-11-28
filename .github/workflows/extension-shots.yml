@@ -1,0 +1,41 @@
+name: Extension store pictures
+
+# Redraws the browser extension's pictures (chrome-extension/store: the three 1280x800 store screenshots, the
+# popup in fa/ckb/en shown on /app/ and /extension/, and the 440x280 promo tile) whenever its icons or popup change,
+# so no picture keeps an old logo. Same renderer as the logo guard (tests/ext_harness.py shots).
+on:
+  push:
+    branches: [main]
+    paths: ["chrome-extension/src/icons/**", "chrome-extension/src/popup.*", "tests/ext_harness.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: { group: extension-shots, cancel-in-progress: true }
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q playwright pillow
+      - name: Draw the pictures
+        env: { CHROME_BIN: /usr/bin/google-chrome }
+        run: python tests/ext_harness.py shots
+      - name: Publish them
+        run: |
+          git config user.name "Omid Dabbaghchi Mokri (via Coin_Kurd Autopilot)"; git config user.email "omidmokri@users.noreply.github.com"
+          mkdir -p /tmp/store && cp chrome-extension/store/* /tmp/store/
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git checkout -q -B pub origin/main
+            cp /tmp/store/* chrome-extension/store/
+            git add -A chrome-extension/store
+            git diff --cached --quiet && { echo "pictures unchanged"; break; }
+            git commit -qm "Extension store pictures redrawn (CI run ${{ github.run_id }})"
+            git push -q origin pub:main && break
+            sleep $((i * 7))
+          done
