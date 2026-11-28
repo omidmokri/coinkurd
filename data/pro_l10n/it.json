@@ -1573,6 +1573,86 @@
 "c3328c39b0",
 "Testo"
 ],
+"edu_odAvg": [
+"d2ed006d54",
+"Il prezzo medio di tutte le entrate, ponderato per la dimensione."
+],
+"edu_odBest": [
+"e6cf76804a",
+"Quanto produce il piano se ogni target viene colpito. R è il risultato diviso per il rischio."
+],
+"edu_odDAvg": [
+"e4f40f8a62",
+"Il risultato medio per tentativo, in R. Sopra 0 indica un vantaggio."
+],
+"edu_odDMed": [
+"d7c640eba7",
+"Il risultato mediano: metà dei tentativi è andata meglio, metà peggio."
+],
+"edu_odDWin": [
+"25878c14c5",
+"La quota di tentativi passati conclusi in profitto."
+],
+"edu_odIs": [
+"a8395fc330",
+"La prima parte dello storico."
+],
+"edu_odKelly": [
+"d82d214535",
+"La dimensione della scommessa che fa crescere il denaro più rapidamente, ridotta a un quarto per sicurezza."
+],
+"edu_odLiqDist": [
+"4dd03a550d",
+"A quale distanza si trova la liquidazione, in % e in lunghezze di stop. Sotto 1× lo stop è inutile."
+],
+"edu_odLiqS": [
+"ba04210a20",
+"Quanto facilmente l'order book assorbe la tua dimensione. Un valore basso indica slippage reale."
+],
+"edu_odMc95": [
+"e8280ec5c6",
+"Nel 95% di 2000 esecuzioni mescolate, il calo da un picco è rimasto sotto questo valore."
+],
+"edu_odMcLoss": [
+"2dfe12f027",
+"La quota di esecuzioni mescolate conclusasi sotto il saldo di partenza."
+],
+"edu_odOos": [
+"4fdc26df1c",
+"La parte successiva dello storico, non usata per giudicare il piano: il controllo onesto."
+],
+"edu_odScore": [
+"1f9ad6f4d3",
+"Un unico numero per l'intero piano. Sopra 70 è solido, sotto 40 è debole."
+],
+"edu_odStopAt": [
+"c5400a65e2",
+"Il prezzo in cui il piano ammette di aver torto ed esce."
+],
+"edu_odZone": [
+"65ead0aa0f",
+"Entra solo fino a questo prezzo per mantenere il tuo rapporto minimo tra rendimento e rischio."
+],
+"edu_rcBE": [
+"a56f6b2e7c",
+"Il prezzo in cui il trade non guadagna né perde dopo le commissioni."
+],
+"edu_rcLiqS": [
+"a64d9e16fb",
+"Dove l'exchange chiuderebbe forzatamente la posizione. Una stima semplificata."
+],
+"edu_rcMargin": [
+"b7f67c46b1",
+"Il denaro che l'exchange blocca per mantenere la posizione."
+],
+"edu_rcMaxLoss": [
+"e4ac22dfdf",
+"La perdita massima che questo piano può subire allo stop, commissioni e slippage inclusi."
+],
+"edu_rcQty": [
+"c5291dc2d5",
+"Quanti coin comprare o vendere affinché lo stop faccia perdere esattamente il tuo rischio."
+],
 "emoEmojis": [
 "ac171aacfa",
 "Emoji"
@@ -1934,8 +2014,8 @@
 "70 indicatori integrati con le relative impostazioni, template pronti e i layer Entekhab: post Coin_Kurd, segnali Kurdistani e notizie sul grafico."
 ],
 "h_lang": [
-"37567dadd5",
-"Il pulsante del globo apre 50 lingue, ciascuna al proprio indirizzo (/market/de/, /market/jp/ …). Il tuo workspace, le liste e gli alert rimangono invariati in ogni lingua."
+"476e6a1182",
+"Il pulsante del mappamondo apre 66 lingue, ciascuna al proprio indirizzo (/market/de/, /market/jp/ …). Il tuo workspace, le liste e gli avvisi rimangono gli stessi in ogni lingua."
 ],
 "h_lay": [
 "bfabae964e",
@@ -3793,13 +3873,37 @@
 "4d34373477",
 "Alert per ogni livello"
 ],
+"odAltM": [
+"569bbd757e",
+"Market"
+],
+"odAltNote": [
+"c07a846dba",
+"Lo stesso piano e rischio su circa lo stesso numero di candele. ★ è questo grafico."
+],
+"odAltT": [
+"ce5827d3e9",
+"Altri coin e timeframe"
+],
 "odAmb": [
 "7802cc464b",
 "Barre ambigue"
 ],
+"odAmbFixed": [
+"d69dd3c03d",
+"{n} casi con la stessa candela sono stati replicati con {tf} candele per vedere quale livello è arrivato per primo. Ancora incerto: {u} (lì lo stop è stato preso per primo)."
+],
+"odAmbKeep": [
+"b29f8da37f",
+"Quando una candela raggiunge sia lo stop che un target, lo stop viene preso per primo (lo scenario peggiore), poiché non erano disponibili candele più piccole."
+],
 "odAmbTip": [
 "bb7b5e1048",
 "Barre in cui una candela ha raggiunto due livelli. La candela non può mostrare quale sia arrivato per primo, quindi è stato considerato quello peggiore."
+],
+"odApplied": [
+"5593ba1051",
+"Applicato al piano"
 ],
 "odAt": [
 "1030b5c14f",
@@ -3861,6 +3965,18 @@
 "9cd499490a",
 "ODM"
 ],
+"odBudgetCut": [
+"4db242a792",
+"Rischio ridotto al {p}% (da {q}%) affinché lo stop rimanga entro il limite di perdita odierno."
+],
+"odBudgetHit": [
+"ebb37d62df",
+"Il limite di perdita odierno del {c}% è esaurito. Nessun nuovo rischio oggi: il piano rimane a zero."
+],
+"odChecking": [
+"010d0bfa4f",
+"Controllo di candele più piccole e dello storico dei tassi di funding dell'exchange…"
+],
 "odClearedAl": [
 "10dc663b4f",
 "{m} avvisi ODM rimossi."
@@ -3868,6 +3984,134 @@
 "odClearedBoth": [
 "2e93b431cb",
 "{n} livelli e {m} avvisi ODM rimossi."
+],
+"odCol": [
+"96f95815fc",
+"Colori e pannello"
+],
+"odColDone": [
+"b41a939e1c",
+"Colori e posizione del pannello sono tornati ai valori predefiniti."
+],
+"odColHint": [
+"9326e5176a",
+"I tuoi colori per i target e lo stop, sulle linee e sul riquadro. Trascina ✥ sul pannello per spostarlo ovunque sul grafico; fai doppio tap su ✥ per rimetterlo a posto."
+],
+"odColReset": [
+"9d242fe13c",
+"Colori e posizione predefiniti"
+],
+"odColSl": [
+"9e253470c8",
+"Stop"
+],
+"odColTp": [
+"d35260a00f",
+"Target"
+],
+"odConf": [
+"8f79a024e5",
+"Confidenza (0-100)"
+],
+"odConfBrier": [
+"9945498284",
+"Punteggio di Brier {b} (0 è perfetto, 0.25 è una scelta casuale)."
+],
+"odConfFew": [
+"2a3a756218",
+"{n} piani con confidenza e risultato. Ne servono cinque."
+],
+"odConfGot": [
+"b273fb2877",
+"Vinto"
+],
+"odConfSaid": [
+"f105abd54a",
+"Hai detto"
+],
+"odConfT": [
+"f4abb9447e",
+"Calibrazione della confidenza"
+],
+"odDAmb": [
+"b18f98e864",
+"{n} candele hanno raggiunto lo stop e un target insieme; lì lo stop è stato preso per primo."
+],
+"odDAvg": [
+"5f5718013f",
+"R medio"
+],
+"odDE_exits": [
+"98041defb4",
+"Tutti i target"
+],
+"odDE_stop": [
+"c78fcdbd53",
+"Stop prima di qualsiasi target"
+],
+"odDE_time": [
+"f3c26a5204",
+"Chiuso dalla clessidra"
+],
+"odDE_timeout": [
+"d43944b3d6",
+"Ancora aperto dopo {h} candele"
+],
+"odDE_tpStop": [
+"8a1b63d1a9",
+"Target, poi stop o break-even"
+],
+"odDE_trail": [
+"5b20595c1d",
+"Trailing stop"
+],
+"odDHEnds": [
+"0a7ff75f26",
+"Come si sono conclusi i trade"
+],
+"odDMed": [
+"ac6a66c90f",
+"R mediano"
+],
+"odDN": [
+"597b1092b3",
+"Trade"
+],
+"odDNone": [
+"f3831854b2",
+"Storico insufficiente per ripetere questo piano. Carica più candele."
+],
+"odDNoneN": [
+"797c220ff3",
+"{n} mai eseguiti"
+],
+"odDNote": [
+"a95e50d81d",
+"Da ogni candela il piano viene spostato alla chiusura di quella candela (le dimensioni mantengono lo stesso rischio in denaro) ed eseguito per un massimo di {h} candele con commissioni, slippage e funding; il tentativo successivo inizia dove è terminato l'ultimo, quindi i trade non si sovrappongono mai. Il Monte Carlo rischia il {rp}% del conto su ogni trade. Il passato non promette il futuro."
+],
+"odDProb": [
+"826b07e8e3",
+"Probabilità"
+],
+"odDWin": [
+"79bcb3dd18",
+"Win rate"
+],
+"odDayCap": [
+"6e36e54b65",
+"Limite di perdita giornaliero (%)"
+],
+"odDayLeft": [
+"84eb1ce8fe",
+"Rimasto del budget odierno"
+],
+"odDayLost": [
+"9d92edb52b",
+"Perso oggi"
+],
+"odDistT": [
+"ff1f959e32",
+"Il piano ripetuto nello storico"
 ],
 "odDragAt": [
 "6eb2b7cc85",
@@ -3981,6 +4225,10 @@
 "f80c25cfd5",
 "Tutte le uscite"
 ],
+"odEnd_expired": [
+"ca982e9905",
+"Scaduto prima dell'entrata"
+],
 "odEnd_flat": [
 "88d86b7721",
 "Chiuso"
@@ -3996,6 +4244,10 @@
 "odEnd_stop": [
 "9e253470c8",
 "Stop"
+],
+"odEnd_time": [
+"58fcbeaf65",
+"Uscita a tempo"
 ],
 "odEnd_trail": [
 "5b20595c1d",
@@ -4017,9 +4269,17 @@
 "19172e9e47",
 "Ingresso"
 ],
+"odEv_expired": [
+"5a8c38edac",
+"Piano scaduto"
+],
 "odEv_stop": [
 "9e253470c8",
 "Stop"
+],
+"odEv_time": [
+"58fcbeaf65",
+"Uscita a tempo"
 ],
 "odEv_trail": [
 "4c9c67fc6d",
@@ -4032,6 +4292,10 @@
 "odExitHint": [
 "a9498bb911",
 "Fino a 8 step. Ognuno chiude una quota a un prezzo, a una percentuale dalla media di ingresso o a un multiplo di R."
+],
+"odExpN": [
+"10c578c8ed",
+"La scadenza del piano ha cancellato {n} tentativi prima di qualsiasi esecuzione."
 ],
 "odExt": [
 "a4b2498fcd",
@@ -4049,6 +4313,142 @@
 "cd67a03b67",
 "La posizione ora corre fino al bordo destro."
 ],
+"odF_alt": [
+"ce5827d3e9",
+"Altri coin e timeframe"
+],
+"odF_budget": [
+"cd3ab840d6",
+"Budget di perdita giornaliero"
+],
+"odF_conf": [
+"f4abb9447e",
+"Calibrazione della confidenza"
+],
+"odF_crowd": [
+"c7e7ec218c",
+"Filtro affollamento funding"
+],
+"odF_edu": [
+"1c7c49b86d",
+"Impara i termini"
+],
+"odF_emerg": [
+"27d1919a72",
+"Piano di mossa d'emergenza"
+],
+"odF_expire": [
+"e0c2ed280a",
+"Scadenza del piano"
+],
+"odF_hour": [
+"a4111d4bad",
+"Uscita a tempo (clessidra)"
+],
+"odF_hunt": [
+"0fc6cfadc6",
+"Mappa stop-hunt"
+],
+"odF_journal": [
+"de0d1404f6",
+"Diario automatico"
+],
+"odF_kelly": [
+"c7c8413952",
+"Rischio Kelly frazionario"
+],
+"odF_liq": [
+"f4894da1b5",
+"Liquidità e slippage reale"
+],
+"odF_liqc": [
+"d6579e4dc0",
+"Target sui cluster di liquidazione"
+],
+"odF_lvl": [
+"af7a71eeb1",
+"Memoria dei livelli"
+],
+"odF_mae": [
+"0491dd0bfa",
+"Stop basato sui dati (MAE)"
+],
+"odF_mem": [
+"771d89d67a",
+"Memoria del comportamento"
+],
+"odF_mtf": [
+"9ab7cbd2b8",
+"Accordo sui timeframe"
+],
+"odF_news": [
+"3eef56ba5e",
+"Avviso notizie"
+],
+"odF_regime": [
+"44f3783aa4",
+"Mappa del regime di mercato"
+],
+"odF_regret": [
+"d35b00dfb6",
+"Fattore di rimpianto"
+],
+"odF_scale": [
+"f94485a930",
+"Entrata scalata intelligente"
+],
+"odF_score": [
+"8885819be0",
+"Punteggio di qualità del piano"
+],
+"odF_split": [
+"2129caf43a",
+"Ottimizzatore divisione target"
+],
+"odF_stress": [
+"b9032d483b",
+"Stress test sui crolli"
+],
+"odF_struct": [
+"f4d2a973b2",
+"Filtro struttura di mercato"
+],
+"odF_trend": [
+"44a07872cc",
+"Filtro trend"
+],
+"odF_twin": [
+"551f9dac2d",
+"Gemello negativo"
+],
+"odF_vol": [
+"238767dabb",
+"Filtro rumore (ATR)"
+],
+"odF_volu": [
+"ebb30a6838",
+"Filtro volume e VWAP"
+],
+"odF_whatif": [
+"dd17b9f129",
+"E se fossi entrato allora?"
+],
+"odF_zone": [
+"f16caa6fee",
+"Zona di entrata"
+],
+"odFeatHint": [
+"7c0964efe1",
+"Uno strumento spuntato funziona e il suo risultato entra nei numeri: il rischio, il test, il Monte Carlo. Se deselezionato, non cambia nulla."
+],
+"odFeatT": [
+"0d3a60841b",
+"Strumenti: spunta per usare"
+],
+"odFew": [
+"b4ecc83d28",
+"Solo {n} trade: troppo pochi per una conclusione certa (30 o più è meglio). Carica più storico o usa un timeframe più piccolo."
+],
 "odFillNote": [
 "c87b4a2a0a",
 "Media finora: il tuo ingresso medio una volta eseguito questo step. Perdita a SL: quanto perdi se lo stop viene colpito subito dopo l'esecuzione di questo step, commissioni e slippage inclusi."
@@ -4057,9 +4457,81 @@
 "b9cade220e",
 "Ingressi eseguiti"
 ],
+"odFiltH": [
+"d7decf1aa2",
+"Filtro"
+],
+"odFiltNote": [
+"52dd5149aa",
+"Ciascun filtro salta gli inizi in cui emette un avviso, sullo stesso test, suddiviso alla stessa data. Viene conteggiato come utile solo se alza l'R medio sia in-sample che out-of-sample di 0.05R o più con almeno 20 trade out-of-sample. L'affollamento viene testato sullo storico del funding; l'open interest è mostrato solo per oggi."
+],
+"odFiltNowH": [
+"e3b8204056",
+"Ora"
+],
+"odFiltNowW": [
+"32b2ab623a",
+"In questo momento questi emettono un avviso: {l}"
+],
+"odFiltOn": [
+"9bfc9a1a90",
+"I filtri spuntati saltano i loro inizi segnalati: {l}"
+],
+"odFiltT": [
+"abb1e2e343",
+"Filtri: aiutano davvero?"
+],
+"odFiltVH": [
+"7f6e5a6efa",
+"Verdetto"
+],
+"odFiltV_few": [
+"a0b9acbfe4",
+"Troppo pochi trade"
+],
+"odFiltV_helps": [
+"8fe0af9ac5",
+"Aiuta"
+],
+"odFiltV_na": [
+"d802d232a8",
+"Nessun dato"
+],
+"odFiltV_no": [
+"b83a0240da",
+"Non aiuta"
+],
+"odFiltWithH": [
+"24e046f7ee",
+"R out-of-sample: con · senza"
+],
+"odFilt_crowd": [
+"91a7e26b8e",
+"Affollamento funding"
+],
+"odFilt_struct": [
+"9196fcd376",
+"Stop dietro la struttura di mercato"
+],
+"odFilt_trend": [
+"ee44d57730",
+"Trend (EMA 200 + ADX/DI)"
+],
+"odFilt_vol": [
+"eea805ffdb",
+"Stop oltre 1 ATR (rumore)"
+],
+"odFilt_volu": [
+"986b4e9ddb",
+"Volume e VWAP"
+],
 "odFromStart": [
 "fe112c8cee",
 "subito"
+],
+"odFtip_alt": [
+"5304a4ad86",
+"Lo stesso piano su timeframe vicini e due grandi coin."
 ],
 "odFund": [
 "44fad8f1d2",
@@ -4269,6 +4741,34 @@
 "0eee2d3fa4",
 "Salva nella risk board"
 ],
+"odSc_rr": [
+"c04b2d3e05",
+"Rapporto rischio/rendimento"
+],
+"odSc_twin": [
+"6f45a48a1f",
+"Gemello"
+],
+"odScaleNote": [
+"2022b6d3b5",
+"Da {n} partenze passate: quante volte il prezzo è arrivato fin qui entro {h} candele. Le quote seguono le probabilità."
+],
+"odScaleP": [
+"8ebc059452",
+"Probabilità di raggiungimento"
+],
+"odScaleQ": [
+"73d6198e00",
+"Quota suggerita (ora)"
+],
+"odScaleT": [
+"f94485a930",
+"Entrata scalata intelligente"
+],
+"odScore": [
+"8a7377e9d5",
+"Qualità del piano"
+],
 "odSelHint": [
 "b5f9d58f07",
 "Tocca la posizione per selezionarla, poi trascina una linea contrassegnata da ↕ o una maniglia. Altrove il grafico si muove come al solito."
@@ -4277,6 +4777,30 @@
 "09ca55ca52",
 "Condividi"
 ],
+"odShockDn": [
+"8f95ebb00e",
+"Improvviso {x}% contrario"
+],
+"odShockLiq": [
+"d3f2f62219",
+"Un movimento improvviso del {x}% contrario raggiunge la liquidazione stimata prima che lo stop possa essere eseguito."
+],
+"odShockPlanA": [
+"78f4b669c5",
+"Un gap del {x}% supera lo stop ({r}R). Piano: chiudere a mercato, non allargare lo stop, non mediare."
+],
+"odShockPlanB": [
+"b74121a959",
+"Un movimento del {x}% rimane all'interno dello stop. Piano: lasciare lavorare lo stop; a favore, prendere parziali e spostare lo stop a pareggio."
+],
+"odShockUp": [
+"afe96556e2",
+"Improvviso {x}% a favore"
+],
+"odShockX": [
+"c37736b803",
+"Movimento improvviso (%)"
+],
 "odShow": [
 "a7555004a5",
 "Mostra sul grafico"
@@ -4284,6 +4808,42 @@
 "odShown": [
 "aeb3fca140",
 "{n} livelli disegnati. Trascina una linea per modificare il piano, o fai clic destro sul grafico per rimuoverli."
+],
+"odSplitBest": [
+"d2fc0b95a2",
+"Migliore in-sample"
+],
+"odSplitHelps": [
+"56c582b18b",
+"Il miglior split ottiene risultati migliori anche out-of-sample."
+],
+"odSplitNo": [
+"785ff308db",
+"Richiede da 2 a 4 target con quote a passi del 10%."
+],
+"odSplitNoHelp": [
+"6de7515594",
+"Il miglior split non regge out-of-sample: tieni il tuo."
+],
+"odSplitNote": [
+"93e52e83bb",
+"{n} split testati. Scelti sulla prima parte, verificati sulla seconda."
+],
+"odSplitNow": [
+"755844bc39",
+"Tuo"
+],
+"odSplitOT": [
+"8a7aab714c",
+"Miglior split dei target"
+],
+"odSplitT": [
+"9760a95038",
+"Controllo overfitting: primi 70% vs ultimi 30%"
+],
+"odSplitWho": [
+"fc8230b411",
+"Split"
 ],
 "odStep": [
 "dc416e1088",
@@ -4301,6 +4861,30 @@
 "1520812bfa",
 "Posizionato oltre l'ingresso più profondo, in modo da proteggere l'intera scala."
 ],
+"odStressGap": [
+"7ac1ca6094",
+"gap {g}%"
+],
+"odStressLiq": [
+"9b245a7e49",
+"Liquidata"
+],
+"odStressMv": [
+"76cdb95072",
+"Movimento"
+],
+"odStressNote": [
+"2e83184cf8",
+"Le cinque peggiori candele del grafico contro la tua posizione, con l'intera posizione aperta. Un gap oltre lo stop viene eseguito all'apertura."
+],
+"odStressRes": [
+"5faa59d4bc",
+"Risultato"
+],
+"odStressT": [
+"b9032d483b",
+"Stress test di crollo"
+],
 "odSumE": [
 "c136a3bb46",
 "Gli ingressi sommano al {p}% (deve essere 100%)"
@@ -4316,6 +4900,10 @@
 "odTActV": [
 "3ca6df8028",
 "Valore di attivazione"
+],
+"odTExit": [
+"fb9f7e0ef9",
+"Chiudi dopo (candele)"
 ],
 "odTMode": [
 "2a9de72123",
@@ -4393,6 +4981,10 @@
 "35b754350f",
 "Chiudi il tour"
 ],
+"odTrT": [
+"53273e2985",
+"Gestione del resto: quale regola ha funzionato meglio"
+],
 "odTr_acc_b": [
 "c482cf77ba",
 "Imposta il tuo saldo, il rischio per operazione in percentuale, la leva e le commissioni. Il rischio è la perdita massima se ogni entrata viene eseguita e lo stop viene colpito."
@@ -4408,6 +5000,14 @@
 "odTr_act_t": [
 "ecd61f3092",
 "Mettilo in pratica"
+],
+"odTr_atr": [
+"4f339beacd",
+"Trailing ATR ({v}×ATR)"
+],
+"odTr_be1": [
+"aa44e57bba",
+"Pareggio dopo TP1"
 ],
 "odTr_ent_b": [
 "db25b961d4",
@@ -4440,6 +5040,14 @@
 "odTr_loss_t": [
 "0ec5f5df23",
 "La perdita a ogni step"
+],
+"odTr_none": [
+"9f2291d1c5",
+"Nessun trailing, nessun pareggio"
+],
+"odTr_pct": [
+"156453d1a9",
+"Trailing % ({v}%)"
 ],
 "odTr_res_b": [
 "5ea4354bf6",
@@ -4481,9 +5089,41 @@
 "952ea83894",
 "La quota non chiusa da alcuna uscita può seguire un trailing stop. Lo stop può anche spostarsi al punto di pareggio (break-even) dopo che un'uscita viene eseguita."
 ],
+"odTwin": [
+"8cf45f0f05",
+"Direzione opposta"
+],
+"odTwinEdge": [
+"9204fb50cd",
+"La tua direzione batte il suo gemello di {d}R: il lato che hai scelto aggiunge valore."
+],
+"odTwinNo": [
+"622886cb18",
+"La tua direzione batte il suo gemello di soli {d}R: il risultato deriva dai movimenti del mercato, non dal tuo lato."
+],
+"odTwinT": [
+"551f9dac2d",
+"Gemello negativo"
+],
 "odUndone": [
 "d94a6ce055",
 "Ultima modifica annullata."
+],
+"odUseLiqc": [
+"16c5551e2d",
+"Imposta i target sui cluster"
+],
+"odUseLvl": [
+"1e441ad6c2",
+"Sposta i target"
+],
+"odUseScale": [
+"39a82f6b4a",
+"Usa queste quote"
+],
+"odUseSplit": [
+"7cdecebf9d",
+"Usa questo split"
 ],
 "odW_inRange": [
 "44db20d843",
@@ -4493,9 +5133,21 @@
 "97211a8888",
 "Cosa"
 ],
+"odWhatIf": [
+"7fcb4f4b79",
+"Entra su"
+],
+"odWhatIfN": [
+"3911ca23c6",
+"Percorso da {d}, la data che hai scelto."
+],
 "odWhen": [
 "6c82e6dd86",
 "Ora"
+],
+"odWhy": [
+"6bf3dc5823",
+"Perché questo trade"
 ],
 "odWhy1": [
 "fc2725ec34",
@@ -4556,6 +5208,14 @@
 "odZShort": [
 "0fe7d82f25",
 "Short"
+],
+"odZone": [
+"45ca80056a",
+"Zona di entrata per {k}:1"
+],
+"odZoneOut": [
+"90d064d349",
+"L'entrata media è oltre la zona: il rapporto rischio/rendimento è inferiore a {k}:1. Entra solo fino a {p}."
 ],
 "odhA0": [
 "d97012c5ea",
@@ -7670,8 +8330,8 @@
 "Questa area di lavoro richiede JavaScript."
 ],
 "seo.ogd": [
-"f4fb507c2c",
-"Ogni coin di Binance nella tua valuta; fino a 16 grafici, 17 tipi di grafico, 70 indicatori, replay, backtest, alert e calendario economico — gratis, in 50 lingue."
+"98e4e78d60",
+"Ogni coin di Binance nella tua valuta; fino a 16 grafici, 17 tipi di grafico, 70 indicatori, replay, backtest, avvisi e il calendario economico — gratis, in 66 lingue."
 ],
 "seo.ogt": [
 "260e25d01e",
