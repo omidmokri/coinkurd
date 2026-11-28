@@ -264,7 +264,7 @@
   var INSIDE = ['fa', 'ar'];
   function seen() { return ls.get('ekw_seen') === '1'; }
 
-  /* Sorani and Kurmanji are two ways of writing one language, so they count once: the site offers 50 languages,
+  /* Sorani and Kurmanji are two ways of writing one language, so they count once: the site offers 66 languages,
      not 51. The badge on the globe and the number in the panel head are the same count, worked out the same way. */
   var SAME = { kmr: 'ckb' };
   function count(box) {
