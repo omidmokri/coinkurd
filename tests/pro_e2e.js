@@ -1336,7 +1336,7 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     await open();
     const st = () => page.evaluate(() => {
       const m = document.querySelector('.pm-odm'), box = document.querySelector('.pm-mbox'), body = document.querySelector('.pm-mbody');
-      return { cards: m.querySelectorAll('.pm-odout .pm-cor').length, err: [...m.querySelectorAll('.pm-odout .pm-cw2')].map(x => x.textContent).join(' | '),
+      return { cards: m.querySelectorAll('.pm-odout .pm-cor').length, err: [...m.querySelectorAll('.pm-odout .pm-cw2, .pm-odtop.err .pm-odem')].map(x => x.textContent).join(' | '),
         loss: (() => { const t = PRO.app.T('rcMaxLoss'); const c = [...m.querySelectorAll('.pm-odout .pm-cor')].find(x => x.querySelector('small').textContent === t); return c ? c.querySelector('b').textContent : null; })(),
         liq: [...m.querySelectorAll('.pm-odout .pm-cor small')].some(x => x.textContent === PRO.app.T('rcLiqS')),
         tables: [...m.querySelectorAll('.pm-odout table')].map(t => t.querySelectorAll('tbody tr').length), rowsE: m.querySelectorAll('.pm-odin .pm-odsec:nth-of-type(2) .pm-odrow').length,
@@ -1373,6 +1373,19 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
       d.querySelector('[data-fa=none]').click(); await w(150); r.end = cnt(); return r;
     });
     ok(`[${tag}] the tools' select all, clear all and the pick for this plan work`, s3c.tot >= 30 && s3c.all === s3c.tot && s3c.saved >= s3c.tot && s3c.none === 0 && s3c.auto >= 3 && s3c.auto < s3c.tot && s3c.toast.length > 0 && s3c.end === 0, JSON.stringify(s3c));
+    const s3d = await page.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), T = PRO.app.T, top = document.querySelector('.pm-odtop');
+      const r = { once: top.classList.contains('err') && document.querySelectorAll('.pm-odout .pm-cw2').length === 0 };
+      top.click(); await w(250);
+      const g = document.querySelector('.pm-odfix'), hl = document.querySelector('.pm-odhl');
+      r.guide = !!g; r.field = hl ? hl.getAttribute('aria-label') : null; r.fixes = g ? g.querySelectorAll('.pm-odfi').length : 0; r.why = g ? g.querySelector('.pm-odfw').textContent : '';
+      r.after = g ? g.querySelector('.pm-odfi small').textContent : '';
+      if (g) g.querySelector('.pm-odfi button').click(); await w(250);
+      r.fixed = !document.querySelector('.pm-odtop').classList.contains('err') && !document.querySelector('.pm-odfix') && !document.querySelector('.pm-odhl');
+      r.stop = JSON.parse(localStorage.getItem('ek_pro_odm')).stop; const vi = [...document.querySelectorAll('.pm-odm input')].find(i => i.getAttribute('aria-label') === T('odSVal'));
+      r.inp = !!vi && vi.value === String(r.stop.v); return r;
+    });
+    ok(`[${tag}] the mistake shows once; pressing it goes to the stop field, explains it, and a checked fix makes the plan work`, s3d.once && s3d.guide && s3d.field === PRO_T(lang, 'odSVal') && s3d.fixes >= 2 && s3d.why.length > 20 && s3d.after.length > 5 && s3d.fixed && s3d.inp, JSON.stringify(s3d));
     await page.evaluate(() => { const T = PRO.app.T, g = (k) => [...document.querySelectorAll('.pm-odm .pm-cf')].find(x => x.querySelector('span') && x.querySelector('span').textContent === T(k)); const m = g('odSMode').querySelector('select'); m.value = 'atr'; m.dispatchEvent(new Event('change', { bubbles: true })); const v = g('odSVal').querySelector('input'); v.value = '2'; v.dispatchEvent(new Event('input', { bubbles: true })); });
     await btn('odP_pct'); let s4 = await st();
     ok(`[${tag}] the +5/+10/+20% exit preset gives three exits and the plan is valid again`, s4.rowsX === 3 && !s4.err.includes(PRO_T(lang, 'odE_side')) && s4.tables[1] === 3, JSON.stringify(s4));
