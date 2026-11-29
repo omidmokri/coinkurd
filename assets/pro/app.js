@@ -639,7 +639,7 @@
       var b = x.bar, n = this.bars.length;
       if (n && this.bars[n - 1].t === b.t) this.bars[n - 1] = b; else if (!n || b.t > this.bars[n - 1].t) this.bars.push(b); else return;
       this.tick(x.isNew); emit('tick', this, b, x.closed);
-    } else if (what === 'state') { this.legend(); if (F.state === 'error') this.msg(F.err === 'rate' ? T('noRate', { c: P.quoteOf ? P.quoteOf(this.cfg.sym) : '' }) : F.err === 'tf' ? T('gmDaily') : T('noData', { s: this.cfg.sym })); }
+    } else if (what === 'state') { this.legend(); if (F.state === 'error') this.msg(F.err === 'rate' ? T('noRate', { c: P.quoteOf ? P.quoteOf(this.cfg.sym) : '' }) : F.err === 'tf' ? T('gmDaily') : F.err === 'exdown' ? T('exNoData', { s: this.cfg.sym, x: P.exName ? P.exName(F.ex) : F.ex }) : T('noData', { s: this.cfg.sym })); }
   };
   Cell.prototype.fit = function () {
     var n = this.disp.length; if (!n) return;

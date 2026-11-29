@@ -2287,6 +2287,38 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
   }
 
   /* ---------- Binance unreachable: OKX blocked too, BTC falls back to the site snapshot */
+  /* an exchange the visitor picked (Coinbase): a remembered "did not answer" must not blank the chart, and when the
+     exchange really is down the message names it, not Binance and OKX */
+  if (!ONLY || ONLY === 'cd' || ONLY === 'exc') for (const [vw, vh, lang] of [[1280, 860, 'en'], [390, 800, 'fa']]) {
+    const { page, ctx } = await newPage(vw, vh, lang);
+    const tag = `picked exchange ${lang} ${vw}`, H = { 'access-control-allow-origin': '*' };
+    let down = false, asked = 0;
+    await page.route(/api\.exchange\.coinbase\.com\//, r => {
+      asked++;
+      if (down) return r.fulfill({ status: 503, headers: H, body: 'down' });
+      const u = new URL(r.request().url());
+      if (u.pathname === '/time') return r.fulfill({ status: 200, contentType: 'application/json', headers: H, body: JSON.stringify({ epoch: Date.now() / 1000 }) });
+      const g = +u.searchParams.get('granularity') || 86400, end = Math.floor(Date.now() / 1000 / g) * g, rows = [];
+      for (let k = 0; k < 300; k++) { const tt = end - k * g, b = bar('BTCUSDT', tt, g); rows.push([tt, +b[3], +b[2], +b[1], +b[4], +b[5]]); }
+      r.fulfill({ status: 200, contentType: 'application/json', headers: H, body: JSON.stringify(rows) });
+    });
+    const setUp = async () => page.evaluate(() => {
+      const s = JSON.parse(localStorage.getItem('ek_pro') || '{}'); s.charts = [{ sym: 'BTC', tf: '1d', ex: 'coinbase', type: 'candle' }]; s.active = 0; s.layout = '1';
+      localStorage.setItem('ek_pro', JSON.stringify(s));
+      localStorage.setItem('ek_reach', JSON.stringify({ coinbase: { up: false, t: Date.now() - 60000 } }));
+    });
+    await setUp(); await page.reload({ waitUntil: 'domcontentloaded' });
+    const loaded = await page.waitForFunction(() => { const c = PRO.app && PRO.app.cells()[0]; return c && c.feed && c.feed.src === 'coinbase' && c.disp.length > 200; }, null, { timeout: 20000 }).then(() => true, () => false);
+    const st = await page.evaluate(() => { const c = PRO.app.cells()[0]; return { ex: c.cfg.ex, src: c.feed.src, n: c.disp.length, msg: (c.el.querySelector('.pm-msg') || {}).textContent || '' }; });
+    ok(`${tag}: a stale "Coinbase did not answer" is checked again and the chart loads from Coinbase`, loaded && st.ex === 'coinbase' && asked > 0, JSON.stringify(st));
+    await shot(page, `89_exc_ok_${lang}_${vw}`);
+    down = true; await setUp(); await page.evaluate(() => localStorage.removeItem('ek_reach')); await page.reload({ waitUntil: 'domcontentloaded' });
+    const msg = await page.waitForFunction(() => { const c = PRO.app && PRO.app.cells()[0]; const m = c && c.el.querySelector('.pm-msg'); return m && m.offsetParent && /Coinbase/.test(m.textContent) ? m.textContent : null; }, null, { timeout: 25000 }).then(h => h.jsonValue(), () => '');
+    ok(`${tag}: when Coinbase is really down the message names Coinbase, not Binance and OKX`, !!msg && !/Binance, OKX|بایننس، OKX/.test(msg), msg);
+    await shot(page, `89_exc_down_${lang}_${vw}`);
+    await ctx.close();
+  }
+
   if (!ONLY) {
     const ctx = await browser.newContext({ viewport: { width: 1000, height: 700 }, serviceWorkers: 'block' }); const page = await ctx.newPage();
     page.on('pageerror', e => errors.push('[offline] ' + e.message));
