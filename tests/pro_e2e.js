@@ -70,6 +70,7 @@ function tgAll() { const now = Math.floor(Date.now() / 1000), cur = {}; Object.k
 const OVR = {};          /* test hook: the next miniTicker prices of a symbol */
 async function mockNet(page, stats) {
   await page.route(/fonts\.(googleapis|gstatic)\.com|www\.okx\.com|t\.me\//, r => r.abort());
+  await page.route(/\/data\/ohlc\//, r => r.fulfill({ status: 404, body: '{}' }));   /* the real price store would mix real prices into the mock ones; the store test serves its own */
   await page.route(/tgju\.org/, async r => {
     const u = new URL(r.request().url()); stats.tgju = (stats.tgju || 0) + 1; const H = { 'access-control-allow-origin': '*' };
     if (/\/tv2\/history/.test(u.pathname)) return r.fulfill({ status: 200, contentType: 'application/json', headers: H, body: JSON.stringify(tgHist(u.searchParams)) });
