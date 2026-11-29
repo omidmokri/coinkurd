@@ -63,7 +63,7 @@
      skipped outright and the site's own snapshot (/data/…) is used straight away. A host that did answer is used as
      before. The memory is per browser and only ever makes the site faster — if localStorage is unavailable the probe
      just runs again. */
-  var RTTL = 36e5, RKEY = 'ek_reach', REACH = {}, RBUSY = {};
+  var RTTL = 36e5, RNEG = 12e4, RKEY = 'ek_reach', REACH = {}, RBUSY = {};
   /* one cheap probe per host, remembered for an hour (below). The exchanges a visitor can pick are probed the same
      way: Coinbase and Kraken answer nothing at all on some networks, and without this a visitor who picks one waits
      out the whole timeout on every chart before seeing an error. */
@@ -71,7 +71,7 @@
     coinbase: 'https://api.exchange.coinbase.com/time', bybit: 'https://api.bybit.com/v5/market/time', kraken: 'https://api.kraken.com/0/public/Time' };
   try {
     var _r = JSON.parse(localStorage.getItem(RKEY) || '{}');
-    for (var _h in _r) if (_r[_h] && Date.now() - _r[_h].t < RTTL) REACH[_h] = _r[_h];
+    for (var _h in _r) if (_r[_h] && Date.now() - _r[_h].t < (_r[_h].up ? RTTL : RNEG)) REACH[_h] = _r[_h];
   } catch (e) { }
   function remember(host, up) {
     REACH[host] = { up: up, t: Date.now() };
@@ -79,9 +79,9 @@
   }
   function reach(host) {
     var r = REACH[host];
-    if (r && Date.now() - r.t < RTTL) return Promise.resolve(r.up);
+    if (r && Date.now() - r.t < (r.up ? RTTL : RNEG)) return Promise.resolve(r.up);
     if (RBUSY[host]) return RBUSY[host];
-    RBUSY[host] = getJSON(RPROBE[host], 3500).then(function () { return true; }, function () { return false; })
+    RBUSY[host] = getJSON(RPROBE[host], host === 'binance' || host === 'okx' ? 3500 : 6000).then(function () { return true; }, function () { return false; })
       .then(function (up) { remember(host, up); delete RBUSY[host]; return up; });
     return RBUSY[host];
   }
@@ -89,7 +89,10 @@
   function ifUp(host, make) {
     return reach(host).then(function (up) { if (!up) throw new Error(host + ' unreachable'); return make(); });
   }
-  P.reach = reach; P.ifUp = ifUp;
+  /* a "did not answer" is remembered for two minutes only (one slow moment must not blank a chart for an hour),
+     and forget() drops it so the next try asks the host again */
+  function forget(host) { delete REACH[host]; try { localStorage.setItem(RKEY, JSON.stringify(REACH)); } catch (e) { } }
+  P.reach = reach; P.ifUp = ifUp; P.forget = forget;
 
   function rowB(k) { var b = { t: Math.floor(k[0] / 1000), o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] }; if (k[9] != null && isFinite(+k[9])) b.tb = +k[9]; return b; }   /* tb: taker-buy volume, for delta and CVD */
   function klines(sym, iv, limit, start, end) {
@@ -300,9 +303,14 @@
   };
   Feed.prototype.start = function () {
     var self = this, tf = this.tf;
-    this.state = 'load'; this.tell('state');
+    this.state = 'load'; this.tell('state'); this.exFresh = false;
     if (this.ex) return this.fromEx().catch(function (e) {
-      self.err = 'nodata'; self.exErr = e; self.state = 'error'; self.tell('state');
+      /* a remembered "unreachable" may be stale: ask the exchange itself once more before giving up */
+      if (!self.exFresh && /unreachable/.test(String(e && e.message))) { self.exFresh = true; forget(self.ex); return self.fromEx(); }
+      throw e;
+    }).catch(function (e) {
+      self.exFresh = false; forget(self.ex);
+      self.err = 'exdown'; self.exErr = e; self.state = 'error'; self.tell('state');
       clearTimeout(self.retryT); self.retryT = setTimeout(function () { if (!self.dead && self.refs) self.start(); }, 30000);
     });
     reach('okx');                       /* probe the fallback at the same time, so a dead Binance costs one wait, not two */
