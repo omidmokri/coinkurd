@@ -1064,9 +1064,9 @@
     ex = P.EX && P.EX[ex] && ex !== 'binance' ? ex : null;
     if ((this.cfg.ex || null) === ex) return;
     function go() { self.cfg.ex = ex || undefined; if (self.replay && P.replayStop) P.replayStop(self, true); self.load(); paintTop(); save(); }
-    /* Coinbase and Kraken answer nothing at all on some networks. The host is probed once and the answer kept for an
-       hour (data.js), so this says so straight away instead of leaving the chart waiting out a timeout. */
+    /* Coinbase and Kraken answer nothing at all on some networks. The host is probed when picked (data.js), so this says so straight away instead of leaving the chart waiting out a timeout. */
     if (!ex || !P.reach) return go();
+    if (P.forget) P.forget(ex);       /* a pick asks the exchange itself, never an old "did not answer" */
     P.reach(ex).then(function (up) { if (up) go(); else toast(T('exDown', { x: P.exName(ex) })); }, go);
   };
   Cell.prototype.setTF = function (tf) { if (!P.parseTF(tf) || tf === this.cfg.tf) return; this.cfg.tf = tf; if (this.replay && P.replayStop) P.replayStop(this, true); this.load(); save(); emit('tf', this); };
