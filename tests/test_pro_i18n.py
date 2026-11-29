@@ -13,10 +13,11 @@ LANGS = ("ckb", "fa", "ar", "en")
 
 
 def strings():
-    code = ("global.window=globalThis;require(process.argv[1]);require(process.argv[2]);require(process.argv[3]);"
+    code = ("global.window=globalThis;require(process.argv[1]);require(process.argv[2]);require(process.argv[3]);require(process.argv[4]);require(process.argv[5]);"
             "process.stdout.write(JSON.stringify({S:PRO.STR,DEF:Object.keys(PRO.ind.DEF),P:[...new Set(Object.values(PRO.ind.DEF).flatMap(d=>Object.keys(d.p)))]}))")
     js = "global.document={addEventListener(){}};global.navigator={};"
-    p = subprocess.run(["node", "-e", js + code, os.path.join(PRO, "i18n.js"), os.path.join(PRO, "ind.js"), os.path.join(PRO, "draw.js")],
+    p = subprocess.run(["node", "-e", js + code, os.path.join(PRO, "i18n.js"), os.path.join(PRO, "ind.js"), os.path.join(PRO, "draw.js"),
+                        os.path.join(PRO, "ind2s.js"), os.path.join(PRO, "ind2.js")],
                        capture_output=True, text=True, check=True)
     return json.loads(p.stdout)
 

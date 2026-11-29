@@ -646,7 +646,7 @@
   var ORDER_SMC = ['ms', 'fvg', 'ob', 'eqhl'];
   var ORDER_PAT = ['cp_all', 'cp_engulf', 'cp_hammer', 'cp_star', 'cp_doji', 'cp_mstar', 'cp_soldiers', 'cp_harami', 'cp_pierce', 'cp_maru', 'cp_tweezer', 'cp_inside'];
   var ORDER_CK = ['ksc', 'kpl', 'kspiral', 'kmacro'];
-  var EXT = {}, USER = {};                                   /* USER: the visitor's own scripts (script.js), id → function (bars, params) */
+  var EXT = {}, USER = {}, X = {}, COMCAT = {};               /* X: id → function (columns, params, LIB, bars) from ind2.js; COMCAT: id → style */                                   /* USER: the visitor's own scripts (script.js), id → function (bars, params) */
   var _unused_ext;                                             /* server-made data the app loads for the indicators that need it */
   var ORDER_PANE = ['vol', 'rsi', 'macd', 'stoch', 'srsi', 'cci', 'willr', 'mfi', 'mom', 'roc', 'ao', 'ac', 'uo', 'ppo', 'tsi', 'trix', 'cmo', 'crsi', 'fisher', 'rvgi', 'kst', 'copp', 'dpo',
     'adx', 'aroon', 'vortex', 'chop', 'mass', 'bbpow', 'bop', 'atr', 'adr', 'bbp', 'bbw', 'sd', 'hv', 'rvi', 'obv', 'adl', 'chosc', 'cmf', 'efi', 'eom', 'pvt', 'vo'];
@@ -665,7 +665,7 @@
     var d = DEF[id] && DEF[id].p, o = {}; if (!d) return o; p = p || {};
     if (DEF[id].free) { for (var fk in d) o[fk] = num(p[fk], d[fk], -1e12, 1e12); return o; }
     for (var k in d) {
-      var dv = d[k], b = BND[k];
+      var dv = d[k], b = (DEF[id].b && DEF[id].b[k]) || BND[k];            /* an indicator may give its own bounds (ind2.js) */
       o[k] = b ? (b[2] ? num(p[k], dv, b[0], b[1]) : int(p[k], dv, b[0], b[1])) : (dv % 1 !== 0) ? num(p[k], dv, 0.0001, 100) : int(p[k], dv, 1, 500);
     }
     return o;
@@ -918,6 +918,7 @@
   function compute(id, bars, p) {
     var C = cols(bars), q = params(id, p), r;
     if (USER[id]) return USER[id](bars, q) || {};
+    if (X[id]) return X[id](C, q, LIB, bars) || {};                 /* the community library (ind2.js) */
     if (id === 'vdelta' || id === 'cvd') { C.bars = bars; return comm(id, C, q) || {}; }
     if (ORDER_COM.indexOf(id) >= 0 || ORDER_CK.indexOf(id) >= 0) return comm(id, C, q) || {};
     switch (id) {
@@ -1021,6 +1022,11 @@
     }
     return {};
   }
+  var LIB = { arr: arr, ok: ok, sma: sma, ema: ema, rma: rma, wma: wma, stdev: stdev, highest: highest, lowest: lowest, tr: tr, atr: atr, change: change, rsi: rsi, macd: macd, bb: bb,
+    stoch: stoch, stochRsi: stochRsi, cci: cci, mfi: mfi, willr: willr, obv: obv, roc: roc, adx: adx, psar: psar, supertrend: supertrend, donchian: donchian, keltner: keltner, ichimoku: ichimoku,
+    vwap: vwap, heikin: heikin, dv: dv, map2: map2, sum: sum, back: back, hl2: hl2, barSec: barSec, hma: hma, dema: dema, tema: tema, vwma: vwma, alma: alma, linreg: linreg, mcginley: mcginley,
+    trueRange: trueRange, uo: uo, adLine: adLine, cmf: cmf, aroon: aroon, vortex: vortex, chop: chop, cmo: cmo, tsi: tsi, swma: swma, fisher: fisher, prank: prank, streak: streak, trail: trail, cols: cols };
+  M.X = X; M.COMCAT = COMCAT; M.lib = LIB;
   M.DEF = DEF; M.ORDER_OVER = ORDER_OVER; M.ORDER_PANE = ORDER_PANE; M.ORDER_COM = ORDER_COM; M.EXT = EXT; M.USER = USER; M.ORDER_PROF = ORDER_PROF; M.ORDER_PAT = ORDER_PAT; M.candles = candles; M.structure = structure; M.ORDER_SMC = ORDER_SMC; M.ORDER_CK = ORDER_CK; M.compute = compute; M.params = params; M.cols = cols; M.ok = ok;
   root.PRO = root.PRO || {}; root.PRO.ind = M;
   if (typeof module !== 'undefined' && module.exports) module.exports = M;
