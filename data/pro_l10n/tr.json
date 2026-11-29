@@ -666,8 +666,8 @@
 "Coin_Kurd · açık kaynak"
 ],
 "cat_com": [
-"90566b4c6f",
-"Topluluk favorileri"
+"dc21f7fd44",
+"Genel göstergeler"
 ],
 "cat_ek": [
 "84bfe05ceb",
@@ -716,6 +716,50 @@
 "cat_watch": [
 "ee71d326b7",
 "İzleme listem"
+],
+"ccat_all": [
+"6a72085653",
+"Tümü"
+],
+"ccat_btc": [
+"a430c0061d",
+"Bitcoin döngüsü"
+],
+"ccat_cycle": [
+"6482115137",
+"Döngüler (Ehlers)"
+],
+"ccat_ma": [
+"2803828380",
+"Hareketli ortalamalar"
+],
+"ccat_mom": [
+"c29791e587",
+"Momentum"
+],
+"ccat_pat": [
+"0d6025de73",
+"Mum formasyonları"
+],
+"ccat_sig": [
+"a0976fa44c",
+"Al/Sat sinyalleri"
+],
+"ccat_sr": [
+"3f1c4fe734",
+"Seviyeler ve yapı"
+],
+"ccat_trend": [
+"dae07c6ee8",
+"Trend"
+],
+"ccat_vol": [
+"3b18e8e332",
+"Hacim"
+],
+"ccat_vola": [
+"088242404c",
+"Volatilite ve bantlar"
 ],
 "chg": [
 "0277959611",
@@ -1728,6 +1772,10 @@
 "exDown": [
 "e8ba18613e",
 "{x} bu bağlantıda yanıt vermiyor. Grafik mevcut borsasında kalmaya devam eder."
+],
+"exNoData": [
+"bd9cd9a20d",
+"{x} şu anda yanıt vermiyor, bu nedenle oradan {s} grafiği alınamıyor. Her 30 saniyede bir tekrar sorgulanır; borsa menüsünden Binance'e tek tıkla ulaşabilirsiniz."
 ],
 "exNote": [
 "0eb4c03240",
@@ -4465,9 +4513,25 @@
 "f16caa6fee",
 "Giriş bölgesi"
 ],
+"odFeatAll": [
+"913afff1fa",
+"Tümünü seç"
+],
+"odFeatAuto": [
+"63e8d1083a",
+"Bu plan için seç"
+],
+"odFeatAutoDone": [
+"306884d6ad",
+"Bu plana uygun {n} araç açık."
+],
 "odFeatHint": [
 "7c0964efe1",
 "İşaretli bir araç çalışır ve sonucu sayılara dahil olur: risk, test, Monte Carlo. İşaretlenmemişse hiçbir şeyi değiştirmez."
+],
+"odFeatNone": [
+"c043160a89",
+"Tümünü temizle"
 ],
 "odFeatT": [
 "0d3a60841b",
@@ -4552,6 +4616,38 @@
 "odFilt_volu": [
 "986b4e9ddb",
 "Hacim ve VWAP"
+],
+"odFixAfter": [
+"e61ef3f927",
+"Sonra: ortalama {avg} · stop {sl} · risk −{risk}"
+],
+"odFixApply": [
+"cfea419c3b",
+"Uygula"
+],
+"odFixBest": [
+"cbd20bcd65",
+"· en iyi {r}R"
+],
+"odFixDone": [
+"90b99efeaa",
+"Düzeltildi. Plan tekrar çalışıyor."
+],
+"odFixHint": [
+"9f8eafb208",
+"Nasıl düzelteceğimi göster"
+],
+"odFixNext": [
+"15398f18d5",
+"Bunu düzeltir, ardından: {e}"
+],
+"odFixNone": [
+"196f8f0fe2",
+"Burada kontrol edebileceğim bir düzeltme bulunamadı. Vurgulanan alanı değiştirin."
+],
+"odFixT": [
+"213747aaa5",
+"Sorun nedir ve nasıl düzeltilir"
 ],
 "odFromStart": [
 "fe112c8cee",
@@ -5225,6 +5321,110 @@
 "e9733d1599",
 "Değer (×ATR, % veya fiyat)"
 ],
+"odS_actNo": [
+"5c2e7f41e8",
+"Takibi hemen başlat"
+],
+"odS_actR": [
+"928136677d",
+"Takibi 1R seviyesinde başlat ({p})"
+],
+"odS_eAdd": [
+"f9b9aaf27b",
+"Mevcut fiyattan, {p}, %100 ile giriş yap"
+],
+"odS_eDel": [
+"80fa23fe5c",
+"{n}. girişi kaldır ({p})"
+],
+"odS_eEq": [
+"4c8d5c9d9d",
+"Girişleri eşit böl, her biri %{q}"
+],
+"odS_eFillQ": [
+"cda90aea17",
+"{n}. girişe kalan %{q} oranını ver"
+],
+"odS_eScale": [
+"a5f74dc074",
+"Giriş paylarını %100 yapacak şekilde ölçeklendir"
+],
+"odS_fee": [
+"bd11962085",
+"Komisyonu %{v} yap"
+],
+"odS_lev": [
+"c437750728",
+"Kaldıracı {v} yap"
+],
+"odS_lin": [
+"d2a0f03ec2",
+"USDT (lineer) sözleşmeye geç"
+],
+"odS_long": [
+"31a8baf0c1",
+"Long yap"
+],
+"odS_risk": [
+"e59de5f5e9",
+"Hesabın %{v} kadarıyla risk al"
+],
+"odS_slip": [
+"df219ec71d",
+"Kaymayı (slippage) 0 yap"
+],
+"odS_stopAt": [
+"603b44b63c",
+"Stop seviyesini {p} fiyatına taşı"
+],
+"odS_stopAtr": [
+"49581e4293",
+"Stop seviyesini en derin girişin {v}×ATR ötesine koy"
+],
+"odS_stopPct": [
+"bb4bd09603",
+"Stop seviyesini en derin girişin %{v} ötesine koy"
+],
+"odS_trail": [
+"d210255ac3",
+"Takibi %{v} yap"
+],
+"odS_trailAtr": [
+"936f7b9977",
+"Takibi {v}×ATR yap"
+],
+"odS_trailOff": [
+"a412a3b5cc",
+"Takip eden stopu kapat"
+],
+"odS_trim": [
+"894041e820",
+"İlk 10 girişi ve 8 çıkışı tut"
+],
+"odS_xAt": [
+"bfa127d5af",
+"{n}. çıkışı {p} fiyatına taşı"
+],
+"odS_xDel": [
+"dfeef9ddec",
+"{n}. çıkışı kaldır"
+],
+"odS_xEq": [
+"c8bcce3ff3",
+"Çıkışları eşit böl, her biri %{q}"
+],
+"odS_xR": [
+"6841797585",
+"1R, 2R ve 3R çıkışlarını kullan"
+],
+"odS_xScale": [
+"ea1183defb",
+"Çıkış paylarını %100 yapacak şekilde ölçeklendir"
+],
+"odS_xSort": [
+"fbe4e93faf",
+"Çıkışları en yakından başlayarak sırala"
+],
 "odSave": [
 "0eee2d3fa4",
 "Risk panosuna kaydet"
@@ -5633,9 +5833,89 @@
 "7cdecebf9d",
 "Bu dağılımı kullan"
 ],
+"odW_actL": [
+"8ef39a3082",
+"Takip {p} seviyesinde başlıyor, bu da ortalama girişinizin ({avg}) altında. Long işlemde takibin kârda, ortalamanın üzerinde başlaması gerekir."
+],
+"odW_actS": [
+"652434a728",
+"Takip {p} seviyesinde başlıyor, bu da ortalama girişinizin ({avg}) üzerinde. Short işlemde takibin kârda, ortalamanın altında başlaması gerekir."
+],
+"odW_atr": [
+"bc119c74bf",
+"ATR stopu için grafiğin ATR değeri gerekir ve henüz yeterli geçmiş yok."
+],
+"odW_bal": [
+"f9b72ed070",
+"Hesap bakiyenizi yazın. İşlem büyüklüğü buna göre hesaplanır."
+],
+"odW_entryPct": [
+"a156c2417c",
+"Giriş paylarınızın toplamı %{s}. Toplamları tam olarak %100 olmalıdır."
+],
 "odW_inRange": [
 "44db20d843",
 "{l} giriş aralığınızın içinde yer alıyor, bu nedenle her giriş dolmadan önce gerçekleşebilir."
+],
+"odW_inverse": [
+"04bbaffaf7",
+"Coin teminatlı (inverse) sözleşmeler burada hesaplanmaz."
+],
+"odW_lev": [
+"1b301448a4",
+"Kaldıraç 1 ile 500 arasında olmalıdır. Şu anki değer {v}."
+],
+"odW_many": [
+"a1a1b679e1",
+"{e} giriş ve {x} çıkış var. En fazla 10 giriş ve 8 çıkış olabilir."
+],
+"odW_noEntry": [
+"78d2d22e54",
+"Henüz giriş fiyatı yok, bu yüzden planlanacak bir şey yok."
+],
+"odW_numF": [
+"541b943e26",
+"“{f}” pozitif bir sayı gerektirir."
+],
+"odW_order": [
+"78ee17c362",
+"{n}. çıkış ({x}), {m}. çıkıştan ({y}) daha uzakta değil. Her hedefin girişe olan uzaklığı bir öncekinden fazla olmalıdır."
+],
+"odW_pctOver": [
+"1904073663",
+"Çıkışlarınız pozisyonun %{s} kadarlık kısmını kapatıyor, ancak kapatılacak sadece %100 var."
+],
+"odW_risk": [
+"c8d724472c",
+"Risk, hesabın %{v} kadarı olarak ayarlanmış ve %100'den fazla olamaz. Çoğu tüccar işlem başına %1 veya %2 risk alır."
+],
+"odW_sideL": [
+"4a6fa2e18d",
+"Long işlemde stop, en düşük girişiniz olan {deep} seviyesinin altında olmalıdır. Şu anda {sl} seviyesinde, bu yüzden işlem açıldığı anda kapanır."
+],
+"odW_sideS": [
+"f1a5a36fb7",
+"Short işlemde stop, en yüksek girişiniz olan {deep} seviyesinin üzerinde olmalıdır. Şu anda {sl} seviyesinde, bu yüzden işlem açıldığı anda kapanır."
+],
+"odW_spotShort": [
+"840e631433",
+"Spot piyasada sadece satın alabilirsiniz, bu nedenle short yapmak mümkün değildir."
+],
+"odW_stop": [
+"ac5c1f3693",
+"“{v}” stop değeri geçersiz. Yüzdesel stop için 0 ile 100 arasında bir sayı gerekir."
+],
+"odW_tpL": [
+"1d30a3e29e",
+"{n}. çıkış {x} seviyesinde, ancak ortalama girişiniz {avg}. Long işlemde bir hedef ortalamanın üzerinde olmalıdır, aksi takdirde zararla kapanır."
+],
+"odW_tpS": [
+"a8f1499a7e",
+"{n}. çıkış {x} seviyesinde, ancak ortalama girişiniz {avg}. Short işlemde bir hedef ortalamanın altında olmalıdır, aksi takdirde zararla kapanır."
+],
+"odW_trail": [
+"64edf2e432",
+"Takip eden stop için bir mesafe gerekir: 50'nin altında bir yüzde veya bir ATR çarpanı."
 ],
 "odWhat": [
 "97211a8888",
@@ -6861,9 +7141,17 @@
 "0777981263",
 "{c} cinsinden fiyatlar artık sizin kurunuzu kullanıyor."
 ],
+"p_alpha": [
+"58061aa544",
+"Alfa"
+],
 "p_amp": [
 "15b948e105",
 "Genlik"
+],
+"p_ann": [
+"36d510e345",
+"Yıllıklandır (1 = evet)"
 ],
 "p_atr": [
 "0d1283ae88",
@@ -6881,13 +7169,25 @@
 "3541c5f4e1",
 "Bant uzunluğu"
 ],
+"p_bbsm": [
+"2df99da939",
+"Ortalama uzunluk"
+],
 "p_bw": [
 "1d06cbba91",
 "Bant genişliği"
 ],
+"p_ccd": [
+"e6b1e6c752",
+"Düzeltme sabiti"
+],
 "p_chdev": [
 "65acb623a8",
 "Kanal sapması"
+],
+"p_cm": [
+"4bfc46bc92",
+"Komisyon"
 ],
 "p_coeff": [
 "b032583db6",
@@ -6897,9 +7197,17 @@
 "9151f8433f",
 "Dönüşüm"
 ],
+"p_cyc": [
+"801dea4389",
+"Döngü uzunluğu"
+],
 "p_d": [
 "b3f1b37ebe",
 "%D"
+],
+"p_days": [
+"f6bb0f468a",
+"Gün sayısı"
 ],
 "p_dev": [
 "22c5464699",
@@ -6912,6 +7220,14 @@
 "p_div": [
 "67764db749",
 "Bölen"
+],
+"p_e1": [
+"bd58253f4f",
+"İlk EMA uzunluğu"
+],
+"p_e2": [
+"501bd4cd6d",
+"İkinci EMA uzunluğu"
 ],
 "p_ema": [
 "7e3d1174a7",
@@ -6929,9 +7245,33 @@
 "e2f2bf4a45",
 "Hızlı 2"
 ],
+"p_first": [
+"530f4e9fe7",
+"İlk uzunluk"
+],
+"p_gamma": [
+"cba508b121",
+"Gama"
+],
 "p_hi": [
 "70a2565504",
 "Üst seviye"
+],
+"p_hp": [
+"2127e2fa4e",
+"Yüksek geçiren periyot"
+],
+"p_hp2": [
+"bc425b1524",
+"İkinci yüksek geçiren periyot"
+],
+"p_hpf": [
+"2127e2fa4e",
+"Yüksek geçiren periyot"
+],
+"p_ialpha": [
+"58061aa544",
+"Alfa"
 ],
 "p_inc": [
 "d12f1fabbb",
@@ -6945,9 +7285,29 @@
 "18e791c2e7",
 "Çene kaydırması"
 ],
+"p_jph": [
+"f6371a4980",
+"Faz"
+],
+"p_jpow": [
+"7548ab52c3",
+"Güç"
+],
 "p_k": [
 "a0623fa9a3",
 "%K düzeltme"
+],
+"p_k1": [
+"ac7d9d8f50",
+"K1 Faktörü"
+],
+"p_k2": [
+"20c4c8ee7e",
+"K2 Faktörü"
+],
+"p_kback": [
+"aaa86268eb",
+"Geçmiş barlar"
 ],
 "p_kcm": [
 "aa2c34c47b",
@@ -6956,6 +7316,10 @@
 "p_key": [
 "ab76f1670b",
 "Anahtar değer"
+],
+"p_knn": [
+"4788fa9e4a",
+"Komşular"
 ],
 "p_l1": [
 "ba51565baf",
@@ -6973,6 +7337,10 @@
 "a5c110eb00",
 "MA 4 uzunluğu"
 ],
+"p_lam": [
+"d0c97f06b9",
+"Düzenlileştirme"
+],
 "p_lb": [
 "0f484e5cc3",
 "Yüzdelik geriye dönük"
@@ -6984,6 +7352,14 @@
 "p_len": [
 "3bade34ecb",
 "Uzunluk"
+],
+"p_lev": [
+"871d8d6d94",
+"Bant seviyesi %"
+],
+"p_lim": [
+"ac044eba51",
+"Limit hareket"
 ],
 "p_lips": [
 "3734054201",
@@ -7001,21 +7377,61 @@
 "9fecaba9d5",
 "Uzun uzunluğu"
 ],
+"p_lpf": [
+"8e8967be2d",
+"Düzeltme periyodu"
+],
 "p_ma": [
 "2df99da939",
 "Ortalama uzunluğu"
+],
+"p_mamaf": [
+"0489235863",
+"Hızlı limit"
+],
+"p_mamas": [
+"cb8563860a",
+"Yavaş limit"
 ],
 "p_max": [
 "a8df2fec28",
 "Maksimum"
 ],
+"p_mcl": [
+"aa8ee70db9",
+"Orta döngü uzunluğu"
+],
+"p_mcm": [
+"8137b3f8a3",
+"Orta döngü çarpanı"
+],
 "p_mid": [
 "ea4bfecf8c",
 "Orta uzunluk"
 ],
+"p_minor": [
+"ac02d31341",
+"Son pencere"
+],
+"p_mlen": [
+"b05f106a70",
+"Momentum uzunluğu"
+],
+"p_mom": [
+"b05f106a70",
+"Momentum uzunluğu"
+],
 "p_mult": [
 "b032583db6",
 "Çarpan"
+],
+"p_mvf": [
+"530f4e9fe7",
+"İlk uzunluk"
+],
+"p_mvs": [
+"777238bba3",
+"İkinci uzunluk"
 ],
 "p_n": [
 "a44d6c906d",
@@ -7028,6 +7444,10 @@
 "p_n2": [
 "2df99da939",
 "Ortalama uzunluğu"
+],
+"p_nwr": [
+"392c24922c",
+"Göreceli ağırlıklandırma"
 ],
 "p_offset": [
 "ce66771654",
@@ -7049,17 +7469,57 @@
 "b1f698cc3d",
 "Yüksek yüzdelik"
 ],
+"p_poles": [
+"1511ff062a",
+"Kutuplar"
+],
+"p_qn": [
+"5e97cfb69b",
+"Süreç gürültüsü"
+],
 "p_qqe": [
 "f1fb561b11",
 "QQE faktörü"
+],
+"p_qqe2": [
+"e0cc70b97c",
+"İkinci QQE faktörü"
+],
+"p_qthr": [
+"c51f7b7227",
+"Eşik değeri"
+],
+"p_r1": [
+"d217f85109",
+"RCI 1 uzunluğu"
+],
+"p_r2": [
+"cb17c0aca4",
+"RCI 2 uzunluğu"
+],
+"p_r3": [
+"0f12ea79dc",
+"RCI 3 uzunluğu"
 ],
 "p_rank": [
 "1df2ca7462",
 "Yüzdelik sıra uzunluğu"
 ],
+"p_rf2mult": [
+"a06dd9af88",
+"Yavaş çarpan"
+],
+"p_rf2per": [
+"aef09a871f",
+"Yavaş periyot"
+],
 "p_right": [
 "307c9815b6",
 "Sağ çubuklar"
+],
+"p_roc": [
+"af9178d2e1",
+"Değişim oranı (ROC) uzunluğu"
 ],
 "p_rows": [
 "52d0b35277",
@@ -7068,6 +7528,22 @@
 "p_rsi": [
 "560e6b61c6",
 "RSI uzunluğu"
+],
+"p_rv": [
+"1e0f64e25a",
+"RVI düzeltme"
+],
+"p_scl": [
+"5cf530e982",
+"Kısa döngü uzunluğu"
+],
+"p_scm": [
+"47755decf3",
+"Kısa döngü çarpanı"
+],
+"p_sdl": [
+"6095a050e1",
+"Standart sapma uzunluğu"
 ],
 "p_sf": [
 "590f20262b",
@@ -7085,6 +7561,10 @@
 "c51a7d4312",
 "Sigma"
 ],
+"p_sl": [
+"2b80426b0a",
+"Stochastic uzunluğu"
+],
 "p_slow": [
 "33dcec9ce4",
 "Yavaş"
@@ -7092,6 +7572,10 @@
 "p_slow2": [
 "c252d2ccab",
 "Yavaş 2"
+],
+"p_sm": [
+"dcc490125c",
+"Düzeltme"
 ],
 "p_smooth": [
 "054d3bf0dd",
@@ -7101,13 +7585,41 @@
 "270f297d68",
 "Span B"
 ],
+"p_ss": [
+"793f761c65",
+"Düzeltici periyodu"
+],
 "p_start": [
 "952f375412",
 "Başlangıç"
 ],
+"p_step": [
+"dc416e1088",
+"Adım"
+],
+"p_stm1": [
+"9e2c58e51e",
+"Çarpan 1"
+],
+"p_stm2": [
+"46143d0703",
+"Çarpan 2"
+],
+"p_stm3": [
+"96bd9b1eb0",
+"Çarpan 3"
+],
+"p_stoch": [
+"2b80426b0a",
+"Stochastic uzunluğu"
+],
 "p_streak": [
 "bdb67c4061",
 "Seri RSI uzunluğu"
+],
+"p_t3vf": [
+"ca3a24d0ff",
+"Hacim faktörü"
 ],
 "p_teeth": [
 "0e231f56e8",
@@ -7117,9 +7629,53 @@
 "345e39e330",
 "Diş kaydırması"
 ],
+"p_tick": [
+"20e26f8c99",
+"Min tik"
+],
+"p_tmax": [
+"50589930a8",
+"En uzun uzunluk"
+],
+"p_tmin": [
+"d9be1a710c",
+"En kısa uzunluk"
+],
+"p_vfic": [
+"24f357379d",
+"Hacim limiti"
+],
+"p_vib": [
+"39b345e770",
+"Titresim"
+],
+"p_vlen": [
+"b05f106a70",
+"Momentum uzunluğu"
+],
+"p_waes": [
+"031cfc25f8",
+"Hassasiyet"
+],
+"p_weeks": [
+"7d75266a53",
+"Hafta"
+],
+"p_wema": [
+"be7e28eb5c",
+"EMA haftaları"
+],
+"p_win": [
+"46179fcb6e",
+"Pencere uzunluğu"
+],
 "p_wma": [
 "91acef5dac",
 "WMA uzunluğu"
+],
+"p_wsma": [
+"804e3010f8",
+"SMA haftaları"
 ],
 "palActions": [
 "c3cd636a58",

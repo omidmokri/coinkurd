@@ -666,8 +666,8 @@
 "Coin_Kurd · mã nguồn mở"
 ],
 "cat_com": [
-"90566b4c6f",
-"Yêu thích bởi cộng đồng"
+"dc21f7fd44",
+"Chỉ báo công khai"
 ],
 "cat_ek": [
 "84bfe05ceb",
@@ -716,6 +716,50 @@
 "cat_watch": [
 "ee71d326b7",
 "Danh sách theo dõi của tôi"
+],
+"ccat_all": [
+"6a72085653",
+"Tất cả"
+],
+"ccat_btc": [
+"a430c0061d",
+"Chu kỳ Bitcoin"
+],
+"ccat_cycle": [
+"6482115137",
+"Chu kỳ (Ehlers)"
+],
+"ccat_ma": [
+"2803828380",
+"Đường trung bình động"
+],
+"ccat_mom": [
+"c29791e587",
+"Động lượng"
+],
+"ccat_pat": [
+"0d6025de73",
+"Mô hình nến"
+],
+"ccat_sig": [
+"a0976fa44c",
+"Tín hiệu mua/bán"
+],
+"ccat_sr": [
+"3f1c4fe734",
+"Mức giá & cấu trúc"
+],
+"ccat_trend": [
+"dae07c6ee8",
+"Xu hướng"
+],
+"ccat_vol": [
+"3b18e8e332",
+"Khối lượng"
+],
+"ccat_vola": [
+"088242404c",
+"Biến động & dải phân kỳ"
 ],
 "chg": [
 "0277959611",
@@ -1728,6 +1772,10 @@
 "exDown": [
 "e8ba18613e",
 "{x} không phản hồi trên kết nối này. Biểu đồ vẫn giữ nguyên trên sàn giao dịch hiện tại."
+],
+"exNoData": [
+"bd9cd9a20d",
+"{x} hiện không phản hồi, vì vậy không có biểu đồ {s} từ sàn giao dịch này. Hệ thống sẽ thử lại mỗi 30 giây; Binance chỉ cách một lượt nhấn trong menu sàn giao dịch."
 ],
 "exNote": [
 "0eb4c03240",
@@ -4449,9 +4497,25 @@
 "f16caa6fee",
 "Vùng vào lệnh"
 ],
+"odFeatAll": [
+"913afff1fa",
+"Chọn tất cả"
+],
+"odFeatAuto": [
+"63e8d1083a",
+"Chọn cho kế hoạch này"
+],
+"odFeatAutoDone": [
+"306884d6ad",
+"Đã bật {n} công cụ phù hợp với kế hoạch này."
+],
 "odFeatHint": [
 "7c0964efe1",
 "Công cụ được tích chọn sẽ hoạt động và kết quả của nó được đưa vào các con số: rủi ro, bài kiểm tra, Monte Carlo. Nếu bỏ tích, nó không thay đổi gì."
+],
+"odFeatNone": [
+"c043160a89",
+"Xóa tất cả"
 ],
 "odFeatT": [
 "0d3a60841b",
@@ -4536,6 +4600,38 @@
 "odFilt_volu": [
 "986b4e9ddb",
 "Khối lượng và VWAP"
+],
+"odFixAfter": [
+"e61ef3f927",
+"Sau đó: trung bình {avg} · stop {sl} · rủi ro −{risk}"
+],
+"odFixApply": [
+"cfea419c3b",
+"Áp dụng"
+],
+"odFixBest": [
+"cbd20bcd65",
+"· tốt nhất {r}R"
+],
+"odFixDone": [
+"90b99efeaa",
+"Đã sửa. Kế hoạch hoạt động bình thường trở lại."
+],
+"odFixHint": [
+"9f8eafb208",
+"Hiển thị cách sửa"
+],
+"odFixNext": [
+"15398f18d5",
+"Sửa lỗi này, sau đó: {e}"
+],
+"odFixNone": [
+"196f8f0fe2",
+"Không tìm thấy cách sửa có thể kiểm tra tại đây. Vui lòng thay đổi trường được đánh dấu."
+],
+"odFixT": [
+"213747aaa5",
+"Sự cố và cách khắc phục"
 ],
 "odFromStart": [
 "fe112c8cee",
@@ -5209,6 +5305,110 @@
 "e9733d1599",
 "Giá trị (×ATR, % hoặc giá)"
 ],
+"odS_actNo": [
+"5c2e7f41e8",
+"Kích hoạt trailing ngay lập tức"
+],
+"odS_actR": [
+"928136677d",
+"Bắt đầu trailing tại 1R ({p})"
+],
+"odS_eAdd": [
+"f9b9aaf27b",
+"Vào lệnh theo giá hiện tại, {p}, với 100%"
+],
+"odS_eDel": [
+"80fa23fe5c",
+"Xóa điểm vào lệnh {n} ({p})"
+],
+"odS_eEq": [
+"4c8d5c9d9d",
+"Chia đều các điểm vào lệnh, mỗi điểm {q}%"
+],
+"odS_eFillQ": [
+"cda90aea17",
+"Phân bổ {q}% còn lại cho điểm vào lệnh {n}"
+],
+"odS_eScale": [
+"a5f74dc074",
+"Điều chỉnh tỷ lệ vào lệnh cho đủ 100%"
+],
+"odS_fee": [
+"bd11962085",
+"Đặt phí giao dịch thành {v}%"
+],
+"odS_lev": [
+"c437750728",
+"Đặt đòn bẩy thành {v}"
+],
+"odS_lin": [
+"d2a0f03ec2",
+"Chuyển sang hợp đồng USDT (tuyến tính)"
+],
+"odS_long": [
+"31a8baf0c1",
+"Chuyển thành lệnh long"
+],
+"odS_risk": [
+"e59de5f5e9",
+"Rủi ro {v}% tài khoản"
+],
+"odS_slip": [
+"df219ec71d",
+"Đặt độ trượt giá thành 0"
+],
+"odS_stopAt": [
+"603b44b63c",
+"Dời stop-loss đến {p}"
+],
+"odS_stopAtr": [
+"49581e4293",
+"Đặt stop-loss cách điểm vào lệnh xa nhất {v}×ATR"
+],
+"odS_stopPct": [
+"bb4bd09603",
+"Đặt stop-loss cách điểm vào lệnh xa nhất {v}%"
+],
+"odS_trail": [
+"d210255ac3",
+"Đặt trailing thành {v}%"
+],
+"odS_trailAtr": [
+"936f7b9977",
+"Đặt trailing thành {v}×ATR"
+],
+"odS_trailOff": [
+"a412a3b5cc",
+"Tắt trailing stop"
+],
+"odS_trim": [
+"894041e820",
+"Giữ lại 10 điểm vào lệnh và 8 điểm thoát lệnh đầu tiên"
+],
+"odS_xAt": [
+"bfa127d5af",
+"Dời điểm thoát lệnh {n} đến {p}"
+],
+"odS_xDel": [
+"dfeef9ddec",
+"Xóa điểm thoát lệnh {n}"
+],
+"odS_xEq": [
+"c8bcce3ff3",
+"Chia đều các điểm thoát lệnh, mỗi điểm {q}%"
+],
+"odS_xR": [
+"6841797585",
+"Sử dụng các điểm thoát lệnh tại 1R, 2R và 3R"
+],
+"odS_xScale": [
+"ea1183defb",
+"Điều chỉnh tỷ lệ thoát lệnh cho đủ 100%"
+],
+"odS_xSort": [
+"fbe4e93faf",
+"Sắp xếp điểm thoát lệnh theo thứ tự từ gần nhất"
+],
 "odSave": [
 "0eee2d3fa4",
 "Lưu vào bảng rủi ro"
@@ -5617,9 +5817,89 @@
 "7cdecebf9d",
 "Sử dụng cách chia này"
 ],
+"odW_actL": [
+"8ef39a3082",
+"Trailing bắt đầu tại {p}, thấp hơn điểm vào lệnh trung bình ({avg}). Trong lệnh long, trailing phải bắt đầu khi có lợi nhuận, tức là trên mức trung bình."
+],
+"odW_actS": [
+"652434a728",
+"Trailing bắt đầu tại {p}, cao hơn điểm vào lệnh trung bình ({avg}). Trong lệnh short, trailing phải bắt đầu khi có lợi nhuận, tức là dưới mức trung bình."
+],
+"odW_atr": [
+"bc119c74bf",
+"Stop-loss theo ATR cần dữ liệu ATR của biểu đồ, nhưng chưa có đủ lịch sử dữ liệu."
+],
+"odW_bal": [
+"f9b72ed070",
+"Nhập số dư tài khoản của bạn. Kích thước lệnh sẽ được tính toán từ số dư này."
+],
+"odW_entryPct": [
+"a156c2417c",
+"Tổng tỷ lệ điểm vào lệnh của bạn là {s}%. Tổng số phải bằng đúng 100%."
+],
 "odW_inRange": [
 "44db20d843",
 "{l} nằm trong vùng vào lệnh của bạn, vì vậy nó có thể khớp trước khi tất cả các lệnh vào được thực hiện."
+],
+"odW_inverse": [
+"04bbaffaf7",
+"Hợp đồng ký quỹ bằng Coin không được hỗ trợ tính toán tại đây."
+],
+"odW_lev": [
+"1b301448a4",
+"Đòn bẩy phải nằm trong khoảng từ 1 đến 500. Hiện tại là {v}."
+],
+"odW_many": [
+"a1a1b679e1",
+"Đang có {e} điểm vào lệnh và {x} điểm thoát lệnh. Tối đa là 10 điểm vào lệnh và 8 điểm thoát lệnh."
+],
+"odW_noEntry": [
+"78d2d22e54",
+"Chưa có giá entry, do đó không thể lập kế hoạch."
+],
+"odW_numF": [
+"541b943e26",
+"“{f}” yêu cầu một số dương."
+],
+"odW_order": [
+"78ee17c362",
+"Điểm thoát lệnh {n} ({x}) không xa hơn điểm thoát lệnh {m} ({y}). Mỗi mục tiêu sau phải xa điểm vào lệnh hơn mục tiêu trước đó."
+],
+"odW_pctOver": [
+"1904073663",
+"Các điểm thoát lệnh của bạn đóng {s}% vị thế, nhưng tối đa chỉ có 100% để đóng."
+],
+"odW_risk": [
+"c8d724472c",
+"Rủi ro được đặt ở mức {v}% tài khoản và không thể vượt quá 100%. Hầu hết trader chỉ rủi ro 1 hoặc 2% cho mỗi lệnh."
+],
+"odW_sideL": [
+"4a6fa2e18d",
+"Trong lệnh long, stop-loss phải thấp hơn điểm vào lệnh thấp nhất của bạn, {deep}. Hiện tại đang ở {sl}, lệnh sẽ đóng ngay khi vừa mở."
+],
+"odW_sideS": [
+"f1a5a36fb7",
+"Trong lệnh short, stop-loss phải cao hơn điểm vào lệnh cao nhất của bạn, {deep}. Hiện tại đang ở {sl}, lệnh sẽ đóng ngay khi vừa mở."
+],
+"odW_spotShort": [
+"840e631433",
+"Trên thị trường spot bạn chỉ có thể mua, nên không thể thực hiện lệnh short."
+],
+"odW_stop": [
+"ac5c1f3693",
+"Giá trị stop-loss “{v}” không hợp lệ. Stop-loss theo phần trăm cần một số từ 0 đến 100."
+],
+"odW_tpL": [
+"1d30a3e29e",
+"Điểm thoát lệnh {n} ở mức {x}, nhưng điểm vào lệnh trung bình là {avg}. Trong lệnh long, mục tiêu phải cao hơn mức trung bình, nếu không sẽ đóng trong rủi ro thua lỗ."
+],
+"odW_tpS": [
+"a8f1499a7e",
+"Điểm thoát lệnh {n} ở mức {x}, nhưng điểm vào lệnh trung bình là {avg}. Trong lệnh short, mục tiêu phải thấp hơn mức trung bình, nếu không sẽ đóng trong rủi ro thua lỗ."
+],
+"odW_trail": [
+"64edf2e432",
+"Trailing stop cần một khoảng cách: phần trăm dưới 50 hoặc một bội số của ATR."
 ],
 "odWhat": [
 "97211a8888",
@@ -6845,9 +7125,17 @@
 "0777981263",
 "Giá tính bằng {c} hiện sử dụng tỷ giá của bạn."
 ],
+"p_alpha": [
+"58061aa544",
+"Alpha"
+],
 "p_amp": [
 "15b948e105",
 "Biên độ"
+],
+"p_ann": [
+"36d510e345",
+"Quy năm (1 = có)"
 ],
 "p_atr": [
 "0d1283ae88",
@@ -6865,13 +7153,25 @@
 "3541c5f4e1",
 "Độ dài dải"
 ],
+"p_bbsm": [
+"2df99da939",
+"Độ dài trung bình"
+],
 "p_bw": [
 "1d06cbba91",
 "Băng thông"
 ],
+"p_ccd": [
+"e6b1e6c752",
+"Hằng số làm mượt"
+],
 "p_chdev": [
 "65acb623a8",
 "Độ lệch kênh"
+],
+"p_cm": [
+"4bfc46bc92",
+"Hoa hồng"
 ],
 "p_coeff": [
 "b032583db6",
@@ -6881,9 +7181,17 @@
 "9151f8433f",
 "Đường chuyển đổi"
 ],
+"p_cyc": [
+"801dea4389",
+"Độ dài chu kỳ"
+],
 "p_d": [
 "b3f1b37ebe",
 "%D"
+],
+"p_days": [
+"f6bb0f468a",
+"Số ngày"
 ],
 "p_dev": [
 "22c5464699",
@@ -6896,6 +7204,14 @@
 "p_div": [
 "67764db749",
 "Số chia"
+],
+"p_e1": [
+"bd58253f4f",
+"Độ dài EMA thứ nhất"
+],
+"p_e2": [
+"501bd4cd6d",
+"Độ dài EMA thứ hai"
 ],
 "p_ema": [
 "7e3d1174a7",
@@ -6913,9 +7229,33 @@
 "e2f2bf4a45",
 "Nhanh 2"
 ],
+"p_first": [
+"530f4e9fe7",
+"Độ dài đầu tiên"
+],
+"p_gamma": [
+"cba508b121",
+"Gamma"
+],
 "p_hi": [
 "70a2565504",
 "Mức trên"
+],
+"p_hp": [
+"2127e2fa4e",
+"Chu kỳ thông cao (High-pass)"
+],
+"p_hp2": [
+"bc425b1524",
+"Chu kỳ thông cao thứ hai"
+],
+"p_hpf": [
+"2127e2fa4e",
+"Chu kỳ thông cao"
+],
+"p_ialpha": [
+"58061aa544",
+"Alpha"
 ],
 "p_inc": [
 "d12f1fabbb",
@@ -6929,9 +7269,29 @@
 "18e791c2e7",
 "Độ lệch Jaw"
 ],
+"p_jph": [
+"f6371a4980",
+"Pha"
+],
+"p_jpow": [
+"7548ab52c3",
+"Lũy thừa"
+],
 "p_k": [
 "a0623fa9a3",
 "Làm mịn %K"
+],
+"p_k1": [
+"ac7d9d8f50",
+"Hệ số K1"
+],
+"p_k2": [
+"20c4c8ee7e",
+"Hệ số K2"
+],
+"p_kback": [
+"aaa86268eb",
+"Số thanh nến lịch sử"
 ],
 "p_kcm": [
 "aa2c34c47b",
@@ -6940,6 +7300,10 @@
 "p_key": [
 "ab76f1670b",
 "Giá trị khóa"
+],
+"p_knn": [
+"4788fa9e4a",
+"Số điểm lân cận"
 ],
 "p_l1": [
 "ba51565baf",
@@ -6957,6 +7321,10 @@
 "a5c110eb00",
 "Độ dài MA 4"
 ],
+"p_lam": [
+"d0c97f06b9",
+"Khâu chuẩn hóa (Regularization)"
+],
 "p_lb": [
 "0f484e5cc3",
 "Độ dài phần trăm"
@@ -6968,6 +7336,14 @@
 "p_len": [
 "3bade34ecb",
 "Độ dài"
+],
+"p_lev": [
+"871d8d6d94",
+"Mức dải %"
+],
+"p_lim": [
+"ac044eba51",
+"Giới hạn biên độ"
 ],
 "p_lips": [
 "3734054201",
@@ -6985,21 +7361,61 @@
 "9fecaba9d5",
 "Độ dài lệnh Long"
 ],
+"p_lpf": [
+"8e8967be2d",
+"Chu kỳ làm mượt"
+],
 "p_ma": [
 "2df99da939",
 "Độ dài trung bình"
+],
+"p_mamaf": [
+"0489235863",
+"Giới hạn nhanh"
+],
+"p_mamas": [
+"cb8563860a",
+"Giới hạn chậm"
 ],
 "p_max": [
 "a8df2fec28",
 "Tối đa"
 ],
+"p_mcl": [
+"aa8ee70db9",
+"Độ dài chu kỳ trung bình"
+],
+"p_mcm": [
+"8137b3f8a3",
+"Hệ số chu kỳ trung bình"
+],
 "p_mid": [
 "ea4bfecf8c",
 "Độ dài ở giữa"
 ],
+"p_minor": [
+"ac02d31341",
+"Cửa sổ gần đây"
+],
+"p_mlen": [
+"b05f106a70",
+"Độ dài động lượng"
+],
+"p_mom": [
+"b05f106a70",
+"Độ dài động lượng"
+],
 "p_mult": [
 "b032583db6",
 "Hệ số nhân"
+],
+"p_mvf": [
+"530f4e9fe7",
+"Độ dài đầu tiên"
+],
+"p_mvs": [
+"777238bba3",
+"Độ dài thứ hai"
 ],
 "p_n": [
 "a44d6c906d",
@@ -7012,6 +7428,10 @@
 "p_n2": [
 "2df99da939",
 "Độ dài trung bình"
+],
+"p_nwr": [
+"392c24922c",
+"Trọng số tương đối"
 ],
 "p_offset": [
 "ce66771654",
@@ -7033,17 +7453,57 @@
 "b1f698cc3d",
 "Phần trăm cao"
 ],
+"p_poles": [
+"1511ff062a",
+"Cực (Poles)"
+],
+"p_qn": [
+"5e97cfb69b",
+"Nhiễu hệ thống (Process noise)"
+],
 "p_qqe": [
 "f1fb561b11",
 "Hệ số QQE"
+],
+"p_qqe2": [
+"e0cc70b97c",
+"Hệ số QQE thứ hai"
+],
+"p_qthr": [
+"c51f7b7227",
+"Ngưỡng"
+],
+"p_r1": [
+"d217f85109",
+"Độ dài RCI 1"
+],
+"p_r2": [
+"cb17c0aca4",
+"Độ dài RCI 2"
+],
+"p_r3": [
+"0f12ea79dc",
+"Độ dài RCI 3"
 ],
 "p_rank": [
 "1df2ca7462",
 "Độ dài Percent-rank"
 ],
+"p_rf2mult": [
+"a06dd9af88",
+"Hệ số nhân chậm"
+],
+"p_rf2per": [
+"aef09a871f",
+"Chu kỳ chậm"
+],
 "p_right": [
 "307c9815b6",
 "Thanh bên phải"
+],
+"p_roc": [
+"af9178d2e1",
+"Độ dài tỷ lệ thay đổi (ROC)"
 ],
 "p_rows": [
 "52d0b35277",
@@ -7052,6 +7512,22 @@
 "p_rsi": [
 "560e6b61c6",
 "Độ dài RSI"
+],
+"p_rv": [
+"1e0f64e25a",
+"Làm mượt RVI"
+],
+"p_scl": [
+"5cf530e982",
+"Độ dài chu kỳ ngắn"
+],
+"p_scm": [
+"47755decf3",
+"Hệ số chu kỳ ngắn"
+],
+"p_sdl": [
+"6095a050e1",
+"Độ dài độ lệch chuẩn"
 ],
 "p_sf": [
 "590f20262b",
@@ -7069,6 +7545,10 @@
 "c51a7d4312",
 "Sigma"
 ],
+"p_sl": [
+"2b80426b0a",
+"Chiều dài Stochastic"
+],
 "p_slow": [
 "33dcec9ce4",
 "Đường chậm"
@@ -7076,6 +7556,10 @@
 "p_slow2": [
 "c252d2ccab",
 "Chậm 2"
+],
+"p_sm": [
+"dcc490125c",
+"Làm mượt"
 ],
 "p_smooth": [
 "054d3bf0dd",
@@ -7085,13 +7569,41 @@
 "270f297d68",
 "Span B"
 ],
+"p_ss": [
+"793f761c65",
+"Chu kỳ làm mượt"
+],
 "p_start": [
 "952f375412",
 "Bắt đầu"
 ],
+"p_step": [
+"dc416e1088",
+"Bước"
+],
+"p_stm1": [
+"9e2c58e51e",
+"Hệ số nhân 1"
+],
+"p_stm2": [
+"46143d0703",
+"Hệ số nhân 2"
+],
+"p_stm3": [
+"96bd9b1eb0",
+"Hệ số nhân 3"
+],
+"p_stoch": [
+"2b80426b0a",
+"Chiều dài Stochastic"
+],
 "p_streak": [
 "bdb67c4061",
 "Độ dài Streak RSI"
+],
+"p_t3vf": [
+"ca3a24d0ff",
+"Hệ số khối lượng"
 ],
 "p_teeth": [
 "0e231f56e8",
@@ -7101,9 +7613,53 @@
 "345e39e330",
 "Độ lệch Teeth"
 ],
+"p_tick": [
+"20e26f8c99",
+"Tick tối thiểu"
+],
+"p_tmax": [
+"50589930a8",
+"Chiều dài dài nhất"
+],
+"p_tmin": [
+"d9be1a710c",
+"Chiều dài ngắn nhất"
+],
+"p_vfic": [
+"24f357379d",
+"Giới hạn khối lượng"
+],
+"p_vib": [
+"39b345e770",
+"Độ rung"
+],
+"p_vlen": [
+"b05f106a70",
+"Chiều dài Momentum"
+],
+"p_waes": [
+"031cfc25f8",
+"Độ nhạy"
+],
+"p_weeks": [
+"7d75266a53",
+"Tuần"
+],
+"p_wema": [
+"be7e28eb5c",
+"Số tuần EMA"
+],
+"p_win": [
+"46179fcb6e",
+"Chiều dài cửa sổ"
+],
 "p_wma": [
 "91acef5dac",
 "Độ dài WMA"
+],
+"p_wsma": [
+"804e3010f8",
+"Số tuần SMA"
 ],
 "palActions": [
 "c3cd636a58",
