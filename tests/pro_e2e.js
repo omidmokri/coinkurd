@@ -2287,6 +2287,44 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
   }
 
   /* ---------- Binance unreachable: OKX blocked too, BTC falls back to the site snapshot */
+  /* the site's own store of closed candles (data/ohlc): history comes from the store, Binance gives only the newer
+     candles, scrolling back reads older chunks of the store, and with every exchange down the chart still has its history */
+  if (!ONLY || ONLY === 'cd' || ONLY === 'store') for (const [vw, vh, lang] of [[1280, 860, 'en'], [390, 800, 'fa']]) {
+    const { page, ctx } = await newPage(vw, vh, lang);
+    const tag = `price store ${lang} ${vw}`, D = 86400, now = Math.floor(Date.now() / 1000), last = Math.floor(now / D) * D - 3 * D, first = last - 2400 * D;
+    const row = t => { const b = bar('BTCUSDT', t, D); return [t, +b[1], +b[2], +b[3], +b[4], +b[5], +b[9]]; };
+    const asked = { chunks: [], kl: [] }; let binanceDown = false;
+    await page.route(/\/data\/ohlc\//, r => {
+      const u = new URL(r.request().url()), m = /\/data\/ohlc\/(.+)$/.exec(u.pathname)[1];
+      if (m === 'index.json') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ t: new Date().toISOString(), tf: ['1w', '1d', '4h', '1h'], s: { BTC: { '1d': [first, last, 2401] } } }) });
+      const c = /^BTC\/1d\/(\d{4})\.json$/.exec(m); if (!c) return r.fulfill({ status: 404, body: '[]' });
+      asked.chunks.push(c[1]); const y0 = Date.UTC(+c[1], 0, 1) / 1000, y1 = Date.UTC(+c[1] + 1, 0, 1) / 1000, rows = [];
+      for (let t = Math.max(first, y0); t < y1 && t <= last; t += D) rows.push(row(t));
+      r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(rows) });
+    });
+    await page.route(/data-api\.binance\.vision\/api\/v3\/klines/, r => {
+      const u = new URL(r.request().url()); asked.kl.push({ iv: u.searchParams.get('interval'), s: +u.searchParams.get('startTime') || 0, e: +u.searchParams.get('endTime') || 0 });
+      if (binanceDown) return r.abort();
+      return r.fallback();
+    });
+    await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('ek_pro') || '{}'); s.charts = [{ sym: 'BTC', tf: '1d', type: 'candle' }]; s.active = 0; s.layout = '1'; localStorage.setItem('ek_pro', JSON.stringify(s)); localStorage.removeItem('ek_reach'); });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    const up = await page.waitForFunction(() => { const c = PRO.app && PRO.app.cells()[0]; return c && c.feed && c.feed.src === 'binance' && c.disp.length > 900; }, null, { timeout: 20000 }).then(() => true, () => false);
+    const a = await page.evaluate(L => { const c = PRO.app.cells()[0], d = c.disp; return { n: d.length, lastT: d[d.length - 1].t, stored: c.feed.stored, src: c.feed.src, gaps: d.slice(1).filter((b, i) => b.t - d[i].t !== 86400).length }; }, last);
+    const k1 = asked.kl.filter(k => k.iv === '1d');
+    ok(`${tag}: a daily BTC chart takes its history from the site's store and asks Binance only for the candles after the last stored one`,
+      up && a.stored && a.n >= 1000 && a.lastT > last && a.gaps === 0 && k1.length >= 1 && k1.every(k => k.s === (last + D) * 1000), JSON.stringify({ a, k1, chunks: asked.chunks }));
+    const c0 = asked.chunks.length, kb = asked.kl.length;
+    const more = await page.evaluate(async () => { const F = PRO.app.cells()[0].feed, b = F.base.length; await F.more(); return { before: b, after: F.base.length, first: F.base[0].t }; });
+    ok(`${tag}: scrolling back reads older years from the store, not from Binance`, more.after > more.before && asked.chunks.length > c0 && asked.kl.length === kb, JSON.stringify(more));
+    binanceDown = true;
+    await page.evaluate(() => localStorage.removeItem('ek_reach')); await page.reload({ waitUntil: 'domcontentloaded' });
+    const snap = await page.waitForFunction(() => { const c = PRO.app && PRO.app.cells()[0]; return c && c.feed && c.feed.stored && c.disp.length > 900 && c.feed.state !== 'load' ? { n: c.disp.length, src: c.feed.src, st: c.feed.state, err: c.feed.err, msg: c.el.querySelector('.pm-msg').hidden } : null; }, null, { timeout: 30000 }).then(h => h.jsonValue(), () => null);
+    ok(`${tag}: with Binance and OKX both down the chart still shows its whole history from the store, with no error`, !!snap && !snap.err && snap.msg, JSON.stringify(snap));
+    await shot(page, `90_store_${lang}_${vw}`);
+    await ctx.close();
+  }
+
   /* an exchange the visitor picked (Coinbase): a remembered "did not answer" must not blank the chart, and when the
      exchange really is down the message names it, not Binance and OKX */
   if (!ONLY || ONLY === 'cd' || ONLY === 'exc') for (const [vw, vh, lang] of [[1280, 860, 'en'], [390, 800, 'fa']]) {
