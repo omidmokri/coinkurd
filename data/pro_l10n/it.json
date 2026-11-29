@@ -666,8 +666,8 @@
 "Coin_Kurd · open source"
 ],
 "cat_com": [
-"90566b4c6f",
-"Preferiti dalla community"
+"dc21f7fd44",
+"Indicatori pubblici"
 ],
 "cat_ek": [
 "84bfe05ceb",
@@ -716,6 +716,50 @@
 "cat_watch": [
 "ee71d326b7",
 "La mia watchlist"
+],
+"ccat_all": [
+"6a72085653",
+"Tutti"
+],
+"ccat_btc": [
+"a430c0061d",
+"Ciclo di Bitcoin"
+],
+"ccat_cycle": [
+"6482115137",
+"Cicli (Ehlers)"
+],
+"ccat_ma": [
+"2803828380",
+"Medie mobili"
+],
+"ccat_mom": [
+"c29791e587",
+"Momentum"
+],
+"ccat_pat": [
+"0d6025de73",
+"Pattern di candele"
+],
+"ccat_sig": [
+"a0976fa44c",
+"Segnali buy/sell"
+],
+"ccat_sr": [
+"3f1c4fe734",
+"Livelli e struttura"
+],
+"ccat_trend": [
+"dae07c6ee8",
+"Trend"
+],
+"ccat_vol": [
+"3b18e8e332",
+"Volume"
+],
+"ccat_vola": [
+"088242404c",
+"Volatilità e bande"
 ],
 "chg": [
 "0277959611",
@@ -1728,6 +1772,10 @@
 "exDown": [
 "e8ba18613e",
 "{x} non risponde su questa connessione. Il grafico rimane sull'exchange corrente."
+],
+"exNoData": [
+"bd9cd9a20d",
+"{x} non risponde in questo momento, quindi non c'è alcun grafico di {s} da esso. Viene riprovato ogni 30 secondi; Binance è a un solo tocco nel menu degli exchange."
 ],
 "exNote": [
 "0eb4c03240",
@@ -4441,9 +4489,25 @@
 "f16caa6fee",
 "Zona di entrata"
 ],
+"odFeatAll": [
+"913afff1fa",
+"Seleziona tutto"
+],
+"odFeatAuto": [
+"63e8d1083a",
+"Scegli per questo piano"
+],
+"odFeatAutoDone": [
+"306884d6ad",
+"{n} strumenti adatti a questo piano sono attivi."
+],
 "odFeatHint": [
 "7c0964efe1",
 "Uno strumento spuntato funziona e il suo risultato entra nei numeri: il rischio, il test, il Monte Carlo. Se deselezionato, non cambia nulla."
+],
+"odFeatNone": [
+"c043160a89",
+"Cancella tutto"
 ],
 "odFeatT": [
 "0d3a60841b",
@@ -4528,6 +4592,38 @@
 "odFilt_volu": [
 "986b4e9ddb",
 "Volume e VWAP"
+],
+"odFixAfter": [
+"e61ef3f927",
+"Poi: media {avg} · stop {sl} · rischio −{risk}"
+],
+"odFixApply": [
+"cfea419c3b",
+"Applica"
+],
+"odFixBest": [
+"cbd20bcd65",
+"· miglior {r}R"
+],
+"odFixDone": [
+"90b99efeaa",
+"Corretto. Il piano funziona di nuovo."
+],
+"odFixHint": [
+"9f8eafb208",
+"Mostrami come correggerlo"
+],
+"odFixNext": [
+"15398f18d5",
+"Corregge questo, poi: {e}"
+],
+"odFixNone": [
+"196f8f0fe2",
+"Non ho trovato una correzione da verificare qui. Modifica il campo evidenziato."
+],
+"odFixT": [
+"213747aaa5",
+"Cosa c'è che non va e come correggerlo"
 ],
 "odFromStart": [
 "fe112c8cee",
@@ -5201,6 +5297,110 @@
 "e9733d1599",
 "Valore (×ATR, % o prezzo)"
 ],
+"odS_actNo": [
+"5c2e7f41e8",
+"Avvia subito il trailing"
+],
+"odS_actR": [
+"928136677d",
+"Avvia il trailing a 1R ({p})"
+],
+"odS_eAdd": [
+"f9b9aaf27b",
+"Entra al prezzo corrente, {p}, con il 100%"
+],
+"odS_eDel": [
+"80fa23fe5c",
+"Rimuovi entrata {n} ({p})"
+],
+"odS_eEq": [
+"4c8d5c9d9d",
+"Dividi le entrate equamente, {q}% ciascuna"
+],
+"odS_eFillQ": [
+"cda90aea17",
+"Assegna all'entrata {n} il {q}% rimanente"
+],
+"odS_eScale": [
+"a5f74dc074",
+"Riscala le quote di entrata per fare il 100%"
+],
+"odS_fee": [
+"bd11962085",
+"Imposta la commissione a {v}%"
+],
+"odS_lev": [
+"c437750728",
+"Imposta la leva a {v}"
+],
+"odS_lin": [
+"d2a0f03ec2",
+"Passa a un contratto USDT (lineare)"
+],
+"odS_long": [
+"31a8baf0c1",
+"Imposta come long"
+],
+"odS_risk": [
+"e59de5f5e9",
+"Rischia il {v}% del conto"
+],
+"odS_slip": [
+"df219ec71d",
+"Imposta lo slippage a 0"
+],
+"odS_stopAt": [
+"603b44b63c",
+"Sposta lo stop a {p}"
+],
+"odS_stopAtr": [
+"49581e4293",
+"Metti lo stop {v}×ATR oltre l'entrata più profonda"
+],
+"odS_stopPct": [
+"bb4bd09603",
+"Metti lo stop {v}% oltre l'entrata più profonda"
+],
+"odS_trail": [
+"d210255ac3",
+"Imposta il trailing a {v}%"
+],
+"odS_trailAtr": [
+"936f7b9977",
+"Imposta il trailing a {v}×ATR"
+],
+"odS_trailOff": [
+"a412a3b5cc",
+"Disattiva il trailing stop"
+],
+"odS_trim": [
+"894041e820",
+"Mantieni le prime 10 entrate e 8 uscite"
+],
+"odS_xAt": [
+"bfa127d5af",
+"Sposta l'uscita {n} a {p}"
+],
+"odS_xDel": [
+"dfeef9ddec",
+"Rimuovi uscita {n}"
+],
+"odS_xEq": [
+"c8bcce3ff3",
+"Dividi le uscite equamente, {q}% ciascuna"
+],
+"odS_xR": [
+"6841797585",
+"Usa uscite a 1R, 2R e 3R"
+],
+"odS_xScale": [
+"ea1183defb",
+"Riscala le quote di uscita per fare il 100%"
+],
+"odS_xSort": [
+"fbe4e93faf",
+"Ordina le uscite, la più vicina per prima"
+],
 "odSave": [
 "0eee2d3fa4",
 "Salva nella risk board"
@@ -5609,9 +5809,89 @@
 "7cdecebf9d",
 "Usa questo split"
 ],
+"odW_actL": [
+"8ef39a3082",
+"Il trailing inizia a {p}, che è sotto la tua entrata media ({avg}). In un long deve iniziare in profitto, sopra la media."
+],
+"odW_actS": [
+"652434a728",
+"Il trailing inizia a {p}, che è sopra la tua entrata media ({avg}). In uno short deve iniziare in profitto, sotto la media."
+],
+"odW_atr": [
+"bc119c74bf",
+"Uno stop ATR richiede l'ATR del grafico e non c'è ancora abbastanza cronologia."
+],
+"odW_bal": [
+"f9b72ed070",
+"Scrivi il saldo del tuo conto. La dimensione dell'operazione viene calcolata da esso."
+],
+"odW_entryPct": [
+"a156c2417c",
+"Le tue quote di entrata sommano a {s}%. Insieme devono fare esattamente il 100%."
+],
 "odW_inRange": [
 "44db20d843",
 "{l} si trova all'interno del tuo range di ingresso, quindi può essere eseguito prima di tutti gli ingressi."
+],
+"odW_inverse": [
+"04bbaffaf7",
+"I contratti marginati in coin non sono calcolati qui."
+],
+"odW_lev": [
+"1b301448a4",
+"La leva deve essere compresa tra 1 e 500. Ora è {v}."
+],
+"odW_many": [
+"a1a1b679e1",
+"Ci sono {e} entrate e {x} uscite. Il massimo è 10 entrate e 8 uscite."
+],
+"odW_noEntry": [
+"78d2d22e54",
+"Non c'è ancora un prezzo di entrata, quindi non c'è nulla da pianificare."
+],
+"odW_numF": [
+"541b943e26",
+"“{f}” richiede un numero positivo."
+],
+"odW_order": [
+"78ee17c362",
+"L'uscita {n} ({x}) non è più lontana dell'uscita {m} ({y}). Ogni target deve essere più lontano dall'entrata rispetto a quello precedente."
+],
+"odW_pctOver": [
+"1904073663",
+"Le tue uscite chiudono il {s}% della posizione, ma c'è solo il 100% da chiudere."
+],
+"odW_risk": [
+"c8d724472c",
+"Il rischio è impostato al {v}% del conto e non può essere superiore al 100%. La maggior parte dei trader rischia l'1 o il 2% per operazione."
+],
+"odW_sideL": [
+"4a6fa2e18d",
+"In un long lo stop deve essere sotto la tua entrata più bassa, {deep}. Ora è a {sl}, quindi l'operazione si chiuderebbe al momento dell'apertura."
+],
+"odW_sideS": [
+"f1a5a36fb7",
+"In uno short lo stop deve essere sopra la tua entrata più alta, {deep}. Ora è a {sl}, quindi l'operazione si chiuderebbe al momento dell'apertura."
+],
+"odW_spotShort": [
+"840e631433",
+"Su spot puoi solo comprare, quindi uno short non è possibile."
+],
+"odW_stop": [
+"ac5c1f3693",
+"Il valore dello stop “{v}” non funziona. Uno stop percentuale richiede un numero compreso tra 0 e 100."
+],
+"odW_tpL": [
+"1d30a3e29e",
+"L'uscita {n} è a {x}, ma la tua entrata media è {avg}. In un long un target deve essere sopra la media, altrimenti chiude in perdita."
+],
+"odW_tpS": [
+"a8f1499a7e",
+"L'uscita {n} è a {x}, ma la tua entrata media è {avg}. In uno short un target deve essere sotto la media, altrimenti chiude in perdita."
+],
+"odW_trail": [
+"64edf2e432",
+"Il trailing stop richiede una distanza: una percentuale inferiore a 50 o un multiplo ATR."
 ],
 "odWhat": [
 "97211a8888",
@@ -6837,9 +7117,17 @@
 "0777981263",
 "I prezzi in {c} ora utilizzano il tuo tasso."
 ],
+"p_alpha": [
+"58061aa544",
+"Alpha"
+],
 "p_amp": [
 "15b948e105",
 "Ampiezza"
+],
+"p_ann": [
+"36d510e345",
+"Annualizza (1 = sì)"
 ],
 "p_atr": [
 "0d1283ae88",
@@ -6857,13 +7145,25 @@
 "3541c5f4e1",
 "Lunghezza banda"
 ],
+"p_bbsm": [
+"2df99da939",
+"Lunghezza media"
+],
 "p_bw": [
 "1d06cbba91",
 "Larghezza di banda"
 ],
+"p_ccd": [
+"e6b1e6c752",
+"Costante di smoothing"
+],
 "p_chdev": [
 "65acb623a8",
 "Deviazione canale"
+],
+"p_cm": [
+"4bfc46bc92",
+"Commissione"
 ],
 "p_coeff": [
 "b032583db6",
@@ -6873,9 +7173,17 @@
 "9151f8433f",
 "Conversione"
 ],
+"p_cyc": [
+"801dea4389",
+"Lunghezza ciclo"
+],
 "p_d": [
 "b3f1b37ebe",
 "%D"
+],
+"p_days": [
+"f6bb0f468a",
+"Giorni"
 ],
 "p_dev": [
 "22c5464699",
@@ -6888,6 +7196,14 @@
 "p_div": [
 "67764db749",
 "Divisore"
+],
+"p_e1": [
+"bd58253f4f",
+"Lunghezza prima EMA"
+],
+"p_e2": [
+"501bd4cd6d",
+"Lunghezza seconda EMA"
 ],
 "p_ema": [
 "7e3d1174a7",
@@ -6905,9 +7221,33 @@
 "e2f2bf4a45",
 "Veloce 2"
 ],
+"p_first": [
+"530f4e9fe7",
+"Prima lunghezza"
+],
+"p_gamma": [
+"cba508b121",
+"Gamma"
+],
 "p_hi": [
 "70a2565504",
 "Livello superiore"
+],
+"p_hp": [
+"2127e2fa4e",
+"Periodo passa-alto"
+],
+"p_hp2": [
+"bc425b1524",
+"Secondo periodo passa-alto"
+],
+"p_hpf": [
+"2127e2fa4e",
+"Periodo passa-alto"
+],
+"p_ialpha": [
+"58061aa544",
+"Alpha"
 ],
 "p_inc": [
 "d12f1fabbb",
@@ -6921,9 +7261,29 @@
 "18e791c2e7",
 "Offset Jaw"
 ],
+"p_jph": [
+"f6371a4980",
+"Fase"
+],
+"p_jpow": [
+"7548ab52c3",
+"Potenza"
+],
 "p_k": [
 "a0623fa9a3",
 "Levigatura %K"
+],
+"p_k1": [
+"ac7d9d8f50",
+"Fattore K1"
+],
+"p_k2": [
+"20c4c8ee7e",
+"Fattore K2"
+],
+"p_kback": [
+"aaa86268eb",
+"Barre storiche"
 ],
 "p_kcm": [
 "aa2c34c47b",
@@ -6932,6 +7292,10 @@
 "p_key": [
 "ab76f1670b",
 "Valore chiave"
+],
+"p_knn": [
+"4788fa9e4a",
+"Vicini"
 ],
 "p_l1": [
 "ba51565baf",
@@ -6949,6 +7313,10 @@
 "a5c110eb00",
 "Lunghezza MA 4"
 ],
+"p_lam": [
+"d0c97f06b9",
+"Regolarizzazione"
+],
 "p_lb": [
 "0f484e5cc3",
 "Look-back percentile"
@@ -6960,6 +7328,14 @@
 "p_len": [
 "3bade34ecb",
 "Lunghezza"
+],
+"p_lev": [
+"871d8d6d94",
+"Livello banda %"
+],
+"p_lim": [
+"ac044eba51",
+"Movimento limite"
 ],
 "p_lips": [
 "3734054201",
@@ -6977,21 +7353,61 @@
 "9fecaba9d5",
 "Lunghezza periodo lungo"
 ],
+"p_lpf": [
+"8e8967be2d",
+"Periodo di smoothing"
+],
 "p_ma": [
 "2df99da939",
 "Lunghezza media"
+],
+"p_mamaf": [
+"0489235863",
+"Limite veloce"
+],
+"p_mamas": [
+"cb8563860a",
+"Limite lento"
 ],
 "p_max": [
 "a8df2fec28",
 "Massimo"
 ],
+"p_mcl": [
+"aa8ee70db9",
+"Lunghezza ciclo medio"
+],
+"p_mcm": [
+"8137b3f8a3",
+"Moltiplicatore ciclo medio"
+],
 "p_mid": [
 "ea4bfecf8c",
 "Lunghezza intermedia"
 ],
+"p_minor": [
+"ac02d31341",
+"Finestra recente"
+],
+"p_mlen": [
+"b05f106a70",
+"Lunghezza momentum"
+],
+"p_mom": [
+"b05f106a70",
+"Lunghezza momentum"
+],
 "p_mult": [
 "b032583db6",
 "Moltiplicatore"
+],
+"p_mvf": [
+"530f4e9fe7",
+"Prima lunghezza"
+],
+"p_mvs": [
+"777238bba3",
+"Seconda lunghezza"
 ],
 "p_n": [
 "a44d6c906d",
@@ -7004,6 +7420,10 @@
 "p_n2": [
 "2df99da939",
 "Lunghezza media"
+],
+"p_nwr": [
+"392c24922c",
+"Ponderazione relativa"
 ],
 "p_offset": [
 "ce66771654",
@@ -7025,17 +7445,57 @@
 "b1f698cc3d",
 "Percentile alto"
 ],
+"p_poles": [
+"1511ff062a",
+"Poli"
+],
+"p_qn": [
+"5e97cfb69b",
+"Rumore di processo"
+],
 "p_qqe": [
 "f1fb561b11",
 "Fattore QQE"
+],
+"p_qqe2": [
+"e0cc70b97c",
+"Secondo fattore QQE"
+],
+"p_qthr": [
+"c51f7b7227",
+"Soglia"
+],
+"p_r1": [
+"d217f85109",
+"Lunghezza RCI 1"
+],
+"p_r2": [
+"cb17c0aca4",
+"Lunghezza RCI 2"
+],
+"p_r3": [
+"0f12ea79dc",
+"Lunghezza RCI 3"
 ],
 "p_rank": [
 "1df2ca7462",
 "Lunghezza Percent-rank"
 ],
+"p_rf2mult": [
+"a06dd9af88",
+"Moltiplicatore lento"
+],
+"p_rf2per": [
+"aef09a871f",
+"Periodo lento"
+],
 "p_right": [
 "307c9815b6",
 "Barre a destra"
+],
+"p_roc": [
+"af9178d2e1",
+"Lunghezza rate-of-change"
 ],
 "p_rows": [
 "52d0b35277",
@@ -7044,6 +7504,22 @@
 "p_rsi": [
 "560e6b61c6",
 "Lunghezza RSI"
+],
+"p_rv": [
+"1e0f64e25a",
+"Smoothing RVI"
+],
+"p_scl": [
+"5cf530e982",
+"Lunghezza ciclo breve"
+],
+"p_scm": [
+"47755decf3",
+"Moltiplicatore ciclo breve"
+],
+"p_sdl": [
+"6095a050e1",
+"Lunghezza dev-std"
 ],
 "p_sf": [
 "590f20262b",
