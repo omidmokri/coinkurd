@@ -4,7 +4,8 @@
    ATR as % of price, bar count, the tool keys). No account, balance, price, symbol or anything about the visitor is sent.
    Answer: {"keys": [...]} — a subset of the tool keys. Any failure answers 503 and the page uses its own rules instead.
 
-   Bindings (Cloudflare dashboard): AI = Workers AI. Limits: 8 picks an hour per visitor address, 300 a day per instance. */
+   Deployed as Worker entekhab-odm on the owner's account (https://entekhab-odm.omid-mokri.workers.dev), edited in the
+   Cloudflare dashboard; mirror changes here. Bindings (Cloudflare dashboard): AI = Workers AI. Limits: 8 picks an hour per visitor address, 300 a day per instance. */
 const ORIGINS = ['https://entekhab.net', 'https://www.entekhab.net'];
 const MODEL = '@cf/meta/llama-3.1-8b-instruct-fast';
 const TOOLS = {
@@ -53,17 +54,17 @@ export default {
     };
     const list = keys.map(k => `${k}: ${TOOLS[k]}`).join('\n');
     const msgs = [
-      { role: 'system', content: 'You help a trader pick analysis tools for one trade plan. Choose the tools that matter for this plan: usually 8 to 16. Futures-only tools never for spot. Reply with only a JSON array of tool keys from the list, nothing else.' },
+      { role: 'system', content: 'You help a trader pick analysis tools for one trade plan. Choose the tools that matter for this plan: usually 8 to 14, never more than 16. Leave out tools that do not fit this plan. Futures-only tools never for spot. Reply with only a JSON array of tool keys from the list, nothing else.' },
       { role: 'user', content: `Plan: ${JSON.stringify(p)}\nTools:\n${list}` }
     ];
     try {
       const r = await Promise.race([env.AI.run(MODEL, { messages: msgs, max_tokens: 220, temperature: 0.2 }), new Promise((_, j) => setTimeout(() => j(new Error('timeout')), 7000))]);
-      const s = String(r && r.response || ''), m = s.match(/\[[\s\S]*?\]/); if (!m) throw new Error('no list');
-      let pick = JSON.parse(m[0]).filter(k => keys.includes(k));
+      const s = String(r && r.response || ''), m = s.match(/\[[\s\S]*?\]/); const ra = Array.isArray(r && r.response) ? r.response : null; if (!m && !ra) throw new Error('no list');
+      let pick = (ra || JSON.parse(m[0])).filter(k => keys.includes(k));
       if (p.contract === 'spot') pick = pick.filter(k => k !== 'crowd' && k !== 'liqc');
       pick = [...new Set(pick)];
-      if (pick.length < 3) throw new Error('too few');
+      if (pick.length < 4 || pick.length > 20) throw new Error('too few');
       return out(o, 200, { keys: pick });
-    } catch (e) { return out(o, 503, { error: 'model' }); }
+    } catch (e) { return out(o, 503, { error: 'model', why: String(e && e.message || e).slice(0, 160) }); }
   }
 };
