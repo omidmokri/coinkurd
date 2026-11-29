@@ -1423,8 +1423,8 @@
   }
   var CKTV = [['ksc', 'DRuCJ6Bk-Kurdistani-Style-Cycle'], ['kspiral', 'tECCygHQ-Kurdistani-Bitcoin-Spiral-Historical-Logarithmic-Visualization'], ['kmacro', 'IUgkPeGI-Kurdistani-Macro-Regime']];
   function indDialog() {
-    var a = active(), box = h('<div class="pm-id"><div class="pm-idhead"><input class="pm-in" type="search" autocomplete="off"><div class="pm-idm" role="tablist"></div><div class="pm-idt"></div></div><div class="pm-idl"></div><h4 class="pm-h4"></h4><div class="pm-ida"></div><div class="pm-tplrow"></div></div>');
-    var inp = $('input', box), mains = $('.pm-idm', box), tabs = $('.pm-idt', box), list = $('.pm-idl', box), act = $('.pm-ida', box), main = 'ind', tab = 'over';
+    var a = active(), box = h('<div class="pm-id"><div class="pm-idhead"><input class="pm-in" type="search" autocomplete="off"><div class="pm-idm" role="tablist"></div><div class="pm-idt"></div><div class="pm-idt pm-idt2"></div></div><div class="pm-idl"></div><h4 class="pm-h4"></h4><div class="pm-ida"></div><div class="pm-tplrow"></div></div>');
+    var inp = $('input', box), mains = $('.pm-idm', box), tabs = $('.pm-idt', box), subs = $('.pm-idt2', box), list = $('.pm-idl', box), act = $('.pm-ida', box), main = 'ind', tab = 'over', sub = 'all';
     inp.placeholder = T('searchInd'); $('.pm-h4', box).textContent = T('activeInds');
     /* TradingView's five kinds; the indicators have their own shelf of groups below */
     [['ind', 'indicators'], ['strat', 'mt_strat'], ['prof', 'mt_prof'], ['pat', 'mt_pat'], ['smc', 'mt_smc'], ['opt', 'mt_opt'], ['mine', 'mt_mine']].forEach(function (p) { var b = h('<button type="button" role="tab" class="pm-mtab' + (p[0] === main ? ' on' : '') + '"></button>'); b.textContent = T(p[1]); b.onclick = function () { main = p[0]; $$('.pm-mtab', mains).forEach(function (x) { x.classList.toggle('on', x === b); }); tabs.style.display = main === 'ind' ? '' : 'none'; draw(); }; mains.appendChild(b); });
@@ -1435,6 +1435,14 @@
       var mine = P.script ? P.script.list().map(function (x) { return x.id; }) : []; all = all.concat(mine);
       var ids = q ? all : main === 'opt' ? [] : main === 'smc' ? I.ORDER_SMC : main === 'mine' ? mine : main === 'prof' ? I.ORDER_PROF : main === 'pat' ? I.ORDER_PAT : main === 'strat' ? [] : tab === 'over' ? I.ORDER_OVER : tab === 'pane' ? I.ORDER_PANE : tab === 'com' ? I.ORDER_COM : tab === 'ck' ? I.ORDER_CK : Object.keys(LAYERS);
       ids = ids.filter(function (id) { var nm = (LAYERS[id] ? T('ly_' + id) : T('in_' + id)) + ' ' + id + ' ' + T('ind_' + id); return !q || nm.toLowerCase().indexOf(q) >= 0; });
+      /* the community list (ind2.js) is long: a row of styles under its tab, each with how many it holds */
+      var showSub = !q && main === 'ind' && tab === 'com' && !!I.COMCATS; subs.style.display = showSub ? '' : 'none';
+      if (showSub) {
+        var cnt = { all: ids.length }; ids.forEach(function (id) { var c = I.COMCAT[id]; if (c) cnt[c] = (cnt[c] || 0) + 1; });
+        subs.innerHTML = ['all'].concat(I.COMCATS).filter(function (c) { return cnt[c]; }).map(function (c) { return '<button type="button" class="pm-chip' + (c === sub ? ' on' : '') + '" data-sub="' + c + '">' + esc(T('ccat_' + c)) + ' <small>' + cnt[c] + '</small></button>'; }).join('');
+        $$('[data-sub]', subs).forEach(function (b) { b.onclick = function () { sub = b.getAttribute('data-sub'); draw(); list.scrollTop = 0; }; });
+        if (sub !== 'all') ids = ids.filter(function (id) { return I.COMCAT[id] === sub; });
+      }
       var sids = (q || main === 'strat') ? SIDS.filter(function (id) { return !q || (T('sg_' + id) + ' ' + id).toLowerCase().indexOf(q) >= 0; }) : [];
       list.innerHTML = ids.map(function (id) { return '<button type="button" class="pm-idi' + (I.DEF[id] && I.DEF[id].user ? ' pm-usr' : '') + '" data-id="' + id + '"><b>' + esc(LAYERS[id] ? T('ly_' + id) : T('in_' + id)) + '</b><small>' + esc(T('ind_' + id)) + '</small>' + ic('plus') + '</button>'; }).join('') +
         sids.map(function (id) { return '<button type="button" class="pm-idi" data-st="' + id + '"><b>' + esc(T('sg_' + id)) + '</b><small>' + esc(T('stratRun')) + '</small>' + ic('bt') + '</button>'; }).join('');

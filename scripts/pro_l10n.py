@@ -130,9 +130,13 @@ def h(s):
 
 def ui_strings():
     """S.en of assets/pro/i18n.js, as the browser sees it"""
-    code = ("global.window=globalThis;require(process.argv[1]);"
-            "process.stdout.write(JSON.stringify(PRO.STR.en))")
-    p = subprocess.run(["node", "-e", code, os.path.join(PRO, "i18n.js")], capture_output=True, text=True, check=True)
+    # the community library (ind2s.js, scripts/build_ind2.py) adds its style labels and setting names; its indicator
+    # names and descriptions stay in English (author names, licences and method names), so they cost no quota
+    code = ("global.window=globalThis;require(process.argv[1]);var o=Object.assign({},PRO.STR.en);"
+            "try{require(process.argv[2]);var e=PRO.STR.en;for(var k in e)if(!(k in o)&&/^(ccat_|p_)/.test(k))o[k]=e[k]}catch(x){}"
+            "process.stdout.write(JSON.stringify(o))")
+    p = subprocess.run(["node", "-e", code, os.path.join(PRO, "i18n.js"), os.path.join(PRO, "ind2s.js")],
+                       capture_output=True, text=True, check=True)
     return json.loads(p.stdout)
 
 
