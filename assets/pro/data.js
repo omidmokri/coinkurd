@@ -218,6 +218,43 @@
   P.wsState = function () { return W.up; };
   P.onWs = function (f) { W.on.push(f); };
 
+  /* ---------------------------------------------------------------- the site's own store of closed candles
+     data/ohlc (scripts/ohlc_store.py, refreshed every hour): Binance's own closed candles for the main coins on
+     1h, 4h, 1d and 1w, back to each coin's first day. A chart on one of those reads its history here first and asks
+     the exchange only for the candles after the last stored one, so history never waits on an exchange answering. */
+  var SBASE = { '1h': 1, '4h': 1, '1d': 1, '1w': 1 }, SIDX = null;
+  function storeIndex() {
+    if (!SIDX) SIDX = getJSON('/data/ohlc/index.json?v=' + Math.floor(Date.now() / 6e5), 8000).then(function (j) { return j && j.s ? j : null; }, function () { SIDX = null; return null; });
+    return SIDX;
+  }
+  function sChunks(base, a, b) {          /* chunk names from time a to b, oldest first: YYYY-MM for 1h, YYYY otherwise */
+    var d = new Date(a * 1000), e = new Date(b * 1000), y = d.getUTCFullYear(), m = d.getUTCMonth(), ey = e.getUTCFullYear(), em = e.getUTCMonth(), out = [];
+    if (base === '1h') { while (y < ey || (y === ey && m <= em)) { out.push(y + '-' + (m < 9 ? '0' : '') + (m + 1)); if (++m > 11) { m = 0; y++; } } }
+    else for (; y <= ey; y++) out.push(String(y));
+    return out;
+  }
+  /* at least `need` stored rows before `before` (null: the newest), whole chunks, newest first.
+     done: nothing older is stored (the coin's first candle is in). last: the newest stored candle. */
+  function storeRows(sym, base, need, before) {
+    return storeIndex().then(function (ix) {
+      var e = ix && ix.s[sym] && ix.s[sym][base]; if (!e || !SBASE[base]) throw new Error('not stored');
+      var hi = before ? Math.min(e[1], before - 1) : e[1]; if (hi < e[0]) return { rows: [], done: true, last: e[1] };
+      var keys = sChunks(base, e[0], hi), i = keys.length, got = [], newest = sChunks(base, e[1], e[1])[0];
+      function next() {
+        if (i <= 0 || got.length >= need) return { rows: got, done: i <= 0, last: e[1] };
+        var k = keys[--i];
+        return getJSON('/data/ohlc/' + sym + '/' + base + '/' + k + '.json' + (k === newest ? '?v=' + e[1] : ''), 15000).then(function (a) {
+          var r = (Array.isArray(a) ? a : []).filter(function (x) { return x && x[0] <= hi && x[4] > 0; }).map(function (x) {
+            var b = { t: x[0], o: x[1], h: x[2], l: x[3], c: x[4], v: x[5] }; if (x[6] != null) b.tb = x[6]; return b;
+          });
+          got = r.concat(got); return next();
+        });
+      }
+      return next();
+    });
+  }
+  P.storeRows = storeRows;
+
   /* ---------------------------------------------------------------- a feed: one symbol + timeframe, shared by every chart that shows it */
   var feeds = {};
   function Feed(sym, tf, ex) {
@@ -315,6 +352,49 @@
       clearTimeout(self.retryT); self.retryT = setTimeout(function () { if (!self.dead && self.refs) self.start(); }, 30000);
     });
     reach('okx');                       /* probe the fallback at the same time, so a dead Binance costs one wait, not two */
+    this.stored = false;
+    if (SBASE[tf.base]) return this.fromStore().catch(function () { return self.fromLive(); });
+    return this.fromLive();
+  };
+  Feed.prototype.fromStore = function () {
+    var self = this, tf = this.tf, sec = NATIVE[tf.base];
+    return storeRows(this.sym, tf.base, tf.ratio === 1 ? 1000 : Math.min(6000, 600 * tf.ratio), null).then(function (S) {
+      if (!S.rows.length || self.dead) throw new Error('empty');
+      self.base = S.rows; self.stored = true; self.full = S.done; self.err = null; self.src = 'store';
+      self.rebuild(); self.tell('reset');
+      var from = S.rows[S.rows.length - 1].t + sec;
+      /* the newest candles, after the last stored one: Binance, then OKX, then the site's 15-minute snapshot */
+      return ifUp('binance', function () {
+        return klines(self.sym, tf.base, 1000, from * 1000).then(function (r) {
+          if (r.length < 1000) return r;
+          return klines(self.sym, tf.base, 1000, (r[r.length - 1].t + sec) * 1000).then(function (r2) { return r.concat(r2); });
+        });
+      }).then(function (rows) {
+        if (self.dead) return;
+        self.base = merge(self.base, rows); self.src = 'binance'; self.at = Date.now();
+        self.rebuild(); self.tell('reset'); self.stream();
+      }).catch(function () {
+        var ob = OKXBAR[tf.base]; if (!ob) throw new Error('no okx bar');
+        return ifUp('okx', function () { return okxCandles(self.sym, ob, 300); }).then(function (rows) {
+          if (self.dead) return;
+          self.obase = tf.base; self.base = merge(self.base, rows.filter(function (b) { return b.t >= from; })); self.src = 'okx'; self.at = Date.now();
+          self.rebuild(); self.tell('reset'); self.poll('okx');
+        });
+      }).catch(function () {
+        return getJSON('/data/candles/' + self.sym + '_' + tf.base + '.json?v=' + Math.floor(Date.now() / 3e5)).then(function (j) {
+          var a = j && j.s && j.s[self.sym] && j.s[self.sym][tf.base]; return { a: Array.isArray(a) ? a : [], t: j && j.t };
+        }, function () { return { a: [] }; }).then(function (x) {
+          if (self.dead) return;
+          var add = x.a.filter(function (r) { return r[0] >= from && r[4] > 0; }).map(function (r) { return { t: r[0], o: r[1], h: r[2], l: r[3], c: r[4], v: r[5] }; });
+          self.base = merge(self.base, add); self.src = 'site'; self.state = 'snap';
+          self.at = add.length && x.t ? Date.parse(x.t) : S.last * 1000;
+          self.rebuild(); self.tell('reset'); self.tell('state');
+        });
+      });
+    });
+  };
+  Feed.prototype.fromLive = function () {
+    var self = this, tf = this.tf;
     var bm = NATIVE[tf.base] * 1000, pages = tf.ratio === 1 ? 1 : Math.min(6, Math.ceil(600 * tf.ratio / 1000));
     var end = Math.floor(Date.now() / bm) * bm + bm;
     return ifUp('binance', function () {
@@ -368,6 +448,16 @@
         if (!got.length) { self.full = true; return false; }
         self.base = merge(self.base, got); self.rebuild(); self.tell('more'); return true;
       }, function () { self.busy = false; return false; });
+    }
+    if (this.stored && !this.busy && !this.full && this.base.length && this.base.length < MAXBASE && this.bars.length < MAXBARS) {
+      this.busy = true;
+      return storeRows(this.sym, tf.base, tf.ratio === 1 ? 1000 : Math.min(3000, 300 * tf.ratio), this.base[0].t).then(function (S) {
+        self.busy = false;
+        if (!S.rows.length) { self.full = true; return false; }
+        var before = self.bars.length;
+        self.base = merge(self.base, S.rows); if (S.done) self.full = true;
+        self.rebuild(); self.tell('more', self.bars.length - before); return true;
+      }, function () { self.busy = false; self.stored = false; return self.more(); });
     }
     if (this.busy || this.full || this.src !== 'binance' || !this.base.length || this.base.length >= MAXBASE || this.bars.length >= MAXBARS) return Promise.resolve(false);
     this.busy = true;
