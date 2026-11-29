@@ -241,6 +241,7 @@ span.pm-imp{width:auto;height:auto;border-radius:6px;padding:0 6px;color:#111;fo
 .pm-row{display:flex;gap:6px;flex-wrap:wrap}
 .pm-btn{border:1px solid rgba(255,255,255,.16);background:#1b1b1f;border-radius:99px;padding:7px 14px;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:#e8e8e3}
 .pm-btn.pri{background:var(--acc);border-color:var(--acc);color:#1a1207;font-weight:700}
+.pm-btn[aria-disabled="true"],.pm-btn:disabled{opacity:.45;cursor:not-allowed}
 .pm-btn.sm{padding:4px 10px;font-size:12px}.pm-btn.sm .pm-ic{width:14px;height:14px}
 .pm-btn.wide{justify-content:center;width:100%}
 .pm-p{margin:0;line-height:1.7}
