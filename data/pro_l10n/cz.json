@@ -666,8 +666,8 @@
 "Coin_Kurd · open source"
 ],
 "cat_com": [
-"90566b4c6f",
-"Oblíbené v komunitě"
+"dc21f7fd44",
+"Veřejné indikátory"
 ],
 "cat_ek": [
 "84bfe05ceb",
@@ -716,6 +716,50 @@
 "cat_watch": [
 "ee71d326b7",
 "Můj seznam sledovaných"
+],
+"ccat_all": [
+"6a72085653",
+"Vše"
+],
+"ccat_btc": [
+"a430c0061d",
+"Bitcoin cyklus"
+],
+"ccat_cycle": [
+"6482115137",
+"Cykly (Ehlers)"
+],
+"ccat_ma": [
+"2803828380",
+"Klouzavé průměry"
+],
+"ccat_mom": [
+"c29791e587",
+"Momentum"
+],
+"ccat_pat": [
+"0d6025de73",
+"Vzory svíček"
+],
+"ccat_sig": [
+"a0976fa44c",
+"Nákupní/prodejní signály"
+],
+"ccat_sr": [
+"3f1c4fe734",
+"Úrovně a struktura"
+],
+"ccat_trend": [
+"dae07c6ee8",
+"Trend"
+],
+"ccat_vol": [
+"3b18e8e332",
+"Objem"
+],
+"ccat_vola": [
+"088242404c",
+"Volatilita a pásma"
 ],
 "chg": [
 "0277959611",
@@ -1728,6 +1772,10 @@
 "exDown": [
 "e8ba18613e",
 "{x} na tomto připojení neodpovídá. Graf zůstává na burze, na které je."
+],
+"exNoData": [
+"bd9cd9a20d",
+"{x} momentálně neodpovídá, takže z něj není k dispozici žádný graf {s}. Dotazuje se znovu každých 30 sekund; Binance je v menu burzy vzdálená jedno klepnutí."
 ],
 "exNote": [
 "0eb4c03240",
@@ -4465,9 +4513,25 @@
 "f16caa6fee",
 "Vstupní zóna"
 ],
+"odFeatAll": [
+"913afff1fa",
+"Vybrat vše"
+],
+"odFeatAuto": [
+"63e8d1083a",
+"Zvolit pro tento plán"
+],
+"odFeatAutoDone": [
+"306884d6ad",
+"{n} nástrojů, které odpovídají tomuto plánu, je zapnuto."
+],
 "odFeatHint": [
 "7c0964efe1",
 "Zaškrtnutý nástroj funguje a jeho výsledek vstupuje do čísel: riziko, test, Monte Carlo. Nezaškrtnutý nemění nic."
+],
+"odFeatNone": [
+"c043160a89",
+"Vyčistit vše"
 ],
 "odFeatT": [
 "0d3a60841b",
@@ -4552,6 +4616,38 @@
 "odFilt_volu": [
 "986b4e9ddb",
 "Objem a VWAP"
+],
+"odFixAfter": [
+"e61ef3f927",
+"Poté: průměr {avg} · stop {sl} · riziko −{risk}"
+],
+"odFixApply": [
+"cfea419c3b",
+"Použít"
+],
+"odFixBest": [
+"cbd20bcd65",
+"· nejlepší {r}R"
+],
+"odFixDone": [
+"90b99efeaa",
+"Opraveno. Plán opět funguje."
+],
+"odFixHint": [
+"9f8eafb208",
+"Ukázat mi, jak to opravit"
+],
+"odFixNext": [
+"15398f18d5",
+"Opraví toto, poté: {e}"
+],
+"odFixNone": [
+"196f8f0fe2",
+"Nenašel jsem opravu, kterou bych zde mohl zkontrolovat. Změňte zvýrazněné pole."
+],
+"odFixT": [
+"213747aaa5",
+"Co je špatně a jak to opravit"
 ],
 "odFromStart": [
 "fe112c8cee",
@@ -5225,6 +5321,110 @@
 "e9733d1599",
 "Hodnota (×ATR, % nebo cena)"
 ],
+"odS_actNo": [
+"5c2e7f41e8",
+"Spustit trailing ihned"
+],
+"odS_actR": [
+"928136677d",
+"Spustit trailing na 1R ({p})"
+],
+"odS_eAdd": [
+"f9b9aaf27b",
+"Vstoupit za aktuální cenu, {p}, se 100%"
+],
+"odS_eDel": [
+"80fa23fe5c",
+"Odebrat vstup {n} ({p})"
+],
+"odS_eEq": [
+"4c8d5c9d9d",
+"Rozdělit vstupy rovnoměrně, po {q} %"
+],
+"odS_eFillQ": [
+"cda90aea17",
+"Dát vstupu {n} zbývajících {q} %"
+],
+"odS_eScale": [
+"a5f74dc074",
+"Přizpůsobit podíly vstupů tak, aby tvořily 100%"
+],
+"odS_fee": [
+"bd11962085",
+"Nastavit poplatek na {v} %"
+],
+"odS_lev": [
+"c437750728",
+"Nastavit páku na {v}"
+],
+"odS_lin": [
+"d2a0f03ec2",
+"Přepnout na kontrakt USDT (lineární)"
+],
+"odS_long": [
+"31a8baf0c1",
+"Změnit na long"
+],
+"odS_risk": [
+"e59de5f5e9",
+"Riskovat {v} % účtu"
+],
+"odS_slip": [
+"df219ec71d",
+"Nastavit skluz na 0"
+],
+"odS_stopAt": [
+"603b44b63c",
+"Přesunout stop na {p}"
+],
+"odS_stopAtr": [
+"49581e4293",
+"Umístit stop {v}×ATR za nejhlubší vstup"
+],
+"odS_stopPct": [
+"bb4bd09603",
+"Umístit stop {v} % za nejhlubší vstup"
+],
+"odS_trail": [
+"d210255ac3",
+"Nastavit trail na {v} %"
+],
+"odS_trailAtr": [
+"936f7b9977",
+"Nastavit trail na {v}×ATR"
+],
+"odS_trailOff": [
+"a412a3b5cc",
+"Vypnout trailing stop"
+],
+"odS_trim": [
+"894041e820",
+"Ponechat prvních 10 vstupů a 8 výstupů"
+],
+"odS_xAt": [
+"bfa127d5af",
+"Přesunout výstup {n} na {p}"
+],
+"odS_xDel": [
+"dfeef9ddec",
+"Odebrat výstup {n}"
+],
+"odS_xEq": [
+"c8bcce3ff3",
+"Rozdělit výstupy rovnoměrně, po {q} %"
+],
+"odS_xR": [
+"6841797585",
+"Použít výstupy na 1R, 2R a 3R"
+],
+"odS_xScale": [
+"ea1183defb",
+"Přizpůsobit podíly výstupů tak, aby tvořily 100%"
+],
+"odS_xSort": [
+"fbe4e93faf",
+"Seřadit výstupy, nejbližší první"
+],
 "odSave": [
 "0eee2d3fa4",
 "Uložit na tabuli rizik"
@@ -5633,9 +5833,89 @@
 "7cdecebf9d",
 "Použít toto rozdělení"
 ],
+"odW_actL": [
+"8ef39a3082",
+"Trailing začíná na {p}, což je pod vaším průměrným vstupem ({avg}). U longu musí začínat v zisku, nad průměrem."
+],
+"odW_actS": [
+"652434a728",
+"Trailing začíná na {p}, což je nad vaším průměrným vstupem ({avg}). U shortu musí začínat v zisku, pod průměrem."
+],
+"odW_atr": [
+"bc119c74bf",
+"Stop založený na ATR vyžaduje ATR grafu a pro ten zatím není dostatek historie."
+],
+"odW_bal": [
+"f9b72ed070",
+"Zapište zůstatek svého účtu. Velikost obchodu se z něj vypočítá."
+],
+"odW_entryPct": [
+"a156c2417c",
+"Vaše podíly vstupů dávají dohromady {s} %. Dohromady musí tvořit přesně 100%."
+],
 "odW_inRange": [
 "44db20d843",
 "{l} leží uvnitř vašeho vstupního rozsahu, takže se může vyplnit dříve, než se vyplní každý vstup."
+],
+"odW_inverse": [
+"04bbaffaf7",
+"Kontrakty s marží v coinech zde nejsou počítány."
+],
+"odW_lev": [
+"1b301448a4",
+"Páka musí být mezi 1 a 500. Nyní je {v}."
+],
+"odW_many": [
+"a1a1b679e1",
+"Existuje {e} vstupů a {x} výstupů. Maximum je 10 vstupů a 8 výstupů."
+],
+"odW_noEntry": [
+"78d2d22e54",
+"Zatím neexistuje žádná vstupní cena, takže není co plánovat."
+],
+"odW_numF": [
+"541b943e26",
+"„{f}“ vyžaduje kladné číslo."
+],
+"odW_order": [
+"78ee17c362",
+"Výstup {n} ({x}) není dál než výstup {m} ({y}). Každý cíl musí být dál od vstupu než ten předchozí."
+],
+"odW_pctOver": [
+"1904073663",
+"Vaše výstupy uzavírají {s} % pozice, ale k uzavření je k dispozici pouze 100 %."
+],
+"odW_risk": [
+"c8d724472c",
+"Riziko je nastaveno na {v} % účtu a nemůže být větší než 100 %. Většina traderů riskuje 1 nebo 2 % na obchod."
+],
+"odW_sideL": [
+"4a6fa2e18d",
+"U longu musí být stop pod vaším nejnižším vstupem, {deep}. Nyní je na {sl}, takže by se obchod uzavřel v okamžiku otevření."
+],
+"odW_sideS": [
+"f1a5a36fb7",
+"U shortu musí být stop nad vaším nejvyšším vstupem, {deep}. Nyní je na {sl}, takže by se obchod uzavřel v okamžiku otevření."
+],
+"odW_spotShort": [
+"840e631433",
+"Na spotu můžete pouze nakupovat, takže short není možný."
+],
+"odW_stop": [
+"ac5c1f3693",
+"Hodnota stopu „{v}“ nefunguje. Procentuální stop vyžaduje číslo mezi 0 a 100."
+],
+"odW_tpL": [
+"1d30a3e29e",
+"Výstup {n} je na {x}, ale váš průměrný vstup je {avg}. U longu musí být cíl nad průměrem, jinak se uzavře ve ztrátě."
+],
+"odW_tpS": [
+"a8f1499a7e",
+"Výstup {n} je na {x}, ale váš průměrný vstup je {avg}. U shortu musí být cíl pod průměrem, jinak se uzavře ve ztrátě."
+],
+"odW_trail": [
+"64edf2e432",
+"Trailing stop vyžaduje vzdálenost: procento pod 50 nebo násobek ATR."
 ],
 "odWhat": [
 "97211a8888",
@@ -5876,6 +6156,10 @@
 "odhSend": [
 "3562777bc6",
 "Zeptat se"
+],
+"odhTg": [
+"54f13b7555",
+"Zeptat se člověka na Telegram"
 ],
 "odhTgPre": [
 "9d35fd54bf",
@@ -6365,6 +6649,338 @@
 "a1b8f1e64e",
 "Hodnota pozice ÷ páka: co burza drží z vašeho zůstatku."
 ],
+"odh_margin_y": [
+"e96ecfca33",
+"Pokud je větší než váš zůstatek, plán nelze takto otevřít."
+],
+"odh_maxloss_e": [
+"7269d3f27d",
+"1 % z 1 000: −10."
+],
+"odh_maxloss_n": [
+"64cbcec263",
+"Vaše: −{risk}."
+],
+"odh_maxloss_t": [
+"c668b9dc04",
+"Ztráta na stopu"
+],
+"odh_maxloss_w": [
+"2dffb76217",
+"To, co ztratíte, pokud se vyplní každý vstup a poté se zasáhne stop, včetně poplatků a skluzu."
+],
+"odh_maxloss_y": [
+"b3912a7024",
+"Vždy se rovná vámi zvolenému riziku, protože velikost byla nastavena na jeho základě."
+],
+"odh_mmode_e": [
+"15606fde2c",
+"Izolovaný margin se 120 marže: zlikvidováno může být maximálně těchto 120. Cross: pozici drží i zbytek zůstatku."
+],
+"odh_mmode_t": [
+"501f9eaddf",
+"Režim marginu"
+],
+"odh_mmode_w": [
+"675627717c",
+"Izolovaný: kvůli likvidaci lze ztratit pouze margin této pozice. Cross: váš celkový zůstatek jistí pozici."
+],
+"odh_mmode_y": [
+"fef5b7b2b1",
+"Mění zjednodušený odhad likvidace."
+],
+"odh_mmr_e": [
+"4a9a37cf10",
+"0,5 % z pozice 10 000 je 50."
+],
+"odh_mmr_t": [
+"6ccd06f6ff",
+"Udržovací margin (%)"
+],
+"odh_mmr_w": [
+"102720cee3",
+"Minimální margin, který burza drží pro pozici. Pod ní začíná likvidace."
+],
+"odh_mmr_y": [
+"7bf4734885",
+"Používá se pouze pro zjednodušený odhad likvidace. Zkontrolujte skutečnou úroveň na své burze."
+],
+"odh_more_e": [
+"78ebacc245",
+"0,01 % každých 8 hodin, drženo 24 hodin, na pozici 600 je přibližně 0,18."
+],
+"odh_more_t": [
+"4bab2d8fe1",
+"Více"
+],
+"odh_more_w": [
+"42278ba47e",
+"Funding pro perpetual kontrakty a výsledek při libovolné zadané ceně."
+],
+"odh_more_y": [
+"7b885c8e67",
+"Držení perpetual kontraktu může každých několik hodin stát nebo vydělat funding."
+],
+"odh_notional_e": [
+"300ce48960",
+"0,0064 × 60 974 je přibližně 390."
+],
+"odh_notional_n": [
+"304a790b10",
+"Vaše: {notional}."
+],
+"odh_notional_t": [
+"629c8eb9ba",
+"Hodnota pozice"
+],
+"odh_notional_w": [
+"9b6b8c5e1f",
+"Množství × průměrný vstup, v USDT."
+],
+"odh_notional_y": [
+"d6c958086a",
+"Burza si účtuje poplatky a margin z této hodnoty."
+],
+"odh_qty_e": [
+"08a3a24441",
+"10 v riziku ÷ (R 1 443 + poplatky cca 121) je přibližně 0,0064 BTC."
+],
+"odh_qty_n": [
+"e4723fbfba",
+"Vaše: {qty}."
+],
+"odh_qty_t": [
+"44f6af6945",
+"Množství"
+],
+"odh_qty_w": [
+"8214deadd9",
+"Celková velikost v coinech, pokud se vyplní každý vstup."
+],
+"odh_qty_y": [
+"7cc786bbf8",
+"Je vypočítáno tak, aby se ztráta na stopu rovnala vašemu riziku."
+],
+"odh_risk_e": [
+"58a2bde113",
+"1 % z 1 000 je 10. Pokud je stop asi 1 000 pod průměrným vstupem longu, pozice vychází na cca 0,01 BTC."
+],
+"odh_risk_n": [
+"524652bc5e",
+"Váš plán: zasažení stopu stojí {risk}, což je {rp} % z {bal}."
+],
+"odh_risk_t": [
+"b031aee373",
+"Riziko na obchod (%)"
+],
+"odh_risk_w": [
+"e16cd1d147",
+"Podíl vašeho zůstatku, který jste ochotni ztratit, pokud se vyplní každý vstup a poté se zasáhne stop, včetně poplatků a skluzu."
+],
+"odh_risk_y": [
+"2a1118ce86",
+"ODM funguje zpětně: dimenzuje pozici tak, aby zasažení stopu stálo přesně tolik a nikdy více."
+],
+"odh_side_e": [
+"025ebc9d4e",
+"Long BTC na 60 000 se stopem na 58 000. Short na 60 000 potřebuje stop výše, například na 62 000."
+],
+"odh_side_t": [
+"26528381ea",
+"Strana"
+],
+"odh_side_w": [
+"fd310748ba",
+"Long: nakupujete a vyděláváte, pokud cena roste. Short: prodáváte první a vyděláváte, pokud klesá."
+],
+"odh_side_y": [
+"f88bf6b76d",
+"Rozhoduje o tom, na které straně vašich vstupů musí sedět stop a jaký směr se počítá jako zisk."
+],
+"odh_slip_e": [
+"13a80c38b2",
+"Stop longu na 58 000 se skluzem 20 se počítá jako plněný na 57 980."
+],
+"odh_slip_t": [
+"9cc2898876",
+"Skluz (cenové jednotky)"
+],
+"odh_slip_w": [
+"9210080f38",
+"O kolik hůře než je cena stopu se může stop příkaz vyplnit na rychlém trhu, v ceně."
+],
+"odh_slip_y": [
+"4176d4998f",
+"Přičítá se ke ztrátě na stopu, takže špatné plnění je již zahrnuto ve vašem riziku."
+],
+"odh_smode_e": [
+"d0f6baa41b",
+"ATR 600 × 2 umisťuje stop 1 200 pod nejhlubší vstup longu."
+],
+"odh_smode_t": [
+"58ec1c7c84",
+"Způsob stopu"
+],
+"odh_smode_w": [
+"48702e26b7",
+"ATR: násobek nedávného průměrného rozpětí za vaším nejhlubším vstupem. Procento: procento za nejhlubším vstupem. Cena: vámi zadaná cena."
+],
+"odh_smode_y": [
+"ed4407ed0d",
+"ATR sleduje, jak moc se coin aktuálně hýbe, takže stop není v divoký den příliš těsný."
+],
+"odh_stop_e": [
+"8926c096e7",
+"Průměr 60 974 a stop 59 531: R = 1 443. S 10 v riziku drží plán cca 0,0064 BTC."
+],
+"odh_stop_n": [
+"9c95f89f46",
+"Váš stop: {sl}, takže R = {R}."
+],
+"odh_stop_t": [
+"ecfdc40665",
+"Stop loss"
+],
+"odh_stop_w": [
+"5522c198b4",
+"Cena, kde je myšlenka chybná a každý realizovaný vstup se zavírá ve ztrátě."
+],
+"odh_stop_y": [
+"d7b6da198b",
+"Spolu s vaším rizikem určuje velikost: bližší stop znamená větší velikost pro stejné riziko."
+],
+"odh_stopat_e": [
+"2cb46a1ee6",
+"S ATR × 2 a ATR 600 leží 1 200 za vaším nejhlubším vstupem."
+],
+"odh_stopat_n": [
+"d05e23b4c8",
+"Váš: {sl}."
+],
+"odh_stopat_t": [
+"9e253470c8",
+"Stop"
+],
+"odh_stopat_w": [
+"d16b105abf",
+"Stop cena, kterou tento plán používá, na základě vámi zvolené metody."
+],
+"odh_stopat_y": [
+"91a65418b9",
+"Každý realizovaný vstup se zde uzavře, pokud myšlenka selže."
+],
+"odh_sval_e": [
+"0c941866f5",
+"2 s ATR, 1,5 s procentem nebo 59 500 s cenou."
+],
+"odh_sval_t": [
+"0622db62de",
+"Hodnota stop"
+],
+"odh_sval_w": [
+"ba80c38465",
+"Číslo pro danou metodu: násobek ATR, procento nebo cena."
+],
+"odh_sval_y": [
+"f976dd936f",
+"Změňte ji pro posunutí stopu. Velikost se aktualizuje, aby riziko zůstalo stejné."
+],
+"odh_tact_e": [
+"2e0ede00f1",
+"Spustit po 1R: posun se aktivuje, jakmile je cena v zisku jednoho R."
+],
+"odh_tact_t": [
+"be92240002",
+"Začátek trailu"
+],
+"odh_tact_w": [
+"b6481374ec",
+"Kdy začíná trailing stop: ihned, na ceně, po procentuálním pohybu nebo po násobku R v zisku."
+],
+"odh_tact_y": [
+"94c2f2ff7f",
+"Pozdější spuštění zabrání předčasnému vyhození poblíž vstupu."
+],
+"odh_tactv_e": [
+"246eb9a7c3",
+"1 s R znamená zisk jednoho R."
+],
+"odh_tactv_t": [
+"3ca6df8028",
+"Počáteční hodnota"
+],
+"odh_tactv_w": [
+"5f17cc79b4",
+"Cena, procento nebo R pro vámi zvolený začátek."
+],
+"odh_tactv_y": [
+"8969cc67da",
+"Nastavuje bod, kde se trailing stop aktivuje."
+],
+"odh_test_e": [
+"3fae7383cb",
+"Nejasné svíčky: svíčka se dotkla stopu i targetu, takže řád uvnitř ní je neznámý."
+],
+"odh_test_t": [
+"d5bb186d33",
+"Test na historii tohoto grafu"
+],
+"odh_test_w": [
+"7991e3cd85",
+"Přehrává plán přes minulé uzavřené svíčky tohoto grafu, jednu svíčku po druhé."
+],
+"odh_test_y": [
+"521a6e46e0",
+"Rychlá kontrola, jak by to dopadlo. Nejedná se o slib ohledně budoucnosti."
+],
+"odh_tmode_e": [
+"6463ceb3c4",
+"2 × ATR je 1 200, když je ATR 600."
+],
+"odh_tmode_t": [
+"77027c3731",
+"Vzdálenost trailu pomocí"
+],
+"odh_tmode_w": [
+"a7c556973e",
+"Násobek ATR nebo procento."
+],
+"odh_tmode_y": [
+"9ad06b6b07",
+"ATR drží vzdálenost v souladu s tím, jak moc se mince pohybuje."
+],
+"odh_trail_e": [
+"92baed577c",
+"20 % zbývá s trailing stopem 2 × ATR za nejlepší cenou."
+],
+"odh_trail_t": [
+"f4d671693b",
+"Co zbývá"
+],
+"odh_trail_w": [
+"49a5c00392",
+"Podíl, který žádný take profit nezavře. Může sledovat cenu pomocí trailing stopu a stop se může po take profitu posunout na break-even."
+],
+"odh_trail_y": [
+"d5d5131192",
+"Umožňuje nechat část obchodu běžet, aniž byste vrátili všechno."
+],
+"odh_tval_e": [
+"d9ca049b57",
+"S 1 200 a maximem 66 000 je stop pro long na 64 800."
+],
+"odh_tval_t": [
+"752ffa08b7",
+"Vzdálenost trailu"
+],
+"odh_tval_w": [
+"cc8419ae79",
+"Jak daleko za nejlepší cenou trailing stop následuje."
+],
+"odh_tval_y": [
+"3fdb99c573",
+"Příliš těsný zavírá brzy. Příliš široký vrací hodně."
+],
 "of_price": [
 "3e8248e32e",
 "Cena"
@@ -6521,9 +7137,17 @@
 "0777981263",
 "Ceny v {c} nyní používají váš kurz."
 ],
+"p_alpha": [
+"58061aa544",
+"Alfa"
+],
 "p_amp": [
 "15b948e105",
 "Amplituda"
+],
+"p_ann": [
+"36d510e345",
+"Ronalizovat (1 = ano)"
 ],
 "p_atr": [
 "0d1283ae88",
@@ -6541,13 +7165,25 @@
 "3541c5f4e1",
 "Délka pásma"
 ],
+"p_bbsm": [
+"2df99da939",
+"Průměrná délka"
+],
 "p_bw": [
 "1d06cbba91",
 "Šířka pásma"
 ],
+"p_ccd": [
+"e6b1e6c752",
+"Konstanta vyhlazování"
+],
 "p_chdev": [
 "65acb623a8",
 "Odchylka kanálu"
+],
+"p_cm": [
+"4bfc46bc92",
+"Provize"
 ],
 "p_coeff": [
 "b032583db6",
@@ -6557,9 +7193,17 @@
 "9151f8433f",
 "Konverze"
 ],
+"p_cyc": [
+"801dea4389",
+"Délka cyklu"
+],
 "p_d": [
 "b3f1b37ebe",
 "%D"
+],
+"p_days": [
+"f6bb0f468a",
+"Dny"
 ],
 "p_dev": [
 "22c5464699",
@@ -6572,6 +7216,14 @@
 "p_div": [
 "67764db749",
 "Dělitel"
+],
+"p_e1": [
+"bd58253f4f",
+"Délka prvního EMA"
+],
+"p_e2": [
+"501bd4cd6d",
+"Délka druhého EMA"
 ],
 "p_ema": [
 "7e3d1174a7",
@@ -6589,9 +7241,33 @@
 "e2f2bf4a45",
 "Rychlá 2"
 ],
+"p_first": [
+"530f4e9fe7",
+"První délka"
+],
+"p_gamma": [
+"cba508b121",
+"Gama"
+],
 "p_hi": [
 "70a2565504",
 "Horní úroveň"
+],
+"p_hp": [
+"2127e2fa4e",
+"Horní propust"
+],
+"p_hp2": [
+"bc425b1524",
+"Druhý horní propust"
+],
+"p_hpf": [
+"2127e2fa4e",
+"Horní propust"
+],
+"p_ialpha": [
+"58061aa544",
+"Alfa"
 ],
 "p_inc": [
 "d12f1fabbb",
@@ -6605,9 +7281,29 @@
 "18e791c2e7",
 "Posun čelisti"
 ],
+"p_jph": [
+"f6371a4980",
+"Fáze"
+],
+"p_jpow": [
+"7548ab52c3",
+"Mocnina"
+],
 "p_k": [
 "a0623fa9a3",
 "Vyhlazení %K"
+],
+"p_k1": [
+"ac7d9d8f50",
+"Faktor K1"
+],
+"p_k2": [
+"20c4c8ee7e",
+"Faktor K2"
+],
+"p_kback": [
+"aaa86268eb",
+"Historické svíčky"
 ],
 "p_kcm": [
 "aa2c34c47b",
@@ -6616,6 +7312,10 @@
 "p_key": [
 "ab76f1670b",
 "Klíčová hodnota"
+],
+"p_knn": [
+"4788fa9e4a",
+"Sousedé"
 ],
 "p_l1": [
 "ba51565baf",
@@ -6633,6 +7333,10 @@
 "a5c110eb00",
 "Délka MA 4"
 ],
+"p_lam": [
+"d0c97f06b9",
+"Regularizace"
+],
 "p_lb": [
 "0f484e5cc3",
 "Zpětné hledání percentilu"
@@ -6644,6 +7348,14 @@
 "p_len": [
 "3bade34ecb",
 "Délka"
+],
+"p_lev": [
+"871d8d6d94",
+"% úrovně pásma"
+],
+"p_lim": [
+"ac044eba51",
+"Limitní pohyb"
 ],
 "p_lips": [
 "3734054201",
@@ -6661,21 +7373,61 @@
 "9fecaba9d5",
 "Délka long"
 ],
+"p_lpf": [
+"8e8967be2d",
+"Délka vyhlazování"
+],
 "p_ma": [
 "2df99da939",
 "Délka průměru"
+],
+"p_mamaf": [
+"0489235863",
+"Rychlý limit"
+],
+"p_mamas": [
+"cb8563860a",
+"Pomalý limit"
 ],
 "p_max": [
 "a8df2fec28",
 "Maximum"
 ],
+"p_mcl": [
+"aa8ee70db9",
+"Střední délka cyklu"
+],
+"p_mcm": [
+"8137b3f8a3",
+"Násobič středního cyklu"
+],
 "p_mid": [
 "ea4bfecf8c",
 "Délka středu"
 ],
+"p_minor": [
+"ac02d31341",
+"Nedávné okno"
+],
+"p_mlen": [
+"b05f106a70",
+"Délka momenta"
+],
+"p_mom": [
+"b05f106a70",
+"Délka momenta"
+],
 "p_mult": [
 "b032583db6",
 "Násobitel"
+],
+"p_mvf": [
+"530f4e9fe7",
+"První délka"
+],
+"p_mvs": [
+"777238bba3",
+"Druhá délka"
 ],
 "p_n": [
 "a44d6c906d",
@@ -6688,6 +7440,10 @@
 "p_n2": [
 "2df99da939",
 "Průměrná délka"
+],
+"p_nwr": [
+"392c24922c",
+"Relativní váha"
 ],
 "p_offset": [
 "ce66771654",
@@ -6709,17 +7465,57 @@
 "b1f698cc3d",
 "Horní percentil"
 ],
+"p_poles": [
+"1511ff062a",
+"Póly"
+],
+"p_qn": [
+"5e97cfb69b",
+"Šum procesu"
+],
 "p_qqe": [
 "f1fb561b11",
 "QQE faktor"
+],
+"p_qqe2": [
+"e0cc70b97c",
+"Druhý faktor QQE"
+],
+"p_qthr": [
+"c51f7b7227",
+"Práh"
+],
+"p_r1": [
+"d217f85109",
+"Délka RCI 1"
+],
+"p_r2": [
+"cb17c0aca4",
+"Délka RCI 2"
+],
+"p_r3": [
+"0f12ea79dc",
+"Délka RCI 3"
 ],
 "p_rank": [
 "1df2ca7462",
 "Délka percentilového ranku"
 ],
+"p_rf2mult": [
+"a06dd9af88",
+"Pomalý násobič"
+],
+"p_rf2per": [
+"aef09a871f",
+"Pomalé období"
+],
 "p_right": [
 "307c9815b6",
 "Pravé bary"
+],
+"p_roc": [
+"af9178d2e1",
+"Délka Rate-of-Change"
 ],
 "p_rows": [
 "52d0b35277",
@@ -6728,6 +7524,22 @@
 "p_rsi": [
 "560e6b61c6",
 "Délka RSI"
+],
+"p_rv": [
+"1e0f64e25a",
+"Vyhlazování RVI"
+],
+"p_scl": [
+"5cf530e982",
+"Krátká délka cyklu"
+],
+"p_scm": [
+"47755decf3",
+"Násobič krátkého cyklu"
+],
+"p_sdl": [
+"6095a050e1",
+"Délka směr. odchylky"
 ],
 "p_sf": [
 "590f20262b",
@@ -6745,6 +7557,10 @@
 "c51a7d4312",
 "Sigma"
 ],
+"p_sl": [
+"2b80426b0a",
+"Délka stochastic"
+],
 "p_slow": [
 "33dcec9ce4",
 "Pomalá"
@@ -6752,6 +7568,10 @@
 "p_slow2": [
 "c252d2ccab",
 "Pomalá 2"
+],
+"p_sm": [
+"dcc490125c",
+"Vyhlazování"
 ],
 "p_smooth": [
 "054d3bf0dd",
@@ -6761,13 +7581,41 @@
 "270f297d68",
 "Rozpětí B"
 ],
+"p_ss": [
+"793f761c65",
+"Období vyhlazovače"
+],
 "p_start": [
 "952f375412",
 "Začátek"
 ],
+"p_step": [
+"dc416e1088",
+"Krok"
+],
+"p_stm1": [
+"9e2c58e51e",
+"Násobič 1"
+],
+"p_stm2": [
+"46143d0703",
+"Násobič 2"
+],
+"p_stm3": [
+"96bd9b1eb0",
+"Násobič 3"
+],
+"p_stoch": [
+"2b80426b0a",
+"Délka stochastic"
+],
 "p_streak": [
 "bdb67c4061",
 "Délka série RSI"
+],
+"p_t3vf": [
+"ca3a24d0ff",
+"Objemový faktor"
 ],
 "p_teeth": [
 "0e231f56e8",
@@ -6777,9 +7625,73 @@
 "345e39e330",
 "Posun zubů"
 ],
+"p_tick": [
+"20e26f8c99",
+"Min. tick"
+],
+"p_tmax": [
+"50589930a8",
+"Nejdelší délka"
+],
+"p_tmin": [
+"d9be1a710c",
+"Nejkratší délka"
+],
+"p_vfic": [
+"24f357379d",
+"Limit objemu"
+],
+"p_vib": [
+"39b345e770",
+"Vibrace"
+],
+"p_vlen": [
+"b05f106a70",
+"Délka momenta"
+],
+"p_waes": [
+"031cfc25f8",
+"Citlivost"
+],
+"p_weeks": [
+"7d75266a53",
+"Týdny"
+],
+"p_wema": [
+"be7e28eb5c",
+"Týdny EMA"
+],
+"p_win": [
+"46179fcb6e",
+"Délka okna"
+],
 "p_wma": [
 "91acef5dac",
 "Délka WMA"
+],
+"p_wsma": [
+"804e3010f8",
+"Týdny SMA"
+],
+"palActions": [
+"c3cd636a58",
+"Akce"
+],
+"palHint": [
+"47ce327f45",
+"Zadejte nástroj, nastavení, časový rámec…"
+],
+"palNone": [
+"9f85767365",
+"Nic neodpovídá."
+],
+"palTf": [
+"85decb73d1",
+"Časový rámec"
+],
+"palTitle": [
+"7b6b539e73",
+"Paleta příkazů"
 ],
 "panels": [
 "8dfeed481e",
@@ -6848,6 +7760,134 @@
 "pickStart": [
 "1e214a5fd6",
 "Klikněte do grafu, kde má přehrávání začít"
+],
+"plActiveR": [
+"a2c4172ad6",
+"Aktivní riziko"
+],
+"plAvgExit": [
+"a8ea629465",
+"Průměrný výstup"
+],
+"plBoard": [
+"435bd708da",
+"Tabule otevřeného rizika"
+],
+"plBoardNote": [
+"5fec8e41f9",
+"Uložené plány a součet těch, které jsou označeny jako otevřené. Limit je pouze varování: nic zde nemůže zadat nebo uzavřít příkaz."
+],
+"plBoardNote2": [
+"7f817b9c7c",
+"Plánované, aktivní a uzavřené plány jsou odděleny; jako otevřené riziko se počítají pouze aktivní. Denní limit počítá dnešní realizované ztráty (vaše hodiny: {tz}, resetuje se o půlnoci místního času) plus aktivní riziko na stopech. Slouží pouze jako varování: nic zde nemůže zadat nebo uzavřít příkaz."
+],
+"plBoardT": [
+"435bd708da",
+"Tabule otevřeného rizika"
+],
+"plClosedToday": [
+"e720fa6ae4",
+"Dnes uzavřeno (realizováno)"
+],
+"plCompact": [
+"1df39aa58a",
+"Kompaktní"
+],
+"plDayEq": [
+"6458e3671e",
+"Kapitál na začátku dne"
+],
+"plDayLimit": [
+"6e36e54b65",
+"Limit denní ztráty (%)"
+],
+"plDup": [
+"fca49b8589",
+"Tento plán je již uložen."
+],
+"plEx": [
+"5b13eac7ed",
+"Burza"
+],
+"plExpand": [
+"ab2d96c48c",
+"Zobrazit vše"
+],
+"plExport": [
+"f3e4fadb9e",
+"Exportovat"
+],
+"plFees": [
+"08894cb378",
+"Poplatky při vstupu a výstupu"
+],
+"plFree": [
+"533c47e8a1",
+"Volný margin"
+],
+"plFundIv": [
+"3bc01f9cf4",
+"Interval financování (hodiny)"
+],
+"plFundRate": [
+"9336e2a882",
+"Financování za 8h (%)"
+],
+"plFunding": [
+"5f9a0c5144",
+"Financování (odhad)"
+],
+"plGross": [
+"927d131b21",
+"Hrubý zisk (před poplatky)"
+],
+"plGrossX": [
+"bfdcc76198",
+"Hrubá expozice"
+],
+"plHours": [
+"555b262e58",
+"Drženo hodin"
+],
+"plImpBad": [
+"bd98edc00d",
+"Tento soubor neobsahuje žádné platné plány."
+],
+"plImpOk": [
+"1553f868cf",
+"Importováno plánů: {n}."
+],
+"plImport": [
+"d6fbc9d2bd",
+"Importovat"
+],
+"plKill": [
+"3ac6a66ed3",
+"Otevřené riziko překročilo váš denní limit ztráty ({p}%). Toto je pouze varování — pokud souhlasíte, zavřete nebo zmenšete pozice sami."
+],
+"plLeft": [
+"fe0bb373bb",
+"Zbývající denní limit ztráty"
+],
+"plLimitUsed": [
+"541b181b79",
+"Využitý denní limit"
+],
+"plLongX": [
+"b8780d83b2",
+"Longová expozice"
+],
+"plNear": [
+"616c3c45eb",
+"Otevřené riziko dosáhlo {p}% vašeho denního limitu ztráty."
+],
+"plNet": [
+"4239208ec2",
+"Čisté po financování"
+],
+"plNetX": [
+"9f10e7efdd",
+"Čistá expozice"
 ],
 "plNone": [
 "126e99fc3a",
@@ -9761,11 +10801,7 @@
 ],
 "odhCopied": [
 "a567d021f9",
-1
-],
-"odhTg": [
-"54f13b7555",
-1
+2
 ],
 "slTp": [
 "41d1998bce",
