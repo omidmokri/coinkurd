@@ -1363,6 +1363,16 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     ok(`[${tag}] a stop above a long's entries is refused with a plain reason, and the action buttons switch off`, s3.err === PRO_T(lang, 'odE_side') && await page.evaluate(() => [...document.querySelectorAll('.pm-odact button[data-need]')].every(b => b.getAttribute('aria-disabled') === 'true')), s3.err);
     const s3b = await page.evaluate(async () => { const b = document.querySelector('.pm-odact button[data-need]'); b.click(); await new Promise(r => setTimeout(r, 300)); return { open: !!document.querySelector('.pm-odm'), toast: [...document.querySelectorAll('.pm-toast')].map(x => x.textContent).join(' | ') }; });
     ok(`[${tag}] pressing a dimmed ODM button says what is wrong and keeps ODM open`, s3b.open && s3b.toast.includes(PRO_T(lang, 'odE_side')), JSON.stringify(s3b));
+    const s3c = await page.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), d = document.querySelector('.pm-odfeat'), cnt = () => d.querySelectorAll('.pm-odfl input:checked').length, tot = d.querySelectorAll('.pm-odfl input').length, r = { tot };
+      d.open = true; d.querySelector('[data-fa=all]').click(); await w(150); r.all = cnt(); r.saved = Object.keys((JSON.parse(localStorage.getItem('ek_pro_odm') || '{}').on) || {}).length;
+      d.querySelector('[data-fa=none]').click(); await w(150); r.none = cnt();
+      localStorage.removeItem('ek_pro_odm_ai_at'); document.querySelectorAll('.pm-toast').forEach(x => x.remove());
+      d.querySelector('[data-fa=auto]').click(); for (let k = 0; k < 50 && d.querySelector('[data-fa=auto]').getAttribute('aria-busy') === 'true'; k++) await w(200); await w(200);
+      r.auto = cnt(); r.toast = [...document.querySelectorAll('.pm-toast')].map(x => x.textContent).join(' | ');
+      d.querySelector('[data-fa=none]').click(); await w(150); r.end = cnt(); return r;
+    });
+    ok(`[${tag}] the tools' select all, clear all and the pick for this plan work`, s3c.tot >= 30 && s3c.all === s3c.tot && s3c.saved >= s3c.tot && s3c.none === 0 && s3c.auto >= 3 && s3c.auto < s3c.tot && s3c.toast.length > 0 && s3c.end === 0, JSON.stringify(s3c));
     await page.evaluate(() => { const T = PRO.app.T, g = (k) => [...document.querySelectorAll('.pm-odm .pm-cf')].find(x => x.querySelector('span') && x.querySelector('span').textContent === T(k)); const m = g('odSMode').querySelector('select'); m.value = 'atr'; m.dispatchEvent(new Event('change', { bubbles: true })); const v = g('odSVal').querySelector('input'); v.value = '2'; v.dispatchEvent(new Event('input', { bubbles: true })); });
     await btn('odP_pct'); let s4 = await st();
     ok(`[${tag}] the +5/+10/+20% exit preset gives three exits and the plan is valid again`, s4.rowsX === 3 && !s4.err.includes(PRO_T(lang, 'odE_side')) && s4.tables[1] === 3, JSON.stringify(s4));
@@ -1469,6 +1479,12 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
       await page.waitForTimeout(800);
       const ox2 = await page.evaluate(() => ({ on: document.querySelectorAll('.pm-oxr input[type=checkbox]:checked').length, out: document.querySelectorAll('.pm-oxi').length, cls: [...document.querySelector('.pm-odm').classList].filter(c => /^pm-ox-/.test(c)) }));
       ok(`[${tag}] with every idea unticked, nothing of them is left`, ox2.on === 0 && ox2.out === 0 && ox2.cls.length === 0, JSON.stringify(ox2));
+      const ox3 = await page.evaluate(async () => {
+        const w = ms => new Promise(r => setTimeout(r, ms)), s = document.querySelector('.pm-oxsec'), a = s.querySelector('.pm-oxall0 [data-a=all]'), n = s.querySelector('.pm-oxall0 [data-a=none]');
+        if (!a || !n) return null; a.click(); await w(1500); const on = document.querySelectorAll('.pm-oxr input[type=checkbox]:checked').length, tot = document.querySelectorAll('.pm-oxr input[type=checkbox]').length;
+        n.click(); await w(800); return { on, tot, off: document.querySelectorAll('.pm-oxr input[type=checkbox]:checked').length, cls: [...document.querySelector('.pm-odm').classList].filter(c => /^pm-ox-/.test(c)) };
+      });
+      ok(`[${tag}] one press selects every book idea and one press clears them all`, ox3 && ox3.on === ox3.tot && ox3.tot === 335 && ox3.off === 0 && ox3.cls.length === 0, JSON.stringify(ox3));
     }
     ok(`[${tag}] no JS errors in the ODM checks`, errors.length === e0, errors.slice(e0).join(' || '));
     await ctx.close();
