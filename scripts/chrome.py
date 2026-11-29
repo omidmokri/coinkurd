@@ -560,6 +560,7 @@ CSP = ("default-src 'self'; "
        "https://api.exchange.coinbase.com https://api.kraken.com "
        "https://api.gopluslabs.io https://api.dexscreener.com https://open.er-api.com https://entekhab-tv.omid-mokri.workers.dev "   # Pine Studio: the TradingView alert feed
        "https://api.dydx.exchange https://api.cow.fi "     # /dex/: dYdX's public geo check and CoW Protocol's order book (Hyperliquid is above)
+       "https://entekhab-odm.omid-mokri.workers.dev https://api.alternative.me https://api.coingecko.com https://api.github.com "   # ODM: the pick for this plan (Workers AI) and the book ideas' free public sources
        "https://api.entekhab.net "     # the optional account (sign-in + sync): cloudflare/account, switched on in assets/account/config.js
        
        "https://dashboard-api.tgju.org https://api.tgju.org https://call2.tgju.org https://call3.tgju.org https://call4.tgju.org; "
