@@ -221,6 +221,14 @@
 "7949a2630a",
 "EMA krustpunkts (ātrais / lēnais)"
 ],
+"alDelAll": [
+"fa338bee78",
+"Dzēst visus brīdinājumus ({n})"
+],
+"alDelAllQ": [
+"3ece3d4acd",
+"Dzēst visus {n} brīdinājumus visām monētām? To varēs uzreiz atcelt."
+],
 "alert": [
 "b969680a49",
 "Brīdinājums"
@@ -658,8 +666,8 @@
 "Coin_Kurd · atvērtais pirmkods"
 ],
 "cat_com": [
-"90566b4c6f",
-"Kopienas iecienītākie"
+"dc21f7fd44",
+"Publiskie indikatori"
 ],
 "cat_ek": [
 "84bfe05ceb",
@@ -676,6 +684,10 @@
 "cat_fx": [
 "31f0b75eca",
 "Valūtas (toman)"
+],
+"cat_gm": [
+"398080fb89",
+"Indeksi un ASV akcijas"
 ],
 "cat_gold": [
 "56d2a2fdcf",
@@ -704,6 +716,50 @@
 "cat_watch": [
 "ee71d326b7",
 "Mans skatīšanās saraksts"
+],
+"ccat_all": [
+"6a72085653",
+"Visi"
+],
+"ccat_btc": [
+"a430c0061d",
+"Bitcoin cikls"
+],
+"ccat_cycle": [
+"6482115137",
+"Cikli (Ehlers)"
+],
+"ccat_ma": [
+"2803828380",
+"Slīdošie vidējie"
+],
+"ccat_mom": [
+"c29791e587",
+"Momentums"
+],
+"ccat_pat": [
+"0d6025de73",
+"Sveču patstermiņi"
+],
+"ccat_sig": [
+"a0976fa44c",
+"Pirkt/pārdot signāli"
+],
+"ccat_sr": [
+"3f1c4fe734",
+"Līmeņi un struktūra"
+],
+"ccat_trend": [
+"dae07c6ee8",
+"Tendence"
+],
+"ccat_vol": [
+"3b18e8e332",
+"Apjoms"
+],
+"ccat_vola": [
+"088242404c",
+"Volatilitāte un joslas"
 ],
 "chg": [
 "0277959611",
@@ -796,6 +852,34 @@
 "closePos": [
 "bbfa773e5a",
 "Aizvērt"
+],
+"cmMode": [
+"2c8ea521d1",
+"Sveču krāsošana"
+],
+"cmModeH": [
+"8404fd51e3",
+"Pēc virziena vai pēc stieņos nolasīta noteikuma."
+],
+"cmMom": [
+"cc8d5297d7",
+"Momentums (ROC 10)"
+],
+"cmRsi": [
+"b76fb892f0",
+"RSI (14)"
+],
+"cmStd": [
+"303ed38987",
+"Virziens (uz augšu / uz leju)"
+],
+"cmTrend": [
+"7fe9e85b12",
+"Tendence (EMA 50)"
+],
+"cmVol": [
+"76fe65a559",
+"Apjoma spēks"
 ],
 "computed": [
 "fce79dfc7c",
@@ -896,6 +980,10 @@
 "csDn": [
 "11f5ff3829",
 "Krītoša svece"
+],
+"csDraw": [
+"9de36050c7",
+"Zīmēšana"
 ],
 "csFont": [
 "b97c4d4cdd",
@@ -1049,13 +1137,61 @@
 "fe93409ef8",
 "Lejupielādētas {n} sveces"
 ],
+"ctxAlAll": [
+"ab83f89379",
+"Visi šīs monētas brīdinājumi"
+],
+"ctxAlDel": [
+"8fa84d6ac1",
+"Dzēst šo brīdinājumu"
+],
+"ctxAlGone": [
+"ad0540d3e5",
+"Dzēsti {n} brīdinājumi."
+],
 "ctxAlert": [
 "50bc7eabdd",
 "Pievienot brīdinājumu šeit"
 ],
+"ctxAllDraw": [
+"5f091ac147",
+"Visi zīmējumi ({n})"
+],
+"ctxAllInds": [
+"d5a9d26046",
+"Visi indikatori ({n})"
+],
+"ctxBack": [
+"b52b36b726",
+"Atpakaļ"
+],
+"ctxClearAll": [
+"01c08dc7ca",
+"Notīrīt visu grafiku"
+],
+"ctxClearQ": [
+"79f0d2043e",
+"Noņemt katru zīmējumu un indikatoru, kā arī ODM līmeņus ar to brīdinājumiem no {s}? Citi brīdinājumi paliek. To var atcelt."
+],
+"ctxCleared": [
+"c550fa21a8",
+"Grafiks notīrīts."
+],
 "ctxCopyPrice": [
 "7166a5c8fe",
 "Kopēt šo cenu"
+],
+"ctxDrawGone": [
+"083f64337b",
+"Noņemti {n} zīmējumi."
+],
+"ctxDrwH": [
+"7789861bd3",
+"Zīmējumi, jaunākie pirmajā vietā"
+],
+"ctxDrwOne": [
+"4c2acbd1f9",
+"Zīmējums…"
 ],
 "ctxFit": [
 "8c723d6ed2",
@@ -1064,6 +1200,42 @@
 "ctxHline": [
 "588d2eb492",
 "Horizontāla līnija šeit"
+],
+"ctxIndOne": [
+"0f76b2cbe9",
+"Indikators…"
+],
+"ctxIndsGone": [
+"a397bae276",
+"Noņemti {n} indikatori."
+],
+"ctxNothing": [
+"300e0e8374",
+"Nav ko noņemt"
+],
+"ctxOdmHide": [
+"5d15f68c57",
+"Noņemt ODM līmeņus un brīdinājumus"
+],
+"ctxOdmLv": [
+"ed1c986088",
+"ODM līmeņi un to brīdinājumi"
+],
+"ctxOpenOdm": [
+"b7b747a7cf",
+"Atvērt ODM"
+],
+"ctxRemoveH": [
+"99ce58e347",
+"Noņemt no grafika"
+],
+"ctxRemoved": [
+"e9b9fe3088",
+"{x} noņemts."
+],
+"ctxRemoved1": [
+"4bbcf8c94c",
+"Noņemt {x}"
 ],
 "ctxReset": [
 "242cb352c0",
@@ -1153,6 +1325,226 @@
 "3954de7300",
 "Tikai īsie"
 ],
+"dlAll": [
+"6a72085653",
+"Visi"
+],
+"dlBtn": [
+"dadd6ac5ba",
+"Datu avoti"
+],
+"dlChecked": [
+"50f7b428c1",
+"Saites un noteikumi pārbaudīti {d}. entekhab.net tikai norāda uz šīm vietnēm; tā nekopē un neuztur to datus."
+],
+"dlLic": [
+"d3980b6cf5",
+"Licence vai nosacījumi, kā tos norāda sniedzējs"
+],
+"dlLicNone": [
+"be2ebfbb17",
+"Licence nav norādīta"
+],
+"dlLicOther": [
+"bff074f4cc",
+"Pielāgota licence"
+],
+"dlLicTerms": [
+"c66e6957e7",
+"Pašu noteikumi"
+],
+"dlLicVaries": [
+"00231f3b79",
+"Atkarībā no datu kopas"
+],
+"dlNone": [
+"0b16331ac1",
+"Nav avotu, kas atbilstu."
+],
+"dlNote": [
+"8209efc853",
+"Kur iegūt bezmaksas vēsturiskos datus kriptovalūtām, forex, futures, akcijām un makroekonomikai, kā arī bezmaksas rīkus to nolasīšanai. Katra saite tika atvērta, un tās bezmaksas līmenis un noteikumi tika izlasīti. Noteikumi mainās, tāpēc izlasiet tos pirms datu izmantošanas vai kopīgošanas. Vairāki avoti atļauj tikai nekomerciālu izmantošanu."
+],
+"dlSearch": [
+"93386c6297",
+"Meklēt avotus"
+],
+"dlTip1": [
+"176e90a67b",
+"Pirms failu apvienošanas no dažādiem avotiem konvertējiet katru laiku uz UTC."
+],
+"dlTip2": [
+"85b8a5f7d4",
+"Saglabājiet kolonnas šādā secībā: laiks, atvēršana (open), augstākā (high), zemākā (low), slēgšana (close), apjoms."
+],
+"dlTip3": [
+"35478962a9",
+"Tiku vai 1 minūtes vēsturei Parquet ir daudz mazāks un ātrāks nekā CSV."
+],
+"dlTip4": [
+"b8885df839",
+"Atzīmējiet nedēļas nogales un brīvdienu spraugas, nevis aizpildiet tās ar izdomātiem stieņiem, pretējā gadījumā backtests tirgos cenas, kas nekad nav pastāvējušas."
+],
+"dlTips": [
+"8c402b7491",
+"Datu tīra importēšana"
+],
+"dlTitle": [
+"b5822318cc",
+"Bezmaksas tirgus dati un rīki"
+],
+"dl_av": [
+"4839dbddf4",
+"Akcijas, forex un kriptovalūtas, izmantojot API ar bezmaksas atslēgu un nelielu ikdienas pieprasījumu limitu. Pašreizējo limitu skatiet cenu lapā."
+],
+"dl_binv": [
+"a23b5a4769",
+"Ikmēneša un ikdienas ZIP faili ar kline datiem (1s līdz 1 mēnesim), darījumiem un aggTrades Binance spot un USD-M/COIN-M futures. Nav nepieciešams konts vai atslēga. Tikai nekomerciālai lietošanai, bez atkārtotas izmitināšanas, norādīt Binance Vision."
+],
+"dl_ccd": [
+"66dee06dc3",
+"Skripts, kas eksportē sveces no Binance, OKX un Bybit tīros failos, ieskaitot pielāgotus intervālus. Ļoti jauns projekts ar maz lietotājiem."
+],
+"dl_cdd": [
+"e0fd7c2ef5",
+"Ikdienas, stundu un minūšu CSV faili no vairākām biržām. Tikai nekomerciālai lietošanai un bez atkārtotas izmitināšanas."
+],
+"dl_duka": [
+"3a998ee29c",
+"Komandrindas rīks, kas lejupielādē Dukascopy tiku un sveču vēsturi forex, metāliem, indeksiem, enerģijai un dažām kriptovalūtām kā CSV vai JSON. Rīks ir MIT; pašas Dukascopy noteikumi par datiem nav publicēti."
+],
+"dl_evtl": [
+"19191f39b1",
+"Gatavi OHLCV faili ar pirkšanas un pārdošanas cenu, kas izveidoti no Dukascopy tikiem zeltam, sudrabam, lielākajiem forex pāriem, indeksiem, BTC un ETH, no M1 līdz D1. Izglītojošai lietošanai ar autorības norādi."
+],
+"dl_finnhub": [
+"cb53f627f4",
+"Akcijas, forex un kriptovalūtas, izmantojot API ar bezmaksas atslēgu un minūtes pieprasījumu limitu. Pašreizējo limitu skatiet cenu lapā."
+],
+"dl_fred": [
+"0496b77aa2",
+"Simtiem tūkstošu ASV un pasaules ekonomikas sēriju: likmes, inflācija, darba vietas. Bez maksas, bet API ir nepieciešama atslēga, jānorāda avots, un tā noteikumi aizliedz datu kešatmiņu."
+],
+"dl_freech": [
+"41c5b5ac27",
+"Tīmekļa grafiki, kas darbojas ar jūsu pašu bezmaksas API atslēgu (piemēram, Twelve Data vai Binance)."
+],
+"dl_fx1m": [
+"2d40c5dac8",
+"Skripti un 1 minūtes forex vēstures arhīvs no HistData, noderīgs tūlītējai lejupielādei."
+],
+"dl_hf": [
+"d6bf62a064",
+"Gatavas 1 minūtes datu kopas lielākajiem ASV indeksiem, futures, VIX un dažām kriptovalūtām un precēm. Pielāgota licence: izlasiet lapā."
+],
+"dl_hfd": [
+"c687eb1e28",
+"Bezmaksas paraugu faili (10 sekunžu un 1 minūtes) ES, NQ, zeltam, jēlnaftai un citiem, kā arī pilna dienas vēsture ar bezmaksas kontu. Licence nav norādīta."
+],
+"dl_histdata": [
+"605a2236a9",
+"Bezmaksas ikmēneša ZIP faili ar 1 minūtes un tiku forex datiem, nav nepieciešama reģistrācija. Vietne nenorāda licenci."
+],
+"dl_kaggle": [
+"6c66534191",
+"Tūkstošiem gatavu CSV datu kopu; meklējiet forex, kriptovalūtas vai zeltu. Katrai datu kopai ir sava licence, tāpēc pārbaudiet to pirms lietošanas."
+],
+"dl_lse": [
+"575c1953d1",
+"Ļoti liels akciju, forex, kriptovalūtu, futures, opciju un makro sēriju arhīvs. Bezmaksas atslēga ļauj veikt 10 lejupielādes stundā kā CSV vai Parquet; biržas licencētie dati ir maksas."
+],
+"dl_lwc": [
+"4ab8089278",
+"Atvērtā koda grafiku bibliotēka, uz kuras ir izveidota šī lapa. Bezmaksas, arī komerciālai lietošanai, ar autorības norādi."
+],
+"dl_mt5": [
+"4caae7d59c",
+"Tirdzniecības terminālis, kura vēstures centrs var eksportēt forex, indeksu un preču sveču gadu vēsturi uz CSV. Tas, cik tālu tā sniedzas, ir atkarīgs no brokeriem."
+],
+"dl_okx": [
+"7021ebbbed",
+"OKX spot un atvasināto instrumentu vēstures lejupielādes: sveces no 2023. gada jūlija, finansēšanas likmes no 2022. gada marta, darījumi no 2021. gada septembra."
+],
+"dl_openbb": [
+"b00e3cda10",
+"Atvērtā koda Python platforma, kas apvieno daudzus bezmaksas avotus (Yahoo, FRED, biržas un citus) vienuviet. Bezmaksas privātpersonām."
+],
+"dl_pricehub": [
+"65f9da264e",
+"Neliela Python bibliotēka, kas iegūst OHLCV sveces no 7 biržām ar vienu funkciju un bez API atslēgas."
+],
+"dl_prt": [
+"08174f29c9",
+"Grafiku platforma ar bezmaksas tīmekļa plānu: dienas beigu dati un 15 minūšu aizkavēti dati dažiem tirgiem."
+],
+"dl_qdm": [
+"d0786b57ec",
+"Lejupielādē un attīra tiku un sveču datus no vairākiem avotiem un eksportē tos daudzos formātos. Bezmaksas līmenis ar maksas jauninājumiem."
+],
+"dl_sifting": [
+"b3525e5ca6",
+"ASV akciju, forex, metālu un kriptovalūtu CSV vai Excel eksports. Pēdējām 24 stundām (no 5 minūšu līdz 1 stundas stieņiem) konts nav nepieciešams; garākai vēsturei ir nepieciešams bezmaksas konts un atslēga. Cenas nav sadalītas vai koriģētas par dividendēm."
+],
+"dl_stooq": [
+"3ca445487c",
+"Bezmaksas ikdienas (un daži starpdienu) CSV faili akcijām, indeksiem, forex un precēm. Masveida lejupielādes pieprasa CAPTCHA."
+],
+"dl_tickstory": [
+"b1a433f7bf",
+"Lejupielādē Dukascopy datus un eksportē tos MetaTrader vai kā CSV, aizpildot spraugas. Bezmaksas līmenis ar maksas jauninājumiem."
+],
+"dl_tickview": [
+"debabf5f0c",
+"Atvērtā koda sveču grafiki ar bezmaksas Binance, Yahoo un CFTC datiem, bez reģistrācijas. Mazs, jauns projekts."
+],
+"dl_truefx": [
+"8862a592ca",
+"Bezmaksas tiku līmeņa forex vēsture pēc bezmaksas reģistrācijas."
+],
+"dl_tvcl": [
+"6475a0d996",
+"TradingView grafiku bibliotēka jūsu vietnei un datiem. Bezmaksas publiskiem tīmekļa projektiem pēc pieprasījuma; TradingView logotipam jāpaliek redzamam."
+],
+"dl_twelve": [
+"be02a30e49",
+"Akcijas, ETF, forex un kriptovalūtas, izmantojot API. Bezmaksas pamata plāns ir paredzēts tikai iekšējai, nevis publiskai lietošanai, tāpēc tas nevar nodrošināt publisku lapu."
+],
+"dl_yf": [
+"5437629d2b",
+"Python bibliotēka, kas nolasa cenas no Yahoo Finance. Kods ir Apache-2.0, bet Yahoo dati ir paredzēti tikai personīgai lietošanai."
+],
+"dlc_api": [
+"ac6931afbb",
+"API ar bezmaksas atslēgu"
+],
+"dlc_crypto": [
+"e849494484",
+"Kriptovalūtas"
+],
+"dlc_ds": [
+"e6c2f4e616",
+"Gatavas datu kopas"
+],
+"dlc_fut": [
+"1c0dd9564d",
+"Futures un preces"
+],
+"dlc_fx": [
+"faed5365ef",
+"Forex un CFD"
+],
+"dlc_macro": [
+"1f8c0db097",
+"Makro un ekonomika"
+],
+"dlc_stk": [
+"b179d8b69a",
+"Akcijas un vairāku tirgu"
+],
+"dlc_tool": [
+"7869b0dbaa",
+"Rīki un platformas"
+],
 "draft": [
 "23d33e22ac",
 "Melnraksts"
@@ -1189,6 +1581,38 @@
 "d3bc9a378d",
 ","
 ],
+"ec_an": [
+"1780ecaa16",
+"Dzīvnieki"
+],
+"ec_fl": [
+"5d728758ad",
+"Karogi"
+],
+"ec_hd": [
+"23d3f6704e",
+"Rokas un sirdis"
+],
+"ec_mk": [
+"569bbd757e",
+"Tirgus"
+],
+"ec_ob": [
+"72a83add2c",
+"Objekti"
+],
+"ec_rec": [
+"cc5bc923e8",
+"Nesen izmantotie"
+],
+"ec_sm": [
+"fdbb8fef19",
+"Sejas"
+],
+"ec_sy": [
+"22ad664e9e",
+"Simboli"
+],
 "ecoCal": [
 "6d68264bb4",
 "Ekonomiskais kalendārs"
@@ -1196,6 +1620,54 @@
 "editText": [
 "c3328c39b0",
 "Teksts"
+],
+"edu_odAvg": [
+"d2ed006d54",
+"Visu ierakstu vidējā cena, svērta pēc apjoma."
+],
+"edu_odBest": [
+"e6cf76804a",
+"Ko plāns nopelna, ja tiek sasniegts katrs mērķis. R ir šī summa, kas dalīta ar risku."
+],
+"edu_odDAvg": [
+"e4f40f8a62",
+"Vidējais rezultāts mēģinājumā, izteikts R. Vairāk par 0 nozīmē pārsvaru."
+],
+"edu_odDMed": [
+"d7c640eba7",
+"Vidējais rezultāts: puse mēģinājumu veicās labāk, puse – sliktāk."
+],
+"edu_odDWin": [
+"25878c14c5",
+"Agrāko mēģinājumu daļa, kas noslēdzās ar peļņu."
+],
+"edu_odIs": [
+"a8395fc330",
+"Vēstures agrākā daļa."
+],
+"edu_odKelly": [
+"d82d214535",
+"Likas lielums, kas visātrāk audzē naudu, drošības labad samazināts līdz ceturtdaļai."
+],
+"edu_odLiqDist": [
+"4dd03a550d",
+"Cik tālu ir likvidācija, izteikta % un stopa garumos. Mazāk par 1× stopu ir bezjēdzīgi."
+],
+"edu_odLiqS": [
+"ba04210a20",
+"Cik viegli pasūtījumu grāmata paņem jūsu apjomu. Zems rādītājs nozīmē reālu sliptingu."
+],
+"edu_odMc95": [
+"e8280ec5c6",
+"95% no 2000 sajauktiem skrējieniem kritums no virsotnes palika zem šī līmeņa."
+],
+"edu_odMcLoss": [
+"2dfe12f027",
+"Sajaukto skrējienu daļa, kas noslēdzās zem sākuma bilances."
+],
+"edu_odOos": [
+"4fdc26df1c",
+"Vēstures vēlākā daļa, kas netiek izmantota plāna novērtēšanai: godīga pārbaude."
 ],
 "edu_odScore": [
 "1f9ad6f4d3",
@@ -3981,6 +4453,482 @@
 "771d89d67a",
 "Uzvedības atmiņa"
 ],
+"odF_mtf": [
+"9ab7cbd2b8",
+"Laika intervālu saskaņotība"
+],
+"odF_news": [
+"3eef56ba5e",
+"Ziņu brīdinājums"
+],
+"odF_regime": [
+"44f3783aa4",
+"Tirgus režīma karte"
+],
+"odF_regret": [
+"d35b00dfb6",
+"Nožēlas faktors"
+],
+"odF_scale": [
+"f94485a930",
+"Gudri mērogota ieeja"
+],
+"odF_score": [
+"8885819be0",
+"Plāna kvalitātes punkti"
+],
+"odF_split": [
+"2129caf43a",
+"Mērķu sadalījuma optimizētājs"
+],
+"odF_stress": [
+"b9032d483b",
+"Krahā testa stress"
+],
+"odF_struct": [
+"f4d2a973b2",
+"Tirgus struktūras filtrs"
+],
+"odF_trend": [
+"44a07872cc",
+"Tendences filtrs"
+],
+"odF_twin": [
+"551f9dac2d",
+"Negatīvais dvīnis"
+],
+"odF_vol": [
+"238767dabb",
+"Trokšņa filtrs (ATR)"
+],
+"odF_volu": [
+"ebb30a6838",
+"Apjoma un VWAP filtrs"
+],
+"odF_whatif": [
+"dd17b9f129",
+"Ko darītu, ja būtu iegājis tad?"
+],
+"odF_zone": [
+"f16caa6fee",
+"Ieejas zona"
+],
+"odFeatAll": [
+"913afff1fa",
+"Izvēlēties visus"
+],
+"odFeatAuto": [
+"63e8d1083a",
+"Izvēlēties šim plānam"
+],
+"odFeatAutoDone": [
+"306884d6ad",
+"Ieslēgti {n} rīki, kas der šim plānam."
+],
+"odFeatHint": [
+"7c0964efe1",
+"Atzīmēts rīks darbojas, un tā rezultāts tiek ņemts vērā aprēķinos: riskā, testā, Montekarlo. Neatzīmēts tas neko nemaina."
+],
+"odFeatNone": [
+"c043160a89",
+"Notīrīt visu"
+],
+"odFeatT": [
+"0d3a60841b",
+"Rīki: atzīmē, lai izmantotu"
+],
+"odFew": [
+"b4ecc83d28",
+"Tikai {n} treidi: par maz stingram secinājumam (30 vai vairāk ir labāk). Ielādē vairāk vēstures vai izmanto mazāku laika intervālu."
+],
+"odFillNote": [
+"c87b4a2a0a",
+"Vidējais līdz šim: tava vidējā ieeja, tiklīdz šis solis izpildās. Zaudējums pie SL: ko tu zaudē, ja stop tiek sasniegts uzreiz pēc šī soļa izpildes, ieskaitot komisijas un slīpumu."
+],
+"odFilled": [
+"b9cade220e",
+"Ieejas izpildītas"
+],
+"odFiltH": [
+"d7decf1aa2",
+"Filtrs"
+],
+"odFiltNote": [
+"52dd5149aa",
+"Katrs filtrs izlaiž sākumus, kuros tas brīdina, tajā pašā testā, sadalījumā tajā pašā datumā. Tas skaitās kā palīdzošs tikai tad, ja tas paceļ gan in-sample, gan out-of-sample vidējo R par 0.05R vai vairāk ar vismaz 20 out-of-sample treidiem. Pūļa blīvums tiek testēts pēc funding vēstures; atvērtais interess tiek rādīts tikai šodienai."
+],
+"odFiltNowH": [
+"e3b8204056",
+"Tagad"
+],
+"odFiltNowW": [
+"32b2ab623a",
+"Šobrīd brīdina: {l}"
+],
+"odFiltOn": [
+"9bfc9a1a90",
+"Atzīmētie filtri izlaiž savus brīdinātos sākumus: {l}"
+],
+"odFiltT": [
+"abb1e2e343",
+"Filtri: vai tie tiešām palīdz?"
+],
+"odFiltVH": [
+"7f6e5a6efa",
+"Verdikts"
+],
+"odFiltV_few": [
+"a0b9acbfe4",
+"Par maz treidu"
+],
+"odFiltV_helps": [
+"8fe0af9ac5",
+"Palīdz"
+],
+"odFiltV_na": [
+"d802d232a8",
+"Nav datu"
+],
+"odFiltV_no": [
+"b83a0240da",
+"Nepalīdz"
+],
+"odFiltWithH": [
+"24e046f7ee",
+"Out-of-sample R: ar · bez"
+],
+"odFilt_crowd": [
+"91a7e26b8e",
+"Funding pārpildītība"
+],
+"odFilt_struct": [
+"9196fcd376",
+"Stop aiz tirgus struktūras"
+],
+"odFilt_trend": [
+"ee44d57730",
+"Tendence (EMA 200 + ADX/DI)"
+],
+"odFilt_vol": [
+"eea805ffdb",
+"Stop aiz 1 ATR (troksnis)"
+],
+"odFilt_volu": [
+"986b4e9ddb",
+"Apjoms un VWAP"
+],
+"odFixAfter": [
+"e61ef3f927",
+"Tad: vidējais {avg} · stop {sl} · risks −{risk}"
+],
+"odFixApply": [
+"cfea419c3b",
+"Pielietot"
+],
+"odFixBest": [
+"cbd20bcd65",
+"· labākais {r}R"
+],
+"odFixDone": [
+"90b99efeaa",
+"Salabots. Plāns atkal darbojas."
+],
+"odFixHint": [
+"9f8eafb208",
+"Parādīt, kā to salabot"
+],
+"odFixNext": [
+"15398f18d5",
+"Labo šo, tad: {e}"
+],
+"odFixNone": [
+"196f8f0fe2",
+"Es nevarēju atrast labojumu, ko te pārbaudīt. Maini izcelto lauku."
+],
+"odFixT": [
+"213747aaa5",
+"Kas nav kārtībā un kā to salabot"
+],
+"odFromStart": [
+"fe112c8cee",
+"uzreiz"
+],
+"odFtip_alt": [
+"5304a4ad86",
+"Tas pats plāns blakus esošajos laika intervālos un divās lielajās monētās."
+],
+"odFtip_budget": [
+"35e2a3c46a",
+"Ierobežo risku līdz tam, kas palicis no šodienas zaudējumu limita, un aptur plānu, kad tas ir iztērēts."
+],
+"odFtip_conf": [
+"739f07f836",
+"Salīdzina pārliecību, ko dod katram plānam, ar to, kas notika, tikai šajā pārlūkprogrammā."
+],
+"odFtip_crowd": [
+"c8a64139c6",
+"Izlaiž sākumus, kur funding ir top 20% long pozīcijām (bottom 20% short pozīcijām): pārpildīta puse."
+],
+"odFtip_edu": [
+"70809d6522",
+"Pievieno īsu rindiņu zem katra rādītāja par to, ko tas nozīmē."
+],
+"odFtip_emerg": [
+"2cb5c93cf6",
+"Ko pēkšņa X% kustība nodara pilnai pozīcijai un ko darīt tad."
+],
+"odFtip_expire": [
+"0990cbbe15",
+"Atceļ plānu, ja pirms jebkādas izpildes svece aizveras aiz stop vai aiz pirmā mērķa. Iet testā."
+],
+"odFtip_hour": [
+"41459c180a",
+"Aizver to, kas palicis pēc N svecēm, ja neviens mērķis netika sasniegts. Iet testā un plānā."
+],
+"odFtip_hunt": [
+"3b780a1a46",
+"Saskaita ēnas, kas gāja caur tavu stop un aizvērās atpakaļ: kur stopi tiek medīti."
+],
+"odFtip_journal": [
+"d75d12f403",
+"Saglabā katru saglabāto plānu ar chart attēlu un tavu pamatojumu tikai šajā pārlūkprogrammā, ar ikmēneša atskaiti."
+],
+"odFtip_kelly": [
+"3040c6e28b",
+"Izmanto ceturtdaļu no Kellija riska Montekarlo, tikai kad out-of-sample turas un ir 30 treidi."
+],
+"odFtip_liq": [
+"e0214ab58c",
+"Nolasa pasūtījumu grāmatu un ieliek tavā plānā tava apjoma reālo slīpumu."
+],
+"odFtip_liqc": [
+"43ba153596",
+"Citu treideru aptuvenie likvidācijas klasteri; mērķim tuvu vienam tiek piedāvāts pārvietojums uz to."
+],
+"odFtip_lvl": [
+"54c21a8f3d",
+"Atrod līmeņus, pie kuriem cena atgriezās atkal un atkal; mērķim tieši aiz viena tiek piedāvāts pārvietojums uz tieši pirms tā."
+],
+"odFtip_mae": [
+"011e3f834c",
+"Stop, kas bija nepieciešams taviem uzvarētajiem treidiem: cik tālu tie gāja pret tevi pirms uzvaras."
+],
+"odFtip_mem": [
+"2f591f97be",
+"Pasaka, kā veicās taviem pagātnes plāniem ar to pašu vājo vietu, tikai šajā pārlūkprogrammā."
+],
+"odFtip_mtf": [
+"49777b9010",
+"Tendence šajā laika intervālā un divos nākamajos uz augšu, un cik daudzi piekrīt tavai pusei."
+],
+"odFtip_news": [
+"0aabab77e0",
+"Brīdina par augstas ietekmes ASV ziņām plāna laika logā."
+],
+"odFtip_regret": [
+"495df6b44d",
+"Salīdzina, ko tavi aizvērtie plāni būtu nopelnījuši, ja sekotu, ar to, ko tu reāli izdarīji."
+],
+"odFtip_scale": [
+"95bd256eb7",
+"Cik ticami ir sasniegt katru ieeju, balstoties uz vēsturi, un sadala daļas, kas seko šīm iespējām."
+],
+"odFtip_score": [
+"f7ed175cfc",
+"Viens skaitlis no 0 līdz 100 plānam: peļņa pret risku, out-of-sample R, robustums, izlases lielums, filtri, likvidācija, dvīnis."
+],
+"odFtip_split": [
+"a669474374",
+"Izmēģina katru mērķu daļu sadalījumu 10% soļos un parāda labāko, kas pārbaudīts out-of-sample."
+],
+"odFtip_stress": [
+"23a894ebcc",
+"Tavs plāns pret šī chart ļaunākajām svecēm, ieskaitot gapus."
+],
+"odFtip_struct": [
+"6eb1d2656c",
+"Izlaiž sākumus, kur stop nav aiz pēdējo 20 sveču swing low (vai high short pozīcijai)."
+],
+"odFtip_trend": [
+"e55bd96e86",
+"Izlaiž testa sākumus pret EMA 200 tendenci, vai kur ADX ir zem 20, vai DI rāda citā virzienā."
+],
+"odFtip_twin": [
+"93488109a0",
+"Tas pats plāns pretējā virzienā. Ja dvīnis uzrāda tikpat labu rezultātu, tavs virziens neko nepievieno."
+],
+"odFtip_vol": [
+"e918f0c739",
+"Izlaiž sākumus, kur stop ir tuvāk par vienu ATR, normālā trokšņa robežās."
+],
+"odFtip_volu": [
+"c2efba1246",
+"Izlaiž sākumus ar apjomu zem tā 20 sveču vidējā vai nepareizajā 20 sveču VWAP pusē."
+],
+"odFtip_whatif": [
+"30d5d84b41",
+"Izspēlē plānu no tevis izvēlēta datuma, reālā vēsturē."
+],
+"odFtip_zone": [
+"c032e090b7",
+"Cik tālu cena var skriet pirms ieejas un joprojām dot tavu minimālo peļņu pret risku."
+],
+"odFund": [
+"44fad8f1d2",
+"Funding (+ saņemts, − samaksāts)"
+],
+"odFundPaid": [
+"9b3b340ed0",
+"Samaksātais funding"
+],
+"odFundSrc_binance": [
+"a67a43ac08",
+"Funding: reālās likmes, ko Binance Futures piemēroja katrā funding laikā."
+],
+"odFundSrc_bybit": [
+"fa6b692150",
+"Funding: reālās likmes, ko Bybit piemēroja katrā funding laikā."
+],
+"odFundSrc_form": [
+"0840617cd3",
+"Funding: fiksētā likme no formas, katrā funding intervālā (biržas vēsture neatbildēja)."
+],
+"odGBuild": [
+"e2a08aa341",
+"Būvēt trepīti"
+],
+"odGFirst": [
+"de46c48c22",
+"Pirmā cena"
+],
+"odGN": [
+"cdde4f20ba",
+"Soļi"
+],
+"odGSplit": [
+"fc8230b411",
+"Sadalījums"
+],
+"odGStep": [
+"56746816d8",
+"Atstarpe starp soļiem (%)"
+],
+"odGuide": [
+"8aa7d50c3e",
+"Vadi mani, soli pa solim"
+],
+"odH": [
+"aa2f0018b4",
+"Maksimālais sveču skaits vienā treidā (atkārtot testu)"
+],
+"odHEnds": [
+"5cbaf8a928",
+"Katra beigu versija (visas ieejas izpildītas)"
+],
+"odHExits": [
+"d71626cd31",
+"Izejas"
+],
+"odHFills": [
+"f53f7d6784",
+"Ieejas, izpildītas viena pēc otras"
+],
+"odHidden": [
+"f611e3a7c7",
+"Līmeņi noņemti."
+],
+"odHide": [
+"e0eb5bd64c",
+"Paslēpt no chart"
+],
+"odHold": [
+"497943808e",
+"Out-of-sample daļa saglabā to pašu zīmi un vismaz pusi no in-sample vidējā R, tāpēc rezultāts nav vienkārši pielāgots pagātnei."
+],
+"odHow": [
+"c54859aa22",
+"Kā tas beidzas"
+],
+"odHudE": [
+"19172e9e47",
+"Ieeja"
+],
+"odHudHelp": [
+"2f6812d14c",
+"Ko šis panelis dara"
+],
+"odHudMax": [
+"5c6b6965dc",
+"Atvērt paneli"
+],
+"odHudMin": [
+"4c9e047c17",
+"Aizvērt paneli"
+],
+"odHudMove": [
+"568f4cbc99",
+"Pārvietot paneli (divreiz uzklikšķini, lai atliktu atpakaļ)"
+],
+"odHudOpen": [
+"b7b747a7cf",
+"Atvērt ODM"
+],
+"odHudPosReset": [
+"f99d519547",
+"Panelis ir atpakaļ savā vietā."
+],
+"odHudS": [
+"9e253470c8",
+"Stop"
+],
+"odHudUndo": [
+"3d206179a5",
+"Atsaukt pēdējo izmaiņu"
+],
+"odHudX": [
+"61ad50a9b9",
+"Mērķis"
+],
+"odHunt": [
+"3fd953ad68",
+"Stop medības tavā stop"
+],
+"odHuntTip": [
+"d300a3c2bc",
+"Pēdējo 300 sveču ēnas, kas gāja caur tavu stop un aizvērās atpakaļ tavā pusē."
+],
+"odHuntW": [
+"3920c044eb",
+"{n} ēnas gāja caur šo stop un aizvērās atpakaļ, dziļākā līdz {p}. Stop aiz tā ir drošāks no medībām."
+],
+"odIs": [
+"3d35e2453b",
+"In-sample (pirmie 70%)"
+],
+"odJrMonth": [
+"082bc378cd",
+"Mēnesis"
+],
+"odJrNone": [
+"df0d7abca1",
+"Šajā monētā vēl nav saglabātu plānu. Atzīmē žurnālu, tad saglabā plānu."
+],
+"odJrNote": [
+"8181de5dd2",
+"Saglabāts tikai šajā pārlūkprogrammā. Rezultāti tiek izspēlēti šajā chart no brīža, kad katrs plāns tika saglabāts."
+],
+"odJrPlans": [
+"cf2e5f26fe",
+"Plāni"
+],
+"odJrT": [
+"57d7f743bb",
+"Žurnāls"
+],
+"odJrWL": [
+"528ff4855e",
+"Uzvarēti / zaudēti"
+],
 "odKelly": [
 "8aa861f667",
 "Ieteicamais risks (¼ Kelly)"
@@ -4940,6 +5888,478 @@
 "odW_sideL": [
 "4a6fa2e18d",
 "Long pozīcijā stop loss ir jābūt zem jūsu zemākās ieejas, {deep}. Tagad tas ir pie {sl}, tāpēc darījums aizvērtos tajā pašā brīdī, kad tas tiek atvērts."
+],
+"odW_sideS": [
+"f1a5a36fb7",
+"Short pozīcijā stopam ir jābūt virs tavas augstākās ieejas, {deep}. Tagad tas ir pie {sl}, tāpēc darījums aizvērtos hebrīžā, tikko tas atveras."
+],
+"odW_spotShort": [
+"840e631433",
+"Spot tu vari tikai pirkt, tāpēc short nav iespējams."
+],
+"odW_stop": [
+"ac5c1f3693",
+"Stop vērtība “{v}” nedarbojas. Procentu stopam ir nepieciešams skaitlis no 0 līdz 100."
+],
+"odW_tpL": [
+"1d30a3e29e",
+"Izeja {n} ir pie {x}, bet tava vidējā ieeja ir {avg}. Long pozīcijā mērķim ir jābūt virs vidējā, citādi tas aizveras ar zaudējumu."
+],
+"odW_tpS": [
+"a8f1499a7e",
+"Izeja {n} ir pie {x}, bet tava vidējā ieeja ir {avg}. Short pozīcijā mērķim ir jābūt zem vidējā, citādi tas aizveras ar zaudējumu."
+],
+"odW_trail": [
+"64edf2e432",
+"Trailing stop nepieciešams attālums: procenti zem 50 vai ATR reizinātājs."
+],
+"odWhat": [
+"97211a8888",
+"Kas"
+],
+"odWhatIf": [
+"7fcb4f4b79",
+"Ieeja pie"
+],
+"odWhatIfN": [
+"3911ca23c6",
+"Gāja no {d}, datuma, ko izvēlējies."
+],
+"odWhen": [
+"6c82e6dd86",
+"Laiks"
+],
+"odWhy": [
+"6bf3dc5823",
+"Kāpēc šis darījums"
+],
+"odWhy1": [
+"fc2725ec34",
+"OCO saista vienu ieeju ar vienu stopu un fiksētiem mērķiem. ODM plāno visu darījuma gaitu: kur tu veido pozīciju, kur tu kļūdies, kur tu soli pa solim ņem take profit un kā pēdējā daļa jājas uz tendences."
+],
+"odWhy2": [
+"287376870c",
+"Apjoms izriet no riska, nevis otrādi. Ja katra ieeja izpildās un stop tiek sasniegts, tu zaudē tieši to summat, ko izvēlējies, ieskaitot komisijas un slīpumu. Ja izpildās tikai pirmās ieejas, tu zaudē mazāk."
+],
+"odWhy3": [
+"367bb231ba",
+"Stop var sekot tirgus diapazonam: k × ATR aiz dziļākās ieejas, tāpēc kluss tirgus saņem šauru stopu un traks – platu stopu bez fiksēta skaitļa."
+],
+"odWhy4": [
+"239d155a16",
+"Izejas notiek posmos, katru nosaka tava izvēlēta cena, procenti no vidējās ieejas vai R reizinātājs. Tas, kas paliek pāri, var izmantot trailing stop no sākuma vai kad sasniegta noteikta cena, un stop var pārcelties uz break-even pēc tam, kad izpildās izeja."
+],
+"odWhy5": [
+"bad79e82f9",
+"Katrs veids, kā plāns var beigties, ir norādīts kopā ar tā atdevi, un tu vari to izstaigāt šī grafika pagātnes svecēm. Nekas šeit neievieto orderi."
+],
+"odWhyT": [
+"18686fe183",
+"Kas ir ODM un kāpēc ne OCO?"
+],
+"odXMode": [
+"c1a0d718e5",
+"Aizvērt ar"
+],
+"odXVal": [
+"8dce170de2",
+"Vērtība"
+],
+"odX_pct": [
+"5c3bc5c2f1",
+"% no vidējā"
+],
+"odX_price": [
+"3e8248e32e",
+"Cena"
+],
+"odX_r": [
+"78c72d9090",
+"× R"
+],
+"odZLong": [
+"11eda67f9b",
+"Long"
+],
+"odZRew": [
+"c7d7652ec6",
+"Atlīdzība"
+],
+"odZRisk": [
+"5a8f23f567",
+"Risks"
+],
+"odZShort": [
+"0fe7d82f25",
+"Short"
+],
+"odhA0": [
+"d97012c5ea",
+"Tā kā ODM strādā pretēji: tas izdala tavu risku ar to, ko katra vienība zaudē no savas ieejas līdz stopam, ieskaitot komisijas un slīpumu. Tāpēc apjoms vienmēr atbilst izvēlētajam riskam."
+],
+"odhA1": [
+"265c1585c3",
+"R ir attālums no tavas vidējās ieejas līdz stopam. Naudas izteiksmē 1R ir tavs risks. Take profit pie 2R nopelna divreiz vairāk nekā tu riskēji."
+],
+"odhA10": [
+"c493f48847",
+"Parasti stops ir nepareizajā ieejas pusē, ieejas daļas nesasniedz 100%, vai take profit nav aiz vidējā. Ziņojums pasaka, kurš."
+],
+"odhA11": [
+"d35315306a",
+"'Rādīt grafikā' uzzīmē katru līmeni kā līniju. Brīdinājumu poga pievieno brīdinājumu katram līmenim, un Telegram poga nosūta visus atzīmētos līmeņus uz botu vienā saitē."
+],
+"odhA12": [
+"dd70fbb6c9",
+"Jā. Izvēlies Short: ieejas kāpj augšā pa kāpnēm, stops atrodas virs tām un take profit zem vidējā. Spot nevar būt short."
+],
+"odhA13": [
+"49195572ea",
+"Nē. ODM veic tikai tava ievadītā plāna aritmētiku. Lēmums un risks paliek tavs."
+],
+"odhA2": [
+"07478cdb04",
+"Tad tu turi mazāk, un stop izsitums maksā mazāk. Ieeju tabula to rāda rindiņu pa rindiņai: zaudējumu, ja stops tiek sasniegts uzreiz pēc katra soļa."
+],
+"odhA3": [
+"f273ced333",
+"Ne pie stopa: tas izriet no tava riska. Svira maina tikai tavu maržu un tuvina likvidācijas cenu."
+],
+"odhA4": [
+"9ee9b51794",
+"Pie zemas sviras marža sedz kritumu līdz nullei (long pozīcijai), tāpēc vienkāršotais modelis neatrod likvidācijas cenu. Palielini sviru, un tā parādīsies."
+],
+"odhA5": [
+"380ac6b360",
+"Average True Range: sveces kustības vidējais lielums, ieskaitot gapus, pēdējām N slēgtajām šī grafika svecēm. Tas mēra, cik ļoti monēta pašlaik kustas."
+],
+"odhA6": [
+"7450054b0a",
+"Abās pusēs, ar tavu iestatīto komisijas procentu: kad katra ieeja izpildās un kad tā aizveras. Tās tiek pieskaitītas zaudējumam pie stopa un atņemtas no katras peļņas."
+],
+"odhA7": [
+"c6b248d165",
+"Cena, kurā visa pozīcija aizveras uz tieši nulli pēc atvēršanas un aizvēršanas komisijas nomaksas."
+],
+"odhA8": [
+"edbc69746e",
+"Daļa, kuru neviens take profit neaizver, paliek atvērta. Ar ieslēgtu trailing stop tā seko cenai tavā iestatītajā attālumā; bez tā tā paliek atvērta, līdz tu to aizver."
+],
+"odhA9": [
+"860be7dfde",
+"Tā, kuru cena sasniedz vispirms: long pozīcijai augstākā cena (cena iekrīt tajās), short pozīcijai zemākā."
+],
+"odhAbout": [
+"2367c4d244",
+"Par {t}"
+],
+"odhAsk": [
+"225c298b36",
+"Joprojām neskaidrs? Jautā par to"
+],
+"odhAskPh": [
+"a351c059a3",
+"Ieraksti savu jautājumu…"
+],
+"odhClose": [
+"bbfa773e5a",
+"Aizvērt"
+],
+"odhCopied": [
+"a567d021f9",
+"Tavs jautājums tika nokopēts. Ielīmē to atvērtajā Telegram tērzētavā."
+],
+"odhEx": [
+"0f01ed56a1",
+"Piemērs"
+],
+"odhFound": [
+"cbee297612",
+"No plānotāja ceļveža:"
+],
+"odhNone": [
+"0274ea469d",
+"Es nevarēju to atrast plānotāja ceļvedī. Cilvēks var uz to atbildēt:"
+],
+"odhNote": [
+"9e7107a148",
+"Atbildes nāk no šī plānotāja paša ceļveža. Nav finansiāls padoms."
+],
+"odhQ0": [
+"91c4311223",
+"Kāpēc zaudējums pie stopa vienmēr ir precīzi mans risks?"
+],
+"odhQ1": [
+"82c35eab7c",
+"Kas ir R?"
+],
+"odhQ10": [
+"2fc8193a42",
+"Kāpēc mans plāns tiek noraidīts ar sarkanu ziņojumu?"
+],
+"odhQ11": [
+"efc0159afc",
+"Kā es varu ievietot plānu grafikā vai saņemt brīdinājumus?"
+],
+"odhQ12": [
+"edfb87ec89",
+"Vai varu plānot short?"
+],
+"odhQ13": [
+"fca8edea2c",
+"Vai šis ir finansiāls padoms?"
+],
+"odhQ2": [
+"d4bcbe2cdc",
+"Kas notiek, ja izpildās tikai dažas no manām ieejām?"
+],
+"odhQ3": [
+"57fbd2a531",
+"Vai lielāka svira palielina manu zaudējumu?"
+],
+"odhQ4": [
+"f34abc6f0d",
+"Kāpēc tiek teikts, ka nav likvidācijas cenas?"
+],
+"odhQ5": [
+"45313c99d8",
+"Kas ir ATR?"
+],
+"odhQ6": [
+"0372f9c582",
+"Kā tiek skaitītas komisijas?"
+],
+"odhQ7": [
+"3b70797699",
+"Ko šeit nozīmē break-even?"
+],
+"odhQ8": [
+"095ce05679",
+"Kas notiek ar atlikušo daļu?"
+],
+"odhQ9": [
+"7c5ea886ee",
+"Kura ieeja izpildās vispirms?"
+],
+"odhSee": [
+"2d8243a2c0",
+"Skatīt arī"
+],
+"odhSend": [
+"3562777bc6",
+"Jautāt"
+],
+"odhTg": [
+"54f13b7555",
+"Jautāt cilvēkam Telegram"
+],
+"odhTgPre": [
+"9d35fd54bf",
+"Jautājums par ODM ({t}) vietnē entekhab.net:"
+],
+"odhWhat": [
+"f8c94a3b4b",
+"Kas tas ir"
+],
+"odhWhy": [
+"25b83941ae",
+"Kam tas paredzēts"
+],
+"odhYours": [
+"62c9423b82",
+"Ar taviem skaitļiem"
+],
+"odh_acc_e": [
+"a1e672ab9e",
+"Bilance 1 000 ar 1% risku: viss plāns var zaudēt ne vairāk kā 10, ja stops tiek sasniegts."
+],
+"odh_acc_t": [
+"e6018a209f",
+"Konts un līgums"
+],
+"odh_acc_w": [
+"a976dbc237",
+"Nauda tavā kontā un tirgus veids, ar kuru tu tirgo."
+],
+"odh_acc_y": [
+"6781776e66",
+"Viss pārējais tiek aprēķināts no tiem: daudzums izriet no tavas bilances un izvēlētā riska, nekad no minējuma."
+],
+"odh_at_e": [
+"285c2bf283",
+"Ieraksti 64 000, lai redzētu rezultātu, aizverot visu pie 64 000."
+],
+"odh_at_t": [
+"935081b125",
+"Rezultāts pie cenas"
+],
+"odh_at_w": [
+"fed458f278",
+"Ieraksti jebkuru cenu, lai redzētu, ko visa pozīcija ar katru aizpildītu ieeju nopelnītu vai zaudētu, ja tu aizvērtos tur, ieskaitot komisijas."
+],
+"odh_at_y": [
+"cc9eda3c11",
+"Ātra atbilde uz: ko darīt, ja cena aiziet līdz X?"
+],
+"odh_atrlen_e": [
+"69e29d5c8e",
+"4 stundu grafikā 14 nozīmē pēdējās 14 slēgtās četru stundu sveces."
+],
+"odh_atrlen_n": [
+"e014738faf",
+"Tagad: ATR({atrn}) = {atr}."
+],
+"odh_atrlen_t": [
+"0d1283ae88",
+"ATR garums"
+],
+"odh_atrlen_w": [
+"ec7b66a7d1",
+"Cik daudz šī grafika slēgto sveču izmanto average true range, no 2 līdz 200."
+],
+"odh_atrlen_y": [
+"0cb5efe861",
+"Īsāks reaģē ātrāk. 14 ir parastā izvēle."
+],
+"odh_avg_e": [
+"261f462ba2",
+"61 590, 60 974 un 60 358 katrs pa trešdaļai dod vidējo 60 974."
+],
+"odh_avg_n": [
+"00574db62b",
+"Tavs: {avg}."
+],
+"odh_avg_t": [
+"195d5c2e94",
+"Vidējā ieeja (visas aizpildītas)"
+],
+"odh_avg_w": [
+"7aa1dfcea6",
+"Tavu ieeju svērtais vidējais rādītājs, katra pēc savas daļas."
+],
+"odh_avg_y": [
+"944a3a2604",
+"Peļņa, R un break-even tiek mērīti no tā."
+],
+"odh_avgso_e": [
+"3d6689c33b",
+"Pēc E1 un E2 pie 61 590 un 60 974 (vienādas daļas) vidējais ir 61 282."
+],
+"odh_avgso_t": [
+"6b5b19bc70",
+"Vidējais pagaidām"
+],
+"odh_avgso_w": [
+"640b763fe7",
+"Tava vidējā ieeja, kad šis solis un iepriekšējie ir aizpildīti."
+],
+"odh_avgso_y": [
+"5021e04d42",
+"Ja cena nekad nesasniedz nākamos soļus, šis ir tavs reālais vidējais."
+],
+"odh_balance_e": [
+"f71c8aeb53",
+"Bilance 2 000 ar 1% risku: visvairāk šis darījums var zaudēt 20."
+],
+"odh_balance_n": [
+"0487b654ad",
+"Tavi skaitļi: {bal} × {rp}% = {risk}."
+],
+"odh_balance_t": [
+"98dcb75a7c",
+"Konta bilance"
+],
+"odh_balance_w": [
+"de01d13238",
+"Nauda, ar kuru tu tirgo, USDT."
+],
+"odh_balance_y": [
+"fd4b786043",
+"Tavs risks naudas izteiksmē ir šī bilance reizināta ar riska procentu."
+],
+"odh_be_e": [
+"a0382921f0",
+"Pēc TP1 stops pārvietojas no 59 531 uz aptuveni 61 096, break-even ar komisijām."
+],
+"odh_be_t": [
+"c728685de9",
+"Stops uz break-even"
+],
+"odh_be_w": [
+"861ff47778",
+"Pēc tam, kad izvēlētais take profit izpildās, stops pārvietojas uz cenu, kur pārējā daļa aizveras uz nulli pēc komisijām."
+],
+"odh_be_y": [
+"32fa27561d",
+"No šī brīža darījums nevar kļūt par zaudējumu, neskaitot slīpumu."
+],
+"odh_bep_e": [
+"c331f932ff",
+"Vidējais 60 974 ar 0,1% komisiju: break-even long pozīcijai ir ap 61 096."
+],
+"odh_bep_n": [
+"6cd9e12493",
+"Tavs: {be}."
+],
+"odh_bep_t": [
+"f05a5bace4",
+"Break-even cena"
+],
+"odh_bep_w": [
+"b8f351c832",
+"Kur visa pozīcija aizveras uz nulli pēc komisiju nomaksas abos virzienos."
+],
+"odh_bep_y": [
+"73228b98b2",
+"Stops pārvietojas šeit, kad tu izvēlies 'stops uz break-even'."
+],
+"odh_best_e": [
+"9eb73103e3",
+"+13,21 (1,32R): take profit kopā dod 1,32 reizes no tava riska."
+],
+"odh_best_t": [
+"802503cf21",
+"Visas izejas aizpildītas"
+],
+"odh_best_w": [
+"cf54412f22",
+"Peļņa tikai no take profit, ja katrs no tiem izpildās, ieskaitot komisijas. Daļa, kas atstāta trailing stop, tajā nav iekļauta."
+],
+"odh_best_y": [
+"6aec2ebfe9",
+"Parāda, ko plāna mērķi ir vērti naudas un R izteiksmē."
+],
+"odh_contract_e": [
+"09ce7c2386",
+"Spot tirgū 0,01 BTC pie 60 000 maksā pilnus 600 USDT. Perpetual līgumā ar 5× sviru marža ir 120."
+],
+"odh_contract_t": [
+"5a0ba3bb83",
+"Līgums"
+],
+"odh_contract_w": [
+"4845fcd1eb",
+"Lineārais perpetual: USDT futures līgums ar sviru un funding. Spot: tu pēti pašu monētu, bez sviras un bez likvidācijas."
+],
+"odh_contract_y": [
+"eb0650f4a1",
+"Svira, marža, likvidācija un funding attiecas tikai uz perpetual. Spot var būt tikai long."
+],
+"odh_ends_e": [
+"b409a750e1",
+"Stops pirms jebkura take profit: −10, kas ir −1R."
+],
+"odh_ends_t": [
+"f140ac6462",
+"Kā tas var beigties"
+],
+"odh_ends_w": [
+"08b803b6d8",
+"Katrs veids, kā plāns var beigties ar visām aizpildītajām ieejām, katrai ar savu rezultātu naudā un R."
+],
+"odh_ends_y": [
+"cd9ceb7f51",
+"Tāpēc tu pirms sākšanas zini, ko katrs iznākums tev nozīmē."
 ],
 "odh_ent_e": [
 "923d4d405f",
@@ -6901,6 +8321,126 @@
 "6525cd02a3",
 "Riskiem pakļautā nauda"
 ],
+"rcRuinP": [
+"c449c8e2c0",
+"Šī drawdown varbūtība"
+],
+"rcShare": [
+"10758b0e6c",
+"Slēgtā daļa (%)"
+],
+"rcShort": [
+"5a8f23f567",
+"Risks"
+],
+"rcShort2": [
+"0fe7d82f25",
+"Short"
+],
+"rcSide": [
+"26528381ea",
+"Puse"
+],
+"rcSim": [
+"687bd0f6b3",
+"Fiksētas sērijas {n} nejaušu secību simulācija, tāpēc vienmēr tiek iegūta vienāda atbilde ar vienādiem ievaddatiem. Tā ir aplēse, nevis solījums."
+],
+"rcSlip": [
+"9cc2898876",
+"Slippage (cenu vienībās)"
+],
+"rcStart": [
+"7d5451bcf8",
+"Sākotnējā bilance"
+],
+"rcStop": [
+"4d3419b202",
+"Stop loss cena"
+],
+"rcStreak": [
+"ffbdf88b78",
+"Zaudēts pēc sērijas"
+],
+"rcStreakRec": [
+"907fc302d7",
+"Nepieciešamais pieaugums pēc tās"
+],
+"rcT_comp": [
+"0361ccdba9",
+"Kapitalizācija"
+],
+"rcT_dd": [
+"3359ab1caa",
+"Drawdown"
+],
+"rcT_ev": [
+"0958deddf2",
+"Sagaidāmā vērtība"
+],
+"rcT_kelly": [
+"15299a0c1f",
+"Kellija kritērijs"
+],
+"rcT_oco": [
+"6839addb6b",
+"OCO plāns"
+],
+"rcT_pos": [
+"d0f5a2cffb",
+"Pozīcijas apjoms"
+],
+"rcT_ruin": [
+"be867a992e",
+"Bankrota risks"
+],
+"rcTarget": [
+"be343d04b2",
+"Take profit cena"
+],
+"rcTitle": [
+"ff474a8bf9",
+"Risku centrs"
+],
+"rcTp1": [
+"5bb6465f67",
+"1. mērķis"
+],
+"rcTp2": [
+"a9d287032d",
+"2. mērķis"
+],
+"rcTp3": [
+"64e8a21cb6",
+"3. mērķis"
+],
+"rcTrades": [
+"afcfcf0b8e",
+"Darījumu skaits"
+],
+"rcW_kelly": [
+"43b0a6c5e7",
+"Pilns Kellija kritērijs pieņem, ka vinnesta līmenis ir precīzi zināms, kas tā nav. Praksē izmanto pusi vai ceturtdaļu."
+],
+"rcW_liq": [
+"74b95e2b49",
+"Pie šīs sviras pozīcija tiek likvidēta pirms stop loss sasniegšanas."
+],
+"rcW_margin": [
+"33a819eb5c",
+"Nepieciešamā marža pārsniedz bilanci: samaziniet risku vai palieliniet sviru."
+],
+"rcW_noedge": [
+"abfe462fe4",
+"Ar šiem skaitļiem nav priekšrocības: Kellija kritērijs iesaka neveikt likmes."
+],
+"rcWin": [
+"8ef4ec1075",
+"Vinnesta līmenis (%)"
+],
+"rcYes": [
+"5397e0583f",
+"Jā"
+],
 "redo": [
 "471b94d402",
 "Atcelt atcelšanu"
@@ -6969,17 +8509,153 @@
 "b3bd0b5a70",
 "Atsākt"
 ],
+"rgAgree": [
+"f77278511d",
+"Noteikumu saskaņošana"
+],
+"rgHeld": [
+"88f22bff61",
+"Noturētie stieņi"
+],
+"rgHist": [
+"6d17cf2890",
+"Iepriekšējie režīmi (viens stienis uz vienu sveci)"
+],
+"rgInvBear": [
+"fdc48eb73b",
+"Kas to izbeigtu: aizvēršanās virs EMA 50 ({p}), vai ADX krišana zem 20."
+],
+"rgInvBull": [
+"40f59312f6",
+"Kas to izbeigtu: aizvēršanās zem EMA 50 ({p}), vai ADX krišana zem 20."
+],
+"rgInvMixed": [
+"cf42406689",
+"Nav skaidra stāvokļa: cena un vidējie rādītāji nesakrīt. Tas atrisināsies, kad aizvēršanās un EMA 50 atradīsies EMA 200 vienā pusē."
+],
+"rgInvRange": [
+"bcda5cad4b",
+"Kas to izbeigtu: ADX pieaugums līdz 20 vai vairāk ar aizvēršanos EMA 50 vienā pusē."
+],
+"rgNeg": [
+"f39d173d91",
+"Krītas"
+],
+"rgPartial": [
+"e853bfc072",
+"Mazāk par 200 svecēm: EMA 200 nav pieejama, tāpēc tendence izmanto tikai EMA 50."
+],
+"rgPos": [
+"0bec14f205",
+"Aug"
+],
+"rgShort": [
+"d6843789bf",
+"Šajā grafikā nav pietiekami daudz sveču režīmam."
+],
+"rgSlope": [
+"4c5ef055f6",
+"EMA 50 slīpums (5 stieņi)"
+],
+"rgThAtr": [
+"00f7c0f452",
+"Šoka kustība (× ATR)"
+],
+"rgThEx": [
+"5f90f25679",
+"Paplašināšanās no procentiles"
+],
+"rgThReset": [
+"0363e3d886",
+"Noklusējuma sliekšņi"
+],
+"rgThSq": [
+"e5114bf7a4",
+"Saspiedums līdz procentilei"
+],
+"rgThVh": [
+"1e0e2d2f5f",
+"Augsts svārstīgums no procentiles"
+],
+"rgThVl": [
+"a2a69335ec",
+"Zems svārstīgums līdz procentilei"
+],
+"rgThVol": [
+"a622f16336",
+"Šoka apjoms (× vidējais)"
+],
+"rgTitle": [
+"2313be422a",
+"Režīms · {s} · {tf}"
+],
+"rgVolX": [
+"64c3ac6b3e",
+"Pēdējā stieņa apjoms pret 20 stieņu vidējo"
+],
+"rgVolaPct": [
+"2002c38d60",
+"Svārstīguma procentile"
+],
+"rgWhy": [
+"a7cdabf894",
+"Kapēc šis režīms? Noteikumi, skaitļi un sliekšņi"
+],
+"rgWidthPct": [
+"00b60f938b",
+"Joslas platuma procentile"
+],
+"rg_bear": [
+"c2be37036c",
+"Lāču tendence"
+],
+"rg_bull": [
+"09d381cec9",
+"Buļļu tendence"
+],
+"rg_expansion": [
+"5210fc6fc2",
+"Paplašināšanās"
+],
 "rg_from": [
 "3f66052a10",
 "No"
+],
+"rg_mixed": [
+"c0dcb865ad",
+"Jaukts"
+],
+"rg_range": [
+"a16c5bbe4b",
+"Diapazons"
+],
+"rg_selloff": [
+"6bcf189f4c",
+"Stāva izpārdošana"
+],
+"rg_squeeze": [
+"92c9ea71c1",
+"Saspiedums"
 ],
 "rg_step": [
 "dc416e1088",
 "Solis"
 ],
+"rg_surge": [
+"9b02b303eb",
+"Stāvs kāpums"
+],
 "rg_to": [
 "ae79ea1e9c",
 "Līdz"
+],
+"rg_vhigh": [
+"6c69519a16",
+"Augsts svārstīgums"
+],
+"rg_vlow": [
+"02a5abe305",
+"Zems svārstīgums"
 ],
 "rk_dd": [
 "a15b45a44d",
@@ -7021,9 +8697,233 @@
 "7b72883e07",
 "Šī nedēļa"
 ],
+"rsAl": [
+"689e627ada",
+"Visi brīdinājumi visām monētām"
+],
+"rsBack": [
+"5202b69570",
+"Atjaunots tas, ko atiestatīšana noņēma."
+],
+"rsDone": [
+"b8e80bb3ae",
+"Lapa atiestatīta."
+],
+"rsDr": [
+"3e97d79b5a",
+"Visi zīmējumi visām monētām"
+],
+"rsGo": [
+"44c57abd88",
+"Atiestatīt"
+],
+"rsInd": [
+"76de28a75e",
+"Indikatori grafikos"
+],
+"rsLead": [
+"19aa2a9a77",
+"Notīriet lapu vienā piegājienā. Atzīmējiet, kam jāpazūd:"
+],
+"rsLog": [
+"6f4be80e9d",
+"Brīdinājumu vēsture"
+],
+"rsNote": [
+"58f9efc63c",
+"Izkārtojumi, iestatījumi, watchlist un portfolio saglabājas. Telegram botam nosūtītie brīdinājumi tiek saglabāti botā: atveriet /alerts tur, lai tos dzēstu."
+],
+"rsOd": [
+"bbde1a818d",
+"ODM plāns un tā līmeņi"
+],
+"rsTitle": [
+"6ce02ce159",
+"Atiestatīt lapu"
+],
+"rsUndoLast": [
+"57ca70bcc1",
+"Atsaukt pēdējo atiestatīšanu"
+],
 "runTest": [
 "2c7f471fce",
 "Palaist testu"
+],
+"saAddC": [
+"2f4979324e",
+"Nosacījums"
+],
+"saAddG": [
+"171a0606f7",
+"Grupa"
+],
+"saBN": [
+"b7baa1d40c",
+"Skaitlis"
+],
+"saBS": [
+"3a43d0e663",
+"Indikators / cena"
+],
+"saBars": [
+"76dcd41fff",
+"{n} stieņi"
+],
+"saBarsN": [
+"bd019a756d",
+"Stieņi pēc kārtas"
+],
+"saCopy": [
+"af74f7c536",
+"Kopēt"
+],
+"saDotNo": [
+"38a82961e6",
+"Aplams pēdējā slēgtajā stienī"
+],
+"saDotWait": [
+"2d596b20ba",
+"Šim indikatoram vēl nepietiek stieņu"
+],
+"saDotYes": [
+"a0ff91462d",
+"Patiess pēdējā slēgtajā stienī"
+],
+"saE_empty": [
+"597d80feb5",
+"Pievienojiet vismaz vienu nosacījumu."
+],
+"saE_emptyG": [
+"70e1ad95bb",
+"Grupai nav nosacījuma."
+],
+"saE_long": [
+"427b53e1e0",
+"Noteikums ir pārāk garš ({n} no 600 rakstzīmēm): noņemiet nosacījumu."
+],
+"saE_num": [
+"c249973a4b",
+"Nosacījumam ir nepieciešams skaitlis."
+],
+"saE_script": [
+"f60d6bd8a3",
+"Noteikumu nevarēja pārbaudīt."
+],
+"saE_side": [
+"4651a22984",
+"Izvēlieties, kas ir katra nosacījuma puse."
+],
+"saExpT": [
+"7dcda53b12",
+"Noteikums kā Entekhab Script"
+],
+"saGNot": [
+"969e7d8dee",
+"NĒ"
+],
+"saGNotTip": [
+"1e1d749332",
+"Visai grupai ir jābūt aplamai"
+],
+"saGroup": [
+"ec98a63469",
+"Grupa {n}"
+],
+"saHist": [
+"5820fa4201",
+"Pēdējos {b} slēgtajos {tf} stieņos tas būtu nostrādājis {n} reizes."
+],
+"saHistPct": [
+"24e303adf5",
+"Noteikums bija patiess uz {p}% no šiem stieņiem."
+],
+"saJG_and": [
+"4ad42ed12b",
+"Visi šie (UN)"
+],
+"saJG_or": [
+"834d918bfb",
+"Jebkurš no šiem (VAI)"
+],
+"saJT_and": [
+"595d3df086",
+"Visām grupām jābūt patiesām (UN)"
+],
+"saJT_or": [
+"2d2e690caf",
+"Jebkura grupa ir pietiekama (VAI)"
+],
+"saJ_and": [
+"c2f934cb8c",
+"UN"
+],
+"saJ_or": [
+"f579c52396",
+"VAI"
+],
+"saLoading": [
+"ea358bfeb3",
+"Ielādē stieņus..."
+],
+"saNever": [
+"6f89c4ce1a",
+"Tas šeit nekad nav nostrādājis: pārbaudiet skaitļus."
+],
+"saNoBars": [
+"f4f0ebd381",
+"Šajā laika intervālā vēl nav pietiekami daudz slēgtu stieņu."
+],
+"saNoisy": [
+"60ccc916b7",
+"Tas nostrādā bieži, tāpēc brīdinājums var būt trokšņains."
+],
+"saNot": [
+"969e7d8dee",
+"NĒ"
+],
+"saNotTip": [
+"72a2de0282",
+"Šim nosacījumam ir jābūt aplamam"
+],
+"saNote": [
+"0a4c1d2dc0",
+"Tiek pārbaudīts šajā ierīcē, kamēr tirgus lapa vai lietotne ir atvērta, kad stieņis aizveras. Tas neievieto nevienu rīkojumu un nav padoms."
+],
+"saNowNo": [
+"9de2f51a64",
+"Nav patiess tagad, pēdējā slēgtajā {tf} stienī"
+],
+"saNowT": [
+"1468db9a9e",
+"Tagad un šī grafika vēsturē"
+],
+"saNowYes": [
+"e9ef398126",
+"Patiess tagad, pēdējā slēgtajā {tf} stienī"
+],
+"saO_fall": [
+"8cf0b8e1dd",
+"krītas jau"
+],
+"saO_ge": [
+"dcec4f1daf",
+"≥"
+],
+"saO_gt": [
+"091385be99",
+">"
+],
+"saO_le": [
+"c8426723ce",
+"≤"
+],
+"saO_lt": [
+"c4dd3c8cdd",
+"<"
+],
+"saO_rise": [
+"22723b9834",
+"pieaug jau"
 ],
 "saO_xdn": [
 "76b13b6946",
@@ -7482,8 +9382,8 @@
 "Šai darba videi ir nepieciešams JavaScript."
 ],
 "seo.ogd": [
-"f4fb507c2c",
-"Katra Binance monēta jūsu valūtā; līdz 16 grafikiem, 17 grafiku tipi, 70 indikatori, atskaņošana, backtesti, brīdinājumi un ekonomiskais kalendārs — bez maksas, 50 valodās."
+"98e4e78d60",
+"Visas Binance monētas tavā valūtā; līdz 16 grafikistiem, 17 grafiku tipi, 70 indikatori, atkārtošana, backtests, brīdinājumi un ekonomiskais kalendārs — bez maksas, 66 valodās."
 ],
 "seo.ogt": [
 "260e25d01e",
