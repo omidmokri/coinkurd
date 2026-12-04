@@ -8,16 +8,16 @@
      · every dialog (ODM, alerts, indicators …) and every menu is a sheet from the bottom: the chart above it shrinks to
        the space left and stays live (pan, zoom, crosshair), and the sheet's grip drags it taller, shorter or away.
    It is on for screens up to 899 px wide and for phones turned sideways, never on a desktop.
-   PREVIEW: until it is approved it starts only with ?mshell=1 (kept in this browser; ?mshell=0 turns it off). */
+   ?mshell=0 turns it off in this browser (kept), ?mshell=1 on again. */
 (function () {
   'use strict';
-  var PREVIEW = true;
+  var PREVIEW = false;
   var d = document, de = d.documentElement, P = window.PRO = window.PRO || {};
   var on = !PREVIEW;
   try {
     var q = /[?&]mshell=([01])(?:&|$)/.exec(location.search);
-    if (q) { if (q[1] === '1') localStorage.setItem('ek_mshell', '1'); else localStorage.removeItem('ek_mshell'); }
-    if (PREVIEW) on = localStorage.getItem('ek_mshell') === '1';
+    if (q) localStorage.setItem('ek_mshell', q[1]);
+    var k = localStorage.getItem('ek_mshell'); on = PREVIEW ? k === '1' : k !== '0';
   } catch (e) { }
   if (!on || !window.matchMedia) return;
 
