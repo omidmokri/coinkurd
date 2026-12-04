@@ -202,7 +202,7 @@ def article_body(a, lg, names):
     h = [f"<div class='meta'><a href='/'>{e(s('home', lg))}</a> / <a href='/learn/'>{e(s('learn', lg))}</a> / "
          f"<a href='/learn/articles/'>{e(s('hub', lg))}</a></div>"]
     h.append("<div class='ar-hd'>" + chips(a, lg, names) + f"<h1>{te(t['title'], lg)}</h1><p class='ar-dek'>{te(t['dek'], lg)}</p>"
-             f"<p class='ar-meta'><span class='ar-by'>{e(s('by', lg))} <a href='/about/' rel='author'>{e(s('author', lg))}</a></span><span>{e(s('written', lg))} {fdate(a['date'], lg)}</span><span>{e(s('min', lg, n=dg(a['read_min'], lg)))}</span>"
+             f"<p class='ar-meta'><span class='ar-by'>{e(s('by', lg))} <a href='/about/' rel='author' class='notranslate' translate='no'>{e(s('author', lg))}</a></span><span>{e(s('written', lg))} {fdate(a['date'], lg)}</span><span>{e(s('min', lg, n=dg(a['read_min'], lg)))}</span>"
              f"<span>{e(s('nref', lg, n=dg(len(a['refs']), lg)))}</span></p></div>")
     # figures
     snap = a.get("snapshot") or []
@@ -270,7 +270,7 @@ def card(x, lg, names):
     d = (x.get("dek") or {}).get(lg) or (x.get("dek") or {}).get("en", "")
     return (f"<a class='ar-card' href='/learn/articles/{e(x['slug'])}/' data-cat='{e(x.get('cat', ''))}'>"
             + chips(x, lg, names) + f"<h2>{te(t, lg)}</h2><p>{te(d, lg)}</p>"
-            f"<span class='ar-cm'><span class='ar-by'>{e(s('author', lg))}</span><span>{fdate(x.get('date'), lg)}</span><span>{e(s('min', lg, n=dg(x.get('read_min', 5), lg)))}</span>"
+            f"<span class='ar-cm'><span class='ar-by notranslate' translate='no'>{e(s('author', lg))}</span><span>{fdate(x.get('date'), lg)}</span><span>{e(s('min', lg, n=dg(x.get('read_min', 5), lg)))}</span>"
             f"<span>{e(s('nref', lg, n=dg(x.get('n_refs', 0), lg)))}</span></span></a>")
 
 
