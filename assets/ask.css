@@ -52,3 +52,44 @@ body:has(#eka) #ask-fab{translate:0 -86px}
 .ask-hd .ask-av+.ask-dot{width:9px;height:9px;margin-inline-start:-18px;align-self:flex-end;margin-bottom:2px;border:2px solid #0d0d0c}
 @media (max-width:520px){#ask-fab{padding:5px}#ask-fab .ask-av{width:46px;height:46px;margin:0}}
 @media (prefers-reduced-motion:reduce){#ask-fab .ask-av{animation:none}}
+
+/* Satoshi Nakamoto (guide character), the masked guide, is the assistant's face (owner, 2026-11-27).
+   Owner, 2026-12-04: only the figure itself, no round "moon" disc behind it (assets/ask-sat.webp is the cut-out head).
+   Preview only, until the owner approves it: the page gets class ask-v2 with ?askav=2 in its address. */
+.ask-v2 .ask-av{position:relative;flex:none;width:38px;height:38px;margin-block:-10px -4px;margin-inline-start:-8px;background:none;border-radius:0;overflow:visible;box-shadow:none}
+.ask-v2 .ask-av::after{display:none}
+.ask-v2 #ask-fab .ask-av{animation:none}
+.ask-v2 .ask-av img{position:static;left:auto;top:auto;max-width:100%;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
+.ask-v2 .ask-hd .ask-av{width:44px;height:44px;margin:-6px 0 -6px}
+.ask-v2 .ask-hd .ask-av+.ask-dot{width:9px;height:9px;margin-inline-start:-16px;align-self:flex-end;margin-bottom:2px;border:2px solid #0d0d0c}
+.ask-v2 #ask-fab .ask-av img{animation:ask-av2 4.5s ease-in-out infinite}
+@keyframes ask-av2{0%,100%{filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}50%{filter:drop-shadow(0 2px 4px rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(79,163,255,.55))}}
+/* phones: the figure alone, with no orange button behind it */
+@media (max-width:520px){.ask-v2 #ask-fab{padding:0;background:none;box-shadow:none}.ask-v2 #ask-fab:hover{box-shadow:none}.ask-v2 #ask-fab .ask-av{width:58px;height:58px;margin:0}.ask-v2 #ask-fab .ask-av img{filter:drop-shadow(0 4px 10px rgba(0,0,0,.7))}}
+@media (prefers-reduced-motion:reduce){.ask-v2 #ask-fab .ask-av img{animation:none}}
+
+/* answers worked out by the engine (assets/ask-x.js): prices, stop loss, trade maths, calculator */
+.ask-bot:has(.ax){max-width:96%;width:96%}
+.ax{white-space:normal;line-height:1.7}
+.ax-h{display:block;font-size:.93rem;margin-bottom:7px;color:#fff}
+.ax-g{display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.08);border-radius:11px;overflow:hidden}
+.ax-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 10px;font-size:.83rem}
+.ax-r+.ax-r{border-top:1px solid rgba(255,255,255,.06)}
+.ax-r>span{color:#a5a59e}
+.ax-r>b{font-weight:700;text-align:end;color:#ecece6}
+.ax-n{font-family:'Space Grotesk',ui-monospace,monospace;font-variant-numeric:tabular-nums;unicode-bidi:isolate;white-space:nowrap}
+.ax-big{background:rgba(247,147,26,.09)}
+.ax-big>b{font-size:1.12rem;color:var(--acc,#f7931a)}
+.ax-up>b{color:#22c55e}.ax-dn>b{color:#ef4444}
+.ax-dn>b:not(:has(.ax-n)){font-weight:600;font-size:.8rem;line-height:1.6}
+.ax-x{margin-top:7px;font-size:.84rem;color:#d8d8d1}
+.ax-how{margin-top:8px;font-size:.78rem;color:#b5b5ae}
+.ax-how summary{cursor:pointer;color:var(--acc,#f7931a);font-weight:700;list-style:none}
+.ax-how summary::-webkit-details-marker{display:none}
+.ax-how summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+.ax-how[open] summary::before{transform:rotate(90deg)}
+[dir=rtl] .ax-how summary::before{content:"◂ "}
+[dir=rtl] .ax-how[open] summary::before{transform:rotate(-90deg)}
+.ax-how ol{margin:6px 0 0;padding-inline-start:18px;display:flex;flex-direction:column;gap:4px}
+.ax-src{margin-top:6px;font-size:.72rem;color:#8d8d86}
+.ax-nfa{margin-top:7px;font-size:.72rem;color:#8d8d86}
