@@ -139,6 +139,9 @@ def _clean(line):
     return line.rstrip(".").strip()
 
 
+_LAST = {"model": 0}
+
+
 def shorten(news, generate=None):
     """news [(cat, title)] -> [(cat, short line)]; Gemini when it can, otherwise trimmed by rule"""
     short = {}
@@ -160,6 +163,7 @@ def shorten(news, generate=None):
                 short[i] = txt
         except Exception as ex:
             log.info("news list: no shortening (%s)", ex)
+    _LAST["model"] = len(short)
     out = []
     for i, (cat, t) in enumerate(news, 1):
         ln = short.get(i) or _trim(t)
@@ -325,7 +329,7 @@ def dry_run(s, load, generate=None):
     lines = shorten(picked, generate)
     body, n = news_post(lines, now)
     log.info("news list dry run: %d stories, %d lines, %d chars, %d shortened by the model; first lines: %s",
-             len(picked), n, len(body), sum(1 for (_, a), (_, b) in zip(picked, lines) if a != b),
+             len(picked), n, len(body), _LAST["model"],
              " | ".join(ln for _, ln in lines[:4]))
     wk = week_post((load("ecocal") or {}).get("events") or [], now)
     log.info("calendar dry run: %s chars this week", len(wk or ""))
