@@ -38,7 +38,7 @@
       cell.prec = function () { return 2; };
       ch.applyOptions({ timeScale: { visible: false }, crosshair: { vertLine: { labelVisible: false } } });
       cell.el.classList.add('pm-blind');
-      cell.bars = norm; cell.applyPrec(); if (A.wm) A.wm(cell);
+      cell.bars = norm; cell.applyPrec(); if (A.wm) A.wm(cell); if (A.paintTop) A.paintTop();
       P._replay.begin(cell, norm, i, false);
       var R = cell.replay; if (R && R.acct) R.acct.sym = '?';
       A.toast(T('blGo', { n: n }));

@@ -1268,11 +1268,14 @@
   function paintTop() {
     var a = active(); if (!a || !root) return;
     var c = a.cfg, sb = $('#pm-sym'), tb = $('#pm-tfs'), ty = $('#pm-type');
-    if (sb) { var In = P.inst(c.sym) || {}; sb.innerHTML = '<img src="' + esc(P.logo(c.sym)) + '" alt="" width="20" height="20" onerror="this.style.visibility=\'hidden\'"><b>' + esc(In.kind === 'ir' || In.kind === 'fut' ? P.pair(c.sym) : In.base || c.sym) + '</b><small>' + (In.kind === 'ir' ? '' : '/' + esc(In.quote === 'IRT' ? T('toman') : In.quote || 'USDT')) + '</small>' + ic('search', 'sm'); }
+    if (sb) sb.disabled = !!a.blind;
+    if (sb && a.blind) sb.innerHTML = '<b>?</b><small>' + esc(T('blCoin')) + '</small>';           /* the blind challenge hides the coin here too */
+    else if (sb) { var In = P.inst(c.sym) || {}; sb.innerHTML = '<img src="' + esc(P.logo(c.sym)) + '" alt="" width="20" height="20" onerror="this.style.visibility=\'hidden\'"><b>' + esc(In.kind === 'ir' || In.kind === 'fut' ? P.pair(c.sym) : In.base || c.sym) + '</b><small>' + (In.kind === 'ir' ? '' : '/' + esc(In.quote === 'IRT' ? T('toman') : In.quote || 'USDT')) + '</small>' + ic('search', 'sm'); }
     if (tb) {
       var favs = st.fav.slice(); if (favs.indexOf(c.tf) < 0) favs.push(c.tf);
       tb.innerHTML = favs.map(function (tf) { return '<button type="button" class="pm-tf' + (tf === c.tf ? ' on' : '') + '" data-tf="' + tf + '">' + esc(tfLabel(tf)) + '</button>'; }).join('') +
         '<button type="button" class="pm-ib" id="pm-tfmore" aria-label="' + esc(T('moreTf')) + '" title="' + esc(T('moreTf')) + '">' + ic('chev') + '</button>';
+      if (a.blind) $$('button', tb).forEach(function (b) { b.disabled = true; });
       /* phones show only the active timeframe: tapping it opens the full list */
       $$('[data-tf]', tb).forEach(function (b) { b.onclick = function () { if (b.classList.contains('on') && matchMedia('(max-width:899px)').matches) { tfMenu(b); return; } applyTF(b.getAttribute('data-tf')); }; });
       $('#pm-tfmore').onclick = function (e) { tfMenu(e.currentTarget); };
@@ -1289,8 +1292,8 @@
     var nm = $('#pm-name'); if (nm) nm.textContent = st.name || T('draft');
     paintUndo();
   }
-  function applySym(sym) { if (st.sync.sym) cells.forEach(function (c) { c.setSym(sym); }); else active().setSym(sym); paintTop(); }
-  function applyTF(tf) { if (!P.parseTF(tf)) { toast(T('badTf')); return; } if (st.sync.tf) cells.forEach(function (c) { c.setTF(tf); }); else active().setTF(tf); paintTop(); }
+  function applySym(sym) { if (st.sync.sym) cells.forEach(function (c) { if (!c.blind) c.setSym(sym); }); else active().setSym(sym); paintTop(); }
+  function applyTF(tf) { if (!P.parseTF(tf)) { toast(T('badTf')); return; } if (st.sync.tf) cells.forEach(function (c) { if (!c.blind) c.setTF(tf); }); else if (!active().blind) active().setTF(tf); paintTop(); }
   function tfMenu(anchor) {
     var a = active(), items = [];
     ['s', 'm', 'h', 'd'].forEach(function (g) {
@@ -2760,7 +2763,7 @@
   P.resetPage = resetPage;
   P.app = {
     T: T, LANG: function () { return LANG; }, RTL: RTL, loc: loc, esc: esc, h: h, $: $, $$: $$, ic: ic, toast: toast, modal: modal, closeModal: closeModal, ask: ask, confirm: confirmBox,
-    menu: menu, closeMenu: closeMenu, wm: function (c) { setWatermark(c); }, on: on, emit: emit, st: function () { return st; }, save: save, cells: function () { return cells; }, active: active, setActive: setActive,
+    menu: menu, closeMenu: closeMenu, wm: function (c) { setWatermark(c); }, paintTop: function () { paintTop(); }, on: on, emit: emit, st: function () { return st; }, save: save, cells: function () { return cells; }, active: active, setActive: setActive,
     applySym: applySym, fmtT: fmtT, fmtD: fmtD, tzLabel: tzLabel, panels: PANELS, setSide: setSide, DRAW: function () { return DRAW; }, mutate: mutate, removeDrawing: removeDrawing,
     goDate: goDate, tzOffset: tzOffset, indName: indName, tfLabel: tfLabel, download: download, SYM_RE: SYM_RE, debounce: debounce, symbolSearch: function (q) { symbolSearch(q); },
     indDialog: function () { indDialog(); }, indSettings: function (c, x) { indSettings(c, x); }, chartSettings: function (t) { chartSettings(t); }, look: function () { return st.look; },
