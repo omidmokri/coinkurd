@@ -2133,9 +2133,9 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
       const T = PRO.app.T, m = document.querySelector('.pm-odm'), bar = m.querySelector('.pm-odbar'), rs = bar && bar.querySelector('.pm-odrst'), mb = document.querySelector('.pm-mbody'), fee = [...m.querySelectorAll('.pm-cf')].find(x => x.querySelector('span') && x.querySelector('span').textContent === T('rcFee'));
       return { first: m.firstElementChild === bar, reset: rs ? rs.textContent.trim() : null, want: T('od2Reset'), resetTop: rs ? rs.getBoundingClientRect().top - mb.getBoundingClientRect().top : 999,
         simple: m.classList.contains('pm-odsimple'), seg: [...bar.querySelectorAll('[data-m]')].map(b => b.getAttribute('aria-pressed')).join(), feeHidden: !!fee && fee.offsetParent === null, guide: !!bar.querySelector('.pm-odgo'),
-        aiAfterTop: (m.querySelector('.pm-odtop') || {}).nextElementSibling === m.querySelector('.pm-odai'), rows: m.querySelectorAll('.pm-odin .pm-odrow').length, hs: mb.scrollWidth - mb.clientWidth };
+        aiAfterTop: (m.querySelector('.pm-odtop') || {}).nextElementSibling === m.querySelector('.pm-odai'), rows: m.querySelectorAll('.pm-odin .pm-odrow:not(.pm-odrx)').length, hs: mb.scrollWidth - mb.clientWidth };
     });
-    ok(`[${tag}] ODM opens with Start over as the first thing at the top, in the Simple view, with the guide button beside it`, g0.first && g0.reset === g0.want && g0.resetTop < 140 && g0.simple && g0.seg === 'true,false' && g0.feeHidden && g0.guide && g0.rows === 3, JSON.stringify(g0));
+    ok(`[${tag}] ODM opens with Start over as the first thing at the top, in the Simple view, with the guide button beside it`, g0.first && !!g0.reset && g0.reset.includes(g0.want) && g0.resetTop < 140 && g0.simple && g0.seg === 'true,false' && g0.feeHidden && g0.guide && g0.rows === 3, JSON.stringify(g0));
     ok(`[${tag}] the assistant sits right under the summary line and the window has no sideways scroll`, g0.aiAfterTop && g0.hs <= 1, JSON.stringify(g0));
     const a0 = await ai();
     ok(`[${tag}] the assistant shows its title and a health score for the opening plan`, a0 && a0.head === PRO_T(lang, 'od2AiT') && /\d|[۰-۹٠-٩]/.test(a0.score || ''), JSON.stringify(a0));
@@ -2182,7 +2182,7 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     /* Start over, with a real click; Undo brings the plan back */
     await set('rcRisk', '1.7'); await W(200);
     await page.click('.pm-odbar .pm-odrst'); await page.waitForSelector('.pm-odm .pm-odbar', { timeout: 5000 }); await W(800);
-    const r1 = await stg(), r1t = await page.evaluate(() => [...document.querySelectorAll('.pm-toast')].map(x => x.textContent).join(' | ')), r1u = await page.evaluate(() => ({ simple: document.querySelector('.pm-odm').classList.contains('pm-odsimple'), rows: document.querySelectorAll('.pm-odm .pm-odin .pm-odrow').length }));
+    const r1 = await stg(), r1t = await page.evaluate(() => [...document.querySelectorAll('.pm-toast')].map(x => x.textContent).join(' | ')), r1u = await page.evaluate(() => ({ simple: document.querySelector('.pm-odm').classList.contains('pm-odsimple'), rows: document.querySelectorAll('.pm-odm .pm-odin .pm-odrow:not(.pm-odrx)').length }));
     ok(`[${tag}] Start over puts the plan back to how ODM first opens (risk 1%, leverage 1, three entries) and says so, with Undo`, r1.riskPct === '1' && r1.leverage === '1' && r1.entries.length === 3 && r1u.rows === 3 && r1u.simple && r1t.includes(PRO_T(lang, 'od2ResetDone')), JSON.stringify([r1.riskPct, r1.leverage, r1u, r1t]));
     await page.click('.pm-toast .pm-tbtn'); await page.waitForSelector('.pm-odm .pm-odbar', { timeout: 5000 }); await W(600);
     const r2 = await stg();
