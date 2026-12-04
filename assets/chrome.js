@@ -88,7 +88,7 @@
     for (i = 0; i < ar.length; i++) { v = ar[i].getAttribute('data-a' + l); ar[i].setAttribute('aria-label', v); ar[i].setAttribute('title', v); }
     var bs = d.querySelectorAll('#langs button,#eks .ek-lang button');
     for (i = 0; i < bs.length; i++) bs[i].classList.toggle('on', known() && bs[i].getAttribute('data-l') === l);
-    var sk = d.querySelector('.ek-skip'); if (sk) sk.textContent = { fa: 'پرش به محتوا', ckb: 'بازدان بۆ ناوەڕۆک', en: 'Skip to content' }[l];
+    var sk = d.querySelector('.ek-skip'); if (sk) sk.textContent = sk.getAttribute('data-' + l) || { fa: 'پرش به محتوا', ckb: 'بازدان بۆ ناوەڕۆک', en: 'Skip to content' }[l];   /* data-en holds a language copy's own words */
     var q = d.querySelector('#ekq input'); if (q) q.placeholder = PH[l];
   }
   var PH = { fa: 'جستجو در مطالب، کوین‌ها و اصطلاحات…', ckb: 'گەڕان لە بابەت، دراو و زاراوەکان…', en: 'Search posts, coins and terms…' };

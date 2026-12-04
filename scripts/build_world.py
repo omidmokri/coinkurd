@@ -82,7 +82,10 @@ def about():
         out.append(f'<section class="wl-about" data-lang="{lg}" lang="{lg}" dir="{"ltr" if lg == "en" else "rtl"}"{hid}>{body}</section>')
     # the sources, readable without JavaScript (English titles: the publishers' own)
     rows = "".join(f'<li><b>{e(f["src"]["pub"])}</b> — {e(f["src"]["t"])} ({e(f["src"]["d"])})</li>' for f in WD.FACTS)
-    out.append(f'<details class="wl-about wl-srcs"><summary>Sources · منابع · سەرچاوەکان · المصادر</summary><ul dir="ltr" lang="en">{rows}'
+    # the summary in the reader's language only (a language copy, /de/world/, showed all four side by side)
+    src = {"fa": "منابع", "ckb": "سەرچاوەکان", "ar": "المصادر", "en": "Sources"}
+    summ = "".join(f'<span data-lang="{lg}"{"" if lg == "fa" else " hidden"}>{e(src[lg])}</span>' for lg in LANGS)
+    out.append(f'<details class="wl-about wl-srcs"><summary>{summ}</summary><ul dir="ltr" lang="en">{rows}'
                '<li><b>Bitcoin</b> — block height: mempool.space; issuance: the block-subsidy schedule</li>'
                '<li><b>US Treasury</b> — Debt to the Penny (fiscaldata.treasury.gov), every business day</li>'
                '<li><b>Prices</b> — Binance public data; crypto market value: CoinGecko</li></ul></details>')

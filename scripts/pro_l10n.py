@@ -195,6 +195,11 @@ def load(code, fails=False):
         d = {}
     d = d if isinstance(d, dict) else {}
     s = {k: v for k, v in (d.get("s") or {}).items() if isinstance(v, list) and len(v) == 2 and isinstance(v[1], str)}
+    # a text partly in another alphabet (or Urdu/Pashto/Balochi answered in Persian) is dropped and asked again;
+    # Greek letters stay, since the English may hold them (σ, Δ) and the cache does not keep the English
+    s = {k: v for k, v in s.items() if not (alphabet_slip(code, "", v[1]) or "greek").startswith(("kana", "han", "hangul",
+         "cyrillic", "hebrew", "devanagari", "bengali", "gurmukhi", "gujarati", "tamil", "telugu", "kannada", "malayalam",
+         "sinhala", "thai", "lao", "myanmar", "khmer", "georgian", "armenian", "ethiopic", "persian"))}
     if not fails:
         return s
     f = {k: v for k, v in (d.get("f") or {}).items() if isinstance(v, list) and len(v) == 2 and isinstance(v[1], int)}
@@ -230,6 +235,48 @@ def words_to_translate(en):
     return re.findall(r"[A-Za-z]{2,}", t)
 
 
+# Letters of another alphabet inside a translation: the model drifts mid-sentence into a language it was not asked for
+# ("prof和t" in Norwegian, "የ资本" in Amharic, "DCA یا لンプ سم" in Urdu, "이미" in Telugu), or answers an Arabic-script
+# language in Persian (the Urdu subtitle of /tools/ came back Persian, 2026-12-04). Found by a sweep of all 66 languages.
+_ALPHABETS = [("kana", r"[\u3040-\u30ff]"), ("han", r"[\u4e00-\u9fff\u3400-\u4dbf]"), ("hangul", r"[\uac00-\ud7af\u1100-\u11ff]"),
+              ("cyrillic", r"[\u0400-\u04ff]"), ("greek", r"[\u0370-\u03ff]"), ("hebrew", r"[\u0590-\u05ff]"),
+              ("arabic", r"[\u0600-\u06ff\u0750-\u077f]"), ("devanagari", r"[\u0900-\u0963\u0966-\u097f]")   # । and ॥ end sentences in Bengali, Punjabi … too
+              , ("bengali", r"[\u0980-\u09ff]"),
+              ("gurmukhi", r"[\u0a00-\u0a7f]"), ("gujarati", r"[\u0a80-\u0aff]"), ("tamil", r"[\u0b80-\u0bff]"),
+              ("telugu", r"[\u0c00-\u0c7f]"), ("kannada", r"[\u0c80-\u0cff]"), ("malayalam", r"[\u0d00-\u0d7f]"),
+              ("sinhala", r"[\u0d80-\u0dff]"), ("thai", r"[\u0e00-\u0e7f]"), ("lao", r"[\u0e80-\u0eff]"),
+              ("myanmar", r"[\u1000-\u109f]"), ("khmer", r"[\u1780-\u17ff]"), ("georgian", r"[\u10a0-\u10ff]"),
+              ("armenian", r"[\u0530-\u058f]"), ("ethiopic", r"[\u1200-\u139f]")]
+_ALPHABETS = [(n, re.compile(r)) for n, r in _ALPHABETS]
+_SAMPLE = {"kana": "あ", "han": "一", "hangul": "가", "cyrillic": "а", "greek": "α", "hebrew": "א", "arabic": "ب",
+           "devanagari": "क", "bengali": "ক", "gurmukhi": "ਕ", "gujarati": "ક", "tamil": "க", "telugu": "క", "kannada": "ಕ",
+           "malayalam": "ക", "sinhala": "ක", "thai": "ก", "lao": "ກ", "myanmar": "က", "khmer": "ក", "georgian": "ა",
+           "armenian": "ա", "ethiopic": "ሀ"}
+# Urdu, Pashto and Balochi share the Arabic alphabet with Persian; these are the letters only they use, and the
+# words that only Persian uses
+_OWN_LETTERS = {"ur": re.compile(r"[ٹڈڑںےہھۓ]"), "ps": re.compile(r"[ټډړږښګڼۍېځڅ]"), "bal": re.compile(r"[ٹڈڑںےۓۏءِ]")}
+_PERSIAN_WORDS = re.compile(r"(می\u200c|\u200cهای|(?:^|[\s«(])(?:است|را|برای|بدون|این|می‌شود|نمی)(?=[\s.،:)»]|$))")
+
+
+def alphabet_slip(code, en, tr):
+    """why `tr` is not written in `code`'s own alphabet, or None (used by the site's and the market's checks)"""
+    if not isinstance(tr, str):
+        return None
+    sc = SCRIPT.get(code)
+    own = {n for n, ch in _SAMPLE.items() if sc and re.search(sc, ch)}
+    if code in ARABIC_OK:
+        own.add("arabic")
+    for n, rx in _ALPHABETS:
+        if n in own or n == "arabic":       # Arabic letters in a language not written in them: check() says so already
+            continue
+        if rx.search(tr) and not rx.search(en):
+            return n + " letters"
+    if code in _OWN_LETTERS and len(re.findall(r"[\u0600-\u06ff]", tr)) >= 6 \
+            and not _OWN_LETTERS[code].search(tr) and _PERSIAN_WORDS.search(tr):
+        return "persian, not " + code
+    return None
+
+
 def check(code, en, tr):
     """None when the translation can be used, else why not"""
     if not isinstance(tr, str) or not tr.strip():
@@ -250,6 +297,9 @@ def check(code, en, tr):
         return "wrong script"
     if code not in ARABIC_OK and ARABIC.search(tr) and not ARABIC.search(en):
         return "arabic letters"
+    slip = alphabet_slip(code, en, tr)
+    if slip:
+        return slip
     if not sc and len(words) >= 4 and tr == en.strip():
         return "untranslated"
     return None
