@@ -35,7 +35,10 @@ import datetime as dt
 import glob
 import hashlib
 import html
+import ast
 import json
+import math
+import operator
 import os
 import re
 import sys
@@ -394,15 +397,37 @@ def headlines(t, hours=60):
 
 
 # --------------------------------------------------------------------------------------------- 3. research
+WEAK_VENUE = re.compile(r"international journal of (scientific|academic|advanced|innovative|research|multidisciplinary|"
+                        r"creative|engineering|modern|recent|emerging|current|novel)|research archive|world journal of|"
+                        r"\bijsra\b|\bijraset\b|preprints?\b|ssrn electronic journal|zenodo|figshare|research square", re.I)
+STRONG_VENUE = re.compile(r"elsevier|springer|wiley|oxford university press|cambridge university press|taylor ?& ?francis|"
+                          r"american economic association|national bureau of economic research|federal reserve|"
+                          r"bank for international settlements|international monetary fund|european central bank|informs|"
+                          r"now publishers|sage publishing|university of chicago press|mit press|journal of finance|"
+                          r"review of financial studies|journal of financial economics|econometrica", re.I)
+
+
 def openalex(query, n=3, recent=False):
     flt = "has_abstract:true,type:article|review,cited_by_count:>5"
     if recent:
         flt += ",from_publication_date:2016-01-01"
-    r = http("https://api.openalex.org/works?" + "&".join([f"search={quote(query)}", f"filter={flt}", "per-page=8"]))
+    r = http("https://api.openalex.org/works?" + "&".join([f"search={quote(query)}", f"filter={flt}", "per-page=25"]))
     if r is None or r.status_code != 200:
         return []
     out = []
-    for w in (r.json().get("results") or []):
+    ranked = []
+    for rank, w in enumerate(r.json().get("results") or []):
+        src = (w.get("primary_location") or {}).get("source") or {}
+        venue = f"{src.get('display_name') or ''} {src.get('host_organization_name') or ''}"
+        cited = w.get("cited_by_count") or 0
+        if WEAK_VENUE.search(venue):
+            continue
+        strong = bool(src.get("is_core")) or bool(STRONG_VENUE.search(venue))
+        if not strong and cited < 40:                 # an unknown venue needs a real citation record
+            continue
+        ranked.append((-(math.log1p(cited) + (2.5 if strong else 0) - rank * 0.25), rank, w))
+    ranked.sort(key=lambda x: (x[0], x[1]))
+    for _, _, w in ranked:
         doi = w.get("doi")
         inv = w.get("abstract_inverted_index") or {}
         if not doi or not inv:
@@ -567,10 +592,21 @@ SOURCES (the only facts you may use; cite them by id):
 Rules, all strict:
 1. Every factual statement (a number, a date, an event, a research finding, a definition, a quote) must come from the cited
    sources' excerpts, and the block must list those source ids in "c". Never use facts that are not in the excerpts.
-2. Copy every number exactly as it is written in the excerpt it comes from. Do not compute new statistics, do not round
-   differently, do not predict prices, do not invent levels, targets or percentages.
+2. Copy every number exactly as it is written in the excerpt it comes from. Do not predict prices, do not invent levels,
+   targets or percentages. A new figure is allowed only as the result of a calculation you show in the block's "calc"
+   (see below); the site re-does every calculation and deletes the ones whose inputs or result are wrong.
 3. Educational and practical: explain the concept in depth with the research evidence, then show how to apply it this week
-   with a worked example that uses only today's figures from the data sources, a checklist, and common mistakes.
+   with a worked example, a checklist, and common mistakes. The worked example walks through a measurement or a
+   risk calculation the reader can repeat on their own chart (a ratio, a percentage distance, a volatility-scaled position
+   size, a correlation check, a risk-reward ratio...), with today's figures as inputs and each step's arithmetic in "calc".
+   A hypothetical input (account size, risk per trade) must be a round number, listed in "given", and called hypothetical
+   in the text.
+3b. Interpret, do not list: the page already shows a data box with every figure and its changes. In the text use only the
+   one or two figures a paragraph needs and say what they mean. Never run through 1-day/1-week/1-month/1-year changes.
+3c. Build the concept and practice sections on established, well-cited research and standard methods. A niche paper
+   may be mentioned as one study's proposal, never as standard practice. Use web/news sources for events, papers for
+   evidence, reference articles only for definitions.
+3d. Never write source ids like [S3] in the text; list them in "c" only.
 4. No financial advice: never tell the reader to buy or sell anything. Practical steps are methods (how to measure, how to size
    risk, what to watch), not calls.
 5. Highest level: rigorous, specific, insightful, original, well structured; no filler, no hype, no clichés.
@@ -581,11 +617,15 @@ Answer as JSON:
 {{"title": "final English title (max 90 chars), no numbers",
   "dek": "one sentence on what the reader will learn (max 200 chars), no numbers and no claims of fact",
   "sections": [{{"h": "heading", "kind": "context|concept|evidence|practice|example|risks",
-                 "blocks": [{{"t": "paragraph text, 2-5 sentences", "type": "p|li|tip|warn", "c": ["S3", "S7"]}}]}}],
+                 "blocks": [{{"t": "paragraph text, 2-5 sentences", "type": "p|li|tip|warn", "c": ["S3", "S7"],
+                              "calc": [{{"expr": "3770.9 / 3679.7", "result": "1.0248", "given": {{}}}}]}}]}}],
   "checklist": [{{"t": "one practical step", "c": []}}],
   "mistakes": [{{"t": "a common mistake and why it hurts", "c": []}}],
   "terms": [{{"term": "key term", "def": "one-sentence definition", "c": ["S2"]}}]}}
 Use "li" for list items (consecutive li blocks form a list), "tip" for a highlighted practical tip, "warn" for a risk warning.
+"calc" is optional: only + - * / and brackets on plain numbers; every number in "expr" comes from the block's cited
+excerpts or from "given" (e.g. {{"hypothetical account (USD)": 10000, "risk per trade (%)": 1}}); "result" is written
+with the decimals the text uses. Omit "calc" when the block computes nothing.
 Aim for 1,400 to 2,000 words in total."""
     a, _ = gem(prompt, think="high", temperature=0.5, max_tokens=24000)
     if not isinstance(a, dict) or not a.get("sections"):
@@ -624,6 +664,88 @@ def numbers_ok(text, excerpts):
     return True, None
 
 
+MARKS = re.compile(r"\s*[\[(]\s*S\s*[\d۰-۹٠-٩]+(?:\s*[,،;]\s*S?\s*[\d۰-۹٠-٩]+)*\s*[\])]")
+
+
+def strip_marks(x):
+    """the writer's internal source ids ([S7, S8]) never reach the reader; the numbered buttons carry the sources"""
+    if isinstance(x, str):
+        return re.sub(r"\s+([.,;:!?،؛])", r"\1", MARKS.sub("", x)).strip()
+    if isinstance(x, list):
+        return [strip_marks(v) for v in x]
+    if isinstance(x, dict):
+        return {k: strip_marks(v) for k, v in x.items()}
+    return x
+
+
+_OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
+FREE = {1.0, 2.0, 3.0, 4.0, 5.0, 10.0, 12.0, 52.0, 100.0, 252.0, 365.0, 1000.0}   # units: percent, days, weeks
+
+
+def safe_eval(expr):
+    """+ - * / and brackets on plain numbers, nothing else; returns (value, literals)"""
+    e2 = str(expr).replace("×", "*").replace("÷", "/").replace("−", "-").replace(",", "").replace("%", "")
+    lits = []
+
+    def ev(n):
+        if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) and not isinstance(n.value, bool):
+            lits.append(float(n.value))
+            return float(n.value)
+        if isinstance(n, ast.BinOp) and type(n.op) in _OPS:
+            return _OPS[type(n.op)](ev(n.left), ev(n.right))
+        if isinstance(n, ast.UnaryOp) and isinstance(n.op, (ast.USub, ast.UAdd)):
+            v = ev(n.operand)
+            return -v if isinstance(n.op, ast.USub) else v
+        raise ValueError("only + - * / on numbers")
+    if len(e2) > 200:
+        raise ValueError("too long")
+    return ev(ast.parse(e2, mode="eval").body), lits
+
+
+def check_calcs(b, excerpts):
+    """keep the calculations whose inputs come from the cited excerpts (or are stated hypothetical round numbers) and whose
+    result is right; return the figures they add (results and hypotheticals) as extra text for the number check"""
+    pool = []
+    for m in re.finditer(r"\d[\d,]*(?:\.\d+)?", " ".join(excerpts)):
+        try:
+            pool.append(abs(float(m.group(0).replace(",", ""))))
+        except ValueError:
+            pass
+    ok, extra = [], []
+    for c in (b.get("calc") or [])[:4]:
+        if not isinstance(c, dict):
+            continue
+        given = {}
+        for k, v in (c.get("given") or {}).items():
+            try:
+                fv = float(str(v).replace(",", ""))
+            except ValueError:
+                continue
+            if len(f"{abs(fv):.10g}".replace(".", "").replace("-", "").strip("0")) <= 2:   # hypotheticals are round numbers
+                given[str(k)[:60]] = fv
+        try:
+            val, lits = safe_eval(c.get("expr", ""))
+            res_s = str(c.get("result", "")).replace(",", "").replace("%", "").strip()
+            res = float(res_s)
+        except (ValueError, SyntaxError, ZeroDivisionError, TypeError):
+            continue
+        d = len(res_s.split(".")[1]) if "." in res_s else 0
+        if abs(val - res) > 0.5 * 10 ** -d + 1e-9:
+            print(f"  calculation dropped (wrong result): {c.get('expr')} = {c.get('result')} (is {val:.6g})")
+            continue
+        def known(x):
+            ax = abs(x)
+            return ax in FREE or ax in {abs(g) for g in given.values()} or any(abs(p - ax) < 1e-9 for p in pool)
+        if not all(known(x) for x in lits):
+            print(f"  calculation dropped (an input no source gives): {c.get('expr')}")
+            continue
+        shown = re.sub(r"\s+", " ", str(c["expr"]).replace("*", "×").replace("/", "÷")).strip()
+        ok.append({"expr": shown, "result": str(c.get("result")).strip(), "given": given})
+        extra.append(f"{res_s} " + " ".join(str(g) for g in given.values()))
+    b["calc"] = ok
+    return extra
+
+
 def blocks_of(a):
     """every citable piece of the article, with a setter so the verified text can be put back"""
     out = []
@@ -645,15 +767,22 @@ def text_of(b):
 def verify(a, by_id):
     items = blocks_of(a)
     # unknown ids out
-    for _, b in items:
+    extras = {}
+    for j, (_, b) in enumerate(items):
         b["c"] = [c for c in dict.fromkeys(b.get("c") or []) if c in by_id]
+        for k in ("t", "term", "def"):
+            if k in b:
+                b[k] = strip_marks(b[k])
+        extras[j] = check_calcs(b, [by_id[c]["excerpt"] for c in b["c"]])
     verdicts = {}
     for start in range(0, len(items), 25):
         batch = items[start:start + 25]
         payload = []
         for j, (_, b) in enumerate(batch, start):
-            payload.append({"i": j, "text": text_of(b),
-                            "sources": [{"id": c, "excerpt": by_id[c]["excerpt"]} for c in b["c"]]})
+            item = {"i": j, "text": text_of(b), "sources": [{"id": c, "excerpt": by_id[c]["excerpt"]} for c in b["c"]]}
+            if b.get("calc"):
+                item["calculations"] = b["calc"]
+            payload.append(item)
         prompt = f"""You are a strict fact-checker for a financial-education site. For each item, compare its text with the excerpts of
 the sources it cites (and only those).
 
@@ -664,7 +793,11 @@ the sources it cites (and only those).
 Items with no sources may only contain general method or reasoning (how to measure, how to manage risk, a definition of a
 calculation, a caution). If such an item states facts about the world (events, statistics, research findings, prices), mark
 it "partial" and remove those facts, or "unsupported" if nothing is left.
-Also flag as "partial" (and fix) any sentence that tells the reader to buy or sell something.
+Some items carry "calculations": the site has already re-done the arithmetic and checked that each input comes from the
+excerpts or is a hypothetical round number listed under "given". A result of such a calculation counts as backed. A
+hypothetical number is acceptable only if the text clearly says it is hypothetical or an example.
+Also flag as "partial" (and fix) any sentence that tells the reader to buy or sell something, and any method the excerpts
+present as one study's proposal but the text presents as standard practice.
 
 Items: {json.dumps(payload, ensure_ascii=False)}
 
@@ -701,12 +834,13 @@ Answer as JSON: [{{"i": 0, "verdict": "supported|partial|unsupported", "text": "
                 b["def"] = new.split(":", 1)[1].strip() if ":" in new else new
         else:
             report["supported"] += 1
-        ok, bad = numbers_ok(text_of(b), [by_id[c]["excerpt"] for c in b["c"]])
+        exs = [by_id[c]["excerpt"] for c in b["c"]] + extras.get(j, [])
+        ok, bad = numbers_ok(text_of(b), exs)
         if not ok:
             # take out the sentences that carry the number nobody cited
             if "t" in b:
                 sents = re.split(r"(?<=[.!?])\s+", b["t"])
-                keep = [s for s in sents if numbers_ok(s, [by_id[c]["excerpt"] for c in b["c"]])[0]]
+                keep = [s for s in sents if numbers_ok(s, exs)[0]]
                 if keep and len(" ".join(keep)) > 40:
                     b["t"] = " ".join(keep)
                     report["numbers"] += 1
@@ -864,10 +998,10 @@ def one(outdir, ctx, today, past):
     refs = renumber(a, by_id)
     if len(refs) < 5:
         raise RuntimeError("fewer than five sources are cited after verification; not published")
-    tr = {"en": strings_of(a)}
+    tr = {"en": strip_marks(strings_of(a))}
     for lg in LANGS:
         print(f"translating to {lg}…")
-        tr[lg] = translate(a, lg)
+        tr[lg] = strip_marks(translate(a, lg))
     slug = f"{today}-{slugify(a['title'])}"
     art = {
         "slug": slug, "date": today, "created_at": iso(now()), "cat": p["cat"], "level": p.get("level"),
@@ -878,7 +1012,8 @@ def one(outdir, ctx, today, past):
                   "kinds": [s.get("kind") for s in a["sections"]],
                   "checklist": [b["c"] for b in a.get("checklist") or []],
                   "mistakes": [b["c"] for b in a.get("mistakes") or []],
-                  "terms": [b["c"] for b in a.get("terms") or []]},
+                  "terms": [b["c"] for b in a.get("terms") or []],
+                  "calcs": [[b.get("calc") or [] for b in s["blocks"]] for s in a["sections"]]},
         "text": tr, "refs": refs, "words": words, "read_min": max(3, round(words / 210)),
         "check": report, "models": dict(_used["models"]),
         "method": "machine-written from checked sources; every block verified against the sources it cites",
