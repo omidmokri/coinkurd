@@ -140,7 +140,8 @@ def corpus():
             continue
         try:
             with open(path, encoding="utf-8") as fh:
-                if i18n_ar.NOAR.search(fh.read(800)):      # already in a language of its own
+                _h = fh.read(800)
+                if i18n_ar.NOAR.search(_h) or i18n_ar.LPCOPY.search(_h):      # already in a language of its own
                     continue
             doc = open(path, encoding="utf-8").read()
         except OSError:
