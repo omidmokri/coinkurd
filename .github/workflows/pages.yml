@@ -10,9 +10,12 @@ permissions:
   pages: write
   id-token: write
 
+# A rebuild already running finishes; a newer request waits (GitHub keeps one waiting run, the newest).
+# With cancel-in-progress the sync chain's requests, every few minutes, cancelled most builds before their deploy
+# (2026-12-04: 4 of 5 runs cancelled, the site went 40+ minutes without a deploy).
 concurrency:
   group: pages-light
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
