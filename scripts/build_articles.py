@@ -260,7 +260,6 @@ def article_body(a, lg, names):
     li = "".join(f"<li id='rf-{lg}-{r['n']}' data-n='{r['n']}'><span class='ar-rn'>{dg(r['n'], lg)}</span>"
                  f"<div class='ar-rc'>{ref_card(r, lg, a['date'])}</div></li>" for r in a["refs"])
     h.append(f"<section class='ar-sec ar-refs' id='r-{lg}'><h2>{e(s('refs', lg))}</h2><p class='ar-l'>{e(s('refs_l', lg))}</p><ol>{li}</ol></section>")
-    h.append(f"<section class='ar-about'><h2>{e(s('about', lg))}</h2><p>{e(s('about_t', lg))}</p></section>")
     h.append(f"<p class='note'><a href='/learn/articles/'>← {e(s('back', lg))}</a></p>")
     h.append(f"<template class='ar-i18n' data-open='{e(s('open', lg))}' data-list='{e(s('inlist', lg))}' data-none='{e(s('nosrc', lg))}'></template>")
     return "".join(h)
