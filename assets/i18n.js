@@ -19,8 +19,29 @@
              set: function (k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } } };
   /* a language copy (/de/heatmap/, scripts/build_lang_pages.py) uses the dictionary of the page it copies */
   var PATH = (window.EKLP && window.EKLP.src) || location.pathname, ENC = /^\/encyclopedia\//.test(PATH);
+  /* The page's own language wins over a saved one (the head snippet, scripts/i18n_ar.py LANG_FIX, already cleared a
+     stale choice; this is the same rule for a page that loads this script without it): with the site switched to
+     Persian or Kurdish no world language is left on top, and a page copy (/de/heatmap/) is always its own language. */
+  var CK = ls.get('ck_lang'), LP = window.EKLP && window.EKLP.c && window.EKLP.c !== 'fa' ? window.EKLP.c : '';
+  if (!LP && (CK === 'fa' || CK === 'ckb') && ls.get('ek_l')) ls.set('ek_l', null);
   var CODE = ls.get('ek_l') || '';
   var ON = !!CODE && !ENC && ls.get('ek_ar') !== '1';
+  /* a switch to Persian or Kurdish made by any of the site's own scripts (the apps' own pickers, /market/, a menu)
+     ends the world language there and then: the choice is dropped and, unless the page is already leaving, it reloads
+     in the language just picked, so no German menu stays on a Persian page */
+  if (ON && !LP) try {
+    var SI = Storage.prototype.setItem, LEAVING = false;
+    w.addEventListener('pagehide', function () { LEAVING = true; });
+    w.addEventListener('beforeunload', function () { LEAVING = true; });
+    Storage.prototype.setItem = function (k, v) {
+      SI.apply(this, arguments);
+      if (k === 'ck_lang' && (v === 'fa' || v === 'ckb') && this === w.localStorage && ON) {
+        ON = false;
+        try { this.removeItem('ek_l'); } catch (e) { }
+        setTimeout(function () { if (!LEAVING) location.reload(); }, 400);
+      }
+    };
+  } catch (e) { }
   var LANGS = null, ME = null, FLAGS = {}, KURD = {}, TOTAL = 0, FONTS = {}, LABELS = '', MODS = {};
   /* the site's own apps wrap their page in translate="no" to keep the Arabic layer out (they have their own Arabic);
      they have no text in these languages, so this layer does go into them -- scripts/i18n_ar.py OWN_IDS, the same list */

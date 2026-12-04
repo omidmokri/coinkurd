@@ -624,11 +624,11 @@ READY = int(os.environ.get("I18N_SITE_READY", "70"))   # a language is offered o
 # languages, none of them ever arrived: each gained a few strings a day while the site itself grew. The eighth
 # language reaches readers only if one of them is carried over the line at a time.
 SOONEST = float(os.environ.get("I18N_SITE_SOONEST", "0.7"))
-VER = "19"      # bump when assets/i18n.js changes, so readers get the new one
+VER = "20"      # bump when assets/i18n.js changes, so readers get the new one
 
 # the globe and the chosen language live in assets/i18n.js; this snippet only keeps a reader who has chosen a
 # language from seeing the English for a moment while it loads (the same trick the Arabic layer uses)
-HEAD = ('<script id="ek-tr-h">try{if(localStorage.getItem("ek_l")&&localStorage.getItem("ek_ar")!=="1"'
+HEAD = ('<script id="ek-tr-h">try{' + i18n_ar.LANG_FIX + 'if(localStorage.getItem("ek_l")&&localStorage.getItem("ek_ar")!=="1"'
         '&&!/^\\/encyclopedia\\//.test(location.pathname)){var h=document.documentElement;h.classList.add("ek-tr-wait");'
         'setTimeout(function(){h.classList.remove("ek-tr-wait")},2600)}}catch(e){}</script>'
         '<style id="ek-tr-s">html.ek-tr-wait body{opacity:0!important}</style>')
