@@ -245,6 +245,26 @@ def main():
     ok("machine slips are tidied: no zero-width spaces, a year keeps no dollar sign, a price keeps its own",
        tr == "La richesse est de ${1} billions (${2} à la fin de {3}) ; environ {4} kB", tr)
 
+    # the apps: their scripts in folders and their own translate="no" containers (2026-12-04)
+    ok("a script in a folder gets a dictionary name; top-level, market and vendor scripts do not",
+       S.module_name("/assets/obs/i18n.js?v=3") == "assets.obs.i18n" and S.module_name("/battle/i18n.js") == "battle.i18n"
+       and S.module_name("/assets/ui2.js") is None and S.module_name("/assets/pro/i18n.js") is None
+       and S.module_name("/assets/vendor/lwc5.js") is None and S.module_name("/no/such/file.js") is None)
+    doc = ('<html lang="fa"><body><main id="ob-main" translate="no"><h1><span data-lang="fa">x</span>'
+           '<span data-lang="en" hidden>Open interest by exchange</span></h1><b translate="no">'
+           '<span data-lang="en">Kept name here</span></b></main><p translate="no"><span data-lang="en">Other block</span></p></body></html>')
+    pw, pa = S.i18n_ar.Page(world=True), S.i18n_ar.Page()
+    pw.feed(doc), pa.feed(doc)
+    ok("the world layer reads an app's own container, the Arabic layer still does not",
+       "Open interest by exchange" in pw.out and "Open interest by exchange" in pw.own_out and not pa.out, (pw.out, pa.out))
+    ok("inside an app a translate=no element (a name) and any other translate=no block stay untouched",
+       "Kept name here" not in pw.out and "Other block" not in pw.out, pw.out)
+    ok("a kept name may take the language's own ending",
+       S.check("se", "Entekhab’s own layers", "Entekhabs egna lager") is None
+       and pro_l10n.check("fi", "Open it in Telegram", "Avaa se Telegramissa") is None
+       and S.check("de", "Open it in Telegram", "Öffne es im Messenger") == "lost Telegram")
+    ok("a black hole's edge is not the browser", S.check("de", "Edge of a black hole", "Rand eines Schwarzen Lochs") is None)
+
     print(f"\n{len(FAILS)} failure(s)" if FAILS else "\nOK")
     sys.exit(1 if FAILS else 0)
 
