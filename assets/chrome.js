@@ -364,8 +364,8 @@
 
   /* the support assistant on every page — it used to live on the homepage alone */
   if (!window.__ekAsk && !d.querySelector('script[src*="/assets/ask.js"]')) {
-    var ac = d.createElement('link'); ac.rel = 'stylesheet'; ac.href = '/assets/ask.css?v=6'; d.head.appendChild(ac);
-    var as = d.createElement('script'); as.src = '/assets/ask.js?v=6'; as.defer = true; d.body.appendChild(as);
+    var ac = d.createElement('link'); ac.rel = 'stylesheet'; ac.href = '/assets/ask.css?v=7'; d.head.appendChild(ac);
+    var as = d.createElement('script'); as.src = '/assets/ask.js?v=7'; as.defer = true; d.body.appendChild(as);
   }
 
   /* the optional account: a visitor who signed in (in «فضای من») gets their saved data synced on every page.
