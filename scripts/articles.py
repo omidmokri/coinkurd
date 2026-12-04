@@ -266,6 +266,28 @@ def http(url, head=False, timeout=20, browser=False, redirects=True, cap=600_000
         return None
 
 
+_pages = {}
+JUNK = re.compile(r"cookie|subscribe|sign up|newsletter|all rights reserved|©|javascript|advertis|log in|read more", re.I)
+
+
+def page_text(r, cap=1400):
+    """what a news page itself says: its description and its first real paragraphs"""
+    if r is None or "html" not in (r.headers.get("content-type") or ""):
+        return ""
+    h = r.text
+    out = []
+    m = re.search(r"<meta[^>]+(?:property|name)=[\"'](?:og:description|description)[\"'][^>]+content=[\"']([^\"']{40,600})", h, re.I)
+    if m:
+        out.append(html.unescape(m.group(1)).strip())
+    for pm in re.finditer(r"<p[^>]*>(.*?)</p>", h, re.S | re.I):
+        t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", pm.group(1)))).strip()
+        if len(t) >= 70 and not JUNK.search(t) and t not in out:
+            out.append(t)
+        if sum(len(x) for x in out) > cap:
+            break
+    return clip(" ".join(out), cap)
+
+
 def check_link(url, kind):
     """(ok, final_url, status). A page that is gone is never kept. A publisher that only turns robots away (401/403/429)
     is kept when the link came from its own feed, from an API or from Google's own search results."""
@@ -280,6 +302,7 @@ def check_link(url, kind):
         return False, url, 0
     final = r.url or url
     if r.status_code < 400:
+        _pages[url] = r
         return True, final, r.status_code
     if r.status_code in (401, 403, 429, 451) and kind in ("news", "web", "data"):
         return True, final, r.status_code
@@ -521,6 +544,10 @@ def resolve(src):
         if t:
             src["title"] = t
         src["publisher"] = domain(final)
+    if src["kind"] == "news":
+        body = page_text(_pages.get(src["url"]))
+        if body:
+            src["excerpt"] = f"{src['excerpt']}. The article's own text: {body}"
     src["checked"] = {"at": iso(now()), "status": status}
     return src
 
@@ -544,6 +571,10 @@ The article must be:
   plus risk management, trader psychology and method. Prefer a market category other than: {", ".join(avoid_cats) or "none"}.
 - Both EDUCATIONAL (a concept explained in depth, with the research behind it) and PRACTICAL (how a trader applies it this week,
   with a worked example on today's figures, a checklist and mistakes to avoid).
+- SOLID: the news is the reason, the concept is the lesson. Pick a concept with an established, well-cited research base
+  (for example: gold and real yields, safe-haven assets, volatility targeting and position sizing, momentum and trend
+  following, carry trades, the yield curve, implied volatility and the VIX, correlation regimes, liquidity and spreads,
+  event risk around central-bank meetings, drawdown control, behavioural biases). Never build the lesson on one day's hype.
 
 Market figures (from the site's data; each has its source):
 {json.dumps(ctx["markets"], ensure_ascii=False)}
@@ -563,6 +594,7 @@ Answer as JSON:
   "why_now": "2-3 sentences: what in the data or news makes this needed this week",
   "outline": ["5 to 7 section headings in order: context now, the concept, what the research says, how to apply it, worked example on today's figures, risks and common mistakes"],
   "concepts": ["3 to 5 encyclopedia concepts to define, as Wikipedia article titles"],
+  "classic_papers": ["2 or 3 well-known, highly cited peer-reviewed papers on the concept, as 'Title' only - papers you are sure exist"],
   "paper_queries": ["3 short academic search queries for peer-reviewed evidence on the concept"],
   "web_questions": ["2 or 3 precise questions about the latest facts this article needs (this week's events, official statements, data releases)"],
   "news": [indexes of up to 6 headlines above that the article should draw on]}}"""
@@ -607,6 +639,11 @@ Rules, all strict:
    may be mentioned as one study's proposal, never as standard practice. Use web/news sources for events, papers for
    evidence, reference articles only for definitions.
 3d. Never write source ids like [S3] in the text; list them in "c" only.
+3e. Teach properly: in the concept and practice sections explain definitions, formulas and step-by-step methods in your own
+   words, with the intuition behind them. Such general method states no facts about the world and needs no source (leave
+   "c" empty). Events, statistics, research findings and prices always need sources.
+3f. In the worked example, each block that states a computed number carries its own "calc". Write a percentage from an
+   excerpt divided by 100 inside the expression (e.g. "20000 * 10.32 / 100").
 4. No financial advice: never tell the reader to buy or sell anything. Practical steps are methods (how to measure, how to size
    risk, what to watch), not calls.
 5. Highest level: rigorous, specific, insightful, original, well structured; no filler, no hype, no clichés.
@@ -735,7 +772,8 @@ def check_calcs(b, excerpts):
             continue
         def known(x):
             ax = abs(x)
-            return ax in FREE or ax in {abs(g) for g in given.values()} or any(abs(p - ax) < 1e-9 for p in pool)
+            return (ax in FREE or ax in {abs(g) for g in given.values()}
+                    or any(abs(p - ax) < 1e-9 or abs(p - ax * 100) < 1e-7 for p in pool))
         if not all(known(x) for x in lits):
             print(f"  calculation dropped (an input no source gives): {c.get('expr')}")
             continue
@@ -947,6 +985,8 @@ def collect(p, ctx, today):
         w = wikipedia(c)
         if w:
             found.append(w)
+    for t in (p.get("classic_papers") or [])[:3]:       # looked up, so a title that does not exist simply finds nothing
+        found += openalex(str(t)[:200], n=1)
     for i, q in enumerate((p.get("paper_queries") or [])[:3]):
         found += openalex(q, n=2, recent=(i == 0))
     for q in (p.get("web_questions") or [])[:3]:
