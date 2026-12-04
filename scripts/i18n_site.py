@@ -131,6 +131,9 @@ CORE = None        # set by corpus(): the strings the 70% gate is measured on
 MODS = set()       # set by corpus(): the folder scripts that have a dictionary (langs.json "js", read by assets/i18n.js)
 
 
+HUBS = {"indicators": "data/indicators.json"}
+
+
 def corpus():
     """(pages, scripts, common, need) — read with i18n_ar's own reader, so both layers see the same strings"""
     pages, scripts, mods = {}, {}, {}
@@ -188,6 +191,20 @@ def corpus():
         if ks:
             scripts[m + ".js"] = set().union(*(i18n_ar.variants(k) for k in ks))
             mods_js.add(m + ".js")
+    # a hub that draws its children's cards at run time (/indicators/: every indicator's own description, from
+    # data/indicators.json) needs their strings in its own dictionary, or a world language reads the cards in English
+    for hub, src in HUBS.items():
+        hp = os.path.join(ROOT, hub, "index.html")
+        try:
+            raw = json.dumps(json.load(open(os.path.join(ROOT, src), encoding="utf-8")), ensure_ascii=False)
+        except (OSError, ValueError):
+            continue
+        if hp in pages:
+            pre = os.path.join(ROOT, hub) + os.sep
+            for path, ks in list(pages.items()):
+                if path != hp and path.startswith(pre):
+                    # only what the hub's data holds (the cards), not each child page's whole article
+                    pages[hp] = pages[hp] | {k for k in ks if len(k) > 20 and all(x in raw for x in PH.split(k) if x.strip())}
     from collections import Counter
     cnt = Counter(k for ks in pages.values() for k in ks)
     common = {k for k, c in cnt.items() if c >= max(3, len(pages) * 0.6)}
