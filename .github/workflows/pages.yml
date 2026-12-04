@@ -104,6 +104,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # deploy-pages caps each try at 10 minutes, so two tries end within 25; on 2026-12-04 a deploy hung past
+    # that (19:57 to 20:30+) and held the shared queue, so no page went live until it was cancelled by hand
+    timeout-minutes: 25
     # Pages takes one deployment at a time. The light rebuild and the sync used to deploy in parallel and the
     # loser waited out deploy-pages' 10-minute limit ("Timeout reached, aborting!", runs #702, #706-#709).
     # One shared queue for both workflows; a newer queued deploy replaces an older queued one.
