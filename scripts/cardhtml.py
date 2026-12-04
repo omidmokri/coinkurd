@@ -256,8 +256,8 @@ h1{{margin-top:46px;font-weight:900;font-size:66px;line-height:1.28;letter-spaci
 .mkt .nm{{font-weight:800;font-size:26px}}
 .mkt .px{{font-size:44px;font-weight:700;margin-top:10px;text-align:left}}
 .mkt .ch{{font-size:22px;font-weight:700;padding:6px 14px;border-radius:12px;background:rgba(255,255,255,.06)}}
-.stats{{display:flex;flex-direction:column;justify-content:center;gap:20px}}
-.st b{{display:block;font-weight:900;font-size:46px;line-height:1.15;color:#fff}}
+.stats{{display:flex;flex-direction:column;justify-content:center;gap:16px}}
+.st b{{display:block;font-weight:900;font-size:42px;line-height:1.15;color:#fff}}
 .st b small{{font-size:24px;font-weight:700;color:{soft};margin-right:8px}}
 .st span{{display:block;font-weight:500;font-size:23px;color:rgba(255,255,255,.62);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .foot{{justify-content:space-between;font-size:22px;color:rgba(255,255,255,.55);font-weight:500}}
@@ -322,8 +322,8 @@ def t_cover(c, mk, rnd):
 body{{background:{paper};color:{ink}}}
 .wrap{{position:absolute;inset:54px 60px 50px}}
 .mast{{direction:ltr;justify-content:space-between;align-items:flex-end}}
-.mast .t{{font-family:A;font-size:128px;line-height:.82;letter-spacing:-4px;color:{ink}}}
-.mast .t em{{font-style:normal;color:{acc}}}
+.mast .mt{{font-family:A;font-size:128px;line-height:.82;letter-spacing:-4px;color:{ink}}}
+.mast .mt em{{font-style:normal;color:{acc}}}
 .mast .m{{direction:rtl;text-align:left;font-weight:700;font-size:22px;line-height:1.5;color:{ink}b3}}
 .blob{{position:absolute;left:-120px;top:250px;width:620px;height:620px;border-radius:50%;
  background:radial-gradient(circle at 35% 30%,{acc}ee,{acc} 55%,{acc}cc);box-shadow:0 60px 120px -40px {acc}aa}}
@@ -350,7 +350,7 @@ h1{{margin-top:18px;font-weight:900;font-size:76px;line-height:1.22;letter-spaci
     body = f"""<div class="grain" style="opacity:.18;mix-blend-mode:multiply"></div>
 <div class="blob bleed"></div><div class="ring bleed"></div><img class="icon ic3" src="{_data(topic_icon(c))}">
 <div class="wrap">
- <div class="mast row"><div class="t">COIN<em>_</em>KURD</div><div class="m">{e(c.get('badge'))}<br>{e(_date(mk))}</div></div>
+ <div class="mast row"><div class="mt">COIN<em>_</em>KURD</div><div class="m">{e(c.get('badge'))}<br>{e(_date(mk))}</div></div>
  <div class="kick"><span class="k">{e(c.get('card_head') if not figs else 'گزارش ویژه')}</span>
   <h1 data-fit="470" data-min="46">{e(c.get('title'))}</h1>
   <div class="q" data-fit="160" data-min="22">{e(c.get('quick'))}</div></div>
