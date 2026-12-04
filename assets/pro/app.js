@@ -372,7 +372,7 @@
   function isLight() { var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(st.look.bg || ''); if (!m) return false; return (parseInt(m[1], 16) * 299 + parseInt(m[2], 16) * 587 + parseInt(m[3], 16) * 114) / 1000 > 140; }
   /* the watermark: the symbol's name behind the candles, or the visitor's own words */
   function setWatermark(cell) {
-    var L = st.look, txt = L.wm ? (L.wmt || P.pair(cell.cfg.sym) + '  ·  ' + tfLabel(cell.cfg.tf)) : '';
+    var L = st.look, txt = L.wm ? (cell.blind ? '?  ·  ' + tfLabel(cell.blind.base) : L.wmt || P.pair(cell.cfg.sym) + '  ·  ' + tfLabel(cell.cfg.tf)) : '';
     if (cell._wm) { try { cell._wm.detach(); } catch (e) { } cell._wm = null; }
     if (!txt || !LW.createTextWatermark) return;
     try { cell._wm = LW.createTextWatermark(cell.chart.panes()[0], { horzAlign: 'center', vertAlign: 'center', lines: [{ text: txt, color: rgba(L.wmcol, L.wma / 100), fontSize: L.wmsize, fontFamily: FONTS[L.font][1] }] }); } catch (e) { }
@@ -944,9 +944,10 @@
     var src = F && F.src === 'fx2' ? (P.fx2Source ? P.fx2Source(c.sym) : 'fx') : F && F.src === 'coinbase' ? 'Coinbase' : F && F.src === 'kraken' ? 'Kraken' : F && F.src === 'okx' ? 'OKX' : F && F.src === 'site' ? 'entekhab' + (F.meta && F.meta.src && F.meta.src.label ? ' · ' + esc(F.meta.src.label) : '') : F && F.src === 'tgju' ? 'tgju' : F && (F.src === 'irt' || F.src === 'fiat') ? 'Binance × ' + (rsn || '…') : F && F.src === 'fxr' ? ref : F && F.src === 'bybit' ? 'Bybit' : 'Binance';
     var I0 = P.inst(c.sym) || {}, isFut = I0.kind === 'fut', adj = isFut && P.futAdj && P.futAdj(c.sym);
     var stTitle = (F && F.src === 'fxr' && F.state === 'snap' ? T('refDaily') : T('st_' + stc)) + (F && F.state === 'snap' && F.at && F.src !== 'fxr' ? ' · ' + fmtT(Math.floor(F.at / 1000)) : '');
-    var leg = $('.pm-leg', this.el);
-    leg.innerHTML = '<div class="pm-l1"><button type="button" class="pm-lsym" data-a="sym"><img src="' + esc(P.logo(c.sym)) + '" alt="" width="18" height="18" onerror="this.style.visibility=\'hidden\'"><b>' + esc(P.pair(c.sym)) + '</b></button>' +
-      '<button type="button" class="pm-ltf" data-a="tf">' + esc(tfLabel(c.tf)) + '</button>' + (isFut ? '<button type="button" class="pm-badj' + (adj ? ' on' : '') + '" data-a="badj" aria-pressed="' + !!adj + '" title="' + esc(T('badjT')) + '">B-ADJ</button>' : '') + '<span class="pm-src">' + src + '</span><i class="pm-dot ' + stc + '" title="' + esc(stTitle) + '"></i>' +
+    var leg = $('.pm-leg', this.el), bl = this.blind;
+    if (bl) { isFut = false; src = esc(T('blIdx')); }                /* the blind challenge: no name, no source, prices as an index */
+    leg.innerHTML = '<div class="pm-l1"><button type="button" class="pm-lsym" data-a="sym"' + (bl ? ' disabled' : '') + '>' + (bl ? '<b>🙈 ' + esc(T('blCoin')) + '</b>' : '<img src="' + esc(P.logo(c.sym)) + '" alt="" width="18" height="18" onerror="this.style.visibility=\'hidden\'"><b>' + esc(P.pair(c.sym)) + '</b>') + '</button>' +
+      '<button type="button" class="pm-ltf" data-a="tf"' + (bl ? ' disabled' : '') + '>' + esc(tfLabel(bl ? bl.base : c.tf)) + '</button>' + (isFut ? '<button type="button" class="pm-badj' + (adj ? ' on' : '') + '" data-a="badj" aria-pressed="' + !!adj + '" title="' + esc(T('badjT')) + '">B-ADJ</button>' : '') + '<span class="pm-src">' + src + '</span><i class="pm-dot ' + stc + '" title="' + esc(stTitle) + '"></i>' +
       (this.replay ? '<span class="pm-repb">' + esc(T('replay')) + '</span>' : '') + '<span class="pm-ohlc"></span><span class="pm-cd"></span></div><div class="pm-linds"></div><div class="pm-live"></div>';
     leg.querySelector('[data-a="sym"]').onclick = function (e) { setActive(self.i); symbolSearch(''); };
     leg.querySelector('[data-a="tf"]').onclick = function (e) { setActive(self.i); tfMenu(e.currentTarget); };
@@ -2758,7 +2759,7 @@
   P.resetPage = resetPage;
   P.app = {
     T: T, LANG: function () { return LANG; }, RTL: RTL, loc: loc, esc: esc, h: h, $: $, $$: $$, ic: ic, toast: toast, modal: modal, closeModal: closeModal, ask: ask, confirm: confirmBox,
-    menu: menu, closeMenu: closeMenu, on: on, emit: emit, st: function () { return st; }, save: save, cells: function () { return cells; }, active: active, setActive: setActive,
+    menu: menu, closeMenu: closeMenu, wm: function (c) { setWatermark(c); }, on: on, emit: emit, st: function () { return st; }, save: save, cells: function () { return cells; }, active: active, setActive: setActive,
     applySym: applySym, fmtT: fmtT, fmtD: fmtD, tzLabel: tzLabel, panels: PANELS, setSide: setSide, DRAW: function () { return DRAW; }, mutate: mutate, removeDrawing: removeDrawing,
     goDate: goDate, tzOffset: tzOffset, indName: indName, tfLabel: tfLabel, download: download, SYM_RE: SYM_RE, debounce: debounce, symbolSearch: function (q) { symbolSearch(q); },
     indDialog: function () { indDialog(); }, indSettings: function (c, x) { indSettings(c, x); }, chartSettings: function (t) { chartSettings(t); }, look: function () { return st.look; },
