@@ -1048,7 +1048,7 @@ def one(outdir, ctx, today, past):
         tr[lg] = strip_marks(translate(a, lg))
     slug = f"{today}-{slugify(a['title'])}"
     art = {
-        "slug": slug, "date": today, "created_at": iso(now()), "cat": p["cat"], "level": p.get("level"),
+        "slug": slug, "date": today, "author": "Omid Dabbaghchi Mokri", "created_at": iso(now()), "cat": p["cat"], "level": p.get("level"),
         "markets": [m for m in p.get("markets") or [] if isinstance(m, str)][:6],
         "snapshot": [m for m in ctx["markets"] if m["id"] in {str(x).upper() for x in p.get("markets") or []}][:6],
         "cites": {"sections": [[b["c"] for b in s["blocks"]] for s in a["sections"]],
@@ -1067,7 +1067,7 @@ def one(outdir, ctx, today, past):
         json.dump(art, fh, ensure_ascii=False, indent=1)
     idx = load(os.path.join(outdir, "index.json"), {}) or {}
     items = [x for x in idx.get("items") or [] if x.get("slug") != slug]
-    items.insert(0, {"slug": slug, "date": today, "cat": p["cat"], "level": p.get("level"), "markets": art["markets"],
+    items.insert(0, {"slug": slug, "date": today, "author": "Omid Dabbaghchi Mokri", "cat": p["cat"], "level": p.get("level"), "markets": art["markets"],
                      "title": {lg: tr[lg]["title"] for lg in tr}, "dek": {lg: tr[lg]["dek"] for lg in tr},
                      "read_min": art["read_min"], "n_refs": len(refs)})
     with open(os.path.join(outdir, "index.json"), "w", encoding="utf-8") as fh:
@@ -1080,10 +1080,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--count", type=int, default=1)
     ap.add_argument("--out", default=os.path.join(DATA, "articles"))
+    ap.add_argument("--daily", action="store_true", help="do nothing if today's article is already published")
     args = ap.parse_args()
-    print(ai.pool_note())
     t = now()
     today = t.date().isoformat()
+    if args.daily:
+        idx = load(os.path.join(args.out, "index.json"), {}) or {}
+        if any(x.get("date") == today for x in idx.get("items") or []):
+            print(f"today's article ({today}) is already published; nothing to do")
+            return
+    print(ai.pool_note())
     ctx = {"markets": market_context(), "fed": fed_context(), "calendar": calendar_context(t), "news": headlines(t)}
     print(f"context: {len(ctx['markets'])} markets, {len(ctx['calendar'])} calendar events, {len(ctx['news'])} headlines")
     done, fails = [], 0

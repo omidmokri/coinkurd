@@ -284,6 +284,9 @@ NAV = [
         ("/games/", "cap", L("بازی‌های آموزشی ترید", "یارییە فێرکارییەکانی ترەید", "Trading learning games"),
          L("ریسک، اندازهٔ پوزیشن و هزینه‌ها را با بازی و بدون پول واقعی یاد بگیر", "مەترسی، قەبارەی پۆزیشن و تێچوون بە یاری و بەبێ پارەی ڕاستەقینە فێربە",
            "Learn risk, position size and costs by playing, with no real money")),
+        ("/learn/articles/", "news", L("مقاله‌های بازار", "وتارەکانی بازاڕ", "Market articles"),
+         L("هر روز یک مقالهٔ تازه دربارهٔ همهٔ بازارها، علمی و کاربردی، هر بند با منبعش", "هەموو ڕۆژێک وتارێکی نوێ دەربارەی هەموو بازاڕەکان، زانستی و کرداری، هەر بڕگەیەک بە سەرچاوەکەیەوە",
+           "A new article every day on every market, rigorous and practical, every paragraph linked to its source")),
         ("/learn/", "cap", L("مسیر یادگیری", "ڕێڕەوی فێربوون", "Learning path"),
          L("از مبتدی تا پیشرفته، همراه آزمون", "لە سەرەتاییەوە تا پێشکەوتوو، لەگەڵ تاقیکردنەوە", "Beginner to advanced, with quizzes")),
         ("/glossary/", "book", L("واژه‌نامه", "فەرهەنگ", "Glossary"),
@@ -380,7 +383,7 @@ T = {
 FOOT_QUICK = ["/market/", "/battle/", "/dashboard/", "/whales/", "/onchain/", "/class/", "/tools/"]
 FOOT_COLS = [("mkt", ["/calendar/", "/heatmap/", "/money-flow/", "/coins/", "/fear-greed/"]),
              ("ana", ["/indicators/", "/dna/", "/reality/", "/track-record/", "/today/"]),
-             ("learn", ["/map/", "/academy/", "/encyclopedia/", "/learn/", "/glossary/"]),
+             ("learn", ["/map/", "/academy/", "/encyclopedia/", "/learn/articles/", "/learn/", "/glossary/"]),
              ("more", ["/about/", "/methodology/", "/status/", "/app/"])]
 
 
