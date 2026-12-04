@@ -56,18 +56,28 @@ def main():
                     # tap the second cited paragraph of the visible language and show its source cards
                     blk = pg.locator(f"[data-rl='{lg}'] .ar-sec p.ar-b[data-r]:not([data-r=''])").nth(1)
                     if blk.count():
-                        blk.scroll_into_view_if_needed()
-                        pg.evaluate("window.scrollBy(0,-120)")
-                        blk.click()
-                        pg.wait_for_timeout(400)
-                        n = pg.locator(f"[data-rl='{lg}'] .ar-pop .ar-pi").count()
-                        if not n:
-                            errors.append(f"{lg}/{tag}/{slug}: tapping a cited paragraph showed no source")
-                        pg.screenshot(path=f"{OUT}/a{k}_{lg}_{tag}_cite.png")
-                        # the reference list link inside the card scrolls to and lights the reference
-                        pg.locator(f"[data-rl='{lg}'] .ar-pop .ar-go a[href^='#rf-']").first.click()
-                        pg.wait_for_timeout(500)
-                        pg.screenshot(path=f"{OUT}/a{k}_{lg}_{tag}_ref.png")
+                        try:
+                            # a real tap lands in the middle of the screen, clear of the fixed header and tab bar
+                            blk.evaluate("e=>e.scrollIntoView({block:'center'})")
+                            pg.wait_for_timeout(300)
+                            blk.click(timeout=8000)
+                            pg.wait_for_timeout(700)
+                            n = pg.locator(f"[data-rl='{lg}'] .ar-pop .ar-pi").count()
+                            if not n:
+                                errors.append(f"{lg}/{tag}/{slug}: tapping a cited paragraph showed no source")
+                            pg.screenshot(path=f"{OUT}/a{k}_{lg}_{tag}_cite.png")
+                            # the reference list link inside the card scrolls to and lights the reference
+                            lnk = pg.locator(f"[data-rl='{lg}'] .ar-pop .ar-go a[href^='#rf-']").first
+                            lnk.evaluate("e=>e.scrollIntoView({block:'center'})")
+                            pg.wait_for_timeout(300)
+                            lnk.click(timeout=8000)
+                            pg.wait_for_timeout(700)
+                            hit = pg.locator(f"[data-rl='{lg}'] .ar-refs li.hit").count()
+                            if not hit:
+                                errors.append(f"{lg}/{tag}/{slug}: the reference-list link did not mark the reference")
+                            pg.screenshot(path=f"{OUT}/a{k}_{lg}_{tag}_ref.png")
+                        except Exception as ex:  # noqa: BLE001
+                            errors.append(f"{lg}/{tag}/{slug}: tap failed: {str(ex).splitlines()[0][:160]}")
                     # every source link is a real https address
                     bad = pg.evaluate(f"""Array.from(document.querySelectorAll("[data-rl='{lg}'] .ar-refs a.ar-rt"))
                         .map(a=>a.href).filter(h=>!/^https?:\\/\\//.test(h))""")

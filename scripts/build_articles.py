@@ -53,6 +53,7 @@ S = {
     "open": L("باز کردن منبع", "کردنەوەی سەرچاوە", "Open source"),
     "inlist": L("در فهرست منابع", "لە لیستی سەرچاوەکان", "In the reference list"),
     "checked": L("بررسی‌شده", "پشکنراوە", "checked"),
+    "calc": L("محاسبه (دوباره حساب‌شده)", "ژمێریاری (دووبارە ژمێردراو)", "Calculation (re-checked)"),
     "src": L("منبع", "سەرچاوە", "Source"),
     "nosrc": L("این بند روش یا استدلال است و ادعای واقعیتی ندارد که منبع بخواهد.",
                "ئەم بڕگەیە ڕێباز یان بیرکردنەوەیە و ئیدیعای ڕاستییەکی تێدا نییە کە سەرچاوەی بوێت.",
@@ -160,10 +161,18 @@ def cite_marks(nums, lg):
     return f"<button type='button' class='ar-ref' aria-label='{e(s('src', lg))} {dg(inner, lg)}'>{inner}</button>"
 
 
-def block(text, nums, lg, tag="p", cls=""):
+def calc_lines(calcs, lg):
+    """the arithmetic behind a block, re-done by the site when the article was written"""
+    if not calcs:
+        return ""
+    rows = "".join(f"<span class='ar-cl' dir='ltr'>{e(dg(c['expr'], lg))} = <b>{e(dg(c['result'], lg))}</b></span>" for c in calcs)
+    return f"<span class='ar-calc'><i>{e(s('calc', lg))}</i>{rows}</span>"
+
+
+def block(text, nums, lg, tag="p", cls="", calcs=None):
     r = ",".join(str(n) for n in nums)
     return (f"<{tag} class='ar-b{(' ' + cls) if cls else ''}' data-r='{r}' tabindex='0'>"
-            f"{te(text, lg)}{cite_marks(nums, lg)}</{tag}>")
+            f"{te(text, lg)}{cite_marks(nums, lg)}{calc_lines(calcs, lg)}</{tag}>")
 
 
 def ref_card(r, lg, art_date):
@@ -220,13 +229,14 @@ def article_body(a, lg, names):
         types = ci["types"][i]
         for j, txt in enumerate(sec["t"]):
             nums, ty = ci["sections"][i][j], types[j]
+            cc = ((ci.get("calcs") or [[]] * 99)[i] or [[]] * 99)[j] if ci.get("calcs") else []
             if ty == "li":
-                ul.append(block(txt, nums, lg, "li"))
+                ul.append(block(txt, nums, lg, "li", calcs=cc))
                 continue
             if ul:
                 out.append("<ul class='ar-ul'>" + "".join(ul) + "</ul>")
                 ul = []
-            out.append(block(txt, nums, lg, "p", {"tip": "ar-tip", "warn": "ar-warn"}.get(ty, "")))
+            out.append(block(txt, nums, lg, "p", {"tip": "ar-tip", "warn": "ar-warn"}.get(ty, ""), calcs=cc))
         if ul:
             out.append("<ul class='ar-ul'>" + "".join(ul) + "</ul>")
         h.append(f"<section class='ar-sec' id='s-{lg}-{i}'>{tag}<h2>{te(sec['h'], lg)}</h2>{''.join(out)}</section>")
@@ -312,6 +322,12 @@ color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
 transition:background .15s;outline:none}
 .ar-b:hover,.ar-b:focus-visible{background:rgba(247,147,26,.06)}.ar-b.on{background:rgba(247,147,26,.1)}
 [lang=en] .ar-b{line-height:1.85}
+.ar-calc{display:block;margin:6px 0 2px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.035);border:1px dashed var(--line);font-size:.86rem;line-height:1.7}
+.ar-calc i{display:block;font-style:normal;color:var(--mute);font-size:.78rem}
+.ar-cl{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);text-align:left;overflow-wrap:anywhere}
+.ar-cl b{color:var(--acc)}
+[id^=rf-],[id^=s-],[id^=p-],[id^=r-]{scroll-margin-top:110px}
+.ar-pop{scroll-margin:110px 0 96px}
 .ar-ul,.ar-cl,.ar-mi{padding-inline-start:1.2em;margin:0 0 14px}.ar-ul li,.ar-cl li,.ar-mi li{margin:0 0 8px}
 .ar-cl{list-style:none;padding:0}.ar-cl li{padding-inline-start:30px;position:relative}
 .ar-cl li::before{content:"";position:absolute;inset-inline-start:6px;top:.72em;width:14px;height:14px;border-radius:5px;border:1.5px solid #34d399}
@@ -358,7 +374,8 @@ function open(b){var was=b.classList.contains('on');close();if(was)return;
   var l=document.createElement('a');l.href='#rf-'+lg+'-'+n;l.textContent=(tp?tp.getAttribute('data-list'):'')+' ('+li.querySelector('.ar-rn').textContent+')';
   l.addEventListener('click',function(){root.querySelectorAll('.ar-refs li.hit').forEach(function(x){x.classList.remove('hit')});li.classList.add('hit')});
   g.appendChild(o);g.appendChild(l);d.appendChild(g);pop.appendChild(d)});
- b.classList.add('on');var host=b.closest('ul,ol,dl');(host&&b.tagName!=='P'?host:b).insertAdjacentElement('afterend',pop);}
+ b.classList.add('on');var host=b.closest('ul,ol,dl');(host&&b.tagName!=='P'?host:b).insertAdjacentElement('afterend',pop);
+ if(pop.getBoundingClientRect().bottom>innerHeight-80)pop.scrollIntoView({block:'nearest',behavior:'smooth'});}
 document.addEventListener('click',function(ev){if(ev.target.closest('.ar-pop'))return;var b=ev.target.closest('.ar-b');
  if(b&&!ev.target.closest('a')){open(b);return}if(!ev.target.closest('.ar-b'))close()});
 document.addEventListener('keydown',function(ev){var b=ev.target.closest&&ev.target.closest('.ar-b');if(b&&(ev.key==='Enter'||ev.key===' ')&&ev.target===b){ev.preventDefault();open(b)}
