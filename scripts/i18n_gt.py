@@ -247,7 +247,9 @@ def main():
     for code in langs:
         s = S.load(code)
         waiting += sum(1 for k in need if k not in s)
-    more = stats["strings"] > 0 and not stats["stopped"] and waiting > 0
+    # a runner Google turns away part-way still made progress; the next run lands on another runner, so keep
+    # chaining while a run adds anything. A run that adds nothing ends the chain and the schedule picks it up.
+    more = stats["strings"] > 0 and waiting > 0
     print(f"i18n_gt: {waiting:,} strings still untranslated -> {'another run next' if more else 'no chained run'}")
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
