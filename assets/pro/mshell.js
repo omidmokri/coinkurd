@@ -72,6 +72,7 @@
   /* ---------------------------------------------------------------- the toolbar: logo first, ⋯ last */
   function svg(p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
   var IC = {
+    tool: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
     more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
     home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
@@ -120,7 +121,7 @@
         if (id === 'pm-ws') label = T('mshWs') + ' · ' + (el.textContent || '').trim();
         if (id === 'pm-sidebtn') label = T('mshWatch');
         if (!label) return;
-        var im = el.querySelector('img'), sv = el.querySelector('svg'), icon = im ? im.cloneNode(true) : sv ? sv.cloneNode(true) : null;
+        var im = el.querySelector('img'), sv = el.querySelector('svg'), icon = im ? im.cloneNode(true) : sv ? sv.cloneNode(true) : svg(IC.tool);
         box.appendChild(tile(label, icon, function () { a.closeModal(); setTimeout(function () { el.click(); }, 0); })); n++;
       });
       if (!n) head.remove();
