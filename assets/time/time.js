@@ -593,7 +593,7 @@
       var p = zoneParts(w[1], t); if (!p) { return; }
       var txt = dg(pad(p.h) + ':' + pad(p.mi)); if (w[2].textContent !== txt) { w[2].textContent = txt; }
       var dj = E.g2d(p.y, p.m, p.d) - meJ, o = zoneOffset(w[1], t) - teh;
-      var line = (dj === 0 ? T('today') : dj > 0 ? T('tomorrow') : T('yesterday')) + ' · ' + (o === 0 ? '±0' : dg(offText(o))) + ' ' + T('vs_teh');
+      var line = (dj === 0 ? T('today') : dj > 0 ? T('tomorrow') : T('yesterday')) + ' · ' + (o === 0 ? dg('±0') : dg(offText(o))) + ' ' + T('vs_teh');
       if (w[3].textContent !== line) { w[3].textContent = line; }
     });
   }
