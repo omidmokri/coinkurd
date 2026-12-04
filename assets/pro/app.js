@@ -280,6 +280,8 @@
   function upC() { return st.look.up; }
   function dnC() { return st.look.dn; }
   var st = sane(S.get('ek_pro', null));
+  /* the site menu's USD | USDT moved the page's currency since the last visit: saved dollar or tether charts follow it, as a pick here would */
+  try { var mv = P.fx && P.fx.moved && P.fx.moved(); if (mv) st.charts.forEach(function (c) { var n = swapSym(c.sym, mv); if (n !== c.sym && SYM_RE.test(n)) c.sym = n; }); } catch (e) { }
   P.handle = st.hnd || { mode: 'transparent', tr: 0.9 };
   var DRAW = S.get('ek_pro_draw', {}); if (!DRAW || typeof DRAW !== 'object' || Array.isArray(DRAW)) DRAW = {};
   var saveT = null, saved = true;
