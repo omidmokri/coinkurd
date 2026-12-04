@@ -883,7 +883,7 @@ def build_coin(c, cposts):
         body = body.replace('<h2>وضعیت تکنیکال', '<p class="note">⚠️ دربارهٔ این دارایی هنوز مطلبی در آرشیو نیست و حجم معاملاتش کم است؛ اعداد این صفحه فقط توصیف خودکار بازارند و ریسک نقدشوندگی بالاست.</p><h2>وضعیت تکنیکال', 1)
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": f"{name} ({c})", "about": {"@type": "Thing", "name": name}, "url": f"{SITE}/coins/{c.lower()}/"}
     return page(f"coins/{c.lower()}/", f"قیمت {fn} ({c}) امروز به تومان و دلار — تحلیل و اخبار", desc, body,
-                head_x + f'<script type="application/ld+json">{sj(ld)}</script><script type="application/ld+json">{sj(faq_ld)}</script><script src="/assets/live.js" defer></script>')
+                head_x + f'<script type="application/ld+json">{sj(ld)}</script><script type="application/ld+json">{sj(faq_ld)}</script><script src="/assets/live.js?v=2" defer></script>')
 
 
 def build_methodology():
