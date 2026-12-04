@@ -57,7 +57,7 @@ BROWSER = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KH
 
 MODELS = [m.strip() for m in os.environ.get(
     "ARTICLE_MODELS",
-    "gemini-3.8-flash,gemini-3.7-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-flash-latest,gemini-3.5-flash-lite,gemini-3.1-flash-lite"
+    "gemini-3.6-flash,gemini-3.5-flash,gemini-3.8-flash,gemini-3.7-flash,gemini-flash-latest,gemini-3.5-flash-lite,gemini-3.1-flash-lite"
 ).split(",") if m.strip()]
 
 CATS = ("stocks", "forex", "commodities", "indices", "crypto", "macro", "risk", "psychology", "method")
@@ -72,7 +72,7 @@ _used = {"calls": 0, "models": {}}
 DEADLINE = time.time() + float(os.environ.get("ARTICLE_SECONDS", "2400"))   # the whole run stops asking after this
 
 
-def gem(prompt, as_json=True, tools=None, think="low", max_tokens=16384, temperature=0.4, models=None, timeout=240):
+def gem(prompt, as_json=True, tools=None, think="low", max_tokens=16384, temperature=0.4, models=None, timeout=150):
     """one answer from the first model and key that can give it. Returns (parsed or text, raw response).
 
     A key that is only busy this minute is passed over at once for the next one (the pool is large); a model whose every
@@ -114,7 +114,7 @@ def gem(prompt, as_json=True, tools=None, think="low", max_tokens=16384, tempera
                                           json=body, timeout=timeout)
                     except requests.RequestException as ex:
                         last_err = f"{m}/{fp}: {type(ex).__name__}"
-                        fails += 1
+                        fails += 2 if isinstance(ex, requests.Timeout) else 1
                         r = None
                         break
                     if r.status_code == 400 and "thinking" in r.text.lower() and "thinkingConfig" in body["generationConfig"]:
@@ -451,7 +451,7 @@ def grounded(question, today):
         return []
     try:
         text, raw = gem(prompt, as_json=False, tools=[{"google_search": {}}], think="low", max_tokens=4096,
-                        models=MODELS[:3])
+                        models=MODELS[:1])
     except RuntimeError as ex:
         print("grounding failed:", ex, "- no more searches this run")
         _used["no_ground"] = True
