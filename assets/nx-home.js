@@ -630,7 +630,7 @@
         var sp = c.spark || [], lo = Math.min.apply(null, sp), hi = Math.max.apply(null, sp), pts = '', up = sp.length > 1 && sp[sp.length - 1] >= sp[0];
         sp.forEach(function (v, k) { pts += (k / (sp.length - 1) * 90 + 1).toFixed(1) + ',' + (24 - (hi > lo ? (v - lo) / (hi - lo) : .5) * 22).toFixed(1) + ' '; });
         h += '<tr data-sym="' + c.coin + '"' + (c.coin === 'BTC' ? ' class="on"' : '') + '><td class="n">' + (i + 1) + '</td><td><button type="button" data-sym="' + c.coin + '"><img src="/data/logos/' + c.coin + '.png" alt="" width="24" height="24" loading="lazy" decoding="async">' + c.coin + '</button></td>' +
-          '<td class="num"><b data-live="' + c.coin + '">' + U.fmtUsd(c.price) + '</b></td><td class="num"><span data-livechg="' + c.coin + '" class="' + (c.chg24 >= 0 ? 'up' : 'down') + '">' + (c.chg24 == null ? '' : (c.chg24 >= 0 ? '+' : '') + c.chg24.toFixed(2) + '%') + '</span></td>' +
+          '<td class="num"><b data-live="' + c.coin + '" data-seed="' + (+c.price || '') + '">' + U.fmtUsd(c.price) + '</b></td><td class="num"><span data-livechg="' + c.coin + '" class="' + (c.chg24 >= 0 ? 'up' : 'down') + '">' + (c.chg24 == null ? '' : (c.chg24 >= 0 ? '+' : '') + c.chg24.toFixed(2) + '%') + '</span></td>' +
           '<td class="hm">' + (pts ? '<svg viewBox="0 0 92 26" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="' + (up ? '#34d399' : '#ff5a4d') + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>' : '') + '</td>' +
           '<td class="num hm">$' + w.nxChart.fmtV(c.qvol) + '</td></tr>';
       });

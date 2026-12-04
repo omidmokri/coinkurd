@@ -974,11 +974,16 @@
         vals = rec.keys.map(function (k, q) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val)) return ''; var col = D.plots[q][2] || '#9ca3af'; return '<b style="color:' + col + '">' + (x.id === 'vol' && k === 'vol' ? P.fmtV(val) : Math.abs(val) >= 1000 || D.pane !== true ? self.fmt(val) : val.toFixed(2)) + '</b>'; }).join(' ');
       }
       html += '<div class="pm-li' + (x.off ? ' off' : '') + '" data-u="' + esc(x.u) + '"><span class="pm-ln">' + esc(name) + '</span> ' + vals +
-        '<span class="pm-lact"><button type="button" class="pm-ib" data-a="eye" title="' + esc(T(x.off ? 'show' : 'hide')) + '">' + ic(x.off ? 'eyeoff' : 'eye') + '</button>' +
-        (D && Object.keys(D.p).length ? '<button type="button" class="pm-ib" data-a="set" title="' + esc(T('settings')) + '">' + ic('gear') + '</button>' : '') +
-        '<button type="button" class="pm-ib" data-a="del" title="' + esc(T('remove')) + '">' + ic('x') + '</button></span></div>';
+        '<span class="pm-lact"><button type="button" class="pm-ib" data-a="eye" title="' + esc(T(x.off ? 'show' : 'hide')) + '" aria-label="' + esc(T(x.off ? 'show' : 'hide') + ' · ' + name) + '">' + ic(x.off ? 'eyeoff' : 'eye') + '</button>' +
+        (D && Object.keys(D.p).length ? '<button type="button" class="pm-ib" data-a="set" title="' + esc(T('settings')) + '" aria-label="' + esc(T('settings') + ' · ' + name) + '">' + ic('gear') + '</button>' : '') +
+        '<button type="button" class="pm-ib" data-a="del" title="' + esc(T('remove')) + '" aria-label="' + esc(T('remove') + ' · ' + name) + '">' + ic('x') + '</button></span></div>';
     });
+    /* on a phone there is no hover to reveal these buttons, so they always show (mshell.css); the rows can fold away
+       behind one small button so they never sit on the candles, as in TradingView's app */
+    var nI = this.cfg.inds.length;
+    if (de.classList.contains('pm-mob') && nI) html = '<button type="button" class="pm-ib pm-lcol' + (this.lindsFold ? ' fold' : '') + '" data-a="fold" aria-expanded="' + !this.lindsFold + '" title="' + esc(T(this.lindsFold ? 'show' : 'hide')) + '" aria-label="' + esc(T(this.lindsFold ? 'show' : 'hide') + ' · ' + T('indicators')) + '">' + ic('chev') + (this.lindsFold ? '<span>' + nI + '</span>' : '') + '</button>' + (this.lindsFold ? '' : html);
     box.innerHTML = html;
+    var fb = $('.pm-lcol', box); if (fb) fb.onclick = function (e) { e.stopPropagation(); self.lindsFold = !self.lindsFold; self.legendInds(); };
     $$('.pm-li', box).forEach(function (row) {
       var u = row.getAttribute('data-u'), x = self.cfg.inds.filter(function (z) { return z.u === u; })[0]; if (!x) return;
       $$('button', row).forEach(function (b) {
@@ -1466,10 +1471,18 @@
       if (main === 'ind' && tab === 'ck' && !q) { var nt = h('<p class="pm-p pm-mute"></p>'); nt.textContent = T('ckNote'); list.insertBefore(nt, list.firstChild); }
     }
     function drawAct() {
-      act.innerHTML = a.cfg.inds.length ? a.cfg.inds.map(function (x) { return '<div class="pm-ia" data-u="' + esc(x.u) + '"><span>' + esc(indName(x)) + '</span>' + (I.DEF[x.id] && Object.keys(I.DEF[x.id].p).length ? '<button type="button" class="pm-ib" data-a="set">' + ic('gear') + '</button>' : '') + '<button type="button" class="pm-ib" data-a="del">' + ic('trash') + '</button></div>'; }).join('') : '<p class="pm-empty">' + esc(T('noInds')) + '</p>';
+      act.innerHTML = a.cfg.inds.length ? a.cfg.inds.map(function (x) { var nm = indName(x); return '<div class="pm-ia' + (x.off ? ' off' : '') + '" data-u="' + esc(x.u) + '"><span>' + esc(nm) + '</span>' +
+        '<button type="button" class="pm-ib" data-a="eye" title="' + esc(T(x.off ? 'show' : 'hide')) + '" aria-label="' + esc(T(x.off ? 'show' : 'hide') + ' · ' + nm) + '">' + ic(x.off ? 'eyeoff' : 'eye') + '</button>' +
+        (I.DEF[x.id] && Object.keys(I.DEF[x.id].p).length ? '<button type="button" class="pm-ib" data-a="set" title="' + esc(T('settings')) + '" aria-label="' + esc(T('settings') + ' · ' + nm) + '">' + ic('gear') + '</button>' : '') +
+        '<button type="button" class="pm-ib" data-a="del" title="' + esc(T('remove')) + '" aria-label="' + esc(T('remove') + ' · ' + nm) + '">' + ic('trash') + '</button></div>'; }).join('') : '<p class="pm-empty">' + esc(T('noInds')) + '</p>';
       $$('.pm-ia', act).forEach(function (r) {
         var u = r.getAttribute('data-u'), x = a.cfg.inds.filter(function (z) { return z.u === u; })[0];
-        $$('button', r).forEach(function (b) { b.onclick = function () { if (b.getAttribute('data-a') === 'del') { a.cfg.inds = a.cfg.inds.filter(function (z) { return z.u !== u; }); a.indsChanged(); drawAct(); } else { closeModal(); indSettings(a, x); } }; });
+        $$('button', r).forEach(function (b) { b.onclick = function () {
+          var k = b.getAttribute('data-a');
+          if (k === 'del') { a.cfg.inds = a.cfg.inds.filter(function (z) { return z.u !== u; }); a.indsChanged(); drawAct(); }
+          else if (k === 'eye') { x.off = !x.off; a.indsChanged(); drawAct(); }
+          else { closeModal(); indSettings(a, x); }
+        }; });
       });
     }
     inp.oninput = draw; draw(); drawAct();
@@ -1967,6 +1980,17 @@
     P1.appendChild(row('csLineC', colour('line', 1))); P1.appendChild(row('csLineW', slider('lw', 1, 6, 1, 1)));
     P1.appendChild(row('csLast', toggle('last'))); P1.appendChild(row('csLastLab', toggle('lastLab')));
     P1.insertBefore(row('cmMode', pick('cmode', [['std', 'cmStd'], ['vol', 'cmVol'], ['rsi', 'cmRsi'], ['trend', 'cmTrend'], ['mom', 'cmMom']], 1), T('cmModeH')), P1.firstChild);
+    /* the currency prices are shown in, here too: the US dollar, tether, the toman, the one in use, and every other one */
+    if (P.fx) {
+      var cse = h('<select class="pm-in"></select>'), cc = P.fx.cur(), seenC = {};
+      ['USN', 'USD', 'IRT', cc, P.fx.defaultFor(LANG)].forEach(function (k) {
+        if (!k || seenC[k]) return; seenC[k] = 1;
+        var o = new Option(curLabel(k) + ' · ' + (k === 'IRT' ? P.fx.name(k) : curName(k)), k); if (k === cc) o.selected = true; cse.appendChild(o);
+      });
+      cse.appendChild(new Option(T('curSearch'), '*'));
+      cse.onchange = function () { if (cse.value === '*') { curDialog(); return; } P.fx.set(cse.value); };
+      P1.insertBefore(row('curTitle', cse), P1.firstChild);
+    }
     panes.sym = P1;
     /* --- scales */
     var P2 = h('<div></div>'), a = active();

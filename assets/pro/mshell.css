@@ -38,6 +38,24 @@ html.pm-mob .pm-bot::before{content:"";position:absolute;top:2px;left:50%;width:
 html.pm-mob body.pm-on .pm-bot{padding-left:6px!important;padding-right:6px!important}
 html.pm-mob .pm-bot .pm-ib,html.pm-mob .pm-bot .pm-tb{min-height:34px}
 
+/* ---- loaded indicators: every row keeps its eye, settings and remove buttons in reach (a phone has no hover), and
+   the list is never hidden on a narrow chart; one small button folds the rows away and shows how many there are */
+html.pm-mob #pro .pm-small .pm-linds,html.pm-mob #pro .pm-tiny .pm-linds{display:flex}
+html.pm-mob #pro .pm-leg{right:56px}
+html.pm-mob #pro .pm-linds{gap:3px;margin-top:4px}
+html.pm-mob #pro .pm-li{min-height:32px;max-width:100%;padding:0 2px 0 8px;gap:4px;font-size:12px;border-radius:9px;overflow:hidden;background:rgba(11,11,12,.72)}
+html.pm-mob #pro .pm-li>.pm-ln,html.pm-mob #pro .pm-li>b{flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+html.pm-mob #pro .pm-li>.pm-ln{flex-shrink:0;max-width:44vw}
+html.pm-mob #pro .pm-lact{display:inline-flex;flex:0 0 auto;gap:1px;margin-inline-start:2px}
+html.pm-mob #pro .pm-lact .pm-ib{width:30px;height:30px;border-radius:8px}
+html.pm-mob #pro .pm-lact .pm-ic{width:16px;height:16px}
+html.pm-mob #pro .pm-lact .pm-ib:active{background:rgba(255,255,255,.14)}
+html.pm-mob #pro .pm-lcol{display:inline-flex;align-items:center;gap:3px;width:auto;min-width:30px;height:26px;padding:0 6px;border-radius:8px;pointer-events:auto;background:rgba(11,11,12,.72);color:#cfcfca}
+html.pm-mob #pro .pm-lcol .pm-ic{width:16px;height:16px;transform:rotate(180deg);transition:transform .2s}
+html.pm-mob #pro .pm-lcol.fold .pm-ic{transform:none}
+html.pm-mob #pro .pm-lcol span{font:600 12px "Space Grotesk",sans-serif}
+#pro.pm-light .pm-lcol{background:rgba(255,255,255,.72);color:#20201e}
+
 /* landscape phone: everything for the chart */
 html.pm-mob.pm-land .pm-bot{display:none}
 html.pm-mob.pm-land .pm-top{min-height:40px;padding:2px 4px}

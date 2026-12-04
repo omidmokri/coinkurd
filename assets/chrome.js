@@ -20,6 +20,41 @@
   }
   scan(); window.addEventListener('load', scan);
 })();
+/* The currency the site's coin prices are shown in: the US dollar (USD, the default) or tether (USDT).
+   Coin prices come from Binance's USDT markets; in dollars each is × the dollar value of one tether
+   (data/fx/latest.json "usdt", exchange-api, refreshed every 6 hours and kept in this browser). The choice is kept in
+   this browser (ek_unit); the menu's USD | USDT row and /market's currency menu set it.
+   window.ekUnit: get() 'USD'|'USDT' · set(u) · px(usdtPrice) → shown value · fmt(usdtPrice) → '$51,020' or '₮51,112'
+   · rate() dollars per tether · on(fn) */
+(function () {
+  'use strict';
+  var K = 'ek_unit', KR = 'ek_usdt', L = [], rate = 1, asked = false;
+  function g(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function s(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+  function cached() { try { var o = JSON.parse(g(KR) || 'null'); return o && o.v > 0.9 && o.v < 1.1 && o.t > 0 ? o : null; } catch (e) { return null; } }
+  var C = cached(); if (C) rate = C.v;
+  function tell() {
+    var u = get();
+    L.slice().forEach(function (f) { try { f(u); } catch (e) { } });
+    try { document.dispatchEvent(new CustomEvent('ek-unit', { detail: u })); } catch (e) { }
+  }
+  function load() {
+    if (asked) return; asked = true;
+    var c = cached(); if (c && Date.now() - c.t < 6 * 36e5) return;
+    if (!window.fetch) return;
+    fetch('/data/fx/latest.json?v=' + Math.floor(Date.now() / 36e5)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var v = j && +j.usdt; if (!(v > 0.9 && v < 1.1)) return;
+      var ch = Math.abs(v - rate) > 1e-9; rate = v; s(KR, JSON.stringify({ v: v, t: Date.now() })); if (ch && get() === 'USD') tell();
+    }, function () { });
+  }
+  function get() { return g(K) === 'USDT' ? 'USDT' : 'USD'; }
+  function set(u) { u = u === 'USDT' ? 'USDT' : 'USD'; var was = get(); s(K, u); if (u !== was) tell(); }
+  function px(p) { load(); return get() === 'USD' ? p * rate : p; }
+  function num(v, dg) { return v.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: dg != null ? dg : v >= 1000 ? 0 : v >= 1 ? 2 : v >= 0.01 ? 5 : 8 }); }
+  function fmt(p, dg) { var v = px(+p); return (get() === 'USD' ? '$' : '₮') + num(v, dg); }
+  window.ekUnit = { get: get, set: set, px: px, fmt: fmt, num: num, rate: function () { load(); return rate; }, on: function (f) { L.push(f); } };
+  window.addEventListener('storage', function (e) { if (e.key === K) tell(); });
+})();
 (function () {
   'use strict';
   var d = document, de = d.documentElement, H = d.getElementById('ekh'), F = d.getElementById('ekf'), B = d.getElementById('ekb');
@@ -143,10 +178,15 @@
     var soc = F && F.querySelector('.ekf-soc'), apps = F && F.querySelector('.ekf-apps');
     if (soc) h += '<h4>' + F.querySelector('.ekf-h').outerHTML + '</h4><div class="ek-socs">' + soc.innerHTML + '</div>';
     h += '<h4>' + tri('زبان و اپلیکیشن', 'زمان و ئەپ', 'Language & app') + '</h4><div class="ek-row"><div class="ek-lang"><button type="button" data-l="ckb" lang="ckb">کوردی</button><button type="button" data-l="fa" lang="fa">فارسی</button>' + (d.querySelector('#langs button[data-l="ar"]:not([hidden])') || (function () { try { return localStorage.getItem('ek_ar_test') === '1'; } catch (e) { return false; } })() ? '<button type="button" data-l="ar" lang="ar">العربية</button>' : '') + '<button type="button" data-l="en" lang="en">English</button></div>' +
+      '<div class="ek-cur" role="group" translate="no" aria-label="' + tri('واحد قیمت', 'یەکەی نرخ', 'Price currency') + '"><button type="button" data-u="USD">$ USD</button><button type="button" data-u="USDT">₮ USDT</button></div>' +
       (apps ? '<div class="ekf-apps">' + apps.innerHTML + '</div>' : '') + '</div></div>';
     S.innerHTML = h; d.body.appendChild(S);
+    function curMark() { var u = window.ekUnit ? ekUnit.get() : 'USD'; [].forEach.call(S.querySelectorAll('.ek-cur button'), function (b) { var on = b.getAttribute('data-u') === u; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+    curMark(); d.addEventListener('ek-unit', curMark);
     S.addEventListener('click', function (e) {
       if (e.target.closest('[data-x]')) { closeSheet(); return; }
+      var cu = e.target.closest('.ek-cur button[data-u]');
+      if (cu) { if (window.ekUnit) ekUnit.set(cu.getAttribute('data-u')); curMark(); return; }
       var b = e.target.closest('.ek-lang button[data-l]');
       if (b) { var hb = d.querySelector('#langs button[data-l="' + b.getAttribute('data-l') + '"]'); hb && hb.click(); return; }
       if (e.target.closest('a')) closeSheet();
