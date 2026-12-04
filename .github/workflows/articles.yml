@@ -70,7 +70,7 @@ env:
 
 
 concurrency:
-  group: articles
+  group: articles-${{ inputs.mode == 'live' && 'live' || github.run_id }}
   cancel-in-progress: false
 
 jobs:

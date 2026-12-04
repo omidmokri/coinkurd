@@ -69,67 +69,79 @@ LANG_NAME = {"fa": "Persian (Farsi), natural and fluent as written by a professi
 _dead = set()      # (key fingerprint, model) that cannot answer today
 _gap = {}
 _used = {"calls": 0, "models": {}}
+DEADLINE = time.time() + float(os.environ.get("ARTICLE_SECONDS", "2400"))   # the whole run stops asking after this
 
 
-def gem(prompt, as_json=True, tools=None, think="low", max_tokens=16384, temperature=0.4, models=None, timeout=180):
-    """one answer from the first model and key that can give it. Returns (parsed or text, raw response)."""
+def gem(prompt, as_json=True, tools=None, think="low", max_tokens=16384, temperature=0.4, models=None, timeout=240):
+    """one answer from the first model and key that can give it. Returns (parsed or text, raw response).
+
+    A key that is only busy this minute is passed over at once for the next one (the pool is large); a model whose every
+    key is busy gets one more round after a short pause, then the next model is tried."""
     ks = ai.keys()
     if not ks:
         raise RuntimeError("no Gemini key in the environment")
     last_err = None
     for m in (models or MODELS):
-        start = _used["calls"] % len(ks)
-        order = ks[start:] + ks[:start]
-        for k in order:
-            fp = ai._kid(k)
-            if (fp, m) in _dead:
-                continue
-            body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                    "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens}}
-            if tools:
-                body["tools"] = tools
-            elif as_json:
-                body["generationConfig"]["responseMimeType"] = "application/json"
-            if think and re.search(r"gemini-([3-9]|\d\d)|latest", m):
-                body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": think}
-            for attempt in range(3):
-                wait = 4.5 - (time.time() - _gap.get((fp, m), 0))
-                if wait > 0:
-                    time.sleep(wait)
-                _gap[(fp, m)] = time.time()
-                try:
-                    r = requests.post(f"{ai.BASE}/models/{m}:generateContent", headers={"x-goog-api-key": k},
-                                      json=body, timeout=timeout)
-                except requests.RequestException as ex:
-                    last_err = f"{m}/{fp}: {type(ex).__name__}"
+        if time.time() > DEADLINE:
+            raise RuntimeError("the run's time is up")
+        for rnd in range(2):
+            busy = 0
+            start = _used["calls"] % len(ks)
+            for k in ks[start:] + ks[:start]:
+                fp = ai._kid(k)
+                if (fp, m) in _dead:
                     continue
-                if r.status_code == 400 and "thinking" in r.text.lower() and "thinkingConfig" in body["generationConfig"]:
-                    body["generationConfig"].pop("thinkingConfig")
+                body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                        "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens}}
+                if tools:
+                    body["tools"] = tools
+                elif as_json:
+                    body["generationConfig"]["responseMimeType"] = "application/json"
+                if think and re.search(r"gemini-([3-9]|\d\d)|latest", m):
+                    body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": think}
+                r = None
+                for attempt in range(2):
+                    wait = 4.5 - (time.time() - _gap.get((fp, m), 0))
+                    if wait > 0:
+                        time.sleep(wait)
+                    _gap[(fp, m)] = time.time()
+                    try:
+                        r = requests.post(f"{ai.BASE}/models/{m}:generateContent", headers={"x-goog-api-key": k},
+                                          json=body, timeout=timeout)
+                    except requests.RequestException as ex:
+                        last_err = f"{m}/{fp}: {type(ex).__name__}"
+                        r = None
+                        break
+                    if r.status_code == 400 and "thinking" in r.text.lower() and "thinkingConfig" in body["generationConfig"]:
+                        body["generationConfig"].pop("thinkingConfig")
+                        continue
+                    break
+                else:
+                    continue
+                if r is None:
                     continue
                 if r.status_code == 404:                    # this model is not offered to this key
                     _dead.add((fp, m))
                     last_err = f"{m}: not found"
-                    break
+                    continue
                 if r.status_code == 429:
-                    per_day = "PerDay" in r.text or "per day" in r.text.lower()
-                    if per_day:
+                    if "PerDay" in r.text or "per day" in r.text.lower():
                         _dead.add((fp, m))
                         last_err = f"{m}/{fp}: daily quota"
-                        break
-                    last_err = f"{m}/{fp}: per-minute limit"
-                    time.sleep(8 * (attempt + 1))
+                    else:
+                        busy += 1
+                        last_err = f"{m}/{fp}: per-minute limit"
                     continue
                 if r.status_code in (500, 502, 503, 504):
                     last_err = f"{m}/{fp}: {r.status_code}"
-                    time.sleep(10 * (attempt + 1))
                     continue
                 if r.status_code in (400, 401, 403):
                     _dead.add((fp, m))
-                    last_err = f"{m}/{fp}: {r.status_code} {r.text[:120]}"
-                    break
+                    last_err = f"{m}/{fp}: {r.status_code} {r.text[:160]}"
+                    continue
                 if r.status_code >= 400:
                     last_err = f"{m}/{fp}: {r.status_code}"
-                    break
+                    continue
                 data = r.json()
                 cand = (data.get("candidates") or [{}])[0]
                 text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []) if not p.get("thought"))
@@ -146,6 +158,10 @@ def gem(prompt, as_json=True, tools=None, think="low", max_tokens=16384, tempera
                 except json.JSONDecodeError:
                     last_err = f"{m}/{fp}: invalid JSON ({cand.get('finishReason')}, {len(t)} chars)"
                     continue
+            if not busy:
+                break
+            time.sleep(20)
+        print(f"  model {m} gave no answer ({last_err}); trying the next")
     raise RuntimeError(f"no model answered: {last_err}")
 
 
