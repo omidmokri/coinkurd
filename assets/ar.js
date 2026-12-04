@@ -68,6 +68,8 @@
   var page = PATH.replace(/index\.html$/, '').replace(/\.html$/, '');
   var urls = ['/i18n/ar/common.json', '/i18n/ar/page/' + key(page) + '.json'];
   [].forEach.call(d.querySelectorAll('script[src^="/assets/"]'), function (s) { var m = s.getAttribute('src').match(/^\/assets\/([\w.-]+)\.js/); if (m && m[1] !== 'ar') urls.push('/i18n/ar/js/' + m[1] + '.json'); });
+  /* the assistant (chrome.js adds ask.js late, and ask.js loads ask-x.js on first open): its words on every page */
+  ['ask', 'ask-x'].forEach(function (n) { var u = '/i18n/ar/js/' + n + '.json'; if (urls.indexOf(u) < 0) urls.push(u); });
   var NUM = /(^|[^A-Za-z{0-9])(\d[\d,]*(?:\.\d+)?)/g;
   function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   function add(dict) {

@@ -368,6 +368,9 @@
       m = src.match(/^\/((?:[\w-]+\/)+[\w.-]+)\.js$/);
       if (m && MODS[m[1].replace(/\//g, '.')]) urls.push(base + 'js/' + m[1].replace(/\//g, '.') + '.json');
     });
+    /* the assistant: chrome.js adds ask.js after this may run, and ask.js loads ask-x.js only when it opens, so their
+       words were missing whenever the page was translated first (half a greeting in English, owner 2026-12-04) */
+    ['ask', 'ask-x'].forEach(function (n) { var u = base + 'js/' + n + '.json'; if (urls.indexOf(u) < 0) urls.push(u); });
     var NUM = /(^|[^A-Za-z{0-9])(\d[\d,]*(?:\.\d+)?)/g;
     function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
     function add(dict) {

@@ -80,6 +80,8 @@
   var chromeLang = null;
   function label(l) {
     chromeLang = l;
+    /* the menus' language, for what follows it (the assistant, assets/ask.js) */
+    if (window.EKCL !== l) { window.EKCL = l; try { window.dispatchEvent(new Event('ek-clang')); } catch (e) { } }
     var all = d.querySelectorAll('.ek-i'), i, v;
     for (i = 0; i < all.length; i++) { v = all[i].getAttribute('data-' + l); if (v != null && all[i].textContent !== v) all[i].textContent = v; }
     var ar = d.querySelectorAll('[data-a' + l + ']');
@@ -404,8 +406,8 @@
 
   /* the support assistant on every page — it used to live on the homepage alone */
   if (!window.__ekAsk && !d.querySelector('script[src*="/assets/ask.js"]')) {
-    var ac = d.createElement('link'); ac.rel = 'stylesheet'; ac.href = '/assets/ask.css?v=9'; d.head.appendChild(ac);
-    var as = d.createElement('script'); as.src = '/assets/ask.js?v=9'; as.defer = true; d.body.appendChild(as);
+    var ac = d.createElement('link'); ac.rel = 'stylesheet'; ac.href = '/assets/ask.css?v=10'; d.head.appendChild(ac);
+    var as = d.createElement('script'); as.src = '/assets/ask.js?v=10'; as.defer = true; d.body.appendChild(as);
   }
 
   /* the optional account: a visitor who signed in (in «فضای من») gets their saved data synced on every page.
