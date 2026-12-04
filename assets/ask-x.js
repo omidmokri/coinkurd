@@ -527,7 +527,8 @@
   function ago(ms) {
     if (!ms) return '';
     var m = Math.round((Date.now() - ms) / 60000);
-    return m < 2 ? W('همین الان', 'ئێستا', 'just now') : m < 120 ? W(m + ' دقیقه پیش', m + ' خولەک پێش', m + ' min ago') : W(Math.round(m / 60) + ' ساعت پیش', Math.round(m / 60) + ' کاتژمێر پێش', Math.round(m / 60) + ' h ago');
+    var mm = Number(m).toLocaleString(loc()), hh = Math.round(m / 60).toLocaleString(loc());
+    return m < 2 ? W('همین الان', 'ئێستا', 'just now') : m < 120 ? W(mm + ' دقیقه پیش', mm + ' خولەک پێش', m + ' min ago') : W(hh + ' ساعت پیش', hh + ' کاتژمێر پێش', Math.round(m / 60) + ' h ago');
   }
   function srcLine(p) { return "<div class='ax-src'>" + (p.src === 'binance' ? 'Binance · ' + ago(p.at) : W('دادهٔ سایت · ', 'داتای ماڵپەڕ · ', 'site data · ') + ago(p.at)) + '</div>'; }
   function priceAns(sym, cur) {
