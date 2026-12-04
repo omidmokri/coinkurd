@@ -404,9 +404,31 @@
           var order = [], re = esc(k).replace(/\\\{(\d+)\\\}/g, function (m, n) { order.push(+n); return '(.+?)'; });
           var lits = k.split(/\{\d+\}/).filter(function (x) { return x.trim(); });
           var lw = ((lits[0] || '').toLowerCase().match(/[a-z0-9$#%+.-]+/) || [''])[0];
-          try { (TB[lw] || (TB[lw] = [])).push([new RegExp('^' + re + '$'), dict[k], order, lits]); } catch (e) { }
+          /* a template with a long sentence around its {n} may take words there ("Last decision: {1} · {2}" with
+             "no change · 28 Oct 2026"); a short one ("{1} min ago") keeps to numbers, so it never swallows a label */
+          var loose = lits.join('').replace(/[^A-Za-z]/g, '').length >= 12;
+          try { (TB[lw] || (TB[lw] = [])).push([new RegExp('^' + re + '$'), dict[k], order, lits, loose]); } catch (e) { }
         }
       }
+    }
+    /* what a loose {n} may hold: a date or time ("4 Dec 2026 22:06", "30 min", "UTC+3"), kept as it is, or parts the
+       dictionary knows ("no change", "My device · UTC+0"), each put in the language; anything else and the template
+       is not used, so a sentence is never half translated */
+    var UNIT = /\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?|Mon|Tue|Wed|Thu|Fri|Sat|Sun|UTC|GMT|[AP]M|min|h|d|m|s)\b/g;
+    function dateish(x) { x = x.replace(/[\u2066-\u2069\u200e\u200f]/g, ''); return /\d/.test(x) && !/[A-Za-z]/.test(x.replace(UNIT, '')) && !/[·•|;]/.test(x); }
+    var DEEP = 0;
+    function slot(c) {
+      if (dateish(c)) return c;
+      if (DEEP) return null;
+      var ps = c.split(/(\s+[·•|]\s+)/), out = '';
+      DEEP++;
+      try {
+        for (var i = 0; i < ps.length; i++) {
+          var p = ps[i], q = p.trim(); if (i % 2 || !/[A-Za-z]{2}/.test(q) || dateish(q)) { out += p; continue; }
+          var x = look(q); if (x == null) return null; out += p.replace(q, x);
+        }
+      } finally { DEEP--; }
+      return out;
     }
     function fill(a, vals) { return a.replace(/\{(\d+)\}/g, function (m, i) { return vals[i - 1] != null ? vals[i - 1] : m; }); }
     function tryT(L, t) {
@@ -416,7 +438,7 @@
         if (!ok2) continue;
         /* a {n} stands for a number: a capture holding words or a separator means the template swallowed a joined
            label ("{1} min ago" once took "scanner: DELAYED · 46" for its number) */
-        var m = tp[0].exec(t); if (m) { var v = [], bad = false; for (var j = 0; j < tp[2].length; j++) { if (/[A-Za-z]{2}|[·•|;—]|: /.test(m[j + 1])) bad = true; v[tp[2][j] - 1] = m[j + 1]; } if (!bad) return fill(tp[1], v); }
+        var m = tp[0].exec(t); if (m) { var v = [], bad = false; for (var j = 0; j < tp[2].length; j++) { var c = m[j + 1]; if (/[A-Za-z]{2}|[·•|;—]|: /.test(c)) { c = tp[4] ? slot(c) : null; if (c == null) { bad = true; break; } } v[tp[2][j] - 1] = c; } if (!bad) return fill(tp[1], v); }
       }
       return null;
     }
@@ -428,7 +450,7 @@
       for (var w0 in ws) { var L = TB[w0]; if (L) { var r = tryT(L, t); if (r != null) return r; } }
       return null;
     }
-    var EDGE = /^[^A-Za-z0-9{$£€]+|[\s:·↗↓→←…~]+$/g;
+    var EDGE = /^[^A-Za-z0-9{$£€]+|[\s:·↗↓→←…~›»]+$/g;
     /* a label the page's scripts join from parts ("scanner: DELAYED · 46 min ago", "RSI overbought, Volume spike")
        has no entry of its own: each part is looked up alone, and the whole is used only when every part left in
        English is a ticker or a number, so a sentence is never half translated */
@@ -501,6 +523,10 @@
       /* for a script that joins a name to a number itself (the header's price chip: "Silver (per ounce) $31.20"): it asks for
          the name alone, since the joined text has no entry of its own */
       w.ekTr = function (t) { var r = tr(t); return r == null ? t : r; };
+      /* the language's tag for Intl dates and numbers: the site's own codes are not all standard ones */
+      w.ekLocale = { jp: 'ja', cn: 'zh-CN', tw: 'zh-TW', kr: 'ko', iw: 'he', gr: 'el', se: 'sv', cz: 'cs', br: 'pt-BR', cat: 'ca', bal: 'ur', kmr: 'ku', no: 'nb' }[CODE] || CODE;
+      /* scripts that drew before the dictionaries arrived (dates, units) draw again in the language */
+      setTimeout(function () { try { d.dispatchEvent(new Event('ek-tr-ready')); } catch (e) { } }, 0);
       function run() {
         walk(d.body); title(); fixdir(); globe(); de.classList.remove('ek-tr-wait');
         new MutationObserver(function (ms) {

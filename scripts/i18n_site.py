@@ -205,6 +205,17 @@ def corpus():
                 if path != hp and path.startswith(pre):
                     # only what the hub's data holds (the cards), not each child page's whole article
                     pages[hp] = pages[hp] | {k for k in ks if len(k) > 20 and all(x in raw for x in PH.split(k) if x.strip())}
+            # the data's own labels with an English text beside the Persian one (the filter buttons' group names)
+            def labels(o):
+                if isinstance(o, dict):
+                    if isinstance(o.get("en"), str) and isinstance(o.get("fa"), str) and 1 < len(o["en"]) <= 120:
+                        yield o["en"].strip()
+                    for v in o.values():
+                        yield from labels(v)
+                elif isinstance(o, list):
+                    for v in o:
+                        yield from labels(v)
+            pages[hp] = pages[hp] | set(labels(json.loads(raw)))
     from collections import Counter
     cnt = Counter(k for ks in pages.values() for k in ks)
     common = {k for k, c in cnt.items() if c >= max(3, len(pages) * 0.6)}
@@ -647,7 +658,7 @@ READY = int(os.environ.get("I18N_SITE_READY", "70"))   # a language is offered o
 # languages, none of them ever arrived: each gained a few strings a day while the site itself grew. The eighth
 # language reaches readers only if one of them is carried over the line at a time.
 SOONEST = float(os.environ.get("I18N_SITE_SOONEST", "0.7"))
-VER = "22"      # bump when assets/i18n.js changes, so readers get the new one
+VER = "23"      # bump when assets/i18n.js changes, so readers get the new one
 
 # the globe and the chosen language live in assets/i18n.js; this snippet only keeps a reader who has chosen a
 # language from seeing the English for a moment while it loads (the same trick the Arabic layer uses)

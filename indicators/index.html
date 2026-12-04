@@ -156,7 +156,7 @@ const IND_ID = window.IND_ID || null;
 let IND = null, KIND = null, SIG = null, LIVE = null, grp = '', sLim = 40;
 const tl = it => (it.t[lang] || it.t.en);
 const nm = id => (IND && IND.items.find(x => x.id === id) || {}).name || id;
-const dt = s => { try { return new Date(s).toLocaleString(lang === 'en' ? 'en-GB' : lang === 'ckb' ? 'ckb-IQ' : 'fa-IR', { year: '2-digit', month: 'short', day: 'numeric', hour: s.includes('T00:00:00') ? undefined : '2-digit', minute: s.includes('T00:00:00') ? undefined : '2-digit' }); } catch (e) { return s.slice(0, 10); } };
+const dt = s => { try { return new Date(s).toLocaleString(lang === 'en' ? (window.ekLocale || 'en-GB') : lang === 'ckb' ? 'ckb-IQ' : 'fa-IR', { year: '2-digit', month: 'short', day: 'numeric', hour: s.includes('T00:00:00') ? undefined : '2-digit', minute: s.includes('T00:00:00') ? undefined : '2-digit' }); } catch (e) { return s.slice(0, 10); } };
 const img = (it, big) => `/assets/tv-${it.tv}${big ? '' : '-sm'}.webp`;
 const phName = p => T('ph_' + PHN.indexOf(p)) || p;
 const stTxt = s => s.ind === 'kurdistani-style-cycle' ? `${phName(s.prev)} → <b>${phName(s.state)}</b>` : s.ind === 'kurdistani-power-law' ? `${T('zone_' + s.prev)} → <b>${T('zone_' + s.state)}</b>` : '';
@@ -207,7 +207,7 @@ function drawSpiral(c, sp, H = 330) {
   x.fillStyle = '#e8e8e8'; x.font = '11px Space Grotesk'; x.fillText('$' + fm(L[1], 0), lx + 9, ly + 4);
 }
 function liveCards(only) {
-  const pl = KIND && KIND.power_law, sc = KIND && KIND.style_cycle, sp = KIND && KIND.spiral, upd = KIND ? `<p class="disc">${T('upd')}: ${dt(KIND.updated_at)} · Coin Metrics · Binance</p>` : '';
+  const pl = KIND && KIND.power_law, sc = KIND && KIND.style_cycle, sp = KIND && KIND.spiral, upd = KIND ? `<p class="disc"><span>${T('upd')}</span>: ${dt(KIND.updated_at)} · <span translate="no">Coin Metrics · Binance</span></p>` : '';
   const out = [];
   if (pl && (!only || only === 'kurdistani-power-law')) out.push(`<div class="card lc"><h3>📈 ${T('plT')} <a class="bdg l" href="/indicators/kurdistani-power-law/">${T('det')}</a></h3>
     <div class="kv"><div><small>${T('fair')}</small><b>$${fm(pl.fair, 0)}</b></div><div><small>${T('price')}</small><b>$${fm(pl.price, 0)}</b></div><div><small>${T('dev')}</small><b>${sg(pl.dev_pct, 1)}</b></div><div><small>${T('zone')}</small><b style="font-family:inherit;font-size:.85rem">${T('zone_' + pl.zone)}</b></div></div>
@@ -292,7 +292,10 @@ async function miniChart(s) {
 /* ---------- live analysis window (outputs only — no indicator code ever reaches the browser) ---------- */
 const TFMS = { '1m': 6e4, '3m': 18e4, '5m': 3e5, '15m': 9e5, '30m': 18e5, '1h': 36e5, '2h': 72e5, '4h': 144e5, '6h': 216e5, '8h': 288e5, '12h': 432e5, '1D': 864e5, '1W': 6048e5 };
 const BIV = tf => ({ '1D': '1d', '1W': '1w', '1M': '1M' }[tf] || (TFMS[tf] ? tf : null));
-const ago = t => { const m = Math.max(0, (Date.now() - Date.parse(t)) / 6e4); return m < 60 ? `${Math.round(m)} ${T('lvMin')}` : m < 1440 ? `${Math.round(m / 60)} ${T('lvHr')}` : `${Math.round(m / 1440)} ${T('lvDay')}`; };
+const ago = t => { const m = Math.max(0, (Date.now() - Date.parse(t)) / 6e4);
+  /* a world language: "14 d ago" in its own words (i18n.js sets ekLocale; the joined English has no dictionary entry) */
+  if (lang === 'en' && window.ekLocale && window.Intl && Intl.RelativeTimeFormat) { try { const f = new Intl.RelativeTimeFormat(window.ekLocale, { style: 'short' }); return m < 60 ? f.format(-Math.round(m), 'minute') : m < 1440 ? f.format(-Math.round(m / 60), 'hour') : f.format(-Math.round(m / 1440), 'day'); } catch (e) { } }
+  return m < 60 ? `${Math.round(m)} ${T('lvMin')}` : m < 1440 ? `${Math.round(m / 60)} ${T('lvHr')}` : `${Math.round(m / 1440)} ${T('lvDay')}`; };
 const stale = s => Date.now() - Date.parse(s.t) > Math.max(3 * (TFMS[s.tf] || 36e5), 54e5);
 const dirOf = f => { const d = String(f.dir ?? f.side ?? f.signal ?? '').toLowerCase(); return ['long', 'buy', 'up', 'bull', 'bullish'].includes(d) ? 'long' : ['short', 'sell', 'down', 'bear', 'bearish'].includes(d) ? 'short' : d ? 'flat' : ''; };
 const fLab = k => { const v = T('f_' + k); if (v) return v; const m = /^tp(\d)$/.exec(k); return m ? 'TP' + m[1] : k; };
@@ -385,6 +388,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#mod').
 $('#sInd').onchange = () => { sLim = 40; renderSigs(); }; $('#sSide').onchange = () => { sLim = 40; renderSigs(); };
 let rT = 0; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => paintLive(), 200); });
 uiLang(render);
+document.addEventListener('ek-tr-ready', () => { try { render(); } catch (e) { } });   // dates and "ago" again, in the reader's language
 (async () => {
   [IND, KIND, SIG, LIVE] = await Promise.all([j('/data/indicators.json' + V()), j('/data/kind.json' + V()), j('/data/signals.json' + V()), j('/data/live.json' + V())]);
   setInterval(lvReload, 60000);
