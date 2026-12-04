@@ -35,7 +35,7 @@
     err: { fa: "نتوانستم نمایه را بخوانم. اینترنت را بررسی کنید یا بعداً دوباره امتحان کنید.", ckb: "نەمتوانی ئیندێکس بخوێنمەوە.", en: "I couldn't load the index. Check your connection and try again." },
     load: { fa: "یک لحظه…", ckb: "چرکەیەک…", en: "One moment…" },
     inBot: { fa: "همین بخش در ربات تلگرام", ckb: "هەمان بەش لە بۆتی تێلێگرام", en: "The same section in the Telegram bot" },
-    note: { fa: "قیمت‌ها از Binance و دادهٔ خود سایت؛ جواب‌ها توصیهٔ مالی نیست.", ckb: "نرخەکان لە Binance و داتای سایتەوەن؛ ئامۆژگاریی دارایی نییە.", en: "Prices from Binance and the site's own data; not financial advice." },
+    note: { fa: "قیمت‌ها از بایننس و دادهٔ خود سایت؛ توصیهٔ مالی نیست.", ckb: "نرخەکان لە Binance و داتای سایتەوەن؛ ئامۆژگاریی دارایی نییە.", en: "Prices from Binance and the site's own data; not financial advice." },
     sug: {
       fa: ["قیمت بیت‌کوین الان", "حد ضرر منطقی اتریوم", "سرمایه ۱۰۰۰ ریسک ۱٪ ورود ۱۰۰ حد ضرر ۹۵", "۲۵۰ × ۱۲ ÷ ۳", "بیشترین رشد امروز", "چطور هشدار قیمت بگذارم؟", "چه کارهایی بلدی؟"],
       ckb: ["نرخی بیتکۆین ئێستا", "حەدی زیانی ژیرانەی ئیتریۆم", "سەرمایە ١٠٠٠ ڕیسک ١٪ چوونە ١٠٠ حەدی زیان ٩٥", "٢٥٠ × ١٢ ÷ ٣", "چۆن ئاگاداریی نرخ دابنێم؟"],
@@ -217,7 +217,7 @@
     XL = new Promise(function (ok) {
       if (window.EKX) return ok(window.EKX);
       var sc = document.createElement("script");
-      sc.src = "/assets/ask-x.js?v=2"; sc.async = true;
+      sc.src = "/assets/ask-x.js?v=3"; sc.async = true;
       sc.onload = function () { ok(window.EKX || null); };
       sc.onerror = function () { XL = null; ok(null); };
       document.head.appendChild(sc);
