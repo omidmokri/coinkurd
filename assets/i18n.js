@@ -21,7 +21,11 @@
   var PATH = (window.EKLP && window.EKLP.src) || location.pathname, ENC = /^\/encyclopedia\//.test(PATH);
   var CODE = ls.get('ek_l') || '';
   var ON = !!CODE && !ENC && ls.get('ek_ar') !== '1';
-  var LANGS = null, ME = null, FLAGS = {}, KURD = {}, TOTAL = 0, FONTS = {}, LABELS = '';
+  var LANGS = null, ME = null, FLAGS = {}, KURD = {}, TOTAL = 0, FONTS = {}, LABELS = '', MODS = {};
+  /* the site's own apps wrap their page in translate="no" to keep the Arabic layer out (they have their own Arabic);
+     they have no text in these languages, so this layer does go into them -- scripts/i18n_ar.py OWN_IDS, the same list */
+  var OWN_ID = { 'ob-main': 1, ob: 1, 'mm-main': 1, mm: 1, 'wl-main': 1, wl: 1 }, OWN_CL = /(^|\s)(mm-toast|mm-tip|mm-modal|mm-menu|wl-mbox)(\s|$)/;
+  function own(e) { return OWN_ID[e.id] === 1 || OWN_CL.test(e.getAttribute('class') || ''); }
   /* The header's own language group, and nothing else. `.lsw` on /learn/, /glossary/, /library/ and /map/
      is those pages' own three-way switch for the lesson text (Kurdish, Persian, English); putting the globe
      there gave the reader two globes on one page and hid the Persian the switch exists to offer. */
@@ -337,6 +341,7 @@
     FLAGS = (j && j.flags) || {};
     KURD = (j && j.kurd) || {}; TOTAL = +(j && j.total) || 0;
     FONTS = (j && j.fonts) || {}; LABELS = (j && j.labels) || '';
+    ((j && j.js) || []).forEach(function (n) { MODS[n] = 1; });
     for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === CODE) ME = LANGS[i];
     if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
     if (ON && ME) translate();
@@ -356,9 +361,12 @@
     var page = PATH.replace(/index\.html$/, '').replace(/\.html$/, '');
     var base = '/i18n/' + CODE + '/';
     var urls = [base + 'common.json', base + 'page/' + key(page) + '.json'];
-    [].forEach.call(d.querySelectorAll('script[src^="/assets/"]'), function (s) {
-      var m = s.getAttribute('src').match(/^\/assets\/([\w.-]+)\.js/);
-      if (m && m[1] !== 'i18n' && m[1] !== 'ar') urls.push(base + 'js/' + m[1] + '.json');
+    [].forEach.call(d.querySelectorAll('script[src^="/"]'), function (s) {
+      var src = s.getAttribute('src').split('?')[0], m = src.match(/^\/assets\/([\w.-]+)\.js$/);
+      if (m) { if (m[1] !== 'i18n' && m[1] !== 'ar') urls.push(base + 'js/' + m[1] + '.json'); return; }
+      /* a script in a folder (/assets/obs/i18n.js, /battle/i18n.js): "assets.obs.i18n", when it has a dictionary */
+      m = src.match(/^\/((?:[\w-]+\/)+[\w.-]+)\.js$/);
+      if (m && MODS[m[1].replace(/\//g, '.')]) urls.push(base + 'js/' + m[1].replace(/\//g, '.') + '.json');
     });
     var NUM = /(^|[^A-Za-z{0-9])(\d[\d,]*(?:\.\d+)?)/g;
     function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
@@ -428,7 +436,7 @@
     function ok(el2) {
       for (var e = el2; e && e !== d.body; e = e.parentNode) {
         if (e.nodeType !== 1) continue;
-        if (SKIP[e.tagName] || e.hasAttribute('data-l') || e.classList.contains('ekw-panel') || e.getAttribute('translate') === 'no' || e.classList.contains('notranslate')) return false;
+        if (SKIP[e.tagName] || e.hasAttribute('data-l') || e.classList.contains('ekw-panel') || (e.getAttribute('translate') === 'no' && !own(e)) || e.classList.contains('notranslate')) return false;
         var lg = e.getAttribute('lang'); if (lg) return lg === 'en' || lg === CODE;
       }
       return true;

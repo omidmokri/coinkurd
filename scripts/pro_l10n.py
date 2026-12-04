@@ -78,6 +78,10 @@ FAIL_MAX = 3      # a string that failed its checks this many times stays in Eng
 FLOOR = 0.12                                          # the share of a day's cap the first run may already use
 DAILY = int(os.environ.get("PRO_L10N_DAILY", "80"))   # Gemini calls a quota day A KEY at most (the site's own steps come first)
 KEEP_RE = [(k, re.compile(r"(?<![A-Za-z0-9_])" + re.escape(k) + r"(?![A-Za-z0-9_])")) for k in sorted(KEEP, key=len, reverse=True)]
+# In the translation a kept name may take the language's own ending: "Entekhabs", "Telegrami", "Entekhab'ın",
+# "Coin_Kurdin" (Nordic, Finnish, Estonian and Turkish genitives). Asking for a word boundary after the name turned
+# down every such answer, and the market page text of Swedish, Norwegian, Danish and Finnish never got through (2026-12-04).
+KEEP_TR = {k: re.compile(r"(?<![A-Za-z0-9_])" + re.escape(k)) for k in KEEP}
 
 # the script a language is written in: a translated string must use it wherever the English has words to translate
 SCRIPT = {
@@ -236,7 +240,7 @@ def check(code, en, tr):
     if TAG.findall(en) != TAG.findall(tr):
         return "tags"
     for k, rx in KEEP_RE:
-        if rx.search(en) and not rx.search(tr):
+        if rx.search(en) and not KEEP_TR[k].search(tr):
             return "lost " + k
     if len(tr) > 4 * len(en) + 40:
         return "too long"
