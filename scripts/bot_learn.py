@@ -264,6 +264,9 @@ M = {
     "b_btc": {"fa": "⏳ درک بیت‌کوین: هاوینگ، قیف بازنشستگی و فیلم", "ckb": "⏳ تێگەیشتن لە بیتکۆین: هاڵڤینگ، قیفی خانەنشینی و فیلم",
               "kmr": "⏳ Têgihîştina Bitcoinê: halving û fîlm", "ar": "⏳ فهم البيتكوين: التنصيف وقمع التقاعد وفيلم",
               "en": "⏳ Understanding Bitcoin: halvings, retirement funnel, film"},
+    "b_games": {"fa": "🎮 بازی‌های آموزشی ترید (بدون پول واقعی)", "ckb": "🎮 یارییە فێرکارییەکانی ترەید (بێ پارەی ڕاستەقینە)",
+                "kmr": "🎮 Lîstikên fêrbûna bazirganiyê (bê pereyê rastîn)", "ar": "🎮 ألعاب تعليمية للتداول (بلا أموال حقيقية)",
+                "en": "🎮 Trading learning games (no real money)"},
     "b_kids": {"fa": "🧒 بیت‌کوین برای کودکان", "ckb": "🧒 بیتکۆین بۆ منداڵان",
                "kmr": "🧒 Bitcoin ji bo zarokan", "ar": "🧒 البيتكوين للأطفال",
                "en": "🧒 Bitcoin for Juniors"},
@@ -308,6 +311,7 @@ M = {
 def menu(lang):
     b = lambda k, d: {"text": L(M[k], lang), "callback_data": d}
     return L(M["head"], lang), [[{"text": L(M["b_btc"], lang), "url": SITE + "/bitcoin/"}],
+                                [{"text": L(M["b_games"], lang), "url": SITE + "/games/"}],
                                 [b("b_map", "lm:0")], [b("b_kids", "lk:0")], [b("b_lib", "ll:0")],
                                 [b("b_academy", "la:0")],
                                 [b("b_start", "ln:0")], [b("b_reg", "lg:all"), b("b_local", "lc:0")],
