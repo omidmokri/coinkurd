@@ -166,6 +166,7 @@ body{font-family:V,sans-serif;direction:rtl;-webkit-font-smoothing:antialiased;t
 .pill{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:23px;white-space:nowrap}
 .dot{width:12px;height:12px;border-radius:50%}
 .up{color:#22e08f}.down{color:#ff5470}
+.ic3{-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 96%)}
 """
 
 FIT_JS = """
@@ -245,7 +246,8 @@ h1{{margin-top:46px;font-weight:900;font-size:66px;line-height:1.28;letter-spaci
  filter:drop-shadow(0 10px 30px {a1}66);white-space:nowrap}}
 .unit{{font-weight:800;font-size:40px;margin-top:8px;color:#fff}}
 .cap{{font-weight:500;font-size:27px;line-height:1.55;color:rgba(255,255,255,.72);margin-top:16px;max-height:130px}}
-.ic{{position:absolute;left:22px;top:18px;width:150px;height:150px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}}
+.ic{{position:absolute;left:26px;top:26px;width:200px;height:200px;filter:drop-shadow(0 24px 34px rgba(0,0,0,.55))}}
+.glow{{position:absolute;left:-60px;top:-60px;width:380px;height:380px;border-radius:50%;background:radial-gradient({a2}55,transparent 65%)}}
 .mkt .hd{{justify-content:space-between}}
 .mkt img{{width:58px;height:58px}}
 .mkt .nm{{font-weight:800;font-size:26px}}
@@ -262,11 +264,11 @@ h1{{margin-top:46px;font-weight:900;font-size:66px;line-height:1.28;letter-spaci
     hero_html = ""
     if hero:
         n, u = _num_split(hero[0])
-        hero_html = (f'<div class="t hero"><img class="ic" src="{_data(topic_icon(c))}"><div class="lab">عدد کلیدی</div>'
+        hero_html = (f'<div class="t hero"><div class="glow"></div><img class="ic ic3" src="{_data(topic_icon(c))}"><div class="lab">عدد کلیدی</div>'
                      f'<div><div class="big" data-one="1" data-min="80">{e(n)}</div><div class="unit">{e(u)}</div>'
                      f'<div class="cap" data-fit="130" data-min="20">{e(hero[1])}</div></div></div>')
     else:
-        hero_html = (f'<div class="t hero"><img class="ic" src="{_data(topic_icon(c))}"><div class="lab">در یک نگاه</div>'
+        hero_html = (f'<div class="t hero"><div class="glow"></div><img class="ic ic3" src="{_data(topic_icon(c))}"><div class="lab">در یک نگاه</div>'
                      f'<div class="cap" style="font-size:34px;max-height:none;color:#fff" data-fit="420">{e(c.get("quick"))}</div></div>')
     mkt = ""
     if row and sp:
@@ -343,7 +345,7 @@ h1{{margin-top:18px;font-weight:900;font-size:76px;line-height:1.22;letter-spaci
         a, u = _num_split(n)
         nums += f'<div class="n"><b data-one="1" data-min="34">{e(a)}<small>{e(u)}</small></b><span>{e(cap)}</span></div>'
     body = f"""<div class="grain" style="opacity:.18;mix-blend-mode:multiply"></div>
-<div class="blob bleed"></div><div class="ring bleed"></div><img class="icon" src="{_data(topic_icon(c))}">
+<div class="blob bleed"></div><div class="ring bleed"></div><img class="icon ic3" src="{_data(topic_icon(c))}">
 <div class="wrap">
  <div class="mast row"><div class="t">COIN<em>_</em>KURD</div><div class="m">{e(c.get('badge'))}<br>{e(_date(mk))}</div></div>
  <div class="kick"><span class="k">{e(c.get('card_head') if not figs else 'گزارش ویژه')}</span>
@@ -404,7 +406,7 @@ h1{position:absolute;right:0;left:0;top:190px;font-weight:900;font-size:84px;lin
  <div class="top row">{_brand()}<span class="pill live"><span class="dot"></span>{e(c.get('badge'))}</span></div>
  <div class="ghost bleed">{e(_num_split(hero[0])[0] if hero else '!')}</div>
  <h1 data-fit="420" data-min="50">{e(c.get('title'))}</h1>
- <div class="panel">{hero_html}<div class="q" data-fit="{300}" data-min="22"><span class="k">در ۳ ثانیه</span>{e(c.get('quick'))}</div></div>
+ <div class="panel">{hero_html}<div class="q" data-fit="330" data-min="22"><span class="k">در ۳ ثانیه</span>{e(c.get('quick'))}</div></div>
  <div class="tape bleed">{tape}</div>
  <div class="foot row"><span>{e(_date(mk))}</span><span class="lat">@Coin_Kurd</span></div>
 </div>"""
@@ -491,8 +493,8 @@ body{background:#07080d;color:#fff}
 .badge{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 h1{margin-top:44px;font-weight:900;font-size:66px;line-height:1.26;text-align:center;max-height:250px}
 .k{margin-top:18px;text-align:center;font-weight:700;font-size:24px;color:rgba(255,255,255,.55)}
-.duel{position:absolute;left:0;right:0;top:500px;height:530px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.s{position:relative;border-radius:40px;padding:70px 40px 44px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.duel{position:absolute;left:0;right:0;top:500px;height:500px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.s{position:relative;border-radius:40px;padding:70px 40px 44px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center}
 .bull{background:linear-gradient(165deg,#0f5c43,#062a21 70%);box-shadow:inset 0 0 0 1px #2ef2a655,0 40px 90px -40px #2ef2a6}
 .bear{background:linear-gradient(195deg,#6b1426,#2a0710 70%);box-shadow:inset 0 0 0 1px #ff547055,0 40px 90px -40px #ff5470}
 .s:after{content:'';position:absolute;width:420px;height:420px;border-radius:50%;top:-200px;filter:blur(20px);opacity:.5}
