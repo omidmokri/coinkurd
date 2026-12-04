@@ -19,7 +19,7 @@ OUT = os.environ.get("IND2_OUT") or os.path.join(ROOT, "assets", "pro")   # IND2
 LANGS = ("en", "fa", "ckb", "ar")
 LIC = {"M": "MPL-2.0", "C": "CC BY-NC-SA 4.0"}
 OPEN = {"en": "open source", "fa": "متن‌باز", "ckb": "سەرچاوە کراوە", "ar": "مفتوح المصدر"}
-CATS = ["trend", "ma", "mom", "vol", "vola", "sr", "cycle", "sig", "pat", "btc"]
+CATS = ["trend", "ma", "mom", "vol", "vola", "sr", "cycle", "sig", "pat", "stat", "btc"]
 # the 22 community scripts that were already on the page, with their style, merged into the order by popularity
 OLD = [("sqz", "mom"), ("wt", "mom"), ("ut", "sig"), ("halft", "trend"), ("ce", "trend"), ("ssl", "trend"), ("alpha", "trend"),
        ("qqe", "mom"), ("nwe", "vola"), ("vixfix", "vola"), ("rf", "trend"), ("hull", "ma"), ("zlsma", "ma"), ("tdi", "mom"),
@@ -27,15 +27,26 @@ OLD = [("sqz", "mom"), ("wt", "mom"), ("ut", "sig"), ("halft", "trend"), ("ce", 
 
 
 def rows():
-    out = []
-    for ln in open(os.path.join(SRC, "list.txt"), encoding="utf-8"):
-        ln = ln.strip()
-        if not ln or ln.startswith("#"):
-            continue
-        i, name, author, lic, cat = ln.split("|")
-        assert cat in CATS, (i, cat)
-        out.append({"id": i, "name": name, "author": author, "lic": lic, "cat": cat})
-    return out
+    """list.txt (the first 300, in order), then the later batches' listNN.txt (id|name|author|licence|style|score),
+    merged and ordered by their estimated popularity score (higher first; ties keep the batch order)"""
+    def read(f, scored):
+        out = []
+        for ln in open(f, encoding="utf-8"):
+            ln = ln.strip()
+            if not ln or ln.startswith("#"):
+                continue
+            c = ln.split("|")
+            i, name, author, lic, cat = c[:5]
+            assert cat in CATS, (i, cat)
+            assert lic in ("M", "C", "O", "B", "P"), (i, lic)
+            out.append({"id": i, "name": name, "author": author, "lic": lic, "cat": cat, "score": float(c[5]) if scored else 0})
+        return out
+    out = read(os.path.join(SRC, "list.txt"), False)
+    later = []
+    for f in sorted(glob.glob(os.path.join(SRC, "list[0-9][0-9].txt"))):
+        later += read(f, True)
+    later = [r for _, r in sorted(enumerate(later), key=lambda t: (-t[1]["score"], t[0]))]
+    return out + later
 
 
 def who(r):
@@ -123,7 +134,8 @@ def main():
           "sr": ("Levels & structure", "سطوح و ساختار", "ئاستەکان و پێکهاتە", "المستويات والبنية"),
           "cycle": ("Cycles (Ehlers)", "سیکل‌ها (اهلرز)", "سووڕەکان (ئێلەرز)", "الدورات (إيلرز)"),
           "sig": ("Buy/sell signals", "سیگنال خرید و فروش", "ئاماژەی کڕین و فرۆشتن", "إشارات الشراء والبيع"),
-          "pat": ("Candle patterns", "الگوهای کندلی", "شێوازی مۆمەکان", "أنماط الشموع"), "btc": ("Bitcoin cycle", "چرخهٔ بیت‌کوین", "سووڕی بیتکۆین", "دورة البيتكوين")}
+          "pat": ("Candle patterns", "الگوهای کندلی", "شێوازی مۆمەکان", "أنماط الشموع"),
+          "stat": ("Statistics", "آماری", "ئاماری", "إحصائية"), "btc": ("Bitcoin cycle", "چرخهٔ بیت‌کوین", "سووڕی بیتکۆین", "دورة البيتكوين")}
     for c, t in CN.items():
         for lg, v in zip(LANGS, t):
             S[lg]["ccat_" + c] = v
