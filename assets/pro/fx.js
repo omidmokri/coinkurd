@@ -39,12 +39,12 @@
     });
     return r;
   }
-  var ST = sane(S ? S.get(KEY, null) : null);
+  var ST = sane(S ? S.get(KEY, null) : null), MOVED = null;
   /* a dollar-or-tether choice made elsewhere on the site (the menu's USD | USDT, chrome.js ekUnit) moves a chart that
      shows either of the two; any other currency the visitor picked here stays */
   try {
     var SU = localStorage.getItem('ek_unit');
-    if ((SU === 'USD' || SU === 'USDT') && (ST.c === 'USD' || ST.c === 'USN')) ST.c = SU === 'USD' ? 'USN' : 'USD';
+    if ((SU === 'USD' || SU === 'USDT') && (ST.c === 'USD' || ST.c === 'USN')) { var su = SU === 'USD' ? 'USN' : 'USD'; if (su !== ST.c) MOVED = su; ST.c = su; }
   } catch (e) { }
   function save() { if (S) S.set(KEY, ST); }
   function tell(what, code) { LISTENERS.slice().forEach(function (f) { try { f(what, code); } catch (e) { if (window.console) console.error(e); } }); }
@@ -222,6 +222,8 @@
     /* the code a symbol ends with for this currency (BTC_EUR, BTC_USD): the real dollar's picker code USN is USD there */
     pv: pv,
     sq: function (code) { return code === 'USN' ? 'USD' : code; },
+    /* the currency the site's USD | USDT choice moved this page to on load (null when it stayed): saved charts follow it */
+    moved: function () { return MOVED; },
     own: function (code) { var o = ST.own[code]; return o ? { v: o.v, per: o.per, at: o.at } : null; },
     ownVal: ownVal,
     setOwn: function (code, v, per) {
