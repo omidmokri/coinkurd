@@ -1464,6 +1464,8 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
   if (!ONLY || ONLY === 'cd' || ONLY === 'odm') for (const [vw, vh, lang] of [[1280, 860, 'en'], [390, 800, 'fa']]) {
     const { page, ctx } = await newPage(vw, vh, lang);
     const tag = `odm ${lang} ${vw}`, e0 = errors.length;
+    /* these checks cover every field, the tools and the book's ideas, so they run in the Full view (the Simple one is checked in odm2) */
+    await page.evaluate(() => localStorage.setItem('ek_pro_odmui', JSON.stringify({ full: true })));
     const btn = k => page.evaluate(k => { const t = PRO.app.T(k), b = [...document.querySelectorAll('.pm-odact button, .pm-odsec button, .pm-odm button')].find(x => x.textContent.trim() === t || x.textContent.trim() === '+ ' + t); if (!b) return false; b.click(); return true; }, k);
     const open = async () => { if (vw < 600) await page.evaluate(() => document.querySelector('#pm-odm').click()); else await page.click('#pm-odm'); await page.waitForSelector('.pm-odm', { timeout: 5000 }); await page.waitForTimeout(200); };
     await open();
@@ -2194,6 +2196,7 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
   if (!ONLY || ONLY === 'cd' || ONLY === 'odm' || ONLY === 'odh') for (const [vw, vh, lang] of [[1280, 860, 'en'], [1024, 768, 'fa'], [900, 800, 'ar'], [390, 800, 'ckb'], [390, 800, 'ar']]) {
     const { page, ctx } = await newPage(vw, vh, lang);
     const tag = `odm help ${lang} ${vw}`, e0 = errors.length;
+    await page.evaluate(() => localStorage.setItem('ek_pro_odmui', JSON.stringify({ full: true })));
     await page.evaluate(() => { localStorage.removeItem('ek_pro_odm'); document.querySelector('#pm-odm').click(); });
     await page.waitForSelector('.pm-odm .pm-odt', { timeout: 8000 }).catch(() => { });
     await page.waitForTimeout(300);
