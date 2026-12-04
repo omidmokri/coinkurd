@@ -2389,6 +2389,61 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     await ctx.close();
   }
 
+  /* the blind challenge: a random coin and stretch from the site's price store, name/dates/price level hidden, trades
+     on the replay's practice account, then the reveal names the coin and compares the result with buy and hold */
+  if (!ONLY || ONLY === 'cd' || ONLY === 'blind') for (const [vw, vh, lang] of [[1280, 860, 'en'], [390, 800, 'fa']]) {
+    const { page, ctx } = await newPage(vw, vh, lang);
+    const tag = `blind challenge ${lang} ${vw}`, H4 = 14400, now = Math.floor(Date.now() / 1000), last = Math.floor(now / H4) * H4 - 10 * H4, first = last - 3000 * H4;
+    const row = t => { const b = bar('SOLUSDT', t, H4); return [t, +b[1], +b[2], +b[3], +b[4], +b[5], +b[9]]; };
+    await page.route(/\/data\/ohlc\//, r => {
+      const u = new URL(r.request().url()), m = /\/data\/ohlc\/(.+)$/.exec(u.pathname)[1];
+      if (m === 'index.json') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ t: new Date().toISOString(), tf: ['4h'], s: { SOL: { '4h': [first, last, 3001] } } }) });
+      const c = /^SOL\/4h\/(\d{4})\.json$/.exec(m); if (!c) return r.fulfill({ status: 404, body: '[]' });
+      const y0 = Date.UTC(+c[1], 0, 1) / 1000, y1 = Date.UTC(+c[1] + 1, 0, 1) / 1000, rows = [];
+      for (let t = Math.max(first, Math.ceil(y0 / H4) * H4); t < y1 && t <= last; t += H4) rows.push(row(t));
+      r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(rows) });
+    });
+    await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('ek_pro') || '{}'); s.charts = [{ sym: 'BTC', tf: '4h', type: 'candle' }]; s.active = 0; s.layout = '1'; localStorage.setItem('ek_pro', JSON.stringify(s)); localStorage.removeItem('ek_pro_odtour'); localStorage.setItem('ek_pro_odtour', '1'); });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => { const c = PRO.app && PRO.app.cells()[0]; return c && c.disp.length > 200 && c.feed && c.feed.state !== 'load'; }, null, { timeout: 20000 });
+    await page.click('#pm-rep'); await page.waitForSelector('.pm-repbar [data-a="blind"]');
+    await page.click('.pm-repbar [data-a="blind"]');
+    const on = await page.waitForFunction(() => { const c = PRO.app.cells()[0]; return c.blind && c.replay && document.querySelector('.pm-repbar .pm-blbar'); }, null, { timeout: 20000 }).then(() => true, () => false);
+    const s1 = await page.evaluate(() => {
+      const c = PRO.app.cells()[0], b = c.blind, R = c.replay, l1 = c.el.querySelector('.pm-l1').textContent, rb = document.querySelector('.pm-repbar'), rr = rb.getBoundingClientRect();
+      return { l1, sym: b.sym, i0: b.i0, i: R.i, c0: c.bars[b.i0].c, ts: c.chart.options().timeScale.visible, bar: rb.textContent, hasDate: /20\d\d/.test(rb.textContent), fits: rr.left >= 0 && rr.right <= innerWidth + 1,
+        ratio: c.bars[b.i0 + 3].c / c.bars[b.i0].c, real: b.real[b.i0 + 3].c / b.real[b.i0].c, sync: !!rb.querySelector('[data-a="sync"],[data-a="iv"],[data-a="pick"]') };
+    });
+    ok(`${tag}: the challenge hides the coin, the dates and the price level (start = 100) and keeps the real percent moves`,
+      on && !/SOL|BTC/.test(s1.l1) && /🙈/.test(s1.l1) && s1.ts === false && Math.abs(s1.c0 - 100) < 1e-9 && Math.abs(s1.ratio - s1.real) < 1e-12 && !s1.hasDate && !s1.sync && s1.i === s1.i0, JSON.stringify(s1));
+    ok(`${tag}: the replay bar fits the screen`, s1.fits, JSON.stringify(s1));
+    await shot(page, `91_blind_${lang}_${vw}`);
+    await page.click('.pm-repbar [data-a="buy"]');
+    for (let k = 0; k < 6; k++) await page.click('.pm-repbar [data-a="fwd"]');
+    const bar6 = await page.evaluate(() => document.querySelector('.pm-repbar .pm-blbar').textContent);
+    await page.click('.pm-repbar .pm-rblind[data-a="reveal"]');
+    await page.waitForSelector('.pm-blr');
+    const s2 = await page.evaluate(() => {
+      const c = PRO.app.cells()[0], b = c.blind, m = document.querySelector('.pm-blr'), box = m.closest('.pm-mbox').getBoundingClientRect(), H = JSON.parse(localStorage.getItem('ek_pro_blind') || '[]');
+      const hold = (b.real[b.i0 + 6].c / b.real[b.i0].c - 1) * 100;
+      return { txt: m.textContent, hold, rec: H[0], n: H.length, fits: box.left >= 0 && box.right <= innerWidth + 1 && box.top >= 0 };
+    });
+    ok(`${tag}: after 6 bars the bar counts them, and Reveal names the coin with the real buy-and-hold percent and the trade`,
+      /6/.test(bar6) && /SOL/.test(s2.txt) && s2.n === 1 && s2.rec.s === 'SOL' && s2.rec.n === 1 && s2.rec.bars === 6 && Math.abs(s2.rec.h - s2.hold) < 0.006 && s2.txt.includes((s2.hold >= 0 ? '+' : '') + s2.hold.toFixed(2) + '%') && s2.fits, JSON.stringify({ bar6, s2 }));
+    await shot(page, `91_blind_reveal_${lang}_${vw}`);
+    await page.click('.pm-blr [data-a="done"]');
+    const s3 = await page.waitForFunction(() => { const c = PRO.app.cells()[0]; return !c.blind && !c.replay && c.chart.options().timeScale.visible === true && /BTC/.test(c.el.querySelector('.pm-l1').textContent) ? { n: c.disp.length, last: c.disp[c.disp.length - 1].c, live: c.feed.bars[c.feed.bars.length - 1].c } : null; }, null, { timeout: 8000 }).then(h => h.jsonValue(), () => null);
+    ok(`${tag}: Back to my chart restores the live BTC chart with its dates`, !!s3 && s3.last === s3.live && s3.n > 200, JSON.stringify(s3));
+    await page.click('#pm-rep'); await page.click('.pm-repbar [data-a="blind"]');
+    await page.waitForFunction(() => PRO.app.cells()[0].blind, null, { timeout: 20000 });
+    await page.click('.pm-repbar .pm-rblind[data-a="reveal"]'); await page.waitForSelector('.pm-blr');
+    await page.click('.pm-blr [data-a="stay"]');
+    const s4 = await page.waitForFunction(() => { const c = PRO.app.cells()[0]; return !c.blind && c.cfg.sym === 'SOL' && c.cfg.tf === '4h' && c.disp.length > 50 ? { sym: c.cfg.sym, ts: c.chart.options().timeScale.visible } : null; }, null, { timeout: 15000 }).then(h => h.jsonValue(), () => null);
+    const nrec = await page.evaluate(() => JSON.parse(localStorage.getItem('ek_pro_blind') || '[]').length);
+    ok(`${tag}: Open the real chart shows SOL 4h, and a challenge with no trades is kept in the record too`, !!s4 && s4.ts === true && nrec === 2, JSON.stringify({ s4, nrec }));
+    await ctx.close();
+  }
+
   if (!ONLY) {
     const ctx = await browser.newContext({ viewport: { width: 1000, height: 700 }, serviceWorkers: 'block' }); const page = await ctx.newPage();
     page.on('pageerror', e => errors.push('[offline] ' + e.message));
