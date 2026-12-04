@@ -84,8 +84,12 @@ def gem(prompt, as_json=True, tools=None, think="low", max_tokens=16384, tempera
     for m in (models or MODELS):
         if time.time() > DEADLINE:
             raise RuntimeError("the run's time is up")
+        fails = 0                                          # 5xx and timeouts in a row: the model itself is overloaded
+        shown = False
         for rnd in range(2):
             busy = 0
+            if fails >= 4:
+                break
             start = _used["calls"] % len(ks)
             for k in ks[start:] + ks[:start]:
                 fp = ai._kid(k)
@@ -110,6 +114,7 @@ def gem(prompt, as_json=True, tools=None, think="low", max_tokens=16384, tempera
                                           json=body, timeout=timeout)
                     except requests.RequestException as ex:
                         last_err = f"{m}/{fp}: {type(ex).__name__}"
+                        fails += 1
                         r = None
                         break
                     if r.status_code == 400 and "thinking" in r.text.lower() and "thinkingConfig" in body["generationConfig"]:
@@ -119,6 +124,8 @@ def gem(prompt, as_json=True, tools=None, think="low", max_tokens=16384, tempera
                 else:
                     continue
                 if r is None:
+                    if fails >= 4:
+                        break
                     continue
                 if r.status_code == 404:                    # this model is not offered to this key
                     _dead.add((fp, m))
@@ -131,10 +138,17 @@ def gem(prompt, as_json=True, tools=None, think="low", max_tokens=16384, tempera
                     else:
                         busy += 1
                         last_err = f"{m}/{fp}: per-minute limit"
+                    if not shown:                           # which quota it was (names only, never the key)
+                        shown = True
+                        print(f"  {m}: 429 quota {quota_names(r)}")
                     continue
                 if r.status_code in (500, 502, 503, 504):
                     last_err = f"{m}/{fp}: {r.status_code}"
+                    fails += 1
+                    if fails >= 4:
+                        break
                     continue
+                fails = 0
                 if r.status_code in (400, 401, 403):
                     _dead.add((fp, m))
                     last_err = f"{m}/{fp}: {r.status_code} {r.text[:160]}"
@@ -158,11 +172,22 @@ def gem(prompt, as_json=True, tools=None, think="low", max_tokens=16384, tempera
                 except json.JSONDecodeError:
                     last_err = f"{m}/{fp}: invalid JSON ({cand.get('finishReason')}, {len(t)} chars)"
                     continue
-            if not busy:
+            if not busy or fails >= 4:
                 break
-            time.sleep(20)
+            time.sleep(35)
         print(f"  model {m} gave no answer ({last_err}); trying the next")
     raise RuntimeError(f"no model answered: {last_err}")
+
+
+def quota_names(r):
+    try:
+        out = []
+        for d in (r.json().get("error") or {}).get("details") or []:
+            for v in d.get("violations") or []:
+                out.append(str(v.get("quotaId") or v.get("quotaMetric") or "")[:80])
+        return ", ".join(dict.fromkeys(x for x in out if x)) or "?"
+    except Exception:  # noqa: BLE001
+        return "?"
 
 
 # --------------------------------------------------------------------------------------------- helpers
@@ -422,10 +447,14 @@ def grounded(question, today):
     prompt = (f"Today is {today}. Using Google Search, write a short factual brief (6-10 bullet points, each with dates and "
               f"exact figures where relevant, newest facts first) answering: {question}\n"
               "Only state what the search results say. No forecasts, no advice.")
+    if _used.get("no_ground"):
+        return []
     try:
-        text, raw = gem(prompt, as_json=False, tools=[{"google_search": {}}], think="low", max_tokens=4096)
+        text, raw = gem(prompt, as_json=False, tools=[{"google_search": {}}], think="low", max_tokens=4096,
+                        models=MODELS[:3])
     except RuntimeError as ex:
-        print("grounding failed:", ex)
+        print("grounding failed:", ex, "- no more searches this run")
+        _used["no_ground"] = True
         return []
     meta = ((raw.get("candidates") or [{}])[0]).get("groundingMetadata") or {}
     chunks = meta.get("groundingChunks") or []
@@ -619,8 +648,8 @@ def verify(a, by_id):
     for _, b in items:
         b["c"] = [c for c in dict.fromkeys(b.get("c") or []) if c in by_id]
     verdicts = {}
-    for start in range(0, len(items), 14):
-        batch = items[start:start + 14]
+    for start in range(0, len(items), 25):
+        batch = items[start:start + 25]
         payload = []
         for j, (_, b) in enumerate(batch, start):
             payload.append({"i": j, "text": text_of(b),
