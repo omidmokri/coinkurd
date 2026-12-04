@@ -281,6 +281,9 @@ NAV = [
          L("سنجش، تحلیل رفتار، ژورنال و مغز سه‌بعدی", "پێوان، شیکاری ڕەفتار، ژۆرناڵ و مێشکی سێ‌ڕەهەندی", "Assessment, behaviour analysis, journal and a 3D brain")),
         ("/academy/lab/", "flask", L("آزمایشگاه آکادمی", "تاقیگەی ئەکادیمیا", "Academy lab"),
          L("شبیه‌ساز معامله، بک‌تست و ماشین‌حساب‌ها", "سیمولەیتەری مامەڵە، باکتێست و ژمێرەرەکان", "Paper trading, backtests and calculators")),
+        ("/games/", "cap", L("بازی‌های آموزشی ترید", "یارییە فێرکارییەکانی ترەید", "Trading learning games"),
+         L("ریسک، اندازهٔ پوزیشن و هزینه‌ها را با بازی و بدون پول واقعی یاد بگیر", "مەترسی، قەبارەی پۆزیشن و تێچوون بە یاری و بەبێ پارەی ڕاستەقینە فێربە",
+           "Learn risk, position size and costs by playing, with no real money")),
         ("/learn/", "cap", L("مسیر یادگیری", "ڕێڕەوی فێربوون", "Learning path"),
          L("از مبتدی تا پیشرفته، همراه آزمون", "لە سەرەتاییەوە تا پێشکەوتوو، لەگەڵ تاقیکردنەوە", "Beginner to advanced, with quizzes")),
         ("/glossary/", "book", L("واژه‌نامه", "فەرهەنگ", "Glossary"),
@@ -566,7 +569,7 @@ CSP = ("default-src 'self'; "
        "https://api.entekhab.net "     # the optional account (sign-in + sync): cloudflare/account, switched on in assets/account/config.js
        
        "https://dashboard-api.tgju.org https://api.tgju.org https://call2.tgju.org https://call3.tgju.org https://call4.tgju.org; "
-       "frame-src https://*.tradingview.com https://*.tradingview-widget.com; "
+       "frame-src 'self' https://*.tradingview.com https://*.tradingview-widget.com; "   # 'self': the games on /games/ (games/<name>/)
        "worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; "
        "upgrade-insecure-requests")
 CSP_META = f'<meta http-equiv="Content-Security-Policy" content="{CSP}">' + UI2_TAG
