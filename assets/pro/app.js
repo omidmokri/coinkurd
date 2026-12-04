@@ -2185,6 +2185,8 @@
   function swapSym(sym, to) {
     var In = P.inst(sym); if (!In) return sym;
     if (In.kind === 'irt' || In.kind === 'fiat') return to === 'USD' ? In.base : to === 'IRT' ? In.base + '_IRT' : In.base + '_' + P.fx.sq(to);
+    /* choosing the real dollar moves a USDT chart to the same coin in dollars (BTC → BTC/USD); other currencies leave USDT charts as they are */
+    if (In.kind === 'usdt' && to === 'USN') return In.base + '_USD';
     if (In.kind === 'fxr') return to === 'USD' ? 'BTC' : to === 'IRT' ? 'IR_USDT' : 'USDT_' + P.fx.sq(to);
     return sym;
   }

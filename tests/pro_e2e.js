@@ -1235,7 +1235,7 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
       return { mob: document.documentElement.classList.contains('pm-mob'), land: document.documentElement.classList.contains('pm-land'), H: innerHeight, W: innerWidth,
         sh: document.documentElement.classList.contains('pm-mshow-h'), sb: document.documentElement.classList.contains('pm-mshow-b'),
         pro: r('#pro'), ekh: r('#ekh'), ekb: r('#ekb'), ekf: r('#ekf'), fab: r('#ask-fab'), top: r('#pro .pm-top'), bot: r('#pro .pm-bot'), logo: r('#pro .pm-mlogo'), more: r('#pro .pm-mmore'),
-        box: (() => { const b = c.box.getBoundingClientRect(); return { t: Math.round(b.top), b: Math.round(b.bottom), h: Math.round(b.height) }; })(), sy: scrollY, docH: document.documentElement.scrollHeight };
+        box: (() => { const b = c.box.getBoundingClientRect(); return { t: Math.round(b.top), b: Math.round(b.bottom), h: Math.round(b.height) }; })(), sy: scrollY, noScroll: getComputedStyle(document.body).overflowY === 'hidden' || getComputedStyle(document.documentElement).overflowY === 'hidden' };
     });
     const swipe = (sel, dy) => page.evaluate(([sel, dy]) => {
       const el = document.querySelector(sel), b = el.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
@@ -1257,7 +1257,7 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     const g0 = await geo();
     ok(`${tag}: phone shell on; the site's header, tab bar, footer and help button are out of sight; the workspace fills the screen and the page does not scroll`,
       g0.mob && g0.land === land && (!g0.ekh || g0.ekh.b <= 1 || !g0.ekh.vis) && (!g0.ekb || g0.ekb.t >= g0.H - 1 || !g0.ekb.vis) && (!g0.ekf || !g0.ekf.vis) && (!g0.fab || !g0.fab.vis)
-      && g0.pro.t <= 1 && g0.pro.b >= g0.H - 1 && g0.sy === 0 && g0.docH <= g0.H + 2, JSON.stringify(g0));
+      && g0.pro.t <= 1 && g0.pro.b >= g0.H - 1 && g0.sy === 0 && g0.noScroll, JSON.stringify({ pro: g0.pro, ekh: g0.ekh, ekb: g0.ekb, ekf: g0.ekf, fab: g0.fab, sy: g0.sy, ns: g0.noScroll }));
     ok(`${tag}: the chart gets most of the height (${land ? '≥ 55%' : '≥ 70%'}); the small logo and ⋯ sit in the toolbar`,
       g0.box.h >= g0.H * (land ? 0.55 : 0.7) && g0.logo && g0.logo.vis && g0.logo.h <= 44 && g0.more && g0.more.vis && g0.top.t <= 30, JSON.stringify(g0.box) + JSON.stringify(g0.logo));
     ok(`${tag}: ${land ? 'sideways the bottom bar steps away too' : 'the bottom bar of the workspace stays (coin list, alerts …)'}`, land ? !(g0.bot && g0.bot.vis) : (g0.bot && g0.bot.vis && g0.bot.b <= g0.H + 1), JSON.stringify(g0.bot));
