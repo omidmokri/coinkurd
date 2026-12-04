@@ -320,6 +320,14 @@ def custom_emoji_map():
             if em and cid:
                 m.setdefault(em, cid)
                 m.setdefault(em.replace("\ufe0f", ""), cid)
+        if not r.get("ok") and r.get("error_code") == 400 and not _CE.get("made") and ADMIN_IDS:
+            _CE["made"] = True                     # the set is not there yet: the bot makes it once, for the owner
+            name = PK.make(_post_with_retry, min(ADMIN_IDS), BOT_USERNAME, "emoji", "coinkurd_emoji",
+                           PK.TITLE_E, "custom_emoji")
+            log.info("custom emoji: set %s", "made" if name else "could not be made")
+            if name:
+                _CE["at"] = 0
+                return custom_emoji_map()
         _CE["map"] = m
         log.info("custom emoji: %d in the set%s", len(m), "" if r.get("ok") else f" ({r.get('description') or 'no answer'})")
     return _CE["map"] or {}
