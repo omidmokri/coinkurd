@@ -517,14 +517,13 @@ Rules, all strict:
 7. Use at least 8 different sources if the list allows, including the papers.
 
 Answer as JSON:
-{{"title": "final English title (max 90 chars)",
-  "dek": "one sentence (max 200 chars)",
+{{"title": "final English title (max 90 chars), no numbers",
+  "dek": "one sentence on what the reader will learn (max 200 chars), no numbers and no claims of fact",
   "sections": [{{"h": "heading", "kind": "context|concept|evidence|practice|example|risks",
                  "blocks": [{{"t": "paragraph text, 2-5 sentences", "type": "p|li|tip|warn", "c": ["S3", "S7"]}}]}}],
   "checklist": [{{"t": "one practical step", "c": []}}],
   "mistakes": [{{"t": "a common mistake and why it hurts", "c": []}}],
-  "terms": [{{"term": "key term", "def": "one-sentence definition", "c": ["S2"]}}],
-  "takeaways": ["3 to 4 one-sentence key points (no new facts)"]}}
+  "terms": [{{"term": "key term", "def": "one-sentence definition", "c": ["S2"]}}]}}
 Use "li" for list items (consecutive li blocks form a list), "tip" for a highlighted practical tip, "warn" for a risk warning.
 Aim for 1,400 to 2,000 words in total."""
     a, _ = gem(prompt, think="high", temperature=0.5, max_tokens=24000)
@@ -685,8 +684,8 @@ def renumber(a, by_id):
 
 # --------------------------------------------------------------------------------------------- 6. translate
 def strings_of(a):
-    out = {"title": a["title"], "dek": a["dek"], "sections": [], "checklist": [], "mistakes": [], "terms": [],
-           "takeaways": a.get("takeaways") or []}
+    out = {"title": a["title"], "dek": a["dek"], "sections": [], "checklist": [], "mistakes": [],
+           "terms": []}
     for s in a["sections"]:
         out["sections"].append({"h": s["h"], "t": [b["t"] for b in s["blocks"]]})
     out["checklist"] = [b["t"] for b in a.get("checklist") or []]
@@ -794,6 +793,10 @@ def one(outdir, ctx, today, past):
     print("verifying…")
     report = verify(a, by_id)
     print("  verification:", report)
+    for k in ("title", "dek"):
+        ok, bad = numbers_ok(a.get(k) or "", [s["excerpt"] for s in sources])
+        if not ok or not (a.get(k) or "").strip():
+            raise RuntimeError(f"the {k} carries a figure no source gives ({bad}); not published")
     words = sum(len(text_of(b).split()) for _, b in blocks_of(a))
     if words < 700 or len(a["sections"]) < 3:
         raise RuntimeError(f"too little survived verification ({words} words); not published")
@@ -808,7 +811,6 @@ def one(outdir, ctx, today, past):
     art = {
         "slug": slug, "date": today, "created_at": iso(now()), "cat": p["cat"], "level": p.get("level"),
         "markets": [m for m in p.get("markets") or [] if isinstance(m, str)][:6],
-        "why_now": p.get("why_now"),
         "snapshot": [m for m in ctx["markets"] if m["id"] in {str(x).upper() for x in p.get("markets") or []}][:6],
         "cites": {"sections": [[b["c"] for b in s["blocks"]] for s in a["sections"]],
                   "types": [[b.get("type", "p") for b in s["blocks"]] for s in a["sections"]],
