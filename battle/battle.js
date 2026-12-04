@@ -804,108 +804,174 @@ const FX={K:1,PCAP:420,PJ:[],EX:[],MZ:[],air:[],lights:[],
 /* ======================= the cinema camera ======================= */
 /* Cut like a war film. While nothing big happens a reel runs through acts: the theatre from the air; the armies (a crane up from a
    squad, a dolly along the line, a push in on a tank); the yard and the road (a hull out of the motor pool and through the gate); the
-   front up close (a long lens across no-man's land, over a soldier's shoulder); the sea (alongside a destroyer, over a carrier's deck);
-   the sky (behind a recon drone, a satellite). Anything big cuts in at once with its own sequence: who fires, what flies, the hit in
-   slow motion, what is left. Shots cut, they do not drift; each one moves, and every frame keeps the camera above the ground and the
-   sea and out of buildings, trees, hulls and men. */
-const CINE={q:[],shot:null,t0:0,act:0,lift:0,step:0,poleL:null,poleT:0,P:new THREE.Vector3(),T:new THREE.Vector3(),fov:46,pri:0,trees:null,
+   front up close (a long lens across no-man's land, over a soldier's shoulder); the sea (off a destroyer's bow, along her beam, round a
+   carrier, over the harbour); the sky (behind a recon drone, a gun-camera run, a satellite). Anything big cuts in at once with its own
+   sequence: who fires, what flies, the hit in slow motion, what is left.
+   2026-12-04 (owner: the camera shook near the ships). What made it shake, and what holds now:
+   - a shot of the carrier drew a new random offset on every frame, so the camera jumped up to 16 m about 60 times a second. Every
+     random choice is now made once, when the shot is built;
+   - the hulls were hard boxes: one step inside and the camera was thrown up to 16 m (30 by a carrier) in a single frame, then sank
+     back, again and again as a ship sailed past. A hull now has a soft margin round it and the camera rises over it on a spring;
+   - every shot is tried out before it runs, against where the ships will be while it runs, and turned to the other side or dropped
+     if its path would pass through a hull;
+   - the smoothing ran as min(1, dt*k), which stops smoothing on a slow machine; it is exp(-k*dt) now, the same at 10 or 144 fps;
+   - a moving subject is followed by smoothing the camera's offset from it, not its place in the world, so a fast one is not lost;
+   - the blast shake was white noise, a new random jolt each frame; it is a smooth tremor now;
+   - events no longer cut over each other every second in a cascade: a sequence holds for a few seconds and the next waits. */
+const CINE={q:[],shot:null,t0:0,act:0,lift:0,soft:0,step:0,poleL:null,poleT:0,P:new THREE.Vector3(),T:new THREE.Vector3(),fov:46,pri:0,trees:null,pend:null,seqT:0,blend:null,used:{},
  V:(x,y,z)=>new THREE.Vector3(x,y,z),
  ease:u=>u*u*(3-2*u),
+ sm:(k,dt)=>1-Math.exp(-k*Math.max(0,dt)),                                     // frame-rate independent smoothing
  side:()=>Math.random()<.5?'bull':'bear',
  dirOf:s=>s==='bull'?-1:1,                                                    // where an army's base is (x sign)
+ pick(L,key){/* one of several ways to film the same thing, not the one used last time */const n=L.length;if(!n)return null;let i=Math.floor(Math.random()*n);if(n>1&&key&&this.used[key]===i)i=(i+1+Math.floor(Math.random()*(n-1)))%n;if(key)this.used[key]=i;return L[i]},
  fx(){return VIEW.round?X(VIEW.price||VIEW.round.p0):0},
  gy(x,z){return Math.max(WORLD.hgt(x,z),-1.15)},
- reset(){this.q.length=0;this.shot=null;this.pri=0;this.step=0},
- /* ---- shots: {dur s, fov, P(u,dt), T(u,dt)} with u going 0 → 1 through the shot ---- */
- fly(a,b,look,dur,fov){return {dur,fov:fov||48,P:u=>a.clone().lerp(b,this.ease(u)),T:typeof look==='function'?look:()=>look}},
- orbit(c,r,h,a0,da,dur,fov,ly){return {dur,fov:fov||46,P:u=>{const C=typeof c==='function'?c():c,a=a0+da*u;return this.V(C.x+Math.cos(a)*r,C.y+h,C.z-Math.sin(a)*r)},T:()=>{const C=typeof c==='function'?c():c;return this.V(C.x,C.y+(ly==null?1:ly),C.z)}}},
- crane(c,dx,dz,d0,d1,h0,h1,dur,fov){return {dur,fov:fov||44,P:u=>{const e=this.ease(u),d=d0+(d1-d0)*e;return this.V(c.x-dx*d,c.y+h0+(h1-h0)*e,c.z-dz*d)},T:u=>this.V(c.x+dx*5,c.y+1.3-this.ease(u)*.9,c.z+dz*5)}},
- /* behind (back), beside (side) and above (up) something that moves, looking ahead of it; o() gives {p, f:[x,z] forward} or null */
- track(o,back,side,up,ahead,dur,fov){let P=null,T=null;return {dur,fov:fov||50,P:(u,dt)=>{const q=o();if(q){const f=q.f,r=[-f[1],f[0]],w=this.V(q.p.x-f[0]*back+r[0]*side,q.p.y+up,q.p.z-f[1]*back+r[1]*side),l=this.V(q.p.x+f[0]*ahead,q.p.y+up*.35,q.p.z+f[1]*ahead);
-   if(!P){P=w;T=l}else{const k=Math.min(1,dt*3);P.lerp(w,k);T.lerp(l,k)}}return P||this.P.clone()},T:()=>T||this.T.clone()}},
- still(p,t,dur,fov){return {dur,fov:fov||46,P:typeof p==='function'?p:()=>p,T:typeof t==='function'?t:()=>t}},
+ reset(){this.q.length=0;this.shot=null;this.pri=0;this.step=0;this.pend=null;this.blend=null;this.soft=0},
+ /* ---- shots: {dur s, fov, P(u,dt), T(u,dt), nm} with u going 0 → 1 through the shot; probe(u) is where P will be, for the try-out ---- */
+ fly(a,b,look,dur,fov,nm){return {nm:nm||'fly',dur,fov:fov||48,P:u=>a.clone().lerp(b,this.ease(u)),T:typeof look==='function'?look:()=>look}},
+ orbit(c,r,h,a0,da,dur,fov,ly,nm){return {nm:nm||'orbit',dur,fov:fov||46,P:u=>{const C=typeof c==='function'?c():c,a=a0+da*u;return this.V(C.x+Math.cos(a)*r,C.y+h,C.z-Math.sin(a)*r)},T:()=>{const C=typeof c==='function'?c():c;return this.V(C.x,C.y+(ly==null?1:ly),C.z)}}},
+ crane(c,dx,dz,d0,d1,h0,h1,dur,fov,nm){return {nm:nm||'crane',dur,fov:fov||44,P:u=>{const e=this.ease(u),d=d0+(d1-d0)*e;return this.V(c.x-dx*d,c.y+h0+(h1-h0)*e,c.z-dz*d)},T:u=>this.V(c.x+dx*5,c.y+1.3-this.ease(u)*.9,c.z+dz*5)}},
+ /* behind (back), beside (side) and above (up) something that moves, looking ahead of it; o() gives {p, f:[x,z] forward} or null.
+    What is smoothed is the camera's offset from the subject, so the subject stays put in the frame however fast it goes; when it is
+    gone (shot down, landed) the camera holds where it was. */
+ track(o,back,side,up,ahead,dur,fov,nm,pre){let off=null,lk=null,last=null;const want=q=>{const f=q.f,r=[-f[1],f[0]];return [this.V(-f[0]*back+r[0]*side,up,-f[1]*back+r[1]*side),this.V(f[0]*ahead,up*.35,f[1]*ahead)]};
+  return {nm:nm||'track',dur,fov:fov||50,probe:pre?u=>{const q=pre(u*dur);if(!q)return null;const w=want(q)[0];return w.add(q.p)}:null,
+   P:(u,dt)=>{const q=o();if(q){const w=want(q);if(!off){off=w[0];lk=w[1]}else{const k=this.sm(2.4,dt);off.lerp(w[0],k);lk.lerp(w[1],k)}last={P:q.p.clone().add(off),T:q.p.clone().add(lk)}}return last?last.P.clone():null},
+   T:()=>last?last.T.clone():null}},
+ still(p,t,dur,fov,nm){return {nm:nm||'still',dur,fov:fov||46,P:typeof p==='function'?p:()=>p,T:typeof t==='function'?t:()=>t}},
+ /* a slow push or pull on a still frame: the lens creeps a few metres so nothing is ever a dead stop */
+ push(p,t,d,dur,fov,nm){return {nm:nm||'push',dur,fov:fov||44,P:u=>{const P0=typeof p==='function'?p():p,T0=typeof t==='function'?t():t,v=T0.clone().sub(P0).setY(0);const n=v.length()||1;return P0.clone().addScaledVector(v,d*this.ease(u)/n)},T:typeof t==='function'?t:()=>t}},
  /* ---- what there is to film ---- */
  squad(side){const f=ARMY.frontOf(ARMY.sides[side]);return f.length?f[Math.floor(Math.random()*Math.min(8,f.length))]:null},
  hull(side,pred){const L=ARMY.sides[side].veh.filter(v=>!v.dead&&!v.hold&&!v.inShed&&(!pred||pred(v)));return L.length?L[Math.floor(Math.random()*L.length)]:null},
  mover(v){return ()=>v.dead||v.done||v.hold||(v.tier===3&&!v.on)?null:{p:this.V(v.x,ARMY.gy(v.x,v.z),v.z),f:[Math.cos(v.hd),-Math.sin(v.hd)]}},
  ship(side,kind){const E=WORLD.env5;return E?E.ships.find(s=>s.side===side&&s.kind===kind):null},
  shipOf(s){return ()=>({p:s.g.position,f:[Math.cos(s.hd||0),-Math.sin(s.hd||0)]})},
+ /* where a ship of the fleet will be tau seconds from now (each one steams its own ellipse at a fixed rate) */
+ shipAt(s,tau){const ph=s.ph+s.w*tau,c=Math.cos(ph),n=Math.sin(ph),vx=-n*s.rx*s.w,vz=c*s.rz*s.w,hd=Math.atan2(-vz,vx);return {p:this.V(s.cx+c*s.rx,-1.15,s.cz+n*s.rz),f:[Math.cos(hd),-Math.sin(hd)],hd}},
+ /* every hull on the water as a footprint (centre, heading, half length, half beam, top), now or tau seconds ahead */
+ hulls(tau){const L=[],E5=WORLD.env5;if(E5)for(const s of E5.ships){const k=s.g.scale.x||1,big=s.kind==='dd',q=tau?this.shipAt(s,tau):{p:s.g.position,hd:s.hd||0};
+   L.push({x:q.p.x,z:q.p.z,hd:q.hd,hl:(big?28:20)*k+1,hw:(big?3.9:2.9)*k+1,top:-1.15+(big?17:13.5)*k,s})}
+  if(window.GFX6&&GFX6.cv)for(const k in GFX6.cv){const c=GFX6.cv[k];if(c&&c.g)L.push({x:c.g.position.x,z:c.g.position.z,hd:c.g.rotation.y,hl:56,hw:15,top:-1.15+29,s:c})}
+  return L},
+ /* how far a point is from a hull's footprint (0 inside), and how much of the hull's height the camera must clear there: full height
+    at the hull, nothing at the edge of a soft margin round it, a smooth curve between, so the camera rises over a ship and never jumps */
+ hullNeed(x,z,y,L){let need=-9;for(const h of L){if(y>h.top+6)continue;const dx=x-h.x,dz=z-h.z,c=Math.cos(h.hd),s=Math.sin(h.hd),lx=dx*c-dz*s,lz=dx*s+dz*c,
+   ex=Math.max(0,Math.abs(lx)-h.hl),ez=Math.max(0,Math.abs(lz)-h.hw),d=Math.hypot(ex,ez),M=9+h.hw;if(d>=M)continue;const w=1-d/M,top=h.top+2.5;const v=top*w*w*(3-2*w)+(-1.15)*(1-w*w*(3-2*w));if(v>need)need=v}return need},
+ /* ---- try a shot out before it runs: sample where the camera will be against where the hulls will be then ---- */
+ clear(sh){if(!sh||sh.sat)return true;const n=8;let bad=0;for(let i=0;i<=n;i++){const u=i/n;let P=null;try{P=sh.probe?sh.probe(u):sh.P(u,0)}catch(e){P=null}if(!P)continue;
+   if(this.hullNeed(P.x,P.z,P.y,this.hulls(u*sh.dur))>P.y-1)bad++;if(this.gy(P.x,P.z)>P.y+4)bad++}
+  return bad===0},
+ /* keep the shots that are clear; for one that is not, try its mirror (alt) and else leave it out */
+ vet(L){const out=[];for(const sh of L){if(!sh)continue;if(this.clear(sh)){out.push(sh);continue}if(sh.alt){const a=sh.alt();if(a&&this.clear(a)){out.push(a);continue}}}return out},
  /* ---- the reel ---- */
- reel(){const acts=['theatre','armies','yard','front','sea','sky'];for(let i=0;i<acts.length;i++){const a=this['act_'+acts[this.act++%acts.length]]();if(a&&a.length)return a}return this.act_theatre()},
- /* The shots below were rebuilt (owner, 2026-11-20: the old ones framed empty ground). Three rules now hold for every one of them:
-    the front line (fx) or a unit that is actually there is in frame; the camera is low and close enough for the men and the
-    machines to read against the sky; and nothing points out into bare terrain. heat() gives the z the fighting is on, so a shot
-    is framed where the line is thickest rather than at a random depth. */
+ reel(){const acts=['theatre','armies','sea','front','yard','sky'];for(let i=0;i<acts.length;i++){const a=this.vet(this['act_'+acts[this.act++%acts.length]]());if(a&&a.length)return a}return this.act_theatre()},
+ /* The shots below frame the front line (fx) or a unit that is actually there; the camera is low and close enough for the men and the
+    machines to read against the sky; and nothing points out into bare terrain. heat() gives the z the fighting is on. */
  heat(){const L=ARMY.frontOf(ARMY.sides.bull).concat(ARMY.frontOf(ARMY.sides.bear));if(!L.length)return 0;let z=0;for(const u of L)z+=u.z;return clamp(z/L.length,-30,30)},
  act_theatre(){const fx=this.fx(),s=Math.random()<.5?-1:1,hz=this.heat(),out=[];
   /* down out of the sky onto the line: the whole front swings through frame and the camera ends low over the fighting */
-  out.push(this.fly(this.V(fx+s*120,78,hz+86),this.V(fx+s*26,13,hz+34),()=>this.V(fx,2,hz),9,52));
-  /* then a slow crawl along no-man's land, both armies to either side */
-  out.push(this.fly(this.V(fx,7.5,hz-46),this.V(fx,7.5,hz+46),()=>this.V(fx-s*30,2.5,hz),8,40));
+  out.push(this.fly(this.V(fx+s*120,78,hz+86),this.V(fx+s*26,13,hz+34),()=>this.V(fx,2,hz),9,52,'descent'));
+  /* then either a slow crawl along no-man's land, both armies to either side, or a high pan from one base to the other */
+  out.push(this.pick([()=>this.fly(this.V(fx,7.5,hz-46),this.V(fx,7.5,hz+46),()=>this.V(fx-s*30,2.5,hz),8,40,'nomansland'),
+   ()=>this.fly(this.V(fx-58,26,hz+58),this.V(fx+58,26,hz+58),()=>this.V(fx+(this.P.x-fx)*.4,2,hz),9,44,'panorama')],'theatre')());
   return out},
  act_armies(){const out=[],k=this.side(),D=this.dirOf(k),fx=this.fx(),hz=this.heat(),s0=this.squad(k);
   /* up off a squad's backs until the line they are walking into fills the frame */
-  if(s0)out.push(this.crane(this.V(s0.x,ARMY.gy(s0.x,s0.z),s0.z),-D,0,2.6,11,1.5,12,7.5,44));
+  if(s0)out.push(this.crane(this.V(s0.x,ARMY.gy(s0.x,s0.z),s0.z),-D,0,2.6,11,1.5,12,7.5,44,'squad-crane'));
   /* a low dolly along the ranks, the men passing close to the lens, the front behind them */
-  const lx=fx+D*34;out.push(this.fly(this.V(lx,3.4,hz-34),this.V(lx,3.4,hz+34),()=>this.V(lx-D*26,1.6,this.P.z+16),8,44));   // far enough out that the ranks read as ranks and the lens is not inside a man
+  const lx=fx+D*34;out.push(this.fly(this.V(lx,3.4,hz-34),this.V(lx,3.4,hz+34),()=>this.V(lx-D*26,1.6,this.P.z+16),8,44,'ranks'));
   /* a tank, from the ground up: the hull against the sky, the gun over the lens */
   const v=this.hull(k);if(v){const a=Math.atan2(0-v.z,fx-v.x)+(Math.random()<.5?.55:-.55);
-   out.push({dur:6.5,fov:36,P:u=>{const d=17-7.5*this.ease(u);return this.V(v.x+Math.cos(a)*d,ARMY.gy(v.x,v.z)+1.15,v.z-Math.sin(a)*d)},T:()=>this.V(v.x,ARMY.gy(v.x,v.z)+2.2,v.z)})}
+   out.push({nm:'tank',dur:6.5,fov:36,P:u=>{const d=17-7.5*this.ease(u);return this.V(v.x+Math.cos(a)*d,ARMY.gy(v.x,v.z)+1.15,v.z-Math.sin(a)*d)},T:()=>this.V(v.x,ARMY.gy(v.x,v.z)+2.2,v.z)})}
   return out},
  act_yard(){const out=[];for(const k of ['bull','bear']){const A=ARMY.sides[k],D=A.dir;
    const clear=v=>A.shed?Math.hypot(v.x-A.shed.x,v.z-A.shed.door)>16:true,v=A.veh.find(v=>!v.dead&&!v.hold&&!v.inShed&&v.mv&&D*v.x>40&&clear(v))||ARMY.trucks.find(t=>t.on&&!t.hold&&!t.inShed&&t.A===A&&t.mv&&D*t.x>40&&clear(t));
-   if(v){out.push(this.track(this.mover(v),9,3.2,2.6,14,7.5,46));return out}}   // low and tight on the flank of a column on the move
+   if(v){out.push(this.track(this.mover(v),9,3.2,2.6,14,7.5,46,'column'));return out}}   // low and tight on the flank of a column on the move
   const k=this.side(),A=ARMY.sides[k],D=A.dir,g=A.gate;if(!g)return out;
-  out.push(this.still(this.V(D*(GATE-11),2.4,g[1]+5),this.V(D*GATE,1.8,g[1]),5.5,42));                 // at the gate, eye level, as the men come through it
-  if(A.shed)out.push(this.still(this.V(A.shed.x-D*9,2.8,A.shed.door+9),this.V(A.shed.x,2.4,A.shed.door-2),5,46));
+  out.push(this.push(this.V(D*(GATE-11),2.4,g[1]+5),this.V(D*GATE,1.8,g[1]),2.5,5.5,42,'gate'));                 // at the gate, eye level, as the men come through it
+  if(A.shed)out.push(this.push(this.V(A.shed.x-D*9,2.8,A.shed.door+9),this.V(A.shed.x,2.4,A.shed.door-2),2,5,46,'shed'));
   return out},
  act_front(){const fx=this.fx(),k=this.side(),D=this.dirOf(k),out=[],s0=this.squad(k),hz=this.heat();
   /* over a man's shoulder, the enemy line beyond him */
-  if(s0){const h=s0.x,zz=s0.z;out.push({dur:6,fov:38,P:u=>this.V(h+D*4.2,ARMY.gy(h,zz)+1.9,zz-1.5+u*.5),T:()=>this.V(h-D*30,ARMY.gy(h,zz)+1.4,zz+1)})}
+  if(s0){const h=s0.x,zz=s0.z;out.push({nm:'shoulder',dur:6,fov:38,P:u=>this.V(h+D*4.2,ARMY.gy(h,zz)+1.9,zz-1.5+u*.5),T:()=>this.V(h-D*30,ARMY.gy(h,zz)+1.4,zz+1)})}
   /* the long lens straight down the line of contact: both sides stacked up in the frame */
-  const z0=hz+rnd(16,-16);out.push(this.fly(this.V(fx+rnd(5,-5),1.5,z0-34),this.V(fx+rnd(5,-5),1.6,z0-24),()=>this.V(fx,1.6,z0+26),6.5,30));
+  const z0=hz+rnd(16,-16),j1=rnd(5,-5),j2=rnd(5,-5);out.push(this.fly(this.V(fx+j1,1.5,z0-34),this.V(fx+j2,1.6,z0-24),()=>this.V(fx,1.6,z0+26),6.5,30,'longlens'));
   /* a crater-level drift across the ground between the armies */
-  out.push(this.fly(this.V(fx-D*16,1.25,z0+9),this.V(fx+D*16,1.35,z0+5),()=>this.V(fx+D*34,2.6,z0),6,48));
+  out.push(this.fly(this.V(fx-D*16,1.25,z0+9),this.V(fx+D*16,1.35,z0+5),()=>this.V(fx+D*34,2.6,z0),6,48,'crater'));
   return out},
- act_sea(){const out=[],k=this.side(),s=this.ship(k,Math.random()<.6?'dd':'ff');
-  if(s)out.push(this.track(this.shipOf(s),-15,-24,5.5,16,7.5,44));                                        // off her bow, low to the water, the coast behind
-  const c=window.GFX6&&GFX6.cv&&GFX6.cv[k];if(c){out.push(this.orbit(()=>c.g.position,74,19,rnd(6.28),.75,8,42,7));   // round the carrier, nearer and lower than before
-   out.push(this.still(()=>this.V(c.g.position.x+rnd(16,-16),c.g.position.y+15,c.g.position.z+52),()=>this.V(c.g.position.x,c.g.position.y+6,c.g.position.z),4.5,40))}
+ /* the sea. Each shot on a ship is laid on the side away from the other hulls and tried out against where they will be */
+ shipShot(s,back,side,up,ahead,dur,fov,nm){const mk=sd=>{const t=this.track(this.shipOf(s),back,sd,up,ahead,dur,fov,nm,tau=>this.shipAt(s,tau));t.alt=()=>{const a=this.track(this.shipOf(s),back,-sd,up,ahead,dur,fov,nm,tau=>this.shipAt(s,tau));return a};return t};return mk(side)},
+ act_sea(){const out=[],k=this.side(),E5=WORLD.env5,c=window.GFX6&&GFX6.cv&&GFX6.cv[k];if(!E5)return out;
+  const dd=this.ship(k,'dd'),ff=this.ship(k,'ff'),pb=this.ship(k,'pb'),s=Math.random()<.6?dd:ff;
+  const v=this.pick(['bow','beam','carrier','harbour'],'sea');
+  if(v==='bow'&&s)out.push(this.shipShot(s,-30,-22,4.5,10,7.5,44,'bow'));                             // off her bow, low to the water, the coast behind
+  if(v==='beam'&&s){out.push(this.shipShot(s,8,-34,3.2,4,7,40,'beam'));                                // along her beam, the guns over the water
+   out.push(this.shipShot(s,46,-6,9,30,6,46,'wake'))}                                                    // behind her, down her wake
+  if((v==='carrier'||!out.length)&&c){const a0=rnd(6.28),dir=Math.random()<.5?1:-1,C=c.g.position;
+   out.push(this.orbit(()=>c.g.position,92,22,a0,.55*dir,8,40,8,'carrier'));                           // round the carrier, wide enough to miss the escorts
+   const ox=rnd(18,-18),hd=c.g.rotation.y,fx_=Math.cos(hd),fz_=-Math.sin(hd);                          // low off her side as she rides; the offset is drawn once
+   out.push(this.push(()=>this.V(C.x-fz_*62+fx_*ox,C.y+11,C.z-fx_*62+fz_*ox),()=>this.V(C.x,C.y+9,C.z),10,6,38,'deck'))}
+  if(v==='harbour'&&pb){out.push(this.shipShot(pb,-14,10,2.4,8,6.5,46,'patrol'));
+   out.push(this.shipShot(pb,30,-16,6,20,5.5,44,'patrol-aft'))}
+  if(!out.length&&dd)out.push(this.shipShot(dd,-30,-22,4.5,10,7.5,44,'bow'));
   return out},
  act_sky(){const out=[],A4=window.GFX4&&GFX4.air,k=this.side(),fx=this.fx(),hz=this.heat();
-  const d=A4&&A4.ready&&A4.drones.find(d=>d.side===k);if(d)out.push(this.track(()=>({p:d.m.position,f:[Math.cos(d.m.rotation.y),-Math.sin(d.m.rotation.y)]}),11,2,1.5,-14,6.5,54));   // behind the drone, the front under its nose
-  out.push(this.fly(this.V(fx+this.dirOf(k)*60,34,hz+52),this.V(fx-this.dirOf(k)*18,19,hz+20),()=>this.V(fx,1,hz),7,48));   // a gun-camera run in on the line
+  const d=A4&&A4.ready&&A4.drones.find(d=>d.side===k);if(d)out.push(this.track(()=>({p:d.m.position,f:[Math.cos(d.m.rotation.y),-Math.sin(d.m.rotation.y)]}),11,2,1.5,-14,6.5,54,'drone'));   // behind the drone, the front under its nose
+  out.push(this.fly(this.V(fx+this.dirOf(k)*60,34,hz+52),this.V(fx-this.dirOf(k)*18,19,hz+20),()=>this.V(fx,1,hz),7,48,'guncam'));   // a gun-camera run in on the line
   if(WORLD.env5&&Math.random()<.45)out.push({sat:k,dur:8});
   return out},
- /* ---- big moments cut in ---- */
- event(kind,o){if(DIRECTOR.mode!=='cine'||!R3)return;const S=this.seq(kind,o||{});if(!S||!S.length)return;const pri=o&&o.pri||2;if(this.shot&&this.pri>pri&&now()-this.t0<this.shot.dur*1000)return;
-  this.q=S;this.pri=pri;this.next()},
- seq(kind,o){const fx=this.fx(),out=[];
-  if(kind==='guns'){const g=(ARMY.guns[o.att]||[])[0];if(g){const dx=o.tx-g.position.x,dz=o.tz-g.position.z,n=Math.hypot(dx,dz)||1;out.push(this.still(this.V(g.position.x-dx/n*10+dz/n*4,this.gy(g.position.x,g.position.z)+3.4,g.position.z-dz/n*10-dx/n*4),this.V(g.position.x+dx/n*30,9,g.position.z+dz/n*30),2.8,48))}
-   out.push(this.still(this.V(o.tx+this.dirOf(o.att)*34,10,o.tz+24),this.V(o.tx,1,o.tz),4.5,42));return out}
-  if(kind==='heli'){const a=FX.air.find(a=>a.k==='heli'&&a.on&&a.side===o.att);if(a)out.push(this.track(()=>a.on?{p:a.g.position,f:[Math.cos(a.g.rotation.y),-Math.sin(a.g.rotation.y)]}:null,15,4,4,24,7,52));
-   out.push(this.orbit(this.V(o.tx,this.gy(o.tx,o.tz),o.tz),30,11,rnd(6.28),.5,5,44));return out}
-  if(kind==='jets'){out.push(this.still(this.V(o.tx+rnd(10,-10),this.gy(o.tx,o.tz+20)+1.6,o.tz+20),this.V(o.tx,16,o.tz),3.6,62));   // on the ground looking up as they come over
-   out.push(Object.assign(this.orbit(this.V(o.tx,this.gy(o.tx,o.tz),o.tz),34,13,rnd(6.28),.6,6,44),{slow:[.15,.35,1.4]}));return out}
+ /* ---- big moments cut in ----
+    A bigger moment cuts in at once. One of the same weight waits until the sequence on screen has had a few seconds, and a smaller one
+    waits for it to end (it is dropped if it has gone stale by then), so a cascade of liquidations reads as a story, not a flicker. */
+ event(kind,o){if(DIRECTOR.mode!=='cine'||!R3)return;o=o||{};const pri=o.pri||2,t=now();
+  const busy=this.shot&&this.pri>0,run=t-this.seqT;
+  if(busy&&(pri<this.pri||(pri===this.pri&&run<4000))){if(!this.pend||pri>=this.pend.pri)this.pend={kind,o,pri,t};return}
+  if(!busy&&this.shot&&t-this.t0<900&&pri<=2){this.pend={kind,o,pri,t};return}                         // let a reel shot that has only just started breathe
+  this.play(kind,o,pri)},
+ play(kind,o,pri){const S=this.vet(this.seq(kind,o));if(!S.length)return false;this.q=S;this.pri=pri;this.seqT=now();this.pend=null;this.next(true);return true},
+ seq(kind,o){const fx=this.fx(),out=[],D=this.dirOf(o.att||o.side||'bull');
+  if(kind==='guns'){const g=(ARMY.guns[o.att]||[])[0];if(g){const dx=o.tx-g.position.x,dz=o.tz-g.position.z,n=Math.hypot(dx,dz)||1;
+    out.push(this.still(this.V(g.position.x-dx/n*10+dz/n*4,this.gy(g.position.x,g.position.z)+3.4,g.position.z-dz/n*10-dx/n*4),this.V(g.position.x+dx/n*30,9,g.position.z+dz/n*30),2.8,48,'battery'))}   // behind the battery as it fires
+   out.push(this.push(this.V(o.tx+D*34,10,o.tz+24),this.V(o.tx,1,o.tz),6,4.5,42,'impact'));return out}
+  if(kind==='heli'){const a=FX.air.find(a=>a.k==='heli'&&a.on&&a.side===o.att);if(a)out.push(this.track(()=>a.on?{p:a.g.position,f:[Math.cos(a.g.rotation.y),-Math.sin(a.g.rotation.y)]}:null,15,4,4,24,7,52,'heli'));
+   out.push(this.orbit(this.V(o.tx,this.gy(o.tx,o.tz),o.tz),30,11,rnd(6.28),.5,5,44,1,'heli-target'));return out}
+  if(kind==='jets'){const c=window.GFX6&&GFX6.cv&&GFX6.cv[o.att];
+   if(c){const hd=c.g.rotation.y,fx_=Math.cos(hd),fz_=-Math.sin(hd),C=c.g.position;out.push(this.still(()=>this.V(C.x-fz_*44-fx_*30,C.y+14,C.z-fx_*44+fz_*30),()=>this.V(C.x+fx_*40,C.y+12,C.z+fz_*40),3.4,50,'launch'))}   // off the carrier's beam as the catapults fire
+   const j=FX.air.find(a=>(a.k==='jet'||a.k==='bomber')&&a.on&&a.side===o.att);if(j)out.push(Object.assign(this.track(()=>j.on?{p:j.g.position,f:[Math.cos(j.g.rotation.y),-Math.sin(j.g.rotation.y)]}:null,22,6,5,40,4.5,56,'jet-chase'),{lossCut:1}));
+   const jx=rnd(10,-10);out.push(this.still(this.V(o.tx+jx,this.gy(o.tx+jx,o.tz+20)+1.6,o.tz+20),this.V(o.tx,16,o.tz),3.6,62,'look-up'));   // on the ground looking up as they come over
+   out.push(Object.assign(this.orbit(this.V(o.tx,this.gy(o.tx,o.tz),o.tz),34,13,rnd(6.28),.6,6,44,1,'bomb-run'),{slow:[.15,.35,1.4]}));return out}
   if(kind==='missile'){const tl=WORLD.env4&&WORLD.env4.tels[o.att]&&WORLD.env4.tels[o.att][0];
-   if(tl){const p=tl.pivot,fx=Math.cos(tl.rot),fz=-Math.sin(tl.rot),mx=p.x+fx*4,mz=p.z+fz*4,cx=mx-fz*9,cz=mz+fx*9;out.push(this.still(this.V(cx,this.gy(cx,cz)+1.5,cz),this.V(mx,p.y+1.5,mz),3.2,56))}   // low beside the launcher as its rail comes up and it fires
-   const A4=window.GFX4&&GFX4.air;if(A4&&A4.ready){let m=null;out.push(this.track(()=>{if(!m||!m.on)m=A4.M.find(q=>q.on&&q.kind==='B'&&q.side===o.att);if(!m)return null;const f=[m.p1.x-m.p0.x,m.p1.z-m.p0.z],n=Math.hypot(f[0],f[1])||1;return {p:m.pos,f:[f[0]/n,f[1]/n]}},26,8,7,30,3.8,56))}   // with the missile
-   out.push(Object.assign(this.still(this.V(o.tx+this.dirOf(o.att)*40,15,o.tz+30),this.V(o.tx,0,o.tz),5,44),{slow:[.45,.3,1.6]}));   // where it comes down, in slow motion
-   out.push(this.crane(this.V(o.tx,this.gy(o.tx,o.tz),o.tz),-this.dirOf(o.att),0,14,30,3,22,5,46));return out}           // what is left
-  if(kind==='raid'){const c=window.GFX6&&GFX6.cv&&GFX6.cv[o.att];if(c)out.push(this.orbit(()=>c.g.position,70,16,rnd(6.28),.35,3.6,46,8));   // off the carrier's deck
-   const t2=this.seq('missile',o);out.push(...t2.slice(0,1));out.push(this.fly(this.V(o.tx+this.dirOf(o.att)*70,48,o.tz+60),this.V(o.tx+this.dirOf(o.att)*30,32,o.tz+38),this.V(o.tx,0,o.tz),6,48));
-   out.push(Object.assign(this.still(this.V(o.tx-this.dirOf(o.att)*36,12,o.tz-30),this.V(o.tx,0,o.tz),5,44),{slow:[.3,.3,1.8]}));return out}
-  if(kind==='naval'){const s=this.ship(o.side,'dd');if(s)out.push(this.track(this.shipOf(s),6,-40,5,0,3.8,48));out.push(this.still(this.V(o.tx+this.dirOf(o.side)*30,9,o.tz+22),this.V(o.tx,1,o.tz),4.2,44));return out}
-  if(kind==='sub'){const E=WORLD.env5,s=E&&E.subs[o.att];if(s){const p=s.g.position;out.push(this.still(this.V(p.x+28,2.4,p.z+30),this.V(p.x,1.2,p.z),5.5,44))}out.push(...this.seq('missile',o).slice(1,3));return out}
-  if(kind==='wall'){const A=ARMY.sides[o.side],D=A.dir,ms=WORLD.env4&&WORLD.env4.masts&&WORLD.env4.masts.find(m=>m.side===o.side);
-   if(ms)out.push(this.still(this.V(ms.p.x+D*16,this.gy(ms.p.x+D*16,ms.p.z+16)+8,ms.p.z+16),this.V(ms.p.x,ms.p.y-5,ms.p.z),3.2,48));   // the mast relays the order
-   if(A.shed)out.push(this.still(this.V(A.shed.x-D*8,5.8,A.shed.door+12),this.V(A.shed.x,2.4,A.shed.door-2),5,44));           // the motor pool opens
-   out.push(this.fly(this.V(o.x-D*18,7,-30),this.V(o.x-D*18,8,28),()=>this.V(o.x,1,this.P.z),7,46));return out}                 // the line they come to hold
-  if(kind==='robots'){const S=window.GFX6&&GFX6.RB&&GFX6.RB.sides[o.side],b=S&&S.bots[0];if(b)out.push(this.track(()=>({p:this.V(b.x,ARMY.gy(b.x,b.z),b.z),f:[-this.dirOf(o.side),0]}),9,3,3.4,10,7,48));return out}
+   if(tl){const p=tl.pivot,fx=Math.cos(tl.rot),fz=-Math.sin(tl.rot),mx=p.x+fx*4,mz=p.z+fz*4,cx=mx-fz*9,cz=mz+fx*9;out.push(this.still(this.V(cx,this.gy(cx,cz)+1.5,cz),this.V(mx,p.y+1.5,mz),3.2,56,'launcher'))}   // low beside the launcher as its rail comes up and it fires
+   const A4=window.GFX4&&GFX4.air;if(A4&&A4.ready){let m=null;out.push(Object.assign(this.track(()=>{if(!m)m=A4.M.find(q=>q.on&&(q.kind==='B'||q.kind==='C')&&q.side===o.att);if(!m||!m.on)return null;const f=[m.p1.x-m.p0.x,m.p1.z-m.p0.z],n=Math.hypot(f[0],f[1])||1;return {p:m.pos,f:[f[0]/n,f[1]/n]}},26,8,7,30,3.8,56,'missile'),{lossCut:1}))}   // with the missile
+   out.push(Object.assign(this.push(this.V(o.tx+D*40,15,o.tz+30),this.V(o.tx,0,o.tz),5,5,44,'hit'),{slow:[.45,.3,1.6]}));   // where it comes down, in slow motion
+   out.push(this.crane(this.V(o.tx,this.gy(o.tx,o.tz),o.tz),-D,0,14,30,3,22,5,46,'aftermath'));return out}           // what is left
+  if(kind==='raid'){const c=window.GFX6&&GFX6.cv&&GFX6.cv[o.att];if(c)out.push(this.orbit(()=>c.g.position,92,18,rnd(6.28),.35,3.6,46,8,'raid-carrier'));   // the carrier launching
+   const b=FX.air.find(a=>a.k==='bomber'&&a.on&&a.side===o.att);if(b)out.push(Object.assign(this.track(()=>b.on?{p:b.g.position,f:[-D,0]}:null,20,-8,4,30,4.5,50,'bomber'),{lossCut:1}));   // under the bomber's wing
+   const t2=this.seq('missile',o);out.push(...t2.slice(0,1));out.push(this.fly(this.V(o.tx+D*70,48,o.tz+60),this.V(o.tx+D*30,32,o.tz+38),this.V(o.tx,0,o.tz),6,48,'raid-wide'));
+   out.push(Object.assign(this.push(this.V(o.tx-D*36,12,o.tz-30),this.V(o.tx,0,o.tz),6,5,44,'raid-hit'),{slow:[.3,.3,1.8]}));
+   out.push(this.crane(this.V(o.tx,this.gy(o.tx,o.tz),o.tz),D,0,16,34,3,26,5.5,46,'raid-after'));return out}
+  if(kind==='naval'){const s=this.ship(o.side,'dd');
+   if(s){out.push(this.shipShot(s,6,-38,4,0,3.4,46,'broadside'));   // off her beam as the gun fires
+    const q=this.shipAt(s,1.5);out.push(this.still(this.V(q.p.x+(o.tx-q.p.x)*.35+18,14,q.p.z+(o.tz-q.p.z)*.35+10),this.V(o.tx,4,o.tz),2.6,52,'shells'))}   // the shells in the air, ship and shore in one frame
+   out.push(Object.assign(this.push(this.V(o.tx+this.dirOf(o.side)*30,9,o.tz+22),this.V(o.tx,1,o.tz),5,4.2,44,'shore-hit'),{slow:[.2,.4,1.2]}));return out}
+  if(kind==='sub'){const E=WORLD.env5,s=E&&E.subs[o.att];if(s){const p=s.g.position;out.push(this.push(this.V(p.x+28,2.4,p.z+30),this.V(p.x,1.2,p.z),6,5.5,44,'sub'))}out.push(...this.seq('missile',o).slice(1,3));return out}
+  if(kind==='wall'){const A=ARMY.sides[o.side],Dw=A.dir,ms=WORLD.env4&&WORLD.env4.masts&&WORLD.env4.masts.find(m=>m.side===o.side);
+   if(ms)out.push(this.still(this.V(ms.p.x+Dw*16,this.gy(ms.p.x+Dw*16,ms.p.z+16)+8,ms.p.z+16),this.V(ms.p.x,ms.p.y-5,ms.p.z),3.2,48,'mast'));   // the mast relays the order
+   if(A.shed)out.push(this.push(this.V(A.shed.x-Dw*8,5.8,A.shed.door+12),this.V(A.shed.x,2.4,A.shed.door-2),3,5,44,'motorpool'));           // the motor pool opens
+   out.push(this.fly(this.V(o.x-Dw*18,7,-30),this.V(o.x-Dw*18,8,28),()=>this.V(o.x,1,this.P.z),7,46,'hold-line'));return out}                 // the line they come to hold
+  if(kind==='robots'){const S=window.GFX6&&GFX6.RB&&GFX6.RB.sides[o.side],b=S&&S.bots[0];if(b)out.push(this.track(()=>({p:this.V(b.x,ARMY.gy(b.x,b.z),b.z),f:[-this.dirOf(o.side),0]}),9,3,3.4,10,7,48,'robots'));return out}
+  if(kind==='flare'){out.push(this.crane(this.V(o.x,this.gy(o.x,0),0),-1,0,8,26,2,14,6,48,'flare'));return out}   // a round number: the flare over the line
   if(kind==='sat'){out.push({sat:o.side,dur:8});return out}
-  if(kind==='win'){const bx=o.bx,D=Math.sign(bx)||1;out.push(this.crane(this.V(bx,this.gy(bx,0),0),-D,0,22,46,4,26,7,46));return out}
+  if(kind==='win'){const bx=o.bx,Dw=Math.sign(bx)||1;out.push(this.crane(this.V(bx,this.gy(bx,0),0),-Dw,0,22,46,4,26,7,46,'win-crane'));
+   out.push(this.orbit(this.V(bx,this.gy(bx,0),0),40,16,rnd(6.28),.8,7,44,4,'win-orbit'));return out}
   return out},
- next(){if(!this.q.length)this.q=this.reel();this.shot=this.q.shift()||null;this.t0=now();this.cut=true;if(this.shot&&this.shot.slow)this.slowT=this.shot.slow;if(!this.q.length)this.pri=0},
+ next(hard){const prev=this.shot;if(!this.q.length){if(this.pend&&now()-this.pend.t<7000&&this.play(this.pend.kind,this.pend.o,this.pend.pri))return;this.pend=null;this.pri=0;this.q=this.reel()}
+  this.shot=this.q.shift()||null;this.t0=now();this.blend=null;this.from={P:DIRECTOR.P.clone(),T:DIRECTOR.T.clone()};
+  /* in one sequence a shot that starts near where the last one ended glides there instead of cutting */
+  if(!hard&&prev&&!prev.sat&&this.shot&&!this.shot.sat){let p0=null;try{p0=this.shot.probe?this.shot.probe(0):this.shot.P(0,0)}catch(e){}if(p0&&p0.distanceTo(this.P)<26)this.blend={P:this.P.clone(),T:this.T.clone(),t0:this.t0,dur:900}}
+  this.cut=!this.blend;if(this.shot&&this.shot.slow)this.slowT=this.shot.slow;},
  /* ---- the camera never goes into the ground, the sea, a building, a tree, a hull or a man ---- */
  H:{hq:11,shed:6.8,fob:3.4,sam:5,tel:5,tower:10.5,barracks:6.5,hangar:9.5,comm:31,dump:4.5,dome:9.5,ruin:5,wreck:3.2,lamp:7.5,hedgehog:2.2,wire:1.6,revet:2.8,radar:6.5,gun:4.2,truck:4,rock:3.2,heli:4.5},
  /* thin uprights the lens must not stand right behind: street lamps, floodlights, flag poles, the lamps on the piers ([x, z, top]) */
@@ -919,26 +985,33 @@ const CINE={q:[],shot:null,t0:0,act:0,lift:0,step:0,poleL:null,poleT:0,P:new THR
      stands on a third of the frame (the closer the pole, the smaller the step), and eases back once it has passed */
   {const vx=T.x-P.x,vz=T.z-P.z,vl=Math.hypot(vx,vz);let want=0;if(vl>3){const ux=vx/vl,uz=vz/vl;
     for(const p of this.poles()){if(P.y>p[2]+2)continue;const rx=p[0]-P.x,rz=p[1]-P.z,a=rx*ux+rz*uz;if(a<.4||a>16||a>vl-1)continue;
-     const d=rz*ux-rx*uz,g=(.26*a*Math.min(1,(16-a)/4)-Math.abs(d))/Math.max(.35,1-a/vl);if(g>Math.abs(want))want=d>0?-g:g}   // the step turns the view too: allow for it
-    this.step=cut?want:this.step+(want-this.step)*Math.min(1,dt*2.5);P.x-=uz*this.step;P.z+=ux*this.step}else this.step=0}
-  let need=this.gy(P.x,P.z)+1.1;
+     const d=rz*ux-rx*uz,g=(.26*a*Math.min(1,(16-a)/4)-Math.abs(d))/Math.max(.35,1-a/vl);if(g>Math.abs(want))want=d>0?-g:g}
+    this.step=cut?want:this.step+(want-this.step)*this.sm(2.5,dt);P.x-=uz*this.step;P.z+=ux*this.step}else this.step=0}
+  /* hard floor: the ground and the sea (continuous, so it never jumps) */
+  const floor=this.gy(P.x,P.z)+1.1;
+  /* soft: buildings, trees, sheds, hulls, vehicles, men; the camera rises over them on a spring */
+  let need=floor;
   if(window.NAV&&NAV.ready)for(const sh of NAV.statics){const h=this.H[sh.tag];if(!h||P.y>h+3)continue;const b=NAV.bounds(sh);if(P.x<b[0]-2||P.x>b[2]+2||P.z<b[1]-2||P.z>b[3]+2)continue;if(NAV.inShape(sh,P.x,P.z,sh.tag==='fob'&&sh.t==='b'&&sh.hx>1.3?1.2:.9)){const top=(sh.tag==='fob'&&sh.t==='b'&&sh.hx>1.3?9.5:h)+this.gy(P.x,P.z)+1.2;if(top>need)need=top}}
   const TI=this.treeIndex(),cx=Math.floor(P.x/12),cz=Math.floor(P.z/12);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const c=TI.get((cx+i)+','+(cz+j));if(!c)continue;for(const t of c){const r=t.r+1;if((t.x-P.x)*(t.x-P.x)+(t.z-P.z)*(t.z-P.z)<r*r){const top=t.y+t.h+1.5;if(top>need&&P.y<top+2)need=top}}}
   for(const k in ARMY.sides){const S=ARMY.sides[k].shed;if(S&&Math.abs(P.x-S.x)<S.hw+1.4&&P.z<S.door+1.4&&P.z>S.door-16){const top=this.gy(S.x,S.door-7)+7.6;if(top>need)need=top}}   // the sheds, roof and all
-  const E5=WORLD.env5;if(E5)for(const sp of E5.ships){const g=sp.g.position,L=(sp.g.userData.len||40)*(sp.g.scale.x||1)*.55+3;if(Math.abs(g.x-P.x)<L&&Math.abs(g.z-P.z)<L&&NAV.inBox(P.x,P.z,g.x,g.z,sp.hd||0,L,L*.2+3,0)){const top=-1.15+16*(sp.g.scale.x||1);if(top>need)need=top}}   // ships
-  if(window.GFX6&&GFX6.cv)for(const k in GFX6.cv){const c=GFX6.cv[k];if(!c||!c.g)continue;const g=c.g.position;if(NAV.inBox(P.x,P.z,g.x,g.z,c.g.rotation.y,58,16,0)){const top=-1.15+30;if(top>need)need=top}}   // carriers
+  {const hn=this.hullNeed(P.x,P.z,P.y,this.hulls(0));if(hn>need)need=hn}                                                         // ships and carriers, with their soft margin
   for(const o of ARMY.movers()){const b=ARMY.VB[o.tier];if(NAV.inBox(P.x,P.z,o.x,o.z,o.hd,b[0],b[1],1.4)){const top=ARMY.gy(o.x,o.z)+(o.tier===2?6:4.6);if(top>need)need=top}}
   for(const k in ARMY.sides)for(const s of ARMY.sides[k].sold){if(Math.abs(s.x-P.x)<.9&&Math.abs(s.z-P.z)<.9&&s.st!==ST.DIE){const top=ARMY.gy(s.x,s.z)+2.6;if(top>need)need=top}}
   /* nothing of the ground between the camera and what it looks at */
   for(let i=1;i<6;i++){const f=i/6,x=P.x+(T.x-P.x)*f,z=P.z+(T.z-P.z)*f,y=P.y+(T.y-P.y)*f,g=this.gy(x,z)+.6;if(y<g){const lift=(g-y)/(1-f);if(P.y+lift>need)need=P.y+lift}}
-  const want=Math.max(0,need-P.y);this.lift=cut?want:this.lift+(want-this.lift)*Math.min(1,dt*5);if(this.lift<want)this.lift=Math.max(this.lift,want-.25);P.y+=this.lift},
+  const want=Math.max(0,need-P.y);
+  if(cut)this.soft=want;else this.soft+=(want-this.soft)*this.sm(want>this.soft?7:2.2,dt);   // up briskly, down gently, never in one jump
+  this.lift=this.soft;P.y+=this.lift;if(P.y<floor)P.y=floor},
  /* ---- one frame ---- */
- frame(dtr){const t=now();if(this.hold==null&&(!this.shot||t-this.t0>this.shot.dur*1000))this.next();const s=this.shot;if(!s)return null;
-  if(s.sat)return {sat:s.sat};
-  const u=this.hold!=null?this.hold:Math.min(1,(t-this.t0)/(s.dur*1000)),P=s.P(u,dtr),T=s.T(u,dtr);if(!P||!T)return null;
+ frame(dtr,depth){const t=now();if(this.hold==null&&(!this.shot||t-this.t0>this.shot.dur*1000))this.next();const s=this.shot;if(!s)return null;
+  if(s.sat)return {sat:s.sat,bl:{P:this.from.P,T:this.from.T,f:this.ease(Math.min(1,(t-this.t0)/2600))}};   // up to the satellite in one eased move, not a lurch
+  const u=this.hold!=null?this.hold:Math.min(1,(t-this.t0)/(s.dur*1000));let P=s.P(u,dtr),T=s.T(u,dtr);if(!P||!T){if(this.cut||!this.rawP||(s.lossCut&&u>.15)){this.next(true);return (depth||0)<3?this.frame(dtr,(depth||0)+1):null}P=this.rawP.clone();T=this.rawT.clone()}
+  (this.rawP||(this.rawP=new THREE.Vector3())).copy(P);(this.rawT||(this.rawT=new THREE.Vector3())).copy(T);P=P.clone();T=T.clone();
   const cut=this.cut;this.cut=false;if(this.slowT&&u>=this.slowT[0]){DIRECTOR.slowmo(this.slowT[1],this.slowT[2]);this.slowT=null}
-  this.P.copy(P);this.T.copy(T);this.safe(this.P,this.T,dtr,cut);this.fov=s.fov||46;
-  if(this.P.y-this.gy(this.P.x,this.P.z)<7){const k=t/1000;this.T.x+=Math.sin(k*1.7)*.12;this.T.y+=Math.sin(k*2.3+1)*.08;this.T.z+=Math.sin(k*1.3+2)*.12}   // hand-held near the ground
+  this.safe(P,T,dtr,cut);
+  if(this.blend){const b=this.blend,f=this.ease(Math.min(1,(t-b.t0)/b.dur));P=b.P.clone().lerp(P,f);T=b.T.clone().lerp(T,f);if(f>=1)this.blend=null}
+  this.P.copy(P);this.T.copy(T);this.fov=s.fov||46;
+  if(this.P.y-this.gy(this.P.x,this.P.z)<7){const k=t/1000,w=clamp((7-(this.P.y-this.gy(this.P.x,this.P.z)))/3,0,1);this.T.x+=Math.sin(k*1.7)*.12*w;this.T.y+=Math.sin(k*2.3+1)*.08*w;this.T.z+=Math.sin(k*1.3+2)*.12*w}   // hand-held near the ground, fading out above it
   const lb=WORLD.frontLbl;if(lb)lb.material.opacity=clamp((lb.position.distanceTo(this.P)-18)/22,0,1);
   return {P:this.P,T:this.T,fov:this.fov,cut}}};
 /* what an army's sensors see coming: the other side's aircraft and missiles in the air (radars, searchlights and the SAM site work from it) */
@@ -955,18 +1028,20 @@ const DIRECTOR={punchV:0,lbx:false,mode:PREF.cam||'orbit',yaw:0,pitch:.38,dist:7
  setMode(m,quiet){this.mode=m;PREF.cam=m;savePref();CINE.reset();if(WORLD.frontLbl)WORLD.frontLbl.material.opacity=1;this.focusO=null;if(m!=='cine'&&cam.fov!==46){cam.fov=46;cam.updateProjectionMatrix()}if(m==='follow'){this.dist=Math.min(this.dist,64)}if(m==='tactical'){this.dist=clamp(this.dist,60,160)}if(m==='naval'||m==='space'){this.yaw=0;this.pitch=.38}HUD.cams();if(!quiet)AUDIO.play('ui',{vol:.3})},
  zoom(d){this.dist=clamp(this.dist+d,24,170);this.lastInteract=now()},
  shake(a){if(REDUCED())return;this.shk=Math.min(3.2,this.shk+a)},
+ /* a blast's tremor: a few incommensurate sines, so it rumbles instead of jumping to a new random place every frame */
+ tremor(){const s=this.shk;if(s<.005)return [0,0,0];const t=now()/1000;return [s*(Math.sin(t*31.3)*.32+Math.sin(t*17.9+1.1)*.18),s*(Math.sin(t*27.1+2.3)*.2+Math.sin(t*13.7+.4)*.12),s*(Math.sin(t*35.7+4.1)*.26+Math.sin(t*19.3+2.9)*.14)]},
  punch(a){if(REDUCED())return;this.punchV=Math.min(9,this.punchV+a*2.4)},
  slowmo(s,dur){if(REDUCED())return;this.slow={s,until:now()+dur*1000}},
  slowTick(dtr){if(this.slow){if(now()>this.slow.until){this.slow=null}else{S.timeScale+=(this.slow.s-S.timeScale)*Math.min(1,dtr*10);return}}S.timeScale+=(1-S.timeScale)*Math.min(1,dtr*3)},
  focus(x,z,dur,opt){if(this.mode==='tactical'||this.mode==='naval'||this.mode==='space'||this.mode==='cine')return;/* (the cinema cuts to big moments itself) */if(this.mode!=='cine'&&now()-this.lastInteract<20000&&!(opt&&opt.force))return;this.focusO={x,z,until:now()+dur*1000,dist:(opt&&opt.dist)||46,pitch:(opt&&opt.pitch)||.42,yaw:this.yaw+rnd(.5,-.5)}},
  /* the camera rides behind a satellite and looks down on the field */
- orbital(side,k,fx){const E5=WORLD.env5,sp=E5.sats[side].g.position,r=Math.hypot(sp.x,sp.z+30)||1,ox=sp.x/r,oz=(sp.z+30)/r;this.P.lerp(new THREE.Vector3(sp.x+ox*30-oz*(this.yaw*14+7),sp.y+9+this.pitch*10,sp.z+oz*30+ox*(this.yaw*14+7)),k);this.T.lerp(new THREE.Vector3(fx*.3,0,-8),k);cam.position.copy(this.P);cam.up.set(0,1,0);cam.lookAt(this.T.x,this.T.y,this.T.z);if(AUDIO.ctx)AUDIO.listener(cam);return cam},
+ orbital(side,k,fx,bl){const E5=WORLD.env5,sp=E5.sats[side].g.position,r=Math.hypot(sp.x,sp.z+30)||1,ox=sp.x/r,oz=(sp.z+30)/r,wP=new THREE.Vector3(sp.x+ox*30-oz*(this.yaw*14+7),sp.y+9+this.pitch*10,sp.z+oz*30+ox*(this.yaw*14+7)),wT=new THREE.Vector3(fx*.3,0,-8);if(bl){this.P.copy(bl.P).lerp(wP,bl.f);this.T.copy(bl.T).lerp(wT,bl.f)}else{this.P.lerp(wP,k);this.T.lerp(wT,k)}cam.position.copy(this.P);cam.up.set(0,1,0);cam.lookAt(this.T.x,this.T.y,this.T.z);if(AUDIO.ctx)AUDIO.listener(cam);return cam},
  tick(dt,dtr){const t=now(),fx=VIEW.round?X(VIEW.price||VIEW.round.p0):0;let T,yaw=this.yaw,pitch=this.pitch,dist=this.dist,k=Math.min(1,dtr*2.2);
   if(this.focusO&&t<this.focusO.until){T=new THREE.Vector3(this.focusO.x,0,this.focusO.z);yaw=this.focusO.yaw;pitch=this.focusO.pitch;dist=this.focusO.dist;k=Math.min(1,dtr*3)}
   else{this.focusO=null;if(this.mode==='follow'){T=new THREE.Vector3(fx,0,0);dist=Math.min(dist,72)}
-   else if(this.mode==='cine'){const r=CINE.frame(dtr);this.letter(true);if(r&&r.sat&&WORLD.env5)return this.orbital(r.sat,Math.min(1,dtr*1.4),fx);
-    if(r&&r.P){if(r.cut){this.P.copy(r.P);this.T.copy(r.T)}else{this.P.lerp(r.P,Math.min(1,dtr*12));this.T.lerp(r.T,Math.min(1,dtr*12))}this.punchV*=Math.pow(.04,dtr);const fv=r.fov+this.punchV;if(Math.abs(cam.fov-fv)>.01){cam.fov=fv;cam.updateProjectionMatrix()}
-     this.shk*=Math.pow(.02,dtr);const sh=this.shk*(Math.random()-.5);cam.position.set(this.P.x+sh,this.P.y+sh*.5,this.P.z+sh*.7);cam.up.set(0,1,0);cam.lookAt(this.T.x,this.T.y+sh*.3,this.T.z);if(AUDIO.ctx)AUDIO.listener(cam);return cam}
+   else if(this.mode==='cine'){const r=CINE.frame(dtr);this.letter(true);if(r&&r.sat&&WORLD.env5)return this.orbital(r.sat,Math.min(1,dtr*1.4),fx,r.bl);
+    if(r&&r.P){if(r.cut){this.P.copy(r.P);this.T.copy(r.T)}else{const k=CINE.sm(12,dtr);this.P.lerp(r.P,k);this.T.lerp(r.T,k)}this.punchV*=Math.pow(.04,dtr);const fv=r.fov+this.punchV;if(Math.abs(cam.fov-fv)>.01){cam.fov=fv;cam.updateProjectionMatrix()}
+     this.shk*=Math.pow(.02,dtr);const q=this.tremor();cam.position.set(this.P.x+q[0],this.P.y+q[1],this.P.z+q[2]);cam.up.set(0,1,0);cam.lookAt(this.T.x+q[0]*.4,this.T.y+q[1]*.6,this.T.z+q[2]*.4);if(AUDIO.ctx)AUDIO.listener(cam);return cam}
     T=new THREE.Vector3(fx,0,-4)}
    else if(this.mode==='naval'){T=new THREE.Vector3(0,3,-205);yaw=Math.PI+this.yaw;pitch=clamp(this.pitch-.18,.08,.9);dist=clamp(dist*3.6,150,380)}/* far enough out that both carriers, the destroyers and the frigates share the frame */
    else if(this.mode==='space'&&WORLD.env5){this.letter(false);return this.orbital(S.pressure>=.5?'bull':'bear',Math.min(1,dtr*2),fx)}
@@ -977,7 +1052,7 @@ const DIRECTOR={punchV:0,lbx:false,mode:PREF.cam||'orbit',yaw:0,pitch:.38,dist:7
   const want=new THREE.Vector3(this.T.x+Math.sin(yaw)*Math.cos(pitch)*dist,Math.sin(pitch)*dist+2,this.T.z+Math.cos(yaw)*Math.cos(pitch)*dist);this.P.lerp(want,k);
   this.letter(!!(this.focusO||this.mode==='cine'));
   if(this.punchV>.01||cam.fov!==46){this.punchV*=Math.pow(.04,dtr);cam.fov=46+this.punchV;cam.updateProjectionMatrix()}
-  this.shk*=Math.pow(.02,dtr);const sh=this.shk*(Math.random()-.5);cam.position.set(this.P.x+sh,this.P.y+sh*.5,this.P.z+sh*.7);cam.up.set(0,1,0);cam.lookAt(this.T.x,1+sh*.3,this.T.z);
+  this.shk*=Math.pow(.02,dtr);const q=this.tremor();cam.position.set(this.P.x+q[0],this.P.y+q[1],this.P.z+q[2]);cam.up.set(0,1,0);cam.lookAt(this.T.x,1+q[1]*.6,this.T.z);
   if(AUDIO.ctx)AUDIO.listener(cam);return cam},
  letter(lb){if(lb!==this.lbx){this.lbx=lb;$('#bf').classList.toggle('lbx',lb);if(WORLD.post)WORLD.post.tilt(lb&&this.mode!=='cine'&&S.quality!=='low'&&S.quality!=='lite',2.4)}},
  /* ---- scenarios ---- */
@@ -991,7 +1066,7 @@ const DIRECTOR={punchV:0,lbx:false,mode:PREF.cam||'orbit',yaw:0,pitch:.38,dist:7
   else if(name==='pulled'){AUDIO.play('retreat',{x:X(o.p),z:0,vol:.6})}
   else if(name==='convoy'){ARMY.convoy(o.side==='b'?'bull':'bear',X(o.p))}
   else if(name==='fort'){HUD.radio('wall');AUDIO.play('build',{x:X(o.p),z:0,vol:.6})}
-  else if(name==='roundNum'){AUDIO.play('horn',{vol:.7});FX.flare(X(o.p),0);HUD.banner(fmtP(o.p),'warn',T('f').roundNum,2200)}
+  else if(name==='roundNum'){AUDIO.play('horn',{vol:.7});FX.flare(X(o.p),0);CINE.event('flare',{x:X(o.p),pri:2});HUD.banner(fmtP(o.p),'warn',T('f').roundNum,2200)}
   else if(name==='bigOrder'){const sd=o.side==='buy'?'bull':'bear';if(window.GFX4&&GFX4.relay)GFX4.relay(sd);ARMY.surge(sd);this.focus(X(o.p),0,3,{dist:50,pitch:.4});AUDIO.play('cannon',{x:X(o.p),z:0,vol:.9});
    const ntx=clamp(X(o.p)+(sd==='bull'?3:-3),-72,72),ntz=rnd(28,-28);if(E5&&PREF.layers.fx&&E5.naval.fire(sd,ntx,ntz,o.usd,o.usd>=5e6?4:2)){evt(VIEW,{k:'naval',usd:o.usd,p:o.p});HUD.radio('naval');CINE.event('naval',{side:sd,tx:ntx,tz:ntz,pri:3})}}
   /* the machines answer a sweep of the book: out through the gate, a volley for every level taken */
