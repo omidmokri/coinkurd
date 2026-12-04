@@ -212,12 +212,28 @@ def clip(s, n):
     return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0] + "…"
 
 
-def http(url, head=False, timeout=20, browser=False, redirects=True):
+class _Resp:
+    """the parts of a response this script reads, with the body capped (a page that trickles cannot hold the run)"""
+    def __init__(self, r, body):
+        self.status_code, self.url, self.headers, self.content = r.status_code, r.url, r.headers, body
+        self.text = body.decode(r.encoding or "utf-8", "replace")
+
+    def json(self):
+        return json.loads(self.content)
+
+
+def http(url, head=False, timeout=20, browser=False, redirects=True, cap=600_000):
     h = BROWSER if browser else HDR
     try:
         if head:
             return requests.head(url, headers=h, timeout=timeout, allow_redirects=redirects)
-        return requests.get(url, headers=h, timeout=timeout, allow_redirects=redirects)
+        with requests.get(url, headers=h, timeout=timeout, allow_redirects=redirects, stream=True) as r:
+            buf, t0 = b"", time.time()
+            for chunk in r.iter_content(65536):
+                buf += chunk
+                if len(buf) >= cap or time.time() - t0 > timeout:
+                    break
+            return _Resp(r, buf)
     except requests.RequestException:
         return None
 
