@@ -325,11 +325,11 @@ body{{background:{paper};color:{ink}}}
 .mast .mt{{font-family:A;font-size:128px;line-height:.82;letter-spacing:-4px;color:{ink}}}
 .mast .mt em{{font-style:normal;color:{acc}}}
 .mast .m{{direction:rtl;text-align:left;font-weight:700;font-size:22px;line-height:1.5;color:{ink}b3}}
-.blob{{position:absolute;left:-120px;top:250px;width:620px;height:620px;border-radius:50%;
+.blob{{position:absolute;left:-190px;top:260px;width:600px;height:600px;border-radius:50%;
  background:radial-gradient(circle at 35% 30%,{acc}ee,{acc} 55%,{acc}cc);box-shadow:0 60px 120px -40px {acc}aa}}
-.ring{{position:absolute;left:-40px;top:330px;width:460px;height:460px;border-radius:50%;border:2px solid {paper}66}}
-.icon{{position:absolute;left:96px;top:420px;width:270px;height:270px;filter:drop-shadow(0 40px 50px rgba(0,0,0,.35))}}
-.kick{{position:absolute;right:0;top:250px;width:560px}}
+.ring{{position:absolute;left:-100px;top:350px;width:420px;height:420px;border-radius:50%;border:2px solid {paper}66}}
+.icon{{position:absolute;left:0;top:430px;width:240px;height:240px;filter:drop-shadow(0 40px 50px rgba(0,0,0,.35))}}
+.kick{{position:absolute;right:0;top:250px;width:530px}}
 .kick .k{{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:24px;color:{acc};letter-spacing:.3px}}
 .kick .k:before{{content:'';width:14px;height:14px;border-radius:4px;background:{acc};display:inline-block}}
 h1{{margin-top:18px;font-weight:900;font-size:76px;line-height:1.22;letter-spacing:-.6px;max-height:470px}}
