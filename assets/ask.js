@@ -217,7 +217,7 @@
     XL = new Promise(function (ok) {
       if (window.EKX) return ok(window.EKX);
       var sc = document.createElement("script");
-      sc.src = "/assets/ask-x.js?v=1"; sc.async = true;
+      sc.src = "/assets/ask-x.js?v=2"; sc.async = true;
       sc.onload = function () { ok(window.EKX || null); };
       sc.onerror = function () { XL = null; ok(null); };
       document.head.appendChild(sc);
