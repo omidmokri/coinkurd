@@ -56,6 +56,7 @@ import bot_pages as PGB  # noqa: E402  (every page of the site, from the site me
 import bot_world as WLB  # noqa: E402  (/world/: live world counters and the post studio)  (the market map: /heatmap/, /bubbles/, /money-flow/, /liquidity/, /etf/)
 import bot_obs as OBS  # noqa: E402  (the Observatory: /charts/ — liquidation heatmap and map)
 import bot_clips as CL  # noqa: E402
+import bot_digest as DG  # noqa: E402  (the morning news list and the economic calendar in the channel)
 import bot_proxy as PX  # noqa: E402
 import bot_proxy2 as PX2  # noqa: E402
 import bot_outage as OU  # noqa: E402
@@ -281,9 +282,128 @@ def tg(method, **params):
 _AMP = re.compile(r"&(?!(?:amp|lt|gt|quot|#\d+|#x[0-9a-fA-F]+);)")
 
 
+# Owner, Dec 4: no separator lines (━━━━, ────, ———, ➖➖➖ …) in any post; an empty line is the only separator.
+_RULE_LINE = re.compile(r"(?m)^[ \t]*(?:<[^>]+>)*[\u2500-\u257F\u2014\u2015\u25AC\u2796_=~\-]{3,}(?:<[^>]+>)*[ \t]*$")
+
+
+def no_rules(text):
+    """drop every line that is only a drawn separator, and keep at most one empty line between paragraphs"""
+    if not text:
+        return text or ""
+    t = _RULE_LINE.sub("", text)
+    t = re.sub(r"\n[ \t]*\n(?:[ \t]*\n)+", "\n\n", t)
+    return t.strip("\n") if t.strip() else text
+
+
 def fix_amp(text):
-    """escape bare '&' so Telegram's HTML parser never rejects a message"""
-    return _AMP.sub("&amp;", text or "")
+    """escape bare '&' so Telegram's HTML parser never rejects a message; separator lines are removed"""
+    return _AMP.sub("&amp;", no_rules(text or ""))
+
+
+# ------------------------------------------------------------------ the channel's own custom emoji (owner, Dec 4)
+# The set coinkurd_emoji_by_<bot> (assets/packs/emoji, made by bot_packs) holds our own animated emoji. Since Bot API
+# 9.4 a bot whose owner has Telegram Premium may put custom emoji in what it sends to private chats and groups;
+# channels are not in that list, so each chat is tried: a post Telegram refuses is sent again at once with the
+# ordinary emoji (nothing is ever deleted), and a chat where Telegram drops or refuses them is not tried again.
+_CE = {"map": None, "at": 0, "off": {}, "ok": set()}
+_CE_SKIP = re.compile(r"<(/?)(a|code|pre)\b[^>]*>", re.I)
+
+
+def custom_emoji_map():
+    if BOT_USERNAME and (_CE["map"] is None or time.time() - _CE["at"] > 6 * 3600):
+        r = tg("getStickerSet", name=f"coinkurd_emoji_by_{BOT_USERNAME}")
+        m = {}
+        for st in (r.get("result") or {}).get("stickers") or []:
+            em, cid = (st.get("emoji") or "").strip(), st.get("custom_emoji_id")
+            if em and cid:
+                m.setdefault(em, cid)
+                m.setdefault(em.replace("\ufe0f", ""), cid)
+        _CE["map"], _CE["at"] = m, time.time()
+        log.info("custom emoji: %d in the set", len(m))
+    return _CE["map"] or {}
+
+
+def emojify(chat_id, body, cap=40):
+    """wrap our emoji in <tg-emoji> outside tags, links and code; at most cap of them per message"""
+    if not body or "<tg-emoji" in body or os.environ.get("CUSTOM_EMOJI", "on") == "off":
+        return body
+    if time.time() < max(_CE["off"].get(str(chat_id), 0), _CE["off"].get("*", 0)):
+        return body
+    m = custom_emoji_map()
+    if not m:
+        return body
+    if _CE.get("rx_for") is not m:
+        keys = sorted(m, key=len, reverse=True)
+        _CE["rx"] = re.compile("|".join(re.escape(k) + ("\ufe0f?" if not k.endswith("\ufe0f") else "") for k in keys))
+        _CE["rx_for"] = m
+    rx = _CE["rx"]
+    out, depth, n = [], 0, [0]
+    for part in re.split(r"(<[^>]+>)", body):
+        if part.startswith("<") and part.endswith(">"):
+            t = _CE_SKIP.match(part)
+            if t:
+                depth += -1 if t.group(1) else 1
+            out.append(part)
+            continue
+        if depth > 0:
+            out.append(part)
+            continue
+
+        def wrap(mt):
+            if n[0] >= cap:
+                return mt.group(0)
+            cid = m.get(mt.group(0)) or m.get(mt.group(0).replace("\ufe0f", ""))
+            if not cid:
+                return mt.group(0)
+            n[0] += 1
+            return f'<tg-emoji emoji-id="{cid}">{mt.group(0)}</tg-emoji>'
+        out.append(rx.sub(wrap, part))
+    return "".join(out)
+
+
+_TG_EMOJI = re.compile(r'<tg-emoji emoji-id="\d+">(.*?)</tg-emoji>', re.S)
+
+
+def plain_emoji(body):
+    return _TG_EMOJI.sub(r"\1", body or "")
+
+
+def emoji_outcome(chat_id, sent, r):
+    """after a send that carried custom emoji: remember whether this chat keeps them"""
+    if not sent or "<tg-emoji" not in sent:
+        return
+    key = str(chat_id)
+    if r.get("ok"):
+        msg = r.get("result") or {}
+        ents = (msg.get("entities") or []) + (msg.get("caption_entities") or [])
+        if any(x.get("type") == "custom_emoji" for x in ents):
+            if key not in _CE["ok"]:
+                _CE["ok"].add(key)
+                log.info("custom emoji: shown in chat %s", chat_id)
+        else:
+            _CE["off"][key] = time.time() + 24 * 3600
+            log.info("custom emoji: chat %s accepted the post but dropped them; plain emoji there for a day", chat_id)
+    elif r.get("error_code") == 400:
+        # a channel may refuse them on its own; anywhere else a refusal is about the bot, so stop everywhere
+        scope = key if (key.startswith("@") or key == str(CHANNEL)) else "*"
+        _CE["off"][scope] = time.time() + 24 * 3600
+        log.info("custom emoji: refused in %s (%s); plain emoji in %s for a day", chat_id, r.get("description"),
+                 "that chat" if scope == key else "every chat")
+
+
+def _with_emoji(chat_id, field, data, call):
+    """call(data) with our custom emoji in data[field]; refused -> once more with the ordinary emoji"""
+    orig = data.get(field) or ""
+    rich = emojify(chat_id, orig)
+    if rich == orig:
+        return call(data)
+    data[field] = rich
+    r = call(data)
+    emoji_outcome(chat_id, rich, r)
+    if not r.get("ok") and r.get("error_code") == 400:      # refused, so nothing was posted: send it plain
+        data[field] = orig
+        r = call(data)
+    return r
 
 
 def send(chat_id, text, kb=None, preview=False, **kw):
@@ -292,7 +412,7 @@ def send(chat_id, text, kb=None, preview=False, **kw):
              link_preview_options={"is_disabled": not preview}, **kw)
     if kb:
         p["reply_markup"] = kb
-    return tg("sendMessage", **p)
+    return _with_emoji(chat_id, "text", p, lambda d: tg("sendMessage", **d))
 
 
 def edit(chat_id, mid, text, kb=None):
@@ -1020,7 +1140,8 @@ def group_send(chat_id, text, kb=None, plain=False, photo=None, video=None, phot
         data.update({k: v for k, v in kw.items() if v is not None})
         if kb:
             data["reply_markup"] = json.dumps(kb)
-        return _post_with_retry("sendVideo", data, files={"video": ("coin_kurd.mp4", video, "video/mp4")})
+        return _with_emoji(chat_id, "caption", data, lambda d: _post_with_retry(
+            "sendVideo", d, files={"video": ("coin_kurd.mp4", video, "video/mp4")}))
     if photos:                                   # a carousel: one album, in order, so the set stays together
         imgs = [p for p in photos if isinstance(p, bytes)][:10]
         if imgs:
@@ -1043,7 +1164,8 @@ def group_send(chat_id, text, kb=None, plain=False, photo=None, video=None, phot
             data.update({k: v for k, v in kw.items() if v is not None})
             if kb:
                 data["reply_markup"] = json.dumps(kb)
-            r = _post_with_retry("sendPhoto", data, files={"photo": ("chart.jpg", img)})
+            r = _with_emoji(chat_id, "caption", data,
+                            lambda d: _post_with_retry("sendPhoto", d, files={"photo": ("chart.jpg", img)}))
             if r.get("ok"):
                 return r
         log.info("picture unavailable for this post; sending text only")
@@ -1051,7 +1173,7 @@ def group_send(chat_id, text, kb=None, plain=False, photo=None, video=None, phot
     data.update({k: v for k, v in kw.items() if v is not None})
     if kb:
         data["reply_markup"] = kb
-    return _post_with_retry("sendMessage", data)
+    return _with_emoji(chat_id, "text", data, lambda d: _post_with_retry("sendMessage", d))
 
 
 def channel_poll(chat_id, question, options):
@@ -2056,6 +2178,8 @@ def main():
     OA.start(s, group_send, CHANNEL, sorted(ADMIN_IDS), MAIN_WT, DP.push_files, V.SIG)
     HB.start(s, group_send, edit_in_place, CHANNEL, MAIN_WT, DP.push_files, group=GROUP)
     CL.start(s, group_send, CHANNEL)
+    DG.start(s, group_send, CHANNEL, D.load,
+             lambda p: DP.ai.generate(p, temperature=0.2, max_tokens=3500))   # 07:00 news list, 08:00 calendar (Tehran)
     AL.start(s, API, CHANNEL, sorted(ADMIN_IDS), V.SIG, lambda: (save_state(s), push_state()),
              DP.push_files, MAIN_WT)          # picture report: 07:30 and 19:30 Tehran
     # Owner's rule (Dec 4): a channel post is sent once, complete, and is never deleted or deleted-and-sent-again.
