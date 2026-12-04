@@ -8,8 +8,14 @@
   var preview = !API && /[?&]acct=preview(&|$)/.test(location.search);
   if (!API && !preview) return;
   var UA = navigator.userAgent || '';
-  var inApp = /; wv\)|FBAN|FBAV|Instagram|Line\/|Telegram|MicroMessenger/i.test(UA);
+  // Our own Android app (a WebView) and other apps' built-in browsers: Google refuses to sign in inside them. Our app
+  // hands the sign-in to the phone's browser and takes it back with a one-time code (see hand-off below).
+  var isApp = /EntekhabApp\//.test(UA);
+  var inApp = !isApp && /; wv\)|FBAN|FBAV|Instagram|Line\/|Telegram|MicroMessenger/i.test(UA);
+  var android = /Android/i.test(UA), ios = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+  var mobile = android || ios || isApp;
   var hasPasskey = !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create);
+  var handBack = null, extHand = null, walletPick = false, googleOut = false, pasteOpen = false;
   var me = null, msg = null, busy = false, pend = null, entered = false, msgShown = null, confirmDel = false, emailOpen = false, pendingEmail = null, lastResult = null, open = false;
 
   function lang() {
@@ -99,7 +105,7 @@
     });
   }
 
-  function back() { var r = location.pathname + (location.search.replace(/[?&](tgf|acct)=[^&]*/g, '').replace(/^&/, '?')); return r.length > 1 ? r : '/me/'; }
+  function back() { var r = location.pathname + (location.search.replace(/[?&](tgf|acct|ekh|ekx|ekc|ekr)=[^&]*/g, '').replace(/^&/, '?')); return r.length > 1 ? r : '/me/'; }
   function done(result) {
     busy = false; lastResult = result;
     if (T.fa.m[result]) msg = { kind: 'ok', text: mt(result) };
@@ -111,6 +117,17 @@
   // remember that this tab started a sign-in, so a result in the address is only trusted when it was asked for
   function leaving(url) { try { sessionStorage.setItem('ek_acct_wait', String(Date.now())); } catch (e) { } location.href = url; }
   function oauth(p) {
+    if (isApp) {                    // the phone's browser does the sign-in; the code comes back to this app
+      busy = true; render();
+      newHand().then(function (c) { return call('POST', '/v1/auth/' + p + '/start', { mode: mode(), ret: '/me/', hand: c }); }).then(function (j) {
+        var ok = p === 'github' ? /^https:\/\/github\.com\/login\/oauth\/authorize\?/ : /^https:\/\/accounts\.google\.com\/o\/oauth2\/v2\/auth\?/;
+        if (!ok.test(j.url)) throw Object.assign(new Error('x'), { code: 'default' });
+        busy = false; pasteOpen = false; msg = { kind: 'info', text: mt('handGo') }; render();
+        location.href = j.url;        // the app opens this in the phone's browser
+      }).catch(fail);
+      return;
+    }
+    if (p === 'google' && inApp) { googleOut = true; walletPick = false; msg = null; render(); showOut(); return; }
     if (mode() === 'login') { busy = true; render(); leaving(API + '/v1/auth/' + p + '/start?mode=login&return=' + encodeURIComponent('/me/')); return; }
     busy = true; render();          // adding a method to the account starts from a POST only
     call('POST', '/v1/auth/' + p + '/start', { mode: 'link', ret: '/me/' }).then(function (j) {
@@ -131,7 +148,10 @@
     },
     wallet: function () {
       var eth = window.ethereum;
-      if (!eth || !eth.request) { say('info', t().noWallet); return; }
+      if (!eth || !eth.request) {
+        if (mobile && !extHand && mode() === 'login') { walletPick = !walletPick; googleOut = false; msg = null; render(); showOut(); return; }
+        say('info', t().noWallet); return;
+      }
       busy = true; say('info', t().walletNote);
       var address;
       eth.request({ method: 'eth_requestAccounts' }).then(function (a) {
@@ -139,14 +159,17 @@
         if (!/^0x[0-9a-fA-F]{40}$/.test(address || '')) throw Object.assign(new Error('x'), { code: 'cancelled' });
         return eth.request({ method: 'eth_chainId' }).catch(function () { return '0x1'; });
       }).then(function (cid) {
-        return call('POST', '/v1/auth/wallet/start', { address: address, chainId: parseInt(cid, 16) || 1, mode: mode(), ret: '/me/' });
+        return call('POST', '/v1/auth/wallet/start', { address: address, chainId: parseInt(cid, 16) || 1, mode: mode(), ret: '/me/', hand: extHand ? extHand.c : undefined });
       }).then(function (j) {
         var bytes = new TextEncoder().encode(j.message), hex = '0x';
         for (var i = 0; i < bytes.length; i++) hex += bytes[i].toString(16).padStart(2, '0');
         return eth.request({ method: 'personal_sign', params: [hex, address] }).then(function (sig) {
           return call('POST', '/v1/auth/wallet/verify', { flow: j.flow, signature: sig });
         }, function () { throw Object.assign(new Error('x'), { code: 'cancelled' }); });
-      }).then(function (r) { return done(r.result); }).catch(function (e) { fail(e && e.code ? e : { code: 'cancelled' }); });
+      }).then(function (r) {
+        if (r.hand) { busy = false; handBack = { code: r.hand, to: extHand && extHand.r }; extHand = null; msg = null; render(); tryBack(); return; }
+        return done(r.result);
+      }).catch(function (e) { fail(e && e.code ? e : { code: 'cancelled' }); });
     },
     passkey: function () { passkeyLogin(); },
     email: function () { emailOpen = !emailOpen; render(); var i = root.querySelector('input[type=email]'); if (i) i.focus(); },
@@ -154,6 +177,49 @@
 
   function b64uToBuf(s) { var b = atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)); var u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; }
   function bufToB64u(buf) { var u = new Uint8Array(buf), s = ''; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+
+  // ------------------------------------------------------------ hand-off between the app / a wallet's browser and this one
+  // The browser that starts keeps a random verifier (never sent); the other browser gets a one-time code that is
+  // useless without it. Kept under ek_acct_* so it is never synced to the account.
+  var HK = 'ek_acct_hand';
+  function rnd(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return bufToB64u(a.buffer); }
+  function newHand() {
+    var v = rnd(32);
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(function (d) {
+      var c = bufToB64u(d);
+      try { localStorage.setItem(HK, JSON.stringify({ v: v, c: c, t: Date.now() })); } catch (e) { }
+      return c;
+    });
+  }
+  function myHand() { try { var h = JSON.parse(localStorage.getItem(HK) || 'null'); if (h && h.v && Date.now() - h.t < 15 * 60000) return h; } catch (e) { } return null; }
+  function redeem(code) {
+    var h = myHand();
+    if (!h) return Promise.reject({ code: 'expired' });
+    busy = true; render();
+    return call('POST', '/v1/auth/hand/redeem', { code: code, verifier: h.v }).then(function (r) {
+      try { localStorage.removeItem(HK); } catch (e) { }
+      pasteOpen = false; return done(r.result);
+    }, function (e) { try { localStorage.removeItem(HK); } catch (x) { } throw e; });
+  }
+  // the address that brings the one-time code back: our app, or Chrome (the browser a wallet app was opened from)
+  function backUrl(code, to) {
+    var pkg = to === 'app' ? 'net.entekhab.app' : to === 'chrome' ? 'com.android.chrome' : '';
+    if (!android || !pkg) return null;
+    return 'intent://entekhab.net/me/?ekh=' + code + '#Intent;scheme=https;package=' + pkg + ';end';
+  }
+  function showOut() { var b = root.querySelector('.ek-ac-hint'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  function tryBack() { var u = handBack && backUrl(handBack.code, handBack.to); if (u) setTimeout(function () { location.href = u; }, 400); }
+  function walletLink(app) {
+    return newHand().then(function (c) {
+      var page = 'entekhab.net/me/?ekx=wallet&ekc=' + c + '&ekr=' + (isApp ? 'app' : android ? 'chrome' : 'web');
+      return app === 'mm' ? 'https://metamask.app.link/dapp/' + page : 'https://link.trustwallet.com/open_url?coin_id=60&url=' + encodeURIComponent('https://' + page);
+    });
+  }
+  function copy(text, b) {
+    var ok = function () { var s = b.querySelector('span'); if (s) s.textContent = t().handCopied; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function () { });
+    else { var ta = el('textarea', { readonly: true }); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) { } ta.remove(); }
+  }
 
   function passkeyCreate() {
     busy = true; render();
@@ -208,6 +274,16 @@
         return call('POST', '/v1/auth/telegram/verify', { flow: tgf, auth: auth }).then(function (r) { lastResult = r.result; msg = { kind: 'ok', text: mt(T.fa.m[r.result] ? r.result : 'in') }; });
       };
     } else if (tgf) clean = true;
+    var hd = /[#&]ek_hand=([A-Za-z0-9_-]{32})/.exec(h), hq = q.get('ekh');
+    var code = hd ? hd[1] : (hq && /^[A-Za-z0-9_-]{32}$/.test(hq) ? hq : null);
+    if (hd || hq) clean = true;
+    if (code) {
+      if (myHand() && (isApp || !hd)) job = function () { return redeem(code); };   // Google/GitHub hand-offs only ever start in the app
+      else handBack = { code: code, to: 'app' };      // finished here in the phone's browser for the app
+    }
+    var ec = q.get('ekc');
+    if (q.get('ekx') === 'wallet' && ec && /^[A-Za-z0-9_-]{43}$/.test(ec)) extHand = { c: ec, r: /^(app|chrome|web)$/.test(q.get('ekr') || '') ? q.get('ekr') : 'web' };
+    if (q.get('ekx') || ec || q.get('ekr')) clean = true;
     var em = /[#&]ek_email=([A-Za-z0-9_-]{32})\.([A-Za-z0-9_-]{43})/.exec(h);
     if (em) { clean = true; pendingEmail = { flow: em[1], token: em[2] }; }
     try { var sm = sessionStorage.getItem('ek_acct_msg'); if (sm) { sessionStorage.removeItem('ek_acct_msg'); if (T.fa.m[sm]) msg = { kind: 'ok', text: mt(sm) }; } } catch (e) { }
@@ -273,8 +349,7 @@
     var P = (me && me.providers) || {}, grid = el('div', { class: 'ek-ac-grid' + (linked ? ' sm' : '') }), i = 0;
     ['google', 'github', 'telegram', 'wallet', 'passkey', 'email'].forEach(function (p) {
       if (!P[p]) return;
-      if (p === 'google' && inApp) return;
-      if (p === 'passkey' && !hasPasskey) return;
+      if (p === 'passkey' && (!hasPasskey || extHand || isApp)) return;   // the app's WebView needs an app update for passkeys
       if (linked && linked[p] && p !== 'passkey' && p !== 'wallet') return;
       grid.appendChild(tile(p, p === 'passkey' && me && me.signedIn ? passkeyCreate : START[p], i++));
     });
@@ -325,14 +400,45 @@
       card.appendChild(box);
     }
 
+    if (handBack) {
+      var bu = backUrl(handBack.code, handBack.to), cb;
+      card.appendChild(el('div', { class: 'ek-ac-box ek-ac-hand' }, [el('b', { text: handBack.to === 'chrome' ? L.handBackTB : L.handBackT }),
+        el('p', { text: bu ? L.handBackB : L.handCodeB }),
+        el('div', { class: 'ek-ac-row' }, [bu ? el('a', { class: 'ek-ac-b p', href: bu }, [el('span', { text: handBack.to === 'chrome' ? L.handBackGoB : L.handBackGo })]) : null,
+          cb = btn(L.handCopy, function () { copy(handBack.code, cb); })]),
+        el('code', { class: 'ek-ac-code', dir: 'ltr', text: handBack.code })]));
+      root.appendChild(card); return;
+    }
     if (!me.signedIn) {
+      if (extHand) card.appendChild(el('div', { class: 'ek-ac-box' }, [el('b', { text: L.extT }), el('p', { text: L.extB })]));
+      if (myHand() && !extHand) {
+        if (!pasteOpen) card.appendChild(el('button', { type: 'button', class: 'ek-ac-link ek-ac-paste-o', on: { click: function () { pasteOpen = true; render(); var i = root.querySelector('.ek-ac-paste input'); if (i) i.focus(); } }, text: L.handPasteT }));
+        else {
+          var pin = el('input', { type: 'text', dir: 'ltr', autocomplete: 'off', spellcheck: 'false', maxlength: '40', placeholder: L.handPastePh, 'aria-label': L.handPastePh });
+          card.appendChild(el('div', { class: 'ek-ac-row ek-ac-mail ek-ac-paste' }, [pin, btn(L.handPasteGo, function () {
+            var v = (pin.value || '').trim();
+            if (!/^[A-Za-z0-9_-]{32}$/.test(v)) { say('err', errText('bad_proof')); return; }
+            redeem(v).catch(fail);
+          }, 'p')]));
+        }
+      }
       card.appendChild(el('p', { class: 'ek-ac-pick', text: L.pick }));
-      card.appendChild(methodButtons(null)); mailForm(card, L);
+      card.appendChild(methodButtons(extHand ? { google: 1, github: 1, telegram: 1, passkey: 1, email: 1 } : null)); mailForm(card, L);
+      if (googleOut) {
+        var here = 'https://entekhab.net/me/', cg;
+        card.appendChild(el('div', { class: 'ek-ac-box ek-ac-hint' }, [el('b', { text: L.inAppT }), el('p', { text: android ? L.inAppB : L.inAppBi }),
+          el('div', { class: 'ek-ac-row' }, [android ? el('a', { class: 'ek-ac-b p', href: 'intent://entekhab.net/me/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(here) + ';end' }, [el('span', { text: L.inAppGo })]) : null,
+            cg = btn(L.copyLink, function () { copy(here, cg); })])]));
+      }
+      if (walletPick) {
+        var wb = function (k, name) { return btn(name, function () { busy = true; render(); walletLink(k).then(function (u) { busy = false; pasteOpen = false; msg = { kind: 'info', text: mt('walletGo') }; render(); location.href = u; }).catch(fail); }, null, 'wallet'); };
+        card.appendChild(el('div', { class: 'ek-ac-box ek-ac-hint' }, [el('b', { text: L.walletPickT }), el('p', { text: L.walletPickB }),
+          el('div', { class: 'ek-ac-row' }, [wb('mm', 'MetaMask'), wb('tw', 'Trust Wallet')])]));
+      }
       if (me.providers && me.providers.passkey && hasPasskey)
         card.appendChild(el('button', { type: 'button', class: 'ek-ac-new', disabled: busy, on: { click: function () { if (preview) { say('info', L.preview); return; } msg = null; passkeyCreate(); } } },
           [el('span', { class: 'ek-ac-plus', 'aria-hidden': 'true', text: '+' }), el('span', { text: L.passkeyNew })]));
       card.appendChild(el('p', { class: 'ek-ac-lead', text: L.lead }));
-      if (inApp && me.providers && me.providers.google) card.appendChild(el('p', { class: 'ek-ac-mute', text: L.inApp }));
     } else if (me.askJoin) {
       card.appendChild(el('div', { class: 'ek-ac-box' }, [el('b', { text: L.joinT }), el('p', { text: L.joinB }), methodList(false),
         el('div', { class: 'ek-ac-row' }, [btn(L.joinGo, function () { join(me.account); }, 'p'), btn(L.joinNo, function () { signOut(); })])]));

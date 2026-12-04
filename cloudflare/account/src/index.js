@@ -130,12 +130,28 @@ async function startFlow(req, env, kind, data) {
   const id = await S.newFlow(env, kind, { ...data, mode, uid, ret: safeReturn(data.ret) }, FLOW_SECONDS);
   return { id, cookie: setCookie(FID, id, FLOW_SECONDS) };
 }
-async function takeBound(req, env, id, kind) {
+async function takeBound(req, env, id, kind, handOk = false) {
   const c = cookies(req)[FID];
-  if (!c || !same(c, String(id || ''))) throw new Fail(403, 'other_browser');
+  if (!c || !same(c, String(id || ''))) {
+    if (!handOk) throw new Fail(403, 'other_browser');
+    const f = await S.takeFlow(env, id, kind);          // a hand-off flow is bound to its verifier, not to a cookie
+    if (!f) throw new Fail(410, 'expired');
+    if (!f.hand) throw new Fail(403, 'other_browser');
+    return f;
+  }
   const f = await S.takeFlow(env, id, kind);
   if (!f) throw new Fail(410, 'expired');
   return f;
+}
+
+/* Hand-off: a sign-in that starts in one browser (the Android app's WebView, where Google refuses to sign in) and is
+   finished in another (the phone's own browser or a wallet app's browser). The starting browser keeps a random
+   verifier and sends only its hash (`hand`). The finishing browser gets a one-time code; that code is worth nothing
+   without the verifier, so it can only sign in the browser that started — never the person who sent a link. */
+const HAND_SECONDS = 300;
+function handOf(v) { return typeof v === 'string' && /^[A-Za-z0-9_-]{43}$/.test(v) ? v : null; }
+async function handCode(env, f, provider, subject, label, extra = {}) {
+  return S.newFlow(env, 'hand', { hand: f.hand, mode: f.mode, uid: f.uid || null, ret: f.ret, provider, subject, label, ...extra }, HAND_SECONDS);
 }
 
 // ---------------------------------------------------------------- GitHub and Google (redirects)
@@ -182,10 +198,10 @@ const OAUTH = {
   },
 };
 
-async function oauthUrl(req, env, p, mode, ret) {
+async function oauthUrl(req, env, p, mode, ret, hand = null) {
   if (!providers(env)[p]) throw new Fail(404, 'off');
   const verifier = randId(32), nonce = randId(16);
-  const { id, cookie } = await startFlow(req, env, 'oauth:' + p, { verifier, nonce, mode, ret });
+  const { id, cookie } = await startFlow(req, env, 'oauth:' + p, { verifier, nonce, mode, ret, ...(hand ? { hand } : {}) });
   const o = OAUTH[p], q = new URLSearchParams({
     ...o.params(env, { nonce }), redirect_uri: conf(env).api + `/v1/auth/${p}/callback`, state: id,
     code_challenge: b64u(await sha256(verifier)), code_challenge_method: 'S256',
@@ -205,11 +221,15 @@ async function oauthCallback(req, env, ctx, p, url) {
   try {
     if (!providers(env)[p]) throw new Fail(404, 'off');
     const state = url.searchParams.get('state'), code = url.searchParams.get('code');
-    const f = await takeBound(req, env, state, 'oauth:' + p);
+    const f = await takeBound(req, env, state, 'oauth:' + p, true);
     ret = f.ret;
     if (url.searchParams.get('error') || !code) throw new Fail(400, 'cancelled');
     const id = await OAUTH[p].identify(env, code, f, conf(env).api + `/v1/auth/${p}/callback`);
     if (id.after) ctx.waitUntil(id.after);
+    if (f.hand) {             // finished in another browser: hand back a one-time code instead of a session
+      const h = await handCode(env, f, p, id.subject, id.label);
+      return redirect(`${site}${ret}#ek_hand=${h}`, [setCookie(FID, '', 0)]);
+    }
     const done = await finish(env, f, p, id.subject, id.label, await who(req, env), ipOf(req));
     return redirect(`${site}${ret}#ek_auth=${done.result}`, sessionCookies(done));
   } catch (e) {
@@ -242,7 +262,7 @@ async function api(req, env, ctx, url) {
   m = path.match(/^\/v1\/auth\/(github|google)\/start$/);
   if (m && method === 'POST') {
     const b = await body(req);
-    const { url: to, cookie } = await oauthUrl(req, env, m[1], b.mode === 'link' ? 'link' : 'login', b.ret);
+    const { url: to, cookie } = await oauthUrl(req, env, m[1], b.mode === 'link' ? 'link' : 'login', b.ret, handOf(b.hand));
     return withCookies(reply(req, env, { url: to }), [cookie]);
   }
 
@@ -337,7 +357,8 @@ async function api(req, env, ctx, url) {
     const msg = siweMessage({ domain: new URL(c.site).host, uri: c.site, address: b.address, chainId, nonce,
       issuedAt: now.toISOString(), expiresAt: new Date(+now + 5 * 60e3).toISOString(),
       statement: 'Sign in to entekhab.net. This only proves that you own this address: it is not a transaction, it approves nothing and it costs nothing.' });
-    const { id, cookie } = await startFlow(req, env, 'wallet', { mode: b.mode, ret: b.ret, address: b.address.toLowerCase(), msg, exp: +now + 5 * 60e3 });
+    const hand = handOf(b.hand);
+    const { id, cookie } = await startFlow(req, env, 'wallet', { mode: hand ? 'login' : b.mode, ret: b.ret, address: b.address.toLowerCase(), msg, exp: +now + 5 * 60e3, ...(hand ? { hand } : {}) });
     return withCookies(reply(req, env, { flow: id, message: msg }), [cookie]);
   }
   if (path === '/v1/auth/wallet/verify' && method === 'POST') {
@@ -347,6 +368,7 @@ async function api(req, env, ctx, url) {
     let addr;
     try { addr = recover(f.msg, b.signature); } catch (e) { throw new Fail(400, 'bad_proof'); }
     if (addr !== f.address) throw new Fail(400, 'bad_proof');
+    if (f.hand) return reply(req, env, { hand: await handCode(env, f, 'wallet', addr, shortAddr(checksum(addr))), ret: f.ret });
     const done = await finish(env, f, 'wallet', addr, shortAddr(checksum(addr)), await who(req, env), ipOf(req));
     return withCookies(reply(req, env, { result: done.result, ret: f.ret }), sessionCookies(done));
   }
@@ -397,6 +419,17 @@ async function api(req, env, ctx, url) {
     catch (e) { throw new Fail(400, 'bad_proof'); }
     await env.DB.prepare('UPDATE passkeys SET counter=?2, last_used=?3 WHERE cred_id=?1').bind(credId, r.counter, Date.now()).run();
     const done = await finish(env, f, 'passkey', credId, 'Passkey', await who(req, env), ipOf(req));
+    return withCookies(reply(req, env, { result: done.result, ret: f.ret }), sessionCookies(done));
+  }
+
+  // -------- hand-off: the browser that started a sign-in elsewhere trades the one-time code and its verifier for a session
+  if (path === '/v1/auth/hand/redeem' && method === 'POST') {
+    if (await S.limited(env, 'hand', ipOf(req), 30, 600)) throw new Fail(429, 'slow_down');
+    const b = await body(req);
+    const f = await S.takeFlow(env, String(b.code || ''), 'hand');      // single use, even when the verifier is wrong
+    if (!f) throw new Fail(410, 'expired');
+    if (typeof b.verifier !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(b.verifier) || !same(b64u(await sha256(b.verifier)), f.hand)) throw new Fail(400, 'bad_proof');
+    const done = await finish(env, f, f.provider, f.subject, f.label, await who(req, env), ipOf(req));
     return withCookies(reply(req, env, { result: done.result, ret: f.ret }), sessionCookies(done));
   }
 
