@@ -50,16 +50,32 @@
     return SD;
   }
   var NUM = /(^|[^A-Za-z{0-9])(\d[\d,]*(?:\.\d+)?)/g;
-  function look(M, t) {
+  function look(M, t, no) {
     var core = t.trim(); if (!core || !/[A-Za-z]{2}/.test(core)) return null;
     if (M[core]) return t.replace(core, M[core]);
     var nums = [], k = core.replace(NUM, function (m, p, n) { nums.push(n); return p + "{" + nums.length + "}"; });
     var v = M[k]; if (!v) { var c2 = k.replace(/[\s:·…]+$/, ""); v = M[c2] && M[c2] + k.slice(c2.length); }
-    if (!v) return null;
+    if (!v) return comp(M, t, core, no);
     return t.replace(core, v.replace(/\{(\d+)\}/g, function (m, i) { return nums[i - 1] != null ? nums[i - 1] : m; }));
   }
+  /* An answer joins a phrase and a name in one text ("Live price of BTC", "In US dollar"), which no dictionary
+     holds whole: split it once at a word, and translate each side that is a phrase; a symbol (BTC, ETH/USDT) stays. */
+  var TOK = /^[A-Z0-9$€£¥%.,:+\/()\-]+(\s+[A-Z0-9$€£¥%.,:+\/()\-]+)*$/;
+  function one(M, s) { if (TOK.test(s)) return s; var y = look(M, s, 1); return y == null ? null : y; }
+  function comp(M, t, core, no) {
+    if (no) return null;
+    var w = core.split(/\s+/); if (w.length < 2 || w.length > 14) return null;
+    for (var i = w.length - 1; i > 0; i--) {
+      var a = w.slice(0, i).join(" "), b = w.slice(i).join(" ");
+      if (TOK.test(a) && TOK.test(b)) return null;
+      var ta = one(M, a); if (ta == null) continue;
+      var tb = one(M, b); if (tb == null) continue;
+      return t.replace(core, ta + " " + tb);
+    }
+    return null;
+  }
   function selfTr(el) {
-    var o = other(); if (!el || !o || o.by !== "self") return;
+    var o = other(); if (!el || !o) return;   /* also after i18n.js / ar.js, for what their whole-text lookup misses */
     selfDict(o.code).then(function (M) {
       var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, all = [];
       while ((n = w.nextNode())) all.push(n);
