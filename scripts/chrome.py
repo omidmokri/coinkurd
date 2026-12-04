@@ -249,6 +249,8 @@ NAV = [
          L("چه توکنی کِی از قفل درمی‌آید و چقدر", "چ تۆکنێک کەی لە قوفڵ دەردەچێت و چەند", "Which tokens unlock, when and how many")),
         ("/dex/", "globe", L("معامله در صرافی غیرمتمرکز", "مامەڵە لە ئاڵوگۆڕگەی نامەرکەزی", "Trade on a DEX"),
          L("Hyperliquid و CoW Swap با کیف پول خودتان", "Hyperliquid و CoW Swap بە جزدانی خۆت", "Hyperliquid and CoW Swap from your own wallet")),
+        ("/time/", "calendar", L("تبدیل تاریخ و تقویم", "گۆڕینی ڕێکەوت و ڕۆژژمێر", "Date converter & calendar"),
+         L("شمسی، میلادی و قمری، تعطیلات، سن و ساعت جهانی", "هەتاوی، زایینی و کۆچی، پشووەکان، تەمەن و کاتژمێری جیهانی", "Solar, Gregorian and lunar dates, holidays, age, world clock")),
         ("/safety/", "shield", L("بررسی امنیت توکن", "پشکنینی ئاسایشی تۆکن", "Token safety check"),
          L("هانی‌پات، مالیات معامله و نقدینگی", "هانی‌پۆت، باجی مامەڵە و نەختینە", "Honeypot, trading tax and liquidity")),
         ("/me/", "user", L("فضای من", "بۆشاییی من", "My space"),

@@ -172,7 +172,7 @@ def page():
         "diff": tri("فاصله دو تاریخ، روزهای کاری و جمع تاریخ", "ماوەی دوو ڕێکەوت، ڕۆژانی کار و کۆکردنەوەی ڕێکەوت", "Between two dates, working days and adding dates"),
         "world": tri("ساعت جهانی", "کاتژمێری جیهانی", "World clock"),
     }
-    panels = "\n".join(f'<section class="tm-panel" id="{k}" data-panel="{k}" role="tabpanel"><h2>{heads[k]}</h2>\n{sec[k]}\n</section>' for k, *_ in TABS)
+    panels = "\n".join(f'<section class="tm-panel" id="{k}" data-panel="{k}" role="tabpanel"{"" if k == "today" else " hidden"}><h2>{heads[k]}</h2>\n{sec[k]}\n</section>' for k, *_ in TABS)
     doc = f"""<!doctype html><html lang="fa" dir="rtl" class="ek-v2 ek-v3 ek-deep"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="no-referrer">
