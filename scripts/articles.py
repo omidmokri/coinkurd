@@ -739,7 +739,7 @@ def safe_eval(expr):
     return ev(ast.parse(e2, mode="eval").body), lits
 
 
-def check_calcs(b, excerpts):
+def check_calcs(b, excerpts, prior=None):
     """keep the calculations whose inputs come from the cited excerpts (or are stated hypothetical round numbers) and whose
     result is right; return the figures they add (results and hypotheticals) as extra text for the number check"""
     pool = []
@@ -772,13 +772,15 @@ def check_calcs(b, excerpts):
             continue
         def known(x):
             ax = abs(x)
-            return (ax in FREE or ax in {abs(g) for g in given.values()}
+            return (ax in FREE or ax in {abs(g) for g in given.values()} or any(abs(p - ax) < 1e-9 for p in prior or [])
                     or any(abs(p - ax) < 1e-9 or abs(p - ax * 100) < 1e-7 for p in pool))
         if not all(known(x) for x in lits):
             print(f"  calculation dropped (an input no source gives): {c.get('expr')}")
             continue
         shown = re.sub(r"\s+", " ", str(c["expr"]).replace("*", "×").replace("/", "÷")).strip()
         ok.append({"expr": shown, "result": str(c.get("result")).strip(), "given": given})
+        if prior is not None:                       # a later step of the worked example may use this result
+            prior.extend([abs(res)] + [abs(g) for g in given.values()])
         extra.append(f"{res_s} " + " ".join(str(g) for g in given.values()))
     b["calc"] = ok
     return extra
@@ -805,13 +807,15 @@ def text_of(b):
 def verify(a, by_id):
     items = blocks_of(a)
     # unknown ids out
-    extras = {}
+    extras, prior = {}, []
     for j, (_, b) in enumerate(items):
         b["c"] = [c for c in dict.fromkeys(b.get("c") or []) if c in by_id]
         for k in ("t", "term", "def"):
             if k in b:
                 b[k] = strip_marks(b[k])
-        extras[j] = check_calcs(b, [by_id[c]["excerpt"] for c in b["c"]])
+        extras[j] = check_calcs(b, [by_id[c]["excerpt"] for c in b["c"]], prior)
+        if b.get("calc"):
+            extras[j] = extras[j] + [" ".join(str(x) for x in prior)]
     verdicts = {}
     for start in range(0, len(items), 25):
         batch = items[start:start + 25]
