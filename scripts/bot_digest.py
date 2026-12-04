@@ -314,9 +314,30 @@ def tick(s, now, load, send_fn, channel, generate=None):
     return sent
 
 
+def dry_run(s, load, generate=None):
+    """once, on the first start after this module shipped: build the news list with the model and log it, unsent"""
+    st = s.setdefault(KEY, {})
+    if st.get("dry"):
+        return
+    st["dry"] = int(time.time())
+    now = time.time()
+    picked = pick_news(load("news"), now)
+    lines = shorten(picked, generate)
+    body, n = news_post(lines, now)
+    log.info("news list dry run: %d stories, %d lines, %d chars, %d shortened by the model; first lines: %s",
+             len(picked), n, len(body), sum(1 for (_, a), (_, b) in zip(picked, lines) if a != b),
+             " | ".join(ln for _, ln in lines[:4]))
+    wk = week_post((load("ecocal") or {}).get("events") or [], now)
+    log.info("calendar dry run: %s chars this week", len(wk or ""))
+
+
 def start(s, send_fn, channel, load, generate=None):
     def loop():
         time.sleep(90)
+        try:
+            dry_run(s, load, generate)
+        except Exception:
+            log.exception("digest dry run failed")
         while True:
             try:
                 tick(s, time.time(), load, send_fn, channel, generate)
