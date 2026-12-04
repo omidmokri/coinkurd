@@ -71,6 +71,10 @@
     for (var i = w.length - 1; i > 0; i--) {
       var a = w.slice(0, i).join(" "), b = w.slice(i).join(" ");
       if (TOK.test(a) && TOK.test(b)) return null;
+      /* the whole phrase first ("Live price of {1}"), so the name lands where the language puts it */
+      var ka = M[a + " {1}"], kb = M["{1} " + b], x;
+      if (ka && (x = one(M, b)) != null) return t.replace(core, ka.replace("{1}", x));
+      if (kb && (x = one(M, a)) != null) return t.replace(core, kb.replace("{1}", x));
       var ta = one(M, a); if (ta == null) continue;
       var tb = one(M, b); if (tb == null) continue;
       return t.replace(core, ta + " " + tb);
@@ -294,7 +298,7 @@
     XL = new Promise(function (ok) {
       if (window.EKX) return ok(window.EKX);
       var sc = document.createElement("script");
-      sc.src = "/assets/ask-x.js?v=4"; sc.async = true;
+      sc.src = "/assets/ask-x.js?v=5"; sc.async = true;
       sc.onload = function () { ok(window.EKX || null); };
       sc.onerror = function () { XL = null; ok(null); };
       document.head.appendChild(sc);
