@@ -264,9 +264,23 @@ def renum(s):
 
 
 # ------------------------------------------------------------------ HTML: the English of each page
+# The site's own apps (the Observatory, the money-flow pages, the world) carry their four languages themselves and wrap
+# their page in translate="no" so this Arabic layer stays out. The other languages have no text of their own there, so
+# the world layer (scripts/i18n_site.py, assets/i18n.js: OWN) does go into these containers -- and only these.
+OWN_IDS = {"ob-main", "ob", "mm-main", "mm", "wl-main", "wl"}
+OWN_CLASSES = {"mm-toast", "mm-tip", "mm-modal", "mm-menu", "wl-mbox"}
+
+
+def own_app(a):
+    """a translate="no" container that is one of the site's own four-language apps (see OWN_IDS)"""
+    return a.get("id", "") in OWN_IDS or bool(OWN_CLASSES & set((a.get("class") or "").split()))
+
+
 class Page(HTMLParser):
-    def __init__(self):
+    def __init__(self, world=False):
         super().__init__(convert_charrefs=True)
+        self.world = world          # True: read as the world layer does (into the apps' own containers too)
+        self.own_at, self.own_out = [], set()   # depth of each open app container; the strings found inside them
         self.st, self.base, self.skip, self.out, self.scripts, self.inline = [], False, 0, set(), [], []
         self.title = None
         self._t = False
@@ -283,6 +297,10 @@ class Page(HTMLParser):
             self.base = a.get("lang", "") in ("en", "ar")
             return
         no = a.get("translate") == "no"       # ar.js never touches translate="no" (a page that has its own Arabic): nothing to collect
+        if no and self.world and own_app(a):
+            no = False
+            if tag not in VOID:
+                self.own_at.append(len(self.st))
         e = None
         for k in ("lang", "data-lang", "data-rl"):
             if a.get(k):
@@ -291,12 +309,12 @@ class Page(HTMLParser):
             self.scripts.append(a["src"].split("?")[0])
         for k in ("data-en", "data-aen"):
             if not (self.skip or no) and worth(norm(a.get(k, ""))):
-                self.out.add(numkey(norm(a[k])))
+                self.put(numkey(norm(a[k])))
         if not (self.skip or no) and (e if e is not None else self.en()):
             for k in ("placeholder", "title", "aria-label", "alt"):
                 v = norm(a.get(k, ""))
                 if worth(v):
-                    self.out.add(numkey(v))
+                    self.put(numkey(v))
         if tag == "title":
             self._t = True
         if tag in VOID:
@@ -315,6 +333,8 @@ class Page(HTMLParser):
                     if sk:
                         self.skip -= 1
                 del self.st[i:]
+                while self.own_at and self.own_at[-1] >= i:
+                    self.own_at.pop()
                 return
 
     def handle_data(self, d):
@@ -327,7 +347,12 @@ class Page(HTMLParser):
             return
         t = norm(d)
         if worth(t):
-            self.out.add(numkey(t))
+            self.put(numkey(t))
+
+    def put(self, k):
+        self.out.add(k)
+        if self.own_at:
+            self.own_out.add(k)
 
 
 def walk():

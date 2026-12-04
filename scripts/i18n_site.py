@@ -78,8 +78,12 @@ KEEP = ["entekhab.net", "Coin_Kurd", "Coin Kurd", "Entekhab", "Telegram", "Tradi
         # product and platform names: a language written in another alphabet keeps them in Latin letters, and
         # without them here the script check turned the answer down and the string was re-sent run after run
         "YouTube", "Instagram", "WhatsApp", "X (Twitter)", "Twitter", "Windows", "macOS", "iOS", "Android",
-        "Linux", "Chrome", "Firefox", "Safari", "Edge", "Pine Script", "Pine Studio", "Gemini", "Hurst"]
+        "Linux", "Chrome", "Firefox", "Safari", "Microsoft Edge", "Pine Script", "Pine Studio", "Gemini", "Hurst"]
 KEEP_RE = [(k, re.compile(r"(?<![A-Za-z0-9_.])" + re.escape(k) + r"(?![A-Za-z0-9_])")) for k in sorted(KEEP, key=len, reverse=True)]
+# In the translation a kept name may take the language's own ending: "Entekhabs", "Telegrami", "Entekhab'ın",
+# "Coin_Kurdin" (Nordic, Finnish, Estonian and Turkish genitives). Asking for a word boundary after the name turned
+# down every such answer, and the market page text of Swedish, Norwegian, Danish and Finnish never got through (2026-12-04).
+KEEP_TR = {k: re.compile(r"(?<![A-Za-z0-9_.])" + re.escape(k)) for k in KEEP}
 # Room for the answer. 8,192 tokens cut off the longer batches in languages whose script costs more tokens a letter
 # (Hindi, Thai, Bengali …): the JSON came back unfinished and the whole batch was thrown away and paid for again.
 MAX_TOKENS = int(os.environ.get("I18N_SITE_MAX_TOKENS", "16384"))
@@ -103,9 +107,34 @@ def panel_words():
     return set(re.findall(r"\w:\s*'([^']+)'", m.group(1))) if m else set()
 
 
+# A script in a folder is named by its path with dots: /assets/obs/i18n.js -> "assets.obs.i18n" (js/assets.obs.i18n.json).
+# assets/i18n.js computes the same name. /market/ has its own translations (scripts/pro_l10n.py) and vendor code has
+# no text of ours, so neither is read.
+MOD_SKIP = ("assets/pro/", "assets/vendor/")
+MOD_RE = re.compile(r"^/((?:[A-Za-z0-9_-]+/)+)([A-Za-z0-9_.-]+)\.js$")
+
+
+def module_name(src):
+    """the dictionary name of a page's script in a folder, or None (a top-level /assets/<file>.js keeps its own)"""
+    m = MOD_RE.match((src or "").split("?")[0])
+    if not m:
+        return None
+    rel = m.group(1) + m.group(2)
+    if m.group(1) == "assets/":                  # /assets/<file>.js: read with the other top-level scripts
+        return None
+    if rel.startswith(MOD_SKIP) or m.group(2).endswith(".min") or not os.path.isfile(os.path.join(ROOT, rel + ".js")):
+        return None
+    return rel.replace("/", ".")
+
+
+CORE = None        # set by corpus(): the strings the 70% gate is measured on
+MODS = set()       # set by corpus(): the folder scripts that have a dictionary (langs.json "js", read by assets/i18n.js)
+
+
 def corpus():
     """(pages, scripts, common, need) — read with i18n_ar's own reader, so both layers see the same strings"""
-    pages, scripts = {}, {}
+    pages, scripts, mods = {}, {}, {}
+    app_page, plain_page = set(), set()
     for path in i18n_ar.walk():
         if os.path.relpath(path, ROOT).split(os.sep)[0] in i18n_ar.NO_DICT_TOP:
             continue
@@ -116,7 +145,7 @@ def corpus():
             doc = open(path, encoding="utf-8").read()
         except OSError:
             continue
-        p = i18n_ar.Page()
+        p = i18n_ar.Page(world=True)
         try:
             p.feed(doc)
         except Exception as e:  # noqa: BLE001
@@ -128,6 +157,15 @@ def corpus():
         if p.title and p.base and i18n_ar.worth(p.title):
             keys.add(i18n_ar.numkey(p.title))
         pages[path] = set().union(*(i18n_ar.variants(k) for k in keys)) if keys else keys
+        if p.own_out:
+            app_page |= set().union(*(i18n_ar.variants(k) for k in p.own_out))
+            plain_page |= set().union(*(i18n_ar.variants(k) for k in keys - p.own_out)) if keys - p.own_out else set()
+        else:
+            plain_page |= pages[path]
+        for src in p.scripts:
+            m = module_name(src)
+            if m:
+                mods[m] = os.path.join(ROOT, src.split("?")[0].lstrip("/"))
     adir = os.path.join(ROOT, "assets")
     for f in sorted(os.listdir(adir)) if os.path.isdir(adir) else []:
         if f.endswith(".js") and f not in ("ar.js", "i18n.js") and not f.endswith(".min.js"):
@@ -136,6 +174,19 @@ def corpus():
                 scripts[f] = set().union(*(i18n_ar.variants(k) for k in ks)) if ks else ks
             except Exception as e:  # noqa: BLE001
                 print("skip js", f, e, file=sys.stderr)
+    mods_js = set()
+    # the apps' own scripts in folders (/assets/obs/i18n.js, /assets/mm/i18n.js, /battle/i18n.js, /me/trade.js …): the
+    # text they write into the page. Until 2026-12-04 only /assets/<file>.js was read, so the Observatory, the
+    # money-flow pages, the world, the account page and the rest stayed in English in every one of these languages.
+    for m in sorted(mods):
+        try:
+            ks = i18n_ar.js_strings(open(mods[m], encoding="utf-8").read())
+        except Exception as e:  # noqa: BLE001
+            print("skip js", m, e, file=sys.stderr)
+            continue
+        if ks:
+            scripts[m + ".js"] = set().union(*(i18n_ar.variants(k) for k in ks))
+            mods_js.add(m + ".js")
     from collections import Counter
     cnt = Counter(k for ks in pages.values() for k in ks)
     common = {k for k, c in cnt.items() if c >= max(3, len(pages) * 0.6)}
@@ -143,6 +194,15 @@ def corpus():
     need = set().union(*pages.values()) if pages else set()
     for v in scripts.values():
         need |= v
+    # what the globe's gate is measured on (write_langs): the site as it was read before its apps joined, so a language
+    # already offered is never taken off the globe while the apps' new strings are still being translated
+    global CORE, MODS
+    MODS = {f[:-3] for f in mods_js}
+    CORE = set(plain_page)
+    for f, v in scripts.items():
+        if f not in mods_js:
+            CORE |= v
+    CORE &= need
     return pages, scripts, common, need
 
 
@@ -268,7 +328,7 @@ def check(code, en, tr):
     if sorted(PH.findall(en)) != sorted(PH.findall(tr)):
         return "placeholders"
     for k, rx in KEEP_RE:
-        if rx.search(en) and not rx.search(tr):
+        if rx.search(en) and not KEEP_TR[k].search(tr):
             return "lost " + k
     if len(tr) > 4 * len(en) + 60:
         return "too long"
@@ -563,7 +623,7 @@ READY = int(os.environ.get("I18N_SITE_READY", "70"))   # a language is offered o
 # languages, none of them ever arrived: each gained a few strings a day while the site itself grew. The eighth
 # language reaches readers only if one of them is carried over the line at a time.
 SOONEST = float(os.environ.get("I18N_SITE_SOONEST", "0.7"))
-VER = "17"      # bump when assets/i18n.js changes, so readers get the new one
+VER = "18"      # bump when assets/i18n.js changes, so readers get the new one
 
 # the globe and the chosen language live in assets/i18n.js; this snippet only keeps a reader who has chosen a
 # language from seeing the English for a moment while it loads (the same trick the Arabic layer uses)
@@ -600,10 +660,11 @@ def write_langs(need):
     English; the order is the owner's: by English name, as /market/ lists them.
     """
     out = []
+    gate = CORE if CORE else need
     for code in [r[0] for r in pro_langs.LANGS if r[0] in set(LANGS)]:
         s = load(code)
-        done = sum(1 for k in need if k in s)
-        pct = round(done / len(need) * 100) if need else 0
+        done = sum(1 for k in gate if k in s)
+        pct = round(done / len(gate) * 100) if gate else 0
         if pct >= READY:
             r = pro_langs.BY[code]
             out.append({"code": code, "native": r["native"], "english": r["english"], "dir": r["dir"],
@@ -622,6 +683,8 @@ def write_langs(need):
                                     pro_langs.font_css(r[0]),
                                     pro_langs.FONT[r[0]]["family"] or pro_langs.LABEL_FACE[r[0]]] for r in pro_langs.LANGS},
                    "labels": pro_langs.FONT_DIR + "labels.css",
+                   # the apps' scripts in folders that have a dictionary of their own: js/<name>.json
+                   "js": sorted(MODS),
                    "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
                   f, ensure_ascii=False, separators=(",", ":"))
     return out
