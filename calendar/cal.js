@@ -25,7 +25,17 @@
 
   /* ------------------------------------------------------------------ language & time */
   var LG = function () { return (lang === 'ckb' || lang === 'en' || lang === 'ar') ? lang : 'fa'; };
-  function tr(k, v) { var s = T(k); if (s == null) return ''; if (v) for (var x in v) s = s.split('{' + x + '}').join(v[x]); return s; }
+  function tr(k, v) {
+    var s = T(k); if (s == null) return ''; if (!v) return s;
+    /* a world language: the sentence is put in the language with its slots open ({1}, {2}), then filled, because the
+       filled sentence ("updated 4 Dec 2026 22:06") has no entry in any dictionary */
+    var X = LG() === 'en' && window.ekTr;
+    if (X) {
+      var n = 0, vals = [], tpl = s.replace(/\{(\w+)\}/g, function (m, x) { if (!(x in v)) return m; vals.push(X(String(v[x]))); return '{' + (++n) + '}'; });
+      var t2 = X(tpl); if (t2 !== tpl) return t2.replace(/\{(\d+)\}/g, function (m, i) { return vals[i - 1] != null ? vals[i - 1] : m; });
+    }
+    for (var x in v) s = s.split('{' + x + '}').join(v[x]); return s;
+  }
   var DAYS = { fa: ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'], ckb: ['یەکشەممە', 'دووشەممە', 'سێشەممە', 'چوارشەممە', 'پێنجشەممە', 'هەینی', 'شەممە'],
     ar: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
   var MONS = { fa: ['ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن', 'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر'],
@@ -91,8 +101,11 @@
   function L(t) { return new Date((t + off(t) * 60) * 1000); }        // "local" date in the chosen zone, read with getUTC*
   function hm(t) { var x = L(t); return ('0' + x.getUTCHours()).slice(-2) + ':' + ('0' + x.getUTCMinutes()).slice(-2); }
   function dayKey(t) { var x = L(t); return Date.UTC(x.getUTCFullYear(), x.getUTCMonth(), x.getUTCDate()) / 864e5; }
-  function dayName(dk) { var x = new Date(dk * 864e5); return DAYS[LG()][x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + MONS[LG()][x.getUTCMonth()]; }
-  function dateShort(t) { var x = L(t); return x.getUTCDate() + ' ' + MONS[LG()][x.getUTCMonth()] + ' ' + x.getUTCFullYear(); }
+  /* a world language (the page is English underneath, i18n.js puts it in the reader's language) writes its dates with
+     Intl in that language, so "Fri 4 Dec" is not left in English on a German page */
+  function intl(x, o) { var lc = LG() === 'en' && window.ekLocale; if (!lc || !window.Intl) return null; try { o.timeZone = 'UTC'; return new Intl.DateTimeFormat(lc, o).format(x); } catch (e) { return null; } }
+  function dayName(dk) { var x = new Date(dk * 864e5); return intl(x, { weekday: 'short', day: 'numeric', month: 'short' }) || DAYS[LG()][x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + MONS[LG()][x.getUTCMonth()]; }
+  function dateShort(t) { var x = L(t); return intl(x, { day: 'numeric', month: 'short', year: 'numeric' }) || x.getUTCDate() + ' ' + MONS[LG()][x.getUTCMonth()] + ' ' + x.getUTCFullYear(); }
   function weekStart(dk) { var dow = new Date(dk * 864e5).getUTCDay(); return dk - ((dow + 1) % 7); }    // Saturday
   function now() { return Date.now() / 1000; }
   function dur(s) {
@@ -190,7 +203,8 @@
   function drawWeekNav() {
     var box = d.getElementById('ecWk'); if (!box) return;
     var r = weekRange(), a = new Date(r[0] * 864e5), b = new Date((r[1] - 1) * 864e5);
-    var lbl = a.getUTCDate() + ' ' + MONS[LG()][a.getUTCMonth()] + ' – ' + b.getUTCDate() + ' ' + MONS[LG()][b.getUTCMonth()];
+    var dm = function (x) { return intl(x, { day: 'numeric', month: 'short' }) || x.getUTCDate() + ' ' + MONS[LG()][x.getUTCMonth()]; };
+    var lbl = dm(a) + ' – ' + dm(b);
     var minT = CAL && CAL.events.length ? CAL.events[0].t : now(), maxT = CAL && CAL.events.length ? CAL.events[CAL.events.length - 1].t : now();
     var canPrev = r[0] > dayKey(minT), canNext = r[1] <= dayKey(maxT);
     box.innerHTML = '<button type="button" data-w="-1"' + (canPrev ? '' : ' disabled') + '>‹ ' + esc(T('wk_prev')) + '</button>' +
@@ -334,7 +348,8 @@
   /* lead time: one choice for every reminder, the .ics alarms and the bot link */
   function human(m) {
     m = Math.max(0, Math.round(m)); var dd = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mi = m % 60, b = [];
-    if (dd) b.push(dd + ' ' + T('u_day')); if (h) b.push(h + ' ' + T('u_hour')); if (mi || !b.length) b.push(mi + ' ' + T('u_min'));
+    var X = (LG() === 'en' && window.ekTr) || function (x) { return x; };     // a world language: the unit in its words
+    if (dd) b.push(dd + ' ' + X(T('u_day'))); if (h) b.push(h + ' ' + X(T('u_hour'))); if (mi || !b.length) b.push(mi + ' ' + X(T('u_min')));
     return b.join(T('u_and'));
   }
   function leadChips() {
@@ -536,6 +551,7 @@
     b.textContent = tr('data_age', { t: dateShort(t) + ' ' + hm(t) });
   }
   function renderAll() { drawFilters(); drawHero(); drawList(); drawFed(); drawRems(); drawAge(); syncBot(); }
+  d.addEventListener('ek-tr-ready', function () { if (CAL) try { renderAll(); } catch (e) { } });
   function load() {
     return Promise.all([j('/data/ecocal.json' + V()), j('/data/econ_actual.json' + V()), j('/data/fed.json' + V())]).then(function (r) {
       if (r[0] && r[0].events) { CAL = r[0]; CAL.events.sort(function (a, b) { return a.t - b.t; }); } else if (!CAL) CAL = false;
