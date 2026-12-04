@@ -113,6 +113,11 @@
 .pm-lact{display:none;gap:0}
 .pm-li:hover .pm-lact{display:inline-flex}
 .pm-lact .pm-ib{width:20px;height:20px}.pm-lact .pm-ic{width:13px;height:13px}
+.pm-li:focus-within .pm-lact{display:inline-flex}
+/* a touch screen has no hover: the eye, settings and remove buttons of a loaded indicator always show */
+@media (hover:none){.pm-lact{display:inline-flex}.pm-lact .pm-ib{width:28px;height:28px}.pm-lact .pm-ic{width:15px;height:15px}}
+.pm-ia.off>span{opacity:.5}
+.pm-lcol{display:none}
 .pm-live{margin-top:3px;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
 .pm-lv{background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.3);border-radius:8px;padding:2px 7px;font-size:11.5px;pointer-events:auto}
 .pm-lv small{color:var(--mute)}

@@ -1218,6 +1218,73 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
   }
 
   /* ---------- Phase C/D: the position planner on the chart, the risk board, the matrix, the regime card, the data library */
+  /* ---------- phone indicator controls (Dec 4 2026, his ask): in the phone shell and the apps every indicator on the chart
+     shows its eye, settings and delete (no hover on a phone); one small button folds the rows away; the chart settings
+     offer the currency, the real US dollar first */
+  if (!ONLY || ONLY === 'cd' || ONLY === 'mobind') for (const [vw, vh, lang] of [[390, 844, 'fa'], [390, 844, 'en']]) {
+    const tag = `mobind ${lang}`;
+    const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'en-US', timezoneId: 'Asia/Tehran', serviceWorkers: 'block',
+      userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 EntekhabApp/1.0.1' });
+    const page = await ctx.newPage(), stats = { rest: 0, ws: 0, msgs: 0 };
+    page.on('pageerror', e => errors.push(`[${tag}] pageerror: ${e.message}\n${(e.stack || '').split('\n').slice(0, 4).join('\n')}`));
+    await mockNet(page, stats);
+    await page.addInitScript(() => { try { if (!sessionStorage.getItem('kept')) { localStorage.clear(); sessionStorage.setItem('kept', '1'); } } catch (e) { } });
+    await page.goto(`${base}/market/?lang=${lang}&mshell=1`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.PRO && PRO.app && PRO.app.cells().length && PRO.app.cells()[0].disp.length > 100, null, { timeout: 25000 }).catch(() => { });
+    await page.waitForTimeout(1500);
+    /* two indicators through the indicator dialog, as a person would */
+    for (const q of ['RSI', 'MACD']) {
+      await page.evaluate(() => PRO.app.indDialog()); await page.waitForTimeout(500);
+      await page.fill('.pm-id input[type=search]', q); await page.waitForTimeout(250);
+      await page.evaluate(() => document.querySelector('.pm-idl .pm-idi').click()); await page.waitForTimeout(400);
+      const dlgEye = await page.evaluate(() => document.querySelectorAll('.pm-ia [data-a=eye]').length);
+      if (q === 'MACD') ok(`${tag}: the indicator dialog's list of added indicators has an eye for each`, dlgEye >= 2, String(dlgEye));
+      await page.keyboard.press('Escape'); await page.waitForTimeout(500);
+    }
+    const rows = () => page.evaluate(() => {
+      const c = PRO.app.active(), box = c.legInds, vis = e => { if (!e) return false; const b = e.getBoundingClientRect(), cs = getComputedStyle(e); return b.width > 0 && b.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; };
+      return { inds: c.cfg.inds.map(x => x.id + (x.off ? ':off' : '')), box: vis(box), fold: vis(box && box.querySelector('.pm-lcol')),
+        rows: [...(box ? box.querySelectorAll('.pm-li') : [])].map(r => ({ vis: vis(r), btn: [...r.querySelectorAll('.pm-lact .pm-ib')].map(b => { const q = b.getBoundingClientRect(); return { a: b.getAttribute('data-a'), vis: vis(b), w: Math.round(q.width), h: Math.round(q.height), inView: q.right <= innerWidth && q.left >= 0 }; }) })) };
+    });
+    const r0 = await rows();
+    const allBtn = r0.rows.length >= 2 && r0.rows.every(r => r.vis && ['eye', 'set', 'del'].every(a => r.btn.some(b => b.a === a && b.vis && b.w >= 26 && b.h >= 26 && b.inView)));
+    ok(`${tag}: both indicators show on the chart with eye, settings and delete visible without hover (≥ 26 px, on screen)`, r0.box && allBtn, JSON.stringify(r0));
+    await shot(page, `9i_${lang}_1_rows`);
+    const tap = async (sel) => { const p = await page.$eval(sel, e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); await page.touchscreen.tap(p[0], p[1]); await page.waitForTimeout(450); };
+    const sel = (i, a) => `.pm-li:nth-of-type(${i + 1}) [data-a=${a}]`;
+    const rowSel = (i, a) => page.evaluate(([i, a]) => { const r = PRO.app.active().legInds.querySelectorAll('.pm-li')[i]; const b = r && r.querySelector(`[data-a=${a}]`); if (!b) return null; const q = b.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; }, [i, a]);
+    const tapRow = async (i, a) => { const p = await rowSel(i, a); if (p) { await page.touchscreen.tap(p[0], p[1]); await page.waitForTimeout(450); } return !!p; };
+    await tapRow(0, 'eye'); const r1 = await rows();
+    ok(`${tag}: a tap on the eye hides the first indicator`, /:off$/.test(r1.inds[0]), JSON.stringify(r1.inds));
+    await tapRow(0, 'eye'); const r2 = await rows();
+    ok(`${tag}: a second tap shows it again`, !/:off$/.test(r2.inds[0]), JSON.stringify(r2.inds));
+    await tapRow(0, 'set'); const setOpen = await page.evaluate(() => !!document.querySelector('.pm-iset'));
+    ok(`${tag}: a tap on the gear opens that indicator's settings`, setOpen);
+    await shot(page, `9i_${lang}_2_settings`);
+    await page.keyboard.press('Escape'); await page.waitForTimeout(500);
+    const n0 = (await rows()).inds.length; await tapRow(1, 'del'); const r3 = await rows();
+    ok(`${tag}: a tap on × removes that indicator`, r3.inds.length === n0 - 1, JSON.stringify(r3.inds));
+    const fp = await page.evaluate(() => { const b = PRO.app.active().legInds.querySelector('.pm-lcol'); if (!b) return null; const q = b.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; });
+    if (fp) { await page.touchscreen.tap(fp[0], fp[1]); await page.waitForTimeout(400); }
+    const r4 = await rows();
+    ok(`${tag}: the small fold button tucks the rows away`, !!fp && r4.rows.length === 0 && r4.fold, JSON.stringify(r4));
+    if (fp) { const q = await page.evaluate(() => { const b = PRO.app.active().legInds.querySelector('.pm-lcol'); const r = b.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); await page.touchscreen.tap(q[0], q[1]); await page.waitForTimeout(400); }
+    const r5 = await rows();
+    ok(`${tag}: and brings them back`, r5.rows.length === 1, JSON.stringify(r5.rows.length));
+    /* chart settings: the currency row, US dollar first; choosing it turns the chart to BTC/USD */
+    await page.evaluate(() => PRO.app.chartSettings()); await page.waitForTimeout(500);
+    const cur = await page.evaluate(() => { const s = [...document.querySelectorAll('#pro .pm-modal select')].find(x => [...x.options].some(o => o.value === 'USN')); return s ? { first: s.options[0].value, opts: [...s.options].map(o => o.value) } : null; });
+    ok(`${tag}: chart settings offer the currency, real US dollar (USN) first`, !!cur && cur.first === 'USN' && cur.opts.includes('USD'), JSON.stringify(cur));
+    await shot(page, `9i_${lang}_3_currency`);
+    if (cur) {
+      await page.evaluate(() => { const s = [...document.querySelectorAll('#pro .pm-modal select')].find(x => [...x.options].some(o => o.value === 'USN')); s.value = 'USN'; s.dispatchEvent(new Event('change', { bubbles: true })); });
+      await page.waitForTimeout(1200);
+      const fx = await page.evaluate(() => ({ c: PRO.fx ? PRO.fx.cur() : null, unit: localStorage.getItem('ek_unit') }));
+      ok(`${tag}: choosing it sets the market and the site to the US dollar`, fx.c === 'USN' && fx.unit === 'USD', JSON.stringify(fx));
+    }
+    await ctx.close();
+  }
+
   /* ---------- phones and the Entekhab apps (mshell): the chart fills the screen; the site's header and tab bar come on a
      tap of the logo or a swipe; ⋯ holds every other tool; every dialog (ODM first) is a sheet with the market still live above it */
   if (!ONLY || ONLY === 'mob') for (const [vw, vh, lang] of [[390, 844, 'fa'], [390, 844, 'ckb'], [390, 844, 'ar'], [390, 844, 'en'], [844, 390, 'fa']]) {

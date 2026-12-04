@@ -40,6 +40,12 @@
     return r;
   }
   var ST = sane(S ? S.get(KEY, null) : null);
+  /* a dollar-or-tether choice made elsewhere on the site (the menu's USD | USDT, chrome.js ekUnit) moves a chart that
+     shows either of the two; any other currency the visitor picked here stays */
+  try {
+    var SU = localStorage.getItem('ek_unit');
+    if ((SU === 'USD' || SU === 'USDT') && (ST.c === 'USD' || ST.c === 'USN')) ST.c = SU === 'USD' ? 'USN' : 'USD';
+  } catch (e) { }
   function save() { if (S) S.set(KEY, ST); }
   function tell(what, code) { LISTENERS.slice().forEach(function (f) { try { f(what, code); } catch (e) { if (window.console) console.error(e); } }); }
 
@@ -208,6 +214,8 @@
     set: function (code) {
       if (!/^[A-Z]{3}$/.test(code)) return;
       var was = P.fx.cur(); ST.c = code; save(); if (code !== was) tell('cur', code);
+      /* the rest of the site (header price, home page, lists) follows the dollar or tether picked here (chrome.js ekUnit) */
+      if ((code === 'USN' || code === 'USD') && window.ekUnit) window.ekUnit.set(code === 'USN' ? 'USD' : 'USDT');
     },
     /* USD: Binance's USDT pairs, nothing converted */
     plain: function (code) { return (code || P.fx.cur()) === 'USD'; },

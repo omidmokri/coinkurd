@@ -1,9 +1,13 @@
 /* entekhab.net — live prices. One Binance market-data WebSocket feeds every element marked
-   data-live="BTC" (price) or data-livechg="BTC" (24h change). Falls back silently to the page's own numbers. */
+   data-live="BTC" (price, in the visitor's USD/USDT unit) or data-livechg="BTC" (24h change). Falls back silently to the page's own numbers. */
 (function () {
   const STABLE = ['USDT', 'USDC', 'DAI', 'FDUSD', 'TUSD', 'USDE'];
   let ws = null, syms = '', retry = 0, timer = null;
-  const fmt = v => '$' + v.toLocaleString('en-US', { maximumFractionDigits: v >= 1000 ? 0 : v >= 1 ? 3 : v >= 0.01 ? 5 : 8 });
+  /* prices arrive in tether (USDT); shown in the visitor's unit, the US dollar by default (window.ekUnit, assets/chrome.js).
+     dataset.v keeps the raw tether price: other scripts read it */
+  const U = () => window.ekUnit;
+  const fmt = p => { const v = U() ? U().px(p) : p; return (U() && U().get() === 'USDT' ? '₮' : '$') + v.toLocaleString('en-US', { maximumFractionDigits: v >= 1000 ? 0 : v >= 1 ? 3 : v >= 0.01 ? 5 : 8 }); };
+  document.addEventListener('ek-unit', () => document.querySelectorAll('[data-live]').forEach(e => { const p = +e.dataset.v; if (p > 0) e.textContent = fmt(p); }));
   const want = () => [...new Set([...document.querySelectorAll('[data-live],[data-livechg]')].map(e => String(e.dataset.live || e.dataset.livechg).toUpperCase()))]
     .filter(x => /^[A-Z0-9]{2,12}$/.test(x) && !STABLE.includes(x)).slice(0, 60);
   function onMsg(ev) {
