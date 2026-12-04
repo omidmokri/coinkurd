@@ -166,7 +166,7 @@ body{font-family:V,sans-serif;direction:rtl;-webkit-font-smoothing:antialiased;t
 .pill{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:23px;white-space:nowrap}
 .dot{width:12px;height:12px;border-radius:50%}
 .up{color:#22e08f}.down{color:#ff5470}
-.ic3{-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 96%)}
+.ic3{-webkit-mask-image:radial-gradient(circle at 50% 46%,#000 52%,transparent 71%)}
 """
 
 FIT_JS = """
@@ -183,6 +183,9 @@ FIT_JS = """
     let fs = parseFloat(getComputedStyle(el).fontSize);
     while (el.scrollWidth > el.clientWidth + 1 && fs > min) { fs -= 1; el.style.fontSize = fs + 'px'; }
     if (el.scrollWidth > el.clientWidth + 1) bad.push('one:' + el.className);
+  });
+  document.querySelectorAll('.t,.n,.chip,.panel>div,.s,.glass,.hero').forEach(el => {   // no box may hide its own text
+    if (el.scrollHeight > el.clientHeight + 2) bad.push('box:' + el.className + ':' + el.scrollHeight + '>' + el.clientHeight);
   });
   const out = [];                                               // anything drawn outside the card is a fault
   document.querySelectorAll('.card *').forEach(el => {
@@ -253,7 +256,7 @@ h1{{margin-top:46px;font-weight:900;font-size:66px;line-height:1.28;letter-spaci
 .mkt .nm{{font-weight:800;font-size:26px}}
 .mkt .px{{font-size:44px;font-weight:700;margin-top:10px;text-align:left}}
 .mkt .ch{{font-size:22px;font-weight:700;padding:6px 14px;border-radius:12px;background:rgba(255,255,255,.06)}}
-.stats{{display:flex;flex-direction:column;justify-content:center;gap:24px}}
+.stats{{display:flex;flex-direction:column;justify-content:center;gap:20px}}
 .st b{{display:block;font-weight:900;font-size:46px;line-height:1.15;color:#fff}}
 .st b small{{font-size:24px;font-weight:700;color:{soft};margin-right:8px}}
 .st span{{display:block;font-weight:500;font-size:23px;color:rgba(255,255,255,.62);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
@@ -289,9 +292,9 @@ h1{{margin-top:46px;font-weight:900;font-size:66px;line-height:1.28;letter-spaci
     for n, cap in (rest or []):
         a, u = _num_split(n)
         sts += f'<div class="st"><b>{e(a)}<small>{e(u)}</small></b><span>{e(cap)}</span></div>'
-    if not sts and sides:
-        sts = (f'<div class="st"><b class="up" style="font-size:30px">▲ روی روشن</b><span style="white-space:normal">{e(sides[0])}</span></div>'
-               f'<div class="st"><b class="down" style="font-size:30px">▼ روی تاریک</b><span style="white-space:normal">{e(sides[1])}</span></div>')
+    if len(rest) < 2 and sides:
+        sts += (f'<div class="st"><b class="up" style="font-size:26px">▲ روی روشن</b><span style="white-space:normal;max-height:70px">{e(sides[0])}</span></div>'
+                f'<div class="st"><b class="down" style="font-size:26px">▼ روی تاریک</b><span style="white-space:normal;max-height:70px">{e(sides[1])}</span></div>')
     stats = f'<div class="t stats">{sts}</div>' if sts else ""
     if not mkt:
         mkt = stats
