@@ -370,7 +370,7 @@
     root.textContent = '';
     // Signed in, the account panel stays folded behind one small "manage account" button, so the page leads with the
     // person's own space; a choice that needs them (joining, an emailed link) still opens it by itself.
-    if (me && me.signedIn && !me.askJoin && !pendingEmail && !open) {
+    if (me && me.signedIn && !me.askJoin && !pendingEmail && !open && !handBack) {
       var gs = document.createElementNS(SVGNS, 'svg'); gs.setAttribute('viewBox', '0 0 24 24'); gs.setAttribute('aria-hidden', 'true');
       var gp = document.createElementNS(SVGNS, 'path'); gp.setAttribute('fill', 'currentColor');
       gp.setAttribute('d', 'M10 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM3 19.5C3 16 6.1 13 10 13c1 0 2 .2 2.9.6A6 6 0 0 0 12.4 21H4a1 1 0 0 1-1-1zM18 13l.5 1.3 1.4.3.1 1.4 1.1.9-.6 1.3.6 1.3-1.1.9-.1 1.4-1.4.3L18 23l-1.3-.5-1.3.5-.5-1.3-1.4-.3-.1-1.4-1.1-.9.6-1.3-.6-1.3 1.1-.9.1-1.4 1.4-.3.5-1.3 1.3.5zm-1.3 3.2a1.9 1.9 0 1 0 2.6 2.6 1.9 1.9 0 0 0-2.6-2.6z');
