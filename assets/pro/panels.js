@@ -39,7 +39,7 @@
   function curQ() { return P.fx ? P.fx.cur() : 'IRT'; }
   function isLocalQ(q) { return q !== 'IRT' && q !== 'USD'; }
   function irCtx() { var l = A.LANG(); return curQ() === 'IRT' || l === 'fa' || l === 'ckb'; }
-  function locList() { var q = curQ(); return isLocalQ(q) ? ['USDT_' + q].concat((TOP.length ? TOP : SITE_DEF).map(function (s) { return s + '_' + q; })) : []; }
+  function locList() { var q = curQ(); if (P.fx) q = P.fx.sq(q); return isLocalQ(q) ? ['USDT_' + q].concat((TOP.length ? TOP : SITE_DEF).map(function (s) { return s + '_' + q; })) : []; }
   if (W.fresh) { delete W.fresh; if (isLocalQ(curQ())) W.cur = 'loc'; }     /* a first visit in another currency opens its own list */
   /* a list that no longer exists for this currency or language (the dollar has no «coins in …», the toman list is for
      the toman, Persian and Kurdish) falls back to the nearest one; checked on every draw, since the currency can change */
@@ -93,7 +93,7 @@
   var curBox = null;
   function drawWatch(box) {
     curBox = box; normCur();
-    var lists = [{ k: 'site', n: '⭐ ' + T('myList') }].concat(isLocalQ(curQ()) ? [{ k: 'loc', n: '💱 ' + T('locList', { c: curQ() }) }] : [], [{ k: 'top', n: '🔥 ' + T('topVol') }, { k: 'all', n: '🌐 ' + T('allBinance') }],
+    var lists = [{ k: 'site', n: '⭐ ' + T('myList') }].concat(isLocalQ(curQ()) ? [{ k: 'loc', n: '💱 ' + T('locList', { c: P.fx ? P.fx.sq(curQ()) : curQ() }) }] : [], [{ k: 'top', n: '🔥 ' + T('topVol') }, { k: 'all', n: '🌐 ' + T('allBinance') }],
       irCtx() ? [{ k: 'iran', n: '💵 ' + T('iranMarket') }] : []).concat(W.lists.map(function (l, i) { return { k: String(i), n: l.n }; }));
     box.innerHTML = '<div class="pm-ph"><select class="pm-sel" aria-label="' + esc(T('lists')) + '">' + lists.map(function (l) { return '<option value="' + l.k + '"' + (String(W.cur) === l.k ? ' selected' : '') + '>' + esc(l.n) + '</option>'; }).join('') + '</select>' +
       '<button type="button" class="pm-ib" data-a="scr" title="' + esc(T('screener')) + '">' + ic('tpl') + '</button><button type="button" class="pm-ib" data-a="add" title="' + esc(T('addSym')) + '">' + ic('plus') + '</button><button type="button" class="pm-ib" data-a="more" title="' + esc(T('more')) + '">' + ic('menu') + '</button></div>' +
