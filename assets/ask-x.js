@@ -21,6 +21,9 @@
   var X = window.EKX = {}, CTX = X.ctx = { coin: null, side: null, tf: null, entry: null, cap: null, risk: null };
   var LG = 'fa';
   function W(fa, ckb, en) { return LG === 'en' ? en : LG === 'ckb' ? (ckb || fa) : fa; }
+  /* a phrase with a name in it is kept whole as "… {1}", so every language can put the name where its grammar wants it
+     (Urdu "BTC کی لائیو قیمت", not "کی لائیو قیمت BTC"); ask.js reads the same "{1}" key back */
+  function F(t, v) { return t.replace('{1}', v); }
 
   /* ---------------------------------------------------------------- numbers in and out */
   var FAD = '۰۱۲۳۴۵۶۷۸۹', ARD = '٠١٢٣٤٥٦٧٨٩';
@@ -68,7 +71,7 @@
       return "<div class='ax-r" + (r[2] ? ' ax-' + r[2] : '') + "'><span>" + r[0] + '</span><b>' + r[1] + '</b></div>';
     }).join('') + '</div>';
     if (extra) h += "<div class='ax-x'>" + extra + '</div>';
-    if (how && how.length) h += "<details class='ax-how'><summary>" + W('روش محاسبه', 'ڕێگای ژماردن', 'How it was worked out') + '</summary><ol>' +
+    if (how && how.length) h += "<details class='ax-how'><summary>" + W('روش محاسبه', 'ڕێگای ژماردن', 'How it was calculated') + '</summary><ol>' +
       how.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ol></details>';
     return h + '</div>';
   }
@@ -542,15 +545,15 @@
         var how = [];
         rs.forEach(function (x) {
           if (!x) return; var c = x[0], r = x[1];
-          rows.splice(1, 0, [W('به ', 'بە ', 'In ') + fname(c), N(p.p / r.v, c === 'IRT' || c === 'IRR' ? 0 : undefined), c === cur ? 'big' : '']);
+          rows.splice(1, 0, [F(W('به {1}', 'بە {1}', '{1}'), fname(c)), N(p.p / r.v, c === 'IRT' || c === 'IRR' ? 0 : undefined), c === cur ? 'big' : '']);
           if (c === 'IRT' || c === 'IRR') how.push(W('تومان = قیمت تتری × نرخ تتر در بازار آزاد ایران (' + (r.src === 'tgju' ? 'tgju، لحظه‌ای' : 'آخرین نرخ روزانهٔ سایت ' + (r.day || '')) + '): ', 'تمەن = نرخی تەتەر × نرخی تەتەر لە بازاڕی ئێران: ', 'toman = tether price × tether\'s toman rate on Iran\'s free market: ') + N(1 / r.v / (c === 'IRR' ? 10 : 1), 0));
           else if (c === 'USD') how.push(W('دلار واقعی = قیمت تتری × ارزش دلاری یک تتر امروز (', 'دۆلاری ڕاستەقینە = نرخی تەتەر × بەهای تەتەر (', 'real dollar = tether price × today\'s dollar value of one tether (') + N(1 / r.v, 5) + ')');
           else how.push(W('نرخ ارز: نرخ مرجع روزانهٔ سایت', 'نرخی دراو: نرخی ڕۆژانەی ماڵپەڕ', "rate: the site's daily reference rate"));
         });
-        return out(box(W('قیمت لحظه‌ای ', 'نرخی ئێستای ', 'Live price of ') + sym, rows, how) + srcLine(p), '/market/?s=' + sym + 'USDT', W('نمودار زندهٔ ', 'چارتی زیندووی ', 'Live chart of ') + sym, 'live');
+        return out(box(F(W('قیمت لحظه‌ای {1}', 'نرخی ئێستای {1}', 'Live price of {1}'), sym), rows, how) + srcLine(p), '/market/?s=' + sym + 'USDT', F(W('نمودار زندهٔ {1}', 'چارتی زیندووی {1}', 'Live chart of {1}'), sym), 'live');
       });
     }).catch(function () {
-      return out(box(W('قیمت ', 'نرخی ', 'Price of ') + esc(sym), [], null, W('برای «' + esc(sym) + '» قیمتی پیدا نکردم؛ نماد را درست بنویسید (مثلاً BTC یا «بیت‌کوین»).', 'نرخێک بۆ «' + esc(sym) + '» نەدۆزرایەوە.', 'I found no price for "' + esc(sym) + '". Check the symbol (e.g. BTC).')), '/coins/', W('فهرست کوین‌ها', 'لیستی کۆینەکان', 'All coins'), 'live');
+      return out(box(F(W('قیمت {1}', 'نرخی {1}', 'Price of {1}'), esc(sym)), [], null, W('برای «' + esc(sym) + '» قیمتی پیدا نکردم؛ نماد را درست بنویسید (مثلاً BTC یا «بیت‌کوین»).', 'نرخێک بۆ «' + esc(sym) + '» نەدۆزرایەوە.', 'I found no price for "' + esc(sym) + '". Check the symbol (e.g. BTC).')), '/coins/', W('فهرست کوین‌ها', 'لیستی کۆینەکان', 'All coins'), 'live');
     });
   }
   /* «۲ بیت‌کوین چند تومان», «100 دلار چند اتریوم», «0.5 eth to btc» */
