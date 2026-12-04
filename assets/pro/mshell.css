@@ -1,0 +1,76 @@
+/* entekhab.net — /market/ on phones and in the Entekhab apps (mshell.js sets html.pm-mob).
+   The chart gets the whole screen: no site header, tab bar, footer or help button over it. A small logo in the toolbar,
+   a swipe down on the toolbar or a swipe up on the bottom bar brings the site's menus back for a moment.
+   Every dialog is a sheet from the bottom that leaves the chart above it usable, and can be dragged taller or shorter. */
+html.pm-mob,html.pm-mob body{height:100%;overflow:hidden!important;overscroll-behavior:none}
+html.pm-mob body{margin:0}
+html.pm-mob .ek-skip,html.pm-mob .pm-about,html.pm-mob #ekf,html.pm-mob .pm-head,html.pm-mob #ask-fab{display:none!important}
+html.pm-mob .pm-page{padding:0!important;margin:0!important;max-width:none!important}
+html.pm-mob #pro{position:fixed!important;inset:0;height:auto!important;max-height:none!important;width:auto!important;margin:0!important;border:0!important;border-radius:0!important;z-index:30;
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+
+/* the site's header and tab bar: off screen until called */
+html.pm-mob #ekh{position:fixed!important;top:0;left:0;right:0;z-index:250;transform:translateY(-115%);transition:transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;margin:0!important}
+html.pm-mob.pm-mshow-h #ekh{transform:none;pointer-events:auto}
+html.pm-mob #ekb{display:flex!important;position:fixed!important;left:0;right:0;bottom:0;z-index:250;transform:translateY(125%);transition:transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+html.pm-mob.pm-mshow-b #ekb{transform:none;pointer-events:auto}
+html.pm-mob.pm-mshow-h #ekh,html.pm-mob.pm-mshow-b #ekb{filter:drop-shadow(0 10px 24px rgba(0,0,0,.55))}
+@media (prefers-reduced-motion:reduce){html.pm-mob #ekh,html.pm-mob #ekb,.pm-sheet .pm-mbox{transition:none!important}}
+
+/* ---- top bar: logo · coin · timeframe · chart type · indicators · ODM · alert · undo · ⋯ (the rest is in ⋯) */
+html.pm-mob .pm-top{gap:2px;padding:4px 4px;min-height:46px;touch-action:pan-x}
+html.pm-mob .pm-top>:is(#pm-tpl,#pm-code,#pm-scr,#pm-pf,#pm-mtf,#pm-lq,#pm-risk,#pm-bt,#pm-rep,#pm-lay,#pm-redo,.pm-grow,#pm-ws,#pm-data,#pm-shot,#pm-fs,#pm-set,#pm-sidebtn,#pm-ex){display:none!important}
+html.pm-mob .pm-top .pm-tb{padding:5px 6px;min-height:38px}
+html.pm-mob .pm-top .pm-ib{width:38px;height:38px}
+html.pm-mob .pm-top #pm-odm span{display:inline}
+#pro .pm-mlogo,#pro .pm-mmore,.pm-mgrip{display:none}
+html.pm-mob #pro .pm-mmore{display:inline-grid}
+html.pm-mob #pro .pm-mlogo{flex:0 0 auto;display:grid;place-items:center;width:40px;height:38px;padding:0;border:0;border-radius:10px;background:none;cursor:pointer}
+html.pm-mob .pm-mlogo img{width:34px;height:auto;max-height:24px;object-fit:contain;display:block}
+html.pm-mob .pm-mlogo:active,html.pm-mob .pm-mmore:active{background:rgba(255,255,255,.08)}
+html.pm-mob .pm-mmore{margin-inline-start:auto;position:sticky;right:0;z-index:2;background:#0e0e10;box-shadow:-12px 0 10px -4px #0e0e10}
+html[dir=rtl].pm-mob .pm-mmore{right:auto;left:0;box-shadow:12px 0 10px -4px #0e0e10}
+.pm-mmore svg{width:20px;height:20px}
+
+/* ---- bottom bar: a little grip says the tab bar is one swipe up */
+html.pm-mob .pm-bot{position:relative;padding:6px 6px 4px;min-height:42px;touch-action:pan-x}
+html.pm-mob .pm-bot::before{content:"";position:absolute;top:2px;left:50%;width:34px;height:3px;margin-left:-17px;border-radius:3px;background:rgba(255,255,255,.18);pointer-events:none}
+html.pm-mob body.pm-on .pm-bot{padding-left:6px!important;padding-right:6px!important}
+html.pm-mob .pm-bot .pm-ib,html.pm-mob .pm-bot .pm-tb{min-height:34px}
+
+/* landscape phone: everything for the chart */
+html.pm-mob.pm-land .pm-bot{display:none}
+html.pm-mob.pm-land .pm-top{min-height:40px;padding:2px 4px}
+
+/* ---- sheets: every dialog rises from the bottom; the chart above it stays live */
+html.pm-mob .pm-modal{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none;align-items:flex-end!important;padding:0!important}
+html.pm-mob .pm-modal .pm-mbox,html.pm-mob .pm-modal .pm-mbox.wide{pointer-events:auto;width:100%!important;max-width:none!important;max-height:none!important;height:var(--pm-sh,58dvh);border-radius:18px 18px 0 0;border-bottom:0;
+  box-shadow:0 -14px 40px rgba(0,0,0,.6);transition:height .22s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}
+html.pm-mob .pm-modal .pm-mbox.pm-drag{transition:none}
+html.pm-mob .pm-mgrip{flex:0 0 auto;display:grid;height:22px;place-items:center;cursor:ns-resize;touch-action:none}
+html.pm-mob .pm-mgrip i{width:40px;height:4px;border-radius:4px;background:rgba(255,255,255,.28)}
+html.pm-mob .pm-modal .pm-mhead{touch-action:none;padding-top:2px}
+html.pm-mob .pm-modal .pm-mbody{flex:1 1 auto;min-height:0}
+/* while a sheet is up the chart shrinks to the space above it, so the newest candles are never under the sheet */
+html.pm-mob #pro.pm-sheeton .pm-body{margin-bottom:var(--pm-shpx,0px)}
+html.pm-mob #pro.pm-sheeton .pm-bot{display:none}
+
+/* menus (timeframes, chart types, layouts …): sheets as well */
+html.pm-mob #pro .pm-menu{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;max-width:none!important;min-width:0!important;max-height:62dvh;
+  border-radius:18px 18px 0 0;padding:8px 8px calc(10px + env(safe-area-inset-bottom));z-index:60;box-shadow:0 -14px 40px rgba(0,0,0,.6)}
+html.pm-mob #pro .pm-menu .pm-mi{min-height:44px}
+html.pm-mob #pro .pm-menu::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:rgba(255,255,255,.28);margin:0 auto 8px}
+
+/* ---- ⋯ : every tool of the desktop toolbar, as a grid */
+.pm-mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pm-mgi{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-height:78px;padding:10px 4px 8px;border:1px solid rgba(255,255,255,.07);border-radius:14px;background:#17171a;color:#e8e8e2;cursor:pointer;text-align:center}
+.pm-mgi:active{background:#222227}
+.pm-mgi .pm-mgic{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:rgba(247,147,26,.12);color:#f7a73a}
+.pm-mgi .pm-mgic svg{width:20px;height:20px}
+.pm-mgi .pm-mgic img{width:22px;height:22px;border-radius:50%}
+.pm-mgi span{font-size:11.5px;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pm-mgh{grid-column:1/-1;font-size:12px;color:#9a9a94;margin:8px 2px 0}
+.pm-mgh:first-child{margin-top:0}
+.pm-mtip{font-size:12px;color:#9a9a94;margin:10px 2px 0;line-height:1.7}
+@media (max-width:340px){.pm-mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#pro.pm-light .pm-mgi{background:#f3f3f0;color:#20201e;border-color:rgba(0,0,0,.08)}

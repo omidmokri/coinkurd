@@ -88,7 +88,7 @@
     if (xm && xm[1] !== xm[2]) return { sym: sym, kind: 'fx2', base: xm[1], quote: xm[2], logo: P.fx ? P.fx.flag(xm[1]) : '', coin: null, src: 'fx', minSec: 86400 };
     var fm = /^([A-Z0-9]{1,12})_([A-Z]{3})$/.exec(sym);
     if (fm) {
-      if (fm[2] === 'USD') return null;                                /* dollars are the plain USDT pairs */
+      /* BTC_USD: the real dollar (USDT × the dollar value of one tether); plain USDT pairs are BTC, ETH … */
       if (fm[1] === 'USDT') return { sym: sym, kind: 'fxr', base: 'USDT', quote: fm[2], logo: P.fx ? P.fx.flag(fm[2]) : '', coin: null, src: 'fx', minSec: 86400 };
       return { sym: sym, kind: 'fiat', base: fm[1], quote: fm[2], logo: '/data/logos/' + fm[1] + '.png', coin: fm[1], src: 'fx', minSec: 1 };
     }
@@ -736,7 +736,7 @@
   /* loc: every coin in the visitor's currency (none for toman, which has its own lists, or for USD), tether first */
   P.markets = function () {
     return Promise.all([P.universe(), P.logos()]).then(function (r) {
-      var u = r[0] || [], q = P.fx ? P.fx.cur() : 'IRT', loc = q === 'IRT' || q === 'USD' ? [] : ['USDT_' + q].concat(u.map(function (s) { return s + '_' + q; }));
+      var u = r[0] || [], q = P.fx ? P.fx.cur() : 'IRT', loc = q === 'IRT' || q === 'USD' ? [] : (q = P.fx.sq(q), ['USDT_' + q].concat(u.map(function (s) { return s + '_' + q; })));
       return { usdt: u, irt: u.map(function (s) { return s + '_IRT'; }), ir: P.irList(), fut: Object.keys(FUTC).map(function (b) { return b + '_F1'; }), loc: loc, cur: q, fx2: P.fxPairs(), gm: P.gmList() };
     });
   };
