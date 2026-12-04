@@ -4,11 +4,14 @@
 # small slice of one key's free day. Nothing is paid.
 #
 # mode "preview" writes the articles as a downloadable artifact of the run only: nothing reaches the site.
-# mode "live" adds them to data/articles/ and asks for the page rebuild. The daily schedule is switched on only once
-# the owner has approved the preview.
+# mode "live" adds them to data/articles/ and asks for the page rebuild. The owner approved the preview on 2026-12-04
+# ("منتشر کن"): one article a day at 12:00 Tehran (08:30 UTC). The update.yml chain starts it (GitHub cron is
+# unreliable here); the schedule below is only a backup, and --daily skips the run if today's article already exists.
 name: Articles
 
 on:
+  schedule:
+    - cron: "40 8 * * *"
   workflow_dispatch:
     inputs:
       count:
@@ -17,6 +20,9 @@ on:
       mode:
         description: "preview (artifact only), shots (pictures of the articles already in data/articles of this ref) or live (published on the site)"
         default: "preview"
+      daily:
+        description: "1 = skip if today's article is already published (the daily start)"
+        default: "0"
 
 permissions:
   contents: write
@@ -24,6 +30,7 @@ permissions:
 
 env:
   PYTHONUNBUFFERED: "1"
+  MODE: ${{ inputs.mode || 'live' }}
   # the same pool of free Gemini keys the long chain declares; without them nothing here translates at all
   # every free Gemini key in this repository's secrets, as one pool for scripts/ai.py
   ALI_API_KEY: ${{ secrets.ALI_API_KEY }}
@@ -70,7 +77,7 @@ env:
 
 
 concurrency:
-  group: articles-${{ inputs.mode == 'live' && 'live' || github.run_id }}
+  group: articles-${{ (inputs.mode || 'live') == 'live' && 'live' || github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -84,7 +91,7 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Write the articles (preview)
-        if: inputs.mode == 'preview'
+        if: env.MODE == 'preview'
         timeout-minutes: 44
         run: |
           set -o pipefail
@@ -92,18 +99,18 @@ jobs:
           python scripts/articles.py --count "${{ inputs.count || '1' }}" --out /tmp/articles-preview 2>&1 | tee /tmp/articles-preview/run.log
 
       - name: Build the preview pages and take their pictures (desktop and phone, fa / ckb / en)
-        if: inputs.mode != 'live' && always()
+        if: env.MODE != 'live' && always()
         continue-on-error: true
         run: |
           mkdir -p /tmp/articles-preview data/articles
-          if [ "${{ inputs.mode }}" = "preview" ]; then cp /tmp/articles-preview/*.json data/articles/ 2>/dev/null || true; fi
+          if [ "$MODE" = "preview" ]; then cp /tmp/articles-preview/*.json data/articles/ 2>/dev/null || true; fi
           python scripts/build_articles.py
           mkdir -p /tmp/articles-preview/html && cp -r learn/articles /tmp/articles-preview/html/
           pip install -q playwright
           python tests/articles_shots.py /tmp/articles-preview/shots
 
       - name: Keep the preview with the run
-        if: inputs.mode != 'live' && always()
+        if: env.MODE != 'live' && always()
         uses: actions/upload-artifact@v4
         with:
           name: articles-preview
@@ -112,7 +119,7 @@ jobs:
           retention-days: 14
 
       - name: Put the preview on the articles-preview side branch (not published)
-        if: inputs.mode != 'live' && always()
+        if: env.MODE != 'live' && always()
         continue-on-error: true
         run: |
           cd /tmp/articles-preview
@@ -122,11 +129,15 @@ jobs:
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:articles-preview
 
       - name: Write the articles (live)
-        if: inputs.mode == 'live'
-        run: python scripts/articles.py --count "${{ inputs.count || '1' }}"
+        if: env.MODE == 'live'
+        timeout-minutes: 44
+        run: |
+          D=""
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.daily }}" = "1" ]; then D="--daily"; fi
+          python scripts/articles.py --count "${{ inputs.count || '1' }}" $D
 
       - name: Commit
-        if: inputs.mode == 'live'
+        if: env.MODE == 'live' && always()
         run: |
           git config user.name  "coinkurd-bot"
           git config user.email "bot@users.noreply.github.com"

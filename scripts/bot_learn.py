@@ -310,7 +310,8 @@ M = {
 
 def menu(lang):
     b = lambda k, d: {"text": L(M[k], lang), "callback_data": d}
-    return L(M["head"], lang), [[{"text": L(M["b_btc"], lang), "url": SITE + "/bitcoin/"}],
+    return L(M["head"], lang), [[{"text": L(AC["b_art"], lang), "url": SITE + "/learn/articles/"}],
+                                [{"text": L(M["b_btc"], lang), "url": SITE + "/bitcoin/"}],
                                 [{"text": L(M["b_games"], lang), "url": SITE + "/games/"}],
                                 [b("b_map", "lm:0")], [b("b_kids", "lk:0")], [b("b_lib", "ll:0")],
                                 [b("b_academy", "la:0")],
@@ -398,6 +399,7 @@ AC = {
     "b_place": {"fa": "🧭 آزمون تعیین سطح", "ckb": "🧭 تاقیکردنەوەی ئاست", "kmr": "🧭 Ezmûna astê", "ar": "🧭 اختبار تحديد المستوى",
                 "en": "🧭 Placement test"},
     "b_gloss": {"fa": "📖 واژه‌نامه", "ckb": "📖 فەرهەنگ", "kmr": "📖 Ferheng", "ar": "📖 المسرد", "en": "📖 Glossary"},
+    "b_art": {"fa": "📰 مقاله‌های بازار", "ckb": "📰 وتارەکانی بازاڕ", "kmr": "📰 Gotarên bazarê", "ar": "📰 مقالات الأسواق", "en": "📰 Market articles"},
     "b_sat": {"fa": "🕯 داستان ساتوشی", "ckb": "🕯 چیرۆکی ساتۆشی", "kmr": "🕯 Çîroka Satoshi", "ar": "🕯 قصة ساتوشي", "en": "🕯 Satoshi's story"},
     "b_me": {"fa": "📊 داشبورد من", "ckb": "📊 داشبۆردەکەم", "kmr": "📊 Panela min", "ar": "📊 لوحتي", "en": "📊 My dashboard"},
     "b_back": {"fa": "📚 آموزش و امنیت", "ckb": "📚 فێربوون و ئاسایش", "kmr": "📚 Perwerde û ewlehî", "ar": "📚 التعلم والأمان",
@@ -454,7 +456,8 @@ def academy(lang):
             [u("b_enter", "/academy/")]]
     fac_btns = [{"text": f"{f['icon']} {fac_title(f, lang)}"[:64], "url": f"{SITE}/academy/{f['id']}/"} for f, _ in pub]
     rows += [fac_btns[i:i + 2] for i in range(0, len(fac_btns), 2)]
-    rows += [[u("b_path", "/learn/"), u("b_lab", "/academy/lab/")],
+    rows += [[u("b_art", "/learn/articles/")],
+             [u("b_path", "/learn/"), u("b_lab", "/academy/lab/")],
              [u("b_place", "/academy/placement/"), u("b_gloss", "/glossary/")],
              [u("b_me", "/academy/me/"), u("b_sat", "/satoshi/")],
              [{"text": L(AC["b_back"], lang), "callback_data": "m:learn"}, {"text": L(AC["b_home"], lang), "callback_data": "m:main"}]]
