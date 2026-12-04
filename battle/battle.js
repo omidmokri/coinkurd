@@ -247,13 +247,20 @@ const WORLD={cur:null,tgt:null,sunDir:new V3(),U:{uTime:{value:0},uWind:{value:0
  clockPreset(){const h=new Date().getHours()+new Date().getMinutes()/60;return h<5?PRESET.night:h<7?PRESET.dawn:h<17?PRESET.day:h<19.5?PRESET.dusk:PRESET.night},
  skyMode(){const p=PREF.sky==='auto'?this.regimePreset():PREF.sky==='clock'?this.clockPreset():PRESET[PREF.sky]||PRESET.day;this.tgt=p;this.tgtT=now();this.envDirty=true},
  blend(a,b,t){const o={};const CK=/^(top|hor|bot|sun|hsky|hgnd|fog|tint)$/;for(const k in b){if(CK.test(k)){const ca=new THREE.Color(a[k]),cb=new THREE.Color(b[k]);o[k]=ca.lerp(cb,t).getHex()}else o[k]=lerp(a[k],b[k],t)}return o},
+ /* the weather's fog is set for a camera standing in the field. A camera far out (the satellite, the fleet, the map from above) would
+    see nothing but grey through it, so the fog, the ground mist and the haze rings are pushed back by how far the camera stands from
+    what it looks at: the field stays readable from any distance, with the same weather beyond it */
+ fogFit(c,dtr){if(!scene||!scene.fog||this.fogN0==null)return;let d=this.fogD||0;if(c){const D=DIRECTOR,want=c.isOrthographicCamera?c.position.y:c.position.distanceTo(D.T);d=isFinite(want)?Math.min(700,want):d;d=this.fogD=this.fogD==null?d:this.fogD+(d-this.fogD)*Math.min(1,dtr*3)}
+  const e=Math.max(0,d-80);scene.fog.near=this.fogN0+e*.85;scene.fog.far=Math.max(this.fogF0+e*.6,d+this.fogF0*.55);
+  const A=this.atmo,E4=this.env4;if(A&&E4){const hy=c?c.position.y:0,km=1-.85*clamp((hy-14)/40,0,1),kh=1-.75*clamp((d-120)/150,0,1);
+   (E4.mist||[]).forEach((m,i)=>{if(A.mist[i]!=null)m.m.material.opacity=A.mist[i]*km});(E4.haze||[]).forEach((h,i)=>{if(A.haze[i]!=null)h.m.material.opacity=A.haze[i]*kh})}},
  apply(p,force){const wx=this.wx,storm=clamp(wx-1,0,2)/2,L=h=>GFX.lin(h),S2=PRESET.storm;const u=this.sky.U;
   u.uZenith.value.copy(L(p.top)).lerp(L(S2.top),storm*.85);u.uHorizon.value.copy(L(p.hor)).lerp(L(S2.hor),storm*.85);u.uGround.value.copy(L(p.bot));u.uSunCol.value.copy(L(p.sun)).multiplyScalar(1-storm*.7);
   u.uStars.value=p.stars*(1-storm);u.uCloud.value=clamp(p.cloud+storm*.6+(wx===1?.12:0),0,1);u.uStorm.value=clamp(storm+Math.max(0,p.cloud-.9)*10,0,1)*.9;
   const el=p.el*Math.PI/180,az=p.az*Math.PI/180;this.sunDir.set(Math.cos(el)*Math.sin(az),Math.sin(el),Math.cos(el)*Math.cos(az)).normalize();u.uSun.value.copy(this.sunDir);if(this.env4)this.env4.mood(p,storm);if(this.env5)this.env5.mood(p,storm);
   this.sun.position.copy(this.sunDir).multiplyScalar(260);this.sun.color.copy(L(p.sun));this.sun.intensity=p.si*(1-storm*.6);
   this.hemi.color.copy(L(p.hsky)).lerp(L(S2.hsky),storm*.7);this.hemi.groundColor.copy(L(p.hgnd));this.hemi.intensity=p.hi*(GFX.std?1:1.6);
-  const fog=L(p.fog).lerp(L(S2.fog),storm*.8);scene.fog.color.copy(fog);const fogK=this.discFog?.45:1;scene.fog.near=lerp(p.fn,55,storm*.9)*(wx===1?.85:1)*fogK;scene.fog.far=lerp(p.ff,230,storm*.9)*(wx===1?.85:1)*fogK;
+  const fog=L(p.fog).lerp(L(S2.fog),storm*.8);scene.fog.color.copy(fog);const fogK=this.discFog?.45:1;scene.fog.near=lerp(p.fn,55,storm*.9)*(wx===1?.85:1)*fogK;scene.fog.far=lerp(p.ff,230,storm*.9)*(wx===1?.85:1)*fogK;this.fogN0=scene.fog.near;this.fogF0=scene.fog.far;{const E4=this.env4;this.atmo=E4?{mist:(E4.mist||[]).map(m=>m.m.material.opacity),haze:(E4.haze||[]).map(h=>h.m.material.opacity)}:null}this.fogFit(null,1);
   this.mtn.userData.U.uCol.value.copy(fog).lerp(L(p.hor),.25);this.mtn.userData.U.uTop.value.copy(L(p.hor)).lerp(L(p.top),.35);
   ren.toneMappingExposure=p.exp;this.fires.forEach(f=>f.userData.on=p.stars>.25);
   if(this.TU)this.TU.uWet.value=wx>=3?1:0;
@@ -365,8 +372,8 @@ const ARMY={CAP:150,MAX:150,TCAP:16,VMAX:12,TARGET:200,convoyT:{},sides:{},rest:
    const cur=sl.alive.length,al={sold:n};
    if(al.sold>cur){const n=Math.min(al.sold-cur,cap-A.sold.length);for(let i=0;i<n;i++){const idx=sl.alive.length,o=this.standSpot(A,sl,idx),from=A.spawnFrom&&A.spawnFrom.until>tn?A.spawnFrom:null,role=ROLE[idx%6],sd=Math.random();
      /* out of the command post's door one after another, or off the back of a lorry */
-     const d0=from?[from.x,from.z]:(A.walk?A.walk[(A.sold.length+i)&1]:A.door||[A.dir*(GATE+5),gateZ(A.dir*GATE)]),p0=this.navOn?(NAV.free(d0[0]+rnd(.5,-.5),d0[1]+rnd(1,-1),.45,4)||d0):d0;
-     const s={key,st:ST.RUN,t0:t+i*(from?150:230)+Math.random()*80,held:true,x:p0[0],z:p0[1],tx:o.x,tz:o.z,mv:1,sd,rank:sl.rank||0,role,stn:GFX5.stance(role,sd),yaw:rnd(.3,-.3),cv:0,i:A.sold.length,ry:A.dir<0?0:Math.PI,y:0,gyT:0,sp:role===1?9:10.5};
+     const d0=from?(()=>{const q=((from.n++%5)-2)*.75,b=Math.floor(from.n/5)%2*.9;return [from.x+from.px*q-from.pz*b,from.z+from.pz*q+from.px*b]})():(A.walk?A.walk[(A.sold.length+i)&1]:A.door||[A.dir*(GATE+5),gateZ(A.dir*GATE)]),p0=this.navOn?(NAV.free(d0[0]+rnd(.5,-.5),d0[1]+rnd(1,-1),.45,4)||d0):d0;
+     const s={key,st:ST.RUN,t0:t+i*(from?150:230)+Math.random()*80,held:true,dr:from?2:(A.sold.length+i)&1,x:p0[0],z:p0[1],tx:o.x,tz:o.z,mv:1,sd,rank:sl.rank||0,role,stn:GFX5.stance(role,sd),yaw:rnd(.3,-.3),cv:0,i:A.sold.length,ry:A.dir<0?0:Math.PI,y:0,gyT:0,sp:role===1?9:10.5};
      this.setPath(s,[[s.x,s.z],[s.x+.01,s.z]],s.t0);s.dur=600;s.tx=o.x;s.tz=o.z;s.rq=1;(this.rq||(this.rq=[])).push([A,s]);sl.alive.push(s);A.sold.push(s)}}   /* the route is drawn a few men per frame (ARMY.tick): a big order no longer stalls the page */
   }
   for(const s of spare)if(s.mv!==2&&s.st!==ST.DIE)this.retreat(A,s,t);
@@ -606,14 +613,14 @@ const ARMY={CAP:150,MAX:150,TCAP:16,VMAX:12,TARGET:200,convoyT:{},sides:{},rest:
   if(window.GFX6&&GFX6.RB.sides)for(const k in GFX6.RB.sides){const S=GFX6.RB.sides[k];for(const o of S.bots.concat(S.dogs))if(near(o))o.gyT=0}},
  remove(A,s){const last=A.sold.pop();if(last!==s){A.sold[s.i]=last;last.i=s.i}},
  tick(dt){this._pu=0;this.gateTick();
-  if(this.rq&&this.rq.length){const t0=vt();for(let n=0,b0=performance.now();this.rq.length&&(n<1||performance.now()-b0<4);n++){const [A,s]=this.rq.shift();s.rq=0;if(s.st===ST.DIE||(!s.mv&&Math.hypot(s.x-s.tx,s.z-s.tz)<.4))continue;if(!s.mv){s.mv=1;s.st=ST.RUN;s.sp=s.sp||10.5}this.route(A,s,[s.tx,s.tz],t0,null   /* each man's own short search, a few per frame, instead of one whole-map sweep that froze slow machines for up to 1/4 s */)}}
+  if(this.rq&&this.rq.length){const t0=vt();for(let n=0,b0=performance.now();this.rq.length&&(n<1||performance.now()-b0<4);n++){const [A,s]=this.rq.shift();s.rq=0;if(s.st===ST.DIE||(!s.mv&&Math.hypot(s.x-s.tx,s.z-s.tz)<.4))continue;if(!s.mv){s.mv=1;s.st=ST.RUN;s.sp=s.sp||10.5}this.route(A,s,[s.tx,s.tz],t0,null   /* each man's own short search, a few per frame, instead of one whole-map sweep that froze slow machines for up to 1/4 s */);if(s.held&&A){const D=A.doorT||(A.doorT=[0,0,0]),k=s.dr||0;s.t0=Math.max(s.t0,D[k]);D[k]=s.t0+150}}}
   const t=vt(),m4=this.m4,q4=this.q4,pos=this.v3a,scl=this.v3b,Q=this.Q,BT=this.boneTex.image.data;
   for(const k in this.sides){const A=this.sides[k],base=A.dir<0?0:Math.PI,cnt=[0,0,0,0];
    for(let i=A.sold.length-1;i>=0;i--){const s=A.sold[i];
-    if(s.mv){if(t<s.t0)continue;if(s.held)s.held=false;const f=clamp((t-s.t0)/1000/s.dur,0,1),e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;
+    if(s.mv){if(t<s.t0)continue;if(s.held){if(s.rq)continue;s.held=false}   /* out of the door only once his way is drawn: men no longer pile up on the doorstep waiting for a route */const f=clamp((t-s.t0)/1000/s.dur,0,1),e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;
      if(s.pl){const P3=this.P3||(this.P3=[0,0,0]);this.along(s,e,P3);const nx=P3[0],nz=P3[1]+Math.sin(e*Math.PI)*(s.cv||0);
       /* never into a vehicle: if the next step would be inside one, wait for it to pass */
-      const mo=this.navOn&&f<1?this.inWay(nx,nz,.35):null;if(mo&&!this.inWay(s.x,s.z,.35)){s.t0+=dt*1000;s.frz=(s.frz||0)+dt;s.frzT=t;if(s.frz>.9){s.frz=0;const b=this.VB[mo.tier],op=mo.ops&&mo.ops[mo.oi],ex=[op&&op.k==='P'?NAV.circle(mo.x,mo.z,this.hd2(mo)+.8,'veh'):NAV.box(mo.x,mo.z,b[0]+.8,b[1]+.8,mo.hd,'veh')];if(mo.la2&&t-(mo.laT||-1e9)<300)ex.push(NAV.capsule(mo.x,mo.z,mo.la2[0],mo.la2[1],b[1]+.8,'veh'));const P=NAV.path(s.x,s.z,s.tx,s.tz,.45,{extra:ex});if(P)this.setPath(s,P,t)}continue}s.frz=0;s.x=nx;s.z=nz;s.hdg=P3[2]}else{s.x=s.x0+(s.tx-s.x0)*e;s.z=s.z0+(s.tz-s.z0)*e}s.gyT=0;
+      const mo=this.navOn&&f<1?this.inWay(nx,nz,.35):null;if(mo&&!this.inWay(s.x,s.z,.35)){s.t0+=dt*1000;s.frz=(s.frz||0)+dt;s.frzT=t;if(s.frz>.5){s.frz=0;const b=this.VB[mo.tier],op=mo.ops&&mo.ops[mo.oi],ex=[op&&op.k==='P'?NAV.circle(mo.x,mo.z,this.hd2(mo)+.8,'veh'):NAV.box(mo.x,mo.z,b[0]+.8,b[1]+.8,mo.hd,'veh')];if(mo.la2&&t-(mo.laT||-1e9)<300)ex.push(NAV.capsule(mo.x,mo.z,mo.la2[0],mo.la2[1],b[1]+.8,'veh'));const P=NAV.path(s.x,s.z,s.tx,s.tz,.45,{extra:ex});if(P)this.setPath(s,P,t)}continue}s.frz=0;s.x=nx;s.z=nz;s.hdg=P3[2]}else{s.x=s.x0+(s.tx-s.x0)*e;s.z=s.z0+(s.tz-s.z0)*e}s.gyT=0;
      if(f>=1){if(s.mv===2){this.remove(A,s);continue}else{s.mv=0;s.pl=null;s.st=this.rest?ST.REST:ST.IDLE;s.t0=t}}}
     else if(s.after&&t>s.dodge&&s.st!==ST.DIE){const a=s.after;s.after=null;if(a.mv===2)this.retreat(A,s,t);else{s.mv=1;s.st=a.st;s.sp=a.sp;s.t0=t;this.route(A,s,[a.tx,a.tz],t)}}
     else if(s.st===ST.DIE){if(t-s.t0>2500){this.remove(A,s);continue}}   /* he falls, sinks and is gone: bodies no longer lie about the field for seven seconds (owner, 2026-11-20) */
@@ -695,7 +702,7 @@ const ARMY={CAP:150,MAX:150,TCAP:16,VMAX:12,TARGET:200,convoyT:{},sides:{},rest:
    if(tr.hold){if(!this.release(tr,t))continue;tr.g.visible=true;AUDIO.play('engine',{x:tr.x,z:tr.z,vol:.5,dur:4})}
    if(tr.mv&&!tr.inShed){this.vehFollow(tr,dt,t);if(tr.spd>.6&&Math.random()<.35&&PREF.layers.fx)FX.dustPuff(tr.x-Math.cos(tr.hd)*3.4,tr.z+Math.sin(tr.hd)*3.4)}
    if(tr.done){tr.on=false;tr.g.visible=false;continue}                                                                                                  // back in the motor pool
-   if(!tr.mv&&tr.phase==='in'){tr.phase='drop';tr.until=t+5200;this.navSync(true);const c=Math.cos(tr.hd),s=-Math.sin(tr.hd);A.spawnFrom={x:tr.x-c*3.9,z:tr.z-s*3.9,until:Date.now()+4500}}
+   if(!tr.mv&&tr.phase==='in'){tr.phase='drop';tr.until=t+5200;this.navSync(true);const c=Math.cos(tr.hd),s=-Math.sin(tr.hd);A.spawnFrom={x:tr.x-c*3.9,z:tr.z-s*3.9,px:-s,pz:c,n:0,until:Date.now()+4500}}
    else if(tr.phase==='drop'&&t>tr.until){tr.phase='out';tr.mv=2;tr.home=true;tr.gx=A.pool[0];tr.gz=A.pool[1];tr.ghd=null;this.navSync(true);this.planOr(tr)}
    if(tr.mv||!(tr.gyT>t)){this.align(tr);tr.gyT=t+2500}
    tr.g.position.set(tr.x,tr.y,tr.z);tr.g.rotation.order='YZX';tr.g.rotation.set(tr.roll,tr.hd,tr.pitch)}},
@@ -818,7 +825,7 @@ const FX={K:1,PCAP:420,PJ:[],EX:[],MZ:[],air:[],lights:[],
    - a moving subject is followed by smoothing the camera's offset from it, not its place in the world, so a fast one is not lost;
    - the blast shake was white noise, a new random jolt each frame; it is a smooth tremor now;
    - events no longer cut over each other every second in a cascade: a sequence holds for a few seconds and the next waits. */
-const CINE={q:[],shot:null,t0:0,act:0,lift:0,soft:0,step:0,poleL:null,poleT:0,P:new THREE.Vector3(),T:new THREE.Vector3(),fov:46,pri:0,trees:null,pend:null,seqT:0,blend:null,used:{},
+const CINE={q:[],shot:null,t0:0,act:0,lift:0,soft:0,step:0,poleL:null,poleT:0,P:new THREE.Vector3(),T:new THREE.Vector3(),fov:46,pri:0,trees:null,pend:[],seqT:0,blend:null,used:{},
  V:(x,y,z)=>new THREE.Vector3(x,y,z),
  ease:u=>u*u*(3-2*u),
  sm:(k,dt)=>1-Math.exp(-k*Math.max(0,dt)),                                     // frame-rate independent smoothing
@@ -827,7 +834,7 @@ const CINE={q:[],shot:null,t0:0,act:0,lift:0,soft:0,step:0,poleL:null,poleT:0,P:
  pick(L,key){/* one of several ways to film the same thing, not the one used last time */const n=L.length;if(!n)return null;let i=Math.floor(Math.random()*n);if(n>1&&key&&this.used[key]===i)i=(i+1+Math.floor(Math.random()*(n-1)))%n;if(key)this.used[key]=i;return L[i]},
  fx(){return VIEW.round?X(VIEW.price||VIEW.round.p0):0},
  gy(x,z){return Math.max(WORLD.hgt(x,z),-1.15)},
- reset(){this.q.length=0;this.shot=null;this.pri=0;this.step=0;this.pend=null;this.blend=null;this.soft=0},
+ reset(){this.q.length=0;this.shot=null;this.pri=0;this.step=0;this.pend=[];this.blend=null;this.soft=0},
  /* ---- shots: {dur s, fov, P(u,dt), T(u,dt), nm} with u going 0 → 1 through the shot; probe(u) is where P will be, for the try-out ---- */
  fly(a,b,look,dur,fov,nm){return {nm:nm||'fly',dur,fov:fov||48,P:u=>a.clone().lerp(b,this.ease(u)),T:typeof look==='function'?look:()=>look}},
  orbit(c,r,h,a0,da,dur,fov,ly,nm){return {nm:nm||'orbit',dur,fov:fov||46,P:u=>{const C=typeof c==='function'?c():c,a=a0+da*u;return this.V(C.x+Math.cos(a)*r,C.y+h,C.z-Math.sin(a)*r)},T:()=>{const C=typeof c==='function'?c():c;return this.V(C.x,C.y+(ly==null?1:ly),C.z)}}},
@@ -927,10 +934,14 @@ const CINE={q:[],shot:null,t0:0,act:0,lift:0,soft:0,step:0,poleL:null,poleT:0,P:
     waits for it to end (it is dropped if it has gone stale by then), so a cascade of liquidations reads as a story, not a flicker. */
  event(kind,o){if(DIRECTOR.mode!=='cine'||!R3)return;o=o||{};const pri=o.pri||2,t=now();
   const busy=this.shot&&this.pri>0,run=t-this.seqT;
-  if(busy&&(pri<this.pri||(pri===this.pri&&run<4000))){if(!this.pend||pri>=this.pend.pri)this.pend={kind,o,pri,t};return}
-  if(!busy&&this.shot&&t-this.t0<900&&pri<=2){this.pend={kind,o,pri,t};return}                         // let a reel shot that has only just started breathe
+  if(busy&&(pri<this.pri||(pri===this.pri&&run<4000))){this.wait(kind,o,pri,t);return}
+  if(!busy&&this.shot&&t-this.t0<900&&pri<=2){this.wait(kind,o,pri,t);return}                         // let a reel shot that has only just started breathe
   this.play(kind,o,pri)},
- play(kind,o,pri){const S=this.vet(this.seq(kind,o));if(!S.length)return false;this.q=S;this.pri=pri;this.seqT=now();this.pend=null;this.next(true);return true},
+ /* moments that must wait keep their place in a short line (one per kind, the biggest first) instead of the last one wiping out the
+    rest: a jet strike, a submarine launch or a broadside that lands during another sequence is still shown when its turn comes */
+ wait(kind,o,pri,t){const P=this.pend;const i=P.findIndex(q=>q.kind===kind);if(i>=0)P.splice(i,1);P.push({kind,o,pri,t});P.sort((a,b)=>b.pri-a.pri||a.t-b.t);if(P.length>4)P.length=4},
+ HERO:{heli:1,jets:1,raid:1,sub:1,missile:1,naval:1},
+ play(kind,o,pri){const S=this.vet(this.seq(kind,o));this.pend=this.pend.filter(q=>q.kind!==kind);if(!S.length)return false;this.q=S;this.pri=pri;this.seqT=now();this.next(true);return true},
  seq(kind,o){const fx=this.fx(),out=[],D=this.dirOf(o.att||o.side||'bull');
   if(kind==='guns'){const g=(ARMY.guns[o.att]||[])[0];if(g){const dx=o.tx-g.position.x,dz=o.tz-g.position.z,n=Math.hypot(dx,dz)||1;
     out.push(this.still(this.V(g.position.x-dx/n*10+dz/n*4,this.gy(g.position.x,g.position.z)+3.4,g.position.z-dz/n*10-dx/n*4),this.V(g.position.x+dx/n*30,9,g.position.z+dz/n*30),2.8,48,'battery'))}   // behind the battery as it fires
@@ -956,7 +967,9 @@ const CINE={q:[],shot:null,t0:0,act:0,lift:0,soft:0,step:0,poleL:null,poleT:0,P:
    if(s){out.push(this.shipShot(s,6,-38,4,0,3.4,46,'broadside'));   // off her beam as the gun fires
     const q=this.shipAt(s,1.5);out.push(this.still(this.V(q.p.x+(o.tx-q.p.x)*.35+18,14,q.p.z+(o.tz-q.p.z)*.35+10),this.V(o.tx,4,o.tz),2.6,52,'shells'))}   // the shells in the air, ship and shore in one frame
    out.push(Object.assign(this.push(this.V(o.tx+this.dirOf(o.side)*30,9,o.tz+22),this.V(o.tx,1,o.tz),5,4.2,44,'shore-hit'),{slow:[.2,.4,1.2]}));return out}
-  if(kind==='sub'){const E=WORLD.env5,s=E&&E.subs[o.att];if(s){const p=s.g.position;out.push(this.push(this.V(p.x+28,2.4,p.z+30),this.V(p.x,1.2,p.z),6,5.5,44,'sub'))}out.push(...this.seq('missile',o).slice(1,3));return out}
+  if(kind==='sub'){const E=WORLD.env5,s=E&&E.subs[o.att];if(s){const p=s.g.position,a0=Math.atan2(-p.z,-p.x);   // low on the water as she surfaces and the missiles leave her tubes; the side clear of the carrier and the escorts
+    for(const da of [0,.6,-.6,1.2,-1.2,1.9,-1.9,2.6,-2.6]){const a=a0+da,sh=this.push(this.V(p.x+Math.cos(a)*40,3,p.z+Math.sin(a)*40),this.V(p.x,1.2,p.z),8,5.5,44,'sub');if(this.clear(sh)){out.push(sh);break}}}
+   out.push(...this.seq('missile',o).slice(1,3));return out}
   if(kind==='wall'){const A=ARMY.sides[o.side],Dw=A.dir,ms=WORLD.env4&&WORLD.env4.masts&&WORLD.env4.masts.find(m=>m.side===o.side);
    if(ms)out.push(this.still(this.V(ms.p.x+Dw*16,this.gy(ms.p.x+Dw*16,ms.p.z+16)+8,ms.p.z+16),this.V(ms.p.x,ms.p.y-5,ms.p.z),3.2,48,'mast'));   // the mast relays the order
    if(A.shed)out.push(this.push(this.V(A.shed.x-Dw*8,5.8,A.shed.door+12),this.V(A.shed.x,2.4,A.shed.door-2),3,5,44,'motorpool'));           // the motor pool opens
@@ -967,7 +980,9 @@ const CINE={q:[],shot:null,t0:0,act:0,lift:0,soft:0,step:0,poleL:null,poleT:0,P:
   if(kind==='win'){const bx=o.bx,Dw=Math.sign(bx)||1;out.push(this.crane(this.V(bx,this.gy(bx,0),0),-Dw,0,22,46,4,26,7,46,'win-crane'));
    out.push(this.orbit(this.V(bx,this.gy(bx,0),0),40,16,rnd(6.28),.8,7,44,4,'win-orbit'));return out}
   return out},
- next(hard){const prev=this.shot;if(!this.q.length){if(this.pend&&now()-this.pend.t<7000&&this.play(this.pend.kind,this.pend.o,this.pend.pri))return;this.pend=null;this.pri=0;this.q=this.reel()}
+ next(hard){const prev=this.shot,tn=now();this.pend=this.pend.filter(q=>tn-q.t<(this.HERO[q.kind]?16000:10000));
+  if(this.q.length&&this.pend.some(q=>this.HERO[q.kind])&&tn-this.seqT>7000)this.q.length=0;   // a long sequence gives way to an aircraft, a submarine or a ship that is waiting
+  if(!this.q.length){while(this.pend.length){const q=this.pend[0];if(this.play(q.kind,q.o,q.pri))return}this.pri=0;this.q=this.reel()}
   this.shot=this.q.shift()||null;this.t0=now();this.blend=null;this.from={P:DIRECTOR.P.clone(),T:DIRECTOR.T.clone()};
   /* in one sequence a shot that starts near where the last one ended glides there instead of cutting */
   if(!hard&&prev&&!prev.sat&&this.shot&&!this.shot.sat){let p0=null;try{p0=this.shot.probe?this.shot.probe(0):this.shot.P(0,0)}catch(e){}if(p0&&p0.distanceTo(this.P)<26)this.blend={P:this.P.clone(),T:this.T.clone(),t0:this.t0,dur:900}}
@@ -1123,7 +1138,7 @@ let lastF=0,fpsN=0,fpsT=0,fpsDone=false,fpsLow=0;   /* fpsLow: slow 5-second win
 function loop(ts){requestAnimationFrame(loop);if(!R3||document.hidden)return;const raw=Math.min(2,(ts-lastF)/1000||0),dtr=Math.min(.1,raw);lastF=ts;/* raw: real seconds, so frame-rate checks see a slide show as it is */DIRECTOR.slowTick(dtr);const dt=dtr*S.timeScale;U.t+=dt;if(U.anim)U.anim.value=U.t;
  if(L.sw&&Date.now()-L.sw.at>180)sweepEnd(L);REPLAY.tick(dtr);WORLD.tick(dt,U.t);if(VIEW.round&&PREF.layers.units&&VIEW.bk.b.length+VIEW.bk.a.length)ARMY.update(VIEW);ARMY.tick(dt);ARMY.tickGuns(dt);FX.tick(dt);if(window.GFX6)GFX6.tick(dt,U.t);
  const fx=VIEW.round?X(VIEW.price||VIEW.round.p0):0;WORLD.front.position.x+=(fx-WORLD.front.position.x)*Math.min(1,dt*6);WORLD.frontLbl.position.x=WORLD.front.position.x;
- const c=DIRECTOR.tick(dt,dtr);if(WORLD.postOn)WORLD.post.render(c,dtr);else ren.render(scene,c);
+ const c=DIRECTOR.tick(dt,dtr);WORLD.fogFit(c,dtr);if(WORLD.postOn)WORLD.post.render(c,dtr);else ren.render(scene,c);
  if(raw>.5){fpsN=0;fpsT=0}else{fpsN++;fpsT+=raw}   /* a single long stall (the shaders being rebuilt after a quality change, a busy machine) is not a frame rate: it restarts the window instead of dragging the quality down step after step */
  if(fpsT>5){const fps=fpsN/fpsT;S.fps=fps;fpsN=0;fpsT=0;/* rescue: a picture slower than 12 frames a second is a slide show, whatever quality was chosen (an "ultra" saved on a machine without a
      graphics driver gave one frame a second): step down a tier and hand the choice back to auto */
