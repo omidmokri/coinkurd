@@ -81,7 +81,7 @@ def through_render(out="out"):
     logging.basicConfig(level=logging.INFO)
     os.environ["CARD_STYLES"] = "on"
     hist = {}
-    for k in range(6):
+    for k in range(12):
         jpg = IC.render(IC.parse_dossier(POSTS[k % 2]), hist=hist)
         open(os.path.join(out, f"render_{k}.png"), "wb").write(jpg)
     print("families in order:", hist.get("fams"))

@@ -644,7 +644,15 @@ def draw(c, mk, hist=None, family=None, seed=None):
             continue
         if not doc:
             continue
-        png, rep = shoot([(fam, doc)])[fam]
+        png = rep = None
+        for attempt in range(2):                     # Chrome now and then fails one screenshot: once more, then move on
+            try:
+                png, rep = shoot([(fam, doc)])[fam]
+                break
+            except Exception as ex:
+                log.warning("card %s: Chrome could not photograph it (try %d: %s)", fam, attempt + 1, str(ex)[:160])
+        if png is None:
+            continue
         if rep.get("bad") or rep.get("out"):
             log.warning("card %s rejected: %s", fam, json.dumps(rep, ensure_ascii=False))
             continue
