@@ -27,7 +27,7 @@ TXT = {
                "• همهٔ کوین‌های بایننس، و دلار، یورو، طلا، سکه و تتر به تومان؛ بیت‌کوین و هر کوین هم به تومان\n• قیمت و تاریخچه از پنج صرافی: بایننس، کوین‌بیس، بای‌بیت، اوکی‌ایکس و کراکن — انتخابی برای هر چارت\n• فارکس جهانی (EUR/USD، USD/JPY و ۳۰ جفت‌ارز) و انس طلا و نقره به دلار\n• ابزارهای محبوب با ستاره روی نوار شناور، پالت فرمان (Ctrl+K)، و ایموجی، استیکر و آیکن روی چارت\n• ۱۶ پوسته، رنگ‌آمیزی کندل با حجم/RSI/روند، ۲۱ فضای کار آماده، و مرکز ریسک (حجم پوزیشن، پلن OCO، کلی، ریسک نابودی)\n• پلن معامله روی خود چارت (با کشیدن ورود/استاپ/تارگت همهٔ عددها عوض می‌شود)، تابلوی ریسک باز با سقف ضرر روزانه، و ماتریس چند تایم‌فریم با تشخیص رژیم بازار\n• ۶۶ زبان و ارز هر کشور: همهٔ کوین‌ها به ارز شما (یورو، لیر، روپیه…) یا با نرخ خودتان برای یک تتر یا یک دلار\n"
                "• ODM، برنامه‌ی کامل معامله: ورود و خروج پله‌ای، حد ضرر ATR و متحرک، امتحان روی کندل‌های گذشته و همه‌ی سطح‌ها یکجا به همین ربات\n"
                "• تا ۱۶ نمودار هم‌زمان با همگام‌سازی نماد، تایم‌فریم و اندیکاتورها\n• تایم‌فریم ثانیه‌ای و هر تایم‌فریم دلخواه\n"
-               "• ۱۷ نوع نمودار، از جمله رنکو، کاگی، نقطه و رقم و شکست خط\n• ۷۰ اندیکاتور، فیبوناچی، گن و پوزیشن لانگ/شورت\n"
+               "• ۱۷ نوع نمودار، از جمله رنکو، کاگی، نقطه و رقم و شکست خط\n• بیش از ۹۰۰ اندیکاتور، فیبوناچی، گن و پوزیشن لانگ/شورت\n"
                "• بازپخش کندل‌ها روی چند چارت با حساب تمرینی: سفارش لیمیت و استاپ، حد ضرر و سود، اهرم و کارمزد\n"
                "• فیوچرز فصلی بیت‌کوین و اتریوم به‌صورت چارت پیوسته با B-ADJ\n"
                "• بک‌تست ۸ استراتژی (و سیگنال‌های کردستانی روی BTC) با بهینه‌ساز، منحنی سرمایه و خروجی CSV\n"
@@ -38,7 +38,7 @@ TXT = {
                 "• هەموو کۆینەکانی بایننس، و دۆلار، یۆرۆ، زێڕ، سکە و تەتەر بە تمەن؛ بیتکۆین و هەر کۆینێک بە تمەنیش\n• نرخ و ڕابردوو لە پێنج ئاڵوگۆڕخانە: بایننس، کۆینبەیس، بایبیت، ئۆکەیئێکس و کراکن — هەڵبژاردە بۆ هەر چارتێک\n• فۆرێکسی جیهانی (EUR/USD، USD/JPY و ٣٠ جووت دراو) و ئۆنسی زێڕ و زیو بە دۆلار\n• ئامرازە دڵخوازەکان بە ئەستێرە لەسەر هێڵی سەرئاو، پاڵێتی فەرمان (Ctrl+K)، و ئیمۆجی، ستیکەر و ئایکۆن لەسەر چارت\n• ١٦ ڕووکار، ڕەنگکردنی مۆم بە قەبارە/RSI/ڕەوت، ٢١ شوێنی کاری ئامادە، و ناوەندی مەترسی (قەبارەی پۆزیشن، پلانی OCO، کێلی، مەترسیی لەناوچوون)\n• پلانی مامەڵە لەسەر چارت (بە ڕاکێشانی چوونەژوورەوە/ستۆپ/ئامانج هەموو ژمارەکان دەگۆڕێن)، تابلۆی مەترسیی کراوە بە سنووری زیانی ڕۆژانە، و ماتریکسی چەند تایم‌فرەیم لەگەڵ ڕژێمی بازاڕ\n• ٦٦ زمان و دراوی هەر وڵاتێک: هەموو کۆینەکان بە دراوی تۆ (یۆرۆ، لیرە، ڕووپیە…) یان بە نرخی خۆت بۆ یەک تەتەر یان یەک دۆلار\n"
                 "• ODM، پلانی تەواوی مامەڵە: چوونەژوورەوە و دەرچوونی هەنگاو بە هەنگاو، حەدی زیانی ATR و جوڵاو، تاقیکردنەوە لەسەر مۆمە ڕابردووەکان و هەموو ئاستەکان پێکەوە بۆ ئەم بۆتە\n"
                "• تا ١٦ چارت پێکەوە بە هاوکاتکردنی هێما، تایمفرەیم و ئیندیکاتۆرەکان\n• تایمفرەیمی چرکەیی و هەر تایمفرەیمێکی دڵخواز\n"
-                "• ١٧ جۆری چارت، لەوانە ڕێنکۆ، کاگی، خاڵ و ژمارە و شکانی هێڵ\n• ٧٠ ئیندیکاتۆر، فیبۆناچی، گان و پۆزیشنی لۆنگ/شۆرت\n"
+                "• ١٧ جۆری چارت، لەوانە ڕێنکۆ، کاگی، خاڵ و ژمارە و شکانی هێڵ\n• زیاتر لە ٩٠٠ ئیندیکاتۆر، فیبۆناچی، گان و پۆزیشنی لۆنگ/شۆرت\n"
                 "• دووبارە پەخشی مۆمەکان لەسەر چەند چارت بە هەژماری ڕاهێنان: ئۆردەری لیمیت و ستۆپ، سنووری زیان و قازانج، لیڤەرێج و کرێ\n"
                 "• فیوچەرزی وەرزیی بیتکۆین و ئیسیریۆم وەک چارتی بەردەوام لەگەڵ B-ADJ\n"
                 "• باکتێستی ٨ ستراتیژ (و سیگناڵەکانی کوردستانی لەسەر BTC) بە باشترکەر، هێڵی سەرمایە و دەرچووی CSV\n"
@@ -49,7 +49,7 @@ TXT = {
                 "• Hemû coinên Binance, û dolar, euro, zêr, zêrê Îmamî û tether bi tûmanan; Bitcoin û her coin jî bi tûmanan\n• Biha û dîrok ji pênc borsayan: Binance, Coinbase, Bybit, OKX û Kraken — ji bo her grafîkê bijartî\n• Forexa cîhanî (EUR/USD, USD/JPY û 30 cot pere) û ûnsa zêr û zîv bi dolaran\n• Amûrên bijare bi stêrkê li ser şirîta herikbar, paleta fermanan (Ctrl+K), û emojî, stîker û îkon li ser grafîkê\n• 16 tema, rengkirina mûman bi hecm/RSI/trendê, 21 qadên kar ên amade, û navenda rîskê (mezinahiya pozîsyonê, plana OCO, Kelly, rîska têkçûnê)\n• Plana bazirganiyê li ser grafîkê (bi kişandina ketin/stop/armancê hemû hejmar diguherin), tabloya rîska vekirî bi sînorê zirara rojane, û matrîsa pir-demjimêr bi rejîma bazarê\n• 66 ziman û pereyê her welatî: hemû coin bi pereyê te (euro, lîre, rûpî…) an bi bihayê te ji bo yek tether an yek dolarî\n"
                 "• ODM, plana temam a bazirganiyê: ketin û derketina gav bi gav, stopa ATR û şopîner, ceribandin li ser mûmên berê û hemû ast bi hev re ji vê botê re\n"
                "• Heta 16 grafîk bi hev re, bi hevdemkirina sembol, dem û nîşanderan\n• Demên saniyeyî û her demeke xwestî\n"
-                "• 17 cureyên grafîkê, di nav de Renko, Kagi, Point & Figure û Line Break\n• 70 nîşander, Fibonacci, Gann û pozîsyonên long/short\n"
+                "• 17 cureyên grafîkê, di nav de Renko, Kagi, Point & Figure û Line Break\n• Zêdetirî 900 nîşander, Fibonacci, Gann û pozîsyonên long/short\n"
                 "• Dubarelîstina mûman li ser çend grafîkan bi hesabeke ceribandinê: fermanên limit û stop, stop-loss û take-profit, leverage û xerc\n"
                 "• Futuresên çaryekî yên Bitcoin û Ethereum wek grafîkeke berdewam bi B-ADJ\n"
                 "• Backtesta 8 stratejiyan (û nîşanên Kurdistanî li ser BTC) bi optîmîzer, xêza sermayeyê û derketina CSV\n"
@@ -60,7 +60,7 @@ TXT = {
                "• كل عملات Binance، والدولار واليورو والذهب والمسكوكات والتيثر بالتومان؛ والبيتكوين وكل عملة بالتومان أيضًا\n• الأسعار والتاريخ من خمس منصات: Binance وCoinbase وBybit وOKX وKraken — بالاختيار لكل رسم\n• الفوركس العالمي (EUR/USD وUSD/JPY و٣٠ زوجًا) وأونصة الذهب والفضة بالدولار\n• الأدوات المفضلة بنجمة على شريط عائم، لوحة الأوامر (Ctrl+K)، وإيموجي وملصقات وأيقونات على الرسم\n• ١٦ مظهرًا، تلوين الشموع بالحجم/RSI/الاتجاه، ٢١ مساحة عمل جاهزة، ومركز المخاطرة (حجم المركز، خطة OCO، كيلي، خطر الإفلاس)\n• خطة الصفقة على الرسم نفسه (بسحب الدخول/الوقف/الهدف تتغير كل الأرقام)، لوحة المخاطرة المفتوحة مع حد الخسارة اليومي، ومصفوفة الإطارات الزمنية مع نظام السوق\n• ٦٦ لغة وعملة كل بلد: كل العملات الرقمية بعملتك (اليورو، الليرة، الروبية…) أو بسعرك أنت لتيثر واحد أو دولار واحد\n"
                "• ODM، خطة الصفقة كاملة: دخول وخروج على مراحل، وقف خسارة ATR ومتحرك، اختبار على الشموع السابقة وكل المستويات دفعة واحدة إلى هذا البوت\n"
                "• حتى ١٦ رسمًا معًا مع مزامنة الرمز والإطار الزمني والمؤشرات\n• أطر زمنية بالثواني وأي إطار مخصّص\n"
-               "• ١٧ نوعًا من الرسوم، منها رينكو وكاجي والنقطة والرقم وكسر الخط\n• ٧٠ مؤشرًا وفيبوناتشي وغان ومراكز الشراء والبيع\n"
+               "• ١٧ نوعًا من الرسوم، منها رينكو وكاجي والنقطة والرقم وكسر الخط\n• أكثر من 900 مؤشر وفيبوناتشي وغان ومراكز الشراء والبيع\n"
                "• إعادة تشغيل الشموع على عدة رسوم بحساب تدريبي: أوامر محددة وإيقاف، وقف الخسارة وجني الربح، ورافعة ورسوم\n"
                "• العقود الآجلة الفصلية للبيتكوين والإيثريوم كرسم متصل مع B-ADJ\n"
                "• اختبار رجعي لثماني استراتيجيات (وإشارات كردستاني على BTC) مع مُحسِّن ومنحنى رأس المال وتصدير CSV\n"
@@ -71,7 +71,7 @@ TXT = {
                "• Every Binance coin, plus the dollar, euro, gold, gold coins and tether in toman; Bitcoin and any coin in toman too\n• Prices and history from five exchanges: Binance, Coinbase, Bybit, OKX and Kraken — chosen per chart\n• World forex (EUR/USD, USD/JPY and 30 pairs) and the gold and silver ounce in dollars\n• Favourite tools with a star on a floating bar, a command palette (Ctrl+K), and emojis, stickers and icons on the chart\n• 16 themes, candles coloured by volume/RSI/trend, 21 ready-made workspaces, and a risk centre (position size, OCO plan, Kelly, risk of ruin)\n• A trade plan on the chart itself (drag the entry, stop or target and every figure follows), an open-risk board with a daily loss limit, and a multi-timeframe matrix with the market regime\n• 66 languages and every country's currency: every coin in your currency (euro, lira, rupee…) or at your own rate for one tether or one dollar\n"
                "• ODM, the whole-trade planner: stepped entries and exits, ATR and trailing stops, a test on past candles, and every level to this bot at once\n"
                "• Up to 16 charts at once, with symbol, timeframe and indicator sync\n• Seconds timeframes and any custom timeframe\n"
-               "• 17 chart types, including Renko, Kagi, Point & Figure and Line Break\n• 70 indicators, Fibonacci, Gann, long/short positions\n"
+               "• 17 chart types, including Renko, Kagi, Point & Figure and Line Break\n• 900+ indicators, Fibonacci, Gann, long/short positions\n"
                "• Bar replay on several charts with a practice account: limit and stop orders, stop-loss and take-profit, leverage and fees\n"
                "• Bitcoin and Ethereum quarterly futures as one continuous chart, with B-ADJ\n"
                "• Backtests of 8 strategies (plus the Kurdistani signals on BTC) with an optimizer, the equity curve and a CSV\n"
@@ -369,7 +369,7 @@ if __name__ == "__main__":
         if parse_tcallback(cbd) != ("GOLD_18", "7550000"):
             print("FAIL toman callback", lang)
             bad += 1
-        if "70" not in section(lang) and "٧٠" not in section(lang) and "۷۰" not in section(lang):
+        if "900" not in section(lang) and "٩٠٠" not in section(lang) and "۹۰۰" not in section(lang):
             print("FAIL section text", lang)
             bad += 1
     longest = "t_GOLD_MESGHAL_999999999999d123456789012345678"
