@@ -138,6 +138,7 @@
      they stand in T.en (scripts/i18n_site.py puts them in the corpus); one with no entry yet stays in English */
   var PTR = null;
   function words() {
+    if (de.classList.contains('ek-ar')) return T.ar;   /* the Arabic layer keeps lang="en" on the page */
     var l = de.getAttribute('lang') || ls.get('ck_lang') || 'en';
     if (T[l]) return T[l];
     if (!ON || !PTR) return T.en;
@@ -333,6 +334,8 @@
           openPanel();
         });
         box.insertBefore(g, box.firstChild);          /* the same place /market/ keeps it */
+        /* the site switches between Persian, Kurdish and English without a reload: the globe's name follows it */
+        try { new MutationObserver(function () { var t = words().t; if (g.getAttribute('aria-label') !== t) { g.setAttribute('title', t); g.setAttribute('aria-label', t); } }).observe(de, { attributes: true, attributeFilter: ['lang', 'class'] }); } catch (e) { }
       }
       g.querySelector('b').textContent = count(box);
       g.classList.toggle('ekw-new', !seen());
