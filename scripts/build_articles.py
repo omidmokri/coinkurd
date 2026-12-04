@@ -63,7 +63,9 @@ S = {
                  "ئەم وتارەیە زیرەکی دەستکرد (Gemini) تەنها لە سەرچاوە لیستکراوەکان نووسیویەتی. پاشان هەر بڕگەیەک بە جیا لەگەڵ دەقی سەرچاوەکانی بەراورد کرا؛ ئەوەی پشتگیری نەبوو لابرا و هەر ژمارەیەک ماوەتەوە لە سەرچاوەکەیدا هاتووە. فێرکارییە، ئامۆژگاریی دارایی نییە.",
                  "Written by AI (Gemini) from the listed sources only. Each paragraph was then checked on its own against the text of its sources; what they did not support was removed, and every number left appears in its source. Educational, not financial advice."),
     "written": L("نوشته‌شده", "نووسراوە", "Written"),
-    "ai": L("نوشتهٔ هوش مصنوعی، با منابع بررسی‌شده", "نووسینی زیرەکی دەستکرد، بە سەرچاوەی پشکنراو", "AI-written, sources checked"),
+    "by": L("نویسنده:", "نووسەر:", "By"),
+    "author": L("امید دباغچی مکری", "ئومێد دەباغچی مکری", "Omid Dabbaghchi Mokri"),
+    "ai": L("با کمک هوش مصنوعی، با منابع بررسی‌شده", "بە یارمەتیی زیرەکی دەستکرد، بە سەرچاوەی پشکنراو", "AI-assisted, sources checked"),
     "nfa": L("آموزشی است، توصیهٔ مالی نیست.", "فێرکارییە، ئامۆژگاریی دارایی نییە.", "Educational, not financial advice."),
     "more": L("مقاله‌های دیگر", "وتارەکانی تر", "More articles"),
     "back": L("همهٔ مقاله‌ها", "هەموو وتارەکان", "All articles"),
@@ -200,7 +202,7 @@ def article_body(a, lg, names):
     h = [f"<div class='meta'><a href='/'>{e(s('home', lg))}</a> / <a href='/learn/'>{e(s('learn', lg))}</a> / "
          f"<a href='/learn/articles/'>{e(s('hub', lg))}</a></div>"]
     h.append("<div class='ar-hd'>" + chips(a, lg, names) + f"<h1>{te(t['title'], lg)}</h1><p class='ar-dek'>{te(t['dek'], lg)}</p>"
-             f"<p class='ar-meta'><span>{e(s('written', lg))} {fdate(a['date'], lg)}</span><span>{e(s('min', lg, n=dg(a['read_min'], lg)))}</span>"
+             f"<p class='ar-meta'><span class='ar-by'>{e(s('by', lg))} <a href='/about/' rel='author'>{e(s('author', lg))}</a></span><span>{e(s('written', lg))} {fdate(a['date'], lg)}</span><span>{e(s('min', lg, n=dg(a['read_min'], lg)))}</span>"
              f"<span>{e(s('nref', lg, n=dg(len(a['refs']), lg)))}</span><span class='ar-ai'>{e(s('ai', lg))}</span></p></div>")
     # figures
     snap = a.get("snapshot") or []
@@ -269,7 +271,7 @@ def card(x, lg, names):
     d = (x.get("dek") or {}).get(lg) or (x.get("dek") or {}).get("en", "")
     return (f"<a class='ar-card' href='/learn/articles/{e(x['slug'])}/' data-cat='{e(x.get('cat', ''))}'>"
             + chips(x, lg, names) + f"<h2>{te(t, lg)}</h2><p>{te(d, lg)}</p>"
-            f"<span class='ar-cm'><span>{fdate(x.get('date'), lg)}</span><span>{e(s('min', lg, n=dg(x.get('read_min', 5), lg)))}</span>"
+            f"<span class='ar-cm'><span class='ar-by'>{e(s('author', lg))}</span><span>{fdate(x.get('date'), lg)}</span><span>{e(s('min', lg, n=dg(x.get('read_min', 5), lg)))}</span>"
             f"<span>{e(s('nref', lg, n=dg(x.get('n_refs', 0), lg)))}</span></span></a>")
 
 
@@ -287,7 +289,7 @@ CSS = """
 .w:has(.ar-hd),.w:has(.ar-hero){max-width:980px}
 .ar-hero{padding:18px 0 10px}.ar-hero h1{font-size:clamp(1.7rem,4.4vw,2.6rem);margin:.2em 0 .3em}
 .ar-hero p{color:var(--mute);max-width:760px;line-height:2}
-.ar-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:.86rem;margin:.6em 0}
+.ar-by{font-weight:600;color:var(--ink,inherit)}.ar-by a{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}.ar-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:.86rem;margin:.6em 0}
 .ar-ai{color:var(--acc)}
 .ar-chips{display:flex;flex-wrap:wrap;gap:6px}.ar-chip{font-size:.76rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line);
 background:rgba(255,255,255,.03);color:var(--ink);white-space:nowrap}
@@ -399,6 +401,7 @@ def build():
             continue
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["text"]["fa"]["title"],
               "description": a["text"]["fa"]["dek"], "datePublished": a.get("created_at") or a["date"], "inLanguage": ["fa", "ckb", "en"],
+              "author": BP.FOUNDER,
               "publisher": {"@type": "Organization", "name": "entekhab.net"},
               "citation": [r["url"] for r in a["refs"]]}
         body = BR.finish("", BR.tri(lambda lg, a=a: article_body(a, lg, names))) + f"<script>{JS}</script>"

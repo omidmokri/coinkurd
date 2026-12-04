@@ -538,6 +538,10 @@ jobs:
       - name: Build the daily spine page (/today/)
         continue-on-error: true
         run: python scripts/build_today.py
+      - name: Build the market articles pages
+        continue-on-error: true
+        run: python scripts/build_articles.py
+
       - name: Build the podcast pages
         continue-on-error: true
         run: python scripts/build_podcast.py
@@ -665,6 +669,32 @@ jobs:
           gh workflow run podcast.yml --repo "${{ github.repository }}" --ref main -f mode=publish \
             && echo "podcast dispatched for $today (attempt $((tries + 1)))" \
             || echo "::warning::could not dispatch the podcast; the next sync run tries again"
+
+      # The daily market article (owner's yes 2026-12-04: one a day, 12:00 Tehran = 08:30 UTC) rides this chain too,
+      # because GitHub's cron is unreliable here. articles.py --daily does nothing if today's article already exists.
+      - name: Start today's market article (12:00 Tehran) if it has not run yet
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(( 10#$(date -u +%H) * 60 + 10#$(date -u +%M) ))
+          if [ "$now" -lt 510 ] || [ "$now" -gt 600 ]; then
+            echo "outside the article window 08:30-10:00 UTC (now $((now / 60)):$((now % 60)) UTC)"; exit 0
+          fi
+          today=$(date -u +%F)
+          if [ -f data/articles/index.json ] && python3 -c "import json,sys;sys.exit(0 if any(x.get('date')=='$today' for x in json.load(open('data/articles/index.json')).get('items',[])) else 1)"; then
+            echo "today's article is already published"; exit 0
+          fi
+          runs=$(gh run list --repo "${{ github.repository }}" --workflow articles.yml -L 20 \
+            --json status,createdAt,event --jq "[.[] | select(.createdAt >= \"${today}T08:00:00Z\")]" || echo "")
+          if [ -z "$runs" ]; then echo "::warning::could not read the article runs; not dispatching"; exit 0; fi
+          going=$(echo "$runs" | jq '[.[] | select(.status != "completed")] | length')
+          if [ "$going" != "0" ]; then echo "an article run is already going"; exit 0; fi
+          tries=$(echo "$runs" | jq 'length')
+          if [ "$tries" -ge 2 ]; then echo "today's article was attempted $tries times already"; exit 0; fi
+          gh workflow run articles.yml --repo "${{ github.repository }}" --ref main -f mode=live -f count=1 -f daily=1 \
+            && echo "article dispatched for $today (attempt $((tries + 1)))" \
+            || echo "::warning::could not dispatch the article; the next sync run tries again"
 
       - name: Start next run
         if: always()
