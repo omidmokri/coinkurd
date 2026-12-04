@@ -349,9 +349,15 @@ const ARMY={CAP:150,MAX:150,TCAP:16,VMAX:12,TARGET:200,convoyT:{},sides:{},rest:
   o.cv=P.length===2&&o.D>=12&&(!this.navOn||NAV.lineClear(P[0][0],P[0][1],e[0],e[1],4.9))?rnd(4,-4):0;o.legs=null},
  along(o,e,out){const s=e*o.D,L=o.plL,P=o.pl;let i=1;while(i<L.length-1&&L[i]<s)i++;const a=P[i-1],b=P[i],l=L[i]-L[i-1]||1,f=clamp((s-L[i-1])/l,0,1);out[0]=a[0]+(b[0]-a[0])*f;out[1]=a[1]+(b[1]-a[1])*f;out[2]=Math.atan2(-(b[1]-a[1]),b[0]-a[0]);return out},
  leg(o,p,t){this.route(null,o,p,t)},
+ /* a man standing on the edge of a vehicle's way (where it stops for him) may always step farther from it: he never freezes there and holds it up */
+ leaving(s,o,nx,nz){if(this.inWay(s.x,s.z,.5)!==o)return false;const B=this.VB[o.tier];if(NAV.inBox(nx,nz,o.x,o.z,o.hd,B[0],B[1],.05))return false;const P=o.la2&&vt()-(o.laT||-1e9)<300?o.la2:null,d=(x,z,a,b)=>(x-a)*(x-a)+(z-b)*(z-b);return d(nx,nz,o.x,o.z)>d(s.x,s.z,o.x,o.z)&&(!P||d(nx,nz,P[0],P[1])>d(s.x,s.z,P[0],P[1]))},
+ /* where a vehicle will be over its next dozen metres: a man stepping aside never picks a spot on that ground */
+ fpath(v){const F=[];if(v.ops&&v.ops.length)for(const d of [1.5,3.5,6,9,12])F.push(this.ahead(v,d,[0,0,0]));if(v.la1&&v.la2)F.push(v.la1,v.la2);return F},
  /* a soldier steps out of the way of a vehicle coming at him */
  dodge(s,v,t){const B=this.VB[v.tier],c=Math.cos(v.hd),sn=Math.sin(v.hd),dx=s.x-v.x,dz=s.z-v.z,lx=dx*c-dz*sn,lz=dx*sn+dz*c,nz=(lz>=0?1:-1)*(B[1]+1.7),wx=v.x+lx*c+nz*sn,wz=v.z-lx*sn+nz*c;
-  if(s.mv&&!s.after)s.after={tx:s.tx,tz:s.tz,mv:s.mv,st:s.st,sp:s.sp};const r=this.hd2(v)+.9,p=NAV.free(wx,wz,.5,6,(x,z)=>!NAV.inBox(x,z,v.x,v.z,v.hd,B[0]+4,B[1]+.9)&&(x-v.x)*(x-v.x)+(z-v.z)*(z-v.z)>r*r&&!this.taken(x,z,s))||NAV.free(wx,wz,.5,5,(x,z)=>!NAV.inBox(x,z,v.x,v.z,v.hd,B[0]+4,B[1]+.9)&&!this.taken(x,z,s))||[wx,wz];s.dodge=t+2600;s.mv=1;s.st=ST.WALK;s.sp=4.4;s.t0=t;this.route(null,s,p,t)},
+  if(s.mv&&!s.after)s.after={tx:s.tx,tz:s.tz,mv:s.mv,st:s.st,sp:s.sp};const r=this.hd2(v)+.9,FP=this.fpath(v),off=(x,z)=>{if(NAV.inBox(x,z,v.x,v.z,v.hd,B[0]+4,B[1]+.9))return false;for(const q of FP)if(NAV.inBox(x,z,q[0],q[1],q[2],B[0],B[1],.8))return false;return true},ok=(x,z)=>off(x,z)&&!this.taken(x,z,s);
+  /* beside the vehicle, clear of the ground it is about to cover; in a narrow gate, back behind it or wherever is clear nearby, never a spot still in its way */
+  const p=NAV.free(wx,wz,.5,6,(x,z)=>ok(x,z)&&(x-v.x)*(x-v.x)+(z-v.z)*(z-v.z)>r*r)||NAV.free(s.x,s.z,.5,9,ok)||NAV.free(v.x-c*(B[0]+3),v.z+sn*(B[0]+3),.5,9,ok)||NAV.free(wx,wz,.5,5,(x,z)=>!NAV.inBox(x,z,v.x,v.z,v.hd,B[0]+4,B[1]+.9)&&!this.taken(x,z,s))||[wx,wz];s.dodge=t+2600;s.mv=1;s.st=ST.WALK;s.sp=4.4;s.t0=t;this.route(null,s,p,t)},
  updSide(A,M,buckets,sk){const tn=Date.now(),t=vt(),UN=M.UN,seen=new Set(),cap=Math.min(this.CAP,this.MAX),want=[],need=[];
   for(const b of buckets){const x0=X(b.p);if(Math.abs(x0)>XMAX)continue;const key=sk+b.k;seen.add(key);let sl=A.slots.get(key);if(!sl){sl={alive:[],u:-1,zc:-31+62*(((b.k*.618034)%1+1)%1)};A.slots.set(key,sl)}
    let u=Math.round(b.usd/UN);if(sl.u>=3&&u>0&&Math.abs(u-sl.u)<=Math.max(1,sl.u*.12))u=sl.u;else sl.u=u;       // small ripples in a bucket do not reshuffle its units
@@ -561,7 +567,7 @@ const ARMY={CAP:150,MAX:150,TCAP:16,VMAX:12,TARGET:200,convoyT:{},sides:{},rest:
    if(NAV.obb(v.x,v.z,v.hd,B[0],B[1],o.x,o.z,o.hd,b[0],b[1],.02)&&Math.hypot(P2[0]-o.x,P2[1]-o.z)>Math.hypot(v.x-o.x,v.z-o.z)+.01)continue;
    v.blk=o;return true}
   for(const k in this.sides)for(const so of this.sides[k].sold){if(so.st===ST.DIE||so.held||Math.abs(so.x-v.x)>16||Math.abs(so.z-v.z)>16)continue;
-   if(NAV.inBox(so.x,so.z,P1[0],P1[1],P1[2],B[0],B[1],.45)||NAV.inBox(so.x,so.z,P2[0],P2[1],P2[2],B[0],B[1],.45)){hit=true;if(!(so.dodge>t)&&(!so.mv||v.wait>1.5||t-(so.frzT||-1e9)<400))this.dodge(so,v,t)}}
+   if(NAV.inBox(so.x,so.z,P1[0],P1[1],P1[2],B[0],B[1],.45)||NAV.inBox(so.x,so.z,P2[0],P2[1],P2[2],B[0],B[1],.45)){hit=true;if((!(so.dodge>t)||!so.mv)&&(!so.mv||v.wait>.7||t-(so.frzT||-1e9)<400))this.dodge(so,v,t)}}
   if(window.GFX6&&GFX6.RB.ready)for(const k in GFX6.RB.sides){const S=GFX6.RB.sides[k];for(const o of S.bots.concat(S.dogs)){if(Math.abs(o.x-v.x)>16||Math.abs(o.z-v.z)>16)continue;
    if(NAV.inBox(o.x,o.z,P1[0],P1[1],P1[2],B[0],B[1],.6)||NAV.inBox(o.x,o.z,P2[0],P2[1],P2[2],B[0],B[1],.6)){hit=true;if(!(o.dodge>t)&&(!o.mv||v.wait>1.5||t-(o.frzT||-1e9)<400))GFX6.dodge(o,v,t)}}}
   if(!hit&&this.navOn&&!NAV.hullEdge(P1[0],P1[1],B[0],B[1],P1[2],-.05)&&NAV.hullEdge(v.x,v.z,B[0],B[1],v.hd,-.05)){v.solid=true;return true}
@@ -620,7 +626,7 @@ const ARMY={CAP:150,MAX:150,TCAP:16,VMAX:12,TARGET:200,convoyT:{},sides:{},rest:
     if(s.mv){if(t<s.t0)continue;if(s.held){if(s.rq)continue;s.held=false}   /* out of the door only once his way is drawn: men no longer pile up on the doorstep waiting for a route */const f=clamp((t-s.t0)/1000/s.dur,0,1),e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;
      if(s.pl){const P3=this.P3||(this.P3=[0,0,0]);this.along(s,e,P3);const nx=P3[0],nz=P3[1]+Math.sin(e*Math.PI)*(s.cv||0);
       /* never into a vehicle: if the next step would be inside one, wait for it to pass */
-      const mo=this.navOn&&f<1?this.inWay(nx,nz,.35):null;if(mo&&!this.inWay(s.x,s.z,.35)){s.t0+=dt*1000;s.frz=(s.frz||0)+dt;s.frzT=t;if(s.frz>.5){s.frz=0;const b=this.VB[mo.tier],op=mo.ops&&mo.ops[mo.oi],ex=[op&&op.k==='P'?NAV.circle(mo.x,mo.z,this.hd2(mo)+.8,'veh'):NAV.box(mo.x,mo.z,b[0]+.8,b[1]+.8,mo.hd,'veh')];if(mo.la2&&t-(mo.laT||-1e9)<300)ex.push(NAV.capsule(mo.x,mo.z,mo.la2[0],mo.la2[1],b[1]+.8,'veh'));const P=NAV.path(s.x,s.z,s.tx,s.tz,.45,{extra:ex});if(P)this.setPath(s,P,t)}continue}s.frz=0;s.x=nx;s.z=nz;s.hdg=P3[2]}else{s.x=s.x0+(s.tx-s.x0)*e;s.z=s.z0+(s.tz-s.z0)*e}s.gyT=0;
+      const mo=this.navOn&&f<1?this.inWay(nx,nz,.35):null;if(mo&&!this.inWay(s.x,s.z,.35)&&!this.leaving(s,mo,nx,nz)){s.t0+=dt*1000;s.frz=(s.frz||0)+dt;s.frzT=t;if(s.frz>.5){s.frz=0;const b=this.VB[mo.tier],op=mo.ops&&mo.ops[mo.oi],ex=[op&&op.k==='P'?NAV.circle(mo.x,mo.z,this.hd2(mo)+.8,'veh'):NAV.box(mo.x,mo.z,b[0]+.8,b[1]+.8,mo.hd,'veh')];if(mo.la2&&t-(mo.laT||-1e9)<300)ex.push(NAV.capsule(mo.x,mo.z,mo.la2[0],mo.la2[1],b[1]+.8,'veh'));const P=NAV.path(s.x,s.z,s.tx,s.tz,.45,{extra:ex});if(P)this.setPath(s,P,t)}continue}s.frz=0;s.x=nx;s.z=nz;s.hdg=P3[2]}else{s.x=s.x0+(s.tx-s.x0)*e;s.z=s.z0+(s.tz-s.z0)*e}s.gyT=0;
      if(f>=1){if(s.mv===2){this.remove(A,s);continue}else{s.mv=0;s.pl=null;s.st=this.rest?ST.REST:ST.IDLE;s.t0=t}}}
     else if(s.after&&t>s.dodge&&s.st!==ST.DIE){const a=s.after;s.after=null;if(a.mv===2)this.retreat(A,s,t);else{s.mv=1;s.st=a.st;s.sp=a.sp;s.t0=t;this.route(A,s,[a.tx,a.tz],t)}}
     else if(s.st===ST.DIE){if(t-s.t0>2500){this.remove(A,s);continue}}   /* he falls, sinks and is gone: bodies no longer lie about the field for seven seconds (owner, 2026-11-20) */
