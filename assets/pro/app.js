@@ -171,7 +171,7 @@
   var TFS = { s: ['1s', '5s', '10s', '15s', '20s', '30s', '45s'], m: ['1m', '3m', '5m', '15m', '30m', '45m'], h: ['1h', '2h', '3h', '4h', '6h', '8h', '12h'], d: ['1d', '3d', '1w', '1M'] };
   function hasLogo(s) { return P.hasLogo ? P.hasLogo(s) : (!P._logoSet || P._logoSet.has(s)); }      /* site rule: no coin without its own logo */
   function newChart(sym) { return { sym: sym || 'BTC', tf: '1d', type: 'candle', inds: [{ id: 'ksc', p: {}, u: P.uid() }], scale: { mode: 0, auto: 1 } }; }
-  function homeSym() { var q = P.fx ? P.fx.cur() : 'IRT'; return q === 'IRT' || q === 'USD' ? 'BTC' : 'BTC_' + q; }
+  function homeSym() { var q = P.fx ? P.fx.cur() : 'IRT'; return q === 'IRT' || q === 'USD' ? 'BTC' : 'BTC_' + P.fx.sq(q); }
   function defaults() {
     return { v: 1, layout: '1', active: 0, sync: { sym: false, tf: false, cross: true, time: false, ind: false }, charts: [newChart(homeSym())],
       tz: 'local', cal: 'greg', side: null, fav: ['1s', '5s', '15s', '1m', '5m', '15m', '1h', '4h', '1d', '1w'],
@@ -2118,8 +2118,10 @@
   }
 
   /* ---- the currency prices are shown in, and the visitor's own rate for it (fx.js keeps both) */
-  var UNITS = ['USDT', 'USD'], TGJU = 'tgju';                               /* (kept out of T(…): the strings test reads literals there as keys) */
-  function curLabel(c) { return c === 'USD' ? 'USDT' : c === 'IRT' ? T('toman') : c; }
+  var UNITS = ['USDT', 'USD'], TGJU = 'tgju', XAPI = 'exchange-api';                               /* (kept out of T(…): the strings test reads literals there as keys) */
+  function curLabel(c) { return c === 'USD' ? 'USDT' : c === 'USN' ? 'USD' : c === 'IRT' ? T('toman') : c; }
+  /* the plain USDT pairs read as tether, so that they are never taken for the US dollar (USN) */
+  function curName(c) { return c === 'USD' ? T('curTether') : P.fx.name(c); }
   function refName(src) { return src === 'ecb' ? 'ECB' : src === 'xapi' ? 'exchange-api' : src || ''; }
   function curDialog() {
     closeMenu();
@@ -2128,6 +2130,7 @@
     inp.placeholder = T('curSearch'); inp.setAttribute('aria-label', T('curSearch')); $('.pm-note', box).textContent = T('curNote');
     function refLine(code) {
       if (code === 'USD') return T('curPlain');
+      if (code === 'USN') { var u = P.fx.usdt(), dol = curLabel(code); return T('curRef', { v: P.fmt(u, 4), c: dol, s: XAPI }) + ' · ' + T('curUsdNote'); }
       if (code === 'IRT') { var r = P.rateAt ? P.rateAt(Date.now() / 1000) : null, tm = T('toman'); return r ? T('curRef', { v: P.fmt(r, 0), c: tm, s: TGJU }) : TGJU; }
       var x = LT && LT.r && LT.r[code]; if (!x) return '';
       return T('curRef', { v: P.fmt(x[0], P.prec(x[0])), c: code, s: refName(x[2]) + ' · ' + x[1] });       /* a rate keeps its decimals (155.78 yen) */
@@ -2135,9 +2138,9 @@
     function drawHead() {
       var c = P.fx.cur(), own = P.fx.own(c);
       head.innerHTML = '<div class="pm-cur1"><img src="' + esc(P.fx.flag(c)) + '" alt="" width="30" height="30"><div><b></b><small></small></div></div>' +
-        (c === 'USD' ? '' : '<form class="pm-own"><b class="pm-ownt"></b><div class="pm-row"><input class="pm-in" type="number" min="0" step="any" inputmode="decimal" required><select class="pm-in"><option value="USDT"></option><option value="USD"></option></select></div>' +
+        (c === 'USD' || c === 'USN' ? '' : '<form class="pm-own"><b class="pm-ownt"></b><div class="pm-row"><input class="pm-in" type="number" min="0" step="any" inputmode="decimal" required><select class="pm-in"><option value="USDT"></option><option value="USD"></option></select></div>' +
           '<div class="pm-row"><button class="pm-btn pri" type="submit"></button>' + (own ? '<button class="pm-btn" type="button" data-a="ref"></button>' : '') + '</div><small class="pm-note"></small></form>');
-      $('.pm-cur1 b', head).textContent = c === 'IRT' ? P.fx.name(c) : curLabel(c) + ' · ' + P.fx.name(c);
+      $('.pm-cur1 b', head).textContent = c === 'IRT' ? P.fx.name(c) : curLabel(c) + ' · ' + curName(c);
       $('.pm-cur1 small', head).textContent = own ? T('ownLine', { v: P.fmt(own.v, P.prec(own.v)), c: curLabel(c), per: own.per }) : refLine(c);
       var f = $('.pm-own', head); if (!f) return;
       $('.pm-ownt', f).textContent = T('ownRate'); $('button[type=submit]', f).textContent = T('ownSave'); $('.pm-note', f).textContent = T('ownNote', { c: curLabel(c) });
@@ -2156,15 +2159,15 @@
     function codes() {
       var all = LT && LT.r ? Object.keys(LT.r).filter(function (k) { return /^[A-Z]{3}$/.test(k); }) : [], seen = {}, out = [];
       all.sort(function (a, b) { return P.fx.name(a).localeCompare(P.fx.name(b), LOCS[LANG] || 'en'); });
-      [P.fx.cur(), P.fx.defaultFor(LANG), 'USD', 'IRT'].concat(all).forEach(function (k) { if (k && !seen[k]) { seen[k] = 1; out.push(k); } });
+      [P.fx.cur(), P.fx.defaultFor(LANG), 'USN', 'USD', 'IRT'].concat(all).forEach(function (k) { if (k && !seen[k]) { seen[k] = 1; out.push(k); } });
       return out;
     }
     function draw() {
       var q = inp.value.trim().toLowerCase(), cur = P.fx.cur(), sug = P.fx.defaultFor(LANG);
-      var L = codes().filter(function (k) { return !q || (k + ' ' + curLabel(k) + ' ' + P.fx.name(k) + ' ' + P.fx.name(k, 'en')).toLowerCase().indexOf(q) >= 0; });
+      var L = codes().filter(function (k) { return !q || (k + ' ' + curLabel(k) + ' ' + curName(k) + ' ' + P.fx.name(k, 'en') + (k === 'USD' ? ' tether usdt' : k === 'USN' ? ' usd dollar' : '')).toLowerCase().indexOf(q) >= 0; });
       list.innerHTML = L.length ? L.map(function (k) {
         return '<button type="button" role="option" aria-selected="' + (k === cur) + '" class="pm-cui' + (k === cur ? ' on' : '') + '" data-c="' + k + '"><img src="' + esc(P.fx.flag(k)) + '" alt="" width="22" height="22" loading="lazy">' +
-          '<b>' + esc(curLabel(k)) + '</b><span>' + esc(P.fx.name(k)) + (k === sug ? ' <i class="pm-sug">' + esc(T('curSuggest')) + '</i>' : '') + '</span><small>' + esc(refLine(k)) + '</small></button>';
+          '<b>' + esc(curLabel(k)) + '</b><span>' + esc(curName(k)) + (k === sug ? ' <i class="pm-sug">' + esc(T('curSuggest')) + '</i>' : '') + '</span><small>' + esc(refLine(k)) + '</small></button>';
       }).join('') : '<p class="pm-empty">' + esc(LT ? T('noMatch') : T('loading')) + '</p>';
       $$('[data-c]', list).forEach(function (b) { b.onclick = function () { P.fx.set(b.getAttribute('data-c')); drawHead(); draw(); }; });
     }
@@ -2181,8 +2184,8 @@
   /* a new currency: charts of coins in the old one move to the new one (USDT charts stay), lists follow */
   function swapSym(sym, to) {
     var In = P.inst(sym); if (!In) return sym;
-    if (In.kind === 'irt' || In.kind === 'fiat') return to === 'USD' ? In.base : In.base + '_' + to;
-    if (In.kind === 'fxr') return to === 'USD' ? 'BTC' : to === 'IRT' ? 'IR_USDT' : 'USDT_' + to;
+    if (In.kind === 'irt' || In.kind === 'fiat') return to === 'USD' ? In.base : to === 'IRT' ? In.base + '_IRT' : In.base + '_' + P.fx.sq(to);
+    if (In.kind === 'fxr') return to === 'USD' ? 'BTC' : to === 'IRT' ? 'IR_USDT' : 'USDT_' + P.fx.sq(to);
     return sym;
   }
   if (P.fx) P.fx.on(function (what, code) {
