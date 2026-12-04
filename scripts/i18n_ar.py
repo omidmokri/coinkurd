@@ -480,9 +480,14 @@ def engine():
 #   ?lang=fa|ckb|en on an original page -> that language, nothing else saved;
 #   ck_lang fa or ckb -> no world or Arabic language left behind.
 # A page copy (/de/heatmap/, window.EKLP.c) has set its own keys a moment before and is left alone.
+# A language picked on the site (a world language, Arabic, a page copy) also gets <meta name="google" content="notranslate">.
 LANG_FIX = ('(function(){var s=localStorage,E=window.EKLP,q=(/[?&]lang=(fa|ckb|en)(?:&|#|$)/.exec(location.search)||[])[1];'
             'if(q&&!(E&&E.c&&E.c!=="fa")){s.setItem("ck_lang",q);s.removeItem("ek_l");s.removeItem("ek_ar")}'
-            'var c=s.getItem("ck_lang");if(c==="fa"||c==="ckb"){s.removeItem("ek_l");s.removeItem("ek_ar")}})();')
+            'var c=s.getItem("ck_lang");if(c==="fa"||c==="ckb"){s.removeItem("ek_l");s.removeItem("ek_ar")}'
+            # a language the reader picked here is not machine-translated again by the browser: a Chrome set to
+            # "always translate" turned the German page the reader had chosen back into a Persian-German mix
+            'if(s.getItem("ek_l")||s.getItem("ek_ar")==="1"||(E&&E.c&&E.c!=="fa")){var m=document.createElement("meta");'
+            'm.name="google";m.content="notranslate";(document.head||document.documentElement).appendChild(m)}})();')
 HEAD = ('<script id="ek-ar-h">try{' + LANG_FIX + 'if(localStorage.getItem("ek_ar")==="1"&&!/^\\/encyclopedia\\//.test(location.pathname)){'
         'var h=document.documentElement;h.classList.add("ek-ar","ek-ar-wait");h.dir="rtl";'
         'setTimeout(function(){h.classList.remove("ek-ar-wait")},2600)}}catch(e){}</script>'
