@@ -1239,30 +1239,32 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
       await page.evaluate(() => document.querySelector('.pm-idl .pm-idi').click()); await page.waitForTimeout(400);
       const dlgEye = await page.evaluate(() => document.querySelectorAll('.pm-ia [data-a=eye]').length);
       if (q === 'MACD') ok(`${tag}: the indicator dialog's list of added indicators has an eye for each`, dlgEye >= 2, String(dlgEye));
-      await page.keyboard.press('Escape'); await page.waitForTimeout(500);
+      await page.evaluate(() => { const x = document.querySelector('#pro .pm-modal .pm-mx'); if (x) x.click(); }); await page.waitForTimeout(600);
     }
     const rows = () => page.evaluate(() => {
       const c = PRO.app.active(), box = c.legInds, vis = e => { if (!e) return false; const b = e.getBoundingClientRect(), cs = getComputedStyle(e); return b.width > 0 && b.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; };
       return { inds: c.cfg.inds.map(x => x.id + (x.off ? ':off' : '')), box: vis(box), fold: vis(box && box.querySelector('.pm-lcol')),
         rows: [...(box ? box.querySelectorAll('.pm-li') : [])].map(r => ({ vis: vis(r), btn: [...r.querySelectorAll('.pm-lact .pm-ib')].map(b => { const q = b.getBoundingClientRect(); return { a: b.getAttribute('data-a'), vis: vis(b), w: Math.round(q.width), h: Math.round(q.height), inView: q.right <= innerWidth && q.left >= 0 }; }) })) };
     });
+    const shut = await page.evaluate(() => !document.querySelector('#pro .pm-modal'));
+    ok(`${tag}: the indicator sheet closes with its × button`, shut);
     const r0 = await rows();
-    const allBtn = r0.rows.length >= 2 && r0.rows.every(r => r.vis && ['eye', 'set', 'del'].every(a => r.btn.some(b => b.a === a && b.vis && b.w >= 26 && b.h >= 26 && b.inView)));
-    ok(`${tag}: both indicators show on the chart with eye, settings and delete visible without hover (≥ 26 px, on screen)`, r0.box && allBtn, JSON.stringify(r0));
+    const good = (r, a) => r.btn.some(b => b.a === a && b.vis && b.w >= 26 && b.h >= 26 && b.inView);
+    const allBtn = r0.rows.length === r0.inds.length && r0.rows.length >= 3 && r0.rows.every(r => r.vis && good(r, 'eye') && good(r, 'del')) && r0.rows.slice(-2).every(r => good(r, 'set'));
+    ok(`${tag}: every indicator on the chart shows eye and delete, the two added ones settings too, without hover (≥ 26 px, on screen)`, r0.box && allBtn, JSON.stringify(r0));
     await shot(page, `9i_${lang}_1_rows`);
-    const tap = async (sel) => { const p = await page.$eval(sel, e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); await page.touchscreen.tap(p[0], p[1]); await page.waitForTimeout(450); };
-    const sel = (i, a) => `.pm-li:nth-of-type(${i + 1}) [data-a=${a}]`;
     const rowSel = (i, a) => page.evaluate(([i, a]) => { const r = PRO.app.active().legInds.querySelectorAll('.pm-li')[i]; const b = r && r.querySelector(`[data-a=${a}]`); if (!b) return null; const q = b.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; }, [i, a]);
     const tapRow = async (i, a) => { const p = await rowSel(i, a); if (p) { await page.touchscreen.tap(p[0], p[1]); await page.waitForTimeout(450); } return !!p; };
-    await tapRow(0, 'eye'); const r1 = await rows();
-    ok(`${tag}: a tap on the eye hides the first indicator`, /:off$/.test(r1.inds[0]), JSON.stringify(r1.inds));
-    await tapRow(0, 'eye'); const r2 = await rows();
-    ok(`${tag}: a second tap shows it again`, !/:off$/.test(r2.inds[0]), JSON.stringify(r2.inds));
-    await tapRow(0, 'set'); const setOpen = await page.evaluate(() => !!document.querySelector('.pm-iset'));
+    const iA = r0.inds.length - 2, iB = r0.inds.length - 1;
+    await tapRow(iA, 'eye'); const r1 = await rows();
+    ok(`${tag}: a tap on the eye hides that indicator`, /:off$/.test(r1.inds[iA]), JSON.stringify(r1.inds));
+    await tapRow(iA, 'eye'); const r2 = await rows();
+    ok(`${tag}: a second tap shows it again`, !/:off$/.test(r2.inds[iA]), JSON.stringify(r2.inds));
+    await tapRow(iA, 'set'); const setOpen = await page.evaluate(() => !!document.querySelector('.pm-iset'));
     ok(`${tag}: a tap on the gear opens that indicator's settings`, setOpen);
     await shot(page, `9i_${lang}_2_settings`);
-    await page.keyboard.press('Escape'); await page.waitForTimeout(500);
-    const n0 = (await rows()).inds.length; await tapRow(1, 'del'); const r3 = await rows();
+    await page.evaluate(() => { const x = document.querySelector('#pro .pm-modal .pm-mx'); if (x) x.click(); }); await page.waitForTimeout(600);
+    const n0 = (await rows()).inds.length; await tapRow(iB, 'del'); const r3 = await rows();
     ok(`${tag}: a tap on × removes that indicator`, r3.inds.length === n0 - 1, JSON.stringify(r3.inds));
     const fp = await page.evaluate(() => { const b = PRO.app.active().legInds.querySelector('.pm-lcol'); if (!b) return null; const q = b.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; });
     if (fp) { await page.touchscreen.tap(fp[0], fp[1]); await page.waitForTimeout(400); }
@@ -1270,7 +1272,7 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     ok(`${tag}: the small fold button tucks the rows away`, !!fp && r4.rows.length === 0 && r4.fold, JSON.stringify(r4));
     if (fp) { const q = await page.evaluate(() => { const b = PRO.app.active().legInds.querySelector('.pm-lcol'); const r = b.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); await page.touchscreen.tap(q[0], q[1]); await page.waitForTimeout(400); }
     const r5 = await rows();
-    ok(`${tag}: and brings them back`, r5.rows.length === 1, JSON.stringify(r5.rows.length));
+    ok(`${tag}: and brings them back`, r5.rows.length === r5.inds.length && r5.rows.length === n0 - 1, JSON.stringify([r5.rows.length, r5.inds]));
     /* chart settings: the currency row, US dollar first; choosing it turns the chart to BTC/USD */
     await page.evaluate(() => PRO.app.chartSettings()); await page.waitForTimeout(500);
     const cur = await page.evaluate(() => { const s = [...document.querySelectorAll('#pro .pm-modal select')].find(x => [...x.options].some(o => o.value === 'USN')); return s ? { first: s.options[0].value, opts: [...s.options].map(o => o.value) } : null; });
