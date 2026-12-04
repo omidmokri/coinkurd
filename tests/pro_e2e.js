@@ -2115,6 +2115,80 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     await ctx.close();
   }
 
+  /* ---------- ODM, simpler (od2): Start over at the very top, Simple / Full, and the assistant that finds what could lose
+     more than planned and offers fixes that enter the plan only on Apply, with Undo; real clicks, phone and desktop */
+  if (!ONLY || ONLY === 'cd' || ONLY === 'odm' || ONLY === 'odm2') for (const [vw, vh, lang] of [[1280, 860, 'en'], [1280, 860, 'fa'], [390, 800, 'fa'], [390, 800, 'ckb'], [390, 800, 'ar']]) {
+    const { page, ctx } = await newPage(vw, vh, lang);
+    const tag = `odm2 ${lang} ${vw}`, e0 = errors.length, sl = `${lang}_${vw}`;
+    const W = ms => page.waitForTimeout(ms);
+    const open = async () => { await page.evaluate(() => document.querySelector('#pm-odm').click()); await page.waitForSelector('.pm-odm .pm-odbar', { timeout: 6000 }); await W(1300); };
+    const set = (k, v) => page.evaluate(([k, v]) => { const T = PRO.app.T, l = [...document.querySelectorAll('.pm-odm .pm-cf')].find(x => x.querySelector('span') && x.querySelector('span').textContent === T(k)), i = l.querySelector('input,select'); i.value = v; i.dispatchEvent(new Event(i.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); }, [k, v]);
+    const stg = () => page.evaluate(() => JSON.parse(localStorage.getItem('ek_pro_odm') || '{}'));
+    const ai = () => page.evaluate(() => { const a = document.querySelector('.pm-odai'); if (!a) return null; return { head: (a.querySelector('.pm-odaih b') || {}).textContent, score: (a.querySelector('.pm-odaisc') || {}).textContent, all: !!a.querySelector('.pm-odaiall'), ok: !!a.querySelector('.pm-odaiok'), items: [...a.querySelectorAll('.pm-odaii')].map(x => ({ c: x.className.replace('pm-odaii ', ''), t: x.querySelector('b').textContent, btn: !!x.querySelector('button'), shown: !x.hidden })) }; });
+    await page.evaluate(() => { localStorage.removeItem('ek_pro_odm'); localStorage.removeItem('ek_pro_odmui'); localStorage.setItem('ek_pro_odtour', '1'); });
+    await open();
+    const g0 = await page.evaluate(() => {
+      const T = PRO.app.T, m = document.querySelector('.pm-odm'), bar = m.querySelector('.pm-odbar'), rs = bar && bar.querySelector('.pm-odrst'), mb = document.querySelector('.pm-mbody'), fee = [...m.querySelectorAll('.pm-cf')].find(x => x.querySelector('span') && x.querySelector('span').textContent === T('rcFee'));
+      return { first: m.firstElementChild === bar, reset: rs ? rs.textContent.trim() : null, want: T('od2Reset'), resetTop: rs ? rs.getBoundingClientRect().top - mb.getBoundingClientRect().top : 999,
+        simple: m.classList.contains('pm-odsimple'), seg: [...bar.querySelectorAll('[data-m]')].map(b => b.getAttribute('aria-pressed')).join(), feeHidden: !!fee && fee.offsetParent === null, guide: !!bar.querySelector('.pm-odgo'),
+        aiAfterTop: (m.querySelector('.pm-odtop') || {}).nextElementSibling === m.querySelector('.pm-odai'), rows: m.querySelectorAll('.pm-odin .pm-odrow').length, hs: mb.scrollWidth - mb.clientWidth };
+    });
+    ok(`[${tag}] ODM opens with Start over as the first thing at the top, in the Simple view, with the guide button beside it`, g0.first && g0.reset === g0.want && g0.resetTop < 140 && g0.simple && g0.seg === 'true,false' && g0.feeHidden && g0.guide && g0.rows === 3, JSON.stringify(g0));
+    ok(`[${tag}] the assistant sits right under the summary line and the window has no sideways scroll`, g0.aiAfterTop && g0.hs <= 1, JSON.stringify(g0));
+    const a0 = await ai();
+    ok(`[${tag}] the assistant shows its title and a health score for the opening plan`, a0 && a0.head === PRO_T(lang, 'od2AiT') && /\d|[۰-۹٠-٩]/.test(a0.score || ''), JSON.stringify(a0));
+    /* the opening plan: entries half an ATR apart, the stop 1.5 ATR past the deepest, targets at 1/2/3R; the ranges fit */
+    const f0 = await stg();
+    ok(`[${tag}] the opening plan has one scale: ATR stop 1.5, targets 1/2/3R, and the assistant finds no mismatch`, f0.stop && f0.stop.mode === 'atr' && f0.stop.v === '1.5' && f0.exits.map(x => x.v).join() === '1,2,3' && !a0.items.some(x => x.t === PRO_T(lang, 'od2AlT')), JSON.stringify([f0.stop, f0.gen, a0.items.map(x => x.t)]));
+    await shot(page, `90_odm2_open_${sl}`);
+    /* a risky plan: 8% risk and 50× leverage */
+    await set('rcRisk', '8'); await set('rcLev', '50'); await W(1500);
+    const a1 = await ai();
+    ok(`[${tag}] with 8% risk and 50× leverage the assistant flags the risk as a danger and the liquidation, each with Apply`, a1 && a1.items.some(x => x.c === 'd' && x.t === PRO_T(lang, 'od2RiskT') && x.btn) && a1.items.some(x => x.t === PRO_T(lang, 'od2LiqT') && x.btn) && a1.all, JSON.stringify(a1));
+    await page.evaluate(() => document.querySelector('.pm-odai').scrollIntoView({ block: 'start' })); await W(200);
+    await shot(page, `91_odm2_found_${sl}`);
+    /* Apply the first fix with a real click: the plan changes; Undo puts it back */
+    const b1 = await stg();
+    await page.click('.pm-odai .pm-odaii .pm-btn'); await W(500);
+    const b2 = await stg(), t2 = await page.evaluate(() => [...document.querySelectorAll('.pm-toast')].map(x => x.textContent).join(' | '));
+    ok(`[${tag}] pressing Apply changes the plan and says what it did, with an Undo button`, (b2.riskPct !== b1.riskPct || b2.leverage !== b1.leverage) && /\S/.test(t2) && !!(await page.$('.pm-toast .pm-tbtn')), JSON.stringify([b1.riskPct, b1.leverage, b2.riskPct, b2.leverage, t2]));
+    await page.click('.pm-toast .pm-tbtn'); await W(400);
+    const b3 = await stg(), inR = await page.evaluate(() => { const T = PRO.app.T; return [...document.querySelectorAll('.pm-odm input')].find(i => i.getAttribute('aria-label') === T('rcRisk')).value; });
+    ok(`[${tag}] Undo puts the plan and the fields back as they were`, b3.riskPct === '8' && b3.leverage === '50' && inR === '8', JSON.stringify([b3.riskPct, b3.leverage, inR]));
+    /* Apply all: no danger is left */
+    await page.click('.pm-odaiall'); await W(1500);
+    const a2 = await ai(), b4 = await stg();
+    ok(`[${tag}] Apply all fixes every danger and raises the health score`, a2 && !a2.items.some(x => x.c === 'd') && parseInt((a2.score || '').replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776).replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).match(/\d+/)[0]) > parseInt((a1.score || '').replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776).replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).match(/\d+/)[0]) && +b4.riskPct <= 2, JSON.stringify([a2, b4.riskPct, b4.leverage]));
+    await shot(page, `92_odm2_fixed_${sl}`);
+    /* entries, stop and targets on different scales: found and put on one scale */
+    await set('odSMode', 'atr'); await set('odSVal', '2');
+    await page.evaluate(() => { const T = PRO.app.T, f = (k, v) => { const l = [...document.querySelectorAll('.pm-odm .pm-cf')].find(x => x.querySelector('span') && x.querySelector('span').textContent === T(k)), i = l.querySelector('input,select'); i.value = v; i.dispatchEvent(new Event(i.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); }; f('odGStep', '12'); const b = [...document.querySelectorAll('.pm-odm button')].find(x => x.textContent.trim() === T('odGBuild')); b.click(); });
+    await W(1200);
+    const a3 = await ai(), al = a3 && a3.items.findIndex(x => x.t === PRO_T(lang, 'od2AlT'));
+    ok(`[${tag}] a ladder spread 12% apart is found as entries, stop and targets that don't fit together`, al >= 0, JSON.stringify(a3 && a3.items.map(x => x.t)));
+    if (al >= 0) {
+      await page.click(`.pm-odai .pm-odaii:nth-child(${al + 1}) .pm-btn`); await W(1200);
+      const a4 = await ai(), b5 = await stg();
+      ok(`[${tag}] applying it spaces the entries by half an ATR, puts the stop at 1.5 ATR and the targets at 1/2/3R`, !a4.items.some(x => x.t === PRO_T(lang, 'od2AlT')) && b5.stop.mode === 'atr' && b5.stop.v === '1.5' && b5.exits.map(x => x.mode + x.v).join() === 'r1,r2,r3' && +b5.gen.step < 12, JSON.stringify([b5.gen, b5.stop, b5.exits]));
+    }
+    /* Simple / Full */
+    await page.click('.pm-odbar [data-m="full"]'); await W(250);
+    const m1 = await page.evaluate(() => { const T = PRO.app.T, m = document.querySelector('.pm-odm'), fee = [...m.querySelectorAll('.pm-cf')].find(x => x.querySelector('span') && x.querySelector('span').textContent === T('rcFee')); return { simple: m.classList.contains('pm-odsimple'), fee: !!fee && fee.offsetParent !== null, tools: !!m.querySelector('.pm-odfeat') && m.querySelector('.pm-odfeat').offsetParent !== null, kept: JSON.parse(localStorage.getItem('ek_pro_odmui') || '{}').full }; });
+    ok(`[${tag}] Full shows every field and the tools, and is remembered`, !m1.simple && m1.fee && m1.tools && m1.kept === true, JSON.stringify(m1));
+    await shot(page, `93_odm2_full_${sl}`);
+    await page.click('.pm-odbar [data-m="simple"]'); await W(250);
+    /* Start over, with a real click; Undo brings the plan back */
+    await set('rcRisk', '1.7'); await W(200);
+    await page.click('.pm-odbar .pm-odrst'); await page.waitForSelector('.pm-odm .pm-odbar', { timeout: 5000 }); await W(800);
+    const r1 = await stg(), r1t = await page.evaluate(() => [...document.querySelectorAll('.pm-toast')].map(x => x.textContent).join(' | ')), r1u = await page.evaluate(() => ({ simple: document.querySelector('.pm-odm').classList.contains('pm-odsimple'), rows: document.querySelectorAll('.pm-odm .pm-odin .pm-odrow').length }));
+    ok(`[${tag}] Start over puts the plan back to how ODM first opens (risk 1%, leverage 1, three entries) and says so, with Undo`, r1.riskPct === '1' && r1.leverage === '1' && r1.entries.length === 3 && r1u.rows === 3 && r1u.simple && r1t.includes(PRO_T(lang, 'od2ResetDone')), JSON.stringify([r1.riskPct, r1.leverage, r1u, r1t]));
+    await page.click('.pm-toast .pm-tbtn'); await page.waitForSelector('.pm-odm .pm-odbar', { timeout: 5000 }); await W(600);
+    const r2 = await stg();
+    ok(`[${tag}] Undo after Start over brings the earlier plan back`, r2.riskPct === '1.7', r2.riskPct);
+    ok(`[${tag}] no JS errors in the simpler ODM`, errors.length === e0, errors.slice(e0).join(' || '));
+    await ctx.close();
+  }
+
   /* ---------- ODM help: an icon of its own on every section, field and result; its card explains, gives an example and
      the user's own numbers, answers questions from the guide, hands the rest to a person; in every language, phone and desktop */
   if (!ONLY || ONLY === 'cd' || ONLY === 'odm' || ONLY === 'odh') for (const [vw, vh, lang] of [[1280, 860, 'en'], [1024, 768, 'fa'], [900, 800, 'ar'], [390, 800, 'ckb'], [390, 800, 'ar']]) {
