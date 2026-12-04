@@ -165,7 +165,7 @@ def calc_lines(calcs, lg):
     """the arithmetic behind a block, re-done by the site when the article was written"""
     if not calcs:
         return ""
-    rows = "".join(f"<span class='ar-cl' dir='ltr'>{e(dg(c['expr'], lg))} = <b>{e(dg(c['result'], lg))}</b></span>" for c in calcs)
+    rows = "".join(f"<span class='ar-cx' dir='ltr'>{e(dg(c['expr'], lg))} = <b>{e(dg(c['result'], lg))}</b></span>" for c in calcs)
     return f"<span class='ar-calc'><i>{e(s('calc', lg))}</i>{rows}</span>"
 
 
@@ -324,8 +324,8 @@ transition:background .15s;outline:none}
 [lang=en] .ar-b{line-height:1.85}
 .ar-calc{display:block;margin:6px 0 2px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.035);border:1px dashed var(--line);font-size:.86rem;line-height:1.7}
 .ar-calc i{display:block;font-style:normal;color:var(--mute);font-size:.78rem}
-.ar-cl{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);text-align:left;overflow-wrap:anywhere}
-.ar-cl b{color:var(--acc)}
+.ar-cx{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);text-align:left;overflow-wrap:anywhere}
+.ar-cx b{color:var(--acc)}
 [id^=rf-],[id^=s-],[id^=p-],[id^=r-]{scroll-margin-top:110px}
 .ar-pop{scroll-margin:110px 0 96px}
 .ar-pop .ar-rt{font-size:.95rem;line-height:1.6}.ar-pop .ar-rm,.ar-pop .ar-rd,.ar-pop .ar-ck{font-size:.8rem}.ar-pop{gap:8px}
