@@ -15,7 +15,7 @@ on:
         description: "how many articles"
         default: "1"
       mode:
-        description: "preview (artifact only) or live (published on the site)"
+        description: "preview (artifact only), shots (pictures of the articles already in data/articles of this ref) or live (published on the site)"
         default: "preview"
 
 permissions:
@@ -84,8 +84,19 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Write the articles (preview)
-        if: inputs.mode != 'live'
+        if: inputs.mode == 'preview'
         run: python scripts/articles.py --count "${{ inputs.count || '1' }}" --out /tmp/articles-preview
+
+      - name: Build the preview pages and take their pictures (desktop and phone, fa / ckb / en)
+        if: inputs.mode != 'live' && always()
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/articles-preview data/articles
+          if [ "${{ inputs.mode }}" = "preview" ]; then cp /tmp/articles-preview/*.json data/articles/ 2>/dev/null || true; fi
+          python scripts/build_articles.py
+          mkdir -p /tmp/articles-preview/html && cp -r learn/articles /tmp/articles-preview/html/
+          pip install -q playwright
+          python tests/articles_shots.py /tmp/articles-preview/shots
 
       - name: Keep the preview with the run
         if: inputs.mode != 'live' && always()
