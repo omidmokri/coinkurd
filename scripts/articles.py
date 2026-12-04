@@ -1,0 +1,860 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Articles for /learn/articles/ — written by the owner's free Gemini keys, every claim tied to a source that was checked.
+
+The owner asked (2026-12-04) for original, up-to-date articles shaped by what the markets need now, with an educational
+side and a practical side, for every financial market (stocks, forex, commodities, indices, crypto, macro), at the
+highest level, and with every part linked to the reference it comes from.
+
+How one article is made (one run, about ten Gemini calls):
+
+  1. context   what the markets did, from the site's own data files (data/markets, data/ohlc, data/macro.json,
+               data/fed.json, data/ecocal.json) and the last two days of headlines (data/news.json). Every figure
+               carries the source the site read it from.
+  2. plan      Gemini picks one timely subject that the last articles have not covered, with search terms.
+  3. research  sources are collected and checked, never invented:
+                 paper     peer-reviewed work from OpenAlex (DOI must resolve at doi.org), with its abstract
+                 ref       Wikipedia articles for the concepts (the API gives the page and its summary)
+                 web       Gemini with Google Search grounding: the pages Google returned, each opened here
+                 news      headlines the site already collected from publishers' own feeds
+                 data      the site's market figures, linked to where they come from
+               Every link is opened; a page that is gone (404, 410, 5xx, no such host) is dropped.
+  4. write     Gemini writes the article in English from those sources only; each block names its sources.
+  5. verify    a second pass reads each block against the excerpts it cites, rewrites what goes further than the
+               sources and drops what has no support; every number left must appear in a cited source.
+  6. translate Persian and Sorani Kurdish, same structure; the citations are fields, so they cannot drift.
+
+Nothing here prints a key: scripts/ai.py gives the pool and short fingerprints only.
+
+CLI:
+  python3 scripts/articles.py [--count N] [--out DIR]     write N new articles into DIR (default data/articles)
+"""
+import argparse
+import datetime as dt
+import glob
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+import time
+import unicodedata
+from urllib.parse import quote, urlsplit
+
+import requests
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ai  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+UA = "entekhab.net-articles/1.0 (+https://entekhab.net/learn/articles/)"
+HDR = {"User-Agent": UA, "Accept-Language": "en"}
+BROWSER = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
+           "Accept-Language": "en"}
+
+MODELS = [m.strip() for m in os.environ.get(
+    "ARTICLE_MODELS",
+    "gemini-3.8-flash,gemini-3.7-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-flash-latest,gemini-3.5-flash-lite,gemini-3.1-flash-lite"
+).split(",") if m.strip()]
+
+CATS = ("stocks", "forex", "commodities", "indices", "crypto", "macro", "risk", "psychology", "method")
+LANGS = ("fa", "ckb")
+LANG_NAME = {"fa": "Persian (Farsi), natural and fluent as written by a professional Iranian financial journalist",
+             "ckb": "Central Kurdish (Sorani), in Arabic script, natural and fluent as written by a professional Kurdish financial writer"}
+
+# --------------------------------------------------------------------------------------------- Gemini
+_dead = set()      # (key fingerprint, model) that cannot answer today
+_gap = {}
+_used = {"calls": 0, "models": {}}
+
+
+def gem(prompt, as_json=True, tools=None, think="low", max_tokens=16384, temperature=0.4, models=None, timeout=180):
+    """one answer from the first model and key that can give it. Returns (parsed or text, raw response)."""
+    ks = ai.keys()
+    if not ks:
+        raise RuntimeError("no Gemini key in the environment")
+    last_err = None
+    for m in (models or MODELS):
+        start = _used["calls"] % len(ks)
+        order = ks[start:] + ks[:start]
+        for k in order:
+            fp = ai._kid(k)
+            if (fp, m) in _dead:
+                continue
+            body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                    "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens}}
+            if tools:
+                body["tools"] = tools
+            elif as_json:
+                body["generationConfig"]["responseMimeType"] = "application/json"
+            if think and re.search(r"gemini-([3-9]|\d\d)|latest", m):
+                body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": think}
+            for attempt in range(3):
+                wait = 4.5 - (time.time() - _gap.get((fp, m), 0))
+                if wait > 0:
+                    time.sleep(wait)
+                _gap[(fp, m)] = time.time()
+                try:
+                    r = requests.post(f"{ai.BASE}/models/{m}:generateContent", headers={"x-goog-api-key": k},
+                                      json=body, timeout=timeout)
+                except requests.RequestException as ex:
+                    last_err = f"{m}/{fp}: {type(ex).__name__}"
+                    continue
+                if r.status_code == 400 and "thinking" in r.text.lower() and "thinkingConfig" in body["generationConfig"]:
+                    body["generationConfig"].pop("thinkingConfig")
+                    continue
+                if r.status_code == 404:                    # this model is not offered to this key
+                    _dead.add((fp, m))
+                    last_err = f"{m}: not found"
+                    break
+                if r.status_code == 429:
+                    per_day = "PerDay" in r.text or "per day" in r.text.lower()
+                    if per_day:
+                        _dead.add((fp, m))
+                        last_err = f"{m}/{fp}: daily quota"
+                        break
+                    last_err = f"{m}/{fp}: per-minute limit"
+                    time.sleep(8 * (attempt + 1))
+                    continue
+                if r.status_code in (500, 502, 503, 504):
+                    last_err = f"{m}/{fp}: {r.status_code}"
+                    time.sleep(10 * (attempt + 1))
+                    continue
+                if r.status_code in (400, 401, 403):
+                    _dead.add((fp, m))
+                    last_err = f"{m}/{fp}: {r.status_code} {r.text[:120]}"
+                    break
+                if r.status_code >= 400:
+                    last_err = f"{m}/{fp}: {r.status_code}"
+                    break
+                data = r.json()
+                cand = (data.get("candidates") or [{}])[0]
+                text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []) if not p.get("thought"))
+                _used["calls"] += 1
+                _used["models"][m] = _used["models"].get(m, 0) + 1
+                if not as_json:
+                    return text.strip(), data
+                t = re.sub(r"^```(?:json)?\s*|\s*```\s*$", "", text.strip())
+                if tools:                                   # grounded answers cannot be forced to JSON; take the object
+                    mm = re.search(r"[\[{].*[\]}]", t, re.S)
+                    t = mm.group(0) if mm else t
+                try:
+                    return json.loads(t), data
+                except json.JSONDecodeError:
+                    last_err = f"{m}/{fp}: invalid JSON ({cand.get('finishReason')}, {len(t)} chars)"
+                    continue
+    raise RuntimeError(f"no model answered: {last_err}")
+
+
+# --------------------------------------------------------------------------------------------- helpers
+def load(path, default=None):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception:  # noqa: BLE001
+        return default
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def iso(t):
+    return t.replace(microsecond=0).isoformat()
+
+
+def parse_iso(s):
+    try:
+        return dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def domain(url):
+    h = (urlsplit(url).hostname or "").lower()
+    return h[4:] if h.startswith("www.") else h
+
+
+def slugify(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
+    s = re.sub(r"[^a-zA-Z0-9]+", "-", s).strip("-").lower()
+    return s[:64].rstrip("-") or hashlib.sha1(s.encode()).hexdigest()[:8]
+
+
+def pct(a, b):
+    try:
+        return (a / b - 1) * 100 if b else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def clip(s, n):
+    s = re.sub(r"\s+", " ", str(s or "")).strip()
+    return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0] + "…"
+
+
+def http(url, head=False, timeout=20, browser=False, redirects=True):
+    h = BROWSER if browser else HDR
+    try:
+        if head:
+            return requests.head(url, headers=h, timeout=timeout, allow_redirects=redirects)
+        return requests.get(url, headers=h, timeout=timeout, allow_redirects=redirects)
+    except requests.RequestException:
+        return None
+
+
+def check_link(url, kind):
+    """(ok, final_url, status). A page that is gone is never kept. A publisher that only turns robots away (401/403/429)
+    is kept when the link came from its own feed, from an API or from Google's own search results."""
+    if not url or not url.startswith("https://") and not url.startswith("http://"):
+        return False, url, 0
+    if kind == "paper" and "doi.org/" in url:
+        r = http(url, head=True, redirects=False)
+        ok = r is not None and r.status_code in (301, 302, 303, 307, 308)
+        return ok, url, (r.status_code if r is not None else 0)
+    r = http(url, browser=True)
+    if r is None:
+        return False, url, 0
+    final = r.url or url
+    if r.status_code < 400:
+        return True, final, r.status_code
+    if r.status_code in (401, 403, 429, 451) and kind in ("news", "web", "data"):
+        return True, final, r.status_code
+    return False, final, r.status_code
+
+
+# --------------------------------------------------------------------------------------------- 1. context
+MKT_URL = {
+    "yahoo": lambda s: f"https://finance.yahoo.com/quote/{quote(s, safe='')}/",
+    "frankfurter": lambda s: "https://www.frankfurter.app/",
+    "stooq": lambda s: f"https://stooq.com/q/?s={quote(s.lower(), safe='')}",
+    "fred": lambda s: f"https://fred.stlouisfed.org/series/{s}",
+}
+CRYPTO = ("BTC", "ETH", "SOL", "BNB", "XRP")
+
+
+def _chg(bars, days):
+    """change in % over the last `days` daily bars (closes)"""
+    if not bars or len(bars) <= days:
+        return None
+    return pct(bars[-1][4], bars[-1 - days][4])
+
+
+def _fmt(x, d=2):
+    return None if x is None else round(x, d)
+
+
+def market_context():
+    """figures the article may use, each with where it came from"""
+    out = []
+    idx = load(os.path.join(DATA, "markets", "index.json"), {}) or {}
+    for it in idx.get("items") or []:
+        d = load(os.path.join(DATA, "markets", f"{it['id']}.json"), {}) or {}
+        bars = d.get("bars") or []
+        src = d.get("src") or {}
+        if d.get("status") not in ("ok", "stale") or not bars:
+            continue
+        mk = MKT_URL.get(src.get("id"))
+        url = mk(src.get("sym", "")) if mk else None
+        if not url:
+            continue
+        name = (it.get("name") or {}).get("en") or it["id"]
+        last = bars[-1]
+        out.append({"id": it["id"], "name": name, "group": it.get("group"), "unit": it.get("unit"),
+                    "date": dt.datetime.fromtimestamp(last[0], dt.timezone.utc).date().isoformat(),
+                    "close": last[4], "chg_1d": _fmt(_chg(bars, 1)), "chg_1w": _fmt(_chg(bars, 5)),
+                    "chg_1m": _fmt(_chg(bars, 21)), "chg_1y": _fmt(_chg(bars, 252)),
+                    "source": src.get("label") or src.get("id"), "url": url})
+    for c in CRYPTO:
+        bars = []
+        for f in sorted(glob.glob(os.path.join(DATA, "ohlc", c, "1d", "*.json")))[-2:]:
+            bars += load(f, []) or []
+        if not bars:
+            continue
+        last = bars[-1]
+        out.append({"id": c, "name": {"BTC": "Bitcoin", "ETH": "Ethereum", "SOL": "Solana", "BNB": "BNB", "XRP": "XRP"}[c],
+                    "group": "crypto", "unit": "USDT",
+                    "date": dt.datetime.fromtimestamp(last[0], dt.timezone.utc).date().isoformat(),
+                    "close": last[4], "chg_1d": _fmt(_chg(bars, 1)), "chg_1w": _fmt(_chg(bars, 7)),
+                    "chg_1m": _fmt(_chg(bars, 30)), "chg_1y": _fmt(_chg(bars, 365)),
+                    "source": f"Binance {c}USDT daily candles", "url": f"https://www.binance.com/en/trade/{c}_USDT"})
+    mac = load(os.path.join(DATA, "macro.json"), {}) or {}
+    for k in ("US10Y", "OIL"):
+        lv, src = (mac.get("last") or {}).get(k), (mac.get("sources") or {}).get(k) or {}
+        if lv and str(src.get("source", "")).startswith("FRED "):
+            ser = src["source"].split(" ", 1)[1]
+            out.append({"id": k, "name": (mac.get("names") or {}).get(k, {}).get("en", k), "group": "rates" if k == "US10Y" else "energy",
+                        "unit": "%" if k == "US10Y" else "USD/bbl", "date": lv.get("date"), "close": lv.get("value"),
+                        "chg_1m": _fmt((mac.get("chg_1m") or {}).get(k)), "source": f"FRED {ser}",
+                        "url": f"https://fred.stlouisfed.org/series/{ser}"})
+    return out
+
+
+FED_LBL = {"C26": "cut more than 25bp", "C25": "cut 25bp", "H0": "hold", "H25": "hike 25bp", "H26": "hike more than 25bp"}
+
+
+def fed_context():
+    f = load(os.path.join(DATA, "fed.json"), {}) or {}
+    rate = f.get("rate") or {}
+    meets = []
+    for m in (f.get("meetings") or [])[:2]:
+        p = m.get("p") or {}
+        top = sorted(p.items(), key=lambda kv: -kv[1])[:3]
+        meets.append({"date": dt.datetime.fromtimestamp(m["date"], dt.timezone.utc).date().isoformat(),
+                      "odds": {FED_LBL.get(k, k): v for k, v in top}})
+    if not rate:
+        return None
+    return {"target_lo": rate.get("lo"), "target_hi": rate.get("hi"), "next_meetings": meets,
+            "legend": "values are market-implied probabilities in % on Kalshi",
+            "source": "Kalshi Fed decision markets", "url": "https://kalshi.com/markets/kxfeddecision"}
+
+
+def calendar_context(t):
+    e = load(os.path.join(DATA, "ecocal.json"), {}) or {}
+    lo, hi = t.timestamp() - 3 * 86400, t.timestamp() + 7 * 86400
+    ev = [x for x in e.get("events") or [] if lo <= x.get("t", 0) <= hi and x.get("i") in ("H", "M")]
+    return [{"when": dt.datetime.fromtimestamp(x["t"], dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "currency": x.get("c"),
+             "event": x.get("n"), "forecast": x.get("f"), "previous": x.get("p"), "actual": x.get("a")} for x in ev[:30]]
+
+
+def headlines(t, hours=60):
+    n = load(os.path.join(DATA, "news.json"), {}) or {}
+    pool = list((n.get("world") or {}).get("items") or []) + list(n.get("items") or [])
+    out, seen = [], set()
+    for x in pool:
+        d = parse_iso(x.get("date"))
+        if not d or (t - d).total_seconds() > hours * 3600 or not x.get("url"):
+            continue
+        key = re.sub(r"\W+", " ", x.get("title", "").lower())[:70]
+        if key in seen or re.search(r"sponsored|press release|giveaway|airdrop", x.get("title", ""), re.I):
+            continue
+        seen.add(key)
+        out.append({"title": x["title"], "publisher": x.get("source"), "date": x["date"][:16], "url": x["url"]})
+    return out[:120]
+
+
+# --------------------------------------------------------------------------------------------- 3. research
+def openalex(query, n=3, recent=False):
+    flt = "has_abstract:true,type:article|review,cited_by_count:>5"
+    if recent:
+        flt += ",from_publication_date:2016-01-01"
+    r = http("https://api.openalex.org/works?" + "&".join([f"search={quote(query)}", f"filter={flt}", "per-page=8"]))
+    if r is None or r.status_code != 200:
+        return []
+    out = []
+    for w in (r.json().get("results") or []):
+        doi = w.get("doi")
+        inv = w.get("abstract_inverted_index") or {}
+        if not doi or not inv:
+            continue
+        pos = sorted((p, word) for word, ps in inv.items() for p in ps)
+        abstract = " ".join(word for _, word in pos)
+        if len(abstract) < 300:
+            continue
+        auth = [a.get("author", {}).get("display_name") for a in (w.get("authorships") or [])][:3]
+        venue = ((w.get("primary_location") or {}).get("source") or {}).get("display_name")
+        out.append({"kind": "paper", "title": w.get("title") or w.get("display_name"), "url": doi,
+                    "publisher": venue or "peer-reviewed journal", "authors": [a for a in auth if a],
+                    "date": str(w.get("publication_year") or ""), "cited_by": w.get("cited_by_count"),
+                    "excerpt": clip(abstract, 1400)})
+        if len(out) >= n:
+            break
+    return out
+
+
+def wikipedia(concept):
+    r = http("https://en.wikipedia.org/w/api.php?" + "&".join(
+        ["action=query", "list=search", f"srsearch={quote(concept)}", "srlimit=1", "format=json"]))
+    if r is None or r.status_code != 200:
+        return None
+    hits = ((r.json().get("query") or {}).get("search") or [])
+    if not hits:
+        return None
+    title = hits[0]["title"]
+    s = http("https://en.wikipedia.org/api/rest_v1/page/summary/" + quote(title.replace(" ", "_"), safe=""))
+    if s is None or s.status_code != 200:
+        return None
+    j = s.json()
+    if j.get("type") == "disambiguation" or not j.get("extract"):
+        return None
+    return {"kind": "ref", "title": j.get("title") or title, "publisher": "Wikipedia",
+            "url": ((j.get("content_urls") or {}).get("desktop") or {}).get("page") or f"https://en.wikipedia.org/wiki/{quote(title.replace(' ', '_'))}",
+            "date": (j.get("timestamp") or "")[:10], "excerpt": clip(j.get("extract"), 1400)}
+
+
+def grounded(question, today):
+    """Gemini with Google Search: a short factual brief and the pages Google returned for it"""
+    prompt = (f"Today is {today}. Using Google Search, write a short factual brief (6-10 bullet points, each with dates and "
+              f"exact figures where relevant, newest facts first) answering: {question}\n"
+              "Only state what the search results say. No forecasts, no advice.")
+    try:
+        text, raw = gem(prompt, as_json=False, tools=[{"google_search": {}}], think="low", max_tokens=4096)
+    except RuntimeError as ex:
+        print("grounding failed:", ex)
+        return []
+    meta = ((raw.get("candidates") or [{}])[0]).get("groundingMetadata") or {}
+    chunks = meta.get("groundingChunks") or []
+    supports = meta.get("groundingSupports") or []
+    found = {}
+    for sp in supports:
+        seg = ((sp.get("segment") or {}).get("text") or "").strip()
+        for i in sp.get("groundingChunkIndices") or []:
+            if seg:
+                found.setdefault(i, []).append(seg)
+    out = []
+    for i, c in enumerate(chunks):
+        web = c.get("web") or {}
+        if not web.get("uri") or i not in found:
+            continue
+        out.append({"kind": "web", "title": web.get("title") or "", "url": web["uri"], "publisher": web.get("title") or "",
+                    "date": today, "excerpt": clip(" ".join(dict.fromkeys(found[i])), 1400)})
+    return out
+
+
+def page_title(html_text):
+    m = re.search(r"<title[^>]*>(.*?)</title>", html_text or "", re.S | re.I)
+    return clip(html.unescape(m.group(1)), 160) if m else ""
+
+
+def resolve(src):
+    """open the link; keep it only if the page exists. Grounding links are Google redirects: keep the real page."""
+    ok, final, status = check_link(src["url"], src["kind"])
+    if not ok:
+        print(f"  dropped ({status}) {src['kind']}: {src['url'][:90]}")
+        return None
+    if src["kind"] == "web":
+        if "vertexaisearch.cloud.google.com" in final or "google.com/url" in final:
+            print(f"  dropped (redirect not followed) {src['url'][:80]}")
+            return None
+        src["url"] = final
+        r = http(final, browser=True)
+        t = page_title(r.text) if (r is not None and r.status_code < 400 and "html" in r.headers.get("content-type", "")) else ""
+        if t:
+            src["title"] = t
+        src["publisher"] = domain(final)
+    src["checked"] = {"at": iso(now()), "status": status}
+    return src
+
+
+# --------------------------------------------------------------------------------------------- 2. plan
+def recent_articles(outdir, n=40):
+    idx = load(os.path.join(outdir, "index.json"), {}) or {}
+    return (idx.get("items") or [])[:n]
+
+
+def plan(ctx, past, today, avoid_cats):
+    prompt = f"""You are the editor-in-chief of entekhab.net, a respected financial-education site for Persian- and Kurdish-speaking
+traders (beginner to professional). Today is {today}. Choose the subject of today's article.
+
+The article must be:
+- ORIGINAL: not a generic explainer that exists everywhere; a fresh angle that ties a solid, evidence-based concept to what
+  the markets are doing right now. It must not repeat any past article below.
+- TIMELY and NEEDED: driven by what traders need this week, judging from the market figures, the economic calendar, the
+  Fed expectations and the headlines below.
+- For ALL financial markets, not only crypto: stocks, forex, commodities (gold, silver, oil), indices, rates and macro, crypto,
+  plus risk management, trader psychology and method. Prefer a market category other than: {", ".join(avoid_cats) or "none"}.
+- Both EDUCATIONAL (a concept explained in depth, with the research behind it) and PRACTICAL (how a trader applies it this week,
+  with a worked example on today's figures, a checklist and mistakes to avoid).
+
+Market figures (from the site's data; each has its source):
+{json.dumps(ctx["markets"], ensure_ascii=False)}
+
+Fed expectations: {json.dumps(ctx["fed"], ensure_ascii=False)}
+Economic calendar (last 3 days and next 7): {json.dumps(ctx["calendar"], ensure_ascii=False)}
+Headlines (last ~60 hours; index = position): {json.dumps([f"{i}: {h['title']} ({h['publisher']}, {h['date']})" for i, h in enumerate(ctx["news"])], ensure_ascii=False)}
+
+Past articles (do not repeat): {json.dumps([p.get("title", {}).get("en") for p in past], ensure_ascii=False)}
+
+Answer as JSON:
+{{"title": "a precise, compelling English title (max 90 chars), no clickbait",
+  "dek": "one-sentence summary of what the reader will learn and why now (max 200 chars)",
+  "cat": one of {list(CATS)},
+  "markets": ["the market ids from the figures that matter, e.g. GOLD, SPX, BTC"],
+  "level": "intermediate" or "advanced",
+  "why_now": "2-3 sentences: what in the data or news makes this needed this week",
+  "outline": ["5 to 7 section headings in order: context now, the concept, what the research says, how to apply it, worked example on today's figures, risks and common mistakes"],
+  "concepts": ["3 to 5 encyclopedia concepts to define, as Wikipedia article titles"],
+  "paper_queries": ["3 short academic search queries for peer-reviewed evidence on the concept"],
+  "web_questions": ["2 or 3 precise questions about the latest facts this article needs (this week's events, official statements, data releases)"],
+  "news": [indexes of up to 6 headlines above that the article should draw on]}}"""
+    p, _ = gem(prompt, think="medium", temperature=0.7)
+    if not isinstance(p, dict) or not p.get("title"):
+        raise RuntimeError("plan came back empty")
+    if p.get("cat") not in CATS:
+        p["cat"] = "macro"
+    return p
+
+
+# --------------------------------------------------------------------------------------------- 4. write
+def write(p, sources, ctx, today):
+    srcs = [{"id": s["id"], "type": s["kind"], "title": s["title"], "publisher": s.get("publisher"), "date": s.get("date"),
+             "excerpt": s["excerpt"]} for s in sources]
+    prompt = f"""Write today's article for entekhab.net ({today}). Audience: Persian- and Kurdish-speaking traders, intermediate to
+professional; it will be translated, so write clear, precise English without idioms.
+
+Subject: {p["title"]}
+Summary: {p["dek"]}
+Why now: {p["why_now"]}
+Outline: {json.dumps(p["outline"])}
+
+SOURCES (the only facts you may use; cite them by id):
+{json.dumps(srcs, ensure_ascii=False)}
+
+Rules, all strict:
+1. Every factual statement (a number, a date, an event, a research finding, a definition, a quote) must come from the cited
+   sources' excerpts, and the block must list those source ids in "c". Never use facts that are not in the excerpts.
+2. Copy every number exactly as it is written in the excerpt it comes from. Do not compute new statistics, do not round
+   differently, do not predict prices, do not invent levels, targets or percentages.
+3. Educational and practical: explain the concept in depth with the research evidence, then show how to apply it this week
+   with a worked example that uses only today's figures from the data sources, a checklist, and common mistakes.
+4. No financial advice: never tell the reader to buy or sell anything. Practical steps are methods (how to measure, how to size
+   risk, what to watch), not calls.
+5. Highest level: rigorous, specific, insightful, original, well structured; no filler, no hype, no clichés.
+6. Mention a research result by its authors and year when the source gives them.
+7. Use at least 8 different sources if the list allows, including the papers.
+
+Answer as JSON:
+{{"title": "final English title (max 90 chars)",
+  "dek": "one sentence (max 200 chars)",
+  "sections": [{{"h": "heading", "kind": "context|concept|evidence|practice|example|risks",
+                 "blocks": [{{"t": "paragraph text, 2-5 sentences", "type": "p|li|tip|warn", "c": ["S3", "S7"]}}]}}],
+  "checklist": [{{"t": "one practical step", "c": []}}],
+  "mistakes": [{{"t": "a common mistake and why it hurts", "c": []}}],
+  "terms": [{{"term": "key term", "def": "one-sentence definition", "c": ["S2"]}}],
+  "takeaways": ["3 to 4 one-sentence key points (no new facts)"]}}
+Use "li" for list items (consecutive li blocks form a list), "tip" for a highlighted practical tip, "warn" for a risk warning.
+Aim for 1,400 to 2,000 words in total."""
+    a, _ = gem(prompt, think="high", temperature=0.5, max_tokens=24000)
+    if not isinstance(a, dict) or not a.get("sections"):
+        raise RuntimeError("article came back empty")
+    return a
+
+
+# --------------------------------------------------------------------------------------------- 5. verify
+NUM = re.compile(r"(?<![\w.])[-+−]?\$?\d[\d,]*(?:\.\d+)?")
+
+
+def _nums(text):
+    out = []
+    for m in NUM.finditer(text or ""):
+        raw = m.group(0).replace("$", "").replace(",", "").replace("−", "-").lstrip("+")
+        try:
+            out.append((abs(float(raw)), len(raw.split(".")[1]) if "." in raw else 0))
+        except ValueError:
+            pass
+    return out
+
+
+def numbers_ok(text, excerpts):
+    """every number in the text appears in a cited excerpt (same value at the same precision); small counts and years pass"""
+    pool = []
+    for m in re.finditer(r"\d[\d,]*(?:\.\d+)?", " ".join(excerpts)):
+        try:
+            pool.append(abs(float(m.group(0).replace(",", ""))))
+        except ValueError:
+            pass
+    for v, d in _nums(text):
+        if d == 0 and (v <= 12 or 1800 <= v <= 2100):
+            continue
+        if not any(round(p, d) == v or abs(p - v) < 1e-9 for p in pool):
+            return False, v
+    return True, None
+
+
+def blocks_of(a):
+    """every citable piece of the article, with a setter so the verified text can be put back"""
+    out = []
+    for si, s in enumerate(a.get("sections") or []):
+        for bi, b in enumerate(s.get("blocks") or []):
+            out.append((("sections", si, "blocks", bi), b))
+    for k in ("checklist", "mistakes"):
+        for i, b in enumerate(a.get(k) or []):
+            out.append(((k, i), b))
+    for i, b in enumerate(a.get("terms") or []):
+        out.append((("terms", i), b))
+    return out
+
+
+def text_of(b):
+    return b.get("t") if "t" in b else f"{b.get('term')}: {b.get('def')}"
+
+
+def verify(a, by_id):
+    items = blocks_of(a)
+    # unknown ids out
+    for _, b in items:
+        b["c"] = [c for c in dict.fromkeys(b.get("c") or []) if c in by_id]
+    verdicts = {}
+    for start in range(0, len(items), 14):
+        batch = items[start:start + 14]
+        payload = []
+        for j, (_, b) in enumerate(batch, start):
+            payload.append({"i": j, "text": text_of(b),
+                            "sources": [{"id": c, "excerpt": by_id[c]["excerpt"]} for c in b["c"]]})
+        prompt = f"""You are a strict fact-checker for a financial-education site. For each item, compare its text with the excerpts of
+the sources it cites (and only those).
+
+- "supported": every factual statement is backed by the excerpts, and every number appears in them exactly.
+- "partial": some of it is backed; return "text" rewritten to keep ONLY what the excerpts back (same style, same length or
+  shorter, numbers copied exactly from the excerpts).
+- "unsupported": nothing factual in it is backed.
+Items with no sources may only contain general method or reasoning (how to measure, how to manage risk, a definition of a
+calculation, a caution). If such an item states facts about the world (events, statistics, research findings, prices), mark
+it "partial" and remove those facts, or "unsupported" if nothing is left.
+Also flag as "partial" (and fix) any sentence that tells the reader to buy or sell something.
+
+Items: {json.dumps(payload, ensure_ascii=False)}
+
+Answer as JSON: [{{"i": 0, "verdict": "supported|partial|unsupported", "text": "only for partial", "why": "short reason"}}]"""
+        try:
+            res, _ = gem(prompt, think="medium", temperature=0.1)
+        except RuntimeError as ex:
+            print("verify batch failed:", ex)
+            res = []
+        for r in res if isinstance(res, list) else []:
+            if isinstance(r, dict) and isinstance(r.get("i"), int):
+                verdicts[r["i"]] = r
+    drop, report = set(), {"supported": 0, "partial": 0, "unsupported": 0, "unchecked": 0, "numbers": 0}
+    for j, (path, b) in enumerate(items):
+        v = verdicts.get(j)
+        if not v:
+            report["unchecked"] += 1
+            drop.add(j)                       # what the checker never saw does not go out
+            continue
+        vd = v.get("verdict")
+        if vd == "unsupported":
+            report["unsupported"] += 1
+            drop.add(j)
+            continue
+        if vd == "partial":
+            report["partial"] += 1
+            new = (v.get("text") or "").strip()
+            if not new:
+                drop.add(j)
+                continue
+            if "t" in b:
+                b["t"] = new
+            else:
+                b["def"] = new.split(":", 1)[1].strip() if ":" in new else new
+        else:
+            report["supported"] += 1
+        ok, bad = numbers_ok(text_of(b), [by_id[c]["excerpt"] for c in b["c"]])
+        if not ok:
+            # take out the sentences that carry the number nobody cited
+            if "t" in b:
+                sents = re.split(r"(?<=[.!?])\s+", b["t"])
+                keep = [s for s in sents if numbers_ok(s, [by_id[c]["excerpt"] for c in b["c"]])[0]]
+                if keep and len(" ".join(keep)) > 40:
+                    b["t"] = " ".join(keep)
+                    report["numbers"] += 1
+                    continue
+            report["numbers"] += 1
+            drop.add(j)
+    # remove dropped pieces (from the end, so indexes hold)
+    for j in sorted(drop, reverse=True):
+        path, _ = items[j]
+        if path[0] == "sections":
+            del a["sections"][path[1]]["blocks"][path[3]]
+        else:
+            del a[path[0]][path[1]]
+    a["sections"] = [s for s in a["sections"] if s.get("blocks")]
+    return report
+
+
+def renumber(a, by_id):
+    """sources in order of first citation -> 1..n; uncited sources leave"""
+    order = []
+    for _, b in blocks_of(a):
+        for c in b.get("c") or []:
+            if c not in order:
+                order.append(c)
+    num = {c: i + 1 for i, c in enumerate(order)}
+    for _, b in blocks_of(a):
+        b["c"] = [num[c] for c in b.get("c") or []]
+    refs = []
+    for c in order:
+        s = dict(by_id[c])
+        s["n"] = num[c]
+        s.pop("id", None)
+        refs.append(s)
+    return refs
+
+
+# --------------------------------------------------------------------------------------------- 6. translate
+def strings_of(a):
+    out = {"title": a["title"], "dek": a["dek"], "sections": [], "checklist": [], "mistakes": [], "terms": [],
+           "takeaways": a.get("takeaways") or []}
+    for s in a["sections"]:
+        out["sections"].append({"h": s["h"], "t": [b["t"] for b in s["blocks"]]})
+    out["checklist"] = [b["t"] for b in a.get("checklist") or []]
+    out["mistakes"] = [b["t"] for b in a.get("mistakes") or []]
+    out["terms"] = [[b["term"], b["def"]] for b in a.get("terms") or []]
+    return out
+
+
+def same_shape(x, y):
+    if isinstance(x, dict):
+        return isinstance(y, dict) and set(x) == set(y) and all(same_shape(x[k], y[k]) for k in x)
+    if isinstance(x, list):
+        return isinstance(y, list) and len(x) == len(y) and all(same_shape(i, j) for i, j in zip(x, y))
+    return isinstance(y, str) and bool(y.strip())
+
+
+def translate(a, lang):
+    src = strings_of(a)
+    prompt = f"""Translate this financial-education article from English into {LANG_NAME[lang]}.
+- Keep the JSON structure exactly: same keys, same number of items in every list, strings only.
+- Accurate and natural; standard financial terms as professionals in that language use them (for example long/short, stop-loss,
+  take-profit, yield, inflation, central bank, volatility). Keep tickers (BTC, SPX, EUR/USD), source names, author names and
+  journal names in Latin letters.
+- Keep every number exactly as written (Western digits, same decimals); do not convert units or currencies.
+- Do not add or remove anything.
+
+{json.dumps(src, ensure_ascii=False)}"""
+    for _ in range(2):
+        t, _ = gem(prompt, think="low", temperature=0.2, max_tokens=32000)
+        if same_shape(src, t):
+            for k in ("title", "dek"):
+                if not re.search(r"[؀-ۿ]", t[k]):
+                    break
+            else:
+                return t
+    raise RuntimeError(f"translation to {lang} came back in another shape")
+
+
+# --------------------------------------------------------------------------------------------- the run
+def collect(p, ctx, today):
+    found = []
+    # data: the figures for the markets the plan names, plus the Fed odds when the subject touches rates
+    want = {str(m).upper() for m in p.get("markets") or []}
+    for m in ctx["markets"]:
+        if m["id"] in want:
+            ex = (f"{m['name']} ({m['unit']}), source {m['source']}: daily close {m['close']} on {m['date']}"
+                  + "".join(f"; change over {lbl}: {m[k]}%" for k, lbl in (("chg_1d", "1 day"), ("chg_1w", "1 week"),
+                                                                           ("chg_1m", "1 month"), ("chg_1y", "1 year"))
+                            if m.get(k) is not None) + ". Figures as recorded by entekhab.net from this source.")
+            found.append({"kind": "data", "title": f"{m['name']} — {m['source']}", "url": m["url"],
+                          "publisher": domain(m["url"]), "date": m["date"], "excerpt": ex})
+    if ctx.get("fed") and (p.get("cat") in ("macro", "forex", "indices", "stocks", "commodities")
+                           or re.search(r"fed|rate|yield|dollar|inflation", p["title"], re.I)):
+        f = ctx["fed"]
+        found.append({"kind": "data", "title": "Fed decision markets — Kalshi", "url": f["url"], "publisher": "kalshi.com",
+                      "date": today, "excerpt": f"Fed funds target range {f['target_lo']}–{f['target_hi']}%. Market-implied odds "
+                      f"for the next meetings: {json.dumps(f['next_meetings'])} ({f['legend']})."})
+    for i in p.get("news") or []:
+        if isinstance(i, int) and 0 <= i < len(ctx["news"]):
+            h = ctx["news"][i]
+            found.append({"kind": "news", "title": h["title"], "url": h["url"], "publisher": h["publisher"],
+                          "date": h["date"][:10], "excerpt": f"Headline published by {h['publisher']} on {h['date']}: {h['title']}"})
+    for c in (p.get("concepts") or [])[:5]:
+        w = wikipedia(c)
+        if w:
+            found.append(w)
+    for i, q in enumerate((p.get("paper_queries") or [])[:3]):
+        found += openalex(q, n=2, recent=(i == 0))
+    for q in (p.get("web_questions") or [])[:3]:
+        found += grounded(q, today)
+    # one copy of each page
+    uniq, seen = [], set()
+    for s in found:
+        k = s["url"].split("#")[0].rstrip("/")
+        if k not in seen:
+            seen.add(k)
+            uniq.append(s)
+    print(f"  {len(uniq)} candidate sources; opening every link")
+    kept = [x for x in (resolve(s) for s in uniq) if x]
+    # grounding redirects can lead two candidates to one page
+    out, seen = [], set()
+    for s in kept:
+        k = s["url"].split("#")[0].rstrip("/")
+        if k not in seen:
+            seen.add(k)
+            out.append(s)
+    for i, s in enumerate(out, 1):
+        s["id"] = f"S{i}"
+    return out
+
+
+def one(outdir, ctx, today, past):
+    cats = [x.get("cat") for x in past[:2] if x.get("cat")]
+    print("planning…")
+    p = plan(ctx, past, today, cats)
+    print(f"  subject: {p['title']} [{p['cat']}]")
+    sources = collect(p, ctx, today)
+    kinds = {k: sum(1 for s in sources if s["kind"] == k) for k in ("paper", "ref", "web", "news", "data")}
+    print("  sources kept:", kinds)
+    if len(sources) < 6 or kinds["paper"] + kinds["ref"] < 2:
+        raise RuntimeError(f"too few checked sources ({kinds}); no article today rather than a weak one")
+    by_id = {s["id"]: s for s in sources}
+    print("writing…")
+    a = write(p, sources, ctx, today)
+    print("verifying…")
+    report = verify(a, by_id)
+    print("  verification:", report)
+    words = sum(len(text_of(b).split()) for _, b in blocks_of(a))
+    if words < 700 or len(a["sections"]) < 3:
+        raise RuntimeError(f"too little survived verification ({words} words); not published")
+    refs = renumber(a, by_id)
+    if len(refs) < 5:
+        raise RuntimeError("fewer than five sources are cited after verification; not published")
+    tr = {"en": strings_of(a)}
+    for lg in LANGS:
+        print(f"translating to {lg}…")
+        tr[lg] = translate(a, lg)
+    slug = f"{today}-{slugify(a['title'])}"
+    art = {
+        "slug": slug, "date": today, "created_at": iso(now()), "cat": p["cat"], "level": p.get("level"),
+        "markets": [m for m in p.get("markets") or [] if isinstance(m, str)][:6],
+        "why_now": p.get("why_now"),
+        "snapshot": [m for m in ctx["markets"] if m["id"] in {str(x).upper() for x in p.get("markets") or []}][:6],
+        "cites": {"sections": [[b["c"] for b in s["blocks"]] for s in a["sections"]],
+                  "types": [[b.get("type", "p") for b in s["blocks"]] for s in a["sections"]],
+                  "kinds": [s.get("kind") for s in a["sections"]],
+                  "checklist": [b["c"] for b in a.get("checklist") or []],
+                  "mistakes": [b["c"] for b in a.get("mistakes") or []],
+                  "terms": [b["c"] for b in a.get("terms") or []]},
+        "text": tr, "refs": refs, "words": words, "read_min": max(3, round(words / 210)),
+        "check": report, "models": dict(_used["models"]),
+        "method": "machine-written from checked sources; every block verified against the sources it cites",
+    }
+    os.makedirs(outdir, exist_ok=True)
+    with open(os.path.join(outdir, f"{slug}.json"), "w", encoding="utf-8") as fh:
+        json.dump(art, fh, ensure_ascii=False, indent=1)
+    idx = load(os.path.join(outdir, "index.json"), {}) or {}
+    items = [x for x in idx.get("items") or [] if x.get("slug") != slug]
+    items.insert(0, {"slug": slug, "date": today, "cat": p["cat"], "level": p.get("level"), "markets": art["markets"],
+                     "title": {lg: tr[lg]["title"] for lg in tr}, "dek": {lg: tr[lg]["dek"] for lg in tr},
+                     "read_min": art["read_min"], "n_refs": len(refs)})
+    with open(os.path.join(outdir, "index.json"), "w", encoding="utf-8") as fh:
+        json.dump({"updated_at": iso(now()), "items": items}, fh, ensure_ascii=False, indent=1)
+    print(f"written: {slug} ({words} words, {len(refs)} sources)")
+    return slug
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--count", type=int, default=1)
+    ap.add_argument("--out", default=os.path.join(DATA, "articles"))
+    args = ap.parse_args()
+    print(ai.pool_note())
+    t = now()
+    today = t.date().isoformat()
+    ctx = {"markets": market_context(), "fed": fed_context(), "calendar": calendar_context(t), "news": headlines(t)}
+    print(f"context: {len(ctx['markets'])} markets, {len(ctx['calendar'])} calendar events, {len(ctx['news'])} headlines")
+    done, fails = [], 0
+    while len(done) < args.count and fails < args.count + 1:
+        try:
+            done.append(one(args.out, ctx, today, recent_articles(args.out)))
+        except Exception as ex:  # noqa: BLE001
+            fails += 1
+            print("::warning::article not made:", ex)
+    print(f"articles written: {len(done)}; Gemini calls: {_used['calls']} {_used['models']}")
+    if not done:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
