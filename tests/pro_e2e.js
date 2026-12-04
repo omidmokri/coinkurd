@@ -2438,6 +2438,54 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     await ctx.close();
   }
 
+  /* the trade decision journal: opened from the risk centre, a decision written with real clicks, results in R, the
+     mood that costs the most, delete and undo, and the right-click entry that brings the price */
+  if (!ONLY || ONLY === 'cd' || ONLY === 'dj') for (const [vw, vh, lang] of [[1280, 860, 'en'], [390, 800, 'fa']]) {
+    const { page, ctx } = await newPage(vw, vh, lang);
+    const tag = `decision journal ${lang} ${vw}`;
+    await page.waitForFunction(() => { const c = PRO.app && PRO.app.cells()[0]; return c && c.disp.length > 50 && window.PRO.journal; }, null, { timeout: 20000 });
+    await page.click('#pm-risk'); await page.waitForSelector('.pm-modal .pm-btn');
+    await page.click(`.pm-modal .pm-btn:text-is("${PRO_T(lang, 'djTitle')}")`);
+    await page.waitForSelector('.pm-djnew');
+    const add = async (side, mood, plan, why) => {
+      await page.click(`.pm-djnew .pm-djseg button[data-v="${side}"]`);
+      await page.click(`.pm-djnew .pm-djchips button[data-v="breakout"]`);
+      await page.click(`.pm-djnew .pm-djchips button[data-v="${mood}"]`);
+      await page.click(`.pm-djnew .pm-djseg button[data-v="${plan}"]`);
+      await page.fill('.pm-djnew textarea', why);
+      await page.click('.pm-djnew button[type="submit"]');
+      await page.waitForTimeout(150);
+    };
+    await add('short', 'fomo', 'n', 'Broke the range low, chased it');
+    const e1 = await page.evaluate(() => { const L = JSON.parse(localStorage.getItem('ek_pro_dj') || '[]'); return { n: L.length, e: L[0], px: PRO.app.cells()[0].feed.bars.slice(-1)[0].c, items: document.querySelectorAll('.pm-dji').length, tags: document.querySelector('.pm-dji .pm-djtags').textContent }; });
+    ok(`${tag}: a decision written with clicks is saved with its side, setup, mood, plan, reason and the chart's price`,
+      e1.n === 1 && e1.items === 1 && e1.e.act === 'enter' && e1.e.side === 'short' && e1.e.setup === 'breakout' && e1.e.mood === 'fomo' && e1.e.plan === 'n' && e1.e.why === 'Broke the range low, chased it' && Math.abs(e1.e.px / e1.px - 1) < 1e-6 && e1.e.sym === 'BTC', JSON.stringify(e1));
+    await add('long', 'fomo', 'n', 'second'); await add('long', 'fomo', 'y', 'third'); await add('long', 'calm', 'y', 'fourth');
+    const R = ['2', '1', '-0.5', '-1'];                               /* newest first: calm +2, fomo +1, fomo −0.5, fomo −1 */
+    for (let k = 0; k < 4; k++) { const sel = `.pm-dji:nth-child(${k + 1}) .pm-djr`; await page.fill(sel, R[k]); await page.press(sel, 'Enter'); await page.locator(sel).blur().catch(() => { }); await page.waitForTimeout(120); }
+    const st = await page.evaluate(() => ({ cards: [...document.querySelectorAll('.pm-djst .pm-cor b')].map(b => b.textContent), warn: (document.querySelector('.pm-djst .pm-pfv') || {}).textContent || '', rows: document.querySelectorAll('.pm-djt tbody tr').length, since: (document.querySelector('.pm-djsince') || {}).textContent || '', fits: (() => { const b = document.querySelector('.pm-modal .pm-mbox').getBoundingClientRect(); return b.left >= 0 && b.right <= innerWidth + 1; })(), over: [...document.querySelectorAll('.pm-dj *')].filter(x => x.getBoundingClientRect().right > document.querySelector('.pm-mbox').getBoundingClientRect().right + 2 && !x.closest('.pm-tw')).length }));
+    ok(`${tag}: the results give 4 trades, 50% won, average +0.38R, and name the fomo trades (−0.17R over 3) as what costs most`,
+      st.cards[0] === '4 / 4' && st.cards[1] === '50%' && st.cards[2] === '+0.38R' && st.cards[3] === '+1.50R' && /−0\.17R/.test(st.warn) && /3/.test(st.warn) && st.rows >= 6 && /%/.test(st.since), JSON.stringify(st));
+    ok(`${tag}: the journal fits the screen with nothing sticking out`, st.fits && st.over === 0, JSON.stringify(st));
+    await shot(page, `93_journal_${lang}_${vw}`);
+    await page.click('.pm-dji:nth-child(1) [data-a="del"]');
+    const d1 = await page.evaluate(() => JSON.parse(localStorage.getItem('ek_pro_dj')).length);
+    await page.click('.pm-toast .pm-tbtn');
+    const d2 = await page.evaluate(() => ({ n: JSON.parse(localStorage.getItem('ek_pro_dj')).length, first: JSON.parse(localStorage.getItem('ek_pro_dj'))[0].why, items: document.querySelectorAll('.pm-dji').length }));
+    ok(`${tag}: delete takes a decision away and Undo puts it back in its place`, d1 === 3 && d2.n === 4 && d2.first === 'fourth' && d2.items === 4, JSON.stringify({ d1, d2 }));
+    await page.click('.pm-modal .pm-mx');
+    if (vw > 600) {
+      const cb = await page.evaluate(() => { const r = PRO.app.cells()[0].el.querySelector('.pm-chart').getBoundingClientRect(); return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.4 }; });
+      await page.mouse.click(cb.x, cb.y, { button: 'right' }); await page.waitForSelector('.pm-menu');
+      await page.click(`.pm-menu :text-is("${PRO_T(lang, 'ctxJournal')}")`);
+      await page.waitForSelector('.pm-djnew');
+      const pv = await page.evaluate(y => { const c = PRO.app.cells()[0]; const r = c.el.querySelector('.pm-chart').getBoundingClientRect(); return { v: +document.querySelector('.pm-djnew input.pm-in').value, at: c.main.coordinateToPrice(y - r.top) }; }, cb.y);
+      ok(`${tag}: right-click on the chart opens the journal with the price under the pointer`, pv.v > 0 && Math.abs(pv.v / pv.at - 1) < 0.01, JSON.stringify(pv));
+      await page.click('.pm-modal .pm-mx');
+    }
+    await ctx.close();
+  }
+
   /* the blind challenge: a random coin and stretch from the site's price store, name/dates/price level hidden, trades
      on the replay's practice account, then the reveal names the coin and compares the result with buy and hold */
   if (!ONLY || ONLY === 'cd' || ONLY === 'blind') for (const [vw, vh, lang] of [[1280, 860, 'en'], [390, 800, 'fa']]) {
