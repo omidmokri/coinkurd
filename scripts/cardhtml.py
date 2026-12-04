@@ -187,7 +187,7 @@ FIT_JS = """
   const out = [];                                               // anything drawn outside the card is a fault
   document.querySelectorAll('.card *').forEach(el => {
     const r = el.getBoundingClientRect();
-    if (r.width && (r.right > 1081 || r.left < -1 || r.bottom > 1351) && !el.closest('.bleed')) out.push(el.className || el.tagName);
+    if (r.width && (r.right > 1081 || r.left < -1 || r.bottom > 1351) && !el.classList.contains('bleed') && !el.closest('.ghost')) out.push(el.className || el.tagName);
   });
   return {bad, out: out.slice(0, 5)};
 }
@@ -380,9 +380,10 @@ body{background:#0a0507;color:#fff}
 .top{justify-content:space-between}
 .live{background:#ff2d4b;color:#fff;box-shadow:0 14px 40px -8px #ff2d4b}
 .live .dot{background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.28)}
-.ghost{position:absolute;left:-30px;right:-30px;top:150px;text-align:center;font-weight:900;font-size:300px;line-height:1;white-space:nowrap;
+.hbox{position:absolute;left:0;right:0;top:150px;height:520px;display:flex;align-items:center;justify-content:center}
+.ghost{position:absolute;left:-30px;right:-30px;top:50%;transform:translateY(-50%);text-align:center;font-weight:900;font-size:300px;line-height:1;white-space:nowrap;
  color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.09);direction:rtl}
-h1{position:absolute;right:0;left:0;top:190px;font-weight:900;font-size:84px;line-height:1.2;letter-spacing:-.6px;max-height:420px;
+h1{position:relative;width:100%;font-weight:900;font-size:84px;line-height:1.2;letter-spacing:-.6px;max-height:420px;
  text-shadow:0 20px 60px rgba(0,0,0,.5)}
 .panel{position:absolute;left:0;right:0;top:700px;height:330px;display:flex;gap:22px}
 .hero{flex:0 0 400px;border-radius:32px;padding:30px;background:linear-gradient(160deg,#ff2d4b,#c2122f);box-shadow:0 40px 80px -30px #ff2d4b}
@@ -392,9 +393,9 @@ h1{position:absolute;right:0;left:0;top:190px;font-weight:900;font-size:84px;lin
 .q{flex:1;border-radius:32px;padding:32px 34px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);
  font-weight:500;font-size:31px;line-height:1.6;color:rgba(255,255,255,.88)}
 .q .k{display:block;font-weight:900;font-size:22px;color:#ff8a9b;margin-bottom:10px}
-.tape{position:absolute;left:-56px;right:-56px;bottom:84px;height:96px;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:space-around;
- direction:ltr;padding:0 30px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.tk{gap:10px;white-space:nowrap}.tk img{width:40px;height:40px}.tk .s{font-weight:700;font-size:22px;opacity:.7}.tk .p{font-weight:700;font-size:25px}.tk .c{font-weight:700;font-size:20px}
+.tape{position:absolute;left:-56px;right:-56px;bottom:84px;height:96px;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:space-evenly;
+ direction:ltr;padding:0 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.tk{gap:8px;white-space:nowrap}.tk img{width:36px;height:36px}.tk .s{font-weight:700;font-size:19px;opacity:.65}.tk .p{font-weight:700;font-size:23px}.tk .c{font-weight:700;font-size:18px}
 .foot{position:absolute;left:0;right:0;bottom:0;justify-content:space-between;font-size:22px;color:rgba(255,255,255,.55);font-weight:500}
 """
     hero_html = ""
@@ -404,8 +405,8 @@ h1{position:absolute;right:0;left:0;top:190px;font-weight:900;font-size:84px;lin
     body = f"""<div class="bg"></div><div class="stripes"></div><div class="grain"></div>
 <div class="wrap">
  <div class="top row">{_brand()}<span class="pill live"><span class="dot"></span>{e(c.get('badge'))}</span></div>
- <div class="ghost bleed">{e(_num_split(hero[0])[0] if hero else '!')}</div>
- <h1 data-fit="420" data-min="50">{e(c.get('title'))}</h1>
+ <div class="hbox"><div class="ghost bleed">{e(_num_split(hero[0])[0] if hero else '!')}</div>
+ <h1 data-fit="440" data-min="50">{e(c.get('title'))}</h1></div>
  <div class="panel">{hero_html}<div class="q" data-fit="330" data-min="22"><span class="k">در ۳ ثانیه</span>{e(c.get('quick'))}</div></div>
  <div class="tape bleed">{tape}</div>
  <div class="foot row"><span>{e(_date(mk))}</span><span class="lat">@Coin_Kurd</span></div>
