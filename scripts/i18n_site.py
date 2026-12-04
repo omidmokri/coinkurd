@@ -220,6 +220,9 @@ def load(code):
         return {}
     s = (d.get("s") if isinstance(d, dict) else None) or {}
     s = {k: tidy(k, v) for k, v in s.items() if isinstance(v, str) and v}
+    # a translation written partly in another alphabet, or an Urdu/Pashto/Balochi one that came back in Persian, is
+    # not shown: the reader gets the English until the next run translates it again (2026-12-04 sweep, 178 strings)
+    s = {k: v for k, v in s.items() if not pro_l10n.alphabet_slip(code, k, v)}
     s.update(fixes().get(code) or {})
     return s
 
@@ -341,6 +344,9 @@ def check(code, en, tr):
         return "arabic letters"
     if code not in pro_l10n.ARABIC_OK and PERSIAN.search(tr) and not PERSIAN.search(en):   # پ چ ژ گ are Urdu's own letters too
         return "persian letters"
+    slip = pro_l10n.alphabet_slip(code, en, tr)
+    if slip:
+        return slip
     if not sc and len(words) >= 4 and tr.lower() == en.strip().lower():
         return "untranslated"
     return None
@@ -624,7 +630,7 @@ READY = int(os.environ.get("I18N_SITE_READY", "70"))   # a language is offered o
 # languages, none of them ever arrived: each gained a few strings a day while the site itself grew. The eighth
 # language reaches readers only if one of them is carried over the line at a time.
 SOONEST = float(os.environ.get("I18N_SITE_SOONEST", "0.7"))
-VER = "21"      # bump when assets/i18n.js changes, so readers get the new one
+VER = "22"      # bump when assets/i18n.js changes, so readers get the new one
 
 # the globe and the chosen language live in assets/i18n.js; this snippet only keeps a reader who has chosen a
 # language from seeing the English for a moment while it loads (the same trick the Arabic layer uses)

@@ -46,6 +46,14 @@ def main():
     ok("English handed back fails for a longer string", c("de", "Every price and candle is worked out with your rate", "Every price and candle is worked out with your rate") == "untranslated")
     ok("an empty or absurdly long answer fails", c("de", "Close", "") == "empty" and c("de", "Close", "x" * 100) == "too long")
     ok("Hebrew passes in Hebrew letters", c("iw", "Indicators", "אינדיקטורים") is None)
+    # the 2026-12-04 sweep of all 66 languages: letters of another alphabet, and Urdu answered in Persian
+    ok("another alphabet inside a translation fails", c("no", "Seven-day realized profit and loss", "Sju dagers realisert prof和t og tap") == "han letters"
+       and c("te", "Already in your list", "이미 మీ జాబితాలో ఉంది") == "hangul letters" and c("ur", "DCA or lump sum?", "DCA یا لンプ سم؟") == "kana letters")
+    ok("…but a language's own letters, and the Indic full stop, pass", c("jp", "Close", "閉じる") is None and c("bn", "Done.", "সম্পন্ন।") is None
+       and c("de", "σ (sigma)", "σ (Sigma)") is None)
+    ok("Urdu answered in Persian fails, real Urdu passes",
+       c("ur", "Multi-coin comparison, position-size calculator, no sign-up.", "مقایسه چند کوین، ماشین\u200cحساب حجم پوزیشن، بدون نیاز به ثبت\u200cنام.") == "persian, not ur"
+       and c("ur", "Multi-coin comparison, position-size calculator, no sign-up.", "کئی کوائنز کا موازنہ، پوزیشن سائز کیلکولیٹر، سائن اپ کے بغیر۔") is None)
 
     tmp = tempfile.mkdtemp()
     old_cache = L.CACHE
