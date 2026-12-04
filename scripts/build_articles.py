@@ -199,9 +199,9 @@ def article_body(a, lg, names):
     ci = a["cites"]
     h = [f"<div class='meta'><a href='/'>{e(s('home', lg))}</a> / <a href='/learn/'>{e(s('learn', lg))}</a> / "
          f"<a href='/learn/articles/'>{e(s('hub', lg))}</a></div>"]
-    h.append("<header class='ar-hd'>" + chips(a, lg, names) + f"<h1>{te(t['title'], lg)}</h1><p class='ar-dek'>{te(t['dek'], lg)}</p>"
+    h.append("<div class='ar-hd'>" + chips(a, lg, names) + f"<h1>{te(t['title'], lg)}</h1><p class='ar-dek'>{te(t['dek'], lg)}</p>"
              f"<p class='ar-meta'><span>{e(s('written', lg))} {fdate(a['date'], lg)}</span><span>{e(s('min', lg, n=dg(a['read_min'], lg)))}</span>"
-             f"<span>{e(s('nref', lg, n=dg(len(a['refs']), lg)))}</span><span class='ar-ai'>{e(s('ai', lg))}</span></p></header>")
+             f"<span>{e(s('nref', lg, n=dg(len(a['refs']), lg)))}</span><span class='ar-ai'>{e(s('ai', lg))}</span></p></div>")
     # figures
     snap = a.get("snapshot") or []
     if snap:
@@ -279,8 +279,8 @@ def hub_body(items, lg, names):
            + "".join(f"<button type='button' data-f='{c}'>{e(CAT[c][lg])}</button>" for c in cats) + "</div>") if len(cats) > 1 else ""
     grid = "".join(card(x, lg, names) for x in items) if items else f"<p class='note'>{e(s('none', lg))}</p>"
     return (f"<div class='meta'><a href='/'>{e(s('home', lg))}</a> / <a href='/learn/'>{e(s('learn', lg))}</a> / {e(s('hub', lg))}</div>"
-            f"<header class='ar-hero'><h1>{e(s('hub', lg))}</h1><p>{e(s('lead', lg))}</p><p class='ar-meta'><span class='ar-ai'>{e(s('ai', lg))}</span>"
-            f"<span>{e(s('nfa', lg))}</span></p></header>{flt}<div class='ar-grid'>{grid}</div>")
+            f"<div class='ar-hero'><h1>{e(s('hub', lg))}</h1><p>{e(s('lead', lg))}</p><p class='ar-meta'><span class='ar-ai'>{e(s('ai', lg))}</span>"
+            f"<span>{e(s('nfa', lg))}</span></p></div>{flt}<div class='ar-grid'>{grid}</div>")
 
 
 CSS = """
@@ -375,7 +375,7 @@ function open(b){var was=b.classList.contains('on');close();if(was)return;
   l.addEventListener('click',function(){root.querySelectorAll('.ar-refs li.hit').forEach(function(x){x.classList.remove('hit')});li.classList.add('hit')});
   g.appendChild(o);g.appendChild(l);d.appendChild(g);pop.appendChild(d)});
  b.classList.add('on');var host=b.closest('ul,ol,dl');(host&&b.tagName!=='P'?host:b).insertAdjacentElement('afterend',pop);
- if(pop.getBoundingClientRect().bottom>innerHeight-80)pop.scrollIntoView({block:'nearest',behavior:'smooth'});}
+ var pr=pop.getBoundingClientRect();if(pr.bottom>innerHeight-80)pop.scrollIntoView({block:pr.height>innerHeight-220?'start':'nearest',behavior:'smooth'});}
 document.addEventListener('click',function(ev){if(ev.target.closest('.ar-pop'))return;var b=ev.target.closest('.ar-b');
  if(b&&!ev.target.closest('a')){open(b);return}if(!ev.target.closest('.ar-b'))close()});
 document.addEventListener('keydown',function(ev){var b=ev.target.closest&&ev.target.closest('.ar-b');if(b&&(ev.key==='Enter'||ev.key===' ')&&ev.target===b){ev.preventDefault();open(b)}
