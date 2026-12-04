@@ -189,8 +189,8 @@
 
   /* ---------- UI ---------- */
   var panel, body, input, fab,
-    /* ?askav=2: preview of the figure without its round background (owner's ask, 2026-12-04), until he approves it */
-    V2 = /[?&]askav=2\b/.test(location.search),
+    /* The figure without its round background: owner's ask 2026-12-04, approved for everyone the same day */
+    V2 = true,
     AV = "<span class='ask-av' aria-hidden='true'><img src='" + (V2 ? "/assets/ask-sat.webp" : "/assets/space/guide-2.webp") + "' alt='' decoding='async' draggable='false'></span>";
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function add(cls, html) {
