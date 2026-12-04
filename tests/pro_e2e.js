@@ -1283,6 +1283,14 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
       await page.waitForTimeout(1200);
       const fx = await page.evaluate(() => ({ c: PRO.fx ? PRO.fx.cur() : null, unit: localStorage.getItem('ek_unit') }));
       ok(`${tag}: choosing it sets the market and the site to the US dollar`, fx.c === 'USN' && fx.unit === 'USD', JSON.stringify(fx));
+      /* the site menu then picks tether (as on the home page): back on the market the saved BTC/USD chart is BTC/USDT again */
+      await page.evaluate(() => { try { PRO.app && PRO.app.save && PRO.app.save(); } catch (e) { } localStorage.setItem('ek_unit', 'USDT'); });
+      await page.waitForTimeout(1500);
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => window.PRO && PRO.app && PRO.app.cells().length, null, { timeout: 25000 }).catch(() => { });
+      await page.waitForTimeout(1200);
+      const back = await page.evaluate(() => ({ c: PRO.fx ? PRO.fx.cur() : null, sym: PRO.app.active().cfg.sym }));
+      ok(`${tag}: after USDT is picked in the site menu, the market and its saved chart follow (tether, BTC)`, back.c === 'USD' && back.sym === 'BTC', JSON.stringify(back));
     }
     await ctx.close();
   }
