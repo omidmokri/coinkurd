@@ -1883,19 +1883,21 @@
   var LBL = {
     fa: ['توقف حرکت', 'پخش حرکت'], ckb: ['وەستاندنی جوڵە', 'دەستپێکردنەوەی جوڵە'], ar: ['إيقاف الحركة', 'تشغيل الحركة'], en: ['Pause motion', 'Play motion']
   };
-  function lg() { var l = (de.getAttribute('lang') || 'fa').toLowerCase(); return l.indexOf('ckb') === 0 || l === 'ku' ? 'ckb' : l.indexOf('ar') === 0 ? 'ar' : l.indexOf('fa') === 0 ? 'fa' : 'en'; }
+  function lg() { if (de.classList.contains('ek-ar')) return 'ar'; var l = (de.getAttribute('lang') || 'fa').toLowerCase(); return l.indexOf('ckb') === 0 || l === 'ku' ? 'ckb' : l.indexOf('ar') === 0 ? 'ar' : l.indexOf('fa') === 0 ? 'fa' : 'en'; }
   function sw() {
     var head = d.querySelector('#ob-main .ob-head'); if (!head || d.querySelector('.ek-mo')) return;
     var b = d.createElement('button'); b.type = 'button'; b.className = 'ek-mo';
+    var last = '';
     function lab() {
       var off = still(), t = LBL[lg()][off ? 1 : 0];
+      if (t === last) return; last = t;
       b.setAttribute('aria-pressed', off ? 'true' : 'false'); b.setAttribute('aria-label', t); b.title = t;
       b.innerHTML = (off ? '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>'
         : '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>') + '<span>' + t + '</span>';
     }
     lab();
     b.addEventListener('click', function () { setStill(!still()); lab(); });
-    try { new MutationObserver(lab).observe(de, { attributes: true, attributeFilter: ['lang'] }); } catch (e) { }
+    try { new MutationObserver(lab).observe(de, { attributes: true, attributeFilter: ['lang', 'class'] }); } catch (e) { }
     head.appendChild(b);
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', sw); else sw();
