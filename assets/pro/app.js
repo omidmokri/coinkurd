@@ -1842,6 +1842,7 @@
         mutate(sym, function (A) { A.push({ id: P.uid(), k: 'hline', pts: [{ t: t, p: price }], s: Object.assign({ c: '#f7931a', w: 1, d: 0, x: '' }, lastStyle || {}) }); });
       } });
       items.push({ label: T('ctxCopyPrice'), icon: 'copy', act: function () { copyText(String(+price.toPrecision(10))); } });
+      if (P.journal && !cell.blind) items.push({ label: T('ctxJournal'), icon: 'note', act: function () { setActive(cell.i); P.journal({ price: price, sym: sym, tf: cell.cfg.tf }); } });
       items.push({ sep: 1 });
     }
     items.push({ label: T('csTitle'), icon: 'gear', act: function () { chartSettings('sym'); } });
@@ -2522,7 +2523,7 @@
     TGROUPS.forEach(function (G) { (G.rows || []).forEach(function (r) { r.forEach(function (t) { rows.push({ n: T('t_' + t), g: T('favTools'), i: ic(t), act: function () { setTool(t); } }); }); }); });
     [['csTitle', 'gear', function () { chartSettings('sym'); }], ['indicators', 'fx', function () { indDialog(); }], ['symbol', 'layers', function () { symbolSearch(''); }],
       ['ctxFit', 'fit', function () { var a = active(); if (a) a.chart.timeScale().fitContent(); }], ['fullscreen', 'expand', function () { fullscreen(); }],
-      ['t_emoji', 'emoji', function () { var b = $('#pm-tools [data-fly="emo"]'); if (b) flyout(b, 'emo'); }], ['wsTitle', 'tpl', function () { presetDialog(); }], ['rcTitle', 'scale', function () { if (P.riskCentre) P.riskCentre(); }], ['mtfTitle', 'grid', function () { if (P.mtf) P.mtf(); }], ['plBoardT', 'wallet', function () { if (P.riskBoard) P.riskBoard(); }], ['odTitle', 'layers', function () { if (P.odmDialog) P.odmDialog(); }], ['dlTitle', 'down', function () { if (P.dataLib) P.dataLib(); }], ['rsTitle', 'trash', function () { resetPage(); }]].forEach(function (a) { rows.push({ n: T(a[0]), g: T('palActions'), i: ic(a[1]), act: a[2] }); });
+      ['t_emoji', 'emoji', function () { var b = $('#pm-tools [data-fly="emo"]'); if (b) flyout(b, 'emo'); }], ['wsTitle', 'tpl', function () { presetDialog(); }], ['rcTitle', 'scale', function () { if (P.riskCentre) P.riskCentre(); }], ['mtfTitle', 'grid', function () { if (P.mtf) P.mtf(); }], ['plBoardT', 'wallet', function () { if (P.riskBoard) P.riskBoard(); }], ['djTitle', 'note', function () { if (P.journal) P.journal(); }], ['odTitle', 'layers', function () { if (P.odmDialog) P.odmDialog(); }], ['dlTitle', 'down', function () { if (P.dataLib) P.dataLib(); }], ['rsTitle', 'trash', function () { resetPage(); }]].forEach(function (a) { rows.push({ n: T(a[0]), g: T('palActions'), i: ic(a[1]), act: a[2] }); });
     THEME_LIST.forEach(function (th) { rows.push({ n: T('csTheme') + ': ' + T(th[1]), g: T('palActions'), i: ic('gear'), act: function () { st.look = saneLook(Object.assign({}, LOOK0, THEMES[th[0]], { theme: th[0] })); applyLook(true); } }); });
     st.fav.forEach(function (tf) { rows.push({ n: tf, g: T('palTf'), i: ic('cal'), act: function () { applyTF(tf); } }); });
     var f = h('<div class="pm-pal"><input class="pm-in" type="search" autocomplete="off" spellcheck="false"><div class="pm-pall" role="listbox"></div></div>'), inp = $('input', f), list = $('.pm-pall', f), sel = 0, shown = [];
