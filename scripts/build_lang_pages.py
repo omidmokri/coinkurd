@@ -50,6 +50,7 @@ import pro_langs  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://entekhab.net"
+SEO_FA = re.compile(r'(<div id="seo" class="disc"[^>]*>)(.*?)(</div>)', re.S)
 
 # The main pages, in the menu's order. Each copy is a full page (100-330 KB), so the list is kept to the pages a
 # reader from abroad looks for first: 26 pages × 50 languages ≈ 1,300 files.
@@ -337,6 +338,9 @@ def copy_page(src_html, code, path, title, desc, ready, mready, core, names=(), 
     h = re.sub(r'<script id="ek-lp">.*?</script>', "", src_html, flags=re.S)
     h = MARK_RE.sub("", h)
     h, stats = lang_body.body(h, code, D, rtl=pro_langs.BY[code]["dir"] == "rtl")
+    # a list written for Persian search only (/indicators/' «فهرست اندیکاتورها», each one in Persian): a copy in
+    # another language showed it under its own cards, so it is left out there (the cards say the same in the language)
+    h = SEO_FA.sub(lambda m: m.group(1) + m.group(3) if re.search(r"[\u0600-\u06ff]{3}", m.group(2)) else m.group(0), h)
     h = absolutize(h, path)
     h = relink(h, code, core)
     if path == "/":
