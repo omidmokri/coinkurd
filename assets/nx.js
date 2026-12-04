@@ -95,8 +95,11 @@
     });
     var tv = a.querySelector('.nx-tv'), sy = tv.querySelector('.nx-sym'), pb = tv.querySelector('b'), cg = tv.querySelector('.nx-chg'), now = a.querySelector('.nx-now');
     var quotes = {}, k = 0, held = false, timer = null;
-    function L(q) { var l = lang(); return l === 'ckb' ? q[3] : l === 'en' ? q[4] : q[2]; }
-    function sym(q) { var l = lang(); return typeof q[5] === 'string' ? q[5] : (l === 'ckb' ? q[5][1] : l === 'en' ? q[5][2] : q[5][0]); }
+    /* in a world language (German, Urdu …) the English name goes through the page translator (assets/i18n.js) by
+       itself: joined to its price it has no entry, and the chip and its spoken text stayed English */
+    function W(t) { return world() && w.ekTr ? w.ekTr(t) : t; }
+    function L(q) { var l = lang(); return l === 'ckb' ? q[3] : l === 'en' ? W(q[4]) : q[2]; }
+    function sym(q) { var l = lang(); return typeof q[5] === 'string' ? q[5] : (l === 'ckb' ? q[5][1] : l === 'en' ? W(q[5][2]) : q[5][0]); }
     function num(v, dgt) { return v.toLocaleString('en-US', { minimumFractionDigits: dgt, maximumFractionDigits: dgt }); }
     /* the price and 24h change of one item now, or null */
     function val(q) {
@@ -116,7 +119,7 @@
       cg.textContent = v.c == null ? '' : (v.c >= 0 ? '+' : '') + v.c.toFixed(2) + '%';
       cg.classList.toggle('up', v.c != null && v.c >= 0); cg.classList.toggle('down', v.c != null && v.c < 0);
       tv.setAttribute('data-k', q[1]);
-      a.title = L(q) + (v.live ? '' : v.at ? ' · ' + pick('قیمت ', 'نرخ ', 'price at ') + hhmm(v.at) : '');
+      a.title = L(q) + (v.live ? '' : v.at ? ' · ' + pick('قیمت ', 'نرخ ', W('price at') + ' ') + hhmm(v.at) : '');
       now.textContent = L(q) + ' ' + v.t;
     }
     function show(step) {

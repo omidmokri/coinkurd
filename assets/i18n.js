@@ -498,6 +498,9 @@
     Promise.all(urls.map(function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); })).then(function (all) {
       all.forEach(add);
       PTR = tr;
+      /* for a script that joins a name to a number itself (the header's price chip: "Silver (per ounce) $31.20"): it asks for
+         the name alone, since the joined text has no entry of its own */
+      w.ekTr = function (t) { var r = tr(t); return r == null ? t : r; };
       function run() {
         walk(d.body); title(); fixdir(); globe(); de.classList.remove('ek-tr-wait');
         new MutationObserver(function (ms) {
