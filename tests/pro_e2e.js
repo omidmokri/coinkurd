@@ -2389,6 +2389,55 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     await ctx.close();
   }
 
+  /* the risk board's correlation and stress test: daily closes from the store (SOL from Binance, not stored),
+     a coloured correlation table and the shock table, desktop and phone */
+  if (!ONLY || ONLY === 'cd' || ONLY === 'pf') for (const [vw, vh, lang] of [[1280, 860, 'en'], [390, 800, 'fa']]) {
+    const { page, ctx } = await newPage(vw, vh, lang);
+    const tag = `portfolio stress ${lang} ${vw}`, D = 86400, now = Math.floor(Date.now() / 1000), last = Math.floor(now / D) * D - D, first = last - 400 * D;
+    const asked = []; let storeDown = false;
+    await page.route(/\/data\/ohlc\//, r => {
+      if (storeDown) return r.fulfill({ status: 404, body: '{}' });
+      const u = new URL(r.request().url()), m = /\/data\/ohlc\/(.+)$/.exec(u.pathname)[1]; asked.push(m);
+      if (m === 'index.json') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ t: new Date().toISOString(), tf: ['1d'], s: { BTC: { '1d': [first, last, 401] }, ETH: { '1d': [first, last, 401] } } }) });
+      const c = /^(BTC|ETH)\/1d\/(\d{4})\.json$/.exec(m); if (!c) return r.fulfill({ status: 404, body: '[]' });
+      const y0 = Date.UTC(+c[2], 0, 1) / 1000, y1 = Date.UTC(+c[2] + 1, 0, 1) / 1000, rows = [];
+      for (let t = Math.max(first, y0); t < y1 && t <= last; t += D) { const b = bar(c[1] + 'USDT', t, D); rows.push([t, +b[1], +b[2], +b[3], +b[4], +b[5], +b[9]]); }
+      r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(rows) });
+    });
+    await page.evaluate(() => {
+      localStorage.setItem('ek_pro_plans', JSON.stringify([
+        { id: 'a', sym: 'BTC', long: true, entry: 60000, stop: 57000, qty: 0.01, risk: 30, notional: 600, margin: 600, status: 'active' },
+        { id: 'b', sym: 'ETH', long: true, entry: 3000, stop: 2850, qty: 0.5, risk: 75, notional: 1500, margin: 1500, status: 'planned' },
+        { id: 'c', sym: 'SOL', long: false, entry: 150, stop: 165, qty: 2, risk: 30, notional: 300, margin: 300, status: 'active' },
+        { id: 'd', sym: 'XRP', long: true, entry: 2, stop: 1.8, qty: 100, risk: 20, notional: 200, margin: 200, status: 'closed', pnl: 5, closedAt: 1 }]));
+      localStorage.setItem('ek_pro_acct', JSON.stringify({ balance: 5000 }));
+    });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.PRO && PRO.riskBoard && PRO.app && PRO.app.cells().length);
+    await page.evaluate(() => PRO.riskBoard());
+    await page.waitForSelector('.pm-pf [data-a="go"]');
+    const intro = await page.evaluate(() => document.querySelector('.pm-pf').textContent);
+    await page.click('.pm-pf [data-a="go"]');
+    const res = await page.waitForFunction(() => {
+      const t = document.querySelector('.pm-pfs'); if (!t) return null;
+      const m = [...document.querySelectorAll('.pm-pfm tbody tr')].map(tr => [...tr.querySelectorAll('td')].map(td => +td.textContent));
+      const heads = [...document.querySelectorAll('.pm-pfm thead th')].map(th => th.textContent).filter(Boolean);
+      const rows = [...t.querySelectorAll('tbody tr')].map(tr => [...tr.querySelectorAll('td')].map(td => td.textContent));
+      const box = document.querySelector('.pm-mbox').getBoundingClientRect(), pf = document.querySelector('.pm-pf').getBoundingClientRect();
+      return { m, heads, rows, txt: document.querySelector('.pm-pf').textContent, fits: box.left >= 0 && box.right <= innerWidth + 1 && pf.right <= box.right + 1 };
+    }, null, { timeout: 20000 }).then(h => h.jsonValue(), () => null);
+    const okM = !!res && res.heads.join() === 'BTC,ETH,SOL' && res.m.length === 3 && res.m.every((r, i) => r.length === 3 && r[i] === 1 && r.every((v, j) => Math.abs(v) <= 1 && Math.abs(v - res.m[j][i]) < 1e-9));
+    ok(`${tag}: the check names the 3 plans not closed and shows a symmetric BTC/ETH/SOL correlation table (SOL from Binance, BTC and ETH from the store)`,
+      /3/.test(intro) && okM && asked.some(a => /^BTC\/1d\//.test(a)) && asked.some(a => /^ETH\/1d\//.test(a)), JSON.stringify({ intro, res: res && { m: res.m, heads: res.heads }, asked: asked.slice(0, 6) }));
+    const num = s => +String(s).replace(/[−]/g, '-').replace(/[^0-9.\-]/g, '');
+    const crash = res && res.rows[3], up = res && res.rows[4];
+    ok(`${tag}: the shocks: 6 rows plus the worst day; at BTC −35% the long BTC stop is hit and with stops the loss is never bigger than without`,
+      !!res && res.rows.length >= 6 && res.rows.length <= 7 && /35/.test(crash[0]) && num(crash[1]) >= num(crash[3]) - 1e-9 && /^[1-3] \/ 3$/.test(crash[2]) && num(up[1]) !== 0 && res.fits, JSON.stringify(res && res.rows));
+    await shot(page, `92_pf_${lang}_${vw}`);
+    ok(`${tag}: the board fits the screen`, !!res && res.fits, JSON.stringify(res && res.fits));
+    await ctx.close();
+  }
+
   /* the blind challenge: a random coin and stretch from the site's price store, name/dates/price level hidden, trades
      on the replay's practice account, then the reveal names the coin and compares the result with buy and hold */
   if (!ONLY || ONLY === 'cd' || ONLY === 'blind') for (const [vw, vh, lang] of [[1280, 860, 'en'], [390, 800, 'fa']]) {
