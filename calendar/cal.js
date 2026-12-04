@@ -82,6 +82,12 @@
     return z.charAt(0) === 'o' ? T('tz_fixed') : T('tz_' + z);
   }
   function tzLabel() { return tzName() + ' · ' + fmtOff(off()); }
+  /* in a world language the page translator (assets/i18n.js) sees the sentence with the zone already in it, which has
+     no entry; so the sentence and the zone's name are translated apart and joined here */
+  function tzNote() {
+    var X = window.ekTr; if (!X) return tr('rem_tz_now', { z: tzLabel() });
+    return X(tr('rem_tz_now', { z: '{1}' })).split('{1}').join(X(tzName()) + ' · ' + fmtOff(off()));
+  }
   function L(t) { return new Date((t + off(t) * 60) * 1000); }        // "local" date in the chosen zone, read with getUTC*
   function hm(t) { var x = L(t); return ('0' + x.getUTCHours()).slice(-2) + ':' + ('0' + x.getUTCMinutes()).slice(-2); }
   function dayKey(t) { var x = L(t); return Date.UTC(x.getUTCFullYear(), x.getUTCMonth(), x.getUTCDate()) / 864e5; }
@@ -418,7 +424,7 @@
     var box = d.getElementById('ecRem'); if (!box) return;
     var a = rems().filter(function (x) { return x.t > now(); }).sort(function (p, q) { return p.t - q.t; });
     box.innerHTML = '<h3>' + esc(T('rem_set_h')) + '</h3>' +
-      '<p class="ec-note">' + esc(tr('rem_tz_now', { z: tzLabel() })) + '</p>' +
+      '<p class="ec-note">' + esc(tzNote()) + '</p>' +
       '<div class="lb">' + esc(T('rem_before')) + '</div>' + leadChips() +
       '<label class="tg ec-auto"><input type="checkbox" id="ecAuto"' + (ST.auto ? ' checked' : '') + '> ' + esc(tr('rem_auto', { m: human(ST.lead) })) + '</label>' +
       '<h3>' + esc(T('rem_list')) + '</h3>' + (a.length ? '<ul>' + a.map(function (x) {
