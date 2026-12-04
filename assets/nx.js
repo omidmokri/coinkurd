@@ -41,7 +41,10 @@
   var tick = null, tickP = null;
   function ticker() { return tickP || (tickP = fetch('/data/ticker.json?v=' + Math.floor(Date.now() / 3e5)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { tick = j; return j; })); }
   function live() { if (w.liveRefresh) { w.liveRefresh(); return; } if (d.querySelector('script[data-nx-live]')) return; var s = d.createElement('script'); s.src = '/assets/live.js'; s.setAttribute('data-nx-live', '1'); d.body.appendChild(s); }
-  function fmtUsd(p) { return '$' + p.toLocaleString('en-US', { maximumFractionDigits: p >= 1000 ? 0 : p >= 1 ? 2 : p >= .01 ? 5 : 8 }); }
+  /* a coin price recorded in tether, shown in the visitor's unit: the US dollar by default, or tether (window.ekUnit, assets/chrome.js) */
+  function fmtUsd(p) { var dgt = p >= 1000 ? 0 : p >= 1 ? 2 : p >= .01 ? 5 : 8; return w.ekUnit ? w.ekUnit.fmt(p, dgt) : '$' + p.toLocaleString('en-US', { maximumFractionDigits: dgt }); }
+  /* the unit changed: numbers that still show a recorded price follow it (live ones are redrawn by assets/live.js) */
+  d.addEventListener('ek-unit', function () { [].forEach.call(d.querySelectorAll('[data-live][data-seed]'), function (b) { var p = +b.dataset.seed; if (!b.dataset.v && p > 0) b.textContent = fmtUsd(p); }); });
   function hhmm(iso) { try { var t = new Date(iso); return ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2); } catch (e) { return ''; } }
 
   /* until the socket speaks, every live price on the page shows the site's last recorded one (data/ticker.json) */
@@ -49,25 +52,95 @@
     if (!tick || !tick.c) return;
     Object.keys(tick.c).forEach(function (s) {
       var c = tick.c[s];
-      [].forEach.call(d.querySelectorAll('[data-live="' + s + '"]'), function (b) { if (!b.dataset.v && (!b.textContent || b.textContent === '—')) b.textContent = fmtUsd(c.p); });
+      [].forEach.call(d.querySelectorAll('[data-live="' + s + '"]'), function (b) { if (!b.dataset.v && (!b.textContent || b.textContent === '—')) { b.dataset.seed = c.p; b.textContent = fmtUsd(c.p); } });
       if (c.ch != null) [].forEach.call(d.querySelectorAll('[data-livechg="' + s + '"]'), function (g) { if (!g.textContent || g.textContent === '—') { g.textContent = (c.ch >= 0 ? '+' : '') + c.ch.toFixed(2) + '%'; g.classList.add(c.ch >= 0 ? 'up' : 'down'); } });
     });
   }
+  /* The price chip in the header, on every page and in the apps: it takes turns through coins, gold, silver, currencies,
+     indices and big stocks, one every few seconds, all in US dollars. Coins are live (Binance socket, assets/live.js,
+     through hidden probes); the rest come from /data/quotes.json (scripts/quotes.py, Yahoo, every 15 minutes).
+     Hover or focus holds it still; with reduced motion it changes without moving, more slowly. */
+  var Q = [
+    ['BTC', 'c', 'بیت‌کوین', 'بیتکۆین', 'Bitcoin', 'BTC'],
+    ['GOLD', 'm', 'طلا (هر اونس)', 'زێڕ (هەر ئۆنسێک)', 'Gold (per ounce)', ['طلا', 'زێڕ', 'Gold']],
+    ['EURUSD', 'f', 'یورو به دلار', 'یۆرۆ بە دۆلار', 'Euro in dollars', 'EUR/USD'],
+    ['NDX', 'i', 'شاخص نزدک ۱۰۰', 'پێوەری نازداک ١٠٠', 'Nasdaq 100 index', 'NASDAQ'],
+    ['ETH', 'c', 'اتریوم', 'ئیتریۆم', 'Ethereum', 'ETH'],
+    ['SILVER', 'm', 'نقره (هر اونس)', 'زیو (هەر ئۆنسێک)', 'Silver (per ounce)', ['نقره', 'زیو', 'Silver']],
+    ['AAPL', 's', 'سهام اپل', 'پشکی ئەپڵ', 'Apple stock', 'AAPL'],
+    ['NVDA', 's', 'سهام انویدیا', 'پشکی ئێنڤیدیا', 'Nvidia stock', 'NVDA'],
+    ['SPX', 'i', 'شاخص S&P 500', 'پێوەری S&P 500', 'S&P 500 index', 'S&P 500'],
+    ['SOL', 'c', 'سولانا', 'سۆلانا', 'Solana', 'SOL'],
+    ['GBPUSD', 'f', 'پوند به دلار', 'پاوەند بە دۆلار', 'Pound in dollars', 'GBP/USD'],
+    ['MSFT', 's', 'سهام مایکروسافت', 'پشکی مایکرۆسۆفت', 'Microsoft stock', 'MSFT'],
+    ['TSLA', 's', 'سهام تسلا', 'پشکی تێسلا', 'Tesla stock', 'TSLA'],
+    ['USDJPY', 'f', 'دلار به ین ژاپن', 'دۆلار بە یەنی ژاپۆن', 'Dollar in yen', 'USD/JPY'],
+    ['AMZN', 's', 'سهام آمازون', 'پشکی ئەمازۆن', 'Amazon stock', 'AMZN'],
+    ['GOOGL', 's', 'سهام گوگل', 'پشکی گووگڵ', 'Google stock', 'GOOGL'],
+    ['META', 's', 'سهام متا', 'پشکی مێتا', 'Meta stock', 'META']
+  ];
   function chip() {
     var H = d.getElementById('ekh'), tools = H && H.querySelector('.ek-tools'); if (!tools) return;
     var a = d.createElement('a'); a.className = 'nx-tick'; a.href = '/#market';
-    a.innerHTML = tri('قیمت زندهٔ بیت‌کوین، باز کردن بازار:', 'نرخی زیندووی بیتکۆین، کردنەوەی بازاڕ:', 'Live Bitcoin price, open the market:', 'span', 'nx-vh') + '<i aria-hidden="true"></i><span class="nx-sym">BTC</span><b data-live="BTC">—</b><span class="nx-chg" data-livechg="BTC"></span>';
+    var probes = '';
+    Q.forEach(function (q) { if (q[1] === 'c') probes += '<b hidden data-live="' + q[0] + '"></b><s hidden data-livechg="' + q[0] + '"></s>'; });
+    a.innerHTML = tri('قیمت‌های زنده، باز کردن بازار:', 'نرخە زیندووەکان، کردنەوەی بازاڕ:', 'Live prices, open the market:', 'span', 'nx-vh') + '<i aria-hidden="true"></i><span class="nx-tv" aria-hidden="true"><span class="nx-sym">BTC</span><b>—</b><span class="nx-chg"></span></span><span class="nx-vh nx-now"></span>' + probes;
     tools.insertBefore(a, tools.firstChild);
     a.addEventListener('click', function (e) {
       if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !w.ekDeck) return;
       e.preventDefault(); w.ekDeck.open('market', (w.ekNX && w.ekNX.door && w.ekNX.door('market')) || a);
     });
-    ticker().then(function (j) {
-      seed();
-      /* no socket after a while: say what the number is */
-      setTimeout(function () { if (!de.classList.contains('live-on')) a.title = pick('قیمت ثبت‌شدهٔ سایت در ' + hhmm(j.t) + ' — اتصال زنده برقرار نشد', 'نرخی تۆمارکراوی ماڵپەڕ لە ' + hhmm(j.t) + ' — پەیوەندیی زیندوو نەکرا', 'Recorded by the site at ' + hhmm(j.t) + ' — no live connection'); }, 9000);
-    }, function () { });
-    live();
+    var tv = a.querySelector('.nx-tv'), sy = tv.querySelector('.nx-sym'), pb = tv.querySelector('b'), cg = tv.querySelector('.nx-chg'), now = a.querySelector('.nx-now');
+    var quotes = {}, k = 0, held = false, timer = null;
+    function L(q) { var l = lang(); return l === 'ckb' ? q[3] : l === 'en' ? q[4] : q[2]; }
+    function sym(q) { var l = lang(); return typeof q[5] === 'string' ? q[5] : (l === 'ckb' ? q[5][1] : l === 'en' ? q[5][2] : q[5][0]); }
+    function num(v, dgt) { return v.toLocaleString('en-US', { minimumFractionDigits: dgt, maximumFractionDigits: dgt }); }
+    /* the price and 24h change of one item now, or null */
+    function val(q) {
+      if (q[1] === 'c') {
+        var pr = a.querySelector('b[data-live="' + q[0] + '"]'), ch = a.querySelector('s[data-livechg="' + q[0] + '"]'), p = pr && +pr.dataset.v, c = ch && parseFloat(ch.textContent);
+        if (p > 0) return { t: fmtUsd(p), c: isNaN(c) ? null : c, live: true };
+        var tk = tick && tick.c && tick.c[q[0]], r = tk ? { p: tk.p, ch: tk.ch, t: tick.t } : quotes[q[0]];
+        if (!r || !(r.p > 0)) return null;
+        return { t: fmtUsd(r.p), c: r.ch != null ? r.ch : r.pc > 0 ? (r.p / r.pc - 1) * 100 : null, at: r.t };
+      }
+      var o = quotes[q[0]]; if (!o || !(o.p > 0)) return null;
+      var dgt = o.d != null ? o.d : o.p >= 1000 ? 0 : 2;
+      return { t: (q[1] === 'f' || q[1] === 'i' ? '' : '$') + num(o.p, dgt), c: o.pc > 0 ? (o.p / o.pc - 1) * 100 : null, at: o.t };
+    }
+    function paint(q, v) {
+      sy.textContent = sym(q); pb.textContent = v.t;
+      cg.textContent = v.c == null ? '' : (v.c >= 0 ? '+' : '') + v.c.toFixed(2) + '%';
+      cg.classList.toggle('up', v.c != null && v.c >= 0); cg.classList.toggle('down', v.c != null && v.c < 0);
+      tv.setAttribute('data-k', q[1]);
+      a.title = L(q) + (v.live ? '' : v.at ? ' · ' + pick('قیمت ', 'نرخ ', 'price at ') + hhmm(v.at) : '');
+      now.textContent = L(q) + ' ' + v.t;
+    }
+    function show(step) {
+      for (var n = 0; n < Q.length; n++) {
+        var j = (k + (step ? 1 : 0) + n) % Q.length, v = val(Q[j]);
+        if (v) {
+          k = j;
+          if (step && !RM && tv.animate) {
+            tv.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-55%)' }], { duration: 230, easing: 'ease-in' }).onfinish = function () {
+              paint(Q[j], v); tv.animate([{ opacity: 0, transform: 'translateY(55%)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' });
+            };
+          } else paint(Q[j], v);
+          return;
+        }
+      }
+    }
+    function run() { clearInterval(timer); timer = setInterval(function () { if (!held && !d.hidden) show(true); }, RM ? 8000 : 4200); }
+    ['mouseenter', 'focus'].forEach(function (ev) { a.addEventListener(ev, function () { held = true; }); });
+    ['mouseleave', 'blur'].forEach(function (ev) { a.addEventListener(ev, function () { held = false; }); });
+    /* the item on show follows its own live price */
+    d.addEventListener('ek-unit', function () { show(false); });
+    var mo = w.MutationObserver && new MutationObserver(function () { if (Q[k][1] === 'c') { var v = val(Q[k]); if (v) paint(Q[k], v); } });
+    if (mo) Q.forEach(function (q) { if (q[1] === 'c') { mo.observe(a.querySelector('b[data-live="' + q[0] + '"]'), { attributes: true, attributeFilter: ['data-v'] }); } });
+    fetch('/data/quotes.json?v=' + Math.floor(Date.now() / 3e5)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.q) quotes = j.q; show(false); }, function () { });
+    /* until the socket speaks, coins show the site's recorded price, and the title says when it was recorded */
+    ticker().then(function () { seed(); show(false); }, function () { });
+    run(); live();
   }
   w.nxUI = { seed: seed, esc: esc, lang: lang, pick: pick, tri: tri, dg: dg, magnet: magnet, ticker: ticker, live: live, fmtUsd: fmtUsd, hhmm: hhmm, RM: RM, FINE: FINE };
   function init() { chip(); magnet(d.querySelector('#ekh .ek-appb'), .18); }

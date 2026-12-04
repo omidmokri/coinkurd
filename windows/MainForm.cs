@@ -33,7 +33,7 @@ namespace Entekhab
         readonly WebView2 web = new WebView2();
         readonly Panel splash = new Panel();
         readonly NotifyIcon tray = new NotifyIcon();
-        readonly Timer ticker = new Timer { Interval = 60_000 };
+        readonly Timer ticker = new Timer { Interval = 20_000 };
         readonly string selftest, start;
         readonly string dataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Entekhab");
         readonly List<string> external = new List<string>();
@@ -265,22 +265,68 @@ namespace Entekhab
         void TrayClick(object o, MouseEventArgs e) { if (e.Button == MouseButtons.Left) BringBack(); }
         void BalloonClick(object o, EventArgs e) { if (updateUrl != null) OpenExternal(updateUrl); }
 
-        /// <summary>the bitcoin price in the tray tooltip, once a minute, from Binance's public data API</summary>
+        /// <summary>The tray tooltip takes turns through prices, one every 20 seconds, all in US dollars: coins from Binance's
+        /// public data API at the moment they show; gold, silver, currencies, indices and big stocks from the site's own
+        /// /data/quotes.json (scripts/quotes.py, refreshed every 15 minutes), read at most every 10 minutes.</summary>
+        static readonly string[][] Rot = {
+            new[] { "BTC", "c", "BTC" }, new[] { "GOLD", "m", "Gold" }, new[] { "EURUSD", "f", "EUR/USD" }, new[] { "NDX", "i", "Nasdaq 100" },
+            new[] { "ETH", "c", "ETH" }, new[] { "SILVER", "m", "Silver" }, new[] { "AAPL", "s", "Apple" }, new[] { "NVDA", "s", "Nvidia" },
+            new[] { "SPX", "i", "S&P 500" }, new[] { "SOL", "c", "SOL" }, new[] { "GBPUSD", "f", "GBP/USD" }, new[] { "MSFT", "s", "Microsoft" },
+            new[] { "TSLA", "s", "Tesla" }, new[] { "USDJPY", "f", "USD/JPY" }, new[] { "AMZN", "s", "Amazon" }, new[] { "GOOGL", "s", "Google" },
+            new[] { "META", "s", "Meta" } };
+        int rotAt = -1;
+        string quotesJson = null;
+        DateTime quotesAt = DateTime.MinValue;
+
         async Task RefreshPrice()
         {
             try
             {
-                var j = await Http.GetStringAsync("https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT&type=MINI");
-                var last = Num(j, "lastPrice"); var open = Num(j, "openPrice");
-                if (last > 0)
+                if (quotesJson == null || DateTime.UtcNow - quotesAt > TimeSpan.FromMinutes(10))
                 {
-                    var chg = open > 0 ? (last / open - 1) * 100 : 0;
-                    trayPrice = "BTC $" + last.ToString("N0", CultureInfo.InvariantCulture) + " (" + (chg >= 0 ? "+" : "") + chg.ToString("0.00", CultureInfo.InvariantCulture) + "%) — Entekhab";
+                    try { quotesJson = await Http.GetStringAsync("https://entekhab.net/data/quotes.json?v=" + DateTime.UtcNow.Ticks / TimeSpan.TicksPerMinute / 10); quotesAt = DateTime.UtcNow; }
+                    catch { quotesAt = DateTime.UtcNow.AddMinutes(-7); /* try again in 3 minutes */ }
+                }
+                for (int n = 0; n < Rot.Length; n++)
+                {
+                    var it = Rot[(rotAt + 1 + n) % Rot.Length];
+                    double last = 0, prev = 0; int dg = 2;
+                    if (it[1] == "c")
+                    {
+                        try
+                        {
+                            var j = await Http.GetStringAsync("https://data-api.binance.vision/api/v3/ticker/24hr?symbol=" + it[0] + "USDT&type=MINI");
+                            last = Num(j, "lastPrice"); prev = Num(j, "openPrice");
+                        }
+                        catch { }
+                        if (!(last > 0)) Quote(it[0], out last, out prev, out dg);
+                        dg = last >= 1000 ? 0 : 2;
+                    }
+                    else Quote(it[0], out last, out prev, out dg);
+                    if (!(last > 0)) continue;
+                    rotAt = (rotAt + 1 + n) % Rot.Length;
+                    var chg = prev > 0 ? (last / prev - 1) * 100 : 0;
+                    var money = it[1] == "f" || it[1] == "i" ? "" : "$";
+                    trayPrice = it[2] + " " + money + last.ToString("N" + Math.Max(0, Math.Min(dg, 6)), CultureInfo.InvariantCulture) + (prev > 0 ? " (" + (chg >= 0 ? "+" : "") + chg.ToString("0.00", CultureInfo.InvariantCulture) + "%)" : "") + " — Entekhab";
                     if (trayPrice.Length > 63) trayPrice = trayPrice.Substring(0, 63);
                     tray.Text = trayPrice;
+                    return;
                 }
             }
             catch { /* no network: the tooltip keeps the last price */ }
+        }
+
+        /// <summary>one item of the site's quotes.json: price, previous close, decimals</summary>
+        void Quote(string id, out double last, out double prev, out int dg)
+        {
+            last = 0; prev = 0; dg = 2;
+            if (quotesJson == null) return;
+            var m = Regex.Match(quotesJson, "\"" + Regex.Escape(id) + "\"\\s*:\\s*\\{([^{}]*)\\}");
+            if (!m.Success) return;
+            var o = m.Groups[1].Value;
+            last = Num(o, "p"); prev = Num(o, "pc");
+            var d = Num(o, "d"); dg = d > 0 ? (int)d : last >= 1000 ? 0 : 2;
+            if (Regex.IsMatch(o, "\"d\"\\s*:\\s*0\\b")) dg = 0;
         }
 
         static double Num(string json, string key)

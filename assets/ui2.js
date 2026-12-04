@@ -295,6 +295,12 @@
     glass(F.querySelector('.ekf-soc'), { sel: '.ek-soc', px: 3, py: 3 });
     glass(F.querySelector('.ekf-apps'), { sel: '.ek-badge', r: 15, px: 3, py: 3 });
   }
+  /* USD | USDT row in the menu foot (window.ekUnit, assets/chrome.js) */
+  function curMark() {
+    if (!M) return; var u = window.ekUnit ? window.ekUnit.get() : 'USD';
+    [].forEach.call(M.querySelectorAll('.ekm-cur button'), function (b) { var on = b.getAttribute('data-u') === u; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  d.addEventListener('ek-unit', curMark);
   function menuGlass() {
     [].forEach.call(M.querySelectorAll('.ekm-pane>.ekm-pi'), function (p) { glass(p, { sel: '.ek-it,.ekm-sq', on: p.parentNode.id === 'ekm-res' ? 'a[href]' : '.ek-it.on', r: 17, px: 1, py: 1, bead: 52 }); });
     glass(M.querySelector('.ekm-lang'), { sel: 'button', on: 'button.on', r: 11 });
@@ -350,6 +356,7 @@
       '<div class="ekm-foot"><div class="ekm-lang" role="group"><button type="button" data-l="ckb" lang="ckb">کوردی</button>' +
       '<button type="button" data-l="fa" lang="fa">فارسی</button>' + (arOn() ? '<button type="button" data-l="ar" lang="ar">العربية</button>' : '') +
       '<button type="button" data-l="en" lang="en">English</button></div>' +
+      '<div class="ekm-cur" role="group" translate="no"><button type="button" data-u="USD">$ USD</button><button type="button" data-u="USDT">₮ USDT</button></div>' +
       (apps ? '<div class="ekm-apps">' + apps.innerHTML + '</div>' : '') + (soc ? '<div class="ekm-soc">' + soc.innerHTML + '</div>' : '') + '</div></div>';
     d.body.appendChild(M);
     cats = [].slice.call(M.querySelectorAll('.ekm-cat[data-k]'));
@@ -369,6 +376,8 @@
       if (t.closest('.ekm-x')) { closeMenu(); return; }
       var c = t.closest('.ekm-cat[data-k]');
       if (c) { var k = c.getAttribute('data-k'); if (!DESK.matches && curK === k && !M.classList.contains('q')) activate(null); else { clearQ(); activate(k); } return; }
+      var ub = t.closest('.ekm-cur button[data-u]');
+      if (ub) { if (window.ekUnit) ekUnit.set(ub.getAttribute('data-u')); curMark(); return; }
       var lb = t.closest('.ekm-lang button[data-l]');
       if (lb) { var l = lb.getAttribute('data-l'); closeMenu(function () { var o = d.querySelector('#langs button[data-l="' + l + '"]'); if (o) o.click(); }); return; }
       var a = t.closest('a[href]');
@@ -456,6 +465,8 @@
     if (!M) return;
     M.setAttribute('aria-label', pick('منوی سایت', 'مێنیوی ماڵپەڕ', 'Site menu'));
     M.querySelector('.ekm-lang').setAttribute('aria-label', pick('زبان', 'زمان', 'Language'));
+    var cr = M.querySelector('.ekm-cur'); if (cr) cr.setAttribute('aria-label', pick('واحد قیمت', 'یەکەی نرخ', 'Price currency'));
+    curMark();
     [].forEach.call(M.querySelectorAll('.ekm-lang button'), function (b) { var on = b.getAttribute('data-l') === (ar ? 'ar' : l); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     var q = M.querySelector('.ekm-q input'); if (q) q.placeholder = PH[l];
     [].forEach.call(M.querySelectorAll('.ekm-cat small[data-n],.ekm-hd small[data-n]'), function (s) { s.textContent = dg(s.getAttribute('data-n')) + (s.hasAttribute('data-u') ? ' ' + pick('صفحه', 'پەڕە', 'pages') : ''); });
