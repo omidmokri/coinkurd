@@ -517,6 +517,27 @@ def page_title(p):
     return f"{tag} · {t}" if tag else t
 
 
+_LTCOUNT, _LDCOUNT = {}, {}   # the same per translation: /en/p/…, /ckb/p/…, /ar/p/… titles used more than once
+for _q in posts:
+    for _lg, _t in ((_q.get("tr") or {}).items()):
+        if isinstance(_t, dict) and _t.get("text"):
+            _st = seo_title((_t.get("title") or _q.get("title") or "").strip())
+            _LTCOUNT[(_lg, _st)] = _LTCOUNT.get((_lg, _st), 0) + 1
+            _LDCOUNT[(_lg, _st, (_q.get("date") or "")[:10])] = _LDCOUNT.get((_lg, _st, (_q.get("date") or "")[:10]), 0) + 1
+
+
+def lang_title(p, lg, t):
+    """a translated post's title made unique the way page_title() does it for Persian: the day first (then the hour,
+    then the post number) when the channel used the same translated title more than once"""
+    st = seo_title(t)
+    if _LTCOUNT.get((lg, st), 0) < 2:
+        return t
+    d = p.get("date") or ""
+    tag = d[:10]
+    if _LDCOUNT.get((lg, st, d[:10]), 0) > 1 and len(d) >= 16:
+        tag = f"{d[:10]} {d[11:16]} #{p.get('id', '')}"
+    return f"{tag} · {t}" if tag else t
+
 def build_post(p):
     cat = CATS.get(p["category"], {"name": {"fa": p["category"]}, "icon": ""})
     tr = p.get("tr") or {}
@@ -607,7 +628,7 @@ def build_post_lang(p, lg):
         head += '<meta name="robots" content="noindex,follow">'
     else:
         head += '<meta name="robots" content="max-image-preview:large">'
-    return page(f"{lg}/p/{p['id']}/", title, desc, body, head, lang=lg)
+    return page(f"{lg}/p/{p['id']}/", lang_title(p, lg, title), desc, body, head, lang=lg)
 
 
 # Who wrote it, in the page itself and not only inside the JSON-LD: a reader and a reviewer both look for a name
@@ -940,7 +961,7 @@ def main():
                 "<h1>Crypto prices and analysis</h1><p class=txt>A profile for every asset with its live price, technical state, scanner opportunities, Entekhab score and related posts. The number next to each symbol is how many archive posts cover it. <a href=\"/methodology/\">Methodology and data sources</a></p>") + "<div class=coins>" + "".join(
         f'<a href="/coins/{c.lower()}/">{c} <small style="color:#9a9a94">{len(by_coin.get(c, []))}</small></a>' for c in order) + "</div>"
     urls.append((page("coins/", "قیمت و تحلیل ارزهای دیجیتال — پروفایل کوین‌ها", f"قیمت زنده و تحلیل تکنیکال {len(order)} ارز دیجیتال، از بیت‌کوین و اتریوم تا آلت‌کوین‌ها، با امتیاز شفاف و آرشیو مطالب", body), market.get("updated_at")))
-    for pth in ("market/", "heatmap/", "bubbles/", "money-flow/", "liquidity/", "etf/", *OBS_PATHS, "bot/", "lab/", "dna/", "terminal/", "developers/", "status/", "weekly/", "battle/", "tools/", "safety/", "about/", "indicators/", "app/", "privacy/", "terms/", "methodology/", "bitcoin/", "calendar/", "swap/", "station/", "dex/"):  # /me/ is personal → robots Disallow, so not in the sitemap
+    for pth in ("market/", "heatmap/", "bubbles/", "money-flow/", "liquidity/", "etf/", *OBS_PATHS, "bot/", "lab/", "dna/", "terminal/", "developers/", "status/", "weekly/", "battle/", "tools/", "safety/", "about/", "indicators/", "app/", "privacy/", "terms/", "methodology/", "bitcoin/", "calendar/", "swap/", "station/", "dex/"):  # /me/ is personal → noindex (crawlable so the noindex is seen), so not in the sitemap; scripts/sitemap_all.py adds every other indexable page
         urls.append((f"{SITE}/{pth}", market.get("updated_at")))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, d in urls:
@@ -951,7 +972,7 @@ def main():
     build_news_sitemap()
     feeds = "".join(f"Sitemap: {SITE}/{('' if lg == 'fa' else lg + '/')}feed.xml\n" for lg in ("fa", "en", "ckb", "ar"))
     open(os.path.join(ROOT, "robots.txt"), "w").write(
-        f"User-agent: *\nAllow: /\nDisallow: /me/\nDisallow: /offline.html\n"
+        f"User-agent: *\nAllow: /\nDisallow: /offline.html\n"
         f"Sitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/news-sitemap.xml\n{feeds}")
     print(f"pages={len(urls)} posts={len(posts)} coins={len(order)}")
 
@@ -1287,9 +1308,21 @@ def intel_html():
     return out
 
 
+def tl_attrs(vals):
+    """data-tl-<lang> on a snapshot element: the same text in Sorani, Arabic and English, which the language copies
+       (scripts/lang_body.py) write in place of the Persian; the browser never reads them"""
+    return "".join(f' data-tl-{k}="{e(v)}"' for k, v in vals.items() if v)
+
+
 def post_li(p):
-    cat = CATS.get(p["category"], {}).get("name", {}).get("fa", "")
-    return f'<li><a href="/p/{p["id"]}/">{e(p["title"])}</a><small>{fmt_date(p.get("date",""))} · {e(cat)} · {" ".join(p.get("coins", [])[:4])}</small></li>'
+    names = CATS.get(p["category"], {}).get("name", {})
+    cat = names.get("fa", "")
+    tr = p.get("tr") or {}
+    tit = {k: (tr.get(k) or {}).get("title", "").strip() for k in ("ckb", "ar", "en") if isinstance(tr.get(k), dict)}
+    tail = f'{fmt_date(p.get("date",""))} · {{}} · {" ".join(p.get("coins", [])[:4])}'
+    sm = {k: tail.format(names[k]) for k in ("ckb", "en") if names.get(k)}
+    return (f'<li><a href="/p/{p["id"]}/"{tl_attrs(tit)}>{e(p["title"])}</a>'
+            f'<small{tl_attrs(sm)}>{e(tail.format(cat))}</small></li>')
 
 
 CAT_H1 = {"technical": "تحلیل تکنیکال ارزهای دیجیتال", "signal": "سیگنال و ستاپ‌های معاملاتی", "etf_institutional": "اخبار ETF و سرمایه‌گذاری نهادی در کریپتو",
@@ -1355,9 +1388,9 @@ def prerender():
         '<div class="ibox wide" id="newsBox"></div>': f'<div class="ibox wide" id="newsBox">{it.get("news","")}</div>',
         '<div class="ibox wide" id="impBox"></div>': f'<div class="ibox wide" id="impBox">{it["imp"]}</div>',
         '<div class="hall" id="hallGrid"></div>': '<div class="hall" id="hallGrid">' + "".join(
-            f'<a class="tile" href="/categories/{c["id"]}/" style="--c:{c["color"]}"><span class="ic ic3"><picture><source srcset="/assets/ic3d/{c["id"]}.webp?v=2" type="image/webp"><img class="eki ek3 eki-l a3-{c["id"]}" src="/assets/ic3d/{c["id"]}.png?v=2" alt="" width="150" height="150"></picture></span><div><b>{e(c["name"]["fa"])}</b><small>{meta["by_category"].get(c["id"],0)}</small></div></a>'
+            f'<a class="tile" href="/categories/{c["id"]}/" style="--c:{c["color"]}"><span class="ic ic3"><picture><source srcset="/assets/ic3d/{c["id"]}.webp?v=2" type="image/webp"><img class="eki ek3 eki-l a3-{c["id"]}" src="/assets/ic3d/{c["id"]}.png?v=2" alt="" width="150" height="150"></picture></span><div><b{tl_attrs({k: c["name"].get(k, "") for k in ("ckb", "en")})}>{e(c["name"]["fa"])}</b><small>{meta["by_category"].get(c["id"],0)}</small></div></a>'
             for c in meta.get("categories", []) if meta.get("by_category", {}).get(c["id"])) + "</div>",
-        '<div class="wrap" id="out"></div>': '<div class="wrap" id="out"><ul class="list">' + "".join(post_li(p) for p in good[:40]) + '</ul><p><a href="/sitemap.xml">همهٔ مطالب</a></p></div>',
+        '<div class="wrap" id="out"></div>': '<div class="wrap" id="out"><ul class="list">' + "".join(post_li(p) for p in good[:40]) + '</ul><p><a href="/sitemap.xml"' + tl_attrs({"ckb": "هەموو بابەتەکان", "ar": "جميع المقالات", "en": "All posts"}) + '>همهٔ مطالب</a></p></div>',
     }
     # Each placeholder is "<tag ...>default</tag>". The committed index.html once kept a filled copy, so a plain
     # string replace found nothing and the no-JS snapshot (what crawlers, link previews and reviewers read) froze

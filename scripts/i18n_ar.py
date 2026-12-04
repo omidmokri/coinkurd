@@ -481,6 +481,7 @@ TAG = f'<script src="/assets/ar.js?v={VER}" defer></script>'
 
 
 NOAR = re.compile(r"<html[^>]*\sdata-noar")    # a page in another language of its own (/market/<code>/): no Arabic layer
+LPCOPY = re.compile(r"<html[^>]*\sdata-lp=")   # a page copy at /<code>/… (build_lang_pages): its text is already translated, never a source string
 
 
 def inject(path):
@@ -515,7 +516,8 @@ def main():
             continue
         try:
             with open(path, encoding="utf-8") as fh:
-                if NOAR.search(fh.read(800)):          # not English: nothing to put in the Arabic dictionaries
+                _h = fh.read(800)
+                if NOAR.search(_h) or LPCOPY.search(_h):          # not English: nothing to put in the Arabic dictionaries
                     continue
         except OSError:
             continue
