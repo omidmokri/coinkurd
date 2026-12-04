@@ -58,9 +58,8 @@
   }
 
   /* ---------------------------------------------------------------- names, symbols and digits */
-  /* PREVIEW (until approved): the real dollar (USN) and tether's own name and logo for the plain pairs show only with
-     ?mshell=1 (assets/pro/mshell.js keeps it in this browser); everyone else sees the picker as before */
-  function pv() { try { return localStorage.getItem('ek_mshell') === '1' || /[?&]mshell=1/.test(location.search); } catch (e) { return false; } }
+  /* the real dollar (USN) and tether's own name and logo for the plain pairs: approved Dec 4 2026 (on for everyone) */
+  function pv() { return true; }
   var DN = {}, SY = {};
   function name(code, lang) {
     lang = lang || LANG;
