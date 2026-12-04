@@ -74,7 +74,7 @@
     cell.render(i); cell.legend(); showBar(cell);
     var r = cell.chart.timeScale().getVisibleLogicalRange(), w = r ? r.to - r.from : 120, li = cell.xform && cell.xform() ? cell.disp.length - 1 : i;
     cell.chart.timeScale().setVisibleLogicalRange({ from: li - w * 0.75, to: li + w * 0.25 });
-    if (!follower && SYNC) {                                         /* every other chart follows this one's clock */
+    if (!follower && SYNC && !cell.blind) {                          /* every other chart follows this one's clock (not in a blind challenge: their dates would give it away) */
       var now = nowOf(cell);
       others(cell).forEach(function (c) {
         if (!c.bars.length) return;
@@ -94,13 +94,14 @@
     R.i++;
     if (P.bt && !R.follower) P.bt.onBar(cell, cell.bars[R.i]);
     var bars = cell.bars.slice(0, R.i + 1);
-    if (cell.xform && cell.xform()) { cell.render(R.i); cell.legendLast(); paint(cell); syncOthers(cell); return; }   /* bricks may come several at once */
+    if (cell.xform && cell.xform()) { cell.render(R.i); cell.legendLast(); paint(cell); syncOthers(cell); blindEnd(cell); return; }   /* bricks may come several at once */
     cell.disp = cell.toDisp(bars);
     var D = cell.disp, L = D.length;
     cell.main.update(cell.point(D[L - 1], D[L - 2]));
     cell.renderInds(false, true); cell.marks(); cell.legendLast(); cell.drawer.update(); cell.ovl.update();
-    paint(cell); syncOthers(cell);
+    paint(cell); syncOthers(cell); blindEnd(cell);
   }
+  function blindEnd(cell) { var R = cell.replay, b = cell.blind; if (R && b && !b.done && R.i >= b.i0 + b.n && P.blind) { pause(cell); P.blind.finish(cell); } }
   /* Replay intervals: step by a smaller timeframe, so the current bar is built the way it formed */
   function setIv(cell, iv) {
     var R = cell.replay; if (!R) return;
@@ -187,8 +188,10 @@
     var R = cell.replay; if (R) clearInterval(R.timer);
     if (R && !R.follower) others(cell).forEach(function (c) { if (c.replay && c.replay.follower) stop(c, true); });
     if (P.bt) P.bt.clear(cell);
+    var wasBlind = !!cell.blind; if (wasBlind && P.blind) P.blind.end(cell);
     cell.replay = null; var b = bar(cell); if (b) b.remove();
     if (cell.feed) { cell.bars = cell.feed.bars.slice(); cell.render(); cell.fit(); }
+    if (wasBlind) { cell.applyPrec(); if (A.wm) A.wm(cell); }
     cell.legend(); A.emit('replay', cell);
   }
   /* practice trading: the account (balance, size, leverage, fees, stops, orders) lives in backtest.js */
@@ -208,32 +211,32 @@
     }
     b.classList.remove('pm-follow');
     if (!R) {
-      b.innerHTML = '<span class="pm-rept">' + esc(T('pickStart')) + '</span><button type="button" class="pm-rb" data-a="first">⏮ ' + esc(T('firstBar')) + '</button><button type="button" class="pm-rb" data-a="rand">🎲 ' + esc(T('random')) + '</button><button type="button" class="pm-rb" data-a="date">' + ic('cal') + ' ' + esc(T('date')) + '</button><button type="button" class="pm-rb" data-a="x">' + ic('x') + '</button>';
+      b.innerHTML = '<span class="pm-rept">' + esc(T('pickStart')) + '</span><button type="button" class="pm-rb" data-a="first">⏮ ' + esc(T('firstBar')) + '</button><button type="button" class="pm-rb" data-a="rand">🎲 ' + esc(T('random')) + '</button>' + (P.blind ? '<button type="button" class="pm-rb pm-rblind" data-a="blind" title="' + esc(T('blindT')) + '">🙈 ' + esc(T('blind')) + '</button>' : '') + '<button type="button" class="pm-rb" data-a="date">' + ic('cal') + ' ' + esc(T('date')) + '</button><button type="button" class="pm-rb" data-a="x">' + ic('x') + '</button>';
     } else {
       var cur = cell.bars[R.i], p = price(cell), ac = R.acct, q = ac && ac.pos, multi = A.cells().length > 1;
       var tShow = R.sub && R.k >= 0 ? R.sub[R.k].t : cur.t, ntr = ac ? ac.trades.length : 0;
       var upnl = q ? q.qty * (p - q.entry) * q.side : 0, upct = q ? upnl / q.margin * 100 : 0, eq = ac ? ac.equity(p) : 0, net = ac ? eq - ac.start : 0;
-      var wins = ac ? ac.trades.filter(function (t) { return t.pnl > 0; }).length : 0;
-      b.innerHTML = '<button type="button" class="pm-rb" data-a="pick" title="' + esc(T('newStart')) + '">✂</button>' +
+      var wins = ac ? ac.trades.filter(function (t) { return t.pnl > 0; }).length : 0, BL = cell.blind;
+      b.innerHTML = (BL ? '' : '<button type="button" class="pm-rb" data-a="pick" title="' + esc(T('newStart')) + '">✂</button>') +
         '<button type="button" class="pm-rb" data-a="back" title="' + esc(T('stepBack')) + '">' + ic('back') + '</button>' +
         '<button type="button" class="pm-rb pm-rplay" data-a="play" title="' + esc(T(R.play ? 'pause' : 'play')) + '">' + ic(R.play ? 'pause' : 'play') + '</button>' +
         '<button type="button" class="pm-rb" data-a="fwd" title="' + esc(T('stepFwd')) + '">' + ic('step') + '</button>' +
         '<button type="button" class="pm-rb" data-a="spd" title="' + esc(T('speed')) + '">' + SPEEDS[R.speed][1] + '</button>' +
-        '<button type="button" class="pm-rb' + (R.iv ? ' on' : '') + '" data-a="iv" title="' + esc(T('repIv')) + '">⏱ ' + esc(R.iv ? A.tfLabel(R.iv) : T('ivBar')) + '</button>' +
-        (multi ? '<button type="button" class="pm-rb' + (SYNC ? ' on' : '') + '" data-a="sync" title="' + esc(T('repSync')) + '">🔗</button>' : '') +
-        '<span class="pm-rept">' + esc(A.fmtT(tShow)) + '</span>' +
+        (BL ? '' : '<button type="button" class="pm-rb' + (R.iv ? ' on' : '') + '" data-a="iv" title="' + esc(T('repIv')) + '">⏱ ' + esc(R.iv ? A.tfLabel(R.iv) : T('ivBar')) + '</button>') +
+        (multi && !BL ? '<button type="button" class="pm-rb' + (SYNC ? ' on' : '') + '" data-a="sync" title="' + esc(T('repSync')) + '">🔗</button>' : '') +
+        (BL ? '<span class="pm-rept pm-blbar">🙈 ' + esc(T('blBar', { i: Math.max(0, Math.min(BL.n, R.i - BL.i0)), n: BL.n })) + '</span>' : '<span class="pm-rept">' + esc(A.fmtT(tShow)) + '</span>') +
         '<button type="button" class="pm-rb buy" data-a="buy">' + esc(T('buy')) + '</button><button type="button" class="pm-rb sell" data-a="sell">' + esc(T('sell')) + '</button>' +
         '<button type="button" class="pm-rb" data-a="order" title="' + esc(T('newOrder')) + '">' + esc(T('orderShort')) + '</button>' +
         (q ? '<button type="button" class="pm-rb" data-a="close">' + esc(T('closePos')) + '</button><button type="button" class="pm-rb" data-a="stops" title="' + esc(T('slTp')) + '">SL/TP</button><span class="pm-pnl ' + (upnl >= 0 ? 'up' : 'dn') + '">' + (q.side > 0 ? '▲' : '▼') + (q.lev > 1 ? ' ' + q.lev + '×' : '') + ' ' + (upct >= 0 ? '+' : '') + upct.toFixed(2) + '%</span>' : '') +
         (ac && ac.orders.length ? '<button type="button" class="pm-rb" data-a="cancel" title="' + esc(T('cancelOrders')) + '">✕ ' + ac.orders.length + '</button>' : '') +
-        (ac ? '<button type="button" class="pm-rb" data-a="stats" title="' + esc(T('btReport')) + '">' + esc(T('trades')) + ' ' + ntr + (ntr ? ' · ' + Math.round(wins / ntr * 100) + '%' : '') + ' · <b class="' + (net >= 0 ? 'up' : 'dn') + '">' + P.bt.pct(net / ac.start * 100) + '</b></button>' : '') +
-        '<button type="button" class="pm-rb" data-a="acct" title="' + esc(T('btSettings')) + '">⚙</button>' +
+        (ac ? '<button type="button" class="pm-rb" data-a="' + (BL ? 'reveal' : 'stats') + '" title="' + esc(T(BL ? 'blReveal' : 'btReport')) + '">' + esc(T('trades')) + ' ' + ntr + (ntr ? ' · ' + Math.round(wins / ntr * 100) + '%' : '') + ' · <b class="' + (net >= 0 ? 'up' : 'dn') + '">' + P.bt.pct(net / ac.start * 100) + '</b></button>' : '') +
+        (BL ? '<button type="button" class="pm-rb pm-rblind" data-a="reveal">' + esc(T('blReveal')) + '</button>' : '<button type="button" class="pm-rb" data-a="acct" title="' + esc(T('btSettings')) + '">⚙</button>') +
         '<button type="button" class="pm-rb" data-a="x" title="' + esc(T('exitReplay')) + '">' + ic('x') + '</button>';
     }
     $$('[data-a]', b).forEach(function (x) {
       x.onclick = function (e) {
         e.stopPropagation(); var a = x.getAttribute('data-a');
-        if (a === 'x') stop(cell); if (a === 'rand') randomStart(cell); if (a === 'date') dateStart(cell); if (a === 'first') firstStart(cell);
+        if (a === 'x') stop(cell); if (a === 'rand') randomStart(cell); if (a === 'blind' && P.blind) P.blind.start(cell); if (a === 'reveal' && P.blind) { pause(cell); P.blind.finish(cell); } if (a === 'date') dateStart(cell); if (a === 'first') firstStart(cell);
         if (a === 'iv') ivMenu(cell, x);
         if (a === 'sync') { SYNC = !SYNC; P.store.set('ek_pro_rsync', SYNC); if (SYNC) begin(cell, cell.bars, cell.replay.i, cell.replay.more); else others(cell).forEach(function (c) { if (c.replay && c.replay.follower) stop(c, true); }); paint(cell); }
         if (a === 'pick') { pause(cell); var keep = cell.replay && cell.replay.acct; stop(cell, true); cell._keepAcct = keep || null; pick(cell); }
@@ -292,5 +295,5 @@
   };
   A.on('replay', function () { var b = $('#pm-rep'); if (b) b.classList.toggle('on', !!(A.active() && (A.active().replay || A.active().picking))); });
   A.on('active', function () { var b = $('#pm-rep'); if (b) b.classList.toggle('on', !!(A.active() && (A.active().replay || A.active().picking))); });
-  P._replay = { begin: begin, step: step, open: open, close: close, SPEEDS: SPEEDS, setIv: setIv, firstStart: firstStart, sync: function (v) { SYNC = !!v; } };   /* for the tests */
+  P._replay = { begin: begin, step: step, pause: pause, stop: stop, open: open, close: close, SPEEDS: SPEEDS, setIv: setIv, firstStart: firstStart, sync: function (v) { SYNC = !!v; } };   /* for the tests */
 })();
