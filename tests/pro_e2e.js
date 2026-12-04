@@ -2509,10 +2509,10 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     const s1 = await page.evaluate(() => {
       const c = PRO.app.cells()[0], b = c.blind, R = c.replay, l1 = c.el.querySelector('.pm-l1').textContent, rb = document.querySelector('.pm-repbar'), rr = rb.getBoundingClientRect();
       return { l1, sym: b.sym, i0: b.i0, i: R.i, c0: c.bars[b.i0].c, ts: c.chart.options().timeScale.visible, bar: rb.textContent, hasDate: /20\d\d/.test(rb.textContent), fits: rr.left >= 0 && rr.right <= innerWidth + 1,
-        ratio: c.bars[b.i0 + 3].c / c.bars[b.i0].c, real: b.real[b.i0 + 3].c / b.real[b.i0].c, sync: !!rb.querySelector('[data-a="sync"],[data-a="iv"],[data-a="pick"]') };
+        ratio: c.bars[b.i0 + 3].c / c.bars[b.i0].c, real: b.real[b.i0 + 3].c / b.real[b.i0].c, sync: !!rb.querySelector('[data-a="sync"],[data-a="iv"],[data-a="pick"]'), top: (document.querySelector('#pm-sym') || {}).textContent || '', topOff: !!(document.querySelector('#pm-sym') || {}).disabled && [...document.querySelectorAll('#pm-tfs button')].every(b => b.disabled) };
     });
     ok(`${tag}: the challenge hides the coin, the dates and the price level (start = 100) and keeps the real percent moves`,
-      on && !/SOL|BTC/.test(s1.l1) && /🙈/.test(s1.l1) && s1.ts === false && Math.abs(s1.c0 - 100) < 1e-9 && Math.abs(s1.ratio - s1.real) < 1e-12 && !s1.hasDate && !s1.sync && s1.i === s1.i0, JSON.stringify(s1));
+      on && !/SOL|BTC/.test(s1.l1) && /🙈/.test(s1.l1) && s1.ts === false && Math.abs(s1.c0 - 100) < 1e-9 && Math.abs(s1.ratio - s1.real) < 1e-12 && !s1.hasDate && !s1.sync && s1.i === s1.i0 && !/SOL|BTC/.test(s1.top) && s1.topOff, JSON.stringify(s1));
     ok(`${tag}: the replay bar fits the screen`, s1.fits, JSON.stringify(s1));
     await shot(page, `91_blind_${lang}_${vw}`);
     await page.click('.pm-repbar [data-a="buy"]');

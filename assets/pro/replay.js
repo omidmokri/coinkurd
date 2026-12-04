@@ -191,7 +191,7 @@
     var wasBlind = !!cell.blind; if (wasBlind && P.blind) P.blind.end(cell);
     cell.replay = null; var b = bar(cell); if (b) b.remove();
     if (cell.feed) { cell.bars = cell.feed.bars.slice(); cell.render(); cell.fit(); }
-    if (wasBlind) { cell.applyPrec(); if (A.wm) A.wm(cell); }
+    if (wasBlind) { cell.applyPrec(); if (A.wm) A.wm(cell); if (A.paintTop) A.paintTop(); }
     cell.legend(); A.emit('replay', cell);
   }
   /* practice trading: the account (balance, size, leverage, fees, stops, orders) lives in backtest.js */
