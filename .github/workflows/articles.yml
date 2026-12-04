@@ -76,7 +76,7 @@ concurrency:
 jobs:
   articles:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 58
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -85,7 +85,11 @@ jobs:
 
       - name: Write the articles (preview)
         if: inputs.mode == 'preview'
-        run: python scripts/articles.py --count "${{ inputs.count || '1' }}" --out /tmp/articles-preview
+        timeout-minutes: 44
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/articles-preview
+          python scripts/articles.py --count "${{ inputs.count || '1' }}" --out /tmp/articles-preview 2>&1 | tee /tmp/articles-preview/run.log
 
       - name: Build the preview pages and take their pictures (desktop and phone, fa / ckb / en)
         if: inputs.mode != 'live' && always()
