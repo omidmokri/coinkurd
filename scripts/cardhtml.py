@@ -416,6 +416,8 @@ h1{position:absolute;right:0;left:0;top:190px;font-weight:900;font-size:84px;lin
 # ── 4. story: the market chart is the picture ──────────────────────────────────────────────────────────────────────
 
 def t_story(c, mk, rnd):
+    if topic_coin(c) != "BTC":                 # the only 48h series we hold is Bitcoin's: no wrong chart under another coin
+        return None
     row = _row(mk, "BTC")
     sp = _spark(mk.get("series"), 1080, 470, pad=70)
     if not (row and sp):
@@ -436,7 +438,7 @@ h1{{margin-top:44px;font-weight:900;font-size:64px;line-height:1.28;max-height:2
 .chart{{position:absolute;left:0;top:540px;width:1080px;height:470px}}
 .gridl{{position:absolute;left:0;top:520px;width:1080px;height:470px;background-image:radial-gradient(rgba(255,255,255,.12) 1.3px,transparent 1.5px);background-size:40px 40px;
  -webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}}
-.call{{position:absolute;direction:ltr;padding:16px 22px;border-radius:22px;background:rgba(8,14,30,.85);box-shadow:inset 0 0 0 1px {lc}66,0 20px 50px -10px {lc}55;
+.call{{position:absolute;direction:ltr;width:300px;text-align:right;padding:16px 24px;border-radius:22px;background:rgba(8,14,30,.85);box-shadow:inset 0 0 0 1px {lc}66,0 20px 50px -10px {lc}55;
  backdrop-filter:blur(8px)}}
 .call .p{{font-weight:700;font-size:40px}}
 .call .s{{font-weight:700;font-size:20px;opacity:.6}}
@@ -450,8 +452,10 @@ h1{{margin-top:44px;font-weight:900;font-size:64px;line-height:1.28;max-height:2
 .n span{{display:block;font-weight:500;font-size:21px;line-height:1.45;color:rgba(255,255,255,.65);margin-top:8px;max-height:62px;overflow:hidden}}
 .foot{{position:absolute;left:0;right:0;bottom:0;justify-content:space-between;font-size:22px;color:rgba(255,255,255,.55);font-weight:500}}
 """
-    cx = min(max(lx - 290, 40), 1080 - 300)
-    cy = 520 + ly - 150 if ly > 200 else 520 + ly + 44
+    cx = 1080 - 56 - 300                        # the callout sits in the empty corner, a dashed leader goes to the dot
+    low = ly > 235
+    cy = 540 + 20 if low else 540 + 470 - 140
+    lead_y1, lead_y2 = (cy + 118 - 540, ly - 30) if low else (ly + 30, cy - 540)
     nums = ""
     for n, cap in figs:
         a, u = _num_split(n)
@@ -464,6 +468,7 @@ h1{{margin-top:44px;font-weight:900;font-size:64px;line-height:1.28;max-height:2
  <filter id="g"><feGaussianBlur stdDeviation="8"/></filter></defs>
  <path d="{area}" fill="url(#a)"/><path d="{d}" fill="none" stroke="url(#l)" stroke-width="12" opacity=".45" filter="url(#g)"/>
  <path d="{d}" fill="none" stroke="url(#l)" stroke-width="5" stroke-linecap="round"/>
+ <line x1="{lx}" x2="{lx}" y1="{lead_y1}" y2="{lead_y2}" stroke="{lc}" stroke-width="2" stroke-dasharray="4 7" opacity=".8"/>
  <circle cx="{lx}" cy="{ly}" r="26" fill="{lc}" opacity=".18"/><circle cx="{lx}" cy="{ly}" r="12" fill="#fff"/></svg>
 <div class="grain"></div>
 <div class="wrap">
@@ -542,16 +547,17 @@ def t_insight(c, mk, rnd):
     p1, p2, p3 = rnd.choice(INS_PAL)
     figs = _figs(c, 2)
     css = f"""
-body{{background:#0b0814;color:#fff}}
-.au{{position:absolute;inset:-200px;filter:blur(90px);opacity:.9;background:
- radial-gradient(520px 420px at 20% 22%,{p1},transparent 70%),
- radial-gradient(560px 460px at 85% 30%,{p2},transparent 70%),
- radial-gradient(520px 420px at 60% 95%,{p3}aa,transparent 70%)}}
+body{{background:#120a22;color:#fff}}
+.au{{position:absolute;inset:-160px;filter:blur(70px);background:
+ radial-gradient(620px 520px at 22% 28%,{p1},transparent 68%),
+ radial-gradient(640px 560px at 84% 42%,{p2},transparent 68%),
+ radial-gradient(620px 500px at 46% 88%,{p3},transparent 70%),
+ radial-gradient(500px 400px at 70% 8%,{p2}aa,transparent 70%)}}
 .wrap{{position:absolute;inset:56px 56px 48px}}
 .top{{justify-content:space-between}}
 .badge{{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);backdrop-filter:blur(10px)}}
 .glass{{position:absolute;left:0;right:0;top:170px;bottom:96px;border-radius:48px;padding:64px 60px 52px;
- background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.06));backdrop-filter:blur(30px) saturate(140%);
+ background:linear-gradient(160deg,rgba(255,255,255,.26),rgba(255,255,255,.08));backdrop-filter:blur(40px) saturate(160%);
  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28),inset 0 2px 0 rgba(255,255,255,.4),0 50px 100px -40px rgba(0,0,0,.6);display:flex;flex-direction:column}}
 .mark{{width:110px;height:84px}}
 .lab{{font-weight:800;font-size:25px;color:rgba(255,255,255,.8);margin-top:10px}}
