@@ -11,7 +11,7 @@
   /* a world language (assets/i18n.js, localStorage ek_l) translates the English labels, so they show in English here */
   /* … but only while the site itself is not switched to Persian or Kurdish: the page's own language wins over a saved one */
   function world() { try { var c = localStorage.getItem('ck_lang'); return !!localStorage.getItem('ek_l') && localStorage.getItem('ek_ar') !== '1' && c !== 'fa' && c !== 'ckb'; } catch (e) { return false; } }
-  function lang() { if (world()) return 'en'; var b = d.querySelector('#langs button.on'), l = (b && b.getAttribute('data-l')) || de.lang || 'fa'; if (l === 'ar') l = 'en'; return l === 'ckb' || l === 'en' ? l : 'fa'; }
+  function lang() { if (world() || de.classList.contains('ek-ar')) return 'en'; var b = d.querySelector('#langs button.on'), l = (b && b.getAttribute('data-l')) || de.lang || 'fa'; if (l === 'ar') l = 'en'; return l === 'ckb' || l === 'en' ? l : 'fa'; }
   function pick(fa, ckb, en) { return { fa: fa, ckb: ckb, en: en }[lang()]; }
   function tri(fa, ckb, en, tag, cls) {
     tag = tag || 'span';
