@@ -2124,7 +2124,7 @@
   var UNITS = ['USDT', 'USD'], TGJU = 'tgju', XAPI = 'exchange-api';                               /* (kept out of T(…): the strings test reads literals there as keys) */
   function curLabel(c) { return c === 'USD' ? 'USDT' : c === 'USN' ? 'USD' : c === 'IRT' ? T('toman') : c; }
   /* the plain USDT pairs read as tether, so that they are never taken for the US dollar (USN) */
-  function curName(c) { return c === 'USD' ? T('curTether') : P.fx.name(c); }
+  function curName(c) { return c === 'USD' && P.fx.pv() ? T('curTether') : P.fx.name(c); }
   function refName(src) { return src === 'ecb' ? 'ECB' : src === 'xapi' ? 'exchange-api' : src || ''; }
   function curDialog() {
     closeMenu();
@@ -2162,7 +2162,7 @@
     function codes() {
       var all = LT && LT.r ? Object.keys(LT.r).filter(function (k) { return /^[A-Z]{3}$/.test(k); }) : [], seen = {}, out = [];
       all.sort(function (a, b) { return P.fx.name(a).localeCompare(P.fx.name(b), LOCS[LANG] || 'en'); });
-      [P.fx.cur(), P.fx.defaultFor(LANG), 'USN', 'USD', 'IRT'].concat(all).forEach(function (k) { if (k && !seen[k]) { seen[k] = 1; out.push(k); } });
+      [P.fx.cur(), P.fx.defaultFor(LANG), P.fx.pv() ? 'USN' : '', 'USD', 'IRT'].concat(all).forEach(function (k) { if (k && !seen[k]) { seen[k] = 1; out.push(k); } });
       return out;
     }
     function draw() {

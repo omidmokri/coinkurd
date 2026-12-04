@@ -58,6 +58,9 @@
   }
 
   /* ---------------------------------------------------------------- names, symbols and digits */
+  /* PREVIEW (until approved): the real dollar (USN) and tether's own name and logo for the plain pairs show only with
+     ?mshell=1 (assets/pro/mshell.js keeps it in this browser); everyone else sees the picker as before */
+  function pv() { try { return localStorage.getItem('ek_mshell') === '1' || /[?&]mshell=1/.test(location.search); } catch (e) { return false; } }
   var DN = {}, SY = {};
   function name(code, lang) {
     lang = lang || LANG;
@@ -92,7 +95,7 @@
      multi-country francs and dollars (XOF, XAF, XCD, XPF) — they get a plain coin glyph instead */
   function flag(code) {
     if (code === 'EUR') return '/assets/pro/flags/eu.svg';
-    if (code === 'USD') return '/data/logos/USDT.png';                /* the plain USDT pairs: tether's own logo, not a flag */
+    if (code === 'USD' && pv()) return '/data/logos/USDT.png';                /* the plain USDT pairs: tether's own logo, not a flag */
     if (code === 'USN') return '/assets/pro/flags/us.svg';
     if (code === 'IRT') return '/assets/pro/flags/ir.svg';
     if (/^X/.test(code)) return '/assets/pro/ic/cur.svg';
@@ -210,6 +213,7 @@
     /* USD: Binance's USDT pairs, nothing converted */
     plain: function (code) { return (code || P.fx.cur()) === 'USD'; },
     /* the code a symbol ends with for this currency (BTC_EUR, BTC_USD): the real dollar's picker code USN is USD there */
+    pv: pv,
     sq: function (code) { return code === 'USN' ? 'USD' : code; },
     own: function (code) { var o = ST.own[code]; return o ? { v: o.v, per: o.per, at: o.at } : null; },
     ownVal: ownVal,
