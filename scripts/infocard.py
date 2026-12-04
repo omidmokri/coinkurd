@@ -777,6 +777,8 @@ def _logo(im, x, y, max_h):
 
 
 def _divider(t, im, y):
+    """owner, Dec 4: no separator lines anywhere ("این خطا رو کلا پاک کن"); the gap under the headline stays"""
+    return
     prim, sec = PALETTES[t["pal"]][:2]
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
@@ -1474,6 +1476,11 @@ def render(content, theme=None, hist=None, mk=None, kind="dossier"):
     if not hero and mk.get("rows"):
         b = mk["rows"][0]
         hero = (_price(b["price"]) + " دلار", "قیمت " + b["fa"] + " در بایننس")
+    im = _new_family(c, mk, hist) if theme is None else None    # a given theme means slides follow: keep one look
+    if im is not None:
+        buf = io.BytesIO()
+        im.convert("RGB").save(buf, "JPEG", quality=93, optimize=True, subsampling=0)
+        return buf.getvalue()
     lay = t.get("lay", "stack")
     try:
         im = _compose(t, c, mk, hero, lay)
@@ -1485,6 +1492,28 @@ def render(content, theme=None, hist=None, mk=None, kind="dossier"):
     buf = io.BytesIO()
     im.convert("RGB").save(buf, "JPEG", quality=93, optimize=True, subsampling=0)
     return buf.getvalue()
+
+
+def _new_family(c, mk, hist):
+    """the varied design families (cardstyles.py). Off until the owner approves the preview: CARD_STYLES=on turns
+    them on, and then the old dashboard stays in the mix as one family among seven."""
+    if os.environ.get("CARD_STYLES", "off").strip().lower() not in ("on", "1", "true"):
+        return None
+    try:
+        import cardstyles as CS
+        h = hist if hist is not None else {}
+        if h.get("fams", [])[-1:] != ["cyber"] and random.random() < 1 / 7:
+            h.setdefault("fams", []).append("cyber")
+            return None
+        im, fam = CS.draw(c, mk, h)
+        if im is not None:
+            log.info("card drawn in the %s family", fam)
+        return im
+    except TextError:
+        raise
+    except Exception as ex:                           # the old card is always there to fall back on
+        log.warning("new card families failed (%s) — using the dashboard card", ex)
+        return None
 
 
 def _compose(t, c, mk, hero, lay):
