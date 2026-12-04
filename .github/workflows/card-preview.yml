@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install playwright requests pillow
+      - run: pip install playwright requests beautifulsoup4 pillow arabic-reshaper python-bidi fonttools
       - env:
           CHROME: /usr/bin/google-chrome
         run: python scripts/card_preview.py out
