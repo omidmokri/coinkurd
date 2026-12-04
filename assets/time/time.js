@@ -65,7 +65,7 @@
     solar_age: ['سن شمسی', 'تەمەنی هەتاوی', 'Age (solar)'], greg_age: ['سن میلادی', 'تەمەنی زایینی', 'Age (Gregorian)'], lunar_age: ['سن قمری', 'تەمەنی مانگی', 'Age (lunar)'],
     lived: ['روزهای عمر', 'ڕۆژەکانی تەمەن', 'Days lived'], wlived: ['هفته‌های عمر', 'هەفتەکانی تەمەن', 'Weeks lived'],
     mlived: ['ماه‌های عمر', 'مانگەکانی تەمەن', 'Months lived'], hlived: ['ساعت‌های عمر (تقریبی)', 'کاتژمێرەکانی تەمەن (نزیکەیی)', 'Hours lived (about)'],
-    born_wd: ['روز تولد', 'ڕۆژی لەدایکبوون', 'Born on a'], born_in: ['تولد در سه تقویم', 'لەدایکبوون لە سێ ڕۆژژمێردا', 'Birth in three calendars'],
+    born_wd: ['روز تولد', 'ڕۆژی لەدایکبوون', 'Weekday of birth'], born_in: ['تولد در سه تقویم', 'لەدایکبوون لە سێ ڕۆژژمێردا', 'Birth in three calendars'],
     next_bd: ['تولد بعدی', 'ڕۆژی لەدایکبوونی داهاتوو', 'Next birthday'], bd_today: ['امروز تولد شماست!', 'ئەمڕۆ ڕۆژی لەدایکبوونتە!', 'Today is your birthday!'],
     turns: ['{1} ساله می‌شوید', 'دەبیتە {1} ساڵ', 'you turn {1}'], future: ['تاریخ تولد بعد از این تاریخ است.', 'ڕێکەوتی لەدایکبوون دوای ئەم ڕێکەوتەیە.', 'The birth date is after this date.'],
     older1: ['نفر اول بزرگ‌تر است', 'یەکەم کەس گەورەترە', 'The first person is older'], older2: ['نفر دوم بزرگ‌تر است', 'دووەم کەس گەورەترە', 'The second person is older'],
