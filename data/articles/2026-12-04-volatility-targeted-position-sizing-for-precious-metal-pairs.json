@@ -1,0 +1,742 @@
+{
+ "slug": "2026-12-04-volatility-targeted-position-sizing-for-precious-metal-pairs",
+ "date": "2026-12-04",
+ "created_at": "2026-12-04T18:29:56+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "GOLD",
+  "SILVER",
+  "DXY",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-03",
+   "close": 3770.9,
+   "chg_1d": 2.48,
+   "chg_1w": 6.65,
+   "chg_1m": -4.3,
+   "chg_1y": -10.66,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "SILVER",
+   "name": "Silver (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-03",
+   "close": 45.926,
+   "chg_1d": 3.82,
+   "chg_1w": 14.67,
+   "chg_1m": -7.38,
+   "chg_1y": -20.79,
+   "source": "COMEX silver futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SI%3DF/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-03",
+   "close": 105.04,
+   "chg_1d": 0.19,
+   "chg_1w": 1.32,
+   "chg_1m": 3.11,
+   "chg_1y": 5.72,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-02",
+   "close": 5.07,
+   "chg_1m": 0.13,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8,
+     7
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [],
+    [
+     7
+    ],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [],
+    [
+     11
+    ],
+    [
+     9
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "tip",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    7
+   ],
+   [
+    5,
+    6
+   ],
+   [],
+   [
+    11
+   ]
+  ],
+  "mistakes": [
+   [
+    11
+   ],
+   [
+    9
+   ]
+  ],
+  "terms": [
+   [
+    7
+   ],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [
+     {
+      "expr": "5.357 - 5.00",
+      "result": "0.36",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "3770.9 ÷ 45.926",
+      "result": "82.11",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "14.67 - 6.65",
+      "result": "8.02",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "3770.9 × 2.48 ÷ 100",
+      "result": "93.52",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "45.926 × 3.82 ÷ 100",
+      "result": "1.75",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1000 ÷ (3770.9 × 2.48 ÷ 100)",
+      "result": "10.69",
+      "given": {
+       "hypothetical risk budget (USD)": 1000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1000 ÷ (45.926 × 3.82 ÷ 100)",
+      "result": "570.00",
+      "given": {
+       "hypothetical risk budget (USD)": 1000.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Volatility-Targeted Position Sizing for Precious Metal Pairs",
+   "dek": "Learn how statistical cointegration and dynamic volatility targeting equalize risk across gold and silver ratio trades.",
+   "sections": [
+    {
+     "h": "Market Context: Decoupling of Precious Metals from Real Yields",
+     "t": [
+      "The United States economy unexpectedly shed 6,000 jobs in November 2026, falling far below market consensus expectations of an 86,000 job increase. Despite this contraction in payrolls, the unemployment rate edged down to 4%.",
+      "Following the labor release, Treasury yields moved lower across maturities. The 10-year Treasury note yield dipped to 5.00%, while the 30-year Treasury yield fell to 5.357%, leaving a spread of 0.36 percentage points between the two maturities.",
+      "Market-implied probabilities on Kalshi indicate a 95.1% likelihood of a 25 basis point rate hike at the December 9, 2026 Federal Reserve meeting. Simultaneously, the US Dollar index maintained strength at 105.04.",
+      "Precious metals registered substantial gains despite elevated dollar index levels. COMEX gold futures rose to 3770.9 following a weekly gain of 6.65%, while silver futures advanced to 45.926 after surging 14.67% over the week."
+     ]
+    },
+    {
+     "h": "The Theoretical Core: Cointegration and the Gold-Silver Ratio",
+     "t": [
+      "Cointegration describes a statistical property in econometrics where two or more non-stationary time series share a stable equilibrium relationship over long horizons. Although individual asset prices drift over time, a linear combination of co-integrated series yields a stationary spread that reverts toward its historical mean.",
+      "Gold and silver are popular investment commodities."
+     ]
+    },
+    {
+     "h": "Academic Evidence: Safe-Haven Regimes and Dynamic Betas",
+     "t": [
+      "Empirical research by Baur and Lucey (2010) establishes that gold acts as a stock hedge on average and serves as a safe haven during extreme equity market distress. However, the authors demonstrate that this safe-haven behavior is short-lived.",
+      "Further academic research on dynamic correlation models reveals that gold return correlations react to shifting economic regimes, showing positive correlation with increases in geopolitical risk indices.",
+      "In statistical arbitrage, empirical back-testing of cointegration pairs trading demonstrated that 32% of sample pairs finished in a net loss, with 94% of those losing trades directly attributed to a breakdown in structural cointegration.",
+      "A pre-selection study confirmed that metrics used to establish cointegrated pairs significantly affect excess returns and systematic risk exposure."
+     ]
+    },
+    {
+     "h": "Methodology: Volatility Targeting for Commodity Pairs",
+     "t": [
+      "Volatility targeting adjusts position sizing inversely to short-term price variance. This methodology scales trade legs based on dollar volatility rather than raw contract counts.",
+      "Step 1: Establish cointegration to identify long-run equilibrium relationships between time series variables.",
+      "Step 2: Measure single-day expected dollar movement for each metal by multiplying current settlement prices by recent daily percentage price change.",
+      "Step 3: Define an equal hypothetical risk budget in currency terms for both legs of the pair strategy.",
+      "Step 4: Divide the hypothetical risk budget by each asset's daily dollar move to derive balanced contract quantities."
+     ]
+    },
+    {
+     "h": "Worked Example: Calculating Position Sizes with Today's Figures",
+     "t": [
+      "Traders start by taking settlement figures to determine the gold-silver ratio. With gold at 3770.9 and silver at 45.926, dividing gold by silver yields a price ratio of 82.11.",
+      "Measuring weekly price changes shows silver gained 14.67% while gold gained 6.65%. Silver outpaced gold by 8.02 percentage points, widening the historical return spread.",
+      "Gold rose 2.48% on the single day, which equates to a daily dollar volatility move of 93.52 USD per ounce.",
+      "Silver rose 3.82% on the single day, generating a daily dollar volatility move of 1.75 USD per ounce.",
+      "Assuming a hypothetical risk budget of 1000 USD for the gold leg, dividing 1000 USD by the daily dollar move of 93.52 USD yields a target position of 10.69 ounces of gold.",
+      "Applying the identical hypothetical risk budget of 1000 USD to silver yields a target position of 570.00 ounces. Volatility targeting ensures both contract legs contribute equal daily dollar risk."
+     ]
+    },
+    {
+     "h": "Risk Management Checklist and Common Pitfalls",
+     "t": [
+      "Recalibrate daily dollar volatility values dynamically during macro events to prevent silver variance expansion from overexposing trade capital.",
+      "Empirical studies show cointegration breaks explain 94% of sample losses in pairs strategies.",
+      "Distinguish between brief safe-haven rallies and long-term equilibrium shifts. Research by Baur and Lucey (2010) highlights that safe-haven properties are temporary."
+     ]
+    }
+   ],
+   "checklist": [
+    "Verify stationarity of linear combinations of time series variables using cointegration tests.",
+    "Calculate daily dollar changes for both gold and silver using current prices and return percentages.",
+    "Equalize position sizing by assigning identical risk budgets to each asset leg.",
+    "A study evaluated a strategy using the standard deviation of cointegration long-term residuals."
+   ],
+   "mistakes": [
+    "Assuming historical cointegration remains permanent ignores potential cointegration breaks during testing periods.",
+    "Gold's safe haven property is short-lived."
+   ],
+   "terms": [
+    [
+     "Cointegration",
+     "A statistical property where multiple non-stationary time series variables share a long-run equilibrium relationship."
+    ],
+    [
+     "Safe Haven Asset",
+     "A security that is uncorrelated with stocks and bonds in a market crash."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "تعیین حجم موقعیت بر اساس هدف‌گذاری نوسان برای جفت‌های فلزات گرانبها",
+   "dek": "بیاموزید که چگونه هم‌انباشتگی آماری و هدف‌گذاری پویا بر روی نوسان، ریسک را در معاملات نسبت طلا به نقره متعادل می‌کنند.",
+   "sections": [
+    {
+     "h": "بستر بازار: واگرایی فلزات گرانبها از بازدهی واقعی",
+     "t": [
+      "اقتصاد ایالات متحده در نوامبر 2026 به‌طور غیرمنتظره‌ای 6,000 شغل را از دست داد که بسیار پایین‌تر از پیش‌بینی 86,000 شغلی اجماع بازار بود. با وجود این انقباض در لیست‌های حقوق و دستمزد، نرخ بیکاری به 4% کاهش یافت.",
+      "پس از انتشار آمار اشتغال، بازدهی اوراق قرضه خزانه در سررسیدهای مختلف کاهش یافت. بازدهی اوراق 10 ساله خزانه به 5.00% و بازدهی اوراق 30 ساله خزانه به 5.357% رسید که اسپردی برابر با 0.36 واحد درصد میان این دو سررسید ایجاد کرد.",
+      "احتمالات ضمنی بازار در Kalshi نشان‌دهنده احتمال 95.1% برای افزایش 25 واحد پایه‌ای نرخ بهره در نشست 9 دسامبر 2026 فدرال رزرو است. هم‌زمان، شاخص دلار آمریکا قدرت خود را در سطح 105.04 حفظ کرد.",
+      "فلزات گرانبها با وجود سطوح بالای شاخص دلار، سودهای قابل توجهی را ثبت کردند. معاملات آتی طلای COMEX پس از رشد هفتگی 6.65% به 3770.9 رسید، در حالی که معاملات آتی نقره پس از جهش 14.67% طی هفته، به 45.926 افزایش یافت."
+     ]
+    },
+    {
+     "h": "هسته نظری: هم‌انباشتگی و نسبت طلا به نقره",
+     "t": [
+      "هم‌انباشتگی (Cointegration) ویژگی آماری در اقتصادسنجی است که در آن دو یا چند سری زمانی غیرایستا، یک رابطه تعادلی پایدار را در افق‌های زمانی بلندمدت به اشتراک می‌گذارند. اگرچه قیمت دارایی‌های فردی در طول زمان دچار رانش (drift) می‌شود، ترکیب خطی از سری‌های هم‌انباشته، اسپرد ایستایی ایجاد می‌کند که به میانگین تاریخی خود بازمی‌گردد.",
+      "طلا و نقره کالاهای محبوب برای سرمایه‌گذاری هستند."
+     ]
+    },
+    {
+     "h": "شواهد آکادمیک: رژیم‌های پناهگاه امن و بتای پویا",
+     "t": [
+      "تحقیقات تجربی توسط Baur و Lucey (2010) نشان می‌دهد که طلا به‌طور متوسط به عنوان پوشش ریسک سهام عمل می‌کند و در طول بحران‌های شدید بازار سهام به عنوان یک پناهگاه امن (Safe Haven) به کار می‌رود. با این حال، نویسندگان اثبات می‌کنند که این رفتار پناهگاه امن کوتاه‌مدت است.",
+      "تحقیقات دانشگاهی بیشتر بر روی مدلهای همبستگی پویا نشان می‌دهد که همبستگی بازده طلا به تغییر رژیم‌های اقتصادی واکنش نشان می‌دهد و همبستگی مثبتی را با افزایش شاخص‌های ریسک ژئوپلیتیک بروز می‌دهد.",
+      "در آربیتراژ آماری، بک‌تست‌های تجربی معاملات جفت‌های هم‌انباشته نشان داد که 32% از جفت‌های نمونه با زیان خالص مواجه شدند که 94% از این معاملات زیان‌ده مستقیماً ناشی از شکست در هم‌انباشتگی ساختاری بود.",
+      "یک مطالعه پیش‌انتخاب تایید کرد که معیارهای مورد استفاده برای تعیین جفت‌های هم‌انباشته، تاثیر معناداری بر بازدهی مازاد و مواجهه با ریسک سیستماتیک دارند."
+     ]
+    },
+    {
+     "h": "روش‌شناسی: هدف‌گذاری نوسان برای جفت‌های کالا",
+     "t": [
+      "هدف‌گذاری نوسان (Volatility targeting) حجم موقعیت معاملاتی را به نسبت معکوس با واریانس قیمت کوتاه‌مدت تنظیم می‌کند. این روش‌شناسی، بازوهای معاملاتی را بر اساس نوسان دلاری مقیاس‌بندی می‌کند تا تعداد خام قراردادها.",
+      "گام 1: اثبات هم‌انباشتگی برای شناسایی روابط تعادلی بلندمدت بین متغیرهای سری زمانی.",
+      "گام 2: سنجش حرکت دلاری مورد انتظار تک‌روزه برای هر فلز با ضرب قیمت‌های تسویه فعلی در درصد تغییرات روزانه اخیر قیمت.",
+      "گام 3: تعریف یک بودجه ریسک فرضیشفاف و برابر به لحاظ ارزی برای هر دو بازوی استراتژی جفتی.",
+      "گام 4: تقسیم بودجه ریسک فرضی بر حرکت دلاری روزانه هر دارایی برای به دست آوردن تعداد قراردادهای متوازن."
+     ]
+    },
+    {
+     "h": "نمونه عملی: محاسبه حجم موقعیت با ارقام امروز",
+     "t": [
+      "معامله‌گران کار خود را با در نظر گرفتن ارقام تسویه برای تعیین نسبت طلا به نقره آغاز می‌کنند. با طلای 3770.9 و نقره 45.926، تقسیم قیمت طلا بر نقره نسبت قیمت 82.11 را به دست می‌دهد.",
+      "سنجش تغییرات هفتگی قیمت نشان می‌دهد نقره 14.67% رشد کرده در حالی که طلا 6.65% افزایش یافته است. رشد نقره 8.02 واحد درصد از طلا پیشی گرفت و اسپرد بازده تاریخی را تعریض کرد.",
+      "طلا در یک روز 2.48% رشد کرد که معادل حرکت نوسانی دلاری روزانه 93.52 USD در هر اونس است.",
+      "نقره در یک روز 3.82% رشد کرد که حرکت نوسانی دلاری روزانه 1.75 USD در هر اونس را ایجاد نمود.",
+      "با فرض بودجه ریسک فرضی 1000 USD برای بازوی طلا، تقسیم 1000 USD بر حرکت دلاری روزانه 93.52 USD موقعیت هدف 10.69 اونس طلا را به دست می‌دهد.",
+      "اعمال بودجه ریسک فرضی یکسان 1000 USD برای نقره، موقعیت هدف 570.00 اونس را نتیجه می‌دهد. هدف‌گذاری نوسان تضمین می‌کند که هر دو بازوی قراردادی، ریسک دلاری روزانه برابری را ایجاد کنند."
+     ]
+    },
+    {
+     "h": "چک‌لیست مدیریت ریسک و دام‌های رایج",
+     "t": [
+      "مقادیر نوسان دلاری روزانه را در طول رویدادهای کلان به‌طور پویا بازکالیبره کنید تا از در معرض ریسک قرار گرفتن بیش از حد سرمایه معاملاتی ناشی از گسترش واریانس نقره جلوگیری شود.",
+      "مطالعات تجربی نشان می‌دهند که شکست هم‌انباشتگی دلیل 94% از زیان‌های نمونه در استراتژی‌های جفتی است.",
+      "بین رالی‌های کوتاه‌مدت پناهگاه امن و تغییرات تعادلی بلندمدت تمایز قائل شوید. تحقیقات Baur و Lucey (2010) نشان می‌دهد که ویژگی‌های پناهگاه امن موقتی هستند."
+     ]
+    }
+   ],
+   "checklist": [
+    "ایستایی ترکیب‌های خطی متغیرهای سری زمانی را با استفاده از آزمون‌های هم‌انباشتگی تایید کنید.",
+    "تغییرات دلاری روزانه را برای هر دو فلز طلا و نقره با استفاده از قیمت‌های فعلی و درصدهای بازده محاسبه کنید.",
+    "حجم موقعیت را با اختصاص بودجه‌های ریسک یکسان به هر بازوی دارایی متعادل سازید.",
+    "یک مطالعه، استراتژی استفاده از انحراف معیار باقی‌مانده‌های بلندمدت هم‌انباشتگی را ارزیابی کرد."
+   ],
+   "mistakes": [
+    "فرض اینکه هم‌انباشتگی تاریخی دائمی باقی می‌ماند، شکست‌های احتمالی هم‌انباشتگی در طول دوره‌های آزمون را نادیده می‌گیرد.",
+    "ویژگی پناهگاه امن بودن طلا کوتاه‌مدت است."
+   ],
+   "terms": [
+    [
+     "Cointegration",
+     "یک ویژگی آماری که در آن چند متغیر سری زمانی غیرایستا یک رابطه تعادلی بلندمدت را به اشتراک می‌گذارند."
+    ],
+    [
+     "Safe Haven Asset",
+     "دارایی یا اوراق بهاداری که در زمان سقوط بازار، عدم همبستگی با سهام و اوراق قرضه دارد."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دیاریکردنی قەبارەی پۆزیشن بەپێی ئامانجگرتنی گۆڕانکاریی نرخ (Volatility) بۆ جووتە مەعادنە بەنرخەکان",
+   "dek": "فێربە چۆن کواینتەگرەیشنی ئاماریی و ئامانجگرتنی داینامیکیی گۆڕانکاریی نرخ، مەترسییەکان لە نێوان مامەڵەکانی ڕێژەی زێڕ و زیودا یەکسان دەکەنەوە.",
+   "sections": [
+    {
+     "h": "سیاقی بازاڕ: جیاوبوونەوەی مەعادنە بەنرخەکان لە داھاتی ڕاستەقینە (Real Yields)",
+     "t": [
+      "ئابووری ویلایەتە یەکگرتووەکان بە شێوەیەکی چاوەڕواننەکراو 6,000 دەرفەتی کاری لە مانگی تشرینی دووەمی 2026 لەدەستدا، کە زۆر لە خوار چاوەڕوانییەکانی بازاڕەوە بوو کە پێشبینی زیادبوونی 86,000 دەرفەتی کاری دەکرد. لەگەڵ ئەم داخرانە لە لیستی مووچەدا، ڕێژەی بێکاری کەمێک دابەزی بۆ 4%.",
+      "بەدوای بڵاوبوونەوەی داتاکانی بازاڕی کاردا، داھاتی پەڕەکانی خزێنە (Treasuries) لە سەرجەم ماوەی پێگەیشتنەکاندا دابەزی. داھاتی پەڕەی 10 ساڵەی خزێنە دابەزی بۆ 5.00%، لە کاتێکدا داھاتی پەڕەی 30 ساڵەی خزێنە دابەزی بۆ 5.357%، کە جیاوازی (Spread) 0.36 خاڵی سەدی لە نێوان ئەم دوو ماوەی پێگەیشتنەدا بەجێهێشت.",
+      "ئەگەرەکانی ناو بازاڕ لەسەر پلاتفۆرمی Kalshi ئاماژە بە ئەگەری 95.1% دەکەن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 9ی کانونی یەکەمی 2026ی ئەنجومەنی یەدەگی فیدراڵی (Federal Reserve). لە هەمان کاتدا، ئیندێکسی دۆلاری ئەمریکی هێزی خۆی پاراست لە ئاستی 105.04.",
+      "مەعادنە بەنرخەکان قازانجێکی بەرچاویان تۆمارکرد ڕێڕەوی بەرزبوونەوەی ئیندێکسی دۆلاریش. گرێبەستەکانی داهاتووی زێڕ لە COMEX بەرزبووەوە بۆ 3770.9 بەدوای دەستکەوتی هەفتانەی 6.65%، لە کاتێکدا گرێبەستەکانی داهاتووی زیو بەرزبووەوە بۆ 45.926 دوای ئەوەی لە ماوەی هەفتەکەدا 14.67% زیادی کرد."
+     ]
+    },
+    {
+     "h": "ناوۆکی تیۆری: کواینتەگرەیشن و ڕێژەی زێڕ-زیو",
+     "t": [
+      "کواینتەگرەیشن (Cointegration) تایبەتمەندییەکی ئامارییە لە ئابووریی ئاماریدا (Econometrics) کە تێیدا دوو یان زیاتر لە زنجیرەی کاتی ناستاسیۆنەر پەیوەندییەکی هاوسەنگی جێگیر لە ماوەی درێژخایەندا دەبەستن. ئەگەرچی نرخی سەرمایە سەربەخۆکان لە ماوەی کاتدا دەگۆڕێن، بەڵام پێکهاتەیەکی هێڵی لە زنجیرە کواینتەگرەیتکراوەکان بەرهەمێکی ستاسیۆنەر (Stationary Spread) دەدات کە دەگەڕێتەوە بەرەو ناوەندە مێژوویییەکەی خۆی.",
+      "زێڕ و زیو دوو کاڵای وەبەرهێنانی بەناوبانگن."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەکادیمی: ڕژێمەکانی پەناگەی ئارام و بێتای داینامیکی",
+     "t": [
+      "تۆژینەوەی ئەزموونی لەلایەن Baur و Lucey (2010) دەیسەلمێنێت کە زێڕ بە شێوەیەکی گشتی وەک پەرژینێک (Hedge) بۆ پشکەکان کاردەکات و لە کاتی قەیرانە توندەکانی بازاڕی پشکدا وەک پەناگەیەکی ئارام (Safe Haven) خزمەت دەکات. بەڵام نووسەران ئاماژە بەوە دەکەن کە ئەم ڕەفتاری پەناگەی ئارامە کاتییە و تەمەنی کورتە.",
+      "توێژینەوەی ئەکادیمی زیاتر لەسەر مۆدێلەکانی هاوبەستەیی داینامیکی (Dynamic Correlation) دەریدەخات کە هاوبەستەیی داھاتی زێڕ وەڵامی گۆڕانکاری لە ڕژێمە ئابوورییەکاندا دەداتەوە، و هاوبەستەیی ئەرێنی نیشان دەدات لەگەڵ زیابوونی ئیندێکسەکانی مەترسی جیۆپۆلیتیکی.",
+      "لە ئاربیتراژی ئاماریدا، باک-تێستکردنی ئەزموونی بۆ مامەڵەکردنی جووتەکانی کواینتەگرەیشن دەریخست کە 32%ی جووتەکانی نموونەکە بە زیانی پاک کۆتاییان پێهاتووە، کە 94%ی ئەو مامەڵە زیانبەخشانە ڕاستەوخۆ پەیوەست بوون بە تێکچوونی کواینتەگرەیشنی پێکهاتەیی.",
+      "توێژینەوەیەکی پێشوەختە بۆ هەڵبژاردن پشتڕاستی کردەوە کە ئەو پێوەرانەی بۆ دیاریکردنی جووتە کواینتەگرەیتکراوەکان بەکاردەهێنرێن، کاریگەرییەکی بەرچاویان لەسەر داھاتی زیادە (Excess Returns) و بەرکەوتنی مەترسی سیستەمی هەیە."
+     ]
+    },
+    {
+     "h": "میپۆدۆلۆژی: ئامانجگرتنی گۆڕانکاریی نرخ بۆ جووتە کاڵاکان",
+     "t": [
+      "ئامانجگرتنی گۆڕانکاریی نرخ (Volatility Targeting) قەبارەی پۆزیشن بە پێچەوانەی جیاوازیی نرخە کورتخایەنەکان ڕێکدەخات. ئەم مێتۆدۆلۆژییە قاچەکانی مامەڵەکە (Trade Legs) لەسەر بنەمای گۆڕانکاریی نرخ بە دۆلار دیاری دەکات نەک تەنها ژمارەی خاوی گرێبەستەکان.",
+      "هەنگاوی 1: چەسپاندنی کواینتەگرەیشن بۆ دەستنیشانکردنی پەیوەندییە هاوسەنگە درێژخایەنەکان لە نێوان گۆڕاوەکانی زنجیرەی کاتیدا.",
+      "هەنگاوی 2: پێوانی جووڵەی دۆلاری پێشبینیکراوی یەک ڕۆژە بۆ هر مەعدەنێک لە ڕێگەی لێکدانی نرخەکانی داخرانی ئێستا لەگەڵ ڕێژەی سەدیی گۆڕانکاریی ڕۆژانەی دوایین نرخدا.",
+      "هەنگاوی 3: پێناسەکردنی بودجەیەکی مەترسی خەیاڵیی یەکسان بە دراو بۆ هەردوو قاچی ستراتیژیی جووتەکە.",
+      "هەنگاوی 4: دابەشکردنی بودجەی مەترسی خەیاڵی بەسەر جووڵەی دۆلاری ڕۆژانەی هەر سەرمایەیەکدا بۆ بەدەستهێنانی بڕی هاوسەنگی گرێبەستەکان."
+     ]
+    },
+    {
+     "h": "نموونەی کرداری: ئەژمارکردنی قەبارەی پۆزیشنەکان بە ژمارەکانی ئەمڕۆ",
+     "t": [
+      "مامەڵەکاران بە وەرگرتنی ژمارەکانی داخران دەستپێدەکەن بۆ دیاریکردنی ڕێژەی زێڕ-زیو. لەگەڵ زێڕ لە 3770.9 و زیو لە 45.926، دابەشکردنی زێڕ بەسەر زیودا ڕێژەی نرخی 82.11 بەدەستەوە دەدات.",
+      "پێوانی گۆڕانکارییەکانی نرخی هەفتانە نیشانی دەدات کە زیو 14.67% زیادی کردووە لە کاتێکدا زێڕ 6.65% زیادی کردووە. زیو بە بڕی 8.02 خاڵی سەدی لە زێڕی بردەوە، کە جیاوازی داھاتی مێژوویی بەرفراوانتر کرد.",
+      "زێڕ بە بڕی 2.48% لە یەک ڕۆژدا بەرزبووەوە، کە یەکسانە بە جووڵەیەکی گۆڕانی نرخی دۆلاری ڕۆژانە بە بڕی 93.52 USD بۆ هەر ئۆنسەیەک.",
+      "زیو بە بڕی 3.82% لە یەک ڕۆژدا بەرزبووەوە، کە جووڵەیەکی گۆڕانی نرخی دۆلاری ڕۆژانەی 1.75 USD بۆ هەر ئۆنسەیەک دروستکرد.",
+      "بە گریمانەکردنی بودجەی مەترسی خەیاڵی 1000 USD بۆ قاچی زێڕ، دابەشکردنی 1000 USD بەسەر جووڵەی دۆلاری ڕۆژانەی 93.52 USD پۆزیشنی ئامانجکراوی 10.69 ئۆنسە زێڕ بەدەستەوە دەدات.",
+      "جێبەجێکردنی هەمان بودجەی مەترسی خەیاڵیی 1000 USD بۆ زیو پۆزیشنی ئامانجکراوی 570.00 ئۆنسە بەدەستەوە دەدات. ئامانجگرتنی گۆڕانکاریی نرخ دڵنیایی دەدات کە هەردوو قاچی گرێبەستەکە مەترسی دۆلاری ڕۆژانەی یەکسان دروست دەکەن."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی بەڕێوەبردنی مەترسی و هەڵە باوەکان",
+     "t": [
+      "نرخەکانی گۆڕانکاریی دۆلاری ڕۆژانە بە داینامیکیی لە کاتی ڕووداوە ماکرۆکاندا دووبارە ڕێکبخەرەوە بۆ ڕێگریپێکردن لە بەرفراوانبوونی جیاوازیی زیو لە زۆر بەکارهێنانی سەرمایەی مامەڵەکە.",
+      "توێژینەوە ئەزموونییەکان نیشان دەدەن کە تێکچوونی کواینتەگرەیشن هۆکاری 94%ی زیانەکانی نموونەکەیە لە ستراتیژییەکانی جووتەکاندا.",
+      "جیاکاری بکە لە نێوان بەرزبوونەوە کاتییەکانی پەناگەی ئارام و گۆڕانکارییە هاوسەنگە درێژخایەنەکان. توێژینەوەکەی Baur و Lucey (2010) جەخت لەوە دەکاتەوە کە تایبەتمەندییەکانی پەناگەی ئارام کاتیین."
+     ]
+    }
+   ],
+   "checklist": [
+    "ستاسیۆنەریی پێکهاتە هێڵییەکانی گۆڕاوەکانی زنجیرەی کاتی بەکارهێنانی تاقیکردنەوەکانی کواینتەگرەیشن پشتڕاستبکەرەوە.",
+    "گۆڕانکارییە دۆلارییە ڕۆژانەکان بۆ هەردوو زێڕ و زیو بەکارهێنانی نرخەکانی ئێستا و ڕێژەی سەدیی داھات ئەژماربکە.",
+    "قەبارەی پۆزیشنەکان یەکسانبکە بە تەرخانکردنی بودجەی مەترسیی هاوشێوە بۆ هەر قاچێکی سەرمایەکان.",
+    "توێژینەوەیەک هەڵسەنگاندنی بۆ ستراتیژییەک کرد کە لادانی پێوەریی (Standard Deviation) پاشماوە درێژخایەنەکانی کواینتەگرەیشنی بەکارهێنابوو."
+   ],
+   "mistakes": [
+    "گریمانەکردنی ئەوەی کواینتەگرەیشنی مێژوویی بە بەردەوامی دەمێنێتەوە، پشتگوێخستنی تێکچوونە ئەگەرییەکانی کواینتەگرەیشنە لە ماوەکانی تاقیکردنەوەدا.",
+    "تایبەتمەندی پەناگەی ئارامی زێڕ تەمەنی کورتە."
+   ],
+   "terms": [
+    [
+     "Cointegration",
+     "تایبەتمەندییەکی ئامارییە کە تێیدا چەندین گۆڕاوی زنجیرەی کاتی ناستاسیۆنەر پەیوەندییەکی هاوسەنگی درێژخایەن بەش دەکەن."
+    ],
+    [
+     "Safe Haven Asset",
+     "سەرمایەیەکە کە هیچ هاوبەستەییەکی (Correlation) لەگەڵ پشک و سەنەداتدا نییە لە کاتی داخرانی بازاڕدا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Labor market slams on brakes as jobs fell by 6,000 in November; unemployment at 4%",
+   "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-04",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-04T14:10: Labor market slams on brakes as jobs fell by 6,000 in November; unemployment at 4%. The article's own text: The new payroll numbers counter earlier signs of labor market stability, though the unemployment rate edged lower. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The U.S. economy unexpectedly shed jobs in November, countering signs of labor market stability ahead of a Federal Reserve meeting where the central bank is widely expected to raise interest rates, though the unemployment rate edged lower. Nonfarm payrolls dropped a seasonally adjusted 6,000 for the month, the Bureau of Labor Statistics reported Friday, falling far short of the Dow Jones consensus estimate of a gain of 86,000. October's payroll growth was revised lower to 144,000. The unemployment rate, which Fed officials focus on more closely when setting policy, moved down to 4%. The jobs numbers for September were revised sharply lower as well, and the three-month average for jobs now sits at just 47,000, or less than half what it was before the BLS released the new number and updated its counts for prior months. \"This was a shocking jobs report. It paints a much weaker picture of the job market in recent months,\" said Heather Long, chief economist at Navy Federal Credit Union. In another key measure for central bank policymakers,…",
+   "checked": {
+    "at": "2026-12-04T18:26:32+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Treasury yields move lower as investors await jobs data",
+   "url": "https://www.cnbc.com/2026/12/04/treasury-yields-bonds-fed.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-04",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-04T09:51: Treasury yields move lower as investors await jobs data. The article's own text: Treasury yields were lower on Friday as the economy unexpectedly lost 6,000 jobs in November. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Treasury yields moved lower on Friday after jobs unexpectedly fell in November ahead of the Federal Reserve's final interest rate decision of 2026 next week. The 10-year Treasury note yield — the main benchmark for mortgages, auto loans and credit card debt — dipped more than 7 basis points to 5.00%. The 2-year Treasury note yield, which closely tracks short-term Federal Reserve rate expectations, fell more than 8 basis points to 4.779%. The yield on longer-dated 30-year U.S. Treasurys — which often react to geopolitical events or macroeconomic trends — moved more than 6 basis points lower to 5.357%. One basis point equals 0.01%, or 1/100th of 1%, and yields and prices move inversely to one another. Nonfarm payrolls declined by a seasonally adjusted 6,000 in November, according to the Bureau of Labor Statistics. That was far short from the 86,000 increase expected by economists polled by Dow Jones. The unemployment rate moved down to 4%, versus the 4.1% consensus estimate. \"While today's labor data was a little disappointing, overall the market remains…",
+   "checked": {
+    "at": "2026-12-04T18:26:32+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-03",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 105.04 on 2026-12-03; change over 1 day: 0.19%; change over 1 week: 1.32%; change over 1 month: 3.11%; change over 1 year: 5.72%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-04T18:26:11+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-04",
+   "excerpt": "Fed funds target range 3.75–4.0%. Market-implied odds for the next meetings: [{\"date\": \"2026-12-09\", \"odds\": {\"hike 25bp\": 95.1, \"hold\": 2.5, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 56.7, \"hold\": 38.9, \"hike more than 25bp\": 2.5}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-04T18:26:31+00:00",
+    "status": 429
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-03",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3770.9 on 2026-12-03; change over 1 day: 2.48%; change over 1 week: 6.65%; change over 1 month: -4.3%; change over 1 year: -10.66%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-04T18:26:10+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Silver (ounce) — COMEX silver futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SI%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-03",
+   "excerpt": "Silver (ounce) (USD/oz), source COMEX silver futures · Yahoo Finance: daily close 45.926 on 2026-12-03; change over 1 day: 3.82%; change over 1 week: 14.67%; change over 1 month: -7.38%; change over 1 year: -20.79%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-04T18:26:10+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Cointegration",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cointegration",
+   "date": "2026-11-27",
+   "excerpt": "In econometrics, cointegration is a statistical property that describes a long-run equilibrium relationship among two or more time series variables, even if the individual series are non-stationary. In such cases, the variables may drift in the short run, but their linear combination is stationary, implying that they move together over time and remain bound by a stable equilibrium.",
+   "checked": {
+    "at": "2026-12-04T18:26:32+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Gold as an investment",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gold_as_an_investment",
+   "date": "2026-12-04",
+   "excerpt": "Gold, alongside platinum and silver, is highly popular among precious metals as an investment. Investors generally buy gold as a way of diversifying risk, especially through the use of futures contracts and derivatives. The gold market is subject to speculation and volatility as are other markets.",
+   "checked": {
+    "at": "2026-12-04T18:26:32+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Is Gold a Hedge or a Safe Haven? An Analysis of Stocks, Bonds and Gold",
+   "url": "https://doi.org/10.1111/j.1540-6288.2010.00244.x",
+   "publisher": "Financial Review",
+   "authors": [
+    "Dirk G. Baur",
+    "Brian M. Lucey"
+   ],
+   "date": "2010",
+   "cited_by": 3231,
+   "excerpt": "Is gold a hedge, defined as a security that is uncorrelated with stocks or bonds on average, or is it a safe haven, defined as a security that is uncorrelated with stocks and bonds in a market crash? We study constant and time‐varying relations between U.S., U.K. and German stock and bond returns and gold returns to investigate gold as a hedge and a safe haven. We find that gold is a hedge against stocks on average and a safe haven in extreme stock market conditions. A portfolio analysis further shows that the safe haven property is short‐lived.",
+   "checked": {
+    "at": "2026-12-04T18:26:33+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Geopolitical risk, economic policy uncertainty and asset returns in Chinese financial markets",
+   "url": "https://doi.org/10.1108/cfri-08-2020-0115",
+   "publisher": "China Finance Review International",
+   "authors": [
+    "Thomas Chi-Nan Chiang"
+   ],
+   "date": "2021",
+   "cited_by": 155,
+   "excerpt": "Purpose This paper investigates the impact of a change in economic policy uncertainty (ΔEPUt) and the absolute value of a change in geopolitical risk (|ΔGPRt|) on the returns of stocks, bonds and gold in the Chinese market. Design/methodology/approach The paper uses Engle's (2009) dynamic conditional correlation (DCC) model and Chiang's (1988) rolling correlation model to generate correlations of asset returns over time and analyzes their responses to (ΔEPUt) and |ΔGPRt|. Findings Evidence shows that stock-bond return correlations are negatively correlated to ΔEPUt , whereas stock-gold return correlations are positively related to the |ΔGPRt|, but negatively correlated with ΔEPUt. This study finds evidence that stock returns are adversely related to the risk/uncertainty measured by downside risk, ΔEPUt and |ΔGPRt| , whereas the bond return is positively related to a rise in ΔEPUt ; the gold return is positively correlated with a heightened |ΔGPRt| . Research limitations/implications The findings are based entirely on the data for China's asset markets; further research may expand this analysis to other emerging markets, depending on the availability of GPR indices. Practical implications Evidence suggests that the performance of the Chinese market differs from advanced markets. This study shows that gold is a safe haven and can be viewed as an asset to hedge against policy…",
+   "checked": {
+    "at": "2026-12-04T18:26:33+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Pairs trading strategies in a cointegration framework: back-tested on CFD and optimized by profit factor",
+   "url": "https://doi.org/10.1080/00036846.2018.1545080",
+   "publisher": "Applied Economics",
+   "authors": [
+    "Zhe Huang",
+    "Franck Martin"
+   ],
+   "date": "2018",
+   "cited_by": 24,
+   "excerpt": "Statistical arbitrage is based on pairs trading of mean-reverting returns. We used cointegration approach and ECM-DCC-GARCH to construct 98 pairs of 152 stocks of 3 currencies. Stocks trading is done by Contract for Difference (CFD), a financial derivative product which facilitates short selling and provides a leverage up to 25 times. To measure the performance of a leveraged strategy, we introduced the profit factor which is the annualized return rate per unit risk. And the historical risk is measured by maximum drawdown. We compared three main strategies: percentage, standard deviation of cointegration long-term residuals and Bollinger Bands (dynamic standard deviation), with and without double confirmation of short-term standard deviation modelled by ECM-DCC-GARCH. Each of the three main strategies is optimized by two optimizers: absolute profit and profit factor. The optimization period goes from 2012–01-01 to 2014–12-31, and validation period is from 2015–01-01 to 2016–06-01. Our results showed that the USD Bollinger Bands strategy without double confirmation and optimized by profit factor, outperformed other strategies and provided the highest annualized return rate per unit risk; 32% of our sample pairs ended up in loss, and 94% of which are explained by a cointegration break during the testing period.",
+   "checked": {
+    "at": "2026-12-04T18:26:33+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Pre-selection in cointegration-based pairs trading",
+   "url": "https://doi.org/10.1007/s10260-023-00702-4",
+   "publisher": "Statistical Methods & Applications",
+   "authors": [
+    "Marianna Brunetti",
+    "Roberta De Luca"
+   ],
+   "date": "2023",
+   "cited_by": 14,
+   "excerpt": "The paper compares the final profitability of a cointegration-based pairs trading strategy when pairs of stocks are pre-selected by means of seven different measures. Some of the measures considered have been extensively used in the pairs trading literature, while others represent a novelty in this type of application. We find that pre-selection matters, since the excess returns remarkably vary, in terms of both average and variability, depending on the metrics used. Differences in profitability by pre-selection metrics are retrieved even after considering commissions and cut rules, market impact, a stricter definition of the Spread reversion to the equilibrium and alternative cointegration tests. Besides, the pairs trading profitability is found to be heterogeneous across the different pre-selection metrics also in terms of exposure to the systematic stock-market risk factors.",
+   "checked": {
+    "at": "2026-12-04T18:26:33+00:00",
+    "status": 302
+   },
+   "n": 12
+  }
+ ],
+ "words": 705,
+ "read_min": 3,
+ "check": {
+  "supported": 19,
+  "partial": 13,
+  "unsupported": 3,
+  "unchecked": 0,
+  "numbers": 0
+ },
+ "models": {
+  "gemini-3.6-flash": 12
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}

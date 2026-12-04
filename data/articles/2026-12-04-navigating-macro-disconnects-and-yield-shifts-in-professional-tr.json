@@ -1,0 +1,820 @@
+{
+ "slug": "2026-12-04-navigating-macro-disconnects-and-yield-shifts-in-professional-tr",
+ "date": "2026-12-04",
+ "created_at": "2026-12-04T18:25:51+00:00",
+ "cat": "macro",
+ "level": "intermediate",
+ "markets": [
+  "US10Y",
+  "SPX",
+  "DXY",
+  "GOLD",
+  "EURUSD"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-03",
+   "close": 3770.9,
+   "chg_1d": 2.48,
+   "chg_1w": 6.65,
+   "chg_1m": -4.3,
+   "chg_1y": -10.66,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-03",
+   "close": 7405.98,
+   "chg_1d": 0.06,
+   "chg_1w": 3.11,
+   "chg_1m": -2.15,
+   "chg_1y": 8.44,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-03",
+   "close": 105.04,
+   "chg_1d": 0.19,
+   "chg_1w": 1.32,
+   "chg_1m": 3.11,
+   "chg_1y": 5.72,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-03",
+   "close": 1.0827,
+   "chg_1d": -0.27,
+   "chg_1w": -1.35,
+   "chg_1m": -3.91,
+   "chg_1y": -7.1,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-02",
+   "close": 5.07,
+   "chg_1m": 0.13,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7,
+     8,
+     2
+    ]
+   ],
+   [
+    [],
+    [
+     9,
+     10
+    ],
+    []
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     15,
+     16
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     4,
+     1,
+     2
+    ],
+    [
+     5
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li",
+    "tip",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    8
+   ],
+   []
+  ],
+  "mistakes": [],
+  "terms": [
+   [
+    17
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [
+     {
+      "expr": "165000 - 144000",
+      "result": "21000",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "90000 + 6000",
+      "result": "96000",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1.5 ÷ 100",
+      "result": "1500",
+      "given": {
+       "hypothetical account balance (USD)": 100000.0,
+       "risk per trade (%)": 1.5
+      }
+     },
+     {
+      "expr": "7405.98 × 1.2 ÷ 100",
+      "result": "88.87176",
+      "given": {
+       "stop-loss distance (%)": 1.2
+      }
+     },
+     {
+      "expr": "1500 ÷ 88.87176",
+      "result": "16.87825",
+      "given": {
+       "risk budget (USD)": 1500.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1500 ÷ 0.0050",
+      "result": "300000",
+      "given": {
+       "risk budget (USD)": 1500.0,
+       "stop-loss distance (pips)": 0.005
+      }
+     }
+    ],
+    [
+     {
+      "expr": "95.1 + 1.5",
+      "result": "96.6",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Navigating Macro Disconnects and Yield Shifts in Professional Trading Strategies",
+   "dek": "A technical guide on managing cross-asset correlation breakdowns and position sizing when economic growth indicators diverge from central bank policy expectations.",
+   "sections": [
+    {
+     "h": "Context Now: The November NFP Surprise and Sticky Yield Environment",
+     "t": [
+      "The United States labor market experienced an unexpected contraction in November 2026. Nonfarm payrolls dropped by 6,000 jobs during the month, falling far below economic forecasts. Polled economists by Bloomberg and Reuters had anticipated a gain of 90,000 jobs, while Dow Jones estimates had projected an increase of 86,000 jobs. Furthermore, payroll figures for October were revised down to 144,000 jobs from the previously reported 165,000 jobs, representing a downward revision of 21,000 jobs.",
+      "Heather Long, chief economist at Navy Federal Credit Union, noted that the report presents a weaker picture of the job market in recent months. The three-month average for job additions sits at 47,000 jobs, less than half what it was before the Bureau of Labor Statistics updated its counts. Despite the overall loss in employment—with the retail sector shedding 6,000 jobs—the unemployment rate edged lower from 4.1% in October to 4% in November. The average duration of unemployment stands at more than 27 weeks, compared with 23 weeks at this time last year.",
+      "Data from Kalshi pricing reflects a 95.1% probability that the Federal Reserve will implement a 25-basis-point interest rate hike at its upcoming policy meeting on December 9, 2026, while the target range currently sits at 3.75–4.0%. On December 3, 2026, the S&P 500 closed at 7405.98 points, the US Dollar Index closed at 105.04 points, EUR/USD settled at 1.0827, and COMEX gold futures closed at 3770.9 USD per ounce."
+     ]
+    },
+    {
+     "h": "The Concept: Economic Announcements, Rate Shocks, and Asset Volatility",
+     "t": [
+      "A macroeconomic surprise occurs when published economic data diverges substantially from the consensus baseline established by institutional forecasts. Under normal market conditions, asset prices incorporate expected economic trajectory through discounted cash flow models. Discount rates are anchored by sovereign benchmark yields and central bank policy rates. When economic growth indicators decline while market participants price in continued monetary tightening due to sticky inflation, traditional cross-asset relationships experience structural stress.",
+      "The foreign exchange market is a market for the trading of currencies that determines foreign exchange rates. Asset allocation strategies attempt to balance risk versus reward by adjusting the percentage of each asset in an investment portfolio according to risk tolerance, goals, and investment time frame.",
+      "During regime shifts marked by macroeconomic disconnects, short-term correlations between risk assets and bond yields can reverse rapidly. Equity indexes may decline despite falling growth figures if elevated interest rates increase capital costs, while fiat currencies experience heightened volatility as algorithmic liquidity adjusts to conflicting policy signals."
+     ]
+    },
+    {
+     "h": "What the Research Says: Empirical Drivers of Cross-Asset Correlations",
+     "t": [
+      "A vector autoregressive model can be used to decompose excess stock and 10-year bond returns into changes in expectations of future stock dividends, inflation, short-term real interest rates, and excess stock and bond returns. Stock and bond returns are driven largely by news about future excess stock returns and inflation, respectively. Real interest rates have little impact on returns, helping to explain the low correlation between excess stock and bond returns.",
+      "Macroeconomic announcement surprises produce conditional mean jumps in exchange rates, linking high-frequency exchange-rate dynamics to fundamentals. Markets react to news in an asymmetric fashion, where bad news has a greater impact than good news.",
+      "Central bank policy actions can convey both monetary policy shocks and information about the state of the economy. A monetary tightening is unequivocally contractionary, with deterioration of domestic demand, labor and credit market conditions, asset prices, and agents' expectations. Furthermore, identified shocks to monetary policy explain relatively little of the overall variation in output (less than 20 percent).",
+      "Algorithmic trading in foreign exchange markets improves price efficiency by accelerating price discovery through liquidity consumption, though it may impose higher adverse selection costs on slower traders. While some algorithmic traders restrict activity in the minute following macroeconomic data releases, they increase liquidity provision over the hour following each release."
+     ]
+    },
+    {
+     "h": "How to Apply It: Tactical Asset Allocation During Macro Disconnects",
+     "t": [
+      "Executing trades effectively when growth data weakens alongside persistent hawkish policy expectations requires disciplined position sizing and strict risk budgeting. Traders must adjust nominal exposure to reflect expanding implied volatility rather than relying on static lot sizes.",
+      "Step 1: Quantify the data surprise gap by calculating the absolute difference between official economic releases and published institutional consensus numbers.",
+      "Step 2: Assess market-implied central bank policy probabilities across interest rate futures or prediction markets prior to determining direction bias.",
+      "Step 3: Calculate position size based on a fixed percentage of total portfolio equity, setting stop-loss levels outside high-frequency noise bands.",
+      "To maintain capital preservation during volatile macro releases, determine absolute dollar risk prior to order entry. Divide maximum risk capital by the stop-loss distance measured in index points or currency pips to establish the correct position scale.",
+      "Traders must also evaluate rolling cross-asset correlation vectors. When bond yields and stock indexes decouple from legacy patterns, holding simultaneous long positions across equities and foreign exchange currency pairs tied to interest rate differentials can double effective exposure to macro regime shifts."
+     ]
+    },
+    {
+     "h": "Worked Example: Adjusting SPX and Forex Exposures on Today's Figures",
+     "t": [
+      "Nonfarm payrolls contracted by 6,000 jobs against institutional consensus expectations of a 90,000 job expansion, creating a total employment surprise deficit of 96,000 jobs. On December 3, 2026, COMEX gold futures closed at 3770.9 USD per ounce.",
+      "To execute a position risk calculation on the S&P 500 index following these figures, assume a hypothetical professional trading account with balance equal to 100,000 USD and a maximum acceptable risk per trade of 1.5%. The baseline risk budget is exactly 1,500 USD. Taking the S&P 500 close of 7405.98 points, a technical stop-loss is placed 1.2% below the entry price, establishing a stop distance of 88.87176 points. Dividing the 1,500 USD risk budget by the 88.87176 point stop distance yields an allowable exposure limit of 16.88 contract units.",
+      "Applying the same 1,500 USD risk allocation to foreign exchange instruments, consider EUR/USD trading at a spot rate of 1.0827.",
+      "Finally, evaluate central bank rate probabilities. Market data on Kalshi shows a 95.1% likelihood of a 25-basis-point rate hike and a 1.5% probability of a larger hike for the December 9, 2026 Fed meeting. Adding these values indicates a combined 96.6% market-implied probability of a rate increase above the existing 3.75–4.0% target range, underscoring persistent monetary tightening pressure despite weak labor figures."
+     ]
+    },
+    {
+     "h": "Risks and Common Mistakes: Over-Leveraging During Regime Transitions",
+     "t": [
+      "Trading macroeconomic surprises without structural risk controls exposes portfolio capital to severe tail risks. A frequent analytical failure is assuming historical inverse correlations between bond yields and equity prices will remain stable during period of economic deceleration.",
+      "Executing market orders within the initial seconds of a major economic release poses extreme execution risk due to order book imbalance and sudden spread expansion.",
+      "Professional risk management requires distinguishing between temporary high-frequency volatility spikes and multi-month trend reversals driven by monetary policy constraints."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the numerical gap between published macroeconomic consensus estimates and actual agency releases.",
+    "Check market-implied central bank policy probabilities prior to finalizing position directional bias.",
+    "Derive absolute dollar risk limits using account equity fractions before measuring technical stop distances."
+   ],
+   "mistakes": [],
+   "terms": [
+    [
+     "Yield Spread",
+     "Yield spreads can be utilized by market participants to evaluate borrowing costs and credit risk levels."
+    ],
+    [
+     "Asset Allocation",
+     "The implementation of an investment strategy balancing risk and reward by adjusting portfolio percentages based on risk tolerance and horizons."
+    ],
+    [
+     "Foreign Exchange Market",
+     "A global decentralized over-the-counter market that determines exchange rates for trading international currencies."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "مدیریت ناهماهنگی‌های کلان و تغییرات بازدهی در استراتژی‌های معامله‌گری حرفه‌ای",
+   "dek": "راهنمایی فنی درباره مدیریت گسست همبستگی میان‌دارایی‌ها و تعیین حجم موقعیت هنگام واگرایی شاخص‌های رشد اقتصادی از انتظارات سیاست‌گذاری بانک مرکزی.",
+   "sections": [
+    {
+     "h": "فضای فعلی: غافلگیری NFP در نوامبر و محیط ماندگار بازدهی",
+     "t": [
+      "بازار کار ایالات متحده در نوامبر 2026 با انقباض غیرمنتظره‌ای مواجه شد. اشتغال بخش غیرکشاورزی (NFP) در این ماه 6,000 شغل کاهش یافت و بسیار پایین‌تر از پیش‌بینی‌های اقتصادی قرار گرفت. اقتصاددانان مورد نظرسنجی Bloomberg و Reuters رشد 90,000 شغل را پیش‌بینی کرده بودند، در حالی که برآوردهای Dow Jones حاکی از افزایش 86,000 شغل بود. علاوه بر این، آمار اشتغال ماه اکتبر نیز از 165,000 شغل اعلام‌شده قبلی به 144,000 شغل بازبینی شد که نشان‌دهنده تعدیل نزولی 21,000 شغل است.",
+      "Heather Long، ارشدترین اقتصاددان در Navy Federal Credit Union، اشاره کرد که این گزارش تصویر ضعیف‌تری از بازار کار در ماه‌های اخیر ارائه می‌دهد. میانگین سه ماهه افزودن شغل روی عدد 47,000 قرار دارد که کمتر از نصف میزان آن پیش از به‌روزرسانی آمار توسط Bureau of Labor Statistics است. با وجود افت کلی اشتغال—با ریزش 6,000 شغل در بخش خرده‌فروشی—نرخ بیکاری از 4.1% در اکتبر به 4% در نوامبر کاهش یافت. میانگین مدت بیکاری روی بیش از 27 هفته قرار دارد، در حالی که در همین زمان در سال گذشته 23 هفته بود.",
+      "داده‌های قیمت‌گذاری Kalshi نشان‌دهنده احتمال 95.1% برای افزایش 25 واحد پایه‌ای نرخ بهره توسط فدرال رزرو در نشست سیاست‌گذاری آتی در 9 دسامبر 2026 است، در حالی که محدوده هدف فعلی 3.75–4.0% است. در 3 دسامبر 2026، شاخص S&P 500 در 7405.98 واحد، شاخص دلار آمریکا در 105.04 واحد، EUR/USD در 1.0827 و معاملات آتی طلای COMEX در 3770.9 دلار به ازای هر انس بسته شدند."
+     ]
+    },
+    {
+     "h": "مفهوم: اعلانات اقتصادی، شوک‌های نرخ بهره و نوسان‌پذیری دارایی‌ها",
+     "t": [
+      "غافلگیری کلان اقتصادی زمانی رخ می‌دهد که داده‌های اقتصادی منتشرشده تفاوت قابل‌توجهی با خط پایه اجماع حاصل از پیش‌بینی‌های نهادی داشته باشند. در شرایط عادی بازار، قیمت دارایی‌ها مسیر اقتصادی مورد انتظار را از طریق مدل‌های تنزیل جریان نقدی در خود لحاظ می‌کنند. نرخ‌های تنزیل توسط بازدهی اوراق قرضه حاکمیتی شاخص و نرخ‌های سیاست‌گذاری بانک مرکزی مهار می‌شوند. هنگامی که شاخص‌های رشد اقتصادی افت می‌کنند اما فعالان بازار به دلیل تورم چسبنده، تداوم انقباض پولی را قیمت‌گذاری می‌کنند، روابط سنتی میان‌دارایی‌ها دچار فشار ساختاری می‌شوند.",
+      "بازار ارز (ارزهای خارجی) بازاری برای معامله ارزهاست که نرخ‌های مبادله ارز را تعیین می‌کند. استراتژی‌های تخصیص دارایی تلاش می‌کنند تا با تعدیل درصد هر دارایی در سبد سرمایه‌گذاری بر اساس تحمل ریسک، اهداف و افق زمانی سرمایه‌گذاری، میان ریسک و بازده تعادل ایجاد کنند.",
+      "در طول تغییرات رژیم معاملاتی که با ناهماهنگی‌های کلان شناخته می‌شوند، همبستگی‌های کوتاه‌مدت میان دارایی‌های ریسکی و بازده اوراق قرضه می‌توانند به سرعت معکوس شوند. اگر نرخ‌های بهره بالا هزینه‌های سرمایه را افزایش دهد، شاخص‌های سهام ممکن است با وجود افت آمار رشد کاهش یابند، در حالی که ارزهای فیات با تعدیل نقدینگی الگوریتمی نسبت به سیگنال‌های متناقض سیاست‌گذاری، نوسان‌پذیری شدیدی را تجربه می‌کنند."
+     ]
+    },
+    {
+     "h": "پژوهش‌ها چه می‌گویند: محرک‌های تجربی همبستگی‌های میان‌دارایی",
+     "t": [
+      "یک مدل خودرگرسیون برداری (VAR) می‌تواند برای تفکیک بازدهی مازاد سهام و اوراق قرضه 10 ساله به تغییرات انتظارات از سود سهام آتی، تورم، نرخ‌های بهره واقعی کوتاه‌مدت و بازدهی مازاد سهام و اوراق قرضه استفاده شود. بازدهی سهام و اوراق قرضه عمدتاً به ترتیب تحت تأثیر اخبار مربوط به بازدهی مازاد آتی سهام و تورم هستند. نرخ‌های بهره واقعی تأثیر کمی بر بازدهی دارند که به توضیح همبستگی پایین میان بازدهی مازاد سهام و اوراق قرضه کمک می‌کند.",
+      "غافلگیری‌های ناشی از اعلانات کلان اقتصادی باعث جهش‌های میانگین شرطی در نرخ‌های مبادله می‌شوند و دینامیک‌های بافرکانس بالای نرخ ارز را به متغیرهای بنیادی پیوند می‌دهند. بازارها به اخبار به صورت نامتقارن واکنش نشان می‌دهند، به‌طوری که اخبار بد تأثیر بیشتری نسبت به اخبار خوب دارند.",
+      "اقدامات سیاست‌گذاری بانک مرکزی می‌تواند هم شوک‌های سیاست پولی و هم اطلاعاتی درباره وضعیت اقتصاد منتقل کند. یک انقباض پولی به طور قطع انقباضی است و با تضعیف تقاضای داخلی، شرایط بازار کار و اعتبارات، قیمت دارایی‌ها و انتظارات کارگزاران همراه است. علاوه بر این، شوک‌های شناسایی‌شده سیاست پولی بخش نسبتاً کمی از تغییرات کلی تولید (کمتر از 20 درصد) را توضیح می‌دهند.",
+      "معاملات الگوریتمی در بازارهای ارز با تسریع کشف قیمت از طریق مصرف نقدینگی، کارایی قیمت را بهبود می‌بخشد، اگرچه ممکن است هزینه‌های کژگزینی بالاتری را بر معامله‌گران کندتر تحمیل کند. در حالی که برخی از معامله‌گران الگوریتمی فعالیت خود را در دقیقه پس از انتشار داده‌های کلان اقتصادی محدود می‌کنند، ارائه نقدینگی را طی یک ساعت پس از هر انتشار افزایش می‌دهند."
+     ]
+    },
+    {
+     "h": "نحوه به‌کارگیری: تخصیص تاکتیکی دارایی در زمان ناهماهنگی‌های کلان",
+     "t": [
+      "اجرای مؤثر معاملات هنگام تضعیف داده‌های رشد همزمان با تداوم انتظارات سیاست‌های انقباضی (Hawkish)، نیازمند تعیین حجم دقیق موقعیت و بودجه‌بندی سخت‌گیرانه ریسک است. معامله‌گران باید ریسک اسمی (Nominal Exposure) خود را به جای اتکا به حجم‌های ثابت معاملات (Lot Size)، متناسب با گسترش نوسان‌پذیری ضمنی تعدیل کنند.",
+      "گام 1: شکاف غافلگیری داده‌ها را با محاسبه اختلاف مطلق بین آمارهای رسمی اقتصادی و ارقام اجماع نهادی منتشرشده کمی‌سازی کنید.",
+      "گام 2: پیش از تعیین جهت‌گیری معاملاتی، احتمال‌های سیاست‌گذاری بانک مرکزی ضمنی بازار را در عقود آتی نرخ بهره یا بازارهای پیش‌بینی ارزیابی کنید.",
+      "گام 3: حجم موقعیت را بر اساس درصد ثابتی از کل ارزش سرمایه سبد محاسبه کرده و سطوح حد زیان (Stop-Loss) را خارج از باندهای نویز بافرکانس بالا قرار دهید.",
+      "برای حفظ سرمایه در هنگام انتشار داده‌های کلان نوسانی، ریسک دلاری مطلق را پیش از ورود به سفارش تعیین کنید. حداکثر سرمایه در معرض ریسک را بر فاصله حد زیان به نقاط شاخص یا پیپ‌های ارزی تقسیم کنید تا مقیاس صحیح موقعیت به دست آید.",
+      "معامله‌گران همچنین باید برادارهای همبستگی متحرک میان‌دارایی را ارزیابی کنند. زمانی که بازده اوراق قرضه و شاخص‌های سهام از الگوهای قدیمی گسسته می‌شوند، داشتن موقعیت‌های خرید (Long) همزمان در سهام و جفت‌ارزهای مرتبط با مابه‌التفاوت نرخ بهره می‌تواند ریسک موثر نسبت به تغییرات رژیم کلان را دو برابر کند."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: تعدیل موقعیت‌های SPX و فارکس بر اساس آمارهای امروز",
+     "t": [
+      "اشتغال بخش غیرکشاورزی (NFP) با کاهش 6,000 شغل در برابر انتظارات اجماع نهادی برای افزایش 90,000 شغل مواجه شد که کسری غافلگیری کل شغلی معادل 96,000 شغل ایجاد کرد. در 3 دسامبر 2026، معاملات آتی طلای COMEX در 3770.9 دلار به ازای هر انس بسته شد.",
+      "برای اجرای محاسبه ریسک موقعیت در شاخص S&P 500 پس از این آمار، یک حساب معاملاتی حرفه‌ای فرض کنید که موجودی آن 100,000 دلار و حداکثر ریسک قابل قبول در هر معامله 1.5% است. بودجه ریسک پایه دقیقاً 1,500 دلار است. با در نظر گرفتن بسته شدن S&P 500 در 7405.98 واحد، حد زیان فنی در 1.2% پایین‌تر از قیمت ورود قرار می‌گیرد که فاصله حد زیانی معادل 88.87176 واحد ایجاد می‌کند. تقسیم بودجه ریسک 1,500 دلاری بر فاصله حد زیان 88.87176 واحدی، حد مجاز حجم موقعیت را 16.88 واحد قرارداد تعیین می‌کند.",
+      "با اعمال همان تخصیص ریسک 1,500 دلاری بر ابزارهای ارز خارجی، معامله EUR/USD را در نرخ نقدی (Spot) 1.0827 در نظر بگیرید.",
+      "در نهایت، احتمال‌های نرخ بهره بانک مرکزی را ارزیابی کنید. داده‌های بازار در Kalshi احتمال 95.1% برای افزایش 25 واحد پایه‌ای نرخ بهره و 1.5% احتمال برای افزایش بزرگ‌تر در نشست 9 دسامبر 2026 فدرال رزرو را نشان می‌دهد. افزودن این مقادیر نشان‌دهنده احتمال ضمنی مجموع 96.6% در بازار برای افزایش نرخ بهره به بالاتر از محدوده هدف فعلی 3.75–4.0% است که تأکیدی بر فشار تداوم انقباض پولی با وجود آمارهای ضعیف کار است."
+     ]
+    },
+    {
+     "h": "ریسک‌ها و اشتباهات رایج: اهرم‌گیری بیش از حد در زمان انتقال رژیم",
+     "t": [
+      "معامله بر اساس غافلگیری‌های کلان اقتصادی بدون کنترل‌های ساختاری ریسک، سرمایه سبد را در معرض ریسک‌های دم‌سنگین (Tail Risks) شدید قرار می‌دهد. یک شکست تحلیلی متداول، فرض ثابت ماندن همبستگی‌های معکوس تاریخی میان بازده اوراق قرضه و قیمت سهام در طول دوره‌های کندشدن رشد اقتصادی است.",
+      "ارسال سفارش‌های market در ثانیه‌های اولیه انتشار یک آمار مهم اقتصادی، به دلیل عدم توازن در دفتر سفارشات (Order Book) و اتساع ناگهانی اسپرد، ریسک اجرا (Execution Risk) بسیار شدیدی ایجاد می‌کند.",
+      "مدیریت ریسک حرفه‌ای مستلزم تمایز میان جهش‌های نوسانی بافرکانس بالا و موقت با برگشت‌های روندی چندماهه است که توسط محدودیت‌های سیاست پولی هدایت می‌شوند."
+     ]
+    }
+   ],
+   "checklist": [
+    "شکاف عددی بین برآوردهای اجماع کلان اقتصادی منتشرشده و آمار واقعی نهادها را محاسبه کنید.",
+    "احتمال‌های ضمنی بازار درباره سیاست‌های بانک مرکزی را پیش از نهایی کردن جهت‌گیری موقعیت بررسی کنید.",
+    "حدود ریسک مطلق دلاری را با استفاده از کسری از سرمایه حساب، پیش از اندازه‌گیری فواصل حد زیان تکنیکال محاسبه کنید."
+   ],
+   "mistakes": [],
+   "terms": [
+    [
+     "Yield Spread",
+     "تفاوت بازدهی (Yield spread) می‌تواند توسط فعالان بازار برای ارزیابی هزینه‌های استقراض و سطوح ریسک اعتباری مورد استفاده قرار گیرد."
+    ],
+    [
+     "Asset Allocation",
+     "اجرای استراتژی سرمایه‌گذاری که با تعدیل درصدهای سبد بر اساس تحمل ریسک و افق‌های زمانی، میان ریسک و بازده تعادل ایجاد می‌کند."
+    ],
+    [
+     "Foreign Exchange Market",
+     "یک بازار جهانی غیرمتمرکز خارج از بورس (OTC) که نرخ‌های مبادله را برای معامله ارزهای بین‌المللی تعیین می‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێنماییکردن لە ڕووبەڕووبوونەوەی پچڕانی پەیوەندییە ماکرۆییەکان و گۆڕانکارییەکانی بەرهەم لە ستراتیژییەکانی بازرگانی پیشەییدا",
+   "dek": "ڕێنماییەکی تەکنیکی لەسەر بەڕێوەبردنی تێکچوونی هاوبەندی نێوان سەرمایەکان و قەبارەی پۆزشن لە کاتێکدا ئاماژەدەرەکانی گەشەی ئابووری لە چاوەڕوانییەکانی سیاسەتی بانکی ناوەندی جیا دەبنەوە.",
+   "sections": [
+    {
+     "h": "کۆنتێکستی ئێستا: سەرسوڕمانی NFPی مانگی نۆڤەمبەر و ژینگەی بەرهەمی نەگونجاو",
+     "t": [
+      "بازاڕی کاری ویلایەتە یەکگرتووەکانی ئەمریکا لە مانگی نۆڤەمبەری 2026 تووشی پاشەکشەیەکی نەچاوەڕوانکراو بوو. مووچەی کەرتی نا کشتوکاڵی (NFP) بەبڕی 6,000 هەلی کار لە کاتی مانگەکەدا کەمی کرد، کە زۆر لە خوار پێشبینییە ئابوورییەکانەوە بوو. ئابووریناسانی ئامادەکراو لەلایەن Bloomberg و Reuters پێشبینی زیادی 90,000 هەلی کاریان کردبوو، لە کاتێکدا خەمڵاندنەکانی Dow Jones پێشبینی زیادبوونی 86,000 هەلی کاریان کردبوو. سەرەڕای ئەوەش، ئامارەکانی مووچەی مانگی ئۆکتۆبەر پێداچوونەوەیان بۆ کرا بۆ 144,000 هەلی کار لەبری 165,000 هەلی کاری ڕاگەیەندراوی پێشوو، کە نیشاندەری پێداچوونەوەیەکی بەرەو خوارەوەیە بە بڕی 21,000 هەلی کار.",
+      "هێزەر لۆنگ، گەورە ئابووریناس لە Navy Federal Credit Union، ئاماژەی بەوەدا کە ڕاپۆرتەکە وێنەیەکی لاوازتری بازاڕی کار لە مانگەکانی دواییدا دەخاتە ڕوو. تێکڕای سێ مانگی ڕابردوو بۆ زیادبوونی هەلی کار لەسەر 47,000 هەلی کار وەستاوە، کە کەمتر لە نیوەی ئەوەیە پێش ئەوەی نووسینگەی ئاماری کار نوێکاری لە ژمارەکانیدا بکات. سەرەڕای لەدەستدانی گشتی لە دامەزراندندا—کە کەرتی فرۆشتنی وردە 6,000 هەلی کاری لەدەستدا—ڕێژەی بێکاری ڕێژەیەکی کەم دابەزی لە 4.1% لە ئۆکتۆبەر بۆ 4% لە نۆڤەمبەر. تێکڕای ماوەی بێکاری زیاتر لە 27 هەفتەیە، بەراورد بە 23 هەفتە لەم کاتەی ساڵی ڕابردوودا.",
+      "داتاکانی نرخگذاری Kalshi ئەگەری 95.1% نیشان دەدەن کە فیدراڵ ڕیزەرف ڕێژەی سوود بەبڕی 25 خاڵی بنەڕەتی (basis-point) لە کۆبوونەوەی سیاسەتی داهاتووی لە 9ی دیسەمبەری 2026 بەرز دەکاتەوە، لە کاتێکدا مەودای ئامانج لە ئێستادا لە 3.75–4.0% دایە. لە 3ی دیسەمبەری 2026، پشکی S&P 500 لەسەر 7405.98 خاڵ داخررا، شاخصی دۆلاری ئەمریکی لەسەر 105.04 خاڵ داخررا، EUR/USD لەسەر 1.0827 جێگیر بوو، و گرێبەستە ئاییندەییەکانی زێڕی COMEX لەسەر 3770.9 USD بۆ هەر ئۆنسەیەک داخررا."
+     ]
+    },
+    {
+     "h": "چەمکەکە: ڕاگەیەندراوە ئابوورییەکان، شۆکەکانی ڕێژەی سوود، و سەرهەڵدانی نەوسانی سەرمایە",
+     "t": [
+      "سەرسوڕمانی ماکرۆئابووری کاتێک ڕوو دەدات کە داتای ئابووری بڵاوکراوە بە شێوەیەکی بەرفراوان لە هێڵی بنەڕەتی کۆدەنگی کە لەلایەن پێشبینییەکانی دامەزراوەییەوە دانراوە، جیا دەبێتەوە. لە بارودۆخی ئاسایی بازاڕدا، نرخەکانی سەرمایە ڕێڕەوی ئابووری چاوەڕوانکراو لە дамەزراندنی مۆدێلەکانی تێپەڕبوونی نەقدی داشکێندراودا دەگونجێنن. ڕێژەکانی داشکاندن بەپێی بەرهەمە ڕێبەرییە سەروەرییەکان و ڕێژەکانی سیاسەتی بانکی ناوەندی دەبەسترێنەوە. کاتێک ئاماژەدەرەکانی گەشەی ئابووری دادەبەزن لە کاتێکدا بەشداربووانی بازاڕ نرخ بۆ بەردەوامی توندکردنەوەی نەقدی دەکەن بەهۆی هەڵئاوسانی نەگونجاو، پەیوەندییە نەریتییەکانی نێوان سەرمایەکان تووشی پەستانی پێکهاتەیی دەبن.",
+      "بازاڕی ئاڵوگۆڕی دراوی بیانی بازاڕێکە بۆ بازرگانیکردنی دراوەکان کە ڕێژەکانی ئاڵوگۆڕی بیانی دیاری دەکات. ستراتیژییەکانی دابەشکردنی سەرمایە هەوڵ دەدەن هاوسەنگی لە نێوان مەترسی و پاداشتدا ڕابگرن بە ڕێکخستنی ڕێژەی سەدی هەر سەرمایەیەک لە پۆرتفۆلیۆی وەبەرهێناندا بەپێی بەرگەگرتنی مەترسی، ئامانجەکان، و ماوەی کاتی وەبەرهێنان.",
+      "لە کاتی گۆڕانی ڕژێمەکاندا کە بە پچڕانی پەیوەندییە ماکرۆئابوورییەکان دیاری دەکرێن، هاوبەندییە کورتخایەنەکانی نێوان سەرمایە مەترسیدارەکان و بەرهەمی سەنەدات دەکرێت بە خێرایی پێچەوانە ببنەوە. پێوەرەکانی پشک دەکرێت دابەزن سەرەڕای دابەزینی ژمارەکانی گەشەگواستنەوە ئەگەر بەرزبوونەوەی ڕێژەی سوود تێچووی سەرمایە زیاد بکات، لە کاتێکدا دراوە کاغەزییەکان تووشی نەوسانێکی بەرز دەبن بەهۆی ئەوەی نەقدییاتی ئەلگۆریتمی خۆی لەگەڵ ئاماژە دژبەیەکەکانی سیاسەتدا دەگونجێنێت."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەڵێن: لێخوڕە ئەزموونییەکانی هاوبەندییەکانی نێوان سەرمایەکان",
+     "t": [
+      "مۆدێلی ڤێکتۆری ئۆتۆریگریسیڤ (VAR) دەکرێت بەکاربهێنرێت بۆ شیكردنەوەی گەڕانەوەی زیادەی پشک و سەنەداتی 10 ساڵە بۆ گۆڕانکارییەکان لە چاوەڕوانییەکانی قازانجی داهاتووی پشک، هەڵئاوسان، ڕێژەکانی سوودی ڕاستەقینەی کورتخایەن، و گەڕانەوەی زیادەی پشک و سەنەدات. گەڕانەوەی پشک و سەنەدات تا ڕادەیەکی زۆر بەهۆی هەواڵەکانی داهاتووی گەڕانەوەی زیادەی پشک و هەڵئاوسانەوە لێخوڕین دەکرێن، بەپێی ڕێزبەند. ڕێژەکانی سوودی ڕاستەقینە کاریگەرییەکی کەمیان لەسەر گەڕانەوەکان هەیە، کە یارمەتیدەرە بۆ ڕوونکردنەوەی هاوبەندی نزم لە نێوان گەڕانەوەی زیادەی پشک و سەنەداتدا.",
+      "سەرسوڕمانەکانی ڕاگەیاندنی ماکرۆئابووری دەبنە هۆی بازدانی ناوەندە مەرجدارەکان لە ڕێژەکانی ئاڵوگۆڕدا، کە دینامیکیەتی خێرای ڕێژەی ئاڵوگۆڕ بە بنەماکانەوە دەبەستێتەوە. بازاڕەکان بە شێوازێکی ناهاوتا بەرامبەر هەواڵەکان پەرچەکردەیان هەیە، کە تێیدا هەواڵە خراپەکان کاریگەرییەکی گەورەتریان هەیە لە هەواڵە باشەکان.",
+      "کردارەکانی سیاسەتی بانکی ناوەندی دەکرێت هەم شۆکەکانی سیاسەتی نەقدی و هەم زانیاری لەسەر دۆخی ئابووری بگەیەنن. توندکردنەوەی نەقدی بە تەواوی پاشەکشەپێکەرە، لەگەڵ تێکچوونی داواکاری ناوخۆیی، بارودۆخی بازاڕی کار و ئێتسما، نرخەکانی سەرمایە، و چاوەڕوانییەکانی بریکارەکان. سەرەڕای ئەوەش، شۆکە دەستنیشانکراوەکانی سیاسەتی نەقدی بەراورد بە گۆڕانکارییە گشتییەکان لە بەرهەمهێناندا (کەمتر لە 20 سەد) دەڕوون کەم ڕوون دەکەنەوە.",
+      "بازرگانی ئەلگۆریتمی لە بازاڕەکانی ئاڵوگۆڕی بیانی فەراهامکردنی کارایی نرخ باشتر دەکات بە خێراکردنی دۆزینەوەی نرخ لە ڕێگەی بەکارهێنانی نەقدییاتەوە، ئەگەرچی دەکرێت تێچووی هەڵبژاردنی نەرێنی زیاتر بخاتە سەر بازرگانە هێواشترەکان. لە کاتێکدا هەندێک لە بازرگانە ئەلگۆریتمییەکان چالاکی لە خولەکی دوای بڵاوبوونەوەی داتای ماکرۆئابووری سنووردار دەکەن، ئەوان دابینکردنی نەقدییات لە ماوەی سەعاتی دوای هر بڵاوبوونەوەیەک زیاد دەکەن."
+     ]
+    },
+    {
+     "h": "چۆن جێبەجێی بکەین: دابەشکردنی سەرمایەی تکتیکی لە کاتی پچڕانی پەیوەندییە ماکرۆییەکاندا",
+     "t": [
+      "ئەنجامدانی بازرگانی بە شێوەیەکی کاریگەر کاتێک داتاکانی گەشەکردن لاواز دەبن لەگەڵ چاوەڕوانییە بەردەوامەکانی سیاسەتی تونددا، پێویستی بە قەبارەبەندیی پۆزشنی ڕێکوپێک و بودجەبەندیکردنی مەترسیی بەهێز هەیە. بازرگانان دەبێت بەرکەوتنی نۆمیناڵ ڕێکبخەن بۆ ڕەنگدانەوەی فراوانبوونی نەوسانی شاراوە (implied volatility) لەبری پشتبەستن بە قەبارەی لۆتی جێگیر.",
+      "هەنگاوی 1: بڕی کەلێنی سەرسوڕمانی داتا دیاری بکە بە هەژمارکردنی جیاوازی ڕەها لە نێوان ڕاگەیەندراوە فەرمییەکانی ئابووری و ژمارەکانی کۆدەنگی دامەزراوەیی بڵاوکراوە.",
+      "هەنگاوی 2: هەڵسەنگاندن بۆ ئەگەرەکانی سیاسەتی بانکی ناوەندی شاراوەی بازاڕ بکە لە سەرجەم ئاییندەییەکانی ڕێژەی سوود یاخود بازاڕەکانی پێشبینیکردن پێش دیاریکردنی لایەنگری ئاڕاستە.",
+      "هەنگاوی 3: قەبارەی پۆزشن هەژمار بکە لەسەر بنەمای ڕێژەیەکی سەدی جێگیر لە گشتی سەرمایەی پۆرتفۆلیۆ، لەگەڵ دانانی ئاستەکانی ستۆپ-لۆس لە دەرەوەی باندەکانی دەنگەدەنگی خێرا.",
+      "بۆ پاراستنی سەرمایە لە کاتی بڵاوبوونەوەی ماکرۆ بە نەوسانەکاندا، مەترسی دۆلاری ڕەها پێش چوونە ناو فەرمانەکەوە دیاری بکە. سەرمایەی مەترسی زۆرینە دابەشی دووری ستۆپ-لۆس بکە کە بە خاڵەکانی پێوەر یان پیپەکانی دراو پێوراون بۆ دامەزراندنی پێوەری دروستی پۆزشن.",
+      "بازرگانان دەبێت هەروەها ڤێکتەرەکانی هاوبەندیی نێوان سەرمایەکان هەڵسەنگێنن. کاتێک بەرهەمی سەنەدات و پێوەرەکانی پشک لە شێوازە کۆنەکان جیا دەبنەوە، هەڵگرتنی پۆزشنی درێژی (long) هاوئان لە سەرجەم پشکەکان و جووتە دراوەکانی ئاڵوگۆڕی بیانی بەستراوە بە جیاوازی ڕێژەی سوودەوە دەکرێت بەرکەوتنی کاریگەر بۆ گۆڕانی ڕژێمە ماکرۆییەکان دووبەرامبەر بکاتەوە."
+     ]
+    },
+    {
+     "h": "نموونەی کارپێکراو: ڕێکخستنی بەرکەوتنەکانی SPX و Forex لەسەر ژمارەکانی ئۆجۆ",
+     "t": [
+      "مووچەی کەرتی نا کشتوکاڵی بەبڕی 6,000 هەلی کار کەمی کرد بەرامبەر چاوەڕوانییەکانی کۆدەنگی دامەزراوەیی بۆ فراوانبوونی 90,000 هەلی کار، کە کوڕییەکی سەرسوڕمانی گشتی دامەزراندنی بەبڕی 96,000 هەلی کار دروست کرد. لە 3ی دیسەمبەری 2026، گرێبەستە ئاییندەییەکانی زێڕی COMEX لەسەر 3770.9 USD بۆ هەر ئۆنسەیەک داخررا.",
+      "بۆ ئەنجامدانی هەژمارکردنی مەترسی پۆزشن لەسەر پێوەری S&P 500 لە دوای ئەم ژمارانە، گریمانەی هەژمارێکی بازرگانی پیشەیی بکە بە باڵانسی یەکسان بە 100,000 USD و مەترسییەک کە زۆرترین ئاستی وەرگیراوە بۆ هەر بازرگانییەک 1.5% بێت. بودجەی مەترسی بنەڕەتی بە تەواوی 1,500 USDـە. بە وەرگرتنی داخستنی S&P 500 لەسەر 7405.98 خاڵ، ستۆپ-لۆسێکی تەکنیکی لە 1.2% لە خوار نرخ لە چوونەژوورەوە دادەنرێت، کە دووریی ستۆپ لە 88.87176 خاڵ جێگیر دەکات. دابەشکردنی بودجەی مەترسی 1,500 USD بەسەر دووری ستۆپ لە 88.87176 خاڵدا، سنووری بەرکەوتنی ڕێگەپێدراوی 16.88 یەکەی گرێبەست دەبەخشێت.",
+      "بە بەکارهێنانی هەمان دابەشکردنی مەترسی 1,500 USD بۆ ئامرازەکانی ئاڵوگۆڕی بیانی، ڕەچاوی EUR/USD بکە کە لە ڕێژەی سپۆتی 1.0827 دا بازرگانی دەکرێت.",
+      "لە کۆتاییدا، هەڵسەنگاندن بۆ ئەگەرەکانی ڕێژەی بانکی ناوەندی بکە. داتاکانی بازاڕ لەسەر Kalshi ئەگەری 95.1% نیشان دەدەن بۆ بەرزبوونەوەی ڕێژەی سوود بەبڕی 25 خاڵی بنەڕەتی و ئەگەری 1.5% بۆ بەرزبوونەوەیەکی گەورەتر بۆ کۆبوونەوەی Fed لە 9ی دیسەمبەری 2026. زیادکردنی ئەم بەهایانە نیشاندەری ئەگەری 96.6%ی شاراوەی بازاڕە بۆ بەرزبوونی ڕێژەی سوود لە سەرووی مەودای ئامانجی جێبەجێکراوی 3.75–4.0%، کە جەخت لەسەر پەستانی بەردەوامی توندکردنەوەی نەقدی دەکاتەوە سەرەڕای ژمارە لاوازەکانی کار."
+     ]
+    },
+    {
+     "h": "مەترسییەکان و هەڵە باوەکان: زێدە-ڕافعە لە کاتی گواستنەوەی ڕژێمەکاندا",
+     "t": [
+      "بازرگانیکردنی سەرسوڕمانەکانی ماکرۆئابووری بدون کۆنتڕۆڵەکانی مەترسی پێکهاتەیی سەرمایەی پۆرتفۆلیۆ تووشی مەترسییە توندەکانی کلک (tail risks) دەکاتەوە. شکستێکی شیکاری بەردەوام بریتییە لە گریمانەکردنی ئەوەی هاوبەندییە پێچەوانە مێژووییەکانی نێوان بەرهەمی سەنەدات و نرخەکانی پشک بە جێگیری دەمێننەوە لە کاتی ماوەی هێواشبوونەوەی ئابووریدا.",
+      "ئەنجامدانی فەرمانەکانی بازاڕ لە چەند چركەی سەرەتایی بڵاوبوونەوەی سەرەکی ئابووریدا مەترسی ئەنجامدانی زۆر توند دروست دەکات بەهۆی ناهاوسەنگی پەڕەی فەرمانەکان و فراوانبوونی لەناکاوی سپڕێد (spread).",
+      "بەڕێوەبردنی مەترسی پیشەیی پێویستی بە جیاکردنەوەی نێوان بەرزبوونی نەوسانی کاتی خێرا و پێچەوانەبوونەوەی ئاڕاستەی چەند مانگە هەیە کە بەهۆی سنووردارکردنەکانی سیاسەتی نەقدییەوە لێخوڕین دەکرێن."
+     ]
+    }
+   ],
+   "checklist": [
+    "کەلێنی ژمارەیی لە نێوان خەمڵاندنەکانی کۆدەنگی ماکرۆئابووری بڵاوکراوە و ڕاگەیەندراوە ڕاستەقینەکانی ئاژانس هەژمار بکە.",
+    "پشکنین بۆ ئەگەرەکانی سیاسەتی بانکی ناوەندی شاراوەی بازاڕ بکە پێش نهایی کردنی لایەنگری ئاڕاستەی پۆزشن.",
+    "سنوورەکانی مەترسی دۆلاری ڕەها بەدەستبهێنە بە بەکارهێنانی کەرتەکانی سەرمایەی هەژمار پێش پێوانی دوورییەکانی ستۆپ-لۆسی تەکنیکی."
+   ],
+   "mistakes": [],
+   "terms": [
+    [
+     "مەودای بەرهەم (Yield Spread)",
+     "مەوداکانی بەرهەم دەکرێت لەلایەن بەشداربووانی بازاڕەوە بەکاربهێنرێن بۆ هەڵسەنگاندنی تێچووەکانی قەرزکردن و ئاستەکانی مەترسی ئێتسما."
+    ],
+    [
+     "دابەشکردنی سەرمایە (Asset Allocation)",
+     "جێبەجێکردنی ستراتیژییەکی وەبەرهێنان کە هاوسەنگی لە نێوان مەترسی و پاداشتدا ڕادەگرێت بە ڕێکخستنی ڕێژە سەدییەکانی پۆرتفۆلیۆ بەپێی بەرگەگرتنی مەترسی و ئاسۆکان."
+    ],
+    [
+     "بازاڕی ئاڵوگۆڕی بیانی (Foreign Exchange Market)",
+     "بازاڕێکی جیهانی نا مەرکەزی سەربەستە کە ڕێژەکانی ئاڵوگۆڕ دیاری دەکات بۆ بازرگانیکردنی دراوە نێودەوڵەتییەکان."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "US job market shrinks as economy loses 6,000 jobs",
+   "url": "https://www.aljazeera.com/economy/2026/12/4/us-job-market-shrinks-as-economy-loses-6000-jobs?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-04",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-04T15:30: US job market shrinks as economy loses 6,000 jobs. The article's own text: Unemployment rate holds at 4 percent, but job market struggles with slower than expected growth. x whatsapp-stroke copylink google Add Al Jazeera on Google info The retail sector shed 6,000 jobs in the most recent jobs report despite it being peak shopping season [File: David Zalubowski/AP] By Andy Hirschfeld Published On 4 Dec 2026 4 Dec 2026 The United States job market is getting smaller as businesses across several industries have shed jobs in November. The economy lost 6,000 jobs in November, falling well short of economists’ expectations, according to the US Labor Department’s monthly jobs report released on Friday. Economists polled by both Bloomberg and Reuters had forecast gains of 90,000 jobs, while Dow Jones had forecast 86,000. The unemployment rate dropped slightly from 4.1 percent in October to 4 percent. The report also revised October’s job gains downward to 144,000 from the 165,000 originally reported last month. Overall, the US economy added an average of 67,000 jobs per month over the previous 12 months. Fewer people are working part-time for economic reasons, with the number falling by 384,000 to 4.5 million. But for those looking for a job, the data show that it is taking longer to find one. The average duration of unemployment now stands at more than 27 weeks, compared with 23 weeks at this time last year. When it comes to a sector by sector breakdown,…",
+   "checked": {
+    "at": "2026-12-04T18:21:04+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Surprise 6,000 fall in US jobs in November ahead of Fed rate decision",
+   "url": "https://www.bbc.co.uk/news/articles/c5y4jgzp8n3mo?at_medium=RSS&at_campaign=rss",
+   "publisher": "BBC Business",
+   "date": "2026-12-04",
+   "excerpt": "Headline published by BBC Business on 2026-12-04T14:59: Surprise 6,000 fall in US jobs in November ahead of Fed rate decision. The article's own text: Economists had expected the economy to add 90,000 in the month. BBC Homepage Skip to content Accessibility Help Your account Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds More menu More menu Search BBC Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds Close menu BBC News Menu Home Climate World US & Canada UK Business Tech Science Entertainment & Arts Health More In Pictures BBC Verify Newsbeat Business New Tech Economy Artificial Intelligence Technology of Business Africa Business Paths to Success Surprise 6,000 fall in US jobs in November ahead of Fed rate decision Image source, Getty Images By Rachel Clun Business reporter Published 4 December 2026, 14:14 GMT Updated 3 hours ago The US unexpectedly shed 6,000 jobs in November while the unemployment rate fell to 4%, according to new data. Economists polled by Bloomberg and Reuters had expected the economy to add 90,000 jobs last month. Experts said the data painted a complicated picture of the US economy ahead of next week's Federal Reserve meeting. The Fed is widely expected to raise interest rates, after holding steady last month despite high inflation. In November overall, jobs were added in health care and manufacturing, while jobs were lost in transportation and warehousing and retail trade. While the fall in the unemployment rate - from 4.1% in…",
+   "checked": {
+    "at": "2026-12-04T18:21:05+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Labor market slams on brakes as jobs fell by 6,000 in November; unemployment at 4%",
+   "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-04",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-04T14:10: Labor market slams on brakes as jobs fell by 6,000 in November; unemployment at 4%. The article's own text: The new payroll numbers counter earlier signs of labor market stability, though the unemployment rate edged lower. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The U.S. economy unexpectedly shed jobs in November, countering signs of labor market stability ahead of a Federal Reserve meeting where the central bank is widely expected to raise interest rates, though the unemployment rate edged lower. Nonfarm payrolls dropped a seasonally adjusted 6,000 for the month, the Bureau of Labor Statistics reported Friday, falling far short of the Dow Jones consensus estimate of a gain of 86,000. October's payroll growth was revised lower to 144,000. The unemployment rate, which Fed officials focus on more closely when setting policy, moved down to 4%. The jobs numbers for September were revised sharply lower as well, and the three-month average for jobs now sits at just 47,000, or less than half what it was before the BLS released the new number and updated its counts for prior months. \"This was a shocking jobs report. It paints a much weaker picture of the job market in recent months,\" said Heather Long, chief economist at Navy Federal Credit Union. In another key measure for central bank policymakers,…",
+   "checked": {
+    "at": "2026-12-04T18:21:05+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-03",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3770.9 on 2026-12-03; change over 1 day: 2.48%; change over 1 week: 6.65%; change over 1 month: -4.3%; change over 1 year: -10.66%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-04T18:20:43+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-03",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7405.98 on 2026-12-03; change over 1 day: 0.06%; change over 1 week: 3.11%; change over 1 month: -2.15%; change over 1 year: 8.44%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-04T18:20:43+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-03",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 105.04 on 2026-12-03; change over 1 day: 0.19%; change over 1 week: 1.32%; change over 1 month: 3.11%; change over 1 year: 5.72%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-04T18:20:44+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-03",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.0827 on 2026-12-03; change over 1 day: -0.27%; change over 1 week: -1.35%; change over 1 month: -3.91%; change over 1 year: -7.1%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-04T18:20:44+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-04",
+   "excerpt": "Fed funds target range 3.75–4.0%. Market-implied odds for the next meetings: [{\"date\": \"2026-12-09\", \"odds\": {\"hike 25bp\": 95.1, \"hold\": 2.5, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 56.7, \"hold\": 38.9, \"hike more than 25bp\": 2.5}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-04T18:21:04+00:00",
+    "status": 429
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Asset allocation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Asset_allocation",
+   "date": "2026-11-11",
+   "excerpt": "Asset allocation is the implementation of an investment strategy that attempts to balance risk versus reward by adjusting the percentage of each asset in an investment portfolio according to the investor's risk tolerance, goals and investment time frame. The focus is on the characteristics of the overall portfolio. Such a strategy contrasts with an approach that focuses on individual assets.",
+   "checked": {
+    "at": "2026-12-04T18:21:05+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Foreign exchange market",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Foreign_exchange_market",
+   "date": "2026-12-03",
+   "excerpt": "The foreign exchange market is a global decentralized or over-the-counter (OTC) market for the trading of currencies. This market determines foreign exchange rates for every currency. By trading volume, it is by far the largest market in the world, followed by the credit market.",
+   "checked": {
+    "at": "2026-12-04T18:21:05+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "What Moves the Stock and Bond Markets? A Variance Decomposition for Long-Term Asset Returns",
+   "url": "https://doi.org/10.1111/j.1540-6261.1993.tb04700.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "John Y. Campbell",
+    "John Matthew Ammer"
+   ],
+   "date": "1993",
+   "cited_by": 1143,
+   "excerpt": "This paper uses a vector autoregressive model to decompose excess stock and 10-year bond returns into changes in expectations of future stock dividends, inflation, short-term real interest rates, and excess stock and bond returns. In monthly postwar U.S. data, stock and bond returns are driven largely by news about future excess stock returns and inflation, respectively. Real interest rates have little impact on returns, although they do affect the short-term nominal interest rate and the slope of the term structure. These findings help to explain the low correlation between excess stock and bond returns.",
+   "checked": {
+    "at": "2026-12-04T18:21:05+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Micro Effects of Macro Announcements: Real-Time Price Discovery in Foreign Exchange",
+   "url": "https://doi.org/10.1257/000282803321455151",
+   "publisher": "American Economic Review",
+   "authors": [
+    "Torben G. Anderson",
+    "Tim Bollerslev",
+    "Francis X. Diebold"
+   ],
+   "date": "2003",
+   "cited_by": 1582,
+   "excerpt": "Using a new data set consisting of six years of real-time exchange-rate quotations, macroeconomic expectations, and macroeconomic realizations, we characterize the conditional means of U.S. dollar spot exchange rates. In particular, we find that announcement surprises produce conditional mean jumps; hence high-frequency exchange-rate dynamics are linked to fundamentals. The details of the linkage are intriguing and include announcement timing and sign effects. The sign effect refers to the fact that the market reacts to news in an asymmetric fashion: bad news has greater impact than good news, which we relate to recent theoretical work on information processing and price discovery.",
+   "checked": {
+    "at": "2026-12-04T18:21:06+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Systematic Monetary Policy and the Effects of Oil Price Shocks",
+   "url": "https://doi.org/10.2307/2534702",
+   "publisher": "Brookings Papers on Economic Activity",
+   "authors": [
+    "Ben Bernanke",
+    "Mark L. Gertler",
+    "Mark W. Watson"
+   ],
+   "date": "1997",
+   "cited_by": 2058,
+   "excerpt": "THE PRINCIPAL OBJECTIVE of this paper is to increase our understanding of the role of monetary policy in postwar U. S. business cycles. We take as our starting point two common findings in the recent monetary policy literature based on vector autoregressions (VARs).'First, identified shocks to monetary policy explain relatively little of the overall variation in output (typically, less than 20 percent). Second, most of the observed movement in the instruments of monetary policy, such as the federal funds rate or nonborrowed reserves, is endogenous; that is, changes in Federal Reserve policy are largely explained by macroeconomic conditions, as one might expect, given the Fed's commitment to macroeconomic stabilization. These two findings obviously do not support the view that erratic and unpredictable fluctuations in Federal Reserve policies are a primary cause of postwar U.S. business cycles; but neither do they rule out the possibility that systematic and predictable monetary policies-the Fed's policy rule-affect the course of the economy in an important way. Put more positively, if one takes the VAR evidence on monetary policy seriously (as we do), then any case for an important role of monetary policy in the business cycle rests on Thanks to Benjamin Friedman, Christopher Sims, and the Brookings Panel for helpful comments. Expert research",
+   "checked": {
+    "at": "2026-12-04T18:21:06+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "The Transmission of Monetary Policy Shocks",
+   "url": "https://doi.org/10.1257/mac.20180124",
+   "publisher": "American Economic Journal Macroeconomics",
+   "authors": [
+    "Silvia Miranda‐Agrippino",
+    "G. Ricco"
+   ],
+   "date": "2021",
+   "cited_by": 643,
+   "excerpt": "Commonly used instruments for the identification of monetary policy disturbances are likely to combine the true policy shock with information about the state of the economy due to the information disclosed through the policy action. We show that this signaling effect of monetary policy can give rise to the empirical puzzles reported in the literature, and propose a new high-frequency instrument for monetary policy shocks that accounts for informational rigidities. We find that a monetary tightening is unequivocally contractionary, with deterioration of domestic demand, labor and credit market conditions as well as of asset prices and agents’ expectations. (JEL D82, D84, E32, E43, E52, E58, G12)",
+   "checked": {
+    "at": "2026-12-04T18:21:06+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Rise of the Machines: Algorithmic Trading in the Foreign Exchange Market",
+   "url": "https://doi.org/10.1111/jofi.12186",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Alain Chaboud",
+    "Benjamin Chiquoine",
+    "Erik Hjalmarsson"
+   ],
+   "date": "2014",
+   "cited_by": 690,
+   "excerpt": "We study the impact of algorithmic trading (AT) in the foreign exchange market using a long time series of high‐frequency data that identify computer‐generated trading activity. We find that AT causes an improvement in two measures of price efficiency: the frequency of triangular arbitrage opportunities and the autocorrelation of high‐frequency returns. We show that the reduction in arbitrage opportunities is associated primarily with computers taking liquidity. This result is consistent with the view that AT improves informational efficiency by speeding up price discovery, but that it may also impose higher adverse selection costs on slower traders. In contrast, the reduction in the autocorrelation of returns owes more to the algorithmic provision of liquidity. We also find evidence consistent with the strategies of algorithmic traders being highly correlated. This correlation, however, does not appear to cause a degradation in market quality, at least not on average.",
+   "checked": {
+    "at": "2026-12-04T18:21:06+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Rise of the Machines: Algorithmic Trading in the Foreign Exchange Market",
+   "url": "https://doi.org/10.17016/ifdp.2009.980",
+   "publisher": "International Finance Discussion Paper",
+   "authors": [
+    "Alain Chaboud",
+    "Benjamin Chiquoine",
+    "Erik Hjalmarsson"
+   ],
+   "date": "2009",
+   "cited_by": 102,
+   "excerpt": "We study the impact that algorithmic trading, computers directly interfacing at high frequency with trading platforms, has had on price discovery and volatility in the foreign exchange market. Our dataset represents a majority of global interdealer trading in three major currency pairs in 2006 and 2007. Importantly, it contains precise observations of the size and the direction of the computer-generated and human-generated trades each minute. The empirical analysis provides several important insights. First, we find evidence that algorithmic trades tend to be correlated, suggesting that the algorithmic strategies used in the market are not as diverse as those used by non-algorithmic traders. Second, we find that, despite the apparent correlation of algorithmic trades, there is no evident causal relationship between algorithmic trading and increased exchange rate volatility. If anything, the presence of more algorithmic trading is associated with lower volatility. Third, we show that even though some algorithmic traders appear to restrict their activity in the minute following macroeconomic data releases, algorithmic traders increase their provision of liquidity over the hour following each release. Fourth, we find that non-algorithmic order flow accounts for a larger share of the variance in exchange rate returns than does algorithmic order flow. Fifth, we find evidence that…",
+   "checked": {
+    "at": "2026-12-04T18:21:06+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "ref",
+   "title": "Credit risk",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Credit_risk",
+   "date": "2026-09-19",
+   "excerpt": "Credit risk is the chance that a borrower does not repay a loan or fulfill a loan obligation. For lenders the risk includes late or lost interest and principal payment, leading to disrupted cash flows and increased collection costs. The loss may be complete or partial. In an efficient market, higher levels of credit risk will be associated with higher borrowing costs. Because of this, measures of borrowing costs such as yield spreads can be used to infer credit risk levels based on assessments by market participants.",
+   "checked": {
+    "at": "2026-12-04T18:21:05+00:00",
+    "status": 200
+   },
+   "n": 17
+  }
+ ],
+ "words": 1173,
+ "read_min": 6,
+ "check": {
+  "supported": 19,
+  "partial": 10,
+  "unsupported": 5,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
