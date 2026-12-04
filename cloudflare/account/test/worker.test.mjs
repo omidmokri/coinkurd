@@ -440,3 +440,76 @@ test('hardening: new accounts are capped per network, IPv6 counted by /64', asyn
   }
   assert.ok(refused >= 2, 'more than 10 new accounts a day from one /64 are refused: ' + refused);
 });
+
+test('hand-off: started in the app, finished in the phone browser, only the starting browser can use it', async () => {
+  const app = new Browser('10.9.0.1'), phone = new Browser('10.9.0.2');
+  const verifier = b64u(randomBytes(32)), hand = b64u(sha(verifier));
+  const s = await app.post('/v1/auth/google/start', { mode: 'login', ret: '/me/', hand });
+  assert.equal(s.status, 200);
+  const q = new URL((await s.json()).url).searchParams;
+  codes.set('code-hand-1', { challenge: q.get('code_challenge'), nonce: q.get('nonce') });
+  google = { sub: 'g-hand', email: 'hand.test@gmail.com' };
+  const c = await phone.go(`/v1/auth/google/callback?code=code-hand-1&state=${q.get('state')}`);   // other browser, no flow cookie
+  const m = /^https:\/\/entekhab\.net\/me\/#ek_hand=([A-Za-z0-9_-]{32})$/.exec(c.headers.get('location'));
+  assert.ok(m, c.headers.get('location'));
+  assert.ok(!phone.jar.has('__Host-eks'));                         // the phone browser is NOT signed in
+  // someone else who got the code (or the browser it landed in) cannot use it without the verifier, and it is then spent
+  const thief = new Browser('10.9.0.3');
+  assert.equal((await thief.post('/v1/auth/hand/redeem', { code: m[1], verifier: b64u(randomBytes(32)) })).status, 400);
+  assert.equal((await app.post('/v1/auth/hand/redeem', { code: m[1], verifier })).status, 410);
+  assert.equal((await thief.me()).signedIn, false);
+  // a fresh round: the app trades code + verifier for its own session
+  const s2 = await (await app.post('/v1/auth/google/start', { mode: 'login', ret: '/me/', hand })).json();
+  const q2 = new URL(s2.url).searchParams;
+  codes.set('code-hand-2', { challenge: q2.get('code_challenge'), nonce: q2.get('nonce') });
+  const c2 = await phone.go(`/v1/auth/google/callback?code=code-hand-2&state=${q2.get('state')}`);
+  const h2 = /#ek_hand=([A-Za-z0-9_-]{32})$/.exec(c2.headers.get('location'))[1];
+  const r = await app.post('/v1/auth/hand/redeem', { code: h2, verifier });
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).result, 'new');
+  const me = await app.me();
+  assert.equal(me.signedIn, true);
+  assert.deepEqual(me.methods.map(x => x.provider), ['google']);
+  assert.equal((await app.post('/v1/auth/hand/redeem', { code: h2, verifier })).status, 410);      // single use
+  // adding GitHub from the signed-in app the same way links it to the same account
+  const s3 = await (await app.post('/v1/auth/github/start', { mode: 'link', ret: '/me/', hand })).json();
+  const q3 = new URL(s3.url).searchParams;
+  codes.set('code-hand-3', { challenge: q3.get('code_challenge') });
+  github = { id: 777, login: 'handtest' };
+  const c3 = await phone.go(`/v1/auth/github/callback?code=code-hand-3&state=${q3.get('state')}`);
+  const h3 = /#ek_hand=([A-Za-z0-9_-]{32})$/.exec(c3.headers.get('location'))[1];
+  // a link code cannot be used by a browser that is signed out or signed in to another account
+  assert.equal((await thief.post('/v1/auth/hand/redeem', { code: h3, verifier })).status, 401);
+  const s4 = await (await app.post('/v1/auth/github/start', { mode: 'link', ret: '/me/', hand })).json();
+  const q4 = new URL(s4.url).searchParams;
+  codes.set('code-hand-4', { challenge: q4.get('code_challenge') });
+  const h4 = /#ek_hand=([A-Za-z0-9_-]{32})$/.exec((await phone.go(`/v1/auth/github/callback?code=code-hand-4&state=${q4.get('state')}`)).headers.get('location'))[1];
+  const r4 = await app.post('/v1/auth/hand/redeem', { code: h4, verifier });
+  assert.equal((await r4.json()).result, 'linked');
+  assert.deepEqual((await app.me()).methods.map(x => x.provider).sort(), ['github', 'google']);
+  // without a hand the old rule stands: a callback in another browser is refused
+  const s5 = await (await app.post('/v1/auth/google/start', { mode: 'login', ret: '/me/' })).json();
+  const st5 = new URL(s5.url).searchParams.get('state');
+  assert.match((await phone.go(`/v1/auth/google/callback?code=x&state=${st5}`)).headers.get('location'), /#ek_auth=err_other_browser$/);
+  // a malformed hand is ignored (the flow stays bound to the browser)
+  const s6 = await (await app.post('/v1/auth/google/start', { mode: 'login', ret: '/me/', hand: 'short' })).json();
+  const st6 = new URL(s6.url).searchParams.get('state');
+  assert.match((await phone.go(`/v1/auth/google/callback?code=x&state=${st6}`)).headers.get('location'), /#ek_auth=err_other_browser$/);
+  google = { sub: 'g-1', email: 'omid.test@gmail.com' }; github = { id: 42, login: 'omid' };
+});
+
+test('hand-off: wallet signed in a wallet app browser comes back as a code', async () => {
+  const origin = new Browser('10.9.1.1'), walletApp = new Browser('10.9.1.2'), key = secp256k1.utils.randomPrivateKey();
+  const verifier = b64u(randomBytes(32)), hand = b64u(sha(verifier));
+  const addr = '0x' + Buffer.from(keccak_256(secp256k1.getPublicKey(key, false).slice(1)).slice(12)).toString('hex');
+  const s = await (await walletApp.post('/v1/auth/wallet/start', { address: addr, hand, mode: 'link' })).json();
+  const bytes = Buffer.from(s.message); const d = keccak_256(Buffer.concat([Buffer.from('\x19Ethereum Signed Message:\n' + bytes.length), bytes]));
+  const sg = secp256k1.sign(d, key);
+  const v = await walletApp.post('/v1/auth/wallet/verify', { flow: s.flow, signature: '0x' + sg.toCompactHex() + (27 + sg.recovery).toString(16) });
+  const j = await v.json();
+  assert.match(j.hand, /^[A-Za-z0-9_-]{32}$/);
+  assert.equal((await walletApp.me()).signedIn, false);
+  const r = await origin.post('/v1/auth/hand/redeem', { code: j.hand, verifier });
+  assert.equal((await r.json()).result, 'new');
+  assert.deepEqual((await origin.me()).methods.map(x => x.provider), ['wallet']);
+});
