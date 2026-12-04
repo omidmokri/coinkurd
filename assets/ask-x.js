@@ -51,6 +51,12 @@
     var s = x.toLocaleString(loc(), { maximumFractionDigits: dd, minimumFractionDigits: 0 });
     return "<span dir='ltr' class='ax-n'>" + s + '</span>';
   }
+  function MD(v) {
+    if (v === null || v === undefined || !isFinite(v)) return '—';
+    var b = Math.abs(v) >= 1e9, x = b ? v / 1e9 : v / 1e6;
+    if (LG === 'en') return N(x, 1).replace('</span>', (b ? 'B' : 'M') + ' $</span>');
+    return N(x, 1) + (b ? W(' میلیارد دلار', ' ملیار دۆلار') : W(' میلیون دلار', ' ملیۆن دۆلار'));
+  }
   function P(v, d) { return N(v, d === undefined ? 2 : d).replace('</span>', '%</span>'); }
   function SP(v, d) { var s = N(v, d === undefined ? 2 : d); return v > 0 ? s.replace("'ax-n'>", "'ax-n'>+") : s; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -502,13 +508,13 @@
         W('ATR(۱۴) روی کندل‌های ', 'ATR(١٤) لەسەر مۆمەکانی ', 'ATR(14) on ') + tfName(tf) + ' = ' + N(a) + ' (' + P(a / entry * 100) + W(' از قیمت؛ دامنهٔ نوسان معمول یک کندل)', ' ی نرخ)', ' of price: a candle\'s usual range)'),
         W('روش ATR: ورود ', 'ڕێگای ATR: چوونە ', 'Volatility stop: entry ') + (sg > 0 ? '−' : '+') + ' ' + N(1.5) + ' × ATR = ' + N(atrStop)
       ];
-      if (sw) how.push(W((side === 'short' ? 'آخرین سقف' : 'آخرین کف') + ' معتبر ' + sw.ago + ' کندل پیش در ' + N(sw.v) + '؛ کمی ' + (side === 'short' ? 'بالاتر' : 'پایین‌تر') + ' از آن (۰٫۲۵ ATR) = ' + N(structStop),
+      if (sw) how.push(W((side === 'short' ? 'آخرین سقف' : 'آخرین کف') + ' معتبر ' + N(sw.ago, 0) + ' کندل پیش در ' + N(sw.v) + '؛ کمی ' + (side === 'short' ? 'بالاتر' : 'پایین‌تر') + ' از آن (۰٫۲۵ ATR) = ' + N(structStop),
         (side === 'short' ? 'دوایین لووتکە' : 'دوایین نزمترین خاڵ') + ' ' + sw.ago + ' مۆم پێش لە ' + N(sw.v) + '؛ کەمێک ' + (side === 'short' ? 'سەرووتر' : 'خوارتر') + ' = ' + N(structStop),
         'Last swing ' + (side === 'short' ? 'high' : 'low') + ' ' + sw.ago + ' candles ago at ' + N(sw.v) + '; a little ' + (side === 'short' ? 'above' : 'below') + ' it (0.25 ATR) = ' + N(structStop)));
       how.push(useStruct ? W('پیشنهاد: حد ضرر ساختاری (پشت آخرین ' + (side === 'short' ? 'سقف' : 'کف') + ')، چون فاصله‌اش ' + N(dStruct, 2) + ' ATR و در محدودهٔ معقول ۰٫۸ تا ۳٫۵ ATR است.', 'پێشنیار: حەدی پێکهاتەیی، چونکە دوورییەکەی ' + N(dStruct, 2) + ' ATRە.', 'Chosen: the structure stop (beyond the last swing), as it is ' + N(dStruct, 2) + ' ATR away, inside the sensible 0.8–3.5 ATR band.')
         : W('پیشنهاد: حد ضرر نوسانی ۱٫۵ ATR' + (sw ? '، چون ' + (side === 'short' ? 'سقف' : 'کف') + ' قبلی ' + (dStruct < 0.8 ? 'خیلی نزدیک' : 'خیلی دور') + ' است.' : '، چون ' + (side === 'short' ? 'سقف' : 'کف') + ' معتبری در ۸۰ کندل اخیر پیدا نشد.'), 'پێشنیار: حەدی نۆسانی ١٫٥ ATR.', 'Chosen: the 1.5 ATR volatility stop' + (sw ? ', as the swing is ' + (dStruct < 0.8 ? 'too close' : 'too far') + '.' : ', as no clear swing was found in the last 80 candles.')));
       how.push(W('هدف‌ها مضرب فاصلهٔ حد ضرر هستند (R). حد ضرر خیلی نزدیک‌تر از ۱ ATR معمولاً با نویز بازار می‌خورد.', 'ئامانجەکان چەند هێندەی دووریی حەدن (R).', 'Targets are multiples of the stop distance (R). A stop closer than 1 ATR is usually hit by noise.'));
-      how.push((k.src === 'binance' ? W('کندل‌ها: Binance، همین الان', 'مۆمەکان: Binance، ئێستا', 'Candles: Binance, just now') : W('کندل‌ها: انبار قیمت خود سایت', 'مۆمەکان: کۆگای نرخی ماڵپەڕ', "Candles: the site's own price store")) + ' (' + b.length + ')');
+      how.push((k.src === 'binance' ? W('کندل‌ها: بایننس، همین الان', 'مۆمەکان: بایننس، ئێستا', 'Candles: Binance, just now') : W('کندل‌ها: انبار قیمت خود سایت', 'مۆمەکان: کۆگای نرخی ماڵپەڕ', "Candles: the site's own price store")) + ' (' + N(b.length, 0) + ')');
       CTX.entry = entry;
       return out(box(W('حد ضرر منطقی', 'حەدی زیانی ژیرانە', 'A sensible stop loss') + ' · ' + sym, rows, how) + NFA(), '/tools/#noise', W('آیا حد ضرر من داخل نوسان عادی است؟', 'ئایا حەدی زیانم لە ناو نۆسانی ئاساییدایە؟', 'Is my stop inside normal noise?'), 'calc');
     }).catch(function () {
@@ -529,7 +535,7 @@
     return price(sym).then(function (p) {
       var rows = [[sym + ' / USDT', N(p.p), 'big'], [W('تغییر ۲۴ ساعته', 'گۆڕانی ٢٤ کاتژمێر', '24h change'), SP(p.ch).replace('</span>', '%</span>'), p.ch >= 0 ? 'up' : 'dn']];
       if (p.hi && p.lo) rows.push([W('بیشترین / کمترین ۲۴ ساعت', 'بەرزترین / نزمترین', '24h high / low'), N(p.hi) + ' / ' + N(p.lo)]);
-      if (p.qv) rows.push([W('حجم ۲۴ ساعته', 'قەبارەی ٢٤ کاتژمێر', '24h volume'), N(p.qv / 1e6, 1) + W(' میلیون $', ' ملیۆن $', 'M $')]);
+      if (p.qv) rows.push([W('حجم ۲۴ ساعته', 'قەبارەی ٢٤ کاتژمێر', '24h volume'), MD(p.qv)]);
       var curs = cur && cur !== 'USDT' ? [cur] : (LG === 'en' ? ['USD'] : ['USD', 'IRT']);
       return Promise.all(curs.map(function (c) { return usdtPer(c).then(function (r) { return [c, r]; }, function () { return null; }); })).then(function (rs) {
         var how = [];
@@ -596,7 +602,7 @@
       var tk = r[0], m = r[1]; if (!tk && !m) return null;
       var rows = [];
       if (tk && tk.c) Object.keys(tk.c).forEach(function (s) { rows.push([s, N(tk.c[s].p) + ' · ' + SP(tk.c[s].ch).replace('</span>', '%</span>'), tk.c[s].ch >= 0 ? 'up' : 'dn']); });
-      if (tk && tk.g) { rows.push([W('ارزش کل بازار', 'بەهای گشتیی بازاڕ', 'Total market cap'), N(tk.g.mcap / 1e9, 0) + W(' میلیارد $', ' ملیار $', 'B $') + ' · ' + SP(tk.g.mcap_chg24).replace('</span>', '%</span>')]); rows.push([W('دامیننس بیت‌کوین', 'دۆمینانسی بیتکۆین', 'BTC dominance'), P(tk.g.btc_d)]); }
+      if (tk && tk.g) { rows.push([W('ارزش کل بازار', 'بەهای گشتیی بازاڕ', 'Total market cap'), MD(tk.g.mcap) + ' · ' + SP(tk.g.mcap_chg24).replace('</span>', '%</span>')]); rows.push([W('دامیننس بیت‌کوین', 'دۆمینانسی بیتکۆین', 'BTC dominance'), P(tk.g.btc_d)]); }
       var f = tk && tk.fng || m && m.fng && { v: m.fng.value, k: m.fng.class };
       if (f) rows.push([W('ترس و طمع', 'ترس و تەماح', 'Fear & Greed'), N(f.v, 0) + ' / 100 · ' + esc(f.k || '')]);
       var cs = (m && m.coins || []).filter(function (c) { return !STOCK.test(c.coin) && !NOTCOIN[c.coin] && (c.qvol || 0) > 3e6; });
