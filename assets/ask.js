@@ -7,9 +7,67 @@
   if (window.__ekAsk) return; window.__ekAsk = 1;
   var IDX = null, SYN = {}, LOAD = null, ADMIN = "Kurdistan_Coin", HIST = [];
 
+  /* The assistant speaks the language the page shows (owner 2026-12-04: "it must follow the site's language").
+     It writes in the site's own three; any other language is the English text put into that language by the
+     layer the page already runs: assets/ar.js for Arabic, assets/i18n.js for the 63 others, or, on a /market/<code>/
+     page that layer does not run on, the same dictionaries read here (/i18n/<code>/js/ask.json, ask-x.json).
+     Until 2026-12-04 it read ck_lang alone, which a page with its own switch leaves as it was, so a Persian page
+     could get an English assistant. */
+  var DE = document.documentElement;
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  /* the other language the page is shown in, and who puts it there: "ar", "layer" (i18n.js), "self" (this file) */
+  function other() {
+    if (DE.classList.contains("ek-ar")) return { by: "ar", code: "ar" };
+    var hl = (DE.getAttribute("lang") || "").toLowerCase(), ek = (ls("ek_l") || "").toLowerCase();
+    if (ek && hl === ek && ls("ek_ar") !== "1") return { by: "layer", code: ek };
+    var pl = (DE.getAttribute("data-pro-lang") || "").toLowerCase();
+    if (pl && ["fa", "ckb", "en", "ar"].indexOf(pl) < 0) return { by: "self", code: pl };
+    return null;
+  }
   function lang() {
-    var l; try { l = localStorage.getItem("ck_lang"); } catch (e) {}
+    if (other()) return "en";
+    var c = window.EKCL;                                   /* the menus' language (assets/chrome.js) */
+    if (["fa", "ckb", "en"].indexOf(c) >= 0) return c;
+    var hl = (DE.getAttribute("lang") || "").toLowerCase();
+    if (/^fa/.test(hl)) return "fa";
+    if (/^(ckb|ku)/.test(hl)) return "ckb";
+    if (/^en/.test(hl)) return "en";
+    var l = ls("ck_lang");
     return (["fa", "ckb", "en"].indexOf(l) >= 0) ? l : "fa";
+  }
+  /* the page's direction for the 63 and Arabic; the site's own three set their own */
+  function dir() { var o = other(); return o ? (DE.getAttribute("dir") === "rtl" || o.code === "ar" ? "rtl" : "ltr") : (lang() === "en" ? "ltr" : "rtl"); }
+
+  /* "self": the dictionaries of i18n.js, read here. A text with numbers is looked up with each number as {1}, {2}…,
+     the same keys scripts/i18n_site.py writes. What has no entry yet stays in English. */
+  var SD = null, SDC = null;
+  function selfDict(code) {
+    if (SDC === code && SD) return SD;
+    SDC = code;
+    SD = Promise.all(["ask", "ask-x"].map(function (n) {
+      return fetch("/i18n/" + encodeURIComponent(code) + "/js/" + n + ".json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    })).then(function (a) { var m = {}; a.forEach(function (d) { for (var k in d) if (!(k in m)) m[k] = d[k]; }); return m; });
+    return SD;
+  }
+  var NUM = /(^|[^A-Za-z{0-9])(\d[\d,]*(?:\.\d+)?)/g;
+  function look(M, t) {
+    var core = t.trim(); if (!core || !/[A-Za-z]{2}/.test(core)) return null;
+    if (M[core]) return t.replace(core, M[core]);
+    var nums = [], k = core.replace(NUM, function (m, p, n) { nums.push(n); return p + "{" + nums.length + "}"; });
+    var v = M[k]; if (!v) { var c2 = k.replace(/[\s:·…]+$/, ""); v = M[c2] && M[c2] + k.slice(c2.length); }
+    if (!v) return null;
+    return t.replace(core, v.replace(/\{(\d+)\}/g, function (m, i) { return nums[i - 1] != null ? nums[i - 1] : m; }));
+  }
+  function selfTr(el) {
+    var o = other(); if (!el || !o || o.by !== "self") return;
+    selfDict(o.code).then(function (M) {
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, all = [];
+      while ((n = w.nextNode())) all.push(n);
+      all.forEach(function (x) { var y = look(M, x.nodeValue); if (y != null && y !== x.nodeValue) x.nodeValue = y; });
+      [].forEach.call(el.querySelectorAll("[placeholder],[aria-label]"), function (e) {
+        ["placeholder", "aria-label"].forEach(function (a) { var v = e.getAttribute(a), y = v && look(M, v); if (y) e.setAttribute(a, y); });
+      });
+    });
   }
   function T(o) { var l = lang(); return (o && (o[l] || o.fa || o.en)) || ""; }
 
@@ -196,7 +254,7 @@
   function add(cls, html) {
     var d = document.createElement("div");
     d.className = "ask-msg " + cls; d.innerHTML = html;
-    body.appendChild(d); body.scrollTop = body.scrollHeight; return d;
+    body.appendChild(d); body.scrollTop = body.scrollHeight; if (cls !== "ask-me") selfTr(d); return d;
   }
   function card(url, title, sub, tag) {
     return "<a class='ask-res' href='" + esc(url) + "'>" + (tag ? "<u>" + esc(tag) + "</u>" : "") + esc(title) +
@@ -217,7 +275,7 @@
     XL = new Promise(function (ok) {
       if (window.EKX) return ok(window.EKX);
       var sc = document.createElement("script");
-      sc.src = "/assets/ask-x.js?v=3"; sc.async = true;
+      sc.src = "/assets/ask-x.js?v=4"; sc.async = true;
       sc.onload = function () { ok(window.EKX || null); };
       sc.onerror = function () { XL = null; ok(null); };
       document.head.appendChild(sc);
@@ -237,11 +295,11 @@
     Promise.all([load().catch(function () { return null; }), liveAnswer(qs), xAnswer(qs)]).then(function (r) {
       var lv = r[1], xa = r[2];
       if (xa && xa.html) {
-        wait.innerHTML = xa.html + (xa.u ? card(xa.u, xa.label || T(S.live.more), "", T(S.g[xa.tag] || S.g.live)) : "");
+        wait.innerHTML = xa.html + (xa.u ? card(xa.u, xa.label || T(S.live.more), "", T(S.g[xa.tag] || S.g.live)) : ""); selfTr(wait);
         body.scrollTop = Math.max(0, wait.offsetTop - body.offsetTop - 8);
         return;
       }
-      if (!IDX && !lv) { wait.innerHTML = esc(T(S.err)) + tgBtn(); return; }
+      if (!IDX && !lv) { wait.innerHTML = esc(T(S.err)) + tgBtn(); selfTr(wait); return; }
       var hits = search(qs), html = "";
       if (lv) html += lv.html + card(lv.u, T(S.live.more), "", T(S.g.live));
       if (hits.length) {
@@ -258,7 +316,7 @@
       }
       if (!html) html = esc(T(S.none)) + tgBtn();
       else if (!lv && (!hits.length || hits[0].weak)) html += tgBtn();
-      wait.innerHTML = html;
+      wait.innerHTML = html; selfTr(wait);
       body.scrollTop = body.scrollHeight;
     });
   }
@@ -277,7 +335,7 @@
   function build() {
     if (V2) document.documentElement.classList.add('ask-v2');
     fab = document.createElement("button");
-    fab.id = "ask-fab"; fab.type = "button"; fab.setAttribute("aria-label", "Entekhab assistant");
+    fab.id = "ask-fab"; fab.type = "button"; fab.setAttribute("aria-label", T(S.fab));
     /* Satoshi Nakamoto (renamed from Nima, owner 2026-11-27 11:23), the masked guide character (owner, 2026-11-27: his own picture, the background removed): the assistant's face */
     fab.innerHTML = AV + "<span class='ask-lbl'>" + esc(T(S.fab)) + "</span>";
     document.body.appendChild(fab);
@@ -293,7 +351,8 @@
     document.body.appendChild(panel);
     body = panel.querySelector(".ask-body");
     input = panel.querySelector("input");
-    add("ask-bot", esc(T(S.hi)) + chips());
+    hiEl = add("ask-bot", esc(T(S.hi)) + chips());
+    panel.setAttribute("dir", dir()); fab.setAttribute("dir", dir()); MODE = mode(); selfTr(fab); selfTr(panel);
 
     fab.onclick = function () { panel.classList.toggle("on"); if (panel.classList.contains("on")) { load(); loadX(); input.focus(); } };
     panel.querySelector(".ask-x").onclick = function () { panel.classList.remove("on"); };
@@ -304,15 +363,25 @@
       if (b.dataset.q) ask(b.dataset.q);
       else if (b.dataset.tg) toTelegram();
     });
-    window.addEventListener("ek-lang", function () { relabel(); });
+    /* the language can change without a reload: the site's own switch, a page's own i18n (<html lang>), the menus */
+    window.addEventListener("ek-lang", later);
+    window.addEventListener("ek-clang", later);
+    try { new MutationObserver(later).observe(DE, { attributes: true, attributeFilter: ["lang", "dir", "class", "data-pro-lang"] }); } catch (e) {}
   }
+  var hiEl = null, MODE = "", tk = 0;
+  function mode() { var o = other(); return lang() + "|" + (o ? o.by + ":" + o.code : "") + "|" + dir(); }
+  function later() { clearTimeout(tk); tk = setTimeout(function () { if (panel && mode() !== MODE) relabel(); }, 60); }
   function relabel() {
     if (!panel) return;
+    MODE = mode();
+    panel.setAttribute("dir", dir()); fab.setAttribute("dir", dir());
+    if (hiEl) hiEl.innerHTML = esc(T(S.hi)) + chips();
     fab.querySelector(".ask-lbl").textContent = T(S.fab); fab.setAttribute("aria-label", T(S.fab));
     panel.querySelector(".ask-hd b").textContent = T(S.title);
     panel.querySelector(".ask-hd small").textContent = T(S.sub);
     panel.querySelector(".ask-note").textContent = T(S.note);
     input.placeholder = T(S.ph);
+    selfTr(fab); selfTr(panel);
     if (IDX) { (IDX.docs || []).forEach(function (d) { d._h = norm([T(d.t), d.t.fa, d.t.en, d.k || ""].join(" ")); }); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
