@@ -7,7 +7,7 @@ on:
     branches: [card-preview]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   draw:
@@ -21,8 +21,14 @@ jobs:
       - env:
           CHROME: /usr/bin/google-chrome
         run: python scripts/card_preview.py out
-      - uses: actions/upload-artifact@v4
-        with:
-          name: cards
-          retention-days: 3
-          path: out/*.png
+      - name: Keep the pictures on the card-preview-out branch (the preview reads them from git)
+        run: |
+          python -c "
+          import glob
+          from PIL import Image
+          for f in glob.glob('out/*.png'):
+              Image.open(f).convert('RGB').save(f[:-4] + '.jpg', quality=90, subsampling=0)
+          "
+          cd out && rm -f *.html *.png && git init -q -b card-preview-out && git add -A
+          git -c user.name=preview -c user.email=preview@users.noreply.github.com commit -qm "card preview ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" card-preview-out
