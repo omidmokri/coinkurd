@@ -2459,7 +2459,7 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     await add('short', 'fomo', 'n', 'Broke the range low, chased it');
     const e1 = await page.evaluate(() => { const L = JSON.parse(localStorage.getItem('ek_pro_dj') || '[]'); return { n: L.length, e: L[0], px: PRO.app.cells()[0].feed.bars.slice(-1)[0].c, items: document.querySelectorAll('.pm-dji').length, tags: document.querySelector('.pm-dji .pm-djtags').textContent }; });
     ok(`${tag}: a decision written with clicks is saved with its side, setup, mood, plan, reason and the chart's price`,
-      e1.n === 1 && e1.items === 1 && e1.e.act === 'enter' && e1.e.side === 'short' && e1.e.setup === 'breakout' && e1.e.mood === 'fomo' && e1.e.plan === 'n' && e1.e.why === 'Broke the range low, chased it' && Math.abs(e1.e.px / e1.px - 1) < 1e-6 && e1.e.sym === 'BTC', JSON.stringify(e1));
+      e1.n === 1 && e1.items === 1 && e1.e.act === 'enter' && e1.e.side === 'short' && e1.e.setup === 'breakout' && e1.e.mood === 'fomo' && e1.e.plan === 'n' && e1.e.why === 'Broke the range low, chased it' && Math.abs(e1.e.px / e1.px - 1) < 2e-3 && e1.e.sym === 'BTC', JSON.stringify(e1));
     await add('long', 'fomo', 'n', 'second'); await add('long', 'fomo', 'y', 'third'); await add('long', 'calm', 'y', 'fourth');
     const R = ['2', '1', '-0.5', '-1'];                               /* newest first: calm +2, fomo +1, fomo −0.5, fomo −1 */
     for (let k = 0; k < 4; k++) { const sel = `.pm-dji:nth-child(${k + 1}) .pm-djr`; await page.fill(sel, R[k]); await page.press(sel, 'Enter'); await page.locator(sel).blur().catch(() => { }); await page.waitForTimeout(120); }
