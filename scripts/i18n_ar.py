@@ -473,7 +473,17 @@ def engine():
 
 
 # ------------------------------------------------------------------ the head snippet and the script tag
-HEAD = ('<script id="ek-ar-h">try{if(localStorage.getItem("ek_ar")==="1"&&!/^\\/encyclopedia\\//.test(location.pathname)){'
+# The page's own language wins over a saved one. A language chosen once (ek_l for the 63 world languages, ek_ar for
+# Arabic) stays saved, and a later switch back to Persian or Kurdish that did not clear it (another page's own switch,
+# a link with ?lang=, a page copy such as /de/heatmap/) left the menus of a Persian page in German. Both head
+# snippets (this one and scripts/i18n_site.py HEAD) run this first, so every script after them sees one language:
+#   ?lang=fa|ckb|en on an original page -> that language, nothing else saved;
+#   ck_lang fa or ckb -> no world or Arabic language left behind.
+# A page copy (/de/heatmap/, window.EKLP.c) has set its own keys a moment before and is left alone.
+LANG_FIX = ('(function(){var s=localStorage,E=window.EKLP,q=(/[?&]lang=(fa|ckb|en)(?:&|#|$)/.exec(location.search)||[])[1];'
+            'if(q&&!(E&&E.c&&E.c!=="fa")){s.setItem("ck_lang",q);s.removeItem("ek_l");s.removeItem("ek_ar")}'
+            'var c=s.getItem("ck_lang");if(c==="fa"||c==="ckb"){s.removeItem("ek_l");s.removeItem("ek_ar")}})();')
+HEAD = ('<script id="ek-ar-h">try{' + LANG_FIX + 'if(localStorage.getItem("ek_ar")==="1"&&!/^\\/encyclopedia\\//.test(location.pathname)){'
         'var h=document.documentElement;h.classList.add("ek-ar","ek-ar-wait");h.dir="rtl";'
         'setTimeout(function(){h.classList.remove("ek-ar-wait")},2600)}}catch(e){}</script>'
         '<style id="ek-ar-s">html.ek-ar-wait body{opacity:0!important}</style>')
