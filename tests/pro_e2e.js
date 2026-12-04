@@ -1214,6 +1214,135 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
   }
 
   /* ---------- Phase C/D: the position planner on the chart, the risk board, the matrix, the regime card, the data library */
+  /* ---------- phones and the Entekhab apps (mshell): the chart fills the screen; the site's header and tab bar come on a
+     tap of the logo or a swipe; ⋯ holds every other tool; every dialog (ODM first) is a sheet with the market still live above it */
+  if (!ONLY || ONLY === 'mob') for (const [vw, vh, lang] of [[390, 844, 'fa'], [390, 844, 'ckb'], [390, 844, 'ar'], [390, 844, 'en'], [844, 390, 'fa']]) {
+    const tag = `mob ${lang} ${vw}x${vh}`, land = vw > vh, e0 = errors.length;
+    const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'en-US', timezoneId: 'Asia/Tehran', serviceWorkers: 'block',
+      userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 EntekhabApp/1.0.1' });
+    const page = await ctx.newPage(), stats = { rest: 0, ws: 0, msgs: 0 };
+    page.on('pageerror', e => errors.push(`[${tag}] pageerror: ${e.message}\n${(e.stack || '').split('\n').slice(0, 4).join('\n')}`));
+    page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED|net::|has been blocked by CORS policy/.test(m.text())) errors.push(`[${tag}] console: ${m.text()}`); });
+    await mockNet(page, stats);
+    await page.addInitScript(() => { try { if (!sessionStorage.getItem('kept')) { localStorage.clear(); sessionStorage.setItem('kept', '1'); } } catch (e) { } });
+    await page.goto(`${base}/market/?lang=${lang}&mshell=1`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.PRO && PRO.app && PRO.app.cells().length && PRO.app.cells()[0].disp.length > 100, null, { timeout: 25000 }).catch(() => { });
+    await page.waitForTimeout(1800);
+    const n = (k) => `9${land ? 'L' : ''}_${lang}_${k}`;
+    const geo = () => page.evaluate(() => {
+      const r = s => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(), cs = getComputedStyle(e); return { t: Math.round(b.top), b: Math.round(b.bottom), l: Math.round(b.left), r: Math.round(b.right), h: Math.round(b.height), vis: cs.display !== 'none' && cs.visibility !== 'hidden' && b.height > 0 }; };
+      const c = PRO.app.active();
+      return { mob: document.documentElement.classList.contains('pm-mob'), land: document.documentElement.classList.contains('pm-land'), H: innerHeight, W: innerWidth,
+        sh: document.documentElement.classList.contains('pm-mshow-h'), sb: document.documentElement.classList.contains('pm-mshow-b'),
+        pro: r('#pro'), ekh: r('#ekh'), ekb: r('#ekb'), ekf: r('#ekf'), fab: r('#ask-fab'), top: r('#pro .pm-top'), bot: r('#pro .pm-bot'), logo: r('#pro .pm-mlogo'), more: r('#pro .pm-mmore'),
+        box: (() => { const b = c.box.getBoundingClientRect(); return { t: Math.round(b.top), b: Math.round(b.bottom), h: Math.round(b.height) }; })(), sy: scrollY, docH: document.documentElement.scrollHeight };
+    });
+    const swipe = (sel, dy) => page.evaluate(([sel, dy]) => {
+      const el = document.querySelector(sel), b = el.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+      const t0 = new Touch({ identifier: 1, target: el, clientX: x, clientY: y }), t1 = new Touch({ identifier: 1, target: el, clientX: x + 3, clientY: y + dy });
+      el.dispatchEvent(new TouchEvent('touchstart', { touches: [t0], targetTouches: [t0], changedTouches: [t0], bubbles: true, cancelable: true }));
+      el.dispatchEvent(new TouchEvent('touchmove', { touches: [t1], targetTouches: [t1], changedTouches: [t1], bubbles: true, cancelable: true }));
+      el.dispatchEvent(new TouchEvent('touchend', { touches: [], targetTouches: [], changedTouches: [t1], bubbles: true, cancelable: true }));
+    }, [sel, dy]);
+    const tapAt = async (x, y) => { await page.touchscreen.tap(x, y); await page.waitForTimeout(450); };
+    const tapSel = async sel => { const b = await page.$eval(sel, e => { e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); await tapAt(b[0], b[1]); };
+    const sheetSt = () => page.evaluate(() => {
+      const m = document.querySelector('#pro .pm-modal'); if (!m) return null; const box = m.querySelector('.pm-mbox').getBoundingClientRect(), c = PRO.app.active().box.getBoundingClientRect();
+      const hit = document.elementFromPoint(innerWidth / 2, Math.max(60, box.top / 2));
+      return { sheet: m.classList.contains('pm-sheet'), kind: m._kind || m.getAttribute('data-msh') || '', f: PRO.mshell.sheetH(), top: Math.round(box.top), bot: Math.round(box.bottom), grip: !!m.querySelector('.pm-mgrip'),
+        chartB: Math.round(c.bottom), chartH: Math.round(c.height), hitChart: !!(hit && hit.closest && hit.closest('.pm-cell')), range: JSON.stringify(PRO.app.active().chart.timeScale().getVisibleLogicalRange()) };
+    });
+
+    /* 1. the chart owns the screen */
+    const g0 = await geo();
+    ok(`${tag}: phone shell on; the site's header, tab bar, footer and help button are out of sight; the workspace fills the screen and the page does not scroll`,
+      g0.mob && g0.land === land && (!g0.ekh || g0.ekh.b <= 1 || !g0.ekh.vis) && (!g0.ekb || g0.ekb.t >= g0.H - 1 || !g0.ekb.vis) && (!g0.ekf || !g0.ekf.vis) && (!g0.fab || !g0.fab.vis)
+      && g0.pro.t <= 1 && g0.pro.b >= g0.H - 1 && g0.sy === 0 && g0.docH <= g0.H + 2, JSON.stringify(g0));
+    ok(`${tag}: the chart gets most of the height (${land ? '≥ 55%' : '≥ 70%'}); the small logo and ⋯ sit in the toolbar`,
+      g0.box.h >= g0.H * (land ? 0.55 : 0.7) && g0.logo && g0.logo.vis && g0.logo.h <= 44 && g0.more && g0.more.vis && g0.top.t <= 30, JSON.stringify(g0.box) + JSON.stringify(g0.logo));
+    ok(`${tag}: ${land ? 'sideways the bottom bar steps away too' : 'the bottom bar of the workspace stays (coin list, alerts …)'}`, land ? !(g0.bot && g0.bot.vis) : (g0.bot && g0.bot.vis && g0.bot.b <= g0.H + 1), JSON.stringify(g0.bot));
+    await shot(page, n('1_chart'));
+
+    /* 2. the logo brings the site back, a tap on the chart sends it away; swipes do the same */
+    await tapSel('#pro .pm-mlogo');
+    const g1 = await geo();
+    ok(`${tag}: a tap on the logo shows the site's header and tab bar over the chart`, g1.sh && g1.sb && g1.ekh && g1.ekh.vis && g1.ekh.t >= -1 && (!g1.ekb || land || g1.ekb.b <= g1.H + 1), JSON.stringify([g1.ekh, g1.ekb]));
+    await shot(page, n('2_site'));
+    await tapAt(vw / 2, g1.box.t + g1.box.h * 0.6); await page.waitForTimeout(400);
+    const g2 = await geo();
+    ok(`${tag}: a tap on the chart hides them again`, !g2.sh && !g2.sb, JSON.stringify([g2.sh, g2.sb]));
+    await swipe('#pro .pm-top', 90); await page.waitForTimeout(450);
+    const g3 = await geo();
+    ok(`${tag}: a swipe down on the toolbar brings the header`, g3.sh && g3.ekh && g3.ekh.t >= -1, JSON.stringify(g3.ekh));
+    await tapAt(vw / 2, g3.box.t + g3.box.h * 0.6);
+    if (!land) {
+      await swipe('#pro .pm-bot', -90); await page.waitForTimeout(450);
+      const g4 = await geo();
+      ok(`${tag}: a swipe up on the bottom bar brings the site's tab bar`, g4.sb && (!g4.ekb || g4.ekb.b <= g4.H + 1), JSON.stringify(g4.ekb));
+      await shot(page, n('3_tabs'));
+      await tapAt(vw / 2, g4.box.t + g4.box.h * 0.4);
+    }
+
+    /* 3. ⋯: every tool of the desktop toolbar, as a grid in a sheet */
+    await tapSel('#pro .pm-mmore'); await page.waitForTimeout(500);
+    const t1 = await page.evaluate(() => ({ tiles: [...document.querySelectorAll('.pm-mgi span')].map(s => s.textContent), heads: document.querySelectorAll('.pm-mgh').length }));
+    const s1 = await sheetSt();
+    ok(`${tag}: ⋯ opens every other tool (≥ 18 tiles in groups) as a sheet; the chart is still there above it`, t1.tiles.length >= 18 && t1.heads >= 4 && s1 && s1.sheet && s1.grip && s1.hitChart, JSON.stringify([t1.tiles.length, t1.heads, s1]));
+    await shot(page, n('4_more'));
+    /* a tile presses the real button: the screener */
+    const scrT = await page.evaluate(() => { const b = document.getElementById('pm-scr'); return b ? (b.getAttribute('aria-label') || b.title || b.textContent).trim() : ''; });
+    const ti = t1.tiles.indexOf(scrT);
+    if (ti >= 0) { await page.evaluate(i => document.querySelectorAll('.pm-mgi')[i].click(), ti); await page.waitForTimeout(1200); }
+    const scr = await page.evaluate(() => !!document.querySelector('.pm-scr'));
+    ok(`${tag}: a tile opens the real tool (the market watch), as a sheet too`, ti >= 0 && scr, scrT);
+    await page.evaluate(() => PRO.app.closeModal()); await page.waitForTimeout(300);
+
+    /* 4. ODM: half the screen, the chart live above it, the grip makes it taller, shorter or closes it */
+    await page.evaluate(() => document.querySelector('#pm-odm').click()); await page.waitForSelector('.pm-odm', { timeout: 6000 }).catch(() => { }); await page.waitForTimeout(700);
+    const o1 = await sheetSt();
+    ok(`${tag}: ODM opens as a sheet over the ${land ? 'lower part' : 'lower half'}; the chart shrinks to the space above it and is still reachable`,
+      o1 && o1.sheet && o1.f > 0.4 && o1.f < 0.65 && o1.hitChart && o1.chartB <= o1.top + 2 && o1.chartH >= (land ? 90 : 220), JSON.stringify(o1));
+    await shot(page, n('5_odm'));
+    /* pan the chart above the sheet: it moves, and ODM stays open */
+    const cx = vw / 2, cy = Math.max(70, o1.top * 0.55);
+    await page.mouse.move(cx, cy); await page.mouse.down(); await page.mouse.move(cx + 120, cy, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(400);
+    const o2 = await sheetSt();
+    ok(`${tag}: dragging the chart above ODM moves the chart and leaves ODM open (nothing is locked)`, o2 && o2.range !== o1.range && !!(await page.$('.pm-odm')), JSON.stringify([o1.range, o2 && o2.range]));
+    /* the grip: up to the tall stop, back down, then away */
+    const grip = async dy => { const b = await page.$eval('#pro .pm-modal .pm-mgrip', e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); await page.mouse.move(b[0], b[1]); await page.mouse.down(); await page.mouse.move(b[0], b[1] + dy, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(450); };
+    await grip(-vh * 0.35);
+    const o3 = await sheetSt();
+    ok(`${tag}: the grip drags ODM up to the tall stop`, o3 && Math.abs(o3.f - 0.92) < 0.01, JSON.stringify(o3 && o3.f));
+    await shot(page, n('6_odm_tall'));
+    await grip(vh * 0.5);
+    const o4 = await sheetSt();
+    ok(`${tag}: …and down to the short stop, the chart growing back`, o4 && Math.abs(o4.f - 0.36) < 0.01 && o4.chartH > o1.chartH, JSON.stringify(o4));
+    await shot(page, n('7_odm_short'));
+    const kept = await page.evaluate(() => localStorage.getItem('ek_pro_msh'));
+    await grip(vh * 0.3);
+    ok(`${tag}: a drag further down closes ODM; the chart has the whole screen again; the chosen height is kept for next time`, !(await page.$('.pm-odm')) && (await geo()).box.h >= vh * (land ? 0.55 : 0.7) && /0\.36/.test(kept || ''), kept);
+
+    /* 5. the currency picker: the real US dollar next to tether, every pair priced in dollars */
+    if (lang === 'fa' && !land) {
+      await page.evaluate(() => document.getElementById('pm-cur').click()); await page.waitForTimeout(700);
+      const cm = await page.evaluate(() => { const g = c => { const e = document.querySelector('.pm-cui[data-c="' + c + '"]'); return e ? e.querySelector('b').textContent.trim() + ' | ' + e.textContent.replace(/\s+/g, ' ').trim() : null; }; return { usd: g('USN'), usdt: g('USD'), sheet: !!document.querySelector('#pro .pm-modal.pm-sheet .pm-cui') }; });
+      ok(`${tag}: the currency picker lists the US dollar (USD) and tether (USDT) as two different choices, as a sheet`, cm.usd && cm.usdt && /^USD\b/.test(cm.usd) && /^USDT\b/.test(cm.usdt) && cm.sheet, JSON.stringify(cm));
+      await shot(page, n('8_cur'));
+      await page.evaluate(() => document.querySelector('.pm-cui[data-c="USN"]').click()); await page.waitForTimeout(400); await page.evaluate(() => PRO.app.closeModal());
+      await waitSym(page, 'BTC_USD'); await page.waitForTimeout(1500);
+      const u1 = await conv(page);
+      const u2 = await page.evaluate(() => { const R = PRO.fx.rate('USN'), c = PRO.app.active(); return { old: R.at(Date.UTC(2021, 0, 5) / 1000), now: R.at(Date.now() / 1000), pair: (c.el.querySelector('.pm-lsym') || {}).textContent, cur: PRO.fx.cur(), btn: document.getElementById('pm-cur').textContent }; });
+      ok(`${tag}: choosing USD gives BTC/USD: every bar = the Binance USDT bar × the dollar value of one tether that day (1 before March 2024)`,
+        u1.sym === 'BTC_USD' && u1.src === 'fiat' && u1.bad === 0 && u1.n > 300 && u2.old === 1 && u2.now > 0.98 && u2.now < 1.02 && Math.abs(u1.last / u1.usd - u2.now) < 0.005 && /USD/.test(u2.pair) && !/USDT/.test(u2.pair), JSON.stringify([u1, u2]));
+      await shot(page, n('9_btcusd'));
+      await page.evaluate(() => PRO.app.applySym('ETH_USD')); await waitSym(page, 'ETH_USD'); await page.waitForTimeout(800);
+      const u3 = await conv(page);
+      ok(`${tag}: …and ETH/USD the same way`, u3.sym === 'ETH_USD' && u3.bad === 0 && u3.n > 300, JSON.stringify(u3));
+    }
+    ok(`${tag}: no script errors`, errors.length === e0, errors.slice(e0).join(' || '));
+    await ctx.close();
+  }
+
   if (!ONLY || ONLY === 'cd') for (const [vw, vh, lang] of [[1280, 860, 'en'], [390, 800, 'fa']]) {
     const { page, ctx } = await newPage(vw, vh, lang);
     const tag = `cd ${lang} ${vw}`;

@@ -12,7 +12,11 @@
           currency's first known day there is no rate, so no candle: nothing is extrapolated backwards.
      the visitor's own rate: «1 USDT = X» or «1 USD = X» (a dollar rate is turned into a tether rate with that day's
           dollar value of one tether), the same for every bar — the page then says «your rate» wherever it is used.
-   USD means no conversion at all: Binance's USDT pairs, as before.
+   USD means no conversion at all: Binance's USDT pairs, as before (shown as tether, USDT).
+   USN is the real US dollar (the picker shows it as USD): every USDT price × the dollar value of one tether that day,
+     data/fx/USDT.json ("USD per 1 USDT", exchange-api, daily since 2 March 2024, 1 before). Its charts are BTC_USD …
+     (P.fx.sq turns the picker's code into the code a symbol ends with). The internal code differs from USD only so that
+     a choice saved as USD keeps meaning the plain USDT pairs it always meant.
 
    What the visitor starts with (until they choose; their choice is kept in this browser, ek_pro_fx):
      Persian → toman (Afghanistan: afghani, Tajikistan: somoni); Kurdish → toman (Iraq: dinar); every other language →
@@ -57,12 +61,14 @@
   var DN = {}, SY = {};
   function name(code, lang) {
     lang = lang || LANG;
+    if (code === 'USN') code = 'USD';
     if (code === 'IRT') return P.tr ? P.tr(lang, 'tomanName') : 'Iranian toman';
     var loc = bcp(lang);
     try { var dn = DN[loc] || (DN[loc] = new Intl.DisplayNames([loc, 'en'], { type: 'currency' })); var n = dn.of(code); if (n && n !== code) return n; } catch (e) { }
     try { var de = DN.en || (DN.en = new Intl.DisplayNames(['en'], { type: 'currency' })); return de.of(code) || code; } catch (e2) { return code; }
   }
   function symbol(code, lang) {
+    if (code === 'USN') code = 'USD';
     if (code === 'IRT') return P.tr ? P.tr(lang || LANG, 'toman') : 'IRT';
     var k = (lang || LANG) + code; if (SY[k]) return SY[k];
     var s = code;
@@ -86,6 +92,8 @@
      multi-country francs and dollars (XOF, XAF, XCD, XPF) — they get a plain coin glyph instead */
   function flag(code) {
     if (code === 'EUR') return '/assets/pro/flags/eu.svg';
+    if (code === 'USD') return '/data/logos/USDT.png';                /* the plain USDT pairs: tether's own logo, not a flag */
+    if (code === 'USN') return '/assets/pro/flags/us.svg';
     if (code === 'IRT') return '/assets/pro/flags/ir.svg';
     if (/^X/.test(code)) return '/assets/pro/ic/cur.svg';
     return '/assets/pro/flags/' + code.slice(0, 2).toLowerCase() + '.svg';
@@ -160,7 +168,9 @@
   Rate.prototype.ref = function (t) {
     var a = this.pts; if (!a || !a.length) return null;
     var n = a.length;
-    if (t < a[0][0] - 2 * 86400) return null;
+    /* the dollar: before 2 March 2024 the dollar value of one tether is taken as 1, as scripts/fx_rates.py does for
+       every other currency's rate (so BTC_USD keeps Binance's whole history, like BTC_EUR) */
+    if (t < a[0][0] - 2 * 86400) return this.code === 'USDT' ? 1 : null;
     if (t <= a[0][0]) return a[0][1];
     if (t >= a[n - 1][0]) return a[n - 1][1];
     var lo = 0, hi = n - 1; while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (a[mid][0] <= t) lo = mid; else hi = mid; }
@@ -181,7 +191,8 @@
     if (ownVal(this.code) != null) return 'own';
     return this.src === 'ecb' ? 'ECB' : this.src === 'xapi' ? 'exchange-api' : this.src || '';
   };
-  function rate(code) { return RT[code] || (RT[code] = new Rate(code)); }
+  /* the dollar (BTC_USD's quote, the picker's USN) is worked out with the dollar value of one tether: USDT.json */
+  function rate(code) { if (code === 'USD' || code === 'USN') code = 'USDT'; return RT[code] || (RT[code] = new Rate(code)); }
 
   /* ---------------------------------------------------------------- the public surface */
   P.fx = {
@@ -198,6 +209,8 @@
     },
     /* USD: Binance's USDT pairs, nothing converted */
     plain: function (code) { return (code || P.fx.cur()) === 'USD'; },
+    /* the code a symbol ends with for this currency (BTC_EUR, BTC_USD): the real dollar's picker code USN is USD there */
+    sq: function (code) { return code === 'USN' ? 'USD' : code; },
     own: function (code) { var o = ST.own[code]; return o ? { v: o.v, per: o.per, at: o.at } : null; },
     ownVal: ownVal,
     setOwn: function (code, v, per) {
