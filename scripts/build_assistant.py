@@ -21,6 +21,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import reality_common as R  # noqa: E402
 import assistant_kb as KB  # noqa: E402
+import assistant_guides as GUIDES  # noqa: E402  (how-to for every page and tool)
 
 TG_ADMIN = "Kurdistan_Coin"
 MAX_POSTS = 140
@@ -301,7 +302,7 @@ def faq():
            "No. Nothing here is financial advice; these are educational tools and data, and the decision and the risk are yours. Crypto trading carries high risk."),
          "/terms/"),
     ]
-    kb = [{"q": q, "t": tri(t), "a": tri(a), "u": u, "g": "faq"} for q, t, a, u in KB.FAQ]
+    kb = [{"q": q, "t": tri(t), "a": tri(a), "u": u, "g": "faq"} for q, t, a, u in KB.FAQ + GUIDES.GUIDES]
     covered = {x["t"]["en"] for x in kb} | {"How do I contact you?", "Is the site free?", "Where are the Telegram channel and group?"}
     old = [{"q": q, "t": tri(t), "a": tri(a), "u": u, "g": "faq"} for q, t, a, u in F if tri(t)["en"] not in covered]
     return kb + old

@@ -15,13 +15,13 @@
 
   var S = {
     title: { fa: "ساتوشی ناکاموتو · راهنمای مجازی انتخاب", ckb: "ساتۆشی ناکامۆتۆ · ڕێنمای مەجازیی Entekhab", en: "Satoshi Nakamoto · Entekhab's virtual guide" },
-    sub: { fa: "جستجوی هوشمند در کل سایت", ckb: "گەڕانی زیرەک لە هەموو سایتدا", en: "Smart search across the site" },
+    sub: { fa: "قیمت زنده، ماشین‌حساب و راهنمای همهٔ ابزارها", ckb: "نرخی زیندوو، ژمێرەر و ڕێنمایی هەموو ئامرازەکان", en: "Live prices, a calculator and a guide to every tool" },
     fab: { fa: "پشتیبانی", ckb: "پشتگیری", en: "Help" },
     ph: { fa: "سؤالتان را بنویسید…", ckb: "پرسیارەکەت بنووسە…", en: "Ask a question…" },
     hi: {
-      fa: "سلام 👋 من ساتوشی ناکاموتو هستم، راهنمای مجازی انتخاب (یک شخصیت راهنما، نه خود ساتوشی). هر چیزی دربارهٔ سایت، ابزارها، آکادمی، دانشنامه یا قیمت‌های لحظه‌ای بپرسید — از محتوای خود سایت برایتان پیدا می‌کنم.",
-      ckb: "سڵاو 👋 من ساتۆشی ناکامۆتۆم، ڕێنمای مەجازیی Entekhab (کەسایەتییەکی ڕێنما، نەک خودی ساتۆشی). هەر شتێک دەربارەی سایت، ئامرازەکان، ئەکادیمیا یان نرخی ئێستا بپرسە.",
-      en: "Hi 👋 I'm Satoshi Nakamoto, Entekhab's virtual guide (a guide character, not the real Satoshi). Ask me anything about the site, its tools, the academy, the encyclopedia or live prices — I'll find it in the site's own content."
+      fa: "سلام 👋 من ساتوشی ناکاموتو هستم، راهنمای مجازی انتخاب (یک شخصیت راهنما، نه خود ساتوشی). قیمت لحظه‌ای هر ارز را به دلار، تتر و تومان می‌گویم، حد ضرر منطقی و حجم پوزیشن و قیمت لیکویید را با روش محاسبه حساب می‌کنم، ماشین‌حساب و درصد هم بلدم، و طرز کار همهٔ صفحه‌ها و ابزارهای سایت را توضیح می‌دهم.",
+      ckb: "سڵاو 👋 من ساتۆشی ناکامۆتۆم، ڕێنمای مەجازیی Entekhab (کەسایەتییەکی ڕێنما، نەک خودی ساتۆشی). نرخی ئێستای هەر دراوێک بە دۆلار و تەتەر و تمەن دەڵێم، حەدی زیانی ژیرانە و قەبارەی پۆزیشن و نرخی لیکویدەیشن دەژمێرم، ژمێرەر و سەدی دەزانم، و چۆنیەتی کارکردنی هەموو پەڕە و ئامرازەکانی سایت ڕوون دەکەمەوە.",
+      en: "Hi 👋 I'm Satoshi Nakamoto, Entekhab's virtual guide (a guide character, not the real Satoshi). I give live prices for any coin in dollars and tether, work out a sensible stop loss, position size and liquidation price with the working shown, do sums and percentages, and explain how every page and tool on the site works."
     },
     none: {
       fa: "چیزی که دقیقاً به این بخورد پیدا نکردم. می‌توانید جور دیگری بپرسید، یا مستقیم با پشتیبان حرف بزنید:",
@@ -35,11 +35,11 @@
     err: { fa: "نتوانستم نمایه را بخوانم. اینترنت را بررسی کنید یا بعداً دوباره امتحان کنید.", ckb: "نەمتوانی ئیندێکس بخوێنمەوە.", en: "I couldn't load the index. Check your connection and try again." },
     load: { fa: "یک لحظه…", ckb: "چرکەیەک…", en: "One moment…" },
     inBot: { fa: "همین بخش در ربات تلگرام", ckb: "هەمان بەش لە بۆتی تێلێگرام", en: "The same section in the Telegram bot" },
-    note: { fa: "جواب‌ها از محتوای خود سایت است، نه توصیهٔ مالی.", ckb: "وەڵامەکان لە ناوەڕۆکی سایتەوەن، نەک ئامۆژگاریی دارایی.", en: "Answers come from the site's own content — not financial advice." },
+    note: { fa: "قیمت‌ها از Binance و دادهٔ خود سایت؛ جواب‌ها توصیهٔ مالی نیست.", ckb: "نرخەکان لە Binance و داتای سایتەوەن؛ ئامۆژگاریی دارایی نییە.", en: "Prices from Binance and the site's own data; not financial advice." },
     sug: {
-      fa: ["چطور هشدار قیمت بگذارم؟", "قیمت بیت‌کوین", "اپلیکیشن و افزونه", "ربات تلگرام چه می‌کند؟", "کلاس زنده دارید؟"],
-      ckb: ["چۆن ئاگاداریی نرخ دابنێم؟", "نرخی بیتکۆین", "ئەپی ئەندرۆید", "بۆتی تێلێگرام"],
-      en: ["How do I set a price alert?", "Bitcoin price", "Is there an app?", "What does the Telegram bot do?"]
+      fa: ["قیمت بیت‌کوین الان", "حد ضرر منطقی اتریوم", "سرمایه ۱۰۰۰ ریسک ۱٪ ورود ۱۰۰ حد ضرر ۹۵", "۲۵۰ × ۱۲ ÷ ۳", "بیشترین رشد امروز", "چطور هشدار قیمت بگذارم؟", "چه کارهایی بلدی؟"],
+      ckb: ["نرخی بیتکۆین ئێستا", "حەدی زیانی ژیرانەی ئیتریۆم", "سەرمایە ١٠٠٠ ڕیسک ١٪ چوونە ١٠٠ حەدی زیان ٩٥", "٢٥٠ × ١٢ ÷ ٣", "چۆن ئاگاداریی نرخ دابنێم؟"],
+      en: ["Bitcoin price now", "Sensible stop loss for ETH", "capital 1000 risk 1% entry 100 stop 95", "250 × 12 ÷ 3", "Top gainers today", "How do I set a price alert?", "What can you do?"]
     },
     live: {
       fng: { fa: "شاخص ترس و طمع الان", ckb: "پێوەری ترس و تەماح ئێستا", en: "Fear & Greed right now" },
@@ -53,7 +53,8 @@
       page: { fa: "صفحه", ckb: "پەڕە", en: "Page" }, term: { fa: "دانشنامه", ckb: "زانستنامە", en: "Encyclopedia" },
       post: { fa: "پست کانال", ckb: "پۆستی کەناڵ", en: "Channel post" }, academy: { fa: "آکادمی", ckb: "ئەکادیمیا", en: "Academy" },
       faq: { fa: "راهنما", ckb: "ڕێنمایی", en: "Guide" }, live: { fa: "زنده", ckb: "زیندوو", en: "Live" },
-      feature: { fa: "امکانات", ckb: "تایبەتمەندی", en: "Feature" }, bot: { fa: "ربات", ckb: "بۆت", en: "Bot" }
+      feature: { fa: "امکانات", ckb: "تایبەتمەندی", en: "Feature" }, bot: { fa: "ربات", ckb: "بۆت", en: "Bot" },
+      calc: { fa: "ابزار", ckb: "ئامراز", en: "Tool" }
     }
   };
 
@@ -183,28 +184,14 @@
         return { html: out, u: "/silent-exit/" };
       });
     }
-    /* \b does not work next to Persian/Kurdish letters in JS, so match on spaces instead */
-    var m = q.match(/(^|\s)(btc|eth|sol|bnb|xrp|doge|ton|ada|avax|link|dot|trx|ltc|near|sui|apt|arb|op|pepe|shib|uni|atom|bitcoin|ethereum|solana|بیت ?کوین|بیتکۆین|اتریوم|ایتریوم|ئیتریۆم|سولانا|سۆلانا|ریپل|ڕیپڵ|دوج|شیبا|تون|کاردانو)(\s|$)/);
-    if (m && /قیمت|نرخ|چند|price|بها|چنده|how much|نرخی/.test(q)) {
-      var MAP = { bitcoin: "BTC", ethereum: "ETH", solana: "SOL", "بیت کوین": "BTC", "بیتکوین": "BTC", "بیتکۆین": "BTC", "ئیتریۆم": "ETH", "سۆلانا": "SOL", "ڕیپڵ": "XRP", "اتریوم": "ETH", "ایتریوم": "ETH", "سولانا": "SOL", "ریپل": "XRP", "دوج": "DOGE", "شیبا": "SHIB", "تون": "TON", "کاردانو": "ADA" };
-      var sym = (MAP[m[2]] || m[2]).toUpperCase();
-      return j("/data/market.json").then(function (d) {
-        if (!d || !d.coins) return null;
-        var c = d.coins.filter(function (x) { return x.coin === sym; })[0];
-        if (!c) return null;
-        var up = (c.chg24 || 0) >= 0;
-        return {
-          html: "<b>" + sym + "</b> <span class='ask-big'>$" + fmt(c.price, c.price >= 1000 ? 0 : 4) + "</span> " +
-            "<span style='color:" + (up ? "#22c55e" : "#ef4444") + "' dir='ltr'>" + (up ? "+" : "") + fmt(c.chg24, 2) + "%</span>", u: "/coins/" + sym.toLowerCase() + "/"
-        };
-      });
-    }
     return Promise.resolve(null);
   }
 
   /* ---------- UI ---------- */
   var panel, body, input, fab,
-    AV = "<span class='ask-av' aria-hidden='true'><img src='/assets/space/guide-2.webp' alt='' decoding='async' draggable='false'></span>";
+    /* ?askav=2: preview of the figure without its round background (owner's ask, 2026-12-04), until he approves it */
+    V2 = /[?&]askav=2\b/.test(location.search),
+    AV = "<span class='ask-av' aria-hidden='true'><img src='" + (V2 ? "/assets/ask-sat.webp" : "/assets/space/guide-2.webp") + "' alt='' decoding='async' draggable='false'></span>";
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function add(cls, html) {
     var d = document.createElement("div");
@@ -223,14 +210,37 @@
     return "<div class='ask-chips'>" + list.map(function (q) { return "<button type='button' data-q='" + esc(q) + "'>" + esc(q) + "</button>"; }).join("") + "</div>";
   }
 
+  /* the engine (assets/ask-x.js): live prices, stop loss, trade maths, calculator. Loaded on first open. */
+  var XL = null;
+  function loadX() {
+    if (XL) return XL;
+    XL = new Promise(function (ok) {
+      if (window.EKX) return ok(window.EKX);
+      var sc = document.createElement("script");
+      sc.src = "/assets/ask-x.js?v=1"; sc.async = true;
+      sc.onload = function () { ok(window.EKX || null); };
+      sc.onerror = function () { XL = null; ok(null); };
+      document.head.appendChild(sc);
+    });
+    return XL;
+  }
+  function xAnswer(qs) {
+    return loadX().then(function (X) { return X ? X.answer(qs, lang()) : null; }).catch(function () { return null; });
+  }
+
   function ask(qs) {
     qs = (qs || "").trim(); if (!qs) return;
     HIST.push(qs);
     add("ask-me", esc(qs));
     input.value = "";
     var wait = add("ask-bot", esc(T(S.load)));
-    Promise.all([load().catch(function () { return null; }), liveAnswer(qs)]).then(function (r) {
-      var lv = r[1];
+    Promise.all([load().catch(function () { return null; }), liveAnswer(qs), xAnswer(qs)]).then(function (r) {
+      var lv = r[1], xa = r[2];
+      if (xa && xa.html) {
+        wait.innerHTML = xa.html + (xa.u ? card(xa.u, xa.label || T(S.live.more), "", T(S.g[xa.tag] || S.g.live)) : "");
+        body.scrollTop = Math.max(0, wait.offsetTop - body.offsetTop - 8);
+        return;
+      }
       if (!IDX && !lv) { wait.innerHTML = esc(T(S.err)) + tgBtn(); return; }
       var hits = search(qs), html = "";
       if (lv) html += lv.html + card(lv.u, T(S.live.more), "", T(S.g.live));
@@ -265,6 +275,7 @@
   }
 
   function build() {
+    if (V2) document.documentElement.classList.add('ask-v2');
     fab = document.createElement("button");
     fab.id = "ask-fab"; fab.type = "button"; fab.setAttribute("aria-label", "Entekhab assistant");
     /* Satoshi Nakamoto (renamed from Nima, owner 2026-11-27 11:23), the masked guide character (owner, 2026-11-27: his own picture, the background removed): the assistant's face */
@@ -284,7 +295,7 @@
     input = panel.querySelector("input");
     add("ask-bot", esc(T(S.hi)) + chips());
 
-    fab.onclick = function () { panel.classList.toggle("on"); if (panel.classList.contains("on")) { load(); input.focus(); } };
+    fab.onclick = function () { panel.classList.toggle("on"); if (panel.classList.contains("on")) { load(); loadX(); input.focus(); } };
     panel.querySelector(".ask-x").onclick = function () { panel.classList.remove("on"); };
     panel.querySelector(".ask-ft button").onclick = function () { ask(input.value); };
     input.addEventListener("keydown", function (e) { if (e.key === "Enter") ask(input.value); });
