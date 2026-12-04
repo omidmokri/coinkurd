@@ -132,7 +132,7 @@ def episode_page(rec):
           "partOfSeries": {"@type": "PodcastSeries", "name": "نبض کریپتو · Crypto Intelligence Daily", "url": f"{BP.SITE}/podcast/"}}
     extra = (f"<style>{BR.RCSS}{CSS}</style><script type='application/ld+json'>{BP.sj(ld)}</script>"
              f"<meta property='og:image' content='{e(fa['social'])}'>")
-    BP.page(f"podcast/{rec['date']}", f"{fa['title']} | {S['title']['fa']}", fa.get("meta_description") or fa["summary"], body, extra)
+    BP.page(f"podcast/{rec['date']}/", f"{fa['title']} | {S['title']['fa']}", fa.get("meta_description") or fa["summary"], body, extra)
 
 
 def index_page(eps):
@@ -148,7 +148,7 @@ def index_page(eps):
                       f"{' '.join(TAG[l].split()[0] for l in ORDER if l in r['langs'])}</small><br><b>{e(v['title'])}</b></a>")
         return (h + BR.sec(e(S["eps"][lg]), f"<div class='pc-list'>{items}</div>")
                 + f"<p><a href='https://t.me/Coin_Kurd' rel='noopener'>{e(S['tg'][lg])}</a> · <span class='note'>{e(S['nfa'][lg])}</span></p>")
-    BP.page("podcast", S["title"]["fa"], S["lead"]["fa"], BR.finish("", BR.tri(b)), f"<style>{BR.RCSS}{CSS}</style>")
+    BP.page("podcast/", S["title"]["fa"], S["lead"]["fa"], BR.finish("", BR.tri(b)), f"<style>{BR.RCSS}{CSS}</style>")
 
 
 def build():

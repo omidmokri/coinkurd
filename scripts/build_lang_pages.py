@@ -20,10 +20,15 @@ not change), with these differences only:
     switch sets), and that sends a switch to another language to that language's own address;
   * links between main pages stay inside the language (/de/heatmap/ → /de/etf/), relative addresses made absolute.
 
-A language is ready for search engines when it is one of the site's own (ckb, ar, en) or the globe offers it
-(i18n/langs.json, built by scripts/i18n_site.py at 70%). Until then its copies work, in English where a string is not
-translated yet, but say noindex and stay out of hreflang and the sitemap. As translations are added the next build
-lists them, with nothing to change here.
+The body of a copy is written in its language at build time (scripts/lang_body.py, from the same dictionaries the
+browser uses), so the HTML a search engine reads is the page a reader sees, not the Persian page with a new title.
+
+A copy is ready for search engines page by page: its language is one of the site's own (ckb, ar, en) or the globe
+offers it (i18n/langs.json, built by scripts/i18n_site.py at 70% of the interface), AND at least READY (80%) of the
+letters of the page's own content (<main>, without the site header and footer) are really in that language in the
+copy's HTML. Until then the copy works, in English where a string is not translated yet, but says noindex and stays
+out of hreflang and the sitemap. As translations are added the next build lists it, with nothing to change here.
+i18n/pages.json records the share of each page in each language.
 
 /market/ is not copied: it has its own pages per language (scripts/build_market_l10n.py, /market/<code>/), and the
 copies link to those.
@@ -40,6 +45,7 @@ import sys
 from urllib.parse import urljoin
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lang_body  # noqa: E402
 import pro_langs  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -55,6 +61,9 @@ MARKET = "/market/"
 OWN = ("fa", "ckb", "ar", "en")               # the site's own four; fa is the original
 HOME_DESC = ("What is the real state of the market and where is money moving?",
              "Channel posts and scanner patterns against random hours — even when the result does not flatter us.")
+READY = 0.80                                   # share of a page's own text that must be in the language
+MIN_TEXT = 40                                  # letters: below this the page is all script, judged by its language
+PEND_ALT, PEND_ROBOTS = "<!--ek:lp-alt-pending-->", "<!--ek:lp-robots-pending-->"
 MARK = "<!--ek:lp-->"                          # the hreflang block this step writes, so a rerun replaces it
 MARK_RE = re.compile(re.escape(MARK) + r".*?" + re.escape(MARK.replace("ek:", "/ek:")), re.S)
 ALT_RE = re.compile(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">')
@@ -190,7 +199,7 @@ def clip(s, n):
 
 # ------------------------------------------------------------------ the page itself
 def alt_links(path, ready, mready):
-    """hreflang links of one page: the original (fa, x-default) and every ready language"""
+    """hreflang links of one page: the original (fa, x-default) and every language whose copy of this page is ready"""
     rows = [("x-default", SITE + path), ("fa", SITE + path)]
     for c in codes():
         if path == MARKET:
@@ -321,17 +330,41 @@ def put_alts(h, block):
     return h.replace("</head>", block + "</head>", 1)
 
 
-def copy_page(src_html, code, path, title, desc, ready, mready, core, names=()):
+def copy_page(src_html, code, path, title, desc, ready, mready, core, names=(), D=None, pending=False):
+    """one copy; with pending=True its robots line and hreflang block are left as markers for finish() (the page's
+       own readiness is only known once every language of it has been built). Returns (html, share in language)."""
     url = SITE + lang_path(code, path)
     h = re.sub(r'<script id="ek-lp">.*?</script>', "", src_html, flags=re.S)
     h = MARK_RE.sub("", h)
+    h, stats = lang_body.body(h, code, D, rtl=pro_langs.BY[code]["dir"] == "rtl")
     h = absolutize(h, path)
     h = relink(h, code, core)
     if path == "/":
         h = rootify(h, code, names, core)
-    h = set_head(h, code, path, title, desc, url, code in ready)
-    h = put_alts(h, alt_links(path, ready, mready))
-    return put_head_start(h, boot(code, path, ready))
+    h = set_head(h, code, path, title, desc, url, True if pending else code in ready)
+    if pending:
+        h = h.replace("</title>", "</title>" + PEND_ROBOTS, 1)
+        h = put_alts(h, PEND_ALT)
+    else:
+        h = put_alts(h, alt_links(path, ready, mready))
+    return put_head_start(h, boot(code, path, ready)), stats
+
+
+def page_ready(code, stats, lang_ready):
+    """a copy is open to search engines when its language is and enough of the page's own text is in it"""
+    if code not in lang_ready:
+        return False
+    tot = stats.get("ok", 0) + stats.get("miss", 0)
+    if stats.get("error"):
+        return False
+    if tot < MIN_TEXT:
+        return True
+    return stats["ok"] / tot >= READY
+
+
+def finish(h, index, alts):
+    h = h.replace(PEND_ROBOTS, "" if index else '<meta name="robots" content="noindex,follow">', 1)
+    return h.replace(PEND_ALT, alts, 1)
 
 
 def mark_original(src_html, path, ready, mready):
@@ -348,29 +381,63 @@ def sitemap(rows):
     return "\n".join(out) + "\n"
 
 
+def body_dicts(root, code, srcs):
+    """the browser's dictionary for one language over the main pages (lang_body.load per page, merged), or None for
+       the languages whose text is the page's own (Kurdish, English)"""
+    if code in ("ckb", "en"):
+        return None
+    merged = {}
+    for path, src in srcs.items():
+        for k, v in lang_body.load(root, code, path, src).items():
+            merged.setdefault(k, v)
+    return lang_body.Dict(merged)
+
+
 def main(root=ROOT):
-    ready, mready = ready_codes(root), market_ready(root)
+    lang_ready, mready = ready_codes(root), market_ready(root)
     D, nav, home = load_dicts(root), nav_texts(), home_texts(root)
     core = [p for p in CORE if os.path.isfile(src_file(root, p))]
     names = root_names(root)
     missing = [p for p in CORE if p not in core]
-    n = 0
-    urls = []
+    srcs = {}
     for path in core:
         with open(src_file(root, path), encoding="utf-8") as f:
-            src = f.read()
-        src = re.sub(r'<script id="ek-lp">.*?</script>', "", src, flags=re.S)
-        for code in codes():
+            srcs[path] = re.sub(r'<script id="ek-lp">.*?</script>', "", f.read(), flags=re.S)
+    n = 0
+    share = {p: {} for p in core}
+    ready_of = {p: set() for p in core}
+    for code in codes():
+        BD = body_dicts(root, code, srcs)
+        for path in core:
             title, desc = texts_for(code, path, D, nav, home)
             out = src_file(os.path.join(root, code), path)
             os.makedirs(os.path.dirname(out), exist_ok=True)
+            h, st = copy_page(srcs[path], code, path, title, desc, lang_ready, mready, set(core), names, BD, pending=True)
             with open(out, "w", encoding="utf-8") as f:
-                f.write(copy_page(src, code, path, title, desc, ready, mready, set(core), names))
+                f.write(h)
             n += 1
-            if code in ready:
+            tot = st.get("ok", 0) + st.get("miss", 0)
+            share[path][code] = round(st.get("ok", 0) / tot, 3) if tot else None
+            if page_ready(code, st, lang_ready):
+                ready_of[path].add(code)
+    urls = []
+    for path in core:
+        alts = alt_links(path, ready_of[path], mready)
+        for code in codes():
+            out = src_file(os.path.join(root, code), path)
+            with open(out, encoding="utf-8") as f:
+                h = f.read()
+            with open(out, "w", encoding="utf-8") as f:
+                f.write(finish(h, code in ready_of[path], alts))
+            if code in ready_of[path]:
                 urls.append(SITE + lang_path(code, path))
         with open(src_file(root, path), "w", encoding="utf-8") as f:
-            f.write(mark_original(src, path, ready, mready))
+            f.write(mark_original(srcs[path], path, ready_of[path], mready))
+    os.makedirs(os.path.join(root, "i18n"), exist_ok=True)
+    with open(os.path.join(root, "i18n", "pages.json"), "w", encoding="utf-8") as f:
+        json.dump({"ready_at": READY, "pages": share, "ready": {p: sorted(v) for p, v in ready_of.items()}},
+                  f, ensure_ascii=False, separators=(",", ":"))
+    ready = set().union(*ready_of.values()) if ready_of else set()
     with open(os.path.join(root, "sitemap-langs.xml"), "w", encoding="utf-8") as f:
         f.write(sitemap(urls))
     rb = os.path.join(root, "robots.txt")
@@ -382,7 +449,8 @@ def main(root=ROOT):
             with open(rb, "w", encoding="utf-8") as f:
                 f.write(txt.rstrip("\n") + "\n" + line + "\n")
     print(f"language pages: {n} copies of {len(core)} pages in {len(codes())} languages; "
-          f"{len(ready)} languages open to search engines ({', '.join(sorted(ready))}); {len(urls)} in sitemap-langs.xml"
+          f"{len(ready)} languages with at least one page open to search engines; {len(urls)} copies in sitemap-langs.xml "
+          f"(of {n}; a copy is listed once {int(READY * 100)}% of its text is in its language)"
           + (f"; not built yet, skipped: {', '.join(missing)}" if missing else ""))
     return n
 
