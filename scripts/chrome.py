@@ -665,7 +665,7 @@ def inject_doc(doc, lang="fa", credits_from_footer=True):
 
 STATIC = ["about", "battle", "developers", "dna", "indicators", "lab", "me", "safety", "status", "terminal", "tools", "unlocks",
           "privacy", "terms", "trade-bot", "market", "heatmap", "bubbles", "money-flow", "liquidity", "etf", "bitcoin", "calendar",
-          "world", "dex"]   # /dex/: scripts/build_dex.py   # /world/: scripts/build_world.py   # the market map: scripts/build_mm.py          # /app/ is built by scripts/build_apps.py
+          "world", "dex", "time"]   # /time/: scripts/build_time.py   # /dex/: scripts/build_dex.py   # /world/: scripts/build_world.py   # the market map: scripts/build_mm.py          # /app/ is built by scripts/build_apps.py
 
 
 # the Observatory (/charts/ and one folder per chart): scripts/build_obs.py names its own folders
