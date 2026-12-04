@@ -75,6 +75,10 @@ The site's strategy (agreed with the owner, 2026-11-07):
   content, captions or checks without the owner. Ledger: `data/world_posts.json` (never post a period twice).
 - **Nothing destructive.** Don't delete pages, data or history; no force-push or history rewriting; don't touch secrets,
   the `refbot-state` branch or existing page URLs; don't change the visual identity.
+- **Channel posts are sent once and never deleted (owner, 2026-12-04).** No job may delete a post the bot published in
+  @Coin_Kurd, the VIP channel or the group, and nothing may be "fixed" by sending it again and deleting the old one. If a post must
+  change, edit it in place; if Telegram refuses the edit, leave the post as it is. (The old `bot_fixmedia` repair broke
+  this rule on every new dossier and was removed.)
 - **If it fails, don't ship it.** If tests or builds fail and you cannot fix them within the run, push only a Log entry
   saying what failed and what you learned.
 - **`/kids/` is somebody else's open work.** The text in `content/b4j/**` is the My First Bitcoin curriculum
