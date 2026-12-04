@@ -215,10 +215,10 @@ def t_bento(c, mk, rnd):
     figs = _figs(c, 3)
     hero = figs[0] if figs else None
     rest = figs[1:3]
-    sp = _spark(mk.get("series"), 420, 170) if row and (row.get("sym") or row.get("coin")) == "BTC" else None
+    sp = _spark(mk.get("series"), 470, 130, pad=12) if row and (row.get("sym") or row.get("coin")) == "BTC" else None
     if row and not sp:
         row = _row(mk, "BTC")
-        sp = _spark(mk.get("series"), 420, 170)
+        sp = _spark(mk.get("series"), 470, 130, pad=12)
     sides = _sides(c)
     css = f"""
 body{{background:#06070b;color:#fff}}
@@ -228,13 +228,13 @@ body{{background:#06070b;color:#fff}}
  radial-gradient(900px 700px at 50% 50%,#11131c,#06070b)}}
 .mesh{{position:absolute;inset:0;opacity:.35;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.4px);background-size:36px 36px;
  -webkit-mask-image:radial-gradient(800px 600px at 80% 10%,#000,transparent 75%)}}
-.wrap{{position:absolute;inset:56px 56px 48px}}
+.wrap{{position:absolute;inset:56px 56px 48px;display:flex;flex-direction:column}}
 .top{{justify-content:space-between}}
 .badge{{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff}}
 .badge .dot{{background:{a2};box-shadow:0 0 0 6px {a2}33,0 0 18px {a2}}}
 h1{{margin-top:46px;font-weight:900;font-size:66px;line-height:1.28;letter-spacing:-.3px;max-height:255px}}
 .q{{margin-top:20px;font-weight:500;font-size:30px;line-height:1.6;color:rgba(255,255,255,.7);max-height:100px}}
-.grid{{position:absolute;left:0;right:0;bottom:92px;top:560px;display:grid;grid-template-columns:1.08fr 1fr;grid-template-rows:1fr 1fr;gap:22px}}
+.grid{{flex:1;margin:48px 0 34px;min-height:560px;display:grid;grid-template-columns:1.08fr 1fr;grid-template-rows:1fr 1fr;gap:22px}}
 .t{{position:relative;border-radius:34px;padding:30px 32px;overflow:hidden;
  background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.02));
  box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.14),0 40px 80px -30px rgba(0,0,0,.8)}}
@@ -249,14 +249,15 @@ h1{{margin-top:46px;font-weight:900;font-size:66px;line-height:1.28;letter-spaci
 .mkt .hd{{justify-content:space-between}}
 .mkt img{{width:58px;height:58px}}
 .mkt .nm{{font-weight:800;font-size:26px}}
-.mkt .px{{font-size:44px;font-weight:700;margin-top:6px}}
+.mkt .px{{font-size:44px;font-weight:700;margin-top:10px;text-align:left}}
 .mkt .ch{{font-size:22px;font-weight:700;padding:6px 14px;border-radius:12px;background:rgba(255,255,255,.06)}}
-.mkt svg{{position:absolute;left:0;bottom:0}}
 .stats{{display:flex;flex-direction:column;justify-content:center;gap:24px}}
 .st b{{display:block;font-weight:900;font-size:46px;line-height:1.15;color:#fff}}
 .st b small{{font-size:24px;font-weight:700;color:{soft};margin-right:8px}}
 .st span{{display:block;font-weight:500;font-size:23px;color:rgba(255,255,255,.62);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-.foot{{position:absolute;left:0;right:0;bottom:0;justify-content:space-between;font-size:22px;color:rgba(255,255,255,.55);font-weight:500}}
+.foot{{justify-content:space-between;font-size:22px;color:rgba(255,255,255,.55);font-weight:500}}
+.mkt{{display:flex;flex-direction:column}}
+.mkt svg{{position:static;margin:auto -32px -30px;width:calc(100% + 64px)}}
 """
     hero_html = ""
     if hero:
@@ -276,7 +277,7 @@ h1{{margin-top:46px;font-weight:900;font-size:66px;line-height:1.28;letter-spaci
         mkt = (f'<div class="t mkt"><div class="hd row"><div class="row" style="gap:14px"><img src="{_data("assets/coin3d/" + sym + ".png")}">'
                f'<div><div class="nm">{e(row.get("fa") or COINFA.get(sym, sym))}</div><div class="lat" style="font-size:19px;opacity:.55">{sym}/USDT · 48h</div></div></div>'
                f'<span class="ch lat {cls}">{txt}</span></div><div class="px lat">${_price(row["price"])}</div>'
-               f'<svg width="420" height="170" viewBox="0 0 420 170" style="width:100%"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1">'
+               f'<svg height="130" viewBox="0 0 470 130" preserveAspectRatio="none"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1">'
                f'<stop offset="0" stop-color="{lc}" stop-opacity=".45"/><stop offset="1" stop-color="{lc}" stop-opacity="0"/></linearGradient>'
                f'<filter id="gl"><feGaussianBlur stdDeviation="4"/></filter></defs>'
                f'<path d="{area}" fill="url(#ga)"/><path d="{d}" fill="none" stroke="{lc}" stroke-width="7" opacity=".35" filter="url(#gl)"/>'
@@ -359,7 +360,7 @@ h1{{margin-top:18px;font-weight:900;font-size:76px;line-height:1.22;letter-spaci
 def t_alert(c, mk, rnd):
     figs = _figs(c, 3)
     hero = figs[0] if figs else None
-    rows = (mk.get("rows") or [])[:5]
+    rows = (mk.get("rows") or [])[:4]
     tape = ""
     for r in rows:
         sym = r.get("sym") or r.get("coin")
@@ -377,11 +378,11 @@ body{background:#0a0507;color:#fff}
 .top{justify-content:space-between}
 .live{background:#ff2d4b;color:#fff;box-shadow:0 14px 40px -8px #ff2d4b}
 .live .dot{background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.28)}
-.ghost{position:absolute;left:-30px;right:-30px;top:230px;text-align:center;font-weight:900;font-size:300px;line-height:1;white-space:nowrap;
- color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.07);direction:rtl}
-h1{position:absolute;right:0;left:0;top:300px;font-weight:900;font-size:84px;line-height:1.2;letter-spacing:-.6px;max-height:420px;
+.ghost{position:absolute;left:-30px;right:-30px;top:150px;text-align:center;font-weight:900;font-size:300px;line-height:1;white-space:nowrap;
+ color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.09);direction:rtl}
+h1{position:absolute;right:0;left:0;top:190px;font-weight:900;font-size:84px;line-height:1.2;letter-spacing:-.6px;max-height:420px;
  text-shadow:0 20px 60px rgba(0,0,0,.5)}
-.panel{position:absolute;left:0;right:0;top:760px;display:flex;gap:22px}
+.panel{position:absolute;left:0;right:0;top:700px;height:330px;display:flex;gap:22px}
 .hero{flex:0 0 400px;border-radius:32px;padding:30px;background:linear-gradient(160deg,#ff2d4b,#c2122f);box-shadow:0 40px 80px -30px #ff2d4b}
 .hero b{display:block;font-weight:900;font-size:96px;line-height:1;white-space:nowrap}
 .hero small{display:block;font-weight:800;font-size:30px;margin-top:10px}
@@ -391,7 +392,7 @@ h1{position:absolute;right:0;left:0;top:300px;font-weight:900;font-size:84px;lin
 .q .k{display:block;font-weight:900;font-size:22px;color:#ff8a9b;margin-bottom:10px}
 .tape{position:absolute;left:-56px;right:-56px;bottom:84px;height:96px;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:space-around;
  direction:ltr;padding:0 30px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.tk{gap:10px}.tk img{width:40px;height:40px}.tk .s{font-weight:700;font-size:22px;opacity:.7}.tk .p{font-weight:700;font-size:25px}.tk .c{font-weight:700;font-size:20px}
+.tk{gap:10px;white-space:nowrap}.tk img{width:40px;height:40px}.tk .s{font-weight:700;font-size:22px;opacity:.7}.tk .p{font-weight:700;font-size:25px}.tk .c{font-weight:700;font-size:20px}
 .foot{position:absolute;left:0;right:0;bottom:0;justify-content:space-between;font-size:22px;color:rgba(255,255,255,.55);font-weight:500}
 """
     hero_html = ""
@@ -400,7 +401,7 @@ h1{position:absolute;right:0;left:0;top:300px;font-weight:900;font-size:84px;lin
         hero_html = f'<div class="hero"><b data-one="1" data-min="54">{e(n)}</b><small>{e(u)}</small><span>{e(hero[1])}</span></div>'
     body = f"""<div class="bg"></div><div class="stripes"></div><div class="grain"></div>
 <div class="wrap">
- <div class="top row">{_brand()}<span class="pill live"><span class="dot"></span>خبر داغ</span></div>
+ <div class="top row">{_brand()}<span class="pill live"><span class="dot"></span>{e(c.get('badge'))}</span></div>
  <div class="ghost bleed">{e(_num_split(hero[0])[0] if hero else '!')}</div>
  <h1 data-fit="420" data-min="50">{e(c.get('title'))}</h1>
  <div class="panel">{hero_html}<div class="q" data-fit="{300}" data-min="22"><span class="k">در ۳ ثانیه</span>{e(c.get('quick'))}</div></div>
@@ -414,7 +415,7 @@ h1{position:absolute;right:0;left:0;top:300px;font-weight:900;font-size:84px;lin
 
 def t_story(c, mk, rnd):
     row = _row(mk, "BTC")
-    sp = _spark(mk.get("series"), 1080, 470, pad=30)
+    sp = _spark(mk.get("series"), 1080, 470, pad=70)
     if not (row and sp):
         return None
     d, area, lx, ly, lo, hi = sp
@@ -430,14 +431,14 @@ body{{background:#040814;color:#fff}}
 .badge .dot{{background:{lc}}}
 h1{{margin-top:44px;font-weight:900;font-size:64px;line-height:1.28;max-height:250px}}
 .q{{margin-top:16px;font-weight:500;font-size:29px;line-height:1.6;color:rgba(255,255,255,.68);max-height:96px}}
-.chart{{position:absolute;left:0;top:520px;width:1080px;height:470px}}
+.chart{{position:absolute;left:0;top:540px;width:1080px;height:470px}}
 .gridl{{position:absolute;left:0;top:520px;width:1080px;height:470px;background-image:radial-gradient(rgba(255,255,255,.12) 1.3px,transparent 1.5px);background-size:40px 40px;
  -webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}}
 .call{{position:absolute;direction:ltr;padding:16px 22px;border-radius:22px;background:rgba(8,14,30,.85);box-shadow:inset 0 0 0 1px {lc}66,0 20px 50px -10px {lc}55;
  backdrop-filter:blur(8px)}}
 .call .p{{font-weight:700;font-size:40px}}
 .call .s{{font-weight:700;font-size:20px;opacity:.6}}
-.coin{{position:absolute;left:56px;top:540px;gap:14px;direction:ltr}}
+.coin{{position:absolute;left:56px;top:452px;gap:14px;direction:ltr}}
 .coin img{{width:60px;height:60px}}
 .coin b{{font-family:G;font-size:26px}}
 .nums{{position:absolute;left:0;right:0;bottom:84px;display:grid;grid-template-columns:repeat({max(1, len(figs))},1fr);gap:18px}}
@@ -447,8 +448,8 @@ h1{{margin-top:44px;font-weight:900;font-size:64px;line-height:1.28;max-height:2
 .n span{{display:block;font-weight:500;font-size:21px;line-height:1.45;color:rgba(255,255,255,.65);margin-top:8px;max-height:62px;overflow:hidden}}
 .foot{{position:absolute;left:0;right:0;bottom:0;justify-content:space-between;font-size:22px;color:rgba(255,255,255,.55);font-weight:500}}
 """
-    cx = min(max(lx - 330, 40), 1080 - 330)
-    cy = 520 + ly - 140 if ly > 160 else 520 + ly + 40
+    cx = min(max(lx - 290, 40), 1080 - 300)
+    cy = 520 + ly - 150 if ly > 200 else 520 + ly + 44
     nums = ""
     for n, cap in figs:
         a, u = _num_split(n)
@@ -490,8 +491,8 @@ body{background:#07080d;color:#fff}
 .badge{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 h1{margin-top:44px;font-weight:900;font-size:66px;line-height:1.26;text-align:center;max-height:250px}
 .k{margin-top:18px;text-align:center;font-weight:700;font-size:24px;color:rgba(255,255,255,.55)}
-.duel{position:absolute;left:0;right:0;top:470px;height:560px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.s{position:relative;border-radius:40px;padding:44px 36px;overflow:hidden;display:flex;flex-direction:column}
+.duel{position:absolute;left:0;right:0;top:500px;height:530px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.s{position:relative;border-radius:40px;padding:70px 40px 44px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .bull{background:linear-gradient(165deg,#0f5c43,#062a21 70%);box-shadow:inset 0 0 0 1px #2ef2a655,0 40px 90px -40px #2ef2a6}
 .bear{background:linear-gradient(195deg,#6b1426,#2a0710 70%);box-shadow:inset 0 0 0 1px #ff547055,0 40px 90px -40px #ff5470}
 .s:after{content:'';position:absolute;width:420px;height:420px;border-radius:50%;top:-200px;filter:blur(20px);opacity:.5}
@@ -500,10 +501,10 @@ h1{margin-top:44px;font-weight:900;font-size:66px;line-height:1.26;text-align:ce
 .ico{width:92px;height:92px;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;position:relative;z-index:1}
 .bull .ico{background:#2ef2a6;color:#043322;box-shadow:0 18px 40px -10px #2ef2a6}
 .bear .ico{background:#ff5470;color:#3a0611;box-shadow:0 18px 40px -10px #ff5470}
-.s h3{margin-top:34px;font-weight:900;font-size:40px;position:relative;z-index:1}
+.s h3{margin-top:28px;font-weight:900;font-size:40px;position:relative;z-index:1}
 .bull h3{color:#7dffcb}.bear h3{color:#ff9fb0}
 .s p{margin-top:18px;font-weight:600;font-size:36px;line-height:1.55;position:relative;z-index:1}
-.vs{position:absolute;left:50%;top:700px;transform:translate(-50%,-50%);width:170px;height:170px;border-radius:50%;
+.vs{position:absolute;left:50%;top:556px;transform:translate(-50%,-50%);width:170px;height:170px;border-radius:50%;
  background:radial-gradient(circle at 35% 30%,#2a2d3a,#0b0c12);box-shadow:0 0 0 12px #07080d,0 30px 70px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.12);
  display:flex;align-items:center;justify-content:center}
 .vs img{width:104px;height:104px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6))}
@@ -550,10 +551,10 @@ body{{background:#0b0814;color:#fff}}
 .glass{{position:absolute;left:0;right:0;top:170px;bottom:96px;border-radius:48px;padding:64px 60px 52px;
  background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.06));backdrop-filter:blur(30px) saturate(140%);
  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28),inset 0 2px 0 rgba(255,255,255,.4),0 50px 100px -40px rgba(0,0,0,.6);display:flex;flex-direction:column}}
-.mark{{font-family:A;font-size:220px;line-height:.6;height:110px;background:linear-gradient(135deg,#fff,rgba(255,255,255,.3));-webkit-background-clip:text;color:transparent}}
+.mark{{width:110px;height:84px}}
 .lab{{font-weight:800;font-size:25px;color:rgba(255,255,255,.8);margin-top:10px}}
-blockquote{{margin-top:24px;font-weight:900;font-size:62px;line-height:1.42;letter-spacing:-.3px;max-height:440px;text-shadow:0 10px 40px rgba(0,0,0,.25)}}
-.title{{margin-top:auto;font-weight:600;font-size:28px;line-height:1.55;color:rgba(255,255,255,.85);max-height:90px}}
+blockquote{{flex:1;display:flex;align-items:center;margin-top:10px;font-weight:900;font-size:70px;line-height:1.42;letter-spacing:-.3px;max-height:470px;text-shadow:0 10px 40px rgba(0,0,0,.25)}}
+.title{{margin-top:10px;font-weight:600;font-size:28px;line-height:1.55;color:rgba(255,255,255,.85);max-height:90px}}
 .chips{{margin-top:28px;display:flex;gap:16px}}
 .chip{{flex:1;border-radius:24px;padding:18px 22px;background:rgba(10,6,20,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}}
 .chip b{{display:block;font-weight:900;font-size:40px;white-space:nowrap}}
@@ -565,8 +566,8 @@ blockquote{{margin-top:24px;font-weight:900;font-size:62px;line-height:1.42;lett
     body = f"""<div class="au bleed"></div><div class="grain"></div>
 <div class="wrap">
  <div class="top row">{_brand()}<span class="pill badge">{e(c.get('badge'))}</span></div>
- <div class="glass"><div class="mark">«</div><div class="lab">چیزی که باید بدانی</div>
-  <blockquote data-fit="440" data-min="36">{e(quote)}</blockquote>
+ <div class="glass"><svg class="mark" viewBox="0 0 110 84"><defs><linearGradient id="q" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient></defs><path fill="url(#q)" d="M0 84V50C0 22 14 6 42 0l6 12C33 17 26 27 25 40h22v44zm62 0V50c0-28 14-44 42-50l6 12c-15 5-22 15-23 28h22v44z"/></svg><div class="lab">چیزی که باید بدانی</div>
+  <blockquote data-fit="470" data-min="36">{e(quote)}</blockquote>
   <div class="title" data-fit="90" data-min="20">{e(c.get('title'))}</div>
   <div class="chips">{chips}</div></div>
  <div class="foot row"><span>{e(_date(mk))}</span><span class="lat">@Coin_Kurd</span></div>
