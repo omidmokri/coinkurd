@@ -1495,24 +1495,23 @@ def render(content, theme=None, hist=None, mk=None, kind="dossier"):
 
 
 def _new_family(c, mk, hist):
-    """the varied design families (cardstyles.py). Off until the owner approves the preview: CARD_STYLES=on turns
-    them on, and then the old dashboard stays in the mix as one family among seven."""
+    """the professional HTML designs (cardhtml.py), approved by the owner on 2026-12-04. CARD_STYLES=on turns them on;
+    they need Chrome. Any failure (no Chrome, text that will not fit) falls back to the old dashboard card."""
     if os.environ.get("CARD_STYLES", "off").strip().lower() not in ("on", "1", "true"):
         return None
     try:
-        import cardstyles as CS
-        h = hist if hist is not None else {}
-        if h.get("fams", [])[-1:] != ["cyber"] and random.random() < 1 / 7:
-            h.setdefault("fams", []).append("cyber")
+        import cardhtml as CH
+        if not CH.available():
+            log.warning("card designs are on but Chrome is missing — using the dashboard card")
             return None
-        im, fam = CS.draw(c, mk, h)
+        im, fam = CH.draw(c, mk, hist if hist is not None else {})
         if im is not None:
-            log.info("card drawn in the %s family", fam)
+            log.info("card drawn in the %s design", fam)
         return im
     except TextError:
         raise
     except Exception as ex:                           # the old card is always there to fall back on
-        log.warning("new card families failed (%s) — using the dashboard card", ex)
+        log.warning("card designs failed (%s) — using the dashboard card", ex)
         return None
 
 

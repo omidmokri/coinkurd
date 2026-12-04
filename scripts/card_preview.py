@@ -71,5 +71,21 @@ def main(out="out", only_html=False):
     json.dump(rep, open(os.path.join(out, "report.json"), "w"), ensure_ascii=False, indent=1)
     print(json.dumps(rep, ensure_ascii=False))
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--render" not in sys.argv:
     main(sys.argv[1] if len(sys.argv) > 1 else "out", "--html" in sys.argv)
+
+
+def through_render(out="out"):
+    """the bot's own path: infocard.render with CARD_STYLES on, six posts in a row with one history"""
+    import logging
+    logging.basicConfig(level=logging.INFO)
+    os.environ["CARD_STYLES"] = "on"
+    hist = {}
+    for k in range(6):
+        jpg = IC.render(IC.parse_dossier(POSTS[k % 2]), hist=hist)
+        open(os.path.join(out, f"render_{k}.png"), "wb").write(jpg)
+    print("families in order:", hist.get("fams"))
+
+
+if __name__ == "__main__" and "--render" in sys.argv:
+    through_render(sys.argv[1])

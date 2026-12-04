@@ -20,7 +20,7 @@ jobs:
       - run: pip install playwright requests beautifulsoup4 pillow arabic-reshaper python-bidi fonttools
       - env:
           CHROME: /usr/bin/google-chrome
-        run: python scripts/card_preview.py out
+        run: python scripts/card_preview.py out && python scripts/card_preview.py out --render
       - name: Keep the pictures on the card-preview-out branch (the preview reads them from git)
         run: |
           python -c "
