@@ -8129,6 +8129,34 @@
 "b05f106a70",
 "Momentum hossz"
 ],
+"p_volavg": [
+"2f597342f2",
+"Átlagos volumen hossza"
+],
+"p_volcom": [
+"7fdf3db0f1",
+"Volatilitás tömegközéppontja (gyertyák)"
+],
+"p_volmul": [
+"bd65ee8bd0",
+"Volumen szorzó"
+],
+"p_vpred": [
+"73059dc331",
+"Előre jelzett gyertyák"
+],
+"p_vpwpow": [
+"118f1628ea",
+"Súlyozási kitevő"
+],
+"p_vrq": [
+"63260066ea",
+"Aggregációs q (gyertyák)"
+],
+"p_vwzlen": [
+"21e82bff3c",
+"VWAP z-score hossza"
+],
 "p_waes": [
 "031cfc25f8",
 "Érzékenység"
@@ -8145,13 +8173,65 @@
 "46179fcb6e",
 "Ablak hossza"
 ],
+"p_wkmul": [
+"a398c3717f",
+"Heti szorzó"
+],
 "p_wma": [
 "91acef5dac",
 "WMA hossz"
 ],
+"p_wrlb": [
+"48e49d4165",
+"Gyertyaméret visszatekintés"
+],
+"p_wrpnzh": [
+"823c92250e",
+"Semleges zóna felső"
+],
+"p_wrpnzl": [
+"61c0dab5d5",
+"Semleges zóna alsó"
+],
 "p_wsma": [
 "804e3010f8",
 "SMA hetek"
+],
+"p_wtff": [
+"6f6a485951",
+"Gyors frekvencia"
+],
+"p_wtfn": [
+"134bc356df",
+"Normál frekvencia"
+],
+"p_wtfs": [
+"a5e936a77b",
+"Lassú frekvencia"
+],
+"p_wth": [
+"e003c6fa8d",
+"Lapos meredekség küszöb %"
+],
+"p_wtqm": [
+"97e6105918",
+"Normalizálási hossz"
+],
+"p_xhi": [
+"1c0279f607",
+"Long kilépési szint"
+],
+"p_xlo": [
+"48903aa6b3",
+"Short kilépési szint"
+],
+"p_zent": [
+"75e00b44cf",
+"Belépési z-score"
+],
+"p_zexit": [
+"3199f63c1e",
+"Kilépési z-score"
 ],
 "palActions": [
 "c3cd636a58",
@@ -8193,9 +8273,21 @@
 "61cc55aa04",
 "Hozzáadás"
 ],
+"pfAgain": [
+"e185048ce3",
+"Újraellenőrzés"
+],
+"pfAll": [
+"b1fb1c2089",
+"Minden érme {p} mértékben mozog egyszerre"
+],
 "pfAvg": [
 "def9f57b0c",
 "Átlagos vételi ár"
+],
+"pfBasket": [
+"73c399a08d",
+"a kosár"
 ],
 "pfCost": [
 "64ae43e8fe",
@@ -8205,17 +8297,57 @@
 "c0bb736cd7",
 "Még nincs itt semmi. Adj hozzá egy érmét, a mennyiséget és a vételárat."
 ],
+"pfFrom": [
+"a56a35cd78",
+"{n} napi gyertyából, {a} ettől ekkorig: {b}."
+],
+"pfHigh": [
+"680bc7d9ec",
+"Átlagos korreláció {a}: ezek a ügyletek többnyire egységként mozognak, így az egyiknek egy rossz nap valószínűleg mindegyiknek az. Számolja őket egy nagyobb tétként."
+],
+"pfHits": [
+"5c7df592f2",
+"Stopok elérése"
+],
+"pfIntro": [
+"f36e8a912c",
+"{n} terv még nincs lezárva. Ellenőrizze, hogyan mozogtak az érméik együtt az elmúlt 90 napban, és mit tenne velük egy piaci sokk."
+],
+"pfLow": [
+"f1d064fcea",
+"Átlagos korreláció {a}: ezek a ügyletek viszonylag függetlenül mozognak."
+],
+"pfMid": [
+"35199fd1e3",
+"Átlagos korreláció {a}: ezek a ügyletek részben együtt mozognak."
+],
+"pfMiss": [
+"58cd32433e",
+"Nincsenek napi gyertyák ehhez: {s}, így ki lett hagyva."
+],
 "pfName": [
 "a5a98fb17f",
 "Portfólió {n}"
 ],
+"pfNoData": [
+"d4f35b3cc1",
+"Ezen érmék napi gyertyáit jelenleg nem sikerült beolvasni. Próbálja újra egy perc múlva."
+],
+"pfNone": [
+"126e666f08",
+"Először mentsen el egy tervet: az ellenőrzés a le nem zárt terveket használja."
+],
 "pfNote": [
-"f46050561e",
-"Csak ebben a böngészőben tárolva. Nem kér tőzsdei kulcsokat és nem küld semmit sehova. Az árak Binance USDT párok."
+"a288b65aa8",
+"Minden érme a bétájának (β) megfelelő szorzóval mozog a sokkhoz képest, a terv belépésétől mérve. Stopokkal a veszteség a terv kockázatánál megáll; stopok nélkül ez a teljes mozgás, mint egy résnél vagy a tőzsdén stop nélkül. A célárak ki vannak hagyva. A múltbeli mozgások nem garantálják a jövőbelieket."
 ],
 "pfNow": [
 "039df35064",
 "Jelenlegi ár"
+],
+"pfOfBal": [
+"b87c3e5274",
+"Az egyenlegből"
 ],
 "pfPnl": [
 "8ae3945397",
@@ -8225,17 +8357,45 @@
 "44f6af6945",
 "Mennyiség"
 ],
+"pfRef": [
+"71a709a5e2",
+"{r} {p} mértékben mozog"
+],
+"pfRun": [
+"e67311e507",
+"Korreláció és stressz ellenőrzése"
+],
+"pfShock": [
+"c06dfd52ad",
+"Ha…"
+],
 "pfShort": [
 "036b18f02a",
 "Portfólió"
 ],
+"pfSwing": [
+"972903311c",
+"napi kilengés"
+],
 "pfTitle": [
-"036b18f02a",
-"Portfólió"
+"8760480372",
+"Hogyan mozognak együtt a nyitott tervei"
 ],
 "pfValue": [
 "8dce170de2",
 "Érték"
+],
+"pfWith": [
+"ddd56a0b3d",
+"Stopokkal"
+],
+"pfWithout": [
+"c4cbc51b4c",
+"Stopok nélkül"
+],
+"pfWorst": [
+"f369784a98",
+"{r} legrosszabb napja itt ({p})"
 ],
 "pickStart": [
 "1e214a5fd6",
