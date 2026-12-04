@@ -23,4 +23,18 @@ var b = P.planBoard([{ sym: 'BTC', status: 'active', long: true, risk: 10, notio
 is(b.n, 3, 'active plans'); near(b.planned.risk, 99, null, 'planned risk kept apart'); near(b.risk, 30, null, 'risk'); near(b.long, 300, null, 'long'); near(b.short, 300, null, 'short'); near(b.net, 0, null, 'net'); near(b.margin, 60, null, 'margin'); near(b.freeMargin, 940, null, 'free');
 near(b.riskPct, 3, 1e-12, 'risk %'); near(b.limit, 20, null, 'limit'); near(b.limitUsed, 150, 1e-9, 'limit used'); is(b.over, true, 'over the limit'); is(b.topSym, 'BTC', 'top symbol'); near(b.topShare, 50, 1e-9, 'top share');
 is(P.planBoard([], 1000, 3).n, 0, 'empty'); is(P.planBoard([{ sym: 'BTC', status: 'active', long: true, risk: 10, notional: 100, margin: 10 }], 1000, 3).over, false, 'under the limit');
+/* portfolio correlation: B moves exactly twice A each day (correlation 1, beta 2 against BTC = A), C the mirror (−1) */
+var D = 86400, cl = { BTC: [], ETH: [], XRP: [] }, a = 100, bb = 50, c = 70, mv = [0.01, -0.02, 0.03, -0.01, 0.015, -0.025];
+for (var i = 0; i <= mv.length; i++) { cl.BTC.push({ t: i * D, c: a }); cl.ETH.push({ t: i * D, c: bb }); cl.XRP.push({ t: i * D, c: c }); if (i < mv.length) { a *= Math.exp(mv[i]); bb *= Math.exp(2 * mv[i]); c *= Math.exp(-mv[i]); } }
+cl.ETH.push({ t: 99 * D, c: 1 });                                  /* a day only ETH has is left out */
+var pc = P.pfCorr(cl, 90);
+is(pc.n, 6, 'days in common'); near(pc.m[0][1], 1, 1e-9, 'corr BTC ETH'); near(pc.m[0][2], -1, 1e-9, 'corr BTC XRP'); near(pc.beta.ETH, 2, 1e-9, 'beta ETH'); near(pc.beta.BTC, 1, 1e-12, 'beta BTC'); near(pc.beta.XRP, -1, 1e-9, 'beta XRP');
+near(pc.avg, (1 - 1 - 1) / 3, 1e-9, 'average pairwise'); near(pc.worst, Math.exp(-0.025) - 1, 1e-12, 'worst BTC day'); is(pc.ref, 'BTC', 'reference');
+/* stress: long BTC 1 @100 stop 90 risk 10.2; long ETH 2 @50 stop 47 risk 6; short XRP 10 @1 stop 1.2 risk 2 */
+var pl = [{ sym: 'BTC', long: true, entry: 100, stop: 90, qty: 1, risk: 10.2 }, { sym: 'ETH', long: true, entry: 50, stop: 47, qty: 2, risk: 6 }, { sym: 'XRP', long: false, entry: 1, stop: 1.2, qty: 10, risk: 2 }];
+var st = P.pfStress(pl, pc.beta, -0.05);
+near(st.rows[0].pnl, -5, 1e-9, 'BTC −5%'); near(st.rows[1].move, -0.1, 1e-9, 'ETH moves 2×'); near(st.rows[1].pnl, -6, 1e-9, 'ETH stopped: loses its risk'); near(st.rows[1].raw, -10, 1e-9, 'ETH without the stop');
+near(st.rows[2].move, 0.05, 1e-9, 'XRP moves up'); near(st.rows[2].pnl, -0.5, 1e-9, 'short XRP loses'); is(st.hit, 1, 'one stop hit'); near(st.stops, -11.5, 1e-9, 'total with stops'); near(st.open, -15.5, 1e-9, 'total without stops');
+var tg = P.pfStress(pl, pc.beta, -0.05, true); near(tg.rows[2].pnl, 0.5, 1e-9, 'all fall together: the short gains'); is(tg.hit, 0, 'no stop at −5% each');
+is(P.pfCorr({ BTC: [{ t: 0, c: 1 }] }), null, 'too little data');
 console.log('test_pro_plan.js: ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

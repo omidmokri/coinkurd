@@ -67,6 +67,43 @@
     if (top && b.risk > 0) { b.topSym = top; b.topShare = b.bySym[top] / b.risk * 100; }
     return b;
   };
+  /* ---- portfolio: how the open plans move together, and what a market shock would do to them
+     closes: { SYM: [{ t, c }] } daily closes. Returns are log returns on the days every coin has (the last `days`).
+     beta: each coin's move for a 1% move of the reference (BTC when it is there, else the equal-weight basket). */
+  P.pfCorr = function (closes, days) {
+    var syms = Object.keys(closes || {}).filter(function (s) { return (closes[s] || []).length > 2; }); if (!syms.length) return null;
+    var by = {}; syms.forEach(function (s) { by[s] = {}; closes[s].forEach(function (b) { if (b && b.c > 0) by[s][b.t] = b.c; }); });
+    var ts = Object.keys(by[syms[0]]).map(Number).filter(function (t) { return syms.every(function (s) { return by[s][t] > 0; }); }).sort(function (a, b) { return a - b; });
+    if (days) ts = ts.slice(-(days + 1)); if (ts.length < 3) return null;
+    var R = {}; syms.forEach(function (s) { R[s] = []; for (var i = 1; i < ts.length; i++) R[s].push(Math.log(by[s][ts[i]] / by[s][ts[i - 1]])); });
+    var n = ts.length - 1;
+    function mean(a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; }
+    function cov(a, b) { var ma = mean(a), mb = mean(b), s = 0; for (var i = 0; i < a.length; i++) s += (a[i] - ma) * (b[i] - mb); return s / (a.length - 1); }
+    var ref = by.BTC ? R.BTC : (function () { var o = []; for (var i = 0; i < n; i++) o.push(mean(syms.map(function (s) { return R[s][i]; }))); return o; })();
+    var vr = cov(ref, ref), out = { syms: syms, n: n, from: ts[0], to: ts[ts.length - 1], ref: by.BTC ? 'BTC' : 'basket', m: [], beta: {}, vol: {}, worst: Infinity };
+    syms.forEach(function (a) {
+      var va = cov(R[a], R[a]); out.vol[a] = Math.sqrt(va); out.beta[a] = vr > 0 ? cov(R[a], ref) / vr : 1;
+      out.m.push(syms.map(function (b) { if (a === b) return 1; var d = Math.sqrt(va * cov(R[b], R[b])); return d > 0 ? cov(R[a], R[b]) / d : 0; }));
+    });
+    ref.forEach(function (x) { if (x < out.worst) out.worst = x; }); out.worst = Math.exp(out.worst) - 1;
+    var s = 0, k = 0; for (var i = 0; i < syms.length; i++) for (var j = i + 1; j < syms.length; j++) { s += out.m[i][j]; k++; }
+    out.avg = k ? s / k : null;
+    return out;
+  };
+  /* one shock: the reference moves `move` (−0.1 = −10%); each coin moves beta × that (`together`: every coin moves
+     `move` itself, as when everything falls at once). With stops a loss stops at the plan's risk (its stop, fees in);
+     without stops (a gap through the stop, or no stop at the exchange) the whole move counts. Targets are ignored. */
+  P.pfStress = function (plans, beta, move, together) {
+    var out = { rows: [], stops: 0, open: 0, hit: 0 };
+    (plans || []).forEach(function (p) {
+      if (!p || !(p.qty > 0) || !(p.entry > 0)) return;
+      var b = together ? 1 : beta && isFinite(beta[p.sym]) ? beta[p.sym] : 1, mv = b * move, sd = p.long ? 1 : -1;
+      var px = p.entry * (1 + mv), raw = sd * p.qty * (px - p.entry), hit = p.stop > 0 && (p.long ? px <= p.stop : px >= p.stop);
+      var withStop = hit ? -Math.abs(p.risk > 0 ? p.risk : p.qty * Math.abs(p.entry - p.stop)) : raw;
+      out.rows.push({ sym: p.sym, long: !!p.long, move: mv, pnl: withStop, raw: raw, hit: hit }); out.stops += withStop; out.open += raw; if (hit) out.hit++;
+    });
+    return out;
+  };
   /* the same plan saved twice is one plan */
   P.planKey = function (p) { return [p.sym, p.long ? 1 : 0, +(+p.entry).toPrecision(10), +(+p.stop).toPrecision(10), +(+p.qty).toPrecision(8), p.ex || ''].join('|'); };
   /* plans read back from storage or an imported file: only well-formed ones, numbers checked */
@@ -194,8 +231,9 @@
 
   /* ---- the board: every saved plan; planned, active and closed kept apart */
   P.riskBoard = function () {
-    var box = h('<div class="pm-calc"><div class="pm-cg"></div><div class="pm-co"></div><div class="pm-row pm-plio"></div><div class="pm-tw"><table class="pm-tbl"><thead><tr></tr></thead><tbody></tbody></table></div><p class="pm-enote"></p></div>');
+    var box = h('<div class="pm-calc"><div class="pm-cg"></div><div class="pm-co"></div><div class="pm-row pm-plio"></div><div class="pm-tw"><table class="pm-tbl"><thead><tr></tr></thead><tbody></tbody></table></div><p class="pm-enote"></p><div class="pm-pf"></div></div>');
     $('p', box).textContent = T('plBoardNote2', { tz: tz() || '—' });
+    var pfBox = $('.pm-pf', box);
     var g = $('.pm-cg', box), o = $('.pm-co', box), tb = $('tbody', box), io = $('.pm-plio', box), lastDel = null;
     ['plStatus', 'symbol', 'plEx', 'rcSide', 'rcEntry', 'rcStop', 'rcQty', 'rcNotional', 'rcMaxLoss', 'plPnl', ''].forEach(function (k) { var th = h('<th></th>'); th.textContent = k ? T(k) : ''; $('thead tr', box).appendChild(th); });
     function fld(k, lbl, def) { var w = h('<label class="pm-cf"><span></span><input class="pm-in" inputmode="decimal" dir="ltr"></label>'), i = $('input', w); $('span', w).textContent = T(lbl); i.value = acc(k, def); i.oninput = function () { var v = num(i.value); if (isFinite(v)) ACC[k] = v; else delete ACC[k]; saveAcc(); draw(); }; g.appendChild(w); }
@@ -205,7 +243,7 @@
     btn('plImport', function () { var i = document.createElement('input'); i.type = 'file'; i.accept = 'application/json,.json'; i.onchange = function () { var fl = i.files && i.files[0]; if (!fl || fl.size > 512000) { A.toast(T('plImpBad')); return; } fl.text().then(function (t) { var j; try { j = JSON.parse(t); } catch (e) { j = null; } var L = P.planClean(j && j.plans, A.SYM_RE); if (!L.length) { A.toast(T('plImpBad')); return; } var M = plans(), keys = {}; M.forEach(function (x) { keys[x.id] = 1; }); var add = L.filter(function (x) { return !keys[x.id]; }); savePlans(add.concat(M)); A.toast(T('plImpOk', { n: add.length })); draw(); }); }; i.click(); });
     var ub = btn('undo', function () { if (!lastDel) return; var M = plans(); M.splice(Math.min(lastDel.i, M.length), 0, lastDel.p); savePlans(M); lastDel = null; draw(); });
     function draw() {
-      var L = plans(), b = P.planBoard(L, acc('balance', 1000), acc('dayLimit', 3), { dayStart: dayStart() }); o.innerHTML = ''; tb.innerHTML = ''; ub.disabled = !lastDel;
+      var L = plans(), b = P.planBoard(L, acc('balance', 1000), acc('dayLimit', 3), { dayStart: dayStart() }); o.innerHTML = ''; tb.innerHTML = ''; ub.disabled = !lastDel; pfIdle(pfBox, L);
       function cardR(a, v, cls, tip) { var x = h('<div class="pm-cor' + (cls ? ' ' + cls : '') + '"><small></small><b class="pm-num" dir="ltr"></b></div>'); $('small', x).textContent = a; $('b', x).textContent = v; if (tip) x.title = tip; o.appendChild(x); }
       cardR(T('plPlannedR'), f(b.planned.risk) + (b.plannedPct != null ? '  (' + f(b.plannedPct, 2) + '%) · ' + b.planned.n : ''), '', T('plTipPlanned'));
       cardR(T('plActiveR'), f(b.risk) + (b.riskPct != null ? '  (' + f(b.riskPct, 2) + '%) · ' + b.n : ''), b.over ? 'dn' : '', T('plTipActive'));
@@ -230,4 +268,72 @@
     }
     draw(); A.modal(T('plBoardT'), box, { wide: true, nofocus: true });
   };
+
+  /* ---- correlation and stress test of the plans not yet closed: daily closes from the site's price store (Binance
+     when a coin is not stored), 90 days. Nothing is sent anywhere; the plans stay in this browser. */
+  var PF_SHOCKS = [[-0.05], [-0.1], [-0.2], [-0.35], [0.1], [-0.15, 1]];
+  function pfOpen(L) { return L.filter(function (p) { return P.planStatus(p) !== 'closed' && p.qty > 0 && p.entry > 0; }); }
+  function pfIdle(box, L) {
+    var op = pfOpen(L); box.innerHTML = '<div class="pm-pfh"><b></b><button type="button" class="pm-btn pri" data-a="go"></button></div><p class="pm-enote"></p>';
+    $('b', box).textContent = T('pfTitle'); $('p', box).textContent = op.length ? T('pfIntro', { n: op.length }) : T('pfNone');
+    var go = $('[data-a="go"]', box); go.textContent = T('pfRun'); go.disabled = !op.length;
+    go.onclick = function () { pfRun(box, op); };
+  }
+  function pfCloses(sym) {
+    var D = 86400;
+    var viaStore = P.storeRows ? P.storeRows(sym, '1d', 130, null).then(function (r) { if (!r.rows.length) throw new Error('none'); return r.rows; }) : Promise.reject(new Error('none'));
+    return viaStore.catch(function () { var end = Date.now(); return P.history(sym, '1d', end - 130 * D * 1000, end); })
+      .then(function (rows) { return (rows || []).map(function (b) { return { t: b.t, c: b.c }; }); }, function () { return null; });
+  }
+  function pfRun(box, op) {
+    var go = $('[data-a="go"]', box); go.disabled = true; go.textContent = T('loading');
+    var syms = []; op.forEach(function (p) { if (syms.indexOf(p.sym) < 0) syms.push(p.sym); }); if (syms.indexOf('BTC') < 0) syms.push('BTC');
+    Promise.all(syms.map(pfCloses)).then(function (res) {
+      var cl = {}, miss = []; syms.forEach(function (s, i) { if (res[i] && res[i].length > 20) cl[s] = res[i]; else miss.push(s); });
+      var pc = P.pfCorr(cl, 90); go.disabled = false; go.textContent = T('pfAgain');
+      if (!pc) { $('p', box).textContent = T('pfNoData'); return; }
+      pfShow(box, op, pc, miss);
+    });
+  }
+  function pfShow(box, op, pc, miss) {
+    var bal = acc('balance', 1000), mine = pc.syms.filter(function (s) { return op.some(function (p) { return p.sym === s; }); });
+    var use = op.filter(function (p) { return mine.indexOf(p.sym) >= 0; });
+    var head = $('.pm-pfh', box); box.innerHTML = ''; box.appendChild(head);
+    var note = h('<p class="pm-enote"></p>'); note.textContent = T('pfFrom', { n: pc.n, a: A.fmtD(pc.from, 'date'), b: A.fmtD(pc.to, 'date') }) + (miss.length ? ' ' + T('pfMiss', { s: miss.map(function (x) { return P.pair ? P.pair(x) : x; }).join(', ') }) : ''); box.appendChild(note);
+    /* how the coins move together */
+    if (mine.length > 1) {
+      var tw = h('<div class="pm-tw"><table class="pm-tbl pm-pfm"><thead><tr><th></th></tr></thead><tbody></tbody></table></div>'), hr = $('thead tr', tw), body = $('tbody', tw);
+      mine.forEach(function (s) { var th = h('<th></th>'); th.textContent = s; hr.appendChild(th); });
+      mine.forEach(function (a) {
+        var tr = h('<tr><th></th></tr>'); $('th', tr).textContent = a; var ia = pc.syms.indexOf(a);
+        mine.forEach(function (b) {
+          var v = pc.m[ia][pc.syms.indexOf(b)], td = h('<td class="pm-num" dir="ltr"></td>'); td.textContent = v.toFixed(2);
+          if (a !== b) td.style.background = v >= 0 ? 'rgba(239,68,68,' + (0.08 + 0.5 * v).toFixed(3) + ')' : 'rgba(34,197,94,' + (0.08 + 0.5 * -v).toFixed(3) + ')'; else td.className += ' pm-pfd';
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      box.appendChild(tw);
+      var av = 0, k = 0; for (var i = 0; i < mine.length; i++) for (var j = i + 1; j < mine.length; j++) { av += pc.m[pc.syms.indexOf(mine[i])][pc.syms.indexOf(mine[j])]; k++; } av = av / k;
+      var w = h('<div class="pm-pfv"></div>'); w.textContent = T(av >= 0.7 ? 'pfHigh' : av >= 0.4 ? 'pfMid' : 'pfLow', { a: av.toFixed(2) }); if (av >= 0.7) w.className += ' dn'; box.appendChild(w);
+    }
+    var bt = h('<p class="pm-pfb"></p>'); bt.textContent = mine.map(function (s) { return s + ' β ' + pc.beta[s].toFixed(2) + ' · ' + T('pfSwing') + ' ' + (pc.vol[s] * 100).toFixed(1) + '%'; }).join('   ·   '); box.appendChild(bt);
+    /* the shocks */
+    var shocks = PF_SHOCKS.concat(isFinite(pc.worst) && pc.worst < 0 ? [[pc.worst, 0, 1]] : []);
+    var st = h('<div class="pm-tw"><table class="pm-tbl pm-pfs"><thead><tr><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody></tbody></table></div>'), ths = $$('th', st);
+    [T('pfShock'), T('pfWith'), T('pfHits'), T('pfWithout'), T('pfOfBal')].forEach(function (x, i) { ths[i].textContent = x; });
+    shocks.forEach(function (sh) {
+      var r = P.pfStress(use, pc.beta, sh[0], !!sh[1]), tr = h('<tr><td></td><td class="pm-num" dir="ltr"></td><td class="pm-num" dir="ltr"></td><td class="pm-num" dir="ltr"></td><td class="pm-num" dir="ltr"></td></tr>'), td = $$('td', tr);
+      var pct = (sh[0] > 0 ? '+' : '−') + Math.abs(sh[0] * 100).toFixed(sh[2] ? 1 : 0) + '%';
+      td[0].textContent = sh[1] ? T('pfAll', { p: pct }) : sh[2] ? T('pfWorst', { p: pct, r: pc.ref === 'BTC' ? 'BTC' : T('pfBasket') }) : T('pfRef', { p: pct, r: pc.ref === 'BTC' ? 'BTC' : T('pfBasket') });
+      td[1].textContent = sg(r.stops); td[1].className += r.stops < 0 ? ' dn' : r.stops > 0 ? ' up' : '';
+      td[2].textContent = r.hit + ' / ' + r.rows.length;
+      td[3].textContent = sg(r.open); td[3].className += r.open < 0 ? ' dn' : r.open > 0 ? ' up' : '';
+      td[4].textContent = bal > 0 ? sg(r.stops / bal * 100, 2) + '%' : '—';
+      body2(st).appendChild(tr);
+    });
+    box.appendChild(st);
+    var fn = h('<p class="pm-enote"></p>'); fn.textContent = T('pfNote'); box.appendChild(fn);
+  }
+  function body2(t) { return $('tbody', t); }
 })();
