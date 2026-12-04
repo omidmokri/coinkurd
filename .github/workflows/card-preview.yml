@@ -1,0 +1,28 @@
+name: Card design preview (posts nothing)
+
+# Runs only on the card-preview branch: draws the new HTML channel cards (scripts/cardhtml.py) with sample dossiers
+# so the owner can see them before anything changes in the channel.
+on:
+  push:
+    branches: [card-preview]
+
+permissions:
+  contents: read
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright requests pillow
+      - env:
+          CHROME: /usr/bin/google-chrome
+        run: python scripts/card_preview.py out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cards
+          retention-days: 3
+          path: out/*.png
