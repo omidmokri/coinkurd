@@ -305,21 +305,23 @@ def fix_amp(text):
 # 9.4 a bot whose owner has Telegram Premium may put custom emoji in what it sends to private chats and groups;
 # channels are not in that list, so each chat is tried: a post Telegram refuses is sent again at once with the
 # ordinary emoji (nothing is ever deleted), and a chat where Telegram drops or refuses them is not tried again.
-_CE = {"map": None, "at": 0, "off": {}, "ok": set()}
+_CE = {"map": None, "at": 0, "off": {}, "ok": set()}     # at: when to read the set again
 _CE_SKIP = re.compile(r"<(/?)(a|code|pre)\b[^>]*>", re.I)
 
 
 def custom_emoji_map():
-    if BOT_USERNAME and (_CE["map"] is None or time.time() - _CE["at"] > 6 * 3600):
+    if BOT_USERNAME and (_CE["map"] is None or time.time() > _CE["at"]):
         r = tg("getStickerSet", name=f"coinkurd_emoji_by_{BOT_USERNAME}")
+        # a dropped connection is tried again in ten minutes; an answer (the set, or no such set) holds six hours
+        _CE["at"] = time.time() + (6 * 3600 if (r.get("ok") or r.get("error_code")) else 600)
         m = {}
         for st in (r.get("result") or {}).get("stickers") or []:
             em, cid = (st.get("emoji") or "").strip(), st.get("custom_emoji_id")
             if em and cid:
                 m.setdefault(em, cid)
                 m.setdefault(em.replace("\ufe0f", ""), cid)
-        _CE["map"], _CE["at"] = m, time.time()
-        log.info("custom emoji: %d in the set", len(m))
+        _CE["map"] = m
+        log.info("custom emoji: %d in the set%s", len(m), "" if r.get("ok") else f" ({r.get('description') or 'no answer'})")
     return _CE["map"] or {}
 
 
