@@ -203,7 +203,7 @@ def article_body(a, lg, names):
          f"<a href='/learn/articles/'>{e(s('hub', lg))}</a></div>"]
     h.append("<div class='ar-hd'>" + chips(a, lg, names) + f"<h1>{te(t['title'], lg)}</h1><p class='ar-dek'>{te(t['dek'], lg)}</p>"
              f"<p class='ar-meta'><span class='ar-by'>{e(s('by', lg))} <a href='/about/' rel='author'>{e(s('author', lg))}</a></span><span>{e(s('written', lg))} {fdate(a['date'], lg)}</span><span>{e(s('min', lg, n=dg(a['read_min'], lg)))}</span>"
-             f"<span>{e(s('nref', lg, n=dg(len(a['refs']), lg)))}</span><span class='ar-ai'>{e(s('ai', lg))}</span></p></div>")
+             f"<span>{e(s('nref', lg, n=dg(len(a['refs']), lg)))}</span></p></div>")
     # figures
     snap = a.get("snapshot") or []
     if snap:
@@ -280,7 +280,7 @@ def hub_body(items, lg, names):
            + "".join(f"<button type='button' data-f='{c}'>{e(CAT[c][lg])}</button>" for c in cats) + "</div>") if len(cats) > 1 else ""
     grid = "".join(card(x, lg, names) for x in items) if items else f"<p class='note'>{e(s('none', lg))}</p>"
     return (f"<div class='meta'><a href='/'>{e(s('home', lg))}</a> / <a href='/learn/'>{e(s('learn', lg))}</a> / {e(s('hub', lg))}</div>"
-            f"<div class='ar-hero'><h1>{e(s('hub', lg))}</h1><p>{e(s('lead', lg))}</p><p class='ar-meta'><span class='ar-ai'>{e(s('ai', lg))}</span>"
+            f"<div class='ar-hero'><h1>{e(s('hub', lg))}</h1><p>{e(s('lead', lg))}</p><p class='ar-meta'>"
             f"<span>{e(s('nfa', lg))}</span></p></div>{flt}<div class='ar-grid'>{grid}</div>")
 
 
