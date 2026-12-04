@@ -19,7 +19,9 @@
   function other() {
     if (DE.classList.contains("ek-ar")) return { by: "ar", code: "ar" };
     var hl = (DE.getAttribute("lang") || "").toLowerCase(), ek = (ls("ek_l") || "").toLowerCase();
-    if (ek && hl === ek && ls("ek_ar") !== "1") return { by: "layer", code: ek };
+    /* the page's own scripts (assets/ui.js uiLang) can put lang="en" back after i18n.js set it, so the layer's own
+       mark (data-ek-lname, set when it starts translating) counts as well: on /de/tools/ the answers stayed English */
+    if (ek && (hl === ek || DE.hasAttribute("data-ek-lname")) && ls("ek_ar") !== "1") return { by: "layer", code: ek };
     var pl = (DE.getAttribute("data-pro-lang") || "").toLowerCase();
     if (pl && ["fa", "ckb", "en", "ar"].indexOf(pl) < 0) return { by: "self", code: pl };
     return null;
@@ -36,7 +38,8 @@
     return (["fa", "ckb", "en"].indexOf(l) >= 0) ? l : "fa";
   }
   /* the page's direction for the 63 and Arabic; the site's own three set their own */
-  function dir() { var o = other(); return o ? (DE.getAttribute("dir") === "rtl" || o.code === "ar" ? "rtl" : "ltr") : (lang() === "en" ? "ltr" : "rtl"); }
+  var RTL = /^(ar|he|iw|ur|ps|sd|ug|yi|dv|ks|syr|bal)(-|$)/;
+  function dir() { var o = other(); return o ? (DE.getAttribute("dir") === "rtl" || RTL.test(o.code) ? "rtl" : "ltr") : (lang() === "en" ? "ltr" : "rtl"); }
 
   /* "self": the dictionaries of i18n.js, read here. A text with numbers is looked up with each number as {1}, {2}…,
      the same keys scripts/i18n_site.py writes. What has no entry yet stays in English. */
@@ -382,7 +385,7 @@
     /* the language can change without a reload: the site's own switch, a page's own i18n (<html lang>), the menus */
     window.addEventListener("ek-lang", later);
     window.addEventListener("ek-clang", later);
-    try { new MutationObserver(later).observe(DE, { attributes: true, attributeFilter: ["lang", "dir", "class", "data-pro-lang"] }); } catch (e) {}
+    try { new MutationObserver(later).observe(DE, { attributes: true, attributeFilter: ["lang", "dir", "class", "data-pro-lang", "data-ek-lname"] }); } catch (e) {}
   }
   var hiEl = null, MODE = "", tk = 0;
   function mode() { var o = other(); return lang() + "|" + (o ? o.by + ":" + o.code : "") + "|" + dir(); }
