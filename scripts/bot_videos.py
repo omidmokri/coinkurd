@@ -6,9 +6,10 @@ Daily videos for the main channel (@Coin_Kurd) + daily drafts for the admin.
   branded slides of the Persian summary + real BTC chart, downloadable in Telegram) with the house-prompt caption
   and the channel signature. Other people's videos are never re-uploaded.
 - Rule: one day's videos come from different sources (max one per source per day, never the same twice in a row).
-- 10 drafts a day (Persian summaries of the day's news/on-chain items + signature) are chosen each morning and
-  published by the bot itself in the owner's private channel (DRAFTS_CHAT), one every DRAFT_GAP minutes so the
-  channel is never filled at once. Each carries its own Coin_Kurd card as the picture — always ours, never a
+- 20 drafts a day (Persian summaries of the day's news/on-chain items + signature), chosen in two fresh batches
+  (morning and afternoon, so the evening posts are today's news too) and published by the bot itself in the owner's
+  private channel (DRAFTS_CHAT), one every DRAFT_GAP minutes so the channel is never filled at once. An item that
+  already went out is never chosen again. Each carries its own Coin_Kurd card as the picture — always ours, never a
   source's advert image. The owner only gets two lines a day: what was chosen, and that it all went out.
 - Posted videos are also written to data/videos.json on main for the site.
 """
@@ -48,11 +49,12 @@ CHANNELS = [x for x in os.environ.get("VIDEO_CHANNELS", ",".join([
     "UCxODjeUwZHk3p-7TU-IsDOA",   # Boxmining
 ])).split(",") if x]
 PER_DAY = int(os.environ.get("VIDEOS_PER_DAY", "0"))   # off: owner turned automatic videos off
-DRAFTS_PER_DAY = int(os.environ.get("DRAFTS_PER_DAY", "10"))
+DRAFTS_PER_DAY = int(os.environ.get("DRAFTS_PER_DAY", "20"))    # was 10; owner, Dec 4: the VIP channel needs more
+DRAFT_BATCH_HOURS_UTC = [6, 13]           # 09:30 and 16:30 Iran: each batch picks half of the day's drafts, from fresh news
 # The drafts are published by the bot itself, in the owner's private channel Coin_Kurd_VIP, spread through the
 # day so the channel is never filled at once. The id is the channel's own, useless to anyone outside it.
 DRAFTS_CHAT = os.environ.get("DRAFTS_CHAT", "-1001205533685")
-DRAFT_GAP = int(os.environ.get("DRAFT_GAP", "75")) * 60      # seconds between two drafts
+DRAFT_GAP = int(os.environ.get("DRAFT_GAP", "40")) * 60      # seconds between two drafts (09:30 to ~23:00 Iran)
 SLOTS_UTC = [5, 8, 11, 15, 19]          # posting hours (Iran ≈ +3:30)
 GAP_FIRST_DAY = 180                       # seconds between posts when catching up
 KEYS = re.compile(r"\b(bitcoin|btc|ethereum|eth|ether|crypto|etf|halving|altcoin)", re.I)
@@ -153,6 +155,8 @@ def state(s):
     v.setdefault("drafts_day", "")
     v.setdefault("queue", [])          # today's drafts, waiting their turn in the channel
     v.setdefault("last_draft", 0)
+    v.setdefault("draft_batches", "")  # "YYYY-MM-DD:<hour>,..." batches already chosen
+    v.setdefault("drafted", [])        # ids of items that already went to the channel as drafts (never twice)
     v.setdefault("fail_note", 0)
     if not v.get("reel_v1"):                       # switch to own clips: post today's five again as clips
         v["reel_v1"] = True
@@ -215,19 +219,36 @@ def _fit(t, n):
     return (cut[:end + 1] if end > n // 3 else cut.rsplit(" ", 1)[0] + " …").strip()
 
 
-def drafts(s, st, send_fn, admins):
+def _when(x):
+    try:
+        d = datetime.fromisoformat(str(x).replace("Z", "+00:00"))
+        return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+    except Exception:
+        return None
+
+
+def drafts(s, st, send_fn, admins, n=None):
+    """choose the next batch of drafts from the freshest news/on-chain summaries; never an item that went out before"""
     f = F.feed_state(s)
+    n = n or DRAFTS_PER_DAY
+    used = set(st.get("drafted") or []) | {q.get("id") for q in st.get("queue") or []}
+    since = _when(st.get("draft_since"))      # only news that came in after the previous batch was chosen
     items = []
     for kind in ("news", "onchain"):
-        items += [it for it in f["items"].get(kind, []) if it.get("fa")][:12]
+        items += [it for it in f["items"].get(kind, []) if it.get("fa") and it.get("id") not in used
+                  and (since is None or (_when(it.get("made") or it.get("at")) or since) > since)][:max(12, n + 2)]
     pref = [it for it in items if re.search(r"بیت|اتریوم|اتر", it["fa"])]
-    pick = (pref + [it for it in items if it not in pref])[:DRAFTS_PER_DAY]
+    pick = (pref + [it for it in items if it not in pref])[:n]
     if not pick:
         return False
-    st["queue"] = [{k: it.get(k) for k in ("id", "fa", "at", "kind")} for it in pick]
-    st["last_draft"] = 0                      # the first one goes out on the next tick
+    if not st["queue"]:
+        st["last_draft"] = 0                  # the first one goes out on the next tick
+    st["queue"] += [{k: it.get(k) for k in ("id", "fa", "at", "kind")} for it in pick]
+    st["drafted"] = (st.get("drafted") or []) + [it.get("id") for it in pick]
+    st["draft_since"] = datetime.now(timezone.utc).isoformat()
+    del st["drafted"][:-400]
     for a in admins:
-        send_fn(a, f"📝 <b>{len(pick)} پیش‌نویس امروز</b> انتخاب شد — در طول روز، هر "
+        send_fn(a, f"📝 <b>{len(pick)} پیش‌نویس</b> برای کانال VIP انتخاب شد — هر "
                    f"{DRAFT_GAP // 60} دقیقه یکی، خودکار در کانال منتشر می‌شود")
     return True
 
@@ -298,10 +319,21 @@ def tick(s, send_fn, channel, admins, worktree):
             st["today"] += 1
             export(st, worktree)
         changed = True
-    if st["drafts_day"] != day and now.hour >= 6 and admins:
-        if drafts(s, st, send_fn, admins):
-            st["drafts_day"] = day
-            changed = True
+    if admins:
+        per = max(1, DRAFTS_PER_DAY // len(DRAFT_BATCH_HOURS_UTC))
+        done = [b for b in (st.get("draft_batches") or "").split(",") if b.startswith(day)]
+        if not st.get("draft_batches") and st.get("drafts_day") == day:   # today's batch was made by the old code
+            done = [f"{day}:{DRAFT_BATCH_HOURS_UTC[0]}"]
+            st["draft_since"] = st.get("draft_since") or f"{day}T{DRAFT_BATCH_HOURS_UTC[0]:02d}:00:00+00:00"
+        for h in DRAFT_BATCH_HOURS_UTC:
+            tag = f"{day}:{h}"
+            if now.hour >= h and tag not in done:
+                if drafts(s, st, send_fn, admins, per):
+                    done.append(tag)
+                    st["drafts_day"] = day
+                    changed = True
+                break                         # one batch per tick; a missed morning batch is still made first
+        st["draft_batches"] = ",".join(done)
     if st["queue"] and time.time() - st["last_draft"] > DRAFT_GAP:
         st["last_draft"] = time.time()
         post_draft(st, send_fn, admins)

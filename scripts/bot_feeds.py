@@ -426,7 +426,7 @@ ART_FIX = 2          # bump whenever ART_ONLY or BLOCKED grows, so posts already
 
 def art_fix(s, f, topics, group_id, send_fn, delete_fn):
     """every group post made from an advert-only channel, or with a flagged advert picture, gets our own card
-    (edited in place; a text-only message is sent again with the card and the old one removed).
+    (edited in place only; a post that cannot be edited stays as it is — posts are never deleted and sent again).
     Runs once per ART_FIX version: raising that constant re-checks posts against the newly blocked pictures."""
     if f.get("art_fix_n", 1 if f.get("art_fix_v1") else 0) >= ART_FIX or not group_id:
         return False
@@ -454,16 +454,8 @@ def art_fix(s, f, topics, group_id, send_fn, delete_fn):
                     continue
                 cap = D_e(it.get(lang) or it.get("fa") or "")
                 r = EDIT_MEDIA[0](group_id, mid, card, cap) if EDIT_MEDIA[0] else {"ok": False}
-                if r.get("ok") or "not modified" in str(r.get("description")):
-                    new_msgs.append(mid)
-                else:
-                    th = topics.get(f"{kind}:{lang}") or topics.get(kind)
-                    r2 = send_fn(group_id, it.get(lang) or it.get("fa"), None, message_thread_id=th, plain=True, photo=card)
-                    if r2.get("ok"):
-                        new_msgs.append(r2["result"]["message_id"])
-                        delete_fn(group_id, mid)
-                    else:
-                        new_msgs.append(mid)
+                # edited in place or left as it is: a post is never deleted and sent again (owner's rule, Dec 4)
+                new_msgs.append(mid)
                 time.sleep(3.5)
             it["msgs"] = new_msgs
             it["art_fixed"] = True

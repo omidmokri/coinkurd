@@ -308,7 +308,7 @@ def card(snap, text, hist=None):
 
 
 # ------------------------------------------------------------------ publishing
-SLOTS_UTC = [(6, 15), (13, 15)]                     # 09:45 and 16:45 Iran
+SLOTS_UTC = [(6, 15), (13, 15), (18, 15)]          # 09:45, 16:45 and 21:45 Iran (third added Dec 4: more channel posts)
 KEY = "onchain_analysis"
 SITE_FILE = "data/onchain_analysis.json"
 _LIVE = {}                                           # the running state, so sec_analysis(lang) can reach it

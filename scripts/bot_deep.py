@@ -1,5 +1,5 @@
 """
-Dossiers — 5 deep posts a day for @Coin_Kurd, researched from the world's leading crypto newsrooms.
+Dossiers — 7 deep posts a day for @Coin_Kurd, researched from the world's leading crypto newsrooms.
 Each post opens with its own headline. The channel's name is not part of the post: it used to open every
 dossier with «🧠 پروندهٔ کوین کورد», which made the site title all of them with the channel's name.
 
@@ -51,7 +51,9 @@ SOURCES = {  # leading global crypto newsrooms (RSS)
     "CryptoPotato": "https://cryptopotato.com/feed/",
     "BeInCrypto": "https://beincrypto.com/feed/",
 }
-SLOTS_UTC = [(5, 30), (8, 30), (11, 30), (14, 30), (17, 30)]   # 09:00 12:00 15:00 18:00 21:00 Iran
+# 7 a day (was 5; owner, Dec 4: the channel needs more posts). Iran time: 09:00 12:00 13:30 15:00 18:00 21:00 23:00.
+# Spaced around the other channel posts: album 07:30/19:30, analysis 09:45/16:45/21:45, podcast 19:00, world 24:00.
+SLOTS_UTC = [(5, 30), (8, 30), (10, 0), (11, 30), (14, 30), (17, 30), (19, 30)]
 WINDOW = 3 * 3600
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
 STOP = set("the a an of to in on for and with is are as at by from after over its it this that be will has have new "

@@ -67,7 +67,6 @@ import bot_academy as AK  # noqa: E402
 import bot_psych as PY_  # noqa: E402
 import bot_menu as MN  # noqa: E402
 import bot_art as ART  # noqa: E402
-import bot_fixmedia as FX  # noqa: E402
 from bot_i18n import AR, KMR, LANG_NAMES, LANGS, pick, t  # noqa: E402
 
 TOKEN = os.environ.get("REF_BOT_TOKEN") or os.environ.get("TG_BOT_TOKEN") or ""
@@ -305,6 +304,15 @@ def edit(chat_id, mid, text, kb=None):
     r = tg("editMessageText", **p)
     if not r.get("ok") and "not modified" not in str(r.get("description")):
         send(chat_id, text, kb)
+
+
+def edit_in_place(chat_id, mid, text, kb=None):
+    """edit a channel/group post where it is; if Telegram refuses, leave the post as it is (never send it again)"""
+    p = dict(chat_id=chat_id, message_id=mid, text=fix_amp(text), parse_mode="HTML",
+             link_preview_options={"is_disabled": True})
+    if kb:
+        p["reply_markup"] = kb
+    return tg("editMessageText", **p)
 
 
 def is_member(uid):
@@ -2046,12 +2054,13 @@ def main():
     V.start(s, group_send, CHANNEL, sorted(ADMIN_IDS), MAIN_WT)
     DP.start(s, group_send, CHANNEL, sorted(ADMIN_IDS), MAIN_WT)
     OA.start(s, group_send, CHANNEL, sorted(ADMIN_IDS), MAIN_WT, DP.push_files, V.SIG)
-    HB.start(s, group_send, edit, CHANNEL, MAIN_WT, DP.push_files, group=GROUP)
+    HB.start(s, group_send, edit_in_place, CHANNEL, MAIN_WT, DP.push_files, group=GROUP)
     CL.start(s, group_send, CHANNEL)
     AL.start(s, API, CHANNEL, sorted(ADMIN_IDS), V.SIG, lambda: (save_state(s), push_state()),
              DP.push_files, MAIN_WT)          # picture report: 07:30 and 19:30 Tehran
-    FX.start(s, _post_with_retry, fix_amp, CHANNEL, MAIN_WT, DP.push_files, sorted(ADMIN_IDS),
-             lambda chat, text: group_send(chat, text), V.SIG, F.DIRTY)   # one-time repair of broken pictures
+    # Owner's rule (Dec 4): a channel post is sent once, complete, and is never deleted or deleted-and-sent-again.
+    # The old one-time picture repair (bot_fixmedia) kept re-sending every new dossier and deleting the original,
+    # so it is gone for good.
     threading.Thread(target=watch_loop, args=(s,), name="watch-v2", daemon=True).start()
     threading.Thread(target=make_packs, args=(s,), name="packs", daemon=True).start()
     try:
