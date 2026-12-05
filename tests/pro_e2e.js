@@ -2032,11 +2032,18 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
       ok(`[${tag}] dragging the chart ${where === 'in' ? 'inside' : 'outside'} the position pans it back in time with ODM on`, S2.ft != null && S2.ft < S.ft - 2 && S2.n === S.n && S2.free && S2.stop === S.stop, JSON.stringify({ from: S.from, to: S2.from, free: S2.free, n: S2.n }));
     }
     if (phone) {
-      const S = await st(), sl = await page.evaluate(() => PRO.odmLive().levels.find(l => l.k === 'sl')), x = S.box.l + S.box.w * 0.3;
+      const S = await st(), x = S.box.l + S.box.w * 0.3;
+      /* the stop if it is drawn inside the price pane and clear of the plan's panel, else another ODM line that is (with the volume
+         pane under the candles the price pane is shorter on a phone) */
+      const sl = await page.evaluate(x => { const c = PRO.app.active(), r = c.box.getBoundingClientRect(), h = document.querySelector('.pm-odhud'), hb = h ? h.getBoundingClientRect().top - r.top : 1e9,
+        lim = Math.min(c.chart.panes()[0].getHeight(), hb) - 20, Ls = PRO.odmLive().levels.filter(l => l.y != null && l.y > 20 && l.y < lim),
+        clear = l => { const e = document.elementFromPoint(x, r.top + l.y); return !!(e && e.closest && e.closest('.pm-chart, canvas') && !e.closest('.pm-odz, .pm-leg, .pm-odhud')); };
+        return Ls.filter(clear).sort((a, b) => (b.k === 'sl') - (a.k === 'sl'))[0] || null; }, x);
       await page.evaluate(() => PRO.odmSelect(false)); await page.waitForTimeout(150);   /* let the position go first */
       const S1 = await st();
       const hit = sl ? await page.evaluate(([X, Y]) => { const e = document.elementFromPoint(X, Y); return e ? (e.tagName + '.' + (e.className && e.className.baseVal == null ? e.className : '')).slice(0, 60) : ''; }, [x, S.box.t + sl.y]) : '', ph0 = await page.evaluate(() => PRO.app.active().chart.panes()[0].getHeight());
-      if (sl && sl.y > 20 && sl.y < S.box.h - 40) { await tdrag(x, S.box.t + sl.y, 110, 0); const S2 = await st(); ok(`[${tag}] a swipe that starts on an ODM line pans the chart when the position is not selected`, S2.ft < S1.ft - 2 && S2.stop === S1.stop && S2.n === S1.n, JSON.stringify({ f0: S1.from, f1: S2.from, s0: S1.stop, s1: S2.stop, hit, y: sl.y, bh: S.box.h, p0: ph0 })); }
+      if (!sl) ok(`[${tag}] an ODM line inside the price pane to swipe from`, false, JSON.stringify({ hit, p0: ph0 }));
+      if (sl) { await tdrag(x, S.box.t + sl.y, 110, 0); const S2 = await st(); ok(`[${tag}] a swipe that starts on an ODM line pans the chart when the position is not selected`, S2.ft < S1.ft - 2 && S2.stop === S1.stop && S2.n === S1.n, JSON.stringify({ f0: S1.from, f1: S2.from, s0: S1.stop, s1: S2.stop, hit, y: sl.y, bh: S.box.h, p0: ph0 })); }
     } else {
       const S = await st(), p = await freePt(S, false);
       await page.mouse.move(p.x, p.y); for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, -240); await page.waitForTimeout(60); } await page.waitForTimeout(250);
@@ -2634,9 +2641,9 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     const k1 = asked.kl.filter(k => k.iv === '1d');
     ok(`${tag}: a daily BTC chart takes its history from the site's store and asks Binance only for the candles after the last stored one`,
       up && a.stored && a.n >= 1000 && a.lastT > last && a.gaps === 0 && k1.length >= 1 && k1.every(k => k.s === (last + D) * 1000), JSON.stringify({ a, k1, chunks: asked.chunks }));
-    const c0 = asked.chunks.length, kb = asked.kl.filter(k => k.iv === '1d').length;   /* the volume indicator's own 1h candles are not the chart's history */
+    const c0 = asked.chunks.length, oldKl = () => asked.kl.filter(k => k.iv === '1d' && k.e > 0).length, kb = oldKl();   /* only a request that reaches back in time (an end time) is history; live catch-up and the volume indicator's 1h candles are not */
     const more = await page.evaluate(async () => { const F = PRO.app.cells()[0].feed, b = F.base.length; await F.more(); return { before: b, after: F.base.length, first: F.base[0].t }; });
-    ok(`${tag}: scrolling back reads older years from the store, not from Binance`, more.after > more.before && asked.chunks.length > c0 && asked.kl.filter(k => k.iv === '1d').length === kb, JSON.stringify({ more, c0, c1: asked.chunks.length, kb, kl: asked.kl.map(k => k.iv) }));
+    ok(`${tag}: scrolling back reads older years from the store, not from Binance`, more.after > more.before && asked.chunks.length > c0 && oldKl() === kb, JSON.stringify({ more, c0, c1: asked.chunks.length, kb, kl: asked.kl }));
     binanceDown = true;
     await page.evaluate(() => localStorage.removeItem('ek_reach')); await page.reload({ waitUntil: 'domcontentloaded' });
     const snap = await page.waitForFunction(() => { const c = PRO.app && PRO.app.cells()[0]; return c && c.feed && c.feed.stored && c.disp.length > 900 && c.feed.state !== 'load' ? { n: c.disp.length, src: c.feed.src, st: c.feed.state, err: c.feed.err, msg: c.el.querySelector('.pm-msg').hidden } : null; }, null, { timeout: 30000 }).then(h => h.jsonValue(), () => null);
