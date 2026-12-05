@@ -638,7 +638,7 @@
     this.chart.applyOptions({ timeScale: { secondsVisible: this.tfSec() < 60 } });
     this.msg(T('loading'));
     var I = P.inst ? P.inst(c.sym) : null, tfo = P.parseTF(c.tf);
-    if (I && tfo && tfo.sec < I.minSec) { c.tf = I.minSec >= 86400 ? '1d' : '5m'; toast(T('tfMin', { s: P.pair(c.sym), tf: tfLabel(c.tf) })); paintTop(); save(); }
+    if (I && tfo && tfo.sec < I.minSec) { c.tf = I.minSec >= 86400 ? '1d' : I.minSec >= 3600 ? '1h' : '5m'; toast(T('tfMin', { s: P.pair(c.sym), tf: tfLabel(c.tf) })); paintTop(); save(); }
     this.sub = P.feed(c.sym, c.tf, function (what, F, x) { self.onFeed(what, F, x); }, P.inst(c.sym) && P.inst(c.sym).kind === 'usdt' ? c.ex : null);
     if (!this.sub) { this.msg(T('badTf')); return; }
     this.feed = this.sub.feed;
@@ -660,7 +660,7 @@
       var b = x.bar, n = this.bars.length;
       if (n && this.bars[n - 1].t === b.t) this.bars[n - 1] = b; else if (!n || b.t > this.bars[n - 1].t) this.bars.push(b); else return;
       this.tick(x.isNew); emit('tick', this, b, x.closed);
-    } else if (what === 'state') { this.legend(); if (F.state === 'error') this.msg(F.err === 'rate' ? T('noRate', { c: P.quoteOf ? P.quoteOf(this.cfg.sym) : '' }) : F.err === 'tf' ? T('gmDaily') : F.err === 'exdown' ? T('exNoData', { s: this.cfg.sym, x: P.exName ? P.exName(F.ex) : F.ex }) : T('noData', { s: this.cfg.sym })); }
+    } else if (what === 'state') { this.legend(); if (F.state === 'error') this.msg(F.err === 'rate' ? T('noRate', { c: P.quoteOf ? P.quoteOf(this.cfg.sym) : '' }) : F.err === 'tf' ? (P.isPerp && P.isPerp(this.cfg.sym) ? T('perpTf') : (P.inst(this.cfg.sym) || {}).dom ? T('domTf') : T('gmDaily')) : F.err === 'exdown' && P.isPerp && P.isPerp(this.cfg.sym) ? T('perpDown') : F.err === 'exdown' ? T('exNoData', { s: this.cfg.sym, x: P.exName ? P.exName(F.ex) : F.ex }) : T('noData', { s: this.cfg.sym })); }
   };
   Cell.prototype.fit = function () {
     var n = this.disp.length; if (!n) return;
@@ -1045,7 +1045,7 @@
     var c = this.cfg, F = this.feed, self = this;
     var stc = this.replay ? 'rep' : !F ? 'load' : F.state === 'live' ? 'live' : F.state === 'poll' ? 'poll' : F.state === 'snap' ? 'snap' : F.state === 'error' ? 'err' : 'load';
     var rs = F && F.R && F.R.source ? F.R.source() : '', rsn = rs === 'own' ? T('yourRate') : rs, ref = F && F.R ? ({ ecb: 'ECB', xapi: 'exchange-api' })[F.R.src] || '' : '';
-    var src = F && F.src === 'fx2' ? (P.fx2Source ? P.fx2Source(c.sym) : 'fx') : F && F.src === 'coinbase' ? 'Coinbase' : F && F.src === 'kraken' ? 'Kraken' : F && F.src === 'okx' ? 'OKX' : F && F.src === 'site' ? 'entekhab' + (F.meta && F.meta.src && F.meta.src.label ? ' · ' + esc(F.meta.src.label) : '') : F && F.src === 'tgju' ? 'tgju' : F && (F.src === 'irt' || F.src === 'fiat') ? 'Binance × ' + (rsn || '…') : F && F.src === 'fxr' ? ref : F && F.src === 'bybit' ? 'Bybit' : 'Binance';
+    var src = F && F.src === 'fx2' ? (P.fx2Source ? P.fx2Source(c.sym) : 'fx') : F && F.src === 'coinbase' ? 'Coinbase' : F && F.src === 'kraken' ? 'Kraken' : F && F.src === 'okx' ? 'OKX' : F && F.src === 'site' ? 'entekhab' + (F.meta && F.meta.src && F.meta.src.label ? ' · ' + esc(F.meta.src.label) : '') : F && F.src === 'tgju' ? 'tgju' : F && (F.src === 'irt' || F.src === 'fiat') ? 'Binance × ' + (rsn || '…') : F && F.src === 'fxr' ? ref : F && F.src === 'bybit' ? 'Bybit' : F && F.src === 'binancef' ? 'Binance Futures' : 'Binance';
     var I0 = P.inst(c.sym) || {}, isFut = I0.kind === 'fut', adj = isFut && P.futAdj && P.futAdj(c.sym);
     var stTitle = (F && F.src === 'fxr' && F.state === 'snap' ? T('refDaily') : T('st_' + stc)) + (F && F.state === 'snap' && F.at && F.src !== 'fxr' ? ' · ' + fmtT(Math.floor(F.at / 1000)) : '');
     var leg = $('.pm-leg', this.el), bl = this.blind;
@@ -1502,7 +1502,7 @@
     var c = a.cfg, sb = $('#pm-sym'), tb = $('#pm-tfs'), ty = $('#pm-type');
     if (sb) sb.disabled = !!a.blind;
     if (sb && a.blind) sb.innerHTML = '<b>?</b><small>' + esc(T('blCoin')) + '</small>';           /* the blind challenge hides the coin here too */
-    else if (sb) { var In = P.inst(c.sym) || {}; sb.innerHTML = '<img src="' + esc(P.logo(c.sym)) + '" alt="" width="20" height="20" onerror="this.style.visibility=\'hidden\'"><b>' + esc(In.kind === 'ir' || In.kind === 'fut' ? P.pair(c.sym) : In.base || c.sym) + '</b><small>' + (In.kind === 'ir' ? '' : '/' + esc(In.quote === 'IRT' ? T('toman') : In.quote || 'USDT')) + '</small>' + ic('search', 'sm'); }
+    else if (sb) { var In = P.inst(c.sym) || {}; sb.innerHTML = '<img src="' + esc(P.logo(c.sym)) + '" alt="" width="20" height="20" onerror="this.style.visibility=\'hidden\'"><b>' + esc(In.kind === 'ir' || In.kind === 'fut' ? P.pair(c.sym) : In.base || c.sym) + '</b><small>' + (In.kind === 'ir' ? '' : In.kind === 'perp' ? '.P' : In.unit ? esc(In.unit) : '/' + esc(In.quote === 'IRT' ? T('toman') : In.quote || 'USDT')) + '</small>' + ic('search', 'sm'); }
     if (tb) {
       var favs = st.fav.slice(); if (favs.indexOf(c.tf) < 0) favs.push(c.tf);
       tb.innerHTML = favs.map(function (tf) { return '<button type="button" class="pm-tf' + (tf === c.tf ? ' on' : '') + '" data-tf="' + tf + '">' + esc(tfLabel(tf)) + '</button>'; }).join('') +
@@ -1591,7 +1591,7 @@
     /* markets: every Binance coin in USDT and in the visitor's currency; Iran's toman markets (currencies, gold, coins,
        silver, every coin in toman) where the toman is the currency or the reader is Persian or Kurdish */
     var Q = P.fx ? P.fx.cur() : 'IRT', LOCAL = Q !== 'IRT' && Q !== 'USD', IRC = Q === 'IRT' || LANG === 'fa' || LANG === 'ckb';
-    ['all', 'watch', 'usdt', 'forex'].concat(LOCAL ? ['loc'] : [], IRC ? ['irt', 'fx'] : [], ['gold', 'fut', 'gm']).forEach(function (k) { var b = h('<button type="button" class="pm-chip' + (k === 'all' ? ' on' : '') + '"></button>'); b.textContent = k === 'loc' ? T('cat_loc', { c: Q }) : T('cat_' + k); b.onclick = function () { cat = k; $$('.pm-chip', cats).forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); }; cats.appendChild(b); });
+    ['all', 'watch', 'usdt', 'forex'].concat(LOCAL ? ['loc'] : [], IRC ? ['irt', 'fx'] : [], ['gold', 'fut', 'gm', 'dom']).forEach(function (k) { var b = h('<button type="button" class="pm-chip' + (k === 'all' ? ' on' : '') + '"></button>'); b.textContent = k === 'loc' ? T('cat_loc', { c: Q }) : T('cat_' + k); b.onclick = function () { cat = k; $$('.pm-chip', cats).forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); }; cats.appendChild(b); });
     function names(x) { var I = P.inst(x); return I && I.name ? [I.name.fa, I.name.ckb, I.name.ar, I.name.en].join(' ').toLowerCase() : ''; }
     function draw() {
       var raw = inp.value.trim(), s = raw.toUpperCase().replace(/[^A-Z0-9]/g, ''), low = raw.toLowerCase(), W = (P.watchSyms ? P.watchSyms() : []);
@@ -1600,18 +1600,18 @@
          where the toman is the currency or the reader is Persian or Kurdish, plus the tokenised ounces on Binance */
       var metal = !M ? [] : M.ir.filter(function (x) { var g = P.irGroup(x); return IRC ? /gold|coin|silver/.test(g) : /gold|silver/.test(g) && (P.inst(x) || {}).quote === 'USD'; });
       var src = !M ? [] : cat === 'watch' ? W : cat === 'usdt' ? M.usdt : cat === 'loc' ? loc : cat === 'irt' ? M.irt : cat === 'fut' ? (M.fut || []) : cat === 'fx' ? M.ir.filter(function (x) { return P.irGroup(x) === 'fx'; }) :
-        cat === 'forex' ? (M.fx2 || []) : cat === 'gm' ? (M.gm || []) :
+        cat === 'forex' ? (M.fx2 || []) : cat === 'gm' ? (M.gm || []) : cat === 'dom' ? (M.dom || []) :
         cat === 'gold' ? metal.concat(M.usdt.filter(goldC), loc.filter(goldC)) :
-        (IRC ? M.ir : []).concat(M.usdt, M.fx2 || [], M.gm || [], metal, loc, IRC ? M.irt : [], M.fut || []);
+        (IRC ? M.ir : []).concat(M.usdt, M.dom || [], M.fx2 || [], M.gm || [], metal, loc, IRC ? M.irt : [], M.fut || []);
       var r = src.filter(function (x) { return !raw || (s && x.indexOf(s) >= 0) || (low && names(x).indexOf(low) >= 0) || (low && P.pair(x).toLowerCase().indexOf(low) >= 0); });
       r.sort(function (a, b) { return (s && a.indexOf(s) === 0 ? 0 : 1) - (s && b.indexOf(s) === 0 ? 0 : 1); });
       r = r.slice(0, 120); sel = 0;
       list.innerHTML = r.length ? r.map(function (x, i) {
-        var tk = P.tickers.d[x], I = P.inst(x) || {}, sub = I.kind === 'ir' ? (I.quote === 'USD' ? 'USD · tgju' : T('toman') + ' · tgju') : I.kind === 'irt' || I.kind === 'fiat' ? T('computed') : I.kind === 'fxr' ? T('refRate') : I.kind === 'fx2' ? T('refRate') + (P.fx2Source ? ' · ' + P.fx2Source(x) : '') : I.kind === 'fut' ? T('futSub') + ' · Bybit' : 'Binance';
+        var tk = P.tickers.d[x], I = P.inst(x) || {}, sub = I.kind === 'ir' ? (I.quote === 'USD' ? 'USD · tgju' : T('toman') + ' · tgju') : I.kind === 'irt' || I.kind === 'fiat' ? T('computed') : I.kind === 'fxr' ? T('refRate') : I.kind === 'fx2' ? T('refRate') + (P.fx2Source ? ' · ' + P.fx2Source(x) : '') : I.kind === 'fut' ? T('futSub') + ' · Bybit' : I.kind === 'perp' ? T('perpSub') : I.kind === 'gm' ? (I.dom ? T('domSub') : T('gmSub')) : 'Binance';
         return '<button type="button" role="option" class="pm-ssi' + (i === 0 ? ' on' : '') + '" data-s="' + x + '"><img src="' + esc(P.logo(x)) + '" alt="" width="22" height="22" loading="lazy"><b>' + esc(P.pair(x)) + '</b><small>' + esc(sub) + '</small>' +
           (tk ? '<span class="pm-num">' + P.fmt(tk.c, P.precFor(x, tk.c)) + '</span><span class="pm-num ' + (tk.chg >= 0 ? 'up' : 'dn') + '">' + (tk.chg >= 0 ? '+' : '') + (tk.chg || 0).toFixed(2) + '%</span>' : '') + '</button>';
       }).join('') : '<p class="pm-empty">' + esc(M ? T('noMatch') : T('loading')) + '</p>';
-      note.textContent = cat === 'loc' ? T('locNote', { c: Q }) : cat === 'irt' ? T('irtNote') : cat === 'forex' ? T('fx2Note') : cat === 'gm' ? T('gmNote') : cat === 'fx' || (cat === 'gold' && IRC) ? T('irNote') : cat === 'fut' ? T('futNote') : '';
+      note.textContent = cat === 'loc' ? T('locNote', { c: Q }) : cat === 'irt' ? T('irtNote') : cat === 'forex' ? T('fx2Note') : cat === 'gm' ? T('gmNote') : cat === 'dom' ? T('domNote') : cat === 'fx' || (cat === 'gold' && IRC) ? T('irNote') : cat === 'fut' ? T('perpNote') + ' ' + T('futNote') : '';
       $$('[data-s]', list).forEach(function (b) { b.onclick = function () { closeModal(); applySym(b.getAttribute('data-s')); }; });
     }
     inp.oninput = draw;

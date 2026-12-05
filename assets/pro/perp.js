@@ -1,0 +1,246 @@
+/* entekhab.net — /market/: perpetual futures. <BASE>_PERP is Binance's USDⓈ-M perpetual BASEUSDT: every coin there,
+   and the gold, silver, oil, index and share contracts Binance lists the same way.
+     past    the site's own store (data/ohlc/<BASE>_PERP, scripts/ohlc_store.py: Binance's public archive) for the
+             contracts kept there, on 1h, 4h, 1d and 1w, back to each contract's first day
+     recent  Binance futures' public klines, from the last stored candle to now, asked again every few seconds
+   Binance futures does not answer on every network. Where it does not, a stored contract still shows its stored
+   history (marked as the site's snapshot, with its time) and the others say that the source cannot be reached.
+   Nothing is computed or filled in. No order is ever sent: these are public price candles only. */
+(function () {
+  'use strict';
+  var P = window.PRO; if (!P || !P.feed || !P.inst || !P.getJSON) return;
+  var FAPI = 'https://fapi.binance.com/fapi/v1/', HOST = 'binancef';
+  var IV = { '1m': 60, '3m': 180, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '6h': 21600, '8h': 28800, '12h': 43200, '1d': 86400, '3d': 259200, '1w': 604800, '1M': 2592000 };
+  var STORED = { '1h': 1, '4h': 1, '1d': 1, '1w': 1 }, MAXBASE = 60000;
+  function N(fa, ckb, ar, en) { return { fa: fa, ckb: ckb, ar: ar, en: en }; }
+  /* the contracts that are not coins: name and icon (a coin uses its own logo, and is not listed without one) */
+  var TRAD = {
+    XAU: [N('طلا (انس جهانی)', 'زێڕ (ئۆنسی جیهانی)', 'الذهب (أونصة)', 'Gold (ounce)'), '/assets/pro/ic/ons.svg'], XAG: [N('نقره (انس)', 'زیو (ئۆنس)', 'الفضة (أونصة)', 'Silver (ounce)'), '/assets/pro/ic/silver.svg'],
+    XPT: [N('پلاتین', 'پلاتین', 'البلاتين', 'Platinum')], XPD: [N('پالادیوم', 'پاڵادیۆم', 'البلاديوم', 'Palladium')], COPPER: [N('مس', 'مس', 'النحاس', 'Copper')],
+    CL: [N('نفت وست تگزاس', 'نەوتی وێست تێکساس', 'نفط غرب تكساس', 'WTI crude oil')], BZ: [N('نفت برنت', 'نەوتی برێنت', 'نفط برنت', 'Brent crude oil'), 'gb'], NATGAS: [N('گاز طبیعی', 'گازی سروشتی', 'الغاز الطبيعي', 'Natural gas')],
+    SPY: [N('اس‌اند‌پی ۵۰۰', 'ئێس ئەند پی ٥٠٠', 'إس آند بي 500', 'S&P 500')], QQQ: [N('نزدک ۱۰۰', 'نازداک ١٠٠', 'ناسداك 100', 'Nasdaq 100')],
+    NVDA: [N('انویدیا', 'ئێنڤیدیا', 'إنفيديا', 'Nvidia')], TSLA: [N('تسلا', 'تێسلا', 'تسلا', 'Tesla')], AAPL: [N('اپل', 'ئەپڵ', 'آبل', 'Apple')], MSFT: [N('مایکروسافت', 'مایکرۆسۆفت', 'مايكروسوفت', 'Microsoft')],
+    GOOGL: [N('آلفابت (گوگل)', 'ئەلفابێت (گووگڵ)', 'ألفابت (غوغل)', 'Alphabet (Google)')], AMZN: [N('آمازون', 'ئەمازۆن', 'أمازون', 'Amazon')], META: [N('متا', 'مێتا', 'ميتا', 'Meta')],
+    AMD: [N('ای‌ام‌دی', 'ئەی ئێم دی', 'إيه إم دي', 'AMD')], NFLX: [N('نتفلیکس', 'نێتفلیکس', 'نتفليكس', 'Netflix')], COIN: [N('کوین‌بیس', 'کۆینبەیس', 'كوين بيس', 'Coinbase')],
+    MSTR: [N('استراتژی (مایکرواستراتژی)', 'ستراتیجی', 'ستراتيجي', 'Strategy')], HOOD: [N('رابین‌هود', 'ڕۆبینهوود', 'روبن هود', 'Robinhood')], PLTR: [N('پلنتیر', 'پالانتیر', 'بالانتير', 'Palantir')],
+    SKHYNIX: [N('اس‌کی هاینیکس', 'ئێس کەی هاینیکس', 'إس كيه هاينكس', 'SK hynix'), 'kr'], SAMSUNG: [N('سامسونگ', 'سامسۆنگ', 'سامسونغ', 'Samsung'), 'kr']
+  };
+  var MAJOR = ['BTC', 'ETH', 'SOL', 'BNB', 'XRP', 'DOGE', 'ADA', 'LINK'];
+  var RE = /^([A-Z0-9]{1,12})_PERP$/;
+  function coinOf(b) { return b.replace(/^1000000|^1000/, ''); }                 /* 1000PEPE is PEPE's contract */
+  function lang() { var A = P.app; return A && A.LANG ? A.LANG() : 'fa'; }
+
+  /* ---------------------------------------------------------------- what a symbol is */
+  var inst0 = P.inst;
+  P.inst = function (sym) {
+    var m = RE.exec(String(sym || '')); if (!m) return inst0(sym);
+    var b = m[1], t = TRAD[b];
+    if (t) return { sym: sym, kind: 'perp', base: b, quote: 'USDT', name: t[0], logo: t[1] && t[1][0] === '/' ? t[1] : '/assets/pro/flags/' + (t[1] || 'us') + '.svg', coin: null, src: 'Binance Futures', minSec: 60, trad: true };
+    var c = coinOf(b);
+    return { sym: sym, kind: 'perp', base: b, quote: 'USDT', logo: '/data/logos/' + c + '.png', coin: c, src: 'Binance Futures', minSec: 60 };
+  };
+  var pair0 = P.pair;
+  P.pair = function (sym, short) {
+    var i = RE.test(String(sym || '')) ? P.inst(sym) : null; if (!i) return pair0(sym, short);
+    return short || !i.name ? i.base + 'USDT.P' : (i.name[lang()] || i.name.en) + ' (' + i.base + 'USDT.P)';
+  };
+  P.isPerp = function (sym) { return RE.test(String(sym || '')); };
+
+  /* ---------------------------------------------------------------- Binance futures' public candles */
+  function row(k) { var b = { t: Math.floor(k[0] / 1000), o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] }; if (k[9] != null && isFinite(+k[9])) b.tb = +k[9]; return b; }
+  function ok(b) { return b && b.t > 0 && b.o > 0 && b.c > 0 && b.h >= Math.max(b.o, b.c) && b.l > 0 && b.l <= Math.min(b.o, b.c) && isFinite(b.h) && b.v >= 0; }
+  function kl(base, iv, limit, start, end) {
+    if (!/^[A-Z0-9]{1,12}$/.test(base) || !IV[iv]) return Promise.reject(new Error('sym'));
+    var u = FAPI + 'klines?symbol=' + base + 'USDT&interval=' + iv + '&limit=' + Math.max(1, Math.min(1500, limit | 0 || 1000)) + (start ? '&startTime=' + Math.round(start) : '') + (end ? '&endTime=' + Math.round(end) : '');
+    return P.ifUp(HOST, function () { return P.getJSON(u, 12000); }).then(function (a) { if (!Array.isArray(a)) throw new Error('bad'); return a.map(row).filter(ok); });
+  }
+  function merge(into, rows) {
+    if (!rows.length) return into;
+    var m = {}; into.forEach(function (b) { m[b.t] = b; }); rows.forEach(function (b) { m[b.t] = b; });
+    return Object.keys(m).map(Number).sort(function (a, b) { return a - b; }).map(function (k) { return m[k]; });
+  }
+
+  /* ---------------------------------------------------------------- the feed: one contract + timeframe */
+  var FEEDS = {};
+  function Feed(sym, tf) {
+    this.sym = sym; this.tf = tf; this.key = sym + '|' + tf.id; this.I = P.inst(sym); this.base = []; this.bars = []; this.subs = []; this.refs = 0;
+    this.state = 'load'; this.src = null; this.at = null; this.err = null; this.full = false; this.busy = false; this.dead = false; this.stored = false; this.poller = null;
+  }
+  Feed.prototype.tell = function (what, x) { var s = this; this.subs.slice().forEach(function (f) { try { f(what, s, x); } catch (e) { if (window.console) console.error(e); } }); };
+  Feed.prototype.rebuild = function () {
+    if (this.base.length > MAXBASE) this.base = this.base.slice(-MAXBASE);
+    var bars = P.aggregate(this.base, this.tf);
+    if (this.tf.ratio > 1 && bars.length && this.base[0].t !== bars[0].t && !this.full) bars.shift();     /* the oldest bucket starts before the history does */
+    this.bars = bars;
+  };
+  Feed.prototype.fail = function (err) {
+    var self = this; this.state = 'error'; this.err = err; this.tell('state');
+    clearTimeout(this.retryT); if (err !== 'tf') this.retryT = setTimeout(function () { if (!self.dead && self.refs) { P.forget(HOST); self.start(); } }, 30000);
+  };
+  Feed.prototype.start = function () {
+    var self = this, tf = this.tf, iv = tf.base, sec = IV[iv];
+    clearInterval(this.poller); this.poller = null;
+    if (!sec || tf.sec < 60) return this.fail('tf');
+    this.state = 'load'; this.tell('state');
+    var need = tf.ratio === 1 ? 1000 : Math.min(6000, 600 * tf.ratio);
+    var fromStore = STORED[iv] && P.storeRows ? P.storeRows(this.sym, iv, need, null) : Promise.reject(new Error('not stored'));
+    fromStore.then(function (S) {
+      if (self.dead) return; if (!S.rows.length) throw new Error('empty');
+      self.base = S.rows; self.stored = true; self.full = S.done; self.src = 'store'; self.err = null; self.rebuild(); self.tell('reset');
+      var from = S.rows[S.rows.length - 1].t + sec;
+      /* the candles after the last stored one. A gap too long for two requests means the store is far behind: then the
+         exchange's own latest candles are shown instead, never a chart with a hole in it */
+      return kl(self.I.base, iv, 1500, from * 1000).then(function (r) {
+        if (r.length < 1500) return r;
+        return kl(self.I.base, iv, 1500, (r[r.length - 1].t + sec) * 1000).then(function (r2) { if (r2.length >= 1500) throw new Error('gap'); return r.concat(r2); });
+      }).then(function (rows) {
+        if (self.dead) return;
+        self.base = merge(self.base, rows); self.src = HOST; self.at = Date.now(); self.rebuild(); self.tell('reset'); self.poll();
+      }, function (e) {
+        if (self.dead) return;
+        if (e && e.message === 'gap') { self.stored = false; return self.live(); }
+        self.src = 'site'; self.state = 'snap'; self.at = S.last * 1000; self.meta = { src: { label: 'Binance Futures' } }; self.tell('state');
+        clearTimeout(self.retryT); self.retryT = setTimeout(function () { if (!self.dead && self.refs) { P.forget(HOST); self.start(); } }, 120000);
+      });
+    }, function () { if (!self.dead) return self.live(); });
+  };
+  Feed.prototype.live = function () {
+    var self = this, tf = this.tf;
+    return kl(this.I.base, tf.base, 1500).then(function (rows) {
+      if (self.dead) return; if (!rows.length) throw new Error('empty');
+      self.base = rows; self.src = HOST; self.err = null; self.full = rows.length < 1400; self.at = Date.now(); self.rebuild(); self.tell('reset'); self.poll();
+    }).catch(function (e) { if (!self.dead) self.fail(/unreachable/.test(String(e && e.message)) ? 'exdown' : 'nodata'); });
+  };
+  Feed.prototype.tick = function (b) {
+    if (this.dead || !ok(b)) return;
+    var B = this.base, n = B.length, last = n ? B[n - 1] : null;
+    if (last && b.t < last.t) return;
+    if (last && last.t === b.t) B[n - 1] = b; else B.push(b);
+    var tf = this.tf, k = P.bucket(b.t, tf), bars = this.bars, lb = bars[bars.length - 1], nb = null;
+    if (tf.ratio === 1) { nb = { t: b.t, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v }; if (b.tb != null) nb.tb = b.tb; }
+    else for (var i = B.length - 1; i >= 0 && B[i].t >= k; i--) {
+      var x = B[i];
+      if (!nb) { nb = { t: k, o: x.o, h: x.h, l: x.l, c: x.c, v: x.v }; if (x.tb != null) nb.tb = x.tb; }
+      else { nb.o = x.o; if (x.h > nb.h) nb.h = x.h; if (x.l < nb.l) nb.l = x.l; nb.v += x.v; if (nb.tb != null) nb.tb = x.tb != null ? nb.tb + x.tb : undefined; }
+    }
+    if (!nb || (lb && nb.t < lb.t)) return;
+    var isNew = !lb || nb.t > lb.t;
+    if (isNew) bars.push(nb); else bars[bars.length - 1] = nb;
+    this.at = Date.now(); this.tell('tick', { bar: nb, isNew: isNew, closed: false });
+  };
+  Feed.prototype.poll = function () {
+    var self = this; clearInterval(this.poller);
+    this.state = 'poll'; this.tell('state');
+    this.poller = setInterval(function () {
+      if (self.dead || document.hidden || self.pbusy) return;
+      self.pbusy = true;
+      kl(self.I.base, self.tf.base, 3).then(function (rows) { self.pbusy = false; self.miss = 0; rows.forEach(function (r) { self.tick(r); }); },
+        function () { self.pbusy = false; if ((self.miss = (self.miss || 0) + 1) >= 6) { self.miss = 0; self.start(); } });
+    }, P.saver ? 30000 : 3000);
+  };
+  Feed.prototype.more = function () {
+    var self = this, tf = this.tf, sec = IV[tf.base];
+    if (this.busy || this.full || !this.base.length || this.base.length >= MAXBASE) return Promise.resolve(false);
+    this.busy = true;
+    var before = this.bars.length, first = this.base[0].t;
+    var p = this.stored ? P.storeRows(this.sym, tf.base, tf.ratio === 1 ? 1000 : Math.min(3000, 300 * tf.ratio), first).then(function (S) { return { rows: S.rows, done: S.done || !S.rows.length }; })
+      : kl(this.I.base, tf.base, 1500, null, first * 1000 - 1).then(function (r) { r = r.filter(function (b) { return b.t < first; }); return { rows: r, done: r.length < 1400 }; });
+    return p.then(function (R) {
+      self.busy = false; if (self.dead) return false;
+      if (R.done) self.full = true;
+      if (!R.rows.length) return false;
+      self.base = merge(self.base, R.rows); self.rebuild(); self.tell('more', self.bars.length - before); return true;
+    }, function () { self.busy = false; return false; });
+  };
+  Feed.prototype.catchup = function () { if (!this.dead && Date.now() - (this.at || 0) > 60000) this.start(); };
+  Feed.prototype.stop = function () { this.dead = true; clearInterval(this.poller); clearTimeout(this.retryT); delete FEEDS[this.key]; };
+
+  var feed0 = P.feed;
+  P.feed = function (sym, tfId, fn, ex) {
+    if (!RE.test(String(sym || ''))) return feed0(sym, tfId, fn, ex);
+    var tf = P.parseTF(tfId); if (!tf) return null;
+    var key = sym + '|' + tf.id, F = FEEDS[key];
+    if (!F) { F = FEEDS[key] = new Feed(sym, tf); F.start(); }
+    clearTimeout(F.killT); F.subs.push(fn); F.refs++;
+    if (F.bars.length) setTimeout(function () { if (F.subs.indexOf(fn) >= 0) fn('reset', F); }, 0);
+    return { feed: F, off: function () {
+      var i = F.subs.indexOf(fn); if (i < 0) return; F.subs.splice(i, 1);
+      if (--F.refs <= 0) F.killT = setTimeout(function () { if (F.refs <= 0) F.stop(); }, 20000);
+    } };
+  };
+  var hidAt = 0;
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { hidAt = Date.now(); return; }
+    if (hidAt && Date.now() - hidAt > 60000) Object.keys(FEEDS).forEach(function (k) { try { FEEDS[k].catchup(); } catch (e) { } });
+    hidAt = 0;
+  });
+
+  /* ---------------------------------------------------------------- replay and "go to the first candle" */
+  var hist0 = P.history, first0 = P.firstBars;
+  P.history = function (sym, tfId, startMs, endMs) {
+    if (!RE.test(String(sym || ''))) return hist0(sym, tfId, startMs, endMs);
+    var I = P.inst(sym), tf = P.parseTF(tfId); if (!tf || !IV[tf.base] || tf.sec < 60) return Promise.reject(new Error('tf'));
+    var bm = IV[tf.base] * 1000, pages = Math.min(6, Math.max(1, Math.ceil((endMs - startMs) / bm / 1500))), reqs = [];
+    for (var k = 0; k < pages; k++) reqs.push(kl(I.base, tf.base, 1500, startMs + k * 1500 * bm, Math.min(endMs, startMs + (k + 1) * 1500 * bm - 1)));
+    return Promise.all(reqs).then(function (rs) { var all = []; rs.forEach(function (r) { all = merge(all, r); }); return P.aggregate(all, tf); });
+  };
+  P.firstBars = function (sym, tfId) {
+    if (!RE.test(String(sym || ''))) return first0(sym, tfId);
+    var I = P.inst(sym), tf = P.parseTF(tfId); if (!tf || !IV[tf.base] || tf.sec < 60) return Promise.reject(new Error('tf'));
+    return kl(I.base, tf.base, 1000, 1).then(function (r) { return P.aggregate(r, tf); });
+  };
+
+  /* ---------------------------------------------------------------- prices for lists */
+  var WATCH = [], WP = null, watch0 = P.tickers.watch;
+  function put(x) {
+    var m = /^([A-Z0-9]{1,12})USDT$/.exec(x && x.symbol || ''); if (!m) return;
+    var s = m[1] + '_PERP'; if (WATCH.indexOf(s) < 0) return;
+    P._tkPut(s, { c: +x.lastPrice, o: +x.openPrice, h: +x.highPrice, l: +x.lowPrice, q: +x.quoteVolume || 0, src: HOST });
+  }
+  function prices() {
+    if (!WATCH.length || document.hidden) return;
+    if (WATCH.length > 6) return void P.ifUp(HOST, function () { return P.getJSON(FAPI + 'ticker/24hr', 15000); }).then(function (a) { (Array.isArray(a) ? a : []).forEach(put); }, function () { });
+    WATCH.forEach(function (s) { P.ifUp(HOST, function () { return P.getJSON(FAPI + 'ticker/24hr?symbol=' + P.inst(s).base + 'USDT', 10000); }).then(put, function () { }); });
+  }
+  P.tickers.watch = function (syms) {
+    var mine = [], rest = [];
+    (syms || []).forEach(function (s) { (RE.test(s) ? mine : rest).push(s); });
+    WATCH = mine; clearInterval(WP); WP = null;
+    if (mine.length) { prices(); WP = setInterval(prices, P.saver ? 120000 : mine.length > 6 ? 30000 : 10000); }
+    watch0(rest);
+  };
+
+  /* ---------------------------------------------------------------- the list people pick from: every perpetual Binance has now
+     (one small request, kept for six hours). Where Binance futures cannot be reached: the contracts the site stores. */
+  var UNI = null;
+  function universe() {
+    if (UNI) return UNI;
+    var c = P.store ? P.store.get('ek_pro_fpx', null) : null;
+    var live = c && c.t > Date.now() - 216e5 && Array.isArray(c.s) ? Promise.resolve(c.s) :
+      P.ifUp(HOST, function () { return P.getJSON(FAPI + 'ticker/price', 15000); }).then(function (a) {
+        var s = (Array.isArray(a) ? a : []).map(function (x) { var m = /^([A-Z0-9]{1,12})USDT$/.exec(x && x.symbol || ''); return m ? m[1] : null; }).filter(Boolean);
+        if (!s.length) throw new Error('empty');
+        if (P.store) P.store.set('ek_pro_fpx', { t: Date.now(), s: s }); return s;
+      });
+    UNI = live.catch(function () {
+      return P.getJSON('/data/ohlc/index.json?v=' + Math.floor(Date.now() / 6e5), 8000).then(function (j) {
+        return Object.keys(j && j.s || {}).map(function (k) { var m = RE.exec(k); return m ? m[1] : null; }).filter(Boolean);
+      }, function () { return []; });
+    }).then(function (s) {
+      var has = {}; s.forEach(function (b) { has[b] = 1; });
+      var rank = {}; MAJOR.forEach(function (b, i) { rank[b] = i; }); Object.keys(TRAD).forEach(function (b, i) { rank[b] = 100 + i; });
+      return Object.keys(has).sort(function (a, b) { return (rank[a] == null ? 999 : rank[a]) - (rank[b] == null ? 999 : rank[b]) || (a < b ? -1 : 1); }).map(function (b) { return b + '_PERP'; });
+    });
+    UNI.then(function (l) { if (!l.length) UNI = null; });
+    return UNI;
+  }
+  P.perpList = universe;
+  var markets0 = P.markets;
+  if (markets0) P.markets = function () {
+    return Promise.all([markets0(), universe().catch(function () { return []; }), P.logos ? P.logos() : null]).then(function (r) {
+      var m = r[0], perp = r[1].filter(function (s) { return P.hasLogo ? P.hasLogo(s) : true; });
+      m.perp = perp; m.fut = perp.concat(m.fut || []);
+      return m;
+    });
+  };
+})();
