@@ -545,6 +545,15 @@ def main():
         keys = set(p.out)
         for code in p.inline:
             keys |= js_strings(code)
+        # a page's own scripts outside /assets/ (/me/mine.js, /me/trade.js): their strings go in the page's dictionary
+        for src in p.scripts:
+            if src.startswith("/") and not src.startswith(("//", "/assets/")) and src.endswith(".js"):
+                fp = os.path.join(ROOT, src.lstrip("/"))
+                if os.path.isfile(fp):
+                    try:
+                        keys |= js_strings(open(fp, encoding="utf-8").read())
+                    except Exception as e:  # noqa: BLE001
+                        print("skip js", src, e, file=sys.stderr)
         if p.title and (p.base) and worth(p.title):
             keys.add(numkey(p.title))
         pages[path] = set().union(*(variants(k) for k in keys)) if keys else keys
