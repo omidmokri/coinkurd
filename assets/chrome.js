@@ -1,5 +1,107 @@
 /* entekhab.net — site chrome runtime (no dependencies).
    Language labels for header/footer, mega menus, mobile "all sections" sheet, search, active links, app prompts. */
+/* In-app notifications and the app's own alarm sound (owner 2026-12-05).
+   "When someone in the app turns alerts on, the app itself has to show the notification, and the alarm has to be
+   theirs to set in My space, so it does not sound like everything else on the phone, without taking room there."
+   The Android app is a WebView, and a WebView has no Notification API: every alert on the site (price alerts, the
+   calendar's reminders, My space) asked `window.Notification`, found nothing, and stayed silent. So where the API is
+   missing, this provides it: the same constructor, permission and requestPermission the site already calls, drawn as
+   a banner at the top of the page with the chosen sound. Nothing else had to change. It shows while the app is open;
+   a closed app runs no page, so it cannot ring, and the confirmation says exactly that.
+   Browsers that have the real API keep it untouched. The text of a banner is always written as text, never markup.
+   window.ekAlarm: get() · set({s,v,n,vib}) · play(name?) · sounds · mount(el) · show(title, body, tag) */
+(function () {
+  'use strict';
+  var w = window, d = document, KEY = 'ek_alarm', PKEY = 'ek_ntp';
+  /* each sound is a few notes: [frequency Hz, start s, length s, wave] */
+  var SOUNDS = {
+    chime: [[880, 0, .2, 'sine'], [1174.66, .17, .34, 'sine']],
+    bell: [[1318.5, 0, .7, 'triangle'], [2637, 0, .35, 'sine']],
+    pulse: [[1000, 0, .09, 'square'], [1000, .16, .09, 'square'], [1000, .32, .09, 'square']],
+    rise: [[523.25, 0, .12, 'sine'], [659.25, .11, .12, 'sine'], [783.99, .22, .12, 'sine'], [1046.5, .33, .3, 'sine']],
+    soft: [[440, 0, .5, 'sine'], [554.37, .22, .6, 'sine']],
+    off: []
+  };
+  var ORDER = ['chime', 'bell', 'pulse', 'rise', 'soft', 'off'];
+  var TX = {
+    fa: { t: 'صدای هشدار برنامه', chime: 'زنگ دوتایی', bell: 'ناقوس', pulse: 'سه بوق', rise: 'بالارونده', soft: 'ملایم', off: 'بی‌صدا', test: 'امتحان', vol: 'بلندی', rep: 'تکرار', vib: 'لرزش', on: 'اعلان‌های درون‌برنامه روشن شد. تا وقتی برنامه باز است، هشدارها همین بالا نمایش داده می‌شوند.', x: 'بستن' },
+    ckb: { t: 'دەنگی ئاگاداریی بەرنامە', chime: 'زەنگی دووانە', bell: 'ناقووس', pulse: 'سێ بیپ', rise: 'بەرزبووەوە', soft: 'نەرم', off: 'بێ دەنگ', test: 'تاقیکردنەوە', vol: 'بەرزی', rep: 'دووبارە', vib: 'لەرزین', on: 'ئاگادارییەکانی ناو بەرنامە چالاک کران. تا بەرنامەکە کراوە بێت، ئاگادارییەکان هەر لێرە لە سەرەوە پیشان دەدرێن.', x: 'داخستن' },
+    en: { t: 'App alarm sound', chime: 'Two-tone chime', bell: 'Bell', pulse: 'Three beeps', rise: 'Rising', soft: 'Soft', off: 'Silent', test: 'Test', vol: 'Volume', rep: 'Repeat', vib: 'Vibrate', on: 'In-app notifications are on. While the app is open, alerts appear here at the top.', x: 'Close' }
+  };
+  function L() { var l = d.documentElement.lang || 'fa'; return TX[l] || (l === 'ar' ? TX.fa : TX.en); }
+  function get() {
+    var c = {}; try { c = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { }
+    return { s: SOUNDS.hasOwnProperty(c.s) ? c.s : 'chime', v: typeof c.v === 'number' && c.v >= 0 && c.v <= 1 ? c.v : .8, n: c.n === 2 || c.n === 3 ? c.n : 1, vib: c.vib === 0 ? 0 : 1 };
+  }
+  function set(p) { var c = get(), k; for (k in p) if (c.hasOwnProperty(k)) c[k] = p[k]; try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { } return get(); }
+  /* sound: one AudioContext, opened by the first touch (a page may not start audio on its own) */
+  var AC = null;
+  function ctx() { if (!AC) { var C = w.AudioContext || w.webkitAudioContext; if (!C) return null; try { AC = new C(); } catch (e) { return null; } } if (AC.state === 'suspended') { try { AC.resume(); } catch (e) { } } return AC; }
+  function unlock() { ctx(); d.removeEventListener('pointerdown', unlock, true); d.removeEventListener('keydown', unlock, true); }
+  d.addEventListener('pointerdown', unlock, true); d.addEventListener('keydown', unlock, true);
+  function play(name) {
+    var c = get(), notes = SOUNDS[SOUNDS.hasOwnProperty(name) ? name : c.s], a = ctx(); if (!a || !notes.length || c.v <= 0) return;
+    var span = 0, i, r; for (i = 0; i < notes.length; i++) span = Math.max(span, notes[i][1] + notes[i][2]);
+    for (r = 0; r < c.n; r++) for (i = 0; i < notes.length; i++) {
+      var n = notes[i], t0 = a.currentTime + .03 + r * (span + .25) + n[1], o = a.createOscillator(), g = a.createGain();
+      o.type = n[3]; o.frequency.value = n[0];
+      g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(Math.max(.0002, c.v * (n[3] === 'square' ? .16 : .4)), t0 + .015); g.gain.exponentialRampToValueAtTime(.0001, t0 + n[2]);
+      o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + n[2] + .03);
+    }
+  }
+  /* the banner */
+  var CSS = '#ekn{position:fixed;z-index:2147483000;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;font-family:var(--ek-font,Vazirmatn,system-ui,sans-serif)}' +
+    '#ekn .ekn-c{pointer-events:auto;box-sizing:border-box;width:min(100%,440px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:12px 12px 12px 14px;border-radius:18px;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),rgba(9,9,14,.96);box-shadow:inset 0 0 0 1px rgba(255,207,107,.5),0 18px 44px rgba(0,0,0,.6);animation:ekn-in .35s cubic-bezier(.2,.8,.2,1)}' +
+    '#ekn .ekn-i{grid-row:1/3;font-size:1.3rem;line-height:1.4}#ekn b{font-size:.95rem;font-weight:800;line-height:1.6;overflow-wrap:anywhere}#ekn p{grid-column:2;margin:0;font-size:.88rem;line-height:1.8;color:rgba(255,255,255,.82);white-space:pre-line;overflow-wrap:anywhere}' +
+    '#ekn button{grid-row:1/3;grid-column:3;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:1rem;cursor:pointer}' +
+    '@keyframes ekn-in{from{opacity:0;transform:translateY(-14px)}}@media (prefers-reduced-motion:reduce){#ekn .ekn-c{animation:none}}' +
+    '.ek-al{margin:0 0 12px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.03);font-size:.9rem}.ek-al summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;cursor:pointer;list-style:none;font-weight:700}.ek-al summary::-webkit-details-marker{display:none}.ek-al summary span{margin-inline-start:auto;font-weight:500;opacity:.7}' +
+    '.ek-al-b{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:4px 14px 14px}.ek-al-b label{display:inline-flex;align-items:center;gap:6px}.ek-al-b select,.ek-al-b button{height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#0a0a0c;color:inherit;font:inherit}.ek-al-b input[type=range]{width:120px}';
+  function host() {
+    var h = d.getElementById('ekn'); if (h) return h;
+    var s = d.createElement('style'); s.textContent = CSS; d.head.appendChild(s);
+    h = d.createElement('div'); h.id = 'ekn'; h.setAttribute('role', 'status'); h.setAttribute('aria-live', 'polite'); (d.body || d.documentElement).appendChild(h); return h;
+  }
+  function show(title, body, tag) {
+    var h = host(), c = d.createElement('div'), i = d.createElement('span'), b = d.createElement('b'), p = d.createElement('p'), x = d.createElement('button'), old;
+    if (tag) { old = h.querySelector('[data-tag="' + String(tag).replace(/[^\w.:-]/g, '') + '"]'); if (old) old.remove(); c.setAttribute('data-tag', String(tag).replace(/[^\w.:-]/g, '')); }
+    c.className = 'ekn-c'; i.className = 'ekn-i'; i.textContent = '🔔'; b.textContent = String(title == null ? '' : title).slice(0, 140); p.textContent = String(body == null ? '' : body).slice(0, 600);
+    x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', L().x); x.onclick = function () { c.remove(); };
+    c.appendChild(i); c.appendChild(b); c.appendChild(x); c.appendChild(p); h.insertBefore(c, h.firstChild);
+    while (h.children.length > 4) h.lastChild.remove();
+    setTimeout(function () { c.remove(); }, 15000);
+    play(); if (get().vib && navigator.vibrate) { try { navigator.vibrate([180, 90, 180]); } catch (e) { } }
+  }
+  /* the setting: one closed line in My space, opened only by whoever wants to change it */
+  function mount(el) {
+    if (!el) return; var t = L(), c = get(), i, h = '';
+    for (i = 0; i < ORDER.length; i++) h += '<option value="' + ORDER[i] + '"' + (c.s === ORDER[i] ? ' selected' : '') + '>' + t[ORDER[i]] + '</option>';
+    el.innerHTML = '<details class="ek-al"><summary>🔔 ' + t.t + '<span data-al="cur">' + t[c.s] + '</span></summary><div class="ek-al-b">' +
+      '<select data-al="s" aria-label="' + t.t + '">' + h + '</select><button type="button" data-al="t">▶ ' + t.test + '</button>' +
+      '<label>' + t.vol + ' <input type="range" data-al="v" min="0" max="1" step="0.05" value="' + c.v + '"></label>' +
+      '<label>' + t.rep + ' <select data-al="n"><option' + (c.n === 1 ? ' selected' : '') + '>1</option><option' + (c.n === 2 ? ' selected' : '') + '>2</option><option' + (c.n === 3 ? ' selected' : '') + '>3</option></select></label>' +
+      '<label><input type="checkbox" data-al="vib"' + (c.vib ? ' checked' : '') + '> ' + t.vib + '</label></div></details>';
+    var q = function (k) { return el.querySelector('[data-al="' + k + '"]'); };
+    q('s').onchange = function () { set({ s: this.value }); q('cur').textContent = L()[this.value]; play(); };
+    q('t').onclick = function () { play(); };
+    q('v').onchange = function () { set({ v: +this.value }); play(); };
+    q('n').onchange = function () { set({ n: +this.value }); };
+    q('vib').onchange = function () { set({ vib: this.checked ? 1 : 0 }); };
+  }
+  w.ekAlarm = { get: get, set: set, play: play, sounds: ORDER.slice(), mount: mount, show: show };
+  if (!('Notification' in w)) {
+    var N = function (title, o) { show(title, o && o.body, o && o.tag); this.close = function () { }; };
+    Object.defineProperty(N, 'permission', { get: function () { try { return localStorage.getItem(PKEY) === 'granted' ? 'granted' : 'default'; } catch (e) { return 'default'; } } });
+    N.requestPermission = function (cb) {
+      var was = N.permission; try { localStorage.setItem(PKEY, 'granted'); } catch (e) { }
+      if (was !== 'granted') show('entekhab.net', L().on, 'ek-ntp');
+      if (typeof cb === 'function') cb('granted'); return Promise.resolve('granted');
+    };
+    N.ekInApp = true; w.Notification = N;
+  }
+  function boot() { mount(d.getElementById('ekAlarmBox')); }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
+})();
 /* Broken images: an image whose source is gone (expired news CDN, missing archive file) is hidden instead of
    showing a broken icon; if it was the only thing inside a link/figure "thumb" wrapper, the wrapper is hidden too.
    Capture-phase listener catches lazy images that fail later; the scan catches ones that failed before this ran. */
