@@ -572,6 +572,7 @@
   function Drawer(o) {
     this.o = o;                          /* { chart, series, el, bars(), sec(), sym(), list(sym) -> array, changed(sym, why), fmt(p), T(key), touch } */
     this.tool = null; this.cur = null; this.sel = null; this.hover = null; this.drag = null; this.keep = false; this.magnet = false;
+    this.kids = []; this.root = o.root || null;      /* a drawer per indicator pane hangs off the chart's own one (setPanes) */
     this.req = function () { };
     var self = this;
     this.prim = {
@@ -593,24 +594,54 @@
     o.series.attachPrimitive(this.prim);
   }
   Drawer.prototype.destroy = function () {
-    var o = this.o, self = this;
+    var o = this.o, self = this; this.kids.forEach(function (k) { k.destroy(); }); this.kids = [];
     ['pointerdown', 'mousedown', 'touchstart', 'pointermove', 'mousemove', 'touchmove'].forEach(function (n) { o.el.removeEventListener(n, self._ev[n], true); });
     ['pointerup', 'mouseup', 'touchend', 'pointercancel', 'touchcancel'].forEach(function (n) { window.removeEventListener(n, self._ev[n], true); });
     o.el.removeEventListener('dblclick', this._ev.dbl, true);
     try { o.series.detachPrimitive(this.prim); } catch (e) { }
   };
-  Drawer.prototype.list = function () { return this.o.list(this.o.sym()) || []; };
-  Drawer.prototype.update = function () { this.req(); };
-  Drawer.prototype.setTool = function (k) { this.tool = TOOLS[k] ? k : null; this.cur = null; this.o.el.style.cursor = this.tool ? 'crosshair' : ''; if (this.tool) this.select(null); this.req(); };
+  /* Drawing on indicator panes (owner 2026-12-05: "we must be able to draw lines, channels and the rest on the indicator
+     itself"). Each pane gets a drawer of its own, built from the same class: it converts through that pane's series, sees
+     only the pointer inside its own strip, and lists only the drawings that belong to it. A drawing remembers its pane by
+     the indicator's id (`pn`, e.g. "rsi"), so it stays with the RSI when panes are added, removed or reordered, and it is
+     simply not shown while that indicator is off the chart. The chart's own drawer is the root: tool, selection and
+     redraws go through it, so everything that already talks to `cell.drawer` reaches every pane. */
+  var PANE_OFF = { long: 1, short: 1, avwap: 1, vrp: 1, regress: 1, zoom: 1 };      /* tools that read the candles: price pane only */
+  Drawer.prototype.list = function () {
+    var L = this.o.list(this.o.sym()) || [], pn = this.o.pn || null;
+    if (!pn) { for (var i = 0; i < L.length; i++) if (L[i].pn) return L.filter(function (d) { return !d.pn; }); return L; }
+    return L.filter(function (d) { return d.pn === pn; });
+  };
+  Drawer.prototype.update = function () { this.req(); this.kids.forEach(function (k) { k.req(); }); };
+  Drawer.prototype.setTool = function (k) {
+    if (this.o.pn && PANE_OFF[k]) k = null;
+    this.tool = TOOLS[k] ? k : null; this.cur = null; if (!this.root) this.o.el.style.cursor = this.tool ? 'crosshair' : ''; if (this.tool) this.select(null); this.req();
+    this.kids.forEach(function (c) { c.setTool(k); });
+  };
+  Drawer.prototype.busy = function () { return !!this.cur || this.kids.some(function (k) { return !!k.cur; }); };
+  Drawer.prototype.setPanes = function (panes) {
+    var self = this; this.kids.forEach(function (k) { k.destroy(); }); this.kids = [];
+    (panes || []).forEach(function (pn) {
+      var o = Object.create(self.o);
+      o.root = self; o.pn = pn.pn; o.series = pn.series; o.pi = pn.pi; o.fmt = pn.fmt || function (v) { return (+v).toFixed(2); };
+      o.macro = o.smc = function () { return null; }; o.foot = function () { return false; }; o.profiles = function () { return []; }; o.zoom = null;
+      var k = new Drawer(o);
+      Object.defineProperty(k, 'keep', { get: function () { return self.keep; }, set: function () { } });
+      Object.defineProperty(k, 'eraser', { get: function () { return self.eraser; }, set: function () { } });
+      k.sel = self.sel; if (self.tool) k.setTool(self.tool);
+      self.kids.push(k);
+    });
+  };
 
-  /* pane geometry: the price pane is the top-left part of the chart element */
+  /* pane geometry: where this drawer's pane sits inside the chart element, and its size */
   Drawer.prototype.pane = function () {
-    var ch = this.o.chart, ps = ch.panes()[0], h = ps ? ps.getHeight() : 0, w = ch.timeScale().width();
-    return { w: w, h: h };
+    var ch = this.o.chart, ps = ch.panes(), k = this.o.pi ? this.o.pi() : 0, pn = ps[k], top = 0;
+    for (var i = 0; i < k && i < ps.length; i++) top += ps[i].getHeight() + 1;          /* a 1px separator sits between panes */
+    return { w: ch.timeScale().width(), h: pn ? pn.getHeight() : 0, top: top };
   };
   Drawer.prototype.local = function (e) {
     var r = this.o.el.getBoundingClientRect(), pt = e.touches && e.touches.length ? e.touches[0] : (e.changedTouches && e.changedTouches.length ? e.changedTouches[0] : e);
-    return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+    return { x: pt.clientX - r.left, y: pt.clientY - r.top - this.pane().top };
   };
   Drawer.prototype.toData = function (x, y, snap) {
     var o = this.o, bars = o.bars(), sec = o.sec(), lg = o.chart.timeScale().coordinateToLogical(x); if (lg == null || !bars.length) return null;
@@ -825,7 +856,7 @@
   };
 
   /* ---------------------------------------------------------------- hit testing */
-  Drawer.prototype.hit = function (x, y) {
+  Drawer.prototype.hit = function (x, y, own) {
     var L = this.list(), tol = this.o.touch() ? 12 : 6;
     for (var i = L.length - 1; i >= 0; i--) {
       var d = L[i], g = d._g; if (d.hd || !g) continue;
@@ -847,6 +878,8 @@
       if (!near && g.polys.length) g.polys.forEach(function (pl) { if (inPoly(x, y, pl)) near = true; });
       if (near) return { d: d, part: 'body' };
     }
+    /* asked from the chart with a point below the price pane: the pane it falls in answers, in its own coordinates */
+    if (!own) for (var q = 0; q < this.kids.length; q++) { var K = this.kids[q], pn = K.pane(), ly = y + this.pane().top - pn.top; if (ly >= 0 && ly <= pn.h) { var hk = K.hit(x, ly); if (hk) return hk; } }
     return null;
   };
   function inPoly(x, y, pl) { var c = false; for (var i = 0, j = pl.length - 1; i < pl.length; j = i++) { var a = pl[i], b = pl[j]; if (((a[1] > y) !== (b[1] > y)) && (x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0])) c = !c; } return c; }
@@ -854,8 +887,13 @@
   /* ---------------------------------------------------------------- pointer handling */
   function stop(e) { e.stopPropagation(); if (e.cancelable) e.preventDefault(); }
   Drawer.prototype.inPane = function (q) { var pn = this.pane(); return q.x >= 0 && q.y >= 0 && q.x <= pn.w && q.y <= pn.h; };
-  Drawer.prototype.select = function (id) { if (this.sel !== id) { this.sel = id; this.o.selected && this.o.selected(id ? this.find(id) : null); this.req(); } };
-  Drawer.prototype.find = function (id) { var L = this.list(); for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; };
+  /* one selection for the whole chart: every pane holds the same id and paints it only if the drawing is its own */
+  Drawer.prototype.select = function (id) {
+    var r = this.root || this; if (r.sel === id) return;
+    r.sel = id; r.kids.forEach(function (k) { k.sel = id; k.req(); });
+    r.o.selected && r.o.selected(id ? r.find(id) : null); r.req();
+  };
+  Drawer.prototype.find = function (id) { var L = this.o.list(this.o.sym()) || []; for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; };
   Drawer.prototype.lockChart = function (on) { if (!on && P.chartFree) return P.chartFree(this.o.chart); this.o.chart.applyOptions({ handleScroll: !on, handleScale: !on }); };
   Drawer.prototype.down = function (e, n) {
     if (this.o.blocked && this.o.blocked()) return;
@@ -890,7 +928,7 @@
       }
       this.req(); return;
     }
-    var h = this.hit(q.x, q.y);
+    var h = this.hit(q.x, q.y, 1);
     if (!h) { if (this.sel) this.select(null); return; }
     if (this.eraser) { this._eat = true; stop(e); if (!h.d.lk && this.o.erase) this.o.erase(h.d.id); return; }
     this.select(h.d.id);
@@ -930,7 +968,7 @@
     }
     if (e.buttons) return;
     if (!this.inPane(q)) { if (this.hover) { this.hover = null; this.req(); } return; }
-    var h = this.tool ? null : this.hit(q.x, q.y), id = h ? h.d.id : null;
+    var h = this.tool ? null : this.hit(q.x, q.y, 1), id = h ? h.d.id : null;
     if (id !== this.hover) { this.hover = id; this.o.el.style.cursor = this.tool ? 'crosshair' : id ? (h.d.lk ? 'not-allowed' : 'pointer') : ''; this.req(); }
   };
   Drawer.prototype.up = function (e) {
@@ -949,7 +987,7 @@
     this._eat = false; this.lockChart(false);
   };
   Drawer.prototype.dbl = function (e) {
-    var q = this.local(e), h = this.hit(q.x, q.y);
+    var q = this.local(e), h = this.hit(q.x, q.y, 1);
     if (!h) return; stop(e);
     if (ASKTEXT[h.d.k] && this.o.editText) this.o.editText(h.d); else if (this.o.settings) this.o.settings(h.d);
   };
@@ -965,13 +1003,14 @@
     var d = this.cur; this.cur = null;
     if (!d) return;
     if (TOOLS[d.k].tmp) { if (this.o.zoom) this.o.zoom(d); this.setTool(null); this.o.toolDone && this.o.toolDone(); return; }
+    if (this.o.pn) d.pn = this.o.pn;
     this.o.changed(this.o.sym(), 'add', null, d);
     if (!this.keep) this.setTool(null); else this.req();
     this.select(d.id);
     if (ASKTEXT[d.k]) this.o.editText && this.o.editText(d);
     if (!this.keep) this.o.toolDone && this.o.toolDone();
   };
-  Drawer.prototype.cancel = function () { this.cur = null; this._brush = false; this.req(); };
+  Drawer.prototype.cancel = function () { this.cur = null; this._brush = false; this.req(); this.kids.forEach(function (k) { k.cancel(); }); };
 
 
   /* ================================================================ Kurdistani Bitcoin Spiral (Coin_Kurd, open source)
