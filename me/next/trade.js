@@ -487,7 +487,7 @@
     if (k === 'price') {
       if (!M.pc[S.c]) S.c = 'up';
       h += '<div class="mn-mkg"><label class="mn-mkf"><span>' + e(M.cond) + '</span><select name="c">' + ['up', 'down', 'cross', 'gt', 'lt'].map(function (x) { return opt(x, M.pc[x], S.c); }).join('') + '</select></label>' +
-        '<label class="mn-mkf"><span>' + e(M.value) + '</span><input name="v" dir="ltr" inputmode="decimal" autocomplete="off" value="' + e(S.v > 0 ? nf(S.v) : p ? nf(p) : '') + '"></label></div>';
+        '<label class="mn-mkf"><span>' + e(M.value) + '</span><input name="v" dir="ltr" inputmode="decimal" autocomplete="off"' + (S.v > 0 ? '' : ' data-auto="1"') + ' value="' + e(S.v > 0 ? nf(S.v) : p ? nf(p) : '') + '"></label></div>';
       if (p) h += '<div class="mn-chips" dir="ltr">' + [-10, -5, -2, 2, 5, 10].map(function (q) { return '<button type="button" class="chip" data-mkq="' + q + '">' + (q > 0 ? '+' : '−') + Math.abs(q) + '%</button>'; }).join('') + '</div>';
     } else if (k === 'pct') {
       if (!M.pp[S.c]) S.c = 'pup';
@@ -560,7 +560,7 @@
       var b = MKF.querySelector('.mn-mkp b'); if (b) b.textContent = p ? px(p) + ' $' : '—';
       var nb = MKF.querySelector('.mn-mkp .mn-mke'); if (nb) nb.remove(); if (!p) MKF.querySelector('.mn-mkp').insertAdjacentHTML('beforeend', '<small class="mn-mke">' + e(t().mk.notFound) + '</small>');
       var v = MKF.querySelector('[name=v]');
-      if (mkS.kind === 'price' && v && !v.value && p) v.value = nf(p);
+      if (mkS.kind === 'price' && v && p && (!v.value || v.dataset.auto)) v.value = nf(p);
       if (mkS.kind === 'price' && !!was !== !!p) { mkRead(); mkDraw(); } else mkSum();
       var dl = MKF.querySelector('#mnMkL'); if (dl && !dl.options.length && mkCoins) dl.innerHTML = Object.keys(mkCoins).map(function (c) { return '<option value="' + c + '">'; }).join('');
     });
@@ -571,9 +571,10 @@
     f.onkeydown = function (ev) { if (ev.key === 'Escape') { ev.preventDefault(); mkClose(); } };
     f.querySelectorAll('[data-mkk]').forEach(function (b) { b.onclick = function () { mkRead(); if (mkS.kind === b.dataset.mkk) return; mkS.kind = b.dataset.mkk; mkS.v = null; mkDraw(); var n = MKF.querySelector('[data-mkk="' + mkS.kind + '"]'); if (n) n.focus(); }; });
     var sy = f.querySelector('[name=sym]');
+    var vi = f.querySelector('[name=v]'); if (vi) vi.addEventListener('input', function () { delete vi.dataset.auto; });
     sy.oninput = function () { var c = sy.selectionStart; sy.value = sy.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); try { sy.setSelectionRange(c, c); } catch (x) { } clearTimeout(mkT); mkT = setTimeout(function () { mkRead(); var v = f.querySelector('[name=v]'); if (mkS.kind === 'price' && v) v.value = ''; mkPrice(); mkSum(); }, 450); };
     var ind = f.querySelector('[name=ind]'); if (ind) ind.onchange = function () { mkRead(); var id = ind.value; mkS.ind = { id: id, len: id === 'rsi' ? 14 : id === 'ma' ? 50 : 9 }; if (id === 'xma') mkS.ind.len2 = 21; if (id === 'ma') mkS.ind.ma = 'ema'; mkS.v = id === 'rsi' ? 30 : null; mkDraw(); var n = MKF.querySelector('[name=ind]'); if (n) n.focus(); };
-    f.querySelectorAll('[data-mkq]').forEach(function (b) { b.onclick = function () { var p = mkPx[mkS.sym], q = +b.dataset.mkq; if (!p) return; var v = f.querySelector('[name=v]'); v.value = nf(p * (1 + q / 100)); var c = f.querySelector('[name=c]'); if (c && (c.value === 'up' || c.value === 'down')) c.value = q > 0 ? 'up' : 'down'; mkSum(); }; });
+    f.querySelectorAll('[data-mkq]').forEach(function (b) { b.onclick = function () { var p = mkPx[mkS.sym], q = +b.dataset.mkq; if (!p) return; var v = f.querySelector('[name=v]'); v.value = nf(p * (1 + q / 100)); delete v.dataset.auto; var c = f.querySelector('[name=c]'); if (c && (c.value === 'up' || c.value === 'down')) c.value = q > 0 ? 'up' : 'down'; mkSum(); }; });
     f.oninput = function (ev) { if (ev.target !== sy) { var x = f.querySelector('.mn-mke[role=alert]'); if (x) x.hidden = true; mkSum(); } };
     f.onchange = function (ev) { if (ev.target.name !== 'ind') mkSum(); };
     f.onsubmit = function (ev) { ev.preventDefault(); mkSave(); };
