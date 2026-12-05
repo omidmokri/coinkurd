@@ -2035,7 +2035,8 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
       const S = await st(), sl = await page.evaluate(() => PRO.odmLive().levels.find(l => l.k === 'sl')), x = S.box.l + S.box.w * 0.3;
       await page.evaluate(() => PRO.odmSelect(false)); await page.waitForTimeout(150);   /* let the position go first */
       const S1 = await st();
-      if (sl && sl.y > 20 && sl.y < S.box.h - 40) { await tdrag(x, S.box.t + sl.y, 110, 0); const S2 = await st(); ok(`[${tag}] a swipe that starts on an ODM line pans the chart when the position is not selected`, S2.ft < S1.ft - 2 && S2.stop === S1.stop && S2.n === S1.n, JSON.stringify({ f0: S1.from, f1: S2.from, s0: S1.stop, s1: S2.stop })); }
+      const hit = sl ? await page.evaluate(([X, Y]) => { const e = document.elementFromPoint(X, Y); return e ? (e.tagName + '.' + (e.className && e.className.baseVal == null ? e.className : '')).slice(0, 60) : ''; }, [x, S.box.t + sl.y]) : '', ph0 = await page.evaluate(() => PRO.app.active().chart.panes()[0].getHeight());
+      if (sl && sl.y > 20 && sl.y < S.box.h - 40) { await tdrag(x, S.box.t + sl.y, 110, 0); const S2 = await st(); ok(`[${tag}] a swipe that starts on an ODM line pans the chart when the position is not selected`, S2.ft < S1.ft - 2 && S2.stop === S1.stop && S2.n === S1.n, JSON.stringify({ f0: S1.from, f1: S2.from, s0: S1.stop, s1: S2.stop, hit, y: sl.y, bh: S.box.h, p0: ph0 })); }
     } else {
       const S = await st(), p = await freePt(S, false);
       await page.mouse.move(p.x, p.y); for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, -240); await page.waitForTimeout(60); } await page.waitForTimeout(250);
@@ -2633,9 +2634,9 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     const k1 = asked.kl.filter(k => k.iv === '1d');
     ok(`${tag}: a daily BTC chart takes its history from the site's store and asks Binance only for the candles after the last stored one`,
       up && a.stored && a.n >= 1000 && a.lastT > last && a.gaps === 0 && k1.length >= 1 && k1.every(k => k.s === (last + D) * 1000), JSON.stringify({ a, k1, chunks: asked.chunks }));
-    const c0 = asked.chunks.length, kb = asked.kl.length;
+    const c0 = asked.chunks.length, kb = asked.kl.filter(k => k.iv === '1d').length;   /* the volume indicator's own 1h candles are not the chart's history */
     const more = await page.evaluate(async () => { const F = PRO.app.cells()[0].feed, b = F.base.length; await F.more(); return { before: b, after: F.base.length, first: F.base[0].t }; });
-    ok(`${tag}: scrolling back reads older years from the store, not from Binance`, more.after > more.before && asked.chunks.length > c0 && asked.kl.length === kb, JSON.stringify(more));
+    ok(`${tag}: scrolling back reads older years from the store, not from Binance`, more.after > more.before && asked.chunks.length > c0 && asked.kl.filter(k => k.iv === '1d').length === kb, JSON.stringify({ more, c0, c1: asked.chunks.length, kb, kl: asked.kl.map(k => k.iv) }));
     binanceDown = true;
     await page.evaluate(() => localStorage.removeItem('ek_reach')); await page.reload({ waitUntil: 'domcontentloaded' });
     const snap = await page.waitForFunction(() => { const c = PRO.app && PRO.app.cells()[0]; return c && c.feed && c.feed.stored && c.disp.length > 900 && c.feed.state !== 'load' ? { n: c.disp.length, src: c.feed.src, st: c.feed.state, err: c.feed.err, msg: c.el.querySelector('.pm-msg').hidden } : null; }, null, { timeout: 30000 }).then(h => h.jsonValue(), () => null);
