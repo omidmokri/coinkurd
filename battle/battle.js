@@ -2,18 +2,76 @@
    Everything runs in the browser: public Binance / OKX / Bybit streams, three.js r128, Web Audio synthesis. No keys, no server, no files. */
 'use strict';
 /* ======================= config & helpers ======================= */
-const SYMS=['BTC','ETH','SOL','BNB','XRP','DOGE'];let SYM=ls.get('ek_bf_sym','BTC');if(!SYMS.includes(SYM))SYM='BTC';
-const REST='https://data-api.binance.vision/api/v3',WSS='wss://data-stream.binance.vision/stream';
+/* ======================= markets =======================
+   owner 2026-12-05: gold, silver, forex, shares and the other big markets, each with everything Bitcoin has.
+   A battlefield needs three live feeds — the order book, every trade as it happens, and liquidations — and two
+   Binance venues serve all three with no key and no server of ours:
+     s = spot      data-api.binance.vision     crypto, the gold tokens, the currency pairs
+     f = futures   fapi / fstream.binance.com  the TradFi perpetuals: metals, energy, indices, shares
+   Every symbol below was checked against its venue on 2026-12-05: TRADING, a 1000-level book, trades arriving.
+   The venues differ in three ways, each handled where it matters. The futures book chains its events through `pu`
+   and has to be stitched differently from spot's. The futures trade stream answers to @trade where spot answers
+   to @aggTrade, so both are asked for and whichever speaks first is the one counted. And the day's open comes
+   from REST on futures, because @miniTicker is not reliably delivered there.
+     f  = liquidation symbol on Binance futures ('' = this market has no futures contract, so no liquidations)
+     c  = what one unit of the quote currency is called, because not every market is priced in dollars
+     x  = crypto: OKX and Bybit carry its liquidations too; nothing else trades gold or Tesla. */
+const GRP = ['c', 'm', 'e', 'i', 'q', 'x'];
+const MKTS = [
+  { k: 'BTC', v: 's', s: 'BTCUSDT', f: 'BTCUSDT', g: 'c', x: 'BTC', n: ['بیت‌کوین', 'بیتکۆین', 'Bitcoin'] },
+  { k: 'ETH', v: 's', s: 'ETHUSDT', f: 'ETHUSDT', g: 'c', x: 'ETH', n: ['اتریوم', 'ئیتەریۆم', 'Ethereum'] },
+  { k: 'SOL', v: 's', s: 'SOLUSDT', f: 'SOLUSDT', g: 'c', x: 'SOL', n: ['سولانا', 'سۆلانا', 'Solana'] },
+  { k: 'BNB', v: 's', s: 'BNBUSDT', f: 'BNBUSDT', g: 'c', x: 'BNB', n: ['بی‌ان‌بی', 'بی‌ئێن‌بی', 'BNB'] },
+  { k: 'XRP', v: 's', s: 'XRPUSDT', f: 'XRPUSDT', g: 'c', x: 'XRP', n: ['ریپل', 'ڕیپڵ', 'XRP'] },
+  { k: 'DOGE', v: 's', s: 'DOGEUSDT', f: 'DOGEUSDT', g: 'c', x: 'DOGE', n: ['دوج‌کوین', 'دۆج‌کۆین', 'Dogecoin'] },
+  { k: 'XAU', v: 'f', s: 'XAUUSDT', f: 'XAUUSDT', g: 'm', n: ['طلا — انس جهانی', 'زێڕ — ئۆنسی جیهانی', 'Gold'] },
+  { k: 'XAG', v: 'f', s: 'XAGUSDT', f: 'XAGUSDT', g: 'm', n: ['نقره', 'زیو', 'Silver'] },
+  { k: 'XPT', v: 'f', s: 'XPTUSDT', f: 'XPTUSDT', g: 'm', n: ['پلاتین', 'پلاتین', 'Platinum'] },
+  { k: 'XPD', v: 'f', s: 'XPDUSDT', f: 'XPDUSDT', g: 'm', n: ['پالادیوم', 'پاڵادیۆم', 'Palladium'] },
+  { k: 'COPPER', v: 'f', s: 'COPPERUSDT', f: 'COPPERUSDT', g: 'm', n: ['مس', 'مس', 'Copper'] },
+  { k: 'PAXG', v: 's', s: 'PAXGUSDT', f: 'PAXGUSDT', g: 'm', n: ['طلا — توکن پکس‌گلد', 'زێڕ — پاکس‌گۆڵد', 'Gold (PAXG)'] },
+  { k: 'XAUT', v: 's', s: 'XAUTUSDT', f: 'XAUTUSDT', g: 'm', n: ['طلا — توکن تتر گلد', 'زێڕ — تەزەر گۆڵد', 'Gold (XAUT)'] },
+  { k: 'CL', v: 'f', s: 'CLUSDT', f: 'CLUSDT', g: 'e', n: ['نفت وست تگزاس', 'نەوتی وێست تێکساس', 'WTI crude'] },
+  { k: 'BZ', v: 'f', s: 'BZUSDT', f: 'BZUSDT', g: 'e', n: ['نفت برنت', 'نەوتی برێنت', 'Brent crude'] },
+  { k: 'NATGAS', v: 'f', s: 'NATGASUSDT', f: 'NATGASUSDT', g: 'e', n: ['گاز طبیعی', 'گازی سروشتی', 'Natural gas'] },
+  { k: 'SPY', v: 'f', s: 'SPYUSDT', f: 'SPYUSDT', g: 'i', n: ['اس‌اند‌پی ۵۰۰', 'ئێس‌ئەند‌پی ٥٠٠', 'S&P 500'] },
+  { k: 'QQQ', v: 'f', s: 'QQQUSDT', f: 'QQQUSDT', g: 'i', n: ['نزدک ۱۰۰', 'نازداکی ١٠٠', 'Nasdaq 100'] },
+  { k: 'NVDA', v: 'f', s: 'NVDAUSDT', f: 'NVDAUSDT', g: 'q', n: ['انویدیا', 'ئێنڤیدیا', 'NVIDIA'] },
+  { k: 'TSLA', v: 'f', s: 'TSLAUSDT', f: 'TSLAUSDT', g: 'q', n: ['تسلا', 'تێسلا', 'Tesla'] },
+  { k: 'AAPL', v: 'f', s: 'AAPLUSDT', f: 'AAPLUSDT', g: 'q', n: ['اپل', 'ئەپڵ', 'Apple'] },
+  { k: 'MSFT', v: 'f', s: 'MSFTUSDT', f: 'MSFTUSDT', g: 'q', n: ['مایکروسافت', 'مایکرۆسۆفت', 'Microsoft'] },
+  { k: 'GOOGL', v: 'f', s: 'GOOGLUSDT', f: 'GOOGLUSDT', g: 'q', n: ['گوگل', 'گووگڵ', 'Alphabet'] },
+  { k: 'AMZN', v: 'f', s: 'AMZNUSDT', f: 'AMZNUSDT', g: 'q', n: ['آمازون', 'ئەمازۆن', 'Amazon'] },
+  { k: 'META', v: 'f', s: 'METAUSDT', f: 'METAUSDT', g: 'q', n: ['متا', 'مێتا', 'Meta'] },
+  { k: 'AMD', v: 'f', s: 'AMDUSDT', f: 'AMDUSDT', g: 'q', n: ['ای‌ام‌دی', 'ئەی‌ئێم‌دی', 'AMD'] },
+  { k: 'NFLX', v: 'f', s: 'NFLXUSDT', f: 'NFLXUSDT', g: 'q', n: ['نتفلیکس', 'نێتفلیکس', 'Netflix'] },
+  { k: 'COIN', v: 'f', s: 'COINUSDT', f: 'COINUSDT', g: 'q', n: ['کوین‌بیس', 'کۆین‌بەیس', 'Coinbase'] },
+  { k: 'MSTR', v: 'f', s: 'MSTRUSDT', f: 'MSTRUSDT', g: 'q', n: ['استراتژی (مایکرواستراتژی)', 'ستراتیجی', 'Strategy'] },
+  { k: 'HOOD', v: 'f', s: 'HOODUSDT', f: 'HOODUSDT', g: 'q', n: ['رابین‌هود', 'ڕۆبین‌هوود', 'Robinhood'] },
+  { k: 'PLTR', v: 'f', s: 'PLTRUSDT', f: 'PLTRUSDT', g: 'q', n: ['پلنتیر', 'پالانتیر', 'Palantir'] },
+  { k: 'SKHYNIX', v: 'f', s: 'SKHYNIXUSDT', f: 'SKHYNIXUSDT', g: 'q', n: ['اس‌کی هاینیکس', 'ئێس‌کەی هاینیکس', 'SK hynix'] },
+  { k: 'SAMSUNG', v: 'f', s: 'SAMSUNGUSDT', f: 'SAMSUNGUSDT', g: 'q', n: ['سامسونگ', 'سامسۆنگ', 'Samsung'] },
+  { k: 'EURUSD', v: 's', s: 'EURUSDT', f: '', g: 'x', n: ['یورو / دلار', 'یۆرۆ / دۆلار', 'EUR / USD'] },
+  { k: 'USDTRY', v: 's', s: 'USDTTRY', f: '', g: 'x', c: '₺', n: ['دلار / لیر ترکیه', 'دۆلار / لیرەی تورکیا', 'USD / TRY'] },
+  { k: 'USDBRL', v: 's', s: 'USDTBRL', f: '', g: 'x', c: 'R$', n: ['دلار / رئال برزیل', 'دۆلار / ڕێاڵی بەرازیل', 'USD / BRL'] },
+  { k: 'USDMXN', v: 's', s: 'USDTMXN', f: '', g: 'x', c: 'MX$', n: ['دلار / پزو مکزیک', 'دۆلار / پێزۆی مەکسیک', 'USD / MXN'] }
+];
+const MKEY = {}; MKTS.forEach(m => MKEY[m.k] = m);
+let MKT = MKEY[ls.get('ek_bf_sym', 'BTC')] || MKEY.BTC;   /* older saves kept the coin's own ticker, which is still its key */
+const cur = () => MKT.c || '$';
+const REST = 'https://data-api.binance.vision/api/v3', WSS = 'wss://data-stream.binance.vision/stream';
+const FREST = 'https://fapi.binance.com/fapi/v1', FWSS = 'wss://fstream.binance.com/stream';
+const isFut = () => MKT.v === 'f';
 const PREF=Object.assign({sky:'auto',quality:'auto',motion:'full',music:true,snd:ls.get('ek_bf_snd',false),vol:{master:.8,music:.72,sfx:.9,amb:.55,voice:.8},cam:'orbit',layers:{units:1,fx:1,depth:1,feed:1}},ls.get('ek_bf_pref',{}));
 const savePref=()=>ls.set('ek_bf_pref',PREF);
 const REDUCED=()=>PREF.motion==='reduced'||matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,rnd=(a=1,b=0)=>b+Math.random()*(a-b);
 const sm3=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},angMix=(a,b,w)=>{const d=b-a;return a+Math.atan2(Math.sin(d),Math.cos(d))*w};   // smooth step · turn from one heading to another the short way
-const fmtP=p=>p==null?'—':'$'+p.toLocaleString('en-US',{minimumFractionDigits:p>=1000?2:p>=1?3:5,maximumFractionDigits:p>=1000?2:p>=1?3:5});
-const fmtU=v=>v>=1e9?'$'+(v/1e9).toFixed(2)+'B':v>=1e6?'$'+(v/1e6).toFixed(v>=1e7?0:1)+'M':v>=1e3?'$'+(v/1e3).toFixed(0)+'K':'$'+v.toFixed(0);
+const fmtP=p=>p==null?'—':cur()+p.toLocaleString('en-US',{minimumFractionDigits:p>=1000?2:p>=1?3:5,maximumFractionDigits:p>=1000?2:p>=1?3:5});
+const fmtU=v=>{const c=cur();return v>=1e9?c+(v/1e9).toFixed(2)+'B':v>=1e6?c+(v/1e6).toFixed(v>=1e7?0:1)+'M':v>=1e3?c+(v/1e3).toFixed(0)+'K':c+v.toFixed(0)};
 /* inside Persian or Kurdish text a bare '$1.1M' comes apart (the digits become an "Arabic number" and the $ and the M drift to the other side):
    every amount and every percentage in HUD markup is made its own left-to-right run */
-const ltr=s=>`<bdi dir="ltr">${s}</bdi>`,mon=h=>h.replace(/\$\d[\d,.]*[KMB]?/g,ltr);
+const ltr=s=>`<bdi dir="ltr">${s}</bdi>`,mon=h=>h.replace(/(?:\$|₺|R\$|MX\$)\d[\d,.]*[KMB]?/g,ltr);
 const niceStep=v=>{const e=Math.pow(10,Math.floor(Math.log10(v)));const m=v/e;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*e};
 const now=()=>performance.now();const vt=()=>U.t*1000;   // vt = scene clock in ms (slows down in slow motion)
 /* ======================= market models (live + replay) ======================= */
@@ -26,19 +84,31 @@ function newRound(M,p){M.step=niceStep(p*0.00064);const R=Math.max(M.step*3,Math
  if(isView(M)){WORLD.markers();HUD.round();ARMY.reform()}if(M===L){REC.add({k:'round',p0:p,low:M.round.low,high:M.round.high,R,step:M.step});if(BOOK.synced&&!M.bk.b.length){computeBook(M);if(isView(M))bookView(M)}}}
 const X=p=>VIEW.round?(p-VIEW.round.p0)*VIEW.scale:0;
 /* ======================= order book (Binance diff stream, local book) ======================= */
-const BOOK={lastId:0,buf:[],synced:false,syncing:false,snapT:0,timer:null,bkT:0};
-function bookReset(){BOOK.lastId=0;BOOK.buf=[];BOOK.synced=false;BOOK.syncing=false;L.bids=new Map();L.asks=new Map()}
-async function bookSnapshot(reconcile){if(BOOK.syncing)return;BOOK.syncing=true;const t0=now(),sym=SYM;const d=await j(`${REST}/depth?symbol=${SYM}USDT&limit=1000`);BOOK.syncing=false;if(sym!==SYM)return;
+const BOOK={lastId:0,buf:[],synced:false,syncing:false,snapT:0,timer:null,bkT:0,fut:false,chain:false};
+function bookReset(){BOOK.lastId=0;BOOK.buf=[];BOOK.synced=false;BOOK.syncing=false;BOOK.chain=false;L.bids=new Map();L.asks=new Map()}
+async function bookSnapshot(reconcile){if(BOOK.syncing)return;BOOK.syncing=true;const t0=now(),mk=MKT;const d=await j(`${mk.v==='f'?FREST:REST}/depth?symbol=${mk.s}&limit=1000`);BOOK.syncing=false;if(mk!==MKT)return;
  if(!d||!d.lastUpdateId){S.src.depth.st='bad';if(!BOOK.synced)setTimeout(bookSnapshot,2500);return}
  const nb=new Map(d.bids.map(([p,q])=>[+p,+q])),na=new Map(d.asks.map(([p,q])=>[+p,+q]));
  if(BOOK.synced){/* periodic check: compare the local book with the exchange snapshot; resync only when they drift apart */const vis=(m,lo,hi)=>{let s=0;for(const [p,q] of m)if(p>=lo&&p<=hi)s+=p*q;return s};const r=L.round;if(r){const a=vis(L.bids,r.low-r.R*.3,1e18)+vis(L.asks,0,r.high+r.R*.3),b=vis(nb,r.low-r.R*.3,1e18)+vis(na,0,r.high+r.R*.3);S.src.depth.drift=b?Math.abs(a-b)/b:0;if(S.src.depth.drift>.02){bookResync();return}}if(reconcile)return}
- L.bids=nb;L.asks=na;BOOK.lastId=d.lastUpdateId;BOOK.synced=true;BOOK.snapT=Date.now();S.src.depth.st='ok';S.src.depth.lat=Math.round(now()-t0);
- const buf=BOOK.buf;BOOK.buf=[];let ok=false;for(const e of buf){if(e.u<=BOOK.lastId)continue;if(!ok){if(e.U<=BOOK.lastId+1&&e.u>=BOOK.lastId+1)ok=true;else{bookResync();return}}applyDiff(e,true)}
+ L.bids=nb;L.asks=na;BOOK.lastId=d.lastUpdateId;BOOK.synced=true;BOOK.chain=false;BOOK.snapT=Date.now();S.src.depth.st='ok';S.src.depth.lat=Math.round(now()-t0);
+ const buf=BOOK.buf;BOOK.buf=[];
+ if(BOOK.fut){for(const e of buf)applyDiff(e,true)}                      /* the futures rule lives in applyDiff: it straddles, then chains */
+ else{let ok=false;for(const e of buf){if(e.u<=BOOK.lastId)continue;if(!ok){if(e.U<=BOOK.lastId+1&&e.u>=BOOK.lastId+1)ok=true;else{bookResync();return}}applyDiff(e,true)}}
  bookChanged(true)}
 function bookResync(){BOOK.synced=false;BOOK.buf=[];bookSnapshot()}
-function applyDiff(d,quiet){if(d.u<=BOOK.lastId)return;if(d.U>BOOK.lastId+1){bookResync();return}
+/* Spot and futures hand out their diffs under different rules, and a book stitched by the wrong one drifts quietly
+   until the walls on screen are no longer the walls on the exchange.
+     spot    — events run end to end: the next one must start at lastUpdateId + 1.
+     futures — every event carries `pu`, the `u` of the event before it. The first one after a snapshot has to
+               straddle the snapshot (U <= lastUpdateId <= u); from then on each `pu` must meet the last `u`. */
+function applyDiff(d,quiet){
+ if(BOOK.fut){
+  if(d.u<BOOK.lastId)return;
+  if(!BOOK.chain){if(!(d.U<=BOOK.lastId&&d.u>=BOOK.lastId)){if(d.U>BOOK.lastId){bookResync()}return}}
+  else if(d.pu!==undefined&&d.pu!==BOOK.lastId){bookResync();return}
+ }else{if(d.u<=BOOK.lastId)return;if(d.U>BOOK.lastId+1){bookResync();return}}
  for(const [p,q] of d.b){const pr=+p,qt=+q;if(qt===0)L.bids.delete(pr);else L.bids.set(pr,qt)}for(const [p,q] of d.a){const pr=+p,qt=+q;if(qt===0)L.asks.delete(pr);else L.asks.set(pr,qt)}
- BOOK.lastId=d.u;if(d.E)S.src.depth.lat=Math.max(0,Date.now()-d.E);S.src.depth.t=Date.now();if(!quiet)bookChanged(false)}
+ BOOK.lastId=d.u;BOOK.chain=true;if(d.E)S.src.depth.lat=Math.max(0,Date.now()-d.E);S.src.depth.t=Date.now();if(!quiet)bookChanged(false)}
 function onDepthEvent(d){if(!BOOK.synced){BOOK.buf.push(d);if(BOOK.buf.length>600)BOOK.buf.shift();if(!BOOK.syncing)bookSnapshot();return}applyDiff(d,false)}
 /* buckets: step/5 wide price bins, in USD */
 function bucketize(M,levels,lo,hi){const bw=M.step/5,m=new Map();for(const [p,q] of levels){if(p<lo||p>hi)continue;const usd=p*q,k=Math.floor(p/bw);const b=m.get(k);if(b)b.usd+=usd;else m.set(k,{k,p:(k+.5)*bw,w:bw,usd})}return [...m.values()].sort((a,b)=>a.k-b.k)}
@@ -111,40 +181,51 @@ const REC={ev:[],snaps:[],last:0,add(e,t){e.t=t||e.t||Date.now();this.ev.push(e)
  prune(){const cut=Date.now()-9e5;while(this.ev.length&&this.ev[0].t<cut)this.ev.shift();while(this.snaps.length>1&&this.snaps[1].t<cut)this.snaps.shift()},
  span(){return this.ev.length?[Math.min(this.snaps.length?this.snaps[0].t:Infinity,this.ev[0].t),this.ev[this.ev.length-1].t]:null}};
 /* ======================= streams ======================= */
-const NET={ws:null,retry:0,liq:{},snapTimer:null,okxCT:null};
-function connect(){disconnect();const s=SYM.toLowerCase();$('#srcLbl').textContent=`BINANCE SPOT · ${SYM}/USDT`;if(!L.price)$('#px').textContent=T('conn');S.src.price.st='off';S.src.depth.st='off';bookReset();
- try{NET.ws=new WebSocket(`${WSS}?streams=${s}usdt@aggTrade/${s}usdt@bookTicker/${s}usdt@miniTicker/${s}usdt@depth@100ms`)}catch(e){S.src.price.st='bad';return}
- NET.ws.onopen=()=>{NET.retry=0;S.src.price.st='ok';bookSnapshot();NET.snapTimer=setInterval(()=>{if(!document.hidden&&BOOK.synced)bookSnapshot(true)},60000)};
+const NET={ws:null,retry:0,liq:{},snapTimer:null,okxCT:null,tsrc:null,openT:null,lastTrade:0};
+/* One socket per battlefield. Spot and futures carry the same four things under different names, so both names are
+   asked for where they differ and the first stream that actually speaks is the one counted — on some networks the
+   futures @aggTrade and @miniTicker stay silent while @trade and the book flow normally. */
+function connect(){disconnect();const M=MKT,s=M.s.toLowerCase(),fut=M.v==='f';BOOK.fut=fut;NET.tsrc=null;NET.lastTrade=0;
+ $('#srcLbl').textContent=(fut?'BINANCE PERP · ':'BINANCE SPOT · ')+M.s;if(!L.price)$('#px').textContent=T('conn');S.src.price.st='off';S.src.depth.st='off';bookReset();
+ const streams=fut?`${s}@trade/${s}@aggTrade/${s}@bookTicker/${s}@depth@100ms`:`${s}@aggTrade/${s}@bookTicker/${s}@miniTicker/${s}@depth@100ms`;
+ try{NET.ws=new WebSocket(`${fut?FWSS:WSS}?streams=${streams}`)}catch(e){S.src.price.st='bad';return}
+ NET.ws.onopen=()=>{NET.retry=0;S.src.price.st='ok';bookSnapshot();NET.snapTimer=setInterval(()=>{if(!document.hidden&&BOOK.synced)bookSnapshot(true)},60000);if(fut)openPoll()};
+ /* a market with a live book but no trades for a minute is quiet, not broken: say so rather than leave the field still */
+ const lbl=(fut?'BINANCE PERP · ':'BINANCE SPOT · ')+M.s;NET.qT=setInterval(()=>{$('#srcLbl').textContent=lbl+(NET.lastTrade&&Date.now()-NET.lastTrade>60000?' · '+T('quiet'):'')},5000);
  NET.ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}const st=m.stream||'',d=m.data||{};
   if(st.endsWith('@depth@100ms'))onDepthEvent(d);
   else if(st.endsWith('@bookTicker')){const mid=(+d.b+(+d.a))/2;if(mid>0){S.src.price.t=Date.now();onPrice(L,mid,Date.now())}}
-  else if(st.endsWith('@aggTrade')){if(d.E)S.src.price.lat=Math.max(0,Date.now()-d.E);onTrade(L,+d.p,+d.q,!!d.m,d.T||Date.now())}
+  else if(st.endsWith('@aggTrade')||st.endsWith('@trade')){const k=st.endsWith('@aggTrade')?'a':'t';if(!NET.tsrc)NET.tsrc=k;if(NET.tsrc!==k)return;   /* never count the same trade from both streams */
+   if(d.E)S.src.price.lat=Math.max(0,Date.now()-d.E);NET.lastTrade=Date.now();onTrade(L,+d.p,+d.q,!!d.m,d.T||Date.now())}
   else if(st.endsWith('@miniTicker')){L.open=+d.o;if(!L.price)onPrice(L,+d.c,Date.now())}};
  NET.ws.onclose=()=>{clearInterval(NET.snapTimer);NET.ws=null;S.src.price.st='bad';S.src.depth.st='bad';if(!document.hidden)setTimeout(connect,Math.min(2e4,1500*Math.pow(2,NET.retry++)))};
  NET.ws.onerror=()=>{S.src.price.st='bad'};
  liqConnectAll()}
-function disconnect(){clearInterval(NET.snapTimer);if(NET.ws){NET.ws.onclose=null;try{NET.ws.close()}catch(e){}NET.ws=null}for(const k in NET.liq){const c=NET.liq[k];if(c.ws){c.ws.onclose=null;try{c.ws.close()}catch(e){}}clearInterval(c.ping);clearTimeout(c.fb)}NET.liq={}}
+/* futures carry no mini ticker here, so the day's open — the only thing it was read for — is asked of REST instead */
+function openPoll(){clearInterval(NET.openT);const go=()=>{const mk=MKT;j(`${FREST}/ticker/24hr?symbol=${mk.s}`).then(t=>{if(mk!==MKT||!t)return;if(+t.openPrice)L.open=+t.openPrice;if(!L.price&&+t.lastPrice)onPrice(L,+t.lastPrice,Date.now())})};go();NET.openT=setInterval(()=>{if(!document.hidden)go()},60000)}
+function disconnect(){clearInterval(NET.snapTimer);clearInterval(NET.openT);clearInterval(NET.qT);if(NET.ws){NET.ws.onclose=null;try{NET.ws.close()}catch(e){}NET.ws=null}for(const k in NET.liq){const c=NET.liq[k];if(c.ws){c.ws.onclose=null;try{c.ws.close()}catch(e){}}clearInterval(c.ping);clearTimeout(c.fb)}NET.liq={}}
 /* liquidations: OKX + Bybit always, Binance futures when reachable; every event keeps its source */
-function liqConnectAll(){liqBinance();liqOkx();liqBybit()}
+/* OKX and Bybit list the coins, and only the coins: for gold or Tesla, Binance's own futures are the one source */
+function liqConnectAll(){liqBinance();if(MKT.x){liqOkx();liqBybit()}}
 function liqState(){const n=S.src.liq.names,ok=Object.keys(NET.liq).filter(k=>NET.liq[k].ok);S.src.liq.st=ok.length?(ok.includes('Binance')?'ok':'fb'):'off';S.src.liq.list=ok;void n}
-function liqBinance(){const s=SYM.toLowerCase(),c={ws:null,ok:false};NET.liq.Binance=c;try{c.ws=new WebSocket(`wss://fstream.binance.com/ws/${s}usdt@forceOrder`)}catch(e){return}
+function liqBinance(){const fs=MKT.f;if(!fs)return;const s=fs.toLowerCase(),c={ws:null,ok:false};NET.liq.Binance=c;try{c.ws=new WebSocket(`wss://fstream.binance.com/ws/${s}@forceOrder`)}catch(e){return}
  c.ws.onmessage=ev=>{try{const o=JSON.parse(ev.data).o;if(!o)return;if(!c.ok){c.ok=true;liqState()}const px=+o.ap||+o.p,usd=px*(+o.z||+o.q);S.src.liq.lat=Math.max(0,Date.now()-(o.T||Date.now()));onLiq(L,o.S==='SELL'?'long':'short',usd,px,o.T||Date.now(),'Binance')}catch(e){}};
  c.ws.onclose=()=>{c.ok=false;liqState();c.ws=null;if(!document.hidden)c.fb=setTimeout(liqBinance,30000)};c.ws.onerror=()=>{}}
 async function liqOkx(){const c={ws:null,ok:false,ping:null};NET.liq.OKX=c;if(!NET.okxCT){const ins=await j('https://www.okx.com/api/v5/public/instruments?instType=SWAP');NET.okxCT={};((ins&&ins.data)||[]).forEach(x=>NET.okxCT[x.instId]={v:+x.ctVal,t:x.ctType})}
  if(NET.liq.OKX!==c)return;try{c.ws=new WebSocket('wss://ws.okx.com/ws/v5/public')}catch(e){return}
  c.ws.onopen=()=>{c.ws.send(JSON.stringify({op:'subscribe',args:[{channel:'liquidation-orders',instType:'SWAP'}]}));c.ping=setInterval(()=>{try{c.ws&&c.ws.readyState===1&&c.ws.send('ping')}catch(e){}},25000)};
  c.ws.onmessage=ev=>{if(ev.data==='pong')return;let m;try{m=JSON.parse(ev.data)}catch(e){return}if(m.event==='subscribe'&&!c.ok){c.ok=true;liqState()}
-  (m.data||[]).forEach(it=>{const fam=it.instFamily||'';if(fam!==`${SYM}-USDT`&&fam!==`${SYM}-USD`)return;const ct=NET.okxCT[it.instId]||{v:1,t:'linear'};(it.details||[]).forEach(d=>{const px=+d.bkPx,sz=+d.sz;if(!px||!sz)return;const t=+d.ts||Date.now();S.src.liq.lat=Math.max(0,Date.now()-t);onLiq(L,d.posSide==='long'||(d.posSide==='net'&&d.side==='sell')?'long':'short',ct.t==='inverse'?sz*ct.v:sz*ct.v*px,px,t,'OKX')})})};
+  (m.data||[]).forEach(it=>{const fam=it.instFamily||'';if(fam!==`${MKT.x}-USDT`&&fam!==`${MKT.x}-USD`)return;const ct=NET.okxCT[it.instId]||{v:1,t:'linear'};(it.details||[]).forEach(d=>{const px=+d.bkPx,sz=+d.sz;if(!px||!sz)return;const t=+d.ts||Date.now();S.src.liq.lat=Math.max(0,Date.now()-t);onLiq(L,d.posSide==='long'||(d.posSide==='net'&&d.side==='sell')?'long':'short',ct.t==='inverse'?sz*ct.v:sz*ct.v*px,px,t,'OKX')})})};
  c.ws.onclose=()=>{clearInterval(c.ping);c.ok=false;liqState();c.ws=null;if(!document.hidden)c.fb=setTimeout(liqOkx,6000)};c.ws.onerror=()=>{}}
 function liqBybit(){const c={ws:null,ok:false,ping:null};NET.liq.Bybit=c;try{c.ws=new WebSocket('wss://stream.bybit.com/v5/public/linear')}catch(e){return}
- c.ws.onopen=()=>{c.ws.send(JSON.stringify({op:'subscribe',args:[`allLiquidation.${SYM}USDT`]}));c.ping=setInterval(()=>{try{c.ws&&c.ws.readyState===1&&c.ws.send(JSON.stringify({op:'ping'}))}catch(e){}},20000)};
+ c.ws.onopen=()=>{c.ws.send(JSON.stringify({op:'subscribe',args:[`allLiquidation.${MKT.x}USDT`]}));c.ping=setInterval(()=>{try{c.ws&&c.ws.readyState===1&&c.ws.send(JSON.stringify({op:'ping'}))}catch(e){}},20000)};
  c.ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}if(m.op==='subscribe'&&m.success&&!c.ok){c.ok=true;liqState()}if(!m.topic||!m.topic.startsWith('allLiquidation'))return;
   (m.data||[]).forEach(d=>{const px=+d.p,v=+d.v;if(!px||!v)return;const t=+d.T||Date.now();S.src.liq.lat=Math.max(0,Date.now()-t);onLiq(L,d.S==='Buy'?'long':'short',px*v,px,t,'Bybit')})};
  c.ws.onclose=()=>{clearInterval(c.ping);c.ok=false;liqState();c.ws=null;if(!document.hidden)c.fb=setTimeout(liqBybit,8000)};c.ws.onerror=()=>{}}
 /* site regime (Market Brain) → sky + music key */
 async function loadRegime(){const b=await j('/data/brain.json');const r=b&&(b.regime||(b.now&&b.now.regime)||(b.brain&&b.brain.regime));const reg=typeof r==='string'?r:(r&&(r.regime||r.key))||null;if(!reg)return;
  if(S.regime&&S.regime!==reg){evt(L,{k:'regime',reg});DIRECTOR.scenario('regime',{reg})}S.regime=reg;WORLD.skyMode();AUDIO.key(reg)}
-function setSym(s){SYM=s;ls.set('ek_bf_sym',s);L=newModel();if(!RP)VIEW=L;S.feed=[];S.samples=[];S.volMin=[];S.lastBig=null;FX.clear();ARMY.clear();HUD.feed();connect()}
+function setMkt(k){const m=MKEY[k];if(!m||m===MKT)return;MKT=m;ls.set('ek_bf_sym',k);L=newModel();if(!RP)VIEW=L;S.feed=[];S.samples=[];S.volMin=[];S.lastBig=null;FX.clear();ARMY.clear();HUD.feed();connect()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)disconnect();else{connect()}});
 /* ======================= world: renderer, sky, light, terrain, weather ======================= */
 let R3=false,scene,cam,ren,U={t:0};const V3=THREE.Vector3;
@@ -1261,7 +1342,8 @@ const HUD={depthT:0,ray:new THREE.Raycaster(),plane:new THREE.Plane(new THREE.Ve
  unit(M){$('#unLbl').innerHTML=M.UN?mon(`${fmtU(M.UN)} · ${T('uIfv')} ${fmtU(M.UN*UK.ifv)} · ${T('uMbt')} ${fmtU(M.UN*UK.mbt)}`):'—'},
  stats(M){const b=M.trades.filter(x=>!x.sell).reduce((s,x)=>s+x.usd,0),s=M.trades.filter(x=>x.sell).reduce((a,x)=>a+x.usd,0),tot=b+s||1;$('#buyP').textContent=fmtU(b)+' · '+Math.round(b/tot*100)+'%';$('#sellP').textContent=Math.round(s/tot*100)+'% · '+fmtU(s);$('#pI').style.width=(b/tot*100)+'%';
   $('#intI').textContent=Math.round(S.I*100)+'%';$('#sig').textContent=S.sigma.toFixed(2)+'%';const ll=M.liqs.filter(x=>x.side==='long').reduce((a,x)=>a+x.usd,0),ls_=M.liqs.filter(x=>x.side==='short').reduce((a,x)=>a+x.usd,0);$('#lqS').textContent=fmtU(ls_);$('#lqL').textContent=fmtU(ll);
-  const names=['Binance','OKX','Bybit'];$('#liqSrc').innerHTML=names.map(n=>`<span class="pill ${(S.src.liq.list||[]).includes(n)?'on':''}">${n}${S.src.liq.names[n]?' · '+S.src.liq.names[n]:''}</span>`).join('');$('#scB').textContent=S.score.bulls;$('#scR').textContent=S.score.bears;
+  /* only the exchanges that carry this market: OKX and Bybit list the coins, and nothing else */
+  const names=MKT.x?['Binance','OKX','Bybit']:(MKT.f?['Binance']:[]);$('#liqSrc').innerHTML=names.length?names.map(n=>`<span class="pill ${(S.src.liq.list||[]).includes(n)?'on':''}">${n}${S.src.liq.names[n]?' · '+S.src.liq.names[n]:''}</span>`).join(''):`<span class="pill">${T('noLiq')}</span>`;$('#scB').textContent=S.score.bulls;$('#scR').textContent=S.score.bears;
   $('#mstats').innerHTML=mon(`<div class="row2"><span>🐻 ${T('bearWin')} <b>${$('#lowP').textContent}</b></span><span><b>${$('#highP').textContent}</b> ${T('bullWin')} 🐂</span></div><div class="row2"><span>${T('press')}</span><b>${ltr(Math.round(b/tot*100)+'% / '+Math.round(s/tot*100)+'%')}</b></div><div class="row2"><span>${T('intensity')}</span><b>${ltr(Math.round(S.I*100)+'% · σ '+S.sigma.toFixed(2)+'%')}</b></div><div class="row2"><span>${T('liq10')}</span><b><span style="color:#4ade80">${T('liqSh')} ${fmtU(ls_)}</span> · <span style="color:#f87171">${T('liqLo')} ${fmtU(ll)}</span></b></div><div class="row2"><span>${T('score')}</span><b>🐂 ${S.score.bulls} · 🐻 ${S.score.bears}</b></div><div class="row2"><span>${T('unitT')}</span><b>${M.UN?fmtU(M.UN):'—'}</b></div><div class="row2"><span>${T('stLiq')}</span><b>${(S.src.liq.list||[]).join(' + ')||'…'}</b></div>`);
   const quiet=S.I<.15&&S.sigma<.05;if(quiet){if(!this.quietT)this.quietT=Date.now();if(Date.now()-this.quietT>60000)ARMY.setRest(true)}else{this.quietT=0;ARMY.setRest(false)}},
  depth(M){const t=now();if(t-this.depthT<250)return;this.depthT=t;const cv=$('#depth'),x=cv.getContext('2d'),W=cv.width,H=cv.height,r=M.round;if(!r)return;x.clearRect(0,0,W,H);const lo=r.low-r.R*.6,hi=r.high+r.R*.6,px=p=>(p-lo)/(hi-lo)*W;
@@ -1309,8 +1391,10 @@ const HUD={depthT:0,ray:new THREE.Raycaster(),plane:new THREE.Plane(new THREE.Ve
  markers(){const sp=REC.span();if(!sp)return;const mk=$('#rpMk');mk.querySelectorAll('i').forEach(i=>i.remove());REC.ev.filter(e=>(e.usd>=1e6&&/liq|huge|cascade/.test(e.k))||e.k==='win').forEach(e=>{const i=document.createElement('i');i.style.left=((e.t-sp[0])/(sp[1]-sp[0])*100)+'%';mk.appendChild(i)})},
  replayPos(){const sp=REC.span();if(!sp)return;const f=(REPLAY.cur-sp[0])/Math.max(1,sp[1]-sp[0]);const r=$('#rpPos');if(!r.matches(':active'))r.value=Math.round(f*1000);const ago=Math.round((sp[1]-REPLAY.cur)/1000);$('#rpT').textContent='-'+String(Math.floor(ago/60)).padStart(2,'0')+':'+String(ago%60).padStart(2,'0')},
  live(){if(!L.price)return;const e=S.lastBig?(T('f')[S.lastBig.k]||S.lastBig.k)+' '+fmtU(S.lastBig.usd||0):T('none');$('#live').textContent=T('live').replace('{p}',fmtP(L.price)).replace('{b}',Math.round(S.pressure*100)).replace('{e}',e)},
- lang(){this.chips();this.cams();this.settings();this.snd();this.feed();$('#nogl').innerHTML=T('nogl');if(VIEW.round){this.round();this.liquidity(VIEW);this.unit(VIEW)}},
- bind(){$('#sym').innerHTML=SYMS.map(s=>`<option${s===SYM?' selected':''}>${s}</option>`).join('');$('#sym').onchange=()=>setSym($('#sym').value);
+ lang(){this.syms();this.chips();this.cams();this.settings();this.snd();this.feed();$('#nogl').innerHTML=T('nogl');if(VIEW.round){this.round();this.liquidity(VIEW);this.unit(VIEW)}},
+ syms(){const li=lang==='fa'?0:lang==='ckb'?1:2,o={};for(const m of MKTS)(o[m.g]=o[m.g]||[]).push(m);
+  $('#sym').innerHTML=GRP.filter(g=>o[g]).map(g=>`<optgroup label="${T('grp'+g)}">`+o[g].map(m=>`<option value="${m.k}"${m===MKT?' selected':''}>${m.n[li]}</option>`).join('')+'</optgroup>').join('')},
+ bind(){this.syms();$('#sym').onchange=()=>setMkt($('#sym').value);
   $('#cams').onclick=e=>{const b=e.target.closest('button');if(b)DIRECTOR.setMode(b.dataset.cam)};$('#fchips').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.chip=b.dataset.c;this.chips();this.feed()};
   $('#feed').onclick=e=>{const it=e.target.closest('.it');if(!it)return;const t=+it.dataset.t;if(!t)return;if(!REPLAY.on)REPLAY.enter();if(REPLAY.on){REPLAY.seek(t-3000);REPLAY.playing=true;this.replay(true)}};
   $('#sndB').onclick=()=>{AUDIO.toggle();this.snd()};{const ax=$('#auxPan'),axB=$('#auxB'),setAux=m=>{ax.classList.toggle('min',m);axB.setAttribute('aria-expanded',String(!m))};setAux(!!ls.get('ek_bf_aux_min',false));axB.onclick=()=>{const m=!ax.classList.contains('min');setAux(m);ls.set('ek_bf_aux_min',m)}}$('#fsB').onclick=()=>{const b=$('#bf');if(document.fullscreenElement){document.exitFullscreen()}else if(b.requestFullscreen){b.requestFullscreen().catch(()=>b.classList.toggle('fs'))}else b.classList.toggle('fs');setTimeout(()=>WORLD.resize(),300)};
