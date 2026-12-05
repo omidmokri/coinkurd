@@ -2644,6 +2644,81 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     await ctx.close();
   }
 
+  /* Kurdistani Volume: the default indicator of a new chart (in place of the cycle), drawn in its own pane, its typed
+     settings opened from the legend gear with real clicks, an old untouched default moved over once, its alert presets */
+  if (!ONLY || ONLY === 'cd' || ONLY === 'kvol') for (const [vw, vh, lang, sh] of [[1280, 860, 'en', 0], [1280, 860, 'fa', 0], [390, 844, 'fa', 1], [390, 844, 'en', 1]]) {
+    const tag = `kvol ${lang} ${vw}${sh ? ' shell' : ''}`, e0 = errors.length;
+    let page, ctx;
+    if (sh) {
+      ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'en-US', timezoneId: 'Asia/Tehran', serviceWorkers: 'block',
+        userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 EntekhabApp/1.0.1' });
+      page = await ctx.newPage();
+      page.on('pageerror', e => errors.push(`[${tag}] pageerror: ${e.message}\n${(e.stack || '').split('\n').slice(0, 4).join('\n')}`));
+      page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED|net::|has been blocked by CORS policy/.test(m.text())) errors.push(`[${tag}] console: ${m.text()}`); });
+      await mockNet(page, { rest: 0, ws: 0, msgs: 0 });
+      await page.addInitScript(() => { try { if (!sessionStorage.getItem('kept')) { localStorage.clear(); sessionStorage.setItem('kept', '1'); } } catch (e) { } });
+      await page.goto(`${base}/market/?lang=${lang}&mshell=1`, { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => window.PRO && PRO.app && PRO.app.cells().length && PRO.app.cells()[0].disp.length > 100, null, { timeout: 25000 }).catch(() => { });
+      await page.waitForTimeout(1800);
+    } else ({ page, ctx } = await newPage(vw, vh, lang));
+    const state = () => page.evaluate(() => {
+      const c = PRO.app.active(), x = c.cfg.inds[0], rec = x && c.series[x.u], v = x && c.lastVals && c.lastVals[x.u];
+      const pts = rec ? rec.list.map((s, j) => ({ key: rec.keys[j], n: s.data().filter(p => p.value != null).length, pane: s.getPane ? s.getPane().paneIndex() : -1 })) : [];
+      const leg = document.querySelector('.pm-linds .pm-li'); 
+      return { ids: c.cfg.inds.map(z => z.id), p: x && x.p, pts, panes: c.chart.panes().length, prim: !!(rec && rec.kv), now: v && v.now ? { rv: v.now.rv, ma: v.now.ma, tier: v.now.tier } : null,
+        legName: leg ? leg.querySelector('.pm-ln').textContent : '', legVals: leg ? leg.querySelectorAll('b').length : 0, mob: document.documentElement.classList.contains('pm-mob') };
+    });
+    let a = await state();
+    const sv = a.pts.find(q => q.key === 'sv') || {}, ma = a.pts.find(q => q.key === 'ma') || {};
+    ok(`${tag}: a new chart opens with Kurdistani Volume as its only indicator, in its own pane under the candles`, a.ids.join() === 'kvol' && sv.n > 100 && ma.n > 60 && sv.pane >= 1 && a.panes >= 2 && a.prim, JSON.stringify(a));
+    ok(`${tag}: the cycle indicator is still in the list, only not on by default`, await page.evaluate(() => !!PRO.ind.DEF.ksc && PRO.ind.ORDER_CK ? PRO.ind.ORDER_CK.includes('ksc') : !!PRO.ind.DEF.ksc), '');
+    ok(`${tag}: RVOL and MA are real numbers and the legend names it in the page's language with volume, MA and both levels`,
+      a.now && isFinite(a.now.rv) && a.now.ma > 0 && a.legVals >= 3 && (lang === 'fa' ? /حجم/.test(a.legName) : /Kurdistani Volume/.test(a.legName)), JSON.stringify(a));
+    await shot(page, `95_kvol_${lang}_${vw}${sh ? '_shell' : ''}`);
+    /* the gear, with a real click (on a phone the buttons always show) */
+    if (!a.mob) await page.hover('.pm-linds .pm-li');
+    else { const fold = await page.$('.pm-lcol.fold'); if (fold) await fold.click(); }
+    await page.click('.pm-linds .pm-li [data-a=set]'); await page.waitForTimeout(400);
+    const dlg = await page.evaluate(() => { const f = document.querySelector('.pm-kvset'); if (!f) return null; const r = f.getBoundingClientRect();
+      return { groups: f.querySelectorAll('h4').length, rows: f.querySelectorAll('.pm-drow').length, sel: f.querySelectorAll('select').length, col: f.querySelectorAll('input[type=color]').length,
+        raw: [...f.querySelectorAll('h4, .pm-drow > span, option')].map(e => e.firstChild ? e.firstChild.textContent : '').filter(t => /^(kv[A-Z_]|in_|p_)/.test(t)), inView: r.left >= 0 && r.right <= innerWidth + 1, w: Math.round(r.width) }; });
+    ok(`${tag}: the gear opens its settings: 6 groups, every label translated, choices and colours`, dlg && dlg.groups === 6 && dlg.rows >= 25 && dlg.sel === 3 && dlg.col === 6 && !dlg.raw.length && dlg.inView, JSON.stringify(dlg));
+    await shot(page, `95_kvol_set_${lang}_${vw}${sh ? '_shell' : ''}`);
+    await page.click('.pm-kvset input[name=trend]'); await page.click('.pm-kvset input[name=bars]');
+    await page.fill('.pm-kvset input[name=ma]', '20'); await page.press('.pm-kvset input[name=ma]', 'Tab');
+    await page.selectOption('.pm-kvset select[name=split]', '1');
+    await page.click('.pm-kvset button[type=submit]'); await page.waitForTimeout(600);
+    const b = await state(), maOk = await page.evaluate(() => { const c = PRO.app.active(), x = c.cfg.inds[0], v = c.lastVals[x.u], V = v.v, n = V.length; let s = 0; for (let k = n - 20; k < n; k++) s += V[k]; return Math.abs(v.ma[n - 1] - s / 20) < 1e-6 * s; });
+    const kc = await page.evaluate(() => { const c = PRO.app.active(); return !!(c._kvc && Object.keys(c._kvc).length); });
+    ok(`${tag}: changes apply at once: MA length 20, trend background and candle colours on, split by candle direction`, b.p.ma === 20 && b.p.trend === 1 && b.p.bars === 1 && b.p.split === 1 && maOk && kc && !(await page.$('.pm-kvset')), JSON.stringify({ p: b.p, maOk, kc }));
+    await shot(page, `95_kvol_on_${lang}_${vw}${sh ? '_shell' : ''}`); await page.waitForTimeout(1500);
+    /* kept after a reload; Defaults brings the original numbers back */
+    await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForFunction(() => window.PRO && PRO.app && PRO.app.cells()[0].disp.length > 100, null, { timeout: 25000 }); await page.waitForTimeout(1200);
+    const c2 = await state();
+    ok(`${tag}: the settings are kept after a reload`, c2.ids.join() === 'kvol' && c2.p.ma === 20 && c2.p.trend === 1, JSON.stringify(c2.p));
+    await page.evaluate(() => { const c = PRO.app.active(); PRO.app.indSettings(c, c.cfg.inds[0]); }); await page.waitForTimeout(300);
+    await page.click('.pm-kvset [data-r]'); await page.waitForTimeout(400);
+    const d2 = await state();
+    ok(`${tag}: Defaults restores MA 40, levels 0.9/1.8/3, trend and candle colours off`, d2.p.ma === 40 && d2.p.lo === 0.9 && d2.p.hi === 1.8 && d2.p.ul === 3 && d2.p.trend === 0 && d2.p.bars === 0, JSON.stringify(d2.p));
+    if (!sh && lang === 'en') {
+      /* an old saved chart whose only indicator was the untouched cycle default moves over once; one with more keeps it */
+      await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('ek_pro')); s.charts[0].inds = [{ id: 'ksc', p: {}, u: 'a1' }]; if (s.charts[1]) s.charts[1].inds = [{ id: 'ksc', p: {}, u: 'b1' }, { id: 'rsi', p: {}, u: 'b2' }]; localStorage.setItem('ek_pro', JSON.stringify(s)); localStorage.removeItem('ek_kvol_def'); });
+      await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForFunction(() => window.PRO && PRO.app && PRO.app.cells()[0].disp.length > 100, null, { timeout: 25000 }); await page.waitForTimeout(800);
+      const m = await page.evaluate(() => ({ ids: PRO.app.cells()[0].cfg.inds.map(z => z.id), flag: localStorage.getItem('ek_kvol_def') }));
+      ok(`${tag}: a saved chart showing only the old default now shows Kurdistani Volume`, m.ids.join() === 'kvol' && !!m.flag, JSON.stringify(m));
+      await page.evaluate(() => { const c = PRO.app.active(); c.cfg.inds = [{ id: 'ksc', p: PRO.ind.params('ksc', {}), u: 'k9' }]; c.indsChanged(); }); await page.waitForTimeout(1500);
+      await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForFunction(() => window.PRO && PRO.app && PRO.app.cells()[0].disp.length > 100, null, { timeout: 25000 }); await page.waitForTimeout(800);
+      const m2 = await page.evaluate(() => PRO.app.cells()[0].cfg.inds.map(z => z.id).join());
+      ok(`${tag}: once moved, a visitor who picks the cycle again keeps it`, m2 === 'ksc', m2);
+      /* the six alert presets */
+      const al = await page.evaluate(() => { const k = ['kvHigh', 'kvUltra', 'kvEff', 'kvBc', 'kvSc', 'kvDry'], c = PRO.app.active(), B = c.disp.slice(-1500);
+        return k.map(x => { const r = PRO.sa.evaluate(PRO.saPresets[x], B); return { x, err: r.err || null, bars: r.bars }; }); });
+      ok(`${tag}: the six volume alert presets compile and run on the chart's bars`, al.every(r => !r.err && r.bars > 100), JSON.stringify(al));
+    }
+    ok(`${tag}: no page errors`, errors.length === e0, errors.slice(e0).join(' | '));
+    await ctx.close();
+  }
+
   /* an exchange the visitor picked (Coinbase): a remembered "did not answer" must not blank the chart, and when the
      exchange really is down the message names it, not Binance and OKX */
   if (!ONLY || ONLY === 'cd' || ONLY === 'exc') for (const [vw, vh, lang] of [[1280, 860, 'en'], [390, 800, 'fa']]) {

@@ -637,7 +637,23 @@
     /* Kurdistani Bitcoin Spiral (tECCygHQ): drawn in its own pane by the app */
     kspiral: { pane: true, p: {}, plots: [['z', 'line', 'rgba(0,0,0,0)']], range: [-1, 1], spiral: 1, ext: 'kind' },
     /* Kurdistani Macro Regime (IUgkPeGI): regime background, signals and a dashboard from data/macro_regime.json */
-    kmacro: { p: {}, plots: [], ext: 'macro', macro: 1 }
+    kmacro: { p: {}, plots: [], ext: 'macro', macro: 1 },
+    /* Kurdistani Volume PRO (Coin_Kurd): volume against its 40-bar average in four tiers, the buy part of each column
+       from lower-timeframe candles, the projected volume of the open candle and VSA marks. Painted by the app (kvolPaint). */
+    kvol: { pane: true, fmt: 'vol', kv: 1, nameKeys: ['ma', 'lo', 'hi', 'ul'],
+      p: { ma: 40, lo: 0.9, hi: 1.8, ul: 3, sma: 1, lvl: 1, split: 0, ltf: 0, vsa: 1, sl: 20, nr: 0.7, wr: 1.5, dry: 20, gap: 3, trend: 0, tl: 20,
+        cap: 1, capr: 4, proj: 1, smooth: 1, bars: 0, tbl: 1, tpos: 0, cLow: '#3b82f6', cNorm: '#22c55e', cHigh: '#f59e0b', cUltra: '#ef4444', cMaUp: '#e5e7eb', cMaDn: '#6b7280', fade: 65 },
+      b: { ma: [1, 500], lo: [0, 10, 1], hi: [1.01, 20, 1], ul: [1.02, 50, 1], sma: [0, 1], lvl: [0, 1], split: [0, 2], ltf: [0, 7], vsa: [0, 1], sl: [1, 500], nr: [0.1, 5, 1], wr: [1, 10, 1], dry: [2, 500],
+        gap: [0, 100], trend: [0, 1], tl: [2, 500], cap: [0, 1], capr: [1.5, 50, 1], proj: [0, 1], smooth: [0, 1], bars: [0, 1], tbl: [0, 1], tpos: [0, 5], fade: [0, 95] },
+      /* how the settings dialog shows each input: g group, t type (n number, b on/off, s list, c colour), o the list */
+      ui: [['g', 'kvG_main'], ['ma', 'n'], ['lo', 'n'], ['hi', 'n'], ['ul', 'n'], ['sma', 'b'], ['lvl', 'b'],
+        ['g', 'kvG_flow'], ['split', 's', ['kvO_split', 'kvO_dir', 'kvO_off']], ['ltf', 's', ['kvO_auto', '1m', '3m', '5m', '15m', '30m', '1h', '4h']],
+        ['g', 'kvG_vsa'], ['vsa', 'b'], ['sl', 'n'], ['nr', 'n'], ['wr', 'n'], ['dry', 'n'], ['gap', 'n'],
+        ['g', 'kvG_trend'], ['trend', 'b'], ['tl', 'n'],
+        ['g', 'kvG_view'], ['cap', 'b'], ['capr', 'n'], ['proj', 'b'], ['smooth', 'b'], ['bars', 'b'], ['tbl', 'b'], ['tpos', 's', ['kvP_tr', 'kvP_tc', 'kvP_tl', 'kvP_br', 'kvP_bc', 'kvP_bl']],
+        ['g', 'kvG_col'], ['cLow', 'c'], ['cNorm', 'c'], ['cHigh', 'c'], ['cUltra', 'c'], ['cMaUp', 'c'], ['cMaDn', 'c'], ['fade', 'n']],
+      plots: [['pj', 'hist', ''], ['sv', 'hist', ''], ['sb', 'hist', ''], ['ma', 'line', '#e5e7eb'], ['hl', 'line', 'rgba(245,158,11,.45)'], ['ul', 'line', 'rgba(239,68,68,.45)']],
+      leg: ['v', 'ma', 'hl', 'ul'], lastv: ['sv', 'ma'] }
   };
   DEF.atr.fmt = 'price'; DEF.macd.fmt = 'price'; DEF.obv.fmt = 'vol';
   var ORDER_OVER = ['sma', 'ema', 'wma', 'hma', 'dema', 'tema', 'vwma', 'smma', 'alma', 'lsma', 'mgd', 'macross', 'ribbon', 'bb', 'env', 'dc', 'kc', 'ichi', 'alli', 'psar', 'st', 'vwap', 'piv', 'fract', 'zz'];
@@ -645,7 +661,7 @@
   var ORDER_PROF = ['vpvr', 'vpsess', 'tpo', 'fpbar', 'vdelta', 'cvd'];
   var ORDER_SMC = ['ms', 'fvg', 'ob', 'eqhl'];
   var ORDER_PAT = ['cp_all', 'cp_engulf', 'cp_hammer', 'cp_star', 'cp_doji', 'cp_mstar', 'cp_soldiers', 'cp_harami', 'cp_pierce', 'cp_maru', 'cp_tweezer', 'cp_inside'];
-  var ORDER_CK = ['ksc', 'kpl', 'kspiral', 'kmacro'];
+  var ORDER_CK = ['kvol', 'ksc', 'kpl', 'kspiral', 'kmacro'];
   var EXT = {}, USER = {}, X = {}, COMCAT = {};               /* X: id → function (columns, params, LIB, bars) from ind2.js; COMCAT: id → style */                                   /* USER: the visitor's own scripts (script.js), id → function (bars, params) */
   var _unused_ext;                                             /* server-made data the app loads for the indicators that need it */
   var ORDER_PANE = ['vol', 'rsi', 'macd', 'stoch', 'srsi', 'cci', 'willr', 'mfi', 'mom', 'roc', 'ao', 'ac', 'uo', 'ppo', 'tsi', 'trix', 'cmo', 'crsi', 'fisher', 'rvgi', 'kst', 'copp', 'dpo',
@@ -665,6 +681,7 @@
     var d = DEF[id] && DEF[id].p, o = {}; if (!d) return o; p = p || {};
     if (DEF[id].free) { for (var fk in d) o[fk] = num(p[fk], d[fk], -1e12, 1e12); return o; }
     for (var k in d) {
+      if (typeof d[k] === 'string') { o[k] = typeof p[k] === 'string' && /^#[0-9a-f]{6}$/i.test(p[k]) ? p[k].toLowerCase() : d[k]; continue; }   /* a colour input */
       var dv = d[k], b = (DEF[id].b && DEF[id].b[k]) || BND[k];            /* an indicator may give its own bounds (ind2.js) */
       o[k] = b ? (b[2] ? num(p[k], dv, b[0], b[1]) : int(p[k], dv, b[0], b[1])) : (dv % 1 !== 0) ? num(p[k], dv, 0.0001, 100) : int(p[k], dv, 1, 500);
     }
@@ -914,12 +931,65 @@
     }
     return out;
   }
+  /* ---- Kurdistani Volume PRO (Coin_Kurd), the script's logic bar by bar.
+     opt: intra = { bar time: [buy volume, sell volume] } from the lower-timeframe candles (bars without it fall back to
+     the candle's direction, as the script does when it has no intrabar data); live = the last bar is still open;
+     now and sec (seconds) for the projected volume of that open bar. */
+  function hexRgb(h) { var m = /^#?([0-9a-f]{6})$/i.exec(h || ''), x = m ? parseInt(m[1], 16) : 0x22c55e; return [x >> 16 & 255, x >> 8 & 255, x & 255]; }
+  function rgbaOf(c, a) { return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + (+a.toFixed(3)) + ')'; }
+  function grad(v, lo, hi, a, b) { var t = hi > lo ? (v - lo) / (hi - lo) : 1; t = t < 0 ? 0 : t > 1 ? 1 : t; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  function kvol(bars, q, opt) {
+    opt = opt || {};
+    var C = cols(bars), n = C.c.length, V = C.v, intra = opt.intra || null, i;
+    var mavol = sma(V, q.ma), spread = arr(n);
+    for (i = 0; i < n; i++) spread[i] = C.h[i] - C.l[i];
+    var avgSp = sma(spread, q.sl), lowV = lowest(V, q.dry), lr = linreg(V, q.tl, 0), lr1 = linreg(V, q.tl, 1);
+    var cL = hexRgb(q.cLow), cN = hexRgb(q.cNorm), cH = hexRgb(q.cHigh), cU = hexRgb(q.cUltra), cMu = hexRgb(q.cMaUp), cMd = hexRgb(q.cMaDn);
+    var o = { v: V, rv: arr(n), bp: arr(n), pj: arr(n), sv: arr(n), sb: arr(n), ma: arr(n), hl: arr(n), ul: arr(n), slope: arr(n),
+      cap: [], eff: [], bc: [], sc: [], dry: [], tier: [], base: [], col: { pj: [], sv: [], sb: [], ma: [], hl: [], ul: [] } };
+    var faded = q.split === 2 ? 1 : 1 - q.fade / 100, last = null, pvLast = N;
+    for (i = 0; i < n; i++) {
+      var m = mavol[i], rv = m > 0 ? V[i] / m : N;
+      var low = rv < q.lo, ultra = rv > q.ul, high = rv > q.hi && !ultra;
+      o.rv[i] = rv;
+      /* buy share: intrabar split, else the candle's direction */
+      var iv = intra && intra[C.t[i]], up = iv ? iv[0] : N, dn = iv ? iv[1] : N, sum = up + dn, has = ok(sum) && sum > 0;
+      var dir = C.c[i] >= C.o[i] ? 1 : 0, share = q.split === 2 ? 1 : q.split === 1 ? dir : has ? up / sum : dir;
+      if (has) o.bp[i] = up / sum * 100;
+      /* projected volume of the open bar */
+      var pv = N;
+      if (q.proj && i === n - 1 && opt.live && opt.sec > 0 && ok(opt.now)) { var el = (opt.now - C.t[i]) / opt.sec; if (el > 0.03 && el < 1) pv = pvLast = V[i] / el; }
+      var capL = m * q.capr, capped = !!q.cap && V[i] > capL, shown = capped ? capL : V[i];
+      o.sv[i] = shown; o.sb[i] = q.split === 2 ? N : shown * share; o.cap[i] = capped;
+      if (ok(pv)) o.pj[i] = q.cap && pv > capL ? capL : pv;
+      var tier = ultra ? cU : rv > q.hi ? cH : cN;
+      var gc = rv <= q.hi ? grad(rv, 1, q.hi, cN, cH) : grad(rv, q.hi, Math.max(q.ul, q.hi + 0.01), cH, cU);
+      var bc = !ok(rv) ? cN : low ? cL : q.smooth ? gc : tier;
+      o.base[i] = bc; o.tier[i] = ultra ? 3 : high ? 2 : low ? 0 : ok(rv) ? 1 : -1;
+      o.col.pj[i] = rgbaOf(bc, 0.15); o.col.sv[i] = rgbaOf(bc, faded); o.col.sb[i] = rgbaOf(bc, 1);
+      if (q.sma) { o.ma[i] = m; o.col.ma[i] = rgbaOf(i && m >= mavol[i - 1] ? cMu : cMd, 1); }
+      if (q.lvl) { o.hl[i] = m * q.hi; o.ul[i] = m * q.ul; o.col.hl[i] = rgbaOf(cH, 0.45); o.col.ul[i] = rgbaOf(cU, 0.45); }
+      /* VSA: effort without result, climaxes (at most one every `gap` bars), dry-up */
+      var wfo = high || ultra, sp = spread[i], as = avgSp[i];
+      var eff = wfo && sp < as * q.nr, bcl = ultra && sp > as * q.wr && C.c[i] > C.o[i], scl = ultra && sp > as * q.wr && C.c[i] < C.o[i];
+      var allow = (eff || bcl || scl) && (last === null || i - last > q.gap); if (allow) last = i;
+      o.eff[i] = eff && allow; o.bc[i] = bcl && allow; o.sc[i] = scl && allow;
+      o.dry[i] = low && V[i] === lowV[i];
+      if (ok(lr[i]) && ok(lr1[i])) o.slope[i] = lr[i] - lr1[i];
+    }
+    var k = n - 1;
+    if (n) o.now = { rv: o.rv[k], tier: o.tier[k], bp: o.bp[k], proj: pvLast, ma: mavol[k], base: o.base[k] };
+    return o;
+  }
+  M.kvol = kvol; M.kvolRgba = rgbaOf;
+
   /* compute → { key: array } aligned with bars */
   function compute(id, bars, p) {
     var C = cols(bars), q = params(id, p), r;
     if (USER[id]) return USER[id](bars, q) || {};
     if (X[id]) return X[id](C, q, LIB, bars) || {};                 /* the community library (ind2.js) */
     if (id === 'vdelta' || id === 'cvd') { C.bars = bars; return comm(id, C, q) || {}; }
+    if (id === 'kvol') return kvol(bars, q, arguments[3]);
     if (ORDER_COM.indexOf(id) >= 0 || ORDER_CK.indexOf(id) >= 0) return comm(id, C, q) || {};
     switch (id) {
       case 'vol': return { vol: C.v, ma: sma(C.v, q.ma) };
