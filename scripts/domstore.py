@@ -330,12 +330,16 @@ def main():
     idx = load(idx_path, {}) or {}
     items = [x for x in idx.get("items", []) if isinstance(x, dict) and x.get("id") not in SERIES and x.get("id") not in DAILY]
     fresh = now.timestamp() - pts[-1]["t"] < 6 * 3600
-    try:
-        built = derive(*daily_sources())
-        print("domstore: rebuilt %d daily series, %d days" % (len(built), max(len(v) for v in built.values())))
-    except Exception as e:  # noqa: BLE001  the rebuild is never allowed to lose what is already stored
-        built = {}
-        print("domstore: daily rebuild skipped: %s" % str(e)[:160])
+    # the daily history is rebuilt once a day: when the stored one already reaches yesterday, the sources are left alone
+    seen = load(os.path.join(OUT, "BTCD.json"), {}) or {}
+    done = seen.get("dsrc") == DVER and (seen.get("bars") or [[0]])[-1][0] >= (now.timestamp() - now.timestamp() % 86400) - 86400
+    built = {}
+    if not done:
+        try:
+            built = derive(*daily_sources())
+            print("domstore: rebuilt %d daily series, %d days" % (len(built), max(len(v) for v in built.values())))
+        except Exception as e:  # noqa: BLE001  the rebuild is never allowed to lose what is already stored
+            print("domstore: daily rebuild skipped: %s" % str(e)[:160])
     for key, (name, unit, dec, fn) in SERIES.items():
         path = os.path.join(OUT, key + ".json")
         old = load(path, {}) or {}
