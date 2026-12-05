@@ -12,7 +12,10 @@ html.pm-mob #pro{position:fixed!important;inset:0;height:auto!important;min-heig
 /* the site's header and tab bar: off screen until called */
 html.pm-mob #ekh{position:fixed!important;top:0;left:0;right:0;z-index:250;transform:translateY(-115%);transition:transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;margin:0!important}
 html.pm-mob.pm-mshow-h #ekh{transform:none;pointer-events:auto}
-html.pm-mob #ekb{display:flex!important;position:fixed!important;left:0;right:0;bottom:0;z-index:250;transform:translateY(125%);transition:transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+/* the bar is a five-column grid everywhere else (chrome.css) and floats 10px in from the edges (ui2.css). This rule used to
+   force it to a flex row pinned edge to edge, from before the bar was a grid: the tabs shrank to their text and bunched
+   at one end. It only has to bring the bar back on this page and slide it; its shape stays the site's. */
+html.pm-mob #ekb{display:grid!important;position:fixed!important;z-index:250;transform:translateY(125%);transition:transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 html.pm-mob.pm-mshow-b #ekb{transform:none;pointer-events:auto}
 html.pm-mob.pm-mshow-h #ekh,html.pm-mob.pm-mshow-b #ekb{filter:drop-shadow(0 10px 24px rgba(0,0,0,.55))}
 @media (prefers-reduced-motion:reduce){html.pm-mob #ekh,html.pm-mob #ekb,.pm-sheet .pm-mbox{transition:none!important}}
