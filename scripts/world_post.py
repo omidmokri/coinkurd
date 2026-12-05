@@ -47,7 +47,7 @@ CHAT = os.environ.get("WORLD_POST_CHAT", "@Coin_Kurd")
 LANGS = ("ckb", "fa", "ar", "en")                       # the site's order: Kurdish first, English last
 KINDS = ("daily", "weekly", "monthly", "yearly")
 LATE_MAX_H = 6                                          # a run later than this after midnight posts nothing (stale)
-SIG = ('<a href="https://t.me/+QdxOfpXU3tdhOTA0">🅲🅾️🅸🅽 🅺🆄🆁🅳 </a>👾<a href="https://discord.gg/BewcJHRBZ">Discord</a> '
+SIG = ('<a href="https://t.me/+QdxOfpXU3tdhOTA0">🅲🅾️🅸🅽 🅺🆄🆁🅳 </a>👾<a href="https://discord.gg/TtT2BHmZyJ">Discord</a> '
        '🎥<a href="https://www.youtube.com/channel/UCUzxNwejhNtSGaOZaI2ku5w">Youtube</a> '
        '📸<a href="https://www.instagram.com/coin_kurd">Instagram</a> 💬<a href="https://twitter.com/omid_mokri">X</a>')
 
