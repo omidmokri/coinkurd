@@ -764,6 +764,7 @@
       var nw = S.get('ek_pro_watch', null); if (nw && typeof nw === 'object' && Array.isArray(nw.lists)) { var cur = W.cur; W = nw; W.cur = cur; W.flags = W.flags && typeof W.flags === 'object' ? W.flags : {}; }
       if (curBox && curBox.isConnected) drawWatch(curBox);
     }
+    if (key === 'ek_pro_evalerts') { var ne = S.get('ek_pro_evalerts', null); if (ne && typeof ne === 'object') { ne.ev = ne.ev || {}; ne.done = ne.done || {}; ne.min = [0, 5, 15, 30, 60].indexOf(ne.min) >= 0 ? ne.min : 15; EVA = ne; } }
     if (key === 'ek_pro_newsal') { var nn = S.get('ek_pro_newsal', null); if (nn && typeof nn === 'object') NA = nn; }
   });
   /* ---- help and support: what each tool does, the keyboard, and where to ask */
@@ -844,7 +845,7 @@
     return k === 'today' ? [d0, d0 + 86400] : k === 'tomorrow' ? [d0 + 86400, d0 + 172800] : k === 'week' ? [w0, w0 + 7 * 86400] : [w0 + 7 * 86400, w0 + 14 * 86400];
   }
   function evMenu(anchor, id, box) {
-    var items = [{ head: T('evAlert') }].concat([0, 5, 15, 30, 60].map(function (m) { return { label: minText(m), on: EVA.ev[id] === m, act: function () { EVA.ev[id] = m; delete EVA.done[id + ':' + m]; saveEVA(); calList(box); askNotify(); A.toast(T('evSet')); } }; }));
+    var items = [{ head: T('evAlert') }].concat([0, 5, 15, 30, 60].map(function (m) { return { label: minText(m), on: EVA.ev[id] === m, act: function () { EVA.ev[id] = m; delete EVA.off; delete EVA.done[id + ':' + m]; saveEVA(); calList(box); askNotify(); A.toast(T('evSet')); } }; }));
     if (EVA.ev[id] != null) items.push({ label: T('remove'), icon: 'trash', act: function () { delete EVA.ev[id]; saveEVA(); calList(box); } });
     A.menu(anchor, items);
   }
@@ -855,7 +856,7 @@
   function minText(m) { return m ? T('evBefore', { m: A.loc(m) }) : T('evAtTime'); }
   function askNotify() { try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (e) { } }
   function evCheck() {
-    if (!CAL || (!EVA.all && !Object.keys(EVA.ev).length)) return;
+    if (!CAL || EVA.off || (!EVA.all && !Object.keys(EVA.ev).length)) return;      /* off: paused in «فضای من» */
     var now = Date.now() / 1000, st = A.st();
     CAL.forEach(function (e) {
       if (e.t < now - 120 || e.t > now + 3700) return;
@@ -888,7 +889,7 @@
     $$('[data-c]', box).forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-c'), i = st.ev.cur.indexOf(k); if (i >= 0) st.ev.cur.splice(i, 1); else st.ev.cur.push(k); b.classList.toggle('on'); A.save(); calList(box); A.cells().forEach(function (c) { c.ovl.update(); }); }; });
     var q = $('.pm-calq', box); q.value = calQ; q.oninput = function () { calQ = q.value; calList(box); };
     $$('[data-r]', box).forEach(function (b) { b.onclick = function () { calR = b.getAttribute('data-r'); $$('[data-r]', box).forEach(function (x) { x.classList.toggle('on', x === b); }); box._scrolled = false; calList(box); }; });
-    $('.pm-evall input', box).onchange = function () { EVA.all = this.checked; saveEVA(); if (EVA.all) { evPrime(); askNotify(); } calList(box); A.toast(T(EVA.all ? 'evAlertOn' : 'evAlertOff')); };
+    $('.pm-evall input', box).onchange = function () { EVA.all = this.checked; if (EVA.all) delete EVA.off; saveEVA(); if (EVA.all) { evPrime(); askNotify(); } calList(box); A.toast(T(EVA.all ? 'evAlertOn' : 'evAlertOff')); };
     $('.pm-evmin', box).onclick = function () { evMinMenu(this, box); };
     if (!CAL) { $('.pm-cl', box).innerHTML = '<p class="pm-empty">' + esc(T('loading')) + '</p>'; loadCal(); return; }
     calList(box);

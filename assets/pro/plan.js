@@ -116,6 +116,7 @@
         ex: /^[A-Za-z0-9 .-]{0,16}$/.test(p.ex || '') ? (p.ex || '') : '' };
       /* an ODM plan also keeps its entry ladder (entry = the average of a full fill, risk = the loss if every entry fills) */
       if (p.kind === 'odm') { q.kind = 'odm'; q.entries = Array.isArray(p.entries) ? p.entries.slice(0, 10).filter(function (e) { return e && isFinite(e.p) && isFinite(e.q); }).map(function (e) { return { p: +e.p, q: +e.q }; }) : []; }
+      if (p.mute === true) q.mute = true;                    /* switched off in «فضای من»'s alert center */
       if (q.status === 'closed') { q.closedAt = +p.closedAt || 0; if (isFinite(p.pnl)) q.pnl = +p.pnl; }
       return q;
     });
