@@ -74,7 +74,11 @@ ARCH = "https://data.binance.vision/data/futures/um/"
 LIST = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
 PERPS = ["BTC", "ETH", "SOL", "BNB", "XRP", "DOGE", "ADA", "LINK",
          "XAU", "XAG", "XPT", "XPD", "COPPER", "CL", "BZ", "NATGAS", "SPY", "QQQ",
-         "NVDA", "TSLA", "AAPL", "MSFT", "GOOGL", "AMZN", "META", "AMD", "NFLX", "COIN", "MSTR", "HOOD", "PLTR"]
+         "NVDA", "TSLA", "AAPL", "MSFT", "GOOGL", "AMZN", "META", "AMD", "NFLX", "COIN", "MSTR", "HOOD", "PLTR", "SKHYNIX", "SAMSUNG",
+         # the next most traded coins (a name the archive does not have is simply skipped)
+         "AVAX", "DOT", "TRX", "LTC", "NEAR", "SUI", "APT", "ARB", "OP", "UNI", "1000PEPE", "1000SHIB", "TON", "ATOM", "BCH", "ETC",
+         "FIL", "AAVE", "INJ", "HYPE", "WIF", "ENA", "TIA", "SEI", "RENDER", "FET", "TAO", "ONDO", "WLD", "1000BONK", "TRUMP",
+         "XLM", "HBAR", "ICP", "ZEC"]
 WEEK0 = 345600                                           # 1970-01-05, a Monday
 
 
