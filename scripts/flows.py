@@ -67,6 +67,17 @@ def get(path, params=None):
     return None
 
 
+def domstore():
+    """the dominance readings above are kept 30 days here; the store keeps their candles for good (charts on /market)"""
+    try:
+        import sys
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import domstore as D
+        D.main()
+    except Exception as e:  # noqa: BLE001
+        print("domstore: skipped:", e)
+
+
 def main():
     try:
         prev = json.load(open(OUT, encoding="utf-8"))
@@ -74,6 +85,7 @@ def main():
         prev = {}
     if prev.get("updated_at") and NOW - datetime.fromisoformat(prev["updated_at"]) < timedelta(minutes=55) and os.environ.get("FLOWS_FORCE") != "1":
         print("flows not due")
+        domstore()                                            # the dominance store keeps its own cadence
         return
     out = dict(prev)
     out["errors"] = {}
@@ -131,14 +143,7 @@ def main():
     print("sectors:", len(s), "| top:", [(r["short"], r["chg24"]) for r in s[:3]], "| bottom:", [(r["short"], r["chg24"]) for r in s[-3:]],
           "| dominance pts:", len(out.get("dominance") or []), "| countries:", len(out.get("exchanges") or []),
           "| unmapped:", [r["country"] for r in (out.get("exchanges") or []) if r["lat"] is None][:8], "| errors:", out["errors"])
-    # the dominance readings above are kept 30 days here; the store keeps their candles for good (charts on /market)
-    try:
-        import sys
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import domstore
-        domstore.main()
-    except Exception as e:  # noqa: BLE001
-        print("domstore: skipped:", e)
+    domstore()
 
 
 if __name__ == "__main__":
