@@ -18,7 +18,8 @@
     bbl: { d: 20, e: '(ta.sma(close, L) - 2 * ta.stdev(close, L))' },
     atrp: { d: 14, e: '(100 * ta.atr(L) / close)' }, roc: { d: 10, e: 'ta.roc(close, L)' },
     volx: { d: 20, e: '(volume / ta.sma(volume, L))' }, hh: { d: 20, e: 'ta.highest(high, L)[1]' }, ll: { d: 20, e: 'ta.lowest(low, L)[1]' },
-    stoch: { d: 14, e: 'ta.stoch(close, high, low, L)' }, cci: { d: 20, e: 'ta.cci(close, L)' }
+    stoch: { d: 14, e: 'ta.stoch(close, high, low, L)' }, cci: { d: 20, e: 'ta.cci(close, L)' },
+    rng: { d: 20, e: '((high - low) / ta.sma(high - low, L))' }, lvol: { d: 20, e: 'ta.lowest(volume, L)' }
   };
   var SRCK = Object.keys(SRC);
   /* how the two sides meet; rise / fall take a number of bars on the right */
@@ -121,7 +122,13 @@
     cross: { j: 'and', g: [{ j: 'and', c: [{ a: { s: 'ema', l: 9 }, op: 'xup', b: { t: 's', s: 'ema', l: 21 } }, { a: { s: 'volx', l: 20 }, op: 'gt', b: { t: 'n', v: 1.5 } }] }] },
     brk: { j: 'and', g: [{ j: 'and', c: [{ a: { s: 'close' }, op: 'gt', b: { t: 's', s: 'hh', l: 20 } }, { a: { s: 'volx', l: 20 }, op: 'gt', b: { t: 'n', v: 2 } }] }] },
     ext: { j: 'or', g: [{ j: 'and', c: [{ a: { s: 'close' }, op: 'gt', b: { t: 's', s: 'bbu', l: 20 } }] }, { j: 'and', c: [{ a: { s: 'close' }, op: 'lt', b: { t: 's', s: 'bbl', l: 20 } }] }] },
-    calm: { j: 'and', g: [{ j: 'and', c: [{ a: { s: 'macd' }, op: 'xup', b: { t: 's', s: 'macds' } }] }, { j: 'and', not: true, c: [{ a: { s: 'atrp', l: 14 }, op: 'gt', b: { t: 'n', v: 3 } }] }] }
+    calm: { j: 'and', g: [{ j: 'and', c: [{ a: { s: 'macd' }, op: 'xup', b: { t: 's', s: 'macds' } }] }, { j: 'and', not: true, c: [{ a: { s: 'atrp', l: 14 }, op: 'gt', b: { t: 'n', v: 3 } }] }] },
+    kvHigh: { j: 'and', g: [{ j: 'and', c: [{ a: { s: 'volx', l: 40 }, op: 'gt', b: { t: 'n', v: 1.8 } }, { a: { s: 'volx', l: 40 }, op: 'le', b: { t: 'n', v: 3 } }] }] },
+    kvUltra: { j: 'and', g: [{ j: 'and', c: [{ a: { s: 'volx', l: 40 }, op: 'gt', b: { t: 'n', v: 3 } }] }] },
+    kvEff: { j: 'and', g: [{ j: 'and', c: [{ a: { s: 'volx', l: 40 }, op: 'gt', b: { t: 'n', v: 1.8 } }, { a: { s: 'rng', l: 20 }, op: 'lt', b: { t: 'n', v: 0.7 } }] }] },
+    kvBc: { j: 'and', g: [{ j: 'and', c: [{ a: { s: 'volx', l: 40 }, op: 'gt', b: { t: 'n', v: 3 } }, { a: { s: 'rng', l: 20 }, op: 'gt', b: { t: 'n', v: 1.5 } }, { a: { s: 'close' }, op: 'gt', b: { t: 's', s: 'open' } }] }] },
+    kvSc: { j: 'and', g: [{ j: 'and', c: [{ a: { s: 'volx', l: 40 }, op: 'gt', b: { t: 'n', v: 3 } }, { a: { s: 'rng', l: 20 }, op: 'gt', b: { t: 'n', v: 1.5 } }, { a: { s: 'close' }, op: 'lt', b: { t: 's', s: 'open' } }] }] },
+    kvDry: { j: 'and', g: [{ j: 'and', c: [{ a: { s: 'volx', l: 40 }, op: 'lt', b: { t: 'n', v: 0.9 } }, { a: { s: 'volume' }, op: 'le', b: { t: 's', s: 'lvol', l: 20 } }] }] }
   };
   P.saPresets = PRESETS;
 
