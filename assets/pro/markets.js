@@ -311,7 +311,7 @@
     var hourly = this.inst.grp === 'crypto';
     if (tf.sec < (hourly ? 3600 : 86400) || (tf.sec < 86400 && tf.sec % 3600)) { this.state = 'error'; this.err = 'tf'; this.tell('state'); return; }
     gmFile(this.inst.base).then(function (r) {
-      if (self.dead) return; self.meta = { status: r.j.status, src: r.j.src, last_ok: r.j.last_ok };
+      if (self.dead) return; self.meta = { status: r.j.status, src: tf.sec < 86400 && r.j.hsrc ? r.j.hsrc : r.j.src, last_ok: r.j.last_ok };
       self.state = 'snap'; self.setBars(gmBars(r, tf)); self.tell('state');
       if (hourly && !self.poller) self.poller = setInterval(function () { if (!document.hidden && !self.dead) self.start(); }, 600000);
     }).catch(function () { if (self.dead || self.bars.length) return; self.state = 'error'; self.err = 'nodata'; self.tell('state'); });
