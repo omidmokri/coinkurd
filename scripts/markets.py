@@ -82,6 +82,33 @@ for _s, _n in [("AAPL", "Apple"), ("MSFT", "Microsoft"), ("NVDA", "Nvidia"), ("A
     INSTR[_s] = (N(_n, _n, _n, _n), "USD", "stock", 2, [("yahoo", _s, _n + " · Yahoo Finance")])
 
 
+# world indices, the volatility index, the 10-year yield and the main commodity futures (owner's request, 2026-12-05):
+# Yahoo is the only free, keyless source that answers for these from GitHub, so each carries one source, like the stocks
+for _k, _sym, _fa, _ckb, _ar, _en, _unit, _grp, _dec in [
+    ("VIX", "^VIX", "شاخص ترس وال‌استریت (VIX)", "پێوەری ترسی واڵ ستریت (VIX)", "مؤشر الخوف (VIX)", "Volatility index (VIX)", "pts", "index", 2),
+    ("RUT", "^RUT", "راسل ۲۰۰۰", "ڕاسڵ ٢٠٠٠", "راسل 2000", "Russell 2000", "pts", "index", 2),
+    ("IXIC", "^IXIC", "نزدک کامپوزیت", "نازداک کۆمپۆزیت", "ناسداك المركب", "Nasdaq Composite", "pts", "index", 2),
+    ("DAX", "^GDAXI", "داکس آلمان", "داکسی ئەڵمانیا", "داكس الألماني", "DAX (Germany)", "pts", "index", 2),
+    ("FTSE", "^FTSE", "فوتسی ۱۰۰ انگلیس", "فوتسی ١٠٠ی بەریتانیا", "فوتسي 100", "FTSE 100 (UK)", "pts", "index", 2),
+    ("CAC", "^FCHI", "کک ۴۰ فرانسه", "کاک ٤٠ی فەرەنسا", "كاك 40", "CAC 40 (France)", "pts", "index", 2),
+    ("STOXX", "^STOXX50E", "یورو استاکس ۵۰", "یۆرۆ ستۆکس ٥٠", "يورو ستوكس 50", "Euro Stoxx 50", "pts", "index", 2),
+    ("N225", "^N225", "نیکی ۲۲۵ ژاپن", "نیکەی ٢٢٥ی ژاپۆن", "نيكاي 225", "Nikkei 225 (Japan)", "pts", "index", 2),
+    ("HSI", "^HSI", "هنگ‌سنگ", "هانگ سێنگ", "هانغ سنغ", "Hang Seng (Hong Kong)", "pts", "index", 2),
+    ("SSEC", "000001.SS", "شاخص شانگهای", "پێوەری شانگهای", "مؤشر شنغهاي", "Shanghai Composite", "pts", "index", 2),
+    ("KOSPI", "^KS11", "کاسپی کره", "کۆسپی کۆریا", "كوسبي", "KOSPI (Korea)", "pts", "index", 2),
+    ("NIFTY", "^NSEI", "نیفتی ۵۰ هند", "نیفتی ٥٠ی هیند", "نيفتي 50", "Nifty 50 (India)", "pts", "index", 2),
+    ("TSX", "^GSPTSE", "شاخص تورنتو", "پێوەری تۆرۆنتۆ", "مؤشر تورنتو", "S&P/TSX (Canada)", "pts", "index", 2),
+    ("ASX", "^AXJO", "شاخص استرالیا (ASX 200)", "پێوەری ئوسترالیا (ASX 200)", "مؤشر أستراليا (ASX 200)", "S&P/ASX 200 (Australia)", "pts", "index", 2),
+    ("US10Y", "^TNX", "بازده اوراق ۱۰ ساله آمریکا", "قازانجی بۆندی ١٠ ساڵەی ئەمریکا", "عائد السندات الأمريكية 10 سنوات", "US 10-year yield", "%", "rate", 3),
+    ("OIL", "CL=F", "نفت وست تگزاس (WTI)", "نەوتی وێست تێکساس (WTI)", "نفط غرب تكساس (WTI)", "WTI crude oil", "USD/bbl", "commodity", 2),
+    ("BRENT", "BZ=F", "نفت برنت", "نەوتی برێنت", "نفط برنت", "Brent crude oil", "USD/bbl", "commodity", 2),
+    ("NATGAS", "NG=F", "گاز طبیعی", "گازی سروشتی", "الغاز الطبيعي", "Natural gas", "USD/MMBtu", "commodity", 3),
+    ("COPPER", "HG=F", "مس", "مس", "النحاس", "Copper", "USD/lb", "commodity", 4),
+    ("PLAT", "PL=F", "پلاتین", "پلاتین", "البلاتين", "Platinum", "USD/oz", "commodity", 2),
+]:
+    INSTR[_k] = (N(_fa, _ckb, _ar, _en), _unit, _grp, _dec, [("yahoo", _sym, _en + " · Yahoo Finance")])
+
+
 # ------------------------------------------------------------------ sources: each returns [[t, o, h, l, c, v], ...]
 def get(url, **kw):
     for i in range(3):                                     # a slow answer once is common; three tries, then give up
@@ -344,7 +371,8 @@ def main():
     idx_old = load(idx_path) or {}
     force = os.environ.get("MARKETS_FORCE") == "1"
     only = [x for x in os.environ.get("MARKETS_ONLY", "").split(",") if x]
-    if not force and not only and idx_old.get("updated_at"):
+    known = {x.get("id") for x in idx_old.get("items", []) if isinstance(x, dict)}
+    if not force and not only and idx_old.get("updated_at") and all(k in known for k in INSTR):   # a newly listed market is fetched at once
         try:
             age = NOW.timestamp() - datetime.fromisoformat(idx_old["updated_at"]).timestamp()
             if age < EVERY:
@@ -356,7 +384,7 @@ def main():
     def save_index(done=False):                          # a run cut off half way keeps the old time, so the next run carries on
         idx = {"updated_at": NOW.isoformat(timespec="seconds") if done else idx_old.get("updated_at"), "tf": "1d",
                "note": "One source per file; never stitched. status: ok, stale (old file kept), unavailable.",
-               "items": [items[k] for k in INSTR if k in items]}
+               "items": [items[k] for k in INSTR if k in items] + [v for k, v in items.items() if k not in INSTR and v.get("by")]}
         with open(idx_path, "w", encoding="utf-8") as f:
             json.dump(idx, f, ensure_ascii=False, indent=0, separators=(",", ":"))
 

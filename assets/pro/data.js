@@ -67,7 +67,7 @@
   /* one cheap probe per host, remembered for an hour (below). The exchanges a visitor can pick are probed the same
      way: Coinbase and Kraken answer nothing at all on some networks, and without this a visitor who picks one waits
      out the whole timeout on every chart before seeing an error. */
-  var RPROBE = { binance: API + 'ping', okx: 'https://www.okx.com/api/v5/public/time',
+  var RPROBE = { binance: API + 'ping', binancef: 'https://fapi.binance.com/fapi/v1/ping', okx: 'https://www.okx.com/api/v5/public/time',
     coinbase: 'https://api.exchange.coinbase.com/time', bybit: 'https://api.bybit.com/v5/market/time', kraken: 'https://api.kraken.com/0/public/Time' };
   try {
     var _r = JSON.parse(localStorage.getItem(RKEY) || '{}');
