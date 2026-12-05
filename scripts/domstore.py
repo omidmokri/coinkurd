@@ -62,6 +62,24 @@ COINS = {
 for _id, (_k, _cg, _n) in COINS.items():
     SERIES[_id] = (_n, "%", 3, (lambda k: lambda p: (p.get("d") or {}).get(k) or 0)(_k))
 CLABEL = "CoinGecko: the coin's market value / the total recorded by entekhab.net"
+CLABEL2 = "CoinGecko (the coin's market value) / the rebuilt total market value"
+
+# ---------------------------------------------------------------------------------------------------------------- the
+# daily history, back to December 2022. The site's own readings only go back to the day it started recording, so the
+# daily candles are rebuilt from three free sources that need no key, each giving one real series:
+#   bitcoin-data.com  Bitcoin's dominance, one value a day since 2022-12-06 (this is the measured series, not computed)
+#   Coin Metrics Community API  each coin's market value (price x supply), one value a day
+#   DefiLlama  the stablecoins' total market value, one value a day
+# Everything else is arithmetic on those three, never a guess:
+#   total market value = Bitcoin's market value / its dominance;  a coin's dominance = its market value / that total;
+#   the altcoins' share = 100 - Bitcoin - Ether - stablecoins.
+# Each run checks the rebuilt series against the site's own readings of the same days and prints how far apart they are.
+DOM_URL = "https://bitcoin-data.com/v1/bitcoin-dominance"
+CM_URL = "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics"
+LL_URL = "https://stablecoins.llama.fi/stablecoincharts/all"
+DLABEL = "bitcoin-data.com (dominance) · Coin Metrics Community (market value) · DefiLlama (stablecoins)"
+DVER = 2                                                 # bump to rebuild every stored daily series from scratch
+CM_ASSETS = {"BTCD": "btc", "ETHD": "eth", "USDTD": "usdt", "USDCD": "usdc", "XRPD": "xrp", "DOGED": "doge"}
 
 # crypto indices that have a free, keyless history: one value a day, kept here for good
 #   FNG     Fear & Greed (alternative.me, daily since 2018)
@@ -132,25 +150,21 @@ def _ts(x):
         return int(datetime.fromisoformat(str(x).replace("Z", "+00:00")).timestamp())
 
 
-def backfill(key, pts):
-    """the coin's share in the hours the site recorded a total but not yet the coin: its market value / that total"""
+def cg_fill(key, total):
+    """a coin Coin Metrics does not carry: its market value from CoinGecko (a year, free and keyless) over the
+    rebuilt total. One call per coin, and a failure only means this coin keeps what it already had."""
     import time
-    k, cg, _ = COINS[key]
-    caps = sorted((_ts(t), float(v)) for t, v in _json("https://api.coingecko.com/api/v3/coins/%s/market_chart" % cg,
-                                                       {"vs_currency": "usd", "days": 30})["market_caps"] if v)
+    cg = COINS[key][1]
+    caps = _json("https://api.coingecko.com/api/v3/coins/%s/market_chart" % cg, {"vs_currency": "usd", "days": 365, "interval": "daily"})["market_caps"]
     time.sleep(4)                                            # CoinGecko's free limit
-    out, j = [], 0
-    for p in pts:
-        if (p.get("d") or {}).get(k):
-            continue                                         # recorded directly: nothing to work out
-        while j + 1 < len(caps) and abs(caps[j + 1][0] - p["t"]) <= abs(caps[j][0] - p["t"]):
-            j += 1
-        if caps and abs(caps[j][0] - p["t"]) <= 2700:
-            pct = caps[j][1] / p["mcap"] * 100
+    out = {}
+    for t, v in caps:
+        day = _day(t)
+        tot = total.get(day)
+        if day and tot and v:
+            pct = float(v) / (tot * 1e9) * 100
             if 0 < pct < 60:
-                q = dict(p)
-                q["d"] = {k: pct}
-                out.append(q)
+                out[day] = pct
     return out
 
 
@@ -208,6 +222,88 @@ def run_daily(items, now):
                           "close_only": True, "sources": 1, "working": 1 if status == "ok" else 0})
 
 
+def _day(x):
+    """a day's start (UTC) from seconds or an ISO string"""
+    t = _ts(x)
+    return t - t % 86400 if t else None
+
+
+def daily_sources():
+    """the three series, each as {day: value}: Bitcoin's dominance, the market value of a few coins, stablecoins"""
+    dom = {}
+    for r in _json(DOM_URL):                                 # a failure here stops the rebuild: nothing else is usable
+        t, v = _day(r.get("unixTs") or r.get("d")), float(r.get("bitcoinDominance") or 0)
+        if t and 5 < v < 95:
+            dom[t] = v
+    if len(dom) < 100:
+        raise ValueError("only %d dominance points" % len(dom))
+    start = datetime.fromtimestamp(min(dom) - 86400, timezone.utc).strftime("%Y-%m-%d")
+    cap = {}
+    for r in _json(CM_URL, {"assets": ",".join(sorted(set(CM_ASSETS.values()))), "metrics": "CapMrktCurUSD",
+                            "frequency": "1d", "start_time": start, "page_size": 10000}).get("data") or []:
+        t, v = _day(r.get("time")), float(r.get("CapMrktCurUSD") or 0)
+        if t and v > 0:
+            cap.setdefault(str(r.get("asset")), {})[t] = v
+    if not cap.get("btc"):
+        raise ValueError("no market value for bitcoin")
+    stable = {}
+    for r in _json(LL_URL):
+        t, c = _day(r.get("date")), r.get("totalCirculatingUSD")
+        if t and isinstance(c, dict):
+            v = sum(float(x) for x in c.values() if isinstance(x, (int, float)))
+            if v > 0:
+                stable[t] = v
+    return dom, cap, stable
+
+
+def derive(dom, cap, stable):
+    """{series: {day: value}} — the dominance as measured, everything else worked out from the three series"""
+    out = {}
+    btc = cap.get("btc") or {}
+    for t, d in dom.items():
+        b = btc.get(t)
+        if not b:
+            continue
+        total = b / (d / 100.0)
+        e = (cap.get("eth") or {}).get(t)
+        st = stable.get(t)
+        put = lambda k, v: out.setdefault(k, {}).__setitem__(t, v)  # noqa: E731
+        put("BTCD", d)
+        put("TOTAL", total / 1e9)
+        put("TOTAL2", (total - b) / 1e9)
+        if e:
+            put("ETHD", e / total * 100)
+            put("TOTAL3", (total - b - e) / 1e9)
+        if st:
+            put("STBD", st / total * 100)
+        if e and st:
+            rest = 100 - d - e / total * 100 - st / total * 100
+            if rest > 0:
+                put("OTHD", rest)
+        for key, asset in CM_ASSETS.items():
+            if key in ("BTCD", "ETHD"):
+                continue
+            m = (cap.get(asset) or {}).get(t)
+            if m:
+                put(key, m / total * 100)
+    return out
+
+
+def check(key, days, pts, fn):
+    """how far the rebuilt days sit from the site's own readings of those same days (the last reading of each day)"""
+    mine = {}
+    for p in pts:
+        v = fn(p)
+        if v and v == v:
+            mine[p["t"] - p["t"] % 86400] = v
+    gap = sorted(abs(days[t] - mine[t]) for t in days if t in mine and mine[t])
+    rel = sorted(abs(days[t] - mine[t]) / mine[t] * 100 for t in days if t in mine and mine[t])
+    if not gap:
+        return ""
+    mid = len(gap) // 2
+    return " | %s: %d shared days, typical gap %.3f (%.2f%%), worst %.3f" % (key, len(gap), gap[mid], rel[mid], gap[-1])
+
+
 def merge(old, new):
     """stored candles before the first rebuilt one stay exactly as they are; from there on the rebuilt ones are used.
     A rebuilt candle never loses what the stored one had already seen (its open, and a wider high and low)"""
@@ -234,32 +330,50 @@ def main():
     idx = load(idx_path, {}) or {}
     items = [x for x in idx.get("items", []) if isinstance(x, dict) and x.get("id") not in SERIES and x.get("id") not in DAILY]
     fresh = now.timestamp() - pts[-1]["t"] < 6 * 3600
+    try:
+        built = derive(*daily_sources())
+        print("domstore: rebuilt %d daily series, %d days" % (len(built), max(len(v) for v in built.values())))
+    except Exception as e:  # noqa: BLE001  the rebuild is never allowed to lose what is already stored
+        built = {}
+        print("domstore: daily rebuild skipped: %s" % str(e)[:160])
     for key, (name, unit, dec, fn) in SERIES.items():
         path = os.path.join(OUT, key + ".json")
         old = load(path, {}) or {}
-        use, label = pts, LABEL
-        if key in COINS:
-            label = CLABEL
-            if len(old.get("bars") or []) < 5 and not old.get("filled"):
-                try:                                         # once: the 30 days recorded before the coin's own share was
-                    use = sorted(backfill(key, pts) + pts, key=lambda p: p["t"])
-                    old["filled"] = True
-                except Exception as e:  # noqa: BLE001
-                    print("domstore: %s backfill: %s" % (key, str(e)[:120]))
-        daily = merge(old.get("bars"), candles(use, fn, 86400, dec))
-        hourly = merge(old.get("hbars"), candles(use, fn, 3600, dec))[-KEEP_H:]
+        use, label = pts, CLABEL if key in COINS else LABEL
+        # the hourly candles are the site's own readings and nothing else (an older build mixed a computed fill in
+        # here; those hours are dropped once, so the hourly series matches the source it names)
+        hourly = merge(None if old.get("filled") else old.get("hbars"), candles(use, fn, 3600, dec))[-KEEP_H:]
+        # the daily candles: one value a day from the three sources above, kept apart from the hourly readings so that
+        # each timeframe has one source of its own and nothing is stitched together
+        days, dsrc, note, own = built.get(key), old.get("dsrc"), "", key not in COINS or key in CM_ASSETS
+        if days is None and key in COINS and built.get("TOTAL"):
+            try:
+                days = cg_fill(key, built["TOTAL"]) or None
+            except Exception as e:  # noqa: BLE001
+                print("domstore: %s: %s" % (key, str(e)[:120]))
+        if days:
+            k = 10 ** dec
+            rows = [[t, round(days[t] * k) / k] for t in sorted(days)]
+            fresh_daily = merge(None if dsrc != DVER else old.get("bars"), [[t, v, v, v, v, 0] for t, v in rows])
+            note = check(key, days, use, fn)
+            daily, dsrc = fresh_daily, DVER
+        else:
+            daily = merge(old.get("bars"), candles(use, fn, 86400, dec)) if dsrc != DVER else old.get("bars") or []
         if not daily or not hourly:
             continue                                         # no reading of this coin yet
+        if note:
+            print("domstore:%s" % note)
         o = {"id": key, "name": name, "unit": unit, "group": "crypto", "tf": "1d", "by": "domstore",
              "checked_at": now.isoformat(timespec="seconds"), "status": "ok" if fresh else "stale",
-             "src": {"id": "coingecko", "sym": "global", "label": label}, "filled": bool(old.get("filled")),
+             "src": {"id": "derived", "sym": key, "label": (DLABEL if own else CLABEL2) if dsrc == DVER else label}, "filled": False,
+             "hsrc": {"id": "coingecko", "sym": "global", "label": label}, "dsrc": dsrc,
              "last_ok": datetime.fromtimestamp(pts[-1]["t"], timezone.utc).isoformat(timespec="seconds"),
-             "close_only": False, "live": True, "bars": daily, "hbars": hourly}
+             "close_only": dsrc == DVER, "live": True, "bars": daily, "hbars": hourly}
         with open(path, "w", encoding="utf-8") as f:
             json.dump(o, f, ensure_ascii=False, separators=(",", ":"))
         # the list price: the latest reading against the reading a day before it (not yesterday's close)
         day_ago = [r for r in hourly if r[0] <= hourly[-1][0] - 86400]
-        items.append({"id": key, "name": name, "unit": unit, "group": "crypto", "by": "domstore", "status": o["status"], "src": label,
+        items.append({"id": key, "name": name, "unit": unit, "group": "crypto", "by": "domstore", "status": o["status"], "src": o["src"]["label"],
                       "n": len(daily), "from": daily[0][0], "last": [hourly[-1][0], hourly[-1][4]],
                       "prev": day_ago[-1][4] if day_ago else (daily[-2][4] if len(daily) > 1 else None),
                       "close_only": False, "sources": 1, "working": 1})

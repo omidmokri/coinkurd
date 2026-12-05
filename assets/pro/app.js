@@ -590,11 +590,20 @@
   };
   Cell.prototype.prec = function () { var b = this.bars[this.bars.length - 1]; return P.precFor ? P.precFor(this.cfg.sym, b ? b.c : 1) : P.prec(b ? b.c : 1); };
   Cell.prototype.fmt = function (p) { return P.fmt(p, this.prec()); };
+  /* a series that carries only closing prices (the rebuilt dominance history, an index kept as daily closes) has no
+     body and no wick to draw: it is shown as a line whatever candle type is chosen, and the choice itself is kept */
+  var SOLID = { candle: 1, bars: 1, heikin: 1, volcandle: 1, highlow: 1, renko: 1, kagi: 1, pnf: 1, lbreak: 1, hlcarea: 1 };
+  Cell.prototype.closeOnly = function () {
+    var b = this.bars, n = b.length; if (n < 6) return false;
+    for (var i = Math.max(0, n - 60); i < n; i++) { var x = b[i]; if (x.o !== x.c || x.h !== x.c || x.l !== x.c) return false; }
+    return true;
+  };
   Cell.prototype.makeMain = function () {
     var c = this.cfg, ch = this.chart, t = c.type, L = st.look, UP = L.up, DN = L.dn, BU = L.bcol || UP, BD = L.bcol || DN, WU = L.wcol || UP, WD = L.wcol || DN, s;
     if (this.drawer) { this.drawer.destroy(); this.drawer = null; }
     if (this.mk) { try { this.mk.detach(); } catch (e) { } this.mk = null; }
     if (this.main) { try { ch.removeSeries(this.main); } catch (e) { } }
+    this._flat = this.closeOnly(); if (this._flat && SOLID[t]) t = 'line';
     if (t === 'bars') s = ch.addSeries(LW.BarSeries, { upColor: UP, downColor: DN, thinBars: false });
     else if (t === 'line' || t === 'linemk' || t === 'step') s = ch.addSeries(LW.LineSeries, { color: L.line, lineWidth: L.lw, pointMarkersVisible: t === 'linemk', pointMarkersRadius: 2.5, lineType: t === 'step' ? 1 : 0 });
     else if (t === 'area') s = ch.addSeries(LW.AreaSeries, { lineColor: L.line, topColor: rgba(L.line, 0.32), bottomColor: rgba(L.line, 0.02), lineWidth: L.lw });
@@ -648,7 +657,9 @@
     if (this.replay) { if (what === 'state') this.legend(); return; }
     if (what === 'reset' || what === 'more') {
       var ts = this.chart.timeScale(), r = ts.getVisibleLogicalRange(), had = this.bars.length, n0 = this.disp.length;
-      this.bars = F.bars.slice(); if (what === 'reset') this.boxAuto = null; this.applyPrec(); this.render();
+      this.bars = F.bars.slice(); if (what === 'reset') this.boxAuto = null;
+      if (this._flat !== this.closeOnly()) this.makeMain();
+      this.applyPrec(); this.render();
       /* older history arrived: keep the same items in view (bricks/columns are counted, not bars) */
       if (what === 'more' && r && x > 0) { var dx = this.xform() ? this.disp.length - n0 : x; if (dx > 0) ts.setVisibleLogicalRange({ from: r.from + dx, to: r.to + dx }); }
       else if (!had) { this.fit(); }
