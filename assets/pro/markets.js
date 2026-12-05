@@ -58,7 +58,7 @@
   var IR = {}; CAT.forEach(function (r) { IR[r[0]] = { key: r[0], g: r[1], grp: r[2], icon: r[3], div: r[4], daily: !!r[5], n: r[6] }; });
   var TMN = N('تومان', 'تمەن', 'تومان', 'IRT');
 
-  P.SYM_RE = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1)?|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6}|GM_[A-Z]{2,6})$/;
+  P.SYM_RE = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1|_PERP)?|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6}|GM_[A-Z][A-Z0-9]{1,5})$/;
   /* world indices and US stocks: daily bars the site keeps itself (data/markets, scripts/markets.py: free sources, one source per
      file, never stitched, and marked stale or unavailable honestly). Closed days only, no live price */
   var GM = {
@@ -67,9 +67,31 @@
     AAPL: [N('اپل', 'ئەپڵ', 'آبل', 'Apple'), 'stock'], MSFT: [N('مایکروسافت', 'مایکرۆسۆفت', 'مايكروسوفت', 'Microsoft'), 'stock'],
     NVDA: [N('انویدیا', 'ئێنڤیدیا', 'إنفيديا', 'Nvidia'), 'stock'], AMZN: [N('آمازون', 'ئەمازۆن', 'أمازون', 'Amazon'), 'stock'],
     GOOGL: [N('آلفابت (گوگل)', 'ئەلفابێت (گووگڵ)', 'ألفابت (غوغل)', 'Alphabet (Google)'), 'stock'], META: [N('متا', 'مێتا', 'ميتا', 'Meta'), 'stock'],
-    TSLA: [N('تسلا', 'تێسلا', 'تسلا', 'Tesla'), 'stock']
+    TSLA: [N('تسلا', 'تێسلا', 'تسلا', 'Tesla'), 'stock'],
+    /* more of the world (scripts/markets.py): name, group, flag */
+    VIX: [N('شاخص ترس وال‌استریت (VIX)', 'پێوەری ترسی واڵ ستریت (VIX)', 'مؤشر الخوف (VIX)', 'Volatility index (VIX)'), 'index'],
+    RUT: [N('راسل ۲۰۰۰', 'ڕاسڵ ٢٠٠٠', 'راسل 2000', 'Russell 2000'), 'index'], IXIC: [N('نزدک کامپوزیت', 'نازداک کۆمپۆزیت', 'ناسداك المركب', 'Nasdaq Composite'), 'index'],
+    DAX: [N('داکس آلمان', 'داکسی ئەڵمانیا', 'داكس الألماني', 'DAX (Germany)'), 'index', 'de'], FTSE: [N('فوتسی ۱۰۰ انگلیس', 'فوتسی ١٠٠ی بەریتانیا', 'فوتسي 100', 'FTSE 100 (UK)'), 'index', 'gb'],
+    CAC: [N('کک ۴۰ فرانسه', 'کاک ٤٠ی فەرەنسا', 'كاك 40', 'CAC 40 (France)'), 'index', 'fr'], STOXX: [N('یورو استاکس ۵۰', 'یۆرۆ ستۆکس ٥٠', 'يورو ستوكس 50', 'Euro Stoxx 50'), 'index', 'eu'],
+    N225: [N('نیکی ۲۲۵ ژاپن', 'نیکەی ٢٢٥ی ژاپۆن', 'نيكاي 225', 'Nikkei 225 (Japan)'), 'index', 'jp'], HSI: [N('هنگ‌سنگ', 'هانگ سێنگ', 'هانغ سنغ', 'Hang Seng (Hong Kong)'), 'index', 'hk'],
+    SSEC: [N('شاخص شانگهای', 'پێوەری شانگهای', 'مؤشر شنغهاي', 'Shanghai Composite'), 'index', 'cn'], KOSPI: [N('کاسپی کره', 'کۆسپی کۆریا', 'كوسبي', 'KOSPI (Korea)'), 'index', 'kr'],
+    NIFTY: [N('نیفتی ۵۰ هند', 'نیفتی ٥٠ی هیند', 'نيفتي 50', 'Nifty 50 (India)'), 'index', 'in'], TSX: [N('شاخص تورنتو', 'پێوەری تۆرۆنتۆ', 'مؤشر تورنتو', 'S&P/TSX (Canada)'), 'index', 'ca'],
+    ASX: [N('شاخص استرالیا (ASX 200)', 'پێوەری ئوسترالیا (ASX 200)', 'مؤشر أستراليا (ASX 200)', 'S&P/ASX 200 (Australia)'), 'index', 'au'],
+    US10Y: [N('بازده اوراق ۱۰ ساله آمریکا', 'قازانجی بۆندی ١٠ ساڵەی ئەمریکا', 'عائد السندات الأمريكية 10 سنوات', 'US 10-year yield'), 'rate'],
+    OIL: [N('نفت وست تگزاس (WTI)', 'نەوتی وێست تێکساس (WTI)', 'نفط غرب تكساس (WTI)', 'WTI crude oil'), 'commodity'], BRENT: [N('نفت برنت', 'نەوتی برێنت', 'نفط برنت', 'Brent crude oil'), 'commodity', 'gb'],
+    NATGAS: [N('گاز طبیعی', 'گازی سروشتی', 'الغاز الطبيعي', 'Natural gas'), 'commodity'], COPPER: [N('مس', 'مس', 'النحاس', 'Copper'), 'commodity'],
+    PLAT: [N('پلاتین', 'پلاتین', 'البلاتين', 'Platinum'), 'commodity'],
+    /* crypto dominance and total market value: the site's own record (scripts/domstore.py), hourly and daily */
+    BTCD: [N('دامیننس بیت‌کوین', 'دۆمینانسی بیتکۆین', 'هيمنة بيتكوين', 'Bitcoin dominance'), 'crypto', 'c:BTC'], ETHD: [N('دامیننس اتریوم', 'دۆمینانسی ئیسیریۆم', 'هيمنة إيثريوم', 'Ether dominance'), 'crypto', 'c:ETH'],
+    STBD: [N('دامیننس استیبل‌کوین‌ها', 'دۆمینانسی ستەیبڵکۆینەکان', 'هيمنة العملات المستقرة', 'Stablecoin dominance'), 'crypto', 'c:USDT'],
+    OTHD: [N('دامیننس آلت‌کوین‌ها', 'دۆمینانسی ئاڵتکۆینەکان', 'هيمنة العملات البديلة', 'Altcoin dominance'), 'crypto', 'c:SOL'],
+    TOTAL: [N('ارزش کل بازار کریپتو', 'کۆی بەهای بازاڕی کریپتۆ', 'القيمة السوقية الكلية للكريبتو', 'Total crypto market cap'), 'crypto', 'c:BTC'],
+    TOTAL2: [N('ارزش بازار بدون بیت‌کوین', 'بەهای بازاڕ بێ بیتکۆین', 'القيمة السوقية دون بيتكوين', 'Market cap without Bitcoin'), 'crypto', 'c:ETH'],
+    TOTAL3: [N('ارزش بازار بدون بیت‌کوین و اتریوم', 'بەهای بازاڕ بێ بیتکۆین و ئیسیریۆم', 'القيمة السوقية دون بيتكوين وإيثريوم', 'Market cap without Bitcoin and Ether'), 'crypto', 'c:SOL']
   };
-  P.gmList = function () { return Object.keys(GM).map(function (k) { return 'GM_' + k; }); };      /* Binance has one-letter coins too: S, W, T, A… */
+  function gmLogo(g) { var f = g[2] || 'us'; return f.indexOf('c:') === 0 ? '/data/logos/' + f.slice(2) + '.png' : '/assets/pro/flags/' + f + '.svg'; }
+  P.domList = function () { return Object.keys(GM).filter(function (k) { return GM[k][1] === 'crypto'; }).map(function (k) { return 'GM_' + k; }); };
+  P.gmList = function () { return Object.keys(GM).filter(function (k) { return GM[k][1] !== 'crypto'; }).map(function (k) { return 'GM_' + k; }); };      /* Binance has one-letter coins too: S, W, T, A… */
   function lang() { var A = P.app; return A && A.LANG ? A.LANG() : 'fa'; }
   function iconUrl(ic) { var k = ic.slice(2); return ic[0] === 'f' ? '/assets/pro/flags/' + k + '.svg' : ic[0] === 'i' ? '/assets/pro/ic/' + k + '.svg' : '/data/logos/' + k + '.png'; }
 
@@ -81,7 +103,7 @@
       return { sym: sym, kind: 'ir', base: c.key, quote: c.div === 1 ? 'USD' : 'IRT', name: c.n, logo: iconUrl(c.icon), coin: c.icon[0] === 'c' ? c.icon.slice(2) : null,
         src: 'tgju', minSec: c.daily ? 86400 : 300, grade: c.g, div: c.div, grp: c.grp };
     }
-    if (sym.indexOf('GM_') === 0) { var gk = sym.slice(3), gm = GM[gk]; if (!gm) return null; return { sym: sym, kind: 'gm', base: gk, quote: 'USD', name: gm[0], logo: '/assets/pro/flags/us.svg', coin: null, src: 'site', minSec: 86400, grp: gm[1] }; }
+    if (sym.indexOf('GM_') === 0) { var gk = sym.slice(3), gm = GM[gk]; if (!gm) return null; return { sym: sym, kind: 'gm', base: gk, quote: 'USD', unit: gm[1] === 'crypto' ? (/D$/.test(gk) ? '%' : 'B$') : '', name: gm[0], logo: gmLogo(gm), coin: null, src: 'site', minSec: gm[1] === 'crypto' ? 3600 : 86400, grp: gm[1], dom: gm[1] === 'crypto' }; }
     if (/_F1$/.test(sym)) { var fb = sym.slice(0, -3); if (!FUTC[fb]) return null; return { sym: sym, kind: 'fut', base: fb, quote: 'USD', name: FUTC[fb], logo: '/data/logos/' + fb + '.png', coin: fb, src: 'Bybit', minSec: 60 }; }
     if (/_IRT$/.test(sym)) { var b = sym.slice(0, -4); return { sym: sym, kind: 'irt', base: b, quote: 'IRT', logo: '/data/logos/' + b + '.png', coin: b, src: 'Binance × tgju', minSec: 1 }; }
     var xm = /^FX_([A-Z]{3})([A-Z]{3})$/.exec(sym);
@@ -110,6 +132,7 @@
   P.quoteOf = function (sym) { var i = P.inst(sym); return i ? i.quote : 'USDT'; };
   P.precFor = function (sym, p) {
     var i = P.inst(sym);
+    if (i && i.kind === 'gm' && i.grp === 'crypto') return 2;
     if (i && (i.kind === 'fiat' || i.kind === 'fxr' || i.kind === 'fx2') && P.fx) return P.fx.prec(i.quote, p);
     return P.isToman(sym) && Math.abs(p) >= 1000 ? 0 : P.prec(p);
   };
@@ -268,18 +291,25 @@
 
   /* ---------------------------------------------------------------- GM_<ID>: the site's own daily file */
   function gmFile(id) { return P.getJSON('/data/markets/' + id + '.json?v=' + Math.floor(Date.now() / 6e5), 20000).then(function (j) {
-    var b = (j && j.bars || []).map(function (r) { return { t: r[0], o: r[1], h: r[2], l: r[3], c: r[4], v: r[5] || 0 }; }); if (!b.length) throw new Error('nodata'); return { j: j, b: b }; }); }
+    var mp = function (r) { return { t: r[0], o: r[1], h: r[2], l: r[3], c: r[4], v: r[5] || 0 }; }, b = (j && j.bars || []).map(mp); if (!b.length) throw new Error('nodata'); return { j: j, b: b, hb: (j.hbars || []).map(mp) }; }); }
+  /* candles of a GM file for a timeframe: days (and weeks, months) from the daily candles; hours from the hourly ones a file may carry */
+  function gmBars(r, tf) {
+    if (tf.sec < 86400) return tf.sec === 3600 ? r.hb : P.aggregate(r.hb, { sec: tf.sec, ratio: tf.sec / 3600 });
+    return tf.u === 'M' || tf.u === 'w' ? roll(r.b, tf) : tf.sec === 86400 ? r.b : P.aggregate(r.b, tf);
+  }
   function GmFeed(sym, tf) { Base.call(this, sym, tf); this.inst = P.inst(sym); this.src = 'site'; }
   GmFeed.prototype = Object.create(Base.prototype);
   GmFeed.prototype.start = function () {
     var self = this, tf = this.tf; this.state = 'load'; this.tell('state');
-    if (tf.sec < 86400) { this.state = 'error'; this.err = 'tf'; this.tell('state'); return; }
+    var hourly = this.inst.grp === 'crypto';
+    if (tf.sec < (hourly ? 3600 : 86400) || (tf.sec < 86400 && tf.sec % 3600)) { this.state = 'error'; this.err = 'tf'; this.tell('state'); return; }
     gmFile(this.inst.base).then(function (r) {
       if (self.dead) return; self.meta = { status: r.j.status, src: r.j.src, last_ok: r.j.last_ok };
-      self.state = 'snap'; self.setBars(tf.u === 'M' || tf.u === 'w' ? roll(r.b, tf) : tf.sec === 86400 ? r.b : P.aggregate(r.b, tf)); self.tell('state');
-    }).catch(function () { if (self.dead) return; self.state = 'error'; self.err = 'nodata'; self.tell('state'); });
+      self.state = 'snap'; self.setBars(gmBars(r, tf)); self.tell('state');
+      if (hourly && !self.poller) self.poller = setInterval(function () { if (!document.hidden && !self.dead) self.start(); }, 600000);
+    }).catch(function () { if (self.dead || self.bars.length) return; self.state = 'error'; self.err = 'nodata'; self.tell('state'); });
   };
-  GmFeed.prototype.stop = function () { this.dead = true; delete FEEDS[this.key]; };
+  GmFeed.prototype.stop = function () { this.dead = true; clearInterval(this.poller); delete FEEDS[this.key]; };
 
   /* ---------------------------------------------------------------- tether's toman rate: daily closes + today's live price */
   var RATE = { pts: null, live: null, ready: null, users: 0, poller: null, subs: [] };
@@ -647,7 +677,7 @@
     if (I.kind === 'irt' || I.kind === 'fiat') { var R = quoteRate(I.quote); return Promise.all([R.load(), histUsdt(I.base, tfId, startMs, endMs)]).then(function (r) { return r[1].map(function (b) { return conv(b, tf.sec, R); }).filter(Boolean); }); }
     if (I.kind === 'fxr') { var X = P.fx.rate(I.quote); return X.load().then(function () { return rateBars(X, tf).filter(function (b) { return b.t * 1000 >= startMs && b.t * 1000 <= endMs; }); }); }
     if (I.kind === 'fut') return futHist(I, tfId, startMs, endMs);
-    if (I.kind === 'gm') { if (tf.sec < 86400) return Promise.reject(new Error('tf')); return gmFile(I.base).then(function (r) { var b = r.b.filter(function (x) { return x.t * 1000 >= startMs && x.t * 1000 <= endMs; }); return tf.u === 'M' || tf.u === 'w' ? roll(b, tf) : tf.sec === 86400 ? b : P.aggregate(b, tf); }); }
+    if (I.kind === 'gm') { if (tf.sec < (I.grp === 'crypto' ? 3600 : 86400) || (tf.sec < 86400 && tf.sec % 3600)) return Promise.reject(new Error('tf')); return gmFile(I.base).then(function (r) { var f = function (x) { return x.t * 1000 >= startMs && x.t * 1000 <= endMs; }; return gmBars({ b: r.b.filter(f), hb: r.hb.filter(f) }, tf); }); }
     var nr = tgRes(tf); if (!nr) return Promise.reject(new Error('tf'));
     return tgHist(I.grade, nr[1]).then(function (j) {
       var base = []; for (var i = 0; i < j.t.length; i++) if (j.c[i] > 0 && j.t[i] * 1000 >= startMs && j.t[i] * 1000 <= endMs) base.push({ t: j.t[i], o: j.o[i] / I.div, h: j.h[i] / I.div, l: j.l[i] / I.div, c: j.c[i] / I.div, v: 0 });
@@ -713,7 +743,7 @@
     });
   }
   /* list prices of GM_ symbols: the last two closes in the site's index (a closed day, never a live price) */
-  var GMW = [];
+  var GMW = [], GMP = null;
   function gmPrices() {
     if (!GMW.length) return;
     P.getJSON('/data/markets/index.json?v=' + Math.floor(Date.now() / 6e5), 15000).then(function (j) {
@@ -724,7 +754,7 @@
   P.tickers.watch = function (syms) {
     var c = {}, ir = [], irt = [], fut = [], gm = [];
     syms.forEach(function (s) { var I = P.inst(s); if (!I) return; if (I.kind === 'gm') gm.push(s); else if (I.kind === 'ir') ir.push(s); else if (I.kind === 'fut') fut.push(s); else if (I.kind === 'fxr') irt.push(s); else { c[I.base] = 1; if (I.kind === 'irt' || I.kind === 'fiat') irt.push(s); } });
-    GMW = gm; if (gm.length) gmPrices();
+    GMW = gm; clearInterval(GMP); GMP = null; if (gm.length) { gmPrices(); GMP = setInterval(function () { if (!document.hidden) gmPrices(); }, 600000); }
     FUTW = fut; clearInterval(FUTP); FUTP = null; if (fut.length) { futPrices(); FUTP = setInterval(futPrices, P.saver ? 120000 : 15000); }
     watchUsdt(Object.keys(c));
     IRW = ir; IRTW = irt; locQuotes(irt);
@@ -737,7 +767,7 @@
   P.markets = function () {
     return Promise.all([P.universe(), P.logos()]).then(function (r) {
       var u = r[0] || [], q = P.fx ? P.fx.cur() : 'IRT', loc = q === 'IRT' || q === 'USD' ? [] : (q = P.fx.sq(q), ['USDT_' + q].concat(u.map(function (s) { return s + '_' + q; })));
-      return { usdt: u, irt: u.map(function (s) { return s + '_IRT'; }), ir: P.irList(), fut: Object.keys(FUTC).map(function (b) { return b + '_F1'; }), loc: loc, cur: q, fx2: P.fxPairs(), gm: P.gmList() };
+      return { usdt: u, irt: u.map(function (s) { return s + '_IRT'; }), ir: P.irList(), fut: Object.keys(FUTC).map(function (b) { return b + '_F1'; }), loc: loc, cur: q, fx2: P.fxPairs(), gm: P.gmList(), dom: P.domList() };
     });
   };
 })();
