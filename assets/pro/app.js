@@ -175,7 +175,10 @@
   function defaults() {
     return { v: 1, layout: '1', active: 0, sync: { sym: false, tf: false, cross: true, time: false, ind: false }, charts: [newChart(homeSym())],
       tz: 'local', cal: 'greg', side: null, fav: ['1s', '5s', '15s', '1m', '5m', '15m', '1h', '4h', '1d', '1w'],
-      ev: { on: 1, imp: ['H', 'M'], cur: [] }, keep: 0, magnet: 0, sound: 1, saver: null, name: '', look: Object.assign({}, LOOK0) };
+      /* owner 2026-12-05: the site opens on the Retro Trading look, and the events under the chart are the dollar's
+         own red ones. Both stay the visitor's to change (settings → appearance, and the chips in the calendar panel);
+         this is only where a chart starts for someone who has not set anything yet. */
+      ev: { on: 1, imp: ['H'], cur: ['USD'] }, keep: 0, magnet: 0, sound: 1, saver: null, name: '', look: look0() };
   }
   function tpSane(t) {                              /* box size (0 = automatic ATR 14), reversal boxes, lines */
     var o = {}, b = +t.box, r = t.rev | 0, l = t.lines | 0;
@@ -257,8 +260,12 @@
   var CMODES2 = ['std', 'vol', 'rsi', 'trend', 'mom'];
   function hex(v, d) { return /^#[0-9a-fA-F]{6}$/.test(v) ? v : d; }
   function rng(v, lo, hi, d) { v = +v; return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; }
+  /* the look a chart starts with. LOOK0 itself stays the dark theme (THEMES.dark is empty and reads from it), so the
+     starting point is built on top of it rather than written into it. */
+  function look0() { return Object.assign({}, LOOK0, THEMES.retro, { theme: 'retro' }); }
   function saneLook(o) {
-    var L = Object.assign({}, LOOK0); if (!o || typeof o !== 'object') return L;
+    if (!o || typeof o !== 'object') return look0();
+    var L = Object.assign({}, LOOK0);
     if (THEMES[o.theme]) L.theme = o.theme;
     ['bg', 'text', 'up', 'dn', 'line', 'grid', 'ccol', 'wmcol'].forEach(function (k) { L[k] = hex(o[k], L[k]); });
     ['bg2', 'bcol', 'wcol'].forEach(function (k) { L[k] = o[k] === '' || o[k] == null ? '' : hex(o[k], ''); });
