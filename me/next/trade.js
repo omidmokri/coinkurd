@@ -498,15 +498,15 @@
       var cs = id === 'rsi' ? ['up', 'down', 'gt', 'lt'] : ['up', 'down']; if (cs.indexOf(S.c) < 0) S.c = cs[0];
       h += '<div class="mn-mkg"><label class="mn-mkf"><span>' + e(M.kind.ind) + '</span><select name="ind">' + ['rsi', 'ma', 'xma'].map(function (x) { return opt(x, M.ind[x], id); }).join('') + '</select></label>' +
         '<label class="mn-mkf"><span>' + e(M.tf) + '</span><select name="tf" dir="ltr">' + TFS.map(function (x) { return opt(x, x, S.tf); }).join('') + '</select></label></div>';
-      h += '<div class="mn-mkg mn-mk3">' + (id === 'ma' ? '<label class="mn-mkf"><span>' + e(M.maT) + '</span><select name="ma" dir="ltr">' + opt('ema', 'EMA', I.ma || 'ema') + opt('sma', 'SMA', I.ma) + '</select></label>' : '') +
+      h += '<div class="mn-mkg mn-mka">' + (id === 'ma' ? '<label class="mn-mkf"><span>' + e(M.maT) + '</span><select name="ma" dir="ltr">' + opt('ema', 'EMA', I.ma || 'ema') + opt('sma', 'SMA', I.ma) + '</select></label>' : '') +
         '<label class="mn-mkf"><span>' + e(M.len) + '</span><input name="len" dir="ltr" inputmode="numeric" value="' + e(I.len || (id === 'rsi' ? 14 : id === 'ma' ? 50 : 9)) + '"></label>' +
         (id === 'xma' ? '<label class="mn-mkf"><span>' + e(M.len2) + '</span><input name="len2" dir="ltr" inputmode="numeric" value="' + e(I.len2 || 21) + '"></label>' : '') +
-        '<label class="mn-mkf mn-mkw"><span>' + e(M.cond) + '</span><select name="c">' + cs.map(function (x) { return opt(x, M.ic[id + '_' + x], S.c); }).join('') + '</select></label>' +
+        '<label class="mn-mkf mn-mkcn"><span>' + e(M.cond) + '</span><select name="c">' + cs.map(function (x) { return opt(x, M.ic[id + '_' + x], S.c); }).join('') + '</select></label>' +
         (id === 'rsi' ? '<label class="mn-mkf"><span>' + e(M.level) + '</span><input name="lv" dir="ltr" inputmode="decimal" value="' + e(S.v >= 0 && S.v <= 100 && S.v != null ? S.v : 30) + '"></label>' : '') + '</div>';
     }
-    h += '<div class="mn-mkg mn-mk3"><label class="mn-mkf"><span>' + e(M.mode) + '</span><select name="mode">' + opt('once', M.once, S.mode) + opt('every', M.every, S.mode) + '</select></label>' +
+    h += '<div class="mn-mkg mn-mk4"><label class="mn-mkf"><span>' + e(M.mode) + '</span><select name="mode">' + opt('once', M.once, S.mode) + opt('every', M.every, S.mode) + '</select></label>' +
       '<label class="mn-mkf"><span>' + e(M.exp) + '</span><select name="exp">' + EXPS.map(function (x, i) { return opt(x, M.expO[i], S.exp); }).join('') + '</select></label>' +
-      '<label class="mn-mkf mn-mkw"><span>' + e(M.note) + '</span><input name="msg" maxlength="80" autocomplete="off" value="' + e(S.msg) + '"></label></div>';
+      '<label class="mn-mkf mn-mkno"><span>' + e(M.note) + '</span><input name="msg" maxlength="80" autocomplete="off" value="' + e(S.msg) + '"></label></div>';
     h += '<div class="mn-mkt"><label class="mn-ck"><input type="checkbox" name="snd"' + (S.snd ? ' checked' : '') + '><span>🔊 ' + e(M.snd) + '</span></label>' +
       (window.Notification && Notification.permission !== 'denied' ? '<label class="mn-ck"><input type="checkbox" name="nt"' + (Notification.permission === 'granted' || !S.id ? ' checked' : '') + '><span>🔔 ' + e(M.nt) + '</span></label>' : '') +
       (k === 'price' ? '<label class="mn-ck"><input type="checkbox" name="tg"><span>✈️ ' + e(M.tg) + '</span></label>' : '') + '</div>';
