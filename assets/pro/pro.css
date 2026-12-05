@@ -1065,3 +1065,13 @@ body.pm-odsheet #ask-fab{visibility:hidden}
   .pm-odaii>.pm-btn.sm{margin-inline-start:18px;align-self:flex-start}
   .pm-odaih .pm-odaiall{margin:0;width:100%;justify-content:center}
 }
+/* Kurdistani Volume settings: the label and its hint take the free width and wrap, the field keeps a fixed share,
+   so nothing runs off a phone screen */
+.pm-kvset{min-width:0;max-width:100%;overflow-x:hidden}
+.pm-kvset .pm-drow{gap:10px;align-items:center}
+.pm-kvset .pm-drow>span{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;white-space:normal;overflow-wrap:anywhere}
+.pm-kvset .pm-drow .pm-in{flex:0 0 132px;width:132px;max-width:46%;min-width:0}
+.pm-kvset .pm-drow input[type=color]{flex:0 0 48px;width:48px}
+.pm-kvset .pm-drow input[type=checkbox]{flex:0 0 18px}
+.pm-kvset .pm-dhint{color:var(--mute);font-size:11px;font-weight:400;line-height:1.55}
+@media (max-width:520px){.pm-kvset .pm-drow .pm-in{flex-basis:96px;width:96px}}
