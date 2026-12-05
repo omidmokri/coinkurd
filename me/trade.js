@@ -23,7 +23,7 @@
       tip: { tp: 'به هدف نزدیکی؛ برای بخشی از سود خروج پله‌ای را در نظر بگیر.', half: 'بیش از نیمهٔ راه تا هدف آمده؛ جابه‌جا کردن حد ضرر به نقطهٔ ورود ریسک را صفر می‌کند.', sl: 'نزدیک حد ضرری؛ حد ضرر را عقب نکش، برنامه همان است که نوشتی.', nosl: 'این پوزیشن حد ضرر ندارد؛ اول همین را بنویس.', against: 'میزگرد این روزها خلاف جهت پوزیشن توست؛ حجم را بزرگ نکن.', with: 'میزگرد با جهت پوزیشن توست؛ باز هم به برنامه پایبند بمان.', wait: 'قیمت هنوز بین ورود و هدف است؛ صبر بخشی از برنامه است.' },
       chT: 'نمودارهای ژورنال', chAll: 'همه', chReal: 'واقعی', chPaper: 'آزمایشی', chEq: 'منحنی سرمایه', chSym: 'سود و زیان هر نماد', ch3: 'نمای سه‌بعدی معامله‌ها', ch3h: 'بکش تا بچرخد · محور: زمان، درصد سود، نماد', chSample: 'نمونه: هنوز معامله‌ای ثبت نشده؛ نمودارهای تو با اولین معامله این شکلی می‌شوند.',
       aT: 'مرکز هشدار هوشمند', aL: 'همهٔ هشدارهایی که در هر جای سایت روشن کرده‌ای، با روز و ساعت روشن شدن و آخرین باری که به صدا درآمد.', aSrc: { market: 'بازار زنده', plan: 'پلن ODM و بازار', me: 'هشدار فضای من', cal: 'تقویم اقتصادی' },
-      aOn: 'روشن', aOff: 'خاموش', aSince: 'روشن از', aFired: 'آخرین اجرا', aNever: 'هنوز اجرا نشده', aEmpty: 'هنوز هشداری روشن نکرده‌ای. در بازار زنده یا ODM یک هشدار بساز تا اینجا با تاریخش بیاید.', aManage: 'مدیریت در بازار زنده', aLog: 'آخرین هشدارهای اجراشده', aCal: function (n) { return n === 'all' ? 'یادآوری همهٔ خبرهای مهم' : 'یادآوری ' + n + ' خبر'; }, aEvery: 'هر بار', aOnce: 'یک بار', aPlan: function (l, e, s) { return (l ? 'لانگ' : 'شورت') + ' از ' + e + ' · حد ضرر ' + s; }
+      aOn: 'روشن', aOff: 'خاموش', aSince: 'روشن از', aFired: 'آخرین اجرا', aNever: 'هنوز اجرا نشده', aEmpty: 'هنوز هشداری روشن نکرده‌ای. در بازار زنده یا ODM یک هشدار بساز تا اینجا با تاریخش بیاید.', aManage: 'مدیریت در بازار زنده', aLog: 'آخرین هشدارهای اجراشده', aCal: function (n) { return n === 'all' ? 'یادآوری همهٔ خبرهای مهم' : 'یادآوری ' + n + ' خبر'; }, aEvery: 'هر بار', aOnce: 'یک بار', aPlan: function (l, e, s) { return (l ? 'لانگ' : 'شورت') + ' از ' + e + ' · حد ضرر ' + s; }, aSw: 'روشن یا خاموش', aDel: 'حذف این هشدار', aAllOff: 'خاموش کردن همه', aAllOn: 'روشن کردن همه', aReset: 'ریست همه', aRstT: 'همهٔ هشدارها پاک شوند؟', aRstB: 'هشدارهای بازار زنده و ODM، هشدارهای فضای من، یادآورهای تقویم اقتصادی و تاریخچهٔ هشدارها پاک می‌شوند. پلن‌های معامله‌ات سر جایشان می‌مانند و فقط خاموش می‌شوند.', aRstY: 'بله، همه پاک شود', aNo: 'انصراف', aRstDone: 'همهٔ هشدارها پاک شد.', aOffDone: 'همهٔ هشدارها خاموش شد.', aOnDone: 'همهٔ هشدارها روشن شد.', aUndo: 'برگرداندن', aDelDone: 'هشدار حذف شد.', aPlanNote: 'پلن خودش صدا ندارد؛ خاموش کردنش فقط آن را از هشدارهای روشن بیرون می‌برد.'
     },
     ckb: {
       tabs: { today: 'ئەمڕۆ', trade: 'مێزی مامەڵە', alerts: 'ئاگادارکەرەوەکان', grow: 'پێشکەوتن و فێربوون' },
@@ -40,7 +40,7 @@
       tip: { tp: 'نزیکی ئامانجیت؛ بیر لە دەرچوونی پلە بە پلە بکەرەوە بۆ بەشێک لە قازانج.', half: 'زیاتر لە نیوەی ڕێگا بەرەو ئامانج هاتووە؛ گواستنەوەی ستۆپ بۆ خاڵی چوونەژوورەوە مەترسی سفر دەکات.', sl: 'نزیکی ستۆپیت؛ ستۆپ دوا مەخە، پلانەکە ئەوەیە کە نووسیت.', nosl: 'ئەم پۆزیشنە ستۆپی نییە؛ یەکەم ئەوە بنووسە.', against: 'مێزگرد ئەم ڕۆژانە پێچەوانەی ئاراستەی پۆزیشنەکەتە؛ قەبارە گەورە مەکە.', with: 'مێزگرد لەگەڵ ئاراستەی پۆزیشنەکەتە؛ هەر پابەندی پلان بە.', wait: 'نرخ هێشتا لە نێوان چوونەژوورەوە و ئامانجدایە؛ ئارامگرتن بەشێکە لە پلان.' },
       chT: 'چارتەکانی ژورناڵ', chAll: 'هەموو', chReal: 'ڕاستەقینە', chPaper: 'تاقیکاری', chEq: 'هێڵی سەرمایە', chSym: 'قازانج و زیانی هەر هێمایەک', ch3: 'دیمەنی سێ ڕەهەندی مامەڵەکان', ch3h: 'ڕایبکێشە تا بسوڕێت · تەوەر: کات، ڕێژەی قازانج، هێما', chSample: 'نموونە: هێشتا مامەڵە تۆمار نەکراوە؛ چارتەکانت بە یەکەم مامەڵە بەم شێوەیە دەبن.',
       aT: 'ناوەندی ئاگادارکەرەوەی زیرەک', aL: 'هەموو ئەو ئاگادارکەرەوانەی لە هەر شوێنێکی ماڵپەڕ چالاکت کردوون، بە ڕۆژ و کاتی چالاکبوون و دوایین جار کە لێیدا.', aSrc: { market: 'بازاڕی زیندوو', plan: 'پلانی ODM و بازاڕ', me: 'ئاگادارکەرەوەی شوێنی من', cal: 'ڕۆژژمێری ئابووری' },
-      aOn: 'چالاک', aOff: 'ناچالاک', aSince: 'چالاک لە', aFired: 'دوایین جار', aNever: 'هێشتا لێی نەداوە', aEmpty: 'هێشتا هیچ ئاگادارکەرەوەیەکت چالاک نەکردووە. لە بازاڕی زیندوو یان ODM یەکێک دروست بکە تا لێرە بە بەروارەکەیەوە بێت.', aManage: 'بەڕێوەبردن لە بازاڕی زیندوو', aLog: 'دوایین ئاگادارکەرەوە لێدراوەکان', aCal: function (n) { return n === 'all' ? 'بیرخستنەوەی هەموو هەواڵە گرنگەکان' : 'بیرخستنەوەی ' + n + ' هەواڵ'; }, aEvery: 'هەموو جارێک', aOnce: 'یەک جار', aPlan: function (l, e, s) { return (l ? 'لۆنگ' : 'شۆرت') + ' لە ' + e + ' · ستۆپ ' + s; }
+      aOn: 'چالاک', aOff: 'ناچالاک', aSince: 'چالاک لە', aFired: 'دوایین جار', aNever: 'هێشتا لێی نەداوە', aEmpty: 'هێشتا هیچ ئاگادارکەرەوەیەکت چالاک نەکردووە. لە بازاڕی زیندوو یان ODM یەکێک دروست بکە تا لێرە بە بەروارەکەیەوە بێت.', aManage: 'بەڕێوەبردن لە بازاڕی زیندوو', aLog: 'دوایین ئاگادارکەرەوە لێدراوەکان', aCal: function (n) { return n === 'all' ? 'بیرخستنەوەی هەموو هەواڵە گرنگەکان' : 'بیرخستنەوەی ' + n + ' هەواڵ'; }, aEvery: 'هەموو جارێک', aOnce: 'یەک جار', aPlan: function (l, e, s) { return (l ? 'لۆنگ' : 'شۆرت') + ' لە ' + e + ' · ستۆپ ' + s; }, aSw: 'چالاک یان ناچالاک', aDel: 'سڕینەوەی ئەم ئاگادارکەرەوەیە', aAllOff: 'ناچالاککردنی هەموو', aAllOn: 'چالاککردنی هەموو', aReset: 'ڕیسێتی هەموو', aRstT: 'هەموو ئاگادارکەرەوەکان بسڕدرێنەوە؟', aRstB: 'ئاگادارکەرەوەکانی بازاڕی زیندوو و ODM، ئاگادارکەرەوەکانی بۆشاییی من، بیرخستنەوەکانی ڕۆژژمێری ئابووری و مێژووی ئاگادارکەرەوەکان دەسڕدرێنەوە. پلانەکانی مامەڵەت لە شوێنی خۆیان دەمێننەوە و تەنها ناچالاک دەکرێن.', aRstY: 'بەڵێ، هەمووی بسڕەوە', aNo: 'پاشگەزبوونەوە', aRstDone: 'هەموو ئاگادارکەرەوەکان سڕدرانەوە.', aOffDone: 'هەموو ئاگادارکەرەوەکان ناچالاک کران.', aOnDone: 'هەموو ئاگادارکەرەوەکان چالاک کران.', aUndo: 'گەڕاندنەوە', aDelDone: 'ئاگادارکەرەوەکە سڕایەوە.', aPlanNote: 'پلان خۆی دەنگی نییە؛ ناچالاککردنی تەنها لە ئاگادارکەرەوە چالاکەکان دەری دەکات.'
     },
     en: {
       tabs: { today: 'Today', trade: 'Trading desk', alerts: 'Alerts', grow: 'Progress & learning' },
@@ -57,7 +57,7 @@
       tip: { tp: "You're close to target; consider scaling out part of the profit.", half: 'Past halfway to target; moving the stop to entry takes the risk to zero.', sl: "You're close to your stop; don't move it, the plan is the one you wrote.", nosl: 'This position has no stop; write one first.', against: "The roundtable leans against your side these days; don't size up.", with: 'The roundtable agrees with your side; still stick to the plan.', wait: 'Price is between entry and target; waiting is part of the plan.' },
       chT: 'Journal charts', chAll: 'All', chReal: 'Real', chPaper: 'Paper', chEq: 'Equity curve', chSym: 'P&L by symbol', ch3: 'Your trades in 3D', ch3h: 'Drag to rotate · axes: time, % return, symbol', chSample: 'Sample: no trade logged yet; this is how your charts look after your first trade.',
       aT: 'Smart alert center', aL: 'Every alert you switched on anywhere on the site, with the day and time it went on and the last time it fired.', aSrc: { market: 'Live market', plan: 'ODM & market plan', me: 'My space alert', cal: 'Economic calendar' },
-      aOn: 'On', aOff: 'Off', aSince: 'On since', aFired: 'Last fired', aNever: 'Not fired yet', aEmpty: "You haven't switched on an alert yet. Make one in the live market or ODM and it shows here with its date.", aManage: 'Manage in live market', aLog: 'Latest alerts that fired', aCal: function (n) { return n === 'all' ? 'Reminders for every major release' : 'Reminders for ' + n + ' releases'; }, aEvery: 'Every time', aOnce: 'Once', aPlan: function (l, e, s) { return (l ? 'Long' : 'Short') + ' from ' + e + ' · stop ' + s; }
+      aOn: 'On', aOff: 'Off', aSince: 'On since', aFired: 'Last fired', aNever: 'Not fired yet', aEmpty: "You haven't switched on an alert yet. Make one in the live market or ODM and it shows here with its date.", aManage: 'Manage in live market', aLog: 'Latest alerts that fired', aCal: function (n) { return n === 'all' ? 'Reminders for every major release' : 'Reminders for ' + n + ' releases'; }, aEvery: 'Every time', aOnce: 'Once', aPlan: function (l, e, s) { return (l ? 'Long' : 'Short') + ' from ' + e + ' · stop ' + s; }, aSw: 'On or off', aDel: 'Delete this alert', aAllOff: 'Turn all off', aAllOn: 'Turn all on', aReset: 'Reset all', aRstT: 'Delete every alert?', aRstB: 'Live market and ODM alerts, My space alerts, economic calendar reminders and the alert history are deleted. Your trade plans stay where they are and are only switched off.', aRstY: 'Yes, delete them all', aNo: 'Cancel', aRstDone: 'Every alert was deleted.', aOffDone: 'Every alert is off.', aOnDone: 'Every alert is on.', aUndo: 'Undo', aDelDone: 'Alert deleted.', aPlanNote: 'A plan makes no sound itself; switching it off only takes it out of the alerts that are on.'
     }
   };
   function t() { return D[L3()]; }
@@ -322,23 +322,83 @@
   function alertsAll() {
     var T3 = t(), out = [], LOG = arr('ek_pro_alert_log'), last = {};
     LOG.forEach(function (l) { if (l && l.id && (!last[l.id] || l.t > last[l.id])) last[l.id] = +l.t; });
-    arr('ek_pro_alerts').forEach(function (a) { if (!a || typeof a.sym !== 'string') return; out.push({ src: 'market', sym: sym(a.sym), txt: cl(a.msg || a.expr || a.k || '').slice(0, 90), tf: cl(a.tf).slice(0, 6), mode: a.mode === 'every' ? T3.aEvery : T3.aOnce, on: a.on !== false, at: +a.at || 0, fired: last[a.id] || 0 }); });
-    plans().filter(function (p) { return p.status !== 'closed'; }).forEach(function (p) { out.push({ src: 'plan', sym: sym(p.sym), txt: T3.aPlan(!!p.long, px(+p.entry), px(+p.stop)) + (p.kind === 'odm' ? ' · ODM' : ''), tf: cl(p.tf).slice(0, 6), on: p.status === 'active' || p.status === 'planned', at: +p.at || 0, fired: 0 }); });
+    arr('ek_pro_alerts').forEach(function (a) { if (!a || typeof a.sym !== 'string') return; out.push({ src: 'market', ref: String(a.id), sym: sym(a.sym), txt: cl(a.msg || a.expr || a.k || '').slice(0, 90), tf: cl(a.tf).slice(0, 6), mode: a.mode === 'every' ? T3.aEvery : T3.aOnce, on: a.on !== false, at: +a.at || 0, fired: last[a.id] || 0 }); });
+    plans().filter(function (p) { return p.status !== 'closed'; }).forEach(function (p) { out.push({ src: 'plan', ref: String(p.id), sym: sym(p.sym), txt: T3.aPlan(!!p.long, px(+p.entry), px(+p.stop)) + (p.kind === 'odm' ? ' · ODM' : ''), tf: cl(p.tf).slice(0, 6), on: p.mute !== true && (p.status === 'active' || p.status === 'planned' || !p.status), at: +p.at || 0, fired: 0 }); });
     var MT = (typeof T === 'function' && T('metrics')) || {};
-    arr('ek_alerts').forEach(function (r) { if (!r || typeof r.coin !== 'string') return; var cs = Array.isArray(r.conds) && r.conds.length ? r.conds : [{ m: r.metric, op: r.op, v: r.val }]; out.push({ src: 'me', sym: sym(r.coin), txt: cs.map(function (c) { return (MT[c.m] || cl(c.m)) + ' ' + (c.m === 'signal' ? cl(c.v) : cl(c.op) + ' ' + cl(c.v)); }).join(' + ').slice(0, 90), on: true, at: +r.t || +r.at || 0, fired: +r.last || 0 }); });
-    var EV = ls.get('ek_pro_evalerts', null); if (EV && typeof EV === 'object') { var n = EV.all ? 'all' : Object.keys(EV.ev || {}).length; if (n) out.push({ src: 'cal', sym: '', txt: T3.aCal(n === 'all' ? n : hN(n)), on: true, at: 0, fired: 0 }); }
+    arr('ek_alerts').forEach(function (r) { if (!r || typeof r.coin !== 'string') return; var cs = Array.isArray(r.conds) && r.conds.length ? r.conds : [{ m: r.metric, op: r.op, v: r.val }]; out.push({ src: 'me', ref: String(r.id), sym: sym(r.coin), txt: cs.map(function (c) { return (MT[c.m] || cl(c.m)) + ' ' + (c.m === 'signal' ? cl(c.v) : cl(c.op) + ' ' + cl(c.v)); }).join(' + ').slice(0, 90), on: r.off !== true, at: +r.t || +r.at || (+r.id > 1e12 ? +r.id : 0), fired: +r.last || 0 }); });
+    var EV = ls.get('ek_pro_evalerts', null); if (EV && typeof EV === 'object') { var n = EV.all ? 'all' : Object.keys(EV.ev || {}).length; if (n) out.push({ src: 'cal', ref: 'cal', sym: '', txt: T3.aCal(n === 'all' ? n : hN(n)), on: EV.off !== true, at: 0, fired: 0 }); }
     return out.sort(function (a, b) { return (b.on - a.on) || (b.at - a.at); });
   }
+  /* ---- switching alerts on and off, deleting them, and the reset: each writes the very store its page reads
+     (/market reads ek_pro_alerts, ek_pro_plans and ek_pro_evalerts; every page's ui.js reads ek_alerts), so a
+     change here stops the alert wherever it runs, in this tab, in another tab and, when signed in, on other devices */
+  function setOn(src, ref, on) {
+    if (src === 'market') { ls.set('ek_pro_alerts', arr('ek_pro_alerts').map(function (a) { if (a && String(a.id) === ref) a.on = !!on; return a; })); }
+    else if (src === 'plan') { ls.set('ek_pro_plans', arr('ek_pro_plans').map(function (p) { if (p && String(p.id) === ref) { if (on) delete p.mute; else p.mute = true; } return p; })); }
+    else if (src === 'me') { ls.set('ek_alerts', arr('ek_alerts').map(function (r) { if (r && String(r.id) === ref) { if (on) delete r.off; else r.off = true; } return r; })); }
+    else if (src === 'cal') { var EV = ls.get('ek_pro_evalerts', null); if (EV && typeof EV === 'object') { if (on) delete EV.off; else EV.off = true; ls.set('ek_pro_evalerts', EV); } }
+  }
+  function delOne(src, ref) {
+    if (src === 'market') ls.set('ek_pro_alerts', arr('ek_pro_alerts').filter(function (a) { return !(a && String(a.id) === ref); }));
+    else if (src === 'me') ls.set('ek_alerts', arr('ek_alerts').filter(function (r) { return !(r && String(r.id) === ref); }));
+    else if (src === 'cal') { var EV = ls.get('ek_pro_evalerts', null); if (EV && typeof EV === 'object') { EV.all = false; EV.ev = {}; delete EV.off; ls.set('ek_pro_evalerts', EV); } }
+  }
+  var AK = ['ek_pro_alerts', 'ek_pro_alert_log', 'ek_alerts', 'ek_alert_log', 'ek_pro_evalerts', 'ek_pro_plans'], undoBk = null, undoT = 0, aMsg = '';
+  function snap() { var o = {}; AK.forEach(function (k) { o[k] = ls.get(k, null); }); return o; }
+  function keepUndo(msg) { undoBk = snap(); aMsg = msg; clearTimeout(undoT); undoT = setTimeout(function () { undoBk = null; aMsg = ''; renderAlertC(); }, 15000); }
+  function allOnOff(on) {
+    keepUndo(on ? t().aOnDone : t().aOffDone);
+    ls.set('ek_pro_alerts', arr('ek_pro_alerts').map(function (a) { if (a) a.on = !!on; return a; }));
+    ls.set('ek_alerts', arr('ek_alerts').map(function (r) { if (r) { if (on) delete r.off; else r.off = true; } return r; }));
+    ls.set('ek_pro_plans', arr('ek_pro_plans').map(function (p) { if (p && p.status !== 'closed') { if (on) delete p.mute; else p.mute = true; } return p; }));
+    var EV = ls.get('ek_pro_evalerts', null); if (EV && typeof EV === 'object') { if (on) delete EV.off; else EV.off = true; ls.set('ek_pro_evalerts', EV); }
+  }
+  function resetAll() {
+    keepUndo(t().aRstDone);
+    ls.set('ek_pro_alerts', []); ls.set('ek_pro_alert_log', []); ls.set('ek_alerts', []); ls.set('ek_alert_log', []);
+    var EV = ls.get('ek_pro_evalerts', null); if (EV && typeof EV === 'object') { EV.all = false; EV.ev = {}; EV.done = {}; delete EV.off; ls.set('ek_pro_evalerts', EV); }
+    ls.set('ek_pro_plans', arr('ek_pro_plans').map(function (p) { if (p && p.status !== 'closed') p.mute = true; return p; }));
+  }
+  function undo() { var b = undoBk; if (!b) return; AK.forEach(function (k) { if (b[k] == null) { try { localStorage.removeItem(k); } catch (z) { } } else ls.set(k, b[k]); }); undoBk = null; aMsg = ''; clearTimeout(undoT); }
+  function confirmReset() {
+    var T3 = t(), back = document.activeElement, d = document.createElement('div');
+    d.className = 'mn-dlg'; d.innerHTML = '<div class="mn-dbg" data-x></div><div class="mn-dbox" role="alertdialog" aria-modal="true" aria-labelledby="mnDT" aria-describedby="mnDB"><span class="mn-dic" aria-hidden="true">' + RST + '</span><h4 id="mnDT">' + e(T3.aRstT) + '</h4><p id="mnDB">' + e(T3.aRstB) + '</p><div class="mn-dbt"><button type="button" class="mn-bt" data-x>' + e(T3.aNo) + '</button><button type="button" class="mn-bt mn-bdg" data-y>' + e(T3.aRstY) + '</button></div></div>';
+    document.body.appendChild(d); requestAnimationFrame(function () { d.classList.add('in'); });
+    function close() { document.removeEventListener('keydown', key, true); d.classList.remove('in'); setTimeout(function () { d.remove(); }, 180); try { (document.querySelector('#mnA [data-arst]') || back).focus(); } catch (z) { } }
+    function key(ev) { if (ev.key === 'Escape') { ev.preventDefault(); close(); } else if (ev.key === 'Tab') { var b = d.querySelectorAll('button'), f = b[0], l = b[b.length - 1]; if (ev.shiftKey && document.activeElement === f) { ev.preventDefault(); l.focus(); } else if (!ev.shiftKey && document.activeElement === l) { ev.preventDefault(); f.focus(); } } }
+    document.addEventListener('keydown', key, true);
+    d.querySelectorAll('[data-x]').forEach(function (x) { x.onclick = close; });
+    d.querySelector('[data-y]').onclick = function () { resetAll(); close(); aChg(); renderAllTrade(); };
+    d.querySelector('[data-x].mn-bt').focus();
+  }
+  var RST = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5V9H8"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg>',
+    OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.7 3.6A6 6 0 0 1 18 8.5c0 4.2 1.4 6.4 2.3 7.5H8"/><path d="M6.3 6.6A6 6 0 0 0 6 8.5c0 4.2-1.4 6.4-2.3 7.5H12"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/><path d="M3 3l18 18"/></svg>',
+    ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8.5a6 6 0 0 1 12 0c0 4.2 1.4 6.4 2.3 7.5H3.7C4.6 14.9 6 12.7 6 8.5"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>',
+    TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l.9 12.2a1.8 1.8 0 0 0 1.8 1.6h5.6a1.8 1.8 0 0 0 1.8-1.6L17.5 7"/><path d="M10 11v6M14 11v6"/></svg>';
+  function aChg() { try { window.dispatchEvent(new Event('ek-alerts')); } catch (x) { } }   /* lets the rule list below redraw */
   function renderAlertC() {
-    var T3 = t(), A = alertsAll(), h = '<div class="mn-h"><h3>🔔 ' + e(T3.aT) + '</h3><a class="mn-lk" href="/market/">' + e(T3.aManage) + ' ' + T('hArr') + '</a></div><p class="lead mn-sub">' + e(T3.aL) + '</p>';
+    var T3 = t(), A = alertsAll(), anyOn = A.some(function (a) { return a.on; }),
+      h = '<div class="mn-h"><h3>🔔 ' + e(T3.aT) + '</h3><a class="mn-lk" href="/market/">' + e(T3.aManage) + ' ' + T('hArr') + '</a></div><p class="lead mn-sub">' + e(T3.aL) + '</p>';
+    if (A.length || undoBk) h += '<div class="mn-atb">' + (A.length ? '<button type="button" class="mn-bt" data-aall="' + (anyOn ? 0 : 1) + '">' + (anyOn ? OFF : ON) + '<span>' + e(anyOn ? T3.aAllOff : T3.aAllOn) + '</span></button><button type="button" class="mn-bt mn-bdg" data-arst>' + RST + '<span>' + e(T3.aReset) + '</span></button>' : '') +
+      (undoBk ? '<span class="mn-und" role="status">' + e(aMsg) + ' <button type="button" class="mn-lnk" data-aundo>' + e(T3.aUndo) + '</button></span>' : '') + '</div>';
     if (!A.length) h += '<p class="disc">' + e(T3.aEmpty) + '</p>';
     h += '<ul class="mn-al">' + A.map(function (a) {
+      var nm = (T3.aSrc[a.src] || '') + (a.sym ? ' ' + a.sym : '') + ' — ' + a.txt;
       return '<li class="' + (a.on ? 'on' : 'off') + '"><span class="mn-ad" aria-hidden="true"></span><div><div class="mn-ih"><span class="mn-tag src-' + a.src + '">' + e(T3.aSrc[a.src]) + '</span>' + (a.sym ? '<b dir="ltr">' + e(a.sym) + '</b>' : '') + (a.tf ? '<small dir="ltr">' + e(a.tf) + '</small>' : '') + '<span class="mn-onf">' + e(a.on ? T3.aOn : T3.aOff) + (a.mode ? ' · ' + e(a.mode) : '') + '</span></div>' +
-        '<p>' + e(a.txt) + '</p><small>' + (a.at ? e(T3.aSince) + ': ' + e(when(a.at, true)) : '') + (a.src === 'market' ? (a.at ? ' · ' : '') + e(T3.aFired) + ': ' + (a.fired ? e(when(a.fired)) : e(T3.aNever)) : '') + '</small></div></li>';
+        '<p>' + e(a.txt) + '</p><small>' + (a.at ? e(T3.aSince) + ': ' + e(when(a.at, true)) : '') + (a.src === 'market' ? (a.at ? ' · ' : '') + e(T3.aFired) + ': ' + (a.fired ? e(when(a.fired)) : e(T3.aNever)) : '') + '</small>' + (a.src === 'plan' && !a.on ? '<small class="mn-pn">' + e(T3.aPlanNote) + '</small>' : '') + '</div>' +
+        '<div class="mn-actl"><button type="button" class="mn-sw" role="switch" aria-checked="' + (a.on ? 'true' : 'false') + '" aria-label="' + e(T3.aSw + ': ' + nm) + '" title="' + e(T3.aSw) + '" data-asw="' + e(a.src) + '" data-aref="' + e(a.ref) + '"><i></i></button>' +
+        (a.src !== 'plan' ? '<button type="button" class="mn-del" aria-label="' + e(T3.aDel + ': ' + nm) + '" title="' + e(T3.aDel) + '" data-adl="' + e(a.src) + '" data-aref="' + e(a.ref) + '">' + TRASH + '</button>' : '<span class="mn-del mn-dph" aria-hidden="true"></span>') + '</div></li>';
     }).join('') + '</ul>';
     var LOG = arr('ek_pro_alert_log').filter(function (l) { return l && l.t; }).slice(0, 6);
     if (LOG.length) h += '<h4 class="mn-h4">' + e(T3.aLog) + '</h4><ul class="mn-rl">' + LOG.map(function (l) { return '<li><a href="/market/"><span aria-hidden="true">⚡</span><span><b>' + e(cl(l.msg || l.sym).slice(0, 100)) + '</b><small>' + e(when(+l.t, true)) + '</small></span></a></li>'; }).join('') + '</ul>';
-    $('#mnA').innerHTML = h;
+    var box = $('#mnA'), fk = document.activeElement && box.contains(document.activeElement) ? ['data-asw', 'data-adl', 'data-aall', 'data-arst', 'data-aundo'].filter(function (k) { return document.activeElement.hasAttribute(k); })[0] : null, fr = fk && document.activeElement.getAttribute('data-aref');
+    box.innerHTML = h;
+    if (fk) { var nf = box.querySelector('[' + fk + ']' + (fr ? '[data-aref="' + fr.replace(/["\\]/g, '') + '"]' : '')) || box.querySelector('[data-aall]'); if (nf) nf.focus(); }
+    box.querySelectorAll('[data-asw]').forEach(function (b) { b.onclick = function () { setOn(b.dataset.asw, b.dataset.aref, b.getAttribute('aria-checked') !== 'true'); aChg(); renderAlertC(); }; });
+    box.querySelectorAll('[data-adl]').forEach(function (b) { b.onclick = function () { keepUndo(t().aDelDone); delOne(b.dataset.adl, b.dataset.aref); aChg(); renderAllTrade(); }; });
+    var ab = box.querySelector('[data-aall]'); if (ab) ab.onclick = function () { allOnOff(ab.dataset.aall === '1'); aChg(); renderAllTrade(); };
+    var rb = box.querySelector('[data-arst]'); if (rb) rb.onclick = confirmReset;
+    var ub = box.querySelector('[data-aundo]'); if (ub) ub.onclick = function () { undo(); aChg(); renderAllTrade(); };
   }
 
   function renderAllTrade() {
