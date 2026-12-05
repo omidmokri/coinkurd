@@ -1110,3 +1110,40 @@ body.pm-odsheet #ask-fab{visibility:hidden}
 .pm-modal.pm-mside.drag .pm-mbox{box-shadow:0 26px 70px rgba(0,0,0,.75);border-color:var(--acc,#f0b90b)}
 .pm-modal.pm-mside.drag *{cursor:move!important}
 .pm-lvv{display:inline-flex;gap:5px;align-items:center;min-width:0}
+/* tools: derivatives desk, heatmap, ratio chart, seasonality (xtools.js) */
+.pm-mbox.wide.pm-xwide{width:min(1040px,100%);max-height:90%}
+.pm-xd,.pm-xh,.pm-xs,.pm-xr{display:flex;flex-direction:column;gap:10px}
+.pm-xdh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pm-xds{font:600 15px "Space Grotesk",sans-serif;direction:ltr}
+.pm-xdc,.pm-xsw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.pm-xc{display:flex;flex-direction:column;gap:2px;padding:9px 11px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.025);min-width:0}
+.pm-xc small{color:var(--mute);font-size:11.5px}
+.pm-xc b{font:600 17px "Space Grotesk",sans-serif;direction:ltr;text-align:start;color:#f1f1ea;unicode-bidi:plaintext}
+.pm-xc b.up{color:#22c55e}.pm-xc b.dn{color:#ef4444}
+.pm-xc i{font-style:normal;color:var(--mute);font-size:11px;line-height:1.5}
+.pm-xdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.pm-xdf{margin:0;padding:8px 10px 6px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:#0d0d0f}
+.pm-xdf figcaption{font-size:12px;color:#cfcfca;margin-bottom:4px}
+.pm-xdf canvas{display:block;width:100%;height:120px}
+.pm-xhb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pm-xhb select.pm-in{width:auto;padding:5px 8px;font-size:12.5px}
+.pm-xhm{position:relative;height:min(58vh,560px);min-height:260px;border-radius:10px;overflow:hidden;background:#0b0b0c;direction:ltr}
+.pm-xt{position:absolute;border:0;margin:0;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#fff;cursor:pointer;overflow:hidden;font-family:"Space Grotesk",sans-serif;line-height:1.1;border-radius:2px}
+.pm-xt b{font-weight:600;white-space:nowrap}.pm-xt span{opacity:.92;white-space:nowrap}
+.pm-xt:hover,.pm-xt:focus-visible{outline:2px solid #fff;outline-offset:-2px;z-index:2}
+.pm-xht{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;font-size:12.5px;color:#cfcfca;min-height:20px;direction:ltr}
+.pm-xht[hidden]{display:flex;visibility:hidden}.pm-xht b{color:#f4f4ee}.pm-xht .up{color:#22c55e}.pm-xht .dn{color:#ef4444}
+.pm-xsh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.pm-xsh b{font-size:15px}.pm-xsh span{color:var(--mute);font-size:12px}
+.pm-xst{border-collapse:separate;border-spacing:2px;width:100%}
+.pm-xst th,.pm-xst td{padding:5px 6px;font-size:11.5px;white-space:nowrap;text-align:center;border-radius:4px;border:0}
+.pm-xst td{color:#fff;font-family:"Space Grotesk",sans-serif;min-width:52px}
+.pm-xst tbody th{text-align:start;color:#cfcfca;font-weight:500}
+.pm-xst .pm-xsa th{color:#f0b90b}.pm-xst .pm-xsa:nth-child(3) td,.pm-xst .pm-xsa:nth-child(3) th{padding-bottom:9px}
+.pm-xrg{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:start}
+.pm-xrf{display:flex;flex-direction:column;gap:4px;min-width:0}.pm-xrf label{font-size:12px;color:var(--mute)}
+.pm-xrl{display:flex;flex-direction:column;gap:2px;max-height:230px;overflow:auto}
+.pm-xrop{display:flex;flex-direction:column;gap:6px;padding-top:22px}.pm-xrop .pm-chip{font-size:17px;min-width:40px}
+.pm-xrp{font:600 16px "Space Grotesk",sans-serif;text-align:center;padding:8px;border-radius:10px;background:rgba(255,255,255,.04);direction:ltr}
+.pm-xrp.bad{font:inherit;font-size:12.5px;color:var(--mute);direction:inherit}
+@media (max-width:640px){.pm-xrg{grid-template-columns:1fr}.pm-xrop{flex-direction:row;padding-top:0;justify-content:center}.pm-xdf canvas{height:100px}.pm-xhm{height:52vh}}
+#pro.pm-light .pm-xc{background:rgba(0,0,0,.03);border-color:rgba(0,0,0,.1)}#pro.pm-light .pm-xc b{color:#20201e}#pro.pm-light .pm-xdf{background:#f4f4f0;border-color:rgba(0,0,0,.1)}#pro.pm-light .pm-xdf figcaption,#pro.pm-light .pm-xht,#pro.pm-light .pm-xst tbody th{color:#3a3a36}#pro.pm-light .pm-xht b{color:#111}
+.pm-xhb .pm-sc{flex-direction:row;display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mute);white-space:nowrap}
+.pm-xsw{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
