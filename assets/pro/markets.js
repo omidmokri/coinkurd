@@ -58,7 +58,7 @@
   var IR = {}; CAT.forEach(function (r) { IR[r[0]] = { key: r[0], g: r[1], grp: r[2], icon: r[3], div: r[4], daily: !!r[5], n: r[6] }; });
   var TMN = N('تومان', 'تمەن', 'تومان', 'IRT');
 
-  P.SYM_RE = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1|_PERP)?|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6}|GM_[A-Z][A-Z0-9]{1,5})$/;
+  P.SYM_RE = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1|_PERP)?|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6}|GM_[A-Z][A-Z0-9]{1,5}|(?:RT|SP)_[A-Z0-9]{1,12}(?:_[A-Z0-9]{1,12})?__[A-Z0-9]{1,12}(?:_[A-Z0-9]{1,12})?)$/;
   /* world indices and US stocks: daily bars the site keeps itself (data/markets, scripts/markets.py: free sources, one source per
      file, never stitched, and marked stale or unavailable honestly). Closed days only, no live price */
   var GM = {

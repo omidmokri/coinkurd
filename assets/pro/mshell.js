@@ -99,7 +99,7 @@
   /* ⋯: every tool the phone toolbar leaves out, as the same buttons (a tap on a tile presses the real button) */
   var GROUPS = [
     ['mshTrade', ['pm-rep', 'pm-bt', 'pm-risk', 'pm-pf']],
-    ['mshAnalyse', ['pm-scr', 'pm-mtf', 'pm-lq', 'pm-code', 'pm-tpl', 'pm-data']],
+    ['mshAnalyse', ['pm-scr', 'pm-mtf', 'pm-lq', 'pm-xt', 'pm-code', 'pm-tpl', 'pm-data']],
     ['mshChart', ['pm-lay', 'pm-ex', 'pm-redo', 'pm-shot', 'pm-fs', 'pm-set', 'pm-go', 'pm-pen']],
     ['mshMine', ['pm-sidebtn', 'pm-ws', 'pm-lang', 'pm-cur']]
   ];

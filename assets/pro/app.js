@@ -1045,7 +1045,7 @@
     var c = this.cfg, F = this.feed, self = this;
     var stc = this.replay ? 'rep' : !F ? 'load' : F.state === 'live' ? 'live' : F.state === 'poll' ? 'poll' : F.state === 'snap' ? 'snap' : F.state === 'error' ? 'err' : 'load';
     var rs = F && F.R && F.R.source ? F.R.source() : '', rsn = rs === 'own' ? T('yourRate') : rs, ref = F && F.R ? ({ ecb: 'ECB', xapi: 'exchange-api' })[F.R.src] || '' : '';
-    var src = F && F.src === 'fx2' ? (P.fx2Source ? P.fx2Source(c.sym) : 'fx') : F && F.src === 'coinbase' ? 'Coinbase' : F && F.src === 'kraken' ? 'Kraken' : F && F.src === 'okx' ? 'OKX' : F && F.src === 'site' ? 'entekhab' + (F.meta && F.meta.src && F.meta.src.label ? ' · ' + esc(F.meta.src.label) : '') : F && F.src === 'tgju' ? 'tgju' : F && (F.src === 'irt' || F.src === 'fiat') ? 'Binance × ' + (rsn || '…') : F && F.src === 'fxr' ? ref : F && F.src === 'bybit' ? 'Bybit' : F && F.src === 'binancef' ? 'Binance Futures' : 'Binance';
+    var src = F && F.src === 'fx2' ? (P.fx2Source ? P.fx2Source(c.sym) : 'fx') : F && F.src === 'coinbase' ? 'Coinbase' : F && F.src === 'kraken' ? 'Kraken' : F && F.src === 'okx' ? 'OKX' : F && F.src === 'site' ? 'entekhab' + (F.meta && F.meta.src && F.meta.src.label ? ' · ' + esc(F.meta.src.label) : '') : F && F.src === 'tgju' ? 'tgju' : F && (F.src === 'irt' || F.src === 'fiat') ? 'Binance × ' + (rsn || '…') : F && F.src === 'fxr' ? ref : F && F.src === 'bybit' ? 'Bybit' : F && F.src === 'binancef' ? 'Binance Futures' : F && F.src === 'ratio' ? esc(T('xt_rSrc')) : 'Binance';
     var I0 = P.inst(c.sym) || {}, isFut = I0.kind === 'fut', adj = isFut && P.futAdj && P.futAdj(c.sym);
     var stTitle = (F && F.src === 'fxr' && F.state === 'snap' ? T('refDaily') : T('st_' + stc)) + (F && F.state === 'snap' && F.at && F.src !== 'fxr' ? ' · ' + fmtT(Math.floor(F.at / 1000)) : '');
     var leg = $('.pm-leg', this.el), bl = this.blind;
@@ -2681,7 +2681,8 @@
         '<button type="button" class="pm-tb" id="pm-mtf" title="' + esc(T('mtfTitle')) + '">' + ic('grid') + '<span class="pm-hide-s">' + esc(T('mtfBtn')) + '</span></button>' +
         '<button type="button" class="pm-tb pm-odtb" id="pm-odm" title="' + esc(T('odTitle')) + '">' + ic('layers') + '<span>' + esc(T('odBtn')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-lq" title="' + esc(T('lqTitle')) + '">' + ic('vrp') + '<span class="pm-hide-s">' + esc(T('lqBtn')) + '</span></button>' +
-        '<button type="button" class="pm-tb" id="pm-risk" title="' + esc(T('rcTitle')) + '">' + ic('scale') + '<span class="pm-hide-s">' + esc(T('rcShort')) + '</span></button>' +
+        '<button type="button" class="pm-tb" id="pm-xt" title="' + esc(T('xt_title')) + '" aria-haspopup="menu">' + ic('plus') + '<span class="pm-hide-s">' + esc(T('xt_btn')) + '</span></button>' +
+        '<button type="button" class="pm-tb" id="pm-risk" title=""' + esc(T('rcTitle')) + '">' + ic('scale') + '<span class="pm-hide-s">' + esc(T('rcShort')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-bt" title="' + esc(T('tester')) + '">' + ic('bt') + '<span class="pm-hide-s">' + esc(T('testerShort')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-alert">' + ic('bell') + '<span>' + esc(T('alert')) + '</span></button>' +
         '<button type="button" class="pm-ib" id="pm-lay" title="' + esc(T('layout')) + '">' + ic('grid') + '</button>' +
@@ -2724,6 +2725,7 @@
     $('#pm-odm').onclick = function () { if (P.odmDialog) P.odmDialog(); };
     $('#pm-lq').onclick = function () { if (P.liqMap) P.liqMap(); };
     $('#pm-mtf').onclick = function () { if (P.mtf) P.mtf(); };
+    $('#pm-xt').onclick = function () { if (P.xtMenu) P.xtMenu(this); };
     $('#pm-data').onclick = function () { if (P.dataLib) P.dataLib(); };
     $('#pm-scr').onclick = function () { if (P.screener) P.screener(); };
     $('#pm-tpl').onclick = function (e) { tplMenu(e.currentTarget); };
