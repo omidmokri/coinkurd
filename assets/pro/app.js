@@ -195,7 +195,7 @@
       if (c && P.parseTF(c.tf)) n.tf = c.tf;
       if (c && TYPES.indexOf(c.type) >= 0) n.type = c.type;
       if (c && c.tp && typeof c.tp === 'object') n.tp = tpSane(c.tp);
-      if (c && Array.isArray(c.inds)) n.inds = c.inds.filter(function (x) { return x && (I.DEF[x.id] || LAYERS[x.id]); }).map(function (x) { return { id: x.id, p: I.DEF[x.id] ? I.params(x.id, x.p) : {}, u: typeof x.u === 'string' ? x.u.slice(0, 16) : P.uid(), off: !!x.off }; });
+      if (c && Array.isArray(c.inds)) n.inds = c.inds.filter(function (x) { return x && (I.DEF[x.id] || LAYERS[x.id]); }).map(function (x) { return { id: x.id, p: I.DEF[x.id] ? I.params(x.id, x.p) : {}, u: typeof x.u === 'string' ? x.u.slice(0, 16) : P.uid(), off: !!x.off, st: saneSt(x.id, x.st) }; });
       if (typeof c.ex === 'string' && ['coinbase', 'bybit', 'okx', 'kraken'].indexOf(c.ex) >= 0) n.ex = c.ex;
       if (c && c.scale) n.scale = { mode: [0, 1, 2].indexOf(c.scale.mode) >= 0 ? c.scale.mode : 0, auto: 1, inv: c.scale.inv ? 1 : 0 };  /* a manual price range is never stored, so a restored auto:0 would pin the series to the pane edge and the chart would look empty */
       return n;
@@ -286,6 +286,8 @@
   function LK() { return st.look; }
   function upC() { return st.look.up; }
   function dnC() { return st.look.dn; }
+  /* used by sane() below, so they are set before the saved state is read */
+  var HEX = /^#[0-9a-f]{6}$/i, SRCS = ['close', 'open', 'high', 'low', 'hl2', 'hlc3', 'ohlc4', 'hlcc4'], WIDTHS = [0.5, 1, 1.5, 2, 3, 4, 5, 6, 8], SRCOK = Object.create(null);
   var st = sane(S.get('ek_pro', null));
   /* 2026-12-05: the default indicator is Kurdistani Volume. A chart still holding only the old default (Style Cycle,
      untouched) gets the new one, once; Style Cycle stays in the list under Coin_Kurd */
@@ -614,7 +616,7 @@
         if (self._smcK !== key) { self._smcK = key; self._smc = []; want.forEach(function (x) { self._smc = self._smc.concat(I.structure(self.disp, x.p.len || 5, I.DEF[x.id].smc)); }); }
         return self._smc;
       }, foot: function () { return self.cfg.inds.some(function (x) { return x.id === 'fpbar' && !x.off; }); }, profiles: function () { return self.cfg.inds.filter(function (x) { return I.DEF[x.id] && I.DEF[x.id].prof && !x.off; }).map(function (x) { return { mode: I.DEF[x.id].prof, rows: x.p.rows }; }); }, emoji: function () { return st.emoji || EMOJI[0]; } });
-    this.drawer.keep = !!st.keep; this.drawer.magnet = st.magnet | 0; this.drawer.eraser = eraserOn;
+    this.drawer.keep = !!st.keep; this.drawer.magnet = st.magnet | 0; this.drawer.eraser = eraserOn; if (this._panes) this.drawer.setPanes(this._panes);
     if (curTool && st.active === this.i) this.drawer.setTool(curTool);
     this.mk = LW.createSeriesMarkers(s, []);
   };
@@ -777,6 +779,71 @@
   };
 
   /* ---- indicators */
+  /* ---------------------------------------------------------------- indicator style (owner 2026-12-05)
+     "Every indicator's settings must be as open as TradingView's, and more: colours, bounds, line types of the
+     overbought and oversold lines, the midline…" An indicator used to carry its numbers only (x.p). It now also carries a
+     style (x.st), and nothing in it is fixed: every plot has its colour, opacity, width, dash, shape, visibility and
+     axis label; the levels are a list the trader owns — change one, hide one, add a sixth, delete them all; the strip
+     between the outer levels can be filled; a band's fill can be recoloured or hidden; the pane's decimals and range can
+     be set; and an indicator that reads only the close can be pointed at another source. A style is stored only where it
+     differs from the default, and every value is checked on the way in (saneSt), since it is restored from storage. */
+  function stNum(v, lo, hi, df) { v = parseFloat(v); return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : df; }
+  /* a declared colour is #rrggbb or rgba(r,g,b,a): split it into the colour and the opacity the dialog edits */
+  function colSplit(c) {
+    if (HEX.test(c)) return [c, 100];
+    var m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)$/.exec(c || ''); if (!m) return ['#94a3b8', 100];
+    return ['#' + [m[1], m[2], m[3]].map(function (v) { return ('0' + Math.min(255, +v).toString(16)).slice(-2); }).join(''), m[4] == null ? 100 : Math.round(Math.min(1, +m[4]) * 100)];
+  }
+  function plotDef(D, j) { var pl = D.plots[j], k = pl[1], cs = colSplit(pl[2]); return { c: cs[0], a: cs[1], w: k === 'dots' ? 1 : D.kv && pl[0] === 'ma' ? 2 : 1.5, d: 0, t: k, h: 0, cu: '#34d399', cd: '#ff5a4d' }; }
+  function plotSt(x, D, j) { return Object.assign(plotDef(D, j), (x.st && x.st.pl && x.st.pl[D.plots[j][0]]) || {}); }
+  function levelsOf(x, D) { return x.st && x.st.lv ? x.st.lv : (D.levels || []).map(function (v) { return { v: v, c: '#ffffff', a: 22, w: 1, d: 2, h: 0, ax: 0 }; }); }
+  function saneSt(id, s) {
+    var D = I.DEF[id]; if (!D || !s || typeof s !== 'object') return undefined; var o = {};
+    if (s.pl && typeof s.pl === 'object') {
+      var pl = {}; D.plots.forEach(function (p) {
+        var q = s.pl[p[0]], r = {}; if (!q || typeof q !== 'object') return;
+        if (HEX.test(q.c)) r.c = q.c; if (q.a != null) r.a = Math.round(stNum(q.a, 0, 100, 100)); if (q.w != null) r.w = stNum(q.w, 0.5, 8, 1.5); if (q.d != null) r.d = stNum(q.d, 0, 4, 0) | 0;
+        if (p[1] !== 'hist' && /^(line|step|dots|mark)$/.test(q.t)) r.t = q.t; if (q.h != null) r.h = q.h ? 1 : 0; if (q.lv != null) r.lv = q.lv ? 1 : 0;
+        if (HEX.test(q.cu)) r.cu = q.cu; if (HEX.test(q.cd)) r.cd = q.cd;
+        if (Object.keys(r).length) pl[p[0]] = r;
+      }); if (Object.keys(pl).length) o.pl = pl;
+    }
+    if (Array.isArray(s.lv)) o.lv = s.lv.slice(0, 40).map(function (l) { return l && isFinite(parseFloat(l.v)) ? { v: parseFloat(l.v), c: HEX.test(l.c) ? l.c : '#ffffff', a: Math.round(stNum(l.a, 0, 100, 22)), w: stNum(l.w, 0.5, 8, 1), d: stNum(l.d, 0, 4, 2) | 0, h: l.h ? 1 : 0, ax: l.ax ? 1 : 0 } : null; }).filter(Boolean);
+    if (s.bg && typeof s.bg === 'object' && s.bg.on) o.bg = { on: 1, c: HEX.test(s.bg.c) ? s.bg.c : '#7e57c2', a: Math.round(stNum(s.bg.a, 0, 100, 10)) };
+    if (s.fill && typeof s.fill === 'object' && (s.fill.h || HEX.test(s.fill.c))) o.fill = { h: s.fill.h ? 1 : 0, c: HEX.test(s.fill.c) ? s.fill.c : null, a: Math.round(stNum(s.fill.a, 0, 100, 8)) };
+    if (s.prec != null && s.prec !== '') o.prec = stNum(s.prec, 0, 8, 2) | 0;
+    if (s.min != null && s.min !== '' && isFinite(parseFloat(s.min))) o.min = parseFloat(s.min);
+    if (s.max != null && s.max !== '' && isFinite(parseFloat(s.max))) o.max = parseFloat(s.max);
+    if (SRCS.indexOf(s.src) > 0) o.src = s.src;
+    return Object.keys(o).length ? o : undefined;
+  }
+  /* an indicator may take another source only if it reads nothing but the close: found by trying it, on two made-up
+     series that share every close and differ in every open, high and low */
+  function srcOk(id) {
+    if (id in SRCOK) return SRCOK[id]; var r = false;
+    try {
+      var D = I.DEF[id];
+      if (D && !D.ext && !D.ui && !D.smc && !D.prof && !D.marks && !D.shapes && !D.kv && !D.spiral) {
+        var A = [], B = [], p = 100; for (var i = 0; i < 260; i++) { p *= 1 + Math.sin(i * 1.7) * 0.01 + Math.cos(i * 0.37) * 0.006; A.push({ t: 1700000000 + i * 3600, o: p * 0.999, h: p * 1.004, l: p * 0.995, c: p, v: 100 + (i % 7) * 13 }); B.push({ t: 1700000000 + i * 3600, o: p * 1.002, h: p * 1.011, l: p * 0.989, c: p, v: 100 + (i % 7) * 13 }); }
+        var pp = I.params(id, {}), a = JSON.stringify(I.compute(id, A, pp)); r = a.length > 40 && a === JSON.stringify(I.compute(id, B, pp));
+      }
+    } catch (e) { r = false; }
+    return (SRCOK[id] = r);
+  }
+  function srcBars(bars, k) {
+    return bars.map(function (b) { var v = k === 'open' ? b.o : k === 'high' ? b.h : k === 'low' ? b.l : k === 'hl2' ? (b.h + b.l) / 2 : k === 'hlc3' ? (b.h + b.l + b.c) / 3 : k === 'ohlc4' ? (b.o + b.h + b.l + b.c) / 4 : (b.h + b.l + 2 * b.c) / 4; return { t: b.t, o: b.o, h: b.h, l: b.l, c: v, v: b.v }; });
+  }
+  /* the strip between the outermost shown levels, painted under the plots */
+  function LevelBg(rec) {
+    var self = this; this.rec = rec;
+    this.prim = { attached: function () { }, detached: function () { }, updateAllViews: function () { },
+      paneViews: function () { return [{ zOrder: function () { return 'bottom'; }, renderer: function () { return { draw: function (tg) { tg.useMediaCoordinateSpace(function (sp) {
+        var x = self.rec.x, bg = x.st && x.st.bg, L = levelsOf(x, self.rec.def).filter(function (l) { return !l.h; }); if (!bg || !bg.on || L.length < 2) return;
+        var hi = -Infinity, lo = Infinity; L.forEach(function (l) { if (l.v > hi) hi = l.v; if (l.v < lo) lo = l.v; });
+        var s = self.rec.list[0], y0 = s.priceToCoordinate(hi), y1 = s.priceToCoordinate(lo); if (y0 == null || y1 == null) return;
+        sp.context.fillStyle = rgba(bg.c, bg.a / 100); sp.context.fillRect(0, Math.min(y0, y1), sp.mediaSize.width, Math.abs(y1 - y0));
+      }); } }; } }]; } };
+  }
   Cell.prototype.clearInds = function () {
     var ch = this.chart;
     Object.keys(this.series).forEach(function (u) { (this.series[u].list || []).forEach(function (s) { try { ch.removeSeries(s); } catch (e) { } }); if (this.series[u].band) { try { this.series[u].band.detach(); } catch (e) { } } }, this);
@@ -785,25 +852,29 @@
   };
   Cell.prototype.buildInds = function () {
     this.clearInds();
-    var ch = this.chart, self = this, pane = 0;
+    var ch = this.chart, self = this, pane = 0, panes = [];
     this.cfg.inds.forEach(function (x) {
       var D = I.DEF[x.id]; if (!D || x.off) return;
-      var pi = D.pane === true ? ++pane : 0, list = [], keys = [];
-      D.plots.forEach(function (pl) {
-        var key = pl[0], kind = pl[1], col = pl[2], s;
-        var base = { priceLineVisible: false, lastValueVisible: pi > 0 && kind !== 'dots' && (!D.lastv || D.lastv.indexOf(key) >= 0), crosshairMarkerVisible: false, title: '' };
+      var pi = D.pane === true ? ++pane : 0, list = [], keys = [], ST = x.st || {};
+      D.plots.forEach(function (pl, j) {
+        var key = pl[0], Q = plotSt(x, D, j), kind = pl[1] === 'hist' ? 'hist' : Q.t === 'mark' ? 'line' : Q.t, col = rgba(Q.c, Q.a / 100), s;
+        var base = { priceLineVisible: false, lastValueVisible: Q.lv != null ? !!Q.lv : pi > 0 && kind !== 'dots' && (!D.lastv || D.lastv.indexOf(key) >= 0), crosshairMarkerVisible: false, title: '', visible: !Q.h };
         if (D.pane === 'vol') { base.priceScaleId = 'v_' + x.u; base.lastValueVisible = false; }
         if (kind === 'hist') s = ch.addSeries(LW.HistogramSeries, Object.assign(base, { color: 'rgba(148,163,184,.5)', priceFormat: x.id === 'vol' ? { type: 'volume' } : { type: 'price', precision: 2, minMove: 0.01 } }), pi);
-        else s = ch.addSeries(LW.LineSeries, Object.assign(base, { color: col, lineWidth: kind === 'dots' ? 1 : D.kv && key === 'ma' ? 2 : 1.5, lineVisible: kind !== 'dots', lineType: kind === 'step' ? 1 : 0, pointMarkersVisible: kind === 'dots', pointMarkersRadius: kind === 'dots' && x.id === 'fract' ? 2.6 : 1.6 }), pi);
+        else s = ch.addSeries(LW.LineSeries, Object.assign(base, { color: col, lineWidth: Q.w, lineStyle: Q.d, lineVisible: kind !== 'dots', lineType: kind === 'step' ? 1 : 0, pointMarkersVisible: kind === 'dots' || Q.t === 'mark', pointMarkersRadius: kind === 'dots' && x.id === 'fract' ? 2.6 : Math.max(1.6, Q.w + 0.4) }), pi);
         if (D.pane === 'vol') s.priceScale().applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
         list.push(s); keys.push(key);
       });
-      if (D.levels && list[0]) D.levels.forEach(function (lv) { list[0].createPriceLine({ price: lv, color: 'rgba(255,255,255,.22)', lineWidth: 1, lineStyle: 2, axisLabelVisible: false }); });
-      if (D.range && pi) list[0].applyOptions({ autoscaleInfoProvider: function () { return { priceRange: { minValue: D.range[0], maxValue: D.range[1] } }; } });
+      if (pi && list[0]) levelsOf(x, D).forEach(function (lv) { if (!lv.h) list[0].createPriceLine({ price: lv.v, color: rgba(lv.c, lv.a / 100), lineWidth: lv.w, lineStyle: lv.d, axisLabelVisible: !!lv.ax, title: '' }); });
+      if (pi && list[0]) {                                /* the pane's range: the trader's two bounds, else the indicator's own, else automatic */
+        var rmin = ST.min != null ? ST.min : D.range ? D.range[0] : null, rmax = ST.max != null ? ST.max : D.range ? D.range[1] : null;
+        if (rmin != null && rmax != null && rmax > rmin) list[0].applyOptions({ autoscaleInfoProvider: function () { return { priceRange: { minValue: rmin, maxValue: rmax } }; } });
+      }
       /* pane values: volume-like ones abbreviated (1.2K), price-unit ones with the symbol's decimals, the rest with 2 */
       if (pi && D.fmt === 'vol') list.forEach(function (s) { s.applyOptions({ priceFormat: { type: 'volume' } }); });
       else if (pi && D.fmt === 'price') list.forEach(function (s) { s.applyOptions({ priceFormat: { type: 'price', precision: self.prec(), minMove: Math.pow(10, -self.prec()) } }); });
       else if (pi) list.forEach(function (s) { s.applyOptions({ priceFormat: { type: 'price', precision: 2, minMove: 0.01 } }); });
+      if (pi && ST.prec != null) list.forEach(function (s) { s.applyOptions({ priceFormat: { type: 'price', precision: ST.prec, minMove: Math.pow(10, -ST.prec) } }); });
       if (x.id !== 'vol' && pi === 0 && D.pane !== 'vol') list.forEach(function (s) { s.applyOptions({ priceFormat: { type: 'price', precision: self.prec(), minMove: Math.pow(10, -self.prec()) } }); });
       if (D.spiral && list[0]) {                          /* the Bitcoin Spiral paints its own pane */
         try {
@@ -813,17 +884,24 @@
       }
       var rec = { list: list, keys: keys, def: D, x: x, pane: pi };
       if (D.band || D.cloud) { rec.band = new Band(self, rec); list[0].attachPrimitive(rec.band.prim); }
+      if (pi && list[0]) {
+        if (ST.bg && ST.bg.on) { try { list[0].attachPrimitive(new LevelBg(rec).prim); } catch (e) { } }
+        var dp = ST.prec != null ? ST.prec : D.fmt === 'price' ? self.prec() : 2;
+        panes.push({ pn: x.id, series: list[0], pi: (function (k) { return function () { return k; }; })(pi), fmt: D.fmt === 'vol' ? function (v) { return P.fmtVol ? P.fmtVol(v) : String(Math.round(v)); } : (function (n) { return function (v) { return (+v).toFixed(n); }; })(dp) });
+      }
       if (D.kv && list[1]) { rec.kv = new KVol(self, rec); list[1].attachPrimitive(rec.kv.prim); }
       self.series[x.u] = rec;
     });
     var ps = ch.panes();
     try { ps[0].setStretchFactor(ps.length > 2 ? 2.4 : 3); for (var k = 1; k < ps.length; k++) ps[k].setStretchFactor(1); } catch (e) { }
-    this.indSig = this.cfg.inds.map(function (x) { return x.id + JSON.stringify(x.p) + (x.off ? 0 : 1); }).join('|') + this.cfg.type;
+    this._panes = panes; if (this.drawer) this.drawer.setPanes(panes);      /* each indicator pane can be drawn on (draw.js) */
+    this.indSig = this.cfg.inds.map(function (x) { return x.id + JSON.stringify(x.p) + (x.off ? 0 : 1) + (x.st ? JSON.stringify(x.st) : ''); }).join('|') + this.cfg.type;
   };
   Cell.prototype.indValues = function (x, bars) {
     if (!bars.length) return {};
     var src = this.cfg.type === 'heikin' && x.id !== 'vol' ? this.disp : bars;
     if (x.id === 'kvol') return I.compute('kvol', bars, x.p, kvOpt(this, x, bars));
+    if (x.st && x.st.src && srcOk(x.id)) src = srcBars(src, x.st.src);
     return I.compute(x.id, src, x.p);
   };
   /* server-made series some indicators stand on (Style Cycle, Spiral: data/kind.json · Macro Regime: data/macro_regime.json) */
@@ -867,7 +945,7 @@
   }
   Cell.prototype.renderInds = function (full, isNew) {
     ensureExt(this);
-    var sig = this.cfg.inds.map(function (x) { return x.id + JSON.stringify(x.p) + (x.off ? 0 : 1); }).join('|') + this.cfg.type;
+    var sig = this.cfg.inds.map(function (x) { return x.id + JSON.stringify(x.p) + (x.off ? 0 : 1) + (x.st ? JSON.stringify(x.st) : ''); }).join('|') + this.cfg.type;
     if (sig !== this.indSig) { this.buildInds(); full = true; }
     var self = this, bars = this.xform() ? this.disp : this.replay ? this.bars.slice(0, this.replay.i + 1) : this.bars, D = this.disp, n = bars.length, sec = this.tfSec();
     if (!n) return;
@@ -883,9 +961,10 @@
         var color = null;
         if (v.col && v.col[key]) { var ca = v.col[key]; color = function (i) { return ca[i] || null; }; }
         else if (rec.def.plots[j][1] === 'hist') color = function (i) {
+          var HQ = plotSt(x, rec.def, j);
           if (id === 'ksc') return ['rgba(21,101,192,.85)', 'rgba(0,188,212,.75)', 'rgba(0,200,83,.85)', 'rgba(255,140,0,.85)', 'rgba(255,0,0,.85)'][v.ph[i]] || 'rgba(128,128,128,.4)';
-          if (id === 'vol') { var b = D[i] || bars[i]; return b && b.c >= b.o ? 'rgba(52,211,153,.42)' : 'rgba(255,90,77,.42)'; }
-          var val = arr[i], pv = arr[i - 1]; return val >= 0 ? (pv != null && val < pv ? 'rgba(52,211,153,.45)' : 'rgba(52,211,153,.85)') : (pv != null && val > pv ? 'rgba(255,90,77,.45)' : 'rgba(255,90,77,.85)');
+          if (id === 'vol') { var b = D[i] || bars[i]; return b && b.c >= b.o ? rgba(HQ.cu, 0.42) : rgba(HQ.cd, 0.42); }
+          var val = arr[i], pv = arr[i - 1]; return val >= 0 ? rgba(HQ.cu, pv != null && val < pv ? 0.45 : 0.85) : rgba(HQ.cd, pv != null && val > pv ? 0.45 : 0.85);
         };
         if (rec.def.breaks) color = function (i) { var a = arr[i], b = arr[i + 1]; return I.ok(a) && I.ok(b) && a !== b ? 'rgba(0,0,0,0)' : null; };   /* LW colours a segment by its first point */
         function tAt(i) { var k = i + shift; if (k < n) return k >= 0 ? bars[k].t : null; return bars[n - 1].t + (k - n + 1) * sec; }
@@ -1001,7 +1080,7 @@
       }
       html += '<div class="pm-li' + (x.off ? ' off' : '') + '" data-u="' + esc(x.u) + '"><span class="pm-ln">' + esc(name) + '</span> ' + vals +
         '<span class="pm-lact"><button type="button" class="pm-ib" data-a="eye" title="' + esc(T(x.off ? 'show' : 'hide')) + '" aria-label="' + esc(T(x.off ? 'show' : 'hide') + ' · ' + name) + '">' + ic(x.off ? 'eyeoff' : 'eye') + '</button>' +
-        (D && Object.keys(D.p).length ? '<button type="button" class="pm-ib" data-a="set" title="' + esc(T('settings')) + '" aria-label="' + esc(T('settings') + ' · ' + name) + '">' + ic('gear') + '</button>' : '') +
+        (D ? '<button type="button" class="pm-ib" data-a="set" title="' + esc(T('settings')) + '" aria-label="' + esc(T('settings') + ' · ' + name) + '">' + ic('gear') + '</button>' : '') +
         '<button type="button" class="pm-ib" data-a="del" title="' + esc(T('remove')) + '" aria-label="' + esc(T('remove') + ' · ' + name) + '">' + ic('x') + '</button></span></div>';
     });
     /* on a phone there is no hover to reveal these buttons, so they always show (mshell.css); the rows can fold away
@@ -1040,7 +1119,7 @@
   Cell.prototype.indsChanged = function () { this.renderInds(true); this.layers(); this.legend(); macroBox(this); if (this.drawer) this.drawer.update(); if (st.sync.ind) syncInds(this); save(); emit('inds', this); };
   /* «sync indicators»: every chart gets the same indicators, with the same settings, as the one just changed */
   var syncingInds = false;
-  function cloneInds(a) { return a.map(function (x) { return { id: x.id, p: JSON.parse(JSON.stringify(x.p || {})), off: x.off ? 1 : undefined, u: P.uid() }; }).map(function (x) { if (!x.off) delete x.off; return x; }); }
+  function cloneInds(a) { return a.map(function (x) { return { id: x.id, p: JSON.parse(JSON.stringify(x.p || {})), off: x.off ? 1 : undefined, u: P.uid(), st: x.st ? saneSt(x.id, JSON.parse(JSON.stringify(x.st))) : undefined }; }).map(function (x) { if (!x.off) delete x.off; if (!x.st) delete x.st; return x; }); }
   function syncInds(src) {
     if (syncingInds || !src || cells.length < 2) return;
     syncingInds = true;
@@ -1142,7 +1221,8 @@
       }
       prev = pt;
     }
-    if (used.u) { ctx.fillStyle = D.cloud ? 'rgba(52,211,153,.14)' : D.band[2]; ctx.fill(paths.u); }
+    var F = rec.x.st && rec.x.st.fill; if (F && F.h) return;
+    if (used.u) { ctx.fillStyle = F && F.c ? rgba(F.c, F.a / 100) : D.cloud ? 'rgba(52,211,153,.14)' : D.band[2]; ctx.fill(paths.u); }
     if (used.d) { ctx.fillStyle = 'rgba(255,90,77,.14)'; ctx.fill(paths.d); }
   };
 
@@ -1620,7 +1700,7 @@
     function drawAct() {
       act.innerHTML = a.cfg.inds.length ? a.cfg.inds.map(function (x) { var nm = indName(x); return '<div class="pm-ia' + (x.off ? ' off' : '') + '" data-u="' + esc(x.u) + '"><span>' + esc(nm) + '</span>' +
         '<button type="button" class="pm-ib" data-a="eye" title="' + esc(T(x.off ? 'show' : 'hide')) + '" aria-label="' + esc(T(x.off ? 'show' : 'hide') + ' · ' + nm) + '">' + ic(x.off ? 'eyeoff' : 'eye') + '</button>' +
-        (I.DEF[x.id] && Object.keys(I.DEF[x.id].p).length ? '<button type="button" class="pm-ib" data-a="set" title="' + esc(T('settings')) + '" aria-label="' + esc(T('settings') + ' · ' + nm) + '">' + ic('gear') + '</button>' : '') +
+        (I.DEF[x.id] ? '<button type="button" class="pm-ib" data-a="set" title="' + esc(T('settings')) + '" aria-label="' + esc(T('settings') + ' · ' + nm) + '">' + ic('gear') + '</button>' : '') +
         '<button type="button" class="pm-ib" data-a="del" title="' + esc(T('remove')) + '" aria-label="' + esc(T('remove') + ' · ' + nm) + '">' + ic('trash') + '</button></div>'; }).join('') : '<p class="pm-empty">' + esc(T('noInds')) + '</p>';
       $$('.pm-ia', act).forEach(function (r) {
         var u = r.getAttribute('data-u'), x = a.cfg.inds.filter(function (z) { return z.u === u; })[0];
@@ -1641,18 +1721,112 @@
     if (id === 'ema' && cell.cfg.inds.some(function (z) { return z.id === 'ema' && z.p.len === 50; })) x.p.len = 200;
     cell.cfg.inds.push(x); cell.indsChanged(); toast(T('added', { n: indName(x) }));
   }
-  function indSettings(cell, x) {
+  /* An indicator's settings: Inputs (its numbers, and its source where it has one) and Style (everything it draws).
+     Inputs apply with the button, as before; Style shows on the chart as it is changed. */
+  function indSettings(cell, x, tab) {
     var D = I.DEF[x.id]; if (!D) return;
-    if (D.ui) return typedSettings(cell, x, D);
-    var f = h('<form class="pm-iset"></form>');
-    Object.keys(D.p).forEach(function (k) {
-      var row = h('<label class="pm-field"><span></span><input class="pm-in" type="number" step="any" inputmode="decimal"></label>');
+    var wrap = h('<div class="pm-itabs"><div class="pm-itb" role="tablist"><button type="button" role="tab" data-tab="in"></button><button type="button" role="tab" data-tab="st"></button></div><div class="pm-itp" data-pane="in"></div><div class="pm-itp" data-pane="st"></div></div>');
+    $('[data-tab=in]', wrap).textContent = T('is_inputs'); $('[data-tab=st]', wrap).textContent = T('is_style');
+    var fin = D.ui ? typedSettings(cell, x, D) : plainInputs(cell, x, D);
+    $('[data-pane=in]', wrap).appendChild(fin); $('[data-pane=st]', wrap).appendChild(styleForm(cell, x, D));
+    function show(t) { $$('[data-tab]', wrap).forEach(function (b) { var on = b.getAttribute('data-tab') === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); }); $$('[data-pane]', wrap).forEach(function (pn) { pn.hidden = pn.getAttribute('data-pane') !== t; }); }
+    $$('[data-tab]', wrap).forEach(function (b) { b.onclick = function () { show(b.getAttribute('data-tab')); }; });
+    show(tab || (fin._empty ? 'st' : 'in'));
+    var m = modal(T('in_' + x.id), wrap, { wide: 1 }); if (m) m.classList.add('pm-mside');
+  }
+  function plainInputs(cell, x, D) {
+    var f = h('<form class="pm-iset"></form>'), keys = Object.keys(D.p), src = srcOk(x.id);
+    keys.forEach(function (k) {
+      var row = h('<label class="pm-field"><span></span><input class="pm-in" type="number" step="any" inputmode="decimal" data-p></label>');
       $('span', row).textContent = T('p_' + k); $('input', row).value = x.p[k]; $('input', row).name = k; f.appendChild(row);
     });
+    if (src) {
+      var sr = h('<label class="pm-field"><span></span><select class="pm-in" name="__src"></select></label>'); $('span', sr).textContent = T('is_src');
+      SRCS.forEach(function (k) { var o = new Option(T('is_src_' + k), k); if ((x.st && x.st.src || 'close') === k) o.selected = true; $('select', sr).appendChild(o); }); f.appendChild(sr);
+    }
+    if (!keys.length && !src) { var e = h('<p class="pm-note"></p>'); e.textContent = T('is_noin'); f.appendChild(e); f._empty = true; return f; }
     f.appendChild(h('<div class="pm-row"><button class="pm-btn pri" type="submit">' + esc(T('apply')) + '</button><button class="pm-btn" type="button" data-r>' + esc(T('reset')) + '</button></div>'));
-    f.onsubmit = function (e) { e.preventDefault(); var p = {}; $$('input', f).forEach(function (i) { p[i.name] = i.value; }); x.p = I.params(x.id, p); closeModal(); cell.indsChanged(); };
-    $('[data-r]', f).onclick = function () { x.p = I.params(x.id, {}); closeModal(); cell.indsChanged(); };
-    modal(T('in_' + x.id), f);
+    function setSrc(v) { var s2 = Object.assign({}, x.st || {}); if (v && v !== 'close') s2.src = v; else delete s2.src; x.st = saneSt(x.id, s2); if (!x.st) delete x.st; }
+    f.onsubmit = function (e) { e.preventDefault(); var p = {}; $$('input[data-p]', f).forEach(function (i) { p[i.name] = i.value; }); x.p = I.params(x.id, p); if (src) setSrc($('select', f).value); closeModal(); cell.indsChanged(); };
+    $('[data-r]', f).onclick = function () { x.p = I.params(x.id, {}); if (src) setSrc('close'); closeModal(); cell.indsChanged(); };
+    return f;
+  }
+  function styleForm(cell, x, D) {
+    var f = h('<form class="pm-iset pm-ist"></form>'), pane = D.pane === true, tmr = 0;
+    var S = JSON.parse(JSON.stringify(x.st || {}));                       /* the working copy the controls write into */
+    function commit() { x.st = saneSt(x.id, S); if (!x.st) delete x.st; clearTimeout(tmr); tmr = setTimeout(function () { cell.indsChanged(); }, 90); }
+    function head(t) { var g = h('<h4 class="pm-h4"></h4>'); g.textContent = t; f.appendChild(g); }
+    function sel(opts, val, on) { var e = h('<select class="pm-in"></select>'); opts.forEach(function (o) { var op = new Option(o[1], String(o[0])); if (String(o[0]) === String(val)) op.selected = true; e.appendChild(op); }); e.onchange = function () { on(e.value); }; return e; }
+    function col(val, on) { var e = h('<input type="color" class="pm-in">'); e.value = HEX.test(val) ? val : '#94a3b8'; e.oninput = function () { on(e.value); }; return e; }
+    function rng(val, on) { var e = h('<input type="range" min="0" max="100" step="1" class="pm-rg">'); e.value = val; e.title = T('is_op'); e.setAttribute('aria-label', T('is_op')); e.oninput = function () { on(+e.value); }; return e; }
+    function chk(val, on, title) { var e = h('<input type="checkbox">'); e.checked = !!val; e.title = title; e.setAttribute('aria-label', title); e.onchange = function () { on(e.checked); }; return e; }
+    function num(val, on, ph) { var e = h('<input class="pm-in" type="number" step="any" inputmode="decimal" dir="ltr">'); e.value = val == null ? '' : val; if (ph) e.placeholder = ph; e.oninput = function () { on(e.value); }; return e; }
+    var LINES = [0, 1, 2, 3, 4].map(function (k) { return [k, T('is_ln_' + k)]; }), WOPT = WIDTHS.map(function (w) { return [w, w + ' px']; });
+    /* plots */
+    head(T('is_plots'));
+    D.plots.forEach(function (pl, j) {
+      var key = pl[0], Q = plotSt(x, D, j), hist = pl[1] === 'hist';
+      function put(k, v) { S.pl = S.pl || {}; S.pl[key] = S.pl[key] || {}; S.pl[key][k] = v; commit(); }
+      var row = h('<div class="pm-sr"></div>'), nm = h('<b></b>'); nm.textContent = D.plots.length === 1 ? T('in_' + x.id) : key; nm.dir = 'ltr';
+      row.appendChild(chk(!Q.h, function (v) { put('h', v ? 0 : 1); }, T('is_show'))); row.appendChild(nm);
+      if (hist) { var u = col(Q.cu, function (v) { put('cu', v); }), dn = col(Q.cd, function (v) { put('cd', v); }); u.title = T('is_up'); dn.title = T('is_dn'); u.setAttribute('aria-label', T('is_up')); dn.setAttribute('aria-label', T('is_dn')); row.appendChild(u); row.appendChild(dn); }
+      else {
+        row.appendChild(col(Q.c, function (v) { put('c', v); })); row.appendChild(rng(Q.a, function (v) { put('a', v); }));
+        row.appendChild(sel(WOPT, Q.w, function (v) { put('w', +v); })); row.appendChild(sel(LINES, Q.d, function (v) { put('d', +v); }));
+        row.appendChild(sel([['line', T('is_t_line')], ['step', T('is_t_step')], ['dots', T('is_t_dots')], ['mark', T('is_t_mark')]], Q.t, function (v) { put('t', v); }));
+        var lvDef = Q.lv != null ? !!Q.lv : pane && Q.t !== 'dots' && (!D.lastv || D.lastv.indexOf(key) >= 0);
+        if (pane) { var lb = h('<label class="pm-sc"></label>'); lb.appendChild(chk(lvDef, function (v) { put('lv', v ? 1 : 0); }, T('is_axis'))); lb.appendChild(d.createTextNode(T('is_axis'))); row.appendChild(lb); }
+      }
+      f.appendChild(row);
+    });
+    /* levels: a list the trader owns */
+    if (pane) {
+      head(T('is_levels'));
+      var box = h('<div class="pm-lvs"></div>'); f.appendChild(box);
+      var drawLv = function () {
+        box.textContent = '';
+        var L = S.lv || levelsOf(x, D).map(function (l) { return Object.assign({}, l); });
+        function own() { if (!S.lv) S.lv = L; return S.lv; }
+        L.forEach(function (lv, i) {
+          var row = h('<div class="pm-sr"></div>');
+          row.appendChild(chk(!lv.h, function (v) { own()[i].h = v ? 0 : 1; commit(); }, T('is_show')));
+          row.appendChild(num(lv.v, function (v) { if (isFinite(parseFloat(v))) { own()[i].v = parseFloat(v); commit(); } }));
+          row.appendChild(col(lv.c, function (v) { own()[i].c = v; commit(); })); row.appendChild(rng(lv.a, function (v) { own()[i].a = v; commit(); }));
+          row.appendChild(sel(WOPT, lv.w, function (v) { own()[i].w = +v; commit(); })); row.appendChild(sel(LINES, lv.d, function (v) { own()[i].d = +v; commit(); }));
+          var lb = h('<label class="pm-sc"></label>'); lb.appendChild(chk(lv.ax, function (v) { own()[i].ax = v ? 1 : 0; commit(); }, T('is_axis'))); lb.appendChild(d.createTextNode(T('is_axis'))); row.appendChild(lb);
+          var rm = h('<button type="button" class="pm-ib">' + ic('trash') + '</button>'); rm.title = T('is_del'); rm.setAttribute('aria-label', T('is_del')); rm.onclick = function () { own().splice(i, 1); commit(); drawLv(); }; row.appendChild(rm);
+          box.appendChild(row);
+        });
+        var add = h('<button type="button" class="pm-btn pm-lva"></button>'); add.textContent = '＋ ' + T('is_add');
+        add.onclick = function () { var A = own(), last = A.length ? A[A.length - 1] : null; A.push({ v: last ? last.v : 50, c: last ? last.c : '#ffffff', a: last ? last.a : 45, w: 1, d: 2, h: 0, ax: 0 }); commit(); drawLv(); var ins = $$('input[type=number]', box); if (ins.length) ins[ins.length - 1].focus(); };
+        box.appendChild(add);
+      };
+      drawLv();
+      var bg = S.bg || { on: 0, c: '#7e57c2', a: 10 }, br = h('<div class="pm-sr"></div>'), bn = h('<b></b>'); bn.textContent = T('is_bg');
+      function putBg(k, v) { S.bg = S.bg || { on: 0, c: '#7e57c2', a: 10 }; S.bg[k] = v; commit(); }
+      br.appendChild(chk(bg.on, function (v) { putBg('on', v ? 1 : 0); }, T('is_show'))); br.appendChild(bn); br.appendChild(col(bg.c, function (v) { putBg('c', v); })); br.appendChild(rng(bg.a, function (v) { putBg('a', v); })); f.appendChild(br);
+    }
+    if (D.band || D.cloud) {
+      var F = S.fill || {}, bc = colSplit(D.band ? D.band[2] : 'rgba(52,211,153,.14)'), fr = h('<div class="pm-sr"></div>'), fn = h('<b></b>'); fn.textContent = T('is_fill');
+      function putF(k, v) { S.fill = S.fill || { h: 0, c: bc[0], a: bc[1] }; S.fill[k] = v; commit(); }
+      fr.appendChild(chk(!F.h, function (v) { putF('h', v ? 0 : 1); }, T('is_show'))); fr.appendChild(fn); fr.appendChild(col(F.c || bc[0], function (v) { putF('c', v); })); fr.appendChild(rng(F.a != null ? F.a : bc[1], function (v) { putF('a', v); })); f.appendChild(fr);
+    }
+    if (pane) {
+      head(T('is_scale'));
+      var sc = h('<div class="pm-sr pm-ssc"></div>');
+      function lab(t, el) { var l = h('<label class="pm-sc"></label>'); l.appendChild(d.createTextNode(t + ' ')); l.appendChild(el); sc.appendChild(l); }
+      lab(T('is_prec'), sel([['', T('is_auto')]].concat([0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return [n, String(n)]; })), S.prec == null ? '' : S.prec, function (v) { if (v === '') delete S.prec; else S.prec = +v; commit(); }));
+      lab(T('is_min'), num(S.min, function (v) { if (v === '') delete S.min; else S.min = v; commit(); }, T('is_auto')));
+      lab(T('is_max'), num(S.max, function (v) { if (v === '') delete S.max; else S.max = v; commit(); }, T('is_auto')));
+      f.appendChild(sc);
+    }
+    var foot = h('<div class="pm-row"><button class="pm-btn pri" type="button" data-ok></button><button class="pm-btn" type="button" data-df></button></div>');
+    $('[data-ok]', foot).textContent = T('close'); $('[data-df]', foot).textContent = T('is_def');
+    $('[data-ok]', foot).onclick = closeModal;
+    $('[data-df]', foot).onclick = function () { var keep = x.st && x.st.src; x.st = keep ? { src: keep } : undefined; if (!x.st) delete x.st; cell.indsChanged(); closeModal(); indSettings(cell, x, 'st'); };
+    f.onsubmit = function (e) { e.preventDefault(); };
+    f.appendChild(foot);
+    return f;
   }
 
   /* settings of an indicator that lists its inputs by kind (Kurdistani Volume): groups, numbers, on/off, lists and
@@ -1680,7 +1854,7 @@
     f.appendChild(h('<div class="pm-row"><button class="pm-btn pri" type="submit">' + esc(T('apply')) + '</button><button class="pm-btn" type="button" data-r>' + esc(T('reset')) + '</button></div>'));
     f.onsubmit = function (e) { e.preventDefault(); read(); closeModal(); };
     $('[data-r]', f).onclick = function () { x.p = I.params(x.id, {}); closeModal(); cell.indsChanged(); };
-    modal(T('in_' + x.id), f);
+    return f;
   }
 
   /* ---- templates (indicator sets) */
@@ -2951,7 +3125,7 @@
   d.addEventListener('keydown', function (e) {
     if (!root || e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
     var a = active(); if (!a) return;
-    if (e.key === 'Escape') { if (openModal) closeModal(); else if (openMenu) closeMenu(); else if (openFly) closeFly(); else if (a.drawer.cur) a.drawer.cancel(); else if (openFly) closeFly(); else if (curTool || eraserOn) setTool(null); else a.drawer.select(null); return; }
+    if (e.key === 'Escape') { if (openModal) closeModal(); else if (openMenu) closeMenu(); else if (openFly) closeFly(); else if (a.drawer.busy()) a.drawer.cancel(); else if (openFly) closeFly(); else if (curTool || eraserOn) setTool(null); else a.drawer.select(null); return; }
     if ((e.key === 'Delete' || e.key === 'Backspace') && a.drawer.sel) { e.preventDefault(); removeDrawing(a, a.drawer.sel); return; }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) doRedo(); else doUndo(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); doRedo(); return; }
