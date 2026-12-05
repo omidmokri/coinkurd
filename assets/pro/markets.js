@@ -87,11 +87,18 @@
     OTHD: [N('دامیننس آلت‌کوین‌ها', 'دۆمینانسی ئاڵتکۆینەکان', 'هيمنة العملات البديلة', 'Altcoin dominance'), 'crypto', 'c:SOL'],
     TOTAL: [N('ارزش کل بازار کریپتو', 'کۆی بەهای بازاڕی کریپتۆ', 'القيمة السوقية الكلية للكريبتو', 'Total crypto market cap'), 'crypto', 'c:BTC'],
     TOTAL2: [N('ارزش بازار بدون بیت‌کوین', 'بەهای بازاڕ بێ بیتکۆین', 'القيمة السوقية دون بيتكوين', 'Market cap without Bitcoin'), 'crypto', 'c:ETH'],
-    TOTAL3: [N('ارزش بازار بدون بیت‌کوین و اتریوم', 'بەهای بازاڕ بێ بیتکۆین و ئیسیریۆم', 'القيمة السوقية دون بيتكوين وإيثريوم', 'Market cap without Bitcoin and Ether'), 'crypto', 'c:SOL']
+    TOTAL3: [N('ارزش بازار بدون بیت‌کوین و اتریوم', 'بەهای بازاڕ بێ بیتکۆین و ئیسیریۆم', 'القيمة السوقية دون بيتكوين وإيثريوم', 'Market cap without Bitcoin and Ether'), 'crypto', 'c:SOL'],
+    USDTD: [N('دامیننس تتر (USDT)', 'دۆمینانسی تەتەر (USDT)', 'هيمنة تيثر (USDT)', 'Tether dominance (USDT)'), 'crypto', 'c:USDT'], USDCD: [N('دامیننس یو‌اس‌دی‌سی (USDC)', 'دۆمینانسی USDC', 'هيمنة USDC', 'USDC dominance'), 'crypto', 'c:USDC'],
+    BNBD: [N('دامیننس بی‌ان‌بی', 'دۆمینانسی BNB', 'هيمنة BNB', 'BNB dominance'), 'crypto', 'c:BNB'], SOLD: [N('دامیننس سولانا', 'دۆمینانسی سۆلانا', 'هيمنة سولانا', 'Solana dominance'), 'crypto', 'c:SOL'],
+    XRPD: [N('دامیننس ریپل (XRP)', 'دۆمینانسی XRP', 'هيمنة XRP', 'XRP dominance'), 'crypto', 'c:XRP'], DOGED: [N('دامیننس دوج‌کوین', 'دۆمینانسی دۆجکۆین', 'هيمنة دوجكوين', 'Dogecoin dominance'), 'crypto', 'c:DOGE'],
+    TRXD: [N('دامیننس ترون', 'دۆمینانسی ترۆن', 'هيمنة ترون', 'TRON dominance'), 'crypto', 'c:TRX'],
+    /* crypto indices with one value a day (scripts/domstore.py) */
+    FNG: [N('شاخص ترس و طمع', 'پێوەری ترس و چاوچنۆکی', 'مؤشر الخوف والطمع', 'Fear & Greed index'), 'cidx', 'c:BTC'], ALTS: [N('شاخص فصل آلت‌کوین', 'پێوەری وەرزی ئاڵتکۆین', 'مؤشر موسم العملات البديلة', 'Altcoin season index'), 'cidx', 'c:ETH'],
+    CMC100: [N('شاخص CMC 100', 'پێوەری CMC 100', 'مؤشر CMC 100', 'CoinMarketCap 100 index'), 'cidx', 'c:BTC'], CMC20: [N('شاخص CMC 20', 'پێوەری CMC 20', 'مؤشر CMC 20', 'CoinMarketCap 20 index'), 'cidx', 'c:BTC']
   };
   function gmLogo(g) { var f = g[2] || 'us'; return f.indexOf('c:') === 0 ? '/data/logos/' + f.slice(2) + '.png' : '/assets/pro/flags/' + f + '.svg'; }
-  P.domList = function () { return Object.keys(GM).filter(function (k) { return GM[k][1] === 'crypto'; }).map(function (k) { return 'GM_' + k; }); };
-  P.gmList = function () { return Object.keys(GM).filter(function (k) { return GM[k][1] !== 'crypto'; }).map(function (k) { return 'GM_' + k; }); };      /* Binance has one-letter coins too: S, W, T, A… */
+  P.domList = function () { return Object.keys(GM).filter(function (k) { return GM[k][1] === 'crypto' || GM[k][1] === 'cidx'; }).map(function (k) { return 'GM_' + k; }); };
+  P.gmList = function () { return Object.keys(GM).filter(function (k) { return GM[k][1] !== 'crypto' && GM[k][1] !== 'cidx'; }).map(function (k) { return 'GM_' + k; }); };      /* Binance has one-letter coins too: S, W, T, A… */
   function lang() { var A = P.app; return A && A.LANG ? A.LANG() : 'fa'; }
   function iconUrl(ic) { var k = ic.slice(2); return ic[0] === 'f' ? '/assets/pro/flags/' + k + '.svg' : ic[0] === 'i' ? '/assets/pro/ic/' + k + '.svg' : '/data/logos/' + k + '.png'; }
 
@@ -103,7 +110,7 @@
       return { sym: sym, kind: 'ir', base: c.key, quote: c.div === 1 ? 'USD' : 'IRT', name: c.n, logo: iconUrl(c.icon), coin: c.icon[0] === 'c' ? c.icon.slice(2) : null,
         src: 'tgju', minSec: c.daily ? 86400 : 300, grade: c.g, div: c.div, grp: c.grp };
     }
-    if (sym.indexOf('GM_') === 0) { var gk = sym.slice(3), gm = GM[gk]; if (!gm) return null; return { sym: sym, kind: 'gm', base: gk, quote: 'USD', unit: gm[1] === 'crypto' ? (/D$/.test(gk) ? '%' : 'B$') : '', name: gm[0], logo: gmLogo(gm), coin: null, src: 'site', minSec: gm[1] === 'crypto' ? 3600 : 86400, grp: gm[1], dom: gm[1] === 'crypto' }; }
+    if (sym.indexOf('GM_') === 0) { var gk = sym.slice(3), gm = GM[gk]; if (!gm) return null; return { sym: sym, kind: 'gm', base: gk, quote: 'USD', unit: gm[1] === 'crypto' ? (/D$/.test(gk) ? '%' : 'B$') : gm[1] === 'cidx' ? 'pts' : '', name: gm[0], logo: gmLogo(gm), coin: null, src: 'site', minSec: gm[1] === 'crypto' ? 3600 : 86400, grp: gm[1], dom: gm[1] === 'crypto' }; }
     if (/_F1$/.test(sym)) { var fb = sym.slice(0, -3); if (!FUTC[fb]) return null; return { sym: sym, kind: 'fut', base: fb, quote: 'USD', name: FUTC[fb], logo: '/data/logos/' + fb + '.png', coin: fb, src: 'Bybit', minSec: 60 }; }
     if (/_IRT$/.test(sym)) { var b = sym.slice(0, -4); return { sym: sym, kind: 'irt', base: b, quote: 'IRT', logo: '/data/logos/' + b + '.png', coin: b, src: 'Binance × tgju', minSec: 1 }; }
     var xm = /^FX_([A-Z]{3})([A-Z]{3})$/.exec(sym);
@@ -132,7 +139,7 @@
   P.quoteOf = function (sym) { var i = P.inst(sym); return i ? i.quote : 'USDT'; };
   P.precFor = function (sym, p) {
     var i = P.inst(sym);
-    if (i && i.kind === 'gm' && i.grp === 'crypto') return 2;
+    if (i && i.kind === 'gm' && (i.grp === 'crypto' || i.grp === 'cidx')) return 2;
     if (i && (i.kind === 'fiat' || i.kind === 'fxr' || i.kind === 'fx2') && P.fx) return P.fx.prec(i.quote, p);
     return P.isToman(sym) && Math.abs(p) >= 1000 ? 0 : P.prec(p);
   };
