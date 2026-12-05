@@ -142,7 +142,7 @@
     eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>', eyeoff: '<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 22 12s-1 2-3 4M6.6 6.6C3.9 8.3 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.2-1"/>',
     trash: '<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     unlock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/>',
-    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+    gear: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
     x: '<path d="M6 6l12 12M18 6 6 18"/>', fold: '<path d="m9 6 6 6-6 6"/><path d="M4 4v16"/>', plus: '<path d="M12 5v14M5 12h14"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/>',
     fx: '<path d="M8 20c2 0 2-2 2.5-6S12 4 15 4"/><path d="M7 11h7"/><path d="m14 14 6 6M20 14l-6 6"/>', replay: '<path d="M11 7 5 12l6 5z"/><path d="M19 7l-6 5 6 5z"/>',
     bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>', grid: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
@@ -1057,7 +1057,10 @@
     leg.querySelector('[data-a="tf"]').onclick = function (e) { setActive(self.i); tfMenu(e.currentTarget); };
     var bj = leg.querySelector('[data-a="badj"]');
     if (bj) bj.onclick = function () { var on = P.futAdj(c.sym, !P.futAdj(c.sym)); cells.forEach(function (x) { if (x.cfg.sym === c.sym && !x.replay) x.load(); }); toast(T(on ? 'badjOn' : 'badjOff')); };
-    this.legInds = $('.pm-linds', leg); this.legendInds(); this.legendLast(); this.liveBox();
+    /* the indicator rows outlive a redraw of the legend (same nodes), so a button under the pointer never vanishes */
+    var fresh = $('.pm-linds', leg);
+    if (this.legInds && this.legInds !== fresh && fresh && fresh.parentNode) { fresh.parentNode.replaceChild(this.legInds, fresh); } else this.legInds = fresh;
+    this.legendInds(); this.legendLast(); this.liveBox();
   };
   Cell.prototype.legendLast = function (b, prev) {
     var leg = $('.pm-ohlc', this.el); if (!leg) return;
@@ -1069,7 +1072,7 @@
   };
   Cell.prototype.legendInds = function (idx) {
     var box = this.legInds; if (!box) return;
-    var self = this, html = '';
+    var self = this, html = '', VALS = [], SIG = [];
     this.cfg.inds.forEach(function (x, j) {
       var D = I.DEF[x.id], rec = self.series[x.u], v = self.lastVals && self.lastVals[x.u];
       var name = indName(x), vals = '';
@@ -1078,7 +1081,8 @@
         if (D.leg) vals = D.leg.map(function (k) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val)) return ''; var col = k === 'v' ? I.kvolRgba(v.base[i], 1) : (v.col[k] && v.col[k][i]) || '#9ca3af'; return '<b style="color:' + col + '">' + P.fmtV(val) + '</b>'; }).join(' ');
         else vals = rec.keys.map(function (k, q) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val)) return ''; var col = D.plots[q][2] || '#9ca3af'; return '<b style="color:' + col + '">' + (x.id === 'vol' && k === 'vol' ? P.fmtV(val) : Math.abs(val) >= 1000 || D.pane !== true ? self.fmt(val) : val.toFixed(2)) + '</b>'; }).join(' ');
       }
-      html += '<div class="pm-li' + (x.off ? ' off' : '') + '" data-u="' + esc(x.u) + '"><span class="pm-ln">' + esc(name) + '</span> ' + vals +
+      VALS.push(vals); SIG.push(x.u + '|' + (x.off ? 1 : 0) + '|' + name);
+      html += '<div class="pm-li' + (x.off ? ' off' : '') + '" data-u="' + esc(x.u) + '"><span class="pm-ln">' + esc(name) + '</span> <span class="pm-lvv">' + vals + '</span>' +
         '<span class="pm-lact"><button type="button" class="pm-ib" data-a="eye" title="' + esc(T(x.off ? 'show' : 'hide')) + '" aria-label="' + esc(T(x.off ? 'show' : 'hide') + ' · ' + name) + '">' + ic(x.off ? 'eyeoff' : 'eye') + '</button>' +
         (D ? '<button type="button" class="pm-ib" data-a="set" title="' + esc(T('settings')) + '" aria-label="' + esc(T('settings') + ' · ' + name) + '">' + ic('gear') + '</button>' : '') +
         '<button type="button" class="pm-ib" data-a="del" title="' + esc(T('remove')) + '" aria-label="' + esc(T('remove') + ' · ' + name) + '">' + ic('x') + '</button></span></div>';
@@ -1087,6 +1091,14 @@
        behind one small button so they never sit on the candles, as in TradingView's app */
     var nI = this.cfg.inds.length;
     if (de.classList.contains('pm-mob') && nI) html = '<button type="button" class="pm-ib pm-lcol' + (this.lindsFold ? ' fold' : '') + '" data-a="fold" aria-expanded="' + !this.lindsFold + '" title="' + esc(T(this.lindsFold ? 'show' : 'hide')) + '" aria-label="' + esc(T(this.lindsFold ? 'show' : 'hide') + ' · ' + T('indicators')) + '">' + ic('chev') + (this.lindsFold ? '<span>' + nI + '</span>' : '') + '</button>' + (this.lindsFold ? '' : html);
+    /* the rows are rebuilt only when the list itself changes. A price tick or a move of the crosshair changes the
+       numbers alone, so the eye, gear and × stay under the pointer and a click on them always lands */
+    var sig = LANG + '#' + (de.classList.contains('pm-mob') ? 'm' : 'd') + (this.lindsFold ? 'f' : '') + '#' + SIG.join('~');
+    if (box._sig === sig && !(de.classList.contains('pm-mob') && this.lindsFold)) {
+      var vv = $$('.pm-li > .pm-lvv', box);
+      if (vv.length === VALS.length) { vv.forEach(function (e, q) { if (e._v !== VALS[q]) { e._v = VALS[q]; e.innerHTML = VALS[q]; } }); return; }
+    }
+    box._sig = sig;
     box.innerHTML = html;
     var fb = $('.pm-lcol', box); if (fb) fb.onclick = function (e) { e.stopPropagation(); self.lindsFold = !self.lindsFold; self.legendInds(); };
     $$('.pm-li', box).forEach(function (row) {
@@ -1732,7 +1744,27 @@
     function show(t) { $$('[data-tab]', wrap).forEach(function (b) { var on = b.getAttribute('data-tab') === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); }); $$('[data-pane]', wrap).forEach(function (pn) { pn.hidden = pn.getAttribute('data-pane') !== t; }); }
     $$('[data-tab]', wrap).forEach(function (b) { b.onclick = function () { show(b.getAttribute('data-tab')); }; });
     show(tab || (fin._empty ? 'st' : 'in'));
-    var m = modal(T('in_' + x.id), wrap, { wide: 1 }); if (m) m.classList.add('pm-mside');
+    var m = modal(T('in_' + x.id), wrap, { wide: 1 }); if (m) { m.classList.add('pm-mside'); floatBox(m); }
+  }
+  /* a dialog that floats: dragged by its title bar anywhere inside the workspace, and it remembers where it was left */
+  var FLOAT = { x: 0, y: 0 };
+  function floatBox(m) {
+    var box = $('.pm-mbox', m), head = $('.pm-mhead', m); if (!box || !head) return;
+    function put(x, y) {
+      box.style.transform = 'translate(0px,0px)';
+      var host = m.getBoundingClientRect(), r = box.getBoundingClientRect();
+      x = Math.max(host.left - r.left - r.width + 80, Math.min(host.right - r.left - 80, x));        /* 80px of the bar always stays reachable */
+      y = Math.max(host.top - r.top, Math.min(host.bottom - r.top - 44, y));
+      FLOAT.x = x; FLOAT.y = y; box.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+    }
+    put(FLOAT.x, FLOAT.y);
+    head.addEventListener('pointerdown', function (e) {
+      if (e.button || (e.target.closest && e.target.closest('button'))) return;
+      var sx = e.clientX - FLOAT.x, sy = e.clientY - FLOAT.y;
+      function mv(ev) { put(ev.clientX - sx, ev.clientY - sy); ev.preventDefault(); }
+      function up() { d.removeEventListener('pointermove', mv); d.removeEventListener('pointerup', up); d.removeEventListener('pointercancel', up); m.classList.remove('drag'); }
+      d.addEventListener('pointermove', mv); d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up); m.classList.add('drag'); e.preventDefault();
+    });
   }
   function plainInputs(cell, x, D) {
     var f = h('<form class="pm-iset"></form>'), keys = Object.keys(D.p), src = srcOk(x.id);
