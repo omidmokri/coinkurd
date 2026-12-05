@@ -1,0 +1,767 @@
+{
+ "slug": "2026-12-05-deleveraging-cascades-and-liquidity-risk-in-technology-equity-an",
+ "date": "2026-12-05",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-05T08:37:23+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "NVDA",
+  "SPX",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-04",
+   "close": 7297.07,
+   "chg_1d": -1.47,
+   "chg_1w": -0.01,
+   "chg_1m": -5.09,
+   "chg_1y": 6.53,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-04",
+   "close": 138.81,
+   "chg_1d": -7.81,
+   "chg_1w": -7.76,
+   "chg_1m": -30.64,
+   "chg_1y": -22.71,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-04",
+   "close": 45500.0,
+   "chg_1d": -13.91,
+   "chg_1w": -24.07,
+   "chg_1m": -43.48,
+   "chg_1y": -50.59,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-03",
+   "close": 5.08,
+   "chg_1m": 0.17,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7,
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     10,
+     11
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     11,
+     13
+    ],
+    [
+     11
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [],
+    [
+     4
+    ],
+    [
+     11
+    ],
+    [],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     9
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "tip",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "concept",
+   "evidence",
+   "example",
+   "practice"
+  ],
+  "checklist": [
+   [
+    9
+   ],
+   [
+    6
+   ],
+   [
+    7,
+    10
+   ]
+  ],
+  "mistakes": [],
+  "terms": [
+   [
+    11
+   ],
+   [
+    10
+   ],
+   [
+    7,
+    15
+   ]
+  ],
+  "calcs": [
+   [
+    [
+     {
+      "expr": "138.81 ÷ (1 - 30.64 ÷ 100)",
+      "result": "200.13",
+      "given": {}
+     }
+    ],
+    [],
+    [
+     {
+      "expr": "200 + 250",
+      "result": "450",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     {
+      "expr": "18 - 12",
+      "result": "6",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "expr": "500000 ÷ 2",
+      "result": "250000",
+      "given": {
+       "hypothetical collateral value (USD)": 500000.0,
+       "hypothetical leverage ratio": 2.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "500000 × (1 - 24.07 ÷ 100)",
+      "result": "379650",
+      "given": {
+       "hypothetical collateral value (USD)": 500000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "379650 × (1 - 35 ÷ 100)",
+      "result": "246772.50",
+      "given": {
+       "hypothetical maintenance haircut (%)": 35.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "250000 - 246772.50",
+      "result": "3227.50",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Deleveraging Cascades and Liquidity Risk in Technology Equity and Crypto Markets",
+   "dek": "Learn how funding shocks trigger liquidity spirals across leveraged portfolios, with practical quantitative formulas for stress testing asset exposure.",
+   "sections": [
+    {
+     "h": "1. The Deleveraging Reality: Anatomy of December's Multi-Asset Contagion",
+     "t": [
+      "Financial markets entered severe deleveraging pressure as sharp price declines across high-beta technology equities and digital assets triggered cascading collateral calls. Nvidia dropped to a daily close of 138.81 USD on December 4, 2026, marking a 1-day decline of -7.81% and a 1-month fall of -30.64%, down from a price level of 200.13 USD one month prior. This stock drop led to a 2.37% fall in the Nasdaq index following reports of a delay in Nvidia's quarterly 10-Q filing, while the S&P 500 closed at 7297.07 after falling -1.47% for the day and -5.09% over one month.",
+      "The liquidations quickly spread across cryptocurrency markets, where Bitcoin plunged to a daily close of 45500.0 USDT on December 4, 2026, recording a 1-day drop of -13.91% and a 1-month collapse of -43.48%. Glassnode reported that Bitcoin holders realized $4 billion in losses during what it described as the largest capitulation day ever, driven by investor panic over government warnings regarding post-quantum cryptography upgrades.",
+      "Corporate balance sheets leveraging digital assets faced immediate refinancing shocks. Trump Media transferred $25 million to cover a margin call on a Bitcoin-backed loan from Blockchain.com after borrowing a combined $450 million across two loans to retire debt. The company drew $200 million from a Blockchain.com affiliate and $250 million from a Coinbase subsidiary, using the loan proceeds alongside $433.5 million in cash reserves.",
+      "Fixed income credit markets reflected the same broad liquidity contraction. Yields on debt rated CCC or lower soared from 12% to roughly 18% as credit spreads widened dramatically, while yields across the ICE BofA US High Yield Index jumped from 6% to 8%. CCC-rated debt generated a total return of -7.7% for the year, subtracting roughly half a percentage point from overall high-yield market performance."
+     ]
+    },
+    {
+     "h": "2. Theoretical Foundation: Market Liquidity vs. Funding Liquidity",
+     "t": [
+      "Understanding asset price contagion requires distinguishing between market liquidity and funding liquidity. Market liquidity defines the ease with which an asset is traded without causing a significant price change, balancing trade execution speed against discount costs. Funding liquidity describes the ease with which market participants obtain credit, borrow capital, or satisfy margin requirements.",
+      "Market liquidity and funding liquidity are mutually reinforcing. Traders provide market liquidity, and their ability to do so depends on their availability of funding. Conversely, traders' funding, including their capital and margin requirements, depends on asset market liquidity.",
+      "Binding margin constraints create persistent shadow costs of capital. During funding liquidity shocks, price gaps widen between assets with identical underlying cash flows but differing margin requirements, lowering risk-free rates while elevating required Sharpe ratios on high-margin risky securities."
+     ]
+    },
+    {
+     "h": "3. Mechanics of the Loss and Margin Spiral",
+     "t": [
+      "Market dislocations amplify through liquidity spirals, as falling asset prices and margin constraints exacerbate financial stability risks.",
+      "Margin requirements can be destabilizing when asset volatility surges, as funding liquidity and market liquidity reinforce one another during market shocks.",
+      "Network connections in financial systems create channels through which shocks spread by contagion, interacting with key variables such as leverage, size, common exposures, and short-term funding."
+     ]
+    },
+    {
+     "h": "4. Cross-Asset Spillovers: From High-Beta Tech to Crypto Balance Sheets",
+     "t": [
+      "Nvidia's stock plummeted by approximately 7.5–8%, resulting in a $270 billion reduction in its market valuation, raising broader concerns about AI investments and contributing to a 2.37% fall in the Nasdaq index.",
+      "As Bitcoin fell to $50,018.15 and BTC traded at $45,010.03, Trump Media transferred $25 million after receiving a margin call on Blockchain.com's $200 million loan.",
+      "Distressed credit markets show rising yields, with CCC junk bond yields soaring by 6 percentage points from 12% to 18%."
+     ]
+    },
+    {
+     "h": "5. Quantitative Application: Calculating Haircut Sensitivity and Forced-Sale Price Impact",
+     "t": [
+      "To measure portfolio vulnerability during a deleveraging event, traders must quantify margin call deficits resulting from asset price shocks and haircut expansions. Consider a hypothetical collateralized position with a $500,000 initial collateral value and a leverage multiplier of 2, establishing an outstanding borrowing obligation of $250,000.",
+      "First, apply a stress shock based on Bitcoin's recent 1-week price decline of -24.07%. Under this price drop, the updated value of the collateral asset declines from $500,000 to $379,650.",
+      "Second, factor in haircut expansion. During liquidity panics, lenders routinely increase maintenance haircuts to mitigate price volatility.",
+      "Finally, calculate the required cash injection needed to satisfy the margin call. Subtracting the new maximum allowed loan of $246,772.50 from the original outstanding loan balance of $250,000 reveals an immediate margin call deficit of $3,227.50 that must be covered with unencumbered cash.",
+      "This calculation proves that asset price declines combined with rising haircuts accelerate liquidity demands, forcing capital injections even when initial debt parameters appear modest."
+     ]
+    },
+    {
+     "h": "6. Defensive Execution: Position-Sizing Rules and Liquidity Risk Checklist",
+     "t": [
+      "Maintain dedicated cash buffers held completely outside of collateral pools. During systemic funding shocks, pure cash is the only asset class that guarantees complete protection against dynamic haircut increases and execution slippage.",
+      "Avoid collateralizing corporate or personal debt with high-beta equities or volatile crypto assets. Rapid market declines can breach LTV covenants within hours, forcing capital transfers or unmanaged collateral liquidation.",
+      "Monitor credit spreads in the high-yield bond market as an early-warning signal for systemic liquidity contraction. Spikes in CCC debt yields above 18% indicate severe balance sheet pressure among institutional underwriters."
+     ]
+    }
+   ],
+   "checklist": [
+    "Track the spread between high-grade debt and distressed CCC junk bonds yielding over 18% to evaluate systemic credit availability.",
+    "Review loan documentation to identify precise liquidation triggers and notice requirements imposed by institutional lenders.",
+    "Maintain liquid unencumbered cash reserves to fulfill sudden margin calls without executing forced asset sales."
+   ],
+   "mistakes": [],
+   "terms": [
+    [
+     "Funding Liquidity",
+     "The ease with which traders can obtain funding."
+    ],
+    [
+     "Market Liquidity",
+     "The ability to execute asset transactions quickly without causing significant price impact."
+    ],
+    [
+     "Margin Call",
+     "A situation where a financial market participant must provide additional collateral for an existing financial market contract due to increased credit risk."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "آبشارهای اهرم‌زدایی و ریسک نقدشوندگی در سهام فناوری و بازارهای کریپتو",
+   "dek": "بیاموزید که چگونه شوک‌های تامین مالی باعث ایجاد مارپیچ‌های نقدشوندگی در سبدهای سرمایه‌گذاری اهرمی می‌شوند، همراه با فرمول‌های کمی کاربردی برای آزمون فشار ریسک دارایی‌ها.",
+   "sections": [
+    {
+     "h": "۱. واقعیت اهرم‌زدایی: کالبدشکافی سرایت چنددارایی در ماه دسامبر",
+     "t": [
+      "بازارهای مالی وارد فشار شدید اهرم‌زدایی شدند، زیرا افت شدید قیمت در سهام فناوری با بتای بالا و دارایی‌های دیجیتال، باعث ایجاد فراخوان‌های وثیقه (margin call) زنجیره‌ای شد. سهام Nvidia در تاریخ 4 دسامبر 2026 به قیمت پایانی روزانه 138.81 USD رسید که نشان‌دهنده افت روزانه -7.81% و سقوط ۱ ماهه -30.64% از سطح قیمتی 200.13 USD در یک ماه قبل بود. این افت سهام، پس از گزارش‌هایی مبنی بر تاخیر در ارائه گزارش سه‌ماهه 10-Q شرکت Nvidia، منجر به افت 2.37% شاخص Nasdaq شد، در حالی که شاخص S&P 500 پس از افت -1.47% در روز و -5.09% در طول یک ماه، در سطح 7297.07 بسته شد.",
+      "لیکوئیدشن‌ها به‌سرعت در بازارهای رمزارز گسترش یافتند، جایی که Bitcoin در 4 دسامبر 2026 تا قیمت پایانی روزانه 45500.0 USDT سقوط کرد و افت روزانه -13.91% و فروپاشی ۱ ماهه -43.48% را ثبت نمود. Glassnode گزارش داد که دارندگان Bitcoin طی آنچه بزرگترین روز تسلیم (capitulation) تاریخ نامید، ۴ میلیارد دلار زیان محقق‌شده ثبت کردند که ناشای از وحشت سرمایه‌گذاران درباره هشدارهای دولتی در مورد ارتقای رمزنگاری پساکوانتومی بود.",
+      "ترازنامه شرکت‌هایی که از دارایی‌های دیجیتال برای اهرم‌گیری استفاده کرده بودند، با شوک‌های فوری بازپرداخت مواجه شد. شرکت Trump Media مبلغ 25 میلیون دلار را برای پوشش margin call یک وام با وثیقه Bitcoin از Blockchain.com منتقل کرد؛ این شرکت پیش‌تر مجموعاً 450 میلیون دلار در قالب دو فقره وام برای تسویه بدهی‌های خود دریافت کرده بود. این شرکت 200 میلیون دلار از یکی از شرکت‌های تابعه Blockchain.com و 250 میلیون دلار از یکی از شرکت‌های تابعه Coinbase دریافت کرده بود و از عواید این وام‌ها در کنار 433.5 میلیون دلار ذخایر نقدی استفاده کرده بود.",
+      "بازارهای اعتبار درآمد ثابت نیز همین انقباض گسترده نقدشوندگی را منعکس کردند. بازده (yield) اوراق قرضه با رتبه CCC یا پایین‌تر، با پهن‌تر شدن شدید اسپرد اعتباری، از 12% به حدود 18% جهش کرد، در حالی که بازده در سراسر شاخص ICE BofA US High Yield از 6% به 8% رسید. اوراق قرضه با رتبه CCC بازده کل -7.7% را برای سال ثبت کردند که حدود نیم واحد درصد از عملکرد کلی بازار اوراق با بازده بالا (high-yield) کاهش داد."
+     ]
+    },
+    {
+     "h": "۲. مبانی نظری: نقدشوندگی بازار در برابر نقدشوندگی تامین مالی",
+     "t": [
+      "درک سرایت قیمت دارایی‌ها مستلزم تفکیک بین «نقدشوندگی بازار» (market liquidity) و «نقدشوندگی تامین مالی» (funding liquidity) است. نقدشوندگی بازار، سهولت معامله یک دارایی بدون ایجاد تغییر شدید در قیمت را تعریف می‌کند و سرعت اجرای معامله را در برابر هزینه‌های تنزیل متعادل می‌سازد. نقدشوندگی تامین مالی، سهولت دستیابی فعالان بازار به اعتبار، استقراض سرمایه یا تامین الزامات مارجین را توصیف می‌کند.",
+      "نقدشوندگی بازار و نقدشوندگی تامین مالی تقویه‌کننده یکدیگر هستند. معامله‌گران نقدشوندگی بازار را تامین می‌کنند و توانایی آن‌ها در انجام این کار به دسترسی آن‌ها به تامین مالی بستگی دارد. در مقابل، تامین مالی معامله‌گران، از جمله سرمایه و الزامات مارجین آن‌ها، به نقدشوندگی بازار دارایی بستگی دارد.",
+      "محدودیت‌های مارجین الزام‌آور، هزینه‌های سایه‌ای (shadow costs) پایدار برای سرمایه ایجاد می‌کنند. در طول شوک‌های نقدشوندگی تامین مالی، شکاف قیمتی بین دارایی‌هایی با جریان‌های نقدی پایه‌ای یکسان اما الزامات مارجین متفاوت عمیق‌تر می‌شود، که باعث کاهش نرخ‌های بدون ریسک و در عین حال افزایش نسبت‌های شارپ مورد نیاز برای اوراق بهادار پرریسک با مارجین بالا می‌گردد."
+     ]
+    },
+    {
+     "h": "۳. مکانیسم مارپیچ زیان و مارجین",
+     "t": [
+      "اختلالات بازار از طریق مارپیچ‌های نقدشوندگی تشدید می‌شوند، زیرا افت قیمت دارایی‌ها و محدودیت‌های مارجین، ریسک‌های ثبات مالی را وخیم‌تر می‌کنند.",
+      "الزامات مارجین هنگام جهش نوسانات دارایی می‌توانند بی‌ثبات‌کننده باشند، زیرا نقدشوندگی تامین مالی و نقدشوندگی بازار طی شوک‌های بازار یکدیگر را تقویت می‌کنند.",
+      "اتصالات شبکه‌ای در سیستم‌های مالی مسیرهایی ایجاد می‌کنند که شوک‌ها از طریق سرایت در آن‌ها پخش می‌شوند و با متغیرهای کلیدی مانند اهرم، اندازه، ریسک‌های مشترک و تامین مالی کوتاه‌مدت تعامل دارند."
+     ]
+    },
+    {
+     "h": "۴. سرایت بین‌دارایی: از سهام فناوری با بتای بالا تا ترازنامه‌های کریپتو",
+     "t": [
+      "سهام Nvidia تقریباً 7.5–8% سقوط کرد که منجر به کاهش 270 میلیارد دلاری ارزش بازار آن شد، نگرانی‌های گسترده‌تری را در مورد سرمایه‌گذاری‌های هوش مصنوعی برانگیخت و به افت 2.37% شاخص Nasdaq کمک کرد.",
+      "با سقوط Bitcoin به $50,018.15 و معامله BTC در $45,010.03، شرکت Trump Media پس از دریافت margin call برای وام 200 میلیون دلاری Blockchain.com، مبلغ 25 میلیون دلار منتقل کرد.",
+      "بازارهای اعتبار آسیب‌دیده نشان‌دهنده افزایش بازدهی‌ها هستند، به‌طوری که بازده اوراق قرضه زباله با رتبه CCC با 6 واحد درصد افزایش از 12% به 18% رسیده است."
+     ]
+    },
+    {
+     "h": "۵. کاربرد کمی: محاسبه حساسیت هیرکات و تاثیر قیمتی فروش اجباری",
+     "t": [
+      "برای سنجش آسیب‌پذیری سبد سرمایه‌گذاری طی یک رویداد اهرم‌زدایی، معامله‌گران باید کسری‌های margin call ناشی از شوک‌های قیمت دارایی و افزایش هیرکات (haircut) را کمی‌سازی کنند. یک موقعیت وثیقه‌گذاری‌شده فرضی با ارزش وثیقه اولیه $500,000 و ضریب اهرم 2 را در نظر بگیرید که تعهد استقراض جاری $250,000 ایجاد می‌کند.",
+      "نخست، یک شوک فشار بر اساس افت قیمت ۱ هفته اخیر Bitcoin به میزان -24.07% اعمال کنید. تحت این افت قیمت، ارزش به‌روزرسانی‌شده دارایی وثیقه از $500,000 به $379,650 کاهش می‌یابد.",
+      "دوم، افزایش هیرکات را لحاظ کنید. در طول وحشت‌های نقدشوندگی، وام‌دهندگان به طور معمول هیرکات نگهداری را برای کاهش نوسانات قیمت افزایش می‌دهند.",
+      "در نهایت، تزریق نقدی مورد نیاز برای تسویه margin call را محاسبه کنید. کسر کردن حداکثر وام جدید مجاز به مبلغ $246,772.50 از مانده وام اولیه $250,000، کسری margin call فوری به میزان $3,227.50 را نشان می‌دهد که باید با نقدینگی آزاد پوشش داده شود.",
+      "این محاسبه ثابت می‌کند که کاهش قیمت دارایی همراه با افزایش هیرکات، تقاضای نقدینگی را شتاب می‌بخشد و حتی زمان پارامترهای اولیه بدهی ملایم به نظر می‌رسند، تزریق سرمایه را تحمیل می‌کند."
+     ]
+    },
+    {
+     "h": "۶. اجرای دفاعی: قواعد تعیین حجم موقعیت و چک‌لیست ریسک نقدشوندگی",
+     "t": [
+      "ذخایر نقدی اختصاصی را کاملاً خارج از استخرهای وثیقه نگه دارید. در طول شوک‌های ساختاری تامین مالی، نقدینگی محض تنها رده دارایی است که حفاظت کامل در برابر افزایش پویا هیرکات و لغزش اجرای معامله (slippage) را تضمین می‌کند.",
+      "از وثیقه‌گذاری بدهی‌های شرکتی یا شخصی با سهام دارای بتای بالا یا دارایی‌های نوسانی کریپتو خودداری کنید. افت‌های سریع بازار می‌تواند ظرف چند ساعت تعهدات LTV را نقض کرده و انتقال سرمایه یا لیکوئیدشن غیرقابل‌مدیریت وثیقه را تحمیل کند.",
+      "اسپردهای اعتباری را در بازار اوراق قرضه با بازده بالا به عنوان یک سیگنال هشدار زودهنگام برای انقباض نقدشوندگی ساختاری زیر نظر بگیرید. جهش بازده اوراق قرضه CCC به بالای 18% نشان‌دهنده فشار شدید ترازنامه‌ای در میان پذیره‌نویسان نهادی است."
+     ]
+    }
+   ],
+   "checklist": [
+    "تفاوت بازده (spread) بین اوراق قرضه با رتبه بالا و اوراق قرضه زباله CCC آسیب‌دیده با بازده بالای 18% را برای ارزیابی دسترسی اعتباری ساختاری پیگیری کنید.",
+    "مستندات وام را برای شناسایی دقیق محرک‌های لیکوئیدشن و الزامات اخطار تعیین‌شده توسط وام‌دهندگان نهادی بررسی کنید.",
+    "ذخایر نقدی آزاد و نقدشونده را برای برآورده کردن margin callهای ناگهانی بدون نیاز به فروش اجباری دارایی‌ها حفظ کنید."
+   ],
+   "mistakes": [],
+   "terms": [
+    [
+     "Funding Liquidity",
+     "سهولتی که معامله‌گران می‌توانند از طریق آن تامین مالی دریافت کنند."
+    ],
+    [
+     "Market Liquidity",
+     "توانایی انجام سریع معاملات دارایی بدون ایجاد تاثیر قیمتی قابل توجه."
+    ],
+    [
+     "Margin Call",
+     "وضعیتی که در آن یک فعال بازار مالی باید به دلیل افزایش ریسک اعتباری، وثیقه اضافی برای قرارداد مالی موجود ارائه دهد."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کاسکایدەکانی دابەزاندنی لێڤریج و مەترسیی نەختینەیی لە پشکەکانی تەکنەلۆژیا و بازاڕەکانی کریپتۆدا",
+   "dek": "فێربە چۆن شۆکەکانی دابینکردنی سەرمایە دەبنە هۆی دروستبوونی خولگەکانی نەختینەیی لە سەرانسەری پۆرتفۆلیۆ لێڤریجکراوەکاندا، لەگەڵ فۆرمولەی چەندایەتی کردارەکی بۆ تاقیکردنەوەی پەستان (stress testing) لەسەر بەرکەوتەی داراییەکان.",
+   "sections": [
+    {
+     "h": "١. واقیعی دابەزاندنی لێڤریج: پێکهاتەی گواستنەوەی تووشبوونی فرە-دارایی مانگی دوانزە",
+     "t": [
+      "بازاڕە داراییەکان چوونه ژێر پەستانێکی توندی دابەزاندنی لێڤریج، بەهۆی ئەوەی دابەزینی توندی نرخەکان لە سەرانسەری پشکەکانی تەکنەلۆژیای high-beta و داراییە دیجیتاڵییەکاندا بووە هۆی زنجیرەیەک داواکاری کۆلاتێراڵ (collateral calls). پشکی Nvidia لە ٤ی دوانزەی ٢٠٢٦دا دابەزی بۆ داخرانی ڕۆژانەی 138.81 USD، کە دابەزینی ١ ڕۆژەی -7.81% و دابەزینی ١ مانگەی -30.64%ی تۆمارکرد، لە ئاستی نرخی 200.13 USDی یەک مانگ پێشترەوە. ئەم دابەزینەی پشکەکە بووە هۆی دابەزینی 2.37% لە پێنوێنی Nasdaq دوای ڕاپۆرتەکان دەربارەی دواکەوتنی پێشکەشکردنی ڕاپۆرتی وەرزی 10-Qی Nvidia، لە کاتێکدا S&P 500 لە ئاستی 7297.07 داخرابوو دوای دابەزینی -1.47% بۆ ڕۆژەکە و -5.09% لە ماوەی یەک مانگدا.",
+      "شۆردنەوەی سەرمایەی زۆرەملێ (Liquidations) بە خێرایی بە بازاڕەکانی دارایی دیجیتاڵیدا بڵاوبووەوە، کە تێیدا Bitcoin لە ٤ی دوانزەی ٢٠٢٦دا دابەزی بۆ داخرانی ڕۆژانەی 45500.0 USDT، کە دابەزینی ١ ڕۆژەی -13.91% و هەرەس‌هێنانی ١ مانگەی -43.48%ی تۆمارکرد. Glassnode ڕاپۆرتی دادا کە هەڵگرانی Bitcoin بڕی $4 billion زیانیان کردووە لە ماوەی ئەوەی کە بە گەورەترین ڕۆژی تەسلیمبوون (capitulation) وەسفیکرد، کە بەهۆی ترس و دڵەراوکێی وەبەرهێنەران لە هۆشدارییەکانی حکومەت سەبارەت بە بەرزکردنەوەی کریپتۆگرافیی پاش-کوانتەم دروستبوو.",
+      "مایەپووچی و هاوسەنگییە داراییەکانی کۆمپانیاکان کە دارایی دیجیتاڵییان وەک لێڤریج بەکاردەهێنا، تووشی شۆکی دەستبەجێی دووبارە دابینکردنەوەی سەرمایە بوونەوە. کۆمپانیای Trump Media بڕی $25 millionی گواستەوە بۆ داپۆشینی margin call لەسەر قەرزێکی پاڵپشتکراو بە Bitcoin لە Blockchain.com دوای وەرگرتنی قەرز بە کۆی گشتی $450 million لە ڕێگەی دوو قەرزەوە بۆ کوژاندنەوەی قەرزەکانی پێشتری. کۆمپانیاکە $200 millionی لە لقی Blockchain.com و $250 millionی لە لقی Coinbase دەرهێنا، بە بەکارهێنانی داهاتی قەرزەکە لەگەڵ $433.5 million لە یەدەگی نەغد.",
+      "بازاڕەکانی قەرزی داهاتی جێگیر هەمان گرژبوونی بەربڵاوی نەختینەییان ڕەنگپێداوەتەوە. داهاتی (Yields) قەرزەکانی پلەبەندی CCC یاخود نزمتر لە 12% بەرزبووەوە بۆ نزیکەی 18% لەگەڵ بەرفراوانبوونی دراماتیکی جیاوازیی قەرز (credit spreads)، لە کاتێکدا داهاتەکان لە سەرانسەری پێنوێنی ICE BofA US High Yield Index لە 6% بازدای بۆ 8%. قەرزی پلەبەندکراوی CCC گەڕانەوەی کۆی -7.7%ی بۆ ساڵەکە بەرهەمهێنا، کە نزیکەی نیوەی خاڵێکی سەدی لە ئەدای گشتی بازاڕی high-yield کەمکردەوە."
+     ]
+    },
+    {
+     "h": "٢. بنەمای تیۆری: نەختینەیی بازاڕ بەرامبەر نەختینەیی دابینکردنی سەرمایە",
+     "t": [
+      "تێگەیشتن لە گواستنەوەی تووشبوونی نرخی داراییەکان پێویستی بە جیاکردنەوەی نێوان نەختینەیی بازاڕ (market liquidity) و نەختینەیی دابینکردنی سەرمایە (funding liquidity) هەیە. نەختینەیی بازاڕ ئاسانی مامەڵەکردنی داراییەک بەبێ دروستکردنی گۆڕانکارییەکی بەرچاو لە نرخدا دیاریدەکات، کە هاوسەنگی دەکات لە نێوان خێرایی جێبەجێکردنی مامەڵە و تێچووی دابەزاندنی نرخ. نەختینەیی دابینکردنی سەرمایە ئاسانی دەستکەوتنی قەرز، بەدەستهێنانی سەرمایە، یاخود جێبەجێکردنی پێداویستییەکانی margin بۆ بەشداربووانی بازاڕ وەسف دەکات.",
+      "نەختینەیی بازاڕ و نەختینەیی دابینکردنی سەرمایە بەهێزکەری یەکترن. مامەڵەکاران نەختینەیی بازاڕ دابیندەکەن، و توانایان بۆ ئەنجامدانی ئەمە بەستراوەتەوە بە بەردەستبوونی دابینکردنی سەرمایەیان. بە پێچەوانەوە، دابینکردنی سەرمایەی مامەڵەکاران، بە پێداویستییەکانی سەرمایە و marginەکەیانەوە، بەستراوەتەوە بە نەختینەیی بازاڕی داراییەکان.",
+      "سەرپێچی یان توندکردنی سنووردارکارییەکانی margin تێچووی سێبەری بەردەوام (shadow costs) بۆ سەرمایە دروستدەکات. لە ماوەی شۆکەکانی نەختینەیی دابینکردنی سەرمایەدا، جیاوازیی نرخ لە نێوان ئەو داراییانەی کە تێپەڕینی نەغدی بنەڕەتییان وەک یەکە بەڵام پێداویستیی marginیان جیاوازە بەرفراوانتر دەبێت، کە ئەمەش ڕێژەی بێ-مەترسی نزم دەکاتەوە و لە هەمان کاتدا ڕێژەی شاریپ (Sharpe ratios)ی داواکراو لەسەر پەڕە بەهادارە پڕ لە مەترسییەکان بە marginی بەرزەوە بەرز دەکاتەوە."
+     ]
+    },
+    {
+     "h": "٣. میکانیزمی خولگەی زیان و Margin",
+     "t": [
+      "تێکچوونەکانی بازاڕ لە ڕێگەی خولگەکانی نەختینەییەوە زیاتر دەبن، چونکە دابەزینی نرخەکانی دارایی و سنووردارکارییەکانی margin مەترسییەکانی جێگیریی دارایی زیاتر دەکەن.",
+      "پێداویستییەکانی margin دەکرێت ببنە هۆی تێکدانی جێگیری سەرمایە کاتێک بێجێگیریی (volatility) داراییەکان بەرزدەبێتەوە، چونکە نەختینەیی دابینکردنی سەرمایە و نەختینەیی بازاڕ لە کاتی شۆکەکانی بازاڕدا یەکتر بەهێز دەکەن.",
+      "بەستەرەکانی تۆڕ لە سیستەمە داراییەکاندا کەناڵێک دروستدەکەن کە شۆکەکان لە ڕێگەی تووشبوونەوە بڵاودەکەنەوە، لەگەڵ گۆڕاوە سەرەکییەکانی وەکو لێڤریج، قەبارە، بەرکەوتە هاوبەشەکان، و دابینکردنی سەرمایەی کورتخایەن کارلێک دەکەن."
+     ]
+    },
+    {
+     "h": "٤. کاریگەرییەکانی نێوان داراییەکان: لە تەکنەلۆژیای High-Beta بۆ هاوسەنگییە داراییەکانی کریپتۆ",
+     "t": [
+      "پشکی Nvidia بە نزیکەیی 7.5–8% دابەزی، کە بووە هۆی کەمبوونەوەی $270 billion لە بەهای بازاڕییەکەی، ئەمەش نیگەرانی بەرفراوانتری لەسەر وەبەرهێنانەکانی ژیریی دەستکرد دروستکرد و هاوکاربوو لە دابەزینی 2.37% لە پێنوێنی Nasdaqدا.",
+      "کاتێک Bitcoin دابەزی بۆ $50,018.15 و BTC لە $45,010.03 مامەڵەی پێوەکرا، کۆمپانیای Trump Media بڕی $25 millionی گواستەوە دوای وەرگرتنی margin call لەسەر قەرزەکەی Blockchain.com کە بڕەکەی $200 million بوو.",
+      "بازاڕە تووشبووەکانی قەرز بەرزبوونەوەی داهاتەکان نیشان دەدەن، بە شێوەیەک داهاتی سەندە قەرزی بێ‌بەهای CCC (junk bond) بە ڕێژەی ٦ خاڵی سەدی بازیداوە لە 12% بۆ 18%."
+     ]
+    },
+    {
+     "h": "٥. جێبەجێکردنی چەندایەتی: هەژمارکردنی هەستیاریی کەمکردنەوەی بەها (Haircut) و کاریگەریی نرخ لە کاتی فرۆشتنی زۆرەملێدا",
+     "t": [
+      "بۆ پێوانی مەترسیداریی پۆرتفۆلیۆ لە ماوەی ڕووداوێکی دابەزاندنی لێڤریجدا، پێویستە مامەڵەکاران کورتهێنانی margin call کە لە شۆکی نرخی داراییەکان و فراوانبوونی haircut دروستدەبێت بسەلمێنن. پۆزیشنێکی فەرزیی کۆلاتێراڵکراو بە بەهای کۆلاتێراڵی سەرەتایی $500,000 و جێگۆڕکێی لێڤریجی 2 لەبەرچاو بگرە، کە پابەندبوونی قەرزی دیاریکراوی $250,000 دروستدەکات.",
+      "یەکەم، شۆکێکی پەستان (stress shock) جێبەجێ بکە بەپێی دابەزینی نرخی ١ هەفتەی دوایی Bitcoin بە ڕێژەی -24.07%. لەژێر ئەم دابەزینەی نرخەدا، بەهای تازەکراوەی دارایی کۆلاتێراڵەکە لە $500,000ەوە کەم دەکات بۆ $379,650.",
+      "دووەم، ڕەچاوی فراوانبوونی haircut بکە. لە کاتی ترسی نەختینەییدا، قەرزدەران بە شێوەیەکی ئاسایی haircutی ڕاگرتن بەرز دەکەنەوە بۆ کەمکردنەوەی بێجێگیریی نرخ.",
+      "لە کۆتاییدا، بڕی تێکردنی نەغدی داواکراو هەژمار بکە کە پێویستە بۆ داپۆشینی margin call. دەرکردنی قەرزی نوێی ڕێگەپێدراوی پەسەندکراوی $246,772.50 لە هاوسەنگی قەرزی سەرەتایی $250,000، کورتهێنانی دەستبەجێی margin call بە بڕی $3,227.50 دەرخات کە دەبێت بە نەغدی ئازاد دانپۆشرێت.",
+      "ئەم هەژمارکردنە دەیسەلمێنێت کە دابەزینی نرخی داراییەکان بە هەماهەنگی لەگەڵ بەرزبوونەوەی haircut، داواکارییەکانی نەختینەیی خێراتر دەکات، و هانی تێکردنی سەرمایە دەدات تەنانەت کاتێک پارامەتەرەکانی قەرزی سەرەتایی بە میانڕەو دەردەکەون."
+     ]
+    },
+    {
+     "h": "٦. جێبەجێکردنی بەرگریکارانە: یاساکانی دیاریکردنی قەبارەی پۆزیشن و لیستی پشکنینی مەترسیی نەختینەیی",
+     "t": [
+      "کەپڵی نەغدی تەرخانکراو ڕاگیرکراو بە تەواوی لە دەرەوەی حەوزەکانی کۆلاتێراڵ بهێڵەرەوە. لە کاتی شۆکەکانی سیستەمیی دابینکردنی سەرمایەدا، نەغدی خاوێن تاقە جۆری داراییە کە پاراستنی تەواو دژی بەرزبوونەوەی دیانامیکیی haircut و خلیسکانی جێبەجێکردن (execution slippage) زامندەکات.",
+      "خۆت بەدوور بگرە لە کۆلاتێراڵکردنی قەرزی کۆمپانیا یان کەسی لەگەڵ پشکەکانی high-beta یان داراییە کریپتۆ بێجێگیرەکان. دابەزینی خێرای بازاڕ دەتوانێت پەیماننامەکانی LTV لە ماوەی چەند کاتژمێرێکدا بشکێنێت، کە دەبێتە هۆی گواستنەوەی زۆرەملێی سەرمایە یان شۆردنەوەی بەڕێوەنەبراوی کۆلاتێراڵ.",
+      "چاودێری جیاوازییەکانی قەرز (credit spreads) بکه لە بازاڕی سەندەکانی high-yield وەک ئاماژەیەکی پێشوەختەی هۆشداریدان بۆ تەسکبوونەوەی نەختینەیی سیستەم. بەرزبوونەوەی داهاتەکانی قەرزی CCC بۆ سەرووی 18% ئاماژەیە بۆ پەستانی توندی هاوسەنگیی دارایی لە نێوان دابینکەرانی سەرمایەی دامەزراوەیی."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەدواداچوون بۆ جیاوازی نێوان قەرزی پلەبەرز و سەندەی بێ‌بەهای CCC تووشبوو بە زیان بکە کە داهاتیان زیاتر لە 18%یە بۆ هەڵسەنگاندنی بەردەستبوونی قەرزی سیستەمیی.",
+    "بەڵگەنامەکانی قەرز پێداچوونەوە بکە بۆ دەستنیشانکردنی هۆکارەکانی شۆردنەوەی زۆرەملێ (liquidation triggers) و پێداویستییەکانی ئاگادارکردنەوە کە لەلایەن قەرزدەرە دامەزراوەییەکانەوە دەسەپێندرێن.",
+    "یەدەگی نەغدی ئازادی نەختینەیی بپارێزە بۆ جێبەجێکردنی margin call ناکاوەکان بەبێ ئەنجامدانی فرۆشتنی زۆرەملێی داراییەکان."
+   ],
+   "mistakes": [],
+   "terms": [
+    [
+     "Funding Liquidity",
+     "ئاسانی دەستکەوتنی سەرمایە و دابینکردنی مالی لەلایەن مامەڵەکارانەوە."
+    ],
+    [
+     "Market Liquidity",
+     "توانای جێبەجێکردنی مامەڵەکانی دارایی بە خێرایی و بەبێ دروستکردنی کاریگەریی بەرچاو لەسەر نرخ."
+    ],
+    [
+     "Margin Call",
+     "بارودۆخێک کە تێیدا بەشداربوویەکی بازاڕی دارایی دەبێت کۆلاتێراڵی زیاتر دابین بکات بۆ گردبەستێکی دارایی هەبوو بەهۆی بەرزبوونەوەی مەترسیی قەرز."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-04",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7297.07 on 2026-12-04; change over 1 day: -1.47%; change over 1 week: -0.01%; change over 1 month: -5.09%; change over 1 year: 6.53%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-05T08:33:55+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-04",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 138.81 on 2026-12-04; change over 1 day: -7.81%; change over 1 week: -7.76%; change over 1 month: -30.64%; change over 1 year: -22.71%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-05T08:33:55+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia stock plunge triggers NASDAQ fall amid AI sector concerns",
+   "url": "https://cryptobriefing.com/nvidia-stock-plunge-triggers-nasdaq-fall-amid-ai-sector-concerns/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-05",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-05T05:53: Nvidia stock plunge triggers NASDAQ fall amid AI sector concerns. The article's own text: Nvidia's stock drop leads to a 2.37% fall in NASDAQ amid AI sector worries. AI industry downturn by December 31, 2026 at 33.6% YES. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); Nvidia ’s recent struggles have sent ripples through Wall Street, with the tech-heavy Nasdaq index falling by 2.37% following concerns over the state of the AI sector. Nvidia’s stock plummeted by approximately 7.5–8%, resulting in a $270 billion reduction in its market valuation. The selloff came after reports suggested a delay in Nvidia’s quarterly 10-Q filing, contradicting earlier assurances from CFO Colette Kress that the report was nearly complete. As a leading AI-chip maker, Nvidia’s situation appears to have raised broader concerns about the viability and pace of returns from AI investments. This event coincided with…",
+   "checked": {
+    "at": "2026-12-05T08:34:16+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-04",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 45500.0 on 2026-12-04; change over 1 day: -13.91%; change over 1 week: -24.07%; change over 1 month: -43.48%; change over 1 year: -50.59%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-05T08:33:55+00:00",
+    "status": 202
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin flirts with breaking $50,000 mark after 'largest capitulation' ever",
+   "url": "https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-04",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-04T12:04: Bitcoin flirts with breaking $50,000 mark after 'largest capitulation' ever. The article's own text: Bitcoin saw its \"largest capitulation day ever,\" on Thursday, according to data platform Glassnode, with holders realizing $4 billion in losses. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Bitcoin fell below $50,000 for the first time in two years on Friday on fears artificial intelligence would one day crack its encryption. The world's largest cryptocurrency was last trading lower by 7% at $48,256.48, according to CoinMetrics. Earlier, it fell as low as $47,468.29. Bitcoin plunged on Thursday after intelligence agencies and tech giants urged an upgrade of security infrastructure to so-called post-quantum cryptography — standards designed to withstand future attacks from quantum computers and other emerging technologies. The National Security Agency warned that advances in artificial intelligence have shown the ability to solve complex math problems that could have \"real implications\" for digital security systems. Bitcoin price, 5 years This rattled investors because cryptocurrencies are built on a form of cryptography. The NSA and other government bodies said recent AI advances do not pose an \"immediate and widespread threat\" to cryptography currently in use. But the warning was enough to…",
+   "checked": {
+    "at": "2026-12-05T08:34:16+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin sell-off tests Trump Media’s new $200 million loan",
+   "url": "https://www.cnbc.com/2026/12/04/bitcoin-sell-off-tests-trump-media-new-200-million-loan.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-04",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-04T11:52: Bitcoin sell-off tests Trump Media’s new $200 million loan. The article's own text: Bitcoin's plunge exposed a risk in Trump Media's newly refinanced debt, where one of the lenders could liquidate the bitcoin backing a $200 million loan. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Bitcoin's recent plunge may have brought it into a price range where a lender could sell the bitcoin backing Trump Media 's new $200 million loan, according to CNBC's analysis of the loan agreement. Shares of Trump Media fell 7.6% Thursday to close at $4.34. Bitcoin fell to $50,018.15 on Friday, its lowest level in nearly three years, according to data from Coin Metrics, amid fears about cryptographic security . The Truth Social parent put up bitcoin on Monday to borrow $200 million from a Blockchain.com affiliate and $250 million from a Coinbase subsidiary, according to Securities and Exchange Commission filings , as part of a deal to pay off older debt. If bitcoin falls far enough, the lender can sell some or all of it without asking Trump Media to put up more. Friday's low was within the range where CNBC estimates the lender could sell, though the exact price that would allow it to do so remains unclear. Trump Media used the loans and about $433.5 million in cash to repay $883.5 million in…",
+   "checked": {
+    "at": "2026-12-05T08:34:16+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Trump Media transfers $25M to cover margin call on Bitcoin-backed loan: Report",
+   "url": "https://cointelegraph.com/news/trump-media-transfers-25m-to-cover-margin-call-on-bitcoin-backed-loan-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "publisher": "Cointelegraph",
+   "date": "2026-12-05",
+   "excerpt": "Headline published by Cointelegraph on 2026-12-05T07:46: Trump Media transfers $25M to cover margin call on Bitcoin-backed loan: Report. The article's own text: Trump Media transferred $25 million after margin call as Bitcoin’s decline tested financing − 15.79% TRX $0.2583 − 7.23% LINK $7.58 − 9.55% ZEC $839.90 − 4.11% ADA $0.1226 − 10.43% XRP $0.7508 − 8.46% ETH $1,408.55 − 8.39% BTC $45,010.03 − 10.54% XMR $267.56 − 21.12% BNB $445.44 − 9.94% XLM $0.1070 − 4.42% SOL $57.56 − 13.08% HYPE $59.46 − 3.88% Written by Michael Millard staff editor Edited by Bryan O'Shea staff editor Written by Michael Millard staff editor Edited by Bryan O'Shea staff editor Trump Media transfers $25M to cover margin call on Bitcoin-backed loan: Report Latest News Published Dec 5, 2026 The company borrowed $450 million through two loans to help retire its outstanding convertible notes, before the financing faced a reported margin call days later. Trump Media & Technology Group transferred $25 million after a margin call as Bitcoin’s decline tested financing it secured days earlier. The company borrowed $450 million through two Bitcoin-backed loans to help retire its outstanding convertible notes, before the financing faced a reported margin call days later, according to an SEC filing and Reuters. Reuters reported Friday that Trump Media transferred $25 million to Blockchain.com after receiving a margin call on the lender’s $200 million loan, citing a person familiar with the matter. Trump Media entered the master loan agreements on Nov. 29 and drew $250…",
+   "checked": {
+    "at": "2026-12-05T08:34:16+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Trump Media Hit by $25 Million Margin Call as Bitcoin’s Price Collapses (Report)",
+   "url": "https://cryptopotato.com/trump-media-hit-by-25-million-margin-call-as-bitcoins-price-collapses-report/",
+   "publisher": "CryptoPotato",
+   "date": "2026-12-05",
+   "excerpt": "Headline published by CryptoPotato on 2026-12-05T07:17: Trump Media Hit by $25 Million Margin Call as Bitcoin’s Price Collapses (Report). The article's own text: Trump Media & Technology Group is facing serious financial challenges following the recent decline in Bitcoin's price, related to their crypto holdings. Make us preferred on Google Share Copy Link Copy Link Twitter / X Twitter Link Telegram Telegram Link WhatsApp WhatsApp Link Facebook Facebook Link LinkedIn LinkedIn Link document.addEventListener('click', function(e) { // Check if the clicked element is inside our share dropdown var shareBtn = e.target.closest('.cp-sdrop-item a, .cp-sdrop-item button'); if (!shareBtn) return; // Determine which network was clicked based on the link or class var networkName = ''; if (shareBtn.classList.contains('cp-copy-link')) networkName = 'Copy Link'; else if (shareBtn.href && shareBtn.href.indexOf('twitter.com') !== -1) networkName = 'Twitter'; else if (shareBtn.href && shareBtn.href.indexOf('t.me') !== -1) networkName = 'Telegram'; else if (shareBtn.href && shareBtn.href.indexOf('whatsapp.com') !== -1) networkName = 'WhatsApp'; else if (shareBtn.href && shareBtn.href.indexOf('facebook.com') !== -1) networkName = 'Facebook'; else if (shareBtn.href && shareBtn.href.indexOf('linkedin.com') !== -1) networkName = 'LinkedIn'; // Fire the custom GA4 event if (networkName && typeof gtag === 'function') { gtag('event', 'network_share_click', { 'method': networkName, 'page_path': window.location.pathname }); // console.log('✅ GA4 Custom Event…",
+   "checked": {
+    "at": "2026-12-05T08:34:16+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "Junk bond yields top 18% as CCC stress grows. What it means for fund investors",
+   "url": "https://www.cnbc.com/2026/12/04/junk-bond-ccc-yields-bond-funds.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-04",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-04T18:25: Junk bond yields top 18% as CCC stress grows. What it means for fund investors. The article's own text: CCC and below junk bonds are yielding over 18% as spreads widen, while higher-quality BB debt remains more resilient. Here’s what fund investors should watch. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Junk bonds have been largely dead money this year and the junkiest part of the market — debt rated CCC or below — is showing severe signs of stress. Rising yields have weighed on bonds across the spectrum. Yields and prices move inversely and prices declines can overwhelm interest income, making for flat or negative total returns. Junk bonds have felt the pain. Yields have jumped from about 6% to 8% this year, according to the ICE BofA US High Yield Index. CCC-rated debt yields, meanwhile, have soared from 12% to roughly 18%. Debt rated CCC or lower makes up about 7.6% of the high-yield market, but the spike in yields has turned them into a drag on index returns, said Matthew Wrzesniewsky, head of fixed income client portfolio management at Vanguard. \"They've fallen enough to subtract roughly half a percentage point from HY [high-yield] returns this year. That's meaningful when the overall index is basically flat,\" he said. CCC debt has produced a total return of -7.7% this year, according to…",
+   "checked": {
+    "at": "2026-12-05T08:34:16+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Market liquidity",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Market_liquidity",
+   "date": "2026-11-01",
+   "excerpt": "In business, economics or investment, market liquidity is a market's feature whereby an individual or firm can quickly purchase or sell an asset without causing a drastic change in the asset's price. Liquidity involves the trade-off between the price at which an asset can be sold, and how quickly it can be sold. In a liquid market, the trade-off is mild: one can sell quickly without having to accept a significantly lower price. In a relatively illiquid market, an asset must be discounted in order to sell quickly. A liquid asset is an asset which can be converted into cash within a relatively short period of time, or cash itself, which can be considered the most liquid asset because it can be exchanged for goods and services instantly at face value.",
+   "checked": {
+    "at": "2026-12-05T08:34:16+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Market Liquidity and Funding Liquidity",
+   "url": "https://doi.org/10.1093/rfs/hhn098",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Markus Konrad Brunnermeier",
+    "Lasse Heje Pedersen"
+   ],
+   "date": "2008",
+   "cited_by": 6210,
+   "excerpt": "We provide a model that links an asset's market liquidity (i.e., the ease with which it is traded) and traders' funding liquidity (i.e., the ease with which they can obtain funding). Traders provide market liquidity, and their ability to do so depends on their availability of funding. Conversely, traders' funding, i.e., their capital and margin requirements, depends on the assets' market liquidity. We show that, under certain conditions, margins are destabilizing and market liquidity and funding liquidity are mutually reinforcing, leading to liquidity spirals. The model explains the empirically documented features that market liquidity (i) can suddenly dry up, (ii) has commonality across securities, (iii) is related to volatility, (iv) is subject to “flight to quality,” and (v) co-moves with the market. The model provides new testable predictions, including that speculators' capital is a driver of market liquidity and risk premiums.",
+   "checked": {
+    "at": "2026-12-05T08:34:17+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Margin-based Asset Pricing and Deviations from the Law of One Price",
+   "url": "https://doi.org/10.1093/rfs/hhr027",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Nicolae Bogdan Garleanu",
+    "Lasse Heje Pedersen"
+   ],
+   "date": "2011",
+   "cited_by": 735,
+   "excerpt": "In a model with heterogeneous-risk-aversion agents facing margin constraints, we show how securities' required returns increase in both their betas and their margin requirements. Negative shocks to fundamentals make margin constraints bind, lowering risk-free rates and raising Sharpe ratios of risky securities, especially for high-margin securities. Such a funding-liquidity crisis gives rise to “bases,” that is, price gaps between securities with identical cash-flows but different margins. In the time series, bases depend on the shadow cost of capital, which can be captured through the interest-rate spread between collateralized and uncollateralized loans and, in the cross-section, they depend on relative margins. We test the model empirically using the credit default swap–bond bases and other deviations from the Law of One Price, and use it to evaluate central banks' lending facilities.",
+   "checked": {
+    "at": "2026-12-05T08:34:17+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Deciphering the Liquidity and Credit Crunch 2007–2008",
+   "url": "https://doi.org/10.1257/jep.23.1.77",
+   "publisher": "The Journal of Economic Perspectives",
+   "authors": [
+    "Markus Konrad Brunnermeier"
+   ],
+   "date": "2009",
+   "cited_by": 4287,
+   "excerpt": "The financial market turmoil in 2007 and 2008 has led to the most severe financial crisis since the Great Depression and threatens to have large repercussions on the real economy. The bursting of the housing bubble forced banks to write down several hundred billion dollars in bad loans caused by mortgage delinquencies. At the same time, the stock market capitalization of the major banks declined by more than twice as much. While the overall mortgage losses are large on an absolute scale, they are still relatively modest compared to the $8 trillion of U.S. stock market wealth lost between October 2007, when the stock market reached an all-time high, and October 2008. This paper attempts to explain the economic mechanisms that caused losses in the mortgage market to amplify into such large dislocations and turmoil in the financial markets, and describes common economic threads that explain the plethora of market declines, liquidity dry-ups, defaults, and bailouts that occurred after the crisis broke in summer 2007.",
+   "checked": {
+    "at": "2026-12-05T08:34:17+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Contagion in Financial Networks",
+   "url": "https://doi.org/10.1257/jel.20151228",
+   "publisher": "Journal of Economic Literature",
+   "authors": [
+    "Paul Glasserman",
+    "H. Peyton Young"
+   ],
+   "date": "2016",
+   "cited_by": 728,
+   "excerpt": "The recent financial crisis has prompted much new research on the interconnectedness of the modern financial system and the extent to which it contributes to systemic fragility. Network connections diversify firms' risk exposures, but they also create channels through which shocks can spread by contagion. We review the extensive literature on this issue, with the focus on how network structure interacts with other key variables such as leverage, size, common exposures, and short-term funding. We discuss various metrics that have been proposed for evaluating the susceptibility of the system to contagion and suggest directions for future research. (JEL D85, E44, G01, G21, G22, G23, G28)",
+   "checked": {
+    "at": "2026-12-05T08:34:17+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "ref",
+   "title": "Margin Call",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Margin_Call",
+   "date": "2026-11-15",
+   "excerpt": "Margin Call is a 2011 American drama film written and directed by J. C. Chandor in his directorial debut. The story takes place over 24 hours at a large Wall Street investment bank during the initial stages of the 2008 financial crisis. It focuses on the actions taken by a group of employees during the crisis. The title is a reference to a \"margin call\", the situation where a financial market participant must provide additional collateral for an existing financial market contract due to increased credit risk. The film stars an ensemble cast consisting of Kevin Spacey, Paul Bettany, Jeremy Irons, Zachary Quinto, Penn Badgley, Simon Baker, Mary McDonnell, Demi Moore, and Stanley Tucci.",
+   "checked": {
+    "at": "2026-12-05T08:34:16+00:00",
+    "status": 200
+   },
+   "n": 15
+  }
+ ],
+ "words": 910,
+ "read_min": 4,
+ "check": {
+  "supported": 17,
+  "partial": 11,
+  "unsupported": 6,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
