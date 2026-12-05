@@ -1075,3 +1075,31 @@ body.pm-odsheet #ask-fab{visibility:hidden}
 .pm-kvset .pm-drow input[type=checkbox]{flex:0 0 18px}
 .pm-kvset .pm-dhint{color:var(--mute);font-size:11px;font-weight:400;line-height:1.55}
 @media (max-width:520px){.pm-kvset .pm-drow .pm-in{flex-basis:96px;width:96px}}
+/* indicator settings: Inputs / Style */
+.pm-itb{display:flex;gap:4px;border-bottom:1px solid rgba(255,255,255,.1);margin:-4px 0 10px}
+.pm-itb button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:inherit;font-size:13px;padding:8px 14px;cursor:pointer;margin-bottom:-1px}
+.pm-itb button.on{color:#f4f4ee;border-bottom-color:var(--acc,#f0b90b)}
+.pm-itb button:focus-visible{outline:2px solid var(--acc,#f0b90b);outline-offset:-2px;border-radius:6px}
+.pm-itp[hidden]{display:none}
+.pm-ist{display:flex;flex-direction:column;gap:6px}
+.pm-ist .pm-h4{margin:8px 0 2px}
+.pm-sr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 8px;border:1px solid rgba(255,255,255,.07);border-radius:10px;background:rgba(255,255,255,.02)}
+.pm-sr>b{flex:1 1 70px;min-width:56px;font-size:12.5px;font-weight:600;color:#deded8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}
+.pm-sr .pm-in{width:auto;padding:5px 6px;font-size:12.5px;flex:0 0 auto}
+.pm-sr select.pm-in{max-width:112px}
+.pm-sr input[type=number].pm-in{width:84px}
+.pm-sr input[type=color].pm-in{width:34px;height:30px;padding:2px;cursor:pointer}
+.pm-sr input[type=checkbox]{width:16px;height:16px;flex:0 0 auto;accent-color:var(--acc,#f0b90b);cursor:pointer}
+.pm-sr .pm-rg{width:70px;flex:0 1 70px;accent-color:var(--acc,#f0b90b)}
+.pm-sc{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mute);white-space:nowrap}
+.pm-lvs{display:flex;flex-direction:column;gap:6px}
+.pm-lva{align-self:flex-start;font-size:12.5px}
+.pm-ssc{gap:12px}
+.pm-ist .pm-row{margin-top:8px}
+@media (max-width:560px){.pm-sr .pm-rg{flex:1 1 60px}.pm-sr select.pm-in{max-width:96px}}
+.pm-sr .pm-sc{flex-direction:row;flex:0 0 auto}
+.pm-sc input[type=checkbox]{margin:0}
+/* the dialog stands to one side with the chart clear behind it, so a change is seen as it is made */
+.pm-modal.pm-mside{background:rgba(0,0,0,.12);backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:flex-end;padding-top:4vh}
+.pm-modal.pm-mside .pm-mbox.wide{width:min(520px,100%);max-height:90%}
+@media (max-width:760px){.pm-modal.pm-mside{align-items:flex-end;padding:0}.pm-modal.pm-mside .pm-mbox.wide{width:100%;max-height:62%;border-radius:16px 16px 0 0}}
