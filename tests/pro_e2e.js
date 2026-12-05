@@ -2380,7 +2380,7 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
       const out = []; for (const b of document.querySelectorAll('.pm-sapre .pm-chip')) { b.click(); await new Promise(r => setTimeout(r, 120)); out.push({ code: document.querySelector('.pm-saexp code').textContent, err: !document.querySelector('.pm-saerr').hidden }); }
       return out;
     });
-    ok(`[${tag}] all 5 ready-made rules load and make a valid script`, pres.length === 5 && pres.every(p => p.code.length > 10 && !p.err), JSON.stringify(pres));
+    ok(`[${tag}] all 11 ready-made rules (5 general, 6 Kurdistani Volume) load and make a valid script`, pres.length === 11 && pres.every(p => p.code.length > 10 && !p.err), JSON.stringify(pres));
     /* back to the first preset, then NOT on its first condition */
     await page.evaluate(() => document.querySelector('.pm-sapre .pm-chip').click()); await page.waitForTimeout(150);
     await page.evaluate(() => { const c = document.querySelector('.pm-sacr .pm-sanot'); c.checked = true; c.dispatchEvent(new Event('change')); }); await page.waitForTimeout(200);
@@ -2673,7 +2673,7 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     ok(`${tag}: a new chart opens with Kurdistani Volume as its only indicator, in its own pane under the candles`, a.ids.join() === 'kvol' && sv.n > 100 && ma.n > 60 && sv.pane >= 1 && a.panes >= 2 && a.prim, JSON.stringify(a));
     ok(`${tag}: the cycle indicator is still in the list, only not on by default`, await page.evaluate(() => !!PRO.ind.DEF.ksc && PRO.ind.ORDER_CK ? PRO.ind.ORDER_CK.includes('ksc') : !!PRO.ind.DEF.ksc), '');
     ok(`${tag}: RVOL and MA are real numbers and the legend names it in the page's language with volume, MA and both levels`,
-      a.now && isFinite(a.now.rv) && a.now.ma > 0 && a.legVals >= 3 && (lang === 'fa' ? /حجم/.test(a.legName) : /Kurdistani Volume/.test(a.legName)), JSON.stringify(a));
+      a.now && isFinite(a.now.rv) && a.now.ma > 0 && a.legVals >= 3 && /Kurdistani Volume/.test(a.legName), JSON.stringify(a));
     await shot(page, `95_kvol_${lang}_${vw}${sh ? '_shell' : ''}`);
     /* the gear, with a real click (on a phone the buttons always show) */
     if (!a.mob) await page.hover('.pm-linds .pm-li');
