@@ -103,6 +103,8 @@ def main():
     if g.get("btc_d"):
         point = {"t": int(NOW.timestamp()), "mcap": round(g.get("mcap") or 0), "btc": g["btc_d"], "eth": g.get("eth_d") or 0, "stable": g.get("stable_d") or 0}
         point["others"] = round(100 - point["btc"] - point["eth"] - point["stable"], 3)
+        if isinstance(g.get("pct"), dict):                    # each coin's own share (tether, USDC, BNB ...): scripts/domstore.py
+            point["d"] = {k: v for k, v in g["pct"].items() if k not in ("btc", "eth") and isinstance(v, (int, float))}
         hist = [h for h in prev.get("dominance", []) if h["t"] >= NOW.timestamp() - 30 * 86400]
         if not hist or point["t"] - hist[-1]["t"] >= 50 * 60:
             hist.append(point)

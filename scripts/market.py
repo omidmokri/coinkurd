@@ -260,7 +260,9 @@ def main():
                          "btc_d": round(g["market_cap_percentage"]["btc"], 2),
                          "eth_d": round(g["market_cap_percentage"]["eth"], 2),
                          "mcap_chg24": round(g.get("market_cap_change_percentage_24h_usd", 0), 2),
-                         "stable_d": round(sum(g["market_cap_percentage"].get(k, 0) for k in ("usdt", "usdc", "dai", "usde", "fdusd")), 2)}
+                         "stable_d": round(sum(g["market_cap_percentage"].get(k, 0) for k in ("usdt", "usdc", "dai", "usde", "fdusd")), 2),
+                         # every share CoinGecko publishes (its ten largest coins), for the dominance charts on /market
+                         "pct": {str(k)[:12]: round(float(v), 3) for k, v in g["market_cap_percentage"].items() if isinstance(v, (int, float))}}
         out["sources"]["coingecko"] = now.isoformat()
     except Exception as e:  # noqa: BLE001
         out["errors"].append(f"coingecko: {e}")
