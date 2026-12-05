@@ -1103,3 +1103,10 @@ body.pm-odsheet #ask-fab{visibility:hidden}
 .pm-modal.pm-mside{background:rgba(0,0,0,.12);backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:flex-end;padding-top:4vh}
 .pm-modal.pm-mside .pm-mbox.wide{width:min(520px,100%);max-height:90%}
 @media (max-width:760px){.pm-modal.pm-mside{align-items:flex-end;padding:0}.pm-modal.pm-mside .pm-mbox.wide{width:100%;max-height:62%;border-radius:16px 16px 0 0}}
+/* the indicator settings float over the chart: moved by the title bar, and the chart under them stays usable */
+.pm-modal.pm-mside{pointer-events:none;background:none}
+.pm-modal.pm-mside .pm-mbox{pointer-events:auto;will-change:transform}
+.pm-modal.pm-mside .pm-mhead{cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
+.pm-modal.pm-mside.drag .pm-mbox{box-shadow:0 26px 70px rgba(0,0,0,.75);border-color:var(--acc,#f0b90b)}
+.pm-modal.pm-mside.drag *{cursor:move!important}
+.pm-lvv{display:inline-flex;gap:5px;align-items:center;min-width:0}
