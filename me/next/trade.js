@@ -368,13 +368,14 @@
     function key(ev) { if (ev.key === 'Escape') { ev.preventDefault(); close(); } else if (ev.key === 'Tab') { var b = d.querySelectorAll('button'), f = b[0], l = b[b.length - 1]; if (ev.shiftKey && document.activeElement === f) { ev.preventDefault(); l.focus(); } else if (!ev.shiftKey && document.activeElement === l) { ev.preventDefault(); f.focus(); } } }
     document.addEventListener('keydown', key, true);
     d.querySelectorAll('[data-x]').forEach(function (x) { x.onclick = close; });
-    d.querySelector('[data-y]').onclick = function () { resetAll(); close(); renderAllTrade(); };
+    d.querySelector('[data-y]').onclick = function () { resetAll(); close(); aChg(); renderAllTrade(); };
     d.querySelector('[data-x].mn-bt').focus();
   }
   var RST = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5V9H8"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg>',
     OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.7 3.6A6 6 0 0 1 18 8.5c0 4.2 1.4 6.4 2.3 7.5H8"/><path d="M6.3 6.6A6 6 0 0 0 6 8.5c0 4.2-1.4 6.4-2.3 7.5H12"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/><path d="M3 3l18 18"/></svg>',
     ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8.5a6 6 0 0 1 12 0c0 4.2 1.4 6.4 2.3 7.5H3.7C4.6 14.9 6 12.7 6 8.5"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>',
     TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l.9 12.2a1.8 1.8 0 0 0 1.8 1.6h5.6a1.8 1.8 0 0 0 1.8-1.6L17.5 7"/><path d="M10 11v6M14 11v6"/></svg>';
+  function aChg() { try { window.dispatchEvent(new Event('ek-alerts')); } catch (x) { } }   /* lets the rule list below redraw */
   function renderAlertC() {
     var T3 = t(), A = alertsAll(), anyOn = A.some(function (a) { return a.on; }),
       h = '<div class="mn-h"><h3>🔔 ' + e(T3.aT) + '</h3><a class="mn-lk" href="/market/">' + e(T3.aManage) + ' ' + T('hArr') + '</a></div><p class="lead mn-sub">' + e(T3.aL) + '</p>';
@@ -393,11 +394,11 @@
     var box = $('#mnA'), fk = document.activeElement && box.contains(document.activeElement) ? ['data-asw', 'data-adl', 'data-aall', 'data-arst', 'data-aundo'].filter(function (k) { return document.activeElement.hasAttribute(k); })[0] : null, fr = fk && document.activeElement.getAttribute('data-aref');
     box.innerHTML = h;
     if (fk) { var nf = box.querySelector('[' + fk + ']' + (fr ? '[data-aref="' + fr.replace(/["\\]/g, '') + '"]' : '')) || box.querySelector('[data-aall]'); if (nf) nf.focus(); }
-    box.querySelectorAll('[data-asw]').forEach(function (b) { b.onclick = function () { setOn(b.dataset.asw, b.dataset.aref, b.getAttribute('aria-checked') !== 'true'); renderAlertC(); }; });
-    box.querySelectorAll('[data-adl]').forEach(function (b) { b.onclick = function () { keepUndo(t().aDelDone); delOne(b.dataset.adl, b.dataset.aref); renderAllTrade(); }; });
-    var ab = box.querySelector('[data-aall]'); if (ab) ab.onclick = function () { allOnOff(ab.dataset.aall === '1'); renderAllTrade(); };
+    box.querySelectorAll('[data-asw]').forEach(function (b) { b.onclick = function () { setOn(b.dataset.asw, b.dataset.aref, b.getAttribute('aria-checked') !== 'true'); aChg(); renderAlertC(); }; });
+    box.querySelectorAll('[data-adl]').forEach(function (b) { b.onclick = function () { keepUndo(t().aDelDone); delOne(b.dataset.adl, b.dataset.aref); aChg(); renderAllTrade(); }; });
+    var ab = box.querySelector('[data-aall]'); if (ab) ab.onclick = function () { allOnOff(ab.dataset.aall === '1'); aChg(); renderAllTrade(); };
     var rb = box.querySelector('[data-arst]'); if (rb) rb.onclick = confirmReset;
-    var ub = box.querySelector('[data-aundo]'); if (ub) ub.onclick = function () { undo(); renderAllTrade(); };
+    var ub = box.querySelector('[data-aundo]'); if (ub) ub.onclick = function () { undo(); aChg(); renderAllTrade(); };
   }
 
   function renderAllTrade() {
