@@ -170,7 +170,7 @@
   var XFORM = { renko: 1, lbreak: 1, kagi: 1, pnf: 1 };          /* rebuilt from price alone (time only orders them) */
   var TFS = { s: ['1s', '5s', '10s', '15s', '20s', '30s', '45s'], m: ['1m', '3m', '5m', '15m', '30m', '45m'], h: ['1h', '2h', '3h', '4h', '6h', '8h', '12h'], d: ['1d', '3d', '1w', '1M'] };
   function hasLogo(s) { return P.hasLogo ? P.hasLogo(s) : (!P._logoSet || P._logoSet.has(s)); }      /* site rule: no coin without its own logo */
-  function newChart(sym) { return { sym: sym || 'BTC', tf: '1d', type: 'candle', inds: [{ id: 'ksc', p: {}, u: P.uid() }], scale: { mode: 0, auto: 1 } }; }
+  function newChart(sym) { return { sym: sym || 'BTC', tf: '1d', type: 'candle', inds: [{ id: 'kvol', p: I.params('kvol', {}), u: P.uid() }], scale: { mode: 0, auto: 1 } }; }
   function homeSym() { var q = P.fx ? P.fx.cur() : 'IRT'; return q === 'IRT' || q === 'USD' ? 'BTC' : 'BTC_' + P.fx.sq(q); }
   function defaults() {
     return { v: 1, layout: '1', active: 0, sync: { sym: false, tf: false, cross: true, time: false, ind: false }, charts: [newChart(homeSym())],
@@ -280,6 +280,16 @@
   function upC() { return st.look.up; }
   function dnC() { return st.look.dn; }
   var st = sane(S.get('ek_pro', null));
+  /* 2026-12-05: the default indicator is Kurdistani Volume. A chart still holding only the old default (Style Cycle,
+     untouched) gets the new one, once; Style Cycle stays in the list under Coin_Kurd */
+  try {
+    if (!S.get('ek_kvol_def', 0)) {
+      var mig = 0;
+      st.charts.forEach(function (c) { var x = c.inds; if (x.length === 1 && x[0].id === 'ksc' && !x[0].off && JSON.stringify(I.params('ksc', x[0].p)) === JSON.stringify(I.params('ksc', {}))) { c.inds = [{ id: 'kvol', p: I.params('kvol', {}), u: P.uid() }]; mig = 1; } });
+      if (mig) S.set('ek_pro', st);
+      S.set('ek_kvol_def', 1);
+    }
+  } catch (e) { }
   /* the site menu's USD | USDT moved the page's currency since the last visit: saved dollar or tether charts follow it, as a pick here would */
   try { var mv = P.fx && P.fx.moved && P.fx.moved(); if (mv) st.charts.forEach(function (c) { var n = swapSym(c.sym, mv); if (n !== c.sym && SYM_RE.test(n)) c.sym = n; }); } catch (e) { }
   P.handle = st.hnd || { mode: 'transparent', tr: 0.9 };
@@ -707,6 +717,7 @@
   };
   Cell.prototype.point = function (b, prev, i) {
     var t = this.cfg.type, L = st.look, UP = L.up, DN = L.dn;
+    if (i != null && this._kvc && this._kvc[i] && (t === 'candle' || t === 'heikin' || t === 'bars' || t === 'hollow')) { var kc = this._kvc[i]; return { time: b.t, open: b.o, high: b.h, low: b.l, close: b.c, color: kc, borderColor: kc, wickColor: kc }; }
     if (i != null && L.cmode !== 'std' && (t === 'candle' || t === 'heikin' || t === 'bars')) {
       var cc = this.cmCol(i, b);
       if (cc) { var q = { time: b.t, open: b.o, high: b.h, low: b.l, close: b.c, color: cc }; if (t !== 'bars') { q.color = L.hollow && b.c >= b.o ? 'rgba(0,0,0,0)' : cc; q.borderColor = cc; q.wickColor = cc; } return q; }
@@ -773,10 +784,10 @@
       var pi = D.pane === true ? ++pane : 0, list = [], keys = [];
       D.plots.forEach(function (pl) {
         var key = pl[0], kind = pl[1], col = pl[2], s;
-        var base = { priceLineVisible: false, lastValueVisible: pi > 0 && kind !== 'dots', crosshairMarkerVisible: false, title: '' };
+        var base = { priceLineVisible: false, lastValueVisible: pi > 0 && kind !== 'dots' && (!D.lastv || D.lastv.indexOf(key) >= 0), crosshairMarkerVisible: false, title: '' };
         if (D.pane === 'vol') { base.priceScaleId = 'v_' + x.u; base.lastValueVisible = false; }
         if (kind === 'hist') s = ch.addSeries(LW.HistogramSeries, Object.assign(base, { color: 'rgba(148,163,184,.5)', priceFormat: x.id === 'vol' ? { type: 'volume' } : { type: 'price', precision: 2, minMove: 0.01 } }), pi);
-        else s = ch.addSeries(LW.LineSeries, Object.assign(base, { color: col, lineWidth: kind === 'dots' ? 1 : 1.5, lineVisible: kind !== 'dots', lineType: kind === 'step' ? 1 : 0, pointMarkersVisible: kind === 'dots', pointMarkersRadius: kind === 'dots' && x.id === 'fract' ? 2.6 : 1.6 }), pi);
+        else s = ch.addSeries(LW.LineSeries, Object.assign(base, { color: col, lineWidth: kind === 'dots' ? 1 : D.kv && key === 'ma' ? 2 : 1.5, lineVisible: kind !== 'dots', lineType: kind === 'step' ? 1 : 0, pointMarkersVisible: kind === 'dots', pointMarkersRadius: kind === 'dots' && x.id === 'fract' ? 2.6 : 1.6 }), pi);
         if (D.pane === 'vol') s.priceScale().applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
         list.push(s); keys.push(key);
       });
@@ -795,6 +806,7 @@
       }
       var rec = { list: list, keys: keys, def: D, x: x, pane: pi };
       if (D.band || D.cloud) { rec.band = new Band(self, rec); list[0].attachPrimitive(rec.band.prim); }
+      if (D.kv && list[1]) { rec.kv = new KVol(self, rec); list[1].attachPrimitive(rec.kv.prim); }
       self.series[x.u] = rec;
     });
     var ps = ch.panes();
@@ -804,6 +816,7 @@
   Cell.prototype.indValues = function (x, bars) {
     if (!bars.length) return {};
     var src = this.cfg.type === 'heikin' && x.id !== 'vol' ? this.disp : bars;
+    if (x.id === 'kvol') return I.compute('kvol', bars, x.p, kvOpt(this, x, bars));
     return I.compute(x.id, src, x.p);
   };
   /* server-made series some indicators stand on (Style Cycle, Spiral: data/kind.json · Macro Regime: data/macro_regime.json) */
@@ -861,7 +874,8 @@
         if (id === 'ichi') { var dsp = (x.p.disp || 26) - 1; if (key === 'spanA' || key === 'spanB') shift = dsp; if (key === 'lag') shift = -dsp; }
         if (rec.def.shift && rec.def.shift[key]) shift = +x.p[rec.def.shift[key]] || 0;      /* e.g. the Alligator's lines are drawn ahead */
         var color = null;
-        if (rec.def.plots[j][1] === 'hist') color = function (i) {
+        if (v.col && v.col[key]) { var ca = v.col[key]; color = function (i) { return ca[i] || null; }; }
+        else if (rec.def.plots[j][1] === 'hist') color = function (i) {
           if (id === 'ksc') return ['rgba(21,101,192,.85)', 'rgba(0,188,212,.75)', 'rgba(0,200,83,.85)', 'rgba(255,140,0,.85)', 'rgba(255,0,0,.85)'][v.ph[i]] || 'rgba(128,128,128,.4)';
           if (id === 'vol') { var b = D[i] || bars[i]; return b && b.c >= b.o ? 'rgba(52,211,153,.42)' : 'rgba(255,90,77,.42)'; }
           var val = arr[i], pv = arr[i - 1]; return val >= 0 ? (pv != null && val < pv ? 'rgba(52,211,153,.45)' : 'rgba(52,211,153,.85)') : (pv != null && val > pv ? 'rgba(255,90,77,.45)' : 'rgba(255,90,77,.85)');
@@ -876,7 +890,9 @@
         } else { var q2 = pt(n - 1); if (q2 && q2.value != null) { try { s.update(q2); } catch (e) { } } }
       });
       if (rec.band) rec.band.vals = v;
+      if (rec.kv) { rec.kv.vals = v; rec.kv.req(); }
     });
+    kvBars(this, full || isNew);
     if (this.legInds) this.legendInds();
   };
 
@@ -973,7 +989,8 @@
       var name = indName(x), vals = '';
       if (D && rec && v && !x.off) {
         var n = (self.replay ? self.replay.i + 1 : self.bars.length), i = idx == null ? n - 1 : idx;
-        vals = rec.keys.map(function (k, q) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val)) return ''; var col = D.plots[q][2] || '#9ca3af'; return '<b style="color:' + col + '">' + (x.id === 'vol' && k === 'vol' ? P.fmtV(val) : Math.abs(val) >= 1000 || D.pane !== true ? self.fmt(val) : val.toFixed(2)) + '</b>'; }).join(' ');
+        if (D.leg) vals = D.leg.map(function (k) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val)) return ''; var col = k === 'v' ? I.kvolRgba(v.base[i], 1) : (v.col[k] && v.col[k][i]) || '#9ca3af'; return '<b style="color:' + col + '">' + P.fmtV(val) + '</b>'; }).join(' ');
+        else vals = rec.keys.map(function (k, q) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val)) return ''; var col = D.plots[q][2] || '#9ca3af'; return '<b style="color:' + col + '">' + (x.id === 'vol' && k === 'vol' ? P.fmtV(val) : Math.abs(val) >= 1000 || D.pane !== true ? self.fmt(val) : val.toFixed(2)) + '</b>'; }).join(' ');
       }
       html += '<div class="pm-li' + (x.off ? ' off' : '') + '" data-u="' + esc(x.u) + '"><span class="pm-ln">' + esc(name) + '</span> ' + vals +
         '<span class="pm-lact"><button type="button" class="pm-ib" data-a="eye" title="' + esc(T(x.off ? 'show' : 'hide')) + '" aria-label="' + esc(T(x.off ? 'show' : 'hide') + ' · ' + name) + '">' + ic(x.off ? 'eyeoff' : 'eye') + '</button>' +
@@ -1122,6 +1139,127 @@
     if (used.d) { ctx.fillStyle = 'rgba(255,90,77,.14)'; ctx.fill(paths.d); }
   };
 
+  /* ---- Kurdistani Volume: what Lightweight Charts has no series for — its marks, its background
+     by the volume trend and its info panel — painted on the indicator's own pane */
+  var KV_LTF = ['', '1m', '3m', '5m', '15m', '30m', '1h', '4h'], kvFont = '';
+  function KVol(cell, rec) {
+    var self = this; this.cell = cell; this.rec = rec; this.vals = null; this.req = function () { };
+    function view(z, fn) { return { zOrder: function () { return z; }, renderer: function () { return { draw: function (tg) { tg.useMediaCoordinateSpace(function (sp) { try { fn.call(self, sp.context, sp.mediaSize.width, sp.mediaSize.height); } catch (e) { } }); } }; } }; }
+    var views = [view('bottom', this.paintBg), view('top', this.paintTop)];
+    this.prim = { attached: function (p) { self.req = p.requestUpdate; }, detached: function () { }, updateAllViews: function () { }, paneViews: function () { return views; } };
+  }
+  KVol.prototype.range = function () {
+    var cell = this.cell, ts = cell.chart.timeScale(), r = ts.getVisibleLogicalRange(), n = this.vals ? this.vals.v.length : 0;
+    if (!r || !n) return null;
+    return { ts: ts, i0: Math.max(0, Math.floor(r.from) - 1), i1: Math.min(n - 1, Math.ceil(r.to) + 1), w: Math.max(1, ts.options().barSpacing) };
+  };
+  KVol.prototype.paintBg = function (ctx, W, H) {
+    var v = this.vals, q = this.rec.x.p; if (!v || !q.trend) return;
+    var R = this.range(); if (!R) return;
+    var up = I.kvolRgba(hexA(q.cNorm), 0.1), dn = I.kvolRgba(hexA(q.cUltra), 0.1);
+    for (var i = R.i0; i <= R.i1; i++) {
+      var sl = v.slope[i]; if (!I.ok(sl)) continue;
+      var x = R.ts.logicalToCoordinate(i); if (x == null) continue;
+      ctx.fillStyle = sl > 0 ? up : dn; ctx.fillRect(Math.floor(x - R.w / 2), 0, Math.ceil(R.w) + 1, H);
+    }
+  };
+  function hexA(hx) { var m = /^#?([0-9a-f]{6})$/i.exec(hx || ''), x = m ? parseInt(m[1], 16) : 0; return [x >> 16 & 255, x >> 8 & 255, x & 255]; }
+  KVol.prototype.paintTop = function (ctx, W, H) {
+    var v = this.vals, q = this.rec.x.p, s = this.rec.list[1], cell = this.cell; if (!v || !s) return;
+    var R = this.range();
+    if (!kvFont) { try { kvFont = getComputedStyle(cell.el).fontFamily || 'Vazirmatn,system-ui,sans-serif'; } catch (e) { kvFont = 'system-ui,sans-serif'; } }
+    if (R) {
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      var fs = Math.max(8, Math.min(12, R.w * 1.1));
+      for (var i = R.i0; i <= R.i1; i++) {
+        var x = R.ts.logicalToCoordinate(i); if (x == null) continue;
+        if (v.cap[i]) { ctx.font = '600 ' + fs + 'px ' + kvFont; ctx.fillStyle = 'rgba(120,123,134,.7)'; ctx.fillText('+', x, 7); }
+        if (!q.vsa) continue;
+        var g = v.eff[i] ? ['◆', '#ffffff'] : v.bc[i] ? ['▲', q.cNorm] : v.sc[i] ? ['▼', q.cUltra] : v.dry[i] ? ['•', q.cLow] : null;
+        if (!g || !I.ok(v.sv[i])) continue;
+        var y = s.priceToCoordinate(v.sv[i]); if (y == null) continue;
+        ctx.font = (g[0] === '•' ? fs + 4 : fs) + 'px ' + kvFont; ctx.fillStyle = g[1]; ctx.fillText(g[0], x, Math.max(fs / 2 + 1, y - fs / 2 - 1));
+      }
+    }
+    if (q.tbl && v.now) this.panel(ctx, W, H, v.now);
+  };
+  KVol.prototype.panel = function (ctx, W, H, z) {
+    var q = this.rec.x.p;
+    var st0 = z.tier === 3 ? 'kvS_ultra' : z.tier === 2 ? 'kvS_high' : z.tier === 0 ? 'kvS_low' : 'kvS_norm';
+    var cellsT = [T(st0), I.ok(z.rv) ? 'RVOL  ' + z.rv.toFixed(2) + 'x' : 'RVOL  —', T('kvBuy') + '  ' + (I.ok(z.bp) ? Math.round(z.bp) + '%' : '—'),
+      T('kvProj') + '  ' + (I.ok(z.proj) ? P.fmtV(z.proj) + '  (' + (z.ma > 0 ? (z.proj / z.ma).toFixed(2) : '—') + 'x)' : '—')];
+    var fs = W < 360 ? 10 : 11, ph = fs + 9, pad = 7;
+    ctx.font = '600 ' + fs + 'px ' + kvFont; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+    try { ctx.direction = de.dir === 'rtl' ? 'rtl' : 'ltr'; } catch (e) { }
+    var ws = cellsT.map(function (t) { return Math.ceil(ctx.measureText(t).width) + pad * 2; }), tot = ws.reduce(function (a, b) { return a + b; }, 0);
+    var two = tot > W - 16, cols = two ? 2 : 4, cw = [];
+    if (two) { var c0 = Math.max(ws[0], ws[2]), c1 = Math.max(ws[1], ws[3]); cw = [c0, c1]; tot = c0 + c1; } else cw = ws;
+    var rows = two ? 2 : 1, th = ph * rows, p = q.tpos | 0, M = 6;
+    var x0 = p === 0 || p === 3 ? W - tot - M : p === 1 || p === 4 ? Math.round((W - tot) / 2) : M, y0 = p < 3 ? M : H - th - M;
+    if (p < 3 && q.cap && x0 < W) y0 = Math.max(y0, 14);                 /* below the row of + marks */
+    ctx.fillStyle = 'rgba(11,18,32,.78)'; ctx.fillRect(x0, y0, tot, th);
+    ctx.strokeStyle = 'rgba(120,123,134,.4)'; ctx.lineWidth = 1; ctx.strokeRect(x0 + 0.5, y0 + 0.5, tot - 1, th - 1);
+    var x = x0;
+    for (var k = 0; k < 4; k++) {
+      var col = k % cols, row = two ? Math.floor(k / 2) : 0, w = cw[col], cx = x0 + (two ? (col ? cw[0] : 0) : 0), cy = y0 + row * ph;
+      if (!two) { cx = x; x += w; }
+      if (k === 0) { ctx.fillStyle = I.kvolRgba(z.base, 0.65); ctx.fillRect(cx + 1, cy + 1, w - 2, ph - 2); }
+      if (cx > x0) { ctx.fillStyle = 'rgba(120,123,134,.3)'; ctx.fillRect(cx, cy + 3, 1, ph - 6); }
+      if (row && col === 0) { ctx.fillStyle = 'rgba(120,123,134,.3)'; ctx.fillRect(x0 + 3, cy, tot - 6, 1); }
+      ctx.fillStyle = '#ffffff'; ctx.fillText(cellsT[k], cx + w / 2, cy + ph / 2 + 0.5);
+    }
+  };
+  /* inputs of one Kurdistani Volume: the lower-timeframe candles that split each column into buy and sell volume.
+     Binance's public candles of the same coin, for the most recent bars only (4 requests at most, none in data-saver
+     mode); older bars, other exchanges and other markets use the candle's direction, as the script does without data */
+  function kvLtf(cell, q) {
+    var sec = cell.tfSec(), want = q.ltf ? KV_LTF[q.ltf] : sec >= 86400 ? '1h' : sec >= 3600 ? '5m' : sec > 60 ? '1m' : '';
+    var t = want && P.parseTF(want); return t && t.sec < sec ? want : '';
+  }
+  function kvOpt(cell, x, bars) {
+    var n = bars.length, sec = cell.tfSec(), now = Date.now() / 1000, q = I.params('kvol', x.p);
+    var o = { live: !cell.replay && n > 0 && now < bars[n - 1].t + sec, now: now, sec: sec, intra: null };
+    if (q.split !== 0) return o;
+    var ltf = kvLtf(cell, q), In = P.inst ? P.inst(cell.cfg.sym) : null, F = cell.feed, coin = In && In.coin;
+    if (!ltf || !coin || ['usdt', 'irt', 'fiat'].indexOf(In.kind) < 0 || !F || ['binance', 'irt', 'fiat'].indexOf(F.src) < 0 || cell.cfg.ex || P.saver || !n) return o;
+    var key = coin + '|' + cell.cfg.tf + '|' + ltf, K = cell.kvIn;
+    if (!K || K.key !== key) { K = cell.kvIn = { key: key, ib: {}, m: {}, busy: 0, at: 0, from: 0 }; }
+    o.intra = K.m;
+    if (!K.busy && (!K.at || (o.live && Date.now() - K.at > 30000))) kvFetch(cell, K, coin, ltf, bars);
+    return o;
+  }
+  function kvFetch(cell, K, coin, ltf, bars) {
+    var n = bars.length, lsec = P.parseTF(ltf).sec, ratio = Math.max(1, cell.tfSec() / lsec), first = !K.at;
+    var k0 = first ? Math.max(0, n - Math.floor(4000 / ratio)) : n - 1;
+    var startMs = first ? bars[k0].t * 1000 : Math.max(bars[k0].t, K.last || 0) * 1000, endMs = Date.now();
+    K.busy = 1;
+    P.history(coin, ltf, startMs, endMs).then(function (rows) {
+      K.busy = 0; K.at = Date.now(); if (cell.kvIn !== K) return;
+      if (first) K.from = bars[k0].t;
+      (rows || []).forEach(function (b) { if (b && b.t >= K.from && isFinite(b.v)) { K.ib[b.t] = b.c >= b.o ? [b.v, 0] : [0, b.v]; if (!K.last || b.t > K.last) K.last = b.t; } });
+      var B = cell.bars, m = {}, ts = Object.keys(K.ib).map(Number).sort(function (a, b) { return a - b; }), j = 0;
+      for (var i = 0; i < B.length; i++) {
+        if (B[i].t < K.from) continue;
+        var end = i + 1 < B.length ? B[i + 1].t : Infinity, up = 0, dn = 0, c = 0;
+        while (j < ts.length && ts[j] < B[i].t) j++;
+        while (j < ts.length && ts[j] < end) { var e = K.ib[ts[j]]; up += e[0]; dn += e[1]; c++; j++; }
+        if (c) m[B[i].t] = [up, dn];
+      }
+      K.m = m; cell.renderInds(true);
+    }).catch(function () { K.busy = 0; K.at = Date.now(); });
+  }
+  /* candle colouring: the chart's candles in the volume colour, when that input is on */
+  function kvBars(cell, full) {
+    var t = cell.cfg.type, on = null;
+    if (t === 'candle' || t === 'heikin' || t === 'bars' || t === 'hollow') cell.cfg.inds.forEach(function (x) { if (x.id === 'kvol' && !x.off && x.p && x.p.bars && cell.series[x.u] && cell.lastVals[x.u]) on = cell.lastVals[x.u]; });
+    var was = !!cell._kvc;
+    cell._kvc = on && !cell.xform() ? on.base.map(function (c) { return c ? I.kvolRgba(c, 1) : null; }) : null;
+    if (!cell._kvc && !was) return;
+    var D = cell.disp, L = D.length; if (!L) return;
+    if (full || !cell._kvc !== !was) { var pts = new Array(L); for (var i = 0; i < L; i++) pts[i] = cell.point(D[i], i ? D[i - 1] : null, i); try { cell.main.setData(pts); } catch (e) { } }
+    else { try { cell.main.update(cell.point(D[L - 1], L > 1 ? D[L - 2] : null, L - 1)); } catch (e) { } }
+  }
+
   /* ---- the overlay of a chart: economic events at the bottom, alert lines, the replay cut */
   function Overlay(cell) {
     var self = this; this.cell = cell; this.req = function () { };
@@ -1269,7 +1407,7 @@
   function typeLabel(t) { return T('ty_' + t); }
   function indName(x) {
     if (LAYERS[x.id]) return T('ly_' + x.id);
-    var D = I.DEF[x.id], p = x.p || {}, ps = Object.keys(D ? D.p : {}).map(function (k) { return p[k]; }).filter(function (v) { return v != null; });
+    var D = I.DEF[x.id], p = x.p || {}, ps = (D && D.nameKeys ? D.nameKeys : Object.keys(D ? D.p : {})).map(function (k) { return p[k]; }).filter(function (v) { return v != null; });
     return T('in_' + x.id) + (ps.length && x.id !== 'vol' ? ' (' + ps.join(', ') + ')' : '');
   }
   function paintTop() {
@@ -1498,6 +1636,7 @@
   }
   function indSettings(cell, x) {
     var D = I.DEF[x.id]; if (!D) return;
+    if (D.ui) return typedSettings(cell, x, D);
     var f = h('<form class="pm-iset"></form>');
     Object.keys(D.p).forEach(function (k) {
       var row = h('<label class="pm-field"><span></span><input class="pm-in" type="number" step="any" inputmode="decimal"></label>');
@@ -1505,6 +1644,34 @@
     });
     f.appendChild(h('<div class="pm-row"><button class="pm-btn pri" type="submit">' + esc(T('apply')) + '</button><button class="pm-btn" type="button" data-r>' + esc(T('reset')) + '</button></div>'));
     f.onsubmit = function (e) { e.preventDefault(); var p = {}; $$('input', f).forEach(function (i) { p[i.name] = i.value; }); x.p = I.params(x.id, p); closeModal(); cell.indsChanged(); };
+    $('[data-r]', f).onclick = function () { x.p = I.params(x.id, {}); closeModal(); cell.indsChanged(); };
+    modal(T('in_' + x.id), f);
+  }
+
+  /* settings of an indicator that lists its inputs by kind (Kurdistani Volume): groups, numbers, on/off, lists and
+     colours, as in TradingView's Inputs and Style tabs. Every change shows on the chart at once. */
+  function typedSettings(cell, x, D) {
+    var f = h('<form class="pm-dset pm-iset pm-kvset"></form>'), els = {}, HINT = { ma: 1, lo: 1, hi: 1, ul: 1, lvl: 1, split: 1, ltf: 1, vsa: 1, trend: 1, cap: 1 };
+    function lbl(k) { return T('kv_' + k); }
+    D.ui.forEach(function (u) {
+      if (u[0] === 'g') { var g = h('<h4 class="pm-h4"></h4>'); g.textContent = T(u[1]); f.appendChild(g); return; }
+      var k = u[0], t = u[1], el;
+      if (t === 'b') { el = h('<input type="checkbox">'); el.checked = !!x.p[k]; }
+      else if (t === 's') { el = h('<select class="pm-in"></select>'); u[2].forEach(function (o, j) { var op = new Option(/^kv/.test(o) ? T(o) : o, String(j)); if (+x.p[k] === j) op.selected = true; el.appendChild(op); }); }
+      else if (t === 'c') { el = h('<input type="color" class="pm-in">'); el.value = x.p[k]; }
+      else { el = h('<input class="pm-in" type="number" step="any" inputmode="decimal" dir="ltr">'); el.value = x.p[k]; }
+      el.name = k; els[k] = [el, t];
+      var r = h('<label class="pm-drow"><span></span></label>'); $('span', r).textContent = lbl(k);
+      if (HINT[k]) { var sm = h('<small class="pm-dhint"></small>'); sm.textContent = T('kvH_' + k); $('span', r).appendChild(sm); }
+      r.appendChild(el); f.appendChild(r);
+      el.addEventListener(t === 'n' ? 'change' : 'input', function () { read(); });
+    });
+    function read() {
+      var p = {}; Object.keys(els).forEach(function (k) { var e = els[k][0], t = els[k][1]; p[k] = t === 'b' ? (e.checked ? 1 : 0) : t === 's' ? +e.value : e.value; });
+      x.p = I.params(x.id, p); cell.indsChanged();
+    }
+    f.appendChild(h('<div class="pm-row"><button class="pm-btn pri" type="submit">' + esc(T('apply')) + '</button><button class="pm-btn" type="button" data-r>' + esc(T('reset')) + '</button></div>'));
+    f.onsubmit = function (e) { e.preventDefault(); read(); closeModal(); };
     $('[data-r]', f).onclick = function () { x.p = I.params(x.id, {}); closeModal(); cell.indsChanged(); };
     modal(T('in_' + x.id), f);
   }

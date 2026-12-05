@@ -14,7 +14,7 @@ LANGS = ("ckb", "fa", "ar", "en")
 
 def strings():
     code = ("global.window=globalThis;require(process.argv[1]);require(process.argv[2]);require(process.argv[3]);require(process.argv[4]);require(process.argv[5]);"
-            "process.stdout.write(JSON.stringify({S:PRO.STR,DEF:Object.keys(PRO.ind.DEF),P:[...new Set(Object.values(PRO.ind.DEF).flatMap(d=>Object.keys(d.p)))]}))")
+            "process.stdout.write(JSON.stringify({S:PRO.STR,DEF:Object.keys(PRO.ind.DEF),P:[...new Set(Object.values(PRO.ind.DEF).filter(d=>!d.ui).flatMap(d=>Object.keys(d.p)))],U:[...new Set(Object.values(PRO.ind.DEF).filter(d=>d.ui).flatMap(d=>Object.keys(d.p)))]}))")
     js = "global.document={addEventListener(){}};global.navigator={};"
     p = subprocess.run(["node", "-e", js + code, os.path.join(PRO, "i18n.js"), os.path.join(PRO, "ind.js"), os.path.join(PRO, "draw.js"),
                         os.path.join(PRO, "ind2s.js"), os.path.join(PRO, "ind2.js")],
@@ -62,7 +62,7 @@ def used_keys(defs, params):
 def main():
     data = strings()
     S, fails = data["S"], 0
-    keys = used_keys(data["DEF"], data["P"])
+    keys = used_keys(data["DEF"], data["P"]) | {"kv_" + k for k in data.get("U", [])}
     ph = lambda s: sorted(re.findall(r"\{(\w+)\}", s))  # noqa: E731
     for k in sorted(keys):
         for lg in LANGS:
