@@ -225,7 +225,8 @@ function liqBybit(){const c={ws:null,ok:false,ping:null};NET.liq.Bybit=c;try{c.w
 /* site regime (Market Brain) → sky + music key */
 async function loadRegime(){const b=await j('/data/brain.json');const r=b&&(b.regime||(b.now&&b.now.regime)||(b.brain&&b.brain.regime));const reg=typeof r==='string'?r:(r&&(r.regime||r.key))||null;if(!reg)return;
  if(S.regime&&S.regime!==reg){evt(L,{k:'regime',reg});DIRECTOR.scenario('regime',{reg})}S.regime=reg;WORLD.skyMode();AUDIO.key(reg)}
-function setMkt(k){const m=MKEY[k];if(!m||m===MKT)return;MKT=m;ls.set('ek_bf_sym',k);L=newModel();if(!RP)VIEW=L;S.feed=[];S.samples=[];S.volMin=[];S.lastBig=null;FX.clear();ARMY.clear();HUD.feed();connect()}
+function setMkt(k){const m=MKEY[k];if(!m||m===MKT)return;MKT=m;ls.set('ek_bf_sym',k);HUD.syms();L=newModel();   /* keep the picker on the market that is actually running, however the switch was made */
+ if(!RP)VIEW=L;S.feed=[];S.samples=[];S.volMin=[];S.lastBig=null;FX.clear();ARMY.clear();HUD.feed();connect()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)disconnect();else{connect()}});
 /* ======================= world: renderer, sky, light, terrain, weather ======================= */
 let R3=false,scene,cam,ren,U={t:0};const V3=THREE.Vector3;
