@@ -432,6 +432,7 @@
     var ub = box.querySelector('[data-aundo]'); if (ub) ub.onclick = function () { undo(); aChg(); renderAllTrade(); };
     var mb = box.querySelector('[data-amk]'); if (mb) mb.onclick = function () { if (MKF && !mkS.id) { mkClose(); renderAlertC(); return; } aMsg = undoBk ? aMsg : ''; mkOpen(null); mb.setAttribute('aria-expanded', 'true'); };
     box.querySelectorAll('[data-aed]').forEach(function (b) { b.onclick = function () { var a = arr('ek_pro_alerts').filter(function (z) { return z && String(z.id) === b.dataset.aed; })[0]; if (a) mkOpen(a); }; });
+    if (MKF && MKF.dataset.l !== L3()) { mkRead(); mkDraw(); }   /* language switched while the form is open */
     mkPlace();
   }
 
@@ -513,7 +514,7 @@
     h += '<p class="mn-mks" aria-live="polite"></p><p class="mn-mke" role="alert" hidden></p><p class="mn-mkn">' + e(M.where) + '</p>';
     h += '<div class="mn-mkb"><button type="submit" class="mn-bt mn-bpr">' + e(S.id ? M.saveE : M.save) + '</button><button type="button" class="mn-bt" data-mkx>' + e(M.cancel) + '</button></div>';
     h += '<datalist id="mnMkL">' + Object.keys(mkCoins || {}).map(function (c) { return '<option value="' + c + '">'; }).join('') + '</datalist>';
-    MKF.innerHTML = h; mkWire(); mkSum();
+    MKF.innerHTML = h; MKF.dataset.l = L3(); mkWire(); mkSum();
   }
   /* reads the form into the state, without drawing again */
   function mkRead() {
