@@ -47,6 +47,33 @@ SERIES = {
 }
 LABEL = "CoinGecko /global, recorded by entekhab.net"
 
+# one coin's own share of the market. CoinGecko /global publishes it for its ten largest coins, and the site records it
+# from 2026-12-05 on. The 30 days before that are worked out once, when a series is first made: the coin's hourly market
+# value (CoinGecko market_chart) divided by the total market value the site recorded in that same hour.
+COINS = {
+    "USDTD": ("usdt", "tether", N("دامیننس تتر (USDT)", "دۆمینانسی تەتەر (USDT)", "هيمنة تيثر (USDT)", "Tether dominance (USDT)")),
+    "USDCD": ("usdc", "usd-coin", N("دامیننس یو‌اس‌دی‌سی (USDC)", "دۆمینانسی USDC", "هيمنة USDC", "USDC dominance")),
+    "BNBD": ("bnb", "binancecoin", N("دامیننس بی‌ان‌بی", "دۆمینانسی BNB", "هيمنة BNB", "BNB dominance")),
+    "SOLD": ("sol", "solana", N("دامیننس سولانا", "دۆمینانسی سۆلانا", "هيمنة سولانا", "Solana dominance")),
+    "XRPD": ("xrp", "ripple", N("دامیننس ریپل (XRP)", "دۆمینانسی XRP", "هيمنة XRP", "XRP dominance")),
+    "DOGED": ("doge", "dogecoin", N("دامیننس دوج‌کوین", "دۆمینانسی دۆجکۆین", "هيمنة دوجكوين", "Dogecoin dominance")),
+    "TRXD": ("trx", "tron", N("دامیننس ترون", "دۆمینانسی ترۆن", "هيمنة ترون", "TRON dominance")),
+}
+for _id, (_k, _cg, _n) in COINS.items():
+    SERIES[_id] = (_n, "%", 3, (lambda k: lambda p: (p.get("d") or {}).get(k) or 0)(_k))
+CLABEL = "CoinGecko: the coin's market value / the total recorded by entekhab.net"
+
+# crypto indices that have a free, keyless history: one value a day, kept here for good
+#   FNG     Fear & Greed (alternative.me, daily since 2018)
+#   ALTS    CoinMarketCap altcoin season index;  CMC100, CMC20: CoinMarketCap's market indices (keyless public API)
+CMC = "https://pro-api.coinmarketcap.com/public-api"
+DAILY = {
+    "FNG": (N("شاخص ترس و طمع", "پێوەری ترس و چاوچنۆکی", "مؤشر الخوف والطمع", "Fear & Greed index"), "pts", 0, "alternative.me Fear & Greed"),
+    "ALTS": (N("شاخص فصل آلت‌کوین", "پێوەری وەرزی ئاڵتکۆین", "مؤشر موسم العملات البديلة", "Altcoin season index"), "pts", 0, "CoinMarketCap altcoin season index"),
+    "CMC100": (N("شاخص CMC 100", "پێوەری CMC 100", "مؤشر CMC 100", "CoinMarketCap 100 index"), "pts", 2, "CoinMarketCap 100 index"),
+    "CMC20": (N("شاخص CMC 20", "پێوەری CMC 20", "مؤشر CMC 20", "CoinMarketCap 20 index"), "pts", 2, "CoinMarketCap 20 index"),
+}
+
 
 def load(path, default=None):
     try:
@@ -64,7 +91,8 @@ def good(p):
         return None
     if not (t > 1500000000 and m > 1e10 and 5 < b < 100 and 0 < e < 100 and 0 <= s < 100 and b + e + s <= 100):
         return None
-    return {"t": t, "mcap": m, "btc": b, "eth": e, "stable": s}
+    d = {str(k): float(v) for k, v in (p.get("d") or {}).items() if isinstance(v, (int, float)) and 0 < v < 100} if isinstance(p.get("d"), dict) else {}
+    return {"t": t, "mcap": m, "btc": b, "eth": e, "stable": s, "d": d}
 
 
 def candles(points, fn, sec, dec):
@@ -86,6 +114,98 @@ def candles(points, fn, sec, dec):
             c[2], c[3], c[4] = max(c[2], v), min(c[3], v), v
         prev = (p["t"], v)
     return [out[t] for t in sorted(out)]
+
+
+def _json(url, params=None):
+    import requests
+    r = requests.get(url, params=params, timeout=30, headers={"User-Agent": "entekhab.net market data (+https://entekhab.net)", "Accept": "application/json"})
+    r.raise_for_status()
+    return r.json()
+
+
+def _ts(x):
+    """a unix time from seconds, milliseconds or an ISO string"""
+    try:
+        v = float(x)
+        return int(v / 1000 if v > 1e11 else v)
+    except (TypeError, ValueError):
+        return int(datetime.fromisoformat(str(x).replace("Z", "+00:00")).timestamp())
+
+
+def backfill(key, pts):
+    """the coin's share in the hours the site recorded a total but not yet the coin: its market value / that total"""
+    import time
+    k, cg, _ = COINS[key]
+    caps = sorted((_ts(t), float(v)) for t, v in _json("https://api.coingecko.com/api/v3/coins/%s/market_chart" % cg,
+                                                       {"vs_currency": "usd", "days": 30})["market_caps"] if v)
+    time.sleep(4)                                            # CoinGecko's free limit
+    out, j = [], 0
+    for p in pts:
+        if (p.get("d") or {}).get(k):
+            continue                                         # recorded directly: nothing to work out
+        while j + 1 < len(caps) and abs(caps[j + 1][0] - p["t"]) <= abs(caps[j][0] - p["t"]):
+            j += 1
+        if caps and abs(caps[j][0] - p["t"]) <= 2700:
+            pct = caps[j][1] / p["mcap"] * 100
+            if 0 < pct < 60:
+                q = dict(p)
+                q["d"] = {k: pct}
+                out.append(q)
+    return out
+
+
+def daily_values(key):
+    """[(day, value)] oldest first, from the index's own free source"""
+    if key == "FNG":
+        rows = _json("https://api.alternative.me/fng/", {"limit": 0, "format": "json"})["data"]
+        got = [(_ts(r["timestamp"]), float(r["value"])) for r in rows]
+    elif key == "ALTS":
+        rows = _json(CMC + "/v1/altcoin-season-index/historical", {"timeframe": "90d"})["data"]["points"]
+        got = [(_ts(r["timestamp"]), float(r["altcoin_index"])) for r in rows]
+    else:
+        path, rows = "/v3/index/%s-historical" % key.lower(), None
+        for n in (500, 100, 10):                             # the page size the keyless tier allows is not documented
+            try:
+                rows = _json(CMC + path, {"interval": "daily", "count": n})["data"]
+                break
+            except Exception:  # noqa: BLE001
+                rows = None
+        if rows is None:
+            raise ValueError("no answer")
+        got = [(_ts(r["update_time"]), float(r["value"])) for r in rows]
+    day = {}
+    for t, v in sorted(got):
+        if t > 1400000000 and v == v and 0 <= v < 1e9:
+            day[t - t % 86400] = v                           # the last value of each day
+    return sorted(day.items())
+
+
+def run_daily(items, now):
+    """the daily indices: new days are added to the stored ones; a source that fails leaves its file as it is"""
+    for key, (name, unit, dec, label) in DAILY.items():
+        path = os.path.join(OUT, key + ".json")
+        old = load(path, {}) or {}
+        try:
+            if old.get("checked_at") and now.timestamp() - datetime.fromisoformat(old["checked_at"]).timestamp() < 6 * 3600 and old.get("status") == "ok":
+                vals, status = None, "ok"                    # asked at most every six hours
+            else:
+                vals, status = daily_values(key), "ok"
+        except Exception as e:  # noqa: BLE001
+            print("domstore: %s: %s" % (key, str(e)[:120]))
+            vals, status = None, "stale" if old.get("bars") else "unavailable"
+        bars = old.get("bars") or []
+        if vals:
+            pts = [{"t": t, "v": v} for t, v in vals if t < now.timestamp() - now.timestamp() % 86400 or key == "FNG"]
+            bars = merge(bars, candles(pts, lambda p: p["v"] or 1e-9, 86400, dec))
+            o = {"id": key, "name": name, "unit": unit, "group": "cidx", "tf": "1d", "by": "domstore", "checked_at": now.isoformat(timespec="seconds"),
+                 "status": "ok", "src": {"id": key.lower(), "sym": key, "label": label}, "last_ok": now.isoformat(timespec="seconds"),
+                 "close_only": True, "bars": bars}
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(o, f, ensure_ascii=False, separators=(",", ":"))
+        if bars:
+            items.append({"id": key, "name": name, "unit": unit, "group": "cidx", "by": "domstore", "status": status, "src": label, "n": len(bars),
+                          "from": bars[0][0], "last": [bars[-1][0], bars[-1][4]], "prev": bars[-2][4] if len(bars) > 1 else None,
+                          "close_only": True, "sources": 1, "working": 1 if status == "ok" else 0})
 
 
 def merge(old, new):
@@ -112,26 +232,38 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     idx_path = os.path.join(OUT, "index.json")
     idx = load(idx_path, {}) or {}
-    items = [x for x in idx.get("items", []) if isinstance(x, dict) and x.get("id") not in SERIES]
+    items = [x for x in idx.get("items", []) if isinstance(x, dict) and x.get("id") not in SERIES and x.get("id") not in DAILY]
     fresh = now.timestamp() - pts[-1]["t"] < 6 * 3600
     for key, (name, unit, dec, fn) in SERIES.items():
         path = os.path.join(OUT, key + ".json")
         old = load(path, {}) or {}
-        daily = merge(old.get("bars"), candles(pts, fn, 86400, dec))
-        hourly = merge(old.get("hbars"), candles(pts, fn, 3600, dec))[-KEEP_H:]
+        use, label = pts, LABEL
+        if key in COINS:
+            label = CLABEL
+            if len(old.get("bars") or []) < 5 and not old.get("filled"):
+                try:                                         # once: the 30 days recorded before the coin's own share was
+                    use = sorted(backfill(key, pts) + pts, key=lambda p: p["t"])
+                    old["filled"] = True
+                except Exception as e:  # noqa: BLE001
+                    print("domstore: %s backfill: %s" % (key, str(e)[:120]))
+        daily = merge(old.get("bars"), candles(use, fn, 86400, dec))
+        hourly = merge(old.get("hbars"), candles(use, fn, 3600, dec))[-KEEP_H:]
+        if not daily or not hourly:
+            continue                                         # no reading of this coin yet
         o = {"id": key, "name": name, "unit": unit, "group": "crypto", "tf": "1d", "by": "domstore",
              "checked_at": now.isoformat(timespec="seconds"), "status": "ok" if fresh else "stale",
-             "src": {"id": "coingecko", "sym": "global", "label": LABEL},
+             "src": {"id": "coingecko", "sym": "global", "label": label}, "filled": bool(old.get("filled")),
              "last_ok": datetime.fromtimestamp(pts[-1]["t"], timezone.utc).isoformat(timespec="seconds"),
              "close_only": False, "live": True, "bars": daily, "hbars": hourly}
         with open(path, "w", encoding="utf-8") as f:
             json.dump(o, f, ensure_ascii=False, separators=(",", ":"))
         # the list price: the latest reading against the reading a day before it (not yesterday's close)
         day_ago = [r for r in hourly if r[0] <= hourly[-1][0] - 86400]
-        items.append({"id": key, "name": name, "unit": unit, "group": "crypto", "by": "domstore", "status": o["status"], "src": LABEL,
+        items.append({"id": key, "name": name, "unit": unit, "group": "crypto", "by": "domstore", "status": o["status"], "src": label,
                       "n": len(daily), "from": daily[0][0], "last": [hourly[-1][0], hourly[-1][4]],
                       "prev": day_ago[-1][4] if day_ago else (daily[-2][4] if len(daily) > 1 else None),
                       "close_only": False, "sources": 1, "working": 1})
+    run_daily(items, now)
     idx["items"] = items
     idx.setdefault("tf", "1d")
     with open(idx_path, "w", encoding="utf-8") as f:
