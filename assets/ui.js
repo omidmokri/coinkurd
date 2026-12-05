@@ -67,6 +67,7 @@ async function alertTick() {
     return k ? k[ALERT_M[c.m]] ?? null : null;
   };
   rules.forEach(r => {
+    if (r.off) return;                                   // switched off in «فضای من»
     if (r.last && now - r.last < 6 * 36e5) return;
     const parts = [];
     for (const c of conds(r)) {
