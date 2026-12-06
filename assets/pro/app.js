@@ -2092,7 +2092,7 @@
   function unb64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
   function packLayout() {
     var syms = {}; st.charts.slice(0, LAYOUTS[st.layout]).forEach(function (c) { syms[c.sym] = 1; });
-    var dr = {}; Object.keys(syms).forEach(function (s) { if (DRAW[s]) dr[s] = DRAW[s].slice(0, 60); });
+    var dr = {}; Object.keys(syms).forEach(function (s) { if (DRAW[s]) dr[s] = DRAW[s].slice(0, 400); });
     return { v: 1, l: st.layout, y: st.sync, c: st.charts.slice(0, LAYOUTS[st.layout]), d: dr };
   }
   function shareLink() {
@@ -2134,7 +2134,7 @@
         Object.keys(o.d || {}).forEach(function (s) {
           if (!SYM_RE.test(s) || !Array.isArray(o.d[s])) return;
           var mine = DRAW[s] = DRAW[s] || [], have = {}; mine.forEach(function (x) { have[x.id] = 1; });
-          o.d[s].slice(0, 60).forEach(function (x) { var c = cleanDraw(x); if (c && !have[c.id]) mine.push(c); });
+          o.d[s].slice(0, 400).forEach(function (x) { var c = cleanDraw(x); if (c && !have[c.id]) mine.push(c); });
         });
         buildGrid(); save(); toast(T('sharedOpened'));
       }, T('open'));
