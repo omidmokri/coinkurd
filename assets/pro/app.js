@@ -598,12 +598,14 @@
     for (var i = Math.max(0, n - 60); i < n; i++) { var x = b[i]; if (x.o !== x.c || x.h !== x.c || x.l !== x.c) return false; }
     return true;
   };
+  /* the type the chart actually draws: the chosen one, or a line where the data carries closing prices alone */
+  Cell.prototype.dType = function () { return this._flat && SOLID[this.cfg.type] ? 'line' : this.cfg.type; };
   Cell.prototype.makeMain = function () {
     var c = this.cfg, ch = this.chart, t = c.type, L = st.look, UP = L.up, DN = L.dn, BU = L.bcol || UP, BD = L.bcol || DN, WU = L.wcol || UP, WD = L.wcol || DN, s;
     if (this.drawer) { this.drawer.destroy(); this.drawer = null; }
     if (this.mk) { try { this.mk.detach(); } catch (e) { } this.mk = null; }
     if (this.main) { try { ch.removeSeries(this.main); } catch (e) { } }
-    this._flat = this.closeOnly(); if (this._flat && SOLID[t]) t = 'line';
+    this._flat = this.closeOnly(); t = this.dType();
     if (t === 'bars') s = ch.addSeries(LW.BarSeries, { upColor: UP, downColor: DN, thinBars: false });
     else if (t === 'line' || t === 'linemk' || t === 'step') s = ch.addSeries(LW.LineSeries, { color: L.line, lineWidth: L.lw, pointMarkersVisible: t === 'linemk', pointMarkersRadius: 2.5, lineType: t === 'step' ? 1 : 0 });
     else if (t === 'area') s = ch.addSeries(LW.AreaSeries, { lineColor: L.line, topColor: rgba(L.line, 0.32), bottomColor: rgba(L.line, 0.02), lineWidth: L.lw });
@@ -691,7 +693,7 @@
       } catch (e) { }
     });
   };
-  Cell.prototype.xform = function () { return !!XFORM[this.cfg.type]; };
+  Cell.prototype.xform = function () { return !!XFORM[this.dType()]; };
   Cell.prototype.boxSize = function (bars) {
     var tp = this.cfg.tp || {};
     if (tp.box > 0) return tp.box;
@@ -699,7 +701,7 @@
     return this.boxAuto;
   };
   Cell.prototype.toDisp = function (bars) {
-    var t = this.cfg.type, tp = this.cfg.tp || {};
+    var t = this.dType(), tp = this.cfg.tp || {};
     if (t === 'heikin') return I.heikin(bars);
     if (t === 'renko') return I.renko(bars, this.boxSize(bars));
     if (t === 'kagi') return I.kagi(bars, this.boxSize(bars));
@@ -736,7 +738,7 @@
     var mid = mix(L.bg, L.text, 0.55); return v >= 0 ? mix(mid, L.up, v) : mix(mid, L.dn, -v);
   };
   Cell.prototype.point = function (b, prev, i) {
-    var t = this.cfg.type, L = st.look, UP = L.up, DN = L.dn;
+    var t = this.dType(), L = st.look, UP = L.up, DN = L.dn;
     if (i != null && this._kvc && this._kvc[i] && (t === 'candle' || t === 'heikin' || t === 'bars' || t === 'hollow')) { var kc = this._kvc[i]; return { time: b.t, open: b.o, high: b.h, low: b.l, close: b.c, color: kc, borderColor: kc, wickColor: kc }; }
     if (i != null && L.cmode !== 'std' && (t === 'candle' || t === 'heikin' || t === 'bars')) {
       var cc = this.cmCol(i, b);
