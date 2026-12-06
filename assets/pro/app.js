@@ -762,8 +762,18 @@
     this.disp = this.toDisp(bars);
     var D = this.disp, pts = new Array(D.length);
     this._cm = st.look.cmode !== 'std' ? cmBuild(D, st.look.cmode) : null;
-    for (var i = 0; i < D.length; i++) pts[i] = this.point(D[i], i ? D[i - 1] : null, i);
-    this.main.setData(pts);
+    /* the data goes in first and is then checked: a single bar that cannot be shaped, or a series whose kind no longer
+       matches the data, must never leave the chart drawing the symbol before it while the legend reads the new one */
+    for (var i = 0; i < D.length; i++) {
+      try { pts[i] = this.point(D[i], i ? D[i - 1] : null, i); }
+      catch (e) { pts[i] = { time: D[i].t, open: D[i].o, high: D[i].h, low: D[i].l, close: D[i].c, value: D[i].c }; }
+    }
+    try { this.main.setData(pts); } catch (e) { this.makeMain(); this.main.setData(pts); }
+    if (D.length) {
+      var got = this.main.data(), L = got[got.length - 1], P = pts[pts.length - 1];
+      var lost = !L || L.time !== P.time || (P.close !== undefined && L.close === undefined) || (P.value !== undefined && L.value === undefined);
+      if (lost) { this.makeMain(); this.main.setData(pts); }      /* rebuilt in the kind the data actually has */
+    }
     if (this.cfg.type === 'baseline' && D.length) this.main.applyOptions({ baseValue: { type: 'price', price: D[Math.max(0, D.length - 150)].c } });
     this.renderInds(true);
     this.marks();
