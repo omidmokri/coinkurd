@@ -363,8 +363,8 @@ def main():
             daily, dsrc = fresh_daily, DVER
         else:
             daily = merge(old.get("bars"), candles(use, fn, 86400, dec)) if dsrc != DVER else old.get("bars") or []
-        if not daily or not hourly:
-            continue                                         # no reading of this coin yet
+        if not daily and not hourly:
+            continue                                         # nothing known about this coin yet
         if note:
             print("domstore:%s" % note)
         o = {"id": key, "name": name, "unit": unit, "group": "crypto", "tf": "1d", "by": "domstore",
@@ -376,10 +376,11 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             json.dump(o, f, ensure_ascii=False, separators=(",", ":"))
         # the list price: the latest reading against the reading a day before it (not yesterday's close)
-        day_ago = [r for r in hourly if r[0] <= hourly[-1][0] - 86400]
+        newest = hourly or daily
+        day_ago = [r for r in newest if r[0] <= newest[-1][0] - 86400]
         items.append({"id": key, "name": name, "unit": unit, "group": "crypto", "by": "domstore", "status": o["status"], "src": o["src"]["label"],
-                      "n": len(daily), "from": daily[0][0], "last": [hourly[-1][0], hourly[-1][4]],
-                      "prev": day_ago[-1][4] if day_ago else (daily[-2][4] if len(daily) > 1 else None),
+                      "n": len(daily), "from": (daily or hourly)[0][0], "last": [newest[-1][0], newest[-1][4]],
+                      "prev": day_ago[-1][4] if day_ago else ((daily[-2][4] if len(daily) > 1 else None)),
                       "close_only": False, "sources": 1, "working": 1})
     run_daily(items, now)
     idx["items"] = items
