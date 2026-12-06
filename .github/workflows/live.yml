@@ -117,8 +117,8 @@ jobs:
 
       - name: Commit
         run: |
-          git config user.name  "coinkurd-bot"
-          git config user.email "bot@users.noreply.github.com"
+          git config user.name  "Omid Dabbaghchi Mokri"
+          git config user.email "omidmokri@users.noreply.github.com"
           git add data/signals.json data/live.json data/quotes.json data/obs 2>/dev/null || true
           git diff --cached --quiet && echo "nothing changed" && exit 0
           git commit -m "chore: live signals and DeFi $(date -u +'%Y-%m-%d %H:%M UTC')"
