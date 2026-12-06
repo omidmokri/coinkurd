@@ -12,6 +12,7 @@ readings in data/flows.json. This script turns the readings into hourly and dail
 
   BTCD, ETHD, STBD, OTHD   share of the total market value in percent: Bitcoin, Ether, stablecoins, everything else
   TOTAL, TOTAL2, TOTAL3    total market value in billions of dollars: all coins, without Bitcoin, without Bitcoin and Ether
+  TOTAL2ES, TOTAL3ES       the same two without the stablecoins;  OTHERS: without the ten largest coins
 
 Rules: a candle is built only from readings the site really took (open = the reading the hour or day began with, close =
 the last, high and low = the largest and smallest). A stored candle older than the readings still at hand is never
@@ -31,6 +32,16 @@ def N(fa, ckb, ar, en):
     return {"fa": fa, "ckb": ckb, "ar": ar, "en": en}
 
 
+def _others(p):
+    """what is left once the ten largest coins are taken out. CoinGecko /global names those ten and the site has been
+    recording their shares since 2026-12-05, so this series starts there; a reading without the full ten is skipped."""
+    d = p.get("d") or {}
+    if len(d) < 8:
+        return 0
+    rest = 100 - p["btc"] - p["eth"] - sum(d.values())
+    return p["mcap"] * rest / 100 / 1e9 if 0 < rest < 100 else 0
+
+
 SERIES = {
     "BTCD": (N("دامیننس بیت‌کوین", "دۆمینانسی بیتکۆین", "هيمنة بيتكوين", "Bitcoin dominance"), "%", 2, lambda p: p["btc"]),
     "ETHD": (N("دامیننس اتریوم", "دۆمینانسی ئیسیریۆم", "هيمنة إيثريوم", "Ether dominance"), "%", 2, lambda p: p["eth"]),
@@ -44,6 +55,15 @@ SERIES = {
                lambda p: p["mcap"] * (100 - p["btc"]) / 100 / 1e9),
     "TOTAL3": (N("ارزش بازار بدون بیت‌کوین و اتریوم", "بەهای بازاڕ بێ بیتکۆین و ئیسیریۆم", "القيمة السوقية دون بيتكوين وإيثريوم",
                  "Market cap without Bitcoin and Ether"), "B$", 2, lambda p: p["mcap"] * (100 - p["btc"] - p["eth"]) / 100 / 1e9),
+    "TOTAL2ES": (N("ارزش بازار بدون بیت‌کوین و استیبل‌کوین‌ها", "بەهای بازاڕ بێ بیتکۆین و ستەیبڵکۆینەکان",
+                   "القيمة السوقية دون بيتكوين والعملات المستقرة", "Market cap without Bitcoin and stablecoins"), "B$", 2,
+                 lambda p: p["mcap"] * (100 - p["btc"] - p["stable"]) / 100 / 1e9),
+    "TOTAL3ES": (N("ارزش بازار بدون بیت‌کوین، اتریوم و استیبل‌کوین‌ها", "بەهای بازاڕ بێ بیتکۆین، ئیسیریۆم و ستەیبڵکۆینەکان",
+                   "القيمة السوقية دون بيتكوين وإيثريوم والعملات المستقرة", "Market cap without Bitcoin, Ether and stablecoins"), "B$", 2,
+                 lambda p: p["mcap"] * (100 - p["btc"] - p["eth"] - p["stable"]) / 100 / 1e9),
+    "OTHERS": (N("ارزش بازار بدون ده کوین بزرگ", "بەهای بازاڕ بێ دە کۆینی گەورە",
+                 "القيمة السوقية دون العملات العشر الكبرى", "Market cap without the ten largest coins"), "B$", 2,
+               lambda p: _others(p)),
 }
 LABEL = "CoinGecko /global, recorded by entekhab.net"
 
@@ -78,14 +98,31 @@ DOM_URL = "https://bitcoin-data.com/v1/bitcoin-dominance"
 CM_URL = "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics"
 LL_URL = "https://stablecoins.llama.fi/stablecoincharts/all"
 DLABEL = "bitcoin-data.com (dominance) · Coin Metrics Community (market value) · DefiLlama (stablecoins)"
-DVER = 2                                                 # bump to rebuild every stored daily series from scratch
+DVER = 3                                                 # bump to rebuild every stored daily series from scratch
 CM_ASSETS = {"BTCD": "btc", "ETHD": "eth", "USDTD": "usdt", "USDCD": "usdc", "XRPD": "xrp", "DOGED": "doge"}
 
 # crypto indices that have a free, keyless history: one value a day, kept here for good
 #   FNG     Fear & Greed (alternative.me, daily since 2018)
 #   ALTS    CoinMarketCap altcoin season index;  CMC100, CMC20: CoinMarketCap's market indices (keyless public API)
+#   DIFF, HRATE, MIREV   Bitcoin's mining difficulty, hash rate and total miner revenue (blockchain.com charts, daily)
+#   RCAP    Bitcoin's realised market value (Coin Metrics Community CapRealUSD, daily)
+#   DVOL    Deribit's Bitcoin 30-day implied volatility index (Deribit public API, daily)
+#   LONGS, SHORTS   open BTC/USD margin positions on Bitfinex (Bitfinex public API, daily)
 CMC = "https://pro-api.coinmarketcap.com/public-api"
+BC_URL = "https://api.blockchain.info/charts/%s?timespan=all&format=json&sampled=false"
+BC_LABEL = "blockchain.com charts"
 DAILY = {
+    "DIFF": (N("سختی شبکه بیت‌کوین", "قورسی تۆڕی بیتکۆین", "صعوبة شبكة بيتكوين", "Bitcoin mining difficulty"), "T", 3, BC_LABEL),
+    "HRATE": (N("هش‌ریت بیت‌کوین", "هاشڕەیتی بیتکۆین", "معدل تجزئة بيتكوين", "Bitcoin hash rate"), "EH/s", 2, BC_LABEL),
+    "MIREV": (N("درآمد ماینرهای بیت‌کوین", "داهاتی ماینەرەکانی بیتکۆین", "إيرادات معدّني بيتكوين", "Bitcoin miners revenue"), "M$/day", 2, BC_LABEL),
+    "RCAP": (N("ارزش تحقق‌یافته بیت‌کوین", "بەهای پێکهاتووی بیتکۆین", "القيمة المحققة لبيتكوين", "Bitcoin realised market value"), "B$", 2,
+             "Coin Metrics Community (CapRealUSD)"),
+    "DVOL": (N("شاخص نوسان ضمنی بیت‌کوین (دریبیت)", "پێوەری ناڕەوانی بیتکۆین (دێریبیت)", "مؤشر التقلب الضمني لبيتكوين (ديريبت)",
+               "Bitcoin implied volatility index (Deribit)"), "%", 2, "Deribit DVOL"),
+    "LONGS": (N("پوزیشن‌های لانگ بیت‌کوین (بیتفینکس)", "پۆزیشنە لۆنگەکانی بیتکۆین (بیتفینێکس)", "مراكز الشراء لبيتكوين (بيتفينكس)",
+                "Bitcoin long positions (Bitfinex)"), "BTC", 1, "Bitfinex margin positions"),
+    "SHORTS": (N("پوزیشن‌های شورت بیت‌کوین (بیتفینکس)", "پۆزیشنە شۆرتەکانی بیتکۆین (بیتفینێکس)", "مراكز البيع لبيتكوين (بيتفينكس)",
+                 "Bitcoin short positions (Bitfinex)"), "BTC", 1, "Bitfinex margin positions"),
     "FNG": (N("شاخص ترس و طمع", "پێوەری ترس و چاوچنۆکی", "مؤشر الخوف والطمع", "Fear & Greed index"), "pts", 0, "alternative.me Fear & Greed"),
     "ALTS": (N("شاخص فصل آلت‌کوین", "پێوەری وەرزی ئاڵتکۆین", "مؤشر موسم العملات البديلة", "Altcoin season index"), "pts", 0, "CoinMarketCap altcoin season index"),
     "CMC100": (N("شاخص CMC 100", "پێوەری CMC 100", "مؤشر CMC 100", "CoinMarketCap 100 index"), "pts", 2, "CoinMarketCap 100 index"),
@@ -168,9 +205,31 @@ def cg_fill(key, total):
     return out
 
 
+BC_CHART = {"DIFF": ("difficulty", 1e12), "HRATE": ("hash-rate", 1e6), "MIREV": ("miners-revenue", 1e6)}
+
+
 def daily_values(key):
     """[(day, value)] oldest first, from the index's own free source"""
-    if key == "FNG":
+    if key in BC_CHART:
+        chart, div = BC_CHART[key]
+        # blockchain.com gives difficulty plain, the hash rate in TH/s (shown here in EH/s) and revenue in dollars
+        got = [(_ts(r["x"]), float(r["y"]) / div) for r in _json(BC_URL % chart)["values"]]
+    elif key == "RCAP":
+        got = [(_ts(r.get("time")), float(r.get("CapRealUSD") or 0) / 1e9)
+               for r in _json(CM_URL, {"assets": "btc", "metrics": "CapRealUSD", "frequency": "1d",
+                                       "start_time": "2010-07-18", "page_size": 10000}).get("data") or []]
+    elif key == "DVOL":
+        import time as _t
+        end = int(_t.time())
+        got = [(int(r[0]) // 1000, float(r[4])) for r in
+               _json("https://www.deribit.com/api/v2/public/get_volatility_index_data",
+                     {"currency": "BTC", "start_timestamp": (end - 86400 * 2000) * 1000, "end_timestamp": end * 1000,
+                      "resolution": "43200"}).get("result", {}).get("data") or []]
+    elif key in ("LONGS", "SHORTS"):
+        side = "long" if key == "LONGS" else "short"
+        rows = _json("https://api-pub.bitfinex.com/v2/stats1/pos.size:1m:tBTCUSD:%s/hist" % side, {"limit": 10000})
+        got = [(int(r[0]) // 1000, float(r[1])) for r in rows if isinstance(r, list) and len(r) >= 2]
+    elif key == "FNG":
         rows = _json("https://api.alternative.me/fng/", {"limit": 0, "format": "json"})["data"]
         got = [(_ts(r["timestamp"]), float(r["value"])) for r in rows]
     elif key == "ALTS":
@@ -276,7 +335,10 @@ def derive(dom, cap, stable):
             put("TOTAL3", (total - b - e) / 1e9)
         if st:
             put("STBD", st / total * 100)
+        if st:
+            put("TOTAL2ES", (total - b - st) / 1e9)
         if e and st:
+            put("TOTAL3ES", (total - b - e - st) / 1e9)
             rest = 100 - d - e / total * 100 - st / total * 100
             if rest > 0:
                 put("OTHD", rest)

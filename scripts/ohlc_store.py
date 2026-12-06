@@ -23,7 +23,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "ohlc")
 TFS = {"1w": 604800, "1d": 86400, "4h": 14400, "1h": 3600}
 SYMS = ["BTC", "ETH", "SOL", "BNB", "XRP", "DOGE", "ADA", "AVAX", "LINK", "DOT",
-        "TRX", "LTC", "NEAR", "SUI", "APT", "ARB", "OP", "PEPE", "SHIB", "UNI"]
+        "TRX", "LTC", "NEAR", "SUI", "APT", "ARB", "OP", "PEPE", "SHIB", "UNI",
+        "1000SATS"]                                         # Binance lists satoshis in thousands: 1000SATSUSDT
 BUDGET = int(os.environ.get("OHLC_BUDGET", "400"))      # requests per run; a full first fill takes about 1,100
 
 
