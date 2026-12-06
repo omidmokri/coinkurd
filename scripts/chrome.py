@@ -565,7 +565,7 @@ CSP = ("default-src 'self'; "
        "https://www.okx.com wss://ws.okx.com wss://stream.bybit.com https://mempool.space wss://mempool.space "
        # /market/: the candles and the history of the other spot exchanges, read in the visitor's own browser.
        # Read-only public endpoints, no key and no cookie; Binance, Bybit and OKX are already above.
-       "https://api.exchange.coinbase.com https://api.kraken.com "
+       "https://api.exchange.coinbase.com https://api.kraken.com https://www.bitstamp.net "
        "https://api.gopluslabs.io https://api.dexscreener.com https://open.er-api.com https://entekhab-tv.omid-mokri.workers.dev "   # Pine Studio: the TradingView alert feed
        "https://api.dydx.exchange https://api.cow.fi "     # /dex/: dYdX's public geo check and CoW Protocol's order book (Hyperliquid is above)
        "https://entekhab-odm.omid-mokri.workers.dev https://api.alternative.me https://api.coingecko.com https://api.github.com "   # ODM: the pick for this plan (Workers AI) and the book ideas' free public sources
