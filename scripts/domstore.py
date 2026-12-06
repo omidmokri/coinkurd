@@ -116,7 +116,7 @@ DAILY = {
     "HRATE": (N("هش‌ریت بیت‌کوین", "هاشڕەیتی بیتکۆین", "معدل تجزئة بيتكوين", "Bitcoin hash rate"), "EH/s", 2, BC_LABEL),
     "MIREV": (N("درآمد ماینرهای بیت‌کوین", "داهاتی ماینەرەکانی بیتکۆین", "إيرادات معدّني بيتكوين", "Bitcoin miners revenue"), "M$/day", 2, BC_LABEL),
     "RCAP": (N("ارزش تحقق‌یافته بیت‌کوین", "بەهای پێکهاتووی بیتکۆین", "القيمة المحققة لبيتكوين", "Bitcoin realised market value"), "B$", 2,
-             "Coin Metrics Community (CapRealUSD)"),
+             "Coin Metrics Community (price x supply / MVRV)"),
     "DVOL": (N("شاخص نوسان ضمنی بیت‌کوین (دریبیت)", "پێوەری ناڕەوانی بیتکۆین (دێریبیت)", "مؤشر التقلب الضمني لبيتكوين (ديريبت)",
                "Bitcoin implied volatility index (Deribit)"), "%", 2, "Deribit DVOL"),
     "LONGS": (N("پوزیشن‌های لانگ بیت‌کوین (بیتفینکس)", "پۆزیشنە لۆنگەکانی بیتکۆین (بیتفینێکس)", "مراكز الشراء لبيتكوين (بيتفينكس)",
@@ -208,6 +208,14 @@ def cg_fill(key, total):
 BC_CHART = {"DIFF": ("difficulty", 1e12), "HRATE": ("hash-rate", 1e6), "MIREV": ("miners-revenue", 1e6)}
 
 
+def _at(col, i):
+    """one day of a data/obs column: its values start at the column's own offset"""
+    v = (col or {}).get("v") or []
+    j = i - int((col or {}).get("o") or 0)
+    x = v[j] if 0 <= j < len(v) else None
+    return float(x) if isinstance(x, (int, float)) and x == x and x > 0 else None
+
+
 def daily_values(key):
     """[(day, value)] oldest first, from the index's own free source"""
     if key in BC_CHART:
@@ -215,9 +223,19 @@ def daily_values(key):
         # blockchain.com gives difficulty plain, the hash rate in TH/s (shown here in EH/s) and revenue in dollars
         got = [(_ts(r["x"]), float(r["y"]) / div) for r in _json(BC_URL % chart)["values"]]
     elif key == "RCAP":
-        got = [(_ts(r.get("time")), float(r.get("CapRealUSD") or 0) / 1e9)
-               for r in _json(CM_URL, {"assets": "btc", "metrics": "CapRealUSD", "frequency": "1d",
-                                       "start_time": "2010-07-18", "page_size": 10000}).get("data") or []]
+        # the realised value is not in Coin Metrics' free tier, but the site already keeps the daily price, supply and
+        # MVRV of the same source in data/obs/chain_btc.json, and realised = price x supply / MVRV
+        c = load(os.path.join(ROOT, "data", "obs", "chain_btc.json"), {}) or {}
+        cols, t0 = c.get("cols") or {}, c.get("t0")
+        if not (t0 and cols.get("price") and cols.get("mvrv") and cols.get("sply")):
+            raise ValueError("chain_btc.json has no price, supply and MVRV")
+        base = int(datetime.strptime(t0, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp())
+        pr, mv, sp = cols["price"], cols["mvrv"], cols["sply"]
+        got = []
+        for i in range(int(c.get("n") or 0)):
+            v_p, v_m, v_s = _at(pr, i), _at(mv, i), _at(sp, i)
+            if v_p and v_m and v_s:
+                got.append((base + i * 86400, v_p * v_s / v_m / 1e9))
     elif key == "DVOL":
         import time as _t
         end = int(_t.time())

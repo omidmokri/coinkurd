@@ -97,7 +97,15 @@
     TRXD: [N('دامیننس ترون', 'دۆمینانسی ترۆن', 'هيمنة ترون', 'TRON dominance'), 'crypto', 'c:TRX'],
     /* crypto indices with one value a day (scripts/domstore.py) */
     FNG: [N('شاخص ترس و طمع', 'پێوەری ترس و چاوچنۆکی', 'مؤشر الخوف والطمع', 'Fear & Greed index'), 'cidx', 'c:BTC'], ALTS: [N('شاخص فصل آلت‌کوین', 'پێوەری وەرزی ئاڵتکۆین', 'مؤشر موسم العملات البديلة', 'Altcoin season index'), 'cidx', 'c:ETH'],
-    CMC100: [N('شاخص CMC 100', 'پێوەری CMC 100', 'مؤشر CMC 100', 'CoinMarketCap 100 index'), 'cidx', 'c:BTC'], CMC20: [N('شاخص CMC 20', 'پێوەری CMC 20', 'مؤشر CMC 20', 'CoinMarketCap 20 index'), 'cidx', 'c:BTC']
+    CMC100: [N('شاخص CMC 100', 'پێوەری CMC 100', 'مؤشر CMC 100', 'CoinMarketCap 100 index'), 'cidx', 'c:BTC'], CMC20: [N('شاخص CMC 20', 'پێوەری CMC 20', 'مؤشر CMC 20', 'CoinMarketCap 20 index'), 'cidx', 'c:BTC'],
+    /* Bitcoin's own daily series and the two Bitfinex position sizes (scripts/domstore.py, free keyless sources) */
+    DIFF: [N('سختی شبکه بیت‌کوین', 'قورسی تۆڕی بیتکۆین', 'صعوبة شبكة بيتكوين', 'Bitcoin mining difficulty'), 'cidx', 'c:BTC'],
+    HRATE: [N('هش‌ریت بیت‌کوین', 'هاشڕەیتی بیتکۆین', 'معدل تجزئة بيتكوين', 'Bitcoin hash rate'), 'cidx', 'c:BTC'],
+    MIREV: [N('درآمد ماینرهای بیت‌کوین', 'داهاتی ماینەرەکانی بیتکۆین', 'إيرادات معدّني بيتكوين', 'Bitcoin miners revenue'), 'cidx', 'c:BTC'],
+    RCAP: [N('ارزش تحقق‌یافته بیت‌کوین', 'بەهای پێکهاتووی بیتکۆین', 'القيمة المحققة لبيتكوين', 'Bitcoin realised market value'), 'cidx', 'c:BTC'],
+    DVOL: [N('نوسان ضمنی بیت‌کوین (دریبیت)', 'ناڕەوانی بیتکۆین (دێریبیت)', 'التقلب الضمني لبيتكوين (ديريبت)', 'Bitcoin implied volatility (Deribit)'), 'cidx', 'c:BTC'],
+    LONGS: [N('لانگ‌های بیت‌کوین (بیتفینکس)', 'لۆنگەکانی بیتکۆین (بیتفینێکس)', 'مراكز شراء بيتكوين (بيتفينكس)', 'Bitcoin longs (Bitfinex)'), 'cidx', 'c:BTC'],
+    SHORTS: [N('شورت‌های بیت‌کوین (بیتفینکس)', 'شۆرتەکانی بیتکۆین (بیتفینێکس)', 'مراكز بيع بيتكوين (بيتفينكس)', 'Bitcoin shorts (Bitfinex)'), 'cidx', 'c:BTC'],
   };
   function gmLogo(g) { var f = g[2] || 'us'; return f.indexOf('c:') === 0 ? '/data/logos/' + f.slice(2) + '.png' : '/assets/pro/flags/' + f + '.svg'; }
   P.domList = function () { return Object.keys(GM).filter(function (k) { return GM[k][1] === 'crypto' || GM[k][1] === 'cidx'; }).map(function (k) { return 'GM_' + k; }); };
