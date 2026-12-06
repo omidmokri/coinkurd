@@ -289,15 +289,24 @@
     return { cols: cols, ends: ends, start: winStart, step: step };
   }
 
+  /* the symbol a coin carries on an exchange, with the factor that brings that exchange's numbers to one coin.
+     Gate's adapter already answers in coins, so its factor is 1; a coin it does not list simply fails to load. */
+  OB.exSym = function (coin, e) {
+    if (e === 'binance') return coin.bn ? { sym: coin.bn, mult: coin.bnMult } : null;
+    if (e === 'bybit') return coin.by ? { sym: coin.by, mult: coin.byMult } : null;
+    if (e === 'gate') return { sym: coin.base + '_USDT', mult: 1 };
+    return null;
+  };
   /* everything the liquidation views need for one coin: raw data of each chosen exchange (the ones that answered) */
   OB.liqLoad = function (coin, R, exs, needLs) {
     var now = Date.now();
-    var want = exs.filter(function (e) { return e === 'binance' ? coin.bn : coin.by; });
+    var want = [];
+    exs.forEach(function (e) { var x = OB.exSym(coin, e); if (x) want.push({ ex: e, sym: x.sym, mult: x.mult }); });
     if (!want.length) return Promise.reject(new Error('not listed'));
     var specP = coin.by ? SRC.bybit.spec(coin.by).catch(function () { return null; }) : Promise.resolve(null);
-    return Promise.all(want.map(function (e) {
-      return loadRaw(e, e === 'binance' ? coin.bn : coin.by, e === 'binance' ? coin.bnMult : coin.byMult, R, needLs, now)
-        .then(function (raw) { return { ok: raw }; }, function (err) { return { err: err, ex: e }; });
+    return Promise.all(want.map(function (w) {
+      return loadRaw(w.ex, w.sym, w.mult, R, needLs, now)
+        .then(function (raw) { return { ok: raw }; }, function (err) { return { err: err, ex: w.ex }; });
     }).concat([specP])).then(function (r) {
       var spec = r.pop(), raws = r.filter(function (x) { return x.ok; }).map(function (x) { return x.ok; }), failed = r.filter(function (x) { return x.err; }).map(function (x) { return x.ex; });
       if (!raws.length) { var e = new Error('no data'); e.failed = failed; e.cause = r[0] && r[0].err; throw e; }
@@ -485,11 +494,80 @@
         });
       });
     } };
+  var GATE = 'https://api.gateio.ws/api/v4/futures/usdt/';
+  var GTI = { '5m': '5m', '15m': '15m', '30m': '30m', '1h': '1h', '4h': '4h', '1d': '1d' };
+  /* Gate answers a burst of parallel requests by refusing them, and one chart asks for candles, open interest and the
+     account ratio at once, so every Gate request in the page goes through one queue: two at a time, with a short gap. */
+  var gtQue = [], gtRun = 0;
+  function gtPump() {
+    while (gtRun < 3 && gtQue.length) {
+      gtRun++;
+      gtQue.shift()().then(gtDone, gtDone);
+    }
+  }
+  function gtDone() { gtRun--; setTimeout(gtPump, 80); }
+  function gtGet(path, ms) {
+    return new Promise(function (res, rej) {
+      gtQue.push(function () { return get(GATE + path, ms || 20000).then(res, rej); });
+      gtPump();
+    });
+  }
+  /* Gate quotes the price per coin but sizes in contracts, so every size is brought to coins with the contract's
+     own multiplier here, inside the adapter; what leaves it is already coins and price per coin. */
+  function gtQ(sym) {
+    return cached('gt_q_' + sym, 3600000, function () {
+      return gtGet('contracts/' + sym, 15000).then(function (x) {
+        var q = +(x && x.quanto_multiplier); if (!(q > 0)) throw new Error('gate contract'); return q;
+      });
+    });
+  }
+  /* the public contract statistics of a window, oldest first: pages of 100 rows, one page per request */
+  function gtStats(sym, iv, t0, t1) {
+    if (!GTI[iv]) return Promise.resolve({ q: 1, rows: [] });
+    return gtQ(sym).then(function (q) {
+      return Promise.all(slices(t0, t1, MS[iv], 100).map(function (sl) {
+        return gtGet('contract_stats?contract=' + sym + '&interval=' + GTI[iv] + '&from=' + Math.floor(sl[0] / 1000) + '&limit=100')
+          .then(function (a) { return Array.isArray(a) ? a : []; }, function () { return []; });
+      })).then(function (p) { return { q: q, rows: flat(p) }; });
+    });
+  }
   SRC.gate = { id: 'gate', name: 'Gate',
+    oiDays: 365, hasTaker: false,
+    klines: function (sym, iv, t0, t1) {
+      if (!GTI[iv]) return Promise.resolve([]);
+      return gtQ(sym).then(function (q) {
+        return Promise.all(slices(t0, t1, MS[iv], 1800).map(function (sl) {
+          return gtGet('candlesticks?contract=' + sym + '&interval=' + GTI[iv] + '&from=' + Math.floor(sl[0] / 1000) + '&to=' + Math.floor(sl[1] / 1000)).then(function (a) {
+            return (Array.isArray(a) ? a : []).map(function (k) { return { t: +k.t * 1000, o: +k.o, h: +k.h, l: +k.l, c: +k.c, v: +k.v * q, iv: MS[iv] }; });
+          });
+        })).then(function (p) { return uniqT(flat(p)); });
+      });
+    },
+    /* Gate counts both sides of every position in its statistics, Binance and Bybit only one, so the rows are halved
+       to the one-sided open interest the model expects. Checked against the contract's own position_size. */
+    oi: function (sym, iv, t0, t1) {
+      return gtStats(sym, iv, t0, t1).then(function (r) {
+        return uniq0(r.rows.map(function (x) { return [+x.time * 1000, +x.open_interest * r.q / 2]; }).filter(function (x) { return x[0] && isFinite(x[1]); }));
+      });
+    },
+    /* the newest statistics row, so the live point and the history are the same measurement */
+    oiNow: function (sym) {
+      return Promise.all([gtQ(sym), gtGet('contract_stats?contract=' + sym + '&interval=5m&limit=2', 12000)]).then(function (r) {
+        var a = Array.isArray(r[1]) ? r[1] : [], x = a[a.length - 1];
+        var v = x && +x.open_interest * r[0] / 2; if (!isFinite(v) || !(v > 0)) throw new Error('gate oi');
+        return [+x.time * 1000, v];
+      });
+    },
+    /* the share of accounts holding longs, from Gate's long/short account ratio */
+    ls: function (sym, iv, t0, t1) {
+      return gtStats(sym, iv, t0, t1).then(function (r) {
+        return uniq0(r.rows.map(function (x) { var v = +x.lsr_account; return [+x.time * 1000, v > 0 ? v / (1 + v) : NaN]; }).filter(function (x) { return x[0] && isFinite(x[1]); }));
+      });
+    },
     /* one contract (the list of all of them is a megabyte) */
     one: function (base) {
       return cached('gate_' + base, 60000, function () {
-        return get('https://api.gateio.ws/api/v4/futures/usdt/contracts/' + base + '_USDT', 15000).then(function (x) {
+        return gtGet('contracts/' + base + '_USDT', 15000).then(function (x) {
           if (!x || x.position_size == null) throw new Error('gate');
           var px = +x.mark_price, oi = +x.position_size * +x.quanto_multiplier, h = (+x.funding_interval || 28800) / 3600;
           return { fr: +x.funding_rate, h: h, fr8: per8h(+x.funding_rate, h), px: px, oi: oi, oiUsd: oi * px, mult: +x.quanto_multiplier };
@@ -500,7 +578,7 @@
        interest and the counts of accounts holding longs and shorts (all of them, and Gate's top traders) */
     stats: function (base, iv, limit) {
       return cached('gate_st_' + base + '_' + iv + '_' + limit, 45000, function () {
-        return get('https://api.gateio.ws/api/v4/futures/usdt/contract_stats?contract=' + base + '_USDT&interval=' + iv + '&limit=' + limit, 20000).then(function (a) {
+        return gtGet('contract_stats?contract=' + base + '_USDT&interval=' + iv + '&limit=' + limit).then(function (a) {
           if (!Array.isArray(a)) throw new Error('gate');
           return a.slice().sort(function (x, y) { return x.time - y.time; });
         });

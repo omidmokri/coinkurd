@@ -1,5 +1,5 @@
 /* entekhab.net — the Observatory: /charts/liquidation-heatmap/ and /charts/liquidation-map/.
-   Data: assets/obs/src.js (Binance + Bybit public data in the browser). Model: assets/obs/liqmodel.js (documented there).
+   Data: assets/obs/src.js (Binance, Bybit and Gate public data in the browser). Model: assets/obs/liqmodel.js (documented there).
    The heatmap is drawn on a canvas (time →, price ↑, heat = dollars of positions estimated to be liquidated at that price),
    candles on top, the real liquidation orders (OKX history, Binance/Bybit live) as rings, the present levels as a profile. */
 (function () {
@@ -43,7 +43,7 @@
     var q = new URLSearchParams(location.search), v;
     if ((v = q.get('coin')) && /^[A-Z0-9]{1,14}$/.test(v)) o.coin = v;
     if ((v = q.get('range')) && OB.LIQ_RANGES.some(function (r) { return r.k === v; })) o.range = v;
-    if ((v = q.get('ex')) && /^(all|binance|bybit)$/.test(v)) o.ex = v;
+    if ((v = q.get('ex')) && /^(all|binance|bybit|gate)$/.test(v)) o.ex = v;
     if ((v = q.get('model')) && /^[123]$/.test(v)) o.model = +v;
     if (!o.tiers || typeof o.tiers !== 'object') o.tiers = JSON.parse(JSON.stringify(DEF.tiers));
     if (PALS.indexOf(o.pal) < 0 || s.pv !== 2) { o.pal = 'aurora'; o.pv = 2; }   /* the site's own heat (owner 2026-11-26), once for everyone */
@@ -56,7 +56,7 @@
   var V = { kind: null, el: null, data: null, feeds: null, cols: null, res: null, coin: null, coins: null, loading: false, err: null,
     liqs: [], live: null, timer: null, chart: null, px: null, seq: 0 };
 
-  function exList() { return S.ex === 'all' ? ['binance', 'bybit'] : [S.ex]; }
+  function exList() { return S.ex === 'all' ? ['binance', 'bybit', 'gate'] : [S.ex]; }
   function tierSel() { var o = {}; M.TIERS.forEach(function (t) { if (S.tiers[t]) o[t] = 1; }); return o; }
   function curRange() { return V.kind === 'liqmap' ? OB.liqRange(MAP_LB[S.maplb] || '1w') : OB.liqRange(S.range); }
 
@@ -67,7 +67,7 @@
     var ranges = OB.LIQ_RANGES.map(function (r) { return [r.k, T('r_' + r.k)]; });
     var h = '<div class="ob-tools">' +
       OB.ui.coinBtn(S.coin) +
-      '<label class="ob-lbl"><span>' + esc(T('exch')) + '</span>' + seg('ob-ex', [['all', T('ex_all')], ['binance', 'Binance'], ['bybit', 'Bybit']], S.ex) + '</label>';
+      '<label class="ob-lbl"><span>' + esc(T('exch')) + '</span>' + seg('ob-ex', [['all', T('ex_all')], ['binance', 'Binance'], ['bybit', 'Bybit'], ['gate', 'Gate']], S.ex) + '</label>';
     if (heat) {
       h += '<label class="ob-lbl ob-wide"><span>' + esc(T('range')) + '</span>' + seg('ob-range', ranges, S.range, 'ob-rng') + '</label>' +
         '<label class="ob-lbl ob-narrow"><span>' + esc(T('range')) + '</span><select id="ob-range-s" class="ob-sel">' + ranges.map(function (r) { return '<option value="' + r[0] + '"' + (r[0] === S.range ? ' selected' : '') + '>' + esc(r[1]) + '</option>'; }).join('') + '</select></label>';
@@ -159,11 +159,11 @@
     OB.coins(fresh).then(function (list) {
       if (seq !== V.seq) return;
       V.coins = list;
-      down = exList().filter(function (e) { return !list.ok[e]; });           /* an exchange whose list did not load is unreachable from here */
+      down = exList().filter(function (e) { return (e === 'binance' || e === 'bybit') && !list.ok[e]; });           /* an exchange whose list did not load is unreachable from here */
       var coin = findCoin(list) || list.filter(function (c) { return c.base === 'BTC'; })[0] || list[0];
       if (coin.base !== S.coin) { S.coin = coin.base; }
       V.coin = coin; coinLabel();
-      var exs = exList().filter(function (e) { return e === 'binance' ? coin.bn : coin.by; });
+      var exs = exList().filter(function (e) { return !!OB.exSym(coin, e); });
       if (!exs.length) exs = [coin.bn ? 'binance' : 'bybit'];
       return OB.liqLoad(coin, curRange(), exs, S.model >= 2);
     }).then(function (data) {
