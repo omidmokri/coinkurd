@@ -96,6 +96,13 @@ def main():
     now = datetime.now(timezone.utc)
     day = int(now.timestamp()) // 86400 * 86400
     hist = old.get("hist") if isinstance(old.get("hist"), dict) else {}
+    keep = set(x["sym"] for x in out[:40]) | {"_total"}
+    tidy = {}                                            # carry a renamed ticker's history over, drop the rest
+    for k, v in hist.items():
+        nk = k if k == "_total" else sym_of({"symbol": k})
+        if nk in keep and nk not in tidy:
+            tidy[nk] = v
+    hist = tidy
     for x in out[:40]:                                   # the forty largest keep a history of their own
         h = [r for r in (hist.get(x["sym"]) or []) if isinstance(r, list) and len(r) == 2 and r[0] != day]
         h.append([day, x["btc"]])
