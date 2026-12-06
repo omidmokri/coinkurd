@@ -1,0 +1,797 @@
+{
+ "slug": "2026-12-06-trading-central-bank-policy-divergence-and-uncovered-interest-pa",
+ "date": "2026-12-06",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-06T08:57:05+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "EURUSD",
+  "GBPUSD",
+  "USDJPY",
+  "DXY",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-04",
+   "close": 104.9,
+   "chg_1d": -0.13,
+   "chg_1w": 0.86,
+   "chg_1m": 3.34,
+   "chg_1y": 6.12,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-04",
+   "close": 1.0801,
+   "chg_1d": -0.24,
+   "chg_1w": -1.42,
+   "chg_1m": -3.77,
+   "chg_1y": -7.18,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "GBPUSD",
+   "name": "GBP/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-04",
+   "close": 1.2949,
+   "chg_1d": -0.25,
+   "chg_1w": -1.32,
+   "chg_1m": -3.79,
+   "chg_1y": -2.8,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-04",
+   "close": 161.05,
+   "chg_1d": 0.44,
+   "chg_1w": 0.95,
+   "chg_1m": 1.64,
+   "chg_1y": 3.0,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-04",
+   "close": 5.022,
+   "chg_1d": -1.06,
+   "chg_1w": 1.74,
+   "chg_1m": 2.62,
+   "chg_1y": 23.79,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-03",
+   "close": 5.08,
+   "chg_1m": 0.17,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     13,
+     14
+    ]
+   ],
+   [
+    [],
+    [
+     15
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    [],
+    [
+     15
+    ],
+    [],
+    [
+     15
+    ]
+   ],
+   [
+    [
+     1
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     10
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    1
+   ],
+   [],
+   [
+    13,
+    14
+   ]
+  ],
+  "mistakes": [
+   [
+    8,
+    9
+   ],
+   [
+    10,
+    14
+   ]
+  ],
+  "terms": [
+   [],
+   [
+    9
+   ],
+   [
+    13
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [
+     {
+      "expr": "5.016 - 4.804",
+      "result": "0.212",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "100000 × 1.0 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account size (USD)": 100000.0,
+       "risk per trade (%)": 1.0
+      }
+     }
+    ],
+    [],
+    [
+     {
+      "expr": "1000 ÷ 0.0080",
+      "result": "125000",
+      "given": {
+       "max risk allowance (USD)": 1000.0,
+       "stop-loss distance (USD per EUR)": 0.008
+      }
+     }
+    ],
+    [
+     {
+      "expr": "125000 × 1.0801",
+      "result": "135012.5",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading Central Bank Policy Divergence and Uncovered Interest Parity Anomalies",
+   "dek": "A quantitative framework for evaluating interest rate differentials, forward discount anomalies, and volatility scaling during major central bank policy shifts.",
+   "sections": [
+    {
+     "h": "The Central Bank Super-Week Context: Five Decisions in 72 Hours",
+     "t": [
+      "Market participants closely monitor the Federal Reserve policy decision on 2026-12-09, where market-implied probabilities indicate a 95.1% likelihood of a 25 basis point rate increase from the current 3.75–4.0% target range.",
+      "Sovereign bond markets reflect these shifts across the term structure. The US 10-year Treasury yield recently closed at 5.016% after dipping 6 basis points, while the short-term 2-year yield fell to 4.804% following a labor report showing an unexpected decline of 6,000 jobs in November compared to expected gains of 86,000.",
+      "Calculating the spread between the 10-year Treasury yield of 5.016% and the 2-year yield of 4.804% establishes a positive yield curve slope of 0.212 percentage points. This yield structure develops while the US Dollar Index trades at 104.9, creating complex macro conditions for currency traders evaluating policy divergence."
+     ]
+    },
+    {
+     "h": "The Theoretical Base: Interest Rate Parity and the Forward Premium Anomaly",
+     "t": [
+      "The foreign exchange market functions as a global over-the-counter system that establishes exchange rates across international currencies.",
+      "Uncovered Interest Parity (UIP) assumes that expected exchange rate movements offset interest rate differentials between countries. Under classic UIP theory, a currency with a higher interest rate should depreciate against a currency with a lower interest rate to prevent traders from earning systemic excess returns.",
+      "Empirical testing rejects the hypothesis that forward exchange rates act as optimal predictors of future spot rates, showing that market returns deviate from simple theoretical efficiency."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Why Currencies Overadjust to Policy Divergence",
+     "t": [
+      "Explaining the forward premium anomaly within term structure models requires either that state variables have asymmetric effects on state prices in different currencies or that nominal interest rates take on negative values with positive probability.",
+      "Carry traders are subject to crash risk where exchange rate movements between high-interest-rate and low-interest-rate currencies are negatively skewed, occurring during periods when funding liquidity decreases.",
+      "Carry, momentum, and value reversal contribute to currency portfolio performance, with currency exposure increasing the Sharpe ratio of diversified portfolios by 0.5 on average. The fraction of risk in these assets that does not affect their risk premiums is at least 85%.",
+      "Deviations from covered interest parity are driven by heterogeneity in funding costs across banks and currency areas, making arbitrage trades difficult to scale as funding costs increase."
+     ]
+    },
+    {
+     "h": "Applying Policy Divergence Models to G10 FX Pairs",
+     "t": [
+      "Professional currency traders analyze interest rate divergence by comparing short-term bond yields and policy rate expectations rather than tracking headline policy statements. Evaluating yield differentials between central banks provides a baseline for identifying relative currency strength.",
+      "Spot exchange rates respond dynamically to relative rate shifts. For example, EUR/USD currently trades at 1.0801. Traders compare this spot price against implied forward rates derived from short-term yield differentials to identify theoretical mispricings across central bank decision dates.",
+      "Market-implied rate probabilities from prediction markets can be evaluated to verify whether policy moves are priced into currency pairs."
+     ]
+    },
+    {
+     "h": "Worked Example: FX Position Risk on EUR/USD Ahead of FOMC",
+     "t": [
+      "To demonstrate quantitative risk control during policy divergence events, consider a scenario for a trader managing a EUR/USD position. Assume a hypothetical account balance of 100,000 USD with a strict risk limit of 1.0% per trade.",
+      "The current EUR/USD spot reference rate is 1.0801.",
+      "Dividing the 1,000 USD risk allowance by the 0.0080 USD stop-loss distance determines a maximum allowable position size of 125,000 EUR.",
+      "Multiplying the 125,000 EUR position by the spot rate of 1.0801 gives a total position value of 135,012.5 USD. This sizing ensures total losses do not exceed predefined risk thresholds if unexpected volatility occurs following the rate decision."
+     ]
+    },
+    {
+     "h": "Common Pitfalls: Misjudging Rate Expectations and Liquidity Traps",
+     "t": [
+      "A fundamental mistake in policy divergence trading is treating expected rate adjustments as new market drivers. When prediction markets reflect a 95.1% probability for a 25 basis point rate change, the spot exchange rate already incorporates that expectation prior to the announcement.",
+      "Market participants face structural risks in foreign exchange swap markets, where balance sheet constraints and funding costs across banks can disrupt covered interest parity.",
+      "Unhedged carry trade positions carry crash risk characterized by negative skewness during periods of decreasing funding liquidity."
+     ]
+    }
+   ],
+   "checklist": [
+    "Market-implied rate probabilities for upcoming meetings are available from prediction markets.",
+    "Determine position size in units by dividing maximum dollar risk by the stop-loss distance.",
+    "Foreign exchange swap markets and funding liquidity conditions reflect deviations from covered interest parity."
+   ],
+   "mistakes": [
+    "Assuming high-yield currencies will instantly depreciate as predicted by classic Uncovered Interest Parity, ignoring empirical forward premium anomalies.",
+    "Overlooking carry trade crash risk and potential liquidity constraints."
+   ],
+   "terms": [
+    [
+     "Uncovered Interest Parity (UIP)",
+     "A theoretical relationship stating that interest rate differentials between two nations should equal the expected change in spot exchange rates."
+    ],
+    [
+     "Forward Premium Anomaly",
+     "The tendency for high interest rate currencies to appreciate."
+    ],
+    [
+     "Covered Interest Parity (CIP)",
+     "A no-arbitrage relation."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معامله‌گری بر اساس واگرایی سیاست بانک‌های مرکزی و ناهنجاری‌های برابری غیرپوشش‌دار نرخ بهره",
+   "dek": "یک چارچوب کمی برای ارزیابی دیفرانسیل نرخ بهره، ناهنجاری‌های تنزیل آتی و مقیاس‌بندی نوسانات در طول تغییرات عمده سیاست بانک‌های مرکزی.",
+   "sections": [
+    {
+     "h": "بستر سوپر-هفته بانک‌های مرکزی: پنج تصمیم در 72 ساعت",
+     "t": [
+      "فعالان بازار تصمیم اتخاذ شده در 2026-12-09 توسط Federal Reserve را از نزدیک زیر نظر دارند، جایی که احتمالات ضمنی بازار نشان‌دهنده احتمال 95.1% برای افزایش 25 واحد پایه‌ای نرخ بهره از محدوده هدف فعلی 3.75–4.0% است.",
+      "بازارهای اوراق قرضه دولتی این تغییرات را در سراسر ساختار زمانی منعکس می‌کنند. بازدهی اوراق 10 ساله خزانه‌داری آمریکا اخیراً پس از کاهش 6 واحد پایه‌ای در 5.016% بسته شد، در حالی که بازدهی کوتاه‌مدت 2 ساله به دنبال گزارش نیروی کار که کاهش غیرمنتظره 6,000 شغل را در ماه نوامبر در مقایسه با افزایش پیش‌بینی‌شده 86,000 نشان می‌داد، به 4.804% کاهش یافت.",
+      "محاسبه اسپرد بین بازدهی اوراق 10 ساله خزانه‌داری در 5.016% و بازدهی اوراق 2 ساله در 4.804%، شیب مثبت منحنی بازدهی به میزان 0.212 واحد درصد را ثبت می‌کند. این ساختار بازدهی در حالی شکل می‌گیرد که شاخص دلار آمریکا در 104.9 معامله می‌شود و شرایط کلان پیچیده‌ای را برای معامله‌گران ارز که واگرایی سیاست‌ها را ارزیابی می‌کنند، ایجاد می‌کند."
+     ]
+    },
+    {
+     "h": "مبنای نظری: برابری نرخ بهره و ناهنجاری پریمیوم آتی",
+     "t": [
+      "بازار صرف ارز به عنوان یک سیستم خارج از بورس (OTC) جهانی عمل می‌کند که نرخ ارز بین‌المللی را تعیین می‌نماید.",
+      "نظریه برابری غیرپوشش‌دار نرخ بهره (UIP) فرض می‌کند که حرکات متوقع نرخ ارز، دیفرانسیل نرخ بهره بین کشورها را خنثی می‌کند. طبق نظریه کلاسیک UIP، ارزی با نرخ بهره بالاتر باید در برابر ارزی با نرخ بهره پایین‌تر تضعیف شود تا از کسب بازدهی مازاد سیستمی توسط معامله‌گران جلوگیری شود.",
+      "آزمون‌های تجربی این فرضیه را که نرخ‌های ارز آتی به عنوان پیش‌بینی‌کننده‌های بهینه نرخ‌های نقدی (Spot) آینده عمل می‌کنند رد می‌نمایند و نشان می‌دهند که بازدهی بازار از کارایی ساده نظری منحرف می‌شود."
+     ]
+    },
+    {
+     "h": "شواهد تجربی: چرا ارزها واکنش بیش از حد به واگرایی سیاست‌ها نشان می‌دهند",
+     "t": [
+      "توضیح ناهنجاری پریمیوم آتی در مدل‌های ساختار زمانی مستلزم آن است که متغیرهای حالت دارای اثرات نامتقارن بر قیمت‌های حالت در ارزهای مختلف باشند یا این که نرخ‌های بهره اسمی با احتمال مثبت مقادیر منفی به خود بگیرند.",
+      "معامله‌گران استراتژی کری ترید (Carry Trade) در معرض ریسک سقوط (Crash Risk) قرار دارند، جایی که حرکات نرخ ارز بین ارزهای با نرخ بهره بالا و نرخ بهره پایین دارای چولگی منفی است که در طول دوره‌های کاهش نقدینگی تامین مالی رخ می‌دهد.",
+      "استراتژی‌های کری، مومنتوم و بازگشت ارزش به عملکرد سبد ارزی کمک می‌کنند، به طوری که ریسک ارزی، نسبت شارپ سبدهای متنوع‌سازی شده را به طور متوسط 0.5 افزایش می‌دهد. کسری از ریسک در این دارایی‌ها که بر پریمیوم ریسک آن‌ها تأثیر نمی‌گذارد حداقل 85% است.",
+      "انحرافات از برابری پوشش‌دار نرخ بهره ناشی از ناهمگونی در هزینه‌های تامین مالی در میان بانک‌ها و حوزه‌های ارزی است که با افزایش هزینه‌های تامین مالی، مقیاس‌پذیری معامله‌گری آربیتراژ را دشوار می‌سازد."
+     ]
+    },
+    {
+     "h": "کاربرد مدل‌های واگرایی سیاست بر روی جفت‌ارزهای G10",
+     "t": [
+      "معامله‌گران حرفه‌ای ارز، واگرایی نرخ بهره را به جای دنبال کردن بیانیه‌های خبری سیاست‌ها، از طریق مقایسه بازدهی اوراق قرضه کوتاه‌مدت و انتظارات نرخ بهره تعیین‌شده سنجش می‌کنند. ارزیابی دیفرانسیل بازدهی میان بانک‌های مرکزی مبنایی را برای شناسایی قدرت نسبی ارز فراهم می‌کند.",
+      "نرخ‌های ارز نقدی (Spot) به صورت دینامیک به تغییرات نرخ نسبی پاسخ می‌دهند. به عنوان مثال، EUR/USD در حال حاضر در 1.0801 معامله می‌شود. معامله‌گران این قیمت نقدی را با نرخ‌های آتی ضمنی به‌دست‌آمده از دیفرانسیل بازدهی کوتاه‌مدت مقایسه می‌کنند تا ناهنجاری‌های قیمت‌گذاری نظری را در تاریخ‌های تصمیم‌گیری بانک‌های مرکزی شناسایی کنند.",
+      "احتمالات نرخ ضمنی بازار از بازارهای پیش‌بینی را می‌توان ارزیابی کرد تا تایید شود آیا اقدامات سیاستی در جفت‌ارزها پیش‌خور شده‌اند یا خیر."
+     ]
+    },
+    {
+     "h": "نمونه عملی: ریسک پوزیشن ارزی روی EUR/USD پیش از نشست FOMC",
+     "t": [
+      "برای نشان دادن کنترل کمی ریسک در طول رویدادهای واگرایی سیاست، سناریویی را برای معامله‌گری که پوزیشن EUR/USD را مدیریت می‌کند در نظر بگیرید. یک موجودی حساب فرض شده 100,000 USD با حد ریسک سخت‌گیرانه 1.0% در هر معامله را در نظر بگیرید.",
+      "نرخ مرجع نقدی (Spot) فعلی EUR/USD برابر با 1.0801 است.",
+      "تقسیم 1,000 USD حد ریسک مجاز بر حد ضرر (Stop-Loss) 0.0080 USD، حداکثر حجم پوزیشن مجاز را 125,000 EUR تعیین می‌کند.",
+      "ضرب پوزیشن 125,000 EUR در نرخ نقدی 1.0801، ارزش کل پوزیشن را 135,012.5 USD می‌دهد. این حجم‌سنجی تضمین می‌کند که در صورت وقوع نوسانات غیرمنتظره پس از تصمیم‌گیری نرخ بهره، زیان کل از آستانه‌های ریسک از پیش تعیین‌شده فراتر نرود."
+     ]
+    },
+    {
+     "h": "اشتباهات رایج: ارزیابی نادرست انتظارات نرخ بهره و تله‌های نقدینگی",
+     "t": [
+      "یک خطای بنیادی در معامله‌گری بر اساس واگرایی سیاست‌ها، برخورد با تعدیلات متوقع نرخ بهره به عنوان محرک‌های جدید بازار است. هنگامی که بازارهای پیش‌بینی احتمال 95.1% را برای تغییر 25 واحد پایه‌ای نرخ بهره منعکس می‌کنند، نرخ ارز نقدی (Spot) قبلاً آن انتظار را پیش از اعلام رسمی در خود گنجانده است.",
+      "فعالان بازار با ریسک‌های ساختاری در بازارهای سوآپ ارز مواجه هستند، جایی که محدودیت‌های ترازنامه و هزینه‌های تامین مالی در میان بانک‌ها می‌تواند برابری پوشش‌دار نرخ بهره را مختل کند.",
+      "پوزیشن‌های بدون پوشش‌ریسک (Unhedged) استراتژی کری ترید، دارای ریسک سقوط همراه با چولگی منفی در دوره‌های کاهش نقدینگی تامین مالی هستند."
+     ]
+    }
+   ],
+   "checklist": [
+    "احتمالات نرخ ضمنی بازار برای نشست‌های آتی از بازارهای پیش‌بینی در دسترس است.",
+    "حجم پوزیشن را بر حسب واحد با تقسیم حداکثر ریسک دلاری بر فاصله حد ضرر (Stop-Loss) تعیین کنید.",
+    "بازارهای سوآپ ارز و شرایط نقدینگی تامین مالی، انحرافات از برابری پوشش‌دار نرخ بهره را منعکس می‌کنند."
+   ],
+   "mistakes": [
+    "فرض اینکه ارزهای با بازدهی بالا همان‌طور که توسط برابری غیرپوشش‌دار نرخ بهره (UIP) کلاسیک پیش‌بینی شده فوراً تضعیف می‌شوند، با نادیده گرفتن ناهنجاری‌های تجربی پریمیوم آتی.",
+    "نادیده گرفتن ریسک سقوط (Crash Risk) در استراتژی کری ترید و محدودیت‌های احتمالی نقدینگی."
+   ],
+   "terms": [
+    [
+     "Uncovered Interest Parity (UIP)",
+     "یک رابطه نظری که بیان می‌کند دیفرانسیل نرخ بهره بین دو کشور باید برابر با تغییر متوقع در نرخ‌های ارز نقدی (Spot) باشد."
+    ],
+    [
+     "Forward Premium Anomaly",
+     "تمایل ارزهای دارای نرخ بهره بالا به ارزشمندتر شدن (افزایش ارزش)."
+    ],
+    [
+     "Covered Interest Parity (CIP)",
+     "یک رابطه عدم آربیتراژ."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مامەڵەکردن بە جیاوازیی سیاسەتی بانکی ناوەندی و نائاساییەکانی یەکسانیی ڕێژەی سوودی داپۆشراونەکراو",
+   "dek": "چوارچێوەیەکی چەندایەتی بۆ هەڵسەنگاندنی جیاوازییەکانی ڕێژەی سوود، نائاساییەکانی داشکاندنی داهاتوو، و پێوەری توندیی گۆڕانکاری لە کاتی گۆڕانکارییە سەرەکییەکانی سیاسەتی بانکی ناوەندیدا.",
+   "sections": [
+    {
+     "h": "سیاقی هەفتەی گەورەی بانکی ناوەندی: پێنج بڕیار لە 72 کاتژمێردا",
+     "t": [
+      "بەشداربووانی بازاڕ بە وردییەوە چاودێری بڕیاری سیاسەتی Federal Reserve دەکەن لە 2026-12-09، کو ئەگەری ئاماژەپێکراوی بازاڕ نیشانی دەدات کە 95.1% ئەگەری زیادبوونی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی هەیە لە مەودای ئامانجی ئێستای 3.75–4.0%.",
+      "بازاڕەکانی سەنەدی حکومی ئەم گۆڕانکارییانە لە سەرانسەری پێکهاتەی ماوەدا ڕەنگ دەدەنەوە. داهاتی سەنەدی 10 ساڵەی خزێنەی US بەم دواییانە لە 5.016% داخرا دوای دابەزینی 6 خاڵی بنەڕەتی، لەکاتێکدا داهاتی کورتخایەنی 2 ساڵە دابەزی بۆ 4.804% دوای ڕاپۆرتێکی کار کە دابەزینی چاوەڕواننەکراوی 6,000 هەلی کاری لە مانگی نوڤەمبەردا نیشان دا لە بەرامبەر قازانجی چاوەڕوانکراوی 86,000.",
+      "ژمێرەکردنی جیاوازی نێوان داهاتی سەنەدی 10 ساڵەی خزێنە بە 5.016% و داهاتی 2 ساڵە بە 4.804% لاربوونی ئەرێنیی کەڤی داهات بە بڕی 0.212 خاڵی سەدی دیاری دەکات. ئەم پێکهاتەی داهاتە گەشە دەکات لە کاتێکدا شاخصی US Dollar Index لە 104.9 مامەڵەی پێوە دەکرێت، کە بارودۆخێکی ئاڵۆزی ماکرۆ بۆ مامەڵەکارانی دراو دروست دەکات کە هەڵسەنگاندن بۆ جیاوازی سیاسەت دەکەن."
+     ]
+    },
+    {
+     "h": "بنەمای تیۆری: یەکسانیی ڕێژەی سوود و نائاسایی پاداشتی داهاتوو",
+     "t": [
+      "بازاڕی دراوی بیانی وەک سیستمێکی جیهانیی دراوەکان کار دەکات کە ڕێژەی ئاڵوگۆڕ لە نێوان دراوە نێودەوڵەتییەکاندا دیاری دەکات.",
+      "یەکسانیی ڕێژەی سوودی داپۆشراونەکراو (UIP) وا گریمانە دەکات کە جوڵە چاوەڕوانکراوەکانی ڕێژەی ئاڵوگۆڕ جیاوازی ڕێژەی سوودی نێوان وڵاتان قەرەبوو دەکەنەوە. لەژێر تیۆری کلاسیکی UIPدا، دراوێک بە ڕێژەی سوودی بەرزتر دەبێت بەهای داببەزێت لە بەرامبەر دراوێک بە ڕێژەی سوودی نزمتر بۆ ڕێگریکردن لە مامەڵەکاران لە بەدەستهێنانی قازانجی زیادەی سیستمی.",
+      "تەقیکردنەوە ئەزموونییەکان ئەو گریمانەیە ڕەت دەکەنەوە کە ڕێژەکانی ئاڵوگۆڕی داهاتوو وەک پێشبینیکەری گونجاو بۆ ڕێژەکانی بەرامبەری داهاتوو کار دەکەن، و نیشانی دەدەن کە قازانجەکانی بازاڕ لە کارایی تیۆری سادە لادەدەن."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەزموونی: چرا دراوەکان زۆرتر لە پێویست ڕێکدەخرێنەوە لەگەڵ جیاوازی سیاسەتدا",
+     "t": [
+      "ڕوونکردنەوەی نائاسایی پاداشتی داهاتوو لە ناو مۆدێلەکانی پێکهاتەی ماوەدا پێویستی بەوە هەیە کە گۆڕاوەکانی دۆخ کاریگەری ناهاوتایان هەبێت لەسەر نرخەکانی دۆخ لە دراوە جیاوازەکاندا یان ڕێژەی سوودی ناوەکی بەها نەرێنییەکان وەربگرێت بە ئەگەری ئەرێنی.",
+      "مامەڵەکارانی carry بەرەوڕووی مەترسی هەرەسهێنان دەبنەوە لەو شوێنەی کە جوڵەی ڕێژەی ئاڵوگۆڕ لە نێوان دراوەکانی ڕێژەی سوودی بەرز و ڕێژەی سوودی نزمدا بە شێوەیەکی نەرێنی لار دەبنەوە، کە لە سەردەمانێکدا ڕوودەدات کە نەقدیی دابینکردنی دارایی کەم دەبێتەوە.",
+      "ئاراستەی Carry، momentum، و پێچەوانەبوونەوەی بەها بەشدارن لە ئەنجامدانی پۆرتفۆلیۆی دراو، بەجۆرێک کە بەرکەوتنی دراو شەقامی Sharpe لە پۆرتفۆلیۆ جۆراوجۆرەکاندا بە تێکڕا 0.5 زیاد دەکات. بەشی مەترسی لەم سەرمایانەدا کە کاریگەری لەسەر پاداشتی مەترسییان ناکات لانی کەم 85%ە.",
+      "لادانەکان لە یەکسانیی ڕێژەی سوودی داپۆشراو بەهۆی ناچەشنی لە تێچووی دابینکردنی دارایی لە سەرانسەری بانکەکان و ناوچەکانی دراودا دروست دەبن، کە مامەڵەکانی ئاربیتراژ قورس دەکەن بۆ فراوانکردن کاتێک تێچووی دابینکردنی دارایی زیاد دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مۆدێلەکانی جیاوازی سیاسەت لەسەر جووتە دراوەکانی G10 FX",
+     "t": [
+      "مامەڵەکارانی پیشەگەری دراو شیکاری بۆ جیاوازی ڕێژەی سوود دەکەن بە بەراوردکردنی داهاتی سەنەدە کورتخایەنەکان و چاوەڕوانییەکانی ڕێژەی سیاسەت لە شوێنی بەدواداچوونی ڕاگەیەندراوە سەرەکییەکانی سیاسەت. هەڵسەنگاندنی جیاوازی داهات لە نێوان بانکە ناوەندییەکان بنەمایەک دابین دەکات بۆ دەستنیشانکردنی هێزی ڕێژەیی دراو.",
+      "ڕێژەکانی ئاڵوگۆڕی دەستبەجێ بە شێوەیەکی داینامیکی وەڵامی گۆڕانکارییە ڕێژەیییەکانی سوود دەدەنەوە. بۆ نموونە، EUR/USD لە ئێستادا لە 1.0801 مامەڵەی پێوە دەکرێت. مامەڵەکاران ئەم نرخە دەستبەجێیە بەراورد دەکەن لەگەڵ ڕێژەکانی داهاتووی ئاماژەپێکراو کە لە جیاوازی داهاتی کورتخایەن وەرگیراون بۆ دەستنیشانکردنی هەڵەی نرخاندنی تیۆری لە سەرانسەری بەروارەکانی بڕیاری بانکی ناوەندیدا.",
+      "ئەگەرەکانی ڕێژەی ئاماژەپێکراوی بازاڕ لە بازاڕەکانی پێشبینییەوە دەکرێت هەڵسەنگاندنیان بۆ بکرێت بۆ پشتڕاستکردنەوەی ئەوەی ئایا جوڵەکانی سیاسەت لە نرخەکانی جووتە دراوەکاندا ڕەنگیان داوەتەوە یان نا."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەیی: مەترسی پۆزیشنی FX لەسەر EUR/USD پێش FOMC",
+     "t": [
+      "بۆ نیشاندانی کۆنترۆڵی مەترسی چەندایەتی لە کاتی ڕووداوەکانی جیاوازی سیاسەتدا، سناریۆیەک ڕەچاو بکە بۆ مامەڵەکارێک کە بەڕێوەبردنی پۆزیشنێکی EUR/USD دەکات. گریمانەی باڵانسی ئەژمێرێکی ڕەمزیی 100,000 USD بکە بە سنوری مەترسی توند لە 1.0% بۆ هەر مامەڵەیەک.",
+      "ڕێژەی ئاماژەپێکراوی دەستبەجێی ئێستای EUR/USD بریتییە لە 1.0801.",
+      "دابەشکردنی ڕێگەپێدانی مەترسی 1,000 USD بەسەر دووریی stop-loss کە 0.0080 USDیە، زۆرترین قەبارەی ڕێگەپێدراوی پۆزیشن دیاری دەکات کە 125,000 EURە.",
+      "ژمارەدانانی پۆزیشنی 125,000 EUR لە ڕێژەی دەستبەجێی 1.0801 کۆی بەهای پۆزیشنەکە دەدات بە 135,012.5 USD. ئەم قەبارەبەندییە دڵنیایی دەدات کە کۆی زیانەکان لە سنوری مەترسی پێشوەختە دیاریکراو تێپەڕ ناکەن ئەگەر گۆڕانکاری توندی چاوەڕواننەکراو ڕووبدات دوای بڕیاری ڕێژەی سوود."
+     ]
+    },
+    {
+     "h": "هەڵە باوەکان: هەڵە تێگەیشتن لە چاوەڕوانییەکانی ڕێژەی سوود و تەڵەکانی نەقدیی",
+     "t": [
+      "هەڵەیەکی بنەڕەتی لە مامەڵەکردن بە جیاوازی سیاسەت بریتییە لە سەیرکردنی ڕێکخستنەوە چاوەڕوانکراوەکانی ڕێژەی سوود وەک جوڵێنەری نوێی بازاڕ. کاتێک بازاڕەکانی پێشبینی 95.1% ئەگەر نیشان دەدەن بۆ گۆڕانکاری 25 خاڵی بنەڕەتی لە ڕێژەی سووددا، ڕێژەی ئاڵوگۆڕی دەستبەجێ پێش ڕاگەیاندنەکە بەشێوەیەک لە خۆیدا ئەوەی ڕەنگ داوەتەوە.",
+      "بەشداربووانی بازاڕ بەرەوڕووی مەترسی پێکهاتەیی دەبنەوە لە بازاڕەکانی سواپی دراوی بیانی، کە لەوێدا کۆتوبەندەکانی هاوسەنگیی دارایی و تێچووی دابینکردنی دارایی لە سەرانسەری بانکەکاندا دەتوانن یەکسانیی ڕێژەی سوودی داپۆشراو تێکبدەن.",
+      "پۆزیشنەکانی carry tradeی داپۆشراونەکراو مەترسی هەرەسهێنانیان لەگەڵدایە کە بە لاربونی نەرێنی تایبەتمەندە لە سەردەمانێکدا کە نەقدیی دابینکردنی دارایی کەم دەبێتەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەگەرەکانی ڕێژەی ئاماژەپێکراوی بازاڕ بۆ کۆبوونەوەکانی داهاتوو لە بازاڕەکانی پێشبینییەوە بەردەستن.",
+    "دیاریکردنی قەبارەی پۆزیشن بە یەکەکان لە ڕێگەی دابەشکردنی زۆرترین مەترسی دۆلار بەسەر دووریی stop-loss.",
+    "بازاڕەکانی سواپی دراوی بیانی و بارودۆخی نەقدیی دابینکردنی دارایی لادانەکان لە یەکسانیی ڕێژەی سوودی داپۆشراو ڕەنگ دەدەنەوە."
+   ],
+   "mistakes": [
+    "گریمانەکردنی ئەوەی دراوە ڕێژەی سوود بەرزەکان دەستبەجێ بەهایان دابەزێت وەک ئەوەی تیۆری کلاسیکی Uncovered Interest Parity پێشبینی دەکات، بە پشتگوێخستنی نائاساییەکانی پاداشتی داهاتووی ئەزموونی.",
+    "پشتگوێخستنی مەترسی هەرەسهێنانی carry trade و کۆتوبەندەکانی نەقدیی ئەگەری."
+   ],
+   "terms": [
+    [
+     "Uncovered Interest Parity (UIP)",
+     "پەیوەندییەکی تیۆرییە کە دەڵێت جیاوازییەکانی ڕێژەی سوود لە نێوان دوو وڵاتدا دەبێت یەکسان بێت بە گۆڕانکاری چاوەڕوانکراو لە ڕێژەکانی ئاڵوگۆڕی دەستبەجێدا."
+    ],
+    [
+     "Forward Premium Anomaly",
+     "مەیلی دراوەکانی ڕێژەی سوودی بەرزە بۆ بەرزبوونەوەی بەهایان."
+    ],
+    [
+     "Covered Interest Parity (CIP)",
+     "پەیوەندییەکی بێ ئاربیتراژە."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-06",
+   "excerpt": "Fed funds target range 3.75–4.0%. Market-implied odds for the next meetings: [{\"date\": \"2026-12-09\", \"odds\": {\"hike 25bp\": 95.1, \"hold\": 2.5, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 55.7, \"hold\": 38.9, \"hike more than 25bp\": 2.5}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-06T08:54:49+00:00",
+    "status": 429
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Fed likely to forge ahead with rate hikes despite warnings from Wall Street",
+   "url": "https://www.marketwatch.com/story/fed-likely-to-forge-ahead-with-rate-hikes-despite-warnings-from-wall-street-b21eb808?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-05",
+   "excerpt": "Headline published by MarketWatch on 2026-12-05T12:30: Fed likely to forge ahead with rate hikes despite warnings from Wall Street",
+   "checked": {
+    "at": "2026-12-06T08:54:49+00:00",
+    "status": 401
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "What the swarm of interest-rate hikes gathering on the horizon means for the stock market right now",
+   "url": "https://www.marketwatch.com/story/what-the-swarm-of-interest-rate-hikes-gathering-on-the-horizon-means-for-the-stock-market-right-now-27d9ca68?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-04",
+   "excerpt": "Headline published by MarketWatch on 2026-12-04T12:48: What the swarm of interest-rate hikes gathering on the horizon means for the stock market right now",
+   "checked": {
+    "at": "2026-12-06T08:54:50+00:00",
+    "status": 401
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-04",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.022 on 2026-12-04; change over 1 day: -1.06%; change over 1 week: 1.74%; change over 1 month: 2.62%; change over 1 year: 23.79%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-06T08:54:28+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "10-year Treasury yield slides after unexpected November decline in jobs",
+   "url": "https://www.cnbc.com/2026/12/04/treasury-yields-bonds-fed.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-04",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-04T21:11: 10-year Treasury yield slides after unexpected November decline in jobs. The article's own text: Treasury yields were lower on Friday as the economy unexpectedly lost 6,000 jobs in November. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Treasury yields moved lower on Friday after jobs unexpectedly fell in November ahead of the Federal Reserve's final interest rate decision of 2026 next week. The 10-year Treasury note yield — the main benchmark for mortgages, auto loans and credit card debt — dipped 6 basis points to 5.016%. The 2-year Treasury note yield, which closely tracks short-term Federal Reserve rate expectations, fell more than 5 basis points to 4.804%. The yield on longer-dated 30-year U.S. Treasurys — which often react to geopolitical events or macroeconomic trends — moved more than 4 basis points lower to 5.373%. One basis point equals 0.01%, or 1/100th of 1%, and yields and prices move inversely to one another. Nonfarm payrolls declined by a seasonally adjusted 6,000 in November, according to the Bureau of Labor Statistics. That was far short from the 86,000 increase expected by economists polled by Dow Jones. The unemployment rate moved down to 4%, versus the 4.1% consensus estimate. \"While today's labor data was a little disappointing, overall the market remains solid.…",
+   "checked": {
+    "at": "2026-12-06T08:54:50+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-04",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 104.9 on 2026-12-04; change over 1 day: -0.13%; change over 1 week: 0.86%; change over 1 month: 3.34%; change over 1 year: 6.12%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-06T08:54:28+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Foreign exchange market",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Foreign_exchange_market",
+   "date": "2026-12-03",
+   "excerpt": "The foreign exchange market is a global decentralized or over-the-counter (OTC) market for the trading of currencies. This market determines foreign exchange rates for every currency. By trading volume, it is by far the largest market in the world, followed by the credit market.",
+   "checked": {
+    "at": "2026-12-06T08:54:50+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Forward Exchange Rates as Optimal Predictors of Future Spot Rates: An Econometric Analysis",
+   "url": "https://doi.org/10.1086/260910",
+   "publisher": "Journal of Political Economy",
+   "authors": [
+    "Lars Peter Hansen",
+    "Robert J. Hodrick"
+   ],
+   "date": "1980",
+   "cited_by": 2388,
+   "excerpt": "This paper examines the hypothesis that the expected rate of return to speculation in the forward foreign exchange market is zero; that is, the logarithm of the forward exchange rate is the market's conditional expectation of the logarithm of the future spot rate. A new computationally tractable econometric methodology for examining restrictions on a k-step-ahead forecasting equation is employed. Using data sampled more finely than the forecast interval, we are able to reject the simple market efficiency hypothesis for exchange rates from the 1970s and the 1920s. For the modern experience, the tests are also inconsistent with several alternative hypotheses which typically characterize the relationship between spot and forward exchange rates.",
+   "checked": {
+    "at": "2026-12-06T08:54:50+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Affine Term Structure Models and the Forward Premium Anomaly",
+   "url": "https://doi.org/10.1111/0022-1082.00325",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "David Backus",
+    "Silverio Foresi",
+    "Chris I. Telmer"
+   ],
+   "date": "2001",
+   "cited_by": 624,
+   "excerpt": "One of the most puzzling features of currency prices is the forward premium anomaly: the tendency for high interest rate currencies to appreciate. We characterize the anomaly in the context of affine models of the term structure of interest rates. In affine models, the anomaly requires either that state variables have asymmetric effects on state prices in different currencies or that nominal interest rates take on negative values with positive probability. We find the quantitative properties of either alternative to have important shortcomings.",
+   "checked": {
+    "at": "2026-12-06T08:54:50+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Carry Trades and Currency Crashes",
+   "url": "https://doi.org/10.1086/593088",
+   "publisher": "NBER Macroeconomics Annual",
+   "authors": [
+    "Markus Konrad Brunnermeier",
+    "Stefan Nagel",
+    "Lasse Heje Pedersen"
+   ],
+   "date": "2008",
+   "cited_by": 1153,
+   "excerpt": "This paper documents that carry traders are subject to crash risk: i.e. exchange rate movements between high-interest-rate and low-interest-rate currencies are negatively skewed. We argue that this negative skewness is due to sudden unwinding of carry trades, which tend to occur in periods in which risk appetite and funding liquidity decrease. Funding liquidity measures predict exchange rate movements, and controlling for liquidity helps explain the uncovered interest-rate puzzle. Carry-trade losses reduce future crash risk, but increase the price of crash risk. We also document excess co-movement among currencies with similar interest rate. Our findings are consistent with a model in which carry traders are subject to funding liquidity constraints.",
+   "checked": {
+    "at": "2026-12-06T08:54:50+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Beyond the Carry Trade: Optimal Currency Portfolios",
+   "url": "https://doi.org/10.1017/s0022109015000460",
+   "publisher": "Journal of Financial and Quantitative Analysis",
+   "authors": [
+    "Pedro Barroso",
+    "Pedro Santa-Clara"
+   ],
+   "date": "2015",
+   "cited_by": 203,
+   "excerpt": "We test the relevance of technical and fundamental variables in forming currency portfolios. Carry, momentum, and value reversal all contribute to portfolio performance, whereas the real exchange rate and the current account do not. The resulting optimal portfolio produces out-of-sample returns that are not explained by risk and are valuable to diversified investors holding stocks and bonds. Exposure to currencies increases the Sharpe ratio of diversified portfolios by 0.5 on average, while reducing crash risk. We argue that besides risk, currency returns reflect the scarcity of speculative capital.",
+   "checked": {
+    "at": "2026-12-06T08:54:50+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Pricing Currency Risks",
+   "url": "https://doi.org/10.1111/jofi.13190",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Mikhail Chernov",
+    "Magnus Dahlquist",
+    "Lars A. Lochstoer"
+   ],
+   "date": "2022",
+   "cited_by": 84,
+   "excerpt": "The currency market features a small cross‐section, and conditional expected returns can be characterized by few signals: interest differential, trend, and mean reversion. We exploit these properties to construct the ex ante mean‐variance efficient portfolio of individual currencies. The portfolio is updated in real time and prices all prominent currency trading strategies, conditionally and unconditionally. The fraction of risk in these assets that does not affect their risk premiums is at least 85%. Extant explanations of carry strategies based on intermediary capital or global volatility are related to these unpriced components, while consumption growth is related to the priced component of returns.",
+   "checked": {
+    "at": "2026-12-06T08:54:50+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Covered Interest Parity Arbitrage",
+   "url": "https://doi.org/10.1093/rfs/hhac026",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Dagfinn Rime",
+    "Andreas Schrimpf",
+    "Olav Syrstad"
+   ],
+   "date": "2022",
+   "cited_by": 105,
+   "excerpt": "To understand deviations from covered interest parity (CIP), it is crucial to account for heterogeneity in funding costs across both banks and currency areas. For most market participants, the no-arbitrage relation holds fairly well when implemented using marginal funding costs and risk-free investment instruments. However, a few high-rated banks do enjoy CIP-arbitrage opportunities. Dealers avert inventory imbalances stemming from lower-rated banks’ usage of FX swaps to obtain dollar funding by inducing opposite (arbitrage) flows from high-rated banks. Arbitrage trades are difficult to scale, however, because funding costs increase as soon as arbitrageurs increase positions. Authors have furnished an Internet Appendix, which is available on the Oxford University Press Web site next to the link to the final published paper online.",
+   "checked": {
+    "at": "2026-12-06T08:54:50+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "FX swaps, shadow banks and the global dollar footprint",
+   "url": "https://doi.org/10.1177/0308518x221128302",
+   "publisher": "Environment and Planning A Economy and Space",
+   "authors": [
+    "Yannis Dafermos",
+    "Daniela Gabor",
+    "Jo Michell"
+   ],
+   "date": "2022",
+   "cited_by": 16,
+   "excerpt": "The era of dollar-based financial globalisation has seen a steady rise in the use of foreign exchange (FX) swaps. We provide a macrofinancial political economy perspective on the geography of FX swaps, and the spatial effects of central bank policies aimed at taming instabilities associated with the uneven geography of the dollar. First, we analyse the mechanisms and potential sources of instability involved in accessing dollars using FX swaps and repurchase agreement (repo) contracts, respectively, in both private and public (central bank) use. Second, we show that the distribution of currencies and institutions involved in trading swaps is skewed, reflecting both the dominance of the dollar as international financing currency and the uneven international distribution of dollar-denominated assets and liabilities. We document the changing composition of dollar swap users on both the long-dollar and short-dollar side and identify potential sources of macrofinancial vulnerability for dollar lenders and borrowers. The Fed's approach to global liquidity provision via both swaps and repos constitutes a spatially variegated strategy to preserve the hegemony of the US dollar. Despite its partial success in reducing instability due to cross-border financial imbalances, the Fed's uneven and hierarchical lender of last resort approach cannot sufficiently stabilise global finance to…",
+   "checked": {
+    "at": "2026-12-06T08:54:50+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-04",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.0801 on 2026-12-04; change over 1 day: -0.24%; change over 1 week: -1.42%; change over 1 month: -3.77%; change over 1 year: -7.18%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-06T08:54:28+00:00",
+    "status": 200
+   },
+   "n": 15
+  }
+ ],
+ "words": 737,
+ "read_min": 4,
+ "check": {
+  "supported": 13,
+  "partial": 15,
+  "unsupported": 3,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
