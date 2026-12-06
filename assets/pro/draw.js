@@ -956,6 +956,8 @@
   Drawer.prototype.style = function (k) {
     var st = (this.o.styleFor && this.o.styleFor(k)) || {};
     var s = { c: st.c || (k === 'measure' ? '#38bdf8' : k === 'fib' || k === 'fibext' ? '#9ca3af' : DEF.c), w: st.w || (k === 'brush' ? 2 : DEF.w), d: st.d || 0 };
+    /* the rest of a tool's saved default — fill, extensions, levels, text size — comes along with it */
+    ['f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc'].forEach(function (x) { if (st[x] !== undefined) s[x] = st[x]; });
     if (k === 'text') s.x = '';
     if (k === 'emoji') { s.x = (this.o.emoji && this.o.emoji()) || '\u2B50'; s.fs = 26; }
     if (k === 'arrowup') s.c = st.c || '#34d399'; if (k === 'arrowdn') s.c = st.c || '#ff5a4d';

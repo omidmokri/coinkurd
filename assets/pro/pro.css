@@ -61,6 +61,13 @@
 #pro.pm-cm-arrow .pm-grid{cursor:default}
 #pro.pm-cm-erase .pm-grid{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M11 2l5 5-8 8H4l-2-2z' fill='%23ff5a4d' stroke='%23000'/%3E%3C/svg%3E") 3 15,not-allowed}
 .pm-dset{min-width:min(420px,86vw)}
+/* the saved-settings row at the top of a drawing's Style tab */
+.pm-dpre{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 0 9px;margin-bottom:9px;border-bottom:1px solid var(--pm-line,#1e2430)}
+.pm-dpre>select,.pm-dpre>input[type=text],.pm-dpre>input:not([type]){flex:1 1 130px;min-width:110px}
+.pm-dpre .pm-sm{padding:4px 9px;font-size:12px;white-space:nowrap}
+.pm-dpre .pm-sm[disabled]{opacity:.45;cursor:default}
+.pm-dpdef{flex:1 0 100%;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--pm-mut,#8b97a8);cursor:pointer}
+.pm-dpdef input{margin:0}
 .pm-dtabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:-4px 0 10px;overflow-x:auto}
 .pm-dtab{border:0;background:none;color:#a9a9a3;font:inherit;font-size:13px;padding:7px 11px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
 .pm-dtab.on{color:#f2f2ec;border-bottom-color:var(--acc)}

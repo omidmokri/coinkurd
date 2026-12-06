@@ -606,7 +606,7 @@
     var self = this;
     this.drawer = new P.Drawer({ chart: ch, series: s, el: this.box, bars: function () { return self.disp; }, sec: function () { return self.tfSec(); }, sym: function () { return self.cfg.sym; },
       list: function (sym) { return DRAW[sym]; }, changed: drawChanged, fmt: function (p) { return self.fmt(p); }, T: T, touch: function () { return matchMedia('(pointer: coarse)').matches; },
-      selected: function (dd) { emit('drawsel', self, dd); }, editText: editText, styleFor: function () { return lastStyle; }, blocked: function () { return !!self.picking; },
+      selected: function (dd) { emit('drawsel', self, dd); }, editText: editText, styleFor: function (k) { var dflt = k && PRE[k] && PRE[k].def; return dflt ? Object.assign({}, lastStyle, dflt) : lastStyle; }, blocked: function () { return !!self.picking; },
       settings: function (dd) { drawSettings(self, dd); }, erase: function (id) { removeDrawing(self, id); }, zoom: function (dd) { zoomTo(self, dd); },
       toolDone: function () { if (curTool) setTool(null); }, macro: function () { return I.EXT.macro && self.cfg.inds.some(function (x) { return x.id === 'kmacro' && !x.off; }) ? I.EXT.macro : null; }, smc: function () {
         var want = self.cfg.inds.filter(function (x) { return I.DEF[x.id] && I.DEF[x.id].smc && !x.off; }); if (!want.length) return null;
@@ -1947,7 +1947,7 @@
     download('entekhab_layout_' + cells.length + 'charts_' + new Date().toISOString().slice(0, 10) + '.csv', '\ufeff' + lines.join('\n') + '\n', 'text/csv');
     toast(T('csvDone', { n: loc(n) }));
   }
-  var KEYS = ['ek_pro', 'ek_pro_draw', 'ek_pro_alerts', 'ek_pro_layouts', 'ek_pro_tpl', 'ek_pro_watch'];
+  var KEYS = ['ek_pro', 'ek_pro_draw', 'ek_pro_alerts', 'ek_pro_layouts', 'ek_pro_tpl', 'ek_pro_watch', 'ek_pro_dpre'];
   function exportAll() { var o = { app: 'entekhab.net/market', v: 1, at: new Date().toISOString() }; KEYS.forEach(function (k) { o[k] = S.get(k, null); }); o.ek_pro = st; o.ek_pro_draw = DRAW; download('entekhab-market-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(o), 'application/json'); }
   function importAll() {
     var inp = h('<input type="file" accept="application/json,.json" hidden>'); d.body.appendChild(inp);
@@ -2824,6 +2824,15 @@
     ts.setVisibleLogicalRange({ from: Math.min(a, b), to: Math.max(a, b) });
   }
 
+  /* ---- saved settings: every tool keeps as many named styles as the visitor wants, and one of them can be the
+     style new drawings of that tool are born with. They live in the visitor's own store beside the workspace,
+     so "Export everything" carries them to another device. */
+  var PRE = S.get('ek_pro_dpre', {}); if (!PRE || typeof PRE !== 'object' || Array.isArray(PRE)) PRE = {};
+  var PREK = ['c', 'w', 'd', 'f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc'];
+  function preOf(k) { var o = PRE[k]; if (!o || typeof o !== 'object') o = PRE[k] = { def: null, list: [] }; if (!Array.isArray(o.list)) o.list = []; return o; }
+  function preStyle(k, ns) { var o = {}; PREK.forEach(function (x) { if (ns[x] !== undefined) o[x] = ns[x]; }); if (k === 'emoji' && ns.x) o.x = ns.x; return o; }
+  function preSave() { S.set('ek_pro_dpre', PRE); }
+
   /* ---- a drawing's settings: Style · Text · Coordinates · Visibility (TradingView's four tabs) */
   var LVKIND = { fib: 'FIB', fibext: 'FIBX', fibch: 1, fibtz: 1, fibfan: 1, fibtime: 1, fibcirc: 1, fibarc: 1, fibwedge: 1, pitchfan: 1, gannbox: 1 };
   var EXTK = { trend: 1, arrow: 1, channel: 1, fib: 1, fibext: 1, info: 1, regress: 1, flat: 1, fibch: 1 };
@@ -2877,16 +2886,86 @@
       b.onclick = function () { $$('.pm-dtab', tb).forEach(function (x) { x.classList.toggle('on', x === b); }); pane.innerHTML = ''; pane.appendChild(panes[t[0]]); };
       tb.appendChild(b);
     });
+    /* the style the form is showing, shared by OK and by "save these settings" */
+    function collect(bad) {
+    var ns = { c: col.value, w: +wd.value, d: +dsh.value };
+    if (fl) { ns.f = fl.checked; ns.fo = Math.max(0, Math.min(0.6, +fo.value / 100)); }
+    if (exl) ns.l = exl.checked; if (exr) ns.r = exr.checked;
+    if (lvIn) { var lv = lvIn.value.split(/[,\s،]+/).filter(Boolean).map(Number); if (!lv.length || lv.length > 24 || lv.some(function (v) { return !isFinite(v) || v < -10 || v > 100; })) { toast(T('stBadLv')); return null; } ns.lv = lv; }
+    if (dv) ns.dv = Math.max(0.5, Math.min(5, +dv.value || 2)); if (rows) ns.rows = Math.max(6, Math.min(80, Math.round(+rows.value || 24)));
+    if (tx) ns.x = String(tx.value).slice(0, 120); if (k === 'emoji' && !P.emoOk(ns.x)) ns.x = '⭐'; if (fs) ns.fs = Math.max(8, Math.min(48, +fs.value || 14)); if (tcol) ns.tc = tcol.value;
+    return ns;
+    }
+    /* the visitor's own saved settings for this tool: pick one to fill the form, save the form under a name,
+       delete one, or mark one as the style new drawings of this tool are born with. */
+    function applyStyle(o) {
+      if (!o) return;
+      if (o.c && /^#[0-9a-f]{6}$/i.test(o.c)) col.value = o.c;
+      if (o.w) wd.value = o.w; if (o.d != null) dsh.value = o.d;
+      if (fl && o.f !== undefined) fl.checked = o.f !== false;
+      if (fo && o.fo != null) fo.value = Math.round(o.fo * 100);
+      if (exl && o.l !== undefined) exl.checked = !!o.l; if (exr && o.r !== undefined) exr.checked = !!o.r;
+      if (lvIn && o.lv && o.lv.length) lvIn.value = o.lv.join(', ');
+      if (dv && o.dv != null) dv.value = o.dv; if (rows && o.rows != null) rows.value = o.rows;
+      if (fs && o.fs != null) fs.value = o.fs; if (tcol && o.tc) tcol.value = o.tc;
+      if (k === 'emoji' && tx && o.x) tx.value = o.x;
+    }
+    var pr = preOf(k), pbar = h('<div class="pm-dpre"></div>'), psel = h('<select class="pm-in"></select>');
+    var pname = h('<input class="pm-in" maxlength="40" hidden>');
+    var pdef = h('<label class="pm-dpdef"><input type="checkbox"><span></span></label>');
+    $('span', pdef).textContent = T('stPreDef'); $('input', pdef).checked = !!pr.def;
+    var pAdd = h('<button type="button" class="pm-btn pm-sm"></button>'), pDel = h('<button type="button" class="pm-btn pm-sm"></button>');
+    pAdd.textContent = T('stPreSave'); pDel.textContent = T('stPreDel');
+    function fillSel() {
+      psel.innerHTML = ''; var o0 = h('<option></option>'); o0.value = ''; o0.textContent = T('stPreNone'); psel.appendChild(o0);
+      pr.list.forEach(function (it, i) { var o = h('<option></option>'); o.value = String(i); o.textContent = it.n; psel.appendChild(o); });
+      pDel.disabled = !pr.list.length;
+    }
+    fillSel();
+    psel.onchange = function () { var it = pr.list[+psel.value]; if (it) applyStyle(it.s); };
+    /* naming happens in the row itself: a modal here would take the settings window down with it */
+    function naming(on) {
+      pname.hidden = !on; psel.hidden = on;
+      pAdd.textContent = on ? T('ok') : T('stPreSave'); pDel.textContent = on ? T('cancel') : T('stPreDel');
+      pDel.disabled = on ? false : !pr.list.length;
+      if (on) { pname.value = (pr.list[+psel.value] || {}).n || ''; pname.placeholder = T('stPreName'); pname.focus(); pname.select(); }
+    }
+    function storePre() {
+      var ns = collect(); if (!ns) return;
+      var nm = pname.value.slice(0, 40).trim(); if (!nm) { pname.focus(); return; }
+      var st2 = preStyle(k, ns), at = -1;
+      pr.list.forEach(function (it, i) { if (it.n === nm) at = i; });
+      if (at >= 0) pr.list[at] = { n: nm, s: st2 }; else { pr.list.push({ n: nm, s: st2 }); at = pr.list.length - 1; }
+      if ($('input', pdef).checked) pr.def = st2;
+      preSave(); naming(false); fillSel(); psel.value = String(at); toast(T('stPreSaved'), 'ok');
+    }
+    pAdd.onclick = function () { if (pname.hidden) naming(true); else storePre(); };
+    pname.onkeydown = function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); storePre(); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); naming(false); }
+    };
+    /* deleting asks in the button itself, for the same reason */
+    var armed = 0, armT = null;
+    pDel.onclick = function () {
+      if (!pname.hidden) { naming(false); return; }
+      var i = +psel.value, it = pr.list[i]; if (!it) return;
+      if (!armed) { armed = 1; pDel.textContent = T('stPreSure'); pDel.classList.add('pri'); armT = setTimeout(function () { armed = 0; pDel.textContent = T('stPreDel'); pDel.classList.remove('pri'); }, 4000); return; }
+      clearTimeout(armT); armed = 0; pDel.classList.remove('pri'); pDel.textContent = T('stPreDel');
+      pr.list.splice(i, 1); preSave(); fillSel(); psel.value = '';
+    };
+    $('input', pdef).onchange = function () {
+      var ns = collect(); if (!ns) { $('input', pdef).checked = !!pr.def; return; }
+      pr.def = $('input', pdef).checked ? preStyle(k, ns) : null; preSave();
+    };
+    pbar.appendChild(pname);
+    pbar.appendChild(psel); pbar.appendChild(pAdd); pbar.appendChild(pDel); pbar.appendChild(pdef);
+    panes.style.insertBefore(pbar, panes.style.firstChild);
     pane.appendChild(panes.style);
     $('[data-x]', f).onclick = closeModal;
     f.onsubmit = function (e) {
       e.preventDefault();
-      var ns = { c: col.value, w: +wd.value, d: +dsh.value }, bad = false, npts = null;
-      if (fl) { ns.f = fl.checked; ns.fo = Math.max(0, Math.min(0.6, +fo.value / 100)); }
-      if (exl) ns.l = exl.checked; if (exr) ns.r = exr.checked;
-      if (lvIn) { var lv = lvIn.value.split(/[,\s،]+/).filter(Boolean).map(Number); if (!lv.length || lv.length > 24 || lv.some(function (v) { return !isFinite(v) || v < -10 || v > 100; })) { toast(T('stBadLv')); return; } ns.lv = lv; }
-      if (dv) ns.dv = Math.max(0.5, Math.min(5, +dv.value || 2)); if (rows) ns.rows = Math.max(6, Math.min(80, Math.round(+rows.value || 24)));
-      if (tx) ns.x = String(tx.value).slice(0, 120); if (k === 'emoji' && !P.emoOk(ns.x)) ns.x = '⭐'; if (fs) ns.fs = Math.max(8, Math.min(48, +fs.value || 14)); if (tcol) ns.tc = tcol.value;
+      var ns = collect(); if (!ns) return;
+      var bad = false, npts = null;
       var hv = TFCATS.filter(function (c) { return !vis[c[0]].checked; }).map(function (c) { return c[0]; }); if (hv.length) ns.hv = hv;
       npts = dd.pts.map(function (p, i) {
         if (!cin[i]) return p;
