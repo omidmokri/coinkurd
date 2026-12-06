@@ -152,6 +152,26 @@ html.ob-nofs-scroll{overflow:hidden}
    cluster; where :has is understood it floats over the plot's corner instead, as on every other chart. */
 .ob-wvbox .ob-ts-top:has(.ob-ts-lgd:empty){position:absolute;top:12px;left:62px;z-index:3;padding:0;width:auto}
 @media (max-width:560px){.ob-wvbox .ob-ts-top:has(.ob-ts-lgd:empty){left:40px;top:10px}}
+/* the treasuries page: the league table under the leader's card */
+/* the treasuries chart is a companion to the table, not the page itself */
+.ob-trbox .ob-ts-w{height:clamp(230px,30vh,330px)}
+#ob.ob-fs .ob-trbox .ob-ts-w{height:clamp(300px,42vh,520px)}
+.ob-trh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 10px}
+.ob-trh h2{margin:0;font-size:1.02rem;font-weight:600;color:#e9e9e4}
+.ob-q{flex:0 1 230px;background:#111110;border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#e9e9e4;font:inherit;font-size:.85rem;padding:7px 11px}
+.ob-q:focus{outline:none;border-color:rgba(247,147,26,.5)}
+.ob-tbw{overflow-x:auto;border:1px solid rgba(255,255,255,.08);border-radius:14px}
+.ob-tb{width:100%;border-collapse:collapse;font-size:.86rem;white-space:nowrap}
+.ob-tb th{position:sticky;top:0;background:#141412;color:#9a9a94;font-weight:500;text-align:start;padding:9px 12px;font-size:.78rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.ob-tb td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.045)}
+.ob-tb tr:last-child td{border-bottom:0}
+.ob-tb tbody tr:hover{background:rgba(255,255,255,.03)}
+.ob-tb .ob-rk{color:#6f6f69;font-family:var(--mono,ui-monospace,monospace);width:1%}
+.ob-tb .ob-co b{display:block;font-weight:600;color:#e9e9e4}
+.ob-tb .ob-co span{display:block;color:#8d8d86;font-size:.76rem;white-space:normal;max-width:30ch}
+.ob-tb .ob-n{font-family:var(--mono,ui-monospace,monospace);text-align:end;direction:ltr}
+.ob-tb .up{color:#22c55e}.ob-tb .dn{color:#ef4444}
+.ob-wait{display:grid;place-items:center;height:100%;min-height:170px;margin:0;padding:18px;color:#8d8d86;font-size:.86rem;text-align:center}
 .ob-wvbox{display:flex;align-items:stretch;gap:0}
 .ob-wvbox .ob-ts{flex:1 1 auto}
 .ob-wvsc{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:46px 8px 30px;font-size:.66rem;color:#a3aed8;letter-spacing:.02em}

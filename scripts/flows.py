@@ -78,6 +78,17 @@ def domstore():
         print("domstore: skipped:", e)
 
 
+def treasury():
+    """public-company bitcoin treasuries, for /charts/treasuries/ (keeps its own daily cadence)"""
+    try:
+        import sys
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import treasury as TR
+        TR.main()
+    except Exception as e:  # noqa: BLE001
+        print("treasury: skipped:", e)
+
+
 def main():
     try:
         prev = json.load(open(OUT, encoding="utf-8"))
@@ -86,6 +97,7 @@ def main():
     if prev.get("updated_at") and NOW - datetime.fromisoformat(prev["updated_at"]) < timedelta(minutes=55) and os.environ.get("FLOWS_FORCE") != "1":
         print("flows not due")
         domstore()                                            # the dominance store keeps its own cadence
+        treasury()
         return
     out = dict(prev)
     out["errors"] = {}
@@ -144,6 +156,7 @@ def main():
           "| dominance pts:", len(out.get("dominance") or []), "| countries:", len(out.get("exchanges") or []),
           "| unmapped:", [r["country"] for r in (out.get("exchanges") or []) if r["lat"] is None][:8], "| errors:", out["errors"])
     domstore()
+    treasury()
 
 
 if __name__ == "__main__":

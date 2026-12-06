@@ -16,7 +16,7 @@ import chrome   # the shared @font-face block (fonts served from this domain)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://entekhab.net"
-V = "46"           # asset version (bump with any change to assets/obs/*)
+V = "47"           # asset version (bump with any change to assets/obs/*)
 LANGS = ("fa", "ckb", "ar", "en")
 HUB_PATH = "charts"
 
@@ -47,6 +47,7 @@ PAGES = [
     ("network", "network", ["chainmath.js", "ts.js", "chain.js"]),
     ("cycle", "bitcoin-cycle", ["chainmath.js", "ts.js", "chain.js"]),
     ("wave", "block-cycle", ["ts.js", "wave.js"]),
+    ("treasury", "treasuries", ["ts.js", "treasury.js"]),
     # the extra on-chain pages: every figure from files the site already collects (assets/obs/xchainmath.js)
     ("thermo", "thermocap", ["chainmath.js", "xchainmath.js", "ts.js", "xchain.js"]),
     ("models", "price-models", ["chainmath.js", "xchainmath.js", "ts.js", "xchain.js"]),
@@ -679,6 +680,64 @@ T.update({
                        "Each of these lines marked only three or four tops and bottoms in the past; that is too few for any statistical conclusion, and each cycle’s peak was lower against the averages than the one before.",
                        "Prices are the daily close in UTC, and the last point is the last closed day. Not financial advice.",
                        "Source: Coin Metrics’ daily price (CC BY-NC licence) since July 2010."])],
+        },
+    },
+    "treasury": {
+        "title": "خزانهٔ بیت‌کوین شرکت‌ها: استراتژی و بقیه | entekhab.net",
+        "desc": "چه کسی بیت‌کوین نگه می‌دارد: موجودی، بهای تمام‌شده، سود و زیان باز و سهم هر شرکت بورسی از کل عرضهٔ بیت‌کوین، با استراتژی (MSTR) در صدر.",
+        "og": "خزانهٔ بیت‌کوین شرکت‌های بورسی",
+        "ld": "Entekhab public company bitcoin treasuries",
+        "kw": ["خزانه بیت کوین", "bitcoin treasury", "MSTR", "استراتژی مایکرواستراتژی", "microstrategy bitcoin", "شرکت های دارنده بیت کوین", "گەنجینەی بیتکۆین", "خزائن بيتكوين"],
+        "h1": {"fa": "خزانهٔ بیت‌کوین شرکت‌ها", "ckb": "گەنجینەی بیتکۆینی کۆمپانیاکان", "ar": "خزائن بيتكوين لدى الشركات", "en": "Company bitcoin treasuries"},
+        "p": {"fa": "استراتژی چقدر بیت‌کوین دارد، چقدر بابتش داده و الان چقدر می‌ارزد — و کنارش، هر شرکت بورسی دیگری که بیت‌کوین نگه می‌دارد",
+              "ckb": "ستراتیجی چەند بیتکۆینی هەیە، چەندی بۆ داوە و ئێستا چەند دەنرخێت — و لەپاڵیدا، هەر کۆمپانیایەکی بۆرسەیی تر کە بیتکۆینی هەیە",
+              "ar": "كم يملك ستراتيجي من بيتكوين، وكم دفع، وكم تساوي اليوم — وإلى جانبه كل شركة مدرجة أخرى تحتفظ ببيتكوين",
+              "en": "How much bitcoin Strategy holds, what it paid, what it is worth now — and beside it every other listed company that holds any"},
+        "about": {
+            "fa": [("ارقام از کجا می‌آید", [
+                "موجودی، بهای تمام‌شده و سهم هر شرکت از عرضه، از فهرست خزانهٔ عمومی CoinGecko خوانده می‌شود که آن را از <b>اظهارنامه‌های رسمی خود شرکت‌ها</b> گردآوری می‌کند.",
+                "قیمت بیت‌کوین از دادهٔ خود این سایت گرفته می‌شود، نه از جای دیگر؛ پس «ارزش امروز» این صفحه با بقیهٔ صفحات سایت یکی است.",
+                "نمودار رشد خزانه‌ها ثبت خود سایت است: روزی یک اندازه‌گیری که از روز ساخت این صفحه نگه داشته می‌شود و هر روز بلندتر می‌شود."]),
+                   ("چطور بخوانیمش", [
+                       "<b>سود/زیان باز</b> فاصلهٔ ارزش امروز تا بهای تمام‌شده است؛ تا وقتی شرکت نفروخته، فقط روی کاغذ است.",
+                       "<b>سهم از عرضه</b> نشان می‌دهد هر شرکت چند درصد از کل بیت‌کوین موجود را در اختیار دارد.",
+                       "جدول پایین هر شرکت بورسی دارندهٔ بیت‌کوین را نشان می‌دهد، نه فقط بزرگ‌ترین را؛ با جستجو و مرتب‌سازی بر اساس موجودی، بهای تمام‌شده یا سود و زیان."]),
+                   ("چه چیزی اینجا نیست", [
+                       "بدهی، سهام ممتاز و تعداد سهام شرکت‌ها در هیچ منبع رایگانی نیست، پس نسبت‌هایی مثل mNAV و اهرم در این صفحه نمی‌آید؛ چیزی که اینجاست، قابل‌راستی‌آزمایی است.",
+                       "این صفحه ارزیابی حسابرسی‌شده نیست و توصیهٔ مالی هم نیست."])],
+            "ckb": [("ژمارەکان لە کوێوە دێن", [
+                "بڕی هەڵگیراو، تێچوو و بەشی هەر کۆمپانیایەک لە دابینکراو، لە لیستی گەنجینەی گشتیی CoinGecko دەخوێنرێتەوە کە لە <b>ڕاگەیاندنە فەرمییەکانی خودی کۆمپانیاکان</b> کۆی دەکاتەوە.",
+                "نرخی بیتکۆین لە داتای هەمین سایتەوە وەردەگیرێت، نەک لە شوێنێکی تر.",
+                "نەخشەی گەشەی گەنجینەکان تۆماری خودی سایتە: ڕۆژی یەک پێوانە، لە ڕۆژی دروستبوونی ئەم پەڕەیەوە."]),
+                    ("چۆن بیخوێنینەوە", [
+                        "<b>قازانج/زیانی کراوە</b> جیاوازیی بەهای ئەمڕۆ و تێچووە؛ تا کۆمپانیا نەیفرۆشێت، تەنها لەسەر کاغەزە.",
+                        "<b>بەش لە دابینکراو</b> پیشان دەدات هەر کۆمپانیایەک چەند لە سەدی هەموو بیتکۆینی هەبوو لە دەستیدایە.",
+                        "خشتەی خوارەوە هەموو کۆمپانیایەکی بۆرسەیی خاوەن بیتکۆین پیشان دەدات، نەک تەنها گەورەترینیان."]),
+                    ("چی لێرە نییە", [
+                        "قەرز، پشکی تایبەت و ژمارەی پشکەکان لە هیچ سەرچاوەیەکی خۆڕایی نین، بۆیە ڕێژەکانی وەک mNAV لێرە نایەن.",
+                        "ئەم پەڕەیە هەڵسەنگاندنی پشکنینکراو نییە و ئامۆژگاریی دارایی نییە."])],
+            "ar": [("من أين تأتي الأرقام", [
+                "الكميات والكلفة وحصة كل شركة من المعروض تُقرأ من قائمة خزائن CoinGecko العامة، وهي مجموعة من <b>إفصاحات الشركات الرسمية نفسها</b>.",
+                "سعر بيتكوين يُؤخذ من بيانات هذا الموقع نفسه، لا من مكان آخر.",
+                "رسم نمو الخزائن سجلّ الموقع نفسه: قياس واحد في اليوم منذ يوم إنشاء الصفحة."]),
+                   ("كيف يُقرأ", [
+                       "<b>الربح/الخسارة المفتوحة</b> هي الفرق بين قيمة اليوم والكلفة؛ وتبقى على الورق ما لم تبع الشركة.",
+                       "<b>الحصة من المعروض</b> تبيّن نسبة ما تملكه كل شركة من كل بيتكوين موجود.",
+                       "الجدول في الأسفل يعرض كل شركة مدرجة تحتفظ ببيتكوين، لا الأكبر وحدها."]),
+                   ("ما ليس هنا", [
+                       "الدين والأسهم الممتازة وعدد الأسهم ليست في أي مصدر مجاني، لذلك لا تظهر نسب مثل mNAV هنا.",
+                       "هذه الصفحة ليست تقييمًا مدققًا ولا نصيحة مالية."])],
+            "en": [("Where the figures come from", [
+                "The holdings, what each company paid and its share of supply are read from CoinGecko's public treasury list, which collects them from the <b>companies' own filings</b>.",
+                "The price of bitcoin is taken from this site's own data, so \"worth today\" here agrees with every other page on the site.",
+                "The growth chart is the site's own record: one reading a day, kept from the day this page was built, and longer every day."]),
+                   ("How to read it", [
+                       "<b>Open profit or loss</b> is the distance between today's value and what was paid; until a company sells, it is on paper only.",
+                       "<b>Of supply</b> is the share of all the bitcoin there is that one company holds.",
+                       "The table shows every listed company that holds bitcoin, not only the largest, and sorts by holding, by cost or by profit."]),
+                   ("What is not here", [
+                       "Debt, preferred stock and share counts are in no free source, so ratios such as mNAV and leverage are left out; what is here can be checked.",
+                       "This page is not an audited valuation and is not financial advice."])],
         },
     },
     "wave": {
@@ -2053,6 +2112,12 @@ HUB = {
              {"fa": "شاخص موج بلاکی", "ckb": "پێوەری شەپۆلی بلۆکی", "ar": "مؤشر موجة الكتل", "en": "Block-cycle wave index"},
              {"fa": "جایگاه امروز در چرخهٔ ۲۱۰٬۰۰۰ بلاکی هاوینگ، فقط از ارتفاع بلاک", "ckb": "شوێنی ئەمڕۆ لە خولی ٢١٠٬٠٠٠ بلۆکی هاوینگ، تەنها لە بەرزی بلۆک",
               "ar": "موضع اليوم في دورة الهالفينغ البالغة ٢١٠٬٠٠٠ كتلة، من ارتفاع الكتلة وحده", "en": "Where today sits in the 210,000-block halving cycle, from the block height alone"}),
+            ("/charts/treasuries/", True,
+             {"fa": "خزانهٔ بیت‌کوین شرکت‌ها", "ckb": "گەنجینەی بیتکۆینی کۆمپانیاکان", "ar": "خزائن بيتكوين لدى الشركات", "en": "Company bitcoin treasuries"},
+             {"fa": "موجودی، بهای تمام‌شده و سود و زیان هر شرکت بورسی دارندهٔ بیت‌کوین، با استراتژی در صدر",
+              "ckb": "بڕ، تێچوو و قازانج/زیانی هەر کۆمپانیایەکی بۆرسەیی خاوەن بیتکۆین، بە ستراتیجی لە سەرەوە",
+              "ar": "الكميات والكلفة والربح لكل شركة مدرجة تحتفظ ببيتكوين، وستراتيجي في المقدمة",
+              "en": "What each listed company holds, paid and is up or down on, with Strategy at the top"}),
             ("/regime/", False,
              {"fa": "رادار رژیم بازار", "ckb": "ڕاداری دۆخی بازاڕ", "ar": "رادار نظام السوق", "en": "Market-regime radar"},
              {"fa": "احتمال صعودی، نزولی، خنثی یا پرنوسان بودن بازار", "ckb": "ئەگەری بەرزبوونەوە، دابەزین، مامناوەند یان هەڵاوسان",
@@ -2153,6 +2218,7 @@ DOOR = {
     "pools": ("iris", "#ffb020", ("آتشفشان‌های آیو", "گڕکانەکانی ئایۆ", "براكين آيو", "The volcanoes of Io")),
     "cycle": ("hatch", "#ffcf6b", ("فرود به تایتان", "دابەزین بۆ تایتان", "الهبوط إلى تيتان", "Down to Titan")),
     "wave": ("quad", "#d8b8c8", ("آبفشان‌های تریتون", "کانیاوە گەرمەکانی تریتۆن", "نوافير تريتون", "The geysers of Triton")),
+    "treasury": ("h", "#f2d08a", ("گنبدهای یخی انسلادوس", "گومبەزە سەهۆڵاوییەکانی ئینسێلادوس", "قباب إنسيلادوس الجليدية", "The ice domes of Enceladus")),
     "compass": ("diag", "#9b7bff", ("سکوت سیاه‌چاله", "بێدەنگیی کونە ڕەشەکە", "صمت الثقب الأسود", "Black hole silence")),
     "rotation": ("h", "#c8e4ff", ("دنباله‌دار از کنار زمین", "کلکدار بە لای زەویدا", "مذنّب يمرّ بالأرض", "A comet passes Earth")),
     "score": ("v", "#5ef2d6", ("فرود روی مریخ", "نیشتنەوە لەسەر مەریخ", "الهبوط على المريخ", "Landing on Mars")),

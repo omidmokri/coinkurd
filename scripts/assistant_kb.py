@@ -52,6 +52,7 @@ FEATURES = [
     ("/charts/volume-profile/", ["obs"], None),
     ("/charts/bitcoin-cycle/", ["obs", "cycle"], None),
     ("/charts/block-cycle/", ["obs", "cycle"], None),
+    ("/charts/treasuries/", ["obs"], None),
     ("/charts/thermocap/", ["obs", "cycle"], None),
     ("/charts/price-models/", ["obs", "cycle"], None),
     ("/charts/capital-flow/", ["obs", "cycle"], None),
