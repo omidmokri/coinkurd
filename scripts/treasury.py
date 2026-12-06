@@ -45,9 +45,13 @@ def price():
 
 
 def sym_of(c):
-    """NASDAQ:MSTR -> MSTR;  a company without a ticker keeps its name"""
+    """NASDAQ:MSTR -> MSTR, MSTR.US -> MSTR;  a company without a ticker keeps its name"""
     s = str(c.get("symbol") or "").strip()
     s = s.split(":")[-1].strip().upper()
+    if "." in s:                                   # CoinGecko also sends MSTR.US / 3350.JP
+        head, tail = s.rsplit(".", 1)
+        if head and tail.isalpha() and len(tail) <= 3:
+            s = head
     return s or str(c.get("name") or "")[:12].upper()
 
 
