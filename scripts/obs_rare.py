@@ -1337,8 +1337,9 @@ def main():
     if os.environ.get("OBS_RARE_FORCE"):
         try:
             import obs_dormant
-            print("\n--- dormant-coin catalogue probe ---")
-            obs_dormant.probe()
+            print("\n--- dormant coins ---")
+            os.environ["OBS_DORMANT_FORCE"] = "1"
+            obs_dormant.main()
         except Exception as e:  # noqa: BLE001
             print("  dormant probe failed:", e)
 
