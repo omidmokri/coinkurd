@@ -66,7 +66,9 @@ BANDS = [
 # suffixes tried in order for each cohort; the first that answers is used and recorded
 COUNT_SUFFIX = ["_spent_utxo_count_sum_24h", "_spent_utxo_count"]
 BTC_SUFFIX = ["_spent_supply_sum_24h", "_sent_sum_24h", "_spent_supply", "_sent"]
-USD_SUFFIX = ["_spent_value_sum_24h", "_value_destroyed_sum_24h"]
+# BRK's "_value_destroyed_" is NOT the dollars that moved (95 fifteen-year-old outputs came back as $1,394),
+# so no dollar figure is published until the catalogue says what that series actually measures.
+USD_SUFFIX = []
 
 L = {
     "fa": {
@@ -166,8 +168,7 @@ def align(parts, n):
 
 def probe():
     """Print what the source offers, so cohort names are read from it rather than guessed. Writes nothing."""
-    for q in ["coindays destroyed", "spent output age", "utxo age sent", "spent supply",
-              "sent sum 24h", "destroyed sum 24h"]:
+    for q in ["spent supply", "age sent", "supply sum 24h", "value destroyed", "spent value", "age_over_15y"]:
         print(f"\n=== search: {q}")
         try:
             j = get(f"{BRK}/series/search", {"q": q})
@@ -179,7 +180,9 @@ def probe():
             items = list(items.keys())
         print(f"   {len(items)} hits")
         for it in items[:40]:
-            print("   -", it if isinstance(it, str) else (it.get("name") or it.get("id") or ""))
+            name = it if isinstance(it, str) else (it.get("name") or it.get("id") or "")
+            desc = "" if isinstance(it, str) else (it.get("description") or it.get("title") or "")
+            print(f"   - {name}   {desc[:90]}")
 
 
 def due():

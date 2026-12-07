@@ -1340,6 +1340,8 @@ def main():
             print("\n--- dormant coins ---")
             os.environ["OBS_DORMANT_FORCE"] = "1"
             obs_dormant.main()
+            print("\n--- amount-series catalogue probe ---")
+            obs_dormant.probe()
         except Exception as e:  # noqa: BLE001
             print("  dormant probe failed:", e)
 
