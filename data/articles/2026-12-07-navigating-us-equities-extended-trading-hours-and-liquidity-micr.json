@@ -1,0 +1,784 @@
+{
+ "slug": "2026-12-07-navigating-us-equities-extended-trading-hours-and-liquidity-micr",
+ "date": "2026-12-07",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-07T09:18:08+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX",
+  "NVDA",
+  "AAPL",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-04",
+   "close": 7297.07,
+   "chg_1d": -1.47,
+   "chg_1w": -0.01,
+   "chg_1m": -5.09,
+   "chg_1y": 6.53,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-04",
+   "close": 26895.39,
+   "chg_1d": -2.59,
+   "chg_1w": 0.63,
+   "chg_1m": -5.42,
+   "chg_1y": 5.03,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "AAPL",
+   "name": "Apple",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-04",
+   "close": 345.87,
+   "chg_1d": -0.28,
+   "chg_1w": -3.53,
+   "chg_1m": -1.04,
+   "chg_1y": 21.72,
+   "source": "Apple · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/AAPL/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-04",
+   "close": 138.81,
+   "chg_1d": -7.81,
+   "chg_1w": -7.76,
+   "chg_1m": -30.64,
+   "chg_1y": -22.71,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-04",
+   "close": 21.67,
+   "chg_1d": 17.39,
+   "chg_1w": -8.99,
+   "chg_1m": -23.1,
+   "chg_1y": 30.07,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     1,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     14
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [
+     9
+    ]
+   ],
+   [
+    [],
+    [
+     3
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     17
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    10
+   ],
+   [
+    14
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "100000 × 1 ÷ 100",
+      "result": "1000.00",
+      "given": {
+       "hypothetical account (USD)": 100000.0,
+       "risk per trade (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "21.67 ÷ 20.0",
+      "result": "1.0835",
+      "given": {
+       "baseline VIX": 20.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Navigating US Equities Extended Trading Hours and Liquidity Microstructure",
+   "dek": "Learn how continuous equity market sessions alter overnight price discovery, spread risk, and execution strategies for professional participants.",
+   "sections": [
+    {
+     "h": "Context: Wall Street Goes 23/5 Amid Heightened Volatility",
+     "t": [
+      "On December 7, 2026, United States stock exchanges officially launched 23-hour continuous trading, marking a profound structural shift for global capital markets. Historically confined to traditional daytime sessions, major exchanges introduced an overnight session operating from 9 p.m. to 4 a.m. Eastern Time, with a one-hour daily closure for operational processing.",
+      "This market evolution arrives during a period of acute market turbulence. The Volatility Index closed at 21.67 points, representing a single-day increase of 17.39 percent, underscoring heightened anxiety across asset classes as extended sessions commenced.",
+      "Major equity indices reflect this underlying fragility. The S&P 500 closed at 7297.07 points, down 1.47 percent over the prior session, while the technology-heavy Nasdaq 100 experienced a sharper contraction, closing at 26895.39 points with a 2.59 percent single-day decline.",
+      "Mega-cap equities have faced extreme price adjustments. Nvidia shares fell significantly, recording a daily decline of 7.81 percent to close at 138.81 USD, accompanied by widespread volatility in high-profile initial public offerings, such as Anthropic shares falling over 2 percent as extended trading began.",
+      "Macroeconomic expectations further compound these movements. Federal Reserve rate projections, tracked via prediction markets, price the fed funds target range at 3.75 to 4.0 percent, with market-implied odds for a 25 basis point hike at the upcoming December 9 meeting standing at 96.5 percent, and a 1.5 percent probability of a hold."
+     ]
+    },
+    {
+     "h": "The Microstructure of Extended Hours: Liquidity Fragmentation and Adverse Selection",
+     "t": [
+      "U.S. stock exchanges extend trading across time zones. High-frequency participants facilitate price efficiency, though their liquidity supplying orders are adversely selected.",
+      "Adverse selection occurs when trade quality or information is observed by only one side, and liquidity supplying orders can be adversely selected.",
+      "Academic research examining transaction costs demonstrates that bid-ask spreads are cyclical, especially during periods of market turmoil. Investors have warned that extended trading adds volatility and low liquidity at off hours.",
+      "Empirical work analyzing financial transaction taxes shows that lower trading volume reduces liquidity and in turn market quality, alongside a shift in security holdings from short-term to long-term investors."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: The Overnight Return Anomaly and Off-Peak Price Discovery",
+     "t": [
+      "Academic literature highlights the persistent nature of overnight returns and their unique risk premiums. Research on continuous versus discontinuous betas by empirical finance scholars demonstrates that discontinuous overnight price moves carry significant risk premiums that ordinary daytime betas fail to capture.",
+      "Additional studies examining intraday return patterns reveal that short-term price reversals are frequently driven by temporary liquidity imbalances and bid-ask bounces that last less than an hour. Understanding these dynamics is essential for traders evaluating whether an overnight price gap represents fundamental value or a transient liquidity artifact.",
+      "In treasury markets, pre-announcement liquidity shocks—measured through changes in the bid-ask spread and market depth—possess significant predictive power for price jumps, even after controlling for information shocks."
+     ]
+    },
+    {
+     "h": "Strategic Execution Framework: Slippage Control, Iceberg Orders, and Spread Limits",
+     "t": [
+      "To navigate extended trading hours without succumbing to adverse selection and excessive slippage, professional participants must adopt specialized execution protocols.",
+      "Traders should enforce strict spread limits and utilize conditional order types. Setting maximum allowable spread parameters ensures that automated routing systems do not execute trades when liquidity providers widen their quotes beyond acceptable thresholds.",
+      "Deploying iceberg orders allows large institutional or professional participants to conceal their full order size, breaking execution into smaller increments to minimize market footprint and avoid signaling intentions to predatory algorithms.",
+      "Order book imbalances are correlated with public information and the direction of high-frequency trading."
+     ]
+    },
+    {
+     "h": "Worked Example: Navigating an Extended-Hours Trade on NVDA and NDX Today",
+     "t": [
+      "Given a hypothetical risk allocation of 1 percent of the account, we determine the maximum capital allocation allowed for a single position.",
+      "Next, we evaluate the asset's volatility scaling. With the Volatility Index closing at 21.67 points, the baseline volatility adjustment factor relative to a normalized historical VIX level of 20.0 is calculated as: 21.67 / 20.0 = 1.0835."
+     ]
+    },
+    {
+     "h": "Key Risks and Operational Mistakes to Avoid in 23-Hour Markets",
+     "t": [
+      "One major mistake is treating overnight liquidity as equivalent to regular daytime liquidity, leading to oversized limit orders that get executed at adverse prices.",
+      "Another frequent error is ignoring the widened bid-ask spreads characteristic of off-peak hours, which instantly consumes a significant portion of potential trade profitability upon entry.",
+      "Traders must guard against over-interpreting price swings. As highlighted by currency microstructure studies, short-term volatility often stems from sampling heterogeneous dealer decisions rather than public news releases."
+     ]
+    }
+   ],
+   "checklist": [
+    "Verify that maximum spread limits are configured on all execution terminals before placing orders during overnight sessions.",
+    "Monitor order book depth and liquidity fragmentation metrics across alternative trading systems and exchanges.",
+    "Scale position sizes downward during periods of elevated VIX readings to account for heightened off-peak volatility.",
+    "Separate routine overnight price noise from genuine liquidity-driven trend shifts using short-term order flow imbalance indicators."
+   ],
+   "mistakes": [
+    "Submitting unconstrained market orders during off-peak hours, which results in catastrophic slippage due to wide bid-ask spreads.",
+    "Assuming that megacap tech liquidity remains constant between the daytime session and the newly established overnight session.",
+    "Failing to account for impending macroeconomic catalysts, such as central bank rate decisions, when holding positions through overnight transitions."
+   ],
+   "terms": [
+    [
+     "Adverse Selection",
+     "A situation where lower-quality products or services are disproportionately offered for trade because quality can only be observed by one side."
+    ],
+    [
+     "Overnight Return Anomaly",
+     "Asset returns accumulated overnight entail significant risk premiums, unlike intraday continuous returns."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "راهنمای معامله در ساعات معاملات گسترده سهام آمریکا و میکروساختار نقدشوندگی",
+   "dek": "بیاموزید که چگونه جلسات معاملاتی پیوسته بازار سهام، کشف قیمت شبانه، ریسک اسپرد و استراتژی‌های اجرای سفارش را برای فعالان حرفه‌ای تغییر می‌دهد.",
+   "sections": [
+    {
+     "h": "بستر موضوع: فعالیت ۲۳/۵ وال‌استریت در میان جهش نوسانات",
+     "t": [
+      "در تاریخ 7 دسامبر 2026، بورس‌های سهام ایالات متحده به طور رسمی معاملات پیوسته 23 ساعته را آغاز کردند که نشان‌دهنده یک تغییر ساختاری عمیق برای بازارهای جهانی سرمایه است. بورس‌های بزرگ که به طور تاریخی به جلسات روزانه سنتی محدود بودند، یک جلسه شبانه از ساعت 9 شب تا 4 صبح به وقت شرقی را معرفی کردند که با یک تعطیلی روزانه یک‌ساعته برای پردازش‌های عملیاتی همراه است.",
+      "این تکامل بازار در دوره‌ای از تلاطم شدید بازار رخ می‌دهد. شاخص نوسانات (VIX) در 21.67 واحد بسته شد که نشان‌دهنده افزایش 17.39 درصدی در یک روز است و بر نگرانی‌های فزاینده در تمام دسته‌های دارایی هم‌زمان با آغاز جلسات گسترده تأکید می‌کند.",
+      "شاخص‌های اصلی سهام بازتاب‌دهنده این شکنندگی زیرساختی هستند. شاخص S&P 500 در 7297.07 واحد بسته شد که 1.47 درصد نسبت به جلسه قبل کاهش داشت، در حالی که شاخص فناوری‌محور Nasdaq 100 افت شدیدتری را تجربه کرد و با 2.59 درصد کاهش روزانه در 26895.39 واحد بسته شد.",
+      "سهام شرکت‌های با ارزش بازار بسیار بالا (Mega-cap) با تعدیل قیمت شدیدی مواجه شده‌اند. سهام Nvidia افت چشمگیری داشت و با کاهش روزانه 7.81 درصدی در 138.81 USD بسته شد؛ این رویداد با نوسانات گسترده در عرضه اولیه‌های سرشناس همراه بود، به طوری که سهام Anthropic با شروع معاملات گسترده بیش از 2 درصد افت کرد.",
+      "انتظارات کلان اقتصادی این تحرکات را تشدید می‌کند. پیش‌بینی‌های نرخ بهره فدرال رزرو که از طریق بازارهای پیش‌بینی پیگیری می‌شوند، محدوده هدف نرخ بهره را بین 3.75 تا 4.0 درصد قیمت‌گذاری می‌کنند، در حالی که احتمالات ضمنی بازار برای افزایش 25 نقطه پایه‌ای نرخ بهره در نشست آتی 9 دسامبر روی 96.5 درصد قرار دارد و احتمال ثبات نرخ 1.5 درصد است."
+     ]
+    },
+    {
+     "h": "میکروساختار ساعات معاملات گسترده: پراکندگی نقدشوندگی و کژگزینی",
+     "t": [
+      "بورس‌های سهام ایالات متحده معاملات را در طول مناطق زمانی مختلف گسترش می‌دهند. معامله‌گران بسامدبالا کارایی قیمت را تسهیل می‌کنند، اگرچه سفارش‌های تأمین‌کننده نقدشوندگی آن‌ها دچار کژگزینی می‌شوند.",
+      "کژگزینی زمانی رخ می‌دهد که کیفیت معامله یا اطلاعات فقط توسط یک طرف معامله مشاهده شود، و سفارش‌های تأمین‌کننده نقدشوندگی می‌توانند تحت تاثیر کژگزینی قرار گیرند.",
+      "پژوهش‌های دانشگاهی که هزینه‌های معاملاتی را بررسی می‌کنند نشان می‌دهند که اسپرد پیشنهادی خرید و فروش (Bid-Ask Spread) چرخه‌ای است، به ویژه در دوره‌های تلاطم بازار. سرمایه‌گذاران هشدار داده‌اند که معاملات گسترده باعث افزایش نوسانات و کاهش نقدشوندگی در ساعات غیرپیک می‌شود.",
+      "مطالعات تجربی که مالیات بر معاملات مالی را تحلیل می‌کنند نشان می‌دهند که حجم معاملات پایین‌تر، نقدشوندگی و به تبع آن کیفیت بازار را کاهش می‌دهد و هم‌زمان باعث تغییر ساختار دارایی‌ها از سرمایه‌گذاران کوتاه‌مدت به بلندمدت می‌شود."
+     ]
+    },
+    {
+     "h": "شواهد تجربی: آنومالی بازده شبانه و کشف قیمت در ساعات غیرپیک",
+     "t": [
+      "ادبیات دانشگاهی بر پایداری بازده‌های شبانه و پاداش ریسک منحصربه‌فرد آن‌ها تأکید می‌کند. پژوهش‌های محققان مالی تجربی در مورد بتاهای پیوسته در برابر ناپیوسته نشان می‌دهد که تحرکات ناپیوسته قیمت در طول شب، پاداش ریسک قابل‌توجهی به همراه دارد که بتاهای معمولی روزانه قادر به ثبت آن نیستند.",
+      "مطالعات تکمیلی که الگوهای بازده میان‌روزی را بررسی می‌کنند نشان می‌دهند که برگشت‌های کوتاه‌مدت قیمت اغلب ناشی از عدم تعادل موقت نقدشوندگی و نوسانات اسپرد خرید و فروش است که کمتر از یک ساعت دوام دارند. درک این دینامیک‌ها برای معامله‌گرانی که ارزیابی می‌کنند آیا شکاف قیمتی (Gap) شبانه نشان‌دهنده ارزش بنیادی است یا یک عارضه نقدشوندگی زودگذر، ضروری است.",
+      "در بازارهای اوراق قرضه خزانه‌داری، شوک‌های نقدشوندگی پیش از اعلام اخبار — که از طریق تغییرات در اسپرد خرید و فروش و عمق بازار اندازه‌گیری می‌شوند — حتی پس از کنترل شوک‌های اطلاعاتی، قدرت پیش‌بینی‌کنندگی قابل‌توجهی برای جهش‌های قیمتی دارند."
+     ]
+    },
+    {
+     "h": "چارچوب اجرای استراتژیک: کنترل لغزش قیمت، سفارش‌های کوه یخ و محدودیت‌های اسپرد",
+     "t": [
+      "برای معامله در ساعات گسترده بدون تسلیم شدن در برابر کژگزینی و لغزش قیمت (Slippage) مفرط، فعالان حرفه‌ای باید پروتکل‌های اجرای تخصصی را به کار گیرند.",
+      "معامله‌گران باید حدود سخت‌گیرانه‌ای برای اسپرد اعمال کرده و از انواع سفارش‌های شرطی استفاده کنند. تنظیم پارامترهای حداکثر اسپرد مجاز تضمین می‌کند که سیستم‌های هدایت خودکار سفارش، در صورت گسترش مظنه‌ها توسط تأمین‌کنندگان نقدشوندگی به فراتر از آستانه‌های قابل قبول، معامله‌ای را اجرا نکنند.",
+      "استفاده از سفارش‌های کوه یخ (Iceberg Orders) به فعالان بزرگ نهادی یا حرفه‌ای اجازه می‌دهد تا حجم کامل سفارش خود را پنهان کنند و اجرا را به بخش‌های کوچک‌تر تقسیم کنند تا اثر بازاری خود را به حداقل رسانده و از ارسال سیگنال به الگوریتم‌های مهاجم جلوگیری کنند.",
+      "عدم تعادل در دفتر سفارشات (Order Book) با اطلاعات عمومی و جهت معاملات بسامدبالا همبستگی دارد."
+     ]
+    },
+    {
+     "h": "نمونه عملی: مدیریت یک معامله در ساعات گسترده روی NVDA و NDX در امروز",
+     "t": [
+      "با فرض تخصیص ریسک فرضی 1 درصد از حساب، حداکثر سرمایه مجاز برای یک موقعیت معاملاتی منفرد را تعیین می‌کنیم.",
+      "سپس، مقیاس‌پذیری نوسانات دارایی را ارزیابی می‌کنیم. با توجه به بسته‌شدن شاخص نوسانات در 21.67 واحد، ضریب تعدیل نوسان پایه نسبت به سطح نرمال‌شده تاریخی VIX یعنی 20.0 به صورت زیر محاسبه می‌شود: 21.67 / 20.0 = 1.0835."
+     ]
+    },
+    {
+     "h": "ریسک‌های کلیدی و اشتباهات عملیاتی که باید در بازارهای ۲۳ ساعته از آن‌ها پرهیز کرد",
+     "t": [
+      "یک اشتباه بزرگ، یکسان فرض کردن نقدشوندگی شبانه با نقدشوندگی روزانه است که منجر به ثبت سفارش‌های لیمیت حجیمی می‌شود که در قیمت‌های نامطلوب اجرا می‌شوند.",
+      "اشتباه رایج دیگر، نادیده گرفتن عریض شدن اسپرد پیشنهادی خرید و فروش است که از ویژگی‌های ساعات غیرپیک است و بلافاصله بخش زیادی از سودآوری بالقوه معامله را در بدو ورود از بین می‌برد.",
+      "معامله‌گران باید از تفسیر بیش از حد نوسانات قیمتی خودداری کنند. همان‌طور که مطالعات میکروساختار ارزها نشان می‌دهد، نوسانات کوتاه‌مدت اغلب ناشی از نمونه‌گیری از تصمیمات ناهمگن معامله‌گران (Dealers) است تا انتشار اخبار عمومی."
+     ]
+    }
+   ],
+   "checklist": [
+    "پیش از ثبت سفارش در جلسات شبانه، بررسی کنید که حدود حداکثر اسپرد روی تمام ترمینال‌های معاملاتی پیکربندی شده باشند.",
+    "عمق دفتر سفارشات و شاخص‌های پراکندگی نقدشوندگی را در سیستم‌های معاملاتی جایگزین (ATS) و بورس‌ها زیر نظر داشته باشید.",
+    "حجم موقعیت‌ها را در دوره‌های بالا بودن شاخص VIX کاهش دهید تا نوسانات شدید ساعات غیرپیک جبران شود.",
+    "سرودصداهای قیمتی معمول شبانه را از تغییرات روند واقعیِ ناشی از نقدشوندگی، با استفاده از شاخص‌های عدم تعادل جریان سفارشات کوتاه‌مدت تفکیک کنید."
+   ],
+   "mistakes": [
+    "ارسال سفارش‌های مارکت بدون محدودیت در ساعات غیرپیک که به دلیل اسپرد عریض خرید و فروش، منجر به لغزش قیمتی فاجعه‌بار می‌شود.",
+    "فرض اینکه نقدشوندگی سهام فناوری با ارزش بازار بالا در فاصله بین جلسه روزانه و جلسه شبانه تازه تأسیس‌شده، ثابت باقی می‌ماند.",
+    "عدم در نظر گرفتن محرک‌های کلان اقتصادی قریب‌الوقوع، مانند تصمیمات نرخ بهره بانک مرکزی، هنگام نگهداری موقعیت‌ها در طول انتقال به ساعات شبانه."
+   ],
+   "terms": [
+    [
+     "Adverse Selection",
+     "وضعیتی که در آن کالاها یا خدمات با کیفیت پایین‌تر به طور نامتناسبی برای معامله عرضه می‌شوند، زیرا کیفیت فقط توسط یک طرف معامله قابل مشاهده است."
+    ],
+    [
+     "Overnight Return Anomaly",
+     "بازده دارایی‌های انباشته‌شده در طول شب، بر خلاف بازده‌های پیوسته میان‌روزی، مستلزم پاداش ریسک قابل‌توجهی است."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێنمایی مامەڵەکردن لە کاتژمێرە درێژکراوەکانی پشکەکانی ئەمریکا و مایکرۆستڕەکتۆری نەقدیینە",
+   "dek": "فێربە چۆن دانیشتنە بەردەوامەکانی بازاڕی پشکەکان دۆزینەوەی نرخی شەوانە، مەترسیی سپڕێد، و ستراتیژییەکانی جێبەجێکردن بۆ بەشداربووانی پیشەگەر دەگۆڕن.",
+   "sections": [
+    {
+     "h": "سیاق: واڵ ستریت دەبێتە ٢٣/٥ لە ناوەڕاستی توندبوونی ناجێگیریدا",
+     "t": [
+      "لە ٧ی دیسەمبەری ٢٠٢٦، بورسەکانی ویلایەتە یەکگرتووەکانی ئەمریکا بە فەرمی دەستیان بە مامەڵەکردنی بەردەوامی ٢٣ کاتژمێری کرد، کە وەرچەرخانێکی پێکهاتەیی قووڵە بۆ بازاڕەکانی سەرمایەی جیهانی. بورسە سەرەکییەکان، کە مێژووانە سنووردار بوون بە دانیشتنە نەریتییەکانی ڕۆژانە، دانیشتنێکی شەوانەیان ناساند کە لە کاتژمێر ٩ی شەو تا ٤ی بەبەیانی بە کاتی ڕۆژهەڵات کاردەکات، بە داخرانێکی ڕۆژانەی یەک کاتژمێری بۆ پڕۆسەی کارگێڕی.",
+      "ئەم پێشكەوتنەی بازاڕ لە سەردەمێکی توندوتیژی ناجێگیریی بازاڕدا دێت. پێنوێنی ناجێگیری (Volatility Index) لە 21.67 خاڵدا داخرت، کە زیادبوونێکی یەک ڕۆژەی بە ڕێژەی 17.39 درصد نیشان دەدات، ئەمەش جەخت لەسەر نیگەرانییە بەرزەکان لەنێوان پۆلەکانی دارایی دەکاتەوە لەگەڵ دەستپێکردنی دانیشتنە درێژکراوەکان.",
+      "پێنوێنە سەرەکییەکانی پشکەکان ڕەنگدانەوەی ئەم لاوازییە بنەڕەتییەن. پێنوێنی S&P 500 لە 7297.07 خاڵدا داخرا، کە بە ڕێژەی 1.47 درصد بەراورد بە دانیشتنی پێشوو دابەزیوە، لەکاتێکدا پێنوێنی Nasdaq 100ی تایبەت بە تەکنەلۆجیا تووشی دابەزینێکی توندتر بووەوە، لە 26895.39 خاڵدا داخرا بە دابەزینی 2.59 درصد لە یەک ڕۆژدا.",
+      "پشکە زۆر گەورەکان (Mega-cap) ڕووبەڕووی ڕێکخستنی نرخی زۆر توند بوونەتەوە. پشکەکانی Nvidia بە شێوەیەکی بەرچاو دابەزین، دابەزینی ڕۆژانەی 7.81 درصدیان تۆمارکرد و لە 138.81 USD داخراون، لەگەڵ ناجێگیرییەکی بەربڵاو لە پێشکەشکردنە گشتییە سەرەتاییە بەرچاوەکاندا، وەک پشکەکانی Anthropic کە زیاتر لە 2 درصد دابەزین لەگەڵ دەستپێکردنی مامەڵە درێژکراوەکاندا.",
+      "چاوەڕوانییە ماکرۆئابوورییەکان زیاتر ئەم جووڵانە ئاڵۆزتر دەکەن. پێشبینییەکانی ڕێژەی سوودی فیدراڵ ڕەزەرف، کە لە ڕێگەی بازاڕەکانی پێشبینییەوە بەدواداچوونیان بۆ دەکرێت، مەودای ئامانجی فەندەکانی فیدراڵی لە 3.75 تا 4.0 درصد دیاری دەکەن، لەگەڵ ئەگەری ئاماژەپێکراوی بازاڕ بۆ بەرزکردنەوەی 25 خاڵی بنەڕەتی (basis point) لە کۆبوونەوەی داهاتووی ٩ی دیسەمبەردا لە 96.5 درصد، و ئەگەری 1.5 درصد بۆ هێشتنەوەی وەک خۆی."
+     ]
+    },
+    {
+     "h": "مایکرۆستڕەکتۆری کاتژمێرە درێژکراوەکان: پارچەپارچەبوونی نەقدیینە و هەڵبژاردنی پێچەوانە",
+     "t": [
+      "بورسەکانی پشکی ئەمریکا مامەڵەکردن لە سەرانسەری ناوچەکانی کاتدا درێژ دەکەنەوە. بەشداربووانی فرێکوێنسی بەرز (High-frequency) کارایی نرخ ئاسان دەکەن، ئەگەرچی داواکارییە دابینکەرەکانی نەقدیینەیان رووبەڕووی هەڵبژاردنی پێچەوانە (adverse selection) دەبنەوە.",
+      "هەڵبژاردنی پێچەوانە کاتێک ڕووئەدات کە کوالێتی مامەڵە یان زانیاری تەنها لەلایەن یەک لایەنەوە دەبینرێت، و داواکارییە دابینکەرەکانی نەقدیینە دەکرێت ڕووبەڕووی هەڵبژاردنی پێچەوانە ببنەوە.",
+      "توێژینەوە ئەکادیمییەکان کە پشکنین بۆ تێچووی مامەڵەکان دەکەن ئاماژە بەوە دەکەن کە سپڕێدی کڕین-فڕۆشتن (bid-ask spreads) خولییent، بەتایبەتی لە کاتەکانی ئاڵۆزی بازاڕدا. وەبەرهێنەران هۆشدارییان داوە کە مامەڵەکردنی درێژکراوە ناجێگیری زیاتر و نەقدیینەی کەم لە کاتژمێرە نا-سەرەکییەکاندا زیاد دەکات.",
+      "کارە ئەزموونییەکان (Empirical work) کە شیکاری بۆ باجی مامەڵە داراییەکان دەکەن نیشانی دەدەن کە قەبارەی مامەڵەی نزمتر نەقدیینە کەمدەکاتەوە و لە بەرامبەردا کوالێتی بازاڕ خراپتر دەکات، لەگەڵ گۆڕانی خاوەندارێتی پەڕەکانی دارایی لە وەبەرهێنەرانی کورتخایەنەوە بۆ درێژخایەن."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەزموونی: نائاساییبوونی گەڕانەوەی شەوانە و دۆزینەوەی نرخی کاتە نا-سەرەکییەکان",
+     "t": [
+      "ئەدەبیاتی ئەکادیمی جەخت لەسەر سروشتی بەردەوامی گەڕانەوەکانی شەوانە و پاداشتی مەترسیی بێوێنەیان دەکاتەوە. توێژینەوە لەسەر بێتای بەردەوام لە بەرامبەر ناپچڕاودا لەلایەن زانایانی دارایی ئەزموونییەوە نیشانی دەدات کە جووڵەی ناپچڕاوی نرخەکانی شەوانە پاداشتی مەترسیی بەرچاو هەڵدەگرن کە بێتای ئاسایی ڕۆژانە ناتوانێت دەستگیریان بکات.",
+      "توێژینەوە زیاترەکان کە پشکنین بۆ شێوازەکانی گەڕانەوەی ناو-ڕۆژ دەکەن دەریدەخەن کە پێچەوانەبوونەوەی نرخەکانی کورتخایەن زۆرجار بەهۆی ناهاوسەنگی کاتیی نەقدیینە و هەڵبەزودابەزی کڕین-فڕۆشتنەوە ڕوودەدەن کە کەمتر لە کاتژمێرێک دەخایەنن. تێگەیشتن لەم دینامیکییانە زۆر گرنگە بۆ مامەڵەکاران لە کاتی هەڵسەنگاندنی ئەوەی ئایا کەلێنی نرخی شەوانە نوێنەرایەتی بەهای بنەڕەتی دەکات یان کاتییە.",
+      "لە بازاڕەکانی خەزێنەدا، شۆکەکانی نەقدیینەی پێش ڕاگەیاندن—کە لە ڕێگەی گۆڕانکاری لە سپڕێدی کڕین-فڕۆشتن و قووڵایی بازاڕدا دەپێورێن—توانای پێشبینیکردنی بەرچاویان هەیە بۆ هەڵبەزینی نرخ، تەنانەت دوای کۆنتڕۆڵکردنی شۆکەکانی زانیاری."
+     ]
+    },
+    {
+     "h": "چوارچێوەی جێبەجێکردنی ستراتیژی: کۆنتڕۆڵی خزین (Slippage)، داواکارییەکانی ئایسبێرگ، و سنوورەکانی سپڕێد",
+     "t": [
+      "بۆ مامەڵەکردن لە کاتژمێرە درێژکراوەکاندا بێ ئەوەی بکەویتە داوی هەڵبژاردنی پێچەوانە و خزینی زیاد لە پێویست، بەشداربووانی پیشەگەر دەبێت پرۆتۆکۆلی جێبەجێکردنی تایبەت بەکاربهێنن.",
+      "مامەڵەکاران دەبێت سنووری توندی سپڕێد بسەپێنن و جۆرەکانی داواکاری مەرجدار بەکاربهێنن. دانانی پارامیتەری زۆرترین سپڕێدی ڕێگەپێدراو دڵنیایی دەدات کە سیستەمەکانی ڕێڕەوکردنی ئۆتۆماتیکی مامەڵەکان جێبەجێ ناکەن کاتێک دابینکەرانی نەقدیینە نرخەکانیان لە سنوورە قبوڵکراوەکان زیاتر بەربڵاو دەکەنەوە.",
+      "بەکارهێنانی داواکارییەکانی ئایسبێرگ (iceberg orders) ڕێگە بە بەشداربووە دامەزراوەیی یان پیشەگەرە گەورەکان دەدات تەواوی قەبارەی داواکارییەکەیان بشارنەوە، جێبەجێکردنەکە دابەش دەکەن بۆ بڕی بچووکتر بۆ کەمکردنەوەی شوێنپێی بازاڕ و دوورکەوتنەوە لە ئاماژەدان بە نێتەکانیان بۆ ئەلگۆریتمە ڕاوکەرەکان.",
+      "ناهاوسەنگییەکانی پەڕەی داواکارییەکان (Order book) پەیوەستن بە زانیارییە گشتییەکان و ئاڕاستەی مامەڵەکردنی فرێکوێنسی بەرز."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسێسکراو: بەڕێوەبردنی مامەڵەیەکی کاتژمێرە درێژکراوەکان لەسەر NVDA و NDX ئەمڕۆ",
+     "t": [
+      "بەپێی تەرخانکردنی مەترسیی گریمانەیی 1 درصد لە هەژمارەکە، ئێمە زۆرترین تەرخانکردنی سەرمایەی ڕێگەپێدراو بۆ یەک پۆزشن دیاری دەکەین.",
+      "سەرەتا، ئێمە پێوەری ناجێگیریی داراییەکە هەڵدەسەنگێنین. لەگەڵ داخرانی پێنوێنی ناجێگیری لە 21.67 خاڵدا، فاکتەری ڕێکخستنی ناجێگیری بنەڕەتی بەراورد بە ئاستی مێژوویی ئاسایی کراوەی VIX کە 20.0ە بەم شێوەیە حیساب دەکرێت: 21.67 / 20.0 = 1.0835."
+     ]
+    },
+    {
+     "h": "مەترسییە سەرەکییەکان و هەڵە کارگێڕییەکان کە دەبێت لە بازاڕەکانی ٢٣ کاتژمێریدا لێیان دووربکەویتەوە",
+     "t": [
+      "یەکێک لە هەڵە سەرەکییەکان ئەوەیە مامەڵە لەگەڵ نەقدیینەی شەوانەدا بکەیت بە هەمان شێوەی نەقدیینەی ئاسایی ڕۆژانە، ئەمەش دەبێتە هۆی داواکاری سنوورداری (limit orders) زۆر گەورە کە لە نرخە نەگونجاوەکاندا جێبەجێ دەکرێن.",
+      "هەڵەیەکی دیکەی دووبارەبووەوە فەرامۆشکردنی سپڕێدی بەربڵاوی کڕین-فڕۆشتنە کە تایبەتمەندی کاتژمێرە نا-سەرەکییەکانە، کە دەستبەجێ بەشێکی بەرچاو لە قازانجی ئەگەریی مامەڵەکە لە کاتی چوونە ژوورەوەدا دەخوات.",
+      "مامەڵەکاران دەبێت ئاگاداری لێکدانەوەی هەڵە بن بۆ هەڵبەزودابەزی نرخەکان. وەک لە توێژینەوەکانی مایکرۆستڕەکتۆری دراودا ئاماژەی پێکراوە، ناجێگیری کورتخایەن زۆرجار لە وەرگرتنی نموونەی بڕیارە جۆراوجۆرەکانی بازرگانانەوە سەرچاوە دەگرێت نەک لە ڕاگەیاندنی هەواڵە گشتییەکان."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشکنین بکە کە زۆرترین سنووری سپڕێد لەسەر هەموو تێرمیناڵەکانی جێبەجێکردن پێش دانانی داواکاری لە کاتی دانیشتنەکانی شەوانەدا ڕێکخراون.",
+    "چاودێری قووڵایی پەڕەی داواکاری و پێوەرەکانی پارچەپارچەبوونی نەقدیینە بگەڕێنەوە لە سەرانسەری سیستەمەکانی مامەڵەکردنی بەدیل و بورسەکاندا.",
+    "قەبارەی پۆزشنەکان کەمبکەرەوە لە کاتی بەرزبوونەوەی خوێندنەوەکانی VIX بۆ لەبەرچاوگرتنی ناجێگیری بەرزی کاتە نا-سەرەکییەکان.",
+    "دەنگەدەنگی ڕوتینی نرخی شەوانە لە گۆڕانکارییە ڕاستەقینەکانی ڕەوت کە بەهۆی نەقدیینەوە دروست دەبن جیا بکەرەوە بە بەکارهێنانی پێنوێنەکانی ناهاوسەنگی لێشاوی داواکاری کورتخایەن."
+   ],
+   "mistakes": [
+    "ناردنی داواکاریی کراوەی بازاڕ (unconstrained market orders) لە کاتژمێرە نا-سەرەکییەکاندا، کە دەبێتە هۆی خزینی کارەساتبار بەهۆی سپڕێدی بەربڵاوی کڕین-فڕۆشتن.",
+    "پێشبینیکردنی ئەوەی نەقدیینەی تەکنەلۆجیای megacap لەنێوان دانیشتنی ڕۆژانە و دانیشتنی شەوانەی تازە دامەزراودا بە نەگۆڕی دەمێنێتەوە.",
+    "فەرامۆشکردنی هۆکارە ماکرۆئابوورییە نێزیکەکان، وەک بڕیارەکانی ڕێژەی سوودی بانکی ناوەندی، لە کاتی هێشتنەوەی پۆزشنەکان لە ڕێگەی گواستنەوەکانی شەوانەدا."
+   ],
+   "terms": [
+    [
+     "Adverse Selection",
+     "بارودۆخێک کە تێیدا بەرهەم یان خزمەتگوزارییە کوالێتی نزمەکان بە شێوەیەکی نەگونجاو بۆ مامەڵەکردن پێشکەش دەکرێن چونکە کوالێتی تەنها لەلایەن یەک لایەنەوە دەبینرێت."
+    ],
+    [
+     "Overnight Return Anomaly",
+     "گەڕانەوەی داراییەکان کە لە شەودا کۆدەبێتەوە پاداشتی مەترسیی بەرچاو لەخۆدەگرێت، بەپێچەوانەی گەڕانەوە بەردەوامەکانی ناو-ڕۆژ."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Wall Street is no longer going to sleep. What does that mean for global investors?",
+   "url": "https://www.cnbc.com/2026/12/07/nasdaq-nyse-arca-23-5-trading-impact.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-07",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-07T04:36: Wall Street is no longer going to sleep. What does that mean for global investors?. The article's own text: The battle for global capital is not confined to traditional market hours anymore, as U.S. stock exchanges extend trading to reach investors across time zones. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The battle for global capital is no longer confined to traditional market hours, as U.S. stock exchanges extend their trading day to reach investors across time zones. U.S. stock exchanges have moved toward a near-round-the-clock trading model , in a shift that could impact global capital flows, give Asian investors a greater role in determining U.S. stock prices and intensify competition among the world's financial centers, said market watchers. Under the new 23/5 trading model, exchanges will operate an overnight session from 9 p.m. to 4 a.m. Eastern Time, with a one-hour daily closure for operational processing. While overnight trading has been available through alternative trading systems and brokerages for years, the participation of traditional exchanges could bring greater liquidity, legitimacy and institutional participation. Thomas Peterffy, chairman at financial services firm Interactive Brokers, told CNBC's \"Squawk Box Asia\" that he expects overnight trading volumes to eventually…",
+   "checked": {
+    "at": "2026-12-07T09:02:09+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "U.S. stock exchanges begin 23/5 trading, moving ever closer to continuous equity market",
+   "url": "https://www.cnbc.com/2026/12/06/nasdaq-nyse-arca-23-5-trading.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-06",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-06T14:07: U.S. stock exchanges begin 23/5 trading, moving ever closer to continuous equity market. The article's own text: Nasdaq and NYSE Arca start 23/5 trading Sunday at 9 p.m. ET, adding overnight exchange sessions as competition for liquidity grows. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Sunday marks a milestone for U.S. equity markets, as Nasdaq and NYSE Arca transition to 23/5 trading, accelerating the shift from traditional daytime trading hours toward a globally accessible, nearly continuous market. Historically, U.S. stock exchanges have been built around the 9:30 a.m. ET to 4 p.m. ET trading session, with limited windows for premarket and after-hours trading. The move to 23/5 trading extends those windows significantly, adding an overnight session from 9 p.m. to 4 a.m. ET. Trading will pause from 8 p.m. to 9 p.m. ET for maintenance. \"Consumers increasingly expect access on demand,\" Morgan Stanley analyst Michael Cyprys said in a note this week. \"One can order something on Amazon at midnight, send money instantly, or access almost any other digital service when needed, yet financial markets still operate around more limited hours. U.S. equities are beginning to catch up.\" The shift reflects pressure from the 24/7 cryptocurrency market and the longer-term potential of tokenized securities. While 24/7…",
+   "checked": {
+    "at": "2026-12-07T09:02:09+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-04",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 21.67 on 2026-12-04; change over 1 day: 17.39%; change over 1 week: -8.99%; change over 1 month: -23.1%; change over 1 year: 30.07%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-07T09:02:08+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-04",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7297.07 on 2026-12-04; change over 1 day: -1.47%; change over 1 week: -0.01%; change over 1 month: -5.09%; change over 1 year: 6.53%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-07T09:02:08+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-04",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 26895.39 on 2026-12-04; change over 1 day: -2.59%; change over 1 week: 0.63%; change over 1 month: -5.42%; change over 1 year: 5.03%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-07T09:02:08+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-04",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 138.81 on 2026-12-04; change over 1 day: -7.81%; change over 1 week: -7.76%; change over 1 month: -30.64%; change over 1 year: -22.71%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-07T09:02:08+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Anthropic shares fall over 2% as US stocks open 23-hour trading",
+   "url": "https://cryptobriefing.com/anthropic-shares-fall-23-hour-trading-session/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-07",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-07T05:23: Anthropic shares fall over 2% as US stocks open 23-hour trading. The article's own text: Anthropic shares fell more than 2% as US exchanges launched 23-hour trading, extending volatility since the AI firm's record $81 billion IPO. The AI company's stock slipped as US exchanges kicked off their first extended session, adding to weeks of volatility since its record IPO this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); Anthropic shares fell more than 2% as US stocks began a 23-hour trading session. Wall Street now trades nearly around the clock. One of its newest and largest listings still can’t find a steady rhythm. The decline came on December 7, 2026, during the first 23-hour session on US exchanges. Tech stocks have been volatile, and investors remain worried about how much companies are spending on AI. The dip follows a sharp rebound earlier this month. By early December, the stock had…",
+   "checked": {
+    "at": "2026-12-07T09:02:09+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-07",
+   "excerpt": "Fed funds target range 3.75–4.0%. Market-implied odds for the next meetings: [{\"date\": \"2026-12-09\", \"odds\": {\"hike 25bp\": 96.5, \"hold\": 1.5, \"hike more than 25bp\": 1.0}}, {\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 55.4, \"hold\": 38.7, \"hike more than 25bp\": 2.5}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-07T09:02:08+00:00",
+    "status": 429
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "High-Frequency Trading and Price Discovery",
+   "url": "https://doi.org/10.1093/rfs/hhu032",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Jonathan Brogaard",
+    "Terrence J. Hendershott",
+    "Ryan Riordan"
+   ],
+   "date": "2014",
+   "cited_by": 1349,
+   "excerpt": "We examine the role of high-frequency traders (HFTs) in price discovery and price efficiency. Overall HFTs facilitate price efficiency by trading in the direction of permanent price changes and in the opposite direction of transitory pricing errors, both on average and on the highest volatility days. This is done through their liquidity demanding orders. In contrast, HFTs' liquidity supplying orders are adversely selected. The direction of HFTs' trading predicts price changes over short horizons measured in seconds. The direction of HFTs' trading is correlated with public information, such as macro news announcements, market-wide price movements, and limit order book imbalances.",
+   "checked": {
+    "at": "2026-12-07T09:02:10+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Adverse selection",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Adverse_selection",
+   "date": "2026-11-29",
+   "excerpt": "In economics, adverse selection refers to a situation where \"lower-quality\" products or services are disproportionately offered for trade because the quality can only be observed by one side. Adverse selection can prevent mutually beneficially trades and result in market failure.",
+   "checked": {
+    "at": "2026-12-07T09:02:10+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "news",
+   "title": "Wall Street's new 23-hour-a-day trading kicks off in Asia",
+   "url": "https://www.bbc.co.uk/news/articles/cm7025epy6n3o?at_medium=RSS&at_campaign=rss",
+   "publisher": "BBC Business",
+   "date": "2026-12-07",
+   "excerpt": "Headline published by BBC Business on 2026-12-07T02:50: Wall Street's new 23-hour-a-day trading kicks off in Asia. The article's own text: Investors in key Asian financial hubs can now more easily trade US shares during their own working day. BBC Homepage Skip to content Accessibility Help Your account Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds More menu More menu Search BBC Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds Close menu BBC News Menu Home Climate World US & Canada UK Business Tech Science Entertainment & Arts Health More In Pictures BBC Verify Newsbeat Business New Tech Economy Artificial Intelligence Technology of Business Africa Business Paths to Success New 23-hour-a-day Wall Street trading kicks off in Asia Image source, Reuters Image caption, An event to mark the start of 23-hour-a-day Wall Street trading in Hong Kong Near-round-the-clock trading has kicked off for shares on five US stock exchanges, including the technology-heavy Nasdaq. Investors are now able to buy and sell shares in some of the world's biggest companies 23 hours a day, five days a week. It means it is now easier for investors in key Asian financial hubs - like Tokyo, Shanghai, Seoul and Hong Kong - to trade US shares during their own working day. But some investors have warned that the changes could have a negative impact on share markets. \"It will add a lot of volatility and low liquidity at off hours. I am not a fan,\" Dan Ives from investment firm…",
+   "checked": {
+    "at": "2026-12-07T09:02:09+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "A Century of Stock Market Liquidity and Trading Costs",
+   "url": "https://doi.org/10.1111/fima.70074",
+   "publisher": "Financial Management",
+   "authors": [
+    "Charles M. Jones"
+   ],
+   "date": "2026",
+   "cited_by": 321,
+   "excerpt": "I assemble and examine an annual time series of bid–ask spreads on Dow Jones stocks from 1900 to 2000 and average commission rates for trading NYSE stocks since 1925. Spreads are cyclical, especially during periods of market turmoil. The sum of half‐spreads and one‐way commissions, multiplied by annual turnover, estimates the aggregate cost of trading and drives a wedge between gross and net equity returns. This difference explains only a small part of the observed equity premium, though I show that the gross equity premium is perhaps 1% lower today than it was early in the 1900's. Finally, I find that the transaction cost measures (spreads and turnover), which serve as a proxy for liquidity, predict stock returns 1 year or more ahead and dominate traditional measures such as the dividend yield. The evidence suggests aggregate liquidity is a determinant of expected stock market returns.",
+   "checked": {
+    "at": "2026-12-07T09:02:10+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Financial Transaction Taxes, Market Composition, and Liquidity",
+   "url": "https://doi.org/10.1111/jofi.12510",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Jean-Édouard Colliard",
+    "Peter Hoffmann"
+   ],
+   "date": "2017",
+   "cited_by": 135,
+   "excerpt": "We use the introduction of a financial transaction tax (FTT) in France in 2012 to test competing theories on its impact. We find no support for the idea that an FTT improves market quality by affecting the composition of trading volume. Instead, our results are in line with the hypothesis that a lower trading volume reduces liquidity and in turn market quality. Consistent with theories of asset pricing under transaction costs, we document a shift in security holdings from short‐term to long‐term investors. Finally, we find that moderate aggregate effects on market quality can mask large adjustments made by individual agents.",
+   "checked": {
+    "at": "2026-12-07T09:02:10+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Roughing up beta: Continuous versus discontinuous betas and the cross section of expected stock returns",
+   "url": "https://doi.org/10.1016/j.jfineco.2016.02.001",
+   "publisher": "Journal of Financial Economics",
+   "authors": [
+    "Tim Bollerslev",
+    "Sophia Zhengzi Li",
+    "Viktor Todorov"
+   ],
+   "date": "2016",
+   "cited_by": 194,
+   "excerpt": "We investigate how individual equity prices respond to continuous and jumpy market price moves and how these different market price risks, or betas, are priced in the cross section of expected stock returns . Based on a novel high-frequency data set of almost 1,000 stocks over two decades, we find that the two rough betas associated with intraday discontinuous and overnight returns entail significant risk premiums, while the intraday continuous beta does not. These higher risk premiums for the discontinuous and overnight market betas remain significant after controlling for a long list of other firm characteristics and explanatory variables.",
+   "checked": {
+    "at": "2026-12-07T09:02:10+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Intraday Patterns in the Cross‐section of Stock Returns",
+   "url": "https://doi.org/10.1111/j.1540-6261.2010.01573.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Steven L. Heston",
+    "Robert A. Korajczyk",
+    "Ronnie Sadka"
+   ],
+   "date": "2010",
+   "cited_by": 222,
+   "excerpt": "Motivated by the literature on investment flows and optimal trading, we examine intraday predictability in the cross‐section of stock returns. We find a striking pattern of return continuation at half‐hour intervals that are exact multiples of a trading day, and this effect lasts for at least 40 trading days. Volume, order imbalance, volatility, and bid‐ask spreads exhibit similar patterns, but do not explain the return patterns. We also show that short‐term return reversal is driven by temporary liquidity imbalances lasting less than an hour and bid‐ask bounce. Timing trades can reduce execution costs by the equivalent of the effective spread.",
+   "checked": {
+    "at": "2026-12-07T09:02:10+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Information Shocks, Liquidity Shocks, Jumps, and Price Discovery: Evidence from the U.S. Treasury Market",
+   "url": "https://doi.org/10.1017/s0022109010000785",
+   "publisher": "Journal of Financial and Quantitative Analysis",
+   "authors": [
+    "George J. Jiang",
+    "Ingrid Lo",
+    "Adrien Verdelhan"
+   ],
+   "date": "2010",
+   "cited_by": 192,
+   "excerpt": "In this paper, we identify jumps in U.S. Treasury-bond (T-bond) prices and investigate what causes such unexpected large price changes. In particular, we examine the relative importance of macroeconomic news announcements versus variation in market liquidity in explaining the observed jumps in the U.S. Treasury market. We show that while jumps occur mostly at prescheduled macroeconomic announcement times, announcement surprises have limited power in explaining bond price jumps. Our analysis further shows that preannouncement liquidity shocks, such as changes in the bid-ask spread and market depth, have significant predictive power for jumps. The predictive power is significant even after controlling for information shocks. Finally, we present evidence that post-jump order flow is less informative relative to the case where there is no jump at announcement.",
+   "checked": {
+    "at": "2026-12-07T09:02:10+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "FX Trading and Exchange Rate Dynamics",
+   "url": "https://doi.org/10.1111/1540-6261.00501",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Martin D.D. Evans"
+   ],
+   "date": "2002",
+   "cited_by": 214,
+   "excerpt": "I examine the sources of exchange rate dynamics by focusing on the information structure of FX trading. This structure permits the existence of an equilibrium distribution of transaction prices at a point in time. I develop and estimate a model of the price distribution using data from the Deutsche mark/dollar market that prroduces two striking results: (1) Much of the short‐term volatility in exchange rates comes from sampling the heterogeneous trading decisions of dealers in a distribution that, under normal market conditions, changes comparatively slowly; (2) public news is rarely the predominant source of exchange rate movements over any horizon.",
+   "checked": {
+    "at": "2026-12-07T09:02:10+00:00",
+    "status": 302
+   },
+   "n": 17
+  }
+ ],
+ "words": 829,
+ "read_min": 4,
+ "check": {
+  "supported": 21,
+  "partial": 11,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 4
+ },
+ "models": {
+  "gemini-3.6-flash": 5,
+  "gemini-3.5-flash-lite": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
