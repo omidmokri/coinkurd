@@ -49,6 +49,7 @@ import bot_compare as CMP  # noqa: E402
 import bot_hub as HB  # noqa: E402
 import bot_paper as PAPER  # noqa: E402  (paper trading + public leaderboard)
 import bot_pro as PRO  # noqa: E402  (the site's live market /market/ + its price-alert hand-off)
+import bot_usd as USD  # noqa: E402  (/usd: real-dollar prices from Bitstamp, kept apart from the tether prices)
 import bot_econ as EC  # noqa: E402  (economic calendar: group heads-up/result in topic 47540 + opt-in private alerts)
 import econ_src as ES  # noqa: E402
 import bot_mm as MMB  # noqa: E402
@@ -1672,6 +1673,8 @@ def handle_private(s, msg):
             return send(chat_id, t("calc_usage", lang))
         unit = "usdt" if len(parts) > 1 and IR.resolve_asset(parts[1]) == "USDT" else "toman"
         return send(chat_id, IR.calc(lang, amt, unit), kb_irr(lang))
+    if cmd == "/usd":
+        return send(chat_id, USD.card(lang, arg))
     if cmd == "/watch":
         x["watch"] = not x.get("watch")
         return send(chat_id, t("watch_on" if x["watch"] else "watch_off", lang))
@@ -2096,19 +2099,19 @@ COMMANDS = {
 V2_COMMANDS = {
     "fa": [("check", "بررسی توکن با آدرس قرارداد"), ("center", "مرکز هشدارها"), ("pf", "پورتفولیو"),
            ("proxy", "پروکسی اضطراری"), ("outage", "حالت قطعی اینترنت"), ("learn", "آموزش و قوانین"), ("academy", "آکادمی کریپتو و مسیر یادگیری"),
-           ("dca", "خرید پله‌ای"), ("size", "محاسبهٔ حجم معامله")],
+           ("dca", "خرید پله‌ای"), ("size", "محاسبهٔ حجم معامله"), ("usd", "قیمت دلاری (بیت‌استمپ)")],
     "ckb": [("check", "پشکنینی تۆکن"), ("center", "ناوەندی ئاگادارییەکان"), ("pf", "پۆرتفۆلیۆ"),
             ("proxy", "پرۆکسی فریاکەوتن"), ("outage", "دۆخی پچڕانی ئینتەرنێت"), ("learn", "فێربوون و یاساکان"), ("academy", "ئەکادیمیای کریپتۆ"),
-            ("dca", "کڕینی پلەیی"), ("size", "قەبارەی مامەڵە")],
+            ("dca", "کڕینی پلەیی"), ("size", "قەبارەی مامەڵە"), ("usd", "نرخی دۆلاری (بیتستامپ)")],
     "en": [("check", "Token check by contract address"), ("center", "Alert centre"), ("pf", "Portfolio"),
            ("proxy", "Emergency proxies"), ("outage", "Internet-outage mode"), ("learn", "Lessons & local rules"), ("academy", "Crypto academy & learning path"),
-           ("dca", "DCA plans"), ("size", "Position size")],
+           ("dca", "DCA plans"), ("size", "Position size"), ("usd", "Dollar prices (Bitstamp)")],
     "kmr": [("check", "Kontrola tokenê"), ("center", "Navenda hişyariyan"), ("pf", "Portfolyo"),
             ("proxy", "Proxyên awarte"), ("outage", "Rewşa qutbûnê"), ("learn", "Perwerde û qanûn"), ("academy", "Akademiya kriptoyê"),
-            ("dca", "DCA"), ("size", "Mezinahiya bazirganiyê")],
+            ("dca", "DCA"), ("size", "Mezinahiya bazirganiyê"), ("usd", "Bihayên dolarî (Bitstamp)")],
     "ar": [("check", "فحص رمز بعنوان العقد"), ("center", "مركز التنبيهات"), ("pf", "المحفظة"),
            ("proxy", "بروكسي الطوارئ"), ("outage", "وضع انقطاع الإنترنت"), ("learn", "التعلم والقوانين"), ("academy", "أكاديمية الكريبتو"),
-           ("dca", "الشراء الدوري"), ("size", "حجم الصفقة")],
+           ("dca", "الشراء الدوري"), ("size", "حجم الصفقة"), ("usd", "الأسعار بالدولار (بيتستامب)")],
 }
 COMMANDS["kmr"] = [(c, KMR.get(d, d)) for c, d in COMMANDS["en"]]
 COMMANDS["ar"] = [(c, AR.get(d, d)) for c, d in COMMANDS["en"]]
