@@ -1,0 +1,844 @@
+{
+ "slug": "2026-12-08-commodity-term-structure-in-rate-cycles-geopolitical-premia-vs-d",
+ "date": "2026-12-08",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-08T08:40:33+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "OIL",
+  "BRENT",
+  "GOLD",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-07",
+   "close": 3784.8,
+   "chg_1d": 0.04,
+   "chg_1w": 3.25,
+   "chg_1m": -7.99,
+   "chg_1y": -10.8,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-07",
+   "close": 5.004,
+   "chg_1d": -0.36,
+   "chg_1w": 1.65,
+   "chg_1m": 3.45,
+   "chg_1y": 21.81,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-07",
+   "close": 81.59,
+   "chg_1d": -1.88,
+   "chg_1w": -0.98,
+   "chg_1m": -9.87,
+   "chg_1y": 36.74,
+   "source": "WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/"
+  },
+  {
+   "id": "BRENT",
+   "name": "Brent crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-07",
+   "close": 89.89,
+   "chg_1d": -1.9,
+   "chg_1w": -6.03,
+   "chg_1m": -8.55,
+   "chg_1y": 42.1,
+   "source": "Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-04",
+   "close": 5.01,
+   "chg_1m": 0.06,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI oil",
+   "group": "energy",
+   "unit": "USD/bbl",
+   "date": "2026-12-01",
+   "close": 86.72,
+   "chg_1m": -19.38,
+   "source": "FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   ],
+   [
+    [
+     11,
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14,
+     15,
+     16
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     17
+    ],
+    [
+     18
+    ]
+   ],
+   [
+    [
+     19
+    ],
+    [
+     6,
+     13
+    ],
+    []
+   ],
+   [
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     4
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     6,
+     15,
+     18
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    7
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6
+   ],
+   [
+    17,
+    18
+   ]
+  ],
+  "mistakes": [
+   [
+    13,
+    15
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    7,
+    9
+   ]
+  ],
+  "terms": [
+   [
+    13
+   ],
+   [
+    14
+   ],
+   [
+    19
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [
+     {
+      "expr": "89.89 - 81.59",
+      "result": "8.30",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "89.89 - 81.59",
+      "result": "8.30",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(89.89 - 81.59) ÷ 81.59 × 100",
+      "result": "10.17",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "81.59 × 5.004 ÷ 100",
+      "result": "4.08",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account size (USD)": 100000.0,
+       "maximum trade risk (%)": 1.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Commodity Term Structure in Rate Cycles: Geopolitical Premia vs Demand Destruction",
+   "dek": "Learn how theoretical convenience yields and central bank interest rate decisions shape energy futures pricing during physical supply disruptions and tight monetary regimes.",
+   "sections": [
+    {
+     "h": "Context: The Hormuz Disconnect and 5% Yields",
+     "t": [
+      "Physical risk in Middle Eastern transit corridors increased sharply on Monday. An outbound liquefied natural gas tanker caught fire in the Strait of Hormuz after being struck by an unknown projectile, while the United States military disabled a commercial tanker in the Gulf of Oman on Sunday for attempting to breach a blockade. Additionally, defense forces downed a missile over Riyadh. Vice President JD Vance stated that the United States is not looking at major combat operations against Iran, while Iranian Foreign Minister Abbas Araghchi noted that peace negotiations drag due to a lack of trust.",
+      "Despite severe disruptions in physical energy transport routes, crude oil benchmarks fell. WTI crude oil fell to 81.59 USD per barrel on December 7, 2026, while Brent crude oil dropped to 89.89 USD per barrel, completing a weekly decline of -6.03% for Brent. The absolute spread between Brent and WTI stands at 8.30 USD per barrel. Meanwhile, COMEX gold futures traded at a daily close of 3784.8 USD per ounce.",
+      "Lower futures prices reflect aggressive interest rate expectations. The benchmark US 10-year Treasury yield reached 5.004% on December 7, 2026, with early Tuesday trading maintaining a yield of 4.998% alongside a 30-year Treasury yield of 5.357%. Market-implied probabilities on Kalshi indicate a 97.0% chance of a 25 basis point rate hike by the Federal Reserve on December 9, 2026, which would lift the benchmark target range to between 4% and 4.25% following September's increase to the 3.75% to 4% range. CME FedWatch pricing similarly shows a 94.9% probability of a rate hike."
+     ]
+    },
+    {
+     "h": "The Concept: Theory of Storage and Convenience Yields",
+     "t": [
+      "Analyzing why futures contracts fall during active physical conflict requires an understanding of the theory of storage. The theory of storage models the price difference between immediate spot delivery and future delivery—known as the basis—as a function of interest rate costs, warehousing expenses, and convenience yields.",
+      "The convenience yield represents the implied premium or benefit derived from holding physical inventory rather than a futures contract. It measures the operational value of securing physical supply against immediate supply chain shortages. When observed forward prices trade lower than non-arbitrage forward prices calculated from spot prices and storage costs, the market exhibits a positive convenience yield.",
+      "The total cost of carry includes storage expenditures and the financial cost of capital tied up in inventory. High nominal interest rates elevate the cost of carry because financing physical holdings requires higher interest payments. As financing costs increase, physical inventories become expensive to hold unless immediate spot prices command a significant backwardation premium. In contango markets, futures trade above spot prices to reflect carry costs, whereas backwardation features spot prices trading above futures. Keynes framed normal backwardation as a mechanism where short commercial hedgers pay a premium to long speculators to shift commodity price risk."
+     ]
+    },
+    {
+     "h": "Academic Research: Real Interest Rates and Geopolitical Risk Premia",
+     "t": [
+      "Academic research confirms that macroeconomic interest rate regimes heavily influence commodity term structures. Research evaluating the theory of storage across multiple commodities found clear evidence that variations in the basis respond directly to interest rate changes and seasonal shifts in convenience yields.",
+      "Empirical studies focused on energy benchmarks demonstrate that short-maturity contracts respond to different factors than long-maturity contracts. Research demonstrated that for 1-month and 3-month maturities, convenience yield spreads, crude oil production, open interest, and trading volume exert significant control over the WTI/Brent differential, confirming localized regional supply dynamics in short contract months.",
+      "Building on this structure, a study employing dynamic model averaging established that convenience yields, global economic activity, and government bond yields act as persistent determinants of the WTI/Brent oil price differential over time. The authors found that geopolitical risk, stock market volatility, and refining constraints periodically exert secondary temporary impacts depending on the prevailing economic regime."
+     ]
+    },
+    {
+     "h": "Analyzing the Term Structure: Backwardation vs. Cost of Carry Under High Rates",
+     "t": [
+      "To evaluate commodity term structures, traders must balance physical geopolitical risk premia against monetary demand destruction. Political risk reflects the probability that conflict or political decisions will alter expected business profitability or physical supply delivery.",
+      "When central bank interest rates rise, the cost of carrying inventory increases. With the 10-year Treasury yield at 5.004%, holding physical crude oil incurs a elevated interest burden. Commercial market participants liquidate excess physical inventory to avoid carrying costs, increasing immediate spot availability and flattening backwardation even while regional geopolitical tension persists.",
+      "Compare short-dated convenience yield changes against long-dated interest rate expectations. If carry costs rise faster than physical supply risk premia, futures curves will move toward contango despite supply disruption news."
+     ]
+    },
+    {
+     "h": "Worked Example: Quantifying WTI/Brent Spreads and Roll Yield on Today's Data",
+     "t": [
+      "First, measure the absolute spread between Brent crude oil and WTI crude oil using recent closing figures. With WTI at 81.59 USD per barrel and Brent at 89.89 USD per barrel, the absolute spread is 8.30 USD per barrel.",
+      "Second, determine the relative percentage premium of Brent over WTI.",
+      "Third, calculate the annualized financing cost per barrel of WTI crude oil.",
+      "Fourth, establish dollar exposure limits. Given a hypothetical account size of 100000 USD and a maximum risk limit of 1% per trade, the maximum acceptable risk per spread trade is 1000 USD."
+     ]
+    },
+    {
+     "h": "Trading Execution Checklist and Key Risks to Avoid",
+     "t": [
+      "Navigating commodity term structures during active central bank tightening requires systematic risk controls across futures contracts.",
+      "Do not assume headline military events guarantee rising futures prices. High real interest rates elevate carrying costs, forcing commercial inventories onto the spot market and counteracting physical risk premia."
+     ]
+    }
+   ],
+   "checklist": [
+    "Track interest rate decision odds, such as the 97.0% probability of a Fed rate hike on December 9, 2026, to anticipate shifts in carrying costs.",
+    "Calculate daily WTI and Brent crude differentials to determine whether short-term convenience yields are expanding or contracting.",
+    "Factor the 5.004% 10-year Treasury yield directly into physical inventory carrying calculations.",
+    "Separate short-maturity localized supply shocks from long-maturity macroeconomic growth trends."
+   ],
+   "mistakes": [
+    "Ignoring interest rate carry costs when entering long physical storage positions during high yield regimes.",
+    "Treating short-term maritime transport disruptions as permanent structural shifts in global commodity demand.",
+    "Maintaining maximum position size immediately prior to major monetary policy announcements."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "An implied return on holding inventories."
+    ],
+    [
+     "Contango",
+     "A market condition where futures contract prices trade higher than current spot prices."
+    ],
+    [
+     "Political Risk",
+     "The risk faced by investors, corporations, and governments that political decisions, events, or conditions will significantly affect the profitability of a business actor or the expected value of a given economic action."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "ساختار زمانی کالاها در دوره‌های نرخ بهره: صرف مخاطره ژئوپلیتیک در برابر افت تقاضا",
+   "dek": "بیاموزید که چگونه بازده تسهیلات نظری و تصمیمات نرخ بهره بانک‌های مرکزی، قیمت‌گذاری آتی‌های انرژی را در طول اختلالات عرضه فیزیکی و رژیم‌های انقباضی پولی شکل می‌دهند.",
+   "sections": [
+    {
+     "h": "زمینه: گسست هرمز و بازده‌های 5٪",
+     "t": [
+      "ریسک فیزیکی در مسیرهای ترانزیتی خاورمیانه در روز دوشنبه به شدت افزایش یافت. یک نفتکش گاز طبیعی مایع‌شده صادراتی پس از برخورد با یک پرتابه نامشخص در تنگه هرمز دچار آتش‌سوزی شد، در حالی که ارتش ایالات متحده روز یکشنبه یک نفتکش تجاری را در دریای عمان به دلیل تلاش برای شکستن محاصره از کار انداخت. علاوه بر این، نیروهای دفاعی یک موشک را بر فراز ریاض سرنگون کردند. JD Vance معاون رئیس‌جمهور اظهار داشت که ایالات متحده به دنبال عملیات نظامی بزرگ علیه ایران نیست، در حالی که عباس عراقچی وزیر امور خارجه ایران اشاره کرد که مذاکرات صلح به دلیل عدم اعتماد به درازا می‌کشد.",
+      "به رغم اختلالات شدید در مسیرهای حمل و نقل فیزیکی انرژی، شاخص‌های نفت خام کاهش یافتند. نفت خام WTI در 7 دسامبر 2026 به 81.59 USD به ازای هر بشکه کاهش یافت، در حالی که نفت خام Brent به 89.89 USD به ازای هر بشکه افت کرد و کاهش هفتگی -6.03% را برای Brent تکمیل نمود. اسپرد مطلق بین Brent و WTI در سطح 8.30 USD به ازای هر بشکه قرار دارد. در همین حال، آتی طلا در COMEX با قیمت پایانی روزانه 3784.8 USD به ازای هر اونس معامله شد.",
+      "قیمت‌های پایین‌تر آتی نشان‌دهنده انتظارات تهاجمی نرخ بهره است. بازده اوراق قرضه 10 ساله خزانه‌داری آمریکا به‌عنوان شاخص در 7 دسامبر 2026 به 5.004% رسید و معاملات اولیه روز سه‌شنبه بازده 4.998% را همراه با بازده اوراق 30 ساله خزانه‌داری در سطح 5.357% حفظ کرد. احتمالات ضمنی بازار در Kalshi نشان‌دهنده احتمال 97.0% برای افزایش 25 نقطه پایه‌ای نرخ بهره توسط فدرال رزرو در 9 دسامبر 2026 است که دامنه هدف شاخص را پس از افزایش سپتامبر به محدوده 3.75% تا 4%، به بین 4% تا 4.25% می‌رساند. قیمت‌گذاری CME FedWatch نیز به طور مشابه احتمال 94.9% را برای افزایش نرخ بهره نشان می‌دهد."
+     ]
+    },
+    {
+     "h": "مفهوم: نظریه انبارداری و بازده‌های تسهیلات",
+     "t": [
+      "تحلیل این‌که چرا قراردادهای آتی در طول درگیری‌های فیزیکی فعال کاهش می‌یابند، مستلزم درک نظریه انبارداری است. نظریه انبارداری تفاوت قیمت بین تحویل نقدی (spot) فوری و تحویل آتی—که به عنوان مبنا (basis) شناخته می‌شود—را به عنوان تابعی از هزینه‌های نرخ بهره، هزینه‌های انبارداری و بازده تسهیلات (convenience yield) مدل‌سازی می‌کند.",
+      "بازده تسهیلات (convenience yield) نشان‌دهنده صرف یا مزیت ضمنی حاصل از نگهداری موجودی فیزیکی به جای قرارداد آتی است. این معیار ارزش عملیاتی تامین عرضه فیزیکی در برابر کمبودهای فوری زنجیره تامین را اندازه‌گیری می‌کند. هنگامی که قیمت‌های آتی مشاهده‌شده پایین‌تر از قیمت‌های آتی بدون آربیتراژ محاسبه‌شده از قیمت‌های نقدی و هزینه‌های انبارداری معامله می‌شوند، بازار بازده تسهیلات مثبتی را نشان می‌دهد.",
+      "هزینه نگهداری (cost of carry) کل شامل هزینه‌های انبارداری و هزینه مالی سرمایه درگیر در موجودی است. نرخ‌های بهره اسمی بالا هزینه نگهداری را افزایش می‌دهند زیرا تامین مالی دارایی‌های فیزیکی مستلزم پرداخت‌های بهره بالاتر است. با افزایش هزینه‌های تامین مالی، نگهداری موجودی فیزیکی گران می‌شود مگر اینکه قیمت‌های نقدی فوری صرف بکواردیپشن (backwardation) قابل توجهی داشته باشند. در بازارهای کانتانگو (contango)، قراردادهای آتی بالاتر از قیمت‌های نقدی معامله می‌شوند تا هزینه‌های نگهداری را منعکس کنند، در حالی که بکواردیپشن شامل معامله قیمت‌های نقدی بالاتر از قیمت‌های آتی است. کینز بکواردیپشن عادی را به عنوان مکانیزمی چارچوب‌بندی کرد که در آن پوشش‌دهندگان ریسک (hedgers) تجاری شورت، صرفی به معامله‌گران اسپکولاتور لورج‌دار لانگ می‌پردازند تا ریسک قیمت کالا را منتقل کنند."
+     ]
+    },
+    {
+     "h": "پژوهش‌های دانشگاهی: نرخ‌های بهره واقعی و صرف ریسک ژئوپلیتیک",
+     "t": [
+      "پژوهش‌های دانشگاهی تایید می‌کنند که رژیم‌های نرخ بهره کلان اقتصادی به شدت بر ساختارهای زمانی کالا تأثیر می‌گذارند. تحقیقاتی که نظریه انبارداری را در چند کالای مختلف ارزیابی می‌کنند، شواهد روشنی یافتند مبنی بر اینکه تغییرات در مبنا (basis) مستقیماً به تغییرات نرخ بهره و تغییرات فصلی در بازده تسهیلات پاسخ می‌دهد.",
+      "مطالعات تجربی معطوف بر شاخص‌های انرژی نشان می‌دهند که قراردادهای با سررسید کوتاه به عوامل متفاوتی نسبت به قراردادهای با سررسید بلند پاسخ می‌دهند. تحقیقات نشان داد که برای سررسیدهای 1 ماهه و 3 ماهه، اسپردهای بازده تسهیلات، تولید نفت خام، موقعیت‌های باز (open interest) و حجم معاملات کنترل معناداری بر دیفرانسیل WTI/Brent اعمال می‌کنند که دینامیک‌های عرضه منطقه‌ای بومی‌شده را در ماه‌های کوتاه قرارداد تایید می‌کند.",
+      "با تکیه بر این ساختار، تصریح پژوهشی با استفاده از میانگین‌گیری مدل پویا ثابت کرد که بازده تسهیلات، فعالیت‌های اقتصادی جهانی و بازده اوراق قرضه دولتی به عنوان تعیین‌کننده‌های مداوم دیفرانسیل قیمت نفت WTI/Brent در طول زمان عمل می‌کنند. نویسندگان یافتند که ریسک ژئوپلیتیک، نوسانات بازار سهام و محدودیت‌های پالایشی به صورت دوره‌ای و بسته به رژیم اقتصادی حاکم، تأثیرات ثانویه موقتی اعمال می‌کنند."
+     ]
+    },
+    {
+     "h": "تحلیل ساختار زمانی: بکواردیپشن در برابر هزینه نگهداری تحت نرخ‌های بالا",
+     "t": [
+      "برای ارزیابی ساختارهای زمانی کالا، معامله‌گران باید صرف ریسک ژئوپلیتیک فیزیکی را در برابر افت تقاضای پولی وزن‌دهی کنند. ریسک سیاسی منعکس‌کننده احتمالی است که درگیری یا تصمیمات سیاسی، سودآوری متوقع کسب‌وکار یا تحویل عرضه فیزیکی را تغییر دهد.",
+      "هنگامی که نرخ‌های بهره بانک مرکزی افزایش می‌یابد، هزینه نگهداری موجودی افزایش می‌یابد. با بازده اوراق قرضه 10 ساله خزانه‌داری در سطح 5.004%، نگهداری نفت خام فیزیکی بار بهره سنگینی ایجاد می‌کند. فعالان تجاری بازار برای اجتناب از هزینه‌های نگهداری، موجودی فیزیکی مازاد خود را نقد می‌کنند، که این امر دسترسی فوری در بازار نقدی را افزایش داده و بکواردیپشن را مسطح می‌کند، حتی اگر تنش‌های ژئوپلیتیک منطقه‌ای همچنان ادامه داشته باشد.",
+      "تغییرات بازده تسهیلات کوتاه‌مدت را در برابر انتظارات نرخ بهره بلندمدت مقایسه کنید. اگر هزینه‌های نگهداری سریع‌تر از صرف ریسک عرضه فیزیکی افزایش یابد، منحنی‌های آتی با وجود اخبار اختلال در عرضه، به سمت کانتانگو حرکت خواهند کرد."
+     ]
+    },
+    {
+     "h": "نمونه کاربردی: کمی‌سازی اسپردهای WTI/Brent و بازده رول بر اساس داده‌های امروز",
+     "t": [
+      "نخست، اسپرد مطلق بین نفت خام Brent و نفت خام WTI را با استفاده از ارقام پایانی اخیر اندازه‌گیری کنید. با WTI در 81.59 USD به ازای هر بشکه و Brent در 89.89 USD به ازای هر بشکه، اسپرد مطلق 8.30 USD به ازای هر بشکه است.",
+      "دوم، صرف درصدی نسبی Brent نسبت به WTI را تعیین کنید.",
+      "سوم، هزینه تامین مالی سالانه شده به ازای هر بشکه نفت خام WTI را محاسبه کنید.",
+      "چهارم، حدود ریسک دلاری را تعیین کنید. با فرض اندازه حساب فرضی 100000 USD و حداکثر حد ریسک 1% در هر معامله، حداکثر ریسک قابل قبول در هر معامله اسپرد 1000 USD است."
+     ]
+    },
+    {
+     "h": "چک‌لیست اجرای معاملات و ریسک‌های کلیدی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "مواجهه با ساختارهای زمانی کالا در طول سیاست‌های انقباضی فعال بانک مرکزی نیازمند کنترل‌های سیستماتیک ریسک در سراسر قراردادهای آتی است.",
+      "فرض نکنید که رویدادهای نظامی سرتیپ اخبار، افزایش قیمت‌های آتی را تضمین می‌کنند. نرخ‌های بهره واقعی بالا هزینه‌های نگهداری را افزایش می‌دهند، موجودی‌های تجاری را وارد بازار نقدی می‌کنند و صرف ریسک فیزیکی را خنثی می‌سازند."
+     ]
+    }
+   ],
+   "checklist": [
+    "شانس تصمیمات نرخ بهره، مانند احتمال 97.0% افزایش نرخ فدرال رزرو در 9 دسامبر 2026 را پیگیری کنید تا تغییرات در هزینه‌های نگهداری را پیش‌بینی نمایید.",
+    "دیفرانسیل‌های روزانه نفت خام WTI و Brent را محاسبه کنید تا مشخص شود که آیا بازده‌های تسهیلات کوتاه‌مدت در حال گسترش هستند یا انقباض.",
+    "بازده 5.004% اوراق 10 ساله خزانه‌داری را مستقیماً در محاسبات نگهداری موجودی فیزیکی لحاظ کنید.",
+    "شوک‌های عرضه منطقه‌ای با سررسید کوتاه را از روند رشد کلان اقتصادی با سررسید بلند تفکیک کنید."
+   ],
+   "mistakes": [
+    "نادیده گرفتن هزینه‌های نگهداری نرخ بهره هنگام ورود به موقعیت‌های لانگ انبارداری فیزیکی در رژیم‌های بازده بالا.",
+    "برخورد با اختلالات کوتاه‌مدت حمل‌ونقل دریایی به عنوان تغییرات ساختاری دائمی در تقاضای جهانی کالا.",
+    "حفظ حداکثر حجم موقعیت درست قبل از اعلامیه‌های عمده سیاست‌های پولی."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "بازده ضمنی حاصل از نگهداری موجودی‌های فیزیکی."
+    ],
+    [
+     "Contango",
+     "شرایطی در بازار که در آن قیمت قراردادهای آتی بالاتر از قیمت‌های نقدی فعلی معامله می‌شود."
+    ],
+    [
+     "Political Risk",
+     "ریسک پیش‌روی سرمایه‌گذاران، شرکت‌ها و دولت‌ها مبنی بر اینکه تصمیمات، رویدادها یا شرایط سیاسی به طور معناداری بر سودآوری یک فعال اقتصادی یا ارزش متوقع یک اقدام اقتصادی مشخص تأثیر بگذارد."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پەیكەری ماوەی کاڵاکان لە خولەکانی ڕێژەی سووددا: پاداشتی جیۆپۆلیتیکی بەرامبەر تێکچوونی داواکاری",
+   "dek": "فێربە کە چۆن دەستکەوتی ئاسانکاری تیۆری و بڕیارەکانی ڕێژەی سوودی بانکی ناوەندی نرخی گرێبەستەکانی داهاتووی وزە لە کاتی پەککەوتنی خستنەڕووی فیزیکی و ڕژێمە نەختینەیییە توندەکاندا شێوە پێدەدەن.",
+   "sections": [
+    {
+     "h": "پێشینە: دابڕانی هورمز و دەستکەوتەکانی 5%",
+     "t": [
+      "مەترسیی فیزیکی لە ڕێڕەوەکانی ترانزێتی ڕۆژهەڵاتی ناوەڕاست ڕۆژی دووشەممە بە شێوەیەکی بەرچاو زیادی کرد. کەشتییەکی گواستنەوەی گازی سروشتیی شلکراوە دوای پێکانی لەلایەن موشەکێکی نەناسراوەوە لە گەرووی هورمز ئاگری گرت، لە هەمان کاتدا سوپای ویلایەتە یەکگرتووەکان ڕۆژی یەکشەممە کەشتییەکی بازرگانیی لە کەنداوی عومان لەکارخست بەهۆی هەوڵدانی بۆ بڕینی گەمارۆکە. جگە لەوەش، هێزەکانی بەرگری موشەکێکیان لە ئاسمانی ڕیاز خستە خوارەوە. جێگری سەرۆک JD Vance ڕایگەیاند کە ویلایەتە یەکگرتووەکان بەدوای ئۆپەراسیۆنی سەربازیی گەورەدا ناگەڕێت دژی ئێران، لەکاتێکدا وەزیری دەرەوەی ئێران Abbas Araghchi ئاماژەی بەوەدا کە دانوستانەکانی ئاشتی بەهۆی نەمانی متماشەکانەوە درێژە دەکێشێن.",
+      "سەرەڕای پەککەوتنی توندی ڕێڕەوەکانی گواستنەوەی فیزیکیی وزە، پێوەرەکانی نەوتی خاو دابەزین. نەوتی خاوی WTI لە 7ی کانونی یەکەمی 2026 دابەزی بۆ 81.59 USD بۆ هەر بەرمیلێک، لەکاتێکدا نەوتی خاوی Brent دابەزی بۆ 89.89 USD بۆ هەر بەرمیلێک، کە دابەزینی هەفتانەی -6.03%ی بۆ Brent تەواو کرد. جیاوازیی ڕەها لە نێوان Brent و WTI لەسەر 8.30 USD بۆ هەر بەرمیلێک وەستاوە. لە هەمان کاتدا، گرێبەستەکانی داهاتووی زێڕ لە COMEX لە داخرانی ڕۆژانەدا بە 3784.8 USD بۆ هەر ئۆنسەیەک مامەڵەیان پێوەکرا.",
+      "نزمبوونەوەی نرخەکانی گرێبەستەکانی داهاتوو ڕەنگدانەوەی چاوەڕوانییە توندەکانی ڕێژەی سوودە. دەستکەوتی سندۆقی 10 ساڵەی گەنجینەی ئۆتۆمبێلی ئەمریکا گەیشتە 5.004% لە 7ی کانونی یەکەمی 2026، لەگەڵ مامەڵەکانی بەرەبەیانی سێشەممە کە دەستکەوتی 4.998%ی پاراستبوو لەگەڵ دەستکەوتی 30 ساڵەی گەنجینە بە ڕێژەی 5.357%. ئەگەرهاتنەکانی بازاڕ لەسەر Kalshi ئاماژە بە ئەگەری 97.0% دەکەن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لەلایەن یەدەگی فیدراڵییەوە لە 9ی کانونی یەکەمی 2026، کە مەودای ئامانجی پێوەر بەرز دەکاتەوە بۆ نێوان 4% و 4.25% دوای بەرزبوونەوەی مانگی ئەیلوول بۆ مەودای 3.75% بۆ 4%. نرخەکانی CME FedWatch بە هەمان شێوە ئەگەری 94.9%ی بەرزکردنەوەی ڕێژەی سوود نشان دەدەن."
+     ]
+    },
+    {
+     "h": "چەمکەکە: تیۆری کۆگاکردن و دەستکەوتەکانی ئاسانکاری",
+     "t": [
+      "شیکردنەوەی ئەوەی چرا گرێبەستەکانی داهاتوو لە کاتی ململانێی فیزیکی چالاکدا دادەبەزن، پێویستی بە تێگەیشتن لە تیۆری کۆگاکردن هەیە. تیۆری کۆگاکردن مۆدێلی جیاوازیی نرخ لە نێوان ڕادەستکردنی دەستبەجێی فۆری (spot) و ڕادەستکردنی داهاتوو—کە بە basis ناسراوە—دەکات وەک نەخشەیەک لە تێچووی ڕێژەی سوود، خەرجییەکانی کۆگاکردن، و دەستکەوتی ئاسانکاری (convenience yield).",
+      "دەستکەوتی ئاسانکاری نوێنەرایەتی بڕی پاداشت یان سودێکی شاراوە دەکات کە لە ڕاگرتنی مەخزۆنی فیزیکی بەدەست دێت لەبری گرێبەستێکی داهاتوو. ئەمە نرخی کارگێڕیی دابینکردنی سەربەستکراوی فیزیکی دەپێوێت لە بەرامبەر کەمیی دەستبەجێ لە زنجیرەی دابینکردندا. کاتێک نرخەکانی داهاتووی بینراو بە نزمتر لە نرخەکانی داهاتووی بێ-ئاربیتراژ مامەڵەیان پێوە دەکرێت کە لە نرخەکانی فۆری و تێچووی کۆگاکردنەوە هەژمار کراون، بازاڕەکە دەستکەوتێکی ئاسانکاریی ئەرێنی پیشان دەدات.",
+      "کۆی تێچووی ڕاگرتن (cost of carry) خەرجییەکانی کۆگاکردن و تێچووی دارایی سەرمایەی بەستراوە لە مەخزۆندا دەگرێتەوە. ڕێژە بەرزەکانی سوودی ناوەکی تێچووی ڕاگرتن بەرز دەکەنەوە چونکە دابینکردنی دارایی ڕاگرتنە فیزیکییەکان پێویستی بە پارەدانی سوودی بەرزتر هەیە. لەگەڵ زیاتربوونی تێچووی دابینکردنی دارایی، مەخزۆنە فیزیکییەکان گران دەبن بۆ ڕاگرتن مەگەر نرخە فۆرییە دەستبەجێکان پاداشتێکی بەرچاوی backwardation وەربگرن. لە بازاڕەکانی contangoدا، گرێبەستەکانی داهاتوو لە سەرووی نرخە فۆرییەکانەوە مامەڵەیان پێوە دەکرێت بۆ ڕەنگدانەوەی تێچووی ڕاگرتن، لەکاتێکدا backwardation تایبەتمەندە بەوەی نرخە فۆرییەکان لە سەرووی گرێبەستەکانی داهاتووەوە مامەڵەیان پێوە دەکرێت. Keynes ڕوانگەی backwardationی ئاساییی داڕشت وەک میکانیزمێک کە تێیدا داپۆشەرە بازرگانییە کورتخایەنەکان (short commercial hedgers) پاداشتێک بە مەزەندەکارە درێژخایەنەکان (long speculators) دەدەن بۆ گواستنەوەی مەترسیی نرخی کاڵاکان."
+     ]
+    },
+    {
+     "h": "توێژینەوەی ئەکادیمی: ڕێژەکانی سوودی ڕاستەقینە و پاداشتی مەترسیی جیۆپۆلیتیکی",
+     "t": [
+      "توێژینەوە ئەکادیمییەکان پشتڕاستی دەکەنەوە کە ڕژێمەکانی ڕێژەی سوودی ئابووریی گەورە کاریگەرییەکی بەهێزیان لەسەر پەیکەری ماوەی کاڵاکان هەیە. توێژینەوەیەک کە هەڵسەنگاندنی بۆ تیۆری کۆگاکردن لەسەر چەندین کاڵا کردووە، بەڵگەی ڕوونی دۆزیوەتەوە کە گۆڕانکاری لە basisدا ڕاستەوخۆ وەڵامی گۆڕانکارییەکانی ڕێژەی سوود و گۆڕانکارییە وەرزەیییەکانی دەستکەوتی ئاسانکاری دەداتەوە.",
+      "لێکۆڵینەوە ئەزموونییەکان کە سەرنجیان لەسەر پێوەرەکانی وزەیە پیشانی دەدەن کە گرێبەستە کورتخایەنەکان وەڵامی هۆکاری جیاواز دەدەنەوە بە بەراورد بە گرێبەستە درێژخایەنەکان. توێژینەوەکە سەلماندی کە بۆ ماوەکانی 1 مانگ و 3 مانگ، جیاوازیی دەستکەوتی ئاسانکاری، بەرهەمهێنانی نەوتی خاو، بەرژەوەندیی کراوە (open interest)، و قەبارەی مامەڵەکردن کۆنتڕۆڵێکی بەرچاو لەسەر جیاوازیی WTI/Brent پەیڕەو دەکەن، کە ئەمەش دیانامیکی دابینکردنی هەرێمی لە مانگە کورتەکانی گرێبەستدا پشتڕاست دەکاتەوە.",
+      "بە پشتبەستن بەم پەیکەرە، توێژینەوەیەک بە بەکارهێنانی ناوەندگیریی مۆدێلی دینامیکی سەلماندی کە دەستکەوتەکانی ئاسانکاری، چالاکیی ئابووریی جیهانی، و دەستکەوتی سندۆقەکانی حکومەت وەک دیاریکەرە بەردەوامەکانی جیاوازیی نرخی نەوتی WTI/Brent لەگەڵ کاتدا کاردەکەن. نووسەران دۆزیویانەتەوە کە مەترسیی جیۆپۆلیتیکی، نادیاریی بازاڕی پشکەکان، و ئاستەنگەکانی پاڵاوتن بەشێوەی خولی کاریگەریی کاتیی دووەمی دادەنێن بەپێی ڕژێمی ئابووریی باو."
+     ]
+    },
+    {
+     "h": "شیکردنەوەی پەیکەری ماوە: Backwardation بەرامبەر تێچووی ڕاگرتن لەژێر ڕێژە بەرزەکاندا",
+     "t": [
+      "بۆ هەڵسەنگاندنی پەیکەری ماوەی کاڵاکان، مامەڵەکاران دەبێت هاوسەنگی لە نێوان پاداشتی مەترسیی جیۆپۆلیتیکیی فیزیکی و تێکچوونی داواکاریی نەختینەییدا ڕابگرن. مەترسیی سیاسی ڕەنگدانەوەی ئەو ئەگەرهاتنەیە کە ململانێ یان بڕیارە سیاسییەکان قازانجی چاوەڕوانکراوی کۆمپانیاکان یان گەیاندنی دابینکردنی فیزیکی گۆڕانکاری بەسەردا بهێنن.",
+      "کاتێک ڕێژەی سوودی بانکی ناوەندی بەرز دەبێتەوە، تێچووی ڕاگرتنی مەخزۆن زیاتر دەبێت. لەگەڵ بوونی دەستکەوتی سندۆقی 10 ساڵەی گەنجینە لەسەر 5.004%، ڕاگرتنی نەوتی خاوی فیزیکی بارگرانییەکی بەرزی سوود دروست دەکات. بەشداربووانی بازاڕی بازرگانی مەخزۆنی فیزیکیی زیادە دەفرۆشن بۆ خۆپاشدان لە تێچووی ڕاگرتن، کە ئەمەش بەردەستبوونی فۆریی دەستبەجێ زیاد دەکات و backwardation تەخت دەکات تەنانەت لە کاتێکدا گرژییە جیۆپۆلیتیکییە هەرێمییەکان بەردەوامن.",
+      "گۆڕانکارییەکانی دەستکەوتی ئاسانکاریی کورتخایەن بەراورد بکە لەگەڵ چاوەڕوانییەکانی ڕێژەی سوودی درێژخایەن. ئەگەر تێچووی ڕاگرتن خێراتر لە پاداشتی مەترسیی دابینکردنی فیزیکی بەرز بێتەوە، کەوانەی گرێبەستەکانی داهاتوو بەرەو contango دەجووڵێت سەرەڕای هەواڵەکانی پەککەوتنی دابینکردن."
+     ]
+    },
+    {
+     "h": "نموونەی کارپێکراو: چەندایەتیکردنی جیاوازییەکانی WTI/Brent و دەستکەوتی ڕۆڵ لەسەر داتاکانی ئەمڕۆ",
+     "t": [
+      "یەکەم، جیاوازیی ڕەها لە نێوان نەوتی خاوی Brent و نەوتی خاوی WTI بپێوە بە بەکارهێنانی ژمارەکانی داخرانی دوایی. لەگەڵ WTI لەسەر 81.59 USD بۆ هەر بەرمیلێک و Brent لەسەر 89.89 USD بۆ هەر بەرمیلێک، جیاوازیی ڕەها دەبێتە 8.30 USD بۆ هەر بەرمیلێک.",
+      "دووەم، پاداشتی ڕێژەی سەدیی ڕێژەیی Brent بەسەر WTI دیاری بکە.",
+      "سێیەم، تێچووی دابینکردنی دارایی ساڵانە بۆ هەر بەرمیلێک نەوتی خاوی WTI هەژمار بکە.",
+      "چوارەم، سنووری بەرکەوتنی دۆلار دابنێ. بە گریمانەکردنی قەبارەی هەژمارێک بە بڕی 100000 USD و سنووری زۆرترین مەترسیی 1% برای هەر مامەڵەیەک، زۆرترین مەترسیی قبوڵکراو بۆ هەر مامەڵەیەکی جیاوازی (spread) دەبێتە 1000 USD."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی ئەنجامدانی مامەڵە و مەترسییە سەرەکییەکان کە دەبێت لێیان دووربکەویتەوە",
+     "t": [
+      "ڕێنماییکردنی پەیکەری ماوەی کاڵاکان لە کاتی توندکردنەوەی چالاکی بانکی ناوەندیدا پێویستی بە کۆنترۆڵی سیستماتیکی مەترسی هەیە لە سەرانسەری گرێبەستەکانی داهاتوودا.",
+      "وا گریمانە مەکە کە ڕووداوە سەربازییە سەرەکییەکان بەرزبوونەوەی نرخەکانی گرێبەستەکانی داهاتوو مسۆگەر دەکەن. ڕێژە بەرزەکانی سوودی ڕاستەقینە تێچووی ڕاگرتن بەرز دەکەنەوە، و مەخزۆنە بازرگانییەکان ناچار دەکەن بێنە ناو بازاڕی فۆرییەوە و دژایەتیی پاداشتی مەترسیی فیزیکی دەکەن."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەدواداچوون بۆ ئەگەرەکانی بڕیاری ڕێژەی سوود بکە، وەکو ئەگەری 97.0% بۆ بەرزکردنەوەی ڕێژەی سوودی فیدراڵی لە 9ی کانونی یەکەمی 2026، بۆ پێشبینیکردنی گۆڕانکاری لە تێچووی ڕاگرتندا.",
+    "جیاوازییەکانی ڕۆژانەی نەوتی خاوی WTI و Brent هەژمار بکە بۆ دیاریکردنی ئەوەی ئایا دەستکەوتەکانی ئاسانکاریی کورتخایەن فراوان دەبن یان تەسک دەبنەوە.",
+    "دەستکەوتی سندۆقی 10 ساڵەی گەنجینە بە ڕێژەی 5.004% ڕاستەوخۆ بخرێتە ناو هەژمارکردنی ڕاگرتنی مەخزۆنی فیزیکییەوە.",
+    "شۆکەکانی دابینکردنی شوێنیی کورتخایەن جیا بکەرەوە لە ئاراستەکانی گەشەی ئابووریی گەورەی درێژخایەن."
+   ],
+   "mistakes": [
+    "پشتگوێخستنی تێچووی ڕاگرتنی ڕێژەی سوود لە کاتی چوونه‌ناوەوە بۆ پۆزیشنەکانی کۆگاکردنی فیزیکیی درێژخایەن لە سەردەمی دەستکەوتە بەرزەکاندا.",
+    "مامەڵەکردن لەگەڵ پەککەوتنی کاتیی گواستنەوەی دەریایی وەک گۆڕانکاریی درووستبووی هەمیشەیی لە داواکاریی جیهانیی کاڵاکاندا.",
+    "پاراستنی زۆرترین قەبارەی پۆزیشن ڕاستەوخۆ پێش ڕاگەیاندنی بڕیارە سەرەکییەکانی سیاست نەختینەیی."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "دەستکەوتێکی شاراوە لەسەر ڕاگرتنی مەخزۆنەکان."
+    ],
+    [
+     "Contango",
+     "بارودۆخێکی بازاڕە کە تێیدا نرخەکانی گرێبەستی داهاتوو بە بەرزتر لە نرخە فۆرییە ئێستاییەکان مامەڵەیان پێوە دەکرێت."
+    ],
+    [
+     "Political Risk",
+     "ئەو مەترسییەی ڕووبەڕووی وەبەرهێنەران، کۆمپانیاکان، و حکومەتەکان دەبێتەوە کە بڕیارە سیاسییەکان، ڕووداوەکان، یان بارودۆخەکان کاریگەریی بەرچاو لەسەر قازانجی ئەکتەرێکی بازرگانی یان نرخی چاوەڕوانکراوی کردەوەیەکی ئابووریی دیاریکراو دروست دەکەن."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "LNG tanker attacked in Hormuz as Vance says U.S. not eyeing ‘major combat operations’ against Iran",
+   "url": "https://www.cnbc.com/2026/12/08/trump-iran-war-hormuz-oil.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-08",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-08T07:53: LNG tanker attacked in Hormuz as Vance says U.S. not eyeing ‘major combat operations’ against Iran. The article's own text: Any escalation of military action in the Strait of Hormuz would lead to a decline in oil flows and put pressure on rates while boosting risk premia on vessels. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu An outbound liquefied natural gas tanker caught fire after being struck in the Strait of Hormuz by an \"unknown projectile' on Monday, as hostilities escalated in the energy chokepoint. \"The LNG tanker has suffered a fire onboard which has not yet been fully contained,\" U.K. Maritime Trade Operations said, adding that the crew is safe and no environmental damage has been reported. The incident comes on the back of the U.S. military disabling a commercial tanker in the Gulf of Oman on Sunday for trying to breach its blockade. Attacks on vessels transiting through the Strait of Hormuz have escalated in recent weeks, as mediators are still struggling to revive stalled peace talks. Iran's foreign minister Abbas Araghchi, speaking with Tucker Carlson on Monday, said that the peace deal with the U.S. is dragging because there is a lack of trust. \"This time, we want this war to be ended, in a way that it is not repeated anymore,\" he said. U.S. Vice President JD Vance on Monday said that despite…",
+   "checked": {
+    "at": "2026-12-08T08:34:54+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Iran war live: Tehran wants a ‘real peace’ deal; missile downed over Riyadh",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/8/iran-war-live-tehran-wants-real-peace-deal-missile-downed-over-riyadh?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-08",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-08T00:00: Iran war live: Tehran wants a ‘real peace’ deal; missile downed over Riyadh. The article's own text: Comments come as Iran urges a deal that ensures ‘real peace’ and warns the country is prepared to fight back hard. play video Video Duration 01 minutes 30 seconds play-arrow 01:30 Iranians fear renewed attacks despite Israel’s leadership change",
+   "checked": {
+    "at": "2026-12-08T08:34:55+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-07",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3784.8 on 2026-12-07; change over 1 day: 0.04%; change over 1 week: 3.25%; change over 1 month: -7.99%; change over 1 year: -10.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-08T08:34:13+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "WTI crude oil — WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-07",
+   "excerpt": "WTI crude oil (USD/bbl), source WTI crude oil · Yahoo Finance: daily close 81.59 on 2026-12-07; change over 1 day: -1.88%; change over 1 week: -0.98%; change over 1 month: -9.87%; change over 1 year: 36.74%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-08T08:34:13+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-07",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 89.89 on 2026-12-07; change over 1 day: -1.9%; change over 1 week: -6.03%; change over 1 month: -8.55%; change over 1 year: 42.1%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-08T08:34:14+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-07",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.004 on 2026-12-07; change over 1 day: -0.36%; change over 1 week: 1.65%; change over 1 month: 3.45%; change over 1 year: 21.81%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-08T08:34:13+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-08",
+   "excerpt": "Fed funds target range 3.75–4.0%. Market-implied odds for the next meetings: [{\"date\": \"2026-12-09\", \"odds\": {\"hike 25bp\": 97.0, \"hold\": 1.5, \"cut more than 25bp\": 0.5}}, {\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 54.7, \"hold\": 40.9, \"hike more than 25bp\": 2.5}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-08T08:34:54+00:00",
+    "status": 429
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Treasury yields little changed ahead of Fed’s December meeting",
+   "url": "https://www.cnbc.com/2026/12/08/treasury-yields-fed-rate-decision-december.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-08",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-08T07:17: Treasury yields little changed ahead of Fed’s December meeting. The article's own text: Yields on U.S. Treasurys were little changed on Tuesday. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Yields on U.S. Treasurys were little changed on Tuesday, with yields on longer-maturity notes edging lower as investors awaited the Federal Reserve's final interest rate decision of the year. At 1:35 a.m. ET, the yield on the benchmark 10-year Treasury note was flat at 4.998%. The yield on the 2-year Treasury was also unchanged, while the 30-year Treasury yield was 1 basis point lower at 5.357%. One basis point is equal to 0.01%, and yields and prices move in opposite directions. The Federal Reserve kicks off its two-day monetary policy meeting on Tuesday, which will conclude with an interest rate decision. Markets are currently pricing in a 95% chance that the Fed will raise its key interest rate by 25 basis points, according to the CME's FedWatch tool. Policymakers at the Fed raised their benchmark interest rate to a target range of 3.75% to 4% in September, marking the central bank's first rate hike since 2023. In a note on Monday, analysts at Deutsche Bank said they expected the Fed to deliver a second rate increase this week, and for the central bank's dot plot to signal additional…",
+   "checked": {
+    "at": "2026-12-08T08:34:54+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "The Fed's looming interest rate increase is the easy part. What comes next will be harder",
+   "url": "https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-07",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-07T20:42: The Fed's looming interest rate increase is the easy part. What comes next will be harder. The article's own text: Raising rates might be the easiest decision the Fed will have to make for a while. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Raising interest rates this week might be the easiest decision the Federal Reserve will have to make for a while. Markets have fully priced a quarter percentage-point rate increase when the rate-setting Federal Open Market Committee concludes its meeting Wednesday. That would boost its benchmark borrowing rate to a range between 4% and 4.25%. With inflation still well above the central bank's 2% target, markets expect further hikes next year as well. But with the labor market flashing signs of weakening, those may be a harder sell. \"I don't think they need to,\" said David Kelly, chief global strategist at JPMorgan Asset Management. \"They ought to be a little cautious about just how fast they're raising rates here, because this economy just doesn't need it.\" In Kelly's view, there are \"contradictions throughout the macro economy.\" They include both low job creation and low unemployment, elevated inflation readings but subdued expectations for the future, and a housing market \"in the doldrums\" even as much of the rest of the economy powers ahead. Broadly speaking, the…",
+   "checked": {
+    "at": "2026-12-08T08:34:55+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "The Fed is likely to raise interest rates on Dec. 9 — here's what that means for borrowers",
+   "url": "https://www.cnbc.com/2026/12/07/fed-december-interest-rate-hike-borrowers.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-07",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-07T16:23: The Fed is likely to raise interest rates on Dec. 9 — here's what that means for borrowers. The article's own text: The Federal Reserve is widely expected to raise its benchmark interest rate by a quarter percentage point at its December meeting. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The Federal Reserve is widely expected to raise its benchmark interest rate this week and again in early 2027 as policymakers work to bring inflation under control. On Nov. 25, the personal consumption expenditures price index , the Fed's preferred inflation gauge, showed that core inflation — a metric that excludes food and energy prices, which can be volatile — accelerated at its fastest pace in three years. \"America's inflation problem is bigger than an energy shock,\" said Heather Long, chief economist at Navy Federal Credit Union. \"The Federal Reserve has to act in December and likely January,\" she said. On Friday, a weaker-than-expected November jobs report reinforced expectations for a quarter-point move over a possible half-point hike. As of Monday, investors were pricing in a 94.9% chance of a quarter-percentage-point interest rate increase at the Federal Open Market Committee's Dec. 8-9 meeting, according to CME Group's FedWatch tool. Less certain is how much further rates may need to rise to bring inflation back…",
+   "checked": {
+    "at": "2026-12-08T08:34:55+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Theory of storage",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Theory_of_storage",
+   "date": "2024-01-15",
+   "excerpt": "The Theory of Storage describes features observed in commodity markets:",
+   "checked": {
+    "at": "2026-12-08T08:34:56+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Commodity Futures Prices: Some Evidence on Forecast Power, Premiums, and the Theory of Storage",
+   "url": "https://doi.org/10.1086/296385",
+   "publisher": "The Journal of Business",
+   "authors": [
+    "Eugene F. Fama",
+    "Kenneth R. French"
+   ],
+   "date": "1987",
+   "cited_by": 1330,
+   "excerpt": "We examine two models of commodity futures prices. The theory of storage explains the difference between contemporaneous futures and spot prices (the basis) in terms of interest changes, warehousing costs, and convenience yields. We find evidence of variation in the basis in response to both interest rates and seasonals in convenience yields. The second model splits a futures price into an expected premium and a forecast of the maturity spot price. We find evidence of forecast power for 10 of 21 commodities and time-varying expected premiums for five commodities.",
+   "checked": {
+    "at": "2026-12-08T08:34:56+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "ref",
+   "title": "Convenience yield",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Convenience_yield",
+   "date": "2026-07-12",
+   "excerpt": "A convenience yield is an implied return on holding inventories. It is the difference between the theoretically implied non-arbitrage forward price based on the current spot price and the cost of carry, and the actually observed forward price which is usually lower.",
+   "checked": {
+    "at": "2026-12-08T08:34:56+00:00",
+    "status": 200
+   },
+   "n": 13
+  },
+  {
+   "kind": "ref",
+   "title": "Contango",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Contango",
+   "date": "2026-09-17",
+   "excerpt": "Contango is a situation in which the futures price of a commodity is higher than the spot price. In a contango situation, arbitrageurs or speculators are \"willing to pay more for a commodity [to be received] at some point in the future than to purchase the commodity immediately. This may be due to people's desire to pay a premium to have the commodity in the future rather than paying the costs of storage and carry costs of buying the commodity today.\" On the other side of the trade, hedgers are happy to sell futures contracts and accept the higher-than-expected returns. A contango market is also known as a normal market or carrying-cost market.",
+   "checked": {
+    "at": "2026-12-08T08:34:56+00:00",
+    "status": 200
+   },
+   "n": 14
+  },
+  {
+   "kind": "ref",
+   "title": "Real interest rate",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Real_interest_rate",
+   "date": "2026-11-29",
+   "excerpt": "The real interest rate is the rate of interest an investor, saver or lender receives after allowing for inflation. It can be described more formally by the Fisher equation, which states that the real interest rate is approximately the nominal interest rate minus the inflation rate.",
+   "checked": {
+    "at": "2026-12-08T08:34:56+00:00",
+    "status": 200
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Efficient Asset Portfolios and the Theory of Normal Backwardation",
+   "url": "https://doi.org/10.1086/261148",
+   "publisher": "Journal of Political Economy",
+   "authors": [
+    "Colin Andre Carter",
+    "Gordon C. Rausser",
+    "Andrew Schmitz"
+   ],
+   "date": "1983",
+   "cited_by": 249,
+   "excerpt": "Keynes (1930), with his theory of normal backwardation, emphasized the financial risk posed by the necessity for carrying inventories of agricultural products, and he suggested futures markets exist to fa~ilitate hedging. 1 In his view, futures prices are unreliable estimates of the cash or spot price prevailing on the date of expiry of the futures contract. He belie ~ed it .\"normal\" for the futures price to be a downward biased estimate of the forthcoming spot price. This theory, in effect, argues that speculatrirs sell Ilin_ surance ll to hedgers and that the market is \"normally\" inefficient since the futures price is not an unbiased estimate of the subsequent spot price. 2 Keynes argued that hedgers use futures markets to avoid risks and they pay, on the average, a significant premium to the speculator for this insurance. The long speculator realizes the premium by refusing to purchase a contract from the short hedger except at the price below that which the futures price is expected to approach. Telser (1959, 1960) and Cootner (1960) have both .tested their interpretation of the theory of normal backwardation and have obtained conflicting results. Cootner found evidence to support the theory of normal backwardation, while Telser's conclusions were contrary.• Several other writers have also tested the validity of the theory of normal backwardation.A succinct summary of…",
+   "checked": {
+    "at": "2026-12-08T08:34:57+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "The WTI/Brent oil futures price differential and the globalisation-regionalisation hypothesis",
+   "url": "https://doi.org/10.1504/ijbaaf.2019.099309",
+   "publisher": "International Journal of Banking Accounting and Finance",
+   "authors": [
+    "Michail Filippidis",
+    "Renatas Kizys",
+    "George N. Filis"
+   ],
+   "date": "2019",
+   "cited_by": 9,
+   "excerpt": "This study examines the globalisation-regionalisation hypothesis in the WTI/Brent crude oil futures price differential by considering a set of potential crude oil-market specific and oil futures market specific determinants at 1, 3 and 6 months to maturity contracts. We employ monthly data over the period 1993:1-2016:12. Our results show that different determinants explain the spread between the WTI and Brent futures prices at different maturities. In the shorter-run maturities (1-month and 3-month) we find that spreads of the convenience yield, oil production, open interest and trading volume exercise significant effects in the WTI/Brent futures price differential. By contrast, for longer-run maturities (6-month), spreads of the oil production, oil consumption and open interest seem to exercise the most significant effects. We further provide evidence of a regionalised oil futures market over the short-run. The findings of this study provide valuable information to energy investors, traders and hedgers.",
+   "checked": {
+    "at": "2026-12-08T08:34:57+00:00",
+    "status": 302
+   },
+   "n": 17
+  },
+  {
+   "kind": "paper",
+   "title": "Evaluating robust determinants of the WTI/Brent oil price differential: A dynamic model averaging analysis",
+   "url": "https://doi.org/10.1002/fut.22414",
+   "publisher": "Journal of Futures Markets",
+   "authors": [
+    "Michail Filippidis",
+    "George N. Filis",
+    "Georgios Magkonis"
+   ],
+   "date": "2023",
+   "cited_by": 15,
+   "excerpt": "We investigate the robust determinants of the West Texas Intermediate/Brent oil price differential by employing a time‐varying framework. To achieve this, a dynamic model averaging framework is used, considering monthly data over the period 1994:1–2021:3. Our results suggest that the convenience yield, the global economic activity index, and the government bond yields act as the main factors that exercise a persistent and significant impact, for the largest part of the study period, although at different magnitude. More importantly, though, we show that at different time periods there are additional factors that exercise a significant impact on the oil price differential, such as refining constraints, stock market volatility, trading volume, and geopolitical risk. Thus, unless a dynamic modeling framework is employed, the full spectrum of the related effects cannot be revealed. A series of tests confirm the robustness of our findings. Several policy implications of these results are also discussed.",
+   "checked": {
+    "at": "2026-12-08T08:34:57+00:00",
+    "status": 302
+   },
+   "n": 18
+  },
+  {
+   "kind": "ref",
+   "title": "Political risk",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Political_risk",
+   "date": "2026-09-09",
+   "excerpt": "Political risk is a type of risk faced by investors, corporations, and governments that political decisions, events, or conditions will significantly affect the profitability of a business actor or the expected value of a given economic action. Political risk can be understood and managed with reasoned foresight and investment.",
+   "checked": {
+    "at": "2026-12-08T08:34:56+00:00",
+    "status": 200
+   },
+   "n": 19
+  }
+ ],
+ "words": 1021,
+ "read_min": 5,
+ "check": {
+  "supported": 23,
+  "partial": 5,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
