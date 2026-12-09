@@ -1,20 +1,20 @@
 {
- "updated_at": "2026-12-09T04:51:06.201557+00:00",
+ "updated_at": "2026-12-09T05:06:10.106993+00:00",
  "min": {
   "BTC": 500,
   "ETH": 1000,
   "stable": 10000000
  },
  "totals24": {
+  "USDC": {
+   "n": 122,
+   "amount": 4796224496,
+   "usd": 4796224496
+  },
   "BTC": {
    "n": 106,
    "amount": 230729.07,
    "usd": 10828294243
-  },
-  "USDC": {
-   "n": 122,
-   "amount": 4719583523,
-   "usd": 4719583523
   },
   "ETH": {
    "n": 145,
@@ -30,7 +30,7 @@
  "hourly": [
   {
    "h": "2026-12-08T13",
-   "usd": 129359154
+   "usd": 56000000
   },
   {
    "h": "2026-12-08T14",
@@ -66,10 +66,49 @@
   },
   {
    "h": "2026-12-09T04",
-   "usd": 2818443853
+   "usd": 2918443855
+  },
+  {
+   "h": "2026-12-09T05",
+   "usd": 50000125
   }
  ],
  "events": [
+  {
+   "asset": "USDC",
+   "amount": 50000125,
+   "usd": 50000125,
+   "tx": "0x4acec17ccd3e75cc1a7b19cef9656c1ad497f271c5378b4bb0ac61da42784466",
+   "from": "0x28c5b0445d0728bc25f143f8eba5c5539fae151a",
+   "to": "0xa9d1e08c7793af67e9d92fe308d5697fb81d3e43",
+   "at": "2026-12-09T05:04:50.104930+00:00",
+   "to_name": "Coinbase 10",
+   "to_kind": "cex"
+  },
+  {
+   "asset": "USDC",
+   "amount": 50000001,
+   "usd": 50000001,
+   "tx": "0x92ebed087103ae215b1c75fe5867d320d3bbac8929ba108adbb119b897b0b7f8",
+   "from": "0x55fe002aeff02f77364de339a1292923a15844b8",
+   "to": "0x28c5b0445d0728bc25f143f8eba5c5539fae151a",
+   "at": "2026-12-09T04:59:43.476270+00:00",
+   "from_name": "Circle",
+   "from_kind": "entity"
+  },
+  {
+   "asset": "USDC",
+   "amount": 50000001,
+   "usd": 50000001,
+   "tx": "0x037e9184eb4997805bd6384b53356f5532f0414e9fed4899b72d19d23c746dc6",
+   "from": "0x0000000000000000000000000000000000000000",
+   "to": "0x55fe002aeff02f77364de339a1292923a15844b8",
+   "at": "2026-12-09T04:58:00.726554+00:00",
+   "from_name": "Null Address",
+   "from_kind": "blocked",
+   "to_name": "Circle",
+   "to_kind": "entity"
+  },
   {
    "asset": "BTC",
    "amount": 1132.7,
@@ -802,39 +841,6 @@
    "from": "0xf30ba13e4b04ce5dc4d254ae5fa95477800f0eb0",
    "to": "0xf8191d98ae98d2f7abdfb63a9b0b812b93c873aa",
    "at": "2026-12-08T18:07:23+00:00"
-  },
-  {
-   "asset": "USDC",
-   "amount": 23527773,
-   "usd": 23527773,
-   "tx": "0x6f00ddf39e46a8e2dc17c3de071e4bf1499dec86f25817edf67fedce1256f187",
-   "from": "0x55fe002aeff02f77364de339a1292923a15844b8",
-   "to": "0x0000000000000000000000000000000000000000",
-   "at": "2026-12-08T18:07:12.902767+00:00",
-   "from_name": "Circle",
-   "from_kind": "entity",
-   "to_name": "Null Address",
-   "to_kind": "blocked"
-  },
-  {
-   "asset": "USDC",
-   "amount": 123642059,
-   "usd": 123642059,
-   "tx": "0x5aabf1fa104ed7eb2559845ea6a8542f770ef73d707c3651d1ac15a050a8e113",
-   "from": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
-   "to": "0x06cff7088619c7178f5e14f0b119458d08d2f5ef",
-   "at": "2026-12-08T18:07:12.902706+00:00"
-  },
-  {
-   "asset": "USDC",
-   "amount": 23435438,
-   "usd": 23435438,
-   "tx": "0x5c79e2fb5359236912d1f2642d026543e3c61a9f5ff2584bb8d0d508d767354e",
-   "from": "0x64abd99857b2741f1c0d533e2471e30c03662675",
-   "to": "0x55fe002aeff02f77364de339a1292923a15844b8",
-   "at": "2026-12-08T18:07:12.902109+00:00",
-   "to_name": "Circle",
-   "to_kind": "entity"
   }
  ]
 }
