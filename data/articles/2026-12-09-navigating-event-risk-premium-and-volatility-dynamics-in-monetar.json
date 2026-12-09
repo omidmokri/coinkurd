@@ -1,0 +1,700 @@
+{
+ "slug": "2026-12-09-navigating-event-risk-premium-and-volatility-dynamics-in-monetar",
+ "date": "2026-12-09",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-09T09:09:20+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "DXY",
+  "EURUSD",
+  "USDJPY",
+  "US10Y",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-08",
+   "close": 104.74,
+   "chg_1d": 0.1,
+   "chg_1w": 0.02,
+   "chg_1m": 2.39,
+   "chg_1y": 5.81,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-08",
+   "close": 1.0846,
+   "chg_1d": -0.17,
+   "chg_1w": -0.56,
+   "chg_1m": -3.1,
+   "chg_1y": -7.41,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-08",
+   "close": 160.658,
+   "chg_1d": 0.14,
+   "chg_1w": 0.49,
+   "chg_1m": 1.72,
+   "chg_1y": 3.26,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-08",
+   "close": 21.83,
+   "chg_1d": -6.15,
+   "chg_1w": 13.34,
+   "chg_1m": 9.59,
+   "chg_1y": 38.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-08",
+   "close": 5.004,
+   "chg_1d": 0.0,
+   "chg_1w": -0.99,
+   "chg_1m": 2.98,
+   "chg_1y": 20.9,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-07",
+   "close": 5.01,
+   "chg_1m": 0.11,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     5,
+     6,
+     7,
+     8,
+     2
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     6,
+     7
+    ],
+    [],
+    []
+   ],
+   [
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    1
+   ],
+   [
+    10
+   ],
+   [],
+   [
+    8
+   ]
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    12
+   ],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [
+     {
+      "expr": "3.75 + 0.25",
+      "result": "4.00",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "50000 × 1 ÷ 100",
+      "result": "500",
+      "given": {
+       "hypothetical account (USD)": 50000.0,
+       "risk per trade (%)": 1.0
+      }
+     }
+    ],
+    []
+   ],
+   [
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Navigating Event Risk Premium and Volatility Dynamics in Monetary Policy Super Weeks",
+   "dek": "Discover how to evaluate implied volatility spikes, model post-announcement volatility collapses, and protect capital during overlapping interest rate and inflation data releases.",
+   "sections": [
+    {
+     "h": "Macro Context: The Multi-Central Bank and Inflation Super-Week",
+     "t": [
+      "On December 9, 2026, the Federal Open Market Committee concludes its policy meeting. The central bank is expected to increase its benchmark interest rate by 25 basis points to a target range of 4%-4.25% from the existing target range of 3.75% to 4%, which was set in September. Kalshi prediction markets reflect a 97.0% probability of a 25 basis point hike, while CME FedWatch tool data indicates a roughly 95% probability.",
+      "Inflationary pressures remain persistent, with the preferred personal consumption expenditures inflation measure accelerating to 3.8% in October, well above the 2% official target. A CNBC survey reveals that 72% of respondents consider current inflation concerning because it extends beyond energy prices, while 35% believe economic growth must be slowed below potential to achieve target price stability.",
+      "Across financial markets, the benchmark US 10-year Treasury yield closed at 5.004%, reflecting elevated yield expectations. Concurrently, the Volatility Index rose by 13.34% over the prior week to reach 21.83, while the US Dollar Index traded at 104.74 and EUR/USD closed at 1.0846 amidst political commentary demanding lower borrowing costs."
+     ]
+    },
+    {
+     "h": "The Theoretical Core: Implied Volatility Term Structure and Event Jump Risk",
+     "t": [
+      "The Federal Open Market Committee is established by law to manage open market operations and direct interest rate decisions.",
+      "Implied volatility represents the market forward-looking expectations of price dispersion derived from option prices. Prior to scheduled high-impact events, front-month options experience a demand spike as traders purchase protection or speculative exposure. This creates an inverted implied volatility term structure, where short-dated implied volatility trades at a substantial premium relative to longer-dated volatility.",
+      "As soon as the policy outcome and summary projections are announced, event uncertainty resolves instantly. Consequently, the event risk premium component embedded in option premiums collapses rapidly, a process known as volatility crush. Understanding this mechanism prevents traders from overpaying for option protection right before policy announcements."
+     ]
+    },
+    {
+     "h": "What Research Says: Empirical Behavior of Volatility Risk Premia Around Central Banks",
+     "t": [
+      "Empirical financial research provides valuable insight into asset price behavior surrounding monetary announcements.",
+      "In foreign exchange markets, research analyzing high-frequency exchange rate movements confirmed that macroeconomic announcements generate significant impacts on exchange rates in the 15 minutes post-announcement. However, the significance of these effects decreases rapidly across longer time frames.",
+      "Focusing on equity dynamics, research documented large average excess returns on U.S. equities in anticipation of scheduled Federal Open Market Committee decisions. Interestingly, no such effect was found in U.S. Treasury securities or money market futures.",
+      "In addition, research demonstrated that conditional stock return volatility following monetary policy releases rises more for firms with stickier prices than for firms with more flexible prices."
+     ]
+    },
+    {
+     "h": "Deconstructing the Volatility Crush: Option Straddles and Expected Move Calculation",
+     "t": [
+      "To evaluate how much price movement the market expects during an event week, traders analyze the price of an At-The-Money straddle. An At-The-Money straddle consists of purchasing both a call option and a put option at the current spot price with the same expiration date.",
+      "A standard mathematical approximation for the expected percentage move over a given period is derived by scaling annualized implied volatility by the square root of time.",
+      "Comparing the daily implied move derived from options with the historical average true range enables traders to determine whether the market is overpricing or underpricing upcoming event jump risk."
+     ]
+    },
+    {
+     "h": "Practical Application: Worked Example on EUR/USD and Rates Volatility",
+     "t": [
+      "Consider a trading scenario using live market data. On December 8, 2026, the Volatility Index closed at 21.83, and the EUR/USD exchange rate closed at 1.0846.",
+      "Assume a hypothetical account balance of 50000 USD with a maximum risk tolerance per trade of 1%. The maximum monetary risk allowed is 500 USD.",
+      "This quantitative sizing process ensures that account equity is protected against maximum expected event volatility without relying on arbitrary stop-loss placement."
+     ]
+    },
+    {
+     "h": "Execution Protocols: Slippage, Spread Widening, and High-Impact Days",
+     "t": [
+      "During high-impact central bank announcements, market liquidity conditions degrade rapidly as institutional liquidity providers temporarily withdraw order book depth. This structural shift causes bid-ask spreads to widen significantly across spot foreign exchange and interest rate markets."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate 1-day implied volatility using short-term option pricing to establish realistic expected movement ranges.",
+    "Review market-implied rate expectations, such as Kalshi probability metrics of 97.0% for a 25 basis point rate adjustment.",
+    "The bulk of asset price adjustments following major macroeconomic news announcements occurs within the first minute.",
+    "Scale position sizing dynamically based on implied volatility parameters rather than historical average ranges.",
+    "Monitor benchmark yield references like the US 10-year Treasury yield at 5.004% for systemic rate adjustments."
+   ],
+   "mistakes": [
+    "Buying long options immediately prior to an event release, which leads to capital loss due to post-announcement volatility crush.",
+    "Placing tight stop-loss orders near spot prices during liquidity withdrawal windows, risking premature stop execution from artificial spread widening.",
+    "Using static historical volatility models instead of implied volatility metrics to size positions during super-weeks."
+   ],
+   "terms": [
+    [
+     "Pre-FOMC Announcement Drift",
+     "The empirical tendency for equity markets to experience positive average excess returns prior to scheduled monetary policy releases."
+    ],
+    [
+     "Federal Open Market Committee",
+     "The policy-making body of the Federal Reserve System responsible for open market operations and interest rate setting."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "مدیریت پریمیوم ریسک رویداد و دینامیک‌های نوسان‌پذیری در ابرهفته‌های سیاست پولی",
+   "dek": "کشف نحوه ارزیابی جهش‌های نوسان‌پذیری ضمنی، مدل‌سازی فروپاشی نوسان‌پذیری پس از بیانیه، و محافظت از سرمایه در طول انتشار هم‌زمان داده‌های نرخ بهره و تورم.",
+   "sections": [
+    {
+     "h": "بستر کلان: ابرهفته چند بانک مرکزی و تورم",
+     "t": [
+      "در ۹ دسامبر ۲۰۲۶، کمیته بازار باز فدرال جلسه سیاستی خود را به پایان می‌رساند. انتظار می‌رود بانک مرکزی نرخ بهره پایه خود را ۲۵ نقطه پایه افزایش دهد و به محدوده هدف ۴٪ تا ۴.۲۵٪ برساند، در حالی که محدوده هدف قبلی که در سپتامبر تعیین شده بود ۳.۷۵٪ تا ۴٪ بود. بازارهای پیش‌بینی Kalshi احتمال ۹۷.۰٪ را برای افزایش ۲۵ نقطه پایه‌ای نشان می‌دهند، در حالی که داده‌های ابزار CME FedWatch نشان‌دهنده احتمال تقریباً ۹۵٪ است.",
+      "فشارهای تورمی همچنان تداوم دارند، به طوری که شاخص تورم هزینه‌های مصرف شخصی (PCE) که معیار مورد علاقه بانک مرکزی است، در ماه اکتبر به ۳.۸٪ شتاب یافته که بسیار بالاتر از هدف رسمی ۲٪ است. نظرسنجی CNBC نشان می‌دهد که ۷۲٪ از پاسخ‌دهندگان، تورم فعلی را نگران‌کننده می‌دانند زیرا به ماورای قیمت‌های انرژی گسترش یافته است، در حالی که ۳۵٪ معتقدند رشد اقتصادی باید به زیر ظرفیت بالقوه کاهش یابد تا ثبات قیمت هدف محقق شود.",
+      "در سراسر بازارهای مالی، بازده اوراق ۱۰ ساله خزانه داری آمریکا (US 10-year Treasury yield) به عنوان شاخص، در سطح ۵.۰۰۴٪ بسته شد که منعکس‌کننده انتظارات بالای بازده است. هم‌زمان، شاخص نوسان‌پذیری (Volatility Index) در طول هفته قبل ۱۳.۳۴٪ افزایش یافت و به ۲۱.۸۳ رسید، در حالی که شاخص دلار آمریکا در ۱۰۴.۷۴ معامله شد و EUR/USD در میان اظهارنظرهای سیاسی مبنی بر درخواست کاهش هزینه‌های وام‌گیری، در ۱.۰۸۴۶ بسته شد."
+     ]
+    },
+    {
+     "h": "هسته نظری: ساختار زمانی نوسان‌پذیری ضمنی و ریسک پرش رویداد",
+     "t": [
+      "کمیته بازار باز فدرال طبق قانون برای مدیریت عملیات بازار باز و هدایت تصمیمات نرخ بهره تأسیس شده است.",
+      "نوسان‌پذیری ضمنی (Implied Volatility) نشان‌دهنده انتظارات آتی بازار از پراکندگی قیمت است که از قیمت اختیارات معامله به دست می‌آید. پیش از رویدادهای برنامه‌ریزی‌شده با اثرگذاری بالا، اختیارات معامله ماه جاری با جهش تقاضا مواجه می‌شوند زیرا معامله‌گران اقدام به خرید پوشش ریسک یا موقعیت‌های معاملاتی مبتنی بر گمانه‌زنی می‌کنند. این امر یک ساختار زمانی معکوس در نوسان‌پذیری ضمنی ایجاد می‌کند که در آن، نوسان‌پذیری ضمنی کوتاه‌مدت با پریمیوم قابل توجهی نسبت به نوسان‌پذیری بلندمدت معامله می‌شود.",
+      "به محض اعلام نتیجه سیاست‌گذاری و خلاصه پیش‌بینی‌ها، عدم قطعیت رویداد بلافاصله برطرف می‌شود. در نتیجه، مولفه پریمیوم ریسک رویداد که در پریمیوم اختیارات معامله نهفته است، به سرعت فرو می‌ریزد؛ فرآیندی که به عنوان «کرش نوسان‌پذیری» (Volatility Crush) شناخته می‌شود. درک این مکانیسم مانع از آن می‌شود که معامله‌گران درست قبل از اعلامیه‌های سیاستی، هزینه اضافی برای پوشش ریسک اختیارات معامله پرداخت کنند."
+     ]
+    },
+    {
+     "h": "یافته‌های پژوهش‌ها: رفتار تجربی پریمیوم ریسک نوسان‌پذیری در اطراف تصمیمات بانک‌های مرکزی",
+     "t": [
+      "پژوهش‌های مالی تجربی، بینش ارزشمندی درباره رفتار قیمت دارایی‌ها در زمان انتشار بیانیه‌های پولی ارائه می‌دهند.",
+      "در بازارهای ارز، پژوهش‌های تحلیل‌کننده حرکات با فرکانس بالای نرخ ارز تایید کرد که بیانیه‌های کلان اقتصادی اثرات معناداری بر نرخ ارز در ۱۵ دقیقه پس از انتشار ایجاد می‌کنند. با این حال، معناداری این اثرات در بازه‌های زمانی طولانی‌تر به سرعت کاهش می‌یابد.",
+      "با تمرکز بر دینامیک سهام، پژوهش‌ها بازده‌های اضافی میانگین بزرگی را در سهام ایالات متحده به پیشواز تصمیمات برنامه‌ریزی‌شده کمیته بازار باز فدرال ثبت کردند. جالب اینجاست که هیچ اثر مشابهی در اوراق خزانه‌داری ایالات متحده یا معاملات آتی بازار پول یافت نشد.",
+      "علاوه بر این، پژوهش‌ها نشان دادند که نوسان‌پذیری شرطی بازده سهام پس از انتشار بیانیه‌های سیاست پولی، برای شرکت‌هایی که قیمت‌های چسبنده‌تری دارند نسبت به شرکت‌هایی با قیمت‌های انعطاف‌پذیرتر، افزایش بیشتری می‌یابد."
+     ]
+    },
+    {
+     "h": "کالبدشکافی کرش نوسان‌پذیری: استردل اختیار معامله و محاسبه حرکت متوقع",
+     "t": [
+      "برای ارزیابی میزان حرکت قیمتی که بازار در طول هفته رویداد انتظار دارد، معامله‌گران قیمت یک استردل (Straddle) در زیان/سود صفر (At-The-Money) را بررسی می‌کنند. یک استردل At-The-Money شامل خرید هم‌زمان یک اختیار خرید (Call) و یک اختیار فروش (Put) در قیمت نقدی فعلی با تاریخ سررسید یکسان است.",
+      "یک تقریب ریاضی استاندارد برای حرکت درصدی متوقع در یک دوره زمانی مشخص، از مقیاس‌بندی نوسان‌پذیری ضمنی سالانه بر اساس جذر زمان به دست می‌آید.",
+      "مقایسه حرکت ضمنی روزانه به دست آمده از اختیارات معامله با میانگین محدوده واقعی (ATR) تاریخی، معامله‌گران را قادر می‌سازد تا تعیین کنند که آیا بازار ریسک پرش رویداد پیش‌رو را بیش از حد (Overpricing) یا کم‌تر از حد (Underpricing) قیمت‌گذاری کرده است."
+     ]
+    },
+    {
+     "h": "کاربرد عملی: نمونه عددی روی EUR/USD و نوسان‌پذیری نرخ‌ها",
+     "t": [
+      "یک سناریوی معاملاتی را با استفاده از داده‌های زنده بازار در نظر بگیرید. در ۸ دسامبر ۲۰۲۶، شاخص نوسان‌پذیری در ۲۱.۸۳ بسته شد و نرخ برابری EUR/USD در ۱.۰۸۴۶ بسته شد.",
+      "فرض کنید یک حساب فرضی با موجودی 50000 USD و حداکثر تحمل ریسک ۱٪ در هر معامله دارید. حداکثر ریسک مالی مجاز 500 USD است.",
+      "این فرآیند حجم‌دهی کمی تضمین می‌کند که سرمایه حساب در برابر حداکثر نوسان‌پذیری متوقع رویداد محافظت می‌شود، بدون اینکه نیازی به حد ضررگذاری (Stop-loss) سلیقه‌ای باشد."
+     ]
+    },
+    {
+     "h": "پروتکل‌های اجرا: لغزش قیمت، پهن شدن اسپرد و روزهای پرریسک",
+     "t": [
+      "در طول بیانیه‌های با اثرگذاری بالای بانک مرکزی، شرایط نقدینگی بازار به سرعت تنزل می‌یابد زیرا تامین‌کنندگان نهادی نقدینگی، عمق دفتر سفارشات را به طور موقت کاهش می‌دهند. این تغییر ساختاری باعث می‌شود اسپرد پیشنهادی خرید و فروش (Bid-Ask Spread) در بازارهای نقدی ارز و نرخ بهره به طور قابل توجهی پهن‌تر شود."
+     ]
+    }
+   ],
+   "checklist": [
+    "نوسان‌پذیری ضمنی ۱ روزه را با استفاده از قیمت‌گذاری اختیارات معامله کوتاه‌مدت محاسبه کنید تا محدوده حرکت متوقع واقع‌بینانه‌ای ایجاد شود.",
+    "انتظارات نرخ ضمنی بازار، مانند معیارهای احتمال Kalshi معادل ۹۷.۰٪ برای تعدیل ۲۵ نقطه پایه‌ای نرخ بهره را بررسی کنید.",
+    "بخش عمده‌ای از تعدیلات قیمت دارایی‌ها پس از بیانیه‌های خبری مهم کلان اقتصادی در همان دقیقه اول رخ می‌دهد.",
+    "حجم‌دهی موقعیت معاملاتی را به جای محدوده‌های میانگین تاریخی، به صورت پویا بر اساس پارامترهای نوسان‌پذیری ضمنی مقیاس‌بندی کنید.",
+    "نرخ‌های بازده شاخص مانند بازده اوراق ۱۰ ساله خزانه‌داری آمریکا در ۵.۰۰۴٪ را برای تعدیلات سیستمی نرخ‌ها زیر نظر داشته باشید."
+   ],
+   "mistakes": [
+    "خرید موقعیت‌های خرید اختیار معامله (Long Options) درست قبل از انتشار رویداد، که به دلیل فروپاشی نوسان‌پذیری پس از بیانیه منجر به زیان سرمایه می‌شود.",
+    "قرار دادن سفارش‌های حد ضرر (Stop-loss) تنگ نزدیک به قیمت‌های نقدی در طول پنجره‌های کاهش نقدینگی، که ریسک فعال شدن زودرس حد ضرر ناشی از پهن شدن مصنوعی اسپرد را به همراه دارد.",
+    "استفاده از مدل‌های نوسان‌پذیری تاریخی ایستا به جای معیارهای نوسان‌پذیری ضمنی برای تعیین حجم موقعیت‌ها در طول ابرهفته‌ها."
+   ],
+   "terms": [
+    [
+     "Pre-FOMC Announcement Drift",
+     "تمایل تجربی بازارهای سهام به تجربه میانگین بازده‌های اضافی مثبت پیش از انتشار برنامه‌ریزی‌شده بیانیه‌های سیاست پولی."
+    ],
+    [
+     "Federal Open Market Committee",
+     "نهاد سیاست‌گذاری سیستم فدرال رزرو که مسئول عملیات بازار باز و تعیین نرخ بهره است."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێنیشاندەری پاداشتی مەترسیی ڕووداو و دیانامیکی جێگیریی نرخ لە سوپەر هەفتەکانی سیاسەتی نەختینەییدا",
+   "dek": "فێربە چۆن هەڵسەنگاندن بۆ بەرزبوونەوەکانی جێگیریی شاراوە بکەیت، داڕشتنی مۆدێل بۆ داڕمانی جێگیریی دوای ڕاگەیاندنەکان بکەیت، و سەرمایەکەت بپارێزیت لە کاتی بڵاوبوونەوەی هاوژوانی داتاکانی ڕێژەی سوود و هەڵئاوسان.",
+   "sections": [
+    {
+     "h": "سیاقی ماکرۆ: سوپەر هەفتەی فرە-بانکی ناوەندی و هەڵئاوسان",
+     "t": [
+      "لە ٩ی دیسەمبەری ٢٠٢٦، کۆمیتی بازاڕی کراوەی فیدراڵی کۆبوونەوەی سیاسەتی خۆی کۆتایی پێدەهێنێت. پێشبینی دەکرێت بانکی ناوەندی ڕێژەی سوودی پێوەرەکەی بە 25 باسیس پۆینت بەرز بکاتەوە بۆ مەودای ئامانجدار لە 4%-4.25% لە مەودای ئامانجداری ئێستای 3.75% بۆ 4%، کە لە سێپتەمبەردا دیاری کرابوو. بازاڕەکانی پێشبینی Kalshi ئەگەری 97.0% بۆ زیادکردنی 25 باسیس پۆینت ڕەنگ دەدەنەوە، لە کاتێکدا داتاکانی ئامرازی CME FedWatch ئەگەری نزیکەی 95% نیشان دەدەن.",
+      "پەستانەکانی هەڵئاوسان بە بەردەوامی دەمێننەوە، بە جۆرێک کە پێوەری هەڵئاوسانی خەرجییەکانی بەکاربردنی کەسیی پەسەندکراو لە ئۆکتۆبەردا بۆ 3.8% خێرا بووە، کە بە ڕوونی لە سەرووی ئامانجی فەرمیی 2%یە. ڕاپرسییەکی CNBC دەرخەرەی ئەوەیە کە 72%ی بەشداربووان هەڵئاوسانی ئێستا بە نیگەرانکەر دەزانن چونکە لە نرخەکانی وزە تێدەپەڕێت، لە کاتێکدا 35% پێیان وایە دەبێت گەشەی ئابووری لە خوار توانای شاراوەوە خاڵس بکرێتەوە بۆ بەدەستهێنانی سەقامگیریی ئامانجدار لە نرخەکاندا.",
+      "لە سەرانسەری بازاڕە داراییەکاندا، داغڵبوونی داهاتی 10-year Treasuryی ئەمریکی لە 5.004% بوو، کە ڕەنگدانەوەی چاوەڕوانییەکانی داهاتی بەرزە. لە هەمان کاتدا، Volatility Index بە ڕێژەی 13.34% لە هەفتەی ڕابردوودا بەرزبووەوە بۆ 21.83، لە کاتێکدا US Dollar Index لە 104.74 مامەڵەی پێوەکرا و EUR/USD لە 1.0846 داخرایەوە لە ناوەڕاستی لێدوانە سیاسییەکاندا کە داوای تێچووی کەمتری قەرزکردن دەکەن."
+     ]
+    },
+    {
+     "h": "ناوکی تیۆری: پێکهاتەی خولی جێگیریی شاراوە و مەترسیی بازدانی ڕووداو",
+     "t": [
+      "کۆمیتی بازاڕی کراوەی فیدراڵی بەپێی یاسا دامەزراوە بۆ بەڕێوەبردنی کردارەکانی بازاڕی کراوە و ئاڕاستەکردنی بڕیارەکانی ڕێژەی سوود.",
+      "جێگیریی شاراوە (Implied Volatility) گوزارشت لە چاوەڕوانییە ڕوانەرییەکانی بازاڕ دەکات بۆ پەرتبوونی نرخ کە لە نرخەکانی ئۆپشنەوە وەردەگیرێت. بەرپێش ڕووداوە بەرنامەرێژکراوە کاریگەربەرزەکان، ئۆپشنەکانی مانگی پێشەوە تووشی بەرزبوونەوەی داواکاری دەبن چونکە بازرگانان بەرگری یان مەترسیی تاقیکاری دەکڕن. ئەمە پێکهاتەیەکی خولی پاشگەزبووەوەی جێگیریی شاراوە دروست دەکات، کە تێیدا جێگیریی شاراوەی کورتخایەن بە پاداشتێکی بەرچاو بە بەراورد بە جێگیریی درێژخایەنتر مامەڵەی پێوە دەکرێت.",
+      "بەمجۆرەی ئەنجامی سیاسەتەکە و کورتەی پێشبینییەکان ڕادەگەیەنرێن، نادیاریی ڕووداوەکە دەستبەجێ چارەسەر دەبێت. لە ئەنجامدا، پێکهاتەی پاداشتی مەترسیی ڕووداو کە لە پاداشتی ئۆپشنەکاندا ئاوێتە بووە بە خێرایی دەڕووخێت، پرۆسەیەک کە بە volatility crush ناسراوە. تێگەیشتن لەم میکانیزمە ڕێگری لە بازرگانان دەکات لەوەی پارەی زۆر بدەن بۆ بەرگریی ئۆپشن ڕاستەوخۆ پێش ڕاگەیاندنی سیاسەتەکان."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەڵێن: ڕەفتاری ئەزموونیی پاداشتەکانی مەترسیی جێگیری لە دەوروبەری بانکە ناوەندییەکاندا",
+     "t": [
+      "توێژینەوە داراییە ئەزموونییەکان تێگەیشتنی بەنرخ دەربارەی ڕەفتاری نرخی داراییەکان لە دەوروبەری ڕاگەیاندنە نەختینەییەکاندا دابین دەکەن.",
+      "لە بازاڕەکانی ئاڵوگۆڕی دراوی بیستراودا، توێژینەوەی شیکاریی جووڵەکانی نرخی ئاڵوگۆڕی فرێکوێنسی-بەرز پشتڕاستی کردەوە کە ڕاگەیاندنە ماکرۆئابوورییەکان کاریگەریی گەورە لەسەر نرخەکانی ئاڵوگۆڕ لە 15 خولەکی دوای ڕاگەیاندنەکەدا دروست دەکەن. بەڵام، گرنگیی ئەم کاریگەرییانە بە خێرایی لە چوارچێوە کاتییە درێژخایەنەکاندا کەمدەبێتەوە.",
+      "بە تەرکیزکردن لەسەر دیانامیکی پشکەکان، توێژینەوەکان گەڕانەوەی ناوەندیی گەورەی زیادەیان لە پشکەکانی ئەمریکادا تۆمار کرد بە هۆی چاوەڕوانکردنی بڕیارە بەرنامەرێژکراوەکانی کۆمیتی بازاڕی کراوەی فیدراڵی. بە شێوەیەکی سەرنجڕاکێش، هیچ کاریگەرییەکی لەو شێوەیە لە سەنەدەکانی US Treasury یان داهاتووکانی بازاڕی پاره دا نەدۆزرایەوە.",
+      "جگە لەوەش، توێژینەوەکان دەریانخست کە جێگیریی گەڕانەوەی مەرجداری پشکەکان دوای بڵاوبوونەوەی سیاسەتی نەختینەیی زیاتر بەرز دەبێتەوە بۆ ئەو کۆمپانیایانەی کە نرخەکانیان جێگیرترە بە بەراورد بەو کۆمپانیایانەی کە نرخەکانیان نەرمترە."
+     ]
+    },
+    {
+     "h": "شیکردنەوەی داڕمانی جێگیری (Volatility Crush): ئۆپشنی Straddle و هەژمارکردنی جووڵەی چاوەڕوانکراو",
+     "t": [
+      "بۆ هەڵسەنگاندنی ئەوەی بازاڕ چەندە جووڵەی نرخ چاوەڕوان دەکات لە هەفتەی ڕووداوێکدا، بازرگانان شیکاری بۆ نرخی At-The-Money straddle دەکەن. ئۆپشنی At-The-Money straddle پێکدەهێنرێت لە کڕینی هەردوو ئۆپشنی call و put لە نرخی نێودەستدا (spot price) لەگەڵ هەمان بەرواری بەسەرچووندا.",
+      "خەمڵاندنێکی ماتماتیکی سەرەکی بۆ ڕێژەی سەدیی جووڵەی چاوەڕوانکراو لە چوارچێوەیەکی کاتیی دیاریککراودا وەردەگیرێت بە پێوەرکردنی جێگیریی شاراوەی ساڵانە بەسەر ڕەگی دووجای کاتدا.",
+      "بەراوردکردنی جووڵەی شاراوەی ڕۆژانە کە لە ئۆپشنەکانەوە وەردەگیرێت لەگەڵ ڕێژەی ڕاستەقینەی مێژوویی (historical average true range) بازرگانان بەتوانا دەکات بۆ دیاریکردنی ئەوەی ئایا بازاڕ بە زیاتر یان بە کەمتر نرخی بۆ مەترسیی بازدانی ڕووداوی داهاتوو داناوە."
+     ]
+    },
+    {
+     "h": "بەکارهێنانی کرداری: نموونەی کارپێکراو لەسەر EUR/USD و جێگیریی ڕێژەکان",
+     "t": [
+      "سەیرێکی سیناریۆیەک لە بازرگانیکردن بکە بە بەکارهێنانی داتاکانی ڕاستەوخۆی بازاڕ. لە ٨ی دیسەمبەری ٢٠٢٦، Volatility Index لە 21.83 داخرایەوە، و نرخی ئاڵوگۆڕی EUR/USD لە 1.0846 داخرایەوە.",
+      "فەرز بکە هەژمارێکی گریمانەیی بە هاوسەنگی 50000 USD هەیە لەگەڵ زۆرترین ئاستی بەرگەگرتنی مەترسی بۆ هەر بازرگانییەکی 1%. زۆرترین مەترسیی دارایی ڕێگەپێدراو 500 USDیە.",
+      "ئەم پرۆسەی قەبارەدارکردنە بڕییە دڵنیایی دەدات لەوەی سەرمایەی هەژمارەکە پارێزراوە لە بەرامبەر زۆرترین جێگیریی چاوەڕوانکراوی ڕووداوەکان بێ ئەوەی پشت بە دانانی ئارەزوومەندانەی stop-loss ببەستێت."
+     ]
+    },
+    {
+     "h": "پڕۆتۆکۆڵەکانی جێبەجێکردن: خلیسکانی نرخ (Slippage)، بەرفراوانبوونی وەستان (Spread Widening)، و ڕۆژە کاریگەربەرزەکان",
+     "t": [
+      "لە کاتی ڕاگەیاندنە کاریگەربەرزەکانی بانکی ناوەندیدا، بارودۆخی نەختینەیی بازاڕ بە خێرایی تێکدەچێت چونکە دابینکەرانی نەختینەیی دامەزراوەیی بۆ ماوەیەکی کاتی قووڵایی پەڕەی داواکارییەکان دەکشێننەوە. ئەم گۆڕانکارییە پێکهاتەییە دەبێتە هۆی ئەوەی bid-ask spreads بە شێوەیەکی بەرچاو بەرفراوان بێت لە سەرانسەری بازاڕەکانی ئاڵوگۆڕی دراو و ڕێژەی سووددا."
+     ]
+    }
+   ],
+   "checklist": [
+    "جێگیریی شاراوەی 1-day هەژمار بکە بە بەکارهێنانی نرخگذاری ئۆپشنی کورتخایەن بۆ دامەزراندنی مەودای جووڵەی چاوەڕوانکراوی واقیعی.",
+    "پێداچوونەوە بکە بۆ چاوەڕوانییەکانی ڕێژەی شاراوەی بازاڕ، وەکو پێوەرەکانی ئەگەری Kalshi کە 97.0%یە بۆ ڕێکخستنی ڕێژەی 25 باسیس پۆینت.",
+    "بەشێکی بەرچاو لە ڕێکخستنەکانی نرخی داراییەکان دوای بڵاوبوونەوەی هەواڵە ماکرۆئابوورییە سەرەکییەکان لە یەکەم خولەکدا ڕوودەدەن.",
+    "قەبارەی پۆزیشن بە شێوەیەکی داینامیکی بپێوە لەسەر بنەمای پارامێتەرەکانی جێگیریی شاراوە لەبری مەودا ناوەندییە مێژووییەکان.",
+    "چاودێری مەرجەعەکانی داهاتی پێوەر بکە وەک داهاتی US 10-year Treasury لە 5.004% بۆ ڕێکخستنی سیستەمیی ڕێژەکان."
+   ],
+   "mistakes": [
+    "کڕینی long options ڕاستەوخۆ بەرپێش بڵاوبوونەوەی ڕووداوێک، کە دەبێتە هۆی لەدەستدانی سەرمایە بەهۆی داڕمانی جێگیری دوای ڕاگەیاندن.",
+    "دانانی فەرمانی stop-lossی بەرتەسک لە نزیک نرخەکانی نێودەست (spot prices) لە کاتی پەنجەرەکانی کشاندنەوەی نەختینەییدا، کە مەترسی جێبەجێکردنی پێشوەختەی سۆپ دەهێنێتە ئاراوە بەهۆی بەرفراوانبوونی دەستکردی سپڕێد.",
+    "بەکارهێنانی مۆدێلە مێژووییە جێگیرەکانی جێگیری لەبری پێوەرەکانی جێگیریی شاراوە بۆ قەبارەدارکردنی پۆزیشنەکان لە سوپەر هەفتەکاندا."
+   ],
+   "terms": [
+    [
+     "Pre-FOMC Announcement Drift",
+     "مەیلی ئەزموونیی بازاڕەکانی پشک بۆ ئەزموونکردنی گەڕانەوەی ناوەندیی ئەرێنیی زیادە پێش بڵاوبوونەوە بەرنامەرێژکراوەکانی سیاسەتی نەختینەیی."
+    ],
+    [
+     "Federal Open Market Committee",
+     "دەستەی بڕیاردەری سیاسەت لە سەرپەرشتیاری فیدراڵی (Federal Reserve System) کە بەرپرسە لە کردارەکانی بازاڕی کراوە و دیاریکردنی ڕێژەی سوود."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-09",
+   "excerpt": "Fed funds target range 3.75–4.0%. Market-implied odds for the next meetings: [{\"date\": \"2026-12-09\", \"odds\": {\"hike 25bp\": 97.0, \"hold\": 1.5, \"cut more than 25bp\": 0.5}}, {\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 54.4, \"hold\": 41.3, \"hike more than 25bp\": 2.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-09T09:02:50+00:00",
+    "status": 429
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Trump demands lowest rates ‘of any Country’ ahead of Fed policy verdict",
+   "url": "https://www.cnbc.com/2026/12/09/trump-fed-rate-decision-policy.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-09",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-09T01:48: Trump demands lowest rates ‘of any Country’ ahead of Fed policy verdict. The article's own text: The Fed is expected to raise rates by 25 basis points to 4%-4.25% as it seeks to tame above-target inflation. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu President Donald Trump said late Tuesday that the U.S. should pay the \"Lowest Interest Rate of any Country in the World,\" ahead of the Federal Reserve's policy meeting outcome on Wednesday stateside. In a Truth Social post addressed to the Fed's board, Trump said, \"These Numbers are not sustainable for the United States of America,\" in an apparent reference to the current Fed policy rate of 3.75% to 4%. \"Every time we announce good numbers, and create Wealth, that Wealth is immediately taken away with an increase in the Rate. It should be the opposite,\" he said. The Fed is expected to raise rates by 25 basis points to 4%-4.25%, in an attempt to tame above-target inflation. The central bank's preferred inflation gauge accelerated to 3.8% in October , compared with its 2% target. Natalie Harp, an aide to the president, emailed members of the Fed's board over the weekend, conveying Trump's demand that the Fed lower interest rates, according to two people familiar with the matter. The U.S. president in his Tuesday post claimed that every \"every…",
+   "checked": {
+    "at": "2026-12-09T09:02:50+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Treasury yields little changed ahead of Fed’s December meeting",
+   "url": "https://www.cnbc.com/2026/12/08/treasury-yields-fed-rate-decision-december.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-08",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-08T07:17: Treasury yields little changed ahead of Fed’s December meeting. The article's own text: Yields on U.S. Treasurys were slightly higher on Tuesday. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu U.S. Treasury yields were slightly higher on Tuesday as investors awaited the Federal Reserve's final interest rate decision of the year. The yield on the benchmark 10-year Treasury note was up more than 2 basis points at 5.026%. The yield on the 2-year Treasury advanced more than 3 basis points to 4.832%, while the 30-year Treasury yield rose more than 2 basis points to 5.391%. One basis point is equal to 0.01%, and yields and prices move in opposite directions. The Federal Reserve kicked off its two-day monetary policy meeting on Tuesday, which will conclude with an interest rate decision. Markets are currently pricing in a roughly 95% chance that the Fed will raise its key interest rate by 25 basis points, according to the CME's FedWatch tool. Policymakers at the Fed raised their benchmark interest rate to a target range of 3.75% to 4% in September, marking the central bank's first rate hike since 2023. In a note on Monday, analysts at Deutsche Bank said they expected the Fed to deliver a second rate increase this week, and for the central bank's dot plot to signal additional tightening is…",
+   "checked": {
+    "at": "2026-12-09T09:02:51+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Fed survey: After a December hike, inflation worries point to another one by spring",
+   "url": "https://www.cnbc.com/2026/12/08/fed-survey-rate-hikes-inflation.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-08",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-08T12:10: Fed survey: After a December hike, inflation worries point to another one by spring. The article's own text: Most of the survey respondents are convinced that the inflation problem facing Kevin Warsh and his Fed colleagues is broader than just energy. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Despite a decline in oil prices and expectations that they have further to fall, respondents to the CNBC Fed Survey still see the Federal Reserve hiking at the December meeting and once more by the spring. The reason: Most of the 29 respondents, who include fund managers, analysts and economists, are convinced that the inflation problem facing Kevin Warsh and his Fed colleagues is broader than just energy. \"This is the time for Chair Warsh to show he is serious about inflation,\" said Joel Naroff, president of Naroff Economics. \"Otherwise, he will make it clear that we have met the new boss and he is the same as the old boss.\" Fully 72% said inflation is concerning because it's broader than just energy, while 28% say it's mostly energy. Meanwhile, 35% say the Fed has to slow the economy to below potential to hit its 2% inflation target. A further 14% say the economy needs to be slowed to potential, which most economists place around 2% GDP growth, while 21% believe the Fed does not need to slow the economy at…",
+   "checked": {
+    "at": "2026-12-09T09:02:51+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-08",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 104.74 on 2026-12-08; change over 1 day: 0.1%; change over 1 week: 0.02%; change over 1 month: 2.39%; change over 1 year: 5.81%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-09T09:02:29+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-08",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.0846 on 2026-12-08; change over 1 day: -0.17%; change over 1 week: -0.56%; change over 1 month: -3.1%; change over 1 year: -7.41%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-09T09:02:29+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-08",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 21.83 on 2026-12-08; change over 1 day: -6.15%; change over 1 week: 13.34%; change over 1 month: 9.59%; change over 1 year: 38.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-09T09:02:30+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-08",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.004 on 2026-12-08; change over 1 day: 0.0%; change over 1 week: -0.99%; change over 1 month: 2.98%; change over 1 year: 20.9%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-09T09:02:30+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Federal Open Market Committee",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Federal_Open_Market_Committee",
+   "date": "2026-11-25",
+   "excerpt": "The Federal Open Market Committee (FOMC) is a committee within the Federal Reserve System that is charged under United States law with overseeing the nation's open market operations. This Federal Reserve committee makes key decisions about interest rates and the growth of the United States money supply. Under the terms of the original Federal Reserve Act, each of the Federal Reserve banks was authorized to buy and sell in the open market bonds and short term obligations of the United States government, bank acceptances, cable transfers, and bills of exchange. Hence, the reserve banks were at times bidding against each other in the open market. In 1922, an informal committee was established to execute purchases and sales. The Banking Act of 1933 formed an official FOMC.",
+   "checked": {
+    "at": "2026-12-09T09:02:51+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "How Markets Process Information: News Releases and Volatility",
+   "url": "https://doi.org/10.1111/j.1540-6261.1993.tb04750.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Louis H. Ederington",
+    "Jaeha Lee"
+   ],
+   "date": "1993",
+   "cited_by": 1113,
+   "excerpt": "We examine the impact of scheduled macroeconomic news announcements on interest rate and foreign exchange futures markets. We find these announcements are responsible for most of the observed time‐of‐day and day‐of‐the‐week volatility patterns in these markets. While the bulk of the price adjustment to a major announcement occurs within the first minute, volatility remains substantially higher than normal for roughly fifteen minutes and slightly elevated for several hours. Nonetheless, these subsequent price adjustments are basically independent of the first minute's return. We identify those announcements with the greatest impact on these markets.",
+   "checked": {
+    "at": "2026-12-09T09:02:51+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Effects of Macroeconomic News on High Frequency Exchange Rate Behavior",
+   "url": "https://doi.org/10.2307/2331101",
+   "publisher": "Journal of Financial and Quantitative Analysis",
+   "authors": [
+    "Álvaro Santos Almeida",
+    "Charles Goodhart",
+    "Richard G. Payne"
+   ],
+   "date": "1998",
+   "cited_by": 353,
+   "excerpt": "This paper studies the high frequency reaction of the DEM/USD exchange rate to publicly announced macroeconomic information emanating from Germany and the U.S. By using data sampled at a five-minute frequency, we are able to identify significant impacts of most announcements on the exchange rate change in the 15 minutes post-announcement, although the significance of these effects decreases rapidly as the interval over which the post-announcement change in exchange rates is increased. The direction of the exchange rate response conforms, in general, with a reaction function interpretation whereby reactions to macroeconomic news are driven by the likely operations of monetary authorities in domestic money markets. Further, we detect influences of German monetary policy decisions on the reaction of the exchange rate, and also differences between U.S. and German announcements in the exchange rate reaction time pattern.",
+   "checked": {
+    "at": "2026-12-09T09:02:51+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "The Pre‐FOMC Announcement Drift",
+   "url": "https://doi.org/10.1111/jofi.12196",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "David O. Lucca",
+    "Emanuel Moench"
+   ],
+   "date": "2015",
+   "cited_by": 737,
+   "excerpt": "We document large average excess returns on U.S. equities in anticipation of monetary policy decisions made at scheduled meetings of the Federal Open Market Committee (FOMC) in the past few decades. These pre‐FOMC returns have increased over time and account for sizable fractions of total annual realized stock returns. While other major international equity indices experienced similar pre‐FOMC returns, we find no such effect in U.S. Treasury securities and money market futures. Other major U.S. macroeconomic news announcements also do not give rise to preannouncement excess equity returns. We discuss challenges in explaining these returns with standard asset pricing theory.",
+   "checked": {
+    "at": "2026-12-09T09:02:51+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Are Sticky Prices Costly? Evidence from the Stock Market",
+   "url": "https://doi.org/10.1257/aer.20131513",
+   "publisher": "American Economic Review",
+   "authors": [
+    "Yuriy K. Gorodnichenko",
+    "Michael Weber"
+   ],
+   "date": "2015",
+   "cited_by": 454,
+   "excerpt": "We show that after monetary policy announcements, the conditional volatility of stock market returns rises more for firms with stickier prices than for firms with more flexible prices. This differential reaction is economically large and strikingly robust to a broad array of checks. These results suggest that menu costs—broadly defined to include physical costs of price adjustment, informational frictions, etc.—are an important factor for nominal price rigidity at the micro level. We also show that our empirical results are qualitatively and, under plausible calibrations, quantitatively consistent with New Keynesian macroeconomic models in which firms have heterogeneous price stickiness. (JEL E12, E31, E43, E44, E52, G12, L11)",
+   "checked": {
+    "at": "2026-12-09T09:02:52+00:00",
+    "status": 302
+   },
+   "n": 13
+  }
+ ],
+ "words": 790,
+ "read_min": 4,
+ "check": {
+  "supported": 22,
+  "partial": 8,
+  "unsupported": 3,
+  "unchecked": 0,
+  "numbers": 6
+ },
+ "models": {
+  "gemini-3.6-flash": 10
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
