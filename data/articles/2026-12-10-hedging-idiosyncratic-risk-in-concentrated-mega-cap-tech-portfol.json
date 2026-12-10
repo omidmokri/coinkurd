@@ -1,0 +1,869 @@
+{
+ "slug": "2026-12-10-hedging-idiosyncratic-risk-in-concentrated-mega-cap-tech-portfol",
+ "date": "2026-12-10",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-10T08:58:10+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "NVDA",
+  "MSFT",
+  "TSLA",
+  "SPX",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-09",
+   "close": 7258.07,
+   "chg_1d": 0.01,
+   "chg_1w": -1.93,
+   "chg_1m": -3.87,
+   "chg_1y": 6.01,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "MSFT",
+   "name": "Microsoft",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-09",
+   "close": 457.89,
+   "chg_1d": -3.98,
+   "chg_1w": -3.91,
+   "chg_1m": -16.01,
+   "chg_1y": -6.75,
+   "source": "Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-09",
+   "close": 132.82,
+   "chg_1d": 2.28,
+   "chg_1w": -12.46,
+   "chg_1m": -25.66,
+   "chg_1y": -28.42,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "TSLA",
+   "name": "Tesla",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-09",
+   "close": 349.02,
+   "chg_1d": -4.3,
+   "chg_1w": -17.8,
+   "chg_1m": -7.68,
+   "chg_1y": -20.6,
+   "source": "Tesla · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/TSLA/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-09",
+   "close": 20.73,
+   "chg_1d": -5.04,
+   "chg_1w": 12.79,
+   "chg_1m": 6.53,
+   "chg_1y": 39.6,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     5,
+     6,
+     7,
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11,
+     12,
+     13
+    ],
+    [
+     14,
+     15
+    ]
+   ],
+   [
+    [
+     16
+    ],
+    [
+     17
+    ],
+    [
+     18,
+     19
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     2,
+     5
+    ],
+    [],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     5
+    ]
+   ],
+   [
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    10
+   ],
+   [
+    15
+   ],
+   [
+    12
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "500 × 132.82",
+      "result": "66410",
+      "given": {
+       "hypothetical account balance (USD)": 1000000.0,
+       "nvda share count": 500.0,
+       "msft share count": 500.0
+      }
+     },
+     {
+      "expr": "500 × 457.89",
+      "result": "228945",
+      "given": {
+       "hypothetical account balance (USD)": 1000000.0,
+       "nvda share count": 500.0,
+       "msft share count": 500.0
+      }
+     },
+     {
+      "expr": "66410 + 228945",
+      "result": "295355",
+      "given": {
+       "hypothetical account balance (USD)": 1000000.0,
+       "nvda share count": 500.0,
+       "msft share count": 500.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "295355 ÷ 1000000 × 100",
+      "result": "29.5355",
+      "given": {
+       "hypothetical account balance (USD)": 1000000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "-25.66 - (-3.87)",
+      "result": "-21.79",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1.5 × -3.87",
+      "result": "-5.805",
+      "given": {
+       "assumed nvda beta": 1.5
+      }
+     },
+     {
+      "expr": "-25.66 - (-5.805)",
+      "result": "-19.855",
+      "given": {
+       "assumed nvda beta": 1.5
+      }
+     }
+    ]
+   ],
+   [
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Hedging Idiosyncratic Risk in Concentrated Mega Cap Tech Portfolios",
+   "dek": "Learn how to quantify single-stock dispersion, adjust position sizing, and implement skew options structures to protect concentrated equity portfolios when index hedges fail.",
+   "sections": [
+    {
+     "h": "The Mega-Cap Dispersion Anomaly: Index Stability vs Single-Stock Carnage",
+     "t": [
+      "Broad market equity indexes can present an illusion of stability while underlying mega-cap constituent equities experience severe internal disruption. Over the past month, the S&P 500 index declined by 3.87%, closing at 7258.07 points on December 9, 2026. However, single-stock price action decoupled sharply from the index benchmark. Tesla declined by 7.68% over the past month, while Microsoft fell 16.01% over the same period, experiencing its worst single-day drop since February on December 9, 2026.",
+      "The single-stock selloff was concentrated in Nvidia, which plunged 25.66% over the past month and has lost 44% from its record peak reached in October. The drop followed severe corporate governance and regulatory events, beginning with Chief Executive Officer Jensen Huang resigning on November 11 after violating conduct policies related to customer relationships like Megaspeed. Upon resigning, Huang forfeited unvested stock awards valued at approximately $189 million before being reinstated less than two weeks later under a reduced base salary of $1. Furthermore, Nvidia disclosed in its delayed 10-Q filing that it faces active investigations by the Securities and Exchange Commission, Department of Justice, Commerce Department, and multiple states concerning export control compliance and customer transactions.",
+      "This spike in idiosyncratic single-stock volatility heavily penalized professional portfolio managers. According to Hedge Fund Research, the main Fund Weighted Composite Index dropped 0.97% in November, marking a third consecutive monthly decline for hedge funds. Technology-focused hedge fund strategies were among the hardest hit, falling 2.15% in November as the unwinding AI trade and executive turmoil rattled equity portfolios."
+     ]
+    },
+    {
+     "h": "Decomposing Equity Risk: Total Variance, Systemic Beta, and Idiosyncratic Volatility",
+     "t": [
+      "To properly manage portfolio downside during high-dispersion market regimes, quantitative traders must separate total asset variance into systematic market exposure and asset-specific idiosyncratic risk. Systematic risk reflects non-diversifiable market movements captured by beta. Beta is a statistical measure of an asset's expected price change relative to movements in the broader market index, but it does not measure firm-specific idiosyncratic risk.",
+      "Idiosyncratic risk represents the unique operational, governance, and financial features of a single security. In standard financial theory, portfolio diversification reduces total portfolio variance below the weighted average variance of individual constituents when assets do not move in perfect synchrony. However, when mega-cap tech equities command massive index weightings, an asset-specific shock creates severe portfolio tracking errors.",
+      "Implied volatility reflects the option market's forward-looking pricing of expected volatility over an option contract's lifespan. During single-stock idiosyncratic crises, single-stock implied volatility spikes sharply, driving a structural wedge between individual option pricing and benchmark volatility indexes like the VIX, which closed at 20.73 points."
+     ]
+    },
+    {
+     "h": "What the Research Says: Empirical Evidence on Idiosyncratic Risk and Diversification Breakdown",
+     "t": [
+      "Empirical studies confirm that idiosyncratic firm volatility can expand independently of broad aggregate market volatility. Examining equity returns from 1962 to 1997, researchers documented a significant secular increase in firm-level volatility relative to market-level volatility. Pair-wise stock correlations declined over time, reducing the explanatory power of market models and increasing the number of individual stocks required to achieve effective portfolio diversification.",
+      "Research analyzing the cross-section of equity volatility identified a structural anomaly: assets with high idiosyncratic volatility relative to standard asset pricing models deliver abysmally low average returns. Size, book-to-market, momentum, and liquidity effects fail to account for the severe underperformance of high idiosyncratic volatility stocks.",
+      "Furthermore, research established that average stock variance, which is largely idiosyncratic, has a significant positive relation with the return on the market, whereas aggregate market variance has no forecasting power. From a quantitative risk perspective, quantile-based methods fail the property of subadditivity, reinforcing the need for coherent risk measures."
+     ]
+    },
+    {
+     "h": "Why Index Hedges Fail: Basis Risk, Beta Instability, and Cross-Sectional Volatility",
+     "t": [
+      "Active risk or tracking error is defined as the standard deviation of return differences between a portfolio and its benchmark index.",
+      "When single-stock selloffs are driven by governance failures or regulatory investigations—such as export control enforcement and executive resignations—the correlation between the individual stock and the index deteriorates. Consequently, historical beta relationships collapse. While the broad index remains relatively supported by non-technology sectors, the single stock suffers severe drawdowns, rendering broad index hedges completely ineffective at covering the concentrated portfolio losses."
+     ]
+    },
+    {
+     "h": "Practical Framework: Single-Stock Skew Hedging and Risk-Adjusted Position Resizing",
+     "t": [
+      "Risk managers can protect concentrated equity exposure during market dispersion spikes by shifting from broad index put buying to direct single-stock risk control methods.",
+      "Step 1: Calculate single-stock residual return by subtracting the market index return multiplied by historical beta from the stock's absolute return.",
+      "Step 2: Track single-stock implied volatility rank. When implied volatility rank exceeds historical norms, reduce nominal position sizes to maintain a fixed total dollar-volatility allocation.",
+      "Step 3: Deploy single-stock collar options structures—purchasing an out-of-the-money put option while writing an out-of-the-money call option—to lock in downside protection without paying excessive net option premiums."
+     ]
+    },
+    {
+     "h": "Worked Example: Hedging a Concentrated NVDA and MSFT Equity Portfolio",
+     "t": [
+      "Based on closing prices on December 9, 2026, Nvidia traded at 132.82 USD and Microsoft traded at 457.89 USD. The current valuation of the Nvidia position equals 66,410 USD (500 shares multiplied by 132.82 USD), while the Microsoft holding equals 228,945 USD (500 shares multiplied by 457.89 USD). The combined total dollar value of these concentrated tech holdings is 295,355 USD.",
+      "Dividing the combined holding valuation of 295,355 USD by the total portfolio capital of 1,000,000 USD shows that the technology concentration represents 29.5355% of total portfolio capital.",
+      "Over the past month, the S&P 500 index declined by 3.87%, while Nvidia plunged 25.66%. The unhedged single-stock return divergence between Nvidia and the S&P 500 index equals -21.79 percentage points.",
+      "Assuming an estimated market beta of 1.5 for Nvidia, an index-based hedge would have expected Nvidia to fall by -5.805% (1.5 multiplied by the S&P 500 index move of -3.87%). Subtracting this expected systemic drop from the actual single-stock move of -25.66% reveals an unhedged idiosyncratic drop of -19.855 percentage points. This divergence demonstrates that index put options failed to cover the majority of the single-stock loss."
+     ]
+    },
+    {
+     "h": "Risk Management Checklist and Critical Execution Pitfalls",
+     "t": [
+      "Execution Checklist for Dispersion Markets:"
+     ]
+    }
+   ],
+   "checklist": [
+    "Monitor single-stock implied volatility rank relative to the VIX index to identify widening cross-sectional volatility dispersion.",
+    "Implement single-stock put spread or collar options structures directly on concentrated shares instead of relying solely on index puts.",
+    "Scale back nominal position sizes automatically whenever idiosyncratic volatility exceeds historical standard deviation thresholds."
+   ],
+   "mistakes": [
+    "Using broad market index options to hedge company-specific regulatory, legal, or executive governance crises.",
+    "Assuming historical linear beta statistics remain static during severe single-stock earnings or leadership disruptions.",
+    "Ignoring implied volatility rank expansion, resulting in purchasing single-stock downside protection at peak option premium values."
+   ],
+   "terms": [
+    [
+     "Beta",
+     "A financial statistic measuring the expected proportional movement of an asset price relative to market systematic risk."
+    ],
+    [
+     "Implied Volatility",
+     "A forward-looking metric derived from option pricing models representing market expectations of future asset volatility."
+    ],
+    [
+     "Tracking Error",
+     "The standard deviation of return differences between an investment portfolio and its benchmark market index."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "پوشش ریسک اختصاصی (Idiosyncratic Risk) در سبدهای دارایی متمرکز بر سهام فناوری با ارزش بازار فوق‌العاده بالا (Mega Cap)",
+   "dek": "آموزش نحوه سنجش پراکندگی تک‌سهم، تعدیل حجم موقعیت‌ها و اجرای استراتژی‌های اسکیو (skew) در بازار اختیارات برای محافظت از سبدهای متمرکز سهام در زمان عدم کارایی ابزارهای پوشش ریسک شاخصی.",
+   "sections": [
+    {
+     "h": "ناهنجاری پراکندگی در سهام غول‌های فناوری: ثبات شاخص در برابر ناآرامی و افت شدید تک‌سهم‌ها",
+     "t": [
+      "شاخص‌های کلی بازار سهام می‌توانند ظاهری فریبنده از ثبات ارائه دهند، در حالی که دارایی‌های غول فناوری تشکیل‌دهنده آن‌ها، نوسانات شدید درونی را تجربه می‌کنند. طی ماه گذشته، شاخص S&P 500 با افت 3.87 درصدی در تاریخ 9 دسامبر 2026 در سطح 7258.07 واحد بسته شد. با این حال، رفتار قیمتی تک‌سهم‌ها به شدت از شاخص مرجع فاصله گرفت. سهام Tesla در ماه گذشته 7.68% کاهش یافت، در حالی که Microsoft در همین مدت 16.01% افت کرد و شدیدترین سقوط تک‌روزه خود را از فوریه تاکنون در 9 دسامبر 2026 به ثبت رساند.",
+      "موج فروش در تک‌سهم‌ها عمدتاً حول Nvidia متمرکز بود که طی ماه گذشته 25.66% سقوط کرد و 44% از سقف تاریخی خود در ماه اکتبر فاصله گرفت. این ریزش متعاقب رویدادهای شدید حاکمیت شرکتی و نهادهای ناظر رخ داد؛ جایی که Jensen Huang، مدیرعامل شرکت، در 11 نوامبر پس از نقض سیاست‌های رفتاری مرتبط با روابط مشتریان مانند Megaspeed استعفا داد. پس از استعفا، Huang پاداش‌های سهام اعطا‌نشده خود به ارزش تقریبی 189 میلیون دلار را از دست داد، اما کمتر از دو هفته بعد با حقوق پایه کاهش‌یافته 1 دلار دوباره به سمت خود بازگشت. علاوه بر این، Nvidia در گزارش 10-Q به تعویق افتاده خود افشا کرد که به دلیل رعایت قوانین کنترل صادرات و معاملات مشتریان، با تحقیقات فعال سازمان بورس و اوراق بهادار (SEC)، وزارت دادگستری، وزارت بازرگانی و چند ایالت روبرو است.",
+      "این جهش در نوسان‌پذیری اختصاصی تک‌سهم‌ها، مدیران سبد دارایی حرفه‌ای را به شدت متضرر کرد. طبق گزارش Hedge Fund Research، شاخص اصلی Fund Weighted Composite در ماه نوامبر 0.97% کاهش یافت که سومین افت ماهانه متوالی برای صندوق‌های پوشش ریسک محسوب می‌شود. استراتژی‌های صندوق‌های پوشش ریسک متمرکز بر فناوری از سخت‌ترین آسیب‌ها را دیدند و در ماه نوامبر با تخلیه حباب معاملات هوش مصنوعی و آشفتگی‌های مدیریتی، 2.15% افت کردند."
+     ]
+    },
+    {
+     "h": "تجزیه ریسک سهام: واریانس کل، بتای سیستماتیک و نوسان‌پذیری اختصاصی",
+     "t": [
+      "برای مدیریت صحیح ریسک نزولی سبد دارایی در رژیم‌های بازاری با پراکندگی بالا، معامله‌گران کمی (Quant) باید واریانس کل دارایی را به ریسک سیستماتیک بازار و ریسک اختصاصی خود دارایی تقسیم کنند. ریسک سیستماتیک نشان‌دهنده حرکات غیرقابل متنوع‌سازی بازار است که توسط بتای (beta) سهم سنجیده می‌شود. بتا یک معیار آماری از تغییرات قیمتی مورد انتظار دارایی نسبت به حرکات شاخص کلی بازار است، اما ریسک اختصاصی شرکتی را اندازه‌گیری نمی‌کند.",
+      "ریسک اختصاصی (Idiosyncratic risk) نشان‌دهنده ویژگی‌های منحصر‌به‌فرد عملیاتی، حاکمیتی و مالی یک اوراق بهادار است. در تئوری مدرن مالی، متنوع‌سازی سبد دارایی، واریانس کل سبد را به زیر میانگین وزنی واریانس تک‌تک اجزا می‌رساند، مشروط بر اینکه دارایی‌ها همبستگی کاملاً مثبت نداشته باشند. اما زمانی که سهام غول‌های فناوری وزن سنگینی در شاخص دارند، خطای ساختاری در یک دارایی موجب ایجاد خطا در خطای ردیابی (tracking error) کل سبد می‌شود.",
+      "نوسان‌پذیری ضمنی (Implied Volatility) بازتاب‌دهنده قیمت‌گذاری پیش‌نگر بازار اختیارات از نوسان‌پذیری مورد انتظار در طول عمر یک قرارداد اختیار معامله است. در طول بحران‌های اختصاصی تک‌سهم، نوسان‌پذیری ضمنی تک‌سهم به شدت جهش می‌کند و میان قیمت‌گذاری اختیارات فردی و شاخص‌های نوسان‌پذیری مرجع مانند VIX (که در 20.73 واحد بسته شد) شکافی ساختاری ایجاد می‌کند."
+     ]
+    },
+    {
+     "h": "یافته‌های پژوهشی: شواهد تجربی بر ریسک اختصاصی و گسست استراتژی‌های متنوع‌سازی",
+     "t": [
+      "مطالعات تجربی تایید می‌کنند که نوسان‌پذیری اختصاصی شرکت‌ها می‌تواند مستقل از نوسان‌پذیری کل بازار افزایش یابد. بررسی بازدهی سهام از سال 1962 تا 1997 نشان‌دهنده افزایش ساختاری چشمگیر در نوسان‌پذیری سطح شرکت‌ها نسبت به نوسان‌پذیری سطح کل بازار است. همبستگی جفتی سهام طی زمان کاهش یافته که باعث تضعیف قدرت توصیف‌کنندگی مدل‌های بازار و افزایش تعداد سهام مورد نیاز برای تحقق متنوع‌سازی موثر در سبد دارایی شده است.",
+      "پژوهش‌های مقطعی نوسان‌پذیری سهام، یک ناهنجاری ساختاری را شناسایی کرده‌اند: دارایی‌هایی که نوسان‌پذیری اختصاصی بالایی نسبت به مدل‌های استاندارد قیمت‌گذاری دارایی دارند، بازدهی میانگین به شدت پایینی ارائه می‌دهند. اثرات اندازه، ارزش دفتری به بازار، مومنتوم و نقدشوندگی نمی‌توانند ضعف عملکرد شدید سهام با نوسان‌پذیری اختصاصی بالا را توجیه کنند.",
+      "علاوه بر این، تحقیقات نشان داده است که میانگین واریانس سهام—که عمدتاً ماهیت اختصاصی دارد—ارتباط مثبت و معنی‌داری با بازدهی کل بازار دارد، در حالی که واریانس کل بازار فاقد قدرت پیش‌بینی است. از منظر مدیریت ریسک کمی، روش‌های مبتنی بر چارک (Quantile) ویژگی جمع‌پذیری جزئی (subadditivity) را برآورده نمی‌کنند، که این امر نیاز به معیارهای ریسک همساز (coherent risk measures) را تایید می‌کند."
+     ]
+    },
+    {
+     "h": "چرا پوشش ریسک با شاخص شکست می‌خورد: ریسک پایه، بی‌ثباتی بتا و نوسان‌پذیری مقطعی",
+     "t": [
+      "ریسک فعال یا خطای ردیابی (tracking error) به عنوان انحراف معیار تفاوت بازدهی بین یک سبد دارایی و شاخص مرجع آن تعریف می‌شود.",
+      "هنگامی که موج فروش در یک تک‌سهم ناشی از ضعف‌های حاکمیت شرکتی یا تحقیقات نهادهای ناظر (مانند قوانین صادرات یا استعفای مدیران) باشد، همبستگی میان آن سهم و شاخص تضعیف می‌شود. در نتیجه، روابط تاریخی بتا فرو می‌ریزند. در حالی که شاخص کلی توسط سایر قطعات غیر‌فناوری حمایت می‌شود، تک‌سهم افت شدیدی را تجربه می‌کند و ابزارهای پوشش ریسک شاخصی را در پوشش زیان‌های سبد متمرکز کاملاً بی‌اثر می‌سازد."
+     ]
+    },
+    {
+     "h": "چارچوب کاربردی: پوشش ریسک اسکیو (Skew) در تک‌سهم و تعدیل حجم موقعیت بر اساس ریسک",
+     "t": [
+      "مدیران ریسک می‌توانند با تغییر استراتژی از خرید اختیار فروش (Put) شاخص کلی به روش‌های مستقیم کنترل ریسک تک‌سهم، از دارایی‌های متمرکز سهام در زمان جهش پراکندگی بازار محافظت کنند.",
+      "گام ۱: محاسبه بازده پسماند تک‌سهم با کسر (بازده شاخص بازار ضربدر بتای تاریخی) از بازده مطلق سهم.",
+      "گام ۲: رصد رتبه نوسان‌پذیری ضمنی (IV Rank) تک‌سهم. وقتی رتبه IV از سطوح تاریخی فراتر رفت، حجم اسمی موقعیت‌ها را کاهش دهید تا تخصیص ارزش دلاری نوسان‌پذیری ثابتی حفظ شود.",
+      "گام ۳: پیاده‌سازی استراتژی اختیارات کالار (Collar) روی تک‌سهم—خرید اختیار فروش خارج از زیان (OTM Put) هم‌زمان با فروش اختیار خرید خارج از سود (OTM Call)—تا بدون پرداخت پریمیوم خالص سنگین، ریسک نزولی پوشش داده شود."
+     ]
+    },
+    {
+     "h": "نمونه محاسباتی: پوشش ریسک یک سبد متمرکز از سهام NVDA و MSFT",
+     "t": [
+      "بر اساس قیمت‌های پایانی 9 دسامبر 2026، سهام Nvidia در 132.82 USD و سهام Microsoft در 457.89 USD معامله شدند. ارزش فعلی موقعیت Nvidia برابر با 66,410 USD (500 سهم ضربدر 132.82 USD) و موقعیت Microsoft برابر با 228,945 USD (500 سهم ضربدر 457.89 USD) است. ارزش دلاری کل این دارایی‌های متمرکز فناوری برابر با 295,355 USD است.",
+      "تقسیم ارزش کل موقعیت (295,355 USD) بر کل سرمایه سبد (1,000,000 USD) نشان می‌دهد که تمرکز بر بخش فناوری 29.5355% از کل سرمایه سبد را تشکیل می‌دهد.",
+      "طی ماه گذشته، شاخص S&P 500 به میزان 3.87% کاهش یافت، در حالی که Nvidia با افت 25.66% مواجه شد. واگرایی بازدهی پوشش‌نداده‌شده تک‌سهم Nvidia نسبت به شاخص S&P 500 برابر با 21.79- درصد است.",
+      "با فرض بتای تخمینی 1.5 برای Nvidia نسبت به بازار، انتظار می‌رفت پوشش ریسک بر مبنای شاخص، افت 5.805-% (1.5 ضربدر تغییر 3.87-% شاخص S&P 500) را برای Nvidia پیش‌بینی کند. کسر این افت سیستماتیک مورد انتظار از حرکت واقعی 25.66-% تک‌سهم، نشان‌دهنده افت اختصاصی پوشش‌نداده‌شده به میزان 19.855- درصد است. این واگرایی ثابت می‌کند که اختیارات فروش شاخص نتوانسته‌اند بخش عمده زیان تک‌سهم را پوشش دهند."
+     ]
+    },
+    {
+     "h": "چک‌لیست مدیریت ریسک و خطاهای بحرانی در اجرا",
+     "t": [
+      "چک‌لیست اجرایی برای بازارهای با پراکندگی بالا:"
+     ]
+    }
+   ],
+   "checklist": [
+    "رصد رتبه نوسان‌پذیری ضمنی (IV Rank) تک‌سهم نسبت به شاخص VIX جهت شناسایی واگرایی و پراکندگی نوسان مقطعی.",
+    "اجرای استراتژی‌های استپ پوت (Put Spread) یا کالار (Collar) مستقیماً روی سهام متمرکز، به جای اتکای صرف به پوت‌های شاخصی.",
+    "کاهش خودکار حجم اسمی موقعیت‌ها هر زمان که نوسان‌پذیری اختصاصی از حد آستانه انحراف معیار تاریخی عبور کند."
+   ],
+   "mistakes": [
+    "استفاده از اختیار معامله شاخص‌های کلی برای پوشش بحران‌های قانونی، مقرراتی یا مدیریت شرکتی یک سهم خاص.",
+    "فرض ثابت ماندن بتای خطی تاریخی در هنگام افتهای شدید سودآوری یا شوک‌های مدیریتی تک‌سهم.",
+    "نادیده‌گرفتن رشد رتبه نوسان‌پذیری ضمنی (IV Rank)، که منجر به خرید پوشش ریسک نزولی تک‌سهم در اوج قیمت پریمیوم می‌شود."
+   ],
+   "terms": [
+    [
+     "Beta",
+     "یک معیار آماری مالی که حرکت تناسبی مورد انتظار قیمت یک دارایی را نسبت به ریسک سیستماتیک بازار می‌سنجد."
+    ],
+    [
+     "Implied Volatility",
+     "یک سنجه پیش‌نگر استخراج‌شده از مدل‌های قیمت‌گذاری اختیار معامله که نشان‌دهنده انتظارات بازار از نوسانات آتی دارایی است."
+    ],
+    [
+     "Tracking Error",
+     "انحراف معیار تفاوت بازدهی بین یک سبد سرمایه‌گذاری و شاخص مرجع بازار آن."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پەرەپێدانی پەرژین (Hedging) بۆ مەترسیی تایبەت (Idiosyncratic Risk) لە پۆرتفۆلیۆ کۆبووەوەکانی پشکە تەکنەلۆژییە قەبەکاندا",
+   "dek": "فێربە چۆن پەرتەوازەیی تاکە-پشک دیاری دەکەیت، قەبارەی پۆزیشن ڕێکدەخەیت، و پێکهاتەی ئۆپشنی لاربڕ (skew options) بەکاردێنیت بۆ پاراستنی پۆرتفۆلیۆ کۆبووەوەکانی پشک لە کاتێکدا پەرژینی ئیندێکسەکان شکست دەهێنن.",
+   "sections": [
+    {
+     "h": "نائاساییبوونی پەرتەوازەیی پشکە قەبەکان: سەقامگیریی ئیندێکس بەرامبەر کاولکاریی تاکە-پشک",
+     "t": [
+      "ئیندێکسە گشتییەکانی بازاڕی پشک دەکرێت وێنەیەکی وەهمیی سەقامگیری پیشان بدەن لە کاتێکدا پشکە سەرەکییە پێکهێنەرەکانی ناو ئیندێکسەکە تووشی تێکچوونی ناوەکیی دژوار دەبنەوە. لە ماوەی مانگی ڕابردوودا، ئیندێکسی S&P 500 بە ڕێژەی 3.87% دابەزی و لە 9ی دیسەمبەری 2026 لە ئاستی 7258.07 خاڵدا داخرایەوە. بەڵام، جووڵەی نرخی تاکە-پشکەکان بە توندی لە ئیندێکسی بنچینەیی جیا بووەوە. Tesla لە ماوەی مانگی ڕابردوودا بە ڕێژەی 7.68% دابەزی، لە کاتێکدا Microsoft لە هەمان ماوەدا 16.01% دابەزی، و لە 9ی دیسەمبەری 2026 خراپترین دابەزینی ڕۆژانەی خۆی لە دوای مانگی شوباتەوە تۆمار کرد.",
+      "داڕمانی تاکە-پشکەکان لە پشکی Nvidia چڕ بووبووەوە، کە لە ماوەی مانگی ڕابردوودا بە ڕێژەی 25.66% داڕما و 44%ی بەهای خۆی لە دەستدا بەراورد بە لوتکە پێوانەییەکەی مانگی تشرینی یەکەم. ئەم دابەزینە لە دوای ڕووداوە دژوارەکانی حکومڕانیی کۆمپانیاکە و بڕیارە ڕێکخارییەکان هات، کە بە دەستلەکارکێشانەوەی بەڕێوەبەری جێبەجێکار Jensen Huang لە 11ی تشرینی دووەم دەستی پێکرد لە دوای پێشێلکردنی ڕێساکانی ڕەفتار پەیوەست بە پەیوەندییەکانی کڕیاران وەک Megaspeed. لە کاتی دەستلەکارکێشانەوەیدا، Huang دەستبەرداری پاداشتەکانی پشک بوو کە هێشتا نەکشێندرابوونەوە و بەهایان بە نزیکەیی 189 ملیۆن دۆلار دەخەمڵێندرا، پێش ئەوەی لە ماوەی کەمتر لە دوو هەفتەدا بگەڕێندرێتەوە بە مووچەی بنەڕەتیی کەمکراوە کە 1 دۆلار بوو. جگە لەوەش، Nvidia لە ڕاپۆرتی دواخراوی 10-Qی خۆیدا ئاشکرای کرد کە ڕووبەڕووی لێکۆڵینەوەی چالاک بووەتەوە لەلایەن دەستەی ئەوراق و بورسەکان (SEC)، وەزارەتی داد، وەزارەتی بازرگانی، و چەندین ویلایەت سەبارەت بە پابەندبوون بە کۆنترۆڵی هەناردەکردن و مامەڵەی کڕیاران.",
+      "ئەم بەرزبوونەوەی لەناکاوی ناڕێكیی (volatility) تایبەتی تاکە-پشک زیانێکی زۆری گەیاندە بەڕێوەبەرانی پۆرتفۆلیۆی پیشەگەر. بەپێی زانیارییەکانی Hedge Fund Research، ئیندێکسی سەرەکیی Fund Weighted Composite لە مانگی تشرینی دووەمدا 0.97% دابەزی، کە سێیەم دابەزینی مانگانەی یەکبەدوایەکی سندوقەکانی پەرژین (hedge funds) بوو. ستراتیجییەکانی سندوقی پەرژینی چڕبووەوە لەسەر تەکنەلۆژیا لە نێوان ئەو بەشانەدا بوون کە زۆرترین زیانیان بەرکەوت، و لە مانگی تشرینی دووەمدا 2.15% دابەزین لە کاتێکدا هەڵوەشاندنەوەی بازرگانیی ژیریی دەستکرد و ئاڵۆزییەکانی کارگێڕی پۆرتفۆلیۆکانی پشکی هەژاند."
+     ]
+    },
+    {
+     "h": "پەرتکردنی مەترسیی پشک: ڤاریانسی گشتی، بێتای سیستمی، و ناڕێكیی تایبەت",
+     "t": [
+      "بۆ بەڕێوەبردنی دروستی لایەنی خراپی پۆرتفۆلیۆ لە کاتی ڕژێمەکانی بازاڕی خاوەن پەرتەوازەیی بەرزدا، بازرگانانی چەندایەتی (quantitative traders) دەبێت ڤاریانسی گشتیی داراییەکان دابەش بپچڕن بۆ خستنەڕووی بازاڕیی سیستمی و مەترسیی تایبەتی پەیوەندیدار بە داراییەکەوە. مەترسیی سیستمی ڕەنگدانەوەی جووڵەکانی بازاڕە کە ناپەرژێندرێن (non-diversifiable) و لەڕێگەی بێتاوە دەپێورێن. بێتا پێوەرێکی ئامارییە بۆ گۆڕانکاریی چاوەڕوانکراوی نرخی داراییەک بەراورد بە جووڵەکانی ئیندێکسی گشتیی بازاڕ، بەڵام مەترسیی تایبەتی کۆمپانیاکە ناپێوێت.",
+      "مەترسیی تایبەت (Idiosyncratic risk) نوێنەرایەتیی تایبەتمەندییە کارگێڕی، حکومڕانی، و داراییە بێوێنەکانی تاکە ئەوراقێکی دارایی دەکات. لە تیۆریی دارایی ستاندارددا، هەمەجۆرکردنی پۆرتفۆلیۆ ڤاریانسی گشتیی پۆرتفۆلیۆ کەمدەکاتەوە بۆ خوار ناوەندە کێشدارەکەی ڤاریانسی پێکهێنەرە تاکەکان لە کاتێکدا داراییەکان بە شێوەیەکی تەواو هاوکات نەجووڵێنەوە. بەڵام، کاتێک پشکە تەکنەلۆژییە قەبەکان کێشێکی زۆر دەبەن لە ئیندێکسدا، شۆکێکی تایبەت بە داراییەکە هەڵەی بەدواداچوونی (tracking error) سەخت لە پۆرتفۆلیۆدا دروست دەکات.",
+      "ناڕێكیی تێگەیشتراو (Implied volatility) ڕەنگدانەوەی نرخاندنی ئایندەبڕی بازارەکانی ئۆپشنە بۆ ناڕێكیی چاوەڕوانکراو لە ماوەی ڕەوایەتیی گریبەستی ئۆپشنەکەدا. لە کاتی قەیرانە تایبەتەکانی تاکە-پشکدا، ناڕێكیی تێگەیشتراوی تاکە-پشک بە توندی بەرز دەبێتەوە، و دەبێتە هۆی دروستبوونی جیاوازیی پێکهاتەیی لە نێوان نرخاندنی ئۆپشنی تاكەکەسی و ئیندێکسەکانی ناڕێكیی بنچینەیی وەک VIX، کە لە ئاستی 20.73 خاڵدا داخرایەوە."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەڵێن: بەڵگەی ئەزموونی لەسەر مەترسیی تایبەت و تێکچوونی هەمەجۆرکردن",
+     "t": [
+      "توێژینەوە ئەزموونییەکان پشتڕاستی دەکەنەوە کە ناڕێكیی تایبەتی کۆمپانیاکان دەتوانێت بە سەربەخۆیی گەشە بکات لە دەرەوەی ناڕێكیی گشتیی بازاڕ. بە پشکنینی گەڕانەوەکانی پشک لە ساڵی 1962 تا 1997، توێژەران بەڵگەی زیاتربوونی دەورەیی بەرچاویان لە ناڕێكیی ئاستی کۆمپانیاکاندا تۆمار کرد بەراورد بە ناڕێكیی ئاستی بازاڕ. هاوبەستەگیی (correlation) نێوان جووتە-پشکەکان بە تێپەڕبوونی کات کەمبووەوە، ئەمەش هێزی ڕوونکردنەوەی مۆدێلەکانی بازاڕی کەمکردەوە و ژمارەی ئەو تاکە-پشکانەی زیادی کرد کە پێویستن بۆ بەدەستهێنانی هەمەجۆرکردنی کاریگەری پۆرتفۆلیۆ.",
+      "توێژینەوەکانی شیکاریی بەشی خاچەکیی ناڕێكیی پشک، نائاساییەکی پێکهاتەییان دەستنیشان کرد: ئەو داراییانەی کە ناڕێكیی تایبەتی بەرزیان هەیە بەراورد بە مۆدێلە ستانداردەکانی نرخاندنی داراییەکان، گەڕانەوەی ناوەندی بە شێوەیەکی سەرنجڕاکێش نزم پێشکەش دەکەن. کاریگەرییەکانی قەبارە، بەهای دەفتەری بۆ بازاڕ، مۆمێنتۆم، و نەقدینەیی ناتوانن هۆکاری دابەزینی توندی ئەنجامی ئەو پشکانە بن کە ناڕێكیی تایبەتی بەرزیان هەیە.",
+      "جگە لەوەش، توێژینەوەکان دەریانخستووە کە ناوەندی ڤاریانسی پشک، کە بە شێوەیەکی زۆر تایبەتە، پەیوەندییەکی ئەرێنیی دیاری هەیە لەگەڵ گەڕانەوەی بازاڕدا، لە کاتێکدا ڤاریانسی گشتیی بازاڕ هیچ هێزێکی پێشبینی کردنی نییە. لە ڕوانگەی مەترسیی چەندایەتییەوە، ڕێگە چارە چارەگەکییەکان (quantile-based methods) لە تایبەتمەندی کۆکردنەوەی لاوەکی (subadditivity) شکست دەهێنن، کە جەخت لەسەر پێویستیی پێوەرە تۆکمەکانی مەترسی دەکاتەوە."
+     ]
+    },
+    {
+     "h": "بۆچی پەرژینەکانی ئیندێکس شکست دەهێنن: مەترسیی بنچینەیی، سەقامگیرنەبوونی بێتا، و ناڕێكیی خاچەکی",
+     "t": [
+      "مەترسیی چالاک یان هەڵەی بەدواداچوون (tracking error) بە لاڕێدانی ستاندارد لە جیاوازیی گەڕانەوەکانی نێوان پۆرتفۆلیۆ و ئیندێکسی بنچینەیی پێناسە دەکرێت.",
+      "کاتێک داڕمانی تاکە-پشک لەلایەن شکستی حکومڕانی یان لێکۆڵینەوە ڕێکخارییەکانەوە ئەنجام دەدرێت—وەک جێبەجێکردنی کۆنترۆڵی هەناردەکردن و دەستلەکارکێشانەوەی بەڕێوەبەران—هاوبەستەگی نێوان تاکە-پشکەکە و ئیندێکسەکە تێکدەچێت. لە ئەنجامدا، پەیوەندییە مێژووییەکانی بێتا هەڵدەوەشێنەوە. لە کاتێکدا ئیندێکسی گشتی بە بەراورد لەلایەن کەرتەکانی غیرە-تەکنەلۆژیاوە پشتیوانی دەکرێت، تاکە-پشکەکە تووشی دابەزینی توند دەبێتەوە، کە وادەکات پەرژینەکانی ئیندێکسی گشتی بە تەواوی بێکاریگەر بن لە داپۆشینی زیانە کۆبووەوەکانی پۆرتفۆلیۆ."
+     ]
+    },
+    {
+     "h": "چوارچێوەی کرداری: پەرژینی لاربڕیی تاکە-پشک و ڕێکخستنەوەی قەبارەی پۆزیشن بەپێی مەترسی",
+     "t": [
+      "بەڕێوەبەرانی مەترسی دەتوانن بەرکەوتەی کۆبووەوەی پشک لە کاتی بەرزبوونەوەی پەرتەوازەیی بازاڕدا بپارێزن بە گۆڕینی ئاڕاستە لە کڕینی ئۆپشنی داگرتن (put)ی ئیندێکسی گشتییەوە بۆ ڕێگەچارە ڕاستەوخۆکانی کۆنترۆڵکردنی مەترسیی تاکە-پشک.",
+      "هەنگاوی 1: هەژمارکردنی گەڕانەوەی پاشماوەی تاکە-پشک بە دەرکردنی گەڕانەوەی ئیندێکسی بازاڕ (کە جاربدرێت لە بێتای مێژوویی) لە گەڕانەوەی ڕەقەمیی پشکەکە.",
+      "هەنگاوی 2: بەدواداچوون بۆ ڕیزبەندی ناڕێكیی تێگەیشتراوی تاکە-پشک. کاتێک ڕیزبەندی ناڕێكیی تێگەیشتراو لە ئاستە مێژووییەکان تێپەڕ دەبێت، قەبارەی پۆزیشنی بنەڕەتی کەمبکەرەوە بۆ پاراستنی تەرخانکردنی جێگیری ناڕێكیی دۆلاری گشتی.",
+      "هەنگاوی 3: بەکارهێنانی پێکهاتەی ئۆپشنی یەخە (collar options)ی تاکە-پشک—کڕینی ئۆپشنی داگرتن (put) لە دەرەوەی پارەدا (out-of-the-money) لە هەمان کاتدا نووسینی ئۆپشنی هەڵگرتن (call) لە دەرەوەی پارەدا—بۆ دەستەبەرکردنی پاراستنی لایەنی خراپ بەبێ دانی کۆمسیۆنی خاوێنی زۆری ئۆپشن."
+     ]
+    },
+    {
+     "h": "نموونەی ڕوونکردنەوە: پەرژینکردنی پۆرتفۆلیۆیەکی کۆبووەوەی پشکەکانی NVDA و MSFT",
+     "t": [
+      "بەپێی نرخەکانی داخران لە 9ی دیسەمبەری 2026، پشکی Nvidia بە 132.82 USD و پشکی Microsoft بە 457.89 USD مامەڵەی پێوەکراوە. بەهای ئێستای پۆزیشنی Nvidia یەکسانە بە 66,410 USD (500 پشک جاربدرێت لە 132.82 USD)، لە کاتێکدا ڕاگرتنی Microsoft یەکسانە بە 228,945 USD (500 پشک جاربدرێت لە 457.89 USD). بەهای گشتیی دۆلاری پێکهاتوو لەم پشکە تەکنەلۆژییە کۆبووەوانە 295,355 USDە.",
+      "دابەشکردنی بەهای کۆبووەوەی 295,355 USD بەسەر سەرمایەی گشتیی پۆرتفۆلیۆ کە 1,000,000 USDە، دەریخست کە چڕبوونەوەی تەکنەلۆژیا نوێنەرایەتیی 29.5355%ی سەرمایەی گشتیی پۆرتفۆلیۆ دەکات.",
+      "لە ماوەی مانگی ڕابردوودا، ئیندێکسی S&P 500 بە ڕێژەی 3.87% دابەزی، لە کاتێکدا Nvidia بە ڕێژەی 25.66% داڕما. جیاوازیی گەڕانەوەی تاکە-پشکی پەرژیننەکراو لە نێوان Nvidia و ئیندێکسی S&P 500 یەکسانە بە -21.79 خاڵی ڕێژەی سەدی.",
+      "بەسەرنجدانی بێتای بازاڕی خەمڵێندراوی 1.5 بۆ Nvidia، پەرژینێکی سەر بە ئیندێکس چاوەڕوانی دەکرد Nvidia بە ڕێژەی -5.805% دابەزێت (1.5 جاربدرێت لە جووڵەی ئیندێکسی S&P 500 کە -3.87% بوو). دەرکردنی ئەم دابەزینە سیستمییە چاوەڕوانکراوە لە جووڵەی ڕاستەقینەی تاکە-پشک کە -25.66% بوو، دابەزینێکی تایبەتی پەرژیننەکراو پیشان دەدات کە -19.855 خاڵی ڕێژەی سەدییە. ئەم جیاوازییە دەریخست کە ئۆپشنەکانی داگرتنی ئیندێکس لە داپۆشینی زۆربەی زیانی تاکە-پشکەکەدا شکست دەهێنن."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی بەڕێوەبردنی مەترسی و هەڵە کوشندەکانی جێبەجێکردن",
+     "t": [
+      "لیستی پشکنینی جێبەجێکردن بۆ بازاڕەکانی پەرتەوازەیی:"
+     ]
+    }
+   ],
+   "checklist": [
+    "چاودێریکردنی ڕیزبەندی ناڕێكیی تێگەیشتراوی تاکە-پشک بەراورد بە ئیندێکسی VIX بۆ دەستنیشانکردنی پەرتەوازەیی بەرفراوانی ناڕێكیی خاچەکی.",
+    "جێبەجێکردنی پێکهاتەکانی پەرژینی ئۆپشنی داگرتن (put spread) یان یەخە (collar)ی تاکە-پشک ڕاستەوخۆ لەسەر پشکە کۆبووەوەکان لەبری پشتبەستن تەنها بە ئۆپشنی داگرتنی ئیندێکس.",
+    "کەمکردنەوەی خۆکارانەی قەبارەی پۆزیشنی بنەڕەتی هەر کاتێک ناڕێكیی تایبەت لە سنووری لاڕێدانی ستانداری مێژوویی تێپەڕی."
+   ],
+   "mistakes": [
+    "بەکارهێنانی ئۆپشنەکانی ئیندێکسی گشتیی بازاڕ بۆ پەرژینکردنی قەیرانەکانی ڕێکخاری، یاسایی، یان حکومڕانیی کارگێڕیی تایبەت بە کۆمپانیا.",
+    "دانانی ستاک بەوەی ئامارەکانی بێتای هێڵیی مێژوویی سەقامگیر دەمێننەوە لە کاتی تێکچوونی توندی قازانج یان سەرکردایەتیی تاکە-پشک.",
+    "پشتگوێخستنی بەرفراوانبوونی ڕیزبەندی ناڕێكیی تێگەیشتراو، کە دەبێتە هۆی کڕینی پاراستنی لایەنی خراپی تاکە-پشک لە بەرزترین بەهای کۆمسیۆنی ئۆپشندا."
+   ],
+   "terms": [
+    [
+     "بێتا (Beta)",
+     "ئامارێکی داراییە کە جووڵەی ڕێژەییی چاوەڕوانکراوی نرخی داراییەک بەراورد بە مەترسیی سیستمیی بازاڕ دەپێوێت."
+    ],
+    [
+     "ناڕێكیی تێگەیشتراو (Implied Volatility)",
+     "پێوەرێکی ئاینده‌بڕە لە مۆدێلەکانی نرخاندنی ئۆپشنەوە وەردەگیرێت و نوێنەرایەتی چاوەڕوانییەکانی بازاڕ دەکات بۆ ناڕێكیی ئایندی داراییەکە."
+    ],
+    [
+     "هەڵەی بەدواداچوون (Tracking Error)",
+     "لاڕێدانی ستاندارد لە جیاوازیی گەڕانەوەکانی نێوان پۆرتفۆلیۆیەکی وەبەرهێنان و ئیندێکسی بنچینەیی بازاڕ."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-09",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7258.07 on 2026-12-09; change over 1 day: 0.01%; change over 1 week: -1.93%; change over 1 month: -3.87%; change over 1 year: 6.01%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-10T08:55:22+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Microsoft — Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-09",
+   "excerpt": "Microsoft (USD), source Microsoft · Yahoo Finance: daily close 457.89 on 2026-12-09; change over 1 day: -3.98%; change over 1 week: -3.91%; change over 1 month: -16.01%; change over 1 year: -6.75%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-10T08:55:22+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Tesla — Tesla · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/TSLA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-09",
+   "excerpt": "Tesla (USD), source Tesla · Yahoo Finance: daily close 349.02 on 2026-12-09; change over 1 day: -4.3%; change over 1 week: -17.8%; change over 1 month: -7.68%; change over 1 year: -20.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-10T08:55:23+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Microsoft’s stock is having its worst day since February. Here’s why.",
+   "url": "https://www.marketwatch.com/story/microsofts-stock-is-having-its-worst-day-since-february-heres-why-41bf5b16?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-09",
+   "excerpt": "Headline published by MarketWatch on 2026-12-09T20:53: Microsoft’s stock is having its worst day since February. Here’s why.",
+   "checked": {
+    "at": "2026-12-10T08:55:24+00:00",
+    "status": 401
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-09",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 132.82 on 2026-12-09; change over 1 day: 2.28%; change over 1 week: -12.46%; change over 1 month: -25.66%; change over 1 year: -28.42%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-10T08:55:23+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia’s Jensen Huang forfeited up to $189 million when he resigned, will take $1 salary",
+   "url": "https://www.cnbc.com/2026/12/10/nvidia-huang-pay-cut.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-10",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-10T03:13: Nvidia’s Jensen Huang forfeited up to $189 million when he resigned, will take $1 salary. The article's own text: Nvidia CEO Jensen Huang forfeited up to $189 million in unvested stock awards when he resigned. He agreed to a $1 annual salary after returning. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Nvidia CEO Jensen Huang forfeited unvested stock awards the company valued at about $189 million when he resigned in November and will receive $1 annual base salary through the end of fiscal 2028, the chipmaker disclosed Wednesday. Nvidia said Huang resigned on Nov. 11 after violating its code of conduct and conflict-of-interest policy. In a separate filing, the company said the board accepted his resignation after considering what it described as a lack of candor about relationships that included one with a former executive at Megaspeed , a Singapore-based Nvidia customer. The board reinstated Huang less than two weeks later. Huang forfeited all unvested equity awards upon his resignation. Nvidia valued those awards at approximately $189 million using its Nov. 11 closing share price and assuming maximum achievement of the corporate performance goals tied to them. Based on the vesting schedules in Nvidia's May proxy statement, CNBC estimates that about 346,000 shares remained unvested when Huang resigned,…",
+   "checked": {
+    "at": "2026-12-10T08:55:24+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia cuts Jensen Huang's salary to $1 and warns of potential fines after alleged China spy scandal",
+   "url": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss",
+   "publisher": "BBC Business",
+   "date": "2026-12-09",
+   "excerpt": "Headline published by BBC Business on 2026-12-09T23:14: Nvidia cuts Jensen Huang's salary to $1 and warns of potential fines after alleged China spy scandal. The article's own text: Huang's conduct has led to several investigations into Nvidia's operations. Nvidia has cut Jensen Huang's salary to $1 after reinstating him as chief executive and warned it may face large fines for potential breaches of US export restrictions, new filings show. The chip giant said he also forfeited $189m (Â£145m) worth of share awards when he quit after his extramarital affairs became public, one of which was with a suspected Chinese spy. After returning to lead the company, Huang - who the Forbes Billionaire list estimated to be worth more than $116bn (Â£89bn) - agreed to have his base pay cut from a previous salary of $1.5m, and receive no bonuses until 2028. Nvidia added a warning that it may owe large fines and have to revise its past financial statements as it reviews chip shipments in Taiwan. In its filing to the US Securities and Exchange Commission (SEC), Nvidia said Huang had agreed \"to reduce his annual base salary to $1\". He \"will not participate in any cash incentive plan\" up to 2028 \"nor receive any new equity awards\" during that time, according to the filing. The move is \"best read as a bid for symbolic legitimacy after a crisis\", said Professor Daphne W. Yiu from the Singapore Management University's Lee Kong Chian School of Business. She added that the move can be a \"constructive first step in rebuilding trust\" with investors, provided it is followed by…",
+   "checked": {
+    "at": "2026-12-10T08:55:24+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia says SEC, DOJ, Commerce, multiple states investigating matters related to Megaspeed and others",
+   "url": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-09",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-09T22:30: Nvidia says SEC, DOJ, Commerce, multiple states investigating matters related to Megaspeed and others. The article's own text: The Nvidia finance team was working overnight to meet the filing deadline, according to a person familiar with the matter. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Nvidia filed its delayed 10-Q on Wednesday, and disclosed in the report that it's under investigation by the Securities and Exchange Commission, Department of Justice, and Commerce Department, which are looking into ties to various customers, export control compliance and CEO Jensen Huang's relationships and actions. The company's finance team was working overnight to meet the latest deadline after Nvidia delayed the filing on Friday, according to a person familiar with the matter who asked not to be named because they weren't authorized to speak publicly. In a separate 8-K filing, Nvidia said that after Huang was reinstated, he would take a $1 salary. The report also said that four senior executives, including CFO Colette Kress and general counsel Tim Teter, would each receive $15 million in equity awards. Investors had been wary of Nvidia's failure to file the report on time, pushing the stock down further this week. It has plunged 44% since reaching a record in October, and has lost almost all of its gains that followed…",
+   "checked": {
+    "at": "2026-12-10T08:55:24+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "Hedge funds are on a losing streak amid AI volatility. Will investors keep backing them?",
+   "url": "https://www.cnbc.com/2026/12/10/hedge-funds-ai-volatility-returns.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-10",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-10T06:34: Hedge funds are on a losing streak amid AI volatility. Will investors keep backing them?. The article's own text: Hedge funds fell for a third straight month in November as technology volatility and an unwinding AI trade hit several major strategy types. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Hedge fund returns fell for the third straight month in November, racking up their longest losing streak since April 2025, as the artificial intelligence-related sell-off rattled technology bets. That slide could now test whether investors who have poured money into the sector — traditionally regarded as a portfolio diversifier during times of turmoil — will continue to do so amid ongoing volatility. Industry tracker Hedge Fund Research's main Fund Weighted Composite Index — which monitors more than 1,000 single-manager hedge funds, serving as a broad-based industry-wide snapshot — dropped 0.97% in November. Losses were spread across several strategy types, with long/short equity, macro, and event-driven funds all losing ground. Relative value strategies, which bet on pricing gaps in interest rate and debt instruments, edged higher. Technology-focused hedge fund strategies were among the hardest hit in November's retreat, falling 2.15% amid AI volatility in-part generated by Nvidia's leadership upheaval. S&P…",
+   "checked": {
+    "at": "2026-12-10T08:55:24+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Beta (finance)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Beta_(finance)",
+   "date": "2026-10-26",
+   "excerpt": "In finance, the beta is a statistic that measures the expected increase or decrease of an individual stock price in proportion to movements of the stock market as a whole. Beta can be used to indicate the contribution of an individual asset to the market risk of a portfolio when it is added in small quantity. It refers to an asset's non-diversifiable risk, systematic risk, or market risk. Beta is not a measure of idiosyncratic risk.",
+   "checked": {
+    "at": "2026-12-10T08:55:24+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Idiosyncrasy",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Idiosyncrasy",
+   "date": "2026-06-28",
+   "excerpt": "An idiosyncrasy is a unique feature of something. The term is often used to express peculiarity.",
+   "checked": {
+    "at": "2026-12-10T08:55:24+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Tracking error",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tracking_error",
+   "date": "2025-08-03",
+   "excerpt": "In finance, tracking error or active risk is a measure of the risk in an investment portfolio that is due to active management decisions made by the portfolio manager; it indicates how closely a portfolio follows the index to which it is benchmarked. The best measure is the standard deviation of the difference between the portfolio and index returns.",
+   "checked": {
+    "at": "2026-12-10T08:55:25+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "ref",
+   "title": "Diversification (finance)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Diversification_(finance)",
+   "date": "2026-11-13",
+   "excerpt": "In finance, diversification is the process of allocating capital in a way that reduces the exposure to any one particular asset or risk. A common path towards diversification is to reduce risk or volatility by investing in a variety of assets. If asset prices do not change in perfect synchrony, a diversified portfolio will have less variance than the weighted average variance of its constituent assets, and often less volatility than the least volatile of its constituents.",
+   "checked": {
+    "at": "2026-12-10T08:55:25+00:00",
+    "status": 200
+   },
+   "n": 13
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-09",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 20.73 on 2026-12-09; change over 1 day: -5.04%; change over 1 week: 12.79%; change over 1 month: 6.53%; change over 1 year: 39.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-10T08:55:23+00:00",
+    "status": 200
+   },
+   "n": 14
+  },
+  {
+   "kind": "ref",
+   "title": "Implied volatility",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Implied_volatility",
+   "date": "2026-11-05",
+   "excerpt": "In financial mathematics, the implied volatility (IV) of an option contract is that value of the volatility of the underlying instrument which, when input in an option pricing model, will return a theoretical value equal to the price of the option. A non-option financial instrument that has embedded optionality, such as an interest rate cap, can also have an implied volatility. Implied volatility, a forward-looking and subjective measure, differs from historical volatility because the latter is calculated from known past returns of a security. Implied volatility is also used as a predictor in models that forecast future realized volatility. To understand where implied volatility stands in terms of the underlying, implied volatility rank is used to understand its implied volatility from a one-year high and low IV.",
+   "checked": {
+    "at": "2026-12-10T08:55:25+00:00",
+    "status": 200
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Have Individual Stocks Become More Volatile? An Empirical Exploration of Idiosyncratic Risk",
+   "url": "https://doi.org/10.1111/0022-1082.00318",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "John Y. Campbell",
+    "Martin Lettau",
+    "Burton Gordon Malkiel"
+   ],
+   "date": "2001",
+   "cited_by": 2910,
+   "excerpt": "This paper uses a disaggregated approach to study the volatility of common stocks at the market, industry, and firm levels. Over the period from 1962 to 1997 there has been a noticeable increase in firm‐level volatility relative to market volatility. Accordingly, correlations among individual stocks and the explanatory power of the market model for a typical stock have declined, whereas the number of stocks needed to achieve a given level of diversification has increased. All the volatility measures move together countercyclically and help to predict GDP growth. Market volatility tends to lead the other volatility series. Factors that may be responsible for these findings are suggested.",
+   "checked": {
+    "at": "2026-12-10T08:55:25+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "The Cross‐Section of Volatility and Expected Returns",
+   "url": "https://doi.org/10.1111/j.1540-6261.2006.00836.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Andrew Ang",
+    "Robert J. Hodrick",
+    "Yuhang Xing"
+   ],
+   "date": "2006",
+   "cited_by": 5134,
+   "excerpt": "We examine the pricing of aggregate volatility risk in the cross‐section of stock returns. Consistent with theory, we find that stocks with high sensitivities to innovations in aggregate volatility have low average returns. Stocks with high idiosyncratic volatility relative to the Fama and French (1993, Journal of Financial Economics 25, 2349) model have abysmally low average returns. This phenomenon cannot be explained by exposure to aggregate volatility risk. Size, book‐to‐market, momentum, and liquidity effects cannot account for either the low average returns earned by stocks with high exposure to systematic volatility risk or for the low average returns of stocks with high idiosyncratic volatility.",
+   "checked": {
+    "at": "2026-12-10T08:55:31+00:00",
+    "status": 302
+   },
+   "n": 17
+  },
+  {
+   "kind": "paper",
+   "title": "Idiosyncratic Risk Matters!",
+   "url": "https://doi.org/10.1111/1540-6261.00555",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Amit Goyal",
+    "Pedro Santa-Clara"
+   ],
+   "date": "2003",
+   "cited_by": 1277,
+   "excerpt": "This paper takes a new look at the predictability of stock market returns with risk measures. We find a significant positive relation between average stock variance (largely idiosyncratic) and the return on the market. In contrast, the variance of the market has no forecasting power for the market return. These relations persist after we control for macroeconomic variables known to forecast the stock market. The evidence is consistent with models of time‐varying risk premia based on background risk and investor heterogeneity. Alternatively, our findings can be justified by the option value of equity in the capital structure of the firms.",
+   "checked": {
+    "at": "2026-12-10T08:55:31+00:00",
+    "status": 302
+   },
+   "n": 18
+  },
+  {
+   "kind": "paper",
+   "title": "Coherent Measures of Risk",
+   "url": "https://doi.org/10.1111/1467-9965.00068",
+   "publisher": "Mathematical Finance",
+   "authors": [
+    "Philippe Artzner",
+    "Freddy Delbaen",
+    "Jean‐Marc Eber"
+   ],
+   "date": "1999",
+   "cited_by": 11115,
+   "excerpt": "In this paper we study both market risks and nonmarket risks, without complete markets assumption, and discuss methods of measurement of these risks. We present and justify a set of four desirable properties for measures of risk, and call the measures satisfying these properties “coherent.” We examine the measures of risk provided and the related actions required by SPAN, by the SEC/NASD rules, and by quantile‐based methods. We demonstrate the universality of scenario‐based methods for providing coherent measures. We offer suggestions concerning the SEC method. We also suggest a method to repair the failure of subadditivity of quantile‐based methods.",
+   "checked": {
+    "at": "2026-12-10T08:55:31+00:00",
+    "status": 302
+   },
+   "n": 19
+  }
+ ],
+ "words": 1081,
+ "read_min": 5,
+ "check": {
+  "supported": 26,
+  "partial": 5,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
