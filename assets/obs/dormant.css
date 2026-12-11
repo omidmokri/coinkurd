@@ -1,0 +1,57 @@
+/* entekhab.net — the Observatory: dormant coins (/charts/dormant/).
+   Two stacked-bar charts side by side on a wide screen, one above the other on a phone, with a strip of
+   figures above them. Colours are the four age bands, warm for the oldest coins, and they are repeated in the
+   legend and the tooltip so a band is never identified by colour alone in the text. */
+
+.dm-stats {
+  display: grid; gap: 10px; padding: 14px 14px 4px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.dm-st {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 11px 13px; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(10, 13, 34, .66), rgba(5, 7, 20, .4));
+  border: 1px solid var(--line);
+}
+.dm-sk { font-size: .72rem; color: #8f9ac2; letter-spacing: .01em }
+.dm-st b { font-size: 1.32rem; font-weight: 700; color: #eef1ff; line-height: 1.25; font-variant-numeric: tabular-nums }
+.dm-st small { font-size: .68rem; color: #7b86ad; direction: ltr; unicode-bidi: plaintext }
+
+.dm-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 10px 14px 4px; font-size: .76rem; color: #a3aed8 }
+.dm-li { display: inline-flex; align-items: center; gap: 7px }
+.dm-li i { width: 14px; height: 10px; border-radius: 3px; flex: 0 0 auto }
+.dm-part i { background: none; border: 1px solid #8aab93 }
+
+.dm-wrap { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; padding: 10px 14px 14px }
+.dm-pane {
+  position: relative; min-width: 0; border-radius: 20px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(8, 10, 30, .55), rgba(4, 6, 18, .35));
+  border: 1px solid var(--line);
+}
+.dm-pane h3 {
+  margin: 0; padding: 10px 14px 2px; font-size: .82rem; font-weight: 600; color: #c3ccf2;
+}
+.dm-pane canvas {
+  display: block; width: 100%; height: clamp(300px, 46vh, 460px);
+  touch-action: pan-y; cursor: crosshair;
+}
+.dm-hud {
+  position: absolute; z-index: 3; pointer-events: none; min-width: 180px; max-width: min(300px, 86%);
+  padding: 9px 12px; border-radius: 14px; font-size: .76rem; line-height: 1.7; color: #e9eeff;
+  background: rgba(8, 11, 32, .86); border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .7);
+}
+.dm-tt { display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; align-items: center }
+.dm-tt strong { grid-column: 1 / -1; font-size: .8rem; color: #fff; margin-bottom: 3px }
+.dm-tt span { display: inline-flex; align-items: center; gap: 7px }
+.dm-tt i { width: 9px; height: 9px; border-radius: 2px; flex: 0 0 auto }
+.dm-tt b { font-variant-numeric: tabular-nums; justify-self: end }
+.dm-tt .dm-tot { margin-top: 4px; padding-top: 4px; border-top: 1px solid rgba(255, 255, 255, .12); color: #c3ccf2 }
+.dm-tt .dm-tot + b { margin-top: 4px; padding-top: 4px; border-top: 1px solid rgba(255, 255, 255, .12) }
+
+@media (max-width: 900px) {
+  .dm-wrap { grid-template-columns: minmax(0, 1fr) }
+  .dm-pane canvas { height: clamp(260px, 40vh, 380px) }
+}
+@media (prefers-reduced-motion: reduce) { .dm-pane { transition: none } }

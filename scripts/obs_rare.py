@@ -1332,18 +1332,15 @@ def main():
         except Exception as e:  # noqa: BLE001
             print("  failed:", name, e)
     summary()
-    # Catalogue probe for the dormant-coin page, only on a manual run with force: BRK has ~62,000 series and
-    # publishes no index of its cohort names, so they are read from the source instead of guessed.
-    if os.environ.get("OBS_RARE_FORCE"):
-        try:
-            import obs_dormant
-            print("\n--- dormant coins ---")
+    # Dormant coins (/charts/dormant/). It keeps its own few-hour guard, so running it every pass is cheap.
+    try:
+        import obs_dormant
+        print("\n--- dormant coins ---")
+        if os.environ.get("OBS_RARE_FORCE"):
             os.environ["OBS_DORMANT_FORCE"] = "1"
-            obs_dormant.main()
-            print("\n--- amount-series catalogue probe ---")
-            obs_dormant.probe()
-        except Exception as e:  # noqa: BLE001
-            print("  dormant probe failed:", e)
+        obs_dormant.main()
+    except Exception as e:  # noqa: BLE001
+        print("  dormant failed:", e)
 
 
 if __name__ == "__main__":

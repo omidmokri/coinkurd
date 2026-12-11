@@ -321,6 +321,7 @@
     { k: 'pools', path: '/charts/decentralization/', ic: 'grid' },
     { k: 'sopr', path: '/charts/sopr/', ic: 'orbit' },
     { k: 'hodl', path: '/charts/hodl-waves/', ic: 'galaxy' },
+    { k: 'dormant', path: '/charts/dormant/', ic: 'galaxy' },
     { k: 'rare', path: '/charts/rare/', ic: 'target' }
   ];
   var root, cur = null, curKey = null;

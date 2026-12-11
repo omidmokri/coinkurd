@@ -99,6 +99,8 @@ FAMILIES = {
     "xb_": ["0", "1", "2", "3", "4"],
     "x_ep": ["0", "1", "2", "3"],
     "x_q_": ["acc", "heat", "dist", "cap"],
+    # stage 7 (dormant.js): the four age bands, asked for as T('dm_' + band key)
+    "dm_b": ["7_10", "10_12", "12_15", "15"],
 }
 for q, f in sorted(used):
     if q not in EN:

@@ -65,9 +65,10 @@ BANDS = [
 ]
 # suffixes tried in order for each cohort; the first that answers is used and recorded
 COUNT_SUFFIX = ["_spent_utxo_count_sum_24h", "_spent_utxo_count"]
-BTC_SUFFIX = ["_spent_supply_sum_24h", "_sent_sum_24h", "_spent_supply", "_sent"]
-# BRK's "_value_destroyed_" is NOT the dollars that moved (95 fifteen-year-old outputs came back as $1,394),
-# so no dollar figure is published until the catalogue says what that series actually measures.
+BTC_SUFFIX = ["_transfer_volume_sum_24h", "_transfer_volume"]
+# No dollar series is taken from the source: BRK's "_value_destroyed_" is not the dollars that moved (95
+# fifteen-year-old outputs came back as $1,394), and its "_supply_usd" is a stock, not a day's flow. The page
+# shows "about $X at today's price" from the bitcoin figure instead, and says that is what it is.
 USD_SUFFIX = []
 
 L = {

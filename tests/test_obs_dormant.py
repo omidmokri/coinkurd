@@ -48,7 +48,7 @@ class Fake:
             if name == c + "_spent_utxo_count_sum_24h":
                 vals = [float(cohorts.index(c) + 1)] * (N - I0)
                 return I0, vals
-            if self.with_btc and name == c + "_spent_supply_sum_24h":
+            if self.with_btc and name == c + "_transfer_volume_sum_24h":
                 return I0, [10.0] * (N - I0)
         return None
 

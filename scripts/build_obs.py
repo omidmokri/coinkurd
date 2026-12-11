@@ -16,7 +16,7 @@ import chrome   # the shared @font-face block (fonts served from this domain)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://entekhab.net"
-V = "48"           # asset version (bump with any change to assets/obs/*)
+V = "49"           # asset version (bump with any change to assets/obs/*)
 LANGS = ("fa", "ckb", "ar", "en")
 HUB_PATH = "charts"
 
@@ -62,6 +62,7 @@ PAGES = [
     # coin age: SOPR and the HODL waves, drawn in deep space (assets/obs/cosmos.css)
     ("sopr", "sopr", ["agemath.js", "cosmos.js"]),
     ("hodl", "hodl-waves", ["agemath.js", "cosmos.js"]),
+    ("dormant", "dormant", ["dormant.js"]),
 ]
 
 T = {
@@ -1963,6 +1964,61 @@ T.update({
                    "Waves widening or narrowing is a pattern from the past, not a forecast."],
         }),
     },
+    "dormant": {
+        "title": "کوین‌های خفتهٔ بیت‌کوین؛ سن کوین | entekhab.net",
+        "desc": "هر روز چند خروجی بیت‌کوین که هفت سال یا بیشتر تکان نخورده بود خرج شد: چهار بازهٔ سنی از ۷ تا بیش از ۱۵ سال، هر روز از ۲۰۱۳ تا دیروز، از دادهٔ کل زنجیره. رایگان.",
+        "og": "کوین‌های خفته — وقتی بیت‌کوین‌های قدیمی بیدار می‌شوند",
+        "ld": "Entekhab Bitcoin dormant coins",
+        "kw": ["dormant bitcoin", "کوین خفته", "بیت‌کوین قدیمی", "old coins moved", "کوین‌های بیدارشده", "coin age",
+               "سن کوین", "spent output age", "کۆینی نوستوو", "العملات النائمة", "dormant wallets", "کیف پول غیرفعال"],
+        "h1": {"fa": "کوین‌های خفته: وقتی بیت‌کوین‌های قدیمی بیدار می‌شوند",
+               "ckb": "کۆینە نوستووەکان: کاتێک بیتکۆینە کۆنەکان هەڵدەستنەوە",
+               "ar": "العملات النائمة: حين تستيقظ بيتكوين القديمة",
+               "en": "Dormant coins: when old bitcoin wakes up"},
+        "p": {"fa": "هر روز چند خروجی که کوین‌هایش دست‌کم هفت سال تکان نخورده بود خرج شد، به تفکیک سن کوین: ۷ تا ۱۰، ۱۰ تا ۱۲، ۱۲ تا ۱۵ و بیش از ۱۵ سال، هر روز از ۲۰۱۳ تا دیروز",
+              "ckb": "هەر ڕۆژ چەند دەرچوویەک کە کۆینەکانی لانیکەم حەوت ساڵ نەجوڵابوون خەرج کرا، بەپێی تەمەنی کۆین: ٧ بۆ ١٠، ١٠ بۆ ١٢، ١٢ بۆ ١٥ و زیاتر لە ١٥ ساڵ، هەموو ڕۆژێک لە ٢٠١٣ـەوە تا دوێنێ",
+              "ar": "كم مخرجاً لم تتحرك عملاته سبع سنوات فأكثر أُنفق كل يوم، بحسب عمر العملة: ٧ إلى ١٠، ١٠ إلى ١٢، ١٢ إلى ١٥، وأكثر من ١٥ سنة، كل يوم من ٢٠١٣ حتى أمس",
+              "en": "How many spent outputs whose coins had not moved for seven years or more were spent each day, by age: 7 to 10, 10 to 12, 12 to 15, and 15+ years, every day from 2013 to yesterday"},
+        "about": _aabout({
+            "fa": ["<b>چه چیزی شمرده می‌شود:</b> هر خروجی خرج‌شده‌ای که کوین‌هایش دست‌کم هفت سال تکان نخورده بود. واحد «خروجی» است نه «کیف‌پول»: اگر کسی پنج خروجی قدیمی را یک‌جا خرج کند، پنج بار شمرده می‌شود.",
+                   "<b>چرا مهم است:</b> کوینی که یک دهه ساکن بوده و حالا حرکت می‌کند، روشن‌ترین نشانهٔ عمل‌کردن یک دارندهٔ قدیمی است. روزی که خیلی بالاتر از حد معمول باشد، خودش خبر است.",
+                   "<b>بازه‌های سنی:</b> ۷ تا ۱۰، ۱۰ تا ۱۲، ۱۲ تا ۱۵ و بیش از ۱۵ سال — همان بازه‌هایی که منبع نگه می‌دارد، نه برش ما.",
+                   "<b>دو نمودار:</b> سمت چپ هر روز از ۲۰۱۳ تا دیروز، تا یک روز بزرگ در برابر کل تاریخ دیده شود؛ سمت راست چند هفتهٔ آخر با عرض خوانا. خط‌چین، بهترین روزِ تمام‌شده پیش از آن بازه است.",
+                   "<b>امروز:</b> روزی که هنوز تمام نشده توخالی کشیده می‌شود و هیچ‌وقت در رکورد یا میانگین حساب نمی‌شود.",
+                   "<b>منبع:</b> bitview.space، نمونهٔ عمومی و رایگان Bitcoin Research Kit که متن‌باز است و خودش هر بلاک زنجیره را می‌خواند. روزها به وقت جهانی."],
+            "ckb": ["<b>چی دەژمێردرێت:</b> هەر دەرچوویەکی خەرجکراو کە کۆینەکانی لانیکەم حەوت ساڵ نەجوڵابوون. یەکەکە «دەرچوو»یە نەک «جزدان».",
+                    "<b>بۆچی گرنگە:</b> کۆینێک کە دەیەیەک نەجوڵاوە و ئێستا دەجوڵێت، ڕوونترین نیشانەی کارکردنی خاوەنێکی کۆنە.",
+                    "<b>ماوەکانی تەمەن:</b> ٧ بۆ ١٠، ١٠ بۆ ١٢، ١٢ بۆ ١٥ و زیاتر لە ١٥ ساڵ — هەمان ئەوانەی سەرچاوەکە هەڵیدەگرێت.",
+                    "<b>دوو هێڵکاری:</b> لایەک هەموو ڕۆژێک لە ٢٠١٣ـەوە، لایەکەی تر چەند هەفتەی کۆتایی. هێڵە پچڕاوەکە باشترین ڕۆژی تەواوبووی پێشووە.",
+                    "<b>ئەمڕۆ:</b> ئەو ڕۆژەی تەواو نەبووە بە بەتاڵی دەکێشرێت و هەرگیز لە تۆمار یان نێوەنددا نایەت.",
+                    "<b>سەرچاوە:</b> bitview.space، نموونەی گشتیی بێبەرامبەری Bitcoin Research Kit. ڕۆژەکان بە کاتی جیهانین."],
+            "ar": ["<b>ما الذي يُعدّ:</b> كل مخرج مُنفق لم تتحرك عملاته سبع سنوات فأكثر. الوحدة «مخرج» لا «محفظة»: من ينفق خمسة مخرجات قديمة معاً يُحسب خمس مرات.",
+                   "<b>لماذا يهم:</b> عملة سكنت عقداً ثم تحركت هي أوضح إشارة إلى تصرّف حائز قديم.",
+                   "<b>الشرائح العمرية:</b> ٧ إلى ١٠، ١٠ إلى ١٢، ١٢ إلى ١٥، وأكثر من ١٥ سنة — وهي شرائح المصدر نفسه.",
+                   "<b>رسمان:</b> أحدهما كل يوم منذ ٢٠١٣، والآخر الأسابيع الأخيرة. الخط المتقطع هو أفضل يوم مكتمل قبل تلك الفترة.",
+                   "<b>اليوم:</b> اليوم الجاري يُرسم مفرغاً ولا يدخل في رقم قياسي أو متوسط أبداً.",
+                   "<b>المصدر:</b> bitview.space، النسخة العامة المجانية من Bitcoin Research Kit. الأيام بالتوقيت العالمي."],
+            "en": ["<b>What is counted:</b> every spent output whose coins had not moved for seven years or more. The unit is an output, not a wallet: one person emptying five old outputs counts five.",
+                   "<b>Why it matters:</b> a coin that sat still for a decade and then moves is the clearest sign of an old holder acting. A day far above the usual level is news in itself.",
+                   "<b>The age bands:</b> 7 to 10, 10 to 12, 12 to 15, and 15+ years — the source's own bands, not our re-cutting.",
+                   "<b>Two charts:</b> on the left every day since 2013, so a big day is seen against the whole record; on the right the last few weeks at a readable width. The dashed line is the best finished day before that stretch.",
+                   "<b>Today:</b> the day still running is drawn hollow and never counts towards a record or an average.",
+                   "<b>Source:</b> bitview.space, the free public instance of the Bitcoin Research Kit, open source, reading every block of the chain. Days are UTC."],
+        }, {
+            "fa": ["حرکت یک کوین قدیمی لزوماً فروش نیست: جابه‌جایی میان کیف‌پول‌های خود شخص هم روی زنجیره همین شکل را دارد.",
+                   "کوین‌های گم‌شده هم در بازه‌های قدیمی شمرده می‌شوند، ولی هرگز حرکت نمی‌کنند.",
+                   "این صفحه آموزشی است و توصیهٔ مالی نیست."],
+            "ckb": ["جوڵانی کۆینێکی کۆن بە مەرج نییە فرۆشتن بێت: گواستنەوە لە نێوان جزدانەکانی خودی کەسەکەش هەمان شێوەی هەیە.",
+                    "کۆینە ونبووەکانیش لە ماوە کۆنەکاندا دەژمێردرێن، بەڵام هەرگیز ناجوڵێن.",
+                    "ئەم لاپەڕەیە فێرکارییە و ئامۆژگاریی دارایی نییە."],
+            "ar": ["تحرّك عملة قديمة ليس بالضرورة بيعاً: النقل بين محافظ الشخص نفسه يبدو هكذا تماماً على السلسلة.",
+                   "العملات المفقودة تُحسب في الشرائح القديمة أيضاً، لكنها لن تتحرك أبداً.",
+                   "هذه الصفحة للتعلّم وليست نصيحة مالية."],
+            "en": ["An old coin moving is not necessarily a sale: a holder moving coins between their own wallets looks exactly the same on chain.",
+                   "Lost coins are counted in the old bands too, though they will never move.",
+                   "This page is educational and not financial advice."],
+        }),
+    },
 })
 
 HUB = {
@@ -2229,6 +2285,7 @@ DOOR = {
     "hub": ("h", "#ff6fb5", ("پرتاب استارشیپ", "هەڵدانی ستارشیپ", "إطلاق ستارشيب", "Starship launch")),
     "sopr": ("v", "#ffb070", ("دریاچهٔ شب تایتان", "دەریاچەی شەوی تایتان", "بحيرة تيتان ليلاً", "Titan's lake at night")),
     "hodl": ("iris", "#9fb8ff", ("تنها در فضا", "تەنیا لە بۆشاییدا", "وحيداً في الفضاء", "Alone in space")),
+    "dormant": ("v", "#8aab93", ("خواب زمستانی", "خەوی زستانە", "سُبات شتوي", "Winter sleep")),
 }
 
 
@@ -2249,7 +2306,7 @@ def stage(view):
     return f'  <div class="ob-stage" aria-hidden="true"><span class="ob-where" style="--dc:{col}">{spans(nm)}</span></div>\n'
 
 
-CSS = {"sopr": ["cosmos.css"], "hodl": ["cosmos.css"]}   # a page's own stylesheets after obs.css and space.css
+CSS = {"sopr": ["cosmos.css"], "hodl": ["cosmos.css"], "dormant": ["dormant.css"]}   # a page's own stylesheets after obs.css and space.css
 
 
 def head(title, desc, og, url, ld, css=()):
