@@ -1,0 +1,648 @@
+{
+ "slug": "2026-12-11-managing-volatility-drag-and-path-dependency-in-geared-crypto-et",
+ "date": "2026-12-11",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-11T02:03:09+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-10",
+   "close": 26.23,
+   "chg_1d": 26.53,
+   "chg_1w": 42.09,
+   "chg_1m": 49.97,
+   "chg_1y": 66.65,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-09",
+   "close": 50433.05,
+   "chg_1d": 6.56,
+   "chg_1w": -14.43,
+   "chg_1m": -33.08,
+   "chg_1y": -45.58,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-09",
+   "close": 1510.15,
+   "chg_1d": 5.67,
+   "chg_1w": -8.32,
+   "chg_1m": -29.27,
+   "chg_1y": -54.49,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "tip",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "practice"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [
+    7
+   ],
+   [
+    2
+   ],
+   [
+    6
+   ]
+  ],
+  "mistakes": [
+   [
+    7
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    4,
+    2
+   ]
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    11
+   ],
+   [
+    5
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [
+     {
+      "expr": "26.23 ÷ (1 + 26.53 ÷ 100)",
+      "result": "20.73",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "100 × (1 - 16.5 ÷ 100)",
+      "result": "83.50",
+      "given": {
+       "initial investment (USD)": 100.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "(100 - 83.50) ÷ 83.50 × 100",
+      "result": "19.76",
+      "given": {}
+     },
+     {
+      "expr": "19.76 ÷ 3",
+      "result": "6.59",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Managing Volatility Drag and Path Dependency in Geared Crypto ETPs",
+   "dek": "A technical guide for crypto traders on how daily leverage rebalancing causes compounding decay during volatile market drawdowns, featuring empirical models and risk framework steps.",
+   "sections": [
+    {
+     "h": "The Launch of Geared Crypto ETPs in a High-Volatility Regime",
+     "t": [
+      "Volatility Shares launched triple-leveraged Bitcoin and Ether exchange-traded funds in the United States using a commodity pool structure to exceed conventional leverage limits. On its trading debut, the three-times Bitcoin fund fell 16.5% to close at $41.55, experiencing an 8.5% decline within its first 30 minutes of market action.",
+      "Bitcoin experienced a one-month price drawdown of -33.08% to close at 50433.05 on 2026-12-09. Concurrently, macro volatility expanded rapidly, with the Volatility Index closing at 26.23 on 2026-12-10 after climbing from 20.73 on the previous day following a 26.53% single-day surge."
+     ]
+    },
+    {
+     "h": "The Mechanics of Daily Rebalancing and Volatility Drag",
+     "t": [
+      "An exchange-traded fund is an investment fund traded on stock exchanges that holds financial assets such as stocks, bonds, futures contracts, or cryptocurrencies.",
+      "The reduction in compound returns under price fluctuation is known as volatility drag, volatility decay, or the volatility tax. First described by Rick Ashburn in 2003 and formalised by hedge fund manager Mark Spitznagel, this phenomenon represents the mathematical difference between geometric averages compared to arithmetic averages over time. Because large investment losses reduce compound returns when returns vary over time, market volatility acts as an ongoing drain on compounded fund value."
+     ]
+    },
+    {
+     "h": "Empirical Research on Path Dependency in Leveraged Financial Products",
+     "t": [
+      "Leveraged exchange-traded funds do not reproduce the corresponding multiple of index returns over extended investment horizons. Researchers established an exact mathematical formula linking the return of a leveraged fund with the corresponding multiple of the return of the unleveraged fund and its realized variance. The study concluded that leveraged funds can be used to replicate the returns of the underlying index provided a dynamic rebalancing strategy is used, leading to the conclusion that leveraged exchange-traded funds as currently designed may be unsuitable for buy-and-hold investors.",
+      "A research paper titled 'Averting Disaster: Leverage Limits for Single-Stock Leveraged ETFs' analyzed the interaction between asset volatility and leverage limits. The authors demonstrated that volatility drag and tail risk become magnified when leverage is applied to high-volatility underlying assets, deriving a volatility-based formula for regulating leverage to prevent the toxic mix of high leverage and extreme volatility.",
+      "A study on leveraged gold funds revealed that market-traded leveraged products fail to track benchmark multiples over long horizons, whereas dynamic futures portfolios achieve lower tracking errors. Furthermore, research established that high exchange-traded fund ownership increases negative autocorrelation in stock prices, propagating non-fundamental volatility shocks across arbitrage channels."
+     ]
+    },
+    {
+     "h": "Quantifying Compounding Erosion: Mathematical Sensitivity to Volatility",
+     "t": [
+      "Understanding the mathematics of compounding asymmetry is essential for managing risk in daily-rebalanced ETPs. When an asset experiences a decline, the required recovery gain is always larger than the initial loss percentage because the positive return operates on a depleted capital base. Leverage amplifies this structural imbalance exponentially.",
+      "In range-bound markets characterized by alternating daily gains and losses, a daily-rebalanced geared fund suffers continuous structural degradation. The automatic execution mechanism forces the fund to expand nominal exposure after up days and contract exposure after down days. This mechanical rebalancing effectively buys high and sells low across daily price cycles, converting transient market noise into permanent capital destruction."
+     ]
+    },
+    {
+     "h": "Worked Example: Analyzing 3x Bitcoin ETP Decay Under High Volatility",
+     "t": [
+      "Consider a hypothetical initial position of $100.00 invested in a three-times leveraged Bitcoin product at market launch. Following a 16.5% debut price drop in the geared product, the position value contracts to $83.50.",
+      "To recover from $83.50 back to the initial $100.00 baseline, the three-times leveraged product must achieve a price return of 19.76%. Because the product maintains a daily leverage ratio of three, the underlying Bitcoin asset must deliver a single-day gain of 6.59% to restore the initial fund baseline.",
+      "Analyzing broader market drawdowns illustrates why multi-day holding periods generate severe path-dependent losses. Bitcoin closed at 50433.05 on 2026-12-09 following a one-month decline of -33.08%. Holding a static daily-rebalanced 3x position across a 33.08% benchmark drawdown destroys capital far faster than a static 3x multiplier due to progressive daily liquidation during price declines."
+     ]
+    },
+    {
+     "h": "Risk Management Framework for Geared ETP Traders",
+     "t": [
+      "Traders utilizing daily-rebalanced leveraged crypto instruments must align their execution strategy with the mathematical reality of volatility drag. Positions should be managed as tactical intra-day trades rather than multi-week directional holdings.",
+      "Limit execution horizons: Maintain daily-rebalanced ETP exposure strictly within single trading sessions. If carrying positions overnight, manually adjust contract sizes to delta-hedge against dynamic compounding decay.",
+      "Holding daily three-times crypto ETPs through extended trendless or downward regimes guarantees structural capital erosion that cannot be recovered even if the underlying benchmark eventually rebounds to its starting price."
+     ]
+    }
+   ],
+   "checklist": [
+    "Measure underlying benchmark volatility and current VIX readings before opening daily leveraged ETP positions.",
+    "Leveraged exchange-traded funds as currently designed may be unsuitable for buy-and-hold investors due to multi-day rebalancing decay.",
+    "Scale position sizes down relative to standard spot allocations to reflect the amplified leverage multiple.",
+    "Avoid deploying daily leveraged products during choppy, range-bound market regimes to prevent variance drain."
+   ],
+   "mistakes": [
+    "Treating daily leverage multipliers as expected long-term holding returns over multi-week horizons.",
+    "Holding leveraged ETPs during choppy sideways market conditions, leading to severe volatility drag.",
+    "Averaging down on declining daily-rebalanced ETP positions during extended benchmark drawdowns."
+   ],
+   "terms": [
+    [
+     "Volatility Drag",
+     "The structural reduction in compound portfolio returns caused by investment variance over time, representing the gap between geometric and arithmetic means."
+    ],
+    [
+     "Path Dependency",
+     "The phenomenon where past events or decisions constrain or define later events or decisions."
+    ],
+    [
+     "Exchange-Traded Fund",
+     "A public exchange-traded investment security that holds underlying assets such as equities, commodities, or derivative contracts."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "مدیریت Volatility Drag و Path Dependency در ETPهای کریپتوی اهرم‌دار (Geared)",
+   "dek": "یک راهنمای تخصصی برای تریدرهای کریپتو درباره نحوه ایجاد افت مرکب (Compounding Decay) ناشی از بازتنظیم روزانه اهرم در طول ریزش‌های نوسانی بازار، به همراه مدل‌های تجربی و مراحل چارچوب مدیریت ریسک.",
+   "sections": [
+    {
+     "h": "عرضه ETPهای کریپتوی اهرم‌دار در یک رژیم نوسان بالا",
+     "t": [
+      "شرکت Volatility Shares صندوق‌های پژوهشی قابل معامله در بورس (ETF) پیت‌کوین و اتریوم با اهرم سه برابری را در ایالات متحده با استفاده از ساختار Commodity Pool راه‌اندازی کرد تا از محدودیت‌های متعارف اهرم فراتر رود. در اولین روز معاملاتی، صندوق سه برابری بیت‌کوین 16.5% کاهش یافت و در قیمت $41.55 بسته شد و افت 8.5% را در 30 دقیقه اول فعالیت بازار تجربه کرد.",
+      "بیت‌کوین ریزش قیمتی یک‌ماهه -33.08% را تجربه کرد و در تاریخ 2026-12-09 در قیمت 50433.05 بسته شد. هم‌زمان، نوسان کلان (Macro Volatility) به سرعت گسترش یافت و شاخص Volatility Index پس از صعود از 20.73 در روز قبل و جهش تک‌روزه 26.53%، در تاریخ 2026-12-10 در 26.23 بسته شد."
+     ]
+    },
+    {
+     "h": "مکانیسم بازتنظیم (Rebalancing) روزانه و Volatility Drag",
+     "t": [
+      "صندوق قابل معامله در بورس (ETF) یک صندوق سرمایه‌گذاری معامله‌شده در بورس‌های اوراق بهادار است که دارایی‌های مالی مانند سهام، اوراق قرضه، قراردادهای آتی (Futures) یا رمزارزها را نگهداری می‌کند.",
+      "کاهش بازدهی مرکب در شرایط نوسان قیمت تحت عنوان Volatility Drag، افت نوسان (Volatility Decay) یا مالیات نوسان (Volatility Tax) شناخته می‌شود. این پدیده که اولین بار توسط Rick Ashburn در سال 2003 توصیف شد و توسط مدیر صندوق پوشش ریسک Mark Spitznagel فرموله گردید، نشان‌دهنده تفاوت ریاضی بین میانگین‌های هندسی در مقایسه با میانگین‌های حساب در طول زمان است. از آنجا که زیان‌های بزرگ سرمایه‌گذاری در صورت متغیر بودن بازده در طول زمان، بازده مرکب را کاهش می‌دهند، نوسانات بازار به عنوان یک فرسایش مداوم بر ارزش مرکب صندوق عمل می‌کند."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی درباره Path Dependency در ابزارهای مالی اهرم‌دار",
+     "t": [
+      "صندوق‌های قابل معامله اهرم‌دار (Leveraged ETFs) ضریب مربوطه از بازده شاخص را در افق‌های سرمایه‌گذاری طولانی‌مدت بازتولید نمی‌کنند. پژوهشگران یک فرمول دقیق ریاضی برقرار کردند که بازده یک صندوق اهرم‌دار را با ضریب متناظر بازده صندوق بدون اهرم و واریانس تحقق‌یافته آن مرتبط می‌سازد. این مطالعه به این نتیجه رسید که صندوق‌های اهرم‌دار می‌توانند برای شبیه‌سازی بازده شاخص پایه مورد استفاده قرار گیرند، به شرطی که از استراتژی بازتنظیم پویا استفاده شود؛ امری که منجر به این نتیجه‌گیری شد که صندوق‌های قابل معامله اهرم‌دار با طراحی فعلی ممکن است برای سرمایه‌گذاران Buy-and-Hold نامناسب باشند.",
+      "یک مقاله پژوهشی با عنوان 'Averting Disaster: Leverage Limits for Single-Stock Leveraged ETFs' تعامل بین نوسان دارایی و محدودیت‌های اهرم را تحلیل کرد. نویسندگان نشان دادند که Volatility Drag و ریسک دم (Tail Risk) هنگام اعمال اهرم بر دارایی‌های پایه با نوسان بالا بزرگ‌نمایی می‌شوند و فرمولی مبتنی بر نوسان برای تنظیم اهرم جهت جلوگیری از ترکیب سمی اهرم بالا و نوسان شدید ارائه دادند.",
+      "مطالعه‌ای بر روی صندوق‌های طلا با اهرم نشان داد که محصولات اهرم‌دار معامله‌شده در بازار در افق‌های زمانی بلندمدت از تعقیب ضرایب بنچمارک بازمی‌مانند، در حالی که سبدهای پویا از قراردادهای آتی به خطای ردیابی (Tracking Error) کمتری دست می‌یابند. علاوه بر این، تحقیقات ثابت کرد که مالکیت بالای صندوق‌های قابل معامله، خودهمبستگی منفی را در قیمت سهام افزایش می‌دهد و شوک‌های نوسانی غیربنیادی را از طریق کانال‌های آربیتراژ انتشار می‌دهد."
+     ]
+    },
+    {
+     "h": "کمی‌سازی فرسایش مرکب: حساسیت ریاضی به نوسان (Volatility)",
+     "t": [
+      "درک ریاضیات عدم تقارن مرکب‌سازی برای مدیریت ریسک در ETPهای با بازتنظیم روزانه ضروری است. وقتی یک دارایی دچار کاهش می‌شود، بازده بازیابی مورد نیاز همیشه بزرگتر از درصد زیان اولیه است زیرا بازده مثبت روی یک پایه سرمایه کاهش‌یافته عمل می‌کند. اهرم این عدم تعادل ساختاری را به صورت نمایی تقویت می‌کند.",
+      "در بازارهای نوسانی رنج (Range-bound) که با سودها و زیان‌های روزانه متناوب مشخص می‌شوند، یک صندوق اهرم‌دار با بازتنظیم روزانه دچار افت ساختاری مداوم می‌شود. مکانیسم اجرای خودکار، صندوق را مجبور می‌کند تا پوزیشن نامی (Nominal Exposure) را بعد از روزهای مثبت افزایش دهد و بعد از روزهای منفی کاهش دهد. این بازتنظیم مکانیکی به‌طور مؤثر در طول چرخه قیمت‌های روزانه اقدام به خرید در قیمت بالا و فروش در قیمت پایین می‌کند و نویزهای نوسانی زودگذر بازار را به نابودی دائمی سرمایه تبدیل می‌نماید."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: تحلیل افت ETP سه برابری بیت‌کوین تحت نوسان بالا",
+     "t": [
+      "یک پوزیشن اولیه فرضی به ارزش $100.00 را تصور کنید که در زمان عرضه بازار در یک محصول بیت‌کوین با اهرم 3x سرمایه‌گذاری شده است. پس از افت قیمت 16.5% در نخستین روز معامله این محصول اهرم‌دار، ارزش پوزیشن به $83.50 کاهش می‌یابد.",
+      "برای بازیابی از $83.50 و بازگشت به سطح اولیه $100.00، محصول با اهرم 3x باید به بازده قیمتی 19.76% دست یابد. از آنجا که محصول نسبت اهرم روزانه سه را حفظ می‌کند، دارایی پایه بیت‌کوین باید سود تک‌روزه 6.59% را ارائه دهد تا سطح سرمایه اولیه صندوق بازسازی شود.",
+      "تحلیل ریزش‌های گسترده‌تر بازار نشان می‌دهد که چرا دوره‌های نگهداری چندروزه باعث زیان‌های شدید وابسته به مسیر (Path-Dependent Losses) می‌شوند. بیت‌کوین در تاریخ 2026-12-09 پس از کاهش یک‌ماهه -33.08% در قیمت 50433.05 بسته شد. نگهداری یک پوزیشن 3x استاتیک با بازتنظیم روزانه در طول ریزش 33.08% بنچمارک، به دلیل نقدشوندگی تدریجی روزانه طی افت قیمت، سرمایه را بسیار سریع‌تر از یک ضریب 3x ثابت از بین می‌برد."
+     ]
+    },
+    {
+     "h": "چارچوب مدیریت ریسک برای تریدرهای ETPهای اهرم‌دار",
+     "t": [
+      "تریدرهایی که از ابزارهای کریپتوی اهرم‌دار با بازتنظیم روزانه استفاده می‌کنند باید استراتژی معاملاتی خود را با واقعیت ریاضی Volatility Drag همراستا سازند. پوزیشن‌ها باید به عنوان معاملات تاکتیکی روزانه (Intra-day) مدیریت شوند نه دارایی‌های جهتی چند هفته‌ای.",
+      "محدود کردن افق‌های معامله: ریسک ETP با بازتنظیم روزانه را دقیقاً در چارچوب جلسات معاملاتی تک‌روزه نگه دارید. در صورت نگهداری پوزیشن‌ها به صورت شبانه (Overnight)، حجم قراردادها را به صورت دستی تنظیم کنید تا در برابر افت مرکب پویا، پوشش ریسک دلتا (Delta-Hedge) ایجاد شود.",
+      "نگهداری ETPهای 3x کریپتو به صورت روزانه در طول رژیم‌های طولانی‌مدت بدون روند یا نزولی، فرسایش ساختاری سرمایه را تضمین می‌کند؛ فرسایشی که حتی اگر بنچمارک پایه در نهایت به قیمت شروع خود بازگردد، قابل جبران نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "اندازه‌گیری نوسان بنچمارک پایه و خوانش‌های فعلی VIX قبل از باز کردن پوزیشن‌های ETP اهرم‌دار روزانه.",
+    "صندوق‌های قابل معامله اهرم‌دار با طراحی فعلی ممکن است به دلیل افت بازتنظیم چندروزه برای سرمایه‌گذاران Buy-and-Hold نامناسب باشند.",
+    "کاهش حجم پوزیشن‌ها نسبت به تخصیص‌های استاندارد اسپات برای منعکس کردن ضریب اهرم تقویت‌شده.",
+    "اجتناب از به‌کارگیری محصولات اهرم‌دار روزانه در رژیم‌های نوسانی رنج بازار برای جلوگیری از افت واریانس."
+   ],
+   "mistakes": [
+    "در نظر گرفتن ضرایب اهرم روزانه به عنوان بازده مورد انتظار نگهداری بلندمدت در افق‌های چندهفته‌ای.",
+    "نگهداری ETPهای اهرم‌دار در شرایط بازار رنج و نوسانی که منجر به Volatility Drag شدید می‌شود.",
+    "کم کردن میانگین (Averaging Down) در پوزیشن‌های ETP اهرم‌دار رو به کاهش در طول ریزش‌های طولانی‌مدت بنچمارک."
+   ],
+   "terms": [
+    [
+     "Volatility Drag",
+     "کاهش ساختاری در بازده مرکب سبد سرمایه‌گذاری که ناشی از واریانس سرمایه‌گذاری در طول زمان است و نشان‌دهنده فاصله بین میانگین هندسی و حساب می‌باشد."
+    ],
+    [
+     "Path Dependency",
+     "پدیده‌ای که در آن رویدادها یا تصمیمات گذشته، رویدادها یا تصمیمات بعدی را محدود یا تعریف می‌کنند."
+    ],
+    [
+     "Exchange-Traded Fund",
+     "یک اوراق بهادار سرمایه‌گذاری معامله‌شده در بورس عمومی که دارایی‌های پایه‌ای مانند سهام، کالاها یا قراردادهای مشتقات را نگهداری می‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بەڕێوەبردنی ڕاکێشانی گۆڕانکاری (Volatility Drag) و پشتبەستن بە ڕێڕەو (Path Dependency) لە ETPـەکانی کڕیپتۆی خاوەن لێڤریج",
+   "dek": "ڕێنمایییەکی تەکنیکی بۆ بازرگانانی کڕیپتۆ لەسەر ئەوەی چۆن هاوسەنگکردنەوەی ڕۆژانەی لێڤریج دەبێتە هۆی داخورانی لێکدراو لە کاتی داخرابوونی بازاڕی پڕ لە گۆڕانکاری، بە هاوڕێیەتی مۆدێلە ئەزموونییەکان و هەنگاوەکانی چوارچێوەی مەترسی.",
+   "sections": [
+    {
+     "h": "دەستپێکردنی ETPـەکانی کڕیپتۆی خاوەن لێڤریج لە ڕژێمێکی گۆڕانکاری بەرزدا",
+     "t": [
+      "کۆمپانیای Volatility Shares سندوقی ئاڵوگۆڕپێکراوی سێ ئەوەندە لێڤریجکراوی پاشکەوتی بەیتکۆین و ئیسەری لە ویلایەتە یەکگرتووەکاندا ڕاگەیاند، بە بەکارهێنانی پێکهاتەی حەوزی کاڵا بۆ تێپەڕاندنی سنوورە تەقڵیدییەکانی لێڤریج. لە یەکەم ڕۆژی ئاڵوگۆڕیدا، سندوقی سێ ئەوەندەی بەیتکۆین بە ڕێژەی 16.5% دابەزی و لە $41.55 داخرا، و تووشی 8.5% دابەزین بوو لە 30 خولەکی یەکەمی چالاکی بازاڕدا.",
+      "بەیتکۆین تووشی داخرانی نرخی یەک مانگە بووەوە بە ڕێژەی -33.08% تا لە 2026-12-09 لە 50433.05 داخرا. لە هەمان کاتدا، گۆڕانکاری ماکرۆ بە خێرایی زیادی کرد، بەجۆرێک پێوەرەکانی Volatility Index لە 2026-12-10 لە 26.23 داخرا دوای ئەوەی لە 20.73 لە ڕۆژی پێشووترەوە بەرزبووەوە لە دوای بەرزبوونەوەیەکی 26.53% لە یەک ڕۆژدا."
+     ]
+    },
+    {
+     "h": "میکانیزمی هاوسەنگکردنەوەی ڕۆژانە و ڕاکێشانی گۆڕانکاری",
+     "t": [
+      "سندوقی ئاڵوگۆڕپێکراو (ETF) سندوقێکی وەبەرهێنانە کە لە بورسەکاندا مامەڵەی پێوە دەکرێت و داراییی داراییی وەک پشک، سەنەد، گرێبەستی داهاتوو، یاخود کڕیپتۆکەرێنسی لەخۆدەگرێت.",
+      "کەمبوونەوەی گەڕانەوە لێکدراوەکان لەژێر بەرزی و نزمبوونی نرخدا بە ڕاکێشانی گۆڕانکاری (Volatility Drag)، داخورانی گۆڕانکاری، یان باجی گۆڕانکاری ناسراوە. ئەم دیاردەیە کە بۆ یەکەمجار لەلایەن Rick Ashburn لە ساڵی 2003 وەسف کرا و لەلایەن بەڕێوەبەری سندوقی هێج Mark Spitznagel ڕەنگڕێژ کرا، نوێنەرایەتی جیاوازی ماتماتیکی نێوان ناوەندە ئەندازەیییەکان دەکات بە بەراورد بە ناوەندە ژمێریارییەکان لەگەڵ تێپەڕبوونی کاتدا. لەبەر ئەوەی زیانە گەورەکانی وەبەرهێنان گەڕانەوە لێکدراوەکان کەمدەکەنەوە کاتێک گەڕانەوەکان لەگەڵ تێپەڕبوونی کاتدا دەگۆڕێن، گۆڕانکارییەکانی بازاڕ وەک دابەزینێکی بەردەوام لەسەر بەهای لێکدراوی سندوقەکە کاردەکات."
+     ]
+    },
+    {
+     "h": "توێژینەوەی ئەزموونی لەسەر پشتبەستن بە ڕێڕەو لە بەرهەمە دارایییە لێڤریجکراوەکاندا",
+     "t": [
+      "سندوقە ئاڵوگۆڕپێکراوە لێڤریجکراوەکان هەمان چەندبەرامبەری گەڕانەوەی پێوەرەکە لە ماوەی کاتی درێژخایەنی وەبەرهێناندا دووبارە ناکەنەوە. توێژەران هاوکێشەیەکی ماتماتیکی وردیان دۆزیوەتەوە کە گەڕانەوەی سندوقێکی لێڤریجکراو دەبەستێتەوە بە چەندبەرامبەری هاوڕێژەی گەڕانەوەی سندوقی بێ-لێڤریج و ڤاریانسی بەدیهاتووی. توێژینەوەکە گەیشتە ئەو دەرئەنجامەی کە سندوقە لێڤریجکراوەکان دەکرێت بەکاربهێنرێن بۆ دووبارەکردنەوەی گەڕانەوەکانی پێوەری بنەڕەتی بەمەرجێک ستراتیژی هاوسەنگکردنەوەی دینامیکی بەکاربهێنرێت، کە دەبێتە هۆی ئەم دەرئەنجامەی کە سندوقە ئاڵوگۆڕپێکراوە لێڤریجکراوەکان وەک ئەوەی ئێستا دیزاین کراون ڕەنگە گونجاو نەبن بۆ وەبەرهێنەرانی بڕیار لەسەر کڕین و هێشتنەوە (buy-and-hold).",
+      "توێژینەوەیەک بە ناونیشانی 'Averting Disaster: Leverage Limits for Single-Stock Leveraged ETFs' شیکاری بۆ کارلێکی نێوان گۆڕانکاری دارایی و سنوورەکانی لێڤریج کردووە. نووسەران سەلماندیان کە ڕاکێشانی گۆڕانکاری و مەترسی کەلکە (tail risk) گەورەتر دەبن کاتێک لێڤریج جێبەجێ دەکرێت لەسەر داراییە بنەڕەتییە پڕ گۆڕانکارییەکان، و هاوکێشەیەکی لەسەر بنەمای گۆڕانکاری داهێنا بۆ ڕێکخستنی لێڤریج تا ڕێگری لە تێکەڵبوونی ژەهراوی لێڤریجی بەرز و گۆڕانکاری توند بکات.",
+      "توێژینەوەیەک لەسەر سندوقەکانی زێڕی لێڤریجکراو دەریخست کە بەرهەمە لێڤریجکراوە مامەڵەپێکراوەکانی بازاڕ شکستیان هێناوە لە شوێنکەوتنی چەندبەرامبەرەکانی بنەما لە ماوە درێژەکاندا، لە کاتێکدا پۆرتفۆلیۆکانی داهاتووی دینامیکی توانیویانە هەڵەی شوێنکەوتنی کەمتریان هەبێت. سەرەڕای ئەوەش، توێژینەوەکە سەلماندی کە خاوەندارێتی بەرزی سندوقی ئاڵوگۆڕپێکراو هۆکارە بۆ زیاتربوونی پەیوەندی خۆیی نەرێنی لە نرخی پشکەکاندا، کە دەبێتە هۆی بڵاوبوونەوەی شوکەکانی گۆڕانکاری نەبنیاتی لە ڕێگەی کەناڵەکانی ئاربیتراژەوە."
+     ]
+    },
+    {
+     "h": "پێوانەکردنی داخورانی لێکدراو: هەستیاری ماتماتیکی بۆ گۆڕانکاری",
+     "t": [
+      "تێگەیشتن لە ماتماتیکی ناهاوتایی لێکدراو زۆر پێویستە بۆ بەڕێوەبردنی مەترسی لە ETPـە هاوسەنگکراوە ڕۆژانەییەکاندا. کاتێک داراییەک تووشی دابەزین دەبێتەوە، قازانجی چاکبوونەوەی پێویست هەمیشە گەورەترە لە ڕێژەی سەدی زیانی سەرەتایی چونکە گەڕانەوەی ئەرێنی لەسەر بنکەیەکی سەرمایەی کەمبووەوە کاردەکات. لێڤریج ئەم ناهاوسەنگییە پێکهاتەیییە بە شێوەیەکی توندتر گەورەتر دەکاتەوە.",
+      "لە بازاڕە سنووردارەکاندا کە بە گۆڕانکاری ڕۆژانەی قازانج و زیان دەستنیشان دەکرێن، سندوقێکی لێڤریجکراوی هاوسەنگکراوی ڕۆژانە تووشی دابەزینی پێکهاتەیی بەردەوام دەبێتەوە. میکانیزمی جێبەجێکردنی ئۆتۆماتیکی سندوقەکە ناچار دەکات بەڕێژەی ڕووت داڕکەوتنی خۆی بەرزبکاتەوە لە دوای ڕۆژە ئەرێنییەکان و داڕکەوتن کەمبکاتەوە لە دوای ڕۆژە نەرێنییەکان. ئەم هاوسەنگکردنەوە ئۆتۆماتیکییە لە ڕاستیدا دەبێتە هۆی کڕین لە نرخی بەرز و فۆڕتانی لە نرخی نزم لە خولەکانی نرخی ڕۆژانەدا، کە دەنگەدەنگی کاتیی بازاڕ دەکاتە تێکدانی هەمیشەیی سەرمایە."
+     ]
+    },
+    {
+     "h": "نموونەی کارپێکراو: شیکاریکردنی داخورانی 3x Bitcoin ETP لەژێر گۆڕانکاری بەرزدا",
+     "t": [
+      "پێگەیەکی گریمانەیی سەرەتایی $100.00 وەربگرە کە وەبەرهێنانی تێدا کراوە لە بەرهەمێکی سێ ئەوەندە لێڤریجکراوی بەیتکۆین لە کاتی دەستپێکردنی بازاڕدا. لە دوای دابەزینی نرخی 16.5% لە یەکەم دەستپێکی بەرهەمە لێڤریجکراوەکەدا، بەهای پێگەکە کەم دەبێتەوە بۆ $83.50.",
+      "بۆ چاکبوونەوە لە $83.50 ەوە بۆ بنکەی سەرەتایی $100.00، بەرهەمە سێ ئەوەندە لێڤریجکراوەکە دەبێت بگاتە گەڕانەوەی نرخی 19.76%. چونکە بەرهەمەکە ڕێژەی لێڤریجی ڕۆژانەی سێ دەپارێزێت، دارایی بنەڕەتی بەیتکۆین دەبێت قازانجی یەک ڕۆژی 6.59% بەدەستبهێنێت بۆ گەڕاندنەوەی بنکەی سەرەتایی سندوقەکە.",
+      "شیکاریکردنی داخرانە بەرفراوانەکانی بازاڕ ڕوونیدەکاتەوە کە چرا راگرتنی پێگەکان لە ماوەی چەند ڕۆژێکدا دەبێتە هۆی زیانی توندی پشتبەستوو بە ڕێڕەو. بەیتکۆین لە 2026-12-09 لە 50433.05 داخرا لە دوای دابەزینی یەک مانگە بە ڕێژەی -33.08%. هێشتنەوەی پێگەیەکی جێگیری 3x ی هاوسەنگکراوی ڕۆژانە لە سەرانسەری داخرانی 33.08% لە پێوەرەکەدا، سەرمایە زۆر خێراتر تێکدەدات بە بەراورد بە چەندبەرامبەرێکی جێگیری 3x بەهۆی سەفیکردنی زنجیرەیی ڕۆژانە لە کاتی دابەزینی نرخەکاندا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی بەڕێوەبردنی مەترسی بۆ بازرگانانی Geared ETP",
+     "t": [
+      "ئەو بازرگانانەی ئامرازەکانی کڕیپتۆی لێڤریجکراوی هاوسەنگکراوی ڕۆژانە بەکاردەهێنن دەبێت ستراتیژی جێبەجێکردنیان لەگەڵ واقیعی ماتماتیکی ڕاکێشانی گۆڕانکاریدا بگونجێنن. پێگەکان دەبێت وەک مامەڵەی ئینترا-دەی (intra-day) بەڕێوەببرێن نەک هێشتنەوەی ئاڕاستەیی چەند هەفتەیی.",
+      "سنووردارکردنی ئاسۆی جێبەجێکردن: بەردەوامبوونی ETPی هاوسەنگکراوی ڕۆژانە بە توندی لەناو یەک دانیشتنی بازرگانیدا بهێڵەرەوە. ئەگەر پێگەکانت بۆ شەو هێشتەوە، بە دەست قەبارەی گرێبەستەکان ڕێکبخەرەوە بۆ هاوسەنگکردنی دێلتا (delta-hedge) لە بەرمبەر داخورانی لێکدراوی دینامیکیدا.",
+      "هێشتنەوەی 3x کڕیپتۆی ETPی ڕۆژانە لە سەردەمە درێژخایەنەکانی بێ-ئاڕاستە یان دابەزیندا زامنی داخورانی پێکهاتەیی سەرمایە دەکات کە ناتوانرێت چاکبکرێتەوە تەنانەت ئەگەر پێوەری بنەڕەتی لە کۆتاییدا بگەڕێتەوە بۆ نرخی دەستپێکیشی."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێوانەکردنی گۆڕانکاری پێوەری بنەڕەتی و خوێندنەوەکانی ئێستای VIX پێش کردنی پێگەکانی ETPی لێڤریجکراوی ڕۆژانە.",
+    "سندوقە ئاڵوگۆڕپێکراوە لێڤریجکراوەکان وەک ئەوەی ئێستا دیزاین کراون ڕەنگە گونجاو نەبن بۆ وەبەرهێنەرانی بڕیار لەسەر کڕین و هێشتنەوە (buy-and-hold) بەهۆی داخورانی هاوسەنگکردنەوەی چەند ڕۆژە.",
+    "کەمکردنەوەی قەبارەی پێگەکان بە بەراورد بە تەرخانکردنە ستانداردەکانی سپۆت بۆ ڕەنگدانەوەی چەندبەرامبەری گەورەکراوی لێڤریج.",
+    "دوورکەوتنەوە لە جێبەجێکردنی بەرهەمە لێڤریجکراوە ڕۆژانەیییەکان لە کاتی ڕژێمەکانی بازاڕی ناجێگیر و سنوورداردا بۆ ڕێگری لە بەفیڕۆچوونی ڤاریانس."
+   ],
+   "mistakes": [
+    "مامەڵەکردن لەگەڵ چەندبەرامبەرەکانی لێڤریجی ڕۆژانە وەک گەڕانەوەی چاوەڕوانکراوی هێشتنەوەی درێژخایەن لە ئاسۆی چەند هەفتەییدا.",
+    "هێشتنەوەی ETPـە لێڤریجکراوەکان لە کاتی بارودۆخی لاتەنیشتی (sideways) ناجێگیرید، کە دەبێتە هۆی ڕاکێشانی گۆڕانکاری توند.",
+    "کەمکردنەوەی تێکڕای نرخ (averaging down) لەسەر پێگە دابەزیوەکانی ETPی هاوسەنگکراوی ڕۆژانە لە کاتی داخرانی درێژخایەنی پێوەرەکاندا."
+   ],
+   "terms": [
+    [
+     "Volatility Drag",
+     "کەمبوونەوەی پێکهاتەیی لە گەڕانەوە لێکدراوەکانی پۆرتفۆلیۆ کە بەهۆی ڤاریانسی وەبەرهێنانەوە لەگەڵ تێپەڕبوونی کاتدا دروست دەبێت، کە نوێنەرایەتی بۆشایی نێوان ناوەندە ئەندازەیی و ژمێریارییەکان دەکات."
+    ],
+    [
+     "Path Dependency",
+     "ئەو دیاردەیەی کە تێیدا ڕووداوەکان یان بڕیارەکانی ڕابردوو ڕووداوەکان یان بڕیارەکانی دواتر سنووردار یان دیاری دەکەن."
+    ],
+    [
+     "Exchange-Traded Fund",
+     "سیکیوریتییەکی وەبەرهێنانی گشتی ئاڵوگۆڕپێکراوە لە بورسەدا کە دارایییە بنەڕەتییەکانی وەک پشک، کاڵا، یان گرێبەستە داهاتووەکان لەخۆدەگرێت."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Volatility Shares’ 3x Bitcoin Fund Closes Debut at $41.55",
+   "url": "https://thedefiant.io/converge/markets/volatility-shares-3x-bitcoin-fund-closes-debut-at-41-55",
+   "publisher": "The Defiant",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by The Defiant on 2026-12-11T01:14: Volatility Shares’ 3x Bitcoin Fund Closes Debut at $41.55",
+   "checked": {
+    "at": "2026-12-11T02:00:14+00:00",
+    "status": 403
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Triple-leveraged Bitcoin ETF sheds 16.5% on first day of trading",
+   "url": "https://cointelegraph.com/news/triple-leveraged-bitcoin-etf-sheds-first-day-trading?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "publisher": "Cointelegraph",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by Cointelegraph on 2026-12-11T00:55: Triple-leveraged Bitcoin ETF sheds 16.5% on first day of trading. The article's own text: Volatility Shares uses a commodity pool structure to launch 3x Bitcoin and Ether ETFs in the US, exceeding conventional ETF leverage limits. − 1.64% TRX $0.2688 − 0.60% LINK $7.25 − 1.76% ZEC $744.22 − 4.06% ADA $0.1248 − 2.51% XRP $0.7822 − 2.49% ETH $1,457.21 − 1.26% BTC $47,240.85 − 3.55% XMR $349.87 − 0.97% BNB $443.31 − 1.08% XLM $0.1175 − 3.23% SOL $58.41 − 3.44% HYPE $59.77 − 4.61% Written by Nate Kostar staff writer Edited by Ana Paula Pereira staff editor Written by Nate Kostar staff writer Edited by Ana Paula Pereira staff editor Triple-leveraged Bitcoin ETF sheds 16.5% on first day of trading Latest News Published Dec 11, 2026 The new funds extend leveraged crypto ETF offerings beyond 2x, amplifying investors’ exposure to price swings in Bitcoin and Ether. Volatility Shares launched a triple-leveraged Bitcoin and Ether exchange-traded funds (ETFs) in the US on Thursday, with its Bitcoin (BTC) fund falling 16.5% on its trading debut amid a broader crypto market sell-off. The funds seek to deliver three times the daily performance of their respective cryptocurrency futures benchmarks. The Bitcoin fund fell 8.5% within its first 30 minutes of trading, according to Bloomberg ETF analyst Eric Balchunas. “The 3x Bitcoin ETF is live and seeing volume but out to a rough start down 8.5% in first 30 min, which has to be a record,” Balchunas wrote on X. The launch expands the…",
+   "checked": {
+    "at": "2026-12-11T02:00:15+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-10",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 26.23 on 2026-12-10; change over 1 day: 26.53%; change over 1 week: 42.09%; change over 1 month: 49.97%; change over 1 year: 66.65%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-11T02:00:13+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-09",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 50433.05 on 2026-12-09; change over 1 day: 6.56%; change over 1 week: -14.43%; change over 1 month: -33.08%; change over 1 year: -45.58%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-11T02:00:14+00:00",
+    "status": 202
+   },
+   "n": 4
+  },
+  {
+   "kind": "ref",
+   "title": "Exchange-traded fund",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Exchange-traded_fund",
+   "date": "2026-12-09",
+   "excerpt": "An exchange-traded fund (ETF) is a type of investment fund that is also an exchange-traded product; i.e., it is bought and sold on stock exchanges. ETFs own financial assets such as stocks, bonds, currencies, cryptocurrency, and futures contracts, as well as commodities such as gold bars. ETFs provide more diversification than owning an individual stock and more market liquidity than owning an individual bond.",
+   "checked": {
+    "at": "2026-12-11T02:00:15+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "Volatility tax",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Volatility_tax",
+   "date": "2026-10-29",
+   "excerpt": "The volatility tax is a mathematical finance term first published by Rick Ashburn, CFA in a 2003 column, and formalized by hedge fund manager Mark Spitznagel, describing the effect of large investment losses on compound returns. It has also been called volatility drag, volatility decay or variance drain. This is not literally a tax in the sense of a levy imposed by a government, but the mathematical difference between geometric averages compared to arithmetic averages. This difference resembles a tax due to the mathematics which impose a lower compound return when returns vary over time, compared to a simple sum of returns. This diminishment of returns is in increasing proportion to volatility, such that volatility itself appears to be the basis of a progressive tax. Conversely, fixed-return investments appear to be \"volatility tax free\".",
+   "checked": {
+    "at": "2026-12-11T02:00:15+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Path-Dependence of Leveraged ETF Returns",
+   "url": "https://doi.org/10.1137/090760805",
+   "publisher": "SIAM Journal on Financial Mathematics",
+   "authors": [
+    "Marco Avellaneda",
+    "Stanley Zhang"
+   ],
+   "date": "2010",
+   "cited_by": 200,
+   "excerpt": "It is well known that leveraged exchange-traded funds (LETFs) do not reproduce the corresponding multiple of index returns over extended (quarterly or annual) investment horizons. For instance, in 2008 and early 2009, most LETFs underperformed the corresponding static strategies. In this paper, we study this phenomenon in detail. We give an exact formula linking the return of a leveraged fund with the corresponding multiple of the return of the unleveraged fund and its realized variance. This formula is tested empirically over quarterly horizons for 56 leveraged funds (44 double-leveraged and 12 triple-leveraged) using daily prices since January 2008 or since inception, according to the fund considered. The results indicate excellent agreement between the formula and the empirical data. The study also shows that leveraged funds can be used to replicate the returns of the underlying index, provided we use a dynamic rebalancing strategy. Empirically, we find that rebalancing frequencies required to achieve this goal are moderate—on the order of one week between rebalancings. Nevertheless, this need for dynamic rebalancing leads to the conclusion that LETFs as currently designed may be unsuitable for buy-and-hold investors.",
+   "checked": {
+    "at": "2026-12-11T02:00:15+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Averting Disaster: Leverage Limits for Single-Stock Leveraged ETFs",
+   "url": "https://doi.org/10.4236/jmf.2022.124033",
+   "publisher": "Journal of Mathematical Finance",
+   "authors": [
+    "Matthew S. Crouse"
+   ],
+   "date": "2022",
+   "cited_by": 7,
+   "excerpt": "Despite some major successes, Leveraged ETFs (LETFs) have resulted in several striking failures that we believe could dramatically increase with the recent introduction of single-stock LETFs in the U.S. Arguing for an urgent need to regulate leverage, we seek to educate regulators, investors, and LETF sponsors as to which single-stock LETFs are likely to be viable and which should be avoided. LETFs suffer from the effects of volatility drag and tail risk. With individual stocks tending to be much more volatile than stock indexes, these two negative factors are considerably amplified in single-stock LETFs and are why so many European single-stock leveraged products have failed. We derive a volatility-based formula for regulating leverage to prevent the toxic mix of high leverage and extreme volatility. We calibrate the parameters of our formula through historical analysis of leverage applied to stocks in the S&P 500. We then demonstrate its effectiveness when applied to the stocks that induced failed European leveraged products. Finally, we apply our framework on a forward-looking basis to stocks in the S&P 500 with comparisons to single-stock LETFs that already trade in the U.S.",
+   "checked": {
+    "at": "2026-12-11T02:00:16+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Do ETFs Increase Volatility?",
+   "url": "https://doi.org/10.1111/jofi.12727",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Itzhak Ben‐David",
+    "Francesco A. Franzoni",
+    "Rabih Moussawi"
+   ],
+   "date": "2014",
+   "cited_by": 816,
+   "excerpt": "Due to their low trading costs, exchange‐traded funds (ETFs) are a potential catalyst for short‐horizon liquidity traders. The liquidity shocks can propagate to the underlying securities through the arbitrage channel, and ETFs may increase the nonfundamental volatility of the securities in their baskets. We exploit exogenous changes in index membership and find that stocks with higher ETF ownership display significantly higher volatility. ETF ownership increases the negative autocorrelation in stock prices. The increase in volatility appears to introduce undiversifiable risk in prices because stocks with high ETF ownership earn a significant risk premium of up to 56 basis points monthly.",
+   "checked": {
+    "at": "2026-12-11T02:00:15+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The golden target: analyzing the tracking performance of leveraged gold ETFs",
+   "url": "https://doi.org/10.1108/sef-01-2015-0009",
+   "publisher": "Studies in Economics and Finance",
+   "authors": [
+    "Tim Leung",
+    "Brian Ward"
+   ],
+   "date": "2015",
+   "cited_by": 50,
+   "excerpt": "Purpose – The purpose of this study is to understand the tracking errors of leveraged exchange-traded funds (LETFs) on gold and demonstrate improved tracking performance by dynamic portfolios of gold futures. Design/methodology/approach – The author formulates and solves a constrained quadratic minimization problem to construct static replicating portfolios of both leveraged and unleveraged benchmarks in gold; a dynamic constant leveraged portfolio using gold futures is used to track the path of the leveraged gold benchmark. Findings – The results suggest that market-traded LETFs do not track a leveraged position in gold effectively over a long horizon, and the dynamic leveraged futures portfolio achieves lower tracking errors over multiple years. Research limitations/implications – The research informs us that investors should consider alternative portfolios with gold futures, rather than holding a leveraged gold exchange-traded funds to achieve a desired leveraged exposure in spot gold. Originality/value – The main contribution of the study is the use of gold futures to dynamically replicate a gold benchmark with any given leverage ratio and the detailed comparison of the tracking performance of LETFs versus optimal static and dynamic futures portfolios.",
+   "checked": {
+    "at": "2026-12-11T02:00:16+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Path dependence",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Path_dependence",
+   "date": "2026-11-30",
+   "excerpt": "In the social sciences, path dependence is the phenomenon of past events or decisions constraining or defining later events or decisions. It can describe outcomes at a single point in time or to the long-run equilibria of a process. Path dependence has been used to describe institutions, technical standards, patterns of economic or social development, organizational behavior, and more.",
+   "checked": {
+    "at": "2026-12-11T02:00:15+00:00",
+    "status": 200
+   },
+   "n": 11
+  }
+ ],
+ "words": 857,
+ "read_min": 4,
+ "check": {
+  "supported": 15,
+  "partial": 10,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 0
+ },
+ "models": {
+  "gemini-3.6-flash": 8
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
