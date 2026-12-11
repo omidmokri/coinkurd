@@ -817,7 +817,7 @@
     var m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)$/.exec(c || ''); if (!m) return ['#94a3b8', 100];
     return ['#' + [m[1], m[2], m[3]].map(function (v) { return ('0' + Math.min(255, +v).toString(16)).slice(-2); }).join(''), m[4] == null ? 100 : Math.round(Math.min(1, +m[4]) * 100)];
   }
-  function plotDef(D, j) { var pl = D.plots[j], k = pl[1], cs = colSplit(pl[2]); return { c: cs[0], a: cs[1], w: k === 'dots' ? 1 : D.kv && pl[0] === 'ma' ? 2 : 1.5, d: 0, t: k, h: 0, cu: '#34d399', cd: '#ff5a4d' }; }
+  function plotDef(D, j) { var pl = D.plots[j], k = pl[1], cs = colSplit(pl[2]); return { c: cs[0], a: cs[1], w: pl[3] > 0 ? +pl[3] : k === 'dots' ? 1 : D.kv && pl[0] === 'ma' ? 2 : 1.5, d: 0, t: k, h: 0, cu: '#34d399', cd: '#ff5a4d' }; }
   function plotSt(x, D, j) { return Object.assign(plotDef(D, j), (x.st && x.st.pl && x.st.pl[D.plots[j][0]]) || {}); }
   function levelsOf(x, D) { return x.st && x.st.lv ? x.st.lv : (D.levels || []).map(function (v) { return { v: v, c: '#ffffff', a: 22, w: 1, d: 2, h: 0, ax: 0 }; }); }
   function saneSt(id, s) {
@@ -869,8 +869,8 @@
   }
   Cell.prototype.clearInds = function () {
     var ch = this.chart;
-    Object.keys(this.series).forEach(function (u) { (this.series[u].list || []).forEach(function (s) { try { ch.removeSeries(s); } catch (e) { } }); if (this.series[u].band) { try { this.series[u].band.detach(); } catch (e) { } } }, this);
-    this.series = {};
+    Object.keys(this.series).forEach(function (u) { (this.series[u].list || []).forEach(function (s) { try { ch.removeSeries(s); } catch (e) { } }); if (this.series[u].band) { try { this.series[u].band.detach(); } catch (e) { } } if (this.series[u].segs) this.series[u].segs.detach(); }, this);
+    this.series = {}; this.indSig = '';                       /* rebuilt on the next render (a new market or timeframe clears them) */
     var ps = ch.panes(); for (var k = ps.length - 1; k >= 1; k--) { try { ch.removePane(k); } catch (e) { } }
   };
   Cell.prototype.buildInds = function () {
@@ -907,6 +907,7 @@
       }
       var rec = { list: list, keys: keys, def: D, x: x, pane: pi };
       if (D.band || D.cloud) { rec.band = new Band(self, rec); list[0].attachPrimitive(rec.band.prim); }
+      if (D.segs && list[0]) { rec.segs = new Segs(self, rec); list[0].attachPrimitive(rec.segs.prim); }
       if (pi && list[0]) {
         if (ST.bg && ST.bg.on) { try { list[0].attachPrimitive(new LevelBg(rec).prim); } catch (e) { } }
         var dp = ST.prec != null ? ST.prec : D.fmt === 'price' ? self.prec() : 2;
@@ -925,7 +926,7 @@
     var src = this.cfg.type === 'heikin' && x.id !== 'vol' ? this.disp : bars;
     if (x.id === 'kvol') return I.compute('kvol', bars, x.p, kvOpt(this, x, bars));
     if (x.st && x.st.src && srcOk(x.id)) src = srcBars(src, x.st.src);
-    return I.compute(x.id, src, x.p);
+    I.cur = this; try { return I.compute(x.id, src, x.p); } finally { I.cur = null; }        /* «our» indicators (ours.js) read the chart's market and timeframe */
   };
   /* server-made series some indicators stand on (Style Cycle, Spiral: data/kind.json · Macro Regime: data/macro_regime.json) */
   var EXTSRC = { kind: '/data/kind.json', macro: '/data/macro_regime.json' }, extBusy = {};
@@ -942,6 +943,14 @@
       }).catch(function () { delete extBusy[k]; toast(T('extFail')); });
     });
   }
+  /* our indicators (ours.js) fetch their results on their own: when new ones arrive, the charts that show them draw again */
+  P.redrawInds = function (rebuild) {
+    cells.forEach(function (c) {
+      if (!c.cfg.inds.some(function (x) { return I.DEF[x.id] && I.DEF[x.id].ours && !x.off; })) return;
+      if (rebuild) c.indSig = ''; c.renderInds(true); c.marks(); c.legend(); if (c.drawer) c.drawer.update();
+    });
+  };
+  I.OURS_MISS = function (s, tf, items) { toast(T('oursNone', { s: s, tf: tf, n: items.map(function (x) { return T('in_' + x[0]) + ' (' + x[1] + ')'; }).join(RTL() ? '، ' : ', ') })); };
   function spiralNow(cell) {
     var b = cell.cfg.sym === 'BTC' && cell.bars.length ? cell.bars[cell.bars.length - 1] : null, sc = I.EXT.kind && I.EXT.kind.style_cycle, t, p;
     if (b) { t = b.t * 1000; p = b.c; } else if (sc && sc.price > 0) { t = Date.parse(sc.date + 'T00:00:00Z'); p = +sc.price; } else return null;
@@ -999,6 +1008,7 @@
         } else { var q2 = pt(n - 1); if (q2 && q2.value != null) { try { s.update(q2); } catch (e) { } } }
       });
       if (rec.band) rec.band.vals = v;
+      if (rec.segs) rec.segs.vals = v;
       if (rec.kv) { rec.kv.vals = v; rec.kv.req(); }
     });
     kvBars(this, full || isNew);
@@ -1261,6 +1271,38 @@
     if (used.d) { ctx.fillStyle = 'rgba(255,90,77,.14)'; ctx.fill(paths.d); }
   };
 
+  /* ---- trend lines that an indicator drew (our indicators, ours.js): each from point a to point b, by time and price,
+     carried on to the chart's edge where it says so (x: r right, l left, b both) */
+  function Segs(cell, rec) {
+    var self = this; this.cell = cell; this.rec = rec; this.vals = null;
+    this.prim = { attached: function () { }, detached: function () { }, updateAllViews: function () { },
+      paneViews: function () { return [{ zOrder: function () { return 'top'; }, renderer: function () { return { draw: function (tg) { tg.useMediaCoordinateSpace(function (sp) { try { self.paint(sp.context, sp.mediaSize.width); } catch (e) { } }); } }; } }]; } };
+    this.detach = function () { try { rec.list[0].detachPrimitive(self.prim); } catch (e) { } };
+  }
+  Segs.prototype.paint = function (ctx, W) {
+    var G = this.vals && this.vals._segs, cell = this.cell; if (!G || !G.length || this.rec.x.off) return;
+    var bars = cell.xform() ? cell.disp : cell.bars, n = cell.replay ? cell.replay.i + 1 : bars.length; if (!n) return;
+    var ts = cell.chart.timeScale(), s = this.rec.list[0], sec = cell.tfSec() || 60, t0 = bars[0].t, tl = bars[n - 1].t;
+    function li(t) {
+      if (t >= tl) return n - 1 + (t - tl) / sec; if (t <= t0) return (t - t0) / sec;
+      var lo = 0, hi = n - 1; while (hi - lo > 1) { var m = (lo + hi) >> 1; if (bars[m].t <= t) lo = m; else hi = m; }
+      return lo + (t - bars[lo].t) / Math.max(1, bars[hi].t - bars[lo].t);
+    }
+    ctx.save(); ctx.lineCap = 'round';
+    G.forEach(function (g) {
+      if (g.a[0] > tl || g.b[0] > tl + sec) return;                      /* in replay: nothing from after the cut */
+      var x1 = ts.logicalToCoordinate(li(g.a[0])), x2 = ts.logicalToCoordinate(li(g.b[0])), y1 = s.priceToCoordinate(g.a[1]), y2 = s.priceToCoordinate(g.b[1]);
+      if (x1 == null || x2 == null || y1 == null || y2 == null) return;
+      if (x2 !== x1 && g.x !== 'n') {
+        var k = (y2 - y1) / (x2 - x1);
+        if (g.x === 'r' || g.x === 'b') { var xr = x2 > x1 ? W : 0; y2 += k * (xr - x2); x2 = xr; }
+        if (g.x === 'l' || g.x === 'b') { var xl = x2 > x1 ? 0 : W; y1 += k * (xl - x1); x1 = xl; }
+      }
+      ctx.beginPath(); ctx.strokeStyle = g.c; ctx.lineWidth = g.w; ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    });
+    ctx.restore();
+  };
+
   /* ---- Kurdistani Volume: what Lightweight Charts has no series for — its marks, its background
      by the volume trend and its info panel — painted on the indicator's own pane */
   var KV_LTF = ['', '1m', '3m', '5m', '15m', '30m', '1h', '4h'], kvFont = '';
@@ -1372,10 +1414,14 @@
   }
   /* candle colouring: the chart's candles in the volume colour, when that input is on */
   function kvBars(cell, full) {
-    var t = cell.cfg.type, on = null;
-    if (t === 'candle' || t === 'heikin' || t === 'bars' || t === 'hollow') cell.cfg.inds.forEach(function (x) { if (x.id === 'kvol' && !x.off && x.p && x.p.bars && cell.series[x.u] && cell.lastVals[x.u]) on = cell.lastVals[x.u]; });
+    var t = cell.cfg.type, on = null, oc = null;
+    if (t === 'candle' || t === 'heikin' || t === 'bars' || t === 'hollow') cell.cfg.inds.forEach(function (x) {
+      if (x.off || !cell.series[x.u] || !cell.lastVals[x.u]) return;
+      if (x.id === 'kvol' && x.p && x.p.bars) on = cell.lastVals[x.u];
+      else if (I.DEF[x.id] && I.DEF[x.id].barcol && cell.lastVals[x.u]._bc) oc = cell.lastVals[x.u]._bc;      /* candle colours from our indicators (ours.js) */
+    });
     var was = !!cell._kvc;
-    cell._kvc = on && !cell.xform() ? on.base.map(function (c) { return c ? I.kvolRgba(c, 1) : null; }) : null;
+    cell._kvc = cell.xform() ? null : on ? on.base.map(function (c) { return c ? I.kvolRgba(c, 1) : null; }) : oc;
     if (!cell._kvc && !was) return;
     var D = cell.disp, L = D.length; if (!L) return;
     if (full || !cell._kvc !== !was) { var pts = new Array(L); for (var i = 0; i < L; i++) pts[i] = cell.point(D[i], i ? D[i - 1] : null, i); try { cell.main.setData(pts); } catch (e) { } }
@@ -1699,12 +1745,12 @@
     inp.placeholder = T('searchInd'); $('.pm-h4', box).textContent = T('activeInds');
     /* TradingView's five kinds; the indicators have their own shelf of groups below */
     [['ind', 'indicators'], ['strat', 'mt_strat'], ['prof', 'mt_prof'], ['pat', 'mt_pat'], ['smc', 'mt_smc'], ['opt', 'mt_opt'], ['mine', 'mt_mine']].forEach(function (p) { var b = h('<button type="button" role="tab" class="pm-mtab' + (p[0] === main ? ' on' : '') + '"></button>'); b.textContent = T(p[1]); b.onclick = function () { main = p[0]; $$('.pm-mtab', mains).forEach(function (x) { x.classList.toggle('on', x === b); }); tabs.style.display = main === 'ind' ? '' : 'none'; draw(); }; mains.appendChild(b); });
-    [['over', 'cat_over'], ['pane', 'cat_pane'], ['com', 'cat_com'], ['ck', 'cat_ck'], ['ek', 'cat_ek']].forEach(function (p) { var b = h('<button type="button" class="pm-chip' + (p[0] === tab ? ' on' : '') + '"></button>'); b.textContent = T(p[1]); b.onclick = function () { tab = p[0]; $$('.pm-chip', tabs).forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); }; tabs.appendChild(b); });
+    [['ours', 'cat_ours'], ['over', 'cat_over'], ['pane', 'cat_pane'], ['com', 'cat_com'], ['ck', 'cat_ck'], ['ek', 'cat_ek']].forEach(function (p) { if (p[0] === 'ours' && !I.OURS) return; var b = h('<button type="button" class="pm-chip' + (p[0] === tab ? ' on' : '') + (p[0] === 'ours' ? ' pm-ours' : '') + '"></button>'); b.textContent = T(p[1]); b.onclick = function () { tab = p[0]; $$('.pm-chip', tabs).forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); }; tabs.appendChild(b); });
     var SIDS = Object.keys(P.btStrats || {}).filter(function (k) { return !P.btStrats[k].btc || a.cfg.sym === 'BTC'; });
     function draw() {
-      var q = inp.value.trim().toLowerCase(), all = I.ORDER_OVER.concat(I.ORDER_PANE, I.ORDER_COM, I.ORDER_CK, I.ORDER_PROF, I.ORDER_PAT, I.ORDER_SMC, Object.keys(LAYERS));
+      var q = inp.value.trim().toLowerCase(), all = I.ORDER_OVER.concat(I.ORDER_PANE, I.ORDER_COM, I.ORDER_CK, I.ORDER_PROF, I.ORDER_PAT, I.ORDER_SMC, Object.keys(LAYERS), I.ORDER_OURS || []);
       var mine = P.script ? P.script.list().map(function (x) { return x.id; }) : []; all = all.concat(mine);
-      var ids = q ? all : main === 'opt' ? [] : main === 'smc' ? I.ORDER_SMC : main === 'mine' ? mine : main === 'prof' ? I.ORDER_PROF : main === 'pat' ? I.ORDER_PAT : main === 'strat' ? [] : tab === 'over' ? I.ORDER_OVER : tab === 'pane' ? I.ORDER_PANE : tab === 'com' ? I.ORDER_COM : tab === 'ck' ? I.ORDER_CK : Object.keys(LAYERS);
+      var ids = q ? all : main === 'opt' ? [] : main === 'smc' ? I.ORDER_SMC : main === 'mine' ? mine : main === 'prof' ? I.ORDER_PROF : main === 'pat' ? I.ORDER_PAT : main === 'strat' ? [] : tab === 'over' ? I.ORDER_OVER : tab === 'pane' ? I.ORDER_PANE : tab === 'com' ? I.ORDER_COM : tab === 'ck' ? I.ORDER_CK : tab === 'ours' ? (I.ORDER_OURS || []) : Object.keys(LAYERS);
       ids = ids.filter(function (id) { var nm = (LAYERS[id] ? T('ly_' + id) : T('in_' + id)) + ' ' + id + ' ' + T('ind_' + id); return !q || nm.toLowerCase().indexOf(q) >= 0; });
       /* the community list (ind2.js) is long: a row of styles under its tab, each with how many it holds */
       var showSub = !q && main === 'ind' && tab === 'com' && !!I.COMCATS; subs.style.display = showSub ? '' : 'none';
@@ -1731,6 +1777,10 @@
       $$('[data-st]', list).forEach(function (b) { b.onclick = function () { closeModal(); if (P.bt) P.bt.tester(a, { id: b.getAttribute('data-st') }); }; });
       $$('[data-id]', list).forEach(function (b) { b.onclick = function () { addInd(a, b.getAttribute('data-id')); drawAct(); }; });
       if (main === 'ind' && tab === 'ck' && !q) { var nt = h('<p class="pm-p pm-mute"></p>'); nt.textContent = T('ckNote'); list.insertBefore(nt, list.firstChild); }
+      if (main === 'ind' && tab === 'ours' && !q && I.OURS) {
+        var os = I.OURS.state(), no = h('<p class="pm-p pm-mute"></p>'); no.textContent = T('oursNote'); list.insertBefore(no, list.firstChild);
+        if (!(I.ORDER_OURS || []).length) { var nw = h('<p class="pm-p pm-mute"></p>'); nw.textContent = T(os === 'fail' ? 'oursFail' : 'oursWait'); list.appendChild(nw); if (os === 'fail') I.OURS.reload(); else setTimeout(function () { if (box.isConnected && tab === 'ours' && (I.ORDER_OURS || []).length) draw(); }, 2500); }
+      }
     }
     function drawAct() {
       act.innerHTML = a.cfg.inds.length ? a.cfg.inds.map(function (x) { var nm = indName(x); return '<div class="pm-ia' + (x.off ? ' off' : '') + '" data-u="' + esc(x.u) + '"><span>' + esc(nm) + '</span>' +
@@ -2158,7 +2208,7 @@
   function csv() {
     var a = active(), bars = a.replay ? a.bars.slice(0, a.replay.i + 1) : a.bars; if (!bars.length) { toast(T('noData', { s: a.cfg.sym })); return; }
     var cols = [], vals = [];
-    a.cfg.inds.forEach(function (x) { if (!I.DEF[x.id] || x.off) return; var v = I.compute(x.id, bars, x.p); Object.keys(v).forEach(function (k) { if (k === 'dir') return; cols.push(x.id + (Object.keys(x.p).length ? '(' + Object.keys(x.p).map(function (q) { return x.p[q]; }).join(' ') + ')' : '') + '.' + k); vals.push(v[k]); }); });
+    a.cfg.inds.forEach(function (x) { if (!I.DEF[x.id] || x.off) return; I.cur = a; var v = I.compute(x.id, bars, x.p); I.cur = null; Object.keys(v).forEach(function (k) { if (k === 'dir') return; cols.push(x.id + (Object.keys(x.p).length ? '(' + Object.keys(x.p).map(function (q) { return x.p[q]; }).join(' ') + ')' : '') + '.' + k); vals.push(v[k]); }); });
     var lines = ['time_utc,time_local,unix,open,high,low,close,volume' + (cols.length ? ',' + cols.join(',') : '')];
     bars.forEach(function (b, i) { lines.push(new Date(b.t * 1000).toISOString().replace('.000Z', 'Z') + ',' + csvq(fmtT(b.t, 'fulls')) + ',' + b.t + ',' + b.o + ',' + b.h + ',' + b.l + ',' + b.c + ',' + b.v + (vals.length ? ',' + vals.map(function (v) { return I.ok(v[i]) ? +v[i].toPrecision(12) : ''; }).join(',') : '')); });
     download('entekhab_' + fileSym(a.cfg.sym) + '_' + a.cfg.tf + '_' + new Date().toISOString().slice(0, 10) + '.csv', '\ufeff' + lines.join('\n') + '\n', 'text/csv');

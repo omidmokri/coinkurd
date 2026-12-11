@@ -158,8 +158,8 @@ async function mockNet(page, stats) {
     await page.evaluate(() => PRO.app.active().setType('heikin')); await page.waitForTimeout(300); await shot(page, '03_fa_heikin'); await page.evaluate(() => PRO.app.active().setType('candle'));
     /* indicators: overlay, panes, cloud */
     await page.click('#pm-ind'); await page.click('.pm-idi[data-id="bb"]'); await page.click('.pm-idi[data-id="ichi"]');
-    await page.click('.pm-idt .pm-chip:nth-child(2)'); await page.click('.pm-idi[data-id="rsi"]'); await page.click('.pm-idi[data-id="macd"]');
-    await page.click('.pm-idt .pm-chip:nth-child(3)'); await page.click('.pm-idi[data-id="posts"]');
+    await page.click('.pm-idt .pm-chip:nth-child(3)'); await page.click('.pm-idi[data-id="rsi"]'); await page.click('.pm-idi[data-id="macd"]');
+    await page.click('.pm-idt .pm-chip:nth-child(4)'); await page.click('.pm-idi[data-id="posts"]');
     await page.keyboard.press('Escape'); await page.waitForTimeout(800);
     const ind = await page.evaluate(() => { const c = PRO.app.active(); return { panes: c.chart.panes().length, n: c.cfg.inds.length, ser: Object.keys(c.series).length }; });
     ok('indicators added (2 oscillator panes + overlays)', ind.panes === 3 && ind.n === 6, JSON.stringify(ind));
@@ -402,7 +402,7 @@ async function mockNet(page, stats) {
   if (!ONLY || ONLY === 'inds2') {
     const { page, ctx } = await newPage(1280, 860, 'fa');
     await page.evaluate(() => PRO.app.indDialog ? PRO.app.indDialog() : document.querySelector('#pm-inds').click()); await page.waitForTimeout(400);
-    const counts = await page.evaluate(() => { const n = () => document.querySelectorAll('.pm-idl .pm-idi').length; const tabs = [...document.querySelectorAll('.pm-idt .pm-chip')]; const r = { over: n() }; tabs[1].click(); r.pane = n(); tabs[0].click(); return r; });
+    const counts = await page.evaluate(() => { const n = () => document.querySelectorAll('.pm-idl .pm-idi').length; const tabs = [...document.querySelectorAll('.pm-idt .pm-chip:not(.pm-ours)')]; const r = { over: n() }; tabs[1].click(); r.pane = n(); tabs[0].click(); return r; });
     ok('the indicator dialog lists 25 overlays and 45 pane indicators', counts.over === 25 && counts.pane === 45, JSON.stringify(counts));
     await page.fill('.pm-id input[type=search]', 'تمساح'); await page.waitForTimeout(200);
     const found = await page.evaluate(() => [...document.querySelectorAll('.pm-idl .pm-idi b')].map(x => x.textContent));
@@ -678,7 +678,7 @@ async function mockNet(page, stats) {
     const page = await ctxN.newPage(); page.on('pageerror', e => errors.push('[news] ' + e.message));
     await mockNet(page, { rest: 0, ws: 0, msgs: 0 });
     await page.goto(`${base}/market/?lang=fa`); await page.waitForFunction(() => window.PRO && PRO.app && PRO.app.cells().length && PRO.app.cells()[0].disp.length > 100, null, { timeout: 20000 });
-    await page.click('#pm-ind'); await page.waitForSelector('.pm-chip'); await page.click('.pm-chip:nth-child(3)'); await page.click('.pm-idi[data-id="news"]'); await page.waitForTimeout(800);
+    await page.click('#pm-ind'); await page.waitForSelector('.pm-chip'); await page.click('.pm-chip:nth-child(4)'); await page.click('.pm-idi[data-id="news"]'); await page.waitForTimeout(800);
     await page.evaluate(() => PRO.app.closeModal());
     const nm = await page.evaluate(() => { const c = PRO.app.active(), k = Object.keys(c.markInfo || {}).filter(x => x[0] === 'n'); return { k: k.length, sizes: k.map(x => c.markInfo[x].items.length).sort().join(','), first: k.length && c.markInfo[k[0]].items[0].category }; });
     ok('news on the chart: one mark per bar, this coin only (2 in one hour, 1 alone)', nm.k === 2 && nm.sizes === '1,2', JSON.stringify(nm));
@@ -1942,7 +1942,7 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     await page.evaluate(() => { document.querySelector('#pm-ind').click(); });
     await page.waitForSelector('.pm-idi[data-id="bb"]', { timeout: 5000 }).catch(() => { });
     await page.evaluate(() => { document.querySelector('.pm-idi[data-id="bb"]').click(); });
-    await page.evaluate(() => { const ch = document.querySelectorAll('.pm-idt .pm-chip')[1]; if (ch) ch.click(); });
+    await page.evaluate(() => { const ch = document.querySelectorAll('.pm-idt .pm-chip:not(.pm-ours)')[1]; if (ch) ch.click(); });
     await page.waitForTimeout(100); await page.evaluate(() => { const r = document.querySelector('.pm-idi[data-id="rsi"]'); if (r) r.click(); });
     await page.evaluate(() => PRO.app.closeModal()); await page.waitForTimeout(400);
     await page.evaluate(() => { const c = PRO.app.active(), s = c.cfg.sym, t = c.disp[c.disp.length - 30].t, p = c.disp[c.disp.length - 1].c; PRO.app.mutate(s, L => { L.push({ id: 'h1', k: 'hline', pts: [{ t, p: p * 0.97 }], s: { c: '#f7931a', w: 1, d: 0, x: '' } }); L.push({ id: 'h2', k: 'hline', pts: [{ t, p: p * 1.03 }], s: { c: '#f7931a', w: 1, d: 0, x: '' } }); }); });
@@ -2920,6 +2920,84 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     const st = await page.evaluate(() => ({ s: PRO.app.cells()[0].feed.state, n: PRO.app.cells()[0].disp.length }));
     ok('without Binance and OKX, BTC 1h comes from the site snapshot and says so', st.s === 'snap' && st.n > 10, JSON.stringify(st));
     await page.waitForTimeout(400); await shot(page, '30_offline_snapshot'); await ctx.close();
+  }
+
+  /* ---------- «Our indicators»: Coin_Kurd's private indicators, whose finished lines and signals come from sig.entekhab.net
+     (mocked here in its real format: /v1/list and /v1/ind/<id>?s=&tf=). Lines, buy/sell marks, drawn trend lines and
+     candle colours on the chart; a timeframe they do not cover, and one not ready yet, each say so once. */
+  if (!ONLY || ONLY === 'ours') for (const [vw, vh, lang, sh] of [[1280, 860, 'fa', 0], [1280, 860, 'en', 0], [390, 844, 'fa', 1]]) {
+    const tag = `ours ${lang} ${vw}${sh ? ' shell' : ''}`, e0 = errors.length, sig = { list: 0, ind: [] };
+    const ctx = await browser.newContext(Object.assign({ viewport: { width: vw, height: vh }, deviceScaleFactor: sh ? 2 : 1, locale: 'en-US', timezoneId: 'Asia/Tehran', serviceWorkers: 'block' },
+      sh ? { isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36' } : {}));
+    const page = await ctx.newPage();
+    page.on('pageerror', e => errors.push(`[${tag}] pageerror: ${e.message}\n${(e.stack || '').split('\n').slice(0, 4).join('\n')}`));
+    page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED|net::|has been blocked by CORS policy/.test(m.text())) errors.push(`[${tag}] console: ${m.text()}`); });
+    await mockNet(page, { rest: 0, ws: 0, msgs: 0 });
+    const LIST = { list: [
+      { id: 'kurdistan-eagle-v2', name: { en: 'Kurdistan Eagle v2', fa: 'Kurdistan Eagle v2' }, tfs: ['1h', '2h', '1d'], style: { pane: 'price', bars: true, lines: { l1: { color: '#f23645', width: 1 }, l2: { color: '#00e676', width: 3 } } } },
+      { id: 'kurdistan-rsi-divergence', name: { en: 'Kurdistan RSI Divergence', fa: 'Kurdistan RSI Divergence' }, tfs: ['1h', '4h'], style: { pane: 'own', lines: { rsi: { color: '#a78bfa', width: 2 } } } }],
+      symbols: ['BTC', 'ETH'], tfs: ['1h', '2h', '4h', '1d'] };
+    await page.route(/sig\.entekhab\.net/, r => {
+      const u = new URL(r.request().url()), H = { 'access-control-allow-origin': '*', 'cache-control': 'no-store' };
+      if (u.pathname === '/v1/list') { sig.list++; return r.fulfill({ status: 200, contentType: 'application/json', headers: H, body: JSON.stringify(LIST) }); }
+      const id = u.pathname.split('/')[3], S = u.searchParams.get('s'), tf = u.searchParams.get('tf'); sig.ind.push(id + '|' + S + '|' + tf);
+      if (tf === '4h') return r.fulfill({ status: 404, contentType: 'application/json', headers: H, body: '{"error":"not_ready"}' });
+      const iv = { '1h': 3600, '2h': 7200, '1d': 86400 }[tf], now = Math.floor(Date.now() / 1000), t1 = Math.floor(now / iv) * iv - iv, T = [];
+      for (let k = 499; k >= 0; k--) T.push(t1 - k * iv);
+      const p = t => px(S + 'USDT', t + iv), lines = {}, out = { id, s: S, tf, asOf: t1, ran: now - 30, lines, signals: [], segs: [] };
+      if (id === 'kurdistan-eagle-v2') {
+        lines.l1 = T.filter((t, i) => i % 60 < 50).map(t => [t, +(p(t) * 1.02).toFixed(2)]); lines.l2 = T.map(t => [t, +(p(t) * 0.98).toFixed(2)]);
+        T.forEach((t, i) => { if (i % 40 === 5) out.signals.push({ t, side: i % 80 === 5 ? 'buy' : 'sell', entry: +p(t).toFixed(2) }); if (i % 97 === 50) out.signals.push({ t, side: 'exit' }); });
+        out.segs = [{ a: [T[300], +(p(T[300]) * 0.97).toFixed(2)], b: [T[420], +(p(T[420]) * 0.99).toFixed(2)], c: '#2962ff', w: 2, x: 'r' }, { a: [T[350], +(p(T[350]) * 1.03).toFixed(2)], b: [T[450], +(p(T[450]) * 1.025).toFixed(2)], c: '#ff9800', w: 1, x: 'n' }];
+        out.bars = T.map((t, i) => [t, i % 3 ? '#00e676' : '#f23645']);
+      } else lines.rsi = T.map((t, i) => [t, +(50 + 20 * Math.sin(i / 7)).toFixed(2)]);
+      return r.fulfill({ status: 200, contentType: 'application/json', headers: H, body: JSON.stringify(out) });
+    });
+    await page.addInitScript(() => { try { if (!sessionStorage.getItem('kept')) { localStorage.clear(); sessionStorage.setItem('kept', '1'); } } catch (e) { } });
+    await page.goto(`${base}/market/?lang=${lang}${sh ? '&mshell=1' : ''}`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.PRO && PRO.app && PRO.app.cells().length && PRO.app.cells()[0].disp.length > 100, null, { timeout: 25000 });
+    await page.waitForTimeout(1500);
+    const T_ = k => PRO_T(lang, k);
+    await page.evaluate(() => { const c = PRO.app.active(); c.cfg.inds = []; c.indsChanged(); c.setTF('1h'); }); await page.waitForTimeout(1200);
+    await page.evaluate(() => PRO.app.indDialog()); await page.waitForSelector('.pm-idt .pm-chip');
+    const chips = await page.evaluate(() => [...document.querySelectorAll('.pm-idt .pm-chip')].map(b => ({ t: b.textContent, ours: b.classList.contains('pm-ours') })));
+    ok(`[${tag}] "${T_('cat_ours')}" is the first group in the indicator list`, chips.length > 1 && chips[0].ours && chips[0].t === T_('cat_ours'), JSON.stringify(chips.slice(0, 2)));
+    await page.click('.pm-idt .pm-ours'); await page.waitForTimeout(200);
+    const lst = await page.evaluate(() => ({ note: (document.querySelector('.pm-idl .pm-p') || {}).textContent, items: [...document.querySelectorAll('.pm-idl .pm-idi')].map(b => [b.getAttribute('data-id'), b.querySelector('b').textContent, b.querySelector('small').textContent]) }));
+    ok(`[${tag}] the group lists both indicators with their timeframes and the note`, lst.items.length === 2 && lst.items[0][0] === 'our_kurdistaneaglev2' && lst.items[0][1] === 'Kurdistan Eagle v2' && /1h · 2h · 1d/.test(lst.items[0][2]) && lst.note === T_('oursNote'), JSON.stringify(lst));
+    if (!sh) await shot(page, `ours_${lang}_dialog`);
+    await page.click('.pm-idi[data-id="our_kurdistaneaglev2"]'); await page.click('.pm-idi[data-id="our_kurdistanrsidivergence"]');
+    await page.evaluate(() => PRO.app.closeModal()); await page.waitForTimeout(2500);
+    const on = await page.evaluate(() => {
+      const c = PRO.app.active(), r = {}; c.cfg.inds.forEach(x => { const v = c.lastVals[x.u] || {}, rec = c.series[x.u] || {};
+        r[x.id] = { lines: Object.keys(v).filter(k => k[0] !== '_').map(k => v[k].filter(Number.isFinite).length), b: (v._b || []).reduce((a, q) => a + q, 0), s: (v._s || []).reduce((a, q) => a + q, 0), x: (v._x || []).reduce((a, q) => a + q, 0), segs: (rec.segs && rec.segs.vals && rec.segs.vals._segs || []).length, pane: rec.pane }; });
+      const kc = c._kvc || []; return { r, panes: c.chart.panes().length, kvc: kc.filter(Boolean).length, n: c.bars.length, w: c.series[c.cfg.inds[0].u].list[1].options().lineWidth };
+    });
+    const E = on.r.our_kurdistaneaglev2 || {}, R = on.r.our_kurdistanrsidivergence || {};
+    ok(`[${tag}] Eagle draws its two lines on the price chart, with a gap where its line has none`, E.pane === 0 && E.lines && E.lines[0] > 300 && E.lines[0] < E.lines[1] && E.lines[1] > 400 && on.w === 3, JSON.stringify(on));
+    ok(`[${tag}] its buy, sell and exit marks land on their candles`, E.b > 3 && E.s > 3 && E.x > 2, JSON.stringify(E));
+    ok(`[${tag}] its candle colours and its two trend lines are on the chart`, on.kvc > 400 && E.segs === 2, JSON.stringify({ kvc: on.kvc, segs: E.segs }));
+    ok(`[${tag}] the RSI one has its own pane`, R.pane === 1 && on.panes === 2 && R.lines[0] > 400, JSON.stringify(R));
+    ok(`[${tag}] one request per indicator, for BTC 1h`, sig.ind.filter(k => /\|BTC\|1h$/.test(k)).length === 2, JSON.stringify(sig.ind));
+    await shot(page, `ours_${lang}_${vw}_chart`);
+    /* a timeframe the list does not offer, and one that is listed but not ready yet */
+    await page.evaluate(() => PRO.app.active().setTF('15m')); await page.waitForTimeout(1500);
+    const t15 = await page.evaluate(() => (document.querySelector('.pm-toast') || {}).textContent || '');
+    ok(`[${tag}] on 15m it says the indicator has nothing there and which timeframes it has`, t15.indexOf('15m') >= 0 && t15.indexOf('Kurdistan Eagle v2 (1h · 2h · 1d)') >= 0 && t15.indexOf('Kurdistan RSI Divergence (1h · 4h)') >= 0, t15);
+    await page.evaluate(() => PRO.app.active().setTF('4h')); await page.waitForTimeout(2500);
+    const t4 = await page.evaluate(() => (document.querySelector('.pm-toast') || {}).textContent || '');
+    ok(`[${tag}] on 4h (listed for the RSI one, not ready yet) it says so too`, t4.indexOf('4h') >= 0 && t4.indexOf('Kurdistan Eagle v2 (1h · 2h · 1d)') >= 0 && t4.indexOf('Kurdistan RSI Divergence (1h · 4h)') >= 0, t4);
+    /* back on 1h and a reload: the saved chart opens with both, drawn again */
+    await page.evaluate(() => PRO.app.active().setTF('1h')); await page.waitForTimeout(1000);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.PRO && PRO.app && PRO.app.cells().length && PRO.app.cells()[0].disp.length > 100, null, { timeout: 25000 }); await page.waitForTimeout(3000);
+    const re = await page.evaluate(() => { const c = PRO.app.active(); return c.cfg.inds.map(x => x.id + ':' + Object.keys(c.lastVals[x.u] || {}).filter(k => k[0] !== '_').map(k => c.lastVals[x.u][k].filter(Number.isFinite).length).join(',')); });
+    ok(`[${tag}] after a reload the chart still has both, with their lines`, re.length === 2 && re.every(z => /:\d{3}/.test(z)), JSON.stringify(re));
+    /* CSV export keeps working with them on */
+    const csv = await page.evaluate(() => { try { const v = PRO.ind.compute; PRO.ind.cur = PRO.app.active(); const o = PRO.ind.compute('our_kurdistaneaglev2', PRO.app.active().bars, {}); PRO.ind.cur = null; return Object.keys(o).join(','); } catch (e) { return 'ERR ' + e.message; } });
+    ok(`[${tag}] its export columns are the lines and marks only`, csv === 'l1,l2,_b,_s,_x', csv);
+    ok(`[${tag}] no JS errors`, errors.length === e0, errors.slice(e0).join(' | '));
+    await ctx.close();
   }
 
   await browser.close(); srv.close();
