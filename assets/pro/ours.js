@@ -1,0 +1,124 @@
+/* entekhab.net/market — «اندیکاتورهای ما»: Coin_Kurd's private indicators on the chart.
+   Their formulas never reach the browser. sig.entekhab.net publishes only what they produced on closed candles
+   (lines, buy/sell/exit marks, drawn trend lines and candle colours), computed on Omid's own server; this file fetches
+   that for the chart's market and timeframe and hands it to the chart as an ordinary indicator.
+   The list of indicators is kept in localStorage so a chart saved with one of them opens with it straight away. */
+(function () {
+  'use strict';
+  var P = window.PRO, I = P && P.ind; if (!I) return;
+  var API = 'https://sig.entekhab.net/v1/', LS = 'ek_ours_list', TTL = 60e3, MAXN = 5000;
+  var ORDER = I.ORDER_OURS = [], META = {}, SYMS = {}, DATA = {}, BUSY = {}, MISS = {}, MEMO = {};
+  var HEX = /^#[0-9a-f]{6}$/i, RID = /^[a-z0-9][a-z0-9-]{1,40}$/, RTF = /^\d{1,3}(?:m|h|d|w|M)$/, RKEY = /^[A-Za-z0-9_ -]{1,40}$/;
+  var st = { list: 'wait' };                                         /* wait · ok · fail: what the dialog says while the list is away */
+  function num(x) { return typeof x === 'number' && isFinite(x); }
+  function isT(t) { return Number.isInteger(t) && t > 946684800 && t < 4102444800; }
+  function pid(id) { return 'our_' + id.replace(/[^a-z0-9]/g, ''); }
+  function hide(o, k, v) { Object.defineProperty(o, k, { value: v, enumerable: false }); }   /* kept out of CSV export and loops over plots */
+
+  function reg(L) {
+    if (!L || !Array.isArray(L.list)) return false;
+    var S = P.STR || {}, syms = {}, order = [];
+    (Array.isArray(L.symbols) ? L.symbols : []).forEach(function (s) { if (typeof s === 'string' && s.length < 24) syms[s] = 1; });
+    L.list.slice(0, 40).forEach(function (x) {
+      if (!x || !RID.test(x.id || '') || !x.name || !x.style || !x.style.lines || typeof x.style.lines !== 'object' || !Array.isArray(x.tfs)) return;
+      var id = pid(x.id), sl = x.style.lines, keys = Object.keys(sl).filter(function (k) { return RKEY.test(k); }).slice(0, 16), tfs = x.tfs.filter(function (t) { return RTF.test(t); });
+      if (!tfs.length || order.indexOf(id) >= 0) return;
+      var en = String(x.name.en || x.id).slice(0, 60), fa = String(x.name.fa || en).slice(0, 60);
+      META[id] = { id: x.id, tfs: tfs };
+      I.DEF[id] = {
+        pane: x.style.pane === 'own' ? true : undefined, p: {}, ours: 1, segs: 1, barcol: x.style.bars === true ? 1 : undefined,
+        plots: (keys.length ? keys : ['_']).map(function (k) { var l = sl[k] || {}; return [k, 'line', HEX.test(l.color || '') ? l.color : '#94a3b8', Math.min(4, Math.max(1, (l.width | 0) || 1.5))]; }),
+        shapes: [{ key: '_b', below: true, color: '#34d399', text: 'Buy' }, { key: '_s', below: false, color: '#ff5a4d', text: 'Sell' }, { key: '_x', below: false, color: '#f4b400', text: 'Exit' }]
+      };
+      I.USER[id] = function (bars) { return values(id, bars); };
+      Object.keys(S).forEach(function (l) {
+        if (!S[l]) return;
+        if (l === 'en' || l === 'fa' || S[l]['in_' + id] != null) S[l]['in_' + id] = l === 'fa' ? fa : en;
+        if (S[l].oursDesc) S[l]['ind_' + id] = String(S[l].oursDesc).replace('{tfs}', tfs.join(' · '));
+      });
+      order.push(id);
+    });
+    if (!order.length) return false;
+    SYMS = syms; ORDER.length = 0; Array.prototype.push.apply(ORDER, order); st.list = 'ok';
+    return true;
+  }
+  function avail(id, s, tf) { var m = META[id]; return !!m && SYMS[s] === 1 && m.tfs.indexOf(tf) >= 0; }
+
+  /* only what the chart needs, every number and colour checked again here */
+  function clean(j) {
+    if (!j || typeof j !== 'object') return null;
+    var o = { ran: isT(j.ran) ? j.ran : 0, asOf: isT(j.asOf) ? j.asOf : 0, lines: {}, sig: [], segs: [], bars: [] };
+    Object.keys(j.lines || {}).forEach(function (k) {
+      if (!RKEY.test(k) || !Array.isArray(j.lines[k])) return;
+      o.lines[k] = j.lines[k].slice(-MAXN).filter(function (q) { return Array.isArray(q) && isT(q[0]) && num(q[1]); });
+    });
+    (Array.isArray(j.signals) ? j.signals : []).slice(-500).forEach(function (q) {
+      if (q && isT(q.t) && (q.side === 'buy' || q.side === 'sell' || q.side === 'exit')) o.sig.push({ t: q.t, side: q.side });
+    });
+    function pt(a) { return Array.isArray(a) && isT(a[0]) && num(a[1]); }
+    (Array.isArray(j.segs) ? j.segs : []).slice(-60).forEach(function (g) {
+      if (g && pt(g.a) && pt(g.b)) o.segs.push({ a: [g.a[0], g.a[1]], b: [g.b[0], g.b[1]], c: HEX.test(g.c || '') ? g.c : '#94a3b8', w: Math.min(4, Math.max(1, g.w | 0 || 1)), x: g.x === 'r' || g.x === 'l' || g.x === 'b' ? g.x : 'n' });
+    });
+    (Array.isArray(j.bars) ? j.bars : []).slice(-MAXN).forEach(function (q) { if (Array.isArray(q) && isT(q[0]) && HEX.test(q[1] || '')) o.bars.push([q[0], q[1]]); });
+    return o;
+  }
+  /* «nothing here yet», said once per indicator, market and timeframe; indicators that miss together share one message */
+  var MQ = {}, MT = 0;
+  function miss(id, s, tf, k) {
+    if (MISS[k]) return; MISS[k] = 1;
+    var q = s + '|' + tf; (MQ[q] = MQ[q] || []).push([id, META[id].tfs.join(' · ')]);
+    if (!MT) MT = setTimeout(function () { var m = MQ; MQ = {}; MT = 0; Object.keys(m).forEach(function (q) { var a = q.split('|'); if (I.OURS_MISS) I.OURS_MISS(a[0], a[1], m[q]); }); }, 150);
+  }
+  function fetchOne(id, s, tf, k) {
+    if (BUSY[k]) return; BUSY[k] = 1;
+    var old = DATA[k];
+    P.getJSON(API + 'ind/' + META[id].id + '?s=' + encodeURIComponent(s) + '&tf=' + encodeURIComponent(tf), 12000).then(function (j) {
+      var d = clean(j); DATA[k] = { at: Date.now(), d: d };
+      if (!old || !old.d || !d || old.d.ran !== d.ran || old.d.asOf !== d.asOf) { delete MEMO[k]; if (P.redrawInds) P.redrawInds(); }
+    }, function (e) {
+      DATA[k] = { at: Date.now(), d: old && old.d || null };                         /* no new request for a minute, whatever went wrong */
+      if (e && e.status === 404 && !(old && old.d)) miss(id, s, tf, k);
+    }).then(function () { delete BUSY[k]; });
+  }
+
+  /* the published points, put on the chart's own candles by time */
+  function values(id, bars) {
+    var c = I.cur, n = bars.length, out = {}; if (!c || !c.cfg || !n || !META[id]) return out;
+    var s = c.cfg.sym, tf = c.cfg.tf, k = id + '|' + s + '|' + tf;
+    if (!avail(id, s, tf)) { if (st.list === 'ok') miss(id, s, tf, k); return out; }
+    var rec = DATA[k]; if (!rec || Date.now() - rec.at > TTL) fetchOne(id, s, tf, k);
+    var d = rec && rec.d; if (!d) return out;
+    var sig = n + ':' + bars[0].t + ':' + bars[n - 1].t + ':' + d.ran + ':' + d.asOf, m = MEMO[k];
+    if (m && m.sig === sig) return m.out;
+    var idx = {}, last = bars[n - 1].t, i;
+    for (i = 0; i < n; i++) idx[bars[i].t] = i;
+    function at(t) {                                                   /* the candle that holds time t, -1 if none */
+      if (idx[t] != null) return idx[t]; if (t < bars[0].t || t > last) return -1;
+      var lo = 0, hi = n - 1; while (lo < hi) { var mm = (lo + hi + 1) >> 1; if (bars[mm].t <= t) lo = mm; else hi = mm - 1; } return lo;
+    }
+    I.DEF[id].plots.forEach(function (pl) {
+      var a = new Array(n).fill(NaN); (d.lines[pl[0]] || []).forEach(function (q) { var j = idx[q[0]]; if (j != null) a[j] = q[1]; }); out[pl[0]] = a;
+    });
+    out._b = new Array(n).fill(0); out._s = new Array(n).fill(0); out._x = new Array(n).fill(0);
+    d.sig.forEach(function (q) { var j = at(q.t); if (j >= 0) out[q.side === 'buy' ? '_b' : q.side === 'sell' ? '_s' : '_x'][j] = 1; });
+    if (I.DEF[id].barcol && d.bars.length) { var bc = new Array(n).fill(null); d.bars.forEach(function (q) { var j = idx[q[0]]; if (j != null) bc[j] = q[1]; }); hide(out, '_bc', bc); }
+    hide(out, '_segs', d.segs.filter(function (g) { return g.a[0] <= last && g.b[0] <= last + 1; }));
+    MEMO[k] = { sig: sig, out: out };
+    return out;
+  }
+
+  /* the list: the copy from the last visit first, then a fresh one */
+  try { var c0 = JSON.parse(localStorage.getItem(LS) || 'null'); if (c0) reg(c0); } catch (e) { }
+  function load() {
+    st.list = ORDER.length ? 'ok' : 'wait';
+    if (!P.getJSON) { st.list = ORDER.length ? 'ok' : 'fail'; return; }
+    P.getJSON(API + 'list', 12000).then(function (L) {
+      var before = JSON.stringify(ORDER) + JSON.stringify(ORDER.map(function (id) { return I.DEF[id].plots; }));
+      if (!reg(L)) throw 0;
+      try { localStorage.setItem(LS, JSON.stringify(L)); } catch (e) { }
+      if (before !== JSON.stringify(ORDER) + JSON.stringify(ORDER.map(function (id) { return I.DEF[id].plots; })) && P.redrawInds) P.redrawInds(true);
+    }).catch(function () { if (!ORDER.length) st.list = 'fail'; });
+  }
+  I.OURS = { state: function () { return st.list; }, avail: avail, reload: function () { if (st.list === 'fail') load(); } };
+  load();
+})();
