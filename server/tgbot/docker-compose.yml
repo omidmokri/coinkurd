@@ -1,0 +1,31 @@
+services:
+  tgbot:
+    build: .
+    image: entekhab-tgbot:local
+    container_name: entekhab-tgbot
+    restart: unless-stopped
+    environment:
+      CHANNEL: "@Coin_Kurd"
+      CHANNEL_LINK: "https://t.me/Coin_Kurd"
+      GROUP: "@Coin_Kurd_Group"
+      RUN_SECONDS: "3300"
+      CARD_STYLES: "on"
+      STATE_PUSH_EVERY: "600"
+      GITHUB_REPOSITORY: omidmokri/coinkurd
+      TOPIC_IDS: "onchain:fa=47623,onchain:ckb=219340,news:fa=42033,news:ckb=69794,fx=33986,econ=47540,brief=229893,ai=33973"
+    user: "10901:10901"
+    volumes:
+      - ./data:/data
+      - /etc/entekhab/tgbot.json:/run/secrets/tgbot.json:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=2g,mode=1777
+    shm_size: 512m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 3g
+    pids_limit: 512
+    stop_grace_period: 90s
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
