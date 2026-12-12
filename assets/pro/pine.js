@@ -512,8 +512,9 @@
 
   /* ---- the status line: the script's short title, its input values, then each output's value under the crosshair */
   function fmtIn(v) { return typeof v === 'number' ? String(+v.toFixed(8)) : String(v); }
-  function title(g) {
+  function title(g, bare) {
     var sc = g.sc, t = sc.d.st || sc.d.t || '', ins = [];
+    if (bare) return t;
     (sc.in || []).forEach(function (q) {
       if (q.ds && /none/.test(q.ds)) return;
       if (q.ty === 'bool' || q.ty === 'color' || q.ty === 'text_area') return;
@@ -689,7 +690,7 @@
     build: build, sane: sane, settings: settings,
     render: function (rec, bars) { return render(rec.pine, bars); },
     legend: function (rec, i) { return legend(rec.pine, i); },
-    title: function (rec) { return title(rec.pine); },
+    title: function (rec, bare) { return title(rec.pine, bare); },
     update: function (rec) { var g = rec.pine; Object.keys(g.panes).forEach(function (k) { var q = g.panes[k]; if (q.prim) q.prim.req(); }); }
   };
 })();
