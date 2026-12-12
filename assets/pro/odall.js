@@ -8,12 +8,14 @@
    After that the plan is settled: no fix with an apply button shows again, and neither does the apply-all button,
    until the person changes the plan (any field, a line dragged on the chart, «از نو») or the symbol or timeframe changes;
    a live price tick does not count.
+   A single «اعمال کن» works the same way: the fix is applied once, and a fix that only appears because of it
+   (or the same fix coming back) is not shown; the other fixes that were already there stay.
    Only the assistant's own buttons are pressed, so every fix runs exactly as it does by hand. */
 (function () {
   'use strict';
   var P = window.PRO = window.PRO || {};
   var QUIET = 6000, MAXMS = 45000, MAXN = 40, STEP = 400;
-  var draining = false, raf = 0, settled = null; /* settled = { k: symbol|timeframe, f: the plan's fields } */
+  var draining = false, raf = 0, settled = null; /* settled = { k: symbol|timeframe, f: the plan's fields, keep: fixes still shown } */
   var de = document.documentElement;
 
   function T(k, a) { try { return P.app.T(k, a); } catch (e) { return ''; } }
@@ -54,17 +56,24 @@
   function store(k, f) {
     try {
       var o = JSON.parse(localStorage.getItem(SK) || '{}') || {};
-      if (f === null) delete o[k]; else o[k] = f;
+      if (f === null) delete o[k]; else o[k] = { f: f.f, keep: f.keep || [] };
       var ks = Object.keys(o); while (ks.length > 30) delete o[ks.shift()];
       localStorage.setItem(SK, JSON.stringify(o));
     } catch (e) { }
   }
-  function stored(k) { try { var o = JSON.parse(localStorage.getItem(SK) || '{}'); return o && typeof o[k] === 'string' ? o[k] : null; } catch (e) { return null; } }
+  function stored(k) {
+    try {
+      var o = JSON.parse(localStorage.getItem(SK) || '{}'), v = o && o[k];
+      if (typeof v === 'string') return { f: v, keep: [] };
+      return v && typeof v.f === 'string' ? { f: v.f, keep: v.keep || [] } : null;
+    } catch (e) { return null; }
+  }
+  function keeps(t) { return !!(settled && settled.keep && settled.keep.indexOf(t) >= 0); }
   function isSettled() {
     if (!settled) {
       if (draining) return false;
-      var k = key(), f = k && stored(k);
-      if (f && fields() === f) settled = { k: k, f: f };
+      var k = key(), v = k && stored(k);
+      if (v && fields() === v.f) settled = { k: k, f: v.f, keep: v.keep };
       return !!settled;
     }
     if (settled.k !== key()) { settled = null; de.classList.remove('pm-odset'); return isSettled(); }
@@ -83,7 +92,7 @@
   function mark(s, on) {
     var l = s.querySelectorAll('.pm-odail > .pm-odaii');
     for (var i = 0; i < l.length; i++) {
-      var it = l[i], k = /(^|\s)(w|t|h)(\s|$)/.test(it.className), hide = on && k && !!btnOf(it);
+      var it = l[i], k = /(^|\s)(w|t|h)(\s|$)/.test(it.className), hide = on && k && !!btnOf(it) && !keeps(title(it));
       if (hide !== it.classList.contains('pm-odx')) it.classList.toggle('pm-odx', hide);
     }
   }
@@ -96,12 +105,15 @@
     de.classList.toggle('pm-odset', on);
     mark(s, on);
     var h = s.querySelector('.pm-odaih'); if (!h) return;
-    var n = fixes(s).length, b = h.querySelector('.pm-odaiall');
+    var all = fixes(s), n = 0, b = h.querySelector(on ? '.pm-odall3' : '.pm-odaiall:not(.pm-odall3)');
+    for (var i = 0; i < all.length; i++) if (!on || keeps(all[i].t)) n++;
+    var o = h.querySelector(on ? '.pm-odaiall:not(.pm-odall3)' : '.pm-odall3');
+    if (o && o.classList.contains('pm-odall2')) o.remove();
     if (draining) { if (b && !b.disabled) b.disabled = true; return; }
-    if (on || n < 2) { if (b && b.classList.contains('pm-odall2')) b.remove(); return; }
+    if (n < 2) { if (b && b.classList.contains('pm-odall2')) b.remove(); return; }
     var lbl = T('od2ApplyAll', { n: L(n) });
     if (!b) {
-      b = document.createElement('button'); b.type = 'button'; b.className = 'pm-btn sm pri pm-odaiall pm-odall2';
+      b = document.createElement('button'); b.type = 'button'; b.className = 'pm-btn sm pri pm-odaiall pm-odall2' + (on ? ' pm-odall3' : '');
       h.appendChild(b);
     }
     if (lbl && b.textContent !== lbl) b.textContent = lbl;
@@ -110,9 +122,12 @@
 
   function drain() {
     if (draining) return;
+    /* fixes that one press already applied, or that only came from it, stay out of apply-all too */
+    var done = {}, s0 = sec(), f0 = isSettled() && s0 ? fixes(s0) : [];
+    for (var j = 0; j < f0.length; j++) if (!keeps(f0[j].t)) done[f0[j].t] = 1;
     unsettle();
     draining = true; later();
-    var done = {}, n = 0, t0 = Date.now(), last = Date.now(), k0 = key();
+    var n = 0, t0 = Date.now(), last = Date.now(), k0 = key();
     (function tick() {
       var s = sec(), now = Date.now();
       if (!s || key() !== k0) return stop(false);
@@ -127,7 +142,7 @@
     })();
     function stop(ok) {
       draining = false;
-      if (ok) { settled = { k: k0, f: fields() }; store(k0, settled.f); }
+      if (ok) { settled = { k: k0, f: fields(), keep: [] }; store(k0, settled); }
       var s = sec(), b = s && s.querySelector('.pm-odaiall'); if (b) b.disabled = false;
       sync();
     }
@@ -138,16 +153,27 @@
     var t = e.target;
     if (t && t.closest && t.closest('.pm-odm .pm-odrst')) unsettle();
     var b = t && t.closest && t.closest('.pm-odai .pm-odaiall');
-    if (!b) return;
+    if (!b) { one(e); return; }
     if (draining) { e.preventDefault(); e.stopPropagation(); return; }
     if (b.classList.contains('pm-odall2')) { e.preventDefault(); e.stopPropagation(); }
     setTimeout(drain, 0);
   }, true);
 
+  /* one fix applied by hand: the fixes already waiting stay, anything that only comes because of it is not shown */
+  function one(e) {
+    var t = e.target, b = e.isTrusted && !draining && t && t.closest && t.closest('.pm-odai .pm-odail > .pm-odaii > button');
+    if (!b) return;
+    var s = sec(), it = b.parentNode, k = key(); if (!s || !k || !/(^|\s)(w|t|h)(\s|$)/.test(it.className)) return;
+    var me = title(it), f = fixes(s), keep = [], was = isSettled();
+    for (var i = 0; i < f.length; i++) if (f[i].t !== me && (!was || keeps(f[i].t))) keep.push(f[i].t);
+    settled = { k: k, f: fields(), keep: keep }; later();
+    setTimeout(function () { if (settled && settled.k === k && settled.keep === keep) { settled.f = fields(); store(k, settled); } }, 700);
+  }
+
   function watch() {
     if (!document.body) return;
     var st = document.createElement('style');
-    st.textContent = 'html.pm-odset .pm-odai .pm-odaii.pm-odx,html.pm-odset .pm-odai .pm-odaimore,html.pm-odset .pm-odai .pm-odaiall{display:none!important}';
+    st.textContent = 'html.pm-odset .pm-odai .pm-odaii.pm-odx,html.pm-odset .pm-odai .pm-odaimore,html.pm-odset .pm-odai .pm-odaiall:not(.pm-odall3){display:none!important}';
     document.head.appendChild(st);
     new MutationObserver(function (m) {
       for (var i = 0; i < m.length; i++) {
@@ -169,7 +195,7 @@
     document.addEventListener('pointerup', check, true);
     document.addEventListener('keyup', check, true);
     setInterval(function () { if (settled || sec()) sync(); }, 1500);
-    P.odallV = 4;
+    P.odallV = 6;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
 })();
