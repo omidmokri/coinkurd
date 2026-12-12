@@ -73,7 +73,7 @@ let SYMS = [];
 async function serverCfg(orig) {
   SYMS = await allSyms();
   // every market and timeframe; an indicator Omid pinned to its own timeframes keeps them (his choice)
-  return { ...orig, syms: SYMS, cur: [], tfs: TFS, fit: {}, only: orig.only || {} };
+  return { ...orig, syms: SYMS, cur: [], tfs: TFS, fit: orig.fit || {}, only: orig.only || {} };   // the vault's own check: scripts that cannot run here are skipped
 }
 
 // ---------------------------------------------------------------- candles, straight from the sources
@@ -349,8 +349,9 @@ const api = http.createServer(async (req, res) => {
           if (b && /^[A-Za-z0-9+/]+={0,2}$/.test(b)) return send(res, req, 200, Buffer.from(b, 'base64'), { 'content-encoding': 'gzip' });
         }
       }
-      if (!other && MK.SYM_RE.test(s) && ALL_TFS.includes(tf)) want(s, tf);   // not made here yet: run it now
-      return proxySig(req, res, u.pathname, u.search);               // meanwhile: what sig.entekhab.net has
+      if (!other && MK.SYM_RE.test(s) && ALL_TFS.includes(tf)) { want(s, tf); return send(res, req, 404, { error: 'not_ready', queued: 1 }); }   // not made here yet: run it now
+      return proxySig(req, res, u.pathname, u.search);
+      // (the visitor's own browser then asks sig.entekhab.net: proxied from here, every visitor would share this server's one address there)
     }
     return send(res, req, 404, { error: 'not_found' });
   } catch (e) { try { send(res, req, 500, { error: 'server' }); } catch { } }
