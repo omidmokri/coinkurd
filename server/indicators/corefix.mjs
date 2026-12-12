@@ -10,7 +10,7 @@
 //   6. error notes: names of old built-ins are shown (they say what is missing, never anything of his code)
 //   7. markets TradingView names outside the exchanges: CRYPTOCAP totals and dominance, US indices and ETFs, BTC
 //      network data, MVRV, XBT, 1000SHIB-style coins and A/B ratio tickers
-export const CORE_VER = '2026-12-12f';   // a new one makes the server check the vault's failing scripts again
+export const CORE_VER = '2026-12-12g';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 1 + 2: own functions only block a rename; v5 reserved names
   ["  const ren = (s, from, to) => own.has(from) ? s : s.replace(",
@@ -260,7 +260,11 @@ export const CORE_FIXES = [
    + "    if (g) { let rows = await this.rows(t, g.base); if (!rows || !rows.length) throw new DataError('empty', safeTicker(t), g.base);\n"
    + "      rows = groupRows(rows, g); if (sDate) rows = rows.filter(k => k.openTime >= sDate); if (eDate) rows = rows.filter(k => k.openTime <= eDate);\n"
    + "      if (limit) rows = rows.slice(-limit); return rows.map(k => ({ ...k })); }\n"
-   + "    return this.getMarketData0(t, iv, limit, sDate, eDate);\n  }\n"
+   // a market no free source has (BTC_MINEROUTFLOWS): that part of the script gets na on BTC's own bar times, so the
+   // rest of the script still runs (Omid, Dec 12: turn off the part that cannot run, keep the rest)
+   + "    return this.getMarketData0(t, iv, limit, sDate, eDate).catch(async e => { if (!(e && e.why === 'sym')) throw e;\n"
+   + "      const b = await this.getMarketData0('BINANCE:BTCUSDT', iv, limit, sDate, eDate); (this.noData || (this.noData = new Set())).add(String(e.sym || ''));\n"
+   + "      return b.map(k => ({ ...k, open: NaN, high: NaN, low: NaN, close: NaN, volume: NaN })); });\n  }\n"
    + "  async getMarketData0(t, iv, limit, sDate, eDate) {\n"],
   ["export class DataError extends Error {",
    "export function multiTf(iv) {\n"
@@ -292,6 +296,25 @@ export const CORE_FIXES = [
    "return { kind: 'unsupported', fn: String(e.method), line, msg: msgShape(msg), shape: e.shape };"],
 
 ];
+// Changes to the engine (pinets.js), same rule: only scripts that would otherwise stop are touched.
+//   a. a library function the saved library does not export (Trendoscope/ta/1 atr): the built-in ta function of that name
+//   b. matrix.get outside the matrix: na instead of stopping the whole script
+//   c. loop variables named like a function or type (below)
+export const PINETS_FIXES = [
+  // c. a loop variable named like a function or type (for pivot in …, for [i, ob] in …): its uses are renamed to
+  //    pivot_var by the engine but the loop variable itself was not, so the script stopped with "pivot_var" undeclared
+  [/parseForStatement\(\)\{this\.expect\((\w+)\.KEYWORD,"for"\);([\s\S]{0,240}?)\.push\(new (\w+)\(this\.expect\(\1\.IDENTIFIER\)\.value\)\)([\s\S]{0,200}?)const (\w+)=this\.expectName\(\)\.value;(\w+)=new \3\(\5\)\}/,
+   (m, B, a, H, c, r, e) => 'parseForStatement(){this.expect(' + B + '.KEYWORD,"for");' + a + '.push(new ' + H + '(this.variableName(this.expect(' + B + '.IDENTIFIER).value)))' + c + 'const ' + r + '=this.variableName(this.expectName().value);' + e + '=new ' + H + '(' + r + ')}'],
+  [/linkAliasCall\((\w+),(\w+),(\w+),(\w+)\)\{([\s\S]{0,900}?)if\((\w+)\.has\(\2\)\)return!1;throw new Error\(`Could not find function or function reference/,
+   (m, e, i, r, n, mid, E) => m.replace('if(' + E + '.has(' + i + '))return!1;', 'if(' + E + '.has(' + i + '))return!1;if(' + E + '.has("ta")&&' + e + '.callee&&' + e + '.callee.object&&' + e + '.callee.object.type==="Identifier"&&' + e + '.callee.object.name===' + i + '){' + e + '.callee.object.name="ta";return!1}')],
+  [/if\((\w+)<0\|\|\1>=(\w+)\)throw new (\w+)\(`Row index \$\{\1\} is out of bounds, matrix has \$\{\2\} rows\.`,"matrix\.get"\);if\((\w+)<0\|\|\4>=(\w+)\)throw new \3\(`Column index \$\{\4\} is out of bounds, matrix has \$\{\5\} columns\.`,"matrix\.get"\);/,
+   (m, i, n, E, r, c) => 'if(' + i + '<0||' + i + '>=' + n + '||' + r + '<0||' + r + '>=' + c + ')return NaN;'],
+];
+export function patchPinets(body) {
+  const missed = [];
+  for (const [re, f] of PINETS_FIXES) { if (re.test(body)) body = body.replace(re, f); else missed.push(String(re).slice(1, 30)); }
+  return { body, missed };
+}
 export function patchCore(body) {
   const missed = [];
   for (const [a, b] of CORE_FIXES) { if (body.includes(a)) body = body.replace(a, () => b); else missed.push(a.slice(0, 40)); }

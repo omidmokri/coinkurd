@@ -17,7 +17,7 @@ import { availableParallelism, totalmem } from 'node:os';
 import http from 'node:http';
 import path from 'node:path';
 import * as MK from './markets.mjs';
-import { patchCore, CORE_VER } from './corefix.mjs';
+import { patchCore, CORE_VER, patchPinets } from './corefix.mjs';
 
 const VAULT = (process.env.VAULT_URL || '').replace(/\/+$/, '');
 if (!(/^https:\/\/[a-z0-9.-]+$/i.test(VAULT) || (process.env.RUNNER_TEST === '1' && /^http:\/\/127\.0\.0\.1:\d+$/.test(VAULT)))) { console.error('VAULT_URL must be https://host'); process.exit(2); }
@@ -298,6 +298,8 @@ async function routes(ctx) {
     const nd = (t, k) => '(' + t + '&&' + t + '.' + k + '?' + t + '.' + k + '.type+(' + t + '.' + k + '.type==="Identifier"?(/^\\$/.test(' + t + '.' + k + '.name)?":"+' + t + '.' + k + '.name.replace(/\\$/g,"S"):":own"):' + t + '.' + k + '.type==="MemberExpression"&&' + t + '.' + k + '.property&&' + t + '.' + k + '.property.type==="Identifier"?(/^(\\$|const|let|var|glb|params|_)/.test(' + t + '.' + k + '.property.name)?"."+' + t + '.' + k + '.property.name.replace(/\\$/g,"S").replace(/_[A-Za-z].*$/,"_x"):".own"):""):"-")';
     if (re.test(body)) body = body.replace(re, (m, t, f, E) => m.slice(0, -1) + '+" obj="+' + nd(t, 'object') + '+" prop="+' + nd(t, 'property') + ')');
     else log('engine changed: the member-access note did not apply');
+    const px = patchPinets(body); body = px.body;
+    if (px.missed.length) log('engine changed:', px.missed.length, 'engine fixes did not apply');
     await route.fulfill({ response: r, body });
   });
   await ctx.route(new RegExp('^' + V + '/api/(runcfg|runfit|universe|candles|signals|pushmeta)(\\?.*)?$'), async route => {
