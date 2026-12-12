@@ -1262,3 +1262,12 @@ html.pm-mob .pm-cell .pm-v-hover{opacity:1;pointer-events:auto}
 .pm-emo{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
 .pm-emb{border:1px solid var(--line);background:none;border-radius:8px;width:34px;height:34px;font-size:18px;line-height:1;cursor:pointer;padding:0}
 .pm-emb:hover,.pm-emb:focus-visible{border-color:var(--acc)}
+/* the light/dark button: first in the row on phones; and the light look for the parts that were still dark in it */
+@media (max-width:899px){.pm-bot #pm-theme{order:-1;flex:0 0 auto}}
+#pro.pm-light .pm-symb{background:#fff;color:#20201e}
+#pro.pm-light .pm-tb:hover,#pro.pm-light .pm-ib:hover{background:#e6e6e3}
+#pro.pm-light .pm-wr:hover,#pro.pm-light .pm-cr:hover{background:#ececea}
+#pro.pm-light .pm-msg{background:rgba(255,255,255,.92);color:#4a4a46}
+#pro.pm-light .pm-wsc,#pro.pm-light .pm-cor,#pro.pm-light .pm-odtour{background:#fff;color:#20201e}
+#pro.pm-light .pm-odhud{background:rgba(255,255,255,.94);color:#20201e}
+#pro.pm-light .pm-emb{border-color:rgba(0,0,0,.16)}

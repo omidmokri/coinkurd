@@ -153,7 +153,7 @@
     chev: '<path d="m6 9 6 6 6-6"/>', candle: '<path d="M7 3v18M17 3v18"/><rect x="4.5" y="7" width="5" height="9" rx="1"/><rect x="14.5" y="6" width="5" height="7" rx="1"/>',
     tpl: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/>', play: '<path d="M7 4v16l13-8z"/>', pause: '<path d="M7 4h4v16H7zM14 4h4v16h-4z"/>',
     step: '<path d="M5 4v16l10-8z"/><path d="M18 4v16"/>', back: '<path d="M19 4v16L9 12z"/><path d="M6 4v16"/>', save: '<path d="M5 3h11l4 4v14H5z"/><path d="M8 3v6h8"/><rect x="8" y="13" width="8" height="6"/>',
-    help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6"/><path d="M12 17h0"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', menu: '<path d="M4 6h16M4 12h16M4 18h16"/>', bt: '<path d="M3 20h18"/><path d="M5 16l4-5 3 3 6-8"/><path d="M15 6h3v3"/>', side: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/>', pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>'
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6"/><path d="M12 17h0"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', menu: '<path d="M4 6h16M4 12h16M4 18h16"/>', bt: '<path d="M3 20h18"/><path d="M5 16l4-5 3 3 6-8"/><path d="M15 6h3v3"/>', side: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/>', pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>'
   };
   function ic(n, cls) { return '<svg class="pm-ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || '') + '</svg>'; }
 
@@ -218,6 +218,7 @@
     if (s.hnd && typeof s.hnd === 'object') o.hnd = { mode: ['minimal', 'transparent', 'normal', 'contrast'].indexOf(s.hnd.mode) >= 0 ? s.hnd.mode : 'transparent', tr: isFinite(s.hnd.tr) ? Math.max(0, Math.min(1, +s.hnd.tr)) : 0.9 };
     if (s.saver === true || s.saver === false) o.saver = s.saver;
     if (typeof s.name === 'string') o.name = s.name.slice(0, 40);
+    if (typeof s.darkTh === 'string' && /^[a-z]{2,10}$/.test(s.darkTh)) o.darkTh = s.darkTh;
     o.look = saneLook(s.look);
     return o;
   }
@@ -453,10 +454,21 @@
       else s.applyOptions({ upColor: L.body ? UP : 'rgba(0,0,0,0)', downColor: L.body ? DN : 'rgba(0,0,0,0)', borderVisible: !!L.border, borderUpColor: L.bu || UP, borderDownColor: L.bd || DN, wickVisible: !!L.wick, wickUpColor: L.wu || UP, wickDownColor: L.wd || DN });
     } catch (e) { }
   }
+  /* one tap between light and dark: light is the «light» theme; dark goes back to the dark theme last in use */
+  function themeBtn() {
+    var b = $('#pm-theme'); if (!b) return; var lt = isLight(), t = T(lt ? 'thToDark' : 'thToLight');
+    b.innerHTML = ic(lt ? 'moon' : 'sun'); b.title = t; b.setAttribute('aria-label', t);
+  }
+  function toggleTheme() {
+    var lt = isLight(), to = lt ? (THEMES[st.darkTh] && st.darkTh !== 'light' ? st.darkTh : 'tv') : 'light';
+    if (!lt) st.darkTh = st.look.theme;
+    st.look = saneLook(Object.assign({}, st.look, THEMES.dark, LOOK0_COL(), THEMES[to], { theme: to }));
+    applyLook(true); save(); var tl = THEME_LIST.filter(function (x) { return x[0] === to; })[0]; if (tl) toast(T(tl[1]));
+  }
   function applyLook(full) {
     P.handle = st.hnd || { mode: 'transparent', tr: 0.9 };
     de.style.setProperty('--pm-bg', st.look.bg);
-    root && root.classList.toggle('pm-light', isLight());
+    root && root.classList.toggle('pm-light', isLight()); themeBtn();
     cells.forEach(function (c) {
       c.chart.applyOptions(Object.assign(lookOpts(), locOpts()));
       seriesLook(c);
@@ -1958,7 +1970,7 @@
   var CKTV = [['ksc', 'DRuCJ6Bk-Kurdistani-Style-Cycle'], ['kspiral', 'tECCygHQ-Kurdistani-Bitcoin-Spiral-Historical-Logarithmic-Visualization'], ['kmacro', 'IUgkPeGI-Kurdistani-Macro-Regime']];
   function indDialog() {
     var a = active(), box = h('<div class="pm-id"><div class="pm-idhead"><input class="pm-in" type="search" autocomplete="off"><div class="pm-idm" role="tablist"></div><div class="pm-idt"></div><div class="pm-idt pm-idt2"></div></div><div class="pm-idl"></div><h4 class="pm-h4"></h4><div class="pm-ida"></div><div class="pm-tplrow"></div></div>');
-    var inp = $('input', box), mains = $('.pm-idm', box), tabs = $('.pm-idt', box), subs = $('.pm-idt2', box), list = $('.pm-idl', box), act = $('.pm-ida', box), main = 'ind', tab = 'over', sub = 'all';
+    var inp = $('input', box), mains = $('.pm-idm', box), tabs = $('.pm-idt', box), subs = $('.pm-idt2', box), list = $('.pm-idl', box), act = $('.pm-ida', box), main = 'ind', tab = I.OURS ? 'ours' : 'over', sub = 'all';
     inp.placeholder = T('searchInd'); $('.pm-h4', box).textContent = T('activeInds');
     /* TradingView's five kinds; the indicators have their own shelf of groups below */
     [['ind', 'indicators'], ['strat', 'mt_strat'], ['prof', 'mt_prof'], ['pat', 'mt_pat'], ['smc', 'mt_smc'], ['opt', 'mt_opt'], ['mine', 'mt_mine']].forEach(function (p) { var b = h('<button type="button" role="tab" class="pm-mtab' + (p[0] === main ? ' on' : '') + '"></button>'); b.textContent = T(p[1]); b.onclick = function () { main = p[0]; $$('.pm-mtab', mains).forEach(function (x) { x.classList.toggle('on', x === b); }); tabs.style.display = main === 'ind' ? '' : 'none'; draw(); }; mains.appendChild(b); });
@@ -3570,7 +3582,7 @@
       '<div class="pm-body"><div class="pm-tools" id="pm-tools" role="toolbar" aria-label="' + esc(T('drawing')) + '"></div><div class="pm-grid" id="pm-grid"></div>' +
         '<aside class="pm-side" id="pm-side"><div class="pm-stabs" role="tablist"></div><div class="pm-spanel"></div></aside></div>' +
       '<div class="pm-bot"><div class="pm-ranges" id="pm-ranges"></div><button type="button" class="pm-ib" id="pm-go" title="' + esc(T('goTo')) + '">' + ic('cal') + '</button>' +
-        '<button type="button" class="pm-ib pm-penb" id="pm-pen" title="' + esc(T('drawing')) + '">' + ic('pen') + '</button><span class="pm-grow"></span>' +
+        '<button type="button" class="pm-ib pm-penb" id="pm-pen" title="' + esc(T('drawing')) + '">' + ic('pen') + '</button><button type="button" class="pm-ib pm-thb" id="pm-theme"></button><span class="pm-grow"></span>' +
         /* language and currency sit with the clock (the visitor's own settings); first in the row on phones */
         '<button type="button" class="pm-tb pm-lgb" id="pm-lang" title="' + esc(T('langTitle')) + '" aria-label="' + esc(T('langTitle')) + '">' + ic('globe') + '<span class="pm-hide-s"></span></button>' +
         '<button type="button" class="pm-tb pm-curb" id="pm-cur" title="' + esc(T('curTitle')) + '" aria-label="' + esc(T('curTitle')) + '"></button>' +
@@ -3609,6 +3621,7 @@
     $('#pm-shot').onclick = pngShot; $('#pm-fs').onclick = fullscreen;
     $('#pm-set').onclick = function (e) { settingsMenu(e.currentTarget); };
     $('#pm-cur').onclick = curDialog; $('#pm-lang').onclick = langDialog;
+    $('#pm-theme').onclick = toggleTheme; themeBtn();
     paintCur();
     $('#pm-go').onclick = goDialog;
     $('#pm-clock').onclick = function (e) { settingsMenu(e.currentTarget); };
