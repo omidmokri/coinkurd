@@ -156,6 +156,27 @@ function forwardPart(b) {
 }
 
 // ---------------------------------------------------------------- the runner page, patched from outside
+const WANT_JS = `
+;window.__want = function (s, tf) {
+  if (stopped || !TFS[tf] || !tfOk(s, tf)) return 0;
+  const key = s + '|' + tf + '|1';
+  if (active.some(u => u.key === key)) return 2;
+  const ids = liveIds().filter(id => tfsFor(id).includes(tf)); if (!ids.length) return 0;
+  const i = units.findIndex(u => u.key === key); if (i >= 0) units.splice(i, 1); else inQ.add(key);
+  startUnit({ key, s, tf, send: true, ids, left: 0, res: {}, scn: {}, styles: {}, prio: 1 });
+  return 1;
+};`;
+// a site visitor opened a market and timeframe that has no result yet: run it now (at most a few at a time)
+const wantAt = new Map(); let wantWin = 0, wantN = 0;
+async function want(s, tf) {
+  const k = s + '|' + tf, now = Date.now();
+  if (!page || !SYMS.includes(s) || (wantAt.get(k) || 0) > now - 10 * 60e3) return false;
+  if (now - wantWin > 10 * 60e3) { wantWin = now; wantN = 0; }
+  if (wantN >= 40) return false;
+  wantAt.set(k, now); wantN++;
+  if (wantAt.size > 5000) for (const [q, t] of wantAt) if (t < now - 10 * 60e3) wantAt.delete(q);
+  try { const r = await page.evaluate(([a, b]) => window.__want ? window.__want(a, b) : 0, [s, tf]); if (r) log('run now (opened on the site):', s, tf); return !!r; } catch { return false; }
+}
 function patchRunner(js) {
   const P = [
     ['const POOL = 8, UNITS = 3,', `const POOL = ${HELPERS}, UNITS = ${UNITS},`],
@@ -163,9 +184,12 @@ function patchRunner(js) {
     // longer timeframes first; within a timeframe, in the order they came (the biggest markets first)
     ['inQ.add(key); units.push({ key, s, tf, send, ids, left: 0, res: {}, scn: {}, styles: {} });',
       'inQ.add(key); { const nu = { key, s, tf, send, ids, left: 0, res: {}, scn: {}, styles: {} }, v = (TFS[tf] || [0, 0])[1]; let i = units.length; while (i > 0 && (TFS[units[i - 1].tf] || [0, 0])[1] < v) i--; units.splice(i, 0, nu); }'],
+    // a market and timeframe someone opened on the site jumps the queue: its runs go first
+    ['for (const id of u.ids) { jobs.push({ rid: ++rid, id, unit: u }); u.left++; }',
+      'for (const id of u.ids) { jobs[u.prio ? \'unshift\' : \'push\']({ rid: ++rid, id, unit: u }); u.left++; }'],
   ];
   for (const [a, b] of P) { if (js.includes(a)) js = js.replace(a, b); else log('runner page changed: one server-mode change did not apply (' + a.slice(0, 30) + ')'); }
-  return js;
+  return js + WANT_JS;
 }
 const json = (route, status, o) => route.fulfill({ status, contentType: 'application/json; charset=utf-8', body: JSON.stringify(o) });
 async function routes(ctx) {
@@ -325,7 +349,8 @@ const api = http.createServer(async (req, res) => {
           if (b && /^[A-Za-z0-9+/]+={0,2}$/.test(b)) return send(res, req, 200, Buffer.from(b, 'base64'), { 'content-encoding': 'gzip' });
         }
       }
-      return proxySig(req, res, u.pathname, u.search);               // not made here yet: what sig.entekhab.net has
+      if (!other && MK.SYM_RE.test(s) && ALL_TFS.includes(tf)) want(s, tf);   // not made here yet: run it now
+      return proxySig(req, res, u.pathname, u.search);               // meanwhile: what sig.entekhab.net has
     }
     return send(res, req, 404, { error: 'not_found' });
   } catch (e) { try { send(res, req, 500, { error: 'server' }); } catch { } }
