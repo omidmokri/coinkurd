@@ -1177,3 +1177,7 @@ body.pm-odsheet #ask-fab{visibility:hidden}
 .pm-psr{margin:4px 0}
 .pm-pfoot{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
 .pm-pfoot .pm-sp{flex:1}
+/* a script's long Inputs list stays on one line in the status line, cut with … as TradingView does */
+.pm-li{max-width:100%}
+.pm-li>.pm-ln{min-width:0;max-width:min(46vw,620px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-li>.pm-lvv{flex-shrink:0;white-space:nowrap}
