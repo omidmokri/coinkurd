@@ -1,11 +1,14 @@
 /* پشتیبان انتخاب — جستجوگر هوشمند سایت.
    از نمایهٔ /data/assistant.json (ساختهٔ scripts/build_assistant.py) و فایل‌های زندهٔ خود سایت جواب می‌دهد.
-   هیچ کلید API در مرورگر نیست و هیچ داده‌ای جایی فرستاده نمی‌شود؛ فقط وقتی کاربر دکمهٔ «گفتگو با پشتیبان»
-   را بزند، متن در کلیپ‌بورد کپی و گفتگوی تلگرام باز می‌شود. */
+   هیچ کلید API در مرورگر نیست. وقتی کاربر دکمهٔ «گفتگو با پشتیبان» را بزند، متن در کلیپ‌بورد کپی و گفتگوی تلگرام باز می‌شود.
+   پاسخ هوش مصنوعی (امید، ۲۰۲۶-۱۲-۱۲: «راه ۱ با سقف رایگان»): خود سؤال، چند تکه از همان راهنمای عمومی سایت که جستجوی این
+   صفحه پیدا کرده و سه سؤال قبلی همین پنجره به Worker «entekhab-ask» روی Workers AI کلادفلر می‌رود (cloudflare/ask-ai/worker.js)
+   و جواب کوتاه زیر جواب خود صفحه می‌آید. Worker سقف روزانهٔ رایگان دارد؛ اگر نبود، پر بود یا خطا داد، فقط جواب خود صفحه می‌ماند. */
 (function () {
   "use strict";
   if (window.__ekAsk) return; window.__ekAsk = 1;
   var IDX = null, SYN = {}, LOAD = null, ADMIN = "Kurdistan_Coin", HIST = [];
+  var AIU = "https://entekhab-ask.omid-mokri.workers.dev/ask", AIOFF = false;
 
   /* The assistant speaks the language the page shows (owner 2026-12-04: "it must follow the site's language").
      It writes in the site's own three; any other language is the English text put into that language by the
@@ -115,6 +118,8 @@
     copied: { fa: "متن گفتگو کپی شد — در تلگرام فقط بچسبانید و بفرستید.", ckb: "دەقەکە کۆپی کرا — لە تەلەگرام تەنها بیلکێنە.", en: "The conversation was copied — just paste it in Telegram." },
     err: { fa: "نتوانستم نمایه را بخوانم. اینترنت را بررسی کنید یا بعداً دوباره امتحان کنید.", ckb: "نەمتوانی ئیندێکس بخوێنمەوە.", en: "I couldn't load the index. Check your connection and try again." },
     load: { fa: "یک لحظه…", ckb: "چرکەیەک…", en: "One moment…" },
+    aiWait: { fa: "دارم جواب کامل‌تری می‌نویسم…", ckb: "وەڵامێکی تەواوتر دەنووسم…", en: "Writing a fuller answer…" },
+    aiTag: { fa: "پاسخ هوش مصنوعی از راهنمای سایت · ممکن است اشتباه کند", ckb: "وەڵامی ژیریی دەستکرد لە ڕێنمایی سایت · لەوانەیە هەڵە بێت", en: "AI answer from the site's help · it can be wrong" },
     inBot: { fa: "همین بخش در ربات تلگرام", ckb: "هەمان بەش لە بۆتی تێلێگرام", en: "The same section in the Telegram bot" },
     note: { fa: "قیمت‌ها از بایننس و دادهٔ خود سایت؛ توصیهٔ مالی نیست.", ckb: "نرخەکان لە Binance و داتای سایتەوەن؛ ئامۆژگاریی دارایی نییە.", en: "Prices from Binance and the site's own data; not financial advice." },
     sug: {
@@ -341,7 +346,36 @@
       else if (!lv && (!hits.length || hits[0].weak)) html += tgBtn();
       wait.innerHTML = html; selfTr(wait);
       body.scrollTop = body.scrollHeight;
+      if (!lv) aiAnswer(qs, hits);
     });
+  }
+
+  /* a fuller answer written by Workers AI from the help the search found; any failure leaves the page's own answer alone */
+  function aiCtx(hits) {
+    return (hits || []).slice(0, 6).map(function (h) {
+      if (h.faq) return { t: T(h.faq.t), a: T(h.faq.a), u: h.faq.u };
+      return { t: T(h.doc.t), a: h.doc.d ? T(h.doc.d) : "", u: h.doc.u };
+    }).filter(function (c) { return c.t || c.a; });
+  }
+  function aiLang() { var o = other(); return o && o.code === "ar" ? "ar" : lang(); }
+  function aiHtml(a) {
+    return esc(a).replace(/https:\/\/(?:www\.)?entekhab\.net(\/[\w\-.\/?=&#%]*)?/g, function (m, path) {
+      return "<a href='" + esc("/" + String(path || "/").replace(/^\/+/, "")) + "'>" + m + "</a>";
+    });
+  }
+  function aiAnswer(qs, hits) {
+    if (AIOFF || !window.fetch || !AIU) return;
+    var box = add("ask-bot ask-ai", "<small class='ask-aitag'>" + esc(T(S.aiTag)) + "</small><span class='ask-aiw'>" + esc(T(S.aiWait)) + "</span>");
+    var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
+    fetch(AIU, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q: qs.slice(0, 400), lang: aiLang(), ctx: aiCtx(hits), hist: HIST.slice(-4, -1) }), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (j) {
+        if (!j || typeof j.a !== "string" || !j.a.trim()) throw 0;
+        box.innerHTML = "<small class='ask-aitag'>" + esc(T(S.aiTag)) + "</small>" + aiHtml(j.a.trim());
+        body.scrollTop = Math.max(0, box.offsetTop - body.offsetTop - 8);
+      })
+      .catch(function () { AIOFF = true; box.remove(); })
+      .then(function () { clearTimeout(tm); });
   }
 
   function toTelegram() {

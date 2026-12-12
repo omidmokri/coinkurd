@@ -569,6 +569,7 @@ CSP = ("default-src 'self'; "
        "https://api.gopluslabs.io https://api.dexscreener.com https://open.er-api.com https://entekhab-tv.omid-mokri.workers.dev "   # Pine Studio: the TradingView alert feed
        "https://api.dydx.exchange https://api.cow.fi "     # /dex/: dYdX's public geo check and CoW Protocol's order book (Hyperliquid is above)
        "https://entekhab-odm.omid-mokri.workers.dev https://api.alternative.me https://api.coingecko.com https://api.github.com "   # ODM: the pick for this plan (Workers AI) and the book ideas' free public sources
+       "https://entekhab-ask.omid-mokri.workers.dev "   # the site assistant's AI answer (cloudflare/ask-ai, Workers AI, free daily cap)
        "https://api.entekhab.net "     # the optional account (sign-in + sync): cloudflare/account, switched on in assets/account/config.js
        "https://sig.entekhab.net "     # /market/ «Our indicators»: the published outputs of Coin_Kurd's private indicators (assets/pro/ours.js)
        "https://77-216-236-152.sslip.io "     # …and the same outputs from Omid's own server, every market and timeframe (server/indicators, read-only)
