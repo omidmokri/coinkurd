@@ -744,6 +744,219 @@
     roc: function (C, q) { return { v: roc(srcOf(C, q.src), q.len) }; },
     mom: function (C, q) { var s = srcOf(C, q.src); return { v: map2(s, back(s, q.len), function (a, b) { return a - b; }) }; }
   };
+  /* ---- the rest of TradingView's built-ins on the site, as TradingView ships them: inputs, defaults, plot colours,
+     levels and fills. Colours are Pine's named colours (color.green #4caf50, color.red #f23645, color.olive #808000,
+     color.teal #089981). */
+  var NOLV = { levels: [], lvls: [], range: null }, LEN = function (d) { return ['len', 'n', d || 'Length']; }, SRC = ['src', 'src', 'Source'];
+  function tvo(id, o, plots, extra) { var r = Object.assign({}, o, { plots: plots }, extra || {}); if (r.pane && !r.lvls) Object.assign(r, NOLV); tvd(id, r); }
+  var B1 = { len: [1, 5000], src: [0, 7], off: [-500, 500] };
+  tvo('wma', { p: { len: 9, src: 0, off: 0 }, b: B1, nameKeys: ['len', 'src', 'off'], tv: [LEN(), SRC, ['off', 'n', 'Offset']], shift: { v: 'off' } }, [['v', 'line', '#2962ff']]);
+  tvo('hma', { p: { len: 9, src: 0 }, b: B1, nameKeys: ['len', 'src'], tv: [LEN(), SRC] }, [['v', 'line', '#2962ff']]);
+  tvo('dema', { p: { len: 9, src: 0 }, b: B1, nameKeys: ['len', 'src'], tv: [LEN(), SRC] }, [['v', 'line', '#43a047']]);
+  tvo('tema', { p: { len: 9, src: 0 }, b: B1, nameKeys: ['len', 'src'], tv: [LEN(), SRC] }, [['v', 'line', '#2962ff']]);
+  tvo('vwma', { p: { len: 20, src: 0, off: 0 }, b: B1, nameKeys: ['len', 'src', 'off'], tv: [LEN(), SRC, ['off', 'n', 'Offset']], shift: { v: 'off' } }, [['v', 'line', '#2962ff']]);
+  tvo('smma', { p: { len: 7, src: 0 }, b: B1, nameKeys: ['len', 'src'], tv: [LEN(), SRC] }, [['v', 'line', '#673ab7']]);
+  tvo('alma', { p: { len: 9, offset: 0.85, sigma: 6 }, b: { len: [1, 5000], offset: [-10, 10, 1], sigma: [0.01, 100, 1] }, nameKeys: ['len', 'offset', 'sigma'], tv: [['len', 'n', 'Window Size'], ['offset', 'n', 'Offset'], ['sigma', 'n', 'Sigma']] }, [['v', 'line', '#2962ff']]);
+  tvo('lsma', { p: { len: 25, off: 0, src: 0 }, b: { len: [1, 5000], off: [0, 500], src: [0, 7] }, nameKeys: ['len', 'off', 'src'], tv: [LEN(), ['off', 'n', 'Offset'], SRC] }, [['v', 'line', '#2962ff']]);
+  tvo('mgd', { p: { len: 14 }, b: { len: [1, 5000] }, nameKeys: ['len'], tv: [LEN()] }, [['v', 'line', '#2962ff']]);
+  tvo('macross', { p: { fast: 9, slow: 21 }, b: { fast: [1, 5000], slow: [1, 5000] }, nameKeys: ['fast', 'slow'], tv: [['fast', 'n', 'Short MA Length'], ['slow', 'n', 'Long MA Length']] },
+    [['fast', 'line', '#ff6d00'], ['slow', 'line', '#43a047'], ['x', 'dots', '#2962ff', 4]]);
+  var RBT = ['SMA', 'EMA', 'SMMA (RMA)', 'WMA', 'VWMA'], RBC = ['#f6c309', '#fb9800', '#fb6500', '#f60c0c'], RBP = {}, RBB = {}, RBTV = [], RBIF = {};
+  [20, 50, 100, 200].forEach(function (L, k) {
+    var j = k + 1; RBP['s' + j] = 1; RBP['t' + j] = 0; RBP['c' + j] = 0; RBP['l' + j] = L; RBB['s' + j] = [0, 1]; RBB['t' + j] = [0, 4]; RBB['c' + j] = [0, 7]; RBB['l' + j] = [1, 5000];
+    RBTV.push(['g', 'MA №' + j], ['s' + j, 'b', 'MA №' + j], ['t' + j, 's', 'Type', RBT], ['c' + j, 'src', 'Source'], ['l' + j, 'n', 'Length']);
+    RBIF['m' + j] = (function (s) { return function (p) { return !!p[s]; }; })('s' + j);
+  });
+  tvo('ribbon', { p: RBP, b: RBB, nameKeys: ['t1', 'c1', 'l1', 't2', 'c2', 'l2', 't3', 'c3', 'l3', 't4', 'c4', 'l4'], tv: RBTV, plotIf: RBIF }, RBC.map(function (c, k) { return ['m' + (k + 1), 'line', c]; }));
+  tvo('env', { p: { len: 20, pct: 10, src: 0, exp: 0 }, b: { len: [1, 5000], pct: [0.001, 100, 1], src: [0, 7], exp: [0, 1] }, nameKeys: ['len', 'pct', 'src', 'exp'], tv: [LEN(), ['pct', 'n', 'Percent'], SRC, ['exp', 'b', 'Exponential']], band: ['up', 'lo', 'rgba(33,150,243,.05)'] },
+    [['mid', 'line', '#ff6d00'], ['up', 'line', '#2962ff'], ['lo', 'line', '#2962ff']]);
+  tvo('dc', { p: { len: 20, off: 0 }, b: { len: [1, 5000], off: [-500, 500] }, nameKeys: ['len', 'off'], tv: [LEN(), ['off', 'n', 'Offset']], band: ['up', 'lo', 'rgba(33,150,243,.05)'], shift: { mid: 'off', up: 'off', lo: 'off' } },
+    [['mid', 'line', '#ff6d00'], ['up', 'line', '#2962ff'], ['lo', 'line', '#2962ff']]);
+  tvo('kc', { p: { len: 20, mult: 2, src: 0, exp: 1, bs: 0, atr: 10 }, b: { len: [1, 5000], mult: [0.001, 50, 1], src: [0, 7], exp: [0, 1], bs: [0, 2], atr: [1, 5000] }, nameKeys: ['len', 'mult', 'src', 'exp', 'bs', 'atr'],
+    tv: [LEN(), ['mult', 'n', 'Multiplier'], SRC, ['exp', 'b', 'Use Exponential MA'], ['bs', 's', 'Bands Style', ['Average True Range', 'True Range', 'Range']], ['atr', 'n', 'ATR Length']], band: ['up', 'lo', 'rgba(33,150,243,.05)'] },
+    [['up', 'line', '#2962ff'], ['mid', 'line', '#2962ff'], ['lo', 'line', '#2962ff']]);
+  tvo('ichi', { p: { conv: 9, base: 26, span: 52, disp: 26 }, b: { conv: [1, 5000], base: [1, 5000], span: [1, 5000], disp: [1, 5000] }, nameKeys: ['conv', 'base', 'span', 'disp'],
+    tv: [['conv', 'n', 'Conversion Line Length'], ['base', 'n', 'Base Line Length'], ['span', 'n', 'Leading Span B Length'], ['disp', 'n', 'Lagging Span']], cloud: true, cloudc: ['rgba(67,160,71,.1)', 'rgba(244,67,54,.1)'] },
+    [['conv', 'line', '#2962ff'], ['base', 'line', '#b71c1c'], ['lag', 'line', '#43a047'], ['spanA', 'line', '#a5d6a7'], ['spanB', 'line', '#ef9a9a']]);
+  tvo('psar', { p: { start: 0.02, inc: 0.02, max: 0.2 }, b: { start: [0.0001, 10, 1], inc: [0.0001, 10, 1], max: [0.0001, 10, 1] }, nameKeys: ['start', 'inc', 'max'], tv: [['start', 'n', 'Start'], ['inc', 'n', 'Increment'], ['max', 'n', 'Max Value']] }, [['sar', 'dots', '#2962ff']]);
+  tvo('st', { p: { len: 10, mult: 3 }, b: { len: [1, 5000], mult: [0.01, 100, 1] }, nameKeys: ['len', 'mult'], tv: [['len', 'n', 'ATR Length'], ['mult', 'n', 'Factor']],
+    band: ['up', 'mb', 'rgba(76,175,80,.1)'], bands: [['dn', 'mb', 'rgba(242,54,69,.1)']] }, [['up', 'line', '#4caf50'], ['dn', 'line', '#f23645']]);
+  var VWA = ['Session', 'Week', 'Month', 'Quarter', 'Year', 'Decade', 'Century'];
+  tvo('vwap', { p: { hide: 0, anc: 0, src: 5, off: 0, cm: 0, b1: 1, m1: 1, b2: 0, m2: 2, b3: 0, m3: 3 },
+    b: { hide: [0, 1], anc: [0, 6], src: [0, 7], off: [0, 500], cm: [0, 1], b1: [0, 1], m1: [0, 100, 1], b2: [0, 1], m2: [0, 100, 1], b3: [0, 1], m3: [0, 100, 1] }, nameKeys: ['anc', 'src', 'off'],
+    tv: [['g', 'VWAP Settings'], ['hide', 'b', 'Hide VWAP on 1D or Above'], ['anc', 's', 'Anchor Period', VWA], ['src', 'src', 'Source'], ['off', 'n', 'Offset'],
+      ['g', 'Bands Settings'], ['cm', 's', 'Bands Calculation Mode', ['Standard Deviation', 'Percentage']], ['b1', 'b', 'Band #1'], ['m1', 'n', 'Bands Multiplier #1'], ['b2', 'b', 'Band #2'], ['m2', 'n', 'Bands Multiplier #2'], ['b3', 'b', 'Band #3'], ['m3', 'n', 'Bands Multiplier #3']],
+    plotIf: { u1: function (p) { return !!p.b1; }, l1: function (p) { return !!p.b1; }, u2: function (p) { return !!p.b2; }, l2: function (p) { return !!p.b2; }, u3: function (p) { return !!p.b3; }, l3: function (p) { return !!p.b3; } },
+    shift: { v: 'off', u1: 'off', l1: 'off', u2: 'off', l2: 'off', u3: 'off', l3: 'off' },
+    band: ['u1', 'l1', 'rgba(76,175,80,.05)'], bands: [['u2', 'l2', 'rgba(128,128,0,.05)', 'b2'], ['u3', 'l3', 'rgba(8,153,129,.05)', 'b3']] },
+    [['v', 'line', '#2962ff'], ['u1', 'line', '#4caf50'], ['l1', 'line', '#4caf50'], ['u2', 'line', '#808000'], ['l2', 'line', '#808000'], ['u3', 'line', '#089981'], ['l3', 'line', '#089981']]);
+  tvo('alli', { p: { jaw: 13, teeth: 8, lips: 5, jawOff: 8, teethOff: 5, lipsOff: 3 }, b: { jaw: [1, 5000], teeth: [1, 5000], lips: [1, 5000], jawOff: [-500, 500], teethOff: [-500, 500], lipsOff: [-500, 500] }, nameKeys: ['jaw', 'teeth', 'lips', 'jawOff', 'teethOff', 'lipsOff'],
+    tv: [['jaw', 'n', 'Jaw Length'], ['teeth', 'n', 'Teeth Length'], ['lips', 'n', 'Lips Length'], ['jawOff', 'n', 'Jaw Offset'], ['teethOff', 'n', 'Teeth Offset'], ['lipsOff', 'n', 'Lips Offset']], shift: { jaw: 'jawOff', teeth: 'teethOff', lips: 'lipsOff' } },
+    [['jaw', 'line', '#2962ff'], ['teeth', 'line', '#e91e63'], ['lips', 'line', '#66bb6a']]);
+  tvo('fract', { p: { n: 2 }, b: { n: [2, 500] }, nameKeys: ['n'], tv: [['n', 'n', 'Periods']] }, [['up', 'dots', '#009688'], ['dn', 'dots', '#f44336']]);
+  /* panes */
+  var ZL = [[0, GRAY, 100]];
+  tvo('ao', { pane: true, fmt: 'price', p: {}, b: {}, nameKeys: [], tv: [], h2: ['#009688', '#f44336'] }, [['v', 'hist', '']]);
+  tvo('ac', { pane: true, fmt: 'price', p: {}, b: {}, nameKeys: [], tv: [], h2: ['#009688', '#f44336'] }, [['v', 'hist', '']]);
+  tvo('uo', { pane: true, p: { fast: 7, mid: 14, slow: 28 }, b: { fast: [1, 5000], mid: [1, 5000], slow: [1, 5000] }, nameKeys: ['fast', 'mid', 'slow'], tv: [['fast', 'n', 'Fast Length'], ['mid', 'n', 'Middle Length'], ['slow', 'n', 'Slow Length']] }, [['v', 'line', '#f44336']]);
+  tvo('ppo', { pane: true, p: { src: 0, fast: 10, slow: 21, exp: 0 }, b: { src: [0, 7], fast: [1, 5000], slow: [1, 5000], exp: [0, 1] }, nameKeys: ['fast', 'slow', 'src', 'exp'],
+    tv: [SRC, ['fast', 'n', 'Short Length'], ['slow', 'n', 'Long Length'], ['exp', 'b', 'Use Exponential MA']], lvls: ZL, levels: [0], range: null }, [['v', 'line', '#089981']]);
+  tvo('tsi', { pane: true, p: { long: 25, short: 13, sig: 13 }, b: { long: [1, 5000], short: [1, 5000], sig: [1, 5000] }, nameKeys: ['long', 'short', 'sig'], tv: [['long', 'n', 'Long Length'], ['short', 'n', 'Short Length'], ['sig', 'n', 'Signal Length']], lvls: ZL, levels: [0], range: null },
+    [['tsi', 'line', '#2962ff'], ['signal', 'line', '#e91e63']]);
+  tvo('trix', { pane: true, p: { len: 18 }, b: { len: [1, 2000] }, nameKeys: ['len'], tv: [LEN()], lvls: ZL, levels: [0], range: null }, [['v', 'line', '#f44336']]);
+  tvo('cmo', { pane: true, p: { len: 9, src: 0 }, b: B1, nameKeys: ['len', 'src'], tv: [LEN(), SRC], lvls: ZL, levels: [0], range: null }, [['v', 'line', '#2962ff']]);
+  tvo('crsi', { pane: true, p: { rsi: 3, streak: 2, rank: 100 }, b: { rsi: [1, 5000], streak: [1, 5000], rank: [1, 5000] }, nameKeys: ['rsi', 'streak', 'rank'], tv: [['rsi', 'n', 'RSI Length'], ['streak', 'n', 'UpDown Length'], ['rank', 'n', 'ROC Length']],
+    lvls: HLV(70, 50, 30), bg0: { on: 1, c: '#2196f3', a: 10 }, levels: [70, 50, 30], range: null }, [['v', 'line', '#2962ff']]);
+  tvo('fisher', { pane: true, p: { len: 9 }, b: { len: [1, 5000] }, nameKeys: ['len'], tv: [LEN()], lvls: [[1.5, '#e91e63', 100], [0.75, GRAY, 100], [0, '#e91e63', 100], [-0.75, GRAY, 100], [-1.5, '#e91e63', 100]], levels: [1.5, 0.75, 0, -0.75, -1.5], range: null },
+    [['fish', 'line', '#2962ff'], ['trig', 'line', '#ff6d00']]);
+  tvo('rvgi', { pane: true, p: { len: 10 }, b: { len: [1, 5000] }, nameKeys: ['len'], tv: [LEN()] }, [['rvi', 'line', '#008000'], ['sig', 'line', '#ff0000']]);
+  tvo('kst', { pane: true, p: { r1: 10, r2: 15, r3: 20, r4: 30, s1: 10, s2: 10, s3: 10, s4: 15, sig: 9 }, b: { r1: [1, 5000], r2: [1, 5000], r3: [1, 5000], r4: [1, 5000], s1: [1, 5000], s2: [1, 5000], s3: [1, 5000], s4: [1, 5000], sig: [1, 5000] },
+    nameKeys: ['r1', 'r2', 'r3', 'r4', 's1', 's2', 's3', 's4', 'sig'], tv: [['r1', 'n', 'ROC Length #1'], ['r2', 'n', 'ROC Length #2'], ['r3', 'n', 'ROC Length #3'], ['r4', 'n', 'ROC Length #4'],
+      ['s1', 'n', 'SMA Length #1'], ['s2', 'n', 'SMA Length #2'], ['s3', 'n', 'SMA Length #3'], ['s4', 'n', 'SMA Length #4'], ['sig', 'n', 'Signal Line Length']], lvls: ZL, levels: [0], range: null },
+    [['kst', 'line', '#009688'], ['signal', 'line', '#f44336']]);
+  tvo('copp', { pane: true, p: { wma: 10, long: 14, short: 11 }, b: { wma: [1, 5000], long: [1, 5000], short: [1, 5000] }, nameKeys: ['wma', 'long', 'short'], tv: [['wma', 'n', 'WMA Length'], ['long', 'n', 'Long RoC Length'], ['short', 'n', 'Short RoC Length']], lvls: ZL, levels: [0], range: null },
+    [['v', 'line', '#2962ff']]);
+  tvo('dpo', { pane: true, fmt: 'price', p: { len: 21, cen: 0 }, b: { len: [1, 5000], cen: [0, 1] }, nameKeys: ['len', 'cen'], tv: [['len', 'n', 'Period'], ['cen', 'b', 'Centered']], lvls: ZL, levels: [0], range: null,
+    shift: { v: function (p) { return p.cen ? -(Math.floor(p.len / 2) + 1) : 0; } } }, [['v', 'line', '#43a047']]);
+  tvo('aroon', { pane: true, p: { len: 14 }, b: { len: [1, 5000] }, nameKeys: ['len'], tv: [LEN()] }, [['up', 'line', '#fb8c00'], ['dn', 'line', '#2196f3']]);
+  tvo('vortex', { pane: true, p: { len: 14 }, b: { len: [2, 5000] }, nameKeys: ['len'], tv: [LEN()] }, [['vip', 'line', '#2962ff'], ['vim', 'line', '#e91e63']]);
+  tvo('chop', { pane: true, p: { len: 14, off: 0 }, b: { len: [1, 5000], off: [-500, 500] }, nameKeys: ['len', 'off'], tv: [LEN(), ['off', 'n', 'Offset']], shift: { v: 'off' },
+    lvls: [[61.8, GRAY, 100], [50, GRAY, 50], [38.2, GRAY, 100]], bg0: { on: 1, c: '#2196f3', a: 10 }, levels: [61.8, 50, 38.2], range: null }, [['v', 'line', '#2962ff']]);
+  tvo('mass', { pane: true, p: { len: 10 }, b: { len: [1, 5000] }, nameKeys: ['len'], tv: [LEN()] }, [['v', 'line', '#2962ff']]);
+  tvo('bop', { pane: true, p: {}, b: {}, nameKeys: [], tv: [] }, [['v', 'line', '#f23645']]);
+  tvo('bbp', { pane: true, p: { len: 20, src: 0, mult: 2 }, b: { len: [1, 5000], src: [0, 7], mult: [0.001, 50, 1] }, nameKeys: ['len', 'src', 'mult'], tv: [LEN(), SRC, ['mult', 'n', 'StdDev']],
+    lvls: HLV(1, 0.5, 0), bg0: { on: 1, c: '#26a69a', a: 10 }, levels: [1, 0.5, 0], range: null }, [['v', 'line', '#22ab94']]);
+  tvo('bbw', { pane: true, p: { len: 20, src: 0, mult: 2, hx: 125, lc: 125 }, b: { len: [1, 5000], src: [0, 7], mult: [0.001, 50, 1], hx: [1, 5000], lc: [1, 5000] }, nameKeys: ['len', 'src', 'mult', 'hx', 'lc'],
+    tv: [LEN(), SRC, ['mult', 'n', 'StdDev'], ['g', 'Highest Expansion'], ['hx', 'n', 'Length'], ['g', 'Lowest Contraction'], ['lc', 'n', 'Length']] },
+    [['v', 'line', '#2962ff'], ['hx', 'line', '#f23645'], ['lc', 'line', '#089981']]);
+  tvo('hv', { pane: true, p: { len: 10 }, b: { len: [1, 5000] }, nameKeys: ['len'], tv: [LEN()] }, [['v', 'line', '#2962ff']]);
+  tvo('rvi', { pane: true, p: { len: 10, off: 0, ema: 14, ma: 0, mlen: 14, bbm: 2 }, b: { len: [1, 5000], off: [-500, 500], ema: [1, 5000], ma: [0, 6], mlen: [1, 5000], bbm: [0.001, 50, 1] }, nameKeys: ['len', 'off'],
+    tv: [LEN(), ['off', 'n', 'Offset']].concat(SMOOTH), shift: { v: 'off', ma: 'off', bu: 'off', bl: 'off' }, plotIf: SMIF, band: ['bu', 'bl', 'rgba(76,175,80,.1)'],
+    lvls: HLV(80, 50, 20), bg0: { on: 1, c: '#7e57c2', a: 10 }, levels: [80, 50, 20], range: null }, [['v', 'line', '#7e57c2']].concat(SMPL));
+  tvo('cmf', { pane: true, p: { len: 20 }, b: { len: [1, 5000] }, nameKeys: ['len'], tv: [LEN()], lvls: ZL, levels: [0], range: null }, [['v', 'line', '#43a047']]);
+  tvo('adl', { pane: true, fmt: 'vol', p: {}, b: {}, nameKeys: [], tv: [] }, [['v', 'line', '#999915']]);
+  tvo('chosc', { pane: true, fmt: 'vol', p: { fast: 3, slow: 10 }, b: { fast: [1, 5000], slow: [1, 5000] }, nameKeys: ['fast', 'slow'], tv: [['fast', 'n', 'Fast Length'], ['slow', 'n', 'Slow Length']], lvls: ZL, levels: [0], range: null }, [['v', 'line', '#ec407a']]);
+  tvo('efi', { pane: true, fmt: 'vol', p: { len: 13 }, b: { len: [1, 5000] }, nameKeys: ['len'], tv: [LEN()], lvls: ZL, levels: [0], range: null }, [['v', 'line', '#f44336']]);
+  tvo('eom', { pane: true, p: { len: 14, div: 10000 }, b: { len: [1, 5000], div: [1, 1e9, 1] }, nameKeys: ['len', 'div'], tv: [LEN(), ['div', 'n', 'Divisor']], lvls: ZL, levels: [0], range: null }, [['v', 'line', '#43a047']]);
+  tvo('pvt', { pane: true, fmt: 'vol', p: {}, b: {}, nameKeys: [], tv: [] }, [['v', 'line', '#2962ff']]);
+  tvo('vo', { pane: true, p: { short: 5, long: 10 }, b: { short: [1, 5000], long: [1, 5000] }, nameKeys: ['short', 'long'], tv: [['short', 'n', 'Short Length'], ['long', 'n', 'Long Length']], lvls: ZL, levels: [0], range: null }, [['v', 'line', '#2962ff']]);
+  /* RSI: TradingView's «Calculate Divergence» (regular bullish and bearish, pivots 5 bars each side, 5 to 60 bars apart)
+     and its overbought and oversold gradient fills */
+  DEF.rsi.p.div = 0; DEF.rsi.b = Object.assign({}, SMB, { div: [0, 1] });
+  DEF.rsi.tv = [['g', 'RSI Settings'], ['len', 'n', 'RSI Length'], ['src', 'src', 'Source'], ['div', 'b', 'Calculate Divergence']].concat(SMOOTH);
+  DEF.rsi.plots = DEF.rsi.plots.concat([['dbu', 'line', '#4caf50', 2], ['dbe', 'line', '#f23645', 2]]);
+  DEF.rsi.plotIf = Object.assign({}, SMIF, { dbu: function (p) { return !!p.div; }, dbe: function (p) { return !!p.div; } });
+  DEF.rsi.sparse = { dbu: 1, dbe: 1 }; DEF.rsi.grad = { gob: [100, 70, '#4caf50', 'Overbought Gradient Fill'], gos: [0, 30, '#f23645', 'Oversold Gradient Fill'] };
+
+  function tvSrcMA(f) { return function (C, q) { return { v: f(srcOf(C, q.src), q, C) }; }; }
+  function pivAt(x, i, L, R, hi) {                      /* ta.pivothigh / ta.pivotlow found at bar i: the bar i − R */
+    var c = i - R, v = x[c]; if (c - L < 0 || !ok(v)) return false;
+    for (var k = c - L; k <= i; k++) { if (k === c) continue; if (!ok(x[k])) return false; if (hi ? (k < c ? x[k] > v : x[k] >= v) : (k < c ? x[k] < v : x[k] <= v)) return false; }
+    return true;
+  }
+  function rsiDiv(r, C, out) {
+    var n = r.length, L = 5, R = 5, lo = 5, up = 60, bu = arr(n), be = arr(n), cb = arr(n), ce = arr(n), lbu = [], lbe = [];
+    [[true, be, ce, lbe, C.h], [false, bu, cb, lbu, C.l]].forEach(function (S) {
+      var hi = S[0], line = S[1], col = S[2], lab = S[3], px = S[4], prev = -1;
+      for (var i = 0; i < n; i++) {
+        if (!pivAt(r, i, L, R, hi)) continue;
+        var c = i - R; line[c] = r[c]; col[c] = 0;
+        if (prev >= 0) {
+          var since = i - 1 - (prev + R), inR = since >= lo && since <= up;       /* ta.barssince(found[1]) counted at bar i */
+          var cond = inR && (hi ? r[c] < r[prev] && px[c] > px[prev] : r[c] > r[prev] && px[c] < px[prev]);
+          if (cond) { col[prev] = 1; lab.push(c); }
+        }
+        prev = c;
+      }
+    });
+    out.dbu = bu; out.dbe = be; out.col = { dbu: cb, dbe: ce }; out._div = { bu: lbu, be: lbe };
+    return out;
+  }
+  function vwapA(C, q) {
+    var n = C.c.length, s = srcOf(C, q.src), o = { v: arr(n), u1: arr(n), l1: arr(n), u2: arr(n), l2: arr(n), u3: arr(n), l3: arr(n) }, sv = 0, svv = 0, sv2 = 0, key = null;
+    if (q.hide && barSec(C.t) >= 86400) return o;
+    for (var i = 0; i < n; i++) {
+      var d = new Date(C.t[i] * 1000), y = d.getUTCFullYear(), m = d.getUTCMonth(), day = Math.floor(C.t[i] / 86400);
+      var k = q.anc === 0 ? day : q.anc === 1 ? Math.floor((day + 3) / 7) : q.anc === 2 ? y * 12 + m : q.anc === 3 ? y * 4 + (m / 3 | 0) : q.anc === 4 ? y : q.anc === 5 ? Math.floor(y / 10) : Math.floor(y / 100);
+      if (k !== key) { key = k; sv = 0; svv = 0; sv2 = 0; }
+      var v = C.v[i] || 0; sv += s[i] * v; svv += v; sv2 += s[i] * s[i] * v; if (!svv) continue;
+      var w = sv / svv, dev = Math.sqrt(Math.max(0, sv2 / svv - w * w)), base = q.cm ? w * 0.01 : dev;
+      o.v[i] = w; [1, 2, 3].forEach(function (j) { o['u' + j][i] = w + base * q['m' + j]; o['l' + j][i] = w - base * q['m' + j]; });
+    }
+    return o;
+  }
+  Object.assign(TVC, {
+    rsi: function (C, q) { var r = rsi(srcOf(C, q.src), q.len), o = smooth({ v: r }, r, q, C.v); return q.div ? rsiDiv(r, C, o) : o; },
+    wma: tvSrcMA(function (s, q) { return wma(s, q.len); }), hma: tvSrcMA(function (s, q) { return hma(s, q.len); }), dema: tvSrcMA(function (s, q) { return dema(s, q.len); }),
+    tema: tvSrcMA(function (s, q) { return tema(s, q.len); }), vwma: tvSrcMA(function (s, q, C) { return vwma(s, C.v, q.len); }), smma: tvSrcMA(function (s, q) { return rma(s, q.len); }),
+    lsma: tvSrcMA(function (s, q) { return linreg(s, q.len, q.off); }),
+    alma: function (C, q) { return { v: alma(C.c, q.len, q.offset, q.sigma) }; },
+    mgd: function (C, q) { return { v: mcginley(C.c, q.len) }; },
+    macross: function (C, q) {
+      var a = sma(C.c, q.fast), b = sma(C.c, q.slow), x = arr(a.length);
+      for (var i = 1; i < a.length; i++) if (ok(a[i]) && ok(b[i]) && ok(a[i - 1]) && ok(b[i - 1]) && ((a[i] > b[i] && a[i - 1] <= b[i - 1]) || (a[i] < b[i] && a[i - 1] >= b[i - 1]))) x[i] = a[i];   /* ta.cross */
+      return { fast: a, slow: b, x: x };
+    },
+    ribbon: function (C, q) { var o = {}; for (var j = 1; j <= 4; j++) o['m' + j] = maT(srcOf(C, q['c' + j]), q['l' + j], [1, 3, 4, 5, 6][q['t' + j]] || 1, C.v); return o; },
+    env: function (C, q) { var s = srcOf(C, q.src), m = q.exp ? ema(s, q.len) : sma(s, q.len); return { mid: m, up: m.map(function (x) { return ok(x) ? x * (1 + q.pct / 100) : N; }), lo: m.map(function (x) { return ok(x) ? x * (1 - q.pct / 100) : N; }) }; },
+    dc: function (C, q) { return donchian(C.h, C.l, q.len); },
+    kc: function (C, q) {
+      var s = srcOf(C, q.src), m = q.exp ? ema(s, q.len) : sma(s, q.len), t = tr(C.h, C.l, C.c), n = s.length;
+      var rg = q.bs === 1 ? t : q.bs === 0 ? rma(t, q.atr) : rma(map2(C.h, C.l, function (a, b) { return a - b; }), q.len), up = arr(n), lo = arr(n);
+      for (var i = 0; i < n; i++) if (ok(m[i]) && ok(rg[i])) { up[i] = m[i] + rg[i] * q.mult; lo[i] = m[i] - rg[i] * q.mult; }
+      return { up: up, mid: m, lo: lo };
+    },
+    ichi: function (C, q) { return ichimoku(C.h, C.l, C.c, q.conv, q.base, q.span); },
+    psar: function (C, q) { return { sar: psar(C.h, C.l, C.c, q.start, q.inc, q.max).sar }; },
+    st: function (C, q) {
+      var r = supertrend(C.h, C.l, C.c, q.len, q.mult), n = C.c.length, up = arr(n), dn = arr(n), mb = arr(n);
+      for (var i = 0; i < n; i++) { if (i) mb[i] = (C.o[i] + C.c[i]) / 2; if (ok(r.line[i])) { if (r.dir[i] < 0) up[i] = r.line[i]; else dn[i] = r.line[i]; } }
+      return { up: up, dn: dn, mb: mb, dir: r.dir };
+    },
+    vwap: vwapA,
+    alli: function (C, q) { var m2 = hl2(C.h, C.l); return { jaw: rma(m2, q.jaw), teeth: rma(m2, q.teeth), lips: rma(m2, q.lips) }; },
+    fract: function (C, q) { return fractals(C.h, C.l, q.n); },
+    ao: function (C) { return { v: aoOf(C) }; },
+    ac: function (C) { var a0 = aoOf(C); return { v: map2(a0, sma(a0, 5), function (a, b) { return a - b; }) }; },
+    uo: function (C, q) { return { v: uo(C.h, C.l, C.c, q.fast, q.mid, q.slow) }; },
+    ppo: function (C, q) { var s = srcOf(C, q.src), a = q.exp ? ema(s, q.fast) : sma(s, q.fast), b = q.exp ? ema(s, q.slow) : sma(s, q.slow); return { v: map2(a, b, function (x, y) { return y !== 0 ? (x - y) / y * 100 : N; }) }; },
+    tsi: function (C, q) { var ts = tsi(C.c, q.long, q.short); return { tsi: ts, signal: ema(ts, q.sig) }; },
+    trix: function (C, q) { var t3 = ema(ema(ema(C.c.map(Math.log), q.len), q.len), q.len); return { v: map2(t3, back(t3, 1), function (a, b) { return 10000 * (a - b); }) }; },
+    cmo: function (C, q) { return { v: cmo(srcOf(C, q.src), q.len) }; },
+    crsi: function (C, q) {
+      var r1 = rsi(C.c, q.rsi), r2 = rsi(streak(C.c), q.streak), r3 = prank(roc(C.c, 1), q.rank), cr = arr(C.c.length);
+      for (var i = 0; i < cr.length; i++) if (ok(r1[i]) && ok(r2[i]) && ok(r3[i])) cr[i] = (r1[i] + r2[i] + r3[i]) / 3;
+      return { v: cr };
+    },
+    fisher: function (C, q) { return fisher(C.h, C.l, q.len); },
+    rvgi: function (C, q) { var co = swma(map2(C.c, C.o, function (a, b) { return a - b; })), hl = swma(map2(C.h, C.l, function (a, b) { return a - b; })), rv = map2(sum(co, q.len), sum(hl, q.len), dv); return { rvi: rv, sig: swma(rv) }; },
+    kst: function (C, q) {
+      var sr = function (a, b) { return sma(roc(C.c, a), b); }, k1 = sr(q.r1, q.s1), k2 = sr(q.r2, q.s2), k3 = sr(q.r3, q.s3), k4 = sr(q.r4, q.s4), ks = arr(C.c.length);
+      for (var i = 0; i < ks.length; i++) if (ok(k1[i]) && ok(k2[i]) && ok(k3[i]) && ok(k4[i])) ks[i] = k1[i] + 2 * k2[i] + 3 * k3[i] + 4 * k4[i];
+      return { kst: ks, signal: sma(ks, q.sig) };
+    },
+    copp: function (C, q) { return { v: wma(map2(roc(C.c, q.long), roc(C.c, q.short), function (a, b) { return a + b; }), q.wma) }; },
+    dpo: function (C, q) { var bb2 = Math.floor(q.len / 2) + 1, m = sma(C.c, q.len); return { v: q.cen ? map2(back(C.c, bb2), m, function (a, b) { return a - b; }) : map2(C.c, back(m, bb2), function (a, b) { return a - b; }) }; },
+    aroon: function (C, q) { return aroon(C.h, C.l, q.len); },
+    vortex: function (C, q) { return vortex(C.h, C.l, C.c, q.len); },
+    chop: function (C, q) { return { v: chop(C.h, C.l, C.c, q.len) }; },
+    mass: function (C, q) { var sp = map2(C.h, C.l, function (a, b) { return a - b; }), e1 = ema(sp, 9), e2 = ema(e1, 9); return { v: sum(map2(e1, e2, function (a, b) { return b !== 0 ? a / b : N; }), q.len) }; },
+    bop: function (C) { return { v: C.c.map(function (x, i) { return C.h[i] !== C.l[i] ? (x - C.o[i]) / (C.h[i] - C.l[i]) : N; }) }; },
+    bbp: function (C, q) { var s = srcOf(C, q.src), m = sma(s, q.len), d = stdev(s, q.len); return { v: s.map(function (x, i) { return ok(m[i]) && ok(d[i]) && d[i] !== 0 ? (x - (m[i] - q.mult * d[i])) / (2 * q.mult * d[i]) : N; }) }; },
+    bbw: function (C, q) { var s = srcOf(C, q.src), m = sma(s, q.len), d = stdev(s, q.len), w = m.map(function (x, i) { return ok(x) && ok(d[i]) && x !== 0 ? 100 * 2 * q.mult * d[i] / x : N; }); return { v: w, hx: highest(w, q.hx), lc: lowest(w, q.lc) }; },
+    hv: function (C, q) {
+      var lr = arr(C.c.length); for (var i = 1; i < lr.length; i++) if (C.c[i - 1] > 0 && C.c[i] > 0) lr[i] = Math.log(C.c[i] / C.c[i - 1]);
+      var per = barSec(C.t) <= 86400 ? 1 : 7; return { v: stdev(lr, q.len).map(function (x) { return ok(x) ? 100 * x * Math.sqrt(365 / per) : N; }) };
+    },
+    rvi: function (C, q) { var r = rvix(C.c, q.len, q.ema); return smooth({ v: r }, r, q, C.v); },
+    cmf: function (C, q) { return { v: cmf(C.h, C.l, C.c, C.v, q.len) }; },
+    adl: function (C) { return { v: adLine(C.h, C.l, C.c, C.v) }; },
+    chosc: function (C, q) { var a = adLine(C.h, C.l, C.c, C.v); return { v: map2(ema(a, q.fast), ema(a, q.slow), function (x, y) { return x - y; }) }; },
+    efi: function (C, q) { var f = arr(C.c.length); for (var i = 1; i < f.length; i++) f[i] = (C.c[i] - C.c[i - 1]) * C.v[i]; return { v: ema(f, q.len) }; },
+    eom: function (C, q) { var m = hl2(C.h, C.l), e = arr(C.c.length); for (var i = 1; i < e.length; i++) if (C.v[i] !== 0) e[i] = q.div * (m[i] - m[i - 1]) * (C.h[i] - C.l[i]) / C.v[i]; return { v: sma(e, q.len) }; },
+    pvt: function (C) { var o = arr(C.c.length), a = 0; for (var i = 0; i < o.length; i++) { if (i && C.c[i - 1]) a += (C.c[i] - C.c[i - 1]) / C.c[i - 1] * C.v[i]; o[i] = a; } return { v: o }; },
+    vo: function (C, q) { return { v: map2(ema(C.v, q.short), ema(C.v, q.long), function (a, b) { return b !== 0 ? 100 * (a - b) / b : N; }) }; }
+  });
   var ORDER_OVER = ['sma', 'ema', 'wma', 'hma', 'dema', 'tema', 'vwma', 'smma', 'alma', 'lsma', 'mgd', 'macross', 'ribbon', 'bb', 'env', 'dc', 'kc', 'ichi', 'alli', 'psar', 'st', 'vwap', 'piv', 'fract', 'zz'];
   var ORDER_COM = ['sqz', 'wt', 'halft', 'ut', 'ce', 'ssl', 'alpha', 'qqe', 'nwe', 'vixfix', 'rf', 'hull', 'zlsma', 'tdi', 'stc', 'kdj', 'smi', 'vwapb', 'emacloud', 'gmma', 'srlux', 'atrts'];
   var ORDER_PROF = ['vpvr', 'vpsess', 'tpo', 'fpbar', 'vdelta', 'cvd'];

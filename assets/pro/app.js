@@ -869,7 +869,7 @@
     var m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)$/.exec(c || ''); if (!m) return ['#94a3b8', 100];
     return ['#' + [m[1], m[2], m[3]].map(function (v) { return ('0' + Math.min(255, +v).toString(16)).slice(-2); }).join(''), m[4] == null ? 100 : Math.round(Math.min(1, +m[4]) * 100)];
   }
-  function plotDef(D, j) { var pl = D.plots[j], k = pl[1], cs = colSplit(pl[2]), H = D.h4 || []; return { c: cs[0], a: cs[1], w: pl[3] > 0 ? +pl[3] : k === 'dots' ? 1 : D.kv && pl[0] === 'ma' ? 2 : D.tvb ? 1 : 1.5, d: 0, t: k, h: pl[4] ? 1 : 0, cu: H[0] || '#34d399', ca: H[1] || '#b2dfdb', cb: H[2] || '#ffcdd2', cd: H[3] || '#ff5a4d' }; }
+  function plotDef(D, j) { var pl = D.plots[j], k = pl[1], cs = colSplit(pl[2]), H = D.h4 || (D.h2 ? [D.h2[0], '', '', D.h2[1]] : []); return { c: cs[0], a: cs[1], w: pl[3] > 0 ? +pl[3] : k === 'dots' ? 1 : D.kv && pl[0] === 'ma' ? 2 : D.tvb ? 1 : 1.5, d: 0, t: k, h: pl[4] ? 1 : 0, cu: H[0] || '#34d399', ca: H[1] || '#b2dfdb', cb: H[2] || '#ffcdd2', cd: H[3] || '#ff5a4d' }; }
   function plotSt(x, D, j) { return Object.assign(plotDef(D, j), (x.st && x.st.pl && x.st.pl[D.plots[j][0]]) || {}); }
   function levelsOf(x, D) { return x.st && x.st.lv ? x.st.lv : D.lvls ? D.lvls.map(function (l) { return { v: l[0], c: l[1], a: l[2], w: 1, d: 2, h: 0, ax: 0 }; }) : (D.levels || []).map(function (v) { return { v: v, c: '#ffffff', a: 22, w: 1, d: 2, h: 0, ax: 0 }; }); }
   function bgOf(x, D) { return (x.st && x.st.bg) || D.bg0 || null; }
@@ -922,6 +922,45 @@
         sp.context.fillStyle = rgba(bg.c, bg.a / 100); sp.context.fillRect(0, Math.min(y0, y1), sp.mediaSize.width, Math.abs(y1 - y0));
       }); } }; } }]; } };
   }
+  /* TradingView's RSI gradient fills: between the line and 70 (30), from clear at 70 (30) to full colour at 100 (0);
+     and the «Bull» / «Bear» labels of its divergences */
+  function RsiFx(cell, rec) {
+    var self = this; this.cell = cell; this.rec = rec;
+    this.prim = { attached: function () { }, detached: function () { }, updateAllViews: function () { },
+      paneViews: function () { return [{ zOrder: function () { return 'bottom'; }, renderer: function () { return { draw: function (tg) { tg.useMediaCoordinateSpace(function (sp) { try { self.paint(sp.context, sp.mediaSize.width, false); } catch (e) { } }); } }; } },
+        { zOrder: function () { return 'top'; }, renderer: function () { return { draw: function (tg) { tg.useMediaCoordinateSpace(function (sp) { try { self.paint(sp.context, sp.mediaSize.width, true); } catch (e) { } }); } }; } }]; } };
+  }
+  RsiFx.prototype.paint = function (ctx, W, top) {
+    var rec = this.rec, D = rec.def, x = rec.x, v = rec.vals, cell = this.cell; if (!v || !v.v) return;
+    var ts = cell.chart.timeScale(), s = rec.list[0], n = cell.replay ? cell.replay.i + 1 : cell.bars.length, r = ts.getVisibleLogicalRange(); if (!r || !n) return;
+    var i0 = Math.max(0, Math.floor(r.from) - 2), i1 = Math.min(n - 1, Math.ceil(r.to) + 2), S = x.st || {};
+    if (!top) {
+      Object.keys(D.grad).forEach(function (k) {
+        var g = D.grad[k], G = S[k] || {}; if (G.h) return;
+        var yf = s.priceToCoordinate(g[0]), yb = s.priceToCoordinate(g[1]); if (yf == null || yb == null) return;
+        var path = new Path2D(), started = false, lastX = null;
+        for (var i = i0; i <= i1; i++) { var val = v.v[i]; if (!I.ok(val)) continue; var xx = ts.logicalToCoordinate(i), yy = s.priceToCoordinate(val); if (xx == null || yy == null) continue;
+          if (!started) { path.moveTo(xx, yb); started = true; } path.lineTo(xx, yy); lastX = xx; }
+        if (!started) return; path.lineTo(lastX, yb); path.closePath();
+        var c = G.c || g[2], gr = ctx.createLinearGradient(0, yf, 0, yb); gr.addColorStop(0, rgba(c, 1)); gr.addColorStop(1, rgba(c, 0));
+        ctx.save(); ctx.beginPath(); if (yf < yb) ctx.rect(0, -1e4, W, yb + 1e4); else ctx.rect(0, yb, W, 1e5); ctx.clip(); ctx.fillStyle = gr; ctx.fill(path); ctx.restore();
+      });
+      return;
+    }
+    if (!x.p.div || !v._div) return;
+    ctx.font = '11px -apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, Ubuntu, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    [['bu', 'dbu', 'Bull', 1], ['be', 'dbe', 'Bear', -1]].forEach(function (o) {
+      var j = rec.keys.indexOf(o[1]), PQ = plotSt(x, D, j); if (PQ.h) return;
+      v._div[o[0]].forEach(function (i) {
+        if (i < i0 || i > i1) return; var xx = ts.logicalToCoordinate(i), yy = s.priceToCoordinate(v.v[i]); if (xx == null || yy == null) return;
+        var tw = ctx.measureText(o[2]).width + 10, bh = 16, by = o[3] > 0 ? yy + 5 : yy - 5 - bh;
+        ctx.fillStyle = rgba(PQ.c, PQ.a / 100); ctx.beginPath();
+        if (o[3] > 0) { ctx.moveTo(xx, yy); ctx.lineTo(xx + 5, by); ctx.lineTo(xx - 5, by); } else { ctx.moveTo(xx, yy); ctx.lineTo(xx + 5, by + bh); ctx.lineTo(xx - 5, by + bh); }
+        ctx.closePath(); ctx.fill(); ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(xx - tw / 2, by, tw, bh, 3); else ctx.rect(xx - tw / 2, by, tw, bh); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.fillText(o[2], xx, by + bh / 2 + 0.5);
+      });
+    });
+  };
   Cell.prototype.clearInds = function () {
     var ch = this.chart;
     Object.keys(this.series).forEach(function (u) { if (this.series[u].destroy) this.series[u].destroy(); (this.series[u].list || []).forEach(function (s) { try { ch.removeSeries(s); } catch (e) { } }); if (this.series[u].band) { try { this.series[u].band.detach(); } catch (e) { } } if (this.series[u].segs) this.series[u].segs.detach(); }, this);
@@ -975,6 +1014,7 @@
       if (D.segs && list[0]) { rec.segs = new Segs(self, rec); list[0].attachPrimitive(rec.segs.prim); }
       if (pi && list[0]) {
         var BG = bgOf(x, D); if (BG && BG.on) { try { list[0].attachPrimitive(new LevelBg(rec).prim); } catch (e) { } }
+        if (D.grad) { try { list[0].attachPrimitive(new RsiFx(self, rec).prim); } catch (e) { } }
         var dp = ST.prec != null ? ST.prec : D.fmt === 'price' ? self.prec() : 2;
         panes.push({ pn: x.id, series: list[0], pi: (function (k) { return function () { return k; }; })(pi), fmt: D.fmt === 'vol' ? function (v) { return P.fmtVol ? P.fmtVol(v) : String(Math.round(v)); } : (function (n) { return function (v) { return (+v).toFixed(n); }; })(dp) });
       }
@@ -1062,20 +1102,23 @@
         var s = rec.list[j], arr = v[key]; if (!arr) return;
         var shift = 0;
         if (id === 'ichi') { var dsp = (x.p.disp || 26) - 1; if (key === 'spanA' || key === 'spanB') shift = dsp; if (key === 'lag') shift = -dsp; }
-        if (rec.def.shift && rec.def.shift[key]) shift = +x.p[rec.def.shift[key]] || 0;      /* e.g. the Alligator's lines are drawn ahead */
+        if (rec.def.shift && rec.def.shift[key]) { var SK = rec.def.shift[key]; shift = typeof SK === 'function' ? SK(x.p) : +x.p[SK] || 0; }      /* e.g. the Alligator's lines are drawn ahead */
         var color = null;
-        if (v.col && v.col[key]) { var ca = v.col[key]; color = function (i) { return ca[i] || null; }; }
+        if (v.col && v.col[key] && rec.def.sparse && rec.def.sparse[key]) { var cz = v.col[key], PZ = plotSt(x, rec.def, j), cOn = rgba(PZ.c, PZ.a / 100); color = function (i) { return cz[i] === 1 ? cOn : 'rgba(0,0,0,0)'; }; }
+        else if (v.col && v.col[key]) { var ca = v.col[key]; color = function (i) { return ca[i] || null; }; }
         else if (rec.def.plots[j][1] === 'hist') color = function (i) {
           var HQ = plotSt(x, rec.def, j);
           if (id === 'ksc') return ['rgba(21,101,192,.85)', 'rgba(0,188,212,.75)', 'rgba(0,200,83,.85)', 'rgba(255,140,0,.85)', 'rgba(255,0,0,.85)'][v.ph[i]] || 'rgba(128,128,128,.4)';
           if (id === 'vol') { var b = D[i] || bars[i]; return b && b.c >= b.o ? rgba(HQ.cu, 0.42) : rgba(HQ.cd, 0.42); }
           var val = arr[i], pv = arr[i - 1];
+          if (rec.def.h2) return rgba(pv != null && val - pv <= 0 ? HQ.cd : HQ.cu, HQ.a / 100);   /* TradingView: falling bars red, rising green */
           if (rec.def.h4) return rgba(val >= 0 ? (pv != null && pv < val ? HQ.cu : HQ.ca) : (pv != null && pv < val ? HQ.cb : HQ.cd), HQ.a / 100);   /* TradingView's four histogram colours */
           return val >= 0 ? rgba(HQ.cu, pv != null && val < pv ? 0.45 : 0.85) : rgba(HQ.cd, pv != null && val > pv ? 0.45 : 0.85);
         };
         if (rec.def.breaks) color = function (i) { var a = arr[i], b = arr[i + 1]; return I.ok(a) && I.ok(b) && a !== b ? 'rgba(0,0,0,0)' : null; };   /* LW colours a segment by its first point */
         function tAt(i) { var k = i + shift; if (k < n) return k >= 0 ? bars[k].t : null; return bars[n - 1].t + (k - n + 1) * sec; }
-        function pt(i) { var tt = tAt(i), val = arr[i]; if (tt == null) return null; if (!I.ok(val)) return { time: tt }; var o = { time: tt, value: val }; if (color) { var cl = color(i); if (cl) o.color = cl; } return o; }
+        var SP = rec.def.sparse && rec.def.sparse[key];
+        function pt(i) { var tt = tAt(i), val = arr[i]; if (tt == null) return null; if (!I.ok(val)) return SP ? null : { time: tt }; var o = { time: tt, value: val }; if (color) { var cl = color(i); if (cl) o.color = cl; } return o; }
         if (full || shift || isNew) {
           var out = [], seen = {};
           for (var i = 0; i < n; i++) { var q = pt(i); if (q && !seen[q.time]) { seen[q.time] = 1; out.push(q); } }
@@ -1083,6 +1126,7 @@
         } else { var q2 = pt(n - 1); if (q2 && q2.value != null) { try { s.update(q2); } catch (e) { } } }
       });
       if (rec.band) rec.band.vals = v;
+      rec.vals = v;
       if (rec.segs) rec.segs.vals = v;
       if (rec.kv) { rec.kv.vals = v; rec.kv.req(); }
     });
@@ -1198,7 +1242,7 @@
       else if (D && rec && v && !x.off) {
         var n = (self.replay ? self.replay.i + 1 : self.bars.length), i = idx == null ? n - 1 : idx;
         if (D.leg) vals = D.leg.map(function (k) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val)) return ''; var col = k === 'v' ? I.kvolRgba(v.base[i], 1) : (v.col[k] && v.col[k][i]) || '#9ca3af'; return '<b style="color:' + col + '">' + P.fmtV(val) + '</b>'; }).join(' ');
-        else vals = rec.keys.map(function (k, q) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val)) return ''; var PQ = D.tvb ? plotSt(x, D, q) : null; if (PQ && PQ.h) return ''; var col = PQ && D.plots[q][1] !== 'hist' ? PQ.c : D.plots[q][2] || '#9ca3af'; return '<b style="color:' + col + '">' + (x.id === 'vol' && k === 'vol' ? P.fmtV(val) : Math.abs(val) >= 1000 || D.pane !== true ? self.fmt(val) : val.toFixed(2)) + '</b>'; }).join(' ');
+        else vals = rec.keys.map(function (k, q) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val) || (D.sparse && D.sparse[k])) return ''; var PQ = D.tvb ? plotSt(x, D, q) : null; if (PQ && PQ.h) return ''; var col = PQ && D.plots[q][1] !== 'hist' ? PQ.c : D.plots[q][2] || '#9ca3af'; return '<b style="color:' + col + '">' + (x.id === 'vol' && k === 'vol' ? P.fmtV(val) : Math.abs(val) >= 1000 || D.pane !== true ? self.fmt(val) : val.toFixed(2)) + '</b>'; }).join(' ');
       }
       if (!st.look.iVals || (x.st && x.st.sv === 0)) vals = ''; if (!st.look.iTitle) name = '';
       VALS.push(vals); SIG.push(x.u + '|' + (x.off ? 1 : 0) + '|' + name);
@@ -1338,9 +1382,17 @@
     var v = this.vals, rec = this.rec, D = rec.def, cell = this.cell; if (!v) return;
     var ts = cell.chart.timeScale(), s = rec.list[0], n = cell.replay ? cell.replay.i + 1 : cell.bars.length;
     var r = ts.getVisibleLogicalRange(); if (!r || !n) return;
-    var A, B, shift = 0;
-    if (D.cloud) { A = v.spanA; B = v.spanB; shift = (rec.x.p.disp || 26) - 1; } else { A = v[D.band[0]]; B = v[D.band[1]]; }
-    if (!A || !B) return;
+    var SH = function (k) { var q = D.shift && D.shift[k]; return !q ? 0 : typeof q === 'function' ? q(rec.x.p) : +rec.x.p[q] || 0; };      /* a band moves with its lines' offset */
+    if (!D.cloud && D.bands) { var F0 = rec.x.st && rec.x.st.fill, all = [[D.band[0], D.band[1], F0 && F0.c ? rgba(F0.c, F0.a / 100) : D.band[2], F0 && F0.h]].concat(D.bands.map(function (b) { return [b[0], b[1], b[2], b[3] && !rec.x.p[b[3]]]; }));
+      var self2 = this; all.forEach(function (b) { if (!b[3] && !(D.plotIf && D.plotIf[b[0]] && !D.plotIf[b[0]](rec.x.p))) self2.paintOne(ctx, v[b[0]], v[b[1]], SH(b[0]), b[2], null); }); return; }
+    if (!D.cloud && D.plotIf && D.plotIf[D.band[0]] && !D.plotIf[D.band[0]](rec.x.p)) return;
+    var F = rec.x.st && rec.x.st.fill; if (F && F.h) return;
+    if (D.cloud) this.paintOne(ctx, v.spanA, v.spanB, (rec.x.p.disp || 26) - 1, F && F.c ? rgba(F.c, F.a / 100) : D.cloudc ? D.cloudc[0] : 'rgba(52,211,153,.14)', D.cloudc ? D.cloudc[1] : 'rgba(255,90,77,.14)');
+    else this.paintOne(ctx, v[D.band[0]], v[D.band[1]], SH(D.band[0]), F && F.c ? rgba(F.c, F.a / 100) : D.band[2], null);
+  };
+  Band.prototype.paintOne = function (ctx, A, B, shift, cu, cd) {
+    var rec = this.rec, cell = this.cell, ts = cell.chart.timeScale(), s = rec.list[0], n = cell.replay ? cell.replay.i + 1 : cell.bars.length;
+    var r = ts.getVisibleLogicalRange(); if (!r || !n || !A || !B) return;
     var i0 = Math.max(1, Math.floor(r.from) - shift - 2), i1 = Math.min(n - 1, Math.ceil(r.to) - shift + 2), prev = null;
     var paths = { u: new Path2D(), d: new Path2D() }, used = { u: false, d: false };
     for (var i = i0 - 1; i <= i1; i++) {
@@ -1350,14 +1402,13 @@
         if (x != null && ya != null && yb != null) pt = { x: x, a: ya, b: yb, up: A[i] >= B[i] };
       }
       if (pt && prev) {
-        var k = !D.cloud || pt.up ? 'u' : 'd', P2 = paths[k];
+        var k = !cd || pt.up ? 'u' : 'd', P2 = paths[k];
         P2.moveTo(prev.x, prev.a); P2.lineTo(pt.x, pt.a); P2.lineTo(pt.x, pt.b); P2.lineTo(prev.x, prev.b); P2.closePath(); used[k] = true;
       }
       prev = pt;
     }
-    var F = rec.x.st && rec.x.st.fill; if (F && F.h) return;
-    if (used.u) { ctx.fillStyle = F && F.c ? rgba(F.c, F.a / 100) : D.cloud ? 'rgba(52,211,153,.14)' : D.band[2]; ctx.fill(paths.u); }
-    if (used.d) { ctx.fillStyle = 'rgba(255,90,77,.14)'; ctx.fill(paths.d); }
+    if (used.u) { ctx.fillStyle = cu; ctx.fill(paths.u); }
+    if (used.d && cd) { ctx.fillStyle = cd; ctx.fill(paths.d); }
   };
 
   /* ---- trend lines that an indicator drew (our indicators, ours.js): each from point a to point b, by time and price,
@@ -1946,7 +1997,17 @@
   var TVPN = { 'rsi.v': 'RSI', 'rsi.ma': 'RSI-based MA', bu: 'Upper Bollinger Band', bl: 'Lower Bollinger Band', 'macd.hist': 'Histogram', 'macd.macd': 'MACD', 'macd.signal': 'Signal',
     'stoch.k': '%K', 'stoch.d': '%D', 'srsi.k': 'K', 'srsi.d': 'D', 'bb.mid': 'Basis', 'bb.up': 'Upper', 'bb.lo': 'Lower', 'sma.v': 'MA', 'ema.v': 'EMA', 'sma.ma': 'Smoothing Line', 'ema.ma': 'Smoothing Line',
     'atr.v': 'ATR', 'cci.v': 'CCI', 'cci.ma': 'Smoothing Line', 'mfi.v': 'MF', 'willr.v': '%R', 'adx.adx': 'ADX', 'adx.pdi': '+DI', 'adx.mdi': '-DI', 'obv.v': 'OnBalanceVolume', 'obv.ma': 'OBV-based MA',
-    'roc.v': 'ROC', 'mom.v': 'Mom' };
+    'roc.v': 'ROC', 'mom.v': 'Mom', 'rsi.dbu': 'Regular Bullish', 'rsi.dbe': 'Regular Bearish',
+    'wma.v': 'WMA', 'hma.v': 'HMA', 'dema.v': 'DEMA', 'tema.v': 'TEMA', 'vwma.v': 'VWMA', 'smma.v': 'SMMA', 'alma.v': 'ALMA', 'lsma.v': 'LSMA', 'mgd.v': 'McGinley Dynamic',
+    'macross.fast': 'Short MA', 'macross.slow': 'Long MA', 'macross.x': 'Cross', 'ribbon.m1': 'MA №1', 'ribbon.m2': 'MA №2', 'ribbon.m3': 'MA №3', 'ribbon.m4': 'MA №4',
+    'env.mid': 'Basis', 'env.up': 'Upper', 'env.lo': 'Lower', 'dc.mid': 'Basis', 'dc.up': 'Upper', 'dc.lo': 'Lower', 'kc.up': 'Upper', 'kc.mid': 'Basis', 'kc.lo': 'Lower',
+    'ichi.conv': 'Conversion Line', 'ichi.base': 'Base Line', 'ichi.lag': 'Lagging Span', 'ichi.spanA': 'Leading Span A', 'ichi.spanB': 'Leading Span B', 'psar.sar': 'ParabolicSAR',
+    'st.up': 'Up Trend', 'st.dn': 'Down Trend', 'vwap.v': 'VWAP', 'vwap.u1': 'Upper Band #1', 'vwap.l1': 'Lower Band #1', 'vwap.u2': 'Upper Band #2', 'vwap.l2': 'Lower Band #2', 'vwap.u3': 'Upper Band #3', 'vwap.l3': 'Lower Band #3',
+    'alli.jaw': 'Jaw', 'alli.teeth': 'Teeth', 'alli.lips': 'Lips', 'fract.up': 'Up fractals', 'fract.dn': 'Down fractals', 'ao.v': 'AO', 'ac.v': 'AC', 'uo.v': 'UO', 'ppo.v': 'OSC',
+    'tsi.tsi': 'True Strength Index', 'tsi.signal': 'Signal', 'trix.v': 'TRIX', 'cmo.v': 'Chande MO', 'crsi.v': 'CRSI', 'fisher.fish': 'Fisher', 'fisher.trig': 'Trigger', 'rvgi.rvi': 'RVGI', 'rvgi.sig': 'Signal',
+    'kst.kst': 'KST', 'kst.signal': 'Signal', 'copp.v': 'Coppock Curve', 'dpo.v': 'Detrended Price Oscillator', 'aroon.up': 'Aroon Up', 'aroon.dn': 'Aroon Down', 'vortex.vip': 'VI +', 'vortex.vim': 'VI -',
+    'chop.v': 'CHOP', 'mass.v': 'Mass Index', 'bop.v': 'BOP', 'bbp.v': 'Bollinger Bands %B', 'bbw.v': 'Bollinger BandWidth', 'bbw.hx': 'Highest Expansion', 'bbw.lc': 'Lowest Contraction', 'hv.v': 'HV',
+    'rvi.v': 'RVI', 'rvi.ma': 'RVI-based MA', 'cmf.v': 'MF', 'adl.v': 'Accumulation/Distribution', 'chosc.v': 'Chaikin Oscillator', 'efi.v': 'Elder Force Index', 'eom.v': 'EOM', 'pvt.v': 'PVT', 'vo.v': 'Volume Osc' };
   function tvVal(D, k, v) { var u = null; D.tv.forEach(function (q) { if (q[0] === k) u = q; }); if (!u || v == null) return v; return u[1] === 'src' ? TVSRC[v] || 'close' : u[1] === 's' ? u[3][v] : u[1] === 'b' ? (v ? 'on' : 'off') : v; }
   function TL(s) { var k = 'tv_' + String(s).replace(/[^a-z0-9%+]+/gi, '_'), r = T(k); return r === k ? s : r; }
   function tvInputs(cell, x, D, after) {
@@ -2089,6 +2150,11 @@
       function putBg(k, v) { S.bg = S.bg || Object.assign({}, D.bg0 || { on: 0, c: '#7e57c2', a: 10 }); S.bg[k] = v; commit(); }
       br.appendChild(chk(bg.on, function (v) { putBg('on', v ? 1 : 0); }, T('is_show'))); br.appendChild(bn); br.appendChild(col(bg.c, function (v) { putBg('c', v); })); br.appendChild(rng(bg.a, function (v) { putBg('a', v); })); f.appendChild(br);
     }
+    if (D.grad) Object.keys(D.grad).forEach(function (k) {
+      var g = D.grad[k], G = S[k] || {}, gr = h('<div class="pm-sr"></div>'), gn = h('<b></b>'); gn.textContent = TL(g[3]); gn.dir = 'ltr';
+      function putG(q, val) { S[k] = Object.assign({}, S[k] || {}); S[k][q] = val; commit(); }
+      gr.appendChild(chk(!G.h, function (val) { putG('h', val ? 0 : 1); }, T('is_show'))); gr.appendChild(gn); gr.appendChild(col(G.c || g[2], function (val) { putG('c', val); })); f.appendChild(gr);
+    });
     if ((D.band || D.cloud) && !(D.band && D.plotIf && D.plotIf[D.band[0]] && !D.plotIf[D.band[0]](x.p))) {
       var F = S.fill || {}, bc = colSplit(D.band ? D.band[2] : 'rgba(52,211,153,.14)'), fr = h('<div class="pm-sr"></div>'), fn = h('<b></b>'); fn.textContent = T('is_fill');
       function putF(k, v) { S.fill = S.fill || { h: 0, c: bc[0], a: bc[1] }; S.fill[k] = v; commit(); }
