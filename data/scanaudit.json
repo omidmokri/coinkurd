@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T18:25:35.292200+00:00",
+ "updated_at": "2026-12-12T18:50:21.435195+00:00",
  "window": [
   "2026-09-27T20:00:00+00:00",
   "2026-12-11T18:00:00+00:00"
@@ -12,24 +12,24 @@
  "method": "signed 24h move after findings vs the same coins/directions shifted together by every k hours (exact circular-shift test)",
  "patterns": {
   "volume_spike": {
-   "n": 1556,
-   "obs": -0.13,
+   "n": 1553,
+   "obs": -0.14,
    "win": 47.5,
    "mid": 0.04,
    "lo": -0.52,
    "hi": 0.69,
-   "p": 0.5648,
+   "p": 0.5631,
    "shifts": 1751,
    "verdict": "no_edge"
   },
   "_all": {
-   "n": 6477,
+   "n": 6465,
    "obs": 0.17,
    "win": 49.7,
    "mid": -0.0,
    "lo": -0.47,
    "hi": 0.27,
-   "p": 0.2284,
+   "p": 0.2296,
    "shifts": 1751,
    "verdict": "no_edge"
   },
@@ -45,12 +45,12 @@
    "verdict": "no_edge"
   },
   "breakdown": {
-   "n": 830,
-   "obs": -0.15,
-   "win": 47.6,
+   "n": 826,
+   "obs": -0.16,
+   "win": 47.5,
    "mid": 0.71,
-   "lo": -0.67,
-   "hi": 2.13,
+   "lo": -0.65,
+   "hi": 2.14,
    "p": 0.2387,
    "shifts": 1751,
    "verdict": "no_edge"
@@ -89,35 +89,35 @@
    "verdict": "better"
   },
   "ema_death_cross": {
-   "n": 602,
-   "obs": 0.52,
-   "win": 55.1,
+   "n": 599,
+   "obs": 0.51,
+   "win": 54.9,
    "mid": 0.64,
-   "lo": -0.71,
-   "hi": 1.97,
-   "p": 0.8424,
+   "lo": -0.7,
+   "hi": 1.98,
+   "p": 0.8212,
    "shifts": 1751,
    "verdict": "no_edge"
   },
   "bear_divergence": {
-   "n": 441,
-   "obs": 1.18,
-   "win": 62.1,
-   "mid": 0.7,
-   "lo": -0.68,
-   "hi": 1.65,
-   "p": 0.3113,
+   "n": 440,
+   "obs": 1.19,
+   "win": 62.3,
+   "mid": 0.69,
+   "lo": -0.67,
+   "hi": 1.66,
+   "p": 0.2993,
    "shifts": 1751,
    "verdict": "no_edge"
   },
   "rsi_oversold": {
-   "n": 838,
-   "obs": 1.55,
+   "n": 837,
+   "obs": 1.54,
    "win": 56.2,
-   "mid": -0.74,
-   "lo": -2.48,
+   "mid": -0.73,
+   "lo": -2.49,
    "hi": 0.7,
-   "p": 0.0114,
+   "p": 0.012,
    "shifts": 1751,
    "verdict": "better"
   }
