@@ -656,6 +656,94 @@
       leg: ['v', 'ma', 'hl', 'ul'], lastv: ['sv', 'ma'] }
   };
   DEF.atr.fmt = 'price'; DEF.macd.fmt = 'price'; DEF.obv.fmt = 'vol';
+  /* ---- TradingView's own built-in indicators, as TradingView ships them (2026-12-12): the same inputs, in the same
+     order and groups, the same defaults, plot colours, bands, band colours and background fills, and the same legend.
+     tv lists the Inputs tab: [key, kind, label, options]; kind n number, b on/off, s list (the index is stored), src a
+     source; ['g', label] opens a group. plotIf says when a plot is drawn at all (TradingView hides it with its input). */
+  var MAT = ['None', 'SMA', 'SMA + Bollinger Bands', 'EMA', 'SMMA (RMA)', 'WMA', 'VWMA'], SRCX = ['close', 'open', 'high', 'low', 'hl2', 'hlc3', 'ohlc4', 'hlcc4'];
+  var GRAY = '#787b86', HLV = function (a, b, c) { return [[a, GRAY, 100], [b, GRAY, 50], [c, GRAY, 100]]; };
+  var SMOOTH = [['g', 'Smoothing'], ['ma', 's', 'Type', MAT], ['mlen', 'n', 'Length'], ['bbm', 'n', 'BB StdDev']];
+  var SMB = { ma: [0, 6], mlen: [1, 5000], bbm: [0.001, 50, 1], src: [0, 7], off: [-500, 500] };
+  var SMPL = [['ma', 'line', '#fdd835'], ['bu', 'line', '#4caf50'], ['bl', 'line', '#4caf50']], SMIF = { ma: function (p) { return p.ma > 0; }, bu: function (p) { return p.ma === 2; }, bl: function (p) { return p.ma === 2; } };
+  function tvd(id, o) { var D = DEF[id] || {}; Object.keys(o).forEach(function (k) { D[k] = o[k]; }); D.tvb = 1; DEF[id] = D; }
+  tvd('rsi', { pane: true, p: { len: 14, src: 0, ma: 1, mlen: 14, bbm: 2 }, b: SMB, nameKeys: ['len', 'src'],
+    tv: [['g', 'RSI Settings'], ['len', 'n', 'RSI Length'], ['src', 'src', 'Source']].concat(SMOOTH),
+    plots: [['v', 'line', '#7e57c2']].concat(SMPL), plotIf: SMIF, band: ['bu', 'bl', 'rgba(76,175,80,.1)'], lvls: HLV(70, 50, 30), bg0: { on: 1, c: '#7e57c2', a: 10 }, levels: [70, 50, 30], range: null });
+  tvd('macd', { pane: true, fmt: 'price', p: { fast: 12, slow: 26, src: 0, sig: 9, otype: 1, stype: 1 }, b: { fast: [1, 5000], slow: [1, 5000], sig: [1, 50], src: [0, 7], otype: [0, 1], stype: [0, 1] }, nameKeys: ['fast', 'slow', 'src'],
+    tv: [['fast', 'n', 'Fast Length'], ['slow', 'n', 'Slow Length'], ['src', 'src', 'Source'], ['sig', 'n', 'Signal Smoothing'], ['otype', 's', 'Oscillator MA Type', ['SMA', 'EMA']], ['stype', 's', 'Signal Line MA Type', ['SMA', 'EMA']]],
+    plots: [['hist', 'hist', ''], ['macd', 'line', '#2962ff'], ['signal', 'line', '#ff6d00']], h4: ['#26a69a', '#b2dfdb', '#ffcdd2', '#ff5252'], lvls: [[0, GRAY, 50]], levels: [0] });
+  tvd('stoch', { pane: true, p: { len: 14, k: 1, d: 3 }, b: { len: [1, 5000], k: [1, 5000], d: [1, 5000] }, nameKeys: ['len', 'k', 'd'],
+    tv: [['len', 'n', '%K Length'], ['k', 'n', '%K Smoothing'], ['d', 'n', '%D Smoothing']],
+    plots: [['k', 'line', '#2962ff'], ['d', 'line', '#ff6d00']], lvls: HLV(80, 50, 20), bg0: { on: 1, c: '#2196f3', a: 10 }, levels: [80, 50, 20] });
+  tvd('srsi', { pane: true, p: { k: 3, d: 3, rsi: 14, len: 14, src: 0 }, b: { k: [1, 5000], d: [1, 5000], rsi: [1, 5000], len: [1, 5000], src: [0, 7] }, nameKeys: ['k', 'd', 'rsi', 'len', 'src'],
+    tv: [['k', 'n', 'K'], ['d', 'n', 'D'], ['rsi', 'n', 'RSI Length'], ['len', 'n', 'Stochastic Length'], ['src', 'src', 'RSI Source']],
+    plots: [['k', 'line', '#2962ff'], ['d', 'line', '#ff6d00']], lvls: HLV(80, 50, 20), bg0: { on: 1, c: '#2196f3', a: 10 }, levels: [80, 50, 20] });
+  tvd('bb', { p: { len: 20, bt: 0, src: 0, mult: 2, off: 0 }, b: { len: [1, 5000], bt: [0, 4], src: [0, 7], mult: [0.001, 50, 1], off: [-500, 500] }, nameKeys: ['len', 'bt', 'src', 'mult', 'off'],
+    tv: [['len', 'n', 'Length'], ['bt', 's', 'Basis MA Type', ['SMA', 'EMA', 'SMMA (RMA)', 'WMA', 'VWMA']], ['src', 'src', 'Source'], ['mult', 'n', 'StdDev'], ['off', 'n', 'Offset']],
+    plots: [['mid', 'line', '#2962ff'], ['up', 'line', '#f23645'], ['lo', 'line', '#089981']], band: ['up', 'lo', 'rgba(33,150,243,.05)'], shift: { mid: 'off', up: 'off', lo: 'off' } });
+  ['sma', 'ema'].forEach(function (id) {
+    tvd(id, { p: { len: 9, src: 0, off: 0, ma: 0, mlen: 5, bbm: 2 }, b: SMB, nameKeys: ['len', 'src', 'off'],
+      tv: [['len', 'n', 'Length'], ['src', 'src', 'Source'], ['off', 'n', 'Offset'], ['g', 'Smoothing'], ['ma', 's', 'Method', MAT], ['mlen', 'n', 'Length'], ['bbm', 'n', 'BB StdDev']],
+      plots: [['v', 'line', '#2962ff'], ['ma', 'line', '#f37f20'], ['bu', 'line', '#4caf50'], ['bl', 'line', '#4caf50']], plotIf: SMIF, band: ['bu', 'bl', 'rgba(76,175,80,.1)'], shift: { v: 'off' } });
+  });
+  tvd('atr', { pane: true, fmt: 'price', p: { len: 14, sm: 0 }, b: { len: [1, 5000], sm: [0, 3] }, nameKeys: ['len', 'sm'],
+    tv: [['len', 'n', 'Length'], ['sm', 's', 'Smoothing', ['RMA', 'SMA', 'EMA', 'WMA']]], plots: [['v', 'line', '#b71c1c']] });
+  tvd('cci', { pane: true, p: { len: 20, src: 5, cm: 0, mlen: 5 }, b: { len: [1, 5000], src: [0, 7], cm: [0, 4], mlen: [1, 100] }, nameKeys: ['len', 'src'],
+    tv: [['len', 'n', 'Length'], ['src', 'src', 'Source'], ['g', 'Smoothing'], ['cm', 's', 'Method', ['SMA', 'EMA', 'SMMA (RMA)', 'WMA', 'VWMA']], ['mlen', 'n', 'Length']],
+    plots: [['v', 'line', '#2962ff'], ['ma', 'line', '#f37f20', 0, 1]], lvls: [[100, GRAY, 100], [0, GRAY, 50], [-100, GRAY, 100]], bg0: { on: 1, c: '#2196f3', a: 10 }, levels: [100, 0, -100] });
+  tvd('mfi', { pane: true, p: { len: 14 }, b: { len: [1, 2000] }, nameKeys: ['len'], tv: [['len', 'n', 'Length']],
+    plots: [['v', 'line', '#7e57c2']], lvls: HLV(80, 50, 20), bg0: { on: 1, c: '#7e57c2', a: 10 }, levels: [80, 50, 20] });
+  tvd('willr', { pane: true, p: { len: 14, src: 0 }, b: { len: [1, 5000], src: [0, 7] }, nameKeys: ['len', 'src'], tv: [['len', 'n', 'Length'], ['src', 'src', 'Source']],
+    plots: [['v', 'line', '#7e57c2']], lvls: HLV(-20, -50, -80), bg0: { on: 1, c: '#7e57c2', a: 10 }, levels: [-20, -50, -80] });
+  tvd('adx', { pane: true, p: { smooth: 14, len: 14 }, b: { smooth: [1, 50], len: [1, 5000] }, nameKeys: ['smooth', 'len'], tv: [['smooth', 'n', 'ADX Smoothing'], ['len', 'n', 'DI Length']],
+    plots: [['adx', 'line', '#f50057'], ['pdi', 'line', '#2962ff'], ['mdi', 'line', '#ff6d00']], levels: [], lvls: [] });
+  tvd('obv', { pane: true, fmt: 'vol', p: { ma: 0, mlen: 14, bbm: 2 }, b: SMB, nameKeys: [], tv: SMOOTH,
+    plots: [['v', 'line', '#2962ff']].concat(SMPL), plotIf: SMIF, band: ['bu', 'bl', 'rgba(76,175,80,.1)'] });
+  tvd('roc', { pane: true, p: { len: 9, src: 0 }, b: { len: [1, 5000], src: [0, 7] }, nameKeys: ['len', 'src'], tv: [['len', 'n', 'Length'], ['src', 'src', 'Source']],
+    plots: [['v', 'line', '#2962ff']], lvls: [[0, GRAY, 100]], levels: [0] });
+  tvd('mom', { pane: true, fmt: 'price', p: { len: 10, src: 0 }, b: { len: [1, 5000], src: [0, 7] }, nameKeys: ['len', 'src'], tv: [['len', 'n', 'Length'], ['src', 'src', 'Source']],
+    plots: [['v', 'line', '#2962ff']], levels: [], lvls: [] });
+  /* the same arithmetic as the Pine scripts: ma() of the Smoothing group, ta.stdev for the bands */
+  function srcOf(C, k) {
+    var c = C.c, n = c.length, o = new Array(n), i; k = SRCX[k] || 'close'; if (k === 'close') return c;
+    for (i = 0; i < n; i++) o[i] = k === 'open' ? C.o[i] : k === 'high' ? C.h[i] : k === 'low' ? C.l[i] : k === 'hl2' ? (C.h[i] + C.l[i]) / 2 : k === 'hlc3' ? (C.h[i] + C.l[i] + c[i]) / 3 : k === 'ohlc4' ? (C.o[i] + C.h[i] + C.l[i] + c[i]) / 4 : (C.h[i] + C.l[i] + 2 * c[i]) / 4;
+    return o;
+  }
+  function maT(x, n, t, v) { return t === 3 ? ema(x, n) : t === 4 ? rma(x, n) : t === 5 ? wma(x, n) : t === 6 ? vwma(x, v, n) : sma(x, n); }   /* t: index in MAT */
+  function smooth(o, base, q, v) {
+    var n = base.length; o.ma = arr(n); o.bu = arr(n); o.bl = arr(n); if (!(q.ma > 0)) return o;
+    o.ma = maT(base, q.mlen, q.ma, v);
+    if (q.ma === 2) { var sd = stdev(base, q.mlen); for (var i = 0; i < n; i++) if (ok(o.ma[i]) && ok(sd[i])) { o.bu[i] = o.ma[i] + sd[i] * q.bbm; o.bl[i] = o.ma[i] - sd[i] * q.bbm; } }
+    return o;
+  }
+  var TVC = {
+    rsi: function (C, q) { var r = rsi(srcOf(C, q.src), q.len); return smooth({ v: r }, r, q, C.v); },
+    macd: function (C, q) {
+      var s = srcOf(C, q.src), f = q.otype ? ema(s, q.fast) : sma(s, q.fast), sl = q.otype ? ema(s, q.slow) : sma(s, q.slow), m = map2(f, sl, function (a, b) { return a - b; });
+      var sg = q.stype ? ema(m, q.sig) : sma(m, q.sig); return { macd: m, signal: sg, hist: map2(m, sg, function (a, b) { return a - b; }) };
+    },
+    stoch: function (C, q) { return stoch(C.h, C.l, C.c, q.len, q.k, q.d); },
+    srsi: function (C, q) { return stochRsi(srcOf(C, q.src), q.rsi, q.len, q.k, q.d); },
+    bb: function (C, q) {
+      var s = srcOf(C, q.src), m = maT(s, q.len, [1, 3, 4, 5, 6][q.bt] || 1, C.v), d = stdev(s, q.len), up = arr(s.length), lo = arr(s.length);
+      for (var i = 0; i < s.length; i++) if (ok(m[i]) && ok(d[i])) { up[i] = m[i] + q.mult * d[i]; lo[i] = m[i] - q.mult * d[i]; }
+      return { mid: m, up: up, lo: lo };
+    },
+    sma: function (C, q) { var v = sma(srcOf(C, q.src), q.len); return smooth({ v: v }, v, q, C.v); },
+    ema: function (C, q) { var v = ema(srcOf(C, q.src), q.len); return smooth({ v: v }, v, q, C.v); },
+    atr: function (C, q) { var t = tr(C.h, C.l, C.c); return { v: [rma, sma, ema, wma][q.sm](t, q.len) }; },
+    cci: function (C, q) {
+      var s = srcOf(C, q.src), n = s.length, m = sma(s, q.len), o = arr(n);
+      for (var i = q.len - 1; i < n; i++) { if (!ok(m[i])) continue; var md = 0; for (var k = 0; k < q.len; k++) md += Math.abs(s[i - k] - m[i]); md /= q.len; if (md > 1e-12 * Math.max(1, Math.abs(m[i]))) o[i] = (s[i] - m[i]) / (0.015 * md); }
+      return { v: o, ma: maT(o, q.mlen, [1, 3, 4, 5, 6][q.cm] || 1, C.v) };
+    },
+    mfi: function (C, q) { return { v: mfi(C.h, C.l, C.c, C.v, q.len) }; },
+    willr: function (C, q) { var s = srcOf(C, q.src), hh = highest(C.h, q.len), ll = lowest(C.l, q.len), o = arr(s.length); for (var i = 0; i < s.length; i++) if (ok(hh[i]) && hh[i] !== ll[i]) o[i] = 100 * (s[i] - hh[i]) / (hh[i] - ll[i]); return { v: o }; },
+    adx: function (C, q) { return adx(C.h, C.l, C.c, q.len, q.smooth); },
+    obv: function (C, q) { var o = obv(C.c, C.v); return smooth({ v: o }, o, q, C.v); },
+    roc: function (C, q) { return { v: roc(srcOf(C, q.src), q.len) }; },
+    mom: function (C, q) { var s = srcOf(C, q.src); return { v: map2(s, back(s, q.len), function (a, b) { return a - b; }) }; }
+  };
   var ORDER_OVER = ['sma', 'ema', 'wma', 'hma', 'dema', 'tema', 'vwma', 'smma', 'alma', 'lsma', 'mgd', 'macross', 'ribbon', 'bb', 'env', 'dc', 'kc', 'ichi', 'alli', 'psar', 'st', 'vwap', 'piv', 'fract', 'zz'];
   var ORDER_COM = ['sqz', 'wt', 'halft', 'ut', 'ce', 'ssl', 'alpha', 'qqe', 'nwe', 'vixfix', 'rf', 'hull', 'zlsma', 'tdi', 'stc', 'kdj', 'smi', 'vwapb', 'emacloud', 'gmma', 'srlux', 'atrts'];
   var ORDER_PROF = ['vpvr', 'vpsess', 'tpo', 'fpbar', 'vdelta', 'cvd'];
@@ -991,6 +1079,7 @@
     if (id === 'vdelta' || id === 'cvd') { C.bars = bars; return comm(id, C, q) || {}; }
     if (id === 'kvol') return kvol(bars, q, arguments[3]);
     if (ORDER_COM.indexOf(id) >= 0 || ORDER_CK.indexOf(id) >= 0) return comm(id, C, q) || {};
+    if (TVC[id] && DEF[id].tvb) return TVC[id](C, q) || {};
     switch (id) {
       case 'vol': return { vol: C.v, ma: sma(C.v, q.ma) };
       case 'sma': return { v: sma(C.c, q.len) };
@@ -1097,7 +1186,7 @@
     vwap: vwap, heikin: heikin, dv: dv, map2: map2, sum: sum, back: back, hl2: hl2, barSec: barSec, hma: hma, dema: dema, tema: tema, vwma: vwma, alma: alma, linreg: linreg, mcginley: mcginley,
     trueRange: trueRange, uo: uo, adLine: adLine, cmf: cmf, aroon: aroon, vortex: vortex, chop: chop, cmo: cmo, tsi: tsi, swma: swma, fisher: fisher, prank: prank, streak: streak, trail: trail, cols: cols };
   M.X = X; M.COMCAT = COMCAT; M.lib = LIB;
-  M.DEF = DEF; M.ORDER_OVER = ORDER_OVER; M.ORDER_PANE = ORDER_PANE; M.ORDER_COM = ORDER_COM; M.EXT = EXT; M.USER = USER; M.ORDER_PROF = ORDER_PROF; M.ORDER_PAT = ORDER_PAT; M.candles = candles; M.structure = structure; M.ORDER_SMC = ORDER_SMC; M.ORDER_CK = ORDER_CK; M.compute = compute; M.params = params; M.cols = cols; M.ok = ok;
+  M.DEF = DEF; M.ORDER_OVER = ORDER_OVER; M.ORDER_PANE = ORDER_PANE; M.ORDER_COM = ORDER_COM; M.EXT = EXT; M.USER = USER; M.ORDER_PROF = ORDER_PROF; M.ORDER_PAT = ORDER_PAT; M.candles = candles; M.structure = structure; M.ORDER_SMC = ORDER_SMC; M.ORDER_CK = ORDER_CK; M.compute = compute; M.MAT = MAT; M.SRCX = SRCX; M.params = params; M.cols = cols; M.ok = ok;
   root.PRO = root.PRO || {}; root.PRO.ind = M;
   if (typeof module !== 'undefined' && module.exports) module.exports = M;
 })(typeof window !== 'undefined' ? window : globalThis);

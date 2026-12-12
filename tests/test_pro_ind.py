@@ -556,8 +556,8 @@ def reference(bars):
     c = [b["c"] for b in bars]
     v = [b["v"] for b in bars]
     R = {}
-    R["sma"] = {"v": r_sma(c, 20)}
-    R["ema"] = {"v": r_ema(c, 50)}
+    R["sma"] = {"v": r_sma(c, 9)}
+    R["ema"] = {"v": r_ema(c, 9)}
     R["wma"] = {"v": r_wma(c, 20)}
     mid = r_sma(c, 20)
     sd = [statistics.pstdev(window(c, i, 20)) if i >= 19 else NAN for i in range(len(c))]
@@ -588,7 +588,7 @@ def reference(bars):
     m = [a - b if isnum(a) and isnum(b) else NAN for a, b in zip(f, s)]
     sg = r_ema(m, 9)
     R["macd"] = {"macd": m, "signal": sg, "hist": [a - b if isnum(a) and isnum(b) else NAN for a, b in zip(m, sg)]}
-    k = r_sma(r_stoch_raw(c, h, l, 14), 3)
+    k = r_sma(r_stoch_raw(c, h, l, 14), 1)
     R["stoch"] = {"k": k, "d": r_sma(k, 3)}
     rs = r_rsi(c, 14)
     k2 = r_sma(r_stoch_raw(rs, rs, rs, 14), 3)

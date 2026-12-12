@@ -682,7 +682,7 @@
     $('[data-x]', wrap).onclick = function () { app.closeModal(); };
     $('[data-df]', wrap).onclick = function () { done = true; delete x.pn; app.closeModal(); cell.indsChanged(); };
     var m = app.modal(title(g) ? (sc.d.st || sc.d.t) : '', wrap, { wide: 1, onclose: function () { clearTimeout(tmr); if (!done) { if (orig) x.pn = orig; else delete x.pn; cell.indsChanged(); } } });
-    if (m) m.classList.add('pm-mside');
+    if (m) { m.classList.add('pm-mside'); if (app.floatBox) app.floatBox(m); }
   }
 
   P.Pine = {
