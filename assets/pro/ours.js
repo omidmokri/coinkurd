@@ -119,6 +119,48 @@
       if (before !== JSON.stringify(ORDER) + JSON.stringify(ORDER.map(function (id) { return I.DEF[id].plots; })) && P.redrawInds) P.redrawInds(true);
     }).catch(function () { if (!ORDER.length) st.list = 'fail'; });
   }
-  I.OURS = { state: function () { return st.list; }, avail: avail, reload: function () { if (st.list === 'fail') load(); } };
+  /* the full picture (pine.js draws it as TradingView does): everything the script's code drew on Omid's server, with
+     its own Inputs. With the script's own settings it is read as stored; with a visitor's own values the server runs the
+     script once more and keeps the answer an hour. Nothing here is code, only what the code drew. */
+  var SC = {}, SCT = 60e3;
+  function okScene(sc) { return sc && sc.v === 3 && Array.isArray(sc.x) && sc.x.length >= 2 && Array.isArray(sc.p) && sc.d && typeof sc.d === 'object'; }
+  function ovKey(ov) { if (!ov || typeof ov !== 'object') return ''; var k = Object.keys(ov).filter(function (q) { return /^in_\d{1,3}$/.test(q); }).sort(); return k.length ? JSON.stringify(k.map(function (q) { return [q, ov[q]]; })) : ''; }
+  function sceneSet(k, r) {
+    var old = SC[k]; SC[k] = r;
+    if (!old || old.st !== r.st || (old.sc && r.sc && old.sc.a !== r.sc.a) || !!old.sc !== !!r.sc) { if (P.redrawInds) P.redrawInds(true); }
+  }
+  function sceneFetch(id, s, tf, ov, k) {
+    var m = META[id], q = '?s=' + encodeURIComponent(s) + '&tf=' + encodeURIComponent(tf), r0 = SC[k];
+    SC[k] = { at: Date.now(), st: r0 && r0.sc ? r0.st : 'wait', sc: r0 && r0.sc, busy: 1 };
+    if (!ov) {
+      P.getJSON(API + 'scene/' + m.id + q, 20000).then(function (sc) {
+        sceneSet(k, okScene(sc) ? { at: Date.now(), st: 'ok', sc: sc } : { at: Date.now(), st: 'none' });
+      }, function (e) { sceneSet(k, r0 && r0.sc ? { at: Date.now(), st: 'ok', sc: r0.sc } : { at: Date.now(), st: e && e.status === 404 || e && e.status === 400 ? 'none' : 'err' }); });
+      return;
+    }
+    var body = JSON.stringify({ id: m.id, s: s, tf: tf, ov: ov });
+    fetch(API + 'run', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: body }).then(function (r) { return r.json().then(function (j) { j._st = r.status; return j; }); }).then(function (j) {
+      if (j && j.same) return sceneSet(k, { at: Date.now(), st: 'same' });
+      if (!j || !/^[0-9a-f]{24}$/.test(j.j || '')) throw j || {};
+      var tries = 0;
+      (function poll() {
+        P.getJSON(API + 'job/' + j.j, 25000).then(function (a) {
+          if (okScene(a)) return sceneSet(k, { at: Date.now(), st: 'ok', sc: a });
+          if (a && a.wait && ++tries < 12) return poll();
+          sceneSet(k, { at: Date.now(), st: 'err', why: a && a.error || 'slow' });
+        }, function () { if (++tries < 4) setTimeout(poll, 3000); else sceneSet(k, { at: Date.now(), st: 'err', why: 'net' }); });
+      })();
+    }).catch(function (e) { sceneSet(k, { at: Date.now(), st: 'err', why: e && e.error || 'net' }); });
+  }
+  /* { st: 'ok', sc } · 'wait' · 'none' (no picture for this market yet: the old lines are drawn) · 'err' · 'same' */
+  function sceneOf(id, s, tf, ov) {
+    if (!META[id] || !avail(id, s, tf)) return { st: 'none' };
+    var ok = ovKey(ov), k = id + '|' + s + '|' + tf + '|' + ok, r = SC[k];
+    if (!r || (!r.busy && Date.now() - r.at > (r.st === 'err' ? 60e3 : ok ? 36e5 : SCT))) sceneFetch(id, s, tf, ok ? ov : null, k);
+    r = SC[k];
+    if (ok && r.st === 'same') return sceneOf(id, s, tf, null);
+    return r;
+  }
+  I.OURS = { state: function () { return st.list; }, avail: avail, reload: function () { if (st.list === 'fail') load(); }, sceneOf: sceneOf };
   load();
 })();
