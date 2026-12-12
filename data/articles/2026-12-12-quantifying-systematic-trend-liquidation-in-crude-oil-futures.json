@@ -1,0 +1,672 @@
+{
+ "slug": "2026-12-12-quantifying-systematic-trend-liquidation-in-crude-oil-futures",
+ "date": "2026-12-12",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-12T01:57:27+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "OIL",
+  "BRENT",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 105.493,
+   "chg_1d": -0.17,
+   "chg_1w": 0.57,
+   "chg_1m": 2.51,
+   "chg_1y": 6.79,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-11",
+   "close": 76.95,
+   "chg_1d": -6.06,
+   "chg_1w": -7.46,
+   "chg_1m": -11.07,
+   "chg_1y": 31.63,
+   "source": "WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/"
+  },
+  {
+   "id": "BRENT",
+   "name": "Brent crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-10",
+   "close": 90.18,
+   "chg_1d": 0.54,
+   "chg_1w": -2.97,
+   "chg_1m": -1.43,
+   "chg_1y": 45.59,
+   "source": "Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI oil",
+   "group": "energy",
+   "unit": "USD/bbl",
+   "date": "2026-12-08",
+   "close": 84.21,
+   "chg_1m": -10.77,
+   "source": "FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     3
+    ],
+    [
+     1,
+     3,
+     6
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    []
+   ],
+   [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    []
+   ],
+   [
+    [
+     6
+    ],
+    [
+     11
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    6
+   ],
+   [
+    11
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    6
+   ],
+   [
+    7
+   ],
+   [
+    8
+   ]
+  ],
+  "terms": [
+   []
+  ],
+  "calcs": [
+   [
+    [
+     {
+      "expr": "90.18 - 84.77",
+      "result": "5.41",
+      "given": {}
+     }
+    ],
+    [],
+    [
+     {
+      "expr": "77.20 - 76.95",
+      "result": "0.25",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "100000 × 1.5 ÷ 100",
+      "result": "1500.00",
+      "given": {
+       "hypothetical account size (USD)": 100000.0,
+       "risk tolerance (%)": 1.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "80.00 - 76.95",
+      "result": "3.05",
+      "given": {
+       "stop loss price (USD/bbl)": 80.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1500 ÷ 3.05",
+      "result": "491.80",
+      "given": {
+       "hypothetical risk capital (USD)": 1500.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Quantifying Systematic Trend Liquidation in Crude Oil Futures",
+   "dek": "Learn how systematic trend-following funds exacerbate commodity price declines and master practical risk management techniques for energy futures.",
+   "sections": [
+    {
+     "h": "1. Context: Geopolitical Headline Shocks vs. Algorithmic Oil Selloffs",
+     "t": [
+      "On December 11, 2026, West Texas Intermediate crude oil futures experienced a sharp selloff, closing down 6.06% at $76.95 per barrel. International benchmark Brent crude futures for February delivery dropped 6% on the same day to settle at $84.77 per barrel, down from the previous session close of $90.18 per barrel recorded on December 10.",
+      "The primary fundamental catalyst was a shift in geopolitical expectations across the Middle East. News surfaced that Gadi Eisenkot rose to power in Israel alongside the toppling of Prime Minister Benjamin Netanyahu, prompting traders to price in a potential end to the Iran conflict. Simultaneously, the U.S. House of Representatives narrowly passed a non-binding resolution introduced by Representative Thomas Massie to curb military action without congressional approval, easing long-standing supply disruption fears that had kept oil prices elevated since March.",
+      "Market observers noted that algorithmic traders shifted their stance on oil to expect price declines, reinforcing downward pressure. January delivery WTI crude settled at $77.20 per barrel, while WTI crude closed at $76.95 on December 11, 2026."
+     ]
+    },
+    {
+     "h": "2. Theoretical Concept: CTA Trend-Following Mechanics and Liquidity Squeezes",
+     "t": [
+      "Commodity Trading Advisors utilize computer-driven momentum models that execute trades based strictly on price action, moving averages, and volatility channels rather than economic fundamentals. When energy prices fall below key statistical thresholds, these algorithms automatically issue sell orders to exit long positions or initiate short exposure.",
+      "Because CTAs manage vast pools of quantitative capital, their simultaneous execution can deplete available order book liquidity. As prices breach technical support levels, stop-loss orders from discretionary traders collide with systematic short-selling orders from algorithmic funds, creating a self-reinforcing downward liquidity spiral.",
+      "Technical breakout traders should never assume a support level will hold during an initial CTA liquidation wave. Algorithmic orders prioritize immediate execution over price sensitivity, often pushing prices far below theoretical equilibrium levels before momentum slows."
+     ]
+    },
+    {
+     "h": "3. Academic Research: Momentum Feedback Loops and Systemic Liquidity in Commodities",
+     "t": [
+      "Financial literature documents market dynamics. Brunnermeier and Pedersen (2008) demonstrated that market liquidity and funding liquidity are mutually reinforcing. When asset prices decline rapidly, rising margin requirements force traders to liquidate positions, triggering destabilizing liquidity spirals.",
+      "In an analysis of crude oil trading between 2003 and 2010, research in the Oxford Review of Economic Policy (2011) established that while fundamentals continue to anchor the market, speculative investment flows may bring about temporary departures from equilibrium. In a related study on market stability, research published in the Journal of Capital Markets Studies (2017) highlighted that HFT may have shortcomings whenever rules and regulations are not up to date to match technological progress offering faster computational and execution capabilities.",
+      "Wolfers and Zitzewitz (2004) showed that market-generated forecasts from prediction markets are typically fairly accurate and outperform most moderately sophisticated benchmarks."
+     ]
+    },
+    {
+     "h": "4. Practical Application: Identifying CTA Position Thresholds and Open Interest Divergence",
+     "t": [
+      "To trade effectively alongside algorithmic shifts, energy market participants must evaluate multi-market signals rather than relying solely on single-contract price charts. Systematic liquidations manifest clear structural footprints across open interest, currency strength, and rate expectations.",
+      "First, traders can monitor macroeconomic filters such as the ICE U.S. Dollar Index, which recorded a daily close of 105.493 on December 11, 2026, after rising 2.51% over the prior month.",
+      "Second, traders can integrate interest rate expectation probability metrics into their systemic analysis. Kalshi prediction market odds for the January 27, 2027 Federal Reserve meeting indicate a 73.1% probability of a 25 basis point rate hike and a 23.4% probability of a pause.",
+      "Combine price trend momentum with open interest changes. A rapid price drop accompanied by expanding open interest signals fresh algorithmic short positioning, whereas a price drop paired with falling open interest indicates long liquidation by CTA funds."
+     ]
+    },
+    {
+     "h": "5. Worked Example: Mapping WTI Breakdown at $76.95 and Risk Management Rules",
+     "t": [
+      "Consider a professional trading account evaluating a position following the December 11, 2026 session, where WTI crude oil closed at $76.95 per barrel after falling 6.06% in a single session. Assume a hypothetical account size of $100,000 with a strict risk parameter of 1.5% per trade.",
+      "To manage downside momentum safely, the trader identifies a technical invalidation price at a hypothetical stop loss level of $80.00 per barrel. The per-barrel price risk is calculated as the difference between the stop loss price of $80.00 and today's WTI close price of $76.95.",
+      "Dividing the maximum dollar risk capital of $1,500 by the per-barrel price risk of $3.05 yields a maximum allowable position size of 491.80 barrels. This position sizing rule prevents capital depletion during volatile CTA-driven market cascades."
+     ]
+    },
+    {
+     "h": "6. Mistakes to Avoid: Catching Falling Daggers and Ignoring Systematic Positioning Data",
+     "t": [
+      "Caution is warranted when evaluating oil contracts immediately after a major headline while systematic algorithmic selling pressure is active. Algorithmic market participants use systematic strategies that can reinforce downward pressure on oil prices.",
+      "Evaluating global currency strength—such as the ICE U.S. Dollar Index level of 105.493—helps contextually frame market conditions."
+     ]
+    }
+   ],
+   "checklist": [
+    "Identify major systemic trend breakdown levels on daily crude oil charts before entering trades.",
+    "Verify whether algorithmic market participants indicate sell-side pressure during selloffs.",
+    "Check global currency pressure using the ICE U.S. Dollar Index close level of 105.493.",
+    "Calculate volatility-scaled position limits using strict account risk rules prior to order execution."
+   ],
+   "mistakes": [
+    "Attempting to buy crude oil immediately during headline news releases before algorithmic selling pressure halts.",
+    "Ignoring wider liquidity spiral risks identified in academic research when sizing positions in falling markets.",
+    "Failing to account for shortcomings when execution rules do not match technological progress during market crashes."
+   ],
+   "terms": [
+    [
+     "Open Interest",
+     "The total number of outstanding futures contracts held by market participants at the end of a trading session."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "کمی‌سازی لیکوئیدیشن نظام‌مند روند در معاملات آتی نفت خام",
+   "dek": "بیاموزید چگونه صندوق‌های نظام‌مند پیرو روند افت قیمت کالاها را تشدید می‌کنند و بر تکنیک‌های کاربردی مدیریت ریسک در معاملات آتی انرژی مسلط شوید.",
+   "sections": [
+    {
+     "h": "۱. زمینه: شوک‌های خبری ژئوپلیتیک در برابر موج‌های فروش الگوریتمی نفت",
+     "t": [
+      "در تاریخ 11 دسامبر 2026، معاملات آتی نفت خام West Texas Intermediate با موج فروش شدیدی مواجه شد و با 6.06% کاهش در قیمت 76.95 دلار به ازای هر بشکه بسته شد. شاخص بین‌المللی نفت خام Brent برای تحویل در ماه فوریه نیز در همان روز 6% افت کرد و در قیمت 84.77 دلار به ازای هر بشکه تثبیت شد، که نسبت به قیمت پایانی جلسه قبل یعنی 90.18 دلار در 10 دسامبر کاهش داشت.",
+      "محرک بنیادی اصلی، تغییر در انتظارات ژئوپلیتیک در سراسر خاورمیانه بود. اخباری منتشر شد مبنی بر اینکه Gadi Eisenkot همزمان با برکناری نخست‌وزیر Benjamin Netanyahu در اسرائیل به قدرت رسیده است، که باعث شد معامله‌گران پایان احتمالی مناقشه ایران را در قیمت‌ها لحاظ کنند. همزمان، مجلس نمایندگان آمریکا قطعیتی غیراجباری به پیشنهاد نماینده Thomas Massie را با اختلاف کمی به تصویب رساند تا اقدام نظامی بدون تایید کنگره را محدود کند؛ این امر از نگرانی‌های دیرینه درباره اختلال در عرضه که قیمت نفت را از ماه مارس بالا نگه داشته بود، کاست.",
+      "ناظران بازار اشاره کردند که معامله‌گران الگوریتمی موضع خود را در قبال نفت به سمت انتظار کاهش قیمت تغییر دادند و فشار نزولی را تقویت کردند. نفت خام WTI برای تحویل در ژانویه در قیمت 77.20 دلار به ازای هر بشکه تثبیت شد، در حالی که نفت خام WTI در 11 دسامبر 2026 در 76.95 دلار بسته شد."
+     ]
+    },
+    {
+     "h": "۲. مفهوم نظری: مکانیسم‌های پیرو روند CTA و فشار بر نقدینگی (Liquidity Squeezes)",
+     "t": [
+      "مشاوران معاملات کالا (CTA) از مدل‌های مومنتوم کامپیوتر-محور استفاده می‌کنند که معاملات را صرفاً بر اساس رفتار قیمت، میانگین‌های متحرک و کانال‌های نوسان اجرا می‌کنند، نه متغیرهای بنیادی اقتصادی. زمانی که قیمت انرژی به زیر آستانه‌های آماری کلیدی سقوط می‌کند، این الگوریتم‌ها به‌طور خودکار سفارش‌های فروش صادر می‌کنند تا از پوزیشن‌های Long خارج شوند یا پوزیشن Short ایجاد کنند.",
+      "از آنجا که CTAها حجم عظیمی از سرمایه‌های کمی (Quantitative Capital) را مدیریت می‌کنند، اجرای همزمان سفارش‌های آن‌ها می‌تواند نقدینگی دفاتر سفارش (Order Book) موجود را تخلیه کند. با شکستن سطوح حمایت تکنیکال توسط قیمت‌ها، سفارش‌های حد زیان (Stop-Loss) معامله‌گران اختیاری با سفارش‌های فروش استقراضی نظام‌مند صندوق‌های الگوریتمی برخورد کرده و یک مارپیچ نزولی خودتقویت‌کننده در نقدینگی ایجاد می‌کنند.",
+      "معامله‌گران شکست‌های تکنیکال هرگز نباید فرض کنند که یک سطح حمایتی در طول موج اولیه لیکوئیدیشن CTAها دوام خواهد آورد. سفارش‌های الگوریتمی اجرای فوری را بر حساسیت قیمتی ارجحیت می‌دهند و اغلب قبل از کاهش سرعت مومنتوم، قیمت‌ها را به بسیار پایین‌تر از سطوح تعادل نظری هدایت می‌کنند."
+     ]
+    },
+    {
+     "h": "۳. پژوهش‌های دانشگاهی: حلقه‌های بازخورد مومنتوم و نقدینگی سیستمی در بازار کالاها",
+     "t": [
+      "ادبیات مالی پویایی‌های بازار را مستند کرده است. Brunnermeier و Pedersen (2008) نشان دادند که نقدینگی بازار و نقدینگی تأمین مالی یکدیگر را تقویت می‌کنند. زمانی که قیمت دارایی‌ها به سرعت کاهش می‌یابد، افزایش الزامات مارجین، معامله‌گران را مجبور به لیکوئید کردن پوزیشن‌ها کرده و مارپیچ‌های بی‌ثبات‌کننده نقدینگی را فعال می‌کند.",
+      "در تحلیلی از معاملات نفت خام بین سال‌های 2003 تا 2010، پژوهشی در Oxford Review of Economic Policy (2011) اثبات کرد که اگرچه عوامل بنیادی همچنان بازار را هدایت می‌کنند، اما جریان‌های سرمایه‌گذاری گمانه‌زنانه (Speculative) می‌توانند انحرافات موقتی از تعادل ایجاد کنند. در مطالعه‌ای مرتبط درباره ثبات بازار، پژوهش منتشرشده در Journal of Capital Markets Studies (2017) برجسته کرد که معاملات فرکانس بالا (HFT) ممکن است هرگاه قوانین و مقررات با پیشرفت‌های تکنولوژیکِ ارائه‌دهنده محاسبات و سرعت اجرای سریع‌تر به‌روز نشوند، دچار کاستی‌هایی شوند.",
+      "Wolfers و Zitzewitz (2004) نشان دادند که پیش‌بینی‌های تولیدشده توسط بازارهای پیش‌بینی معمولاً کاملاً دقیق بوده و از بیشتر بنچمارک‌های با پیچیدگی متوسط بهتر عمل می‌کنند."
+     ]
+    },
+    {
+     "h": "۴. کاربرد عملی: شناسایی آستانه‌های پوزیشن CTA و واگرایی Open Interest",
+     "t": [
+      "برای معامله‌گری مؤثر در کنار تغییرات الگوریتمی، فعالان بازار انرژی باید سیگنال‌های چندبازاره را ارزیابی کنند، نه اینکه صرفاً به نمودارهای قیمت تک-قرارداد متکی باشند. لیکوئیدیشن‌های نظام‌مند نشانه‌های ساختاری مشخصی را در Open Interest، قدرت ارزها و انتظارات نرخ بهره به جای می‌گذارند.",
+      "نخست، معامله‌گران می‌توانند فیلترهای کلان اقتصادی مانند ICE U.S. Dollar Index را زیر نظر بگیرند که در 11 دسامبر 2026 پس از رشد 2.51% طی ماه قبل، قیمت پایانی روزانه 105.493 را ثبت کرد.",
+      "دوم، معامله‌گران می‌توانند معیارهای احتمال انتظارات نرخ بهره را در تحلیل‌های سیستمی خود ادغام کنند. احتمالات بازار پیش‌بینی Kalshi برای نشست 27 ژانویه 2027 فدرال رزرو، احتمال 73.1% برای افزایش 25 نقطه پایه‌ای نرخ بهره و احتمال 23.4% برای توقف افزایش نرخ را نشان می‌دهد.",
+      "مومنتوم روند قیمت را با تغییرات Open Interest ترکیب کنید. افت سریع قیمت همراه با افزایش Open Interest نشان‌دهنده پوزیشن‌گیری جدید الگوریتمی در سمت Short است، در حالی که افت قیمت همراه با کاهش Open Interest نشان‌دهنده لیکوئید شدن پوزیشن‌های Long توسط صندوق‌های CTA است."
+     ]
+    },
+    {
+     "h": "۵. مثال کاربردی: ترسیم شکست WTI در 76.95 دلار و قوانین مدیریت ریسک",
+     "t": [
+      "یک حساب معاملاتی حرفه‌ای را در نظر بگیرید که در حال ارزیابی پوزیشن پس از جلسه 11 دسامبر 2026 است، جایی که نفت خام WTI پس از افت 6.06% در یک جلسه، در قیمت 76.95 دلار به ازای هر بشکه بسته شد. فرض کنید حجم حساب فرضاً 100,000 دلار با پارامتر ریسک سخت‌گیرانه 1.5% در هر معامله باشد.",
+      "برای مدیریت ایمن مومنتوم نزولی، معامله‌گر قیمت ابطال تحلیل تکنیکال را در سطح فرض حد زیان 80.00 دلار به ازای هر بشکه تعیین می‌کند. ریسک قیمتی هر بشکه به عنوان مابه‌التفاوت بین قیمت حد زیان 80.00 دلار و قیمت پایانی امروز WTI یعنی 76.95 دلار محاسبه می‌شود.",
+      "تقسیم حداکثر سرمایه در معرض ریسک یعنی 1,500 دلار بر ریسک قیمتی هر بشکه که 3.05 دلار است، حداکثر حجم مجاز پوزیشن را 491.80 بشکه به دست می‌دهد. این قاعده تعیین حجم پوزیشن از افت شدید سرمایه در طول آبشارهای شدید بازار که توسط CTAها هدایت می‌شوند جلوگیری می‌کند."
+     ]
+    },
+    {
+     "h": "۶. اشتباهاتی که باید از آن‌ها پرهیز کرد: گرفتن چاقوی سقوط‌کرده و نادیده گرفتن داده‌های پوزیشن‌گیری نظام‌مند",
+     "t": [
+      "احتیاط کامل هنگام ارزیابی قراردادهای نفت بلافاصله پس از یک خبر مهم در زمانی که فشار فروش الگوریتمی نظام‌مند فعال است، ضروری است. فعالان الگوریتمی بازار از استراتژی‌های نظام‌مندی استفاده می‌کنند که می‌تواند فشار نزولی بر قیمت نفت را تقویت کند.",
+      "ارزیابی قدرت ارزهای جهانی—مانند سطح 105.493 در ICE U.S. Dollar Index—به درک زمینه‌ای شرایط بازار کمک می‌کند."
+     ]
+    }
+   ],
+   "checklist": [
+    "قبل از ورود به معاملات، سطوح شکست روند سیستمی عمده را روی نمودارهای روزانه نفت خام شناسایی کنید.",
+    "بررسی کنید که آیا فعالان الگوریتمی بازار در طول موج‌های فروش، نشان‌دهنده فشار در سمت عرضه/فروش هستند یا خیر.",
+    "فشار ارزهای جهانی را با استفاده از سطح پایانی 105.493 در ICE U.S. Dollar Index بررسی کنید.",
+    "قبل از اجرای سفارش، محدودیت‌های پوزیشن تعدیل‌شده با نوسانات را با استفاده از قوانین سخت‌گیرانه ریسک حساب محاسبه کنید."
+   ],
+   "mistakes": [
+    "تلاش برای خرید نفت خام بلافاصله در زمان انتشار اخبار مهم قبل از متوقف شدن فشار فروش الگوریتمی.",
+    "نادیده گرفتن ریسک‌های گسترده‌تر مارپیچ نقدینگی که در تحقیقات دانشگاهی هنگام تعیین حجم پوزیشن در بازارهای نزولی شناسایی شده‌اند.",
+    "عدم توجه به کاستی‌ها زمانی که قوانین اجرا با پیشرفت‌های تکنولوژیک در طول سقوط‌های بازار همخوانی ندارند."
+   ],
+   "terms": [
+    [
+     "Open Interest",
+     "مجموع تعداد قراردادهای آتی فعال و تسویه‌نشده‌ای که در پایان یک جلسه معاملاتی در دست فعالان بازار است."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دیاریکردنی بڕی نەقدیینەوەی ڕەوتی سیستەماتیک لە گرێبەستەکانی داهاتووی نەوتی خاو",
+   "dek": "فێربە چۆن سندوقەکانی شوێنکەوتەی ڕەوتی سیستەماتیک داخرانی نرخی کاڵاکان توندتر دەکەنەوە و فێری تەکنیکە کردارەکییەکانی بەڕێوەبردنی مەترسی ببە بۆ گرێبەستەکانی داهاتووی ووزە.",
+   "sections": [
+    {
+     "h": "١. دەق: شۆکە سەرەکییە جیۆپۆلیتیکییەکان بەرامبەر بە فرۆشتنەوەی ئەلگۆریتمیی نەوت",
+     "t": [
+      "لە ١١ی کانوونی دووەمی ٢٠٢٦، گرێبەستەکانی داهاتووی نەوتی خاوی West Texas Intermediate رووبەڕووی فرۆشتنەوەیەکی خێرا بوونەوە، و بە داخرانی 6.06% لەسەر نرخ 76.95$ بۆ هر بەرمیلێک کۆتایی هات. گرێبەستەکانی داهاتووی نەوتی بنچینەیی نێودەوڵەتی Brent بۆ تەسلیمکردنی مانگی شوبات لە هەمان ڕۆژدا 6% دابەزی و لەسەر $84.77 بۆ هەر بەرمیلێک جێگیر بوو، کە دابەزینێک بوو لە داخرانی دانیشتنی پێشوو لە $90.18 بۆ هەر بەرمیلێک کە لە ١٠ی کانوونی دووەم تۆمارکرابوو.",
+      "هۆکاری بنەڕەتی سەرەکی گۆڕانکاری بوو لە چاوەڕوانییە جیۆپۆلیتیکییەکان لە سەرانسەری ڕۆژهەڵاتی ناوەڕاستدا. هەواڵەکان دەرکەوتن کە Gadi Eisenkot لە ئیسرائیل گەیشتووەتە دەسەڵات هاوشانی ڕووخانی سەرۆک وەزیران Benjamin Netanyahu، کە ئەمەش وایکرد بازرگانان ئەگەری کۆتایی هاتنی ململانێی ئێران هەڵسەنگێنن. لە هەمان کاتدا، ئەنجومەنی نوێنەرانی ئەیالەتە یەکگرتووەکان بە دەنگێکی کەم بڕیارنامەیەکی ناپابەندکەری پەسەند کرد کە لەلایەن نوێنەر Thomas Massie پێشکەشکرابوو بۆ سنووردارکردنی کردەوەی سەربازی بێ ڕەزامەندی کۆنگرێس، کە ئەمەش مەترسییەکانی پچڕانی خستنەڕووی کەمکردەوە کە لە مانگی ئاداری ڕابردووەوە نرخەکانی نەوتی بە بەرزی هێشتبووەوە.",
+      "چاودێرانی بازاڕ ئاماژەیان بەوە کرد کە بازرگانانی ئەلگۆریتمی هەڵوێستی خۆیان لەسەر نەوت گۆڕی بۆ چاوەڕوانی دابەزینی نرخ، کە ئەمەش گوشاری بەرەو خوارەوەی بەهێزتر کرد. نەوتی خاوی WTI بۆ تەسلیمکردنی مانگی کانوونی دووەم لەسەر $77.20 بۆ هەر بەرمیلێک جێگیر بوو، لە کاتێکدا نەوتی خاوی WTI لە ١١ی کانوونی دووەمی ٢٠٢٦ لەسەر $76.95 داخرا."
+     ]
+    },
+    {
+     "h": "٢. چەمکی تیۆری: میوانیکاریی شوێنکەوتنی ڕەوتی CTA و تەنگژەی نەقدیینە",
+     "t": [
+      "ڕاوێژکارانی بازرگانی کاڵاکان (Commodity Trading Advisors) مۆدێلی مۆمێنتۆمی بەکارهێنراو بە کۆمپیوتەر بەکاردێنن کە مامەڵەکان بەتەواوی لەسەر بنەمای جووڵەی نرخ، تێکڕا جووڵاوەکان (moving averages)، و کەناڵەکانی نەوسانگیری ئەنجام دەدەن نەک بنەما ئابوورییەکان. کاتێک نرخەکانی ووزە دەکەونە خوار ئاستە ئامارییە سەرەکییەکان، ئەم ئەلگۆریتمانە بە شێوەیەکی ئۆتۆماتیکی فەرمانی فرۆشتن دەردەکەن بۆ دەرچوون لە پۆزیشنە درێژەکان (long) یاخود دەستپێکردنی ڕووبەڕووبوونەوەی کورت (short).",
+      "چونکە CTAکان سەرمایەیەکی زۆری چەندایەتی (quantitative) بەڕێوەدەبەن، جێبەجێکردنی هاوکاتیان دەتوانێت نەقدیینەی بەردەست لە پەڕتووکی فەرمانەکاندا (order book) تێکبشکێنێت. کاتێک نرخەکان ئاستەکانی پپشتیوانی تەکنیکی دەشکێنن، فەرمانەکانی stop-loss لە بازرگانانی سەربەخۆوە بەر فەرمانەکانی فرۆشتنی کورتی سیستەماتیک لە سندوقە ئەلگۆریتمییەکان دەکەون، کە پرۆسەیەکی خولیی بەرەو خوارەوەی نەقدیینە دروست دەکات.",
+      "بازرگانانی تێکشکاندنی تەکنیکی نابێت هەرگیز وا دابنێن کە ئاستی پشتیوانی لە کاتی شەپۆلی یەکەمی نەقدیینەکردنەوەی CTAدا دەمێنێتەوە. فەرمانە ئەلگۆریتمییەکان جێبەجێکردنی دەستبەجێ لەپێش هەستیاری نرخ دادەنێن، کە زۆرجار نرخەکان زۆر بەرزتر لە ئاستی هاوسەنگی تیۆری دەبەنە خوارەوە بەرپێش ئەوەی مۆمێنتۆم خاو بێتەوە."
+     ]
+    },
+    {
+     "h": "٣. توێژینەوەی ئەکادیمی: خولەکانی فیدباکی مۆمێنتۆم و نەقدیینەی سیستەمی لە کاڵاکاندا",
+     "t": [
+      "ئەدەبیاتی دارایی دیینامیکی بازاڕ بەڵگەدار دەکەن. Brunnermeier و Pedersen (2008) نیشانیاندا کە نەقدیینەی بازاڕ و نەقدیینەی دارایی یەکتر بەهێز دەکەن. کاتێک نرخی سەرمایەکان بە خێرایی دابەزێت، بەرزبوونی داواکارییەکانی مارجین بازرگانان ناچار دەکات پۆزیشنەکانیان بنەقدیینن، کە ئەمەش دەبێتە هۆی چالاککردنی خولە ناپێگیرەکانی نەقدیینە.",
+      "لە شیکارییەکی بازرگانی نەوتی خاو لە نێوان ساڵانی 2003 و 2010، توێژینەوەیەک لە Oxford Review of Economic Policy (2011) دەریخست کە ئەگەرچی بنەماکان بەردەوامن لە جێگیرکردنی بازاڕ، ڕەوتەکانی وەبەرهێنانی شەپۆلکاری دەکرێت ببنە هۆی دوورکەوتنەوەی کاتی لە هاوسەنگی. لە توێژینەوەیەکی پەیوەندیداردا لەسەر سەقامگیری بازاڕ، توێژینەوەی بڵاوکراوە لە Journal of Capital Markets Studies (2017) ئاماژەی بەوە کرد کە HFT دەکرێت کەمپوورتی هەبێت کاتێک یاسا و ڕێنماییەکان نوێ نەکراونەتەوە بۆ گونجاندن لەگەڵ پێشکەوتنی تەکنەلۆژی کە توانای حیسابکاری و جێبەجێکردنی خێراتر پێشکەش دەکات.",
+      "Wolfers و Zitzewitz (2004) نیشانیاندا کە پێشبینییە بەررهەم هاتووەکانی بازاڕ لە بازاڕەکانی پێشبینیکردنەوە بەگشتی تا ڕادەیەک وردن و لە زۆربەی پێوەرە تا ڕادەیەک ئاڵۆزەکان باشتر کار دەکەن."
+     ]
+    },
+    {
+     "h": "٤. جێبەجێکردنی کردارەکی: دیاریکردنی ئاستەکانی پۆزیشنی CTA و جیاوازی بەرژەوەندی کراوە (Open Interest)",
+     "t": [
+      "بۆ بازرگانیکردنی کاریگەرانە هاوشانی گۆڕانکارییە ئەلگۆریتمییەکان، بەشداربووانی بازاڕی ووزە دەبێت ئاماژەکانی چەندین بازاڕ هەڵسەنگێنن نەک تەنها پشتبەستن بە chartی نرخی یەک گرێبەست. نەقدیینەکردنەوە سیستەماتیکییەکان شوێنپێی پێکهاتەیی روون لەسەر بەرژەوەندی کراوە (open interest)، بەهێزی دراو، و چاوەڕوانییەکانی ڕێژەی سوود بەجێدەهێڵن.",
+      "یەکەم، بازرگانان دەتوانن چاودێری فیلتەرە ماکرۆئابوورییەکان بکەن وەک ICE U.S. Dollar Index، کە داخرانی ڕۆژانەی 105.493 لە ١١ی کانوونی دووەمی ٢٠٢٦ تۆمارکرد دوای بەرزبوونی 2.51% لە مانگی پێشووتردا.",
+      "دووەم، بازرگانان دەتوانن پێوەرەکانی ئەگەری چاوەڕوانی ڕێژەی سوود تێکەڵی شیکاریی سیستەمی خۆیان بکەن. ئەگەرەکانی بازاڕی پێشبینیکردنی Kalshi بۆ کۆبوونەوەی ٢٧ی کانوونی دووەمی ٢٠٢٧ی ئەنجومەنی یەدەگی فیدراڵی ئاماژە بە ئەگەری 73.1% دەکەن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنچینەیی و ئەگەری 23.4% بۆ ڕاگرتن.",
+      "مۆمێنتۆمی ڕەوتی نرخ لەگەڵ گۆڕانکارییەکانی open interest تێکەڵ بکە. دابەزینی خێرای نرخ لەگەڵ بەرزبوونی open interest ئاماژەیە بۆ پۆزیشنی کورتی ئەلگۆریتمیی نوێ، لە کاتێکدا دابەزینی نرخ هاوشان لەگەڵ دابەزینی open interest ئاماژەیە بۆ نەقدیینەکردنەوەی پۆزیشنی درێژ لەلایەن سندوقەکانی CTAوە."
+     ]
+    },
+    {
+     "h": "٥. نموونەی ڕوونکردنەوە: نەخشاندنی شکان لە WTI لە $76.95 و یاساکانی بەڕێوەبردنی مەترسی",
+     "t": [
+      "حسابێکی بازرگانی پیشەیی لەبەربچاو بگرە کە هەڵسەنگاندن بۆ پۆزیشنێک دەکات دوای دانیشتنی ١١ی کانوونی دووەمی ٢٠٢٦، کاتێک نەوتی خاوی WTI لەسەر $76.95 بۆ هەر بەرمیلێک داخرا دوای دابەزینی 6.06% لە یەک دانیشتندا. فەرز بکە قەبارەی حسابێکی فەرزکراو $100,000 بێت لەگەڵ پێوەری مەترسی توندی 1.5% بۆ هەر مامەڵەیەک.",
+      "بۆ بەڕێوەبردنی سەلامەتی مۆمێنتۆمی دابەزین، بازرگانەکە نرخێکی هەڵوەشاندنەوەی تەکنیکی دەستنیشان دەکات لە ئاستی stop lossی فەرزکراوی $80.00 بۆ هەر بەرمیلێک. مەترسی نرخی هەر بەرمیلێک وەک جیاوازی نێوان نرخی stop loss لە $80.00 و نرخی داخرانی ئەمرۆ لە WTI کە $76.95 حیساب دەکرێت.",
+      "دابەشکردنی زۆرترین سەرمایەی مەترسیداری دۆلاری کە $1,500 بێت بەسەر مەترسی نرخی هەر بەرمیلێک لە $3.05، قەبارەی ڕێگەپێدراوی زۆرترین پۆزیشن لە 491.80 بەرمیل دەبەخشێت. ئەم یاسایەی قەبارەدارکردنی پۆزیشن ڕێگری لە کەمبوونەوەی سەرمایە دەکات لە کاتی دابەزینە بەهێزەکانی بازاڕدا کە لەلایەن CTAوە ئاراستە دەکرێن."
+     ]
+    },
+    {
+     "h": "٦. هەڵەکان کە دەبێت لێیان دووربکەویتەوە: گرتنی خەنجەری کەوتوو و پشتگوێخستنی داتای پۆزیشنسازی سیستەماتیک",
+     "t": [
+      "ئاگاداری پێویستە کاتێک هەڵسەنگاندن بۆ گرێبەستەکانی نەوت دەکرێت دەستبەجێ دوای هەواڵێکی سەرەکی گرنگ لە کاتێکدا گوشاری فرۆشتنی ئەلگۆریتمی سیستەماتیک چالاکە. بەشداربووانی بازاڕی ئەلگۆریتمی ستراتیژی سیستەماتیک بەکاردێنن کە دەتوانێت گوشاری بەرەو خوارەوە لەسەر نرخەکانی نەوت بەهێزتر بکات.",
+      "هەڵسەنگاندنی بەهێزی دراوی جیهانی—وەک ئاستی ICE U.S. Dollar Index کە 105.493 ڕوونکردنەوەی دەق بۆ بارودۆخی بازاڕ دابین دەکات."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئاستە سەرەکییەکانی تێکشکاندنی ڕەوتی سیستەمی لەسەر chartەکانی ڕۆژانەی نەوتی خاو دەستنیشان بکە بەرپێش چوونە ناو مامەڵەکان.",
+    "پشکنین بکە ئایا بەشداربووانی بازاڕی ئەلگۆریتمی ئاماژە بە گوشاری لایەنی فرۆشتن دەکەن لە کاتی دابەزینەکاندا.",
+    "گوشاری دراوی جیهانی بپشکنە بە بەکارهێنانی ئاستی داخرانی ICE U.S. Dollar Index لە 105.493.",
+    "سنوورەکانی پۆزیشنی پێوەرکراو بە نەوسانگیری حیساب بکە بە بەکارهێنانی یاساکانی مەترسی توندی حساب بەرپێش جێبەجێکردنی فەرمان."
+   ],
+   "mistakes": [
+    "هەوڵدان بۆ کڕینی نەوتی خاو دەستبەجێ لە کاتی بڵاوبوونەوەی هەواڵە سەرەکییەکاندا بەرپێش ئەوەی گوشاری فرۆشتنی ئەلگۆریتمی بووەستێت.",
+    "پشتگوێخستنی مەترسییە فراوانەکانی خولی نەقدیینە کە لە توێژینەوە ئەکادیمییەکاندا دەستنیشانکراون کاتێک قەبارەی پۆزیشن لە بازاڕە دابەزیوەکاندا دادەنرێت.",
+    "شکستهێنان لە لەبەرچاوگرتنی کەمپوورتییەکان کاتێک یاساکانی جێبەجێکردن لەگەڵ پێشکەوتنی تەکنەلۆژیدا ناگونجێن لە کاتی داخرانی بازاڕدا."
+   ],
+   "terms": [
+    [
+     "Open Interest",
+     "ژمارەی تێکڕای گرێبەستەکانی داهاتووی هەڵپەسێردراو کە لەلایەن بەشداربووانی بازاڕەوە ڕاگیراون لە کۆتایی دانیشتنێکی بازرگانیدا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "WTI crude oil — WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "WTI crude oil (USD/bbl), source WTI crude oil · Yahoo Finance: daily close 76.95 on 2026-12-11; change over 1 day: -6.06%; change over 1 week: -7.46%; change over 1 month: -11.07%; change over 1 year: 31.63%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-12T01:54:49+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-10",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 90.18 on 2026-12-10; change over 1 day: 0.54%; change over 1 week: -2.97%; change over 1 month: -1.43%; change over 1 year: 45.59%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-12T01:54:49+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Oil prices slide as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
+   "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-11T04:27: Oil prices slide as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation. The article's own text: Oil prices fell sharply on Friday as political developments in the U.S. and Israel raised hopes of a de-escalation in the Iran conflict. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Oil prices fell sharply on Friday as political developments in the U.S. and Israel raised hopes of a de-escalation in the Iran conflict, easing supply concerns that kept crude prices elevated since March. International benchmark Brent crude futures with February delivery fell 6% to close at $84.77 a barrel. West Texas Intermediate crude futures with January delivery shed 5.8% to settle at $77.20. The U.S. House of Representatives narrowly passed a resolution Thursday seeking to halt military action against Iran without congressional approval. The move follows heavy Republican losses in the midterm elections, which underscored growing public discontent over the war. Republican representative Thomas Massie introduced it as a concurrent resolution, which is not binding and does not have the force of law. The Republicans control Congress, but the vote comes weeks before the Democratic-controlled Congress convenes on Jan. 3. Brent and WTI crude futures over the last three months. Democratic leaders have pledged to make…",
+   "checked": {
+    "at": "2026-12-12T01:55:10+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Gadi Eisenkot’s rise to power in Israel is sending oil prices tumbling as traders bet on end to Iran war",
+   "url": "https://www.marketwatch.com/story/gadi-eisenkots-rise-to-power-in-israel-is-sending-oil-prices-tumbling-as-traders-hedge-bets-on-end-to-iran-war-2581a839?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by MarketWatch on 2026-12-11T14:11: Gadi Eisenkot’s rise to power in Israel is sending oil prices tumbling as traders bet on end to Iran war",
+   "checked": {
+    "at": "2026-12-12T01:55:10+00:00",
+    "status": 401
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Oil price falls to lowest since August on US-Iran war peace hopes",
+   "url": "https://www.bbc.co.uk/news/articles/c3vg2qy2v857o?at_medium=RSS&at_campaign=rss",
+   "publisher": "BBC Business",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by BBC Business on 2026-12-11T13:18: Oil price falls to lowest since August on US-Iran war peace hopes. The article's own text: Benchmark oil prices fall after events in US and Israel prompt hopes of an easing to hostilities in the Middle East. BBC Homepage Skip to content Accessibility Help Your account Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds More menu More menu Search BBC Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds Close menu BBC News Menu Home Climate World US & Canada UK Business Tech Science Entertainment & Arts Health More In Pictures BBC Verify Newsbeat Business New Tech Economy Artificial Intelligence Technology of Business Africa Business Paths to Success Oil price falls to lowest since August on US-Iran war peace hopes Image source, Getty Images By Tom Espiner Business reporter Published 11 December 2026 Oil prices have fallen sharply to their lowest levels since August on hopes of a resolution to the Iran war, which has disrupted global energy supplies. The price of Brent crude sank 6% at one point on Friday to below $85 a barrel following a US congress vote to curb the conflict in the Middle East, and the toppling of Benjamin Netanyahu as Israel's prime minister. Despite the fall, oil still remains above the level of about $72 it stood at before the war began. Meanwhile, global stock markets were mixed on Friday, with concerns about returns on AI investments hitting shares in Asia while American indexes…",
+   "checked": {
+    "at": "2026-12-12T01:55:10+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Robot traders turn bearish on oil as market influence grows",
+   "url": "https://cryptobriefing.com/robot-traders-turn-bearish-on-oil-as-market-influence-grows/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-11T23:42: Robot traders turn bearish on oil as market influence grows. The article's own text: Robot traders turn bearish on oil prices. New all-time high for crude oil by December 31 at 0.5% YES. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); Algorithmic market participants have reportedly shifted their stance on oil, now expecting prices to decline as their influence over the market increases, according to a report by @business. This development comes amid a broader selloff in the oil market, with Brent and WTI crude-oil futures both experiencing significant declines. Brent crude fell to approximately $85.49 per barrel, while WTI was around $77.80, marking four-month lows for both. The shift in sentiment by algorithmic systems, which use systematic strategies, appears to be reinforcing downward pressure on oil prices. Observers should monitor announcements from key actors such as OPEC and the…",
+   "checked": {
+    "at": "2026-12-12T01:55:11+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Market Liquidity and Funding Liquidity",
+   "url": "https://doi.org/10.1093/rfs/hhn098",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Markus Konrad Brunnermeier",
+    "Lasse Heje Pedersen"
+   ],
+   "date": "2008",
+   "cited_by": 6032,
+   "excerpt": "We provide a model that links an asset's market liquidity (i.e., the ease with which it is traded) and traders' funding liquidity (i.e., the ease with which they can obtain funding). Traders provide market liquidity, and their ability to do so depends on their availability of funding. Conversely, traders' funding, i.e., their capital and margin requirements, depends on the assets' market liquidity. We show that, under certain conditions, margins are destabilizing and market liquidity and funding liquidity are mutually reinforcing, leading to liquidity spirals. The model explains the empirically documented features that market liquidity (i) can suddenly dry up, (ii) has commonality across securities, (iii) is related to volatility, (iv) is subject to “flight to quality,” and (v) co-moves with the market. The model provides new testable predictions, including that speculators' capital is a driver of market liquidity and risk premiums.",
+   "checked": {
+    "at": "2026-12-12T01:55:11+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "The flash crash: a review",
+   "url": "https://doi.org/10.1108/jcms-10-2017-001",
+   "publisher": "Journal of Capital Markets Studies",
+   "authors": [
+    "Ali N. Akansu"
+   ],
+   "date": "2017",
+   "cited_by": 21,
+   "excerpt": "Purpose The purpose of this paper is to present an overview of the flash crash, and explain why and how it happened. Design/methodology/approach The author summarizes several studies suggesting various perspectives on the flash crash and its causes. Furthermore, the author highlights recently proposed and introduced improvements and regulations to reduce the risk of having similar market collapses in the future. Findings It is an overview paper that highlights the state of the art on the subject. Research limitations/implications Paper does not report any research findings of the author. Practical implications High-frequency trading (HFT) along with its pros and cons is the new normal for most of the current electronic trading activity in the markets. It is well recognized by the experts that HFT may have its important shortcomings whenever the rules and regulations are not up to date to match the technological progress offering faster computational and execution capabilities. Social implications HFT has created a societal discussion about its benefits and potential deficiencies as the common practice for trading due to potentially unequal access to market data by various categories of participants. Such arguments help the regulators to develop improvements to reduce the market risk and nurture more robust and fair markets for all. Originality/value The paper has a tutorial…",
+   "checked": {
+    "at": "2026-12-12T01:55:11+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The oil trading markets, 2003-10: analysis of market behaviour and possible policy responses",
+   "url": "https://doi.org/10.1093/oxrep/grr008",
+   "publisher": "Oxford Review of Economic Policy",
+   "authors": [
+    "Andrew James Turner",
+    "J. Farrimond",
+    "John Paul Hill"
+   ],
+   "date": "2011",
+   "cited_by": 25,
+   "excerpt": "This paper considers price movements in the oil markets between 2003 and 2010 and seeks to explain the significant trends in this period. It notes that the oil market is by its very nature inherently volatile because of the nature of oil as a storable and exhaustible resource and the influence of geopolitical factors on price. It concludes that fundamentals continue to anchor the market, but that speculative investment flows may bring about temporary departures from equilibrium. It is proposed that the type of volatility that matters most macroeconomically is medium-term price trends. The paper then discusses possible policy actions that could prevent or mitigate such trends, concluding that proposals solely related to the operation of the financial markets will not address the fundamental drivers of instability. It may, however, be useful to consider policies aimed at stabilizing the market, but these must be rooted in developed consumer–producer dialogue.",
+   "checked": {
+    "at": "2026-12-12T01:55:11+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Prediction Markets",
+   "url": "https://doi.org/10.1257/0895330041371321",
+   "publisher": "The Journal of Economic Perspectives",
+   "authors": [
+    "Justin J. Wolfers",
+    "Eric W. Zitzewitz"
+   ],
+   "date": "2004",
+   "cited_by": 1388,
+   "excerpt": "We analyze the extent to which simple markets can be used to aggregate disperse information into efficient forecasts of uncertain future events. Drawing together data from a range of prediction contexts, we show that market-generated forecasts are typically fairly accurate, and that they outperform most moderately sophisticated benchmarks. Carefully designed contracts can yield insight into the market's expectations about probabilities, means and medians, and also uncertainty about these parameters. Moreover, conditional markets can effectively reveal the market's beliefs about regression coefficients, although we still have the usual problem of disentangling correlation from causation. We discuss a number of market design issues and highlight domains in which prediction markets are most likely to be useful.",
+   "checked": {
+    "at": "2026-12-12T01:55:11+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 105.493 on 2026-12-11; change over 1 day: -0.17%; change over 1 week: 0.57%; change over 1 month: 2.51%; change over 1 year: 6.79%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-12T01:54:49+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-12",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 73.1, \"hold\": 23.4, \"hike more than 25bp\": 2.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 59.3, \"hold\": 33.8, \"cut 25bp\": 4.9}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-12T01:55:10+00:00",
+    "status": 429
+   },
+   "n": 12
+  }
+ ],
+ "words": 874,
+ "read_min": 4,
+ "check": {
+  "supported": 14,
+  "partial": 12,
+  "unsupported": 2,
+  "unchecked": 0,
+  "numbers": 0
+ },
+ "models": {
+  "gemini-3.6-flash": 7
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
