@@ -1840,6 +1840,8 @@
      Inputs apply with the button, as before; Style shows on the chart as it is changed. */
   function indSettings(cell, x, tab) {
     var D = I.DEF[x.id]; if (!D) return;
+    /* «our» indicators open the script's own settings (its Inputs and its outputs), from every gear: legend, indicators list, phone menu */
+    if (D.ours && P.Pine && P.Pine.settings && cell.series && cell.series[x.u] && cell.series[x.u].pine) { P.Pine.settings(cell, x, cell.series[x.u]); return; }
     var wrap = h('<div class="pm-itabs"><div class="pm-itb" role="tablist"><button type="button" role="tab" data-tab="in"></button><button type="button" role="tab" data-tab="st"></button></div><div class="pm-itp" data-pane="in"></div><div class="pm-itp" data-pane="st"></div></div>');
     $('[data-tab=in]', wrap).textContent = T('is_inputs'); $('[data-tab=st]', wrap).textContent = T('is_style');
     var fin = D.ui ? typedSettings(cell, x, D) : plainInputs(cell, x, D);
