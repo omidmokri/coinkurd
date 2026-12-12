@@ -199,7 +199,8 @@ const DIAG_JS = `
     const r = window.__dres[id] || (window.__dres[id] = {});
     if (!err) { const c = (m && m.counts) || {}; r[tf] = { k: c.lines || c.signals || c.segs || c.bars || c.tables ? 'ok' : 'empty' }; return; }
     const o = { k: String(err.kind || 'runtime').slice(0, 20) };
-    if (err.fn) o.fn = nm(String(err.fn));
+    if (err.fn) o.fn = err.kind === 'libfn' ? String(err.fn).replace(/[^\\w]/g, '').slice(0, 40) : nm(String(err.fn));
+    if (typeof err.shape === 'string') o.shape = err.shape.replace(/[^A-Za-z0-9 ."…:,()\\[\\]=_<>+*\\/?!&|%-]/g, '').slice(0, 140);
     if (Array.isArray(err.feat)) o.feat = err.feat.map(nm).filter(Boolean).slice(0, 10);
     if (err.id) o.id = nm(String(err.id));
     if (err.v) o.v = +err.v || 0;
@@ -217,6 +218,7 @@ const DIAG_JS = `
     return ids.length;
   };
   // whether each library a script imports is in the vault now (found by its name or its library("…") line); yes or no only
+  window.__names = () => items.map(x => String(x.name || '').replace(/[^\\w .&+()-]/g, '').slice(0, 60)).slice(0, 300);
   window.__libs = async function (paths) {
     const o = {};
     for (const p of paths.slice(0, 30)) { try { o[p] = !!(await libCode(String(p).split('/')[1], p)); } catch { o[p] = false; } }
@@ -246,6 +248,9 @@ function patchRunner(js) {
   const P = [
     ['const POOL = 8, UNITS = 3,', `const POOL = ${HELPERS}, UNITS = ${UNITS},`],
     ['BUDGET = 60000', 'BUDGET = 1e15'],
+    // a library saved with its version in the name (enhanced_ta_14) is taken first for that version
+    ['  const it = items.find(x => want.includes(norm(x.name)));',
+      '  const ver = String(path || \'\').split(\'/\')[2] || \'\', vw = ver ? want.flatMap(w => [w + ver, w + \'v\' + ver]) : [];\n  const it = (vw.length && items.find(x => vw.includes(norm(x.name)))) || items.find(x => want.includes(norm(x.name)));'],
     // longer timeframes first; within a timeframe, in the order they came (the biggest markets first)
     ['inQ.add(key); units.push({ key, s, tf, send, ids, left: 0, res: {}, scn: {}, styles: {} });',
       'inQ.add(key); { const nu = { key, s, tf, send, ids, left: 0, res: {}, scn: {}, styles: {} }, v = (TFS[tf] || [0, 0])[1]; let i = units.length; while (i > 0 && (TFS[units[i - 1].tf] || [0, 0])[1] < v) i--; units.splice(i, 0, nu); }'],
@@ -418,7 +423,8 @@ const api = http.createServer(async (req, res) => {
       const want = [...new Set(Object.values(r).flatMap(x => Object.values(x || {})).filter(e => e && e.k === 'import' && typeof e.lib === 'string').map(e => e.lib))];
       try { if (want.length && page) libs = await page.evaluate(w => window.__libs ? window.__libs(w) : {}, want); } catch { }
       const fit = {}; for (const id of Object.keys(SFIT)) fit[id] = SFIT[id].k;
-      return send(res, req, 200, { at: diagAt, res: r, libs, fit }, { 'cache-control': 'no-store' });
+      let names = []; try { names = page ? await page.evaluate(() => window.__names ? window.__names() : []) : []; } catch { }
+      return send(res, req, 200, { at: diagAt, res: r, libs, fit, names }, { 'cache-control': 'no-store' });
     }
     if (p[1] === 'list' && p.length === 2) { const L = await list(); return L ? send(res, req, 200, L) : proxySig(req, res, '/v1/list', ''); }
     const s = u.searchParams.get('s') || '', tf = u.searchParams.get('tf') || '';

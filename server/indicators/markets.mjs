@@ -42,9 +42,11 @@ const FUTC = ['BTC', 'ETH'];
 const SITE = 'https://entekhab.net';
 // E_ keys: [source, what]
 const EXT = { TOTAL: ['cmc', 'tot'], TOTAL2: ['cmc', 'alt'], TOTAL3: ['cmc', 'alt3'], BTCD: ['cmc', 'btcd'], ETHD: ['cmc', 'ethd'], USDTD: ['cmc', 'usdtd'],
-  MVRV: ['cm', 'CapMVRVCur'],
+  MVRV: ['cm', 'CapMVRVCur'], RCAP: ['cm', 'RCAP'],
   NDX: ['y', '^NDX'], SPX: ['y', '^GSPC'], DJI: ['y', '^DJI'], VIX: ['y', '^VIX'], DXY: ['y', 'DX-Y.NYB'], US10Y: ['y', '^TNX'], QQQ: ['y', 'QQQ'], SPY: ['y', 'SPY'],
-  BITB: ['y', 'BITB'], IBIT: ['y', 'IBIT'], GBTC: ['y', 'GBTC'], FBTC: ['y', 'FBTC'], ARKB: ['y', 'ARKB'], HODL: ['y', 'HODL'], ETHA: ['y', 'ETHA'], MSTR: ['y', 'MSTR'], COIN: ['y', 'COIN'] };
+  BITB: ['y', 'BITB'], IBIT: ['y', 'IBIT'], GBTC: ['y', 'GBTC'], FBTC: ['y', 'FBTC'], ARKB: ['y', 'ARKB'], HODL: ['y', 'HODL'], ETHA: ['y', 'ETHA'], MSTR: ['y', 'MSTR'], COIN: ['y', 'COIN'],
+  BTCW: ['y', 'BTCW'], BTCO: ['y', 'BTCO'], BRRR: ['y', 'BRRR'], EZBC: ['y', 'EZBC'], DEFI: ['y', 'DEFI'], BITO: ['y', 'BITO'], BTC: ['y', 'BTC'],
+  ETHE: ['y', 'ETHE'], ETH: ['y', 'ETH'], FETH: ['y', 'FETH'], ETHW: ['y', 'ETHW'], CETH: ['y', 'CETH'], EZET: ['y', 'EZET'], QETH: ['y', 'QETH'], ETHV: ['y', 'ETHV'] };
 
 // coins the exchanges now list under a new ticker (the site's list still uses the old one)
 const RENAMED = { TON: 'GRAM' };
@@ -52,6 +54,7 @@ const RENAMED = { TON: 'GRAM' };
 function kindOf(s) {
   if (typeof s !== 'string' || !SYM_RE.test(s)) return null;
   if (s.startsWith('CH_')) return CHAIN[s.slice(3)] ? { kind: 'chain', key: s.slice(3) } : null;
+  if (/^E_OI[A-Z0-9]{2,8}$/.test(s)) return { kind: 'ext', key: s.slice(2), src: 'oi', what: s.slice(4) };
   if (s.startsWith('E_')) return EXT[s.slice(2)] ? { kind: 'ext', key: s.slice(2), src: EXT[s.slice(2)][0], what: EXT[s.slice(2)][1] } : null;
   if (s.startsWith('IR_')) { const k = s.slice(3); return IRCAT[k] ? { kind: 'ir', key: k } : null; }
   if (s.startsWith('FX_')) { const a = s.slice(3, 6), b = s.slice(6); return a !== b && /^[A-Z]{3}$/.test(a) ? { kind: 'fx2', a, b } : null; }
@@ -68,6 +71,7 @@ function tfOk(k, tf) {
   if (k.kind === 'ir') return TFX[tf] >= (IRCAT[k.key][3] ? DAY : 300);
   if (k.kind === 'fx2' || k.kind === 'fxr') return TFX[tf] >= DAY;
   if (k.kind === 'ext' && k.src === 'cmc') return TFX[tf] >= 3600;
+  if (k.kind === 'ext' && k.src === 'oi') return TFX[tf] >= 300;
   return true;
 }
 
@@ -376,6 +380,29 @@ const cmPts = (metric, now) => cached('cm:' + metric, 3 * 3600e3, async () => {
   if (!out.length) throw new Error('src');
   return out.sort((a, b) => a[0] - b[0]);
 });
+// realized cap: Coin Metrics' free data has no CapRealUSD, but its market cap ÷ MVRV is exactly that
+async function rcapPts(now) {
+  const [mc, mv] = await Promise.all([cmPts('CapMrktCurUSD', now), cmPts('CapMVRVCur', now)]);
+  const M = new Map(mv);
+  return mc.filter(([t]) => M.get(t) > 0).map(([t, v]) => [t, v / M.get(t)]);
+}
+// open interest of a Binance USDT perpetual (TradingView's BINANCE:XXXUSDT.P_OI), in coins; Binance keeps the last 30 days
+const OI_NAT = ['1d', '12h', '6h', '4h', '2h', '1h', '30m', '15m', '5m'];
+async function oiRows(coin, tf, T) {
+  const per = OI_NAT.find(x => TFX[tf] % TFX[x] === 0);
+  if (!per || !/^[A-Z0-9]{2,8}$/.test(coin)) return [];
+  const pts = []; let end = 0;
+  for (let pg = 0; pg < 3; pg++) {
+    const j = await getJ('https://fapi.binance.com/futures/data/openInterestHist?symbol=' + coin + 'USDT&period=' + per + '&limit=500' + (end ? '&endTime=' + end : ''), 15000, 300, T);
+    const a = Array.isArray(j) ? j.filter(r => r && r.timestamp > 0 && +r.sumOpenInterest > 0) : [];
+    if (!a.length) break;
+    for (const r of a) pts.push([Math.floor(r.timestamp / 1000), +r.sumOpenInterest]);
+    end = Math.min(...a.map(r => r.timestamp)) - 1;
+    if (a.length < 500) break;
+  }
+  const base = dedupRows(pts.map(([t, v]) => [t, v, v, v, v, 0]));
+  return rollUp(base, tf);
+}
 const Y_NAT = { '1m': ['1m', '7d'], '5m': ['5m', '60d'], '15m': ['15m', '60d'], '30m': ['30m', '60d'], '1h': ['60m', '730d'], '1d': ['1d', 'max'], '1w': ['1wk', 'max'], '1M': ['1mo', 'max'] };
 async function yahooRows(ysym, tf, T) {
   const p = planTf(tf, Object.keys(Y_NAT)); if (!p) return [];
@@ -404,8 +431,19 @@ async function marketRows(sym, tf, now, T = null) {
     const m = !rows.length && /^(1000000|10000|1000|1M)([A-Z0-9]{2,10})$/.exec(k.base);
     if (m) { const x = m[1] === '1M' ? 1e6 : +m[1]; rows = (await cryptoRows(m[2] + 'USDT', tf, false, T)).map(r => [r[0], r[1] * x, r[2] * x, r[3] * x, r[4] * x, r[5] / x]); }
   }
-  else if (k.kind === 'ext') rows = k.src === 'cmc' ? await cmcRows(k.what, tf, now) : k.src === 'cm' ? dailyRows((await cmPts(k.what, now)).map(([t, v]) => [t + DAY, v]), tf) : await yahooRows(k.what, tf, T);
-  else if (k.kind === 'pair') rows = await cryptoRows(k.pair, tf, true, T);
+  else if (k.kind === 'ext') rows = k.src === 'cmc' ? await cmcRows(k.what, tf, now) : k.src === 'oi' ? await oiRows(k.what, tf, T)
+    : k.src === 'cm' ? dailyRows((k.what === 'RCAP' ? await rcapPts(now) : await cmPts(k.what, now)).map(([t, v]) => [t + DAY, v]), tf) : await yahooRows(k.what, tf, T);
+  else if (k.kind === 'pair') {
+    rows = await cryptoRows(k.pair, tf, true, T);
+    // a pair no exchange lists (SHIBBTC): the two coins' USDT markets divided bar by bar
+    const m = !rows.length && /^([A-Z0-9]{2,12})(BTC|ETH|BNB)$/.exec(k.pair);
+    if (m && m[1] !== m[2]) {
+      const [a, b] = await Promise.all([cryptoRows(m[1] + 'USDT', tf, false, T), cryptoRows(m[2] + 'USDT', tf, false, T)]);
+      const B = new Map(b.map(r => [r[0], r]));
+      for (const r of a) { const d = B.get(r[0]); if (!d || !(d[1] > 0 && d[2] > 0 && d[3] > 0 && d[4] > 0)) continue;
+        const o = r[1] / d[1], h = r[2] / d[2], l = r[3] / d[3], c = r[4] / d[4]; rows.push([r[0], o, Math.max(o, h, l, c), Math.min(o, h, l, c), c, r[5]]); }
+    }
+  }
   else if (k.kind === 'fut') rows = await futRows(k.base, tf, now);
   else if (k.kind === 'ir') rows = await irRows(k.key, tf, now);
   else if (k.kind === 'irt') { const [r, pts] = await Promise.all([cryptoRows(k.base + 'USDT', tf), tomanRate(now)]); rows = conv(r, tf, pts, false); }
