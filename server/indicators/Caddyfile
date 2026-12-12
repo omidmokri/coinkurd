@@ -5,3 +5,6 @@
 	reverse_proxy runner:8080
 	header -Server
 }
+
+# Extra sites written by other Entekhab installers (for example the trade bot dashboard). None yet is fine.
+import /etc/caddy/sites/*.caddy

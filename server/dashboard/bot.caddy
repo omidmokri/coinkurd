@@ -1,0 +1,28 @@
+# Dashboard of the trade bot «انتخاب» (FreqUI), behind the same HTTPS front door. Read-only: the only writes let
+# through are signing in and reading chart data; starting, stopping, buying, selling and settings are refused here.
+# BOT_HOST_HERE is replaced with the server's own name by dashboard.sh.
+BOT_HOST_HERE {
+	log {
+		output file /var/log/caddy/bot-access.log {
+			roll_size 10MiB
+			roll_keep 5
+		}
+		format json
+	}
+	request_body {
+		max_size 64KB
+	}
+	@write {
+		not method GET HEAD OPTIONS
+		not path /api/v1/token/login /api/v1/token/refresh /api/v1/pair_candles /api/v1/pair_history
+	}
+	respond @write "read-only dashboard" 403
+	reverse_proxy entekhab-bot:8080
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000"
+		X-Frame-Options DENY
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+}
