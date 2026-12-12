@@ -6,7 +6,9 @@
 (function () {
   'use strict';
   var P = window.PRO, I = P && P.ind; if (!I) return;
-  var API = 'https://sig.entekhab.net/v1/', LS = 'ek_ours_list', TTL = 60e3, MAXN = 5000;
+  /* Omid's own server runs every indicator on every market and timeframe and serves the results itself; until it answers,
+     and for anything it has not made yet, sig.entekhab.net does as before */
+  var API = 'https://sig.entekhab.net/v1/', SRV = 'https://77-216-236-152.sslip.io/v1/', IND = API, LS = 'ek_ours_list', TTL = 60e3, MAXN = 5000;
   var ORDER = I.ORDER_OURS = [], META = {}, SYMS = {}, DATA = {}, BUSY = {}, MISS = {}, MEMO = {};
   var HEX = /^#[0-9a-f]{6}$/i, RID = /^[a-z0-9][a-z0-9-]{1,40}$/, RTF = /^\d{1,3}(?:m|h|d|w|M)$/, RKEY = /^[A-Za-z0-9_ -]{1,40}$/;
   var st = { list: 'wait' };                                         /* wait · ok · fail: what the dialog says while the list is away */
@@ -19,7 +21,7 @@
     if (!L || !Array.isArray(L.list)) return false;
     var S = P.STR || {}, syms = {}, order = [];
     (Array.isArray(L.symbols) ? L.symbols : []).forEach(function (s) { if (typeof s === 'string' && s.length < 24) syms[s] = 1; });
-    L.list.slice(0, 40).forEach(function (x) {
+    L.list.slice(0, 200).forEach(function (x) {
       if (!x || !RID.test(x.id || '') || !x.name || !x.style || !x.style.lines || typeof x.style.lines !== 'object' || !Array.isArray(x.tfs)) return;
       var id = pid(x.id), sl = x.style.lines, keys = Object.keys(sl).filter(function (k) { return RKEY.test(k); }).slice(0, 16), tfs = x.tfs.filter(function (t) { return RTF.test(t); });
       if (!tfs.length || order.indexOf(id) >= 0) return;
@@ -72,7 +74,7 @@
   function fetchOne(id, s, tf, k) {
     if (BUSY[k]) return; BUSY[k] = 1;
     var old = DATA[k];
-    P.getJSON(API + 'ind/' + META[id].id + '?s=' + encodeURIComponent(s) + '&tf=' + encodeURIComponent(tf), 12000).then(function (j) {
+    P.getJSON(IND + 'ind/' + META[id].id + '?s=' + encodeURIComponent(s) + '&tf=' + encodeURIComponent(tf), 12000).then(function (j) {
       var d = clean(j); DATA[k] = { at: Date.now(), d: d };
       if (!old || !old.d || !d || old.d.ran !== d.ran || old.d.asOf !== d.asOf) { delete MEMO[k]; if (P.redrawInds) P.redrawInds(); }
     }, function (e) {
@@ -113,11 +115,18 @@
     st.list = ORDER.length ? 'ok' : 'wait';
     if (!P.getJSON) { st.list = ORDER.length ? 'ok' : 'fail'; return; }
     P.getJSON(API + 'list', 12000).then(function (L) {
+      if (IND === SRV) return;                                         /* the server's fuller list came first */
       var before = JSON.stringify(ORDER) + JSON.stringify(ORDER.map(function (id) { return I.DEF[id].plots; }));
       if (!reg(L)) throw 0;
       try { localStorage.setItem(LS, JSON.stringify(L)); } catch (e) { }
       if (before !== JSON.stringify(ORDER) + JSON.stringify(ORDER.map(function (id) { return I.DEF[id].plots; })) && P.redrawInds) P.redrawInds(true);
     }).catch(function () { if (!ORDER.length) st.list = 'fail'; });
+    P.getJSON(SRV + 'list', 15000).then(function (L) {
+      if (!L || !L.server || !reg(L)) return;
+      IND = SRV; MISS = {};
+      try { localStorage.setItem(LS, JSON.stringify(L)); } catch (e) { }
+      st.list = 'ok'; if (P.redrawInds) P.redrawInds(true);
+    }, function () { });
   }
   /* the full picture (pine.js draws it as TradingView does): everything the script's code drew on Omid's server, with
      its own Inputs. With the script's own settings it is read as stored; with a visitor's own values the server runs the
@@ -133,7 +142,7 @@
     var m = META[id], q = '?s=' + encodeURIComponent(s) + '&tf=' + encodeURIComponent(tf), r0 = SC[k];
     SC[k] = { at: Date.now(), st: r0 && r0.sc ? r0.st : 'wait', sc: r0 && r0.sc, busy: 1 };
     if (!ov) {
-      P.getJSON(API + 'scene/' + m.id + q, 20000).then(function (sc) {
+      P.getJSON(IND + 'scene/' + m.id + q, 20000).then(function (sc) {
         sceneSet(k, okScene(sc) ? { at: Date.now(), st: 'ok', sc: sc } : { at: Date.now(), st: 'none' });
       }, function (e) { sceneSet(k, r0 && r0.sc ? { at: Date.now(), st: 'ok', sc: r0.sc } : { at: Date.now(), st: e && e.status === 404 || e && e.status === 400 ? 'none' : 'err' }); });
       return;
