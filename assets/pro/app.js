@@ -887,7 +887,7 @@
     if (Array.isArray(s.lv)) o.lv = s.lv.slice(0, 40).map(function (l) { return l && isFinite(parseFloat(l.v)) ? { v: parseFloat(l.v), c: HEX.test(l.c) ? l.c : '#ffffff', a: Math.round(stNum(l.a, 0, 100, 22)), w: stNum(l.w, 0.5, 8, 1), d: stNum(l.d, 0, 4, 2) | 0, h: l.h ? 1 : 0, ax: l.ax ? 1 : 0 } : null; }).filter(Boolean);
     if (s.bg && typeof s.bg === 'object' && (s.bg.on || D.bg0)) o.bg = { on: s.bg.on ? 1 : 0, c: HEX.test(s.bg.c) ? s.bg.c : '#7e57c2', a: Math.round(stNum(s.bg.a, 0, 100, 10)) };
     if (s.vis && typeof s.vis === 'object') { var vs = {}; VIS.forEach(function (v) { var r = s.vis[v[0]]; if (Array.isArray(r)) { var a = Math.max(1, Math.min(v[1], r[1] | 0 || 1)), b = Math.max(a, Math.min(v[1], r[2] | 0 || v[1])); vs[v[0]] = [r[0] ? 1 : 0, a, b]; } }); if (Object.keys(vs).length) o.vis = vs; }
-    if (s.si === 0) o.si = 0; if (s.sv === 0) o.sv = 0;
+    if (s.si === 0 || s.si === 1) o.si = s.si; if (s.sv === 0 || s.sv === 1) o.sv = s.sv;
     if (s.fill && typeof s.fill === 'object' && (s.fill.h || HEX.test(s.fill.c))) o.fill = { h: s.fill.h ? 1 : 0, c: HEX.test(s.fill.c) ? s.fill.c : null, a: Math.round(stNum(s.fill.a, 0, 100, 8)) };
     if (s.prec != null && s.prec !== '') o.prec = stNum(s.prec, 0, 8, 2) | 0;
     if (s.min != null && s.min !== '' && isFinite(parseFloat(s.min))) o.min = parseFloat(s.min);
@@ -1236,15 +1236,15 @@
     var self = this, html = '', VALS = [], SIG = [];
     this.cfg.inds.forEach(function (x, j) {
       var D = I.DEF[x.id], rec = self.series[x.u], v = self.lastVals && self.lastVals[x.u];
-      var name = st.look.iInp && !(x.st && x.st.si === 0) ? indName(x) : indShort(x), vals = '';
-      if (rec && rec.pine && !x.off) { var bare = !st.look.iInp || (x.st && x.st.si === 0); name = P.Pine.title(rec, bare) || name; if (bare) name = String(name).replace(/\s*\([^()]*\)\s*$/, ''); var n0 = (self.replay ? self.replay.i + 1 : self.bars.length); vals = P.Pine.legend(rec, idx == null ? null : Math.min(idx, n0 - 1)); }
+      var slOn = function (k, g) { var v = x.st && x.st[k]; return v === 1 || (v !== 0 && !!g); }, name = slOn('si', st.look.iInp) ? indName(x) : indShort(x), vals = '';
+      if (rec && rec.pine && !x.off) { var bare = !slOn('si', st.look.iInp); name = P.Pine.title(rec, bare) || name; if (bare) name = String(name).replace(/\s*\([^()]*\)\s*$/, ''); var n0 = (self.replay ? self.replay.i + 1 : self.bars.length); vals = P.Pine.legend(rec, idx == null ? null : Math.min(idx, n0 - 1)); }
       else if (rec && rec.pend && !x.off) vals = '<span class="pm-mute">' + esc(T(rec.pend === 'err' ? 'oursFail' : rec.pend === 'none' ? 'oursNoScene' : 'loading')) + '</span>';
       else if (D && rec && v && !x.off) {
         var n = (self.replay ? self.replay.i + 1 : self.bars.length), i = idx == null ? n - 1 : idx;
         if (D.leg) vals = D.leg.map(function (k) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val)) return ''; var col = k === 'v' ? I.kvolRgba(v.base[i], 1) : (v.col[k] && v.col[k][i]) || '#9ca3af'; return '<b style="color:' + col + '">' + P.fmtV(val) + '</b>'; }).join(' ');
         else vals = rec.keys.map(function (k, q) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val) || (D.sparse && D.sparse[k])) return ''; var PQ = D.tvb ? plotSt(x, D, q) : null; if (PQ && PQ.h) return ''; var col = PQ && D.plots[q][1] !== 'hist' ? PQ.c : D.plots[q][2] || '#9ca3af'; return '<b style="color:' + col + '">' + (x.id === 'vol' && k === 'vol' ? P.fmtV(val) : Math.abs(val) >= 1000 || D.pane !== true ? self.fmt(val) : val.toFixed(2)) + '</b>'; }).join(' ');
       }
-      if (!st.look.iVals || (x.st && x.st.sv === 0)) vals = ''; if (!st.look.iTitle) name = '';
+      if (!slOn('sv', st.look.iVals)) vals = ''; if (!st.look.iTitle) name = '';
       VALS.push(vals); SIG.push(x.u + '|' + (x.off ? 1 : 0) + '|' + name);
       html += '<div class="pm-li' + (x.off ? ' off' : '') + '" data-u="' + esc(x.u) + '"><span class="pm-ln">' + esc(name) + '</span> <span class="pm-lvv">' + vals + '</span>' +
         '<span class="pm-lact"><button type="button" class="pm-ib" data-a="eye" title="' + esc(T(x.off ? 'show' : 'hide')) + '" aria-label="' + esc(T(x.off ? 'show' : 'hide') + ' · ' + name) + '">' + ic(x.off ? 'eyeoff' : 'eye') + '</button>' +
@@ -2171,7 +2171,7 @@
     }
     /* TradingView's «Inputs in status line» and «Values in status line», for this indicator alone */
     head(T('is_outv'));
-    [['si', 'is_inSL'], ['sv', 'is_valSL']].forEach(function (o) { var lb = h('<label class="pm-sc pm-slt"></label>'); lb.appendChild(chk(S[o[0]] !== 0, function (v) { if (v) delete S[o[0]]; else S[o[0]] = 0; commit(); }, T(o[1]))); lb.appendChild(d.createTextNode(T(o[1]))); f.appendChild(lb); });
+    [['si', 'is_inSL'], ['sv', 'is_valSL']].forEach(function (o) { var lb = h('<label class="pm-sc pm-slt"></label>'); lb.appendChild(chk(S[o[0]] === 1 || (S[o[0]] !== 0 && !!st.look[o[0] === 'si' ? 'iInp' : 'iVals']), function (v) { S[o[0]] = v ? 1 : 0; commit(); }, T(o[1]))); lb.appendChild(d.createTextNode(T(o[1]))); f.appendChild(lb); });
     return f;
   }
 
