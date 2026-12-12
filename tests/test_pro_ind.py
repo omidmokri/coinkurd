@@ -459,10 +459,8 @@ def reference2(bars):
     tr2 = [NAN] + [max(h[i], c[i - 1]) - min(l[i], c[i - 1]) for i in range(1, len(c))]
     A, B, C = (zip2(r_sum(bp, n), r_sum(tr2, n), d_) for n in (7, 14, 28))
     R["uo"] = {"v": [100 * (4 * a + 2 * b + d) / 7 if isnum(a) and isnum(b) and isnum(d) else NAN for a, b, d in zip(A, B, C)]}
-    pf, ps = r_ema(c, 12), r_ema(c, 26)
-    pp = zip2(pf, ps, lambda a, b: 100 * (a - b) / b if b else NAN)
-    sg = r_ema(pp, 9)
-    R["ppo"] = {"ppo": pp, "signal": sg, "hist": zip2(pp, sg, lambda a, b: a - b)}
+    pf, ps = r_sma(c, 10), r_sma(c, 21)                  # TradingView's Price Oscillator: SMA 10 / 21, in percent
+    R["ppo"] = {"v": zip2(pf, ps, lambda a, b: 100 * (a - b) / b if b else NAN)}
     pc = [NAN] + [c[i] - c[i - 1] for i in range(1, len(c))]
     ts = zip2(r_ema(r_ema(pc, 25), 13), r_ema(r_ema([abs(x) if isnum(x) else NAN for x in pc], 25), 13), lambda a, b: 100 * a / b if b else NAN)
     R["tsi"] = {"tsi": ts, "signal": r_ema(ts, 13)}
@@ -558,7 +556,7 @@ def reference(bars):
     R = {}
     R["sma"] = {"v": r_sma(c, 9)}
     R["ema"] = {"v": r_ema(c, 9)}
-    R["wma"] = {"v": r_wma(c, 20)}
+    R["wma"] = {"v": r_wma(c, 9)}                            # TradingView default length 9
     mid = r_sma(c, 20)
     sd = [statistics.pstdev(window(c, i, 20)) if i >= 19 else NAN for i in range(len(c))]
     R["bb"] = {"mid": mid, "up": [m + 2 * s for m, s in zip(mid, sd)], "lo": [m - 2 * s for m, s in zip(mid, sd)]}
@@ -689,7 +687,7 @@ def main():
             ("OBV adds volume on up closes", js["obv"]["v"][5] == 5),
             ("ROC(9) needs 10 bars", js["roc"]["v"][5] is None)]
     w = run_js([{"t": i, "o": x, "h": x, "l": x, "c": x, "v": 1} for i, x in enumerate([1, 2, 3, 4] * 6)])
-    hand.append(("WMA(20) by hand", close(sum((k + 1) * x for k, x in enumerate(([1, 2, 3, 4] * 6)[-20:])) / 210, w["wma"]["v"][23])))
+    hand.append(("WMA(9) by hand", close(sum((k + 1) * x for k, x in enumerate(([1, 2, 3, 4] * 6)[-9:])) / 45, w["wma"]["v"][23])))
     for name, good in hand:
         checks += 1
         if not good:
