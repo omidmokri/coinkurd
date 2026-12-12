@@ -1155,3 +1155,25 @@ body.pm-odsheet #ask-fab{visibility:hidden}
 #pro.pm-light .pm-xc{background:rgba(0,0,0,.03);border-color:rgba(0,0,0,.1)}#pro.pm-light .pm-xc b{color:#20201e}#pro.pm-light .pm-xdf{background:#f4f4f0;border-color:rgba(0,0,0,.1)}#pro.pm-light .pm-xdf figcaption,#pro.pm-light .pm-xht,#pro.pm-light .pm-xst tbody th{color:#3a3a36}#pro.pm-light .pm-xht b{color:#111}
 .pm-xhb .pm-sc{flex-direction:row;display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mute);white-space:nowrap}
 .pm-xsw{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+/* «our» indicators drawn as TradingView draws them (pine.js): the script's tables on the chart, label tooltips, the settings window */
+.pm-ptbl{position:absolute;pointer-events:none;z-index:3;overflow:hidden}
+.pm-ptbl[hidden]{display:none}
+.pm-ptb{pointer-events:auto;font-variant-numeric:tabular-nums}
+.pm-ptb td{border:0}
+.pm-ptip{position:absolute;z-index:6;max-width:280px;padding:6px 9px;border-radius:4px;background:#131722;color:#d1d4dc;border:1px solid #363a45;font:12px/1.4 -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif;white-space:pre-wrap;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.pm-ptip[hidden]{display:none}
+.pm-pset .pm-itp{max-height:min(60vh,520px);overflow:auto;padding-inline-end:2px}
+.pm-prow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:5px 2px}
+.pm-pin{display:flex;align-items:center;gap:8px;font-size:13px;color:#d1d4dc;min-width:0;flex:1 1 220px}
+.pm-pin .pm-pt{flex:0 1 46%;min-width:80px;overflow:hidden;text-overflow:ellipsis}
+.pm-pin .pm-in{flex:1 1 auto;min-width:70px;width:auto;padding:6px 8px;font-size:13px}
+.pm-pin input[type=checkbox]+.pm-pt{flex:1 1 auto}
+.pm-pin textarea.pm-in{min-height:60px;resize:vertical}
+.pm-pgrp{margin:12px 0 4px;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:#9598a1}
+.pm-ptip-i{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1px solid #6a6d78;color:#9598a1;font:600 10px/1 sans-serif;cursor:help;flex:0 0 auto}
+.pm-pcol{display:inline-flex;align-items:center;gap:4px}
+.pm-pcol input[type=color]{width:30px;height:26px;padding:1px;border:1px solid rgba(255,255,255,.15);border-radius:4px;background:none;cursor:pointer}
+.pm-pcol .pm-rg{width:56px}
+.pm-psr{margin:4px 0}
+.pm-pfoot{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+.pm-pfoot .pm-sp{flex:1}
