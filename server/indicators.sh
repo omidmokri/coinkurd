@@ -10,7 +10,7 @@
 #   4. gives the trade bot the EntekhabSignals strategy (paper money only; dry_run must stay true)
 # Indicator code stays in the vault; nothing here stores it. Real-money trading stays Omid's own decision.
 set -Eeuo pipefail
-COMMIT="599aed9fa3a17fb910b7c5bcb4c6d623ea404bf2"
+COMMIT="be6b4a758e9d5d36be7445ffc473f31c95803eb7"
 VAULT_URL="https://entekhab-vault.omid-mokri.workers.dev"
 KEY=/etc/entekhab/runner-key.pem
 DIR=/opt/entekhab/indicators
@@ -53,9 +53,10 @@ get runner.mjs de8472ef46fc8ff6d5584b6e865a0ef4fe8929eae357a5357862d41e23ca95f7
 get markets.mjs feaeb675a8883d7bedcbe5e6cec1dfca5ddfa8289b63df1fec53bebaa422420a
 get corefix.mjs a491ce739d7dab03c683c9830add47222f37bd2c1766c895003e9120969d40f9
 get Dockerfile 1aa8853a5334451558f5b360777ad72f9cd4c868ccbf27c9c8a67e72acfac3ec
-get docker-compose.yml 2f7c87854bfc6e459ae226ed5473069f037886309ee8059e7235f0f57951ce79
-get Caddyfile ff6821e6c5a0041655e31efb736f03b3bbd61422fa173ca7815ac345da528556
+get docker-compose.yml 127d564d960f99535c34bd9ecf96eb054e96d1cebc2b1c2a904339c64fd821a9
+get Caddyfile 9786466d6461d8c07f52ccea348969d06d203a44a2fec3b88a5fb0e9466ce3ad
 get EntekhabSignals.py fbe3ab489c2083b83e79dcc9c6332dbaa6f952bc0f24f13754ed4ec66b0415aa
+mkdir -p sites /var/log/entekhab-caddy; chmod 700 /var/log/entekhab-caddy
 IP=$(ip -4 route get 1.1.1.1 | awk '{for(i=1;i<NF;i++) if($i=="src") print $(i+1)}')
 [ -n "$IP" ] || die "could not find this server's public address"
 SITE_HOST="${IP//./-}.sslip.io"
