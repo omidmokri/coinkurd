@@ -17,6 +17,7 @@ import { availableParallelism, totalmem } from 'node:os';
 import http from 'node:http';
 import path from 'node:path';
 import * as MK from './markets.mjs';
+import { patchCore, CORE_VER } from './corefix.mjs';
 
 const VAULT = (process.env.VAULT_URL || '').replace(/\/+$/, '');
 if (!(/^https:\/\/[a-z0-9.-]+$/i.test(VAULT) || (process.env.RUNNER_TEST === '1' && /^http:\/\/127\.0\.0\.1:\d+$/.test(VAULT)))) { console.error('VAULT_URL must be https://host'); process.exit(2); }
@@ -73,7 +74,28 @@ let SYMS = [];
 async function serverCfg(orig) {
   SYMS = await allSyms();
   // every market and timeframe; an indicator Omid pinned to its own timeframes keeps them (his choice)
-  return { ...orig, syms: SYMS, cur: [], tfs: TFS, fit: orig.fit || {}, only: orig.only || {} };   // the vault's own check: scripts that cannot run here are skipped
+  return { ...orig, syms: SYMS, cur: [], tfs: TFS, fit: mergedFit(orig), only: orig.only || {} };   // the vault's own check: scripts that cannot run here are skipped
+}
+// a script the vault's own check (on his PC) could not run is checked again here, with this server's engine fixes
+// (corefix.mjs): the page checks it on BTC as it checks any new script, and what it finds is kept on this server only
+// (only the timeframe names, as the vault keeps them). His saved settings in the vault are not changed.
+const SFIT_F = path.join(DATA, 'fit-server.json');
+let SFIT = {};
+try { const j = JSON.parse(readFileSync(SFIT_F, 'utf8')); if (j && j.ev === CORE_VER && j.fit && typeof j.fit === 'object') SFIT = j.fit; } catch { }
+function mergedFit(orig) {
+  const o = { ...((orig && orig.fit) || {}) };
+  for (const [id, f] of Object.entries(o)) if (f && f.k === 'fail') { if (SFIT[id]) o[id] = SFIT[id]; else delete o[id]; }
+  return o;
+}
+async function keepFit(fit) {
+  if (!fit || typeof fit !== 'object' || !ORIG) return;
+  let n = 0;
+  for (const [id, f] of Object.entries(fit)) {
+    const was = ORIG.fit && ORIG.fit[id];
+    if (!ID_RE.test(id) || !was || was.k !== 'fail' || !f || typeof f !== 'object') continue;
+    SFIT[id] = { t: Array.isArray(f.t) ? ALL_TFS.filter(x => f.t.includes(x)) : [], k: /^[a-z]{1,10}$/.test(f.k) ? f.k : 'fail', at: Date.now() }; n++;
+  }
+  if (n) { await writeAtomic(SFIT_F, JSON.stringify({ ev: CORE_VER, fit: SFIT })); log('checked again here:', n, 'scripts the vault could not run;', Object.values(SFIT).filter(x => x.k !== 'fail').length, 'of', Object.keys(SFIT).length, 'now run'); }
 }
 
 // ---------------------------------------------------------------- candles, straight from the sources
@@ -194,6 +216,12 @@ const DIAG_JS = `
     for (const tf of tfs) if (TFS[tf]) startUnit({ key: 'diag|' + tf, s: 'BTC', tf, send: false, diag: true, ids, left: 0, res: null, scn: null, styles: null, prio: 1 });
     return ids.length;
   };
+  // whether each library a script imports is in the vault now (found by its name or its library("…") line); yes or no only
+  window.__libs = async function (paths) {
+    const o = {};
+    for (const p of paths.slice(0, 30)) { try { o[p] = !!(await libCode(String(p).split('/')[1], p)); } catch { o[p] = false; } }
+    return o;
+  };
 })();`;
 let diagAt = 0;
 async function diag() {
@@ -246,6 +274,8 @@ async function routes(ctx) {
       ["id: q && (FEAT_NS.test(q[1]) || FEAT_WORDS.has(q[1])) ? q[1] : undefined };", "id: q && (FEAT_NS.test(q[1]) || FEAT_WORDS.has(q[1])) ? q[1] : undefined, msg: msgShape(msg) };"]]) {
       if (body.includes(a)) body = body.replace(a, b); else log('runner core changed: an error-note change did not apply');
     }
+    const fx = patchCore(body); body = fx.body;
+    if (fx.missed.length) log('runner core changed:', fx.missed.length, 'engine fixes did not apply');
     await route.fulfill({ response: r, body });
   });
   await ctx.route(new RegExp('^' + V + '/api/(runcfg|runfit|universe|candles|signals|pushmeta)(\\?.*)?$'), async route => {
@@ -255,6 +285,11 @@ async function routes(ctx) {
         const r = await route.fetch(); const j = await r.json();
         if (!r.ok() || !j.cfg) return route.fulfill({ response: r });
         ORIG = j.cfg; return json(route, 200, { cfg: await serverCfg(ORIG) });
+      }
+      if (p === '/api/runfit' && m === 'POST') {
+        let b = null; try { b = JSON.parse(q.postData() || 'null'); } catch { }
+        await keepFit(b && b.fit);
+        return json(route, 200, ORIG ? { fit: mergedFit(ORIG) } : { ok: true });
       }
       if (p === '/api/runcfg' || p === '/api/runfit') return json(route, 200, ORIG ? { cfg: await serverCfg(ORIG) } : { ok: true });   // his saved settings stay as he left them
       if (p === '/api/universe') return json(route, 200, await universe());
@@ -379,8 +414,11 @@ const api = http.createServer(async (req, res) => {
     if (limited(ip)) return send(res, req, 429, { error: 'slow_down' });
     if (p[1] === 'health') return send(res, req, 200, { ok: true, cores: CORES, memMB: MEM_MB, helpers: HELPERS, markets: SYMS.length, tfs: TFS, results: stat.runs, units: stat.units, cloudflareRowsToday: stat.rowsToday, picturesGB: +(scnBytes / 1073741824).toFixed(2), state: lastState }, { 'cache-control': 'no-store' });
     if (p[1] === 'diag' && p.length === 2) {                        // why each script the vault marked as failing does not run
-      let r = {}; try { r = page ? await page.evaluate(() => window.__dres || {}) : {}; } catch { }
-      return send(res, req, 200, { at: diagAt, res: r }, { 'cache-control': 'no-store' });
+      let r = {}, libs = {}; try { r = page ? await page.evaluate(() => window.__dres || {}) : {}; } catch { }
+      const want = [...new Set(Object.values(r).flatMap(x => Object.values(x || {})).filter(e => e && e.k === 'import' && typeof e.lib === 'string').map(e => e.lib))];
+      try { if (want.length && page) libs = await page.evaluate(w => window.__libs ? window.__libs(w) : {}, want); } catch { }
+      const fit = {}; for (const id of Object.keys(SFIT)) fit[id] = SFIT[id].k;
+      return send(res, req, 200, { at: diagAt, res: r, libs, fit }, { 'cache-control': 'no-store' });
     }
     if (p[1] === 'list' && p.length === 2) { const L = await list(); return L ? send(res, req, 200, L) : proxySig(req, res, '/v1/list', ''); }
     const s = u.searchParams.get('s') || '', tf = u.searchParams.get('tf') || '';
