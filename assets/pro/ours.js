@@ -71,10 +71,14 @@
     var q = s + '|' + tf; (MQ[q] = MQ[q] || []).push([id, META[id].tfs.join(' · ')]);
     if (!MT) MT = setTimeout(function () { var m = MQ; MQ = {}; MT = 0; Object.keys(m).forEach(function (q) { var a = q.split('|'); if (I.OURS_MISS) I.OURS_MISS(a[0], a[1], m[q]); }); }, 150);
   }
+  /* from Omid's server first; what it has not made yet, from sig.entekhab.net, asked by this browser itself */
+  function getInd(path, ms) {
+    var a = IND; return P.getJSON(a + path, ms).then(null, function (e) { if (a !== SRV) throw e; return P.getJSON(API + path, ms); });
+  }
   function fetchOne(id, s, tf, k) {
     if (BUSY[k]) return; BUSY[k] = 1;
     var old = DATA[k];
-    P.getJSON(IND + 'ind/' + META[id].id + '?s=' + encodeURIComponent(s) + '&tf=' + encodeURIComponent(tf), 12000).then(function (j) {
+    getInd('ind/' + META[id].id + '?s=' + encodeURIComponent(s) + '&tf=' + encodeURIComponent(tf), 12000).then(function (j) {
       var d = clean(j); DATA[k] = { at: Date.now(), d: d };
       if (!old || !old.d || !d || old.d.ran !== d.ran || old.d.asOf !== d.asOf) { delete MEMO[k]; if (P.redrawInds) P.redrawInds(); }
     }, function (e) {
@@ -142,7 +146,7 @@
     var m = META[id], q = '?s=' + encodeURIComponent(s) + '&tf=' + encodeURIComponent(tf), r0 = SC[k];
     SC[k] = { at: Date.now(), st: r0 && r0.sc ? r0.st : r0 && r0.st === 'none' ? 'none' : 'wait', sc: r0 && r0.sc, busy: 1, since: r0 && r0.since };
     if (!ov) {
-      P.getJSON(IND + 'scene/' + m.id + q, 20000).then(function (sc) {
+      getInd('scene/' + m.id + q, 20000).then(function (sc) {
         sceneSet(k, okScene(sc) ? { at: Date.now(), st: 'ok', sc: sc } : { at: Date.now(), st: 'none' });
       }, function (e) { sceneSet(k, r0 && r0.sc ? { at: Date.now(), st: 'ok', sc: r0.sc } : { at: Date.now(), st: e && e.status === 404 || e && e.status === 400 ? 'none' : 'err' }); });
       return;
