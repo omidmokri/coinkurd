@@ -10,12 +10,15 @@
 //   6. error notes: names of old built-ins are shown (they say what is missing, never anything of his code)
 //   7. markets TradingView names outside the exchanges: CRYPTOCAP totals and dominance, US indices and ETFs, BTC
 //      network data, MVRV, XBT, 1000SHIB-style coins and A/B ratio tickers
-export const CORE_VER = '2026-12-12b';   // a new one makes the server check the vault's failing scripts again
+export const CORE_VER = '2026-12-12c';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 1 + 2: own functions only block a rename; v5 reserved names
   ["  const ren = (s, from, to) => own.has(from) ? s : s.replace(",
    "  const ownFn = new Set(); for (const m of s.matchAll(/^\\s*([A-Za-z_]\\w*)\\s*\\([^\\n]*?\\)\\s*=>/gm)) ownFn.add(m[1]);\n"
    + "  const ren = (s, from, to) => ownFn.has(from) ? s : s.replace("],
+  // nested old calls (max(max(…), …)) are renamed too: a look-behind does not use up the "(" before the inner name
+  ["new RegExp('(^|[^\\\\w.])' + from + '(\\\\s*\\\\()', 'g'), '$1' + to + '$2')",
+   "new RegExp('(?<![\\\\w.])' + from + '(?=\\\\s*\\\\()', 'g'), to)"],
   ["  s = s.replace(/\\bresolution(\\s*=(?!=))/g, 'timeframe$1')",
    "  for (const n of V5_RESERVED) if (own.has(n) || new RegExp('[(,]\\\\s*' + n + '\\\\s*[,)]').test(s)) s = s.replace(new RegExp('(^|[^\\\\w.])' + n + '\\\\b(?!\\\\s*\\\\.)', 'g'), (m, p, off, all) => {\n"
    + "    const after = all.slice(off + m.length), before = all.slice(0, off + p.length);\n"
@@ -44,7 +47,7 @@ export const CORE_FIXES = [
    + "      if (!m || (i > 0 && !m[1].includes('=')) || !(/\\./.test(x) || m[4])) return x;\n"
    + "      ch = true; return m[1] + m[2] + String(+m[3] * Math.pow(10, +(m[4] || 0))) + m[5]; });\n"
    + "    return ch ? t.slice(at, p) + '(' + tx.join(',') + ')' : null;\n  });\n"
-   + "  s = ownReserved(s);\n"
+   + "  s = overloads(ownReserved(loopHist(ternIdx(s))));\n"
    + "  return s === o ? code : unhide(s, keep);\n}\n"
    // names the engine reserves (range, text, …) used as the script's own names in any version: a trailing _ (type fields left alone)
    + "function ownReserved(s) {\n"
@@ -62,7 +65,7 @@ export const CORE_FIXES = [
    + "      if (inT[i]) continue;\n"
    + "      L[i] = L[i].replace(new RegExp('(^|[^\\\\w.])' + n + '\\\\b(?!\\\\s*\\\\.)', 'g'), (m, p, off, all) => {\n"
    + "        const after = all.slice(off + m.length), before = (i ? L.slice(Math.max(0, i - 3), i).join('\\n') + '\\n' : '') + all.slice(0, off + p.length);\n"
-   + "        if (/^\\s*=(?!=)/.test(after) && /[(,]\\s*$/.test(before)) return m;\n"
+   + "        if (/^\\s*=(?!=)/.test(after) && /[(,]\\s*$/.test(before) && !/^\\s*(?:export\\s+|method\\s+)*\\w+\\s*\\([^\\n]*\\)\\s*=>/.test(L[i])) return m;   // a named argument, not a parameter with a default\n"
    + "        if (/^\\s*\\(/.test(after) && !fn) return m;\n"
    + "        return p + n + '_';\n      });\n    }\n  }\n"
    + "  // a field of the script's own type named so (string text): the field, its .uses and Type.new(name = …) get the _\n"
@@ -79,6 +82,54 @@ export const CORE_FIXES = [
    + "      return ch ? t.slice(at, p) + '(' + tx.join(',') + ')' : null; });\n"
    + "  }\n"
    + "  return out;\n}\n"
+   // the script's own function written twice with a different number of parameters (Pine overloads): each copy gets its own name,
+   // and each call goes to the copy that takes that many arguments
+   // a history index that is a ?: with a call in it (close[na(n) ? 0 : n]): the engine loses the names there; 0 + (…) is the same number
+   + "function ternIdx(s) {\n"
+   + "  let out = '', i = 0;\n"
+   + "  while (i < s.length) {\n"
+   + "    const ch = s[i];\n"
+   + "    if (ch === '[' && i > 0 && /[\\w)\\]]/.test(s[i - 1])) {\n"
+   + "      let d = 0, j = i;\n"
+   + "      for (; j < s.length; j++) { if (s[j] === '[') d++; else if (s[j] === ']' && !--d) break; else if (s[j] === '\\n') { j = -1; break; } }\n"
+   + "      if (j > i) {\n"
+   + "        const inner = s.slice(i + 1, j);\n"
+   + "        out += '[' + (/\\?/.test(inner) && /\\(/.test(inner) && !/^\\s*0 \\+ \\(/.test(inner) ? '0 + (' + ternIdx(inner) + ')' : ternIdx(inner)) + ']'; i = j + 1; continue;\n"
+   + "      }\n    }\n"
+   + "    out += ch; i++;\n  }\n  return out;\n}\n"
+   // a loop's own variable read with history (k[1], p.v[1]): the engine keeps no history of it, so the body starts with a copy
+   // (k__h = k) that has one, read the same way
+   + "function loopHist(s) {\n"
+   + "  const L = s.split('\\n'), ind = x => /^\\s*/.exec(x)[0].replace(/\\t/g, '    ').length;\n"
+   + "  for (let i = L.length - 1; i >= 0; i--) {\n"
+   + "    const f = /^\\s*for\\s+(?:\\[\\s*(\\w+)\\s*,\\s*(\\w+)\\s*\\]|(\\w+))\\s*(?:=|in\\b)/.exec(L[i]);\n"
+   + "    if (!f) continue;\n"
+   + "    const base = ind(L[i]); let j = i + 1;\n"
+   + "    while (j < L.length && (!/\\S/.test(L[j]) || ind(L[j]) > base)) j++;\n"
+   + "    const first = L.slice(i + 1, j).find(x => /\\S/.test(x)); if (!first) continue;\n"
+   + "    const pad = /^\\s*/.exec(first)[0], adds = [];\n"
+   + "    for (const v of [f[1], f[2], f[3]].filter(Boolean)) {\n"
+   + "      const re = new RegExp('(^|[^\\\\w.])' + v + '((?:\\\\.\\\\w+)*\\\\s*\\\\[)', 'g');\n"
+   + "      let hit = false;\n"
+   + "      for (let k = i + 1; k < j; k++) L[k] = L[k].replace(re, (m, p, rest) => { hit = true; return p + v + '__h' + rest; });\n"
+   + "      if (hit) adds.push(pad + v + '__h = ' + v);\n"
+   + "    }\n"
+   + "    if (adds.length) L.splice(i + 1, 0, ...adds);\n"
+   + "  }\n  return L.join('\\n');\n}\n"
+   + "function overloads(s) {\n"
+   + "  const re = /^((?:export\\s+)?)([A-Za-z_]\\w*)(\\s*)\\(([^\\n]*)\\)(\\s*=>)/gm, defs = new Map();\n"
+   + "  const parts = x => { const o = []; let d = 0, c = ''; for (const ch of x) { if ('([{<'.includes(ch)) d++; else if (')]}>'.includes(ch)) d--; if (ch === ',' && !d) { o.push(c); c = ''; } else c += ch; } if (c.trim()) o.push(c); return o; };\n"
+   + "  for (const m of s.matchAll(re)) { if (!defs.has(m[2])) defs.set(m[2], []); defs.get(m[2]).push(m); }\n"
+   + "  for (const [n, ds] of defs) {\n"
+   + "    if (ds.length < 2) continue;\n"
+   + "    const info = ds.map(m => { const ps = parts(m[4]); return { req: ps.filter(q => !/=/.test(q)).length, tot: ps.length }; });\n"
+   + "    if (new Set(info.map(x => x.tot)).size !== info.length) continue;\n"
+   + "    let k = 0;\n"
+   + "    s = s.replace(re, (m0, ex, name, sp, ps, ar) => (name === n ? ex + n + '__o' + info[k++].tot + sp + '(' + ps + ')' + ar : m0));\n"
+   + "    s = eachCall(s, n, (t, at, p, { args }) => {\n"
+   + "      const c = args.filter(x => t.slice(x.s, x.e).trim()).length, i = info.findIndex(x => c >= x.req && c <= x.tot);\n"
+   + "      return i < 0 ? null : n + '__o' + info[i].tot + t.slice(at + n.length, p) + '(' + args.map(x => t.slice(x.s, x.e)).join(',') + ')';\n"
+   + "    });\n  }\n  return s;\n}\n"
    + "function constInputs(code) {"],
   // 6: old built-in names in error notes
   ["const MSG_WORDS = ",
@@ -87,7 +138,14 @@ export const CORE_FIXES = [
    + "  + 'offset red green blue lime aqua orange purple yellow white black gray silver maroon navy olive teal fuchsia period interval isintraday isdaily isweekly ismonthly n when constructor prototype context').split(' '));\n"
    + "const MSG_WORDS = "],
   ["    if (q) out.push(FEAT_NS.test(q[1]) || FEAT_WORDS.has(q[1]) ? '\"' + q[1] + '\"' : '…');",
-   "    if (q) out.push(FEAT_NS.test(q[1]) || FEAT_WORDS.has(q[1]) || OLD_NAMES.has(q[1]) ? '\"' + q[1] + '\"' : '…');"],
+   "    if (q) out.push(FEAT_NS.test(q[1]) || FEAT_WORDS.has(q[1]) || OLD_NAMES.has(q[1]) || METHOD_NAMES.has(q[1]) ? '\"' + q[1] + '\"' : '…');"],
+  // "(reading 'get')": the quote may end in ) too; Pine's own method and field names are shown
+  ["    const q = /^[\"'`]([A-Za-z_][\\w.]{0,40})[\"'`][.,:;]?$/.exec(w)",
+   "    const q = /^\\(?[\"'`]([A-Za-z_][\\w.]{0,40})[\"'`][.,:;)]*$/.exec(w)"],
+  ["function msgShape(msg) {",
+   "const METHOD_NAMES = new Set(('get set push pop shift unshift size first last remove insert clear copy slice indexof includes sum avg max min sort join fill rows columns row col keys values contains put '\n"
+   + "  + 'x y x1 y1 x2 y2 time price index text xloc yloc style width length value values delete new from').split(' '));\n"
+   + "function msgShape(msg) {"],
   // 7: markets
   ["export function toSite(t) {\n  let s = String(t || '').toUpperCase().trim().replace(/^[A-Z0-9_]+:/, '');\n",
    "const EXT_TV = { TOTAL: 'E_TOTAL', TOTAL2: 'E_TOTAL2', TOTAL3: 'E_TOTAL3', 'BTC.D': 'E_BTCD', 'ETH.D': 'E_ETHD', 'USDT.D': 'E_USDTD',\n"
@@ -123,9 +181,18 @@ export const CORE_FIXES = [
   [" e.feat = featuresAt(code, m ? +m[1] : 0); } catch { } }",
    " e.feat = featuresAt(code, m ? +m[1] : 0);\n"
    + "      const q = /Undeclared identifier \"([A-Za-z_]\\w{0,40})\"/.exec(msg);\n"
-   + "      if (q) { const ln = lineOfName(code, q[1]); if (ln) { e.ln = ln; e.feat = featuresAt(code, ln); e.shape = shapeAt(code, ln); } } } catch { } }"],
+   + "      if (q) { const ln = lineOfName(code, q[1]); if (ln) { e.ln = ln; e.feat = featuresAt(code, ln); e.shape = roleOf(code, q[1], ln) + ' :: ' + shapeAt(code, ln); }\n"
+   + "        else { const b = q[1].replace(/_+$/, ''); e.shape = 'notincode len=' + q[1].length + (V5_RESERVED.includes(b) || FEAT_WORDS.has(b) || OLD_NAMES.has(b) || FEAT_NS.test(b) ? ' name=' + q[1] : '') + (new RegExp('\\\\.' + q[1] + '\\\\b').test(code) ? ' afterdot' : ''); } } } catch { } }"],
   ["function featuresAt(code, line) {",
-   "function lineOfName(code, n) {\n"
+   // where the name stands: the function it names, which parameter it is, how often it is used and with a dot (no name is shown)
+   "function roleOf(code, n, ln) {\n"
+   + "  const L = code.split('\\n'), h = /^\\s*(?:export\\s+|method\\s+)*([A-Za-z_]\\w*)\\s*\\(([^\\n]*)\\)\\s*=>/.exec(L[ln - 1] || '');\n"
+   + "  let r = 'use';\n"
+   + "  if (h) { if (h[1] === n) r = 'fn'; else { const ps = h[2].split(','), i = ps.findIndex(x => new RegExp('(^|[^\\\\w.])' + n + '\\\\b').test(x)); if (i >= 0) r = 'param' + (i + 1) + '/' + ps.length + (/=/.test(ps[i]) ? 'd' : '') + (/^\\s*[A-Za-z_][\\w.<>]*\\s+[A-Za-z_]/.test(ps[i]) ? 't' : ''); } }\n"
+   + "  const all = L.map(x => x.replace(/\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*'/g, '\"\"').replace(/\\/\\/.*$/, '')), re = new RegExp('(^|[^\\\\w.])' + n + '\\\\b', 'g');\n"
+   + "  let uses = 0, dot = 0, next = 0; all.forEach((x, i) => { const k = (x.match(re) || []).length; uses += k; if (k && !next && i + 1 > ln) next = i + 1; dot += (x.match(new RegExp('(^|[^\\\\w.])' + n + '\\\\s*\\\\.', 'g')) || []).length; });\n"
+   + "  return r + ' uses=' + uses + ' dot=' + dot + ' next=' + next + (next ? ' ' + shapeAt(code, next).slice(0, 50) : '');\n}\n"
+   + "function lineOfName(code, n) {\n"
    + "  const L = code.split('\\n'), re = new RegExp('(^|[^\\\\w.])' + n + '\\\\b');\n"
    + "  for (let i = 0; i < L.length; i++) if (re.test(L[i].replace(/\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*'/g, '\"\"').replace(/\\/\\/.*$/, ''))) return i + 1;\n"
    + "  return 0;\n}\n"
@@ -137,12 +204,17 @@ export const CORE_FIXES = [
   ["return { kind: 'undeclared', line, feat: e.feat,",
    "return { kind: 'undeclared', line: line || e.ln, shape: e.shape, feat: e.feat,"],
   // a library that does not have a function the script calls (another version of it): the library's public function name
+  // an index outside an array or matrix: the two numbers only (index and size), so the case can be rebuilt without the code
+  ["  if (name === 'PineRuntimeError' && e.method && /^[A-Za-z_.]{2,60}$/.test(String(e.method))) return { kind: 'unsupported',",
+   "  { const ob = /(Row |Column )?[Ii]ndex (-?[\\d.eE+]+|NaN|undefined|null) is out of bounds, (?:array size is|matrix has) (\\d+)/.exec(msg);\n"
+   + "    if (ob) return { kind: 'bounds', fn: String(e.method || ''), line, msg: (ob[1] || '') + 'index ' + ob[2] + ' size ' + ob[3], shape: e.shape, feat: e.feat }; }\n"
+   + "  if (name === 'PineRuntimeError' && e.method && /^[A-Za-z_.]{2,60}$/.test(String(e.method))) return { kind: 'unsupported',"],
   ["  if (name === 'SyntaxError' || /transpil|parse|unexpected token/i.test(msg))",
    "  { const lf = /Could not find function or function reference \"\\w+\\.([A-Za-z_]\\w{0,40})\": library \"([\\w\\/.-]{1,80})\" does not export it/.exec(msg); if (lf) return { kind: 'libfn', fn: lf[1], lib: lf[2] }; }\n"
    + "  if (name === 'SyntaxError' || /transpil|parse|unexpected token/i.test(msg))"],
   // words of JavaScript's own runtime messages
   ["new Set(('the a an of to in on at ",
-   "new Set(('read reading properties property undefined null setting length bounds index the a an of to in on at "],
+   "new Set(('read reading properties property undefined null setting length bounds index dynamic computed member access the a an of to in on at "],
 ];
 export function patchCore(body) {
   const missed = [];
