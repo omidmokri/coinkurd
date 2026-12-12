@@ -237,7 +237,7 @@
        changes on a chart until its owner changes it. '' colours follow the colour next to them (body, grid, text). */
     pc: 0, bu: '', bd: '', wu: '', wd: '', prec: -1,
     sLogo: 1, sTitle: 1, sTm: 'name', sMkt: 1, sVals: 1, sChg: 1, sVol: 1, sDay: 0, sBuy: 0,
-    iTitle: 1, iInp: 1, iVals: 1, iBg: 0, iBga: 50,
+    iTitle: 1, iInp: 0, iVals: 0, iBg: 0, iBga: 50, lkv: 2,
     sCur: 'hidden', sAL: 'hidden', lock: 0, lockR: 0, noOv: 1, plus: 0, cd: 1, sName: 0, plc: '', pls: 2, plw: 1, symV: 'scale', indL: 'v', hlc: '', bam: 'h', bidc: '#2962ff', askc: '#f23645',
     dow: 0, dfmt: 'auto', h12: 0,
     gvc: '', ghc: '', sepc: '', slc: '', navb: 'hidden', paneb: 'hidden',
@@ -304,6 +304,8 @@
     ['bidc', 'askc', 'aCol', 'evBc'].forEach(function (k) { L[k] = hex(o[k], L[k]); });
     if (L.bcol && !L.bu && !L.bd) L.bu = L.bd = L.bcol; if (L.wcol && !L.wu && !L.wd) L.wu = L.wd = L.wcol; L.bcol = L.wcol = '';   /* one border or wick colour (before 2026-12-12) becomes the up and down pair */
     BOOL2.forEach(function (k) { if (k in o) L[k] = o[k] ? 1 : 0; });
+    /* 2026-12-12: indicator Inputs and Values in the status line start off (owner's choice); looks saved before keep nothing of them */
+    if (!(o.lkv >= 2)) { L.iInp = 0; L.iVals = 0; } L.lkv = 2;
     function en(k, a) { if (a.indexOf(o[k]) >= 0) L[k] = o[k]; }
     en('sTm', ['name', 'desc', 'ticker']); ['sCur', 'sAL', 'navb', 'paneb', 'tCtl'].forEach(function (k) { en(k, VIS3); });
     en('symV', ['scale', 'pct']); en('indL', ['v', 'nv', 'h']); en('bam', ['h', 'v', 'vl']); en('dfmt', DFMTS); en('tPnlP', PNLM); en('tPnlB', PNLM);
@@ -867,9 +869,10 @@
     var m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)$/.exec(c || ''); if (!m) return ['#94a3b8', 100];
     return ['#' + [m[1], m[2], m[3]].map(function (v) { return ('0' + Math.min(255, +v).toString(16)).slice(-2); }).join(''), m[4] == null ? 100 : Math.round(Math.min(1, +m[4]) * 100)];
   }
-  function plotDef(D, j) { var pl = D.plots[j], k = pl[1], cs = colSplit(pl[2]); return { c: cs[0], a: cs[1], w: pl[3] > 0 ? +pl[3] : k === 'dots' ? 1 : D.kv && pl[0] === 'ma' ? 2 : 1.5, d: 0, t: k, h: 0, cu: '#34d399', cd: '#ff5a4d' }; }
+  function plotDef(D, j) { var pl = D.plots[j], k = pl[1], cs = colSplit(pl[2]), H = D.h4 || []; return { c: cs[0], a: cs[1], w: pl[3] > 0 ? +pl[3] : k === 'dots' ? 1 : D.kv && pl[0] === 'ma' ? 2 : D.tvb ? 1 : 1.5, d: 0, t: k, h: pl[4] ? 1 : 0, cu: H[0] || '#34d399', ca: H[1] || '#b2dfdb', cb: H[2] || '#ffcdd2', cd: H[3] || '#ff5a4d' }; }
   function plotSt(x, D, j) { return Object.assign(plotDef(D, j), (x.st && x.st.pl && x.st.pl[D.plots[j][0]]) || {}); }
-  function levelsOf(x, D) { return x.st && x.st.lv ? x.st.lv : (D.levels || []).map(function (v) { return { v: v, c: '#ffffff', a: 22, w: 1, d: 2, h: 0, ax: 0 }; }); }
+  function levelsOf(x, D) { return x.st && x.st.lv ? x.st.lv : D.lvls ? D.lvls.map(function (l) { return { v: l[0], c: l[1], a: l[2], w: 1, d: 2, h: 0, ax: 0 }; }) : (D.levels || []).map(function (v) { return { v: v, c: '#ffffff', a: 22, w: 1, d: 2, h: 0, ax: 0 }; }); }
+  function bgOf(x, D) { return (x.st && x.st.bg) || D.bg0 || null; }
   function saneSt(id, s) {
     var D = I.DEF[id]; if (!D || !s || typeof s !== 'object') return undefined; var o = {};
     if (s.pl && typeof s.pl === 'object') {
@@ -877,12 +880,14 @@
         var q = s.pl[p[0]], r = {}; if (!q || typeof q !== 'object') return;
         if (HEX.test(q.c)) r.c = q.c; if (q.a != null) r.a = Math.round(stNum(q.a, 0, 100, 100)); if (q.w != null) r.w = stNum(q.w, 0.5, 8, 1.5); if (q.d != null) r.d = stNum(q.d, 0, 4, 0) | 0;
         if (p[1] !== 'hist' && /^(line|step|dots|mark)$/.test(q.t)) r.t = q.t; if (q.h != null) r.h = q.h ? 1 : 0; if (q.lv != null) r.lv = q.lv ? 1 : 0;
-        if (HEX.test(q.cu)) r.cu = q.cu; if (HEX.test(q.cd)) r.cd = q.cd;
+        if (HEX.test(q.cu)) r.cu = q.cu; if (HEX.test(q.cd)) r.cd = q.cd; if (HEX.test(q.ca)) r.ca = q.ca; if (HEX.test(q.cb)) r.cb = q.cb;
         if (Object.keys(r).length) pl[p[0]] = r;
       }); if (Object.keys(pl).length) o.pl = pl;
     }
     if (Array.isArray(s.lv)) o.lv = s.lv.slice(0, 40).map(function (l) { return l && isFinite(parseFloat(l.v)) ? { v: parseFloat(l.v), c: HEX.test(l.c) ? l.c : '#ffffff', a: Math.round(stNum(l.a, 0, 100, 22)), w: stNum(l.w, 0.5, 8, 1), d: stNum(l.d, 0, 4, 2) | 0, h: l.h ? 1 : 0, ax: l.ax ? 1 : 0 } : null; }).filter(Boolean);
-    if (s.bg && typeof s.bg === 'object' && s.bg.on) o.bg = { on: 1, c: HEX.test(s.bg.c) ? s.bg.c : '#7e57c2', a: Math.round(stNum(s.bg.a, 0, 100, 10)) };
+    if (s.bg && typeof s.bg === 'object' && (s.bg.on || D.bg0)) o.bg = { on: s.bg.on ? 1 : 0, c: HEX.test(s.bg.c) ? s.bg.c : '#7e57c2', a: Math.round(stNum(s.bg.a, 0, 100, 10)) };
+    if (s.vis && typeof s.vis === 'object') { var vs = {}; VIS.forEach(function (v) { var r = s.vis[v[0]]; if (Array.isArray(r)) { var a = Math.max(1, Math.min(v[1], r[1] | 0 || 1)), b = Math.max(a, Math.min(v[1], r[2] | 0 || v[1])); vs[v[0]] = [r[0] ? 1 : 0, a, b]; } }); if (Object.keys(vs).length) o.vis = vs; }
+    if (s.si === 0) o.si = 0; if (s.sv === 0) o.sv = 0;
     if (s.fill && typeof s.fill === 'object' && (s.fill.h || HEX.test(s.fill.c))) o.fill = { h: s.fill.h ? 1 : 0, c: HEX.test(s.fill.c) ? s.fill.c : null, a: Math.round(stNum(s.fill.a, 0, 100, 8)) };
     if (s.prec != null && s.prec !== '') o.prec = stNum(s.prec, 0, 8, 2) | 0;
     if (s.min != null && s.min !== '' && isFinite(parseFloat(s.min))) o.min = parseFloat(s.min);
@@ -911,7 +916,7 @@
     var self = this; this.rec = rec;
     this.prim = { attached: function () { }, detached: function () { }, updateAllViews: function () { },
       paneViews: function () { return [{ zOrder: function () { return 'bottom'; }, renderer: function () { return { draw: function (tg) { tg.useMediaCoordinateSpace(function (sp) {
-        var x = self.rec.x, bg = x.st && x.st.bg, L = levelsOf(x, self.rec.def).filter(function (l) { return !l.h; }); if (!bg || !bg.on || L.length < 2) return;
+        var x = self.rec.x, bg = bgOf(x, self.rec.def), L = levelsOf(x, self.rec.def).filter(function (l) { return !l.h; }); if (!bg || !bg.on || L.length < 2) return;
         var hi = -Infinity, lo = Infinity; L.forEach(function (l) { if (l.v > hi) hi = l.v; if (l.v < lo) lo = l.v; });
         var s = self.rec.list[0], y0 = s.priceToCoordinate(hi), y1 = s.priceToCoordinate(lo); if (y0 == null || y1 == null) return;
         sp.context.fillStyle = rgba(bg.c, bg.a / 100); sp.context.fillRect(0, Math.min(y0, y1), sp.mediaSize.width, Math.abs(y1 - y0));
@@ -928,6 +933,7 @@
     var ch = this.chart, self = this, pane = 0, panes = [];
     this.cfg.inds.forEach(function (x) {
       var D = I.DEF[x.id]; if (!D || x.off) return;
+      if (!visOn(x, self.cfg.tf)) { self.series[x.u] = { list: [], keys: [], def: D, x: x, pane: 0, hid: 1 }; return; }   /* Visibility: not drawn on this timeframe */
       if (D.ours && P.Pine && I.OURS && I.OURS.sceneOf) {          /* «our» indicators: everything the script's code drew, as TradingView draws it (pine.js) */
         var r = I.OURS.sceneOf(x.id, self.cfg.sym, self.cfg.tf, x.pn && x.pn.ov);
         if (r && r.sc) {
@@ -968,7 +974,7 @@
       if (D.band || D.cloud) { rec.band = new Band(self, rec); list[0].attachPrimitive(rec.band.prim); }
       if (D.segs && list[0]) { rec.segs = new Segs(self, rec); list[0].attachPrimitive(rec.segs.prim); }
       if (pi && list[0]) {
-        if (ST.bg && ST.bg.on) { try { list[0].attachPrimitive(new LevelBg(rec).prim); } catch (e) { } }
+        var BG = bgOf(x, D); if (BG && BG.on) { try { list[0].attachPrimitive(new LevelBg(rec).prim); } catch (e) { } }
         var dp = ST.prec != null ? ST.prec : D.fmt === 'price' ? self.prec() : 2;
         panes.push({ pn: x.id, series: list[0], pi: (function (k) { return function () { return k; }; })(pi), fmt: D.fmt === 'vol' ? function (v) { return P.fmtVol ? P.fmtVol(v) : String(Math.round(v)); } : (function (n) { return function (v) { return (+v).toFixed(n); }; })(dp) });
       }
@@ -1063,7 +1069,9 @@
           var HQ = plotSt(x, rec.def, j);
           if (id === 'ksc') return ['rgba(21,101,192,.85)', 'rgba(0,188,212,.75)', 'rgba(0,200,83,.85)', 'rgba(255,140,0,.85)', 'rgba(255,0,0,.85)'][v.ph[i]] || 'rgba(128,128,128,.4)';
           if (id === 'vol') { var b = D[i] || bars[i]; return b && b.c >= b.o ? rgba(HQ.cu, 0.42) : rgba(HQ.cd, 0.42); }
-          var val = arr[i], pv = arr[i - 1]; return val >= 0 ? rgba(HQ.cu, pv != null && val < pv ? 0.45 : 0.85) : rgba(HQ.cd, pv != null && val > pv ? 0.45 : 0.85);
+          var val = arr[i], pv = arr[i - 1];
+          if (rec.def.h4) return rgba(val >= 0 ? (pv != null && pv < val ? HQ.cu : HQ.ca) : (pv != null && pv < val ? HQ.cb : HQ.cd), HQ.a / 100);   /* TradingView's four histogram colours */
+          return val >= 0 ? rgba(HQ.cu, pv != null && val < pv ? 0.45 : 0.85) : rgba(HQ.cd, pv != null && val > pv ? 0.45 : 0.85);
         };
         if (rec.def.breaks) color = function (i) { var a = arr[i], b = arr[i + 1]; return I.ok(a) && I.ok(b) && a !== b ? 'rgba(0,0,0,0)' : null; };   /* LW colours a segment by its first point */
         function tAt(i) { var k = i + shift; if (k < n) return k >= 0 ? bars[k].t : null; return bars[n - 1].t + (k - n + 1) * sec; }
@@ -1184,15 +1192,15 @@
     var self = this, html = '', VALS = [], SIG = [];
     this.cfg.inds.forEach(function (x, j) {
       var D = I.DEF[x.id], rec = self.series[x.u], v = self.lastVals && self.lastVals[x.u];
-      var name = st.look.iInp ? indName(x) : indShort(x), vals = '';
+      var name = st.look.iInp && !(x.st && x.st.si === 0) ? indName(x) : indShort(x), vals = '';
       if (rec && rec.pine && !x.off) { name = P.Pine.title(rec) || name; if (!st.look.iInp) name = String(name).replace(/\s*\([^()]*\)\s*$/, ''); var n0 = (self.replay ? self.replay.i + 1 : self.bars.length); vals = P.Pine.legend(rec, idx == null ? null : Math.min(idx, n0 - 1)); }
       else if (rec && rec.pend && !x.off) vals = '<span class="pm-mute">' + esc(T(rec.pend === 'err' ? 'oursFail' : rec.pend === 'none' ? 'oursNoScene' : 'loading')) + '</span>';
       else if (D && rec && v && !x.off) {
         var n = (self.replay ? self.replay.i + 1 : self.bars.length), i = idx == null ? n - 1 : idx;
         if (D.leg) vals = D.leg.map(function (k) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val)) return ''; var col = k === 'v' ? I.kvolRgba(v.base[i], 1) : (v.col[k] && v.col[k][i]) || '#9ca3af'; return '<b style="color:' + col + '">' + P.fmtV(val) + '</b>'; }).join(' ');
-        else vals = rec.keys.map(function (k, q) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val)) return ''; var col = D.plots[q][2] || '#9ca3af'; return '<b style="color:' + col + '">' + (x.id === 'vol' && k === 'vol' ? P.fmtV(val) : Math.abs(val) >= 1000 || D.pane !== true ? self.fmt(val) : val.toFixed(2)) + '</b>'; }).join(' ');
+        else vals = rec.keys.map(function (k, q) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val)) return ''; var PQ = D.tvb ? plotSt(x, D, q) : null; if (PQ && PQ.h) return ''; var col = PQ && D.plots[q][1] !== 'hist' ? PQ.c : D.plots[q][2] || '#9ca3af'; return '<b style="color:' + col + '">' + (x.id === 'vol' && k === 'vol' ? P.fmtV(val) : Math.abs(val) >= 1000 || D.pane !== true ? self.fmt(val) : val.toFixed(2)) + '</b>'; }).join(' ');
       }
-      if (!st.look.iVals) vals = ''; if (!st.look.iTitle) name = '';
+      if (!st.look.iVals || (x.st && x.st.sv === 0)) vals = ''; if (!st.look.iTitle) name = '';
       VALS.push(vals); SIG.push(x.u + '|' + (x.off ? 1 : 0) + '|' + name);
       html += '<div class="pm-li' + (x.off ? ' off' : '') + '" data-u="' + esc(x.u) + '"><span class="pm-ln">' + esc(name) + '</span> <span class="pm-lvv">' + vals + '</span>' +
         '<span class="pm-lact"><button type="button" class="pm-ib" data-a="eye" title="' + esc(T(x.off ? 'show' : 'hide')) + '" aria-label="' + esc(T(x.off ? 'show' : 'hide') + ' · ' + name) + '">' + ic(x.off ? 'eyeoff' : 'eye') + '</button>' +
@@ -1667,7 +1675,7 @@
   function typeLabel(t) { return T('ty_' + t); }
   function indName(x) {
     if (LAYERS[x.id]) return T('ly_' + x.id);
-    var D = I.DEF[x.id], p = x.p || {}, ps = (D && D.nameKeys ? D.nameKeys : Object.keys(D ? D.p : {})).map(function (k) { return p[k]; }).filter(function (v) { return v != null; });
+    var D = I.DEF[x.id], p = x.p || {}, ps = (D && D.nameKeys ? D.nameKeys : Object.keys(D ? D.p : {})).map(function (k) { return D && D.tv ? tvVal(D, k, p[k]) : p[k]; }).filter(function (v) { return v != null; });
     return T('in_' + x.id) + (ps.length && x.id !== 'vol' ? ' (' + ps.join(', ') + ')' : '');
   }
   function paintTop() {
@@ -1894,24 +1902,99 @@
   }
   function addInd(cell, id) {
     if (LAYERS[id] && cell.cfg.inds.some(function (x) { return x.id === id; })) return;
-    var x = { id: id, p: I.DEF[id] ? I.params(id, {}) : {}, u: P.uid() };
+    var x = { id: id, p: I.DEF[id] ? I.params(id, {}) : {}, u: P.uid() }, SD = S.get('ek_inddef', {});
+    if (SD && SD[id] && I.DEF[id]) { x.p = I.params(id, SD[id].p || {}); var sst = saneSt(id, SD[id].st); if (sst) x.st = sst; }
     if (id === 'ema' && cell.cfg.inds.some(function (z) { return z.id === 'ema' && z.p.len === 50; })) x.p.len = 200;
     cell.cfg.inds.push(x); cell.indsChanged(); toast(T('added', { n: indName(x) }));
   }
-  /* An indicator's settings: Inputs (its numbers, and its source where it has one) and Style (everything it draws).
-     Inputs apply with the button, as before; Style shows on the chart as it is changed. */
+  /* An indicator's settings: Inputs, Style and Visibility, as TradingView's dialog */
   function indSettings(cell, x, tab) {
     var D = I.DEF[x.id]; if (!D) return;
     /* «our» indicators open the script's own settings (its Inputs and its outputs), from every gear: legend, indicators list, phone menu */
     if (D.ours && P.Pine && P.Pine.settings && cell.series && cell.series[x.u] && cell.series[x.u].pine) { P.Pine.settings(cell, x, cell.series[x.u]); return; }
-    var wrap = h('<div class="pm-itabs"><div class="pm-itb" role="tablist"><button type="button" role="tab" data-tab="in"></button><button type="button" role="tab" data-tab="st"></button></div><div class="pm-itp" data-pane="in"></div><div class="pm-itp" data-pane="st"></div></div>');
-    $('[data-tab=in]', wrap).textContent = T('is_inputs'); $('[data-tab=st]', wrap).textContent = T('is_style');
-    var fin = D.ui ? typedSettings(cell, x, D) : plainInputs(cell, x, D);
-    $('[data-pane=in]', wrap).appendChild(fin); $('[data-pane=st]', wrap).appendChild(styleForm(cell, x, D));
+    /* TradingView's built-ins keep their source among their inputs, as TradingView does */
+    if (D.tvb && x.st && x.st.src && 'src' in D.p) { var si = SRCS.indexOf(x.st.src); x.p = I.params(x.id, Object.assign({}, x.p, { src: si < 0 ? 0 : si })); delete x.st.src; if (!Object.keys(x.st).length) delete x.st; cell.indsChanged(); }
+    /* TradingView's dialog: Inputs, Style and Visibility. Every change shows on the chart at once; Cancel (or ×) puts
+       back what was there when it opened, Ok keeps it, Defaults resets it or saves it as the default for new ones */
+    var orig = JSON.stringify({ p: x.p, st: x.st || null }), done = false;
+    var wrap = h('<form class="pm-itabs"><div class="pm-itb" role="tablist"><button type="button" role="tab" data-tab="in"></button><button type="button" role="tab" data-tab="st"></button><button type="button" role="tab" data-tab="vis"></button></div>' +
+      '<div class="pm-itp" data-pane="in"></div><div class="pm-itp" data-pane="st"></div><div class="pm-itp" data-pane="vis"></div>' +
+      '<div class="pm-cs2f"><button type="button" class="pm-btn pm-cs2tpl" data-tpl></button><span class="pm-cs2sp"></span><button class="pm-btn" type="button" data-x></button><button class="pm-btn pri" type="submit"></button></div></form>');
+    $('[data-tab=in]', wrap).textContent = T('is_inputs'); $('[data-tab=st]', wrap).textContent = T('is_style'); $('[data-tab=vis]', wrap).textContent = T('is_vis');
+    var pIn = $('[data-pane=in]', wrap), pSt = $('[data-pane=st]', wrap), pVis = $('[data-pane=vis]', wrap), fin;
+    function drawStyle() { var y = pSt.scrollTop; pSt.textContent = ''; pSt.appendChild(styleForm(cell, x, D)); pSt.scrollTop = y; }
+    function drawIn() { fin = D.tv ? tvInputs(cell, x, D, drawStyle) : D.ui ? typedSettings(cell, x, D) : plainInputs(cell, x, D); pIn.textContent = ''; pIn.appendChild(fin); }
+    drawIn(); drawStyle(); pVis.appendChild(visForm(cell, x));
     function show(t) { $$('[data-tab]', wrap).forEach(function (b) { var on = b.getAttribute('data-tab') === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); }); $$('[data-pane]', wrap).forEach(function (pn) { pn.hidden = pn.getAttribute('data-pane') !== t; }); }
     $$('[data-tab]', wrap).forEach(function (b) { b.onclick = function () { show(b.getAttribute('data-tab')); }; });
     show(tab || (fin._empty ? 'st' : 'in'));
-    var m = modal(T('in_' + x.id), wrap, { wide: 1 }); if (m) { m.classList.add('pm-mside'); floatBox(m); }
+    var tplB = $('[data-tpl]', wrap); tplB.innerHTML = '<span></span>' + ic('chev', 'sm'); $('span', tplB).textContent = T('is_def');
+    tplB.onclick = function (e) {
+      e.stopPropagation(); var cur = $('[data-tab].on', wrap), t = cur ? cur.getAttribute('data-tab') : 'in';
+      menu(tplB, [{ label: T('is_reset'), act: function () { x.p = I.params(x.id, {}); delete x.st; cell.indsChanged(); drawIn(); drawStyle(); pVis.textContent = ''; pVis.appendChild(visForm(cell, x)); show(t); } },
+        { label: T('is_saveDef'), act: function () { var M = S.get('ek_inddef', {}); if (!M || typeof M !== 'object') M = {}; M[x.id] = { p: x.p, st: x.st || null }; S.set('ek_inddef', M); toast(T('is_savedDef')); } }]);
+    };
+    $('[data-x]', wrap).textContent = T('cancel'); $('[type=submit]', wrap).textContent = T('ok');
+    function cancel() { if (done) return; done = true; if (JSON.stringify({ p: x.p, st: x.st || null }) !== orig) { var o = JSON.parse(orig); x.p = o.p; if (o.st) x.st = o.st; else delete x.st; cell.indsChanged(); } }
+    $('[data-x]', wrap).onclick = function () { cancel(); closeModal(); };
+    wrap.onsubmit = function (e) { e.preventDefault(); var a = d.activeElement; if (a && a.blur) a.blur(); done = true; closeModal(); };
+    var m = modal(T('in_' + x.id), wrap, { wide: 1, nofocus: true, onclose: cancel }); if (m) { m.classList.add('pm-mside'); floatBox(m); }
+  }
+  /* the Inputs tab of a TradingView built-in: its own inputs, groups, lists and sources, under TradingView's names */
+  var TVSRC = ['close', 'open', 'high', 'low', 'hl2', 'hlc3', 'ohlc4', 'hlcc4'];
+  /* the titles TradingView gives each plot of its built-ins, as its Style tab lists them */
+  var TVPN = { 'rsi.v': 'RSI', 'rsi.ma': 'RSI-based MA', bu: 'Upper Bollinger Band', bl: 'Lower Bollinger Band', 'macd.hist': 'Histogram', 'macd.macd': 'MACD', 'macd.signal': 'Signal',
+    'stoch.k': '%K', 'stoch.d': '%D', 'srsi.k': 'K', 'srsi.d': 'D', 'bb.mid': 'Basis', 'bb.up': 'Upper', 'bb.lo': 'Lower', 'sma.v': 'MA', 'ema.v': 'EMA', 'sma.ma': 'Smoothing Line', 'ema.ma': 'Smoothing Line',
+    'atr.v': 'ATR', 'cci.v': 'CCI', 'cci.ma': 'Smoothing Line', 'mfi.v': 'MF', 'willr.v': '%R', 'adx.adx': 'ADX', 'adx.pdi': '+DI', 'adx.mdi': '-DI', 'obv.v': 'OnBalanceVolume', 'obv.ma': 'OBV-based MA',
+    'roc.v': 'ROC', 'mom.v': 'Mom' };
+  function tvVal(D, k, v) { var u = null; D.tv.forEach(function (q) { if (q[0] === k) u = q; }); if (!u || v == null) return v; return u[1] === 'src' ? TVSRC[v] || 'close' : u[1] === 's' ? u[3][v] : u[1] === 'b' ? (v ? 'on' : 'off') : v; }
+  function TL(s) { var k = 'tv_' + String(s).replace(/[^a-z0-9%+]+/gi, '_'), r = T(k); return r === k ? s : r; }
+  function tvInputs(cell, x, D, after) {
+    var f = h('<div class="pm-dset pm-iset pm-tvin"></div>'), els = {};
+    D.tv.forEach(function (u) {
+      if (u[0] === 'g') { var g = h('<h4 class="pm-h4"></h4>'); g.textContent = TL(u[1]); f.appendChild(g); return; }
+      var k = u[0], t = u[1], el;
+      if (t === 'b') { el = h('<input type="checkbox">'); el.checked = !!x.p[k]; }
+      else if (t === 's' || t === 'src') { el = h('<select class="pm-in"></select>'); (t === 'src' ? TVSRC : u[3]).forEach(function (o, j) { var op = new Option(o, String(j)); if (+x.p[k] === j) op.selected = true; el.appendChild(op); }); el.dir = 'ltr'; }
+      else { el = h('<input class="pm-in" type="number" step="any" inputmode="decimal" dir="ltr">'); el.value = x.p[k]; var b = D.b && D.b[k]; if (b) { el.min = b[0]; el.max = b[1]; if (!b[2]) el.step = 1; } }
+      el.name = k; els[k] = [el, t];
+      var r = h('<label class="pm-drow"><span></span></label>'); $('span', r).textContent = TL(u[2]); r.appendChild(el); f.appendChild(r);
+      el.addEventListener(t === 'n' ? 'input' : 'change', function () { read(); });
+      if (t === 'n') el.addEventListener('change', function () { el.value = x.p[k]; });
+    });
+    function read() {
+      var p = {}; Object.keys(els).forEach(function (k) { var e = els[k][0], t = els[k][1]; p[k] = t === 'b' ? (e.checked ? 1 : 0) : (t === 's' || t === 'src') ? +e.value : (e.value === '' ? x.p[k] : e.value); });
+      var np = I.params(x.id, p); if (JSON.stringify(np) === JSON.stringify(x.p)) return; x.p = np; cell.indsChanged(); if (after) after();
+    }
+    return f;
+  }
+  /* the Visibility tab: the timeframes the indicator is drawn on, as in TradingView (seconds 1–59, minutes 1–59,
+     hours 1–24, days 1–366, weeks 1–52, months 1–12) */
+  var VIS = [['s', 59, 'is_vS'], ['m', 59, 'is_vM'], ['h', 24, 'is_vH'], ['d', 366, 'is_vD'], ['w', 52, 'is_vW'], ['M', 12, 'is_vMo']];
+  function tfUnit(tf) { var m = /^(\d+)([smhdwM])$/.exec(tf || ''); return m ? [m[2], +m[1]] : null; }
+  function visOn(x, tf) {
+    var V = x.st && x.st.vis, u = tfUnit(tf); if (!V || !u) return true; var r = V[u[0]]; if (!r) return true;
+    return !!r[0] && u[1] >= r[1] && u[1] <= r[2];
+  }
+  function visForm(cell, x) {
+    var f = h('<div class="pm-dset pm-iset pm-visf"></div>');
+    VIS.forEach(function (v) {
+      var R = (x.st && x.st.vis && x.st.vis[v[0]]) || [1, 1, v[1]];
+      var row = h('<div class="pm-drow pm-visr"><label class="pm-visc"><input type="checkbox"><span></span></label><input class="pm-in" type="number" min="1" step="1" dir="ltr"><span class="pm-vsl"></span><input class="pm-in" type="number" min="1" step="1" dir="ltr"></div>');
+      var cb = $('input[type=checkbox]', row), ns = $$('input[type=number]', row); $('.pm-visc span', row).textContent = T(v[2]);
+      cb.checked = !!R[0]; ns[0].value = R[1]; ns[1].value = R[2]; ns.forEach(function (n) { n.max = v[1]; n.disabled = !R[0]; });
+      function put() {
+        var a = Math.max(1, Math.min(v[1], Math.round(+ns[0].value) || 1)), b = Math.max(a, Math.min(v[1], Math.round(+ns[1].value) || v[1])), on = cb.checked ? 1 : 0;
+        ns.forEach(function (n) { n.disabled = !on; });
+        var S2 = Object.assign({}, x.st || {}), vis = Object.assign({}, S2.vis || {});
+        if (on && a === 1 && b === v[1]) delete vis[v[0]]; else vis[v[0]] = [on, a, b];
+        if (Object.keys(vis).length) S2.vis = vis; else delete S2.vis;
+        x.st = saneSt(x.id, S2); if (!x.st) delete x.st; cell.indsChanged();
+      }
+      cb.onchange = put; ns.forEach(function (n) { n.onchange = function () { put(); var r2 = (x.st && x.st.vis && x.st.vis[v[0]]) || [1, 1, v[1]]; ns[0].value = r2[1]; ns[1].value = r2[2]; }; });
+      f.appendChild(row);
+    });
+    return f;
   }
   /* a dialog that floats: dragged by its title bar anywhere inside the workspace, and it remembers where it was left */
   var FLOAT = { x: 0, y: 0 };
@@ -1934,7 +2017,7 @@
     });
   }
   function plainInputs(cell, x, D) {
-    var f = h('<form class="pm-iset"></form>'), keys = Object.keys(D.p), src = srcOk(x.id);
+    var f = h('<div class="pm-iset"></div>'), keys = Object.keys(D.p), src = srcOk(x.id);
     keys.forEach(function (k) {
       var row = h('<label class="pm-field"><span></span><input class="pm-in" type="number" step="any" inputmode="decimal" data-p></label>');
       $('span', row).textContent = T('p_' + k); $('input', row).value = x.p[k]; $('input', row).name = k; f.appendChild(row);
@@ -1944,14 +2027,13 @@
       SRCS.forEach(function (k) { var o = new Option(T('is_src_' + k), k); if ((x.st && x.st.src || 'close') === k) o.selected = true; $('select', sr).appendChild(o); }); f.appendChild(sr);
     }
     if (!keys.length && !src) { var e = h('<p class="pm-note"></p>'); e.textContent = T('is_noin'); f.appendChild(e); f._empty = true; return f; }
-    f.appendChild(h('<div class="pm-row"><button class="pm-btn pri" type="submit">' + esc(T('apply')) + '</button><button class="pm-btn" type="button" data-r>' + esc(T('reset')) + '</button></div>'));
     function setSrc(v) { var s2 = Object.assign({}, x.st || {}); if (v && v !== 'close') s2.src = v; else delete s2.src; x.st = saneSt(x.id, s2); if (!x.st) delete x.st; }
-    f.onsubmit = function (e) { e.preventDefault(); var p = {}; $$('input[data-p]', f).forEach(function (i) { p[i.name] = i.value; }); x.p = I.params(x.id, p); if (src) setSrc($('select', f).value); closeModal(); cell.indsChanged(); };
-    $('[data-r]', f).onclick = function () { x.p = I.params(x.id, {}); if (src) setSrc('close'); closeModal(); cell.indsChanged(); };
+    function read() { var p = {}; $$('input[data-p]', f).forEach(function (i) { p[i.name] = i.value === '' ? x.p[i.name] : i.value; }); x.p = I.params(x.id, p); if (src) setSrc($('select', f).value); cell.indsChanged(); }
+    $$('input[data-p]', f).forEach(function (i) { i.oninput = read; i.onchange = function () { i.value = x.p[i.name]; }; }); if (src) $('select', f).onchange = read;
     return f;
   }
   function styleForm(cell, x, D) {
-    var f = h('<form class="pm-iset pm-ist"></form>'), pane = D.pane === true, tmr = 0;
+    var f = h('<div class="pm-iset pm-ist"></div>'), pane = D.pane === true, tmr = 0;
     var S = JSON.parse(JSON.stringify(x.st || {}));                       /* the working copy the controls write into */
     function commit() { x.st = saneSt(x.id, S); if (!x.st) delete x.st; clearTimeout(tmr); tmr = setTimeout(function () { cell.indsChanged(); }, 90); }
     function head(t) { var g = h('<h4 class="pm-h4"></h4>'); g.textContent = t; f.appendChild(g); }
@@ -1965,10 +2047,12 @@
     head(T('is_plots'));
     D.plots.forEach(function (pl, j) {
       var key = pl[0], Q = plotSt(x, D, j), hist = pl[1] === 'hist';
+      if (D.plotIf && D.plotIf[key] && !D.plotIf[key](x.p)) return;          /* TradingView hides a plot its inputs turned off */
       function put(k, v) { S.pl = S.pl || {}; S.pl[key] = S.pl[key] || {}; S.pl[key][k] = v; commit(); }
-      var row = h('<div class="pm-sr"></div>'), nm = h('<b></b>'); nm.textContent = D.plots.length === 1 ? T('in_' + x.id) : key; nm.dir = 'ltr';
+      var row = h('<div class="pm-sr"></div>'), nm = h('<b></b>'); nm.textContent = D.tvb ? TL(TVPN[x.id + '.' + key] || TVPN[key] || key) : D.plots.length === 1 ? T('in_' + x.id) : key; nm.dir = 'ltr';
       row.appendChild(chk(!Q.h, function (v) { put('h', v ? 0 : 1); }, T('is_show'))); row.appendChild(nm);
-      if (hist) { var u = col(Q.cu, function (v) { put('cu', v); }), dn = col(Q.cd, function (v) { put('cd', v); }); u.title = T('is_up'); dn.title = T('is_dn'); u.setAttribute('aria-label', T('is_up')); dn.setAttribute('aria-label', T('is_dn')); row.appendChild(u); row.appendChild(dn); }
+      if (hist && D.h4) [['cu', 'is_h4a'], ['ca', 'is_h4b'], ['cb', 'is_h4c'], ['cd', 'is_h4d']].forEach(function (o) { var e = col(Q[o[0]], function (v) { put(o[0], v); }); e.title = T(o[1]); e.setAttribute('aria-label', T(o[1])); row.appendChild(e); });
+      else if (hist) { var u = col(Q.cu, function (v) { put('cu', v); }), dn = col(Q.cd, function (v) { put('cd', v); }); u.title = T('is_up'); dn.title = T('is_dn'); u.setAttribute('aria-label', T('is_up')); dn.setAttribute('aria-label', T('is_dn')); row.appendChild(u); row.appendChild(dn); }
       else {
         row.appendChild(col(Q.c, function (v) { put('c', v); })); row.appendChild(rng(Q.a, function (v) { put('a', v); }));
         row.appendChild(sel(WOPT, Q.w, function (v) { put('w', +v); })); row.appendChild(sel(LINES, Q.d, function (v) { put('d', +v); }));
@@ -2001,11 +2085,11 @@
         box.appendChild(add);
       };
       drawLv();
-      var bg = S.bg || { on: 0, c: '#7e57c2', a: 10 }, br = h('<div class="pm-sr"></div>'), bn = h('<b></b>'); bn.textContent = T('is_bg');
-      function putBg(k, v) { S.bg = S.bg || { on: 0, c: '#7e57c2', a: 10 }; S.bg[k] = v; commit(); }
+      var bg = S.bg || D.bg0 || { on: 0, c: '#7e57c2', a: 10 }, br = h('<div class="pm-sr"></div>'), bn = h('<b></b>'); bn.textContent = T('is_bg');
+      function putBg(k, v) { S.bg = S.bg || Object.assign({}, D.bg0 || { on: 0, c: '#7e57c2', a: 10 }); S.bg[k] = v; commit(); }
       br.appendChild(chk(bg.on, function (v) { putBg('on', v ? 1 : 0); }, T('is_show'))); br.appendChild(bn); br.appendChild(col(bg.c, function (v) { putBg('c', v); })); br.appendChild(rng(bg.a, function (v) { putBg('a', v); })); f.appendChild(br);
     }
-    if (D.band || D.cloud) {
+    if ((D.band || D.cloud) && !(D.band && D.plotIf && D.plotIf[D.band[0]] && !D.plotIf[D.band[0]](x.p))) {
       var F = S.fill || {}, bc = colSplit(D.band ? D.band[2] : 'rgba(52,211,153,.14)'), fr = h('<div class="pm-sr"></div>'), fn = h('<b></b>'); fn.textContent = T('is_fill');
       function putF(k, v) { S.fill = S.fill || { h: 0, c: bc[0], a: bc[1] }; S.fill[k] = v; commit(); }
       fr.appendChild(chk(!F.h, function (v) { putF('h', v ? 0 : 1); }, T('is_show'))); fr.appendChild(fn); fr.appendChild(col(F.c || bc[0], function (v) { putF('c', v); })); fr.appendChild(rng(F.a != null ? F.a : bc[1], function (v) { putF('a', v); })); f.appendChild(fr);
@@ -2019,19 +2103,16 @@
       lab(T('is_max'), num(S.max, function (v) { if (v === '') delete S.max; else S.max = v; commit(); }, T('is_auto')));
       f.appendChild(sc);
     }
-    var foot = h('<div class="pm-row"><button class="pm-btn pri" type="button" data-ok></button><button class="pm-btn" type="button" data-df></button></div>');
-    $('[data-ok]', foot).textContent = T('close'); $('[data-df]', foot).textContent = T('is_def');
-    $('[data-ok]', foot).onclick = closeModal;
-    $('[data-df]', foot).onclick = function () { var keep = x.st && x.st.src; x.st = keep ? { src: keep } : undefined; if (!x.st) delete x.st; cell.indsChanged(); closeModal(); indSettings(cell, x, 'st'); };
-    f.onsubmit = function (e) { e.preventDefault(); };
-    f.appendChild(foot);
+    /* TradingView's «Inputs in status line» and «Values in status line», for this indicator alone */
+    head(T('is_outv'));
+    [['si', 'is_inSL'], ['sv', 'is_valSL']].forEach(function (o) { var lb = h('<label class="pm-sc pm-slt"></label>'); lb.appendChild(chk(S[o[0]] !== 0, function (v) { if (v) delete S[o[0]]; else S[o[0]] = 0; commit(); }, T(o[1]))); lb.appendChild(d.createTextNode(T(o[1]))); f.appendChild(lb); });
     return f;
   }
 
   /* settings of an indicator that lists its inputs by kind (Kurdistani Volume): groups, numbers, on/off, lists and
      colours, as in TradingView's Inputs and Style tabs. Every change shows on the chart at once. */
   function typedSettings(cell, x, D) {
-    var f = h('<form class="pm-dset pm-iset pm-kvset"></form>'), els = {}, HINT = { ma: 1, lo: 1, hi: 1, ul: 1, lvl: 1, split: 1, ltf: 1, vsa: 1, trend: 1, cap: 1 };
+    var f = h('<div class="pm-dset pm-iset pm-kvset"></div>'), els = {}, HINT = { ma: 1, lo: 1, hi: 1, ul: 1, lvl: 1, split: 1, ltf: 1, vsa: 1, trend: 1, cap: 1 };
     function lbl(k) { return T('kv_' + k); }
     D.ui.forEach(function (u) {
       if (u[0] === 'g') { var g = h('<h4 class="pm-h4"></h4>'); g.textContent = T(u[1]); f.appendChild(g); return; }
@@ -2050,9 +2131,6 @@
       var p = {}; Object.keys(els).forEach(function (k) { var e = els[k][0], t = els[k][1]; p[k] = t === 'b' ? (e.checked ? 1 : 0) : t === 's' ? +e.value : e.value; });
       x.p = I.params(x.id, p); cell.indsChanged();
     }
-    f.appendChild(h('<div class="pm-row"><button class="pm-btn pri" type="submit">' + esc(T('apply')) + '</button><button class="pm-btn" type="button" data-r>' + esc(T('reset')) + '</button></div>'));
-    f.onsubmit = function (e) { e.preventDefault(); read(); closeModal(); };
-    $('[data-r]', f).onclick = function () { x.p = I.params(x.id, {}); closeModal(); cell.indsChanged(); };
     return f;
   }
 
@@ -3895,7 +3973,7 @@
     menu: menu, closeMenu: closeMenu, wm: function (c) { setWatermark(c); }, paintTop: function () { paintTop(); }, on: on, emit: emit, st: function () { return st; }, save: save, cells: function () { return cells; }, active: active, setActive: setActive,
     applySym: applySym, fmtT: fmtT, fmtD: fmtD, tzLabel: tzLabel, panels: PANELS, setSide: setSide, DRAW: function () { return DRAW; }, mutate: mutate, removeDrawing: removeDrawing,
     goDate: goDate, tzOffset: tzOffset, indName: indName, tfLabel: tfLabel, download: download, SYM_RE: SYM_RE, debounce: debounce, symbolSearch: function (q) { symbolSearch(q); },
-    indDialog: function () { indDialog(); }, indSettings: function (c, x) { indSettings(c, x); }, chartSettings: function (t) { chartSettings(t); }, look: function () { return st.look; },
+    indDialog: function () { indDialog(); }, floatBox: function (m) { floatBox(m); }, indSettings: function (c, x) { indSettings(c, x); }, chartSettings: function (t) { chartSettings(t); }, look: function () { return st.look; },
 
     langDialog: function () { langDialog(); }, curDialog: function () { curDialog(); }, curLabel: function (c) { return curLabel(c); }
   };

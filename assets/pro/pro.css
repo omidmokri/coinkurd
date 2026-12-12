@@ -1248,3 +1248,12 @@ html.pm-mob .pm-cell .pm-v-hover{opacity:1;pointer-events:auto}
 .pm-leg.pm-lbg .pm-l1,.pm-leg.pm-lbg .pm-li{background:color-mix(in srgb,var(--pm-bg,#000) calc(var(--pm-lbga,.5)*100%),transparent);border-radius:4px;width:max-content;max-width:100%}
 .pm-lday{opacity:.9}
 .pm-toast .pm-tx{min-width:28px}
+/* 2026-12-12 indicator settings as TradingView's: Inputs, Style, Visibility, then Defaults · Cancel · Ok */
+.pm-itabs .pm-itp{max-height:min(62vh,540px);overflow:auto;padding-inline-end:2px}
+.pm-itabs .pm-cs2f{padding:10px 0 0;margin-top:10px}
+.pm-tvin .pm-drow select,.pm-tvin .pm-drow input{max-width:190px}
+.pm-visr{display:grid;grid-template-columns:minmax(110px,1fr) 70px 14px 70px;align-items:center;gap:8px;padding:5px 0}
+.pm-visc{display:flex;align-items:center;gap:8px;cursor:pointer}
+.pm-vsl::before{content:'–';color:var(--mute)}
+.pm-visr .pm-in{width:70px;text-align:center}
+.pm-slt{display:flex;align-items:center;gap:8px;padding:4px 0}
