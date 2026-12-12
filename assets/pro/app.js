@@ -869,9 +869,9 @@
     var m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)$/.exec(c || ''); if (!m) return ['#94a3b8', 100];
     return ['#' + [m[1], m[2], m[3]].map(function (v) { return ('0' + Math.min(255, +v).toString(16)).slice(-2); }).join(''), m[4] == null ? 100 : Math.round(Math.min(1, +m[4]) * 100)];
   }
-  function plotDef(D, j) { var pl = D.plots[j], k = pl[1], cs = colSplit(pl[2]), H = D.h4 || (D.h2 ? [D.h2[0], '', '', D.h2[1]] : []); return { c: cs[0], a: cs[1], w: pl[3] > 0 ? +pl[3] : k === 'dots' ? 1 : D.kv && pl[0] === 'ma' ? 2 : D.tvb ? 1 : 1.5, d: 0, t: k, h: pl[4] ? 1 : 0, cu: H[0] || '#34d399', ca: H[1] || '#b2dfdb', cb: H[2] || '#ffcdd2', cd: H[3] || '#ff5a4d' }; }
-  function plotSt(x, D, j) { return Object.assign(plotDef(D, j), (x.st && x.st.pl && x.st.pl[D.plots[j][0]]) || {}); }
-  function levelsOf(x, D) { return x.st && x.st.lv ? x.st.lv : D.lvls ? D.lvls.map(function (l) { return { v: l[0], c: l[1], a: l[2], w: 1, d: 2, h: 0, ax: 0 }; }) : (D.levels || []).map(function (v) { return { v: v, c: '#ffffff', a: 22, w: 1, d: 2, h: 0, ax: 0 }; }); }
+  function plotDef(D, j) { var pl = D.plots[j], k = pl[1], cs = colSplit(pl[2]), H = D.h4 || (D.h2 ? [D.h2[0], '', '', D.h2[1]] : D.hsg ? [D.hsg[0], '', '', D.hsg[1]] : []); return { c: cs[0], a: cs[1], w: pl[3] > 0 ? +pl[3] : k === 'dots' ? 1 : D.kv && pl[0] === 'ma' ? 2 : D.tvb ? 1 : 1.5, d: 0, t: k, h: pl[4] ? 1 : 0, cu: H[0] || '#34d399', ca: H[1] || '#b2dfdb', cb: H[2] || '#ffcdd2', cd: H[3] || '#ff5a4d' }; }
+  function plotSt(x, D, j) { var b = plotDef(D, j); if (D.lwKey && x.p && +x.p[D.lwKey] > 0) b.w = +x.p[D.lwKey]; return Object.assign(b, (x.st && x.st.pl && x.st.pl[D.plots[j][0]]) || {}); }
+  function levelsOf(x, D) { return x.st && x.st.lv ? x.st.lv : D.lvls ? D.lvls.map(function (l) { return { v: l[0], c: l[1], a: l[2], w: 1, d: l[3] != null ? l[3] : 2, h: 0, ax: 0 }; }) : (D.levels || []).map(function (v) { return { v: v, c: '#ffffff', a: 22, w: 1, d: 2, h: 0, ax: 0 }; }); }
   function bgOf(x, D) { return (x.st && x.st.bg) || D.bg0 || null; }
   function saneSt(id, s) {
     var D = I.DEF[id]; if (!D || !s || typeof s !== 'object') return undefined; var o = {};
@@ -889,6 +889,7 @@
     if (s.vis && typeof s.vis === 'object') { var vs = {}; VIS.forEach(function (v) { var r = s.vis[v[0]]; if (Array.isArray(r)) { var a = Math.max(1, Math.min(v[1], r[1] | 0 || 1)), b = Math.max(a, Math.min(v[1], r[2] | 0 || v[1])); vs[v[0]] = [r[0] ? 1 : 0, a, b]; } }); if (Object.keys(vs).length) o.vis = vs; }
     if (s.si === 0 || s.si === 1) o.si = s.si; if (s.sv === 0 || s.sv === 1) o.sv = s.sv;
     if (s.fill && typeof s.fill === 'object' && (s.fill.h || HEX.test(s.fill.c))) o.fill = { h: s.fill.h ? 1 : 0, c: HEX.test(s.fill.c) ? s.fill.c : null, a: Math.round(stNum(s.fill.a, 0, 100, 8)) };
+    if (Array.isArray(s.fills)) o.fills = s.fills.slice(0, 6).map(function (f) { return f && typeof f === 'object' ? { h: f.h ? 1 : 0, c: HEX.test(f.c) ? f.c : null, a: Math.round(stNum(f.a, 0, 100, 8)) } : {}; });
     if (s.prec != null && s.prec !== '') o.prec = stNum(s.prec, 0, 8, 2) | 0;
     if (s.min != null && s.min !== '' && isFinite(parseFloat(s.min))) o.min = parseFloat(s.min);
     if (s.max != null && s.max !== '' && isFinite(parseFloat(s.max))) o.max = parseFloat(s.max);
@@ -922,6 +923,63 @@
         sp.context.fillStyle = rgba(bg.c, bg.a / 100); sp.context.fillRect(0, Math.min(y0, y1), sp.mediaSize.width, Math.abs(y1 - y0));
       }); } }; } }]; } };
   }
+  /* TradingView's plotshape / plot.style_cross: tup a triangle above the bar, tdn a triangle below it, cross a + at the value */
+  var SHP = { tup: 1, tdn: 1, cross: 1 };
+  function Shapes(cell, rec) {
+    var self = this; this.cell = cell; this.rec = rec;
+    this.prim = { attached: function () { }, detached: function () { }, updateAllViews: function () { },
+      paneViews: function () { return [{ zOrder: function () { return 'top'; }, renderer: function () { return { draw: function (tg) { tg.useMediaCoordinateSpace(function (sp) { try { self.paint(sp.context); } catch (e) { } }); } }; } }]; } };
+  }
+  Shapes.prototype.paint = function (ctx) {
+    var rec = this.rec, D = rec.def, x = rec.x, v = rec.vals, cell = this.cell; if (!v) return;
+    var ts = cell.chart.timeScale(), s = rec.list[0], bars = cell.bars, n = cell.replay ? cell.replay.i + 1 : bars.length, r = ts.getVisibleLogicalRange(); if (!r || !n) return;
+    var i0 = Math.max(0, Math.floor(r.from) - 2), i1 = Math.min(n - 1, Math.ceil(r.to) + 2), bw = Math.max(1, ts.options().barSpacing || 6);
+    D.plots.forEach(function (pl, j) {
+      var k = pl[1]; if (!SHP[k]) return; var Q = plotSt(x, D, j), a = v[pl[0]]; if (Q.h || !a) return;
+      ctx.fillStyle = ctx.strokeStyle = rgba(Q.c, Q.a / 100); ctx.lineWidth = Math.max(1, Q.w);
+      var sz = Math.max(3, Math.min(6, bw * 0.45)), arm = Math.max(2.5, Math.min(5, bw * 0.4)) + (Q.w - 1);
+      for (var i = i0; i <= i1; i++) {
+        if (!I.ok(a[i])) continue; var xx = ts.logicalToCoordinate(i); if (xx == null) continue;
+        if (k === 'cross') { var yc = s.priceToCoordinate(a[i]); if (yc == null) continue; ctx.beginPath(); ctx.moveTo(xx - arm, yc); ctx.lineTo(xx + arm, yc); ctx.moveTo(xx, yc - arm); ctx.lineTo(xx, yc + arm); ctx.stroke(); continue; }
+        var b = bars[i]; if (!b) continue;
+        if (k === 'tup') { var yh = s.priceToCoordinate(b.h); if (yh == null) continue; var y1 = yh - 6; ctx.beginPath(); ctx.moveTo(xx, y1 - 2 * sz); ctx.lineTo(xx + sz, y1); ctx.lineTo(xx - sz, y1); ctx.closePath(); ctx.fill(); }
+        else { var yl = s.priceToCoordinate(b.l); if (yl == null) continue; var y2 = yl + 6; ctx.beginPath(); ctx.moveTo(xx, y2 + 2 * sz); ctx.lineTo(xx + sz, y2); ctx.lineTo(xx - sz, y2); ctx.closePath(); ctx.fill(); }
+      }
+    });
+  };
+  /* labels an indicator puts on the chart (TradingView's label.new): Zig Zag's reversal price, change and volume;
+     Pivot Points' «R1 (price)» at the start (Left) or end (Right) of each period */
+  function Labs(cell, rec) {
+    var self = this; this.cell = cell; this.rec = rec;
+    this.prim = { attached: function () { }, detached: function () { }, updateAllViews: function () { },
+      paneViews: function () { return [{ zOrder: function () { return 'top'; }, renderer: function () { return { draw: function (tg) { tg.useMediaCoordinateSpace(function (sp) { try { self.paint(sp.context); } catch (e) { } }); } }; } }]; } };
+  }
+  Labs.prototype.paint = function (ctx) {
+    var rec = this.rec, D = rec.def, x = rec.x, v = rec.vals, cell = this.cell; if (!v || !v._labs || x.off) return;
+    var ts = cell.chart.timeScale(), s = rec.list[0], bars = cell.bars, n = cell.replay ? cell.replay.i + 1 : bars.length, r = ts.getVisibleLogicalRange(); if (!r || !n) return;
+    var dp = cell.prec(), fp = function (z) { return (+z).toFixed(dp); }, fv = function (z) { return P.fmtVol ? P.fmtVol(z) : String(Math.round(z)); };
+    ctx.font = '12px -apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, Ubuntu, sans-serif';
+    v._labs.forEach(function (L) {
+      if (L.i >= n || L.i < Math.floor(r.from) - 60 || L.i > Math.ceil(r.to) + 60) return;
+      var xx = ts.logicalToCoordinate(L.i); if (xx == null) return;
+      var lines, col;
+      if (L.zz) {
+        var z = L.zz, t1 = ''; if (z[0]) t1 += fp(L.p) + ' '; if (z[1]) t1 += '(' + (z[4] > 0 ? '+' : '') + (z[2] ? (+z[5]).toFixed(2) + '%' : fp(z[4])) + ') ';
+        lines = [t1.trim()]; if (z[3]) lines.push(fv(z[6])); lines = lines.filter(function (q) { return q; }); if (!lines.length) return; col = L.c;
+      } else {
+        var j = rec.keys.indexOf(L.k); if (j < 0) return; var Q = plotSt(x, D, j); if (Q.h || (D.plotIf && D.plotIf[L.k] && !D.plotIf[L.k](x.p))) return;
+        lines = [(L.tx ? L.tx + ' ' : '') + (L.pr ? '(' + fp(L.p) + ')' : '')]; col = rgba(Q.c, Q.a / 100);
+      }
+      var b = bars[L.i], lh = 14, y;
+      ctx.fillStyle = col; ctx.textBaseline = 'middle';
+      if (L.s === 'a' || L.s === 'b') {
+        var yb = s.priceToCoordinate(L.s === 'a' ? (b ? b.h : L.p) : (b ? b.l : L.p)); if (yb == null) return; ctx.textAlign = 'center';
+        lines.forEach(function (t, q) { y = L.s === 'a' ? yb - 8 - (lines.length - 1 - q) * lh : yb + 8 + q * lh; ctx.fillText(t, xx, y); });
+      } else {
+        var yl = s.priceToCoordinate(L.p); if (yl == null) return; ctx.textAlign = L.s === 'l' ? 'right' : 'left'; ctx.fillText(lines[0], L.s === 'l' ? xx - 4 : xx + 4, yl);
+      }
+    });
+  };
   /* TradingView's RSI gradient fills: between the line and 70 (30), from clear at 70 (30) to full colour at 100 (0);
      and the «Bull» / «Bear» labels of its divergences */
   function RsiFx(cell, rec) {
@@ -988,7 +1046,7 @@
         var base = { priceLineVisible: false, lastValueVisible: st.look.indL === 'h' ? false : Q.lv != null ? !!Q.lv : pi > 0 && kind !== 'dots' && (!D.lastv || D.lastv.indexOf(key) >= 0), crosshairMarkerVisible: false, title: st.look.indL === 'nv' && !j ? indShort(x) : '', visible: !Q.h };
         if (D.pane === 'vol') { base.priceScaleId = 'v_' + x.u; base.lastValueVisible = false; }
         if (kind === 'hist') s = ch.addSeries(LW.HistogramSeries, Object.assign(base, { color: 'rgba(148,163,184,.5)', priceFormat: x.id === 'vol' ? { type: 'volume' } : { type: 'price', precision: 2, minMove: 0.01 } }), pi);
-        else s = ch.addSeries(LW.LineSeries, Object.assign(base, { color: col, lineWidth: Q.w, lineStyle: Q.d, lineVisible: kind !== 'dots', lineType: kind === 'step' ? 1 : 0, pointMarkersVisible: kind === 'dots' || Q.t === 'mark', pointMarkersRadius: kind === 'dots' && x.id === 'fract' ? 2.6 : Math.max(1.6, Q.w + 0.4) }), pi);
+        else s = ch.addSeries(LW.LineSeries, Object.assign(base, { color: col, lineWidth: Q.w, lineStyle: Q.d, lineVisible: kind !== 'dots' && !SHP[kind], lineType: kind === 'step' ? 1 : 0, pointMarkersVisible: (kind === 'dots' || Q.t === 'mark') && !SHP[kind], pointMarkersRadius: kind === 'dots' && x.id === 'fract' ? 2.6 : Math.max(1.6, Q.w + 0.4) }), pi);
         if (D.pane === 'vol') s.priceScale().applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
         list.push(s); keys.push(key);
       });
@@ -1012,6 +1070,8 @@
       var rec = { list: list, keys: keys, def: D, x: x, pane: pi };
       if (D.band || D.cloud) { rec.band = new Band(self, rec); list[0].attachPrimitive(rec.band.prim); }
       if (D.segs && list[0]) { rec.segs = new Segs(self, rec); list[0].attachPrimitive(rec.segs.prim); }
+      if (list[0] && (x.id === 'zz' || x.id === 'piv') && D.tvb) { try { list[0].attachPrimitive(new Labs(self, rec).prim); } catch (e) { } }
+      if (list[0] && D.plots.some(function (pl) { return SHP[pl[1]]; })) { try { list[0].attachPrimitive(new Shapes(self, rec).prim); } catch (e) { } }
       if (pi && list[0]) {
         var BG = bgOf(x, D); if (BG && BG.on) { try { list[0].attachPrimitive(new LevelBg(rec).prim); } catch (e) { } }
         if (D.grad) { try { list[0].attachPrimitive(new RsiFx(self, rec).prim); } catch (e) { } }
@@ -1109,8 +1169,9 @@
         else if (rec.def.plots[j][1] === 'hist') color = function (i) {
           var HQ = plotSt(x, rec.def, j);
           if (id === 'ksc') return ['rgba(21,101,192,.85)', 'rgba(0,188,212,.75)', 'rgba(0,200,83,.85)', 'rgba(255,140,0,.85)', 'rgba(255,0,0,.85)'][v.ph[i]] || 'rgba(128,128,128,.4)';
-          if (id === 'vol') { var b = D[i] || bars[i]; return b && b.c >= b.o ? rgba(HQ.cu, 0.42) : rgba(HQ.cd, 0.42); }
+          if (id === 'vol') { var b = D[i] || bars[i], pb = x.p.prev ? D[i - 1] || bars[i - 1] : null, VA = rec.def.tvb ? 0.5 : 0.42; return b && (pb ? b.c >= pb.c : b.c >= b.o) ? rgba(HQ.cu, VA) : rgba(HQ.cd, VA); }
           var val = arr[i], pv = arr[i - 1];
+          if (rec.def.hsg) return rgba(val >= 0 ? HQ.cu : HQ.cd, HQ.a / 100);   /* TradingView: green at or above zero, red below */
           if (rec.def.h2) return rgba(pv != null && val - pv <= 0 ? HQ.cd : HQ.cu, HQ.a / 100);   /* TradingView: falling bars red, rising green */
           if (rec.def.h4) return rgba(val >= 0 ? (pv != null && pv < val ? HQ.cu : HQ.ca) : (pv != null && pv < val ? HQ.cb : HQ.cd), HQ.a / 100);   /* TradingView's four histogram colours */
           return val >= 0 ? rgba(HQ.cu, pv != null && val < pv ? 0.45 : 0.85) : rgba(HQ.cd, pv != null && val > pv ? 0.45 : 0.85);
@@ -1236,7 +1297,7 @@
     var self = this, html = '', VALS = [], SIG = [];
     this.cfg.inds.forEach(function (x, j) {
       var D = I.DEF[x.id], rec = self.series[x.u], v = self.lastVals && self.lastVals[x.u];
-      var slOn = function (k, g) { var v = x.st && x.st[k]; return v === 1 || (v !== 0 && !!g); }, name = slOn('si', st.look.iInp) ? indName(x) : indShort(x), vals = '';
+      var slOn = function (k, g) { var v = x.st && x.st[k]; return v === 1 || (v !== 0 && !!g); }, name = statusName(x, slOn('si', st.look.iInp)), vals = '';
       if (rec && rec.pine && !x.off) { var bare = !slOn('si', st.look.iInp); name = P.Pine.title(rec, bare) || name; if (bare) name = String(name).replace(/\s*\([^()]*\)\s*$/, ''); var n0 = (self.replay ? self.replay.i + 1 : self.bars.length); vals = P.Pine.legend(rec, idx == null ? null : Math.min(idx, n0 - 1)); }
       else if (rec && rec.pend && !x.off) vals = '<span class="pm-mute">' + esc(T(rec.pend === 'err' ? 'oursFail' : rec.pend === 'none' ? 'oursNoScene' : 'loading')) + '</span>';
       else if (D && rec && v && !x.off) {
@@ -1383,7 +1444,7 @@
     var ts = cell.chart.timeScale(), s = rec.list[0], n = cell.replay ? cell.replay.i + 1 : cell.bars.length;
     var r = ts.getVisibleLogicalRange(); if (!r || !n) return;
     var SH = function (k) { var q = D.shift && D.shift[k]; return !q ? 0 : typeof q === 'function' ? q(rec.x.p) : +rec.x.p[q] || 0; };      /* a band moves with its lines' offset */
-    if (!D.cloud && D.bands) { var F0 = rec.x.st && rec.x.st.fill, all = [[D.band[0], D.band[1], F0 && F0.c ? rgba(F0.c, F0.a / 100) : D.band[2], F0 && F0.h]].concat(D.bands.map(function (b) { return [b[0], b[1], b[2], b[3] && !rec.x.p[b[3]]]; }));
+    if (!D.cloud && D.bands) { var F0 = rec.x.st && rec.x.st.fill, FS = (rec.x.st && rec.x.st.fills) || [], all = [[D.band[0], D.band[1], F0 && F0.c ? rgba(F0.c, F0.a / 100) : D.band[2], F0 && F0.h]].concat(D.bands.map(function (b, bi) { var Fi = FS[bi] || {}; return [b[0], b[1], Fi.c ? rgba(Fi.c, Fi.a / 100) : b[2], Fi.h || (b[3] && !rec.x.p[b[3]])]; }));
       var self2 = this; all.forEach(function (b) { if (!b[3] && !(D.plotIf && D.plotIf[b[0]] && !D.plotIf[b[0]](rec.x.p))) self2.paintOne(ctx, v[b[0]], v[b[1]], SH(b[0]), b[2], null); }); return; }
     if (!D.cloud && D.plotIf && D.plotIf[D.band[0]] && !D.plotIf[D.band[0]](rec.x.p)) return;
     var F = rec.x.st && rec.x.st.fill; if (F && F.h) return;
@@ -2002,7 +2063,7 @@
     'macross.fast': 'Short MA', 'macross.slow': 'Long MA', 'macross.x': 'Cross', 'ribbon.m1': 'MA №1', 'ribbon.m2': 'MA №2', 'ribbon.m3': 'MA №3', 'ribbon.m4': 'MA №4',
     'env.mid': 'Basis', 'env.up': 'Upper', 'env.lo': 'Lower', 'dc.mid': 'Basis', 'dc.up': 'Upper', 'dc.lo': 'Lower', 'kc.up': 'Upper', 'kc.mid': 'Basis', 'kc.lo': 'Lower',
     'ichi.conv': 'Conversion Line', 'ichi.base': 'Base Line', 'ichi.lag': 'Lagging Span', 'ichi.spanA': 'Leading Span A', 'ichi.spanB': 'Leading Span B', 'psar.sar': 'ParabolicSAR',
-    'st.up': 'Up Trend', 'st.dn': 'Down Trend', 'vwap.v': 'VWAP', 'vwap.u1': 'Upper Band #1', 'vwap.l1': 'Lower Band #1', 'vwap.u2': 'Upper Band #2', 'vwap.l2': 'Lower Band #2', 'vwap.u3': 'Upper Band #3', 'vwap.l3': 'Lower Band #3',
+    'zz.v': 'Zig Zag', 'piv.p': 'P', 'piv.r1': 'R1', 'piv.s1': 'S1', 'piv.r2': 'R2', 'piv.s2': 'S2', 'piv.r3': 'R3', 'piv.s3': 'S3', 'piv.r4': 'R4', 'piv.s4': 'S4', 'piv.r5': 'R5', 'piv.s5': 'S5', 'vol.vol': 'Volume', 'vol.ma': 'Volume MA', 'st.up': 'Up Trend', 'st.dn': 'Down Trend', 'st.mb': 'Body Middle', 'bbpow.v': 'BBPower', 'adr.v': 'ADR', 'sd.v': 'StDev', 'vwap.v': 'VWAP', 'vwap.u1': 'Upper Band #1', 'vwap.l1': 'Lower Band #1', 'vwap.u2': 'Upper Band #2', 'vwap.l2': 'Lower Band #2', 'vwap.u3': 'Upper Band #3', 'vwap.l3': 'Lower Band #3',
     'alli.jaw': 'Jaw', 'alli.teeth': 'Teeth', 'alli.lips': 'Lips', 'fract.up': 'Up fractals', 'fract.dn': 'Down fractals', 'ao.v': 'AO', 'ac.v': 'AC', 'uo.v': 'UO', 'ppo.v': 'OSC',
     'tsi.tsi': 'True Strength Index', 'tsi.signal': 'Signal', 'trix.v': 'TRIX', 'cmo.v': 'Chande MO', 'crsi.v': 'CRSI', 'fisher.fish': 'Fisher', 'fisher.trig': 'Trigger', 'rvgi.rvi': 'RVGI', 'rvgi.sig': 'Signal',
     'kst.kst': 'KST', 'kst.signal': 'Signal', 'copp.v': 'Coppock Curve', 'dpo.v': 'Detrended Price Oscillator', 'aroon.up': 'Aroon Up', 'aroon.dn': 'Aroon Down', 'vortex.vip': 'VI +', 'vortex.vim': 'VI -',
@@ -2116,8 +2177,8 @@
       else if (hist) { var u = col(Q.cu, function (v) { put('cu', v); }), dn = col(Q.cd, function (v) { put('cd', v); }); u.title = T('is_up'); dn.title = T('is_dn'); u.setAttribute('aria-label', T('is_up')); dn.setAttribute('aria-label', T('is_dn')); row.appendChild(u); row.appendChild(dn); }
       else {
         row.appendChild(col(Q.c, function (v) { put('c', v); })); row.appendChild(rng(Q.a, function (v) { put('a', v); }));
-        row.appendChild(sel(WOPT, Q.w, function (v) { put('w', +v); })); row.appendChild(sel(LINES, Q.d, function (v) { put('d', +v); }));
-        row.appendChild(sel([['line', T('is_t_line')], ['step', T('is_t_step')], ['dots', T('is_t_dots')], ['mark', T('is_t_mark')]], Q.t, function (v) { put('t', v); }));
+        if (pl[1] !== 'tup' && pl[1] !== 'tdn') row.appendChild(sel(WOPT, Q.w, function (v) { put('w', +v); })); if (!SHP[pl[1]]) row.appendChild(sel(LINES, Q.d, function (v) { put('d', +v); }));
+        if (!SHP[pl[1]]) row.appendChild(sel([['line', T('is_t_line')], ['step', T('is_t_step')], ['dots', T('is_t_dots')], ['mark', T('is_t_mark')]], Q.t, function (v) { put('t', v); }));
         var lvDef = Q.lv != null ? !!Q.lv : pane && Q.t !== 'dots' && (!D.lastv || D.lastv.indexOf(key) >= 0);
         if (pane) { var lb = h('<label class="pm-sc"></label>'); lb.appendChild(chk(lvDef, function (v) { put('lv', v ? 1 : 0); }, T('is_axis'))); lb.appendChild(d.createTextNode(T('is_axis'))); row.appendChild(lb); }
       }
@@ -2158,7 +2219,15 @@
     if ((D.band || D.cloud) && !(D.band && D.plotIf && D.plotIf[D.band[0]] && !D.plotIf[D.band[0]](x.p))) {
       var F = S.fill || {}, bc = colSplit(D.band ? D.band[2] : 'rgba(52,211,153,.14)'), fr = h('<div class="pm-sr"></div>'), fn = h('<b></b>'); fn.textContent = T('is_fill');
       function putF(k, v) { S.fill = S.fill || { h: 0, c: bc[0], a: bc[1] }; S.fill[k] = v; commit(); }
+      if (D.fillT) { fn.textContent = TL(D.fillT[0]); fn.dir = 'ltr'; }
       fr.appendChild(chk(!F.h, function (v) { putF('h', v ? 0 : 1); }, T('is_show'))); fr.appendChild(fn); fr.appendChild(col(F.c || bc[0], function (v) { putF('c', v); })); fr.appendChild(rng(F.a != null ? F.a : bc[1], function (v) { putF('a', v); })); f.appendChild(fr);
+      if (!D.cloud && D.bands) D.bands.forEach(function (b, bi) {
+        if (b[3] && !x.p[b[3]]) return;                     /* a band its input turned off has no fill row (TradingView hides it too) */
+        var Fi = (S.fills && S.fills[bi]) || {}, bc2 = colSplit(b[2]), r2 = h('<div class="pm-sr"></div>'), n2 = h('<b></b>');
+        n2.textContent = D.fillT && D.fillT[bi + 1] ? TL(D.fillT[bi + 1]) : T('is_fill') + ' ' + (bi + 2); n2.dir = 'ltr';
+        function putFi(k, v) { S.fills = (S.fills || []).slice(); while (S.fills.length <= bi) S.fills.push({}); S.fills[bi] = Object.assign({ h: 0, c: bc2[0], a: bc2[1] }, S.fills[bi]); S.fills[bi][k] = v; commit(); }
+        r2.appendChild(chk(!Fi.h, function (v) { putFi('h', v ? 0 : 1); }, T('is_show'))); r2.appendChild(n2); r2.appendChild(col(Fi.c || bc2[0], function (v) { putFi('c', v); })); r2.appendChild(rng(Fi.a != null ? Fi.a : bc2[1], function (v) { putFi('a', v); })); f.appendChild(r2);
+      });
     }
     if (pane) {
       head(T('is_scale'));
@@ -2631,6 +2700,22 @@
   function lum(hx) { var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hx || ''); return m ? 0.299 * parseInt(m[1], 16) + 0.587 * parseInt(m[2], 16) + 0.114 * parseInt(m[3], 16) : 128; }
   /* «Title»: the symbol's name, its description or its ticker */
   function symTitle(sym) { var L = st.look, In = P.inst(sym) || {}; if (L.sTm === 'ticker') return P.pair(sym, true) || P.pair(sym); if (L.sTm === 'desc') return In.name || P.pair(sym); return P.pair(sym); }
+  /* the status line as TradingView writes it: the short title, then each input's value with a space between
+     (on/off inputs are left out), e.g. «RSI 14 close SMA 14 2» */
+  var TVSHORT = { rsi: 'RSI', macd: 'MACD', stoch: 'Stoch', srsi: 'Stoch RSI', bb: 'BB', sma: 'SMA', ema: 'EMA', atr: 'ATR', cci: 'CCI', mfi: 'MFI', willr: '%R', adx: 'DMI', obv: 'OBV',
+    roc: 'ROC', mom: 'Mom', wma: 'WMA', hma: 'HMA', dema: 'DEMA', tema: 'TEMA', vwma: 'VWMA', smma: 'SMMA', alma: 'ALMA', lsma: 'LSMA', mgd: 'McGinley Dynamic', macross: 'MA Cross',
+    ribbon: 'MA Ribbon', zz: 'ZigZag', piv: 'Pivots', env: 'Env', dc: 'DC', kc: 'KC', ichi: 'Ichimoku', psar: 'SAR', st: 'Supertrend', vwap: 'VWAP', alli: 'Alligator', fract: 'Fractals', ao: 'AO', ac: 'AC', uo: 'UO',
+    ppo: 'PPO', tsi: 'TSI', trix: 'TRIX', cmo: 'ChandeMO', crsi: 'CRSI', fisher: 'Fisher', rvgi: 'RVGI', kst: 'KST', copp: 'Coppock', dpo: 'DPO', aroon: 'Aroon', vortex: 'VI', chop: 'CHOP',
+    mass: 'MI', bbpow: 'BBP', adr: 'ADR', sd: 'StDev', bop: 'BOP', bbp: 'BB %B', bbw: 'BBW', hv: 'HV', rvi: 'RVI', cmf: 'CMF', adl: 'Accum/Dist', chosc: 'Chaikin Osc', efi: 'EFI', eom: 'EOM',
+    pvt: 'PVT', vo: 'Volume Osc', vol: 'Volume' };
+  function statusName(x, withInputs) {
+    var D = I.DEF[x.id];
+    if (!D || !D.tvb || !TVSHORT[x.id]) return withInputs ? indName(x) : indShort(x);
+    if (!withInputs) return TVSHORT[x.id];
+    var p = x.p || {}, vals = [];
+    D.tv.forEach(function (u) { if (u[0] === 'g' || u[1] === 'b' || p[u[0]] == null) return; vals.push(tvVal(D, u[0], p[u[0]])); });
+    return TVSHORT[x.id] + (vals.length ? ' ' + vals.join(' ') : '');
+  }
   function indShort(x) { return indName(x).replace(/\s*\([^()]*\)\s*$/, ''); }
   /* «Date format» and «Day of week on labels», in the calendar and time zone the chart already uses */
   function dateStr(t, f) {

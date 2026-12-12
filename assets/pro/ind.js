@@ -748,6 +748,83 @@
      levels and fills. Colours are Pine's named colours (color.green #4caf50, color.red #f23645, color.olive #808000,
      color.teal #089981). */
   var NOLV = { levels: [], lvls: [], range: null }, LEN = function (d) { return ['len', 'n', d || 'Length']; }, SRC = ['src', 'src', 'Source'];
+  function fractTV(h, l, n) {
+    var L = h.length, up = arr(L), dn = arr(L);
+    function side(a, c, gt) {          /* gt: is a[x] beyond a[c] (blocks the fractal) */
+      for (var i = 1; i <= n; i++) if (c + i >= L || gt(a[c + i], a[c])) return false;
+      for (var f = 0; f <= 4; f++) {
+        var okf = true, j;
+        for (j = 1; j <= f; j++) if (c - j < 0 || gt(a[c - j], a[c]) && a[c - j] !== a[c]) { okf = false; break; }
+        if (!okf) continue;
+        for (j = 1; j <= n; j++) if (c - f - j < 0 || gt(a[c - f - j], a[c]) || a[c - f - j] === a[c]) { okf = false; break; }
+        if (okf) return true;
+      }
+      return false;
+    }
+    var hi = function (x, c) { return x >= c; }, lo = function (x, c) { return x <= c; };
+    for (var c = n; c < L - n; c++) { if (side(h, c, hi)) up[c] = h[c]; if (side(l, c, lo)) dn[c] = l[c]; }
+    return { up: up, dn: dn };
+  }
+  /* TradingView's Zig Zag (its ZigZag library): a pivot is a high (low) with `legs` bars on each side not above (below)
+     it; a new leg needs a move of `dev` % from the last pivot, a pivot of the same kind further out moves the last one */
+  function zzTV(C, q) {
+    var h = C.h, l = C.l, v = C.v || [], L = h.length, d = Math.max(2, Math.floor(q.legs / 2)), P = [], o = arr(L), labs = [], i;
+    function found(a, i, hi) {
+      var pp = a[i - d]; if (!(i >= 2 * d) || !ok(pp)) return null;
+      for (var k = 0; k < d; k++) if (hi ? a[i - k] > pp : a[i - k] < pp) return null;
+      for (k = d + 1; k <= 2 * d; k++) if (hi ? a[i - k] >= pp : a[i - k] <= pp) return null;
+      return [i - d, pp];
+    }
+    function add(pt, hi) {
+      var last = P[P.length - 1];
+      if (!last) { P.push({ s: pt, e: pt, hi: hi }); return true; }
+      if (last.hi === hi) { if (hi ? pt[1] > last.e[1] : pt[1] < last.e[1]) { last.e = pt; if (P.length === 1) last.s = pt; return true; } return false; }
+      var dev = 100 * (pt[1] - last.e[1]) / Math.abs(last.e[1]);
+      if ((!last.hi && dev >= q.dev) || (last.hi && dev <= -q.dev)) { P.push({ s: last.e, e: pt, hi: hi }); return true; }
+      return false;
+    }
+    for (i = 0; i < L; i++) { var a = found(h, i, true); if (!(a && add(a, true))) { var b = found(l, i, false); if (b) add(b, false); } }
+    var segs = P.slice();
+    if (q.ext && P.length) { var lp = P[P.length - 1], up = !lp.hi; segs.push({ s: lp.e, e: [L - 1, up ? h[L - 1] : l[L - 1]], hi: up, x: 1 }); }
+    segs.forEach(function (g, n) {
+      var a = g.s, b = g.e, w = b[0] - a[0];
+      for (var j = a[0]; j <= b[0]; j++) o[j] = w ? a[1] + (b[1] - a[1]) * (j - a[0]) / w : b[1];
+      if (!n && P.length > 1) return;                     /* the first pivot has no leg before it */
+      var vol = 0; for (var k = a[0] + 1; k <= b[0]; k++) vol += +v[k] || 0;
+      labs.push({ i: b[0], p: b[1], s: g.hi ? 'a' : 'b', c: g.hi ? '#4caf50' : '#ff5252', zz: [q.price ? 1 : 0, q.chg ? 1 : 0, q.pct ? 1 : 0, q.vol ? 1 : 0, b[1] - a[1], a[1] ? (b[1] - a[1]) * 100 / a[1] : 0, vol] });
+    });
+    return { v: o, _labs: labs };
+  }
+  /* TradingView's Pivot Points Standard: the levels of each period from the one before it, for its six types */
+  var PIVK = ['p', 'r1', 's1', 'r2', 's2', 'r3', 's3', 'r4', 's4', 'r5', 's5'], PIVN = { p: 'P', r1: 'R1', s1: 'S1', r2: 'R2', s2: 'S2', r3: 'R3', s3: 'S3', r4: 'R4', s4: 'S4', r5: 'R5', s5: 'S5' };
+  function pivLevels(ty, O, H, L, C) {
+    var R = H - L, P = (H + L + C) / 3, o = { p: P };
+    if (ty === 0) { o.r1 = 2 * P - L; o.s1 = 2 * P - H; o.r2 = P + R; o.s2 = P - R; o.r3 = H + 2 * (P - L); o.s3 = L - 2 * (H - P); o.r4 = P * 3 + (H - 3 * L); o.s4 = P * 3 - (3 * H - L); o.r5 = P * 4 + (H - 4 * L); o.s5 = P * 4 - (4 * H - L); }
+    else if (ty === 1) { o.r1 = P + 0.382 * R; o.s1 = P - 0.382 * R; o.r2 = P + 0.618 * R; o.s2 = P - 0.618 * R; o.r3 = P + R; o.s3 = P - R; }
+    else if (ty === 2) { P = (H + L + 2 * O) / 4; o.p = P; o.r1 = 2 * P - L; o.s1 = 2 * P - H; o.r2 = P + R; o.s2 = P - R; o.r3 = H + 2 * (P - L); o.s3 = L - 2 * (H - P); o.r4 = o.r3 + R; o.s4 = o.s3 - R; }
+    else if (ty === 3) { o.r1 = 2 * P - L; o.s1 = 2 * P - H; o.r2 = P + R; o.s2 = P - R; o.r3 = P + 2 * R; o.s3 = P - 2 * R; o.r4 = P + 3 * R; o.s4 = P - 3 * R; }
+    else if (ty === 4) { var X = C < O ? H + 2 * L + C : C > O ? 2 * H + L + C : H + L + 2 * C; o.p = X / 4; o.r1 = X / 2 - L; o.s1 = X / 2 - H; }
+    else { o.r1 = C + R * 1.1 / 12; o.s1 = C - R * 1.1 / 12; o.r2 = C + R * 1.1 / 6; o.s2 = C - R * 1.1 / 6; o.r3 = C + R * 1.1 / 4; o.s3 = C - R * 1.1 / 4; o.r4 = C + R * 1.1 / 2; o.s4 = C - R * 1.1 / 2; o.r5 = L ? H / L * C : N; o.s5 = C - (o.r5 - C); }
+    return o;
+  }
+  function pivTV(C, q) {
+    var t = C.t, L = t.length, o = {}, labs = [], i; PIVK.forEach(function (k) { o[k] = arr(L); });
+    if (L < 2) { o._labs = labs; return o; }
+    var sec = barSec(t), M = [0, 0, 0, 1, 3, 12, 24, 36, 60, 120][q.ptf], per = q.ptf === 1 ? 'D' : q.ptf === 2 ? 'W' : M ? 'M' : sec <= 900 ? 'D' : sec < 86400 ? 'W' : sec < 7 * 86400 ? 'M' : 'Y';
+    if (!M) M = per === 'Y' ? 12 : 1;
+    function key(tt) { var dd = new Date(tt * 1000); return per === 'D' ? Math.floor(tt / 86400) : per === 'W' ? Math.floor((Math.floor(tt / 86400) + 3) / 7) : Math.floor((dd.getUTCFullYear() * 12 + dd.getUTCMonth()) / M); }
+    var G = [], g = null;
+    for (i = 0; i < L; i++) { var kk = key(t[i]); if (!g || g.k !== kk) { g = { k: kk, a: i, b: i, O: C.o[i], H: C.h[i], L: C.l[i], C: C.c[i] }; G.push(g); } else { g.b = i; if (C.h[i] > g.H) g.H = C.h[i]; if (C.l[i] < g.L) g.L = C.l[i]; g.C = C.c[i]; } }
+    var from = Math.max(1, G.length - q.back);
+    for (var n = from; n < G.length; n++) {
+      var pg = G[n - 1], cg = G[n], lv = pivLevels(q.type, q.type === 2 ? cg.O : pg.O, pg.H, pg.L, pg.C);
+      PIVK.forEach(function (k) {
+        if (!ok(lv[k])) return; for (var j = cg.a; j <= cg.b; j++) o[k][j] = lv[k];
+        if (q.lab || q.pr) labs.push({ i: q.lpos ? cg.b : cg.a, p: lv[k], s: q.lpos ? 'r' : 'l', k: k, tx: q.lab ? PIVN[k] : '', pr: q.pr ? 1 : 0 });
+      });
+    }
+    o._labs = labs; return o;
+  }
   function tvo(id, o, plots, extra) { var r = Object.assign({}, o, { plots: plots }, extra || {}); if (r.pane && !r.lvls) Object.assign(r, NOLV); tvd(id, r); }
   var B1 = { len: [1, 5000], src: [0, 7], off: [-500, 500] };
   tvo('wma', { p: { len: 9, src: 0, off: 0 }, b: B1, nameKeys: ['len', 'src', 'off'], tv: [LEN(), SRC, ['off', 'n', 'Offset']], shift: { v: 'off' } }, [['v', 'line', '#2962ff']]);
@@ -778,9 +855,9 @@
   tvo('ichi', { p: { conv: 9, base: 26, span: 52, disp: 26 }, b: { conv: [1, 5000], base: [1, 5000], span: [1, 5000], disp: [1, 5000] }, nameKeys: ['conv', 'base', 'span', 'disp'],
     tv: [['conv', 'n', 'Conversion Line Length'], ['base', 'n', 'Base Line Length'], ['span', 'n', 'Leading Span B Length'], ['disp', 'n', 'Lagging Span']], cloud: true, cloudc: ['rgba(67,160,71,.1)', 'rgba(244,67,54,.1)'] },
     [['conv', 'line', '#2962ff'], ['base', 'line', '#b71c1c'], ['lag', 'line', '#43a047'], ['spanA', 'line', '#a5d6a7'], ['spanB', 'line', '#ef9a9a']]);
-  tvo('psar', { p: { start: 0.02, inc: 0.02, max: 0.2 }, b: { start: [0.0001, 10, 1], inc: [0.0001, 10, 1], max: [0.0001, 10, 1] }, nameKeys: ['start', 'inc', 'max'], tv: [['start', 'n', 'Start'], ['inc', 'n', 'Increment'], ['max', 'n', 'Max Value']] }, [['sar', 'dots', '#2962ff']]);
+  tvo('psar', { p: { start: 0.02, inc: 0.02, max: 0.2 }, b: { start: [0.0001, 10, 1], inc: [0.0001, 10, 1], max: [0.0001, 10, 1] }, nameKeys: ['start', 'inc', 'max'], tv: [['start', 'n', 'Start'], ['inc', 'n', 'Increment'], ['max', 'n', 'Max Value']] }, [['sar', 'cross', '#2962ff']]);
   tvo('st', { p: { len: 10, mult: 3 }, b: { len: [1, 5000], mult: [0.01, 100, 1] }, nameKeys: ['len', 'mult'], tv: [['len', 'n', 'ATR Length'], ['mult', 'n', 'Factor']],
-    band: ['up', 'mb', 'rgba(76,175,80,.1)'], bands: [['dn', 'mb', 'rgba(242,54,69,.1)']] }, [['up', 'line', '#4caf50'], ['dn', 'line', '#f23645']]);
+    band: ['up', 'mb', 'rgba(76,175,80,.1)'], bands: [['dn', 'mb', 'rgba(242,54,69,.1)']], fillT: ['Uptrend background', 'Downtrend background'] }, [['up', 'line', '#4caf50'], ['dn', 'line', '#f23645'], ['mb', 'line', '#2962ff', 0, 1]]);
   var VWA = ['Session', 'Week', 'Month', 'Quarter', 'Year', 'Decade', 'Century'];
   tvo('vwap', { p: { hide: 0, anc: 0, src: 5, off: 0, cm: 0, b1: 1, m1: 1, b2: 0, m2: 2, b3: 0, m3: 3 },
     b: { hide: [0, 1], anc: [0, 6], src: [0, 7], off: [0, 500], cm: [0, 1], b1: [0, 1], m1: [0, 100, 1], b2: [0, 1], m2: [0, 100, 1], b3: [0, 1], m3: [0, 100, 1] }, nameKeys: ['anc', 'src', 'off'],
@@ -788,12 +865,24 @@
       ['g', 'Bands Settings'], ['cm', 's', 'Bands Calculation Mode', ['Standard Deviation', 'Percentage']], ['b1', 'b', 'Band #1'], ['m1', 'n', 'Bands Multiplier #1'], ['b2', 'b', 'Band #2'], ['m2', 'n', 'Bands Multiplier #2'], ['b3', 'b', 'Band #3'], ['m3', 'n', 'Bands Multiplier #3']],
     plotIf: { u1: function (p) { return !!p.b1; }, l1: function (p) { return !!p.b1; }, u2: function (p) { return !!p.b2; }, l2: function (p) { return !!p.b2; }, u3: function (p) { return !!p.b3; }, l3: function (p) { return !!p.b3; } },
     shift: { v: 'off', u1: 'off', l1: 'off', u2: 'off', l2: 'off', u3: 'off', l3: 'off' },
-    band: ['u1', 'l1', 'rgba(76,175,80,.05)'], bands: [['u2', 'l2', 'rgba(128,128,0,.05)', 'b2'], ['u3', 'l3', 'rgba(8,153,129,.05)', 'b3']] },
+    band: ['u1', 'l1', 'rgba(76,175,80,.05)'], bands: [['u2', 'l2', 'rgba(128,128,0,.05)', 'b2'], ['u3', 'l3', 'rgba(8,153,129,.05)', 'b3']], fillT: ['Bands Fill #1', 'Bands Fill #2', 'Bands Fill #3'] },
     [['v', 'line', '#2962ff'], ['u1', 'line', '#4caf50'], ['l1', 'line', '#4caf50'], ['u2', 'line', '#808000'], ['l2', 'line', '#808000'], ['u3', 'line', '#089981'], ['l3', 'line', '#089981']]);
   tvo('alli', { p: { jaw: 13, teeth: 8, lips: 5, jawOff: 8, teethOff: 5, lipsOff: 3 }, b: { jaw: [1, 5000], teeth: [1, 5000], lips: [1, 5000], jawOff: [-500, 500], teethOff: [-500, 500], lipsOff: [-500, 500] }, nameKeys: ['jaw', 'teeth', 'lips', 'jawOff', 'teethOff', 'lipsOff'],
     tv: [['jaw', 'n', 'Jaw Length'], ['teeth', 'n', 'Teeth Length'], ['lips', 'n', 'Lips Length'], ['jawOff', 'n', 'Jaw Offset'], ['teethOff', 'n', 'Teeth Offset'], ['lipsOff', 'n', 'Lips Offset']], shift: { jaw: 'jawOff', teeth: 'teethOff', lips: 'lipsOff' } },
     [['jaw', 'line', '#2962ff'], ['teeth', 'line', '#e91e63'], ['lips', 'line', '#66bb6a']]);
-  tvo('fract', { p: { n: 2 }, b: { n: [2, 500] }, nameKeys: ['n'], tv: [['n', 'n', 'Periods']] }, [['up', 'dots', '#009688'], ['dn', 'dots', '#f44336']]);
+  /* TradingView's Volume: columns green or red by the candle (or by the previous close), its MA hidden until switched on */
+  tvd('vol', { pane: 'vol', p: { ma: 20, prev: 0 }, b: { ma: [1, 5000], prev: [0, 1] }, nameKeys: ['ma'], tv: [['ma', 'n', 'MA Length'], ['prev', 'b', 'Color based on previous close']],
+    h2: ['#26a69a', '#ef5350'], plots: [['vol', 'hist', ''], ['ma', 'line', '#2196f3', 1, 1]] });
+  tvo('zz', { p: { dev: 5, legs: 10, ext: 1, price: 1, vol: 1, chg: 1, pct: 0 }, b: { dev: [0.00001, 100, 1], legs: [2, 5000], ext: [0, 1], price: [0, 1], vol: [0, 1], chg: [0, 1], pct: [0, 1] }, nameKeys: ['dev', 'legs'],
+    tv: [['dev', 'n', 'Price deviation for reversals (%)'], ['legs', 'n', 'Pivot legs'], ['ext', 'b', 'Extend to last bar'], ['price', 'b', 'Display reversal price'], ['vol', 'b', 'Display cumulative volume'], ['chg', 'b', 'Display reversal price change'], ['pct', 's', 'Price change', ['Absolute', 'Percent']]] },
+    [['v', 'line', '#2962ff', 2]]);
+  var PIVT = ['Traditional', 'Fibonacci', 'Woodie', 'Classic', 'DM', 'Camarilla'], PIVTF = ['Auto', 'Daily', 'Weekly', 'Monthly', 'Quarterly', 'Yearly', 'Biyearly', 'Triyearly', 'Quinquennially', 'Decennially'];
+  var PIV2 = function (p) { return p.type !== 4; }, PIV4 = function (p) { return p.type !== 4 && p.type !== 1; }, PIV5 = function (p) { return p.type === 0 || p.type === 5; };
+  tvo('piv', { p: { type: 0, ptf: 0, back: 15, daily: 1, lab: 1, pr: 1, lpos: 0, lw: 1 }, b: { type: [0, 5], ptf: [0, 9], back: [1, 5000], daily: [0, 1], lab: [0, 1], pr: [0, 1], lpos: [0, 1], lw: [1, 100] }, nameKeys: ['type', 'ptf', 'back'],
+    tv: [['type', 's', 'Type', PIVT], ['ptf', 's', 'Pivots Timeframe', PIVTF], ['back', 'n', 'Number of Pivots Back'], ['daily', 'b', 'Use Daily-based Values'], ['lab', 'b', 'Show Labels'], ['pr', 'b', 'Show Prices'], ['lpos', 's', 'Labels Position', ['Left', 'Right']], ['lw', 'n', 'Line Width']],
+    breaks: true, lwKey: 'lw', lastv: [], plotIf: { r2: PIV2, s2: PIV2, r3: PIV2, s3: PIV2, r4: PIV4, s4: PIV4, r5: PIV5, s5: PIV5 } },
+    PIVK.map(function (k) { return [k, 'line', '#fb8c00']; }));
+  tvo('fract', { p: { n: 2 }, b: { n: [2, 500] }, nameKeys: ['n'], tv: [['n', 'n', 'Periods']] }, [['up', 'tup', '#009688'], ['dn', 'tdn', '#f44336']]);
   /* panes */
   var ZL = [[0, GRAY, 100]];
   tvo('ao', { pane: true, fmt: 'price', p: {}, b: {}, nameKeys: [], tv: [], h2: ['#009688', '#f44336'] }, [['v', 'hist', '']]);
@@ -823,6 +912,9 @@
   tvo('chop', { pane: true, p: { len: 14, off: 0 }, b: { len: [1, 5000], off: [-500, 500] }, nameKeys: ['len', 'off'], tv: [LEN(), ['off', 'n', 'Offset']], shift: { v: 'off' },
     lvls: [[61.8, GRAY, 100], [50, GRAY, 50], [38.2, GRAY, 100]], bg0: { on: 1, c: '#2196f3', a: 10 }, levels: [61.8, 50, 38.2], range: null }, [['v', 'line', '#2962ff']]);
   tvo('mass', { pane: true, p: { len: 10 }, b: { len: [1, 5000] }, nameKeys: ['len'], tv: [LEN()] }, [['v', 'line', '#2962ff']]);
+  tvo('bbpow', { pane: true, fmt: 'price', p: { len: 13 }, b: { len: [1, 5000] }, nameKeys: ['len'], tv: [LEN()], hsg: ['#089981', '#f23645'], lvls: [[0, GRAY, 100, 0]], levels: [0], range: null, short: 'BBP' }, [['v', 'hist', '']]);
+  tvo('adr', { pane: true, fmt: 'price', p: { len: 14 }, b: { len: [1, 5000] }, nameKeys: ['len'], tv: [LEN()] }, [['v', 'line', '#2962ff']]);
+  tvo('sd', { pane: true, fmt: 'price', p: { len: 20 }, b: { len: [1, 5000] }, nameKeys: ['len'], tv: [['len', 'n', 'length']], short: 'StDev' }, [['v', 'line', '#2962ff']]);
   tvo('bop', { pane: true, p: {}, b: {}, nameKeys: [], tv: [] }, [['v', 'line', '#f23645']]);
   tvo('bbp', { pane: true, p: { len: 20, src: 0, mult: 2 }, b: { len: [1, 5000], src: [0, 7], mult: [0.001, 50, 1] }, nameKeys: ['len', 'src', 'mult'], tv: [LEN(), SRC, ['mult', 'n', 'StdDev']],
     lvls: HLV(1, 0.5, 0), bg0: { on: 1, c: '#26a69a', a: 10 }, levels: [1, 0.5, 0], range: null }, [['v', 'line', '#22ab94']]);
@@ -915,7 +1007,9 @@
     },
     vwap: vwapA,
     alli: function (C, q) { var m2 = hl2(C.h, C.l); return { jaw: rma(m2, q.jaw), teeth: rma(m2, q.teeth), lips: rma(m2, q.lips) }; },
-    fract: function (C, q) { return fractals(C.h, C.l, q.n); },
+    fract: function (C, q) { return fractTV(C.h, C.l, q.n); },
+    zz: zzTV,
+    piv: pivTV,
     ao: function (C) { return { v: aoOf(C) }; },
     ac: function (C) { var a0 = aoOf(C); return { v: map2(a0, sma(a0, 5), function (a, b) { return a - b; }) }; },
     uo: function (C, q) { return { v: uo(C.h, C.l, C.c, q.fast, q.mid, q.slow) }; },

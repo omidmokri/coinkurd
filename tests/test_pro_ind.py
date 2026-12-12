@@ -327,11 +327,53 @@ def r_pivots(t, h, l, c):
     return out
 
 
-def r_zigzag(h, l, dev):
-    f, n = dev / 100, len(h)
-    out = [NAN] * n
-    if n < 2:
-        return out
+def r_zigzag(h, l, dev, legs=10, extend=True):
+    """TradingView's Zig Zag (ZigZag library): pivots with `legs`/2 bars each side, a new leg after `dev` %."""
+    n, d = len(h), max(2, legs // 2)
+    out, P = [NAN] * n, []
+
+    def found(a, i, hi):
+        if i < 2 * d:
+            return None
+        pp = a[i - d]
+        for k in range(d):
+            if (a[i - k] > pp) if hi else (a[i - k] < pp):
+                return None
+        for k in range(d + 1, 2 * d + 1):
+            if (a[i - k] >= pp) if hi else (a[i - k] <= pp):
+                return None
+        return (i - d, pp)
+
+    def add(pt, hi):
+        if not P:
+            P.append([pt, pt, hi]); return True
+        last = P[-1]
+        if last[2] == hi:
+            if (pt[1] > last[1][1]) if hi else (pt[1] < last[1][1]):
+                last[1] = pt
+                if len(P) == 1:
+                    last[0] = pt
+                return True
+            return False
+        dv = 100 * (pt[1] - last[1][1]) / abs(last[1][1])
+        if (not last[2] and dv >= dev) or (last[2] and dv <= -dev):
+            P.append([last[1], pt, hi]); return True
+        return False
+
+    for i in range(n):
+        a = found(h, i, True)
+        if not (a and add(a, True)):
+            b = found(l, i, False)
+            if b:
+                add(b, False)
+    segs = list(P)
+    if extend and P:
+        up = not P[-1][2]
+        segs.append([P[-1][1], (n - 1, h[n - 1] if up else l[n - 1]), up])
+    for (a, va), (b, vb), _ in segs:
+        for j in range(a, b + 1):
+            out[j] = va + (vb - va) * (j - a) / (b - a) if b != a else vb
+    return out
     piv, d, ext, ei = [], 0, NAN, 0
     hi, hii, lo, loi = h[0], 0, l[0], 0
     for i in range(1, n):
