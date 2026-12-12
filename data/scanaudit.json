@@ -1,8 +1,8 @@
 {
- "updated_at": "2026-12-12T06:39:49.101987+00:00",
+ "updated_at": "2026-12-12T07:09:42.586755+00:00",
  "window": [
   "2026-09-27T20:00:00+00:00",
-  "2026-12-11T06:00:00+00:00"
+  "2026-12-11T07:00:00+00:00"
  ],
  "hold_h": 24,
  "alpha": 0.05,
@@ -11,37 +11,92 @@
  "coins_failed": 0,
  "method": "signed 24h move after findings vs the same coins/directions shifted together by every k hours (exact circular-shift test)",
  "patterns": {
-  "volume_spike": {
-   "n": 1537,
-   "obs": -0.16,
-   "win": 47.2,
-   "mid": 0.05,
-   "lo": -0.58,
-   "hi": 0.73,
-   "p": 0.5066,
-   "shifts": 1739,
+  "breakout_up": {
+   "n": 554,
+   "obs": -1.57,
+   "win": 31.6,
+   "mid": -0.68,
+   "lo": -1.91,
+   "hi": 0.39,
+   "p": 0.1132,
+   "shifts": 1740,
    "verdict": "no_edge"
   },
   "_all": {
-   "n": 6414,
+   "n": 6432,
    "obs": 0.18,
    "win": 49.6,
    "mid": -0.01,
    "lo": -0.47,
    "hi": 0.31,
-   "p": 0.2444,
-   "shifts": 1739,
+   "p": 0.2368,
+   "shifts": 1740,
+   "verdict": "no_edge"
+  },
+  "rsi_overbought": {
+   "n": 532,
+   "obs": 1.46,
+   "win": 66.5,
+   "mid": 0.66,
+   "lo": -0.54,
+   "hi": 1.96,
+   "p": 0.1391,
+   "shifts": 1740,
+   "verdict": "no_edge"
+  },
+  "volume_spike": {
+   "n": 1539,
+   "obs": -0.18,
+   "win": 47.2,
+   "mid": 0.05,
+   "lo": -0.57,
+   "hi": 0.73,
+   "p": 0.4672,
+   "shifts": 1740,
+   "verdict": "no_edge"
+  },
+  "breakdown": {
+   "n": 824,
+   "obs": 0.13,
+   "win": 49.5,
+   "mid": 0.74,
+   "lo": -0.65,
+   "hi": 2.32,
+   "p": 0.4224,
+   "shifts": 1740,
+   "verdict": "no_edge"
+  },
+  "bull_divergence": {
+   "n": 523,
+   "obs": 0.43,
+   "win": 51.1,
+   "mid": -0.7,
+   "lo": -1.82,
+   "hi": 0.29,
+   "p": 0.0368,
+   "shifts": 1740,
+   "verdict": "better"
+  },
+  "ema_golden_cross": {
+   "n": 585,
+   "obs": -1.72,
+   "win": 33.0,
+   "mid": -0.73,
+   "lo": -1.93,
+   "hi": 0.19,
+   "p": 0.0638,
+   "shifts": 1740,
    "verdict": "no_edge"
   },
   "ema_death_cross": {
    "n": 592,
    "obs": 0.76,
    "win": 56.2,
-   "mid": 0.67,
-   "lo": -0.66,
-   "hi": 2.16,
-   "p": 0.866,
-   "shifts": 1739,
+   "mid": 0.66,
+   "lo": -0.67,
+   "hi": 2.13,
+   "p": 0.8638,
+   "shifts": 1740,
    "verdict": "no_edge"
   },
   "bear_divergence": {
@@ -49,76 +104,21 @@
    "obs": 1.31,
    "win": 63.2,
    "mid": 0.72,
-   "lo": -1.0,
-   "hi": 1.65,
-   "p": 0.2306,
-   "shifts": 1739,
-   "verdict": "no_edge"
-  },
-  "breakdown": {
-   "n": 823,
-   "obs": 0.13,
-   "win": 49.6,
-   "mid": 0.74,
-   "lo": -0.66,
-   "hi": 2.35,
-   "p": 0.4284,
-   "shifts": 1739,
-   "verdict": "no_edge"
-  },
-  "breakout_up": {
-   "n": 554,
-   "obs": -1.56,
-   "win": 31.6,
-   "mid": -0.68,
-   "lo": -1.93,
-   "hi": 0.39,
-   "p": 0.1156,
-   "shifts": 1739,
-   "verdict": "no_edge"
-  },
-  "rsi_overbought": {
-   "n": 528,
-   "obs": 1.46,
-   "win": 66.5,
-   "mid": 0.66,
-   "lo": -0.56,
-   "hi": 2.0,
-   "p": 0.1426,
-   "shifts": 1739,
+   "lo": -1.04,
+   "hi": 1.66,
+   "p": 0.2351,
+   "shifts": 1740,
    "verdict": "no_edge"
   },
   "rsi_oversold": {
    "n": 837,
    "obs": 1.35,
    "win": 54.4,
-   "mid": -0.69,
-   "lo": -2.63,
-   "hi": 0.69,
-   "p": 0.0213,
-   "shifts": 1739,
-   "verdict": "better"
-  },
-  "ema_golden_cross": {
-   "n": 584,
-   "obs": -1.72,
-   "win": 33.0,
-   "mid": -0.73,
-   "lo": -1.94,
-   "hi": 0.18,
-   "p": 0.0679,
-   "shifts": 1739,
-   "verdict": "no_edge"
-  },
-  "bull_divergence": {
-   "n": 513,
-   "obs": 0.39,
-   "win": 50.3,
    "mid": -0.7,
-   "lo": -1.83,
-   "hi": 0.32,
-   "p": 0.0477,
-   "shifts": 1739,
+   "lo": -2.6,
+   "hi": 0.69,
+   "p": 0.0195,
+   "shifts": 1740,
    "verdict": "better"
   }
  }
