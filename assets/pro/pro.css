@@ -1181,3 +1181,70 @@ body.pm-odsheet #ask-fab{visibility:hidden}
 .pm-li{max-width:100%}
 .pm-li>.pm-ln{min-width:0;max-width:min(46vw,620px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pm-li>.pm-lvv{flex-shrink:0;white-space:nowrap}
+/* ---- Chart settings: TradingView's own Settings dialog (2026-12-12) */
+.pm-modal.pm-cs2m .pm-mbox{width:min(780px,100%);height:min(640px,86%);max-height:none}
+.pm-modal.pm-cs2m .pm-mbody{flex:1 1 auto;min-height:0;display:flex;padding:0;overflow:hidden}
+.pm-cs2{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:200px 1fr;grid-template-rows:1fr auto;width:100%}
+.pm-cs2t{grid-row:1;display:flex;flex-direction:column;gap:2px;padding:8px 6px;border-inline-end:1px solid rgba(255,255,255,.08);overflow-y:auto}
+.pm-cs2tb{display:flex;align-items:center;gap:10px;border:0;background:none;color:#b8b8b2;font:inherit;font-size:13.5px;padding:9px 12px;border-radius:8px;cursor:pointer;text-align:start;white-space:nowrap}
+.pm-cs2tb .pm-ic{width:18px;height:18px;flex:0 0 18px}
+.pm-cs2tb:hover{background:rgba(255,255,255,.06);color:#ececE6}
+.pm-cs2tb.on{background:rgba(255,255,255,.1);color:#fff;font-weight:600}
+.pm-cs2tsep{display:block;height:1px;background:rgba(255,255,255,.08);margin:6px 8px}
+.pm-cs2p{grid-row:1;overflow-y:auto;padding:4px 20px 14px;min-width:0}
+.pm-cs2h{font-size:11px;font-weight:700;letter-spacing:.06em;color:#8a8a84;text-transform:uppercase;margin:18px 0 6px}
+.pm-cs2pp>.pm-cs2h:first-child,.pm-cs2note+.pm-cs2h{margin-top:10px}
+.pm-cs2row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;padding:2px 0;font-size:13.5px}
+.pm-cs2row.kid{padding-inline-start:28px}
+.pm-cs2row.off .pm-cs2v,.pm-cs2row.kid.off{opacity:.45}
+.pm-cs2l{display:flex;align-items:center;gap:9px;color:#dcdcd6;cursor:pointer;min-width:0}
+.pm-cs2l small.pm-dhint{display:block}
+.pm-cs2v{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.pm-cs2c{width:17px;height:17px;flex:0 0 17px;accent-color:#2962ff;margin:0}
+.pm-cs2col{width:30px;height:28px;padding:2px;border:1px solid rgba(255,255,255,.16);border-radius:6px;background:#0b0b0c;cursor:pointer}
+.pm-cs2s{width:auto;max-width:220px;padding:5px 8px;font-size:13px;border-radius:7px}
+.pm-cs2n{width:6em;padding:5px 8px;font-size:13px;border-radius:7px}
+.pm-cs2u{font-style:normal;color:#8a8a84;font-size:12.5px}
+.pm-cs2r{display:inline-flex;align-items:center;gap:6px}.pm-cs2r input{width:120px;accent-color:#2962ff}.pm-cs2r b{min-width:2.4em;font-weight:500;color:#b8b8b2;font-size:12px;text-align:end}
+.pm-cs2imp{display:flex;gap:12px;font-size:12.5px}.pm-cs2imp label{display:inline-flex;align-items:center;gap:4px}
+.pm-cs2note{margin:10px 0 0;padding:9px 11px;border-radius:9px;background:rgba(41,98,255,.1);border:1px solid rgba(41,98,255,.3);color:#c9d6ff;font-size:12.5px;line-height:1.6}
+.pm-cs2f{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid rgba(255,255,255,.08)}
+.pm-cs2sp{flex:1}
+.pm-cs2f .pm-btn{border-radius:8px;padding:7px 18px}
+.pm-cs2tpl .pm-ic.sm{width:14px;height:14px}
+html.pm-mob .pm-cs2,.pm-cs2m .pm-mbox.narrow .pm-cs2{grid-template-columns:1fr;grid-template-rows:auto 1fr auto}
+html.pm-mob .pm-cs2t{grid-row:1;flex-direction:row;overflow-x:auto;overflow-y:hidden;border-inline-end:0;border-bottom:1px solid rgba(255,255,255,.08);padding:4px 6px;scrollbar-width:none}
+html.pm-mob .pm-cs2t::-webkit-scrollbar{display:none}
+html.pm-mob .pm-cs2tb{padding:8px 10px;flex:0 0 auto}
+html.pm-mob .pm-cs2tsep{width:1px;height:auto;margin:6px 4px}
+html.pm-mob .pm-cs2p{grid-row:2;padding:2px 14px 12px}
+html.pm-mob .pm-cs2f{grid-row:3}
+html.pm-mob .pm-cs2r input{width:90px}
+html.pm-mob .pm-modal.pm-cs2m .pm-mbox{height:var(--pm-sh,78dvh)}
+@media (max-width:640px){.pm-cs2{grid-template-columns:1fr;grid-template-rows:auto 1fr auto}.pm-cs2t{flex-direction:row;overflow-x:auto;border-inline-end:0;border-bottom:1px solid rgba(255,255,255,.08)}.pm-cs2tb{flex:0 0 auto}.pm-cs2p{grid-row:2}.pm-cs2f{grid-row:3}.pm-cs2tsep{width:1px;height:auto}}
+/* what the options put on the chart */
+.pm-v-hidden{display:none!important}
+.pm-cell:not(:hover) .pm-v-hover{opacity:0;pointer-events:none}
+html.pm-mob .pm-cell .pm-v-hover{opacity:1;pointer-events:auto}
+.pm-scw{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;pointer-events:none}
+.pm-scc{color:#b8b8b2;font-weight:600;padding:1px 3px;border-radius:4px;background:rgba(0,0,0,.35)}
+.pm-scal{display:flex;gap:2px;pointer-events:auto}
+.pm-scal button{border:1px solid rgba(255,255,255,.14);background:rgba(20,20,24,.85);color:#9a9a94;font:600 11px/1 inherit;width:20px;height:18px;border-radius:4px;cursor:pointer;padding:0}
+.pm-scal button.on{color:#fff;background:#2962ff;border-color:#2962ff}
+.pm-plus{position:absolute;z-index:5;width:18px;height:18px;border-radius:50%;border:0;background:#2962ff;color:#fff;font:700 14px/18px sans-serif;padding:0;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.pm-navb{position:absolute;z-index:4;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+.pm-navb button,.pm-pb button,.pm-tc button{border:1px solid rgba(255,255,255,.14);background:rgba(24,24,28,.88);color:#dcdcd6;font:600 14px/1 sans-serif;width:28px;height:28px;border-radius:7px;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.pm-navb button:hover,.pm-pb button:hover,.pm-tc button:hover{background:#2962ff;border-color:#2962ff;color:#fff}
+.pm-pbx,.pm-tcb{position:absolute;inset:0;pointer-events:none;z-index:4}
+.pm-pb{position:absolute;display:flex;gap:3px;pointer-events:auto}
+.pm-pb button{width:22px;height:22px;font-size:12px;border-radius:5px}
+.pm-tc{position:absolute;display:flex;gap:2px;pointer-events:auto}
+.pm-tc button{width:20px;height:20px;font-size:11px;border-radius:4px}
+.pm-bsb{display:flex;align-items:stretch;gap:0;margin-top:4px;pointer-events:auto;width:max-content}
+.pm-bsb button{border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:74px;padding:3px 8px;color:#fff;font:inherit;line-height:1.15}
+.pm-bsb button b{font-size:12.5px;font-weight:700}.pm-bsb button small{font-size:10.5px;opacity:.9}
+.pm-bsb .pm-bss{background:#f23645;border-radius:6px 0 0 6px}.pm-bsb .pm-bsbb{background:#2962ff;border-radius:0 6px 6px 0}
+.pm-bssp{display:flex;align-items:center;padding:0 5px;background:#1b1b1f;color:#b8b8b2;font-size:10.5px;min-width:6px}
+.pm-leg.pm-lbg .pm-l1,.pm-leg.pm-lbg .pm-li{background:color-mix(in srgb,var(--pm-bg,#000) calc(var(--pm-lbga,.5)*100%),transparent);border-radius:4px;width:max-content;max-width:100%}
+.pm-lday{opacity:.9}
+.pm-toast .pm-tx{min-width:28px}
