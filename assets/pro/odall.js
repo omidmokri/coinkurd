@@ -49,9 +49,25 @@
   }
   /* only the person changes the plan: a live price tick that the planner shows in its fields must not bring the
      fixes back, so the fields are compared around the person's own presses, drags and typing, not all the time */
+  /* the settled plan is kept in this browser too, so a reload with the same plan does not bring the fixes back */
+  var SK = 'pm_odall_set';
+  function store(k, f) {
+    try {
+      var o = JSON.parse(localStorage.getItem(SK) || '{}') || {};
+      if (f === null) delete o[k]; else o[k] = f;
+      var ks = Object.keys(o); while (ks.length > 30) delete o[ks.shift()];
+      localStorage.setItem(SK, JSON.stringify(o));
+    } catch (e) { }
+  }
+  function stored(k) { try { var o = JSON.parse(localStorage.getItem(SK) || '{}'); return o && typeof o[k] === 'string' ? o[k] : null; } catch (e) { return null; } }
   function isSettled() {
-    if (!settled) return false;
-    if (settled.k !== key()) { unsettle(); return false; }
+    if (!settled) {
+      if (draining) return false;
+      var k = key(), f = k && stored(k);
+      if (f && fields() === f) settled = { k: k, f: f };
+      return !!settled;
+    }
+    if (settled.k !== key()) { settled = null; de.classList.remove('pm-odset'); return isSettled(); }
     return true;
   }
   var before = null;
@@ -61,7 +77,7 @@
     var f0 = before; before = null;
     setTimeout(function () { if (settled && fields() !== f0) { unsettle(); later(); } }, 350);
   }
-  function unsettle() { settled = null; de.classList.remove('pm-odset'); }
+  function unsettle() { var k = settled ? settled.k : key(); if (k) store(k, null); settled = null; de.classList.remove('pm-odset'); }
 
   /* hide every fix that has an apply button, while the plan stays as apply-all left it */
   function mark(s, on) {
@@ -111,7 +127,7 @@
     })();
     function stop(ok) {
       draining = false;
-      if (ok) { settled = { k: k0, f: fields() }; }
+      if (ok) { settled = { k: k0, f: fields() }; store(k0, settled.f); }
       var s = sec(), b = s && s.querySelector('.pm-odaiall'); if (b) b.disabled = false;
       sync();
     }
@@ -152,7 +168,7 @@
     document.addEventListener('keydown', snap, true);
     document.addEventListener('pointerup', check, true);
     document.addEventListener('keyup', check, true);
-    setInterval(function () { if (settled) sync(); }, 1500);
+    setInterval(function () { if (settled || sec()) sync(); }, 1500);
     P.odallV = 4;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
