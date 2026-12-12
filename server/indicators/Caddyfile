@@ -1,9 +1,18 @@
-# HTTPS for the results API (a free Let's Encrypt certificate for the server's own sslip.io name). Read-only: GET only.
+# HTTPS for the results API (a free Let's Encrypt certificate for the server's own sslip.io name). Read-only: GET only,
+# except the ODM helper for /market (/odm/pick and /odm/fix take a small POST).
 {$SITE_HOST} {
-	@notget not method GET OPTIONS
-	respond @notget 405
-	reverse_proxy runner:8080
 	header -Server
+	handle /odm/* {
+		request_body {
+			max_size 8KB
+		}
+		reverse_proxy odm:8090
+	}
+	handle {
+		@notget not method GET OPTIONS
+		respond @notget 405
+		reverse_proxy runner:8080
+	}
 }
 
 # Extra sites written by other Entekhab installers (for example the trade bot dashboard). None yet is fine.

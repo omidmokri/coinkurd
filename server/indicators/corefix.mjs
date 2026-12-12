@@ -10,7 +10,7 @@
 //   6. error notes: names of old built-ins are shown (they say what is missing, never anything of his code)
 //   7. markets TradingView names outside the exchanges: CRYPTOCAP totals and dominance, US indices and ETFs, BTC
 //      network data, MVRV, XBT, 1000SHIB-style coins and A/B ratio tickers
-export const CORE_VER = '2026-12-12e';   // a new one makes the server check the vault's failing scripts again
+export const CORE_VER = '2026-12-12f';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 1 + 2: own functions only block a rename; v5 reserved names
   ["  const ren = (s, from, to) => own.has(from) ? s : s.replace(",
@@ -229,9 +229,10 @@ export const CORE_FIXES = [
    + "  const s = col > 0 ? maskLine(l.slice(0, col - 1)) + ' >>> ' + maskLine(l.slice(col - 1)) : maskLine(l);\n"
    + "  return ('ind=' + ind(l) + '/' + ind(pv) + ' prev: ' + maskLine(pv).trim().slice(-60) + ' || ' + s.trim()).slice(0, 250);\n}\n"
    // a name the script does not have: the library it stands in (its public path) and its masked line there
-   + "function libWhere(LIBS, n) {\n"
+   + "function libWhere(LIBS, n, code) {\n"
    + "  for (const [p, c] of LIBS) { const ln = lineOfName(c, n); if (ln) return ' inlib=' + p + ' ' + roleOf(c, n, ln) + ' :: ' + shapeAt(c, ln); }\n"
-   + "  return ' libs=' + LIBS.size + (/^[$_]|__/.test(n) ? ' gen=' + n.replace(/[$]/g, 'S') : '');\n}\n"
+   // a name found nowhere in his code (not even in a string or a comment) is the engine's or a library's, so it is shown
+   + "  return ' libs=' + LIBS.size + (/^[$_]|__/.test(n) ? ' gen=' + n.replace(/[$]/g, 'S') : '') + (typeof code === 'string' && !code.includes(n.replace(/_+$/, '')) ? ' id=' + n : '');\n}\n"
    // a runtime message: the engine's own names in it (never a name of the script's)
    + "function rtTokens(msg, code, LIBS) {\n"
    + "  const o = []; for (const m of String(msg).matchAll(/['\"`(]([A-Za-z_$][\\w$.]{0,40})['\"`)]|\\b([A-Za-z_$][\\w$.]{1,40}) is not/g)) { const t = m[1] || m[2]; if (o.length > 5) break;\n"
@@ -242,7 +243,7 @@ export const CORE_FIXES = [
    "  const LIBS = new Map();\n"
    + "  if (resolver && pt.setImportResolver) pt.setImportResolver(async (path, info) => { let c = libPatch(await resolver(path, info)); if (typeof c === 'string') { try { c = libFix(c); } catch { } LIBS.set(String(path || ''), c); } return c; });"],
   ["(new RegExp('\\\\.' + q[1] + '\\\\b').test(code) ? ' afterdot' : ''); } } } catch { } }",
-   "(new RegExp('\\\\.' + q[1] + '\\\\b').test(code) ? ' afterdot' : '') + libWhere(LIBS, q[1]); } }\n"
+   "(new RegExp('\\\\.' + q[1] + '\\\\b').test(code) ? ' afterdot' : '') + libWhere(LIBS, q[1], code); } }\n"
    + "      else if (/dynamic computed member access/.test(msg)) e.shape = (msg.split('not allowed')[1] || '').trim().slice(0, 200) || undefined;\n"
    + "      else if (m) { const lm = /Failed to parse library \"([^\"]{1,160})\"/.exec(msg), src = (lm && LIBS.get(lm[1])) || code, c = / at \\d{1,5}:(\\d{1,4})/.exec(msg);\n"
    + "        e.shape = (lm ? 'lib=' + lm[1] + ' ' : '') + shapeCol(src, +m[1], c ? +c[1] : 0); if (lm) e.feat = featuresAt(src, +m[1]); }\n"
@@ -250,6 +251,39 @@ export const CORE_FIXES = [
    + "        code.split('\\n').forEach((x, i) => { if (new RegExp('[.]' + f + '\\\\s*\\\\(').test(x.replace(/\\/\\/.*$/, ''))) hits.push(i + 1); });\n"
    + "        e.shape = 'calls=' + hits.length + ' ' + hits.slice(0, 4).map(i => i + ':' + shapeAt(code, i).slice(0, 55)).join(' | '); }\n"
    + "      else e.shape = rtTokens(msg, code, LIBS); } catch { } }"],
+  // 8. request.security on a timeframe the site has no candles for (3M, 6M, 12M, 2W, 2D, 90): made from the nearest
+  //    one it has, on TradingView's calendar (quarters start in January, April, July, October); a bar still forming
+  //    keeps its real close time, so it counts as not yet closed
+  ["  async getMarketData(t, iv, limit, sDate, eDate) {\n",
+   "  async getMarketData(t, iv, limit, sDate, eDate) {\n"
+   + "    const g = tfOfPine(iv) ? null : multiTf(iv);\n"
+   + "    if (g) { let rows = await this.rows(t, g.base); if (!rows || !rows.length) throw new DataError('empty', safeTicker(t), g.base);\n"
+   + "      rows = groupRows(rows, g); if (sDate) rows = rows.filter(k => k.openTime >= sDate); if (eDate) rows = rows.filter(k => k.openTime <= eDate);\n"
+   + "      if (limit) rows = rows.slice(-limit); return rows.map(k => ({ ...k })); }\n"
+   + "    return this.getMarketData0(t, iv, limit, sDate, eDate);\n  }\n"
+   + "  async getMarketData0(t, iv, limit, sDate, eDate) {\n"],
+  ["export class DataError extends Error {",
+   "export function multiTf(iv) {\n"
+   + "  const m = /^(\\d{1,4})\\s*([DWM]?)$/.exec(String(iv || '').toUpperCase().trim()); if (!m) return null;\n"
+   + "  const n = +m[1], u = m[2];\n"
+   + "  if (u === 'M') return n > 1 && n <= 12 && 12 % n === 0 ? { base: '1M', n, u } : null;\n"
+   + "  if (u === 'W') return n > 1 && n <= 52 ? { base: '1w', n, u, ms: 604800000 } : null;\n"
+   + "  if (u === 'D') return n > 1 && n <= 365 && n !== 3 ? { base: '1d', n, u, ms: 86400000 } : null;\n"
+   + "  if (!(n > 1 && n < 1440)) return null;\n"
+   + "  const b = [240, 120, 60, 30, 15, 5, 3, 1].find(x => x < n && n % x === 0 && tfOfPine(String(x)));\n"
+   + "  return b ? { base: tfOfPine(String(b)), n, u: 'm', ms: n * 60000 } : null;\n}\n"
+   + "export function groupRows(rows, g) {\n"
+   + "  const span = k => { const t = k.openTime;\n"
+   + "    if (g.u === 'M') { const d = new Date(t), y = d.getUTCFullYear(), q = Math.floor(d.getUTCMonth() / g.n) * g.n; return [y * 12 + q, Date.UTC(y, q, 1), Date.UTC(y, q + g.n, 1)]; }\n"
+   + "    if (g.u === 'W') { const i = Math.floor(Math.floor((t - 345600000) / 604800000) / g.n), a = 345600000 + i * g.n * 604800000; return [i, a, a + g.n * 604800000]; }\n"
+   + "    if (g.u === 'D') { const i = Math.floor(Math.floor(t / 86400000) / g.n), a = i * g.n * 86400000; return [i, a, a + g.n * 86400000]; }\n"
+   + "    const d0 = Math.floor(t / 86400000) * 86400000, a = d0 + Math.floor((t - d0) / g.ms) * g.ms; return [a, a, Math.min(a + g.ms, d0 + 86400000)]; };\n"
+   + "  const o = []; let c = null, ck = null;\n"
+   + "  for (const k of rows) { const [q, a, b] = span(k);\n"
+   + "    if (c && ck === q) { if (k.high > c.high) c.high = k.high; if (k.low < c.low) c.low = k.low; c.close = k.close; c.volume += k.volume || 0; }\n"
+   + "    else { c = { ...k, openTime: a, closeTime: b, volume: k.volume || 0 }; ck = q; o.push(c); } }\n"
+   + "  return o;\n}\n"
+   + "export class DataError extends Error {"],
   ["return { kind: 'syntax', line, feat: e.feat, msg: msgShape(msg) };",
    "return { kind: 'syntax', line, feat: e.feat, msg: msgShape(msg), shape: e.shape };"],
   ["return { kind: 'runtime', line, msg: msgShape(name + ' ' + msg) };",

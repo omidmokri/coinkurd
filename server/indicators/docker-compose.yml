@@ -28,11 +28,31 @@ services:
     logging:
       driver: json-file
       options: { max-size: "5m", max-file: "3" }
+  # the ODM helper for /market (it was the Cloudflare Worker entekhab-odm): fixed rules, no model, nothing stored
+  odm:
+    image: node:22-alpine
+    container_name: entekhab-odm
+    restart: unless-stopped
+    user: "10900:10900"
+    command: ["node", "/app/odm.mjs"]
+    environment:
+      PORT: "8090"
+    volumes:
+      - ./odm.mjs:/app/odm.mjs:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 64
+    networks: [entekhab]
+    logging:
+      driver: json-file
+      options: { max-size: "2m", max-file: "2" }
   web:
     image: caddy:2-alpine
     container_name: entekhab-indicators-web
     restart: unless-stopped
-    depends_on: [runner]
+    depends_on: [runner, odm]
     ports:
       - "80:80"
       - "443:443"
