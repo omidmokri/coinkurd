@@ -1,0 +1,7 @@
+# HTTPS for the results API (a free Let's Encrypt certificate for the server's own sslip.io name). Read-only: GET only.
+{$SITE_HOST} {
+	@notget not method GET OPTIONS
+	respond @notget 405
+	reverse_proxy runner:8080
+	header -Server
+}

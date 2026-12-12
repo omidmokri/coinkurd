@@ -1,24 +1,210 @@
-// Entekhab indicator runner for Omid's own server.
-// Signs in to his vault with the server key (read-only runner sign-in), opens the vault's /runner page in a
-// headless Chromium and leaves its automatic mode running day and night. The indicators run inside that page,
-// exactly as on his PC; only their results go to the site. This file never reads, logs or stores indicator code:
-// it logs only the page's one-line state.
+// Entekhab indicator runner for Omid's own server (server mode).
+// Signs in to his vault with the server key (read-only runner sign-in), opens the vault's /runner page in a headless
+// Chromium and leaves its automatic mode running day and night. The indicators run inside that page, exactly as on his
+// PC. This file never reads, logs or stores indicator code: the code goes from the vault into the page's memory only.
+//
+// What server mode changes, all from outside the page:
+//   - no daily request ceiling and as many helpers as this machine has cores (one core is left for everything else);
+//   - every market the site lists and every timeframe, longer timeframes first, the rest as fast as the cores allow;
+//   - candles come straight from the exchanges and tgju (markets.mjs, the vault's own market code), not through Cloudflare;
+//   - every result is kept on this server and served read-only by the small API below (/v1/list, /v1/ind, /v1/scene,
+//     /v1/sig, /v1/health); only the markets and timeframes Omid ticked in the vault still go to Cloudflare as before.
+// His saved runner settings in the vault are never changed from here.
 import { chromium } from 'playwright-core';
 import { createPrivateKey, sign } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, promises as fsp, mkdirSync, statSync, readdirSync } from 'node:fs';
+import { availableParallelism, totalmem } from 'node:os';
+import http from 'node:http';
+import path from 'node:path';
+import * as MK from './markets.mjs';
 
 const VAULT = (process.env.VAULT_URL || '').replace(/\/+$/, '');
 if (!(/^https:\/\/[a-z0-9.-]+$/i.test(VAULT) || (process.env.RUNNER_TEST === '1' && /^http:\/\/127\.0\.0\.1:\d+$/.test(VAULT)))) { console.error('VAULT_URL must be https://host'); process.exit(2); }
 const KEY = createPrivateKey(readFileSync(process.env.KEY_FILE || '/run/secrets/runner.key'));
-const RELOGIN_MS = 20 * 3600e3, LOOK_MS = 60e3;
+const SIG = (process.env.SIG_URL || 'https://sig.entekhab.net').replace(/\/+$/, '');
+const DATA = process.env.DATA_DIR || '/data';
+const PORT = +process.env.API_PORT || 8080;
+const CORES = availableParallelism(), MEM_MB = Math.round(totalmem() / 1048576);
+const LIMIT_MB = Math.round((+String(process.env.RUNNER_MEM || '').replace(/m$/i, '') || MEM_MB * 0.55));
+// a helper with a big script and 5000 bars uses about 250 MB; keep one core for the page, the API and the system
+const HELPERS = Math.max(1, +process.env.HELPERS || Math.min(Math.max(1, CORES - 1), Math.floor((LIMIT_MB - 600) / 250)));
+const UNITS = Math.max(3, Math.ceil(HELPERS / 2));
+const ALL_TFS = MK.TF_IDS;
+const TFS = (process.env.TFS || 'all') === 'all' ? ALL_TFS : process.env.TFS.split(',').filter(t => ALL_TFS.includes(t));
+const MARKETS = process.env.MARKETS || 'all';                       // all, or top:N (the N biggest coins plus Iran, forex, futures)
+const D1_ROWS = +process.env.D1_ROWS || 80000;                      // most rows a day sent on to Cloudflare (its free limit is 100 000)
+const SCN_GB = +process.env.SCN_GB || 20;                           // most disk the full pictures may use
+const RELOGIN_MS = 20 * 3600e3, LOOK_MS = 60e3, ORIGINS = ['https://entekhab.net', 'https://www.entekhab.net'];
 const log = (...a) => console.log(new Date().toISOString().slice(0, 19).replace('T', ' '), ...a);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const secOf = tf => (tf === '1M' ? 2592000 : MK.TFX[tf]);
+const ID_RE = /^[a-z0-9][a-z0-9_-]{0,79}$/i;
+
+// ---------------------------------------------------------------- Omid's saved settings (read only) and the server's
+let ORIG = null, uni = null, uniAt = 0;
+function tfsOf(cfg, id) {                                          // as the vault decides which timeframes an indicator sends
+  const only = cfg.only && cfg.only[id];
+  if (Array.isArray(only) && only.length) return only;
+  const f = cfg.fit && cfg.fit[id], t = f && Array.isArray(f.t) ? ALL_TFS.filter(x => f.t.includes(x)) : [];
+  const ticked = Array.isArray(cfg.tfs) ? cfg.tfs : [];
+  if (!t.length) return ticked;
+  const both = ticked.filter(x => t.includes(x));
+  if (both.length || !ticked.length) return both.length ? both : t;
+  const d = x => Math.min(...ticked.map(y => Math.abs(Math.log(secOf(x) / secOf(y)))));
+  return [t.reduce((a, b) => (d(b) < d(a) ? b : a))];
+}
+function runSyms(cfg) {
+  const o = [...(cfg.syms || [])];
+  if (cfg.cur && cfg.cur.length) for (const s of cfg.syms) { const k = MK.kindOf(s); if (k && k.kind === 'usdt') for (const c of cfg.cur) o.push(s + '_' + c); }
+  return o;
+}
+async function universe() {
+  if (uni && Date.now() - uniAt < 6 * 3600e3) return uni;
+  try { const u = await MK.universe(); uni = u; uniAt = Date.now(); } catch (e) { if (!uni) throw e; }
+  return uni;
+}
+async function allSyms() {
+  const u = await universe();
+  let coins = u.coins;
+  const m = /^top:(\d+)$/.exec(MARKETS); if (m) coins = coins.slice(0, +m[1]);
+  return [...coins, ...u.fut.map(b => b + '_F1'), ...u.ir.map(x => 'IR_' + x[0]), ...u.fx2.map(p => 'FX_' + p)].filter(s => MK.SYM_RE.test(s));
+}
+let SYMS = [];
+async function serverCfg(orig) {
+  SYMS = await allSyms();
+  // every market and timeframe; an indicator Omid pinned to its own timeframes keeps them (his choice)
+  return { ...orig, syms: SYMS, cur: [], tfs: TFS, fit: {}, only: orig.only || {} };
+}
+
+// ---------------------------------------------------------------- candles, straight from the sources
+const bars = new Map(), BARS_MAX = 6000, NODATA = new Map();
+async function candles(s, tf) {
+  const k = MK.kindOf(s);
+  if (!k || !Object.prototype.hasOwnProperty.call(MK.TFX, tf)) return [400, { error: 'bad' }];
+  if (!MK.tfOk(k, tf)) return [422, { error: 'tf' }];
+  const now = Math.floor(Date.now() / 1000), sec = secOf(tf), key = s + '|' + tf + '|' + Math.floor(now / sec);
+  if ((NODATA.get(s + '|' + tf) || 0) > Date.now()) return [502, { error: 'no data' }];
+  let e = bars.get(key);
+  if (!e) {
+    e = MK.marketRows(s, tf, now, []).then(r => { if (!r || !r.length) throw new Error('empty'); return r; });
+    bars.set(key, e);
+    e.catch(() => { bars.delete(key); NODATA.set(s + '|' + tf, Date.now() + 600e3); });
+    while (bars.size > BARS_MAX) bars.delete(bars.keys().next().value);
+  }
+  try { return [200, { k: await e }]; } catch { return [502, { error: 'no data' }]; }
+}
+
+// ---------------------------------------------------------------- the result store (latest result per market, timeframe, indicator)
+mkdirSync(path.join(DATA, 'res'), { recursive: true }); mkdirSync(path.join(DATA, 'scn'), { recursive: true });
+const fileKey = (...a) => a.map(x => encodeURIComponent(x)).join('~');
+const lane = new Map();                                            // one write at a time per file
+function serial(f, fn) { const p = (lane.get(f) || Promise.resolve()).then(fn, fn), tail = p.catch(() => { }); lane.set(f, tail); tail.then(() => { if (lane.get(f) === tail) lane.delete(f); }); return p; }
+async function writeAtomic(f, body) { const t = f + '.tmp' + process.pid; await fsp.writeFile(t, body); await fsp.rename(t, f); }
+const scnIdx = new Map(); let scnBytes = 0;
+function scanScenes() {
+  for (const n of readdirSync(path.join(DATA, 'scn'))) {
+    if (n.includes('.tmp')) continue;
+    try { const s = statSync(path.join(DATA, 'scn', n)); scnIdx.set(n, { size: s.size, at: s.mtimeMs }); scnBytes += s.size; } catch { }
+  }
+}
+async function trimScenes() {
+  const cap = SCN_GB * 1073741824; if (scnBytes <= cap) return;
+  const old = [...scnIdx.entries()].sort((a, b) => a[1].at - b[1].at);
+  for (const [n, v] of old) { if (scnBytes <= cap * 0.9) break; try { await fsp.unlink(path.join(DATA, 'scn', n)); } catch { } scnIdx.delete(n); scnBytes -= v.size; }
+  log('pictures over', SCN_GB, 'GB: the oldest were removed; now', (scnBytes / 1073741824).toFixed(1), 'GB');
+}
+const stat = { runs: 0, units: 0, sent: 0, sentRows: 0, day: '', rowsToday: 0, since: Date.now(), last10: 0, perTf: {} };
+async function store(b) {
+  const s = String(b.s || ''), tf = String(b.tf || '');
+  if (!MK.SYM_RE.test(s) || !ALL_TFS.includes(tf)) return 0;
+  const res = b.res && typeof b.res === 'object' ? b.res : {}, scn = b.scn && typeof b.scn === 'object' ? b.scn : {};
+  const rk = Object.keys(res).filter(id => ID_RE.test(id) && typeof res[id] === 'string' && res[id].length <= 20000);
+  if (rk.length) {
+    const f = path.join(DATA, 'res', fileKey(s, tf) + '.json');
+    await serial(f, async () => {
+      let cur = {}; try { cur = JSON.parse(await fsp.readFile(f, 'utf8')); } catch { }
+      for (const id of rk) cur[id] = res[id];
+      await writeAtomic(f, JSON.stringify(cur));
+    });
+  }
+  for (const [id, z] of Object.entries(scn)) {
+    if (!ID_RE.test(id) || typeof z !== 'string' || z.length > 400000 || !/^\d{9,11}:[A-Za-z0-9+/]+={0,2}$/.test(z)) continue;
+    const n = fileKey(s, tf, id) + '.b64', f = path.join(DATA, 'scn', n);
+    await serial(f, () => writeAtomic(f, z));
+    const o = scnIdx.get(n); scnBytes += z.length - (o ? o.size : 0); scnIdx.set(n, { size: z.length, at: Date.now() });
+  }
+  stat.runs += rk.length; stat.units++; stat.perTf[tf] = (stat.perTf[tf] || 0) + rk.length;
+  return rk.length;
+}
+async function readRes(s, tf) { try { return JSON.parse(await fsp.readFile(path.join(DATA, 'res', fileKey(s, tf) + '.json'), 'utf8')); } catch { return null; } }
+async function readScn(s, tf, id) { try { return await fsp.readFile(path.join(DATA, 'scn', fileKey(s, tf, id) + '.b64'), 'utf8'); } catch { return null; } }
+
+// what still goes to Cloudflare: only what Omid ticked in the vault, and never more rows a day than D1_ROWS
+function forwardPart(b) {
+  if (!ORIG) return null;
+  const today = new Date().toISOString().slice(0, 10); if (stat.day !== today) { stat.day = today; stat.rowsToday = 0; }
+  if (!runSyms(ORIG).includes(b.s)) return null;
+  const on = new Set((ORIG.ids || []).filter(id => tfsOf(ORIG, id).includes(b.tf)));
+  if (!on.size) return null;
+  const res = {}, scn = {};
+  for (const [id, v] of Object.entries(b.res || {})) if (on.has(id)) res[id] = v;
+  for (const [id, v] of Object.entries(b.scn || {})) if (on.has(id)) scn[id] = v;
+  const rows = (Object.keys(res).length ? 1 : 0) + Object.keys(scn).length;
+  if (!rows || stat.rowsToday + rows > D1_ROWS) return null;
+  stat.rowsToday += rows;
+  return { s: b.s, tf: b.tf, res, scn };
+}
+
+// ---------------------------------------------------------------- the runner page, patched from outside
+function patchRunner(js) {
+  const P = [
+    ['const POOL = 8, UNITS = 3,', `const POOL = ${HELPERS}, UNITS = ${UNITS},`],
+    ['BUDGET = 60000', 'BUDGET = 1e15'],
+    // longer timeframes first; within a timeframe, in the order they came (the biggest markets first)
+    ['inQ.add(key); units.push({ key, s, tf, send, ids, left: 0, res: {}, scn: {}, styles: {} });',
+      'inQ.add(key); { const nu = { key, s, tf, send, ids, left: 0, res: {}, scn: {}, styles: {} }, v = (TFS[tf] || [0, 0])[1]; let i = units.length; while (i > 0 && (TFS[units[i - 1].tf] || [0, 0])[1] < v) i--; units.splice(i, 0, nu); }'],
+  ];
+  for (const [a, b] of P) { if (js.includes(a)) js = js.replace(a, b); else log('runner page changed: one server-mode change did not apply (' + a.slice(0, 30) + ')'); }
+  return js;
+}
+const json = (route, status, o) => route.fulfill({ status, contentType: 'application/json; charset=utf-8', body: JSON.stringify(o) });
+async function routes(ctx) {
+  const V = VAULT.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  await ctx.route(new RegExp('^' + V + '/runner\\.js(\\?.*)?$'), async route => {
+    const r = await route.fetch(); const body = patchRunner(await r.text());
+    await route.fulfill({ response: r, body });
+  });
+  await ctx.route(new RegExp('^' + V + '/api/(runcfg|runfit|universe|candles|signals|pushmeta)(\\?.*)?$'), async route => {
+    const q = route.request(), u = new URL(q.url()), p = u.pathname, m = q.method();
+    try {
+      if (p === '/api/runcfg' && m === 'GET') {
+        const r = await route.fetch(); const j = await r.json();
+        if (!r.ok() || !j.cfg) return route.fulfill({ response: r });
+        ORIG = j.cfg; return json(route, 200, { cfg: await serverCfg(ORIG) });
+      }
+      if (p === '/api/runcfg' || p === '/api/runfit') return json(route, 200, ORIG ? { cfg: await serverCfg(ORIG) } : { ok: true });   // his saved settings stay as he left them
+      if (p === '/api/universe') return json(route, 200, await universe());
+      if (p === '/api/candles') { const [st, o] = await candles(u.searchParams.get('s') || '', u.searchParams.get('tf') || ''); return json(route, st, o); }
+      if (p === '/api/pushmeta' && m === 'POST') {                  // the outputs' look (no code): kept here too, then sent on as before
+        try { const b = JSON.parse(q.postData() || 'null'); if (b && b.list && typeof b.list === 'object') await saveStyles(b.list); } catch { }
+        return route.continue();
+      }
+      if (p === '/api/signals' && m === 'POST') {
+        let b = null; try { b = JSON.parse(q.postData() || 'null'); } catch { }
+        if (!b || typeof b !== 'object') return json(route, 400, { error: 'bad' });
+        const n = await store(b), fw = forwardPart(b);
+        if (fw) { stat.sent++; stat.sentRows += (Object.keys(fw.res).length ? 1 : 0) + Object.keys(fw.scn).length; return route.continue({ postData: JSON.stringify(fw) }); }
+        return json(route, 200, { ok: true, n });
+      }
+    } catch (e) { log('problem in', p, String(e && e.message || e).slice(0, 120)); return json(route, 502, { error: 'server' }); }
+    return route.continue();
+  });
+}
 
 function signature() {
   const ts = Date.now();
   return { ts, sig: sign(null, Buffer.from('entekhab-runner-login|' + ts), KEY).toString('base64') };
 }
-// the browser signs in itself, so the vault's cookie lands in it exactly as it does on a PC
 async function signIn() {
   const st = await page.evaluate(async b => {
     const r = await fetch('/auth/machine', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
@@ -26,8 +212,7 @@ async function signIn() {
   }, signature());
   if (st !== 200) throw new Error('sign-in refused (' + st + ')');
 }
-
-let ctx, page, signedAt = 0, lastState = '', sameSince = Date.now();
+let ctx, page, signedAt = 0, lastState = '';
 async function open() {
   if (!page || page.isClosed()) {
     page = await ctx.newPage();
@@ -37,20 +222,125 @@ async function open() {
   await signIn(); signedAt = Date.now();
   await page.goto(VAULT + '/runner', { waitUntil: 'domcontentloaded', timeout: 60e3 });
   await page.waitForSelector('#state', { timeout: 60e3 });
-  log('runner page open; automatic mode:', await page.$eval('#auto', e => e.checked ? 'on' : 'off'));
+  log('runner page open; automatic mode:', await page.$eval('#auto', e => e.checked ? 'on' : 'off'), '· helpers', HELPERS, 'of', CORES, 'cores ·', SYMS.length, 'markets ·', TFS.length, 'timeframes');
 }
-
 async function look() {
   const st = await page.$eval('#state', e => e.textContent.trim().slice(0, 200)).catch(() => null);
   if (st === null) throw new Error('runner page is not showing');
   if (/ورودت تموم شده/.test(st)) throw new Error('signed out');
-  if (st !== lastState) { log('state:', st); lastState = st; sameSince = Date.now(); }
+  if (st !== lastState) { lastState = st; }
+}
+function report() {
+  const mins = (Date.now() - stat.since) / 60e3;
+  log(`done in the last ${Math.round(mins)} min: ${stat.runs - stat.last10} results (${Math.round((stat.runs - stat.last10) / Math.max(1, mins))}/min) · to Cloudflare today ${stat.rowsToday} rows · pictures ${(scnBytes / 1073741824).toFixed(2)} GB`);
+  stat.last10 = stat.runs; stat.since = Date.now();
 }
 
+// ---------------------------------------------------------------- the read-only API (behind Caddy, HTTPS)
+const PRUNE = 1000, SIDE = { b: 'buy', s: 'sell', e: 'exit' }, PUSH_UNIT = { ...MK.TFX, '1M': 86400 };
+const isT = t => Number.isInteger(t) && t > 946684800 && t < 4102444800;
+const r6 = v => { if (!Number.isFinite(v) || v === 0) return v; const d = Math.max(0, 5 - Math.floor(Math.log10(Math.abs(v)))); return +v.toFixed(Math.min(d, 10)); };   // sig.entekhab.net's round6
+const lv = x => (Number.isFinite(x) && x > 0 ? r6(x) : undefined);
+const COLOR = c => (typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c) ? c : null);
+function decodeRec(def, sym, tf, j, maxOut) {                     // the same checks as sig.entekhab.net
+  if (!j || typeof j !== 'object' || !Array.isArray(j.x) || j.x.length < 2 || j.x.length > 5002) return null;
+  const t0 = j.x[0], u = j.x[1];
+  if (!isT(t0) || ![PUSH_UNIT[tf], 60, 1].includes(u)) return null;
+  const t = [t0];
+  for (let i = 2; i < j.x.length; i++) { const d = j.x[i]; if (!Number.isInteger(d) || d <= 0) return null; t.push(t[t.length - 1] + d * u); }
+  const n = t.length, from = Math.max(0, n - maxOut), lines = {};
+  for (const key of Object.keys((def.style && def.style.lines) || {})) {
+    const a = j.l && Array.isArray(j.l[key]) && j.l[key].length === n ? j.l[key] : null, pts = [];
+    if (a) for (let i = from; i < n; i++) if (Number.isFinite(a[i])) pts.push([t[i], r6(a[i])]);
+    lines[key] = pts;
+  }
+  const signals = (Array.isArray(j.s) ? j.s : []).filter(q => Array.isArray(q) && isT(q[0]) && SIDE[q[1]]).slice(-500).map(q => {
+    const o = { t: q[0], side: SIDE[q[1]] }; if (lv(q[2]) !== undefined) o.entry = lv(q[2]); return o; });
+  const segs = (Array.isArray(j.g) ? j.g : []).filter(q => Array.isArray(q) && isT(q[0]) && Number.isFinite(q[1]) && isT(q[2]) && Number.isFinite(q[3])).slice(-60).map(q => ({
+    a: [q[0], r6(q[1])], b: [q[2], r6(q[3])], c: COLOR(q[4]) || '#94a3b8', w: Math.min(4, Math.max(1, q[5] | 0 || 1)), x: ['r', 'l', 'b'].includes(q[6]) ? q[6] : 'n' }));
+  const out = { id: def.id, s: sym, tf, asOf: isT(j.a) ? j.a : t[n - 1], ran: isT(j.r) ? j.r : 0, lines, signals, segs };
+  if (def.style && def.style.bars && Array.isArray(j.k) && Array.isArray(j.k[0]) && Array.isArray(j.k[1]) && j.k[1].length === n) {
+    const pal = j.k[0].slice(0, 32).map(COLOR), bs = [];
+    for (let i = from; i < n; i++) { const c = Number.isInteger(j.k[1][i]) ? pal[j.k[1][i]] : null; if (c) bs.push([t[i], c]); }
+    out.bars = bs;
+  }
+  return out;
+}
+let sigList = null, sigListAt = 0, STY = {};
+try { STY = JSON.parse(readFileSync(path.join(DATA, 'styles.json'), 'utf8')) || {}; } catch { }
+async function saveStyles(l) {
+  for (const [id, st] of Object.entries(l)) if (ID_RE.test(id) && st && typeof st === 'object' && st.lines && typeof st.lines === 'object') { const { __in, ...rest } = st; STY[id] = rest; }
+  await serial(path.join(DATA, 'styles.json'), () => writeAtomic(path.join(DATA, 'styles.json'), JSON.stringify(STY)));
+}
+async function baseList() {
+  if (sigList && Date.now() - sigListAt < 600e3) return sigList;
+  try { const r = await fetch(SIG + '/v1/list', { headers: { origin: ORIGINS[0] }, signal: AbortSignal.timeout(15000) }); if (r.ok) { sigList = await r.json(); sigListAt = Date.now(); } } catch { }
+  return sigList;
+}
+async function list() {
+  const L = await baseList(); if (!L || !Array.isArray(L.list)) return null;
+  const ids = new Set((ORIG && ORIG.ids) || []);
+  const out = L.list.filter(x => x && (!ids.size || ids.has(x.id))).map(x => ({ ...x, tfs: (ORIG && ORIG.only && Array.isArray(ORIG.only[x.id]) && ORIG.only[x.id].length) ? ORIG.only[x.id] : TFS }));
+  return { list: out, symbols: SYMS.length ? SYMS : L.symbols, tfs: TFS, server: 1 };
+}
+const hits = new Map();
+function limited(ip) { const m = Math.floor(Date.now() / 60e3), k = ip + '|' + m, n = (hits.get(k) || 0) + 1; hits.set(k, n); if (hits.size > 20000) hits.clear(); return n > 240; }
+function send(res, req, status, body, extra = {}) {
+  const o = req.headers.origin, h = { 'content-type': 'application/json; charset=utf-8', 'x-content-type-options': 'nosniff', 'cache-control': status === 200 ? 'public, max-age=30' : 'no-store', vary: 'Origin', ...extra };
+  if (ORIGINS.includes(o)) { h['access-control-allow-origin'] = o; h['access-control-allow-methods'] = 'GET'; }
+  res.writeHead(status, h); res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
+}
+async function proxySig(req, res, p, qs) {
+  try {
+    const r = await fetch(SIG + p + qs, { headers: { origin: ORIGINS[0] }, signal: AbortSignal.timeout(20000) });
+    const b = Buffer.from(await r.arrayBuffer());
+    return send(res, req, r.status, b, r.headers.get('content-encoding') === 'gzip' ? { 'content-encoding': 'gzip' } : {});
+  } catch { return send(res, req, 502, { error: 'upstream' }); }
+}
+const api = http.createServer(async (req, res) => {
+  try {
+    const u = new URL(req.url, 'http://x'), p = u.pathname.split('/').filter(Boolean), ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+    if (req.method === 'OPTIONS') return send(res, req, 204, '');
+    if (req.method !== 'GET' || p[0] !== 'v1') return send(res, req, 404, { error: 'not_found' });
+    if (limited(ip)) return send(res, req, 429, { error: 'slow_down' });
+    if (p[1] === 'health') return send(res, req, 200, { ok: true, cores: CORES, memMB: MEM_MB, helpers: HELPERS, markets: SYMS.length, tfs: TFS, results: stat.runs, units: stat.units, cloudflareRowsToday: stat.rowsToday, picturesGB: +(scnBytes / 1073741824).toFixed(2), state: lastState }, { 'cache-control': 'no-store' });
+    if (p[1] === 'list' && p.length === 2) { const L = await list(); return L ? send(res, req, 200, L) : proxySig(req, res, '/v1/list', ''); }
+    const s = u.searchParams.get('s') || '', tf = u.searchParams.get('tf') || '';
+    if (p[1] === 'sig' && p.length === 2) {                         // compact buy/sell marks of every indicator, for the trade bot
+      if (!MK.SYM_RE.test(s) || !ALL_TFS.includes(tf)) return send(res, req, 400, { error: 'bad_request' });
+      const all = await readRes(s, tf); if (!all) return send(res, req, 404, { error: 'not_ready' });
+      const out = {};
+      for (const [id, v] of Object.entries(all)) { try { const j = JSON.parse(v); out[id] = { r: isT(j.r) ? j.r : 0, a: isT(j.a) ? j.a : 0, s: (Array.isArray(j.s) ? j.s : []).filter(q => Array.isArray(q) && isT(q[0]) && SIDE[q[1]]).slice(-50).map(q => [q[0], q[1], lv(q[2]) || 0]) }; } catch { } }
+      return send(res, req, 200, { s, tf, ind: out });
+    }
+    const id = p[2] || '';
+    if ((p[1] === 'ind' || p[1] === 'scene') && p.length === 3 && ID_RE.test(id)) {
+      const other = [...u.searchParams.keys()].some(k => k !== 's' && k !== 'tf');
+      if (!other && MK.SYM_RE.test(s) && ALL_TFS.includes(tf)) {
+        if (p[1] === 'ind') {
+          const all = await readRes(s, tf), L = await baseList(), def = (L && L.list && L.list.find(x => x.id === id)) || (STY[id] && { id, style: STY[id] });
+          if (all && all[id] && def) { try { const o = decodeRec(def, s, tf, JSON.parse(all[id]), PRUNE); if (o) return send(res, req, 200, o); } catch { } }
+        } else {
+          const z = await readScn(s, tf, id), b = z && z.slice(z.indexOf(':') + 1);
+          if (b && /^[A-Za-z0-9+/]+={0,2}$/.test(b)) return send(res, req, 200, Buffer.from(b, 'base64'), { 'content-encoding': 'gzip' });
+        }
+      }
+      return proxySig(req, res, u.pathname, u.search);               // not made here yet: what sig.entekhab.net has
+    }
+    return send(res, req, 404, { error: 'not_found' });
+  } catch (e) { try { send(res, req, 500, { error: 'server' }); } catch { } }
+});
+
 async function main() {
+  scanScenes();
+  api.listen(PORT, '0.0.0.0', () => log('API on port', PORT));
+  log(`server mode: ${CORES} cores, ${MEM_MB} MB memory (${LIMIT_MB} MB for this), ${HELPERS} helpers, markets ${MARKETS}, timeframes ${TFS.join(',')}`);
+  try { SYMS = await allSyms(); log('markets on the site:', SYMS.length); } catch { log('market list did not come; trying again later'); }
   ctx = await chromium.launchPersistentContext(process.env.PROFILE_DIR || '/tmp/profile', {
-    headless: true, args: ['--disable-dev-shm-usage', '--js-flags=--max-old-space-size=2048'], viewport: { width: 1280, height: 900 }, locale: 'fa-IR',
+    headless: true, args: ['--disable-dev-shm-usage', '--js-flags=--max-old-space-size=4096'], viewport: { width: 1280, height: 900 }, locale: 'fa-IR',
   });
+  await routes(ctx);
+  setInterval(report, 10 * 60e3); setInterval(() => trimScenes().catch(() => { }), 3600e3);
   let fails = 0;
   for (;;) {
     try {

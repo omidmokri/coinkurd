@@ -1,0 +1,372 @@
+// The runner's market data, the same code the vault uses (vault worker markets.js), run on the server itself so candles come
+// straight from the exchanges and tgju and no request goes through Cloudflare. Nothing about Omid goes to any source.
+// ---- market data for the runner: every market on entekhab.net/market, worked out the way the site works it out
+// (coinkurd assets/pro/markets.js, data.js and fx.js), closed bars only. Nothing about Omid goes to any of these sources.
+//   BTC          Binance USDT pair (Bybit, then OKX if Binance is out of reach)
+//   BTC_F1       Bybit's coin-margined quarterly future as one continuous chart (not back-adjusted, as the site shows it)
+//   BTC_IRT      the Binance candle × tether's toman rate (tgju's daily closes joined by straight lines, then today's price)
+//   BTC_EUR      the Binance candle × that currency's rate for one tether (the site's data/fx/<CUR>.json)
+//   USDT_EUR     that rate itself, one value a day
+//   FX_EURUSD    one currency against another from the same daily rates
+//   IR_USD       Iran's free market from tgju, in toman (÷10); the world ounce of gold and silver stay in dollars
+//   X_ETHBTC     any other Binance spot pair (only for request.security inside an indicator)
+const DAY = 86400;
+const TFX = { '1m': 60, '3m': 180, '5m': 300, '15m': 900, '30m': 1800, '45m': 2700, '1h': 3600, '2h': 7200, '3h': 10800, '4h': 14400,
+  '6h': 21600, '8h': 28800, '12h': 43200, '1d': 86400, '3d': 259200, '1w': 604800, '1M': 2592000 };
+const TF_IDS = Object.keys(TFX);
+const SYM_RE = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1|_IRT)?|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6}|X_[A-Z0-9]{5,20}|CH_[A-Z]{4,6})$/;
+// Bitcoin network data that TradingView has as QUANDL:BCHAIN/… (daily), from blockchain.info's free charts
+const CHAIN = { HRATE: 'hash-rate', DIFF: 'difficulty', MKPRU: 'market-price', MKTCP: 'market-cap', NTRAN: 'n-transactions', MIREV: 'miners-revenue', TRFEE: 'transaction-fees', TOTBC: 'total-bitcoins', NADDU: 'n-unique-addresses', ETRVU: 'estimated-transaction-volume-usd' };
+// Iran's market as the site lists it: key -> [tgju grade, group, ÷, daily only, Persian name]
+const IRCAT = {
+  USD: ['price_dollar_rl', 'fx', 10, 0, 'دلار آمریکا'], EUR: ['price_eur', 'fx', 10, 0, 'یورو'], GBP: ['price_gbp', 'fx', 10, 0, 'پوند انگلیس'],
+  AED: ['price_aed', 'fx', 10, 0, 'درهم امارات'], TRY: ['price_try', 'fx', 10, 0, 'لیر ترکیه'], IQD: ['price_iqd', 'fx', 10, 0, 'دینار عراق'],
+  CHF: ['price_chf', 'fx', 10, 0, 'فرانک سوئیس'], CNY: ['price_cny', 'fx', 10, 0, 'یوان چین'], JPY: ['price_jpy', 'fx', 10, 0, 'ین ژاپن (۱۰۰ ین)'],
+  CAD: ['price_cad', 'fx', 10, 0, 'دلار کانادا'], AUD: ['price_aud', 'fx', 10, 0, 'دلار استرالیا'], RUB: ['price_rub', 'fx', 10, 0, 'روبل روسیه'],
+  OMR: ['price_omr', 'fx', 10, 0, 'ریال عمان'], KWD: ['price_kwd', 'fx', 10, 0, 'دینار کویت'], SAR: ['price_sar', 'fx', 10, 0, 'ریال عربستان'],
+  QAR: ['price_qar', 'fx', 10, 0, 'ریال قطر'], AFN: ['price_afn', 'fx', 10, 0, 'افغانی'], AZN: ['price_azn', 'fx', 10, 0, 'منات آذربایجان'],
+  AMD: ['price_amd', 'fx', 10, 0, 'درام ارمنستان'], INR: ['price_inr', 'fx', 10, 0, 'روپیه هند'], PKR: ['price_pkr', 'fx', 10, 0, 'روپیه پاکستان'],
+  GERAM18: ['geram18', 'gold', 10, 0, 'طلای ۱۸ عیار'], GERAM24: ['geram24', 'gold', 10, 0, 'طلای ۲۴ عیار'], MESGHAL: ['mesghal', 'gold', 10, 0, 'مثقال طلا'],
+  ABSHODE: ['gold_futures', 'gold', 10, 0, 'آبشده نقدی'], ONS: ['ons', 'gold', 1, 0, 'انس طلا (دلار)'],
+  SEKEE: ['sekee', 'coin', 10, 0, 'سکه امامی'], SEKEB: ['sekeb', 'coin', 10, 0, 'سکه بهار آزادی'], NIM: ['nim', 'coin', 10, 0, 'نیم سکه'],
+  ROB: ['rob', 'coin', 10, 0, 'ربع سکه'], GERAMI: ['gerami', 'coin', 10, 0, 'سکه گرمی'], BUBBLE: ['coin_blubber', 'coin', 10, 0, 'حباب سکه امامی'],
+  SILVER: ['silver', 'silver', 1, 0, 'انس نقره (دلار)'], SILVER999: ['silver_999', 'silver', 10, 0, 'نقره ۹۹۹'],
+  USDT: ['crypto-tether-irr', 'crypto', 10, 1, 'تتر (تومان)'],
+};
+const FXP = ['EURUSD', 'USDJPY', 'GBPUSD', 'AUDUSD', 'USDCAD', 'USDCHF', 'NZDUSD', 'EURJPY', 'EURGBP', 'GBPJPY', 'EURCHF', 'AUDJPY', 'CADJPY', 'CHFJPY',
+  'EURAUD', 'EURCAD', 'AUDNZD', 'GBPAUD', 'GBPCAD', 'USDCNY', 'USDTRY', 'USDINR', 'USDBRL', 'USDMXN', 'USDZAR', 'USDSEK', 'USDNOK', 'USDPLN', 'USDKRW', 'USDRUB'];
+const FUTC = ['BTC', 'ETH'];
+const SITE = 'https://entekhab.net';
+
+// coins the exchanges now list under a new ticker (the site's list still uses the old one)
+const RENAMED = { TON: 'GRAM' };
+// what a symbol is; null when it is none of the above
+function kindOf(s) {
+  if (typeof s !== 'string' || !SYM_RE.test(s)) return null;
+  if (s.startsWith('CH_')) return CHAIN[s.slice(3)] ? { kind: 'chain', key: s.slice(3) } : null;
+  if (s.startsWith('IR_')) { const k = s.slice(3); return IRCAT[k] ? { kind: 'ir', key: k } : null; }
+  if (s.startsWith('FX_')) { const a = s.slice(3, 6), b = s.slice(6); return a !== b && /^[A-Z]{3}$/.test(a) ? { kind: 'fx2', a, b } : null; }
+  if (s.startsWith('X_')) return { kind: 'pair', pair: s.slice(2) };
+  if (s.endsWith('_F1')) { const b = s.slice(0, -3); return FUTC.includes(b) ? { kind: 'fut', base: b } : null; }
+  if (s.endsWith('_IRT')) return { kind: 'irt', base: RENAMED[s.slice(0, -4)] || s.slice(0, -4) };
+  const m = /^([A-Z0-9]{1,12})_([A-Z]{3})$/.exec(s);
+  if (m) return m[2] === 'USD' ? null : m[1] === 'USDT' ? { kind: 'fxr', cur: m[2] } : { kind: 'fiat', base: RENAMED[m[1]] || m[1], cur: m[2] };
+  return { kind: 'usdt', base: RENAMED[s] || s };
+}
+// the shortest timeframe each kind has: tgju from 5 minutes (tether daily only), the daily rates from one day
+function tfOk(k, tf) {
+  if (!k || !TFX[tf]) return false;
+  if (k.kind === 'ir') return TFX[tf] >= (IRCAT[k.key][3] ? DAY : 300);
+  if (k.kind === 'fx2' || k.kind === 'fxr' || k.kind === 'chain') return TFX[tf] >= DAY;
+  return true;
+}
+
+// ---- time grid: the site's (data.js bucket); weeks start on Monday as Binance's do, Iran's and the daily rates' on Saturday
+const monthStart = t => { const d = new Date(t * 1000); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) / 1000; };
+const nextMonthT = t => { const d = new Date(t * 1000); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) / 1000; };
+function bucketT(t, tf, satWeek) {
+  if (tf === '1M') return monthStart(t);
+  if (tf === '1w') {
+    if (satWeek) { const d = new Date(t * 1000); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - ((d.getUTCDay() + 1) % 7)) / 1000; }
+    return t - (((t - 345600) % 604800) + 604800) % 604800;
+  }
+  const s = TFX[tf];
+  if (s < DAY) { const d0 = t - ((t % DAY) + DAY) % DAY; return d0 + Math.floor((t - d0) / s) * s; }
+  return t - ((t % s) + s) % s;
+}
+const closeT = (t, tf) => (tf === '1M' ? nextMonthT(t) : t + TFX[tf]);
+// rows: [t, o, h, l, c, v] sorted by t
+function rollUp(rows, tf, satWeek) {
+  const out = [];
+  let cur = null;
+  for (const r of rows) {
+    const k = bucketT(r[0], tf, satWeek);
+    if (!cur || cur[0] !== k) { cur = [k, r[1], r[2], r[3], r[4], r[5] || 0]; out.push(cur); }
+    else { if (r[2] > cur[2]) cur[2] = r[2]; if (r[3] < cur[3]) cur[3] = r[3]; cur[4] = r[4]; cur[5] += r[5] || 0; }
+  }
+  return out;
+}
+function dedupRows(rows) {
+  rows.sort((a, b) => a[0] - b[0]);
+  const out = [];
+  for (const r of rows) {
+    const p = out[out.length - 1];
+    if (p && p[0] === r[0]) { if (r[2] > p[2]) p[2] = r[2]; if (r[3] < p[3]) p[3] = r[3]; p[4] = r[4]; } else out.push(r);
+  }
+  return out;
+}
+// which native interval to fetch for a timeframe: itself when the source has it, else the longest one that divides it
+function planTf(tf, natives) {
+  if (natives.includes(tf)) return { base: tf, n: 1 };
+  if (tf === '1w' || tf === '1M') return null;
+  const s = TFX[tf];
+  const b = natives.filter(x => x !== '1w' && x !== '1M' && TFX[x] < s && s % TFX[x] === 0).sort((x, y) => TFX[y] - TFX[x])[0];
+  return b ? { base: b, n: s / TFX[b] } : null;
+}
+
+// which source answered what, for the runner's "no data" note: only host names and status codes, nothing else
+const tr = (T, u, v) => { if (T && T.length < 16) { try { T.push(new URL(u).hostname.split('.').slice(-2, -1)[0] + ':' + v); } catch { } } };
+async function getJ(u, ms = 8000, cacheTtl = 0, T = null) {
+  const ac = new AbortController(), tm = setTimeout(() => ac.abort(), ms);
+  try {
+    let r;
+    try { r = await fetch(u, { signal: ac.signal, headers: { accept: 'application/json' }, cf: cacheTtl ? { cacheTtl, cacheEverything: true } : { cacheTtl: 0 } }); }
+    catch (e) { tr(T, u, ac.signal.aborted ? 'timeout' : 'net'); throw e; }
+    if (!r.ok) { tr(T, u, r.status); throw new Error('src'); }
+    const j = await r.json();
+    tr(T, u, j && j.retCode !== undefined ? 'r' + j.retCode : j && j.code !== undefined && j.code !== '0' ? 'c' + j.code : Array.isArray(j) ? 'n' + j.length : j && Array.isArray(j.data) ? 'n' + j.data.length : 200);
+    return j;
+  } finally { clearTimeout(tm); }
+}
+const nums = k => [+k[1], +k[2], +k[3], +k[4], +k[5]];
+
+// ---- crypto: Binance, then Bybit, then OKX, then MEXC (Binance's own format; it lists most of what Binance does)
+const BN_NAT = ['1m', '3m', '5m', '15m', '30m', '1h', '2h', '4h', '6h', '8h', '12h', '1d', '3d', '1w', '1M'];
+const BY_NAT = { '1m': '1', '3m': '3', '5m': '5', '15m': '15', '30m': '30', '1h': '60', '2h': '120', '4h': '240', '6h': '360', '12h': '720', '1d': 'D', '1w': 'W', '1M': 'M' };
+const OK_NAT = { '1m': '1m', '3m': '3m', '5m': '5m', '15m': '15m', '30m': '30m', '1h': '1H', '2h': '2H', '4h': '4H', '6h': '6Hutc', '12h': '12Hutc', '1d': '1Dutc', '3d': '3Dutc', '1w': '1Wutc', '1M': '1Mutc' };
+const MX_NAT = { '1m': '1m', '5m': '5m', '15m': '15m', '30m': '30m', '1h': '60m', '4h': '4h', '1d': '1d', '1w': '1W', '1M': '1M' };
+async function binanceRows(pair, iv, want, T, hosts = ['https://data-api.binance.vision', 'https://api.binance.com']) {
+  for (const h of hosts) {
+    try {
+      let rows = [], end = '';
+      for (let p = 0; p < 5 && rows.length < want; p++) {
+        const j = await getJ(`${h}/api/v3/klines?symbol=${pair}&interval=${iv}&limit=1000${end}`, 6000, 0, T);
+        if (!Array.isArray(j)) throw new Error('src');
+        if (!j.length) break;
+        rows = j.map(k => [k[0] / 1000, ...nums(k)]).concat(rows);
+        if (j.length < 1000) break;
+        end = '&endTime=' + (j[0][0] - 1);
+      }
+      if (rows.length) return rows;
+    } catch { }
+  }
+  return [];
+}
+async function bybitRows(cat, sym, iv, want, start, T) {
+  let rows = [], end = '';
+  for (let p = 0; p < 10 && rows.length < want; p++) {
+    const j = await getJ(`https://api.bybit.com/v5/market/kline?category=${cat}&symbol=${sym}&interval=${iv}&limit=1000${start ? '&start=' + start * 1000 : ''}${end}`, 8000, 0, T);
+    const d = j && j.retCode === 0 && j.result && Array.isArray(j.result.list) ? j.result.list : null;
+    if (!d) throw new Error('src');
+    if (!d.length) break;
+    rows = d.slice().reverse().map(k => [+k[0] / 1000, ...nums(k)]).concat(rows);
+    if (d.length < 1000) break;
+    end = '&end=' + (+d[d.length - 1][0] - 1);
+  }
+  return rows;
+}
+async function okxRows(inst, bar, want, T) {
+  let rows = [], after = '';
+  for (let p = 0; p < 8 && rows.length < want; p++) {
+    const j = await getJ(`https://www.okx.com/api/v5/market/history-candles?instId=${inst}&bar=${bar}&limit=300${after}`, 6000, 0, T);
+    const d = j && Array.isArray(j.data) ? j.data : [];
+    if (!d.length) break;
+    rows = d.slice().reverse().map(k => [+k[0] / 1000, ...nums(k)]).concat(rows);
+    after = '&after=' + d[d.length - 1][0];
+  }
+  return rows;
+}
+async function cryptoRows(pair, tf, onlyBinance, T) {
+  const srcs = [async () => { const p = planTf(tf, BN_NAT); return p ? { p, rows: await binanceRows(pair, p.base, 1000 * p.n + p.n, T) } : null; }];
+  if (!onlyBinance && /USDT$/.test(pair)) srcs.push(
+    async () => { const p = planTf(tf, Object.keys(BY_NAT)); return p ? { p, rows: await bybitRows('spot', pair, BY_NAT[p.base], 1000 * p.n + p.n, 0, T) } : null; },
+    async () => { const p = planTf(tf, Object.keys(OK_NAT)); return p ? { p, rows: await okxRows(pair.replace(/USDT$/, '-USDT'), OK_NAT[p.base], 1000 * p.n + p.n, T) } : null; });
+  srcs.push(async () => { const p = planTf(tf, Object.keys(MX_NAT)); return p ? { p, rows: await binanceRows(pair, MX_NAT[p.base], 1000 * p.n + p.n, T, ['https://api.mexc.com']) } : null; });
+  const fix = r => (r.p.n === 1 ? dedupRows(r.rows) : rollUp(dedupRows(r.rows), tf));
+  // daily and longer: Bybit's spot history starts in 2021 and OKX's in 2018, so both are asked and the longer history
+  // is kept (the biggest sample for statistics such as seasonality); shorter timeframes take the first source that answers
+  if (!onlyBinance && /USDT$/.test(pair) && LONG_TF.has(tf)) {
+    try { const r = await srcs[0](); if (r && r.rows.length) return fix(r); } catch { }
+    const got = await Promise.all([srcs[1], srcs[2]].map(f => f().then(r => (r && r.rows.length ? fix(r) : []), () => [])));
+    const best = got.filter(x => x.length).sort((a, b) => a[0][0] - b[0][0] || b.length - a.length)[0];
+    if (best) return best;
+    srcs.splice(0, 3);
+  }
+  for (const f of srcs) {
+    try { const r = await f(); if (r && r.rows.length) return fix(r); } catch { }
+  }
+  return [];
+}
+const LONG_TF = new Set(['1d', '3d', '1w', '1M']);
+
+// ---- BTC_F1: Bybit's quarterlies (BTCUSD + H/M/U/Z + year), each bar from the contract still trading when it closes
+const MCODE = { 3: 'H', 6: 'M', 9: 'U', 12: 'Z' };
+function lastFri(y, m) { const d = new Date(Date.UTC(y, m, 0, 8)); while (d.getUTCDay() !== 5) d.setUTCDate(d.getUTCDate() - 1); return d.getTime() / 1000; }
+function expiries(from, to) {
+  const out = [];
+  for (let y = new Date(from * 1000).getUTCFullYear() - 1; y < 2100; y++) for (let q = 3; q <= 12; q += 3) {
+    const e = lastFri(y, q);
+    if (e > from) { out.push({ e, code: MCODE[q] + String(y % 100).padStart(2, '0') }); if (e > to) return out; }
+  }
+  return out;
+}
+const FUT_NAT = ['1m', '3m', '5m', '15m', '30m', '1h', '2h', '4h', '6h', '12h', '1d', '1w', '1M'];
+async function futRows(base, tf, now) {
+  const p = planTf(tf, FUT_NAT);
+  if (!p) return [];
+  const bs = TFX[p.base], want = Math.min(1100 * p.n, bs >= DAY ? 1500 : 6000);
+  const from = Math.max(now - want * bs, Date.UTC(2021, 0, 1) / 1000), ex = expiries(from, now + bs);
+  const segs = ex.map((x, k) => ({ c: base + 'USD' + x.code, s: Math.max(from, k ? ex[k - 1].e - bs + 1 : from), z: Math.min(now, x.e - bs) })).filter(g => g.z >= g.s - bs).slice(-30);
+  const got = await Promise.all(segs.map(g => bybitRows('inverse', g.c, BY_NAT[p.base], Math.ceil((g.z - g.s) / bs) + 2, g.s - bs).catch(() => [])));
+  let out = [];
+  for (let k = segs.length - 1; k >= 0; k--) {
+    const g = segs[k], b = got[k].filter(r => r[0] >= g.s && r[0] <= g.z);
+    if (!b.length) { if (k < segs.length - 1 && out.length) break; continue; }
+    out = b.concat(out);
+  }
+  out = dedupRows(out);
+  return p.n === 1 ? out : rollUp(out, tf);
+}
+
+// ---- tgju: the whole history at one resolution; weeks and months come back as days and are rolled up here
+const TG_NAT = [[DAY, '1D'], [14400, '240'], [10800, '180'], [7200, '120'], [3600, '60'], [1800, '30'], [900, '15'], [600, '10'], [300, '5']];
+async function tgHist(grade, res, from, now) {
+  const j = await getJ(`https://dashboard-api.tgju.org/v1/tv2/history?symbol=${encodeURIComponent(grade)}&resolution=${res}&from=${from}&to=${now}`, 15000);
+  if (!j || j.s !== 'ok' || !Array.isArray(j.t) || !j.t.length) throw new Error('src');
+  return j;
+}
+async function irRows(key, tf, now) {
+  const [grade, , div] = IRCAT[key], sec = TFX[tf];
+  let res, nat;
+  if (tf === '1w') { res = 'W'; nat = 604800; } else if (tf === '1M') { res = 'M'; nat = 2592000; }
+  else { const r = TG_NAT.find(([s]) => s <= sec && sec % s === 0); if (!r) return []; [nat, res] = r; }
+  const from = nat >= DAY ? 0 : Math.floor(now - 1200 * Math.max(nat, sec) * 1.7);
+  const j = await tgHist(grade, res, from, now).catch(e => (from ? tgHist(grade, res, 0, now) : Promise.reject(e)));
+  let rows = [];
+  for (let i = 0; i < j.t.length; i++) if (+j.c[i] > 0) rows.push([+j.t[i], j.o[i] / div, j.h[i] / div, j.l[i] / div, j.c[i] / div, 0]);
+  rows = dedupRows(rows);
+  if (rows.length > 8) {                     // tgju answers W and M with days: the step the series really has decides
+    const g = []; for (let i = Math.max(1, rows.length - 60); i < rows.length; i++) g.push(rows[i][0] - rows[i - 1][0]);
+    g.sort((a, b) => a - b); const med = g[g.length >> 1]; if (med > 0 && med < nat) nat = med;
+  }
+  return nat === sec ? rows : rollUp(rows, tf, true);
+}
+
+// ---- rates: tether in toman (tgju daily closes + today's price) and one tether in any other currency (the site's files)
+function rateAt(pts, t, strict) {
+  const n = pts.length; if (!n) return null;
+  if (strict && t < pts[0][0] - 2 * DAY) return null;
+  if (t <= pts[0][0]) return pts[0][1];
+  if (t >= pts[n - 1][0]) return pts[n - 1][1];
+  let lo = 0, hi = n - 1;
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (pts[mid][0] <= t) lo = mid; else hi = mid; }
+  const a = pts[lo], b = pts[hi]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]);
+}
+const RATES = new Map();     // in this isolate, ten minutes
+async function cached(key, ms, make) {
+  const e = RATES.get(key);
+  if (e && Date.now() - e.at < ms) return e.p;
+  const p = make().catch(err => { RATES.delete(key); throw err; });
+  RATES.set(key, { at: Date.now(), p });
+  return p;
+}
+const tomanRate = now => cached('irt', 600e3, async () => {
+  const j = await tgHist('crypto-tether-irr', '1D', 0, now);
+  const pts = [];
+  for (let i = 0; i < j.t.length; i++) if (+j.c[i] > 0) pts.push([+j.t[i] + DAY, j.c[i] / 10]);
+  pts.sort((a, b) => a[0] - b[0]);
+  try {                                      // today's price, Tehran time
+    const L = await getJ('https://api.tgju.org/v1/market/indicator/today-table-data/crypto-tether-irr?start=0&length=1', 6000);
+    const r = L && L.data && L.data[0], p = r ? +String(r[0]).replace(/[^\d.]/g, '') : 0, m = r && /(\d\d):(\d\d):(\d\d)/.exec(String(r[1] || ''));
+    if (p > 0) {
+      const th = new Date((now + 12600) * 1000);
+      let t = m ? Date.UTC(th.getUTCFullYear(), th.getUTCMonth(), th.getUTCDate(), +m[1], +m[2], +m[3]) / 1000 - 12600 : now;
+      if (t > now + 120) t -= DAY;
+      if (!pts.length || t > pts[pts.length - 1][0]) pts.push([t, p / 10]);
+    }
+  } catch { }
+  if (!pts.length) throw new Error('rate');
+  return pts;
+});
+const fxLatest = () => cached('fxl', 3600e3, () => getJ(SITE + '/data/fx/latest.json', 10000, 600));
+function fxParse(j) {
+  const out = []; if (!j || !Array.isArray(j.v) || !/^\d{4}-\d\d-\d\d$/.test(j.from || '')) return out;
+  const t0 = Date.parse(j.from + 'T00:00:00Z') / 1000;
+  for (let i = 0; i < j.v.length; i++) { const v = +j.v[i]; if (j.v[i] != null && v > 0 && Number.isFinite(v)) out.push([t0 + (i + 1) * DAY, v]); }
+  return out;
+}
+const fxRate = code => cached('fx:' + code, 3600e3, async () => {
+  if (!/^[A-Z]{3,4}$/.test(code)) throw new Error('rate');
+  const [j, L] = await Promise.all([getJ(SITE + '/data/fx/' + code + '.json', 10000, 3600).catch(() => null), fxLatest().catch(() => null)]);
+  const pts = fxParse(j), a = L && L.r && L.r[code];
+  if (Array.isArray(a) && /^\d{4}-\d\d-\d\d$/.test(L.from || '')) {
+    const t0 = Date.parse(L.from + 'T00:00:00Z') / 1000, end = pts.length ? pts[pts.length - 1][0] : -Infinity;
+    for (let i = 1; i < a.length; i++) { const v = +a[i], t = t0 + i * DAY; if (a[i] != null && v > 0 && Number.isFinite(v) && t > end) pts.push([t, v]); }
+  }
+  if (!pts.length) throw new Error('rate');
+  return pts;
+});
+const conv = (rows, tf, pts, strict) => {
+  const half = TFX[tf] / 2, out = [];
+  for (const r of rows) { const x = rateAt(pts, r[0] + half, strict); if (x) out.push([r[0], r[1] * x, r[2] * x, r[3] * x, r[4] * x, r[5]]); }
+  return out;
+};
+// [day's close time, value], as the daily rates are
+async function chainPts(key, T) {
+  const j = await getJ('https://api.blockchain.info/charts/' + CHAIN[key] + '?timespan=all&format=json&sampled=false', 20000, 3600, T);
+  return (j && Array.isArray(j.values) ? j.values : []).filter(v => v && v.x > 0 && Number.isFinite(v.y) && v.y > 0).map(v => [Math.floor(v.x / DAY) * DAY + DAY, +v.y]);
+}
+function dailyRows(pts, tf) {
+  const base = pts.map(([t, v]) => [t - DAY, v, v, v, v, 0]);
+  return tf === '1d' ? base : rollUp(base, tf, true);
+}
+function crossRows(pa, pb, tf) {
+  const Q = new Map(pb), base = [];
+  for (const [t, va] of pa) { const vb = Q.get(t); if (va > 0 && vb > 0) { const v = vb / va; base.push([t - DAY, v, v, v, v, 0]); } }
+  return tf === '1d' ? base : rollUp(base, tf, true);
+}
+
+// every closed bar a symbol has at a timeframe, oldest first, as [openMs, o, h, l, c, v, closeMs]; [] when there is none
+async function marketRows(sym, tf, now, T = null) {
+  const k = kindOf(sym);
+  if (!tfOk(k, tf)) return null;
+  let rows = [];
+  if (k.kind === 'usdt') rows = await cryptoRows(k.base + 'USDT', tf, false, T);
+  else if (k.kind === 'pair') rows = await cryptoRows(k.pair, tf, true, T);
+  else if (k.kind === 'fut') rows = await futRows(k.base, tf, now);
+  else if (k.kind === 'ir') rows = await irRows(k.key, tf, now);
+  else if (k.kind === 'irt') { const [r, pts] = await Promise.all([cryptoRows(k.base + 'USDT', tf), tomanRate(now)]); rows = conv(r, tf, pts, false); }
+  else if (k.kind === 'fiat') { const [r, pts] = await Promise.all([cryptoRows(k.base + 'USDT', tf), fxRate(k.cur)]); rows = conv(r, tf, pts, true); }
+  else if (k.kind === 'fxr') rows = dailyRows(await fxRate(k.cur), tf);
+  else if (k.kind === 'chain') rows = dailyRows(await chainPts(k.key, T), tf);
+  else if (k.kind === 'fx2') { const [a, b] = await Promise.all([fxRate(k.a === 'USD' ? 'USDT' : k.a), fxRate(k.b === 'USD' ? 'USDT' : k.b)]); rows = crossRows(a, b, tf); }
+  const out = [];
+  for (const [t, o, h, l, c, v] of rows) {
+    if (!(t > 0) || ![o, h, l, c].every(x => Number.isFinite(x) && x > 0)) continue;
+    const ct = closeT(t, tf);
+    if (ct > now || (out.length && t * 1000 <= out[out.length - 1][0])) continue;
+    out.push([t * 1000, o, Math.max(h, o, c), Math.min(l, o, c), c, Number.isFinite(v) ? v : 0, ct * 1000]);
+  }
+  return out.slice(-1000);
+}
+
+// the markets to pick from: coins by market cap (CoinGecko), only those the site has a logo for and Binance trades
+async function universe() {
+  const [logos, ticks, cg1, cg2, lat, byb] = await Promise.all([
+    getJ(SITE + '/data/logos/index.json', 10000, 3600).catch(() => null),
+    getJ('https://data-api.binance.vision/api/v3/ticker/price', 10000).catch(() => null),
+    getJ('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=1', 10000).catch(() => null),
+    getJ('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=2', 10000).catch(() => null),
+    fxLatest().catch(() => null),
+    getJ('https://api.bybit.com/v5/market/tickers?category=spot', 10000).catch(() => null)]);
+  const bybList = byb && byb.result && Array.isArray(byb.result.list) ? byb.result.list.filter(x => x && /^[A-Z0-9]{1,12}USDT$/.test(x.symbol)) : [];
+  // what trades: Binance's list, or Bybit's when Binance turns the server away
+  const onBn = Array.isArray(ticks) ? new Set(ticks.filter(x => x && /^[A-Z0-9]{1,12}USDT$/.test(x.symbol)).map(x => x.symbol.slice(0, -4)))
+    : bybList.length ? new Set(bybList.map(x => x.symbol.slice(0, -4))) : null;
+  const rank = new Map();
+  let cg = [].concat(Array.isArray(cg1) ? cg1 : [], Array.isArray(cg2) ? cg2 : []);
+  // market cap from CoinGecko; when it says no, CoinPaprika's ranking (free, no key)
+  if (cg.length < 100) { const cp = await getJ('https://api.coinpaprika.com/v1/tickers', 15000, 3600).catch(() => null); if (Array.isArray(cp)) cg = cp.filter(c => c && c.rank > 0).sort((a, b) => a.rank - b.rank).slice(0, 600); }
+  for (const c of cg) {
+    const s = String((c && c.symbol) || '').toUpperCase(); if (/^[A-Z0-9]{1,12}$/.test(s) && !rank.has(s)) rank.set(s, rank.size);
+  }
+  // and if both say no, Bybit's 24-hour turnover (busiest first) still puts the big coins on top
+  if (!rank.size) for (const x of bybList.slice().sort((a, b) => (+b.turnover24h || 0) - (+a.turnover24h || 0))) { const s = x.symbol.slice(0, -4); if (!rank.has(s)) rank.set(s, rank.size); }
+  let coins = (Array.isArray(logos) ? logos : []).map(String).filter(s => /^[A-Z0-9]{1,12}$/.test(s) && s !== 'USDT' && (!onBn || onBn.has(s)));
+  coins.sort((a, b) => (rank.has(a) ? rank.get(a) : 1e6) - (rank.has(b) ? rank.get(b) : 1e6) || (a < b ? -1 : 1));
+  if (!coins.length) throw new Error('universe');
+  const cur = Object.keys((lat && lat.r) || {}).filter(c => /^[A-Z]{3}$/.test(c)).sort();
+  return { coins, ranked: rank.size > 0, fut: FUTC, ir: Object.entries(IRCAT).map(([k, v]) => [k, v[1], v[4]]), fx2: FXP, cur, tfs: TF_IDS };
+}
+
+export { marketRows, universe, kindOf, tfOk, TFX, TF_IDS, SYM_RE };

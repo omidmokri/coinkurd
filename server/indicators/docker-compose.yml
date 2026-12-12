@@ -1,7 +1,9 @@
+# Omid's indicators on his own server: the runner (headless browser on the vault's runner page, server mode) and a
+# small HTTPS front door (Caddy) that serves the results read-only to entekhab.net. No indicator code is stored here.
 services:
   runner:
     build: .
-    image: entekhab-indicator-runner:1
+    image: entekhab-indicator-runner:2
     container_name: entekhab-indicators
     restart: unless-stopped
     user: "10900:10900"
@@ -9,16 +11,45 @@ services:
     environment:
       KEY_FILE: /run/secrets/runner.key
       PROFILE_DIR: /tmp/profile
+      DATA_DIR: /data
+      API_PORT: "8080"
     volumes:
       - /etc/entekhab/runner-key.pem:/run/secrets/runner.key:ro
+      - ./data:/data
     read_only: true
     tmpfs:
-      - /tmp:size=1g,mode=1777
-    shm_size: 512m
+      - /tmp:size=2g,mode=1777
+    shm_size: 1g
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     mem_limit: ${RUNNER_MEM:-3g}
-    pids_limit: 512
+    pids_limit: 4096
+    networks: [entekhab]
     logging:
       driver: json-file
       options: { max-size: "5m", max-file: "3" }
+  web:
+    image: caddy:2-alpine
+    container_name: entekhab-indicators-web
+    restart: unless-stopped
+    depends_on: [runner]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_HOST: ${SITE_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    security_opt: ["no-new-privileges:true"]
+    networks: [entekhab]
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }
+networks:
+  entekhab:
+    name: entekhab
+volumes:
+  caddy_data: {}
+  caddy_config: {}
