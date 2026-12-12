@@ -155,7 +155,7 @@ span.pm-imp{width:auto;height:auto;border-radius:6px;padding:0 6px;color:#111;fo
 .pm-ph{display:flex;align-items:center;gap:6px}
 .pm-ph b{font-size:.95rem}
 .pm-sel{flex:1;background:#17171a;color:#e8e8e3;border:1px solid var(--line);border-radius:9px;padding:6px 8px;font:inherit}
-.pm-flags{display:flex;flex-wrap:wrap;gap:4px}
+.pm-flags{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px}
 .pm-fl{border:1px solid var(--line);background:none;border-radius:99px;padding:2px 8px;cursor:pointer;font-size:12px;display:inline-flex;align-items:center;gap:4px}
 .pm-fl i{display:block;width:10px;height:10px;border-radius:50%;background:var(--c)}
 .pm-fl.on{border-color:var(--acc);color:var(--acc)}
@@ -1257,3 +1257,8 @@ html.pm-mob .pm-cell .pm-v-hover{opacity:1;pointer-events:auto}
 .pm-vsl::before{content:'–';color:var(--mute)}
 .pm-visr .pm-in{width:70px;text-align:center}
 .pm-slt{display:flex;align-items:center;gap:8px;padding:4px 0}
+/* watchlist: categories (with an emoji) beside the colour flags, and the emoji row of the name box */
+.pm-fc{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm-emo{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.pm-emb{border:1px solid var(--line);background:none;border-radius:8px;width:34px;height:34px;font-size:18px;line-height:1;cursor:pointer;padding:0}
+.pm-emb:hover,.pm-emb:focus-visible{border-color:var(--acc)}

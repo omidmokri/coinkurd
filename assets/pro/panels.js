@@ -97,14 +97,18 @@
       irCtx() ? [{ k: 'iran', n: '💵 ' + T('iranMarket') }] : []).concat(W.lists.map(function (l, i) { return { k: String(i), n: l.n }; }));
     box.innerHTML = '<div class="pm-ph"><select class="pm-sel" aria-label="' + esc(T('lists')) + '">' + lists.map(function (l) { return '<option value="' + l.k + '"' + (String(W.cur) === l.k ? ' selected' : '') + '>' + esc(l.n) + '</option>'; }).join('') + '</select>' +
       '<button type="button" class="pm-ib" data-a="scr" title="' + esc(T('screener')) + '">' + ic('tpl') + '</button><button type="button" class="pm-ib" data-a="add" title="' + esc(T('addSym')) + '">' + ic('plus') + '</button><button type="button" class="pm-ib" data-a="more" title="' + esc(T('more')) + '">' + ic('menu') + '</button></div>' +
-      '<div class="pm-flags"><button type="button" class="pm-fl' + (!W.ff ? ' on' : '') + '" data-f="">' + esc(T('all')) + '</button>' + Object.keys(FLAGS).map(function (f) { return '<button type="button" class="pm-fl' + (W.ff === f ? ' on' : '') + '" data-f="' + f + '" style="--c:' + FLAGS[f] + '" aria-label="' + f + '"><i></i></button>'; }).join('') + '</div>' +
+      '<div class="pm-flags"><button type="button" class="pm-fl' + (!W.ff && !W.fs ? ' on' : '') + '" data-f="">' + esc(T('all')) + '</button>' + Object.keys(FLAGS).map(function (f) { return '<button type="button" class="pm-fl' + (W.ff === f ? ' on' : '') + '" data-f="' + f + '" style="--c:' + FLAGS[f] + '" aria-label="' + f + '"><i></i></button>'; }).join('') +
+      (editable() ? sections().map(function (x) { return '<button type="button" class="pm-fl pm-fc' + (W.fs === x ? ' on' : '') + '" data-fs="' + esc(x) + '">' + esc(x.slice(1)) + '</button>'; }).join('') + '<button type="button" class="pm-fl pm-fc" data-a="cat" title="' + esc(T('addSection')) + '" aria-label="' + esc(T('addSection')) + '">＋</button>' : '') + '</div>' +
       (listSyms().length > 25 ? '<input class="pm-in pm-wq" type="search" autocomplete="off" placeholder="' + esc(T('filterList')) + '" aria-label="' + esc(T('filterList')) + '">' : '') +
       '<div class="pm-wh"><span data-k="s">' + esc(T('symbolCol')) + '</span><span data-k="c">' + esc(T('last')) + '</span><span data-k="p">' + esc(T('chg')) + '</span></div><div class="pm-wl" role="list"></div><div class="pm-wsum"></div>';
-    $('select', box).onchange = function () { W.cur = this.value; saveW(); drawWatch(box); };
-    $('[data-a="add"]', box).onclick = function () { if (!editable()) { toastTop(); return; } pickSym(function (s) { addTo(s); drawWatch(box); }); };
+    if (W.fs && (!editable() || sections().indexOf(W.fs) < 0)) W.fs = null;
+    $('select', box).onchange = function () { W.cur = this.value; W.fs = null; saveW(); drawWatch(box); };
+    $('[data-a="add"]', box).onclick = function () { if (!editable()) { toastTop(); return; } pickSym(function (s) { var had = layout().indexOf(s) >= 0; addTo(s); if (W.fs && !had) moveTo(s, W.fs, box); W.ff = null; saveW(); drawWatch(box); A.toast(T('added', { n: P.pair(s) })); }); };
     $('[data-a="more"]', box).onclick = function (e) { listMenu(e.currentTarget, box); };
     $('[data-a="scr"]', box).onclick = function () { P.screener(); };
-    $$('[data-f]', box).forEach(function (b) { b.onclick = function () { W.ff = b.getAttribute('data-f') || null; saveW(); drawWatch(box); }; });
+    $$('[data-f]', box).forEach(function (b) { b.onclick = function () { W.ff = b.getAttribute('data-f') || null; if (!W.ff) W.fs = null; saveW(); drawWatch(box); }; });
+    $$('[data-fs]', box).forEach(function (b) { b.onclick = function () { var x = b.getAttribute('data-fs'); W.fs = W.fs === x ? null : x; W.ff = null; saveW(); drawWatch(box); }; });
+    var cat = $('[data-a="cat"]', box); if (cat) cat.onclick = function () { secName(function (n) { var L = layout(); L.push(n); setLayout(L); W.sort = null; W.ff = null; W.fs = null; saveW(); drawWatch(box); A.toast(T('sectionAdded')); }); };
     $$('.pm-wh [data-k]', box).forEach(function (s) { s.onclick = function () { var k = s.getAttribute('data-k'); W.sort = W.sort && W.sort.k === k ? (W.sort.d > 0 ? { k: k, d: -1 } : null) : { k: k, d: 1 }; saveW(); rows(box); }; });
     var wq = $('.pm-wq', box); if (wq) wq.oninput = A.debounce ? A.debounce(function () { rows(box); }, 150) : function () { rows(box); };
     /* a long list keeps live only the rows on screen; the rest got one REST snapshot */
@@ -224,11 +228,12 @@
   function rows(box) {
     var syms = listSyms(), wl = $('.pm-wl', box); if (!wl) return;
     if (W.ff) syms = syms.filter(function (s) { return W.flags[s] === W.ff; });
+    if (W.fs && editable()) { var inSec = {}, curS = null; layout().forEach(function (x) { if (isSec(x)) curS = x; else if (curS === W.fs) inSec[x] = 1; }); syms = syms.filter(function (s) { return inSec[s]; }); }
     var q = ($('.pm-wq', box) || {}).value; q = q && q.trim().toLowerCase();
     if (q) syms = syms.filter(function (s) { var I = P.inst ? P.inst(s) : null; return s.toLowerCase().indexOf(q) >= 0 || (I && I.name && (I.name.fa + I.name.ckb + I.name.ar + I.name.en).toLowerCase().indexOf(q) >= 0); });
     if (W.sort) { var k = W.sort.k, dd = W.sort.d; syms = syms.slice().sort(function (a, b) { var x = P.tickers.d[a], y = P.tickers.d[b]; var va = k === 's' ? a : x ? (k === 'c' ? x.c : x.chg) : null, vb = k === 's' ? b : y ? (k === 'c' ? y.c : y.chg) : null; if (va == null) return 1; if (vb == null) return -1; return (va > vb ? 1 : va < vb ? -1 : 0) * dd; }); }
     want('watch', syms.length > 40 ? syms.slice(0, 30) : syms);
-    var act = A.active() && A.active().cfg.sym, plain = W.sort || W.ff || q || !editable(), seq = syms, hid = {};
+    var act = A.active() && A.active().cfg.sym, plain = W.sort || W.ff || W.fs || q || !editable(), seq = syms, hid = {};
     if (!plain && sections().length) {                    /* in its own order: headers between the rows; a collapsed header hides its rows */
       var okSet = {}; syms.forEach(function (x) { okSet[x] = 1; }); seq = []; var cur = null;
       W.col = W.col || {};
@@ -246,7 +251,7 @@
       return '<div class="pm-wr' + (s === act ? ' on' : '') + '" role="listitem" data-s="' + s + '"><button type="button" class="pm-wf" style="--c:' + (f ? FLAGS[f] : 'transparent') + '" aria-label="' + esc(T('flag')) + '"></button>' +
         '<button type="button" class="pm-wn"><img src="' + esc(P.logo(s)) + '" alt="" width="20" height="20" loading="lazy"><b>' + label(s) + '</b></button><span class="pm-num pm-wc">—</span><span class="pm-num pm-wp">—</span>' +
         (editable() ? '<button type="button" class="pm-ib pm-wx" aria-label="' + esc(T('remove')) + '">' + ic('x') + '</button>' : '') + '</div>';
-    }).join('') : '<p class="pm-empty">' + esc(W.ff ? T('noFlagged') : T('emptyList')) + '</p>';
+    }).join('') : '<p class="pm-empty">' + esc(W.ff || W.fs ? T('noFlagged') : T('emptyList')) + '</p>';
     $$('.pm-wr', wl).forEach(function (r) {
       var s = r.getAttribute('data-s');
       $('.pm-wn', r).onclick = function () { A.applySym(s); };
@@ -287,14 +292,20 @@
   function flagMenu(anchor, s, box) {
     var items = Object.keys(FLAGS).map(function (f) { return { label: T('flag_' + f), on: W.flags[s] === f, act: function () { W.flags[s] = f; saveW(); rows(box); } }; });
     items.push({ label: T('noFlag'), act: function () { delete W.flags[s]; saveW(); rows(box); } });
-    var m = A.menu(anchor, items); $$('.pm-mi', m).forEach(function (b, i) { var f = Object.keys(FLAGS)[i]; if (f) b.style.setProperty('--c', FLAGS[f]); b.classList.add('pm-flagi'); });
+    var nf = items.length;
+    if (editable()) {
+      items.push({ head: T('moveToSection') });
+      sections().forEach(function (x) { items.push({ label: x.slice(1), act: function () { moveTo(s, x, box); } }); });
+      items.push({ label: T('addSection'), icon: 'plus', act: function () { secName(function (n) { var L = layout(); L.push(n); setLayout(L); moveTo(s, n, box); A.toast(T('sectionAdded')); }); } });
+    }
+    var m = A.menu(anchor, items); $$('.pm-mi', m).forEach(function (b, i) { if (i >= nf) return; var f = Object.keys(FLAGS)[i]; if (f) b.style.setProperty('--c', FLAGS[f]); b.classList.add('pm-flagi'); });
   }
   function secName(cb, cur) {
     A.ask(cur ? T('renameSection') : T('addSection'), cur || '', function (n) {
-      n = (n || '').replace(/[§<>]/g, '').trim().slice(0, 30); if (!n) return;
+      n = Array.from((n || '').replace(/[§<>]/g, '').trim()).slice(0, 40).join(''); if (!n) return;
       if (sections().indexOf('§' + n) >= 0 && '§' + n !== '§' + cur) { A.toast(T('sectionExists')); return; }
       cb('§' + n);
-    }, T('sectionName'));
+    }, T('sectionName'), true);
   }
   function secMenu(anchor, x, box) {
     A.menu(anchor, [
@@ -321,11 +332,11 @@
     A.menu(anchor, items);
   }
   function listMenu(anchor, box) {
-    var items = [{ label: T('newList'), icon: 'plus', act: function () { A.ask(T('newList'), '', function (n) { if (!n) return; W.lists.push({ n: n.slice(0, 30), s: [] }); W.cur = String(W.lists.length - 1); saveW(); drawWatch(box); }, T('listName')); } }];
+    var items = [{ label: T('newList'), icon: 'plus', act: function () { A.ask(T('newList'), '', function (n) { if (!n) return; W.lists.push({ n: Array.from(n).slice(0, 40).join(''), s: [] }); W.cur = String(W.lists.length - 1); W.fs = null; saveW(); drawWatch(box); }, T('listName'), true); } }];
     if (editable()) items.push({ label: T('addSection'), icon: 'plus', act: function () { secName(function (n) { var L = layout(); L.push(n); setLayout(L); W.sort = null; W.ff = null; saveW(); drawWatch(box); A.toast(T('sectionAdded')); }); } });
     if (W.cur !== 'site' && W.cur !== 'top') {
       var L = W.lists[W.cur | 0];
-      items.push({ label: T('renameList'), act: function () { A.ask(T('renameList'), L.n, function (n) { if (n) { L.n = n.slice(0, 30); saveW(); drawWatch(box); } }); } },
+      items.push({ label: T('renameList'), act: function () { A.ask(T('renameList'), L.n, function (n) { if (n) { L.n = Array.from(n).slice(0, 40).join(''); saveW(); drawWatch(box); } }, T('listName'), true); } },
         { label: T('deleteList'), icon: 'trash', act: function () { A.confirm(T('deleteList'), T('deleteListQ', { n: L.n }), function () { W.lists.splice(W.cur | 0, 1); W.cur = 'site'; saveW(); drawWatch(box); }); } });
     }
     items.push({ sep: true }, { label: T('sendBot'), icon: 'share', act: function () {
@@ -340,12 +351,14 @@
     inp.placeholder = T('searchSym');
     function draw() {
       var raw = inp.value.trim(), q = raw.toUpperCase(), low = raw.toLowerCase();
-      var r = (U || []).filter(function (x) { var I = P.inst(x); return !raw || x.indexOf(q) >= 0 || (I && I.name && (I.name.fa + ' ' + I.name.ckb + ' ' + I.name.ar + ' ' + I.name.en).toLowerCase().indexOf(low) >= 0); }).slice(0, 80);
+      var r = (U || []).filter(function (x) { var I = P.inst(x); return !raw || x.indexOf(q) >= 0 || (I && I.name && (I.name.fa + ' ' + I.name.ckb + ' ' + I.name.ar + ' ' + I.name.en).toLowerCase().indexOf(low) >= 0); });
+      if (raw) { var rank = function (x) { return x === q ? 0 : x.indexOf(q) === 0 ? 1 : x.indexOf(q) >= 0 ? 2 : 3; }; r = r.map(function (x, i) { return [rank(x), i, x]; }).sort(function (m, n) { return m[0] - n[0] || m[1] - n[1]; }).map(function (m) { return m[2]; }); }
+      r = r.slice(0, 80);
       list.innerHTML = r.map(function (x) { return '<button type="button" class="pm-ssi" data-s="' + x + '"><img src="' + esc(P.logo(x)) + '" alt="" width="22" height="22" loading="lazy"><b>' + esc(P.pair(x)) + '</b></button>'; }).join('') || '<p class="pm-empty">' + esc(U ? T('noMatch') : T('loading')) + '</p>';
       $$('[data-s]', list).forEach(function (b) { b.onclick = function () { A.closeModal(); cb(b.getAttribute('data-s')); }; });
     }
     inp.oninput = draw; A.modal(T('addSym'), box);
-    (P.markets ? P.markets().then(function (m) { return m.ir.concat(m.usdt, m.irt); }) : P.universe()).then(function (u) { U = u; draw(); }); draw();
+    (P.markets ? P.markets().then(function (m) { return m.ir.concat(m.usdt, m.irt); }) : P.universe()).then(function (u) { U = (u || []).filter(function (x) { return A.SYM_RE.test(x) && (!P.hasLogo || P.hasLogo(x)); }); draw(); }); draw();
   }
   A.panels.watch = drawWatch;
   A.on('active', function () { if (curBox && curBox.isConnected) rows(curBox); });

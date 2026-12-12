@@ -498,9 +498,13 @@
     return m;
   }
   function closeModal() { if (openModal) { var m = openModal; openModal = null; m.remove(); if (m._onclose) m._onclose(); } }
-  function ask(title, value, cb, ph) {
-    var f = h('<form class="pm-ask"><input class="pm-in" maxlength="60"><div class="pm-row"><button class="pm-btn pri" type="submit">' + esc(T('ok')) + '</button><button class="pm-btn" type="button" data-x>' + esc(T('cancel')) + '</button></div></form>');
+  var EMO = ['⭐', '🔥', '💎', '🚀', '📈', '📉', '💰', '🪙', '🥇', '🏦', '🛢️', '⚡', '🎯', '🧠', '👀', '⚠️', '✅', '❤️', '🌍', '🐋', '🤖', '🕒', '📌', '🎁'];
+  var EMO_RE = /^(?:\p{Extended_Pictographic}|\p{Regional_Indicator}|\uFE0F|\u200D)+\s*/u;
+  /* emo: a row of emoji above the name; a tap puts that emoji in front of the name (a list or a category can carry one) */
+  function ask(title, value, cb, ph, emo) {
+    var f = h('<form class="pm-ask">' + (emo ? '<div class="pm-emo" role="group">' + EMO.map(function (e) { return '<button type="button" class="pm-emb">' + e + '</button>'; }).join('') + '</div>' : '') + '<input class="pm-in" maxlength="60"><div class="pm-row"><button class="pm-btn pri" type="submit">' + esc(T('ok')) + '</button><button class="pm-btn" type="button" data-x>' + esc(T('cancel')) + '</button></div></form>');
     var inp = $('input', f); inp.value = value || ''; if (ph) inp.placeholder = ph;
+    Array.prototype.forEach.call(f.querySelectorAll('.pm-emb'), function (b) { b.onclick = function () { inp.value = b.textContent + ' ' + inp.value.replace(EMO_RE, ''); inp.focus(); }; });
     f.onsubmit = function (e) { e.preventDefault(); var v = inp.value.trim(); closeModal(); cb(v); };
     $('[data-x]', f).onclick = closeModal; modal(title, f);
   }
@@ -4096,7 +4100,7 @@
     st.side = p; root.classList.toggle('pm-noside', !p);
     $$('.pm-stab', root).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-p') === p); b.setAttribute('aria-selected', b.getAttribute('data-p') === p ? 'true' : 'false'); });
     var box = $('.pm-spanel', root); box.innerHTML = ''; box.dir = RTL() ? 'rtl' : 'ltr';
-    if (p && PANELS[p]) { var inner = h('<div class="pm-pin"></div>'); box.appendChild(inner); try { PANELS[p](inner); } catch (e) { if (window.console) console.error(e); } }
+    if (p && PANELS[p]) { var inner = h('<div class="pm-sin"></div>'); box.appendChild(inner); try { PANELS[p](inner); } catch (e) { if (window.console) console.error(e); } }
     if (!quiet) save();
     setTimeout(fit, 0);
   }
