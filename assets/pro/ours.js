@@ -18,6 +18,13 @@
   /* oscillators whose code draws on the price chart: every line they make is on an oscillator's own scale (RSI-like 0 to 100,
      scores around 0), never near the price, so they get their own pane and sit with the oscillators, as RSI does */
   var OSC = { 'kurdistan-roj-rsi': 1, 'kurdistani-buy-sell-strategy': 1, 'kurdistani-sentiment-technicals': 1 };
+  /* indicators that run with one part turned off on the server (Omid, Dec 12: turn off the part that cannot run, keep the
+     rest); the note is added to the indicator's description so nobody takes the missing part for a real reading */
+  var PART = {
+    'kurdistani-exclusive-jackpot': { fa: 'بخش خروجی ماینرهای بیت‌کوین خاموشه؛ این داده منبع رایگان نداره.', en: 'The bitcoin miner-outflow part is off: that data has no free source.' },
+    'kurdistani-ai-enter': { fa: 'بخشی که جدول داخلیش روی سرور خالی می‌مونه خاموشه؛ بقیه کامل کار می‌کنه.', en: 'The part whose internal table stays empty on the server is off; the rest runs in full.' },
+    'kurdistani-all-in-one': { fa: 'ATR از تابع داخلی خود پاین گرفته میشه، نه از کتابخونهٔ Trendoscope.', en: 'ATR comes from Pine\'s built-in function, not from the Trendoscope library.' }
+  };
   function hide(o, k, v) { Object.defineProperty(o, k, { value: v, enumerable: false }); }   /* kept out of CSV export and loops over plots */
 
   function reg(L) {
@@ -39,7 +46,7 @@
       Object.keys(S).forEach(function (l) {
         if (!S[l]) return;
         if (l === 'en' || l === 'fa' || S[l]['in_' + id] != null) S[l]['in_' + id] = l === 'fa' ? fa : en;
-        if (S[l].oursDesc) S[l]['ind_' + id] = String(S[l].oursDesc).replace('{tfs}', tfs.join(' · '));
+        if (S[l].oursDesc) S[l]['ind_' + id] = String(S[l].oursDesc).replace('{tfs}', tfs.join(' · ')) + (PART[x.id] ? ' ⚠ ' + (l === 'fa' ? PART[x.id].fa : PART[x.id].en) : '');
       });
       order.push(id);
     });
