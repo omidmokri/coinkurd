@@ -370,7 +370,7 @@
     var b = a.base; if (!PCT[a.c]) return [a.v]; if (!(b > 0)) return [];
     return a.c === 'pup' ? [b * (1 + a.v / 100)] : a.c === 'pdn' ? [b * (1 - a.v / 100)] : [b * (1 + a.v / 100), b * (1 - a.v / 100)];
   }
-  P.alertLines = function (sym) { var o = []; AL.forEach(function (a) { if (a.on && a.k === 'price' && a.sym === sym) targets(a).forEach(function (v) { var od = /^ODM /.test(a.msg || ''); o.push({ v: v, id: a.id, odm: od, t: od ? a.msg.slice(4, 24) : '' }); }); }); return o; };
+  P.alertLines = function (sym, all) { var o = []; AL.forEach(function (a) { if ((a.on || all) && a.k === 'price' && a.sym === sym) targets(a).forEach(function (v) { var od = /^ODM /.test(a.msg || ''); o.push({ v: v, id: a.id, odm: od, t: od ? a.msg.slice(4, 24) : '', off: !a.on }); }); }); return o; };
   /* take alerts off (the right-click menu and ODM use these); the ones taken off come back so they can be put back */
   P.delAlerts = function (fn) {
     var gone = AL.filter(fn); if (!gone.length) return gone;
@@ -419,7 +419,7 @@
   function beep() {
     try {
       var C = window.AudioContext || window.webkitAudioContext; if (!C) return; var ctx = beep.c || (beep.c = new C());
-      [0, 0.18].forEach(function (dt, k) { var o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = k ? 1046 : 784; o.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(0.0001, ctx.currentTime + dt); g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + dt + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dt + 0.16); o.start(ctx.currentTime + dt); o.stop(ctx.currentTime + dt + 0.18); });
+      [0, 0.18].forEach(function (dt, k) { var o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = k ? 1046 : 784; o.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(0.0001, ctx.currentTime + dt); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, 0.25 * (P.tradeLook ? P.tradeLook().aVol : 100) / 100), ctx.currentTime + dt + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dt + 0.16); o.start(ctx.currentTime + dt); o.stop(ctx.currentTime + dt + 0.18); });
     } catch (e) { }
   }
   /* price alerts: checked on every live price of the coin */

@@ -730,7 +730,8 @@
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
     try { this.paintMacro(ctx, W, H); this.paintProfiles(ctx, W, H); this.paintSmc(ctx, W, H); this.paintFoot(ctx, W, H); } catch (e) { }
     var cat = tfCat(this.o.sec());
-    L.forEach(function (d) { if (d.hd || (d.s && d.s.hv && d.s.hv.indexOf(cat) >= 0)) { d._g = null; return; } self.paintOne(ctx, d, W, H, self.sel === d.id, self.hover === d.id); });
+    var TL = P.tradeLook ? P.tradeLook() : null, noPos = TL && (!TL.tPos || P._noPos);   /* Settings › Trading › «Positions and orders», and snapshots without them */
+    L.forEach(function (d) { if (d.hd || (d.s && d.s.hv && d.s.hv.indexOf(cat) >= 0) || (noPos && (d.k === 'long' || d.k === 'short'))) { d._g = null; return; } self.paintOne(ctx, d, W, H, self.sel === d.id, self.hover === d.id); });
     if (this.cur) this.paintOne(ctx, this.cur, W, H, true, false);
     ctx.restore();
   };
@@ -795,10 +796,23 @@
       ctx.fillStyle = 'rgba(52,211,153,.18)'; ctx.fillRect(x0, Math.min(q.ye, q.yt), w, Math.abs(q.yt - q.ye));
       ctx.fillStyle = 'rgba(255,90,77,.18)'; ctx.fillRect(x0, Math.min(q.ye, q.ys), w, Math.abs(q.ys - q.ye));
       ctx.strokeStyle = '#9ca3af'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, q.ye); ctx.lineTo(x0 + w, q.ye); ctx.stroke();
-      var rr = Math.abs(en - sl) ? Math.abs(tg - en) / Math.abs(en - sl) : 0;
-      label(ctx, T('target') + ' ' + iso(fmt(tg) + ' (' + (pct(en, tg) >= 0 ? '+' : '') + pct(en, tg).toFixed(2) + '%)'), x0 + w / 2, q.yt + (q.yt < q.ye ? -12 : 12), '#34d399', '#06281b', 'center');
-      label(ctx, T('stop') + ' ' + iso(fmt(sl) + ' (' + (pct(en, sl) >= 0 ? '+' : '') + pct(en, sl).toFixed(2) + '%)'), x0 + w / 2, q.ys + (q.ys > q.ye ? 12 : -12), '#ff5a4d', '#2b0703', 'center');
-      label(ctx, (k === 'long' ? T('long') : T('short')) + ' · ' + iso('R:R ' + rr.toFixed(2)), x0 + w / 2, q.ye, '#e5e7eb', '#111', 'center');
+      var TL2 = P.tradeLook ? P.tradeLook() : {}, al = TL2.tAlign || 'center', lx = al === 'left' ? x0 + 2 : al === 'right' ? x0 + w - 2 : x0 + w / 2;
+      if (TL2.tExt) {                                     /* «Extended price lines»: entry, target and stop run across the whole chart */
+        ctx.save(); ctx.setLineDash([2, 3]); ctx.lineWidth = 1; [[q.ye, '#9ca3af'], [q.yt, '#34d399'], [q.ys, '#ff5a4d']].forEach(function (z) { ctx.strokeStyle = z[1]; ctx.beginPath(); ctx.moveTo(0, z[0]); ctx.lineTo(W, z[0]); ctx.stroke(); }); ctx.restore();
+      }
+      var qty = 0; try { if (P.plan && P.planInputs) qty = +P.plan(P.planInputs(d)).qty || 0; } catch (e) { }
+      var sgn = k === 'long' ? 1 : -1, tick = P.tickOf ? P.tickOf(this.o.sym()) : 0;
+      function amt(px, mode) {                            /* a move from the entry, as money (the planned size), percent or ticks */
+        var dv = sgn * (px - en);
+        if (mode === 'money' && qty > 0) { var m = qty * dv; return (m >= 0 ? '+' : '−') + fmt(Math.abs(m)); }
+        if (mode === 'ticks' && tick > 0) return (dv >= 0 ? '+' : '−') + Math.round(Math.abs(dv) / tick) + 't';
+        var pc2 = en ? dv / en * 100 : 0; return (pc2 >= 0 ? '+' : '') + pc2.toFixed(2) + '%';
+      }
+      var rr = Math.abs(en - sl) ? Math.abs(tg - en) / Math.abs(en - sl) : 0, pb = TL2.tPnlB || 'pct', pnlTxt = '';
+      if (TL2.tPnl !== 0 && P.lastOf) { var lp = P.lastOf(this.o.sym()); if (lp > 0) { pnlTxt = ' · ' + iso(amt(lp, TL2.tPnlP || 'pct')); } }
+      label(ctx, T('target') + ' ' + iso(fmt(tg) + ' (' + amt(tg, pb) + ')'), lx, q.yt + (q.yt < q.ye ? -12 : 12), '#34d399', '#06281b', al);
+      label(ctx, T('stop') + ' ' + iso(fmt(sl) + ' (' + amt(sl, pb) + ')'), lx, q.ys + (q.ys > q.ye ? 12 : -12), '#ff5a4d', '#2b0703', al);
+      label(ctx, (k === 'long' ? T('long') : T('short')) + ' · ' + iso('R:R ' + rr.toFixed(2)) + pnlTxt, lx, q.ye, '#e5e7eb', '#111', al);
       /* the trade planner's further targets (plan.js): kept as multiples of the risk, so they follow the entry and
          the stop when either is dragged. Drawn only on the side the trade profits on, and only when they are numbers. */
       var Rr = Math.abs(en - sl), dirp = k === 'long' ? 1 : -1, sv = d.s || {}, se2 = this.o.series;
