@@ -184,7 +184,7 @@
     });
     return LOAD;
   }
-  var BOOST = { faq: 2.2, feature: 2.0, page: 1.5, academy: 1.1, term: 1.0, post: .65 };
+  var BOOST = { mkt: 2.6, faq: 2.2, feature: 2.0, page: 1.5, academy: 1.1, term: 1.0, post: .65 };
   function hit(hay, t) {
     var at = hay.indexOf(t);
     if (at < 0) return 0;

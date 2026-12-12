@@ -781,7 +781,7 @@
     if (key === 'ek_pro_newsal') { var nn = S.get('ek_pro_newsal', null); if (nn && typeof nn === 'object') NA = nn; }
   });
   /* ---- help and support: what each tool does, the keyboard, and where to ask */
-  var HELP = ['chart', 'draw', 'ind', 'alert', 'news', 'rep', 'bt', 'scr', 'lay', 'data', 'toman', 'cur', 'lang'];
+  var HELP = ['chart', 'draw', 'ind', 'ours', 'wl', 'alert', 'news', 'rep', 'bt', 'scr', 'lay', 'theme', 'data', 'toman', 'cur', 'lang'];
   var KEYS = [['A–Z', 'shSearch'], ['Alt + T · H · V · F · R', 'shDraw'], ['Esc', 'shEsc'], ['Delete', 'shDel'], ['Ctrl + Z · Ctrl + Y', 'shUndo'], ['Space', 'shPlay'], ['← · →', 'shStep'], ['Shift + B · Shift + S', 'shBuy']];
   function drawHelp(box) {
     box.innerHTML = '<div class="pm-ph"><b>' + esc(T('helpTab')) + '</b></div><div class="pm-help">' +

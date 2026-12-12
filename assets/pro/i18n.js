@@ -880,6 +880,27 @@ Object.assign(S.ar, {"odFixHint": "أرني كيف أصلحه", "odFixT": "ما 
   Object.assign(S.fa, { thToLight: 'حالت روشن', thToDark: 'حالت تیره' });
   Object.assign(S.ckb, { thToLight: 'دۆخی ڕووناک', thToDark: 'دۆخی تاریک' });
   Object.assign(S.ar, { thToLight: 'الوضع الفاتح', thToDark: 'الوضع الداكن' });
+  /* quick-guide entries (the help tab); the site assistant reads every ht_/h_ pair from here on each build */
+  Object.assign(S.en, {
+    ht_wl: 'Watchlists', h_wl: 'Make as many lists as you like from ☰ › New list, and give a list or a category an emoji. Add a coin with +; the chips under the list filter by colour flag or by category, and + beside them makes a new category. The dot beside a coin sets its colour or moves it to a category; right-click (or hold) a row for more.',
+    ht_theme: 'Light and dark', h_theme: 'The sun or moon button in the bottom bar switches the whole workspace between light and dark in one tap; going back to dark returns the dark theme you used last. More looks are in chart settings › Appearance.',
+    ht_ours: 'Our indicators', h_ours: 'Coin_Kurd\'s own indicators open first in the indicators window (fx). Their formulas stay private: only their finished lines and signals on closed candles reach your chart.'
+  });
+  Object.assign(S.fa, {
+    ht_wl: 'واچ‌لیست‌ها', h_wl: 'از ☰ › فهرست تازه هر چند فهرست که بخواهی بساز و به فهرست یا دسته ایموجی بده. با + ارز اضافه کن؛ دکمه‌های زیر فهرست بر اساس پرچم رنگی یا دسته فیلتر می‌کنند و + کنارشان دستهٔ تازه می‌سازد. دایرهٔ کنار هر ارز رنگش را عوض می‌کند یا آن را به یک دسته می‌برد؛ برای کارهای بیشتر روی ردیف راست‌کلیک کن (یا نگه دار).',
+    ht_theme: 'حالت روشن و تیره', h_theme: 'دکمهٔ خورشید یا ماه در نوار پایین، کل میز بازار را با یک لمس روشن یا تیره می‌کند؛ برگشت به تیره همان پوستهٔ تیره‌ای را برمی‌گرداند که آخر بار استفاده کردی. پوسته‌های بیشتر در تنظیمات نمودار › ظاهر است.',
+    ht_ours: 'اندیکاتورهای ما', h_ours: 'اندیکاتورهای خود Coin_Kurd اولین بخشی است که در پنجرهٔ اندیکاتورها (fx) باز می‌شود. فرمولشان منتشر نمی‌شود؛ فقط خط‌ها و سیگنال‌های نهایی روی کندل‌های بسته‌شده به چارت تو می‌رسد.'
+  });
+  Object.assign(S.ckb, {
+    ht_wl: 'لیستەکانی چاودێری', h_wl: 'لە ☰ › لیستی نوێ هەر چەند لیستێک بتەوێت دروست بکە و ئیمۆجی بدە بە لیست یان پۆلێک. بە + دراو زیاد بکە؛ دوگمەکانی ژێر لیستەکە بەپێی ئاڵای ڕەنگی یان پۆل فلتەر دەکەن و + ی تەنیشتیان پۆلی نوێ دروست دەکات. خاڵی تەنیشت هەر دراوێک ڕەنگەکەی دەگۆڕێت یان دەیباتە پۆلێک؛ بۆ زیاتر کلیکی ڕاست لە ڕیزەکە بکە (یان ڕایبگرە).',
+    ht_theme: 'دۆخی ڕووناک و تاریک', h_theme: 'دوگمەی خۆر یان مانگ لە شریتی خوارەوە هەموو مێزی بازاڕ بە یەک دەستلێدان ڕووناک یان تاریک دەکات؛ گەڕانەوە بۆ تاریک هەمان ڕووکاری تاریکی دواجار دەگەڕێنێتەوە.',
+    ht_ours: 'ئیندیکاتۆرەکانی ئێمە', h_ours: 'ئیندیکاتۆرەکانی خودی Coin_Kurd یەکەم بەشن کە لە پەنجەرەی ئیندیکاتۆرەکان (fx) دەکرێنەوە. فۆرمولەکانیان بڵاو ناکرێنەوە؛ تەنها هێڵ و سیگناڵە کۆتاییەکان لەسەر مۆمی داخراو دەگەنە چارتەکەت.'
+  });
+  Object.assign(S.ar, {
+    ht_wl: 'قوائم المتابعة', h_wl: 'أنشئ ما تشاء من القوائم من ☰ › قائمة جديدة، وأعطِ القائمة أو التصنيف رمزًا تعبيريًا. أضف عملة بـ +؛ الأزرار تحت القائمة تصفّي حسب العلم الملوّن أو التصنيف، و+ بجانبها تنشئ تصنيفًا جديدًا. النقطة بجانب كل عملة تغيّر لونها أو تنقلها إلى تصنيف؛ انقر بزر الفأرة الأيمن (أو اضغط مطوّلًا) على الصف للمزيد.',
+    ht_theme: 'الوضع الفاتح والداكن', h_theme: 'زر الشمس أو القمر في الشريط السفلي يحوّل مساحة العمل كلها بين الفاتح والداكن بلمسة واحدة؛ والعودة إلى الداكن تعيد آخر سمة داكنة استخدمتها.',
+    ht_ours: 'مؤشراتنا', h_ours: 'مؤشرات Coin_Kurd الخاصة هي أول ما يُفتح في نافذة المؤشرات (fx). معادلاتها لا تُنشر؛ تصل إلى رسمك فقط خطوطها وإشاراتها النهائية على الشموع المغلقة.'
+  });
   P.STR = S;
   P.tr = function (lang, key, args) {
     var s = (S[lang] && S[lang][key] != null) ? S[lang][key] : (S.en[key] != null ? S.en[key] : key);

@@ -308,6 +308,37 @@ def faq():
     return kb + old
 
 
+# ------------------------------------------------------------------ /market's own quick guide, read from the page's code
+MARKET_Q = {
+    "wl": ["واچ لیست", "واچلیست", "دیده بان", "لیست ارز", "دسته بندی", "ایموجی", "watchlist", "watch list", "category", "emoji"],
+    "theme": ["حالت روشن", "حالت تیره", "دارک", "لایت", "تم", "پوسته", "dark mode", "light mode", "theme"],
+    "ours": ["اندیکاتورهای ما", "اندیکاتور اختصاصی", "اندیکاتور خصوصی", "our indicators", "private indicators"],
+}
+
+
+def from_market_help():
+    """every entry of the /market help tab (ht_/h_ strings in assets/pro/i18n.js, in the order of HELP in panels.js).
+    Read from the page's own files on every build, so a feature written into the help tab is known here with no second edit."""
+    import subprocess
+    base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    js = ("global.window={};require(process.argv[1]);const S=window.PRO.STR,o={};"
+          "for(const l of ['fa','ckb','en'])for(const k in S[l])if(/^h_|^ht_/.test(k))(o[k]=o[k]||{})[l]=S[l][k];"
+          "process.stdout.write(JSON.stringify(o))")
+    raw = subprocess.run(["node", "-e", js, os.path.join(base, "assets/pro/i18n.js")], capture_output=True, text=True, timeout=60, check=True).stdout
+    S = json.loads(raw)
+    src = open(os.path.join(base, "assets/pro/panels.js"), encoding="utf-8").read()
+    m = re.search(r"var HELP = \[([^\]]*)\]", src)
+    keys = re.findall(r"'([a-z0-9]+)'", m.group(1)) if m else []
+    out = []
+    for k in keys:
+        t, a = S.get("ht_" + k), S.get("h_" + k)
+        if not t or not a:
+            continue
+        q = [x for x in (t.get("fa"), t.get("ckb"), t.get("en")) if x] + MARKET_Q.get(k, [])
+        out.append({"q": q, "t": tri(t), "a": tri(a), "u": "/market/", "g": "mkt"})
+    return out
+
+
 # ------------------------------------------------------------------ live answers
 def live():
     """patterns the widget answers from the site's own live JSON files"""
@@ -340,7 +371,13 @@ def main():
     except Exception as ex:  # noqa: BLE001
         print(f"  features failed: {ex}")
         feats = []
-    out = {"updated_at": R.iso(R.now()), "admin": TG_ADMIN, "docs": docs, "faq": faq() + feats, "live": live(),
+    try:
+        mk = from_market_help()
+        print(f"  market help: {len(mk)}")
+    except Exception as ex:  # noqa: BLE001
+        print(f"  market help failed: {ex}")
+        mk = []
+    out = {"updated_at": R.iso(R.now()), "admin": TG_ADMIN, "docs": docs, "faq": faq() + feats + mk, "live": live(),
            "syn": KB.SYNONYMS, "bot": KB.BOT}
     R.save("assistant.json", out)
     size = os.path.getsize(os.path.join(R.D, "assistant.json"))
