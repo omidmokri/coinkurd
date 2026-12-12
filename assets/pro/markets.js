@@ -44,6 +44,8 @@
     ['GERAM24', 'geram24', 'gold', 'i:gold24', 10, 0, N('طلای ۲۴ عیار (گرم)', 'زێڕی ٢٤ (گرام)', 'ذهب عيار 24 (غرام)', '24k gold (gram)')],
     ['MESGHAL', 'mesghal', 'gold', 'i:mesghal', 10, 0, N('مثقال طلا', 'مسقاڵی زێڕ', 'مثقال الذهب', 'Gold mesghal')],
     ['ABSHODE', 'gold_futures', 'gold', 'i:abshode', 10, 0, N('آبشده نقدی', 'زێڕی تواوە (نەختینە)', 'الذهب المصهور (نقدي)', 'Melted gold (cash)')],
+    ['ABSHODE2', 'gold_melted_transfer', 'gold', 'i:abshode', 10, 0, N('آبشده نقدی ۲ (شنبه‌ای)', 'زێڕی تواوە ٢ (شەممە)', 'الذهب المصهور 2 (السبت)', 'Melted gold 2 (Saturday)')],
+    ['GOLD17', 'gold_17', 'gold', 'i:mesghal', 10, 0, N('آبشده جهانی (مثقال به عیار جهانی)', 'زێڕی تواوەی جیهانی (مسقاڵ)', 'الذهب المصهور العالمي (مثقال)', 'World-price melted gold (mesghal)')],
     ['ONS', 'ons', 'gold', 'i:ons', 1, 0, N('انس طلا (دلار)', 'ئۆنسی زێڕ (دۆلار)', 'أونصة الذهب (دولار)', 'Gold ounce (USD)')],
     ['SEKEE', 'sekee', 'coin', 'i:sekee', 10, 0, N('سکه امامی', 'سکەی ئیمامی', 'الجنيه الذهبي الإمامي', 'Emami gold coin')],
     ['SEKEB', 'sekeb', 'coin', 'i:sekeb', 10, 0, N('سکه بهار آزادی', 'سکەی بەهاری ئازادی', 'جنيه بهار آزادي', 'Bahar Azadi coin')],
@@ -53,9 +55,11 @@
     ['BUBBLE', 'coin_blubber', 'coin', 'i:bubble', 10, 0, N('حباب سکه امامی', 'حەبابی سکەی ئیمامی', 'فقاعة الجنيه الإمامي', 'Emami coin bubble')],
     ['SILVER', 'silver', 'silver', 'i:silver', 1, 0, N('انس نقره (دلار)', 'ئۆنسی زیو (دۆلار)', 'أونصة الفضة (دولار)', 'Silver ounce (USD)')],
     ['SILVER999', 'silver_999', 'silver', 'i:silver999', 10, 0, N('نقره ۹۹۹ (گرم)', 'زیوی ٩٩٩ (گرام)', 'فضة 999 (غرام)', 'Silver 999 (gram)')],
+    ['SILVER925', 'silver_925', 'silver', 'i:silver999', 10, 0, N('نقره ۹۲۵ (گرم)', 'زیوی ٩٢٥ (گرام)', 'فضة 925 (غرام)', 'Silver 925 (gram)')],
+    ['SILVERG', 'silver', 'silver', 'i:silver', 31.1035, 0, N('گرم نقره جهانی (دلار)', 'گرامی زیوی جیهانی (دۆلار)', 'غرام الفضة العالمي (دولار)', 'Silver per gram, world (USD)'), 'USD'],
     ['USDT', 'crypto-tether-irr', 'crypto', 'c:USDT', 10, 1, N('تتر (تومان)', 'تەتەر (تمەن)', 'تيثر (تومان)', 'Tether (toman)')]
   ];
-  var IR = {}; CAT.forEach(function (r) { IR[r[0]] = { key: r[0], g: r[1], grp: r[2], icon: r[3], div: r[4], daily: !!r[5], n: r[6] }; });
+  var IR = {}; CAT.forEach(function (r) { IR[r[0]] = { key: r[0], g: r[1], grp: r[2], icon: r[3], div: r[4], daily: !!r[5], n: r[6], q: r[7] }; });
   var TMN = N('تومان', 'تمەن', 'تومان', 'IRT');
 
   P.SYM_RE = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1|_BS|_PERP)?|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6}|GM_[A-Z][A-Z0-9]{1,5}|(?:RT|SP)_[A-Z0-9]{1,12}(?:_[A-Z0-9]{1,12})?__[A-Z0-9]{1,12}(?:_[A-Z0-9]{1,12})?)$/;
@@ -118,7 +122,7 @@
     sym = String(sym || '');
     if (sym.indexOf('IR_') === 0) {
       var c = IR[sym.slice(3)]; if (!c) return null;
-      return { sym: sym, kind: 'ir', base: c.key, quote: c.div === 1 ? 'USD' : 'IRT', name: c.n, logo: iconUrl(c.icon), coin: c.icon[0] === 'c' ? c.icon.slice(2) : null,
+      return { sym: sym, kind: 'ir', base: c.key, quote: c.q || (c.div === 1 ? 'USD' : 'IRT'), name: c.n, logo: iconUrl(c.icon), coin: c.icon[0] === 'c' ? c.icon.slice(2) : null,
         src: 'tgju', minSec: c.daily ? 86400 : 300, grade: c.g, div: c.div, grp: c.grp };
     }
     if (sym.indexOf('GM_') === 0) { var gk = sym.slice(3), gm = GM[gk]; if (!gm) return null; return { sym: sym, kind: 'gm', base: gk, quote: 'USD', unit: gm[1] === 'crypto' ? (/D$/.test(gk) ? '%' : 'B$') : gm[1] === 'cidx' ? 'pts' : '', name: gm[0], logo: gmLogo(gm), coin: null, src: 'site', minSec: gm[1] === 'crypto' ? 3600 : 86400, grp: gm[1], dom: gm[1] === 'crypto' }; }
