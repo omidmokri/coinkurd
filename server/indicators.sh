@@ -5,12 +5,12 @@
 # What it does:
 #   1. checks the key with the vault
 #   2. fetches the runner files (checked by checksum) and sizes the work to this server's cores, memory and disk
-#   3. starts the runner (headless browser on the vault's runner page, server mode) and a small HTTPS front door
-#      that serves finished results read-only to entekhab.net
+#   3. starts the runner (headless browser on the vault's runner page, server mode), the ODM helper for /market and a
+#      small HTTPS front door that serves finished results read-only to entekhab.net
 #   4. gives the trade bot the EntekhabSignals strategy (paper money only; dry_run must stay true)
 # Indicator code stays in the vault; nothing here stores it. Real-money trading stays Omid's own decision.
 set -Eeuo pipefail
-COMMIT="02fc39182ec91e02ca77bf94916aee6deb6aeb11"
+COMMIT="621994a110859eb55502282a92ccff95f855676e"
 VAULT_URL="https://entekhab-vault.omid-mokri.workers.dev"
 KEY=/etc/entekhab/runner-key.pem
 DIR=/opt/entekhab/indicators
@@ -51,11 +51,12 @@ mkdir -p "$DIR"; cd "$DIR"
 get() { curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/indicators/$1" -o "$1.new"; echo "$2  $1.new" | sha256sum -c --quiet || die "$1 did not match its checksum"; mv "$1.new" "$1"; }
 get runner.mjs f7cb47348410893b0fa656b918080b0da0ffd07fa32a2c7502342a50acb57a77
 get markets.mjs feaeb675a8883d7bedcbe5e6cec1dfca5ddfa8289b63df1fec53bebaa422420a
-get corefix.mjs 91bfe1fd1a79322f3e6fa9f6563ada336a9a80d76821f861116144ea15af68bb
+get corefix.mjs ac36d78828b81334246771c731398b7989a8fc7ed74ba59566c5382b949b87bf
 get Dockerfile 1aa8853a5334451558f5b360777ad72f9cd4c868ccbf27c9c8a67e72acfac3ec
-get docker-compose.yml 127d564d960f99535c34bd9ecf96eb054e96d1cebc2b1c2a904339c64fd821a9
-get Caddyfile 9786466d6461d8c07f52ccea348969d06d203a44a2fec3b88a5fb0e9466ce3ad
+get docker-compose.yml 22ca8625d1835be2ce4fef6f33b016e28c145950b373c940f2eff14c43f1f34d
+get Caddyfile 530bff4081875af1ff8e8e5fbe11c681249c1d4a01fbe7b1243d59429e4ab941
 get EntekhabSignals.py fbe3ab489c2083b83e79dcc9c6332dbaa6f952bc0f24f13754ed4ec66b0415aa
+get odm.mjs e10c6ebfe58480d9c9c4d8b15cbd8314fe99c699c9cd921da40223e135b3393c
 mkdir -p sites /var/log/entekhab-caddy; chmod 700 /var/log/entekhab-caddy
 IP=$(ip -4 route get 1.1.1.1 | awk '{for(i=1;i<NF;i++) if($i=="src") print $(i+1)}')
 [ -n "$IP" ] || die "could not find this server's public address"
@@ -81,6 +82,10 @@ H=""
 for _ in $(seq 1 36); do H=$(curl -fs -m 10 "https://$SITE_HOST/v1/health" || true); [ -n "$H" ] && break; sleep 5; done
 [ -n "$H" ] || { docker logs --tail 15 entekhab-indicators-web; die "the HTTPS address https://$SITE_HOST does not answer yet"; }
 ok "HTTPS front door answers: https://$SITE_HOST/v1/health"
+O=""
+for _ in $(seq 1 12); do O=$(curl -fs -m 10 "https://$SITE_HOST/odm/health" || true); [ -n "$O" ] && break; sleep 5; done
+[ -n "$O" ] || { docker logs --tail 15 entekhab-odm; die "the ODM helper https://$SITE_HOST/odm/health does not answer"; }
+ok "ODM helper for /market answers on this server (Cloudflare's entekhab-odm is no longer needed)"
 
 say "5/5 trade bot «انتخاب»: indicators strategy, paper money"
 if [ -d "$BOT" ]; then
