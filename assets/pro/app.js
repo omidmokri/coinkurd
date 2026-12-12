@@ -1311,7 +1311,7 @@
   var PENDK = { err: 'oursFail', none: 'oursNoScene', calc: 'oursCalc' };   /* «our» indicator without a picture yet: what the legend says */
   Cell.prototype.legendInds = function (idx) {
     var box = this.legInds; if (!box) return;
-    var self = this, html = '', VALS = [], SIG = [];
+    var self = this, html = '', VALS = [], SIG = [], VU = {}, PG = {}, nM = 0;
     this.cfg.inds.forEach(function (x, j) {
       var D = I.DEF[x.id], rec = self.series[x.u], v = self.lastVals && self.lastVals[x.u];
       var slOn = function (k, g) { var v = x.st && x.st[k]; return v === 1 || (v !== 0 && !!g); }, name = statusName(x, slOn('si', st.look.iInp)), vals = '';
@@ -1323,27 +1323,33 @@
         else vals = rec.keys.map(function (k, q) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val) || (D.sparse && D.sparse[k])) return ''; var PQ = D.tvb ? plotSt(x, D, q) : null; if (PQ && PQ.h) return ''; var col = PQ && D.plots[q][1] !== 'hist' ? PQ.c : D.plots[q][2] || '#9ca3af'; return '<b style="color:' + col + '">' + (x.id === 'vol' && k === 'vol' ? P.fmtV(val) : Math.abs(val) >= 1000 || D.pane !== true ? self.fmt(val) : val.toFixed(2)) + '</b>'; }).join(' ');
       }
       if (!slOn('sv', st.look.iVals) && !(rec && rec.pend && !rec.pine && !x.off)) vals = ''; if (!st.look.iTitle) name = '';   /* «not ready yet» shows even with values off */
-      VALS.push(vals); SIG.push(x.u + '|' + (x.off ? 1 : 0) + '|' + name);
-      html += '<div class="pm-li' + (x.off ? ' off' : '') + '" data-u="' + esc(x.u) + '"><span class="pm-ln">' + esc(name) + '</span> <span class="pm-lvv">' + vals + '</span>' +
+      /* an indicator drawn in its own pane (RSI, MACD, «our» oscillators): its row sits at the top of that pane, as in TradingView */
+      var pk = rec && !x.off && rec.pane > 0 ? rec.pane : 0;
+      VALS.push(vals); VU[x.u] = vals; SIG.push(x.u + '|' + (x.off ? 1 : 0) + '|' + name + '|' + pk);
+      var row = '<div class="pm-li' + (x.off ? ' off' : '') + '" data-u="' + esc(x.u) + '"><span class="pm-ln">' + esc(name) + '</span> <span class="pm-lvv">' + vals + '</span>' +
         '<span class="pm-lact"><button type="button" class="pm-ib" data-a="eye" title="' + esc(T(x.off ? 'show' : 'hide')) + '" aria-label="' + esc(T(x.off ? 'show' : 'hide') + ' · ' + name) + '">' + ic(x.off ? 'eyeoff' : 'eye') + '</button>' +
         (D ? '<button type="button" class="pm-ib" data-a="set" title="' + esc(T('settings')) + '" aria-label="' + esc(T('settings') + ' · ' + name) + '">' + ic('gear') + '</button>' : '') +
         '<button type="button" class="pm-ib" data-a="del" title="' + esc(T('remove')) + '" aria-label="' + esc(T('remove') + ' · ' + name) + '">' + ic('x') + '</button></span></div>';
+      if (pk) (PG[pk] = PG[pk] || []).push(row); else { html += row; nM++; }
     });
     /* on a phone there is no hover to reveal these buttons, so they always show (mshell.css); the rows can fold away
        behind one small button so they never sit on the candles, as in TradingView's app */
-    var nI = this.cfg.inds.length;
+    var nI = nM;
     if (de.classList.contains('pm-mob') && nI) html = '<button type="button" class="pm-ib pm-lcol' + (this.lindsFold ? ' fold' : '') + '" data-a="fold" aria-expanded="' + !this.lindsFold + '" title="' + esc(T(this.lindsFold ? 'show' : 'hide')) + '" aria-label="' + esc(T(this.lindsFold ? 'show' : 'hide') + ' · ' + T('indicators')) + '">' + ic('chev') + (this.lindsFold ? '<span>' + nI + '</span>' : '') + '</button>' + (this.lindsFold ? '' : html);
     /* the rows are rebuilt only when the list itself changes. A price tick or a move of the crosshair changes the
        numbers alone, so the eye, gear and × stay under the pointer and a click on them always lands */
     var sig = LANG + '#' + (de.classList.contains('pm-mob') ? 'm' : 'd') + (this.lindsFold ? 'f' : '') + '#' + SIG.join('~');
     if (box._sig === sig && !(de.classList.contains('pm-mob') && this.lindsFold)) {
-      var vv = $$('.pm-li > .pm-lvv', box);
-      if (vv.length === VALS.length) { vv.forEach(function (e, q) { if (e._v !== VALS[q]) { e._v = VALS[q]; e.innerHTML = VALS[q]; } }); return; }
+      var rows = $$('.pm-li', box).concat(this._plg ? $$('.pm-li', this._plg) : []);
+      if (rows.length === VALS.length) { rows.forEach(function (r) { var e = r.querySelector('.pm-lvv'), q = VU[r.getAttribute('data-u')]; if (e && q != null && e._v !== q) { e._v = q; e.innerHTML = q; } }); this.plgPos(); return; }
     }
     box._sig = sig;
     box.innerHTML = html;
+    var plg = this._plg; if (!plg) { plg = this._plg = h('<div class="pm-plg"></div>'); this.el.appendChild(plg); }
+    plg.innerHTML = Object.keys(PG).map(function (k) { return '<div class="pm-linds pm-plk" data-k="' + k + '">' + PG[k].join('') + '</div>'; }).join('');
+    this.plgPos();
     var fb = $('.pm-lcol', box); if (fb) fb.onclick = function (e) { e.stopPropagation(); self.lindsFold = !self.lindsFold; self.legendInds(); };
-    $$('.pm-li', box).forEach(function (row) {
+    $$('.pm-li', box).concat($$('.pm-li', plg)).forEach(function (row) {
       var u = row.getAttribute('data-u'), x = self.cfg.inds.filter(function (z) { return z.u === u; })[0]; if (!x) return;
       $$('button', row).forEach(function (b) {
         b.onclick = function (e) {
@@ -1353,6 +1359,17 @@
           if (a === 'set') { if (I.DEF[x.id] && I.DEF[x.id].ours && self.series[x.u] && self.series[x.u].pine && P.Pine.settings) P.Pine.settings(self, x, self.series[x.u]); else indSettings(self, x); }
         };
       });
+    });
+  };
+  /* place each pane's indicator rows at the top-left of that pane; called after a rebuild and whenever the panes move */
+  Cell.prototype.plgPos = function () {
+    var plg = this._plg; if (!plg || !this.chart) return;
+    var ps = this.chart.panes(), cr = this.el.getBoundingClientRect(), leg = $('.pm-leg', this.el), lx = leg ? leg.offsetLeft : 6;
+    if (leg) { plg.classList.toggle('pm-lbg', leg.classList.contains('pm-lbg')); plg.style.setProperty('--pm-lbga', leg.style.getPropertyValue('--pm-lbga') || '.5'); }
+    $$('.pm-plk', plg).forEach(function (d) {
+      var pn = ps[+d.getAttribute('data-k')], he = pn && pn.getHTMLElement && pn.getHTMLElement(), r = he && he.getBoundingClientRect();
+      if (!r || r.height < 18) { d.style.display = 'none'; return; }
+      d.style.display = ''; d.style.top = Math.round(r.top - cr.top + 3) + 'px'; d.style.left = lx + 'px'; d.style.maxHeight = Math.max(18, Math.round(r.height - 6)) + 'px';
     });
   };
   Cell.prototype.liveBox = function () {
@@ -2975,6 +2992,7 @@
   };
   Cell.prototype.paneUpd = function () {
     var L = st.look, self = this, box = this._pbx, ps = this.chart.panes();
+    this.plgPos();
     if (L.paneb === 'hidden' || ps.length < 2) { if (box) { box.innerHTML = ''; box._h = ''; } return; }
     if (!box) { box = this._pbx = h('<div class="pm-pbx"></div>'); this.el.appendChild(box); }
     box.className = 'pm-pbx pm-v-' + L.paneb;

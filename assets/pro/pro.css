@@ -1247,7 +1247,7 @@ html.pm-mob .pm-cell .pm-v-hover{opacity:1;pointer-events:auto}
 .pm-bsb button b{font-size:12.5px;font-weight:700}.pm-bsb button small{font-size:10.5px;opacity:.9}
 .pm-bsb .pm-bss{background:#f23645;border-radius:6px 0 0 6px}.pm-bsb .pm-bsbb{background:#2962ff;border-radius:0 6px 6px 0}
 .pm-bssp{display:flex;align-items:center;padding:0 5px;background:#1b1b1f;color:#b8b8b2;font-size:10.5px;min-width:6px}
-.pm-leg.pm-lbg .pm-l1,.pm-leg.pm-lbg .pm-li{background:color-mix(in srgb,var(--pm-bg,#000) calc(var(--pm-lbga,.5)*100%),transparent);border-radius:4px;width:max-content;max-width:100%}
+.pm-leg.pm-lbg .pm-l1,.pm-leg.pm-lbg .pm-li,.pm-plg.pm-lbg .pm-li{background:color-mix(in srgb,var(--pm-bg,#000) calc(var(--pm-lbga,.5)*100%),transparent);border-radius:4px;width:max-content;max-width:100%}
 .pm-lday{opacity:.9}
 .pm-toast .pm-tx{min-width:28px}
 /* 2026-12-12 indicator settings as TradingView's: Inputs, Style, Visibility, then Defaults · Cancel · Ok */
@@ -1273,3 +1273,6 @@ html.pm-mob .pm-cell .pm-v-hover{opacity:1;pointer-events:auto}
 #pro.pm-light .pm-wsc,#pro.pm-light .pm-cor,#pro.pm-light .pm-odtour{background:#fff;color:#20201e}
 #pro.pm-light .pm-odhud{background:rgba(255,255,255,.94);color:#20201e}
 #pro.pm-light .pm-emb{border-color:rgba(0,0,0,.16)}
+
+.pm-plg{position:absolute;inset:0;pointer-events:none;z-index:3;font-size:12px}
+.pm-plk{position:absolute;margin:0;max-width:calc(100% - 150px);overflow:hidden}
