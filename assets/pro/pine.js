@@ -49,7 +49,7 @@
     var ch = cell.chart, D = I.DEF[x.id], pn = x.pn || {};
     var g = { cell: cell, x: x, sc: sc, pi: pi0, ts: times(sc.x), out: [], panes: {}, ps: pn.ps || {}, prec: num(pn.pr) ? pn.pr : null, nolab: !!pn.nl, hits: [], tbl: {} };
     var rec = { list: [], keys: [], def: D, x: x, pane: pi0, pine: g };
-    var overlay = sc.d.ov !== 0;
+    var overlay = sc.d.ov !== 0 && !(D && D.osc && pi0 > 0);
     function paneOf(k) {
       if (g.panes[k]) return g.panes[k];
       var a = ch.addSeries(LW.LineSeries, { color: CLEAR, lineVisible: false, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, pointMarkersVisible: false, title: '',

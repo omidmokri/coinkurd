@@ -1989,8 +1989,11 @@
         $$('[data-sub]', subs).forEach(function (b) { b.onclick = function () { sub = b.getAttribute('data-sub'); draw(); list.scrollTop = 0; }; });
         if (sub !== 'all') ids = ids.filter(function (id) { return I.COMCAT[id] === sub; });
       }
+      /* on the price first, then the oscillators (their own pane), each under its own heading whenever a list holds both */
+      var isOsc = function (id) { var D = I.DEF[id]; return !!(D && D.pane); }, ovr = ids.filter(function (id) { return !isOsc(id); }), osc = ids.filter(isOsc);
+      var split = main === 'ind' && ovr.length && osc.length; if (split) ids = ovr.concat(osc);
       var sids = (q || main === 'strat') ? SIDS.filter(function (id) { return !q || (T('sg_' + id) + ' ' + id).toLowerCase().indexOf(q) >= 0; }) : [];
-      list.innerHTML = ids.map(function (id) { return '<button type="button" class="pm-idi' + (I.DEF[id] && I.DEF[id].user ? ' pm-usr' : '') + '" data-id="' + id + '"><b>' + esc(LAYERS[id] ? T('ly_' + id) : T('in_' + id)) + '</b><small>' + esc(T('ind_' + id)) + '</small>' + ic('plus') + '</button>'; }).join('') +
+      list.innerHTML = ids.map(function (id, j) { return (split && (j === 0 || j === ovr.length) ? '<h5 class="pm-idh">' + esc(T(j ? 'cat_pane' : 'cat_over')) + ' <small>' + (j ? osc.length : ovr.length) + '</small></h5>' : '') + '<button type="button" class="pm-idi' + (I.DEF[id] && I.DEF[id].user ? ' pm-usr' : '') + '" data-id="' + id + '"><b>' + esc(LAYERS[id] ? T('ly_' + id) : T('in_' + id)) + '</b><small>' + esc(T('ind_' + id)) + '</small>' + ic('plus') + '</button>'; }).join('') +
         sids.map(function (id) { return '<button type="button" class="pm-idi" data-st="' + id + '"><b>' + esc(T('sg_' + id)) + '</b><small>' + esc(T('stratRun')) + '</small>' + ic('bt') + '</button>'; }).join('');
       if (main === 'opt' && !q) {
         var on = h('<p class="pm-p pm-mute"></p>'); on.textContent = T('optNote'); list.appendChild(on);

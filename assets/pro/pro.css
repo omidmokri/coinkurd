@@ -122,7 +122,7 @@
 .pm-lact .pm-ib{width:20px;height:20px}.pm-lact .pm-ic{width:13px;height:13px}
 .pm-li:focus-within .pm-lact{display:inline-flex}
 /* a touch screen has no hover: the eye, settings and remove buttons of a loaded indicator always show */
-@media (hover:none){.pm-lact{display:inline-flex}.pm-lact .pm-ib{width:28px;height:28px}.pm-lact .pm-ic{width:15px;height:15px}}
+@media (hover:none){.pm-li{min-height:28px}.pm-lact{display:inline-flex}.pm-lact .pm-ib{width:28px;height:28px}.pm-lact .pm-ic{width:15px;height:15px}}
 .pm-ia.off>span{opacity:.5}
 .pm-lcol{display:none}
 .pm-live{margin-top:3px;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
@@ -535,6 +535,7 @@ a.pm-idi{color:inherit;text-decoration:none}a.pm-idi b{color:#ececE6}
 .pm-idm{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .pm-mtab{border:0;background:#222226;color:#d6d6d0;border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
 .pm-mtab:hover{background:#2c2c31}.pm-mtab.on{background:#f2f2ec;color:#0b0b0c}
+#pro .pm-mtab{color:#d6d6d0}#pro .pm-mtab.on{color:#0b0b0c}
 .pm-mbody{scrollbar-width:thin;scrollbar-color:#3d3d44 transparent}
 .pm-mbody::-webkit-scrollbar{width:8px}.pm-mbody::-webkit-scrollbar-track{background:transparent}.pm-mbody::-webkit-scrollbar-thumb{background:#3d3d44;border-radius:8px;border:2px solid #131315}.pm-mbody::-webkit-scrollbar-thumb:hover{background:#f7931a}.pm-mbody::-webkit-scrollbar-button{display:none;height:0}
 .pm-gsb{width:auto;padding:0 8px;gap:5px;display:inline-flex;align-items:center;font-size:12px;color:#f2f2ec}
@@ -1178,7 +1179,8 @@ body.pm-odsheet #ask-fab{visibility:hidden}
 .pm-pfoot{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
 .pm-pfoot .pm-sp{flex:1}
 /* a script's long Inputs list stays on one line in the status line, cut with … as TradingView does */
-.pm-li{max-width:100%}
+.pm-li{max-width:100%;min-height:20px;box-sizing:border-box}
+.pm-idh{margin:10px 8px 2px;font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.02em}.pm-idh:first-child{margin-top:2px}.pm-idh small{display:inline;font-weight:400;opacity:.8;margin-inline-start:4px}
 .pm-li>.pm-ln{min-width:0;max-width:min(46vw,620px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pm-li>.pm-lvv{flex-shrink:0;white-space:nowrap}
 /* ---- Chart settings: TradingView's own Settings dialog (2026-12-12) */

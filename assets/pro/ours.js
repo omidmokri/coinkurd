@@ -15,6 +15,9 @@
   function num(x) { return typeof x === 'number' && isFinite(x); }
   function isT(t) { return Number.isInteger(t) && t > 946684800 && t < 4102444800; }
   function pid(id) { return 'our_' + id.replace(/[^a-z0-9]/g, ''); }
+  /* oscillators whose code draws on the price chart: every line they make is on an oscillator's own scale (RSI-like 0 to 100,
+     scores around 0), never near the price, so they get their own pane and sit with the oscillators, as RSI does */
+  var OSC = { 'kurdistan-roj-rsi': 1, 'kurdistani-buy-sell-strategy': 1, 'kurdistani-sentiment-technicals': 1 };
   function hide(o, k, v) { Object.defineProperty(o, k, { value: v, enumerable: false }); }   /* kept out of CSV export and loops over plots */
 
   function reg(L) {
@@ -28,7 +31,7 @@
       var en = String(x.name.en || x.id).slice(0, 60), fa = String(x.name.fa || en).slice(0, 60);
       META[id] = { id: x.id, tfs: tfs };
       I.DEF[id] = {
-        pane: x.style.pane === 'own' ? true : undefined, p: {}, ours: 1, segs: 1, barcol: x.style.bars === true ? 1 : undefined,
+        pane: x.style.pane === 'own' || OSC[x.id] ? true : undefined, osc: OSC[x.id] ? 1 : undefined, p: {}, ours: 1, segs: 1, barcol: x.style.bars === true ? 1 : undefined,
         plots: (keys.length ? keys : ['_']).map(function (k) { var l = sl[k] || {}; return [k, 'line', HEX.test(l.color || '') ? l.color : '#94a3b8', Math.min(4, Math.max(1, (l.width | 0) || 1.5))]; }),
         shapes: [{ key: '_b', below: true, color: '#34d399', text: 'Buy' }, { key: '_s', below: false, color: '#ff5a4d', text: 'Sell' }, { key: '_x', below: false, color: '#f4b400', text: 'Exit' }]
       };
