@@ -135,12 +135,12 @@
   function okScene(sc) { return sc && sc.v === 3 && Array.isArray(sc.x) && sc.x.length >= 2 && Array.isArray(sc.p) && sc.d && typeof sc.d === 'object'; }
   function ovKey(ov) { if (!ov || typeof ov !== 'object') return ''; var k = Object.keys(ov).filter(function (q) { return /^in_\d{1,3}$/.test(q); }).sort(); return k.length ? JSON.stringify(k.map(function (q) { return [q, ov[q]]; })) : ''; }
   function sceneSet(k, r) {
-    var old = SC[k]; SC[k] = r;
+    var old = SC[k]; if (r.st === 'none') r.since = old && old.since || Date.now(); SC[k] = r;
     if (!old || old.st !== r.st || (old.sc && r.sc && old.sc.a !== r.sc.a) || !!old.sc !== !!r.sc) { if (P.redrawInds) P.redrawInds(true); }
   }
   function sceneFetch(id, s, tf, ov, k) {
     var m = META[id], q = '?s=' + encodeURIComponent(s) + '&tf=' + encodeURIComponent(tf), r0 = SC[k];
-    SC[k] = { at: Date.now(), st: r0 && r0.sc ? r0.st : 'wait', sc: r0 && r0.sc, busy: 1 };
+    SC[k] = { at: Date.now(), st: r0 && r0.sc ? r0.st : r0 && r0.st === 'none' ? 'none' : 'wait', sc: r0 && r0.sc, busy: 1, since: r0 && r0.since };
     if (!ov) {
       P.getJSON(IND + 'scene/' + m.id + q, 20000).then(function (sc) {
         sceneSet(k, okScene(sc) ? { at: Date.now(), st: 'ok', sc: sc } : { at: Date.now(), st: 'none' });
@@ -168,6 +168,8 @@
     if (!r || (!r.busy && Date.now() - r.at > (r.st === 'err' ? 60e3 : ok ? 36e5 : SCT))) sceneFetch(id, s, tf, ok ? ov : null, k);
     r = SC[k];
     if (ok && r.st === 'same') return sceneOf(id, s, tf, null);
+    /* Omid's server runs a market and timeframe as soon as someone opens it: say so for the first minutes */
+    if (r.st === 'none' && IND === SRV && Date.now() - (r.since || 0) < 8 * 60e3) return { st: 'calc', at: r.at };
     return r;
   }
   I.OURS = { state: function () { return st.list; }, avail: avail, reload: function () { if (st.list === 'fail') load(); }, sceneOf: sceneOf };

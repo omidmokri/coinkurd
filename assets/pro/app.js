@@ -1292,6 +1292,7 @@
     if (tk && tk.chg != null && !this.blind) out += '<span class="pm-lday ' + (tk.chg >= 0 ? 'up' : 'dn') + '" title="' + esc(T('sDayH')) + '">' + esc(T('sDayL')) + ' ' + (tk.chg >= 0 ? '+' : '') + tk.chg.toFixed(2) + '%</span>';
     leg.innerHTML = out;
   };
+  var PENDK = { err: 'oursFail', none: 'oursNoScene', calc: 'oursCalc' };   /* «our» indicator without a picture yet: what the legend says */
   Cell.prototype.legendInds = function (idx) {
     var box = this.legInds; if (!box) return;
     var self = this, html = '', VALS = [], SIG = [];
@@ -1299,13 +1300,13 @@
       var D = I.DEF[x.id], rec = self.series[x.u], v = self.lastVals && self.lastVals[x.u];
       var slOn = function (k, g) { var v = x.st && x.st[k]; return v === 1 || (v !== 0 && !!g); }, name = statusName(x, slOn('si', st.look.iInp)), vals = '';
       if (rec && rec.pine && !x.off) { var bare = !slOn('si', st.look.iInp); name = P.Pine.title(rec, bare) || name; if (bare) name = String(name).replace(/\s*\([^()]*\)\s*$/, ''); var n0 = (self.replay ? self.replay.i + 1 : self.bars.length); vals = P.Pine.legend(rec, idx == null ? null : Math.min(idx, n0 - 1)); }
-      else if (rec && rec.pend && !x.off) vals = '<span class="pm-mute">' + esc(T(rec.pend === 'err' ? 'oursFail' : rec.pend === 'none' ? 'oursNoScene' : 'loading')) + '</span>';
+      else if (rec && rec.pend && !x.off) vals = '<span class="pm-mute">' + esc(T(PENDK[rec.pend] || 'loading')) + '</span>';
       else if (D && rec && v && !x.off) {
         var n = (self.replay ? self.replay.i + 1 : self.bars.length), i = idx == null ? n - 1 : idx;
         if (D.leg) vals = D.leg.map(function (k) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val)) return ''; var col = k === 'v' ? I.kvolRgba(v.base[i], 1) : (v.col[k] && v.col[k][i]) || '#9ca3af'; return '<b style="color:' + col + '">' + P.fmtV(val) + '</b>'; }).join(' ');
         else vals = rec.keys.map(function (k, q) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val) || (D.sparse && D.sparse[k])) return ''; var PQ = D.tvb ? plotSt(x, D, q) : null; if (PQ && PQ.h) return ''; var col = PQ && D.plots[q][1] !== 'hist' ? PQ.c : D.plots[q][2] || '#9ca3af'; return '<b style="color:' + col + '">' + (x.id === 'vol' && k === 'vol' ? P.fmtV(val) : Math.abs(val) >= 1000 || D.pane !== true ? self.fmt(val) : val.toFixed(2)) + '</b>'; }).join(' ');
       }
-      if (!slOn('sv', st.look.iVals)) vals = ''; if (!st.look.iTitle) name = '';
+      if (!slOn('sv', st.look.iVals) && !(rec && rec.pend && !rec.pine && !x.off)) vals = ''; if (!st.look.iTitle) name = '';   /* «not ready yet» shows even with values off */
       VALS.push(vals); SIG.push(x.u + '|' + (x.off ? 1 : 0) + '|' + name);
       html += '<div class="pm-li' + (x.off ? ' off' : '') + '" data-u="' + esc(x.u) + '"><span class="pm-ln">' + esc(name) + '</span> <span class="pm-lvv">' + vals + '</span>' +
         '<span class="pm-lact"><button type="button" class="pm-ib" data-a="eye" title="' + esc(T(x.off ? 'show' : 'hide')) + '" aria-label="' + esc(T(x.off ? 'show' : 'hide') + ' · ' + name) + '">' + ic(x.off ? 'eyeoff' : 'eye') + '</button>' +
