@@ -183,6 +183,10 @@ const DIAG_JS = `
     if (err.v) o.v = +err.v || 0;
     if (typeof err.lib === 'string') o.lib = err.lib.replace(/[^\\w .\\/-]/g, '').slice(0, 60);
     if (err.why) o.why = String(err.why).slice(0, 12);
+    if (typeof err.sym === 'string') o.sym = err.sym.replace(/[^A-Z0-9:._!]/g, '').slice(0, 30);
+    if (typeof err.tf === 'string') o.tf = err.tf.replace(/[^A-Za-z0-9]/g, '').slice(0, 6);
+    if (typeof err.msg === 'string' && err.kind !== 'stopped') o.msg = err.msg.replace(/[^A-Za-z0-9 ."…:,()'\\[\\]=_-]/g, '').slice(0, 160);
+    if (typeof err.line === 'number') o.line = err.line;
     r[tf] = o;
   };
   window.__diag = function (ids, tfs) {
@@ -232,6 +236,16 @@ async function routes(ctx) {
   const V = VAULT.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   await ctx.route(new RegExp('^' + V + '/runner\\.js(\\?.*)?$'), async route => {
     const r = await route.fetch(); const body = patchRunner(await r.text());
+    await route.fulfill({ response: r, body });
+  });
+  // the error notes for the check above: a runtime or name error also gets the shape of its message (Pine's own words
+  // only; every other word is blanked by msgShape, as for syntax errors)
+  await ctx.route(new RegExp('^' + V + '/runner-core\\.js(\\?.*)?$'), async route => {
+    const r = await route.fetch(); let body = await r.text();
+    for (const [a, b] of [["return { kind: 'runtime', line };", "return { kind: 'runtime', line, msg: msgShape(name + ' ' + msg) };"],
+      ["id: q && (FEAT_NS.test(q[1]) || FEAT_WORDS.has(q[1])) ? q[1] : undefined };", "id: q && (FEAT_NS.test(q[1]) || FEAT_WORDS.has(q[1])) ? q[1] : undefined, msg: msgShape(msg) };"]]) {
+      if (body.includes(a)) body = body.replace(a, b); else log('runner core changed: an error-note change did not apply');
+    }
     await route.fulfill({ response: r, body });
   });
   await ctx.route(new RegExp('^' + V + '/api/(runcfg|runfit|universe|candles|signals|pushmeta)(\\?.*)?$'), async route => {
