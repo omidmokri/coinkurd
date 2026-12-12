@@ -251,9 +251,11 @@ function patchRunner(js) {
     // a library saved with its version in the name (enhanced_ta_14) is taken first for that version
     ['  const it = items.find(x => want.includes(norm(x.name)));',
       '  const ver = String(path || \'\').split(\'/\')[2] || \'\', au = norm(String(path || \'\').split(\'/\')[0] || \'\'), aw = au ? want.map(w => au + w) : [];\n'
-      + '  const vers = L => ver ? L.flatMap(w => [w + ver, w + \'v\' + ver]) : [], pick = L => L.length ? items.find(x => L.includes(norm(x.name))) : undefined;\n'
+      + '  const vers = L => ver ? L.flatMap(w => [w + ver, w + \'v\' + ver]) : [], all = L => L.length ? items.filter(x => L.includes(norm(x.name))) : [];\n'
+      + '  // two saved with one name (ta by LucF, ta by TradingView): the one whose header names the author of the import (© LucF), read in memory only\n'
+      + '  const pick = async L => { const c = all(L); if (c.length < 2 || !au) return c[0]; for (const x of c) { try { if (norm((await codeOf(x.id)).slice(0, 800)).includes(\'©\' + au)) return x; } catch { } } return c[0]; };\n'
       + '  // the name saved with the author (LucF ta) wins over a library of another author with the same name (TradingView ta)\n'
-      + '  const it = pick(vers(aw)) || pick(aw) || pick(vers(want)) || items.find(x => want.includes(norm(x.name)));'],
+      + '  const it = (await pick(vers(aw))) || (await pick(aw)) || (await pick(vers(want))) || (await pick(want));'],
     // longer timeframes first; within a timeframe, in the order they came (the biggest markets first)
     ['inQ.add(key); units.push({ key, s, tf, send, ids, left: 0, res: {}, scn: {}, styles: {} });',
       'inQ.add(key); { const nu = { key, s, tf, send, ids, left: 0, res: {}, scn: {}, styles: {} }, v = (TFS[tf] || [0, 0])[1]; let i = units.length; while (i > 0 && (TFS[units[i - 1].tf] || [0, 0])[1] < v) i--; units.splice(i, 0, nu); }'],

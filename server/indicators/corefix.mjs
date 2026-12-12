@@ -10,7 +10,7 @@
 //   6. error notes: names of old built-ins are shown (they say what is missing, never anything of his code)
 //   7. markets TradingView names outside the exchanges: CRYPTOCAP totals and dominance, US indices and ETFs, BTC
 //      network data, MVRV, XBT, 1000SHIB-style coins and A/B ratio tickers
-export const CORE_VER = '2026-12-12c';   // a new one makes the server check the vault's failing scripts again
+export const CORE_VER = '2026-12-12d';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 1 + 2: own functions only block a rename; v5 reserved names
   ["  const ren = (s, from, to) => own.has(from) ? s : s.replace(",
@@ -57,13 +57,13 @@ export const CORE_FIXES = [
    + "  for (const n of V5_RESERVED) {\n"
    + "    if (!new RegExp('(^|[^\\\\w.])' + n + '\\\\b').test(plain)) continue;\n"
    + "    const fn = new RegExp('^\\\\s*(?:export\\\\s+|method\\\\s+)*' + n + '\\\\s*\\\\([^\\\\n]*\\\\)\\\\s*=>', 'm').test(plain);\n"
-   + "    const own = fn || new RegExp('^\\\\s*(?:(?:var|varip)\\\\s+)?(?:[A-Za-z_][\\\\w.]*(?:<[^>\\\\n]*>)?\\\\s+)?' + n + '\\\\s*(?::=|=(?!=))', 'm').test(plain)\n"
+   + "    const own = fn || new RegExp('^\\\\s*(?:(?:var|varip)\\\\s+)?(?:(?:const|simple|series|input)\\\\s+)?(?:[A-Za-z_][\\\\w.]*(?:<[^>\\\\n]*>)?(?:\\\\[\\\\])?\\\\s+)?' + n + '\\\\s*(?::=|=(?!=))', 'm').test(plain)\n"
    + "      || new RegExp('(^|[^\\\\w.])for\\\\s+' + n + '\\\\b').test(plain) || new RegExp('\\\\[[\\\\w\\\\s,]*\\\\b' + n + '\\\\b[\\\\w\\\\s,]*\\\\]\\\\s*(?::=|=(?!=))').test(plain)\n"
-   + "      || L.some((x, i) => !inT[i] && (/^\\s*(?:export\\s+|method\\s+)*\\w+\\s*\\(([^\\n]*)\\)\\s*=>/.exec(x) || [])[1] !== undefined && new RegExp('(^|[(,]\\\\s*)(?:[A-Za-z_][\\\\w.]*(?:<[^>]*>)?\\\\s+)?' + n + '\\\\s*(?:=[^,)]*)?\\\\s*(?:[,)]|$)').test(/^\\s*(?:export\\s+|method\\s+)*\\w+\\s*\\(([^\\n]*)\\)\\s*=>/.exec(x)[1] + ')'));\n"
+   + "      || L.some((x, i) => !inT[i] && (/^\\s*(?:export\\s+|method\\s+)*\\w+\\s*\\(([^\\n]*)\\)\\s*=>/.exec(x) || [])[1] !== undefined && new RegExp('(^|[(,]\\\\s*)(?:(?:const|simple|series|input)\\\\s+)?(?:[A-Za-z_][\\\\w.]*(?:<[^>]*>)?(?:\\\\[\\\\])?\\\\s+)?' + n + '\\\\s*(?:=[^,)]*)?\\\\s*(?:[,)]|$)').test(/^\\s*(?:export\\s+|method\\s+)*\\w+\\s*\\(([^\\n]*)\\)\\s*=>/.exec(x)[1] + ')'));\n"
    + "    if (!own) continue;\n"
    + "    for (let i = 0; i < L.length; i++) {\n"
    + "      if (inT[i]) continue;\n"
-   + "      L[i] = L[i].replace(new RegExp('(^|[^\\\\w.])' + n + '\\\\b(?!\\\\s*\\\\.)', 'g'), (m, p, off, all) => {\n"
+   + "      L[i] = L[i].replace(new RegExp('(^|[^\\\\w.])' + n + (n === 'text' ? '\\\\b(?!\\\\s*\\\\.)' : '\\\\b'), 'g'), (m, p, off, all) => {\n"
    + "        const after = all.slice(off + m.length), before = (i ? L.slice(Math.max(0, i - 3), i).join('\\n') + '\\n' : '') + all.slice(0, off + p.length);\n"
    + "        if (/^\\s*=(?!=)/.test(after) && /[(,]\\s*$/.test(before) && !/^\\s*(?:export\\s+|method\\s+)*\\w+\\s*\\([^\\n]*\\)\\s*=>/.test(L[i])) return m;   // a named argument, not a parameter with a default\n"
    + "        if (/^\\s*\\(/.test(after) && !fn) return m;\n"
