@@ -10,7 +10,7 @@
 //   6. error notes: names of old built-ins are shown (they say what is missing, never anything of his code)
 //   7. markets TradingView names outside the exchanges: CRYPTOCAP totals and dominance, US indices and ETFs, BTC
 //      network data, MVRV, XBT, 1000SHIB-style coins and A/B ratio tickers
-export const CORE_VER = '2026-12-12d';   // a new one makes the server check the vault's failing scripts again
+export const CORE_VER = '2026-12-12e';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 1 + 2: own functions only block a rename; v5 reserved names
   ["  const ren = (s, from, to) => own.has(from) ? s : s.replace(",
@@ -215,6 +215,48 @@ export const CORE_FIXES = [
   // words of JavaScript's own runtime messages
   ["new Set(('the a an of to in on at ",
    "new Set(('read reading properties property undefined null setting length bounds index dynamic computed member access the a an of to in on at "],
+  // a library gets the same in-memory fixes as a script (v4 names, loop types, reserved names, invisible characters),
+  // except overloads, because the script calls its functions by their own names
+  ["  s = overloads(ownReserved(loopHist(ternIdx(s))));",
+   "  s = ownReserved(loopHist(ternIdx(s))); if (!lib) s = overloads(s);"],
+  ["function fixLoopsChars(code) {", "function fixLoopsChars(code, lib) {"],
+  ["export function libPatch(src) {",
+   "function libFix(c) { if (isV4(c)) c = v4to5(c); return fixLoopsChars(c, true); }\n"
+   // the shape of a line an error points at, with >>> where the engine stopped, its indent and the line before (masked)
+   + "function maskLine(l) { return String(l || '').replace(/\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*'/g, '\"\"').replace(/\\/\\/.*$/, '').replace(/\\b\\d[\\d.]*(?:e[-+]?\\d+)?\\b/gi, '0').replace(/[A-Za-z_][\\w.]*/g, w => (FEAT_NS.test(w) || FEAT_WORDS.has(w) || OLD_NAMES.has(w) || SHAPE_KW.has(w) || METHOD_NAMES.has(w) ? w : 'x')).replace(/\\s+/g, ' '); }\n"
+   + "function shapeCol(code, line, col) {\n"
+   + "  const L = String(code || '').split('\\n'), l = String(L[line - 1] || ''), pv = line > 1 ? String(L[line - 2] || '') : '', ind = x => (/^[ \\t]*/.exec(x) || [''])[0].replace(/\\t/g, '    ').length;\n"
+   + "  const s = col > 0 ? maskLine(l.slice(0, col - 1)) + ' >>> ' + maskLine(l.slice(col - 1)) : maskLine(l);\n"
+   + "  return ('ind=' + ind(l) + '/' + ind(pv) + ' prev: ' + maskLine(pv).trim().slice(-60) + ' || ' + s.trim()).slice(0, 250);\n}\n"
+   // a name the script does not have: the library it stands in (its public path) and its masked line there
+   + "function libWhere(LIBS, n) {\n"
+   + "  for (const [p, c] of LIBS) { const ln = lineOfName(c, n); if (ln) return ' inlib=' + p + ' ' + roleOf(c, n, ln) + ' :: ' + shapeAt(c, ln); }\n"
+   + "  return ' libs=' + LIBS.size + (/^[$_]|__/.test(n) ? ' gen=' + n.replace(/[$]/g, 'S') : '');\n}\n"
+   // a runtime message: the engine's own names in it (never a name of the script's)
+   + "function rtTokens(msg, code, LIBS) {\n"
+   + "  const o = []; for (const m of String(msg).matchAll(/['\"`(]([A-Za-z_$][\\w$.]{0,40})['\"`)]|\\b([A-Za-z_$][\\w$.]{1,40}) is not/g)) { const t = m[1] || m[2]; if (o.length > 5) break;\n"
+   + "    const re = new RegExp('(^|[^\\\\w.$])' + t.replace(/[.$]/g, '\\\\$&') + '\\\\b'); o.push(re.test(code) ? 'own' : [...LIBS.values()].some(c => re.test(c)) ? 'libname' : 'eng:' + t.replace(/[$]/g, 'S')); }\n"
+   + "  return o.length ? 'rt ' + o.join(' ') : undefined;\n}\n"
+   + "export function libPatch(src) {"],
+  ["  if (resolver && pt.setImportResolver) pt.setImportResolver(async (path, info) => libPatch(await resolver(path, info)));",
+   "  const LIBS = new Map();\n"
+   + "  if (resolver && pt.setImportResolver) pt.setImportResolver(async (path, info) => { let c = libPatch(await resolver(path, info)); if (typeof c === 'string') { try { c = libFix(c); } catch { } LIBS.set(String(path || ''), c); } return c; });"],
+  ["(new RegExp('\\\\.' + q[1] + '\\\\b').test(code) ? ' afterdot' : ''); } } } catch { } }",
+   "(new RegExp('\\\\.' + q[1] + '\\\\b').test(code) ? ' afterdot' : '') + libWhere(LIBS, q[1]); } }\n"
+   + "      else if (/dynamic computed member access/.test(msg)) e.shape = (msg.split('not allowed')[1] || '').trim().slice(0, 200) || undefined;\n"
+   + "      else if (m) { const lm = /Failed to parse library \"([^\"]{1,160})\"/.exec(msg), src = (lm && LIBS.get(lm[1])) || code, c = / at \\d{1,5}:(\\d{1,4})/.exec(msg);\n"
+   + "        e.shape = (lm ? 'lib=' + lm[1] + ' ' : '') + shapeCol(src, +m[1], c ? +c[1] : 0); if (lm) e.feat = featuresAt(src, +m[1]); }\n"
+   + "      else if (e.method && /^(array|matrix|map)\\.\\w+$/.test(String(e.method))) { const f = String(e.method).split('.')[1], hits = [];\n"
+   + "        code.split('\\n').forEach((x, i) => { if (new RegExp('[.]' + f + '\\\\s*\\\\(').test(x.replace(/\\/\\/.*$/, ''))) hits.push(i + 1); });\n"
+   + "        e.shape = 'calls=' + hits.length + ' ' + hits.slice(0, 4).map(i => i + ':' + shapeAt(code, i).slice(0, 55)).join(' | '); }\n"
+   + "      else e.shape = rtTokens(msg, code, LIBS); } catch { } }"],
+  ["return { kind: 'syntax', line, feat: e.feat, msg: msgShape(msg) };",
+   "return { kind: 'syntax', line, feat: e.feat, msg: msgShape(msg), shape: e.shape };"],
+  ["return { kind: 'runtime', line, msg: msgShape(name + ' ' + msg) };",
+   "return { kind: 'runtime', line, msg: msgShape(name + ' ' + msg), shape: e.shape };"],
+  ["return { kind: 'unsupported', fn: String(e.method), line };",
+   "return { kind: 'unsupported', fn: String(e.method), line, msg: msgShape(msg), shape: e.shape };"],
+
 ];
 export function patchCore(body) {
   const missed = [];

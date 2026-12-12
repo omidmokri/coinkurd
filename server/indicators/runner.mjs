@@ -248,6 +248,8 @@ function patchRunner(js) {
   const P = [
     ['const POOL = 8, UNITS = 3,', `const POOL = ${HELPERS}, UNITS = ${UNITS},`],
     ['BUDGET = 60000', 'BUDGET = 1e15'],
+    // on the server many markets run at once, so one script may take longer than the vault's own 3 minutes
+    ['RUN_MS = 180e3', 'RUN_MS = 600e3'],
     // a library saved with its version in the name (enhanced_ta_14) is taken first for that version
     ['  const it = items.find(x => want.includes(norm(x.name)));',
       '  const ver = String(path || \'\').split(\'/\')[2] || \'\', au = norm(String(path || \'\').split(\'/\')[0] || \'\'), aw = au ? want.map(w => au + w) : [];\n'
@@ -286,6 +288,16 @@ async function routes(ctx) {
     }
     const fx = patchCore(body); body = fx.body;
     if (fx.missed.length) log('runner core changed:', fx.missed.length, 'engine fixes did not apply');
+    await route.fulfill({ response: r, body });
+  });
+  // the engine's own message for a member access it refuses says what kind of expression it was (node kinds and the
+  // engine's own $ names only; a name of the script is shown as own)
+  await ctx.route(new RegExp('^' + V + '/pinets\\.js(\\?.*)?$'), async route => {
+    const r = await route.fetch(); let body = await r.text();
+    const re = /case"MemberExpression":if\((\w+)\.computed\)if\(\1\.property\?\.type==="Literal"\)(\w+)\(\1\.property\.value\);else throw new (\w+)\("dynamic computed member access is not allowed"\)/;
+    const nd = (t, k) => '(' + t + '&&' + t + '.' + k + '?' + t + '.' + k + '.type+(' + t + '.' + k + '.type==="Identifier"?(/^\\$/.test(' + t + '.' + k + '.name)?":"+' + t + '.' + k + '.name.replace(/\\$/g,"S"):":own"):' + t + '.' + k + '.type==="MemberExpression"&&' + t + '.' + k + '.property&&' + t + '.' + k + '.property.type==="Identifier"?(/^(\\$|const|let|var|glb|params|_)/.test(' + t + '.' + k + '.property.name)?"."+' + t + '.' + k + '.property.name.replace(/\\$/g,"S").replace(/_[A-Za-z].*$/,"_x"):".own"):""):"-")';
+    if (re.test(body)) body = body.replace(re, (m, t, f, E) => m.slice(0, -1) + '+" obj="+' + nd(t, 'object') + '+" prop="+' + nd(t, 'property') + ')');
+    else log('engine changed: the member-access note did not apply');
     await route.fulfill({ response: r, body });
   });
   await ctx.route(new RegExp('^' + V + '/api/(runcfg|runfit|universe|candles|signals|pushmeta)(\\?.*)?$'), async route => {
