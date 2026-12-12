@@ -6,7 +6,8 @@
    them brings the stop back inside the wicks). Each fix is pressed only once, so that loop ends, and the plan
    keeps the last fix applied.
    After that the plan is settled: no fix with an apply button shows again, and neither does the apply-all button,
-   until the plan itself changes (any field, a line dragged on the chart, «از نو») or the symbol or timeframe does.
+   until the person changes the plan (any field, a line dragged on the chart, «از نو») or the symbol or timeframe changes;
+   a live price tick does not count.
    Only the assistant's own buttons are pressed, so every fix runs exactly as it does by hand. */
 (function () {
   'use strict';
@@ -46,12 +47,19 @@
     }
     return o.join('\u0001');
   }
+  /* only the person changes the plan: a live price tick that the planner shows in its fields must not bring the
+     fixes back, so the fields are compared around the person's own presses, drags and typing, not all the time */
   function isSettled() {
     if (!settled) return false;
     if (settled.k !== key()) { unsettle(); return false; }
-    var f = fields();
-    if (f && settled.f && f !== settled.f) { unsettle(); return false; }
     return true;
+  }
+  var before = null;
+  function snap(e) { if (settled && e.isTrusted && !(e.target.closest && e.target.closest('.pm-odai'))) before = fields(); }
+  function check(e) {
+    if (!settled || !e.isTrusted || before === null) return;
+    var f0 = before; before = null;
+    setTimeout(function () { if (settled && fields() !== f0) { unsettle(); later(); } }, 350);
   }
   function unsettle() { settled = null; de.classList.remove('pm-odset'); }
 
@@ -134,9 +142,18 @@
       }
     }).observe(document.body, { childList: true, subtree: true });
     /* a field changed by hand, or the chart moved to another symbol or timeframe: the plan is no longer settled */
-    document.addEventListener('input', function () { if (settled) later(); }, true);
-    document.addEventListener('change', function () { if (settled) later(); }, true);
+    function edit(e) {
+      var t = e.target;
+      if (settled && e.isTrusted && t.closest && t.closest('.pm-odm') && !t.closest('.pm-odai')) { unsettle(); later(); }
+    }
+    document.addEventListener('input', edit, true);
+    document.addEventListener('change', edit, true);
+    document.addEventListener('pointerdown', snap, true);
+    document.addEventListener('keydown', snap, true);
+    document.addEventListener('pointerup', check, true);
+    document.addEventListener('keyup', check, true);
     setInterval(function () { if (settled) sync(); }, 1500);
+    P.odallV = 4;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
 })();
