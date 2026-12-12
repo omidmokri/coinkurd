@@ -166,6 +166,39 @@ const WANT_JS = `
   startUnit({ key, s, tf, send: true, ids, left: 0, res: {}, scn: {}, styles: {}, prio: 1 });
   return 1;
 };`;
+// the scripts the vault's own check could not run: each is tried on BTC and what stopped it is noted (the kind of error
+// and the names of Pine's own functions on that line, from the engine's fixed list). Only that is kept; no code, no output.
+const DIAG_JS = `
+;(function () {
+  const NS = /^(ta|math|str|array|matrix|map|request|strategy|chart|polyline|line|label|box|table|timeframe|syminfo|barstate|color|input|ticker|session|linefill|runtime|log|plot|plotshape|plotchar|plotcandle|plotbar|plotarrow|hline|fill|bgcolor|barcolor|alertcondition|alert|indicator|library|import|type|method|varip|var|switch|while|for|if|na|nz|fixnan|time|timenow|time_close|bar_index|last_bar_index|volume|open|high|low|close|hl2|hlc3|ohlc4|hlcc4|xloc|yloc|extend|shape|location|size|position|text|font|display|format|scale|dividends|earnings|splits|currency|adjustment|backadjustment|settlement_as_close|order|alert|dayofweek|year|month|weekofyear|dayofmonth|hour|minute|second)(\\.|$)/;
+  const nm = x => (typeof x === 'string' && x.length <= 40 && (NS.test(x) || ['=>', ':=', '?:', '[]', '"text"', 'indent', '(none)'].includes(x)) ? x : (typeof x === 'string' && x ? '(name)' : undefined));
+  window.__dres = {};
+  window.__dnote = function (id, tf, err, m) {
+    const r = window.__dres[id] || (window.__dres[id] = {});
+    if (!err) { const c = (m && m.counts) || {}; r[tf] = { k: c.lines || c.signals || c.segs || c.bars || c.tables ? 'ok' : 'empty' }; return; }
+    const o = { k: String(err.kind || 'runtime').slice(0, 20) };
+    if (err.fn) o.fn = nm(String(err.fn));
+    if (Array.isArray(err.feat)) o.feat = err.feat.map(nm).filter(Boolean).slice(0, 10);
+    if (err.id) o.id = nm(String(err.id));
+    if (err.v) o.v = +err.v || 0;
+    if (typeof err.lib === 'string') o.lib = err.lib.replace(/[^\\w .\\/-]/g, '').slice(0, 60);
+    if (err.why) o.why = String(err.why).slice(0, 12);
+    r[tf] = o;
+  };
+  window.__diag = function (ids, tfs) {
+    ids = ids.filter(id => items.some(x => x.id === id)); if (!ids.length || stopped) return 0;
+    for (const tf of tfs) if (TFS[tf]) startUnit({ key: 'diag|' + tf, s: 'BTC', tf, send: false, diag: true, ids, left: 0, res: null, scn: null, styles: null, prio: 1 });
+    return ids.length;
+  };
+})();`;
+let diagAt = 0;
+async function diag() {
+  if (!page || !ORIG || diagAt) return;
+  const ids = Object.entries(ORIG.fit || {}).filter(([, f]) => f && f.k === 'fail').map(([id]) => id).filter(id => ID_RE.test(id));
+  if (!ids.length) return;
+  try { const n = await page.evaluate(([a, b]) => window.__diag ? window.__diag(a, b) : 0, [ids, ['1h', '1d']]); if (n) { diagAt = Date.now(); log('checking why', n, 'scripts did not run (BTC 1h and 1d)'); } } catch { }
+}
+
 // a site visitor opened a market and timeframe that has no result yet: run it now (at most a few at a time)
 const wantAt = new Map(); let wantWin = 0, wantN = 0;
 async function want(s, tf) {
@@ -185,11 +218,14 @@ function patchRunner(js) {
     ['inQ.add(key); units.push({ key, s, tf, send, ids, left: 0, res: {}, scn: {}, styles: {} });',
       'inQ.add(key); { const nu = { key, s, tf, send, ids, left: 0, res: {}, scn: {}, styles: {} }, v = (TFS[tf] || [0, 0])[1]; let i = units.length; while (i > 0 && (TFS[units[i - 1].tf] || [0, 0])[1] < v) i--; units.splice(i, 0, nu); }'],
     // a market and timeframe someone opened on the site jumps the queue: its runs go first
+    // a check run (see DIAG_JS) notes why a script did not run: the kind of error and Pine's own names, never the code
+    ['  const u = j.unit, ms = performance.now() - j.t0;\n',
+      '  const u = j.unit, ms = performance.now() - j.t0;\n  if (u.diag) window.__dnote(j.id, u.tf, err, m);\n'],
     ['for (const id of u.ids) { jobs.push({ rid: ++rid, id, unit: u }); u.left++; }',
       'for (const id of u.ids) { jobs[u.prio ? \'unshift\' : \'push\']({ rid: ++rid, id, unit: u }); u.left++; }'],
   ];
   for (const [a, b] of P) { if (js.includes(a)) js = js.replace(a, b); else log('runner page changed: one server-mode change did not apply (' + a.slice(0, 30) + ')'); }
-  return js + WANT_JS;
+  return js + WANT_JS + DIAG_JS;
 }
 const json = (route, status, o) => route.fulfill({ status, contentType: 'application/json; charset=utf-8', body: JSON.stringify(o) });
 async function routes(ctx) {
@@ -328,6 +364,10 @@ const api = http.createServer(async (req, res) => {
     if (req.method !== 'GET' || p[0] !== 'v1') return send(res, req, 404, { error: 'not_found' });
     if (limited(ip)) return send(res, req, 429, { error: 'slow_down' });
     if (p[1] === 'health') return send(res, req, 200, { ok: true, cores: CORES, memMB: MEM_MB, helpers: HELPERS, markets: SYMS.length, tfs: TFS, results: stat.runs, units: stat.units, cloudflareRowsToday: stat.rowsToday, picturesGB: +(scnBytes / 1073741824).toFixed(2), state: lastState }, { 'cache-control': 'no-store' });
+    if (p[1] === 'diag' && p.length === 2) {                        // why each script the vault marked as failing does not run
+      let r = {}; try { r = page ? await page.evaluate(() => window.__dres || {}) : {}; } catch { }
+      return send(res, req, 200, { at: diagAt, res: r }, { 'cache-control': 'no-store' });
+    }
     if (p[1] === 'list' && p.length === 2) { const L = await list(); return L ? send(res, req, 200, L) : proxySig(req, res, '/v1/list', ''); }
     const s = u.searchParams.get('s') || '', tf = u.searchParams.get('tf') || '';
     if (p[1] === 'sig' && p.length === 2) {                         // compact buy/sell marks of every indicator, for the trade bot
@@ -372,6 +412,7 @@ async function main() {
     try {
       if (!page || page.isClosed() || Date.now() - signedAt > RELOGIN_MS) await open();
       await look(); fails = 0;
+      if (!diagAt && Date.now() - signedAt > 90e3) await diag();
     } catch (e) {
       fails++; log('problem:', String(e && e.message || e).slice(0, 200), '- trying again');
       try { if (page && !page.isClosed()) await page.close(); } catch { }
