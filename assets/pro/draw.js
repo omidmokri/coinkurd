@@ -158,11 +158,21 @@
   };
 
   /* ---- pitchforks: Andrews (in pitch above), Schiff, modified Schiff, inside */
+  /* the pitchfork's 0.5 lines: from half way between the median's foot and each outer point, parallel to the median */
+  function forkHalf(D, O, a, b, M, W, H) {
+    var dT = M.t - O.t, dP = M.p - O.p, out = [];
+    [a, b].forEach(function (q) {
+      var s0 = { t: (M.t + q.t) / 2, p: (M.p + q.p) / 2 }, A = D.toPx(s0), B = D.toPx({ t: s0.t + dT, p: s0.p + dP });
+      if (!ok(A) || !ok(B)) return; var E = toEdge(A.x, A.y, B.x, B.y, W, H); out.push([A.x, A.y, E[0], E[1]]);
+    });
+    return out;
+  }
   function fork(D, d, g, W, H, O) {
     var a = d.pts[1], b = d.pts[2], M = { t: (a.t + b.t) / 2, p: (a.p + b.p) / 2 }, o = D.toPx(O), m = D.toPx(M), pa = D.toPx(a), pb = D.toPx(b);
     if (!ok(o) || !ok(m) || !ok(pa) || !ok(pb)) return;
     var dT = M.t - O.t, dP = M.p - O.p, u1 = D.toPx({ t: a.t + dT, p: a.p + dP }), u2 = D.toPx({ t: b.t + dT, p: b.p + dP });
     var l0 = RAY(g, o, m, 1, W, H), l1 = RAY(g, pa, u1, 1, W, H), l2 = RAY(g, pb, u2, 1, W, H); L(g, pa.x, pa.y, pb.x, pb.y);
+    forkHalf(D, O, a, b, M, W, H).forEach(function (l) { L(g, l[0], l[1], l[2], l[3], { ga: 0.75 }); });
     if (ok(D.toPx(d.pts[0])) && (O.t !== d.pts[0].t || O.p !== d.pts[0].p)) { var p0 = D.toPx(d.pts[0]); L(g, p0.x, p0.y, o.x, o.y, { d: 1, ga: 0.6 }); }
     if (l1 && l2) g.ops.unshift({ t: 'pl', p: [[l1.p[0], l1.p[1]], [l1.p[2], l1.p[3]], [l2.p[2], l2.p[3]], [l2.p[0], l2.p[1]]], fill: 0.07, nostroke: 1 });
     return l0;
@@ -717,6 +727,8 @@
       if (u1 && u1.y != null && b.y != null) seg(b, u1, 1);
       if (u2 && u2.y != null && c.y != null) seg(c, u2, 1);
       if (b.y != null && c.y != null) g.lines.push([b.x, b.y, c.x, c.y]);
+      /* TradingView draws the median and two sets of lines by default: the 0.5 set half way to the outer prongs, then 1 */
+      g.half = forkHalf(this, d.pts[0], d.pts[1], d.pts[2], M, W, H);
       if (g.lines.length >= 3) g.polys.push([[g.lines[1][0], g.lines[1][1]], [g.lines[1][2], g.lines[1][3]], [g.lines[2][2], g.lines[2][3]], [g.lines[2][0], g.lines[2][1]]]);
     }
     else if (k === 'long' || k === 'short') {
@@ -748,6 +760,7 @@
     if (g.ops) runOps(ctx, g, col, lw, s.d, s);
     g.polys.forEach(function (pl) { ctx.fillStyle = rgba(col, 0.07); ctx.beginPath(); pl.forEach(function (p, i) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.fill(); });
     g.lines.forEach(function (l) { ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); ctx.stroke(); });
+    if (g.half) { ctx.save(); ctx.globalAlpha = 0.75; g.half.forEach(function (l) { ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); ctx.stroke(); }); ctx.restore(); }
     if (g.mid) { ctx.save(); ctx.setLineDash([4, 4]); ctx.globalAlpha = 0.7; g.mid.forEach(function (l) { ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); ctx.stroke(); }); ctx.restore(); }
     if (k === 'arrow' && g.lines.length) {
       var l = g.lines[0], ang = Math.atan2(l[3] - l[1], l[2] - l[0]), hx = l[2], hy = l[3], sz = 10 + lw * 2;
@@ -953,8 +966,12 @@
       if (!this.cur) {
         this.cur = { id: uid(), k: k, pts: [pt], s: this.style(k) };
         if (k === 'long' || k === 'short') {
-          var sgn = k === 'long' ? 1 : -1, span = 24 * this.o.sec();
-          this.cur.pts = [pt, { t: pt.t + span, p: pt.p * (1 + sgn * 0.02) }, { t: pt.t + span, p: pt.p * (1 - sgn * 0.01) }];
+          /* like TradingView, the box is sized from what is on screen: about a fifth of the visible bars wide, target a tenth of the visible price range */
+          var sgn = k === 'long' ? 1 : -1, vr = this.o.chart.timeScale().getVisibleLogicalRange(), nb = vr ? Math.round((vr.to - vr.from) / 5) : 24;
+          var span = Math.max(5, Math.min(nb, 200)) * this.o.sec(), ph = this.o.el ? this.o.el.clientHeight - 28 : 0, se = this.o.series;
+          var pT = ph ? se.coordinateToPrice(ph * 0.1) : null, pB = ph ? se.coordinateToPrice(ph * 0.9) : null, dr = (pT != null && pB != null) ? Math.abs(pT - pB) * 0.12 : pt.p * 0.02;
+          if (!(dr > 0)) dr = pt.p * 0.02;
+          this.cur.pts = [pt, { t: pt.t + span, p: pt.p + sgn * dr }, { t: pt.t + span, p: pt.p - sgn * dr / 2 }];
           return this.finish();
         }
         if (need === 1) return this.finish();
