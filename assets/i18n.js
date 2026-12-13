@@ -500,8 +500,9 @@
     /* names and units only ("Binance 1h", "CoinGecko"): nothing there to translate */
     var NAMES = /^\s*(?:[A-Z][\w.&$%+-]*|\d[\d.,]*(?:[a-z]{1,3}|%)?)(?:\s+(?:[A-Z][\w.&$%+-]*|\d[\d.,]*(?:[a-z]{1,3}|%)?))*\s*$/;
     /* split first as the dictionaries keep a "a; b" phrase whole ("conflicting findings; take care"), then at "; " too
-       (the scanner's 💡 line joins its parts with it) */
-    function pieces(t) { var r = pieces1(t, SEPS1); return r != null || !/;\s/.test(t) ? r : pieces1(t, SEPS2); }
+       (the scanner's 💡 line joins its parts with it: each part whole first, then each part's own pieces) */
+    var SEPS3 = /(;\s+)/;
+    function pieces(t) { var r = pieces1(t, SEPS1); if (r != null || !/;\s/.test(t)) return r; r = pieces1(t, SEPS3); return r != null ? r : pieces1(t, SEPS2); }
     function pieces1(t, SEPS) {
       if (t.length > 300 || !SEPS.test(t)) return null;
       var ps = t.split(SEPS), out = '', any = false;
