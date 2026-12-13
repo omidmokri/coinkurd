@@ -146,7 +146,7 @@ function onTrade(M,p,q,isSell,t){if(!M.round)return;const usd=p*q;if(M===L)sweep
  if(usd>=1e5)evt(M,{k:usd>=5e5?(isSell?'hugeSell':'hugeBuy'):(isSell?'bigSell':'bigBuy'),usd,p,side:isSell?'sell':'buy'});
  else if(M===L&&show)REC.add({k:'tr',usd,p,s:isSell?1:0},t)}
 /* every liquidation counts in the 10-minute sums from the moment it arrives, round or no round; only those of $1,000 and up are fired on the field */
-function onLiq(M,side,usd,p,t,src){if(!(usd>0)||!(t>0))return;M.liqs.push({t,usd,side,src});const cut=Date.now()-6e5;while(M.liqs.length&&M.liqs[0].t<cut)M.liqs.shift();
+function onLiq(M,side,usd,p,t,src){if(!(usd>0)||!(t>0))return;M.liqs.push({t,usd,side,src});if(!M.lastLiq||t>=M.lastLiq.t)M.lastLiq={t,usd,side};const cut=Date.now()-6e5;while(M.liqs.length&&M.liqs[0].t<cut)M.liqs.shift();
  if(M===L){S.src.liq.t=Date.now();S.src.liq.names[src]=(S.src.liq.names[src]||0)+1}
  if(!M.round||usd<1000)return;
  const cas=cascadeCheck(M,side,t);evt(M,{k:side==='long'?'liqL':'liqS',usd,p,src,side,cas});if(isView(M))DIRECTOR.strike(side,usd,p,cas)}
@@ -224,14 +224,15 @@ async function liqOkx(){const c={ws:null,ok:false,ping:null};NET.liq.OKX=c;if(!N
 /* The box says «10 minutes», so it opens on the last 10 minutes. OKX keeps a record of its recent liquidation orders and gives it out
    without a key, so the sums are real from the first second (and again after the phone puts the page to sleep and wakes it), instead of
    $0 until the next liquidation happens. Binance and Bybit keep no such record; their part fills in while the page stays open. */
-async function liqSeedOkx(){const mk=MKT,M=L,since=Date.now()-6e5,got=[];let okAny=false;if(!mk.x)return;
+async function liqSeedOkx(){const mk=MKT,M=L,since=Date.now()-6e5,got=[];let okAny=false,newest=null;if(!mk.x)return;
  for(const u of [`${mk.x}-USDT`,`${mk.x}-USD`]){let after='';
   for(let pg=0;pg<6;pg++){const r=await j(`https://www.okx.com/api/v5/public/liquidation-orders?instType=SWAP&uly=${u}&state=filled&limit=100${after?'&after='+after:''}`);if(mk!==MKT||M!==L)return;if(r&&String(r.code)==='0')okAny=true;
    let oldest=Infinity,n=0;((r&&r.data)||[]).forEach(it=>{const ct=NET.okxCT&&NET.okxCT[it.instId];(it.details||[]).forEach(d=>{const t=+d.ts,px=+d.bkPx,sz=+d.sz;if(!(t>0)||!px||!sz)return;n++;if(t<oldest)oldest=t;
+    if(ct&&(!newest||t>newest.t))newest={t,usd:ct.t==='inverse'?sz*ct.v:sz*ct.v*px,side:d.posSide==='long'||(d.posSide==='net'&&d.side==='sell')?'long':'short'};
     if(!ct||t<since)return;const k=it.instId+'|'+d.ts+'|'+d.bkPx+'|'+d.sz;if(NET.okxSeen.has(k))return;NET.okxSeen.add(k);
     got.push({t,usd:ct.t==='inverse'?sz*ct.v:sz*ct.v*px,side:d.posSide==='long'||(d.posSide==='net'&&d.side==='sell')?'long':'short',src:'OKX'})})});
    if(!n||!isFinite(oldest)||oldest<since||String(oldest)===after)break;after=String(oldest)}}
- if(!okAny)return;const cut=Date.now()-6e5;M.liqs=M.liqs.concat(got).filter(x=>x.t>=cut).sort((a,c)=>a.t-c.t);M.liqSeeded=true;if(NET.okxSeen.size>6000)NET.okxSeen=new Set();if(VIEW===M)HUD.stats(M)}
+ if(!okAny)return;const cut=Date.now()-6e5;M.liqs=M.liqs.concat(got).filter(x=>x.t>=cut).sort((a,c)=>a.t-c.t);M.liqSeeded=true;if(newest&&(!M.lastLiq||newest.t>M.lastLiq.t))M.lastLiq=newest;if(NET.okxSeen.size>6000)NET.okxSeen=new Set();if(VIEW===M)HUD.stats(M)}
 function liqBybit(){const c={ws:null,ok:false,ping:null};NET.liq.Bybit=c;try{c.ws=new WebSocket('wss://stream.bybit.com/v5/public/linear')}catch(e){return}
  c.ws.onopen=()=>{c.ws.send(JSON.stringify({op:'subscribe',args:[`allLiquidation.${MKT.x}USDT`]}));c.ping=setInterval(()=>{try{c.ws&&c.ws.readyState===1&&c.ws.send(JSON.stringify({op:'ping'}))}catch(e){}},20000)};
  c.ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}if(m.op==='subscribe'&&m.success&&!c.ok){c.ok=true;liqState()}if(!m.topic||!m.topic.startsWith('allLiquidation'))return;
@@ -1363,9 +1364,11 @@ const HUD={depthT:0,ray:new THREE.Raycaster(),plane:new THREE.Plane(new THREE.Ve
   /* $0 is shown only when a feed is really listening (or OKX's record of the last 10 minutes came) and nothing was liquidated.
      A market without futures, or a network where no liquidation feed answers, says so in words instead of a false $0 */
   const lqOn=M!==L||(S.src.liq.list||[]).length>0||!!M.liqSeeded,lqSt=!names.length?'none':lqOn?'ok':Date.now()-(NET.t0||0)>15000?'off':'wait';
-  $('#lqKv').hidden=lqSt==='none'||lqSt==='off';$('#lqN').hidden=!$('#lqKv').hidden;$('#lqN').textContent=lqSt==='none'?T('noLiq'):lqSt==='off'?T('liqOff'):'';
+  /* a quiet market really has $0 in ten minutes; saying when the last one was shows the feed is alive and the zero is true */
+  const lz=M===L&&lqSt==='ok'&&ll+ls_===0&&M.lastLiq?Math.max(1,Math.round((Date.now()-M.lastLiq.t)/6e4)):0,lzTxt=lz?(lz<120?T('liqLastM').replace('{n}',lz):T('liqLastH').replace('{n}',Math.round(lz/60))):'';
+  $('#lqKv').hidden=lqSt==='none'||lqSt==='off';$('#lqN').hidden=!($('#lqKv').hidden||lzTxt);$('#lqN').textContent=lqSt==='none'?T('noLiq'):lqSt==='off'?T('liqOff'):lzTxt;
   $('#lqS').textContent=lqSt==='ok'?fmtU(ls_):'—';$('#lqL').textContent=lqSt==='ok'?fmtU(ll):'—';
-  const lqTxt=lqSt==='ok'?`<span style="color:#4ade80">${T('liqSh')} ${fmtU(ls_)}</span> · <span style="color:#f87171">${T('liqLo')} ${fmtU(ll)}</span>`:lqSt==='wait'?'…':(lqSt==='none'?T('noLiq'):T('liqOff'));$('#liqSrc').innerHTML=names.length?names.map(n=>`<span class="pill ${(S.src.liq.list||[]).includes(n)?'on':''}">${n}${S.src.liq.names[n]?' · '+S.src.liq.names[n]:''}</span>`).join(''):`<span class="pill">${T('noLiq')}</span>`;$('#scB').textContent=S.score.bulls;$('#scR').textContent=S.score.bears;
+  const lqTxt=lqSt==='ok'?`<span style="color:#4ade80">${T('liqSh')} ${fmtU(ls_)}</span> · <span style="color:#f87171">${T('liqLo')} ${fmtU(ll)}</span>`+(lzTxt?` · <span style="opacity:.75">${lzTxt}</span>`:''):lqSt==='wait'?'…':(lqSt==='none'?T('noLiq'):T('liqOff'));$('#liqSrc').innerHTML=names.length?names.map(n=>`<span class="pill ${(S.src.liq.list||[]).includes(n)?'on':''}">${n}${S.src.liq.names[n]?' · '+S.src.liq.names[n]:''}</span>`).join(''):`<span class="pill">${T('noLiq')}</span>`;$('#scB').textContent=S.score.bulls;$('#scR').textContent=S.score.bears;
   $('#mstats').innerHTML=mon(`<div class="row2"><span>🐻 ${T('bearWin')} <b>${$('#lowP').textContent}</b></span><span><b>${$('#highP').textContent}</b> ${T('bullWin')} 🐂</span></div><div class="row2"><span>${T('press')}</span><b>${ltr(Math.round(b/tot*100)+'% / '+Math.round(s/tot*100)+'%')}</b></div><div class="row2"><span>${T('intensity')}</span><b>${ltr(Math.round(S.I*100)+'% · σ '+S.sigma.toFixed(2)+'%')}</b></div><div class="row2"><span>${T('liq10')}</span><b>${lqTxt}</b></div><div class="row2"><span>${T('score')}</span><b>🐂 ${S.score.bulls} · 🐻 ${S.score.bears}</b></div><div class="row2"><span>${T('unitT')}</span><b>${M.UN?fmtU(M.UN):'—'}</b></div><div class="row2"><span>${T('stLiq')}</span><b>${(S.src.liq.list||[]).join(' + ')||'…'}</b></div>`);
   const quiet=S.I<.15&&S.sigma<.05;if(quiet){if(!this.quietT)this.quietT=Date.now();if(Date.now()-this.quietT>60000)ARMY.setRest(true)}else{this.quietT=0;ARMY.setRest(false)}},
  depth(M){const t=now();if(t-this.depthT<250)return;this.depthT=t;const cv=$('#depth'),x=cv.getContext('2d'),W=cv.width,H=cv.height,r=M.round;if(!r)return;x.clearRect(0,0,W,H);const lo=r.low-r.R*.6,hi=r.high+r.R*.6,px=p=>(p-lo)/(hi-lo)*W;
