@@ -11441,6 +11441,10 @@
 "00b60f938b",
 "Bandbreddspercentil"
 ],
+"rg_all": [
+"c7cf5a386f",
+"Hela historiken (upp till 20 000 staplar)"
+],
 "rg_bear": [
 "c2be37036c",
 "Bear trend"
@@ -11448,6 +11452,30 @@
 "rg_bull": [
 "09d381cec9",
 "Bull trend"
+],
+"rg_chart": [
+"87df402be6",
+"Diagramintervall ({n} staplar)"
+],
+"rg_custom": [
+"3e73b3f094",
+"Anpassat datumintervall"
+],
+"rg_d30": [
+"6b32985251",
+"Senaste 30 dagarna"
+],
+"rg_d365": [
+"254bcbcd14",
+"Senaste 365 dagarna"
+],
+"rg_d7": [
+"df833fe88d",
+"Senaste 7 dagarna"
+],
+"rg_d90": [
+"c328508bad",
+"Senaste 90 dagarna"
 ],
 "rg_expansion": [
 "5210fc6fc2",
@@ -12773,33 +12801,425 @@
 "ad48f34186",
 "Tjocklek"
 ],
+"st_ab": [
+"f8c92d69e1",
+"Genomsnittligt antal staplar i trades"
+],
+"st_abl": [
+"2a3306fa05",
+"Genomsnittligt antal staplar i förlusttrades"
+],
+"st_abs": [
+"a6c5f081b3",
+"Absolut"
+],
+"st_abw": [
+"a3e007559a",
+"Genomsnittligt antal staplar i vinsttrades"
+],
+"st_add": [
+"1c4e6d78fe",
+"Lägg till en strategi"
+],
+"st_all": [
+"6a72085653",
+"Alla"
+],
+"st_avg": [
+"30c3ca2653",
+"Genomsnittligt P&L"
+],
+"st_avgl": [
+"e09f31d3ab",
+"Genomsnittlig förlusttrade"
+],
+"st_avgw": [
+"ed0633e2be",
+"Genomsnittlig vinsttrade"
+],
+"st_bars": [
+"ad5fb3b608",
+"Staplar"
+],
+"st_bh": [
+"606175d593",
+"Buy & hold-kapital"
+],
+"st_bhr": [
+"3afdc01586",
+"Buy & hold-avkastning"
+],
+"st_cap": [
+"cf9d65ad63",
+"Startkapital"
+],
+"st_close": [
+"bbfa773e5a",
+"Stäng"
+],
+"st_comm": [
+"8b950d2274",
+"Betald courtage"
+],
+"st_csv": [
+"f1521bbdca",
+"Exportera trades (CSV)"
+],
+"st_ctype": [
+"25590b02d9",
+"Diagramtyp"
+],
+"st_cum": [
+"4ac64f817e",
+"Ackumulerat P&L"
+],
+"st_dd": [
+"3359ab1caa",
+"Drawdown"
+],
+"st_ddt": [
+"3359ab1caa",
+"Drawdown"
+],
+"st_dr": [
+"c65ea4ae01",
+"Datumintervall"
+],
+"st_dt": [
+"853aab7f56",
+"Datum/tid"
+],
+"st_entryL": [
+"a0ea700da2",
+"Entry long"
+],
+"st_entryS": [
+"847bb4b367",
+"Entry short"
+],
+"st_eq": [
+"0786ff3b19",
+"Kapital"
+],
 "st_err": [
 "d802d232a8",
 "Ingen data"
+],
+"st_even": [
+"4957b97e00",
+"Break-even-trades"
+],
+"st_exitL": [
+"472bdf5e80",
+"Exit long"
+],
+"st_exitS": [
+"d0ec85792d",
+"Exit short"
+],
+"st_fill": [
+"d75d91fadc",
+"Fyll order"
+],
+"st_fillv": [
+"5c13b602ac",
+"En signal vid en stapels stängning fylls vid nästa stapels öppning; stop-loss och take-profit fylls inuti stapeln, i den ordning priset nådde dem."
+],
+"st_foot": [
+"c8d93e20b2",
+"Ett test på historiska priser, kört i denna webbläsare. Ingen order skickas någonstans."
+],
+"st_gl": [
+"fb70580d42",
+"Bruttoförlust"
+],
+"st_gone": [
+"d9caff856f",
+"Denna strategi är inte längre sparad i denna webbläsare."
+],
+"st_gp": [
+"011fa1a21e",
+"Bruttovinst"
+],
+"st_inputs": [
+"bbcf64a3a2",
+"Indata"
 ],
 "st_live": [
 "b693bbe9e6",
 "Live (Binance WebSocket)"
 ],
+"st_ll": [
+"df14a73112",
+"Största förlusttrade"
+],
+"st_llp": [
+"5718abc77f",
+"Största förlusttrade i procent"
+],
 "st_load": [
 "fd3e796994",
 "Ansluter…"
+],
+"st_lst": [
+"424b7b6b31",
+"Förlusttrades"
+],
+"st_lt": [
+"23ec00d3f7",
+"Lista över trades"
+],
+"st_lw": [
+"4c886c309d",
+"Största vinsttrade"
+],
+"st_lwp": [
+"0514ede870",
+"Största vinsttrade i procent"
+],
+"st_max": [
+"ffead828e6",
+"Gör testaren högre"
+],
+"st_maxq": [
+"8f57b8648c",
+"Max antal kontrakt innehavda"
+],
+"st_mcall": [
+"19cc74b8fe",
+"Marginalanrop"
+],
+"st_mdd": [
+"6599224466",
+"Max drawdown för kapital"
+],
+"st_min": [
+"de3a1acace",
+"Dölj testaren"
+],
+"st_more": [
+"4f5c7588f4",
+"Visa mer ({n} kvar)"
+],
+"st_mru": [
+"6b4f5f9e4a",
+"Max run-up för kapital"
+],
+"st_nTrades": [
+"04f7542f05",
+"{n} stängda trades"
+],
+"st_net": [
+"76549b1dfa",
+"Nettovinst"
+],
+"st_newest": [
+"f5ec7772ca",
+"Nyast först"
+],
+"st_no": [
+"ab539f9af1",
+"Trade #"
+],
+"st_noopt": [
+"46a938fbd1",
+"Optimeraren fungerar på de inbyggda strategierna."
+],
+"st_npl": [
+"152aa9eff5",
+"Netto P&L"
+],
+"st_oldest": [
+"6a99c65c33",
+"Äldst först"
+],
+"st_open": [
+"69eb46f909",
+"Totalt öppna trades"
+],
+"st_openpl": [
+"4d035f85b4",
+"Öppet P&L"
+],
+"st_opt": [
+"c7d3c95e7f",
+"Optimera indata"
+],
+"st_os": [
+"f5dd984b6c",
+"Orderstorlek"
+],
+"st_osv": [
+"1232994d80",
+"{v}% av kapital"
+],
+"st_ov": [
+"0efc2e6be4",
+"Översikt"
+],
+"st_pctv": [
+"c4519ac7cc",
+"Procent"
+],
+"st_perf": [
+"63c9045599",
+"Resultat"
+],
+"st_plusOpen": [
+"b6548f9070",
+"+{n} öppna"
+],
+"st_pnl": [
+"db5938d075",
+"Totalt P&L"
 ],
 "st_poll": [
 "52d0ef4ee0",
 "Uppdateras varannan sekund"
 ],
+"st_pp": [
+"551ef63c31",
+"Procent vinstgivande"
+],
+"st_props": [
+"bc6c88db2f",
+"Egenskaper"
+],
+"st_pt": [
+"2f685aeb3f",
+"Vinstgivande trades"
+],
+"st_px": [
+"3e8248e32e",
+"Pris"
+],
+"st_pyr": [
+"43126e27c2",
+"Pyramidering"
+],
+"st_pyrv": [
+"5a51854813",
+"1 order (ingen ökning av position)"
+],
+"st_qcur": [
+"e070de2244",
+"Valuta"
+],
+"st_range": [
+"c65ea4ae01",
+"Datumintervall"
+],
+"st_ratio": [
+"a58c7a8789",
+"Kvoten genomsnittlig vinst / genomsnittlig förlust"
+],
+"st_recalc": [
+"3298e1d394",
+"Beräkna om"
+],
+"st_recalcv": [
+"d850a080ba",
+"Vid varje stängd stapel, och när symbol eller tidsram ändras"
+],
 "st_rep": [
 "c0f85d6679",
 "Uspelningsläge"
+],
+"st_resize": [
+"01f90cde10",
+"Dra för att ändra storlek"
+],
+"st_restore": [
+"3cbe6d6b9a",
+"Återställ"
+],
+"st_rm": [
+"b29b231e5f",
+"Ta bort strategin från diagrammet"
+],
+"st_rr": [
+"24709c6832",
+"Risk/avkastningskvoter"
+],
+"st_ru": [
+"7aa2fae26d",
+"Run-up"
+],
+"st_sOpen": [
+"cf9b77061f",
+"Öppen"
+],
+"st_set": [
+"1a32d8e848",
+"Strategiinställningar"
+],
+"st_si": [
+"09343da233",
+"Strategi-indata"
+],
+"st_sig": [
+"27bed13a88",
+"Signal"
+],
+"st_size": [
+"d0f5a2cffb",
+"Positionsstorlek"
 ],
 "st_snap": [
 "dd679a8380",
 "Webbplatssnabböversikt (fördröjd)"
 ],
+"st_sp": [
+"b76ebff49d",
+"Strategiegenskaper"
+],
+"st_symbol": [
+"3f84ef531f",
+"Symbol"
+],
+"st_symi": [
+"4c21e037fd",
+"Symbolinfo"
+],
+"st_ta": [
+"aa7667d4c2",
+"Tradeanalys"
+],
+"st_tf": [
+"85decb73d1",
+"Tidsram"
+],
 "st_tgju": [
 "8f89d3728b",
 "tgju"
+],
+"st_tick": [
+"45d34a65ab",
+"Tickstorlek"
+],
+"st_tipSharpe": [
+"531f7537d8",
+"Avkastning över svängningar, per år. Över 1 är bra."
+],
+"st_tipSortino": [
+"a8da082c88",
+"Som Sharpe, men endast nedgångar räknas som risk."
+],
+"st_trange": [
+"c02d75f4eb",
+"Handelsintervall"
+],
+"st_tt": [
+"76945e7eca",
+"Totala trades"
+],
+"st_type": [
+"3deb745651",
+"Typ"
+],
+"st_wt": [
+"7d653e6b5e",
+"Vinsttrades"
 ],
 "startHere": [
 "4b174dbee9",
@@ -14114,6 +14534,10 @@
 "slTp": [
 "41d1998bce",
 3
+],
+"st_ex": [
+"65117b69cd",
+1
 ]
 }
 }

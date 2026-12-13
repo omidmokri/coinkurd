@@ -11477,6 +11477,10 @@
 "00b60f938b",
 "Percentil šířky pásem"
 ],
+"rg_all": [
+"c7cf5a386f",
+"Celá historie (až 20 000 barů)"
+],
 "rg_bear": [
 "c2be37036c",
 "Medvědí trend"
@@ -11484,6 +11488,30 @@
 "rg_bull": [
 "09d381cec9",
 "Býčí trend"
+],
+"rg_chart": [
+"87df402be6",
+"Rozsah grafu ({n} barů)"
+],
+"rg_custom": [
+"3e73b3f094",
+"Vlastní rozsah dat"
+],
+"rg_d30": [
+"6b32985251",
+"Posledních 30 dní"
+],
+"rg_d365": [
+"254bcbcd14",
+"Posledních 365 dní"
+],
+"rg_d7": [
+"df833fe88d",
+"Posledních 7 dní"
+],
+"rg_d90": [
+"c328508bad",
+"Posledních 90 dní"
 ],
 "rg_expansion": [
 "5210fc6fc2",
@@ -12809,33 +12837,429 @@
 "ad48f34186",
 "Tloušťka"
 ],
+"st_ab": [
+"f8c92d69e1",
+"Prům. počet barů v obchodech"
+],
+"st_abl": [
+"2a3306fa05",
+"Prům. počet barů ve ztrátových obchodech"
+],
+"st_abs": [
+"a6c5f081b3",
+"Absolutní"
+],
+"st_abw": [
+"a3e007559a",
+"Prům. počet barů ve vítězných obchodech"
+],
+"st_add": [
+"1c4e6d78fe",
+"Přidat strategii"
+],
+"st_all": [
+"6a72085653",
+"Vše"
+],
+"st_avg": [
+"30c3ca2653",
+"Prům. P&L"
+],
+"st_avgl": [
+"e09f31d3ab",
+"Prům. ztrátový obchod"
+],
+"st_avgw": [
+"ed0633e2be",
+"Prům. vítězný obchod"
+],
+"st_bars": [
+"ad5fb3b608",
+"Bary"
+],
+"st_bh": [
+"606175d593",
+"Buy & hold kapitál"
+],
+"st_bhr": [
+"3afdc01586",
+"Buy & hold výnos"
+],
+"st_cap": [
+"cf9d65ad63",
+"Počáteční kapitál"
+],
+"st_close": [
+"bbfa773e5a",
+"Zavřít"
+],
+"st_comm": [
+"8b950d2274",
+"Zaplacená provize"
+],
+"st_csv": [
+"f1521bbdca",
+"Exportovat obchody (CSV)"
+],
+"st_ctype": [
+"25590b02d9",
+"Typ grafu"
+],
+"st_cum": [
+"4ac64f817e",
+"Kumulativní P&L"
+],
+"st_dd": [
+"3359ab1caa",
+"Drawdown"
+],
+"st_ddt": [
+"3359ab1caa",
+"Drawdown"
+],
+"st_dr": [
+"c65ea4ae01",
+"Rozsah dat"
+],
+"st_dt": [
+"853aab7f56",
+"Datum/Čas"
+],
+"st_entryL": [
+"a0ea700da2",
+"Vstup long"
+],
+"st_entryS": [
+"847bb4b367",
+"Vstup short"
+],
+"st_eq": [
+"0786ff3b19",
+"Kapitál"
+],
 "st_err": [
 "d802d232a8",
 "Žádná data"
+],
+"st_even": [
+"4957b97e00",
+"Obchody na nule"
+],
+"st_ex": [
+"65117b69cd",
+"Run-up & drawdown obchodů"
+],
+"st_exitL": [
+"472bdf5e80",
+"Výstup long"
+],
+"st_exitS": [
+"d0ec85792d",
+"Výstup short"
+],
+"st_fill": [
+"d75d91fadc",
+"Vyplnění příkazů"
+],
+"st_fillv": [
+"5c13b602ac",
+"Signál při uzavření baru se vyplní při otevření dalšího baru; stop-lossy a take-profity se vyplní uvnitř baru v pořadí, v jakém je cena zasáhla."
+],
+"st_foot": [
+"c8d93e20b2",
+"Test na historických cenách, spuštěný v tomto prohlížeči. Žádný příkaz není nikam odeslán."
+],
+"st_gl": [
+"fb70580d42",
+"Hrubá ztráta"
+],
+"st_gone": [
+"d9caff856f",
+"Tato strategie již není v tomto prohlížeči uložena."
+],
+"st_gp": [
+"011fa1a21e",
+"Hrubý zisk"
+],
+"st_inputs": [
+"bbcf64a3a2",
+"Vstupy"
 ],
 "st_live": [
 "b693bbe9e6",
 "Živě (Binance WebSocket)"
 ],
+"st_ll": [
+"df14a73112",
+"Největší ztrátový obchod"
+],
+"st_llp": [
+"5718abc77f",
+"Největší ztrátový obchod v procentech"
+],
 "st_load": [
 "fd3e796994",
 "Připojování…"
+],
+"st_lst": [
+"424b7b6b31",
+"Ztrátové obchody"
+],
+"st_lt": [
+"23ec00d3f7",
+"Seznam obchodů"
+],
+"st_lw": [
+"4c886c309d",
+"Největší vítězný obchod"
+],
+"st_lwp": [
+"0514ede870",
+"Největší vítězný obchod v procentech"
+],
+"st_max": [
+"ffead828e6",
+"Zvětšit tester"
+],
+"st_maxq": [
+"8f57b8648c",
+"Max. držené kontrakty"
+],
+"st_mcall": [
+"19cc74b8fe",
+"Margin calls"
+],
+"st_mdd": [
+"6599224466",
+"Max. drawdown kapitálu"
+],
+"st_min": [
+"de3a1acace",
+"Skrýt tester"
+],
+"st_more": [
+"4f5c7588f4",
+"Zobrazit více ({n} zbývá)"
+],
+"st_mru": [
+"6b4f5f9e4a",
+"Max. run-up kapitálu"
+],
+"st_nTrades": [
+"04f7542f05",
+"{n} uzavřených obchodů"
+],
+"st_net": [
+"76549b1dfa",
+"Čistý zisk"
+],
+"st_newest": [
+"f5ec7772ca",
+"Nejnovější první"
+],
+"st_no": [
+"ab539f9af1",
+"Obchod č."
+],
+"st_noopt": [
+"46a938fbd1",
+"Optimalizátor funguje na vestavěných strategiích."
+],
+"st_npl": [
+"152aa9eff5",
+"Čistý P&L"
+],
+"st_oldest": [
+"6a99c65c33",
+"Nejstarší první"
+],
+"st_open": [
+"69eb46f909",
+"Celkem otevřených obchodů"
+],
+"st_openpl": [
+"4d035f85b4",
+"Otevřený P&L"
+],
+"st_opt": [
+"c7d3c95e7f",
+"Optimalizovat vstupy"
+],
+"st_os": [
+"f5dd984b6c",
+"Velikost příkazu"
+],
+"st_osv": [
+"1232994d80",
+"{v}% kapitálu"
+],
+"st_ov": [
+"0efc2e6be4",
+"Přehled"
+],
+"st_pctv": [
+"c4519ac7cc",
+"Procentuální"
+],
+"st_perf": [
+"63c9045599",
+"Výkonnost"
+],
+"st_plusOpen": [
+"b6548f9070",
+"+{n} otevřených"
+],
+"st_pnl": [
+"db5938d075",
+"Celkový P&L"
 ],
 "st_poll": [
 "52d0ef4ee0",
 "Aktualizováno každých několik sekund"
 ],
+"st_pp": [
+"551ef63c31",
+"Procento ziskových"
+],
+"st_props": [
+"bc6c88db2f",
+"Vlastnosti"
+],
+"st_pt": [
+"2f685aeb3f",
+"Ziskové obchody"
+],
+"st_px": [
+"3e8248e32e",
+"Cena"
+],
+"st_pyr": [
+"43126e27c2",
+"Pyramidování"
+],
+"st_pyrv": [
+"5a51854813",
+"1 příkaz (nepřidávat do pozice)"
+],
+"st_qcur": [
+"e070de2244",
+"Měna"
+],
+"st_range": [
+"c65ea4ae01",
+"Rozsah dat"
+],
+"st_ratio": [
+"a58c7a8789",
+"Poměr prům. zisk / prům. ztráta"
+],
+"st_recalc": [
+"3298e1d394",
+"Přepočítat"
+],
+"st_recalcv": [
+"d850a080ba",
+"Při každém uzavřeném baru a při změně symbolu nebo časového rámce"
+],
 "st_rep": [
 "c0f85d6679",
 "Přehrávání"
+],
+"st_resize": [
+"01f90cde10",
+"Přetažením změnit velikost"
+],
+"st_restore": [
+"3cbe6d6b9a",
+"Obnovit"
+],
+"st_rm": [
+"b29b231e5f",
+"Odstranit strategii z grafu"
+],
+"st_rr": [
+"24709c6832",
+"Poměry rizika/výkonnosti"
+],
+"st_ru": [
+"7aa2fae26d",
+"Run-up"
+],
+"st_sOpen": [
+"cf9b77061f",
+"Otevřeno"
+],
+"st_set": [
+"1a32d8e848",
+"Nastavení strategie"
+],
+"st_si": [
+"09343da233",
+"Vstupy strategie"
+],
+"st_sig": [
+"27bed13a88",
+"Signál"
+],
+"st_size": [
+"d0f5a2cffb",
+"Velikost pozice"
 ],
 "st_snap": [
 "dd679a8380",
 "Snímek webu (zpožděný)"
 ],
+"st_sp": [
+"b76ebff49d",
+"Vlastnosti strategie"
+],
+"st_symbol": [
+"3f84ef531f",
+"Symbol"
+],
+"st_symi": [
+"4c21e037fd",
+"Informace o symbolu"
+],
+"st_ta": [
+"aa7667d4c2",
+"Analýza obchodů"
+],
+"st_tf": [
+"85decb73d1",
+"Časový rámec"
+],
 "st_tgju": [
 "8f89d3728b",
 "tgju"
+],
+"st_tick": [
+"45d34a65ab",
+"Velikost ticku"
+],
+"st_tipSharpe": [
+"531f7537d8",
+"Výnos vůči výkyvům za rok. Hodnota nad 1 je dobrá."
+],
+"st_tipSortino": [
+"a8da082c88",
+"Jako Sharpe, ale jako riziko se počítají pouze poklesy."
+],
+"st_trange": [
+"c02d75f4eb",
+"Obchodní rozsah"
+],
+"st_tt": [
+"76945e7eca",
+"Celkem obchodů"
+],
+"st_type": [
+"3deb745651",
+"Typ"
+],
+"st_wt": [
+"7d653e6b5e",
+"Vítězné obchody"
 ],
 "startHere": [
 "4b174dbee9",

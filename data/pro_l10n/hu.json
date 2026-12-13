@@ -11477,6 +11477,10 @@
 "00b60f938b",
 "Sávszélesség percentilis"
 ],
+"rg_all": [
+"c7cf5a386f",
+"Teljes előzmény (akár 20 000 gyertyáig)"
+],
 "rg_bear": [
 "c2be37036c",
 "Medve trend"
@@ -11484,6 +11488,30 @@
 "rg_bull": [
 "09d381cec9",
 "Bika trend"
+],
+"rg_chart": [
+"87df402be6",
+"Diagram tartomány ({n} gyertya)"
+],
+"rg_custom": [
+"3e73b3f094",
+"Egyéni dátumtartomány"
+],
+"rg_d30": [
+"6b32985251",
+"Utolsó 30 nap"
+],
+"rg_d365": [
+"254bcbcd14",
+"Utolsó 365 nap"
+],
+"rg_d7": [
+"df833fe88d",
+"Utolsó 7 nap"
+],
+"rg_d90": [
+"c328508bad",
+"Utolsó 90 nap"
 ],
 "rg_expansion": [
 "5210fc6fc2",
@@ -12809,33 +12837,429 @@
 "ad48f34186",
 "Vastagság"
 ],
+"st_ab": [
+"f8c92d69e1",
+"Átlagos gyertyaszám a trade-ekben"
+],
+"st_abl": [
+"2a3306fa05",
+"Átlagos gyertyaszám a vesztes trade-ekben"
+],
+"st_abs": [
+"a6c5f081b3",
+"Abszolút"
+],
+"st_abw": [
+"a3e007559a",
+"Átlagos gyertyaszám a nyertes trade-ekben"
+],
+"st_add": [
+"1c4e6d78fe",
+"Stratégia hozzáadása"
+],
+"st_all": [
+"6a72085653",
+"Összes"
+],
+"st_avg": [
+"30c3ca2653",
+"Átlagos P&L"
+],
+"st_avgl": [
+"e09f31d3ab",
+"Átlagos vesztes trade"
+],
+"st_avgw": [
+"ed0633e2be",
+"Átlagos nyertes trade"
+],
+"st_bars": [
+"ad5fb3b608",
+"Gyertyák"
+],
+"st_bh": [
+"606175d593",
+"Buy & hold tőke"
+],
+"st_bhr": [
+"3afdc01586",
+"Buy & hold hozam"
+],
+"st_cap": [
+"cf9d65ad63",
+"Kezdőtőke"
+],
+"st_close": [
+"bbfa773e5a",
+"Zárás"
+],
+"st_comm": [
+"8b950d2274",
+"Fizetett jutalék"
+],
+"st_csv": [
+"f1521bbdca",
+"Trade-ek exportálása (CSV)"
+],
+"st_ctype": [
+"25590b02d9",
+"Diagram típusa"
+],
+"st_cum": [
+"4ac64f817e",
+"Kumulatív P&L"
+],
+"st_dd": [
+"3359ab1caa",
+"Drawdown"
+],
+"st_ddt": [
+"3359ab1caa",
+"Drawdown"
+],
+"st_dr": [
+"c65ea4ae01",
+"Dátumtartomány"
+],
+"st_dt": [
+"853aab7f56",
+"Dátum/Idő"
+],
+"st_entryL": [
+"a0ea700da2",
+"Belépés long"
+],
+"st_entryS": [
+"847bb4b367",
+"Belépés short"
+],
+"st_eq": [
+"0786ff3b19",
+"Tőke"
+],
 "st_err": [
 "d802d232a8",
 "Nincs adat"
+],
+"st_even": [
+"4957b97e00",
+"Nullszaldós trade-ek"
+],
+"st_ex": [
+"65117b69cd",
+"Trade-ek run-up & drawdown"
+],
+"st_exitL": [
+"472bdf5e80",
+"Kilépés long"
+],
+"st_exitS": [
+"d0ec85792d",
+"Kilépés short"
+],
+"st_fill": [
+"d75d91fadc",
+"Megbízások teljesítése"
+],
+"st_fillv": [
+"5c13b602ac",
+"A jelzés a gyertya zárásakor a következő gyertya nyitásánál teljesül; a stopok és targetek a gyertyán belül teljesülnek, abban a sorrendben, ahogy az árfolyam elérte őket."
+],
+"st_foot": [
+"c8d93e20b2",
+"Teszt a múltbeli árakon, ebben a böngészőben futtatva. Nem küld megbízást sehová."
+],
+"st_gl": [
+"fb70580d42",
+"Bruttó veszteség"
+],
+"st_gone": [
+"d9caff856f",
+"Ez a stratégia már nincs elmentve ebben a böngészőben."
+],
+"st_gp": [
+"011fa1a21e",
+"Bruttó nyereség"
+],
+"st_inputs": [
+"bbcf64a3a2",
+"Beviteli adatok"
 ],
 "st_live": [
 "b693bbe9e6",
 "Élő (Binance WebSocket)"
 ],
+"st_ll": [
+"df14a73112",
+"Legnagyobb vesztes trade"
+],
+"st_llp": [
+"5718abc77f",
+"Legnagyobb vesztes trade százalékban"
+],
 "st_load": [
 "fd3e796994",
 "Kapcsolódás…"
+],
+"st_lst": [
+"424b7b6b31",
+"Vesztes trade-ek"
+],
+"st_lt": [
+"23ec00d3f7",
+"Trade-ek listája"
+],
+"st_lw": [
+"4c886c309d",
+"Legnagyobb nyertes trade"
+],
+"st_lwp": [
+"0514ede870",
+"Legnagyobb nyertes trade százalékban"
+],
+"st_max": [
+"ffead828e6",
+"Tesztelő nagyítása"
+],
+"st_maxq": [
+"8f57b8648c",
+"Max. nyitott kontraktusok"
+],
+"st_mcall": [
+"19cc74b8fe",
+"Margin calls"
+],
+"st_mdd": [
+"6599224466",
+"Max. tőke drawdown"
+],
+"st_min": [
+"de3a1acace",
+"Tesztelő elrejtése"
+],
+"st_more": [
+"4f5c7588f4",
+"Több megjelenítése ({n} maradt)"
+],
+"st_mru": [
+"6b4f5f9e4a",
+"Max. tőke run-up"
+],
+"st_nTrades": [
+"04f7542f05",
+"{n} lezárt trade"
+],
+"st_net": [
+"76549b1dfa",
+"Nettó nyereség"
+],
+"st_newest": [
+"f5ec7772ca",
+"Legújabb elöl"
+],
+"st_no": [
+"ab539f9af1",
+"Trade #"
+],
+"st_noopt": [
+"46a938fbd1",
+"Az optimalizáló a beépített stratégiákon működik."
+],
+"st_npl": [
+"152aa9eff5",
+"Nettó P&L"
+],
+"st_oldest": [
+"6a99c65c33",
+"Legrégebbi elöl"
+],
+"st_open": [
+"69eb46f909",
+"Összes nyitott trade"
+],
+"st_openpl": [
+"4d035f85b4",
+"Nyitott P&L"
+],
+"st_opt": [
+"c7d3c95e7f",
+"Beviteli adatok optimalizálása"
+],
+"st_os": [
+"f5dd984b6c",
+"Pozícióméret"
+],
+"st_osv": [
+"1232994d80",
+"A tőke {v}%-a"
+],
+"st_ov": [
+"0efc2e6be4",
+"Áttekintés"
+],
+"st_pctv": [
+"c4519ac7cc",
+"Százalék"
+],
+"st_perf": [
+"63c9045599",
+"Teljesítmény"
+],
+"st_plusOpen": [
+"b6548f9070",
+"+{n} nyitott"
+],
+"st_pnl": [
+"db5938d075",
+"Összes P&L"
 ],
 "st_poll": [
 "52d0ef4ee0",
 "Frissítve néhány másodpercenként"
 ],
+"st_pp": [
+"551ef63c31",
+"Nyereséges százalék"
+],
+"st_props": [
+"bc6c88db2f",
+"Tulajdonságok"
+],
+"st_pt": [
+"2f685aeb3f",
+"Nyereséges trade-ek"
+],
+"st_px": [
+"3e8248e32e",
+"Árfolyam"
+],
+"st_pyr": [
+"43126e27c2",
+"Piramidálás"
+],
+"st_pyrv": [
+"5a51854813",
+"1 megbízás (nincs pozícióbővítés)"
+],
+"st_qcur": [
+"e070de2244",
+"Deviza"
+],
+"st_range": [
+"c65ea4ae01",
+"Dátumtartomány"
+],
+"st_ratio": [
+"a58c7a8789",
+"Átlagos nyerő / átlagos vesztes arány"
+],
+"st_recalc": [
+"3298e1d394",
+"Újraszámítás"
+],
+"st_recalcv": [
+"d850a080ba",
+"Minden lezárt gyertyánál, valamint a szimbólum vagy időkeret változásakor"
+],
 "st_rep": [
 "c0f85d6679",
 "Lejátszás"
+],
+"st_resize": [
+"01f90cde10",
+"Húzza az átméretezéshez"
+],
+"st_restore": [
+"3cbe6d6b9a",
+"Visszaállítás"
+],
+"st_rm": [
+"b29b231e5f",
+"Stratégia eltávolítása a diagramról"
+],
+"st_rr": [
+"24709c6832",
+"Kockázat/teljesítmény arányok"
+],
+"st_ru": [
+"7aa2fae26d",
+"Run-up"
+],
+"st_sOpen": [
+"cf9b77061f",
+"Nyitott"
+],
+"st_set": [
+"1a32d8e848",
+"Stratégia beállításai"
+],
+"st_si": [
+"09343da233",
+"Stratégia beviteli adatok"
+],
+"st_sig": [
+"27bed13a88",
+"Jelzés"
+],
+"st_size": [
+"d0f5a2cffb",
+"Pozícióméret"
 ],
 "st_snap": [
 "dd679a8380",
 "Oldal pillanatképe (késleltetett)"
 ],
+"st_sp": [
+"b76ebff49d",
+"Stratégia tulajdonságai"
+],
+"st_symbol": [
+"3f84ef531f",
+"Szimbólum"
+],
+"st_symi": [
+"4c21e037fd",
+"Szimbólum információ"
+],
+"st_ta": [
+"aa7667d4c2",
+"Trade-ek elemzése"
+],
+"st_tf": [
+"85decb73d1",
+"Időkeret"
+],
 "st_tgju": [
 "8f89d3728b",
 "tgju"
+],
+"st_tick": [
+"45d34a65ab",
+"Tick méret"
+],
+"st_tipSharpe": [
+"531f7537d8",
+"Hozam az ingadozásokhoz képest, évente. 1 felett jó."
+],
+"st_tipSortino": [
+"a8da082c88",
+"Mint a Sharpe, de csak az esések számítanak kockázatnak."
+],
+"st_trange": [
+"c02d75f4eb",
+"Kereskedési tartomány"
+],
+"st_tt": [
+"76945e7eca",
+"Összes trade"
+],
+"st_type": [
+"3deb745651",
+"Típus"
+],
+"st_wt": [
+"7d653e6b5e",
+"Nyertes trade-ek"
 ],
 "startHere": [
 "4b174dbee9",
