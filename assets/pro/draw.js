@@ -20,7 +20,7 @@
     xabcd: { n: 5 }, cypher: { n: 5 }, hs: { n: 7 }, abcd: { n: 4 }, tri: { n: 4 }, drives: { n: 6 },
     ewimp: { n: 6 }, ewcor: { n: 4 }, ewtri: { n: 6 }, ewdbl: { n: 4 }, ewtrp: { n: 6 }, cyclic: { n: 2 }, tcycle: { n: 2 }, sine: { n: 2 },
     forecast: { n: 2 }, proj: { n: 3 }, avwap: { n: 1 }, vrp: { n: 2 }, prange: { n: 2 }, drange: { n: 2 },
-    hl: { n: -1 }, arrowmk: { n: 2 }, arrowup: { n: 1 }, arrowdn: { n: 1 }, rrect: { n: 3 }, path: { n: -2 }, circ: { n: 2 }, poly: { n: -2 }, tri3: { n: 3 }, arc: { n: 3 }, curve: { n: 3 }, dcurve: { n: 3 },
+    hl: { n: -1 }, arrowmk: { n: 2 }, arrowup: { n: 1 }, arrowdn: { n: 1 }, rrect: { n: 3 }, path: { n: -2 }, circ: { n: 2 }, poly: { n: -2 }, tri3: { n: 3 }, arc: { n: 3 }, curve: { n: 2 }, dcurve: { n: 2 },
     note: { n: 1 }, signpost: { n: 1 }, callout: { n: 2 }, comment: { n: 1 }, plabel: { n: 1 }, pnote: { n: 2 }, flag: { n: 1 }, emoji: { n: 1 },
     zoom: { n: 2, tmp: 1 }
   };
@@ -281,7 +281,8 @@
   GEO.tri = function (D, d, g, P, W, H) {
     zig(D, d, g, P, LAB.tri);
     if (ok(P[0]) && ok(P[2])) RAY(g, P[0], P[2], 1, W, H, { d: 1, ga: 0.8 }); if (ok(P[1]) && ok(P[3])) RAY(g, P[1], P[3], 1, W, H, { d: 1, ga: 0.8 });
-    if (P.length >= 4 && P.every(ok)) g.ops.unshift({ t: 'pl', p: P.map(function (p) { return [p.x, p.y]; }), fill: 0.1, nostroke: 1 });
+    /* as in TradingView: the two triangles A-B-C and B-C-D are shaded */
+    [[0, 1, 2], [1, 2, 3]].forEach(function (ix) { if (ix.every(function (i) { return ok(P[i]); })) g.ops.unshift({ t: 'pl', p: ix.map(function (i) { return [P[i].x, P[i].y]; }), fill: 0.12, nostroke: 1 }); });
   };
   GEO.drives = function (D, d, g, P) { zig(D, d, g, P, LAB.drives); rline(g, P, 1, 3, ratio(d, 1, 2, 2, 3)); rline(g, P, 3, 5, ratio(d, 3, 4, 4, 5)); };
   GEO.hs = function (D, d, g, P, W, H) {
@@ -1061,6 +1062,14 @@
     var d = this.cur; this.cur = null;
     if (!d) return;
     if (TOOLS[d.k].tmp) { if (this.o.zoom) this.o.zoom(d); this.setTool(null); this.o.toolDone && this.o.toolDone(); return; }
+    if ((d.k === 'curve' || d.k === 'dcurve') && d.pts.length === 2) {
+      /* like TradingView: two clicks, then the bend handle sits off the middle of the line, ready to drag */
+      var A = this.toPx(d.pts[0]), B = this.toPx(d.pts[1]);
+      if (A && B && A.y != null && B.y != null) {
+        var dx = B.x - A.x, dy = B.y - A.y, Ln = Math.hypot(dx, dy) || 1, off = Ln * 0.3, cx = (A.x + B.x) / 2 - dy / Ln * off, cy = (A.y + B.y) / 2 + dx / Ln * off;
+        var C = this.toData(cx, cy); if (C) d.pts.push({ t: C.t, p: C.p });
+      }
+    }
     if (this.o.pn) d.pn = this.o.pn;
     this.o.changed(this.o.sym(), 'add', null, d);
     if (!this.keep) this.setTool(null); else this.req();
