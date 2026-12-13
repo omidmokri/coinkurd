@@ -2052,8 +2052,9 @@
     var I = P.inst(x) || {}, k = I.kind, nm = I.name ? (typeof I.name === 'string' ? I.name : I.name[LANG] || I.name.en) : '', g = I.grp || '';
     var d = k === 'usdt' ? coinName(I.base) + ' / Tether' : k === 'xq' ? coinName(I.base) + ' / ' + coinName(I.quote) : k === 'irt' ? coinName(I.base) + ' / ' + T('toman') :
       k === 'fiat' ? coinName(I.base) + ' / ' + curName(I.quote) : k === 'bs' ? coinName(I.base) + ' / ' + curName('USD') : k === 'fx2' || k === 'fxr' ? curName(I.base) + ' / ' + curName(I.quote) :
-      k === 'perp' ? (nm || coinName(I.base)) + ' · ' + T('sk_perp') : k === 'fut' ? (nm || coinName(I.base)) + ' · ' + T('sk_fut') : nm || I.base || x;
-    var ty = k === 'perp' ? 'sk_perp' : k === 'fut' ? 'sk_fut' : k === 'fx2' || k === 'fxr' ? 'sk_fx' : k === 'ir' ? (g === 'fx' ? 'sk_cur' : 'sk_metal') :
+      k === 'perp' ? (nm || coinName(I.base)) + ' · ' + T('sk_perp') : k === 'fut' ? (nm || coinName(I.base)) + ' · ' + T('sk_fut') :
+      k === 'ir' ? (I.quote === 'USD' ? curName('USD') : T('toman')) + ' · ' + T('irFree') : nm || I.base || x;
+    var ty = k === 'perp' ? 'sk_perp' : k === 'fut' ? 'sk_fut' : k === 'fx2' || k === 'fxr' ? 'sk_fx' : k === 'ir' ? (g === 'silver' ? 'sk_silver' : g === 'gold' || g === 'coin' ? 'sk_metal' : g === 'fx' ? 'sk_cur' : 'sk_spot') :
       k === 'gm' ? (g === 'stock' ? 'sk_stock' : g === 'commodity' ? 'sk_cmd' : I.dom ? 'sk_dom' : 'sk_idx') : 'sk_spot';
     var ex = k === 'usdt' || k === 'xq' ? 'Binance' : k === 'bs' ? 'Bitstamp' : k === 'perp' ? 'Binance Futures' : k === 'fut' ? 'Bybit' : k === 'irt' ? 'Binance × tgju' :
       k === 'fiat' ? 'Binance × ' + T('refRate') : k === 'fxr' ? T('refRate') : k === 'fx2' ? (P.fx2Source ? P.fx2Source(x) : T('refRate')) : k === 'ir' ? 'tgju' : k === 'gm' ? (I.dom ? 'entekhab · CoinGecko' : 'entekhab') : I.src || '';
