@@ -1,0 +1,694 @@
+{
+ "slug": "2026-12-13-vix-term-structure-inversion-and-tail-risk-hedging-in-hawkish-re",
+ "date": "2026-12-13",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-13T09:24:32+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "VIX",
+  "SPX",
+  "US10Y",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 7066.17,
+   "chg_1d": 0.28,
+   "chg_1w": -3.16,
+   "chg_1m": -7.26,
+   "chg_1y": 2.61,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 105.51,
+   "chg_1d": -0.15,
+   "chg_1w": 0.58,
+   "chg_1m": 2.53,
+   "chg_1y": 6.8,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 23.25,
+   "chg_1d": -11.36,
+   "chg_1w": 7.29,
+   "chg_1m": 24.33,
+   "chg_1y": 40.91,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-11",
+   "close": 4.883,
+   "chg_1d": -0.93,
+   "chg_1w": -2.77,
+   "chg_1m": -2.3,
+   "chg_1y": 17.27,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-10",
+   "close": 4.93,
+   "chg_1m": 0.05,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6,
+     7,
+     8
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     1,
+     6
+    ],
+    [],
+    [
+     1
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "100000 × 2 ÷ 100",
+      "result": "2000",
+      "given": {
+       "hypothetical portfolio size (USD)": 100000.0,
+       "annual hedging budget (%)": 2.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "7066.17 × (1 - 10 ÷ 100)",
+      "result": "6359.553",
+      "given": {
+       "target downside protection (%)": 10.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "23.25 ÷ 100",
+      "result": "0.2325",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "VIX Term Structure Inversion and Tail Risk Hedging in Hawkish Regimes",
+   "dek": "Learn how implied volatility shifts signal liquidity contraction and master quantitative tail-risk hedging strategies when central bank monetary tightening resumes.",
+   "sections": [
+    {
+     "h": "Current Market Context: Equity 'Buyers Strike' and Hawkish Fed Odds",
+     "t": [
+      "Equity markets have experienced downward pressure characterized by a buyers strike, where only 29 S&P 500 stocks advanced during a selloff session. The benchmark S&P 500 index stands at 7066.17 points, recording a monthly contraction of 7.26%.",
+      "Central bank interest rate policy expectations have adjusted toward tighter monetary conditions as inflation concerns re-emerge. The Federal Open Market Committee voted unanimously to raise its key interest rate target range to 4%-4.25%, marking the second quarter-point increase since September. Chicago Federal Reserve President Austan Goolsbee highlighted that inflation progress has stalled and is worsening in services and items tied to artificial intelligence expansion, while Fed Governor Christopher Waller advocated for heightened vigilance and additional rate hikes.",
+      "Cross-asset volatility metrics illustrate demand for portfolio risk mitigation. The VIX volatility index stands at 23.25 points, reflecting a 24.33% advance over one month. In options markets, an options trader placed a low-probability bet anticipating a potential record high in the VIX by February. Concurrently, the US dollar index closed at 105.51 points and the US 10-year Treasury yield reached 4.883%."
+     ]
+    },
+    {
+     "h": "The Volatility Surface: Understanding VIX Term Structure and Implied Volatility Skew",
+     "t": [
+      "The volatility surface is a three-dimensional representation of option implied volatility across different strike prices and expiration dates. The horizontal progression across time to maturity forms the volatility term structure, while the vertical progression across strike prices defines the implied volatility skew. Understanding the mechanics of these two components allows quantitative traders to evaluate whether risk compensation is adequate relative to spot price volatility.",
+      "Under non-stressed economic regimes, the term structure of volatility typically displays an upward slope, known as contango. In contango, long-dated options carry higher implied volatility than short-dated options because uncertainty increases over longer horizons. However, when sudden liquidity contraction occurs or macro uncertainties spike, market participants buy short-dated protective options aggressively. This surge in immediate protection demand causes short-term implied volatility to exceed long-term volatility, inverting the term structure into backwardation.",
+      "Volatility skew measures the relative pricing asymmetry between out-of-the-money put options and out-of-the-money call options. A steep put skew signifies that institutional investors are paying elevated premiums for downside tail protection compared to upside participation. Tracking changes in the slope of the skew provides an early indication of liquidity stress prior to broad index price drops."
+     ]
+    },
+    {
+     "h": "Empirical Research: Variance Risk Premia and Monetary Policy Volatility Transmission",
+     "t": [
+      "Academic literature demonstrates that option-implied volatility surfaces contain strong predictive signals for aggregate equity returns. Research showed that the variance risk premium, calculated as the difference between model-free implied variation and realized variation, accounts for a nontrivial fraction of time-series variation in post-1990 aggregate stock market returns. High premia predict high future equity returns, with the strongest predictive power observed at intermediate quarterly horizons.",
+      "Monetary policy shocks transmit across international financial networks, influencing global asset price volatility and leverage. Research established that U.S. monetary policy contractions drive the Global Financial Cycle, causing deleveraging among international financial intermediaries, reducing credit provision globally, and tightening financial conditions across floating exchange rate regimes. A study confirmed that monetary tightening is unequivocally contractionary, with deterioration of domestic demand, credit conditions, and asset prices.",
+      "Modeling non-linear asset price movements requires capturing abrupt shifts in volatility dynamics. Research introduced a model with discontinuous correlated jumps in stock prices and stock price volatility. For valuation across equity and volatility derivatives, stochastic volatility models were developed achieving accurate joint calibration to SPX and VIX options without adding jumps or rough volatility."
+     ]
+    },
+    {
+     "h": "Implementation Framework: Designing Convex Tail-Risk Hedges and Volatility Collars",
+     "t": [
+      "Designing quantitative downside protection requires structuring options positions that generate asymmetric payouts during market selloffs. Purchasing plain out-of-the-money put options provides direct downside convex protection; however, static long put strategies incur substantial cash drag over time due to option decay.",
+      "To mitigate negative carry, systematic traders utilize volatility collars and put spread collar frameworks. A collar strategy involves holding underlying equity exposure, purchasing an out-of-the-money protective put option, and simultaneously writing an out-of-the-money call option. The premium received from the short call offsets the purchase cost of the long put, locking in a defined volatility band for the portfolio.",
+      "Option structure choice must adapt to term structure shifts. During contango regimes, purchasing long-dated options or put spreads reduces daily theta decay. Conversely, during curve inversion or severe backwardation, short-dated VIX call spreads or out-of-the-money VIX upside options provide rapid dynamic rebalancing capabilities against tail-risk spikes."
+     ]
+    },
+    {
+     "h": "Worked Example: Sizing Out-of-the-Money Options using Today's SPX and VIX Metrics",
+     "t": [
+      "The portfolio manager allocates a strict hypothetical hedging budget of 2% of total capital annually to manage downside tail risk.",
+      "First, the trader determines the total annual capital allocated for protective option premiums. Multiplying the hypothetical portfolio size of $100,000 USD by the 2% hedging budget percentage results in an absolute annual hedging expenditure limit of $2,000 USD.",
+      "Second, the trader determines the target downside exercise price for a 10% index contraction protection level. Multiplying the S&P 500 spot index level of 7066.17 points by a 10% decline factor establishes the put strike price target at 6359.553 points.",
+      "Third, the manager scales the current VIX metric of 23.25 points into a standardized decimal volatility factor for pricing models."
+     ]
+    },
+    {
+     "h": "Execution Checklist and Common Pitfalls in Low-Liquidity Volatility Regimes",
+     "t": [
+      "Executing quantitative volatility hedges during periods of central bank tightening requires systematic routine checks and rigorous execution discipline."
+     ]
+    }
+   ],
+   "checklist": [
+    "Monitor the VIX futures term structure across front-month and second-month contracts to detect early curve inversion.",
+    "Measure the slope of implied volatility skew to evaluate the relative cost of out-of-the-money put options versus upside calls.",
+    "Cap total protection premium expenditures to a predefined percentage of portfolio capital to avoid severe performance drag."
+   ],
+   "mistakes": [
+    "Purchasing outright long options during peak volatility spikes, which exposes capital to rapid implied volatility crush when markets stabilize.",
+    "Ignoring structural monetary policy announcements, which can shift asset price correlations and rapidly shrink liquidity in options markets.",
+    "Maintaining static long volatility exposure during upward-sloping contango regimes, leading to continuous theta decay."
+   ],
+   "terms": [
+    [
+     "Term Structure of Volatility",
+     "The functional relationship between implied volatility levels of option contracts across different expiration dates."
+    ],
+    [
+     "Variance Risk Premium",
+     "The statistical difference between option-implied variance and expected realized asset price variance over a defined horizon."
+    ],
+    [
+     "Buyers Strike",
+     "A market condition where institutional investors temporarily refrain from purchasing assets during an ongoing price decline."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معکوس شدن ساختار زمانی VIX و پوشش ریسک دم‌دراز در رژیم‌های هاوکیش",
+   "dek": "بیاموزید که چگونه تغییرات نوسان ضمنی سیگنال انقباض نقدینگی می‌دهند و بر استراتژی‌های کمی پوشش ریسک دم‌دراز هنگام ازسرگیری سیاست‌های انقباضی بانک مرکزی مسلط شوید.",
+   "sections": [
+    {
+     "h": "بستر کنونی بازار: «اعتصاب خریداران» سهام و احتمال اقدامات هاوکیش فد",
+     "t": [
+      "بازارهای سهام تحت فشار نزولی قرار گرفته‌اند که ویژگی آن «اعتصاب خریداران» است؛ جایی که در طول یک جلسه افت بازار، تنها 29 سهم از نمادهای S&P 500 رشد کردند. شاخص مرجع S&P 500 در سطح 7066.17 واحد قرار دارد و افت ماهانه 7.26% را ثبت کرده است.",
+      "انتظارات از سیاست نرخ بهره بانک مرکزی با شعله‌ور شدن مجدد نگرانی‌های تورمی، به سمت شرایط انقباضی‌تر تعدیل شده است. کمیته بازار باز فدرال به اتفاق آرا به افزایش محدوده هدف نرخ بهره کلیدی خود به 4%-4.25% رای داد که نشان‌دهنده دومین افزایش ربع درصدی از ماه سپتامبر است. آستن گولسبی، رئیس فدرال رزرو شیکاگو، تاکید کرد که پیشرفت تورم متوقف شده و در بخش خدمات و کالاهای مرتبط با توسعه هوش مصنوعی در حال بدتر شدن است، در حالی که کریستوفر والر، عضو شورای حکام فد، خواستار هوشیاری بیشتر و افزایش بیشتر نرخ بهره شد.",
+      "معیارهای نوسان میان‌دارایی، تقاضا برای کاهش ریسک پرتفوی را نشان می‌دهند. شاخص نوسان VIX در سطح 23.25 واحد قرار دارد که بازتاب‌دهنده رشد 24.33% طی یک ماه است. در بازارهای اختیارات معامله، یک معامله‌گر گزینه‌ای با احتمال پایین ثبت کرد که پیش‌بینی‌کننده سقف تاریخی احتمالی در VIX تا ماه فوریه است. هم‌زمان، شاخص دلار آمریکا در 105.51 واحد بسته شد و بازدهی سند خزانه 10 ساله آمریکا به 4.883% رسید."
+     ]
+    },
+    {
+     "h": "سطح نوسان: درک ساختار زمانی VIX و تورش نوسان ضمنی",
+     "t": [
+      "سطح نوسان (Volatility Surface) نمایشی سه بعدی از نوسان ضمنی اختیار معامله در قیمت‌های اعمال و تاریخ‌های انقضای مختلف است. روند افقی در طول زمان تا انقضا، ساختار زمانی نوسان را تشکیل می‌دهد، در حالی که روند عمودی در طول قیمت‌های اعمال، تورش نوسان ضمنی (Implied Volatility Skew) را تعریف می‌کند. درک مکانیسم این دو مولفه به معامله‌گران کمی اجازه می‌دهد تا ارزیابی کنند که آیا جبران ریسک نسبت به نوسان قیمت نقدی (Spot) کافی است یا خیر.",
+      "در رژیم‌های اقتصادی غیربحرانی، ساختار زمانی نوسان معمولاً شیبی رو به بالا را نشان می‌دهد که به عنوان کنتانگو (Contango) شناخته می‌شود. در کنتانگو، اختیارات معامله بلندمدت‌تر نسبت به اختیارات کوتاه‌مدت‌تر دارای نوسان ضمنی بالاتری هستند، زیرا عدم قطعیت در افق‌های زمانی طولانی‌تر افزایش می‌یابد. با این حال، هنگامی که انقباض ناگهانی نقدینگی رخ می‌دهد یا عدم قطعیت‌های کلان جهش می‌کنند، فعالان بازار به شدت اقدام به خرید اختیارات معامله حمایتی کوتاه‌مدت می‌کنند. این جهش در تقاضای حفاظت فوری باعث می‌شود نوسان ضمنی کوتاه‌مدت از نوسان بلندمدت پیشی بگیرد و ساختار زمانی را به بک‌واردیشن (Backwardation) معکوس کند.",
+      "تورش نوسان (Volatility Skew) عدم تقارن قیمت‌گذاری نسبی بین اختیار فروش‌های خارج از زیان (Out-of-the-money Put) و اختیار خریدهای خارج از زیان (Out-of-the-money Call) را اندازه‌گیری می‌کند. تورش شدید اختیار فروش نشان می‌دهد که سرمایه‌گذاران نهادی در مقایسه با مشارکت در روند صعودی، پریمیوم‌های بالاتری برای پوشش ریسک نزولی دم‌دراز پرداخت می‌کنند. ردیابی تغییرات در شیب تورش، نشانه زودهنگامی از فشار نقدینگی را قبل از افت قیمت شاخص‌های کلی ارائه می‌دهد."
+     ]
+    },
+    {
+     "h": "پژوهش تجربی: پریمیوم ریسک واریانس و انتقال نوسان سیاست پولی",
+     "t": [
+      "ادبیات دانشگاهی نشان می‌دهد که سطوح نوسان ضمنی اختیار معامله حاوی سیگنال‌های پیش‌بینی‌کننده قوی برای بازدهی کل سهام هستند. تحقیقات نشان داد که پریمیوم ریسک واریانس، که به عنوان تفاوت بین واریانس ضمنی بدون مدل و واریانس محقق‌شده محاسبه می‌شود، بخش قابل توجهی از تغییرات سری زمانی در بازدهی کل بازار سهام پس از سال 1990 را توضیح می‌دهد. پریمیوم‌های بالا بازدهی بالای سهام در آینده را پیش‌بینی می‌کنند که قوی‌ترین قدرت پیش‌بینی در افق‌های میان‌مدت سه ماهه مشاهده می‌شود.",
+      "شوک‌های سیاست پولی در سراسر شبکه‌های مالی بین‌المللی منتقل می‌شوند و بر نوسانات قیمت دارایی‌های جهانی و اهرم مالی تأثیر می‌گذارند. تحقیقات ثابت کرد که سیاست‌های انقباضی پولی آمریکا چرخه مالی جهانی را هدایت می‌کند و باعث کاهش اهرم مالی در میان واسطه‌های مالی بین‌المللی، کاهش اعطای اعتبار در سطح جهانی و تنگ‌تر شدن شرایط مالی در رژیم‌های نرخ ارز شناور می‌شود. یک مطالعه تأیید کرد که انقباض پولی بدون شک انقباضی است و با تضعیف تقاضای داخلی، شرایط اعتباری و قیمت دارایی‌ها همراه است.",
+      "مدل‌سازی حرکات غیرخطی قیمت دارایی‌ها مستلزم ثبت تغییرات ناگهانی در دینامیک نوسان است. تحقیقات مدلی با جهش‌های ناپیوسته و همبسته در قیمت سهام و نوسان قیمت سهام معرفی کردند. برای ارزش‌گذاری در سراسر مشتقات سهام و نوسان، مدل‌های نوسان تصادفی توسعه یافتند که به واسنجی مشترک دقیق برای اختیارات معامله SPX و VIX بدون افزودن جهش یا نوسان ناهموار دست یافتند."
+     ]
+    },
+    {
+     "h": "چارچوب پیاده‌سازی: طراحی پوشش‌های ریسک محدب دم‌دراز و کالارهای نوسان",
+     "t": [
+      "طراحی محافظت کمی در برابر افت بازار مستلزم ساختاردهی موقعیت‌های اختیارات معامله است که عایدی‌های غیرمتقارن در طول ریزش‌های بازار ایجاد می‌کنند. خرید مستقیم اختیار فروش‌های خارج از زیان (OTM Put) محافظت محدب نزولی مستقیمی را فراهم می‌کند؛ با این حال، استراتژی‌های استاتیک خرید اختیار فروش به دلیل افت زمانی اختیار معامله (Theta decay)، در طول زمان هزینه نگهداری (Cash drag) قابل توجهی ایجاد می‌کنند.",
+      "برای کاهش هزینه نگهداری منفی (Negative carry)، معامله‌گران سیستماتیک از کالارهای نوسان (Volatility Collars) و چارچوب‌های پوت اسپرد کالار استفاده می‌کنند. استراتژی کالار شامل داشتن موقعیت سهام پایه‌ای، خرید یک اختیار فروش حمایتی خارج از زیان و فروش هم‌زمان یک اختیار خرید خارج از زیان است. پریمیوم دریافتی از اختیار خرید فروخته‌شده، هزینه خرید اختیار فروش خریده‌شده را جبران می‌کند و یک باند نوسان مشخص را برای پرتفوی تثبیت می‌نماید.",
+      "انتخاب ساختار اختیار معامله باید با تغییرات ساختار زمانی سازگار شود. در رژیم‌های کنتانگو، خرید اختیارات معامله بلندمدت یا پوت اسپردها، افت زمانی روزانه (Theta decay) را کاهش می‌دهد. برعکس، در طول معکوس شدن منحنی یا بک‌واردیشن شدید، کالار اسپردهای کوتاه‌مدت VIX یا اختیارات خرید خارج از زیان VIX امکان بازتنظیم دینامیک و سریع را در برابر جهش‌های ریسک دم‌دراز فراهم می‌کنند."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: تعیین حجم اختیارات معامله خارج از زیان با استفاده از معیارهای امروز SPX و VIX",
+     "t": [
+      "مدیر پرتفوی یک بودجه پوشش ریسک فرضی سخت‌گیرانه 2% از کل سرمایه را به صورت سالانه برای مدیریت ریسک نزولی دم‌دراز اختصاص می‌دهد.",
+      "نخست، معامله‌گر کل سرمایه سالانه اختصاص‌یافته برای پریمیوم‌های اختیار معامله حمایتی را تعیین می‌کند. ضرب کردن اندازه پرتفوی فرضی 100,000 USD در درصد بودجه پوشش ریسک 2% منجر به سقف هزینه پوشش ریسک سالانه مطلق 2,000 USD می‌شود.",
+      "دوم، معامله‌گر قیمت اعمال هدف نزولی را برای سطح محافظت در برابر افت 10% شاخص تعیین می‌کند. ضرب کردن سطح شاخص نقدی S&P 500 یعنی 7066.17 واحد در ضریب کاهش 10%، قیمت اعمال اختیار فروش هدف را در 6359.553 واحد تثبیت می‌کند.",
+      "سوم، مدیر، معیار فعلی VIX یعنی 23.25 واحد را به یک ضریب نوسان اعشاری استانداردشده برای مدل‌های قیمت‌گذاری تبدیل می‌کند."
+     ]
+    },
+    {
+     "h": "چک‌لیست اجرایی و اشتباهات رایج در رژیم‌های نوسانی با نقدینگی پایین",
+     "t": [
+      "اجرای پوشش‌های نوسان کمی در طول دوره‌های انقباض بانک مرکزی مستلزم بررسی‌های روتین سیستماتیک و انضباط اجرایی دقیق است."
+     ]
+    }
+   ],
+   "checklist": [
+    "ساختار زمانی آتی‌های VIX را در سراسر قراردادهای ماه سررسید نزدیک و ماه دوم زیر نظر داشته باشید تا معکوس شدن زودهنگام منحنی را کشف کنید.",
+    "شیب تورش نوسان ضمنی را اندازه‌گیری کنید تا هزینه نسبی اختیار فروش‌های خارج از زیان را در برابر اختیار خریدها ارزیابی نمایید.",
+    "کل هزینه‌های پریمیوم محافظت را به درصد پیش‌فرض‌شناسی‌شده‌ای از سرمایه پرتفوی محدود کنید تا از افت شدید عملکرد جلوگیری شود."
+   ],
+   "mistakes": [
+    "خرید مستقیم اختیارات معامله خرید در زمان جهش‌های اوج نوسان، که سرمایه را در هنگام تثبیت بازارها در معرض ریزش سریع نوسان ضمنی (Volatility Crush) قرار می‌دهد.",
+    "نادیده گرفتن اطلاعیه‌های ساختاری سیاست پولی، که می‌تواند همبستگی قیمت دارایی‌ها را تغییر داده و نقدینگی را در بازارهای اختیارات معامله به سرعت کاهش دهد.",
+    "حفظ موقعیت استاتیک خرید نوسان در طول رژیم‌های صعودی کنتانگو، که منجر به افت زمانی مستمر (Theta Decay) می‌شود."
+   ],
+   "terms": [
+    [
+     "Term Structure of Volatility",
+     "رابطه تابعی بین سطوح نوسان ضمنی قراردادهای اختیار معامله در تاریخ‌های انقضای مختلف."
+    ],
+    [
+     "Variance Risk Premium",
+     "تفاوت آماری بین واریانس ضمنی اختیار معامله و واریانس محقق‌شده مورد انتظار قیمت دارایی در یک افق زمانی مشخص."
+    ],
+    [
+     "Buyers Strike",
+     "شرایطی در بازار که در آن سرمایه‌گذاران نهادی موقتاً از خرید دارایی‌ها در طول افت مداوم قیمت خودداری می‌کنند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێچەوانەبوونەوەی پێکهاتەی خولی VIX و پەرژینکردنی مەترسیی دوورگوزەر لە ڕژێمە توندەکاندا",
+   "dek": "فێربە چۆن گۆڕانکارییەکانی گۆڕاوێتیی شاراوە ئاماژەن بۆ گرژبوونی نەختینەیی، و فێری ستراتیژییەکانی پەرژینکردنی چەندایەتیی مەترسیی دوورگوزەر ببە کاتێک توندکردنەوەی دارایی بانکی ناوەندی دەستپێدەکاتەوە.",
+   "sections": [
+    {
+     "h": "کۆنتێکستی ئێستای بازاڕ: 'مانگرتنی کڕیاران'ی پشکەکان و ئەگەری توندڕەویی Fed",
+     "t": [
+      "بازاڕەکانی پشک تووشی گوشاری دابەزین بوونەتەوە کە بە مانگرتنی کڕیاران دەستنیشان دەکرێت، کە تێیدا تەنها 29 پشکی S&P 500 لە کاتی دانیشتنێکی فرۆشتنەوەدا بەرەوپێش چوون. پێوەرەی بنەڕەتیی S&P 500 لە 7066.17 خاڵدا دەوەستێت، کە گرژبوونی مانگانەی 7.26% تۆمار دەکات.",
+      "چاودێرییەکانی سیاسەتی ڕێژەی سوودی بانکی ناوەندی بەرەو مەرجە داراییە توندترەکان ڕێکخراونەتەوە لەگەڵ سەر هەڵدانەوەی نیگەرانییەکانی هەڵئاوسان. کۆمیته‌ی بازاڕی کراوه‌ی فیدراڵی (FOMC) بە کۆدەنگی دەنگی دا بۆ بەرزکردنەوەی مەودای ئامانجی ڕێژەی سوودی سەرەکی بۆ 4%-4.25%، کە دووەم بەرزکردنەوەی چارەکی خاڵە لە مانگی ئەیلوولەوە. سەرۆکی ڕەزەرڤی فیدراڵیی شیکاگۆ Austan Goolsbee ئاماژەی بەوە دا کە بەرەوپێشچوونی هەڵئاوسان وەستاوە و لە خزمەتگوزارییەکان و ئەو بڕگانەی بەشێوەیەکی راستەوخۆ بە فراوانبوونی ژیریی دەستکردەوە بەستراونەتەوە خراپتر دەبێت، لە کاتێکدا پارێزگاری Fed Christopher Waller داوای هۆشیاریی زیاتر و بەرزکردنەوەی ڕێژەی سوودی زیاتری کرد.",
+      "پێوەرەکانی گۆڕاوێتیی نێوان سەرمایەکان داواکاری بۆ کەمکردنەوەی مەترسیی پۆرتفۆلیۆ ڕوون دەکەنەوە. پێوەری گۆڕاوێتیی VIX لە 23.25 خاڵدا دەوەستێت، کە ڕەنگدانەوەی پێشڕەویی 24.33% لە ماوەی یەک مانگدا دەکات. لە بازاڕەکانی ئۆپشنەکاندا، بازرگانێکی ئۆپشن گرەوێکی ئەگەری نزیکی ئەنجامدا بە ھیوای تۆمارکردنی بەرزترین ئاستی ڕیکۆردی VIX تا مانگی شوبات. لە هەمان کاتدا، پێوەری دۆلاری ئەمریکی لە 105.51 خاڵدا داخرایەوە و داهاتی 10 ساڵەی گەنجینەی ئەمریکا گەیشتە 4.883%."
+     ]
+    },
+    {
+     "h": "ڕووی گۆڕاوێتی: تێگەیشتن لە پێکهاتەی خولی VIX و لادانی گۆڕاوێتیی شاراوە",
+     "t": [
+      "ڕووی گۆڕاوێتی ڕوون کردنەوەیەکی سێ ڕەهەندییە بۆ گۆڕاوێتیی شاراوەی ئۆپشن لە سەرجەم نرخەکانی بڕیار (strike) و بەروارەکانی بەسەرچووندا. پێشڕەویی ئاسۆیی لەگەڵ کاتدا تا بەسەرچوون پێکهاتەی خولی گۆڕاوێتی پێکدەهێنێت، لە کاتێکدا پێشڕەویی ستونی لە سەرجەم نرخەکانی بڕیاردا لادانی گۆڕاوێتیی شاراوە پێناسە دەکات. تێگەیشتن لە میکانزمی این دوو پێکهاتەیە ڕێگە بە بازرگانانی چەندایەتی دەدات کە هەڵسەنگاندن بکەن ئایا قەرەبووکردنەوەی مەترسی گونجاوە بە بەراورد بە گۆڕاوێتیی نرخی نەقدی (spot).",
+      "لە ژێر ڕژێمە ئابوورییە ئاساییەکان و بێ گوشارەکاندا، پێکهاتەی خولی گۆڕاوێتی بە شێوەیەکی ئاسایی لێژییەکی بەرەو سەرەوە نیشان دەدات، کە بە contango ناسراوە. لە contangoدا، ئۆپشنە دوورمەوداکان گۆڕاوێتیی شاراوەی بەرزتریان هەیە بە بەراورد بە ئۆپشنە کورتخایەنەکان چونکە نادڵنیایی لە ئاسۆ دوورەکاندا زیاتر دەبێت. بەڵام، کاتێک گرژبوونی لەناکاوی نەختینەیی ڕوودەدات یان نادڵنیاییە ماکرۆکان بەرز دەبنەوە، بەشداربووانی بازاڕ بە توندی ئۆپشنە پاراستنە کورتخایەنەکان دەکڕن. ئەم بەرزبوونەوەیە لە داواکاریی پاراستنی دەستبەجێ دەبێتە هۆی ئەوەی گۆڕاوێتیی شاراوەی کورتخایەن تێپەڕێنێت لە گۆڕاوێتیی درێژخایەن، و پێکهاتەی خولەکە پێچەوانە بکاتەوە بۆ backwardation.",
+      "لادانی گۆڕاوێتی (skew) پێوەری نابەرامبەریی نرخی ڕێژەیییە لە نێوان ئۆپشنەکانی putی دەرەوەی پارە (out-of-the-money) و ئۆپشنەکانی callی دەرەوەی پارە. لادانێکی توندی put ئاماژەیە بۆ ئەوەی کە وەبەرهێنەرە دامەزراوەییەکان پاداشتی بەرزتر دەدەن بۆ پاراستنی دوورگوزەر لە دابەزین بە بەراورد بە بەشداریی سەرکەوتن. بەدواداچوونی گۆڕانکارییەکان لە لادانی skew ئاماژەیەکی پێشوەختە دەدات لەسەر گوشاری نەختینەیی پێش دابەزینی گشتیی نرخی پێوەرەکان."
+     ]
+    },
+    {
+     "h": "توێژینەوەی ئەزموونی: پاداشتی مەترسیی جیاوازی و گوێزەرەوەی گۆڕاوێتیی سیاسەتی دارایی",
+     "t": [
+      "ئەدەبیاتی ئەکادیمی دەریخستووە کە ڕووەکانی گۆڕاوێتیی شاراوەی ئۆپشن ئاماژەی پێشبینیکردنی بەهێزیان تێدایە بۆ گەڕانەوەی کۆی پشکەکان. توێژینەوەکان نیشانیان داوە کە پاداشتی مەترسیی جیاوازی (variance risk premium)، کە وەک جیاوازیی نێوان گۆڕانی شاراوەی بێ-مۆدێل و گۆڕانی بەدیهاتوو هەژمار دەکرێت، بەشێکی بەرچاو لە گۆڕانی زنجیرەی کاتی لە گەڕانەوەی کۆی بازاڕی پشکەکاندا پێکدەهێنێت لە دوای ساڵی 1990. پاداشتە بەرزەکان پێشبینی گەڕانەوەی بەرزی پشکەکانی داهاتوو دەکەن، بە بەهێزترین دەسەڵاتی پێشبینیکردن کە لە ئاسۆیە ناوەندییە چارەکییەکاندا دەبینرێت.",
+      "شۆکەکانی سیاسەتی دارایی لە سەرجەم تۆڕە داراییە نێودەوڵەتییەکاندا دەگوازرێنەوە، کە کاریگەرییان لەسەر گۆڕاوێتیی نرخی سەرمایەی جیهانی و بەکارهێنانی قەرز هەیە. توێژینەوەکان سەلماندوویانە کە توندکردنەوەی سیاسەتی دارایی ئۆتۆمبێلی بەڕێوەبردنی خولی دارایی جیهانی دەکات، کە دەبێتە هۆی کەمکردنەوەی قەرز لە نێوان ناوەندگیرە داراییە نێودەوڵەتییەکاندا، کەمکردنەوەی دابینکردنی کرێدیتی جیهانی، و توندکردنەوەی مەرجە داراییەکان لە سەرجەم ڕژێمەکانی ڕێژەی ئاڵوگۆڕی گۆڕاودا. توێژینەوەیەک پشتڕاستی کردەوە کە توندکردنەوەی دارایی بە بێ گومان گرژکەرەوەیە، لەگەڵ تێکچوونی داواکاریی ناوخۆیی، مەرجەکانی کرێدیت، و نرخەکانی سەرمایە.",
+      "مۆدێلکردنی جوڵەی نا-هێڵی نرخی سەرمایە پێویستی بە گرتنی گۆڕانکارییە لەناکاوەکان لە دینامیکی گۆڕاوێتیدا هەیە. توێژینەوەکان مۆدێلێکیان ناساند کە بازدانی پچڕپچڕی پەیوەندیداری لە نرخەکانی پشک و گۆڕاوێتیی نرخی پشکدا تێدایە. بۆ هەڵسەنگاندن لە سەرجەم دەرهاویشتەکانی پشک و گۆڕاوێتی، مۆدێلە ئامارییەکانی گۆڕاوێتی پەرەیان پێدرا کە کالیبرەکردنی هاوبەشی ورد بۆ ئۆپشنەکانی SPX و VIX بەدەستدەهێنن بەبێ زیاکردنی بازدان یان گۆڕاوێتیی زبر."
+     ]
+    },
+    {
+     "h": "چارچێوەی جێبەجێکردن: دیزاینکردنی پەرژینەکانی مەترسیی دوورگوزەری کوپ و کۆلارەکانی گۆڕاوێتی",
+     "t": [
+      "دیزاینکردنی پاراستنی چەندایەتی بەرامبەر دابەزین پێویستی بە دارشتنی پۆزیشنەکانی ئۆپشن هەیە کە دروستکەری دەرئەنجامی نابەرامبەر بن لە کاتی فرۆشتنی بەپەلەی بازاڕدا. کڕینی ئۆپشنی putی سادەی دەرەوەی پارە پاراستنی قووپی بەرامبەر دابەزین دابین دەکات؛ بەڵام ستراتیژییە وەستاوەکانی long put تێچووی بەرچاوی نەختیی لەگەڵ کاتدا دروست دەکەن بەهۆی داڕزانی ئۆپشنەوە.",
+      "بۆ کەمکردنەوەی تێچووی نەرێنی، بازرگانە سیستماتیکییەکان چوارچێوەی کۆلاری گۆڕاوێتی و پوت سپڕێد کۆلار بەکاردێنن. ستراتیژیی کۆلار بریتییە لە ڕاگرتنی کەشفبوونی پشکی بنەڕەتی، کڕینی ئۆپشنی putی پاراستنی دەرەوەی پارە، و لە هەمان کاتدا نووسینی ئۆپشنی callی دەرەوەی پارە. پاداشتی وەرگیراو لە short call تێچووی کڕینی long put دەپارێزێت، کە مەودایەکی دیاریکراوی گۆڕاوێتی بۆ پۆرتفۆلیۆکە قفڵ دەکات.",
+      "هەڵبژاردنی پێکهاتەی ئۆپشن دەبێت لەگەڵ گۆڕانکارییەکانی پێکهاتەی خولدا بگونجێت. لە ماوەی ڕژێمەکانی contangoدا، کڕینی ئۆپشنە دوورمەوداکان یان پوت سپڕێدەکان داڕزانی ڕۆژانەی theta کەم دەکاتەوە. بە پێچەوانەوە، لە کاتی پێچەوانەبوونەوەی کەڤر یان backwardationی تونددا، سپڕێدەکانی VIX callی کورتخایەن یان ئۆپشنەکانی VIXی سەرووی دەرەوەی پارە توانای هاوسەنگکردنەوەی دینامیکی خێرا بەرامبەر بەرزبوونەوەی مەترسیی دوورگوزەر دابین دەکەن."
+     ]
+    },
+    {
+     "h": "نموونەی ئەنجامدراو: ئەندازەگیریی ئۆپشنەکانی دەرەوەی پارە بە بەکارهێنانی پێوەرەکانی ئه‌مرۆی SPX و VIX",
+     "t": [
+      "بەڕێوەبەری پۆرتفۆلیۆ تەرخانکردنی ڕەهای 2% لە کۆی سەرمایە بە شێوەیەکی خەمڵێنراو بۆ بودجەی پەرژینکردنی ساڵانە دیاری دەکات بۆ بەڕێوەبردنی مەترسیی دوورگوزەری دابەزین.",
+      "یەکەم، بازرگانەکە کۆی سەرمایەی ساڵانەی تەرخانکراو بۆ پاداشتی ئۆپشنی پاراستن دیاری دەکات. لێکدانی قەبارەی پۆرتفۆلیۆی خەمڵێنراوی $100,000 USD بە ڕێژەی 2%ی بودجەی پەرژینکردن دەبێتە هۆی ڕادەی خەرجیی ساڵانەی ڕەهای پەرژینکردن بە بڕی $2,000 USD.",
+      "دووەم، بازرگانەکە ئامانجی نرخی بڕیاری (strike) دابەزین بۆ ئاستی پاراستنی 10%ی گرژبوونی پێوەرەکە دیاری دەکات. لێکدانی ئاستی پێوەری نەقدیی S&P 500 کە 7066.17 خاڵە بە هۆکاری دابەزینی 10%، ئامانجی نرخی بڕیاری put لە 6359.553 خاڵدا جێگیر دەکات.",
+      "سێیەم، بەڕێوەبەرەکە پێوەری ئێستای VIX کە 23.25 خاڵە دەگۆڕێت بۆ هۆکارێکی گۆڕاوێتیی دەییی ستانداردکراو بۆ مۆدێلەکانی نرخاندن."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی جێبەجێکردن و هەڵە باوەکان لە ڕژێمەکانی گۆڕاوێتیی کەمتوانی نەختینەییدا",
+     "t": [
+      "جێبەجێکردنی پەرژینەکانی گۆڕاوێتیی چەندایەتی لە ماوەی ساتی توندکردنەوەی بانکی ناوەندیدا پێویستی بە پشکنینی ڕوتینیی سیستماتیک و دیسپلینی جێبەجێکردنی توند هەیە."
+     ]
+    }
+   ],
+   "checklist": [
+    "چاودێریی پێکهاتەی خولی ئۆپشنەکانی داهاتووی VIX بکە لە نێوان گرێبەستەکانی مانگی یەکەم و مانگی دووەم بۆ دۆزینەوەی پێچەوانەبوونەوەی پێشوەختەی کەڤر.",
+    "پێوانی لێژیی لادانی گۆڕاوێتیی شاراوە بکە بۆ هەڵسەنگاندنی تێچووی ڕێژەییی ئۆپشنەکانی putی دەرەوەی پارە بەرامبەر ئۆپشنەکانی callی سەرەوە.",
+    "خەرجییەکانی پاداشتی پاراستنی گشتی بەربەست بکە بۆ ڕێژەیەکی پێشتر دیاریکراوی سەرمایەی پۆرتفۆلیۆ بۆ دوورکەوتنەوە لە داڕزانی سەختی ئادا."
+   ],
+   "mistakes": [
+    "کڕینی ئۆپشنی ڕەهای درێژخایەن (long) لە کاتی بەرزترین ئاستی گۆڕاوێتیدا، کە سەرمایەکە ڕووبەڕووی داڕمانی خێرای گۆڕاوێتیی شاراوە دەکاتەوە کاتێک بازاڕەکان سەقامگیر دەبنەوە.",
+    "پشتگوێخستنی ڕاگەیاندنە پێکهاتەیییەکانی سیاسەتی دارایی، کە دەتوانێت پەیوەندیی نرخی سەرمایەکان بگۆڕێت و بە خێرایی نەختینەیی لە بازاڕەکانی ئۆپشندا کەم بکاتەوە.",
+    "ڕاگرتنی کەشفبوونی گۆڕاوێتیی درێژخایەنی وەستاو لە ماوەی ڕژێمەکانی contangoی بەرەو سەروو، کە دەبێتە هۆی داڕزانی بەردەوامی theta."
+   ],
+   "terms": [
+    [
+     "Pêkhatêy Xulî Gôrrâwêtî",
+     "پەیوەندیی کارکردیی نێوان ئاستەکانی گۆڕاوێتیی شاراوەی گرێبەستەکانی ئۆپشن لە سەرجەم بەروارەکانی بەسەرچوونی جیاوازدا."
+    ],
+    [
+     "Padaşty Mextirsîy Jîyawazî",
+     "جیاوازیی ئاماری لە نێوان جیاوازیی شاراوەی ئۆپشن و جیاوازیی چاوەڕوانکراوی بەدیهاتووی نرخی سەرمایە لەسەر ئاسۆیەکی دیاریکراو."
+    ],
+    [
+     "Mangirtnî Krriyarân",
+     "بارودۆخێکی بازاڕ کە تێیدا وەبەرهێنەرە دامەزراوەییەکان بۆ ماوەیەکی کاتی خۆیان لە کڕینی سەرمایە دەپارێزن لە کاتی دابەزینی بەردەوامی نرخەکاندا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7066.17 on 2026-12-11; change over 1 day: 0.28%; change over 1 week: -3.16%; change over 1 month: -7.26%; change over 1 year: 2.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T09:15:45+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "A ‘buyers strike’ has gripped Wall Street. Only 29 S&P 500 stocks rose in Thursday’s selloff.",
+   "url": "https://www.marketwatch.com/story/a-buyers-strike-has-gripped-wall-street-only-29-s-p-500-stocks-rose-in-thursdays-selloff-938b7a5f?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by MarketWatch on 2026-12-11T12:52: A ‘buyers strike’ has gripped Wall Street. Only 29 S&P 500 stocks rose in Thursday’s selloff.",
+   "checked": {
+    "at": "2026-12-13T09:16:06+00:00",
+    "status": 401
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "What made the Fed change its tune on inflation — and start talking tough about raising rates",
+   "url": "https://www.marketwatch.com/story/what-made-the-fed-change-its-tune-on-inflation-and-start-talking-tough-about-raising-rates-7e07870b?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by MarketWatch on 2026-12-11T18:01: What made the Fed change its tune on inflation — and start talking tough about raising rates",
+   "checked": {
+    "at": "2026-12-13T09:16:05+00:00",
+    "status": 401
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
+   "url": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-11T16:23: Chicago Fed President Goolsbee worries that inflation is 'getting worse'. The article's own text: Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying areas. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Chicago Federal Reserve President Austan Goolsbee said Friday he's worried that inflation could be getting worse in some critical areas. Similarly, Fed Governor Christopher Waller advocated vigilance and more rate hikes to keep up the battle against price pressures. \"At best inflation progress has stalled out,\" Goolsbee said in a question-and-answer session at the Chicago Fed's 40th Annual Economic Outlook Symposium. \"In multiple measures, it's getting worse, and it's getting worse in borderline disturbing areas like services, like things which don't tend to go away quickly.\" The comments come two days after the Federal Open Market Committee voted unanimously to raise its key interest rate a quarter percentage point to a target range of 4%-4.25%, the second such increase since September. Prior to the meeting, Waller had pushed for a potential half-point hike . However, he said the collective indication from the committee on the direction of rates left him satisfied that a quarter-point move at this meeting was sufficient. \"There was a…",
+   "checked": {
+    "at": "2026-12-13T09:16:06+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 105.51 on 2026-12-11; change over 1 day: -0.15%; change over 1 week: 0.58%; change over 1 month: 2.53%; change over 1 year: 6.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T09:15:45+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 23.25 on 2026-12-11; change over 1 day: -11.36%; change over 1 week: 7.29%; change over 1 month: 24.33%; change over 1 year: 40.91%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T09:15:45+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.883 on 2026-12-11; change over 1 day: -0.93%; change over 1 week: -2.77%; change over 1 month: -2.3%; change over 1 year: 17.27%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T09:15:45+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "On an otherwise quiet Friday for stocks, someone is buying 'Armageddon' calls on VIX",
+   "url": "https://www.cnbc.com/2026/12/11/on-an-otherwise-quiet-friday-for-stocks-someone-is-buying-armageddon-calls-on-vix.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-11T20:15: On an otherwise quiet Friday for stocks, someone is buying 'Armageddon' calls on VIX. The article's own text: A options trader placed a low probability bet that the VIX will make a record high in February",
+   "checked": {
+    "at": "2026-12-13T09:16:05+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Expected Stock Returns and Variance Risk Premia",
+   "url": "https://doi.org/10.1093/rfs/hhp008",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Tim Bollerslev",
+    "George E. Tauchen",
+    "Hao Zhou"
+   ],
+   "date": "2009",
+   "cited_by": 1878,
+   "excerpt": "Motivated by the implications from a stylized self-contained general equilibrium model incorporating the effects of time-varying economic uncertainty, we show that the difference between implied and realized variation, or the variance risk premium, is able to explain a nontrivial fraction of the time-series variation in post-1990 aggregate stock market returns, with high (low) premia predicting high (low) future returns. Our empirical results depend crucially on the use of “model-free,” as opposed to Black–Scholes, options implied volatilities, along with accurate realized variation measures constructed from high-frequency intraday as opposed to daily data. The magnitude of the predictability is particularly strong at the intermediate quarterly return horizon, where it dominates that afforded by other popular predictor variables, such as the P/E ratio, the default spread, and the consumption–wealth ratio.",
+   "checked": {
+    "at": "2026-12-13T09:16:06+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "U.S. Monetary Policy and the Global Financial Cycle",
+   "url": "https://doi.org/10.1093/restud/rdaa019",
+   "publisher": "The Review of Economic Studies",
+   "authors": [
+    "Silvia Miranda‐Agrippino",
+    "Hélène Rey"
+   ],
+   "date": "2020",
+   "cited_by": 1410,
+   "excerpt": "U.S. monetary policy shocks induce comovements in the international financial variables that characterize the “Global Financial Cycle.” A single global factor that explains an important share of the variation of risky asset prices around the world decreases significantly after a U.S. monetary tightening. Monetary contractions in the US lead to significant deleveraging of global financial intermediaries, a decline in the provision of domestic credit globally, strong retrenchments of international credit flows, and tightening of foreign financial conditions. Countries with floating exchange rate regimes are subject to similar financial spillovers.",
+   "checked": {
+    "at": "2026-12-13T09:16:06+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Transmission of Monetary Policy Shocks",
+   "url": "https://doi.org/10.1257/mac.20180124",
+   "publisher": "American Economic Journal Macroeconomics",
+   "authors": [
+    "Silvia Miranda‐Agrippino",
+    "G. Ricco"
+   ],
+   "date": "2021",
+   "cited_by": 700,
+   "excerpt": "Commonly used instruments for the identification of monetary policy disturbances are likely to combine the true policy shock with information about the state of the economy due to the information disclosed through the policy action. We show that this signaling effect of monetary policy can give rise to the empirical puzzles reported in the literature, and propose a new high-frequency instrument for monetary policy shocks that accounts for informational rigidities. We find that a monetary tightening is unequivocally contractionary, with deterioration of domestic demand, labor and credit market conditions as well as of asset prices and agents’ expectations. (JEL D82, D84, E32, E43, E52, E58, G12)",
+   "checked": {
+    "at": "2026-12-13T09:16:06+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Do Stock Prices and Volatility Jump? Reconciling Evidence from Spot and Option Prices",
+   "url": "https://doi.org/10.1111/j.1540-6261.2004.00666.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Bjørn Eraker"
+   ],
+   "date": "2004",
+   "cited_by": 1109,
+   "excerpt": "This paper examines the empirical performance of jump diffusion models of stock price dynamics from joint options and stock markets data. The paper introduces a model with discontinuous correlated jumps in stock prices and stock price volatility, and with state‐dependent arrival intensity. We discuss how to perform likelihood‐based inference based upon joint options/returns data and present estimates of risk premiums for jump and volatility risks. The paper finds that while complex jump specifications add little explanatory power in fitting options data, these models fare better in fitting options and returns data simultaneously.",
+   "checked": {
+    "at": "2026-12-13T09:16:06+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Joint calibration to SPX and VIX options with signature‐based models",
+   "url": "https://doi.org/10.1111/mafi.12442",
+   "publisher": "Mathematical Finance",
+   "authors": [
+    "Christa Cuchiero",
+    "Guido Gazzani",
+    "Janka Möller"
+   ],
+   "date": "2024",
+   "cited_by": 75,
+   "excerpt": "We consider a stochastic volatility model where the dynamics of the volatility are described by a linear function of the (time extended) signature of a primary process which is supposed to be a polynomial diffusion. We obtain closed form expressions for the VIX squared, exploiting the fact that the truncated signature of a polynomial diffusion is again a polynomial diffusion. Adding to such a primary process the Brownian motion driving the stock price, allows then to express both the log‐price and the VIX squared as linear functions of the signature of the corresponding augmented process. This feature can then be efficiently used for pricing and calibration purposes. Indeed, as the signature samples can be easily precomputed, the calibration task can be split into an offline sampling and a standard optimization. We also propose a Fourier pricing approach for both VIX and SPX options exploiting that the signature of the augmented primary process is an infinite dimensional affine process. For both the SPX and VIX options we obtain highly accurate calibration results, showing that this model class allows to solve the joint calibration problem without adding jumps or rough volatility.",
+   "checked": {
+    "at": "2026-12-13T09:16:06+00:00",
+    "status": 302
+   },
+   "n": 13
+  }
+ ],
+ "words": 988,
+ "read_min": 5,
+ "check": {
+  "supported": 22,
+  "partial": 5,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 3
+ },
+ "models": {
+  "gemini-3.6-flash": 5,
+  "gemini-3.5-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
