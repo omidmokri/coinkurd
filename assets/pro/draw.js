@@ -19,14 +19,14 @@
     gannbox: { n: 2 }, gannsq: { n: 2 },
     xabcd: { n: 5 }, cypher: { n: 5 }, hs: { n: 7 }, abcd: { n: 4 }, tri: { n: 4 }, drives: { n: 6 },
     ewimp: { n: 6 }, ewcor: { n: 4 }, ewtri: { n: 6 }, ewdbl: { n: 4 }, ewtrp: { n: 6 }, cyclic: { n: 2 }, tcycle: { n: 2 }, sine: { n: 2 },
-    forecast: { n: 2 }, proj: { n: 3 }, avwap: { n: 1 }, vrp: { n: 2 }, prange: { n: 2 }, drange: { n: 2 },
+    forecast: { n: 2 }, barpat: { n: 2 }, ghost: { n: -2 }, proj: { n: 3 }, avwap: { n: 1 }, vrp: { n: 2 }, avp: { n: 1 }, prange: { n: 2 }, drange: { n: 2 },
     hl: { n: -1 }, arrowmk: { n: 2 }, arrowup: { n: 1 }, arrowdn: { n: 1 }, rrect: { n: 3 }, path: { n: -2 }, circ: { n: 2 }, poly: { n: -2 }, tri3: { n: 3 }, arc: { n: 3 }, curve: { n: 2 }, dcurve: { n: 2 },
-    note: { n: 1 }, signpost: { n: 1 }, callout: { n: 2 }, comment: { n: 1 }, plabel: { n: 1 }, pnote: { n: 2 }, flag: { n: 1 }, emoji: { n: 1 },
+    note: { n: 1 }, atext: { n: 1 }, pin: { n: 1 }, table: { n: 1 }, signpost: { n: 1 }, callout: { n: 2 }, comment: { n: 1 }, plabel: { n: 1 }, pnote: { n: 2 }, flag: { n: 1 }, emoji: { n: 1 },
     zoom: { n: 2, tmp: 1 }
   };
   /* tools whose words the visitor types (double click edits them) */
-  var TEXTY = { text: 1, rect: 1, hline: 1, hray: 1, note: 1, signpost: 1, callout: 1, comment: 1, plabel: 1, pnote: 1, flag: 1, arrowup: 1, arrowdn: 1 };
-  var ASKTEXT = { text: 1, note: 1, callout: 1, comment: 1, signpost: 1 };
+  var TEXTY = { text: 1, atext: 1, pin: 1, rect: 1, hline: 1, hray: 1, note: 1, signpost: 1, callout: 1, comment: 1, plabel: 1, pnote: 1, flag: 1, arrowup: 1, arrowdn: 1 };
+  var ASKTEXT = { text: 1, atext: 1, pin: 1, table: 1, note: 1, callout: 1, comment: 1, signpost: 1 };
   var FIB = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1, 1.272, 1.618, 2.618];
   var FIBX = [0, 0.382, 0.618, 1, 1.272, 1.618, 2, 2.618];
   var FIBC = ['#9ca3af', '#f87171', '#fb923c', '#facc15', '#34d399', '#22d3ee', '#9ca3af', '#a78bfa', '#60a5fa', '#f472b6'];
@@ -369,6 +369,48 @@
     L(g, a.x, Math.min(a.y, b.y), a.x, Math.max(a.y, b.y), { c: c, w: 1 }); L(g, b.x, Math.min(a.y, b.y), b.x, Math.max(a.y, b.y), { c: c, w: 1 }); L(g, a.x, ym, b.x, ym, { c: c, w: 1 });
     LAB_(g, iso(String(Math.abs(nb))) + ' ' + D.o.T('bars') + ' · ' + iso(P_.dur(p1.t - p0.t)) + (vol ? ' · ' + D.o.T('vol') + ' ' + iso(P_.big(vol)) : ''), (a.x + b.x) / 2, Math.max(a.y, b.y) + 13, { align: 'center', bg: c });
   };
+  /* Bars pattern (TradingView): the bars between the two clicks are copied once; the copy is drawn from the first
+     anchor, stretched to the second, and can be moved, mirrored (time reversed) or flipped (price turned over) */
+  GEO.barpat = function (D, d, g, P, W, H, s) {
+    var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var B = s.bp;
+    if (!B || !B.length) { var bars = D.o.bars(), t0 = Math.min(d.pts[0].t, d.pts[1].t), t1 = Math.max(d.pts[0].t, d.pts[1].t); B = []; bars.forEach(function (q) { if (q.t >= t0 && q.t <= t1 && B.length < 400) B.push([q.o, q.h, q.l, q.c]); }); if (!B.length) { L(g, a.x, a.y, b.x, b.y, { d: 2 }); return; } }
+    var n = B.length, base = B[0][0], off = d.pts[0].p - base, se = D.o.series, mode = s.bm || 'hl', line = [];
+    var step = n > 1 ? (b.x - a.x) / (n - 1) : 0;
+    for (var i = 0; i < n; i++) {
+      var q = B[s.mir ? n - 1 - i : i], x = a.x + step * i;
+      var v = function (z) { return se.priceToCoordinate((s.flip ? base - (z - base) : z) + off); };
+      if (mode === 'hl') { var yh = v(q[1]), yl = v(q[2]); if (yh != null && yl != null) L(g, x, yh, x, yl, { d: 0 }); }
+      else { var y = v(q[{ o: 0, h: 1, l: 2, c: 3 }[mode] || 3]); if (y != null) line.push([x, y]); }
+    }
+    if (line.length > 1) PL(g, line, { d: 0 });
+  };
+  /* Ghost feed (TradingView): click the path the price may take; candles are made along it, each opening at the last close */
+  GEO.ghost = function (D, d, g, P, W, H, s) {
+    var pts = d.pts, bars = D.o.bars(), sec = D.o.sec(), ts = D.o.chart.timeScale(), se = D.o.series; if (pts.length < 2) return;
+    var seed = 0, id = String(d.id || 'g'); for (var z = 0; z < id.length; z++) seed = (seed * 31 + id.charCodeAt(z)) >>> 0;
+    var rnd = function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    var sp = Math.abs((ts.logicalToCoordinate(1) || 0) - (ts.logicalToCoordinate(0) || 0)) || 6, bw = Math.max(1, sp * 0.7);
+    var upC = s.uc || '#26a69a', dnC = s.dc || '#ef5350', prev = pts[0].p;
+    for (var k = 1; k < pts.length; k++) {
+      var l0 = Math.round(t2l(bars, pts[k - 1].t, sec)), l1 = Math.round(t2l(bars, pts[k].t, sec)), N = l1 - l0; if (!(N > 0)) continue;
+      var p0 = pts[k - 1].p, p1 = pts[k].p, avg = Math.abs(p1 - p0) / N || Math.abs(p0) * 0.002;
+      for (var j = 1; j <= N; j++) {
+        var lg = l0 + j, tgt = p0 + (p1 - p0) * j / N, c = j === N ? p1 : tgt + (rnd() - 0.5) * avg * 1.2, o = prev;
+        var hi = Math.max(o, c) + rnd() * avg * 0.8, lo = Math.min(o, c) - rnd() * avg * 0.8; prev = c;
+        var x = ts.logicalToCoordinate(Math.floor(lg)); if (x == null) { var x0 = ts.logicalToCoordinate(0); x = x0 == null ? null : x0 + lg * sp; } if (x == null || x < -sp || x > W + sp) continue;
+        var yo = se.priceToCoordinate(o), yc = se.priceToCoordinate(c), yh = se.priceToCoordinate(hi), yl = se.priceToCoordinate(lo); if (yo == null || yc == null || yh == null || yl == null) continue;
+        var col = c >= o ? upC : dnC;
+        L(g, x, yh, x, yl, { c: col, w: 1, d: 0, ga: 0.6 });
+        g.ops.push({ t: 'r', x: x - bw / 2, y: Math.min(yo, yc), w: bw, h: Math.max(1, Math.abs(yc - yo)), c: col, a: 0.5 });
+      }
+    }
+  };
+  /* Anchored volume profile: from the anchor to the last bar, as in TradingView */
+  GEO.avp = function (D, d, g, P, W, H, s) {
+    var bars = D.o.bars(); if (!bars.length || !ok(P[0])) return; var lt = bars[bars.length - 1].t; if (lt <= d.pts[0].t) return;
+    var q = D.toPx({ t: lt, p: d.pts[0].p }); if (!ok(q)) return;
+    GEO.vrp(D, { pts: [d.pts[0], { t: lt, p: d.pts[0].p }] }, g, [P[0], q], W, H, s);
+  };
   GEO.zoom = function (D, d, g, P) { var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; g.ops.push({ t: 'r', x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(b.x - a.x), h: Math.abs(b.y - a.y), c: '#38bdf8', a: 0.12, stroke: 1 }); };
 
   /* ---- brushes, arrows and shapes */
@@ -412,6 +454,25 @@
     var a = P[0]; if (!ok(a)) return; PL(g, ell(a.x, a.y - 10, 8, 8, 0, Math.PI * 2), { fill: 0.95 }); L(g, a.x, a.y - 2, a.x, a.y, { w: 2 });
     g.ops.push({ t: 'txt', s: 'i', x: a.x, y: a.y - 10, c: '#0b0b0c', fs: 11, align: 'center' });
     LAB_(g, s.x || D.o.T('t_note'), a.x + 12, a.y - 10, { align: 'left', bg: '#1f1f24', fg: s.tc || '#e5e7eb', border: 1, fs: s.fs });
+  };
+  /* Anchored text (TradingView): text held at a place on the screen, not on the chart, so it stays put while the chart scrolls */
+  GEO.atext = function (D, d, g, P, W, H, s) {
+    var fx = s.fx != null ? s.fx : 0.1, fy = s.fy != null ? s.fy : 0.1, x = Math.max(0, Math.min(1, fx)) * W, y = Math.max(0, Math.min(1, fy)) * H;
+    P[0] = { x: x, y: y }; var fs = s.fs || 14;
+    g.ops.push({ t: 'txt', s: s.x || D.o.T('t_atext'), x: x, y: y + fs / 2 + 2, c: s.c || DEF.c, fs: fs, align: 'left', lines: 1 });
+  };
+  /* Pin: a pin on the chart; its words open beside it when the pin is pointed at or selected */
+  GEO.pin = function (D, d, g, P, W, H, s) {
+    var a = P[0]; if (!ok(a)) return; var hy = a.y - 20;
+    PL(g, [[a.x, a.y], [a.x - 6, hy + 3], [a.x + 6, hy + 3]], { close: 1, fill: 1, w: 1, d: 0 });
+    PL(g, ell(a.x, hy, 8, 8, 0, Math.PI * 2), { fill: 1, d: 0, w: 1 }); PL(g, ell(a.x, hy, 3, 3, 0, Math.PI * 2), { fill: 1, c: '#ffffff', d: 0, w: 1 });
+    var on = D.sel === d.id || D.hover === d.id || (D.root && (D.root.sel === d.id || D.root.hover === d.id));
+    if (s.x && on) LAB_(g, s.x, a.x + 12, hy, { align: 'left', bg: '#1f1f24', fg: s.tc || '#e5e7eb', border: 1, fs: s.fs, big: 1 });
+  };
+  /* Table: a grid of cells written by the visitor, its top left corner on the anchor */
+  GEO.table = function (D, d, g, P, W, H, s) {
+    var a = P[0]; if (!ok(a)) return; var tb = Array.isArray(s.tb) && s.tb.length ? s.tb : [['', '', ''], ['', '', ''], ['', '', '']];
+    g.ops.push({ t: 'tbl', rows: tb, x: a.x, y: a.y, fs: s.fs || 12, tc: s.tc || '#e5e7eb', bg: s.f === false ? null : rgba(s.c || DEF.c, s.fo != null ? s.fo : 0.12) });
   };
   GEO.signpost = function (D, d, g, P, W, H, s) {
     var a = P[0]; if (!ok(a)) return; var top = a.y - 46; L(g, a.x, a.y, a.x, top + 9, { w: 1.5 }); PL(g, ell(a.x, a.y, 3, 3, 0, Math.PI * 2), { fill: 1 });
@@ -543,6 +604,18 @@
         var f2 = op.fs || 12; ctx.font = (op.emo ? '' : '700 ') + f2 + 'px ' + (op.emo ? '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif' : 'Vazirmatn, Tahoma, sans-serif');
         ctx.fillStyle = op.c || col; ctx.textAlign = op.align || 'left'; ctx.textBaseline = 'middle'; ctx.fillText(op.s, op.x, op.y);
         var tw = ctx.measureText(op.s).width; op.box = [op.align === 'center' ? op.x - tw / 2 : op.x, op.y - f2 / 2 - 2, tw, f2 + 4];
+      }
+      else if (op.t === 'tbl') {
+        var tf = op.fs, rh = tf + 12, cw = [], R = op.rows; ctx.font = '600 ' + tf + 'px Vazirmatn, Tahoma, sans-serif'; ctx.setLineDash([]);
+        R.forEach(function (row) { row.forEach(function (cell, ci) { var w2 = ctx.measureText(String(cell || '')).width + 16; cw[ci] = Math.max(cw[ci] || 44, w2); }); });
+        var TW = cw.reduce(function (u, v) { return u + v; }, 0), TH = rh * R.length;
+        ctx.fillStyle = '#16161a'; ctx.fillRect(op.x, op.y, TW, TH); if (op.bg) { ctx.fillStyle = op.bg; ctx.fillRect(op.x, op.y, TW, TH); }
+        ctx.lineWidth = 1; ctx.strokeStyle = c; ctx.strokeRect(op.x + 0.5, op.y + 0.5, TW, TH);
+        var xx = op.x; cw.forEach(function (w3, ci) { if (ci) { ctx.beginPath(); ctx.moveTo(xx + 0.5, op.y); ctx.lineTo(xx + 0.5, op.y + TH); ctx.stroke(); } xx += w3; });
+        for (var ri = 1; ri < R.length; ri++) { ctx.beginPath(); ctx.moveTo(op.x, op.y + rh * ri + 0.5); ctx.lineTo(op.x + TW, op.y + rh * ri + 0.5); ctx.stroke(); }
+        ctx.fillStyle = op.tc; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+        R.forEach(function (row, ri2) { var x2 = op.x; row.forEach(function (cell, ci) { ctx.fillText(String(cell || ''), x2 + cw[ci] / 2, op.y + rh * ri2 + rh / 2 + 0.5); x2 += cw[ci]; }); });
+        op.box = [op.x, op.y, TW, TH];
       }
       else if (op.t === 'stk') {
         /* a sticker: the word on a rounded badge, a soft shadow under it and a light edge on top so it reads on any theme */
@@ -999,6 +1072,7 @@
     this._eat = true; stop(e); this.lockChart(true);
     var start = this.toData(q.x, q.y, false);
     this.drag = { d: h.d, part: h.part, from: start, orig: JSON.parse(JSON.stringify(h.d.pts)), q: q, moved: false };
+    if (h.d.k === 'atext') { var s0 = h.d.s || {}; this.drag.s0 = { fx: s0.fx != null ? s0.fx : 0.1, fy: s0.fy != null ? s0.fy : 0.1 }; }
     this.o.el.style.cursor = 'grabbing';
   };
   Drawer.prototype.move = function (e, n) {
@@ -1014,6 +1088,7 @@
       stop(e);
       var D = this.drag, d = D.d, now = this.toData(q.x, q.y, false); if (!now || !D.from) return;
       if (Math.hypot(q.x - D.q.x, q.y - D.q.y) > 2) D.moved = true;
+      if (D.s0) { var pnA = this.pane(); if (pnA.w && pnA.h) { d.s = Object.assign({}, d.s, { fx: +Math.max(0, Math.min(0.98, D.s0.fx + (q.x - D.q.x) / pnA.w)).toFixed(4), fy: +Math.max(0, Math.min(0.98, D.s0.fy + (q.y - D.q.y) / pnA.h)).toFixed(4) }); } this.req(); return; }
       var bars = this.o.bars(), sec = this.o.sec();
       if (D.part === 'body') {
         var dl = Math.round(t2l(bars, now.t, sec) - t2l(bars, D.from.t, sec)), dp = now.p - D.from.p;
@@ -1045,7 +1120,7 @@
     this._downAt = null;
     if (this.drag) {
       var D = this.drag; this.drag = null; this.o.el.style.cursor = '';
-      if (D.moved) this.o.changed(this.o.sym(), 'move', D.orig, D.d);
+      if (D.moved) { if (D.s0) D.d._s0 = D.s0; this.o.changed(this.o.sym(), 'move', D.orig, D.d); delete D.d._s0; }
     }
     this._eat = false; this.lockChart(false);
   };
@@ -1061,6 +1136,7 @@
     ['f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc'].forEach(function (x) { if (st[x] !== undefined) s[x] = st[x]; });
     if (k === 'text') s.x = '';
     if (k === 'emoji') { s.x = (this.o.emoji && this.o.emoji()) || '\u2B50'; s.fs = 26; }
+    if (k === 'barpat') s.c = st.c || '#2962ff'; if (k === 'table') s.tb = [['', '', ''], ['', '', ''], ['', '', '']];
     if (k === 'arrowup') s.c = st.c || '#34d399'; if (k === 'arrowdn') s.c = st.c || '#ff5a4d';
     return s;
   };
@@ -1076,6 +1152,14 @@
         var C = this.toData(cx, cy); if (C) d.pts.push({ t: C.t, p: C.p });
       }
     }
+    if (d.k === 'barpat' && d.pts.length === 2) {
+      /* the bars between the two clicks are copied now, so the pattern keeps its shape wherever it is moved */
+      var bb = this.o.bars(), u0 = Math.min(d.pts[0].t, d.pts[1].t), u1 = Math.max(d.pts[0].t, d.pts[1].t), cp = [];
+      bb.forEach(function (q) { if (q.t >= u0 && q.t <= u1 && cp.length < 400) cp.push([q.o, q.h, q.l, q.c].map(function (v) { return +(+v).toPrecision(10); })); });
+      if (cp.length < 2) { this.req(); return; }
+      var tA = cp.length ? u0 : d.pts[0].t; d.pts = [{ t: u0, p: cp[0][0] }, { t: u1, p: cp[cp.length - 1][3] }]; d.s = Object.assign({}, d.s, { bp: cp }); void tA;
+    }
+    if (d.k === 'atext') { var pn0 = this.pane(), q0 = this.toPx(d.pts[0]); if (q0 && q0.y != null && pn0.w && pn0.h) d.s = Object.assign({}, d.s, { fx: +(q0.x / pn0.w).toFixed(4), fy: +(q0.y / pn0.h).toFixed(4) }); }
     if (this.o.pn) d.pn = this.o.pn;
     this.o.changed(this.o.sym(), 'add', null, d);
     if (!this.keep) this.setTool(null); else this.req();

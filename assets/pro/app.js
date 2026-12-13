@@ -104,6 +104,9 @@
     proj: '<path d="M3 18 10 6l11 8z"/>',
     avwap: '<path d="M3 18c4 0 5-6 9-6s5 3 9-6"/><circle cx="3" cy="18" r="1.8"/>',
     vrp: '<path d="M4 4v16"/><path d="M4 6h6M4 9h10M4 12h15M4 15h9M4 18h5"/>',
+    avp: '<circle cx="4" cy="12" r="1.8"/><path d="M4 12h0M7 6h6M7 9h10M7 12h13M7 15h8M7 18h4"/>',
+    barpat: '<path d="M4 8v8M7 6v8M10 9v9"/><path d="M14 8v8M17 6v8M20 9v9" stroke-dasharray="2 1.5"/>',
+    ghost: '<path d="M5 9v8M12 6v8M19 4v7"/><rect x="3.5" y="11" width="3" height="4"/><rect x="10.5" y="8" width="3" height="4" stroke-dasharray="2 1"/><rect x="17.5" y="5" width="3" height="4" stroke-dasharray="2 1"/>',
     prange: '<path d="M12 4v16"/><path d="M8 8l4-4 4 4M8 16l4 4 4-4"/><path d="M5 4h14M5 20h14"/>',
     drange: '<path d="M4 12h16"/><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/><path d="M4 5v14M20 5v14"/>',
     hl: '<path d="M5 19l5-1 9-9-4-4-9 9z" fill="rgba(250,204,21,.35)"/><path d="M3 21h18"/>',
@@ -125,6 +128,9 @@
     plabel: '<path d="M3 12l5-6h13v12H8z"/>',
     pnote: '<circle cx="5" cy="18" r="2"/><path d="M6.5 16.5 12 11"/><rect x="11" y="4" width="10" height="7" rx="1.5"/>',
     flag: '<path d="M5 21V4"/><path d="M5 4h12l-3 4 3 4H5"/>',
+    atext: '<path d="M7 7V5h10v2"/><path d="M12 5v11"/><path d="M3 20h4M17 20h4M3 3v3M21 3v3"/>',
+    pin: '<circle cx="12" cy="8" r="5"/><circle cx="12" cy="8" r="1.5" fill="currentColor"/><path d="M9.5 12.5 12 21l2.5-8.5"/>',
+    table: '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M3 14.5h18M9 5v14M15 5v14"/>',
     emoji: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h0M15 9h0"/>',
     zoom: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2M8 11h6M11 8v6"/>',
     zoomin: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2M8 11h6M11 8v6"/>',
@@ -1889,7 +1895,9 @@
   function drawSnap(sym) { return { sym: sym, list: JSON.parse(JSON.stringify(DRAW[sym] || [])) }; }
   function drawChanged(sym, why, before, dd) {
     if (why === 'add') { undo.push(drawSnap(sym)); (DRAW[sym] = DRAW[sym] || []).push(dd); }
-    else if (why === 'move') { var snap = drawSnap(sym); snap.list = snap.list.map(function (x) { return x.id === dd.id ? Object.assign({}, x, { pts: before }) : x; }); undo.push(snap); }
+    else if (why === 'move') { var snap = drawSnap(sym); snap.list = snap.list.map(function (x) { return x.id === dd.id ? Object.assign({}, x, { pts: before }, dd._s0 ? { s: Object.assign({}, x.s, dd._s0) } : {}) : x; }); undo.push(snap);
+      /* a save or another tab's copy read in while the drawing was being dragged rebuilt the list from disk; the dragged copy is the one to keep */
+      var LL = DRAW[sym] || []; for (var ii = 0; ii < LL.length; ii++) if (LL[ii].id === dd.id && LL[ii] !== dd) { LL[ii] = dd; break; } }
     else undo.push(drawSnap(sym));
     if (undo.length > 80) undo.shift(); redo = [];
     afterDraw(sym);
@@ -1904,7 +1912,26 @@
   function doUndo() { var s = undo.pop(); if (!s) return; redo.push(drawSnap(s.sym)); DRAW[s.sym] = s.list; afterDraw(s.sym); }
   function doRedo() { var s = redo.pop(); if (!s) return; undo.push(drawSnap(s.sym)); DRAW[s.sym] = s.list; afterDraw(s.sym); }
   function paintUndo() { var u = $('#pm-undo'), r = $('#pm-redo'); if (u) u.disabled = !undo.length; if (r) r.disabled = !redo.length; }
+  /* TradingView's table: a grid of cells, rows and columns added or taken away here */
+  function editTable(dd) {
+    var sym = active().cfg.sym, tb = (Array.isArray(dd.s && dd.s.tb) && dd.s.tb.length ? dd.s.tb : [['', '', ''], ['', '', ''], ['', '', '']]).map(function (r) { return r.slice(); });
+    var f = h('<form class="pm-ask pm-tbled"><div class="pm-tblg" dir="auto"></div><div class="pm-row pm-tblb"></div><div class="pm-row"><button class="pm-btn pri" type="submit">' + esc(T('ok')) + '</button><button class="pm-btn" type="button" data-x>' + esc(T('cancel')) + '</button></div></form>');
+    var grid = $('.pm-tblg', f), bb = $('.pm-tblb', f);
+    function read() { $$('input', grid).forEach(function (inp) { tb[+inp.dataset.r][+inp.dataset.c] = inp.value; }); }
+    function draw() {
+      grid.innerHTML = ''; var nc = tb[0].length; grid.style.display = 'grid'; grid.style.gridTemplateColumns = 'repeat(' + nc + ', minmax(70px, 1fr))'; grid.style.gap = '4px'; grid.style.maxHeight = '50vh'; grid.style.overflow = 'auto';
+      tb.forEach(function (r, ri) { r.forEach(function (cv, ci) { var inp = h('<input class="pm-in" maxlength="60">'); inp.value = cv || ''; inp.dataset.r = ri; inp.dataset.c = ci; grid.appendChild(inp); }); });
+    }
+    [['tblAddR', function () { if (tb.length < 20) tb.push(tb[0].map(function () { return ''; })); }], ['tblDelR', function () { if (tb.length > 1) tb.pop(); }],
+      ['tblAddC', function () { if (tb[0].length < 10) tb.forEach(function (r) { r.push(''); }); }], ['tblDelC', function () { if (tb[0].length > 1) tb.forEach(function (r) { r.pop(); }); }]].forEach(function (x) {
+      var b = h('<button type="button" class="pm-btn pm-sm"></button>'); b.textContent = T(x[0]); b.onclick = function () { read(); x[1](); draw(); }; bb.appendChild(b);
+    });
+    draw();
+    f.onsubmit = function (e) { e.preventDefault(); read(); closeModal(); var out = tb.map(function (r) { return r.map(function (v) { return String(v || '').slice(0, 60); }); }); mutate(sym, function (L) { L.forEach(function (x) { if (x.id === dd.id) { x.s = Object.assign({}, x.s || {}, { tb: out }); } }); }); };
+    $('[data-x]', f).onclick = closeModal; modal(T('t_table'), f);
+  }
   function editText(dd) {
+    if (dd.k === 'table') return editTable(dd);
     var sym = active().cfg.sym;
     ask(T('editText'), (dd.s && dd.s.x) || '', function (v) { mutate(sym, function (L) { L.forEach(function (x) { if (x.id === dd.id) { x.s = x.s || {}; x.s.x = v.slice(0, 120); } }); }); }, T('textPh'));
   }
@@ -2769,6 +2796,10 @@
     if (isFinite(s.dv)) o.dv = Math.max(0.5, Math.min(5, +s.dv));
     if (isFinite(s.rows)) o.rows = Math.max(6, Math.min(80, Math.round(+s.rows)));
     if (/^#[0-9a-fA-F]{6}$/.test(s.tc)) o.tc = s.tc;
+    if (['hl', 'o', 'h', 'l', 'c'].indexOf(s.bm) >= 0) o.bm = s.bm; if (s.mir) o.mir = true; if (s.flip) o.flip = true;
+    if (isFinite(s.fx) && isFinite(s.fy)) { o.fx = Math.max(0, Math.min(1, +s.fx)); o.fy = Math.max(0, Math.min(1, +s.fy)); }
+    if (Array.isArray(s.tb)) o.tb = s.tb.slice(0, 20).map(function (r) { return (Array.isArray(r) ? r : []).slice(0, 10).map(function (v) { return String(v == null ? '' : v).slice(0, 60); }); }).filter(function (r) { return r.length; });
+    if (Array.isArray(s.bp)) { var bp = s.bp.slice(0, 400).filter(function (q) { return Array.isArray(q) && q.length === 4 && q.every(function (v) { return isFinite(v); }); }).map(function (q) { return q.map(Number); }); if (bp.length > 1) o.bp = bp; }
     if (Array.isArray(s.lv)) { var lv = s.lv.slice(0, 24).map(Number).filter(function (v) { return isFinite(v) && v >= -10 && v <= 100; }); if (lv.length) o.lv = lv; }
     if (Array.isArray(s.hv)) { var hv = s.hv.filter(function (v) { return ['S', 'm', 'h', 'D', 'W', 'M'].indexOf(v) >= 0; }); if (hv.length) o.hv = hv; }
     var r = { id: String(x.id || P.uid()).slice(0, 20), k: x.k, pts: pts, s: o, lk: !!x.lk, hd: !!x.hd };
@@ -3781,9 +3812,9 @@
     { id: 'lines', rows: [['trend', 'ray', 'info', 'ext', 'angle', 'hline', 'hray', 'vline', 'cross'], ['channel', 'regress', 'flat', 'disjoint'], ['pitch', 'schiff', 'mschiff', 'inside']], heads: ['g_lines', 'g_channels', 'g_pitch'] },
     { id: 'fib', rows: [['fib', 'fibext', 'fibch', 'fibtz', 'fibfan', 'fibtime', 'fibcirc', 'fibspiral', 'fibarc', 'fibwedge', 'pitchfan'], ['gannbox', 'gannsq', 'gann']], heads: ['g_fib', 'g_gann'] },
     { id: 'pat', rows: [['xabcd', 'cypher', 'hs', 'abcd', 'tri', 'drives'], ['ewimp', 'ewcor', 'ewtri', 'ewdbl', 'ewtrp'], ['cyclic', 'tcycle', 'sine']], heads: ['g_pat', 'g_elliott', 'g_cycles'] },
-    { id: 'fc', rows: [['long', 'short', 'forecast', 'proj'], ['avwap', 'vrp'], ['prange', 'drange', 'measure']], heads: ['g_proj', 'g_vol', 'g_measurer'] },
+    { id: 'fc', rows: [['long', 'short', 'forecast', 'barpat', 'ghost', 'proj'], ['avwap', 'vrp', 'avp'], ['prange', 'drange', 'measure']], heads: ['g_proj', 'g_vol', 'g_measurer'] },
     { id: 'shape', rows: [['brush', 'hl'], ['arrowmk', 'arrow', 'arrowup', 'arrowdn'], ['rect', 'rrect', 'path', 'circ', 'circle', 'poly', 'tri3', 'arc', 'curve', 'dcurve']], heads: ['g_brush', 'g_arrows', 'g_shapes'] },
-    { id: 'ann', rows: [['text', 'note', 'callout', 'comment', 'signpost', 'plabel', 'pnote', 'flag']], heads: ['g_text'] },
+    { id: 'ann', rows: [['text', 'atext', 'note', 'pnote', 'pin', 'table', 'callout', 'comment', 'plabel', 'signpost', 'flag']], heads: ['g_text'] },
     { id: 'emo', emoji: 1 }
   ];
   var EMOJI = ['⭐', '🚀', '🔥', '💥', '⚡', '💰', '💸', '💎', '🎯', '📌', '🚩', '⚠️', '✅', '❌', '❓', '❗',
@@ -4163,7 +4194,7 @@
      style new drawings of that tool are born with. They live in the visitor's own store beside the workspace,
      so "Export everything" carries them to another device. */
   var PRE = S.get('ek_pro_dpre', {}); if (!PRE || typeof PRE !== 'object' || Array.isArray(PRE)) PRE = {};
-  var PREK = ['c', 'w', 'd', 'f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc'];
+  var PREK = ['c', 'w', 'd', 'f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'bm', 'mir', 'flip'];
   function preOf(k) { var o = PRE[k]; if (!o || typeof o !== 'object') o = PRE[k] = { def: null, list: [] }; if (!Array.isArray(o.list)) o.list = []; return o; }
   function preStyle(k, ns) { var o = {}; PREK.forEach(function (x) { if (ns[x] !== undefined) o[x] = ns[x]; }); if (k === 'emoji' && ns.x) o.x = ns.x; return o; }
   function preSave() { S.set('ek_pro_dpre', PRE); }
@@ -4171,7 +4202,7 @@
   /* ---- a drawing's settings: Style · Text · Coordinates · Visibility (TradingView's four tabs) */
   var LVKIND = { fib: 'FIB', fibext: 'FIBX', fibch: 1, fibtz: 1, fibfan: 1, fibtime: 1, fibcirc: 1, fibarc: 1, fibwedge: 1, pitchfan: 1, gannbox: 1 };
   var EXTK = { trend: 1, arrow: 1, channel: 1, fib: 1, fibext: 1, info: 1, regress: 1, flat: 1, fibch: 1 };
-  var FILLK = { rect: 1, circle: 1, channel: 1, rrect: 1, circ: 1, poly: 1, tri3: 1, arc: 1, regress: 1, flat: 1, disjoint: 1, pitch: 1, schiff: 1, mschiff: 1, inside: 1, fibch: 1, gannbox: 1, gannsq: 1, xabcd: 1, cypher: 1, hs: 1, tri: 1, tcycle: 1, proj: 1 };
+  var FILLK = { table: 1, rect: 1, circle: 1, channel: 1, rrect: 1, circ: 1, poly: 1, tri3: 1, arc: 1, regress: 1, flat: 1, disjoint: 1, pitch: 1, schiff: 1, mschiff: 1, inside: 1, fibch: 1, gannbox: 1, gannsq: 1, xabcd: 1, cypher: 1, hs: 1, tri: 1, tcycle: 1, proj: 1 };
   var TFCATS = [['S', 'vSec'], ['m', 'vMin'], ['h', 'vHour'], ['D', 'vDay'], ['W', 'vWeek'], ['M', 'vMonth']];
   function drawSettings(cell, dd) {
     var sym = cell.cfg.sym, s = dd.s || {}, k = dd.k, tabs = [['style', 'stStyle']];
@@ -4189,15 +4220,17 @@
     if (EXTK[k]) { if (k === 'trend' || k === 'arrow' || k === 'info') { exl = h('<input type="checkbox">'); exl.checked = !!s.l; P1.appendChild(row('stExtL', exl)); } exr = h('<input type="checkbox">'); exr.checked = !!s.r; P1.appendChild(row('stExtR', exr)); }
     if (LVKIND[k]) { var def = LVKIND[k] === 'FIB' ? P.FIB : LVKIND[k] === 'FIBX' ? P.FIBX : P.LV[k]; lvIn = h('<input class="pm-in" dir="ltr" maxlength="200">'); lvIn.value = (s.lv && s.lv.length ? s.lv : def).join(', '); P1.appendChild(row('stLevels', lvIn)); var rs = h('<button type="button" class="pm-btn sm"></button>'); rs.textContent = T('stReset'); rs.onclick = function () { lvIn.value = def.join(', '); }; P1.appendChild(rs); }
     if (k === 'regress') { dv = h('<input type="number" class="pm-in" min="0.5" max="5" step="0.1" dir="ltr">'); dv.value = s.dv || 2; P1.appendChild(row('stDev', dv)); }
-    if (k === 'vrp') { rows = h('<input type="number" class="pm-in" min="6" max="80" step="1" dir="ltr">'); rows.value = s.rows || 24; P1.appendChild(row('stRows', rows)); }
+    var bmS = null, mirC = null, flipC = null;
+    if (k === 'barpat') { bmS = h('<select class="pm-in"></select>'); [['hl', 'bmHL'], ['o', 'bmO'], ['h', 'bmH'], ['l', 'bmL'], ['c', 'bmC']].forEach(function (x) { var o = h('<option></option>'); o.value = x[0]; o.textContent = T(x[1]); if ((s.bm || 'hl') === x[0]) o.selected = true; bmS.appendChild(o); }); P1.appendChild(row('stMode', bmS)); mirC = h('<input type="checkbox">'); mirC.checked = !!s.mir; P1.appendChild(row('stMirror', mirC)); flipC = h('<input type="checkbox">'); flipC.checked = !!s.flip; P1.appendChild(row('stFlip', flipC)); }
+    if (k === 'vrp' || k === 'avp') { rows = h('<input type="number" class="pm-in" min="6" max="80" step="1" dir="ltr">'); rows.value = s.rows || 24; P1.appendChild(row('stRows', rows)); }
     panes.style = P1;
     /* text */
     var tx = null, fs = null, tcol = null;
     if (P.TEXTY[k] || k === 'emoji') {
       var P2 = h('<div></div>');
       if (k === 'emoji' && /^(stk|ico):/.test(s.x || '')) { tx = null; } else if (k === 'emoji') { tx = h('<select class="pm-in"></select>'); [s.x].concat(st.emoR || [], EMOJI).filter(function (x, i2, a2) { return x && !/^(stk|ico):/.test(x) && a2.indexOf(x) === i2; }).forEach(function (em) { var o = h('<option></option>'); o.value = em; o.textContent = em; if (s.x === em) o.selected = true; tx.appendChild(o); }); P2.appendChild(row('t_emoji', tx)); }
-      else { tx = h('<textarea class="pm-in" rows="3" maxlength="120"></textarea>'); tx.value = s.x || ''; P2.appendChild(row('stTextL', tx)); tcol = h('<input type="color" class="pm-in">'); tcol.value = /^#[0-9a-f]{6}$/i.test(s.tc || '') ? s.tc : (k === 'text' ? (s.c || '#f7931a') : '#0b0b0c'); if (k !== 'text') P2.appendChild(row('stTextC', tcol)); else tcol = null; }
-      fs = h('<select class="pm-in"></select>'); [10, 11, 12, 14, 16, 20, 24, 28, 32, 40].forEach(function (n) { var o = h('<option></option>'); o.value = n; o.textContent = n; if ((s.fs || (k === 'emoji' ? 26 : k === 'text' ? 14 : 11)) === n) o.selected = true; fs.appendChild(o); });
+      else { tx = h('<textarea class="pm-in" rows="3" maxlength="120"></textarea>'); tx.value = s.x || ''; P2.appendChild(row('stTextL', tx)); tcol = h('<input type="color" class="pm-in">'); tcol.value = /^#[0-9a-f]{6}$/i.test(s.tc || '') ? s.tc : (k === 'text' || k === 'atext' ? (s.c || '#f7931a') : k === 'pin' ? '#e5e7eb' : '#0b0b0c'); if (k !== 'text' && k !== 'atext') P2.appendChild(row('stTextC', tcol)); else tcol = null; }
+      fs = h('<select class="pm-in"></select>'); [10, 11, 12, 14, 16, 20, 24, 28, 32, 40].forEach(function (n) { var o = h('<option></option>'); o.value = n; o.textContent = n; if ((s.fs || (k === 'emoji' ? 26 : k === 'text' || k === 'atext' ? 14 : 11)) === n) o.selected = true; fs.appendChild(o); });
       if (k === 'emoji' && [10, 11, 12, 14, 16, 20, 24, 28, 32, 40].indexOf(s.fs || 26) < 0) { var o26 = h('<option selected></option>'); o26.value = s.fs || 26; o26.textContent = s.fs || 26; fs.appendChild(o26); }
       P2.appendChild(row('stSize', fs)); panes.text = P2;
     }
@@ -4228,6 +4261,7 @@
     if (exl) ns.l = exl.checked; if (exr) ns.r = exr.checked;
     if (lvIn) { var lv = lvIn.value.split(/[,\s،]+/).filter(Boolean).map(Number); if (!lv.length || lv.length > 24 || lv.some(function (v) { return !isFinite(v) || v < -10 || v > 100; })) { toast(T('stBadLv')); return null; } ns.lv = lv; }
     if (dv) ns.dv = Math.max(0.5, Math.min(5, +dv.value || 2)); if (rows) ns.rows = Math.max(6, Math.min(80, Math.round(+rows.value || 24)));
+    if (bmS) { ns.bm = bmS.value; ns.mir = mirC.checked; ns.flip = flipC.checked; }
     if (tx) ns.x = String(tx.value).slice(0, 120); if (k === 'emoji' && !P.emoOk(ns.x)) ns.x = '⭐'; if (fs) ns.fs = Math.max(8, Math.min(48, +fs.value || 14)); if (tcol) ns.tc = tcol.value;
     return ns;
     }
