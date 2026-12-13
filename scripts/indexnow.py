@@ -55,7 +55,7 @@ def main():
         tr = p.get("tr") or {}
         for lg in ("en", "ckb"):
             if isinstance(tr.get(lg), dict) and tr[lg].get("text"):
-                urls.append(f"{SITE}/{lg}/p/{p['id']}/")
+                urls.append(f"{SITE}/{'krd' if lg == 'ckb' else lg}/p/{p['id']}/")   # Kurdish is published at /krd/ (scripts/krd_paths.py)
     if st.get("last_day") != today:
         urls += [f"{SITE}/", f"{SITE}/daily/{today}/", f"{SITE}/daily/", f"{SITE}/fear-greed/", f"{SITE}/sitemap.xml"]
         urls += daily_pages()

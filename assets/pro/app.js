@@ -19,7 +19,8 @@
   var PAGE_LANG = de.getAttribute('data-pro-lang'); if (PAGE_LANG && (!LROW[PAGE_LANG] || SITE.indexOf(PAGE_LANG) >= 0)) PAGE_LANG = null;
   function detectLang() {
     if (PAGE_LANG) return PAGE_LANG;
-    var q = /[?&]lang=(fa|ckb|en|ar)\b/.exec(location.search), ls = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    var q = /[?&]lang=(fa|ckb|krd|en|ar)\b/.exec(location.search), ls = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    if (q && q[1] === 'krd') q[1] = 'ckb';   /* Kurdish is krd in addresses (owner 2026-12-13: .krd), ckb inside */
     if (q) { try { localStorage.removeItem('ek_pro_lang'); if (q[1] === 'ar') { localStorage.setItem('ek_ar', '1'); localStorage.setItem('ck_lang', 'en'); } else { localStorage.removeItem('ek_ar'); localStorage.setItem('ck_lang', q[1]); } } catch (e) { } return q[1]; }
     if (ls('ek_ar') === '1') return 'ar';
     var l = ls('ck_lang'); return ['fa', 'ckb', 'en'].indexOf(l) >= 0 ? l : 'en';
@@ -42,7 +43,8 @@
       } else localStorage.setItem('ek_pro_lang', l);
     } catch (e) { }
     if (l === LANG && (PAGE_LANG ? true : SITE.indexOf(l) >= 0)) { closeModal(); return; }
-    location.href = SITE.indexOf(l) >= 0 ? '/market/?lang=' + l : '/market/' + l + '/';
+    /* Kurdish addresses use krd, both dialects: /market/?lang=krd (Sorani), /market/krd/kmr/ (Kurmanji) */
+    location.href = SITE.indexOf(l) >= 0 ? '/market/?lang=' + (l === 'ckb' ? 'krd' : l) : '/market/' + (l === 'kmr' ? 'krd/kmr' : l) + '/';
   }
   var DIG = { fa: '۰۱۲۳۴۵۶۷۸۹', ckb: '٠١٢٣٤٥٦٧٨٩', ar: '٠١٢٣٤٥٦٧٨٩' };
   function loc(n) { var m = DIG[LANG]; return m ? String(n).replace(/\d/g, function (c) { return m[c]; }) : String(n); }

@@ -134,7 +134,7 @@ def encyclopedia(T):
             continue
         names = {}
         for lg in ("fa", "en", "ckb"):
-            d = T.read(f"/encyclopedia/t/{lg}/{fn}")
+            d = T.read(f"/encyclopedia/t/{'krd' if lg == 'ckb' else lg}/{fn}")   # Kurdish lives at t/krd/ (owner, 2026-12-13)
             m = H1.search(d or "")
             names[lg] = text(m.group(1)) if m else ""
         if names["fa"]:

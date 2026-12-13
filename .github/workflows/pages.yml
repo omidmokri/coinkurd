@@ -95,6 +95,12 @@ jobs:
       - name: Site-wide sitemap (every indexable page and tool, sitemap index, robots lines)
         continue-on-error: true
         run: python scripts/sitemap_all.py
+      # Kurdish, both dialects, at /krd/ (owner, 2026-12-13): moves the built /ckb/, /kmr/, /market/ckb|kmr/ there,
+      # rewrites the links and leaves a forward at every old address. Not continue-on-error: a half-moved site must
+      # not deploy (the last good one stays live).
+      - name: Kurdish addresses at /krd/ (old /ckb/ and /kmr/ addresses forward there)
+        timeout-minutes: 5
+        run: python scripts/krd_paths.py
       - name: Leak guard (no indicator source may ever reach the public repo or site)
         run: python scripts/leak_guard.py
       - uses: actions/configure-pages@v5

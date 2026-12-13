@@ -219,7 +219,10 @@ const toneCls=tn=>tn==='good'?'good':tn==='warn'?'warn':tn==='bad'?'bad':'';
 function statusLabel(sid){const s=S.meta&&S.meta.term_status.find(x=>x.id===sid);return s?s.label[S.lang]:sid}
 function stateLabel(sid){const s=S.meta&&S.meta.editorial_states.find(x=>x.id===sid);return s?s.label[S.lang]:sid}
 function lvlLabel(n){return t()['lvl'+n]||n}
-const href=(page,arg)=>'#/'+S.lang+'/'+page+(arg?'/'+encodeURIComponent(arg):'');
+/* Kurdish is krd in addresses (owner 2026-12-13: .krd is Kurdistan's domain); inside the app it stays ckb.
+   Old #/ckb/ links still open. */
+const seg=l=>l==='ckb'?'krd':l, unseg=l=>l==='krd'?'ckb':l;
+const href=(page,arg)=>'#/'+seg(S.lang)+'/'+page+(arg?'/'+encodeURIComponent(arg):'');
 
 /* ---------------- data ---------------- */
 async function boot(){
@@ -234,8 +237,8 @@ async function boot(){
     return;
   }
   const savedLang=lsGet('lang',null);
-  const h=location.hash.match(/^#\/(fa|ckb|en)\//);
-  S.lang=h?h[1]:(savedLang&&LANGS.includes(savedLang)?savedLang:'fa');
+  const h=location.hash.match(/^#\/(fa|ckb|krd|en)\//);
+  S.lang=h?unseg(h[1]):(savedLang&&LANGS.includes(savedLang)?savedLang:'fa');
   const th=lsGet('theme',null); if(th)document.documentElement.setAttribute('data-theme',th);
   applyLang();
   window.addEventListener('hashchange',route);
@@ -287,7 +290,7 @@ function wireChrome(){
   document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{
     const parts=(location.hash||'').replace(/^#\//,'').split('/');
     S.lang=b.dataset.lang;
-    if(parts.length>=2){parts[0]=S.lang;location.hash='#/'+parts.join('/')}
+    if(parts.length>=2){parts[0]=seg(S.lang);location.hash='#/'+parts.join('/')}
     else location.hash=href('home');
     applyLang();route();
   }));
@@ -420,6 +423,7 @@ function ac(raw){
 function route(){
   const h=(location.hash||'').replace(/^#\/?/,'');
   const p=h.split('/').filter(Boolean).map(decodeURIComponent);
+  if(p.length)p[0]=unseg(p[0]);
   if(p.length&&LANGS.includes(p[0])){
     if(p[0]!==S.lang){S.lang=p[0];applyLang()}
     p.shift();

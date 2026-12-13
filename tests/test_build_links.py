@@ -50,7 +50,7 @@ def main():
         put(root, "academy/f1/f1-l3/index.html", "درس پنهان", main="<p>بیت‌کوین بیت‌کوین</p>", head='<meta name="robots" content="noindex">')
         put(root, "encyclopedia/t/fa/halving.html", "هاوینگ", main=None)
         put(root, "encyclopedia/t/en/halving.html", "Halving", main=None)
-        put(root, "encyclopedia/t/ckb/halving.html", "هاڤینگ", main=None)
+        put(root, "encyclopedia/t/krd/halving.html", "هاڤینگ", main=None)
         orig = B.glossary
         B.glossary = lambda: G
         try:
