@@ -19,6 +19,9 @@ services:
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     mem_limit: ${STREAM_MEM:-3g}
+    # the live picture must not stutter: when the server is busy (the indicators runner), the stream gets the larger share
+    # of the processor; with nothing else running this changes nothing
+    cpu_shares: ${STREAM_CPU_SHARES:-8192}
     pids_limit: 2048
     stop_grace_period: 10s
     logging:
