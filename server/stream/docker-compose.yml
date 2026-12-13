@@ -1,0 +1,26 @@
+# «نبرد من» 24/7 on YouTube: one container (virtual screen + browser + ffmpeg). Settings in .env, chosen by stream.sh.
+services:
+  stream:
+    build: .
+    image: entekhab-stream:1
+    container_name: entekhab-stream
+    restart: unless-stopped
+    user: "10902:10902"
+    env_file: .env
+    environment:
+      MODE: live
+      KEY_FILE: /run/secrets/youtube.key
+    volumes:
+      - /etc/entekhab/youtube-key:/run/secrets/youtube.key:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=2g,mode=1777
+    shm_size: 1g
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: ${STREAM_MEM:-3g}
+    pids_limit: 2048
+    stop_grace_period: 10s
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }
