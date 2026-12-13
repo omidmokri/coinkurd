@@ -95,6 +95,8 @@ function startFf(out) {
 
 if (MODE === 'bench') {
   if (E.SHOT) await new Promise(r => spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'x11grab', '-video_size', `${W}x${H}`, '-i', `${DISP}.0+0,0`, '-frames:v', '1', E.SHOT]).on('exit', r));
+  if (E.SHOT && AUDIO) await new Promise(r => { let o = ''; const f = spawn('ffmpeg', ['-hide_banner', '-nostats', '-f', 'pulse', '-i', 's.monitor', '-t', '8', '-af', 'volumedetect', '-f', 'null', '-']);
+    f.stderr.on('data', d => o += d); f.on('exit', () => { log('#sound', (o.match(/(mean|max)_volume: [-\d.]+ dB/g) || ['none']).join(' · ')); r(); }); });
   const idle = await pageFps(8);
   const ff = startFf('null'); prog = {};
   await sleep(5000); const t0 = Date.now(), f0 = +prog.frame || 0;
