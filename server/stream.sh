@@ -7,7 +7,7 @@
 #   4. starts the live, checks it, and adds the helper command: entekhab-stream status|logs|restart|stop|start|key|bench
 # The key is never printed. Nothing else on the server is changed.
 set -Eeuo pipefail
-COMMIT="d27e68ede65b7241a0d7cbac82b68069d801b4c3"
+COMMIT="2388959de4159d0d3a0cead94e3ad39527c3e2a9"
 DIR=/opt/entekhab/stream
 KEYF=/etc/entekhab/youtube-key
 SUID=10902
@@ -47,8 +47,8 @@ fi
 say "2/5 stream files"
 mkdir -p "$DIR"; cd "$DIR"
 get() { curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/stream/$1" -o "$1.new"; echo "$2  $1.new" | sha256sum -c --quiet || die "$1 did not match its checksum"; mv "$1.new" "$1"; }
-get stream.mjs 7593852299d19eaa3a5269a74d96484e3c583a42821ac1c795e6a5e5f6dc01bb
-get overlay.js f9f094a2f5852117c57f3e20e94217dd84367fa3e1fe51cec83b48456f2c7dd8
+get stream.mjs f5b196378cfa19ab5046f790dbc3e4ccfc5818179073de46f1fffdc13e5d496d
+get overlay.js c74bee311a21960db2979603e980ffc1ec1030b481a63dfc822053620b9162e3
 get Dockerfile 6a6415eee0afffc964a6b86a5617ddfc12735996d55421ff294c32ab1e48931f
 get docker-compose.yml 1c20f4e60092994385cad614b450b86994b26113baebf52df04155b735aab330
 ok "files checked"
