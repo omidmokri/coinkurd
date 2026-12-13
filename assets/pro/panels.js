@@ -29,12 +29,26 @@
   function setSiteList(a) { S.set('ek_watch', a); W.siteEdited = 1; saveW(); }
   if (!W || typeof W !== 'object' || !Array.isArray(W.lists)) W = { lists: [], cur: 'site', flags: {}, sort: null, ff: null, fresh: 1 };
   W.flags = W.flags && typeof W.flags === 'object' ? W.flags : {};
+  if (W.ord && typeof W.ord !== 'object') delete W.ord;
   function saveW() { S.set('ek_pro_watch', W); }
   var FLAGS = { r: '#ff5a4d', o: '#f7931a', y: '#facc15', g: '#34d399', b: '#38bdf8', p: '#a78bfa' };
   var TOP = [];
   P.getJSON('/data/market.json?v=' + Math.floor(Date.now() / 3e5)).then(function (m) { TOP = (m.coins || []).map(function (c) { return c.coin; }); P.universe().then(function (u) { var set = new Set(u); TOP = TOP.filter(function (c) { return set.has(c); }).slice(0, 30); if (W.cur === 'top' && curBox) drawWatch(curBox); }); }, function () { });
   /* built-in lists: every Binance coin, and Iran's market in toman (currencies, gold, coins, silver, tether) */
   var ALLB = []; P.universe().then(function (u) { ALLB = u || []; if (W.cur === 'all' && curBox) drawWatch(curBox); });
+  /* owner 2026-12-13: every market of the site can be a list here, futures too (the same lists as the symbol search) */
+  var MK = null, MKL = ['fut', 'irt', 'forex', 'gm', 'dom', 'bs'], MKE = { fut: '⚡ ', irt: '🪙 ', forex: '🌍 ', gm: '🏛️ ', dom: '📊 ', bs: '🏦 ' };
+  if (P.markets) P.markets().then(function (m) { MK = m || {}; if (MKL.indexOf(W.cur) >= 0 && curBox) drawWatch(curBox); }, function () { MK = {}; });
+  function mkList(k) { if (!MK) return []; var a = MK[k === 'forex' ? 'fx2' : k] || []; return Array.isArray(a) ? a : []; }
+  function isMk(k) { return MKL.indexOf(k) >= 0; }
+  /* a built-in list keeps the order the trader dragged it into; what is new comes after */
+  function ordered(k, a) {
+    var o = W.ord && Array.isArray(W.ord[k]) ? W.ord[k] : null; if (!o) return a;
+    var has = {}, seen = {}, out = []; a.forEach(function (x) { has[x] = 1; });
+    o.forEach(function (x) { if (has[x] && !seen[x]) { seen[x] = 1; out.push(x); } });
+    a.forEach(function (x) { if (!seen[x]) out.push(x); });
+    return out;
+  }
   /* the visitor's currency (fx.js): «💱 coins in EUR» = tether's rate and the top coins in that currency */
   function curQ() { return P.fx ? P.fx.cur() : 'IRT'; }
   function isLocalQ(q) { return q !== 'IRT' && q !== 'USD'; }
@@ -46,14 +60,16 @@
   function normCur() {
     if (W.cur === 'loc' && !isLocalQ(curQ())) W.cur = curQ() === 'IRT' ? 'iran' : 'site';
     if (W.cur === 'iran' && !irCtx()) W.cur = isLocalQ(curQ()) ? 'loc' : 'site';
+    if (W.cur === 'irt' && !irCtx()) W.cur = 'site';
   }
   normCur();
   function listSyms() {
     normCur();
-    var a = W.cur === 'site' ? siteList() : W.cur === 'top' ? TOP : W.cur === 'all' ? ALLB : W.cur === 'iran' ? (P.irList ? P.irList() : []) : W.cur === 'loc' ? locList() : ((W.lists[W.cur | 0] || {}).s || []);
+    var a = W.cur === 'site' ? siteList() : W.cur === 'top' ? TOP : W.cur === 'all' ? ALLB : W.cur === 'iran' ? (P.irList ? P.irList() : []) : W.cur === 'loc' ? locList() : isMk(W.cur) ? mkList(W.cur) : ((W.lists[W.cur | 0] || {}).s || []);
+    if (!editable()) a = ordered(String(W.cur), a);
     return a.filter(function (s) { return !isSec(s) && (P.hasLogo ? P.hasLogo(s) : !P._logoSet || P._logoSet.has(s)); });      /* never a coin without its logo */
   }
-  function editable() { return W.cur !== 'top' && W.cur !== 'all' && W.cur !== 'iran' && W.cur !== 'loc'; }
+  function editable() { return W.cur !== 'top' && W.cur !== 'all' && W.cur !== 'iran' && W.cur !== 'loc' && !isMk(W.cur); }
   /* ---- sections (as on TradingView/Faraz): a list's layout is its symbols with '§name' headers between them.
      Custom lists keep the headers in their own array; the site-wide star list (ek_watch, read by other pages) stays
      symbols only, and its headers live in W.lay.site, matched against it every time it is drawn. */
@@ -83,18 +99,18 @@
   function addTo(sym) {
     if (!A.SYM_RE.test(sym)) return;
     if (W.cur === 'site') { var a = siteList(); if (a.indexOf(sym) < 0) { a.push(sym); setSiteList(a); } }
-    else if (W.cur !== 'top') { var L = W.lists[W.cur | 0]; if (L && L.s.indexOf(sym) < 0) L.s.push(sym); saveW(); }
+    else if (editable()) { var L = W.lists[W.cur | 0]; if (L && L.s.indexOf(sym) < 0) L.s.push(sym); saveW(); }
   }
   function removeFrom(sym) {
     if (W.cur === 'site') setSiteList(siteList().filter(function (x) { return x !== sym; }));
-    else if (W.cur !== 'top') { var L = W.lists[W.cur | 0]; if (L) L.s = L.s.filter(function (x) { return x !== sym; }); saveW(); }
+    else if (editable()) { var L = W.lists[W.cur | 0]; if (L) L.s = L.s.filter(function (x) { return x !== sym; }); saveW(); }
   }
   P.watchSyms = function () { return siteList(); };
   var curBox = null;
   function drawWatch(box) {
     curBox = box; normCur();
     var lists = [{ k: 'site', n: '⭐ ' + T('myList') }].concat(isLocalQ(curQ()) ? [{ k: 'loc', n: '💱 ' + T('locList', { c: P.fx ? P.fx.sq(curQ()) : curQ() }) }] : [], [{ k: 'top', n: '🔥 ' + T('topVol') }, { k: 'all', n: '🌐 ' + T('allBinance') }],
-      irCtx() ? [{ k: 'iran', n: '💵 ' + T('iranMarket') }] : []).concat(W.lists.map(function (l, i) { return { k: String(i), n: l.n }; }));
+      irCtx() ? [{ k: 'iran', n: '💵 ' + T('iranMarket') }] : [], MKL.filter(function (k) { return k !== 'irt' || irCtx(); }).map(function (k) { return { k: k, n: MKE[k] + T('cat_' + k) }; })).concat(W.lists.map(function (l, i) { return { k: String(i), n: l.n }; }));
     box.innerHTML = '<div class="pm-ph"><select class="pm-sel" aria-label="' + esc(T('lists')) + '">' + lists.map(function (l) { return '<option value="' + l.k + '"' + (String(W.cur) === l.k ? ' selected' : '') + '>' + esc(l.n) + '</option>'; }).join('') + '</select>' +
       '<button type="button" class="pm-ib" data-a="scr" title="' + esc(T('screener')) + '">' + ic('tpl') + '</button><button type="button" class="pm-ib" data-a="add" title="' + esc(T('addSym')) + '">' + ic('plus') + '</button><button type="button" class="pm-ib" data-a="more" title="' + esc(T('more')) + '">' + ic('menu') + '</button></div>' +
       '<div class="pm-flags"><button type="button" class="pm-fl' + (!W.ff && !W.fs ? ' on' : '') + '" data-f="">' + esc(T('all')) + '</button>' + Object.keys(FLAGS).map(function (f) { return '<button type="button" class="pm-fl' + (W.ff === f ? ' on' : '') + '" data-f="' + f + '" style="--c:' + FLAGS[f] + '" aria-label="' + f + '"><i></i></button>'; }).join('') +
@@ -233,7 +249,7 @@
     if (q) syms = syms.filter(function (s) { var I = P.inst ? P.inst(s) : null; return s.toLowerCase().indexOf(q) >= 0 || (I && I.name && (I.name.fa + I.name.ckb + I.name.ar + I.name.en).toLowerCase().indexOf(q) >= 0); });
     if (W.sort) { var k = W.sort.k, dd = W.sort.d; syms = syms.slice().sort(function (a, b) { var x = P.tickers.d[a], y = P.tickers.d[b]; var va = k === 's' ? a : x ? (k === 'c' ? x.c : x.chg) : null, vb = k === 's' ? b : y ? (k === 'c' ? y.c : y.chg) : null; if (va == null) return 1; if (vb == null) return -1; return (va > vb ? 1 : va < vb ? -1 : 0) * dd; }); }
     want('watch', syms.length > 40 ? syms.slice(0, 30) : syms);
-    var act = A.active() && A.active().cfg.sym, plain = W.sort || W.ff || W.fs || q || !editable(), seq = syms, hid = {};
+    var act = A.active() && A.active().cfg.sym, plain = W.sort || W.ff || W.fs || q || !editable(), seq = syms, hid = {}, canDrag = !(W.sort || W.ff || W.fs || q);
     if (!plain && sections().length) {                    /* in its own order: headers between the rows; a collapsed header hides its rows */
       var okSet = {}; syms.forEach(function (x) { okSet[x] = 1; }); seq = []; var cur = null;
       W.col = W.col || {};
@@ -248,10 +264,12 @@
     wl.innerHTML = seq.length ? seq.map(function (s) {
       if (isSec(s)) return head(s);
       var f = W.flags[s];
-      return '<div class="pm-wr' + (s === act ? ' on' : '') + '" role="listitem" data-s="' + s + '"><button type="button" class="pm-wf" style="--c:' + (f ? FLAGS[f] : 'transparent') + '" aria-label="' + esc(T('flag')) + '"></button>' +
+      return '<div class="pm-wr' + (s === act ? ' on' : '') + '" role="listitem" data-s="' + s + '"><span class="pm-wg" title="' + esc(T('dragRow')) + '" aria-hidden="true">' + GRIP + '</span><button type="button" class="pm-wf" style="--c:' + (f ? FLAGS[f] : 'transparent') + '" aria-label="' + esc(T('flag')) + '"></button>' +
         '<button type="button" class="pm-wn"><img src="' + esc(P.logo(s)) + '" alt="" width="20" height="20" loading="lazy"><b>' + label(s) + '</b></button><span class="pm-num pm-wc">—</span><span class="pm-num pm-wp">—</span>' +
         (editable() ? '<button type="button" class="pm-ib pm-wx" aria-label="' + esc(T('remove')) + '">' + ic('x') + '</button>' : '') + '</div>';
     }).join('') : '<p class="pm-empty">' + esc(W.ff || W.fs ? T('noFlagged') : T('emptyList')) + '</p>';
+    wl.classList.toggle('pm-nodrag', !canDrag);
+    if (canDrag) $$('.pm-wg', wl).forEach(function (g) { g.onpointerdown = function (e) { dragRow(e, g, wl, box); }; });
     $$('.pm-wr', wl).forEach(function (r) {
       var s = r.getAttribute('data-s');
       $('.pm-wn', r).onclick = function () { A.applySym(s); };
@@ -267,6 +285,62 @@
       r.oncontextmenu = function (e) { e.preventDefault(); secMenu(r, x, box); };
     });
     summary(box);
+  }
+  /* ---- reorder by hand (owner 2026-12-13): drag a row by its grip, on a phone too; «move up / down» in its menu.
+     A user list keeps the new order in its layout (headers included); a built-in list keeps it in W.ord. */
+  var GRIP = '<svg viewBox="0 0 10 16" width="8" height="14" fill="currentColor"><circle cx="2.5" cy="3" r="1.4"/><circle cx="7.5" cy="3" r="1.4"/><circle cx="2.5" cy="8" r="1.4"/><circle cx="7.5" cy="8" r="1.4"/><circle cx="2.5" cy="13" r="1.4"/><circle cx="7.5" cy="13" r="1.4"/></svg>';
+  function commitOrder(wl, box) {
+    var dom = $$('.pm-wr, .pm-wsec', wl).map(function (e) { return e.getAttribute('data-s') || e.getAttribute('data-sec'); });
+    if (editable()) {
+      var old = layout(), out = dom.slice(), inOut = {};
+      out.forEach(function (x) { inOut[x] = 1; });
+      /* rows not on screen (a folded section, a coin without its logo) stay right after what came before them */
+      old.forEach(function (x, i) {
+        if (inOut[x]) return;
+        var j = i - 1; while (j >= 0 && !inOut[old[j]]) j--;
+        var at = j < 0 ? 0 : out.indexOf(old[j]) + 1; out.splice(at, 0, x); inOut[x] = 1;
+      });
+      setLayout(out);
+    } else {
+      W.ord = W.ord || {}; var k = String(W.cur), base = listSyms(), on = {};
+      dom.forEach(function (x) { on[x] = 1; });
+      W.ord[k] = dom.concat(base.filter(function (x) { return !on[x]; })).slice(0, 3000); saveW();
+    }
+    rows(box);
+  }
+  function dragRow(e, g, wl, box) {
+    if (e.button > 0) return;
+    var row = g.closest('.pm-wr'); if (!row) return;
+    e.preventDefault();
+    var moved = false, y0 = e.clientY, timer = null, lastY = e.clientY;
+    /* the row moves in the page while it is dragged, which drops a pointer capture: follow the pointer on the document */
+    var pid = e.pointerId, D = document;
+    row.classList.add('pm-drag'); wl.classList.add('pm-dragging');
+    function place(y) {
+      var items = $$('.pm-wr, .pm-wsec', wl).filter(function (x) { return x !== row; }), before = null;
+      for (var i = 0; i < items.length; i++) { var r = items[i].getBoundingClientRect(); if (y < r.top + r.height / 2) { before = items[i]; break; } }
+      if (before) { if (row.nextElementSibling !== before) { wl.insertBefore(row, before); moved = true; } }
+      else if (wl.lastElementChild !== row) { wl.appendChild(row); moved = true; }
+    }
+    function edge() {                                   /* near the top or bottom edge the list scrolls by itself */
+      var r = wl.getBoundingClientRect(), d = lastY < r.top + 28 ? -8 : lastY > r.bottom - 28 ? 8 : 0;
+      if (d) { wl.scrollTop += d; place(lastY); }
+    }
+    function mv(ev) { if (ev.pointerId !== pid) return; ev.preventDefault(); lastY = ev.clientY; if (Math.abs(ev.clientY - y0) > 3) place(ev.clientY); }
+    timer = setInterval(edge, 30);
+    function end(ev) {
+      if (ev && ev.pointerId !== pid) return;
+      clearInterval(timer); D.removeEventListener('pointermove', mv); D.removeEventListener('pointerup', end); D.removeEventListener('pointercancel', end);
+      row.classList.remove('pm-drag'); wl.classList.remove('pm-dragging');
+      if (moved) commitOrder(wl, box);
+    }
+    D.addEventListener('pointermove', mv, { passive: false }); D.addEventListener('pointerup', end); D.addEventListener('pointercancel', end);
+  }
+  function moveBy(s, d, box) {
+    var wl = $('.pm-wl', box), row = wl && wl.querySelector('.pm-wr[data-s="' + s + '"]'); if (!row) return;
+    var sib = d < 0 ? row.previousElementSibling : row.nextElementSibling; if (!sib) return;
+    if (d < 0) wl.insertBefore(row, sib); else wl.insertBefore(sib, row);
+    commitOrder(wl, box);
   }
   function paintRow(r, s, flash) {
     var t = P.tickers.d[s]; if (!t) return;
@@ -322,6 +396,7 @@
   }
   function rowMenu(anchor, s, box) {
     var items = [{ label: T('openChart'), act: function () { A.applySym(s); } }, { label: T('newAlert'), icon: 'bell', act: function () { A.applySym(s); P.alertDialog(A.active()); } }];
+    if (!(W.sort || W.ff || W.fs || (($('.pm-wq', box) || {}).value || '').trim())) items.push({ label: '↑ ' + T('moveUp'), act: function () { moveBy(s, -1, box); } }, { label: '↓ ' + T('moveDown'), act: function () { moveBy(s, 1, box); } });
     if (editable()) items.push({ label: T('remove'), icon: 'trash', act: function () { removeFrom(s); rows(box); } });
     if (editable() && sections().length) {
       items.push({ head: T('moveToSection') }, { label: T('noSection'), act: function () { moveTo(s, null, box); } });
@@ -347,6 +422,7 @@
     A.menu(anchor, items);
   }
   function pickSym(cb) {                               /* add any symbol of any market to a list */
+    if (A.symbolSearch) { A.symbolSearch('', function (s) { if (A.SYM_RE.test(s)) cb(s); }); return; }
     var box = h('<div class="pm-ss"><input class="pm-in" type="search" autocomplete="off"><div class="pm-ssl"></div></div>'), inp = $('input', box), list = $('.pm-ssl', box), U = null;
     inp.placeholder = T('searchSym');
     function draw() {

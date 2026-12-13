@@ -31,7 +31,7 @@
   var FIBX = [0, 0.382, 0.618, 1, 1.272, 1.618, 2, 2.618];
   var FIBC = ['#9ca3af', '#f87171', '#fb923c', '#facc15', '#34d399', '#22d3ee', '#9ca3af', '#a78bfa', '#60a5fa', '#f472b6'];
   var GANN = [[8, '8/1'], [4, '4/1'], [3, '3/1'], [2, '2/1'], [1, '1/1'], [1 / 2, '1/2'], [1 / 3, '1/3'], [1 / 4, '1/4'], [1 / 8, '1/8']];
-  var DEF = { c: '#f7931a', w: 2, d: 0 };
+  var DEF = { c: '#f7931a', w: 1, d: 0 };   /* owner 2026-12-13: every drawing tool starts at 1px, as in TradingView */
   var uid = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); };
 
   /* ---------------------------------------------------------------- time <-> logical index (works left of the data and in the future) */
@@ -346,14 +346,14 @@
   GEO.prange = function (D, d, g, P) {
     var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var p0 = d.pts[0], p1 = d.pts[1], up = p1.p >= p0.p, c = up ? '#38bdf8' : '#ff5a4d', xm = (a.x + b.x) / 2;
     g.ops.push({ t: 'r', x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(b.x - a.x), h: Math.abs(b.y - a.y), c: c, a: 0.14 });
-    L(g, Math.min(a.x, b.x), a.y, Math.max(a.x, b.x), a.y, { c: c, w: 1 }); L(g, Math.min(a.x, b.x), b.y, Math.max(a.x, b.x), b.y, { c: c, w: 1 }); L(g, xm, a.y, xm, b.y, { c: c, w: 1.5 });
+    L(g, Math.min(a.x, b.x), a.y, Math.max(a.x, b.x), a.y, { c: c, w: 1 }); L(g, Math.min(a.x, b.x), b.y, Math.max(a.x, b.x), b.y, { c: c, w: 1 }); L(g, xm, a.y, xm, b.y, { c: c, w: 1 });
     LAB_(g, iso((up ? '+' : '') + D.o.fmt(p1.p - p0.p) + ' (' + (up ? '+' : '') + pct(p0.p, p1.p).toFixed(2) + '%)'), xm, up ? Math.min(a.y, b.y) - 13 : Math.max(a.y, b.y) + 13, { align: 'center', bg: c });
   };
   GEO.drange = function (D, d, g, P) {
     var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var bars = D.o.bars(), sec = D.o.sec(), p0 = d.pts[0], p1 = d.pts[1], c = '#38bdf8', ym = (a.y + b.y) / 2;
     var nb = Math.round(t2l(bars, p1.t, sec) - t2l(bars, p0.t, sec)), vol = 0, t0 = Math.min(p0.t, p1.t), t1 = Math.max(p0.t, p1.t); bars.forEach(function (q) { if (q.t >= t0 && q.t <= t1) vol += q.v || 0; });
     g.ops.push({ t: 'r', x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(b.x - a.x), h: Math.abs(b.y - a.y), c: c, a: 0.14 });
-    L(g, a.x, Math.min(a.y, b.y), a.x, Math.max(a.y, b.y), { c: c, w: 1 }); L(g, b.x, Math.min(a.y, b.y), b.x, Math.max(a.y, b.y), { c: c, w: 1 }); L(g, a.x, ym, b.x, ym, { c: c, w: 1.5 });
+    L(g, a.x, Math.min(a.y, b.y), a.x, Math.max(a.y, b.y), { c: c, w: 1 }); L(g, b.x, Math.min(a.y, b.y), b.x, Math.max(a.y, b.y), { c: c, w: 1 }); L(g, a.x, ym, b.x, ym, { c: c, w: 1 });
     LAB_(g, iso(String(Math.abs(nb))) + ' ' + D.o.T('bars') + ' · ' + iso(P_.dur(p1.t - p0.t)) + (vol ? ' · ' + D.o.T('vol') + ' ' + iso(P_.big(vol)) : ''), (a.x + b.x) / 2, Math.max(a.y, b.y) + 13, { align: 'center', bg: c });
   };
   GEO.zoom = function (D, d, g, P) { var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; g.ops.push({ t: 'r', x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(b.x - a.x), h: Math.abs(b.y - a.y), c: '#38bdf8', a: 0.12, stroke: 1 }); };
@@ -737,7 +737,7 @@
   };
   Drawer.prototype.paintOne = function (ctx, d, W, H, selected, hovered) {
     var g = this.geo(d, W, H); if (!g) return;
-    var s = d.s || DEF, col = s.c || DEF.c, lw = (s.w || 2) + (hovered ? 0.6 : 0), fmt = this.o.fmt, T = this.o.T, k = d.k;
+    var s = d.s || DEF, col = s.c || DEF.c, lw = (s.w || 1) + (hovered ? 0.6 : 0), fmt = this.o.fmt, T = this.o.T, k = d.k;
     ctx.lineWidth = lw; ctx.strokeStyle = col; dash(ctx, s.d);
     if (g.ops) runOps(ctx, g, col, lw, s.d, s);
     g.polys.forEach(function (pl) { ctx.fillStyle = rgba(col, 0.07); ctx.beginPath(); pl.forEach(function (p, i) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.fill(); });
@@ -759,15 +759,34 @@
         if (s.f !== false) { ctx.fillStyle = rgba(col, 0.12); ctx.fillRect(bx[0], bx[1], bx[2], bx[3]); }
         ctx.strokeRect(bx[0], bx[1], bx[2], bx[3]);
         if (s.x) { ctx.setLineDash([]); ctx.fillStyle = col; ctx.font = '600 12px Vazirmatn, Tahoma, sans-serif'; ctx.textBaseline = 'top'; ctx.textAlign = 'left'; ctx.fillText(s.x, bx[0] + 5, bx[1] + 4); }
-      } else {                                         /* measure */
-        var p0 = d.pts[0], p1 = d.pts[1], up = p1.p >= p0.p, mc = up ? '#38bdf8' : '#ff5a4d', bars = this.o.bars(), sec = this.o.sec();
-        var nb = Math.round(t2l(bars, p1.t, sec) - t2l(bars, p0.t, sec)), dur = Math.abs(p1.t - p0.t);
-        ctx.fillStyle = rgba(mc, 0.16); ctx.fillRect(bx[0], bx[1], bx[2], bx[3]);
-        ctx.setLineDash([]); ctx.strokeStyle = mc; ctx.lineWidth = 1.5;
-        var xm = bx[0] + bx[2] / 2, ya = g.px[0].y, yb = g.px[1].y;
-        ctx.beginPath(); ctx.moveTo(xm, ya); ctx.lineTo(xm, yb); ctx.stroke();
-        var txt = iso((up ? '+' : '') + fmt(p1.p - p0.p) + ' (' + (up ? '+' : '') + pct(p0.p, p1.p).toFixed(2) + '%)') + ' · ' + iso(String(Math.abs(nb))) + ' ' + T('bars') + ' · ' + iso(P.dur(dur));
-        label(ctx, txt, xm, (up ? bx[1] - 14 : bx[1] + bx[3] + 14), mc, '#0b0b0c', 'center');
+      } else {                                         /* measure: TradingView's «Date and price range» look (owner 2026-12-13) */
+        var p0 = d.pts[0], p1 = d.pts[1], up = p1.p >= p0.p, mc = '#2962ff', bars = this.o.bars(), sec = this.o.sec();
+        var nb = Math.round(t2l(bars, p1.t, sec) - t2l(bars, p0.t, sec)), dur = Math.abs(p1.t - p0.t), t0 = Math.min(p0.t, p1.t), t1 = Math.max(p0.t, p1.t), vol = 0;
+        (bars || []).forEach(function (q) { if (q.t >= t0 && q.t <= t1) vol += q.v || 0; });
+        var sym = this.o.sym ? this.o.sym() : '', dp = P.precFor ? P.precFor(sym, p0.p) : 2, ch = p1.p - p0.p, tk = Math.round(ch * Math.pow(10, dp));
+        ctx.fillStyle = rgba(mc, 0.2); ctx.fillRect(bx[0], bx[1], bx[2], bx[3]);
+        ctx.setLineDash([]); ctx.strokeStyle = mc; ctx.lineWidth = 1;
+        var xa = g.px[0].x, xb = g.px[1].x, ya = g.px[0].y, yb = g.px[1].y, xm = bx[0] + bx[2] / 2, ym = bx[1] + bx[3] / 2;
+        /* a line through the middle each way, with an open arrowhead where the measure ends */
+        function arw(x0, y0, x1, y1) {
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+          var L0 = Math.hypot(x1 - x0, y1 - y0); if (L0 < 4) return; var an = Math.atan2(y1 - y0, x1 - x0), z = Math.min(9, L0 / 2);
+          ctx.beginPath(); ctx.moveTo(x1 - z * Math.cos(an - 0.6), y1 - z * Math.sin(an - 0.6)); ctx.lineTo(x1, y1); ctx.lineTo(x1 - z * Math.cos(an + 0.6), y1 - z * Math.sin(an + 0.6)); ctx.stroke();
+        }
+        arw(xa, ym, xb, ym); arw(xm, ya, xm, yb);
+        var rtl = document.documentElement.dir === 'rtl', sg = function (v) { return v > 0 ? '+' : v < 0 ? '\u2212' : ''; };
+        function dd(s0) { s0 = Math.abs(s0); var D0 = Math.floor(s0 / 86400), H0 = Math.floor(s0 % 86400 / 3600), M0 = Math.floor(s0 % 3600 / 60); return D0 ? D0 + 'd' + (H0 ? ' ' + H0 + 'h' : '') : H0 ? H0 + 'h' + (M0 ? ' ' + M0 + 'm' : '') : M0 ? M0 + 'm' : Math.round(s0) + 's'; }
+        var lines = [
+          iso(sg(ch) + fmt(Math.abs(ch)) + ' (' + sg(ch) + Math.abs(pct(p0.p, p1.p)).toFixed(2) + '%) ' + sg(tk) + Math.abs(tk).toLocaleString('en-US')),
+          iso(String(Math.abs(nb))) + ' ' + T('bars') + (rtl ? '\u060C ' : ', ') + iso(dd(dur))
+        ];
+        if (vol) lines.push(T('vol') + ' ' + iso(P.big(vol)));
+        ctx.font = '500 12px Vazirmatn, Tahoma, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        var lh = 18, bw = 0; lines.forEach(function (t) { bw = Math.max(bw, ctx.measureText(t).width); }); bw += 16;
+        var cw0 = ctx.canvas.clientWidth || ctx.canvas.width, bh = lines.length * lh + 8, ly = up ? bx[1] - 8 - bh : bx[1] + bx[3] + 8, lx = Math.max(4, Math.min(xm - bw / 2, cw0 - 70 - bw));   /* stays clear of the price scale */
+        var tx = lx + bw / 2;
+        ctx.fillStyle = 'rgba(42,46,57,.96)'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(lx, ly, bw, bh, 4); else ctx.rect(lx, ly, bw, bh); ctx.fill();
+        ctx.fillStyle = '#ffffff'; lines.forEach(function (t, i) { ctx.fillText(t, tx, ly + 4 + lh * i + lh / 2 + 0.5); });
       }
     }
     if (g.levels) {
@@ -1007,7 +1026,7 @@
   };
   Drawer.prototype.style = function (k) {
     var st = (this.o.styleFor && this.o.styleFor(k)) || {};
-    var s = { c: st.c || (k === 'measure' ? '#38bdf8' : k === 'fib' || k === 'fibext' ? '#9ca3af' : DEF.c), w: st.w || (k === 'brush' ? 2 : DEF.w), d: st.d || 0 };
+    var s = { c: st.c || (k === 'measure' ? '#38bdf8' : k === 'fib' || k === 'fibext' ? '#9ca3af' : DEF.c), w: st.w || DEF.w, d: st.d || 0 };
     /* the rest of a tool's saved default — fill, extensions, levels, text size — comes along with it */
     ['f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc'].forEach(function (x) { if (st[x] !== undefined) s[x] = st[x]; });
     if (k === 'text') s.x = '';

@@ -1924,7 +1924,8 @@
   }
 
   /* ---- symbol search */
-  function symbolSearch(q) {
+  function symbolSearch(q, onPick) {             /* onPick: the watchlist's «add» uses the same search, every market */
+    var pick = typeof onPick === 'function' ? onPick : applySym;
     var box = h('<div class="pm-ss"><div class="pm-ssh"><input class="pm-in" type="search" autocomplete="off" spellcheck="false"></div><div class="pm-sscat"></div><div class="pm-ssl" role="listbox"></div><p class="pm-note pm-ssn"></p></div>');
     var inp = $('input', box), list = $('.pm-ssl', box), cats = $('.pm-sscat', box), note = $('.pm-ssn', box), cat = 'all', M = null, sel = 0;
     inp.placeholder = T('searchSym'); inp.value = q || '';
@@ -1952,15 +1953,15 @@
           (tk ? '<span class="pm-num">' + P.fmt(tk.c, P.precFor(x, tk.c)) + '</span><span class="pm-num ' + (tk.chg >= 0 ? 'up' : 'dn') + '">' + (tk.chg >= 0 ? '+' : '') + (tk.chg || 0).toFixed(2) + '%</span>' : '') + '</button>';
       }).join('') : '<p class="pm-empty">' + esc(M ? T('noMatch') : T('loading')) + '</p>';
       note.textContent = cat === 'loc' ? T('locNote', { c: Q }) : cat === 'irt' ? T('irtNote') : cat === 'forex' ? T('fx2Note') : cat === 'gm' ? T('gmNote') : cat === 'dom' ? T('domNote') : cat === 'bs' ? T('bsNote') : cat === 'fx' || (cat === 'gold' && IRC) ? T('irNote') : cat === 'fut' ? T('perpNote') + ' ' + T('futNote') : '';
-      $$('[data-s]', list).forEach(function (b) { b.onclick = function () { closeModal(); applySym(b.getAttribute('data-s')); }; });
+      $$('[data-s]', list).forEach(function (b) { b.onclick = function () { closeModal(); pick(b.getAttribute('data-s')); }; });
     }
     inp.oninput = draw;
     inp.onkeydown = function (e) {
       var it = $$('[data-s]', list); if (!it.length) return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); it[sel].classList.remove('on'); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + it.length) % it.length; it[sel].classList.add('on'); it[sel].scrollIntoView({ block: 'nearest' }); }
-      if (e.key === 'Enter') { e.preventDefault(); closeModal(); applySym(it[sel].getAttribute('data-s')); }
+      if (e.key === 'Enter') { e.preventDefault(); closeModal(); pick(it[sel].getAttribute('data-s')); }
     };
-    modal(T('symbol'), box);
+    modal(pick === applySym ? T('symbol') : T('addSym'), box);
     (P.markets ? P.markets() : P.universe().then(function (u) { return { usdt: u, irt: [], ir: [] }; })).then(function (m) { M = m; draw(); }); draw();
     setTimeout(function () { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }, 40);
   }
@@ -3718,9 +3719,9 @@
     if (!curTool || curTool === 'zoom' || curTool === 'measure') return;
     var cell = active(), bar = h('<div class="pm-selbar pm-toolbar" role="toolbar"><b class="pm-tbn"></b></div>'), ls = lastStyle || {};
     $('.pm-tbn', bar).textContent = T('t_' + curTool);
-    function set(k, v) { lastStyle = Object.assign({ c: '#f7931a', w: 2, d: 0 }, lastStyle || {}); lastStyle[k] = v; toolBar(); }
+    function set(k, v) { lastStyle = Object.assign({ c: '#f7931a', w: 1, d: 0 }, lastStyle || {}); lastStyle[k] = v; toolBar(); }
     COLORS.forEach(function (c) { var b = h('<button type="button" class="pm-sw' + ((ls.c || '#f7931a') === c ? ' on' : '') + '" style="background:' + c + '" aria-label="' + c + '"></button>'); b.onclick = function () { set('c', c); }; bar.appendChild(b); });
-    var w = h('<button type="button" class="pm-ib pm-wb">' + (ls.w || 2) + 'px</button>'); w.onclick = function () { set('w', ((ls.w || 2) % 4) + 1); }; bar.appendChild(w);
+    var w = h('<button type="button" class="pm-ib pm-wb">' + (ls.w || 1) + 'px</button>'); w.onclick = function () { set('w', ((ls.w || 1) % 4) + 1); }; bar.appendChild(w);
     var ds = h('<button type="button" class="pm-ib pm-wb">' + ['━', '┅', '┈'][ls.d || 0] + '</button>'); ds.onclick = function () { set('d', ((ls.d || 0) + 1) % 3); }; bar.appendChild(ds);
     var hint = h('<small class="pm-tbh"></small>'); hint.textContent = T('toolHint'); bar.appendChild(hint);
     cell.el.appendChild(bar);
@@ -3974,7 +3975,7 @@
     function row(lbl, el) { var r = h('<label class="pm-drow"><span></span></label>'); $('span', r).textContent = T(lbl); r.appendChild(el); return r; }
     /* style */
     var P1 = h('<div></div>'), col = h('<input type="color" class="pm-in">'); col.value = /^#[0-9a-f]{6}$/i.test(s.c || '') ? s.c : '#f7931a'; P1.appendChild(row('stColor', col));
-    var wd = h('<select class="pm-in"></select>'); [1, 2, 3, 4, 5, 6].forEach(function (n) { var o = h('<option></option>'); o.value = n; o.textContent = n + 'px'; if ((s.w || 2) === n) o.selected = true; wd.appendChild(o); }); P1.appendChild(row('stWidth', wd));
+    var wd = h('<select class="pm-in"></select>'); [1, 2, 3, 4, 5, 6].forEach(function (n) { var o = h('<option></option>'); o.value = n; o.textContent = n + 'px'; if ((s.w || 1) === n) o.selected = true; wd.appendChild(o); }); P1.appendChild(row('stWidth', wd));
     var dsh = h('<select class="pm-in"></select>'); [['stSolid', 0], ['stDashed', 1], ['stDotted', 2]].forEach(function (x) { var o = h('<option></option>'); o.value = x[1]; o.textContent = T(x[0]); if ((s.d || 0) === x[1]) o.selected = true; dsh.appendChild(o); }); P1.appendChild(row('stLine', dsh));
     var fl = null, fo = null, exl = null, exr = null, lvIn = null, dv = null, rows = null;
     if (FILLK[k]) { fl = h('<input type="checkbox">'); fl.checked = s.f !== false; P1.appendChild(row('stFill', fl)); fo = h('<input type="range" min="0" max="60" step="1" class="pm-rng">'); fo.value = Math.round((s.fo != null ? s.fo : 0.1) * 100); P1.appendChild(row('stOpacity', fo)); }
@@ -4118,7 +4119,7 @@
     var sym = cell.cfg.sym, bar = h('<div class="pm-selbar" role="toolbar"></div>');
     function upd(f) { mutate(sym, function (L) { L.forEach(function (x) { if (x.id === dd.id) { x.s = x.s || {}; f(x); lastStyle = { c: x.s.c, w: x.s.w, d: x.s.d }; } }); }); var nd = cell.drawer.find(dd.id); if (nd) selBar(cell, nd); }
     COLORS.forEach(function (c) { var b = h('<button type="button" class="pm-sw' + ((dd.s && dd.s.c) === c ? ' on' : '') + '" style="background:' + c + '" aria-label="' + c + '"></button>'); b.onclick = function () { upd(function (x) { x.s.c = c; }); }; bar.appendChild(b); });
-    var w = h('<button type="button" class="pm-ib pm-wb">' + ((dd.s && dd.s.w) || 2) + 'px</button>'); w.onclick = function () { upd(function (x) { x.s.w = ((x.s.w || 2) % 4) + 1; }); }; bar.appendChild(w);
+    var w = h('<button type="button" class="pm-ib pm-wb">' + ((dd.s && dd.s.w) || 1) + 'px</button>'); w.onclick = function () { upd(function (x) { x.s.w = ((x.s.w || 1) % 4) + 1; }); }; bar.appendChild(w);
     var ds = h('<button type="button" class="pm-ib pm-wb">' + ['━', '┅', '┈'][(dd.s && dd.s.d) || 0] + '</button>'); ds.onclick = function () { upd(function (x) { x.s.d = ((x.s.d || 0) + 1) % 3; }); }; bar.appendChild(ds);
     if (EXTK[dd.k]) { var ex = h('<button type="button" class="pm-ib pm-wb' + (dd.s && dd.s.r ? ' on' : '') + '" title="' + esc(T('extend')) + '">→|</button>'); ex.onclick = function () { upd(function (x) { x.s.r = !x.s.r; }); }; bar.appendChild(ex); }
     var gs = h('<button type="button" class="pm-ib pm-gsb" title="' + esc(T('settings')) + '">' + ic('gear') + '<span>' + esc(T('settings')) + '</span></button>'); gs.onclick = function () { drawSettings(cell, cell.drawer.find(dd.id) || dd); }; bar.appendChild(gs);
@@ -4176,7 +4177,7 @@
     T: T, LANG: function () { return LANG; }, RTL: RTL, loc: loc, esc: esc, h: h, $: $, $$: $$, ic: ic, toast: toast, modal: modal, closeModal: closeModal, ask: ask, confirm: confirmBox,
     menu: menu, closeMenu: closeMenu, wm: function (c) { setWatermark(c); }, paintTop: function () { paintTop(); }, on: on, emit: emit, st: function () { return st; }, save: save, cells: function () { return cells; }, active: active, setActive: setActive,
     applySym: applySym, fmtT: fmtT, fmtD: fmtD, tzLabel: tzLabel, panels: PANELS, setSide: setSide, DRAW: function () { return DRAW; }, mutate: mutate, removeDrawing: removeDrawing,
-    goDate: goDate, tzOffset: tzOffset, indName: indName, tfLabel: tfLabel, download: download, SYM_RE: SYM_RE, debounce: debounce, symbolSearch: function (q) { symbolSearch(q); },
+    goDate: goDate, tzOffset: tzOffset, indName: indName, tfLabel: tfLabel, download: download, SYM_RE: SYM_RE, debounce: debounce, symbolSearch: function (q, cb) { symbolSearch(q, cb); },
     indDialog: function () { indDialog(); }, floatBox: function (m) { floatBox(m); }, indSettings: function (c, x) { indSettings(c, x); }, chartSettings: function (t) { chartSettings(t); }, look: function () { return st.look; },
 
     langDialog: function () { langDialog(); }, curDialog: function () { curDialog(); }, curLabel: function (c) { return curLabel(c); }
