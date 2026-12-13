@@ -901,6 +901,91 @@ Object.assign(S.ar, {"odFixHint": "أرني كيف أصلحه", "odFixT": "ما 
     ht_theme: 'الوضع الفاتح والداكن', h_theme: 'زر الشمس أو القمر في الشريط السفلي يحوّل مساحة العمل كلها بين الفاتح والداكن بلمسة واحدة؛ والعودة إلى الداكن تعيد آخر سمة داكنة استخدمتها.',
     ht_ours: 'مؤشراتنا', h_ours: 'مؤشرات Coin_Kurd الخاصة هي أول ما يُفتح في نافذة المؤشرات (fx). معادلاتها لا تُنشر؛ تصل إلى رسمك فقط خطوطها وإشاراتها النهائية على الشموع المغلقة.'
   });
+  /* the docked Strategy Tester (stester.js), with TradingView's own tab and row names */
+  Object.assign(S.en, {
+    st_ov: 'Overview', st_perf: 'Performance', st_ta: 'Trades analysis', st_rr: 'Risk/performance ratios', st_lt: 'List of trades', st_props: 'Properties', st_inputs: 'Inputs',
+    st_set: 'Strategy settings', st_opt: 'Optimize the inputs', st_noopt: 'The optimizer works on the built-in strategies.', st_csv: 'Export the trades (CSV)', st_rm: 'Remove the strategy from the chart',
+    st_min: 'Hide the tester', st_max: 'Make the tester taller', st_restore: 'Restore', st_resize: 'Drag to resize', st_range: 'Date range', st_gone: 'This strategy is no longer saved in this browser.',
+    rg_chart: 'Chart range ({n} bars)', rg_d7: 'Last 7 days', rg_d30: 'Last 30 days', rg_d90: 'Last 90 days', rg_d365: 'Last 365 days', rg_all: 'Entire history (up to 20,000 bars)', rg_custom: 'Custom date range',
+    st_pnl: 'Total P&L', st_mdd: 'Max equity drawdown', st_mru: 'Max equity run-up', st_tt: 'Total trades', st_pt: 'Profitable trades', st_plusOpen: '+{n} open',
+    st_eq: 'Equity', st_dd: 'Drawdown', st_bh: 'Buy & hold equity', st_ex: 'Trades run-up & drawdown', st_abs: 'Absolute', st_pctv: 'Percentage', st_all: 'All',
+    st_openpl: 'Open P&L', st_net: 'Net profit', st_gp: 'Gross profit', st_gl: 'Gross loss', st_comm: 'Commission paid', st_bhr: 'Buy & hold return', st_maxq: 'Max contracts held',
+    st_open: 'Total open trades', st_wt: 'Winning trades', st_lst: 'Losing trades', st_even: 'Break-even trades', st_pp: 'Percent profitable', st_avg: 'Avg P&L', st_avgw: 'Avg winning trade', st_avgl: 'Avg losing trade',
+    st_ratio: 'Ratio avg win / avg loss', st_lw: 'Largest winning trade', st_lwp: 'Largest winning trade percent', st_ll: 'Largest losing trade', st_llp: 'Largest losing trade percent',
+    st_ab: 'Avg # bars in trades', st_abw: 'Avg # bars in winning trades', st_abl: 'Avg # bars in losing trades', st_mcall: 'Margin calls',
+    st_tipSharpe: 'Return over its swings, per year. Above 1 is good.', st_tipSortino: 'Like Sharpe, but only the falls count as risk.',
+    st_no: 'Trade #', st_type: 'Type', st_dt: 'Date/Time', st_sig: 'Signal', st_px: 'Price', st_size: 'Position size', st_npl: 'Net P&L', st_ru: 'Run-up', st_ddt: 'Drawdown', st_cum: 'Cumulative P&L',
+    st_entryL: 'Entry long', st_exitL: 'Exit long', st_entryS: 'Entry short', st_exitS: 'Exit short', st_close: 'Close', st_sOpen: 'Open',
+    st_newest: 'Newest first', st_oldest: 'Oldest first', st_nTrades: '{n} closed trades', st_more: 'Show more ({n} left)',
+    st_dr: 'Date range', st_trange: 'Trading range', st_bars: 'Bars', st_symi: 'Symbol info', st_symbol: 'Symbol', st_tf: 'Timeframe', st_ctype: 'Chart type', st_qcur: 'Currency', st_tick: 'Tick size',
+    st_si: 'Strategy inputs', st_sp: 'Strategy properties', st_cap: 'Initial capital', st_os: 'Order size', st_osv: '{v}% of equity', st_pyr: 'Pyramiding', st_pyrv: '1 order (no adding to a position)',
+    st_fill: 'Fill orders', st_fillv: 'A signal at a bar’s close fills at the next bar’s open; stops and targets fill inside the bar, in the order the price reached them.',
+    st_recalc: 'Recalculate', st_recalcv: 'On every closed bar, and when the symbol or timeframe changes',
+    st_foot: 'A test on past prices, run in this browser. No order is sent anywhere.', st_add: 'Add a strategy'
+  });
+  Object.assign(S.fa, {
+    st_ov: 'نمای کلی', st_perf: 'عملکرد', st_ta: 'تحلیل معاملات', st_rr: 'نسبت‌های ریسک و بازده', st_lt: 'فهرست معاملات', st_props: 'مشخصات', st_inputs: 'ورودی‌ها',
+    st_set: 'تنظیمات استراتژی', st_opt: 'بهینه‌سازی ورودی‌ها', st_noopt: 'بهینه‌ساز روی استراتژی‌های آمادهٔ سایت کار می‌کند.', st_csv: 'خروجی معاملات (CSV)', st_rm: 'برداشتن استراتژی از چارت',
+    st_min: 'بستن تستر', st_max: 'بلندتر کردن تستر', st_restore: 'برگرداندن', st_resize: 'برای تغییر اندازه بکشید', st_range: 'بازهٔ تاریخ', st_gone: 'این استراتژی دیگر در این مرورگر ذخیره نیست.',
+    rg_chart: 'بازهٔ چارت ({n} کندل)', rg_d7: '۷ روز اخیر', rg_d30: '۳۰ روز اخیر', rg_d90: '۹۰ روز اخیر', rg_d365: '۳۶۵ روز اخیر', rg_all: 'کل تاریخچه (تا ۲۰٬۰۰۰ کندل)', rg_custom: 'بازهٔ تاریخ دلخواه',
+    st_pnl: 'سود و زیان کل', st_mdd: 'بیشترین افت سرمایه', st_mru: 'بیشترین رشد سرمایه', st_tt: 'کل معاملات', st_pt: 'معاملات سودده', st_plusOpen: '+{n} باز',
+    st_eq: 'سرمایه', st_dd: 'افت سرمایه', st_bh: 'سرمایهٔ خرید و نگهداری', st_ex: 'بیشترین سود و زیان هر معامله', st_abs: 'مقدار', st_pctv: 'درصد', st_all: 'همه',
+    st_openpl: 'سود و زیان باز', st_net: 'سود خالص', st_gp: 'سود ناخالص', st_gl: 'زیان ناخالص', st_comm: 'کارمزد پرداختی', st_bhr: 'بازده خرید و نگهداری', st_maxq: 'بیشترین حجم نگه‌داشته',
+    st_open: 'معاملات باز', st_wt: 'معاملات برنده', st_lst: 'معاملات بازنده', st_even: 'معاملات سربه‌سر', st_pp: 'درصد سودده', st_avg: 'میانگین سود و زیان', st_avgw: 'میانگین معاملهٔ برنده', st_avgl: 'میانگین معاملهٔ بازنده',
+    st_ratio: 'نسبت میانگین برد به باخت', st_lw: 'بزرگ‌ترین معاملهٔ برنده', st_lwp: 'بزرگ‌ترین درصد برد', st_ll: 'بزرگ‌ترین معاملهٔ بازنده', st_llp: 'بزرگ‌ترین درصد باخت',
+    st_ab: 'میانگین کندل در معاملات', st_abw: 'میانگین کندل در معاملات برنده', st_abl: 'میانگین کندل در معاملات بازنده', st_mcall: 'کال مارجین',
+    st_tipSharpe: 'بازده نسبت به نوسانش، سالانه. بالای ۱ خوب است.', st_tipSortino: 'مثل شارپ، ولی فقط افت‌ها ریسک حساب می‌شوند.',
+    st_no: 'معامله #', st_type: 'نوع', st_dt: 'تاریخ و زمان', st_sig: 'سیگنال', st_px: 'قیمت', st_size: 'حجم پوزیشن', st_npl: 'سود و زیان خالص', st_ru: 'بیشترین سود حین معامله', st_ddt: 'بیشترین زیان حین معامله', st_cum: 'سود و زیان تجمعی',
+    st_entryL: 'ورود خرید', st_exitL: 'خروج خرید', st_entryS: 'ورود فروش', st_exitS: 'خروج فروش', st_close: 'بستن', st_sOpen: 'باز',
+    st_newest: 'جدیدترین اول', st_oldest: 'قدیمی‌ترین اول', st_nTrades: '{n} معاملهٔ بسته', st_more: 'نمایش بیشتر ({n} مانده)',
+    st_dr: 'بازهٔ تاریخ', st_trange: 'بازهٔ معامله', st_bars: 'کندل‌ها', st_symi: 'مشخصات نماد', st_symbol: 'نماد', st_tf: 'تایم‌فریم', st_ctype: 'نوع چارت', st_qcur: 'ارز', st_tick: 'کوچک‌ترین گام قیمت',
+    st_si: 'ورودی‌های استراتژی', st_sp: 'مشخصات استراتژی', st_cap: 'سرمایهٔ اولیه', st_os: 'حجم سفارش', st_osv: '{v}٪ سرمایه', st_pyr: 'پیرامیدینگ', st_pyrv: '۱ سفارش (بدون افزودن به پوزیشن)',
+    st_fill: 'پر شدن سفارش‌ها', st_fillv: 'سیگنالِ بسته شدن کندل در باز شدن کندل بعد پر می‌شود؛ حد ضرر و هدف داخل همان کندل، به ترتیبی که قیمت به آن‌ها رسید.',
+    st_recalc: 'محاسبهٔ دوباره', st_recalcv: 'با بسته شدن هر کندل و با عوض شدن نماد یا تایم‌فریم',
+    st_foot: 'آزمون روی قیمت‌های گذشته، در همین مرورگر. هیچ سفارشی به جایی فرستاده نمی‌شود.', st_add: 'افزودن استراتژی'
+  });
+  Object.assign(S.ckb, {
+    st_ov: 'پوختە', st_perf: 'ئەدا', st_ta: 'شیکاری مامەڵەکان', st_rr: 'ڕێژەکانی مەترسی و ئەدا', st_lt: 'لیستی مامەڵەکان', st_props: 'تایبەتمەندییەکان', st_inputs: 'داخڵکراوەکان',
+    st_set: 'ڕێکخستنەکانی ستراتیژی', st_opt: 'باشترکردنی داخڵکراوەکان', st_noopt: 'باشترکەر لەسەر ستراتیژییە ئامادەکانی ماڵپەڕ کار دەکات.', st_csv: 'هەناردەی مامەڵەکان (CSV)', st_rm: 'لابردنی ستراتیژی لە چارت',
+    st_min: 'داخستنی تاقیکەرەوە', st_max: 'بەرزترکردنی تاقیکەرەوە', st_restore: 'گەڕاندنەوە', st_resize: 'بۆ گۆڕینی قەبارە ڕایبکێشە', st_range: 'ماوەی بەروار', st_gone: 'ئەم ستراتیژییە چیتر لەم وێبگەڕەدا پاشەکەوت نییە.',
+    rg_chart: 'ماوەی چارت ({n} مۆم)', rg_d7: '٧ ڕۆژی ڕابردوو', rg_d30: '٣٠ ڕۆژی ڕابردوو', rg_d90: '٩٠ ڕۆژی ڕابردوو', rg_d365: '٣٦٥ ڕۆژی ڕابردوو', rg_all: 'هەموو مێژوو (تا ٢٠٬٠٠٠ مۆم)', rg_custom: 'ماوەی بەرواری دڵخواز',
+    st_pnl: 'کۆی قازانج و زیان', st_mdd: 'زۆرترین دابەزینی سەرمایە', st_mru: 'زۆرترین بەرزبوونەوەی سەرمایە', st_tt: 'کۆی مامەڵەکان', st_pt: 'مامەڵە قازانجدارەکان', st_plusOpen: '+{n} کراوە',
+    st_eq: 'سەرمایە', st_dd: 'دابەزینی سەرمایە', st_bh: 'سەرمایەی کڕین و ڕاگرتن', st_ex: 'زۆرترین قازانج و زیانی هەر مامەڵە', st_abs: 'بڕ', st_pctv: 'ڕێژە', st_all: 'هەموو',
+    st_openpl: 'قازانج و زیانی کراوە', st_net: 'قازانجی پوخت', st_gp: 'قازانجی ناپوخت', st_gl: 'زیانی ناپوخت', st_comm: 'کۆمیشنی دراو', st_bhr: 'قازانجی کڕین و ڕاگرتن', st_maxq: 'زۆرترین قەبارەی ڕاگیراو',
+    st_open: 'مامەڵە کراوەکان', st_wt: 'مامەڵە براوەکان', st_lst: 'مامەڵە دۆڕاوەکان', st_even: 'مامەڵە یەکسانەکان', st_pp: 'ڕێژەی قازانجدار', st_avg: 'تێکڕای قازانج و زیان', st_avgw: 'تێکڕای مامەڵەی براوە', st_avgl: 'تێکڕای مامەڵەی دۆڕاو',
+    st_ratio: 'ڕێژەی تێکڕای بردنەوە بۆ دۆڕان', st_lw: 'گەورەترین مامەڵەی براوە', st_lwp: 'گەورەترین ڕێژەی بردنەوە', st_ll: 'گەورەترین مامەڵەی دۆڕاو', st_llp: 'گەورەترین ڕێژەی دۆڕان',
+    st_ab: 'تێکڕای مۆم لە مامەڵەکاندا', st_abw: 'تێکڕای مۆم لە مامەڵە براوەکاندا', st_abl: 'تێکڕای مۆم لە مامەڵە دۆڕاوەکاندا', st_mcall: 'بانگی مارجین',
+    st_tipSharpe: 'قازانج بەرامبەر بە لەرزینەکەی، ساڵانە. سەرووی ١ باشە.', st_tipSortino: 'وەک شارپ، بەڵام تەنها دابەزینەکان وەک مەترسی دەژمێردرێن.',
+    st_no: 'مامەڵە #', st_type: 'جۆر', st_dt: 'بەروار و کات', st_sig: 'سیگناڵ', st_px: 'نرخ', st_size: 'قەبارەی پۆزیشن', st_npl: 'قازانج و زیانی پوخت', st_ru: 'زۆرترین قازانج لە ماوەی مامەڵە', st_ddt: 'زۆرترین زیان لە ماوەی مامەڵە', st_cum: 'قازانج و زیانی کەڵەکەبوو',
+    st_entryL: 'چوونەژوورەوەی کڕین', st_exitL: 'دەرچوونی کڕین', st_entryS: 'چوونەژوورەوەی فرۆشتن', st_exitS: 'دەرچوونی فرۆشتن', st_close: 'داخستن', st_sOpen: 'کراوە',
+    st_newest: 'نوێترین سەرەتا', st_oldest: 'کۆنترین سەرەتا', st_nTrades: '{n} مامەڵەی داخراو', st_more: 'زیاتر نیشان بدە ({n} ماوە)',
+    st_dr: 'ماوەی بەروار', st_trange: 'ماوەی مامەڵە', st_bars: 'مۆمەکان', st_symi: 'زانیاری هێما', st_symbol: 'هێما', st_tf: 'تایم فرەیم', st_ctype: 'جۆری چارت', st_qcur: 'دراو', st_tick: 'بچووکترین هەنگاوی نرخ',
+    st_si: 'داخڵکراوەکانی ستراتیژی', st_sp: 'تایبەتمەندییەکانی ستراتیژی', st_cap: 'سەرمایەی سەرەتایی', st_os: 'قەبارەی داواکاری', st_osv: '{v}٪ی سەرمایە', st_pyr: 'پیرامیدینگ', st_pyrv: '١ داواکاری (بەبێ زیادکردن بۆ پۆزیشن)',
+    st_fill: 'پڕبوونی داواکارییەکان', st_fillv: 'سیگناڵی داخستنی مۆم لە کرانەوەی مۆمی دواتر پڕ دەبێت؛ سنووری زیان و ئامانج لەناو هەمان مۆمدا، بەو ڕیزەی نرخ پێیان گەیشت.',
+    st_recalc: 'دووبارە ژماردن', st_recalcv: 'بە داخرانی هەر مۆمێک و بە گۆڕینی هێما یان تایم فرەیم',
+    st_foot: 'تاقیکردنەوە لەسەر نرخەکانی ڕابردوو، لەم وێبگەڕەدا. هیچ داواکارییەک بۆ هیچ شوێنێک نانێردرێت.', st_add: 'زیادکردنی ستراتیژی'
+  });
+  Object.assign(S.ar, {
+    st_ov: 'نظرة عامة', st_perf: 'الأداء', st_ta: 'تحليل الصفقات', st_rr: 'نسب المخاطرة والأداء', st_lt: 'قائمة الصفقات', st_props: 'الخصائص', st_inputs: 'المدخلات',
+    st_set: 'إعدادات الاستراتيجية', st_opt: 'تحسين المدخلات', st_noopt: 'المُحسِّن يعمل على الاستراتيجيات الجاهزة في الموقع.', st_csv: 'تصدير الصفقات (CSV)', st_rm: 'إزالة الاستراتيجية من الرسم',
+    st_min: 'إخفاء المختبر', st_max: 'تكبير المختبر', st_restore: 'استعادة', st_resize: 'اسحب لتغيير الحجم', st_range: 'النطاق الزمني', st_gone: 'هذه الاستراتيجية لم تعد محفوظة في هذا المتصفح.',
+    rg_chart: 'نطاق الرسم ({n} شمعة)', rg_d7: 'آخر 7 أيام', rg_d30: 'آخر 30 يومًا', rg_d90: 'آخر 90 يومًا', rg_d365: 'آخر 365 يومًا', rg_all: 'كامل التاريخ (حتى 20,000 شمعة)', rg_custom: 'نطاق تاريخ مخصص',
+    st_pnl: 'إجمالي الربح والخسارة', st_mdd: 'أقصى تراجع في رأس المال', st_mru: 'أقصى صعود في رأس المال', st_tt: 'إجمالي الصفقات', st_pt: 'الصفقات الرابحة', st_plusOpen: '+{n} مفتوحة',
+    st_eq: 'رأس المال', st_dd: 'التراجع', st_bh: 'رأس مال الشراء والاحتفاظ', st_ex: 'صعود وتراجع كل صفقة', st_abs: 'قيمة', st_pctv: 'نسبة', st_all: 'الكل',
+    st_openpl: 'الربح والخسارة المفتوحة', st_net: 'صافي الربح', st_gp: 'إجمالي الربح', st_gl: 'إجمالي الخسارة', st_comm: 'العمولة المدفوعة', st_bhr: 'عائد الشراء والاحتفاظ', st_maxq: 'أقصى حجم محتفظ به',
+    st_open: 'الصفقات المفتوحة', st_wt: 'الصفقات الرابحة', st_lst: 'الصفقات الخاسرة', st_even: 'صفقات التعادل', st_pp: 'نسبة الربحية', st_avg: 'متوسط الربح والخسارة', st_avgw: 'متوسط الصفقة الرابحة', st_avgl: 'متوسط الصفقة الخاسرة',
+    st_ratio: 'نسبة متوسط الربح إلى متوسط الخسارة', st_lw: 'أكبر صفقة رابحة', st_lwp: 'أكبر نسبة ربح', st_ll: 'أكبر صفقة خاسرة', st_llp: 'أكبر نسبة خسارة',
+    st_ab: 'متوسط عدد الشموع في الصفقات', st_abw: 'متوسط الشموع في الصفقات الرابحة', st_abl: 'متوسط الشموع في الصفقات الخاسرة', st_mcall: 'نداءات الهامش',
+    st_tipSharpe: 'العائد مقابل تقلبه، سنويًا. فوق 1 جيد.', st_tipSortino: 'مثل شارب، لكن الهبوط وحده يُحسب مخاطرة.',
+    st_no: 'الصفقة #', st_type: 'النوع', st_dt: 'التاريخ والوقت', st_sig: 'الإشارة', st_px: 'السعر', st_size: 'حجم المركز', st_npl: 'صافي الربح والخسارة', st_ru: 'أقصى ربح أثناء الصفقة', st_ddt: 'أقصى خسارة أثناء الصفقة', st_cum: 'الربح والخسارة التراكمي',
+    st_entryL: 'دخول شراء', st_exitL: 'خروج شراء', st_entryS: 'دخول بيع', st_exitS: 'خروج بيع', st_close: 'إغلاق', st_sOpen: 'مفتوحة',
+    st_newest: 'الأحدث أولًا', st_oldest: 'الأقدم أولًا', st_nTrades: '{n} صفقة مغلقة', st_more: 'عرض المزيد (بقي {n})',
+    st_dr: 'النطاق الزمني', st_trange: 'نطاق التداول', st_bars: 'الشموع', st_symi: 'معلومات الرمز', st_symbol: 'الرمز', st_tf: 'الإطار الزمني', st_ctype: 'نوع الرسم', st_qcur: 'العملة', st_tick: 'أصغر خطوة سعرية',
+    st_si: 'مدخلات الاستراتيجية', st_sp: 'خصائص الاستراتيجية', st_cap: 'رأس المال الأولي', st_os: 'حجم الأمر', st_osv: '{v}% من رأس المال', st_pyr: 'التعزيز الهرمي', st_pyrv: 'أمر واحد (بلا إضافة إلى المركز)',
+    st_fill: 'تنفيذ الأوامر', st_fillv: 'إشارة إغلاق الشمعة تُنفَّذ عند افتتاح الشمعة التالية؛ وقف الخسارة والهدف داخل الشمعة نفسها، بالترتيب الذي بلغهما السعر.',
+    st_recalc: 'إعادة الحساب', st_recalcv: 'مع إغلاق كل شمعة وعند تغيير الرمز أو الإطار الزمني',
+    st_foot: 'اختبار على أسعار سابقة، في هذا المتصفح. لا يُرسل أي أمر إلى أي مكان.', st_add: 'إضافة استراتيجية'
+  });
   P.STR = S;
   P.tr = function (lang, key, args) {
     var s = (S[lang] && S[lang][key] != null) ? S[lang][key] : (S.en[key] != null ? S.en[key] : key);

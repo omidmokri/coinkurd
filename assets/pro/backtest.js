@@ -442,7 +442,7 @@
   };
   /* signals at a bar's close are filled at the next bar's open; stops, targets and liquidation act inside each bar */
   function runStrategy(sym, bars, id, q, cfg, ctx) {
-    var S = STRATS[id], acct = new Account(cfg, sym), r = S.sig(bars, q, ctx || {}), sig = r.e || r, ex = r.x || null, dir = acct.cfg.dir, pend = 0, pex = 0;
+    var S = typeof id === 'object' ? id : STRATS[id], acct = new Account(cfg, sym), r = S.sig(bars, q, ctx || {}), sig = r.e || r, ex = r.x || null, dir = acct.cfg.dir, pend = 0, pex = 0;
     var act = function (a, b) {
       if (pex && a.pos && a.pos.side === pex) a.close(b.o, b.t, 'sig');
       if (pend) {
@@ -669,6 +669,9 @@
     },
     settings: function (cell, after) { settings(cell, after); },
     tester: testerDialog,
+    /* for the docked Strategy Tester (stester.js) */
+    sane: sane, forSym: forSym, barsFor: barsFor, sigsFor: sigsFor, csv: csv, quote: quote, stats: stats, label: label,
+    setCfg: function (o) { CFG = sane(o); saveCfg(); },
     money: money, pct: pct
   };
 })();

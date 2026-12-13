@@ -187,6 +187,14 @@
     if (b > 0 && b < 1e12) o.box = b; if (r >= 1 && r <= 10) o.rev = r; if (l >= 1 && l <= 10) o.lines = l;
     return o;
   }
+  /* the strategy on a chart (the docked Strategy Tester): its id, its inputs and its properties, numbers only */
+  function stratSane(x) {
+    if (!x || typeof x !== 'object' || typeof x.id !== 'string' || !/^[a-z][a-z0-9_]{0,23}$/.test(x.id)) return null;
+    var num = function (o) { var r = {}; if (o && typeof o === 'object') Object.keys(o).slice(0, 40).forEach(function (k) { if (/^[a-z][a-z0-9_]{0,15}$/i.test(k) && isFinite(+o[k])) r[k] = +o[k]; }); return r; };
+    var o = { id: x.id, q: num(x.q), pr: num(x.pr) };
+    if (x.pr && (x.pr.dir === 'long' || x.pr.dir === 'short' || x.pr.dir === 'both')) o.pr.dir = x.pr.dir;
+    return o;
+  }
   function sane(s) {                                /* storage and shared links are untrusted: keep only what we know */
     var D = defaults(); if (!s || typeof s !== 'object') return D;
     var o = D;
@@ -199,6 +207,7 @@
       if (c && c.tp && typeof c.tp === 'object') n.tp = tpSane(c.tp);
       if (c && Array.isArray(c.inds)) n.inds = c.inds.filter(function (x) { return x && (I.DEF[x.id] || LAYERS[x.id]); }).map(function (x) { var o = { id: x.id, p: I.DEF[x.id] ? I.params(x.id, x.p) : {}, u: typeof x.u === 'string' ? x.u.slice(0, 16) : P.uid(), off: !!x.off, st: saneSt(x.id, x.st) }, pn = P.Pine && x.pn ? P.Pine.sane(x.pn) : undefined; if (pn) o.pn = pn; return o; });
       if (typeof c.ex === 'string' && ['coinbase', 'bybit', 'okx', 'kraken'].indexOf(c.ex) >= 0) n.ex = c.ex;
+      var sg = stratSane(c && c.strat); if (sg) n.strat = sg;
       if (c && c.scale) n.scale = { mode: [0, 1, 2].indexOf(c.scale.mode) >= 0 ? c.scale.mode : 0, auto: 1, inv: c.scale.inv ? 1 : 0 };  /* a manual price range is never stored, so a restored auto:0 would pin the series to the pane edge and the chart would look empty */
       return n;
     });
@@ -2181,13 +2190,14 @@
     modal(T('scriptEd'), f, { wide: true, nofocus: true });
   }
   var CKTV = [['ksc', 'DRuCJ6Bk-Kurdistani-Style-Cycle'], ['kspiral', 'tECCygHQ-Kurdistani-Bitcoin-Spiral-Historical-Logarithmic-Visualization'], ['kmacro', 'IUgkPeGI-Kurdistani-Macro-Regime']];
-  function indDialog() {
+  function indDialog(start) {
     var a = active(), box = h('<div class="pm-id"><div class="pm-idhead"><input class="pm-in" type="search" autocomplete="off"><div class="pm-idm" role="tablist"></div><div class="pm-idt"></div><div class="pm-idt pm-idt2"></div></div><div class="pm-idl"></div><h4 class="pm-h4"></h4><div class="pm-ida"></div><div class="pm-tplrow"></div></div>');
-    var inp = $('input', box), mains = $('.pm-idm', box), tabs = $('.pm-idt', box), subs = $('.pm-idt2', box), list = $('.pm-idl', box), act = $('.pm-ida', box), main = 'ind', tab = I.OURS ? 'ours' : 'over', sub = 'all';
+    var inp = $('input', box), mains = $('.pm-idm', box), tabs = $('.pm-idt', box), subs = $('.pm-idt2', box), list = $('.pm-idl', box), act = $('.pm-ida', box), main = start === 'strat' ? 'strat' : 'ind', tab = I.OURS ? 'ours' : 'over', sub = 'all';
     inp.placeholder = T('searchInd'); $('.pm-h4', box).textContent = T('activeInds');
     /* TradingView's five kinds; the indicators have their own shelf of groups below */
     [['ind', 'indicators'], ['strat', 'mt_strat'], ['prof', 'mt_prof'], ['pat', 'mt_pat'], ['smc', 'mt_smc'], ['opt', 'mt_opt'], ['mine', 'mt_mine']].forEach(function (p) { var b = h('<button type="button" role="tab" class="pm-mtab' + (p[0] === main ? ' on' : '') + '"></button>'); b.textContent = T(p[1]); b.onclick = function () { main = p[0]; $$('.pm-mtab', mains).forEach(function (x) { x.classList.toggle('on', x === b); }); tabs.style.display = main === 'ind' ? '' : 'none'; draw(); }; mains.appendChild(b); });
     [['ours', 'cat_ours'], ['over', 'cat_over'], ['pane', 'cat_pane'], ['com', 'cat_com'], ['ck', 'cat_ck'], ['ek', 'cat_ek']].forEach(function (p) { if (p[0] === 'ours' && !I.OURS) return; var b = h('<button type="button" class="pm-chip' + (p[0] === tab ? ' on' : '') + (p[0] === 'ours' ? ' pm-ours' : '') + '"></button>'); b.textContent = T(p[1]); b.onclick = function () { tab = p[0]; $$('.pm-chip', tabs).forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); }; tabs.appendChild(b); });
+    if (main !== 'ind') tabs.style.display = 'none';
     var SIDS = Object.keys(P.btStrats || {}).filter(function (k) { return !P.btStrats[k].btc || a.cfg.sym === 'BTC'; });
     function draw() {
       var q = inp.value.trim().toLowerCase(), all = I.ORDER_OVER.concat(I.ORDER_PANE, I.ORDER_COM, I.ORDER_CK, I.ORDER_PROF, I.ORDER_PAT, I.ORDER_SMC, Object.keys(LAYERS), I.ORDER_OURS || []);
@@ -2219,7 +2229,7 @@
       $$('.pm-usr', list).forEach(function (b) { var e = h('<span class="pm-ib pm-sced" role="button" title="' + esc(T('scriptEdit')) + '">' + ic('edit') + '</span>'); e.onclick = function (ev) { ev.stopPropagation(); closeModal(); scriptEditor(b.getAttribute('data-id')); }; b.appendChild(e); });
       if (main === 'strat' && !q) { var sn = h('<p class="pm-p pm-mute"></p>'); sn.textContent = T('stratNote'); list.insertBefore(sn, list.firstChild); }
       if (main === 'prof' && !q) { var pn = h('<p class="pm-p pm-mute"></p>'); pn.textContent = T('profNote'); list.appendChild(pn); }
-      $$('[data-st]', list).forEach(function (b) { b.onclick = function () { closeModal(); if (P.bt) P.bt.tester(a, { id: b.getAttribute('data-st') }); }; });
+      $$('[data-st]', list).forEach(function (b) { b.onclick = function () { closeModal(); if (P.stester) P.stester.add(a, b.getAttribute('data-st')); else if (P.bt) P.bt.tester(a, { id: b.getAttribute('data-st') }); }; });
       $$('[data-id]', list).forEach(function (b) { b.onclick = function () { addInd(a, b.getAttribute('data-id')); drawAct(); }; });
       if (main === 'ind' && tab === 'ck' && !q) { var nt = h('<p class="pm-p pm-mute"></p>'); nt.textContent = T('ckNote'); list.insertBefore(nt, list.firstChild); }
       if (main === 'ind' && tab === 'ours' && !q && I.OURS) {
@@ -3827,7 +3837,7 @@
     $('#pm-scr').onclick = function () { if (P.screener) P.screener(); };
     $('#pm-tpl').onclick = function (e) { tplMenu(e.currentTarget); };
     $('#pm-rep').onclick = function () { if (P.replayToggle) P.replayToggle(active()); };
-    $('#pm-bt').onclick = function () { if (P.bt) P.bt.tester(active()); };
+    $('#pm-bt').onclick = function () { if (P.stester) P.stester.toggle(active()); else if (P.bt) P.bt.tester(active()); };
     $('#pm-alert').onclick = function () { if (P.alertDialog) P.alertDialog(active()); };
     $('#pm-lay').onclick = function (e) { layoutMenu(e.currentTarget); };
     $('#pm-undo').onclick = doUndo; $('#pm-redo').onclick = doRedo;
@@ -4357,7 +4367,7 @@
     menu: menu, closeMenu: closeMenu, wm: function (c) { setWatermark(c); }, paintTop: function () { paintTop(); }, on: on, emit: emit, st: function () { return st; }, save: save, cells: function () { return cells; }, active: active, setActive: setActive,
     applySym: applySym, fmtT: fmtT, fmtD: fmtD, tzLabel: tzLabel, panels: PANELS, setSide: setSide, DRAW: function () { return DRAW; }, mutate: mutate, removeDrawing: removeDrawing,
     goDate: goDate, tzOffset: tzOffset, indName: indName, tfLabel: tfLabel, download: download, SYM_RE: SYM_RE, debounce: debounce, symbolSearch: function (q, cb) { symbolSearch(q, cb); },
-    indDialog: function () { indDialog(); }, floatBox: function (m) { floatBox(m); }, indSettings: function (c, x) { indSettings(c, x); }, chartSettings: function (t) { chartSettings(t); }, look: function () { return st.look; },
+    indDialog: function (m) { indDialog(m); }, floatBox: function (m) { floatBox(m); }, indSettings: function (c, x) { indSettings(c, x); }, chartSettings: function (t) { chartSettings(t); }, look: function () { return st.look; },
 
     langDialog: function () { langDialog(); }, curDialog: function () { curDialog(); }, curLabel: function (c) { return curLabel(c); }
   };
