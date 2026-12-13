@@ -176,7 +176,7 @@
   function homeSym() { var q = P.fx ? P.fx.cur() : 'IRT'; return q === 'IRT' || q === 'USD' ? 'BTC' : 'BTC_' + P.fx.sq(q); }
   function defaults() {
     return { v: 1, layout: '1', active: 0, sync: { sym: false, tf: false, cross: true, time: false, ind: false }, charts: [newChart(homeSym())],
-      tz: 'local', cal: 'greg', side: null, fav: ['1s', '5s', '15s', '1m', '5m', '15m', '1h', '4h', '1d', '1w'],
+      tz: 'local', cal: 'greg', side: null, fav: ['1d'], fv: 2,      /* owner 2026-12-13: like TradingView, the toolbar starts with the daily only; the trader stars the rest */
       /* owner 2026-12-05: the site opens on the Retro Trading look, and the events under the chart are the dollar's
          own red ones. Both stay the visitor's to change (settings → appearance, and the chips in the calendar panel);
          this is only where a chart starts for someone who has not set anything yet. */
@@ -206,7 +206,8 @@
     if (typeof s.tz === 'string' && s.tz.length < 40) o.tz = s.tz;
     if (s.cal === 'jalali') o.cal = 'jalali';
     /* the side panel always starts folded, so the chart opens at full width */
-    if (Array.isArray(s.fav)) { var f = s.fav.filter(function (x) { return P.parseTF(x); }).slice(0, 14); if (f.length) o.fav = f; }
+    /* the old built-in set (saved before fv 2) goes back to the daily only; a set the trader changed is kept */
+    if (Array.isArray(s.fav) && (s.fv === 2 || s.fav.join() !== '1s,5s,15s,1m,5m,15m,1h,4h,1d,1w')) { var f = s.fav.filter(function (x) { return typeof x === 'string' && P.parseTF(x); }).slice(0, 40); o.fav = f; }
     if (s.ev && typeof s.ev === 'object') { o.ev.on = s.ev.on ? 1 : 0; if (Array.isArray(s.ev.imp)) o.ev.imp = s.ev.imp.filter(function (x) { return /^[HMLX]$/.test(x); }); if (Array.isArray(s.ev.cur)) o.ev.cur = s.ev.cur.filter(function (x) { return /^[A-Z]{3}$/.test(x); }); }
     ['keep', 'sound'].forEach(function (k) { if (k in s) o[k] = s[k] ? 1 : 0; });
     if ('magnet' in s) o.magnet = s.magnet === 2 ? 2 : s.magnet ? 1 : 0;
@@ -1855,22 +1856,32 @@
   }
   function applySym(sym) { if (st.sync.sym) cells.forEach(function (c) { if (!c.blind) c.setSym(sym); }); else active().setSym(sym); paintTop(); }
   function applyTF(tf) { if (!P.parseTF(tf)) { toast(T('badTf')); return; } if (st.sync.tf) cells.forEach(function (c) { if (!c.blind) c.setTF(tf); }); else if (!active().blind) active().setTF(tf); paintTop(); }
+  function favToggle(tf) {
+    var k = st.fav.indexOf(tf); if (k >= 0) st.fav.splice(k, 1); else if (P.parseTF(tf)) st.fav.push(tf);
+    st.fav.sort(function (x, y) { return P.parseTF(x).sec - P.parseTF(y).sec; }); paintTop(); save();
+  }
   function tfMenu(anchor) {
-    var a = active(), items = [];
-    ['s', 'm', 'h', 'd'].forEach(function (g) {
-      items.push({ head: T('tfg_' + g) });
+    var a = active(), items = [], std = [].concat(TFS.s, TFS.m, TFS.h, TFS.d);
+    /* the trader's own timeframes (typed below) get their own row, so their star can be taken off again */
+    var own = st.fav.concat([a.cfg.tf]).filter(function (tf, i, L) { return std.indexOf(tf) < 0 && L.indexOf(tf) === i && P.parseTF(tf); })
+      .sort(function (x, y) { return P.parseTF(x).sec - P.parseTF(y).sec; });
+    (own.length ? ['s', 'm', 'h', 'd', 'c'] : ['s', 'm', 'h', 'd']).forEach(function (g) {
+      items.push({ head: g === 'c' ? T('customTf').replace(/\s*[(（].*$/, '') : T('tfg_' + g) });
       var row = h('<div class="pm-tfrow"></div>');
-      TFS[g].forEach(function (tf) {
+      (g === 'c' ? own : TFS[g]).forEach(function (tf) {
         var b = h('<button type="button" class="pm-tf' + (tf === a.cfg.tf ? ' on' : '') + '"></button>'); b.textContent = tfLabel(tf);
         var fav = st.fav.indexOf(tf) >= 0, star = h('<i class="pm-fav' + (fav ? ' on' : '') + '" title="' + esc(T('favTf')) + '">★</i>');
-        star.onclick = function (e) { e.stopPropagation(); var k = st.fav.indexOf(tf); if (k >= 0) st.fav.splice(k, 1); else st.fav.push(tf); st.fav.sort(function (x, y) { return P.parseTF(x).sec - P.parseTF(y).sec; }); star.classList.toggle('on'); paintTop(); save(); };
+        star.onclick = function (e) { e.stopPropagation(); favToggle(tf); star.classList.toggle('on', st.fav.indexOf(tf) >= 0); };
         b.appendChild(star); b.onclick = function () { closeMenu(); applyTF(tf); }; row.appendChild(b);
       });
       items.push({ html: row });
     });
-    var f = h('<form class="pm-tfc"><input class="pm-in" maxlength="4" placeholder="7s · 45m · 3h · 2d" aria-label=""><button class="pm-btn pri" type="submit">' + esc(T('ok')) + '</button></form>');
+    var f = h('<form class="pm-tfc"><input class="pm-in" maxlength="4" placeholder="7s · 45m · 3h · 2d" aria-label=""><button class="pm-btn pm-tfpin" type="button">★</button><button class="pm-btn pri" type="submit">' + esc(T('ok')) + '</button></form>');
     $('input', f).setAttribute('aria-label', T('customTf'));
-    f.onsubmit = function (e) { e.preventDefault(); var v = $('input', f).value.trim().replace(/\s+/g, ''); if (/^\d+[SHDW]$/.test(v)) v = v.toLowerCase(); if (!P.parseTF(v)) { toast(T('badTf')); return; } closeMenu(); applyTF(v); };
+    function tfIn() { var v = $('input', f).value.trim().replace(/\s+/g, ''); if (/^\d+[SHDW]$/.test(v)) v = v.toLowerCase(); if (!P.parseTF(v)) { toast(T('badTf')); return null; } return v; }
+    var pin = $('.pm-tfpin', f); pin.title = T('favTf'); pin.setAttribute('aria-label', T('favTf'));
+    pin.onclick = function () { var v = tfIn(); if (!v) return; if (st.fav.indexOf(v) < 0) favToggle(v); closeMenu(); applyTF(v); };
+    f.onsubmit = function (e) { e.preventDefault(); var v = tfIn(); if (!v) return; closeMenu(); applyTF(v); };
     items.push({ head: T('customTf') }, { html: f });
     var m = menu(anchor, items); m.classList.add('pm-tfmenu');
   }
@@ -3579,13 +3590,14 @@
         '<div class="pm-tfs" id="pm-tfs"></div>' +
         '<button type="button" class="pm-tb" id="pm-type"></button>' +
         '<button type="button" class="pm-tb" id="pm-ind">' + ic('fx') + '<span>' + esc(T('indicators')) + '</span></button>' +
+        /* owner 2026-12-13: ODM sits right after the indicators, in Bitcoin orange */
+        '<button type="button" class="pm-tb pm-odtb" id="pm-odm" title="' + esc(T('odTitle')) + '">' + ic('layers') + '<span>' + esc(T('odBtn')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-tpl" title="' + esc(T('templates')) + '">' + ic('tpl') + '<span class="pm-hide-s">' + esc(T('templates')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-rep">' + ic('replay') + '<span>' + esc(T('replay')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-code" title="' + esc(T('scriptEd')) + '">' + ic('code') + '<span class="pm-hide-s">' + esc(T('scriptShort')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-scr" title="' + esc(T('screenerBtn')) + '">' + ic('scan') + '<span class="pm-hide-s">' + esc(T('screenerBtn')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-pf" title="' + esc(T('pfTitle')) + '">' + ic('wallet') + '<span class="pm-hide-s">' + esc(T('pfShort')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-mtf" title="' + esc(T('mtfTitle')) + '">' + ic('grid') + '<span class="pm-hide-s">' + esc(T('mtfBtn')) + '</span></button>' +
-        '<button type="button" class="pm-tb pm-odtb" id="pm-odm" title="' + esc(T('odTitle')) + '">' + ic('layers') + '<span>' + esc(T('odBtn')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-lq" title="' + esc(T('lqTitle')) + '">' + ic('vrp') + '<span class="pm-hide-s">' + esc(T('lqBtn')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-xt" title="' + esc(T('xt_title')) + '" aria-haspopup="menu">' + ic('plus') + '<span class="pm-hide-s">' + esc(T('xt_btn')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-risk" title=""' + esc(T('rcTitle')) + '">' + ic('scale') + '<span class="pm-hide-s">' + esc(T('rcShort')) + '</span></button>' +
