@@ -477,11 +477,12 @@ def engine():
 # Arabic) stays saved, and a later switch back to Persian or Kurdish that did not clear it (another page's own switch,
 # a link with ?lang=, a page copy such as /de/heatmap/) left the menus of a Persian page in German. Both head
 # snippets (this one and scripts/i18n_site.py HEAD) run this first, so every script after them sees one language:
-#   ?lang=fa|ckb|en on an original page -> that language, nothing else saved;
+#   ?lang=fa|ckb|en on an original page -> that language, nothing else saved (?lang=krd, the visible Kurdish
+#   address since 2026-12-13, is Sorani ckb);
 #   ck_lang fa or ckb -> no world or Arabic language left behind.
 # A page copy (/de/heatmap/, window.EKLP.c) has set its own keys a moment before and is left alone.
 # A language picked on the site (a world language, Arabic, a page copy) also gets <meta name="google" content="notranslate">.
-LANG_FIX = ('(function(){var s=localStorage,E=window.EKLP,q=(/[?&]lang=(fa|ckb|en)(?:&|#|$)/.exec(location.search)||[])[1];'
+LANG_FIX = ('(function(){var s=localStorage,E=window.EKLP,q=(/[?&]lang=(fa|ckb|krd|en)(?:&|#|$)/.exec(location.search)||[])[1];if(q==="krd")q="ckb";'
             'if(q&&!(E&&E.c&&E.c!=="fa")){s.setItem("ck_lang",q);s.removeItem("ek_l");s.removeItem("ek_ar")}'
             'var c=s.getItem("ck_lang");if(c==="fa"||c==="ckb"){s.removeItem("ek_l");s.removeItem("ek_ar")}'
             # a language the reader picked here is not machine-translated again by the browser: a Chrome set to

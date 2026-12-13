@@ -12,7 +12,8 @@
   /* ================================================================ language (the site's keys: ck_lang, ek_ar) */
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function detectLang() {
-    var q = /[?&]lang=(fa|ckb|en|ar)\b/.exec(location.search);
+    var q = /[?&]lang=(fa|ckb|krd|en|ar)\b/.exec(location.search);
+    if (q && q[1] === 'krd') q[1] = 'ckb';
     if (q) { try { if (q[1] === 'ar') { localStorage.setItem('ek_ar', '1'); localStorage.setItem('ck_lang', 'en'); } else { localStorage.removeItem('ek_ar'); localStorage.setItem('ck_lang', q[1]); } } catch (e) { } return q[1]; }
     if (ls('ek_ar') === '1') return 'ar';
     var l = ls('ck_lang'); return ['fa', 'ckb', 'en'].indexOf(l) >= 0 ? l : 'fa';
