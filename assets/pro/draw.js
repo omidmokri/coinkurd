@@ -752,6 +752,12 @@
     var TL = P.tradeLook ? P.tradeLook() : null, noPos = TL && (!TL.tPos || P._noPos);   /* Settings › Trading › «Positions and orders», and snapshots without them */
     L.forEach(function (d) { if (d.hd || (d.s && d.s.hv && d.s.hv.indexOf(cat) >= 0) || (noPos && (d.k === 'long' || d.k === 'short'))) { d._g = null; return; } self.paintOne(ctx, d, W, H, self.sel === d.id, self.hover === d.id); });
     if (this.cur) this.paintOne(ctx, this.cur, W, H, true, false);
+    /* as in TradingView, a vertical line drawn on the price pane runs down through every indicator pane too (shown only; it is moved on the price pane) */
+    if (this.o.pn && this.root && this.root.list) this.root.list().forEach(function (d) {
+      if (d.k !== 'vline' || d.hd || !d.pts || !d.pts[0]) return; var q = self.toPx({ t: d.pts[0].t, p: null }); if (!q || q.x == null) return;
+      var s0 = d.s || DEF; ctx.save(); ctx.strokeStyle = s0.c || DEF.c; ctx.lineWidth = s0.w || 1; dash(ctx, s0.d);
+      ctx.beginPath(); ctx.moveTo(q.x, 0); ctx.lineTo(q.x, H); ctx.stroke(); ctx.restore();
+    });
     ctx.restore();
   };
   Drawer.prototype.paintOne = function (ctx, d, W, H, selected, hovered) {
