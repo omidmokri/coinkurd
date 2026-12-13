@@ -379,7 +379,13 @@
     de.setAttribute('lang', CODE); de.setAttribute('dir', ME.dir);
     /* the whole page in the language's own face: the site's styles all read --ek-font */
     if (stack(CODE)) { fontCss(FONTS[CODE][1]); de.style.setProperty('--ek-font', stack(CODE)); }
-    function fixdir() { if (d.body && d.body.getAttribute('dir') && d.body.getAttribute('dir') !== ME.dir) d.body.setAttribute('dir', ME.dir); }
+    /* a page script that sets its own language again after load (the homepage's setLang puts "en" back) loses to the
+       language the page is shown in, so screen readers, hyphenation and fonts follow the words on the page */
+    function fixdir() {
+      if (d.body && d.body.getAttribute('dir') && d.body.getAttribute('dir') !== ME.dir) d.body.setAttribute('dir', ME.dir);
+      if (de.getAttribute('lang') !== CODE) de.setAttribute('lang', CODE);
+      if (de.getAttribute('dir') !== ME.dir) de.setAttribute('dir', ME.dir);
+    }
     var M = {}, TB = {}, memo = {}, nmemo = 0, DONE = {};
     function key(u) { u = u.replace(/^\/+|\/+$/g, '') || 'home'; return u.toLowerCase().replace(/[^a-z0-9_-]+/g, '_').slice(0, 120); }
     var page = PATH.replace(/index\.html$/, '').replace(/\.html$/, '');
