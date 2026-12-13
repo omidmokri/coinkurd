@@ -1241,6 +1241,8 @@ html.pm-mob .pm-modal.pm-cs2m .pm-mbox{height:var(--pm-sh,78dvh)}
 .pm-v-hidden{display:none!important}
 .pm-cell:not(:hover) .pm-v-hover{opacity:0;pointer-events:none}
 html.pm-mob .pm-cell .pm-v-hover{opacity:1;pointer-events:auto}
+/* the two layers that cover the whole chart stay see-through to the finger: only their own buttons take a touch */
+html.pm-mob .pm-cell .pm-tcb.pm-v-hover,html.pm-mob .pm-cell .pm-pbx.pm-v-hover,html.pm-mob .pm-cell .pm-scc.pm-v-hover{pointer-events:none}
 .pm-scw{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;pointer-events:none}
 .pm-scc{color:#b8b8b2;font-weight:600;padding:1px 3px;border-radius:4px;background:rgba(0,0,0,.35)}
 .pm-scal{display:flex;gap:2px;pointer-events:auto}

@@ -661,7 +661,11 @@
   };
   Drawer.prototype.toPx = function (pt) {
     var o = this.o, lg = t2l(o.bars(), pt.t, o.sec()); if (lg == null) return null;
-    var x = o.chart.timeScale().logicalToCoordinate(lg), y = pt.p == null ? null : o.series.priceToCoordinate(pt.p);
+    /* the chart answers only whole bars (a half bar came back as 0, which threw every pitchfork's median and any
+       point between two bars to the chart's left edge), so a point between two bars is placed between their two x */
+    var ts = o.chart.timeScale(), f0 = Math.floor(lg), x = ts.logicalToCoordinate(f0);
+    if (x != null && lg !== f0) { var x1 = ts.logicalToCoordinate(f0 + 1); x = x1 == null ? null : x + (x1 - x) * (lg - f0); }
+    var y = pt.p == null ? null : o.series.priceToCoordinate(pt.p);
     return { x: x, y: y };
   };
 
