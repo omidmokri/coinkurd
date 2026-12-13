@@ -16,7 +16,7 @@
     info: { n: 2 }, angle: { n: 2 }, cross: { n: 1 }, regress: { n: 2 }, flat: { n: 3 }, disjoint: { n: 4 },
     schiff: { n: 3 }, mschiff: { n: 3 }, inside: { n: 3 },
     fibch: { n: 3 }, fibtz: { n: 2 }, fibfan: { n: 2 }, fibtime: { n: 3 }, fibcirc: { n: 2 }, fibspiral: { n: 2 }, fibarc: { n: 2 }, fibwedge: { n: 3 }, pitchfan: { n: 3 },
-    gannbox: { n: 2 }, gannsq: { n: 2 },
+    gannbox: { n: 2 }, gannsqf: { n: 2 }, gannsq: { n: 2 },
     xabcd: { n: 5 }, cypher: { n: 5 }, hs: { n: 7 }, abcd: { n: 4 }, tri: { n: 4 }, drives: { n: 6 },
     ewimp: { n: 6 }, ewcor: { n: 4 }, ewtri: { n: 6 }, ewdbl: { n: 4 }, ewtrp: { n: 6 }, cyclic: { n: 2 }, tcycle: { n: 2 }, sine: { n: 2 },
     forecast: { n: 2 }, barpat: { n: 2 }, ghost: { n: -2 }, proj: { n: 3 }, avwap: { n: 1 }, vrp: { n: 2 }, avp: { n: 1 }, prange: { n: 2 }, drange: { n: 2 },
@@ -86,7 +86,8 @@
     fibch: [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1, 1.618, 2.618], fibtz: [0, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89],
     fibfan: [0.25, 0.382, 0.5, 0.618, 0.75, 1], fibtime: [0, 0.382, 0.5, 0.618, 1, 1.382, 1.618, 2, 2.382, 2.618, 3, 3.618, 4.236],
     fibcirc: [0.236, 0.382, 0.5, 0.618, 0.786, 1, 1.618, 2.618], fibarc: [0.236, 0.382, 0.5, 0.618, 0.786, 1], fibwedge: [0.236, 0.382, 0.5, 0.618, 0.786, 1],
-    pitchfan: [0, 0.25, 0.382, 0.5, 0.618, 0.75, 1], gannbox: [0, 0.25, 0.382, 0.5, 0.618, 0.75, 1]
+    pitchfan: [0, 0.25, 0.382, 0.5, 0.618, 0.75, 1], gannbox: [0, 0.25, 0.382, 0.5, 0.618, 0.75, 1],
+    gannsqf: [0, 0.25, 0.382, 0.5, 0.618, 0.75, 1]
   };
   var LAB = { ewimp: ['0', '1', '2', '3', '4', '5'], ewcor: ['0', 'A', 'B', 'C'], ewtri: ['0', 'A', 'B', 'C', 'D', 'E'], ewdbl: ['0', 'W', 'X', 'Y'], ewtrp: ['0', 'W', 'X', 'Y', 'X', 'Z'],
     xabcd: ['X', 'A', 'B', 'C', 'D'], cypher: ['X', 'A', 'B', 'C', 'D'], abcd: ['A', 'B', 'C', 'D'], tri: ['A', 'B', 'C', 'D'], drives: ['0', '1', 'A', '2', 'B', '3'], hs: ['', 'LS', '', 'H', '', 'RS', ''] };
@@ -253,6 +254,41 @@
     });
     L(g, a.x, a.y, b.x, b.y, { d: 1, ga: 0.7 }); L(g, a.x, b.y, b.x, a.y, { d: 1, ga: 0.7 });
     g.ops.unshift({ t: 'pl', p: [[a.x, a.y], [b.x, a.y], [b.x, b.y], [a.x, b.y]], fill: 0.05, nostroke: 1 });
+  };
+  /* Gann square fixed, as in TradingView: the second click sets only the time; the price side follows from a fixed
+     price per bar (taken from the chart's scale when it is drawn, so it starts out square on screen, and kept as price
+     per second so it stays the same square on any timeframe). Levels, nine fans and eleven arcs from the anchor corner;
+     Reverse starts the fans and arcs from the other corner. */
+  var GFAN = [[1, 8], [1, 4], [1, 3], [1, 2], [1, 1], [2, 1], [3, 1], [4, 1], [8, 1]];
+  var GARC = [[1, 0], [1, 1], [1.5, 1], [2, 1], [2, 2], [3, 2], [3, 3], [4, 3], [4, 4], [5, 4], [5, 5]];
+  GEO.gannsqf = function (D, d, g, P, W, H, s) {
+    var A = d.pts[0], B = d.pts[1], a = P[0]; if (!ok(a) || !B) return;
+    var o = D.o, ser = o.series, sec = o.sec() || 60;
+    if (!(s.pps > 0)) {
+      var bs = (o.chart.timeScale().options() || {}).barSpacing || 6, q0 = ser.coordinateToPrice(a.y), q1 = ser.coordinateToPrice(a.y + 100);
+      if (q0 == null || q1 == null || q0 === q1) return; s.pps = Math.abs(q0 - q1) / 100 * bs / sec;
+    }
+    if (B.t === A.t) B.t = A.t + sec;
+    B.p = A.p + (B.p >= A.p ? 1 : -1) * Math.abs(B.t - A.t) * s.pps;          /* the corner always sits on the square */
+    var b = D.toPx(B); if (!ok(b)) return; P[1] = b;
+    var dx = b.x - a.x, dy = b.y - a.y, lv = lvOf('gannsqf', s), rv = !!s.rev, ox = a.x, oy = rv ? b.y : a.y, ey = rv ? -dy : dy, sx = dx < 0 ? -1 : 1, sy = ey < 0 ? -1 : 1, i;
+    g.ops.push({ t: 'pl', p: [[a.x, a.y], [b.x, a.y], [b.x, b.y], [a.x, b.y]], fill: 0.05, nostroke: 1 });
+    lv.forEach(function (r, i) {
+      var c = FIBC[i % FIBC.length], x = a.x + dx * r, y = a.y + dy * r;
+      L(g, x, a.y, x, b.y, { c: c, w: 1 }); L(g, a.x, y, b.x, y, { c: c, w: 1 });
+      LAB_(g, iso(String(r)), x, Math.min(a.y, b.y) - 10, { align: 'center', bg: rgba(c, 0.85) }); LAB_(g, iso(String(r)), Math.min(a.x, b.x) - 4, y, { align: 'right', bg: rgba(c, 0.85) });
+    });
+    var lastL = null;                                          /* a fan's label only where it does not sit on the one before */
+    if (s.fan !== false) GFAN.forEach(function (f, j) {
+      var ex = ox + dx * Math.min(1, f[0] / f[1]), ez = oy + ey * Math.min(1, f[1] / f[0]), c = FIBC[(j + 1) % FIBC.length], ly = ez + (f[1] >= f[0] ? -sy * 9 : 0);
+      L(g, ox, oy, ex, ez, { c: c, w: 1, ga: 0.85 });
+      if (!lastL || Math.abs(ex - lastL[0]) > 34 || Math.abs(ly - lastL[1]) > 16) { LAB_(g, iso(f[0] + '×' + f[1]), ex, ly, { align: 'center', bg: rgba(c, 0.85) }); lastL = [ex, ly]; }
+    });
+    if (s.arc !== false) for (i = 0; i < GARC.length; i++) {
+      var fr = Math.hypot(GARC[i][0], GARC[i][1]) / Math.hypot(5, 5), rx = Math.abs(dx) * fr, ry = Math.abs(ey) * fr;
+      PL(g, sample(function (u) { var t = u * Math.PI / 2; return [ox + sx * rx * Math.cos(t), oy + sy * ry * Math.sin(t)]; }, 40), { c: FIBC[(i + 3) % FIBC.length], w: 1, ga: 0.6 });
+    }
+    PL(g, [[a.x, a.y], [b.x, a.y], [b.x, b.y], [a.x, b.y], [a.x, a.y]], { w: 1 });
   };
   GEO.gannsq = function (D, d, g, P, W, H) {
     var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var dx = b.x - a.x, dy = b.y - a.y, sx = dx < 0 ? -1 : 1, sy = dy < 0 ? -1 : 1, i;
