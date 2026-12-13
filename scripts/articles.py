@@ -1159,11 +1159,16 @@ def main():
     if args.extra:
         for slug in done:
             mark_extra(args.out, slug)
-        if not done:
-            # the keys are spent on these models (or the run's time ran out): no more extra runs this quota day
+        ks = ai.keys()
+        spent = bool(ks) and all((ai._kid(k), m) in _dead for k in ks for m in MODELS)
+        if not done and spent:
+            # Google turned every key away on every model these articles use: nothing more this quota day
             with open(os.path.join(args.out, "_extra.json"), "w", encoding="utf-8") as fh:
                 json.dump({"quota_day": quota_day(), "spent": True, "at": iso(now())}, fh)
-            print("extra article: nothing more this quota day; the next starts at midnight Pacific")
+            print("extra article: the keys are spent on these models; the next starts at midnight Pacific")
+        elif not done:
+            # Google was busy (503s, timeouts) rather than out of quota: the next start tries again in 80 minutes
+            print("extra article: none made this run, but the keys still have quota; the next start tries again")
         return
     if not done:
         sys.exit(1)
