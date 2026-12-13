@@ -1,0 +1,785 @@
+{
+ "slug": "2026-12-13-decoding-volatility-skew-tail-risk-pricing-when-central-bank-bac",
+ "date": "2026-12-13",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-13T23:06:11+00:00",
+ "cat": "indices",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "VIX",
+  "NDX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 7066.17,
+   "chg_1d": 0.28,
+   "chg_1w": -3.16,
+   "chg_1m": -7.26,
+   "chg_1y": 2.61,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 26312.85,
+   "chg_1d": 1.28,
+   "chg_1w": -2.17,
+   "chg_1m": -7.27,
+   "chg_1y": 2.08,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 23.25,
+   "chg_1d": -11.36,
+   "chg_1w": 7.29,
+   "chg_1m": 24.33,
+   "chg_1y": 40.91,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     14,
+     15,
+     16,
+     17
+    ]
+   ],
+   [
+    [],
+    [
+     18,
+     19
+    ]
+   ],
+   [
+    [
+     1
+    ],
+    [],
+    [
+     3
+    ]
+   ],
+   [
+    [],
+    [
+     2
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [
+    10
+   ],
+   [],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "1000000 × 7.26 ÷ 100",
+      "result": "72600",
+      "given": {
+       "hypothetical portfolio value (USD)": 1000000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "100.0 - 30.0 - 20.0",
+      "result": "50.0",
+      "given": {
+       "underlying asset delta": 100.0,
+       "long put delta": -30.0,
+       "short call delta": -20.0
+      }
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Decoding Volatility Skew: Tail-Risk Pricing When Central Bank Backstops Fade",
+   "dek": "Learn how option implied volatility skew measures downside market risk and how systematic traders structure delta-neutral hedges during hawkish central bank policy shifts.",
+   "sections": [
+    {
+     "h": "Market Context: Hawkish Repricing and the Surge in Downside Skew",
+     "t": [
+      "Global equity markets have experienced significant downside pressure, with the S&P 500 declining 7.26% over the past month to close at 7066.17 on December 11, 2026. Over the same monthly period, the Nasdaq 100 fell 7.27% to reach 26312.85. This broad index sell-off accompanied a substantial rise in market volatility, as the CBOE Volatility Index (VIX) increased 24.33% over the past month to 23.25.",
+      "Monetary policy expectations have shifted toward tighter financial conditions. Kalshi prediction markets reflect a 73.4% probability of a 25 basis point interest rate hike at the January 27, 2027 Federal Reserve meeting, alongside a 2.5% probability of a hike exceeding 25 basis points, relative to the current target range of 4.0–4.25%. For the March 17, 2027 meeting, market probabilities indicate a 54.0% chance of a 25 basis point hike and a 39.1% chance of holding rates unchanged.",
+      "Financial market headlines highlight how shifting policy views affect equity valuations. Market analysts state that policy developments have eliminated expectations of central bank interventions to support falling asset prices, creating conditions where tighter monetary policy may restrict economic growth. Concerns regarding technology financing and hawkish central bank policy have increased equity selling. In derivatives markets, institutional traders have initiated large tail-risk positions, including out-of-the-money call option purchases on the VIX that target potential record volatility highs in February."
+     ]
+    },
+    {
+     "h": "Mechanics of Implied Volatility Skew in Equity Indices",
+     "t": [
+      "In the Black–Scholes model introduced by Fischer Black, Myron Scholes, and Robert C. Merton, option pricing derivative dynamics are established.",
+      "In live options markets, actual option prices systematically diverge from constant volatility assumptions. Out-of-the-money put options trade at higher implied volatility levels than out-of-the-money call options. This pattern creates a asymmetric implied volatility curve known as a volatility smirk or downside skew.",
+      "Downside volatility skew exists primarily due to asymmetric hedging demand. Portfolio managers purchase out-of-the-money index put options as portfolio insurance against sharp equity market declines. Elevated put demand increases put option premiums relative to call option premiums, forcing implied volatility higher for downside strikes."
+     ]
+    },
+    {
+     "h": "Empirical Research on Volatility Skew and Crash Sensitivity",
+     "t": [
+      "Academic literature demonstrates how order flow drives implied volatility skew patterns. Research established that changes in implied volatility functions are directly related to net buying pressure from public order flow. S&P 500 option implied volatility changes are driven by buying pressure for index puts, whereas individual equity options are dominated by call option demand.",
+      "Research revealed that individual equity risk-neutral distributions differ from index distributions by showing significantly less negative skewness. Aggregate investor risk aversion introduces skewness into the index risk-neutral density. Research developed implied binomial tree methods to infer non-lognormal state-contingent probability distributions directly from observed option prices.",
+      "Studies confirm that option-implied skew measures expected market tail risk. Research demonstrated that the average option-implied premium compensating investors for ex-ante jump and crash risk is 70% higher than the compensation for realized volatility. A study confirmed that the steepness of option implied volatility skew serves as a proxy for perceived crash risk. Furthermore, a study showed that strategy Sharpe ratios correlate strongly with negative tail risk skewness, while another study established that option-based equity tail risk factors are priced across foreign exchange markets."
+     ]
+    },
+    {
+     "h": "Quantitative Metrics: Measuring Risk Reversals and Systemic Risks",
+     "t": [
+      "A widening positive difference indicates higher market pricing for downside protection relative to upside upside participation.",
+      "Evaluating systemic risk also requires accounting for price jumps and correlation changes across portfolio components. Research proved that option pricing models incorporating discontinuous correlated jumps in asset prices and volatility provide superior empirical fitting to financial market data. Additionally, a study demonstrated that marketwide correlation risk is priced across equity options, creating a correlation risk premium."
+     ]
+    },
+    {
+     "h": "Worked Example: Calculating Skew and Delta-Neutral Protection",
+     "t": [
+      "Assume an institutional portfolio manager holds a hypothetical equity portfolio valued at 1,000,000 USD benchmarked against the S&P 500, which closed at 7066.17 on December 11, 2026. If the S&P 500 declines by 7.26% over a monthly period, as observed in recent market data, the unhedged portfolio experiences a nominal drop of 72,600 USD.",
+      "For example, to construct a protective option collar, the trader maintains 100 units of an index tracking instrument, establishing an underlying long exposure of +100.0 delta. The trader purchases one 30-delta out-of-the-money put option (delta = -30.0 for 100 index units) and sells one 20-delta out-of-the-money call option (delta = -20.0 for 100 index units shorted). The net combined hedge delta equals +50.0.",
+      "When market uncertainty increases and the VIX surges 24.33% to reach 23.25, the volatility expansion generates positive Vega gain on the long put option, helping offset the delta loss on the underlying portfolio."
+     ]
+    },
+    {
+     "h": "Risks and Mistakes: Volatility Drag, Over-Hedging, and Timing",
+     "t": [
+      "Maintaining permanent put options protection introduces volatility drag. Purchasing expensive out-of-the-money put options during periods of elevated volatility consumes portfolio capital through continuous theta time decay.",
+      "Executing tail hedges after significant market declines creates timing risk. Buying downside options following a 7.27% monthly drop in indices such as the Nasdaq 100 requires paying peak implied volatility premiums. If market volatility subsides, the options position suffers rapid price contraction from volatility crush."
+     ]
+    }
+   ],
+   "checklist": [
+    "Check order flow dynamics to determine whether market volatility expansion is driven by broad index put purchases or single-stock option activity.",
+    "Sum net delta across long equities, purchased put options, and sold call options to maintain target risk exposure.",
+    "Monitor rate prediction market probabilities to identify shifts in central bank interest rate policy expectations.",
+    "Compare implied volatility against historical realized volatility to avoid paying excessive premiums for out-of-the-money put options."
+   ],
+   "mistakes": [
+    "Buying out-of-the-money put options after implied volatility skew has already steepened, exposing the position to volatility crush when market panic declines.",
+    "Assuming individual stock options exhibit the same steep negative skew as broad index options, ignoring structural empirical skew differences.",
+    "Ignoring asset correlation changes during market downturns, leading to inaccurate portfolio risk sizing.",
+    "Over-allocating capital to long option hedges, causing continuous theta decay to erode net investment returns during sideways market consolidation."
+   ],
+   "terms": [
+    [
+     "Implied Volatility Skew",
+     "The pattern of varying implied volatility values across options with different strike prices on the same underlying asset and expiration date."
+    ],
+    [
+     "Black–Scholes Model",
+     "A mathematical formula for pricing European options."
+    ],
+    [
+     "Risk Reversal",
+     "An options quantitative metric calculated as the implied volatility difference between an out-of-the-money put option and an out-of-the-money call option."
+    ],
+    [
+     "Volatility Drag",
+     "The persistent reduction in investment portfolio performance caused by ongoing option premium expenses and time decay."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "رمزگوایی اسکیوی نوسان (Volatility Skew): قیمت‌گذاری ریسک دم دستی هنگام کم‌رنگ شدن حمایت‌های بانک مرکزی",
+   "dek": "بیاموزید که چگونه اسکیوی نوسان ضمنی اختیار معامله، ریسک نزولی بازار را اندازه‌گیری می‌کند و معامله‌گران سیستماتیک چگونه پوشش‌های ریسک دلتا-خنثی را طی تغییر سیاست‌های هاویش (انقباضی) بانک مرکزی ساختاردهی می‌کنند.",
+   "sections": [
+    {
+     "h": "بستر بازار: قیمت‌گذاری مجدد هاویش و جهش در اسکیوی نزولی",
+     "t": [
+      "بازارهای جهانی سهام فشار نزولی قابل‌توجهی را تجربه کرده‌اند؛ به‌طوری‌که S&P 500 طی ماه گذشته با 7.26% کاهش در 11 دسامبر 2026 در سطح 7066.17 بسته شد. در همین بازه زمانی یک‌ماهه، Nasdaq 100 با 7.27% افت به 26312.85 رسید. این فروش گسترده شاخص‌ها با افزایش چشمگیر نوسانات بازار همراه بود، به‌طوری‌که شاخص نوسان (VIX) در ماه گذشته 24.33% افزایش یافت و به 23.25 رسید.",
+      "انتظارات سیاست پولی به سمت شرایط مالی سخت‌گیرانه‌تر تغییر یافته است. بازارهای پیش‌بینی Kalshi احتمال 73.4% را برای افزایش 25 نقطه پایه‌ای (0.25 درصد) نرخ بهره در نشست 27 ژانویه 2027 فدرال رزرو منعکس می‌کنند، در کنار احتمال 2.5% برای افزایش بیش از 25 نقطه پایه، نسبت به محدوده هدف فعلی 4.0–4.25%. برای نشست 17 مارس 2027، احتمالات بازار نشان‌دهنده شانس 54.0% برای افزایش 25 نقطه پایه‌ای و شانس 39.1% برای بدون تغییر ماندن نرخ بهره است.",
+      "سرتیتر اخبار بازارهای مالی نشان می‌دهد که چگونه تغییر دیدگاه‌های سیستمی بر ارزش‌گذاری سهام تاثیر می‌گذارد. تحلیل‌گران بازار می‌گویند تحولات سیاسی، انتظارات مداخله بانک مرکزی برای حمایت از قیمت‌های در حال سقوط دارایی‌ها را از بین برده و شرایطی ایجاد کرده که سیاست‌های انقباضی‌تر پولی ممکن است رشد اقتصادی را محدود کند. نگرانی‌ها در مورد تامین مالی بخش فناوری و سیاست‌های هاویش بانک مرکزی، فروش سهام را افزایش داده است. در بازارهای مشتقه، معامله‌گران نهادی پوزیشن‌های بزرگی در ریسک دم (tail-risk) ایجاد کرده‌اند، از جمله خرید اختیار معامله خرید (call option) خارج از سود (out-of-the-money) روی VIX با هدف‌گیری رکوردهای احتمالی جدید نوسان در ماه فوریه."
+     ]
+    },
+    {
+     "h": "مکانیسم اسکیوی نوسان ضمنی در شاخص‌های سهام",
+     "t": [
+      "در مدل بلک-شولز (Black–Scholes) که توسط فیچر بلک، مایران شولز و رابرت سی. مرتون معرفی شد، دینامیک‌های قیمت‌گذاری اوراق مشتقه اختیار معامله پایه‌گذاری شده است.",
+      "در بازارهای واقعی اختیار معامله، قیمت‌های واقعی به‌صورت سیستماتیک از فرض نوسان ثابت فاصله می‌گیرند. اختیار معامله‌های فروش (put options) خارج از سود در سطوح نوسان ضمنی بالاتری نسبت به اختیار معامله‌های خرید خارج از سود معامله می‌شوند. این الگوی رفتاری، منحنی نوسان ضمنی نامتقارنی ایجاد می‌کند که به نام پوزخند نوسان (volatility smirk) یا اسکیوی نزولی (downside skew) شناخته می‌شود.",
+      "اسکیوی نوسان نزولی عمدتاً به دلیل تقاضای نامتقارن برای پوشش ریسک (hedging) وجود دارد. مدیران سبد گردانی، اختیار فروش شاخص خارج از سود را به‌عنوان بیمه پرتفوی در برابر افت‌های شدید بازار سهام خریداری می‌کنند. افزایش تقاضای اختیار فروش، پریمیوم اختیار فروش را نسبت به پریمیوم اختیار خرید افزایش می‌دهد و نوسان ضمنی را برای قیمت‌های اعمال (strikes) پایین‌تر بالا می‌برد."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی بر روی اسکیوی نوسان و حساسیت به سقوط بازار",
+     "t": [
+      "ادبیات آکادمیک نشان می‌دهد که چگونه جریان سفارشات (order flow) الگوهای اسکیوی نوسان ضمنی را هدایت می‌کند. تحقیقات ثابت کرده که تغییرات در توابع نوسان ضمنی مستقیماً با فشار خالص خرید ناشی از جریان سفارشات عمومی مرتبط است. تغییرات نوسان ضمنی اختیار معامله S&P 500 تحت تاثیر فشار خرید برای اختیارهای فروش شاخص است، در حالی که اختیار معامله‌های سهام منفرد تحت سلطه تقاضا برای اختیار خرید قرار دارند.",
+      "تحقیقات نشان داد که توزیع‌های ریسک-خنثی سهام منفرد با توزیع‌های شاخص تفاوت دارند و چولگی (skewness) منفی به‌مراتب کمتری را نشان می‌دهند. ریسک‌گریزی تجمیعی سرمایه‌گذاران، چولگی را وارد چگالی ریسک-خنثی شاخص می‌کند. تحقیقات روش‌های درخت دو جمله‌ای ضمنی را برای استخراج توزیع‌های احتمالی مشروط به وضعیت غیر‌لوگ‌نرمال مستقیماً از قیمت‌های مشاهده‌شده اختیار معامله توسعه دادند.",
+      "مطالعات تایید می‌کنند که اسکیوی ضمنی اختیار معامله، ریسک دم متصور برای بازار را اندازه‌گیری می‌کند. تحقیقات نشان داد که میانگین پریمیوم ضمنی اختیار معامله که زیان سرمایه‌گذاران را برای ریسک جهش و سقوط پیش‌بینی‌شده تعویض می‌کند، 70% بالاتر از جبران نوسانات محقق‌شده (realized volatility) است. یک مطالعه تایید کرد که شیب اسکیوی نوسان ضمنی اختیار معامله به‌عنوان شاخصی برای ریسک درک‌شده سقوط عمل می‌کند. به‌علاوه، مطالعه دیگری نشان داد که نسبت‌های شارپ استراتژی‌ها همبستگی قوی با چولگی ریسک دم منفی دارند، در حالی که مطالعه دیگری اثبات کرد فاکتورهای ریسک دم سهام مبتنی بر اختیار معامله در بازارهای ارز قیمت‌گذاری می‌شوند."
+     ]
+    },
+    {
+     "h": "معیارهای کمی: اندازه‌گیری ریسک ریورسال‌ها و ریسک‌های سیستماتیک",
+     "t": [
+      "افزایش اختلاف مثبت نشان‌دهنده قیمت‌گذاری بالاتر بازار برای محافظت در برابر افت (downside protection) نسبت به مشارکت در صعود (upside participation) است.",
+      "ارزیابی ریسک سیستماتیک همچنین مستلزم لحاظ کردن جهش‌های قیمت و تغییرات همبستگی در اجزای پرتفوی است. تحقیقات ثابت کرد که مدل‌های قیمت‌گذاری اختیار معامله که جهش‌های همبسته ناپیوسته در قیمت دارایی‌ها و نوسانات را لحاظ می‌کنند، برازش تجربی برتری با داده‌های بازار مالی ارائه می‌دهند. علاوه بر این، یک مطالعه نشان داد که ریسک همبستگی سراسری بازار در اختیارهای معامله سهام قیمت‌گذاری می‌شود و یک پریمیوم ریسک همبستگی ایجاد می‌کند."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: محاسبه اسکیوی و پوشش ریسک دلتا-خنثی",
+     "t": [
+      "فرض کنید یک مدیر پرتفوی نهادی دارای یک سبد سهام فرضی به ارزش 1,000,000 USD است که بر اساس S&P 500 بنچمارک شده است، شاخصی که در 11 دسامبر 2026 در 7066.17 بسته شد. اگر S&P 500 طی یک بازه یک‌ماهه 7.26% کاهش یابد، همان‌طور که در داده‌های اخیر بازار مشاهده شد، پرتفوی پوشش‌نداده‌شده افت نامی 72,600 USD را تجربه می‌کند.",
+      "برای مثال، برای ساخت یک کالار (collar) حمایتی اختیار معامله، معامله‌گر 100 واحد از یک ابزار ردیابی شاخص را نگه می‌دارد که موقعیت خرید دارایی پایه (long exposure) با دلتای +100.0 ایجاد می‌کند. معامله‌گر یک اختیار فروش خارج از سود با دلتای 30 (delta = -30.0 برای 100 واحد شاخص) خریداری می‌کند و یک اختیار خرید خارج از سود با دلتای 20 (delta = -20.0 برای 100 واحد شاخص شورت‌شده) می‌فروشد. دلتای ترکیبی خالص این پوشش ریسک برابر با +50.0 است.",
+      "هنگامی که عدم قطعیت بازار افزایش می‌یابد و VIX با جهش 24.33% به 23.25 می‌رسد، گسترش نوسان باعث ایجاد سود وگا (Vega) روی اختیار فروش لانگ می‌شود که به جبران زیان دلتا در پرتفوی پایه کمک می‌کند."
+     ]
+    },
+    {
+     "h": "ریسک‌ها و اشتباهات: افت نوسان، پوشش بیش از حد ریسک، و زمان‌بندی",
+     "t": [
+      "حفظ حفاظت دائمی از طریق اختیار فروش، باعث افت نوسان (volatility drag) می‌شود. خرید اختیار فروش‌های گران‌قیمت خارج از سود در دوره‌های نوسان بالا، سرمایه پرتفوی را از طریق افت زمانی مداوم تتا (theta time decay) مستهلک می‌کند.",
+      "اجرای پوشش‌های ریسک دم (tail hedges) پس از افت‌های شدید بازار، ریسک زمان‌بندی ایجاد می‌کند. خرید اختیار معامله‌های نزولی پس از افت ماهانه 7.27% در شاخص‌هایی مانند Nasdaq 100 مستلزم پرداخت اوج پریمیوم‌های نوسان ضمنی است. اگر نوسانات بازار فروکش کند، پوزیشن اختیار معامله به دلیل له شدن نوسان (volatility crush) دچار انقباض سریع قیمت می‌شود."
+     ]
+    }
+   ],
+   "checklist": [
+    "جریان سفارشات را بررسی کنید تا مشخص شود آیا گسترش نوسانات بازار ناشی از خرید گسترده اختیار فروش شاخص است یا فعالیت اختیار معامله تک‌سهم‌ها.",
+    "دلتای خالص را در میان سهام لانگ، اختیار فروش‌های خریداری‌شده و اختیار خرید‌های فروخته‌شده جمع بزنید تا میزان ریسک هدف حفظ شود.",
+    "احتمالات بازار پیش‌بینی نرخ بهره را مانیتور کنید تا تغییرات در انتظارات سیاست نرخ بهره بانک مرکزی را شناسایی کنید.",
+    "نوسان ضمنی را در مقایسه با نوسان محقق‌شده تاریخی بپذیرید تا از پرداخت پریمیوم‌های اضافی برای اختیار فروش‌های خارج از سود جلوگیری شود."
+   ],
+   "mistakes": [
+    "خرید اختیار فروش‌های خارج از سود پس از اینکه اسکیوی نوسان ضمنی قبلاً تیز شده است، که پوزیشن را با کاهش هیجان بازار در معرض له شدن نوسان (volatility crush) قرار می‌دهد.",
+    "فرض اینکه اختیارهای سهام منفرد همان اسکیوی منفی تیز شاخص‌های کلان را نشان می‌دهند، و نادیده گرفتن تفاوت‌های ساختاری تجربی اسکیو.",
+    "نادیده گرفتن تغییرات همبستگی دارایی‌ها در زمان رکود بازار، که منجر به سایزینگ نادرست ریسک پرتفوی می‌شود.",
+    "تخصیص بیش از حد سرمایه به پوشش‌های اختیار معامله لانگ، که باعث می‌شود افت مداوم تتا (theta decay) سود خالص سرمایه‌گذاری را در طول رنج زدن بازار از بین ببرد."
+   ],
+   "terms": [
+    [
+     "Implied Volatility Skew",
+     "الگوی مقادیر متغیر نوسان ضمنی در میان اختیار معامله‌هایی با قیمت‌های اعمال متفاوت روی یک دارایی پایه و تاریخ انقضای یکسان."
+    ],
+    [
+     "Black–Scholes Model",
+     "یک فرمول ریاضی برای قیمت‌گذاری اختیار معامله‌های اروپایی."
+    ],
+    [
+     "Risk Reversal",
+     "یک معیار کمی اختیار معامله که به‌صورت اختلاف نوسان ضمنی بین یک اختیار فروش خارج از سود و یک اختیار خرید خارج از سود محاسبه می‌شود."
+    ],
+    [
+     "Volatility Drag",
+     "کاهش مداوم در عملکرد پرتفوی سرمایه‌گذاری ناشی از هزینه‌های مستمر پریمیوم اختیار معامله و افت زمان."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی خواروخێچیی ڤۆلاتلیتی (Volatility Skew): نرخاندنی مەترسییەکانی کەنارگیر لە کاتی لاوازبوونی پشتیوانیی بانکە ناوەندییەکاندا",
+   "dek": "فێربە کە چۆن خواروخێچیی ڤۆلاتلیتیی چاوەڕوانکراوی ئۆپشنەکان مەترسییەکانی داخرانی بازاڕ دەپێوێت و چۆن بازرگانە سیستەماتیكییەکان لە کاتی گۆڕانکارییە توندەکانی سیاسەتی بانکی ناوەندیدا هەڵدەستن بە داڕشتنی پەرژینی دەلتا-بێلایەن.",
+   "sections": [
+    {
+     "h": "کۆنتێکستی بازاڕ: دووبارە نرخاندنەوەی توندڕەوانە و بەرزبوونەوەی خواروخێچیی لای خوارەوە",
+     "t": [
+      "بازاڕە جیهانییەکانی پشک ڕووبەڕووی گوشارێکی داخرانی بەرچاو بوونەتەوە، بەجۆرێک لە مانگی ڕابردوودا S&P 500 بە ڕێژەی 7.26% دابەزیوە و لە 11ی کانونی یەکەمی 2026دا لەسەر ئاستی 7066.17 داخرابوو. لە هەمان سەردەمی مانگانەدا، Nasdaq 100 بە ڕێژەی 7.27% دابەزی و گەیشتە 26312.85. ئەم فرۆشتنە بەرفراوانەی ئیندێکسەکان هاوڕێ بوو لەگەڵ بەرزبوونەوەیەکی بەرچاوی ڤۆلاتلیتیی بازاڕ، بەجۆرێک ئیندێکسی ڤۆلاتلیتیی CBOE (واتە VIX) لە مانگی ڕابردوودا بە ڕێژەی 24.33% زیادی کردووە و گەیشتووەتە 23.25.",
+      "چاوەڕوانییەکانی سیاسەتی نەقدی بەرەو مەرجی دارایی توندتر گۆڕاون. بازاڕەکانی پێشبینیی Kalshi ئەگەری 73.4% ڕادەگەیەنن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانونی دووەمی 2027ی ئەنجومەنی یەدەگی فیدراڵیدا، لەگەڵ ئەگەری 2.5% بۆ بەرزکردنەوەیەک کە لە 25 خاڵی بنەڕەتی زیاتر بێت، بەراورد بە مەودای ئامانجی ئێستا کە 4.0–4.25%. بۆ کۆبوونەوەی 17ی ئازاری 2027، ئەگەرەکانی بازاڕ ئاماژە بە 54.0% شانسی بەرزکردنەوەی 25 خاڵی بنەڕەتی و 39.1% شانسی هێشتنەوەی ڕێژەی سوود بە نەگۆڕی دەکەن.",
+      "سەردێڕی بازاڕە داراییەکان تیشک دەخەنە سەر ئەوەی چۆن گۆڕانی تێڕوانینە سیاسەتییەکان کار دەکەنە سەر نرخاندنی پشکەکان. شیکەرەوەکانی بازاڕ دەڵێن پەرەسەندنە سیاسەتییەکان چاوەڕوانییەکانی دەستوەردانی بانکی ناوەندییان بۆ پشتیوانیکردنی نرخی سەرمایە دابەزیوەکان لەناو بردووە، ئەمەش مەرجێک دەخولقێنێت کە تێیدا سیاسەتی نەقدی توندتر دەکرێت گەشەی ئابووری دیاری بکات. نیگەرانییەکان سەبارەت بە دابینکردنی دارایی لە کەرتی تەلەفۆندا و سیاسەتی توندی بانکی ناوەندی فرۆشتنی پشکەکانی زیاد کردووە. لە بازاڕەکانی دێریڤاتیڤدا، بازرگانە دامەزراوەییەکان پۆزیشنێکی گەورەی مەترسیی کەنارگیریان لەخۆگرتووە، لەوانە کڕینی ئۆپشنی Callی Out-of-the-Money لەسەر VIX کە ئامانجیان گەیشتنە بە ئاستە بەرزەکانی مێژوویی ڤۆلاتلیتی لە مانگی شوباتدا."
+     ]
+    },
+    {
+     "h": "میکانیزمی خواروخێچیی ڤۆلاتلیتیی چاوەڕوانکراو لە ئیندێکسەکانی پشکدا",
+     "t": [
+      "لە مۆدێلی Black–Scholesدا کە لەلایەن Fischer Black و Myron Scholes و Robert C. Merton ناسێنرا، دیانمیکی نرخاندنی ئۆپشنە دێریڤاتیڤەکان جێگیر کرا.",
+      "لە بازاڕە راستەوخۆکانی ئۆپشنەکاندا، نرخەکانی ئۆپشنی راستەقینە بە شێوەیەکی سیستەماتیک لە سەلماندنەکانی ڤۆلاتلیتیی نەگۆڕ دوور دەکەونەوە. ئۆپشنەکانی Putی Out-of-the-Money لە ئاستەکانی ڤۆلاتلیتیی چاوەڕوانکراوی بەرزتردا مامەڵەیان پێوە دەکرێت بەراورد بە ئۆپشنەکانی Callی Out-of-the-Money. ئەم شێوازە کەوانەیەکی ناڕێکپۆشی ڤۆلاتلیتیی چاوەڕوانکراو دروست دەکات کە بە Volatility Smirk یاخود Skewی داخران ناسراوە.",
+      "خواروخێچیی (Skew) ڤۆلاتلیتیی داخران لە بنەڕەتدا بەهۆی داواکاریی ناڕێکپۆشی پەرژینکردنەوە دەست دەکەوێت. بەڕێوەبەرانی پۆرتفۆلیۆ ئۆپشنی Putی Out-of-the-Money ئیندێکس دەکڕن وەکو دڵنیایی پۆرتفۆلیۆ دژی دابەزینی توندی بازاڕی پشکەکان. بەرزبوونەوەی داواکاری بۆ Put دەبێتە هۆی بەرزبوونەوەی پریمیۆمی ئۆپشنی Put بەراورد بە پریمیۆمی ئۆپشنی Call، ئەمەش ڕێژەی ڤۆلاتلیتیی چاوەڕوانکراو بۆ ئاستەکانی نرخ (Strikes) لە لای خوارەوە بەرز دەکاتەوە."
+     ]
+    },
+    {
+     "h": "تۆژینەوەی ئەزموونی لەسەر خواروخێچیی ڤۆلاتلیتی و هەستیاری بە بەرکەوتن (Crash Sensitivity)",
+     "t": [
+      "ئەدەبیاتی ئەکادیمی نیشانی دەدات کە چۆن ڕەوتی داواکارییەکان شێوازی خواروخێچیی ڤۆلاتلیتیی چاوەڕوانکراو ئاڕاستە دەکات. توێژینەوەکان سەلماویانە کە گۆڕانکاری لە فەرمانەکانی ڤۆلاتلیتیی چاوەڕوانکراودا پەیوەندی ڕاستەوخۆیان لەگەڵ گوشاری صافی کڕین لە ڕەوتی داواکارییە گشتییەکاندا هەیە. گۆڕانکارییەکانی ڤۆلاتلیتیی چاوەڕوانکراوی ئۆپشنی S&P 500 بەهۆی گوشاری کڕین بۆ Putی ئیندێکس ئاڕاستە دەکرێن، لە کاتێکدا ئۆپشنە تاكەکانی پشکەکان داواکاریی ئۆپشنی Call زاڵە بەسەریاندا.",
+      "توێژینەوەکان دەریانخستووە کە دابەشکارییەکانی بێلایەنی مەترسیی (Risk-Neutral Distributions) پشکە تاکەکان جیاوازن لە دابەشکارییەکانی ئیندێکس بەوەی خواروخێچیی نەرێنی کەمتریان هەیە. دوورکەوتنەوەی گشتیی وەبەرهێنەران لە مەترسی، خواروخێچی (Skewness) دەخاتە ناو چڕیی بێلایەنی مەترسیی ئیندێکسەوە. توێژینەوەکان ڕێگەکانی درەختی دووانەیی چاوەڕوانکراویان پەرەپێداوە بۆ بەدەستهێنانی دابەشکاریی ئەگەریی نە-لۆگنۆڕماڵی مەڕجدار بە دۆخەکە بە شێوەیەکی ڕاستەوخۆ لە نرخە بینراوەکانی ئۆپشنەوە.",
+      "توێژینەوەکان پشتڕاستی دەکەنەوە کە خواروخێچیی چاوەڕوانکراوی ئۆپشن مەترسیی کەنارگیری چاوەڕوانکراوی بازاڕ دەپێوێت. توێژینەوەیەک دەریخست کە ناوەندە پریمیۆمی چاوەڕوانکراوی ئۆپشن کە قەرەبووی وەبەرهێنەران دەکاتەوە بۆ مەترسیی بازدان و کەوتنی پێشوەختە بە ڕێژەی 70% بەرزترە لە قەرەبووکردنەوەی ڤۆلاتلیتیی ڕوویداو. توێژینەوەیەک پشتڕاستی کردەوە کە توندیی خواروخێچیی ڤۆلاتلیتیی چاوەڕوانکراوی ئۆپشن وەک نوێنەری مەترسیی درکپێکراوی کەوتن کار دەکات. جگە لەوەش، توێژینەوەیەک نیشانی دا کە نیشاندەرەکانی Sharpe ریشیۆ لە ستراتیژیدا پەیوەندییەکی بەهێزیان لەگەڵ خواروخێچیی نەرێنیی مەترسی کەنارگیردا هەیە، لە کاتێکدا توێژینەوەیەکی تر سەلماندی کە فاکتەرەکانی مەترسیی کەنارگیریی پشک لەسەر بنەمای ئۆپشن لە سەرانسەری بازاڕەکانی دراوی بیستراودا نرخێندراون."
+     ]
+    },
+    {
+     "h": "نیشاندەرە چەندایەتییەکان: پێوانی Risk Reversals و مەترسییە سیستەمییەکان",
+     "t": [
+      "جیاوازییەکی پۆزەتیڤی لە فراوانبووندا ئاماژەیە بۆ نرخاندنی بەرزتری بازاڕ بۆ پاراستن لە دابەزین بەراورد بە بەشداری لە بەرزبوونەوەدا.",
+      "هەڵسەنگاندنی مەترسیی سیستەمی هەروەها پێویستی بە لەبەرچاوگرتنی بازدانی نرخ و گۆڕانکاریی هاوپەیوەندی لە نێوان پێکهاتەکانی پۆرتفۆلیۆدا هەیە. توێژینەوەکان سەلماندیان کە مۆدێلەکانی نرخاندنی ئۆپشن کە بازدانی هاوپەیوەندی ناپچڕاو لە نرخەکانی سەرمایە و ڤۆلاتلیتیدا دەگرنە خۆ، گونجاندنی ئەزموونی باڵاتر بۆ داتاکانی بازاڕی دارایی دابین دەکەن. زێدەبار، توێژینەوەیەک نیشانی دا کە مەترسیی هاوپەیوەندی سەرانسەری بازاڕ لە سەرانسەری ئۆپشنەکانی پشکدا دەپێورێت، کە ڕەنگدانەوەی پریمیۆمی مەترسیی هاوپەیوەندی دروست دەکات."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسێسکراو: ئەژمارکردنی خواروخێچی و پاراستنی دەلتا-بێلایەن",
+     "t": [
+      "وا دابنێ بەڕێوەبەرێکی پۆرتفۆلیۆی دامەزراوەیی پۆرتفۆلیۆیەکی فەرزیی پشکی هەیە کە بەهای 1,000,000 USDیە و ئاماژەی بەرامبەری S&P 500یە، کە لە 11ی کانونی یەکەمی 2026دا لەسەر ئاستی 7066.17 داخرابوو. ئەگەر S&P 500 بە ڕێژەی 7.26% لە ماوەی مانگێکدا داببەزێت، وەک لە داتاکانی دوایی بازاڕدا بینراوە، پۆرتفۆلیۆیە پەرژیننەکراوەکە تووشی دابەزینێکی ناوی بە بڕی 72,600 USD دەبێتەوە.",
+      "بۆ نموونە، بۆ دروستکردنی کڵاوێکی ئۆپشنی پارێزەر (protective option collar)، بازرگانەکە 100 یەکە لە ئامرازی بەدواداچوونی ئیندێکس دەهێڵێتەوە، کە کەشفبوونی بڕیار لەسەردراوی بنەڕەتی دروست دەکات بە دەلتای +100.0. بازرگانەکە یەک ئۆپشنی Putی Out-of-the-Moneyی 30-delta دەکڕێت (delta = -30.0 بۆ 100 یەکەی ئیندێکس) و یەک ئۆپشنی Callی Out-of-the-Moneyی 20-delta دەفرۆشێت (delta = -20.0 بۆ 100 یەکەی ئیندێکسی شۆرتکراو). کۆی دەلتای تێکەڵکراوی پەرژینکراو یەکسانە بە +50.0.",
+      "کاتی دڵنیانەبوونی بازاڕ زیاد دەکات و VIX بە ڕێژەی 24.33% بەرز دەبێتەوە بۆ ئەوەی بگاتە 23.25، بەرەوپێشچوونی ڤۆلاتلیتی قازانجی پۆزەتیڤی Vega لەسەر ئۆپشنی Putی کڕدراو دروست دەکات، کە یارمەتیدەرە بۆ قەرەبووکردنەوەی زیانی دەلتا لەسەر پۆرتفۆلیۆ بنەڕەتییەکە."
+     ]
+    },
+    {
+     "h": "مەترسییەکان و هەڵەکان: سەرقاڵیی ڤۆلاتلیتی، زیاده‌-پەرژینکردن، و کاتاریگری",
+     "t": [
+      "پاراستنی بەردەوامی ئۆپشنی Put دەبێتە هۆی دروستبوونی سەرقاڵیی ڤۆلاتلیتی (Volatility Drag). کڕینی ئۆپشنی Putی Out-of-the-Moneyی گران لە سەردەمەکانی بەرزبوونەوەی ڤۆلاتلیتیدا سەرمایەی پۆرتفۆلیۆ لە رێگەی ڕزینی کاتیی بەردەوامی تێتا (Theta) دەخوات.",
+      "جێبەجێکردنی پەرژینی کەنارگیر دوای دابەزینی بەرچاوی بازاڕ مەترسیی کاتاریگری (Timing Risk) دروست دەکات. کڕینی ئۆپشنەکانی داخران دوای دابەزینی مانگانەی 7.27% لە ئیندێکسەکانی وەک Nasdaq 100دا پێویستی بە دانی پریمیۆمی بەرزی ڤۆلاتلیتیی چاوەڕوانکراو هەیە. ئەگەر ڤۆلاتلیتیی بازاڕ هێور بێتەوە، پۆزیشنی ئۆپشنەکان تووشی دابەزینی خێرای نرخ دەبێتەوە لە ئەنجامی تێکشکانی ڤۆلاتلیتی (Volatility Crush)."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشکنین بۆ دیانمیکی ڕەوتی داواکارییەکان بکە بۆ دیاریکردنی ئەوەی ئایا فراوانبوونی ڤۆلاتلیتیی بازاڕ بەهۆی کڕینی بەرفراوانی Putی ئیندێکسەوەیە یان چالاکیی ئۆپشنی تاكە-پشکەکان.",
+    "کۆی صافی دەلتا (Net Delta) لە سەرانسەری پشکە درێژخایەنەکان، ئۆپشنەکانی Putی کڕدراو، و ئۆپشنەکانی Callی فرۆشراو کۆبکەرەوە بۆ هێشتنەوەی کەمترین ئاستی مەترسی ئامانجکراو.",
+    "چاوەدێری ئەگەری بازاڕەکانی پێشبینیی ڕێژەی سوود بکە بۆ دەستنیشانکردنی گۆڕانکاری لە چاوەڕوانییەکانی سیاسەتی ڕێژەی سوودی بانکی ناوەندیدا.",
+    "بەراوردی ڤۆلاتلیتیی چاوەڕوانکراو بکە لەگەڵ ڤۆلاتلیتیی مێژوویی ڕوویداو بۆ ئەوەی ڕێگری بکەیت لە دانی پریمیۆمی زۆرلەپێویست بۆ ئۆپشنەکانی Putی Out-of-the-Money."
+   ],
+   "mistakes": [
+    "کڕینی ئۆپشنەکانی Putی Out-of-the-Money دوای ئەوەی خواروخێچیی ڤۆلاتلیتیی چاوەڕوانکراو پێشتر توند بووە، کە پۆزیشنەکە ڕووبەڕووی Volatility Crush دەکاتەوە کاتێک ترس و دڵەڕاوکێی بازاڕ کەم دەبێتەوە.",
+    "دابنێ کە ئۆپشنەکانی پشکی تاک هەمان Skewی نەرێنیی توند نیشان دەدەن وەک ئۆپشنە بەرفراوانەکانی ئیندێکس، و پشتگوێخستنی جیاوازییە پێکهاتەییە ئەزموونییەکانی Skew.",
+    "پشتگوێخستنی گۆڕانکاری لە هاوپەیوەندیی سەرمایەکاندا لە کاتی دابەزینی بازاڕدا، کە دەبێتە هۆی ئەندازەگیری نادروستی مەترسیی پۆرتفۆلیۆ.",
+    "تەرخانکردنی زۆری سەرمایە بۆ پەرژینەکانی ئۆپشنی درێژخایەن، کە دەبێتە هۆی ئەوەی ڕزینی بەردەوامی Theta گەڕانەوەی صافی وەبەرهێنان لە کاتی یەکگرتنەوەی ئاسۆیی بازاڕدا داڕزێنێت."
+   ],
+   "terms": [
+    [
+     "Implied Volatility Skew",
+     "شێوازی گۆڕانی بەهای ڤۆلاتلیتیی چاوەڕوانکراو لە سەرانسەری ئۆپشنەکاندا لەگەڵ نرخەکانی Strikeی جیاواز لەسەر هەمان سەرمایەی بنەڕەتی و هەمان بەرواری بەسەرچوون."
+    ],
+    [
+     "Black–Scholes Model",
+     "هاوکێشەیەکی بیرکارییانەیە بۆ نرخاندنی ئۆپشنە ئەوروپییەکان."
+    ],
+    [
+     "Risk Reversal",
+     "نیشاندەرێکی چەندایەتیی ئۆپشنە کە وەک جیاوازیی ڤۆلاتلیتیی چاوەڕوانکراو لە نێوان ئۆپشنی Putی Out-of-the-Money و ئۆپشنی Callی Out-of-the-Money ئەژمار دەکرێت."
+    ],
+    [
+     "Volatility Drag",
+     "کەمبوونەوەی بەردەوام لە ئەنجامدانی پۆرتفۆلیۆی وەبەرهێناندا کە بەهۆی خەرجیی بەردەوامی پریمیۆمی ئۆپشن و ڕزینی کاتەوە دروست دەبێت."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7066.17 on 2026-12-11; change over 1 day: 0.28%; change over 1 week: -3.16%; change over 1 month: -7.26%; change over 1 year: 2.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T23:01:54+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 26312.85 on 2026-12-11; change over 1 day: 1.28%; change over 1 week: -2.17%; change over 1 month: -7.27%; change over 1 year: 2.08%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T23:01:54+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 23.25 on 2026-12-11; change over 1 day: -11.36%; change over 1 week: 7.29%; change over 1 month: 24.33%; change over 1 year: 40.91%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T23:01:54+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-13",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 73.4, \"hold\": 23.2, \"hike more than 25bp\": 2.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 54.0, \"hold\": 39.1, \"cut 25bp\": 4.5}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-13T23:01:54+00:00",
+    "status": 429
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Warsh killed the Fed put. Here's how that changes our approach to stocks",
+   "url": "https://www.cnbc.com/investingclub/2026/12/13/cramer-warsh-killed-the-fed-put-how-that-changes-our-approach-to-stocks.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-13T17:35: Warsh killed the Fed put. Here's how that changes our approach to stocks. The article's own text: There may be pain ahead, but there are too many reasons to stay the course.",
+   "checked": {
+    "at": "2026-12-13T23:01:54+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Markets fear tighter Fed policy will choke economic growth. These gauges show it’s already happening.",
+   "url": "https://www.marketwatch.com/story/markets-fear-tighter-fed-policy-will-choke-economic-growth-these-gauges-show-its-already-happening-d8c20cd4?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by MarketWatch on 2026-12-13T14:00: Markets fear tighter Fed policy will choke economic growth. These gauges show it’s already happening.",
+   "checked": {
+    "at": "2026-12-13T23:01:54+00:00",
+    "status": 401
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Hedge funds gave an early hint about the rapid repricing of risk in the 2026 stock market",
+   "url": "https://www.cnbc.com/2026/12/13/hedge-funds-stock-market-selling.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-13T13:37: Hedge funds gave an early hint about the rapid repricing of risk in the 2026 stock market. The article's own text: Heavy days of stock selling and high market volatility have led some investing experts to take a closer look at mass hedge fund moves as a swing factor.",
+   "checked": {
+    "at": "2026-12-13T23:01:54+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "AI financing fears and a hawkish Fed hammer stocks. Here's what we're buying and selling",
+   "url": "https://www.cnbc.com/investingclub/2026/12/12/ai-financing-fears-and-a-hawkish-fed-hammer-stocks-heres-what-were-buying-and-selling.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-12",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-12T15:33: AI financing fears and a hawkish Fed hammer stocks. Here's what we're buying and selling. The article's own text: We trimmed a number of trim positions and selectively bought the dip in other names.",
+   "checked": {
+    "at": "2026-12-13T23:01:56+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "On an otherwise quiet Friday for stocks, someone is buying 'Armageddon' calls on VIX",
+   "url": "https://www.cnbc.com/2026/12/11/on-an-otherwise-quiet-friday-for-stocks-someone-is-buying-armageddon-calls-on-vix.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-11T20:15: On an otherwise quiet Friday for stocks, someone is buying 'Armageddon' calls on VIX. The article's own text: A options trader placed a low probability bet that the VIX will make a record high in February",
+   "checked": {
+    "at": "2026-12-13T23:01:56+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Black–Scholes model",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model",
+   "date": "2026-12-09",
+   "excerpt": "The Black–Scholes or Black–Scholes–Merton model is a mathematical model for the dynamics of a financial market containing derivative investment instruments. From the parabolic partial differential equation in the model, known as the Black–Scholes equation, one can deduce the Black–Scholes formula, which gives a theoretical estimate of the price of European-style options and shows that the option has a unique price given the risk of the security and its expected return. The equation and model are named after economists Fischer Black and Myron Scholes. Robert C. Merton, who first wrote an academic paper on the subject, is sometimes also credited.",
+   "checked": {
+    "at": "2026-12-13T23:01:56+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Does Net Buying Pressure Affect the Shape of Implied Volatility Functions?",
+   "url": "https://doi.org/10.1111/j.1540-6261.2004.00647.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Nicolas P. B. Bollen",
+    "Robert E. Whaley"
+   ],
+   "date": "2004",
+   "cited_by": 1048,
+   "excerpt": "This paper examines the relation between net buying pressure and the shape of the implied volatility function (IVF) for index and individual stock options. We find that changes in implied volatility are directly related to net buying pressure from public order flow. We also find that changes in implied volatility of S&P 500 options are most strongly affected by buying pressure for index puts, while changes in implied volatility of stock options are dominated by call option demand. Simulated delta‐neutral option‐writing trading strategies generate abnormal returns that match the deviations of the IVFs above realized historical return volatilities.",
+   "checked": {
+    "at": "2026-12-13T23:01:57+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Stock Return Characteristics, Skew Laws, and the Differential Pricing of Individual Equity Options",
+   "url": "https://doi.org/10.1093/rfs/16.1.0101",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Gurdip Bakshi",
+    "Nikunj Kapadia",
+    "Dilip B. Madan"
+   ],
+   "date": "2002",
+   "cited_by": 1464,
+   "excerpt": "This article provides several new insights into the economic sources of skewness. First, we document the differential pricing of individual equity options versus the market index and relate it to variations in return skewness. Second, we show how risk aversion introduces skewness in the risk-neutral density. Third, we derive laws that decompose individual return skewness into a systematic component and an idiosyncratic component. Empirical analysis of OEX options and 30 stocks demonstrates that individual risk-neutral distributions differ from that of the market index by being far less negatively skewed. This article explains the presence and evolution of risk-neutral skewness over time and in the cross section of individual stocks.",
+   "checked": {
+    "at": "2026-12-13T23:01:57+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Implied Binomial Trees",
+   "url": "https://doi.org/10.1111/j.1540-6261.1994.tb00079.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "MARK RUBINSTEIN"
+   ],
+   "date": "1994",
+   "cited_by": 1974,
+   "excerpt": "This article develops a new method for inferring risk-neutral probabilities (or state-contingent prices) from the simultaneously observed prices of European options. These probabilities are then used to infer a unique fully specified recombining binomial tree that is consistent with these probabilities (and, hence, consistent with all the observed option prices). A simple backwards recursive procedure solves for the entire tree. From the standpoint of the standard binomial option pricing model, which implies a limiting risk-neutral lognormal distribution for the underlying asset, the approach here provides the natural (and probably the simplest) way to generalize to arbitrary ending risk-neutral probability distributions.",
+   "checked": {
+    "at": "2026-12-13T23:01:56+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Crashes, Volatility, and the Equity Premium: Lessons from S&P 500 Options",
+   "url": "https://doi.org/10.1162/rest.2010.11549",
+   "publisher": "The Review of Economics and Statistics",
+   "authors": [
+    "Pedro Santa-Clara",
+    "Shu Yan"
+   ],
+   "date": "2010",
+   "cited_by": 344,
+   "excerpt": "We use a novel pricing model to imply time series of diffusive volatility and jump intensity from S&P 500 index options. These two measures capture the ex ante risk assessed by investors. Using a simple general equilibrium model, we translate the implied measures of ex ante risk into an ex ante risk premium. The average premium that compensates the investor for the ex ante risks is 70% higher than the premium for realized volatility. The equity premium implied from option prices is shown to significantly predict subsequent stock market returns.",
+   "checked": {
+    "at": "2026-12-13T23:01:57+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Financial Reporting Opacity and Expected Crash Risk: Evidence from Implied Volatility Smirks",
+   "url": "https://doi.org/10.1111/1911-3846.12048",
+   "publisher": "Contemporary Accounting Research",
+   "authors": [
+    "Jeong‐Bon Kim",
+    "Liandong Zhang"
+   ],
+   "date": "2014",
+   "cited_by": 534,
+   "excerpt": "The recent financial crisis has stimulated a renewed interest in understanding the determinants of stock price crash risk (i.e., left tail risk). Recent research shows that opaque financial reports enable managers to hide and accumulate bad news for extended periods. When the accumulated bad news reaches a certain tipping point, it will be suddenly released to the market at once, resulting in an abrupt decline in stock price (i.e., a crash). This study extends this line of research by examining the impact of financial reporting opacity on perceived or expected crash risk. Prominent economists, such as Olivier Blanchard, argue that removing the perception of tail risks (in addition to realized tail risks) is crucial in restoring investor confidence and stabilizing the stock market. Using the steepness of option implied volatility skew as a proxy for perceived crash risk, we find that accrual management, the presence of financial statement restatements, and auditor‐attested internal control weakness are all positively and significantly associated with the level of perceived crash risk. Our results suggest that improving financial reporting transparency is an important mechanism for firms and policymakers to reduce the perception of tail risks and stabilize the stock market.",
+   "checked": {
+    "at": "2026-12-13T23:01:57+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Risk premia: asymmetric tail risks and excess returns",
+   "url": "https://doi.org/10.1080/14697688.2016.1183035",
+   "publisher": "Quantitative Finance",
+   "authors": [
+    "Yves Lempérière",
+    "Cyril Deremble",
+    "Trung-Tu Nguyen"
+   ],
+   "date": "2016",
+   "cited_by": 101,
+   "excerpt": "We present extensive evidence that \"Risk Premium\" is strongly correlated with tail-risk skewness, but very little with volatility. We introduce a new, intuitive definition of skewness, and elicit a linear relationship between the Sharpe ratio of various risk premium strategies (Equity, Fama-French, FX Carry, short vol, bonds, credit) and their negative skewness. We find a clear exception to this rule: Trend Following (and perhaps the Fama-French \"High minus Low\"), that has positive skewness and positive excess return, suggesting that some strategies are not risk premia, but genuine market anomalies. Based on our results, we propose an objective criterion to assess the quality of a risk premium portfolio.",
+   "checked": {
+    "at": "2026-12-13T23:01:57+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "Equity tail risk and currency risk premiums",
+   "url": "https://doi.org/10.1016/j.jfineco.2021.05.020",
+   "publisher": "Journal of Financial Economics",
+   "authors": [
+    "Zhenzhen Fan",
+    "Juan M. Londoño",
+    "Xiao Xiao"
+   ],
+   "date": "2021",
+   "cited_by": 45,
+   "excerpt": "We find that an option-based equity tail risk factor is priced in the cross section of currency returns; more exposed currencies offer a low risk premium because they hedge against equity tail risk. A portfolio that buys currencies with high equity tail beta and shorts those with low beta extracts the global component in the tail factor. The estimated price of risk of this novel global factor is consistently negative in currency carry and momentum portfolios, and in portfolios of other asset classes, suggesting that excess returns of these strategies can be partially understood as compensations for global tail risk.",
+   "checked": {
+    "at": "2026-12-13T23:01:57+00:00",
+    "status": 302
+   },
+   "n": 17
+  },
+  {
+   "kind": "paper",
+   "title": "Do Stock Prices and Volatility Jump? Reconciling Evidence from Spot and Option Prices",
+   "url": "https://doi.org/10.1111/j.1540-6261.2004.00666.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Bjørn Eraker"
+   ],
+   "date": "2004",
+   "cited_by": 1109,
+   "excerpt": "This paper examines the empirical performance of jump diffusion models of stock price dynamics from joint options and stock markets data. The paper introduces a model with discontinuous correlated jumps in stock prices and stock price volatility, and with state‐dependent arrival intensity. We discuss how to perform likelihood‐based inference based upon joint options/returns data and present estimates of risk premiums for jump and volatility risks. The paper finds that while complex jump specifications add little explanatory power in fitting options data, these models fare better in fitting options and returns data simultaneously.",
+   "checked": {
+    "at": "2026-12-13T23:01:57+00:00",
+    "status": 302
+   },
+   "n": 18
+  },
+  {
+   "kind": "paper",
+   "title": "The Price of Correlation Risk: Evidence from Equity Options",
+   "url": "https://doi.org/10.1111/j.1540-6261.2009.01467.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Joost Driessen",
+    "Pascal J. Maenhout",
+    "Grigory Vilkov"
+   ],
+   "date": "2009",
+   "cited_by": 450,
+   "excerpt": "We study whether exposure to marketwide correlation shocks affects expected option returns, using data on S&P100 index options, options on all components, and stock returns. We find evidence of priced correlation risk based on prices of index and individual variance risk. A trading strategy exploiting priced correlation risk generates a high alpha and is attractive for CRRA investors without frictions. Correlation risk exposure explains the cross‐section of index and individual option returns well. The correlation risk premium cannot be exploited with realistic trading frictions, providing a limits‐to‐arbitrage interpretation of our finding of a high price of correlation risk.",
+   "checked": {
+    "at": "2026-12-13T23:01:57+00:00",
+    "status": 302
+   },
+   "n": 19
+  }
+ ],
+ "words": 1016,
+ "read_min": 5,
+ "check": {
+  "supported": 20,
+  "partial": 9,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
