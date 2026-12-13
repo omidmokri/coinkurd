@@ -1,0 +1,770 @@
+{
+ "slug": "2026-12-13-trading-extreme-cross-sectional-dispersion-during-index-liquidit",
+ "date": "2026-12-13",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-13T12:21:23+00:00",
+ "cat": "indices",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX",
+  "RUT",
+  "META",
+  "NVDA"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 7066.17,
+   "chg_1d": 0.28,
+   "chg_1w": -3.16,
+   "chg_1m": -7.26,
+   "chg_1y": 2.61,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 26312.85,
+   "chg_1d": 1.28,
+   "chg_1w": -2.17,
+   "chg_1m": -7.27,
+   "chg_1y": 2.08,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-11",
+   "close": 127.53,
+   "chg_1d": 1.56,
+   "chg_1w": -8.13,
+   "chg_1m": -26.59,
+   "chg_1y": -30.61,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "META",
+   "name": "Meta",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-11",
+   "close": 687.34,
+   "chg_1d": 5.85,
+   "chg_1w": 9.85,
+   "chg_1m": 9.32,
+   "chg_1y": 5.72,
+   "source": "Meta · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/META/"
+  },
+  {
+   "id": "RUT",
+   "name": "Russell 2000",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 2646.16,
+   "chg_1d": -0.26,
+   "chg_1w": -4.57,
+   "chg_1m": -7.03,
+   "chg_1y": 3.38,
+   "source": "Russell 2000 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ERUT/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4,
+     5,
+     6
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    []
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     14
+    ],
+    [
+     15
+    ],
+    []
+   ],
+   [
+    [
+     4,
+     5
+    ],
+    [
+     3
+    ],
+    [],
+    [
+     1
+    ]
+   ],
+   [
+    [
+     16
+    ],
+    [
+     17
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    15
+   ],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "9.32 - (-26.59)",
+      "result": "35.91",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "29 ÷ 500 × 100",
+      "result": "5.8",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account size (USD)": 100000.0,
+       "risk allocation percentage": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1000 ÷ (2 ÷ 100)",
+      "result": "50000",
+      "given": {
+       "risk budget (USD)": 1000.0,
+       "hypothetical stop loss percentage": 2.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading Extreme Cross Sectional Dispersion During Index Liquidity Contractions",
+   "dek": "A quantitative guide to evaluating market breadth breakdowns and single stock return divergence during equity index selloffs.",
+   "sections": [
+    {
+     "h": "Market Context: The December Buyers' Strike and Index-Level Divergence",
+     "t": [
+      "Major equity market benchmarks have experienced synchronized declines over the past month. The S&P 500 declined 7.26% over a one-month period, while the Nasdaq 100 dropped 7.27% over the same timeframe.",
+      "A buyers' strike has gripped Wall Street, as only 29 constituent stocks in the S&P 500 posted positive gains during a single trading session selloff.",
+      "Over the past month, Meta gained 9.32%, whereas Nvidia plunged 26.59%. Value investing has a huge lead over growth stocks in 2026, marking the end of a multi-year run for growth stocks."
+     ]
+    },
+    {
+     "h": "Theoretical Foundation: Implied Correlation and Cross-Sectional Return Dispersion",
+     "t": [
+      "Cross-sectional study methodologies analyze data from a population, or a representative subset, at a specific point in time.",
+      "A study of S&P 100 index and component options found evidence of priced market-wide correlation risk. A variance swap is an over-the-counter financial derivative that allows one to speculate on or hedge risks associated with the volatility of an underlying product like a stock index.",
+      "In market regimes characterized by low implied correlation and high cross-sectional dispersion, capital-weighted equity indices can create misleading signals. A few heavy-weight equities holding up can temporarily mask underlying weakness across hundreds of individual constituents."
+     ]
+    },
+    {
+     "h": "What the Research Says: Liquidity Drains, Factor Rotations, and Breadth Extremes",
+     "t": [
+      "Research shows that cross-sectional dispersion of stock returns represents a priced state variable, with stocks having high sensitivities to dispersion offering low expected returns. Dispersion is associated with a significantly negative risk premium of -1.32% per annum in the cross section.",
+      "Size and book-to-market equity combine to capture cross-sectional variation in average stock returns. A study of nearly 12,000 individual stocks from 16 European economies from 1990 to 2019 showed that machine learning models outperform linear benchmarks by approximately 0.6% per month, generating added value particularly in bear markets.",
+      "Analyzing SEC-mandated data for 2005, a study found that short sales represented 24% of NYSE and 31% of Nasdaq share volume. Short sellers increase their trading following positive returns, consistent with trading on short-term overreaction of stock prices, to generate positive returns."
+     ]
+    },
+    {
+     "h": "Tactical Application: Integrating Advance-Decline Dynamics into Index Strategy",
+     "t": [
+      "Market breadth indicators evaluate how widely participation extends across an equity index. The core breadth metric is the ratio of advancing stocks to declining stocks, calculated across all constituents within a trading session.",
+      "Because major benchmarks like the S&P 500 are market-capitalization weighted, large constituents exert a disproportionate effect on overall index price. Tracking the advance-decline line enables investors to measure how broadly market movement extends across individual stocks.",
+      "When breadth falls to severe downside extremes while dispersion surges, mechanical index shorting can be dangerous due to potential single-stock squeeze events. Risk management methods include combining single-stock selection with index volatility hedges rather than taking unhedged index-level positions."
+     ]
+    },
+    {
+     "h": "Worked Example: Calculating Dispersion and Breadth Metrics on Today's Figures",
+     "t": [
+      "To calculate the current return dispersion spread between divergent equity leaders, compare Meta's 9.32% one-month return against Nvidia's -26.59% one-month return. Subtracting Nvidia's return from Meta's return reveals a single-stock return divergence of 35.91 percentage points.",
+      "To compute market participation during an index liquidity contraction, examine the session where only 29 S&P 500 stocks advanced out of 500 constituents. Dividing 29 advancing stocks by 500 constituents yields an advance ratio percentage of 5.8%.",
+      "Next, implement risk scaling for a tactical trade. On a hypothetical capital account of 100000 USD with a maximum risk allocation of 1% per trade, multiply total account equity by 1% to set the absolute loss limit at 1000 USD.",
+      "With the S&P 500 standing at 7066.17 points, set a hypothetical stop-loss distance of 2% from the entry price. Dividing the 1000 USD risk budget by the 2% stop-loss percentage yields a maximum allowable position exposure of 50000 USD."
+     ]
+    },
+    {
+     "h": "Risk Framework and Execution Pitfalls in High-Dispersion Regimes",
+     "t": [
+      "Research in behavioral finance highlights that feedback theories, market anomalies, excess return volatility, and obstacles to smart money erode faith in traditional efficient market models.",
+      "Kalshi expectation markets show a 72.1% probability of a 25 basis point rate hike at the January 2027 Federal Reserve meeting against a current target rate of 4.0% to 4.25%."
+     ]
+    }
+   ],
+   "checklist": [
+    "Compare advance-decline participation ratios against capital-weighted index performance to detect underlying breadth exhaustion.",
+    "Calculate position sizing using fixed account percentage risk thresholds adjusted for stop-loss distance.",
+    "Monitor policy rate probability markets to anticipate macroeconomic shifts that enforce sudden high asset correlation."
+   ],
+   "mistakes": [
+    "Assuming index stability implies market-wide health when capital is heavily concentrated in a few advancing equities.",
+    "Ignoring transaction costs and borrow availability when designing short-side equity pair hedges.",
+    "Maintaining static position sizes during spikes in single-stock cross-sectional volatility."
+   ],
+   "terms": [
+    [
+     "Advance-Decline Line",
+     "A stock market technical indicator used to measure the number of individual stocks participating in a market rise or fall."
+    ],
+    [
+     "Variance Swap",
+     "An over-the-counter financial derivative that enables market participants to speculate on or hedge against asset price volatility."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معامله‌گری در شرایط پراکندگی مقطعی شدید طی انقباضات نقدینگی شاخص",
+   "dek": "راهنمای کمی برای ارزیابی شکست وسعت بازار و واگرایی بازده سهام فردی طی ریزش‌های شاخص سهام.",
+   "sections": [
+    {
+     "h": "بستر بازار: اعتصاب خریداران در دسامبر و واگرایی در سطح شاخص",
+     "t": [
+      "شاخص‌های مرجع اصلی بازار سهام طی ماه گذشته افت همزمانی را تجربه کرده‌اند. شاخص S&P 500 در یک بازه زمانی یک‌ماهه 7.26% کاهش یافت، در حالی که Nasdaq 100 نیز در همین بازه زمانی 7.27% افت کرد.",
+      "اعتصاب خریداران وال‌استریت را فرا گرفته است، زیرا تنها 29 سهم از شرکت‌های عضو S&P 500 طی یک جلسه معاملاتی ریزشی، سود مثبت ثبت کردند.",
+      "طی ماه گذشته، Meta معادل 9.32% رشد کرد، در حالی که Nvidia با افت 26.59% مواجه شد. سرمایه‌گذاری ارزشی در سال 2026 برتری چشمگیری بر سهام رشدی پیدا کرده که نشان‌دهنده پایان یک دوره چندساله برای سهام رشدی است."
+     ]
+    },
+    {
+     "h": "مبانی نظری: همبستگی ضمنی و پراکندگی مقطعی بازدهی",
+     "t": [
+      "روش‌شناسی‌های مطالعه مقطعی، داده‌های یک جامعه یا نمونه نماینده از آن را در یک نقطه زمانی مشخص تحلیل می‌کنند.",
+      "مطالعه‌ای بر روی شاخص S&P 100 و اختیارات معامله اجزای آن، شواهدی از ریسک همبستگی قیمت‌گذاری‌شده در سطح کل بازار یافت. سوآپ واریانس (Variance Swap) یک ابزار مشتقه فرابورسی است که به معامله‌گر اجازه می‌دهد بر روی ریسک‌های مربوط به نوسان‌پذیری یک دارایی پایه مانند شاخص سهام معامله‌گری کند یا آن را پوشش دهد.",
+      "در رژیم‌های بازاری که با همبستگی ضمنی پایین و پراکندگی مقطعی بالا شناخته می‌شوند، شاخص‌های سهام وزنی-ارزشی می‌توانند سیگنال‌های گمراه‌کننده‌ای ایجاد کنند. بالا ماندن چند سهم سنگین‌وزن می‌تواند به‌طور موقت ضعف زیرین در صدها سهم تشکیل‌دهنده را پنهان کند."
+     ]
+    },
+    {
+     "h": "نتایج تحقیقات: کاهش نقدینگی، چرخش عوامل و افراط در وسعت بازار",
+     "t": [
+      "تحقیقات نشان می‌دهد که پراکندگی مقطعی بازده سهام نماینده یک متغیر حالت قیمت‌گذاری‌شده است، به‌طوری که سهام دارای حساسیت بالا به پراکندگی، بازده مورد انتظار پایینی ارائه می‌دهند. پراکندگی با یک پریمیوم ریسک به‌شدت منفی معادل -1.32% سالانه در سطح مقطعی همراه است.",
+      "اندازه و نسبت ارزش دفتری به ارزش بازار سهام در کنار هم تغییرات مقطعی میانگین بازده سهام را ثبت می‌کنند. مطالعه‌ای بر روی نزدیک به 12000 سهم فردی از 16 اقتصاد اروپایی از 1990 تا 2019 نشان داد که مدل‌های یادگیری ماشین به میزان تقریبی 0.6% در ماه از بنچمارک‌های خطی بهتر عمل می‌کنند و به‌ویژه در بازارهای خرسی ارزش افزوده ایجاد می‌کنند.",
+      "با تحلیل داده‌های الزام‌شده توسط SEC برای سال 2005، مطالعه‌ای نشان داد که فروش استقراضی 24% از حجم سهام NYSE و 31% از حجم سهام Nasdaq را تشکیل داده است. فروشندگان استقراضی معاملات خود را پس از بازده‌های مثبت افزایش می‌دهند که با معامله‌گری بر اساس واکنشی بیش از حد و کوتاه‌مدت قیمت سهام همخوانی دارد تا بازده مثبت ایجاد کنند."
+     ]
+    },
+    {
+     "h": "کاربرد تاکتیکی: ادغام دینامیک پیشروی-افت در استراتژی شاخص",
+     "t": [
+      "اندیکاتورهای وسعت بازار ارزیابی می‌کنند که مشارکتی تا چه حد گسترده در سراسر یک شاخص سهام امتداد دارد. معیار اصلی وسعت، نسبت سهام پیشرو (صعودی) به سهام افت‌کننده (نزولی) است که در طول یک جلسه معاملاتی برای تمام اجزا محاسبه می‌شود.",
+      "از آنجا که بنچمارک‌های اصلی مانند S&P 500 بر اساس ارزش بازار وزن‌دهی می‌شوند، اجزای بزرگ اثر نامتناسبی بر قیمت کلی شاخص می‌گذارند. دنبال کردن خط پیشروی-افت به سرمایه‌گذاران امکان می‌دهد اندازه بگیرند که حرکت بازار تا چه حد به‌طور گسترده در سراسر سهام فردی امتداد یافته است.",
+      "هنگامی که وسعت بازار به افراط‌های شدید نزولی سقوط می‌کند و همزمان پراکندگی جهش می‌یابد، شورت کردن مکانیکی شاخص می‌تواند به دلیل رویدادهای احتمالی اسکوئیز (فشار) در سهام فردی خطرناک باشد. روش‌های مدیریت ریسک شامل ترکیب انتخاب سهام فردی با پوشش‌های نوسان شاخص به‌جای اتخاذ موقعیت‌های بدون پوشش در سطح شاخص است."
+     ]
+    },
+    {
+     "h": "نمونه عملی: محاسبه سنجه‌های پراکندگی و وسعت بر اساس آمار امروز",
+     "t": [
+      "برای محاسبه اسپرد پراکندگی بازده فعلی بین رهبران واگرای سهام، بازده یک‌ماهه 9.32% Meta را با بازده یک‌ماهه -26.59% Nvidia مقایسه کنید. تفریق بازده Nvidia از بازده Meta نشان‌دهنده یک واگرایی بازده تك‌سهم معادل 35.91 واحد درصد است.",
+      "برای محاسبه میزان مشارکت بازار طی یک انقباض نقدینگی شاخص، جلسه‌ای را بررسی کنید که در آن تنها 29 سهم از 500 سهم تشکیل‌دهنده S&P 500 پیشروی داشتند. تقسیم 29 سهم صعودی بر 500 سهم تشکیل‌دهنده، درصد نسبت پیشروی 5.8% را به دست می‌دهد.",
+      "سپس، مقیاس‌بندی ریسک را برای یک معامله تاکتیکی اجرا کنید. در یک حساب سرمایه فرضی 100000 USD با حداکثر تخصیص ریسک 1% در هر معامله، کل ارزش حساب را در 1% ضرب کنید تا حد ضرر مطلق روی 1000 USD تنظیم شود.",
+      "با قرار داشتن S&P 500 در سطح 7066.17 واحد، حد فاصل حد ضرر فرضی 2% از قیمت ورود تنظیم کنید. تقسیم بودجه ریسک 1000 USD بر درصد حد ضرر 2%، حداکثر حجم موقعیت مجاز 50000 USD را نتیجه می‌دهد."
+     ]
+    },
+    {
+     "h": "چهارچوب ریسک و دام‌های اجرایی در رژیم‌های با پراکندگی بالا",
+     "t": [
+      "تحقیقات در مالیه رفتاری برجسته می‌کند که نظریه‌های بازخورد، آنومالی‌های بازار، نوسان بازده اضافی و موانع پیش روی پول هوشمند، باور به مدل‌های سنتی بازار کارآمد را تضعیف می‌کنند.",
+      "بازارهای پیش‌بینی Kalshi احتمال 72.1% را برای افزایش 25 نقطه پایه‌ای نرخ بهره در جلسه ژانویه 2027 فدرال رزرو در برابر نرخ هدف فعلی 4.0% تا 4.25% نشان می‌دهند."
+     ]
+    }
+   ],
+   "checklist": [
+    "مقایسه نسبت‌های مشارکت پیشروی-افت در برابر عملکرد شاخص وزنی-ارزشی برای تشخیص فرسودگی وسعت زیرین.",
+    "محاسبه حجم موقعیت با استفاده از آستانه‌های ریسک درصدی ثابت حساب که بر اساس فاصله حد ضرر تعدیل شده است.",
+    "پایش بازارهای احتمال نرخ سیاست‌گذاری برای پیش‌بینی تغییرات کلان اقتصادی که همبستگی شدید و ناگهانی دارایی‌ها را تحمیل می‌کنند."
+   ],
+   "mistakes": [
+    "فرض اینکه ثبات شاخص به معنای سلامت کل بازار است، در حالی که سرمایه به شدت در چند سهم صعودی تمرکز یافته است.",
+    "نادیده گرفتن هزینه‌های معاملاتی و قابلیت قرض گرفتن سهام هنگام طراحی پوشش‌های جفت‌سهامی در سمت فروش (Short).",
+    "حفظ حجم موقعیت‌های ثابت طی جهش‌های نوسان‌پذیری مقطعی در سهام فردی."
+   ],
+   "terms": [
+    [
+     "Advance-Decline Line (خط پیشروی-افت)",
+     "یک اندیکاتور تکنیکال بازار سهام که برای اندازه‌گیری تعداد سهام فردی شرکت‌کننده در صعود یا نزول بازار استفاده می‌شود."
+    ],
+    [
+     "Variance Swap (سوآپ واریانس)",
+     "یک ابزار مشتقه مالی فرابورسی که فعالان بازار را قادر می‌سازد بر روی نوسان‌پذیری قیمت دارایی‌ها معامله‌گری یا ریسک آن را پوشش دهند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مامەڵەکردن بە پەرتەوازەیی بەرزی جیاوازەکانی نێوان پشکەکان لە کاتی کەمبوونەوەی نەقدینەی ئیندێکسەکاندا",
+   "dek": "ڕێنماییەکی چەندایەتی (کوانتێتایتڤ) بۆ هەڵسەنگاندنی تێکچوونی پانتایی بازار (breadth) و جیاوازیی گەڕانەوەی پشکە تاکەکەسییەکان لە کاتی دابەزینی ئیندێکسەکانی پشکدا.",
+   "sections": [
+    {
+     "h": "سیاقی بازار: مانگرتنی کڕیاران لە مانگی کانوونی یەکەم و جیاوازی لەسەر ئاستی ئیندێکس",
+     "t": [
+      "پێوەرە سەرەکییەکانی بازاڕی پشک لە ماوەی مانگی ڕابردوودا تووشی دابەزینی هاوکات بوونەتەوە. ئیندێکسی S&P 500 بە ڕێژەی 7.26% لە ماوەی یەک مانگدا دابەزیوە، لەکاتێکدا Nasdaq 100 بە ڕێژەی 7.27% لە هەمان ماوەدا دابەزیوە.",
+      "مانگرتنی کڕیاران واڵ ستریتی گرتۆتەوە، بەوپێیەی تەنها 29 پشکی بەشدار لە ئیندێکسی S&P 500 لە ماوەی یەک دانیشتنی بازاڕگەرمیی فرۆشتندا قازانجی بەرزیان تۆمارکردووە.",
+      "لە ماوەی مانگی ڕابردوودا، Meta بە ڕێژەی 9.32% گەشەی کردووە، لەکاتێکدا Nvidia بە ڕێژەی 26.59% دابەزیوە. وەبەرهێنانی بەها (Value investing) پێشەنگییەکی گەورەی بەسەر پشکەکانی گەشەکردندا (growth stocks) هەیە لە ساڵی 2026دا، کە ئەمەش کۆتایی بە ڕەوتی چەند ساڵەی پشکەکانی گەشەکردن دەهێنێت."
+     ]
+    },
+    {
+     "h": "بناغەی تیۆری: هاوپەیوەندیی نادیار (Implied Correlation) و پەرتەوازەیی گەڕانەوەی نێوان پشکەکان",
+     "t": [
+      "میتۆدۆلۆژیای لێکۆڵینەوەی شیکاریی ئاسۆیی (cross-sectional) زانیارییەکانی کۆمەڵگەیەک، یان ژێرکۆمەڵەیەکی نوێنەر، لە خاڵێکی دیاریکراوی کاتدا شیکار دەکات.",
+      "لێکۆڵینەوەیەک لەسەر ئیندێکسی S&P 100 و ئۆپشنەکانی پێکهێنەرەکانی، بەڵگەی لەسەر مەترسیی هاوپەیوەندیی نرخداری سەرانسەری بازاڕ دۆزیوەتەوە. سواپی ڤاریانس (variance swap) داهێنراوێکی دارایی دەرەوەی بۆرسەیە (OTC) کە ڕێگە بە کەسێک دەدات کەڵک لە مەترسییەکانی پەیوەست بە نەوسانی سەرمایەیەک وەربگرێت یان بەرهەڵستی (hedge) بکات، وەکو ئیندێکسی پشکێک.",
+      "لە ڕژێمەکانی بازاڕدا کە تایبەتمەندنی بە هاوپەیوەندیی نادیاری نزم و پەرتەوازەیی بەرزی نێوان پشکەکان، ئیندێکسەکانی پشک کە بەپێی سەرمایە کێشراون دەکرێت هێمای چەواشەکەر دروست بڕەخسێنن. جێگیربوونی چەند پشکێکی قورس دەتوانێت بە شێوەیەکی کاتی لاوازیی بنەڕەتی لە سەدان پێکهێنەری تاکەکەسیدا بشارێتەوە."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەڵێن: چۆڵبوونی نەقدینەیی، سوڕانەوەی فاکتەرەکان، و ئاستە کۆتاییەکانی پانتایی بازار",
+     "t": [
+      "توێژینەوەکان نیشانی دەدەن کە پەرتەوازەیی نێوان پشکەکان لە گەڕانەوەی پشکدا نوێنەرایەتی گۆڕاوی باری نرخداری بازاڕ دەکات، بە جۆرێک ئەو پشکانەی هەستیاریی بەرزیان بۆ پەرتەوازەیی هەیە، گەڕانەوەی چاوەڕوانکراوی کەمیان هەیە. پەرتەوازەیی بە پاداشتی مەترسیی زۆر نەرێنی -1.32% لە ساڵێکدا لە شیکاری ئاسۆییدا دەبەسترێتەوە.",
+      "قەبارە و ڕێژەی بەهای دەفتەری بۆ بەهای بازاڕی پشکەکان یەکدەگرن بۆ دەستنیشانکردنی جیاوازیی گەڕانەوەی ناوەندی پشکەکان. توێژینەوەیەک لەسەر نزیکەی 12,000 پشکی تاکەکەسی لە 16 ئابووری ئەوروپیدا لە ساڵی 1990 تا 2019 نیشانی دا کە مودێلەکانی فێربوونی ماشێن بە نزیکەی 0.6% لە مانگێکدا باڵاترن لە پێوەرە هێڵییەکان، و بەتایبەتی لە بازاڕە دابەزیوەکاندا (bear markets) بەهای زیادکراو دروست دەکەن.",
+      "بە شیکردنەوەی زانیارییەکانی دەستنیشانکراوی SEC بۆ ساڵی 2005، توێژینەوەیەک دۆزیوەتەوە کە فرۆشتنی کۆرت (short sales) نوێنەرایەتی 24%ی قەبارەی پشکەکانی NYSE و 31%ی Nasdaqی کردووە. فرۆشیارانی کۆرت لە دوای گەڕانەوە ئەرێنییەکان مامەڵەکانیان زیاد دەکەن، بە مەبەستی دروستکردنی گەڕانەوەی ئەرێنی، کە ئەمەش لەگەڵ مامەڵەکردن لەسەر پەرچەکرداری زۆری کورتخایەنی نرخەکان دەگونجێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی تاکتیکی: تێکەڵکردنی دینامیکی بەرەوپێشچوون-دابەزین (Advance-Decline) لە ستراتیژی ئیندێکسدا",
+     "t": [
+      "نیشاندەرەکانی پانتایی بازاڕ (breadth indicators) هەڵسەنگاندن بۆ ئەوە دەکەن کە بەشداربوونی پشکەکان تا چەند بە بەربڵاوی لە سەرانسەری ئیندێکسێکدا بڵاوبۆتەوە. پێوەری بنەڕەتیی پانتایی بازاڕ بریتییە لە ڕێژەی پشکە بەرزبووەکان بۆ پشکە دابەزیوەکان، کە لە سەرانسەری هەموو پێکهێنەرەکاندا لە ماوەی دانیشتنێکی مامەڵەکردندا حیساب دەکرێت.",
+      "لەبەر ئەوەی پێوەرە سەرەکییەکان وەک S&P 500 بەپێی سەرمایەی بازاڕ کێشراون، پێکهێنەرە گەورەکان کاریگەرییەکی ناڕێژەیی لەسەر نرخی گشتیی ئیندێکس دادەنێن. شوێنکەوتنی هێڵی بەرەوپێشچوون-دابەزین (advance-decline line) ڕێگە بە وەبەرهێنەران دەدات بپێون کە جووڵەی بازاڕ تا چەند بە بەربڵاوی بەسەر پشکە تاکەکەسییەکاندا دابەش دەبێت.",
+      "کاتێک پانتایی بازاڕ بۆ ئاستی زۆر نزم دادەبەزێت لەکاتێکدا پەرتەوازەیی بەرزی دەکات، فرۆشتنی ڕاستەوخۆ و مەیکانیکیی ئیندێکس (index shorting) دەکرێت مەترسیدار بێت بەهۆی ئەگەری ڕوودانی گوشاری کڕینەوەی پشکی تاکەکەسی (single-stock squeeze). ڕێگاکانی بەڕێوەبردنی مەترسی برێتین لە تێکەڵکردنی هەڵبژاردنی پشکی تاکەکەسی لەگەڵ هەڵگرتنی بەرهەڵستی نەوسانی ئیندێکس (index volatility hedges) لە شوێنی وەرگرتنی پۆزیشنی بێ بەرهەڵست لەسەر ئاستی ئیندێکس."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەیی: حیسابکردنی پێوەرەکانی پەرتەوازەیی و پانتایی بازاڕ لەسەر ژمارەکانی ئەمڕۆ",
+     "t": [
+      "بۆ حیسابکردنی جیاوازیی پەرتەوازەیی گەڕانەوەی ئێستا لە نێوان پێشەنگەکانی پشکدا، گەڕانەوەی یەک مانگی Meta کە 9.32%یە بەراورد بکە لەگەڵ گەڕانەوەی یەک مانگی Nvidia کە -26.59%یە. دەرکردنی گەڕانەوەی Nvidia لە گەڕانەوەی Meta جیاوازیی گەڕانەوەی پشکی تاکەکەسی بە ڕێژەی 35.91 خاڵی سەدی دەردەخات.",
+      "بۆ حیسابکردنی بەشداربوونی بازاڕ لە کاتی کەمبوونی نەقدینەی ئیندێکسدا، پێداچوونەوە بکە بۆ ئەو دانیشتنەی کە تەنها 29 پشکی S&P 500 لە کۆی 500 پێکهێنەر بەرزبوونەتەوە. دابەشکردنی 29 پشکی بەرزبووەوە بەسەر 500 پێکهێنەردا، ڕێژەی سەدی بەرەوپێشچوونی 5.8% دەدات بەدەست.",
+      "دواتر، پەیڕەوکردنی گۆڕینی قەبارەی مەترسی (risk scaling) بۆ مامەڵەیەکی تاکتیکی جێبەجێ بکە. لەسەر ئەژمێرێکی سەرمایەی فەرزیی 100000 USD لەگەڵ تەرخانکردنی زۆرترین مەترسیی 1% بۆ هر مامەڵەیەک، کۆی سەرمایەی ئەژمێرەکە جارانی 1% بکە بۆ دیاریکردنی سنووری دۆڕاندنی ڕەها لەسەر 1000 USD.",
+      "لەگەڵ وەستانی S&P 500 لە ئاستی 7066.17 خاڵدا، مەودای ڕاگرتنی زیان (stop-loss) بە ڕێژەی 2% لە نرخی چوونەناوەوە دابنێ. دابەشکردنی بودجەی مەترسیی 1000 USD بەسەر ڕێژەی سەدی 2%ی stop-lossدا، زۆرترین پۆزیشنی ڕێگەپێدراوی 50000 USD دەدات بەدەست."
+     ]
+    },
+    {
+     "h": "چارچێوەی مەترسی و هەڵەکانی جێبەجێکردن لە ڕژێمەکانی پەرتەوازەیی بەرزدا",
+     "t": [
+      "توێژینەوەکان لە دارایی ڕەفتاریدا ئاماژە بەوە دەکەن کە تیۆرییەکانی کاردانەوە (feedback theories)، نائاساییەکانی بازاڕ، نەوسانی گەڕانەوەی زیادە، و ئاستەنگەکانی بەردەم سەرمایەی زیرەک، باوەڕ بە مودێلە تەقلیدییەکانی بازاڕی کارا لاواز دەکەن.",
+      "بازاڕەکانی چاوەڕوانیی Kalshi ئەگەری 72.1% نیشان دەدەن بۆ بەرزکردنەوەی ڕێژەی سود بە بڕی 25 خاڵی بنەڕەتی (basis point) لە کۆبوونەوەی کانوونی دووەمی 2027ی ئەنجومەنی یەدەگی فیدراڵیدا، لە بەرامبەر ڕێژەی ئامانجی ئێستادا کە 4.0% تا 4.25%یە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەراوردکردنی ڕێژەی بەشداربوونی بەرەوپێشچوون-دابەزین لە بەرامبەر ئەنجامدانی ئیندێکسی کێشراو بە سەرمایە بۆ دۆزینەوەی ماندووبوونی بنەڕەتیی پانتایی بازاڕ.",
+    "حیسابکردنی قەبارەی پۆزیشن بە بەکارهێنانی سنووری ڕێژەی سەدی جێگیری مەترسی ئەژمێرەکە کە گونجێندراوە بۆ مەودای stop-loss.",
+    "چودێریکردنی بازاڕەکانی ئەگەری ڕێژەی سیاسەتی نەقدی بۆ پێشبینیکردنی گۆڕانکارییە ئابوورییە گەورەکان کە هاوپەیوەندیی بەرزی لەناکاوی سەرمایەکان دەسەپێنن."
+   ],
+   "mistakes": [
+    "پێشبینیکردنی ئەوەی کە جێگیریی ئیندێکس واتە تەندروستیی سەرانسەری بازاڕ لە کاتێکدا سەرمایە بە توندی لە چەند پشکێکی کەم لە بەرزبوونەوەدا چڕبووەتەوە.",
+    "پشتگوێخستنی تێچووی مامەڵەکان و بەردەستبوونی قەرزکردنی پشک لە کاتی دیزاینکردنی بەرهەڵستی جووتە پشکەکان لە لایەنی فرۆشتنی کۆرتدا (short-side).",
+    "پاراستنی قەبارەی نەگۆڕی پۆزیشنەکان لە کاتی بەرزبوونەوەی لەناکاوی نەوسانی ئاسۆیی پشکی تاکەکەسی."
+   ],
+   "terms": [
+    [
+     "Advance-Decline Line",
+     "نیشاندەرێکی تەکنیکی بازاڕی پشکە کە بەکاردێت بۆ پێوانی ژمارەی ئەو پشکە تاکەکەسییانەی بەشداری لە بەرزبوونەوە یان دابەزینی بازاڕدا دەکەن."
+    ],
+    [
+     "Variance Swap",
+     "داهێنراوێکی دارایی دەرەوەی بۆرسەیە (OTC) کە بەشداربووانی بازاڕ بەتوانا دەکات بۆ کەڵکوەرگرتن لە یان بەرهەڵستیکردن لە نەوسانی نرخی سەرمایەکان."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7066.17 on 2026-12-11; change over 1 day: 0.28%; change over 1 week: -3.16%; change over 1 month: -7.26%; change over 1 year: 2.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T12:15:45+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 26312.85 on 2026-12-11; change over 1 day: 1.28%; change over 1 week: -2.17%; change over 1 month: -7.27%; change over 1 year: 2.08%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T12:15:45+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "A ‘buyers strike’ has gripped Wall Street. Only 29 S&P 500 stocks rose in Thursday’s selloff.",
+   "url": "https://www.marketwatch.com/story/a-buyers-strike-has-gripped-wall-street-only-29-s-p-500-stocks-rose-in-thursdays-selloff-938b7a5f?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by MarketWatch on 2026-12-11T12:52: A ‘buyers strike’ has gripped Wall Street. Only 29 S&P 500 stocks rose in Thursday’s selloff.",
+   "checked": {
+    "at": "2026-12-13T12:15:48+00:00",
+    "status": 401
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 127.53 on 2026-12-11; change over 1 day: 1.56%; change over 1 week: -8.13%; change over 1 month: -26.59%; change over 1 year: -30.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T12:15:46+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Meta — Meta · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/META/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Meta (USD), source Meta · Yahoo Finance: daily close 687.34 on 2026-12-11; change over 1 day: 5.85%; change over 1 week: 9.85%; change over 1 month: 9.32%; change over 1 year: 5.72%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T12:15:46+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Value investing has a huge lead over growth stocks in 2026 market. Is there still time to make a shift?",
+   "url": "https://www.cnbc.com/2026/12/11/value-growth-stocks-investing.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-11T14:56: Value investing has a huge lead over growth stocks in 2026 market. Is there still time to make a shift?. The article's own text: The multi-year run for growth stocks has ended in 2026. Is value investing back in a way that should stick with investors?",
+   "checked": {
+    "at": "2026-12-13T12:15:48+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Cross-sectional study",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cross-sectional_study",
+   "date": "2026-04-18",
+   "excerpt": "In medical research, epidemiology, social science, and biology, a cross-sectional study is a type of research design that analyzes data from a population, or a representative subset, at a specific point in time—that is, cross-sectional data.",
+   "checked": {
+    "at": "2026-12-13T12:15:48+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Variance swap",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Variance_swap",
+   "date": "2026-10-06",
+   "excerpt": "A variance swap is an over-the-counter financial derivative that allows one to speculate on or hedge risks associated with the magnitude of movement, i.e. volatility, of some underlying product, like an exchange rate, interest rate, or stock index.",
+   "checked": {
+    "at": "2026-12-13T12:15:48+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Price of Correlation Risk: Evidence from Equity Options",
+   "url": "https://doi.org/10.1111/j.1540-6261.2009.01467.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Joost Driessen",
+    "Pascal J. Maenhout",
+    "Grigory Vilkov"
+   ],
+   "date": "2009",
+   "cited_by": 450,
+   "excerpt": "We study whether exposure to marketwide correlation shocks affects expected option returns, using data on S&P100 index options, options on all components, and stock returns. We find evidence of priced correlation risk based on prices of index and individual variance risk. A trading strategy exploiting priced correlation risk generates a high alpha and is attractive for CRRA investors without frictions. Correlation risk exposure explains the cross‐section of index and individual option returns well. The correlation risk premium cannot be exploited with realistic trading frictions, providing a limits‐to‐arbitrage interpretation of our finding of a high price of correlation risk.",
+   "checked": {
+    "at": "2026-12-13T12:15:49+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Cross-sectional dispersion and expected returns",
+   "url": "https://doi.org/10.1080/14697688.2017.1414515",
+   "publisher": "Quantitative Finance",
+   "authors": [
+    "Thanos Verousis",
+    "Nikolaos Voukelatos"
+   ],
+   "date": "2018",
+   "cited_by": 23,
+   "excerpt": "This study investigates whether the cross-sectional dispersion of stock returns, which reflects the aggregate level of idiosyncratic risk in the market, represents a priced state variable. We find that stocks with high sensitivities to dispersion offer low expected returns. Furthermore, a zero-cost spread portfolio that is long (short) in stocks with low (high) dispersion betas produces a statistically and economically significant return. Dispersion is associated with a significantly negative risk premium in the cross section (–1.32% per annum) which is distinct from premia commanded by alternative systematic factors. These results are robust to stock characteristics and market conditions.",
+   "checked": {
+    "at": "2026-12-13T12:15:49+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Cross-Section of Expected Stock Returns",
+   "url": "https://doi.org/10.1111/j.1540-6261.1992.tb04398.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Eugene F. Fama",
+    "Kenneth R. French"
+   ],
+   "date": "1992",
+   "cited_by": 21905,
+   "excerpt": "Two easily measured variables, size and book‐to‐market equity, combine to capture the cross‐sectional variation in average stock returns associated with market β, size, leverage, book‐to‐market equity, and earnings‐price ratios. Moreover, when the tests allow for variation in β that is unrelated to size, the relation between market β and average return is flat, even when β is the only explanatory variable.",
+   "checked": {
+    "at": "2026-12-13T12:15:49+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Machine learning techniques for cross-sectional equity returns’ prediction",
+   "url": "https://doi.org/10.1007/s00291-022-00693-w",
+   "publisher": "OR Spectrum",
+   "authors": [
+    "Christian Fieberg",
+    "Daniel Metko",
+    "Thorsten Poddig"
+   ],
+   "date": "2022",
+   "cited_by": 52,
+   "excerpt": "We compare the performance of the linear regression model, which is the current standard in science and practice for cross-sectional stock return forecasting, with that of machine learning methods, i.e., penalized linear models, support vector regression, random forests, gradient boosted trees and neural networks. Our analysis is based on monthly data on nearly 12,000 individual stocks from 16 European economies over almost 30 years from 1990 to 2019. We find that the prediction of stock returns can be decisively improved through machine learning methods. The outperformance of individual (combined) machine learning models over the benchmark model is approximately 0.6% (0.7%) per month for the full cross-section of stocks. Furthermore, we find no model breakdowns, which suggests that investors do not incur additional risk from using machine learning methods compared to the traditional benchmark approach. Additionally, the superior performance of machine learning models is not due to substantially higher portfolio turnover. Further analyses suggest that machine learning models generate their added value particularly in bear markets when the average investor tends to lose money. Our results indicate that future research and practice should make more intensive use of machine learning techniques with respect to stock return prediction.",
+   "checked": {
+    "at": "2026-12-13T12:15:49+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Short-Sale Strategies and Return Predictability",
+   "url": "https://doi.org/10.1093/rfs/hhn047",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Karl B. Diether",
+    "Kuan‐Hui Lee",
+    "Ingrid M. Werner"
+   ],
+   "date": "2008",
+   "cited_by": 831,
+   "excerpt": "We examine short selling in US stocks based on new SEC-mandated data for 2005. There is a tremendous amount of short selling in our sample: short sales represent 24% of NYSE and 31% of Nasdaq share volume. Short sellers increase their trading following positive returns and they correctly predict future negative abnormal returns. These patterns are robust to controlling for voluntary liquidity provision and for opportunistic risk-bearing by short sellers. The results are consistent with short sellers trading on short-term overreaction of stock prices. A trading strategy based on daily short-selling activity generates significant positive returns during the sample period.",
+   "checked": {
+    "at": "2026-12-13T12:15:49+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "ref",
+   "title": "Breadth of market",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Breadth_of_market",
+   "date": "2025-07-29",
+   "excerpt": "Breadth of market is an indicator used in security analysis. In its simplest form it is computed on a stock market by taking the ratio of the number of advancing stocks to declining stocks.",
+   "checked": {
+    "at": "2026-12-13T12:15:48+00:00",
+    "status": 200
+   },
+   "n": 14
+  },
+  {
+   "kind": "ref",
+   "title": "Advance–decline line",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Advance%E2%80%93decline_line",
+   "date": "2026-05-29",
+   "excerpt": "The advance–decline line is a stock market technical indicator used by investors to measure the number of individual stocks participating in a market rise or fall. As price changes of large stocks can have a disproportionate effect on capitalization weighted stock market indices such as the S&P 500, the NYSE Composite Index, and the NASDAQ Composite index, it can be useful to know how broadly this movement extends into the larger universe of smaller stocks. Since market indexes represent a group of stocks, they do not present the whole picture of the trading day and the performance of the market during this day. Though the market indices give an idea about what has happened during the trading day, advance/decline numbers give an idea about the individual performance of particular stocks.",
+   "checked": {
+    "at": "2026-12-13T12:15:48+00:00",
+    "status": 200
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "From Efficient Markets Theory to Behavioral Finance",
+   "url": "https://doi.org/10.1257/089533003321164967",
+   "publisher": "The Journal of Economic Perspectives",
+   "authors": [
+    "Robert J. Shiller"
+   ],
+   "date": "2003",
+   "cited_by": 3167,
+   "excerpt": "The efficient markets theory reached the height of its dominance in academic circles around the 1970s. Faith in this theory was eroded by a succession of discoveries of anomalies, many in the 1980s, and of evidence of excess volatility of returns. Finance literature in this decade and after suggests a more nuanced view of the value of the efficient markets theory, and, starting in the 1990s, a blossoming of research on behavioral finance. Some important developments since 1990 include feedback theories, models of the interaction of smart money with ordinary investors, and evidence on obstacles to smart money.",
+   "checked": {
+    "at": "2026-12-13T12:15:49+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-13",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 72.1, \"hold\": 24.5, \"hike more than 25bp\": 2.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 56.5, \"hold\": 37.2, \"cut 25bp\": 3.9}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-13T12:15:46+00:00",
+    "status": 429
+   },
+   "n": 17
+  }
+ ],
+ "words": 752,
+ "read_min": 4,
+ "check": {
+  "supported": 14,
+  "partial": 13,
+  "unsupported": 2,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 5,
+  "gemini-3.5-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
