@@ -7,7 +7,7 @@
 #   4. starts the live, checks it, and adds the helper command: entekhab-stream status|logs|restart|stop|start|key|bench
 # The key is never printed. Nothing else on the server is changed.
 set -Eeuo pipefail
-COMMIT="2388959de4159d0d3a0cead94e3ad39527c3e2a9"
+COMMIT="af12b75df566f6e0d78135be2f5093ca28bd8fa8"
 DIR=/opt/entekhab/stream
 KEYF=/etc/entekhab/youtube-key
 SUID=10902
@@ -50,7 +50,7 @@ get() { curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT
 get stream.mjs f5b196378cfa19ab5046f790dbc3e4ccfc5818179073de46f1fffdc13e5d496d
 get overlay.js c74bee311a21960db2979603e980ffc1ec1030b481a63dfc822053620b9162e3
 get Dockerfile 6a6415eee0afffc964a6b86a5617ddfc12735996d55421ff294c32ab1e48931f
-get docker-compose.yml 1c20f4e60092994385cad614b450b86994b26113baebf52df04155b735aab330
+get docker-compose.yml 77c6f5899e9e98c569d70d3a8856d55902dcf26db2d1483c69b80a0452a77966
 ok "files checked"
 [ -f .env ] || : > .env
 say "building the stream container (first time takes a few minutes)"
@@ -58,8 +58,16 @@ docker compose build -q stream >/dev/null || die "build failed"
 ok "built"
 
 say "3/5 measuring what this server can hold (about 1 minute per try)"
+diag() {
+  echo "     processor: $(nproc) cores · $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ *//') · load $(cut -d' ' -f1-3 /proc/loadavg)"
+  read -r _ u n s i w q sq st _ < /proc/stat; sleep 2; read -r _ u2 n2 s2 i2 w2 q2 sq2 st2 _ < /proc/stat
+  T=$(( (u2+n2+s2+i2+w2+q2+sq2+st2) - (u+n+s+i+w+q+sq+st) )); [ "$T" -gt 0 ] && echo "     busy $(( 100*((u2+n2+s2+q2+sq2)-(u+n+s+q+sq))/T ))% · stolen by the host $(( 100*(st2-st)/T ))%"
+  docker stats --no-stream --format '{{.CPUPerc}} {{.Name}}' 2>/dev/null | sort -rn | head -5 | sed 's/^/     /' || true
+}
+diag
+docker compose stop stream >/dev/null 2>&1 || true   # the old stream would share the processor with the measurement
 bench() {  # $1 width $2 height $3 kbps $4 preset
-  docker run --rm --shm-size 1g --read-only --tmpfs /tmp:size=2g,mode=1777 --user "$SUID:$SUID" --cap-drop ALL \
+  docker run --rm --cpu-shares 8192 --shm-size 1g --read-only --tmpfs /tmp:size=2g,mode=1777 --user "$SUID:$SUID" --cap-drop ALL \
     --security-opt no-new-privileges:true -e MODE=bench -e GL=llvmpipe -e WIDTH="$1" -e HEIGHT="$2" -e VBITRATE="$3" -e PRESET="$4" \
     -e 'PAGE_URL=https://entekhab.net/battle/?stream=1&reload=0' entekhab-stream:1 2>/dev/null | sed -n 's/^#bench //p' | tail -1
 }
@@ -88,6 +96,7 @@ PRESET=$P
 GL=llvmpipe
 PAGE_URL=https://entekhab.net/battle/?stream=1
 STREAM_MEM=$SMEM
+STREAM_CPU_SHARES=8192
 EOF
 chmod 644 .env
 
@@ -109,7 +118,8 @@ cat > /usr/local/bin/entekhab-stream <<'EOF'
 #!/usr/bin/env bash
 cd /opt/entekhab/stream || exit 1
 case "${1:-status}" in
-  status)  docker ps --filter name=entekhab-stream --format '{{.Names}}  {{.Status}}'; docker logs entekhab-stream 2>&1 | grep -E '#start|#state|#warn|#fatal' | tail -5 ;;
+  status)  docker ps --filter name=entekhab-stream --format '{{.Names}}  {{.Status}}'; docker logs entekhab-stream 2>&1 | grep -E '#start|#state|#warn|#fatal' | tail -5
+           echo "processor: $(nproc) cores · load $(cut -d' ' -f1-3 /proc/loadavg)"; docker stats --no-stream --format '{{.CPUPerc}} {{.Name}}' | sort -rn | head -5 ;;
   logs)    docker logs --tail 60 entekhab-stream 2>&1 ;;
   restart) docker compose restart stream ;;
   stop)    docker compose stop stream ;;
