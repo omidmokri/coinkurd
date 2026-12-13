@@ -1,0 +1,792 @@
+{
+ "slug": "2026-12-13-trading-below-cost-basis-on-chain-realized-price-and-mvrv-dynami",
+ "date": "2026-12-13",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-13T18:12:26+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH",
+  "DXY",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 105.51,
+   "chg_1d": -0.15,
+   "chg_1w": 0.58,
+   "chg_1m": 2.53,
+   "chg_1y": 6.8,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-11",
+   "close": 4.883,
+   "chg_1d": -0.93,
+   "chg_1w": -2.77,
+   "chg_1m": -2.3,
+   "chg_1y": 17.27,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-12",
+   "close": 47625.38,
+   "chg_1d": 1.41,
+   "chg_1w": 10.55,
+   "chg_1m": -33.35,
+   "chg_1y": -47.24,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-12",
+   "close": 1458.35,
+   "chg_1d": 0.6,
+   "chg_1w": 9.67,
+   "chg_1m": -27.8,
+   "chg_1y": -52.73,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-10",
+   "close": 4.93,
+   "chg_1m": 0.05,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     6,
+     7,
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    []
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     14,
+     15,
+     16
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     3,
+     4,
+     6
+    ],
+    [],
+    [
+     3
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "tip",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [
+    10
+   ],
+   [
+    17
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(47625.38 - 126000) ÷ 126000 × 100",
+      "result": "-62.20",
+      "given": {}
+     },
+     {
+      "expr": "50 ÷ 63 × 100",
+      "result": "79.37",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × (15 ÷ 100) × (30 ÷ 100)",
+      "result": "4500",
+      "given": {
+       "hypothetical portfolio balance (USD)": 100000.0,
+       "target crypto allocation (%)": 15.0,
+       "first tranche share (%)": 30.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "4500 ÷ 47625.38",
+      "result": "0.0945",
+      "given": {
+       "first tranche capital (USD)": 4500.0
+      }
+     },
+     {
+      "expr": "47625.38 × (1 - 8 ÷ 100)",
+      "result": "43815.35",
+      "given": {
+       "stop loss percentage (%)": 8.0
+      }
+     },
+     {
+      "expr": "4500 × (8 ÷ 100)",
+      "result": "360",
+      "given": {
+       "first tranche capital (USD)": 4500.0,
+       "stop loss percentage (%)": 8.0
+      }
+     },
+     {
+      "expr": "360 ÷ 100000 × 100",
+      "result": "0.36",
+      "given": {
+       "max loss amount (USD)": 360.0,
+       "hypothetical portfolio balance (USD)": 100000.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading Below Cost Basis: On-Chain Realized Price and MVRV Dynamics in Drawdowns",
+   "dek": "An analytical guide to evaluating cryptocurrency cost basis metrics, market-to-realized value regimes, and risk-managed execution models during market pullbacks.",
+   "sections": [
+    {
+     "h": "Market Context: Deep Crypto Drawdowns in a Hawkish Macro Environment",
+     "t": [
+      "The US 10-year Treasury yield closed at 4.883% and the US Dollar Index reached 105.51. Bitcoin had a daily close of 47625.38 USDT and Ethereum 1458.35 USDT.",
+      "Despite a 33.35% drop in Bitcoin over the past month, investment firm ARK Invest noted that Bitcoin traded down to its realized price, which it identified as a potential market bottoming signal. Cathie Wood expected safe-haven demand in gold, while former ARK researcher Chris Burniske drew attention to the comparison. ARK observed that gold failed to attract expected safe-haven demand during this period while Bitcoin held its ground against the metal.",
+      "Institutional retention has shown notable resilience throughout this drawdown. United States spot Bitcoin exchange-traded funds retained most of their capital, holding near $50 billion in net inflows compared to the peak of nearly $63 billion recorded in October 2025 when Bitcoin reached approximately $126,000. Corporate treasury holder Strategy also maintained its accumulation approach across its 853,000 Bitcoin balance despite holding $23.55 billion in unrealized losses at $47,800 per coin, following a purchase of 500 Bitcoin in early December. Meanwhile, Glassnode data showed option market downside hedging cooling, with the put to call volume ratio normalizing to 1:1 from 1.7 in late November.",
+      "A long-dormant whale address moved $28M in Bitcoin for the first time in 15 years, having displayed its public key on-chain since 2011."
+     ]
+    },
+    {
+     "h": "The Mechanics of Realized Price, Realized Cap, and MVRV Ratio Dynamics",
+     "t": [
+      "Under United States tax law, basis is the original cost of property, adjusted for factors such as depreciation.",
+      "Realized Price measures the aggregate cost basis of the active network, calculated by dividing Realized Capitalization by total circulating supply. The Market Value to Realized Value ratio evaluates the proportion between total spot market capitalization and realized capitalization."
+     ]
+    },
+    {
+     "h": "What Empirical Research Reveals About On-Chain Cost Basis Regimes",
+     "t": [
+      "Quantitative literature confirms that incorporating on-chain features enhances price forecasting accuracy. A study evaluated deep learning models for Bitcoin directional prediction, finding that pairing Boruta feature selection with a Convolutional Neural Network and Long Short-Term Memory architecture achieved an 82.44% predictive accuracy. The authors demonstrated that incorporating on-chain metrics allowed a directional trading strategy to generate a 6654% annual return in backtesting.",
+      "Multi-asset frameworks reinforce the utility of on-chain variables. A study developed a Temporal Fusion Transformer model integrating Spent Output Profit Ratio and Realized Cap HODL Waves with classic momentum indicators across assets like Bitcoin and Ethereum. Additionally, research evaluated 31 cryptocurrencies using Fama-MacBeth regressions and weekly rebalancing with Newey-West standard errors, proving that momentum and value factor models yield significant predictive power.",
+      "Structural valuation and liquidity research provides broader context for these on-chain models. General equilibrium analysis revealed that while fundamental cryptocurrency value relies on net transactional benefits, extrinsic volatility generates multiple market equilibria. A study demonstrated that Bitcoin order book liquidity is primarily driven by past market liquidity, volatility, and network transaction fees, maintaining bid-ask spreads below 1 basis point independently of traditional financial market liquidity. Furthermore, research applied SETAR-GARCH models to capture regime switching and conditional volatility."
+     ]
+    },
+    {
+     "h": "Practical Framework: Structuring Accumulation and Risk Rules Below Realized Price",
+     "t": [
+      "Navigating price regimes below aggregate network cost basis requires a multi-stage risk framework to prevent full capital deployment during extended downside momentum.",
+      "Next, compute the percentage discount between current spot price and realized price. A deeper percentage discount signifies capitulation, but requires wider invalidation thresholds due to elevated price volatility.",
+      "Second, size positions using volatility-scaled capital allocation. Rather than placing a single entry order, divide planned execution capital into multiple tranches distributed across technical support levels or regular time increments. Set strict invalidation stops below structural swing lows to restrict total portfolio drawdown.",
+      "Third, validate order book conditions and derivative sentiment. Verify that option market put-call volume ratios have stabilized near balanced levels, and ensure spot exchange order books retain tight bid-ask spreads to minimize slippage during trade execution."
+     ]
+    },
+    {
+     "h": "Worked Example: Evaluating BTC at $47,625 and ETH at $1,458",
+     "t": [
+      "To analyze current market conditions, consider Bitcoin at a daily close of 47625.38 USDT and Ethereum at 1458.35 USDT. Bitcoin trades 62.20% below its record high of approximately $126,000 reached in October 2025. Over the same timeframe, spot Bitcoin exchange-traded funds retained $50 billion of their peak $63 billion net inflows, representing a 79.37% capital retention rate.",
+      "To execute an accumulation plan below realized price, the trader allocates an initial entry tranche equal to 30% of the target allowance, yielding a capital deployment of 4500 USD.",
+      "Executing this initial tranche at $47,625.38 acquires approximately 0.0945 BTC. Placing a stop-loss order 8% below the entry price establishes an invalidation level at $43,815.35. The maximum monetary risk on this position equals 360 USD, which represents exactly 0.36% of the total 100000 USD portfolio balance."
+     ]
+    },
+    {
+     "h": "Strategic Checklist and Mistakes to Avoid in On-Chain Bottom Fishing",
+     "t": [
+      "Monitoring objective on-chain metrics alongside disciplined portfolio risk rules prevents emotional mistakes during deep drawdowns.",
+      "Trading without stop-loss invalidation thresholds during capitulation regimes risks severe losses if leverage liquidations trigger extended downward price spikes."
+     ]
+    }
+   ],
+   "checklist": [
+    "Track derivative sentiment by monitoring options put to call volume ratios to ensure extreme downside hedging has subsided.",
+    "Divide total planned position capital into three or four separate tranches executed across defined price levels or time intervals.",
+    "Calculate max monetary loss for each tranche relative to total portfolio size to maintain strictly bounded risk exposure."
+   ],
+   "mistakes": [
+    "Ignoring macro indicators such as bond yields and currency strength indices when evaluating crypto valuation models.",
+    "Setting overly tight stop-loss percentages during capitulation phases where brief volatility spikes can trigger early stops."
+   ],
+   "terms": [
+    [
+     "MVRV Ratio",
+     "The ratio comparing an asset's spot market capitalization directly to its on-chain realized capitalization."
+    ],
+    [
+     "Cost Basis",
+     "Basis, as used in United States tax law, is the original cost of property, adjusted for factors such as depreciation."
+    ],
+    [
+     "Market Liquidity",
+     "A feature of a market whereby an individual or firm can quickly purchase or sell an asset without causing a drastic change in the asset's price."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معامله پایین‌تر از قیمت تمام‌شده: پویایی‌شناسی قیمت محقق‌شده آن‌چین و MVRV در دوره‌های ریزش بازار",
+   "dek": "راهنمایی تحلیلی برای ارزیابی معیارهای قیمت تمام‌شده رمزارزها، رژیم‌های ارزش بازار به ارزش محقق‌شده (MVRV)، و مدل‌های اجرایی مدیریت ریسک در طول عقب‌نشینی‌های بازار.",
+   "sections": [
+    {
+     "h": "بافتار بازار: ریزش‌های شدید رمزارزها در یک محیط کلان هاویک (انقباضی)",
+     "t": [
+      "بازدهی اوراق قرضه 10 ساله خزانه‌داری آمریکا در 4.883% بسته شد و شاخص دلار آمریکا به 105.51 رسید. Bitcoin بستن قیمت روزانه را در 47625.38 USDT و Ethereum در 1458.35 USDT ثبت کردند.",
+      "با وجود افت 33.35% قیمت Bitcoin در ماه گذشته، شرکت سرمایه‌گذاری ARK Invest قید کرد که Bitcoin تا قیمت محقق‌شده (Realized Price) خود کاهش یافته است؛ معیاری که آن را به عنوان سیگنال احتمالی کف‌سازی بازار شناسایی کرد. Cathie Wood انتظار تقاضای حفظ ارزش (Safe-haven) برای طلا را داشت، در حالی که Chris Burniske محقق سابق ARK توجهات را به این مقایسه جلب کرد. ARK مشاهده کرد که طلا در این مدت نتوانست تقاضای حفظ ارزش مورد انتظار را جذب کند، در حالی که Bitcoin موقعیت خود را در برابر این فلز گرانبها حفظ کرد.",
+      "حفظ سرمایه نهادی در طول این ریزش مقاومت قابل توجهی نشان داده است. صندوق‌های ETF اسپات Bitcoin در ایالات متحده بخش عمده سرمایه خود را حفظ کردند و ورودی خالص آن‌ها در نزدیک 50 میلیارد دلار باقی ماند، در حالی که اوج آن نزدیک به 63 میلیارد دلار در اکتبر 2025 ثبت شده بود، زمانی که Bitcoin به حدود 126,000 دلار رسید. دارنده خزانه شرکتی Strategy نیز با وجود داشتن 23.55 میلیارد دلار زیان محقق‌نشده در قیمت 47,800 دلار به ازای هر کوین، روند انباشت خود را در سراسر موجودی 853,000 Bitcoin خود به دنبال خرید 500 Bitcoin در اوایل دسامبر حفظ کرد. در همین حال، داده‌های Glassnode نشان داد که پوشش ریسک نزولی (Hedging) در بازار آپشن رو به کاهش است و نسبت حجم Put به Call از 1.7 در اواخر نوامبر به 1:1 متعادل شده است.",
+      "یک آدرس وال که برای مدتی طولانی غیرفعال بود، برای اولین بار در 15 سال گذشته 28 میلیون دلار Bitcoin منتقل کرد، در حالی که کلید عمومی آن از سال 2011 روی شبکه (on-chain) نمایش داده شده بود."
+     ]
+    },
+    {
+     "h": "مکانیسم‌های قیمت محقق‌شده، ارزش بازار محقق‌شده و پویایی‌شناسی نسبت MVRV",
+     "t": [
+      "طبق قوانین مالیاتی ایالات متحده، قیمت تمام‌شده (Basis) هزینه اولیه دارایی است که با فاکتورهایی مانند استهلاک تعدیل شده است.",
+      "قیمت محقق‌شده (Realized Price) میانگین قیمت تمام‌شده کل شبکه فعال را محاسبه می‌کند که از تقسیم ارزش بازار محقق‌شده (Realized Capitalization) بر کل عرضه در گردش به دست می‌آید. نسبت ارزش بازار به ارزش محقق‌شده (MVRV) تناسب بین ارزش بازار اسپات کل و ارزش بازار محقق‌شده را ارزیابی می‌کند."
+     ]
+    },
+    {
+     "h": "یافته‌های تحقیقات تجربی درباره رژیم‌های قیمت تمام‌شده آن‌چین",
+     "t": [
+      "ادبیات پژوهشی کمی تایید می‌کند که گنجاندن ویژگی‌های آن‌چین باعث افزایش دقت پیش‌بینی قیمت می‌شود. مطلوبیتی که یک مطالعه بر روی مدل‌های یادگیری عمیق برای پیش‌بینی جهت قیمت Bitcoin ارزیابی کرد، نشان داد که ترکیب انتخاب ویژگی Boruta با معماری شبکه‌های عصبی پیچشی (CNN) و حافظه طولانی مدت کوتاه مدت (LSTM) به دقت پیش‌بینی 82.44% دست یافته است. نویسندگان نشان دادند که گنجاندن معیارهای آن‌چین به یک استراتژی معاملاتی جهتی اجازه داد تا در بک‌تستینگ بازده سالانه 6654% ایجاد کند.",
+      "چارچوب‌های چنددارایی کارایی متغیرهای آن‌چین را تقویت می‌کنند. یک مطالعه مدل Temporal Fusion Transformer را توسعه داد که نسبت سود خروجی خرج‌شده (SOPR) و امواج Realized Cap HODL Waves را با اندیکاتورهای مومنتوم کلاسیک در دارایی‌هایی مانند Bitcoin و Ethereum ادغام می‌کرد. علاوه بر این، پژوهشی 31 رمزارز را با استفاده از رگرسیون‌های Fama-MacBeth و بازتنظیم هفتگی همراه با خطاهای استاندارد Newey-West ارزیابی کرد و اثبات نمود که مدل‌های فاکتور ارزش و مومنتوم قدرت پیش‌بینی معناداری ارائه می‌دهند.",
+      "تحقیقات ارزشیابی ساختاری و نقدشوندگی بافتار گسترده‌تری برای این مدل‌های آن‌چین فراهم می‌کند. تحلیل تعادل عمومی نشان داد در حالی که ارزش بنیادی رمزارزها به منافع خالص تراکنشی متکی است، نوسانات بیرونی تعادل‌های چندگانه‌ای در بازار ایجاد می‌کنند. یک مطالعه نشان داد که نقدشوندگی دفتر سفارشات (Order Book) Bitcoin عمدتاً توسط نقدشوندگی گذشته بازار، نوسانات و کارمزدهای تراکنش شبکه هدایت می‌شود و اسپرد پیشنهادی خرید و فروش (Bid-Ask Spread) را مستقل از نقدشوندگی بازارهای مالی سنتی، زیر 1 نقطه پایه (Basis Point) حفظ می‌کند. علاوه بر این، پژوهش‌ها از مدل‌های SETAR-GARCH برای ثبت تغییرات رژیم و نوسانات شرطی استفاده کردند."
+     ]
+    },
+    {
+     "h": "چارچوب کاربردی: ساختاردهی قوانین انباشت و ریسک پایین‌تر از قیمت محقق‌شده",
+     "t": [
+      "مدیریت رژیم‌های قیمت پایین‌تر از قیمت تمام‌شده کل شبکه، نیازمند یک چارچوب ریسک چندمرحله‌ای است تا از تخصیص کامل سرمایه در طول مومنتوم نزولی طولانی‌مدت جلوگیری شود.",
+      "در مرحله بعد، درصد تخفیف بین قیمت اسپات فعلی و قیمت محقق‌شده را محاسبه کنید. تخفیف درصدی عمیق‌تر نشان‌دهنده تسلیم شدن (Capitulation) فروشندگان است، اما به دلیل افزایش نوسانات قیمت، نیازمند حد‌های ابطال (Invalidation Thresholds) گسترده‌تری است.",
+      "دوم، حجم پوزیشن‌ها را با استفاده از تخصیص سرمایه مقیاس‌شده با نوسانات مشخص کنید. به جای ثبت یک سفارش ورود تک‌مرحله‌ای، سرمایه‌گذاری برنامه‌ریزی‌شده را به چند پله تقسیم کنید که در سطوح حمایت فنی یا فواصل زمانی منظم توزیع شده‌اند. حد ضررهای ابطال دقیق را پایین‌تر از کف‌های ساختاری (Swing Lows) قرار دهید تا کل ریزش سبد سهام محدود شود.",
+      "سوم، شرایط دفتر سفارشات و سنتیمنت مشتقات را اعتبارسنجی کنید. تایید کنید که نسبت حجم Put-to-Call در بازار آپشن در سطوح متوازن تثبیت شده است و اطمینان حاصل کنید که دفاتر سفارش صرافی‌های اسپات اسپردهای فشرده خرید و فروش را حفظ می‌کنند تا لغزش قیمت (Slippage) هنگام اجرای معامله به حداقل برسد."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: ارزیابی BTC در $47,625 و ETH در $1,458",
+     "t": [
+      "برای تحلیل شرایط فعلی بازار، Bitcoin را در قیمت بسته‌شدن روزانه 47625.38 USDT و Ethereum را در 1458.35 USDT در نظر بگیرید. Bitcoin به میزان 62.20% پایین‌تر از سقف تاریخی خود یعنی حدود 126,000 دلار در اکتبر 2025 معامله می‌شود. در همین بازه زمانی، صندوق‌های ETF اسپات Bitcoin حدود 50 میلیارد دلار از اوج 63 میلیارد دلاری ورودی خالص خود را حفظ کردند که نشان‌دهنده نرخ حفظ سرمایه 79.37% است.",
+      "برای اجرای یک طرح انباشت پایین‌تر از قیمت محقق‌شده، معامله‌گر پله اولیه ورود را معادل 30% از سهمیه هدف تخصیص می‌دهد که منجر به اجرای سرمایه‌گذاری 4500 USD می‌شود.",
+      "اجرای این پله اولیه در $47,625.38 منجر به خرید حدود 0.0945 BTC می‌شود. قرار دادن سفارش حد ضرر (Stop-Loss) در 8% پایین‌تر از قیمت ورود، سطح ابطال را در $43,815.35 تعیین می‌کند. حداکثر ریسک مالی در این پوزیشن برابر با 360 USD است که دقیقاً 0.36% از کل موجودی سبد 100000 USD را تشکیل می‌دهد."
+     ]
+    },
+    {
+     "h": "چک‌لیست راهبردی و اشتباهاتی که باید هنگام خرید در کف‌های آن‌چین از آن‌ها اجتناب کرد",
+     "t": [
+      "پایش معیارهای عینی آن‌چین در کنار قوانین انضباطی ریسک سبد سهام، از تصمیمات احساسی در طول ریزش‌های شدید جلوگیری می‌کند.",
+      "معامله بدون تعیین حد ابطال stop-loss در رژیم‌های تسلیم فروشندگان، در صورت تحریک آبشاری لیکوئیدیشن‌های اهرمی، خطرات زیان‌های سنگینی را به همراه دارد."
+     ]
+    }
+   ],
+   "checklist": [
+    "سنتیمنت بازار مشتقات را با نظارت بر نسبت حجم Put به Call آپشن‌ها دنبال کنید تا اطمینان حاصل شود که پوشش ریسک‌های شدید نزولی فروکش کرده است.",
+    "کل سرمایه برنامه‌ریزی‌شده برای پوزیشن را به سه یا چهار پله مجزا تقسیم کنید که در سطوح قیمتی مشخص یا فواصل زمانی مشخص اجرا می‌شوند.",
+    "حداکثر زیان مالی را برای هر پله نسبت به کل حجم سبد سرمایه‌گذاری محاسبه کنید تا میزان ریسک را دقیقاً محدود نگه دارید."
+   ],
+   "mistakes": [
+    "نادیده گرفتن اندیکاتورهای کلان مانند بازدهی اوراق قرضه و شاخص‌های قدرت ارز هنگام ارزیابی مدل‌های ارزش‌گذاری رمزارزها.",
+    "تنظیم درصد حد ضرر بیش از حد تنگ در فازهای تسلیم فروشندگان، جایی که نوسانات لحظه‌ای کوتاه‌مدت می‌تواند منجر به فعال شدن زودهنگام stop-loss شود."
+   ],
+   "terms": [
+    [
+     "MVRV Ratio",
+     "نسبتی که ارزش بازار اسپات یک دارایی را مستقیماً با ارزش بازار محقق‌شده آن‌چین آن مقایسه می‌کند."
+    ],
+    [
+     "Cost Basis",
+     "قیمت تمام‌شده (Basis) همان‌طور که در قوانین مالیاتی ایالات متحده استفاده می‌شود، هزینه اولیه دارایی است که برای فاکتورهایی مانند استهلاک تعدیل شده است."
+    ],
+    [
+     "Market Liquidity",
+     "ویژگی یک بازار که به موجب آن یک فرد یا شرکت می‌تواند به سرعت دارایی را بدون ایجاد تغییر شدید در قیمت آن، خریداری کرده یا به فروش برساند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مامەڵەکردن لە ژێر بنەمای تێچوو: نرخی بەدیهاتوی سەر زنجیرە و دینامیکی MVRV لە داخرانەکاندا",
+   "dek": "ڕێنماییەکی شیکاری بۆ هەڵسەنگاندنی پێوەرەکانی بنەمای تێچووی دراوە دیجیتاڵییەکان، ڕژێمەکانی بەهای بازاڕ بۆ بەهای بەدیهاتوو (MVRV)، و مۆدێلەکانی جێبەجێکردنی بەڕێوەبردنی مەترسی لە کاتی پاشەکشەکانی بازاڕدا.",
+   "sections": [
+    {
+     "h": "پێكهاتەی بازاڕ: داخرانی قووڵی دراوە دیجیتاڵییەکان لە ژینگەیەکی ماکرۆی تونددا",
+     "t": [
+      "داهاتی 10 ساڵەی گەنجینەی ویلایەتە یەکگرتووەکان لەسەر 4.883% داخرا و ئیندێکسی دۆلاری ئەمریکی گەیشتە 105.51. بیتکۆین داخستنی ڕۆژانەی لەسەر 47625.38 USDT بوو و ئیثریۆم لەسەر 1458.35 USDT بوو.",
+      "سەرەڕای دابەزینی 33.35%ی بیتکۆین لە مانگی ڕابردوودا، کۆمپانیای وەبەرهێنانی ARK Invest ئاماژەی بەوە کرد کە بیتکۆین تا نرخی بەدیهاتووی خۆی دابەزیوە، کە وەک ئاماژەیەکی ئەگەریی بنکی بازاڕ دەستنیشانی کرد. Cathie Wood چاوەڕوانی داواکاری پەناگەی ئارامی بۆ زێڕ دەکرد، لەکاتێکدا لێکۆڵەری پێشووی ARK ناوەندی Chris Burniske سەرنجی ڕاکێشا بۆ بەراوردکارییەکە. ARK تێبینی کرد کە زێڕ نەیجووڵی بۆ ڕاکێشانی داواکاری چاوەڕوانکراوی پەناگەی ئارام لەم ماوەیەدا لەکاتێکدا بیتکۆین سەقامگیری خۆی لە بەرامبەر ئەم کانزایەدا پاراست.",
+      "ڕاگرتنی سەرمایەی دامەزراوەیی خۆڕاگرییەکی بەرچاوی لەم داخرانەدا نیشانداوە. سندوقەکانی مامەڵەپێکراوی ئاڵوگۆڕی (ETF)ی سپۆتی بیتکۆین لە ویلایەتە یەکگرتووەکان زۆربەی سەرمایەکەیان هێشتەوە، کە لە نزیک 50 ملیار دۆلار لە تۆڕی ڕەوتە ناوەکییەکاندا وەستابوو بەبەراورد بە لووتکەی نزیکەی 63 ملیار دۆلار کە لە ئۆکتۆبەری 2025 تۆمارکرابوو کاتێک بیتکۆین گەیشتە نزیکەی $126,000. کۆمپانیای Strategy کە هەڵگری گەنجینەی دامەزراوەییە بەردەوام بوو لە ڕێبازی کۆکردنەوە لە سەرجەم باڵانسی 853,000 بیتکۆینەکەیدا سەرەڕای هەبوونی 23.55 ملیار دۆلار زیانی نەهاتووەتەدی لە نرخی $47,800 بۆ هەر کۆینێک، بەدوای کڕینی 500 بیتکۆین لە سەرەتای کانونی یەکەمدا. لە هەمان کاتدا، داتاەکانی Glassnode نیشانیاندا کە ڕێگریکردن لە دابەزینی بازاڕی ئۆپشنەکان هێوربووەتەوە، و ڕێژەی قەبارەی put to call ئاسایی بووەتەوە بۆ 1:1 لە 1.7ی کۆتایی تشرینی دووەمدا.",
+      "ناونیشانێکی وەیلی کۆن کە بۆ ماوەیەکی درێژ بێدەنگ بوو، بڕی $28M لە بیتکۆین بۆ یەکەمجار لە ماوەی 15 ساڵدا جووڵاند، کە لە ساڵی 2011ەوە کلیلی گشتیی خۆی لەسەر زنجیرە نیشانداوە."
+     ]
+    },
+    {
+     "h": "میکانیزمی نرخی بەدیهاتوو، سەرمایەی بەدیهاتوو، و دینامیکی ڕێژەی MVRV",
+     "t": [
+      "لە ژێر یاسای باجی ویلایەتە یەکگرتووەکاندا، بنەما بریتییە لە تێچووی ڕەسەنی موڵک، کە دەستکاری کراوە بۆ هۆکارەکانی وەک دابەزینی بەها.",
+      "نرخی بەدیهاتوو (Realized Price) پێوەری تێکڕای بنەمای تێچووی تۆڕی چالاک دەکات، کە بە دابەشکردنی سەرمایەی بەدیهاتوو (Realized Capitalization) بەسەر کۆی بڕی سووڕاوەدا هەژمار دەکرێت. ڕێژەی بەهای بازاڕ بۆ بەهای بەدیهاتوو (MVRV) ڕێژەی نێوان کۆی سەرمایەی بازاڕی سپۆت و سەرمایەی بەدیهاتوو هەڵدەسەنگێنێت."
+     ]
+    },
+    {
+     "h": "توێژینەوە ئیمپریقییەکان چی دەربارەی ڕژێمەکانی بنەمای تێچووی سەر زنجیرە دەردەخەن",
+     "t": [
+      "ئەدەبیاتی چەندایەتی دووپاتی دەکەنەوە کە تێکەڵکردنی تایبەتمەندییەکانی سەر زنجیرە وردی پێشبینیکردنی نرخ بەرز دەکاتەوە. توێژینەوەیەک مۆدێلەکانی فێربوونی قووڵی بۆ پێشبینیکردنی ئاراستەی بیتکۆین هەڵسەنگاند، و دۆزییەوە کە جووتکردنی هەڵبژاردنی تایبەتمەندی Boruta لەگەڵ تۆڕی عەسەبی پێچراو (CNN) و تەلارسازی بیرگەی کورتخایەنی درێژخایەن (LSTM) گەیشتە وردی پێشبینیکردنی 82.44%. نووسەران سەلماندیان کە تێکەڵکردنی پێوەرەکانی سەر زنجیرە ڕێگەی بە ستراتیژییەکی مامەڵەکردنی ئاراستەیی دا تاوەکو 6654% قازانجی ساڵانە لە تاقیکردنەوەی ڕابردوودا بەدەستبهێنێت.",
+      "چوارچێوە فرە-سەرمایەییەکان سوودی گۆڕاوەکانی سەر زنجیرە بەهێزتر دەکەن. توێژینەوەیەک مۆدێلی Temporal Fusion Transformerی پەرەپێدا کە ڕێژەی قازانجی بەرهەمی خەرجکراو (SOPR) و شەپۆلەکانی Realized Cap HODL لەگەڵ ئاماژەدەرەکانی مۆمێنتۆمی کلاسیک لە سەرجەم سەرمایەکانی وەک بیتکۆین و ئیثریۆم تێکەڵ دەکات. جگە لەوەش، توێژینەوەیەک 31 دراوی دیجیتاڵی بەکار هێنا بە بەکارهێنانی داڕشتنەوەکانی Fama-MacBeth و هاوسەنگکردنەوەی هەفتانە لەگەڵ هەڵەکانی ستانداردی Newey-West، کە سەلماندی مۆدێلەکانی فاکتەری مۆمێنتۆم و بەها هێزی پێشبینیکردنی بەرچاو دەبەخشن.",
+      "توێژینەوەکانی بەهای پێکهاتەیی و نەختینەیی چوارچێوەیەکی فراوانتر بۆ ئەم مۆدێلانەی سەر زنجیرە دابین دەکەن. شیکاریی هاوسەنگی گشتی دەریخست کە لەکاتێکدا بەهای بنەڕەتی دراوی دیجیتاڵی پشتی بە دەستکەوتەکانی نێت-مامەڵەکردن بەستووە، پچڕانی دەرەکی چەندین هاوسەنگی بازاڕ دروست دەکات. توێژینەوەیەک نیشانیدا کە نەختینەی پەرتوکی داواکارییەکانی بیتکۆین بە پلەی یەکەم بە هۆی نەختینەی ڕابردووی بازاڕ، پچڕان، و رسووماتی مامەڵەکانی تۆڕەوە دەجووڵێت، و متمانەی bid-ask لە ژێر 1 point لە بنەڕەتدا دەهێڵێتەوە بە سەربەخۆیی لە نەختینەی بازاڕی دارایی نەریتی. وێڕای ئەوەش، توێژینەوەکە مۆدێلەکانی SETAR-GARCHی بەکارهێنا بۆ گرتنی گوڕینی ڕژێم و پچڕانی مەرجدار."
+     ]
+    },
+    {
+     "h": "چوارچێوەی پرۆسەیی: ڕێکخستنی کۆکردنەوە و یاساکانی مەترسی لە ژێر نرخی بەدیهاتوودا",
+     "t": [
+      "ڕێنماییکردنی ڕژێمەکانی نرخ لە ژێر تێکڕای بنەمای تێچووی تۆڕدا پێویستی بە چوارچێوەیەکی مەترسی قۆناغەکی هەیە بۆ ڕێگریکردن لە بڵاوکردنەوەی تەواوی سەرمایە لە کاتی مۆمێنتۆمی دابەزینی درێژخایەندا.",
+      "دواتر، داشکاندنی سەدی لە نێوان نرخی سپۆتی ئێستا و نرخی بەدیهاتوو هەژمار بکە. داشکاندنی سەدی قووڵتر ئاماژەیە بۆ تەسلیمبوون (capitulation)، بەڵام پێویستی بە بەربەستی هەڵوەشاندنەوەی فراوانتر هەیە بەهۆی بەرزبوونی پچڕانی نرخەوە.",
+      "دووەم، قەبارەی شوێنەکان بەکاربهێنە بە بەکارهێنانی تەرخانکردنی سەرمایەی پێوەکراو بە پچڕان. لەبری دانانی یەک داواکاری چوونەژوورەوە، سەرمایەی جێبەجێکردنی پلانکراو دابەش بکە بەسەر چەندین بەشدا کە بەسەر ئاستەکانی پشتیوانی تەکنیکی یان ماوە کاتییە ڕێکەکاندا دابەشکراون. بەربەستی وەستانی هەڵوەشاندنەوەی توند لە ژێر نزمترین ئاستەکانی سوانگی پێکهاتەییدا دابنێ بۆ سنووردارکردنی کۆی داخرانی پۆرتفۆلیۆ.",
+      "سێیەم، مەرجەکانی پەرتوکی داواکاری و هەستی دەریڤاتیڤەکان پشتڕاست بکەرەوە. پشتڕاست بکەرەوە کە ڕێژەی قەبارەی put-callی بازاڕی ئۆپشنەکان لە نزیک ئاستە هاوسەنگەکاندا جێگیر بووە، و دڵنیا ببەرەوە کە پەرتوکی داواکاری ئاڵوگۆڕی سپۆت جیاوازییەکانی bid-ask بە تەنگی دەهێڵێتەوە بۆ کەمکردنەوەی خلیسکان لە کاتی جێبەجێکردنی مامەڵەدا."
+     ]
+    },
+    {
+     "h": "نموونەی کارکراو: هەڵسەنگاندنی BTC لە $47,625 و ETH لە $1,458",
+     "t": [
+      "بۆ شیکارکردنی مەرجەکانی ئێستای بازاڕ، بیتکۆین لە داخستنی ڕۆژانەی 47625.38 USDT و ئیثریۆم لە 1458.35 USDT لەبەرچاو بگرە. بیتکۆین 62.20% لە ژێر بەرزترین ئاستی مێژوویی خۆی کە نزیکەی $126,000 بوو لە ئۆکتۆبەری 2025دا مامەڵەی پێوە دەکرێت. لە هەمان ماوەدا، سندوقەکانی مامەڵەپێکراوی ئاڵوگۆڕی سپۆتی بیتکۆین $50 ملیار لە لووتکەی $63 ملیار ڕەوتی ناوەکی نێتیان ڕاگرتووە، کە ڕێژەی ڕاگرتنی سەرمایەی 79.37% نیشان دەدات.",
+      "بۆ جێبەجێکردنی پلانی کۆکردنەوە لە ژێر نرخی بەدیهاتوودا، مامەڵەکارەکە بەشێکی چوونەژوورەوەی سەرەتایی تەرخان دەکات کە یەکسانە بە 30%ی ڕێگەپێدانی ئامانج، کە ڕێژەی تەرخانکردنی سەرمایەی 4500 USD بەدەست دەهێنێت.",
+      "جێبەجێکردنی ئەم بەشە سەرەتاییە لە $47,625.38 نزیکەی 0.0945 BTC بەدەست دەهێنێت. دانانی داواکاری وەستانی زیان (stop-loss) بە ڕێژەی 8% لە ژێر نرخی چوونەژوورەوە ئاستی هەڵوەشاندنەوە لە $43,815.35 دیاری دەکات. زۆرترین مەترسی دارایی لەسەر ئەم شوێنە یەکسانە بە 360 USD، کە ڕێک نوێنەرایەتی 0.36%ی کۆی باڵانسی پۆرتفۆلیۆی 100000 USD دەکات."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی ستراتیژی و هەڵەکان کە دەبێت لێیان دووربکەویتەوە لە ڕاوکردنی بنکی سەر زنجیرەدا",
+     "t": [
+      "چاودێریکردنی پێوەرەکانی ئۆبجێکتیڤی سەر زنجیرە لەگەڵ یاساکانی مەترسی پۆرتفۆلیۆی ڕێکخراو ڕێگری لە هەڵە سۆزدارییەکان دەکات لە کاتی داخرانە قووڵەکاندا.",
+      "مامەڵەکردن بێ بەربەستەکانی هەڵوەشاندنەوەی وەستانی زیان لە کاتی ڕژێمەکانی تەسلیمبووندا مەترسی زیانی سەخت دروست دەکات ئەگەر نەهێشتنی لیڤریج ببێتە هۆی بەرزبوونەوەی زۆری نرخ بەرەو خوارەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەدواداچوون بۆ هەستی دەریڤاتیڤ بکه بە چاودێریکردنی ڕێژەکانی قەبارەی options put to call بۆ دڵنیابوون لەوەی ڕێگریکردنی مەترسی زۆر کەمبووەتەوە.",
+    "کۆی سەرمایەی شوێنی پلانکراو دابەش بکە بۆ سێ یان چوار بەشی جیاواز کە لەسەر ئاستەکانی نرخی دیاریکراو یان ماوە کاتییەکان جێبەجێ دەکرێن.",
+    "زۆرترین زیانی دارایی بۆ هەر بەشێک بەراورد بە کۆی قەبارەی پۆرتفۆلیۆ هەژمار بکە بۆ هێشتنەوەی بەرکەوتنی مەترسی بە تەواوی سنووردارکراوی."
+   ],
+   "mistakes": [
+    "پشتگوێخستنی ئاماژەدەرەکانی ماکرۆ وەک داهاتی سەنەدات و ئیندێکسەکانی هێزی دراو لە کاتی هەڵسەنگاندنی مۆدێلەکانی بەهای دراوی دیجیتاڵی.",
+    "دانانی سەدی وەستانی زیانی زۆر تەنگ لە کاتی قۆناغەکانی تەسلیمبووندا کە تێیدا بەرزبوونەوەی کورتخایەنی پچڕان دەتوانێت وەستابوونە پێشوەختەکان چالاک بکات."
+   ],
+   "terms": [
+    [
+     "MVRV Ratio",
+     "ڕێژەیەکە کە سەرمایەی بازاڕی سپۆتی سەرمایەیەک ڕاستەوخۆ بە سەرمایەی بەدیهاتووی سەر زنجیرەی خۆی بەراورد دەکات."
+    ],
+    [
+     "Cost Basis",
+     "بنەما، وەک لە یاسای باجی ویلایەتە یەکگرتووەکاندا بەکاردێت، تێچووی ڕەسەنی موڵکە، کە دەستکاری کراوە بۆ هۆکارەکانی وەک دابەزینی بەها."
+    ],
+    [
+     "Market Liquidity",
+     "تایبەتمەندییەکی بازاڕە کە تێیدا کەسێک یان کۆمپانیایەک دەتوانێت بە خێرایی سەرمایەیەک بکڕێت یان بفرۆشێت بێ ئەوەی ببێتە هۆی گۆڕانکارییەکی توند لە نرخی سەرمایەکەدا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 105.51 on 2026-12-11; change over 1 day: -0.15%; change over 1 week: 0.58%; change over 1 month: 2.53%; change over 1 year: 6.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T18:06:44+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.883 on 2026-12-11; change over 1 day: -0.93%; change over 1 week: -2.77%; change over 1 month: -2.3%; change over 1 year: 17.27%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T18:06:44+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-12",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 47625.38 on 2026-12-12; change over 1 day: 1.41%; change over 1 week: 10.55%; change over 1 month: -33.35%; change over 1 year: -47.24%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T18:06:44+00:00",
+    "status": 202
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-12",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1458.35 on 2026-12-12; change over 1 day: 0.6%; change over 1 week: 9.67%; change over 1 month: -27.8%; change over 1 year: -52.73%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T18:06:44+00:00",
+    "status": 202
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "ARK Invest sees Bitcoin bottoming signal as BTC trades below its realized price",
+   "url": "https://crypto.news/ark-invest-bitcoin-market-bottom-realized-price-gold/",
+   "publisher": "crypto.news",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by crypto.news on 2026-12-13T15:30: ARK Invest sees Bitcoin bottoming signal as BTC trades below its realized price. The article's own text: ARK Invest sees a potential Bitcoin market bottom as BTC trades below its realized price and gold struggles to attract expected safe-haven demand. ARK Invest has identified a potential Bitcoin market bottoming signal after the cryptocurrency fell to its on-chain realized price, while gold failed to attract the safe-haven demand that founder Cathie Wood had anticipated. In a Dec. 13 post on X , the investment management firm said Bitcoin had displayed a historically significant valuation signal despite growing concerns about the security of existing cryptographic systems. Wood had expected investors to seek protection in gold because a potential breakthrough against RSA cryptography could threaten conventional financial institutions as well as the cryptocurrency industry. However, ARK noted that gold continued falling during the period Wood examined, while Bitcoin showed relative resilience against the precious metal. The firm credited former ARK researcher Chris Burniske with drawing attention to the comparison. @CathieDWood expected a safety bid, especially since a break in RSA encryption would reach banks and not just crypto. It never came. Gold kept falling while Bitcoin held its ground against it, and Bitcoin traded down to its realized price, a signal that typically shows up in… https://t.co/Uo2WxNyqKO Bitcoin’s realized price measures the average value at which…",
+   "checked": {
+    "at": "2026-12-13T18:07:05+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Spot Bitcoin ETFs keep most of their inflows despite a roughly 60% price drop",
+   "url": "https://cryptobriefing.com/spot-bitcoin-etfs-inflows-despite-price-drop/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-13T16:53: Spot Bitcoin ETFs keep most of their inflows despite a roughly 60% price drop. The article's own text: US spot Bitcoin ETFs have lost about 20% of peak net inflows, now near $50 billion, while Bitcoin sits roughly 60% below its record high. US funds have given back about 20% of peak net inflows while Bitcoin trades far below its record high. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); Bitcoin has fallen roughly 60% from its high. The US spot ETFs built to hold it have lost only about 20% of their peak net inflows. That gap, flagged by TFTC , suggests ETF holders have been far stickier than the price chart would imply. The price fell by more than half, and most of the money stayed in the funds. Cumulative net inflows into US spot Bitcoin ETFs peaked at nearly $63 billion in October 2025. That was the same month Bitcoin hit a record of approximately $126,000. By December 11, 2026, net inflows had…",
+   "checked": {
+    "at": "2026-12-13T18:07:04+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Dots Don’t Panic: Saylor Signals More Bitcoin Buying Despite $23B Loss",
+   "url": "https://news.bitcoin.com/crypto-news/dots-dont-panic-saylor-signals-more-bitcoin-buying-despite-23b-loss/",
+   "publisher": "Bitcoin.com News",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by Bitcoin.com News on 2026-12-13T16:30: Dots Don’t Panic: Saylor Signals More Bitcoin Buying Despite $23B Loss. The article's own text: Michael Saylor hints at another bitcoin purchase as Strategy faces $23.55 billion in unrealized losses and MSTR shares lose half their value. Key Takeaways Saylor’s Dec. 13 post hints at another bitcoin purchase ahead of Strategy’s expected Monday filing. Strategy’s 853,000 BTC treasury carries $23.55 billion in unrealized losses at $47,800 per coin. MSTR shares have shed roughly half their value in 30 days despite continued bitcoin accumulation. Saylor’s Orange Dots Signal Defiance as Bitcoin Struggles While much of the digital asset market nurses its wounds, Saylor appears to be reaching for another orange dot. His Sunday post on X featured the familiar chart documenting Strategy’s bitcoin acquisition history since 2020, accompanied by a three-word declaration that encapsulates the executive chairman’s investment philosophy. The orange dots have developed something of a cult following among market observers. Saylor’s previous captions , including “The dots add up,” “The dots aren’t done,” and “One dot at a time,” have frequently preceded Monday disclosures detailing additional acquisitions. Sunday’s installment suggests another purchase may be forthcoming, although no acquisition has been officially confirmed. Strategy’s latest disclosed purchase , reported Dec. 7 in a U.S. Securities and Exchange Commission (SEC) filing, involved 500 BTC acquired between Nov. 30 and Dec. 6…",
+   "checked": {
+    "at": "2026-12-13T18:07:05+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin options traders stop adding hedges, now buying puts and calls evenly, Glassnode says",
+   "url": "https://cryptobriefing.com/bitcoin-options-traders-stop-adding-hedges/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-13T16:28: Bitcoin options traders stop adding hedges, now buying puts and calls evenly, Glassnode says. The article's own text: Bitcoin options traders now buy puts and calls roughly 1:1, down from 1.7 puts per call in late November, Glassnode data shows. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); Bitcoin options traders have stopped piling on downside protection. They are now buying roughly equal numbers of puts and calls, according to on-chain analytics firm Glassnode . That is a clear cooling from last month, when the options market looked a lot like a crowd rushing the fire exits. Some quick vocabulary first. A put pays off if Bitcoin falls, so it works like insurance. A call pays off if Bitcoin rises, so it is a bet on upside. Glassnode’s data shows the put/call volume ratio has normalised to approximately 1:1. In late November, it peaked at around 1.7 puts for every call. That peak came while Bitcoin traded between…",
+   "checked": {
+    "at": "2026-12-13T18:07:05+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin Whale Moves $28M in BTC for the First Time in 15 Years",
+   "url": "https://cryptopotato.com/bitcoin-whale-moves-28m-in-btc-for-the-first-time-in-15-years/",
+   "publisher": "CryptoPotato",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by CryptoPotato on 2026-12-13T17:06: Bitcoin Whale Moves $28M in BTC for the First Time in 15 Years. The article's own text: The whale's own address had shown its public key on-chain since its first outgoing transfers in 2011. Make us preferred on Google Share Copy Link Copy Link Twitter / X Twitter Link Telegram Telegram Link WhatsApp WhatsApp Link Facebook Facebook Link LinkedIn LinkedIn Link document.addEventListener('click', function(e) { // Check if the clicked element is inside our share dropdown var shareBtn = e.target.closest('.cp-sdrop-item a, .cp-sdrop-item button'); if (!shareBtn) return; // Determine which network was clicked based on the link or class var networkName = ''; if (shareBtn.classList.contains('cp-copy-link')) networkName = 'Copy Link'; else if (shareBtn.href && shareBtn.href.indexOf('twitter.com') !== -1) networkName = 'Twitter'; else if (shareBtn.href && shareBtn.href.indexOf('t.me') !== -1) networkName = 'Telegram'; else if (shareBtn.href && shareBtn.href.indexOf('whatsapp.com') !== -1) networkName = 'WhatsApp'; else if (shareBtn.href && shareBtn.href.indexOf('facebook.com') !== -1) networkName = 'Facebook'; else if (shareBtn.href && shareBtn.href.indexOf('linkedin.com') !== -1) networkName = 'LinkedIn'; // Fire the custom GA4 event if (networkName && typeof gtag === 'function') { gtag('event', 'network_share_click', { 'method': networkName, 'page_path': window.location.pathname }); // console.log('✅ GA4 Custom Event Fired:', networkName); } }, true); // The \"true\" sets…",
+   "checked": {
+    "at": "2026-12-13T18:07:04+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Cost basis",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cost_basis",
+   "date": "2026-08-12",
+   "excerpt": "Basis, as used in United States tax law, is the original cost of property, adjusted for factors such as depreciation. When a property is sold, the taxpayer pays/(saves) taxes on a capital gain/(loss) that equals the amount realized on the sale minus the sold property's basis.",
+   "checked": {
+    "at": "2026-12-13T18:07:05+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Deep learning for Bitcoin price direction prediction: models and trading strategies empirically compared",
+   "url": "https://doi.org/10.1186/s40854-024-00643-1",
+   "publisher": "Financial Innovation",
+   "authors": [
+    "Oluwadamilare Omole",
+    "David L. Enke"
+   ],
+   "date": "2024",
+   "cited_by": 98,
+   "excerpt": "This paper applies deep learning models to predict Bitcoin price directions and the subsequent profitability of trading strategies based on these predictions. The study compares the performance of the convolutional neural network–long short-term memory (CNN–LSTM), long- and short-term time-series network, temporal convolutional network, and ARIMA (benchmark) models for predicting Bitcoin prices using on-chain data. Feature-selection methods—i.e., Boruta, genetic algorithm, and light gradient boosting machine—are applied to address the curse of dimensionality that could result from a large feature set. Results indicate that combining Boruta feature selection with the CNN–LSTM model consistently outperforms other combinations, achieving an accuracy of 82.44%. Three trading strategies and three investment positions are examined through backtesting. The long-and-short buy-and-sell investment approach generated an extraordinary annual return of 6654% when informed by higher-accuracy price-direction predictions. This study provides evidence of the potential profitability of predictive models in Bitcoin trading.",
+   "checked": {
+    "at": "2026-12-13T18:07:06+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Temporal Fusion Transformer-Based Trading Strategy for Multi-Crypto Assets Using On-Chain and Technical Indicators",
+   "url": "https://doi.org/10.3390/systems13060474",
+   "publisher": "Systems",
+   "authors": [
+    "Ming-Che Lee"
+   ],
+   "date": "2025",
+   "cited_by": 34,
+   "excerpt": "Cryptocurrency markets are characterized by high volatility, nonlinear dependencies, and limited transparency, making short-term forecasting particularly challenging for both researchers and practitioners. To address these complexities, this study introduces a Temporal Fusion Transformer (TFT)-based forecasting framework that integrates on-chain and technical indicators to improve predictive performance and inform tactical trading decisions. By combining multi-source features—such as Spent Output Profit Ratio (SOPR), Total Value Locked (TVL), active addresses (AA), exchange net flow (ENF), Realized Cap HODL Waves, and the Crypto Fear and Greed Index—with classical signals like Relative Strength Index (RSI) and moving average convergence divergence (MACD), the model captures behavioral patterns, investor sentiment, and price dynamics in a unified structure. Five major cryptocurrencies—BTC, ETH, USDT, XRP, and BNB—serve as the empirical basis for evaluation. The proposed TFT model is benchmarked against LSTM, GRU, SVR, and XGBoost using standard regression metrics to assess forecasting accuracy. Beyond prediction, a signal-based trading strategy is developed by translating model outputs into daily buy, hold, or sell signals, with performance assessed through a comprehensive set of financial metrics. The results suggest that integrating attention-based deep learning with…",
+   "checked": {
+    "at": "2026-12-13T18:07:05+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Optimizing Cryptocurrency Returns: A Quantitative Study on Factor-Based Investing",
+   "url": "https://doi.org/10.3390/math12091351",
+   "publisher": "Mathematics",
+   "authors": [
+    "Phumudzo Lloyd Seabe",
+    "Claude Rodrigue Bambe Moutsinga",
+    "Edson Pindza"
+   ],
+   "date": "2024",
+   "cited_by": 14,
+   "excerpt": "This study explores cryptocurrency investment strategies by adapting the robust framework of factor investing, traditionally applied in equity markets, to the distinctive landscape of cryptocurrency assets. It conducts an in-depth examination of 31 prominent cryptocurrencies from December 2017 to December 2023, employing the Fama–MacBeth regression method and portfolio regressions to assess the predictive capabilities of market, size, value, and momentum factors, adjusted for the unique characteristics of the cryptocurrency market. These characteristics include high volatility and continuous trading, which differ markedly from those of traditional financial markets. To address the challenges posed by the perpetual operation of cryptocurrency trading, this study introduces an innovative rebalancing strategy that involves weekly adjustments to accommodate the market’s constant fluctuations. Additionally, to mitigate issues like autocorrelation and heteroskedasticity in financial time series data, this research applies the Newey–West standard error approach, enhancing the robustness of regression analyses. The empirical results highlight the significant predictive power of momentum and value factors in forecasting cryptocurrency returns, underscoring the importance of tailoring conventional investment frameworks to the cryptocurrency context. This study not only investigates the…",
+   "checked": {
+    "at": "2026-12-13T18:07:06+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Bitcoin option pricing with a SETAR-GARCH model",
+   "url": "https://doi.org/10.1080/1351847x.2020.1828962",
+   "publisher": "European Journal of Finance",
+   "authors": [
+    "Tak Kuen Siu",
+    "Robert James Elliott"
+   ],
+   "date": "2020",
+   "cited_by": 50,
+   "excerpt": "This paper aims to study the pricing of Bitcoin options with a view to incorporating both conditional heteroscedasticity and regime switching in Bitcoin returns. Specifically, a nonlinear time series model combining both the self-exciting threshold autoregressive (SETAR) model and the generalized autoregressive conditional heteroscedastic (GARCH) model is adopted for modeling Bitcoin return dynamics. Specifically, the SETAR model is used to model regime switching and the Heston-Nandi GARCH model is adopted to model conditional heteroscedasticity. Both the conditional Esscher transform and the variance-dependent pricing kernel are used to specify pricing kernels. Numerical studies on the Bitcoin option prices using real bitcoins data are presented.",
+   "checked": {
+    "at": "2026-12-13T18:07:05+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Equilibrium Bitcoin Pricing",
+   "url": "https://doi.org/10.1111/jofi.13206",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Bruno Biais",
+    "Christophe Bisière",
+    "Matthieu Bouvard"
+   ],
+   "date": "2023",
+   "cited_by": 319,
+   "excerpt": "We offer a general equilibrium analysis of cryptocurrency pricing. The fundamental value of the cryptocurrency is its stream of net transactional benefits, which depend on its future prices. This implies that, in addition to fundamentals, equilibrium prices reflect sunspots. This in turn implies multiple equilibria and extrinsic volatility, that is, cryptocurrency prices fluctuate even when fundamentals are constant. To match our model to the data, we construct indices measuring the net transactional benefits of Bitcoin. In our calibration, part of the variations in Bitcoin returns reflects changes in net transactional benefits, but a larger share reflects extrinsic volatility.",
+   "checked": {
+    "at": "2026-12-13T18:07:06+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Bitcoin unchained: Determinants of cryptocurrency exchange liquidity",
+   "url": "https://doi.org/10.1016/j.jempfin.2022.08.004",
+   "publisher": "Journal of Empirical Finance",
+   "authors": [
+    "Alexander Brauneis",
+    "Roland Mestel",
+    "Ryan Riordan"
+   ],
+   "date": "2022",
+   "cited_by": 63,
+   "excerpt": "We study bitcoin to US dollar (BTCUSD) liquidity and liquidity determinants using order book data from three large cryptocurrency exchanges. The BTCUSD market is more liquid than US equity markets with bid–ask spreads often below 1 basis point. We find that BTCUSD liquidity is largely explained by same-exchange past liquidity, past cryptocurrency market-wide liquidity and volatility, and fees charged on the blockchain for bitcoin transfers. Surprisingly, we find that BTCUSD liquidity is unrelated to broader financial markets and financial market liquidity.",
+   "checked": {
+    "at": "2026-12-13T18:07:06+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "ref",
+   "title": "Market liquidity",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Market_liquidity",
+   "date": "2026-11-01",
+   "excerpt": "In business, economics or investment, market liquidity is a market's feature whereby an individual or firm can quickly purchase or sell an asset without causing a drastic change in the asset's price. Liquidity involves the trade-off between the price at which an asset can be sold, and how quickly it can be sold. In a liquid market, the trade-off is mild: one can sell quickly without having to accept a significantly lower price. In a relatively illiquid market, an asset must be discounted in order to sell quickly. A liquid asset is an asset which can be converted into cash within a relatively short period of time, or cash itself, which can be considered the most liquid asset because it can be exchanged for goods and services instantly at face value.",
+   "checked": {
+    "at": "2026-12-13T18:07:05+00:00",
+    "status": 200
+   },
+   "n": 17
+  }
+ ],
+ "words": 928,
+ "read_min": 4,
+ "check": {
+  "supported": 19,
+  "partial": 10,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 6
+ },
+ "models": {
+  "gemini-3.6-flash": 4,
+  "gemini-3.5-flash": 2
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
