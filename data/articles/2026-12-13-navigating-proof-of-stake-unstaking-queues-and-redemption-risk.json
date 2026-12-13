@@ -1,0 +1,680 @@
+{
+ "slug": "2026-12-13-navigating-proof-of-stake-unstaking-queues-and-redemption-risk",
+ "date": "2026-12-13",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-13T07:49:14+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "ETH",
+  "BTC"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-12",
+   "close": 47625.38,
+   "chg_1d": 1.41,
+   "chg_1w": 10.55,
+   "chg_1m": -33.35,
+   "chg_1y": -47.24,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-12",
+   "close": 1458.35,
+   "chg_1d": 0.6,
+   "chg_1w": 9.67,
+   "chg_1m": -27.8,
+   "chg_1y": -52.73,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [],
+    [
+     4,
+     7
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [],
+    [
+     11
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     12
+    ],
+    [],
+    [
+     3
+    ],
+    [
+     13
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    12
+   ],
+   [
+    7
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [
+     {
+      "expr": "1495478 ÷ 444182",
+      "result": "3.37",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Navigating Proof of Stake Unstaking Queues and Redemption Risk",
+   "dek": "Learn how to model exit queue bottlenecks, evaluate liquid staking discounts, and hedge spot price exposure during prolonged unstaking delays.",
+   "sections": [
+    {
+     "h": "Ethereum's $2.2B Withdrawal Queue and Current PoS Stress",
+     "t": [
+      "On December 12, 2026, Ethereum closed at $1458.35, reflecting a one-month decline of -27.8%. During the same period, Bitcoin traded near $47,300 after a daily close of 47625.38.",
+      "Data from Ethwatch and validatorqueue.com showed that Ethereum's exit queue expanded by 186% between December 2 and December 12, accumulating 1,495,478 ETH awaiting departure. At an indicative exchange rate of $1,474.20 per ETH, the exit queue represents approximately $2.2 billion in value, with full validator exits accounting for 93.5% of total pending withdrawals.",
+      "In contrast, the validator entry queue contained 444,182 ETH worth approximately $655 million. This imbalance created a queue ratio of 3.37 times more ETH attempting to exit than to enter, leaving departing validators with an estimated wait time of 27 days and one hour compared to seven days and 22 hours for new entrants.",
+      "The rapid backlog build-up saw exit requests rise from 517,717 ETH on December 2 to 823,861 ETH on December 6 before crossing one million ETH. This liquidity lockup coincided with systemic market leverage flushing, as fourth-quarter Bitcoin long liquidations approached $10 billion, driven by $2.12 billion in October, $4.39 billion in November, and $3.46 billion in the first ten days of December."
+     ]
+    },
+    {
+     "h": "Microstructure of Proof-of-Stake Unstaking Queues and Churn Limits",
+     "t": [
+      "Proof-of-stake (PoS) protocols, first introduced in functioning form by Peercoin in 2012, select network validators in proportion to their held cryptocurrency to achieve distributed consensus without heavy computational energy consumption.",
+      "To protect consensus stability and prevent network instability, PoS protocols set epoch rate limits on how many validators can join or exit per day. When sudden market sell-offs prompt widespread unstaking, these fixed protocol rate limits transform immediate withdrawal demands into extended exit queues.",
+      "Ethereum's planned Glamsterdam upgrade aims to increase network exit processing capacity by four times."
+     ]
+    },
+    {
+     "h": "Academic Foundations: Liquidity Mismatch and Redemption Runs",
+     "t": [
+      "Theoretical modeling demonstrates how agents facing random future liquidity needs accumulate capital and liquid assets. Without financial intermediation, unexpected liquidity demands lead to unnecessary capital liquidation.",
+      "Initial price declines can trigger liquidity dry-ups that amplify market shocks, noting that mortgage losses escalated into an $8 trillion destruction of U.S. stock market wealth between October 2007 and October 2008.",
+      "Empirical analysis of crypto-asset valuation risks shows that asset peg stability relies on transaction velocity and market volatility. Under acute stress, such as the 2022 Terra-Luna collapse, partial default probabilities reach an annualized 12 percentage points, while full default risk metrics surge past 200 basis points."
+     ]
+    },
+    {
+     "h": "Quantifying Exit Delay Risk and Liquid Staking Discount Dynamics",
+     "t": [
+      "When validator unstaking queues extend over multiple weeks, liquid staking tokens and locked validator positions trade at a discount relative to immediate spot assets. This price spread reflects the market's requirement for compensation against price volatility during the queue delay.",
+      "Research reveals that when investors hold differing opinions about a stock, asset prices reflect the optimistic view whenever investors with the lowest valuations do not trade.",
+      "To calculate the fair structural discount of a locked validator position, a trader must model the carrying cost of risk over the queue duration. The formula multiplies the estimated exit wait time in days by the annualized cost of capital and borrow rates, establishing the expected price haircut required by secondary market liquidity providers."
+     ]
+    },
+    {
+     "h": "Practical Strategy: Hedging Market Risk During Unstaking Lag",
+     "t": [
+      "First, the trader computes the total dollar value of the locked ETH allocation at the current indicative spot price.",
+      "Subtracting the total hedging cost from the initial spot position value gives the net hedged dollar value preserved across the exit wait period.",
+      "This quantitative process allows the trader to freeze market risk while waiting out the consensus layer queue bottleneck."
+     ]
+    },
+    {
+     "h": "Execution Checklist and Arbitrage Pitfalls in Queue-Locked Assets",
+     "t": [
+      "Arbitrage is defined as exploiting price differences between two or more markets by executing matching trades to capture riskless profit, which drives asset prices toward convergence across venues.",
+      "However, secondary market arbitrage between discounted liquid staking tokens and spot ETH breaks down during extended exit queues. If the protocol redemption channel is blocked by a multi-week queue, arbitrageurs cannot execute immediate redemptions, leaving their capital exposed to discount widening.",
+      "Derivative hedging carries operational risks during volatile market drops. Derivatives data shows elevated institutional shorting, such as CME hedge funds increasing net short exposure by 9,100 BTC alongside $197.2 million in Bitcoin ETF single-day net outflows.",
+      "Furthermore, studies on the European Union's proposed Regulation on Markets in Crypto-Assets note that formalized regulatory legal frameworks will most likely not accelerate the adoption of crypto-assets in the EU financial services sector as intended."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate current protocol exit wait times by dividing total pending exit validator ETH by daily protocol churn capacity.",
+    "Measure secondary market discount spreads on liquid staking tokens against spot ETH before initiating yield arbitrage trades.",
+    "Determine short futures holding costs across the calculated queue wait period to verify hedge viability.",
+    "Maintain collateral buffer ratios on short derivative positions to prevent liquidation from short-term price squeezes.",
+    "Monitor entry-to-exit queue ratios on consensus layer dashboards to anticipate changes in queue duration."
+   ],
+   "mistakes": [
+    "Assuming secondary liquid staking token discounts will rapidly converge to parity without checking the validator exit queue length.",
+    "Failing to include derivative funding rates and borrow costs when holding multi-week short hedges during unstaking delays.",
+    "Using queue-locked collateral inside decentralized finance lending pools where price drops force liquidation before exits finalize.",
+    "Ignoring validator entry queue metrics, which indicate whether incoming staking deposits can offset exit delays."
+   ],
+   "terms": [
+    [
+     "Proof-of-Stake",
+     "A blockchain consensus mechanism where validators are selected in proportion to their asset holdings rather than computational power."
+    ],
+    [
+     "Arbitrage",
+     "The practice of taking advantage of price differences in two or more markets by executing matching trades to profit from convergence."
+    ],
+    [
+     "Financial Intermediary",
+     "An economic entity that buys from suppliers for resale to buyers or facilitates market microstructure exchange."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "مدیریت صف‌های خروج در اثبات سهام و ریسک بازخرید",
+   "dek": "آموزش مدل‌سازی گلودگاه‌های صف خروج، ارزیابی دیسکانت توکن‌های لیکویید استکینگ و پوشش ریسک (Hedge) پوزیشن‌های اسپات در طول دوره‌های طولانی تاخیر در برداشت.",
+   "sections": [
+    {
+     "h": "صف برداشت ۲.۲ میلیارد دلاری اتریوم و فشار کنونی بر شبکه اثبات سهام",
+     "t": [
+      "در ۱۲ دسامبر ۲۰۲۶، قیمت اتریوم در ۱۴۵۸.۳۵ دلار بسته شد که نشان‌دهنده افت ماهانه ۲۷.۸-% بود. در همان دوره، بیت‌کوین پس از ثبت قیمت پایانی ۴۷۶۲۵.۳۸ دلار در بازه روزانه، در نزدیکی ۴۷,۳۰۰ دلار معامله شد.",
+      "داده‌های Ethwatch و validatorqueue.com نشان داد که صف خروج اتریوم بین ۲ دسامبر تا ۱۲ دسامبر ۱۸۶% رشد داشته و ۱,۴۹۵,۴۷۸ ETH در انتظار خروج انباشته شده است. با نرخ برابری شاخص ۱,۴۷۴.۲۰ دلار به ازای هر ETH، ارزش این صف خروج تقریباً ۲.۲ میلیارد دلار است که خروج کامل ولیدیتورها ۹۳.۵% از کل برداشت‌های معوق را تشکیل می‌دهد.",
+      "در مقابل، صف ورود ولیدیتورها شامل ۴۴۴,۱۸۲ ETH به ارزش تقریبی ۶۵۵ میلیون دلار بود. این عدم تعادل، نسبت صف ۳.۳۷ برابری ETHهای در حال خروج نسبت به ورود ایجاد کرد و زمان انتظار تقریبی برای ولیدیتورهای در حال خروج را به ۲۷ روز و یک ساعت رساند؛ در حالی که این زمان برای ورودی‌های جدید هفت روز و ۲۲ ساعت بود.",
+      "این انباشت سریع درخواست‌ها باعث شد تقاضای خروج از ۵۱۷,۷۱۷ ETH در ۲ دسامبر به ۸۲۳,۸۶۱ ETH در ۶ دسامبر رسیده و سپس از مرز یک میلیون ETH عبور کند. این قفل شدگی نقدینگی هم‌زمان شد با لیکوئید شدن اهرم‌های سیستماتیک بازار، به طوری که حجم لیکوئیدیشن پوزیشن‌های لانگ بیت‌کوین در سه‌ماهه چهارم به ۱۰ میلیارد دلار نزدیک شد؛ رقمی که شامل ۲.۱۲ میلیارد دلار در اکتبر، ۴.۳۹ میلیارد دلار در نوامبر و ۳.۴۶ میلیارد دلار در ۱۰ روز اول دسامبر بود."
+     ]
+    },
+    {
+     "h": "میکروساختار صف‌های خروج استکینگ در اثبات سهام و محدودیت‌های چِرن (Churn)",
+     "t": [
+      "پروتکل‌های اثبات سهام (PoS) که اولین بار در سال ۲۰۱۲ به شکل کاربردی توسط Peercoin معرفی شدند، ولیدیتورهای شبکه را متناسب با میزان رمزارزهای تحت مالکیتشان انتخاب می‌کنند تا بدون مصرف بالای انرژی محاسباتی به اجماع توزیع‌شده دست یابند.",
+      "برای حفظ ثبات اجماع و جلوگیری از ناپایداری شبکه، پروتکل‌های PoS محدودیت‌های نرخی (Rate Limits) در هر اپوک (Epoch) برای تعداد ولیدیتورهایی که می‌توانند روزانه وارد یا خارج شوند اعمال می‌کنند. زمانی که فروش‌های ناگهانی در بازار باعث لغو استکینگ همگانی می‌شود، این محدودیت‌های ثابت پروتکل، تقاضای فوری برای برداشت را به صف‌های خروج طولانی‌مدت تبدیل می‌کنند.",
+      "ارتقای برنامه‌ریزی‌شده Glamsterdam در اتریوم با هدف افزایش چهاربرابری ظرفیت پردازش خروج از شبکه طراحی شده است."
+     ]
+    },
+    {
+     "h": "مبانی آکادمیک: عدم تطابق نقدینگی و هجوم برای بازخرید",
+     "t": [
+      "مدل‌سازی‌های تئوریک نشان می‌دهند که چگونه فعالان بازار در مواجهه با نیازهای غیرمنتظره نقدینگی در آینده، اقدام به انباشت سرمایه و دارایی‌های نقد می‌کنند. بدون واسطه‌گری مالی، نیازهای غیرمنتظره به نقدینگی منجر به نقدسازی غیرضروری سرمایه‌ها می‌شود.",
+      "کاهش اولیه قیمت‌ها می‌تواند باعث خشکی نقدینگی شود که شوک‌های بازار را تشدید می‌کند؛ همان‌طور که خسارات ناشی از وام‌های رهنی بین اکتبر ۲۰۰۷ تا اکتبر ۲۰۰۸ منجر به نابودی ۸ تریلیون دلار از ثروت بازار سهام ایالات متحده شد.",
+      "تحلیل‌های تجربی ریسک ارزش‌گذاری کریپتو‌دارایی‌ها نشان می‌دهد که ثبات پگ (Peg) دارایی‌ها به سرعت گردش تراکنش‌ها و نوسانات بازار بستگی دارد. تحت فشارهای شدید، مانند فروپاشی Terra-Luna در سال ۲۰۲۲، احتمال نکول جزیی به ۱۲ واحد درصد سالانه می‌رسد، در حالی که سنجه‌های ریسک نکول کامل از ۲۰۰ نقطه پایه عبور می‌کنند."
+     ]
+    },
+    {
+     "h": "کمی‌سازی ریسک تاخیر خروج و دینامیک دیسکانت در لیکویید استکینگ",
+     "t": [
+      "هنگامی که صف‌های خروج ولیدیتورها به چند هفته افزایش می‌یابد، توکن‌های لیکویید استکینگ و پوزیشن‌های قفل‌شده ولیدیتورها با دیسکانت (تخفیف) نسبت به دارایی‌های اسپات فوری معامله می‌شوند. این اسپرد قیمتی نشان‌دهنده مطالبه بازار برای جبران ریسک نوسانات قیمت در طول دوره تاخیر صف است.",
+      "تحقیقات نشان می‌دهد هنگامی که سرمایه‌گذاران نظرات متفاوتی درباره یک سهم دارند، قیمت دارایی‌ها دیدگاه خوش‌بینانه را منعکس می‌کند، مشروط بر اینکه سرمایه‌گذاران با پایین‌ترین ارزش‌گذاری‌ها وارد معامله نشوند.",
+      "برای محاسبه دیسکانت ساختاری منصفانه در یک پوزیشن قفل‌شده ولیدیتور، معامله‌گر باید هزینه نگهداری (Carrying Cost) ریسک را در طول مدت زمان صف مدل‌سازی کند. فرمول مورد استفاده، زمان انتظار تخمینی خروج (به روز) را در مجموع هزینه سالانه سرمایه و نرخ‌های استقراض ضرب می‌کند و بدین ترتیب کاهش قیمت انتظاری (Haircut) مورد نیاز تامین‌کنندگان نقدینگی بازار ثانویه را تعیین می‌نماید."
+     ]
+    },
+    {
+     "h": "استراتژی عملی: پوشش ریسک (Hedging) بازار در طول تاخیر خروج",
+     "t": [
+      "نخست، معامله‌گر ارزش دلاری کل ETHهای قفل‌شده را بر اساس قیمت اسپات شاخص فعلی محاسبه می‌کند.",
+      "با کسر کل هزینه پوشش ریسک از ارزش اولیه پوزیشن اسپات، ارزش دلاری خالصِ حفظ‌شده در طول دوره انتظار خروج به دست می‌آید.",
+      "این فرآیند کمی به معامله‌گر اجازه می‌دهد تا ریسک بازار را در زمان انتظار برای رفع گلوگاه صف در لایه اجماع، تثبیت (Freeze) کند."
+     ]
+    },
+    {
+     "h": "چک‌لیست اجرایی و دام‌های آربیتراژ در دارایی‌های قفل‌شده در صف",
+     "t": [
+      "آربیتراژ به عنوان بهره‌برداری از اختلاف قیمت بین دو یا چند بازار از طریق اجرای معاملات هم‌زمان برای کسب سود بدون ریسک تعریف می‌شود که در نهایت قیمت دارایی‌ها را در بازارهای مختلف به سمت همگرایی سوق می‌دهد.",
+      "با این حال، آربیتراژ در بازار ثانویه بین توکن‌های دیسکانت‌خورده لیکویید استکینگ و ETH اسپات در طول صف‌های خروج طولانی‌مدت از کار می‌افتد. اگر کانال بازخرید پروتکل توسط یک صف چند هفته‌ای مسدود شود، آربیتراژژورها نمی‌توانند بازخرید فوری را انجام دهند و سرمایه آن‌ها در معرض خطر عمیق‌تر شدن دیسکانت قرار می‌گیرد.",
+      "پوشش ریسک با مشتقات (Derivatives) در هنگام ریزش‌های شدید و نوسانی بازار شامل ریسک‌های عملیاتی است. داده‌های مشتقات نشان‌دهنده پوزیشن‌های شورت سنگین نهادی است؛ مانند صندوق‌های پوشش ریسک CME که پوزیشن شورت خالص خود را ۹,۱۰۰ BTC افزایش دادند همراه با ۱۹۷.۲ میلیون دلار خروج خالص روزانه از ETFهای اسپات بیت‌کوین.",
+      "علاوه بر این، مطالعات انجام شده روی مقررات پیشنهادی اتحادیه اروپا در مورد بازارهای کریپتودارایی‌ها (MiCA) نشان می‌دهد که چارچوب‌های قانونی و رسمی فرآیند پذیرش کریپتودارایی‌ها را در بخش خدمات مالی اتحادیه اروپا آن‌طور که انتظار می‌رفت شتاب نخواهند بخشید."
+     ]
+    }
+   ],
+   "checklist": [
+    "زمان انتظار فعلی برای خروج از پروتکل را با تقسیم کل ETHهای ولیدیتورهای در صف خروج بر ظرفیت چِرن (Churn) روزانه پروتکل محاسبه کنید.",
+    "پیش از ورود به معاملات آربیتراژ سود (Yield)، اسپرد دیسکانت توکن‌های لیکویید استکینگ در بازار ثانویه را نسبت به ETH اسپات اندازه‌گیری کنید.",
+    "هزینه‌های نگهداری پوزیشن‌های شورت فیوچرز را در طول دوره انتظار محاسبه‌شده در صف تعیین کنید تا از اقتصادی بودن پوشش ریسک مطمئن شوید.",
+    "نسبت مارجین وثیقه را در پوزیشن‌های شورت مشتقات حفظ کنید تا از لیکوئید شدن ناشئ از شورت اسکویزهای (Short Squeeze) کوتاه‌مدت جلوگیری شود.",
+    "نسبت صف‌های ورود به خروج را در داشبوردهای لایه اجماع زیر نظر داشته باشید تا تغییرات در طول زمان صف را پیش‌بینی کنید."
+   ],
+   "mistakes": [
+    "فرض اینکه دیسکانت توکن‌های لیکویید استکینگ ثانویه به سرعت و بدون بررسی طول صف خروج ولیدیتورها به برابری (Parity) می‌رسد.",
+    "عدم محاسبه نرخ‌های فاندینگ فیوچرز و هزینه‌های استقراض هنگام نگهداری پوزیشن‌های پوشش ریسک شورت چند هفته‌ای در طول تاخیرهای خروج.",
+    "استفاده از وثیقه‌های قفل‌شده در صف داخل استخرهای وام‌دهی دیفای (DeFi)، جایی که افت قیمت باعث لیکوئید شدن اجباری قبل از نهایی شدن خروج می‌شود.",
+    "بی‌توجهی به سنجه‌های صف ورود ولیدیتورها که نشان می‌دهد آیا سپرده‌های استکینگ جدید می‌توانند تاخیرهای خروج را جبران کنند یا خیر."
+   ],
+   "terms": [
+    [
+     "Proof-of-Stake",
+     "سازوکار اجماع در بلاکچین که در آن ولیدیتورها متناسب با میزان دارایی‌هایشان به جای قدرت محاسباتی انتخاب می‌شوند."
+    ],
+    [
+     "Arbitrage",
+     "اقدام به استفاده از اختلاف قیمت در دو یا چند بازار از طریق اجرای معاملات هم‌زمان برای کسب سود از همگرایی قیمت‌ها."
+    ],
+    [
+     "Financial Intermediary",
+     "یک نهاد اقتصادی که برای فروش مجدد به خریداران، از تامین‌کنندگان خرید می‌کند یا مبادلات میکروساختاری بازار را تسهیل می‌نماید."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێنوێنیی تێپەڕاندنی ڕێڕەوی چاوەڕوانیی دەرهێنانی Proof of Stake و مەترسییەکانی کڕینەوە (Redemption Risk)",
+   "dek": "فێر ببە چۆن مۆدێلی ئاستەنگەکانی ڕێڕەوی چاوەڕوانیی چوونەدەرەوە دەکەیت، هەڵسەنگاندن بۆ دابەزینی نرخی داهاتی ستاککردنی شل (Liquid Staking Discounts) دەکەیت، و ڕیسکی شوێنکەوتنی نرخی سپۆت لە کاتی دواکەوتنی درێژخایەنی دەرهێنانی ستاککردندا هێج (Hedge) دەکەیت.",
+   "sections": [
+    {
+     "h": "ڕێڕەوی چاوەڕوانیی کشاندنەوەی 2.2 ملیار دۆلاریی Ethereum و پەستانی ئێستای PoS",
+     "t": [
+      "لە 12ی کانوونی یەکەمی 2026، Ethereum لە نرخی $1458.35 داخرایەوە، کە دابەزینی یەک مانگی -27.8% پێشاندەدات. لە هەمان ماوەدا، Bitcoin دوای داخرانەوەی ڕۆژانەی 47625.38 لە نزیک $47,300 بازرگانیی پێوە کرا.",
+      "زانیارییەکانی Ethwatch و validatorqueue.com پێشانی دەدەن کە ڕێڕەوی چاوەڕوانیی چوونەدەرەوەی Ethereum بە ڕێژەی 186% لە نێوان 2ی کانوونی یەکەم و 12ی کانوونی یەکەم فراوان بووە، و 1,495,478 ETHی کە چاوەڕێی چوونەدەرەوەن کۆبووەتەوە. لە نرخی گۆڕینەوەی کاتیی $1,474.20 بۆ هەر ETHێک، ڕێڕەوی چاوەڕوانیی چوونەدەرەوە نوێنەرایەتی نزیکەی 2.2 ملیار دۆلار لە بەها دەکات، کە چوونەدەرەوەی تەواوی ڤالیدیتەرەکان 93.5%ی کۆی کشاندنەوە هەڵپەسێردراوەکان پێکدەهێنێت.",
+      "لە بەرامبەردا، ڕێڕەوی چاوەڕوانیی چوونهێنانی ڤالیدیتەرەکان 444,182 ETHی تێدا بوو بە بەهای نزیکەی $655 ملیۆن. ئەم ناهاوسەنگییە نیسبەتی ڕێڕەوی چاوەڕوانیی 3.37 بەرامبەری دروستکرد، بە جۆرێک ڕێژەی ئەو ETHەی هەوڵی چوونەدەرەوە دەدات زۆرتر بوو لەوانەی دێنە ژوورەوە، ئەمەش وایکرد ڤالیدیتەرە دەرچووەکان کاتی چاوەڕوانیی خەمڵێندراویان 27 ڕۆژ و یەک کاتژمێر بێت لە بەرامبەر حەوت ڕۆژ و 22 کاتژمێر بۆ بەشداربووە نوێیەکان.",
+      "کۆبوونەوەی خێرای کارهێنانی ئەنجامنەدراو (Backlog) بینی کە داواکارییەکانی چوونەدەرەوە لە 517,717 ETH لە 2ی کانوونی یەکەمەوە زیادی کرد بۆ 823,861 ETH لە 6ی کانوونی یەکەم پێش ئەوەی یەک ملیۆن ETH تێپەڕێنێت. ئەم بلۆکبوونی نەقدینەیە هاوکات بوو لەگەڵ شۆردنی لێڤرەیجی سیستەمیی بازاڕ، چونکە لیکویدەیشنەکانی مۆڵەتی درێژخایەنی (Long Liquidations) Bitcoinی چارەکی چوارەم گەیشتە نزیکەی $10 ملیار، کە بەهۆی $2.12 ملیار لە تشرینی یەکەم، $4.39 ملیار لە تشرینی دووەم، و $3.46 ملیار لە دە ڕۆژی یەکەمی کانوونی یەکەمەوە بوو."
+     ]
+    },
+    {
+     "h": "مایکرۆستڕەکچەری ڕێڕەوی چاوەڕوانیی دەرهێنانی Proof-of-Stake و سنوورەکانی دەرچوون و چوونەژوورەوە (Churn Limits)",
+     "t": [
+      "پڕۆتۆکۆڵەکانی Proof-of-stake (PoS)، کە بۆ یەکەمجار لە ڕووی کارکردنەوە لەلایەن Peercoin لە ساڵی 2012 ناسێنران، ڤالیدیتەرەکانی تۆڕەکە بەپێی ئاستی کریپتۆکەرێنسییە هەڵگیراوەکەیان هەڵدەبژێرن بۆ بەدەستهێنانی ڕێککەوتنی گشتیی دابەشکراو (Distributed Consensus) بەبێ مەسرەفی وزەی زۆری کۆمپیوتەری.",
+      "بۆ پاراستنی سەقامگیریی ڕێککەوتنی گشتی (Consensus) و ڕێگریکردن لە ناڕێکیی تۆڕەکە، پڕۆتۆکۆڵەکانی PoS سنوورداریی ڕێژەی ئیپۆک (Epoch Rate Limits) دادەنێن لەسەر ئەوەی چەند ڤالیدیتەر دەتوانن لە ڕۆژێکدا بچنە ژوورەوە یاخود بچنە دەرەوە. کاتێک فڕۆشتنەوەی کتوپڕی بازاڕ دەبێتە هۆی دەرهێنانی بەرفراوانی ستاککردن، ئەم سنووردارکردنە نەگۆڕانەی پڕۆتۆکۆڵ داواکارییە خێراکانی کشاندنەوە دەکەنە ڕێڕەوی چاوەڕوانیی درێژخایەن.",
+      "نۆژەنکردنەوەی پلان بۆ داڕێژراوی Glamsterdamی Ethereum ئامانجی ئەوەیە توانای ڕاییکردنی چوونەدەرەوەی تۆڕەکە بە بڕی چوار بەرامبەر زیاد بکات."
+     ]
+    },
+    {
+     "h": "بناغە ئەکادیمییەکان: ناهاوسەنگیی نەقدینەیی و ڕاکردن بەرەو کڕینەوە (Redemption Runs)",
+     "t": [
+      "مۆدێلسازیی تیۆری پێشان دەدات چۆن ئەو لایەنانەی ڕووبەڕووی پێداویستیی نەقدینەیی سەربەخۆی داهاتوو دەبنەوە سەرمايە و سەرمایەی نەقد کۆدەکەنەوە. بەبێ ناوەندگیریی دارایی، پێداویستییە نەقدینەییە چاوەڕواننەکراوەکان دەبنە هۆی لیکویدکردنی ناپێویستی سەرمایە.",
+      "دابەزینی سەرەتایی نرخەکان دەکرێت بێتە هۆی وشکبوونی نەقدینەیی کە شۆکەکانی بازاڕ گەورەتر دەکات، بە ئاماژەدان بەوەی لەدەستدانی ڕەهنەکان (Mortgage Losses) لە نێوان تشرینی یەکەمی 2007 و تشرینی یەکەمی 2008دا بووە هۆی لەناوچوونی $8 تریلیۆن لە سەروەتی بازاڕی پشکەکانی ئەمریکا.",
+      "شیکاریی کرداریی ڕیسکەکانی بەهاداریی داراییەکانی کریپتۆ سەلماندوویەتی کە سەقامگیریی جێگیربوونی نرخ (Asset Peg Stability) بەستراوەتەوە بە خێرایی مامەڵەکردن (Transaction Velocity) و دەستاودەستکردنی بازاڕ (Volatility). لە ژێر پەستانی تونددا، وەک داڕمانی 2022ی Terra-Luna، ئەگەری نادانی بەشەکی (Partial Default Probabilities) دەگاتە 12 خاڵی سەدیی ساڵانە، لە کاتێکدا پێوەرەکانی ڕیسکی نادانی تەواوەتی 200 Basis Points تێپەڕێنن."
+     ]
+    },
+    {
+     "h": "دیاریکردنی ڕیسکی دواکەوتنی چوونەدەرەوە و دینامیکی دابەزینی نرخی داهاتی ستاککردنی شل (Liquid Staking Discount)",
+     "t": [
+      "کاتێک ڕێڕەوی چاوەڕوانیی دەرهێنانی ڤالیدیتەر بۆ چەندین هەفتە درێژ دەبێتەوە، تۆکنەکانی ستاککردنی شل (Liquid Staking Tokens) و پۆزیشنە قفڵکراوەکانی ڤالیدیتەر بە دابەزینی نرخ (Discount) بەراورد بە داراییەکانی سپۆتی خێرا بازرگانییان پێوە دەکرێت. ئەم جیاوازییە لە نرخدا (Price Spread) ڕەنگدانەوەی داواکاریی بازاڕە بۆ قەرەبووکردنەوە لە بەرامبەر دەستاودەستکردنی نرخ لە کاتی دواکەوتنی ڕێڕەوی چاوەڕوانیدا.",
+      "توێژینەوەکان دەریدەخەن کاتێک وەبەرهێنەران ڕای جیاوازیان لەسەر پشکێک هەیە، نرخی داراییەکان ڕەنگدانەوەی تێڕوانینی گەشبینانەن کاتێک ئەو وەبەرهێنەرانەی نزمترین بەهادارییان هەیە مامەڵە ناکەن.",
+      "بۆ هەژمارکردنی دابەزینی سەختی پێکهاتەیی پۆزیشنێکی قفڵکراوی ڤالیدیتەر، بازرگان دەبێت مۆدێلی تێچووی ڕاگرتنی ڕیسک (Carrying Cost of Risk) لە تەواوی ماوەی ڕێڕەوی چاوەڕوانیدا بکات. هاوکێشەکە کاتی چاوەڕوانیی خەمڵێندراوی چوونەدەرەوە بە ڕۆژ لێکدانی تێچووی ساڵانەی سەرمایە و ڕێژەی قەرزکردن دەکات، بەمەش کەمکردنەوەی نرخی چاوەڕوانکراو دیاری دەکات کە لەلایەن دابینکەرانی نەقدینەیی بازاڕی دووەمەوە داوا دەکرێت."
+     ]
+    },
+    {
+     "h": "ستراتیژیی کرداری: هێجکردنی (Hedging) ڕیسکی بازاڕ لە کاتی هێواشیی دەرهێنانی ستاککردندا",
+     "t": [
+      "یەکەم، بازرگانەکە کۆی بەهای دۆلاریی تەرخانکراوی ETHی قفڵکراو لەسەر نرخی کاتیی سپۆتی ئێستا هەژمار دەکات.",
+      "دەرکردنی کۆی تێچووی هێجکردن لە بەهای پۆزیشنی سپۆتی سەرەتایی، بەهای دۆلاریی خاوێنی هێجکراو دەبەخشێت کە لە درێژایی ماوەی چاوەڕوانیی چوونەدەرەوەدا پارێزراوە.",
+      "ئەم پڕۆسە چەندایەتییە ڕێگە بە بازرگان دەدات ڕیسکی بازاڕ ڕابگرێت لە کاتی چاوەڕوانیکردن لە ئاستەنگی ڕێڕەوی چاوەڕوانیی ئاستی ڕێککەوتنی گشتیدا (Consensus Layer)."
+     ]
+    },
+    {
+     "h": "چێکلیستی جێبەجێکردن و تەڵەکانی ئاربیتراژ لە داراییە قفڵکراوەکانی ڕێڕەوی چاوەڕوانیدا",
+     "t": [
+      "ئاربیتراژ (Arbitrage) پێناسە دەکرێت بە کەڵکوەرگرتن لە جیاوازیی نرخ لە نێوان دوو بازاڕ یان زیاتر بە جێبەجێکردنی مامەڵەی هاوتا بۆ بەدەستهێنانی قازانجی بێ ڕیسک، کە دەبێتە هۆی لێک نزیکبوونەوەی نرخی داراییەکان لە سەرانسەری پلاتفۆڕمەکاندا.",
+      "بەهەرحاڵ، ئاربیتراژی بازاڕی دووەم لە نێوان تۆکنەکانی ستاککردنی شلی کەمکراوە و ETHی سپۆت لە کاتی ڕێڕەوی چاوەڕوانیی درێژخایەندا تێکدەچێت. ئەگەر کەناڵی کڕینەوەی پڕۆتۆکۆڵ (Redemption Channel) بەهۆی ڕێڕەوێکی چەند هەفتەیییەوە بلۆک بێت، ئاربیتراژکاران ناتوانن کڕینەوەی خێرا جێبەجێ بکەن، ئەمەش سەرمایەکەیان ڕووبەڕووی دابەزینی زیاتری نرخ دەکاتەوە.",
+      "هێجکردنی داڕێژراوەکان (Derivative Hedging) ڕیسکی کارگێڕیی لەگەڵدایە لە کاتی دابەزینی دەستاودەستکاریی بازاڕدا. زانیارییەکانی داڕێژراوەکان پێشانی دەدەن کە شۆرتکردنی دامەزراوەیی زیاتر بووە، وەک زیادکردنی پۆزیشنی شۆرتی خاوێنی سندوقەکانی هێجی CME بە بڕی 9,100 BTC لەگەڵ $197.2 ملیۆن چوونه‌ده‌ره‌وه‌ی خاوێنی یەک ڕۆژە لە Bitcoin ETF.",
+      "لەگەڵ ئەوەشدا، توێژینەوەکان لەسەر پێشنیازی ڕێکخستنی بازاڕەکانی کریپتۆ-داراییەکانی یەکێتیی ئەوروپا (MiCA) ئاماژە بەوە دەکەن کە چوارچێوە یاساییە ڕێکخراوەکان بە ئەگەری زۆرەوە خێرا ناکەن لە گرتنەبەری داراییەکانی کریپتۆ لە کەرتی خزمەتگوزارییە داراییەکانی یەکێتیی ئەوروپادا وەک ئەوەی مەبەست بوو."
+     ]
+    }
+   ],
+   "checklist": [
+    "کاتی چاوەڕوانیی چوونەدەرەوەی پڕۆتۆکۆڵی ئێستا هەژمار بکە بە دابەشکردنی کۆی ETHی ڤالیدیتەرە چاوەڕوانکراوەکان بۆ چوونەدەرەوە بەسەر توانای ڕۆژانەی چوونەدەرەوە و چوونەژوورەوەی پڕۆتۆکۆڵ (Churn Capacity).",
+    "جیاوازیی دابەزینی نرخی بازاڕی دووەم لەسەر تۆکنەکانی ستاککردنی شل بەرامبەر ETHی سپۆت پێوەر بکە پێش دەستپێکردنی مامەڵەکانی ئاربیتراژی داهات (Yield Arbitrage).",
+    "تێچووی ڕاگرتنی داهاتووی شۆرت (Short Futures Holding Costs) لە درێژایی ماوەی چاوەڕوانیی دیاریکراودا بەراورد بکە بۆ پشتڕاستکردنەوەی توانای هێجکردن.",
+    "ڕێژەی یەدەگی بارمتە (Collateral Buffer Ratios) لەسەر پۆزیشنەکانی داڕێژراوەی شۆرت بپارێزە بۆ ڕێگریکردن لە لیکویدبوون بەهۆی گوشاری نرخی کورتخایەن (Short-Term Price Squeezes).",
+    "چاودێریی نیسبەتی ڕێڕەوی چوونهێنان بۆ چوونەدەرەوە بکە لەسەر داشبۆردەکانی ئاستی ڕێککەوتنی گشتی (Consensus Layer) بۆ پێشبینیکردنی گۆڕانکاری لە ماوەی ڕێڕەوی چاوەڕوانیدا."
+   ],
+   "mistakes": [
+    "داهێنانی ئەو گریمانەیەی کە دابەزینی نرخی تۆکنی ستاککردنی شلی دووەم بە خێرایی لەگەڵ یەکسانبووندا ڕێکدەكەوێت بەبێ پشکنینی درێژیی ڕێڕەوی چاوەڕوانیی چوونەدەرەوەی ڤالیدیتەر.",
+    "فەرامۆشکردنی لەبەرچاوگرتنی ڕێژەی فەندیگی داڕێژراوەکان (Derivative Funding Rates) و تێچووی قەرزکردن لە کاتی ڕاگرتنی هێجەکانی شۆرتی چەند هەفتەیی لە کاتی دواکەوتنی دەرهێنانی ستاککردندا.",
+    "بەکارهێنانی بارمتەی قفڵکراوی ڕێڕەوی چاوەڕوانی لە ناو سندوقەکانی قەرزدانی دارایی ناپێگەیشتوودا (DeFi Lending Pools) کە تێیدا دابەزینی نرخ دەبێتە هۆی لیکویدکردنی زۆرەملێ پێش ئەوەی چوونەدەرەوەکان کۆتاییان بێت.",
+    "پشتگوێخستنی پێوەرەکانی ڕێڕەوی چاوەڕوانیی چوونهێنانی ڤالیدیتەر، کە دیاری دەکەن ئایا سپۆڕتەکانی ستاککردنی هاتوو دەتوانن بەرامبەر دواکەوتنی چوونەدەرەوەکان بوەستنەوە."
+   ],
+   "terms": [
+    [
+     "Proof-of-Stake",
+     "میکانیزمێکی ڕێککەوتنی گشتیی بەڵۆکچێنە کە تێیدا ڤالیدیتەرەکان بەپێی ڕێژەی هەڵگرتنی داراییەکانیان هەڵدەبژێردرێن نەک توانای کۆمپیوتەری."
+    ],
+    [
+     "Arbitrage",
+     "کرداری کەڵکوەرگرتن لە جیاوازیی نرخ لە دوو بازاڕ یان زیاتردا بە جێبەجێکردنی مامەڵەی هاوتا بۆ قازانجکردن لە لێک نزیکبوونەوەی نرخەکان."
+    ],
+    [
+     "Financial Intermediary",
+     "دامەزراوەیەکی ئابوورییە کە لە دابینکەران دەکڕێتەوە بۆ دووبارە فڕۆشتنەوە بە کڕیاران یان ئاسانکاری بۆ ئاڵوگۆڕی مایکرۆستڕەکچەری بازاڕ دەکات."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-12",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 47625.38 on 2026-12-12; change over 1 day: 1.41%; change over 1 week: 10.55%; change over 1 month: -33.35%; change over 1 year: -47.24%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T07:47:22+00:00",
+    "status": 202
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-12",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1458.35 on 2026-12-12; change over 1 day: 0.6%; change over 1 week: 9.67%; change over 1 month: -27.8%; change over 1 year: -52.73%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T07:47:22+00:00",
+    "status": 202
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin ETFs Shed $197 Million, Hedge Funds Add Shorts Again",
+   "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-etf-cme-short-unwind/",
+   "publisher": "NewsBTC",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by NewsBTC on 2026-12-13T03:42: Bitcoin ETFs Shed $197 Million, Hedge Funds Add Shorts Again. The article's own text: Bitcoin ETFs lost $197.2 million on Friday, while CME hedge funds added 9,100 BTC in net short exposure. What does this mean for Bitcoin's recovery? Strict editorial policy that focuses on accuracy, relevance, and impartiality Created by industry experts and meticulously reviewed The highest standards in reporting and publishing How Our News is Made Strict editorial policy that focuses on accuracy, relevance, and impartiality Morbi pretium leo et nisl aliquam mollis. Quisque arcu lorem, ultricies quis pellentesque nec, ullamcorper eu odio. Bitcoin ETFs ended the US trading week with $197.2 million in net outflows, just days after buyers returned to the funds. Hedge funds, meanwhile, have increased their net short position in CME Bitcoin futures after net short exposure had fallen sharply from its earlier highs. The two moves complicate the recovery that began earlier in the week, when Bitcoin ETF inflows briefly offered some relief after heavy withdrawals. A comparison of ETF flows and CME positions shows how far the hedge fund short position has fallen from its earlier peaks. The accompanying charts put Bitcoin near $47,300. There is a reason to pay attention when hedge funds close their shorts during a Bitcoin sell off. Some of them may be selling Bitcoin exposure at the same time. That would make the decline in short positions a sign of money leaving a trade rather than a…",
+   "checked": {
+    "at": "2026-12-13T07:47:22+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Ethereum’s $2.2B Staking Exodus Leaves Validators Waiting 27 Days",
+   "url": "https://news.bitcoin.com/featured/ethereums-2-2b-staking-exodus-leaves-validators-waiting-27-days/",
+   "publisher": "Bitcoin.com News",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by Bitcoin.com News on 2026-12-13T04:45: Ethereum’s $2.2B Staking Exodus Leaves Validators Waiting 27 Days. The article's own text: Ethereum’s staking exit queue approaches 1.5 million ETH worth $2.2 billion as validator withdrawal requests climb 186% in just 10 days. Key Takeaways Ethereum’s staking exit queue expanded 186% between Dec. 2 and Dec. 12, according to Ethwatch. Full validator exits account for 93.5% of the ETH awaiting withdrawal, eclipsing partial requests. Ethereum’s planned Glamsterdam upgrade could quadruple the network’s exit processing capacity. Ethereum’s Validator Exit Queue Nearly Triples in 10 Days According to validatorqueue.com metrics recorded Saturday, 1,495,478 ETH is awaiting departure from Ethereum’s proof-of-stake (PoS) system, compared with 444,182 ETH queued for entry. At an indicative exchange rate of $1,474.20 per ETH, the respective queues represent approximately $2.2 billion and $655 million. The disparity has left prospective entrants facing an estimated wait of seven days and 22 hours, while departing validators must contend with a 27-day and one-hour backlog. The imbalance translates into approximately 3.37 times as much ether awaiting departure as entry. Historical figures compiled by Ethwatch , a platform drawing data from Ethereum’s consensus layer, illustrate how swiftly the withdrawal backlog materialized. On Dec. 2, the exit queue contained 517,717 ETH, climbing to 823,861 ETH by Dec. 6 before crossing the million-ether threshold. By Friday, Dec. 11, the…",
+   "checked": {
+    "at": "2026-12-13T07:47:22+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin Long Liquidations Near $10 Billion. How Much Worse Can It Get?",
+   "url": "https://bitcoinist.com/bitcoin-long-liquidations-q4-2026/",
+   "publisher": "Bitcoinist",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by Bitcoinist on 2026-12-13T03:58: Bitcoin Long Liquidations Near $10 Billion. How Much Worse Can It Get?. The article's own text: Bitcoin long liquidations approached $10 billion in Q4 2026, putting traders near a historic record. Could rising futures exposure trigger another sell off? The crypto liquidation wave that hit exchanges at the start of December was only part of the problem. Traders had already been losing leveraged positions throughout October and November. What makes this quarter so worrying is how quickly the damage has built up, even though the market has had chances to recover between sell offs. The size of the liquidation total alone is a poor way to judge whether the worst is over. The numbers tell us how much exposure exchanges have closed. They do not tell us how much risk traders have taken on again since those closures. The December 10 tally puts the current quarter at more than three times the $3.09 billion reported for July through September. The previous record in that series was $12.66 billion in the final quarter of 2025. If the latest estimate is accurate, the current quarter ranks second in the dataset, which starts in 2020. October accounted for $2.12 billion of long liquidations, followed by $4.39 billion in November and another $3.46 billion in the first ten days of December. On those reported numbers, December had already exceeded the entire third quarter by about 12%. The quarter was also only $2.69 billion short of last year’s record. That gap is worth putting into…",
+   "checked": {
+    "at": "2026-12-13T07:47:22+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "Proof of stake",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Proof_of_stake",
+   "date": "2026-09-05",
+   "excerpt": "Proof-of-stake (PoS) protocols are a class of consensus mechanisms for blockchains that work by selecting validators in proportion to their quantity of holdings in the associated cryptocurrency. This is done to avoid the computational cost of proof-of-work (PoW) schemes. The first functioning use of PoS for cryptocurrency was Peercoin in 2012, although its scheme, on the surface, still resembled a PoW.",
+   "checked": {
+    "at": "2026-12-13T07:47:22+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Market Microstructure and Intermediation",
+   "url": "https://doi.org/10.1257/jep.10.3.135",
+   "publisher": "The Journal of Economic Perspectives",
+   "authors": [
+    "Daniel F. Spulber"
+   ],
+   "date": "1996",
+   "cited_by": 496,
+   "excerpt": "This paper emphasizes the important role played by intermediaries in the economy, including wholesalers, retailers, and financial firms. The paper defines an intermediary as an economic agent that purchases from suppliers for resale to buyers or that helps buyers and sellers meet and transact. Intermediaries coordinate transactions and provide the institutions of exchange that constitute market microstructure. Intermediaries set prices, manage inventories, coordinate exchange, and provide information through guarantees and delegated monitoring. These crucial activities help to explain how markets attain equilibrium prices and quantities. The paper suggests that the study of intermediation should be incorporated into mainstream economic analysis.",
+   "checked": {
+    "at": "2026-12-13T07:47:23+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Financial Intermediation and Endogenous Growth",
+   "url": "https://doi.org/10.2307/2297964",
+   "publisher": "The Review of Economic Studies",
+   "authors": [
+    "Valerie R. Bencivenga",
+    "Bruce D. Smith"
+   ],
+   "date": "1991",
+   "cited_by": 2751,
+   "excerpt": "An endogenous growth model with multiple assets is developed. Agents who face random future liquidity needs accumulate capital and a liquid, but unproductive asset. The effects of introducing financial intermediation into this environment are considered. Conditions are provided under which the introduction of intermediaries shifts the composition of savings toward capital, causing intermediation to be growth promoting. In addition, intermediaries generally reduce socially unnecessary capital liquidation, again tending to promote growth.",
+   "checked": {
+    "at": "2026-12-13T07:47:23+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Deciphering the Liquidity and Credit Crunch 2007–2008",
+   "url": "https://doi.org/10.1257/jep.23.1.77",
+   "publisher": "The Journal of Economic Perspectives",
+   "authors": [
+    "Markus Konrad Brunnermeier"
+   ],
+   "date": "2009",
+   "cited_by": 4187,
+   "excerpt": "The financial market turmoil in 2007 and 2008 has led to the most severe financial crisis since the Great Depression and threatens to have large repercussions on the real economy. The bursting of the housing bubble forced banks to write down several hundred billion dollars in bad loans caused by mortgage delinquencies. At the same time, the stock market capitalization of the major banks declined by more than twice as much. While the overall mortgage losses are large on an absolute scale, they are still relatively modest compared to the $8 trillion of U.S. stock market wealth lost between October 2007, when the stock market reached an all-time high, and October 2008. This paper attempts to explain the economic mechanisms that caused losses in the mortgage market to amplify into such large dislocations and turmoil in the financial markets, and describes common economic threads that explain the plethora of market declines, liquidity dry-ups, defaults, and bailouts that occurred after the crisis broke in summer 2007.",
+   "checked": {
+    "at": "2026-12-13T07:47:23+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Stablecoin devaluation risk",
+   "url": "https://doi.org/10.1080/1351847x.2025.2505757",
+   "publisher": "European Journal of Finance",
+   "authors": [
+    "Barry J. Eichengreen",
+    "My T. Nguyen",
+    "Ganesh Viswanath-Natraj"
+   ],
+   "date": "2025",
+   "cited_by": 73,
+   "excerpt": "Reliance of stablecoin issuers on centralized custodians introduces devaluation risk similar to that observed in traditional currencies under pegged exchange rate regimes. We construct market-based measures of stablecoin devaluation risk using spot and futures prices for Tether. Conditional on full default, our estimates suggest an average devaluation probability of 60 basis points annually, rising to over 200 basis points during the 2022 Terra-Luna crash. In contrast, the probability of a partial default, defined as a 5% devaluation (trading at 95 cents), is approximately 12 percentage points on an annualized basis. Key risk factors include market volatility and transaction velocity. While elevated interest rates suggest heightened devaluation risk, deviations from covered interest parity indicate segmentation between traditional and stablecoin markets, reflecting the effects of leverage trading and arbitrage costs. To mitigate these risks, our findings suggest the importance of greater transparency and regulatory oversight.",
+   "checked": {
+    "at": "2026-12-13T07:47:23+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Differences of Opinion and the Cross Section of Stock Returns",
+   "url": "https://doi.org/10.1111/0022-1082.00490",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Karl B. Diether",
+    "Christopher J. Malloy",
+    "Anna D. Scherbina"
+   ],
+   "date": "2002",
+   "cited_by": 2237,
+   "excerpt": "We provide evidence that stocks with higher dispersion in analysts' earnings forecasts earn lower future returns than otherwise similar stocks. This effect is most pronounced in small stocks and stocks that have performed poorly over the past year. Interpreting dispersion in analysts forecasts as a proxy for differences in opinion about a stock, we show that this evidence is consistent with the hypothesis that prices will reflect the optimistic view whenever investors with the lowest valuations do not trade. By contrast, our evidence is inconsistent with a view that dispersion in analysts' forecasts proxies for risk.",
+   "checked": {
+    "at": "2026-12-13T07:47:23+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Arbitrage",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Arbitrage",
+   "date": "2026-11-23",
+   "excerpt": "Arbitrage is the practice of taking advantage of a difference in prices in two or more markets – striking a combination of matching deals to capitalize on the difference, the profit being the difference between the market prices at which the unit is traded. Arbitrage has the effect of causing prices of the same or very similar assets in different markets to converge.",
+   "checked": {
+    "at": "2026-12-13T07:47:22+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Markets in crypto-assets regulation: Does it provide legal certainty and increase adoption of crypto-assets?",
+   "url": "https://doi.org/10.1186/s40854-022-00432-8",
+   "publisher": "Financial Innovation",
+   "authors": [
+    "Tina van der Linden",
+    "Tina Shirazi"
+   ],
+   "date": "2023",
+   "cited_by": 220,
+   "excerpt": "This study discusses the European Union's proposal for a Regulation on Markets in Crypto-Assets, now subject to formal approval by the European Parliament. The objective is to explore whether it will positively impact the adoption of crypto-assets in the financial sector. The use of crypto-assets is growing. However, some stakeholders in the financial service sector remain skeptical and hesitant to adopt assets that are yet to be defined and have an unclear legal status. This regulatory uncertainty has been identified as the primary reason for the reluctant adoption. The proposed regulation (part of the EU's Digital Finance Strategy) aims to provide this legal certainty for currently unregulated crypto-assets. This study investigates whether or not the proposed regulation can be expected to have the intended effect by reviewing the proposed regulation itself, the opinions and reactions of the various stakeholders, and secondary literature. Findings reveal that such regulation will most likely not accelerate the adoption of crypto-assets in the EU financial services sector, at least not sufficiently or as intended. Some suggestions are made to improve the proposal.",
+   "checked": {
+    "at": "2026-12-13T07:47:23+00:00",
+    "status": 302
+   },
+   "n": 13
+  }
+ ],
+ "words": 913,
+ "read_min": 4,
+ "check": {
+  "supported": 26,
+  "partial": 8,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 4,
+  "gemini-3.5-flash": 2
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
