@@ -167,6 +167,9 @@
     });
   }
   P._scr = { row: scrRow, filter: scrFilter, sort: scrSort };          /* for the tests */
+  /* the screener (screener.js) works from these */
+  P._wlh = { want: want, label: label, fmtP: fmtP, siteList: siteList, setSiteList: setSiteList, curQ: curQ, isLocalQ: isLocalQ, irCtx: irCtx, isSec: isSec, siteMarket: siteMarket,
+    allb: function () { return ALLB; }, setAllb: function (u) { ALLB = u || []; }, redraw: function () { if (curBox && curBox.isConnected) drawWatch(curBox); } };
   P.screener = function () {
     var Q = curQ(), LOC = isLocalQ(Q), IRC = irCtx();
     if (SCR.m === 'loc' && !LOC) SCR.m = 'crypto'; if (SCR.m === 'iran' && !IRC) SCR.m = 'crypto';

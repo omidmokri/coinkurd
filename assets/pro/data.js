@@ -110,6 +110,7 @@
     var u = API + 'klines?symbol=' + bsym(sym) + '&interval=' + iv + '&limit=' + (limit || 1000) + (start ? '&startTime=' + start : '') + (end ? '&endTime=' + end : '');
     return getJSON(u).then(function (a) { if (!Array.isArray(a)) throw new Error('bad'); return a.map(rowB); });
   }
+  P._klines = klines;
   function okxCandles(sym, bar, limit, after) {
     return getJSON(OKX + (after ? 'history-candles' : 'candles') + '?instId=' + osym(sym) + '&bar=' + bar + '&limit=' + (limit || 300) + (after ? '&after=' + after : '')).then(function (j) {
       if (!j || !j.data) throw new Error('empty');
