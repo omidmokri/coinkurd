@@ -37,7 +37,7 @@
   /* built-in lists: every Binance coin, and Iran's market in toman (currencies, gold, coins, silver, tether) */
   var ALLB = []; P.universe().then(function (u) { ALLB = u || []; if (W.cur === 'all' && curBox) drawWatch(curBox); });
   /* owner 2026-12-13: every market of the site can be a list here, futures too (the same lists as the symbol search) */
-  var MK = null, MKL = ['fut', 'irt', 'forex', 'gm', 'dom', 'bs'], MKE = { fut: '⚡ ', irt: '🪙 ', forex: '🌍 ', gm: '🏛️ ', dom: '📊 ', bs: '🏦 ' };
+  var MK = null, MKL = ['xq', 'fut', 'irt', 'forex', 'gm', 'dom', 'bs'], MKE = { xq: '🔗 ', fut: '⚡ ', irt: '🪙 ', forex: '🌍 ', gm: '🏛️ ', dom: '📊 ', bs: '🏦 ' };
   if (P.markets) P.markets().then(function (m) { MK = m || {}; if (MKL.indexOf(W.cur) >= 0 && curBox) drawWatch(curBox); }, function () { MK = {}; });
   function mkList(k) { if (!MK) return []; var a = MK[k === 'forex' ? 'fx2' : k] || []; return Array.isArray(a) ? a : []; }
   function isMk(k) { return MKL.indexOf(k) >= 0; }
@@ -354,7 +354,7 @@
     var s = a.cfg.sym, t = P.tickers.d[s];
     if (!t) { e.innerHTML = ''; want('sum', [s]); return; }
     var pos = t.h > t.l ? (t.c - t.l) / (t.h - t.l) * 100 : 50;
-    var In = P.inst ? P.inst(s) : {}, qv = In && In.kind === 'usdt' ? '$' + P.fmtV(t.q) : In && In.kind === 'irt' ? P.fmtV(t.q) + ' ' + T('toman') : In && In.kind === 'fiat' ? P.fmtV(t.q) + ' ' + In.quote : '';
+    var In = P.inst ? P.inst(s) : {}, qv = In && In.kind === 'usdt' ? '$' + P.fmtV(t.q) : In && In.kind === 'irt' ? P.fmtV(t.q) + ' ' + T('toman') : In && (In.kind === 'fiat' || In.kind === 'xq') ? P.fmtV(t.q) + ' ' + In.quote : '';
     e.innerHTML = '<div class="pm-sumh"><img src="' + esc(P.logo(s)) + '" alt="" width="22" height="22"><b>' + esc(P.pair(s)) + '</b><span class="pm-num ' + (t.chg >= 0 ? 'up' : 'dn') + '">' + fmtP(s, t.c) + '</span></div>' +
       '<div class="pm-range"><span class="pm-num">' + fmtP(s, t.l) + '</span><i><b style="inset-inline-start:' + pos.toFixed(1) + '%"></b></i><span class="pm-num">' + fmtP(s, t.h) + '</span></div>' +
       '<div class="pm-sumf">' + (qv ? '<span>' + esc(T('vol24')) + ' <b class="pm-num">' + qv + '</b></span>' : '<span></span>') + '<span>' + esc(T('chg24')) + ' <b class="pm-num ' + (t.chg >= 0 ? 'up' : 'dn') + '">' + (t.chg >= 0 ? '+' : '') + (t.chg || 0).toFixed(2) + '%</b></span></div>';

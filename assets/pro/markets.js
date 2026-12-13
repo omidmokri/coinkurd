@@ -128,6 +128,8 @@
     if (sym.indexOf('GM_') === 0) { var gk = sym.slice(3), gm = GM[gk]; if (!gm) return null; return { sym: sym, kind: 'gm', base: gk, quote: 'USD', unit: gm[1] === 'crypto' ? (/D$/.test(gk) ? '%' : 'B$') : gm[1] === 'cidx' ? 'pts' : '', name: gm[0], logo: gmLogo(gm), coin: null, src: 'site', minSec: gm[1] === 'crypto' ? 3600 : 86400, grp: gm[1], dom: gm[1] === 'crypto' }; }
     if (/_F1$/.test(sym)) { var fb = sym.slice(0, -3); if (!FUTC[fb]) return null; return { sym: sym, kind: 'fut', base: fb, quote: 'USD', name: FUTC[fb], logo: '/data/logos/' + fb + '.png', coin: fb, src: 'Bybit', minSec: 60 }; }
     if (/_IRT$/.test(sym)) { var b = sym.slice(0, -4); return { sym: sym, kind: 'irt', base: b, quote: 'IRT', logo: '/data/logos/' + b + '.png', coin: b, src: 'Binance × tgju', minSec: 1 }; }
+    var xq = /^([A-Z0-9]{1,12})_(BTC|ETH|BNB)$/.exec(sym);       /* a coin against bitcoin, ether or BNB, straight from Binance */
+    if (xq && xq[1] !== xq[2]) return { sym: sym, kind: 'xq', base: xq[1], quote: xq[2], logo: '/data/logos/' + xq[1] + '.png', coin: xq[1], src: 'Binance', minSec: 1 };
     var xm = /^FX_([A-Z]{3})([A-Z]{3})$/.exec(sym);
     if (xm && xm[1] !== xm[2]) return { sym: sym, kind: 'fx2', base: xm[1], quote: xm[2], logo: P.fx ? P.fx.flag(xm[1]) : '', coin: null, src: 'fx', minSec: 86400 };
     var fm = /^([A-Z0-9]{1,12})_([A-Z]{3})$/.exec(sym);
@@ -145,7 +147,7 @@
     if (i.kind === 'ir') return short ? i.base : i.name[l] || i.name.en;
     if (i.kind === 'gm') return short ? i.base : (i.name[l] || i.name.en) + ' (' + i.base + ')';
     if (i.kind === 'fut') return i.base + '1!';
-    if (i.kind === 'fiat' || i.kind === 'fxr' || i.kind === 'fx2') return i.base + '/' + i.quote;
+    if (i.kind === 'fiat' || i.kind === 'fxr' || i.kind === 'fx2' || i.kind === 'xq') return i.base + '/' + i.quote;
     return i.base + '/' + (i.quote === 'IRT' ? (TMN[l] || TMN.en) : 'USDT');
   };
   P.isToman = function (sym) { var i = P.inst(sym); return !!i && i.quote === 'IRT'; };
@@ -670,7 +672,7 @@
   P.feedUsdt = usdtFeed;
   P.feed = function (sym, tfId, fn, ex) {
     var I = P.inst(sym); if (!I) return null;
-    if (I.kind === 'usdt') return usdtFeed(sym, tfId, fn, ex);
+    if (I.kind === 'usdt' || I.kind === 'xq') return usdtFeed(sym, tfId, fn, I.kind === 'usdt' ? ex : null);
     var tf = P.parseTF(tfId); if (!tf) return null;
     var adj = I.kind === 'fut' && !!BADJ[sym], key = sym + '|' + tf.id + (adj ? '|a' : ''), F = FEEDS[key];
     if (!F) { F = FEEDS[key] = I.kind === 'ir' ? new IrFeed(sym, tf) : I.kind === 'fut' ? new FutFeed(sym, tf, adj) : I.kind === 'fxr' ? new FxrFeed(sym, tf) : I.kind === 'fx2' ? new Fx2Feed(sym, tf) : I.kind === 'gm' ? new GmFeed(sym, tf) : new IrtFeed(sym, tf); F.start(); }
@@ -695,7 +697,7 @@
   var histUsdt = P.history;
   P.history = function (sym, tfId, startMs, endMs) {
     var I = P.inst(sym), tf = P.parseTF(tfId); if (!I || !tf) return Promise.reject(new Error('sym'));
-    if (I.kind === 'usdt') return histUsdt(sym, tfId, startMs, endMs);
+    if (I.kind === 'usdt' || I.kind === 'xq') return histUsdt(sym, tfId, startMs, endMs);
     if (I.kind === 'irt' || I.kind === 'fiat') { var R = quoteRate(I.quote); return Promise.all([R.load(), histUsdt(I.base, tfId, startMs, endMs)]).then(function (r) { return r[1].map(function (b) { return conv(b, tf.sec, R); }).filter(Boolean); }); }
     if (I.kind === 'fxr') { var X = P.fx.rate(I.quote); return X.load().then(function () { return rateBars(X, tf).filter(function (b) { return b.t * 1000 >= startMs && b.t * 1000 <= endMs; }); }); }
     if (I.kind === 'fut') return futHist(I, tfId, startMs, endMs);
@@ -710,7 +712,7 @@
   var firstUsdt = P.firstBars;
   P.firstBars = function (sym, tfId) {
     var I = P.inst(sym), tf = P.parseTF(tfId); if (!I || !tf) return Promise.reject(new Error('sym'));
-    if (I.kind === 'usdt') return firstUsdt(sym, tfId);
+    if (I.kind === 'usdt' || I.kind === 'xq') return firstUsdt(sym, tfId);
     if (I.kind === 'fut') return futHist(I, tfId, Date.now() - 5 * 365 * 86400e3, Date.now()).then(function (b) { return b.slice(0, 1000); });
     if (I.kind === 'irt' || I.kind === 'fiat') { var R = quoteRate(I.quote); return Promise.all([R.load(), firstUsdt(I.base, tfId)]).then(function (r) { return r[1].map(function (b) { return conv(b, tf.sec, R); }).filter(Boolean); }); }
     return P.history(sym, tfId, 0, Date.now()).then(function (b) { return b.slice(0, 1000); });
@@ -775,7 +777,7 @@
   var watchUsdt = P.tickers.watch;
   P.tickers.watch = function (syms) {
     var c = {}, ir = [], irt = [], fut = [], gm = [];
-    syms.forEach(function (s) { var I = P.inst(s); if (!I) return; if (I.kind === 'gm') gm.push(s); else if (I.kind === 'ir') ir.push(s); else if (I.kind === 'fut') fut.push(s); else if (I.kind === 'fxr') irt.push(s); else { c[I.base] = 1; if (I.kind === 'irt' || I.kind === 'fiat') irt.push(s); } });
+    syms.forEach(function (s) { var I = P.inst(s); if (!I) return; if (I.kind === 'gm') gm.push(s); else if (I.kind === 'ir') ir.push(s); else if (I.kind === 'fut') fut.push(s); else if (I.kind === 'fxr') irt.push(s); else if (I.kind === 'xq') c[s] = 1; else { c[I.base] = 1; if (I.kind === 'irt' || I.kind === 'fiat') irt.push(s); } });
     GMW = gm; clearInterval(GMP); GMP = null; if (gm.length) { gmPrices(); GMP = setInterval(function () { if (!document.hidden) gmPrices(); }, 600000); }
     FUTW = fut; clearInterval(FUTP); FUTP = null; if (fut.length) { futPrices(); FUTP = setInterval(futPrices, P.saver ? 120000 : 15000); }
     watchUsdt(Object.keys(c));
@@ -789,7 +791,7 @@
   P.markets = function () {
     return Promise.all([P.universe(), P.logos()]).then(function (r) {
       var u = r[0] || [], q = P.fx ? P.fx.cur() : 'IRT', loc = q === 'IRT' || q === 'USD' ? [] : (q = P.fx.sq(q), ['USDT_' + q].concat(u.map(function (s) { return s + '_' + q; })));
-      return { usdt: u, irt: u.map(function (s) { return s + '_IRT'; }), ir: P.irList(), fut: Object.keys(FUTC).map(function (b) { return b + '_F1'; }), loc: loc, cur: q, fx2: P.fxPairs(), gm: P.gmList(), dom: P.domList() };
+      return { usdt: u, xq: P.xqList || [], irt: u.map(function (s) { return s + '_IRT'; }), ir: P.irList(), fut: Object.keys(FUTC).map(function (b) { return b + '_F1'; }), loc: loc, cur: q, fx2: P.fxPairs(), gm: P.gmList(), dom: P.domList() };
     });
   };
 })();

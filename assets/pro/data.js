@@ -96,12 +96,17 @@
   P.reach = reach; P.ifUp = ifUp; P.forget = forget;
 
   function rowB(k) { var b = { t: Math.floor(k[0] / 1000), o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] }; if (k[9] != null && isFinite(+k[9])) b.tb = +k[9]; return b; }   /* tb: taker-buy volume, for delta and CVD */
+  /* owner 2026-12-13: coins against bitcoin, ether and BNB too (ETH_BTC is Binance's ETHBTC); everything else is against USDT */
+  var XQ_RE = /^([A-Z0-9]{1,12})_(BTC|ETH|BNB)$/;
+  function bsym(sym) { var m = XQ_RE.exec(sym); return m ? m[1] + m[2] : sym + 'USDT'; }
+  function osym(sym) { var m = XQ_RE.exec(sym); return m ? m[1] + '-' + m[2] : sym + '-USDT'; }
+  P.bsym = bsym;
   function klines(sym, iv, limit, start, end) {
-    var u = API + 'klines?symbol=' + sym + 'USDT&interval=' + iv + '&limit=' + (limit || 1000) + (start ? '&startTime=' + start : '') + (end ? '&endTime=' + end : '');
+    var u = API + 'klines?symbol=' + bsym(sym) + '&interval=' + iv + '&limit=' + (limit || 1000) + (start ? '&startTime=' + start : '') + (end ? '&endTime=' + end : '');
     return getJSON(u).then(function (a) { if (!Array.isArray(a)) throw new Error('bad'); return a.map(rowB); });
   }
   function okxCandles(sym, bar, limit, after) {
-    return getJSON(OKX + (after ? 'history-candles' : 'candles') + '?instId=' + sym + '-USDT&bar=' + bar + '&limit=' + (limit || 300) + (after ? '&after=' + after : '')).then(function (j) {
+    return getJSON(OKX + (after ? 'history-candles' : 'candles') + '?instId=' + osym(sym) + '&bar=' + bar + '&limit=' + (limit || 300) + (after ? '&after=' + after : '')).then(function (j) {
       if (!j || !j.data) throw new Error('empty');
       return j.data.map(function (k) { return { t: Math.floor(k[0] / 1000), o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] }; }).reverse();
     });
@@ -135,7 +140,7 @@
       iv: { 60: '1m', 180: '3m', 300: '5m', 900: '15m', 1800: '30m', 3600: '1H', 7200: '2H', 14400: '4H', 21600: '6H', 43200: '12H', 86400: '1D', 604800: '1W' },
       get: function (sym, sec, limit, endMs) {
         var iv = this.iv[sec];
-        return getJSON(OKX + (endMs ? 'history-candles' : 'candles') + '?instId=' + sym + '-USDT&bar=' + iv + '&limit=' + Math.min(300, limit) + (endMs ? '&after=' + Math.round(endMs) : ''), 15000).then(function (j) {
+        return getJSON(OKX + (endMs ? 'history-candles' : 'candles') + '?instId=' + osym(sym) + '&bar=' + iv + '&limit=' + Math.min(300, limit) + (endMs ? '&after=' + Math.round(endMs) : ''), 15000).then(function (j) {
           if (!j || !j.data) throw new Error('okx');
           return j.data.map(function (k) { return { t: Math.floor(k[0] / 1000), o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] }; }).reverse();
         });
@@ -303,7 +308,7 @@
   Feed.prototype.stream = function () {
     if (this.dead || this.streaming || this.ex) return;
     if (P.saver || !('WebSocket' in window)) return this.poll('binance');
-    this.streaming = this.sym.toLowerCase() + 'usdt@kline_' + this.tf.base;
+    this.streaming = bsym(this.sym).toLowerCase() + '@kline_' + this.tf.base;
     this.streamAt = Date.now();
     wsSub(this.streaming, this.onK);
     if (this.src === 'binance') { this.state = W.up ? 'live' : 'wait'; this.tell('state'); }
@@ -529,9 +534,10 @@
   }
   function tkRest(syms) {
     if (!syms.length) return Promise.resolve();
-    var u = API + 'ticker/24hr?type=MINI&symbols=' + encodeURIComponent(JSON.stringify(syms.map(function (s) { return s + 'USDT'; })));
+    var back = {}; syms.forEach(function (s) { back[bsym(s)] = s; });
+    var u = API + 'ticker/24hr?type=MINI&symbols=' + encodeURIComponent(JSON.stringify(syms.map(bsym)));
     return ifUp('binance', function () { return getJSON(u); }).then(function (a) {
-      (a || []).forEach(function (x) { tkPut(x.symbol.replace(/USDT$/, ''), { c: x.lastPrice, o: x.openPrice, h: x.highPrice, l: x.lowPrice, q: x.quoteVolume }); });
+      (a || []).forEach(function (x) { tkPut(back[x.symbol] || x.symbol.replace(/USDT$/, ''), { c: x.lastPrice, o: x.openPrice, h: x.highPrice, l: x.lowPrice, q: x.quoteVolume }); });
     }, function () {
       return getJSON('/data/market.json?v=' + Math.floor(Date.now() / 3e5)).then(function (m) {
         (m.coins || []).forEach(function (x) { if (TK.want[x.coin] && x.price) tkPut(x.coin, { c: x.price, o: x.price / (1 + (x.chg24 || 0) / 100), h: x.price, l: x.price, q: x.qvol || 0, src: 'site' }); });
@@ -546,11 +552,11 @@
     watch: function (syms) {
       var next = {}; syms.forEach(function (s) { next[s] = 1; });
       var add = syms.filter(function (s) { return !TK.want[s]; });
-      Object.keys(TK.want).forEach(function (s) { if (!next[s]) { wsUnsub(s.toLowerCase() + 'usdt@miniTicker', TK.fns[s]); delete TK.fns[s]; } });
+      Object.keys(TK.want).forEach(function (s) { if (!next[s]) { wsUnsub(bsym(s).toLowerCase() + '@miniTicker', TK.fns[s]); delete TK.fns[s]; } });
       TK.want = next;
       add.forEach(function (s) {
         TK.fns[s] = function (d) { tkPut(s, d); };
-        if (!P.saver) wsSub(s.toLowerCase() + 'usdt@miniTicker', TK.fns[s]);
+        if (!P.saver) wsSub(bsym(s).toLowerCase() + '@miniTicker', TK.fns[s]);
       });
       if (add.length) tkRest(add.slice(0, 100));
       clearInterval(TK.poller);
@@ -562,11 +568,13 @@
   P.universe = function () {
     if (P._uni) return P._uni;
     var ls = P.store, cached = ls.get('ek_pro_px', null);
-    var avail = (cached && cached.t > Date.now() - 864e5 && cached.s) ? Promise.resolve(cached.s) :
+    var avail = (cached && cached.t > Date.now() - 864e5 && cached.s && cached.x) ? Promise.resolve(cached.s) :
       ifUp('binance', function () { return getJSON(API + 'ticker/price', 15000); }).then(function (a) {
         var s = a.filter(function (x) { return /USDT$/.test(x.symbol); }).map(function (x) { return x.symbol.slice(0, -4); });
-        ls.set('ek_pro_px', { t: Date.now(), s: s }); return s;
+        var xq = a.map(function (x) { var m = /^([A-Z0-9]{1,12})(BTC|ETH|BNB)$/.exec(x.symbol); return m && +x.price > 0 ? m[1] + '_' + m[2] : null; }).filter(Boolean);
+        ls.set('ek_pro_px', { t: Date.now(), s: s, x: xq }); P._xq = xq; return s;
       });
+    if (cached && cached.x) P._xq = cached.x;
     P._uni = Promise.all([P.logos().then(function (L) { return L ? Array.from(L) : []; }), avail.catch(function () { return null; }),
       getJSON('/data/market.json?v=' + Math.floor(Date.now() / 3e5)).catch(function () { return null; })]).then(function (r) {
       var logos = r[0] || [], av = r[1], mk = r[2], rank = {};
@@ -574,6 +582,10 @@
       var set = av ? new Set(av) : new Set(Object.keys(rank));
       var list = logos.filter(function (c) { return set.has(c); });
       list.sort(function (a, b) { return (rank[a] == null ? 999 : rank[a]) - (rank[b] == null ? 999 : rank[b]) || (a < b ? -1 : 1); });
+      /* pairs against BTC, ETH and BNB that Binance trades now, for coins with a logo, in the same order as the coins */
+      var pos = {}; list.forEach(function (c, i) { pos[c] = i; });
+      P.xqList = (P._xq || []).filter(function (x) { var b = x.split('_')[0]; return pos[b] != null; })
+        .sort(function (a, b) { var A = a.split('_'), B = b.split('_'), qo = { BTC: 0, ETH: 1, BNB: 2 }; return pos[A[0]] - pos[B[0]] || qo[A[1]] - qo[B[1]]; });
       return list;
     });
     return P._uni;

@@ -2033,44 +2033,116 @@
   }
 
   /* ---- symbol search */
+  /* symbol search (owner 2026-12-13: «سرو سامان بده … همه اطلاعات رو داشته باشه … پیر های مهم»): TradingView's layout —
+     market tabs on top, a second row of quote or source chips where a market has them, and one row per symbol with its
+     logo, the pair, the full name, the kind of market and the exchange it comes from, then the price and the day's change */
+  var COINN = { BTC: 'Bitcoin', ETH: 'Ethereum', BNB: 'BNB', SOL: 'Solana', XRP: 'XRP', DOGE: 'Dogecoin', ADA: 'Cardano', TRX: 'TRON', AVAX: 'Avalanche',
+    LINK: 'Chainlink', DOT: 'Polkadot', TON: 'Toncoin', SHIB: 'Shiba Inu', LTC: 'Litecoin', BCH: 'Bitcoin Cash', UNI: 'Uniswap', NEAR: 'NEAR Protocol',
+    APT: 'Aptos', ICP: 'Internet Computer', ETC: 'Ethereum Classic', XLM: 'Stellar', ATOM: 'Cosmos', FIL: 'Filecoin', ARB: 'Arbitrum', OP: 'Optimism',
+    SUI: 'Sui', PEPE: 'Pepe', AAVE: 'Aave', INJ: 'Injective', HBAR: 'Hedera', VET: 'VeChain', GRT: 'The Graph', ALGO: 'Algorand', SEI: 'Sei',
+    TIA: 'Celestia', WIF: 'dogwifhat', BONK: 'Bonk', FLOKI: 'FLOKI', JUP: 'Jupiter', LDO: 'Lido DAO', STX: 'Stacks', IMX: 'Immutable', ENA: 'Ethena',
+    TAO: 'Bittensor', PAXG: 'PAX Gold', XAUT: 'Tether Gold', USDC: 'USD Coin', FDUSD: 'First Digital USD', WLD: 'Worldcoin', ONDO: 'Ondo',
+    PENDLE: 'Pendle', CRV: 'Curve DAO', SAND: 'The Sandbox', MANA: 'Decentraland', AXS: 'Axie Infinity', EGLD: 'MultiversX', THETA: 'Theta Network',
+    XTZ: 'Tezos', EOS: 'EOS', NEO: 'NEO', ZEC: 'Zcash', DASH: 'Dash', RENDER: 'Render', POL: 'Polygon', TRUMP: 'Official Trump', USDT: 'Tether',
+    CAKE: 'PancakeSwap', RUNE: 'THORChain', KAVA: 'Kava', QNT: 'Quant', CHZ: 'Chiliz', GALA: 'Gala', APE: 'ApeCoin', DYDX: 'dYdX', SNX: 'Synthetix',
+    COMP: 'Compound', ZRO: 'LayerZero', STRK: 'Starknet', JTO: 'Jito', PYTH: 'Pyth Network', ORDI: 'ORDI', NOT: 'Notcoin', W: 'Wormhole', ENS: 'ENS', ICX: 'ICON', IOTA: 'IOTA' };
+  function coinName(b) { return COINN[b] || b; }
+  function curName(c) { try { return new Intl.DisplayNames([LANG === 'ckb' ? 'ckb' : LANG], { type: 'currency' }).of(c) || c; } catch (e) { return c; } }
+  function symInfo(x) {
+    var I = P.inst(x) || {}, k = I.kind, nm = I.name ? (typeof I.name === 'string' ? I.name : I.name[LANG] || I.name.en) : '', g = I.grp || '';
+    var d = k === 'usdt' ? coinName(I.base) + ' / Tether' : k === 'xq' ? coinName(I.base) + ' / ' + coinName(I.quote) : k === 'irt' ? coinName(I.base) + ' / ' + T('toman') :
+      k === 'fiat' ? coinName(I.base) + ' / ' + curName(I.quote) : k === 'bs' ? coinName(I.base) + ' / ' + curName('USD') : k === 'fx2' || k === 'fxr' ? curName(I.base) + ' / ' + curName(I.quote) :
+      k === 'perp' ? (nm || coinName(I.base)) + ' · ' + T('sk_perp') : k === 'fut' ? (nm || coinName(I.base)) + ' · ' + T('sk_fut') : nm || I.base || x;
+    var ty = k === 'perp' ? 'sk_perp' : k === 'fut' ? 'sk_fut' : k === 'fx2' || k === 'fxr' ? 'sk_fx' : k === 'ir' ? (g === 'fx' ? 'sk_cur' : 'sk_metal') :
+      k === 'gm' ? (g === 'stock' ? 'sk_stock' : g === 'commodity' ? 'sk_cmd' : I.dom ? 'sk_dom' : 'sk_idx') : 'sk_spot';
+    var ex = k === 'usdt' || k === 'xq' ? 'Binance' : k === 'bs' ? 'Bitstamp' : k === 'perp' ? 'Binance Futures' : k === 'fut' ? 'Bybit' : k === 'irt' ? 'Binance × tgju' :
+      k === 'fiat' ? 'Binance × ' + T('refRate') : k === 'fxr' ? T('refRate') : k === 'fx2' ? (P.fx2Source ? P.fx2Source(x) : T('refRate')) : k === 'ir' ? 'tgju' : k === 'gm' ? (I.dom ? 'entekhab · CoinGecko' : 'entekhab') : I.src || '';
+    return { d: d, ty: T(ty), ex: ex, I: I };
+  }
   function symbolSearch(q, onPick) {             /* onPick: the watchlist's «add» uses the same search, every market */
     var pick = typeof onPick === 'function' ? onPick : applySym;
-    var box = h('<div class="pm-ss"><div class="pm-ssh"><input class="pm-in" type="search" autocomplete="off" spellcheck="false"></div><div class="pm-sscat"></div><div class="pm-ssl" role="listbox"></div><p class="pm-note pm-ssn"></p></div>');
-    var inp = $('input', box), list = $('.pm-ssl', box), cats = $('.pm-sscat', box), note = $('.pm-ssn', box), cat = 'all', M = null, sel = 0;
+    var box = h('<div class="pm-ss"><div class="pm-sshead"><input class="pm-in" type="search" autocomplete="off" spellcheck="false"><div class="pm-sscat" role="tablist"></div><div class="pm-sssub"></div></div><div class="pm-ssl" role="listbox"></div><p class="pm-note pm-ssn"></p></div>');
+    var inp = $('input', box), list = $('.pm-ssl', box), cats = $('.pm-sscat', box), subs = $('.pm-sssub', box), note = $('.pm-ssn', box), cat = 'all', sub = 'all', M = null, sel = 0;
     inp.placeholder = T('searchSym'); inp.value = q || '';
-    /* markets: every Binance coin in USDT and in the visitor's currency; Iran's toman markets (currencies, gold, coins,
-       silver, every coin in toman) where the toman is the currency or the reader is Persian or Kurdish */
+    /* markets: every Binance coin against USDT, BTC, ETH and BNB and in the visitor's currency; Iran's toman markets
+       (currencies, gold, coins, silver, every coin in toman) where the toman is the currency or the reader is Persian or Kurdish */
     var Q = P.fx ? P.fx.cur() : 'IRT', LOCAL = Q !== 'IRT' && Q !== 'USD', IRC = Q === 'IRT' || LANG === 'fa' || LANG === 'ckb';
-    ['all', 'watch', 'usdt', 'forex'].concat(LOCAL ? ['loc'] : [], IRC ? ['irt', 'fx'] : [], ['gold', 'fut', 'bs', 'gm', 'dom']).forEach(function (k) { var b = h('<button type="button" class="pm-chip' + (k === 'all' ? ' on' : '') + '"></button>'); b.textContent = k === 'loc' ? T('cat_loc', { c: Q }) : T('cat_' + k); b.onclick = function () { cat = k; $$('.pm-chip', cats).forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); }; cats.appendChild(b); });
-    function names(x) { var I = P.inst(x); return I && I.name ? [I.name.fa, I.name.ckb, I.name.ar, I.name.en].join(' ').toLowerCase() : ''; }
-    function draw() {
-      var raw = inp.value.trim(), s = raw.toUpperCase().replace(/[^A-Z0-9]/g, ''), low = raw.toLowerCase(), W = (P.watchSyms ? P.watchSyms() : []);
-      var loc = (M && M.loc) || [], goldC = function (x) { return /^(XAUT|PAXG)(_|$)/.test(x); };
+    var TABS = { all: null, crypto: [['all', T('cat_all')], ['usdt', 'USDT'], ['btc', 'BTC'], ['eth', 'ETH'], ['bnb', 'BNB'], ['bs', 'USD · Bitstamp']].concat(IRC ? [['irt', T('toman')]] : [], LOCAL ? [['loc', Q]] : []),
+      fut: null, fxc: [['all', T('cat_all')], ['forex', T('sk_world')]].concat(IRC ? [['fx', T('toman')]] : []), gold: null, idx: [['all', T('cat_all')], ['gm', T('sk_mkts')], ['dom', T('sk_dom')]], watch: null };
+    var TNAME = { all: T('cat_all'), crypto: T('sk_crypto'), fut: T('cat_fut'), fxc: T('sk_fxc'), gold: T('cat_gold'), idx: T('sk_idxs'), watch: T('cat_watch') };
+    Object.keys(TABS).forEach(function (k) {
+      var b = h('<button type="button" role="tab" class="pm-chip pm-sstab' + (k === 'all' ? ' on' : '') + '" data-t="' + k + '"></button>'); b.textContent = TNAME[k];
+      b.onclick = function () { cat = k; sub = 'all'; $$('.pm-sstab', cats).forEach(function (x) { x.classList.toggle('on', x === b); }); paintSubs(); draw(); };
+      cats.appendChild(b);
+    });
+    function paintSubs() {
+      subs.innerHTML = ''; var L = TABS[cat]; subs.hidden = !L;
+      (L || []).forEach(function (o) {
+        var b = h('<button type="button" class="pm-chip pm-sschip' + (o[0] === sub ? ' on' : '') + '"></button>'); b.textContent = o[1];
+        b.onclick = function () { sub = o[0]; $$('.pm-sschip', subs).forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); };
+        subs.appendChild(b);
+      });
+    }
+    paintSubs();
+    function names(x) { var I = P.inst(x); return I && I.name && typeof I.name === 'object' ? [I.name.fa, I.name.ckb, I.name.ar, I.name.en].join(' ').toLowerCase() : ''; }
+    function source() {
+      if (!M) return [];
+      var loc = M.loc || [], xq = M.xq || [], goldC = function (x) { return /^(XAUT|PAXG)(_|$)/.test(x); };
       /* gold and silver: the world ounce in dollars (tgju) for every reader, Iran's own gold and coin markets as well
          where the toman is the currency or the reader is Persian or Kurdish, plus the tokenised ounces on Binance */
-      var metal = !M ? [] : M.ir.filter(function (x) { var g = P.irGroup(x); return IRC ? /gold|coin|silver/.test(g) : /gold|silver/.test(g) && (P.inst(x) || {}).quote === 'USD'; });
-      var src = !M ? [] : cat === 'watch' ? W : cat === 'usdt' ? M.usdt : cat === 'loc' ? loc : cat === 'irt' ? M.irt : cat === 'fut' ? (M.fut || []) : cat === 'fx' ? M.ir.filter(function (x) { return P.irGroup(x) === 'fx'; }) :
-        cat === 'forex' ? (M.fx2 || []) : cat === 'gm' ? (M.gm || []) : cat === 'dom' ? (M.dom || []) : cat === 'bs' ? (M.bs || []) :
-        cat === 'gold' ? metal.concat(M.usdt.filter(goldC), loc.filter(goldC)) :
-        (IRC ? M.ir : []).concat(M.usdt, M.dom || [], M.fx2 || [], M.gm || [], metal, loc, IRC ? M.irt : [], M.fut || [], M.bs || []);
-      var r = src.filter(function (x) { return !raw || (s && x.indexOf(s) >= 0) || (low && names(x).indexOf(low) >= 0) || (low && P.pair(x).toLowerCase().indexOf(low) >= 0); });
-      r.sort(function (a, b) { return (s && a.indexOf(s) === 0 ? 0 : 1) - (s && b.indexOf(s) === 0 ? 0 : 1); });
-      r = r.slice(0, 120); sel = 0;
-      list.innerHTML = r.length ? r.map(function (x, i) {
-        var tk = P.tickers.d[x], I = P.inst(x) || {}, sub = I.kind === 'ir' ? (I.quote === 'USD' ? 'USD · tgju' : T('toman') + ' · tgju') : I.kind === 'irt' || I.kind === 'fiat' ? T('computed') : I.kind === 'fxr' ? T('refRate') : I.kind === 'fx2' ? T('refRate') + (P.fx2Source ? ' · ' + P.fx2Source(x) : '') : I.kind === 'fut' ? T('futSub') + ' · Bybit' : I.kind === 'bs' ? T('bsSub') : I.kind === 'perp' ? T('perpSub') : I.kind === 'gm' ? (I.dom ? T('domSub') : T('gmSub')) : 'Binance';
-        return '<button type="button" role="option" class="pm-ssi' + (i === 0 ? ' on' : '') + '" data-s="' + x + '"><img src="' + esc(P.logo(x)) + '" alt="" width="22" height="22" loading="lazy"><b>' + esc(P.pair(x)) + '</b><small>' + esc(sub) + '</small>' +
-          (tk ? '<span class="pm-num">' + P.fmt(tk.c, P.precFor(x, tk.c)) + '</span><span class="pm-num ' + (tk.chg >= 0 ? 'up' : 'dn') + '">' + (tk.chg >= 0 ? '+' : '') + (tk.chg || 0).toFixed(2) + '%</span>' : '') + '</button>';
-      }).join('') : '<p class="pm-empty">' + esc(M ? T('noMatch') : T('loading')) + '</p>';
-      note.textContent = cat === 'loc' ? T('locNote', { c: Q }) : cat === 'irt' ? T('irtNote') : cat === 'forex' ? T('fx2Note') : cat === 'gm' ? T('gmNote') : cat === 'dom' ? T('domNote') : cat === 'bs' ? T('bsNote') : cat === 'fx' || (cat === 'gold' && IRC) ? T('irNote') : cat === 'fut' ? T('perpNote') + ' ' + T('futNote') : '';
-      $$('[data-s]', list).forEach(function (b) { b.onclick = function () { closeModal(); pick(b.getAttribute('data-s')); }; });
+      var metal = M.ir.filter(function (x) { var g = P.irGroup(x); return IRC ? /gold|coin|silver/.test(g) : /gold|silver/.test(g) && (P.inst(x) || {}).quote === 'USD'; });
+      var irfx = IRC ? M.ir.filter(function (x) { return P.irGroup(x) === 'fx'; }) : [];
+      var byQ = function (qq) { return xq.filter(function (x) { return x.slice(-4) === '_' + qq; }); };
+      if (cat === 'watch') return P.watchSyms ? P.watchSyms() : [];
+      if (cat === 'crypto') return sub === 'usdt' ? M.usdt : sub === 'btc' ? byQ('BTC') : sub === 'eth' ? byQ('ETH') : sub === 'bnb' ? byQ('BNB') : sub === 'bs' ? (M.bs || []) :
+        sub === 'irt' ? M.irt : sub === 'loc' ? loc : M.usdt.concat(xq, M.bs || [], IRC ? M.irt : [], loc);
+      if (cat === 'fut') return M.fut || [];
+      if (cat === 'fxc') return sub === 'forex' ? (M.fx2 || []) : sub === 'fx' ? irfx : (M.fx2 || []).concat(irfx);
+      if (cat === 'gold') return metal.concat(M.usdt.filter(goldC), loc.filter(goldC));
+      if (cat === 'idx') return sub === 'gm' ? (M.gm || []) : sub === 'dom' ? (M.dom || []) : (M.gm || []).concat(M.dom || []);
+      return (IRC ? M.ir : []).concat(M.usdt, xq, M.dom || [], M.fx2 || [], M.gm || [], metal, loc, IRC ? M.irt : [], M.fut || [], M.bs || []);
     }
+    function draw() {
+      var raw = inp.value.trim(), s = raw.toUpperCase().replace(/[^A-Z0-9]/g, ''), low = raw.toLowerCase();
+      var seen = {}, r = [];
+      source().forEach(function (x, i) {
+        if (seen[x]) return; seen[x] = 1;
+        var key = x.replace(/[^A-Z0-9]/g, ''), I = P.inst(x) || {}, base = I.base || x, rank;
+        if (!raw) rank = 0;
+        else if (s && (base === s || key === s)) rank = 0;
+        else if (s && (base.indexOf(s) === 0 || key.indexOf(s) === 0)) rank = 1;
+        else if ((s && key.indexOf(s) >= 0) || (low && (names(x).indexOf(low) >= 0 || P.pair(x).toLowerCase().indexOf(low) >= 0 || coinName(base).toLowerCase().indexOf(low) >= 0))) rank = 2;
+        else return;
+        r.push([rank, i, x]);
+      });
+      r.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+      r = r.slice(0, 150).map(function (a) { return a[2]; }); sel = 0;
+      list.innerHTML = r.length ? r.map(function (x, i) {
+        var f = symInfo(x);
+        return '<button type="button" role="option" class="pm-ssi' + (i === 0 ? ' on' : '') + '" data-s="' + x + '"><img src="' + esc(P.logo(x)) + '" alt="" width="24" height="24" loading="lazy">' +
+          '<span class="pm-ssm"><b dir="ltr">' + esc(P.pair(x)) + '</b><small>' + esc(f.d) + '</small></span>' +
+          '<span class="pm-sst"><i>' + esc(f.ty) + '</i><small dir="ltr">' + esc(f.ex) + '</small></span>' +
+          '<span class="pm-ssp">' + pxCell(x) + '</span></button>';
+      }).join('') : '<p class="pm-empty">' + esc(M ? T('noMatch') : T('loading')) + '</p>';
+      note.textContent = cat === 'crypto' ? (sub === 'loc' ? T('locNote', { c: Q }) : sub === 'irt' ? T('irtNote') : sub === 'bs' ? T('bsNote') : /^(btc|eth|bnb)$/.test(sub) ? T('sk_xqNote') : '') :
+        cat === 'fxc' ? (sub === 'fx' ? T('irNote') : sub === 'forex' ? T('fx2Note') : '') : cat === 'idx' ? (sub === 'dom' ? T('domNote') : sub === 'gm' ? T('gmNote') : '') :
+        cat === 'gold' && IRC ? T('irNote') : cat === 'fut' ? T('perpNote') + ' ' + T('futNote') : '';
+      $$('[data-s]', list).forEach(function (b) { b.onclick = function () { closeModal(); pick(b.getAttribute('data-s')); }; });
+      /* prices for the first rows come live while the search is open, then the demand is dropped */
+      if (P.want) P.want('ss', r.slice(0, 40));
+    }
+    function pxCell(x) { var tk = P.tickers.d[x]; return tk ? '<span class="pm-num">' + P.fmt(tk.c, P.precFor(x, tk.c)) + '</span><span class="pm-num ' + (tk.chg >= 0 ? 'up' : 'dn') + '">' + (tk.chg >= 0 ? '+' : '') + (tk.chg || 0).toFixed(2) + '%</span>' : ''; }
+    var offTk = P.tickers.on(function (x) {
+      if (!box.isConnected) { if (offTk) offTk(); if (P.want) P.want('ss', []); return; }
+      var row = list.querySelector('[data-s="' + x + '"] .pm-ssp'); if (row) row.innerHTML = pxCell(x);
+    });
     inp.oninput = draw;
     inp.onkeydown = function (e) {
       var it = $$('[data-s]', list); if (!it.length) return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); it[sel].classList.remove('on'); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + it.length) % it.length; it[sel].classList.add('on'); it[sel].scrollIntoView({ block: 'nearest' }); }
       if (e.key === 'Enter') { e.preventDefault(); closeModal(); pick(it[sel].getAttribute('data-s')); }
     };
-    modal(pick === applySym ? T('symbol') : T('addSym'), box);
+    modal(pick === applySym ? T('symbol') : T('addSym'), box, { wide: true });
     (P.markets ? P.markets() : P.universe().then(function (u) { return { usdt: u, irt: [], ir: [] }; })).then(function (m) { M = m; draw(); }); draw();
     setTimeout(function () { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }, 40);
   }
