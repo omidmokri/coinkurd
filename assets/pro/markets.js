@@ -219,7 +219,7 @@
     if (e && Date.now() - e.at < HIST_TTL) return e.p;
     var p = P.getJSON(TGH + encodeURIComponent(grade) + '&resolution=' + res + '&from=0&to=' + Math.floor(Date.now() / 1000), 30000).then(function (j) {
       if (!j || j.s !== 'ok' || !j.t || !j.t.length) throw new Error('empty');
-      return fixOpens(j);
+      return fixOpens(j, grade);
     }, function (err) { if (HIST[k] && HIST[k].p === p) delete HIST[k]; throw err; });
     HIST[k] = { at: Date.now(), p: p };
     return p;
@@ -227,11 +227,17 @@
   /* Some tgju series (the IME gold and silver funds) carry one fixed number as every day's open, so each candle was drawn
      from that one level instead of from the day before. When most opens are the same number, each day opens at the
      close before it, and the high and low are kept only where they hold that open and close. */
-  function fixOpens(j) {
+  var BOGUS = {};                                                      /* grade → the fixed number tgju fills in for a fund's missing days */
+  function fixOpens(j, grade) {
     var n = j.t.length; if (n < 20 || !j.o || !j.c) return j;
-    var cnt = {}, best = 0;
-    for (var i = 0; i < n; i++) { var k = j.o[i]; cnt[k] = (cnt[k] || 0) + 1; if (cnt[k] > best) best = cnt[k]; }
+    var cnt = {}, best = 0, K = null;
+    for (var i = 0; i < n; i++) { var k = j.o[i]; cnt[k] = (cnt[k] || 0) + 1; if (cnt[k] > best) { best = cnt[k]; K = k; } }
     if (best < n * 0.5) return j;
+    /* that same number also stands as the close of days with no real price (and as today's price until the fund
+       trades): those days are left out, so a candle never drops to it and back */
+    var keep = []; for (i = 0; i < n; i++) if (+j.c[i] !== +K) keep.push(i);
+    if (keep.length >= 20 && keep.length < n) { ['t', 'o', 'h', 'l', 'c', 'v'].forEach(function (f) { if (j[f]) j[f] = keep.map(function (i) { return j[f][i]; }); }); n = j.t.length; }
+    if (grade) BOGUS[grade] = +K;
     var ix = []; for (i = 0; i < n; i++) ix.push(i);
     ix.sort(function (a, b) { return j.t[a] - j.t[b]; });
     var o = j.o.slice(), h = j.h.slice(), l = j.l.slice(), prev = 0;
@@ -366,7 +372,7 @@
     var self = this; clearInterval(this.poller);
     function once() {
       if (self.dead || document.hidden) return;
-      tgLast(self.inst.grade).then(function (x) { var c = x.p / self.inst.div; self.put({ t: x.t, o: c, h: c, l: c, c: c }); }, function () { });
+      tgLast(self.inst.grade).then(function (x) { if (BOGUS[self.inst.grade] === x.p) return; var c = x.p / self.inst.div; self.put({ t: x.t, o: c, h: c, l: c, c: c }); }, function () { });
     }
     once(); this.poller = setInterval(once, P.saver ? 120000 : 20000);
   };
@@ -790,6 +796,15 @@
       IRW.forEach(function (s) {
         var I = P.inst(s), x = I && cur[I.grade]; if (!x) return;
         var c = num(x.p) / I.div, ch = (+x.dp || 0) * (x.dt === 'low' ? -1 : 1);
+        /* an IME fund whose table shows tgju's fill-in number (or a jump no fund makes in a day): its price and change
+           come from the last two real daily closes instead */
+        if (I.daily && (I.grp === 'goldfund' || I.grp === 'silverfund') && (Math.abs(ch) > 15 || BOGUS[I.grade] === num(x.p))) {
+          tgHist(I.grade, '1D').then(function (j) {
+            var ix = j.t.map(function (t, i) { return i; }).filter(function (i) { return j.c[i] > 0; }).sort(function (a, b) { return j.t[a] - j.t[b]; }), m = ix.length; if (m < 2) return; var c1 = j.c[ix[m - 1]] / I.div, c0 = j.c[ix[m - 2]] / I.div;
+            P._tkPut(s, { c: c1, o: c0, h: Math.max(c0, c1), l: Math.min(c0, c1), q: 0, src: 'tgju' });
+          }, function () { });
+          return;
+        }
         P._tkPut(s, { c: c, o: c / (1 + ch / 100), h: num(x.h) / I.div || c, l: num(x.l) / I.div || c, q: 0, src: 'tgju' });
       });
     }, function () { });
