@@ -3782,10 +3782,7 @@
         '<button type="button" class="pm-tb" id="pm-code" title="' + esc(T('scriptEd')) + '">' + ic('code') + '<span class="pm-hide-s">' + esc(T('scriptShort')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-scr" title="' + esc(T('screenerBtn')) + '">' + ic('scan') + '<span class="pm-hide-s">' + esc(T('screenerBtn')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-pf" title="' + esc(T('pfTitle')) + '">' + ic('wallet') + '<span class="pm-hide-s">' + esc(T('pfShort')) + '</span></button>' +
-        '<button type="button" class="pm-tb" id="pm-mtf" title="' + esc(T('mtfTitle')) + '">' + ic('grid') + '<span class="pm-hide-s">' + esc(T('mtfBtn')) + '</span></button>' +
-        '<button type="button" class="pm-tb" id="pm-lq" title="' + esc(T('lqTitle')) + '">' + ic('vrp') + '<span class="pm-hide-s">' + esc(T('lqBtn')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-xt" title="' + esc(T('xt_title')) + '" aria-haspopup="menu">' + ic('plus') + '<span class="pm-hide-s">' + esc(T('xt_btn')) + '</span></button>' +
-        '<button type="button" class="pm-tb" id="pm-risk" title=""' + esc(T('rcTitle')) + '">' + ic('scale') + '<span class="pm-hide-s">' + esc(T('rcShort')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-bt" title="' + esc(T('tester')) + '">' + ic('bt') + '<span class="pm-hide-s">' + esc(T('testerShort')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-alert">' + ic('bell') + '<span>' + esc(T('alert')) + '</span></button>' +
         '<button type="button" class="pm-ib" id="pm-lay" title="' + esc(T('layout')) + '">' + ic('grid') + '</button>' +
@@ -3824,10 +3821,7 @@
     };
     $('#pm-code').onclick = function () { scriptEditor(null); };
     $('#pm-pf').onclick = function () { if (P.portfolio) P.portfolio(); };
-    $('#pm-risk').onclick = function () { if (P.riskCentre) P.riskCentre(); };
     $('#pm-odm').onclick = function () { if (P.odmDialog) P.odmDialog(); };
-    $('#pm-lq').onclick = function () { if (P.liqMap) P.liqMap(); };
-    $('#pm-mtf').onclick = function () { if (P.mtf) P.mtf(); };
     $('#pm-xt').onclick = function () { if (P.xtMenu) P.xtMenu(this); };
     $('#pm-data').onclick = function () { if (P.dataLib) P.dataLib(); };
     $('#pm-scr').onclick = function () { if (P.screener) P.screener(); };

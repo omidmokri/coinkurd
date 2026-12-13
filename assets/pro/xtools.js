@@ -417,6 +417,8 @@
   P.xtools = { deriv: door(deriv), heat: door(heat), ratio: door(ratioDialog), season: door(season) };
   P.xtMenu = function (anchor) {
     if (!boot()) return;
-    A.menu(anchor, [{ label: T('xt_deriv'), icon: 'vrp', act: deriv }, { label: T('xt_heat'), icon: 'grid', act: heat }, { label: T('xt_ratio'), icon: 'scale', act: ratioDialog }, { label: T('xt_season'), icon: 'cal', act: season }]);
+    A.menu(anchor, [{ label: T('xt_deriv'), icon: 'vrp', act: deriv }, { label: T('xt_heat'), icon: 'grid', act: heat }, { label: T('xt_ratio'), icon: 'scale', act: ratioDialog }, { label: T('xt_season'), icon: 'cal', act: season },
+      /* owner 2026-12-13: the timeframe matrix and the risk centre live in Tools */
+      { sep: 1 }, { label: T('mtfTitle'), icon: 'grid', act: function () { if (P.mtf) P.mtf(); } }, { label: T('rcTitle'), icon: 'scale', act: function () { if (P.riskCentre) P.riskCentre(); } }]);
   };
 })();
