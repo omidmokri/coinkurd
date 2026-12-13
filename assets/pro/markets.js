@@ -244,7 +244,7 @@
     ix.forEach(function (i) {
       var c = +j.c[i]; if (!(c > 0)) return;
       var op = prev > 0 ? prev : c, hi = Math.max(op, c), lo = Math.min(op, c);
-      o[i] = op; h[i] = +j.h[i] >= hi && +j.h[i] <= hi * 1.15 ? +j.h[i] : hi; l[i] = +j.l[i] > 0 && +j.l[i] <= lo && +j.l[i] >= lo * 0.85 ? +j.l[i] : lo;
+      o[i] = op; h[i] = +j.h[i] !== +K && +j.h[i] >= hi && +j.h[i] <= hi * 1.15 ? +j.h[i] : hi; l[i] = +j.l[i] !== +K && +j.l[i] > 0 && +j.l[i] <= lo && +j.l[i] >= lo * 0.85 ? +j.l[i] : lo;
       prev = c;
     });
     j.o = o; j.h = h; j.l = l; j.fixedOpens = true;
