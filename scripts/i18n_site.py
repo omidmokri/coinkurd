@@ -139,7 +139,9 @@ def scanner_tips():
         import scanwhy
     except Exception:  # noqa: BLE001
         return set()
-    out = set()
+    # the verdict the opportunity table joins after a coin's findings (build_pages.py "agree" / "mixed"): the page reader
+    # only meets it glued to the findings ("EMA20/50 death cross + … — ⚠️ conflicting findings; take care")
+    out = {"conflicting findings; take care", "all point the same way"}
     sample = {"rsi": "71.3", "x": "3.2", "level": "1,234.5"}
     texts = [t[2] for t in scanwhy.PAT.values()] + [t[2] for t in scanwhy.MTF.values()] + [t[2] for t in scanwhy.VERD.values()]
     for t in texts:
@@ -683,7 +685,7 @@ READY = int(os.environ.get("I18N_SITE_READY", "70"))   # a language is offered o
 # languages, none of them ever arrived: each gained a few strings a day while the site itself grew. The eighth
 # language reaches readers only if one of them is carried over the line at a time.
 SOONEST = float(os.environ.get("I18N_SITE_SOONEST", "0.7"))
-VER = "26"      # bump when assets/i18n.js changes, so readers get the new one
+VER = "27"      # bump when assets/i18n.js changes, so readers get the new one
 
 # the globe and the chosen language live in assets/i18n.js; this snippet only keeps a reader who has chosen a
 # language from seeing the English for a moment while it loads (the same trick the Arabic layer uses)

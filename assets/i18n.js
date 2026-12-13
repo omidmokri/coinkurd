@@ -401,7 +401,9 @@
     /* the assistant: chrome.js adds ask.js after this may run, and ask.js loads ask-x.js only when it opens, so their
        words were missing whenever the page was translated first (half a greeting in English, owner 2026-12-04) */
     ['ask', 'ask-x'].forEach(function (n) { var u = base + 'js/' + n + '.json'; if (urls.indexOf(u) < 0) urls.push(u); });
-    var NUM = /(^|[^A-Za-z{0-9])(\d[\d,]*(?:\.\d+)?)/g;
+    /* the same number keys as the dictionaries (scripts/i18n_ar.py NUM: a digit not after a letter or "{"), so "EMA20/50"
+       is "EMA2{1}/{2}" here as there and the scanner's EMA labels find their entries */
+    var NUM = /(^|[^A-Za-z{])(\d[\d,]*(?:\.\d+)?)/g;
     function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
     /* the same words with other capitals ("Market News" for the cached "Market news") */
     var LM = {}, TRIM = {};
@@ -489,7 +491,7 @@
     /* a label the page's scripts join from parts ("scanner: DELAYED · 46 min ago", "RSI overbought, Volume spike")
        has no entry of its own: each part is looked up alone, and the whole is used only when every part left in
        English is a ticker or a number, so a sentence is never half translated */
-    var SEPS = /(\s+[·•|—–]\s+|,\s+|;\s+|:\s+)/;
+    var SEPS1 = /(\s+[·•|—–+]\s+|,\s+|:\s+)/, SEPS2 = /(\s+[·•|—–+]\s+|,\s+|;\s+|:\s+)/;
     function part(p) {
       var x = look(p); if (x != null) return x;
       x = numEdge(p.trim()); if (x != null) return p.replace(p.trim(), x);
@@ -497,7 +499,10 @@
     }
     /* names and units only ("Binance 1h", "CoinGecko"): nothing there to translate */
     var NAMES = /^\s*(?:[A-Z][\w.&$%+-]*|\d[\d.,]*(?:[a-z]{1,3}|%)?)(?:\s+(?:[A-Z][\w.&$%+-]*|\d[\d.,]*(?:[a-z]{1,3}|%)?))*\s*$/;
-    function pieces(t) {
+    /* split first as the dictionaries keep a "a; b" phrase whole ("conflicting findings; take care"), then at "; " too
+       (the scanner's 💡 line joins its parts with it) */
+    function pieces(t) { var r = pieces1(t, SEPS1); return r != null || !/;\s/.test(t) ? r : pieces1(t, SEPS2); }
+    function pieces1(t, SEPS) {
       if (t.length > 300 || !SEPS.test(t)) return null;
       var ps = t.split(SEPS), out = '', any = false;
       for (var i = 0; i < ps.length; i++) {
