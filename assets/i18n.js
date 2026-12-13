@@ -457,7 +457,18 @@
       for (var w0 in ws) { var L = TB[w0]; if (L) { var r = tryT(L, t); if (r != null) return r; } }
       return null;
     }
-    var EDGE = /^[^A-Za-z0-9{$£€]+|[\s:·↗↓→←…~›».;—–]+$/g;
+    var EDGE = /^[^A-Za-z0-9{$£€]+|[\s:·↗↓→←…~›»]+$/g, EDGE2 = /^[^A-Za-z0-9{$£€]+|[\s:·↗↓→←…~›».;—–]+$/g;
+    /* the label without what the page put around it: first as the dictionary keeps a sentence (with its full stop),
+       then without a closing stop or dash as well */
+    function bare(p) {
+      var cs = [p.replace(EDGE, ''), p.replace(EDGE2, '')];
+      for (var i = 0; i < 2; i++) {
+        var c = cs[i]; if (!c || c === p || (i && c === cs[0])) continue;
+        var y = look(c); if (y == null) y = numEdge(c);
+        if (y != null) { var i0 = p.indexOf(c); return p.slice(0, i0) + y + p.slice(i0 + c.length); }
+      }
+      return null;
+    }
     /* a number the page puts before or after a known label ("137 coins scanned", "more findings (12)") or a known
        label joined to a known time ("updated 54 min ago"): the words are looked up alone and the number kept */
     function numEdge(t) {
@@ -476,9 +487,7 @@
     function part(p) {
       var x = look(p); if (x != null) return x;
       x = numEdge(p.trim()); if (x != null) return p.replace(p.trim(), x);
-      var c = p.replace(EDGE, ''); if (!c || c === p) return null;
-      var y = look(c); if (y == null) y = numEdge(c); if (y == null) return null;
-      var i0 = p.indexOf(c); return p.slice(0, i0) + y + p.slice(i0 + c.length);
+      return bare(p);
     }
     /* names and units only ("Binance 1h", "CoinGecko"): nothing there to translate */
     var NAMES = /^\s*(?:[A-Z][\w.&$%+-]*|\d[\d.,]*(?:[a-z]{1,3}|%)?)(?:\s+(?:[A-Z][\w.&$%+-]*|\d[\d.,]*(?:[a-z]{1,3}|%)?))*\s*$/;
@@ -497,7 +506,7 @@
       if (!t || t.length > 4000 || !/[A-Za-z]{2}/.test(t)) return null;
       if (memo.hasOwnProperty(t)) return memo[t];
       var r = look(t);
-      if (r == null) { var core = t.replace(EDGE, ''); if (core && core !== t) { var c = look(core); if (c == null) c = numEdge(core); if (c != null) { var i0 = t.indexOf(core); r = t.slice(0, i0) + c + t.slice(i0 + core.length); } } }
+      if (r == null) r = bare(t);
       if (r == null) r = numEdge(t);
       if (r == null) r = pieces(t);
       if (nmemo++ > 20000) { memo = {}; DONE = {}; nmemo = 0; }
