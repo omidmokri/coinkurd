@@ -1076,14 +1076,70 @@ def one(outdir, ctx, today, past):
     return slug
 
 
+# --------------------------------------------------------------------------------------------- extra articles
+EXTRA_MAX = int(os.environ.get("ARTICLE_EXTRA_MAX", "10"))          # extra articles a quota day, at most
+EXTRA_BACKLOG = int(os.environ.get("ARTICLE_EXTRA_BACKLOG", "3000"))  # site strings waiting to translate before they pause
+
+
+def quota_day():
+    """Google resets the free tier's daily limits at midnight Pacific time"""
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+    except Exception:  # noqa: BLE001
+        return (dt.datetime.utcnow() - dt.timedelta(hours=8)).date().isoformat()
+
+
+def extra_gate(outdir):
+    """may an extra article be written now? Prints why not."""
+    global MODELS
+    qd = quota_day()
+    st = load(os.path.join(outdir, "_extra.json"), {}) or {}
+    if st.get("quota_day") == qd and st.get("spent"):
+        print(f"extra article: the keys were already spent this quota day ({qd}); nothing to do")
+        return False
+    idx = load(os.path.join(outdir, "index.json"), {}) or {}
+    made = sum(1 for x in idx.get("items") or [] if x.get("extra") == qd)
+    if made >= EXTRA_MAX:
+        print(f"extra article: {made} extra articles already this quota day (the most is {EXTRA_MAX})")
+        return False
+    bl = load(os.path.join(DATA, "i18n", "_backlog.json"), {}) or {}
+    if int(bl.get("waiting", 0) or 0) > EXTRA_BACKLOG:
+        print(f"extra article: the site's languages have {bl['waiting']:,} strings waiting; they go first")
+        return False
+    # never the flash-lite models: those are the languages' own (each model has its own daily quota)
+    MODELS = [m for m in MODELS if "lite" not in m]
+    if not MODELS:
+        print("extra article: no model left that the languages do not use")
+        return False
+    print(f"extra article {made + 1} of at most {EXTRA_MAX} this quota day ({qd}), on {', '.join(MODELS)}")
+    return True
+
+
+def mark_extra(outdir, slug):
+    path = os.path.join(outdir, "index.json")
+    idx = load(path, {}) or {}
+    for x in idx.get("items") or []:
+        if x.get("slug") == slug:
+            x["extra"] = quota_day()
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(idx, fh, ensure_ascii=False, indent=1)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--count", type=int, default=1)
     ap.add_argument("--out", default=os.path.join(DATA, "articles"))
     ap.add_argument("--daily", action="store_true", help="do nothing if today's article is already published")
+    ap.add_argument("--extra", action="store_true",
+                    help="an extra article from the day's leftover quota (the owner, 2026-12-13): only on the flash "
+                         "models the languages do not use, only while the languages are caught up, and it stops for "
+                         "the quota day once Google says the keys are spent")
     args = ap.parse_args()
     t = now()
     today = t.date().isoformat()
+    if args.extra and not extra_gate(args.out):
+        return
     if args.daily:
         idx = load(os.path.join(args.out, "index.json"), {}) or {}
         if any(x.get("date") == today for x in idx.get("items") or []):
@@ -1100,6 +1156,15 @@ def main():
             fails += 1
             print("::warning::article not made:", ex)
     print(f"articles written: {len(done)}; Gemini calls: {_used['calls']} {_used['models']}")
+    if args.extra:
+        for slug in done:
+            mark_extra(args.out, slug)
+        if not done:
+            # the keys are spent on these models (or the run's time ran out): no more extra runs this quota day
+            with open(os.path.join(args.out, "_extra.json"), "w", encoding="utf-8") as fh:
+                json.dump({"quota_day": quota_day(), "spent": True, "at": iso(now())}, fh)
+            print("extra article: nothing more this quota day; the next starts at midnight Pacific")
+        return
     if not done:
         sys.exit(1)
 

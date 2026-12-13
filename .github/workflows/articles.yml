@@ -8,6 +8,7 @@
 # ("منتشر کن"): one article a day at 12:00 Tehran (08:30 UTC). The update.yml chain starts it (GitHub cron is
 # unreliable here); the schedule below is only a backup, and --daily skips the run if today's article already exists.
 name: Articles
+run-name: ${{ inputs.extra == '1' && 'Articles (extra)' || 'Articles' }}
 
 on:
   schedule:
@@ -22,6 +23,9 @@ on:
         default: "preview"
       daily:
         description: "1 = skip if today's article is already published (the daily start)"
+        default: "0"
+      extra:
+        description: "1 = an extra article from the day's leftover quota (flash models only, after the languages; stops when the keys are spent)"
         default: "0"
 
 permissions:
@@ -135,6 +139,7 @@ jobs:
         run: |
           D=""
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.daily }}" = "1" ]; then D="--daily"; fi
+          if [ "${{ inputs.extra }}" = "1" ]; then D="--extra"; fi
           python scripts/articles.py --count "${{ inputs.count || '1' }}" $D
 
       - name: Commit

@@ -703,6 +703,35 @@ jobs:
             && echo "article dispatched for $today (attempt $((tries + 1)))" \
             || echo "::warning::could not dispatch the article; the next sync run tries again"
 
+      # Extra articles from the day's leftover Gemini quota (the owner, 2026-12-13: "بیشترین استفاده ممکن ... خارج از
+      # نوبت"). One at a time, at most one start every 80 minutes, and only after today's daily article. articles.py
+      # --extra itself waits while the site's languages are behind, uses only the flash models the languages do not
+      # use, and marks the quota day spent once Google turns the keys away, so these starts then cost a check only.
+      - name: Start an extra article from the day's leftover quota
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          today=$(date -u +%F)
+          qd=$(TZ=America/Los_Angeles date +%F)
+          if ! { [ -f data/articles/index.json ] && python3 -c "import json,sys;sys.exit(0 if any(x.get('date')=='$today' for x in json.load(open('data/articles/index.json')).get('items',[])) else 1)"; }; then
+            echo "today's daily article comes first"; exit 0
+          fi
+          if [ -f data/articles/_extra.json ] && python3 -c "import json,sys;d=json.load(open('data/articles/_extra.json'));sys.exit(0 if d.get('quota_day')=='$qd' and d.get('spent') else 1)"; then
+            echo "the keys were spent this quota day ($qd); the extra articles wait for the next"; exit 0
+          fi
+          runs=$(gh run list --repo "${{ github.repository }}" --workflow articles.yml -L 5 --json status,createdAt || echo "")
+          if [ -z "$runs" ]; then echo "::warning::could not read the article runs; not dispatching"; exit 0; fi
+          going=$(echo "$runs" | jq '[.[] | select(.status != "completed")] | length')
+          if [ "$going" != "0" ]; then echo "an article run is already going"; exit 0; fi
+          last=$(echo "$runs" | jq -r '[.[].createdAt] | max // ""')
+          if [ -n "$last" ] && [ $(( $(date +%s) - $(date -d "$last" +%s) )) -lt 4800 ]; then
+            echo "the last article run started at $last; the next extra one waits 80 minutes"; exit 0
+          fi
+          gh workflow run articles.yml --repo "${{ github.repository }}" --ref main -f mode=live -f count=1 -f extra=1 \
+            && echo "extra article dispatched" \
+            || echo "::warning::could not dispatch the extra article; the next sync run tries again"
+
       - name: Start next run
         if: always()
         env:

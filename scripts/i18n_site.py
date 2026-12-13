@@ -757,6 +757,13 @@ def more_after(langs, need, used, pool_n, ai):
     if out:
         with open(out, "a", encoding="utf-8") as f:
             f.write(f"more={1 if more else 0}\n")
+    # the extra articles (scripts/articles.py --extra) read this and wait while the languages are behind, so the
+    # site's translation always comes first and the articles only take what is left over
+    try:
+        with open(os.path.join(ROOT, "data", "i18n", "_backlog.json"), "w", encoding="utf-8") as f:
+            json.dump({"waiting": waiting, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, f)
+    except OSError:
+        pass
     return more
 
 
