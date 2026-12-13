@@ -74,15 +74,8 @@ pick() {  # prints: width height kbps preset pagefps
   fi
   echo "$W $H $B $P $pf $ef"
 }
-read -r W H B P PF EF < <(pick 1920 1080 8000 veryfast)
+read -r W H B P PF EF < <(pick 1280 720 4500 veryfast)   # 720p, Omid's choice (Dec 13)
 [ "$W" != 0 ] || die "the test run did not start; see: docker logs (or run again)"
-if awk "BEGIN{exit !($PF >= 26 && $CORES >= 8)}"; then
-  read -r W2 H2 B2 P2 PF2 EF2 < <(pick 2560 1440 16000 veryfast)
-  if awk "BEGIN{exit !($PF2 >= 24 && $EF2 >= 28)}"; then W=$W2; H=$H2; B=$B2; P=$P2; PF=$PF2; EF=$EF2; fi
-elif awk "BEGIN{exit !($PF < 12)}"; then
-  read -r W2 H2 B2 P2 PF2 EF2 < <(pick 1280 720 4500 veryfast)
-  if awk "BEGIN{exit !($PF2 >= $PF * 1.3 && $EF2 >= 28)}"; then W=$W2; H=$H2; B=$B2; P=$P2; PF=$PF2; EF=$EF2; fi
-fi
 awk "BEGIN{exit !($EF >= 27)}" || die "this server can't encode the picture fast enough (encoder ${EF} fps)"
 ok "chosen: ${W}x${H}, 30 fps sent, ${B} kbps, preset ${P}; the 3D scene itself moves at about ${PF} fps on this server"
 SMEM=3g; [ "$MEM_MB" -lt 4000 ] && SMEM=2g
