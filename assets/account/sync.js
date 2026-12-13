@@ -99,7 +99,16 @@
           var by = {}; ch.forEach(function (c) { by[c.k] = c; });
           r.applied.forEach(function (k) { mark(s, k, by[k].v, by[k].t); });
           (r.quota || []).forEach(function (k) { mark(s, k, by[k].v, by[k].t); s.full = 1; });
-          (r.stale || []).forEach(function (x) { if (setLocal(x.k, x.v)) { mark(s, x.k, x.v, x.t); stale.push(x.k); } });
+          (r.stale || []).forEach(function (x) {
+            if (M.isDraw && M.isDraw(x.k)) {                    // a newer copy is in the account: join the two and send the result
+              var mine = ls.getItem(x.k), mv = M.mergeDraw(mine, x.v);
+              if (mv !== mine && !setLocal(x.k, mv)) return;
+              if (mv !== mine) stale.push(x.k);
+              if (mv === x.v) mark(s, x.k, x.v, x.t); else { s.fp[x.k] = M.fp(x.v); s.t[x.k] = x.t; delete s.lt[x.k]; delete s.lf[x.k]; again = true; }
+              return;
+            }
+            if (setLocal(x.k, x.v)) { mark(s, x.k, x.v, x.t); stale.push(x.k); }
+          });
         });
       });
     });
@@ -112,6 +121,13 @@
       r.items.forEach(function (x) {
         if (!M.syncable(x.k)) return;
         var cur = ls.getItem(x.k), local = s.fp[x.k] !== M.fp(cur) && s.lt[x.k];
+        if (M.isDraw && M.isDraw(x.k) && (cur != null || x.v != null)) {   // chart drawings: both copies join, nothing is lost
+          var mv = M.mergeDraw(cur, x.v);
+          if (mv !== cur) { if (!setLocal(x.k, mv)) { failRev = Math.min(failRev, x.rev); s.err = 'storage_full'; return; } changed.push(x.k); }
+          if (mv === x.v) mark(s, x.k, x.v, x.t);
+          else { s.fp[x.k] = M.fp(x.v); s.t[x.k] = x.t; delete s.lt[x.k]; delete s.lf[x.k]; }   // the joined copy goes up next
+          return;
+        }
         if (local && s.lt[x.k] > x.t) return;                   // a newer local change: it goes up next
         if (cur !== x.v) {
           // storage full: keep the account's copy as it is (never send this old one back) and fetch it again next time
@@ -137,7 +153,7 @@
       r.items.forEach(function (x) { if (M.syncable(x.k)) server[x.k] = x; });
       Object.keys(before).forEach(function (k) {
         var sv = server[k], lv = { v: before[k], t: 0 };       // an untimed local value: the account's plain values win, lists and objects are united
-        var j = M.joinKey(lv, sv ? { v: sv.v, t: sv.t } : null);
+        var j = M.isDraw && M.isDraw(k) && sv ? { v: M.mergeDraw(before[k], sv.v) } : M.joinKey(lv, sv ? { v: sv.v, t: sv.t } : null);
         if (!sv || j.v !== sv.v) ups.push({ k: k, v: j.v, t: now });
         if (j.v !== before[k]) {
           if (!setLocal(k, j.v)) { failed = true; s.fp[k] = M.fp(before[k]); s.t[k] = sv ? sv.t : 0; return; }   // stays as it was; fetched again later

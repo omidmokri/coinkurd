@@ -97,6 +97,44 @@
     return (h >>> 0).toString(36) + '.' + s.length.toString(36);
   }
 
+  /* /market drawings (owner 2026-12-13: a chart's drawings must never be lost). They live in 16 keys ek_pd_0 … ek_pd_f,
+     each {SYM: {L: [drawing…], X: {id: deleted at}}}, and every drawing carries u, the time it last changed (ms).
+     Two copies of a key always join without loss, whichever device or tab wrote last: every drawing is kept, the newer
+     version of one drawing wins, and a deletion wins only over an older version. The result is the same whichever copy
+     comes first, so devices settle on one value instead of passing it back and forth. */
+  var DRAW_RE = /^ek_pd_[0-9a-f]$/, TOMB_MS = 120 * 864e5;
+  function isDraw(k) { return typeof k === 'string' && DRAW_RE.test(k); }
+  function drawObj(s) { if (s == null) return {}; var p = typeof s === 'string' ? parse(s) : { ok: true, v: s }; return p.ok && isObj(p.v) ? p.v : {}; }
+  function num(x) { x = +x; return isFinite(x) ? x : 0; }
+  function stampOf(L, X) { var m = 0; L.forEach(function (x) { m = Math.max(m, num(x.u)); }); Object.keys(X).forEach(function (i) { m = Math.max(m, num(X[i])); }); return m; }
+  function mergeSym(a, b, now) {
+    a = isObj(a) ? a : {}; b = isObj(b) ? b : {};
+    var La = Array.isArray(a.L) ? a.L.filter(function (x) { return isObj(x) && x.id != null; }) : [],
+        Lb = Array.isArray(b.L) ? b.L.filter(function (x) { return isObj(x) && x.id != null; }) : [],
+        Xa = isObj(a.X) ? a.X : {}, Xb = isObj(b.X) ? b.X : {}, X = {}, cut = now - TOMB_MS;
+    [Xa, Xb].forEach(function (o) { Object.keys(o).forEach(function (i) { var t = num(o[i]); if (t > cut && !(X[i] >= t)) X[i] = t; }); });
+    var sa = stampOf(La, Xa), sb = stampOf(Lb, Xb);
+    var aFirst = sa > sb || (sa === sb && stable(a) >= stable(b)), first = aFirst ? La : Lb, second = aFirst ? Lb : La;
+    var best = {};
+    function pick(x) { var id = String(x.id), o = best[id]; if (!o || num(x.u) > num(o.u) || (num(x.u) === num(o.u) && stable(x) > stable(o))) best[id] = x; }
+    La.forEach(pick); Lb.forEach(pick);
+    var out = [], seen = {};
+    function add(x) { var id = String(x.id); if (seen[id]) return; seen[id] = 1; var y = best[id]; if (X[id] != null && X[id] >= num(y.u)) return; out.push(y); }
+    first.forEach(add);
+    second.filter(function (x) { return !seen[String(x.id)]; }).sort(function (p, q) { return String(p.id) < String(q.id) ? -1 : String(p.id) > String(q.id) ? 1 : 0; }).forEach(add);
+    return { L: out, X: X };
+  }
+  function mergeDraw(sa, sb) {
+    var a = drawObj(sa), b = drawObj(sb), out = {}, now = Date.now();
+    Object.keys(a).concat(Object.keys(b)).forEach(function (s) {
+      if (out[s]) return;
+      var m = mergeSym(a[s], b[s], now);
+      if (m.L.length || Object.keys(m.X).length) out[s] = m;
+    });
+    return stable(out);
+  }
+
   return { syncable: syncable, joinKey: joinKey, wins: wins, mergeValues: mergeValues, uniteLists: uniteLists,
-           fp: fp, stable: stable, KEY_RE: KEY_RE, SKIP_RE: SKIP_RE, MAX_VALUE: MAX_VALUE };
+           fp: fp, stable: stable, KEY_RE: KEY_RE, SKIP_RE: SKIP_RE, MAX_VALUE: MAX_VALUE,
+           isDraw: isDraw, mergeDraw: mergeDraw, mergeSym: mergeSym };
 });

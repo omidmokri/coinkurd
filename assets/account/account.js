@@ -313,6 +313,7 @@
       for (var i = 0; i < ls.length; i++) { var k = ls.key(i); if (M && M.syncable(k)) ks.push(k); }
       ks.forEach(function (k) { ls.removeItem(k); });
       ls.removeItem('ek_sync_backup');
+      try { indexedDB.deleteDatabase('ek_pro_keep'); } catch (e) { }   // /market's spare copy of the charts goes too
       busy = false; me = null; msg = { kind: 'ok', text: mt('wiped') }; return load();
     }).catch(fail);
   }

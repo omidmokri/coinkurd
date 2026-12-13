@@ -178,7 +178,7 @@ async function mockNet(page, stats) {
     await page.click('[data-tool="long"]'); await page.mouse.click(box.x + box.width * 0.75, box.y + box.height * 0.4);
     await page.click('[data-tool="pitch"]'); for (const [x, y] of [[0.18, 0.42], [0.26, 0.22], [0.33, 0.38]]) await page.mouse.click(box.x + box.width * x, box.y + box.height * y);
     await page.waitForTimeout(600);
-    const dr = await page.evaluate(() => { const L = JSON.parse(localStorage.getItem('ek_pro_draw') || '{}').BTC || []; return L.map(x => x.k + ':' + x.pts.length); });
+    const dr = await page.evaluate(() => { const L = PRO.app.DRAW().BTC || []; return L.map(x => x.k + ':' + x.pts.length); });
     ok('four drawings made and saved', dr.length === 4 && dr.includes('trend:2') && dr.includes('fib:2') && dr.includes('long:3') && dr.includes('pitch:3'), JSON.stringify(dr));
     await shot(page, '05_fa_drawings');
     /* drawings follow the coin to another timeframe at the same time/price */
@@ -947,7 +947,7 @@ async function mockNet(page, stats) {
         rows: [...document.querySelectorAll('.pm-wr[data-s]')].map(e => e.getAttribute('data-s')).join(), stored: localStorage.getItem('ek_watch'),
         toast: (document.querySelector('.pm-toast') || {}).textContent || '', imgs: imgs.length, broken: imgs.filter(i => i.complete && !i.naturalWidth).map(i => i.src.split('/').pop()) };
     });
-    ok('a stored chart on a coin without a logo moves to BTC and says so; its drawings and alerts are not kept; the list skips it', r.syms === 'BTC,ETH' && r.draw === 'ETH' && r.alerts === 'BTC' && /BTC/.test(r.rows) && /ETH/.test(r.rows) && !/NOPE/.test(r.rows) && /BTC/.test(r.toast), JSON.stringify(r));
+    ok('a stored chart on a coin without a logo moves to BTC and says so; its drawings stay saved (owner 2026-12-13), its alerts are not kept; the list skips it', r.syms === 'BTC,ETH' && /ETH/.test(r.draw) && r.alerts === 'BTC' && /BTC/.test(r.rows) && /ETH/.test(r.rows) && !/NOPE/.test(r.rows) && /BTC/.test(r.toast), JSON.stringify(r));
     ok('every coin logo in the workspace loads (none missing)', r.imgs > 3 && r.broken.length === 0, JSON.stringify({ imgs: r.imgs, broken: r.broken }));
     ok('the site-wide star list itself is left as it was (only hidden here)', /NOPE/.test(r.stored || ''), r.stored);
     await ctx.close();

@@ -167,10 +167,10 @@
     if (l1 && l2) g.ops.unshift({ t: 'pl', p: [[l1.p[0], l1.p[1]], [l1.p[2], l1.p[3]], [l2.p[2], l2.p[3]], [l2.p[0], l2.p[1]]], fill: 0.07, nostroke: 1 });
     return l0;
   }
-  GEO.schiff = function (D, d, g, P, W, H) { if (d.pts.length < 3) return; fork(D, d, g, W, H, { t: d.pts[0].t, p: (d.pts[0].p + d.pts[1].p) / 2 }); };
-  GEO.mschiff = function (D, d, g, P, W, H) { if (d.pts.length < 3) return; fork(D, d, g, W, H, { t: (d.pts[0].t + d.pts[1].t) / 2, p: (d.pts[0].p + d.pts[1].p) / 2 }); };
+  GEO.schiff = function (D, d, g, P, W, H) { if (d.pts.length < 3) return base2(g, P); fork(D, d, g, W, H, { t: d.pts[0].t, p: (d.pts[0].p + d.pts[1].p) / 2 }); };
+  GEO.mschiff = function (D, d, g, P, W, H) { if (d.pts.length < 3) return base2(g, P); fork(D, d, g, W, H, { t: (d.pts[0].t + d.pts[1].t) / 2, p: (d.pts[0].p + d.pts[1].p) / 2 }); };
   GEO.inside = function (D, d, g, P, W, H) {
-    if (d.pts.length < 3) return; var A = d.pts[0], B = d.pts[1], C = d.pts[2], M = { t: (B.t + C.t) / 2, p: (B.p + C.p) / 2 };
+    if (d.pts.length < 3) return base2(g, P); var A = d.pts[0], B = d.pts[1], C = d.pts[2], M = { t: (B.t + C.t) / 2, p: (B.p + C.p) / 2 };
     var o = D.toPx(A), m = D.toPx(M); if (!ok(o) || !ok(m)) return; RAY(g, o, m, 1, W, H);
     var dT = M.t - A.t, dP = M.p - A.p, b1 = { t: (A.t + B.t) / 2, p: (A.p + B.p) / 2 }, c1 = { t: (A.t + C.t) / 2, p: (A.p + C.p) / 2 };
     var l1 = RAY(g, D.toPx(b1), D.toPx({ t: b1.t + dT, p: b1.p + dP }), 1, W, H), l2 = RAY(g, D.toPx(c1), D.toPx({ t: c1.t + dT, p: c1.p + dP }), 1, W, H);
@@ -179,8 +179,10 @@
   };
 
   /* ---- Fibonacci and Gann */
+  /* while the first two anchors are placed, the base line follows the pointer, as in TradingView, at any slope */
+  function base2(g, P) { if (ok(P[0]) && ok(P[1])) L(g, P[0].x, P[0].y, P[1].x, P[1].y, {}); }
   GEO.fibch = function (D, d, g, P, W, H, s) {
-    if (d.pts.length < 3) return; var A = d.pts[0], B = d.pts[1], C = d.pts[2], tB = B.t - A.t, at = tB ? A.p + (B.p - A.p) * (C.t - A.t) / tB : A.p, off = C.p - at, prev = null;
+    if (d.pts.length < 3) return base2(g, P); var A = d.pts[0], B = d.pts[1], C = d.pts[2], tB = B.t - A.t, at = tB ? A.p + (B.p - A.p) * (C.t - A.t) / tB : A.p, off = C.p - at, prev = null;
     lvOf('fibch', s).forEach(function (r, i) {
       var l = RAY(g, D.toPx({ t: A.t, p: A.p + off * r }), D.toPx({ t: B.t, p: B.p + off * r }), s.r ? 1 : 0, W, H, { c: FIBC[i % FIBC.length], w: 1 });
       if (!l) return; LAB_(g, iso(String(r)), l.p[0] - 4, l.p[1], { align: 'right', bg: rgba(FIBC[i % FIBC.length], 0.85) });

@@ -345,14 +345,123 @@
   /* the site menu's USD | USDT moved the page's currency since the last visit: saved dollar or tether charts follow it, as a pick here would */
   try { var mv = P.fx && P.fx.moved && P.fx.moved(); if (mv) st.charts.forEach(function (c) { var n = swapSym(c.sym, mv); if (n !== c.sym && SYM_RE.test(n)) c.sym = n; }); } catch (e) { }
   P.handle = st.hnd || { mode: 'transparent', tr: 0.9 };
-  var DRAW = S.get('ek_pro_draw', {}); if (!DRAW || typeof DRAW !== 'object' || Array.isArray(DRAW)) DRAW = {};
-  var saveT = null, saved = true;
+  /* drawings (owner 2026-12-13: «نباید که حذف بشه»): one list per symbol, kept in 16 keys ek_pd_0 … ek_pd_f, each
+     {SYM: {L: [drawing…], X: {id: deleted at}}}. Every drawing carries u, when it last changed, so two copies of a key
+     (another tab, another device through the account) are joined by assets/account/merge.js and nothing is lost. The
+     drawing's own geometry cache (_g and friends) is never stored. The old single key ek_pro_draw is read, never changed. */
+  var MG = self.EKMerge, DKEYS = '0123456789abcdef'.split('').map(function (c) { return 'ek_pd_' + c; });
+  function bucketOf(sym) { var hh = 0; for (var i = 0; i < sym.length; i++) hh = (hh * 31 + sym.charCodeAt(i)) >>> 0; return 'ek_pd_' + (hh & 15).toString(16); }
+  function stripJ(x) { return JSON.parse(JSON.stringify(x, function (k, v) { return k.charAt(0) === '_' ? undefined : v; })); }
+  function sameDraw(a, b) { var x = stripJ(a), y = stripJ(b); delete x.u; delete y.u; return MG.stable(x) === MG.stable(y); }
+  function lsRaw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var DRAW = {}, DBASE = {}, DLAST = {}, legacySeen = S.get('ek_pd_seen_cache', '');
+  function readBucket(k, raw) {
+    DLAST[k] = raw; var o = {}; try { o = raw ? JSON.parse(raw) : {}; } catch (e) { o = {}; }
+    if (!o || typeof o !== 'object' || Array.isArray(o)) o = {};
+    Object.keys(DBASE).forEach(function (s) { if (bucketOf(s) === k && !o[s]) { delete DBASE[s]; delete DRAW[s]; } });
+    Object.keys(o).forEach(function (s) {
+      var r = o[s]; if (!SYM_RE.test(s) || !r || !Array.isArray(r.L)) return;
+      DBASE[s] = { L: r.L, X: r.X && typeof r.X === 'object' ? r.X : {} };
+      var L = r.L.map(cleanDraw).filter(Boolean); if (L.length) DRAW[s] = L; else delete DRAW[s];
+    });
+  }
+  /* what an older copy of the page left in ek_pro_draw joins the lists once (a drawing deleted here since stays deleted) */
+  function takeLegacy() {
+    var raw = lsRaw('ek_pro_draw'); if (!raw || !MG) return false;
+    var f = MG.fp(raw); if (f === legacySeen) return false;
+    var o = null; try { o = JSON.parse(raw); } catch (e) { }
+    legacySeen = f; S.set('ek_pd_seen_cache', f);
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return false;
+    var got = false;
+    Object.keys(o).forEach(function (s) {
+      if (!SYM_RE.test(s) || !Array.isArray(o[s])) return;
+      var L = DRAW[s] || [], have = {}, X = (DBASE[s] && DBASE[s].X) || {};
+      L.forEach(function (x) { have[x.id] = 1; });
+      o[s].map(cleanDraw).filter(Boolean).forEach(function (x) { if (!have[x.id] && X[x.id] == null) { L.push(x); have[x.id] = 1; got = true; } });
+      if (L.length) DRAW[s] = L;
+    });
+    return got;
+  }
+  if (MG) { DKEYS.forEach(function (k) { readBucket(k, lsRaw(k)); }); }
+  else { DRAW = S.get('ek_pro_draw', {}); if (!DRAW || typeof DRAW !== 'object' || Array.isArray(DRAW)) DRAW = {}; }
+  var legacyNew = MG ? takeLegacy() : false;
+  var saveT = null, saved = true, stLast = lsRaw('ek_pro');
+  /* owner 2026-12-13: a chart's work must never be lost. Every save also goes to IndexedDB (far more room than
+     localStorage), stamped with its time; on the next visit the newer copy wins, so a full localStorage or a half write
+     loses nothing. A save waiting for its timer is written at once when the page is hidden or closed. */
+  var IDB = null;
+  function idb() {
+    if (IDB) return IDB;
+    IDB = new Promise(function (ok, no) {
+      try { var r = indexedDB.open('ek_pro_keep', 1); r.onupgradeneeded = function () { r.result.createObjectStore('kv'); }; r.onsuccess = function () { ok(r.result); }; r.onerror = function () { no(r.error); }; }
+      catch (e) { no(e); }
+    });
+    IDB.catch(function () { });
+    return IDB;
+  }
+  function idbPut(v) { idb().then(function (db) { try { db.transaction('kv', 'readwrite').objectStore('kv').put(v, 'ws'); } catch (e) { } }, function () { }); }
+  function idbGet() { return idb().then(function (db) { return new Promise(function (ok) { try { var q = db.transaction('kv').objectStore('kv').get('ws'); q.onsuccess = function () { ok(q.result || null); }; q.onerror = function () { ok(null); }; } catch (e) { ok(null); } }); }, function () { return null; }); }
+  /* write the drawings: each symbol's list gets its change times and deletion marks, then is joined with what is on disk now
+     (another tab or the account may have written since) */
+  function writeDraws(at) {
+    if (!MG) return S.set('ek_pro_draw', DRAW);
+    var by = {}, ok = true, moved = [];
+    Object.keys(DRAW).concat(Object.keys(DBASE)).forEach(function (s) {
+      if (!SYM_RE.test(s)) return;
+      var k = bucketOf(s); by[k] = by[k] || {}; if (by[k][s]) return;
+      var base = DBASE[s] || { L: [], X: {} }, bid = {}, X = {}, cur = DRAW[s] || [], here = {};
+      base.L.forEach(function (x) { if (x && x.id != null) bid[x.id] = x; });
+      Object.keys(base.X).forEach(function (i) { X[i] = base.X[i]; });
+      var L = cur.map(function (x) { var y = stripJ(x), b = bid[x.id]; y.u = b && sameDraw(b, y) && +b.u ? +b.u : at; x.u = y.u; here[x.id] = 1; return y; });
+      base.L.forEach(function (x) { if (x && x.id != null && !here[x.id]) X[x.id] = at; });
+      by[k][s] = { L: L, X: X };
+    });
+    Object.keys(by).forEach(function (k) {
+      var disk = lsRaw(k), mine = MG.stable(by[k]), m = MG.mergeDraw(disk, mine);
+      if (m !== disk) { try { localStorage.setItem(k, m); } catch (e) { ok = false; return; } }
+      var before = MG.stable(Object.keys(by[k]).reduce(function (o, s) { o[s] = (DRAW[s] || []).map(stripJ); return o; }, {}));
+      readBucket(k, m);
+      var after = MG.stable(Object.keys(by[k]).reduce(function (o, s) { o[s] = (DRAW[s] || []).map(stripJ); return o; }, {}));
+      if (before !== after) moved.push(k);
+    });
+    if (moved.length) redrawAll();
+    return ok;
+  }
+  function redrawAll() { cells.forEach(function (c) { if (c.drawer) c.drawer.update(); c.ovl.update(); }); emit('draws', null); }
+  function writeNow() {
+    clearTimeout(saveT); saveT = null;
+    var at = Date.now(), ok1 = S.set('ek_pro', st), ok2 = writeDraws(at);
+    if (ok1) stLast = lsRaw('ek_pro');
+    if (ok1 && ok2) S.set('ek_pro_at_cache', at);
+    idbPut({ at: at, st: st, draw: DRAW });
+    saved = true; paintSaved(ok1 && ok2 ? 'ok' : 'err');
+  }
+  /* another tab or the account changed the saved copy while this page was open: take it in (nothing unsaved is waiting
+     here, so nothing of this page's is lost; with a change waiting, the write joins the two) */
+  function absorb(why) {
+    if (!MG) return;
+    if (saveT) { writeNow(); }
+    else {
+      var moved = false;
+      DKEYS.forEach(function (k) { var raw = lsRaw(k); if (raw !== DLAST[k]) { readBucket(k, raw); moved = true; } });
+      if (takeLegacy()) { moved = true; save(); }
+      if (moved) redrawAll();
+    }
+    var raw = lsRaw('ek_pro');
+    if (raw && raw !== stLast && !saveT) {
+      stLast = raw; var ns = null; try { ns = sane(JSON.parse(raw)); } catch (e) { }
+      if (ns && JSON.stringify(ns) !== JSON.stringify(st) && grid) { st = ns; buildGrid(); }
+    }
+  }
   function save() {
     saved = false; paintSaved();
-    clearTimeout(saveT); saveT = setTimeout(function () {
-      var ok1 = S.set('ek_pro', st), ok2 = S.set('ek_pro_draw', DRAW); saved = ok1 && ok2; paintSaved(saved ? 'ok' : 'err');
-    }, 350);
+    clearTimeout(saveT); saveT = setTimeout(writeNow, 350);
   }
+  function flushSave() { if (saveT) writeNow(); }
+  addEventListener('pagehide', flushSave);
+  d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'hidden') flushSave(); else absorb('back'); });
+  addEventListener('pageshow', function (e) { if (e.persisted) absorb('back'); });
+  addEventListener('ek:sync', function (e) { var c = (e.detail && e.detail.changed) || []; if (c.some(function (k) { return /^ek_pd_|^ek_pro(_draw)?$/.test(k); })) absorb('account'); });
   function paintSaved(x) { var e = $('#pm-saved'); if (!e) return; e.className = 'pm-saved ' + (x || (saved ? 'ok' : 'wait')); e.textContent = x === 'err' ? T('saveErr') : saved || x === 'ok' ? T('saved') : T('saving'); }
 
   /* ---------------------------------------------------------------- shared event bus */
@@ -2553,7 +2662,7 @@
     var pts = x.pts.slice(0, 400).filter(function (p) { return p && isFinite(p.t); }).map(function (p) { return { t: Math.round(+p.t), p: p.p == null ? null : +p.p }; });
     if (!pts.length) return null;
     var s = x.s || {}, col = /^#[0-9a-fA-F]{6}$/.test(s.c) ? s.c : '#f7931a';
-    var o = { c: col, w: Math.max(1, Math.min(6, +s.w || 2)), d: [0, 1, 2].indexOf(s.d) >= 0 ? s.d : 0, x: typeof s.x === 'string' ? s.x.slice(0, 120) : undefined, l: !!s.l, r: !!s.r, f: s.f !== false };
+    var o = { c: col, w: Math.max(1, Math.min(6, +s.w || 1)), d: [0, 1, 2].indexOf(s.d) >= 0 ? s.d : 0, x: typeof s.x === 'string' ? s.x.slice(0, 120) : undefined, l: !!s.l, r: !!s.r, f: s.f !== false };
     if (isFinite(s.fs)) o.fs = Math.max(8, Math.min(48, +s.fs));
     if (isFinite(s.fo)) o.fo = Math.max(0, Math.min(0.6, +s.fo));
     if (isFinite(s.dv)) o.dv = Math.max(0.5, Math.min(5, +s.dv));
@@ -2561,7 +2670,9 @@
     if (/^#[0-9a-fA-F]{6}$/.test(s.tc)) o.tc = s.tc;
     if (Array.isArray(s.lv)) { var lv = s.lv.slice(0, 24).map(Number).filter(function (v) { return isFinite(v) && v >= -10 && v <= 100; }); if (lv.length) o.lv = lv; }
     if (Array.isArray(s.hv)) { var hv = s.hv.filter(function (v) { return ['S', 'm', 'h', 'D', 'W', 'M'].indexOf(v) >= 0; }); if (hv.length) o.hv = hv; }
-    return { id: String(x.id || P.uid()).slice(0, 20), k: x.k, pts: pts, s: o, lk: !!x.lk, hd: !!x.hd };
+    var r = { id: String(x.id || P.uid()).slice(0, 20), k: x.k, pts: pts, s: o, lk: !!x.lk, hd: !!x.hd };
+    if (isFinite(x.u) && +x.u > 0) r.u = +x.u;
+    return r;
   }
   function csv() {
     var a = active(), bars = a.replay ? a.bars.slice(0, a.replay.i + 1) : a.bars; if (!bars.length) { toast(T('noData', { s: a.cfg.sym })); return; }
@@ -3689,7 +3800,8 @@
     });
     if (window.ResizeObserver) new ResizeObserver(debounce(fit, 60)).observe(d.body);
     addEventListener('storage', function (e) {
-      if (e.key === 'ek_pro_draw') { var nd = S.get('ek_pro_draw', {}); if (nd && typeof nd === 'object' && !Array.isArray(nd)) { DRAW = nd; cells.forEach(function (c) { c.drawer.update(); c.ovl.update(); }); } }
+      if (e.key && (/^ek_pd_[0-9a-f]$/.test(e.key) || e.key === 'ek_pro_draw')) absorb('tab');
+      if (!MG && e.key === 'ek_pro_draw') { var nd = S.get('ek_pro_draw', {}); if (nd && typeof nd === 'object' && !Array.isArray(nd)) { DRAW = nd; cells.forEach(function (c) { c.drawer.update(); c.ovl.update(); }); } }
       if (e.key) emit('storage', e.key);
     });
     addEventListener('load', function () { fit(); setTimeout(fit, 1200); setTimeout(fit, 3500); });
@@ -4187,21 +4299,33 @@
     if (!$('#pro')) return;
     P.setSaver(st.saver == null ? P.saverAuto : st.saver);
     build(); buildGrid(); pageText(); readShare();
+    if (legacyNew) save();                              /* drawings from the old single key move into the per-symbol keys */
     de.style.setProperty('--pm-bg', st.look.bg); root.classList.toggle('pm-light', isLight()); cells.forEach(setWatermark);
     /* /market/#lang and /market/#cur open the language or currency menu (the bot's «50 languages» button) */
     if (/^#(lang|cur)$/.test(location.hash)) { var mh = location.hash.slice(1); history.replaceState(null, '', location.pathname + location.search); setTimeout(mh === 'lang' ? langDialog : curDialog, 300); }
-    /* a chart restored from storage, a file or a link on a coin the site has no logo for moves to BTC; drawings on such
-       coins are not kept (the rule above, once the logo index is known) */
+    /* a chart restored from storage, a file or a link on a coin the site has no logo for moves to BTC (the rule above,
+       once the logo index is known). Its drawings stay saved (owner 2026-12-13: drawings are never deleted for him) */
     P.logos().then(function (L) {
       if (!L) return;
       /* P.hasLogo asks about the coin of a symbol (BTC_IRT, BTC_EUR → BTC; IR_USD, USDT_EUR → their own icons):
          L.has(symbol) alone sent every toman chart back to BTC on each visit */
       var has = function (s) { return P.hasLogo ? P.hasLogo(s) : L.has(s); };
-      var moved = 0, gone = Object.keys(DRAW).filter(function (s) { return !has(s); });
+      var moved = 0;
       cells.forEach(function (c) { if (!has(c.cfg.sym)) { c.setSym('BTC'); moved++; } });
-      gone.forEach(function (s) { delete DRAW[s]; });
-      if (moved || gone.length) { paintTop(); save(); emit('draws'); }
+      if (moved) { paintTop(); save(); emit('draws'); }
       if (moved) toast(T('noLogo'));
+    });
+    idbGet().then(function (k) {                       /* the copy in IndexedDB is newer (localStorage was full or cleared): use it */
+      var lsAt = +S.get('ek_pro_at_cache', 0) || 0;
+      if (!k || !k.st || !(k.at > lsAt + 1000)) { if (!k && lsAt) idbPut({ at: lsAt, st: st, draw: DRAW }); return; }
+      st = sane(k.st);
+      Object.keys(k.draw || {}).forEach(function (s) {                  /* join, never replace: what is here now stays */
+        if (!SYM_RE.test(s) || !Array.isArray(k.draw[s])) return;
+        var L = DRAW[s] || [], have = {}; L.forEach(function (x) { have[x.id] = 1; });
+        k.draw[s].map(cleanDraw).filter(Boolean).forEach(function (x) { if (!have[x.id]) L.push(x); });
+        if (L.length) DRAW[s] = L;
+      });
+      buildGrid(); paintTop(); emit('draws'); save();
     });
     setInterval(clockTick, 1000); clockTick();
     emit('ready');
