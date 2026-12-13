@@ -7,7 +7,7 @@
 #   4. starts the live, checks it, and adds the helper command: entekhab-stream status|logs|restart|stop|start|key|bench
 # The key is never printed. Nothing else on the server is changed.
 set -Eeuo pipefail
-COMMIT="af12b75df566f6e0d78135be2f5093ca28bd8fa8"
+COMMIT="15cb4f2d030b8b67aca3e957ac8d0d82509f62bd"
 DIR=/opt/entekhab/stream
 KEYF=/etc/entekhab/youtube-key
 SUID=10902
@@ -47,8 +47,8 @@ fi
 say "2/5 stream files"
 mkdir -p "$DIR"; cd "$DIR"
 get() { curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/stream/$1" -o "$1.new"; echo "$2  $1.new" | sha256sum -c --quiet || die "$1 did not match its checksum"; mv "$1.new" "$1"; }
-get stream.mjs f5b196378cfa19ab5046f790dbc3e4ccfc5818179073de46f1fffdc13e5d496d
-get overlay.js c74bee311a21960db2979603e980ffc1ec1030b481a63dfc822053620b9162e3
+get stream.mjs 857a13789a3805c26baf4dae5bb553fb114f3ee0bccab3d01a6743015246f767
+get overlay.js 8681ed9347d72d938433ab4a838114904e5d3400e04ef8ff6601aa1d22fa126a
 get Dockerfile 6a6415eee0afffc964a6b86a5617ddfc12735996d55421ff294c32ab1e48931f
 get docker-compose.yml 77c6f5899e9e98c569d70d3a8856d55902dcf26db2d1483c69b80a0452a77966
 ok "files checked"
@@ -66,26 +66,34 @@ diag() {
 }
 diag
 docker compose stop stream >/dev/null 2>&1 || true   # the old stream would share the processor with the measurement
-bench() {  # $1 width $2 height $3 kbps $4 preset
+bench() {  # $1 width $2 height $3 kbps $4 preset $5 extra page options $6 render scale
   docker run --rm --cpu-shares 8192 --shm-size 1g --read-only --tmpfs /tmp:size=2g,mode=1777 --user "$SUID:$SUID" --cap-drop ALL \
     --security-opt no-new-privileges:true -e MODE=bench -e GL=llvmpipe -e WIDTH="$1" -e HEIGHT="$2" -e VBITRATE="$3" -e PRESET="$4" \
-    -e 'PAGE_URL=https://entekhab.net/battle/?stream=1&reload=0' entekhab-stream:1 2>/dev/null | sed -n 's/^#bench //p' | tail -1
+    -e RENDER_SCALE="$6" -e "PAGE_URL=https://entekhab.net/battle/?stream=1&reload=0$5" entekhab-stream:1 2>/dev/null | sed -n 's/^#bench //p' | tail -1
 }
-pick() {  # prints: width height kbps preset pagefps
-  local W=$1 H=$2 B=$3 P=$4 r pf ef
-  r=$(bench "$W" "$H" "$B" "$P"); [ -n "$r" ] || { echo "0 0 0 x 0"; return; }
+pick() {  # $1-$4 as bench, $5 extra page options, $6 render scale; prints: width height kbps preset scenefps encoderfps extra scale
+  local W=$1 H=$2 B=$3 P=$4 X=${5:-} S=${6:-1} r pf ef
+  r=$(bench "$W" "$H" "$B" "$P" "$X" "$S"); [ -n "$r" ] || { echo "0 0 0 x 0 0 - 1"; return; }
   pf=$(jq -r '.pageFpsEncoding' <<<"$r"); ef=$(jq -r '.encodeFps' <<<"$r")
-  echo "     ${W}x${H} ${B}k ${P}: page ${pf} fps while sending, encoder ${ef} fps, price: $(jq -r '.price' <<<"$r")" >&2
+  echo "     ${W}x${H} ${B}k ${P}${X:+, light view (drawn at ${S}x)}: scene ${pf} fps while sending, encoder ${ef} fps, price: $(jq -r '.price' <<<"$r")" >&2
   if awk "BEGIN{exit !($ef < 28)}"; then
-    [ "$P" = veryfast ] && { pick "$W" "$H" "$B" superfast; return; }
-    [ "$P" = superfast ] && { pick "$W" "$H" "$B" ultrafast; return; }
+    [ "$P" = veryfast ] && { pick "$W" "$H" "$B" superfast "$X" "$S"; return; }
+    [ "$P" = superfast ] && { pick "$W" "$H" "$B" ultrafast "$X" "$S"; return; }
   fi
-  echo "$W $H $B $P $pf $ef"
+  echo "$W $H $B $P $pf $ef ${X:--} $S"
 }
-read -r W H B P PF EF < <(pick 1280 720 4500 veryfast)   # 720p, Omid's choice (Dec 13)
+# 720p (Omid's choice, Dec 13). The encoder starts on superfast to leave the processor to the scene. When the scene is slow,
+# a light view is measured too: drawn smaller and enlarged to 720p, without smoke, dust and muzzle flashes. It is kept
+# only when it is clearly smoother.
+read -r W H B P PF EF X S < <(pick 1280 720 4500 superfast)
 [ "$W" != 0 ] || die "the test run did not start; see: docker logs (or run again)"
+if awk "BEGIN{exit !($PF < 20)}"; then
+  read -r W2 H2 B2 P2 PF2 EF2 X2 S2 < <(pick 1280 720 4500 superfast '&fx=0' 0.6)
+  if [ "$W2" != 0 ] && awk "BEGIN{exit !($PF2 >= $PF * 1.15 && $EF2 >= 27)}"; then W=$W2; H=$H2; B=$B2; P=$P2; PF=$PF2; EF=$EF2; X=$X2; S=$S2; fi
+fi
+[ "$X" = - ] && X=""
 awk "BEGIN{exit !($EF >= 27)}" || die "this server can't encode the picture fast enough (encoder ${EF} fps)"
-ok "chosen: ${W}x${H}, 30 fps sent, ${B} kbps, preset ${P}; the 3D scene itself moves at about ${PF} fps on this server"
+ok "chosen: ${W}x${H}, 30 fps sent, ${B} kbps, preset ${P}${X:+, light view}; the 3D scene itself moves at about ${PF} fps on this server"
 SMEM=3g; [ "$MEM_MB" -lt 4000 ] && SMEM=2g
 cat > .env <<EOF
 WIDTH=$W
@@ -94,7 +102,8 @@ FPS=30
 VBITRATE=$B
 PRESET=$P
 GL=llvmpipe
-PAGE_URL=https://entekhab.net/battle/?stream=1
+PAGE_URL=https://entekhab.net/battle/?stream=1$X
+RENDER_SCALE=$S
 STREAM_MEM=$SMEM
 STREAM_CPU_SHARES=8192
 EOF
