@@ -1,0 +1,881 @@
+{
+ "slug": "2026-12-13-managing-positive-stock-bond-correlations-in-risk-parity-delever",
+ "date": "2026-12-13",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-13T19:44:15+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "US10Y",
+  "DXY",
+  "VIX",
+  "NDX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 7066.17,
+   "chg_1d": 0.28,
+   "chg_1w": -3.16,
+   "chg_1m": -7.26,
+   "chg_1y": 2.61,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 26312.85,
+   "chg_1d": 1.28,
+   "chg_1w": -2.17,
+   "chg_1m": -7.27,
+   "chg_1y": 2.08,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 105.51,
+   "chg_1d": -0.15,
+   "chg_1w": 0.58,
+   "chg_1m": 2.53,
+   "chg_1y": 6.8,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 23.25,
+   "chg_1d": -11.36,
+   "chg_1w": 7.29,
+   "chg_1m": 24.33,
+   "chg_1y": 40.91,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-11",
+   "close": 4.883,
+   "chg_1d": -0.93,
+   "chg_1w": -2.77,
+   "chg_1m": -2.3,
+   "chg_1y": 17.27,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-10",
+   "close": 4.93,
+   "chg_1m": 0.05,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11,
+     12,
+     13
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     14
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ],
+    [
+     10,
+     17
+    ]
+   ],
+   [
+    [
+     18
+    ],
+    [
+     19
+    ],
+    [
+     8,
+     9,
+     20
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    []
+   ],
+   [
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p"
+   ],
+   [
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    10
+   ],
+   [
+    11
+   ],
+   [
+    21
+   ],
+   [
+    13
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    [
+     {
+      "expr": "100000 × -7.26 ÷ 100",
+      "result": "-7260.00",
+      "given": {
+       "hypothetical allocation (USD)": 100000.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    []
+   ],
+   [
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Managing Positive Stock-Bond Correlations in Risk Parity Deleveraging Regimes",
+   "dek": "Learn how shifting cross-asset correlation regimes force multi-asset strategies to liquidate positions and how quantitative traders construct robust hedging frameworks.",
+   "sections": [
+    {
+     "h": "Macro Context: Hawkish Central Bank Tightening and the Co-Movement of Yields and Equities",
+     "t": [
+      "The Federal Reserve funds target range stands at 4.0–4.25%. Market-implied odds on Kalshi for the January 27, 2027 Federal Reserve meeting indicate a 73.8% probability of a 25 basis point rate hike, a 22.8% probability of a hold, and a 2.5% probability of a larger rate hike. For the March 17, 2027 meeting, market probabilities pricing reflects a 54.4% chance of a 25 basis point rate hike and a 38.7% chance of a hold.",
+      "Financial reporting indicates that the central bank shifted its perspective on inflation and adopted stronger rhetoric regarding interest rate increases, heightening concerns that tighter monetary policy will restrict economic growth. Commentators observe that shifts in central bank policy expectations reduced implicit market support structures.",
+      "As of December 11, 2026, the S&P 500 closed at 7066.17 points, reflecting a 1-month decline of 7.26%, while the Nasdaq 100 closed at 26312.85 points with a 1-month decline of 7.27%. Concurrently, the US 10-year Treasury yield closed at 4.883%, the US dollar index reached 105.51 points with a 1-month rise of 2.53%, and the Volatility Index closed at 23.25 points after increasing 24.33% over 1 month.",
+      "For example, an investor holding a hypothetical 100000 USD allocation strictly in equity benchmark assets would experience a substantial monthly valuation reduction under these prevailing market moves."
+     ]
+    },
+    {
+     "h": "The Quantitative Framework: Stock-Bond Correlation Dynamics and Risk Parity Mechanics",
+     "t": [
+      "Risk parity is an investment management framework focused on allocating portfolio risk, defined as volatility, rather than allocating capital. By scaling asset allocations to match an equal risk level, risk parity aims to achieve a higher Sharpe ratio than traditional portfolios.",
+      "Traditional modern portfolio theory relies on mean-variance optimization to combine financial assets so that expected return is maximized for a given level of risk. Diversification reduces total portfolio variance when asset returns do not move in perfect synchrony, as correlation measures the linear relationship between random variables.",
+      "The annualized variance of a standard two-asset portfolio containing equities and bonds is expressed as the sum of weighted asset variances plus twice their weighted cross-asset covariance. When the stock-bond correlation coefficient is negative, the covariance term subtracts from overall portfolio variance, providing an inherent volatility cushion that allows funds to apply leverage.",
+      "When inflation shocks or monetary tightening force stock prices down while simultaneously driving bond yields up and bond prices down, the stock-bond correlation shifts from negative to positive. Because positive correlation increases total portfolio variance without any change in individual asset volatilities, volatility-targeted funds are required to reduce leverage automatically, initiating multi-asset liquidation cascades."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Research on Inflation Uncertainty, Discount Rate Shocks, and Correlation Regimes",
+     "t": [
+      "Empirical research demonstrated that the covariance between US Treasury bond returns and stock returns varies significantly across macroeconomic regimes. Analyzing data from 1953 to 2014, it was found that stock-bond covariance was slightly positive on average, reached high levels in the early 1980s, but turned strongly negative during economic downturns in 2001 and 2007 to 2009. A structural model showed that the decline in this covariance since the early 1980s has driven down the model-implied term premium on 10-year Treasury bonds by about two percentage points.",
+      "A study examined the economic drivers of stock and bond return comovements using a dynamic factor model. It revealed that macroeconomic fundamentals contribute relatively little to explaining return correlations directly, whereas market liquidity proxies play a more important role for cross-asset comovements.",
+      "Research investigated the relation between stock market uncertainty and cross-market pricing. It documented a negative forward-looking relationship between option-implied volatility measures and future stock-bond return correlations, showing that stock-bond diversification benefits increase with stock market uncertainty.",
+      "Risk aversion functions derived from options prices and realized returns on the S&P 500 index changed dramatically around the 1987 crash. Risk parity models remain vulnerable to structural shifts in correlation regimes, experiencing severe underperformance during periods such as the Q1 2020 sell-off."
+     ]
+    },
+    {
+     "h": "Identifying Deleveraging Signals: Tracking Volatility-Targeted Funds and Cross-Asset Beta",
+     "t": [
+      "Heavy days of stock selling and high market volatility have led investing experts to examine mass hedge fund moves as a swing factor.",
+      "Cross-asset volatility modeling shows strong similarities in realized volatility patterns across equities, currencies, and fixed income. Exploiting these similarities through panel-based estimation results in superior out-of-sample risk forecasts.",
+      "Jerome Schneider at Pimco highlights that high-yield fixed income exchange-traded funds serve as a strategic tool for investors to navigate the turbulent stock market. As of December 11, 2026, the Volatility Index closed at 23.25 points and the US 10-year yield closed at 4.883%."
+     ]
+    },
+    {
+     "h": "Step-by-Step Risk Management: Portfolio Rebalancing and Hedging Positive Correlation Spikes",
+     "t": [
+      "Step 2: Update the portfolio variance equation using real-time asset volatilities and the newly measured positive stock-bond correlation coefficient.",
+      "Step 3: Determine the required target leverage ratio by dividing the mandated target portfolio volatility by the updated unleveraged portfolio volatility.",
+      "Step 4: Execute proportional capital reductions across both stock and bond positions to bring overall portfolio volatility back to its target ceiling.",
+      "When stock-bond correlations turn positive, nominal bonds provide reduced diversification benefits against simultaneous asset drops."
+     ]
+    },
+    {
+     "h": "Practical Worked Example: Calculating Risk Parity Allocation Adjustments Using Today's Market Data",
+     "t": [
+      "To calculate the required percentage reduction in portfolio leverage following this correlation regime shift, divide the difference in leverage multipliers by the initial leverage factor."
+     ]
+    },
+    {
+     "h": "Common Pitfalls and Execution Mistakes During Multi-Asset Liquidation Cascades",
+     "t": [
+      "Delaying leverage reductions during sudden stock-bond correlation spikes transforms routine risk rebalancing into severe forced liquidation as market depth deteriorates."
+     ]
+    }
+   ],
+   "checklist": [
+    "Recalculate target portfolio leverage multipliers immediately whenever stock-bond correlation turns positive.",
+    "Track interest rate hike probabilities from policy decision markets to anticipate fixed-income volatility.",
+    "Monitor cross-asset volatility indicators alongside benchmark bond yields to spot institutional liquidations.",
+    "Maintain liquidity buffers in short-duration instruments to execute rebalancing without excessive slippage."
+   ],
+   "mistakes": [
+    "Assuming long-duration Treasury bonds always provide downside protection during equity market declines.",
+    "Delaying automated deleveraging execution when positive correlation spikes total portfolio variance.",
+    "Relying on historical static covariance matrices instead of dynamic, forward-looking implied volatility inputs."
+   ],
+   "terms": [
+    [
+     "Risk Parity",
+     "An investment management approach focused on allocating risk based on volatility rather than capital."
+    ],
+    [
+     "Modern Portfolio Theory",
+     "A mathematical framework for assembling a portfolio of assets to maximize expected return for a given level of risk."
+    ],
+    [
+     "Duration",
+     "A measure of the price sensitivity of a fixed-income asset to changes in yield."
+    ],
+    [
+     "Correlation",
+     "A statistical measure of the extent to which two random variables are linearly related."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "مدیریت همبستگی مثبت سهام و اوراق قرضه در رژیم‌های اهرم‌زدایی «ریسک پاریتی»",
+   "dek": "بیاموزید که چگونه تغییر رژیم‌های همبستگی بین-دارایی، استراتژی‌های چنددارایی را مجبور به نقد کردن موقعیت‌ها می‌کند و چگونه معامله‌گران کمی چارچوب‌های پوشش ریسک (Hedging) مستحکمی را طراحی می‌کنند.",
+   "sections": [
+    {
+     "h": "بستر اقتصاد کلان: انقباض هاوکیِ بانک مرکزی و هم‌حرکتی بازدهی و سهام",
+     "t": [
+      "محدوده هدف نرخ بهره فدرال رزرو روی 4.0–4.25% قرار دارد. شانسی که بازار بر اساس پیش‌بینی‌های Kalshi برای نشست 27 ژانویه 2027 فدرال رزرو برآورد کرده، نشان‌دهنده احتمال 73.8% برای افزایش 25 نقطه پایه‌ای (bps) نرخ بهره، احتمال 22.8% برای عدم تغییر نرخ و احتمال 2.5% برای افزایش بیشتر نرخ بهره است. برای نشست 17 مارس 2027، قیمت‌گذاری احتمالات بازار بازتاب‌دهنده شانس 54.4% برای افزایش 25 نقطه پایه‌ای نرخ بهره و شانس 38.7% برای عدم تغییر است.",
+      "گزارش‌های مالی نشان می‌دهد که بانک مرکزی دیدگاه خود را در مورد تورم تغییر داده و ادبیات سخت‌گیرانه‌تری را در قبال افزایش نرخ بهره اتخاذ کرده است؛ موضوعی که نگرانی‌ها را در مورد اینکه سیاست پولی انقباضی‌تر باعث محدود شدن رشد اقتصادی شود، افزایش داده است. تحلیل‌گران خاطرنشان می‌کنند که تغییر در انتظارات مربوط به سیاست‌های بانک مرکزی، ساختارهای حمایتی ضمنی بازار را تضعیف کرده است.",
+      "تا تاریخ 11 دسامبر 2026، شاخص S&P 500 در 7066.17 واحد بسته شد که نشان‌دهنده افت 1-ماهه 7.26% است، در حالی که Nasdaq 100 در 26312.85 واحد با افت 1-ماهه 7.27% به کار خود پایان داد. هم‌زمان، بازده اوراق قرضه 10 ساله خزانه‌داری آمریکا در 4.883% بسته شد، شاخص دلار آمریکا به 105.51 واحد با رشد 1-ماهه 2.53% رسید و شاخص Volatility Index پس از رشد 24.33% در 1 ماه، در 23.25 واحد بسته شد.",
+      "به عنوان مثال، سرمایه‌گذاری که یک سبد فرضی 100000 USD را صرفاً در دارایی‌های شاخص سهام نگهداری می‌کند، تحت این تحرکات حاکم بر بازار، افت ارزش ماهانه چشمگیری را تجربه خواهد کرد."
+     ]
+    },
+    {
+     "h": "چارچوب کمی: دینامیک همبستگی سهام-اوراق قرضه و مکانیسم‌های ریسک پاریتی",
+     "t": [
+      "استراتژی ریسک پاریتی (Risk Parity) یک چارچوب مدیریت سرمایه‌گذاری با تمرکز بر تخصیص ریسک سبد دارایی (تعریف‌شده به عنوان نوسان‌پذیری یا Volatility) به جای تخصیص سرمایه است. ریسک پاریتی با مقیاس‌بندی تخصیص دارایی‌ها برای دستیابی به سطح ریسک برابر، به دنبال تحقق نسبت شارپ (Sharpe ratio) بالاتری نسبت به سبدهای مدرن سنتی است.",
+      "نظریه مدرن سبد دارایی (MPT) سنتی بر بهینه‌سازی میانگین-واریانس برای ترکیب دارایی‌های مالی متکی است تا بازده مورد انتظار به ازای سطح مشخصی از ریسک بیشینه شود. زمانی که بازده دارایی‌ها هم‌گام و کامل با یکدیگر حرکت نمی‌کنند، تنوع‌بخشی باعث کاهش واریانس کل سبد می‌شود، زیرا همبستگی، رابطه خطی بین متغیرهای تصادفی را اندازه‌گیری می‌کند.",
+      "واریانس سالانه یک سبد دارایی استاندارد متشکل از دو دارایی (سهام و اوراق قرضه) به صورت مجموع واریانس‌های وزنی دارایی‌ها بعلاوه دو برابر کوواریانس وزنی بین-دارایی آنها بیان می‌شود. زمانی که ضریب همبستگی سهام و اوراق قرضه منفی است، عبارت کوواریانس از واریانس کل سبد کسر می‌شود و یک سپر نوسانی ذاتی ایجاد می‌کند که به صندوق‌ها اجازه می‌دهد از اهرم (Leverage) استفاده کنند.",
+      "هنگامی که شوک‌های تورمی یا انقباض‌های پولی، قیمت سهام را پایین می‌آورند و هم‌زمان بازده اوراق قرضه را بالا برده و قیمت اوراق را کاهش می‌دهند، همبستگی سهام و اوراق قرضه از منفی به مثبت تغییر می‌کند. از آنجایی که همبستگی مثبت باعث افزایش واریانس کل سبد بدون هیچ تغییری در نوسان‌پذیری دارایی‌های فردی می‌شود، صندوق‌های با هدف‌گذاری نوسان (Volatility-targeted) موظفند اهرم خود را به طور خودکار کاهش دهند که این امر آبشاری از فروش و نقدسازی چنددارایی را آغاز می‌کند."
+     ]
+    },
+    {
+     "h": "شواهد تجربی: پژوهش درباره عدم قطعیت تورم، شوک‌های نرخ تنزیل و رژیم‌های همبستگی",
+     "t": [
+      "تحقیقات تجربی نشان داده است که کوواریانس بین بازده اوراق قرضه خزانه‌داری آمریکا و بازده سهام در رژیم‌های مختلف اقتصاد کلان به طور قابل توجهی متغیر است. با بررسی داده‌های سال‌های 1953 تا 2014، مشخص شد که کوواریانس سهام و اوراق قرضه به طور متوسط کمی مثبت بوده، در اوایل دهه 1980 به سطوح بالایی رسیده، اما در طول رکودهای اقتصادی سال 2001 و 2007 تا 2009 به شدت منفی شده است. یک مدل ساختاری نشان داد که کاهش این کوواریانس از اوایل دهه 1980، پریمیوم زمانی (Term Premium) ضمنی مدل را برای اوراق قرضه 10 ساله خزانه‌داری حدود دو درصد کاهش داده است.",
+      "یک مطالعه، محرک‌های اقتصادی هم‌حرکتی بازده سهام و اوراق قرضه را با استفاده از مدل فاکتور پویا مورد بررسی قرار داد. این مطالعه نشان داد که بنیان‌های اقتصاد کلان سهم نسبتاً کمی در توضیح مستقیم همبستگی بازده دارند، در حالی که شاخص‌های نقدشوندگی بازار نقش مهم‌تری ایفا می‌کنند.",
+      "پژوهش‌ها رابطه بین عدم قطعیت بازار سهام و قیمت‌گذاری بین-بازاری را بررسی کرده‌اند. این پژوهش‌ها یک رابطه آینده‌نگر منفی بین معیارهای نوسان‌پذیری ضمنی آپشن و همبستگی‌های آتی بازده سهام-اوراق قرضه را به ثبت رسانده‌اند که نشان می‌دهد مزایای تنوع‌بخشی سهام و اوراق قرضه با افزایش عدم قطعیت در بازار سهام افزایش می‌یابد.",
+      "توابع ریسک‌گریزی برگرفته از قیمت‌های آپشن و بازده‌های محقق‌شده شاخص S&P 500 در جریان کراش سال 1987 به شدت تغییر کرد. مدل‌های ریسک پاریتی همچنان در برابر تغییرات ساختاری در رژیم‌های همبستگی آسیب‌پذیر هستند و در دوره‌هایی مانند ریزش سهام در Q1 2020، افت عملکرد شدیدی را تجربه می‌کنند."
+     ]
+    },
+    {
+     "h": "شناسایی سیگنال‌های اهرم‌زدایی: ردگیری صندوق‌های با هدف‌گذاری نوسان و بتای بین-دارایی",
+     "t": [
+      "روزهای سنگین فروش سهام و نوسان‌های بالای بازار موجب شده تا کارشناسان سرمایه‌گذاری تحرکات انبوه صندوق‌های پوشش ریسک (Hedge Funds) را به عنوان یک فاکتور تعیین‌کننده و نوسان‌ساز بررسی کنند.",
+      "مدل‌سازی نوسانات بین-دارایی، شباهت‌های قوی در الگوهای نوسان محقق‌شده در میان سهام، ارزها و اوراق قرضه با درآمد ثابت را نشان می‌دهد. بهره‌برداری از این شباهت‌ها از طریق برآورد مبتنی بر پانل، منجر به پیش‌بینی‌های ریسک خارج از نمونه برتر می‌شود.",
+      "Jerome Schneider در موسسه Pimco خاطرنشان می‌کند که صندوق‌های قابل معامله (ETF) اوراق قرضه با درآمد ثابت و بازده بالا به عنوان ابزاری استراتژیک برای سرمایه‌گذاران جهت عبور از نوسانات بازار سهام عمل می‌کنند. تا تاریخ 11 دسامبر 2026، شاخص Volatility Index در 23.25 واحد و بازده اوراق 10 ساله آمریکا در 4.883% بسته شد."
+     ]
+    },
+    {
+     "h": "مدیریت ریسک گام‌به‌گام: بازتنظیم سبد دارایی و پوشش جهش‌های همبستگی مثبت",
+     "t": [
+      "گام 2: معادله واریانس سبد دارایی را با استفاده از نوسان‌پذیری لحظه‌ای دارایی‌ها و ضریب همبستگی مثبت تازه اندازه‌گیری‌شده سهام-اوراق قرضه به‌روزرسانی کنید.",
+      "گام 3: نسبت اهرم هدف مورد نیاز را از تقسیم نوسان‌پذیری هدف تعیین‌شده برای سبد بر نوسان‌پذیری به‌روزرسانی‌شده سبد بدون اهرم به دست آورید.",
+      "گام 4: کاهش متناسب سرمایه را در هر دو موقعیت سهام و اوراق قرضه اجرا کنید تا نوسان‌پذیری کل سبد به سقف هدف خود بازگردد.",
+      "هنگامی که همبستگی سهام و اوراق قرضه مثبت می‌شود، اوراق قرضه اسمی مزایای تنوع‌بخشی کمتری را در برابر افت هم‌زمان دارایی‌ها ارائه می‌دهند."
+     ]
+    },
+    {
+     "h": "مثال کاربردی عملی: محاسبه تعدیلات تخصیص ریسک پاریتی با داده‌های امروز بازار",
+     "t": [
+      "برای محاسبه درصد کاهش مورد نیاز در اهرم سبد دارایی پس از این تغییر رژیم همبستگی، تفاوت ضریب‌های اهرم را بر فاکتور اهرم اولیه تقسیم کنید."
+     ]
+    },
+    {
+     "h": "دام‌های رایج و اشتباهات اجرایی در طول آبشارهای نقدسازی چنددارایی",
+     "t": [
+      "تأخیر در کاهش اهرم هنگام جهش‌های ناگهانی همبستگی سهام و اوراق قرضه، با تضعیف عمق بازار، بازتنظیم معمول ریسک را به نقدسازی اجباری و شدید تبدیل می‌کند."
+     ]
+    }
+   ],
+   "checklist": [
+    "هر زمان که همبستگی سهام و اوراق قرضه مثبت شد، ضرایب اهرم هدف سبد دارایی را بلافاصله مجدداً محاسبه کنید.",
+    "احتمالات افزایش نرخ بهره را از بازارهای پیش‌بینی تصمیمات سیاست‌گذاری دنبال کنید تا نوسانات درآمد ثابت را پیش‌بینی نمایید.",
+    "شاخص‌های نوسان بین-دارایی را در کنار بازده اوراق قرضه شاخص رصد کنید تا نقدسازی‌های نهادی را شناسایی کنید.",
+    "ذخایر نقدشوندگی را در ابزارهای کوتاه‌مدت حفظ کنید تا بازتنظیم سبد (Rebalancing) بدون لغزش قیمت (Slippage) شدید انجام شود."
+   ],
+   "mistakes": [
+    "فرض اینکه اوراق قرضه بلندمدت خزانه‌داری همیشه در طول افت بازار سهام پوشش ریسک نزولی ایجاد می‌کنند.",
+    "تأخیر در اجرای اهرم‌زدایی خودکار زمانی که همبستگی مثبت باعث جهش واریانس کل سبد می‌شود.",
+    "اتکا به ماتریس‌های کوواریانس ایستا و تاریخی به جای داده‌های پویا و آینده‌نگر نوسان‌پذیری ضمنی."
+   ],
+   "terms": [
+    [
+     "Risk Parity",
+     "یک رویکرد مدیریت سرمایه‌گذاری با تمرکز بر تخصیص ریسک بر اساس نوسان‌پذیری به جای تخصیص سرمایه."
+    ],
+    [
+     "Modern Portfolio Theory",
+     "یک چارچوب ریاضی برای تشکیل سبدی از دارایی‌ها به منظور بیشینه‌سازی بازده مورد انتظار به ازای سطح مشخصی از ریسک."
+    ],
+    [
+     "Duration",
+     "معیاری برای حساسیت قیمت یک دارایی با درآمد ثابت نسبت به تغییرات بازدهی (Yield)."
+    ],
+    [
+     "Correlation",
+     "یک معیار آماری از میزان رابطه خطی بین دو متغیر تصادفی."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بەڕێوەبردنی هاوپەیوەندیی ئەرێنیی نێوان پشک و سەنەد لە ڕژێمەکانی کەمکردنەوەی بەکارهێنانی قەرز لە هاوسەنگیی مەترسیدا",
+   "dek": "فێربە چۆن گۆڕانی ڕژێمەکانی هاوپەیوەندیی نێوان سەرمایە جیاوازەکان ستراتیژییە فرە-سەرمایەیییەکان ناچار دەکات بە فرۆشتن و داماڵینی پۆزیشنەکان و چۆن بازرگانانی چەندایەتی چوارچێوەی بەهێزی پەرژینکردن (هێجینگ) دروست دەکەن.",
+   "sections": [
+    {
+     "h": "پێنوێنی ماکرۆ: توندکردنەوەی شەڕەنگێزانەی بانکی ناوەندی و جووڵەی هاوبەشی ڕاسپاردەکان و پشکەکان",
+     "t": [
+      "مەودای ئامانجی ڕێژەی سوودی فیدراڵ ڕەزێرڤ لە 4.0–4.25% وەستاوە. ئەگەرەکانی بازاڕ لەسەر Kalshi بۆ کۆبوونەوەی 27ی کانوونی دووەمی 2027ی فیدراڵ ڕەزێرڤ ئاماژە بە ئەگەری 73.8% دەکەن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی، 22.8% بۆ هێشتنەوەی وەکو خۆی، و 2.5% بۆ بەرزکردنەوەیەکی گەورەتر. بۆ کۆبوونەوەی 17ی ئازاری 2027، نرخاندنی ئەگەرەکانی بازاڕ ڕەنگدانەوەی 54.4% شانسە بۆ بەرزکردنەوەی 25 خاڵی بنەڕەتی و 38.7% شانس بۆ هێشتنەوەی وەکو خۆی.",
+      "ڕاپۆرتە داراییەکان ئاماژە بەوە دەکەن کە بانکی ناوەندی ڕوانگەی خۆی لەسەر هەڵاوسان گۆڕیوە و وتاری توندتری لەبارەی بەرزکردنەوەی ڕێژەی سوود گرتووەتە بەر، ئەمەش نیگەرانییەکانی زیاتر کردووە کە سیاسەتی نەقدیی توندتر گەشەی ئابووری سنووردار دەکات. شیکەرەوان تێبینی دەکەن کە گۆڕانکاری لە چاوەڕوانییەکانی سیاسەتی بانکی ناوەندی پێکهاتەکانی پشتیوانیی شاراوەی بازاڕی کەمکردووەتەوە.",
+      "تاکو 11ی کانونی یەکەمی 2026، پێنوێنی S&P 500 لە ئاستی 7066.17 خاڵدا داخرت، کە ڕەنگدانەوەی دابەزینی 1-مانگە بە ڕێژەی 7.26%، لەکاتێکدا Nasdaq 100 لە ئاستی 26312.85 خاڵدا داخرا بە دابەزینی 1-مانگەی 7.27%. لە هەمان کاتدا، ڕاسپاردەی سەنەدی 10-ساڵەی گەنجینەی ئەمریکا لە 4.883% داخرا، پێنوێنی دۆلاری ئەمریکی گەیشتە 105.51 خاڵ بە بەرزبوونەوەی 1-مانگەی 2.53%، و پێنوێنی سەرهەڵدانی جیاوازی (Volatility Index) لە 23.25 خاڵدا داخرا دوای بەرزبوونەوەی 24.33% لە ماوەی 1 مانگدا.",
+      "بۆ نموونە، وەبەرهێنەرێک کە تەرخانکردنێکی گریمانەیی 100000 USDی بە تەواوی لە سەرمایەکانی بێنچمارکی پشکدا هەبێت، تووشی دابەزینێکی بەرچاوی بەهای مانگانە دەبێت لەژێر توندیی ئەم جووڵانەی ئێستای بازاڕدا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی چەندایەتی: دینامیکی هاوپەیوەندیی پشک-سەنەد و میکانیزمەکانی هاوسەنگیی مەترسی",
+     "t": [
+      "هاوسەنگیی مەترسی (Risk Parity) چوارچێوەیەکی بەڕێوەبردنی وەبەرهێنانە کە تەرکەز دەکاتە سەر تەرخانکردنی مەترسیی پۆرتفۆلیۆ، کە بە نەسەقامگیری (volatility) پێناسە دەکرێت، نەک تەرخانکردنی سەرمایە. بە پێوەردارکردنی تەرخانکردنی سەرمایەکان بۆ گونجاندن لەگەڵ ئاستێکی یەکسانی مەترسی، هاوسەنگیی مەترسی ئامانجی بەدەستهێنانی ڕێژەی شارپی بەرزترە بەراورد بە پۆرتفۆلیۆ نەریتییەکان.",
+      "تیۆریی هاوچەرخی پۆرتفۆلیۆی نەریتی پشت بە گونجاندنی ناوەند-بەVariance دەبەستێت بۆ تێکەڵکردنی سەرمایە داراییەکان بە شێوازێک کە گەڕانەوەی چاوەڕوانکراو بۆ ئاستێکی دیاریکراوی مەترسی بپەڕێنرێتەوە. جۆراوجۆرکردن (Diversification) بەVarianceی گشتیی پۆرتفۆلیۆ کەم دەکاتەوە کاتێک گەڕانەوەی سەرمایەکان بە هاوئاهەنگیی تەواو نەجووڵێنەوە، چونکە هاوپەیوەندی پێوەری پەیوەندیی هێڵیی نێوان گۆڕاوە هەڕەمەکییەکانە.",
+      "بەVarianceی ساڵانەکراوی پۆرتفۆلیۆیەکی ستانداری دوو-سەرمایەیی کە پشک و سەنەد لەخۆدەگرێت، دەربڕینی لێدەکرێت وەک کۆی بەVarianceی کێشکراوی سەرمایەکان کۆی دوو ئەوەندەی کۆبەVarianceی کێشکراوی نێوان سەرمایەکان. کاتێک هاوکۆڵەی هاوپەیوەندیی پشک-سەنەد نەرێنییە، دەستەواژەی کۆبەVariance لە بەVarianceی گشتیی پۆرتفۆلیۆ کەمدەکاتەوە، کە ئەمەش سەرینێکی سروشتیی نەسەقامگیری دابین دەکات و ڕێگە بە سندوقەکان دەدات قەرز (leverage) بەکاربهێنن.",
+      "کاتێک شۆکەکانی هەڵاوسان یاخود توندکردنەوەی نەقدی نرخەکانی پشک بەرەو خوارەوە ناچار دەکەن لە هەمان کاتدا ڕاسپاردەی سەنەدەکان بەرز دەکەنەوە و نرخی سەنەدەکان دادەبەزێنن، هاوپەیوەندیی پشک-سەنەد لە نەرێنییەوە دەگۆڕێت بۆ ئەرێنی. چونکە هاوپەیوەندیی ئەرێنی بەVarianceی گشتیی پۆرتفۆلیۆ بەرز دەکاتەوە بێ ئەوەی هیچ گۆڕانکارییەک لە نەسەقامگیریی سەرمایە تاکەکەسییەکاندا ڕووبدات، سندوقە ئامانجدارەکانی نەسەقامگیری ناچار دەبن بە شێوەیەکی ئۆتۆماتیکی قەرز کەم بکنندەوە، کە ئەمەش زنجیرەی فرۆشتن و داماڵینی فرە-سەرمایەیی دەستپێدەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەزموونی: توێژینەوە لەسەر نادیاریی هەڵاوسان، شۆکەکانی ڕێژەی دابەزاندن، و ڕژێمەکانی هاوپەیوەندی",
+     "t": [
+      "توێژینەوە ئەزموونییەکان دەریانخستووە کە کۆبەVarianceی نێوان گەڕانەوەی سەنەدەکانی گەنجینەی ئەمریکا و گەڕانەوەی پشکەکان بە شێوەیەکی بەرچاو لە سەرانسەری ڕژێمە ئابوورییە گەورەکاندا جیاوازە. بە شیکردنەوەی داتاکانی ساڵی 1953 تا 2014، دەرکەوت کە کۆبەVarianceی پشک-سەنەد بە تێکڕا بە شێوەیەکی کەم ئەرێنی بووە، لە سەرەتای ساڵانی 1980 گەیشتووەتە ئاستێکی بەرز، بەڵام لە کاتی دابەزینی ئابووریی ساڵانی 2001 و 2007 تا 2009دا بە توندی بووەتە نەرێنی. مودێلێکی پێکهاتەیی دەریخست کە دابەزینی ئەم کۆبەVarianceیە لە سەرەتای ساڵانی 1980ەوە پڕیمیۆمی ماوەی ئامانجی مودێلەکە لەسەر سەنەدەکانی 10-ساڵەی گەنجینە بە ڕێژەی نزیکەی دوو خاڵی سەدی هێناوەتە خوارەوە.",
+      "توێژینەوەیەک لە جووڵێنەرە ئابوورییەکانی جووڵەی هاوبەشی گەڕانەوەی پشک و سەنەدی کۆڵییەوە بە بەکارهێنانی مودێلێکی فاکتەری دینامیکی. دەریخست کە بنەما ماکرۆئابوورییەکان بەراورد بە نێوەندگیرەکانی نەقدینەی بازاڕ ڕۆڵێکی کەمتر دەگێڕن لە ڕوونکردنەوەی ڕاستەوخۆی هاوپەیوەندییەکانی گەڕانەوە، لەکاتێکدا نێوەندگیرەکانی نەقدینەی بازاڕ ڕۆڵێکی گرنگتر دەگێڕن بۆ جووڵە هاوبەشەکانی نێوان سەرمایەکان.",
+      "توێژینەوەکان لە پەیوەندیی نێوان نادیاریی بازاڕی پشک و نرخاندنی نێوان بازاڕەکانیان کۆڵییەوە. پەیوەندییەکی داهاتووڕوانەی نەرێنی لە نێوان پێوەرەکانی نەسەقامگیریی شاراوەی ئۆپشنەکان و هاوپەیوەندییەکانی داهاتووی گەڕانەوەی پشک-سەنەد بەڵگەدار کرد، کە دەریخست سوودەکانی جۆراوجۆرکردنی پشک-سەنەد زیاتر دەبن لەگەڵ نادیاریی بازاڕی پشکدا.",
+      "نەرمیی مەترسیپەرێزی کە لە نرخەکانی ئۆپشنەکان و گەڕانەوە بەدیهاتووەکانی پێنوێنی S&P 500 وەرگیراون، لە دەوروبەری داڕمانی ساڵی 1987 بە شێوەیەکی بەرچاو گۆڕان. مودێلەکانی هاوسەنگیی مەترسی بە لاوازی دەمێننەوە لەبەرامبەر گۆڕانکارییە پێکهاتەییەکان لە ڕژێمەکانی هاوپەیوەندیدا، و تووشی دابەزینی بەرچاو دەبن لە ماوەی وەک دادۆشینی چارەکی یەکەمی 2020دا."
+     ]
+    },
+    {
+     "h": "دەستنیشانکردنی ئاماژەکانی کەمکردنەوەی قەرز: بەدواداچوون بۆ سندوقە ئامانجدارەکانی نەسەقامگیری و بێتای نێوان سەرمایەکان",
+     "t": [
+      "ڕۆژانی سەختی فرۆشتنی پشک و نەسەقامگیریی بەرزی بازاڕ وایان لە پسپۆڕانی وەبەرهێنان کردووە بەدواداچوون بۆ جووڵەی بەکۆمەڵی سندوقەکانی هێج بکەن وەک فاکتەرێکی بڕیاردەر.",
+      "مودێلکردنی نەسەقامگیریی نێوان سەرمایەکان لێکچوونی بەهێز لە شێوازەکانی نەسەقامگیریی بەدیهاتوو لە سەرانسەری پشکەکان، دراوەکان، و داهاتی جێگیردا پێشاندەدات. قۆستنەوەی ئەم لێکچوونانە لە ڕێگەی خەمڵاندنی لەسەر بنەمای پانێڵ دەبێتە هۆی پێشبینیی باڵاتری مەترسی لە دەرەوەی نموونەکە.",
+      "Jerome Schneider لە Pimco ئاماژە بەوە دەکات کە سندوقە ئاڵوگۆڕپێکراوەکانی (ETF) داهاتی جێگیری بەرز-ڕاسپاردە وەک ئامرازێکی ستراتیژی بۆ وەبەرهێنەران خزمەت دەکەن بۆ ئاڕاستەکردنی ڕێڕەو لە بازاڕی شڵەژاوی پشکدا. تاكو 11ی کانونی یەکەمی 2026، پێنوێنی سەرهەڵدانی جیاوازی لە 23.25 خاڵدا داخرا و ڕاسپاردەی 10-ساڵەی ئەمریکا لە 4.883%دا داخرا."
+     ]
+    },
+    {
+     "h": "بەڕێوەبردنی هەنگاو-بە-هەنگاوی مەترسی: دووبارە هاوسەنگکردنەوەی پۆرتفۆلیۆ و پەرژینکردنی بەرزبوونەوە تیژەکانی هاوپەیوەندیی ئەرێنی",
+     "t": [
+      "هەنگاوی 2: هاوکێشەی بەVarianceی پۆرتفۆلیۆ نوێ بکەرەوە بە بەکارهێنانی نەسەقامگیریی کات-ڕاستەقینەی سەرمایەکان و هاوکۆڵەی تازە پێورای هاوپەیوەندیی ئەرێنیی پشک-سەنەد.",
+      "هەنگاوی 3: ڕێژەی ئامانجی قەرزی پێویست دیاری بکە بە دابەشکردنی نەسەقامگیریی ئامانجدار و ڕاسپێردراوی پۆرتفۆلیۆ بەسەر نەسەقامگیریی نوێکراوەی پۆرتفۆلیۆی بێ قەرزدا.",
+      "هەنگاوی 4: کەمکردنەوەی ڕێژەیی سەرمایە لە هەردوو پۆزیشنی پشک و سەنەد ئەنجام بدە بۆ گەڕاندنەوەی نەسەقامگیریی گشتیی پۆرتفۆلیۆ بۆ سەقفە ئامانجدارەکەی.",
+      "کاتێک هاوپەیوەندییەکانی پشک-سەنەد وەردەگەڕێن بۆ ئەرێنی، سەنەدە ئەسمییەکان سوودی کەمتری جۆراوجۆرکردن دابین دەکەن لە بەرامبەر دابەزینی هاوكاتی سەرمایەکاندا."
+     ]
+    },
+    {
+     "h": "نموونەی کرداریی ئیشپێکراو: هەژمارکردنی ڕێکخستنەکانی تەرخانکردنی هاوسەنگیی مەترسی بە بەکارهێنانی داتای ئەمڕۆی بازاڕ",
+     "t": [
+      "بۆ هەژمارکردنی ڕێژەی سەدیی کەمکردنەوەی پێویست لە قەرزی پۆرتفۆلیۆ دوای ئەم گۆڕانکارییە لە ڕژێمی هاوپەیوەندیدا، جیاوازیی فرەبەرامبەرەکانی قەرز دابەشی فاکتەری بەرایی قەرز بکە."
+     ]
+    },
+    {
+     "h": "هەڵە باوەکان و هەڵەکانی جێبەجێکردن لە کاتی زنجیرە فرۆشتنەکان لە فرە-سەرمایەکاندا",
+     "t": [
+      "دواخستنی کەمکردنەوەی قەرز لە کاتی بەرزبوونەوەی لەناكاوی هاوپەیوەندیی پشک-سەنەد، هاوسەنگکردنەوەی ڕۆتینیی مەترسی دەگۆڕێت بۆ فرۆشتنی زۆرەملێی توند کاتێک قووڵیی بازاڕ تێکدەچێت."
+     ]
+    }
+   ],
+   "checklist": [
+    "مەکسیمازی فرەبەرامبەری قەرزی ئامانجی پۆرتفۆلیۆ بژمێرەوە ڕاستەوخۆ کاتێک هاوپەیوەندیی پشک-سەنەد دەبێتە ئەرێنی.",
+    "بەدواداچوون بۆ ئەگەری بەرزبوونەوەی ڕێژەی سوود بکە لە بازاڕەکانی بڕیاری سیاسەت بۆ پێشبینیکردنی نەسەقامگیریی داهاتی جێگیر.",
+    "چاودێری پێوەرەکانی نەسەقامگیریی نێوان سەرمایەکان بکە لەگەڵ ڕاسپاردەی سەنەدە بنچینەییەکان بۆ دۆزینەوەی فرۆشتن و داماڵینە دامەزراوەییەکان.",
+    "کەلێنی نەقدینە لە ئامرازە کورتخایەنەکاندا بپارێزە بۆ جێبەجێکردنی دووبارە هاوسەنگکردنەوە بێ خلیسقانی زۆری نرخ."
+   ],
+   "mistakes": [
+    "پشتبەستن بەوەی کە سەنەدەکانی درێژخایەنی گەنجینە هەمیشە پاراستن لە دابەزین دابین دەکەن لە کاتی دابەزینی بازاڕی پشکدا.",
+    "دواخستنی جێبەجێکردنی ئۆتۆماتیکیی کەمکردنەوەی قەرز کاتێک هاوپەیوەندیی ئەرێنی بەVarianceی گشتیی پۆرتفۆلیۆ بەرز دەکاتەوە.",
+    "پشتبەستن بە ماتریسی کۆبەVarianceی ستاتیکی مێژوویی لەبری بەکارهێنانی نەسەقامگیریی شاراوەی داهاتووڕوانە و دینامیکی."
+   ],
+   "terms": [
+    [
+     "Risk Parity",
+     "شێوازێکی بەڕێوەبردنی وەبەرهێنانە کە تەرکەز دەکاتە سەر تەرخانکردنی مەترسی لەسەر بنەمای نەسەقامگیری نەک سەرمایە."
+    ],
+    [
+     "Modern Portfolio Theory",
+     "چوارچێوەیەکی بەڕێوەبردنی بیرکارییانەیە بۆ کۆکردنەوەی پۆرتفۆلیۆیەک لە سەرمایەکان بۆ گەیاندنی گەڕانەوەی چاوەڕوانکراو بە بەرزترین ئاست بۆ ئاستێکی دیاریکراوی مەترسی."
+    ],
+    [
+     "Duration",
+     "پێوەرێکە بۆ هەستیاریی نرخی سەرمایەیەکی داهاتی جێگیر بەرامبەر گۆڕانکارییەکانی ڕاسپاردە."
+    ],
+    [
+     "Correlation",
+     "پێوەرێکی ئامارییە بۆ ئاستی پەیوەندیی هێڵیی نێوان دوو گۆڕاوی هەڕەمەکی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-13",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 73.8, \"hold\": 22.8, \"hike more than 25bp\": 2.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 54.4, \"hold\": 38.7, \"cut 25bp\": 4.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-13T19:39:25+00:00",
+    "status": 429
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Warsh killed the Fed put. Here's how that changes our approach to stocks",
+   "url": "https://www.cnbc.com/investingclub/2026/12/13/cramer-warsh-killed-the-fed-put-how-that-changes-our-approach-to-stocks.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-13T17:35: Warsh killed the Fed put. Here's how that changes our approach to stocks. The article's own text: There may be pain ahead, but there are too many reasons to stay the course.",
+   "checked": {
+    "at": "2026-12-13T19:39:26+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Markets fear tighter Fed policy will choke economic growth. These gauges show it’s already happening.",
+   "url": "https://www.marketwatch.com/story/markets-fear-tighter-fed-policy-will-choke-economic-growth-these-gauges-show-its-already-happening-d8c20cd4?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by MarketWatch on 2026-12-13T14:00: Markets fear tighter Fed policy will choke economic growth. These gauges show it’s already happening.",
+   "checked": {
+    "at": "2026-12-13T19:39:26+00:00",
+    "status": 401
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "What made the Fed change its tune on inflation — and start talking tough about raising rates",
+   "url": "https://www.marketwatch.com/story/what-made-the-fed-change-its-tune-on-inflation-and-start-talking-tough-about-raising-rates-7e07870b?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by MarketWatch on 2026-12-11T18:01: What made the Fed change its tune on inflation — and start talking tough about raising rates",
+   "checked": {
+    "at": "2026-12-13T19:39:27+00:00",
+    "status": 401
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7066.17 on 2026-12-11; change over 1 day: 0.28%; change over 1 week: -3.16%; change over 1 month: -7.26%; change over 1 year: 2.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T19:39:04+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 26312.85 on 2026-12-11; change over 1 day: 1.28%; change over 1 week: -2.17%; change over 1 month: -7.27%; change over 1 year: 2.08%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T19:39:04+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 105.51 on 2026-12-11; change over 1 day: -0.15%; change over 1 week: 0.58%; change over 1 month: 2.53%; change over 1 year: 6.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T19:39:04+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 23.25 on 2026-12-11; change over 1 day: -11.36%; change over 1 week: 7.29%; change over 1 month: 24.33%; change over 1 year: 40.91%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T19:39:04+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.883 on 2026-12-11; change over 1 day: -0.93%; change over 1 week: -2.77%; change over 1 month: -2.3%; change over 1 year: 17.27%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T19:39:05+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Risk parity",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Risk_parity",
+   "date": "2026-11-28",
+   "excerpt": "Risk parity is an approach to investment management which focuses on allocation of risk, usually defined as volatility, rather than allocation of capital. The risk parity approach asserts that when asset allocations are adjusted to the same risk level, the risk parity portfolio can achieve a higher Sharpe ratio and can be more resistant to market downturns than the traditional portfolio. Risk parity is vulnerable to significant shifts in correlation regimes, such as observed in Q1 2020, which led to the significant underperformance of risk-parity funds in the COVID-19 sell-off.",
+   "checked": {
+    "at": "2026-12-13T19:39:27+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Modern portfolio theory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Modern_portfolio_theory",
+   "date": "2026-11-30",
+   "excerpt": "Modern portfolio theory (MPT), or mean-variance analysis, is a mathematical framework for assembling a portfolio of financial assets such that the expected return is maximized for a given level of risk. It is a formalization and extension of diversification in investing, the idea that owning different kinds of financial assets is less risky than owning only one type.",
+   "checked": {
+    "at": "2026-12-13T19:39:27+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Diversification (finance)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Diversification_(finance)",
+   "date": "2026-11-13",
+   "excerpt": "In finance, diversification is the process of allocating capital in a way that reduces the exposure to any one particular asset or risk. A common path towards diversification is to reduce risk or volatility by investing in a variety of assets. If asset prices do not change in perfect synchrony, a diversified portfolio will have less variance than the weighted average variance of its constituent assets, and often less volatility than the least volatile of its constituents.",
+   "checked": {
+    "at": "2026-12-13T19:39:27+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "ref",
+   "title": "Correlation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Correlation",
+   "date": "2026-11-27",
+   "excerpt": "In statistics, correlation is a type of statistical relationship between two random variables or bivariate data. It usually refers to the extent to which a pair of quantities are linearly related. More generally, an arbitrary relationship between variables is called an association, meaning the degree to which the variability in one can be accounted for by the other.",
+   "checked": {
+    "at": "2026-12-13T19:39:27+00:00",
+    "status": 200
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Inflation Bets or Deflation Hedges? The Changing Risks of Nominal Bonds",
+   "url": "https://doi.org/10.1561/104.00000043",
+   "publisher": "Critical Finance Review",
+   "authors": [
+    "John Y. Campbell",
+    "Adi Sunderam",
+    "Luis M. Viceira"
+   ],
+   "date": "2017",
+   "cited_by": 242,
+   "excerpt": "The covariance between US Treasury bond returns and stock returns has moved considerably over time. While it was slightly positive on average in the period 1953 to 2014, it was unusually high in the early 1980s and negative in the early 21st Century, particularly in the downturns of 2001 and 2007 to 2009. This paper specifies and estimates a model in which the nominal term structure of interest rates is driven by four state variables: the real interest rate, temporary and permanent components of expected inflation, and the nominalreal covariance of inflation and the real interest rate with the real economy. The last of these state variables enables the model to fit the changing covariance of bond and stock returns. In the model, a high nominal-real covariance implies a high term premium and a concave yield curve. The decline in this covariance since the early 1980s has driven down our model-implied term premium on 10-year zero-coupon nominal Treasury bonds by about two percentage points.",
+   "checked": {
+    "at": "2026-12-13T19:39:28+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "The Determinants of Stock and Bond Return Comovements",
+   "url": "https://doi.org/10.1093/rfs/hhq014",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Lieven Baele",
+    "Geert Bekaert",
+    "Koen Inghelbrecht"
+   ],
+   "date": "2010",
+   "cited_by": 574,
+   "excerpt": "We study the economic sources of stock-bond return comovements and their time variation using a dynamic factor model. We identify the economic factors employing a semi structural regime-switching model for state variables such as interest rates, inflation, the output gap, and cash flow growth. We also view risk aversion, uncertainty about inflation and output, and liquidity proxies as additional potential factors. We find that macroeconomic fundamentals contribute little to explaining stock and bond return correlations but that other factors, especially liquidity proxies, play a more important role. The macro factors are still important in fitting bond return volatility, whereas the “variance premium” is critical in explaining stock return volatility. However, the factor model primarily fails in fitting covariances.",
+   "checked": {
+    "at": "2026-12-13T19:39:28+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Stock Market Uncertainty and the Stock-Bond Return Relation",
+   "url": "https://doi.org/10.1017/s0022109000001782",
+   "publisher": "Journal of Financial and Quantitative Analysis",
+   "authors": [
+    "Robert A. Connolly",
+    "Chris T. Stivers",
+    "Licheng Sun"
+   ],
+   "date": "2005",
+   "cited_by": 775,
+   "excerpt": "We examine whether time variation in the comovements of daily stock and Treasury bond returns can be linked to measures of stock market uncertainty, specifically the implied volatility from equity index options and detrended stock turnover. From a forward-looking perspective, we find a negative relation between the uncertainty measures and the future correlation of stock and bond returns. Contemporaneously, we find that bond returns tend to be high (low) relative to stock returns during days when implied volatility increases (decreases) substantially and during days when stock turnover is unexpectedly high (low). Our findings suggest that stock market uncertainty has important cross-market pricing in-fluences and that stock-bond diversification benefits increase with stock market uncertainty.",
+   "checked": {
+    "at": "2026-12-13T19:39:28+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "Recovering Risk Aversion from Option Prices and Realized Returns",
+   "url": "https://doi.org/10.1093/rfs/13.2.433",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Jens Carsten Jackwerth"
+   ],
+   "date": "2000",
+   "cited_by": 945,
+   "excerpt": "A relationship exists between aggregate risk-neutral and subjective probability distributions and risk aversion functions. We empirically derive risk aversion functions implied by options prices and realized returns on the S&P500 index simultaneously. These risk aversion functions dramatically change shapes around the 1987 crash: Precrash, they are positive and decreasing in wealth and largely consistent with standard assumptions made in economic theory. Postcrash, they are partially negative and partially increasing and irreconcilable with those assumptions. Mispricing in the option market is the most likely cause. Simulated trading strategies exploiting this mispricing show excess returns, even after accounting for the possibility of further crashes, transaction costs, and hedges against the downside risk.",
+   "checked": {
+    "at": "2026-12-13T19:39:28+00:00",
+    "status": 302
+   },
+   "n": 17
+  },
+  {
+   "kind": "news",
+   "title": "Hedge funds gave an early hint about the rapid repricing of risk in the 2026 stock market",
+   "url": "https://www.cnbc.com/2026/12/13/hedge-funds-stock-market-selling.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-13T13:37: Hedge funds gave an early hint about the rapid repricing of risk in the 2026 stock market. The article's own text: Heavy days of stock selling and high market volatility have led some investing experts to take a closer look at mass hedge fund moves as a swing factor.",
+   "checked": {
+    "at": "2026-12-13T19:39:26+00:00",
+    "status": 200
+   },
+   "n": 18
+  },
+  {
+   "kind": "paper",
+   "title": "Risk Everywhere: Modeling and Managing Volatility",
+   "url": "https://doi.org/10.1093/rfs/hhy041",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Tim Bollerslev",
+    "Benjamin T. Hood",
+    "John Huss"
+   ],
+   "date": "2018",
+   "cited_by": 433,
+   "excerpt": "Based on high-frequency data for more than fifty commodities, currencies, equity indices, and fixed-income instruments spanning more than two decades, we document strong similarities in realized volatility patterns within and across asset classes. Exploiting these similarities through panel-based estimation of new realized volatility models results in superior out-of-sample risk forecasts, compared to forecasts from existing models and conventional procedures that do not incorporate the similarities in volatilities. We develop a utility-based framework for evaluating risk models that shows significant economic gains from our new risk model. Lastly, we evaluate the effects of transaction costs and trading speed in implementing different risk models. Received March 7, 2016; editorial decision February 3, 2018 by Editor Andrew Karolyi. Authors have furnished an Internet Appendix, which is available on the Oxford University Press Web site next to the link to the final published paper online.",
+   "checked": {
+    "at": "2026-12-13T19:39:28+00:00",
+    "status": 302
+   },
+   "n": 19
+  },
+  {
+   "kind": "news",
+   "title": "'Not a glass-half-empty market': Pimco sees fixed income ETFs as key tool for fighting volatility",
+   "url": "https://www.cnbc.com/2026/12/12/pimcos-playbook-for-fighting-market-volatility-includes-bond-etfs.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-12",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-12T16:00: 'Not a glass-half-empty market': Pimco sees fixed income ETFs as key tool for fighting volatility. The article's own text: High-yield fixed income exchange-traded funds are a strategic way for investors to navigate the turbulent stock market, according to Pimco's Jerome Schneider.",
+   "checked": {
+    "at": "2026-12-13T19:39:27+00:00",
+    "status": 200
+   },
+   "n": 20
+  },
+  {
+   "kind": "ref",
+   "title": "Duration (finance)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Duration_(finance)",
+   "date": "2026-12-08",
+   "excerpt": "In finance, the duration of a financial asset that consists of fixed cash flows, such as a bond, is the weighted average of the times until those fixed cash flows are received. When the price of an asset is considered as a function of yield, duration also measures the price sensitivity to yield, the rate of change of price with respect to yield, or the percentage change in price for a parallel shift in yields.",
+   "checked": {
+    "at": "2026-12-13T19:39:27+00:00",
+    "status": 200
+   },
+   "n": 21
+  }
+ ],
+ "words": 984,
+ "read_min": 5,
+ "check": {
+  "supported": 28,
+  "partial": 10,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 6
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
