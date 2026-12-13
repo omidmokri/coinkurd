@@ -1,6 +1,6 @@
 /* entekhab.net — «نبرد من» · stream view for a 24/7 YouTube live (open /battle/?stream=1).
    Loaded before battle.js. Without ?stream=1 it only puts back the visitor's own settings if a stream view had changed them.
-   Options: &q=ultra|high|low|lite (render quality, default auto) · &sym=BTC|ETH|SOL|BNB|XRP|DOGE · &snd=0 (silent) · &music=1 (music on; off by default) · &lang=fa|ckb (default English)
+   Options: &q=ultra|high|low|lite (render quality, default auto) · &sym=BTC|ETH|SOL|BNB|XRP|DOGE · &snd=0 (silent) · &music=1 (music on; off by default) · &lang=fa|ckb (default English) · &fx=0 (no smoke, dust or muzzle flashes: lighter on a busy server)
             &reload=6 (hours between fresh reloads, 0 = never) */
 (() => {
   'use strict';
@@ -18,7 +18,7 @@
     let p = {}; try { p = JSON.parse(LS.getItem(PREF) || '{}') || {}; } catch (e) {}
     const qq = q.get('q');
     Object.assign(p, { cam: 'cine', motion: 'full', sky: 'auto', music: q.get('music') === '1', snd: q.get('snd') !== '0',
-      quality: /^(ultra|high|low|lite|auto)$/.test(qq || '') ? qq : 'auto', layers: { units: 1, fx: 1, depth: 1, feed: 1 } });
+      quality: /^(ultra|high|low|lite|auto)$/.test(qq || '') ? qq : 'auto', layers: { units: 1, fx: q.get('fx') === '0' ? 0 : 1, depth: 1, feed: 1 } });
     p.vol = { master: .8, music: p.music ? .55 : 0, sfx: .8, amb: .45, voice: .8 };   /* sound effects on, music off unless &music=1 (Omid, Dec 13) */
     LS.setItem(PREF, JSON.stringify(p)); LS.setItem(SND, JSON.stringify(p.snd)); LS.setItem('ek_bf_gpu', '1');
     /* the stream speaks English (Omid, Dec 13): &lang=fa|ckb keeps another of the site's own languages */
@@ -34,20 +34,23 @@ html.bf-stream #bf.lbx::before,html.bf-stream #bf.lbx::after{height:0!important}
 html.bf-stream #cams,html.bf-stream #bf .ctl,html.bf-stream #intro,html.bf-stream #tip,html.bf-stream #gpuN,html.bf-stream #settings,
 html.bf-stream #replayBar,html.bf-stream #auxPan,html.bf-stream #nogl,html.bf-stream #ask-fab,html.bf-stream #ask-panel{display:none!important}
 html.bf-stream *{cursor:none!important}
+/* no see-through blur on the stream: on a server without a graphics card every blurred panel is redrawn by the processor
+   each frame and halves the scene's frame rate; the panels get a slightly darker plain background instead */
+html.bf-stream *,html.bf-stream *::before,html.bf-stream *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .bfs-ov{position:fixed;z-index:50;pointer-events:none;font-family:'Space Grotesk',Inter,system-ui,sans-serif;color:#f4f4f5;direction:ltr}
 .bfs-brand{top:18px;right:22px;display:flex;align-items:center;gap:12px;padding:8px 16px 8px 18px;border-radius:14px;
-  background:rgba(10,12,16,.62);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(8px);box-shadow:0 8px 28px rgba(0,0,0,.45)}
+  background:rgba(10,12,16,.78);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(8px);box-shadow:0 8px 28px rgba(0,0,0,.45)}
 .bfs-brand img{height:40px;width:auto;display:block}
 .bfs-brand b{display:block;font-size:21px;font-weight:800;letter-spacing:.2px}
 .bfs-brand span{display:block;font-size:14px;color:#c9a35b;direction:ltr;text-align:left;font-weight:600}
 .bfs-live{top:24px;left:24px;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:12px;direction:ltr;
-  background:rgba(10,12,16,.62);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(8px);font:700 17px/1 ui-monospace,Menlo,Consolas,monospace}
+  background:rgba(10,12,16,.78);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(8px);font:700 17px/1 ui-monospace,Menlo,Consolas,monospace}
 .bfs-live i{width:12px;height:12px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,.7);animation:bfsP 1.6s infinite}
 .bfs-live em{font-style:normal;color:#ef4444;letter-spacing:1px}
 .bfs-live small{font-size:15px;color:#d4d4d8;font-weight:600}
 @keyframes bfsP{0%{box-shadow:0 0 0 0 rgba(239,68,68,.7)}70%{box-shadow:0 0 0 10px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
 .bfs-foot{bottom:16px;left:50%;transform:translateX(-50%);padding:9px 20px;border-radius:12px;white-space:nowrap;font-size:14px;font-weight:600;
-  background:rgba(10,12,16,.62);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(8px)}
+  background:rgba(10,12,16,.78);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(8px)}
 .bfs-foot bdi{color:#c9a35b;font-weight:700}`;
   /* a script injected before the page loads runs before <html> exists, so the look is put on as soon as it does,
      and put back if the site's own scripts rewrite the <html> classes */

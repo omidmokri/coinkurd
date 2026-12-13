@@ -8,6 +8,9 @@ import { chromium } from 'playwright-core';
 const E = process.env;
 const MODE = E.MODE || 'live';
 const W = +E.WIDTH || 1920, H = +E.HEIGHT || 1080, FPS = +E.FPS || 30;
+// RENDER_SCALE < 1 draws the page on a smaller screen and lets ffmpeg enlarge it to WIDTHxHEIGHT: far less work for a busy
+// processor, same picture, a little softer. The page is laid out exactly as at full size (device scale factor = RENDER_SCALE).
+const RS = Math.min(1, Math.max(.4, +E.RENDER_SCALE || 1)), RW = 2 * Math.round(W * RS / 2), RH = 2 * Math.round(H * RS / 2);
 const VB = +E.VBITRATE || 8000, PRESET = E.PRESET || 'veryfast', GL = E.GL || 'swiftshader';
 const URL0 = E.PAGE_URL || 'https://entekhab.net/battle/?stream=1';
 const INGEST = E.INGEST || 'rtmps://a.rtmps.youtube.com:443/live2';
@@ -32,7 +35,7 @@ function run(cmd, args, name, env) {
 async function waitFor(path, ms) { const t = Date.now(); while (!existsSync(path)) { if (Date.now() - t > ms) return false; await sleep(200); } return true; }
 
 /* 1. virtual screen and sound card */
-const xvfb = run('Xvfb', [DISP, '-screen', '0', `${W}x${H}x24`, '-nolisten', 'tcp', '-nocursor'], 'xvfb');
+const xvfb = run('Xvfb', [DISP, '-screen', '0', `${RW}x${RH}x24`, '-nolisten', 'tcp', '-nocursor'], 'xvfb');
 xvfb.on('exit', c => fatal('virtual screen stopped (' + c + ')'));
 if (!(await waitFor('/tmp/.X11-unix/X99', 15000))) fatal('virtual screen did not start');
 mkdirSync('/tmp/xdg', { recursive: true, mode: 0o700 });
@@ -56,7 +59,7 @@ const ctx = await chromium.launchPersistentContext(PROFILE, {
   ignoreDefaultArgs: ['--enable-automation', '--mute-audio', '--hide-scrollbars'],
   args: ['--kiosk', '--start-fullscreen', `--window-size=${W},${H}`, '--window-position=0,0', '--autoplay-policy=no-user-gesture-required', '--lang=fa',
     '--no-first-run', '--noerrdialogs', '--disable-infobars', '--disable-session-crashed-bubble', '--hide-crash-restore-bubble',
-    '--disable-translate', '--ignore-gpu-blocklist', '--force-device-scale-factor=1', ...GLARGS],
+    '--disable-translate', '--ignore-gpu-blocklist', `--force-device-scale-factor=${RS}`, ...GLARGS],
 }).catch(e => fatal('browser did not start: ' + e.message));
 let CLOSING = false;
 ctx.on('close', () => { if (!CLOSING) fatal('browser closed'); });
@@ -68,7 +71,7 @@ page.on('crash', () => { log('#warn page crashed, reloading'); page.reload({ tim
 page.on('pageerror', e => log('[page]', String(e.message || e).slice(0, 200)));
 await page.goto(URL0, { waitUntil: 'domcontentloaded', timeout: 90000 }).catch(e => fatal('page did not open: ' + e.message));
 const gpu = await page.evaluate(() => { try { const c = document.createElement('canvas').getContext('webgl'), x = c.getExtension('WEBGL_debug_renderer_info'); return c.getParameter(x.UNMASKED_RENDERER_WEBGL); } catch (e) { return 'none'; } }).catch(() => 'none');
-log(`#start ${W}x${H}@${FPS} ${VB}k ${PRESET} gl=${GL} (${String(gpu).slice(0, 80)}) sound=${AUDIO ? 'on' : 'off'} mode=${MODE}`);
+log(`#start ${W}x${H}${RS < 1 ? ` (drawn at ${RW}x${RH})` : ''}@${FPS} ${VB}k ${PRESET} gl=${GL} (${String(gpu).slice(0, 80)}) sound=${AUDIO ? 'on' : 'off'} mode=${MODE}`);
 await sleep(25000);   // the scene loads, connects to the exchanges and settles
 
 const pageFps = async (s = 8) => page.evaluate(ms => new Promise(res => { let n = 0; const t0 = performance.now(); const f = () => { n++; if (performance.now() - t0 < ms) requestAnimationFrame(f); else res(+(n * 1000 / (performance.now() - t0)).toFixed(1)); }; requestAnimationFrame(f); }), s * 1000).catch(() => 0);
@@ -77,9 +80,10 @@ const price = () => page.evaluate(() => (document.getElementById('px') || {}).te
 /* 3. ffmpeg */
 function ffArgs(out) {
   const a = ['-hide_banner', '-loglevel', 'error', '-nostats', '-progress', 'pipe:1',
-    '-thread_queue_size', '1024', '-f', 'x11grab', '-draw_mouse', '0', '-framerate', String(FPS), '-video_size', `${W}x${H}`, '-i', `${DISP}.0+0,0`];
+    '-thread_queue_size', '1024', '-f', 'x11grab', '-draw_mouse', '0', '-framerate', String(FPS), '-video_size', `${RW}x${RH}`, '-i', `${DISP}.0+0,0`];
   if (AUDIO) a.push('-thread_queue_size', '1024', '-f', 'pulse', '-i', 's.monitor');
   else a.push('-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100');
+  if (RS < 1) a.push('-vf', `scale=${W}:${H}:flags=bicubic`);
   a.push('-c:v', 'libx264', '-preset', PRESET, '-profile:v', 'high', '-pix_fmt', 'yuv420p',
     '-b:v', VB + 'k', '-maxrate', VB + 'k', '-bufsize', 2 * VB + 'k', '-g', String(2 * FPS), '-keyint_min', String(2 * FPS), '-sc_threshold', '0',
     '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-ac', '2', '-shortest');
@@ -94,7 +98,7 @@ function startFf(out) {
 }
 
 if (MODE === 'bench') {
-  if (E.SHOT) await new Promise(r => spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'x11grab', '-video_size', `${W}x${H}`, '-i', `${DISP}.0+0,0`, '-frames:v', '1', E.SHOT]).on('exit', r));
+  if (E.SHOT) await new Promise(r => spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'x11grab', '-video_size', `${RW}x${RH}`, '-i', `${DISP}.0+0,0`, '-frames:v', '1', E.SHOT]).on('exit', r));
   if (E.SHOT && AUDIO) await new Promise(r => { let o = ''; const f = spawn('ffmpeg', ['-hide_banner', '-nostats', '-f', 'pulse', '-i', 's.monitor', '-t', '8', '-af', 'volumedetect', '-f', 'null', '-']);
     f.stderr.on('data', d => o += d); f.on('exit', () => { log('#sound', (o.match(/(mean|max)_volume: [-\d.]+ dB/g) || ['none']).join(' · ')); r(); }); });
   const idle = await pageFps(8);
@@ -105,7 +109,7 @@ if (MODE === 'bench') {
   const enc = ((+prog.frame || 0) - f0) / ((Date.now() - t0) / 1000);
   ff.kill('SIGINT');
   const p = await price();
-  console.log('#bench ' + JSON.stringify({ w: W, h: H, fps: FPS, gl: GL, gpu: String(gpu).slice(0, 60), pageFpsIdle: idle, pageFpsEncoding: busy, encodeFps: +enc.toFixed(1), speed: prog.speed || '', sound: AUDIO, price: p }));
+  console.log('#bench ' + JSON.stringify({ w: W, h: H, rs: RS, fps: FPS, gl: GL, gpu: String(gpu).slice(0, 60), pageFpsIdle: idle, pageFpsEncoding: busy, encodeFps: +enc.toFixed(1), speed: prog.speed || '', sound: AUDIO, price: p }));
   CLOSING = true; await browser.close().catch(() => {}); process.exit(0);
 }
 
