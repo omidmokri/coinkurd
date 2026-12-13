@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T11:24:00.007114+00:00",
+ "updated_at": "2026-12-13T11:38:54.886475+00:00",
  "min": {
   "BTC": 500,
   "ETH": 1000,
@@ -7,9 +7,14 @@
  },
  "totals24": {
   "USDC": {
-   "n": 107,
-   "amount": 7236657215,
-   "usd": 7236657215
+   "n": 109,
+   "amount": 7266707013,
+   "usd": 7266707013
+  },
+  "USDT": {
+   "n": 18,
+   "amount": 562012760,
+   "usd": 562012760
   },
   "BTC": {
    "n": 116,
@@ -20,17 +25,12 @@
    "n": 83,
    "amount": 313862.25000000006,
    "usd": 464229127
-  },
-  "USDT": {
-   "n": 18,
-   "amount": 636318868,
-   "usd": 636318868
   }
  },
  "hourly": [
   {
    "h": "2026-12-12T11",
-   "usd": 1012468882
+   "usd": 908162774
   },
   {
    "h": "2026-12-12T12",
@@ -126,10 +126,46 @@
   },
   {
    "h": "2026-12-13T11",
-   "usd": 130200000
+   "usd": 190249798
   }
  ],
  "events": [
+  {
+   "asset": "USDC",
+   "amount": 15024899,
+   "usd": 15024899,
+   "tx": "0x0ae47a6b49f6a518e227c561c20989e17936d054035c6ba7f6f3b65ce999a020",
+   "from": "0x3700749a3377ec1e73be540be012e013de5b5aca",
+   "to": "0xe06fc8f90f07a42dcc3cd53ab9fa4364168f095d",
+   "at": "2026-12-13T11:37:54.866295+00:00"
+  },
+  {
+   "asset": "USDC",
+   "amount": 15024899,
+   "usd": 15024899,
+   "tx": "0x6fd80c38f03494ab720b009fd38e937e11d687e7e1692f4549e7c54929d42b7d",
+   "from": "0xce43851485f437005ef3c1821e250c4d3c53b946",
+   "to": "0x3700749a3377ec1e73be540be012e013de5b5aca",
+   "at": "2026-12-13T11:34:08.970826+00:00"
+  },
+  {
+   "asset": "USDT",
+   "amount": 15000000,
+   "usd": 15000000,
+   "tx": "0x3a670c4a18986d23313f856c87e22af964ea018efcc3c0d6f930991f2b671192",
+   "from": "0x3700749a3377ec1e73be540be012e013de5b5aca",
+   "to": "0x919ca014f07ec75f3ee115667a5dfcb408bbf83a",
+   "at": "2026-12-13T11:32:25.279359+00:00"
+  },
+  {
+   "asset": "USDT",
+   "amount": 15000000,
+   "usd": 15000000,
+   "tx": "0x9cd2cb852cda521e6a3975eb9ca83bd81e0b64772ac846deb680bcfe2e89bc74",
+   "from": "0x2d4d2a025b10c09bdbd794b4fce4f7ea8c7d7bb4",
+   "to": "0x3700749a3377ec1e73be540be012e013de5b5aca",
+   "at": "2026-12-13T11:28:58.113714+00:00"
+  },
   {
    "asset": "USDC",
    "amount": 100200000,
@@ -843,46 +879,6 @@
    "from_kind": "cex",
    "to_name": "Bitfinex",
    "to_kind": "cex"
-  },
-  {
-   "asset": "ETH",
-   "amount": 2782.0,
-   "usd": 4098748,
-   "tx": "0xacbad9e3b8e373186e500b96120ee6880d84d54e7acfc74122fa652456beeb49",
-   "from": "0xf547f2701236caf9a9fb98ca861b024decc70e66",
-   "to": "0xeac941ca020c3cdbaffe31e0c6babd80321f4c4b",
-   "at": "2026-12-13T03:51:11+00:00"
-  },
-  {
-   "asset": "ETH",
-   "amount": 2504.65,
-   "usd": 3690123,
-   "tx": "0xe4c79177680e436f153f951347c747e805b96f0c89620c5c8946a377411ee68a",
-   "from": "0xb5d85cbf7cb3ee0d56b3bb207d5fc4b82f43f511",
-   "to": "0xa9d1e08c7793af67e9d92fe308d5697fb81d3e43",
-   "at": "2026-12-13T03:50:35+00:00",
-   "from_name": "Coinbase 5",
-   "from_kind": "cex",
-   "to_name": "Coinbase 10",
-   "to_kind": "cex"
-  },
-  {
-   "asset": "ETH",
-   "amount": 2782.0,
-   "usd": 4096745,
-   "tx": "0x7aa678f2bdc5f345ed11d747a3e93e07aaeb3ab136cb9a29b36b0d98ab88223f",
-   "from": "0xc333e80ef2dec2805f239e3f1e810612d294f771",
-   "to": "0xf547f2701236caf9a9fb98ca861b024decc70e66",
-   "at": "2026-12-13T03:46:23+00:00"
-  },
-  {
-   "asset": "ETH",
-   "amount": 1000.02,
-   "usd": 1473714,
-   "tx": "0xe8266b9bda58bebf651d0321bc840cb9a5cdcc3e6e6fa05c8bfdd3a66ecf13bb",
-   "from": "0x9a21cf1552630a00eed185f3aaf7af3751226e42",
-   "to": "0x690c3eebf6ee237f00fc96f9766282f096c191cc",
-   "at": "2026-12-13T03:41:59+00:00"
   }
  ]
 }
