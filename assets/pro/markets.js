@@ -219,10 +219,30 @@
     if (e && Date.now() - e.at < HIST_TTL) return e.p;
     var p = P.getJSON(TGH + encodeURIComponent(grade) + '&resolution=' + res + '&from=0&to=' + Math.floor(Date.now() / 1000), 30000).then(function (j) {
       if (!j || j.s !== 'ok' || !j.t || !j.t.length) throw new Error('empty');
-      return j;
+      return fixOpens(j);
     }, function (err) { if (HIST[k] && HIST[k].p === p) delete HIST[k]; throw err; });
     HIST[k] = { at: Date.now(), p: p };
     return p;
+  }
+  /* Some tgju series (the IME gold and silver funds) carry one fixed number as every day's open, so each candle was drawn
+     from that one level instead of from the day before. When most opens are the same number, each day opens at the
+     close before it, and the high and low are kept only where they hold that open and close. */
+  function fixOpens(j) {
+    var n = j.t.length; if (n < 20 || !j.o || !j.c) return j;
+    var cnt = {}, best = 0;
+    for (var i = 0; i < n; i++) { var k = j.o[i]; cnt[k] = (cnt[k] || 0) + 1; if (cnt[k] > best) best = cnt[k]; }
+    if (best < n * 0.5) return j;
+    var ix = []; for (i = 0; i < n; i++) ix.push(i);
+    ix.sort(function (a, b) { return j.t[a] - j.t[b]; });
+    var o = j.o.slice(), h = j.h.slice(), l = j.l.slice(), prev = 0;
+    ix.forEach(function (i) {
+      var c = +j.c[i]; if (!(c > 0)) return;
+      var op = prev > 0 ? prev : c, hi = Math.max(op, c), lo = Math.min(op, c);
+      o[i] = op; h[i] = +j.h[i] >= hi && +j.h[i] <= hi * 1.15 ? +j.h[i] : hi; l[i] = +j.l[i] > 0 && +j.l[i] <= lo && +j.l[i] >= lo * 0.85 ? +j.l[i] : lo;
+      prev = c;
+    });
+    j.o = o; j.h = h; j.l = l; j.fixedOpens = true;
+    return j;
   }
   /* the latest price in tgju's table of the day: [price, "HH:MM:SS", …] (Tehran time) */
   function tgLast(grade) {
