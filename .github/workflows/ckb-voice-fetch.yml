@@ -1,0 +1,39 @@
+name: Sorani voice fetch (ODM teaching videos)
+
+# One-off helper for the Sorani ODM teaching videos. It copies the site's own Sorani read-aloud
+# voice (Vekol-TTS, RevgeAI/vekol-tts-ckb-edge, CC-BY-NC 4.0, already served by the site under tts/ckb)
+# into this working branch, checked against the same pins as scripts/fetch_tts.py, so the narration
+# can be made offline. It runs only on this branch and changes nothing on main or on the site.
+on:
+  push:
+    branches: ["claude/project-thread-k055h0"]
+    paths: [".github/workflows/ckb-voice-fetch.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "claude/project-thread-k055h0" }
+      - name: Fetch and verify
+        run: |
+          set -e
+          mkdir -p tts-model/ckb
+          base=https://huggingface.co/RevgeAI/vekol-tts-ckb-edge/resolve/main
+          curl -fsSL --retry 3 -o tts-model/ckb/vekol.onnx "$base/model.onnx"
+          curl -fsSL --retry 3 -o tts-model/ckb/vekol.onnx.json "$base/model.onnx.json"
+          curl -fsSL --retry 3 -o tts-model/ckb/README.md "$base/README.md" || true
+          echo "92a30317e6e9a5bf7f61cca4e6f37d7ecff495677169e83e085757760c033f39  tts-model/ckb/vekol.onnx" | sha256sum -c
+          echo "fb13ff182624e8519979b44dcc178634a29ef6bb55bb718368b1fc678601cba1  tts-model/ckb/vekol.onnx.json" | sha256sum -c
+          ls -l tts-model/ckb
+      - name: Commit to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tts-model
+          git commit -m "Sorani voice for the ODM teaching videos (Vekol-TTS, CC-BY-NC 4.0)"
+          git push origin HEAD:claude/project-thread-k055h0
