@@ -145,10 +145,13 @@ function onTrade(M,p,q,isSell,t){if(!M.round)return;const usd=p*q;if(M===L)sweep
  const show=usd>=800||Math.random()<.15;if(isView(M)&&show)FX.trade(isSell?'sell':'buy',usd,p);
  if(usd>=1e5)evt(M,{k:usd>=5e5?(isSell?'hugeSell':'hugeBuy'):(isSell?'bigSell':'bigBuy'),usd,p,side:isSell?'sell':'buy'});
  else if(M===L&&show)REC.add({k:'tr',usd,p,s:isSell?1:0},t)}
-function onLiq(M,side,usd,p,t,src){if(!M.round||usd<1000)return;M.liqs.push({t,usd,side,src});const cut=t-6e5;while(M.liqs.length&&M.liqs[0].t<cut)M.liqs.shift();
+/* every liquidation counts in the 10-minute sums from the moment it arrives, round or no round; only those of $1,000 and up are fired on the field */
+function onLiq(M,side,usd,p,t,src){if(!(usd>0)||!(t>0))return;M.liqs.push({t,usd,side,src});const cut=Date.now()-6e5;while(M.liqs.length&&M.liqs[0].t<cut)M.liqs.shift();
  if(M===L){S.src.liq.t=Date.now();S.src.liq.names[src]=(S.src.liq.names[src]||0)+1}
+ if(!M.round||usd<1000)return;
  const cas=cascadeCheck(M,side,t);evt(M,{k:side==='long'?'liqL':'liqS',usd,p,src,side,cas});if(isView(M))DIRECTOR.strike(side,usd,p,cas)}
-function cascadeCheck(M,side,t){const same=M.liqs.filter(x=>x.side===side&&t-x.t<1e4),sum60=M.liqs.filter(x=>t-x.t<6e4).reduce((s,x)=>s+x.usd,0);const cas=same.length>=5||sum60>=1e7;
+const liqWin=M=>{const tn=M===L?Date.now():(REPLAY.cur||Date.now());return M.liqs.filter(x=>tn-x.t<=6e5&&x.t<=tn+5e3)};
+function cascadeCheck(M,side,t){const same=M.liqs.filter(x=>x.side===side&&x.usd>=1000&&t-x.t<1e4),sum60=M.liqs.filter(x=>t-x.t<6e4).reduce((s,x)=>s+x.usd,0);const cas=same.length>=5||sum60>=1e7;
  if(cas&&M===L&&t-(S.casT||0)>60000){S.casT=t;evt(M,{k:'cascade',usd:sum60,side});if(isView(M))DIRECTOR.scenario('cascade',{side,usd:sum60})}return cas}
 function win(M,side){if(M===L){S.score[side]++;ls.set('ek_battle',S.score)}evt(M,{k:'win',side,p:M.price});if(isView(M))DIRECTOR.scenario('win',{side});
  newRound(M,M.price);M.pxT=0;computeBook(M);if(isView(M))bookView(M)}
@@ -162,14 +165,14 @@ function evt(M,e){e.t=e.t||Date.now();if(M===L){REC.add(Object.assign({},e),e.t)
 function intel(M){const r=M.round;if(!r||!M.bk.b.length&&!M.bk.a.length)return null;const tn=Date.now();
  const top=(arr,side)=>{let b=null;for(const x of arr){if(Math.abs(X(x.p))>XMAX)continue;if(!b||x.usd>b.usd)b=x}return b?{p:b.p,usd:b.usd,w:b.w,age:tn-(M.first.get(side+b.k)||tn)}:null};
  let buy=0,sell=0,big=null;for(const x of M.trades){if(x.sell)sell+=x.usd;else buy+=x.usd;if(!big||x.usd>big.usd)big=x}
- let lL=0,lS=0;for(const x of M.liqs){if(x.side==='long')lL+=x.usd;else lS+=x.usd}
+ let lL=0,lS=0;for(const x of liqWin(M)){if(x.side==='long')lL+=x.usd;else lS+=x.usd}
  return {t:tn,p:M.price,bid:top(M.bk.b,'b'),ask:top(M.bk.a,'a'),bidN:M.bidN,askN:M.askN,buy,sell,liqL:lL,liqS:lS,big,sigma:S.sigma,I:S.I}}
 /* ======================= metrics (1 s) ======================= */
 function metrics(){const M=L,t=Date.now();if(M.price){S.samples.push(M.price);if(S.samples.length>301)S.samples.shift()}
  if(S.samples.length>20){let s=0,s2=0,n=0;for(let i=1;i<S.samples.length;i++){const r=Math.log(S.samples[i]/S.samples[i-1]);s+=r;s2+=r*r;n++}const v=Math.max(0,s2/n-(s/n)*(s/n));S.sigma=Math.sqrt(v)*Math.sqrt(300)*100}
  const m=Math.floor(t/6e4);if(m!==S.curMin.m){if(S.curMin.m)S.volMin.push(S.curMin.v);if(S.volMin.length>60)S.volMin.shift();S.curMin={m,v:0}}
  const b=M.trades.filter(x=>!x.sell).reduce((s,x)=>s+x.usd,0),se=M.trades.filter(x=>x.sell).reduce((s,x)=>s+x.usd,0);S.vol60=b+se;S.pressure=(b+se)?b/(b+se):.5;
- const med=S.volMin.length>=3?[...S.volMin].sort((a,c)=>a-c)[Math.floor(S.volMin.length/2)]:Math.max(S.vol60,1);const liq10=M.liqs.reduce((s,x)=>s+x.usd,0);
+ const med=S.volMin.length>=3?[...S.volMin].sort((a,c)=>a-c)[Math.floor(S.volMin.length/2)]:Math.max(S.vol60,1);const liq10=liqWin(M).reduce((s,x)=>s+x.usd,0);
  S.I=clamp(.5*S.sigma/.4+.3*S.vol60/(3*Math.max(med,1))+.2*liq10/1e7,0,1);
  if(VIEW===L){HUD.stats(L);WORLD.weather();AUDIO.intensity(S.I)}
  const silent=M.price&&t-S.src.price.t>8000;if(silent&&!S.disc){S.disc=true;evt(L,{k:'disc'});DIRECTOR.scenario('disc')}else if(!silent&&S.disc&&S.src.price.t){S.disc=false;evt(L,{k:'recon'});DIRECTOR.scenario('recon')}
@@ -181,11 +184,11 @@ const REC={ev:[],snaps:[],last:0,add(e,t){e.t=t||e.t||Date.now();this.ev.push(e)
  prune(){const cut=Date.now()-9e5;while(this.ev.length&&this.ev[0].t<cut)this.ev.shift();while(this.snaps.length>1&&this.snaps[1].t<cut)this.snaps.shift()},
  span(){return this.ev.length?[Math.min(this.snaps.length?this.snaps[0].t:Infinity,this.ev[0].t),this.ev[this.ev.length-1].t]:null}};
 /* ======================= streams ======================= */
-const NET={ws:null,retry:0,liq:{},snapTimer:null,okxCT:null,tsrc:null,openT:null,lastTrade:0};
+const NET={ws:null,retry:0,liq:{},snapTimer:null,okxCT:null,okxSeen:new Set(),tsrc:null,openT:null,lastTrade:0,t0:0};
 /* One socket per battlefield. Spot and futures carry the same four things under different names, so both names are
    asked for where they differ and the first stream that actually speaks is the one counted — on some networks the
    futures @aggTrade and @miniTicker stay silent while @trade and the book flow normally. */
-function connect(){disconnect();const M=MKT,s=M.s.toLowerCase(),fut=M.v==='f';BOOK.fut=fut;NET.tsrc=null;NET.lastTrade=0;
+function connect(){disconnect();const M=MKT,s=M.s.toLowerCase(),fut=M.v==='f';BOOK.fut=fut;NET.tsrc=null;NET.lastTrade=0;NET.t0=Date.now();
  $('#srcLbl').textContent=(fut?'BINANCE PERP · ':'BINANCE SPOT · ')+M.s;if(!L.price)$('#px').textContent=T('conn');S.src.price.st='off';S.src.depth.st='off';bookReset();
  const streams=fut?`${s}@trade/${s}@aggTrade/${s}@bookTicker/${s}@depth@100ms`:`${s}@aggTrade/${s}@bookTicker/${s}@miniTicker/${s}@depth@100ms`;
  try{NET.ws=new WebSocket(`${fut?FWSS:WSS}?streams=${streams}`)}catch(e){S.src.price.st='bad';return}
@@ -211,12 +214,24 @@ function liqState(){const n=S.src.liq.names,ok=Object.keys(NET.liq).filter(k=>NE
 function liqBinance(){const fs=MKT.f;if(!fs)return;const s=fs.toLowerCase(),c={ws:null,ok:false};NET.liq.Binance=c;try{c.ws=new WebSocket(`wss://fstream.binance.com/ws/${s}@forceOrder`)}catch(e){return}
  c.ws.onmessage=ev=>{try{const o=JSON.parse(ev.data).o;if(!o)return;if(!c.ok){c.ok=true;liqState()}const px=+o.ap||+o.p,usd=px*(+o.z||+o.q);S.src.liq.lat=Math.max(0,Date.now()-(o.T||Date.now()));onLiq(L,o.S==='SELL'?'long':'short',usd,px,o.T||Date.now(),'Binance')}catch(e){}};
  c.ws.onclose=()=>{c.ok=false;liqState();c.ws=null;if(!document.hidden)c.fb=setTimeout(liqBinance,30000)};c.ws.onerror=()=>{}}
-async function liqOkx(){const c={ws:null,ok:false,ping:null};NET.liq.OKX=c;if(!NET.okxCT){const ins=await j('https://www.okx.com/api/v5/public/instruments?instType=SWAP');NET.okxCT={};((ins&&ins.data)||[]).forEach(x=>NET.okxCT[x.instId]={v:+x.ctVal,t:x.ctType})}
- if(NET.liq.OKX!==c)return;try{c.ws=new WebSocket('wss://ws.okx.com/ws/v5/public')}catch(e){return}
+async function liqOkx(){const c={ws:null,ok:false,ping:null};NET.liq.OKX=c;if(!NET.okxCT||!Object.keys(NET.okxCT).length){const ins=await j('https://www.okx.com/api/v5/public/instruments?instType=SWAP');const ct={};((ins&&ins.data)||[]).forEach(x=>{if(+x.ctVal>0)ct[x.instId]={v:+x.ctVal,t:x.ctType}});NET.okxCT=ct}
+ if(NET.liq.OKX!==c)return;liqSeedOkx();try{c.ws=new WebSocket('wss://ws.okx.com/ws/v5/public')}catch(e){return}
  c.ws.onopen=()=>{c.ws.send(JSON.stringify({op:'subscribe',args:[{channel:'liquidation-orders',instType:'SWAP'}]}));c.ping=setInterval(()=>{try{c.ws&&c.ws.readyState===1&&c.ws.send('ping')}catch(e){}},25000)};
  c.ws.onmessage=ev=>{if(ev.data==='pong')return;let m;try{m=JSON.parse(ev.data)}catch(e){return}if(m.event==='subscribe'&&!c.ok){c.ok=true;liqState()}
-  (m.data||[]).forEach(it=>{const fam=it.instFamily||'';if(fam!==`${MKT.x}-USDT`&&fam!==`${MKT.x}-USD`)return;const ct=NET.okxCT[it.instId]||{v:1,t:'linear'};(it.details||[]).forEach(d=>{const px=+d.bkPx,sz=+d.sz;if(!px||!sz)return;const t=+d.ts||Date.now();S.src.liq.lat=Math.max(0,Date.now()-t);onLiq(L,d.posSide==='long'||(d.posSide==='net'&&d.side==='sell')?'long':'short',ct.t==='inverse'?sz*ct.v:sz*ct.v*px,px,t,'OKX')})})};
+  (m.data||[]).forEach(it=>{const fam=it.instFamily||'';if(fam!==`${MKT.x}-USDT`&&fam!==`${MKT.x}-USD`)return;const ct=NET.okxCT[it.instId];if(!ct)return;   /* no contract size, no dollar value: a guess would be off by 100x */
+   (it.details||[]).forEach(d=>{const px=+d.bkPx,sz=+d.sz;if(!px||!sz)return;const t=+d.ts||Date.now(),k=it.instId+'|'+d.ts+'|'+d.bkPx+'|'+d.sz;if(NET.okxSeen.has(k))return;NET.okxSeen.add(k);S.src.liq.lat=Math.max(0,Date.now()-t);onLiq(L,d.posSide==='long'||(d.posSide==='net'&&d.side==='sell')?'long':'short',ct.t==='inverse'?sz*ct.v:sz*ct.v*px,px,t,'OKX')})})};
  c.ws.onclose=()=>{clearInterval(c.ping);c.ok=false;liqState();c.ws=null;if(!document.hidden)c.fb=setTimeout(liqOkx,6000)};c.ws.onerror=()=>{}}
+/* The box says «10 minutes», so it opens on the last 10 minutes. OKX keeps a record of its recent liquidation orders and gives it out
+   without a key, so the sums are real from the first second (and again after the phone puts the page to sleep and wakes it), instead of
+   $0 until the next liquidation happens. Binance and Bybit keep no such record; their part fills in while the page stays open. */
+async function liqSeedOkx(){const mk=MKT,M=L,since=Date.now()-6e5,got=[];let okAny=false;if(!mk.x)return;
+ for(const u of [`${mk.x}-USDT`,`${mk.x}-USD`]){let after='';
+  for(let pg=0;pg<6;pg++){const r=await j(`https://www.okx.com/api/v5/public/liquidation-orders?instType=SWAP&uly=${u}&state=filled&limit=100${after?'&after='+after:''}`);if(mk!==MKT||M!==L)return;if(r&&String(r.code)==='0')okAny=true;
+   let oldest=Infinity,n=0;((r&&r.data)||[]).forEach(it=>{const ct=NET.okxCT&&NET.okxCT[it.instId];(it.details||[]).forEach(d=>{const t=+d.ts,px=+d.bkPx,sz=+d.sz;if(!(t>0)||!px||!sz)return;n++;if(t<oldest)oldest=t;
+    if(!ct||t<since)return;const k=it.instId+'|'+d.ts+'|'+d.bkPx+'|'+d.sz;if(NET.okxSeen.has(k))return;NET.okxSeen.add(k);
+    got.push({t,usd:ct.t==='inverse'?sz*ct.v:sz*ct.v*px,side:d.posSide==='long'||(d.posSide==='net'&&d.side==='sell')?'long':'short',src:'OKX'})})});
+   if(!n||!isFinite(oldest)||oldest<since||String(oldest)===after)break;after=String(oldest)}}
+ if(!okAny)return;const cut=Date.now()-6e5;M.liqs=M.liqs.concat(got).filter(x=>x.t>=cut).sort((a,c)=>a.t-c.t);M.liqSeeded=true;if(NET.okxSeen.size>6000)NET.okxSeen=new Set();if(VIEW===M)HUD.stats(M)}
 function liqBybit(){const c={ws:null,ok:false,ping:null};NET.liq.Bybit=c;try{c.ws=new WebSocket('wss://stream.bybit.com/v5/public/linear')}catch(e){return}
  c.ws.onopen=()=>{c.ws.send(JSON.stringify({op:'subscribe',args:[`allLiquidation.${MKT.x}USDT`]}));c.ping=setInterval(()=>{try{c.ws&&c.ws.readyState===1&&c.ws.send(JSON.stringify({op:'ping'}))}catch(e){}},20000)};
  c.ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}if(m.op==='subscribe'&&m.success&&!c.ok){c.ok=true;liqState()}if(!m.topic||!m.topic.startsWith('allLiquidation'))return;
@@ -1342,10 +1357,16 @@ const HUD={depthT:0,ray:new THREE.Raycaster(),plane:new THREE.Plane(new THREE.Ve
  liquidity(M){$('#bidL').textContent=fmtU(M.bidL);$('#askL').textContent=fmtU(M.askL);$('#bidN').textContent=`${fmtU(M.bidN)} ${T('near')}`;$('#askN').textContent=`${fmtU(M.askN)} ${T('near')}`},
  unit(M){$('#unLbl').innerHTML=M.UN?mon(`${fmtU(M.UN)} · ${T('uIfv')} ${fmtU(M.UN*UK.ifv)} · ${T('uMbt')} ${fmtU(M.UN*UK.mbt)}`):'—'},
  stats(M){const b=M.trades.filter(x=>!x.sell).reduce((s,x)=>s+x.usd,0),s=M.trades.filter(x=>x.sell).reduce((a,x)=>a+x.usd,0),tot=b+s||1;$('#buyP').textContent=fmtU(b)+' · '+Math.round(b/tot*100)+'%';$('#sellP').textContent=Math.round(s/tot*100)+'% · '+fmtU(s);$('#pI').style.width=(b/tot*100)+'%';
-  $('#intI').textContent=Math.round(S.I*100)+'%';$('#sig').textContent=S.sigma.toFixed(2)+'%';const ll=M.liqs.filter(x=>x.side==='long').reduce((a,x)=>a+x.usd,0),ls_=M.liqs.filter(x=>x.side==='short').reduce((a,x)=>a+x.usd,0);$('#lqS').textContent=fmtU(ls_);$('#lqL').textContent=fmtU(ll);
+  $('#intI').textContent=Math.round(S.I*100)+'%';$('#sig').textContent=S.sigma.toFixed(2)+'%';const lw=liqWin(M),ll=lw.filter(x=>x.side==='long').reduce((a,x)=>a+x.usd,0),ls_=lw.filter(x=>x.side==='short').reduce((a,x)=>a+x.usd,0);
   /* only the exchanges that carry this market: OKX and Bybit list the coins, and nothing else */
-  const names=MKT.x?['Binance','OKX','Bybit']:(MKT.f?['Binance']:[]);$('#liqSrc').innerHTML=names.length?names.map(n=>`<span class="pill ${(S.src.liq.list||[]).includes(n)?'on':''}">${n}${S.src.liq.names[n]?' · '+S.src.liq.names[n]:''}</span>`).join(''):`<span class="pill">${T('noLiq')}</span>`;$('#scB').textContent=S.score.bulls;$('#scR').textContent=S.score.bears;
-  $('#mstats').innerHTML=mon(`<div class="row2"><span>🐻 ${T('bearWin')} <b>${$('#lowP').textContent}</b></span><span><b>${$('#highP').textContent}</b> ${T('bullWin')} 🐂</span></div><div class="row2"><span>${T('press')}</span><b>${ltr(Math.round(b/tot*100)+'% / '+Math.round(s/tot*100)+'%')}</b></div><div class="row2"><span>${T('intensity')}</span><b>${ltr(Math.round(S.I*100)+'% · σ '+S.sigma.toFixed(2)+'%')}</b></div><div class="row2"><span>${T('liq10')}</span><b><span style="color:#4ade80">${T('liqSh')} ${fmtU(ls_)}</span> · <span style="color:#f87171">${T('liqLo')} ${fmtU(ll)}</span></b></div><div class="row2"><span>${T('score')}</span><b>🐂 ${S.score.bulls} · 🐻 ${S.score.bears}</b></div><div class="row2"><span>${T('unitT')}</span><b>${M.UN?fmtU(M.UN):'—'}</b></div><div class="row2"><span>${T('stLiq')}</span><b>${(S.src.liq.list||[]).join(' + ')||'…'}</b></div>`);
+  const names=MKT.x?['Binance','OKX','Bybit']:(MKT.f?['Binance']:[]);
+  /* $0 is shown only when a feed is really listening (or OKX's record of the last 10 minutes came) and nothing was liquidated.
+     A market without futures, or a network where no liquidation feed answers, says so in words instead of a false $0 */
+  const lqOn=M!==L||(S.src.liq.list||[]).length>0||!!M.liqSeeded,lqSt=!names.length?'none':lqOn?'ok':Date.now()-(NET.t0||0)>15000?'off':'wait';
+  $('#lqKv').hidden=lqSt==='none'||lqSt==='off';$('#lqN').hidden=!$('#lqKv').hidden;$('#lqN').textContent=lqSt==='none'?T('noLiq'):lqSt==='off'?T('liqOff'):'';
+  $('#lqS').textContent=lqSt==='ok'?fmtU(ls_):'—';$('#lqL').textContent=lqSt==='ok'?fmtU(ll):'—';
+  const lqTxt=lqSt==='ok'?`<span style="color:#4ade80">${T('liqSh')} ${fmtU(ls_)}</span> · <span style="color:#f87171">${T('liqLo')} ${fmtU(ll)}</span>`:lqSt==='wait'?'…':(lqSt==='none'?T('noLiq'):T('liqOff'));$('#liqSrc').innerHTML=names.length?names.map(n=>`<span class="pill ${(S.src.liq.list||[]).includes(n)?'on':''}">${n}${S.src.liq.names[n]?' · '+S.src.liq.names[n]:''}</span>`).join(''):`<span class="pill">${T('noLiq')}</span>`;$('#scB').textContent=S.score.bulls;$('#scR').textContent=S.score.bears;
+  $('#mstats').innerHTML=mon(`<div class="row2"><span>🐻 ${T('bearWin')} <b>${$('#lowP').textContent}</b></span><span><b>${$('#highP').textContent}</b> ${T('bullWin')} 🐂</span></div><div class="row2"><span>${T('press')}</span><b>${ltr(Math.round(b/tot*100)+'% / '+Math.round(s/tot*100)+'%')}</b></div><div class="row2"><span>${T('intensity')}</span><b>${ltr(Math.round(S.I*100)+'% · σ '+S.sigma.toFixed(2)+'%')}</b></div><div class="row2"><span>${T('liq10')}</span><b>${lqTxt}</b></div><div class="row2"><span>${T('score')}</span><b>🐂 ${S.score.bulls} · 🐻 ${S.score.bears}</b></div><div class="row2"><span>${T('unitT')}</span><b>${M.UN?fmtU(M.UN):'—'}</b></div><div class="row2"><span>${T('stLiq')}</span><b>${(S.src.liq.list||[]).join(' + ')||'…'}</b></div>`);
   const quiet=S.I<.15&&S.sigma<.05;if(quiet){if(!this.quietT)this.quietT=Date.now();if(Date.now()-this.quietT>60000)ARMY.setRest(true)}else{this.quietT=0;ARMY.setRest(false)}},
  depth(M){const t=now();if(t-this.depthT<250)return;this.depthT=t;const cv=$('#depth'),x=cv.getContext('2d'),W=cv.width,H=cv.height,r=M.round;if(!r)return;x.clearRect(0,0,W,H);const lo=r.low-r.R*.6,hi=r.high+r.R*.6,px=p=>(p-lo)/(hi-lo)*W;
   const cum=(m,asc)=>{const a=[...m.entries()].filter(([p])=>p>=lo&&p<=hi).sort((u,v)=>asc?u[0]-v[0]:v[0]-u[0]);let s=0;return a.map(([p,q])=>{s+=p*q;return [p,s]})};const B=cum(M.bids,false),A=cum(M.asks,true);const mx=Math.max(B.length?B[B.length-1][1]:0,A.length?A[A.length-1][1]:0,1);
