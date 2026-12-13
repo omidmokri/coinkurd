@@ -986,6 +986,35 @@ Object.assign(S.ar, {"odFixHint": "أرني كيف أصلحه", "odFixT": "ما 
     st_recalc: 'إعادة الحساب', st_recalcv: 'مع إغلاق كل شمعة وعند تغيير الرمز أو الإطار الزمني',
     st_foot: 'اختبار على أسعار سابقة، في هذا المتصفح. لا يُرسل أي أمر إلى أي مكان.', st_add: 'إضافة استراتيجية'
   });
+  /* the script editor docked at the right (pedit.js), like TradingView's Pine Editor */
+  Object.assign(S.en, {
+    pe_add: 'Add to chart', pe_upd: 'Update on chart', pe_save: 'Save (Ctrl+S)', pe_more: 'More', pe_unsaved: 'Unsaved changes', pe_untitled: 'Untitled script',
+    pe_mine: 'My scripts', pe_none: 'No saved scripts yet', pe_newInd: 'New indicator', pe_newStr: 'New strategy', pe_ex: 'Examples',
+    pe_copy: 'Make a copy', pe_del: 'Delete the script', pe_ref: 'Language reference', pe_console: 'Console', pe_local: 'Saved only in this browser · runs only on your chart',
+    pe_compiled: 'Compiled: no errors', pe_added: 'Added to the chart', pe_updated: 'Updated on the chart', pe_strat: 'The strategy runs in the Strategy Tester under the chart',
+    pe_copied: 'A copy is open; save it to keep it', pe_deleted: 'Script deleted', pe_discardT: 'Unsaved changes', pe_discard: 'Leave this script without saving the changes?'
+  });
+  Object.assign(S.fa, {
+    pe_add: 'افزودن به نمودار', pe_upd: 'به‌روزرسانی روی نمودار', pe_save: 'ذخیره (Ctrl+S)', pe_more: 'بیشتر', pe_unsaved: 'تغییرات ذخیره نشده', pe_untitled: 'اسکریپت بی‌نام',
+    pe_mine: 'اسکریپت‌های من', pe_none: 'هنوز اسکریپتی ذخیره نشده', pe_newInd: 'اندیکاتور جدید', pe_newStr: 'استراتژی جدید', pe_ex: 'نمونه‌ها',
+    pe_copy: 'ساختن یک کپی', pe_del: 'حذف اسکریپت', pe_ref: 'راهنمای زبان', pe_console: 'کنسول', pe_local: 'فقط در همین مرورگر ذخیره می‌شود · فقط روی نمودار شما اجرا می‌شود',
+    pe_compiled: 'کامپایل شد: بدون خطا', pe_added: 'به نمودار اضافه شد', pe_updated: 'روی نمودار به‌روز شد', pe_strat: 'استراتژی در تستر استراتژی زیر نمودار اجرا می‌شود',
+    pe_copied: 'یک کپی باز شد؛ برای نگه داشتن ذخیره‌اش کنید', pe_deleted: 'اسکریپت حذف شد', pe_discardT: 'تغییرات ذخیره نشده', pe_discard: 'بدون ذخیرهٔ تغییرات از این اسکریپت خارج می‌شوید؟'
+  });
+  Object.assign(S.ckb, {
+    pe_add: 'زیادکردن بۆ چارت', pe_upd: 'نوێکردنەوە لەسەر چارت', pe_save: 'پاشەکەوت (Ctrl+S)', pe_more: 'زیاتر', pe_unsaved: 'گۆڕانکاریی پاشەکەوتنەکراو', pe_untitled: 'سکریپتی بێناو',
+    pe_mine: 'سکریپتەکانم', pe_none: 'هێشتا هیچ سکریپتێک پاشەکەوت نەکراوە', pe_newInd: 'ئیندیکاتۆری نوێ', pe_newStr: 'ستراتیژیی نوێ', pe_ex: 'نموونەکان',
+    pe_copy: 'دروستکردنی کۆپییەک', pe_del: 'سڕینەوەی سکریپت', pe_ref: 'ڕێبەری زمان', pe_console: 'کۆنسۆڵ', pe_local: 'تەنها لەم وێبگەڕەدا پاشەکەوت دەکرێت · تەنها لەسەر چارتەکەت کار دەکات',
+    pe_compiled: 'کۆمپایل کرا: بێ هەڵە', pe_added: 'زیادکرا بۆ چارت', pe_updated: 'لەسەر چارت نوێ کرایەوە', pe_strat: 'ستراتیژییەکە لە تاقیکەرەوەی ستراتیژیی ژێر چارت کار دەکات',
+    pe_copied: 'کۆپییەک کرایەوە؛ بۆ هێشتنەوەی پاشەکەوتی بکە', pe_deleted: 'سکریپت سڕایەوە', pe_discardT: 'گۆڕانکاریی پاشەکەوتنەکراو', pe_discard: 'بەبێ پاشەکەوتکردنی گۆڕانکارییەکان لەم سکریپتە دەردەچیت؟'
+  });
+  Object.assign(S.ar, {
+    pe_add: 'إضافة إلى الرسم', pe_upd: 'تحديث على الرسم', pe_save: 'حفظ (Ctrl+S)', pe_more: 'المزيد', pe_unsaved: 'تغييرات غير محفوظة', pe_untitled: 'سكربت بلا اسم',
+    pe_mine: 'سكربتاتي', pe_none: 'لا توجد سكربتات محفوظة بعد', pe_newInd: 'مؤشر جديد', pe_newStr: 'استراتيجية جديدة', pe_ex: 'أمثلة',
+    pe_copy: 'إنشاء نسخة', pe_del: 'حذف السكربت', pe_ref: 'مرجع اللغة', pe_console: 'وحدة التحكم', pe_local: 'يُحفظ في هذا المتصفح فقط · يعمل على رسمك فقط',
+    pe_compiled: 'تم التجميع: بلا أخطاء', pe_added: 'أُضيف إلى الرسم', pe_updated: 'تم التحديث على الرسم', pe_strat: 'تعمل الاستراتيجية في مختبر الاستراتيجيات أسفل الرسم',
+    pe_copied: 'فُتحت نسخة؛ احفظها للاحتفاظ بها', pe_deleted: 'حُذف السكربت', pe_discardT: 'تغييرات غير محفوظة', pe_discard: 'هل تغادر هذا السكربت دون حفظ التغييرات؟'
+  });
   P.STR = S;
   P.tr = function (lang, key, args) {
     var s = (S[lang] && S[lang][key] != null) ? S[lang][key] : (S.en[key] != null ? S.en[key] : key);
