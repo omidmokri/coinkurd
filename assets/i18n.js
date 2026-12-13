@@ -397,9 +397,14 @@
     ['ask', 'ask-x'].forEach(function (n) { var u = base + 'js/' + n + '.json'; if (urls.indexOf(u) < 0) urls.push(u); });
     var NUM = /(^|[^A-Za-z{0-9])(\d[\d,]*(?:\.\d+)?)/g;
     function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    /* the same words with other capitals ("Market News" for the cached "Market news") */
+    var LM = {}, TRIM = {};
     function add(dict) {
       for (var k in dict) {
         if (M[k]) continue; M[k] = dict[k];
+        var lk = k.toLowerCase(); if (!LM.hasOwnProperty(lk)) LM[lk] = k;
+        /* a label kept with the dash or colon the page joined to it ("Scanner track record —") also answers for the bare label */
+        var bk = k.replace(/[\s—–:·]+$/, ''); if (bk !== k && /[A-Za-z]{2}/.test(bk) && !TRIM.hasOwnProperty(bk)) TRIM[bk] = String(dict[k]).replace(/[\s—–:·]+$/, '');
         if (/\{\d+\}/.test(k) && /[A-Za-z]{2}/.test(k.replace(/\{\d+\}/g, ''))) {
           var order = [], re = esc(k).replace(/\\\{(\d+)\\\}/g, function (m, n) { order.push(+n); return '(.+?)'; });
           var lits = k.split(/\{\d+\}/).filter(function (x) { return x.trim(); });
@@ -445,29 +450,45 @@
     function look(t) {
       var nums = [], k = t.replace(NUM, function (m, p, n) { nums.push(n); return p + '{' + nums.length + '}'; });
       if (M[k]) return fill(M[k], nums);
+      var lk = LM[k.toLowerCase()]; if (lk && /[A-Z]/.test(k)) return fill(M[lk], nums);
+      if (TRIM.hasOwnProperty(k)) return fill(TRIM[k], nums);
       if (t.length > 400) return null;
       var ws = {}, lt = t.toLowerCase(); lt.replace(/[a-z0-9$#%+.-]+/g, function (x) { ws[x] = 1; return x; }); ws[''] = 1;
       for (var w0 in ws) { var L = TB[w0]; if (L) { var r = tryT(L, t); if (r != null) return r; } }
       return null;
     }
-    var EDGE = /^[^A-Za-z0-9{$£€]+|[\s:·↗↓→←…~›»]+$/g;
+    var EDGE = /^[^A-Za-z0-9{$£€]+|[\s:·↗↓→←…~›».;—–]+$/g;
+    /* a number the page puts before or after a known label ("137 coins scanned", "more findings (12)") or a known
+       label joined to a known time ("updated 54 min ago"): the words are looked up alone and the number kept */
+    function numEdge(t) {
+      var m = t.match(/^(.*[A-Za-z].*?)(\s*\(\s*\d[\d,.]*\s*\)|\s+\d[\d,.]*\s*%?)$/);
+      if (m) { var a = look(m[1]); if (a != null) return a + m[2]; }
+      m = t.match(/^(\d[\d,.]*\s*%?\s+)(.*[A-Za-z].*)$/);
+      if (m) { var b = look(m[2]); if (b != null) return m[1] + b; }
+      var i = t.search(/\s\d/);
+      if (i > 0) { var x = look(t.slice(0, i).trim()), y = x != null ? look(t.slice(i + 1).trim()) : null; if (y != null) return x + ' ' + y; }
+      return null;
+    }
     /* a label the page's scripts join from parts ("scanner: DELAYED · 46 min ago", "RSI overbought, Volume spike")
        has no entry of its own: each part is looked up alone, and the whole is used only when every part left in
        English is a ticker or a number, so a sentence is never half translated */
-    var SEPS = /(\s+[·•|—–]\s+|,\s+|:\s+)/;
+    var SEPS = /(\s+[·•|—–]\s+|,\s+|;\s+|:\s+)/;
     function part(p) {
       var x = look(p); if (x != null) return x;
+      x = numEdge(p.trim()); if (x != null) return p.replace(p.trim(), x);
       var c = p.replace(EDGE, ''); if (!c || c === p) return null;
-      var y = look(c); if (y == null) return null;
+      var y = look(c); if (y == null) y = numEdge(c); if (y == null) return null;
       var i0 = p.indexOf(c); return p.slice(0, i0) + y + p.slice(i0 + c.length);
     }
+    /* names and units only ("Binance 1h", "CoinGecko"): nothing there to translate */
+    var NAMES = /^\s*(?:[A-Z][\w.&$%+-]*|\d[\d.,]*(?:[a-z]{1,3}|%)?)(?:\s+(?:[A-Z][\w.&$%+-]*|\d[\d.,]*(?:[a-z]{1,3}|%)?))*\s*$/;
     function pieces(t) {
       if (t.length > 300 || !SEPS.test(t)) return null;
       var ps = t.split(SEPS), out = '', any = false;
       for (var i = 0; i < ps.length; i++) {
         var p = ps[i]; if (i % 2 || !p || !/[A-Za-z]{2}/.test(p)) { out += p; continue; }
         var x = part(p);
-        if (x != null) { out += x; any = true; } else if (/[a-z]{3}/.test(p) && !/^\s*[A-Z0-9][\w.&$%+-]*\s*$|^\s*[\w-]+\.[a-z]{2,}\s*$/.test(p)) return null; else out += p;
+        if (x != null) { out += x; any = true; } else if (/[a-z]{3}/.test(p) && !/^\s*[A-Z0-9][\w.&$%+-]*\s*$|^\s*[\w-]+\.[a-z]{2,}\s*$/.test(p) && !NAMES.test(p)) return null; else out += p;
       }
       return any ? out : null;
     }
@@ -476,7 +497,8 @@
       if (!t || t.length > 4000 || !/[A-Za-z]{2}/.test(t)) return null;
       if (memo.hasOwnProperty(t)) return memo[t];
       var r = look(t);
-      if (r == null) { var core = t.replace(EDGE, ''); if (core && core !== t) { var c = look(core); if (c != null) { var i0 = t.indexOf(core); r = t.slice(0, i0) + c + t.slice(i0 + core.length); } } }
+      if (r == null) { var core = t.replace(EDGE, ''); if (core && core !== t) { var c = look(core); if (c == null) c = numEdge(core); if (c != null) { var i0 = t.indexOf(core); r = t.slice(0, i0) + c + t.slice(i0 + core.length); } } }
+      if (r == null) r = numEdge(t);
       if (r == null) r = pieces(t);
       if (nmemo++ > 20000) { memo = {}; DONE = {}; nmemo = 0; }
       return (memo[t] = r);
@@ -529,6 +551,8 @@
       setTimeout(function () { try { d.dispatchEvent(new Event('ek-tr-ready')); } catch (e) { } }, 0);
       function run() {
         walk(d.body); title(); fixdir(); globe(); de.classList.remove('ek-tr-wait');
+        /* a page script that sets its title after load (the homepage's own docTitle) is put back in the language */
+        try { var tt = d.querySelector('title'); if (tt) new MutationObserver(title).observe(tt, { childList: true, characterData: true, subtree: true }); } catch (e) { }
         new MutationObserver(function (ms) {
           for (var i = 0; i < ms.length; i++) {
             var m = ms[i];

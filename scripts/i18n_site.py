@@ -131,6 +131,29 @@ CORE = None        # set by corpus(): the strings the 70% gate is measured on
 MODS = set()       # set by corpus(): the folder scripts that have a dictionary (langs.json "js", read by assets/i18n.js)
 
 
+def scanner_tips():
+    """the parts of the 💡 "why this coin?" line (scripts/scanwhy.py): the page joins a pattern's sentence, the 4h / daily
+    trend note and the Truth Lab verdict with ': ' and '; ' at run time, so no page holds them and a world language read
+    them in English; the browser looks each part up alone (assets/i18n.js pieces), so each part goes in on its own"""
+    try:
+        import scanwhy
+    except Exception:  # noqa: BLE001
+        return set()
+    out = set()
+    sample = {"rsi": "71.3", "x": "3.2", "level": "1,234.5"}
+    texts = [t[2] for t in scanwhy.PAT.values()] + [t[2] for t in scanwhy.MTF.values()] + [t[2] for t in scanwhy.VERD.values()]
+    for t in texts:
+        try:
+            t = t.format(**sample)
+        except (KeyError, IndexError, ValueError):
+            continue
+        for part in [t] + re.split(r":\s+|;\s+", t):
+            part = i18n_ar.EDGE.sub("", part.strip())
+            if part and re.search(r"[A-Za-z]{2,}", part):
+                out.add(i18n_ar.numkey(part))
+    return out
+
+
 HUBS = {"indicators": "data/indicators.json"}
 
 
@@ -220,6 +243,7 @@ def corpus():
     cnt = Counter(k for ks in pages.values() for k in ks)
     common = {k for k, c in cnt.items() if c >= max(3, len(pages) * 0.6)}
     common |= panel_words()          # the language panel opens on every page, so its labels go with the menus
+    common |= scanner_tips()         # the 💡 line under each scanner finding is joined at run time (scanwhy.py)
     need = set().union(*pages.values()) if pages else set()
     for v in scripts.values():
         need |= v
@@ -658,7 +682,7 @@ READY = int(os.environ.get("I18N_SITE_READY", "70"))   # a language is offered o
 # languages, none of them ever arrived: each gained a few strings a day while the site itself grew. The eighth
 # language reaches readers only if one of them is carried over the line at a time.
 SOONEST = float(os.environ.get("I18N_SITE_SOONEST", "0.7"))
-VER = "23"      # bump when assets/i18n.js changes, so readers get the new one
+VER = "24"      # bump when assets/i18n.js changes, so readers get the new one
 
 # the globe and the chosen language live in assets/i18n.js; this snippet only keeps a reader who has chosen a
 # language from seeing the English for a moment while it loads (the same trick the Arabic layer uses)
