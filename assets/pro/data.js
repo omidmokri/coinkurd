@@ -18,6 +18,11 @@
   var LIMIT = { s: 59, m: 720, h: 24, d: 7, w: 1, M: 1 };
   var MAXBARS = 20000, MAXBASE = 60000;
   /* localStorage as JSON; quietly does nothing where storage is blocked */
+  /* x of a logical position: Lightweight Charts answers only whole bars (a fraction gives 0, the chart's left edge) */
+  P.lx = function (ts, l) {
+    if (l == null || !isFinite(l)) return null; var f0 = Math.floor(l), x0 = ts.logicalToCoordinate(f0); if (x0 == null || l === f0) return x0;
+    var x1 = ts.logicalToCoordinate(f0 + 1); return x1 == null ? null : x0 + (x1 - x0) * (l - f0);
+  };
   P.store = { get: function (k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
     set: function (k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } } };
 

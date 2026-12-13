@@ -138,7 +138,7 @@
     var mx = 0, my = 0; for (i = 0; i < n; i++) { mx += xs[i]; my += ys[i]; } mx /= n; my /= n;
     var sxy = 0, sxx = 0; for (i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) * (xs[i] - mx); }
     var m = sxx ? sxy / sxx : 0, c = my - m * mx, sd = 0; for (i = 0; i < n; i++) { var e = ys[i] - (m * xs[i] + c); sd += e * e; } sd = Math.sqrt(sd / n);
-    var dv = s.dv || 2, ts = D.o.chart.timeScale(), x0 = ts.logicalToCoordinate(xs[0]), x1 = ts.logicalToCoordinate(xs[n - 1]), se = D.o.series;
+    var dv = s.dv || 2, ts = D.o.chart.timeScale(), x0 = P.lx(ts, xs[0]), x1 = P.lx(ts, xs[n - 1]), se = D.o.series;
     function ln(off) { var A = { x: x0, y: se.priceToCoordinate(m * xs[0] + c + off) }, B = { x: x1, y: se.priceToCoordinate(m * xs[n - 1] + c + off) }; return [A, B]; }
     var U = ln(dv * sd), M = ln(0), Lo = ln(-dv * sd);
     if (!ok(U[0]) || !ok(Lo[1]) || x0 == null || x1 == null) return;
@@ -471,7 +471,7 @@
       for (var i = i0; i <= i1; i++) { var d = new Date(bars[i].t * 1000), key = long ? d.getUTCFullYear() * 12 + d.getUTCMonth() : Math.floor(bars[i].t / 86400); if (!cur || cur.k !== key) { cur = { k: key, a: i, b: i }; groups.push(cur); } else cur.b = i; }
       groups.slice(-40).forEach(function (g) {
         if (g.b - g.a < 2) return; var pr = profOf(src.slice(g.a, g.b + 1), c.rows, tpo); if (!pr) return;
-        var xa = ts.logicalToCoordinate(g.a), xb = ts.logicalToCoordinate(g.b); if (xa == null || xb == null) return;
+        var xa = P.lx(ts, g.a), xb = P.lx(ts, g.b); if (xa == null || xb == null) return;
         ctx.strokeStyle = 'rgba(156,163,175,.25)'; ctx.lineWidth = 1; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(xa, 0); ctx.lineTo(xa, H); ctx.stroke();
         paintProf(ctx, se, pr, xa, (xb - xa) * (tpo ? 0.35 : 0.7), false, xb);
       });
@@ -485,7 +485,7 @@
     ctx.setLineDash([]); ctx.font = '600 10px Vazirmatn, Tahoma, sans-serif'; ctx.textBaseline = 'middle';
     L.forEach(function (o) {
       if (o.i1 < r.from - 2 || o.i0 > r.to + 2) return;
-      var x0 = ts.logicalToCoordinate(o.i0), x1 = o.open ? W : ts.logicalToCoordinate(o.i1); if (x0 == null || x1 == null) return;
+      var x0 = P.lx(ts, o.i0), x1 = o.open ? W : P.lx(ts, o.i1); if (x0 == null || x1 == null) return;
       var up = o.d > 0, col = up ? '52,211,153' : '255,90,77';
       if (o.k === 'box') {
         var y0 = se.priceToCoordinate(o.top), y1 = se.priceToCoordinate(o.bot); if (y0 == null || y1 == null) return;

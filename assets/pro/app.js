@@ -1098,7 +1098,7 @@
     ctx.font = '12px -apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, Ubuntu, sans-serif';
     v._labs.forEach(function (L) {
       if (L.i >= n || L.i < Math.floor(r.from) - 60 || L.i > Math.ceil(r.to) + 60) return;
-      var xx = ts.logicalToCoordinate(L.i); if (xx == null) return;
+      var xx = P.lx(ts, L.i); if (xx == null) return;
       var lines, col;
       if (L.zz) {
         var z = L.zz, t1 = ''; if (z[0]) t1 += fp(L.p) + ' '; if (z[1]) t1 += '(' + (z[4] > 0 ? '+' : '') + (z[2] ? (+z[5]).toFixed(2) + '%' : fp(z[4])) + ') ';
@@ -1647,7 +1647,7 @@
     ctx.save(); ctx.lineCap = 'round';
     G.forEach(function (g) {
       if (g.a[0] > tl || g.b[0] > tl + sec) return;                      /* in replay: nothing from after the cut */
-      var x1 = ts.logicalToCoordinate(li(g.a[0])), x2 = ts.logicalToCoordinate(li(g.b[0])), y1 = s.priceToCoordinate(g.a[1]), y2 = s.priceToCoordinate(g.b[1]);
+      var x1 = P.lx(ts, li(g.a[0])), x2 = P.lx(ts, li(g.b[0])), y1 = s.priceToCoordinate(g.a[1]), y2 = s.priceToCoordinate(g.b[1]);
       if (x1 == null || x2 == null || y1 == null || y2 == null) return;
       if (x2 !== x1 && g.x !== 'n') {
         var k = (y2 - y1) / (x2 - x1);
@@ -2159,8 +2159,26 @@
 
   /* ---- indicators dialog */
   /* ---- Entekhab Script: write an indicator in a Pine-like language; it is interpreted, never evaluated as page code (script.js) */
+  /* a visitor's script goes on the active chart (or is refreshed where it already is); strategies go to the Strategy Tester */
+  function applyScript(id) {
+    var a = active(), used = false;
+    if (P.script.isStrat && P.script.isStrat(id)) {
+      if (I.DEF[id] && !a.cfg.inds.some(function (x) { return x.id === id; })) addInd(a, id);
+      cells.forEach(function (c) { if (c.cfg.inds.some(function (x) { return x.id === id; })) { c.cfg.inds.forEach(function (x) { if (x.id === id) x.p = I.params(id, x.p); }); c.indSig = ''; c.indsChanged(); } });
+      if (P.stester) { if (a.cfg.strat && a.cfg.strat.id === id) P.stester.run(a); else P.stester.add(a, id); }
+      return 'strat';
+    }
+    cells.forEach(function (c) { c.cfg.inds.forEach(function (x) { if (x.id === id) { x.p = I.params(id, x.p); used = true; } }); if (c.cfg.inds.some(function (x) { return x.id === id; })) { c.indSig = ''; c.indsChanged(); } });
+    if (!used) addInd(a, id);
+    return used ? 'upd' : 'add';
+  }
+  function dropScript(id) {
+    cells.forEach(function (c) { var k = c.cfg.inds.length; c.cfg.inds = c.cfg.inds.filter(function (x) { return x.id !== id; }); if (c.cfg.inds.length !== k) c.indsChanged(); if (c.cfg.strat && c.cfg.strat.id === id && P.stester) P.stester.remove(c); });
+    P.script.remove(id); save();
+  }
   function scriptEditor(id) {
     if (!P.script) return;
+    if (P.pedit) { P.pedit.open(id); return; }
     var cur = id ? P.script.list().filter(function (x) { return x.id === id; })[0] : null, a = active();
     var f = h('<form class="pm-sc"><div class="pm-row"><input class="pm-in" name="n" maxlength="60"><select class="pm-in pm-scex"></select></div>' +
       '<textarea class="pm-in pm-sct" name="s" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="20000"></textarea><p class="pm-scerr" dir="ltr"></p>' +
@@ -2198,10 +2216,10 @@
     [['ind', 'indicators'], ['strat', 'mt_strat'], ['prof', 'mt_prof'], ['pat', 'mt_pat'], ['smc', 'mt_smc'], ['opt', 'mt_opt'], ['mine', 'mt_mine']].forEach(function (p) { var b = h('<button type="button" role="tab" class="pm-mtab' + (p[0] === main ? ' on' : '') + '"></button>'); b.textContent = T(p[1]); b.onclick = function () { main = p[0]; $$('.pm-mtab', mains).forEach(function (x) { x.classList.toggle('on', x === b); }); tabs.style.display = main === 'ind' ? '' : 'none'; draw(); }; mains.appendChild(b); });
     [['ours', 'cat_ours'], ['over', 'cat_over'], ['pane', 'cat_pane'], ['com', 'cat_com'], ['ck', 'cat_ck'], ['ek', 'cat_ek']].forEach(function (p) { if (p[0] === 'ours' && !I.OURS) return; var b = h('<button type="button" class="pm-chip' + (p[0] === tab ? ' on' : '') + (p[0] === 'ours' ? ' pm-ours' : '') + '"></button>'); b.textContent = T(p[1]); b.onclick = function () { tab = p[0]; $$('.pm-chip', tabs).forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); }; tabs.appendChild(b); });
     if (main !== 'ind') tabs.style.display = 'none';
-    var SIDS = Object.keys(P.btStrats || {}).filter(function (k) { return !P.btStrats[k].btc || a.cfg.sym === 'BTC'; });
+    var MYST = P.script && P.script.strats ? P.script.strats() : [], SIDS = Object.keys(P.btStrats || {}).filter(function (k) { return !P.btStrats[k].btc || a.cfg.sym === 'BTC'; }).concat(MYST);
     function draw() {
       var q = inp.value.trim().toLowerCase(), all = I.ORDER_OVER.concat(I.ORDER_PANE, I.ORDER_COM, I.ORDER_CK, I.ORDER_PROF, I.ORDER_PAT, I.ORDER_SMC, Object.keys(LAYERS), I.ORDER_OURS || []);
-      var mine = P.script ? P.script.list().map(function (x) { return x.id; }) : []; all = all.concat(mine);
+      var mine = P.script ? P.script.list().map(function (x) { return x.id; }).filter(function (id) { return MYST.indexOf(id) < 0; }) : []; all = all.concat(mine);
       var ids = q ? all : main === 'opt' ? [] : main === 'smc' ? I.ORDER_SMC : main === 'mine' ? mine : main === 'prof' ? I.ORDER_PROF : main === 'pat' ? I.ORDER_PAT : main === 'strat' ? [] : tab === 'over' ? I.ORDER_OVER : tab === 'pane' ? I.ORDER_PANE : tab === 'com' ? I.ORDER_COM : tab === 'ck' ? I.ORDER_CK : tab === 'ours' ? (I.ORDER_OURS || []) : Object.keys(LAYERS);
       ids = ids.filter(function (id) { var nm = (LAYERS[id] ? T('ly_' + id) : T('in_' + id)) + ' ' + id + ' ' + T('ind_' + id); return !q || nm.toLowerCase().indexOf(q) >= 0; });
       /* the community list (ind2.js) is long: a row of styles under its tab, each with how many it holds */
@@ -2215,7 +2233,7 @@
       /* on the price first, then the oscillators (their own pane), each under its own heading whenever a list holds both */
       var isOsc = function (id) { var D = I.DEF[id]; return !!(D && D.pane); }, ovr = ids.filter(function (id) { return !isOsc(id); }), osc = ids.filter(isOsc);
       var split = main === 'ind' && ovr.length && osc.length; if (split) ids = ovr.concat(osc);
-      var sids = (q || main === 'strat') ? SIDS.filter(function (id) { return !q || (T('sg_' + id) + ' ' + id).toLowerCase().indexOf(q) >= 0; }) : [];
+      var sids = main === 'mine' && !q ? MYST : (q || main === 'strat') ? SIDS.filter(function (id) { return !q || (T('sg_' + id) + ' ' + id).toLowerCase().indexOf(q) >= 0; }) : [];
       list.innerHTML = ids.map(function (id, j) { return (split && (j === 0 || j === ovr.length) ? '<h5 class="pm-idh">' + esc(T(j ? 'cat_pane' : 'cat_over')) + ' <small>' + (j ? osc.length : ovr.length) + '</small></h5>' : '') + '<button type="button" class="pm-idi' + (I.DEF[id] && I.DEF[id].user ? ' pm-usr' : '') + '" data-id="' + id + '"><b>' + esc(LAYERS[id] ? T('ly_' + id) : T('in_' + id)) + '</b><small>' + esc(T('ind_' + id)) + '</small>' + ic('plus') + '</button>'; }).join('') +
         sids.map(function (id) { return '<button type="button" class="pm-idi" data-st="' + id + '"><b>' + esc(T('sg_' + id)) + '</b><small>' + esc(T('stratRun')) + '</small>' + ic('bt') + '</button>'; }).join('');
       if (main === 'opt' && !q) {
@@ -4325,7 +4343,7 @@
   var PANELS = {};
   function buildSide() {
     var tabs = $('.pm-stabs', root);
-    tabs.innerHTML = [['watch', 'star', 'watchlist'], ['alerts', 'bell', 'alerts'], ['cal', 'cal', 'ecoCal'], ['obj', 'layers', 'objects'], ['help', 'help', 'helpTab']].map(function (t) {
+    tabs.innerHTML = [['watch', 'star', 'watchlist'], ['alerts', 'bell', 'alerts'], ['cal', 'cal', 'ecoCal'], ['obj', 'layers', 'objects']].concat(P.pedit ? [['pine', 'code', 'scriptEd']] : [], [['help', 'help', 'helpTab']]).map(function (t) {
       return '<button type="button" role="tab" class="pm-stab" data-p="' + t[0] + '" title="' + esc(T(t[2])) + '">' + ic(t[1]) + '<span>' + esc(T(t[2])) + '</span></button>';
     }).join('') + '<button type="button" class="pm-ib pm-sclose" title="' + esc(T('close')) + '" aria-label="' + esc(T('close')) + '">' + ic('x') + '</button>' +
       '<button type="button" class="pm-ib pm-sfold" title="' + esc(T('close')) + '" aria-label="' + esc(T('close')) + '">' + ic('fold') + '</button>';
@@ -4335,7 +4353,7 @@
     setSide(st.side, true);
   }
   function setSide(p, quiet) {
-    st.side = p; root.classList.toggle('pm-noside', !p);
+    st.side = p; root.classList.toggle('pm-noside', !p); root.classList.toggle('pm-sidepine', p === 'pine');
     $$('.pm-stab', root).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-p') === p); b.setAttribute('aria-selected', b.getAttribute('data-p') === p ? 'true' : 'false'); });
     var box = $('.pm-spanel', root); box.innerHTML = ''; box.dir = RTL() ? 'rtl' : 'ltr';
     if (p && PANELS[p]) { var inner = h('<div class="pm-sin"></div>'); box.appendChild(inner); try { PANELS[p](inner); } catch (e) { if (window.console) console.error(e); } }
@@ -4367,7 +4385,7 @@
     menu: menu, closeMenu: closeMenu, wm: function (c) { setWatermark(c); }, paintTop: function () { paintTop(); }, on: on, emit: emit, st: function () { return st; }, save: save, cells: function () { return cells; }, active: active, setActive: setActive,
     applySym: applySym, fmtT: fmtT, fmtD: fmtD, tzLabel: tzLabel, panels: PANELS, setSide: setSide, DRAW: function () { return DRAW; }, mutate: mutate, removeDrawing: removeDrawing,
     goDate: goDate, tzOffset: tzOffset, indName: indName, tfLabel: tfLabel, download: download, SYM_RE: SYM_RE, debounce: debounce, symbolSearch: function (q, cb) { symbolSearch(q, cb); },
-    indDialog: function (m) { indDialog(m); }, floatBox: function (m) { floatBox(m); }, indSettings: function (c, x) { indSettings(c, x); }, chartSettings: function (t) { chartSettings(t); }, look: function () { return st.look; },
+    indDialog: function (m) { indDialog(m); }, applyScript: function (id) { return applyScript(id); }, dropScript: function (id) { dropScript(id); }, floatBox: function (m) { floatBox(m); }, indSettings: function (c, x) { indSettings(c, x); }, chartSettings: function (t) { chartSettings(t); }, look: function () { return st.look; },
 
     langDialog: function () { langDialog(); }, curDialog: function () { curDialog(); }, curLabel: function (c) { return curLabel(c); }
   };

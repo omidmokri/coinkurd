@@ -191,7 +191,10 @@
   function paint(g, k, z, ctx, W, H) {
     var ch = g.cell.chart, tsc = ch.timeScale(), q = g.panes[k]; if (!q) return;
     var cs = k === 0 ? g.cell.main : q.a;
-    var X = function (l) { return tsc.logicalToCoordinate(l); }, Y = function (v) { return cs.priceToCoordinate(v); };
+    var X = function (l) {                          /* the chart answers only whole bars (a fraction came back as 0: a line stuck at the left edge), so a point between two bars sits between their two x */
+      if (l == null || !isFinite(l)) return null; var f0 = Math.floor(l), x0 = tsc.logicalToCoordinate(f0); if (x0 == null || l === f0) return x0;
+      var x1 = tsc.logicalToCoordinate(f0 + 1); return x1 == null ? null : x0 + (x1 - x0) * (l - f0);
+    }, Y = function (v) { return cs.priceToCoordinate(v); };
     var vr = tsc.getVisibleLogicalRange(); if (!vr) return;
     var bs = tsc.options().barSpacing || 6, lo = Math.floor(vr.from) - 2, hi = Math.ceil(vr.to) + 2;
     var C = { g: g, k: k, ctx: ctx, W: W, H: H, X: X, Y: Y, bs: bs, lo: lo, hi: hi };

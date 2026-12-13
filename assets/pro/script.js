@@ -33,8 +33,28 @@
 
   /* ---------------------------------------------------------------- parser → a tree of plain objects */
   var TYPES = { var: 1, varip: 1, float: 1, int: 1, bool: 1, color: 1, string: 1, series: 1, simple: 1, const: 1 };
+  /* Pine's  if cond  with indented strategy.* lines under it: each line gets  when=cond  (lines keep their numbers) */
+  function ifs(src) {
+    var L = src.split('\n'), stack = [];
+    for (var i = 0; i < L.length; i++) {
+      var code = L[i].replace(/\/\/.*$/, ''), m = /^([ \t]*)(\S.*?)\s*$/.exec(code);
+      if (!m) continue;
+      var ind = m[1].replace(/\t/g, '    ').length, body = m[2];
+      while (stack.length && ind <= stack[stack.length - 1].ind) stack.pop();
+      if (/^else\b/.test(body)) throw E('“else” is not supported yet; write a second  if', i + 1);
+      var mi = /^if\s+(.+)$/.exec(body);
+      if (mi) { stack.push({ ind: ind, c: '(' + mi[1] + ')' }); L[i] = ''; continue; }
+      if (!stack.length) continue;
+      if (!/^strategy\.(entry|close|close_all)\s*\(.*\)$/.test(body)) throw E('under “if” only strategy.entry / strategy.close / strategy.close_all lines are supported', i + 1);
+      if (/\bwhen\s*=/.test(body)) throw E('use either “if” or when=, not both', i + 1);
+      var k = body.lastIndexOf(')'), inner = body.slice(body.indexOf('(') + 1, k).trim();
+      L[i] = m[1] + body.slice(0, k) + (inner ? ', ' : '') + 'when=' + stack.map(function (x) { return x.c; }).join(' and ') + ')';
+    }
+    return L.join('\n');
+  }
   function parse(src) {
     if (typeof src !== 'string' || src.length > MAXSRC) throw E('the script is too long', 1);
+    src = ifs(src);
     var t = lex(src), p = 0, out = [];
     function pk() { return t[p]; } function nx() { return t[p++]; }
     function isOp(v) { return t[p].t === 'op' && t[p].v === v; }
@@ -111,7 +131,7 @@
 
   /* ---------------------------------------------------------------- the interpreter */
   function run(tree, bars, params, dry) {
-    var n = bars.length, C = I.cols(bars), env = Object.create(null), R = { title: '', overlay: false, plots: [], hlines: [], shapes: [], inputs: [], out: {} };
+    var n = bars.length, C = I.cols(bars), env = Object.create(null), R = { title: '', overlay: false, plots: [], hlines: [], shapes: [], inputs: [], out: {}, strat: false, props: {}, ords: [], ids: {} };
     env.open = C.o; env.high = C.h; env.low = C.l; env.close = C.c; env.volume = C.v; env.time = C.t.map(function (t) { return t * 1000; });
     env.hl2 = C.h.map(function (h, i) { return (h + C.l[i]) / 2; }); env.hlc3 = C.h.map(function (h, i) { return (h + C.l[i] + C.c[i]) / 3; }); env.ohlc4 = C.h.map(function (h, i) { return (C.o[i] + h + C.l[i] + C.c[i]) / 4; });
     env.bar_index = C.c.map(function (x, i) { return i; }); env.na = N; env['true'] = 1; env['false'] = 0;
@@ -177,7 +197,28 @@
       },
       bgcolor: function () { return 0; }, alertcondition: function () { return 0; }, fill: function () { return 0; }, barcolor: function () { return 0; }
     };
-    F['input.int'] = F['input.float'] = F['input.source'] = F.input; F.plotchar = F.plotarrow = F.plotshape; F.strategy = F.indicator; F.study = F.indicator;
+    F['input.int'] = F['input.float'] = F['input.source'] = F.input; F.plotchar = F.plotarrow = F.plotshape; F.study = F.indicator;
+    /* strategies: strategy(...) sets the tester's properties; entries and exits become signals for the Strategy Tester */
+    F.strategy = function (c) {
+      F.indicator(c); if (c.args[1] === undefined && c.named.overlay === undefined) R.overlay = true; R.strat = true;
+      var nv = function (k) { var v = arg(c, 99, k); v = isS(v) ? v[v.length - 1] : v; return typeof v === 'number' && isFinite(v) ? v : null; }, sv = function (k) { var v = arg(c, 99, k); return typeof v === 'string' ? v : ''; };
+      var cap = nv('initial_capital'), qt = sv('default_qty_type'), qv = nv('default_qty_value'), ct = sv('commission_type'), cv = nv('commission_value');
+      if (cap > 0) R.props.bal = cap;
+      if (qv > 0 && (qt === 'percent_of_equity' || qt === '')) R.props.size = Math.min(100, qv);
+      if (cv != null && cv >= 0 && (ct === '' || ct === 'commission.percent')) R.props.fee = cv;
+      return 0;
+    };
+    function when(c) { var w = c.named.when; return w === undefined ? S(1, n) : S(ev(w), n); }
+    function ordId(c) { var v = arg(c, 0, 'id', ''); return typeof v === 'string' ? v.slice(0, 30) : ''; }
+    function order(o, c) { if (R.ords.length >= 40) throw E('too many strategy orders', c.line); R.ords.push(o); return 0; }
+    F['strategy.entry'] = function (c) {
+      var id = ordId(c), d = arg(c, 1, 'direction', 'long'); if (d !== 'long' && d !== 'short') throw E('strategy.entry(): the direction is strategy.long or strategy.short', c.line);
+      R.ids[id] = d === 'short' ? -1 : 1; return order({ e: R.ids[id], s: when(c) }, c);
+    };
+    F['strategy.close'] = function (c) { var id = ordId(c); return order({ x: R.ids[id] || 2, s: when(c) }, c); };
+    F['strategy.close_all'] = function (c) { return order({ x: 2, s: when(c) }, c); };
+    F['strategy.exit'] = function (c) { throw E('strategy.exit() is not supported yet: set Stop loss / Take profit in the strategy Properties, or use strategy.close()', c.line); };
+    F['strategy.order'] = function (c) { throw E('strategy.order() is not supported yet; use strategy.entry()', c.line); };
     F['color.new'] = function (c) { return arg(c, 0, 'color', '#f7931a'); }; F['color.rgb'] = function (c) { var r = num(arg(c, 0, 'r')), g = num(arg(c, 1, 'g')), b = num(arg(c, 2, 'b')); function h2(v) { v = Math.max(0, Math.min(255, Math.round(v) || 0)).toString(16); return v.length < 2 ? '0' + v : v; } return '#' + h2(r) + h2(g) + h2(b); };
     F['input.bool'] = function (c) { var d = arg(c, 0, 'defval', 0); return num(d) ? 1 : 0; }; F['input.string'] = function (c) { var d = arg(c, 0, 'defval', ''); return typeof d === 'string' ? d : ''; }; F['input.color'] = function (c) { return arg(c, 0, 'defval', '#f7931a'); };
     function fname(f) { return f.replace(/^(ta|math)\./, ''); }
@@ -191,6 +232,7 @@
           if (own(COLORS, v)) return COLORS[v];
           var m = /^(plot\.style_|shape\.|location\.|size\.|hline\.style_|display\.|barmerge\.|xloc\.|yloc\.|text\.|position\.|label\.style_)([a-z_0-9]+)$/.exec(v);
           if (m) return m[2] === 'belowbar' || m[2] === 'bottom' ? 'below' : m[2] === 'abovebar' || m[2] === 'top' ? 'above' : m[2];
+          var sc = /^strategy\.(long|short|percent_of_equity|fixed|cash|commission\.percent|commission\.cash_per_order|commission\.cash_per_contract)$/.exec(v); if (sc) return sc[1];
           if (v === 'ta.tr') return trng(C); if (v === 'math.pi') return Math.PI; if (v === 'math.e') return Math.E;
           throw E('unknown name “' + v + '”', e.line);
         }
@@ -224,12 +266,13 @@
         else ev(st.e);
       } catch (er) { if (er && er.es) { if (!er.line) er.line = st.line; throw er; } throw E(String(er && er.message || er).slice(0, 120), st.line); }
     }
-    if (!dry && !R.plots.length && !R.shapes.length) throw E('the script draws nothing: add plot(...)', 1);
+    if (!dry && !R.strat && !R.plots.length && !R.shapes.length) throw E('the script draws nothing: add plot(...)', 1);
+    if (R.strat && !R.ords.length) throw E('the strategy places no orders: add strategy.entry(...)', 1);
     return R;
   }
 
   /* ---------------------------------------------------------------- the visitor's scripts as indicators */
-  var KEY = 'ek_pro_scripts', LIST = [];
+  var KEY = 'ek_pro_scripts', LIST = [], STRAT = {};
   function sample() { var b = [], p = 100; for (var i = 0; i < 300; i++) { var o = p; p = p * (1 + 0.01 * Math.sin(i / 7) + 0.004 * Math.cos(i * 1.7)); b.push({ t: 1700000000 + i * 3600, o: o, h: Math.max(o, p) * 1.003, l: Math.min(o, p) * 0.997, c: p, v: 100 + 40 * Math.sin(i / 3) }); } return b; }
   /* check(src) → { ok, meta } or { ok: false, err, line } — runs the script once on a small made-up chart */
   function check(src) {
@@ -239,6 +282,19 @@
   function register(s) {
     var r = check(s.src); if (!r.ok) return r;
     var M = r.meta, p = {}; M.inputs.forEach(function (x) { p[x.key] = x.def; });
+    var nm0 = (s.name || M.title || 'Script').slice(0, 60);
+    delete STRAT[s.id];
+    if (M.strat) {
+      var lb = {}, zr = {}; M.inputs.forEach(function (x) { lb[x.key] = x.title; zr[x.key] = 1; });
+      STRAT[s.id] = { name: nm0, p: p, labels: lb, zero: zr, pr: M.props, script: 1, sig: function (bars, q) {
+        var o = run(r.tree, bars, q, true), n = bars.length, e = new Array(n), x = new Array(n), i, k;
+        for (i = 0; i < n; i++) { e[i] = 0; x[i] = 0; }
+        o.ords.forEach(function (od) { for (k = 0; k < n; k++) if (od.s[k] && isFinite(od.s[k])) { if (od.e) e[k] = od.e; else x[k] = od.x; } });
+        return { e: e, x: x };
+      } };
+      Object.keys(P.STR || {}).forEach(function (l) { P.STR[l]['sg_' + s.id] = nm0; });
+      if (!M.plots.length && !M.shapes.length) { delete I.DEF[s.id]; delete I.USER[s.id]; Object.keys(P.STR || {}).forEach(function (l) { M.inputs.forEach(function (x) { P.STR[l]['p_' + x.key] = x.title; }); }); return r; }
+    }
     I.DEF[s.id] = { pane: M.overlay ? undefined : true, p: p, free: 1, user: 1, plots: M.plots.map(function (x) { return [x[0], x[1], x[2]]; }), levels: M.hlines.length ? M.hlines : undefined, shapes: M.shapes, labels: M.inputs };
     I.USER[s.id] = function (bars, q) { try { return run(r.tree, bars, q).out; } catch (e) { return {}; } };
     var nm = (s.name || M.title || 'Script').slice(0, 60);
@@ -263,16 +319,19 @@
   }
   P.script = {
     cond: cond, check: check, list: function () { return LIST.slice(); },
+    strat: function (id) { return STRAT[id] || null; }, strats: function () { return LIST.filter(function (x) { return STRAT[x.id]; }).map(function (x) { return x.id; }); }, isStrat: function (id) { return !!STRAT[id]; },
     save: function (id, name, src) {
       var s = id ? LIST.filter(function (x) { return x.id === id; })[0] : null;
       if (!s) { s = { id: 'us_' + (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)).slice(-12), name: '', src: '' }; LIST.push(s); }
       s.name = String(name || '').replace(/[<>]/g, '').slice(0, 60); s.src = String(src).slice(0, MAXSRC); var r = register(s); if (!r.ok) { if (!id) LIST.pop(); return r; } store(); r.id = s.id; return r;
     },
-    remove: function (id) { LIST = LIST.filter(function (x) { return x.id !== id; }); delete I.DEF[id]; delete I.USER[id]; store(); },
+    remove: function (id) { LIST = LIST.filter(function (x) { return x.id !== id; }); delete I.DEF[id]; delete I.USER[id]; delete STRAT[id]; store(); },
     EXAMPLES: [
       ['RSI + signal', 'indicator("My RSI")\nlen = input(14, "Length")\nr = ta.rsi(close, len)\nsig = ta.ema(r, 9)\nplot(r, "RSI", color=#c084fc)\nplot(sig, "Signal", color=#f7931a)\nhline(70)\nhline(30)\nplotshape(ta.crossover(r, 30), "Buy", location=location.belowbar, color=color.green, text="B")\nplotshape(ta.crossunder(r, 70), "Sell", location=location.abovebar, color=color.red, text="S")'],
       ['EMA cross', 'indicator("EMA cross", overlay=true)\nfast = input(9, "Fast")\nslow = input(21, "Slow")\na = ta.ema(close, fast)\nb = ta.ema(close, slow)\nplot(a, "Fast", color=color.green)\nplot(b, "Slow", color=color.red)\nplotshape(ta.crossover(a, b), "Long", location=location.belowbar, text="L")\nplotshape(ta.crossunder(a, b), "Short", location=location.abovebar, text="S")'],
       ['Bollinger %B', 'indicator("Bollinger %B")\nlen = input(20, "Length")\nmult = input(2.0, "Mult")\nbasis = ta.sma(close, len)\ndev = mult * ta.stdev(close, len)\npb = (close - (basis - dev)) / (2 * dev)\nplot(pb, "%B", color=color.aqua)\nhline(1)\nhline(0.5)\nhline(0)'],
+      ['EMA cross strategy', '//@version=5\nstrategy("EMA cross strategy", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=10, commission_value=0.1)\nfast = input.int(9, "Fast")\nslow = input.int(21, "Slow")\na = ta.ema(close, fast)\nb = ta.ema(close, slow)\nplot(a, "Fast", color=color.green)\nplot(b, "Slow", color=color.red)\nif ta.crossover(a, b)\n    strategy.entry("Long", strategy.long)\nif ta.crossunder(a, b)\n    strategy.entry("Short", strategy.short)'],
+      ['RSI strategy', '//@version=5\nstrategy("RSI strategy", overlay=true)\nlen = input.int(14, "RSI length")\nlo = input.int(30, "Oversold")\nhi = input.int(70, "Overbought")\nr = ta.rsi(close, len)\nif ta.crossover(r, lo)\n    strategy.entry("Long", strategy.long)\nif ta.crossunder(r, hi)\n    strategy.close("Long")'],
       ['Volume spike', 'indicator("Volume spike")\nlen = input(20, "Average")\nk = input(2.0, "Times")\navg = ta.sma(volume, len)\nratio = volume / avg\nplot(ratio, "Volume / average", style=plot.style_columns)\nhline(k)']
     ]
   };

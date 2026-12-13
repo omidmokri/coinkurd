@@ -444,7 +444,7 @@
   function runStrategy(sym, bars, id, q, cfg, ctx) {
     var S = typeof id === 'object' ? id : STRATS[id], acct = new Account(cfg, sym), r = S.sig(bars, q, ctx || {}), sig = r.e || r, ex = r.x || null, dir = acct.cfg.dir, pend = 0, pex = 0;
     var act = function (a, b) {
-      if (pex && a.pos && a.pos.side === pex) a.close(b.o, b.t, 'sig');
+      if (pex && a.pos && (pex === 2 || a.pos.side === pex)) a.close(b.o, b.t, 'sig');
       if (pend) {
         if (pend > 0 && dir !== 'short') a.open(1, b.o, b.t);
         else if (pend < 0 && dir !== 'long') a.open(-1, b.o, b.t);
