@@ -12,8 +12,6 @@
     try { const b = LS.getItem(BAK); if (b) { const o = JSON.parse(b); for (const k of [PREF, SND, SYM]) { if (o[k] == null) LS.removeItem(k); else LS.setItem(k, o[k]); } LS.removeItem(BAK); } } catch (e) {}
     return;
   }
-  const H = document.documentElement;
-  H.classList.add('bf-stream');
   /* the stream view's own settings: cinematic camera, full motion, sound, every layer on */
   try {
     if (!LS.getItem(BAK)) LS.setItem(BAK, JSON.stringify({ [PREF]: LS.getItem(PREF), [SND]: LS.getItem(SND), [SYM]: LS.getItem(SYM) }));
@@ -49,7 +47,15 @@ html.bf-stream *{cursor:none!important}
 .bfs-foot{bottom:16px;left:50%;transform:translateX(-50%);padding:9px 20px;border-radius:12px;white-space:nowrap;font-size:17px;font-weight:600;
   background:rgba(10,12,16,.62);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(8px)}
 .bfs-foot bdi{color:#c9a35b;font-weight:700}`;
-  const st = document.createElement('style'); st.id = 'bfs-css'; st.textContent = css; (document.head || H).appendChild(st);
+  /* a script injected before the page loads runs before <html> exists, so the look is put on as soon as it does,
+     and put back if the site's own scripts rewrite the <html> classes */
+  const dom = () => {
+    const H = document.documentElement; if (!H) return false;
+    H.classList.add('bf-stream');
+    if (!document.getElementById('bfs-css')) { const st = document.createElement('style'); st.id = 'bfs-css'; st.textContent = css; (document.head || H).appendChild(st); }
+    return true;
+  };
+  if (!dom()) { const mo = new MutationObserver(() => { if (dom()) mo.disconnect(); }); mo.observe(document, { childList: true }); }
 
   const ov = () => {
     if (document.querySelector('.bfs-brand')) return;
@@ -62,7 +68,9 @@ html.bf-stream *{cursor:none!important}
     tick(); setInterval(tick, 1000);
     setTimeout(() => { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 400);
   };
-  if (document.body) ov(); else document.addEventListener('DOMContentLoaded', ov);
+  const ready = () => { dom(); ov(); new MutationObserver(() => { if (!document.documentElement.classList.contains('bf-stream') || !document.getElementById('bfs-css')) dom(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['class'], childList: true, subtree: false }); if (document.head) new MutationObserver(() => dom()).observe(document.head, { childList: true }); };
+  if (document.readyState !== 'loading') ready(); else document.addEventListener('DOMContentLoaded', ready);
 
   /* 24/7: start fresh every few hours, and at once if the live price stops moving for 3 minutes */
   const hrs = Math.max(0, Math.min(48, parseFloat(q.get('reload') || '6') || 0));

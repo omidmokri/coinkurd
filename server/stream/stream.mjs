@@ -2,7 +2,7 @@
 // PulseAudio collects its sound, ffmpeg sends picture + sound to YouTube. MODE=bench only measures and prints one line.
 // The stream key is read from KEY_FILE and never written to the log.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
 const E = process.env;
@@ -45,19 +45,25 @@ if (!(await waitFor('/tmp/xdg/pulse/native', 15000))) { AUDIO = false; log('#war
 
 /* 2. the browser */
 const GLARGS = GL === 'llvmpipe' ? ['--use-gl=angle', '--use-angle=gl'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
-const browser = await chromium.launch({
-  headless: false,
+/* one persistent window: --kiosk only covers the browser's first window, so the page must live in it (no tab bar, no address bar) */
+const PROFILE = '/tmp/chrome-profile';
+mkdirSync(PROFILE + '/Default', { recursive: true });
+writeFileSync(PROFILE + '/Default/Preferences', JSON.stringify({ translate: { enabled: false }, translate_blocked_languages: ['fa', 'en', 'ku'],
+  intl: { accept_languages: 'fa,en' }, browser: { has_seen_welcome_page: true }, profile: { exit_type: 'Normal', exited_cleanly: true } }));
+const ctx = await chromium.launchPersistentContext(PROFILE, {
+  headless: false, viewport: null, locale: 'fa-IR', timezoneId: 'UTC',
   env: { ...process.env, DISPLAY: DISP },
   ignoreDefaultArgs: ['--enable-automation', '--mute-audio', '--hide-scrollbars'],
-  args: ['--kiosk', `--window-size=${W},${H}`, '--window-position=0,0', '--autoplay-policy=no-user-gesture-required',
+  args: ['--kiosk', '--start-fullscreen', `--window-size=${W},${H}`, '--window-position=0,0', '--autoplay-policy=no-user-gesture-required', '--lang=fa',
     '--no-first-run', '--noerrdialogs', '--disable-infobars', '--disable-session-crashed-bubble', '--hide-crash-restore-bubble',
-    '--disable-features=Translate,TranslateUI,MediaRouter', '--ignore-gpu-blocklist', '--force-device-scale-factor=1', ...GLARGS],
+    '--disable-translate', '--ignore-gpu-blocklist', '--force-device-scale-factor=1', ...GLARGS],
 }).catch(e => fatal('browser did not start: ' + e.message));
 let CLOSING = false;
-browser.on('disconnected', () => { if (!CLOSING) fatal('browser closed'); });
-const ctx = await browser.newContext({ viewport: null, locale: 'fa-IR', timezoneId: 'UTC' });
+ctx.on('close', () => { if (!CLOSING) fatal('browser closed'); });
+const browser = ctx;
 await ctx.addInitScript({ content: readFileSync('/app/overlay.js', 'utf8') });
-const page = await ctx.newPage();
+const page = ctx.pages()[0] || await ctx.newPage();
+for (const p of ctx.pages()) if (p !== page) await p.close().catch(() => {});
 page.on('crash', () => { log('#warn page crashed, reloading'); page.reload({ timeout: 90000 }).catch(() => fatal('page did not come back')); });
 page.on('pageerror', e => log('[page]', String(e.message || e).slice(0, 200)));
 await page.goto(URL0, { waitUntil: 'domcontentloaded', timeout: 90000 }).catch(e => fatal('page did not open: ' + e.message));
@@ -88,6 +94,7 @@ function startFf(out) {
 }
 
 if (MODE === 'bench') {
+  if (E.SHOT) await new Promise(r => spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'x11grab', '-video_size', `${W}x${H}`, '-i', `${DISP}.0+0,0`, '-frames:v', '1', E.SHOT]).on('exit', r));
   const idle = await pageFps(8);
   const ff = startFf('null'); prog = {};
   await sleep(5000); const t0 = Date.now(), f0 = +prog.frame || 0;
