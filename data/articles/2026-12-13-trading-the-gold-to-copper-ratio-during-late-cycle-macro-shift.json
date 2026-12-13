@@ -1,0 +1,730 @@
+{
+ "slug": "2026-12-13-trading-the-gold-to-copper-ratio-during-late-cycle-macro-shift",
+ "date": "2026-12-13",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-13T13:46:59+00:00",
+ "cat": "commodities",
+ "level": "intermediate",
+ "markets": [
+  "GOLD",
+  "COPPER",
+  "SILVER",
+  "OIL",
+  "US10Y",
+  "SPX"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-11",
+   "close": 3743.7,
+   "chg_1d": -0.06,
+   "chg_1w": -1.05,
+   "chg_1m": -6.42,
+   "chg_1y": -11.39,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "SILVER",
+   "name": "Silver (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-11",
+   "close": 43.682,
+   "chg_1d": -0.5,
+   "chg_1w": -4.38,
+   "chg_1m": -15.8,
+   "chg_1y": -27.65,
+   "source": "COMEX silver futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SI%3DF/"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 7066.17,
+   "chg_1d": 0.28,
+   "chg_1w": -3.16,
+   "chg_1m": -7.26,
+   "chg_1y": 2.61,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-11",
+   "close": 4.883,
+   "chg_1d": -0.93,
+   "chg_1w": -2.77,
+   "chg_1m": -2.3,
+   "chg_1y": 17.27,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-11",
+   "close": 77.2,
+   "chg_1d": -5.75,
+   "chg_1w": -7.16,
+   "chg_1m": -10.78,
+   "chg_1y": 32.06,
+   "source": "WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/"
+  },
+  {
+   "id": "COPPER",
+   "name": "Copper",
+   "group": "commodity",
+   "unit": "USD/lb",
+   "date": "2026-12-11",
+   "close": 5.464,
+   "chg_1d": -0.2,
+   "chg_1w": -2.04,
+   "chg_1m": -12.92,
+   "chg_1y": 3.57,
+   "source": "Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     1,
+     3
+    ],
+    [
+     12,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    []
+   ],
+   [
+    [
+     13
+    ],
+    [
+     14,
+     15,
+     6
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "3743.7 ÷ 5.464",
+      "result": "685.16",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "43.682 ÷ 5.464",
+      "result": "7.99",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "-6.42 - (-12.92)",
+      "result": "6.50",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1.5 ÷ 100",
+      "result": "1500",
+      "given": {
+       "hypothetical account (USD)": 100000.0,
+       "risk per trade (%)": 1.5
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading the Gold to Copper Ratio During Late Cycle Macro Shift",
+   "dek": "Learn how analyzing precious to base metal ratios provides systematic macro regime signals for cross asset risk management across commodities and equities during late cycle growth shifts.",
+   "sections": [
+    {
+     "h": "The Current Divergence: Base Metal Breakdown vs Gold Resilience",
+     "t": [
+      "Industrial commodities have experienced severe downside pressure relative to precious metals. Over the past month, copper fell by 12.92% to close at 5.464 USD per pound, while WTI crude oil dropped by 10.78% to 77.2 USD per barrel. In contrast, gold declined by 6.42% to 3743.7 USD per ounce, demonstrating relative stability during the broader sell-off across physical raw materials.",
+      "This divergence in physical commodities coincides with weakening sentiment in global equity markets and high benchmark yields. The S&P 500 dropped 7.26% over the last month to 7066.17, while the US 10-year yield sits at 4.883%. Central banks remain focused on price stability, with the Federal Open Market Committee voting unanimously to increase its target interest rate range to 4%-4.25%.",
+      "On the structural demand side, Chinese refiner Sinopec reported that Chinese crude oil demand likely reached its peak in 2025 and is set to drop by 8% this year."
+     ]
+    },
+    {
+     "h": "Macro Foundations: Dr. Copper, Safe Havens, and the Business Cycle",
+     "t": [
+      "The gold-to-copper ratio serves as a macroeconomic gauge by contrasting a safe-haven asset against a primary industrial production input. Copper demand expands during periods of capital expenditure, infrastructure buildout, and manufacturing growth. Gold demand responds primarily to real interest rate shifts, monetary policy expectations, and systemic hedge demand.",
+      "When economic growth decelerates while borrowing costs remain elevated, cyclical industrial demand contracts faster than monetary asset demand. This shift causes base metals to depreciate more rapidly than gold, forcing the gold-to-copper ratio upward into late-cycle or contractionary territory."
+     ]
+    },
+    {
+     "h": "Empirical Research: Metal Ratios as Leading Indicators of Growth and Yields",
+     "t": [
+      "Empirical research critically examined popular stories such as whether gold acts as an inflation hedge.",
+      "In yield curve modeling, monetary policy shocks drive term structure slope variations, whereas real economic technology shocks shape underlying level factors. Time-varying volatility is particularly apparent in short-term real rates and expected inflation.",
+      "Furthermore, commodity pricing research involving real metal prices between 1913 and 2015 indicates that reserves-to-production ratios are negatively correlated with real metal prices."
+     ]
+    },
+    {
+     "h": "Constructing the Gold-to-Copper Ratio and Defining Regime Thresholds",
+     "t": [
+      "To construct the ratio, divide the price of spot gold in US dollars per troy ounce by the price of high-grade copper in US dollars per pound. This formula calculates the exact number of copper pounds equal in fiat value to one troy ounce of gold.",
+      "Traders track moving averages and standardized z-scores of this quotient. A rapidly expanding ratio indicates tightening macro conditions and potential earnings contraction."
+     ]
+    },
+    {
+     "h": "Worked Example: Analyzing December 2026 Figures for Cross-Asset Allocations",
+     "t": [
+      "Using market daily closes recorded on December 11, 2026, gold closed at 3743.7 USD per ounce while copper closed at 5.464 USD per pound. Dividing the gold price by the copper price yields a raw gold-to-copper ratio of 685.16.",
+      "Comparing another precious metal, silver closed at 43.682 USD per ounce. Dividing the silver price by the copper price of 5.464 USD per pound produces a silver-to-copper ratio of 7.99.",
+      "Evaluating the one-month performance differential between gold at -6.42% and copper at -12.92% reveals an outperformance spread of 6.50 percentage points in favor of gold.",
+      "For a trade execution plan with a hypothetical account size of 100,000 USD and a maximum risk limit of 1.5% per trade, the maximum risk capital allocated to a macro ratio rebalancing trade equals exactly 1,500 USD."
+     ]
+    },
+    {
+     "h": "Execution Pitfalls, Ratio Lags, and Managing False Divergence Risks",
+     "t": [
+      "Traders must distinguish between demand-driven price movements and isolated supply shocks. For example, benchmark Brent oil dropped 6% to below 85 USD per barrel due to geopolitical progress in Middle East peace negotiations rather than pure macroeconomic slowdown. Relying on single-commodity movements without cross-metal verification leads to false market regime signals.",
+      "Monetary policy trajectory adds further complexity. Kalshi market odds show a 72.1% probability of a 25 basis point rate hike for the January 2027 meeting. Federal Reserve officials including Austan Goolsbee expressed concern regarding sticky services inflation, while Michael Contopoulos of Janus Henderson Investors warned that rate hikes combined with slowing earnings growth create severe late-cycle pressures."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the daily gold-to-copper ratio by dividing spot gold (USD/oz) by high-grade copper (USD/lb).",
+    "Measure rolling 1-month and 3-month percentage return spreads between precious and industrial base metals.",
+    "Cross-check metal ratio shifts against benchmark Treasury yields and global equity market momentum.",
+    "Scale trade position sizing strictly based on maximum risk thresholds relative to total portfolio account value."
+   ],
+   "mistakes": [
+    "Mistaking short-term supply chain disruptions or geopolitical news for broad industrial demand shifts.",
+    "Ignoring central bank interest rate decisions and yield curve slope dynamics when interpreting metal ratio divergences.",
+    "Failing to apply strict volatility-scaled position sizing when trading derivative spreads across volatile physical commodities."
+   ],
+   "terms": [
+    [
+     "Gold-to-Copper Ratio",
+     "The quotient obtained by dividing the price of gold per troy ounce by the price of copper per pound, utilized as an indicator of global economic growth and risk sentiment."
+    ],
+    [
+     "Term Structure Slope",
+     "Most of the slope factor movement in term structure models of bond yields can be explained by exogenous monetary policy shocks."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معامله‌گری بر اساس نسبت طلا به مس در دوران گذار کلان انتهای چرخه اقتصادی",
+   "dek": "بیاموزید چگونه تحلیل نسبت فلزات گرانبها به فلزات پایه، سیگنال‌های سیستماتیک رژیم‌های کلان اقتصادی را برای مدیریت ریسک بین‌دارایی در میان کالاها و سهام در طول تغییرات رشد انتهای چرخه فراهم می‌کند.",
+   "sections": [
+    {
+     "h": "واگرایی فعلی: افت فلزات پایه در برابر تاب‌آوری طلا",
+     "t": [
+      "کالاهای صنعتی فشار نزولی شدیدی را نسبت به فلزات گرانبها تجربه کرده‌اند. طی ماه گذشته، مس با ۱۲.۹۲٪ کاهش در قیمت ۵.۴۶۴ USD به ازای هر پوند بسته شد، در حالی که نفت خام WTI با ۱۰.۷۸٪ افت به ۷۷.۲ USD به ازای هر بشکه رسید. در مقابل، طلا با ۶.۴۲٪ کاهش به ۳۷۴۳.۷ USD به ازای هر اونس رسید که نشان‌دهنده ثبات نسبی آن در طول ریزش عمومی‌تر مواد خام فیزیکی است.",
+      "این واگرایی در کالاهای فیزیکی هم‌زمان با تضعیف سنتیمنت در بازارهای جهانی سهام و بازده بالای اوراق قرضه شاخص رخ می‌دهد. شاخص S&P 500 طی ماه گذشته با ۷.۲۶٪ کاهش به ۷۰۶۶.۱۷ رسید، در حالی که بازده ۱۰ ساله اوراق قرضه خزانه آمریکا در سطح ۴.۸۸۳٪ قرار دارد. بانک‌های مرکزی همچنان بر ثبات قیمت‌ها متمرکز هستند و کمیته بازار باز فدرال به اتفاق آرا به افزایش محدوده نرخ بهره هدف خود به ۴٪-۴.۲۵٪ رای داد.",
+      "در بخش تقاضای ساختاری، پالایشگاه چینی Sinopec گزارش داد که تقاضای نفت خام چین احتمالاً در سال ۲۰۲۵ به اوج خود رسیده و قرار است در سال جاری ۸٪ کاهش یابد."
+     ]
+    },
+    {
+     "h": "بنیان‌های اقتصاد کلان: دکتر مس، دارایی‌های امن و چرخه تجاری",
+     "t": [
+      "نسبت طلا به مس با تقابل یک دارایی امن در برابر یک نهاده اولیه تولید صنعتی، به عنوان یک سنجه اقتصاد کلان عمل می‌کند. تقاضای مس در دوره‌های مخارج سرمایه‌ای، توسعه زیرساخت‌ها و رشد تولید صنعتی گسترش می‌یابد. تقاضای طلا عمدتاً به تغییرات نرخ بهره واقعی، انتظارات سیاست پولی و تقاضا برای پوشش ریسک سیستماتیک پاسخ می‌دهد.",
+      "هنگامی که رشد اقتصادی کند می‌شود در حالی که هزینه‌های استقراض بالا باقی می‌ماند، تقاضای دوره‌ای صنعتی سریع‌تر از تقاضای دارایی‌های پولی انقباض می‌یابد. این تغییر باعث کاهش سریع‌تر قیمت فلزات پایه نسبت به طلا می‌شود و نسبت طلا به مس را به سمت بالا و به محدوده انتهای چرخه یا انقباضی سوق می‌دهد."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی: نسبت‌های فلزات به عنوان پیش‌سنجه‌های رشد و بازدهی",
+     "t": [
+      "تحقیقات تجربی به‌طور نقادانه‌ای روایت‌های محبوب مانند این موضوع که آیا طلا به عنوان پوشش ریسک تورم عمل می‌کند یا خیر را مورد بررسی قرار داده است.",
+      "در مدل‌سازی منحنی بازدهی، شوک‌های سیاست پولی تغییرات شیب ساختار زمانی را هدایت می‌کنند، در حالی که شوک‌های فناوری در اقتصاد واقعی عوامل سطح زیرین را شکل می‌دهند. نوسان‌پذیری متغیر با زمان به‌ویژه در نرخ‌های واقعی کوتاه‌مدت و تورم انتظاری مشهود است.",
+      "علاوه بر این، تحقیقات قیمت‌گذاری کالا شامل قیمت‌های واقعی فلزات بین سال‌های ۱۹۱۳ تا ۲۰۱۵ نشان می‌دهد که نسبت ذخایر به تولید همبستگی منفی با قیمت واقعی فلزات دارد."
+     ]
+    },
+    {
+     "h": "ساخت نسبت طلا به مس و تعیین آستانه‌های رژیم بازار",
+     "t": [
+      "برای ساخت این نسبت، قیمت نقدی طلا به دلار آمریکا per اونس تروا را بر قیمت مس با عیار بالا به دلار آمریکا per پوند تقسیم کنید. این فرمول تعداد دقیق پوند مس برابر از نظر ارزش فیات با یک اونس تروا طلا را محاسبه می‌کند.",
+      "معامله‌گران میانگین‌های متحرک و z-scoreهای استانداردشده این خارج قسمت را دنبال می‌کنند. رشد سریع این نسبت نشان‌دهنده سخت‌تر شدن شرایط کلان اقتصادی و احتمال انقباض سودآوری شرکت‌ها است."
+     ]
+    },
+    {
+     "h": "نمونه عملی: تحلیل آمار دسامبر ۲۰۲۶ برای تخصیص دارایی بین‌بازاری",
+     "t": [
+      "با استفاده از قیمت‌های پایانی روزانه بازار ثبت‌شده در ۱۱ دسامبر ۲۰۲۶، طلا در ۳۷۴۳.۷ USD per اونس و مس در ۵.۴۶۴ USD per پوند بسته شدند. تقسیم قیمت طلا بر قیمت مس، نسبت خام طلا به مس ۶۸۵.۱۶ را به دست می‌دهد.",
+      "در مقایسه با یک فلز گرانبهای دیگر، نقره در ۴۳.۶۸۲ USD per اونس بسته شد. تقسیم قیمت نقره بر قیمت مس یعنی ۵.۴۶۴ USD per پوند، نسبت نقره به مس ۷.۹۹ را حاصل می‌کند.",
+      "ارزیابی دیفرانسیل عملکرد یک‌ماهه بین طلا با -۶.۴۲٪ و مس با -۱۲.۹۲٪، بازدهی برتر طلا را به میزان ۶.۵۰ واحد درصد نشان می‌دهد.",
+      "برای یک طرح اجرای معامله با اندازه حساب فرضاً ۱۰۰,۰۰۰ USD و حد ریسک حداکثر ۱.۵٪ در هر معامله، حداکثر سرمایه در معرض ریسک تخصیص‌یافته به معامله بازتنظیم نسبت کلان، دقیقاً برابر با ۱,۵۰۰ USD است."
+     ]
+    },
+    {
+     "h": "دام‌های اجرا، تاخیرهای نسبت و مدیریت ریسک‌های واگرایی کاذب",
+     "t": [
+      "معامله‌گران باید میان حرکات قیمتی ناشی از تقاضا و شوک‌های عرضه ایزوله تمایز قائل شوند. به عنوان مثال، نفت شاخص Brent به دلیل پیشرفت‌های ژئوپلیتیکی در مذاکرات صلح خاورمیانه و نه کندی صرف اقتصاد کلان، ۶٪ کاهش یافت و به زیر ۸۵ USD per بشکه رسید. اتکا بر حرکات تک‌کالایی بدون راستی‌آزمایی میان‌فلزی منجر به سیگنال‌های کاذب رژیم بازار می‌شود.",
+      "مسیر سیاست پولی بر پیچیدگی موضوع می‌افزاید. احتمالات بازار Kalshi شانس ۷۲.۱٪ را برای افزایش ۲۵ واحد پایه نرخ بهره در نشست ژانویه ۲۰۲۷ نشان می‌دهد. مقامات Federal Reserve از جمله Austan Goolsbee نسبت به تورم چسبنده بخش خدمات ابراز نگرانی کردند، در حالی که Michael Contopoulos از Janus Henderson Investors هشدار داد که افزایش نرخ بهره همراه با کند شدن رشد سودآوری، فشار شدیدی در انتهای چرخه ایجاد می‌کند."
+     ]
+    }
+   ],
+   "checklist": [
+    "محاسبه روزانه نسبت طلا به مس از طریق تقسیم طلا نقد (USD/oz) بر مس عیار بالا (USD/lb).",
+    "سنجش اسپرد بازدهی درصدی ۱ ماهه و ۳ ماهه میان فلزات گرانبها و فلزات پایه صنعتی.",
+    "راستی‌آزمایی متقابل تغییرات نسبت فلزات در برابر بازده اوراق قرضه شاخص خزانه و مومنتوم بازارهای جهانی سهام.",
+    "مقیاس‌گذاری دقیق حجم موقعیت معامله بر اساس آستانه‌های حداکثر ریسک نسبت به ارزش کل حساب سبد دارایی."
+   ],
+   "mistakes": [
+    "اشتباه گرفتن اختلالات کوتاه‌مدت زنجیره تامین یا اخبار ژئوپلیتیکی به جای تغییرات گسترده تقاضای صنعتی.",
+    "نادیده گرفتن تصمیمات نرخ بهره بانک مرکزی و دینامیک شیب منحنی بازدهی هنگام تفسیر واگرایی نسبت فلزات.",
+    "عدم به‌کارگیری حجم‌دهی متناسب با نوسانات هنگام معامله اسپرد مشتقات در کالاهای فیزیکی پرنوسان."
+   ],
+   "terms": [
+    [
+     "Gold-to-Copper Ratio",
+     "خارج قسمت حاصل از تقسیم قیمت طلا per اونس تروا بر قیمت مس per پوند که به عنوان شاخصی برای رشد اقتصاد جهانی و سنتیمنت ریسک استفاده می‌شود."
+    ],
+    [
+     "Term Structure Slope",
+     "بخش اعظم حرکت عامل شیب در مدل‌های ساختار زمانی بازده اوراق قرضه را می‌توان با شوک‌های برون‌زای سیاست پولی توضیح داد."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مامەڵەکردن بە ڕێژەی زێڕ بۆ مس لە کاتی گۆڕانکاریی ماکرۆئابووریی قۆناغی کۆتایی سووڕی ئابووریدا",
+   "dek": "فێر ببە چۆن شیکردنەوەی ڕێژەی کانزا بەنرخەکان بۆ کانزا بنەڕەتییەکان ئاماژەی سیستماتیکی ڕژێمی ماکرۆ بۆ بەڕێوەبردنی مەترسیی نێوان سەرمایە جۆراوجۆرەکان لە سەرجەم کاڵا و پشکەکاندا لە کاتی گۆڕانکارییەکانی گەشەی قۆناغی کۆتایی سووڕی ئابووریدا دابین دەکات.",
+   "sections": [
+    {
+     "h": "لێکترابڕانی ئێستا: دابەزینی کانزا بنەڕەتییەکان لە بەرامبەر خۆڕاگریی زێڕدا",
+     "t": [
+      "کاڵا پیشەسازییەکان ڕووبەڕووی گوشارێکی دابەزینی دژوار بوونەتەوە بەراورد بە کانزا بەنرخەکان. لە ماوەی مانگی ڕابردوودا، مس بە ڕێژەی 12.92% دابەزی و لە 5.464 USD بۆ هەر پاوەندێکدا داخرایەوە، لە کاتێکدا نەوتی خاوی WTI بە ڕێژەی 10.78% دابەزی بۆ 77.2 USD بۆ هەر بەرمیلێک. لە بەرامبەردا، زێڕ بە ڕێژەی 6.42% دابەزی بۆ 3743.7 USD بۆ هەر ئۆنسەیەک، کە سەقامگیرییەکی ڕێژەیی لە کاتی فرۆشتنەوەی بەربڵاوی کەرەستەی خاوی فیزیکیدا نیشان دا.",
+      "ئەم لێکترابڕانەی کاڵا فیزیکییەکان هاوكاتە لەگەڵ لاوازبوونی هەستی وەبەرهێنان لە بازاڕەکانی پشکی جیهانی و بەرزیی دەستکەوتی سەنەدە پێوەرەکان. شاخصی S&P 500 لە مانگی ڕابردوودا بە ڕێژەی 7.26% دابەزی بۆ 7066.17، لە کاتێکدا دەستکەوتی سەنەدی 10 ساڵەی ئەمریکا لە سەر 4.883% وەستاوە. بانکە ناوەندییەکان هێشتا سەرنجیان لەسەر سەقامگیریی نرخەکانە، بە جۆرێک کە لیژنەی بازاڕی کراوەی فیدراڵی بە کۆدەنگی دەنگی دا بە بەرزکردنەوەی مەودای ئامانجی ڕێژەی سوود بۆ 4%-4.25%.",
+      "لە لایەنی داواکاریی پێکهاتەیییەوە، کۆمپانیای پاڵاوگەی چینی Sinopec ڕایگەیاند کە ئەگەری هەیە داواکاریی نەوتی خاوی چین لە ساڵی 2025دا گەیشتبێتە لوتکە و بڕیارە ئه‌مساڵ بە ڕێژەی 8% دابەزێت."
+     ]
+    },
+    {
+     "h": "بناغەکانی ماکرۆ: دکتۆر مس، پەناگە ئارامەکان، و سووڕی بازرگانی",
+     "t": [
+      "ڕێژەی زێڕ بۆ مس وەک پێوەرێکی ماکرۆئابووری کار دەکات بەراوردی سەرمایەیەکی پەناگەی ئارام دەکات لە بەرامبەر کەرەستەیەکی سەرەکیی بەررهەمهێنانی پیشەسازیدا. داواکاریی مس لە ماوەی خەرجییە سەرمایەیییەکان، دروستکردنی ژێرخان، و گەشەی دروستکردندا فراوان دەبێت. داواکاریی زێڕ بە پلەی یەکەم وەڵامی گۆڕانکارییەکانی ڕێژەی سوودی ڕاستەقینە، چاوەڕوانییەکانی سیاسەتی نەقدی، و داواکاریی پەرژینکردنی سیستماتیک دەداتەوە.",
+      "کاتێک گەشەی ئابووری خاو دەبێتەوە لە کاتێکدا تێچووی قەرزکردن بە بەرزی دەمێنێتەوە، داواکاریی دەوریی پیشەسازی خێراتر لە داواکاریی سەرمایەی نەقدی گرژ دەبێتەوە. ئەم گۆڕانکارییە دەبێتە هۆی ئەوەی کانزا بنەڕەتییەکان خێراتر لە زێڕ داببەزن، کە ئەمەش ڕێژەی زێڕ بۆ مس بەرهەو وڵاتی کۆتایی سووڕی ئابووری یان ناوچەی گرژبوونەوە پاڵ پێوە دەنێت."
+     ]
+    },
+    {
+     "h": "تۆژینەوەی ئەزموونی: ڕێژەی کانزاکان وەک ئاماژەدەری پێشەنگی گەشە و دەستکەوتەکان",
+     "t": [
+      "تۆژینەوە ئەزموونییەکان بە شێوەیەکی رەخنەگرانە پێداچوونەوەیان بۆ چیرۆکە باوەکان کردووە، وەک ئەوەی ئایا زێڕ وەک پەرژینێک لە بەرامبەر هەڵئاوساندا کار دەکات یان نا.",
+      "لە مۆدێلکردنی کێرڤی دەستکەوتدا، شوکەکانی سیاسەتی نەقدی دەبنە هۆی گۆڕانکاری لە لێژیی پێکهاتەی ماوەدا، لە کاتێکدا شوکە ئابوورییە ڕاستەقینەکانی تەکنەلۆژیا فاکتەرەکانی ئاستی بنەڕەتی پێکدەهێنن. نادیاری و گۆڕاوێتیی بەستراوە بە کات بە تایبەتی لە ڕێژە ڕاستەقینەکانی کورتخایەن و هەڵئاوسانی چاوەڕوانکراودا دەردەکەوێت.",
+      "جگە لەوەش، توێژینەوەی دیاریکردنی نرخی کاڵاکان کە نرخی ڕاستەقینەی کانزاکانی لە نێوان ساڵانی 1913 و 2015دا گرتۆتەوە ئاماژە بەوە دەکات کە ڕێژەی یەدەگ بۆ بەررهەمهێنان پەیوەندییەکی پێچەوانەی لەگەڵ نرخە ڕاستەقینەکانی کانزادا هەیە."
+     ]
+    },
+    {
+     "h": "دروستکردنی ڕێژەی زێڕ بۆ مس و دیاریکردنی بەربەستەکانی ڕژێم",
+     "t": [
+      "بۆ دروستکردنی ئەم ڕێژەیە، نرخی زێڕی دەستبەجێ (spot) بە دۆلاری ئەمریکی بۆ هر ئۆنسەیەکی تڕۆی دابەشی نرخی مسی پلە بەرز بە دۆلاری ئەمریکی بۆ هەر پاوەندێک بکە. ئەم فۆرمولەیە ژمارەی دروستی پاوەندەکانی مس حیساب دەکات کە لە بەهای دراودا یەکسانن بە یەک ئۆنسەی تڕۆی زێڕ.",
+      "مامەڵەکاران بەدواداچوون بۆ ناوەندە جووڵاوەکان و نمرەکانی zی ستانداردکراوی ئەم دابەشکردنە دەکەن. ڕێژەیەکی بە خێرایی فراوانبوو ئاماژەیە بۆ توندبوونی مەرجەکانی ماکرۆ و ئەگەری گرژبوونەوەی داهات."
+     ]
+    },
+    {
+     "h": "نموونەی کارپێکراو: شیکردنەوەی ئامارەکانی کانونی یەکەمی 2026 بۆ دابەشکردنی سەرمایە لە نێوان داراییە جۆراوجۆرەکاندا",
+     "t": [
+      "بە بەکارهێنانی نرخەکانی داخرانی ڕۆژانەی بازاڕ لە 11ی کانونی یەکەمی 2026دا، زێڕ لە 3743.7 USD بۆ هەر ئۆنسەیەک داخرایەوە لە کاتێکدا مس لە 5.464 USD بۆ هەر پاوەندێک داخرایەوە. دابەشکردنی نرخی زێڕ بەسەر نرخی مسدا ڕێژەی خاوی زێڕ بۆ مس دەدات بە بڕی 685.16.",
+      "لەکاتی بەراوردکردنی کانزایەکی تری بەنرخدا، زێو لە 43.682 USD بۆ هەر ئۆنسەیەک داخرایەوە. دابەشکردنی نرخی زێو بەسەر نرخی مسی 5.464 USD بۆ هەر پاوەندێک ڕێژەی زێو بۆ مس بە بڕی 7.99 بەرهەم دەهێنێت.",
+      "هەڵسەنگاندنی جیاوازیی ئاستی کارکردنی یەک مانگە لە نێوان زێڕ لە -6.42% و مس لە -12.92% جیاوازییەکی باڵادەستی بە بڕی 6.50 خاڵی سەدی بە قازانجی زێڕ دەردەخات.",
+      "بۆ پلانێکی جێبەجێکردنی مامەڵە لەگەڵ قەبارەی هەژماری گریمانەییی 100,000 USD و ڕادەی زۆرترین مەترسیی 1.5% بۆ هەر مامەڵەیەک، زۆرترین سەرمایەی مەترسیدار کە دابەش دەکرێت بۆ مامەڵەی هاوسەنگکردنەوەی ڕێژەی ماکرۆ یەکسانە بە ڕێک 1,500 USD."
+     ]
+    },
+    {
+     "h": "کەموکوڕییەکانی جێبەجێکردن، دواکەوتنی ڕێژە، و بەڕێوەبردنی مەترسییەکانی لێکترابڕانی هەڵە",
+     "t": [
+      "پێویستە مامەڵەکاران جیاوازی بکەن لە نێوان جووڵەی نرخ کە لە داواکارییەوە سەرچاوە دەگرێت و شوکە دوورەپەرێزەکانی خستنەڕوو. بۆ نموونە، نەوتی برێنتی پێوەر بە ڕێژەی 6% دابەزی بۆ خوار 85 USD بۆ هەر بەرمیلێک بەهۆی بەرەوپێشچوونی جیۆپۆلیتیکی لە دانوستانەکانی ئاشتیی ڕۆژهەڵاتی ناوەڕاستدا نەک بەهۆی خاوبوونەوەی خاوی ماکرۆئابووری. پشتبەستن بە جووڵەی یەک کاڵا بەبێ پشتڕاستکردنەوەی نێوان کانزاکان دەبێتە هۆی ئاماژەی هەڵەی ڕژێمی بازاڕ.",
+      "مەسیری سیاسەتی نەقدی ئاڵۆزیی زیاتر دەستەبەر دەکات. ئەگەرەکانی بازاڕی Kalshi ئەگەری 72.1% بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی بۆ کۆبوونەوەی کانونی دووەمی 2027 نیشان دەدەن. بەرپرسانی Federal Reserve لەوانە Austan Goolsbee نیگەرانییان دەربڕی بەرامبەر بە هەڵئاوسانی بەردەوامی بەشی خزمەتگوزارییەکان، لە کاتێکدا Michael Contopoulos لە Janus Henderson Investors وشیاری دادا کە بەرزکردنەوەی ڕێژەی سوود هاوشان لەگەڵ خاوبوونەوەی گەشەی داهاتدا گوشاری دژواری قۆناغی کۆتایی سووڕی ئابووری دروست دەکات."
+     ]
+    }
+   ],
+   "checklist": [
+    "حیسابکردنی ڕێژەی ڕۆژانەی زێڕ بۆ مس بە دابەشکردنی زێڕی دەستبەجێ (USD/oz) بەسەر مسی پلە بەرزدا (USD/lb).",
+    "پێوانی جیاوازیی گەڕانەوەی ڕێژەی سەدیی 1 مانگە و 3 مانگەی جووڵاو لە نێوان کانزا بەنرخەکان و کانزا بنەڕەتییە پیشەسازییەکاندا.",
+    "پشدکنینی پێچیوانەی گۆڕانکارییەکانی ڕێژەی کانزاکان لە بەرامبەر دەستکەوتی سەنەدەکانی خەزێنەی پێوەر و زەبری بازاڕی پشکی جیهانیدا.",
+    "دیاریکردنی قەبارەی پۆستەری مامەڵە بە توندی لەسەر بنەمای زۆرترین بەربەستی مەترسی بەراورد بە بەهای گشتیی هەژماری پۆرتفۆلیۆ."
+   ],
+   "mistakes": [
+    "تێکەڵکردنی پچڕانی کورتخایەنی زنجیرەی دابینکردن یان هەواڵە جیۆپۆلیتیکییەکان لەگەڵ گۆڕانکارییە بەربڵاوەکانی داواکاریی پیشەسازیدا.",
+    "پشتگوێخستنی بڕیارەکانی ڕێژەی سوودی بانکی ناوەندی و دینامیکیی لێژیی کێرڤی دەستکەوت لە کاتی ڕاڤەکردنی جیاوازیی ڕێژەی کانزاکاندا.",
+    "شکستهێنان لە جێبەجێکردنی قەبارەدانانی پۆستەری پێوەرکراو بە گۆڕاوێتی بە توندی لە کاتی مامەڵەکردن بە جیاوازییەکانی داڕێژراوەکان (derivatives) لە سەر کاڵا فیزیکییە بێسەقامگیرەکاندا."
+   ],
+   "terms": [
+    [
+     "Gold-to-Copper Ratio",
+     "ئەو ئەنجامەی کە لە دابەشکردنی نرخی زێڕ بۆ هەر ئۆنسەیەکی تڕۆی بەسەر نرخی مس بۆ هەر پاوەندێکدا بەدەست دێت، کە وەک ئاماژەدەرێک بۆ گەشەی ئابووریی جیهانی و هەستی مەترسی بەکاردێنرێت."
+    ],
+    [
+     "Term Structure Slope",
+     "زۆربەی جووڵەی فاکتەری لێژی لە مۆدێلەکانی پێکهاتەی ماوەی دەستکەوتی سەنەدەکاندا دەکرێت بە شوکە دەرەکییەکانی سیاسەتی نەقدی ڕوون بكرێتەوە."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3743.7 on 2026-12-11; change over 1 day: -0.06%; change over 1 week: -1.05%; change over 1 month: -6.42%; change over 1 year: -11.39%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T13:44:36+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "WTI crude oil — WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "WTI crude oil (USD/bbl), source WTI crude oil · Yahoo Finance: daily close 77.2 on 2026-12-11; change over 1 day: -5.75%; change over 1 week: -7.16%; change over 1 month: -10.78%; change over 1 year: 32.06%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T13:44:38+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Copper — Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Copper (USD/lb), source Copper · Yahoo Finance: daily close 5.464 on 2026-12-11; change over 1 day: -0.2%; change over 1 week: -2.04%; change over 1 month: -12.92%; change over 1 year: 3.57%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T13:44:38+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7066.17 on 2026-12-11; change over 1 day: 0.28%; change over 1 week: -3.16%; change over 1 month: -7.26%; change over 1 year: 2.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T13:44:37+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.883 on 2026-12-11; change over 1 day: -0.93%; change over 1 week: -2.77%; change over 1 month: -2.3%; change over 1 year: 17.27%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T13:44:37+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
+   "url": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-11T16:23: Chicago Fed President Goolsbee worries that inflation is 'getting worse'. The article's own text: Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying areas. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Chicago Federal Reserve President Austan Goolsbee said Friday he's worried that inflation could be getting worse in some critical areas. Similarly, Fed Governor Christopher Waller advocated vigilance and more rate hikes to keep up the battle against price pressures. \"At best inflation progress has stalled out,\" Goolsbee said in a question-and-answer session at the Chicago Fed's 40th Annual Economic Outlook Symposium. \"In multiple measures, it's getting worse, and it's getting worse in borderline disturbing areas like services, like things which don't tend to go away quickly.\" The comments come two days after the Federal Open Market Committee voted unanimously to raise its key interest rate a quarter percentage point to a target range of 4%-4.25%, the second such increase since September. Prior to the meeting, Waller had pushed for a potential half-point hike . However, he said the collective indication from the committee on the direction of rates left him satisfied that a quarter-point move at this meeting was sufficient. \"There was a…",
+   "checked": {
+    "at": "2026-12-13T13:45:19+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Chinese refiner says oil demand has peaked: What it means for Gulf, others",
+   "url": "https://www.aljazeera.com/news/2026/12/13/chinese-refiner-says-oil-demand-has-peaked-what-it-means-for-gulf-others?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-13T10:42: Chinese refiner says oil demand has peaked: What it means for Gulf, others. The article's own text: Oil producers from the Gulf region to Latin America have relied on Chinese demand for two decades. What happens now? x whatsapp-stroke copylink google Add Al Jazeera on Google info Workers stand near facilities for producing polypropylene at the Sinopec refinery on the outskirts of Beijing [File: Mark Schiefelbein/AP Photo] By Heba Habib Published On 13 Dec 2026 13 Dec 2026 China, the world’s biggest oil importer, has probably already burned through its peak oil demand, according to its largest refiner. Sinopec’s research arm said this week that Chinese oil consumption most likely peaked in 2025 and is set to fall by a record 8 percent this year. It had previously expected the peak in 2026 or 2027. That China’s oil demand was about to peak was known, analysts suggest. “China has been trying to reduce its reliance on oil for decades,” Shaun Rein, founder and managing director of the China Market Research Group, told Al Jazeera. Still, the forecast raises hard questions for the countries that sell China its oil, from Saudi Arabia and Iraq to Russia and Brazil, as well as for Iran, whose sales to China have been cut off this year, and Venezuela, whose supplies have fluctuated through 2026. Wang Pei, deputy general manager at Sinopec’s Economics and Development Research Institute, told the Reuters news agency last week that the company’s view had shifted within a year. “Last…",
+   "checked": {
+    "at": "2026-12-13T13:45:19+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "The Golden Dilemma",
+   "url": "https://doi.org/10.2469/faj.v69.n4.1",
+   "publisher": "Financial Analysts Journal",
+   "authors": [
+    "Claude B. Erb",
+    "Campbell R. Harvey"
+   ],
+   "date": "2013",
+   "cited_by": 210,
+   "excerpt": "Although gold has been around for thousands of years, its role in diversified portfolios is not well understood. The authors critically examined such popular stories as “gold is an inflation hedge.” Investors face the following dilemma: The real price of gold is historically very high and may revert to the mean, but if prominent emerging markets increase their gold holdings, the real price of gold may rise even further from today’s elevated levels.",
+   "checked": {
+    "at": "2026-12-13T13:45:20+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Inflation Expectations, Real Rates, and Risk Premia: Evidence from Inflation Swaps",
+   "url": "https://doi.org/10.1093/rfs/hhs003",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Joseph Gerard Haubrich",
+    "George Gaetano Pennacchi",
+    "Peter H. Ritchken"
+   ],
+   "date": "2012",
+   "cited_by": 295,
+   "excerpt": "We develop a model of nominal and real bond yield curves that has four stochastic drivers but seven factors: three factors primarily determine the cross-section of yields, whereas four volatility factors solely determine risk premia. The model is estimated using nominal Treasury yields, survey inflation forecasts, and inflation swap rates and has attractive empirical properties. Time-varying volatility is particularly apparent in short-term real rates and expected inflation. Also, we detail the different economic forces that drive short- and long-term real and inflation risk premia and provide evidence that Treasury inflation-protected securities were undervalued prior to 2004 and during the recent financial crisis.",
+   "checked": {
+    "at": "2026-12-13T13:45:20+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Macro Factors and the Affine Term Structure of Interest Rates",
+   "url": "https://doi.org/10.1353/mcb.2006.0097",
+   "publisher": "Journal of money credit and banking",
+   "authors": [
+    "Tao L. Wu"
+   ],
+   "date": "2006",
+   "cited_by": 121,
+   "excerpt": "This paper formulates an affine term structure model of bond yields from a dynamic stochastic general equilibrium model, with observable macro state variables as the term structure factors. Model implications for the joint macro-term structure dynamics are consistent with the empirical patterns from the VAR estimation. Model calibration and simulation exercises also provide clear macroeconomic interpretations of the latent term structure factors as found in the finance literature: most of the \"slope\" factor movement can be explained by exogenous monetary policy shocks, and the \"level\" factor movement is closely related to the technology shocks.",
+   "checked": {
+    "at": "2026-12-13T13:45:21+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Relationship Between Prices of Various Metals, Oil and Scarcity",
+   "url": "https://doi.org/10.3390/en11092392",
+   "publisher": "Energies",
+   "authors": [
+    "József Popp",
+    "Judit Oláh",
+    "Mária Fekete‐Farkas"
+   ],
+   "date": "2018",
+   "cited_by": 57,
+   "excerpt": "No consensus has been reached on the problem of solving resource depletion. A recognition of the fact that resources are not endless and the Earth is a finite globe reinforces the idea that the vision of continuous economic growth is not sustainable over time. The aim of this paper is to examine the efficacy of real prices as an indicator of metals and oil in consideration of growth tendencies in the Consumer Price Indexes. In addition, enhancing the current literature on commodity price interrelationships, the main contribution of this study is the substitution of different proxies in order to justify the effect of scarcity and crude oil changes on the examined metal group prices. In order to demonstrate the usefulness of scarcity as an indicator of real price deviations, the study has been conducted involving various non-renewable metals, i.e., copper, molybdenum, zinc, gold and platinum group metals. The real price indices and metal prices of the US market are constructed between 1913 and 2015. Moreover, additional econometric analyses are also carried out to discover whether prices of various metals associate with oil prices and scarcity, as the proxy of reserves-to-production ratio. The linear regression results seem to suggest that the effects of the R/P ratios are negatively correlated with each of the examined precious (gold, PGMs), mass consumable (copper, zinc) and…",
+   "checked": {
+    "at": "2026-12-13T13:45:21+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "data",
+   "title": "Silver (ounce) — COMEX silver futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SI%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Silver (ounce) (USD/oz), source COMEX silver futures · Yahoo Finance: daily close 43.682 on 2026-12-11; change over 1 day: -0.5%; change over 1 week: -4.38%; change over 1 month: -15.8%; change over 1 year: -27.65%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T13:44:37+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "news",
+   "title": "Oil price falls to lowest since August on US-Iran war peace hopes",
+   "url": "https://www.bbc.co.uk/news/articles/c3vg2qy2v857o?at_medium=RSS&at_campaign=rss",
+   "publisher": "BBC Business",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by BBC Business on 2026-12-11T13:18: Oil price falls to lowest since August on US-Iran war peace hopes. The article's own text: Benchmark oil prices fall after events in US and Israel prompt hopes of an easing to hostilities in the Middle East. BBC Homepage Skip to content Accessibility Help Your account Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds More menu More menu Search BBC Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds Close menu BBC News Menu Home Climate World US & Canada UK Business Tech Science Entertainment & Arts Health More In Pictures BBC Verify Newsbeat Business New Tech Economy Artificial Intelligence Technology of Business Africa Business Paths to Success Oil price falls to lowest since August on US-Iran war peace hopes Image source, Getty Images By Tom Espiner Business reporter Published 11 December 2026 Oil prices have fallen sharply to their lowest levels since August on hopes of a resolution to the Iran war, which has disrupted global energy supplies. The price of Brent crude sank 6% at one point on Friday to below $85 a barrel following a US congress vote to curb the conflict in the Middle East, and the toppling of Benjamin Netanyahu as Israel's prime minister. Despite the fall, oil still remains above the level of about $72 it stood at before the war began. Meanwhile, global stock markets were mixed on Friday, with concerns about returns on AI investments hitting shares in Asia while American indexes…",
+   "checked": {
+    "at": "2026-12-13T13:45:20+00:00",
+    "status": 200
+   },
+   "n": 13
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-13",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 72.1, \"hold\": 24.5, \"hike more than 25bp\": 2.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 56.8, \"hold\": 37.4, \"cut 25bp\": 3.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-13T13:45:19+00:00",
+    "status": 429
+   },
+   "n": 14
+  },
+  {
+   "kind": "news",
+   "title": "'Not crawl under your desk' situation, but Janus Henderson Investors delivers bull market warning as growth scare concerns climb",
+   "url": "https://www.cnbc.com/2026/12/12/bull-market-warning-janus-henderson-reacts-to-fed-hikes-growth-scare.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-12",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-12T18:00: 'Not crawl under your desk' situation, but Janus Henderson Investors delivers bull market warning as growth scare concerns climb. The article's own text: Janus Henderson Investors' Michael Contopoulos warns a dilemma may be unfolding for the Federal Reserve. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Fast Money Podcast Fast Money 'Not crawl under your desk' situation, but Janus Henderson Investors delivers bull market warning as growth scare concerns climb Published Sat, Dec 12 2026 1:00 PM EST Thea Lawson WATCH LIVE watch now VIDEO 5:30 05:30 'Fast Money' traders weigh in on Fed's decision to hike rates Fast Money The bull market may be showing signs of late-cycle behavior, according to Janus Henderson Investors' Michael Contopoulos. The firm's head of multi-asset macro investing warns a dilemma may be unfolding for the Federal Reserve: They may be forced to raise interest rates right as market conditions turn against them. \"What concerns me is that you have earnings growth that's peaking and is about to start to slow from very high levels. This is not crawl under your desk... the fetal position type stuff here,\" he told CNBC's \" Fast Money \" on Wednesday. \"But it's starting to slow next year at the same time as the Fed is going to hike.\" Contopoulos' assessment came after the Fed raised its benchmark interest rate by a quarter percentage…",
+   "checked": {
+    "at": "2026-12-13T13:45:19+00:00",
+    "status": 200
+   },
+   "n": 15
+  }
+ ],
+ "words": 771,
+ "read_min": 4,
+ "check": {
+  "supported": 19,
+  "partial": 6,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 0
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
