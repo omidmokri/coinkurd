@@ -1,0 +1,821 @@
+{
+ "slug": "2026-12-13-equity-cash-flow-duration-and-managing-factor-risk-in-hawkish-pi",
+ "date": "2026-12-13",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-13T00:38:52+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX",
+  "RUT",
+  "US10Y",
+  "NVDA",
+  "MSFT"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 7066.17,
+   "chg_1d": 0.28,
+   "chg_1w": -3.16,
+   "chg_1m": -7.26,
+   "chg_1y": 2.61,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 26312.85,
+   "chg_1d": 1.28,
+   "chg_1w": -2.17,
+   "chg_1m": -7.27,
+   "chg_1y": 2.08,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "MSFT",
+   "name": "Microsoft",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-11",
+   "close": 439.91,
+   "chg_1d": -0.38,
+   "chg_1w": -2.24,
+   "chg_1m": -15.59,
+   "chg_1y": -8.08,
+   "source": "Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-11",
+   "close": 127.53,
+   "chg_1d": 1.56,
+   "chg_1w": -8.13,
+   "chg_1m": -26.59,
+   "chg_1y": -30.61,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "RUT",
+   "name": "Russell 2000",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 2646.16,
+   "chg_1d": -0.26,
+   "chg_1w": -4.57,
+   "chg_1m": -7.03,
+   "chg_1y": 3.38,
+   "source": "Russell 2000 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ERUT/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-11",
+   "close": 4.883,
+   "chg_1d": -0.93,
+   "chg_1w": -2.77,
+   "chg_1m": -2.3,
+   "chg_1y": 17.27,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     7
+    ],
+    []
+   ],
+   [
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    3
+   ],
+   [
+    14
+   ],
+   [
+    8
+   ]
+  ],
+  "mistakes": [
+   [],
+   [
+    13
+   ]
+  ],
+  "terms": [
+   [],
+   [
+    15,
+    1
+   ],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    [
+     {
+      "expr": "26.59 - 15.59",
+      "result": "11.00",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "30000 × 26.59 ÷ 100",
+      "result": "7977.00",
+      "given": {
+       "Nvidia position (USD)": 30000.0,
+       "hypothetical portfolio (USD)": 100000.0
+      }
+     },
+     {
+      "expr": "30000 × 15.59 ÷ 100",
+      "result": "4677.00",
+      "given": {
+       "Microsoft position (USD)": 30000.0,
+       "hypothetical portfolio (USD)": 100000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "7977.00 + 4677.00",
+      "result": "12654.00",
+      "given": {}
+     },
+     {
+      "expr": "12654.00 ÷ 100000 × 100",
+      "result": "12.65",
+      "given": {
+       "hypothetical portfolio (USD)": 100000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "25 × 0.50",
+      "result": "12.50",
+      "given": {
+       "Nvidia estimated duration (years)": 25.0,
+       "yield increase (%)": 0.5
+      }
+     },
+     {
+      "expr": "15 × 0.50",
+      "result": "7.50",
+      "given": {
+       "Microsoft estimated duration (years)": 15.0,
+       "yield increase (%)": 0.5
+      }
+     },
+     {
+      "expr": "12.50 - 7.50",
+      "result": "5.00",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Equity Cash Flow Duration and Managing Factor Risk in Hawkish Pivots",
+   "dek": "Learn how equity cash-flow duration drives valuation haircuts during central bank hawkish shifts and how to evaluate portfolio factor risks without panic selling.",
+   "sections": [
+    {
+     "h": "Context: Hawkish Fed Shifts and the Tech Valuation Haircut",
+     "t": [
+      "Central bank officials have signaled renewed concern over persistent inflation pressures. Chicago Fed President Austan Goolsbee stated that inflation progress has stalled out and is worsening in services and items tied to artificial intelligence infrastructure, while Fed Governor Christopher Waller advocated vigilance and additional rate hikes.",
+      "Interest rate expectations have adjusted upward following hawkish monetary commentary. Market-implied probability on Kalshi indicates a 73.3% likelihood of a 25 basis point rate hike at the January 27, 2027 meeting, alongside a 23.3% probability of a rate hold and a 2.4% chance of a larger hike. The US 10-year yield reached 4.883% on December 11, 2026.",
+      "Rising yields have driven valuation haircuts across technology and growth-heavy stock indices. Over a 1-month period ending December 11, 2026, the Nasdaq 100 fell 7.27% to close at 26312.85, while the S&P 500 declined 7.26% to 7066.17. Long-duration equities experienced deeper sell-offs, with Nvidia declining 26.59% over one month to 127.53 USD and Microsoft falling 15.59% to 439.91 USD.",
+      "The difference between Nvidia's one-month drop of 26.59% and Microsoft's one-month drop of 15.59% highlights varying levels of discount sensitivity within technology holdings, resulting in an 11.00 percentage point performance gap."
+     ]
+    },
+    {
+     "h": "The Concept: Defining Equity Cash-Flow Duration",
+     "t": [
+      "Equity cash-flow duration measures the weighted average timing of a firm's expected cash flows. Just as bond duration quantifies price sensitivity to interest rate changes, equity duration determines how a stock's present value reacts to shifts in the discount rate.",
+      "Companies whose market valuations depend primarily on earnings expected far in the future possess long equity duration. When discount rates rise, these distant cash flows are discounted at higher compounding rates, causing substantial reductions in current market valuation.",
+      "Value investing has established a lead over growth stocks in the 2026 market."
+     ]
+    },
+    {
+     "h": "Academic Evidence: How Rate Surprises Impact Long vs. Short Duration Stocks",
+     "t": [
+      "Empirical research in financial economics confirms the direct link between monetary policy shocks and equity cross-sectional returns. A study demonstrated that expansionary monetary policy increases ex-post stock returns and that exposure to monetary policy increases an asset's ex-ante return.",
+      "Further research examined present values across equity cross-sections. The study showed that spreads in value portfolio exposures to economic shocks align directly with duration-based theories of the value premium, establishing an out-of-sample return forecasting R-squared of 13% annually (0.9% monthly) using a single book-to-market factor.",
+      "A separate investigation across multiple asset classes identified common global factor structures in value and momentum returns, establishing that value and momentum returns are negatively correlated with each other within and across asset classes.",
+      "Macroeconomic cost-push dynamics also interact with monetary policy tightening. A paper detailed a three-stage heuristic of sellers' inflation, showing how price hikes in upstream sectors create cost impulses that downstream firms propagate or amplify to protect profit margins before labor attempts to protect real wages."
+     ]
+    },
+    {
+     "h": "Application Framework: Calculating Portfolio Duration Sensitivity",
+     "t": [
+      "To measure factor risk during central bank hawkish shifts, traders can apply a structured four-step duration estimation framework.",
+      "Step 1: Categorize equity holdings into short, intermediate, and long duration based on dividend yield, buyback yield, and expected cash-flow distribution timing.",
+      "Step 2: Estimate the effective equity duration for each position using historical discount sensitivity or cash-flow timing models.",
+      "Step 3: Compute aggregate portfolio duration by weighting individual stock durations by their position sizes.",
+      "Step 4: Estimate portfolio valuation impact for a given yield curve shift using the approximation formula: percentage price change equals negative equity duration multiplied by the change in yields."
+     ]
+    },
+    {
+     "h": "Worked Example: Analyzing NVDA and MSFT Sensitivity to US10Y Shifts",
+     "t": [
+      "Nvidia closed at 127.53 USD on December 11, 2026, recording a one-month decline of 26.59%. Microsoft closed at 439.91 USD, recording a one-month decline of 15.59%. The 30000 USD position in Nvidia suffered a loss of 7977.00 USD, while the 30000 USD position in Microsoft suffered a loss of 4677.00 USD.",
+      "Combining these losses results in a total portfolio drawdown of 12654.00 USD across the two equity holdings, representing a 12.65% loss relative to the initial 100000 USD portfolio.",
+      "To evaluate future interest rate sensitivity, assume Nvidia carries an estimated equity cash-flow duration of 25 years due to distant growth projections, whereas Microsoft carries an estimated duration of 15 years. If benchmark yields increase by 0.50 percentage points, Nvidia's estimated valuation haircut is 12.50% (25 multiplied by 0.50%), compared to a 7.50% haircut for Microsoft (15 multiplied by 0.50%), generating a duration-driven spread of 5.00 percentage points."
+     ]
+    },
+    {
+     "h": "Risk Management: Rebalancing Factor Exposures Without Panic Selling",
+     "t": [
+      "Managing rate pivot risks requires systematic portfolio adjustments rather than emotional liquidation. Investors have selectively trimmed positions while buying dips in select assets during periods of market volatility.",
+      "Credit and refinancing risks expand as interest rates remain elevated over longer horizons. A total of 107 billion USD in middle-market private credit debt matures in 2027, compared to 27 billion USD in 2026, highlighting broader debt service pressures across 350 companies compared to 115 companies in 2026.",
+      "Portfolio duration can be shortened by reducing long-duration growth assets into tactical rebounds and pairing equity holdings with near-term yield assets or value factors.",
+      "Holding unhedged long-duration growth stocks during active central bank rate hikes exposes portfolios to severe discount rate compression and extended valuation drawdowns."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate weighted equity duration across all individual stock holdings.",
+    "Track market-implied central bank rate probabilities on Kalshi for upcoming FOMC meetings.",
+    "Evaluate company debt refinancing schedules to identify debt service vulnerabilities in high-rate environments.",
+    "Consider shifting portfolio exposures between growth and value strategies."
+   ],
+   "mistakes": [
+    "Treating high-growth technology stocks as immune to interest rate movements during monetary tightening phases.",
+    "Trim positions and selectively buy dips."
+   ],
+   "terms": [
+    [
+     "Equity Cash-Flow Duration",
+     "A measure of the sensitivity of a stock's present value to changes in discount rates based on the timing of expected future cash flows."
+    ],
+    [
+     "Hawkish Pivot",
+     "A shift in monetary policy stance toward higher interest rates or stricter monetary tightening to curb inflation pressures."
+    ],
+    [
+     "Discount Rate Haircut",
+     "The percentage reduction in the present value of future cash flows caused by an increase in interest rates."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "دیوریشن جریان نقدی سهام و مدیریت ریسک فاکتوری در هنگام چرخش‌های هاوکیِ سیاست گذار پولی",
+   "dek": "بیاموزید که چگونه دیوریشن جریان نقدی سهام باعث افت ارزش‌گذاری (Haircut) در هنگام چرخش‌های انقباضی (Hawkish) بانک مرکزی می‌شود و چگونه ریسک‌های فاکتوری سبد دارایی را بدون فروش هیجانی ارزیابی کنید.",
+   "sections": [
+    {
+     "h": "زمینه‌سازی: چرخش‌های انقباضی فدرال رزرو و افت ارزش‌گذاری بخش فناوری",
+     "t": [
+      "مقامات بانک مرکزی نگران ابراز مجدد فشارهای تورمی مداوم شده‌اند. Austan Goolsbee، رئیس فدرال رزرو شیکاگو، اظهار داشت که پیشرفت تورمی متوقف شده و در بخش خدمات و اقلام مرتبط با زیرساخت‌های هوش مصنوعی در حال بدتر شدن است، در حالی که Christopher Waller، عضو شورای فرمانداران فدرال رزرو، بر هوشیاری و افزایش بیشتر نرخ بهره تاکید کرد.",
+      "انتظارات مربوط به نرخ بهره به دنبال اظهارات انقباضی پولی رو به افزایش گذاشته است. احتمالات ضریب بازار در Kalshi نشان‌دهنده احتمال 73.3% برای افزایش 25 نقطه پایه‌ای نرخ بهره در جلسه 27 ژانویه 2027 است، در کنار 23.3% احتمال عدم تغییر نرخ و 2.4% شانس برای افزایش بزرگتر. بازدهی اوراق 10 ساله ایالات متحده در 11 دسامبر 2026 به 4.883% رسید.",
+      "افزایش بازدهی اوراق منجر به افت ارزش‌گذاری (Haircut) در شاخص‌های سهام فناوری و مبتنی بر رشد شده است. طی یک دوره 1 ماهه منتهی به 11 دسامبر 2026، شاخص Nasdaq 100 به میزان 7.27% کاهش یافت و در 26312.85 بسته شد، در حالی که S&P 500 به میزان 7.26% افت کرد و به 7066.17 رسید. سهام دارای دیوریشن بالا موج‌های افت شدیدتری را تجربه کردند؛ به طوری که Nvidia طی یک ماه 26.59% کاهش یافت و به 127.53 USD رسید و Microsoft با 15.59% افت به 439.91 USD رسید.",
+      "تفاوت بین افت یک‌ماهه 26.59% در Nvidia و افت 15.59% در Microsoft، سطوح متفاوت حساسیت به نرخ تنزیل را در میان دارایی‌های فناوری نشان می‌دهد که منجر به شکاف عملکردی 11.00 درصد شد."
+     ]
+    },
+    {
+     "h": "مفهوم اصلی: تعریف دیوریشن جریان نقدی سهام",
+     "t": [
+      "دیوریشن جریان نقدی سهام، میانگین موزون زمان‌بندی جریان‌های نقدی مورد انتظار یک شرکت را اندازه‌گیری می‌کند. همان‌طور که دیوریشن اوراق قرضه میزان حساسیت قیمت به تغییرات نرخ بهره را مشخص می‌سازد، دیوریشن سهام نیز نحوه واکنش ارزش فعلی سهام را به تغییرات نرخ تنزیل تعیین می‌کند.",
+      "شرکت‌هایی که ارزش‌گذاری بازار آن‌ها عمدتاً به سودهای مورد انتظار در آینده دور متکی است، دارای دیوریشن سهام بالایی (Long Duration) هستند. وقتی نرخ‌های تنزیل افزایش می‌یابند، این جریان‌های نقدی دوردست با نرخ‌های مرکب بالاتری تنزیل می‌شوند و باعث کاهش قابل توجهی در ارزش‌گذاری فعلی بازار می‌گردند.",
+      "سرمایه‌گذاری ارزشی (Value investing) در بازار سال 2026 برتری خود را نسبت به سهام رشدی (Growth stocks) تثبیت کرده است."
+     ]
+    },
+    {
+     "h": "شواهد آکادمیک: چگونگی تاثیر غافلگیری‌های نرخ بهره بر سهام با دیوریشن بالا در برابر دیوریشن پایین",
+     "t": [
+      "تحقیقات تجربی در اقتصاد مالی، ارتباط مستقیم بین شوک‌های سیاست پولی و بازده مقطعی سهام را تایید می‌کند. یک مطالعه نشان داد که سیاست پولی انبساطی بازدهی پسین سهام (ex-post) را افزایش می‌دهد و مواجهه با سیاست پولی، بازده پیشین (ex-ante) یک دارایی را بالا می‌برد.",
+      "تحقیقات بیشتر به بررسی ارزش‌های فعلی در سراسر مقاطع عرضی سهام پرداخت. این مطالعه نشان داد که اسپرد در مواجهه سبدهای ارزشی با شوک‌های اقتصادی مستقیماً با نظریه‌های مبتنی بر دیوریشنِ پریمیوم ارزشی همراستا است و یک ضریب تعیین R-squared پیش‌بینی بازده خارج از نمونه 13% سالانه (0.9% ماهانه) را با استفاده از یک فاکتور ارزش دفتری به بازار ایجاد می‌کند.",
+      "یک بررسی مجزا در میان چند کلاس دارایی، ساختارهای فاکتوری جهانی مشترک را در بازدهی‌های ارزشی و مومنتوم شناسایی کرد و نشان داد که بازدهی‌های ارزشی و مومنتوم هم در داخل و هم در بین کلاس‌های دارایی همبستگی منفی با یکدیگر دارند.",
+      "پویایی‌های اقتصاد کلانِ فشار هزینه نیز با انقباضات سیاست پولی تعامل دارند. یک مقاله علمی جزییات یک مدل سه مرحله‌ای مبتنی بر تورم فروشندگان را تشریح کرد و نشان داد که چگونه افزایش قیمت در بخش‌های بالادستی شوک‌های هزینه‌ای ایجاد می‌کند که شرکت‌های پایین‌دستی برای محافظت از حاشیه سود خود پیش از تلاش نیروی کار برای حفظ دستمزد واقعی، آن را منتقل یا تقویت می‌کنند."
+     ]
+    },
+    {
+     "h": "چارچوب کاربردی: محاسبه حساسیت دیوریشن سبد دارایی",
+     "t": [
+      "برای اندازه‌گیری ریسک فاکتوری در طول چرخش‌های هاوکی بانک مرکزی، معامله‌گران می‌توانند یک چارچوب برآورد دیوریشن چهار مرحله‌ای و ساختاریافته را به کار گیرند.",
+      "مرحله 1: دسته‌بندی دارایی‌های سهام به دیوریشن کوتاه، میان‌مدت و بلندمدت بر اساس بازده نقدی (Dividend yield)، بازده بازخرید سهام (Buyback yield) و زمان‌بندی توزیع جریان نقدی مورد انتظار.",
+      "مرحله 2: تخمین دیوریشن موثر سهام برای هر موقعیت معاملاتی با استفاده از حساسیت تاریخی تنزیل یا مدل‌های زمان‌بندی جریان نقدی.",
+      "مرحله 3: محاسبه دیوریشن کل سبد دارایی از طریق وزن‌دهی دیوریشن سهام فردی بر اساس حجم موقعیت آن‌ها.",
+      "مرحله 4: تخمین تاثیر ارزش‌گذاری سبد دارایی برای تغییر مشخص در منحنی بازدهی با استفاده از فرمول تقریبی: درصد تغییر قیمت برابر است با منفیِ دیوریشن سهام ضرب‌در تغییر در بازدهی‌ها."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: تحلیل حساسیت NVDA و MSFT به تغییرات US10Y",
+     "t": [
+      "سهام Nvidia در 11 دسامبر 2026 در 127.53 USD بسته شد که کاهش یک‌ماهه 26.59% را ثبت کرد. سهام Microsoft در 439.91 USD بسته شد و افت یک‌ماهه 15.59% را ثبت نمود. موقعیت 30000 USD در Nvidia متحمل زیان 7977.00 USD شد، در حالی که موقعیت 30000 USD در Microsoft زیانی معادل 4677.00 USD دید.",
+      "ترکیب این زیان‌ها منجر به افت کل (Drawdown) 12654.00 USD در سبد دارایی میان این دو سهم می‌شود که نشان‌دهنده 12.65% زیان نسبت به سبد اولیه 100000 USD است.",
+      "برای ارزیابی حساسیت به نرخ بهره در آینده، فرض کنید Nvidia به دلیل چشم‌اندازهای رشد دوردست، دارای دیوریشن جریان نقدی تخمینی 25 سال است، در حالی که Microsoft دارای دیوریشن تخمینی 15 سال می‌باشد. اگر بازدهی شاخص پایه 0.50 درصد افزایش یابد، افت ارزش‌گذاری تخمینی Nvidia برابر با 12.50% (25 ضرب‌در 0.50%) است، در مقایسه با 7.50% افت برای Microsoft (15 ضرب‌در 0.50%)، که باعث ایجاد اسپرد 5.00 درصدی ناشی از دیوریشن می‌شود."
+     ]
+    },
+    {
+     "h": "مدیریت ریسک: بازتنظیم مواجهه‌های فاکتوری بدون فروش هیجانی",
+     "t": [
+      "مدیریت ریسک‌های چرخش نرخ بهره مستلزم تعدیلات سیستماتیک در سبد دارایی است و نه نقد کردن احساسی پوزیشن‌ها. سرمایه‌گذاران در دوره‌های نوسان بازار، پوزیشن‌های خود را به‌صورت انتخابی کاهش داده و هم‌زمان در کف‌های قیمتی اقدام به خرید دارایی‌های منتخب کرده‌اند.",
+      "ریسک‌های اعتباری و بازپرداخت بدهی با بالا ماندن نرخ‌های بهره در افق‌های زمانی طولانی‌تر افزایش می‌یابند. مجموعاً 107 میلیارد USD از بدهی‌های اعتباری خصوصی بازار متوسط در سال 2027 سررسید می‌شود، در مقایسه با 27 میلیارد USD در سال 2026، که نشان‌دهنده فشارهای گسترده‌تر خدمت بدهی در بین 350 شرکت در مقایسه با 115 شرکت در سال 2026 است.",
+      "دیوریشن سبد دارایی را می‌توان با کاهش دارایی‌های رشدی با دیوریشن بالا در رالی‌های تاکتیکی و جفت کردن دارایی‌های سهامی با دارایی‌های با بازده نزدیک‌مدت یا فاکتورهای ارزشی، کوتاه کرد.",
+      "نگه‌داشتن سهام رشدی با دیوریشن بالا بدون پوشش ریسک (Unhedged) در هنگام افزایش فعالانه نرخ بهره توسط بانک مرکزی، سبد دارایی را در معرض فشرده‌سازی شدید نرخ تنزیل و افت‌های طولانی‌مدت ارزش‌گذاری قرار می‌دهد."
+     ]
+    }
+   ],
+   "checklist": [
+    "محاسبه دیوریشن موزون سهام در تمام دارایی‌های تک‌سهم.",
+    "رصد احتمالات نرخ بهره بانک مرکزی بر اساس محاسبات بازار در Kalshi برای جلسات آتی FOMC.",
+    "ارزیابی جدول زمان‌بندی بازپرداخت بدهی‌های شرکت‌ها برای شناسایی آسیب‌پذیری‌های خدمات بدهی در محیط‌های با نرخ بهره بالا.",
+    "بررسی امکان تغییر مواجهه سبد دارایی بین استراتژی‌های رشدی و ارزشی."
+   ],
+   "mistakes": [
+    "مصون فرض کردن سهام فناوری با رشد بالا در برابر تغییرات نرخ بهره در مراحل انقباض پولی.",
+    "کاهش پوزیشن‌ها و خرید انتخابی در کف‌های قیمتی."
+   ],
+   "terms": [
+    [
+     "Equity Cash-Flow Duration",
+     "معیاری برای سنجش حساسیت ارزش فعلی سهام به تغییرات نرخ تنزیل بر اساس زمان‌بندی جریان‌های نقدی مورد انتظار آینده."
+    ],
+    [
+     "Hawkish Pivot",
+     "تغییر موضع سیاست پولی به سمت نرخ‌های بهره بالاتر یا انقباض شدیدتر پولی برای مهار فشارهای تورمی."
+    ],
+    [
+     "Discount Rate Haircut",
+     "درصد کاهش در ارزش فعلی جریان‌های نقدی آینده که ناشی از افزایش نرخ بهره است."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ماوەی ڕەوتی نەقدی پشکەکان و بەڕێوەبردنی مەترسیی فاکتەر لە کاتی وەرچەرخانی توندوتۆڵی نەقدی (Hawkish Pivots)",
+   "dek": "فێر بە کە چۆن ماوەی ڕەوتی نەقدی پشکەکان دەبێتە هۆی دابەزینی بەهای پشکەکان (haircuts) لە کاتی وەرچەرخانی بەنکە ناوەندییەکان بەرەو سیاسەتی توندوتۆڵ، و چۆن مەترسییەکانی فاکتەری پۆرتفۆلیۆ هەڵدەسەنگێنیت بەبێ فرۆشتنی سەرانسەریی لەسەر بنەمای ترس.",
+   "sections": [
+    {
+     "h": "سیاق: وەرچەرخانی توندوتۆڵی Fed و دابەزینی بەهای کەرتی تەکەنۆلۆژیا",
+     "t": [
+      "بەرپرسانی بەنکی ناوەندی نیگەرانی نوێیان دەربڕیوە سەبارەت بە بەردەوامی پەستانەکانی هەڵاوسان. سەرۆکی Fedی شیکاگۆ Austan Goolsbee ڕایگەیاند کە پێشکەوتنی هەڵاوسان وەستاوە و لە کەرتەکانی خزمەتگوزاری و ئەو بابەتانەی پەیوەستن بە ژێرخانی ژیریی دەستکردەوە خراپتر دەبێت، لە هەمان کاتدا پارێزگاری Fedی Christopher Waller داوای وشیاری و زیادکردنی زیاتری ڕێژەی سوودی کرد.",
+      "چاوەڕوانییەکانی ڕێژەی سوود بەرزبوونەتەوە دوای لێدوانە پۆڵەتیکییە توندەکانی بەنکی ناوەندی. ئەگەری کاتیی بازاڕ لەسەر Kalshi ئاماژە بە ئەگەری 73.3% دەکات بۆ زیادکردنی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی (bps) لە کۆبوونەوەی 27ی کانوونی دووەمی 2027، لەگەڵ ئەگەری 23.3% بۆ هێشتنەوەی ڕێژەکە و 2.4% بۆ زیادکردنی زیاتر. ڕێژەی سوودی 10 ساڵەی نیشتمانی ئەمریکا (US 10-year yield) گەیشتە 4.883% لە 11ی کانونی یەکەمی 2026.",
+      "بەرزبوونەوەی ڕێژەی سوود بووەتە هۆی دابەزینی بەهای پشکەکان لە سەرانسەری پێنیشاندەرەکانی تەکەنۆلۆژیا و گەشەسەندن. لە ماوەی 1 مانگدا تا 11ی کانونی یەکەمی 2026، پێنیشاندەری Nasdaq 100 بە ڕێژەی 7.27% دابەزی و لە 26312.85 داخرایەوە، لە کاتێکدا S&P 500 بە ڕێژەی 7.26% دابەزی بۆ 7066.17. ئەو پشکانەی ماوەی درێژخایەنیان هەیە (Long-duration equities) تووشی فرۆشتنەوەی قووڵتر بوونەوە، بە جۆرێک Nvidia لە ماوەی یەک مانگدا 26.59% دابەزی بۆ 127.53 USD و Microsoft بە ڕێژەی 15.59% دابەزی بۆ 439.91 USD.",
+      "جیاوازی نێوان دابەزینی یەک مانگەی Nvidia بە ڕێژەی 26.59% و دابەزینی Microsoft بە ڕێژەی 15.59% جەخت لەسەر ئاستە جیاوازەکانی هەستیاری بۆ لێبڕین (discount sensitivity) لەناو سەرمایەگوزارییەکانی تەکەنۆلۆژیادا دەکاتەوە، کە بووە هۆی دروستبوونی کەلێنی ئەنجامدان بە ڕێژەی 11.00 خاڵی سەدی."
+     ]
+    },
+    {
+     "h": "تێگەیشتنەکە: پێناسەکردنی ماوەی ڕەوتی نەقدی پشکەکان (Equity Cash-Flow Duration)",
+     "t": [
+      "ماوەی ڕەوتی نەقدی پشکەکان کاتی تێکڕای کێشداراوی ڕەوتە نەقدییە چاوەڕوانکراوەکانی کۆمپانیایەک دەپێوێت. ڕێک وەک چۆن ماوەی قەواڵەکان (bond duration) هەستیاری نرخ بۆ گۆڕانکارییەکانی ڕێژەی سوود دیاری دەکات، ماوەی پشکەکان دیاری دەکات کە چۆن بەهای ئێستای پشکێک کاتێک ڕێژەی لێبڕین (discount rate) دەگۆڕێت وەڵام دەداتەوە.",
+      "ئەو کۆمپانیایانەی بەهای بازاڕیان بە پلەی یەکەم بەستراوەتەوە بە قازانجە چاوەڕوانکراوەکانی داهاتووی دوور، ماوەی پشکی درێژخایەنیان (long equity duration) هەیە. کاتێک ڕێژەی لێبڕین بەرز دەبێتەوە، ئەم ڕەوتە نەقدییە دوورانە بە ڕێژەی لێکدراوی بەرزتر لێبڕینیان بۆ دەکرێت، کە دەبێتە هۆی دابەزینی بەرچاو لە بەهای بازاڕیی ئێستایاندا.",
+      "وەبەرهێنانی بەها (Value investing) پێشەنگی بەدەستهێناوە بەسەر پشکەکانی گەشەسەندندا (growth stocks) لە بازاڕی ساڵی 2026دا."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەکادیمی: چۆن تووشبوونی ڕێژەی سوود کاریگەری دەکاتە سەر پشکەکانی ماوە درێژ بەرامبەر ماوە کورت",
+     "t": [
+      "توێژینەوە پراکتیکییەکان لە ئابووری داراییدا پەیوەندی ڕاستەوخۆی نێوان شۆکەکانی سیاسەتی نەقدی و گەڕانەوەی پشکەکان دەسەلمێنن. توێژینەوەیەک دەریخست کە سیاسەتی نەقدیی فراوانکەر گەڕانەوەی پشکەکان زیاد دەکات و بەرکەوتن بە سیاسەتی نەقدی گەڕانەوەی پێشوەختەی دارایی زیاد دەکات.",
+      "توێژینەوەی زیاتر بەهای ئێستای لە سەرانسەری بەشەکانی پشکەکاندا پشکنینی بۆ کرد. توێژینەوەکە دەریخست کە بڵاوبوونەوەی پۆرتفۆلیۆی بەها لە بەرامبەر شۆکە ئابوورییەکان ڕاستەوخۆ دەگونجێت لەگەڵ تیۆرییەکانی لەسەر بنەمای ماوە بۆ دیاریکردنی جیاوازی بەها (value premium)، بە دروستکردنی R-squaredی پێشبینیکردنی گەڕانەوە بە ڕێژەی 13%ی ساڵانە (0.9%ی مانگانە) بە بەکارهێنانی فاکتەری تاکەکەسی Book-to-Market.",
+      "توێژینەوەیەکی جیاواز لە سەرانسەری چەندین جۆری دارایی جیاوازدا پێکهاتەی فاکتەری جیهانی هاوبەشی لە گەڕانەوەی بەها و مۆمێنتۆم ناساند، کە سەلماندی گەڕانەوەی بەها و مۆمێنتۆم هاوپەیوەندی نەرێنییان لەگەڵ یەکتردا هەیە لەناو و سەرانسەری جۆرەکانی داراییدا.",
+      "دیانمیکی تێچووی ئابووری کلانیش کارلێک لەگەڵ توندکردنەوەی سیاسەتی نەقدی دەکات. توێژینەوەیەک وردەکاری هێڵکاریی سێ قۆناغی هەڵاوسانی فرۆشیارانی روونکردەوە، کە دەریخست چۆن بەرزبوونەوەی نرخ لە کەرتەکانی سەرەوەی بەرهەمهێنان پاڵنەری تێچوو دروست دەکات کە کۆمپانیاکانی خوارەوە دەیگوازنەوە یان زیاتری دەکەن بۆ پاراستنی پەراوێزی قازانج بەرپێش ئەوەی هێزی کار هەوڵی پاراستنی مووچەی ڕاستەقینە بدات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی جێبەجێکردن: هەژمارکردنی هەستیاریی ماوەی پۆرتفۆلیۆ",
+     "t": [
+      "بۆ پێوانی مەترسیی فاکتەر لە کاتی وەرچەرخانی توندوتۆڵی بەنکی ناوەندی، بازرگانان دەتوانن چوارچێوەیەکی چوار هەنگاوی پێکهاتەیی بۆ خەمڵاندنی ماوە بەکاربهێنن.",
+      "هەنگاوی 1: پۆلێنکردنی سەرمایەگوزارییەکانی پشکەکان بۆ ماوە کورت، ناوەند، و درێژ لەسەر بنەمای داڕشتنی گەڕانەوەی قازانجی دابەشکراو (dividend yield)، داڕشتنی کڕینەوەی پشکەکان (buyback yield)، و کاتی دابەشکردنی چاوەڕوانکراوی ڕەوتی نەقدی.",
+      "هەنگاوی 2: خەمڵاندنی ماوەی کاریگەری پشکەکان (effective equity duration) بۆ هر شوێنێک بە بەکارهێنانی هەستیاریی لێبڕینی مێژوویی یان مۆدێلەکانی کاتی ڕەوتی نەقدی.",
+      "هەنگاوی 3: هەژمارکردنی تێکڕای ماوەی کۆکراوەی پۆرتفۆلیۆ بە کێشکردنی ماوەی پشکە سەربەخۆکان بەپێی قەبارەی شوێنەکانیان.",
+      "هەنگاوی 4: خەمڵاندنی کاریگەری بەهای پۆرتفۆلیۆ بۆ گۆڕانکاری لە منحنی داڕشتن (yield curve) بە بەکارهێنانی هاوکێشەی مەزەندەکردن: ڕێژەی سەدی گۆڕانکاری نرخ یەکسانە بە ماوەی نەرێنی پشکەکان جارانی گۆڕانکاری لە داڕشتنەکاندا."
+     ]
+    },
+    {
+     "h": "نموونەی کرداری: شیکردنەوەی هەستیاری NVDA و MSFT بۆ گۆڕانکارییەکانی US10Y",
+     "t": [
+      "پشکی Nvidia لە 11ی کانونی یەکەمی 2026 لەسەر 127.53 USD داخرایەوە، کە دابەزینی 26.59%ی لە یەک مانگدا تۆمارکرد. پشکی Microsoft لەسەر 439.91 USD داخرایەوە، کە دابەزینی 15.59%ی لە یەک مانگدا تۆمارکرد. شوێنی 30000 USD لە Nvidia تووشی زیانی 7977.00 USD بوو، لە کاتێکدا شوێنی 30000 USD لە Microsoft تووشی زیانی 4677.00 USD بوو.",
+      "کۆکردنەوەی ئەم زیانانە دەبێتە هۆی دابەزینی کۆی گشتی پۆرتفۆلیۆ بە بڕی 12654.00 USD لە سەرانسەری هەردوو خاوەندارێتی پشکەکاندا، کە نوێنەرایەتی زیانی 12.65% دەکات بەبەراورد بە پۆرتفۆلیۆی سەرەتایی 100000 USD.",
+      "بۆ هەڵسەنگاندنی هەستیاری ڕێژەی سوودی داهاتوو، فەرز بکە Nvidia خاوەنی ماوەی ڕەوتی نەقدی پشکی خەمڵێنراوی 25 ساڵە بەهۆی پێشبینییەکانی گەشەی دوور، لە کاتێکدا Microsoft خاوەنی ماوەی خەمڵێنراوی 15 ساڵە. ئەگەر داڕشتنی نیشاندەر بە ڕێژەی 0.50 خاڵی سەدی بەرزبێتەوە، کەمبوونەوەی بەهای خەمڵێنراوی Nvidia بە ڕێژەی 12.50% دەبێت (25 جارانی 0.50%)، بەبەراورد بە 7.50% کەمبوونەوە بۆ Microsoft (15 جارانی 0.50%)، کە جیاوازی دروستبوو لەسەر بنەمای ماوە بە ڕێژەی 5.00 خاڵی سەدی بەرهەمدەهێنێت."
+     ]
+    },
+    {
+     "h": "بەڕێوەبردنی مەترسی: هاوسەنگکردنەوەی بەرکەوتەکانی فاکتەر بەبێ فرۆشتنی بەپەلە و لەسەر بنەمای ترس",
+     "t": [
+      "بەڕێوەبردنی مەترسییەکانی وەرچەرخانی ڕێژەی سوود پێویستی بە گۆڕانکاریی سیستەماتیکی پۆرتفۆلیۆ هەیە لەبری ڕێکخستنی سۆزداری. وەبەرهێنەران بە هەڵبژاردنەوە شوێنەکانیان کەمدەکەنەوە لە کاتێکدا لە کاتی بەرزی نەنەسپێری بازاڕدا داخورانەکان دەکڕنەوە لە داراییە هەڵبژێردراوەکاندا.",
+      "مەترسییەکانی کرێدیت و دووبارە دابینکردنەوەی دارایی فراوانتر دەبن کاتێک ڕێژەی سوود بۆ ماوەیەکی درێژتر بە بەرزی دەمێنێتەوە. کۆی گشتی 107 ملیار USD لە قەرزی کەرتی تایبەتی بازاڕی ناوەند لە ساڵی 2027 پێگەیشتنی دەبێت، بەبەراورد بە 27 ملیار USD لە ساڵی 2026، کە جەخت لەسەر پەستانی خزمەتگوزاری قەرز لە سەرانسەری 350 کۆمپانیا دەکاتەوە بەبەراورد بە 115 کۆمپانیا لە ساڵی 2026دا.",
+      "ماوەی پۆرتفۆلیۆ دەکرێت کورت بکرێتەوە بە کەمکردنەوەی داراییەکانی گەشەی ماوە درێژ لە کاتی گەڕانەوە تەکتیکییەکاندا و جووتکردنی سەرمایەگوزاریی پشکەکان لەگەڵ داراییەکانی داڕشتنی کورتخایەن یان فاکتەرەکانی بەها.",
+      "هێشتنەوەی پشکەکانی گەشەی ماوە درێژ بەبێ هەدجکردن (unhedged) لە کاتی زیادکردنی چالاکانەی ڕێژەی سوودی بەنکی ناوەندی، پۆرتفۆلیۆ تووشی پەستشرانی دژواری ڕێژەی لێبڕین و دابەزینی درێژخایەنی بەها دەکات."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەژمارکردنی ماوەی کێشداراوی پشکەکان لە سەرانسەری هەموو خاوەندارێتی سەربەخۆی پشکەکاندا.",
+    "بەدواداچوون بۆ ئەگەرەکانی ڕێژەی سوودی بەنکی ناوەندی لە بازاڕدا لەسەر Kalshi بۆ کۆبوونەوەکانی دااهاتووی FOMC.",
+    "هەڵسەنگاندنی خشتەی دووبارە دابینکردنەوەی دارایی قەرزی کۆمپانیاکان بۆ ناسینەوەی بێهێزییەکانی خزمەتگوزاری قەرز لە ژینگەی ڕێژەی سوودی بەرزدا.",
+    "ڕەچاوکردنی گۆڕینی بەرکەوتنەکانی پۆرتفۆلیۆ لە نێوان ستراتیژییەکانی گەشە و بەهادا."
+   ],
+   "mistakes": [
+    "مامەڵەکردن لەگەڵ پشکەکانی تەکەنۆلۆژیای گەشەی بەرز وەک بێبەش لە جوڵەکانی ڕێژەی سوود لە کاتی قۆناغەکانی توندکردنەوەی نەقدیدا.",
+    "کەمکردنەوەی شوێنەکان و کڕینەوەی بە هەڵبژاردنی دابەزینەکان."
+   ],
+   "terms": [
+    [
+     "Equity Cash-Flow Duration",
+     "پێوەرێکە بۆ هەستیاری بەهای ئێستای پشکێک بەرامبەر گۆڕانکاری لە ڕێژەی لێبڕیندا لەسەر بنەمای کاتی ڕەوتە نەقدییە چاوەڕوانکراوەکانی داهاتوو."
+    ],
+    [
+     "Hawkish Pivot",
+     "وەرچەرخانێک لە هەڵوێستی سیاسەتی نەقدی بەرەو ڕێژەی سوودی بەرزتر یان توندکردنەوەی نەقدیی توندتر بۆ ڕاگرتنی پەستانەکانی هەڵاوسان."
+    ],
+    [
+     "Discount Rate Haircut",
+     "ڕێژەی سەدی کەمبوونەوە لە بەهای ئێستای ڕەوتە نەقدییەکانی داهاتوو کە بەهۆی زیادبوونی ڕێژەی سوودەوە دروست دەبێت."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
+   "url": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-11T16:23: Chicago Fed President Goolsbee worries that inflation is 'getting worse'. The article's own text: Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying areas. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Chicago Federal Reserve President Austan Goolsbee said Friday he's worried that inflation could be getting worse in some critical areas. Similarly, Fed Governor Christopher Waller advocated vigilance and more rate hikes to keep up the battle against price pressures. \"At best inflation progress has stalled out,\" Goolsbee said in a question-and-answer session at the Chicago Fed's 40th Annual Economic Outlook Symposium. \"In multiple measures, it's getting worse, and it's getting worse in borderline disturbing areas like services, like things which don't tend to go away quickly.\" The comments come two days after the Federal Open Market Committee voted unanimously to raise its key interest rate a quarter percentage point to a target range of 4%-4.25%, the second such increase since September. Prior to the meeting, Waller had pushed for a potential half-point hike . However, he said the collective indication from the committee on the direction of rates left him satisfied that a quarter-point move at this meeting was sufficient. \"There was a…",
+   "checked": {
+    "at": "2026-12-13T00:34:03+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.883 on 2026-12-11; change over 1 day: -0.93%; change over 1 week: -2.77%; change over 1 month: -2.3%; change over 1 year: 17.27%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T00:33:42+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-13",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 73.3, \"hold\": 23.3, \"hike more than 25bp\": 2.4}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 56.9, \"hold\": 35.9, \"cut 25bp\": 4.8}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-13T00:34:02+00:00",
+    "status": 429
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7066.17 on 2026-12-11; change over 1 day: 0.28%; change over 1 week: -3.16%; change over 1 month: -7.26%; change over 1 year: 2.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T00:33:41+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 26312.85 on 2026-12-11; change over 1 day: 1.28%; change over 1 week: -2.17%; change over 1 month: -7.27%; change over 1 year: 2.08%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T00:33:41+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Microsoft — Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Microsoft (USD), source Microsoft · Yahoo Finance: daily close 439.91 on 2026-12-11; change over 1 day: -0.38%; change over 1 week: -2.24%; change over 1 month: -15.59%; change over 1 year: -8.08%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T00:33:41+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 127.53 on 2026-12-11; change over 1 day: 1.56%; change over 1 week: -8.13%; change over 1 month: -26.59%; change over 1 year: -30.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-13T00:33:41+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Value investing has a huge lead over growth stocks in 2026 market. Is there still time to make a shift?",
+   "url": "https://www.cnbc.com/2026/12/11/value-growth-stocks-investing.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-11T14:56: Value investing has a huge lead over growth stocks in 2026 market. Is there still time to make a shift?. The article's own text: The multi-year run for growth stocks has ended in 2026. Is value investing back in a way that should stick with investors?",
+   "checked": {
+    "at": "2026-12-13T00:34:03+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "On Stock Market Returns and Monetary Policy",
+   "url": "https://doi.org/10.1111/j.1540-6261.1997.tb04816.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Willem Thorbecke"
+   ],
+   "date": "1997",
+   "cited_by": 1110,
+   "excerpt": "Financial economists have long debated whether monetary policy is neutral. This article addresses this question by examining how stock return data respond to monetary policy shocks. Monetary policy is measured by innovations in the federal funds rate and nonborrowed reserves, by narrative indicators, and by an event study of Federal Reserve policy changes. In every case the evidence indicates that expansionary policy increases ex-post stock returns. Results from estimating a multi-factor model also indicate that exposure to monetary policy increases an asset's ex-ante return.",
+   "checked": {
+    "at": "2026-12-13T00:34:04+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Market Expectations in the Cross‐Section of Present Values",
+   "url": "https://doi.org/10.1111/jofi.12060",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Bryan Kelly",
+    "Seth Pruitt"
+   ],
+   "date": "2013",
+   "cited_by": 604,
+   "excerpt": "Returns and cash flow growth for the aggregate U.S. stock market are highly and robustly predictable. Using a single factor extracted from the cross‐section of book‐to‐market ratios, we find an out‐of‐sample return forecasting R 2 of 13% at the annual frequency (0.9% monthly). We document similar out‐of‐sample predictability for returns on value, size, momentum, and industry portfolios. We present a model linking aggregate market expectations to disaggregated valuation ratios in a latent factor system. Spreads in value portfolios’ exposures to economic shocks are key to identifying predictability and are consistent with duration‐based theories of the value premium.",
+   "checked": {
+    "at": "2026-12-13T00:34:04+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Value and Momentum Everywhere",
+   "url": "https://doi.org/10.1111/jofi.12021",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Clifford S. Asness",
+    "Tobias J. Moskowitz",
+    "Lasse Heje Pedersen"
+   ],
+   "date": "2013",
+   "cited_by": 2984,
+   "excerpt": "We find consistent value and momentum return premia across eight diverse markets and asset classes, and a strong common factor structure among their returns. Value and momentum returns correlate more strongly across asset classes than passive exposures to the asset classes, but value and momentum are negatively correlated with each other, both within and across asset classes. Our results indicate the presence of common global risks that we characterize with a three‐factor model. Global funding liquidity risk is a partial source of these patterns, which are identifiable only when examining value and momentum jointly across markets. Our findings present a challenge to existing behavioral, institutional, and rational asset pricing theories that largely focus on U.S. equities.",
+   "checked": {
+    "at": "2026-12-13T00:34:04+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Sellers’ inflation, profits and conflict: why can large firms hike prices in an emergency?",
+   "url": "https://doi.org/10.4337/roke.2023.02.05",
+   "publisher": "Review of Keynesian Economics",
+   "authors": [
+    "Isabella M. Weber",
+    "Evan Wasner"
+   ],
+   "date": "2023",
+   "cited_by": 304,
+   "excerpt": "The dominant view of inflation holds that it is macroeconomic in origin and must always be tackled with macroeconomic tightening. In contrast, we argue that the US COVID-19 inflation is predominantly a sellers’ inflation that derives from microeconomic origins, namely the ability of firms with market power to hike prices. Such firms are price makers, but they only engage in price hikes if they expect their competitors to do the same. This requires an implicit agreement which can be coordinated by sector-wide cost shocks and supply bottlenecks. We review the long-standing literature on price-setting in concentrated markets and survey earnings calls and compile firm-level data to derive a three-stage heuristic of the inflationary process: (1) Rising prices in systemically significant upstream sectors due to commodity market dynamics or bottlenecks create windfall profits and provide an impulse for further price hikes. (2) To protect profit margins from rising costs, downstream sectors propagate, or in cases of temporary monopolies due to bottlenecks, amplify price pressures. (3) Labor responds by trying to fend off real wage declines in the conflict stage. We argue that such sellers’ inflation generates a general price rise which may be transitory, but can also lead to self-sustaining inflationary spirals under certain conditions. Policy should aim to contain price hikes at the…",
+   "checked": {
+    "at": "2026-12-13T00:34:04+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "news",
+   "title": "AI financing fears and a hawkish Fed hammer stocks. Here's what we're buying and selling",
+   "url": "https://www.cnbc.com/investingclub/2026/12/12/ai-financing-fears-and-a-hawkish-fed-hammer-stocks-heres-what-were-buying-and-selling.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-12",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-12T15:33: AI financing fears and a hawkish Fed hammer stocks. Here's what we're buying and selling. The article's own text: We trimmed a number of trim positions and selectively bought the dip in other names.",
+   "checked": {
+    "at": "2026-12-13T00:34:03+00:00",
+    "status": 200
+   },
+   "n": 13
+  },
+  {
+   "kind": "news",
+   "title": "Default risk: Private credit's $107 billion refinancing test looms as interest rates climb",
+   "url": "https://www.cnbc.com/2026/12/11/private-credit-refinancing-2027.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-11T12:03: Default risk: Private credit's $107 billion refinancing test looms as interest rates climb. The article's own text: About $107 billion in middle-market private credit loans comes due in 2027, nearly four times the 2026 total, as weaker borrowers face tougher lending terms. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu A $107 billion wall of U.S. middle-market private credit debt is coming due in 2027, just as higher interest rates are raising refinancing costs for weaker borrowers. The total amount of maturing debt is nearly four times the $27 billion due in 2026, according to ratings agency KBRA. Many of the loans coming due were made in 2021 and 2022, when borrowing costs were much lower. Companies looking to replace that debt may have to accept higher rates at a time when some are already struggling with higher operating costs from inflationary pressures. \"The dividing line in 2027 will not simply be leverage, but the borrower's ability to service debt at today's cost of capital,\" said Sunaina Sinha Haldea, global head of private capital advisory at Raymond James. KBRA estimates that 350 midmarket companies have loans coming due in 2027, up from 115 in 2026. Some borrowers may pay down debt or ask lenders for more time. Those that need new loans could face tougher terms as lenders grow more selective. \"For…",
+   "checked": {
+    "at": "2026-12-13T00:34:04+00:00",
+    "status": 200
+   },
+   "n": 14
+  },
+  {
+   "kind": "news",
+   "title": "What made the Fed change its tune on inflation — and start talking tough about raising rates",
+   "url": "https://www.marketwatch.com/story/what-made-the-fed-change-its-tune-on-inflation-and-start-talking-tough-about-raising-rates-7e07870b?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by MarketWatch on 2026-12-11T18:01: What made the Fed change its tune on inflation — and start talking tough about raising rates",
+   "checked": {
+    "at": "2026-12-13T00:34:03+00:00",
+    "status": 401
+   },
+   "n": 15
+  }
+ ],
+ "words": 949,
+ "read_min": 5,
+ "check": {
+  "supported": 24,
+  "partial": 9,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
