@@ -132,10 +132,10 @@
   function save() { S.set('ek_pro_scr2', SC); }
 
   /* ================================================================ technicals: daily bars, kept 30 minutes */
-  var TK = S.get('ek_pro_scrtech', null); if (!TK || typeof TK !== 'object') TK = {};
+  try { localStorage.removeItem('ek_pro_scrtech'); } catch (e) { } var TK = S.get('ek_pro_scrtech2', null); if (!TK || typeof TK !== 'object') TK = {};
   var TTL = 30 * 60e3, saveT = null;
   (function prune() { var now = Date.now(), n = 0; Object.keys(TK).forEach(function (k) { if (!TK[k] || now - TK[k].at > 6 * 3600e3) delete TK[k]; else n++; }); })();
-  function keepTech() { clearTimeout(saveT); saveT = setTimeout(function () { if (!S.set('ek_pro_scrtech', TK)) { var ks = Object.keys(TK).sort(function (a, b) { return TK[a].at - TK[b].at; }); ks.slice(0, ks.length >> 1).forEach(function (k) { delete TK[k]; }); S.set('ek_pro_scrtech', TK); } }, 1500); }
+  function keepTech() { clearTimeout(saveT); saveT = setTimeout(function () { if (!S.set('ek_pro_scrtech2', TK)) { var ks = Object.keys(TK).sort(function (a, b) { return TK[a].at - TK[b].at; }); ks.slice(0, ks.length >> 1).forEach(function (k) { delete TK[k]; }); S.set('ek_pro_scrtech2', TK); } }, 1500); }
   function fresh(s) { var e = TK[s]; return e && Date.now() - e.at < TTL; }
   function bars(sym) {
     var I = P.inst ? P.inst(sym) : null;
