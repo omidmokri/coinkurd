@@ -1,0 +1,784 @@
+{
+ "slug": "2026-12-14-trading-cross-sectional-momentum-disconnects-in-mega-cap-equitie",
+ "date": "2026-12-14",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-14T06:38:14+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX",
+  "META",
+  "NVDA",
+  "TSLA",
+  "MSFT"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 7066.17,
+   "chg_1d": 0.28,
+   "chg_1w": -3.16,
+   "chg_1m": -7.26,
+   "chg_1y": 2.61,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 26312.85,
+   "chg_1d": 1.28,
+   "chg_1w": -2.17,
+   "chg_1m": -7.27,
+   "chg_1y": 2.08,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "MSFT",
+   "name": "Microsoft",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-11",
+   "close": 439.91,
+   "chg_1d": -0.38,
+   "chg_1w": -2.24,
+   "chg_1m": -15.59,
+   "chg_1y": -8.08,
+   "source": "Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-11",
+   "close": 127.53,
+   "chg_1d": 1.56,
+   "chg_1w": -8.13,
+   "chg_1m": -26.59,
+   "chg_1y": -30.61,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "META",
+   "name": "Meta",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-11",
+   "close": 687.34,
+   "chg_1d": 5.85,
+   "chg_1w": 9.85,
+   "chg_1m": 9.32,
+   "chg_1y": 5.72,
+   "source": "Meta · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/META/"
+  },
+  {
+   "id": "TSLA",
+   "name": "Tesla",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-11",
+   "close": 349.17,
+   "chg_1d": 0.37,
+   "chg_1w": -14.97,
+   "chg_1m": -10.66,
+   "chg_1y": -22.66,
+   "source": "Tesla · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/TSLA/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   [
+    [],
+    [
+     9
+    ],
+    []
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13,
+     14
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     15
+    ]
+   ],
+   [
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   [
+    [],
+    [
+     6,
+     13
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    9
+   ],
+   [
+    14
+   ],
+   [
+    15
+   ],
+   [
+    13
+   ]
+  ],
+  "mistakes": [
+   [
+    9
+   ],
+   [
+    14
+   ],
+   [
+    13
+   ]
+  ],
+  "terms": [
+   [
+    10
+   ],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [
+     {
+      "expr": "9.85 + 8.13",
+      "result": "17.98",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "687.34 - 127.53",
+      "result": "559.81",
+      "given": {
+       "hypothetical portfolio capital (USD)": 100000.0,
+       "hypothetical target allocation per leg (USD)": 10000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "10000 × 9.85 ÷ 100",
+      "result": "985.00",
+      "given": {
+       "hypothetical target allocation per leg (USD)": 10000.0
+      }
+     },
+     {
+      "expr": "10000 × 8.13 ÷ 100",
+      "result": "813.00",
+      "given": {
+       "hypothetical target allocation per leg (USD)": 10000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "985.00 + 813.00",
+      "result": "1798.00",
+      "given": {}
+     },
+     {
+      "expr": "1798.00 ÷ 20000 × 100",
+      "result": "8.99",
+      "given": {
+       "total deployed pair capital (USD)": 20000.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading Cross Sectional Momentum Disconnects in Mega Cap Equities",
+   "dek": "Learn how to trade cross-sectional factor divergence and individual stock momentum when broad equity indices decline, using quantitative risk management and market-neutral pair construction.",
+   "sections": [
+    {
+     "h": "Context: High Cross-Sectional Dispersion in a Downward Index Regime",
+     "t": [
+      "Broad equity indices have experienced meaningful weakness, with the S&P 500 falling 3.16% over the past week to close at 7066.17 on December 11, 2026, and the Nasdaq 100 declining 2.17% to 26312.85. However, headline index declines obscure significant internal dispersion, as 19 stocks posted gains of at least 5% during the same weekly period.",
+      "Individual mega-cap technology equities decoupled sharply from one another. Meta jumped 9.85% over the week to close at 687.34 USD, whereas Nvidia fell 8.13% to 127.53 USD and Tesla dropped 14.97% to 349.17 USD. The performance divergence between Meta and Nvidia created a 17.98 percentage point factor spread across five trading sessions.",
+      "Sector-specific reset dynamics account for part of this separation. On December 14, 2026, Aadil Ebrahim, head of equities at Klay Group, stated that Nvidia cutting its calendar 2027 revenue growth forecast from 75% to between 55% and 60% could help reset market expectations, noting that the Philadelphia Semiconductor Index closed roughly 37% below its June 22 peak."
+     ]
+    },
+    {
+     "h": "The Mechanism: Cross-Sectional Momentum vs. Time-Series Momentum",
+     "t": [
+      "To navigate return decoupling, equity traders must differentiate time-series momentum from cross-sectional momentum. Time-series momentum measures an individual security against its own historical price trends to identify directional persistence over time. Cross-sectional momentum ranks assets relative to a peer universe at a fixed point in time, identifying relative outperformance independent of broad market trajectory.",
+      "Under the Capital Asset Pricing Model framework, asset sensitivity to non-diversifiable risk is represented by beta.",
+      "Cross-sectional momentum strategies exploit this environment by pairing long positions in top-ranked relative winners against short positions in bottom-ranked relative losers. This structural hedging neutralizes benchmark index directional exposure, isolating the performance spread between diverging equities."
+     ]
+    },
+    {
+     "h": "Empirical Research: Factor Return Decoupling and Industry Concentration",
+     "t": [
+      "Empirical evidence demonstrated that strategies selecting past winning stocks and shorting past losing stocks yield statistically significant positive returns over 3-to-12-month holding periods, not driven by systematic risk or delayed factor responses, although part of the abnormal returns dissipates over following two-year horizons.",
+      "Subsequent asset pricing studies highlighted the role of sector grouping in driving return persistent anomalies. An empirical paper on industry momentum established that industry-level components account for a substantial portion of individual stock momentum, demonstrating that buying winning industry groups while shorting losing ones appears highly profitable after controlling for size and book-to-market factors.",
+      "Extending factor analysis across global asset classes, empirical research identified robust momentum and value return premia across eight diverse markets. Findings confirmed that while value and momentum strategies correlate negatively with each other, both factors remain sensitive to underlying global funding liquidity risk.",
+      "Quantitative literature also details structural risks and execution barriers. A study on momentum crashes showed that unhedged momentum strategies face rare, severe drawdown spikes during market rebounds following panic declines, though dynamic position sizing based on return variance can double Sharpe ratios. Additionally, a study on idiosyncratic volatility demonstrated that momentum returns concentrate heavily in high idiosyncratic volatility equities because market friction limits arbitrage activity."
+     ]
+    },
+    {
+     "h": "Practical Application: Constructing Neutral Long-Short Pairs in Mega-Caps",
+     "t": [
+      "Implementing a cross-sectional long-short trade requires balancing the market sensitivity of each leg. Traders evaluate historical price volatility and benchmark regression coefficients to establish a beta-neutral capital ratio between relative winners and relative losers.",
+      "Position sizing must also adjust for idiosyncratic variance differences. Securities exhibiting higher firm-specific volatility receive reduced gross capital allocations to ensure one leg does not dominate total portfolio variance.",
+      "Kalshi prediction markets priced a 75.1% probability of a 25 basis point rate hike for the January 2027 Federal Reserve meeting."
+     ]
+    },
+    {
+     "h": "Worked Example: Trading META vs. NVDA Factor Spreads on Today's Figures",
+     "t": [
+      "Consider a hypothetical portfolio with $100,000 USD in capital, deploying a target capital allocation of $10,000 USD per leg into a long Meta and short Nvidia factor spread. On December 11, 2026, Meta closed at 687.34 USD while Nvidia closed at 127.53 USD, establishing an absolute price differential of 559.81 USD between the two assets.",
+      "Analyzing weekly historical performance shows Meta gained 9.85% while Nvidia lost 8.13%. Applying these return percentages to the $10,000 USD leg allocations yields a $985.00 USD gain on the long Meta leg and an $813.00 USD gain on the short Nvidia leg.",
+      "Combining profits across both legs produces a total factor spread return of $1,798.00 USD. Expressed relative to the $20,000 USD total deployed pair capital across both legs, the trade yields a net return on capital of 8.99%."
+     ]
+    },
+    {
+     "h": "Risk Checklist and Common Execution Pitfalls in High-Dispersion Markets",
+     "t": [
+      "Trading individual stock momentum decoupling involves specific operational and market risks. Shifts in fundamental revenue guidance or unexpected macroeconomic liquidity swings can reverse relative performance spreads rapidly.",
+      "Assets undergoing sell-offs, such as Tesla's 14.97% weekly decline, can experience momentum crashes during market rebounds."
+     ]
+    }
+   ],
+   "checklist": [
+    "The Capital Asset Pricing Model measures an asset's sensitivity to non-diversifiable risk using beta.",
+    "Returns to momentum investing are higher among high idiosyncratic volatility stocks.",
+    "Kalshi prediction markets list market-implied probabilities for Federal Reserve rate meetings.",
+    "Dynamic momentum strategies based on forecasts of momentum mean and variance can double Sharpe ratios compared to static strategies."
+   ],
+   "mistakes": [
+    "Asset returns depend on sensitivity to non-diversifiable market risk, represented by beta.",
+    "Momentum strategies face varying levels of idiosyncratic volatility across holdings.",
+    "Maintaining static short positions during sharp market rebounds, which triggers momentum crashes on underperforming legs."
+   ],
+   "terms": [
+    [
+     "Cross-Sectional Momentum",
+     "Strategies that buy stocks that have performed well in the past and sell stocks that have performed poorly in the past generate significant positive returns over 3-to 12-month holding periods."
+    ],
+    [
+     "Beta",
+     "A quantity in the Capital Asset Pricing Model representing an asset's sensitivity to non-diversifiable risk."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معامله واگرایی‌های مومنتوم مقطعی در سهام شرکت‌های با ارزش بازار بسیار بالا (Mega Cap)",
+   "dek": "بیاموزید که چگونه هنگام کاهش شاخص‌های کلان سهام، با استفاده از مدیریت ریسک کمی و ساخت جفت‌ارزهای خنثی نسبت به بازار، واگرایی فاکتورهای مقطعی و مومنتوم سهام فردی را معامله کنید.",
+   "sections": [
+    {
+     "h": "زمینه‌سازی: پراکندگی مقطعی بالا در رژیم نزولی شاخص",
+     "t": [
+      "شاخص‌های کلان سهام با ضعف قابل‌توجهی مواجه شده‌اند؛ به‌طوری‌که S&P 500 طی هفته گذشته 3.16% کاهش یافته و در 11 دسامبر 2026 در سطح 7066.17 بسته شد، و Nasdaq 100 نیز با افت 2.17 درصدی به 26312.85 رسید. با این حال، افت شاخص‌های اصلی، پراکندگی درونی چشمگیری را پنهان می‌کند، چرا که 19 سهم در همان بازه هفتگی سود دست‌کم 5 درصدی را ثبت کردند.",
+      "سهام فناوری با ارزش بازار بسیار بالا به‌شدت از یکدیگر واگرا شدند. Meta طی هفته 9.85% جهش کرد و در 687.34 USD بسته شد، در حالی که Nvidia با 8.13% افت به 127.53 USD رسید و Tesla با 14.97% کاهش تا 349.17 USD پایین آمد. واگرایی بازدهی میان Meta و Nvidia اسپرد فاکتوری برابر با 17.98 واحد درصد را طی پنج جلسه معاملاتی ایجاد کرد.",
+      "پویایی‌های بازتنظیم اختصاصی هر بخش، بخشی از این تفکیک را توضیح می‌دهد. در 14 دسامبر 2026، Aadil Ebrahim، مدیر بخش سهام در Klay Group، اظهار داشت که کاهش پیش‌بینی رشد درآمد سال تقویمی 2027 شرکت Nvidia از 75% به بین 55% تا 60% می‌تواند به بازتنظیم انتظارات بازار کمک کند، و اشاره کرد که شاخص نیمه‌هادی فیلادلفیا تقریباً 37% پایین‌تر از سقف 22 ژوئن خود بسته شده است."
+     ]
+    },
+    {
+     "h": "مکانیسم: مومنتوم مقطعی در برابر مومنتوم سری زمانی",
+     "t": [
+      "برای هدایت معاملات در شرایط واگرایی بازده، معامله‌گران سهام باید مومنتوم سری زمانی (Time-Series Momentum) را از مومنتوم مقطعی (Cross-Sectional Momentum) تفکیک کنند. مومنتوم سری زمانی، یک اوراق بهادار را در مقایسه با روند قیمتی تاریخی خودش ارزیابی می‌کند تا تداوم جهت‌دار آن را در طول زمان شناسایی کند. مومنتوم مقطعی، دارایی‌ها را نسبت به یک جامعه همتا در یک نقطه زمانی مشخص رتبه‌بندی کرده و عملکرد برتر نسبی را فارغ از مسیر کلی بازار مشخص می‌سازد.",
+      "در چارچوب مدل قیمت‌گذاری دارایی‌های سرمایه‌ای (CAPM)، حساسیت دارایی به ریسک غیرقابل‌تنوع‌سازی با بتا (beta) نشان داده می‌شود.",
+      "استراتژی‌های مومنتوم مقطعی با ایجاد موقعیت‌های خرید (long) در برندگان نسبی با رتبه بالا در برابر موقعیت‌های فروش (short) در بازندگان نسبی با رتبه پایین، از این محیط بهره‌برداری می‌کنند. این پوشش ساختاری، مواجهه جهت‌دار به شاخص بنچمارک را خنثی کرده و اسپرد عملکرد بین سهام واگرا را ایزوله می‌کند."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی: واگرایی بازده فاکتور و تمرکز صنعتی",
+     "t": [
+      "شواهد تجربی نشان داده است استراتژی‌هایی که سهام برنده گذشته را انتخاب کرده و سهام بازنده گذشته را فروش استقراضی می‌کنند، در افق‌های نگهداری 3 تا 12 ماهه بازدهی‌های مثبت معناداری از نظر آماری ایجاد می‌کنند که ناشی از ریسک سیستماتیک یا پاسخ‌های تاخیری فاکتورها نیست، اگرچه بخشی از این بازدهی‌های غیرعادی در افق‌های دو ساله بعدی از بین می‌رود.",
+      "مطالعات بعدی قیمت‌گذاری دارایی‌ها، نقش گروه‌بندی بخش‌ها را در ایجاد ناهنجاری‌های تداوم بازده برجسته کرد. یک مقاله تجربی در مورد مومنتوم صنعت نشان داد که مؤلفه‌های سطح صنعت بخش عمده‌ای از مومنتوم سهام فردی را تشکیل می‌دهند و اثبات کرد که خرید گروه‌های صنعتی برنده همزمان با فروش گروه‌های بازنده، پس از کنترل فاکتورهای اندازه و ارزش دفتری به ارزش بازار، بسیار سودآور است.",
+      "با تعمیم تحلیل فاکتوری به طبقات دارایی جهانی، تحقیقات تجربی صرف بازدهی قوی مومنتوم و ارزش را در هشت بازار متنوع شناسایی کردند. یافته‌ها تأیید کرد که اگرچه استراتژی‌های ارزش و مومنتوم همبستگی منفی با یکدیگر دارند، هر دو فاکتور همچنان به ریسک نقدینگی تأمین مالی جهانی حساس هستند.",
+      "ادبیات مالی کمی همچنین ریسک‌های ساختاری و موانع اجرایی را به تفصیل شرح می‌دهد. تصحیح یک مطالعه بر روی افت‌های شدید مومنتوم (momentum crashes) نشان داد که استراتژی‌های مومنتوم پوشش‌نداده‌شده در طول بازیابی‌های بازار پس از سقوط‌های ناشی از وحشت، با افت‌های شدید و نادر مواجه می‌شوند، اگرچه حجم‌دهی پویا به موقعیت‌ها بر اساس واریانس بازده می‌تواند نسبت شارپ را دو برابر کند. علاوه بر این، یک مطالعه بر روی نوسان‌پذیری غیرسیستماتیک نشان داد که بازدهی مومنتوم به شدت در سهام با نوسان‌پذیری غیرسیستماتیک بالا متمرکز است زیرا اصطکاک بازار فعالیت‌های آربیتراژی را محدود می‌کند."
+     ]
+    },
+    {
+     "h": "کاربرد عملی: ساخت جفت‌های خرید-فروش خنثی در سهام با ارزش بازار بسیار بالا",
+     "t": [
+      "اجرای یک معامله خرید-فروش (long-short) مقطعی مستلزم ایجاد تعادل در حساسیت بازاری هر بازو است. معامله‌گران نوسانات تاریخی قیمت و ضرایب رگرسیون بنچمارک را ارزیابی می‌کنند تا نسبت سرمایه‌ای خنثی از نظر بتا (beta-neutral) بین برندگان نسبی و بازندگان نسبی برقرار سازند.",
+      "تعیین حجم موقعیت نیز باید بر اساس تفاوت‌های واریانس غیرسیستماتیک تنظیم شود. اوراق بهاداری که نوسان‌پذیری اختصاصی شرکت بالاتری نشان می‌دهند، تخصیص سرمایه ناخالص کمتری دریافت می‌کنند تا اطمینان حاصل شود که یک بازو بر واریانس کل سبد دارایی مسلط نمی‌شود.",
+      "بازارهای پیش‌بینی Kalshi احتمال 75.1 درصدی را برای افزایش 25 نقطه پایه‌ای نرخ بهره در نشست ژانویه 2027 فدرال رزرو قیمت‌گذاری کردند."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: معامله اسپرد فاکتوری META در برابر NVDA بر اساس ارقام امروز",
+     "t": [
+      "یک سبد دارایی فرضی با 100,000 USD سرمایه را در نظر بگیرید که تخصیص سرمایه هدف 10,000 USD برای هر بازو را در یک اسپرد فاکتوری خرید Meta و فروش Nvidia به کار می‌گیرد. در 11 دسامبر 2026، Meta در 687.34 USD بسته شد در حالی که Nvidia در 127.53 USD بسته شد، که اختلاف قیمت مطلقی برابر با 559.81 USD بین این دو دارایی ایجاد کرد.",
+      "تحلیل عملکرد تاریخی هفتگی نشان می‌دهد Meta معادل 9.85% سود داشته در حالی که Nvidia معادل 8.13% زیان کرده است. اعمال این درصدهای بازدهی بر تخصیص 10,000 USD هر بازو، سودی معادل 985.00 USD در بازوی خرید Meta و سودی معادل 813.00 USD در بازوی فروش Nvidia به دست می‌دهد.",
+      "ترکیب سودهای هر دو بازو، بازده کل اسپرد فاکتوری 1,798.00 USD را ایجاد می‌کند. این معامله در مقایسه با کل سرمایه 20,000 USD درگیر شده در هر دو بازوی این جفت، بازده خالص سرمایه‌ای معادل 8.99% به همراه دارد."
+     ]
+    },
+    {
+     "h": "چک‌لیست ریسک و اشتباهات رایج اجرایی در بازارهای با پراکندگی بالا",
+     "t": [
+      "معامله واگرایی مومنتوم سهام فردی شامل ریسک‌های عملیاتی و بازاری خاصی است. تغییر در پیش‌بینی‌های بنیادی درآمد یا نوسانات غیرمنتظره نقدینگی کلان اقتصادی می‌تواند اسپردهای عملکرد نسبی را به سرعت معکوس کند.",
+      "دارایی‌هایی که دچار افت قیمت می‌شوند، مانند کاهش هفتگی 14.97 درصدی Tesla، می‌توانند در طول بازیابی‌های بازار، سقوط‌های شدید مومنتوم را تجربه کنند."
+     ]
+    }
+   ],
+   "checklist": [
+    "مدل قیمت‌گذاری دارایی‌های سرمایه‌ای (CAPM) حساسیت یک دارایی به ریسک غیرقابل‌تنوع‌سازی را با استفاده از بتا اندازه‌گیری می‌کند.",
+    "بازدهی سرمایه‌گذاری مومنتوم در میان سهام با نوسان‌پذیری غیرسیستماتیک بالا، بیشتر است.",
+    "بازارهای پیش‌بینی Kalshi احتمالات ضمنی بازار را برای نشست‌های نرخ بهره فدرال رزرو فهرست می‌کنند.",
+    "استراتژی‌های مومنتوم پویا بر اساس پیش‌بینی میانگین و واریانس مومنتوم می‌توانند نسبت شارپ را در مقایسه با استراتژی‌های ایستا دو برابر کنند."
+   ],
+   "mistakes": [
+    "بازده دارایی‌ها به حساسیت نسبت به ریسک غیرقابل‌تنوع‌سازی بازار که با بتا نشان داده می‌شود، بستگی دارد.",
+    "استراتژی‌های مومنتوم با سطوح متفاوتی از نوسان‌پذیری غیرسیستماتیک در میان دارایی‌های تحت نگهداری مواجه هستند.",
+    "حفظ موقعیت‌های فروش ایستایی در طول بازیابی‌های شدید بازار، که باعث ایجاد سقوط‌های مومنتوم در بازوهای ضعیف‌تر می‌شود."
+   ],
+   "terms": [
+    [
+     "Cross-Sectional Momentum",
+     "استراتژی‌هایی که سهامی را که در گذشته عملکرد خوبی داشته‌اند خریداری کرده و سهامی را که عملکرد ضعیفی داشته‌اند به فروش می‌رسانند، در افق‌های نگهداری 3 تا 12 ماهه بازدهی مثبت معناداری ایجاد می‌کنند."
+    ],
+    [
+     "Beta",
+     "کمیتی در مدل قیمت‌گذاری دارایی‌های سرمایه‌ای که نشان‌دهنده حساسیت دارایی به ریسک غیرقابل‌تنوع‌سازی است."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مامەڵەکردن بە پچڕانی مۆمێنتۆمی بەراوردکاری (Cross-Sectional) لە کۆمپانیا گەورەکاندا",
+   "dek": "فێربە چۆن مامەڵە لەگەڵ لادانی فاکتەری بەراوردکاری و مۆمێنتۆمی پشکە سەربەخۆکان دەکەیت لە کاتی دابەزینی پێوەرە گشتییەکانی پشکدا، بە بەکارهێنانی بەڕێوەبردنی مەترسیی چەندێتی و دروستکردنی جووتە سەربەخۆکان لە ئاڕاستەی بازاڕ.",
+   "sections": [
+    {
+     "h": "زەمینە: پەڕشوبڵاویی بەرزی بەراوردکاری لە ڕژێمی دابەزینی پێوەرەکاندا",
+     "t": [
+      "پێوەرە گشتییەکانی پشک تووشی دابەزینی بەرچاو بوونەتەوە، بەجۆرێک S&P 500 لە هەفتەی ڕابردوودا بە ڕێژەی 3.16% دابەزیوە و لە 11ی دیسەمبەری 2026 لەسەر ئاستی 7066.17 داخرابوو، هەروەها Nasdaq 100 بە ڕێژەی 2.17% دابەزیوە بۆ 26312.85. بەڵام دابەزینی پێوەرە سەرەکییەکان پەڕشوبڵاویی ناوەکیی بەرچاو دەشارێتەوە، چونکە 19 پشک قازانجی لانی کەم 5%یان تۆمارکردووە لە هەمان سەردەمی هەفتانەدا.",
+      "پشکە تەکنەلۆژییە گەورە سەربەخۆکان بە توندی لە یەکتر جیا بوونەوە. Meta لە ماوەی هەفتەکەدا بە ڕێژەی 9.85% هەڵکشا و لەسەر 687.34 USD داپۆشرا، لە کاتێکدا Nvidia بە ڕێژەی 8.13% دابەزی بۆ 127.53 USD و Tesla بە ڕێژەی 14.97% دابەزی بۆ 349.17 USD. ئەم جیاوازییە لە ئەنجامدان لە نێوان Meta و Nvidia جیاوازییەکی فاکتەریی بە ڕێژەی 17.98 خاڵی سەدی لە ماوەی پێنج دانیشتنی مامەڵەکردندا دروستکرد.",
+      "دینامیکی ڕێکخستنەوەی تایبەت بە کەرتەکان بەشێک لەم جیاکارییە پێکدەهێنێت. لە 14ی دیسەمبەری 2026، Aadil Ebrahim، سەرۆکی پشکەکان لە Klay Group، ڕایگەیاند کە کەمکردنەوەی پێشبینی گەشەی داهاتی ساڵی 2027ی Nvidia لە 75%ەوە بۆ نێوان 55% و 60% دەکرێت یارمەتیدەر بێت لە ڕێکخستنەوەی چاوەڕوانییەکانی بازاڕ، و ئاماژەی بەوەدا کە پێوەری Philadelphia Semiconductor تێکڕا نزیکەی 37% لە خاڵی لووتکەی 22ی ژوئەنی خۆی خوارتر داخرابوو."
+     ]
+    },
+    {
+     "h": "میکانیزمەکە: مۆمێنتۆمی بەراوردکاری (Cross-Sectional) بەراورد بە مۆمێنتۆمی زنجیرەی کاتی (Time-Series)",
+     "t": [
+      "بۆ ڕێنماییکردنی لێکترازانی گەڕانەوەکان، مامەڵەکارانی پشک دەبێت مۆمێنتۆمی زنجیرەی کاتی لە مۆمێنتۆمی بەراوردکاری جیا بکەنەوە. مۆمێنتۆمی زنجیرەی کاتی ئامرازێکی دارایی بەراورد بە ئاڕاستەی مێژوویی نرخی خۆی دەپێوێت بۆ دەستنیشانکردنی بەردەوامیی ئاڕاستەکە لەگەڵ کاتدا. مۆمێنتۆمی بەراوردکاری (Cross-sectional) ڕیزبەندی سەرمایەکان دەکات بەراورد بە جیهانی هاوتەمەنەکانی لە خاڵێکی کاتیی جێگیردا، بۆ دەستنیشانکردنی لەپێشتربوونی ڕێژەیی سەربەخۆ لە ئاڕاستەی گشتیی بازاڕ.",
+      "لە چوارچێوەی مۆدێلی تسعێری سەرمایە (Capital Asset Pricing Model)، هەستیاریی سەرمایە بۆ مەترسیی جۆراوجۆرنەکراو بە بیتا (beta) دەنوێنرێت.",
+      "ستراتیژییەکانی مۆمێنتۆمی بەراوردکاری سوود لەم ژینگەیە وەردەگرن بە بەستنەوەی پۆزیشنی کڕین (long) لە سەرکەوتووە ڕێژەیییە پلە باڵاکاندا بەرامبەر پۆزیشنی فۆڕت (short) لە دۆڕاوە ڕێژەیییە پلە نزمەکاندا. ئەم پەرژینکردنە پێکهاتەییە کارێگەریی ئاڕاستەی پێوەری بنەڕەتی بێلایەن دەکاتەوە، و جیاوازیی ئەنجامدان لە نێوان پشکە لێکترازاوەکاندا جیا دەکاتەوە."
+     ]
+    },
+    {
+     "h": "توێژینەوەی ئەزموونی: لێکترازانی گەڕانەوەی فاکتەر و چڕبوونەوەی پیشەسازی",
+     "t": [
+      "بەڵگە ئەزموونییەکان دەریانهێناوە کە ئەو ستراتیژییانەی پشکە سەرکەوتووەکانی ڕابردوو هەڵدەبژێرن و فۆڕت (short) سەرکەوتوو نەبووەکانی ڕابردوو دەکەن، قازانجی ئەرێنیی بەهێزی ئاماری لە ماوەی ڕاگرتنی 3 تا 12 مانگدا بەدەستدەهێنن، کە ڕەقەمەکە لەلایەن مەترسیی سیستماتیک یان وەڵامدانەوەی دواکەوتووی فاکتەرەکانەوە ئاڕاستە نەکراوە، هەرچەندە بەشێک لە گەڕانەوە ناساییەکان لە ماوەی دوو ساڵی دواتردا گوزەر دەکەن.",
+      "توێژینەوەکانی دواتری تسعێری سەرمایە تیشکیان خستە سەر ڕۆڵی گرووپبەندیی کەرتەکان لە ئاڕاستەکردنی بەردەوامیی دیاردە نائاساییەکانی گەڕانەوەدا. پەڕەیەکی ئەزموونی لەسەر مۆمێنتۆمی پیشەسازی سەلماندی کە پێکهاتەکانی ئاستی پیشەسازی بەشێکی زۆر لە مۆمێنتۆمی پشکی سەربەخۆ پێکدەهێنن، و دەریخست کە کڕینی گرووپە پیشەسازییە سەرکەوتووەکان لە کاتێکدا فۆڕتکردنی دۆڕاوەکان زۆر قازانج بەخش دەردەکەوێت دوای کۆنتڕۆڵکردنی فاکتەرەکانی قەبارە و بەهای دەفتەری بەرامبەر بەهای بازاڕ.",
+      "بە فراوانکردنی شیکاریی فاکتەرەکان لە سەرانسەری پۆلە سەرمایەیییەکانی جیهاندا، توێژینەوەی ئەزموونی پاداشتی گەڕانەوەی بەهێزی مۆمێنتۆم و بەهای لە هەشت بازاڕی جۆراوجۆردا دەستنیشانکرد. دەرئەنجامەکان پشتڕاستیان کردەوە کە لە کاتێکدا ستراتیژییەکانی بەها و مۆمێنتۆم پەیوەندی پێچەوانەیان لەگەڵ یەکتردا هەیە، بەڵام هەردوو فاکتەرەکە بە هەستیاری دەمێننەوە بەرامبەر مەترسیی نەقدیینەی دابینکردنی دارایی جیهانی.",
+      "ئەدەبیاتی چەندێتی (Quantitative) هەروەها وردەکاریی مەترسییە پێکهاتەیییەکان و ئاستەنگەکانی جێبەجێکردن دەخاتە ڕوو. توێژینەوەیەک لەسەر داڕمانی مۆمێنتۆم دەریخست کە ستراتیژییەکانی مۆمێنتۆمی پەرژیننەکراو تووشی دابەزینی توند و دەگمەن دەبنەوە لە کاتی بوژانەوەی بازاڕ دوای دابەزینەکانی ترس و دڵەڕاوکێ، هەرچەندە دیاری کردنی قەبارەی پۆزیشنی دینامیکی لەسەر بنەمای گۆڕانی گەڕانەوە دەتوانێت ڕێژەی Sharpe دووبەرامبەر بکاتەوە. سەرەڕای ئەوەش، توێژینەوەیەک لەسەر سەربەخۆیی گۆڕانکاری (idiosyncratic volatility) دەریخست کە گەڕانەوەکانی مۆمێنتۆم زۆر چڕدەبنەوە لەو پشکانەی گۆڕانکاریی سەربەخۆیی بەرزیان هەیە چونکە لێکخشاندنی بازاڕ چالاکیی ئاربیپراژ (arbitrage) سنووردار دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی کرداری: دروستکردنی جووتە سەربەخۆکانی Long-Short لە کۆمپانیا گەورەکاندا",
+     "t": [
+      "جێبەجێکردنی مامەڵەی بەراوردکاریی long-short پێویستی بە هاوسەنگکردنی هەستیاریی بازاڕی هەردوو قاچەکە هەیە. مامەڵەکاران هەڵسەنگاندن بۆ گۆڕانکاریی مێژوویی نرخ و هاوکۆڵەکانی ڕێگریکردنی بنەڕەتی دەکەن بۆ دامەزراندنی ڕێژەی سەرمایەی بیتا-سەربەخۆ (beta-neutral) لە نێوان سەرکەوتووانی ڕێژەیی و دۆڕاوانی ڕێژەیی.",
+      "قەبارەی پۆزیشن دەبێت بگونجێندرێت بۆ جیاوازیی گۆڕانی سەربەخۆش. ئەو سەرمایانەی کە گۆڕانکاریی بەرزی تایبەت بە کۆمپانیایان هەیە، تەرخانکردنی سەرمایەی گشتی کەمتریان پێدەدرێت بۆ دڵنیابوونەوە لەوەی کە یەک قاچ زاڵ نادابێت بەسەر گۆڕانی گشتیی پۆرتفۆلیۆدا.",
+      "بازاڕەکانی پێشبینی Kalshi ئەگەری 75.1%یان بۆ بەرزکردنەوەی ڕێژەی سوود بە 25 خاڵی بنەڕەتی بۆ کۆبوونەوەی کانوونی دووەمی 2027ی Federal Reserve داناوە."
+     ]
+    },
+    {
+     "h": "نموونەی کارپێکراو: مامەڵەکردن بە جیاوازی فاکتەری META بەرامبەر NVDA لەسەر ئامارەکانی ئەمڕۆ",
+     "t": [
+      "پۆرتفۆلیۆیەکی گریمانەیی لەبەرچاو بگرە بە سەرمایەی $10,000 USD، کە تەرخانکردنی سەرمایەی ئامانجدار بە بڕی $10,000 USD بۆ هر قاچێک لە جیاوازی فاکتەری long Meta و short Nvidia بەکاردێنێت. لە 11ی دیسەمبەری 2026، پشکی Meta لەسەر 687.34 USD داپۆشرا لە کاتێکدا Nvidia لەسەر 127.53 USD داپۆشرا، کە جیاوازیی نرخی ڕەهای 559.81 USD لە نێوان هەردوو سەرمایەکەدا دامەزراند.",
+      "شیکردنەوەی ئەنجامدانی مێژوویی هەفتانە دەریخست کە Meta بە ڕێژەی 9.85% قازانجی کردووە لە کاتێکدا Nvidia بە ڕێژەی 8.13% لەدەستیداوە. جێبەجێکردنی ئەم ڕێژانەی گەڕانەوە لەسەر تەرخانکردنی $10,000 USDی قاچەکان قازانجی $985.00 USD لە قاچی long Meta و قازانجی $813.00 USD لە قاچی short Nvidia بەدەستدەهێنێت.",
+      "کۆکردنەوەی قازانجەکان لە نێوان هەردوو قاچەکەدا گەڕانەوەی جیاوازی فاکتەری گشتی بە بڕی $1,798.00 USD بەرهەمدێنێت. سەبارەت بە سەرمایەی گشتیی بەکارهێنراوی $20,000 USDی هەردوو قاچەکە، مامەڵەکە گەڕانەوەی پاکژ لەسەر سەرمایە بە ڕێژەی 8.99% بەدەستدەهێنێت."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی مەترسی و هەڵە باوەکانی جێبەجێکردن لە بازاڕە پڕ لە پەڕشوبڵاوییەکاندا",
+     "t": [
+      "مامەڵەکردن بە پچڕانی مۆمێنتۆمی پشکە سەربەخۆکان مەترسیی ڕاپەڕاندن و بازاڕی تایبەتی تێدایە. گۆڕانکاری لە ڕێنماییەکانی داهاتی بنەڕەتی یان گۆڕانکاریی نەبوژێنراوەی نەقدیینەی ماکرۆئابووری دەتوانن جیاوازیی ئەنجامدانی ڕێژەیی بە خێرایی پێچەوانە بکەنەوە.",
+      "ئەو سەرمایانەی تووشی فرۆشتنەوە دەبن، وەک دابەزینی هەفتانەی 14.97%ی Tesla، دەکرێت تووشی داڕمانی مۆمێنتۆم ببن لە کاتی بوژانەوەی بازاڕدا."
+     ]
+    }
+   ],
+   "checklist": [
+    "مۆدێلی تسعێری سەرمایە (Capital Asset Pricing Model) هەستیاریی سەرمایە بۆ مەترسیی جۆراوجۆرنەکراو بە بەکارهێنانی بیتا دەپێوێت.",
+    "گەڕانەوەکانی وەبەرهێنانی مۆمێنتۆم لە نێوان ئەو پشکانەی گۆڕانکاریی سەربەخۆیی بەرزیان هەیە بەرزترن.",
+    "بازاڕەکانی پێشبینی Kalshi ئەگەرەکانی ڕەنگدانەوەی بازاڕ بۆ کۆبوونەوەکانی ڕێژەی سوودی Federal Reserve لیست دەکەن.",
+    "ستراتیژییەکانی مۆمێنتۆمی دینامیکی لەسەر بنەمای پێشبینی تێکڕا و گۆڕانی مۆمێنتۆم دەتوانن ڕێژەی Sharpe دووبەرامبەر بکەنەوە بەرامبەر ستراتیژییە جێگیرەکان."
+   ],
+   "mistakes": [
+    "گەڕانەوەی سەرمایە بەستراوەتەوە بە هەستیاری بۆ مەترسیی بازاڕی جۆراوجۆرنەکراو، کە بە بیتا نوێنەرایەتی دەکرێت.",
+    "ستراتیژییەکانی مۆمێنتۆم ڕووبەڕووی ئاستی جیاوازی گۆڕانکاریی سەربەخۆیی دەبنەوە لە نێوان خاوەندارێتییەکاندا.",
+    "ڕاگرتنی پۆزیشنی فۆڕتی (short) جێگیر لە کاتی بوژانەوەی توندی بازاڕدا، کە دەبێتە هۆی داڕمانی مۆمێنتۆم لەسەر قاچە لاوازەکاندا."
+   ],
+   "terms": [
+    [
+     "مۆمێنتۆمی بەراوردکاری (Cross-Sectional Momentum)",
+     "ئەو ستراتیژییانەی ئەو پشکانە دەکڕن کە لە ڕابردوودا ئەنجامدانی باشیان هەبووە و ئەو پشکانە دەفڕۆشن کە ئەنجامدانی خراپیان هەبووە، قازانجی ئەرێنیی بەرچاو لە ماوەی ڕاگرتنی 3 تا 12 مانگدا بەدەستدەهێنن."
+    ],
+    [
+     "بیتا (Beta)",
+     "بڕێک لە مۆدێلی تسعێری سەرمایەدا (Capital Asset Pricing Model) کە نوێنەرایەتی هەستیاریی سەرمایەیەک دەکات بۆ مەترسیی جۆراوجۆرنەکراو."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7066.17 on 2026-12-11; change over 1 day: 0.28%; change over 1 week: -3.16%; change over 1 month: -7.26%; change over 1 year: 2.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T06:31:15+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 26312.85 on 2026-12-11; change over 1 day: 1.28%; change over 1 week: -2.17%; change over 1 month: -7.27%; change over 1 year: 2.08%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T06:31:15+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "19 stocks that were up at least 5% as the S&P 500 sank this week",
+   "url": "https://www.marketwatch.com/story/19-stocks-that-were-up-at-least-5-as-the-s-p-500-sank-this-week-db4f894e?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by MarketWatch on 2026-12-11T22:33: 19 stocks that were up at least 5% as the S&P 500 sank this week",
+   "checked": {
+    "at": "2026-12-14T06:31:16+00:00",
+    "status": 401
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 127.53 on 2026-12-11; change over 1 day: 1.56%; change over 1 week: -8.13%; change over 1 month: -26.59%; change over 1 year: -30.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T06:31:16+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Meta — Meta · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/META/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Meta (USD), source Meta · Yahoo Finance: daily close 687.34 on 2026-12-11; change over 1 day: 5.85%; change over 1 week: 9.85%; change over 1 month: 9.32%; change over 1 year: 5.72%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T06:31:16+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Tesla — Tesla · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/TSLA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Tesla (USD), source Tesla · Yahoo Finance: daily close 349.17 on 2026-12-11; change over 1 day: 0.37%; change over 1 week: -14.97%; change over 1 month: -10.66%; change over 1 year: -22.66%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T06:31:16+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia should do the chip sector a favor and cut its guidance, Klay’s Aadil Ebrahim says",
+   "url": "https://www.cnbc.com/2026/12/14/an-nvidia-guidance-cut-could-help-chip-stocks-find-a-floor-klay-group.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-14T05:46: Nvidia should do the chip sector a favor and cut its guidance, Klay’s Aadil Ebrahim says. The article's own text: Nvidia cutting its forecast for 2027 revenue growth from 75% to between 55% and 60% could reset investor expectations and help the chip stocks find a bottom. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Nvidia could help the Philadelphia Semiconductor Index find a bottom by cutting its revenue forecast, Aadil Ebrahim, head of equities at Klay Group, told CNBC. As the most prominent chipmaker, Nvidia could help reset expectations for the broader sector by lowering its forecast, he said. The SOX index, a barometer for chip stocks, closed Friday about 37% below its June 22 peak. Ebrahim said Monday morning on \"Squawk Box Asia\" that semiconductor earnings in 2027 \"look pretty good,\" but the outlook for 2028 was \"at risk at the moment.\" Ebrahim floated a scenario in which Nvidia cuts its forecast for calendar 2027 revenue growth from 75% to between 55% and 60% in the first quarter. He said the initial reaction would be \"outright negative,\" but argued that investors are already pricing in slower growth. He pointed to tighter U.S. export controls as one reason Nvidia should lower its outlook. Some sales to China routed through Southeast Asia will likely disappear and said rival chipmakers would likely…",
+   "checked": {
+    "at": "2026-12-14T06:31:16+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Klay Group’s Aadil Ebrahim says Nvidia should cut its revenue forecast",
+   "url": "https://cryptobriefing.com/klay-ebrahim-nvidia-cut-revenue-forecast/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-14T05:54: Klay Group’s Aadil Ebrahim says Nvidia should cut its revenue forecast. The article's own text: Klay Group's Aadil Ebrahim told CNBC Nvidia should cut its revenue forecast to help chip stocks, with the SOX about 37% off its June peak. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); Aadil Ebrahim, head of equities at Klay Group, thinks Nvidia should do something companies almost never volunteer to do: lower its own revenue forecast. In an interview with CNBC , he argued that a guidance cut could help chip stocks stop sliding. His reasoning is that Nvidia sets the tone for the sector. If the biggest name in chips resets expectations, the rest of the group could reset with it. Chip stocks have fallen hard. The Philadelphia Semiconductor Index, known as the SOX and widely watched as a gauge of the sector, finished Friday roughly 37% below the peak it hit on June 22. Ebrahim wants Nvidia to trim its…",
+   "checked": {
+    "at": "2026-12-14T06:31:17+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Capital asset pricing model",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Capital_asset_pricing_model",
+   "date": "2026-11-26",
+   "excerpt": "In finance, the capital asset pricing model (CAPM) is a model used to determine a theoretically appropriate required rate of return of an asset, to make decisions about adding assets to a well-diversified portfolio. The model takes into account the asset's sensitivity to non-diversifiable risk, often represented by the quantity beta (β) in the financial industry, as well as the expected return of the market and the expected return of a theoretical risk-free asset.",
+   "checked": {
+    "at": "2026-12-14T06:31:17+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency",
+   "url": "https://doi.org/10.1111/j.1540-6261.1993.tb04702.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Narasimhan Jegadeesh",
+    "Sheridan D. Titman"
+   ],
+   "date": "1993",
+   "cited_by": 14132,
+   "excerpt": "This paper documents that strategies which buy stocks that have performed well in the past and sell stocks that have performed poorly in the past generate significant positive returns over 3-to 12-month holding periods. We find that the profitability of these strategies are not due to their systematic risk or to delayed stock price reactions to common factors. However, part of the abnormal returns generated in the first year after portfolio formation dissipates in the following two years. A similar pattern of returns around the earnings announcements of past winners and losers is also documented.",
+   "checked": {
+    "at": "2026-12-14T06:31:17+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Do Industries Explain Momentum?",
+   "url": "https://doi.org/10.1111/0022-1082.00146",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Tobias J. Moskowitz",
+    "Mark S. Grinblatt"
+   ],
+   "date": "1999",
+   "cited_by": 2065,
+   "excerpt": "This paper documents a strong and prevalent momentum effect in industry components of stock returns which accounts for much of the individual stock momentum anomaly. Specifically, momentum investment strategies, which buy past winning stocks and sell past losing stocks, are significantly less profitable once we control for industry momentum. By contrast, industry momentum investment strategies, which buy stocks from past winning industries and sell stocks from past losing industries, appear highly profitable, even after controlling for size, book‐to‐market equity, individual stock momentum, the cross‐sectional dispersion in mean returns, and potential microstructure influences.",
+   "checked": {
+    "at": "2026-12-14T06:31:17+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Value and Momentum Everywhere",
+   "url": "https://doi.org/10.1111/jofi.12021",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Clifford S. Asness",
+    "Tobias J. Moskowitz",
+    "Lasse Heje Pedersen"
+   ],
+   "date": "2013",
+   "cited_by": 2988,
+   "excerpt": "We find consistent value and momentum return premia across eight diverse markets and asset classes, and a strong common factor structure among their returns. Value and momentum returns correlate more strongly across asset classes than passive exposures to the asset classes, but value and momentum are negatively correlated with each other, both within and across asset classes. Our results indicate the presence of common global risks that we characterize with a three‐factor model. Global funding liquidity risk is a partial source of these patterns, which are identifiable only when examining value and momentum jointly across markets. Our findings present a challenge to existing behavioral, institutional, and rational asset pricing theories that largely focus on U.S. equities.",
+   "checked": {
+    "at": "2026-12-14T06:31:17+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Momentum crashes",
+   "url": "https://doi.org/10.1016/j.jfineco.2015.12.002",
+   "publisher": "Journal of Financial Economics",
+   "authors": [
+    "Kent Daniel",
+    "Tobias J. Moskowitz"
+   ],
+   "date": "2016",
+   "cited_by": 1244,
+   "excerpt": "Despite their strong positive average returns across numerous asset classes, momentum strategies can experience infrequent and persistent strings of negative returns. These momentum crashes are partly forecastable. They occur in panic states, following market declines and when market volatility is high, and are contemporaneous with market rebounds. The low ex ante expected returns in panic states are consistent with a conditionally high premium attached to the option like payoffs of past losers. An implementable dynamic momentum strategy based on forecasts of momentum’s mean and variance approximately doubles the alpha and Sharpe ratio of a static momentum strategy and is not explained by other factors. These results are robust across multiple time periods, international equity markets, and other asset classes.",
+   "checked": {
+    "at": "2026-12-14T06:31:17+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Price Momentum and Idiosyncratic Volatility",
+   "url": "https://doi.org/10.1111/j.1540-6288.2008.00190.x",
+   "publisher": "Financial Review",
+   "authors": [
+    "Matteo P. Arena",
+    "K. Stephen Haggard",
+    "Xuemin Sterling Yan"
+   ],
+   "date": "2008",
+   "cited_by": 169,
+   "excerpt": "We find that returns to momentum investing are higher among high idiosyncratic volatility (IVol) stocks, especially high IVol losers. Higher IVol stocks also experience quicker and larger reversals. The findings are consistent with momentum profits being attributable to underreaction to firm‐specific information and with IVol limiting arbitrage of the momentum effect. We also find a positive time‐series relation between momentum returns and aggregate IVol. Given the long‐term rise in IVol, this result helps explain the persistence of momentum profits since Jegadeesh and Titman's (1993) study.",
+   "checked": {
+    "at": "2026-12-14T06:31:18+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-14",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 75.1, \"hold\": 22.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 53.6, \"hold\": 38.2, \"cut 25bp\": 4.3}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-14T06:31:16+00:00",
+    "status": 429
+   },
+   "n": 15
+  }
+ ],
+ "words": 876,
+ "read_min": 4,
+ "check": {
+  "supported": 12,
+  "partial": 15,
+  "unsupported": 3,
+  "unchecked": 0,
+  "numbers": 0
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
