@@ -14,7 +14,7 @@
   var st = { list: 'wait', srv: 'wait' };   /* list: wait · ok · fail, what the dialog says while the list is away; srv: Omid's own server's list */
   /* the markets Omid's server can work out (the same rule as the server's own): any coin an exchange lists, Iran's market,
      forex. Since Dec 14 the server runs any of them the moment someone opens it, not only the ones on its list */
-  var SYMOK = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1|_IRT)?|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6})$/, NOTE = {};
+  var SYMOK = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1|_IRT|_PERP)?|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6})$/, NOTE = {};
   /* how often an open chart asks again: a 1-minute chart every 20 seconds, longer ones every minute */
   var TFU = { m: 60, h: 3600, d: 86400, w: 604800, M: 2592000 };
   function ttl(tf) { var m = /^(\d+)(m|h|d|w|M)$/.exec(tf || ''), sec = m ? +m[1] * TFU[m[2]] : 3600; return Math.max(15e3, Math.min(TTL, sec * 1000 / 3)); }
@@ -60,8 +60,9 @@
     SYMS = syms; ORDER.length = 0; Array.prototype.push.apply(ORDER, order); st.list = 'ok';
     return true;
   }
-  /* a futures market the server does not run itself (BTC_PERP, a quarterly without its own run) reads its coin's spot results: same candle times, prices a hair apart */
-  function src(s) { if (SYMS[s] === 1) return s; var m = /^([A-Z0-9]{1,12})_(PERP|F1)$/.exec(s || ''); return m && (SYMS[m[1]] === 1 || IND === SRV) ? m[1] : s; }
+  /* a futures market whose coin the server already runs (BTC_PERP, a quarterly) reads its coin's spot results: same candle times,
+     prices a hair apart. Since Dec 14 the server runs a perpetual of its own (gold XAU_PERP, silver, oil, shares): those keep their name */
+  function src(s) { if (SYMS[s] === 1) return s; var m = /^([A-Z0-9]{1,12})_(PERP|F1)$/.exec(s || ''); if (!m) return s; if (SYMS[m[1]] === 1) return m[1]; return IND === SRV && m[2] === 'F1' ? m[1] : s; }
   function avail(id, s, tf) { var m = META[id]; return !!m && m.tfs.indexOf(tf) >= 0 && (SYMS[src(s)] === 1 || (IND === SRV && SYMOK.test(src(s)))); }
 
   /* only what the chart needs, every number and colour checked again here */

@@ -3,7 +3,9 @@
      past    the site's own store (data/ohlc/<BASE>_PERP, scripts/ohlc_store.py: Binance's public archive) for the
              contracts kept there, on 1h, 4h, 1d and 1w, back to each contract's first day
      recent  Binance futures' public klines, from the last stored candle to now, asked again every few seconds
-   Binance futures does not answer on every network. Where it does not, a stored contract still shows its stored
+   Binance futures does not answer on every network (from Iran usually not at all). Where it does not, the same
+   contract's public candles come from Bybit's USDT perpetuals, then OKX's USDT swaps (OKX lists 1000PEPE as PEPE:
+   its prices are scaled to the contract's own unit). Only where none answers does a stored contract show its stored
    history (marked as the site's snapshot, with its time) and the others say that the source cannot be reached.
    Nothing is computed or filled in. No order is ever sent: these are public price candles only. */
 (function () {
@@ -49,10 +51,74 @@
   /* ---------------------------------------------------------------- Binance futures' public candles */
   function row(k) { var b = { t: Math.floor(k[0] / 1000), o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] }; if (k[9] != null && isFinite(+k[9])) b.tb = +k[9]; return b; }
   function ok(b) { return b && b.t > 0 && b.o > 0 && b.c > 0 && b.h >= Math.max(b.o, b.c) && b.l > 0 && b.l <= Math.min(b.o, b.c) && isFinite(b.h) && b.v >= 0; }
+  /* the other sources for the same contract, used only when Binance futures does not answer on this network */
+  var BYIV = { '1m': '1', '3m': '3', '5m': '5', '15m': '15', '30m': '30', '1h': '60', '2h': '120', '4h': '240', '6h': '360', '12h': '720', '1d': 'D', '1w': 'W', '1M': 'M' };
+  var OKIV = { '1m': '1m', '3m': '3m', '5m': '5m', '15m': '15m', '30m': '30m', '1h': '1H', '2h': '2H', '4h': '4H', '6h': '6Hutc', '12h': '12Hutc', '1d': '1Dutc', '3d': '3Dutc', '1w': '1Wutc', '1M': '1Mutc' };
+  /* pages back from the end (or now) until the start or the limit is reached; a continuation (start, no end) that cannot
+     reach its start throws 'gap', so the chart shows the latest candles instead of a hole */
+  function back(page, size, iv, limit, start, end) {
+    var sec = IV[iv], rows = [], to = end || 0, n = 0, want = Math.max(1, limit | 0 || 1000), sz = start ? size : Math.min(size, want);
+    function step() {
+      return page(to, sz).then(function (r) {
+        r = r.filter(ok); if (!r.length) return done(true);
+        rows = merge(r, rows); n++;
+        var first = rows[0].t;
+        if ((start && first * 1000 <= start) || (!start && rows.length >= want) || r.length < sz || n >= (start && !end ? 3 : 8)) return done(r.length < sz);
+        to = first * 1000 - 1; return step();
+      });
+    }
+    function done(ended) {
+      if (start) {
+        var from = Math.floor(start / 1000);
+        if (!end && rows.length && rows[0].t > from + sec && !ended) throw new Error('gap');
+        rows = rows.filter(function (b) { return b.t >= from; });
+        return rows.slice(0, want);
+      }
+      return rows.slice(-want);
+    }
+    return step();
+  }
+  function byKl(base, iv, limit, start, end) {
+    if (!BYIV[iv]) return Promise.reject(new Error('tf'));
+    return P.ifUp('bybit', function () {
+      return back(function (to, size) {
+        var u = 'https://api.bybit.com/v5/market/kline?category=linear&symbol=' + base + 'USDT&interval=' + BYIV[iv] + '&limit=' + size + (to ? '&end=' + to : '');
+        return P.getJSON(u, 9000).then(function (j) {
+          if (!j || j.retCode !== 0 || !j.result || !Array.isArray(j.result.list)) throw new Error('bybit');
+          return j.result.list.slice().reverse().map(function (k) { return { t: Math.floor(k[0] / 1000), o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] }; });
+        });
+      }, 1000, iv, limit, start, end);
+    });
+  }
+  function okKl(base, iv, limit, start, end) {
+    if (!OKIV[iv]) return Promise.reject(new Error('tf'));
+    var m = /^1000000/.test(base) ? 1e6 : /^1000/.test(base) ? 1e3 : 1, coin = coinOf(base);   /* 1000PEPE = 1000 × PEPE */
+    return P.ifUp('okx', function () {
+      return back(function (to, size) {
+        var u = 'https://www.okx.com/api/v5/market/' + (to ? 'history-candles' : 'candles') + '?instId=' + coin + '-USDT-SWAP&bar=' + OKIV[iv] + '&limit=' + size + (to ? '&after=' + to : '');
+        return P.getJSON(u, 9000).then(function (j) {
+          if (!j || j.code !== '0' || !Array.isArray(j.data)) throw new Error('okx');
+          return j.data.slice().reverse().map(function (k) { return { t: Math.floor(k[0] / 1000), o: k[1] * m, h: k[2] * m, l: k[3] * m, c: k[4] * m, v: k[6] / m }; });
+        });
+      }, 300, iv, limit, start, end);
+    });
+  }
+  function tag(src) { return function (r) { r.src = src; return r; }; }
+  var ALT = null;   /* the source that answered last time Binance did not, tried first next time */
   function kl(base, iv, limit, start, end) {
     if (!/^[A-Z0-9]{1,12}$/.test(base) || !IV[iv]) return Promise.reject(new Error('sym'));
     var u = FAPI + 'klines?symbol=' + base + 'USDT&interval=' + iv + '&limit=' + Math.max(1, Math.min(1500, limit | 0 || 1000)) + (start ? '&startTime=' + Math.round(start) : '') + (end ? '&endTime=' + Math.round(end) : '');
-    return P.ifUp(HOST, function () { return P.getJSON(u, 12000); }).then(function (a) { if (!Array.isArray(a)) throw new Error('bad'); return a.map(row).filter(ok); });
+    return P.ifUp(HOST, function () { return P.getJSON(u, 12000); }).then(function (a) { if (!Array.isArray(a)) throw new Error('bad'); return tag(HOST)(a.map(row).filter(ok)); }, function (e) {
+      if (!/unreachable/.test(String(e && e.message)) || TRAD[base]) throw e;
+      var alts = ALT === 'okx' ? ['okx', 'bybit'] : ['bybit', 'okx'];
+      function go(i, last) {
+        if (i >= alts.length) throw last && last.message === 'gap' ? last : e;
+        var f = alts[i] === 'bybit' ? byKl : okKl;
+        return f(base, iv, limit, start, end).then(function (r) { if (!r.length && !end) throw new Error('empty'); ALT = alts[i]; return tag(alts[i])(r); },
+          function (x) { if (x && x.message === 'gap') throw x; return go(i + 1, x); });
+      }
+      return go(0, null);
+    });
   }
   function merge(into, rows) {
     if (!rows.length) return into;
@@ -95,7 +161,7 @@
         return kl(self.I.base, iv, 1500, (r[r.length - 1].t + sec) * 1000).then(function (r2) { if (r2.length >= 1500) throw new Error('gap'); return r.concat(r2); });
       }).then(function (rows) {
         if (self.dead) return;
-        self.base = merge(self.base, rows); self.src = HOST; self.at = Date.now(); self.rebuild(); self.tell('reset'); self.poll();
+        self.base = merge(self.base, rows); self.src = rows.src || HOST; self.at = Date.now(); self.rebuild(); self.tell('reset'); self.poll();
       }, function (e) {
         if (self.dead) return;
         if (e && e.message === 'gap') { self.stored = false; return self.live(); }
@@ -108,7 +174,7 @@
     var self = this, tf = this.tf;
     return kl(this.I.base, tf.base, 1500).then(function (rows) {
       if (self.dead) return; if (!rows.length) throw new Error('empty');
-      self.base = rows; self.src = HOST; self.err = null; self.full = rows.length < 1400; self.at = Date.now(); self.rebuild(); self.tell('reset'); self.poll();
+      self.base = rows; self.src = rows.src || HOST; self.err = null; self.full = rows.length < (rows.src && rows.src !== HOST ? 900 : 1400); self.at = Date.now(); self.rebuild(); self.tell('reset'); self.poll();
     }).catch(function (e) { if (!self.dead) self.fail(/unreachable/.test(String(e && e.message)) ? 'exdown' : 'nodata'); });
   };
   Feed.prototype.tick = function (b) {
@@ -144,7 +210,7 @@
     this.busy = true;
     var before = this.bars.length, first = this.base[0].t;
     var p = this.stored ? P.storeRows(this.sym, tf.base, tf.ratio === 1 ? 1000 : Math.min(3000, 300 * tf.ratio), first).then(function (S) { return { rows: S.rows, done: S.done || !S.rows.length }; })
-      : kl(this.I.base, tf.base, 1500, null, first * 1000 - 1).then(function (r) { r = r.filter(function (b) { return b.t < first; }); return { rows: r, done: r.length < 1400 }; });
+      : kl(this.I.base, tf.base, 1500, null, first * 1000 - 1).then(function (r) { var d = r.src && r.src !== HOST ? 200 : 1400; r = r.filter(function (b) { return b.t < first; }); return { rows: r, done: r.length < d }; });
     return p.then(function (R) {
       self.busy = false; if (self.dead) return false;
       if (R.done) self.full = true;
