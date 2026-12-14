@@ -30,7 +30,19 @@ import academy_ku as KU  # noqa: E402
 e = BP.e
 SITE = BP.SITE
 OUT = os.path.join(BP.ROOT, "academy")
-VER = "1"
+def _ver():
+    """version tag for the academy's own css and js: a short hash of the files, so a browser that kept an older copy
+    loads the new one after every change (a fixed tag kept old scripts in browsers after the faculty 12 change)"""
+    import hashlib
+    h = hashlib.sha1()
+    for n in ("academy.css", "academy.js", "academy-lab.js"):
+        fp = os.path.join(BP.ROOT, "assets", n)
+        if os.path.exists(fp):
+            h.update(open(fp, "rb").read())
+    return h.hexdigest()[:8]
+
+
+VER = _ver()
 GLOW = {"f13"}          # دانشکده‌هایی که در فهرست و در سربرگ، حاشیهٔ نور چرخان می‌گیرند (کلاس ekg)
 N_FAC = len(AD.FACULTIES)          # شمار دانشکده‌ها — از academy_data خوانده می‌شود، نه دستی
 N_LAB = len(LAB.NAV)                # شمار ابزارهای آزمایشگاه — از academy_lab.NAV
