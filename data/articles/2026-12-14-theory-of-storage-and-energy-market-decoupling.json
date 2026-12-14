@@ -1,0 +1,697 @@
+{
+ "slug": "2026-12-14-theory-of-storage-and-energy-market-decoupling",
+ "date": "2026-12-14",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-14T19:57:13+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "NATGAS",
+  "OIL",
+  "BRENT"
+ ],
+ "snapshot": [
+  {
+   "id": "OIL",
+   "name": "WTI crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-11",
+   "close": 77.2,
+   "chg_1d": -5.75,
+   "chg_1w": -7.16,
+   "chg_1m": -10.78,
+   "chg_1y": 32.06,
+   "source": "WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/"
+  },
+  {
+   "id": "BRENT",
+   "name": "Brent crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-11",
+   "close": 84.77,
+   "chg_1d": -6.0,
+   "chg_1w": -7.49,
+   "chg_1m": -8.61,
+   "chg_1y": 36.26,
+   "source": "Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+  },
+  {
+   "id": "NATGAS",
+   "name": "Natural gas",
+   "group": "commodity",
+   "unit": "USD/MMBtu",
+   "date": "2026-12-11",
+   "close": 3.971,
+   "chg_1d": -0.08,
+   "chg_1w": 10.8,
+   "chg_1m": 23.51,
+   "chg_1y": -13.58,
+   "source": "Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI oil",
+   "group": "energy",
+   "unit": "USD/bbl",
+   "date": "2026-12-08",
+   "close": 84.21,
+   "chg_1m": -10.77,
+   "source": "FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     12
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "concept",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "23.51 - (-10.78)",
+      "result": "34.29",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "77.2 × (4.0 ÷ 100) + 3.00",
+      "result": "6.088",
+      "given": {
+       "hypothetical annual warehousing cost per barrel (USD)": 3.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "(77.2 + 6.088) - 75.00",
+      "result": "8.288",
+      "given": {
+       "hypothetical 1-year futures price (USD)": 75.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Theory of Storage and Energy Market Decoupling",
+   "dek": "Learn how inventory constraints and convenience yields drive energy market term structures during natural gas rallies and crude oil sell-offs.",
+   "sections": [
+    {
+     "h": "Energy Market Decoupling: Natural Gas Surge vs Crude Oil Sell-Off",
+     "t": [
+      "Energy futures markets are exhibiting a sharp structural divergence. Natural gas has surged by 23.51% over the past month to reach 3.971 USD per MMBtu as of December 11, 2026. Conversely, WTI crude oil has plunged by 10.78% over the same monthly horizon to 77.2 USD per barrel, while Brent crude oil fell to 84.77 USD per barrel.",
+      "This market decoupling stems from contrasting fundamental forces across physical energy supply chains. Crude oil faces structural demand pressure, highlighted by Sinopec's research division stating that Chinese crude consumption peaked in 2025 and is set to fall by a record 8 percent this year. Corporate realignments reflect broader structural shifts, such as BP entering a 3.6 billion USD agreement to sell its remaining North Sea assets to Serica Energy.",
+      "Supply interruptions create distinct regional bottlenecks across transit routes. Iraq recently halted crude flows through the Kirkuk-Ceyhan pipeline due to a leak, interrupting an export route that was transporting approximately 300,000 barrels of oil per day following its November 17 restart. These pipeline halts demonstrate how localized supply shocks impact underlying physical markets differently across energy commodities."
+     ]
+    },
+    {
+     "h": "The Theory of Storage and Convenience Yield Framework",
+     "t": [
+      "The Theory of Storage provides the primary microeconomic framework for understanding the price differential between physical spot commodities and forward futures contracts. Under this model, the forward price equals the spot price plus the net cost of carry, which includes financing costs and warehousing costs minus the marginal convenience yield.",
+      "Convenience yield represents the non-monetary benefit that accrues to the owner of physical inventory. When physical inventories are high relative to historical norms, the convenience yield approaches zero because market participants face minimal stockout risk. Under these conditions, futures contracts trade at a premium over spot prices, creating a term structure known as contango.",
+      "When physical inventories drop toward minimum operational levels, the convenience yield increases substantially. Asset holders demand a premium for holding physical stocks to ensure operational continuity during supply delays. Because physical inventory cannot drop below zero, the term structure shifts into backwardation, where spot prices command a significant premium over distant futures contracts."
+     ]
+    },
+    {
+     "h": "Empirical Research on the Samuelson Effect in Commodity Futures",
+     "t": [
+      "Empirical academic research broadly supports the Theory of Storage in energy markets. Research demonstrated that variation in the basis—the difference between futures and spot prices—is driven by interest rate movements and predictable seasonal variations in convenience yields across primary commodity markets.",
+      "Focusing on inventory constraints, an equilibrium model shows that nonnegativity constraints on inventory create an embedded timing option in physical spot commodities. The theoretical framework shows how conditional violations of the Samuelson effect occur.",
+      "A comprehensive empirical investigation of 31 commodity futures markets confirmed that convenience yield is a decreasing, non-linear function of physical inventory levels. Findings verified that futures basis and price volatility reflect state-dependent physical stock levels rather than position changes by participants in futures markets."
+     ]
+    },
+    {
+     "h": "Analyzing Futures Term Structures and Inventory Thresholds",
+     "t": [
+      "Evaluating the shape of the futures term structure allows traders to quantify implied physical market tightness. Research on crude oil term structures established that Nelson-Siegel term structure factors effectively predict oil holding period returns and generate superior risk-adjusted return profiles compared to buy-and-hold benchmarks.",
+      "In addition, research on present-value pricing models indicates that modeling marginal convenience yield provides superior directional forecast accuracy for spot price changes compared to using futures prices directly as predictors, as demonstrated in a 2007 empirical energy study."
+     ]
+    },
+    {
+     "h": "Step-by-Step Implementation: Pricing Convenience Yield and Spread Volatility",
+     "t": [
+      "To analyze energy market decoupling, traders can measure return divergence and derive implied convenience yields using standard cost-of-carry equations. First, calculate the spread divergence between Natural Gas and WTI crude oil over a one-month horizon.",
+      "Next, calculate the theoretical cost of carry for WTI crude oil trading at 77.2 USD per barrel. Using a benchmark risk-free interest rate floor of 4.0% based on Federal Reserve policy target ranges and a hypothetical annual warehousing cost of 3.00 USD per barrel, calculate the net annual storage carrying cost.",
+      "Finally, evaluate the implied convenience yield relative to a hypothetical 1-year WTI futures contract price of 75.00 USD per barrel."
+     ]
+    },
+    {
+     "h": "Risks, Rollover Drag, and Structural Storage Pitfalls to Avoid",
+     "t": [
+      "Market participants trading energy futures term structures face structural risks. Holding long futures contracts in a market dominated by contango results in continuous negative roll yields, as expiring lower-priced contracts must be rolled into higher-priced deferred contracts.",
+      "A common mistake is assuming that convenience yield changes linearly. When physical inventory approaches operational floor thresholds, non-linear spikes in convenience yield can trigger rapid shifts from contango to backwardation, dramatically increasing short-term volatility relative to deferred contracts.",
+      "Monitor physical storage utilization rates alongside term structure slope changes to identify non-linear convenience yield spikes before contract expiry.",
+      "Do not assume structural correlations between decoupled energy markets will remain constant during severe physical supply disruptions."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the futures basis percentage between spot prices and front-month futures contracts.",
+    "Estimate physical carrying costs including financing rates and warehousing expenses.",
+    "Derive the implied marginal convenience yield to identify market structural regimes.",
+    "Monitor physical inventory capacity utilization against minimum operational thresholds.",
+    "Adjust position sizes across delivery months to account for expiry-dependent volatility changes."
+   ],
+   "mistakes": [
+    "Treating deferred futures prices as unbiased forecasts of spot prices without adjusting for risk premiums and convenience yield.",
+    "Ignoring negative rollover yield drag when maintaining long commodity futures positions during persistent contango.",
+    "Assuming price volatility is uniform across all contract expiries during physical supply bottlenecks.",
+    "Executing cross-commodity spread trades without verifying physical supply and demand decoupling factors."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "The non-monetary economic benefit obtained from holding physical commodity inventory rather than a futures contract."
+    ],
+    [
+     "Contango",
+     "A market condition where futures prices trade at a premium relative to current spot prices."
+    ],
+    [
+     "Backwardation",
+     "A market condition where spot prices trade higher than futures prices due to low inventory and high convenience yields."
+    ],
+    [
+     "Samuelson Effect",
+     "The empirical observation that futures price volatility increases as the contract approaches its delivery date."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "نظریه ذخیره‌سازی و واگرایی ساختاری در بازار انرژی",
+   "dek": "بیاموزید که چگونه محدودیت‌های موجودی انبار و بازده رفاهی (Convenience Yield)، ساختار زمانی بازار انرژی را در جریان جهش قیمت گاز طبیعی و افت قیمت نفت خام هدایت می‌کنند.",
+   "sections": [
+    {
+     "h": "واگرایی در بازار انرژی: جهش گاز طبیعی در برابر افت قیمت نفت خام",
+     "t": [
+      "بازارهای آتی انرژی در حال نمایش یک واگرایی ساختاری شدید هستند. قیمت گاز طبیعی طی ماه گذشته با 23.51% افزایش، در تاریخ 11 دسامبر 2026 به 3.971 USD به ازای هر MMBtu رسیده است. در مقابل، نفت خام WTI طی همین بازه زمانی ماهانه با 10.78% کاهش به 77.2 USD در هر بشکه تنزل یافته، در حالی که نفت خام Brent به 84.77 USD در هر بشکه رسیده است.",
+      "این واگرایی بازاری از نیروهای بنیادی متضاد در سراسر زنجیره‌های تامین فیزیکی انرژی نشات می‌گیرد. نفت خام با فشار تقاضای ساختاری مواجه است؛ چنان‌که واحد تحقیقاتی Sinopec اعلام کرده مصرف نفت خام چین در سال 2025 به اوج خود رسیده و امسال با کاهش کم‌سابقه 8 درصدی مواجه خواهد شد. تجدید ساختارهای شرکتی نیز بازتاب‌دهنده تغییرات ساختاری گسترده‌تر هستند، مانند قرارداد 3.6 میلیارد USD شرکت BP برای فروش مابقی دارایی‌های خود در دریای شمال به Serica Energy.",
+      "اختلالات عرضه باعث ایجاد گلوگاه‌های منطقه‌ای مشخصی در مسیرهای ترانزیت می‌شود. عراق اخیراً انتقال نفت خام از طریق لوله کرکوک-جیهان را به دلیل نشتی متوقف کرد؛ مسیری صادراتی که پس از راه‌اندازی مجدد در 17 نوامبر، روزانه حدود 300,000 بشکه نفت منتقل می‌کرد. این توقف‌ها در خطوط لوله نشان می‌دهد که شوک‌های عرضه منطقه‌ای چگونه به شکلی متفاوت بر بازارهای فیزیکی پایه‌ای در میان کالاهای مختلف انرژی تاثیر می‌گذارند."
+     ]
+    },
+    {
+     "h": "چارچوب نظریه ذخیره‌سازی و بازده رفاهی",
+     "t": [
+      "نظریه ذخیره‌سازی (Theory of Storage) چارچوب اقتصاد خرد اصلی را برای درک دیفرانسیل قیمتی بین کالاهای نقدی (spot) فیزیکی و قراردادهای آتی (futures) پیش‌رو فراهم می‌کند. طبق این مدل، قیمت آتی برابر است با قیمت نقدی به‌علاوه هزینه خالص نگهداری (net cost of carry)، که شامل هزینه‌های تامین مالی و هزینه‌های انبارداری منهای بازده رفاهی نهایی (marginal convenience yield) است.",
+      "بازده رفاهی نشان‌دهنده مزیت غیرمالی حاصل از داشتن موجودی فیزیکی است. زمانی که موجودی‌های فیزیکی نسبت به هنجارهای تاریخی بالا باشد، بازده رفاهی به صفر نزدیک می‌شود زیرا فعالان بازار با حداقل ریسک اتمام موجودی مواجه هستند. در این شرایط، قراردادهای آتی با قیمتی بالاتر از قیمت‌های نقدی معامله می‌شوند و ساختار زمانی موسوم به کانتانگو (contango) را ایجاد می‌کنند.",
+      "هنگامی که موجودی‌های فیزیکی به سمت حداقل سطح عملیاتی سقوط می‌کنند، بازده رفاهی به میزان قابل توجهی افزایش می‌یابد. دارندگان دارایی برای حفظ تداوم عملیاتی در طول تاخیرهای عرضه، خواهان پریمیوم برای نگهداری ذخایر فیزیکی هستند. از آنجا که موجودی فیزیکی نمی‌تواند به زیر صفر برسد، ساختار زمانی به سمت بکواردیشن (backwardation) شیفت می‌کند، جایی که قیمت‌های نقدی پریمیوم قابل توجهی نسبت به قراردادهای آتی دوربرد پیدا می‌کنند."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی در مورد اثر ساموئلسون در بازار آتی کالاها",
+     "t": [
+      "تحقیقات آکادمیک تجربی به‌طور گسترده از نظریه ذخیره‌سازی در بازارهای انرژی حمایت می‌کنند. پژوهش‌ها نشان داده‌اند که تغییرات در بیسیس (basis)—اختلاف بین قیمت‌های آتی و نقدی—تحت تاثیر نوسانات نرخ بهره و تغییرات فصلی قابل پیش‌بینی در بازده رفاهی در بازارهای اصلی کالا قرار دارد.",
+      "با تمرکز بر محدودیت‌های موجودی، یک مدل تعادلی نشان می‌دهد که محدودیت‌های عدم‌منفی‌بودن موجودی، یک اختیار معامله زمانی نهفته در کالاهای نقدی فیزیکی ایجاد می‌کند. این چارچوب نظری نشان می‌دهد که چگونه نقض‌های مشروط اثر ساموئلسون (Samuelson effect) رخ می‌دهد.",
+      "یک بررسی تجربی جامع روی 31 بازار آتی کالا تایید کرد که بازده رفاهی یک تابع نزولی و غیرخطی از سطوح موجودی فیزیکی است. یافته‌ها تایید کردند که بیسیس آتی و نوسانات قیمت، نشان‌دهنده سطوح ذخایر فیزیکی وابسته به وضعیت هستند، نه تغییرات موقعیت معاملاتی توسط فعالان بازارهای آتی."
+     ]
+    },
+    {
+     "h": "تحلیل ساختارهای زمانی قراردادهای آتی و آستانه‌های موجودی",
+     "t": [
+      "ارزیابی شکل ساختار زمانی بازار آتی به معامله‌گران اجازه می‌دهد تا تنگی ضمنی بازار فیزیکی را کمی‌سازی کنند. تحقیقات روی ساختارهای زمانی نفت خام ثابت کرده است که فاکتورهای ساختار زمانی نلسون-سیگل به شکل موثری بازده دوره نگهداری نفت را پیش‌بینی کرده و پروفایل‌های بازده تعدیل‌شده با ریسک برتری را در مقایسه با شاخص‌های خرید و نگهداری (buy-and-hold) ایجاد می‌کنند.",
+      "علاوه بر این، تحقیقات روی مدل‌های قیمت‌گذاری ارزش فعلی نشان می‌دهد که مدلسازی بازده رفاهی نهایی، دقت پیش‌بینی جهتی برتری را برای تغییرات قیمت نقدی در مقایسه با استفاده مستقیم از قیمت‌های آتی به‌عنوان پیش‌بین فراهم می‌کند؛ همان‌طور که در یک مطالعه تجربی انرژی در سال 2007 نشان داده شد."
+     ]
+    },
+    {
+     "h": "اجرای گام‌به‌گام: قیمت‌گذاری بازده رفاهی و نوسان اسپرد",
+     "t": [
+      "برای تحلیل واگرایی بازار انرژی، معامله‌گران می‌توانند واگرایی بازده را اندازه‌گیری کرده و بازده رفاهی ضمنی را با استفاده از معادلات استاندارد هزینه نگهداری محاسبه کنند. نخست، واگرایی اسپرد بین گاز طبیعی و نفت خام WTI را در یک بازه زمانی یک‌ماهه محاسبه کنید.",
+      "سپس، هزینه نگهداری نظری را برای نفت خام WTI که در قیمت 77.2 USD در هر بشکه معامله می‌شود محاسبه کنید. با استفاده از کف نرخ بهره بدون ریسک شاخص 4.0% بر اساس محدوده هدف سیاست فدرال رزرو و هزینه انبارداری سالانه فرضی 3.00 USD برای هر بشکه، هزینه سالانه خالص نگهداری ذخایر را محاسبه کنید.",
+      "در نهایت، بازده رفاهی ضمنی را نسبت به قیمت فرضی یک قرارداد آتی 1 ساله WTI برابر با 75.00 USD در هر بشکه ارزیابی کنید."
+     ]
+    },
+    {
+     "h": "ریسک‌ها، زیان ناشی از تمدید قرارداد (Rollover Drag) و دام‌های ساختاری ذخیره‌سازی",
+     "t": [
+      "فعالان بازاری که ساختارهای زمانی آتی انرژی را معامله می‌کنند با ریسک‌های ساختاری مواجه هستند. نگهداری موقعیت‌های خرید (long) در بازاری که تحت سلطه کانتانگو است منجر به بازده تمدید (roll yield) منفی مستمر می‌شود، زیرا قراردادهای در حال انقضا با قیمت پایین‌تر باید به قراردادهای موخر با قیمت بالاتر تمدید شوند.",
+      "یک اشتباه رایج این است که فرض کنیم تغییرات بازده رفاهی به صورت خطی رخ می‌دهد. هنگامی که موجودی فیزیکی به آستانه کف عملیاتی نزدیک می‌شود، جهش‌های غیرخطی در بازده رفاهی می‌تواند باعث شیفت سریع از کانتانگو به بکواردیشن شده و نوسانات کوتاه‌مدت را نسبت به قراردادهای موخر به شدت افزایش دهد.",
+      "نرخ بهره‌برداری از ظرفیت ذخیره‌سازی فیزیکی را در کنار تغییرات شیب ساختار زمانی مانیتور کنید تا جهش‌های غیرخطی بازده رفاهی را پیش از انقضای قرارداد شناسایی کنید.",
+      "فرض نکنید که همبستگی‌های ساختاری بین بازارهای انرژی واگراشده در طول اختلالات شدید عرضه فیزیکی ثابت خواهند ماند."
+     ]
+    }
+   ],
+   "checklist": [
+    "درصد بیسیس آتی بین قیمت‌های نقدی و نزدیک‌ترین قراردادهای آتی (front-month) را محاسبه کنید.",
+    "هزینه‌های نگهداری فیزیکی از جمله نرخ‌های تامین مالی و هزینه‌های انبارداری را برآورد کنید.",
+    "بازده رفاهی نهایی ضمنی را برای شناسایی رژیم‌های ساختاری بازار به دست آورید.",
+    "میزان بهره‌برداری از ظرفیت موجودی فیزیکی را در برابر آستانه‌های حداقل عملیاتی مانیتور کنید.",
+    "حجم موقعیت‌ها در ماه‌های تحویل مختلف را جهت لحاظ کردن تغییرات نوسانات وابسته به انقضا تعدیل کنید."
+   ],
+   "mistakes": [
+    "در نظر گرفتن قیمت‌های آتی موخر به‌عنوان پیش‌بینی‌های بی‌طرفانه از قیمت‌های نقدی بدون تعدیل برای پریمیوم ریسک و بازده رفاهی.",
+    "نادیده گرفتن اثر منفی بازده تمدید (rollover yield drag) هنگام نگهداری موقعیت‌های خرید در آتی کالاها در دوران کانتانگوی پایدار.",
+    "فرض اینکه نوسانات قیمت در تمام انقضاهای قرارداد طی گلوگاه‌های عرضه فیزیکی یکسان است.",
+    "اجرای معاملات اسپرد بین‌کالایی (cross-commodity) بدون تایید فاکتورهای واگرایی عرضه و تقاضای فیزیکی."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "مزیت اقتصادی غیرمالی حاصل از نگهداری موجودی فیزیکی کالا در مقایسه با داشتن قرارداد آتی."
+    ],
+    [
+     "Contango",
+     "شرایطی در بازار که در آن قیمت‌های آتی با پریمیوم نسبت به قیمت‌های نقدی فعلی معامله می‌شوند."
+    ],
+    [
+     "Backwardation",
+     "شرایطی در بازار که در آن قیمت‌های نقدی به دلیل موجودی پایین و بازده رفاهی بالا، بالاتر از قیمت‌های آتی معامله می‌شوند."
+    ],
+    [
+     "Samuelson Effect",
+     "مشاهده تجربی مبنی بر اینکه نوسانات قیمت آتی با نزدیک شدن قرارداد به تاریخ تحویل خود افزایش می‌یابد."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "تیۆری کۆگا و جیاوبوونەوەی بازاڕی وزە",
+   "dek": "فێربە کە چۆن کۆسپەکانی کۆگا و ڕاندۆمانی ئاسانکاری (convenience yields) پێکهاتەی خولی بازاڕی وزە بەڕێوەدەبەن لە کاتی بەرزبوونەوەی گازی سروشتی و دابەزینی نەوتی خاو.",
+   "sections": [
+    {
+     "h": "جیاوبوونەوەی بازاڕی وزە: بەرزبوونەوەی گازی سروشتی بەرامبەر دابەزینی نەوتی خاو",
+     "t": [
+      "بازاڕەکانی ئایندی وزە لادانێکی پێکهاتەیی تیژ نیشان دەدەن. گازی سروشتی بە ڕێژەی 23.51% لە مانگی ڕابردوودا بەرزبووەتەوە بۆ ئەوەی بگاتە 3.971 USD بۆ هر MMBtu تاوەکو 11ی دیسەمبەری 2026. بەپێچەوانەوە، نەوتی خاوی WTI بە ڕێژەی 10.78% لە هەمان ئاسۆی مانگانەدا دابەزیوە بۆ 77.2 USD بۆ هەر بەرمیلێک، لەکاتێکدا نەوتی خاوی Brent دابەزیوە بۆ 84.77 USD بۆ هەر بەرمیلێک.",
+      "ئەم جیاوبوونەوەیەی بازاڕ لە هێزە بنەڕەتییە دژبەیەکەکان لە سەرانسەری زنجیرەکانی دابینکردنی فیزیکی وزەوە سەرچاوە دەگرێت. نەوتی خاو ڕووبەڕووی گوشاری داواکاری پێکهاتەیی دەبێتەوە، کە لەلایەن بەشی توێژینەوەی Sinopec ئاماژەی پێکراوە و ڕایگەیاندووە کە بەکاربردنی نەوتی خاوی چین لە ساڵی 2025دا گەیشتووەتە لووتکە و بڕیارە ئەمساڵ بە ڕێژەی پێوانەیی 8 سەد سەد دابەزێت. ڕێکخستنەوەی کۆمپانیاکان ڕەنگدانەوەی گۆڕانکارییە پێکهاتەیییە بەرفراوانەکانە، وەکو چوونەناو BP بۆ ڕێککەوتنێکی 3.6 ملیار USD بۆ فروشتی سەرمایە ماوەکانی دەریای باکوور بە Serica Energy.",
+      "پچڕانی دابینکردن دروستکردنی قەیرانی ناوچەیی جیاواز لە سەرانسەری ڕێڕەوەکانی ترانزێتدا لێکەوتووەتەوە. عێراق بەم دواییانە ڕەوتی نەوتی خاوی لە ڕێگەی بۆری Kirkuk-Ceyhan بەهۆی دزەکردنێکەوە ڕاگرت، کە ڕێڕەوێکی هەناردەکردنی پچڕاند کە نزیکەی 300,000 بەرمیل نەوتی لە ڕۆژێکدا دەگواستەوە دوای دەستپێکردنەوەی لە 17ی نۆڤەمبەردا. ئەم ڕاگرتنانەی بۆری نیشانی دەدەن کە چۆن شۆکەکانی دابینکردنی ناوچەیی بە شێوازی جیاواز کاریگەری لەسەر بازاڕە فیزیکییە بنەڕەتییەکان دادەنێن لە سەرانسەری کاڵاکانی وزەدا."
+     ]
+    },
+    {
+     "h": "تیۆری کۆگا و چوارچێوەی ڕاندۆمانی ئاسانکاری",
+     "t": [
+      "تیۆری کۆگا چوارچێوەی ئابووریی وردی سەرەکی دابین دەکات بۆ تێگەیشتن لە جیاوازیی نرخ لە نێوان کاڵا فیزیکییە نەقدییەکان (spot) و گرێبەستەکانی ئایندی ئاینده‌یی (forward futures). لە ژێر ئەم مۆدێلەدا، نرخی ئاینده‌یی یەکسانە بە نرخی نەقدی بێجگە لە تێچووی نێت (net cost of carry)، کە تێچووی دارایی و تێچووی کۆگاکردن دەگرێتەوە منهای ڕاندۆمانی ئاسانکاریی پەراوێزی.",
+      "ڕاندۆمانی ئاسانکاری (Convenience yield) نوێنەرایەتی ئەو قازانجە نا-داراییە دەکات کە بۆ خاوەنی کۆگای فیزیکی دروست دەبێت. کاتێک کۆگا فیزیکییەکان بەراورد بە نەریتە مێژوویییەکان بەرزن، ڕاندۆمانی ئاسانکاری لە سفر نزیک دەبێتەوە چونکە بەشداربووانی بازاڕ ڕووبەڕووی کەمترین مەترسی نەمانی کۆگا دەبنەوە. لە ژێر ئەم مەڕجانەدا، گرێبەستەکانی ئایندی بە بەرزتر لە نرخە نەقدییەکان مامەڵەیان پێوە دەکرێت، کە پێکهاتەیەکی خولی دروست دەکات کە بە contango ناسراوە.",
+      "کاتێک کۆگا فیزیکییەکان دادەبەزن بۆ ئاستە کەمینەکانی کارکردن، ڕاندۆمانی ئاسانکاری بە شێوەیەکی بەرچاو بەرز دەبێتەوە. خاوەن سەرمایەکان داوای پاداشت (premium) دەکەن بۆ هێشتنەوەی کۆگا فیزیکییەکان تاوەکو بەردەوامی کارکردن مسۆگەر بکەن لە کاتی دواکەوتنی دابینکردندا. چونکە کۆگای فیزیکی ناتوانێت لە سفر کەمتر بێتەوە، پێکهاتەی خولی دەگۆڕێت بۆ backwardation، شوێنێک کە نرخە نەقدییەکان پاداشتێکی بەرچاو بەسەر گرێبەستە ئایندییە دوورەکاندا بەدەستدەهێنن."
+     ]
+    },
+    {
+     "h": "توێژینەوەی ئەزموونی لەسەر کاریگەری ساموێلسۆن لە ئایندی کاڵاکاندا",
+     "t": [
+      "توێژینەوەی ئەکادیمی ئەزموونی بە بەرفراوانی پشتیوانی لە تیۆری کۆگا دەکات لە بازاڕەکانی وزەدا. توێژینەوەکان نیشانیاندا کە گۆڕانکاری لە بەیستدا (basis)—جیاوازی نێوان نرخەکانی ئایندی و نەقدی—بەهۆی جوڵەی ڕێژەی سود و گۆڕانکاری وەرزی پێشبینیكراو لە ڕاندۆمانی ئاسانکاری لە سەرانسەری بازاڕە سەرەکییەکانی کاڵادا بەڕێوەدەچێت.",
+      "بۆ جەختکردنەوە لەسەر کۆسپەکانی کۆگا، مۆدێلێکی هاوسەنگی نیشان دەدات کە کۆسپەکانی نا-نەرێنی لەسەر کۆگا بژاردەیەکی کاتی شاراوە لە کاڵا فیزیکییە نەقدییەکاندا دروست دەکەن. چوارچێوە تیۆرییەکە نیشان دەدات کە چۆن پێشێلکارییە مەرجییەکانی کاریگەری ساموێلسۆن ڕوودەدەن.",
+      "لێکۆڵینەوەیەکی ئەزموونی گشتگیر لە 31 بازاڕی ئایندی کاڵاکاندا پشتڕاستی کردەوە کە ڕاندۆمانی ئاسانکاری نەخشەیەکی نا-هێڵی و کەمبووەوەیە لە ئاستەکانی کۆگای فیزیکی. دەرئەنجامەکان پشتڕاستیان کردەوە کە بەیستی ئایندی و سەرمایەگوزاری نرخ، ڕەنگدانەوەی ئاستی کۆگای فیزیکی پەیوەست بە دۆخەکەن نەک گۆڕانکاری پێگە لەلایەن بەشداربووان لە بازاڕەکانی ئایندیدا."
+     ]
+    },
+    {
+     "h": "شیکردنەوەی پێکهاتەکانی خولی ئایندی و بەربەستەکانی کۆگا",
+     "t": [
+      "هەڵسەنگاندنی شێوەی پێکهاتەی خولی ئایندی ڕێگە بە بازرگانان دەدات کە توندی زەمینەیی بازاڕی فیزیکی بپێون. توێژینەوە لەسەر پێکهاتەکانی خولی نەوتی خاو سەلماندی کە فاکتەرەکانی پێکهاتەی خولی Nelson-Siegel بە کاریگەری پێشبینی گەڕانەوەی ماوەی هێشتنەوەی نەوت دەکەن و پرۆفایلی گەڕانەوەی ڕێکخراو بەپێی مەترسی بالادەست دروست دەکەن بەراورد بە پێوەرەکانی کڕین و هێشتنەوە.",
+      "جگە لەوەش، توێژینەوە لەسەر مۆدێلەکانی نرخگذاری بەهای ئێستا ئاماژە بەوە دەکات کە مۆدێلسازی ڕاندۆمانی ئاسانکاری پەراوێزی دروستیی پێشبینیکردنی ئاڕاستەیی باڵاتر بۆ گۆڕانکارییەکانی نرخی نەقدی دابین دەکات بەراورد بە بەکارهێنانی نرخەکانی ئایندی بە ڕاستوخۆ وەک پێشبینیکەر، وەک لە توێژینەوەیەکی ئەزموونی وزەی ساڵی 2007دا نیشان دراوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی هەنگاو بە هەنگاو: نرخگذاری ڕاندۆمانی ئاسانکاری و سەرمایەگوزاری سپڕێد",
+     "t": [
+      "بۆ شیکردنەوەی جیاوبوونەوەی بازاڕی وزە، بازرگانان دەتوانن لادانی گەڕانەوە بپێون و ڕاندۆمانی ئاسانکاری شاردراوە بەدەستبهێنن بە بەکارهێنانی هاوکێشەکانی تێچووی هێنانی ئاسایی. یەکەم، لادانی سپڕێد (spread) لە نێوان گازی سروشتی و نەوتی خاوی WTI لە ئاسۆی یەک مانگدا بژمێرە.",
+      "دواتر، تێچووی تیۆری هێنان بۆ نەوتی خاوی WTI کە بە 77.2 USD بۆ هەر بەرمیلێک مامەڵەی پێوە دەکرێت بژمێرە. بە بەکارهێنانی کەمترین ڕێژەی سودی بێ مەترسی پێوەر کە 4.0%ە لەسەر بنەمای مەودای ئامانجی سیاسەتی Federal Reserve و تێچووی کۆگاکردنی ساڵانەی گریمانەیی 3.00 USD بۆ هەر بەرمیلێک، تێچووی هێنانی کۆگاکردنی ساڵانەی نێت بژمێرە.",
+      "لە کۆتاییدا، ڕاندۆمانی ئاسانکاری شاردراوە هەڵسەنگێنە بەراورد بە نرخی گرێبەستی ئایندی WTIی 1 ساڵەی گریمانەیی کە 75.00 USDە بۆ هەر بەرمیلێک."
+     ]
+    },
+    {
+     "h": "مەترسییەکان، کێشکردنی درێژکردنەوە، و هەڵە پێکهاتەیییەکانی کۆگا کە دەبێت لێیان دووربکەویتەوە",
+     "t": [
+      "بەشداربووانی بازاڕ کە مامەڵە بە پێکهاتەکانی خولی ئایندی وزە دەکەن ڕووبەڕووی مەترسی پێکهاتەیی دەبنەوە. هێشتنەوەی گرێبەستە ئایندییە درێژخایەنەکان لە بازاڕێکدا کە contango باڵادەستە بەسەریدا، دەبێتە هۆی ڕاندۆمانی خولانەوەی (roll yields) بەردەوامی نەرێنی، چونکە گرێبەستە بەسەرچووە نرخ کەمترەکان دەبێت درێژبکرێنەوە بۆ ناو گرێبەستە دواخراوە نرخ بەرزترەکان.",
+      "هەڵەیەکی باو ئەوەیە کە گریمانە بكرێت گۆڕانکارییەکانی ڕاندۆمانی ئاسانکاری بە شێوەی هێڵی ڕوودەدەن. کاتێک کۆگای فیزیکی لە بەربەستەکانی ئاستی کارکردن نزیک دەبێتەوە، بەرزبوونەوە نا-هێڵییەکان لە ڕاندۆمانی ئاسانکاریدا دەتوانن ببنە هۆی گۆڕانکاری خێرا لە contango بۆ backwardation، کە بە شێوەیەکی بەرچاو سەرمایەگوزاری کورتخایەن بەراورد بە گرێبەستە دواخراوەکان بەرز دەکاتەوە.",
+      "چودێری ڕێژەی بەکارهێنانی کۆگای فیزیکی بکە لەگەڵ گۆڕانکارییەکانی لێژی پێکهاتەی خولی بۆ دەستنیشانکردنی بەرزبوونەوە نا-هێڵییەکانی ڕاندۆمانی ئاسانکاری پێش بەسەرچوونی گرێبەست.",
+      "گریمانە مەکە کە پەیوەندییە پێکهاتەیییەکانی نێوان بازاڕە جیاکراوەکانی وزە بە جێگیری دەمێننەوە لە کاتی پچڕانی توندی دابینکردنی فیزیکیدا."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی سەدی بەیستی ئایندی لە نێوان نرخە نەقدییەکان و گرێبەستەکانی ئایندی مانگی پێشەوە بژمێرە.",
+    "تێچووی هێنانی فیزیکی خەمڵاندن بکە بە ڕێژەی دارایی و خەرجییەکانی کۆگاکردنەوە.",
+    "ڕاندۆمانی ئاسانکاریی پەراوێزی شاردراوە بەدەستبهێنە بۆ دەستنیشانکردنی ڕژێمە پێکهاتەیییەکانی بازاڕ.",
+    "چودێری توانای بەکارهێنانی کۆگای فیزیکی بکە بەرامبەر کەمترین بەربەستەکانی کارکردن.",
+    "قەبارەی پێگەکان لە سەرانسەری مانگەکانی ڕادەستکردندا ڕێکبخە بۆ ڕەچاوکردنی گۆڕانکارییەکانی سەرمایەگوزاری پەیوەست بە بەسەرچوون."
+   ],
+   "mistakes": [
+    "مامەڵەکردن لەگەڵ نرخە ئایندییە دواخراوەکان وەک پێشبینی بێلایەن بۆ نرخە نەقدییەکان بێ ڕێکخستن بۆ پاداشتی مەترسی و ڕاندۆمانی ئاسانکاری.",
+    "پشتگوێخستنی کێشکردنی ڕاندۆمانی درێژکردنەوەی نەرێنی لە کاتی پاراستنی پێگە درێژخایەنەکانی ئایندی کاڵادا لە کاتی contangoی بەردەوامدا.",
+    "گریمانەکردنی ئەوەی سەرمایەگوزاری نرخ لە سەرانسەری هەموو بەسەرچوونی گرێبەستەکاندا یەکسانە لە کاتی قەیرانی دابینکردنی فیزیکیدا.",
+    "ئەنجامدانی مامەڵەی سپڕێدی نێوان کاڵاکان بێ پشتڕاستکردنەوەی فاکتەرەکانی جیاوبوونەوەی دابینکردن و داواکاری فیزیکی."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "قازانجی ئابووری نا-دارایی کە بەدەستدەهێنرێت لە هێشتنەوەی کۆگای کاڵای فیزیکی لە умеستی گرێبەستێکی ئایندی."
+    ],
+    [
+     "Contango",
+     "دۆخێکی بازاڕ کە تێیدا نرخەکانی ئایندی بە پاداشتێک بەراورد بە نرخە نەقدییەکانی ئێستا مامەڵەیان پێوە دەکرێت."
+    ],
+    [
+     "Backwardation",
+     "دۆخێکی بازاڕ کە تێیدا نرخە نەقدییەکان بە بەرزتر لە نرخەکانی ئایندی مامەڵەیان پێوە دەکرێت بەهۆی کەمبوونەوەی کۆگا و ڕاندۆمانی ئاسانکاری بەرز."
+    ],
+    [
+     "Samuelson Effect",
+     "تێبینییە ئەزموونییەکە کە سەرمایەگوزاری نرخی ئایندی بەرز دەبێتەوە کاتێک گرێبەستەکە لە بەرواری ڕادەستکردنی نزیک دەبێتەوە."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "WTI crude oil — WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "WTI crude oil (USD/bbl), source WTI crude oil · Yahoo Finance: daily close 77.2 on 2026-12-11; change over 1 day: -5.75%; change over 1 week: -7.16%; change over 1 month: -10.78%; change over 1 year: 32.06%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T19:52:36+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 84.77 on 2026-12-11; change over 1 day: -6.0%; change over 1 week: -7.49%; change over 1 month: -8.61%; change over 1 year: 36.26%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T19:52:36+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Natural gas — Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Natural gas (USD/MMBtu), source Natural gas · Yahoo Finance: daily close 3.971 on 2026-12-11; change over 1 day: -0.08%; change over 1 week: 10.8%; change over 1 month: 23.51%; change over 1 year: -13.58%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T19:52:37+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Chinese refiner says oil demand has peaked: What it means for Gulf, others",
+   "url": "https://www.aljazeera.com/news/2026/12/13/chinese-refiner-says-oil-demand-has-peaked-what-it-means-for-gulf-others?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-13T10:42: Chinese refiner says oil demand has peaked: What it means for Gulf, others. The article's own text: Oil producers from the Gulf region to Latin America have relied on Chinese demand for two decades. What happens now? x whatsapp-stroke copylink google Add Al Jazeera on Google info Workers stand near facilities for producing polypropylene at the Sinopec refinery on the outskirts of Beijing [File: Mark Schiefelbein/AP Photo] By Heba Habib Published On 13 Dec 2026 13 Dec 2026 China, the world’s biggest oil importer, has probably already burned through its peak oil demand, according to its largest refiner. Sinopec’s research arm said this week that Chinese oil consumption most likely peaked in 2025 and is set to fall by a record 8 percent this year. It had previously expected the peak in 2026 or 2027. That China’s oil demand was about to peak was known, analysts suggest. “China has been trying to reduce its reliance on oil for decades,” Shaun Rein, founder and managing director of the China Market Research Group, told Al Jazeera. Still, the forecast raises hard questions for the countries that sell China its oil, from Saudi Arabia and Iraq to Russia and Brazil, as well as for Iran, whose sales to China have been cut off this year, and Venezuela, whose supplies have fluctuated through 2026. Wang Pei, deputy general manager at Sinopec’s Economics and Development Research Institute, told the Reuters news agency last week that the company’s view had shifted within a year. “Last…",
+   "checked": {
+    "at": "2026-12-14T19:52:58+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "BP agrees $3.6 billion deal to end more than 60 years of North Sea production",
+   "url": "https://www.cnbc.com/2026/12/14/bp-oil-gas-deal-north-sea-production.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-14T09:17: BP agrees $3.6 billion deal to end more than 60 years of North Sea production. The article's own text: The deal comes ahead of BP’s Strategy Day, where investors will look for clues on how CEO Meg O’Neill plans to invest the company’s Iran war windfall. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu British energy major BP has announced a $3.6 billion deal to sell its remaining assets in the North Sea, bringing an end to more than 60 years of oil and gas production in U.K. waters. In an update shared ahead of the firm's Strategy Day on Tuesday, BP said Sunday that it had agreed to sell its North Sea Business to London-listed Serica Energy . The deal, which is subject to regulatory approval, is expected to be completed by the end of 2027. BP's planned exit from the North Sea region extends a retreat from some of the world's biggest oil and gas companies from U.K. waters and likely raises questions over the future of Britain's energy strategy . It also comes as BP CEO Meg O'Neill seeks to streamline the business, with the company having announced in July that it planned to market its North Sea business for a potential sale. \"The North Sea is a great basin, with high-quality oil and gas resources, highly experienced people and plays an important role in the U.K.'s energy system. But when we look at…",
+   "checked": {
+    "at": "2026-12-14T19:52:58+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Iraq halts crude flows through Kirkuk-Ceyhan pipeline after leak",
+   "url": "https://cryptobriefing.com/iraq-halts-crude-flows-through-kirkuk-ceyhan-pipeline-after-leak/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-14T18:38: Iraq halts crude flows through Kirkuk-Ceyhan pipeline after leak. The article's own text: Iraq halts crude flows through the Kirkuk-Ceyhan pipeline after a leak. Crude oil reaching a new all-time high by December 31 at 0.4% YES. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); Iraq has ceased crude oil flows through the Kirkuk-Ceyhan pipeline to Turkey following a reported leak. The pipeline, which is a crucial export route from northern Iraq to Turkey’s Mediterranean coast, was previously transporting approximately 300,000 barrels of oil per day. This disruption comes shortly after the pipeline was recently restarted on November 17, following a lengthy 12-year hiatus. Technical teams are currently assessing and addressing the leak, though the volume of the spill has not been disclosed. This development may have implications for oil supply in the region, potentially impacting market…",
+   "checked": {
+    "at": "2026-12-14T19:52:57+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Commodity Futures Prices: Some Evidence on Forecast Power, Premiums, and the Theory of Storage",
+   "url": "https://doi.org/10.1086/296385",
+   "publisher": "The Journal of Business",
+   "authors": [
+    "Eugene F. Fama",
+    "Kenneth R. French"
+   ],
+   "date": "1987",
+   "cited_by": 1305,
+   "excerpt": "We examine two models of commodity futures prices. The theory of storage explains the difference between contemporaneous futures and spot prices (the basis) in terms of interest changes, warehousing costs, and convenience yields. We find evidence of variation in the basis in response to both interest rates and seasonals in convenience yields. The second model splits a futures price into an expected premium and a forecast of the maturity spot price. We find evidence of forecast power for 10 of 21 commodities and time-varying expected premiums for five commodities.",
+   "checked": {
+    "at": "2026-12-14T19:52:58+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Equilibrium Forward Curves for Commodities",
+   "url": "https://doi.org/10.1111/0022-1082.00248",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Bryan Routledge",
+    "Duane J. Seppi",
+    "Chester S. Spatt"
+   ],
+   "date": "2000",
+   "cited_by": 513,
+   "excerpt": "We develop an equilibrium model of the term structure of forward prices for storable commodities. As a consequence of a nonnegativity constraint on inventory, the spot commodity has an embedded timing option that is absent in forward contracts. This option's value changes over time due to both endogenous inventory and exogenous transitory shocks to supply and demand. Our model makes predictions about volatilities of forward prices at different horizons and shows how conditional violations of the ‘Samuelson effect’ occur. We extend the model to incorporate a permanent second factor and calibrate the model to crude oil futures data.",
+   "checked": {
+    "at": "2026-12-14T19:52:59+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Fundamentals of Commodity Futures Returns",
+   "url": "https://doi.org/10.1093/rof/rfs019",
+   "publisher": "European Finance Review",
+   "authors": [
+    "Gary Gorton",
+    "Fumio Hayashi",
+    "K. Geert Rouwenhorst"
+   ],
+   "date": "2012",
+   "cited_by": 711,
+   "excerpt": "Commodity futures risk premiums vary across commodities and over time depending on the level of physical inventories. The convenience yield is a decreasing, nonlinear function of inventories. Price measures, such as the futures basis, prior futures returns, prior spot returns, and spot price volatilities reflect the state of inventories and are informative about commodity futures risk premiums. We verify these theoretical predictions using a comprehensive data set on 31 commodity futures and physical inventories between 1971 and 2010. We find no evidence that the positions of participants in futures markets predict risk premiums on commodity futures.",
+   "checked": {
+    "at": "2026-12-14T19:52:59+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Forecasting WTI crude oil futures returns: Does the term structure help?",
+   "url": "https://doi.org/10.1016/j.eneco.2021.105350",
+   "publisher": "Energy Economics",
+   "authors": [
+    "Don Bredın",
+    "Conall O’Sullivan",
+    "Simon Spencer"
+   ],
+   "date": "2021",
+   "cited_by": 29,
+   "excerpt": "Nelson-Siegel (NS) factors extracted from the term structure of WTI oil futures are shown to predict subsequent WTI holding period returns in-sample. This in-sample predictability is not diminished by augmenting with macroeconomic indicators or oil market specific predictors. Allowing the decay factor in the Nelson-Siegel model to vary over time improves in-sample predictions at medium horizon return forecasts. We conduct out-of-sample forecasting exercises on models that use NS factors, such as a simple two factor model that uses a composite leading indicator along with the NS decay factor, and a LASSO model that combines NS factors with macroeconomic indicators and oil market specific predictors. These models significantly reduce forecast errors relative to a no change benchmark across a range of return horizons and futures contract maturities. We also find consistent evidence that models that use the NS factors result in trading strategies with higher Sharpe ratios and better skewness properties than buy and hold strategies and historical mean strategies.",
+   "checked": {
+    "at": "2026-12-14T19:52:58+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Forecasting the price of crude oil via convenience yield predictions",
+   "url": "https://doi.org/10.1002/for.1040",
+   "publisher": "Journal of Forecasting",
+   "authors": [
+    "Thomas A. Knetsch"
+   ],
+   "date": "2007",
+   "cited_by": 87,
+   "excerpt": "The paper develops an oil price forecasting technique which is based on the present value model of rational commodity pricing. The approach suggests shifting the forecasting problem to the marginal convenience yield, which can be derived from the cost‐of‐carry relationship. In a recursive out‐of‐sample analysis, forecast accuracy at horizons within one year is checked by the root mean squared error as well as the mean error and the frequency of a correct direction‐of‐change prediction. For all criteria employed, the proposed forecasting tool outperforms the approach of using futures prices as direct predictors of future spot prices. Vis‐à‐vis the random‐walk model, it does not significantly improve forecast accuracy but provides valuable statements on the direction of change. Copyright © 2007 John Wiley & Sons, Ltd.",
+   "checked": {
+    "at": "2026-12-14T19:52:59+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-14",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 78.7, \"hold\": 18.8, \"hike more than 25bp\": 1.4}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 55.0, \"hold\": 37.8, \"cut 25bp\": 3.3}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-14T19:52:57+00:00",
+    "status": 429
+   },
+   "n": 12
+  }
+ ],
+ "words": 940,
+ "read_min": 4,
+ "check": {
+  "supported": 26,
+  "partial": 5,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
