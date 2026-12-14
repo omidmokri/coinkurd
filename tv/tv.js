@@ -356,12 +356,12 @@
     i.style.transition = 'width ' + dur + 's linear'; i.style.width = '100%';
   }
   function side(sc) {
-    $('tvNowT').textContent = sc.title; $('tvNowS').textContent = sc.kicker || '';
+    $('tvNowT').textContent = sc.title; $('tvNowS').textContent = sc.kicker && sc.kicker !== 'تلویزیون انتخاب' ? sc.kicker : '';
     var c = $('tvCtx'); c.classList.remove('on');
     if (sc.ctx) setTimeout(function () { c.innerHTML = sc.ctx; c.classList.add('on'); }, 500);
     var qb = $('tvQrBox'); if (sc.qr) { qr(sc.qr, sc.qrl); qb.classList.remove('off'); } else qb.classList.add('off');
     $('tvNext').textContent = (QUEUE[0] && QUEUE[0].title) || 'سرخط بازار';
-    $('tvDash').style.display = sc.ctx ? 'none' : '';
+    $('tvDash').classList.toggle('off', !!(sc.ctx || sc.card || sc.url));   /* the corner dashboard only over a clear stage */
   }
 
   /* ---------- the scene queue ---------- */
@@ -501,7 +501,7 @@
   /* ---------- cards: kinetic type over the 3D world ---------- */
   function K(t) { return '<span class="cd-k">' + esc(t) + '</span>'; }
   function cardHead() {
-    var N = news().slice(0, 4), g = (D.market || {}).global || {}, f = (D.market || {}).fng, b = coin('BTC');
+    var N = news().slice(0, 3), g = (D.market || {}).global || {}, f = (D.market || {}).fng, b = coin('BTC');
     var tiles = [];
     if (b) tiles.push(['بیت‌کوین', '$' + px(LIVE.BTC ? LIVE.BTC.p : b.price), pct(LIVE.BTC ? LIVE.BTC.c : b.chg24)]);
     if (g.mcap) tiles.push(['ارزش کل بازار', '$' + big(g.mcap), pct(g.mcap_chg24)]);

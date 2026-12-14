@@ -32,7 +32,7 @@ html.tv-stream,html.tv-stream body{cursor:none}
 /* ---- kinetic type and glass cards ---- */
 .tv-type{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s}
 .tv-type.on{opacity:1}
-.cd{position:absolute;right:70px;left:330px;top:92px;bottom:150px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.cd{position:absolute;right:70px;left:330px;top:108px;bottom:150px;display:flex;flex-direction:column;gap:14px;justify-content:center}
 .cd.wide{left:70px}
 .cd-k{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:900;color:#111;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:6px;padding:4px 12px;animation:kin .7s cubic-bezier(.2,.9,.2,1) both;box-shadow:0 6px 24px rgba(247,147,26,.35)}
 .cd h2{font-size:46px;font-weight:900;line-height:1.3;text-shadow:0 4px 30px rgba(0,0,0,.8)}
@@ -173,3 +173,5 @@ html.tv-stream,html.tv-stream body{cursor:none}
 .tv-sting b{font-size:36px;font-weight:900;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .tv-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:8;mix-blend-mode:screen}
 #tv.red .tv-vig{background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(120,0,0,.55) 100%)}
+
+.tv-dash{transition:opacity .6s,transform .6s}.tv-dash.off{opacity:0;transform:translateX(-30px)}
