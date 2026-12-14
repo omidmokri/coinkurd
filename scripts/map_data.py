@@ -55,7 +55,7 @@ UI = {
 CLUSTER = {
     "f1": "base", "f2": "tech", "f3": "asset", "f4": "sec", "f5": "trade",
     "f6": "ta", "f7": "fa", "f8": "chain", "f9": "trade", "f10": "risk",
-    "f11": "tech", "f12": "research", "f13": "ta",
+    "f11": "tech", "f12": "trade", "f13": "ta",
 }
 CLUSTERS = {
     "base":     (("بنیان‌ها", "بنەڕەتەکان", "Foundations"), "#f7931a"),
@@ -83,7 +83,7 @@ FAC_CKB = {
     "f9": "مامەڵەکردنی پیشەیی",
     "f10": "بەڕێوەبردنی سەرمایە و مەترسی",
     "f11": "دیفای، وێب ٣ و تەکنەلۆژیای پێشکەوتوو",
-    "f12": "توێژینەوەی تایبەت و پڕۆژەی کۆتایی",
+    "f12": "ODM؛ زەینیەت و ئامرازی پۆزیشن گرتن (کتێبی ئەندازیار ئومێد دەباغچی مکری)",
     "f13": "ستراتیژی سێگۆشە و تونێل (ڕێبازی ئەندازیار ئومێد دەباغچی مکری)",
 }
 
@@ -91,6 +91,7 @@ FAC_CKB = {
 # a node on the map is a few words wide; a faculty whose title carries an attribution is drawn
 # by the method's name alone. The full title is still the page's heading and its card.
 FAC_SHORT = {
+    "f12": ("ODM؛ ذهنیت و ابزار پوزیشن", "ODM؛ زەینیەت و ئامرازی پۆزیشن", "ODM: position mindset & tools"),
     "f13": ("استراتژی مثلثات و تونل", "ستراتیژی سێگۆشە و تونێل", "The Triangles & Tunnel method"),
 }
 
@@ -142,8 +143,10 @@ FAC_SUM = {
             " ڕیستەیکینگ، DAO، NFT، RWA، بەڵگەی ZK، ڕۆڵئاپ، MEV و ئاسایشی گرێبەست.",
             "Decentralised lending, liquidity pools and impermanent loss, yield farming, staking and"
             " restaking, DAOs, NFTs, RWAs, ZK proofs, rollups, MEV and contract security."),
-    "f12": ("هەڵبژاردنی تایبەتمەندی و بردنی توێژینەوەیەکی ڕاستەقینە لە پرسیارەوە تا بەرگری.",
-            "Choosing a specialisation and carrying one real piece of research from question to defence."),
+    "f12": ("کتێبی ODM بەش بە بەش، هەر بەشێک بە فیلمێکی فێرکاری: نەخشەی مامەڵە، تێچووی ڕاستەقینە و قەبارە بە پێی مەترسی،"
+            " کوالیتیی داتا، ئاماری پلان، شەش فلتەر، ستۆپ و دەرچوون، دۆخی بازاڕ، دروستکردنی پۆزیشن، دەروونناسی و ژۆرناڵ.",
+            "The ODM book chapter by chapter, each with a teaching film: the trade plan, real costs and risk-based sizing,"
+            " data quality, plan statistics, six filters, stops and exits, market context, building a position, psychology and the journal."),
     "f13": ("ترێندلاینی لەشی، پیڤۆتەکان، پێنج ناوچە و چوار ئامانجی سێگۆشە، تونێل، دەستەئاڵا، کوژ،"
             " چوونەژوورەوەی بادی‌وەی، وەستانی زەرەری ١٪ و سنوورەکانی ڕاستگۆیانەی ڕێباز.",
             "The body-based trendline, pivots, the triangle's five zones and four targets, the tunnel,"
@@ -248,7 +251,7 @@ LES_CKB = {
 GLOS = {
     "f1": ["basics", "macro"], "f2": ["basics"], "f3": ["basics"], "f4": ["defi"],
     "f5": ["risk", "deriv"], "f6": ["ta"], "f7": ["basics", "macro"], "f8": ["deriv"],
-    "f9": ["risk", "ta"], "f10": ["risk"], "f11": ["defi", "deriv"], "f12": ["macro"],
+    "f9": ["risk", "ta"], "f10": ["risk"], "f11": ["defi", "deriv"], "f12": ["risk", "ta"],
     "f13": ["mokri", "ta"],
 }
 # learn-path level per faculty (ids in learn_data.LEVELS)
@@ -291,8 +294,9 @@ TOOLS = {
             (LAB + "#calc-pnl", "سود و زیان", "قازانج و زەرەر", "Profit & loss")],
     "f11": [("/encyclopedia/", "دانشنامهٔ بازارهای مالی", "زانستنامەی بازاڕە داراییەکان", "Encyclopedia of financial markets"),
             ("/sectors/", "بخش‌های بازار", "بەشەکانی بازاڕ", "Market sectors")],
-    "f12": [("/developers/", "API توسعه‌دهندگان", "API بۆ گەشەپێدەران", "Developer API"),
-            ("/methodology/", "روش کار و منابع داده", "ڕێگای کار و سەرچاوەی داتا", "Methodology & data sources")],
+    "f12": [("/market/", "بازار زنده و اندیکاتور ODM", "بازاڕی زیندوو و ئیندیکاتۆری ODM", "Live market & the ODM indicator"),
+            (LAB + "#calc-size", "حجم پوزیشن", "قەبارەی پۆزیشن", "Position size"),
+            (LAB + "#journal", "ژورنال معاملاتی", "ژۆرناڵی مامەڵە", "Trading journal")],
     "f13": [("/academy/f13/", "دانشکدهٔ روش مهندس امید دباغچی مکری", "کۆلێژی ڕێبازی ئەندازیار ئومێد دەباغچی مکری", "The Mokri-method faculty"),
             ("/battle/", "نبرد من", "شەڕی من", "My Battle")],
 }

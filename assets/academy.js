@@ -3,7 +3,7 @@
    Pages: home · faculty · lesson · me (dashboard) · review (spaced repetition) · placement · glossary · lab (see academy-lab.js) */
 (function () {
   'use strict';
-  var K = 'ek_academy', DAY = 864e5;
+  var K = 'ek_academy', DAY = 864e5, BASE = '/academy', CKB = document.documentElement.lang === 'ckb';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -11,8 +11,76 @@
   function pct(x) { return fa(Math.round(x * 100)) + '٪'; }
   function today(t) { var d = new Date(t || Date.now()); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function fdate(t) { try { return new Date(t).toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return today(t); } }
+  function fdate(t) { try { return new Date(t).toLocaleDateString(CKB ? 'ckb-IQ' : 'fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return today(t); } }
   function json(id) { var el = document.getElementById(id); if (!el) return null; try { return JSON.parse(el.textContent); } catch (e) { return null; } }
+
+  // ------------------------------------------------------------ Kurdish (Sorani) layer: pages built with lang="ckb" (the ODM faculty).
+  // Strings this script writes are Persian; on Kurdish pages they are swapped here, longest first, plus Kurdish digits.
+  var KUP = CKB ? [
+    ['سلام! من دستیار همین درس هستم. سؤالتان را بپرسید تا پاسخ را از متن درس‌های آکادمی پیدا کنم و منبعش را نشان دهم. یا از دکمه‌های زیر استفاده کنید.', 'سڵاو! من یاریدەدەری ئەم وانەیەم. پرسیارەکەت بکە تا وەڵامەکە لە دەقی وانەکانی ئەکادیمیا بدۆزمەوە و سەرچاوەکەی نیشان بدەم. یان دوگمەکانی خوارەوە بەکار بهێنە.'],
+    ['پاسخ مطمئنی در متن درس‌های منتشرشده پیدا نکردم و حدس نمی‌زنم. سؤال را با واژهٔ کلیدی دیگری بپرسید (مثلاً «هش»، «کیف پول سرد»، «ارزش بازار») یا ', 'وەڵامێکی دڵنیام لە دەقی وانە بڵاوکراوەکاندا نەدۆزییەوە و مەزەندە ناکەم. پرسیارەکە بە وشەیەکی سەرەکیی تر بکە (بۆ نموونە «ODM»، «R»، «ستۆپ») یان '],
+    ['بانک اصطلاحات', 'بانکی زاراوەکان'], [' را ببینید.', ' ببینە.'],
+    ['تحلیل اشتباه:', 'شیکاری هەڵەکان:'],
+    [' پاسخ‌های نادرست شما به این بخش‌ها برمی‌گردد. آن‌ها را دوباره بخوانید و بعد آزمون را تکرار کنید؛ سؤال‌های اشتباه دوباره در آزمون بعد می‌آیند.', ' وەڵامە هەڵەکانت دەگەڕێنەوە بۆ ئەم بەشانە. دووبارە بیانخوێنەرەوە و پاشان تاقیکردنەوەکە دووبارە بکەرەوە؛ پرسیارە هەڵەکان لە تاقیکردنەوەی داهاتوودا دێنەوە.'],
+    ['می‌توانید از دستیار پایین صفحه هم بپرسید یا دکمهٔ «ساده‌تر توضیح بده» را بزنید.', 'دەتوانیت لە یاریدەدەری خوارەوەی پەڕەکەش بپرسیت یان دوگمەی «سادەتر ڕوونی بکەرەوە» دابگریت.'],
+    ['🧭 این دانشکده با آزمون تعیین سطح «معاف» شده است. برای گواهی، آزمون جامع و پروژه را بگذرانید.', '🧭 ئەم کۆلێژە بە تاقیکردنەوەی دیاریکردنی ئاست «بەخشراوە». بۆ بڕوانامە، تاقیکردنەوەی گشتگیر و پڕۆژەکە تەواو بکە.'],
+    ['به نظر می‌رسد متن شامل عبارت بازیابی است. هرگز آن را جایی ننویسید؛ پاک کنید.', 'وا دیارە دەقەکە دەستەواژەی گەڕاندنەوەی تێدایە. هەرگیز لە هیچ شوێنێک مەینووسە؛ بیسڕەوە.'],
+    ['گزارش پروژه کوتاه است: دست‌کم ۱۵۰ نویسه بنویسید یا لینک سند پروژه را بگذارید.', 'ڕاپۆرتی پڕۆژەکە کورتە: لانیکەم ١٥٠ پیت بنووسە یان بەستەری بەڵگەنامەی پڕۆژەکە دابنێ.'],
+    ['همهٔ معیارهای ارزیابی باید برقرار باشند؛ موارد ناقص را کامل کنید.', 'هەموو پێوەرەکانی هەڵسەنگاندن دەبێت جێبەجێ ببن؛ ئەوانەی ناتەواون تەواویان بکە.'],
+    ['پاسخ شما برای این معیارها خیلی کوتاه است؛ دست‌کم چند جملهٔ کامل بنویسید.', 'وەڵامەکەت بۆ ئەم پێوەرانە زۆر کورتە؛ لانیکەم چەند ڕستەیەکی تەواو بنووسە.'],
+    ['هنوز در آزمون این درس خطایی ثبت نشده است. بعد از اولین آزمون، نقاط ضعفتان را اینجا نشان می‌دهم.', 'هێشتا لە تاقیکردنەوەی ئەم وانەیەدا هیچ هەڵەیەک تۆمار نەکراوە. دوای یەکەم تاقیکردنەوە، خاڵە لاوازەکانت لێرە نیشان دەدەم.'],
+    ['بیشترین پاسخ نادرست شما در این درس مربوط به این بخش‌ها بوده است:', 'زۆرترین وەڵامی هەڵەت لەم وانەیەدا پەیوەندی بەم بەشانەوە هەبووە:'],
+    ['همان بخش را دوباره بخوانید و سپس آزمون را تکرار کنید.', 'هەمان بەش دووبارە بخوێنەرەوە و پاشان تاقیکردنەوەکە دووبارە بکەرەوە.'],
+    ['نمایهٔ درس‌ها بارگذاری نشد. اتصال را بررسی کنید و دوباره بپرسید.', 'پێڕستی وانەکان بار نەبوو. پەیوەندییەکە بپشکنە و دووبارە بپرسە.'],
+    ['🔒 آزمون این درس هنوز قفل است (پیش‌نیازها را در بالای صفحه ببینید).', '🔒 تاقیکردنەوەی ئەم وانەیە هێشتا داخراوە (پێشمەرجەکان لە سەرەوەی پەڕەکە ببینە).'],
+    ['برای باز شدن آزمون این درس، ابتدا در آزمون این درس‌ها قبول شوید: ', 'بۆ کردنەوەی تاقیکردنەوەی ئەم وانەیە، سەرەتا لە تاقیکردنەوەی ئەم وانانەدا دەربچە: '],
+    ['. متن درس برای مطالعه باز است.', '. دەقی وانەکە بۆ خوێندنەوە کراوەیە.'],
+    ['این درس را با موفقیت گذراندید و در مرور هوشمند ثبت شد.', 'ئەم وانەیەت بە سەرکەوتوویی تەواو کرد و لە پێداچوونەوەی زیرەکدا تۆمار کرا.'],
+    ['برای تسلط کامل این بخش‌ها را مرور کنید: ', 'بۆ شارەزایی تەواو، پێداچوونەوە بەم بەشانەدا بکە: '],
+    ['تبریک! دانشکدهٔ بعد باز شد. برای گواهی، پروژهٔ عملی را هم ثبت کنید.', 'پیرۆزە! کۆلێژی دواتر کرایەوە. بۆ بڕوانامە، پڕۆژەی کرداریش تۆمار بکە.'],
+    ['درس‌هایی که باید مرور شوند:', 'ئەو وانانەی پێویستە پێیاندا بچیتەوە:'],
+    ['🔒 ابتدا دانشکدهٔ قبلی را بگذرانید.', '🔒 سەرەتا کۆلێژی پێشوو تەواو بکە.'],
+    ['🔒 آزمون جامع بعد از تسلط بر همهٔ ', '🔒 تاقیکردنەوەی گشتگیر دوای شارەزابوون لە هەموو '],
+    [' درس باز می‌شود (', ' وانەکە دەکرێتەوە ('],
+    ['🔒 گواهی پس از قبولی در آزمون جامع (', '🔒 بڕوانامە دوای دەرچوون لە تاقیکردنەوەی گشتگیر ('],
+    [') و ثبت پروژهٔ عملی (', ') و تۆمارکردنی پڕۆژەی کرداری ('], [') صادر می‌شود.', ') دەردەچێت.'],
+    [' درس با تسلط گذرانده شده', ' وانە بە شارەزاییەوە تەواو کراوە'],
+    [' · ✅ آزمون جامع قبول (', ' · ✅ لە تاقیکردنەوەی گشتگیر دەرچوو ('], [' · ✅ پروژه ثبت شد', ' · ✅ پڕۆژە تۆمار کرا'],
+    ['✅ پروژه در ', '✅ پڕۆژە لە '], ['✅ پروژه ثبت شد.', '✅ پڕۆژە تۆمار کرا.'], [' ثبت شد.', ' تۆمار کرا.'],
+    ['✅ پرسش تشریحی کامل شد.', '✅ پرسیاری ڕوونکردنەوەیی تەواو بوو.'],
+    ['در حال جست‌وجو در درس‌ها…', 'گەڕان لە وانەکاندا…'],
+    ['ادامهٔ توضیح ساده', 'درێژەی ڕوونکردنەوەی سادە'], ['مثال کامل', 'نموونەی تەواو'],
+    ['ثبت پاسخ‌ها و تصحیح', 'تۆمارکردنی وەڵامەکان و ڕاستکردنەوە'], [' سؤال بی‌پاسخ مانده است.', ' پرسیار بێ وەڵام ماوەتەوە.'],
+    ['❌ پاسخ درست: «', '❌ وەڵامی ڕاست: «'], ['✅ درست. ', '✅ ڕاستە. '], ['مرور درس', 'پێداچوونەوەی وانە'],
+    ['↻ هنوز به حدنصاب نرسیده', '↻ هێشتا نەگەیشتووەتە ڕێژەی دەرچوون'], ['📋 نتیجه', '📋 ئەنجام'], ['✅ قبول', '✅ دەرچوو'],
+    ['آزمون دوباره برای تمرین', 'تاقیکردنەوەی دووبارە بۆ ڕاهێنان'], ['آزمون دوباره با سؤال‌های تازه', 'تاقیکردنەوەی دووبارە بە پرسیاری نوێ'],
+    ['نشان جدید: ', 'نیشانەی نوێ: '], ['✅ تسلط: ', '✅ شارەزایی: '], ['بهترین نمره: ', 'باشترین نمرە: '], [' تلاش', ' هەوڵ'],
+    ['درس بعد: ', 'وانەی دواتر: '], ['منبع: ', 'سەرچاوە: '], [' خطا)', ' هەڵە)'],
+    ['ساده‌تر توضیح بده', 'سادەتر ڕوونی بکەرەوە'], ['مثال بزن', 'نموونەیەک بهێنەرەوە'], ['نقطهٔ ضعف من چیست؟', 'خاڵی لاوازم چییە؟'], ['از من سؤال بپرس', 'پرسیارم لێ بکە'],
+    ['نام شما روی گواهی', 'ناوی تۆ لەسەر بڕوانامە'], ['🏅 ساخت گواهی', '🏅 دروستکردنی بڕوانامە'], ['⬇ دانلود گواهی', '⬇ داگرتنی بڕوانامە'],
+    ['گواهی پایان دانشکدهٔ ', 'بڕوانامەی تەواوکردنی کۆلێژی '], ['بدین‌وسیله گواهی می‌شود که', 'بەمە پشتڕاست دەکرێتەوە کە'],
+    ['همهٔ درس‌ها، آزمون جامع (', 'هەموو وانەکان، تاقیکردنەوەی گشتگیر ('], [') و پروژهٔ عملی این دانشکده را با موفقیت گذرانده است', ') و پڕۆژەی کرداریی ئەم کۆلێژەی بە سەرکەوتوویی تەواو کردووە'],
+    [' · کد: ', ' · کۆد: '], ['گواهی آموزشی درون‌سامانه‌ای entekhab.net — مدرک رسمی نیست', 'بڕوانامەی فێرکاریی ناوخۆیی entekhab.net ـە و بڕوانامەی فەرمی نییە'],
+    ['سناریو', 'سیناریۆ'], ['محاسبه', 'هەژمار'], ['مفهومی', 'چەمکی'], ['بررسی', 'پشکنین'],
+    ['توضیح ساده', 'ڕوونکردنەوەی سادە'], ['توضیح متوسط', 'ڕوونکردنەوەی مامناوەند'], ['توضیح تخصصی', 'ڕوونکردنەوەی پسپۆڕانە'],
+    ['مثال واقعی', 'نموونەی ڕاستەقینە'], ['نکات کلیدی', 'خاڵە سەرەکییەکان'], ['اشتباهات رایج', 'هەڵە باوەکان'], ['واژگان', 'زاراوەکان'],
+    [/([۰-۹]+) از ([۰-۹]+)/g, '$1 لە $2']
+  ].sort(function (a, b) { return (typeof b[0] === 'string' ? b[0].length : 0) - (typeof a[0] === 'string' ? a[0].length : 0); }) : [];
+  function T(s) {
+    if (!CKB || s == null) return s;
+    s = String(s);
+    KUP.forEach(function (p) { s = typeof p[0] === 'string' ? s.split(p[0]).join(p[1]) : s.replace(p[0], p[1]); });
+    return s.replace(/[۰-۹]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'['۰۱۲۳۴۵۶۷۸۹'.indexOf(d)]; });
+  }
+  function kuNode(n) {
+    if (n.nodeType === 3) { var v = T(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; return; }
+    if (n.nodeType !== 1 || /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.nodeName)) return;
+    if (n.placeholder) { var p = T(n.placeholder); if (p !== n.placeholder) n.placeholder = p; }
+    for (var c = n.firstChild; c; c = c.nextSibling) kuNode(c);
+  }
+  if (CKB && 'MutationObserver' in window) new MutationObserver(function (ms) {
+    ms.forEach(function (m) { if (m.type === 'characterData') kuNode(m.target); else [].forEach.call(m.addedNodes, kuNode); });
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
 
   // ------------------------------------------------------------ state
   var S;
@@ -23,13 +91,29 @@
   }
   function save() { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) { } }
   load();
+  // 2026-12-14: faculty 12 became ODM (the book); its old lessons moved to related faculties under new ids.
+  // Progress follows them; the old faculty-12 exam and project stay kept as f12old. Safe to run on every load.
+  (function () {
+    var MV = { 'f12-c1-l1': 'f6-c5-l1', 'f12-c1-l2': 'f7-c4-l1', 'f12-c1-l3': 'f8-c4-l1', 'f12-c1-l4': 'f9-c4-l1', 'f12-c1-l5': 'f2-c5-l1',
+      'f12-c1-l6': 'f11-c5-l1', 'f12-c1-l7': 'f11-c5-l2', 'f12-c1-l8': 'f10-c4-l1', 'f12-c2-l1': 'f9-c4-l2', 'f12-c2-l2': 'f9-c4-l3', 'f12-c2-l3': 'f9-c4-l4' };
+    var ch = false;
+    Object.keys(MV).forEach(function (o) {
+      var n = MV[o];
+      if (S.L[o]) { if (!S.L[n]) S.L[n] = S.L[o]; delete S.L[o]; ch = true; }
+      [S.srs, S.wrong].forEach(function (T) {
+        Object.keys(T).forEach(function (k) { if (k.indexOf(o + ':') === 0) { var nk = n + k.slice(o.length); if (!(nk in T)) T[nk] = T[k]; delete T[k]; ch = true; } });
+      });
+    });
+    if (S.F.f12 && !S.F.f12.odm) { S.F.f12old = S.F.f12; S.F.f12 = { odm: 1 }; ch = true; }
+    if (ch) save();
+  })();
   var M = json('acMap') || { facs: [], lessons: [], pass: 0.8, levels: [] };
   var PASS = M.pass || 0.8;
   var LS = {}; M.lessons.forEach(function (l, i) { l.ix = i; LS[l.id] = l; });
   var FS = {}; M.facs.forEach(function (f) { FS[f.id] = f; });
 
   function lst(lid) { return S.L[lid] || (S.L[lid] = {}); }
-  function fst(fid) { return S.F[fid] || (S.F[fid] = {}); }
+  function fst(fid) { return S.F[fid] || (S.F[fid] = fid === 'f12' ? { odm: 1 } : {}); }
   function act(kind, extra) {
     var d = today(); S.days[d] = (S.days[d] || 0) + 1;
     S.log.push({ t: Date.now(), k: kind, x: extra || '' }); if (S.log.length > 400) S.log = S.log.slice(-400);
@@ -40,10 +124,11 @@
   function facDone(fid) { return facPassed(fid) || !!(S.F[fid] && S.F[fid].credit); }
   function facComplete(fid) { var f = S.F[fid]; return !!(f && f.pass && f.proj && f.proj.done); }
   function facOpen(fid) {
-    var f = FS[fid]; if (!f) return false; if (f.n === 1 || (S.F[fid] && S.F[fid].credit)) return true;
-    var prev = M.facs.filter(function (x) { return x.n === f.n - 1; })[0];
+    var f = FS[fid]; if (!f) return false; if (f.n === 1 || f.free || (S.F[fid] && S.F[fid].credit)) return true;
+    var prev = prevFac(f);
     return !!prev && facDone(prev.id);
   }
+  function prevFac(f) { return f.after ? FS[f.after] : M.facs.filter(function (x) { return x.n === f.n - 1; })[0]; }
   function missingPre(lid) {
     var l = LS[lid]; if (!l) return [];
     return (l.pre || []).filter(function (p) { var pl = LS[p]; return !(mastered(p) || (pl && facDone(pl.f))); });
@@ -140,7 +225,7 @@
 
   function lockBox(msg) { var b = $('#acLock'); if (b) { b.hidden = false; b.innerHTML = '🔒 ' + msg; } }
   function facLockMsg(fid) {
-    var f = FS[fid], prev = M.facs.filter(function (x) { return x.n === f.n - 1; })[0];
+    var f = FS[fid], prev = prevFac(f);
     return 'این دانشکده بعد از قبولی در آزمون جامع <a href="/academy/' + prev.id + '/#exam">دانشکدهٔ ' + fa(prev.n) + ' (' + esc(prev.t) + ')</a> باز می‌شود. ' +
       'اگر این مطالب را از قبل بلدید، از <a href="/academy/placement/">آزمون تعیین سطح</a> استفاده کنید. می‌توانید متن درس‌ها را بخوانید، اما آزمون‌ها قفل‌اند.';
   }
@@ -161,6 +246,7 @@
       var d = st.passAt || Date.now(), code = hash(n + '|' + fid + '|' + today(d) + '|' + Math.round((st.exam || 0) * 100));
       var img = new Image(); img.onload = function () { var h = 200, w = img.width * h / img.height; x.drawImage(img, 800 - w / 2, 95, w, h); fin(); }; img.onerror = fin; img.src = '/assets/logo-hero.webp';
       function fin() {
+        var ft = x.fillText.bind(x); x.fillText = function (t, a, b) { ft(T(t), a, b); };
         x.textAlign = 'center'; x.direction = 'rtl';
         x.fillStyle = '#f7931a'; x.font = '700 34px "Space Grotesk",sans-serif'; x.fillText('CRYPTO MASTER ACADEMY', 800, 350);
         x.font = '800 48px Vazirmatn,Tahoma,sans-serif'; x.fillText('گواهی پایان دانشکدهٔ ' + fa(f.n) + ': ' + f.t, 800, 425);
@@ -187,7 +273,7 @@
   var IDX = null, DF = {}, AVG = 1;
   function loadIdx() {
     if (IDX) return Promise.resolve(IDX);
-    return fetch('/academy/data/index.json').then(function (r) { return r.json(); }).then(function (d) {
+    return fetch('/academy/data/index' + (CKB ? '-ckb' : '') + '.json').then(function (r) { return r.json(); }).then(function (d) {
       var tot = 0; d.forEach(function (x) { x.tk = toks(x.x + ' ' + x.t); tot += x.tk.length; var seen = {}; x.tk.forEach(function (w) { if (!seen[w]) { seen[w] = 1; DF[w] = (DF[w] || 0) + 1; } }); });
       AVG = tot / Math.max(1, d.length); IDX = d; return d;
     });
@@ -256,6 +342,19 @@
   // ------------------------------------------------------------ pages
   var root = $('#ac'); if (!root) return;
   var page = root.dataset.page;
+  BASE = root.dataset.base || '/academy';
+  // chapter film: the YouTube player (privacy-enhanced domain) loads only when the visitor presses play
+  $$('.ac-yt').forEach(function (b) {
+    var btn = $('.ac-yt-b', b); if (!btn) return;
+    btn.onclick = function () {
+      var id = (b.dataset.yt || '').replace(/[^\w-]/g, ''); if (!id) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&hl=' + (CKB ? 'ckb' : 'fa');
+      f.title = btn.getAttribute('aria-label') || 'video'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      b.innerHTML = ''; b.appendChild(f); act('video', root.dataset.lid || ''); save();
+    };
+  });
 
   function goTab(k) {
     $$('.ac-tab').forEach(function (t) { t.classList.toggle('on', t.dataset.tab === k); t.setAttribute('aria-selected', t.dataset.tab === k); });
@@ -378,7 +477,7 @@
       var pickd = [], ks = Object.keys(by);
       ks.forEach(function (k) { pickd.push(shuffle(by[k])[0]); });
       var rest = shuffle(bank.filter(function (q) { return pickd.indexOf(q) < 0; }));
-      pickd = shuffle(pickd.concat(rest).slice(0, 15)).map(function (q) { return Object.assign({ u: '/academy/' + fid + '/' + q.l + '/#' + q.sec }, q); });
+      pickd = shuffle(pickd.concat(rest).slice(0, 15)).map(function (q) { return Object.assign({ u: BASE + '/' + fid + '/' + q.l + '/#' + q.sec }, q); });
       quiz(eb, pickd, {
         showLesson: true, retry: exam, onDone: function (sc, det, extra, passed) {
           var r = sc / pickd.length; fs.exam = Math.max(fs.exam || 0, r); fs.examAtt = (fs.examAtt || 0) + 1;
@@ -387,7 +486,7 @@
           act('exam', fid + ':' + sc);
           var weak = {}; det.forEach(function (d) { if (!d.ok) weak[d.q.l] = d.q.t; });
           extra.innerHTML = passed ? '<p>تبریک! دانشکدهٔ بعد باز شد. برای گواهی، پروژهٔ عملی را هم ثبت کنید.</p>'
-            : '<p><b>درس‌هایی که باید مرور شوند:</b></p><p>' + Object.keys(weak).map(function (l) { return '<a class="ac-chip" href="/academy/' + fid + '/' + l + '/">' + esc(weak[l]) + '</a>'; }).join(' ') + '</p>';
+            : '<p><b>درس‌هایی که باید مرور شوند:</b></p><p>' + Object.keys(weak).map(function (l) { return '<a class="ac-chip" href="' + BASE + '/' + fid + '/' + l + '/">' + esc(weak[l]) + '</a>'; }).join(' ') + '</p>';
           commit(); certBox();
         }
       });

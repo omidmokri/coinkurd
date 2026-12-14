@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import academy_data as AD  # noqa: E402
 import academy_lab as LAB  # noqa: E402
 import build_pages as BP  # noqa: E402
+import academy_ku as KU  # noqa: E402
 
 e = BP.e
 SITE = BP.SITE
@@ -41,8 +42,57 @@ LV_EN = {n: en for n, en, _, _ in AD.LEVELS}
 FADIG = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
 
+KUDIG = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+LG = "fa"               # زبان صفحه‌ای که ساخته می‌شود: fa، یا ckb برای صفحه‌های کوردی دانشکدهٔ ODM (build_ckb)
+ODM_FILM_DATE = "2026-12-14"
+
+
 def fa(n):
-    return str(n).translate(FADIG)
+    return str(n).translate(KUDIG if LG == "ckb" else FADIG)
+
+
+def U(s):
+    """a fixed piece of the page's wording in the page's language (scripts/academy_ku.py holds the Kurdish)"""
+    return s if LG == "fa" else KU.KU[s]
+
+
+def lvname(n):
+    return KU.LV_CKB[n] if LG == "ckb" else LV_FA[n]
+
+
+def ku_facs():
+    """faculties that also have Kurdish pages: their content module carries CKB (the same lessons in Sorani)"""
+    return {fid for fid, m in AD.load_content().items() if getattr(m, "CKB", None)}
+
+
+KU_FACS = set()
+
+
+def acbase(f):
+    fid = f if isinstance(f, str) else f["id"]
+    return "/ckb/academy" if LG == "ckb" and fid in KU_FACS else "/academy"
+
+
+def alt_of(f, lid=None):
+    """the same page in the other language, for faculties with Kurdish pages: (href, label, onclick)"""
+    if f["id"] not in KU_FACS:
+        return None
+    tail = f"{f['id']}/{lid}/" if lid else f"{f['id']}/"
+    if LG == "fa":
+        return (f"/ckb/academy/{tail}", "🌐 کوردی", "try{sessionStorage.removeItem('acFa')}catch(e){}")
+    return (f"/academy/{tail}", U("🌐 کوردی"), "try{sessionStorage.setItem('acFa','1')}catch(e){}")
+
+
+def alt_head(f, lid=None):
+    if f["id"] not in KU_FACS:
+        return ""
+    tail = f"{f['id']}/{lid}/" if lid else f"{f['id']}/"
+    h = (f'<link rel="alternate" hreflang="fa" href="{SITE}/academy/{tail}">'
+         f'<link rel="alternate" hreflang="ckb" href="{SITE}/ckb/academy/{tail}">')
+    if LG == "fa":   # a visitor who chose Kurdish on the site goes to the Kurdish page, unless they just asked for Persian
+        h += ("<script>try{if(localStorage.getItem('ck_lang')==='ckb'&&!sessionStorage.getItem('acFa'))"
+              f"location.replace('/ckb/academy/{tail}'+location.hash)}}catch(e){{}}</script>")
+    return h
 
 
 HEAD = (f'<link rel="stylesheet" href="/assets/academy.css?v={VER}">'
@@ -53,12 +103,13 @@ def foot_js(extra=""):
     return f'<script src="/assets/academy.js?v={VER}" defer></script>{extra}'
 
 
-def topbar(crumbs):
+def topbar(crumbs, alt=None):
     c = " / ".join(crumbs)
+    lang = (f'<a class="ac-chip ac-lang" href="{alt[0]}" hreflang="{"ckb" if LG == "fa" else "fa"}" onclick="{alt[2]}">{alt[1]}</a>' if alt else "")
     return (f'<div class="meta">{c}</div>'
-            '<div class="ac-top"><a class="ac-chip" href="/academy/">🏛 آکادمی</a><a class="ac-chip" href="/academy/me/">📊 داشبورد من</a>'
-            '<a class="ac-chip" href="/academy/review/">🔁 مرور <b class="ac-due" hidden></b></a><a class="ac-chip" href="/academy/lab/">🧪 آزمایشگاه</a>'
-            '<a class="ac-chip" href="/academy/glossary/">📖 اصطلاحات</a><button class="ac-chip" id="acTheme" type="button" aria-label="تغییر حالت روشن و تاریک">🌓</button></div>')
+            f'<div class="ac-top"><a class="ac-chip" href="/academy/">{U("🏛 آکادمی")}</a><a class="ac-chip" href="/academy/me/">{U("📊 داشبورد من")}</a>'
+            f'<a class="ac-chip" href="/academy/review/">{U("🔁 مرور")} <b class="ac-due" hidden></b></a><a class="ac-chip" href="/academy/lab/">{U("🧪 آزمایشگاه")}</a>'
+            f'<a class="ac-chip" href="/academy/glossary/">{U("📖 اصطلاحات")}</a>{lang}<button class="ac-chip" id="acTheme" type="button" aria-label="{U("تغییر حالت روشن و تاریک")}">🌓</button></div>')
 
 
 def ordered():
@@ -71,7 +122,8 @@ def ordered():
         if m:
             for c in m.COURSES:
                 courses.append({**c, "lessons": [L for L in m.LESSONS if L["course"] == c["id"]]})
-        out.append({**f, "mod": m, "courses": courses, "lessons": [L for c in courses for L in c["lessons"]]})
+        out.append({**f, "mod": m, "courses": courses, "lessons": [L for c in courses for L in c["lessons"]],
+                    "project": getattr(m, "PROJECT", None)})
     return out
 
 
@@ -80,10 +132,11 @@ def acmap(F):
     facs, lessons = [], []
     for f in F:
         facs.append({"id": f["id"], "n": f["n"], "t": f["title"], "i": f["icon"], "live": bool(f["mod"]),
+                     "free": 1 if f.get("free") else 0, "after": f.get("after", ""),
                      "ls": [L["id"] for L in f["lessons"]]})
         for L in f["lessons"]:
             lessons.append({"id": L["id"], "f": f["id"], "t": L["title"], "lv": L["level"], "m": L["minutes"],
-                            "pre": L.get("prereq", []), "u": f"/academy/{f['id']}/{L['id']}/", "nq": len(L["quiz"])})
+                            "pre": L.get("prereq", []), "u": f"{acbase(f)}/{f['id']}/{L['id']}/", "nq": len(L["quiz"])})
     return {"facs": facs, "lessons": lessons, "pass": AD.PASS,
             "levels": [{"n": n, "en": en, "fa": fa_, "xp": xp} for n, en, fa_, xp in AD.LEVELS]}
 
@@ -97,96 +150,115 @@ def paras(ps):
 
 
 # ------------------------------------------------------------------ lesson
+def video_html(v):
+    """the chapter's teaching film: a still from YouTube and a play button; the player (youtube-nocookie) loads only
+    when the visitor presses play, so the page stays light and nothing is sent to YouTube before that"""
+    if not v:
+        return ""
+    vid = re.sub(r"[^A-Za-z0-9_-]", "", v)
+    return (f'<section id="video" class="ac-box ac-video"><h2>{U("🎬 فیلم آموزشی این فصل")}</h2>'
+            f'<div class="ac-yt" data-yt="{vid}"><button type="button" class="ac-yt-b" aria-label="{U("پخش فیلم")}">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="ac-play" aria-hidden="true">▶</span></button></div>'
+            f'<p class="note">{U("فیلم از یوتیوب پخش می‌شود.")}</p></section>')
+
+
 def lesson_page(f, L, prev, nxt, M, pre_titles):
     lid = L["id"]
-    tabs = "".join(f'<button type="button" role="tab" class="ac-tab" data-tab="{k}" aria-controls="{k}">{t}</button>' for k, t in SECS)
-    panes = "".join(f'<section class="ac-pane" id="{k}" role="tabpanel" data-pane="{k}"><h3>{t}</h3>{paras(L[k])}</section>' for k, t in SECS)
+    ab = acbase(f)
+    tabs = "".join(f'<button type="button" role="tab" class="ac-tab" data-tab="{k}" aria-controls="{k}">{U(t)}</button>' for k, t in SECS)
+    panes = "".join(f'<section class="ac-pane" id="{k}" role="tabpanel" data-pane="{k}"><h3>{U(t)}</h3>{paras(L[k])}</section>' for k, t in SECS)
     terms = "".join(f'<div class="ac-term" id="t-{i}"><b>{e(t["fa"])}</b> <span class="ac-en" dir="ltr">({e(t["en"])})</span>'
-                    f'<p>{e(t["def"])}</p><p class="ac-ex">مثال: {e(t["ex"])}</p></div>' for i, t in enumerate(L["terms"]))
+                    f'<p>{e(t["def"])}</p><p class="ac-ex">{U("مثال:")} {e(t["ex"])}</p></div>' for i, t in enumerate(L["terms"]))
     ex = L["exercise"]
-    tool = (f'<p><a class="ac-btn ghost" href="{e(ex["tool"])}">🧪 باز کردن ابزار مربوط</a></p>' if ex.get("tool") else "")
+    tool = (f'<p><a class="ac-btn ghost" href="{e(ex["tool"])}">{U("🧪 باز کردن ابزار مربوط")}</a></p>' if ex.get("tool") else "")
     pre = ("".join(f'<a class="ac-pre" data-pre="{p}" href="{e(next((x["u"] for x in M["lessons"] if x["id"] == p), "#"))}">{e(pre_titles.get(p, p))}</a>'
-                   for p in L.get("prereq", [])) or "ندارد")
+                   for p in L.get("prereq", [])) or U("ندارد"))
     src = "".join(f'<li><a href="{e(BP.su(s["u"]))}" rel="noopener nofollow" target="_blank">{e(s["t"])}</a></li>' for s in L["sources"])
     quiz = [{"q": q["q"], "o": q["o"], "a": q["a"], "why": q["why"], "sec": q["sec"], "k": q["kind"]} for q in L["quiz"]]
     nav = ""
     if prev:
-        nav += f'<a class="ac-btn ghost" href="/academy/{prev[0]}/{prev[1]["id"]}/">→ {e(prev[1]["title"])}</a>'
+        nav += f'<a class="ac-btn ghost" href="{acbase(prev[0])}/{prev[0]}/{prev[1]["id"]}/">→ {e(prev[1]["title"])}</a>'
     if nxt:
-        nav += f'<a class="ac-btn ghost ac-next" href="/academy/{nxt[0]}/{nxt[1]["id"]}/">{e(nxt[1]["title"])} ←</a>'
+        nav += f'<a class="ac-btn ghost ac-next" href="{acbase(nxt[0])}/{nxt[0]}/{nxt[1]["id"]}/">{e(nxt[1]["title"])} ←</a>'
+    vid = video_html(L.get("video"))
+    course = next(c for c in f["courses"] if c["id"] == L["course"])
     body = (
-        topbar(['<a href="/academy/">آکادمی</a>', f'<a href="/academy/{f["id"]}/">{e(f["title"])}</a>', e(L["title"])])
-        + f'<div id="ac" data-page="lesson" data-lid="{lid}" data-fid="{f["id"]}">'
-        f'<p class="ac-kicker">{f["icon"]} دانشکدهٔ {fa(f["n"])} · {e(next(c["title"] for c in f["courses"] if c["id"] == L["course"]))}</p>'
+        topbar([f'<a href="/academy/">{U("آکادمی")}</a>', f'<a href="{ab}/{f["id"]}/">{e(f["title"])}</a>', e(L["title"])], alt_of(f, lid))
+        + f'<div id="ac" data-page="lesson" data-lid="{lid}" data-fid="{f["id"]}" data-base="{ab}">'
+        f'<p class="ac-kicker">{f["icon"]} {U("دانشکدهٔ")} {fa(f["n"])} · {e(course["title"])}</p>'
         f'<h1>{e(L["title"])}</h1><p class="ac-en" dir="ltr">{e(L["en"])}</p>'
-        f'<div class="ac-facts"><span>سطح {fa(L["level"])} · {LV_FA[L["level"]]} <small dir="ltr">({LV_EN[L["level"]]})</small></span>'
-        f'<span>⏱ {fa(L["minutes"])} دقیقه</span><span>❓ {fa(len(L["quiz"]))} سؤال در بانک</span><span class="ac-state" id="acState"></span></div>'
+        f'<div class="ac-facts"><span>{U("سطح")} {fa(L["level"])} · {lvname(L["level"])} <small dir="ltr">({LV_EN[L["level"]]})</small></span>'
+        f'<span>⏱ {fa(L["minutes"])} {U("دقیقه")}</span><span>❓ {fa(len(L["quiz"]))} {U("سؤال در بانک")}</span><span class="ac-state" id="acState"></span></div>'
         f'<div class="ac-lock" id="acLock" hidden></div>'
-        f'<div class="ac-goal"><b>🎯 هدف آموزشی:</b> {e(L["goal"])}<br><b>پیش‌نیازها:</b> {pre}</div>'
-        f'<nav class="ac-toc" aria-label="بخش‌های درس"><a href="#learn">آموزش</a><a href="#example">مثال واقعی</a><a href="#terms">واژگان</a>'
-        f'<a href="#key">نکات کلیدی</a><a href="#mistakes">اشتباهات رایج</a><a href="#exercise">تمرین عملی</a><a href="#quiz">آزمون</a><a href="#essay">پرسش تشریحی</a><a href="#tutor">دستیار</a></nav>'
-        f'<section id="learn"><h2>📚 آموزش در سه سطح</h2><p class="note">از سطح ساده شروع کنید؛ اگر روشن بود، سطح بعد را بخوانید. سطح مناسب شما ذخیره می‌شود.</p>'
+        f'<div class="ac-goal"><b>{U("🎯 هدف آموزشی:")}</b> {e(L["goal"])}<br><b>{U("پیش‌نیازها:")}</b> {pre}</div>'
+        f'<nav class="ac-toc" aria-label="{U("بخش‌های درس")}">' + (f'<a href="#video">{U("فیلم")}</a>' if vid else "")
+        + f'<a href="#learn">{U("آموزش")}</a><a href="#example">{U("مثال واقعی")}</a><a href="#terms">{U("واژگان")}</a>'
+        f'<a href="#key">{U("نکات کلیدی")}</a><a href="#mistakes">{U("اشتباهات رایج")}</a><a href="#exercise">{U("تمرین عملی")}</a><a href="#quiz">{U("آزمون")}</a>'
+        f'<a href="#essay">{U("پرسش تشریحی")}</a><a href="#tutor">{U("دستیار")}</a></nav>{vid}'
+        f'<section id="learn"><h2>{U("📚 آموزش در سه سطح")}</h2><p class="note">{U("از سطح ساده شروع کنید؛ اگر روشن بود، سطح بعد را بخوانید. سطح مناسب شما ذخیره می‌شود.")}</p>'
         f'<div class="ac-tabs" role="tablist">{tabs}</div>{panes}</section>'
-        f'<section id="example" class="ac-box"><h2>🌍 مثال واقعی: {e(L["example"]["title"])}</h2>{paras(L["example"]["body"])}</section>'
-        f'<section id="terms"><h2>🔤 واژگان تخصصی</h2><div class="ac-terms">{terms}</div></section>'
-        f'<section id="key"><h2>🔑 نکات کلیدی</h2><ul class="ac-list">{"".join(f"<li>{e(x)}</li>" for x in L["key"])}</ul></section>'
-        f'<section id="mistakes"><h2>⚠️ اشتباهات رایج</h2><ul class="ac-list warn">{"".join(f"<li>{e(x)}</li>" for x in L["mistakes"])}</ul></section>'
-        f'<section id="exercise" class="ac-box"><h2>🛠 تمرین عملی: {e(ex["title"])}</h2><ol class="ac-steps">{"".join(f"<li>{e(s)}</li>" for s in ex["steps"])}</ol>'
-        f'<p><b>✅ معیار درستی:</b> {e(ex["check"])}</p>{tool}'
-        f'<p class="ac-safe">🔒 در هیچ تمرینی از سرمایهٔ واقعی، عبارت بازیابی (Seed Phrase)، کلید خصوصی یا اتصال کیف پول اصلی استفاده نکنید.</p>'
-        f'<label class="ac-check"><input type="checkbox" id="acEx"> تمرین را انجام دادم و با معیار بالا بررسی کردم</label></section>'
-        f'<section id="quiz"><h2>📝 آزمون تطبیقی</h2><p class="note">هر بار ۵ سؤال از بانک {fa(len(L["quiz"]))} سؤالی این درس انتخاب می‌شود؛ سؤال‌هایی که قبلاً اشتباه زده‌اید زودتر برمی‌گردند. '
-        f'حدنصاب قبولی {fa(int(AD.PASS * 100))}٪ (۴ از ۵) است و درس بعد با قبولی باز می‌شود.</p><div id="acQuiz" class="ac-quiz"></div></section>'
-        f'<section id="essay" class="ac-box"><h2>✍️ پرسش تشریحی</h2><p><b>{e(L["essay"]["q"])}</b></p>'
-        f'<textarea id="acEssay" rows="6" placeholder="پاسخ خود را اینجا بنویسید؛ فقط در مرورگر خودتان ذخیره می‌شود."></textarea>'
-        f'<details class="ac-rub"><summary>بعد از نوشتن، پاسخ خود را با این معیارها بسنجید</summary><p class="note">خودارزیابی: هر نکته‌ای را که پاسخ شما به‌روشنی پوشش داده علامت بزنید.</p>'
+        f'<section id="example" class="ac-box"><h2>{U("🌍 مثال واقعی:")} {e(L["example"]["title"])}</h2>{paras(L["example"]["body"])}</section>'
+        f'<section id="terms"><h2>{U("🔤 واژگان تخصصی")}</h2><div class="ac-terms">{terms}</div></section>'
+        f'<section id="key"><h2>{U("🔑 نکات کلیدی")}</h2><ul class="ac-list">{"".join(f"<li>{e(x)}</li>" for x in L["key"])}</ul></section>'
+        f'<section id="mistakes"><h2>{U("⚠️ اشتباهات رایج")}</h2><ul class="ac-list warn">{"".join(f"<li>{e(x)}</li>" for x in L["mistakes"])}</ul></section>'
+        f'<section id="exercise" class="ac-box"><h2>{U("🛠 تمرین عملی:")} {e(ex["title"])}</h2><ol class="ac-steps">{"".join(f"<li>{e(s)}</li>" for s in ex["steps"])}</ol>'
+        f'<p><b>{U("✅ معیار درستی:")}</b> {e(ex["check"])}</p>{tool}'
+        f'<p class="ac-safe">{U("🔒 در هیچ تمرینی از سرمایهٔ واقعی، عبارت بازیابی (Seed Phrase)، کلید خصوصی یا اتصال کیف پول اصلی استفاده نکنید.")}</p>'
+        f'<label class="ac-check"><input type="checkbox" id="acEx"> {U("تمرین را انجام دادم و با معیار بالا بررسی کردم")}</label></section>'
+        f'<section id="quiz"><h2>{U("📝 آزمون تطبیقی")}</h2><p class="note">'
+        + U("هر بار ۵ سؤال از بانک {n} سؤالی این درس انتخاب می‌شود؛ سؤال‌هایی که قبلاً اشتباه زده‌اید زودتر برمی‌گردند. حدنصاب قبولی {p}٪ (۴ از ۵) است و درس بعد با قبولی باز می‌شود.").format(n=fa(len(L["quiz"])), p=fa(int(AD.PASS * 100)))
+        + '</p><div id="acQuiz" class="ac-quiz"></div></section>'
+        f'<section id="essay" class="ac-box"><h2>{U("✍️ پرسش تشریحی")}</h2><p><b>{e(L["essay"]["q"])}</b></p>'
+        f'<textarea id="acEssay" rows="6" placeholder="{U("پاسخ خود را اینجا بنویسید؛ فقط در مرورگر خودتان ذخیره می‌شود.")}"></textarea>'
+        f'<details class="ac-rub"><summary>{U("بعد از نوشتن، پاسخ خود را با این معیارها بسنجید")}</summary><p class="note">{U("خودارزیابی: هر نکته‌ای را که پاسخ شما به‌روشنی پوشش داده علامت بزنید.")}</p>'
         + "".join(f'<label class="ac-check"><input type="checkbox" class="acRub" data-i="{i}"> {e(r)}</label>' for i, r in enumerate(L["essay"]["rubric"]))
         + f'<p class="ac-out" id="acEssayOut"></p></details></section>'
-        f'<section id="tutor" class="ac-box"><h2>🤖 دستیار آموزشی</h2><p class="note">دستیار آفلاین آکادمی: پاسخ‌ها فقط از متن درس‌ها و واژگان همین آکادمی پیدا می‌شوند و منبع هر پاسخ نشان داده می‌شود. '
-        f'هوش مصنوعی مولد نیست، حدس نمی‌زند و هیچ سیگنال خرید و فروشی نمی‌دهد.</p>'
+        f'<section id="tutor" class="ac-box"><h2>{U("🤖 دستیار آموزشی")}</h2><p class="note">{U("دستیار آفلاین آکادمی: پاسخ‌ها فقط از متن درس‌ها و واژگان همین آکادمی پیدا می‌شوند و منبع هر پاسخ نشان داده می‌شود. هوش مصنوعی مولد نیست، حدس نمی‌زند و هیچ سیگنال خرید و فروشی نمی‌دهد.")}</p>'
         f'<div class="ac-tutor"><div id="acChat" class="ac-chat" aria-live="polite"></div>'
-        f'<form id="acAsk" class="ac-ask"><input id="acQ" maxlength="200" placeholder="مثلاً: فرق کلید عمومی و خصوصی چیست؟" autocomplete="off"><button class="ac-btn" type="submit">بپرس</button></form>'
-        f'<div class="ac-quick"><button type="button" class="ac-chip" data-tq="simple">ساده‌تر توضیح بده</button><button type="button" class="ac-chip" data-tq="example">مثال بزن</button>'
-        f'<button type="button" class="ac-chip" data-tq="quizme">از من سؤال بپرس</button><button type="button" class="ac-chip" data-tq="weak">نقطهٔ ضعف من چیست؟</button></div></div></section>'
-        f'<section id="sources"><h2>📎 منابع مطالعاتی</h2><ul class="ac-list">{src}</ul>'
-        f'<p class="ac-mastery"><b>🏁 معیار تسلط بر این درس:</b> {e(L["mastery"])}</p></section>'
+        f'<form id="acAsk" class="ac-ask"><input id="acQ" maxlength="200" placeholder="{U("مثلاً: فرق کلید عمومی و خصوصی چیست؟")}" autocomplete="off"><button class="ac-btn" type="submit">{U("بپرس")}</button></form>'
+        f'<div class="ac-quick"><button type="button" class="ac-chip" data-tq="simple">{U("ساده‌تر توضیح بده")}</button><button type="button" class="ac-chip" data-tq="example">{U("مثال بزن")}</button>'
+        f'<button type="button" class="ac-chip" data-tq="quizme">{U("از من سؤال بپرس")}</button><button type="button" class="ac-chip" data-tq="weak">{U("نقطهٔ ضعف من چیست؟")}</button></div></div></section>'
+        f'<section id="sources"><h2>{U("📎 منابع مطالعاتی")}</h2><ul class="ac-list">{src}</ul>'
+        f'<p class="ac-mastery"><b>{U("🏁 معیار تسلط بر این درس:")}</b> {e(L["mastery"])}</p></section>'
         f'<div class="ac-nav">{nav}</div></div>'
         f'<script type="application/json" id="acQ0">{BP.sj(quiz)}</script>{mapscript(M)}'
     )
-    ld = {"@context": "https://schema.org", "@type": "LearningResource", "name": L["title"], "inLanguage": "fa", "isAccessibleForFree": True,
+    ld = {"@context": "https://schema.org", "@type": "LearningResource", "name": L["title"], "inLanguage": LG, "isAccessibleForFree": True,
           "educationalLevel": LV_EN[L["level"]], "timeRequired": f"PT{L['minutes']}M", "teaches": L["goal"],
-          "isPartOf": {"@type": "Course", "name": f"CRYPTO MASTER ACADEMY — {f['title']}", "url": f"{SITE}/academy/{f['id']}/"},
+          "isPartOf": {"@type": "Course", "name": f"CRYPTO MASTER ACADEMY — {f['title']}", "url": f"{SITE}{ab}/{f['id']}/"},
           "provider": {"@type": "Organization", "name": "entekhab.net"}}
-    return BP.page(f"academy/{f['id']}/{lid}/", f"{L['title']} — آکادمی کریپتو", L["goal"], body,
-                   HEAD + f'<script type="application/ld+json">{BP.sj(ld)}</script>' + foot_js())
+    if L.get("video"):
+        ld["video"] = {"@type": "VideoObject", "name": L["title"], "description": L["goal"], "embedUrl": f"https://www.youtube-nocookie.com/embed/{L['video']}",
+                       "thumbnailUrl": f"https://i.ytimg.com/vi/{L['video']}/hqdefault.jpg", "uploadDate": ODM_FILM_DATE}
+    return BP.page(f"{ab.strip('/')}/{f['id']}/{lid}/", f"{L['title']} — {U('آکادمی کریپتو')}", L["goal"], body,
+                   HEAD + alt_head(f, lid) + f'<script type="application/ld+json">{BP.sj(ld)}</script>' + foot_js(), lang=LG)
 
 
 # ------------------------------------------------------------------ faculty
 def faculty_page(f, M):
+    ab = acbase(f)
     if f["mod"]:
         cs = ""
         for c in f["courses"]:
-            items = "".join(f'<li class="ac-li" data-lid="{L["id"]}"><a href="/academy/{f["id"]}/{L["id"]}/"><span class="ac-dot"></span>'
-                            f'<span class="ac-lt">{e(L["title"])}</span><small>سطح {fa(L["level"])} · {fa(L["minutes"])} دقیقه</small><span class="ac-sc"></span></a></li>'
+            items = "".join(f'<li class="ac-li" data-lid="{L["id"]}"><a href="{ab}/{f["id"]}/{L["id"]}/"><span class="ac-dot"></span>'
+                            f'<span class="ac-lt">{e(L["title"])}</span><small>{U("سطح")} {fa(L["level"])} · {fa(L["minutes"])} {U("دقیقه")}{" · 🎬" if L.get("video") else ""}</small><span class="ac-sc"></span></a></li>'
                             for L in c["lessons"])
             cs += f'<div class="ac-course"><h3>{e(c["title"])} <small class="ac-en" dir="ltr">{e(c.get("en", ""))}</small></h3><ul class="ac-ul">{items}</ul></div>'
-        pj = f["mod"].PROJECT
-        tool = f'<p><a class="ac-btn ghost" href="{e(pj["tool"])}">🧪 ابزار پروژه</a></p>' if pj.get("tool") else ""
-        proj = (f'<section id="project" class="ac-box"><h2>🧩 پروژهٔ عملی: {e(pj["title"])}</h2><p>{e(pj["brief"])}</p>'
-                f'<h3>خروجی‌های لازم</h3><ol class="ac-steps">{"".join(f"<li>{e(x)}</li>" for x in pj["deliverables"])}</ol>{tool}'
-                f'<h3>تحویل و ارزیابی</h3><p class="note">گزارش یا خلاصهٔ پروژه را بنویسید (یا لینک سند خود را بگذارید)، سپس با معیارهای زیر خودارزیابی کنید. '
-                f'پروژه وقتی پذیرفته می‌شود که همهٔ معیارها برقرار باشد. هرگز عبارت بازیابی، کلید خصوصی یا اطلاعات حساب را در گزارش ننویسید.</p>'
-                f'<textarea id="acProj" rows="7" placeholder="گزارش پروژه یا لینک آن…"></textarea>'
+        pj = f["project"]
+        tool = f'<p><a class="ac-btn ghost" href="{e(pj["tool"])}">{U("🧪 ابزار پروژه")}</a></p>' if pj.get("tool") else ""
+        proj = (f'<section id="project" class="ac-box"><h2>{U("🧩 پروژهٔ عملی:")} {e(pj["title"])}</h2><p>{e(pj["brief"])}</p>'
+                f'<h3>{U("خروجی‌های لازم")}</h3><ol class="ac-steps">{"".join(f"<li>{e(x)}</li>" for x in pj["deliverables"])}</ol>{tool}'
+                f'<h3>{U("تحویل و ارزیابی")}</h3><p class="note">{U("گزارش یا خلاصهٔ پروژه را بنویسید (یا لینک سند خود را بگذارید)، سپس با معیارهای زیر خودارزیابی کنید. پروژه وقتی پذیرفته می‌شود که همهٔ معیارها برقرار باشد. هرگز عبارت بازیابی، کلید خصوصی یا اطلاعات حساب را در گزارش ننویسید.")}</p>'
+                f'<textarea id="acProj" rows="7" placeholder="{U("گزارش پروژه یا لینک آن…")}"></textarea>'
                 + "".join(f'<label class="ac-check"><input type="checkbox" class="acPR" data-i="{i}"> {e(r)}</label>' for i, r in enumerate(pj["rubric"]))
-                + '<p><button class="ac-btn" id="acProjBtn" type="button">ثبت پروژه</button> <span class="ac-out" id="acProjOut"></span></p></section>')
-        exam = ('<section id="exam" class="ac-box"><h2>🏛 آزمون جامع دانشکده</h2><p class="note">۱۵ سؤال تصادفی از همهٔ درس‌های دانشکده؛ حدنصاب قبولی ۸۰٪. '
-                'بعد از تسلط بر همهٔ درس‌ها باز می‌شود. قبولی در این آزمون، دانشکدهٔ بعد را باز می‌کند.</p><div id="acExam" class="ac-quiz"></div></section>')
-        cert = ('<section id="cert" class="ac-box"><h2>🏅 گواهی دانشکده</h2><div id="acCert"></div>'
-                '<p class="note">گواهی درون‌سامانه‌ای entekhab.net است و مدرک رسمی یا مجوز حرفه‌ای محسوب نمی‌شود.</p></section>')
+                + f'<p><button class="ac-btn" id="acProjBtn" type="button">{U("ثبت پروژه")}</button> <span class="ac-out" id="acProjOut"></span></p></section>')
+        exam = (f'<section id="exam" class="ac-box"><h2>{U("🏛 آزمون جامع دانشکده")}</h2><p class="note">{U("۱۵ سؤال تصادفی از همهٔ درس‌های دانشکده؛ حدنصاب قبولی ۸۰٪. بعد از تسلط بر همهٔ درس‌ها باز می‌شود. قبولی در این آزمون، دانشکدهٔ بعد را باز می‌کند.")}</p><div id="acExam" class="ac-quiz"></div></section>')
+        cert = (f'<section id="cert" class="ac-box"><h2>{U("🏅 گواهی دانشکده")}</h2><div id="acCert"></div>'
+                f'<p class="note">{U("گواهی درون‌سامانه‌ای entekhab.net است و مدرک رسمی یا مجوز حرفه‌ای محسوب نمی‌شود.")}</p></section>')
         bank = [{"l": L["id"], "i": i, "q": q["q"], "o": q["o"], "a": q["a"], "why": q["why"], "sec": q["sec"], "t": L["title"]}
                 for L in f["lessons"] for i, q in enumerate(L["quiz"])]
         main = (f'<div class="pbar"><i id="acFacBar" style="width:0"></i></div><p class="note" id="acFacTxt"></p>'
-                f'<h2>📚 دوره‌ها و درس‌ها</h2>{cs}{exam}{proj}{cert}'
+                f'<h2>{U("📚 دوره‌ها و درس‌ها")}</h2>{cs}{exam}{proj}{cert}'
                 f'<script type="application/json" id="acBank">{BP.sj(bank)}</script>')
     else:
         pl = "".join(f'<div class="ac-course planned"><h3>{e(t)}</h3><ul class="ac-ul">{"".join(f"<li><span class=ac-dot></span> {e(x)}</li>" for x in ls)}</ul></div>'
@@ -195,16 +267,18 @@ def faculty_page(f, M):
                 f'درس‌ها پس از تکمیل محتوای علمی، تمرین و آزمون منتشر می‌شوند. تا آن زمان می‌توانید از <a href="/academy/lab/">آزمایشگاه</a> استفاده کنید.</div>'
                 f'<h2>🗺 سرفصل‌های برنامه‌ریزی‌شده</h2>{pl}')
     lo, hi = f["lv"]
-    body = (topbar(['<a href="/academy/">آکادمی</a>', e(f["title"])])
-            + f'<div id="ac" data-page="faculty" data-fid="{f["id"]}">'
-            + f'<div class="ac-head{" ekg" if f["id"] in GLOW else ""}"><p class="ac-kicker">دانشکدهٔ {fa(f["n"])} از {fa(N_FAC)}</p>'
+    free = f'<p class="note">{U("این دانشکده برای همه باز است و پیش‌نیاز دانشکده‌های دیگر را ندارد.")}</p>' if f.get("free") else ""
+    body = (topbar([f'<a href="/academy/">{U("آکادمی")}</a>', e(f["title"])], alt_of(f))
+            + f'<div id="ac" data-page="faculty" data-fid="{f["id"]}" data-base="{ab}">'
+            + f'<div class="ac-head{" ekg" if f["id"] in GLOW else ""}"><p class="ac-kicker">{U("دانشکدهٔ")} {fa(f["n"])} {U("از")} {fa(N_FAC)}</p>'
             f'<h1>{f["icon"]} {e(f["title"])}</h1><p class="ac-en" dir="ltr">{e(f["en"])}</p>'
-            f'<div class="ac-facts"><span>سطح {fa(lo)} تا {fa(hi)} · {LV_FA[lo]} تا {LV_FA[hi]}</span>'
-            + (f'<span>{fa(len(f["lessons"]))} درس</span><span>{fa(sum(len(L["quiz"]) for L in f["lessons"]))} سؤال</span>' if f["mod"] else '<span>در حال تولید</span>')
+            f'<div class="ac-facts"><span>{U("سطح")} {fa(lo)} {U("تا")} {fa(hi)} · {lvname(lo)} {U("تا")} {lvname(hi)}</span>'
+            + (f'<span>{fa(len(f["lessons"]))} {U("درس")}</span><span>{fa(sum(len(L["quiz"]) for L in f["lessons"]))} {U("سؤال")}</span>' if f["mod"] else '<span>در حال تولید</span>')
             + '</div></div>'
-            + f'<div class="ac-lock" id="acLock" hidden></div><p class="txt">{e(f["summary"])}</p><div class="ac-goal"><b>🎯 خروجی دانشکده:</b> {e(f["outcome"])}</div>'
+            + f'<div class="ac-lock" id="acLock" hidden></div><p class="txt">{e(f["summary"])}</p>{free}<div class="ac-goal"><b>{U("🎯 خروجی دانشکده:")}</b> {e(f["outcome"])}</div>'
             f'{main}</div>{mapscript(M)}')
-    return BP.page(f"academy/{f['id']}/", f"{f['title']} — آکادمی کریپتو entekhab", f["summary"], body, HEAD + foot_js())
+    return BP.page(f"{ab.strip('/')}/{f['id']}/", f"{f['title']} — {U('آکادمی کریپتو entekhab')}", f["summary"], body,
+                   HEAD + alt_head(f) + foot_js(), lang=LG)
 
 
 # ------------------------------------------------------------------ home
@@ -349,7 +423,58 @@ def candles():
     return n
 
 
+def ckb_faculties(F):
+    """the faculties as the Kurdish pages see them: Kurdish title, courses, lessons and project where there are any"""
+    out = []
+    for f in F:
+        m = f["mod"]
+        if f["id"] not in KU_FACS:
+            out.append(f)
+            continue
+        k = f.get("ckb", {})
+        ls = {L["id"]: L for L in m.CKB}
+        courses = [{**c, "title": c.get("ckb", c["title"]), "lessons": [ls[L["id"]] for L in c["lessons"]]} for c in f["courses"]]
+        out.append({**f, "title": k.get("title", f["title"]), "summary": k.get("summary", f["summary"]), "outcome": k.get("outcome", f["outcome"]),
+                    "courses": courses, "lessons": [L for c in courses for L in c["lessons"]],
+                    "project": getattr(m, "PROJECT_CKB", f["project"])})
+    return out
+
+
+def build_ckb(F):
+    """Kurdish (Sorani) pages for the faculties that have them: /ckb/academy/<fid>/… (scripts/krd_paths.py then moves
+    them to /krd/academy/<fid>/…). Progress is shared with the Persian pages: same lesson ids, same localStorage."""
+    global LG
+    LG = "ckb"
+    try:
+        FK = ckb_faculties(F)
+        M = acmap(FK)
+        urls, idx = [], []
+        for f in FK:
+            if f["id"] not in KU_FACS:
+                continue
+            titles = {L["id"]: L["title"] for L in f["lessons"]}
+            ls = f["lessons"]
+            for i, L in enumerate(ls):
+                urls.append(lesson_page(f, L, (f["id"], ls[i - 1]) if i else None, (f["id"], ls[i + 1]) if i + 1 < len(ls) else None, M, titles))
+                u = f"/ckb/academy/{f['id']}/{L['id']}/"
+                for k in ("beginner", "intermediate", "expert"):
+                    idx += [{"l": L["id"], "s": k, "u": u + "#" + k, "t": L["title"], "x": p} for p in L[k]]
+                idx += [{"l": L["id"], "s": "example", "u": u + "#example", "t": L["title"], "x": p} for p in L["example"]["body"]]
+                idx += [{"l": L["id"], "s": "key", "u": u + "#key", "t": L["title"], "x": x} for x in L["key"]]
+                idx += [{"l": L["id"], "s": "mistakes", "u": u + "#mistakes", "t": L["title"], "x": x} for x in L["mistakes"]]
+                idx += [{"l": L["id"], "s": "term", "u": u + "#terms", "t": L["title"], "x": f'{t["fa"]} ({t["en"]}): {t["def"]} نموونە: {t["ex"]}',
+                         "term": [norm(t["fa"]).lower(), t["en"].lower()]} for t in L["terms"]]
+            urls.append(faculty_page(f, M))
+        if idx:
+            write_json("index-ckb.json", idx)
+        return urls
+    finally:
+        LG = "fa"
+
+
 def build():
+    KU_FACS.clear()
+    KU_FACS.update(ku_facs())
     F = ordered()
     M = acmap(F)
     urls = [home_page(F, M)]
@@ -370,6 +495,7 @@ def build():
                             'معافیت جای گواهی را نمی‌گیرد؛ برای گواهی باید آزمون جامع و پروژهٔ همان دانشکده را بگذرانید.</p><div id="acPl" class="ac-quiz"></div></div>', M))
     urls.append(glossary_page(F, M))
     urls.append(lab_page(M))
+    urls += build_ckb(F)
     nb, ni = data_files(F)
     nc = candles()
     print(f"academy pages: {len(urls)} · bank {nb} · index {ni} · candle files {nc}")

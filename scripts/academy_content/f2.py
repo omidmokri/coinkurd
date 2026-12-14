@@ -1059,3 +1059,9 @@ LESSONS = [
         "mastery": "بتوانید مدل تأیید هر پل را تشخیص دهید، علت فنی دو هک بزرگ را توضیح دهید و برای یک پل واقعی ارزیابی ریسک مکتوب و مستند ارائه کنید.",
     },
 ]
+
+# مسیر تخصصی (و در دانشکدهٔ ۹ پروژهٔ پژوهشی) که تا ۱۴ دسامبر ۲۰۲۶ در دانشکدهٔ ۱۲ بود — scripts/academy_content/tracks.py
+from academy_content.tracks import moved as _moved  # noqa: E402
+_c, _l = _moved("f2")
+COURSES += _c
+LESSONS += _l

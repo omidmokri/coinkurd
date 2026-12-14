@@ -285,7 +285,7 @@ def hub_page(F, per):
     # a ring of faculty-to-faculty edges so the clusters do not fly apart
     chain = [("f1", "f2"), ("f2", "f3"), ("f3", "f4"), ("f4", "f5"), ("f5", "f6"), ("f6", "f13"),
              ("f6", "f9"), ("f9", "f10"), ("f3", "f7"), ("f2", "f8"), ("f8", "f7"), ("f2", "f11"),
-             ("f7", "f12"), ("f9", "f12"), ("f10", "f5"), ("f11", "f3"), ("f13", "f9")]
+             ("f9", "f12"), ("f10", "f12"), ("f10", "f5"), ("f11", "f3"), ("f13", "f9")]
     have = {n["id"] for n in nodes}
     links += [[a, b, 230] for a, b in chain if a in have and b in have]
 
@@ -310,7 +310,7 @@ def hub_page(F, per):
 
     legend = "".join(f'<span><i style="background:{v[1]}"></i>'
                      + tri(e(v[0][0]), e(v[0][1]), e(v[0][2])) + "</span>"
-                     for v in MD.CLUSTERS.values())
+                     for k, v in MD.CLUSTERS.items() if k in set(MD.CLUSTER.values()))
     payload = {"nodes": nodes, "links": links, "find": find, "clusters": clusters,
                "nores": t3("nores")[0]}
     total = num3(sum(len(v) for v in per.values()))
