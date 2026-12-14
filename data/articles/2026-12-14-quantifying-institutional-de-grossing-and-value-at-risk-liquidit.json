@@ -1,0 +1,809 @@
+{
+ "slug": "2026-12-14-quantifying-institutional-de-grossing-and-value-at-risk-liquidit",
+ "date": "2026-12-14",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-14T21:29:16+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX",
+  "BTC",
+  "US10Y",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 7066.17,
+   "chg_1d": 0.28,
+   "chg_1w": -3.16,
+   "chg_1m": -7.26,
+   "chg_1y": 2.61,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 26312.85,
+   "chg_1d": 1.28,
+   "chg_1w": -2.17,
+   "chg_1m": -7.27,
+   "chg_1y": 2.08,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 105.51,
+   "chg_1d": -0.15,
+   "chg_1w": 0.58,
+   "chg_1m": 2.53,
+   "chg_1y": 6.8,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-11",
+   "close": 4.883,
+   "chg_1d": -0.93,
+   "chg_1w": -2.77,
+   "chg_1m": -2.3,
+   "chg_1y": 17.27,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-13",
+   "close": 47601.21,
+   "chg_1d": -0.05,
+   "chg_1w": 2.53,
+   "chg_1m": -30.32,
+   "chg_1y": -47.25,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-10",
+   "close": 4.93,
+   "chg_1m": 0.05,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   [
+    [
+     9,
+     10
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     11
+    ],
+    [],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [
+     15,
+     16
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     1
+    ],
+    [
+     3
+    ],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "concept",
+   "evidence",
+   "practice",
+   "example"
+  ],
+  "checklist": [
+   [
+    7,
+    12
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    11
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "mistakes": [
+   [
+    9,
+    10
+   ],
+   [
+    13
+   ]
+  ],
+  "terms": [
+   [
+    11
+   ],
+   [
+    9
+   ],
+   [
+    12
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "500000 × 7.26 ÷ 100",
+      "result": "36300",
+      "given": {
+       "hypothetical SPX allocation (USD)": 500000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "500000 × 30.32 ÷ 100",
+      "result": "151600",
+      "given": {
+       "hypothetical BTC allocation (USD)": 500000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "36300 + 151600",
+      "result": "187900",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "187900 ÷ 1000000 × 100",
+      "result": "18.79",
+      "given": {
+       "hypothetical initial portfolio (USD)": 1000000.0
+      }
+     }
+    ]
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Quantifying Institutional De Grossing and Value at Risk Liquidity Drains",
+   "dek": "Learn how institutional hedge fund de-grossing and risk constraints trigger forced cross-asset liquidations, and discover practical methods to navigate liquidity vacuums.",
+   "sections": [
+    {
+     "h": "The December De-Grossing Wave: Market Context & Hawkish Repricing",
+     "t": [
+      "On December 11, 2026, the S&P 500 index closed at 7066.17, marking a 1-month drop of 7.26%, while the Nasdaq 100 index closed at 26312.85, down 7.27% over the same monthly interval. On December 13, 2026, Bitcoin closed at 47601.21, representing a 30.32% decline over 1 month.",
+      "On Monday, December 14, 2026, St. Louis Fed President Alberto Musalem indicated in an interview on CNBC's Squawk Box that he expects additional interest rate increases will be necessary through the spring to lower inflation back to the central bank's target. Musalem emphasized that the central bank has missed its 2% inflation target for more than 5½ years running, following the Federal Open Market Committee's recent decision to approve a quarter percentage point rate hike. On December 11, 2026, the US 10-year yield stood at 4.883%, while the US dollar index traded at 105.51.",
+      "Market reporting on December 14, 2026, indicated that big funds are backing away from US stocks just ahead of a record $7.7 trillion options event. High market volatility and stock selling have led investing experts to take a closer look at mass hedge fund moves as a swing factor."
+     ]
+    },
+    {
+     "h": "The Mechanics of Institutional Leverage: Gross vs. Net Exposure",
+     "t": [
+      "A hedge fund is a pooled investment fund that holds liquid assets and makes use of complex trading and risk management techniques—including short selling and the use of leverage and derivative instruments—to aim to improve investment performance and insulate returns from market risk. Deleveraging refers to the reduction of the leverage ratio, or the percentage of debt in the balance sheet of a single economic entity.",
+      "Portfolio risk managers evaluate exposure along two distinct axes: gross exposure and net exposure. Gross exposure is defined as the total absolute sum of all long positions and short positions held by a fund. In contrast, net exposure is calculated as the total value of long positions minus the total value of short positions.",
+      "During periods of low price volatility, prime brokers allow funds to expand gross leverage to capture micro-arbitrage returns across correlated instruments. However, when asset volatility increases, prime brokers enforce strict leverage caps to manage counterparty credit risk. To meet prime brokerage margin calls, funds are compelled to initiate de-grossing—a process where managers simultaneously close long positions and cover short positions. De-grossing rapidly reduces total gross balance sheet footprint, generating heavy sell orders in long assets regardless of the fund's net directional conviction."
+     ]
+    },
+    {
+     "h": "Value-at-Risk (VaR) Constraints and Forced Liquidation Trajectories",
+     "t": [
+      "Value at Risk (VaR) is a metric that estimates how much a set of investments might lose, given normal market conditions, in a set time period. Firms and regulators in the financial industry rely on VaR to gauge the amount of assets needed to cover possible losses.",
+      "A VaR breach occurs when real-time market movements generate volatility levels that push estimated portfolio losses above predefined risk thresholds set by internal compliance mandate or prime brokerage agreements. Because parametric VaR models directly incorporate historical asset variance and cross-asset correlations, a sharp increase in daily market volatility automatically inflates a portfolio's calculated VaR value, even if position sizes remain unchanged.",
+      "Market liquidity is a feature of a market whereby an individual or firm can quickly purchase or sell an asset without causing a drastic change in the asset's price. In a liquid market, one can sell quickly without having to accept a significantly lower price, whereas in an illiquid market, an asset must be discounted in order to sell quickly."
+     ]
+    },
+    {
+     "h": "Academic Insights: Liquidity Spirals and Quantitative De-risking",
+     "t": [
+      "A study provided a model showing that market liquidity and funding liquidity interact dynamically to produce liquidity spirals. When asset prices decline, margin requirements restrict trader funding liquidity, forcing asset sales that depress market liquidity further.",
+      "A study examined hedge fund US Treasury trading during the March 2020 market turmoil. The average US Treasury-trading hedge fund experienced a return of -7% and reduced its US Treasury exposure by close to 20%. Funds accumulated 20% higher cash holdings as a precautionary liquidity buffer, with funds predominantly trading the cash-futures basis facing greater margin pressure and reducing exposures most.",
+      "A study found that top liquidity-timing hedge fund managers outperformed bottom timers by 4.0% to 5.5% annually on a risk-adjusted basis by adjusting portfolio exposure in response to shifting market liquidity conditions. Furthermore, research noted that $8 trillion of U.S. stock market wealth was lost between October 2007 and October 2008."
+     ]
+    },
+    {
+     "h": "Practical Framework: Tracking Order Book Depth and Funding Spreads Today",
+     "t": [
+      "Market liquidity represents a financial market's capacity to absorb buying or selling transactions quickly without causing drastic asset price movements. In highly liquid markets, traders can execute large orders with minimal price impact, whereas in illiquid markets, rapid execution requires accepting significant price discounts.",
+      "On December 11, 2026, the US dollar index traded at 105.51 while the US 10-year yield stood at 4.883%.",
+      "Big funds are backing away from US stocks just ahead of a record $7.7 trillion options event."
+     ]
+    },
+    {
+     "h": "Worked Example: Calculating VaR Thresholds on SPX and BTC Portfolios",
+     "t": [
+      "On December 11, 2026, the S&P 500 closed at 7066.17, reflecting a 1-month decline of 7.26%. Applying this 7.26% monthly drop to the hypothetical $500,000 S&P 500 position results in a dollar loss of $36,300.",
+      "On December 13, 2026, Bitcoin closed at 47601.21, reflecting a 1-month decline of 30.32%. Applying this 30.32% monthly drop to the hypothetical $500,000 Bitcoin position results in a dollar loss of $151,600.",
+      "Summing the realized monthly losses from both asset classes yields a total combined portfolio drawdown of $187,900.",
+      "Dividing the total combined loss of $187,900 by the initial $1,000,000 portfolio value demonstrates a total realized portfolio drawdown of 18.79%."
+     ]
+    }
+   ],
+   "checklist": [
+    "Market liquidity involves the trade-off between the price at which an asset can be sold and how quickly it can be sold, such as ahead of a record $7.7 trillion options event.",
+    "On December 11, 2026, the US 10-year yield stood at 4.883% and the US dollar index traded at 105.51.",
+    "Value at Risk (VaR) estimates how much a set of investments might lose, given normal market conditions, in a set time period.",
+    "Deleveraging refers to reducing the leverage ratio of an economic entity, whereas hedge funds are pooled investment funds holding liquid assets that employ short selling and leverage."
+   ],
+   "mistakes": [
+    "Deleveraging refers to the reduction of the leverage ratio or the percentage of debt on the balance sheet of an economic entity.",
+    "Ignoring the reinforcing feedback loop between funding liquidity and market liquidity."
+   ],
+   "terms": [
+    [
+     "Value at Risk (VaR)",
+     "A financial risk metric estimating the potential loss of an investment set over a given period under standard market conditions."
+    ],
+    [
+     "Deleveraging",
+     "The microeconomic process of reducing the balance sheet leverage ratio or debt percentage of a financial entity."
+    ],
+    [
+     "Market Liquidity",
+     "The ease with which an asset can be bought or sold quickly without causing a significant change in its price."
+    ],
+    [
+     "Hedge Fund",
+     "A pooled investment fund that utilizes liquid assets alongside short selling, leverage, and derivative strategies to optimize performance."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "کمی‌سازی اهرم‌زدایی ناخالص نهادی و خروج نقدینگی ناشی از ارزش در معرض ریسک (VaR)",
+   "dek": "بیاموزید که چگونه اهرم‌زدایی ناخالص (De-grossing) صندوق‌های پوشش ریسک نهادی و محدودیت‌های ریسک منجر به نقدسازی اجباری دارایی‌های مختلف می‌شوند، و با روش‌های کاربردی برای مواجهه با خلاءهای نقدینگی آشنا شوید.",
+   "sections": [
+    {
+     "h": "موج اهرم‌زدایی ناخالص در دسامبر: بافتار بازار و بازتسعیر انقباضی",
+     "t": [
+      "در ۱۱ دسامبر ۲۰۲۶، شاخص S&P 500 در سطح ۷۰۶۶.۱۷ بسته شد که نشان‌دهنده افت ۱ ماهه ۷.۲۶ درصدی بود، در حالی که شاخص Nasdaq 100 در سطح ۲۶۳۱۲.۸۵ بسته شد که کاهش ۷.۲۷ درصدی را در همان بازه زمانی ماهانه ثبت کرد. در ۱۳ دسامبر ۲۰۲۶، بیت‌کوین در سطح ۴۷۶۰۱.۲۱ بسته شد که بیانگر افت ۳۰.۳۲ درصدی طی ۱ ماه بود.",
+      "در روز دوشنبه ۱۴ دسامبر ۲۰۲۶، آلبرتو مسلم، رئیس فدرال رزرو سنت لوئیس، در مصاحبه‌ای با برنامه Squawk Box شبکه CNBC اشاره کرد که انتظار دارد افزایش بیشتر نرخ بهره تا بهار برای بازگرداندن تورم به سطح هدف بانک مرکزی ضروری باشد. مسلم تأکید کرد که در پی تصمیم اخیر کمیته بازار آزاد فدرال برای تصویب افزایش ربع درصدی نرخ بهره، بانک مرکزی بیش از ۵.۵ سال متوالی است که در دستیابی به هدف تورمی ۲ درصدی خود ناکام مانده است. در ۱۱ دسامبر ۲۰۲۶، بازدهی ۱۰ ساله اوراق قرضه آمریکا در سطح ۴.۸۸۳% قرار داشت، در حالی که شاخص دلار آمریکا در سطح ۱۰۵.۵۱ معامله می‌شد.",
+      "گزارش‌های بازار در ۱۴ دسامبر ۲۰۲۶ نشان داد که صندوق‌های بزرگ درست پیش از سررسید بی‌سابقه ۷.۷ تریلیون دلاری اختیارات معامله، در حال عقب‌نشینی از سهام ایالات متحده هستند. نوسانات بالای بازار و فروش سهام، کارشناسان سرمایه‌گذاری را بر آن داشته تا به حرکات توده‌ای صندوق‌های پوشش ریسک به عنوان یک عامل تعیین‌کننده با دقت بیشتری بنگرند."
+     ]
+    },
+    {
+     "h": "مکانیسم اهرم مالی نهادی: مواجهه ناخالص در برابر خالص",
+     "t": [
+      "صندوق پوشش ریسک (Hedge Fund) یک صندوق سرمایه‌گذاری مشترک است که دارایی‌های نقد را نگهداری کرده و از تکنیک‌های پیچیده معاملاتی و مدیریت ریسک — از جمله فروش استقراضی (Short Selling) و استفاده از اهرم و ابزارهای مشتقه — برای بهبود عملکرد سرمایه‌گذاری و ایزوله‌سازی بازده از ریسک بازار بهره می‌برد. اهرم‌زدایی (Deleveraging) به کاهش نسبت اهرم مالی، یا درصد بدهی در ترازنامه یک نهاد اقتصادی واحد اشاره دارد.",
+      "مدیران ریسک پرتفوی، میزان مواجهه (Exposure) را در دو محور مجزا ارزیابی می‌کنند: مواجهه ناخالص (Gross Exposure) و مواجهه خالص (Net Exposure). مواجهه ناخالص به عنوان مجموع مطلق کلیه موقعیت‌های خرید (Long) و موقعیت‌های فروش (Short) تحت مدیریت صندوق تعریف می‌شود. در مقابل، مواجهه خالص از کسر ارزش کل موقعیت‌های فروش از ارزش کل موقعیت‌های خرید محاسبه می‌گردد.",
+      "در دوره‌های نوسان پایین قیمت، کارگزاران ارشد (Prime Brokers) به صندوق‌ها اجازه می‌دهند تا اهرم ناخالص خود را افزایش دهند تا بازدهی‌های آربیتراژ خرد را در میان ابزارهای دارای همبستگی کسب کنند. با این حال، زمانی که نوسان دارایی‌ها افزایش می‌یابد، کارگزاران ارشد سقف‌های اهرمی سختی را برای مدیریت ریسک اعتباری طرف مقابل اعمال می‌کنند. برای پاسخگویی به فراخوان‌های مارجین کارگزاری ارشد، صندوق‌ها مجبور به آغاز فرایند اهرم‌زدایی ناخالص (De-grossing) می‌شوند — فرایندی که در آن مدیران به‌طور هم‌زمان موقعیت‌های خرید را بسته‌اند و موقعیت‌های فروش را تسویه می‌کنند. اهرم‌زدایی ناخالص به‌سرعت اثر کلی ترازنامه ناخالص را کاهش داده و سفارش‌های فروش سنگینی را در دارایی‌های پوزیشن خرید، صرف‌نظر از دیدگاه جهت‌دار خالص صندوق ایجاد می‌کند."
+     ]
+    },
+    {
+     "h": "محدودیت‌های ارزش در معرض ریسک (VaR) و مسیرهای نقدسازی اجباری",
+     "t": [
+      "ارزش در معرض ریسک (VaR) معیاری است که میزان زیان احتمالی یک مجموعه از سرمایه‌گذاری‌ها را با توجه به شرایط عادی بازار در یک بازه زمانی مشخص برآورد می‌کند. شرکت‌ها و نهادهای تنظیم‌گر در صنعت مالی به VaR متکی هستند تا میزان دارایی‌های مورد نیاز برای پوشش زیان‌های احتمالی را بسنجند.",
+      "تخلف از VaR زمانی رخ می‌دهد که حرکات آنی بازار نوساناتی ایجاد کند که زیان‌های برآوردی پرتفوی را به بالاتری از حد آستانه ریسک تعیین‌شده توسط مصوبات داخلی یا توافقات کارگزاری ارشد سوق دهد. از آنجا که مدل‌های پارامتری VaR واریانس تاریخی دارایی‌ها و همبستگی‌های بین‌دارایی را مستقیماً وارد محاسبات می‌کنند، افزایش شدید نوسانات روزانه بازار به‌طور خودکار میزان VaR محاسبه‌شده پرتفوی را متورم می‌کند، حتی اگر اندازه پوزیشن‌ها بدون تغییر باقی مانده باشد.",
+      "نقدشوندگی بازار پدیده‌ای است که به واسطه آن یک فرد یا شرکت می‌تواند دارایی را به‌سرعت خریده یا بفروشد بدون آنکه تغییر شدیدی در قیمت دارایی ایجاد کند. در یک بازار نقد، شخص می‌تواند بدون نیاز به پذیرش قیمت بسیار پایین‌تر، به‌سرعت به فروش دست بزند، در حالی که در یک بازار غیرنقد، دارایی باید با تخفیف ارائه شود تا سریعاً به فروش برسد."
+     ]
+    },
+    {
+     "h": "دیدگاه‌های آکادمیک: مارپیچ‌های نقدینگی و ریسک‌زدایی کمی",
+     "t": [
+      "یک مطالعه مدلی ارائه داد که نشان می‌دهد نقدشوندگی بازار و نقدینگی تامین مالی (Funding Liquidity) به‌صورت پویا با یکدیگر تعامل دارند تا مارپیچ‌های نقدینگی ایجاد کنند. زمانی که قیمت دارایی‌ها افت می‌کند، الزامات مارجین نقدینگی تامین مالی معامله‌گران را محدود کرده و آن‌ها را مجبور به فروش دارایی می‌کند که این امر نقدشوندگی بازار را بیش از پیش کاهش می‌دهد.",
+      "یک مطالعه به بررسی معاملات اوراق خزانه آمریکا توسط صندوق‌های پوشش ریسک در جریان تلاطم بازار در مارس ۲۰۲۰ پرداخت. میانگین صندوق‌های پوشش ریسک فعال در معاملات اوراق خزانه آمریکا بازدهی ۷-% را تجربه کرده و مواجهه خود با اوراق خزانه آمریکا را نزدیک به ۲۰% کاهش دادند. صندوق‌ها به عنوان یک سپر نقدینگی احتیاطی ۲۰% دارایی نقد بیشتری ذخیره کردند، و صندوق‌هایی که عمدتاً به معامله بیسیس نقد-آتی پرداخته بودند، با فشار مارجین بیشتری مواجه شده و مواجهه خود را بیش از همه کاهش دادند.",
+      "یک مطالعه نشان داد که برترین مدیران صندوق‌های پوشش ریسک از نظر زمان‌بندی نقدینگی، با تعدیل مواجهه پرتفوی در پاسخ به تغییر شرایط نقدشوندگی بازار، سالانه ۴.۰% تا ۵.۵% بر اساس تعدیل ریسک نسبت به ضعیف‌ترین مدیران در زمان‌بندی عملکرد بهتری داشتند. علاوه بر این، تحقیقات اشاره کرد که ۸ تریلیون دلار از ثروت بازار سهام ایالات متحده بین اکتبر ۲۰۰۷ و اکتبر ۲۰۰۸ از دست رفته است."
+     ]
+    },
+    {
+     "h": "چارچوب کاربردی: ردیابی عمق دفتر سفارشات و اسپرد‌های تامین مالی امروز",
+     "t": [
+      "نقدشوندگی بازار نشان‌دهنده ظرفیت یک بازار مالی برای جذب سریع تراکنش‌های خرید یا فروش بدون ایجاد تغییرات شدید در قیمت دارایی است. در بازارهای با نقدشوندگی بالا، معامله‌گران می‌توانند سفارش‌های بزرگ را با حداقل اثر قیمتی اجرا کنند، در حالی که در بازارهای غیرنقد، اجرای سریع مستلزم پذیرش تخفیف‌های قیمتی قابل توجه است.",
+      "در ۱۱ دسامبر ۲۰۲۶، شاخص دلار آمریکا در سطح ۱۰۵.۵۱ معامله می‌شد در حالی که بازدهی ۱۰ ساله اوراق قرضه آمریکا در سطح ۴.۸۸۳% قرار داشت.",
+      "صندوق‌های بزرگ درست پیش از سررسید بی‌سابقه ۷.۷ تریلیون دلاری اختیارات معامله، در حال عقب‌نشینی از سهام ایالات متحده هستند."
+     ]
+    },
+    {
+     "h": "نمونه محاسباتی: محاسبه آستانه‌های VaR در پرتفوی‌های SPX و BTC",
+     "t": [
+      "در ۱۱ دسامبر ۲۰۲۶، شاخص S&P 500 در سطح ۷۰۶۶.۱۷ بسته شد که منعکس‌کننده کاهش ماهانه ۷.۲۶ درصدی بود. اعمال این افت ماهانه ۷.۲۶ درصدی روی پوزیشن فرضی ۵۰۰,۰۰۰ دلاری S&P 500 منجر به زیان دلاری ۳۶,۳۰۰ دلاری می‌شود.",
+      "در ۱۳ دسامبر ۲۰۲۶، بیت‌کوین در سطح ۴۷۶۰1.۲۱ بسته شد که منعکس‌کننده کاهش ماهانه ۳۰.۳۲ درصدی بود. اعمال این افت ماهانه ۳۰.۳۲ درصدی روی پوزیشن فرضی ۵۰۰,۰۰۰ دلاری بیت‌کوین منجر به زیان دلاری ۱۵۱,۶۰۰ دلاری می‌شود.",
+      "مجموع زیان‌های ماهانه محقق‌شده از هر دو کلاس دارایی منجر به کاهش (Drawdown) کلی پرتفوی به میزان ۱۸۷,۹۰۰ دلار می‌شود.",
+      "تقسیم زیان کل ترکیبی ۱۸۷,۹۰۰ دلاری بر ارزش اولیه پرتفوی ۱,۰۰۰,۰۰۰ دلاری، افت کلی محقق‌شده پرتفوی را به میزان ۱۸.۷۹% نشان می‌دهد."
+     ]
+    }
+   ],
+   "checklist": [
+    "نقدشوندگی بازار شامل تقابل بین قیمتی است که دارایی را می‌توان به آن فروخت و سرعت فروش آن، مانند پیش از سررسید بی‌سابقه ۷.۷ تریلیون دلاری اختیارات معامله.",
+    "در ۱۱ دسامبر ۲۰۲۶، بازدهی ۱۰ ساله اوراق قرضه آمریکا در سطح ۴.۸۸۳% و شاخص دلار آمریکا در سطح ۱۰۵.۵۱ قرار داشت.",
+    "ارزش در معرض ریسک (VaR) میزان زیانی که یک مجموعه از سرمایه‌گذاری‌ها ممکن است در شرایط عادی بازار و در یک بازه زمانی مشخص متحمل شوند را برآورد می‌کند.",
+    "اهرم‌زدایی به کاهش نسبت اهرم مالی یا درصد بدهی یک نهاد اقتصادی اشاره دارد، در حالی که صندوق‌های پوشش ریسک صندوق‌های سرمایه‌گذاری مشترکی هستند که دارایی‌های نقد را نگهداری کرده و از فروش استقراضی و اهرم استفاده می‌کنند."
+   ],
+   "mistakes": [
+    "اهرم‌زدایی به معنی کاهش نسبت اهرم یا درصد بدهی در ترازنامه یک نهاد اقتصادی است.",
+    "نادیده گرفتن حلقه بازخورد تقویت‌کننده میان نقدینگی تامین مالی و نقدشوندگی بازار."
+   ],
+   "terms": [
+    [
+     "Value at Risk (VaR)",
+     "یک معیار ریسک مالی که زیان محتمل یک مجموعه سرمایه‌گذاری را در یک دوره زمانی مشخص تحت شرایط عادی بازار برآورد می‌کند."
+    ],
+    [
+     "Deleveraging",
+     "فرایند اقتصاد خرد کاهش نسبت اهرم ترازنامه یا درصد بدهی یک نهاد مالی."
+    ],
+    [
+     "Market Liquidity",
+     "سهولتی که یک دارایی می‌تواند به‌سرعت و بدون ایجاد تغییر معنادار در قیمت آن خرید و فروش شود."
+    ],
+    [
+     "Hedge Fund",
+     "یک صندوق سرمایه‌گذاری مشترک که از دارایی‌های نقد همراه با استراتژی‌های فروش استقراضی، اهرم مالی و ابزارهای مشتقه برای بهینه‌سازی عملکرد استفاده می‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دیاریکردنی بڕی نەبوونی نەقدینەی دامەزراوەیی (De-Grossing) و دەرچوونی نەقدینەی مەترسی بەهای دراو (VaR)",
+   "dek": "فێربە چۆن کەمکردنەوەی هەڵوێستەکان (de-grossing) لەلایەن سندوقەکانی پاراستن (hedge funds) و بەربەستەکانی مەترسی دەبنە هۆی فۆڕسی دادۆشین و شۆڕبوونەوەی شلەمەنییەکان لەنێوان سەرمایە جیاوازەکاندا، و شێوازی کردەیی بپۆشە بۆ مامەڵەکردن لەگەڵ بۆشاییەکانی نەقدینەییدا.",
+   "sections": [
+    {
+     "h": "شەپۆلی کەمکردنەوەی هەڵوێستەکان لە کانونی یەکەم: کۆنتێکستی بازاڕ و سەرلەنوێ نرخاندنی توندڕەوانە",
+     "t": [
+      "لە ١١ی کانونی یەکەمی ٢٠٢٦، پێنوێنی S&P 500 لەسەر 7066.17 داخرا، کە دابەزینی 7.26% لە ماوەی ١ مانگدا تۆمارکرد، لەکاتێکدا پێنوێنی Nasdaq 100 لەسەر 26312.85 داخرا، بە رێژەی 7.27% لە هەمان ماوەی مانگانەدا دابەزی. لە ١٣ی کانونی یەکەمی ٢٠٢٦، بیۆتکۆین (Bitcoin) لەسەر 47601.21 داخرا، کە نیشاندەری دابەزینی 30.32% بوو لە ماوەی ١ مانگدا.",
+      "لە ڕۆژی دووشەممە، ١٤ی کانونی یەکەمی ٢٠٢٦، ئەلبێرتۆ موسالێم، سەرۆکی یەدەگی فیدراڵی سانت لویس لە چاوپێکەوتنێکدا لە بەرنامەی Squawk Boxی CNBC ئاماژەی بەوەدا کە پێشبینی دەکات بەرزکردنەوەی زیاتری ڕێژەی سوود پێویست بێت تا وەرزی بەهار بۆ هێنانەخوارەوەی هەڵئاوسان بۆ ئامانجی بانکە ناوەندییەکە. موسالێم جەختی لەوە کردەوە کە بانکی ناوەندی زیاتر لە ٥½ ساڵە لەسەر یەک نەیتوانیوە بگەڕێتەوە سەر ئامانجی 2%ی هەڵئاوسان، ئەمەش بەدوای بڕیاری دوایی کۆمیتەی بازاڕی کراوەی فیدراڵی (FOMC) بۆ پەسەندکردنی بەرزکردنەوەی ڕێژەی سوود بە بڕی چوارەکی خاڵێکی سەدی. لە ١١ی کانونی یەکەمی ٢٠٢٦، ڕێژەی گەڕانەوەی (yield) ١٠ ساڵەی ئەمریکا لەسەر 4.883% بوو، لەکاتێکدا پێنوێنی دۆلاری ئەمریکی بە 105.51 مامەڵەی پێوەدەکرا.",
+      "ڕاپۆرتەکانی بازاڕ لە ١٤ی کانونی یەکەمی ٢٠٢٦ ئاماژەیان بەوەدا کە سندوقە گەورەکان پاشەکشە لە پشکەکانی ئەمریکا دەکەن ڕێک پێش ڕووداوێکی پێوانەیی ئۆپشنەکان بە بڕی 7.7 تریلیۆن دۆلار. بەرزبوونەوەی لەڕادەبەدەری گۆڕانکارییەکانی بازاڕ (volatility) و فڕۆشتنی پشکەکان وایکردووە شارەزایانی وەبەرهێنان بە وردی تێبینی جووڵە بەکۆمەڵەکانی سندوقەکانی پاراستن بکەن وەک فاکتەرێکی بڕیاردەر."
+     ]
+    },
+    {
+     "h": "میکانیزمی لێڤرەیجی دامەزراوەیی: بەرکەوتەی گشتی بەرامبەر بە خاوێن",
+     "t": [
+      "سندوقی پاراستن (hedge fund) سندوقێکی وەبەرهێنانی بەکۆمەڵە کە سەرمایەی نەقدی (liquid assets) ڕادەگرێت و تەکنیکی ئاڵۆزی بازرگانی و بەڕێوەبردنی مەترسی بەکاردێنێت—لەوانە پۆزیشنی کورت (short selling) و بەکارهێنانی لێڤرەیج و ئامرازە داتاشراوەکان (derivatives)—به‌ ئامانجی باشترکردنی ئەدای وەبەرهێنان و پاراستنی گەڕانەوەکان لە مەترسییەکانی بازاڕ. کەمهێنانی لێڤرەیج (deleveraging) ئاماژەیە بۆ کەمکردنەوەی ڕێژەی لێڤرەیج، یان ڕێژەی سەدی قەرز لە بەڵگەنامەی دارایی (balance sheet)ی یەکەیەکی ئابووریدا.",
+      "بەڕێوەبەرانی مەترسی پۆرتفۆلیۆ بەرکەوتەکان لەسەر دوو تەوەرەی جیاواز هەڵدەسەنگێنن: بەرکەوتەی گشتی (gross exposure) و بەرکەوتەی خاوێن (net exposure). بەرکەوتەی گشتی پێناسە دەکرێت بە کۆی گشتی و ڕەهای هەموو پۆزیشنە درێژەکان (long positions) و پۆزیشنە کورتەکان (short positions) کە سندوقەکە هەیەتی. لە بەرامبەردا، بەرکەوتەی خاوێن هەژمار دەکرێت بە کۆی بەهای پۆزیشنە درێژەکان منهای کۆی بەهای پۆزیشنە کورتەکان.",
+      "لە سەردەمی نزمبوونی گۆڕانکاریی نرخ، برۆکەرە سەرەکییەکان (prime brokers) ڕێگە بە سندوقەکان دەدەن لێڤرەیجی گشتی زیاد بکەن بۆ بەدەستهێنانی قازانجی مایکرۆ-ئاربیتراژ لەنێوان ئامرازە پەیوەندیدارەکاندا. بەڵام، کاتێک گۆڕانکاری سەرمایەکان بەرز دەبێتەوە، برۆکەرە سەرەکییەکان سقفێکی توند بۆ لێڤرەیج دادەنێن بۆ بەڕێوەبردنی مەترسی ئینتیمای لایەنی بەرامبەر. بۆ وەڵامدانەوەی داواکارییەکانی مارجین، سندوقەکان ناچار دەبن پرۆسەی de-grossing دەستپێبکەن—پرۆسەیەک کە تێیدا بەڕێوەبەران هاوکات پۆزیشنە درێژەکان دادەخەن و پۆزیشنە کورتەکان دادەپۆشن. پرۆسەی de-grossing بە خێرایی قەبارەی گشتی بەڵگەنامەی دارایی کەم دەکاتەوە، کە دەبێتە هۆی دروستبوونی فەرمانی فرۆشتنی قورس لە سەرمایە درێژەکاندا بەبێ گوێدانە بڕوای ئاڕاستەیی خاوێنی سندوقەکە."
+     ]
+    },
+    {
+     "h": "بەربەستەکانی بەهای لە مەترسیدا (VaR) و ڕێڕەوەکانی دادۆشینی فۆڕسی",
+     "t": [
+      "بەهای لە مەترسیدا (Value at Risk - VaR) پێوەرێکە کە خەمڵاندن دەکات بۆ ئەوەی کۆمەڵێک وەبەرهێنان چەندە ئەگەری لەدەستدانیان هەیە، لە بارودۆخی ئاسایی بازاڕدا، لە ماوەیەکی دیاریکراودا. کۆمپانیاکان و ڕێکخەرەکان لە پیشەسازی داراییدا پشتیان بە VaR بەستووە بۆ پێوانی بڕی سەرمایەی پێویست بۆ داپۆشینی زیانە ئەگەرییەکان.",
+      "بەزاندنی VaR کاتێک ڕوودەدات کە جووڵەکانی کاتی ڕاستەقینەی بازاڕ ئاستی لەڕادەبەدەری گۆڕانکاری دروست دەکەن کە زیانە خەمڵێنراوەکانی پۆرتفۆلیۆ پاڵ دەنێنە سەرووی ئاستی مەترسی دیاریکراو بەپێی ڕێنماییە ناوخۆییەکان یان ڕێککەوتنەکانی برۆکەری سەرەکی. چونکە مودێلە پارامەترییەکانی VaR ڕاستەوخۆ جیاوازی مێژوویی سەرمایەکان و هاوپەیوەندی نێوان سەرمایەکان لەخۆدەگرن، زیادبوونی توندی گۆڕانکاری ڕۆژانەی بازاڕ بە شێوەیەکی ئۆتۆماتیکی بەهای هەژمارکراوی VaRی پۆرتفۆلیۆ بەرز دەکاتەوە، تەنانەت ئەگەر قەبارەی پۆزیشنەکان بە نەگۆڕیش بمێننەوە.",
+      "نەقدینەی بازاڕ (market liquidity) تایبەتمەندییەکی بازاڕە کە تێیدا کەسێک یان کۆمپانیایەک دەتوانێت بە خێرایی سەرمایەیەک بکڕێت یان بفرۆشێت بەبێ ئەوەی ببێتە هۆی گۆڕانکارییەکی ڕیشەیی لە نرخی سەرمایەکەدا. لە بازاڕێکی نەقدیدا (liquid market)، مرۆڤ دەتوانێت بە خێرایی بفرۆشێت بەبێ ئەوەی ناچار بێت نرخێکی زۆر نزمتر قبوڵ بکات، لەکاتێکدا لە بازاڕێکی کم نەقدیدا (illiquid market)، دەبێت داشکاندن بۆ سەرمایەکە بکرێت تا بە خێرایی بفروشرێت."
+     ]
+    },
+    {
+     "h": "تێگەیشتنە ئەکادیمییەکان: خولگەکانی نەقدینەیی و کەمکردنەوەی مەترسی بڕیار لێدراو",
+     "t": [
+      "لێکۆڵینەوەیەک مۆدێلێکی خستەڕوو کە نیشانی دەدات نەقدینەی بازاڕ و نەقدینەی دارایی (funding liquidity) بە شێوەیەکی داینامیکی کارلێک دەکەن بۆ بەرهەمهێنانی خولگەکانی نەقدینەیی. کاتێک نرخی سەرمایەکان دادەبەزێت، داواکارییەکانی مارجین نەقدینەی دارایی بازرگانان کەمدەکەنەوە، ئەمەش ناچاریان دەکات سەرمایەکان بفرۆشن کە زیاتر نەقدینەی بازاڕ دادەبەزێنێت.",
+      "لێکۆڵینەوەیەک پشکنینی بۆ بازرگانی سندوقەکانی پاراستن لە گەنجینەی ئەمریکا (US Treasury) کرد لە کاتی تێکچوونی بازاڕ لە ئازاری ٢٠٢٠. سندوقی ناوەندی پاراستن کە بازرگانی گەنجینەی ئەمریکای دەکرد تووشی گەڕانەوەی -7% بوو و بەرکەوتەی گەنجینەی ئەمریکای بە نزیکەیی 20% کەمکردەوە. سندوقەکان 20% یەدەگی نەقدی زیاتریان کۆکردەوە وەک بەربەستێکی خۆپارێزی نەقدینەیی، لەکاتێکدا ئەو سندوقانەی بە شێوەیەکی بەرچاو بازرگانی basisی نەقد-داهاتوویان دەکرد تووشی گوشاری زیاتری مارجین بوون و بەرکەوتەکانیان بە توندی کەمکردەوە.",
+      "لێکۆڵینەوەیەک دەریخست کە باشترین بەڕێوەبەرانی سندوقەکانی پاراستن لە دیاریکردنی کاتی نەقدینەیی ساڵانە بە رێژەی 4.0% تا 5.5% ڕێکخراو بەپێی مەترسی ئەدایان لە بەڕێوەبەرانی لاوازتر باشتر بووە، لەڕێگەی گونجاندنی بەرکەوتەی پۆرتفۆلیۆ لە وەڵامی گۆڕانی بارودۆخی نەقدینەی بازاڕدا. سەرباری ئەمەش، توێژینەوەکە ئاماژەی بەوەدا کە $8 تریلیۆن لە سەروەتی بازاڕی پشکی ئەمریکا لەنێوان تشرینی اولی ٢٠٠٧ و تشرینی اولی ٢٠٠٨ لەدەستچووە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی کردەیی: شوێنکەوتنی قووڵی پەرتوکی فەرمانەکان و سپڕێدی دارایی لە ئەمڕۆدا",
+     "t": [
+      "نەقدینەی بازاڕ توانای بازاڕێکی دارایی نیشان دەدات بۆ هەڵمژینی خێرای مامەڵەکانی کڕین یان فرۆشتن بەبێ دروستکردنی جووڵەی توندی نرخ. لە بازاڕە زۆر نەقدییەکاندا، بازرگانان دەتوانن فەرمانی گەورە جێبەجێ بڕکەن بە کەمترین کاریگەری لەسەر نرخ، لەکاتێکدا لە بازاڕە کەم نەقدییەکاندا، جێبەجێکردنی خێرا پێویستی بە قبوڵکردنی داشکاندنی بەرچاوی نرخ هەیە.",
+      "لە ١١ی کانونی یەکەمی ٢٠٢٦، پێنوێنی دۆلاری ئەمریکی بە 105.51 مامەڵەی پێوەدەکرا لەکاتێکدا ڕێژەی گەڕانەوەی ١٠ ساڵەی ئەمریکا لەسەر 4.883% بوو.",
+      "سندوقە گەورەکان پاشەکشە لە پشکەکانی ئەمریکا دەکەن ڕێک پێش ڕووداوێکی پێوانەیی ئۆپشنەکان بە بڕی 7.7 تریلیۆن دۆلار."
+     ]
+    },
+    {
+     "h": "نموونەی ڕوونکردنەوە: هەژمارکردنی ئاستەکانی VaR لەسەر پۆرتفۆلیۆکانی SPX و BTC",
+     "t": [
+      "لە ١١ی کانونی یەکەمی ٢٠٢٦، پێنوێنی S&P 500 لەسەر 7066.17 داخرا، کە نیشاندەری دابەزینی 7.26% بوو لە ماوەی ١ مانگدا. بەکارهێنانی ئەم دابەزینە مانگانەیەی 7.26% بۆ پۆزیشنی گریمانەیی $500,000 لە S&P 500 دەبێتە هۆی زیانی دۆلاری بە بڕی $36,300.",
+      "لە ١٣ی کانونی یەکەمی ٢٠٢٦، بیتکۆین لەسەر 47601.21 داخرا، کە دابەزینی 30.32%ی لە ماوەی ١ مانگدا نیشاندا. بەکارهێنانی ئەم دابەزینە مانگانەیەی 30.32% بۆ پۆزیشنی گریمانەیی $500,000 لە بیتکۆین دەبێتە هۆی زیانی دۆلاری بە بڕی $151,600.",
+      "کۆکردنەوەی زیانە مانگانە جێبەجێکراوەکان لە هەردوو جۆری سەرمایەکە دەبێتە هۆی دابەزینی کۆی پۆرتفۆلیۆکە بە بڕی $187,900.",
+      "دابەشکردنی کۆی زیانی $187,900 بەسەر بەهای سەرەتایی پۆرتفۆلیۆکە کە $1,000,000 بوو، دابەزینی کۆی گشتی جێبەجێکراوی پۆرتفۆلیۆکە بە ڕێژەی 18.79% نیشان دەدات."
+     ]
+    }
+   ],
+   "checklist": [
+    "نەقدینەی بازاڕ بریتییە لە سازشکردن لەنێوان ئەو نرخەی کە سەرمایەیەکی پێ دەفڕۆشرێت و خێرایی فرۆشتنەکەی، وەک پێش ڕووداوی پێوانەیی ئۆپشنەکان بە بڕی 7.7 تریلیۆن دۆلار.",
+    "لە ١١ی کانونی یەکەمی ٢٠٢٦، ڕێژەی گەڕانەوەی ١٠ ساڵەی ئەمریکا لەسەر 4.883% بوو و پێنوێنی دۆلاری ئەمریکی بە 105.51 مامەڵەی پێوەدەکرا.",
+    "بەهای لە مەترسیدا (VaR) خەمڵاندن دەکات بۆ ئەوەی کۆمەڵێک وەبەرهێنان چەندە ئەگەری لەدەستدانیان هەیە، لە بارودۆخی ئاسایی بازاڕدا، لە ماوەیەکی دیاریکراودا.",
+    "کەمهێنانی لێڤرەیج ئاماژەیە بۆ کەمکردنەوەی ڕێژەی لێڤرەیجی یەکەیەکی ئابووری، لەکاتێکدا سندوقەکانی پاراستن سندوقی وەبەرهێنانی بەکۆمەڵن کە سەرمایەی نەقدی ڕادەگرن و فڕۆشتنی کورت و لێڤرەیج بەکاردێنن."
+   ],
+   "mistakes": [
+    "کەمهێنانی لێڤرەیج ئاماژەیە بۆ کەمکردنەوەی ڕێژەی لێڤرەیج یان ڕێژەی سەدی قەرز لە بەڵگەنامەی دارایی یەکەیەکی ئابووریدا.",
+    "پشتگوێخستنی ئەڵقەی فیدباكی بەهێزکەرەوەی نێوان نەقدینەی دارایی و نەقدینەی بازاڕ."
+   ],
+   "terms": [
+    [
+     "Value at Risk (VaR)",
+     "پێوەرێکی مەترسی داراییە کە خەمڵاندنی زیانی ئەگەری کۆمەڵێک وەبەرهێنان دەکات لە ماوەیەکی دیاریکراودا لەژێر بارودۆخی ئاسایی بازاڕدا."
+    ],
+    [
+     "Deleveraging",
+     "پرۆسەی ئابووری وردە بۆ کەمکردنەوەی ڕێژەی لێڤرەیجی بەڵگەنامەی دارایی یان ڕێژەی سەدی قەرزی یەکەیەکی دارایی."
+    ],
+    [
+     "Market Liquidity",
+     "ئاسانی کڕین یان فرۆشتنی خێرای سەرمایەیەکە بەبێ دروستکردنی گۆڕانکاری بەرچاو لە نرخەکەیدا."
+    ],
+    [
+     "Hedge Fund",
+     "سندوقێکی وەبەرهێنانی بەکۆمەڵە کە سەرمایەی نەقدی لەگەڵ فڕۆشتنی کورت، لێڤرەیج، و ستراتیژییەکانی ئامرازی داتاشراو بەکاردێنێت بۆ بەرزکردنەوەی ئەدا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7066.17 on 2026-12-11; change over 1 day: 0.28%; change over 1 week: -3.16%; change over 1 month: -7.26%; change over 1 year: 2.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T21:24:35+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 26312.85 on 2026-12-11; change over 1 day: 1.28%; change over 1 week: -2.17%; change over 1 month: -7.27%; change over 1 year: 2.08%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T21:24:36+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-13",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 47601.21 on 2026-12-13; change over 1 day: -0.05%; change over 1 week: 2.53%; change over 1 month: -30.32%; change over 1 year: -47.25%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T21:24:37+00:00",
+    "status": 202
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 105.51 on 2026-12-11; change over 1 day: -0.15%; change over 1 week: 0.58%; change over 1 month: 2.53%; change over 1 year: 6.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T21:24:36+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.883 on 2026-12-11; change over 1 day: -0.93%; change over 1 week: -2.77%; change over 1 month: -2.3%; change over 1 year: 17.27%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T21:24:36+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation",
+   "url": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-14T14:00: St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation. The article's own text: Musalem spoke Monday to CNBC and voiced a hawkish tone on inflation. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu St. Louis Fed President Alberto Musalem said Monday he expects additional interest rate hikes will be necessary to get inflation back down to the central bank's goal. \"I believe we need to do more work, and I believe we need to do more work through the spring of this year,\" the policymaker said during an interview on CNBC's \" Squawk Box .\" \"So I see a few more rate increases.\" The comments come less than a week after the Federal Open Market Committee approved a quarter percentage point increase for its key interest rate. It was the second such move since September for a central bank that has missed its 2% inflation target for more than 5½ years running. While Musalem is not a voting member of the FOMC this year, he participates in the meetings and joins his colleagues in sharing economic forecasts, including the so-called dot plot of individual officials' expectations for rates. Musalem will vote again in 2028. Though he declined to share his specific dot on the grid, he did voice a hawkish tone for where he sees monetary policy headed. The two increases were \"about removing policy…",
+   "checked": {
+    "at": "2026-12-14T21:24:58+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Big funds are backing away from U.S. stocks just ahead of a record $7.7 trillion options event",
+   "url": "https://www.marketwatch.com/story/big-funds-are-backing-away-from-u-s-stocks-just-ahead-of-a-record-7-7-trillion-options-event-6f52904e?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by MarketWatch on 2026-12-14T11:22: Big funds are backing away from U.S. stocks just ahead of a record $7.7 trillion options event",
+   "checked": {
+    "at": "2026-12-14T21:24:58+00:00",
+    "status": 401
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Hedge funds gave an early hint about the rapid repricing of risk in the 2026 stock market",
+   "url": "https://www.cnbc.com/2026/12/13/hedge-funds-stock-market-selling.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-13T13:37: Hedge funds gave an early hint about the rapid repricing of risk in the 2026 stock market. The article's own text: Heavy days of stock selling and high market volatility have led some investing experts to take a closer look at mass hedge fund moves as a swing factor.",
+   "checked": {
+    "at": "2026-12-14T21:24:59+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Deleveraging",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Deleveraging",
+   "date": "2026-11-16",
+   "excerpt": "At the micro-economic level, deleveraging refers to the reduction of the leverage ratio, or the percentage of debt in the balance sheet of a single economic entity, such as a household or a firm. It is the opposite of leveraging, which is the practice of borrowing money to acquire assets and multiply gains and losses.",
+   "checked": {
+    "at": "2026-12-14T21:25:00+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Hedge fund",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hedge_fund",
+   "date": "2026-12-04",
+   "excerpt": "A hedge fund is a pooled investment fund that holds liquid assets and that makes use of complex trading and risk management techniques to aim to improve investment performance and insulate returns from market risk. Among these portfolio techniques are short selling and the use of leverage and derivative instruments. In the United States, financial regulations require that hedge funds be marketed only to institutional investors and high-net-worth individuals.",
+   "checked": {
+    "at": "2026-12-14T21:25:00+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Value at risk",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Value_at_risk",
+   "date": "2026-12-05",
+   "excerpt": "Value at risk (VaR) is a measure of the risk of loss of investment/capital. It estimates how much a set of investments might lose, given normal market conditions, in a set time period such as a day. VaR is typically used by firms and regulators in the financial industry to gauge the amount of assets needed to cover possible losses.",
+   "checked": {
+    "at": "2026-12-14T21:25:00+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Market liquidity",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Market_liquidity",
+   "date": "2026-11-01",
+   "excerpt": "In business, economics or investment, market liquidity is a market's feature whereby an individual or firm can quickly purchase or sell an asset without causing a drastic change in the asset's price. Liquidity involves the trade-off between the price at which an asset can be sold, and how quickly it can be sold. In a liquid market, the trade-off is mild: one can sell quickly without having to accept a significantly lower price. In a relatively illiquid market, an asset must be discounted in order to sell quickly. A liquid asset is an asset which can be converted into cash within a relatively short period of time, or cash itself, which can be considered the most liquid asset because it can be exchanged for goods and services instantly at face value.",
+   "checked": {
+    "at": "2026-12-14T21:25:00+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Market Liquidity and Funding Liquidity",
+   "url": "https://doi.org/10.1093/rfs/hhn098",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Markus Konrad Brunnermeier",
+    "Lasse Heje Pedersen"
+   ],
+   "date": "2008",
+   "cited_by": 6060,
+   "excerpt": "We provide a model that links an asset's market liquidity (i.e., the ease with which it is traded) and traders' funding liquidity (i.e., the ease with which they can obtain funding). Traders provide market liquidity, and their ability to do so depends on their availability of funding. Conversely, traders' funding, i.e., their capital and margin requirements, depends on the assets' market liquidity. We show that, under certain conditions, margins are destabilizing and market liquidity and funding liquidity are mutually reinforcing, leading to liquidity spirals. The model explains the empirically documented features that market liquidity (i) can suddenly dry up, (ii) has commonality across securities, (iii) is related to volatility, (iv) is subject to “flight to quality,” and (v) co-moves with the market. The model provides new testable predictions, including that speculators' capital is a driver of market liquidity and risk premiums.",
+   "checked": {
+    "at": "2026-12-14T21:25:01+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Hedge Fund Treasury Trading and Funding Fragility: Evidence from the COVID-19 Crisis",
+   "url": "https://doi.org/10.17016/feds.2021.038",
+   "publisher": "Finance and Economics Discussion Series",
+   "authors": [
+    "Mathias S. Kruttli",
+    "Phillip J. Monin",
+    "Lubomir Petrasek"
+   ],
+   "date": "2021",
+   "cited_by": 44,
+   "excerpt": "Hedge fund gross U.S. Treasury (UST) exposures doubled from 2018 to February 2020 to $2.4 trillion, primarily driven by relative value arbitrage trading and supported by corresponding increases in repo borrowing. In March 2020, amid unprecedented UST market turmoil, the average UST trading hedge fund had a return of -7% and reduced its UST exposure by close to 20%, despite relatively unchanged bilateral repo volumes and haircuts. Analyzing hedge fund-creditor borrowing data, we find the large, more regulated dealers provided disproportionately more funding during the crisis than other creditors. Overall, the step back in hedge fund UST activity was primarily driven by fund-specific liquidity management rather than dealer regulatory constraints. Hedge funds exited the turmoil with 20% higher cash holdings and smaller, more liquid portfolios, despite low contemporaneous outflows. This precautionary flight to cash was more pronounced among funds exposed to greater redemption risk through shorter share restrictions. Hedge funds predominantly trading the cash-futures basis faced greater margin pressure and reduced UST exposures and repo borrowing the most. After the market turmoil subsided following Fed intervention, hedge fund returns recovered quickly, but UST exposures did not revert to pre-shock levels over the subsequent months.",
+   "checked": {
+    "at": "2026-12-14T21:25:01+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Can hedge funds time market liquidity?",
+   "url": "https://doi.org/10.1016/j.jfineco.2013.03.009",
+   "publisher": "Journal of Financial Economics",
+   "authors": [
+    "Charles Cao",
+    "Yong Jun Chen",
+    "Bing Liang"
+   ],
+   "date": "2013",
+   "cited_by": 344,
+   "excerpt": "We explore a new dimension of fund managers' timing ability by examining whether they can time market liquidity through adjusting their portfolios' market exposure as aggregate liquidity conditions change. Using a large sample of hedge funds, we find strong evidence of liquidity timing. A bootstrap analysis suggests that top-ranked liquidity timers cannot be attributed to pure luck. In out-of-sample tests, top liquidity timers outperform bottom timers by 4.0–5.5% annually on a risk-adjusted basis. We also find that it is important to distinguish liquidity timing from liquidity reaction, which primarily relies on public information. Our results are robust to alternative explanations, hedge fund data biases, and the use of alternative timing models, risk factors, and liquidity measures. The findings highlight the importance of understanding and incorporating market liquidity conditions in investment decision making.",
+   "checked": {
+    "at": "2026-12-14T21:25:00+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Deciphering the Liquidity and Credit Crunch 2007–2008",
+   "url": "https://doi.org/10.1257/jep.23.1.77",
+   "publisher": "The Journal of Economic Perspectives",
+   "authors": [
+    "Markus Konrad Brunnermeier"
+   ],
+   "date": "2009",
+   "cited_by": 4197,
+   "excerpt": "The financial market turmoil in 2007 and 2008 has led to the most severe financial crisis since the Great Depression and threatens to have large repercussions on the real economy. The bursting of the housing bubble forced banks to write down several hundred billion dollars in bad loans caused by mortgage delinquencies. At the same time, the stock market capitalization of the major banks declined by more than twice as much. While the overall mortgage losses are large on an absolute scale, they are still relatively modest compared to the $8 trillion of U.S. stock market wealth lost between October 2007, when the stock market reached an all-time high, and October 2008. This paper attempts to explain the economic mechanisms that caused losses in the mortgage market to amplify into such large dislocations and turmoil in the financial markets, and describes common economic threads that explain the plethora of market declines, liquidity dry-ups, defaults, and bailouts that occurred after the crisis broke in summer 2007.",
+   "checked": {
+    "at": "2026-12-14T21:25:01+00:00",
+    "status": 302
+   },
+   "n": 16
+  }
+ ],
+ "words": 1110,
+ "read_min": 5,
+ "check": {
+  "supported": 12,
+  "partial": 18,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 5,
+  "gemini-3.5-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
