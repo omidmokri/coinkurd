@@ -1,0 +1,32 @@
+name: Calendar post now
+
+# By hand only: sends this week's economic calendar (the releases still ahead) to the channel once.
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "1 = only print the post"
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests beautifulsoup4 pillow arabic-reshaper python-bidi fonttools
+      - name: Send
+        env:
+          REF_BOT_TOKEN: ${{ secrets.REF_BOT_TOKEN }}
+          CHANNEL: "@Coin_Kurd"
+          MAIN_WORKTREE: ${{ github.workspace }}
+          STATE_PATH: /tmp/unused/state.json
+          PUBLIC_PATH: /tmp/unused/public.json
+          DRY: ${{ inputs.dry }}
+        run: python scripts/cal_send_now.py

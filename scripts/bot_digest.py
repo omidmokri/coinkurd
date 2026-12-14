@@ -215,7 +215,9 @@ def _num(x):
     if x in (None, ""):
         return ""
     x = re.sub(r"(?<=\d)([KMBT])$", lambda m: {"K": " هزار", "M": " میلیون", "B": " میلیارد", "T": " تریلیون"}[m.group(1)], str(x))
-    return fa(x.replace(".", "٫").replace("%", "٪"))
+    # escaped: ForexFactory writes some values as "<1.50%", and a bare "<" makes Telegram refuse the whole
+    # HTML post (that is how the week calendar of Dec 14 was lost)
+    return e(fa(x.replace(".", "٫").replace("%", "٪")))
 
 
 def cal_line(ev):
@@ -313,7 +315,8 @@ def tick(s, now, load, send_fn, channel, generate=None):
         st["cal"] = day
         if body:
             r = send_fn(channel, body)
-            log.info("calendar post (%s), %d chars -> %s", "week" if wd == 0 else "today", len(body), (r or {}).get("ok"))
+            log.info("calendar post (%s), %d chars -> %s %s", "week" if wd == 0 else "today", len(body),
+                     (r or {}).get("ok"), (r or {}).get("description") or "")
             sent.append("cal")
     return sent
 
