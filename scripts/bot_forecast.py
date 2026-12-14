@@ -34,7 +34,7 @@ log = logging.getLogger("forecast")
 TOPIC = int(os.environ.get("FORECAST_TOPIC", "108315"))
 MIN_P, MAX_P = 0.51, 0.96
 MIN_VOLUME = 20000
-LEN_MIN, LEN_MAX = 2500, 3200          # the article itself, without the social links (target 2850)
+LEN_MIN, LEN_MAX = 2450, 3300          # the article itself, without the social links (target 2850)
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
 RAW = "https://raw.githubusercontent.com/" + os.environ.get("GITHUB_REPOSITORY", "omidmokri/coinkurd") + "/main/"
 # subjects the channel does not write a "will it happen" article about
@@ -156,9 +156,10 @@ def kalshi(now):
 
 
 FIELDS = [  # (field, words in tags or the question)
-    ("کریپتو", r"crypto|bitcoin|ethereum|solana|btc|eth|stablecoin|etf"),
-    ("اقتصاد", r"econom|fed\b|rate|inflation|recession|gdp|tariff|stock|s&p|nasdaq|oil|gold|business|finance|ipo"),
-    ("فناوری", r"tech|\bai\b|openai|apple|google|nvidia|tesla|spacex|launch|chip|software|model"),
+    ("کریپتو", r"\b(crypto\w*|bitcoin|ethereum|solana|btc|eth|xrp|stablecoins?|etfs?|microstrategy|coinbase)\b"),
+    ("اقتصاد", r"\b(econom\w*|fed|rates?|inflation|recession|gdp|tariffs?|stocks?|s&p|nasdaq|oil|gold|business|"
+              r"finance|ipo|bubble)\b"),
+    ("فناوری", r"\b(tech\w*|ai|openai|apple|google|nvidia|tesla|spacex|chips?|software|gpt\w*)\b"),
     ("علم و فضا", r"science|space|nasa|moon|mars|climate|temperature|weather|hurricane|pandemic|health|vaccine"),
     ("سیاست جهان", r"politic|election|president|prime minister|parliament|congress|senate|trump|war|ceasefire|"
                    r"nato|ukraine|russia|china|israel|iran|geopolit|world|government"),
@@ -295,7 +296,7 @@ WRITE = """نقش تو سردبیر ارشد و تحلیلگر آینده‌پژ
 خط آخر: دقیقاً چهار هشتگ پارسی (کلمه‌ها با _ به هم وصل شوند)
 
 قانون‌های قطعی:
-- کل متن بین ۲۷۰۰ و ۳۰۰۰ کاراکتر باشد (حدود ۲۸۵۰)
+- کل متن بین ۲۷۰۰ و ۳۰۰۰ کاراکتر باشد (حدود ۲۸۵۰)؛ متن کوتاه‌تر پذیرفته نمی‌شود، پس هر بخش را کامل بنویس
 - هر دلیل و ادعا باید از قانون بازار یا یکی از تیترهای خبری بیاید؛ جمله‌های کلی و پرکننده و ادعای بی‌پشتوانه ننویس
 - عدد احتمال را دقیقاً همان عدد داده بنویس؛ هیچ عدد، تاریخ، نام یا رویدادی از خودت نساز؛ فقط از داده‌ها
 - زمان رویداد را با همان تاریخ داوری بازار بگو (ماه و سال میلادی)، نه با عبارت مبهم «سال آینده»
@@ -365,9 +366,25 @@ def _gen(prompt):
 
 
 def tidy(t):
+    """form only, never content: the headline line, unbalanced bold, the four hashtags on the last line"""
     t = re.sub(r"^```\w*|```$", "", (t or "").strip()).strip()
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)            # markdown bold the model sometimes uses
-    t = "\n".join(ln.rstrip().rstrip(".") for ln in t.split("\n"))
+    lines = [ln.rstrip().rstrip(".") for ln in t.split("\n")]
+    lines = [ln if ln.count("<b>") == ln.count("</b>") else re.sub(r"</?b>", "", ln) for ln in lines]
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    if lines:
+        head = re.sub(r"</?b>|^#+\s*|^\W*تیتر\s*[:：]\s*", "", lines[0]).strip()
+        if head and not EMOJI_START.match(head):
+            head = "🔮 " + head
+        lines[0] = "<b>" + head + "</b>"
+    body = "\n".join(lines[1:])
+    tags = list(dict.fromkeys(re.findall(r"#[^\s#]+", body)))
+    if len(tags) >= 4:
+        body = re.sub(r"[ \t]*#[^\s#]+", "", body)
+        body = "\n".join(ln for ln in body.split("\n") if ln.strip() or True).rstrip()
+        body = re.sub(r"\n[ \t]+\n", "\n\n", body).rstrip() + "\n\n" + " ".join(tags[:4])
+    t = "\n".join([lines[0], body]) if lines else ""
     t = re.sub(r"\n{3,}", "\n\n", t).strip().translate(FA_DIG)
     t = re.sub(r"(?<=[۰-۹]),(?=[۰-۹]{3})", "٬", t)          # thousands mark
     return re.sub(r"(?<=[۰-۹])\.(?=[۰-۹])", "٫", t)          # decimal mark
