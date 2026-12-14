@@ -87,6 +87,14 @@ jobs:
           KEY07_API_KEY: ${{ secrets.KEY07_API_KEY }}
           KEY08_API_KEY: ${{ secrets.KEY08_API_KEY }}
         run: python scripts/forecast_post.py
+      - name: Card of a dry run
+        if: always() && inputs.dry == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: forecast-card
+          path: /tmp/forecast_card.jpg
+          if-no-files-found: ignore
+          retention-days: 3
       - name: Save state
         if: always()
         run: |

@@ -73,7 +73,7 @@ def _when(s):
 # ------------------------------------------------------------------ 1. candidates
 def polymarket(now):
     out = []
-    lo, hi = now + timedelta(days=10), now + timedelta(days=380)
+    lo, hi = now + timedelta(days=45), now + timedelta(days=400)
     for off in (0, 200, 400):
         try:
             r = requests.get("https://gamma-api.polymarket.com/events", headers=UA, timeout=40, params={
@@ -114,7 +114,7 @@ def polymarket(now):
 
 def kalshi(now):
     out = []
-    lo, hi = now + timedelta(days=10), now + timedelta(days=380)
+    lo, hi = now + timedelta(days=45), now + timedelta(days=400)
     cursor = ""
     for _ in range(3):
         try:
@@ -222,6 +222,19 @@ def news(q, n=6):
     return out
 
 
+def money(v):
+    if v >= 1e9:
+        return fa(f"{v / 1e9:.1f}".replace(".", "٫")) + " میلیارد دلار"
+    if v >= 1e6:
+        return fa(f"{v / 1e6:.1f}".replace(".", "٫")) + " میلیون دلار"
+    return fa(f"{v / 1e3:.0f}") + " هزار دلار"
+
+
+def pts(x):
+    v = float(x) * 100
+    return ("افزایش " if v >= 0 else "کاهش ") + fa(f"{abs(v):.1f}".replace(".", "٫"))
+
+
 def facts(c, now):
     end = _when(c["end"])
     pct = round(c["p"] * 100)
@@ -230,13 +243,13 @@ def facts(c, now):
         f"عنوان رویداد: {c['event_title']}",
         f"منبع احتمال: بازار پیش‌بینی {c['src']}",
         f"احتمال «بله» امروز ({now:%Y-%m-%d}): {pct} درصد",
-        f"زمان بسته شدن بازار: {end:%Y-%m-%d}" if end else "",
-        f"حجم معاملات این بازار: {c['vol']:,.0f} دلار",
+        f"تاریخ داوری و بسته شدن بازار: {end:%Y-%m-%d} (میلادی)" if end else "",
+        f"حجم معاملات این بازار: {money(c['vol'])}",
     ]
     if c.get("week") not in (None, ""):
-        lines.append(f"تغییر احتمال در هفتهٔ گذشته: {float(c['week']) * 100:+.1f} واحد درصد")
+        lines.append(f"تغییر احتمال در هفتهٔ گذشته: {pts(c['week'])} واحد درصد")
     if c.get("month") not in (None, ""):
-        lines.append(f"تغییر احتمال در ماه گذشته: {float(c['month']) * 100:+.1f} واحد درصد")
+        lines.append(f"تغییر احتمال در ماه گذشته: {pts(c['month'])} واحد درصد")
     lines.append("قانون داوری بازار (انگلیسی): " + re.sub(r"\s+", " ", c["rules"]).strip())
     hl = news(c["event_title"] or c["q"])
     if hl:
@@ -279,6 +292,9 @@ WRITE = """نقش تو سردبیر ارشد و تحلیلگر آینده‌پژ
 قانون‌های قطعی:
 - کل متن بین ۲۷۰۰ و ۳۰۰۰ کاراکتر باشد (حدود ۲۸۵۰)
 - عدد احتمال را دقیقاً همان عدد داده بنویس؛ هیچ عدد، تاریخ، نام یا رویدادی از خودت نساز؛ فقط از داده‌ها
+- زمان رویداد را با همان تاریخ داوری بازار بگو (ماه و سال میلادی)، نه با عبارت مبهم «سال آینده»
+- نام هیچ رسانه یا خبرگزاری را ننویس؛ فقط نام بازار پیش‌بینی در بخش «احتمال امروز» می‌آید
+- عددها را با رقم فارسی و جداکنندهٔ فارسی بنویس (۱۲٬۵۰۰ و ۲٫۵)
 - احتمال بازار را پیش‌بینی بازار بنام، نه قطعیت؛ از اغراق دروغ پرهیز کن
 - هیچ حرف لاتین ننویس (نام‌ها و اصطلاح‌ها را به پارسی بنویس)؛ عددها با رقم فارسی
 - هیچ لینک ننویس و نام کانال، سایت یا ربات را ننویس؛ امضا را خود ربات اضافه می‌کند
@@ -346,8 +362,9 @@ def tidy(t):
     t = re.sub(r"^```\w*|```$", "", (t or "").strip()).strip()
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)            # markdown bold the model sometimes uses
     t = "\n".join(ln.rstrip().rstrip(".") for ln in t.split("\n"))
-    t = re.sub(r"\n{3,}", "\n\n", t).strip()
-    return t.translate(FA_DIG)
+    t = re.sub(r"\n{3,}", "\n\n", t).strip().translate(FA_DIG)
+    t = re.sub(r"(?<=[۰-۹]),(?=[۰-۹]{3})", "٬", t)          # thousands mark
+    return re.sub(r"(?<=[۰-۹])\.(?=[۰-۹])", "٫", t)          # decimal mark
 
 
 def write(c, now, tries=3):

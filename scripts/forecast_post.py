@@ -39,6 +39,8 @@ def main():
         print("----- ARTICLE -----\n" + post + "\n----- END -----")
         img = FC.card(post)
         print("card:", f"{len(img)} bytes" if img else "not made (text only)")
+        if img:
+            open("/tmp/forecast_card.jpg", "wb").write(img)
         return 0
     import refbot as R
     import bot_deep as DP
