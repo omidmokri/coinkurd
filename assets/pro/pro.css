@@ -154,7 +154,7 @@ span.pm-imp{width:auto;height:auto;border-radius:6px;padding:0 6px;color:#111;fo
 .pm-noside .pm-spanel{display:none}
 .pm-ph{display:flex;align-items:center;gap:6px}
 .pm-ph b{font-size:.95rem}
-.pm-sel{flex:1;background:#17171a;color:#e8e8e3;border:1px solid var(--line);border-radius:9px;padding:6px 8px;font:inherit}
+.pm-sel{flex:1 1 0;min-width:0;text-overflow:ellipsis;background:#17171a;color:#e8e8e3;border:1px solid var(--line);border-radius:9px;padding:6px 8px;font:inherit}
 .pm-flags{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px}
 .pm-fl{border:1px solid var(--line);background:none;border-radius:99px;padding:2px 8px;cursor:pointer;font-size:12px;display:inline-flex;align-items:center;gap:4px}
 .pm-fl i{display:block;width:10px;height:10px;border-radius:50%;background:var(--c)}
@@ -386,7 +386,7 @@ html[dir=ltr] body.pm-on .pm-bot{padding-right:64px}
 
 /* ---- markets in toman */
 .pm-tmn{font-size:.68em;font-weight:600;color:#f7c948;margin-inline-start:4px;letter-spacing:0}
-.pm-wq{margin:6px 8px 4px;height:32px;font-size:13px}
+.pm-wq{margin:6px 8px 4px;width:calc(100% - 16px);box-sizing:border-box;height:32px;font-size:13px}
 .pm-ssn{margin:6px 2px 0;font-size:12px}
 .pm-ssn:empty{display:none}
 .pm-repbar.pm-follow{opacity:.8;pointer-events:none}
