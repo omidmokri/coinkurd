@@ -714,6 +714,22 @@
     this.el.addEventListener('pointerdown', function () { setActive(self.i); }, true);
     this.chart = LW.createChart(this.box, Object.assign({ autoSize: true }, lookOpts(), locOpts()));
     this.ovl = new Overlay(this); this.chart.panes()[0].attachPrimitive(this.ovl.prim);
+    /* the wheel over a price scale stretches or squeezes that pane's prices, as in TradingView; over the chart it still zooms time */
+    this.box.addEventListener('wheel', function (e) {
+      var ch = self.chart, d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1); if (!ch || !d || !st.look.zoom) return;
+      var br = self.box.getBoundingClientRect(), side = '', k = -1, ps = ch.panes(), rw = 0, lw = 0, i;
+      try { rw = ch.priceScale('right').width(); } catch (er) { } try { lw = ch.priceScale('left').width(); } catch (er) { }
+      if (rw && e.clientX >= br.right - rw) side = 'right'; else if (lw && e.clientX <= br.left + lw) side = 'left'; if (!side) return;
+      for (i = 0; i < ps.length; i++) { var he = ps[i].getHTMLElement && ps[i].getHTMLElement(), r = he && he.getBoundingClientRect(); if (r && e.clientY >= r.top && e.clientY <= r.bottom) { k = i; break; } }
+      if (k < 0) return;
+      var sc, vr; try { sc = ch.priceScale(side, k); vr = sc.getVisibleRange(); } catch (er) { return; }
+      if (!vr || !(vr.to > vr.from)) return;
+      e.preventDefault(); e.stopPropagation();
+      var f = Math.exp(Math.max(-240, Math.min(240, d)) * 0.0016), lo = vr.from, hi = vr.to, m;
+      if (sc.options().mode === 1 && lo > 0) { m = Math.sqrt(lo * hi); lo = m * Math.pow(lo / m, f); hi = m * Math.pow(hi / m, f); }
+      else { m = (lo + hi) / 2; lo = m - (m - lo) * f; hi = m + (hi - m) * f; }
+      if (hi > lo && isFinite(lo) && isFinite(hi)) try { sc.setVisibleRange({ from: lo, to: hi }); } catch (er) { }
+    }, { capture: true, passive: false });
     this.makeMain();
     this.chart.subscribeCrosshairMove(function (p) { self.onCross(p); });
     this.chart.timeScale().subscribeVisibleLogicalRangeChange(function (r) { self.onRange(r); });
@@ -1178,7 +1194,7 @@
       if (D.ours && P.Pine && I.OURS && I.OURS.sceneOf) {          /* «our» indicators: everything the script's code drew, as TradingView draws it (pine.js) */
         var r = I.OURS.sceneOf(x.id, self.cfg.sym, self.cfg.tf, x.pn && x.pn.ov);
         if (r && r.sc) {
-          var pr = P.Pine.build(self, x, r.sc.d.ov === 0 ? ++pane : 0, r.sc); pr.st = r.st;
+          var pr = P.Pine.build(self, x, r.sc.d.ov === 0 ? ++pane : 0, r.sc); pr.st = r.st; pr.spot = I.OURS.spot ? I.OURS.spot(self.cfg.sym) : '';
           if (pr.paneInfo) panes.push(pr.paneInfo);
           self.series[x.u] = pr; return;
         }
@@ -1443,7 +1459,7 @@
     this.cfg.inds.forEach(function (x, j) {
       var D = I.DEF[x.id], rec = self.series[x.u], v = self.lastVals && self.lastVals[x.u];
       var slOn = function (k, g) { var v = x.st && x.st[k]; return v === 1 || (v !== 0 && !!g); }, name = statusName(x, slOn('si', st.look.iInp)), vals = '';
-      if (rec && rec.pine && !x.off) { var bare = !slOn('si', st.look.iInp); name = P.Pine.title(rec, bare) || name; if (bare) name = String(name).replace(/\s*\([^()]*\)\s*$/, ''); var n0 = (self.replay ? self.replay.i + 1 : self.bars.length); vals = P.Pine.legend(rec, idx == null ? null : Math.min(idx, n0 - 1)); }
+      if (rec && rec.pine && !x.off) { var bare = !slOn('si', st.look.iInp); name = P.Pine.title(rec, bare) || name; if (bare) name = String(name).replace(/\s*\([^()]*\)\s*$/, ''); var n0 = (self.replay ? self.replay.i + 1 : self.bars.length); vals = P.Pine.legend(rec, idx == null ? null : Math.min(idx, n0 - 1)); if (rec.spot) vals += ' <span class="pm-mute" title="' + esc(T('oursSpotH', { s: rec.spot })) + '">' + esc(T('oursSpot')) + '</span>'; }
       else if (rec && rec.pend && !x.off) vals = '<span class="pm-mute">' + esc(T(PENDK[rec.pend] || 'loading')) + '</span>';
       else if (D && rec && v && !x.off) {
         var n = (self.replay ? self.replay.i + 1 : self.bars.length), i = idx == null ? n - 1 : idx;
@@ -4409,6 +4425,7 @@
     var a = active(); if (!a) return;
     if (e.key === 'Escape') { if (openModal) closeModal(); else if (openMenu) closeMenu(); else if (openFly) closeFly(); else if (a.drawer.busy()) a.drawer.cancel(); else if (openFly) closeFly(); else if (curTool || eraserOn) setTool(null); else a.drawer.select(null); return; }
     if ((e.key === 'Delete' || e.key === 'Backspace') && a.drawer.sel) { e.preventDefault(); removeDrawing(a, a.drawer.sel); return; }
+    if (/^Arrow(Left|Right|Up|Down)$/.test(e.key) && a.drawer.sel && !e.ctrlKey && !e.metaKey && !e.altKey && !openModal && a.drawer.nudge && a.drawer.nudge(e.key, e.shiftKey)) { e.preventDefault(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) doRedo(); else doUndo(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); doRedo(); return; }
     if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!openModal) palette(); return; }

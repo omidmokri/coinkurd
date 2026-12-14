@@ -1107,7 +1107,8 @@
     if (h.d.lk) { this._eat = true; stop(e); return; }
     this._eat = true; stop(e); this.lockChart(true);
     var start = this.toData(q.x, q.y, false);
-    this.drag = { d: h.d, part: h.part, from: start, orig: JSON.parse(JSON.stringify(h.d.pts)), q: q, moved: false };
+    this.drag = { d: h.d, part: h.part, from: start, orig: JSON.parse(JSON.stringify(h.d.pts)), q: q, moved: false, clone: h.part === 'body' && !!(e.ctrlKey || e.altKey || e.metaKey) };
+    (this.root || this)._pt = typeof h.part === 'number' ? { id: h.d.id, i: h.part } : null;   /* the arrow keys then move this one point: the line gets longer or shorter */
     if (h.d.k === 'atext') { var s0 = h.d.s || {}; this.drag.s0 = { fx: s0.fx != null ? s0.fx : 0.1, fy: s0.fy != null ? s0.fy : 0.1 }; }
     this.o.el.style.cursor = 'grabbing';
   };
@@ -1124,6 +1125,10 @@
       stop(e);
       var D = this.drag, d = D.d, now = this.toData(q.x, q.y, false); if (!now || !D.from) return;
       if (Math.hypot(q.x - D.q.x, q.y - D.q.y) > 2) D.moved = true;
+      if (D.clone && D.moved && !D.cloned) {                       /* Ctrl (or Alt) and drag, as in TradingView: a copy stays where the drawing was */
+        D.cloned = true; var cp = JSON.parse(JSON.stringify(d, function (k, v) { return k.charAt(0) === '_' ? undefined : v; })); cp.id = uid(); cp.pts = JSON.parse(JSON.stringify(D.orig)); cp.lk = false;
+        this.o.changed(this.o.sym(), 'add', null, cp);
+      }
       if (D.s0) { var pnA = this.pane(); if (pnA.w && pnA.h) { d.s = Object.assign({}, d.s, { fx: +Math.max(0, Math.min(0.98, D.s0.fx + (q.x - D.q.x) / pnA.w)).toFixed(4), fy: +Math.max(0, Math.min(0.98, D.s0.fy + (q.y - D.q.y) / pnA.h)).toFixed(4) }); } this.req(); return; }
       var bars = this.o.bars(), sec = this.o.sec();
       if (D.part === 'body') {
@@ -1202,6 +1207,23 @@
     this.select(d.id);
     if (ASKTEXT[d.k]) this.o.editText && this.o.editText(d);
     if (!this.keep) this.o.toolDone && this.o.toolDone();
+  };
+  /* the arrow keys move the selected drawing, as in TradingView: a bar left or right, a few pixels up or down (with Shift, ten bars or
+     thirty pixels). If one of its points was the last thing pressed, only that point moves, so a line grows or shrinks. */
+  Drawer.prototype.nudge = function (key, big) {
+    var r = this.root || this, d = r.sel && r.find(r.sel); if (!d || d.lk || !d.pts || !d.pts.length || d.k === 'atext') return false;
+    var H = key === 'ArrowLeft' ? -1 : key === 'ArrowRight' ? 1 : 0, V = key === 'ArrowUp' ? -1 : key === 'ArrowDown' ? 1 : 0; if (!H && !V) return false;
+    var dr = r; if (d.pn) r.kids.forEach(function (k) { if (k.o.pn === d.pn) dr = k; });
+    var bars = dr.o.bars(), sec = dr.o.sec(), se = dr.o.series, pi = r._pt && r._pt.id === d.id && d.pts[r._pt.i] ? r._pt.i : -1;
+    var ref = d.pts[pi >= 0 ? pi : 0], dp = 0;
+    if (V) { var ok = false; for (var i = 0; i < d.pts.length && !ok; i++) if (d.pts[i].p != null) { ref = pi >= 0 ? ref : d.pts[i]; ok = true; } if (!ok || ref.p == null) return false;
+      var y0 = se.priceToCoordinate(ref.p), p1 = y0 == null ? null : se.coordinateToPrice(y0 + V * (big ? 30 : 3)); if (p1 == null || !isFinite(p1)) return false; dp = p1 - ref.p; }
+    var dl = H * (big ? 10 : 1), orig = JSON.parse(JSON.stringify(d.pts));
+    function mv(p) { return { t: dl ? Math.round(l2t(bars, t2l(bars, p.t, sec) + dl, sec)) : p.t, p: p.p == null ? null : p.p + dp }; }
+    if (pi >= 0) { d.pts = d.pts.slice(); d.pts[pi] = mv(d.pts[pi]); if ((d.k === 'long' || d.k === 'short') && pi === 0 && d.pts[0].t >= orig[1].t) d.pts[0].t = orig[1].t - sec; }
+    else d.pts = d.pts.map(mv);
+    r.o.changed(r.o.sym(), 'move', orig, d); r.req(); r.kids.forEach(function (k) { k.req(); });
+    return true;
   };
   Drawer.prototype.cancel = function () { this.cur = null; this._brush = false; this.req(); this.kids.forEach(function (k) { k.cancel(); }); };
 

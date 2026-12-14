@@ -54,7 +54,9 @@
     SYMS = syms; ORDER.length = 0; Array.prototype.push.apply(ORDER, order); st.list = 'ok';
     return true;
   }
-  function avail(id, s, tf) { var m = META[id]; return !!m && SYMS[s] === 1 && m.tfs.indexOf(tf) >= 0; }
+  /* a futures market the server does not run itself (BTC_PERP, a quarterly without its own run) reads its coin's spot results: same candle times, prices a hair apart */
+  function src(s) { if (SYMS[s] === 1) return s; var m = /^([A-Z0-9]{1,12})_(PERP|F1)$/.exec(s || ''); return m && SYMS[m[1]] === 1 ? m[1] : s; }
+  function avail(id, s, tf) { var m = META[id]; return !!m && SYMS[src(s)] === 1 && m.tfs.indexOf(tf) >= 0; }
 
   /* only what the chart needs, every number and colour checked again here */
   function clean(j) {
@@ -88,7 +90,7 @@
   function fetchOne(id, s, tf, k) {
     if (BUSY[k]) return; BUSY[k] = 1;
     var old = DATA[k];
-    getInd('ind/' + META[id].id + '?s=' + encodeURIComponent(s) + '&tf=' + encodeURIComponent(tf), 12000).then(function (j) {
+    getInd('ind/' + META[id].id + '?s=' + encodeURIComponent(src(s)) + '&tf=' + encodeURIComponent(tf), 12000).then(function (j) {
       var d = clean(j); DATA[k] = { at: Date.now(), d: d };
       if (!old || !old.d || !d || old.d.ran !== d.ran || old.d.asOf !== d.asOf) { delete MEMO[k]; if (P.redrawInds) P.redrawInds(); }
     }, function (e) {
@@ -153,7 +155,7 @@
     if (!old || old.st !== r.st || (old.sc && r.sc && old.sc.a !== r.sc.a) || !!old.sc !== !!r.sc) { if (P.redrawInds) P.redrawInds(true); }
   }
   function sceneFetch(id, s, tf, ov, k) {
-    var m = META[id], q = '?s=' + encodeURIComponent(s) + '&tf=' + encodeURIComponent(tf), r0 = SC[k];
+    var m = META[id], q = '?s=' + encodeURIComponent(src(s)) + '&tf=' + encodeURIComponent(tf), r0 = SC[k];
     SC[k] = { at: Date.now(), st: r0 && r0.sc ? r0.st : r0 && r0.st === 'none' ? 'none' : 'wait', sc: r0 && r0.sc, busy: 1, since: r0 && r0.since };
     if (!ov) {
       getInd('scene/' + m.id + q, 20000).then(function (sc) {
@@ -161,7 +163,7 @@
       }, function (e) { sceneSet(k, r0 && r0.sc ? { at: Date.now(), st: 'ok', sc: r0.sc } : { at: Date.now(), st: e && e.status === 404 || e && e.status === 400 ? 'none' : 'err' }); });
       return;
     }
-    var body = JSON.stringify({ id: m.id, s: s, tf: tf, ov: ov });
+    var body = JSON.stringify({ id: m.id, s: src(s), tf: tf, ov: ov });
     fetch(API + 'run', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: body }).then(function (r) { return r.json().then(function (j) { j._st = r.status; return j; }); }).then(function (j) {
       if (j && j.same) return sceneSet(k, { at: Date.now(), st: 'same' });
       if (!j || !/^[0-9a-f]{24}$/.test(j.j || '')) throw j || {};
@@ -186,6 +188,23 @@
     if (r.st === 'none' && IND === SRV && Date.now() - (r.since || 0) < 8 * 60e3) return { st: 'calc', at: r.at };
     return r;
   }
-  I.OURS = { state: function () { return st.list; }, avail: avail, reload: function () { if (st.list === 'fail') load(); }, sceneOf: sceneOf };
+  /* each indicator's own short description, the one its public page on /indicators/ already shows (never anything of its code) */
+  var ALIAS = { 'kurdistani-mokri': 'kurdistan-omid-d-mokri', 'kurdistani-quantum-market-dynami': 'kurdistani-qmde', 'kurdistani-crypto-institutional-': 'kurdistani-ciya', 'kurdistani-bitcoin-power-law': 'kurdistani-power-law', 'kurdistani-bitcoin-spiral-histor': 'kurdistani-bitcoin-spiral', 'kurdistani-on-chain-composite-in': 'kurdistani-onchain-composite-indicator' }, PUB = null;
+  function pubDesc() {
+    if (!PUB) return; var S = P.STR || {};
+    ORDER.forEach(function (id) {
+      var m = META[id], t = m && (PUB[ALIAS[m.id] || m.id]); if (!t) return;
+      Object.keys(S).forEach(function (l) {
+        var q = t[l] || t[l === 'krd' || l === 'kmr' ? 'ckb' : 'en'] || t.en; if (!S[l] || !q || !q.sum) return;
+        S[l]['ind_' + id] = 'Coin_Kurd · ' + String(q.sum).slice(0, 400) + (PART[m.id] ? ' ⚠ ' + (l === 'fa' ? PART[m.id].fa : PART[m.id].en) : '');
+      });
+    });
+  }
+  if (P.getJSON) P.getJSON('/data/indicators.json', 15000).then(function (j) {
+    var o = {}; (j && Array.isArray(j.items) ? j.items : []).forEach(function (x) { if (x && RID.test(x.id || '') && x.t && typeof x.t === 'object') o[x.id] = x.t; });
+    PUB = o; pubDesc();
+  }, function () { });
+  var reg0 = reg; reg = function (L) { var r = reg0(L); if (r) pubDesc(); return r; };
+  I.OURS = { state: function () { return st.list; }, avail: avail, spot: function (s) { return src(s) !== s ? src(s) : ''; }, reload: function () { if (st.list === 'fail') load(); }, sceneOf: sceneOf };
   load();
 })();
