@@ -33,7 +33,7 @@ jobs:
               print("----- DRAFT -----"); print(t); print("----- END -----")
               return _chk(t)
           OA.check = check
-          text, snap = OA.write(tries=1)
+          text, snap = OA.write()
           print("RESULT:", "passed" if text else "dropped")
           print(text or "")
           PY

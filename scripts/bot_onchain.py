@@ -190,7 +190,34 @@ PROMPT = """تو یک تحلیلگر ارشد بازارهای مالی و اس�
 
 
 def brief():
-    return PROMPT.format(nosetup=NO_SETUP, maxw=str(MAX_WORDS).translate(FA_DIGITS), closing=CLOSING)
+    # the model is asked for a shorter report than the audit allows: the full flash models write long
+    return PROMPT.format(nosetup=NO_SETUP, maxw=str(MAX_WORDS - 150).translate(FA_DIGITS), closing=CLOSING)
+
+
+_LOOSE_FA = str.maketrans("0123456789يك", "۰۱۲۳۴۵۶۷۸۹یک")
+
+
+def _loose(x):
+    return re.sub(r"[\s\u200c\u0654*#_:.)\-–]", "", x.translate(_LOOSE_FA))
+
+
+def tidy(t):
+    """fix the form, never the content: heading lines in markdown or with a stray space become the exact headings;
+    '|' between the parts of a line (the scenarios) becomes '؛', since a bar reads as a table in the channel"""
+    heads = {_loose(h): h for h in HEADS}
+    out = []
+    for i, line in enumerate(t.strip().split("\n")):
+        x = line.strip()
+        if i == 0:
+            x = re.sub(r"^[*#\s]+|\*+$", "", x).replace("**", "")
+            if x.startswith("بیت‌کوین:") or x.startswith("بیت کوین:"):
+                x = "₿ " + x.replace("بیت کوین:", "بیت‌کوین:", 1)
+        elif _loose(x) in heads:
+            x = heads[_loose(x)]
+        if "|" in x and not x.startswith("|"):
+            x = re.sub(r"\s*\|\s*", "؛ ", x)
+        out.append(x)
+    return "\n".join(out)
 
 
 # ------------------------------------------------------------------ the audit
@@ -271,7 +298,7 @@ def write(snap=None, tries=3):
         except Exception as ex:
             log.warning("analysis generation failed: %s", ex)
             return None, s
-        out = re.sub(r"^```\w*|```$", "", (out or "").strip()).strip()
+        out = tidy(re.sub(r"^```\w*|```$", "", (out or "").strip()).strip())
         last = check(out)
         if not last:
             log.info("analysis passed the audit on attempt %d (%d words)", i + 1, len(out.split()))
