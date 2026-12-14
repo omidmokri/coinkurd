@@ -243,7 +243,7 @@ html.tv-stream,html.tv-stream body{cursor:none}
 /* the world, live */
 .wl h2{font-size:32px}
 .wl-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.wl-row{padding:8px 12px;animation:rise .6s both;min-width:0}.wl-row.big{grid-column:span 2}
+.wl-row{display:block!important;padding:8px 12px;animation:rise .6s both;min-width:0}.wl-row.big{grid-column:span 2}
 .wl-row small{display:block;font-size:13.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wl-row b{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
 .wl-v{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;color:#fff}.wl-v.big{font-size:34px;background:linear-gradient(90deg,#34d399,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
