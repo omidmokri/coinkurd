@@ -49,8 +49,8 @@ ok "the vault let the server in (read-only runner sign-in)"
 say "2/5 runner files"
 mkdir -p "$DIR"; cd "$DIR"
 get() { curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/indicators/$1" -o "$1.new"; echo "$2  $1.new" | sha256sum -c --quiet || die "$1 did not match its checksum"; mv "$1.new" "$1"; }
-get runner.mjs 81dac7899ce3a5d2eab90195146b13cc406d5108d74fd842d84e9d39f77b98ec
-get markets.mjs feaeb675a8883d7bedcbe5e6cec1dfca5ddfa8289b63df1fec53bebaa422420a
+get runner.mjs 4d79bfeb83acb4809d606613b14610af4df4fc55a1c07e7e1b53fc6286516f09
+get markets.mjs e73c21c8bd0bb40d76f21b5d352d84776ba5cf61fec6da93ef65c627ebb5b87b
 get corefix.mjs e49c9d90ea4fcd30868e5a88b2aa9112250509ca5b04c4c91f2d6bba61d695dc
 get Dockerfile 1aa8853a5334451558f5b360777ad72f9cd4c868ccbf27c9c8a67e72acfac3ec
 get docker-compose.yml 22ca8625d1835be2ce4fef6f33b016e28c145950b373c940f2eff14c43f1f34d
