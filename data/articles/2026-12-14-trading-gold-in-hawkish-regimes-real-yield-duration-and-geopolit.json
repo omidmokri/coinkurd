@@ -1,0 +1,809 @@
+{
+ "slug": "2026-12-14-trading-gold-in-hawkish-regimes-real-yield-duration-and-geopolit",
+ "date": "2026-12-14",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-14T11:22:28+00:00",
+ "cat": "commodities",
+ "level": "intermediate",
+ "markets": [
+  "GOLD",
+  "SILVER",
+  "US10Y",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-11",
+   "close": 3743.7,
+   "chg_1d": -0.06,
+   "chg_1w": -1.05,
+   "chg_1m": -6.42,
+   "chg_1y": -11.39,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "SILVER",
+   "name": "Silver (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-11",
+   "close": 43.292,
+   "chg_1d": -1.39,
+   "chg_1w": -5.23,
+   "chg_1m": -16.56,
+   "chg_1y": -28.3,
+   "source": "COMEX silver futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SI%3DF/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 105.51,
+   "chg_1d": -0.15,
+   "chg_1w": 0.58,
+   "chg_1m": 2.53,
+   "chg_1y": 6.8,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-11",
+   "close": 4.883,
+   "chg_1d": -0.93,
+   "chg_1w": -2.77,
+   "chg_1m": -2.3,
+   "chg_1y": 17.27,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-10",
+   "close": 4.93,
+   "chg_1m": 0.05,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [],
+    [
+     7
+    ],
+    []
+   ],
+   [
+    [
+     8,
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   [
+    [
+     13
+    ],
+    [
+     14,
+     5
+    ],
+    [
+     15
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     14,
+     4,
+     5,
+     7
+    ],
+    [
+     2,
+     15
+    ],
+    [
+     2,
+     3
+    ],
+    []
+   ],
+   [
+    [
+     12
+    ],
+    [
+     6,
+     4,
+     5
+    ],
+    [
+     14,
+     5
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    14,
+    7
+   ],
+   [
+    6
+   ],
+   [
+    13
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    3,
+    4,
+    10
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "terms": [
+   [
+    7
+   ],
+   [
+    8,
+    9
+   ],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "4.899 - 4.775",
+      "result": "0.124",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.883 - 2",
+      "result": "2.883",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "3743.7 ÷ 43.292",
+      "result": "86.48",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "3743.7 - 3694.10",
+      "result": "49.60",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "50000 × 1 ÷ 100",
+      "result": "500",
+      "given": {
+       "hypothetical account equity (USD)": 50000.0,
+       "hypothetical risk per trade (%)": 1.0
+      }
+     },
+     {
+      "expr": "500 ÷ 49.60",
+      "result": "10.08",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading Gold in Hawkish Regimes: Real Yield Duration and Geopolitical Premia",
+   "dek": "Understand why precious metals decline during military conflicts through real rate duration modeling, opportunity cost analysis, and cross-asset risk sizing in tightening monetary cycles.",
+   "sections": [
+    {
+     "h": "The Geopolitical Paradox: Why Gold Is Falling Amid Hormuz War Headlines",
+     "t": [
+      "Escalating military friction in the Middle East has failed to generate upward momentum for precious metals. Commercial shipping faces severe disruptions after the naval branch of the Islamic Revolutionary Guard Corps reported that oil tankers struck naval mines in the Strait of Hormuz, with reports claiming five vessels caught fire, even while United States Central Command stated that primary international transit channels remain cleared.",
+      "Under conventional retail assumptions, severe military conflict in an energy chokepoint should trigger safe-haven flows into physical bullion. Instead, COMEX gold futures closed at 3743.7 dollars per ounce on 2026-12-11, while spot gold fell to approximately 3694.10 dollars per ounce, marking its lowest price level since December 4. Energy markets responded with Brent crude trading near 85.69 dollars per barrel, highlighting that supply disruptions are actively pricing into crude contracts.",
+      "The transmission mechanism from higher energy prices to lower gold prices operates directly through central bank policy expectations. Surging oil prices reignite fears of persistent consumer inflation, forcing the Federal Reserve to maintain an aggressive stance. Following two quarter-point interest rate increases that lifted the benchmark federal funds target range to 4.00%–4.25%, central bank projections indicate two further quarter-point increases in 2027 to reach a terminal policy target of 4.6%.",
+      "Prediction markets confirm this hawkish monetary reality across global trading desks. Pricing on Kalshi assigns a 74.9% probability to a 25-basis-point interest rate increase at the January 27, 2027 meeting, alongside a 22.6% probability of a policy pause and a 1.5% probability of an increase exceeding 25 basis points. Furthermore, market-implied odds assign a 53.6% probability to another 25-basis-point increase on March 17, 2027, demonstrating that interest rate expectations have overwhelmed regional geopolitical threat premia."
+     ]
+    },
+    {
+     "h": "The Core Model: Gold as a Zero-Coupon Real Perpetual Asset",
+     "t": [
+      "To understand why gold depreciates during periods of aggressive monetary tightening, institutional trading desks model the metal not as a commodity, but as a zero-coupon perpetual real instrument. Because physical bullion produces zero nominal cash flow, zero dividend yield, and zero credit coupon, its entire fundamental valuation is governed by the relative return available on alternative risk-free assets.",
+      "The fundamental benchmark for this opportunity cost is the real interest rate. As formalized by the Fisher equation, the real interest rate approximately equals the nominal interest rate minus the expected rate of inflation. When nominal sovereign yields rise faster than forward inflation expectations, the real return on cash and government bonds expands, rendering non-yielding assets increasingly expensive to finance and hold.",
+      "Because gold has an infinite theoretical maturity without intervening cash flows, its effective duration relative to real interest rates is exceptionally long. In fixed-income mathematics, higher duration implies greater price sensitivity to discount rate shocks. Consequently, when central banks commit to positive and rising real policy rates, the present value of gold's perpetual purchasing power must adjust downward to match the higher hurdle rate of global capital."
+     ]
+    },
+    {
+     "h": "What the Research Proves: The Erb-Harvey Dilemma and Real Yield Elasticity",
+     "t": [
+      "Academic empirical literature robustly supports the dominance of real interest rates over simple narrative hedging. In their foundational work on Gibson's paradox, Barsky and Summers (1988) demonstrated that a shock raising the underlying real rate of return across the economy systematically reduces the equilibrium relative price of gold. Their model shows that real rates determine how capital allocates between monetary stores of value and productive nonmonetary assets, creating an inverse relationship between real yields and precious metals.",
+      "In a study titled 'The Golden Dilemma', researchers Erb and Harvey (2013) examined the historical behavior of bullion and noted that the real price of gold is historically very high and may revert to the mean.",
+      "In 'Measuring Geopolitical Risk', Caldara and Iacoviello analyzed historical conflict cycles since 1900 and showed that geopolitical risk spikes around wars, with adverse effects mostly driven by the threat of adverse geopolitical events, leading to capital flows away from emerging economies and toward advanced economies. Meanwhile, a paper examining safe-haven roles in relation to European indices confirmed the safe-haven hypothesis for gold and rejected it for bitcoin."
+     ]
+    },
+    {
+     "h": "Decomposing the Pricing Matrix: TIPS Yields, DXY Headwinds, and Residual Safe-Haven Beta",
+     "t": [
+      "A professional precious metals framework decomposes daily price variance into three core forces: sovereign real yields, the trade-weighted US Dollar Index, and an episodic geopolitical premium. The US dollar index closed at 105.51 points on 2026-12-11. A firmer dollar mechanically elevates the acquisition cost of COMEX contracts for international market participants, dampening cross-border demand.",
+      "Simultaneously, sovereign debt markets have repriced to reflect structural policy tightness. The benchmark US 10-year yield closed at 4.883% on 2026-12-11 and traded near 4.899% on Monday, while the 2-year yield climbed to 4.775% following a 25-basis-point policy increase that lifted the overnight rate to 4.25%. With 30-year yields holding at 5.274% and annual producer-price inflation projected to ease toward 6.0% from 6.5%, the opportunity cost of holding non-yielding metals remains at multi-year highs.",
+      "This macro squeeze is not isolated to gold; it exerts even greater downward pressure across broader precious metals. COMEX silver futures closed at 43.292 dollars per ounce on 2026-12-11. Because silver carries heavy industrial demand alongside its monetary role, tighter financial conditions and slowing physical demand compound the negative drag of rising discount rates.",
+      "When evaluating conflict headlines, isolate whether the catalyst shifts long-term inflation break-evens or merely produces a short-term spike in geopolitical anxiety. If rising oil prices force central banks to raise policy rates further above headline inflation prints, the net directional impulse on gold will remain negative regardless of regional news intensity."
+     ]
+    },
+    {
+     "h": "Worked Example: Calculating Real Yield Spreads and Position Sizing",
+     "t": [
+      "To trade precious metals without excessive directional drawdown during hawkish cycles, market participants can calculate yield differentials and position limits using current market quotes. First, evaluate sovereign curve compression by subtracting the 2-year yield from the 10-year yield using the latest market prints. Taking the 10-year yield of 4.899% and subtracting the 2-year yield of 4.775% yields a tight curve spread of 0.124 percentage points.",
+      "Second, estimate the baseline 10-year real yield proxy using the Fisher relationship. Subtracting the Federal Reserve's long-term inflation target of 2% from the 10-year Treasury yield of 4.883% produces an estimated real yield anchor of 2.883%. This high positive real yield confirms that risk-free capital receives substantial purchasing-power compensation, creating strong headwind pressure for zero-coupon bullion.",
+      "Third, calculate the cross-metal pricing dynamic via the gold-to-silver ratio. Dividing the COMEX gold settlement price of 3743.7 dollars per ounce by the COMEX silver settlement price of 43.292 dollars per ounce establishes a current ratio of 86.48. Ratios at elevated levels indicate that industrial metals are underperforming monetary metals, confirming liquidity contraction rather than widespread commodity reflation.",
+      "Fourth, establish risk parameters using recent intraday structural support levels. With COMEX gold at 3743.7 dollars per ounce and spot gold testing a recent cyclical low of 3694.10 dollars per ounce, the absolute technical distance between the futures settlement and support is 49.60 dollars per ounce.",
+      "Fifth, apply fixed-fractional position sizing. On a hypothetical trading account with equity of 50000 USD and a conservative risk tolerance of 1% per position, the total permissible capital allocation at risk is 500 USD. Dividing this 500 USD maximum loss by the 49.60 USD stop-loss distance dictates an exact position size limit of 10.08 ounces of gold."
+     ]
+    },
+    {
+     "h": "Tactical Trading Rules: Real Rate Hedging, Threshold Checklists, and Costly Retail Mistakes",
+     "t": [
+      "Caldara and Iacoviello showed that the adverse effects of geopolitical risk are mostly driven by the threat of adverse geopolitical events.",
+      "Ignoring the macroeconomic stance of the Federal Reserve creates severe portfolio drawdowns. With the central bank lifting policy rates to 4.25%, projecting 4.6% in 2027, and market pricing showing a 74.9% probability of another rate hike in January 2027, the macro environment is explicitly restrictive. Trading gold as a long-only asset during active rate-hike cycles directly defies multi-decade empirical evidence.",
+      "Carrying leveraged long positions in physical or derivative gold during a hawkish central bank regime subjects the portfolio to sustained negative carry. When sovereign bonds yield near 4.883% or 4.899% while producer-price inflation decelerates toward 6.0%, financing costs and swap rates consume capital even if spot prices remain range-bound."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the 10-year real sovereign yield proxy using the Fisher relation by subtracting inflation forecasts from the nominal 10-year Treasury rate.",
+    "Check short-term policy hike probabilities on prediction markets like Kalshi before taking swing exposure on bullion contracts.",
+    "Monitor the US Dollar Index relative to key moving levels, noting that prints above 105.51 create continuous currency headwinds.",
+    "Size every trade using explicit dollar risk parameters derived from technical invalidation levels rather than emotional reaction to conflict news."
+   ],
+   "mistakes": [
+    "Assuming gold is an immediate, mechanical inflation hedge during energy shocks, forgetting that central banks raise rates to fight commodity-driven inflation.",
+    "Over-leveraging precious metal positions without factoring in overnight financing costs when risk-free cash rates exceed 4.00% to 4.25%."
+   ],
+   "terms": [
+    [
+     "Fisher Equation",
+     "An economic proposition stating that the real interest rate is approximately equal to the nominal interest rate minus the expected rate of inflation."
+    ],
+    [
+     "Gibson's Paradox",
+     "The empirical relationship where gold prices correlate inversely with real rates of interest, reflecting capital reallocation between physical stores of value and yielding assets."
+    ],
+    [
+     "Opportunity Cost Duration",
+     "The sensitivity of a non-yielding asset's valuation to shifts in the risk-free real yield available across sovereign fixed-income markets."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معامله طلا در رژیم‌های هاوکیش (انقباضی): دیرند بازده واقعی و پرمیوم ژئوپلیتیک",
+   "dek": "درک علل افت فلزات گرانبها در جریان درگیری‌های نظامی از طریق مدل‌سازی دیرند نرخ واقعی، تحلیل هزینه فرصت و تعیین حجم ریسک در میان دارایی‌های مختلف طی چرخه‌های انقباض پولی.",
+   "sections": [
+    {
+     "h": "پارادوکس ژئوپلیتیک: چرا با وجود سرخط‌های جنگ هرمز طلا در حال سقوط است",
+     "t": [
+      "تشدید اصطکاک‌های نظامی در خاورمیانه نتوانسته است مومنتوم صعودی برای فلزات گرانبها ایجاد کند. کشتیرانی تجاری پس از آنکه نیروی دریایی سپاه پاسداران انقلاب اسلامی گزارش داد نفتکش‌ها در تنگه هرمز با مین‌های دریایی برخورد کرده‌اند، با اختلالات شدیدی روبه‌رو شده است؛ گزارش‌هایی حاکی از آتش گرفتن پنج شناور منتشر شد، حتی در شرایطی که ستاد فرماندهی مرکزی ایالات متحده اعلام کرد آبراه‌های ترانزیتی اصلی و بین‌المللی همچنان باز و امن هستند.",
+      "طبق فرضیات متداول معامله‌گران خرد، وقوع یک درگیری شدید نظامی در یک گلوگاه حیاتی انرژی باید به جریان ورود سرمایه به عنوان پناهگاه امن به شمش فیزیکی بینجامد. در عوض، در تاریخ 2026-12-11، معاملات آتی طلا در COMEX در نرخ 3743.7 دلار به ازای هر اونس بسته شد، در حالی که طلای اسپات تا حدود 3694.10 دلار در هر اونس سقوط کرد و پایین‌ترین سطح قیمتی خود را از 4 دسامبر ثبت نمود. بازارهای انرژی با معامله نفت برنت در حوالی 85.69 دلار در هر بشکه واکنش نشان دادند، که نشان می‌دهد اختلالات عرضه به طور فعال در حال پرایس شدن در قراردادهای نفت خام است.",
+      "مکانیسم انتقال از نفت گران‌تر به طلای ارزان‌تر، مستقیماً از طریق انتظارات مربوط به سیاست پولی بانک مرکزی عمل می‌کند. جهش قیمت نفت، ترس از ماندگاری تورم مصرف‌کننده را دوباره شعله‌ور ساخته و فدرال رزرو را وادار می‌کند تا موضع هاوکیش (تهاجمی) خود را حفظ کند. به دنبال دو مرحله افزایش 0.25 واحد درصدی نرخ بهره که بازه هدف نرخ بهره بین‌بانکی فدرال را به 4.00% تا 4.25% رساند، پیش‌بینی‌های بانک مرکزی حاکی از دو افزایش 0.25 واحد درصدی دیگر در سال 2027 برای رسیدن به نرخ پایانی سیاستی 4.6% است.",
+      "بازارهای پیش‌بینی نیز این واقعیت پولی هاوکیش را در سراسر میزهای معاملاتی جهان تأیید می‌کنند. قیمت‌گذاری در Kalshi احتمال 74.9% را برای یک افزایش 25 صدم درصدی (25 واحد پایه) نرخ بهره در نشست 27 ژانویه 2027 متصور است، در کنار احتمال 22.6% برای تثبیت سیاست پولی و احتمال 1.5% برای افزایشی بیش از 25 واحد پایه. علاوه بر این، شانس‌های مستتر در بازار حاکی از احتمال 53.6% برای یک افزایش 25 واحد پایه‌ای دیگر در 17 مارس 2027 است، که نشان می‌دهد انتظارات نرخ بهره بر پرمیوم تهدیدات ژئوپلیتیک منطقه‌ای غلبه کرده است."
+     ]
+    },
+    {
+     "h": "مدل بنیادی: طلا به عنوان یک دارایی اوراق قرضه مادام‌العمر واقعی بدون بهره (زیرو کوپن)",
+     "t": [
+      "برای درک علت کاهش ارزش طلا در دوره‌های انقباض پولی تهاجمی، میزهای معاملاتی نهادی این فلز را نه به عنوان یک کالا، بلکه به صورت یک ابزار با بازده واقعی دائمی بدون کوپن مدل‌سازی می‌کنند. از آنجا که شمش فیزیکی جریان نقدی اسمی صفر، بازده تقسیمی صفر و کوپن اعتباری صفر دارد، کل ارزش‌گذاری بنیادی آن تحت حاکمیت بازدهی نسبی قابل‌دسترس در سایر دارایی‌های بدون ریسک است.",
+      "معیار اساسی برای این هزینه فرصت، نرخ بهره واقعی است. همان‌طور که توسط معادله فیشر (Fisher equation) فرمول‌بندی شده، نرخ بهره واقعی تقریباً برابر است با نرخ بهره اسمی منهای نرخ مورد انتظار تورم. هنگامی که بازده اوراق حاکمیتی اسمی سریع‌تر از انتظارات تورمی آتی رشد می‌کند، بازده واقعی نگهداری نقدینگی و اوراق قرضه دولتی افزایش یافته و تأمین مالی و نگهداری دارایی‌های بدون بازده (Yield) به شکلی فزاینده پرهزینه می‌شود.",
+      "به دلیل آنکه طلا از نظر تئوریک سررسید نامحدود و بدون جریان‌های نقدی میانی دارد، دیرند مؤثر (Effective Duration) آن نسبت به نرخ‌های بهره واقعی فوق‌العاده بلند است. در ریاضیات درآمد ثابت، دیرند بالاتر نشان‌دهنده حساسیت قیمتی بیشتر به شوک‌های نرخ تنزیل است. در نتیجه، زمانی که بانک‌های مرکزی به نرخ‌های بهره سیاستی واقعی مثبت و در حال افزایش پایبند می‌مانند، ارزش فعلی قدرت خرید دائمی طلا باید افت کند تا خود را با نرخ مانع (Hurdle Rate) بالاتر سرمایه جهانی تطبیق دهد."
+     ]
+    },
+    {
+     "h": "نتایج پژوهش‌ها: دوراهی ارب-هاروی و کشش بازده واقعی",
+     "t": [
+      "ادبیات تجربی و آکادمیک قویاً از تفوق و غلبه نرخ بهره واقعی بر پوشش ریسک مبتنی بر روایت‌های ساده حمایت می‌کند. در پژوهش بنیادین پیرامون پارادوکس گیبسون (Gibson's paradox)، بارسکی و سامرز (Barsky and Summers, 1988) نشان دادند شوکی که نرخ واقعی پایه بازدهی را در سراسر اقتصاد بالا می‌برد، به شکلی سیستماتیک قیمت نسبی تعادلی طلا را کاهش می‌دهد. مدل آنها نشان می‌دهد که نرخ‌های واقعی نحوه تخصیص سرمایه میان ذخایر پولی ارزش و دارایی‌های مولد غیرپولی را تعیین می‌کنند که این امر رابطه‌ای معکوس میان بازدهی واقعی و فلزات گرانبها پدید می‌آورد.",
+      "در مطالعه‌ای با عنوان «The Golden Dilemma»، پژوهشگران ارب و هاروی (Erb and Harvey, 2013) رفتار تاریخی شمش طلا را بررسی کردند و متذکر شدند که قیمت واقعی طلا از نظر تاریخی بسیار بالا بوده و ممکن است به سمت میانگین بازگشت کند (Mean Reversion).",
+      "در مقاله «Measuring Geopolitical Risk»، کالدارا و ایاکوویلو (Caldara and Iacoviello) چرخه‌های تاریخی درگیری‌ها را از سال 1900 تحلیل کرده و نشان دادند که ریسک ژئوپلیتیک پیرامون جنگ‌ها جهش می‌کند و پیامدهای نامطلوب آن عمدتاً ناشی از تهدید رخدادهای نامطلوب ژئوپلیتیک است که به خروج جریان سرمایه از اقتصادهای نوظهور و حرکت به سمت اقتصادهای پیشرفته منجر می‌شود. در همین حال، مقاله‌ای که نقش پناهگاه امن را در ارتباط با شاخص‌های اروپایی بررسی می‌کرد، فرضیه پناهگاه امن بودن طلا را تأیید و آن را برای BTC رد کرد."
+     ]
+    },
+    {
+     "h": "کالبدشکافی ماتریس قیمت‌گذاری: بازده TIPS، بادهای مخالف DXY و بتای بازمانده پناهگاه امن",
+     "t": [
+      "یک چارچوب حرفه‌ای برای فلزات گرانبها، واریانس قیمت روزانه را به سه نیروی اصلی تجزیه می‌کند: بازده واقعی اوراق حاکمیتی، شاخص دلار آمریکا موزون تجاری، و پرمیوم ادواری ژئوپلیتیک. شاخص دلار آمریکا در تاریخ 2026-12-11 در رقم 105.51 واحد بسته شد. دلار قدرتمندتر به صورت مکانیکی هزینه خرید قراردادهای COMEX را برای فعالان بین‌المللی بازار افزایش می‌دهد و تقاضای فرامرزی را تضعیف می‌کند.",
+      "به‌طور هم‌زمان، بازارهای بدهی حاکمیتی برای بازتاب انقباض ساختاری سیاست پولی مجدداً قیمت‌گذاری شده‌اند. بازده شاخص اوراق 10 ساله خزانه آمریکا در تاریخ 2026-12-11 در 4.883% بسته شد و روز دوشنبه نزدیک به 4.899% معامله شد، در حالی که بازده اوراق 2 ساله به دنبال یک افزایش نرخ 25 واحد پایه‌ای که نرخ بهره شبانه را به 4.25% رساند، تا 4.775% صعود کرد. با تثبیت بازده اوراق 30 ساله در 5.274% و پیش‌بینی کاهش تورم سالانه قیمت تولیدکننده از 6.5% به سمت 6.0%، هزینه فرصت نگهداری فلزات بدون بازده همچنان در اوج‌های چندساله باقی مانده است.",
+      "این فشار کلان اقتصادی صرفاً به طلا محدود نمی‌شود؛ بلکه فشار نزولی شدیدتری را بر کل بازار فلزات گرانبها وارد می‌آورد. قراردادهای آتی نقره COMEX در 2026-12-11 در نرخ 43.292 دلار در هر اونس بسته شد. از آنجا که نقره علاوه بر نقش پولی، با تقاضای صنعتی سنگینی همراه است، شرایط انقباضی مالی و کند شدن تقاضای فیزیکی، اثر منفی افزایش نرخ‌های تنزیل را تشدید می‌کند.",
+      "هنگام ارزیابی سرخط اخبار درگیری‌ها، تفکیک کنید که آیا این محرک، نرخ‌های تورم سربه‌سر (Breakeven Inflation) بلندمدت را تغییر می‌دهد یا صرفاً جهشی کوتاه‌مدت در اضطراب ژئوپلیتیک پدید می‌آورد. اگر افزایش قیمت نفت بانک‌های مرکزی را وادار کند که نرخ‌های سیاستی را به سطوحی فراتر از ارقام تورم کلی برسانند، برآیند جهت‌دار حرکت طلا صرف‌نظر از شدت اخبار منطقه‌ای، همچنان نزولی باقی خواهد ماند."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: محاسبه اسپرد بازده واقعی و تعیین حجم پوزیشن",
+     "t": [
+      "برای معامله فلزات گرانبها بدون مواجهه با افت سرمایه (Drawdown) سنگین در چرخه‌های هاوکیش، فعالان بازار می‌توانند اختلاف بازدهی و حدود پوزیشن معاملاتی را با استفاده از مظنه‌های جاری بازار محاسبه کنند. نخست، فشرده‌شدن منحنی بازدهی حاکمیتی را با کسر بازده اوراق 2 ساله از 10 ساله طبق آخرین داده‌های بازار ارزیابی کنید. با در نظر گرفتن بازده 4.899% اوراق 10 ساله و کسر بازده 4.775% اوراق 2 ساله، اسپرد باریک 0.124 واحد درصد برای منحنی به دست می‌آید.",
+      "دوم، شاخص مبنای بازده واقعی 10 ساله را با استفاده از رابطه فیشر برآورد کنید. کسر تارگت تورمی بلندمدت 2% فدرال رزرو از بازده اوراق خزانه 10 ساله یعنی 4.883%، یک لنگر بازده واقعی تخمینی معادل 2.883% تولید می‌کند. این بازده واقعی مثبت و بالا تأیید می‌کند که سرمایه بدون ریسک غرامت قابل‌توجهی برای حفظ قدرت خرید دریافت می‌کند که فشار معکوس قدرتمندی را برای شمش بدون بهره ایجاد می‌نماید.",
+      "سوم، دینامیک قیمت‌گذاری بین فلزات را از طریق نسبت طلا به نقره (Gold-to-Silver Ratio) محاسبه کنید. تقسیم قیمت تسویه طلای COMEX معادل 3743.7 دلار در هر اونس بر قیمت تسویه نقره COMEX معادل 43.292 دلار در هر اونس، نسبت فعلی را روی 86.48 تثبیت می‌کند. سطوح بالای این نسبت نشان می‌دهد که فلزات صنعتی عملکرد ضعیف‌تری نسبت به فلزات پولی دارند که مؤید انقباض نقدینگی است و نه یک ریفلاسیون گسترده در بازار کالا.",
+      "چهارم، پارامترهای ریسک را بر اساس سطوح حمایت ساختاری اخیر در تایم‌فریم‌های کوتاه‌مدت تعیین کنید. با طلای COMEX در 3743.7 دلار در هر اونس و لمس کف دوره‌ای اخیر طلای اسپات در 3694.10 دلار در هر اونس، فاصله تکنیکال مطلق بین تسویه فیوچرز و حمایت برابر با 49.60 دلار در هر اونس است.",
+      "پنجم، اعمال مدیریت سرمایه با ریسک کسری ثابت (Fixed-Fractional Position Sizing). در یک حساب معاملاتی فرضی با اکوئیتی 50000 USD و تحمل ریسک محافظه‌کارانه 1% در هر پوزیشن، کل سرمایه مجاز در معرض ریسک 500 USD است. تقسیم این حداکثر زیان 500 USD بر فاصله استاپ‌لاس (حد ضرر) 49.60 USD، سقف مجاز حجم پوزیشن را دقیقاً معادل 10.08 اونس طلا تعیین می‌کند."
+     ]
+    },
+    {
+     "h": "قوانین معاملاتی تاکتیکی: پوشش ریسک نرخ واقعی، چک‌لیست آستانه‌ها و خطاهای پرهزینه معامله‌گران خرد",
+     "t": [
+      "کالدارا و ایاکوویلو نشان دادند که پیامدهای نامطلوب ریسک ژئوپلیتیک عمدتاً ناشی از تهدید رخدادهای نامطلوب ژئوپلیتیک است.",
+      "نادیده گرفتن موضع اقتصاد کلان فدرال رزرو، افت سرمایه‌های سنگینی در پورتفولیو پدید می‌آورد. در شرایطی که بانک مرکزی نرخ‌های سیاستی را تا 4.25% بالا برده، رقم 4.6% را برای سال 2027 پیش‌بینی کرده و قیمت‌گذاری‌های بازار احتمال 74.9% را برای یک افزایش نرخ دیگر در ژانویه 2027 منعکس می‌کنند، محیط کلان اقتصادی به وضوح انقباضی است. اتخاذ صرفاً پوزیشن Long روی طلا در چرخه‌های افزایش نرخ بهره، مستقیماً مغایر با شواهد تجربی چند دهه اخیر است.",
+      "باز نگه داشتن پوزیشن‌های لوریج‌دار Long در طلای فیزیکی یا مشتقه در دوران رژیم انقباضی بانک مرکزی، پورتفولیو را در معرض منفی ماندن ممتد کری ترید (Negative Carry) قرار می‌دهد. زمانی که بازده اوراق قرضه حاکمیتی نزدیک به 4.883% یا 4.899% است و تورم قیمت تولیدکننده به سمت 6.0% تعدیل می‌شود، هزینه‌های تأمین مالی و نرخ‌های سوآپ (Swap) حتی در صورت نوسان بدون روند (Range) قیمت‌های اسپات، ارزش سرمایه را فرسایش می‌دهند."
+     ]
+    }
+   ],
+   "checklist": [
+    "پروکسی بازده واقعی حاکمیتی 10 ساله را با استفاده از رابطه فیشر و کسر پیش‌بینی‌های تورمی از نرخ اسمی اوراق خزانه 10 ساله محاسبه کنید.",
+    "پیش از گرفتن پوزیشن‌های سوئینگ روی قراردادهای شمش، احتمالات افزایش کوتاه‌مدت نرخ بهره را در بازارهای پیش‌بینی مانند Kalshi بررسی کنید.",
+    "شاخص دلار آمریکا را نسبت به سطوح کلیدی میانگین‌های حرکتی رصد کنید؛ با علم به اینکه تثبیت نرخ بالاتر از 105.51، بادهای مخالف ارزی پایداری ایجاد می‌کند.",
+    "حجم هر معامله را بر اساس پارامترهای مشخص ریسک دلاری و متکی بر سطوح ابطال تحلیل تکنیکال تعیین کنید، نه بر مبنای واکنش‌های احساسی به اخبار جنگ و درگیری."
+   ],
+   "mistakes": [
+    "فرض اینکه طلا در جریان شوک‌های انرژی یک پوشش ریسک فوری و مکانیکی در برابر تورم است؛ غافل از اینکه بانک‌های مرکزی برای مقابله با تورم کالامحور، نرخ بهره را بالا می‌برند.",
+    "استفاده از لوریج بیش از حد در پوزیشن‌های فلزات گرانبها بدون لحاظ هزینه‌های تأمین مالی شبانه (Overnight)، آن هم زمانی که نرخ بهره بدون ریسک نقدینگی از 4.00% تا 4.25% فراتر می‌رود."
+   ],
+   "terms": [
+    [
+     "Fisher Equation",
+     "یک گزاره اقتصادی که بیان می‌کند نرخ بهره واقعی تقریباً برابر است با نرخ بهره اسمی منهای نرخ مورد انتظار تورم."
+    ],
+    [
+     "Gibson's Paradox",
+     "رابطه تجربی که در آن قیمت طلا همبستگی معکوسی با نرخ‌های بهره واقعی دارد و بازتابی از بازتخصیص سرمایه میان ذخایر فیزیکی ارزش و دارایی‌های دارای بازده است."
+    ],
+    [
+     "Opportunity Cost Duration",
+     "میزان حساسیت ارزش‌گذاری یک دارایی بدون بازده به تغییرات در بازده واقعی بدون ریسک در بازارهای اوراق درآمد ثابت حاکمیتی."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مامەڵەکردن بە زێڕ لە ڕژێمە نەزۆکە تووندەکاندا (Hawkish): ماوەی بەرهەمی ڕاستەقینە و پاداشتی جیۆپۆلەتیکی",
+   "dek": "تێبگە بۆچی کانزا بەنرخەکان لە کاتی ململانێ سەربازییەکاندا دادەبەزن لە ڕێگەی مۆدێلسازیی ماوەی ڕێژەی ڕاستەقینە، شیکاریی تێچووی دەرفەت، و قەبارەدانانی مەترسی لەنێوان سەروەتە جیاوازەکاندا لە خولەکانی تووندکردنەوەی نەختینەییدا.",
+   "sections": [
+    {
+     "h": "پارادۆکسی جیۆپۆلەتیکی: بۆچی زێڕ دادەبەزێت لەگەڵ سەردێڕەکانی جەنگی هورمز",
+     "t": [
+      "پەرەسەندنی گرژییە سەربازییەکان لە ڕۆژهەڵاتی ناوەڕاست نەیتوانیوە زەبری بەرزبوونەوە بۆ کانزا بەنرخەکان دروست بکات. کەشتیوانیی بازرگانی ڕووبەڕووی پەککەوتنی تووند دەبێتەوە دوای ئەوەی باڵی دەریایی سوپای پاسدارانی شۆڕشی ئیسلامی ڕایگەیاند کە نەوتهەڵگرەکان لە گەرووی هورمز بەر مینی دەریایی کەوتوون، لەگەڵ ڕاپۆرتەکان کە بانگەشەی ئەوە دەکەن پێنج کەشتی ئاگریان گرتووە، هەرچەندە فەرماندەیی ناوەندیی ویلایەتە یەکگرتووەکان ڕایگەیاند کە ڕێڕەوە سەرەکییە نێودەوڵەتییەکانی ترانزێت بە پاککراوەیی دەمێننەوە.",
+      "بەپێی گریمانە باوەکانی تاکەکەسی (retail)، ململانێی سەربازیی تووند لە خاڵێکی تەنگەبەری وزەدا پێویستە ببێتە هۆی لێشاوی پەناگەی ئارام بۆ ناو زێڕی فیزیکی. لەبری ئەوە، گرێبەستە داهاتووەکانی زێڕی COMEX لە 2026-12-11 بە 3743.7 دۆلار بۆ هەر ئۆنسێک داخران، لە کاتێکدا زێڕی سپۆت (spot) بۆ نزیکەی 3694.10 دۆلار بۆ هەر ئۆنسێک دابەزی، کە نزمترین ئاستی نرخیەتی لە 4ی کانوونی دووەمەوە. بازاڕەکانی وزە وەڵامیان دایەوە بەوەی نەوتی خاوی Brent لە نزیک 85.69 دۆلار بۆ هەر بەرمیلێک مامەڵەی پێوەکرا، ئەمەش دەریدەخات کە پەککەوتنی دابینکردن بە شێوەیەکی چالاک لە گرێبەستەکانی نەوتی خاودا نرخ دەکرێت.",
+      "میکانیزمی گواستنەوە لە نرخە بەرزەکانی وزەوە بۆ نرخە نزمەکانی زێڕ راستەوخۆ لە ڕێگەی پێشبینییەکانی سیاسەتی بانکی ناوەندییەوە کاردەکات. بەرزبوونەوەی نرخی نەوت ترسەکانی هەڵاوسانی بەردەوامی بەکاربەر نوێ دەکاتەوە، و ئەمەش Federal Reserve ناچار دەکات هەڵوێستێکی شەڕەنگێزانە و تووند (hawkish) بپارێزێت. دوای دوو بەرزکردنەوەی ڕێژەی سوود بە بڕی چارەکە خاڵێک کە مەودای ئامانجی بنچینەیی federal fundsی بۆ 4.00%–4.25% بەرزکردەوە، پێشبینییەکانی بانکی ناوەندی ئاماژە بە دوو بەرزکردنەوەی دیکەی چارەکە خاڵ دەکەن لە ساڵی 2027 بۆ گەیشتن بە ئامانجی کۆتایی سیاسەت لە 4.6%.",
+      "بازاڕەکانی پێشبینیکردن ئەم واقیعە نەختینەییە تووندە لەسەر مێزەکانی مامەڵەکردنی جیهانی پشتڕاست دەکەنەوە. نرخدانان لەسەر Kalshi ئەگەری 74.9% دادەنێت بۆ زیادکردنی 25 خاڵی بنچینەیی لە ڕێژەی سوود لە کۆبوونەوەی 27ی کانوونی دووەمی 2027، لەگەڵ ئەگەری 22.6% بۆ وەستانی کاتیی سیاسەتەکە و ئەگەری 1.5% بۆ زیادکردنێک کە لە 25 خاڵی بنچینەیی تێپەڕێت. سەرەڕای ئەوەش، چانسە ئاماژەپێکراوەکانی بازاڕ ئەگەری 53.6% دەدەنە زیادکردنێکی دیکەی 25 خاڵی بنچینەیی لە 17ی ئازاری 2027، ئەمەش دەیسەلمێنێت کە پێشبینییەکانی ڕێژەی سوود بەسەر پاداشتی مەترسیی هەڕەشەی جیۆپۆلەتیکی ناوچەکەدا زاڵ بوون."
+     ]
+    },
+    {
+     "h": "مۆدێلە بنەڕەتییەکە: زێڕ وەک سەروەتێکی هەمیشەیی ڕاستەقینەی بێ-کوپۆن",
+     "t": [
+      "بۆ تێگەیشتن لەوەی بۆچی زێڕ لە ماوەکانی تووندکردنەوەی نەختینەیی شەڕەنگێزانەدا بەهاکەی دادەبەزێت، مێزەکانی مامەڵەکردنی دامەزراوەیی مۆدێلی کانزاکە نەک وەک کاڵایەک، بەڵکو وەک ئامرازێکی ڕاستەقینەی هەمیشەیی بێ-کوپۆن (zero-coupon perpetual) دادەنێن. لەبەر ئەوەی زێڕی فیزیکی سفر تەوژمی نەختیی نۆمیناڵ، سفر بەرهەمی دابەشکردنی قازانج (dividend yield)، و سفر کوپۆنی قەرز بەرهەم دەهێنێت، تەواوی نرخاندنی بنەڕەتییەکەی لەلایەن گەڕانەوەی ڕێژەیی بەردەست لەسەر سەروەتە بێ-مەترسییە بەدیلەکانەوە بەڕێوەدەبرێت.",
+      "پێوەرە بنەڕەتییەکە بۆ ئەم تێچووی دەرفەتەبریتییە لە ڕێژەی سوودی ڕاستەقینە. وەک ئەوەی لەلایەن هاوکێشەی Fisherەوە داڕێژراوە، ڕێژەی سوودی ڕاستەقینە نزیکەی یەکسانە بە ڕێژەی سوودی نۆمیناڵ بە کەمکردنی ڕێژەی پێشبینیکراوی هەڵاوسان. کاتێک بەرهەمە نۆمیناڵە سەروەرییەکان خێراتر لە پێشبینییەکانی هەڵاوسانی ئایندەیی بەرز دەبنەوە، گەڕانەوەی ڕاستەقینە لەسەر نەختینە و بۆندە حکومییەکان فراوان دەبێت، ئەمەش وا دەکات سەروەتە بێ-بەرهەمەکان لە ڕووی دابینکردنی دارایی و ڕاگرتنەوە بە شێوەیەکی بەرچاو گرانتر بن.",
+      "لەبەر ئەوەی زێڕ وادەی پێگەیشتنی (maturity) تیۆریی بێکۆتایی هەیە بەبێ تەوژمی نەختی لەنێوانیدا، ماوەی کاریگەری (duration)ەکەی بە بەراورد بە ڕێژەی سوودی ڕاستەقینە بە شێوەیەکی نائاسایی درێژە. لە بیرکاریی داهاتی جێگیردا (fixed-income)، ماوەی بەرزتر بە واتای هەستیاریی زیاتری نرخ دێت بۆ شۆکەکانی ڕێژەی داشکاندن. لەبەر ئەوە، کاتێک بانکە ناوەندییەکان پابەند دەبن بە ڕێژەی سیاسەتی ڕاستەقینەی ئەرێنی و بەرزبووەوە، بەهای ئێستای هێزی کڕینی هەمیشەیی زێڕ دەبێت بەرەو خوارەوە دەستکاری بکرێت بۆ ئەوەی لەگەڵ ڕێژەی بەربەستی بەرزتری سەرمایەی جیهانیدا بگونجێت."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەسەلمێنن: دووڕیانی Erb-Harvey و نەرمی بەرهەمی ڕاستەقینە",
+     "t": [
+      "ئەدەبیاتی ئەزموونیی ئەکادیمی بە شێوەیەکی پتەو پشتگیری لە باڵادەستیی ڕێژەی سوودی ڕاستەقینە دەکات بەسەر هێجکردنی گێڕانەوەیی سادەدا. لە کارە بنەڕەتییەکەیاندا لەسەر پارادۆکسی Gibson، هەردوو Barsky و Summers (1988) سەلماندیان کە شۆکێک کە ڕێژەی بنەڕەتیی ڕاستەقینەی گەڕانەوە لە سەرانسەری ئابووریدا بەرز دەکاتەوە، بە شێوەیەکی سیستماتیک نرخی ڕێژەیی هاوسەنگیی زێڕ کەمدەکاتەوە. مۆدێلەکەیان دەریخست کە ڕێژە ڕاستەقینەکان دیاری دەکەن کە چۆن سەرمایە لە نێوان کۆگاکانی نەختینەیی بەها و سەروەتە بەرهەمهێنەرە نانەختینەییەکاندا دابەش دەبێت، ئەمەش پەیوەندییەکی پێچەوانە لە نێوان بەرهەمە ڕاستەقینەکان و کانزا بەنرخەکان دروست دەکات.",
+      "لە توێژینەوەیەکدا بە ناونیشانی 'The Golden Dilemma'، توێژەران Erb و Harvey (2013) لە ڕەفتاری مێژوویی زێڕیان کۆڵییەوە و ئاماژەیان بەوە کرد کە نرخی ڕاستەقینەی زێڕ لە ڕووی مێژووییەوە زۆر بەرزە و لەوانەیە بگەرێتەوە بۆ ناوەند (mean reversion).",
+      "لە 'Measuring Geopolitical Risk'، هەردوو Caldara و Iacoviello شیکارییان بۆ خولەکانی ململانێی مێژوویی لە ساڵی 1900ەوە کرد و نیشانیاندا کە مەترسیی جیۆپۆلەتیکی لە دەوروبەری جەنگەکاندا بەرز دەبێتەوە، لەگەڵ کاریگەرییە نەرێنییەکان کە زیاتر لەلایەن هەڕەشەی ڕووداوە نەرێنییە جیۆپۆلەتیکییەکانەوە دروست دەبن، کە دەبێتە هۆی لێشاوی سەرمایە لە ئابوورییە تازەپێگەیشتووەکانەوە بۆ ئابوورییە پێشکەوتووەکان. لە هەمان کاتدا، توێژینەوەیەک کە لێکۆڵینەوەی لە ڕۆڵی پەناگەی ئارام کردووە پەیوەست بە پێوەرە ئەوروپییەکان، گریمانەی پەناگەی ئارامی بۆ زێڕ پشتڕاستکردەوە و بۆ bitcoin ڕەتیکردەوە."
+     ]
+    },
+    {
+     "h": "شیکردنەوەی ماتریکسی نرخاندن: بەرهەمەکانی TIPS، ڕێگرییەکانی DXY، و بێتای ماوەی پەناگەی ئارام",
+     "t": [
+      "چوارچێوەیەکی پیشەگەری کانزا بەنرخەکان جیاوازیی نرخی ڕۆژانە دابەش دەکات بۆ سێ هێزی سەرەکی: بەرهەمە ڕاستەقینە سەروەرییەکان، پێنوێنی دۆلاری ئەمریکی بەپێی کێشی بازرگانی، و پاداشتی جیۆپۆلەتیکیی کاتی. پێنوێنی دۆلاری ئەمریکی لە 2026-12-11 لەسەر 105.51 خاڵ داخرا. دۆلارێکی بەهێزتر لە ڕووی میکانیکییەوە تێچووی کڕینی گرێبەستەکانی COMEX بۆ بەشداربووانی بازاڕی نێودەوڵەتی بەرز دەکاتەوە، کە خواستی نێودەوڵەتی لاواز دەکات.",
+      "هاوکات، بازاڕەکانی قەرزی سەروەری سەرلەنوێ نرخێنراونەتەوە بۆ ڕەنگدانەوەی تووندیی سیاسەتی پێکهاتەیی. بەرهەمی پێوەری 10 ساڵەی ئەمریکا لە 2026-12-11 لەسەر 4.883% داخرا و لە ڕۆژی دووشەممەدا لە نزیک 4.899% مامەڵەی پێوەکرا، لە کاتێکدا بەرهەمی 2 ساڵە بۆ 4.775% بەرزبووەوە دوای زیادکردنی سیاسەتی بە ڕێژەی 25 خاڵی بنچینەیی کە ڕێژەی یەک شەوەی بۆ 4.25% بەرزکردەوە. لەگەڵ مانەوەی بەرهەمی 30 ساڵە لە 5.274% و پێشبینی کەمبوونەوەی هەڵاوسانی ساڵانەی نرخی بەرهەمهێنەر بەرەو 6.0% لە 6.5%ەوە، تێچووی دەرفەتی ڕاگرتنی کانزا بێ-بەرهەمەکان لە بەرزترین ئاستی چەندین ساڵەی خۆیدا دەمێنێتەوە.",
+      "ئەم گوشارە ماکرۆییە تەنها بۆ زێڕ نییە؛ بەڵکو گوشارێکی دابەزینی گەورەتر دەخاتە سەر کانزا بەنرخە فراوانەکان. گرێبەستە داهاتووەکانی زیوی COMEX لە 2026-12-11 بە 43.292 دۆلار بۆ هەر ئۆنسێک داخران. لەبەر ئەوەی زیو خواستی پیشەسازیی قورسی لەسەرە شانبەشانی ڕۆڵە نەختینەییەکەی، تووندتربوونی بارودۆخی دارایی و خاوبوونەوەی خواستی فیزیکی کێشانی نەرێنیی بەرزبوونەوەی ڕێژەی داشکاندن ئاڵۆزتر دەکەن.",
+      "لە کاتی هەڵسەنگاندنی سەردێڕەکانی ململانێدا، جیا بکەرەوە ئایا هۆکارەکە خاڵەکانی هاوسەنگبوونی هەڵاوسانی درێژخایەن (break-evens) دەگۆڕێت یان تەنها بەرزبوونەوەیەکی کورتخایەن لە دڵەڕاوکێی جیۆپۆلەتیکیدا دروست دەکات. ئەگەر بەرزبوونەوەی نرخی نەوت بانکە ناوەندییەکان ناچار بکات ڕێژەی سیاسەت لە سەرەوەی ئامارەکانی هەڵاوسانی گشتی زیاتر بەرز بکەنەوە، پاڵنەری ئاراستەیی تەواو لەسەر زێڕ بە نەرێنی دەمێنێتەوە بەبێ گوێدانە چڕیی هەواڵە هەرێمییەکان."
+     ]
+    },
+    {
+     "h": "نموونەی کارپێکراو: هەژمارکردنی جیاوازیی بەرهەمی ڕاستەقینە و قەبارەدانانی پۆزیشن",
+     "t": [
+      "بۆ مامەڵەکردن بە کانزا بەنرخەکان بەبێ پاشەکشەی ئاراستەیی زیاد لە پێویست لە ماوەی خولە تووندەکاندا، بەشداربووانی بازاڕ دەتوانن جیاوازیی بەرهەم و سنوورەکانی پۆزیشن بە بەکارهێنانی نرخەکانی ئێستای بازاڕ هەژمار بکەن. یەکەم، هەڵسەنگاندن بۆ پەستانی چەماوەی سەروەری بکە بە لێدەرکردنی بەرهەمی 2 ساڵە لە بەرهەمی 10 ساڵە بە بەکارهێنانی دوایین نرخەکانی بازاڕ. وەرگرتنی بەرهەمی 10 ساڵەی 4.899% و لێدەرکردنی بەرهەمی 2 ساڵەی 4.775% جیاوازییەکی چەماوەی تەسک بە بڕی 0.124 خاڵی سەدی بەرهەم دەهێنێت.",
+      "دووەم، بەکارهێنانی پەیوەندیی Fisher بۆ خەمڵاندنی بەرهەمی ڕاستەقینەی 10 ساڵە. لێدەرکردنی ئامانجی درێژخایەنی هەڵاوسانی Federal Reserve کە 2%ە لە بەرهەمی 10 ساڵەی گەنجینە کە 4.883%ە، لەنگەرێکی بەرهەمی ڕاستەقینەی خەمڵێنراو بە بڕی 2.883% بەرهەم دەهێنێت. ئەم بەرهەمە ڕاستەقینە ئەرێنییە بەرزە پشتڕاستی دەکاتەوە کە سەرمایەی بێ-مەترسی قەرەبووی هێزی کڕینی بەرچاو وەردەگرێت، ئەمەش گوشارێکی بەهێزی ڕێگر بۆ زێڕی بێ-کوپۆن دروست دەکات.",
+      "سێیەم، هەژمارکردنی جووڵەی نرخاندنی نێوان کانزاکان لە ڕێگەی ڕێژەی زێڕ بۆ زیو. دابەشکردنی نرخی یەکلاکردنەوەی زێڕی COMEX کە 3743.7 دۆلارە بۆ هەر ئۆنسێک بەسەر نرخی یەکلاکردنەوەی زیوی COMEX کە 43.292 دۆلارە بۆ هەر ئۆنسێک، ڕێژەی ئێستای 86.48 دیاری دەکات. ڕێژەکان لە ئاستە بەرزەکاندا ئاماژە بەوە دەکەن کە کانزا پیشەسازییەکان ئاستیان خراپترە لە کانزا نەختینەییەکان، کە گرژبوونی نەختینەیی پشتڕاست دەکاتەوە نەک دووبارە هەڵاوسانی فراوانی کاڵاکان.",
+      "چوارەم، دانانی پارامێتەرەکانی مەترسی بە بەکارهێنانی ئاستەکانی پشتگیریی پێکهاتەیی ئەم دواییەی ناو ڕۆژ. لەگەڵ بوونی زێڕی COMEX لە 3743.7 دۆلار بۆ هەر ئۆنسێک و تاقیکردنەوەی زێڕی سپۆت بۆ نزمترین ئاستی خولیی ئەم دواییەی 3694.10 دۆلار بۆ هەر ئۆنسێک، مەودای تەکنیکی ڕەها لە نێوان یەکلاکردنەوەی گرێبەستە داهاتووەکان و پشتگیری بریتییە لە 49.60 دۆلار بۆ هەر ئۆنسێک.",
+      "پێنجەم، جێبەجێکردنی قەبارەدانانی پۆزیشن بە ڕێژەی دیاریکراو (fixed-fractional). لەسەر ئەژمێرێکی مامەڵەکردنی گریمانەیی بە سەرمایەی 50000 USD و قبووڵکردنی مەترسیی پارێزگارانەی 1% بۆ هەر پۆزیشنێک، کۆی گشتیی سەرمایەی رێگەپێدراو لەژێر مەترسیدا 500 USDە. دابەشکردنی ئەم زەرەرە ئەوپەڕییەی 500 USD بەسەر مەودای stop-lossی 49.60 USD سنوورێکی قەبارەی پۆزیشنی ورد بە بڕی 10.08 ئۆنس زێڕ دیاری دەکات."
+     ]
+    },
+    {
+     "h": "یاساکانی مامەڵەکردنی تاکتیکی: هێجکردنی ڕێژەی ڕاستەقینە، لیستەکانی پشکنینی ئاست، و هەڵە تێچووبەرزەکانی تاکەکەسی",
+     "t": [
+      "هەردوو Caldara و Iacoviello نیشانیاندا کە کاریگەرییە نەرێنییەکانی مەترسیی جیۆپۆلەتیکی زیاتر لەلایەن هەڕەشەی ڕووداوە نەرێنییە جیۆپۆلەتیکییەکانەوە دروست دەبن.",
+      "پشتگوێخستنی هەڵوێستی ماکرۆئابووریی Federal Reserve پاشەکشەی (drawdown) تووند لە پۆرتفۆلیۆدا دروست دەکات. لەگەڵ بەرزکردنەوەی ڕێژەی سیاسەت لەلایەن بانکی ناوەندییەوە بۆ 4.25%، و پێشبینیکردنی 4.6% لە ساڵی 2027، و نرخاندنی بازاڕ کە ئەگەری 74.9% بۆ بەرزکردنەوەیەکی دیکەی ڕێژەی سوود لە کانوونی دووەمی 2027 نیشان دەدات، ژینگەی ماکرۆ بە شێوەیەکی ڕوون سنووردارکەرە. مامەڵەکردن بە زێڕ وەک سەروەتێکی تەنها-کڕین (long-only) لە کاتی خولە چالاکەکانی بەرزکردنەوەی ڕێژەی سووددا راستەوخۆ پێچەوانەی بەڵگە ئەزموونییەکانی چەندین دەیەیە.",
+      "هەڵگرتنی پۆزیشنەکانی longی بەکارهێنەری قەرز (leveraged) لە زێڕی فیزیکی یان داتاشراودا لە کاتی ڕژێمی تووندی بانکی ناوەندیدا، پۆرتفۆلیۆکە دەخاتە بەر هەڵگرتنی نەرێنیی بەردەوام (negative carry). کاتێک بۆندە سەروەرییەکان بەرهەمی نزیکەی 4.883% یان 4.899% دەدەن لە کاتێکدا هەڵاوسانی نرخی بەرهەمهێنەر بەرەو 6.0% خاو دەبێتەوە، تێچووی دابینکردنی دارایی و ڕێژەکانی ئاڵوگۆڕ (swap) سەرمایەکە دەخۆن تەنانەت ئەگەر نرخەکانی سپۆت لە مەودایەکی دیاریکراودا بمێننەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەرهەمی ڕاستەقینەی پێوەری 10 ساڵەی سەروەری بە بەکارهێنانی پەیوەندیی Fisher لە ڕێگەی لێدەرکردنی پێشبینییەکانی هەڵاوسان لە ڕێژەی نۆمیناڵی 10 ساڵەی گەنجینە هەژمار بکە.",
+    "پشکنین بۆ ئەگەرەکانی بەرزکردنەوەی سیاسەتی کورتخایەن لەسەر بازاڕەکانی پێشبینیکردن وەک Kalshi بکە پێش وەرگرتنی مەترسیی مامەڵەی جووڵەیی (swing) لەسەر گرێبەستەکانی زێڕ.",
+    "چاودێریی پێنوێنی دۆلاری ئەمریکی (DXY) بکە بە بەراورد بە ئاستە جووڵاوە سەرەکییەکان، بە سەرنجدان بەوەی کە نرخەکانی سەروو 105.51 ڕێگریی بەردەوامی دراو دروست دەکەن.",
+    "قەبارەی هەموو مامەڵەیەک بە بەکارهێنانی پارامێتەرەکانی مەترسیی ڕوونی دۆلار دابنێ کە لە ئاستەکانی پووچەڵبوونەوەی تەکنیکی وەرگیراون نەک کاردانەوەی سۆزداری بۆ هەواڵەکانی ململانێ."
+   ],
+   "mistakes": [
+    "گریمانەکردنی ئەوەی زێڕ هێجێکی خێرا و میکانیکیی هەڵاوسانە لە کاتی شۆکەکانی وزەدا، لەبیرکردنی ئەوەی کە بانکە ناوەندییەکان ڕێژەی سوود بەرز دەکەنەوە بۆ بەرەنگاربوونەوەی هەڵاوسانی هاندراو لەلایەن کاڵاکانەوە.",
+    "بەکارهێنانی لەڕادەبەدەری قەرز (over-leveraging) لە پۆزیشنەکانی کانزا بەنرخەکاندا بەبێ لەبەرچاوگرتنی تێچووی دابینکردنی دارایی شەوانە کاتێک ڕێژەی نەختینەی بێ-مەترسی لە 4.00% بۆ 4.25% تێپەڕ دەکات."
+   ],
+   "terms": [
+    [
+     "Fisher Equation",
+     "پێشنیازێکی ئابوورییە کە دەڵێت ڕێژەی سوودی ڕاستەقینە نزیکەی یەکسانە بە ڕێژەی سوودی نۆمیناڵ بە کەمکردنی ڕێژەی پێشبینیکراوی هەڵاوسان."
+    ],
+    [
+     "Gibson's Paradox",
+     "پەیوەندییەکی ئەزموونییە کە تێیدا نرخەکانی زێڕ بە شێوەیەکی پێچەوانە پەیوەستن بە ڕێژە ڕاستەقینەکانی سوود، کە ڕەنگدانەوەی دووبارە دابەشکردنەوەی سەرمایەیە لە نێوان کۆگاکانی فیزیکیی بەها و سەروەتە خاوەن بەرهەمەکان."
+    ],
+    [
+     "Opportunity Cost Duration",
+     "هەستیاریی نرخاندنی سەروەتێکی بێ-بەرهەمە بۆ گۆڕانکاری لە بەرهەمی ڕاستەقینەی بێ-مەترسی کە لە سەرانسەری بازاڕەکانی داهاتی جێگیری سەروەریدا بەردەستە."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Iran claims three oil tankers hit mines and caught fire in the Strait of Hormuz",
+   "url": "https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-13T13:40: Iran claims three oil tankers hit mines and caught fire in the Strait of Hormuz. The article's own text: Iran's Islamic Revolutionary Guard Corps Navy said the incidents happened despite U.S. military escorts of tankers through the economically crucial strait. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu U.S. Central Command on Sunday repeated its assertion that the Strait of Hormuz has been cleared of all naval mines, despite Iranian reports claiming five commercial oil tankers struck mines and caught fire over the weekend. In a post on X , Centcom stated: \"NO ships have ever hit sea mines while transiting internationally recognized traffic lanes in the Strait of Hormuz. All primary transit routes through the strait were cleared of sea mines by U.S. forces earlier this year and remain clear today.\" Earlier in the day, Iran's Islamic Revolutionary Guard Corps Navy said five tankers had hit naval mines, adding that the U.S. military had lost another drone. The IRGC Navy said in a statement published by Iran's Sepah News agency that the incidents in the economically vital waterway separating Iran and Oman occurred \"despite the U.S. military's air cover and escort.\" \"One of these tankers in the eastern part of the Strait of Hormuz and two others in the waters north of Ghanem Island, while traveling…",
+   "checked": {
+    "at": "2026-12-14T11:04:47+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3743.7 on 2026-12-11; change over 1 day: -0.06%; change over 1 week: -1.05%; change over 1 month: -6.42%; change over 1 year: -11.39%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T11:04:26+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Gold falls as rising oil prices stoke rate hike fears",
+   "url": "https://cryptobriefing.com/gold-falls-as-rising-oil-prices-stoke-rate-hike-fears/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-14T10:21: Gold falls as rising oil prices stoke rate hike fears. The article's own text: Gold prices fell as rising oil prices raise rate hike fears. Gold hitting $15,000 by December at 0.3% YES. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); Gold prices have decreased amid concerns over potential interest rate hikes, driven by rising oil prices. Spot gold fell around 1% to $3,694.10 per ounce, marking its lowest level since December 4. The decline in gold is linked to the rebound in oil prices, with Brent crude around $85.69 a barrel. This increase in energy prices has reignited inflation concerns, suggesting that the Federal Reserve may implement further rate hikes. Such conditions often put pressure on non-yielding assets like gold, which has already seen a year-to-date decline of approximately 14.45%. The Federal Reserve’s next moves will be closely monitored, as any indication of…",
+   "checked": {
+    "at": "2026-12-14T11:04:47+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Fed projects two more rate hikes in 2027 after 2026 increases",
+   "url": "https://cryptobriefing.com/fed-projects-two-more-rate-hikes-in-2027-after-2026-increases/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-14T10:12: Fed projects two more rate hikes in 2027 after 2026 increases. The article's own text: Fed signals two more rate hikes in 2027 after increases in 2026. Rate cut by March 2027 at 1.9% YES. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); Central banks globally have spent 2026 increasing interest rates, with the Federal Reserve indicating the potential for further hikes in 2027. According to a report by @TFTC21, the Fed’s 2026 policy adjustments included two 25-basis-point increases, bringing rates to a range of 4.00%–4.25%. Projections indicate two additional quarter-point hikes in 2027, with the federal-funds target potentially reaching 4.6%. This outlook suggests continued restrictive monetary policy as the Fed aims to manage inflation, which is projected to remain above its 2% target. The market for the Fed’s decision in March 2027 reflects this hawkish stance, with a significant impact…",
+   "checked": {
+    "at": "2026-12-14T11:04:47+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "U.S. Treasurys edge higher as investors weigh further rates hikes",
+   "url": "https://www.cnbc.com/2026/12/14/treasury-yields-bonds-fed.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-14T10:07: U.S. Treasurys edge higher as investors weigh further rates hikes. The article's own text: Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu U.S. Treasury yields edged higher on Monday, while the gap between the two-year and the 10-year yields reached its narrowest in two years, as investors weighed the prospect of further Federal Reserve rate hikes in 2027. The yield on the 30-year was flat at 5.274%, while the 10-year yield — the main benchmark for mortgages, auto loans and credit card debt — was up 1 basis point at 4.899%. The 2-year yield was 2 basis points higher at 4.775%. The 2-year yield, which trades more closely to the Fed's overnight rate, rose faster than the 10-year after the Fed raised rates by 25 basis points on Wednesday to 4.25%. It also raised its median end-2027 projection from 4.15% to 4.6% in September as the Fed looks to bring inflation back closer to the 2% mark. One basis point is equal to 0.01%, and yields and prices move in opposite directions. Investors will be watching Tuesday's U.S. producer price index, with Trading Economics forecasting a 0.1% monthly decline in November after a 0.3% rise in October, and annual producer-price inflation easing to 6.0% from 6.5%. Get this delivered to your inbox, and more info about our products and services. Data is a…",
+   "checked": {
+    "at": "2026-12-14T11:04:47+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-14",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 74.9, \"hold\": 22.6, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 53.6, \"hold\": 38.2, \"cut 25bp\": 4.3}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-14T11:04:47+00:00",
+    "status": 429
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Real interest rate",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Real_interest_rate",
+   "date": "2026-11-29",
+   "excerpt": "The real interest rate is the rate of interest an investor, saver or lender receives after allowing for inflation. It can be described more formally by the Fisher equation, which states that the real interest rate is approximately the nominal interest rate minus the inflation rate.",
+   "checked": {
+    "at": "2026-12-14T11:04:47+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Gibson's Paradox and the Gold Standard",
+   "url": "https://doi.org/10.1086/261550",
+   "publisher": "Journal of Political Economy",
+   "authors": [
+    "Robert Barsky",
+    "Lawrence H. Summers"
+   ],
+   "date": "1988",
+   "cited_by": 148,
+   "excerpt": "This paper contributes a new element to the explanation of the Gibson paradox, the puzzling correlation between interest rates and the price level seen during the gold standard period. A shock that raises the underlying real rate of return in the economy reduces the equilibrium relative price of gold and, with the nominal price of gold pegged by the authorities, must raise the price level. The mechanism involves the allocation of gold between monetary and nonmonetary uses. Our explanation helps to resolve some important anomalies in previous work and is supported by empirical evidence along a number of dimensions.",
+   "checked": {
+    "at": "2026-12-14T11:04:47+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Gibson Paradox: Real Gold, Interest Rates and Prices",
+   "url": "https://doi.org/10.5539/ibr.v6n4p32",
+   "publisher": "International Business Research",
+   "authors": [
+    "Adam Abdullah"
+   ],
+   "date": "2013",
+   "cited_by": 13,
+   "excerpt": "This paper aims to provide an analysis and explanation of the curious empirical relationships that exist between the price of gold, the interest rate and commodity prices, operating under the English 19th century fractional reserve gold standard and the modern American fractional reserve fiat paper standard, known as the Gibson Paradox. This paper argues that the value and purchasing power of the British pound and American dollar are managed in relation to their rate of exchange with gold and the real rate of interest, such that, changes in the general level of prices are the effect and not the cause.",
+   "checked": {
+    "at": "2026-12-14T11:04:48+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The Golden Dilemma",
+   "url": "https://doi.org/10.2469/faj.v69.n4.1",
+   "publisher": "Financial Analysts Journal",
+   "authors": [
+    "Claude B. Erb",
+    "Campbell R. Harvey"
+   ],
+   "date": "2013",
+   "cited_by": 210,
+   "excerpt": "Although gold has been around for thousands of years, its role in diversified portfolios is not well understood. The authors critically examined such popular stories as “gold is an inflation hedge.” Investors face the following dilemma: The real price of gold is historically very high and may revert to the mean, but if prominent emerging markets increase their gold holdings, the real price of gold may rise even further from today’s elevated levels.",
+   "checked": {
+    "at": "2026-12-14T11:04:47+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Are Gold and Bitcoin a Safe Haven for European Indices?",
+   "url": "https://doi.org/10.2478/jcbtp-2023-0002",
+   "publisher": "Journal of Central Banking Theory and Practice",
+   "authors": [
+    "Nikola Fabris",
+    "Milutin Ješić"
+   ],
+   "date": "2023",
+   "cited_by": 27,
+   "excerpt": "Numerous turbulent events in the recent past have raised the issue of an asset that could play the role of safe haven. Although for many years it was considered that gold has the role of a safe haven, an increasing number of recent works challenge such a point of view. The emergence of cryptocurrencies after the Global financial crisis has opened up numerous questions, one of them being whether cryptocurrencies, as an asset (money) independent of governments, can play the role of safe haven. Therefore, the paper examines whether gold and bitcoin, the latter as the best representative of crypto-currencies, can play the role of safe haven in relation to European indices. In the paper, this hypothesis was confirmed for gold and rejected for bitcoin.",
+   "checked": {
+    "at": "2026-12-14T11:04:48+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Measuring Geopolitical Risk",
+   "url": "https://doi.org/10.17016/ifdp.2018.1222",
+   "publisher": "International Finance Discussion Paper",
+   "authors": [
+    "Dario Caldara",
+    "Matteo Iacoviello"
+   ],
+   "date": "2018",
+   "cited_by": 934,
+   "excerpt": "We present a monthly indicator of geopolitical risk based on a tally of newspaper articles covering geopolitical tensions, and examine its evolution and effects since 1985. The geopolitical risk (GPR) index spikes around the Gulf War, after 9/11, during the 2003 Iraq invasion, during the 2014 Russia-Ukraine crisis, and after the Paris terrorist attacks. High geopolitical risk leads to a decline in real activity, lower stock returns, and movements in capital flows away from emerging economies and towards advanced economies. When we decompose the index into threats and acts components, the adverse effects of geopolitical risk are mostly driven by the threat of adverse geopolitical events. Extending our index back to 1900, geopolitical risk rose dramatically during the World War I and World War II, was elevated in the early 1980s, and has drifted upward since the beginning of the 21st century.",
+   "checked": {
+    "at": "2026-12-14T11:04:48+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 105.51 on 2026-12-11; change over 1 day: -0.15%; change over 1 week: 0.58%; change over 1 month: 2.53%; change over 1 year: 6.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T11:04:26+00:00",
+    "status": 200
+   },
+   "n": 13
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.883 on 2026-12-11; change over 1 day: -0.93%; change over 1 week: -2.77%; change over 1 month: -2.3%; change over 1 year: 17.27%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T11:04:27+00:00",
+    "status": 200
+   },
+   "n": 14
+  },
+  {
+   "kind": "data",
+   "title": "Silver (ounce) — COMEX silver futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SI%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Silver (ounce) (USD/oz), source COMEX silver futures · Yahoo Finance: daily close 43.292 on 2026-12-11; change over 1 day: -1.39%; change over 1 week: -5.23%; change over 1 month: -16.56%; change over 1 year: -28.3%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T11:04:26+00:00",
+    "status": 200
+   },
+   "n": 15
+  }
+ ],
+ "words": 1480,
+ "read_min": 7,
+ "check": {
+  "supported": 28,
+  "partial": 3,
+  "unsupported": 3,
+  "unchecked": 0,
+  "numbers": 0
+ },
+ "models": {
+  "gemini-3.8-flash": 5,
+  "gemini-3.7-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
