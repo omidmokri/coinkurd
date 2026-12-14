@@ -3942,7 +3942,13 @@
         [L, R].forEach(function (b) { b.style.top = (r.top - pr.top + root.clientTop) + 'px'; b.style.height = r.height + 'px'; });
         L.style.left = (r.left - pr.left - root.clientLeft) + 'px'; R.style.left = (r.right - pr.left - root.clientLeft - 26) + 'px';
         var leftEnd = rtl ? -x >= max - 2 : x <= 2, rightEnd = rtl ? x >= -2 : x >= max - 2;
-        L.hidden = max <= 2 || leftEnd; R.hidden = max <= 2 || rightEnd;
+        put(L, max <= 2 || leftEnd); put(R, max <= 2 || rightEnd);
+      }
+      /* an arrow that runs out under the pointer stays (dimmed) until the pointer leaves, so the site-menu logo under it does not open on its own */
+      function put(b, v) {
+        if (v && !b.hidden && b.matches(':hover')) { b.classList.add('pm-tarrz'); b.onmouseleave = function () { b.onmouseleave = null; b.classList.remove('pm-tarrz'); upd(); }; return; }
+        if (!v) { b.classList.remove('pm-tarrz'); b.onmouseleave = null; }
+        b.hidden = v;
       }
       L.onclick = function () { top.scrollBy({ left: -top.clientWidth * 0.6, behavior: 'smooth' }); };
       R.onclick = function () { top.scrollBy({ left: top.clientWidth * 0.6, behavior: 'smooth' }); };
