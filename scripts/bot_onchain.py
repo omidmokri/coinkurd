@@ -217,7 +217,7 @@ def check(t):
     if n > MAX_WORDS:
         p.append(f"طول گزارش {_n(n)} واژه است؛ باید زیر {_n(MAX_WORDS)} واژه باشد")
     probs = [int(x.translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789")))
-             for x in re.findall(r"احتمال:\s*([۰-۹0-9]+)\s*٪", body)]
+             for x in re.findall(r"احتمال\s*\**\s*[:：]?\s*\**\s*([۰-۹0-9]+)\s*[٪%]", body)]
     if len(probs) != 3:
         p.append(f"باید دقیقاً سه خط «احتمال: عدد٪» باشد؛ {_n(len(probs))} تا پیدا شد")
     elif sum(probs) != 100:
@@ -240,6 +240,23 @@ def check(t):
 
 
 # ------------------------------------------------------------------ writing
+def _gen(prompt):
+    """the analysis keeps a strict eight-part form, which the light models (flash-lite) often break; so a full flash
+    model writes it first, on any key that still has quota, and only then the run's usual model"""
+    names = [m for m in ai.fallbacks() + [ai.model()] if re.fullmatch(r"gemini-\d+(?:\.\d+)?-flash", m)]
+    for m in dict.fromkeys(names):
+        for k in ai.live_keys(m)[:4]:
+            try:
+                out = ai.generate_with(k, prompt, temperature=0.35, max_tokens=3000, mname=m)
+                if out:
+                    log.info("analysis written by %s", m)
+                    return out
+            except Exception as ex:                  # noqa: BLE001
+                if re.search(r"404|not found|unsupported", str(ex), re.I):
+                    break                            # this model does not exist for us; the next one
+    return ai.generate(prompt, temperature=0.35, max_tokens=3000)
+
+
 def write(snap=None, tries=3):
     """a report that passes the audit, or None — a broken one is never published"""
     if not ai.available():
@@ -250,7 +267,7 @@ def write(snap=None, tries=3):
     prompt, last = base, []
     for i in range(tries):
         try:
-            out = ai.generate(prompt, temperature=0.35, max_tokens=3000)
+            out = _gen(prompt)
         except Exception as ex:
             log.warning("analysis generation failed: %s", ex)
             return None, s

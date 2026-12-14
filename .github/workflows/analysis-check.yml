@@ -1,0 +1,34 @@
+name: Market analysis check
+
+# By hand only: writes one market analysis with the channel's models and prints it and the audit result.
+# Nothing is sent to Telegram.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4
+      - name: Write and audit
+        env:
+          COIN_KURD_API_KEY: ${{ secrets.COIN_KURD_API_KEY }}
+          OMID01_ADI_KEY: ${{ secrets.OMID01_ADI_KEY }}
+          OMID02_ADI_KEY: ${{ secrets.OMID02_ADI_KEY }}
+        working-directory: scripts
+        run: |
+          python - <<'PY'
+          import logging, bot_onchain as OA
+          logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+          text, snap = OA.write()
+          print("RESULT:", "passed" if text else "dropped")
+          print(text or "")
+          PY
