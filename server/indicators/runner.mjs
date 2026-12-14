@@ -13,7 +13,7 @@
 import { chromium } from 'playwright-core';
 import { createPrivateKey, sign } from 'node:crypto';
 import { readFileSync, promises as fsp, mkdirSync, statSync, readdirSync } from 'node:fs';
-import { availableParallelism, totalmem } from 'node:os';
+import { availableParallelism, totalmem, loadavg } from 'node:os';
 import http from 'node:http';
 import path from 'node:path';
 import * as MK from './markets.mjs';
@@ -32,6 +32,8 @@ const HELPERS = Math.max(1, +process.env.HELPERS || Math.min(Math.max(1, CORES -
 const UNITS = Math.max(3, Math.ceil(HELPERS / 2));
 const ALL_TFS = MK.TF_IDS;
 const TFS = (process.env.TFS || 'all') === 'all' ? ALL_TFS : process.env.TFS.split(',').filter(t => ALL_TFS.includes(t));
+// the timeframes worked out ahead and listed on the site (Omid, Dec 14): 1, 5 and 15 minutes, 1, 2 and 4 hours, day, week
+const PRE_TFS = String(process.env.PRE_TFS || '1m,5m,15m,1h,2h,4h,1d,1w').split(',').map(t => t.trim()).filter(t => TFS.includes(t));
 const MARKETS = process.env.MARKETS || 'all';                       // all, or top:N (the N biggest coins plus Iran, forex, futures)
 const D1_ROWS = +process.env.D1_ROWS || 80000;                      // most rows a day sent on to Cloudflare (its free limit is 100 000)
 const SCN_GB = +process.env.SCN_GB || 20;                           // most disk the full pictures may use
@@ -71,10 +73,13 @@ async function allSyms() {
   return [...coins, ...u.fut.map(b => b + '_F1'), ...u.ir.map(x => 'IR_' + x[0]), ...u.fx2.map(p => 'FX_' + p)].filter(s => MK.SYM_RE.test(s));
 }
 let SYMS = [];
+const RATE = [];   // [time, results] once a minute, for the last hour
+setInterval(() => { RATE.push([Date.now(), stat.runs]); if (RATE.length > 61) RATE.shift(); }, 60e3);
+function perMin(min) { if (RATE.length < 2) return null; const b = RATE[RATE.length - 1], a = RATE[Math.max(0, RATE.length - 1 - min)]; return b[0] > a[0] ? +((b[1] - a[1]) / ((b[0] - a[0]) / 60e3)).toFixed(1) : null; }
 async function serverCfg(orig) {
   SYMS = await allSyms();
   // every market and timeframe; an indicator Omid pinned to its own timeframes keeps them (his choice)
-  return { ...orig, syms: SYMS, cur: [], tfs: TFS, fit: mergedFit(orig), only: orig.only || {} };   // the vault's own check: scripts that cannot run here are skipped
+  return { ...orig, syms: SYMS, cur: [], tfs: PRE_TFS, fit: mergedFit(orig), only: orig.only || {} };   // the vault's own check: scripts that cannot run here are skipped
 }
 // a script the vault's own check (on his PC) could not run is checked again here, with this server's engine fixes
 // (corefix.mjs): the page checks it on BTC as it checks any new script, and what it finds is kept on this server only
@@ -190,14 +195,16 @@ const WANT_JS = `
   if (Array.isArray(only)) ids = ids.filter(id => only.includes(id));
   if (!ids.length) return -4;
   const a = active.find(u => u.key === key);
-  if (a) {                                   // already running for the automatic queue: its waiting runs go first now
-    a.prio = 1;
-    const mine = jobs.filter(j => j.unit === a);
-    if (mine.length) { jobs = jobs.filter(j => j.unit !== a); jobs.unshift(...mine); }
+  if (a) {                                   // already running for the automatic queue: only the asked scripts' waiting runs go first
+    const mine = jobs.filter(j => j.unit === a && ids.includes(j.id));
+    if (mine.length) { jobs = jobs.filter(j => !mine.includes(j)); jobs.unshift(...mine); }
     pump(); return 3;
   }
   const i = units.findIndex(u => u.key === key);
-  if (i >= 0) { const q = units.splice(i, 1)[0]; for (const id of (q && q.ids) || []) if (!ids.includes(id)) ids.push(id); } else inQ.add(key);
+  if (i >= 0) {                              // waiting in the automatic queue: the asked scripts leave it and go first, the rest wait their turn
+    const q = units[i];
+    if (q && Array.isArray(q.ids)) { q.ids = q.ids.filter(id => !ids.includes(id)); if (!q.ids.length) units.splice(i, 1); } else units.splice(i, 1);
+  } else inQ.add(key);
   startUnit({ key, s, tf, send: true, ids, left: 0, res: {}, scn: {}, styles: {}, prio: 1 });
   return 1;
 };
@@ -225,6 +232,7 @@ const WANT_JS = `
       stopped, auto: !!(document.getElementById('auto') || {}).checked, queued: units.length, queuedByTf: byTf,
       active: active.map(u => ({ k: String(u.key).slice(0, 40), run: !!u.running, left: u.left | 0, prio: !!u.prio, probe: !!u.probe, age: u.t0 ? Math.round((t - u.t0) / 1000) : null })),
       jobs: jobs.length, prioJobs: jobs.filter(j => j.unit && j.unit.prio).length,
+      ms: (function () { const W = window.__ms; if (!W || !W.n) return null; const tf = {}; for (const k in W.tf) tf[k] = [W.tf[k][0], Math.round(W.tf[k][1] / W.tf[k][0])]; return { n: W.n, avg: Math.round(W.sum / W.n), tf }; })(),
       slots: slots.map(x => x.job ? { k: String(x.job.unit.key).slice(0, 40), age: Math.round((now - (x.job.t0 || now)) / 1000), w: !!x.w } : { idle: 1, w: !!x.w }),
       done: doneJobs, sendFails: sendFail, noData: dataBad.size, noDataSome: [...dataBad.keys()].slice(0, 12), wd,
     };
@@ -311,9 +319,11 @@ async function flushWant(key) {
 // newer candle has made old (or that is missing) is asked first, as a chart open on the site would ask it
 const envList = (v, d) => String(v || d).split(',').map(x => x.trim()).filter(Boolean);
 const WARM_SYMS = envList(process.env.WARM_SYMS, 'BTC,ETH,XAU_PERP,XAG_PERP,SOL,BNB,XRP,DOGE,BTC_PERP,ETH_PERP').filter(x => MK.SYM_RE.test(x));
-const WARM_FAST = new Set(envList(process.env.WARM_FAST, 'BTC,ETH,XAU_PERP'));          // also on 1 and 3 minutes
+const WARM_FAST = new Set(envList(process.env.WARM_FAST, 'BTC,ETH,XAU_PERP'));          // also on 1 minute
+const WARM_MAX = +process.env.WARM_MAX || 80;          // after his list, the biggest markets, as far as the helpers keep up
+const WARM_BACKLOG = +process.env.WARM_BACKLOG || 0;   // most asked runs waiting at once (0: 12 for each helper)
 const WARM_IDS = envList(process.env.WARM_IDS, 'kurdistani-mokri,kurdistan-omid-d-mokri,kurdistan-eagle-v2,kurdistan-eagle-pro,kurdistan-eagle-pro-md3po,kurdistan-roj,kurdistan-roj-rsi');
-const WARM = { rounds: 0, asked: 0, ids: [], at: 0, ms: 0 };
+const WARM = { rounds: 0, asked: 0, ids: [], at: 0, ms: 0, tfs: PRE_TFS, markets: 0, fresh: 0, freshSome: [], need: 0, left: 0, backlog: 0 };
 async function warm() {
   if (!page || process.env.WARM === '0') return;
   const t0 = Date.now();
@@ -322,15 +332,26 @@ async function warm() {
   if (!Array.isArray(live) || !live.length) return;
   const ids = WARM_IDS.includes('all') ? live : WARM_IDS.filter(id => live.includes(id));
   WARM.ids = ids; if (!ids.length) return;
-  for (const s of WARM_SYMS) for (const tf of TFS) {
-    if ((tf === '1m' || tf === '3m') && !WARM_FAST.has(s)) continue;
-    if (!wantable(s, tf)) continue;
-    const all = await readRes(s, tf);
-    for (const id of ids) {
-      let rec = null; try { rec = all && all[id] ? JSON.parse(all[id]) : null; } catch { }
-      if (!rec || isOld(lastBar(rec), tf)) { if (want(s, tf, id)) WARM.asked++; }
+  let backlog = 0; try { const w = await page.evaluate(() => window.__wstate ? window.__wstate().prioJobs : 0); backlog = +w || 0; } catch { }
+  const syms = [...new Set([...WARM_SYMS, ...SYMS])].slice(0, Math.max(WARM_SYMS.length, WARM_MAX));
+  const need = [], fresh = [];
+  for (const s of syms) {
+    let ok = true;
+    for (const tf of PRE_TFS) {
+      if (tf === '1m' && !WARM_FAST.has(s)) continue;
+      if (!wantable(s, tf)) continue;
+      const all = await readRes(s, tf);
+      for (const id of ids) {
+        let rec = null; try { rec = all && all[id] ? JSON.parse(all[id]) : null; } catch { }
+        if (!rec || isOld(lastBar(rec), tf)) { need.push([s, tf, id]); ok = false; }
+      }
     }
+    if (ok) fresh.push(s);
   }
+  // only as many as the helpers can take: the rest is asked next minute, the most important market first
+  const room = Math.max(0, (WARM_BACKLOG || HELPERS * 12) - backlog), go = need.slice(0, room);
+  for (let i = go.length - 1; i >= 0; i--) if (want(...go[i])) WARM.asked++;      // asked last goes first on the page
+  Object.assign(WARM, { markets: syms.length, fresh: fresh.length, freshSome: fresh.slice(0, 30), need: need.length, left: need.length - go.length, backlog });
   WARM.rounds++; WARM.at = Date.now(); WARM.ms = Date.now() - t0;
 }
 // a result made before the newest closed candle of its timeframe
@@ -364,7 +385,10 @@ function patchRunner(js) {
     // a market and timeframe someone opened on the site jumps the queue: its runs go first
     // a check run (see DIAG_JS) notes why a script did not run: the kind of error and Pine's own names, never the code
     ['  const u = j.unit, ms = performance.now() - j.t0;\n',
-      '  const u = j.unit, ms = performance.now() - j.t0;\n  if (u.diag) window.__dnote(j.id, u.tf, err, m);\n'],
+      '  const u = j.unit, ms = performance.now() - j.t0;\n  if (u.diag) window.__dnote(j.id, u.tf, err, m);\n'
+      + '  { const W = window.__ms || (window.__ms = { n: 0, sum: 0, tf: {} }), q = W.tf[u.tf] || (W.tf[u.tf] = [0, 0]); W.n++; W.sum += ms; q[0]++; q[1] += ms; }\n'],
+    // a market split by __want (asked scripts first, the rest still queued) keeps its place in the queue's list of markets
+    ['u.ended = true; inQ.delete(u.key);', 'u.ended = true; if (!units.some(x => x.key === u.key)) inQ.delete(u.key);'],
     ['for (const id of u.ids) { jobs.push({ rid: ++rid, id, unit: u }); u.left++; }',
       'for (const id of u.ids) { jobs[u.prio ? \'unshift\' : \'push\']({ rid: ++rid, id, unit: u }); u.left++; }'],
   ];
@@ -513,8 +537,8 @@ async function baseList() {
 async function list() {
   const L = await baseList(); if (!L || !Array.isArray(L.list)) return null;
   const ids = new Set((ORIG && ORIG.ids) || []);
-  const out = L.list.filter(x => x && (!ids.size || ids.has(x.id))).map(x => ({ ...x, tfs: (ORIG && ORIG.only && Array.isArray(ORIG.only[x.id]) && ORIG.only[x.id].length) ? ORIG.only[x.id] : TFS }));
-  return { list: out, symbols: SYMS.length ? SYMS : L.symbols, tfs: TFS, server: 1 };
+  const out = L.list.filter(x => x && (!ids.size || ids.has(x.id))).map(x => ({ ...x, tfs: (ORIG && ORIG.only && Array.isArray(ORIG.only[x.id]) && ORIG.only[x.id].length) ? ORIG.only[x.id].filter(t => PRE_TFS.includes(t)) : PRE_TFS })).filter(x => x.tfs.length);
+  return { list: out, symbols: SYMS.length ? SYMS : L.symbols, tfs: PRE_TFS, server: 1 };
 }
 const hits = new Map();
 function limited(ip) { const m = Math.floor(Date.now() / 60e3), k = ip + '|' + m, n = (hits.get(k) || 0) + 1; hits.set(k, n); if (hits.size > 20000) hits.clear(); return n > 240; }
@@ -536,7 +560,7 @@ const api = http.createServer(async (req, res) => {
     if (req.method === 'OPTIONS') return send(res, req, 204, '');
     if (req.method !== 'GET' || p[0] !== 'v1') return send(res, req, 404, { error: 'not_found' });
     if (limited(ip)) return send(res, req, 429, { error: 'slow_down' });
-    if (p[1] === 'health') return send(res, req, 200, { ok: true, cores: CORES, memMB: MEM_MB, helpers: HELPERS, markets: SYMS.length, tfs: TFS, results: stat.runs, units: stat.units, cloudflareRowsToday: stat.rowsToday, picturesGB: +(scnBytes / 1073741824).toFixed(2), state: lastState }, { 'cache-control': 'no-store' });
+    if (p[1] === 'health') return send(res, req, 200, { ok: true, cores: CORES, memMB: MEM_MB, helpers: HELPERS, markets: SYMS.length, tfs: TFS, preTfs: PRE_TFS, load: loadavg().map(x => +x.toFixed(2)), perMin10: perMin(10), perMin60: perMin(60), results: stat.runs, units: stat.units, cloudflareRowsToday: stat.rowsToday, picturesGB: +(scnBytes / 1073741824).toFixed(2), state: lastState }, { 'cache-control': 'no-store' });
     if (p[1] === 'state' && p.length === 2) {
       let pg = null; try { pg = page ? await page.evaluate(() => window.__wstate ? window.__wstate() : null) : null; } catch { pg = 'error'; }
       const nd = [...NODATA].filter(([, t]) => t > Date.now());
