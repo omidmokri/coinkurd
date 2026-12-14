@@ -114,7 +114,7 @@
     clear(); SETNAME = 'city';
     var L = (o.coins || []).slice(0, 48), cols = 8, M = new T.Matrix4(), mesh = new T.InstancedMesh(BOX, new T.MeshLambertMaterial({ color: 0xffffff }), L.length || 1), c = new T.Color();
     L.forEach(function (x, k) {
-      var gx = (k % cols - cols / 2 + .5) * 5, gz = (Math.floor(k / cols)) * -5, ch = x.chg || 0, h = 1.5 + Math.min(22, Math.abs(ch) * 2.4), w = k < 2 ? 3.6 : k < 10 ? 3 : 2.4;
+      var gx = (k % cols - cols / 2 + .5) * 5, gz = (Math.floor(k / cols)) * -5, ch = x.chg || 0, h = 1.2 + Math.min(14, Math.abs(ch) * 1.7), w = k < 2 ? 3.6 : k < 10 ? 3 : 2.4;
       M.makeScale(w, h, w); M.setPosition(gx, h / 2, gz); mesh.setMatrixAt(k, M);
       var a = Math.min(1, Math.abs(ch) / 8); c.setRGB(ch >= 0 ? .08 : .35 + .6 * a, ch >= 0 ? .35 + .55 * a : .08, ch >= 0 ? .2 : .1); mesh.setColorAt(k, c);
       var lb = label(x.s + '\n' + (ch >= 0 ? '+' : '−') + Math.abs(ch).toFixed(1) + '%', { color: '#fff', h: k < 10 ? 2.2 : 1.6, fs: 44, fog: true }); lb.position.set(gx, h + 1.8, gz); SET.add(lb);
@@ -213,9 +213,9 @@
       ];
     } else if (kind === 'city') {
       var rz = -(e.rows - 1) * 5;
-      L = [{ a: V(-26, 3, 10), b: V(26, 4, 8), la: V(-10, 6, rz / 2), lb: V(10, 6, rz / 2), d: 10, f: [50, 50] },
+      L = [{ a: V(-44, 12, 30), b: V(40, 14, 26), la: V(-8, 4, rz / 2), lb: V(8, 4, rz / 2), d: 10, f: [50, 50] },
         { a: V(0, 46, 30), b: V(10, 36, 14), la: V(0, 0, rz / 2), lb: V(0, 2, rz / 2), d: 9, f: [48, 44] },
-        { a: V(0, 4, 14), b: V(0, 7, rz - 6), la: V(0, 6, rz - 10), lb: V(0, 6, rz - 30), d: 10, f: [62, 62] },
+        { a: V(0, 24, 24), b: V(0, 22, rz - 4), la: V(0, 4, rz - 10), lb: V(0, 2, rz - 30), d: 10, f: [58, 58] },
         { a: V(34, 18, rz), b: V(-34, 18, rz), la: V(0, 6, rz / 2), lb: V(0, 6, rz / 2), d: 10, f: [44, 44] }];
     } else if (kind === 'gauge') {
       L = [{ a: V(0, 10, 60), b: V(0, 10, 36), la: V(0, 9, 0), lb: V(0, 9, 0), d: 10, f: [44, 44] },

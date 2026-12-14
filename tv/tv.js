@@ -198,7 +198,7 @@
   /* ---------- clock: Tehran time and the Persian date ---------- */
   var fT = new Intl.DateTimeFormat('fa-IR', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', hour12: false });
   var fD = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { timeZone: 'Asia/Tehran', weekday: 'long', day: 'numeric', month: 'long' });
-  function clock() { var n = new Date(); $('tvTime').textContent = fT.format(n); $('tvDate').textContent = fD.format(n) + ' · تهران'; }
+  function clock() { var n = new Date(); $('tvTime').textContent = fT.format(n); $('tvDate').textContent = fD.format(n) + ' • تهران'; }
   setInterval(clock, 5000); clock();
 
   /* ---------- bottom crawl: the latest news in Persian ---------- */
@@ -219,7 +219,7 @@
     calNext = n || null; var el = $('tvCal');
     if (!n || n.t - now > 6 * 3600) { el.textContent = ''; return; }
     var m = Math.round((n.t - now) / 60);
-    el.textContent = '⏱ ' + evName(n) + ' · ' + (m <= 0 ? 'همین الان' : m < 90 ? fn(m, 0) + ' دقیقهٔ دیگر' : fn(Math.round(m / 60), 0) + ' ساعت دیگر');
+    el.textContent = '⏱ ' + evName(n) + ' • ' + (m <= 0 ? 'همین الان' : m < 90 ? fn(m, 0) + ' دقیقهٔ دیگر' : fn(Math.round(m / 60), 0) + ' ساعت دیگر');
   }
   setInterval(calChip, 30000);
 
@@ -463,13 +463,13 @@
   }
   function chartScenes(sym, tf, extra) {
     var ids = chartIds(), qrU = shareUrl(sym, tf, ids);
-    var ctx = '<h4>' + esc(sym.n) + ' · ' + esc(TFN[tf] || tf) + '</h4><div class="tvSigs">' + ids.map(function (id) { return '<div class="tv-row"><i class="dot" style="background:#555;color:#555"></i><span class="nm">' + esc(iname(id)) + '</span><span class="ag">…</span></div>'; }).join('') + '</div>' +
+    var ctx = '<h4>' + esc(sym.n) + ' • ' + esc(TFN[tf] || tf) + '</h4><div class="tvSigs">' + ids.map(function (id) { return '<div class="tv-row"><i class="dot" style="background:#555;color:#555"></i><span class="nm">' + esc(iname(id)) + '</span><span class="ag">…</span></div>'; }).join('') + '</div>' +
       '<div class="tv-tfs">' + TFS.map(function (t) { return '<span class="' + (t === tf ? 'cur' : '') + '">' + esc(TFN[t]) + '</span>'; }).join('') + '</div>';
-    var base = { sym: sym, tf: tf, ids: ids, qr: qrU, qrl: SITE + '/market', ctx: ctx, after: function (sc) { fillSigs(sc); } };
-    var a = Object.assign({}, base, { title: sym.n + ' · ' + TFN[tf], kicker: 'سینمای بازار · چهار اندیکاتور کانال', sting: sym.n + ' · ' + TFN[tf],
-      desc: ids.map(iname).join(' · '), dur: STREAM ? 34 : 60, set: function () { setCandles(sym, tf, ids, sym.n + ' · ' + TFN[tf]); } }, extra || {});
+    var base = { sym: sym, tf: tf, ids: ids, qr: qrU, qrl: SITE + '/market', ctx: ctx, after: function (sc) { setTimeout(function () { fillSigs(sc); }, 900); setTimeout(function () { fillSigs(sc); }, 20000); } };
+    var a = Object.assign({}, base, { title: sym.n + ' • ' + TFN[tf], kicker: 'سینمای بازار • چهار اندیکاتور کانال', sting: sym.n + ' • ' + TFN[tf],
+      desc: ids.map(iname).join(' • '), dur: STREAM ? 34 : 60, set: function () { setCandles(sym, tf, ids, sym.n + ' • ' + TFN[tf]); } }, extra || {});
     if (!STREAM) return [a];
-    var b = Object.assign({}, base, { title: sym.n + ' · ' + TFN[tf] + ' · نمودار زنده', kicker: 'بازار زنده انتخاب', sting: 'نمودار زنده', desc: 'همان چهار اندیکاتور، دقیقاً همان‌طور که کدشان رسم می‌کند',
+    var b = Object.assign({}, base, { title: sym.n + ' • ' + TFN[tf] + ' • نمودار زنده', kicker: 'بازار زنده انتخاب', sting: 'نمودار زنده', desc: 'همان چهار اندیکاتور، دقیقاً همان‌طور که کدشان رسم می‌کند',
       dur: (extra && extra.dur2) || 116, mode: 'front', url: '/market/?mshell=0&lang=fa&tv=' + (VIEW % 9),
       set: function () { G.warp({ color: 0xf7931a, speed: 10 }); },
       prep: function () {
@@ -508,7 +508,7 @@
     if (f) tiles.push(['ترس و طمع', fn(f.value, 0), FGN(f.value)]);
     if (g.btc_d) tiles.push(['دامیننس', fn(g.btc_d, 1) + '٪', '']);
     return '<div class="cd wide">' + K('سرخط بازار') + '<h2>' + kin('بازار در این ساعت') + '</h2><div class="big">' + tiles.map(function (t, i) { return '<div class="gl" style="animation-delay:' + (.4 + i * .15) + 's"><small>' + esc(t[0]) + '</small><b>' + esc(t[1]) + '</b><em class="' + (/^\+/.test(t[2]) ? 'up' : /^−/.test(t[2]) ? 'dn' : '') + '">' + esc(t[2]) + '</em></div>'; }).join('') + '</div>' +
-      '<div class="lst">' + N.map(function (n, i) { return '<div class="gl" style="animation-delay:' + (1 + i * .25) + 's"><span class="tag">' + esc(CATN[n.category] || 'خبر') + '</span><span>' + esc(n.tfa || n.title) + ' <small>· ' + esc(n.source || '') + ' · ' + ago(Date.parse(n.date) / 1000) + '</small></span></div>'; }).join('') + '</div></div>';
+      '<div class="lst">' + N.map(function (n, i) { return '<div class="gl" style="animation-delay:' + (1 + i * .25) + 's"><span class="tag">' + esc(CATN[n.category] || 'خبر') + '</span><span>' + esc(n.tfa || n.title) + ' <small>· ' + esc(n.source || '') + ' • ' + ago(Date.parse(n.date) / 1000) + '</small></span></div>'; }).join('') + '</div></div>';
   }
   /* the last 24 hours of news by subject (Omid, Dec 14): institutions, law & government, on-chain, security, macro, markets */
   function digest() {
@@ -518,12 +518,12 @@
   }
   function cardDigest(cats) {
     var Gd = digest(), keys = cats.filter(function (c) { return Gd[c] && Gd[c].length; });
-    return '<div class="cd wide">' + K('۲۴ ساعت گذشته در یک نگاه') + '<h2>' + kin(keys.join(' · ') || 'خبرهای ۲۴ ساعت') + '</h2><div class="lst">' +
-      keys.map(function (c, i) { var x = Gd[c][0]; return '<div class="gl" style="animation-delay:' + (.6 + i * .3) + 's"><span class="tag" style="background:var(--acc);color:#111">' + esc(c) + ' · ' + fn(Gd[c].length, 0) + '</span><span>' + esc(x.tfa || x.title) + ' <small>· ' + esc(x.source || '') + '</small></span></div>'; }).join('') + '</div></div>';
+    return '<div class="cd wide">' + K('۲۴ ساعت گذشته در یک نگاه') + '<h2>' + kin(keys.join(' • ') || 'خبرهای ۲۴ ساعت') + '</h2><div class="lst">' +
+      keys.map(function (c, i) { var x = Gd[c][0]; return '<div class="gl" style="animation-delay:' + (.6 + i * .3) + 's"><span class="tag" style="background:var(--acc);color:#111">' + esc(c) + ' • ' + fn(Gd[c].length, 0) + '</span><span>' + esc(x.tfa || x.title) + ' <small>· ' + esc(x.source || '') + '</small></span></div>'; }).join('') + '</div></div>';
   }
   function cardQuote(q) {
     q = q || pick(QUOTES);
-    return '<div class="cd quote"><div class="qm">«</div><h2>' + kin(esc(q)) + '</h2><small>جملهٔ امروز برای ذهن معامله‌گر · فضای من در ' + SITE + '/me</small></div>';
+    return '<div class="cd quote"><div class="qm">«</div><h2>' + kin(esc(q)) + '</h2><small>جملهٔ امروز برای ذهن معامله‌گر • فضای من در ' + SITE + '/me</small></div>';
   }
   function cardTalk(t) { return '<div class="cd">' + K('درک بازار') + '<h2>' + kin(esc(t[0])) + '</h2><p class="gl" style="padding:14px 18px;animation:rise .8s 1s both">' + esc(t[1]) + '</p><p class="note">این توضیح آموزشی است، نه توصیهٔ مالی.</p></div>'; }
   function cardScenario(sym) {
@@ -546,7 +546,7 @@
     if (dv && dv.avg_funding != null && sym.c) (dv.avg_funding > 0.02 ? bear : bull).push('فاندینگ میانگین ' + fn(dv.avg_funding * 100, 3) + '٪؛ ' + (dv.avg_funding > 0.02 ? 'لانگ‌ها شلوغ‌اند.' : 'اهرم شلوغ نیست.'));
     if (e && sym.c === 'BTC') (e.t >= 0 ? bull : bear).push('آخرین روز ETFها: ' + (e.t > 0 ? '+' : '') + fn(e.t, 0) + ' میلیون دلار.');
     if (calNext) bear.push('رویداد مهم پیش رو: ' + evName(calNext) + '؛ نوسان اطراف انتشارش بالا می‌رود.');
-    return '<div class="cd wide">' + K('اگر این شود، آن می‌شود') + '<h2>' + kin(esc(sym.n) + (price ? ' · ' + px(price) : '')) + '</h2><div class="two"><div class="gl bull" style="animation-delay:.6s"><h4 class="up">▲ سناریوی صعودی</h4><ul>' + bull.slice(0, 4).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div><div class="gl bear" style="animation-delay:.9s"><h4 class="dn">▼ سناریوی نزولی</h4><ul>' + bear.slice(0, 4).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div><p class="note">تصویری از شرایط همین لحظه؛ نه پیش‌بینی و نه توصیهٔ مالی.</p></div>';
+    return '<div class="cd wide">' + K('اگر این شود، آن می‌شود') + '<h2>' + kin(esc(sym.n) + (price ? ' • ' + px(price) : '')) + '</h2><div class="two"><div class="gl bull" style="animation-delay:.6s"><h4 class="up">▲ سناریوی صعودی</h4><ul>' + bull.slice(0, 4).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div><div class="gl bear" style="animation-delay:.9s"><h4 class="dn">▼ سناریوی نزولی</h4><ul>' + bear.slice(0, 4).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div><p class="note">تصویری از شرایط همین لحظه؛ نه پیش‌بینی و نه توصیهٔ مالی.</p></div>';
   }
   function cardConsensus(sym) {
     var rows = IDS.map(function (id, i) {
@@ -560,7 +560,7 @@
     return '<div class="cd wide">' + K('جمع‌بندی ' + sym.n) + '<h2>' + kin(esc(head)) + '</h2><div class="tfgrid"><div class="h"></div>' + TFS.map(function (t) { return '<div class="h">' + esc(TFN[t]) + '</div>'; }).join('') + rows + '</div><p class="note">آخرین سیگنال هر اندیکاتور روی هر تایم‌فریم؛ هرچه هم‌نظری بیشتر، تصویر روشن‌تر. توصیهٔ مالی نیست.</p></div>';
   }
   function cardPromo(p) { return '<div class="cd">' + K('در انتخاب') + '<h2>' + kin(esc(p[1])) + '</h2><p>' + kin(esc(p[2])) + '</p><h3 class="ltr" style="animation:rise .8s 1.5s both">' + SITE + esc(p[0].replace(/#.*$/, '')) + '</h3></div>'; }
-  function cardBreaking(n) { return '<div class="cd brk">' + K('خبر فوری · ' + (CATN[n.category] || 'بازار')) + '<h2>' + kin(esc(n.tfa || n.title)) + '</h2><p class="note">' + esc(n.source || '') + ' · ' + ago(Date.parse(n.date) / 1000) + '</p></div>'; }
+  function cardBreaking(n) { return '<div class="cd brk">' + K('خبر فوری • ' + (CATN[n.category] || 'بازار')) + '<h2>' + kin(esc(n.tfa || n.title)) + '</h2><p class="note">' + esc(n.source || '') + ' • ' + ago(Date.parse(n.date) / 1000) + '</p></div>'; }
   function cardCal(e) {
     var m = Math.max(0, Math.round((e.t - Date.now() / 1000) / 60));
     return '<div class="cd">' + K('تقویم اقتصادی') + '<h2>' + kin(esc(evName(e))) + '</h2><div class="count">' + (m ? fn(m, 0) + ' دقیقهٔ دیگر' : 'همین الان') + '</div><div class="big"><div class="gl"><small>پیش‌بینی</small><b class="ltr">' + esc(e.f || '—') + '</b></div><div class="gl"><small>قبلی</small><b class="ltr">' + esc(e.p || '—') + '</b></div><div class="gl"><small>اهمیت</small><b>' + (e.i === 'H' ? 'بالا' : 'متوسط') + '</b></div><div class="gl"><small>ارز</small><b>' + esc(e.c) + '</b></div></div><p>در این دقیقه‌ها نوسان بالا می‌رود؛ اهرم را کم کن و منتظر واکنش بازار بمان.</p></div>';
@@ -576,14 +576,14 @@
     var L = lessons(); if (!L.length) return [];
     var i = (+ls.get('tv_lesson') || 0) % L.length; ls.set('tv_lesson', String(i + 1));
     var x = L[i], url = '/academy/' + x.f.id + '/' + x.l.id + '/';
-    var sc = { title: x.l.t, kicker: 'آکادمی · ' + x.f.t, sting: 'آکادمی انتخاب', desc: x.l.g || '', dur: 42, qr: 'https://' + SITE + url,
+    var sc = { title: x.l.t, kicker: 'آکادمی • ' + x.f.t, sting: 'آکادمی انتخاب', desc: x.l.g || '', dur: 42, qr: 'https://' + SITE + url,
       set: function () { G.warp({ color: 0x38bdf8, speed: 14 }); },
       card: function () {
-        return '<div class="cd wide">' + K('آکادمی · ' + x.f.t + ' · درس ' + fn(i + 1, 0) + ' از ' + fn(L.length, 0)) + '<h2>' + kin(esc(x.l.t)) + '</h2>' + (x.l.g ? '<h3>' + esc(x.l.g) + '</h3>' : '') +
+        return '<div class="cd wide">' + K('آکادمی • ' + x.f.t + ' • درس ' + fn(i + 1, 0) + ' از ' + fn(L.length, 0)) + '<h2>' + kin(esc(x.l.t)) + '</h2>' + (x.l.g ? '<h3>' + esc(x.l.g) + '</h3>' : '') +
           '<div class="lst">' + (x.l.k || []).slice(0, 4).map(function (k, j) { return '<div class="gl" style="animation-delay:' + (1 + j * .5) + 's"><b class="n">' + fn(j + 1, 0) + '</b><span>' + esc(k) + '</span></div>'; }).join('') + '</div>' +
           ((x.l.mk || []).length ? '<p class="note">اشتباه رایج: ' + esc(x.l.mk[0]) + '</p>' : '') + '</div>';
       } };
-    var pg = { title: x.l.t, kicker: 'آکادمی · متن کامل درس', desc: 'درس کامل روی سایت؛ کد QR را اسکن کن', url: url + '?lang=fa', mode: 'holoL', dur: 45, scroll: true, qr: sc.qr,
+    var pg = { title: x.l.t, kicker: 'آکادمی • متن کامل درس', desc: 'درس کامل روی سایت؛ کد QR را اسکن کن', url: url + '?lang=fa', mode: 'holoL', dur: 45, scroll: true, qr: sc.qr,
       set: function () { G.warp({ color: 0x38bdf8, speed: 10 }); },
       card: function () { return '<div class="cd side-only">' + K('آکادمی انتخاب') + '<h2>' + kin(esc(x.f.t)) + '</h2><p>' + esc(x.f.s || '') + '</p></div>'; } };
     return [sc, pg];
@@ -594,7 +594,7 @@
     var x = F[i], url = '/academy/' + x.f.id + '/' + x.l.id + '/';
     return { title: 'فیلم: ' + x.l.t, kicker: 'فیلم‌های آموزشی انتخاب', sting: 'فیلم آموزشی', desc: 'فیلم این درس روی سایت است؛ کد QR را اسکن کن.', dur: 30, qr: 'https://' + SITE + url,
       set: function () { G.warp({ color: 0xe11d2e, speed: 22 }); },
-      card: function () { return '<div class="cd wide">' + K('فیلم آموزشی · ' + x.f.t) + '<div class="film"><div class="th"><img src="https://i.ytimg.com/vi/' + x.l.v + '/hqdefault.jpg" alt=""></div><div><h2>' + kin(esc(x.l.t)) + '</h2><p>' + esc(x.l.g || '') + '</p><h3>فیلمش اینجاست: <span class="ltr">' + SITE + esc(url) + '</span></h3></div></div></div>'; } };
+      card: function () { return '<div class="cd wide">' + K('فیلم آموزشی • ' + x.f.t) + '<div class="film"><div class="th"><img src="https://i.ytimg.com/vi/' + x.l.v + '/hqdefault.jpg" alt=""></div><div><h2>' + kin(esc(x.l.t)) + '</h2><p>' + esc(x.l.g || '') + '</p><h3>فیلمش اینجاست: <span class="ltr">' + SITE + esc(url) + '</span></h3></div></div></div>'; } };
   }
   function quoteScene() { var q = pick(QUOTES); return { title: 'جملهٔ امروز', kicker: 'فضای من', desc: '', dur: 18, set: function () { G.warp({ color: 0xffb347, speed: 8 }); }, card: function () { return cardQuote(q); }, qr: 'https://' + SITE + '/me/', qrl: SITE + '/me' }; }
   var TK = Math.floor(Math.random() * TALK.length);
