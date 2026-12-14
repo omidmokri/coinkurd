@@ -412,22 +412,24 @@ def write(c, now, tries=3):
 
 
 # ------------------------------------------------------------------ 5. card and sending
-def card(post):
+def card(post, pct=None):
     try:
         import infocard as IC
         content = IC.parse_dossier(post)
         content["badge"] = "پیش‌بینی سال آینده"
+        if pct:                                      # the card's big number is the forecast's probability
+            content["hero"] = (fa(pct) + "٪", "احتمال وقوع در بازار پیش‌بینی")
         return IC.render(content, mk=IC.market())
     except Exception as ex:                          # a broken picture is never published
         log.info("forecast card not made: %s", ex)
         return None
 
 
-def publish(post, send_fn, chat, push_files=None, worktree=""):
+def publish(post, send_fn, chat, push_files=None, worktree="", pct=None):
     from bot_videos import SIG
     body = post + "\n\n" + SIG
     th = {"message_thread_id": TOPIC} if TOPIC else {}
-    img = card(post)
+    img = card(post, pct)
     r = {"ok": False}
     if img and push_files and worktree:
         path = "data/forecastimg/" + datetime.now(timezone.utc).strftime("%Y%m%d%H%M") + ".jpg"
@@ -463,7 +465,7 @@ def run(st, send_fn, chat, dry=False, push_files=None, worktree="", now=None):
             continue
         if dry:
             return post, None, c
-        r = publish(post, send_fn, chat, push_files, worktree)
+        r = publish(post, send_fn, chat, push_files, worktree, round(c["p"] * 100))
         if r.get("ok"):
             st.setdefault("events", []).append(c["event"])
             st.setdefault("markets", []).append(c["id"])

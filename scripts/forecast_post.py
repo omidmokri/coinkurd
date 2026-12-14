@@ -37,7 +37,7 @@ def main():
         print(f"RESULT: passed — {c['src']} {c['id']} {round(c['p'] * 100)}% [{c['field']}] {c['q']}")
         print(f"length {len(post)}")
         print("----- ARTICLE -----\n" + post + "\n----- END -----")
-        img = FC.card(post)
+        img = FC.card(post, round(c["p"] * 100))
         print("card:", f"{len(img)} bytes" if img else "not made (text only)")
         if img:
             open("/tmp/forecast_card.jpg", "wb").write(img)
