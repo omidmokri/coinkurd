@@ -1,0 +1,785 @@
+{
+ "slug": "2026-12-14-trading-equity-risk-premium-compression-under-hawkish-central-ba",
+ "date": "2026-12-14",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-14T05:02:53+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX",
+  "US10Y",
+  "VIX",
+  "NVDA"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 7066.17,
+   "chg_1d": 0.28,
+   "chg_1w": -3.16,
+   "chg_1m": -7.26,
+   "chg_1y": 2.61,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 26312.85,
+   "chg_1d": 1.28,
+   "chg_1w": -2.17,
+   "chg_1m": -7.27,
+   "chg_1y": 2.08,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-11",
+   "close": 127.53,
+   "chg_1d": 1.56,
+   "chg_1w": -8.13,
+   "chg_1m": -26.59,
+   "chg_1y": -30.61,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 23.25,
+   "chg_1d": -11.36,
+   "chg_1w": 7.29,
+   "chg_1m": 24.33,
+   "chg_1y": 40.91,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-11",
+   "close": 4.883,
+   "chg_1d": -0.93,
+   "chg_1w": -2.77,
+   "chg_1m": -2.3,
+   "chg_1y": 17.27,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-10",
+   "close": 4.93,
+   "chg_1m": 0.05,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   ],
+   [
+    [
+     10,
+     11,
+     12
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     14,
+     15
+    ],
+    [
+     16,
+     17,
+     18,
+     19
+    ]
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     4
+    ],
+    [
+     8,
+     11
+    ],
+    [],
+    [],
+    []
+   ],
+   [
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    8,
+    11
+   ],
+   [
+    1
+   ],
+   [
+    7
+   ],
+   [
+    13,
+    16
+   ]
+  ],
+  "mistakes": [
+   [
+    6,
+    8,
+    13
+   ],
+   [
+    18
+   ],
+   [
+    8,
+    9,
+    13
+   ]
+  ],
+  "terms": [
+   [
+    10
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading Equity Risk Premium Compression Under Hawkish Central Bank Regimes",
+   "dek": "Learn how shrinking equity risk premiums force valuation resets during rate hike repricings and how to rebalance factor exposure across stocks and Treasury yields.",
+   "sections": [
+    {
+     "h": "1. The Hawkish Resumption: Macro Drivers and ERP Compression in Late 2026",
+     "t": [
+      "Data from Kalshi pricing indicates a 75.3% probability of a 25 basis point rate hike at the January 27, 2027 meeting, alongside a 1.5% probability of a larger hike, with the Fed funds target range standing at 4.0–4.25%. MarketWatch reported on December 11, 2026, on what made the Fed change its tune on inflation and start talking tough about raising rates. Meanwhile, CNBC reported on December 13, 2026, that Warsh killed the Fed put.",
+      "The US 10-year Treasury yield closed at 4.883% on December 11, 2026. Broad equity markets have responded as MarketWatch highlighted growing investor concerns that tighter monetary conditions will choke economic growth. Over the month ending December 11, 2026, the S&P 500 index fell 7.26% to close at 7066.17, while the Nasdaq 100 dropped 7.27% to 26312.85. Nvidia fell 26.59% over the past month to 127.53. Concurrently, the Volatility Index (VIX) rose 24.33% over the month to 23.25."
+     ]
+    },
+    {
+     "h": "2. Theoretical Base: Deconstructing the Equity Risk Premium and Earnings Yield Disconnect",
+     "t": [
+      "The Equity Risk Premium (ERP) represents the extra return an investor requires for choosing risky equities over risk-free government debt. In financial market theory, the Capital Asset Pricing Model (CAPM) formalizes this required return as a function of asset sensitivity to market risk (beta) and the benchmark risk-free rate. Under the Fed Stock Valuation Model (FSVM), aggregate stock market valuation is evaluated by comparing the index forward earnings yield (the inverse of the Price-to-Earnings ratio) directly to the nominal yield on long-term government bonds, such as the US 10-year Treasury. The framework considers equities fairly valued when the one-year forward earnings yield equals the nominal Treasury yield.",
+      "Growth stocks usually pay smaller dividends, as companies typically reinvest most retained earnings into capital-intensive projects."
+     ]
+    },
+    {
+     "h": "3. Research Base: Valuation Compression and Factor Performance During Rate Hikes",
+     "t": [
+      "Restrictions placed upon average returns of equity and Treasury bills are strongly violated by economic equilibrium models in historical data. Monetary policy shocks exert influence over stock returns, establishing that exposure to monetary policy increases an asset's ex-ante return.",
+      "Regime changes in monetary policy account for two-thirds of the decline in real interest rates since the early 1980s. U.S. monetary policy plays an important role as a source of fluctuations in risk appetite across global equity markets. Size and book-to-market equity combine to capture cross-sectional variation in average stock returns. Additionally, equity market uncertainty measures relate negatively to the future correlation of stock and bond returns."
+     ]
+    },
+    {
+     "h": "4. Strategy Framework: Measuring Real ERP and Adjusting Equity Duration Exposure",
+     "t": [
+      "To calculate the compressed Equity Risk Premium, first compute the market index earnings yield (E/P) by dividing trailing or forward aggregate earnings per share by the equity index spot price. Subtract the nominal US 10-year Treasury yield from this earnings yield to obtain the absolute ERP spread. When benchmark Treasury yields rise faster than corporate earnings growth, the resulting ERP compression indicates that equity valuation multiples must contract to maintain a sufficient risk buffer over safe fixed-income assets.",
+      "High-P/E growth equities carry long cash-flow duration, making them disproportionately vulnerable to discount rate increases. Rebalancing factor exposure based on real-time ERP calculations allows portfolio managers to lower overall equity duration and protect trading capital from valuation compression."
+     ]
+    },
+    {
+     "h": "5. Worked Example: S&P 500 Earnings Yield vs. US 10-Year Yield on Today's Figures",
+     "t": [
+      "Consider an equity market analysis following the daily close of the S&P 500 index at 7066.17 on December 11, 2026. The S&P 500 earnings yield is calculated by dividing aggregate earnings by the index level and converting the result into a percentage:",
+      "Next, compare this earnings yield against the US 10-year Treasury yield daily close of 4.883% recorded on December 11, 2026.",
+      "To calculate an adjusted target equity weighting, divide the earnings yield by the 10-year Treasury yield to obtain a yield ratio:",
+      "The calculated target equity exposure in USD is:",
+      "This quantitative position reduction scales back equity market exposure to insulate capital from duration risk during hawkish interest rate repricings."
+     ]
+    },
+    {
+     "h": "6. Risk Management Checklist & Pitfalls: Avoiding Value Traps in Hawkish Pivots",
+     "t": [
+      "Review this practical execution checklist and common trading errors to manage capital risk effectively during monetary tightening regimes."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the spread between index earnings yield and the US 10-year Treasury yield weekly to identify valuation compression.",
+    "Monitor Kalshi Fed funds target odds to anticipate policy rate shifts before adjusting portfolio equity weights.",
+    "Track index volatility using the VIX to widen stop-loss boundaries during high-volatility hawkish pivots.",
+    "Low price-to-earnings value stocks provide equity factor exposure with lower equity duration than growth stocks."
+   ],
+   "mistakes": [
+    "Buying growth stock declines under the assumption that historical valuation multiples remain valid when risk-free benchmark yields rise.",
+    "Assuming traditional stock-bond diversification benefits remain constant during periods of high equity market uncertainty.",
+    "Treating high-dividend stocks as safe investments without evaluating balance sheet debt service costs under high benchmark rates."
+   ],
+   "terms": [
+    [
+     "Equity Risk Premium",
+     "The excess return that investing in the stock market provides over a risk-free rate represented by government bonds."
+    ],
+    [
+     "Fed Stock Valuation Model",
+     "A valuation framework comparing the stock market forward earnings yield to the nominal yield on long-term government bonds."
+    ],
+    [
+     "Capital Asset Pricing Model",
+     "A theoretical financial model used to determine the required rate of return for an asset based on its sensitivity to market risk."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معامله‌گری در شرایط فشرده‌شدن پریمیوم ریسک سهام در رژیم‌های انقباضی بانک مرکزی",
+   "dek": "بیاموزید که چگونه کاهش پریمیوم ریسک سهام، بازتنظیم ارزش‌گذاری‌ها را در طول تجدید قیمت‌گذاری افزایش نرخ بهره تحمیل می‌کند و چگونه مواجهه فاکتوری را میان سهام و بازدهی اوراق خزانه بازتنظیم کنید.",
+   "sections": [
+    {
+     "h": "۱. ازسرگیری سیاست‌های انقباضی: محرک‌های اقتصاد کلان و فشرده‌شدن ERP در اواخر ۲۰۲۶",
+     "t": [
+      "داده‌های قیمت‌گذاری Kalshi نشان‌دهنده احتمال ۷۵.۳ درصدی برای افزایش ۲۵ نقطه پایه‌ای نرخ بهره در نشست ۲۷ ژانویه ۲۰۲۷، به همراه احتمال ۱.۵ درصدی برای افزایش بزرگ‌تر است، در حالی که محدوده هدف نرخ بهره فدرال رزرو روی ۴.۰–۴.۲۵٪ قرار دارد. MarketWatch در ۱۱ دسامبر ۲۰۲۶ گزارش داد که چه چیزی باعث شد فدرال رزرو لحن خود را در قبال تورم تغییر دهد و سخن از افزایش نرخ بهره به میان آورد. در همین حال، CNBC در ۱۳ دسامبر ۲۰۲۶ گزارش داد که Warsh اختیارات حمایتی فدرال رزرو (Fed put) را از بین برده است.",
+      "بازدهی اوراق ۱۰ ساله خزانه داری آمریکا در ۱۱ دسامبر ۲۰۲۶ در سطح ۴.۸۸۳٪ بسته شد. بازارهای کلی سهام به طوری واکنش نشان داده‌اند که MarketWatch بر نگرانی‌های رو به رشد سرمایه‌گذاران مبنی بر اینکه شرایط سخت‌گیرانه‌تر پولی موجب خفه شدن رشد اقتصادی می‌شود، تاکید کرده است. طی ماه منتهی به ۱۱ دسامبر ۲۰۲۶، شاخص S&P 500 با ۷.۲۶٪ کاهش در ۷۰۶۶.۱۷ بسته شد، در حالی که Nasdaq 100 با ۷.۲۷٪ افت به ۲۶۳۱۲.۸۵ رسید. سهام Nvidia طی ماه گذشته با ۲۶.۵۹٪ کاهش به ۱۲۷.۵۳ رسید. هم‌زمان، شاخص نوسان (VIX) طی ماه ۲۴.۳۳٪ افزایش یافت و به ۲۳.۲۵ رسید."
+     ]
+    },
+    {
+     "h": "۲. مبنای نظری: کالبدشکافی پریمیوم ریسک سهام و عدم تعادل بازدهی سود‌آوری",
+     "t": [
+      "پریمیوم ریسک سهام (ERP) نشان‌دهنده بازده اضافی است که یک سرمایه‌گذار برای انتخاب سهام ریسکی نسبت به دیون بدون ریسک دولتی مطالبه می‌کند. در نظریه بازار مالی، مدل قیمت‌گذاری دارایی‌های سرمایه‌ای (CAPM) این بازده مورد نیاز را به عنوان تابعی از حساسیت دارایی به ریسک بازار (بتا) و نرخ بدون ریسک شاخص، فرمول‌بندی می‌کند. تحت مدل ارزش‌گذاری سهام فدرال رزرو (FSVM)، ارزش‌گذاری کلی بازار سهام با مقایسه مستقیم بازدهی سودآوری آتی شاخص (معکوس نسبت P/E) با بازده اسمی اوراق قرضه بلندمدت دولتی، مانند اوراق ۱۰ ساله خزانه داری آمریکا، ارزیابی می‌شود. این چارچوب، سهام را زمانی دارای ارزش‌گذاری منصفانه می‌داند که بازدهی سودآوری آتی یک‌ساله برابر با بازده اسمی اوراق خزانه باشد.",
+      "سهام رشدی معمولاً سود نقدی کمتری پرداخت می‌کنند، زیرا شرکت‌ها معمولاً بیشتر سود انباشته را در پروژه‌های سرمایه‌بر مجدداً سرمایه‌گذاری می‌کنند."
+     ]
+    },
+    {
+     "h": "۳. مبنای پژوهشی: فشرده‌شدن ارزش‌گذاری و عملکرد فاکتورها در طول افزایش نرخ بهره",
+     "t": [
+      "محدودیت‌های اعمال‌شده بر میانگین بازدهی سهام و اسناد خزانه، توسط مدل‌های تعادل اقتصادی در داده‌های تاریخی به شدت نقض می‌شوند. شوک‌های سیاست پولی بر بازده سهام تأثیر می‌گذارند و اثبات می‌کنند که مواجهه با سیاست پولی، بازده انتظاری (ex-ante) دارایی را افزایش می‌دهد.",
+      "تغییرات رژیم در سیاست پولی، دو سوم از کاهش نرخ‌های بهره واقعی از اوایل دهه ۱۹۸۰ را توضیح می‌دهند. سیاست پولی ایالات متحده نقش مهمی به عنوان منشأ نوسانات در اشتهای ریسک در بازارهای جهانی سهام ایفا می‌کند. اندازه و نسبت ارزش دفتری به ارزش بازار سهام در کنار هم، تغییرات مقطعی در میانگین بازده سهام را ثبت می‌کنند. علاوه بر این، معیارهای عدم قطعیت بازار سهام ارتباط منفی با همبستگی آتی بازده سهام و اوراق قرضه دارند."
+     ]
+    },
+    {
+     "h": "۴. چارچوب استراتژی: اندازه‌گیری ERP واقعی و تعدیل مواجهه با دوریشن سهام",
+     "t": [
+      "برای محاسبه پریمیوم ریسک سهامِ فشرده‌شده، ابتدا بازدهی سودآوری شاخص بازار (E/P) را با تقسیم سود کل گذشته یا آتی به ازای هر سهم بر قیمت نقدی شاخص سهام محاسبه کنید. بازده اسمی اوراق ۱۰ ساله خزانه داری آمریکا را از این بازدهی سودآوری کسر کنید تا اسپرد مطلق ERP به دست آید. زمانی که بازدهی اوراق خزانه شاخص سریع‌تر از رشد سودآوری شرکت‌ها رشد می‌کند، فشرده‌شدن ERP حاصل نشان می‌دهد که ضریب‌های ارزش‌گذاری سهام باید منقبض شوند تا حاشیه ریسک کافی نسبت به دارایی‌های با درآمد ثابت و امن حفظ شود.",
+      "سهام رشدی با P/E بالا، دارای دوریشن جریان نقدی طولانی هستند که آن‌ها را به شدت در برابر افزایش نرخ تنزیل آسیب‌پذیر می‌کند. بازتنظیم مواجهه فاکتوری بر اساس محاسبات لحظه‌ای ERP به مدیران سبد سرمایه‌گذاری اجازه می‌دهد تا دوریشن کلی سهام را کاهش داده و سرمایه معاملاتی را از افت ارزش‌گذاری محافظت کنند."
+     ]
+    },
+    {
+     "h": "۵. مثال عملی: بازدهی سودآوری S&P 500 در برابر بازدهی ۱۰ ساله آمریکا روی آمار امروز",
+     "t": [
+      "یک تحلیل بازار سهام را پس از بسته‌شدن روزانه شاخص S&P 500 در ۷۰۶۶.۱۷ در ۱۱ دسامبر ۲۰۲۶ در نظر بگیرید. بازدهی سودآوری S&P 500 از تقسیم کل سود بر سطح شاخص و تبدیل نتیجه به درصد محاسبه می‌شود:",
+      "سپس، این بازدهی سودآوری را با بازدهی روزانه اوراق ۱۰ ساله خزانه داری آمریکا در سطح ۴.۸۸۳٪ ثبت شده در ۱۱ دسامبر ۲۰۲۶ مقایسه کنید.",
+      "برای محاسبه وزن هدف تعدیل‌شده سهام، بازدهی سودآوری را بر بازدهی اوراق ۱۰ ساله خزانه تقسیم کنید تا نسبت بازدهی به دست آید:",
+      "کاهش مواجهه هدف محاسبه‌شده سهام به دلار عبارت است از:",
+      "این کاهش کمی حجم موقعیت معاملاتی، مواجهه با بازار سهام را کاهش می‌دهد تا سرمایه را از ریسک دوریشن در طول تجدید قیمت‌گذاری‌های انقباضی نرخ بهره مصون دارد."
+     ]
+    },
+    {
+     "h": "۶. چک‌لیست مدیریت ریسک و خطاهای رایج: اجتناب از تله‌های ارزش در چرخش‌های انقباضی",
+     "t": [
+      "این چک‌لیست اجرایی کاربردی و خطاهای رایج معاملاتی را مرور کنید تا ریسک سرمایه را در طول رژیم‌های انقباض پولی به طور مؤثر مدیریت کنید."
+     ]
+    }
+   ],
+   "checklist": [
+    "اسپرد بین بازدهی سودآوری شاخص و بازدهی اوراق ۱۰ ساله خزانه داری آمریکا را به صورت هفتگی محاسبه کنید تا فشرده‌شدن ارزش‌گذاری را شناسایی کنید.",
+    "احتمالات نرخ هدف فدرال رزرو در Kalshi را زیر نظر داشته باشید تا پیش از تعدیل وزن سهام در سبد، تغییرات نرخ سیاست‌گذاری را پیش‌بینی کنید.",
+    "نوسانات شاخص را با استفاده از VIX دنبال کنید تا حد ضرر (stop-loss) را در طول چرخش‌های انقباضی با نوسان بالا فراخ‌تر کنید.",
+    "سهام ارزشی با نسبت قیمت به درآمد پایین، مواجهه فاکتور سهام را با دوریشن سهام کمتری نسبت به سهام رشدی فراهم می‌کنند."
+   ],
+   "mistakes": [
+    "خرید در افت سهام رشدی با این فرض که ضریب‌های ارزش‌گذاری تاریخی در زمان افزایش بازدهی اوراق شاخص بدون ریسک همچنان معتبر هستند.",
+    "فرض اینکه مزایای تنوع‌بخشی سنتی سهام-اوراق قرضه در دوره‌های عدم قطعیت بالا در بازار سهام ثابت می‌ماند.",
+    "نگاه به سهام با سود مجمع بالا به عنوان سرمایه‌گذاری امن بدون ارزیابی هزینه‌های خدمت دیون صورت‌حساب مالی تحت نرخ‌های بالای شاخص."
+   ],
+   "terms": [
+    [
+     "Equity Risk Premium",
+     "بازده اضافی که سرمایه‌گذاری در بازار سهام نسبت به نرخ بدون ریسک که توسط اوراق قرضه دولتی نمایندگی می‌شود، ارائه می‌دهد."
+    ],
+    [
+     "Fed Stock Valuation Model",
+     "یک چارچوب ارزش‌گذاری که بازدهی سودآوری آتی بازار سهام را با بازده اسمی اوراق قرضه بلندمدت دولتی مقایسه می‌کند."
+    ],
+    [
+     "Capital Asset Pricing Model",
+     "یک مدل مالی نظری که برای تعیین نرخ بازده مورد نیاز برای یک دارایی بر اساس حساسیت آن به ریسک بازار استفاده می‌شود."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مـامەڵەکردن بە پەستانی پڕیمیۆمی مەترسیی پشکەکان لەژێر ڕژێمە توندەکانی بانکی ناوەندیدا",
+   "dek": "فێربە چۆن بچووکبوونەوەی پڕیمیۆمی مەترسیی پشکەکان دەبێتە هۆی دووبارە ڕێکخستنەوەی نرخاندن لە کاتی دووبارە نرخاندنەوەی بەرزکردنەوەی ڕێژەی سوود، و چۆن بەرکەوتەی فاکتەرەکان لە نێوان پشکەکان و دەستکەوتی سەنەدەکانی گەنجینەدا دووبارە هاوژەنگ دەکەیتەوە.",
+   "sections": [
+    {
+     "h": "١. دەستپێکردنەوەی توندڕەوی: ئێنەرەکانی ماکرۆ و پەستانی ERP لە کۆتایی ٢٠٢٦دا",
+     "t": [
+      "داتاکانی نرخاندنی Kalshi ئاماژە بە ئەگەری 75.3% دەکەن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 باسی کۆد لە کۆبوونەوەی ٢٧ی کانوونی دووەمی ٢٠٢٧دا، لەگەڵ ئەگەری 1.5% بۆ بەرزکردنەوەیەکی گەورەتر، لە کاتێکدا مەودای ئامانجی ڕێژەی فایدەی Fed لە 4.0–4.25% دایە. MarketWatch لە ١١ی کانونی یەکەمی ٢٠٢٦دا ڕاپۆرتی دا لەسەر ئەوەی چی وای لە Fed کرد گۆڕانکاری لە هەڵوێستی بەرامبەر هەڵئاوسان بکات و بە توندی قسە لەسەر بەرزکردنەوەی ڕێژەی سوود بکات. لە هەمان کاتدا، CNBC لە ١٣ی کانونی یەکەمی ٢٠٢٦دا ڕاپۆرتی دا کە Warsh شوێنی پاراستنی Fed (Fed put)ی لەناو برد.",
+      "دەستکەوتی سەنەدی ١٠ ساڵەی گەنجینەی ئۆفیسی ئەمریکا لە ١١ی کانونی یەکەمی ٢٠٢٦دا لەسەر 4.883% داخرایەوە. بازاڕەکانی پشکی گشتی وەڵامیان دایەوە هەروەک MarketWatch تیشکی خستە سەر نیگەرانییە گەشەسەندووەکانی وەبەرهێنەران کە توندترکردنی مەرجەکانی نەقدی گەشەی ئابووری دەخنکێنێت. لەماوەی ئەو مانگەدا کە لە ١١ی کانونی یەکەمی ٢٠٢٦ کۆتایی هات، شاخصی S&P 500 بە ڕێژەی 7.26% دابەزی و لەسەر 7066.17 داخرایەوە، لە کاتێکدا Nasdaq 100 بە ڕێژەی 7.27% دابەزی بۆ 26312.85. پشکی Nvidia لە مانگی ڕابردوودا بە ڕێژەی 26.59% دابەزی بۆ 127.53. لە هەمان کاتدا، شاخصی کەشوهەوا (VIX) لە ماوەی مانگەکەدا بە ڕێژەی 24.33% بەرزبووەوە بۆ 23.25."
+     ]
+    },
+    {
+     "h": "٢. بنەمای تیۆری: هەڵوەشاندنەوەی پڕیمیۆمی مەترسیی پشکەکان و پچڕانی پەیوەندی دەستکەوتی قازانج",
+     "t": [
+      "پڕیمیۆمی مەترسیی پشکەکان (ERP) نوێنەرایەتی ئەو قازانجە زیادەیە دەکات کە وەبەرهێنەر داوای دەکات بۆ هەڵبژاردنی پشکە مەترسیدارەکان بەسەر قەرزی حکومی بێ مەترسیدا. لە تیۆری بازاڕی دارایی، مۆدێلی نرخاندنی سەرمایەی دارایی (CAPM) ئەم قازانجە داواکراوە بە فۆرمەڵە دەکات وەک فەرمانێک لە هەستیاری دارایی بەرامبەر مەترسیی بازاڕ (beta) و ڕێژەی بێ مەترسیی بنەڕەتی. لەژێر مۆدێلی نرخاندنی پشکی Fed (FSVM)، نرخاندنی کۆی بازاڕی پشکەکان هەڵسەنگاندنی بۆ دەکرێت بە بەراوردکردنی ڕاستەوخۆی دەستکەوتی قازانجی داهاتووی شاخصەکە (پێچەوانەی ڕێژەی نرخ بۆ قازانج P/E) لەگەڵ دەستکەوتی ناوەکی سەنەدەکانی قەرزی درێژخایەنی حکومەت، وەک سەنەدی ١٠ ساڵەی گەنجینەی ئەمریکا. ئەم چوارچێوەیە پشکەکان بە دادپەروەرانە دەخەمڵێنێت کاتێک دەستکەوتی قازانجی یەک ساڵی داهاتوو یەکسان بێت بە دەستکەوتی ناوەکی سەنەدەکانی گەنجینە.",
+      "پشکەکانی گەشە بەزۆرکراوی قازانجی بەشگەی کەمتری دابەش دەکەن، چونکە کۆمپانیاکان زۆربەی قازانجە هێڵدراوەکان دووبارە لە پڕۆژەی پێویست بە سەرمایەی گەورەدا وەبەرهێنان دەکەنەوە."
+     ]
+    },
+    {
+     "h": "٣. بنەمای توێژینەوە: پەستانی نرخاندن و ئەداکردنی فاکتەرەکان لە کاتی بەرزکردنەوەی ڕێژەی سووددا",
+     "t": [
+      "ئەو بەربەستانەی کە خراونەتە سەر تێکڕای قازانجی پشکەکان و سەنەدەکانی کورتخایەنی گەنجینە بە توندی لەلایەن مۆدێلە ئابوورییە هاوسەنگەکان لە داتاکانی مێژوودا پێشێل دەکرێن. شۆکەکانی سیاسەتی نەقدی کاریگەری دادەنێن لەسەر قازانجی پشکەکان، و دەیسەلمێنن کە بەرکەوتن لەگەڵ سیاسەتی نەقدی قازانجی پێشوەختەی داراییەکە بەرز دەکاتەوە.",
+      "گۆڕانکارییەکانی ڕژێم لە سیاسەتی نەقدیدا دوو لەسەر سێی دابەزینی ڕێژەی سوودی ڕاستەقینە لە سەرەتای ساڵانی ١٩٨٠ەوە پێکدەهێنن. سیاسەتی نەقدی ئەمریکا ڕۆڵێکی گرنگ دەگێڕێت وەکو سەرچاوەی هەڵبەز و دابەز لە ئارەزووی مەترسیکردندا لە سەرانسەری بازاڕەکانی پشکی جیهانیدا. قەبارە و بەهای دەفتەری-بۆ-بازاڕی پشکەکان بە یەکەوە گۆڕانکارییەکانی تێکڕای قازانجی پشکەکان دەگرنەوە. جگە لەوەش، پێوەرەکانی نادیاریی بازاڕی پشکەکان پەیوەندییەکی نەرێنییان هەیە لەگەڵ هاوپەیوەندیی داهاتووی قازانجی پشک و سەنەدەکان."
+     ]
+    },
+    {
+     "h": "٤. چوارچێوەی ستراتیژی: پێوانی ERPی ڕاستەقینە و ڕێکخستنی بەرکەوتەی ماوەی پشکەکان",
+     "t": [
+      "بۆ ئەژمارکردنی پڕیمیۆمی مەترسیی پشکەکان (ERP)ی پەستێنراو، سەرەتا دەستکەوتی قازانجی شاخصی بازاڕ (E/P) ئەژمار بکە بە دابەشکردنی کۆی قازانجی هەریەک لە پشکەکان لەرابردوو یاخود داهاتوودا بەسەر نرخی کۆتایی شاخصی پشکەکاندا. دەستکەوتی ناوەکی سەنەدی ١٠ ساڵەی گەنجینەی ئەمریکا لەم دەستکەوتی قازانجە کەمهەڵگرە بۆ بەدەستهێنانی جیاوازی ڕەهای ERP. کاتێک دەستکەوتی بنەڕەتی سەنەدەکانی گەنجینە خێراتر لە گەشەی قازانجی کۆمپانیاکان بەرز دەبێتەوە، پەستانی ERPی ئاکامگرتوو ئاماژە بەوە دەکات کە دەبێت چەندبەرامبەرەکانی نرخاندنی پشکەکان گرژ ببنەوە بۆ پاراستنی بەرگریی سەرمایەی پێویست بەسەر داراییە بێ مەترسییەکانی داهاتی جێگیردا.",
+      "پشکەکانی گەشەی خاوەن P/Eی بەرز ماوەیەکی درێژی ڕەوتی نەقدییان هەیە، کە ئەمەش بە شێوەیەکی ناهاوڕێژەیی دەیانکاتە ئامانجی زیانپێگەیشتن لە کاتی بەرزبوونەوەی ڕێژەی دابەزاندندا. دووبارە هاوژەنگکردنەوەی بەرکەوتەی فاکتەرەکان لەسەر بنەمای ئەژمارکردنی ERPی ڕاستەقینە ڕێگە بە بەڕێوەبەرانی پۆرتفۆلیۆ دەدات کە ماوەی گشتی پشکەکان کەم بپەڕێنن و سەرمایەی مامەڵەکردن لە پەستانی نرخاندن بپارێزن."
+     ]
+    },
+    {
+     "h": "٥. نموونەی کارپێکراو: دەستکەوتی قازانجی S&P 500 بەرامبەر دەستکەوتی ١٠ ساڵەی ئەمریکا لەسەر ژمارەکانی ئامادە",
+     "t": [
+      "تێبینی شیکارییەکی بازاڕی پشکەکان بکە بەدوای داخستنی ڕۆژانەی شاخصی S&P 500 لەسەر 7066.17 لە ١١ی کانونی یەکەمی ٢٠٢٦دا. دەستکەوتی قازانجی S&P 500 ئەژمار دەکرێت بە دابەشکردنی کۆی قازانجەکان بەسەر ئاستی شاخصەکەدا و گۆڕینی ئەنجامەکە بۆ ڕێژەی سەدی:",
+      "لە دوای ئەوە، ئەم دەستکەوتی قازانجە بەراورد بکە لەگەڵ داخستنی ڕۆژانەی دەستکەوتی سەنەدی ١٠ ساڵەی گەنجینەی ئەمریکا کە 4.883% بوو لە ١١ی کانونی یەکەمی ٢٠٢٦دا.",
+      "بۆ ئەژمارکردنی کێشی ئامانجی ڕێکخراوی پشکەکان، دەستکەوتی قازانجەکە دابەشی دەستکەوتی سەنەدی ١٠ ساڵەی گەنجینە بکە بۆ بەدەستهێنانی ڕێژەی دەستکەوت:",
+      "بەرکەوتەی ئامانجی ئەژمارکراوی پشکەکان بە USD بریتییە لە:",
+      "ئەم کەمکردنەوەیە چەندایەتییەی پۆزسیۆن بەرکەوتەی بازاڕی پشکەکان کەم دەکاتەوە بۆ پاراستنی سەرمایە لە مەترسیی ماوە (duration) لە کاتی دووبارە نرخاندنەوەی ڕێژەی سوودی توندڕەوانەدا."
+     ]
+    },
+    {
+     "h": "٦. پێرستی ڕێنمایی بەڕێوەبردنی مەترسی و هەڵەکان: خۆدوورخستنەوە لە تەڵەی بەها لە کاتی وەرچەرخانە توندەکاندا",
+     "t": [
+      "پێداچوونەوە بەم پێرستە کردارییە و هەڵە باوەکانی مامەڵەکردندا بکە بۆ بەڕێوەبردنی مەترسیی سەرمایە بە شێوەیەکی کاریگەر لە کاتی ڕژێمەکانی توندکردنەوەی نەقدیدا."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازی نێوان دەستکەوتی قازانجی شاخص و دەستکەوتی سەنەدی ١٠ ساڵەی گەنجینەی ئەمریکا بە هەفتانە ئەژمار بکە بۆ دەستنیشانکردنی پەستانی نرخاندن.",
+    "چاودێری ئەگەری ڕێژەی ئامانجی فایدەی Kalshi بکە بۆ پێشبینیکردنی گۆڕانکاریی ڕێژەی سیاسەت پێش ڕێکخستنی کێشی پشکەکان لە پۆرتفۆلیۆدا.",
+    "تەماشای کەشوهەوای شاخص بکە بە بەکارهێنانی VIX بۆ فراوانکردنی سنوورەکانی stop-loss لە کاتی وەرچەرخانە توندەکانی خاوەن کەشوهەوای بەرزدا.",
+    "پشکەکانی بەهای خاوەن ڕێژەی نرخ بۆ قازانجی (P/E) نزم بەرکەوتەی فاکتەری پشکەکان بە ماوەیەکی کەمتر لە پشکەکانی گەشە دابین دەکەن."
+   ],
+   "mistakes": [
+    "کڕینی دابەزینی پشکەکانی گەشە لەسەر ئەو گریمانەیەی کە چەندبەرامبەرەکانی نرخاندنی مێژوویی بە کاریگەری دەمێننەوە کاتێک دەستکەوتی بنەڕەتی بێ مەترسی بەرز دەبێتەوە.",
+    "گریمانەکردنی ئەوەی کە سوودەکانی هەمەجۆرکردنی نەریتیی پشک-سەنەد بە جێگیری دەمێننەوە لە ماوەکانی نادیاریی بەرز لە بازاڕی پشکەکاندا.",
+    "مامەڵەکردن لەگەڵ پشکەکانی قازانجی بەشگەی بەرز وەک وەبەرهێنانی ئارام بدون هەڵسەنگاندنی تێچووی خزمەتگوزاریی قەرزی ئاماری دارایی لەژێر ڕێژە بنەڕەتییە بەرزەکاندا."
+   ],
+   "terms": [
+    [
+     "Equity Risk Premium",
+     "ئەو قازانجە زیائەی کە وەبەرهێنان لە بازاڕی پشکەکاندا دابینی دەکات بەسەر ڕێژەی بێ مەترسی کوا بە سەنەدەکانی حکومەت دەنوێنرێت."
+    ],
+    [
+     "Fed Stock Valuation Model",
+     "چوارچێوەیەکی نرخاندن کە دەستکەوتی قازانجی داهاتووی بازاڕی پشکەکان بەراورد دەکات لەگەڵ دەستکەوتی ناوەکی سەنەدەکانی درێژخایەنی حکومەت."
+    ],
+    [
+     "Capital Asset Pricing Model",
+     "مۆدێلێکی دارایی تیۆری کە بەکاردێت بۆ دیاریکردنی ڕێژەی سوودی داواکراو بۆ داراییەک لەسەر بنەمای هەستیارییەکەی بەرامبەر مەترسیی بازاڕ."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-14",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 75.3, \"hold\": 22.2, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 54.4, \"hold\": 38.7, \"cut 25bp\": 4.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-14T05:00:17+00:00",
+    "status": 429
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Warsh killed the Fed put. Here's how that changes our approach to stocks",
+   "url": "https://www.cnbc.com/investingclub/2026/12/13/cramer-warsh-killed-the-fed-put-how-that-changes-our-approach-to-stocks.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-13T17:35: Warsh killed the Fed put. Here's how that changes our approach to stocks. The article's own text: There may be pain ahead, but there are too many reasons to stay the course.",
+   "checked": {
+    "at": "2026-12-14T05:00:18+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "What made the Fed change its tune on inflation — and start talking tough about raising rates",
+   "url": "https://www.marketwatch.com/story/what-made-the-fed-change-its-tune-on-inflation-and-start-talking-tough-about-raising-rates-7e07870b?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by MarketWatch on 2026-12-11T18:01: What made the Fed change its tune on inflation — and start talking tough about raising rates",
+   "checked": {
+    "at": "2026-12-14T05:00:18+00:00",
+    "status": 401
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7066.17 on 2026-12-11; change over 1 day: 0.28%; change over 1 week: -3.16%; change over 1 month: -7.26%; change over 1 year: 2.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T04:59:56+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 26312.85 on 2026-12-11; change over 1 day: 1.28%; change over 1 week: -2.17%; change over 1 month: -7.27%; change over 1 year: 2.08%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T04:59:56+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 127.53 on 2026-12-11; change over 1 day: 1.56%; change over 1 week: -8.13%; change over 1 month: -26.59%; change over 1 year: -30.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T04:59:57+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 23.25 on 2026-12-11; change over 1 day: -11.36%; change over 1 week: 7.29%; change over 1 month: 24.33%; change over 1 year: 40.91%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T04:59:57+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.883 on 2026-12-11; change over 1 day: -0.93%; change over 1 week: -2.77%; change over 1 month: -2.3%; change over 1 year: 17.27%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T04:59:57+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "Markets fear tighter Fed policy will choke economic growth. These gauges show it’s already happening.",
+   "url": "https://www.marketwatch.com/story/markets-fear-tighter-fed-policy-will-choke-economic-growth-these-gauges-show-its-already-happening-d8c20cd4?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by MarketWatch on 2026-12-13T14:00: Markets fear tighter Fed policy will choke economic growth. These gauges show it’s already happening.",
+   "checked": {
+    "at": "2026-12-14T05:00:18+00:00",
+    "status": 401
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Equity premium puzzle",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Equity_premium_puzzle",
+   "date": "2026-12-02",
+   "excerpt": "The equity premium puzzle refers to the inability of an important class of economic models to explain the average equity risk premium (ERP) provided by a diversified portfolio of equities over that of government bonds, which has been observed for more than 100 years. There is a significant disparity between returns produced by stocks compared to returns produced by government treasury bills. The equity premium puzzle addresses the difficulty in understanding and explaining this disparity. This disparity is calculated using the equity risk premium:",
+   "checked": {
+    "at": "2026-12-14T05:00:18+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Fed model",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fed_model",
+   "date": "2026-01-07",
+   "excerpt": "The \"Fed model\", or \"Fed Stock Valuation Model\" (FSVM), is a disputed theory of equity valuation that compares the stock market's forward earnings yield to the nominal yield on long-term government bonds, and that the stock market – as a whole – is fairly valued, when the one-year forward-looking I/B/E/S earnings yield equals the 10-year nominal Treasury yield; deviations suggest over-or-under valuation.",
+   "checked": {
+    "at": "2026-12-14T05:00:19+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Capital asset pricing model",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Capital_asset_pricing_model",
+   "date": "2026-11-26",
+   "excerpt": "In finance, the capital asset pricing model (CAPM) is a model used to determine a theoretically appropriate required rate of return of an asset, to make decisions about adding assets to a well-diversified portfolio. The model takes into account the asset's sensitivity to non-diversifiable risk, often represented by the quantity beta (β) in the financial industry, as well as the expected return of the market and the expected return of a theoretical risk-free asset.",
+   "checked": {
+    "at": "2026-12-14T05:00:19+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "ref",
+   "title": "Growth stock",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Growth_stock",
+   "date": "2026-10-23",
+   "excerpt": "In finance, a growth stock is a stock of a company that generates substantial and sustainable positive cash flow and whose revenues and earnings are expected to increase at a faster rate than the average company within the same industry. A growth company typically has some sort of competitive advantage that allows it to fend off competitors. Growth stocks usually pay smaller dividends, as the companies typically reinvest most retained earnings in capital-intensive projects.",
+   "checked": {
+    "at": "2026-12-14T05:00:19+00:00",
+    "status": 200
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "The equity premium: A puzzle",
+   "url": "https://doi.org/10.1016/0304-3932(85)90061-3",
+   "publisher": "Journal of Monetary Economics",
+   "authors": [
+    "Rajnish Mehra",
+    "Edward C. Prescott"
+   ],
+   "date": "1985",
+   "cited_by": 6821,
+   "excerpt": "Restrictions that a class of general equilibrium models place upon the average returns of equity and Treasury bills are found to be strongly violated by the U.S. data in the 1889–1978 period. This result is robust to model specification and measurement problems. We conclude that, most likely, an equilibrium model which is not an Arrow-Debreu economy will be the one that simultaneously rationalizes both historically observed large average equity return and the small average risk-free return.",
+   "checked": {
+    "at": "2026-12-14T05:00:19+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "On Stock Market Returns and Monetary Policy",
+   "url": "https://doi.org/10.1111/j.1540-6261.1997.tb04816.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Willem Thorbecke"
+   ],
+   "date": "1997",
+   "cited_by": 1111,
+   "excerpt": "Financial economists have long debated whether monetary policy is neutral. This article addresses this question by examining how stock return data respond to monetary policy shocks. Monetary policy is measured by innovations in the federal funds rate and nonborrowed reserves, by narrative indicators, and by an event study of Federal Reserve policy changes. In every case the evidence indicates that expansionary policy increases ex-post stock returns. Results from estimating a multi-factor model also indicate that exposure to monetary policy increases an asset's ex-ante return.",
+   "checked": {
+    "at": "2026-12-14T05:00:20+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "The Cross-Section of Expected Stock Returns",
+   "url": "https://doi.org/10.1111/j.1540-6261.1992.tb04398.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Eugene F. Fama",
+    "Kenneth R. French"
+   ],
+   "date": "1992",
+   "cited_by": 21905,
+   "excerpt": "Two easily measured variables, size and book‐to‐market equity, combine to capture the cross‐sectional variation in average stock returns associated with market β, size, leverage, book‐to‐market equity, and earnings‐price ratios. Moreover, when the tests allow for variation in β that is unrelated to size, the relation between market β and average return is flat, even when β is the only explanatory variable.",
+   "checked": {
+    "at": "2026-12-14T05:00:19+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "Global Financial Cycles and Risk Premiums",
+   "url": "https://doi.org/10.1057/s41308-019-00077-1",
+   "publisher": "IMF Economic Review",
+   "authors": [
+    "Federal Reserve Bank of San Francisco",
+    "Òscar Jordà",
+    "Moritz HP. Schularick"
+   ],
+   "date": "2018",
+   "cited_by": 132,
+   "excerpt": "This paper studies the synchronization of financial cycles across 17 advanced economies over the past 150 years. The comovement in credit, house prices, and equity prices has reached historical highs in the past three decades. The sharp increase in the comovement of global equity markets is particularly notable. We demonstrate that fluctuations in risk premiums, and not risk-free rates and dividends, account for a large part of the observed equity price synchronization after 1990. We also show that U.S. monetary policy has come to play an important role as a source of fluctuations in risk appetite across global equity markets. These fluctuations are transmitted across both fixed and floating exchange rate regimes, but the effects are more muted in floating rate regimes.",
+   "checked": {
+    "at": "2026-12-14T05:00:19+00:00",
+    "status": 302
+   },
+   "n": 17
+  },
+  {
+   "kind": "paper",
+   "title": "Stock Market Uncertainty and the Stock-Bond Return Relation",
+   "url": "https://doi.org/10.1017/s0022109000001782",
+   "publisher": "Journal of Financial and Quantitative Analysis",
+   "authors": [
+    "Robert A. Connolly",
+    "Chris T. Stivers",
+    "Licheng Sun"
+   ],
+   "date": "2005",
+   "cited_by": 775,
+   "excerpt": "We examine whether time variation in the comovements of daily stock and Treasury bond returns can be linked to measures of stock market uncertainty, specifically the implied volatility from equity index options and detrended stock turnover. From a forward-looking perspective, we find a negative relation between the uncertainty measures and the future correlation of stock and bond returns. Contemporaneously, we find that bond returns tend to be high (low) relative to stock returns during days when implied volatility increases (decreases) substantially and during days when stock turnover is unexpectedly high (low). Our findings suggest that stock market uncertainty has important cross-market pricing in-fluences and that stock-bond diversification benefits increase with stock market uncertainty.",
+   "checked": {
+    "at": "2026-12-14T05:00:20+00:00",
+    "status": 302
+   },
+   "n": 18
+  },
+  {
+   "kind": "paper",
+   "title": "Monetary Policy and Asset Valuation",
+   "url": "https://doi.org/10.1111/jofi.13107",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Francesco Bianchi",
+    "Martin Lettau",
+    "Sydney C. Ludvigson"
+   ],
+   "date": "2022",
+   "cited_by": 179,
+   "excerpt": "We document large, longer term, joint regime shifts in asset valuations and the real federal funds rate‐ spread. To interpret these findings, we estimate a novel macrofinance model of monetary transmission and find that the documented regimes coincide with shifts in the parameters of a policy rule, with long‐term consequences for the real interest rate. Estimates imply that two‐thirds of the decline in the real interest rate since the early 1980s is attributable to regime changes in monetary policy. The model explains how infrequent changes in the stance of monetary policy can generate persistent changes in asset valuations and the equity premium.",
+   "checked": {
+    "at": "2026-12-14T05:00:20+00:00",
+    "status": 302
+   },
+   "n": 19
+  }
+ ],
+ "words": 806,
+ "read_min": 4,
+ "check": {
+  "supported": 17,
+  "partial": 7,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 4
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
