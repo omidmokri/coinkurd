@@ -423,6 +423,8 @@
       { label: T('scriptShort'), icon: 'code', act: press('pm-code') }, { label: T('alert'), icon: 'bell', act: press('pm-alert') }, { sep: 1 },
       { label: T('xt_deriv'), icon: 'vrp', act: deriv }, { label: T('xt_heat'), icon: 'grid', act: heat }, { label: T('xt_ratio'), icon: 'scale', act: ratioDialog }, { label: T('xt_season'), icon: 'cal', act: season },
       /* owner 2026-12-13: the timeframe matrix and the risk centre live in Tools */
-      { sep: 1 }, { label: T('mtfTitle'), icon: 'grid', act: function () { if (P.mtf) P.mtf(); } }, { label: T('rcTitle'), icon: 'scale', act: function () { if (P.riskCentre) P.riskCentre(); } }]);
+      { sep: 1 }, { label: T('mtfTitle'), icon: 'grid', act: function () { if (P.mtf) P.mtf(); } }, { label: T('rcTitle'), icon: 'scale', act: function () { if (P.riskCentre) P.riskCentre(); } },
+      /* owner 2026-12-14: the keyboard shortcuts, each one changeable (keys.js) */
+      { sep: 1 }, { label: T('kbMenu'), icon: 'gear', act: function () { if (P.keysDialog) P.keysDialog(); } }]);
   };
 })();

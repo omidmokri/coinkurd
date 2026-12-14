@@ -466,10 +466,11 @@
     var raw = lsRaw('ek_pro');
     if (raw && raw !== stLast && !saveT) {
       stLast = raw; var ns = null; try { ns = sane(JSON.parse(raw)); } catch (e) { }
-      if (ns && JSON.stringify(ns) !== JSON.stringify(st) && grid) { st = ns; buildGrid(); }
+      if (ns && JSON.stringify(ns) !== JSON.stringify(st) && grid) { st = ns; buildGrid(); cfgReset(); }
     }
   }
   function save() {
+    trackCfg();
     saved = false; paintSaved();
     clearTimeout(saveT); saveT = setTimeout(writeNow, 350);
   }
@@ -1932,8 +1933,81 @@
     save(); emit('draws', sym); paintUndo();
   }
   function mutate(sym, f) { undo.push(drawSnap(sym)); redo = []; f(DRAW[sym] = DRAW[sym] || []); afterDraw(sym); }
-  function doUndo() { var s = undo.pop(); if (!s) return; redo.push(drawSnap(s.sym)); DRAW[s.sym] = s.list; afterDraw(s.sym); }
-  function doRedo() { var s = redo.pop(); if (!s) return; undo.push(drawSnap(s.sym)); DRAW[s.sym] = s.list; afterDraw(s.sym); }
+  function doUndo() { var s = undo.pop(); if (!s) return; if (s.cfg != null) { redo.push({ cfg: cfgCur() }); restoreCfg(s.cfg); paintUndo(); return; } redo.push(drawSnap(s.sym)); DRAW[s.sym] = s.list; afterDraw(s.sym); }
+  function doRedo() { var s = redo.pop(); if (!s) return; if (s.cfg != null) { undo.push({ cfg: cfgCur() }); restoreCfg(s.cfg); paintUndo(); return; } undo.push(drawSnap(s.sym)); DRAW[s.sym] = s.list; afterDraw(s.sym); }
+  /* owner 2026-12-14: undo and redo cover the whole chart, as in TradingView, not only drawings: the symbol, the timeframe,
+     the chart type, indicators added, removed, hidden or changed, the layout, sync and the look. save() runs after each such
+     change and compares the chart with the copy taken before it; the saves of one action (within 0.7 s) are one step.
+     The price-scale zoom is not part of it. */
+  var cfgPrev = null, cfgBusy = 0, cfgAt = 0;
+  function cfgCur() {
+    return JSON.stringify({ layout: st.layout, sync: st.sync, look: st.look, tz: st.tz, cal: st.cal,
+      charts: st.charts.map(function (c) { var o = {}; Object.keys(c).forEach(function (k) { if (k !== 'scale') o[k] = c[k]; }); return o; }) });
+  }
+  function cfgReset() { try { if (grid) cfgPrev = cfgCur(); } catch (e) { } }
+  function trackCfg() {
+    if (!undo || !grid || cfgBusy) return;
+    var j; try { j = cfgCur(); } catch (e) { return; }
+    if (cfgPrev == null) { cfgPrev = j; return; }
+    if (j === cfgPrev) return;
+    var now = Date.now(), top = undo[undo.length - 1];
+    if (!(top && top.cfg != null && top.burst && now - cfgAt < 700)) { undo.push({ cfg: cfgPrev, burst: 1 }); if (undo.length > 80) undo.shift(); }
+    cfgAt = now; cfgPrev = j; redo = []; paintUndo();
+  }
+  function restoreCfg(j) {
+    var o; try { o = JSON.parse(j); } catch (e) { return; }
+    if (!o || !Array.isArray(o.charts) || !o.charts.length) return;
+    cfgBusy++;
+    try {
+      var rest = function (c) { var r = {}; Object.keys(c || {}).forEach(function (k) { if (['sym', 'tf', 'type', 'inds', 'scale'].indexOf(k) < 0) r[k] = c[k]; }); return JSON.stringify(r); };
+      var noU = function (a) { return JSON.stringify((a || []).map(function (x) { var y = Object.assign({}, x); delete y.u; return y; })); };
+      var easy = o.layout === st.layout && o.charts.length === st.charts.length && cells.length === Math.min(o.charts.length, LAYOUTS[o.layout] || 1) &&
+        JSON.stringify([o.sync, o.look, o.tz, o.cal]) === JSON.stringify([st.sync, st.look, st.tz, st.cal]) &&
+        o.charts.every(function (n, i) { return rest(n) === rest(st.charts[i]); });
+      if (easy) {
+        /* the copy holds every chart already, so no chart copies another while it is put back */
+        var sy = st.sync; st.sync = Object.assign({}, sy, { sym: false, tf: false, ind: false });
+        try {
+          cells.forEach(function (c, i) {
+            var n = o.charts[i]; if (!n) return;
+            if (n.sym !== c.cfg.sym) c.setSym(n.sym);
+            if (n.tf !== c.cfg.tf) c.setTF(n.tf);
+            if (n.type !== c.cfg.type) c.setType(n.type);
+            if (noU(n.inds) !== noU(c.cfg.inds)) { c.cfg.inds = n.inds || []; c.indsChanged(); }
+          });
+          for (var i = cells.length; i < o.charts.length; i++) st.charts[i] = Object.assign(o.charts[i], { scale: st.charts[i].scale });
+        } finally { st.sync = sy; }
+      } else {
+        st.layout = o.layout; st.sync = o.sync; st.look = o.look; if (o.tz) st.tz = o.tz; if (o.cal) st.cal = o.cal;
+        st.charts = o.charts.map(function (n, i) { n.scale = (st.charts[i] && st.charts[i].scale) || { mode: 0, auto: 1 }; return n; });
+        buildGrid(); applyLook(true);
+      }
+      paintTop(); save();
+    } finally { cfgBusy--; }
+    cfgPrev = cfgCur();
+  }
+  /* what a keyboard shortcut does (keys.js holds which keys; the visitor can change them under Tools) */
+  function runKey(k, a) {
+    switch (k) {
+      case 'undo': doUndo(); break;
+      case 'redo': doRedo(); break;
+      case 'save': writeNow(); toast(T('kbSaved')); break;
+      case 'palette': if (!openModal) palette(); break;
+      case 'symbol': if (!openModal) symbolSearch(''); break;
+      case 'inds': if (!openModal) indDialog(); break;
+      case 'alert': if (P.alertDialog) P.alertDialog(a); else { var ab = $('#pm-alert'); if (ab) ab.click(); } break;
+      case 'shot': pngShot(); break;
+      case 'full': fullscreen(); break;
+      case 'live': cells.forEach(function (c) { try { if (c.chart) c.chart.timeScale().scrollToRealTime(); } catch (er) { } }); break;
+      case 'trend': case 'hline': case 'vline': case 'fib': case 'rect': setTool(k); break;
+      case 'del': if (!a.drawer.sel) return false; removeDrawing(a, a.drawer.sel); break;
+      case 'hideDraw': toolOpt('hide'); break;
+      case 'hideInds': toolOpt('hideinds'); break;
+      case 'keys': if (P.keysDialog) P.keysDialog(); break;
+      default: return false;
+    }
+    return true;
+  }
   function paintUndo() { var u = $('#pm-undo'), r = $('#pm-redo'); if (u) u.disabled = !undo.length; if (r) r.disabled = !redo.length; }
   /* TradingView's table: a grid of cells, rows and columns added or taken away here */
   function editTable(dd) {
@@ -4484,18 +4558,25 @@
     if (!root || e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
     var a = active(); if (!a) return;
     if (e.key === 'Escape') { if (openModal) closeModal(); else if (openMenu) closeMenu(); else if (openFly) closeFly(); else if (a.drawer.busy()) a.drawer.cancel(); else if (openFly) closeFly(); else if (curTool || eraserOn) setTool(null); else a.drawer.select(null); return; }
-    if ((e.key === 'Delete' || e.key === 'Backspace') && a.drawer.sel) { e.preventDefault(); removeDrawing(a, a.drawer.sel); return; }
+    if (P.keys && P.keys.rec) return;                                 /* the shortcuts page is waiting for a new key */
+    if (!P.keys && (e.key === 'Delete' || e.key === 'Backspace') && a.drawer.sel) { e.preventDefault(); removeDrawing(a, a.drawer.sel); return; }
     /* Alt+Shift+← (Option+Shift+← on a Mac): back to the live candle, as in TradingView, on every chart of the layout */
-    if (e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && (e.key === 'ArrowLeft' || e.code === 'ArrowLeft') && !openModal) {
+    if (!P.keys && e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && (e.key === 'ArrowLeft' || e.code === 'ArrowLeft') && !openModal) {
       e.preventDefault(); cells.forEach(function (c) { try { if (c.chart) c.chart.timeScale().scrollToRealTime(); } catch (er) { } }); return;
     }
     if (/^Arrow(Left|Right|Up|Down)$/.test(e.key) && a.drawer.sel && !e.ctrlKey && !e.metaKey && !e.altKey && !openModal && a.drawer.nudge && a.drawer.nudge(e.key, e.shiftKey)) { e.preventDefault(); return; }
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) doRedo(); else doUndo(); return; }
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); doRedo(); return; }
-    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!openModal) palette(); return; }
-    if (e.altKey && !e.ctrlKey) { var map = { t: 'trend', h: 'hline', v: 'vline', f: 'fib', r: 'rect' }, k = map[e.key.toLowerCase()]; if (k) { e.preventDefault(); setTool(k); return; } }
+    var kact = P.keys ? P.keys.match(e) : null;
+    if (kact) { if ((!openModal || kact === 'undo' || kact === 'redo') && runKey(kact, a)) { e.preventDefault(); return; } }
+    else if (!P.keys) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) doRedo(); else doUndo(); return; }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); doRedo(); return; }
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!openModal) palette(); return; }
+      if (e.altKey && !e.ctrlKey) { var map = { t: 'trend', h: 'hline', v: 'vline', f: 'fib', r: 'rect' }, k = map[e.key.toLowerCase()]; if (k) { e.preventDefault(); setTool(k); return; } }
+    }
     if (P.replayKey && P.replayKey(a, e)) return;
-    if (!e.ctrlKey && !e.metaKey && !e.altKey && /^[a-zA-Z]$/.test(e.key) && !openModal) { e.preventDefault(); symbolSearch(e.key.toUpperCase()); }
+    /* a bare letter starts a symbol search; the key's place counts, so it also works with the Persian or Kurdish keyboard on */
+    var lt = /^Key([A-Z])$/.exec(e.code || ''), ch = lt ? lt[1] : /^[a-zA-Z]$/.test(e.key) ? e.key.toUpperCase() : '';
+    if (!e.ctrlKey && !e.metaKey && !e.altKey && ch && !openModal) { e.preventDefault(); symbolSearch(ch); }
   });
 
   /* ---- the SEO text under the workspace follows the language too */
@@ -4510,7 +4591,8 @@
     goDate: goDate, tzOffset: tzOffset, indName: indName, tfLabel: tfLabel, download: download, SYM_RE: SYM_RE, debounce: debounce, symbolSearch: function (q, cb) { symbolSearch(q, cb); },
     indDialog: function (m) { indDialog(m); }, applyScript: function (id) { return applyScript(id); }, dropScript: function (id) { dropScript(id); }, floatBox: function (m) { floatBox(m); }, indSettings: function (c, x) { indSettings(c, x); }, chartSettings: function (t) { chartSettings(t); }, look: function () { return st.look; },
 
-    langDialog: function () { langDialog(); }, curDialog: function () { curDialog(); }, curLabel: function (c) { return curLabel(c); }
+    langDialog: function () { langDialog(); }, curDialog: function () { curDialog(); }, curLabel: function (c) { return curLabel(c); },
+    undo: function () { doUndo(); }, redo: function () { doRedo(); }
   };
 
   function boot() {
@@ -4529,8 +4611,8 @@
          L.has(symbol) alone sent every toman chart back to BTC on each visit */
       var has = function (s) { return P.hasLogo ? P.hasLogo(s) : L.has(s); };
       var moved = 0;
-      cells.forEach(function (c) { if (!has(c.cfg.sym)) { c.setSym('BTC'); moved++; } });
-      if (moved) { paintTop(); save(); emit('draws'); }
+      cfgBusy++; try { cells.forEach(function (c) { if (!has(c.cfg.sym)) { c.setSym('BTC'); moved++; } }); } finally { cfgBusy--; }
+      if (moved) { paintTop(); cfgReset(); save(); emit('draws'); }
       if (moved) toast(T('noLogo'));
     });
     idbGet().then(function (k) {                       /* the copy in IndexedDB is newer (localStorage was full or cleared): use it */
@@ -4543,9 +4625,9 @@
         k.draw[s].map(cleanDraw).filter(Boolean).forEach(function (x) { if (!have[x.id]) L.push(x); });
         if (L.length) DRAW[s] = L;
       });
-      buildGrid(); paintTop(); emit('draws'); save();
+      buildGrid(); paintTop(); emit('draws'); cfgReset(); save();
     });
-    setInterval(clockTick, 1000); clockTick();
+    setInterval(clockTick, 1000); clockTick(); cfgReset();
     emit('ready');
     var ld = $('.pm-loading'); if (ld) ld.remove();
   }

@@ -878,7 +878,7 @@
   function drawHelp(box) {
     box.innerHTML = '<div class="pm-ph"><b>' + esc(T('helpTab')) + '</b></div><div class="pm-help">' +
       '<h4 class="pm-h4">' + esc(T('hgTitle')) + '</h4>' + HELP.map(function (k) { return '<details class="pm-hi"><summary>' + esc(T('ht_' + k)) + '</summary><p>' + esc(T('h_' + k)) + '</p></details>'; }).join('') +
-      '<h4 class="pm-h4">' + esc(T('shTitle')) + '</h4><table class="pm-tbl pm-keys">' + KEYS.map(function (k) { return '<tr><td><kbd dir="ltr">' + esc(k[0]) + '</kbd></td><td>' + esc(T(k[1])) + '</td></tr>'; }).join('') + '</table>' +
+      '<h4 class="pm-h4">' + esc(T('shTitle')) + '</h4><table class="pm-tbl pm-keys">' + (P.keys ? P.keys.help().concat(KEYS.slice(5)) : KEYS).map(function (k) { return '<tr><td><kbd dir="ltr">' + esc(k[0]) + '</kbd></td><td>' + esc(T(k[1])) + '</td></tr>'; }).join('') + '</table>' +
       '<h4 class="pm-h4">' + esc(T('supTitle')) + '</h4><div class="pm-sup">' +
       '<button type="button" class="pm-btn wide" data-a="ai">💬 ' + esc(T('supAi')) + '</button>' +
       '<a class="pm-btn wide" href="https://t.me/Coin_Kurd_Group" target="_blank" rel="noopener">👥 ' + esc(T('supGroup')) + '</a>' +

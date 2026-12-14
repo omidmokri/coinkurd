@@ -1083,11 +1083,17 @@
     if (n !== 'pointerdown') { if (this._eat) stop(e); return; }
     if (e.button != null && e.button !== 0) return;
     var q = this.local(e); this._eat = false;
-    if (!this.inPane(q)) return;
+    /* every pane of a chart has its own drawer on the same element. A drawing under way takes the next click wherever it
+       lands, as in TradingView (a trend line started in the price pane ends on a click over the volume pane), and no other
+       pane starts a second line with that click */
+    if (e.__ekd) return;
+    var R = this.root || this;
+    if (this.tool && !this.cur && R.busy()) return;
+    if (!this.inPane(q) && !(this.tool && this.cur)) return;
     if (this.tool) {
       var pt = this.toData(q.x, q.y); if (!pt) return;
       var spt = this.cur && this.cur.pts.length >= 2 ? this.shift(e, q, this.cur.pts[this.cur.pts.length - 2]) : null; if (spt) pt = spt;
-      this._eat = true; stop(e); this.lockChart(true);
+      this._eat = true; stop(e); this.lockChart(true); e.__ekd = 1;
       var k = this.tool, need = TOOLS[k].n;
       if (need === -1) { this.cur = { id: uid(), k: k, pts: [pt], s: this.style(k) }; this._brush = true; this.req(); return; }
       if (need === -2 && this.cur) {                                       /* click on the last point again (or a double click) ends it */
