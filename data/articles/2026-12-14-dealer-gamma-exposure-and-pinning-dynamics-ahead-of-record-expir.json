@@ -1,0 +1,814 @@
+{
+ "slug": "2026-12-14-dealer-gamma-exposure-and-pinning-dynamics-ahead-of-record-expir",
+ "date": "2026-12-14",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-14T12:45:01+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX",
+  "VIX",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 7066.17,
+   "chg_1d": 0.28,
+   "chg_1w": -3.16,
+   "chg_1m": -7.26,
+   "chg_1y": 2.61,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 26312.85,
+   "chg_1d": 1.28,
+   "chg_1w": -2.17,
+   "chg_1m": -7.27,
+   "chg_1y": 2.08,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 105.51,
+   "chg_1d": -0.15,
+   "chg_1w": 0.58,
+   "chg_1m": 2.53,
+   "chg_1y": 6.8,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 23.25,
+   "chg_1d": -11.36,
+   "chg_1w": 7.29,
+   "chg_1m": 24.33,
+   "chg_1y": 40.91,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5,
+     6
+    ],
+    [
+     7,
+     8,
+     9,
+     10
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     12
+    ],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     14
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ]
+   ],
+   [
+    [
+     17
+    ],
+    [],
+    [
+     17
+    ]
+   ],
+   [
+    [
+     7,
+     10
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    []
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    10,
+    18
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "mistakes": [
+   [
+    18,
+    14
+   ],
+   [
+    15
+   ],
+   [
+    1,
+    11
+   ]
+  ],
+  "terms": [
+   [
+    12
+   ],
+   [
+    11
+   ],
+   [
+    13
+   ],
+   [
+    18
+   ],
+   [
+    17
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Dealer Gamma Exposure and Pinning Dynamics Ahead of Record Expirations",
+   "dek": "Learn how dealer dynamic hedging influences market volatility during major options expirations and how to measure risk exposures across equity benchmarks.",
+   "sections": [
+    {
+     "h": "Context: The Record Options Expiration in an Elevated Volatility Regime",
+     "t": [
+      "Financial markets face a pivotal structural juncture as large institutional funds reduce their exposure to United States equities ahead of a record 7.7 trillion dollar options expiration event. This vast quarterly expiration coincides with a broader repricing of market risk, driven by severe days of equity liquidation and heightened price swings that have focused attention on mass hedge fund portfolio adjustments as a primary swing factor.",
+      "This institutional repositioning unfolds against shifting monetary policy expectations. Reporting indicates that the Federal Reserve has shifted its perspective on inflation and adopted strict communication regarding potential interest rate increases, which has fueled investor concerns that tighter monetary policy could restrict economic expansion. Market analysis highlighted that comments associated with Kevin Warsh signaled an erosion of the traditional central bank safety net, forcing adjustments in equity positioning even as commentators noted reasons to maintain long-term investments. Meanwhile, strategists at Morgan Stanley suggested that peak policy hawkishness might offer a favorable opportunity for equity investors.",
+      "Quantitative market indicators reflect this heightened tension across asset classes. On 2026-12-11, the Cboe Volatility Index closed at 23.25, demonstrating sustained demand for portfolio protection. On the same date, the S&P 500 closed at 7066.17, the Nasdaq 100 settled at 26312.85, and the US dollar index stood at 105.51. When an options expiration of unprecedented scale arrives in an environment of elevated baseline volatility, the mechanical hedging activities of options dealers become a dominant determinant of intraday index behavior."
+     ]
+    },
+    {
+     "h": "The Mechanics of Dealer Gamma Exposure and Delta Hedging",
+     "t": [
+      "To understand the transmission mechanism between derivatives positioning and cash equity prices, market participants must examine the role of liquidity providers. A market maker provides liquidity by regularly quoting bid and ask prices, profiting from the spread between them while continuously managing inventory and price risk to prevent directional losses.",
+      "When institutional clients buy or sell options contracts, market makers absorb the opposite side of the transaction. To eliminate unwanted directional risk, dealers construct delta-neutral portfolios, where positive and negative delta components offset each other so that the aggregate portfolio value remains insensitive to small price fluctuations in the underlying asset.",
+      "In mathematical finance, sensitivities of derivative prices to underlying parameters are known as the Greeks, which constitute core risk measures used in finance.",
+      "Because market makers operate under continuous risk management mandates, changes in the underlying index alter their net portfolio delta, forcing them to execute dynamic hedges in the underlying cash or futures market. When dealers are net long gamma, an increase in underlying asset prices increases their long delta exposure, requiring them to sell shares to regain neutrality; conversely, a price drop requires them to buy shares. This rebalancing acts as an automatic shock absorber that dampens market volatility.",
+      "Conversely, when dealers are net short gamma, their position delta moves in the same direction as the market. As the underlying index falls, dealers become increasingly short delta and are compelled to sell underlying assets into a falling market to maintain delta neutrality. If the index rises, they must buy shares into a rising market. In this state, dynamic hedging does not stabilize prices; it amplifies market momentum and expands intraday volatility ranges.",
+      "Dealer inventory status transforms market liquidity. When dealers operate in negative gamma territory, passive bid-ask liquidity evaporates because the market maker is competing with directional participants to liquidate delta exposure in the direction of the prevailing trend."
+     ]
+    },
+    {
+     "h": "What the Research Says: Volatility Suppression Versus Negative Gamma Amplification",
+     "t": [
+      "Academic research confirms that derivatives pricing and volatility metrics contain robust predictive information regarding underlying asset performance. In a 2014 study published in The Journal of Finance, researchers documented that stocks experiencing substantial increases in call implied volatilities relative to put implied volatilities over the prior month exhibit significantly higher future returns. Sorting stocks into deciles based on past call implied volatilities generated average monthly return spreads of approximately 1%, with these return differences persisting for up to six months.",
+      "Beyond directional options demand, the stability of volatility itself plays a direct role in equity valuation. A 2018 study published in the Journal of Financial and Quantitative Analysis demonstrated that equities exhibiting high uncertainty regarding risk—quantified by the volatility of expected volatility, or vol-of-vol—substantially underperform equities with low risk uncertainty by 8% per year. This finding illustrates that when the volatility regime becomes erratic, risk premia expand and asset prices face persistent downward pressure.",
+      "In a 2003 study published in The Journal of Economic Perspectives, researchers identified that fast and furious contagion episodes are characterized by three elements: they follow a large surge in capital flows, come as a surprise, and involve a leveraged common creditor."
+     ]
+    },
+    {
+     "h": "Identifying Gamma Flip Levels and Expiration Pinning Strikes",
+     "t": [
+      "Open interest refers to the total number of outstanding derivative contracts that have not been settled.",
+      "The critical analytical parameter is the gamma flip level, which defines the underlying price threshold where aggregate dealer positioning shifts from positive gamma to negative gamma. When the underlying index trades comfortably above this level, dealers are long gamma, meaning pullbacks meet consistent dealer buying and rallies encounter dealer selling. When the index crosses below this boundary, the market enters the negative gamma zone, where dealer hedging flows transition from mean-reverting to trend-accelerating.",
+      "Open interest refers to the total number of outstanding derivative contracts that have not been settled."
+     ]
+    },
+    {
+     "h": "Worked Example: Calculating GEX Risk Limits for SPX and NDX This Week",
+     "t": [
+      "To translate volatility indicators and index levels into structured position sizing, a trader establishes volatility-adjusted risk boundaries. On 2026-12-11, the S&P 500 closed at 7066.17 and the Cboe Volatility Index closed at 23.25. The trader uses these figures to determine index volatility bands and portfolio position sizing.",
+      "On 2026-12-11, the Volatility index (VIX) closed at 23.25.",
+      "On 2026-12-11, the S&P 500 closed at 7066.17.",
+      "On 2026-12-11, the Nasdaq 100 settled at 26312.85.",
+      "When underlying indices trade below estimated dealer gamma flip levels, realized price movements routinely exceed theoretical implied bands, which can cause adverse execution slippage during rapid hedging cascades."
+     ]
+    },
+    {
+     "h": "Execution Checklist and Common Pitfalls When Trading Around Major OPEX",
+     "t": [
+      "Large investment funds are backing away from U.S. stocks just ahead of a record $7.7 trillion options event, while heavy days of stock selling and high market volatility have focused attention on mass hedge fund moves as a swing factor.",
+      "Attempting to buy price declines when an index is trading beneath the gamma flip level represents a severe operational hazard. Under negative gamma, market makers are forced sellers rather than liquidity providers, causing traditional technical support zones to break without warning."
+     ]
+    }
+   ],
+   "checklist": [
+    "Verify whether index spot prices are trading above or below the aggregate dealer gamma flip threshold.",
+    "Calculate daily expected index point moves using the Cboe Volatility Index close of 23.25 to set volatility-scaled stop-loss distances.",
+    "Track institutional participation signals and capital flows to monitor whether major investment funds are reducing equity holdings."
+   ],
+   "mistakes": [
+    "Neglecting implied volatility changes across strike deciles, ignoring findings from academic research demonstrating that implied volatility dynamics predict cross-sectional performance.",
+    "Disregarding volatility of volatility risk, failing to account for research showing that elevated vol-of-vol leads to systematic equity underperformance.",
+    "Maintaining standard trade sizing ahead of a record $7.7 trillion options event when big funds back away from U.S. stocks."
+   ],
+   "terms": [
+    [
+     "Greeks",
+     "The quantitative risk measures representing the sensitivity of derivative prices to changes in underlying parameters such as asset price or volatility."
+    ],
+    [
+     "Market Maker",
+     "A financial firm or individual that supplies liquidity by continuously quoting bid and ask prices while managing inventory and price risk."
+    ],
+    [
+     "Delta Neutral",
+     "A portfolio condition in which positive and negative delta components offset, leaving the aggregate value unchanged under small price movements in the underlying security."
+    ],
+    [
+     "Implied Volatility",
+     "The estimated future volatility of an underlying instrument derived by inputting current market option prices into a theoretical pricing model."
+    ],
+    [
+     "Open Interest",
+     "The aggregate number of outstanding derivative contracts that remain open and have not yet been settled or exercised."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "مواجهه گامای معامله‌گران بازار (دیلرها) و دینامیک‌های پینینگ در آستانه سررسیدهای رکوردشکن",
+   "dek": "بیاموزید چگونه پوشش ریسک دینامیک (dynamic hedging) توسط دیلرها بر نوسانات بازار در طول سررسیدهای بزرگ اختیار معامله تأثیر می‌گذارد و چگونه میزان مواجهه با ریسک را در شاخص‌های مرجع سهام اندازه‌گیری کنید.",
+   "sections": [
+    {
+     "h": "زمینه‌سازی: سررسید رکوردشکن اختیارات معامله در رژیم نوسانات بالا",
+     "t": [
+      "بازارهای مالی در آستانه یک رویداد سررسید اختیار معامله رکوردشکن 7.7 تریلیون دلاری، هم‌زمان با کاهش مواجهه صندوق‌های بزرگ نهادی با سهام ایالات متحده، با یک نقطه عطف ساختاری کلیدی مواجه هستند. این سررسید سه‌ماهه عظیم با بازقیمت‌گذاری گسترده‌تر ریسک بازار هم‌زمان شده است که ناشی از روزهای شدید نقدسازی سهام و نوسانات قیمتی بالایی است که توجهات را به تعدیل‌های پرتفوی صندوق‌های پوشش ریسک به‌عنوان عامل اصلی نوسان جلب کرده است.",
+      "این بازآرایی موقعیت نهادی در پس‌زمینه تغییر انتظارات سیاست پولی رخ می‌دهد. گزارش‌ها نشان می‌دهد که Federal Reserve دیدگاه خود را در مورد تورم تغییر داده و ارتباطات سخت‌گیرانه‌ای را در مورد افزایش احتمالی نرخ بهره اتخاذ کرده است، امر که نگرانی‌های سرمایه‌گذاران را در مورد امکان محدود شدن رشد اقتصادی توسط سیاست‌های انقباضی پولی تشدید کرده است. تحلیل بازار نشان داد که اظهارات مرتبط با Kevin Warsh نشان‌دهنده از بین رفتن تور ایمنی سنتی بانک مرکزی است و موقعیت‌گیری در سهام را مجبور به تعدیل می‌کند، حتی در حالی که مفسران دلایلی را برای حفظ سرمایه‌گذاری‌های بلندمدت مطرح کردند. در همین حال، استراتژیست‌های Morgan Stanley پیشنهاد کردند که اوج هاوکیش (انقباضی) بودن سیاست‌ها ممکن است فرصت مناسبی را برای سرمایه‌گذاران سهام فراهم کند.",
+      "نشانگرهای کمی بازار انعکاس‌دهنده این تنش بالا در میان طبقات مختلف دارایی هستند. در تاریخ 2026-12-11، شاخص Cboe Volatility Index در سطح 23.25 بسته شد که نشان‌دهنده تقاضای مداوم برای پوشش ریسک پرتفوی است. در همان تاریخ، شاخص S&P 500 در 7066.17، شاخص Nasdaq 100 در 26312.85 و شاخص دلار آمریکا در 105.51 بسته شدند. هنگامی که یک سررسید اختیار معامله با ابعادی بی‌سابقه در محیطی با نوسانات پایه بالا فرامی‌رسد، فعالیت‌های پوشش ریسک مکانیکی دیلرهای اختیار معامله به تعیین‌کننده اصلی رفتار درون‌روزی شاخص تبدیل می‌شود."
+     ]
+    },
+    {
+     "h": "مکانیسم‌های مواجهه گامای دیلر و پوشش ریسک دلتا",
+     "t": [
+      "برای درک مکانیسم انتقال بین موقعیت‌گیری ابزارهای مشتقه و قیمت‌های نقد سهام، فعالان بازار باید نقش تامین‌کنندگان نقدینگی را بررسی کنند. یک بازارگردان (market maker) با ارائه مداوم قیمت‌های پیشنهادی خرید (bid) و فروش (ask) نقدینگی را تأمین می‌کند و از اسپرد بین آن‌ها سود می‌برد، در حالی که برای جلوگیری از زیان‌های جهت‌دار، پیوسته موجودی و ریسک قیمت خود را مدیریت می‌کند.",
+      "هنگامی که مشتریان نهادی قراردادهای اختیار معامله را خریداری کرده یا می‌فروشند، بازارگردان‌ها سمت مقابل معاملاتی را جذب می‌کنند. برای حذف ریسک جهت‌دار ناخواسته، دیلرها پرتفوهای دلتا-خنثی (delta-neutral) می‌سازند، جایی که مؤلفه‌های دلتای مثبت و منفی یکدیگر را خنثی می‌کنند تا ارزش کل پرتفوی نسبت به نوسانات کوچک قیمت دارایی پایه حساس نباشد.",
+      "در مالیه محاسباتی، حساسیت‌های قیمت ابزارهای مشتقه نسبت به پارامترهای پایه تحت عنوان الگوی یونانی‌ها (Greeks) شناخته می‌شوند که معیارهای اصلی ریسک مورد استفاده در امور مالی را تشکیل می‌دهند.",
+      "از آنجا که بازارگردان‌ها تحت الزامات مدیریت ریسک پیوسته فعالیت می‌کنند، تغییرات در شاخص پایه، دلتای خالص پرتفوی آن‌ها را تغییر می‌دهد و آن‌ها را مجبور می‌کند تا پوشش‌های ریسک دینامیک را در بازار نقد یا آتی پایه اجرا کنند. هنگامی که دیلرها گامای خالص مثبت (long gamma) دارند، افزایش قیمت دارایی پایه باعث افزایش مواجهه دلتای مثبت آن‌ها می‌شود و آن‌ها را ملزم می‌کند برای بازگرداندن خنثی‌سازی، سهام بفروشند؛ برعکس، افت قیمت آن‌ها را ملزم به خرید سهام می‌کند. این بازتنظیم به‌عنوان یک کمک‌فنر اتوماتیک عمل می‌کند که نوسانات بازار را کاهش می‌دهد.",
+      "برعکس، هنگامی که دیلرها گامای خالص منفی (short gamma) دارند، دلتای موقعیت آن‌ها هم‌جهت با بازار حرکت می‌کند. با افت شاخص پایه، دیلرها بیش از پیش دچار دلتای منفی می‌شوند و مجبور می‌شوند برای حفظ خنثی‌سازی دلتا، دارایی‌های پایه را در یک بازار رو به پایین بفروشند. اگر شاخص رشد کند، آن‌ها باید در یک بازار رو به بالا سهام بخرند. در این حالت، پوشش ریسک دینامیک قیمت‌ها را تثبیت نمی‌کند؛ بلکه مومنتوم بازار را تقویت کرده و دامنه نوسانات درون‌روزی را گسترش می‌دهد.",
+      "وضعیت موجودی دیلر نقدینگی بازار را دگرگون می‌سازد. وقتی دیلرها در محدوده گامای منفی فعالیت می‌کنند، نقدینگی غیرفعال bid-ask تبخیر می‌شود، زیرا بازارگردان در حال رقابت با فعالان جهت‌دار برای نقد کردن مواجهه دلتا در جهت روند حاکم است."
+     ]
+    },
+    {
+     "h": "نتایج تحقیقات: سرکوب نوسانات در برابر تقویت گامای منفی",
+     "t": [
+      "تحقیقات دانشگاهی تأیید می‌کند که قیمت‌گذاری ابزارهای مشتقه و معیارهای نوسان حاوی اطلاعات پیش‌بینی‌کننده قوی در مورد عملکرد دارایی پایه هستند. در مطالعه‌ای در سال 2014 که در The Journal of Finance منتشر شد، پژوهشگران ثبت کردند سهامی که افزایش قابل توجهی را در نوسان ضمنی اختیار خرید (call) نسبت به نوسان ضمنی اختیار فروش (put) طی ماه قبل تجربه می‌کنند، بازدهی آینده به‌مراتب بالاتری را نشان می‌دهند. دسته‌بندی سهام به دهک‌ها بر اساس نوسانات ضمنی اختیار خرید گذشته، اسپرد بازدهی ماهانه متوسطی در حدود 1% ایجاد کرد و این تفاوت‌های بازدهی تا شش ماه پایدار بود.",
+      "فراتر از تقاضای جهت‌دار اختیارات معامله، پایداری خود نوسان نقش مستقیمی در ارزش‌گذاری سهام ایفا می‌کند. مطالعه‌ای در سال 2018 که در Journal of Financial and Quantitative Analysis منتشر شد نشان داد سهامی که عدم قطعیت بالایی را نسبت به ریسک نشان می‌دهند — که با نوسانِ نوسان متوقع (vol-of-vol) کمی‌سازی می‌شود — به میزان 8% در سال عملکرد ضعیف‌تری نسبت به سهام با عدم قطعیت ریسک پایین دارند. این یافته نشان می‌دهد هنگامی که رژیم نوسان غیرقابل‌پیش‌بینی می‌شود، صرف ریسک افزایش یافته و قیمت دارایی‌ها با فشار نزولی مداوم مواجه می‌شود.",
+      "در مطالعه‌ای در سال 2003 که در The Journal of Economic Perspectives منتشر شد، پژوهشگران دریافتند که دوره‌های سرایت سریع و شدید با سه عنصر مشخص می‌شوند: آن‌ها پس از جهش بزرگ در جریان‌های سرمایه رخ می‌دهند، به‌صورت غافلگیرکننده فرامی‌رسند و شامل یک اعتباردهنده مشترک اهرمی هستند."
+     ]
+    },
+    {
+     "h": "شناسایی سطوح Gamma Flip و قیمت‌های اعمال Pinning سررسید",
+     "t": [
+      "موقعیت‌های باز (Open interest) به تعداد کل قراردادهای مشتقه معوق گفته می‌شود که تسویه نشده‌اند.",
+      "پارامتر تحلیلی حیاتی، سطح gamma flip است که آستانه قیمتی دارایی پایه را تعریف می‌کند، جایی که موقعیت‌گیری کل دیلرها از گامای مثبت به گامای منفی تغییر می‌یابد. هنگامی که شاخص پایه به‌راحتی بالاتر از این سطح معامله می‌شود، دیلرها گامای مثبت دارند، به این معنی که عقب‌نشینی‌های قیمت با خرید مداوم دیلرها و رالی‌ها با فروش دیلرها مواجه می‌شوند. هنگامی که شاخص به زیر این مرز سقوط می‌کند، بازار وارد منطقه گامای منفی می‌شود، جایی که جریان‌های پوشش ریسک دیلر از حالت بازگشت به میانگین به شتاب‌دهنده روند تغییر می‌یابند.",
+      "موقعیت‌های باز (Open interest) به تعداد کل قراردادهای مشتقه معوق گفته می‌شود که تسویه نشده‌اند."
+     ]
+    },
+    {
+     "h": "نمونه محاسبه‌شده: محاسبه حد ریسک GEX برای SPX و NDX در این هفته",
+     "t": [
+      "برای تبدیل نشانگرهای نوسان و سطوح شاخص به حجم‌دهی ساختاریافته موقعیت، یک معامله‌گر مرزهای ریسک تعدیل‌شده با نوسان را تعیین می‌کند. در تاریخ 2026-12-11، شاخص S&P 500 در 7066.17 و Cboe Volatility Index در 23.25 بسته شدند. معامله‌گر از این ارقام برای تعیین باندهای نوسان شاخص و حجم‌دهی به موقعیت‌های پرتفوی استفاده می‌کند.",
+      "در تاریخ 2026-12-11، شاخص نوسان (VIX) در سطح 23.25 بسته شد.",
+      "در تاریخ 2026-12-11، شاخص S&P 500 در سطح 7066.17 بسته شد.",
+      "در تاریخ 2026-12-11، شاخص Nasdaq 100 در سطح 26312.85 بسته شد.",
+      "هنگامی که شاخص‌های پایه پایین‌تر از سطوح برآوردی gamma flip دیلر معامله می‌شوند، حرکات قیمتی محقق‌شده معمولاً از باندهای ضمنی تئوریک فراتر می‌روند، که می‌تواند باعث لغزش قیمت (slippage) نامطلوب در اجرای سفارشات طی آبشارهای سریع پوشش ریسک شود."
+     ]
+    },
+    {
+     "h": "چک‌لیست اجرا و اشتباهات رایج هنگام معامله در اطراف OPEXهای بزرگ",
+     "t": [
+      "صندوق‌های سرمایه‌گذاری بزرگ دقیقاً در آستانه رویداد اختیارات معامله رکوردشکن 7.7 تریلیون دلاری در حال عقب‌نشینی از سهام ایالات متحده هستند، در حالی که روزهای سنگین فروش سهام و نوسانات بالای بازار، توجهات را به حرکات توده‌ای صندوق‌های پوشش ریسک به‌عنوان یک عامل نوسان‌ساز جلب کرده است.",
+      "تلاش برای خرید در افت‌های قیمتی هنگامی که شاخص پایین‌تر از سطح gamma flip معامله می‌شود، یک خطر عملیاتی جدی محسوب می‌شود. تحت گامای منفی، بازارگردان‌ها به جای تأمین‌کننده نقدینگی، فروشندگان اجباری هستند و باعث می‌شوند مناطق حمایت فنی سنتی بدون هشدار قبلی بشکنند."
+     ]
+    }
+   ],
+   "checklist": [
+    "بررسی کنید که آیا قیمت‌های نقدی شاخص بالاتر یا پایین‌تر از آستانه کل gamma flip دیلر معامله می‌شوند.",
+    "محاسبه تغییرات نقطه‌ای متوقع روزانه شاخص با استفاده از قیمت بسته‌شدن 23.25 در Cboe Volatility Index جهت تنظیم حد زیان‌های (stop-loss) مقیاس‌شده با نوسان.",
+    "ردیابی سیگنال‌های مشارکت نهادی و جریان‌های سرمایه برای مانیتور کردن اینکه آیا صندوق‌های بزرگ سرمایه‌گذاری در حال کاهش دارایی‌های سهامی خود هستند یا خیر."
+   ],
+   "mistakes": [
+    "نادیده گرفتن تغییرات نوسان ضمنی در دهک‌های قیمت اعمال، و بی‌توجهی به یافته‌های تحقیقات دانشگاهی که نشان می‌دهد دینامیک‌های نوسان ضمنی، عملکرد مقطعی را پیش‌بینی می‌کنند.",
+    "نادیده گرفتن ریسک نوسانِ نوسان، و عدم لحاظ تحقیقاتی که نشان می‌دهد vol-of-vol بالا منجر به عملکرد ضعیف سیستماتیک سهام می‌شود.",
+    "حفظ حجم‌دهی استاندارد معاملات در آستانه رویداد اختیارات معامله رکوردشکن 7.7 تریلیون دلاری، زمانی که صندوق‌های بزرگ از سهام ایالات متحده عقب‌نشینی می‌کنند."
+   ],
+   "terms": [
+    [
+     "Greeks",
+     "معیارهای کمی ریسک که نشان‌دهنده حساسیت قیمت ابزارهای مشتقه نسبت به تغییرات در پارامترهای پایه مانند قیمت دارایی یا نوسان هستند."
+    ],
+    [
+     "Market Maker",
+     "یک شرکت مالی یا فردی که نقدینگی را با اعلام پیوسته قیمت‌های پیشنهاد خرید و فروش تأمین می‌کند و در عین حال موجودی و ریسک قیمت را مدیریت می‌نماید."
+    ],
+    [
+     "Delta Neutral",
+     "وضعیت پرتفویی که در آن مؤلفه‌های دلتای مثبت و منفی یکدیگر را خنثی می‌کنند و ارزش کل را در اثر حرکات کوچک قیمت در دارایی پایه بدون تغییر باقی می‌گذارند."
+    ],
+    [
+     "Implied Volatility",
+     "نوسان آینده برآوردی یک ابزار پایه که از وارد کردن قیمت‌های فعلی اختیار معامله بازار در یک مدل قیمت‌گذاری تئوریک به دست می‌آید."
+    ],
+    [
+     "Open Interest",
+     "تعداد کل قراردادهای مشتقه معوق که همچنان باز بوده و هنوز تسویه یا اعمال نشده‌اند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕووبەڕووبوونەوەی گامای دیلەری و داینامیکی بەستنەوە پێش بەسەرچوونی پێوانەیییەکان",
+   "dek": "فێربە کە چۆن پەرژینکردنی داینامیکیی دیلەر کاریگەری لەسەر ناجێگیریی بازار دادەنێت لە کاتی بەسەرچوونی گرنگەکانی ئۆپشن، و چۆن مەترسییەکانی ڕووبەڕووبوونەوە لە سەرانسەری پێوەرەکانی سەرمایەدا دەپێورێن.",
+   "sections": [
+    {
+     "h": "سیاق: بەسەرچوونی پێوانەییی ئۆپشنەکان لە ڕژێمێکی جێگیرنەبووی بەرزدا",
+     "t": [
+      "بازاڕە داراییەکان ڕووبەڕووی وەرچەرخانێکی پێکهاتەییی گرنگ دەبنەوە لەکاتێکدا سندوقە دامەزراوەییە گەورەکان ڕووبەڕووبوونەوەی خۆیان بۆ پشکەکانی ویلایەتە یەکگرتووەکان کەمدەکەنەوە پێش ڕووداوێکی بەسەرچوونی پێوانەییی ئۆپشنەکان بە بەهای 7.7 تریلیۆن دۆلار. این بەسەرچوونە گەورەی وەرزانەیە هاوکاتە لەگەڵ سەرلەنوێ نرخاندنەوەی بەربڵاوتری مەترسیی بازار، کە بەهۆی ڕۆژانی دابەزینی توندی سەرمایە و لەرەلەری بەرزی نرخەوە هاندراوە کە سەرنجی خستۆتە سەر گۆڕانکارییەکانی پۆرتفۆلیۆی سندوقی هێج بە کۆمەڵ وەک فاکتەری سەرەکیی گۆڕانکاری.",
+      "ئەم جێگۆڕکێ دامەزراوەییە لەژێر ڕۆشنایی گۆڕانی چاوەڕوانییەکانی سیاستەکانی دراودا ڕوودەدات. ڕاپۆرتەکان ئاماژە بەوە دەکەن کە Federal Reserve ڕوانگەی خۆی لەسەر هەڵاوسان گۆڕیوە و پەیوەندییەکی توندی سەبارەت بە زیانی ئەگەریی ڕێژەی سوود گرتۆتە بەر، کە ئەمەش مەترسیی وەبەرهێنەرانی زیاد کردووە لەوەی سیاسەتی دراوی توندتر دەکرێت فراوانبوونی ئابووری سنووردار بکات. شیکاریی بازار ئاماژەی بەوە کردووە کە لێدوانەکانی پەیوەندیدار بە Kevin Warsh ئاماژەیان بە داخورانی تۆڕی سەلامەتیی نەریتیی بانکە ناوەندییەکان کردووە، کە هانی گۆڕانکاری لە پێگەیشتنی پشکەکاندا داوە تەنانەت ئەگەر شیکەرەوان هۆکاریان خستبێتە ڕوو بۆ پاراستنی وەبەرهێنانە درێژخایەنەکان. لە هەمان کاتدا، ستراتیژیستەکانی Morgan Stanley پێشنیاریان کردووە کە لوتکەی توندیی سیاسەتەکان دەکرێت دەرفەتێکی لەبار بۆ وەبەرهێنەرانی پشکەکان فەراهەم بکات.",
+      "نیشاندەرەکانی بازاری چەندایەتی ئەم گرژییە بەرزە لە سەرانسەری پۆلی سەرمایەکاندا ڕەنگدەدەنەوە. لە 2026-12-11، پێوەری ناجێگیریی Cboe (VIX) لەسەر 23.25 داخررا، کە داواکاریی بەردەوام بۆ پاراستنی پۆرتفۆلیۆ نیشان دەدات. لە هەمان ڕێکەوتدا، S&P 500 لەسەر 7066.17 داخررا، Nasdaq 100 لەسەر 26312.85 جێگیر بوو، و پێوەری دۆلاری ئەمریکی لەسەر 105.51 وەستا. کاتێک بەسەرچوونی ئۆپشنەکان بە قەبارەیەکی بێپێشینە دەگاتە ژینگەیەک کە ناجێگیریی بنەڕەتی بەرزی تێدایە، چالاکییەکانی پەرژینکردنی میكانیكیی دیلەرەکانی ئۆپشن دەبنە دیاریکەری سەرەکی ڕەفتاری ناوخۆیی ڕؤژانەی پێوەرەکە."
+     ]
+    },
+    {
+     "h": "میکانزمی ڕووبەڕووبوونەوەی گامای دیلەر و پەرژینکردنی دەلتا",
+     "t": [
+      "بۆ تێگەیشتن لە میکانیزمی گواستنەوە لە نێوان پێگەیشتنی داڕێژراوەکان و نرخەکانی نەقدی سەرمایەدا، بەشداربووانی بازار دەبێت ڕۆڵی دابینکەرانی نەقدینە بکۆڵنەوە. دروستکەری بازار (Market maker) نەقدینە دابین دەکات بە دەربڕینی بەردەوامی نرخەکانی کڕین و فروش، و قازانج لە جیاوازی نێوانیان (spread) دەکات لەکاتێکدا بەبەردەوامی کۆگا و مەترسیی نرخ بەڕێوەدەبات بۆ ڕێگریکردن لە زیانە ئاراستەیییەکان.",
+      "کاتێک کڕیارە دامەزراوەییەکان گرێبەستەکانی ئۆپشن دەکڕن یاخود دەفڕۆشن، دروستکەرانی بازار لایەنی بەرامبەری مامەڵەکە هەڵدەگرن. بۆ ناهێشتنی مەترسیی ئاراستەییی نەویستراو، دیلەرەکان پۆرتفۆلیۆی دەلتا-بێلایەن (delta-neutral) دروست دەکەن، کە تێیدا پێکهاتە ئەرێنی و منفییەکانی دەلتا یەکتر پووچەڵ دەکەنەوە بۆ ئەوەی بەهای گشتی پۆرتفۆلیۆکە بەرامبەر گۆڕانکارییە بچووکەکانی نرخی دارایی بنەڕەتی هەستیار نەبێت.",
+      "لە دارایی بیرکارییانەدا، هەستیارییەکانی نرخەکانی داڕێژراوەکان بۆ پارامێتەرە بنەڕەتییەکان بە \"Greeks\" ناسراون، کە ڕێژە سەرەکییەکانی پێوانی مەترسین و لە داراییدا بەکاردێن.",
+      "چونکە دروستکەرانی بازار لەژێر ڕاسپاردەی بەڕێوەبردنی بەردەوامی مەترسیدا کاردەکەن، گۆڕانکارییەکان لە پێوەری بنەڕەتیدا دەلتای پاکی پۆرتفۆلیۆکەیان دەگۆڕن، کە ناچاریان دەکات پەرژینی داینامیکی لە بازاری نەقد یان ئایندیی بنەڕەتیدا جێبەجێ بڵێن. کاتێک دیلەرەکان لە دۆخی صافی گامای درێژخایەندادان (net long gamma)، زیانبوونی نرخی دارایی بنەڕەتی ڕووبەڕووبوونەوەی دەلتای درێژخایەنیان زیاد دەکات، کە ئەمەش پێویستی بە فروشتنی پشکەکان هەیە بۆ گەڕانەوە بۆ بێلایەنی؛ بەرامبەر بەمە، دابەزینی نرخ پێویستی بە کڕینی پشکەکان هەیە. ئەم هاوسەنگکردنەوەیە وەک پاشەکشێپێکەری خۆکار کاردەکات کە ناجێگیریی بازار هێور دەکاتەوە.",
+      "بە پێچەوانەوە، کاتێک دیلەرەکان لە دۆخی صافی گامای کورتهێناندا بن (net short gamma)، دەلتای پێگەکەیان بە هەمان ئاراستەی بازار دەجووڵێت. کاتێک پێوەری بنەڕەتی دابەزێت، دیلەرەکان زیاتر تووشی دەلتای کورت دەبنەوە و ناچار دەبن داراییە بنەڕەتییەکان لە بازارێکی دابەزیودا بفڕۆشن بۆ پاراستنی بێلایەنی دەلتا. ئەگەر پێوەرەکە بەرزبێتەوە، دەبێت لە بازارێکی بەرزبووەوەدا پشک بکڕن. لەم دۆخەدا، پەرژینکردنی داینامیکی نرخەکان جێگیر ناکات؛ بەڵکو مۆمێنتۆمی بازار بەهێزتر دەکات و مەودای ناجێگیریی ناوخۆیی ڕۆژ فراوانتر دەکات.",
+      "دۆخی کۆگای دیلەر نەقدینەی بازار دەگۆڕێت. کاتێک دیلەرەکان لە ناوچەی گامای منفی کاردەکەن، نەقدینەی ناچالاکی کڕین-فروش (bid-ask) دەسڕێتەوە چونکە دروستکەری بازار لەگەڵ بەشداربووە ئاراستەیییەکاندا کێبڕکێ دەکات بۆ سڕینەوەی ڕووبەڕووبوونەوەی دەلتا بە ئاراستەی ڕەوتی باودا."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەڵێن: کپکردنی ناجێگیری بەرامبەر بەشیکردنەوەی گامای منفی",
+     "t": [
+      "توێژینەوە ئەکادیمییەکان پشتڕاستی دەکەنەوە کە نرخاندنی داڕێژراوەکان و پێوەرەکانی ناجێگیری زانیاریی پێشبینیكردنی بەهێز لەسەر ئەدای دارایی بنەڕەتی دەگرنە خۆ. لە توێژینەوەیەکی ساڵی 2014دا کە لە The Journal of Finance بڵاوکراوەتەوە، توێژەران بەڵگەنامەیان کردووە کە ئەو پشکانەی تووشی زیادبوونی بەرچاو لە ناجێگیرییە ئاماژەپێکراوەکانی call بەراورد بە ناجێگیرییە ئاماژەپێکراوەکانی put لە مانگی ڕابردوودا دەبنەوە، گەڕانەوەی ئایندی بە شێوەیەکی بەرچاو بەرزتر نیشان دەدەن. پۆڵێنکردنی پشکەکان بۆ دەیەییەکان لەسەر بنەمای ناجێگیریی ئاماژەپێکراوی ڕابردووی call جیاوازیی گەڕانەوەی مانگانەی نزیکەی 1%ی دروستکردووە، کە ئەم جیاوازییانەی گەڕانەوە تا شەش مانگ بەردەوام دەبن.",
+      "لە دەرەوەی داواکاریی ئۆپشنی ئاراستەیی، جێگیریی ناجێگیری خۆی ڕۆڵێکی ڕاستەوخۆ لە نرخاندنی سەرمایەدا دەگێڕێت. توێژینەوەیەکی ساڵی 2018 لە Journal of Financial and Quantitative Analysis نیشانی دا کە ئەو پشکانەی نادڵنیایی بەرزیان لەسەر مەترسی هەبووە—کە بە ناجێگیریی ناجێگیریی چاوەڕوانکراو، یان vol-of-vol پێوراوە—بە شێوەیەکی بەرچاو خراپتر بوون لە پشکەکانی دارای نادڵنیایی کەم بە ڕێژەی 8% لە ساڵێکدا. ئەم دۆزینەوەیە دەریخست کە کاتێک ڕژێمی ناجێگیری دەبێتە نادیار، بڕی جیاوازیی مەترسی (risk premia) فراوان دەبێت و نرخەکانی دارایی تێکچوونی بەردەوامیان دێتە ڕێگا.",
+      "لە توێژینەوەیەکی ساڵی 2003دا کە لە The Journal of Economic Perspectives بڵاوکراوەتەوە، توێژەران دیارییان کرد کە ڕووداوەکانی بڵاوبوونەوەی خێرا و توند بە سێ ڕەگەز دەناسرێنەوە: ئەوان بەدوای شەپۆلێکی گەورەی ڕەوتی سەرمایەدا دێن، وەک سوپڕایزێک ڕوودەدەن، و قەرزارێکی بەکارهێنەری بەهێز لەخۆدەگرن."
+     ]
+    },
+    {
+     "h": "دەستنیشانکردنی ئاستەکانی فلپ گاما و ئاستەکانی بەستنەوەی بەسەرچوون",
+     "t": [
+      "سەرنجی کراوە (Open interest) ئاماژەیە بۆ کۆی گشتی گرێبەستە داڕێژراوە دیارەکانی کە هێشتا یەکلا نەکراونەتەوە.",
+      "پارامێتەری شیکاریی گرنگ بریتییە لە ئاستی فلپی گاما (gamma flip level)، کە سنووری نرخی بنەڕەتی دیاری دەکات کە تێیدا جێگیربوونی گشتی دیلەر لە گامای ئەرێنییەوە بۆ گامای منفی دەگۆڕێت. کاتێک پێوەری بنەڕەتی بە ئاسوودەیی لە سەرووی ئەم ئاستەوە مامەڵەی پێوە دەکرێت، دیلەرەکان لە دۆخی گامای درێژخایەندادان، بەو مانایەی پاشەکشێی نرخەکان تووشی کڕینی بەردەوامی دیلەر دەبێتەوە و بەرزبوونەوەکانیش تووشی فروشتنی دیلەر دەبنەوە. کاتێک پێوەرەکە ئەم سنوورە بەرەو خوارەوە دەبەزێنێت، بازار دەچێتە ناوچەی گامای منفی، کە تێیدا ڕەوتی پەرژینکردنی دیلەر لە گەڕانەوە بۆ ناوەندەوە دەگۆڕێت بۆ خێراکردنی ڕەوتەکە.",
+      "سەرنجی کراوە (Open interest) ئاماژەیە بۆ کۆی گشتی گرێبەستە داڕێژراوە دیارەکانی کە هێشتا یەکلا نەکراونەتەوە."
+     ]
+    },
+    {
+     "h": "نموونەی کارپێکراو: هەژمارکردنی سنوورەکانی مەترسی GEX بۆ SPX و NDX لەم هەفتەیەدا",
+     "t": [
+      "بۆ وەرگێڕانی پێوەرەکانی ناجێگیری و ئاستەکانی پێوەر بۆ قەبارەی دیاریکراوی پێگە، مامەڵەکار سنوورەکانی مەترسیی ڕێکخراو بەپێی ناجێگیری دادەنێت. لە 2026-12-11، S&P 500 لەسەر 7066.17 داخررا و پێوەری ناجێگیریی Cboe لەسەر 23.25 داخررا. مامەڵەکار ئەم ژمارانە بەکاردێنێت بۆ دیاریکردنی کەرتی ناجێگیریی پێوەرەکە و قەبارەی پێگەی پۆرتفۆلیۆ.",
+      "لە 2026-12-11، پێوەری ناجێگیری (VIX) لەسەر 23.25 داخررا.",
+      "لە 2026-12-11، S&P 500 لەسەر 7066.17 داخررا.",
+      "لە 2026-12-11، Nasdaq 100 لەسەر 26312.85 جێگیر بوو.",
+      "کاتێک پێوەرە بنەڕەتییەکان لە ژێر ئاستەکانی مەزەندەکراوی فلپی گامای دیلەردا مامەڵەیان پێوە دەکرێت، جووڵەی نرخی بەدیهاتوو بە شێوەیەکی ڕوتینی لە کەرتی ئاماژەپێکراوی تیۆری تێدەپەڕێت، کە دەکرێت ببێتە هۆی دابەزینی نەرێنی لە کاتی جێبەجێکردندا لە کاتی ڕەوتی خێراکراوی پەرژینکردندا."
+     ]
+    },
+    {
+     "h": "لیستی جێبەجێکردن و هەڵە باوەکان لە کاتی مامەڵەکردن لە دەوروبەری OPEXی گەورەدا",
+     "t": [
+      "سندوقە گەورەکانی وەبەرهێنان پاشەکشێ لە پشکەکانی ویلایەتە یەکگرتووەکان دەکەن ڕێک پێش ڕووداوێکی پێوانەییی ئۆپشنەکان بە بەهای 7.7 تریلیۆن دۆلار، لە کاتێکدا ڕۆژانی قورسی فروشتنی پشک و ناجێگیریی بەرزی بازار سەرنجیان خستۆتە سەر جووڵەکانی سندوقی هێج بە کۆمەڵ وەک فاکتەرێکی گۆڕانکاری.",
+      "هەوڵدان بۆ کڕینی دابەزینی نرخەکان کاتێک پێوەرێک لە ژێر ئاستی فلپی گامادا مامەڵەی پێوە دەکرێت مەترسییەکی بەکارخستنی دژوارە. لە ژێر گامای منفی، دروستکەرانی بازار بەکڕیاری ناچارکراون لە شوێنی دابینکەری نەقدینە، کە دەبێتە هۆی شکاندنی ئاستەکانی پشتگیریی نەریتیی تەکنیکی بێ ئاگادارکردنەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشکنین بکە کە ئایا نرخەکانی نەقدی پێوەر لە سەروو یان ژێر ئاستی گشتی فلپی گامای دیلەردا مامەڵەیان پێوە دەکرێت.",
+    "جووڵەی خاڵی چاوەڕوانکراوی ڕۆژانەی پێوەر هەژمار بکە بە بەکارهێنانی داخرانی پێوەری ناجێگیریی Cboe لەر سەر 23.25 بۆ دانانی دوورییەکانی stop-loss ی پەیڕەوکراو بەپێی ناجێگیری.",
+    "بەدواداچوون بۆ ئاماژەکانی بەشداریی دامەزراوەیی و ڕەوتی سەرمایە بکە بۆ چاودێریکردنی ئەوەی کە ئایا سندوقە گەورەکانی وەبەرهێنان خاوەندارییەتی پشکەکان کەمدەکەنەوە."
+   ],
+   "mistakes": [
+    "پشتگوێخستنی گۆڕانکارییەکانی ناجێگیریی ئاماژەپێکراو لە سەرانسەری دەیەییەکانی strike، و فەرامۆشکردنی دۆزینەوەکانی توێژینەوە ئەکادیمییەکان کە سەلماندوویانە داینامیکی ناجێگیریی ئاماژەپێکراو پێشبینی ئەدای بەشەکان دەکات.",
+    "فەرامۆشکردنی ناجێگیریی مەترسیی ناجێگیری، و نەبەستنەوە بە توێژینەوەکان کە نیشانی دەدەن vol-of-volی بەرز دەبێتە هۆی ئەدای لاوازی سیستەمیی پشکەکان.",
+    "پاراستنی قەبارەی ئاسایی مامەڵەکان پێش ڕووداوێکی پێوانەییی ئۆپشنەکان بە بەهای 7.7 تریلیۆن دۆلار کاتێک سندوقە گەورەکان لە پشکەکانی ویلایەتە یەکگرتووەکان پاشەکشێ دەکەن."
+   ],
+   "terms": [
+    [
+     "Greeks",
+     "پێوەرە چەندایەتییەکانی مەترسی کە هەستیاریی نرخەکانی داڕێژراوەکان نیشان دەدەن بەرامبەر گۆڕانکاری لە پارامێتەرە بنەڕەتییەکاندا وەک نرخی دارایی یان ناجێگیری."
+    ],
+    [
+     "Market Maker",
+     "کۆمپانیایەکی دارایی یان کەسێک کە نەقدینە دابین دەکات بە دەربڕینی بەردەوامی نرخەکانی کڕین و فروش لە کاتێکدا کۆگا و مەترسیی نرخ بەڕێوەدەبات."
+    ],
+    [
+     "Delta Neutral",
+     "دۆخێکی پۆرتفۆلیۆ کە تێیدا پێکهاتە ئەرێنی و منفییەکانی دەلتا یەکتر پووچەڵ دەکەنەوە، و بەهای گشتی بێ گۆڕان دێڵنەوە لە کاتی جووڵە بچووکەکانی نرخی دارایی بنەڕەتیدا."
+    ],
+    [
+     "Implied Volatility",
+     "ناجێگیریی ئایندیی مەزەندەکراوی ئامرازێکی بنەڕەتی کە بە تێکردنی نرخەکانی ئۆپشنی بازاری ئێستا بۆ ناو مودێلێکی تیۆریی نرخاندن بەدەست دەهێنرێت."
+    ],
+    [
+     "Open Interest",
+     "کۆی گشتی ژمارەی گرێبەستە داڕێژراوە دیارەکان کە بە کراوەیی ماونەتەوە و هێشتا یەکلا نەکراونەتەوە یان بەکارنەهێنراون."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Big funds are backing away from U.S. stocks just ahead of a record $7.7 trillion options event",
+   "url": "https://www.marketwatch.com/story/big-funds-are-backing-away-from-u-s-stocks-just-ahead-of-a-record-7-7-trillion-options-event-6f52904e?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by MarketWatch on 2026-12-14T11:22: Big funds are backing away from U.S. stocks just ahead of a record $7.7 trillion options event",
+   "checked": {
+    "at": "2026-12-14T12:33:16+00:00",
+    "status": 401
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Hedge funds gave an early hint about the rapid repricing of risk in the 2026 stock market",
+   "url": "https://www.cnbc.com/2026/12/13/hedge-funds-stock-market-selling.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-13T13:37: Hedge funds gave an early hint about the rapid repricing of risk in the 2026 stock market. The article's own text: Heavy days of stock selling and high market volatility have led some investing experts to take a closer look at mass hedge fund moves as a swing factor.",
+   "checked": {
+    "at": "2026-12-14T12:33:16+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Morgan Stanley strategist says peak hawkishness is serving up a second ‘fat pitch’ for stocks",
+   "url": "https://www.marketwatch.com/story/morgan-stanley-strategist-says-peak-hawkishness-is-serving-up-a-second-fat-pitch-for-stocks-e6f6bc9e?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by MarketWatch on 2026-12-14T11:04: Morgan Stanley strategist says peak hawkishness is serving up a second ‘fat pitch’ for stocks",
+   "checked": {
+    "at": "2026-12-14T12:33:16+00:00",
+    "status": 401
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Warsh killed the Fed put. Here's how that changes our approach to stocks",
+   "url": "https://www.cnbc.com/investingclub/2026/12/13/cramer-warsh-killed-the-fed-put-how-that-changes-our-approach-to-stocks.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-13T17:35: Warsh killed the Fed put. Here's how that changes our approach to stocks. The article's own text: There may be pain ahead, but there are too many reasons to stay the course.",
+   "checked": {
+    "at": "2026-12-14T12:33:16+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "What made the Fed change its tune on inflation — and start talking tough about raising rates",
+   "url": "https://www.marketwatch.com/story/what-made-the-fed-change-its-tune-on-inflation-and-start-talking-tough-about-raising-rates-7e07870b?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by MarketWatch on 2026-12-13T15:56: What made the Fed change its tune on inflation — and start talking tough about raising rates",
+   "checked": {
+    "at": "2026-12-14T12:33:16+00:00",
+    "status": 401
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Markets fear tighter Fed policy will choke economic growth. These gauges show it’s already happening.",
+   "url": "https://www.marketwatch.com/story/markets-fear-tighter-fed-policy-will-choke-economic-growth-these-gauges-show-its-already-happening-d8c20cd4?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by MarketWatch on 2026-12-13T14:00: Markets fear tighter Fed policy will choke economic growth. These gauges show it’s already happening.",
+   "checked": {
+    "at": "2026-12-14T12:33:16+00:00",
+    "status": 401
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7066.17 on 2026-12-11; change over 1 day: 0.28%; change over 1 week: -3.16%; change over 1 month: -7.26%; change over 1 year: 2.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T12:33:15+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 26312.85 on 2026-12-11; change over 1 day: 1.28%; change over 1 week: -2.17%; change over 1 month: -7.27%; change over 1 year: 2.08%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T12:33:15+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 105.51 on 2026-12-11; change over 1 day: -0.15%; change over 1 week: 0.58%; change over 1 month: 2.53%; change over 1 year: 6.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T12:33:15+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 23.25 on 2026-12-11; change over 1 day: -11.36%; change over 1 week: 7.29%; change over 1 month: 24.33%; change over 1 year: 40.91%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T12:33:16+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Market maker",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Market_maker",
+   "date": "2026-12-04",
+   "excerpt": "A market maker is a firm or individual that provides liquidity by regularly quoting prices at which it is willing to buy an asset and sell it. It aims to earn the difference between those prices, known as the bid–ask spread, while managing the inventory and price risk created by its trades. By standing ready to trade on either side, market makers make it easier for other participants to buy or sell without waiting for a matching counterparty.",
+   "checked": {
+    "at": "2026-12-14T12:33:16+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Greeks (finance)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Greeks_(finance)",
+   "date": "2026-12-09",
+   "excerpt": "In mathematical finance, the Greeks are the quantities representing the sensitivity of the price of a derivative instrument, such as an option or future, to changes in one or more underlying parameters on which the value of an instrument or portfolio of financial instruments is dependent. The name is used because the most common of these sensitivities are denoted by Greek letters. Collectively these have also been called the risk sensitivities, risk measures or hedge parameters.",
+   "checked": {
+    "at": "2026-12-14T12:33:16+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "ref",
+   "title": "Delta neutral",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Delta_neutral",
+   "date": "2024-11-13",
+   "excerpt": "In finance, delta neutral describes a portfolio of related financial securities, in which the portfolio value remains unchanged when small changes occur in the value of the underlying security. Such a portfolio typically contains options and their corresponding underlying securities such that positive and negative delta components offset, resulting in the portfolio's value being relatively insensitive to changes in the value of the underlying security.",
+   "checked": {
+    "at": "2026-12-14T12:33:17+00:00",
+    "status": 200
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "The Joint Cross Section of Stocks and Options",
+   "url": "https://doi.org/10.1111/jofi.12181",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Byeong-Je An",
+    "Andrew Ang",
+    "Turan G. Bali"
+   ],
+   "date": "2014",
+   "cited_by": 348,
+   "excerpt": "Stocks with large increases in call (put) implied volatilities over the previous month tend to have high (low) future returns. Sorting stocks ranked into decile portfolios by past call implied volatilities produces spreads in average returns of approximately 1% per month, and the return differences persist up to six months. The cross section of stock returns also predicts option implied volatilities, with stocks with high past returns tending to have call and put option contracts that exhibit increases in implied volatility over the next month, but with decreasing realized volatility. These predictability patterns are consistent with rational models of informed trading.",
+   "checked": {
+    "at": "2026-12-14T12:33:17+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Unknown Unknowns: Uncertainty About Risk and Stock Returns",
+   "url": "https://doi.org/10.1017/s0022109018000480",
+   "publisher": "Journal of Financial and Quantitative Analysis",
+   "authors": [
+    "Guido Baltussen",
+    "Sjoerd van Bekkum",
+    "Bart van der Grient"
+   ],
+   "date": "2018",
+   "cited_by": 174,
+   "excerpt": "Stocks with high uncertainty about risk, as measured by the volatility of expected volatility (vol-of-vol), robustly underperform stocks with low uncertainty about risk by 8% per year. This vol-of-vol effect is distinct from (combinations of) at least 20 previously documented return predictors, survives many robustness checks, and holds in the United States and across European stock markets. We empirically explore the pricing mechanism behind the vol-of-vol effect. The evidence points toward preference-based explanations and away from alternative explanations. Collectively, our results show that uncertainty about risk is highly relevant for stock prices.",
+   "checked": {
+    "at": "2026-12-14T12:33:17+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "The Unholy Trinity of Financial Contagion",
+   "url": "https://doi.org/10.1257/089533003772034899",
+   "publisher": "The Journal of Economic Perspectives",
+   "authors": [
+    "Graciela Kaminsky",
+    "Carmen Reinhart",
+    "Carlos A. Végh"
+   ],
+   "date": "2003",
+   "cited_by": 762,
+   "excerpt": "Over the last 20 years, some financial events, such as devaluations or defaults, have triggered an immediate adverse chain reaction in other countries -- which we call fast and furious contagion. Yet, on other occasions, similar events have failed to trigger any immediate international reaction. We argue that fast and furious contagion episodes are characterized by “the unholy trinity”: (i) they follow a large surge in capital flows; (ii) they come as a surprise; and (iii) they involve a leveraged common creditor. In contrast, when similar events have elicited little international reaction, they were widely anticipated and took place at a time when capital flows had already subsided.",
+   "checked": {
+    "at": "2026-12-14T12:33:17+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "ref",
+   "title": "Open interest",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Open_interest",
+   "date": "2026-11-14",
+   "excerpt": "Open interest refers to the total number of outstanding derivative contracts that have not been settled.",
+   "checked": {
+    "at": "2026-12-14T12:33:17+00:00",
+    "status": 200
+   },
+   "n": 17
+  },
+  {
+   "kind": "ref",
+   "title": "Implied volatility",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Implied_volatility",
+   "date": "2026-11-05",
+   "excerpt": "In financial mathematics, the implied volatility (IV) of an option contract is that value of the volatility of the underlying instrument which, when input in an option pricing model, will return a theoretical value equal to the price of the option. A non-option financial instrument that has embedded optionality, such as an interest rate cap, can also have an implied volatility. Implied volatility, a forward-looking and subjective measure, differs from historical volatility because the latter is calculated from known past returns of a security. Implied volatility is also used as a predictor in models that forecast future realized volatility. To understand where implied volatility stands in terms of the underlying, implied volatility rank is used to understand its implied volatility from a one-year high and low IV.",
+   "checked": {
+    "at": "2026-12-14T12:33:17+00:00",
+    "status": 200
+   },
+   "n": 18
+  }
+ ],
+ "words": 1257,
+ "read_min": 6,
+ "check": {
+  "supported": 25,
+  "partial": 10,
+  "unsupported": 6,
+  "unchecked": 0,
+  "numbers": 3
+ },
+ "models": {
+  "gemini-3.6-flash": 4,
+  "gemini-3.8-flash": 2
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
