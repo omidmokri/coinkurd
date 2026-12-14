@@ -313,7 +313,7 @@
     L.cross = [0, 1, 2].indexOf(o.cross | 0) >= 0 ? o.cross | 0 : 0;
     L.cdash = [0, 1, 2, 3, 4].indexOf(o.cdash | 0) >= 0 ? o.cdash | 0 : 1;
     L.pscale = ['auto', 'right', 'left', 'both', 'none'].indexOf(o.pscale) >= 0 ? o.pscale : 'right';
-    L.cmode = CMODES2.indexOf(o.cmode) >= 0 ? o.cmode : 'std';
+    L.cmode = 'std';                     /* every candle takes its own colour from its own open and close, as in TradingView; the old colour modes (trend, volume, RSI, momentum) are gone, also from saved workspaces */
     L.fsize = rng(o.fsize, 9, 20, 11) | 0; L.ga = rng(o.ga, 0, 40, 3.5); L.cw = rng(o.cw, 1, 4, 1) | 0;
     L.wmsize = rng(o.wmsize, 16, 140, 44) | 0; L.wma = rng(o.wma, 0, 60, 6);
     L.lw = rng(o.lw, 1, 6, 2) | 0; L.mtop = rng(o.mtop, 0, 40, 8); L.mbot = rng(o.mbot, 0, 40, 8);
@@ -2610,7 +2610,7 @@
       return { sym: sym, tf: tf, type: W[6] || 'candle', scale: { mode: 0, auto: 1 },
         inds: W[3].filter(function (z) { return I.DEF[z[0]] || LAYERS[z[0]]; }).map(function (z) { return { id: z[0], p: I.DEF[z[0]] ? I.params(z[0], z[1] || {}) : {}, u: P.uid() }; }) };
     });
-    ns.look = Object.assign({}, LOOK0, THEMES[W[4]] || {}, { theme: W[4], cmode: W[5] || 'std' });
+    ns.look = Object.assign({}, LOOK0, THEMES[W[4]] || {}, { theme: W[4], cmode: 'std' });
     st = sane(ns); buildGrid(); applyLook(true); paintTop(); save(); lastPresetJ = JSON.stringify(st); toast(T('wsApplied', { n: T('ws_' + W[0]) }));
   }
   function presetDialog() {
@@ -3387,7 +3387,6 @@
       P1.appendChild(row(cb('border'), 'c2Borders', [col('bu', function () { return V('up'); }), col('bd', function () { return V('dn'); })]));
       P1.appendChild(row(cb('wick'), 'c2Wick', [col('wu', function () { return V('up'); }), col('wd', function () { return V('dn'); })]));
       P1.appendChild(row(cb('hollow'), 'csHollow', null, { hint: 'csHollowH' }));
-      P1.appendChild(row(null, 'cmMode', sel('cmode', [['std', T('cmStd')], ['vol', T('cmVol')], ['rsi', T('cmRsi')], ['trend', T('cmTrend')], ['mom', T('cmMom')]]), { hint: 'cmModeH' }));
       P1.appendChild(row(null, 'csLineC', [col('line'), sld('lw', 1, 6, 1)]));
       P1.appendChild(sec('c2hData'));
       var pr = [[-1, T('c2Default')]]; for (var q = 0; q <= 10; q++) pr.push([q, q ? '0.' + new Array(q).join('0') + '1' : '1']);
