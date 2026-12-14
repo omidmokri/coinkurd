@@ -859,7 +859,7 @@
     else if (k === 'long' || k === 'short') {
       var e = d.pts[0], tg = d.pts[1], st = d.pts[2], xe = this.toPx({ t: tg.t, p: e.p });
       var ye = a.y, yt = this.o.series.priceToCoordinate(tg.p), ys = this.o.series.priceToCoordinate(st.p);
-      if (ye != null && yt != null && ys != null && xe) g.pos = { x0: a.x, x1: xe.x, ye: ye, yt: yt, ys: ys };
+      if (ye != null && yt != null && ys != null && xe) g.pos = { x0: a.x, x1: xe.x, ye: ye, yt: yt, ys: ys, xr: Math.max(a.x + 6, Math.min(Math.max(a.x, xe.x), W - 9)) };   /* the right-hand handles stay on the chart even when the box runs under the price scale */
     }
     else if (k === 'brush') {
       g.path = px;
@@ -1020,7 +1020,7 @@
         ctx.globalAlpha = 1;
       }
       g.px.forEach(function (p, pi) { if (pi && g.pos) return; if (p.y == null && k !== 'vline') return; knob(p.x, p.y == null ? H / 2 : p.y, col, pi); });
-      if (g.pos) { var Q = g.pos, xr = Math.max(Q.x0, Q.x1); [[xr, Q.yt], [xr, Q.ys], [xr, Q.ye]].forEach(function (p) { knob(p[0], p[1], '#e5e7eb', -9); }); }
+      if (g.pos) { var Q = g.pos, xr = Q.xr != null ? Q.xr : Math.max(Q.x0, Q.x1); [[xr, Q.yt], [xr, Q.ys], [xr, Q.ye]].forEach(function (p) { knob(p[0], p[1], '#e5e7eb', -9); }); }
     }
     d._g = g;
   };
@@ -1047,7 +1047,7 @@
         /* a position's target and stop sit exactly where its second and third anchors are; taking those as plain anchors
            moved the whole position, so its target and its stop could never be dragged on their own. Only the entry is an anchor here. */
         for (var j = 0; j < g.px.length; j++) { if (j && g.pos) break; var p = g.px[j]; if (p && Math.hypot(x - p.x, y - (p.y == null ? y : p.y)) <= tol + 3) return { d: d, part: j }; }
-        if (g.pos) { var Q = g.pos, xr = Math.max(Q.x0, Q.x1); if (Math.hypot(x - xr, y - Q.yt) <= tol + 3) return { d: d, part: 'tg' }; if (Math.hypot(x - xr, y - Q.ys) <= tol + 3) return { d: d, part: 'sl' }; if (Math.hypot(x - xr, y - Q.ye) <= tol + 3) return { d: d, part: 'end' }; }
+        if (g.pos) { var Q = g.pos, xr = Q.xr != null ? Q.xr : Math.max(Q.x0, Q.x1); if (Math.hypot(x - xr, y - Q.yt) <= tol + 3) return { d: d, part: 'tg' }; if (Math.hypot(x - xr, y - Q.ys) <= tol + 3) return { d: d, part: 'sl' }; if (Math.hypot(x - xr, y - Q.ye) <= tol + 3) return { d: d, part: 'end' }; }
       }
       var near = false;
       g.lines.forEach(function (l) { if (dseg(x, y, l[0], l[1], l[2], l[3]) <= tol) near = true; });
@@ -1100,7 +1100,8 @@
         if (k === 'long' || k === 'short') {
           /* like TradingView, the box is sized from what is on screen: about a fifth of the visible bars wide, target a tenth of the visible price range */
           var sgn = k === 'long' ? 1 : -1, vr = this.o.chart.timeScale().getVisibleLogicalRange(), nb = vr ? Math.round((vr.to - vr.from) / 5) : 24;
-          var span = Math.max(5, Math.min(nb, 200)) * this.o.sec(), ph = this.o.el ? this.o.el.clientHeight - 28 : 0, se = this.o.series;
+          var bsp = this.o.chart.timeScale().options().barSpacing || 6, room = Math.floor((this.pane().w - 24 - q.x) / bsp); if (room >= 3) nb = Math.min(nb, room);   /* the box ends before the price scale, so its edge can be dragged */
+          var span = Math.max(3, Math.min(nb, 200)) * this.o.sec(), ph = this.o.el ? this.o.el.clientHeight - 28 : 0, se = this.o.series;
           var pT = ph ? se.coordinateToPrice(ph * 0.1) : null, pB = ph ? se.coordinateToPrice(ph * 0.9) : null, dr = (pT != null && pB != null) ? Math.abs(pT - pB) * 0.12 : pt.p * 0.02;
           if (!(dr > 0)) dr = pt.p * 0.02;
           this.cur.pts = [pt, { t: pt.t + span, p: pt.p + sgn * dr }, { t: pt.t + span, p: pt.p - sgn * dr / 2 }];

@@ -3913,6 +3913,23 @@
       })).concat([{ sep: 1 }, { html: (function () { var p = h('<p class="pm-mnote"></p>'); p.textContent = T('exNote'); return p; })() }]));
     };
     $('#pm-code').onclick = function () { scriptEditor(null); };
+    /* owner 2026-12-14: the watchlist side panel is as wide as the visitor drags it (computer only; a double click puts it back) */
+    (function () {
+      var side = $('#pm-side', root); if (!side) return;
+      var grip = h('<div class="pm-srz" role="separator" aria-orientation="vertical" title="' + esc(T('resize') || '') + '"></div>'); side.appendChild(grip);
+      var LIM = function (w) { return Math.round(Math.max(220, Math.min(w, Math.min(760, root.clientWidth * 0.6)))); };
+      var put = function (w) { if (w) root.style.setProperty('--pm-sw', LIM(w) + 'px'); else root.style.removeProperty('--pm-sw'); };
+      try { var w0 = +localStorage.getItem('ek_sidew'); if (w0) put(w0); } catch (e) { }
+      grip.addEventListener('pointerdown', function (e) {
+        if (e.button) return; e.preventDefault(); var pan = $('.pm-spanel', side); if (!pan) return;
+        var x0 = e.clientX, w = pan.getBoundingClientRect().width, onRight = side.getBoundingClientRect().left > root.getBoundingClientRect().left + root.clientWidth / 2, raf = 0, last = w;
+        grip.setPointerCapture && grip.setPointerCapture(e.pointerId); root.classList.add('pm-sizing');
+        var mv = function (ev) { last = LIM(w + (onRight ? x0 - ev.clientX : ev.clientX - x0)); put(last); if (!raf) raf = requestAnimationFrame(function () { raf = 0; fit(); }); };
+        var up = function () { grip.removeEventListener('pointermove', mv); grip.removeEventListener('pointerup', up); grip.removeEventListener('pointercancel', up); root.classList.remove('pm-sizing'); try { localStorage.setItem('ek_sidew', String(last)); } catch (er) { } fit(); };
+        grip.addEventListener('pointermove', mv); grip.addEventListener('pointerup', up); grip.addEventListener('pointercancel', up);
+      });
+      grip.addEventListener('dblclick', function () { put(0); try { localStorage.removeItem('ek_sidew'); } catch (er) { } fit(); });
+    })();
     /* owner 2026-12-14: when the top bar does not fit, an arrow at each end that still hides buttons says there is more, and moves it */
     (function () {
       var top = $('.pm-top', root); if (!top) return;
