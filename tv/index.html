@@ -2,14 +2,14 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://77-216-236-152.sslip.io https://sig.entekhab.net https://api.binance.com https://data-api.binance.vision https://fapi.binance.com; frame-src 'self'; media-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://77-216-236-152.sslip.io https://sig.entekhab.net https://api.binance.com https://data-api.binance.vision https://fapi.binance.com https://mempool.space; frame-src 'self'; media-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>تلویزیون انتخاب — سینمای ۲۴ ساعتهٔ بازار</title>
 <meta name="description" content="تلویزیون ۲۴ ساعتهٔ انتخاب: سینمای سه‌بعدی بازار با اندیکاتورهای اختصاصی کانال، خبر و واکنش بازار، آنچین، مشتقات، آکادمی و همهٔ ابزارهای entekhab.net.">
 <link rel="icon" href="/favicon.ico">
 <link rel="preload" href="/assets/fonts/Vazirmatn-Black.woff2?v=1" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/tv/tv.css?v=5">
+<link rel="stylesheet" href="/tv/tv.css?v=6">
 </head>
 <body>
 <div id="tv" aria-live="off">
@@ -47,7 +47,11 @@
 </div>
 <script src="/assets/vendor/three/three.min.js"></script>
 <script src="/assets/vendor/qrcode.js?v=1"></script>
-<script src="/tv/tv3d.js?v=2"></script>
-<script src="/tv/tv.js?v=6"></script>
+<script src="/assets/land.js"></script>
+<script src="/assets/world/math.js"></script>
+<script src="/tv/tv3d.js?v=3"></script>
+<script src="/tv/seg.js?v=1"></script>
+<script src="/tv/sound.js?v=1"></script>
+<script src="/tv/tv.js?v=7"></script>
 </body>
 </html>

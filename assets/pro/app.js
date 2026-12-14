@@ -340,11 +340,14 @@
   function dnC() { return st.look.dn; }
   /* used by sane() below, so they are set before the saved state is read */
   var HEX = /^#[0-9a-f]{6}$/i, SRCS = ['close', 'open', 'high', 'low', 'hl2', 'hlc3', 'ohlc4', 'hlcc4'], WIDTHS = [0.5, 1, 1.5, 2, 3, 4, 5, 6, 8], SRCOK = Object.create(null);
-  var st = sane(S.get('ek_pro', null));
+  /* the TV channel (/tv/) shows one chart in a frame: it hands the chart over itself (?tv=1) and nothing of it is saved,
+     so a visitor's own /market/ is never touched */
+  var TVM = null; if (/[?&]tv=1(?:&|$)/.test(location.search) && window.parent !== window) { try { TVM = window.parent.__ekTVState || null; } catch (e) { TVM = null; } }
+  var st = sane(TVM || S.get('ek_pro', null));
   /* 2026-12-05: the default indicator is Kurdistani Volume. A chart still holding only the old default (Style Cycle,
      untouched) gets the new one, once; Style Cycle stays in the list under Coin_Kurd */
   try {
-    if (!S.get('ek_kvol_def', 0)) {
+    if (!TVM && !S.get('ek_kvol_def', 0)) {
       var mig = 0;
       st.charts.forEach(function (c) { var x = c.inds; if (x.length === 1 && x[0].id === 'ksc' && !x[0].off && JSON.stringify(I.params('ksc', x[0].p)) === JSON.stringify(I.params('ksc', {}))) { c.inds = [{ id: 'kvol', p: I.params('kvol', {}), u: P.uid() }]; mig = 1; } });
       if (mig) S.set('ek_pro', st);
@@ -353,7 +356,7 @@
   } catch (e) { }
   /* 2026-12-12: TradingView's look is the page's look. A workspace still on the old untouched start (Retro) moves to it, once */
   try {
-    if (!S.get('ek_tvlook', 0)) {
+    if (!TVM && !S.get('ek_tvlook', 0)) {
       if (JSON.stringify(st.look) === JSON.stringify(saneLook(lookRetro0()))) { st.look = look0(); S.set('ek_pro', st); }
       S.set('ek_tvlook', 1);
     }
@@ -446,6 +449,7 @@
   function redrawAll() { cells.forEach(function (c) { if (c.drawer) c.drawer.update(); c.ovl.update(); }); emit('draws', null); }
   function writeNow() {
     clearTimeout(saveT); saveT = null;
+    if (TVM) return;
     var at = Date.now(), ok1 = S.set('ek_pro', st), ok2 = writeDraws(at);
     if (ok1) stLast = lsRaw('ek_pro');
     if (ok1 && ok2) S.set('ek_pro_at_cache', at);
@@ -702,6 +706,7 @@
 
   /* ================================================================ a chart cell */
   var cells = [];
+  if (TVM) window.__ekTV = { cells: function () { return cells; } };
   function Cell(i) {
     this.i = i; this.cfg = st.charts[i]; this.bars = []; this.disp = []; this.series = {}; this.state = 'load'; this.sub = null; this.replay = null;
     var self = this;

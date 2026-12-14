@@ -1,9 +1,9 @@
 /* entekhab.net/tv — «تلویزیون انتخاب»: a 24-hour channel made of the site itself.
    A rule-based director picks what to show next from the site's own data (news, calendar, fear & greed, regime,
-   derivatives, ETF flows, the price) and walks through every section of the site: Coin_Kurd's own indicators on four
-   charts, market pages, the academy, its films, quotes, scenarios and the site's tools.
-   With ?stream=1 (the YouTube stream's own browser) the chart segments drive /market/ with its four-chart layout; for
-   any other visitor they become cards, so nobody's saved /market/ workspace is ever touched. */
+   derivatives, ETF flows, the price, the observatory, the Bitcoin network, the whales) and walks through the site:
+   Coin_Kurd's own indicators, one at a time on the real flat /market chart, market pages, the academy, films, quotes.
+   The chart opens /market/?tv=1, which reads its layout from this page and never saves anything, so nobody's saved
+   /market/ workspace is touched. Segments made of the site's data are in seg.js; sound is in sound.js. */
 (function () {
   'use strict';
   var d = document, de = d.documentElement, Q = new URLSearchParams(location.search), STREAM = Q.get('stream') === '1';
@@ -13,10 +13,15 @@
   var SRV = 'https://77-216-236-152.sslip.io/v1/', API = 'https://sig.entekhab.net/v1/';
 
   /* ---------- what the channel shows ---------- */
-  /* Coin_Kurd's own indicators, four on screen at a time (Omid, Dec 14) */
-  var IDS = ['kurdistan-eagle-v2', 'kurdistani-mokri', 'kurdistan-omid-d-mokri', 'kurdistan-roj', 'kurdistan-eagle-pro', 'kurdistan-eagle-pro-md3po'];
-  var TFS = ['1m', '5m', '1h', '4h', '1d'];
-  var TFN = { '1m': '۱ دقیقه', '5m': '۵ دقیقه', '1h': '۱ ساعت', '4h': '۴ ساعت', '1d': 'روزانه' };
+  /* Coin_Kurd's own indicators: ONE at a time, on a flat chart, each on the timeframes it is made for (Omid, Dec 14):
+     Eagle v2 on 4h and daily, Roj or Omid D Mokri on 1h and 2h, Mokri on 1m, 5m and 15m */
+  var TFMAP = { '1d': ['kurdistan-eagle-v2'], '4h': ['kurdistan-eagle-v2'], '2h': ['kurdistan-omid-d-mokri', 'kurdistan-roj'], '1h': ['kurdistan-roj', 'kurdistan-omid-d-mokri'],
+    '15m': ['kurdistani-mokri'], '5m': ['kurdistani-mokri'], '1m': ['kurdistani-mokri'] };
+  var IDS = ['kurdistan-eagle-v2', 'kurdistan-roj', 'kurdistan-omid-d-mokri', 'kurdistani-mokri'];
+  var TFS = ['1m', '5m', '15m', '1h', '2h', '4h', '1d'];
+  var TFN = { '1m': '۱ دقیقه', '5m': '۵ دقیقه', '15m': '۱۵ دقیقه', '1h': '۱ ساعته', '2h': '۲ ساعته', '4h': '۴ ساعته', '1d': 'روزانه' };
+  /* every chapter shows five charts, from the big picture down and back; the two sets take turns */
+  var SLOTS = [['4h', '1h', '15m', '1d', '5m'], ['1d', '2h', '5m', '4h', '1m']];
   /* forex on the site has daily reference rates only, too few candles for the indicators: gold, silver and the Nasdaq-100
      run on their perpetual futures, which trade around the clock */
   var SYMS = [
@@ -229,7 +234,6 @@
   function dash() {
     var m = D.market || {}, f = m.fng, g = m.global || {}, r = D.regime && D.regime.now, sc = D.score && D.score.coins && D.score.coins.BTC, e = D.etf && D.etf.btc && D.etf.btc.last, dv = D.derivatives || {};
     var T = [];
-    if (f) T.push(['ترس و طمع', fn(f.value, 0), FGN(f.value), f.value <= 40 ? 'dn' : f.value >= 60 ? 'up' : '']);
     if (sc) T.push(['امتیاز هوشمند BTC', fn(sc.score, 0) + '/۱۰۰', sc.score < 40 ? 'ضعیف' : sc.score < 60 ? 'متوسط' : 'قوی', sc.score < 40 ? 'dn' : sc.score >= 60 ? 'up' : '']);
     if (r) T.push(['رژیم بازار', REG[r.top] || r.top, fn(r.days_in, 0) + ' روز', r.top === 'bear' ? 'dn' : r.top === 'bull' ? 'up' : 'ex']);
     if (e) T.push(['جریان ETF بیت‌کوین', (e.t > 0 ? '+' : '') + fn(e.t, 0) + 'M$', 'آخرین روز', cls(e.t)]);
@@ -258,7 +262,8 @@
       if (!L || !Array.isArray(L.list)) throw 0;
       OURS = L; ls.set('ek_ours_list', JSON.stringify(L)); regList(L);   /* /market/ needs the list before it opens a chart with them */
       var have = {}; L.list.forEach(function (x) { have[x.id] = 1; });
-      var ok = IDS.filter(function (id) { return have[id]; }); if (ok.length >= 4) IDS = ok;
+      var ok = IDS.filter(function (id) { return have[id]; }); if (ok.length) IDS = ok;
+      Object.keys(TFMAP).forEach(function (tf) { var a = TFMAP[tf].filter(function (id) { return have[id]; }); if (a.length) TFMAP[tf] = a; });
       return L;
     }).catch(function () { var c = null; try { c = JSON.parse(ls.get('ek_ours_list')); } catch (e) { } if (c && c.list) { OURS = c; regList(c); } return c; });
   }
@@ -268,33 +273,18 @@
     var k = sym + '|' + tf + '|' + id, c = IND[k]; if (c && Date.now() - c.at < 120e3) return c.p;
     var q = 'ind/' + id + '?s=' + encodeURIComponent(sym) + '&tf=' + tf;
     var p = J(SRV + q, 25000).then(null, function () { return J(API + q, 25000); }).then(function (j) {
-      var s = (j && Array.isArray(j.signals) ? j.signals : []).filter(function (x) { return x && (x.side === 'buy' || x.side === 'sell'); }), l = s[s.length - 1];
-      SIG[k] = { side: l ? l.side : null, t: l ? l.t : null, asOf: j && j.asOf, ok: true };
-      return { lines: (j && j.lines) || {}, sig: s, ok: true };
-    }, function () { SIG[k] = { ok: false }; return { lines: {}, sig: [], ok: false }; });
+      var s = (j && Array.isArray(j.signals) ? j.signals : []).filter(function (x) { return x && (x.side === 'buy' || x.side === 'sell') && isFinite(x.t); }), l = s[s.length - 1];
+      SIG[k] = { side: l ? l.side : null, t: l ? l.t : null, entry: l ? +l.entry : null, asOf: j && j.asOf, ok: true };
+      return { lines: (j && j.lines) || {}, sig: s, segs: (j && j.segs) || [], ok: true };
+    }, function () { SIG[k] = { ok: false }; return { lines: {}, sig: [], segs: [], ok: false }; });
     IND[k] = { at: Date.now(), p: p }; return p;
   }
   function lastSig(sym, tf, id) { return indData(sym, tf, id).then(function () { return SIG[sym + '|' + tf + '|' + id]; }); }
   function sideFa(s) { return s === 'buy' ? 'خرید' : s === 'sell' ? 'فروش' : '—'; }
 
-  /* candles for the 3D canyon: Binance spot or futures, the site's own store when those are away */
-  var BARS = {};
-  function bars(sym, tf) {
-    var k = sym.s + '|' + tf, c = BARS[k]; if (c && Date.now() - c.at < 60e3) return c.p;
-    var map = function (a) { return (a || []).map(function (r) { return { t: Math.round(r[0] / (r[0] > 1e11 ? 1000 : 1)), o: +r[1], h: +r[2], l: +r[3], c: +r[4] }; }).filter(function (b) { return isFinite(b.c); }); };
-    var perp = /_PERP$/.test(sym.s), base = sym.s.replace(/_PERP$/, '');
-    var u = perp ? 'https://fapi.binance.com/fapi/v1/klines?symbol=' + base + 'USDT&interval=' + tf + '&limit=90' : 'https://data-api.binance.vision/api/v3/klines?symbol=' + base + 'USDT&interval=' + tf + '&limit=90';
-    var p = J(u, 12000).then(map).then(function (b) { if (b.length < 10) throw 0; return b; }).catch(function () {
-      var tf2 = tf === '1d' ? '1d' : tf === '4h' ? '4h' : '1h', n = new Date(), m = function (dt) { return dt.getUTCFullYear() + '-' + String(dt.getUTCMonth() + 1).padStart(2, '0'); };
-      var prev = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth() - 1, 1)), prev2 = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth() - 4, 1));
-      var files = tf2 === '1d' ? [m(prev2), m(prev), m(n)] : [m(prev), m(n)];
-      return Promise.all(files.map(function (f) { return J('/data/ohlc/' + sym.s + '/' + tf2 + '/' + f + '.json').catch(function () { return []; }); })).then(function (a) { return map([].concat.apply([], a)).slice(-90); });
-    });
-    BARS[k] = { at: Date.now(), p: p }; return p;
-  }
-
   /* ---------- the stage ---------- */
-  var G = window.TV3D || { candles: function () { }, city: function () { }, gauge: function () { }, flow: function () { }, orbit: function () { }, warp: function () { }, busy: function () { }, shake: function () { }, tint: function () { }, flash: function () { } };
+  var G = window.TV3D || { flow: function () { }, globe: function () { }, warp: function () { }, busy: function () { }, shake: function () { }, tint: function () { }, flash: function () { } };
+  var S = window.TVSEG || null, SND = window.TVSND || { cue: function () { }, speak: function () { return Promise.resolve(false); }, setMood: function () { }, on: false, credit: '' };
   var frame = $('tvFrame'), scr = $('tvFrameBox'), card = $('tvCard'), cur = null, l3T = 0, scrollT = 0;
   function sting(text, then) {
     var s = $('tvSting'); $('tvStingT').textContent = text || '';
@@ -305,7 +295,8 @@
     var l = $('tvL3'); clearTimeout(l3T);
     l.classList.remove('on', 'mini');
     setTimeout(function () { $('tvL3K').textContent = k; $('tvL3T').textContent = t; $('tvL3D').textContent = desc || ''; void l.offsetWidth; l.classList.add('on'); }, 350);
-    l3T = setTimeout(function () { l.classList.add('mini'); }, 12000);
+    /* over a full screen the lower third leaves after a few seconds, so it never sits on the chart or the page */
+    l3T = setTimeout(function () { if (cur && cur.url && cur.mode === 'front') l.classList.remove('on'); else l.classList.add('mini'); }, cur && cur.url && cur.mode === 'front' ? 7500 : 12000);
   }
   function cleanFrame() {
     var w, doc; try { w = frame.contentWindow; doc = frame.contentDocument; } catch (e) { return; }
@@ -359,21 +350,28 @@
     $('tvNowT').textContent = sc.title; $('tvNowS').textContent = sc.kicker && sc.kicker !== 'تلویزیون انتخاب' ? sc.kicker : '';
     var c = $('tvCtx'); c.classList.remove('on');
     if (sc.ctx) setTimeout(function () { c.innerHTML = sc.ctx; c.classList.add('on'); }, 500);
-    var qb = $('tvQrBox'); if (sc.qr) { qr(sc.qr, sc.qrl); qb.classList.remove('off'); } else qb.classList.add('off');
+    /* nothing may sit on top of anything else: the QR and the corner tiles appear only where the stage leaves room */
+    var c0 = card.firstElementChild, wide = c0 && /\b(wide|quote|tall)\b/.test(c0.className), sideOnly = c0 && /\bside-only\b/.test(c0.className);
+    var qb = $('tvQrBox'); if (sc.qr && !wide && sc.mode !== 'front') { qr(sc.qr, sc.qrl); qb.classList.remove('off'); } else qb.classList.add('off');
     $('tvNext').textContent = (QUEUE[0] && QUEUE[0].title) || 'سرخط بازار';
-    $('tvDash').classList.toggle('off', !!(sc.ctx || sc.card || sc.url));   /* the corner dashboard only over a clear stage */
+    $('tvDash').classList.toggle('off', !!(sc.ctx || sc.url || wide || (c0 && !sideOnly)));
   }
 
   /* ---------- the scene queue ---------- */
-  var QUEUE = [], timer = 0, lastChange = Date.now();
+  var QUEUE = [], timer = 0, lastChange = Date.now(), SCI = [];
+  function every(f, ms) { var t = setInterval(f, ms); SCI.push(t); return t; }      /* a scene's own clocks stop with the scene */
+  function later(f, ms) { var sc = cur; var t = setTimeout(function () { if (cur === sc) f(); }, ms); SCI.push(t); return t; }
   function play(sc) {
+    SCI.forEach(function (t) { clearInterval(t); clearTimeout(t); }); SCI = []; clearMark();
     cur = sc; lastChange = Date.now();
     sting(sc.sting || sc.title, function () {
       d.getElementById('tv').classList.toggle('red', !!sc.brk);
       Promise.resolve(sc.prep ? sc.prep(sc) : null).catch(function () { }).then(function () {
         try { if (sc.set) sc.set(); else G.warp({}); } catch (e) { }
         if (sc.url) showFrame(sc.url, sc.mode); else hideFrame();
-        showCard(sc.card ? sc.card(sc) : '');
+        var html = ''; try { html = sc.card ? sc.card(sc) : ''; } catch (e) { html = ''; }
+        showCard(html);
+        if (sc.live && card.firstElementChild) try { sc.live(card.firstElementChild); } catch (e) { }
         lower(sc.kicker || 'تلویزیون انتخاب', sc.title, sc.desc);
         side(sc); prog(sc.dur);
         if (sc.brk) G.shake(1.4);
@@ -390,112 +388,135 @@
   function push(a) { Array.prototype.push.apply(QUEUE, a.filter(Boolean)); }
   function interrupt(a) { QUEUE = a.filter(Boolean).concat(QUEUE); clearTimeout(timer); next(); }
 
-  /* ---------- 3D acts built from the site's data ---------- */
-  function setCity() {
-    var L = ((D.market && D.market.coins) || []).filter(function (c) { return !/B$/.test(c.coin) || c.coin === 'BNB'; }).slice(0, 40).map(function (c) { return { s: c.coin, chg: c.chg24 }; });
-    G.city({ coins: L });
-  }
-  function setGauge() { var f = (D.market || {}).fng; G.gauge({ value: f ? f.value : 50, name: f ? FGN(f.value) : '', hist: f && f.history ? f.history.map(function (h) { return h[1]; }) : [] }); }
-  function setFlow() {
-    var F = (D.mm_flow && D.mm_flow.f) || {}, L = Object.keys(F).map(function (c) { var x = F[c]['1d']; return x ? { s: c, v: x[0], t: (x[0] >= 0 ? '+' : '−') + (Math.abs(x[0]) / 1e6).toFixed(0) + 'M$' } : null; }).filter(Boolean)
-      .sort(function (a, b) { return Math.abs(b.v) - Math.abs(a.v); }).slice(0, 10);
-    G.flow({ coins: L, core: 'جریان پول ۲۴ ساعت' });
-  }
-  function setOrbit() {
-    var g = (D.market || {}).global || {}, p = g.pct || {}, other = 100 - (g.btc_d || 0) - (g.eth_d || 0) - (g.stable_d || 0);
-    G.orbit({ parts: [{ n: 'بیت‌کوین', v: g.btc_d || 54, c: 0xf7931a }, { n: 'اتریوم', v: g.eth_d || 10, c: 0x8b9cff }, { n: 'استیبل‌کوین‌ها', v: g.stable_d || 12, c: 0x26a17b }, { n: 'XRP', v: p.xrp || 2.5, c: 0x9ca3af }, { n: 'BNB', v: p.bnb || 3, c: 0xf3ba2f }, { n: 'سولانا', v: p.sol || 2, c: 0x14f195 }, { n: 'بقیه', v: Math.max(1, other - (p.xrp || 0) - (p.bnb || 0) - (p.sol || 0)), c: 0xa78bfa }] });
-  }
-  function setCandles(sym, tf, ids, title) {
-    return Promise.all([bars(sym, tf)].concat(ids.map(function (id) { return indData(sym.s, tf, id); }))).then(function (r) {
-      var B = r[0];
-      var lanes = ids.map(function (id, j) {
-        var dta = r[j + 1], sty = OSTY[id] || {};
-        var lines = Object.keys(dta.lines || {}).slice(0, 6).map(function (k) { return { c: (sty[k] && /^#[0-9a-f]{6}$/i.test(sty[k].color)) ? sty[k].color : '#f7931a', v: dta.lines[k] }; });
-        return { name: iname(id), lines: lines, sig: dta.sig };
-      });
-      G.candles({ bars: B, lanes: lanes, title: title });
-    });
-  }
-  function act(kind, title, kicker, desc, dur, extra) {
-    var f = { city: setCity, gauge: setGauge, flow: setFlow, orbit: setOrbit }[kind];
-    return Object.assign({ title: title, kicker: kicker, desc: desc, dur: dur || 30, set: f }, extra || {});
-  }
+  /* ---------- 3D: the money-flow ring (labels drawn readable, flat, never moving through each other) ---------- */
+  function setFlow() { G.flow({ coins: S ? S.flowData(D) : [], core: 'جریان پول ۲۴ ساعت' }); }
+  function setGlobe() { G.globe({ nodes: S && S.X.chain && S.X.chain.nodes }); }
+  function warp(c, sp) { G.warp(c ? { color: c, speed: sp || 14 } : { speed: sp || 14 }); }
 
   /* ---------- scenes ---------- */
+  /* the site's own pages: data pages fill the screen flat (front), the rest float beside a short card */
+  var FRONT = /^\/(heatmap|bubbles|money-flow|etf|whales|world|onchain|charts|liquidity|derivatives|calendar|market|battle)\b/;
   function pageScene(path, k, extra) {
     var p = PG[path] || [path, path, '', 'more'];
     var u = path + (path.indexOf('#') >= 0 ? '' : (path.indexOf('?') >= 0 ? '&' : '?') + 'lang=fa');
     if (path.indexOf('#') >= 0) u = path.replace('#', '?lang=fa#');
     if (path === '/battle/') u = '/battle/?stream=1&lang=fa';
-    var battle = path === '/battle/', facts = pageCtx(path);
-    return Object.assign({ title: p[1], kicker: k || 'گشتی در انتخاب', desc: p[2], url: u, dur: battle ? 90 : 55, mode: battle ? 'front' : 'holoL',
-      scroll: path.indexOf('#') < 0 && !battle && path !== '/market/' && path !== '/station/', qr: 'https://' + SITE + path,
-      set: function () { G.warp({ color: 0x7c3aed, speed: 18 }); },
-      card: battle ? null : function () { return '<div class="cd side-only">' + K(k || 'گشتی در انتخاب') + '<h2>' + kin(esc(p[1])) + '</h2><p>' + kin(esc(p[2])) + '</p><div class="gl" style="padding:10px 14px;animation:rise .8s 1.2s both">' + facts + '</div></div>'; } }, extra || {});
+    var battle = path === '/battle/', front = FRONT.test(path) || (extra && extra.mode === 'front'), facts = pageCtx(path);
+    return Object.assign({ title: p[1], kicker: k || 'گشتی در انتخاب', desc: front ? (p[2] + ' • ' + SITE + path.replace(/[?#].*$/, '')) : p[2], url: u, dur: battle ? 90 : front ? 48 : 52, mode: front ? 'front' : 'holoL',
+      scroll: path.indexOf('#') < 0 && !battle && !/^\/(market|station|world|bubbles|heatmap)\//.test(path), qr: 'https://' + SITE + path,
+      set: function () { warp(null, 16); },
+      card: front ? null : function () { return '<div class="cd side-only">' + K(k || 'گشتی در انتخاب') + '<h2>' + kin(esc(p[1])) + '</h2><p>' + esc(p[2]) + '</p>' + (facts ? '<div class="gl facts">' + facts + '</div>' : '') + '</div>'; } }, extra || {});
   }
   function pageCtx(path) {
-    var m = D.market || {}, f = m.fng, g = m.global || {}, out = [];
+    var m = D.market || {}, g = m.global || {}, out = [];
     function F(t) { out.push('<div class="tv-fact">' + t + '</div>'); }
-    if (/fear-greed|sentiment/.test(path) && f) F('شاخص ترس و طمع امروز: <b>' + fn(f.value, 0) + '</b> (' + FGN(f.value) + ')');
-    if (/heatmap|bubbles|sectors|coins|#command/.test(path) && g.mcap) { F('ارزش کل بازار: <b>' + big(g.mcap) + ' دلار</b> <span class="' + cls(g.mcap_chg24) + '">' + pct(g.mcap_chg24) + '</span>'); F('دامیننس بیت‌کوین: <b>' + fn(g.btc_d, 1) + '٪</b>'); }
-    if (/etf/.test(path) && D.etf && D.etf.btc && D.etf.btc.last) { var e = D.etf.btc.last; F('آخرین روز: <b class="' + cls(e.t) + '">' + (e.t > 0 ? '+' : '') + fn(e.t, 1) + ' میلیون دلار</b>'); if (D.etf.btc.w5) F('پنج روز اخیر: <b class="' + cls(D.etf.btc.w5.t) + '">' + fn(D.etf.btc.w5.t, 0) + ' میلیون دلار</b>'); }
-    if (/derivatives|liquidation/.test(path) && D.derivatives) { var dv = D.derivatives; F('اوپن اینترست کل: <b>' + big(dv.total_oi_usd) + ' دلار</b>'); if (dv.regime_read && dv.regime_read.BTC && dv.regime_read.BTC.fa) F(esc(dv.regime_read.BTC.fa.split('.')[0]) + '.'); }
+    if (/sectors|coins|#command/.test(path) && g.mcap) { F('ارزش کل بازار: <b>' + big(g.mcap) + ' دلار</b> <span class="' + cls(g.mcap_chg24) + '">' + pct(g.mcap_chg24) + '</span>'); F('دامیننس بیت‌کوین: <b>' + fn(g.btc_d, 1) + '٪</b>'); }
     if (/regime/.test(path) && D.regime && D.regime.now) { var r = D.regime.now; F('رژیم فعلی بیت‌کوین: <b>' + (REG[r.top] || r.top) + '</b>، ' + fn(r.days_in, 0) + ' روز'); }
-    if (/calendar/.test(path) && calNext) F('رویداد مهم بعدی: <b>' + esc(evName(calNext)) + '</b>');
-    if (/news|today/.test(path)) news().slice(0, 3).forEach(function (n) { F('• ' + esc(n.tfa || n.title)); });
-    if (/dashboard|#intel/.test(path) && D.score && D.score.coins) ['BTC', 'ETH', 'XRP', 'BNB'].forEach(function (c) { var s = D.score.coins[c]; if (s) F(c + ': امتیاز <b>' + fn(s.score, 0) + '</b> از ۱۰۰'); });
-    if (/money-flow/.test(path) && D.mm_flow && D.mm_flow.f) ['BTC', 'ETH', 'SOL'].forEach(function (c) { var x = D.mm_flow.f[c] && D.mm_flow.f[c]['1d']; if (x) F(c + ' در ۲۴ ساعت: <b class="' + cls(x[0]) + '">' + big(x[0]) + ' دلار</b>'); });
-    F('روی سایت: <b class="ltr">' + SITE + esc(path.replace(/#.*$/, '')) + '</b>');
+    if (/news|today/.test(path)) news().slice(0, 2).forEach(function (n) { F(esc(n.tfa || n.title)); });
+    if (/dashboard|#intel/.test(path) && D.score && D.score.coins) ['BTC', 'ETH', 'XRP'].forEach(function (c) { var s2 = D.score.coins[c]; if (s2) F(c + ': امتیاز <b>' + fn(s2.score, 0) + '</b> از ۱۰۰'); });
     return out.join('');
   }
 
-  /* chart: first the 3D canyon (four lanes, four indicators, their lines and signals), then the real four charts of /market/ */
+  /* ---------- the chart: the real /market, one chart, one indicator, flat, exactly as its code draws ---------- */
   var VIEW = 0;
-  function chartIds() { var a = []; for (var j = 0; j < 4; j++) a.push(IDS[(VIEW * 4 + j) % IDS.length]); VIEW++; return a; }
-  function chartState(sym, tf, ids) {
-    return { layout: '4', sync: { sym: false, tf: false, cross: true, time: false, ind: false }, active: 0,
-      charts: ids.map(function (id, j) { return { sym: sym.s, tf: tf, type: 'candle', inds: [{ id: pid(id), p: {}, u: 'tv' + j }], scale: { mode: 0, auto: 1 } }; }) };
+  function chartState(sym, tf, id) {
+    return { layout: '1', sync: { sym: false, tf: false, cross: true, time: false, ind: false }, active: 0,
+      charts: [{ sym: sym.s, tf: tf, type: 'candle', inds: [{ id: pid(id), p: {}, u: 'tv0' }], scale: { mode: 0, auto: 1 } }] };
   }
-  function shareUrl(sym, tf, ids) {
-    var st = chartState(sym, tf, ids), o = { v: 1, l: '4', y: st.sync, c: st.charts, d: {} };
+  function shareUrl(sym, tf, id) {
+    var st = chartState(sym, tf, id), o = { v: 1, l: '1', y: st.sync, c: st.charts, d: {} };
     var b = btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     return 'https://' + SITE + '/market/#s=j' + b;
   }
-  function chartScenes(sym, tf, extra) {
-    var ids = chartIds(), qrU = shareUrl(sym, tf, ids);
-    var ctx = '<h4>' + esc(sym.n) + ' • ' + esc(TFN[tf] || tf) + '</h4><div class="tvSigs">' + ids.map(function (id) { return '<div class="tv-row"><i class="dot" style="background:#555;color:#555"></i><span class="nm">' + esc(iname(id)) + '</span><span class="ag">…</span></div>'; }).join('') + '</div>' +
-      '<div class="tv-tfs">' + TFS.map(function (t) { return '<span class="' + (t === tf ? 'cur' : '') + '">' + esc(TFN[t]) + '</span>'; }).join('') + '</div>';
-    var base = { sym: sym, tf: tf, ids: ids, qr: qrU, qrl: SITE + '/market', ctx: ctx, after: function (sc) { setTimeout(function () { fillSigs(sc); }, 900); setTimeout(function () { fillSigs(sc); }, 20000); } };
-    var a = Object.assign({}, base, { title: sym.n + ' • ' + TFN[tf], kicker: 'سینمای بازار • چهار اندیکاتور کانال', sting: sym.n + ' • ' + TFN[tf],
-      desc: ids.map(iname).join(' • '), dur: STREAM ? 34 : 60, set: function () { setCandles(sym, tf, ids, sym.n + ' • ' + TFN[tf]); } }, extra || {});
-    if (!STREAM) return [a];
-    var b = Object.assign({}, base, { title: sym.n + ' • ' + TFN[tf] + ' • نمودار زنده', kicker: 'بازار زنده انتخاب', sting: 'نمودار زنده', desc: 'همان چهار اندیکاتور، دقیقاً همان‌طور که کدشان رسم می‌کند',
-      dur: (extra && extra.dur2) || 116, mode: 'front', url: '/market/?mshell=0&lang=fa&tv=' + (VIEW % 9),
-      set: function () { G.warp({ color: 0xf7931a, speed: 10 }); },
-      prep: function () {
-        return oursList().then(function () {
-          var st = null; try { st = JSON.parse(ls.get('ek_pro')); } catch (e) { }
-          st = Object.assign(st && typeof st === 'object' ? st : {}, chartState(sym, tf, ids));
-          ls.set('ek_pro', JSON.stringify(st)); ls.set('ek_pro_at_cache', String(Date.now() + 864e5));
-        });
-      } });
-    return [a, b];
+  function tvWin() { try { return frame.contentWindow; } catch (e) { return null; } }
+  function tvCell() { var w = tvWin(); try { return w && w.__ekTV && w.__ekTV.cells()[0]; } catch (e) { return null; } }
+  function waitCell(sc, ms) {
+    return new Promise(function (res) {
+      var t0 = Date.now();
+      (function poll() {
+        if (cur !== sc) return res(null);
+        var c = tvCell(); if (c && c.main && c.bars && c.bars.length > 30) return res(c);
+        if (Date.now() - t0 > ms) return res(null); setTimeout(poll, 500);
+      })();
+    });
   }
-  function fillSigs(sc) {
-    sc.ids.forEach(function (id, j) {
-      lastSig(sc.sym.s, sc.tf, id).then(function (o) {
-        if (cur !== sc || !o) return; var box = d.querySelector('#tvCtx .tvSigs'); if (!box) return; var row = box.children[j]; if (!row) return;
-        var c = o.side === 'buy' ? '#22c55e' : o.side === 'sell' ? '#ef4444' : '#555';
-        row.innerHTML = '<i class="dot" style="background:' + c + ';color:' + c + '"></i><span class="nm">' + esc(iname(id)) + '</span><span class="sg ' + (o.side === 'buy' ? 'up' : o.side === 'sell' ? 'dn' : '') + '">' + (o.ok ? sideFa(o.side) : 'در حال محاسبه') + '</span><span class="ag">' + (o.t ? ago(o.t) : '') + '</span>';
-        var all = sc.ids.map(function (x) { return SIG[sc.sym.s + '|' + sc.tf + '|' + x]; }).filter(function (x) { return x && x.side; });
-        if (all.length >= 2) {
-          var b = all.filter(function (x) { return x.side === 'buy'; }).length, s = all.length - b, cons = box.parentNode.querySelector('.tv-cons');
-          var txt = b > s ? 'هم‌نظری: <b class="up">' + fn(b, 0) + ' از ' + fn(all.length, 0) + ' خرید</b>' : s > b ? 'هم‌نظری: <b class="dn">' + fn(s, 0) + ' از ' + fn(all.length, 0) + ' فروش</b>' : 'اندیکاتورها <b class="ex">هم‌نظر نیستند</b>';
-          if (!cons) { cons = d.createElement('div'); cons.className = 'tv-cons'; box.after(cons); }
-          cons.innerHTML = txt;
-        }
+  function ease(k) { return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
+  function zoomTo(c, from, to, ms) {
+    var ts = c.chart.timeScale(), r0 = ts.getVisibleLogicalRange(); if (!r0) { try { ts.setVisibleLogicalRange({ from: from, to: to }); } catch (e) { } return Promise.resolve(); }
+    var t0 = performance.now();
+    return new Promise(function (res) {
+      (function f(now) {
+        var k = Math.min(1, (now - t0) / ms), e = ease(k);
+        try { ts.setVisibleLogicalRange({ from: r0.from + (from - r0.from) * e, to: r0.to + (to - r0.to) * e }); } catch (er) { }
+        if (k < 1) requestAnimationFrame(f); else res();
+      })(t0);
+    });
+  }
+  var MKCSS = '.tvmk-r{position:fixed;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:4px solid #fbbf24;box-shadow:0 0 0 7px rgba(251,191,36,.22),0 0 46px #fbbf24;z-index:99999;pointer-events:none;animation:tvmkp 1.3s ease-in-out infinite}' +
+    '@keyframes tvmkp{50%{transform:scale(1.22);box-shadow:0 0 0 14px rgba(251,191,36,.08),0 0 60px #fbbf24}}' +
+    '.tvmk-c{position:fixed;z-index:99999;width:400px;direction:rtl;text-align:right;color:#fff;border-radius:18px;padding:16px 20px;font:700 18px/1.75 Vazirmatn,Tahoma,sans-serif;pointer-events:none;' +
+    'background:linear-gradient(135deg,rgba(124,58,237,.96),rgba(14,165,233,.94));box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.25);animation:tvmki .8s cubic-bezier(.2,.9,.2,1) both}' +
+    '.tvmk-c.sell{background:linear-gradient(135deg,rgba(219,39,119,.96),rgba(234,88,12,.94))}.tvmk-c.info{background:linear-gradient(135deg,rgba(16,185,129,.95),rgba(14,165,233,.94))}' +
+    '.tvmk-c b{display:block;font-size:26px;font-weight:900;line-height:1.35;margin-bottom:4px}.tvmk-c small{display:block;font-size:14px;opacity:.9;margin-top:6px}.tvmk-c i{font-style:normal;direction:ltr;unicode-bidi:isolate}' +
+    '@keyframes tvmki{from{opacity:0;transform:translateY(24px) scale(.94)}}';
+  function clearMark() { var w = tvWin(); try { if (w && w.document) w.document.querySelectorAll('.tvmk-r,.tvmk-c').forEach(function (e) { e.remove(); }); } catch (e) { } }
+  /* a ring on the signal's candle and a small card beside it, drawn inside the chart's own page */
+  function mark(c, i, price, html, kind) {
+    var w = tvWin(), doc; try { doc = w.document; } catch (e) { return; } if (!doc || !doc.body) return;
+    clearMark();
+    if (!doc.getElementById('tvmk-st')) { var st = doc.createElement('style'); st.id = 'tvmk-st'; st.textContent = MKCSS; doc.head.appendChild(st); }
+    var r = c.box.getBoundingClientRect(), x = null, y = null;
+    try { x = c.chart.timeScale().logicalToCoordinate(i); y = price != null ? c.main.priceToCoordinate(price) : null; } catch (e) { }
+    var cd = doc.createElement('div'); cd.className = 'tvmk-c ' + (kind || ''); cd.innerHTML = html;
+    if (x != null && y != null) {
+      var rg = doc.createElement('div'); rg.className = 'tvmk-r'; rg.style.left = (r.left + x) + 'px'; rg.style.top = (r.top + y) + 'px'; doc.body.appendChild(rg);
+      var left = x > r.width * 0.5 ? r.left + x - 460 : r.left + x + 60;
+      cd.style.left = Math.max(r.left + 12, Math.min(r.right - 420, left)) + 'px';
+      cd.style.top = Math.max(r.top + 14, Math.min(r.bottom - 230, r.top + y - 90)) + 'px';
+    } else { cd.style.left = (r.left + 24) + 'px'; cd.style.top = (r.top + 24) + 'px'; }
+    doc.body.appendChild(cd);
+  }
+  function barAt(B, t) { var lo = 0, hi = B.length - 1, k = -1; while (lo <= hi) { var m = (lo + hi) >> 1; if (B[m].t <= t) { k = m; lo = m + 1; } else hi = m - 1; } return k; }
+  /* the chart's own story: open on the recent candles, then glide to the indicator's last signal and explain it */
+  function chartStory(sc) {
+    waitCell(sc, 25000).then(function (c) {
+      if (!c || cur !== sc) return;
+      try { c.chart.applyOptions({ layout: { fontSize: 15 } }); } catch (e) { }
+      var n = c.bars.length; try { c.chart.timeScale().setVisibleLogicalRange({ from: n - 95, to: n + 6 }); } catch (e) { }
+      indData(sc.sym.s, sc.tf, sc.id).then(function (dt) {
+        later(function () {
+          var B = c.bars, N = B.length, s0 = (dt.sig || [])[dt.sig.length - 1], mokri = /mokri$/.test(sc.id) && !/omid/.test(sc.id);
+          if (s0) {
+            var i = barAt(B, s0.t); if (i < 0 || N - i > 400) return;
+            var b = B[i], entry = isFinite(s0.entry) && s0.entry > 0 ? s0.entry : b.c, now = B[N - 1].c, ch = (now / entry - 1) * 100, buy = s0.side === 'buy', k = N - 1 - i;
+            zoomTo(c, Math.max(0, i - 30), Math.min(N + 4, i + 12), 4500).then(function () {
+              if (cur !== sc) return;
+              mark(c, i, buy ? b.l : b.h, '<b>سیگنال ' + (buy ? 'خرید' : 'فروش') + ' ' + esc(iname(sc.id)) + '</b>' +
+                'روی ' + esc(sc.sym.n) + '، تایم‌فریم ' + esc(TFN[sc.tf]) + (k ? '، ' + fn(k, 0) + ' کندل پیش' : '، همین کندل') + '.<br>' +
+                'قیمت ورود: <i>' + px(entry) + '</i><br>از آن لحظه تا الان: <span style="font-weight:900">' + pct(ch) + '</span>' +
+                '<small>خروجی کد خود اندیکاتور است؛ توصیهٔ مالی نیست.</small>', buy ? '' : 'sell');
+              SND.cue('signal', buy);
+              later(function () { clearMark(); zoomTo(c, N - 95, N + 6, 3200); }, 15000);
+            });
+          } else if (mokri) {
+            zoomTo(c, N - 48, N + 6, 4000).then(function () {
+              if (cur !== sc) return;
+              mark(c, N - 1, null, '<b>' + esc(iname(sc.id)) + ' • ساختار بازار</b>مکری روی تایم‌فریم ' + esc(TFN[sc.tf]) + ' خط‌های ساختار را می‌کشد: سقف‌ها و کف‌های مهمی که قیمت به آن‌ها واکنش نشان می‌دهد. شکست هر خط یعنی تغییر ساختار.<small>خروجی کد خود اندیکاتور است؛ توصیهٔ مالی نیست.</small>', 'info');
+              later(function () { clearMark(); zoomTo(c, N - 95, N + 6, 3200); }, 15000);
+            });
+          }
+        }, STREAM ? 15000 : 12000);
       });
     });
+  }
+  function chartScene(sym, tf, extra) {
+    var ids = TFMAP[tf] || [IDS[0]], id = ids[(CH + VIEW) % ids.length]; VIEW++;
+    return Object.assign({ sym: sym, tf: tf, id: id, title: sym.n + ' • ' + TFN[tf] + ' • ' + iname(id), kicker: 'بازار زنده • اندیکاتور کانال', sting: sym.n + ' • ' + TFN[tf],
+      desc: 'دقیقاً همان‌طور که کد اندیکاتور رسم می‌کند • ' + SITE + '/market', dur: 58, mode: 'front', qr: shareUrl(sym, tf, id), qrl: SITE + '/market',
+      url: '/market/?mshell=0&lang=fa&tv=1&k=' + (VIEW % 9),
+      set: function () { warp(0x8b5cf6, 10); },
+      prep: function (sc) { window.__ekTVState = chartState(sym, tf, id); return oursList(); },
+      after: function (sc) { chartStory(sc); } }, extra || {});
   }
 
   /* ---------- cards: kinetic type over the 3D world ---------- */
@@ -505,8 +526,8 @@
     var tiles = [];
     if (b) tiles.push(['بیت‌کوین', '$' + px(LIVE.BTC ? LIVE.BTC.p : b.price), pct(LIVE.BTC ? LIVE.BTC.c : b.chg24)]);
     if (g.mcap) tiles.push(['ارزش کل بازار', '$' + big(g.mcap), pct(g.mcap_chg24)]);
-    if (f) tiles.push(['ترس و طمع', fn(f.value, 0), FGN(f.value)]);
-    if (g.btc_d) tiles.push(['دامیننس', fn(g.btc_d, 1) + '٪', '']);
+    if (g.btc_d) tiles.push(['دامیننس بیت‌کوین', fn(g.btc_d, 1) + '٪', '']);
+    if (f) tiles.push(['ترس و طمع', fn(f.value, 0), FGN(f.value)]);   /* the only place on the channel that shows it (Omid, Dec 14) */
     return '<div class="cd wide">' + K('سرخط بازار') + '<h2>' + kin('بازار در این ساعت') + '</h2><div class="big">' + tiles.map(function (t, i) { return '<div class="gl" style="animation-delay:' + (.4 + i * .15) + 's"><small>' + esc(t[0]) + '</small><b>' + esc(t[1]) + '</b><em class="' + (/^\+/.test(t[2]) ? 'up' : /^−/.test(t[2]) ? 'dn' : '') + '">' + esc(t[2]) + '</em></div>'; }).join('') + '</div>' +
       '<div class="lst">' + N.map(function (n, i) { return '<div class="gl" style="animation-delay:' + (1 + i * .25) + 's"><span class="tag">' + esc(CATN[n.category] || 'خبر') + '</span><span>' + esc(n.tfa || n.title) + ' <small>· ' + esc(n.source || '') + ' • ' + ago(Date.parse(n.date) / 1000) + '</small></span></div>'; }).join('') + '</div></div>';
   }
@@ -552,7 +573,8 @@
       bull.push('هم‌نظری خرید اندیکاتورهای کانال در تایم‌های بالاتر، سناریوی صعودی را تقویت می‌کند.');
       bear.push('سیگنال‌های فروش هم‌زمان در چند تایم‌فریم، هشدار ادامهٔ افت است.');
     }
-    if (f) (f.value <= 25 ? bull : f.value >= 75 ? bear : bull).push('ترس و طمع ' + fn(f.value, 0) + ' (' + FGN(f.value) + ')' + (f.value <= 25 ? '؛ ترس شدید در گذشته بارها نزدیک کف‌ها بوده.' : f.value >= 75 ? '؛ طمع شدید معمولاً نزدیک سقف‌هاست.' : '.'));
+    var cn = S && S.X.chain_now && S.X.chain_now.btc;
+    if (cn && sym.c === 'BTC' && cn.mvrv) (cn.mvrv < 1.2 ? bull : cn.mvrv > 2.8 ? bear : bull).push('MVRV روی ' + fn(cn.mvrv, 2) + (cn.mvrv < 1.2 ? '؛ دارندهٔ میانگین نزدیک بهای تمام‌شده است.' : cn.mvrv > 2.8 ? '؛ سود کاغذی بازار زیاد است.' : '.'));
     if (r && sym.c) (r.top === 'bear' ? bear : bull).push('مدل رژیم: بازار ' + fn(r.days_in, 0) + ' روز است در رژیم «' + (REG[r.top] || r.top) + '».');
     if (dv && dv.avg_funding != null && sym.c) (dv.avg_funding > 0.02 ? bear : bull).push('فاندینگ میانگین ' + fn(dv.avg_funding * 100, 3) + '٪؛ ' + (dv.avg_funding > 0.02 ? 'لانگ‌ها شلوغ‌اند.' : 'اهرم شلوغ نیست.'));
     if (e && sym.c === 'BTC') (e.t >= 0 ? bull : bear).push('آخرین روز ETFها: ' + (e.t > 0 ? '+' : '') + fn(e.t, 0) + ' میلیون دلار.');
@@ -560,15 +582,13 @@
     return '<div class="cd wide">' + K('اگر این شود، آن می‌شود') + '<h2>' + kin(esc(sym.n) + (price ? ' • ' + px(price) : '')) + '</h2><div class="two"><div class="gl bull" style="animation-delay:.6s"><h4 class="up">▲ سناریوی صعودی</h4><ul>' + bull.slice(0, 4).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div><div class="gl bear" style="animation-delay:.9s"><h4 class="dn">▼ سناریوی نزولی</h4><ul>' + bear.slice(0, 4).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div><p class="note">تصویری از شرایط همین لحظه؛ نه پیش‌بینی و نه توصیهٔ مالی.</p></div>';
   }
   function cardConsensus(sym) {
-    var rows = IDS.map(function (id, i) {
-      return '<div class="l" style="animation-delay:' + (.4 + i * .1) + 's">' + esc(iname(id)) + '</div>' + TFS.map(function (tf, j) {
-        var o = SIG[sym.s + '|' + tf + '|' + id]; return '<div style="animation-delay:' + (.4 + i * .1 + j * .05) + 's">' + (o && o.side ? '<b class="' + (o.side === 'buy' ? 'up' : 'dn') + '">' + sideFa(o.side) + '</b>' : '<span class="note">—</span>') + '</div>';
-      }).join('');
-    }).join('');
-    var all = Object.keys(SIG).filter(function (k) { return k.indexOf(sym.s + '|') === 0 && SIG[k].side; }).map(function (k) { return SIG[k].side; });
-    var b = all.filter(function (x) { return x === 'buy'; }).length, s = all.length - b;
-    var head = all.length ? (b > s ? 'بیشتر اندیکاتورها در حالت خریدند: ' + fn(b, 0) + ' در برابر ' + fn(s, 0) : s > b ? 'بیشتر اندیکاتورها در حالت فروش‌اند: ' + fn(s, 0) + ' در برابر ' + fn(b, 0) : 'خرید و فروش برابرند؛ بازار هنوز تصمیم نگرفته') : 'جمع‌بندی تایم‌فریم‌ها';
-    return '<div class="cd wide">' + K('جمع‌بندی ' + sym.n) + '<h2>' + kin(esc(head)) + '</h2><div class="tfgrid"><div class="h"></div>' + TFS.map(function (t) { return '<div class="h">' + esc(TFN[t]) + '</div>'; }).join('') + rows + '</div><p class="note">آخرین سیگنال هر اندیکاتور روی هر تایم‌فریم؛ هرچه هم‌نظری بیشتر، تصویر روشن‌تر. توصیهٔ مالی نیست.</p></div>';
+    var cells = [];
+    TFS.forEach(function (tf) { (TFMAP[tf] || []).forEach(function (id) { var o = SIG[sym.s + '|' + tf + '|' + id]; if (o && o.side) cells.push({ tf: tf, id: id, o: o }); }); });
+    var b = cells.filter(function (x) { return x.o.side === 'buy'; }).length, s2 = cells.length - b;
+    var head = cells.length ? (b > s2 ? 'بیشتر سیگنال‌ها خریدند: ' + fn(b, 0) + ' در برابر ' + fn(s2, 0) : s2 > b ? 'بیشتر سیگنال‌ها فروش‌اند: ' + fn(s2, 0) + ' در برابر ' + fn(b, 0) : 'خرید و فروش برابرند؛ بازار هنوز تصمیم نگرفته') : 'جمع‌بندی تایم‌فریم‌ها';
+    return '<div class="cd wide">' + K('جمع‌بندی ' + sym.n) + '<h2>' + kin(esc(head)) + '</h2><div class="cons">' +
+      cells.slice(0, 8).map(function (x, j) { return '<div class="gl" style="animation-delay:' + (.5 + j * .1) + 's"><small>' + esc(TFN[x.tf]) + '</small><b>' + esc(iname(x.id)) + '</b><em class="' + (x.o.side === 'buy' ? 'up' : 'dn') + '">' + sideFa(x.o.side) + (x.o.t ? ' • ' + ago(x.o.t) : '') + '</em></div>'; }).join('') +
+      '</div><p class="note">آخرین سیگنال هر اندیکاتور روی تایم‌فریم خودش؛ توصیهٔ مالی نیست.</p></div>';
   }
   function cardPromo(p) { return '<div class="cd">' + K('در انتخاب') + '<h2>' + kin(esc(p[1])) + '</h2><p>' + kin(esc(p[2])) + '</p><h3 class="ltr" style="animation:rise .8s 1.5s both">' + SITE + esc(p[0].replace(/#.*$/, '')) + '</h3></div>'; }
   function cardBreaking(n) { return '<div class="cd brk">' + K('خبر فوری • ' + (CATN[n.category] || 'بازار')) + '<h2>' + kin(esc(n.tfa || n.title)) + '</h2><p class="note">' + esc(n.source || '') + ' • ' + ago(Date.parse(n.date) / 1000) + '</p></div>'; }
@@ -607,32 +627,72 @@
       set: function () { G.warp({ color: 0xe11d2e, speed: 22 }); },
       card: function () { return '<div class="cd wide">' + K('فیلم آموزشی • ' + x.f.t) + '<div class="film"><div class="th"><img src="https://i.ytimg.com/vi/' + x.l.v + '/hqdefault.jpg" alt=""></div><div><h2>' + kin(esc(x.l.t)) + '</h2><p>' + esc(x.l.g || '') + '</p><h3>فیلمش اینجاست: <span class="ltr">' + SITE + esc(url) + '</span></h3></div></div></div>'; } };
   }
-  function quoteScene() { var q = pick(QUOTES); return { title: 'جملهٔ امروز', kicker: 'فضای من', desc: '', dur: 18, set: function () { G.warp({ color: 0xffb347, speed: 8 }); }, card: function () { return cardQuote(q); }, qr: 'https://' + SITE + '/me/', qrl: SITE + '/me' }; }
+  function quoteScene() { var q = pick(QUOTES); return { title: 'جملهٔ امروز', kicker: 'فضای من', desc: SND.credit || '', dur: 18, set: function () { G.warp({ color: 0xffb347, speed: 8 }); }, card: function () { return cardQuote(q); }, qr: 'https://' + SITE + '/me/', qrl: SITE + '/me' }; }
   var TK = Math.floor(Math.random() * TALK.length);
   function talkScene() { var t = TALK[TK++ % TALK.length]; return { title: t[0], kicker: 'درک بازار', desc: '', dur: 32, set: function () { G.warp({ color: 0xa78bfa, speed: 12 }); }, card: function () { return cardTalk(t); } }; }
 
   /* ---------- the director: one chapter per market; rules choose the story ---------- */
-  var CH = 0, TOUR = 0, PROMOI = 0, SEEN = {}, DATA_I = 0;
-  var TOURL = PAGES.filter(function (p) { return p[0] !== '/market/' && p[0] !== '/battle/'; }).map(function (p) { return p[0]; });
+  var CH = 0, TOUR = 0, PROMOI = 0, SEEN = {}, OBSI = +ls.get('tv_obs') || 0, OCI = 0, EI = 0, FI = 0, WI = 0;
+  var TOURL = PAGES.filter(function (p) { return !/^\/(market|battle|fear-greed)\/$/.test(p[0]); }).map(function (p) { return p[0]; });
   function fresh(path) { var t = SEEN[path]; return !t || Date.now() - t > 40 * 60e3; }
   function seen(path) { SEEN[path] = Date.now(); }
-  /* the data acts: the site's numbers as 3D sets, each followed by its page on a floating screen */
-  function dataAct() {
-    var m = D.market || {}, f = m.fng, g = m.global || {};
-    var L = [
-      function () { return [act('city', 'نقشهٔ حرارتی بازار', 'شهر بازار', 'هر برج یک ارز؛ ارتفاع یعنی اندازهٔ حرکت، رنگ یعنی جهت', 30, { card: function () { return cardData('نقشهٔ حرارتی', 'ارزش کل بازار ' + big(g.mcap) + ' دلار', 'تغییر ۲۴ ساعت: <b class="' + cls(g.mcap_chg24) + '">' + pct(g.mcap_chg24) + '</b>'); }, qr: 'https://' + SITE + '/heatmap/' }), pageScene('/heatmap/')]; },
-      function () { return [act('gauge', 'شاخص ترس و طمع: ' + (f ? fn(f.value, 0) : '—'), 'دماسنج احساسات', f ? FGN(f.value) : '', 26, { qr: 'https://' + SITE + '/fear-greed/' }), pageScene('/fear-greed/')]; },
-      function () { return [act('flow', 'جریان پول بازار', 'رودخانهٔ پول', 'سبز یعنی ورود پول، قرمز یعنی خروج؛ سرعت ذره‌ها یعنی حجم', 28, { qr: 'https://' + SITE + '/money-flow/' }), pageScene('/money-flow/')]; },
-      function () { return [act('orbit', 'دامیننس: بیت‌کوین ' + fn(g.btc_d, 1) + '٪', 'منظومهٔ بازار', 'سهم هر ارز از کل بازار، به اندازهٔ هر سیاره', 26, { qr: 'https://' + SITE + '/dashboard/' }), pageScene('/dashboard/')]; }
-    ];
-    return L[DATA_I++ % L.length]();
+  function btcP() { return LIVE.BTC ? LIVE.BTC.p : (coin('BTC') || {}).price; }
+  var HALO = [0x8b5cf6, 0x22d3ee, 0x34d399, 0xfbbf24, 0xf472b6];
+
+  /* the observatory: its views in a fixed, logical order (value → holders → money → miners → cycle → leverage), each
+     explained in one card over the turning Earth, then the view itself, live */
+  function obsScenes() {
+    if (!S) return [];
+    var i = OBSI++ % S.OBS.length, o = S.OBS[i]; ls.set('tv_obs', String(OBSI));
+    return [{ title: o.t, kicker: 'رصدخانهٔ انتخاب', sting: 'رصدخانه', desc: 'داده‌های زنجیرهٔ بیت‌کوین، به زبان ساده', dur: 28, set: setGlobe,
+      card: function () { return S.obsCard(i, D.etf, D); } }, pageScene(o.p, 'رصدخانهٔ انتخاب', { dur: 42 })];
+  }
+  function netScene() {
+    if (!S) return null;
+    return { title: 'نگاهی به شبکهٔ بیت‌کوین', kicker: 'زنجیره، زنده', sting: 'شبکهٔ بیت‌کوین', desc: 'بلاک‌ها و انتقال‌های همین چند دقیقه', dur: 42, set: function () { warp(0x22d3ee, 22); },
+      card: function () { return S.netCard(); }, live: function (el) { SCI.push(S.netLive(el, btcP())); }, qr: 'https://' + SITE + '/mempool/' };
+  }
+  function worldScenes() {
+    if (!S || !window.WL) return [];
+    var a = [{ title: 'جهان در همین لحظه', kicker: 'جهان زنده', sting: 'جهان زنده', desc: 'جمعیت، تولد، مرگ، بدهی آمریکا و هزینهٔ نظامی؛ ثانیه به ثانیه', dur: 42, set: setGlobe,
+      card: function () { return S.world(); }, live: function (el) { SCI.push(S.worldLive(el)); } }];
+    if (WI++ % 2) a.push(pageScene('/world/', 'جهان زنده', { dur: 40, mode: 'front' }));
+    return a;
+  }
+  function onchainScenes() {
+    if (!S) return [];
+    var L = S.onchainItems(D), k = OCI++;
+    var sc = k % 3 === 2 ? (function () { var h = S.analysisCard(); return h ? { title: 'تحلیل آنچین انتخاب', kicker: 'آنچین', sting: 'تحلیل آنچین', desc: 'رژیم بازار از دید داده‌های زنجیره', dur: 40, set: function () { warp(0x34d399, 12); }, card: function () { return h; } } : null; })()
+      : L.length ? (function () { var it = L[(k - Math.floor(k / 3)) % L.length]; return { title: 'خبر آنچین', kicker: 'آنچین', sting: 'خبر آنچین', desc: S.noEmoji(it.fa).split('\n')[0].slice(0, 120), dur: 36, set: function () { warp(0x34d399, 12); }, card: function () { return S.onchainCard(it); } }; })() : null;
+    return sc ? [sc].concat(k % 2 ? [pageScene('/onchain/', 'آنچین', { dur: 40, mode: 'front' })] : []) : [];
+  }
+  function whaleScene(e) {
+    if (!S) return null; var h = S.whaleCard(e); if (!h) return null;
+    return { title: 'رادار نهنگ‌ها', kicker: 'نهنگ‌ها', sting: 'نهنگ در حرکت', desc: 'از کجا به کجا؛ با برچسب‌های خود سایت', dur: 32, set: function () { warp(0x22d3ee, 20); },
+      card: function () { return h; }, after: function () { SND.cue('whale'); }, qr: 'https://' + SITE + '/whales/' };
+  }
+  function flowScenes() {
+    var f = FI++ % 2;
+    return [{ title: 'جریان پول ۲۴ ساعت', kicker: 'جریان پول', sting: 'جریان پول', desc: 'ورود و خروج پول به هر ارز در ۲۴ ساعت؛ از داده‌های صفحهٔ جریان پول', dur: 30, set: setFlow },
+      pageScene(f ? '/bubbles/' : '/money-flow/', 'جریان پول')];
+  }
+  function etfScenes() {
+    if (!S) return [];
+    var k = EI++;
+    return [k % 2 ? { title: 'شرکت‌ها، صندوق‌ها و طلا', kicker: 'نهادها', sting: 'نهادها', desc: 'خزانهٔ بیت‌کوین و اتریوم شرکت‌ها، و طلا', dur: 36, set: function () { warp(0xfbbf24, 12); }, card: function () { return S.instCard(D.etf); } }
+      : { title: 'ETFهای بیت‌کوین و اتریوم', kicker: 'نهادها', sting: 'ETF', desc: 'ورود و خروج روزانهٔ پول صندوق‌ها', dur: 36, set: function () { warp(0xfbbf24, 12); }, card: function () { return S.etfCard(D.etf); } },
+      pageScene(k % 2 ? '/charts/treasuries/' : '/etf/', 'نهادها', { dur: 42 })];
+  }
+  function countScene() {
+    if (!S || !S.nextEvents(D).length) return null;
+    return { title: 'شمارش معکوس خبرهای مهم', kicker: 'تقویم اقتصادی', sting: 'شمارش معکوس', desc: 'خبرهای بزرگ اقتصادی پیش رو و واکنش دفعهٔ قبل بازار', dur: 28, set: function () { warp(0xf472b6, 16); },
+      card: function () { return S.countCard(D); }, live: function (el) { SCI.push(S.countLive(el)); }, qr: 'https://' + SITE + '/calendar/' };
   }
   function story() {
-    var m = D.market || {}, f = m.fng, g = m.global || {}, dv = D.derivatives || {}, r = D.regime && D.regime.now, n = news().slice(0, 12), want = [];
+    var m = D.market || {}, g = m.global || {}, dv = D.derivatives || {}, r = D.regime && D.regime.now, n = news().slice(0, 12), want = [];
     function W(p, why) { if (PG[p] && fresh(p)) want.push([p, why]); }
     if (g.mcap_chg24 <= -3) { W('/charts/liquidation-heatmap/', 'افت تند؛ اهرم‌ها کجا جمع شده‌اند؟'); W('/heatmap/', 'بازار در ۲۴ ساعت ' + pct(g.mcap_chg24) + ' تغییر کرده'); }
     if (g.mcap_chg24 >= 3) { W('/bubbles/', 'بازار ' + pct(g.mcap_chg24) + ' بالا رفته؛ کدام ارزها جلوترند؟'); }
-    if (f && f.value <= 20) W('/whales/', 'در ترس شدید نهنگ‌ها چه می‌کنند؟');
     if (dv.avg_funding != null && Math.abs(dv.avg_funding) > 0.02) W('/derivatives/', 'فاندینگ غیرعادی؛ اهرم یک‌طرفه شده');
     if (r && r.next && r.next[r.top] < 0.85) W('/regime/', 'احتمال تغییر رژیم بازار بالا رفته');
     n.forEach(function (x) {
@@ -649,33 +709,40 @@
     for (var k = 0; k < TOURL.length; k++) { var p = TOURL[TOUR++ % TOURL.length]; if (fresh(p)) { seen(p); return pageScene(p); } }
     return pageScene(TOURL[TOUR++ % TOURL.length]);
   }
-  function promo() { var p = PROMO[PROMOI++ % PROMO.length]; seen(p[0]); return [{ title: p[1], kicker: 'در انتخاب', desc: p[2], dur: 14, set: function () { G.warp({ color: 0x22c55e, speed: 30 }); }, card: function () { return cardPromo(p); }, qr: 'https://' + SITE + p[0].replace(/#.*$/, '/') }, pageScene(p[0], 'در انتخاب')]; }
+  function promo() { var p = PROMO[PROMOI++ % PROMO.length]; seen(p[0]); return [{ title: p[1], kicker: 'در انتخاب', desc: p[2], dur: 14, set: function () { warp(0x34d399, 30); }, card: function () { return cardPromo(p); }, qr: 'https://' + SITE + p[0].replace(/#.*$/, '/') }, pageScene(p[0], 'در انتخاب')]; }
   var DIG = [['نهادها', 'قانون و دولت', 'داده‌های زنجیره', 'امنیت و هک'], ['اقتصاد کلان', 'نرخ بهره و تورم', 'سهام', 'کالا و طلا', 'تجارت جهانی'], ['کریپتو', 'تکنیکال', 'نهادها', 'قانون و دولت']];
   function chapter() {
-    var sym = SYMS[CH % SYMS.length], n = CH++;
-    var tfs = TFS.slice(); if (n % 2) tfs.reverse();               /* every other chapter goes from the day down to the minute */
-    var A = [];
-    A.push({ title: 'سرخط بازار', kicker: 'تلویزیون انتخاب', sting: 'سرخط بازار', desc: 'مهم‌ترین خبرها و عددهای این ساعت', dur: 34, set: setCity, card: cardHead, qr: 'https://' + SITE + '/crypto-news/', qrl: SITE + '/crypto-news' });
-    A = A.concat(chartScenes(sym, tfs[0]));
-    A = A.concat(dataAct());
-    A = A.concat(chartScenes(sym, tfs[1]));
+    var sym = SYMS[CH % SYMS.length], n = CH++, T = SLOTS[n % 2], A = [];
+    A.push({ title: 'سرخط بازار', kicker: 'تلویزیون انتخاب', sting: 'سرخط بازار', desc: 'مهم‌ترین خبرها و عددهای این ساعت', dur: 34, set: setGlobe, card: cardHead, qr: 'https://' + SITE + '/crypto-news/', qrl: SITE + '/crypto-news' });
+    A.push(chartScene(sym, T[0]));
+    A = A.concat(obsScenes());
+    A.push(netScene());
+    A.push(chartScene(sym, T[1]));
+    A = A.concat(n % 2 ? onchainScenes() : worldScenes());
+    A.push(whaleScene()); if (n % 2 === 0) A.push(pageScene('/whales/', 'نهنگ‌ها', { dur: 40 }));
+    A.push(chartScene(sym, T[2]));
+    A.push(countScene());
+    A = A.concat(n % 2 ? etfScenes() : flowScenes());
     A.push(talkScene());
     A = A.concat(n % 2 ? [filmScene()] : lessonScenes());
-    A.push({ title: '۲۴ ساعت گذشته', kicker: 'خبرها به تفکیک موضوع', sting: '۲۴ ساعت در یک نگاه', desc: 'منابع خبری بین‌المللی، دسته‌بندی‌شده', dur: 34, set: setOrbit, card: function () { return cardDigest(DIG[n % DIG.length]); }, qr: 'https://' + SITE + '/crypto-news/', qrl: SITE + '/crypto-news' });
-    A = A.concat(chartScenes(sym, tfs[2]));
-    A.push({ title: 'سناریوهای ' + sym.n, kicker: 'اگر این شود، آن می‌شود', sting: 'سناریوها', desc: 'تصویر صعودی و نزولی بر پایهٔ داده‌های همین لحظه', dur: 40, set: function () { setCandles(sym, tfs[2], [], ''); }, card: function () { return cardScenario(sym); } });
-    A.push(story() || tour());
-    A = A.concat(chartScenes(sym, tfs[3]));
+    A.push(chartScene(sym, T[3]));
+    A.push({ title: '۲۴ ساعت گذشته', kicker: 'خبرها به تفکیک موضوع', sting: '۲۴ ساعت در یک نگاه', desc: 'منابع خبری بین‌المللی، دسته‌بندی‌شده', dur: 34, set: function () { warp(0xf472b6, 12); }, card: function () { return cardDigest(DIG[n % DIG.length]); }, qr: 'https://' + SITE + '/crypto-news/', qrl: SITE + '/crypto-news' });
+    A = A.concat(obsScenes());
+    A.push(pageScene(n % 2 ? '/bubbles/' : '/heatmap/', 'نمای کل بازار'));
+    A = A.concat(n % 2 ? worldScenes() : onchainScenes());
+    A.push(chartScene(sym, T[4]));
+    A.push({ title: 'سناریوهای ' + sym.n, kicker: 'اگر این شود، آن می‌شود', sting: 'سناریوها', desc: 'تصویر صعودی و نزولی بر پایهٔ داده‌های همین لحظه', dur: 40, set: function () { warp(0x8b5cf6, 10); }, card: function () { return cardScenario(sym); } });
     A.push(quoteScene());
     A = A.concat(n % 3 === 2 ? [pageScene('/battle/', 'میدان نبرد', { desc: 'خریدارها در برابر فروشنده‌ها، زنده' })] : promo());
-    A = A.concat(chartScenes(sym, tfs[4]));
-    A.push({ title: 'جمع‌بندی ' + sym.n, kicker: 'هم‌نظری اندیکاتورها', sting: 'جمع‌بندی', desc: 'سیگنال‌های همهٔ تایم‌فریم‌ها کنار هم', dur: 30, set: function () { G.warp({ color: 0xf7931a, speed: 26 }); }, card: function () { return cardConsensus(sym); }, qr: 'https://' + SITE + '/indicators/', qrl: SITE + '/indicators' });
-    A.push(tour());
+    A = A.concat(n % 2 ? flowScenes() : etfScenes());
+    A.push({ title: 'جمع‌بندی ' + sym.n, kicker: 'هم‌نظری اندیکاتورها', sting: 'جمع‌بندی', desc: 'سیگنال‌های همهٔ تایم‌فریم‌ها کنار هم', dur: 30, set: function () { warp(0xfbbf24, 22); }, card: function () { return cardConsensus(sym); }, qr: 'https://' + SITE + '/indicators/', qrl: SITE + '/indicators',
+      prep: function () { return Promise.all(TFS.map(function (tf) { return Promise.all((TFMAP[tf] || []).map(function (id) { return lastSig(sym.s, tf, id); })); })).catch(function () { }); } });
+    A.push(story() || tour());
     push(A);
   }
 
   /* ---------- interrupts ---------- */
-  var newsSeen = null, calDone = {}, moveAt = 0;
+  var newsSeen = null, calDone = {}, moveAt = 0, whAt = 0;
   function checkNews() {
     var N = news(); if (!N.length) return;
     if (newsSeen === null) { newsSeen = {}; N.forEach(function (x) { newsSeen[x.id || x.url] = 1; }); return; }
@@ -683,8 +750,9 @@
     N.forEach(function (x) { newsSeen[x.id || x.url] = 1; });
     var top = fr.filter(function (x) { return x.category !== 'news'; })[0] || fr[0];
     if (!top || (cur && cur.brk)) return;
-    interrupt([{ brk: 1, title: top.tfa || top.title, kicker: 'خبر فوری', sting: 'خبر فوری', desc: top.source || '', dur: 24, set: setCity, card: function () { return cardBreaking(top); }, qr: 'https://' + SITE + '/crypto-news/', qrl: SITE + '/crypto-news' },
-      act('city', 'واکنش بازار', 'بعد از خبر', 'بازار به این خبر چطور واکنش نشان می‌دهد؟', 26)]);
+    SND.cue('news');
+    interrupt([{ brk: 1, title: top.tfa || top.title, kicker: 'خبر فوری', sting: 'خبر فوری', desc: top.source || '', dur: 24, set: function () { warp(0xf472b6, 34); }, card: function () { return cardBreaking(top); }, qr: 'https://' + SITE + '/crypto-news/', qrl: SITE + '/crypto-news' },
+      chartScene(SYMS[0], '5m', { title: 'واکنش بیت‌کوین به خبر', kicker: 'بعد از خبر' })]);
     alertChip('خبر فوری');
   }
   function checkCal() {
@@ -693,11 +761,11 @@
       var k = e.t + e.n;
       if (e.t - now < 12 * 60 && e.t - now > 60 && !calDone[k + 'a']) {
         calDone[k + 'a'] = 1;
-        interrupt([{ title: evName(e), kicker: 'تقویم اقتصادی', sting: 'رویداد مهم اقتصادی', desc: 'کمتر از ۱۲ دقیقه تا انتشار', dur: 30, set: function () { G.warp({ color: 0x7c3aed, speed: 40 }); }, card: function () { return cardCal(e); }, qr: 'https://' + SITE + '/calendar/', qrl: SITE + '/calendar' }, pageScene('/calendar/', 'تقویم اقتصادی', { dur: 45 })]);
+        interrupt([countScene() || { title: evName(e), kicker: 'تقویم اقتصادی', sting: 'رویداد مهم اقتصادی', desc: 'کمتر از ۱۲ دقیقه تا انتشار', dur: 30, set: function () { warp(0x8b5cf6, 40); }, card: function () { return cardCal(e); } }, pageScene('/calendar/', 'تقویم اقتصادی', { dur: 45 })]);
       }
       if (now - e.t > 60 && now - e.t < 15 * 60 && !calDone[k + 'b']) {
         calDone[k + 'b'] = 1;
-        interrupt(chartScenes(SYMS[0], '1m', { title: 'واکنش بازار به ' + evName(e), kicker: 'بعد از انتشار' }));
+        interrupt([chartScene(SYMS[0], '1m', { title: 'واکنش بیت‌کوین به ' + evName(e), kicker: 'بعد از انتشار' })]);
       }
     });
   }
@@ -706,23 +774,60 @@
     var now = HIST[HIST.length - 1], old = HIST.filter(function (h) { return now[0] - h[0] >= 14 * 60e3; }).pop(); if (!old) return;
     var ch = (now[1] / old[1] - 1) * 100; if (Math.abs(ch) < 1.2) return;
     moveAt = Date.now();
-    interrupt([{ brk: 1, title: 'بیت‌کوین ' + pct(ch) + ' در ۱۵ دقیقه', kicker: 'حرکت تند بازار', sting: 'حرکت تند', dur: 20, set: function () { setCandles(SYMS[0], '1m', [], ''); }, card: function () { return cardMove(ch); } },
-      pageScene('/charts/liquidation-heatmap/', 'حرکت تند بازار', { dur: 45 }), pageScene('/battle/', 'میدان نبرد', { dur: 60 })]);
+    interrupt([{ brk: 1, title: 'بیت‌کوین ' + pct(ch) + ' در ۱۵ دقیقه', kicker: 'حرکت تند بازار', sting: 'حرکت تند', dur: 20, set: function () { warp(ch > 0 ? 0x34d399 : 0xf472b6, 40); }, card: function () { return cardMove(ch); } },
+      chartScene(SYMS[0], '5m', { kicker: 'حرکت تند بازار' }), pageScene('/charts/liquidation-heatmap/', 'حرکت تند بازار', { dur: 45, mode: 'front' })]);
     alertChip('حرکت تند');
   }
-  function alertChip(t) { var a = $('tvAlert'), e = d.createElement('div'); e.textContent = t; a.appendChild(e); setTimeout(function () { e.remove(); }, 60000); }
+  function checkWhale() {   /* a fresh labelled move of $50M or more: the whale cue and its card, at most every half hour */
+    if (!S) return; var e = S.newWhale(); if (!e || Date.now() - whAt < 30 * 60e3 || !cur || cur.brk) return;
+    whAt = Date.now(); var sc = whaleScene(e); if (!sc) return;
+    sc.kicker = 'نهنگ تازه'; interrupt([sc]); alertChip('نهنگ در حرکت');
+  }
+  /* an alert takes the place of «now» at the top for a few seconds, so the two never overlap */
+  function alertChip(t, cl) {
+    var a = $('tvAlert'), e = d.createElement('div'); if (cl) e.className = cl; e.textContent = t;
+    while (a.firstChild) a.removeChild(a.firstChild); a.appendChild(e); TV.classList.add('al');
+    setTimeout(function () { if (e.parentNode) { e.remove(); } if (!a.firstChild) TV.classList.remove('al'); }, 12000);
+  }
+
+  /* ---------- sound: the hourly Persian bulletin, read by the site's own voice ---------- */
+  var lastHour = -1;
+  function bulletin() {
+    var h = +new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tehran', hour: 'numeric', hour12: false }).format(new Date()) % 24, mi = new Date().getUTCMinutes();
+    if (h === lastHour || mi > 3 || !SND.on) return; lastHour = h;
+    var b = LIVE.BTC, e = LIVE.ETH, q = (D.quotes && D.quotes.q) || {}, g = q.GOLD, ev = S && S.nextEvents(D)[0], bl = S && S.net.blocks()[0], T = [];
+    T.push('ساعت ' + h + ' به وقت تهران؛ این‌جا تلویزیون انتخاب است.');
+    if (b) T.push('بیت‌کوین ' + Math.round(b.p) + ' دلار؛ ' + (b.c >= 0 ? 'افزایش ' : 'کاهش ') + Math.abs(b.c).toFixed(1) + ' درصد در بیست و چهار ساعت.');
+    if (e) T.push('اتریوم ' + Math.round(e.p) + ' دلار، ' + (e.c >= 0 ? 'افزایش ' : 'کاهش ') + Math.abs(e.c).toFixed(1) + ' درصد.');
+    if (g && g.p) T.push('هر انس طلا ' + Math.round(g.p) + ' دلار.');
+    if (bl && bl.t) T.push('آخرین بلاک بیت‌کوین ' + Math.max(1, Math.round((Date.now() / 1000 - bl.t) / 60)) + ' دقیقه پیش ساخته شد، با ' + bl.n + ' تراکنش.');
+    if (ev) { var m = Math.round((ev.t - Date.now() / 1000) / 60); if (m > 0 && m < 360) T.push('خبر مهم بعدی: ' + evName(ev) + '؛ ' + (m < 90 ? m + ' دقیقهٔ دیگر.' : Math.round(m / 60) + ' ساعت دیگر.')); }
+    T.push('این گزارش آموزشی است و توصیهٔ مالی نیست.');
+    alertChip('گزارش ساعت ' + fn(h, 0), 'v');
+    SND.speak(T.join(' '));
+  }
 
   /* ---------- start ---------- */
-  (d.fonts && d.fonts.load ? Promise.all([d.fonts.load('900 40px Vazirmatn'), d.fonts.load('700 40px Vazirmatn')]).catch(function () { }) : Promise.resolve()).then(loadAll).then(function () {
+  (d.fonts && d.fonts.load ? Promise.all([d.fonts.load('900 40px Vazirmatn'), d.fonts.load('700 40px Vazirmatn')]).catch(function () { }) : Promise.resolve()).then(function () {
+    return Promise.all([loadAll(), S ? S.load() : null]);
+  }).then(function () {
     after(); return Promise.all([oursList(), academy()]);
   }).then(function () {
     binance(); setInterval(binance, 30000);
     setInterval(function () { checkNews(); checkCal(); }, 60000); checkNews();
+    if (S) {
+      S.net.on(function (b) { SND.cue('block'); alertChip('بلاک تازهٔ بیت‌کوین • ' + fn(b.n, 0) + ' تراکنش', 'b'); });
+      var net = function () { S.net.poll(); setTimeout(S.net.watch, 4000); }; net(); setInterval(net, 20000);
+      S.newWhale(); setInterval(checkWhale, 120000);
+    }
+    setInterval(bulletin, 30000);
     next();
   });
   /* if anything ever sticks, start fresh: a segment longer than ten minutes means the director stopped */
   setInterval(function () { if (Date.now() - lastChange > 10 * 60e3) location.reload(); }, 60000);
   /* the stream runs for days: reload now and then to free memory */
   if (STREAM) setTimeout(function () { location.reload(); }, 20 * 3600e3);
-  window.TVDBG = { next: next, queue: function () { return QUEUE; }, digest: digest };
+  window.TVDBG = { next: next, queue: function () { return QUEUE; }, digest: digest, cur: function () { return cur; }, push: function (k) {
+    var M = { chart: function () { return [chartScene(SYMS[0], '4h')] }, obs: obsScenes, net: function () { return [netScene()]; }, world: worldScenes, onchain: onchainScenes, whale: function () { return [whaleScene()]; }, flow: flowScenes, etf: etfScenes, count: function () { return [countScene()]; }, head: function () { return [{ title: 'سرخط', dur: 34, set: setGlobe, card: cardHead }]; } };
+    QUEUE = (M[k] ? M[k]() : []).filter(Boolean).concat(QUEUE); next(); }, bulletin: function () { lastHour = -1; bulletin(); } };
 })();

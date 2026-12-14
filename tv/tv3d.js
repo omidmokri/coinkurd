@@ -13,18 +13,23 @@
   var Q = STREAM ? 0.62 : Math.min(1.25, devicePixelRatio || 1);           /* internal resolution: 1280×720 × Q */
   function size() { R.setPixelRatio(1); R.setSize(Math.round(1280 * Q), Math.round(720 * Q), false); cv.style.width = '1280px'; cv.style.height = '720px'; }
   size();
-  var S = new T.Scene(); S.background = new T.Color(0x05060a); S.fog = new T.FogExp2(0x05060a, 0.018);
+  var SKY = 0x0d0a2a;                                                     /* deep indigo, never black (Omid, Dec 14: cheerful, lively) */
+  var S = new T.Scene(); S.background = new T.Color(SKY); S.fog = new T.FogExp2(SKY, 0.014);
   var C = new T.PerspectiveCamera(48, 16 / 9, 0.1, 600);
   S.add(new T.AmbientLight(0xffffff, 0.55));
   var sun = new T.DirectionalLight(0xffe2b8, 0.9); sun.position.set(30, 60, 40); S.add(sun);
   var rim = new T.DirectionalLight(0x6d7cff, 0.45); rim.position.set(-40, 20, -50); S.add(rim);
 
   /* ---------- the world that is always there: floor grid, dust, horizon glow ---------- */
-  var grid = new T.GridHelper(600, 120, 0x3a2a12, 0x14161d); grid.position.y = -0.01; S.add(grid);
+  var grid = new T.GridHelper(600, 120, 0x5b3fd6, 0x1e1a4a); grid.position.y = -0.01; S.add(grid);
   var DN = 700, dg = new T.BufferGeometry(), dp = new Float32Array(DN * 3);
   for (var i = 0; i < DN; i++) { dp[i * 3] = (Math.random() - .5) * 260; dp[i * 3 + 1] = Math.random() * 80; dp[i * 3 + 2] = (Math.random() - .5) * 260; }
   dg.setAttribute('position', new T.BufferAttribute(dp, 3));
-  var dust = new T.Points(dg, new T.PointsMaterial({ color: 0xf7b56a, size: 0.35, transparent: true, opacity: .55, depthWrite: false, blending: T.AdditiveBlending }));
+  /* the colours of the halo round the «انتخاب» logo */
+  var HALO = [0x8b5cf6, 0x22d3ee, 0x34d399, 0xfbbf24, 0xf472b6], dc = new Float32Array(DN * 3), hc = new T.Color();
+  for (i = 0; i < DN; i++) { hc.set(HALO[i % 5]); dc[i * 3] = hc.r; dc[i * 3 + 1] = hc.g; dc[i * 3 + 2] = hc.b; }
+  dg.setAttribute('color', new T.BufferAttribute(dc, 3));
+  var dust = new T.Points(dg, new T.PointsMaterial({ size: 0.4, vertexColors: true, transparent: true, opacity: .7, depthWrite: false, blending: T.AdditiveBlending }));
   S.add(dust);
   var glowTex = (function () {
     var c = d.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -147,13 +152,15 @@
   /* the money river: coins round a core, particles flowing in (green) or out (red) at a speed that follows the flow */
   function flow(o) {
     clear(); SETNAME = 'flow';
-    var L = (o.coins || []).slice(0, 10), core = glow(0xf7931a, 14); core.position.set(0, 8, 0); SET.add(core);
-    var cl = label(o.core || 'بازار', { h: 2.6, fs: 60 }); cl.position.set(0, 8, 1); SET.add(cl);
+    var L = (o.coins || []).slice(0, 8), core = glow(0x8b5cf6, 16); core.position.set(0, 8, 0); SET.add(core);
+    var core2 = glow(0x22d3ee, 9); core2.position.set(0, 8, .5); SET.add(core2);
+    var cl = label(o.core || 'بازار', { h: 3.2, fs: 64, bg: 'rgba(20,14,60,.78)' }); cl.position.set(0, 8, 2); SET.add(cl);
     var P = 60 * Math.max(1, L.length), g = new T.BufferGeometry(), pos = new Float32Array(P * 3), col = new Float32Array(P * 3), st = [];
-    var nodes = L.map(function (x, k) { var a = k / L.length * Math.PI * 2; var p = new T.Vector3(Math.cos(a) * 22, 4 + (k % 3) * 4, Math.sin(a) * 22); var s = glow(x.v >= 0 ? 0x22c55e : 0xef4444, 5); s.position.copy(p); SET.add(s); var lb = label(x.s + '\n' + x.t, { h: 2.2, fs: 44 }); lb.position.set(p.x, p.y + 3.4, p.z); SET.add(lb); return { p: p, v: x.v, sp: Math.min(1.2, .15 + Math.log10(1 + Math.abs(x.v) / 1e6) * .25) }; });
-    for (var i = 0; i < P; i++) { var nd = nodes[i % nodes.length]; st.push({ n: nd, u: Math.random() }); var c2 = nd.v >= 0 ? [.2, .9, .45] : [.95, .3, .3]; col.set(c2, i * 3); }
+    /* the coins stand on a flat ring, all at one height and far apart, so no label ever sits on another */
+    var nodes = L.map(function (x, k) { var a = k / L.length * Math.PI * 2 + Math.PI / 2; var p = new T.Vector3(Math.cos(a) * 30, 6, Math.sin(a) * 30); var s = glow(x.v >= 0 ? 0x34d399 : 0xf472b6, 6); s.position.copy(p); SET.add(s); var lb = label(x.s + '\n' + x.t, { h: 3.6, fs: 56, bg: x.v >= 0 ? 'rgba(6,78,59,.85)' : 'rgba(131,24,67,.85)' }); lb.position.set(p.x, p.y + 4.6, p.z); SET.add(lb); return { p: p, v: x.v, sp: Math.min(1.2, .15 + Math.log10(1 + Math.abs(x.v) / 1e6) * .25) }; });
+    for (var i = 0; i < P; i++) { var nd = nodes[i % nodes.length]; st.push({ n: nd, u: Math.random() }); var c2 = nd.v >= 0 ? [.2, .83, .6] : [.96, .45, .71]; col.set(c2, i * 3); }
     g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3));
-    var pts = new T.Points(g, new T.PointsMaterial({ size: .55, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); SET.add(pts);
+    var pts = new T.Points(g, new T.PointsMaterial({ size: .8, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); SET.add(pts);
     var C0 = new T.Vector3(0, 8, 0), tmp = new T.Vector3();
     ANIM.push(function (t, dt) {
       for (var i = 0; i < P; i++) {
@@ -161,7 +168,7 @@
         var u = s.n.v >= 0 ? s.u : 1 - s.u; tmp.copy(s.n.p).lerp(C0, u); tmp.y += Math.sin(u * Math.PI) * 4;
         pos[i * 3] = tmp.x; pos[i * 3 + 1] = tmp.y; pos[i * 3 + 2] = tmp.z;
       }
-      g.attributes.position.needsUpdate = true; core.material.rotation = t * .2;
+      g.attributes.position.needsUpdate = true; core.material.rotation = t * .2; var cs = 9 + Math.sin(t * 2) * 1.5; core2.scale.set(cs, cs, 1);
     });
     shots('flow');
   }
@@ -181,13 +188,68 @@
     shots('orbit');
   }
 
+  /* the Earth: the site's own globe (the home page's mempool hero) — continents from the land mask, Bitcoin's real
+     nodes as lights, arcs between the busiest places and colourful rings of moving money round it */
+  function ll(la, lo, r) { var ph = (90 - la) * Math.PI / 180, th = (lo + 180) * Math.PI / 180; return new T.Vector3(-r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th)); }
+  function globe(o) {
+    clear(); SETNAME = 'globe'; o = o || {};
+    var GR = 10, G = new T.Group(); G.position.set(0, 12, 0); G.rotation.x = .32; SET.add(G);
+    var spin = new T.Group(); G.add(spin);
+    spin.add(new T.Mesh(new T.SphereGeometry(GR * .99, 48, 32), new T.MeshBasicMaterial({ color: 0x0f1240 })));
+    var atmU = { uT: { value: 0 } };
+    G.add(new T.Mesh(new T.SphereGeometry(GR * 1.16, 48, 32), new T.ShaderMaterial({
+      uniforms: atmU, side: T.BackSide, blending: T.AdditiveBlending, transparent: true, depthWrite: false,
+      vertexShader: 'varying vec3 vN;varying vec3 vV;void main(){vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
+      fragmentShader: 'uniform float uT;varying vec3 vN;varying vec3 vV;void main(){float f=pow(1.-abs(dot(vN,vV)),3.);vec3 a=vec3(.55,.36,.96),b=vec3(.13,.83,.93),c=vec3(.96,.45,.71);float k=.5+.5*sin(uT*.7+vN.y*2.5);vec3 col=mix(mix(a,b,k),c,.5+.5*sin(uT*.4+vN.x*3.));gl_FragColor=vec4(col*f*1.1,1.);}'
+    })));
+    var dots = window.EK_LAND ? EK_LAND.dots(1.5, GR * 1.003, ll) : null;
+    function pts(arr, col, sz, op) { var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(arr, 3)); var p = new T.Points(g, new T.PointsMaterial({ color: col, size: sz, transparent: true, opacity: op, depthWrite: false })); spin.add(p); return p; }
+    if (dots) { pts(dots.sea, 0x2b2f7a, .1, .55); pts(dots.land, 0x7dd3fc, .2, .95); }
+    /* Bitcoin's nodes: the site's own map of reachable nodes (chain.json) */
+    var cells = (o.nodes && o.nodes.cells) || [], hubs = [];
+    if (cells.length) {
+      var P = [], Cc = [], c = new T.Color();
+      cells.forEach(function (x, k) { var v = ll(x[0], x[1], GR * 1.012); P.push(v.x, v.y, v.z); c.set(HALO[[3, 4, 3, 1][k % 4]]); Cc.push(c.r, c.g, c.b); });
+      var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(Cc, 3));
+      var np = new T.Points(g, new T.PointsMaterial({ size: .42, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); spin.add(np);
+      ANIM.push(function (t) { np.material.opacity = .75 + .25 * Math.sin(t * 2.4); });
+      cells.forEach(function (x) { if (hubs.length < 12 && hubs.every(function (h) { return Math.hypot(h[0] - x[0], ((h[1] - x[1] + 540) % 360) - 180) > 16; })) hubs.push(x); });
+    }
+    /* arcs between the busiest places, a bright pulse running along each */
+    var pul = [];
+    hubs.forEach(function (h, i) {
+      [1, 4].forEach(function (j) {
+        var q = hubs[(i + j) % hubs.length]; if (!q || q === h) return;
+        var a = ll(h[0], h[1], GR * 1.01), b = ll(q[0], q[1], GR * 1.01), mid = a.clone().add(b).normalize().multiplyScalar(GR * (1.08 + a.distanceTo(b) * .045));
+        var cv = new T.QuadraticBezierCurve3(a, mid, b), col = HALO[(i + j) % 5];
+        spin.add(new T.Line(new T.BufferGeometry().setFromPoints(cv.getPoints(40)), new T.LineBasicMaterial({ color: col, transparent: true, opacity: .55, blending: T.AdditiveBlending, depthWrite: false })));
+        var s = glow(col, 1.3); spin.add(s); pul.push({ c: cv, s: s, u: Math.random(), v: .18 + Math.random() * .25 });
+      });
+    });
+    /* rings of moving money round the Earth, in the halo's colours */
+    var rings = [];
+    [[14, .35, .2, 0], [16.5, -.5, -.14, 1], [19, 1.05, .1, 4]].forEach(function (r) {
+      var n = STREAM ? 380 : 900, p = new Float32Array(n * 3);
+      for (var i = 0; i < n; i++) { var a = Math.random() * 6.283, rr = r[0] + (Math.random() - .5) * .8; p[i * 3] = Math.cos(a) * rr; p[i * 3 + 1] = (Math.random() - .5) * .3; p[i * 3 + 2] = Math.sin(a) * rr; }
+      var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3));
+      var hold = new T.Group(); hold.rotation.x = r[1]; var pp = new T.Points(g, new T.PointsMaterial({ color: HALO[r[3]], size: .22, transparent: true, opacity: .85, blending: T.AdditiveBlending, depthWrite: false }));
+      hold.add(pp); G.add(hold); rings.push({ p: pp, sp: r[2] });
+    });
+    ANIM.push(function (t, dt) {
+      spin.rotation.y += dt * .11; atmU.uT.value = t;
+      rings.forEach(function (r) { r.p.rotation.y += dt * r.sp; });
+      pul.forEach(function (x) { x.u = (x.u + dt * x.v) % 1; x.s.position.copy(x.c.getPoint(x.u)); });
+    });
+    shots('globe');
+  }
+
   /* the warp: streaks rushing at the camera, behind floating screens, cards and quotes */
   function warp(o) {
     clear(); SETNAME = 'warp';
     var N = 420, g = new T.BufferGeometry(), p = new Float32Array(N * 6), v = [];
     for (var i = 0; i < N; i++) { var a = Math.random() * 6.28, r = 6 + Math.random() * 40, z = -Math.random() * 300; v.push({ x: Math.cos(a) * r, y: 12 + Math.sin(a) * r * .6, z: z }); }
     g.setAttribute('position', new T.BufferAttribute(p, 3));
-    var col = new T.Color(o && o.color || 0xf7931a);
+    var col = new T.Color(o && o.color || HALO[Math.floor(Math.random() * 5)]);
     var lines = new T.LineSegments(g, new T.LineBasicMaterial({ color: col, transparent: true, opacity: .55, blending: T.AdditiveBlending, depthWrite: false })); SET.add(lines);
     var sp = o && o.speed || 40;
     ANIM.push(function (t, dt) {
@@ -221,10 +283,15 @@
       L = [{ a: V(0, 10, 60), b: V(0, 10, 36), la: V(0, 9, 0), lb: V(0, 9, 0), d: 10, f: [44, 44] },
         { a: V(-30, 22, 28), b: V(30, 18, 28), la: V(0, 9, 0), lb: V(0, 9, 0), d: 10, f: [46, 46] },
         { a: V(8, 3, 16), b: V(-8, 5, 14), la: V(0, 10, 0), lb: V(0, 12, 0), d: 8, f: [60, 60] }];
-    } else if (kind === 'flow') {
-      L = [{ a: V(0, 40, 50), b: V(30, 30, 30), la: V(0, 6, 0), lb: V(0, 6, 0), d: 10, f: [48, 48] },
-        { a: V(-40, 8, 10), b: V(-20, 10, -30), la: V(0, 8, 0), lb: V(0, 8, 0), d: 10, f: [50, 50] },
-        { a: V(6, 6, 6), b: V(-6, 9, 6), la: V(20, 6, 0), lb: V(-20, 6, 0), d: 9, f: [66, 66] }];
+    } else if (kind === 'flow') {   /* always from outside the ring and above it: every label in view, none hidden behind another */
+      L = [{ a: V(0, 70, 80), b: V(0, 56, 66), la: V(0, 4, 0), lb: V(0, 6, 0), d: 11, f: [48, 46] },
+        { a: V(-50, 46, 60), b: V(50, 46, 60), la: V(0, 4, 0), lb: V(0, 4, 0), d: 13, f: [48, 48] },
+        { a: V(0, 92, 30), b: V(0, 80, 36), la: V(0, 4, 0), lb: V(0, 4, 0), d: 10, f: [50, 50] }];
+    } else if (kind === 'globe') {  /* the globe sits left of centre, the counters panel takes the right */
+      L = [{ a: V(-30, 70, 190), b: V(-6, 14, 52), la: V(16, 12, 0), lb: V(12, 12, 0), d: 8, f: [36, 46] },          /* comes in from deep space */
+        { a: V(-6, 14, 52), b: V(-40, 22, 30), la: V(12, 12, 0), lb: V(4, 12, 6), d: 13, f: [46, 46] },               /* swings round it */
+        { a: V(-40, 22, 30), b: V(-8, 48, 34), la: V(4, 12, 6), lb: V(12, 10, 0), d: 12, f: [46, 46] },               /* rises over the pole */
+        { a: V(-8, 48, 34), b: V(-6, 14, 52), la: V(12, 10, 0), lb: V(12, 12, 0), d: 12, f: [46, 46] }];
     } else if (kind === 'orbit') {
       L = [{ a: V(0, 30, 70), b: V(0, 18, 50), la: V(0, 9, 0), lb: V(0, 9, 0), d: 11, f: [46, 46] },
         { a: V(50, 6, 10), b: V(30, 12, -40), la: V(0, 9, 0), lb: V(0, 9, 0), d: 11, f: [44, 44] },
@@ -232,12 +299,12 @@
     } else {
       L = [{ a: V(0, 12, 20), b: V(0, 12, 10), la: V(0, 12, -100), lb: V(0, 12, -100), d: 14, f: [60, 56] }];
     }
-    SH = L; shI = -1; cut();
+    SH = L; SH.smooth = kind === 'globe'; shI = -1; cut();
   }
   function cut() {
     if (!SH.length) return; shI = (shI + 1) % SH.length; var s = SH[shI];
     A.copy(s.a); B_.copy(s.b); LA.copy(s.la); LB.copy(s.lb); shD = s.d; shT = 0; fovA = s.f[0]; fovB = s.f[1];
-    C.position.copy(A); C.lookAt(LA); flash(.25);
+    C.position.copy(A); C.lookAt(LA); if (!SH.smooth) flash(.25);
   }
   function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   var fl = d.getElementById('tvFlash');
@@ -268,9 +335,9 @@
   requestAnimationFrame(loop);
 
   window.TV3D = {
-    candles: candles, city: city, gauge: gauge, flow: flow, orbit: orbit, warp: warp,
+    candles: candles, city: city, gauge: gauge, flow: flow, orbit: orbit, warp: warp, globe: globe, HALO: HALO,
     busy: function (b) { busy = !!b; }, cut: cut, shake: function (a) { shake = a || 1.2; }, flash: flash,
-    tint: function (hex) { S.fog.color.set(hex || 0x05060a); S.background.set(hex || 0x05060a); },
+    tint: function (hex) { S.fog.color.set(hex || SKY); S.background.set(hex || SKY); },
     set: function () { return SETNAME; }, fps: 0
   };
   warp({});
