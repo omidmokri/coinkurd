@@ -352,7 +352,7 @@
     function start(muted) {
       if (started) return; started = true;
       var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1' +
+      f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1' +
         (muted ? '&mute=1' : '') + '&origin=' + encodeURIComponent(location.origin) + '&hl=' + (CKB ? 'ckb' : 'fa');
       f.title = btn.getAttribute('aria-label') || 'video'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
       f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');

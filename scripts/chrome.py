@@ -575,7 +575,7 @@ CSP = ("default-src 'self'; "
        "https://77-216-236-152.sslip.io "     # …and the same outputs from Omid's own server, every market and timeframe (server/indicators, read-only)
        
        "https://dashboard-api.tgju.org https://api.tgju.org https://call2.tgju.org https://call3.tgju.org https://call4.tgju.org; "
-       "frame-src 'self' https://*.tradingview.com https://*.tradingview-widget.com https://www.youtube-nocookie.com; "   # 'self': the games on /games/ (games/<name>/)
+       "frame-src 'self' https://*.tradingview.com https://*.tradingview-widget.com https://www.youtube-nocookie.com https://www.youtube.com; "   # 'self': the games on /games/ (games/<name>/)
        "worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; "
        "upgrade-insecure-requests")
 CSP_META = f'<meta http-equiv="Content-Security-Policy" content="{CSP}">' + UI2_TAG

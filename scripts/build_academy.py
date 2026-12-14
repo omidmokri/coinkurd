@@ -163,15 +163,15 @@ def paras(ps):
 
 # ------------------------------------------------------------------ lesson
 def video_html(v):
-    """the chapter's teaching film: a still from YouTube and a play button; the player (youtube-nocookie) loads only
-    when the visitor presses play, so the page stays light and nothing is sent to YouTube before that"""
+    """the chapter's teaching film: a still from YouTube and a play button; the player (youtube.com, so a signed-in viewer
+    skips YouTube's "not a bot" check) loads when the box comes on screen, muted; a link opens it on YouTube itself"""
     if not v:
         return ""
     vid = re.sub(r"[^A-Za-z0-9_-]", "", v)
     return (f'<section id="video" class="ac-box ac-video"><h2>{U("🎬 فیلم آموزشی این فصل")}</h2>'
             f'<div class="ac-yt" data-yt="{vid}"><button type="button" class="ac-yt-b" aria-label="{U("پخش فیلم")}">'
             f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="ac-play" aria-hidden="true">▶</span></button></div>'
-            f'<p class="note">{U("فیلم از یوتیوب پخش می‌شود.")}</p></section>')
+            f'<p class="note">{U("فیلم از یوتیوب پخش می‌شود.")} <a href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">{U("دیدن در یوتیوب ↗")}</a></p></section>')
 
 
 def lesson_page(f, L, prev, nxt, M, pre_titles):
