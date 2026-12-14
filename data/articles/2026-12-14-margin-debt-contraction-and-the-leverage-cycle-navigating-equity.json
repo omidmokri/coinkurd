@@ -1,0 +1,767 @@
+{
+ "slug": "2026-12-14-margin-debt-contraction-and-the-leverage-cycle-navigating-equity",
+ "date": "2026-12-14",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-14T22:57:58+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX",
+  "RUT",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 7066.17,
+   "chg_1d": 0.28,
+   "chg_1w": -3.16,
+   "chg_1m": -7.26,
+   "chg_1y": 2.61,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 26312.85,
+   "chg_1d": 1.28,
+   "chg_1w": -2.17,
+   "chg_1m": -7.27,
+   "chg_1y": 2.08,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "RUT",
+   "name": "Russell 2000",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 2646.16,
+   "chg_1d": -0.26,
+   "chg_1w": -4.57,
+   "chg_1m": -7.03,
+   "chg_1y": 3.38,
+   "source": "Russell 2000 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ERUT/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-11",
+   "close": 4.883,
+   "chg_1d": -0.93,
+   "chg_1w": -2.77,
+   "chg_1m": -2.3,
+   "chg_1y": 17.27,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-11",
+   "close": 4.88,
+   "chg_1m": -0.1,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     6,
+     7,
+     2
+    ]
+   ],
+   [
+    [
+     8,
+     9
+    ],
+    [
+     8
+    ],
+    []
+   ],
+   [
+    [
+     10,
+     11,
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14,
+     15
+    ]
+   ],
+   [
+    [
+     2,
+     10
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     6
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     16
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    1
+   ],
+   [
+    2,
+    10
+   ],
+   [],
+   [
+    9,
+    12
+   ]
+  ],
+  "mistakes": [
+   [
+    1,
+    8
+   ],
+   [
+    4,
+    5,
+    10
+   ]
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    10
+   ],
+   [
+    9
+   ],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "100000 × 2 ÷ 100",
+      "result": "2000",
+      "given": {
+       "hypothetical account equity (USD)": 100000.0,
+       "hypothetical risk limit (%)": 2.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "7066.17 × 7.26 ÷ 100",
+      "result": "513.003942",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Margin Debt Contraction and the Leverage Cycle: Navigating Equity De-Risking",
+   "dek": "Understand how systemic collateral unwinds alter equity market valuation structures and learn systematic methods to adjust leverage and manage portfolio risk during forced liquidations.",
+   "sections": [
+    {
+     "h": "Current Market Context: The $119B Margin Debt Unwind",
+     "t": [
+      "US margin debt experienced a sharp contraction, falling by $119 Billion in the largest monthly unwind since 2008 as hedge funds reduced exposure to artificial intelligence stocks. This institutional deleveraging coincided with broad equity declines, driving the Dow Jones Industrial Average and S&P 500 into correction territory—defined as a fall of more than 10% below recent highs—joining the Nasdaq 100 and Russell 2000.",
+      "St. Louis Fed President Alberto Musalem stated that additional rate increases will be necessary through the spring of this year to bring inflation back down to the central bank's goal, noting that the Federal Reserve has missed its 2% inflation target for over 5½ years running. Market-implied odds on Kalshi currently price a 77.9% probability of a 25 basis point rate hike at the January 27, 2027 meeting, while the US 10-year Treasury yield stood at 4.883% on December 11, 2026.",
+      "Institutional funds are scaling back equity positions immediately ahead of a record $7.7 trillion options expiration event. Concurrently, credit spreads on technology companies widened to their highest levels of the current cycle. On December 11, 2026, the S&P 500 closed at 7066.17 points."
+     ]
+    },
+    {
+     "h": "The Geanakoplos Leverage Cycle Framework Explained",
+     "t": [
+      "Margin represents the collateral that an investor or financial entity must deposit with a counterparty to cover credit risk arising from borrowed cash, short sales, or derivative positions. Leverage measures the ratio of total asset value relative to the cash required to purchase that asset.",
+      "The leverage cycle describes the procyclical expansion and contraction of leverage over economic and financial cycles.",
+      "This dual shock forces leveraged market participants to sell assets into a falling market to maintain required collateral ratios. Because asset sales depress market prices further, a self-reinforcing liquidation loop forms, converting orderly portfolio rebalancing into accelerated market corrections."
+     ]
+    },
+    {
+     "h": "Empirical Research: Funding Liquidity and Haircut Contagion",
+     "t": [
+      "Brunnermeier and Pedersen (2008) established a foundational theoretical framework linking an asset's market liquidity—the ease with which it can be traded without causing large price movements—with traders' funding liquidity, defined as the availability of credit to meet payment obligations. They showed that under stressed conditions, margin requirements become destabilizing, creating mutually reinforcing liquidity spirals where funding constraints cause market liquidity to evaporate rapidly across multiple asset classes.",
+      "Adrian and Shin (2013) demonstrated that financial intermediary leverage is negatively aligned with Value-at-Risk (VaR). Using extreme value theory, they showed that financial institutions maintain strict default risk thresholds, which mandates aggressive deleveraging during high-volatility downturns. This structural mechanism explains why institutional balance sheets contract rapidly during systemic drawdowns.",
+      "Empirical research by Ashcraft, Garleanu, and Pedersen (2011) proved that margin haircuts serve as a direct tool influencing asset returns and risk premiums, demonstrating that lowering haircuts could reduce required asset returns by more than 3%. Furthermore, long-run historical research across 14 countries from 1870 to 2008 by Schularick and Taylor (2012) confirmed that systemic credit expansion is a powerful predictor of subsequent financial crises and forced deleveraging events."
+     ]
+    },
+    {
+     "h": "Diagnostic Metrics: Tracking Margin-to-Market Cap Ratios",
+     "t": [
+      "Traders can monitor credit spread widening across corporate bond sectors and observe funding liquidity.",
+      "To adjust exposure systematically during a leverage contraction, traders must measure benchmark volatility relative to historical drawdowns. When major indices decline significantly over a single month, standard position sizing models must be recalculated using volatility-adjusted risk limits rather than fixed contract amounts.",
+      "Implementing a dynamic leverage cap ensures that trader exposure contracts automatically as collateral requirements rise, preventing sudden margin calls during forced liquidation waves."
+     ]
+    },
+    {
+     "h": "Worked Example: Calculating Position Sizing Adjustments on S&P 500 Exposure",
+     "t": [
+      "Consider a hypothetical trading account with total equity of $100,000 USD and a strict risk limit of 2% per trade, which establishes a maximum allowable dollar risk of $2,000 USD.",
+      "On December 11, 2026, the S&P 500 closed at 7066.17 points, having registered a 1-month decline of 7.26%. A trader setting a stop-loss distance equal to this 1-month percentage change calculates a point buffer of 513.003942 index points.",
+      "This calculation provides an exact, rule-based approach to scaling portfolio commitment based on recent index volatility and historical drawdown parameters."
+     ]
+    },
+    {
+     "h": "Risk Management and Pitfalls: Avoiding Falling Knife Traps in Liquidation Spirals",
+     "t": [
+      "A primary error during institutional de-riskings is attempting to buy declining assets based solely on valuation metrics, commonly referred to as catching a falling knife. During margin debt liquidations, asset sales are driven by forced collateral calls rather than fundamental revisions, rendering traditional valuation support levels ineffective until deleveraging completes.",
+      "Another frequent pitfall is ignoring counterparty haircut increases. Research on Tokyo Stock Exchange firms by debt financing models shows that high debt service obligations significantly depress financial performance during balance sheet stress. Traders who fail to adjust leverage as debt parameters tighten risk sudden forced position liquidations."
+     ]
+    }
+   ],
+   "checklist": [
+    "Track monthly margin debt figures and identify systemic drops indicating hedge fund de-risking.",
+    "Monitor corporate credit spreads to detect funding liquidity stress across corporate debt.",
+    "Recalculate position sizing using volatility-adjusted stop-loss distances during index drawdowns.",
+    "Maintain cash buffers to prevent collateral shortfalls when prime brokers increase haircut requirements."
+   ],
+   "mistakes": [
+    "Buying dips during forced liquidations under the assumption that historical support levels will hold despite ongoing margin debt unwinds.",
+    "Failing to account for macroeconomic rate expectations when evaluating funding liquidity costs."
+   ],
+   "terms": [
+    [
+     "Leverage",
+     "The ratio of total asset value relative to the cash needed to purchase the asset."
+    ],
+    [
+     "Funding Liquidity",
+     "The availability of credit to finance asset purchases or make agreed-upon payments in a timely manner."
+    ],
+    [
+     "Margin",
+     "Collateral deposited with a counterparty to cover credit risk arising from financial positions."
+    ],
+    [
+     "Market Liquidity",
+     "The feature of a market allowing assets to be traded quickly without causing drastic price changes."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "انقباض بدهی مارجین و چرخه اهرم: مدیریت ریسک‌زدایی در بازار سهام",
+   "dek": "درک کنید که چگونه نقد شدن سیستماتیک وثیقه‌ها ساختار ارزش‌گذاری بازار سهام را تغییر می‌دهد و روش‌های سیستماتیک برای تعدیل اهرم و مدیریت ریسک سبد دارایی در طول لیکوئیدهای اجباری را بیاموزید.",
+   "sections": [
+    {
+     "h": "بستر کنونی بازار: نقد شدن ۱۱۹ میلیارد دلار بدهی مارجین",
+     "t": [
+      "بدهی مارجین در ایالات متحده انقباض شدیدی را تجربه کرد و با افت ۱۱۹ میلیارد دلاری، بزرگ‌ترین کاهش ماهانه خود از سال 2008 را ثبت کرد؛ چراکه صندوق‌های پوشش ریسک (Hedge Funds) تعرض خود به سهام هوش مصنوعی را کاهش دادند. این اهرم‌زدایی نهادی هم‌زمان با افت گسترده سهام رخ داد و شاخص‌های Dow Jones Industrial Average و S&P 500 را وارد محدوده تصحیح (Correction)—یعنی افت بیش از 10 درصدی نسبت به سقوف اخیر—کرد و آن‌ها را به Nasdaq 100 و Russell 2000 ملحق ساخت.",
+      "آلبرتو مسلم، رئیس فدرال رزرو سنت لوئیس، اظهار داشت که برای بازگرداندن تورم به هدف بانک مرکزی، افزایش مجدد نرخ بهره تا بهار امسال ضروری خواهد بود و اشاره کرد که فدرال رزرو بیش از ۵ سال و نیم مداوم است که از دستیابی به هدف تورم 2% بازمانده است. احتمالات ضمنی بازار در سایت Kalshi در حال حاضر شانس 77.9% برای افزایش 25 نقطه پایه‌ای نرخ بهره در نشست ۲۷ ژانویه 2027 را قیمت‌گذاری می‌کند، در حالی که بازدهی اوراق ۱۰ ساله خزانه داری ایالات متحده در ۱۱ دسامبر 2026 در سطح 4.883% قرار داشت.",
+      "صندوق‌های نهادی درست پیش از سررسید بی‌سابقه ۷.۷ تریلیون دلاری قراردادهای اختیارات معامله (Options Expiration)، در حال کاهش پوزیشن‌های سهام خود هستند. هم‌زمان، اسپرد اعتباری (Credit Spreads) شرکت‌های فناوری به بالاترین سطح خود در چرخه کنونی گسترش یافته است. در ۱۱ دسامبر 2026، شاخص S&P 500 در سطح 7066.17 واحد بسته شد."
+     ]
+    },
+    {
+     "h": "تبیین چارچوب چرخه اهرم ژیناکوپولوس (Geanakoplos)",
+     "t": [
+      "مارجین نشان‌دهنده وثیقه‌ای است که یک سرمایه‌گذار یا نهاد مالی باید نزد طرف مقابل (Counterparty) تودیع کند تا ریسک اعتباری ناشی از وجه نقد استقراضی، فروش استقراضی (Short Sales) یا پوزیشن‌های مشتقه را پوشش دهد. اهرم (Leverage) نسبت ارزش کل دارایی را به وجه نقد مورد نیاز برای خرید آن دارایی می‌سنجد.",
+      "چرخه اهرم توصیف‌کننده انبساط و انقباض هم‌چرخه (Procyclical) اهرم در طول چرخه‌های اقتصادی و مالی است.",
+      "این شوک دوگانه، فعالان اهرم‌دار بازار را مجبور می‌کند تا برای حفظ نسبت‌های وثیقه مورد نیاز، دارایی‌های خود را در یک بازار نزولی به فروش برسانند. از آنجا که فروش دارایی‌ها قیمت‌های بازار را بیشتر کاهش می‌دهد، یک حلقه لیکوئید خود-تقویت‌کننده شکل می‌گیرد که بازبالانس منظم سبد دارایی را به تصحیح‌های شتابان بازار تبدیل می‌کند."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی: نقدشوندگی تامین مالی و سرایت هرکات (Haircut)",
+     "t": [
+      "برونرمیر و پدرسن (2008) یک چارچوب نظری بنیادی را پایه‌گذاری کردند که نقدشوندگی بازار (Market Liquidity) یک دارایی—یعنی سهولت معامله آن بدون ایجاد نوسانات قیمتی بزرگ—را به نقدشوندگی تامین مالی (Funding Liquidity) معامله‌گران، به عنوان میزان دسترسی به اعتبار برای ایفای تعهدات پرداخت، پیوند می‌دهد. آن‌ها نشان دادند که در شرایط بحرانی، الزامات مارجین ثبات‌زدا می‌شوند و مارپیچ‌های نقدشوندگی متقابلاً تقویت‌کننده‌ای ایجاد می‌کنند که در آن محدودیتهای تامین مالی باعث تبخیر سریع نقدشوندگی بازار در چندین طبقه دارایی می‌شود.",
+      "آدرین و شین (2013) نشان دادند که اهرم واسطه‌های مالی با ارزش در ریسک (VaR) هم‌راستایی منفی دارد. آن‌ها با استفاده از نظریه ارزش حدی نشان دادند که نهادهای مالی آستانه‌های ریسک نکول سختی را حفظ می‌کنند که اهرم‌زدایی تهاجمی را در جریان افت‌های با نوسان بالا الزامی می‌سازد. این مکانیزم ساختاری توضیح می‌دهد که چرا ترازنامه نهادها در طول افت‌های سیستماتیک به سرعت منقبض می‌شود.",
+      "تحقیقات تجربی توسط اشکرافت، گارلانو و پدرسن (2011) اثبات کرد که هرکات‌های مارجین (Margin Haircuts) به عنوان یک ابزار مستقیم بر بازده دارایی‌ها و پریمیوم ریسک تاثیر می‌گذارند و نشان دادند که کاهش هرکات‌ها می‌تواند بازده مورد نیاز دارایی را بیش از 3% کاهش دهد. علاوه بر این، تحقیقات تاریخی بلندمدت در ۱۴ کشور از سال 1870 تا 2008 توسط شولاریک و تیلور (2012) تایید کرد که انبساط سیستماتیک اعتبار، پیش‌بینی‌کننده‌ای قوی برای بحران‌های مالی بعدی و رویدادهای اهرم‌زدایی اجباری است."
+     ]
+    },
+    {
+     "h": "معیارهای تشخیصی: ردیابی نسبت‌های بدهی مارجین به ارزش بازار",
+     "t": [
+      "معامله‌گران می‌توانند گسترش اسپرد اعتباری را در بخش‌های مختلف اوراق قرضه شرکتی رصد کرده و نقدشوندگی تامین مالی را مشاهده کنند.",
+      "برای تعدیل سیستماتیک تعرض (Exposure) در طول انقباض اهرم، معامله‌گران باید نوسانات شاخص مرجع را نسبت به افت‌های تاریخی اندازه‌گیری کنند. زمانی که شاخص‌های اصلی در طول یک ماه به میزان قابل توجهی افت می‌کنند، مدل‌های استاندارد تعیین حجم پوزیشن باید با استفاده از حد ریسک تعدیل‌شده با نوسان (Volatility-Adjusted Risk Limits) به‌جای مقادیر ثابت قرارداد، دوباره محاسبه شوند.",
+      "اعمال یک سقف اهرم پویا تضمین می‌کند که تعرض معامله‌گر با افزایش الزامات وثیقه به طور خودکار منقبض می‌شود و از مارجین کال‌های ناگهانی در طول موج‌های لیکوئید اجباری جلوگیری می‌کند."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: محاسبه تعدیل حجم پوزیشن در تعرض به S&P 500",
+     "t": [
+      "یک حساب معاملاتی فرض کنید با ارزش کل ۱۰۰,۰۰۰ دلار آمریکا و حد ریسک سخت‌گیرانه 2% در هر معامله، که حداکثر ریسک دلاری مجاز ۲,۰۰۰ دلار آمریکا را تعیین می‌کند.",
+      "در ۱۱ دسامبر 2026، شاخص S&P 500 در سطح 7066.17 واحد بسته شد، در حالی که افت ۱ ماهه 7.26% را ثبت کرده بود. معامله‌گری که فاصله حد ضرر (Stop-Loss) را برابر با این درصد تغییرات ۱ ماهه قرار می‌دهد، یک فاصله‌گیر (Buffer) قیمتی معادل 513.003942 واحد شاخص را محاسبه می‌کند.",
+      "این محاسبه یک رویکرد دقیق و مبتنی بر قانون برای مقیاس‌بندی میزان درگیری سبد دارایی بر اساس نوسانات اخیر شاخص و پارامترهای افت تاریخی ارائه می‌دهد."
+     ]
+    },
+    {
+     "h": "مدیریت ریسک و دام‌ها: اجتناب از دام «چاقوی در حال سقوط» در مارپیچ‌های لیکوئید",
+     "t": [
+      "خطای اصلی در طول ریسک‌زدایی‌های نهادی، تلاش برای خرید دارایی‌های در حال سقوط صرفاً بر اساس معیارهای ارزش‌گذاری است؛ آنچه عموماً تحت عنوان «گرفتن چاقوی در حال سقوط» شناخته می‌شود. در طول نقد شدن بدهی‌های مارجین، فروش دارایی‌ها ناشی از فراخوان‌های اجباری وثیقه (Collateral Calls) است نه تجدیدنظر در بنیادی‌ها، که این امر سطوح حمایتی ارزش‌گذاری سنتی را تا زمان تکمیل اهرم‌زدایی ناکارآمد می‌سازد.",
+      "دام رایج دیگر، نادیده گرفتن افزایش هرکات طرف مقابل است. پژوهش‌های انجام‌شده بر روی شرکت‌های بورس توکیو توسط مدل‌های تامین مالی بدهی نشان می‌دهد که تعهدات سنگین بازپرداخت بدهی، عملکرد مالی را در طول استرس ترازنامه‌ای به شدت کاهش می‌دهد. معامله‌گرانی که هم‌زمان با تنگ‌تر شدن پارامترهای بدهی موفق به تعدیل اهرم نشوند، ریسک لیکوئید اجباری و ناگهانی پوزیشن‌ها را به جان می‌خرند."
+     ]
+    }
+   ],
+   "checklist": [
+    "آمار ماهانه بدهی مارجین را ردیابی کرده و افت‌های سیستماتیک نشان‌دهنده ریسک‌زدایی صندوق‌های پوشش ریسک را شناسایی کنید.",
+    "اسپردهای اعتباری شرکتی را رصد کنید تا استرس نقدشوندگی تامین مالی را در سراسر بدهی‌های شرکتی تشخیص دهید.",
+    "حجم پوزیشن‌ها را با استفاده از فواصل حد ضرر تعدیل‌شده با نوسان در طول افت‌های شاخص مجدداً محاسبه کنید.",
+    "ذخایر نقدی را حفظ کنید تا هنگام افزایش الزامات هرکات توسط کارگزاران اصلی (Prime Brokers)، از کسر وثیقه جلوگیری شود."
+   ],
+   "mistakes": [
+    "خرید در اصلاح‌ها (Dips) در طول لیکوئیدهای اجباری با این فرض که سطوح حمایتی تاریخی با وجود نقد شدن مداوم بدهی مارجین حفظ خواهند شد.",
+    "عدم لحاظ کردن انتظارات نرخ بهره کلان اقتصادی هنگام ارزیابی هزینه‌های نقدشوندگی تامین مالی."
+   ],
+   "terms": [
+    [
+     "Leverage",
+     "نسبت ارزش کل دارایی به وجه نقد مورد نیاز برای خرید آن دارایی."
+    ],
+    [
+     "Funding Liquidity",
+     "میزان دسترسی به اعتبار برای تامین مالی خرید دارایی‌ها یا انجام به موقع پرداخت‌های توافق‌شده."
+    ],
+    [
+     "Margin",
+     "وثیقه‌ای که نزد طرف مقابل تودیع می‌شود تا ریسک اعتباری ناشی از پوزیشن‌های مالی را پوشش دهد."
+    ],
+    [
+     "Market Liquidity",
+     "ویژگی‌ای از بازار که اجازه می‌دهد دارایی‌ها به سرعت و بدون ایجاد تغییرات شدید در قیمت معامله شوند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "داکشانی قەرزی مارجین و خولی لیڤریج: بەڕێوەبردنی کەمکردنەوەی مەترسی لە پشکەکاندا",
+   "dek": "لە پێکهاتەی بەهای بازاڕی پشکەکان تێبگە کاتێک داماڵینی سیستەمیی کۆلاتراڵ روودەدات، وە فێری ڕێگەی سیستماتیک بە بۆ گونجاندنی لیڤریج و بەڕێوەبردنی مەترسیی پۆرتفۆلیۆ لەکاتێکدا کە بەزۆر شلکردنەوە (forced liquidations) ڕوودەدەن.",
+   "sections": [
+    {
+     "h": "دەقەبارەی ئێستای بازاڕ: داماڵینی $119B لە قەرزی مارجین",
+     "t": [
+      "قەرزی مارجین لە ئەمریکا تووشی داکشانێکی توند بوو، بەبڕی $119 Billion کەمی کرد لە گەورەترین داماڵینی مانگانەدا لە ساڵی 2008ەوە کاتێک هێج فەندەکان بەشداربوونیان لە پشکەکانی ژیریی دەستکرد کەمکردەوە. ئەم کەمکردنەوەی لیڤریجە دامەزراوەییە هاوکات بوو لەگەڵ دابەزینی بەرفراوانی پشکەکان، کە Dow Jones Industrial Average و S&P 500ی بردە ناو ناوچەی چاکسازی (correction)—کە بە دابەزینی زیاتر لە 10% لە خوار بەرزترین ئاستەکانی دوایی پێناسە دەکرێت—لەگەڵ Nasdaq 100 و Russell 2000.",
+      "سەرۆکی St. Louis Fed، Alberto Musalem ڕایگەیاند کە بەرزکردنەوەی زیاتری ڕێژەی سوود پێویست دەبێت لە وەرزی بەهار لەم ساڵدا بۆ گەڕاندنەوەی هەڵاوسان بۆ ئامانجی بانکی ناوەندی، و ئاماژەی بەوەدا کە Federal Reserve بۆ زیاتر لە 5½ ساڵە نەیبووە بگاتە ئامانجی هەڵاوسانی 2%. ئەگەرەکانی ڕەنگداوە لە بازاڕ لەسەر Kalshi لە ئێستادا ئەگەری 77.9% بۆ بەرزکردنەوەی ڕێژەی سوود بە 25 basis point لە کۆبوونەوەی 27ی کانوونی دووەمی 2027 دادەنێن، لە کاتێکدا داهاتی 10-ساڵەی Treasuryی ئەمریکا لە 4.883% بوو لە 11ی کانوونی یەکەمی 2026.",
+      "فەندە دامەزراوەییەکان پێگەکانیان لە پشکەکان کەم دەکەنەوە ڕاستەوخۆ پێش ڕووداوی بەسەرچوونی ئۆپشنەکان کە بڕی پێوانەیی $7.7 trillion دەستنیشان دەکات. لە هەمان کاتدا، کرێدت سپڕێدەکان لەسەر کۆمپانیاکانی تەکنەلۆژیا فراوانتر بوون بۆ بەرزترین ئاستەکانی خولی ئێستا. لە 11ی کانوونی یەکەمی 2026، پشکی S&P 500 لە ئاستی 7066.17 خاڵدا داخرایەوە."
+     ]
+    },
+    {
+     "h": "ڕوونکردنەوەی چوارچێوەی خولی لیڤریجی Geanakoplos",
+     "t": [
+      "مارجین نوێنەرایەتی ئەو کۆلاتراڵە دەکات کە دەبێت وەبەرهێنەرێک یاخود دامەزراوەیەکی دارایی لای لایەنی بەرامبەر دایبنێت بۆ داپۆشینی مەترسیی کرێدت کە لە نەقدی قەرزکراو، فڕۆشتنی کورت (short sales)، یاخود پێگەکانی دێریڤاتیڤەوە دروست دەبێت. لیڤریج ڕێژەی تەواوی بەهای سەرمایە دەپێوێت بەبەراورد بەو نەقدەی پێویستە بۆ کڕینی ئەو سەرمایەیە.",
+      "خولی لیڤریج وەسفی کشانی هاوخولی (procyclical) و داکشانی لیڤریج دەکات لە ڕێگەی خولەکانی ئابووری و دارایییەوە.",
+      "ئەم شۆکە دووانەییە بەشداربووانی بازاڕی لیڤریجدار ناچار دەکات سەرمایەکان بفڕۆشنە ناو بازاڕێکی دابەزیوەوە بۆ پاراستنی ڕێژەی کۆلاتراڵی پێویست. چونکە فڕۆشتنی سەرمایەکان بەهای بازاڕ زیاتر دادەبەزێنێت، خولێکی شلکردنەوەی خۆ-بەهێزکەر پێکهێندراوە، کە هاوسەنگکردنەوەی ڕێکخراوی پۆرتفۆلیۆ دەگۆڕێت بۆ چاکسازیی خێراکراوی بازاڕ."
+     ]
+    },
+    {
+     "h": "تۆیژینەوەی ئەزموونی: نەقدینەی دابینکردنی دارایی و تەشەنەکردنی هێرکەت",
+     "t": [
+      "Brunnermeier و Pedersen (2008) چوارچێوەیەکی تیۆریی بنەڕەتییان دامەزراند کە نەقدینەی بازاڕی سەرمایەیەک—ئاسانی بەکاربردن بۆ بازرگانیکردن پێی بەبێ دروستکردنی جوڵەی گەورەی نرخ—بە نەقدینەی دابینکردنی دارایی بازرگانانەوە دەبەستێتەوە، کە وەک بەردەستبوونی کرێدت بۆ جێبەجێکردنی پابەندبوونی دانەوە پێناسە دەکرێت. ئەوان نیشانیاندا کە لە ژێر مەرجە سەختەکاندا، پێداویستییەکانی مارجین دەبنە هۆی تێکدانی سەقامگیری، کە خولگەی نەقدینەی بەهێزکەری دوولایەنە دروست دەکەن کاتێک بەربەستەکانی دابینکردنی دارایی دەبنە هۆی بەهەڵمبوونی خێرای نەقدینەی بازاڕ لە سەرانسەری چەندین پۆلی سەرمایەدا.",
+      "Adrian و Shin (2013) سەلماندیان کە لیڤریجی نێوەندگیری دارایی بەشێوەیەکی نەرێنی لەگەڵ بەها لەژێر مەترسیدا (VaR) هاوتەریبە. بە بەکارهێنانی تیۆریی بەهای پەڕگیر، ئەوان نیشانیاندا کە دامەزراوە داراییەکان ئاستی توندی مەترسیی ناکارامەیی دەپارێزن، کە فەرمان بە کەمکردنەوەی دوژمنکارانەی لیڤریج دەکات لە کاتی دابەزینەکان لە بەرزبوونی نەسەقامگیریدا (volatility). ئەم میوانزمە پێکهاتەییە ڕوونی دەکاتەوە کە بۆچی هاوسەنگکردنی فەندەکانی دامەزراوەیی بە خێرایی لە کاتی دابەزینە سیستەمییەکاندا دادەکشێن.",
+      "توێژینەوەی ئەزموونی لەلایەن Ashcraft، Garleanu، و Pedersen (2011) سەلماندی کە کەمکردنەوەی بەهای کۆلاتراڵ (margin haircuts) وەک ئامرازێکی ڕاستەوخۆ کار دەکات کە کاریگەری لەسەر گەڕانەوەی سەرمایە و پاداشتی مەترسی دادەنێت، کە نیشانیدا کەمکردنەوەی haircut دەتوانێت گەڕانەوەی پێویستی سەرمایە بە زیاتر لە 3% کەم بکاتەوە. سەرباری ئەمەش، توێژینەوەی مێژوویی درێژخایەن لە سەرانسەری 14 وڵاتدا لە 1870 تا 2008 لەلایەن Schularick و Taylor (2012) پشتڕاستی کردەوە کە کشانی سیستەمیی کرێدت پێشبینی کەرێکی بەهێزی قەیرانە داراییەکانی دواتر و ڕووداوەکانی شلکردنەوەی ناچارییە."
+     ]
+    },
+    {
+     "h": "پێوەرەکانی دەستنیشانکردن: بەدواداچوون بۆ ڕێژەی مارجین بە بەهای بازاڕ",
+     "t": [
+      "بازرگانان دەتوانن چاودێری فراوانبوونی کرێدت سپڕێد بکەن لە سەرانسەری سێکتەرەکانی بۆندی کۆمپانیاکاندا و چاودێری نەقدینەی دابینکردنی دارایی بکەن.",
+      "بۆ گونجاندنی بەشداربوون بە شێوەیەکی سیستماتیک لە کاتی داکشانی لیڤریجدا، بازرگانان دەبێت نەسەقامگیریی ئاستی بنەڕەت (benchmark) بپێون بە بەراورد بە دابەزینە مێژووییەکان. کاتێک پێنوێنە سەرەکییەکان بە شێوەیەکی بەرچاو لە ماوەی یەک مانگدا دادەبەزن، مۆدێلە پێوەرییەکان بۆ قەبارەی پێگە دەبێت سەرلەنوێ ئەژمار بکرێنەوە بە بەکارهێنانی سنوورەکانی مەترسیی گونجێندراو لەگەڵ نەسەقامگیریدا لەبری بڕی گرێبەستی جێگیر.",
+      "جێبەجێکردنی سەقفێکی داینامیکی بۆ لیڤریج دڵنیایی دەدات لەوەی بەشداربوونی بازرگان بە شێوەیەکی ئۆتۆماتیکی دادەکشێت کاتێک پێداویستییەکانی کۆلاتراڵ بەرز دەبنەوە، کە ڕێگری لە مارجین کۆلی لەناکاوی دەکات لە کاتی شەپۆلەکانی شلکردنەوەی ناچاریدا."
+     ]
+    },
+    {
+     "h": "نموونەی ئەنجامدراو: ئەژمارکردنی گۆڕانکاری لە قەبارەی پێگە لەسەر بەشداربوونی S&P 500",
+     "t": [
+      "تەماشای ئەکاونتێکی بازرگانی گریمانەیی بکە بە سەرمایەی گشتی $100,000 USD و سنوورێکی توندی مەترسیی 2% بۆ هر بازرگانییەک، کە ئەوپەڕی مەترسیی ڕێگەپێدراوی دۆلاری بە $2,000 USD دیاری دەکات.",
+      "لە 11ی کانوونی یەکەمی 2026، S&P 500 لە ئاستی 7066.17 خاڵدا داخرایەوە، دوای تۆمارکردنی دابەزینی 1-مانگە بە ڕێژەی 7.26%. بازرگانێک کە دووریی stop-loss یەکسان دەکات بەم ڕێژەی گۆڕانکاریی 1-مانگەیە، ناوچەیپارێزراوی 513.003942 خاڵی پێنوێن ئەژمار دەکات.",
+      "ئەم ئەژمارکردنە ڕێگەچارەیەکی ورد و یاسا-بنەما دابین دەکات بۆ دیاریکردنی پابەندبوونی پۆرتفۆلیۆ لەسەر بنەمای نەسەقامگیریی دوایی پێنوێن و پارامیتەرەکانی دابەزینی مێژوویی."
+     ]
+    },
+    {
+     "h": "بەڕێوەبردنی مەترسی و کەوتنەناوەکان: دوورکەوتنەوە لە داوی 'کەوتنی چەقۆ' لە خولگەکانی شلکردنەوەدا",
+     "t": [
+      "هەڵەی سەرەکی لە کاتی کەمکردنەوەی مەترسی لەلایەن دامەزراوەکانەوە هەوڵدانە بۆ کڕینی سەرمایە دابەزیوەکان تەنها لەسەر بنەمای پێوەرەکانی بەها، کە بەگشتی وەک دەستگرتن لە چەقۆی کەوتوو ناودەبرێت. لە کاتی شلکردنەوەی قەرزی مارجیندا، فڕۆشتنی سەرمایەکان بەهۆی داواکاریی ناچاریی کۆلاتراڵەوەیە نەک پێداچوونەوە بنەڕەتییەکان، کە ئاستەکانی پشتیوانی بەهای نەریتی بێکاریگەر دەکات تاوەکو کەمکردنەوەی لیڤریج تەواو دەبێت.",
+      "کەوتنەناوی تری دووبارەکراوە پاشگوێخستنی زیادبوونی haircutی لایەنی بەرامبەرە. توێژینەوە لەسەر کۆمپانیاکانی بورصەی تۆکیۆ بە بەکارهێنانی مۆدێلەکانی دابینکردنی دارایی قەرز نیشانی دەدات کە پابەندبوونی بەرز لە خزمەتگوزاریی قەرزدا بەشێوەیەکی بەرچاو ئەنجامی دارایی دادەبەزێنێت لە کاتی فشاری هاوسەنگکردندا. بازرگانانێک کە ناتوانن لیڤریج بگونجێنن کاتێک پارامیتەرەکانی قەرز توندتر دەبن، مەترسیی شلکردنەوەی ناچاری لەناکاوی پێگەکانیان لەسەرە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەدواداچوون بۆ ژمارەکانی قەرزی مارجینی مانگانە بکە و دابەزینە سیستەمییەکان دەستنیشان بکە کە ئاماژەن بۆ کەمکردنەوەی مەترسی لەلایەن هێج فەندەکانەوە.",
+    "چاودێری کرێدت سپڕێدەکانی کۆمپانیاکان بکە بۆ دۆزینەوەی فشاری نەقدینەی دابینکردنی دارایی لە سەرانسەری قەرزی کۆمپانیاکاندا.",
+    "سەرلەنوێ قەبارەی پێگە ئەژمار بکەرەوە بە بەکارهێنانی دوورییەکانی stop-lossی گونجێندراو لەگەڵ نەسەقامگیریدا لە کاتی دابەزینی پێنوێنەکاندا.",
+    "بڕی نەقدی ئامادەکراو بپارێزە بۆ ڕێگری لە کەمیی کۆلاتراڵ کاتێک برۆکەرە سەرەکییەکان پێداویستییەکانی haircut زیاد دەکەن."
+   ],
+   "mistakes": [
+    "کڕین لە کاتی دابەزینەکاندا لە نێوەندی شلکردنەوە ناچارییەکاندا بەو گریمانەیەی کە ئاستەکانی پشتیوانی مێژوویی دەمێننەوە باوەڕ بەوەی داماڵینی قەرزی مارجین بەردەوامە.",
+    "شکست هێنان لە لەبەرچاوگرتنی چاوەڕوانییەکانی ڕێژەی ئابووری گەورە لە کاتی هەڵسەنگاندنی تێچووی نەقدینەی دابینکردنی داراییدا."
+   ],
+   "terms": [
+    [
+     "Leverage",
+     "ڕێژەی تەواوی بەهای سەرمایە بە بەراورد بە نەقدی پێویست بۆ کڕینی سەرمایەکە."
+    ],
+    [
+     "Funding Liquidity",
+     "بەردەستبوونی کرێدت بۆ دابینکردنی دارایی بۆ کڕینی سەرمایە یاخود ئەنجامدانی ڕێککەوتنی دانەوەکان لە کاتی گونجاودا."
+    ],
+    [
+     "Margin",
+     "کۆلاتراڵێک کە لای لایەنی بەرامبەر دادەنرێت بۆ داپۆشینی مەترسیی کرێدت کە لە پێگە داراییەکانەوە دروست دەبێت."
+    ],
+    [
+     "Market Liquidity",
+     "تایبەتمەندییەکی بازاڕ کە ڕێگە دەدات سەرمایەکان بە خێرایی بازرگانییان پێوە بكرێت بەبێ دروستکردنی گۆڕانکاریی توند لە نرخدا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "US Margin Debt Drops $119 Billion, Topping 2008, as Hedge Funds Flee AI Stocks",
+   "url": "https://beincrypto.com/us-margin-debt-drop-tops-2008/",
+   "publisher": "BeInCrypto",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by BeInCrypto on 2026-12-14T22:00: US Margin Debt Drops $119 Billion, Topping 2008, as Hedge Funds Flee AI Stocks",
+   "checked": {
+    "at": "2026-12-14T22:53:40+00:00",
+    "status": 403
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Dow and S&P 500 fall into correction territory as megacap tech leads the selloff",
+   "url": "https://cryptobriefing.com/dow-sp-500-enter-correction-territory/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-14T21:46: Dow and S&P 500 fall into correction territory as megacap tech leads the selloff. The article's own text: The Dow and S&P 500 joined the Russell 2000 and Nasdaq 100 in correction territory as megacap tech fell and Treasury yields hit four-month lows. Both benchmarks now sit more than 10% below their highs, joining the Russell 2000 and Nasdaq 100, while Treasury yields slide to four-month lows. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); The Dow Jones Industrial Average and the S&P 500 are now officially in correction territory, meaning both trade more than 10% below their recent highs. The Russell 2000 and the Nasdaq 100 had already crossed that line. Megacap technology stocks led the decline. The damage went beyond equities. Credit spreads on tech companies widened to their widest levels of the current cycle. Credit spreads measure the extra yield investors demand to lend to a company instead of the…",
+   "checked": {
+    "at": "2026-12-14T22:53:41+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.883 on 2026-12-11; change over 1 day: -0.93%; change over 1 week: -2.77%; change over 1 month: -2.3%; change over 1 year: 17.27%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T22:53:20+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-14",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 77.9, \"hold\": 19.6, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 54.8, \"hold\": 37.6, \"cut 25bp\": 3.8}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-14T22:53:40+00:00",
+    "status": 429
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation",
+   "url": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-14T14:00: St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation. The article's own text: Musalem spoke Monday to CNBC and voiced a hawkish tone on inflation. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu St. Louis Fed President Alberto Musalem said Monday he expects additional interest rate hikes will be necessary to get inflation back down to the central bank's goal. \"I believe we need to do more work, and I believe we need to do more work through the spring of this year,\" the policymaker said during an interview on CNBC's \" Squawk Box .\" \"So I see a few more rate increases.\" The comments come less than a week after the Federal Open Market Committee approved a quarter percentage point increase for its key interest rate. It was the second such move since September for a central bank that has missed its 2% inflation target for more than 5½ years running. While Musalem is not a voting member of the FOMC this year, he participates in the meetings and joins his colleagues in sharing economic forecasts, including the so-called dot plot of individual officials' expectations for rates. Musalem will vote again in 2028. Though he declined to share his specific dot on the grid, he did voice a hawkish tone for where he sees monetary policy headed. The two increases were \"about removing policy…",
+   "checked": {
+    "at": "2026-12-14T22:53:40+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7066.17 on 2026-12-11; change over 1 day: 0.28%; change over 1 week: -3.16%; change over 1 month: -7.26%; change over 1 year: 2.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T22:53:19+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Big funds are backing away from U.S. stocks just ahead of a record $7.7 trillion options event",
+   "url": "https://www.marketwatch.com/story/big-funds-are-backing-away-from-u-s-stocks-just-ahead-of-a-record-7-7-trillion-options-event-6f52904e?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by MarketWatch on 2026-12-14T11:22: Big funds are backing away from U.S. stocks just ahead of a record $7.7 trillion options event",
+   "checked": {
+    "at": "2026-12-14T22:53:41+00:00",
+    "status": 401
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Leverage cycle",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Leverage_cycle",
+   "date": "2026-09-07",
+   "excerpt": "Leverage is defined as the ratio of the asset value to the cash needed to purchase it. The leverage cycle can be defined as the procyclical expansion and contraction of leverage over the course of the business cycle. The existence of procyclical leverage amplifies the effect on asset prices over the business cycle.",
+   "checked": {
+    "at": "2026-12-14T22:53:41+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Margin (finance)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Margin_(finance)",
+   "date": "2026-12-13",
+   "excerpt": "In finance, margin is the collateral that a holder of a financial instrument has to deposit with a counterparty to cover some or all of the credit risk the holder poses for the counterparty. This risk can arise if the holder has done any of the following:Borrowed cash from the counterparty to buy financial instruments, Borrowed financial instruments to sell them short, Entered into a derivative contract.",
+   "checked": {
+    "at": "2026-12-14T22:53:41+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Funding liquidity",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Funding_liquidity",
+   "date": "2026-01-31",
+   "excerpt": "Funding liquidity is the availability of credit to finance the purchase of financial assets. The International Monetary Fund (IMF) defines funding liquidity as \"the ability of a solvent institution to make agreed-upon payments in a timely fashion\". In practice, funding liquidity refers to whether a bank or financial institution can meet its payment obligations at a given point in time.",
+   "checked": {
+    "at": "2026-12-14T22:53:41+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Market liquidity",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Market_liquidity",
+   "date": "2026-11-01",
+   "excerpt": "In business, economics or investment, market liquidity is a market's feature whereby an individual or firm can quickly purchase or sell an asset without causing a drastic change in the asset's price. Liquidity involves the trade-off between the price at which an asset can be sold, and how quickly it can be sold. In a liquid market, the trade-off is mild: one can sell quickly without having to accept a significantly lower price. In a relatively illiquid market, an asset must be discounted in order to sell quickly. A liquid asset is an asset which can be converted into cash within a relatively short period of time, or cash itself, which can be considered the most liquid asset because it can be exchanged for goods and services instantly at face value.",
+   "checked": {
+    "at": "2026-12-14T22:53:42+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Market Liquidity and Funding Liquidity",
+   "url": "https://doi.org/10.1093/rfs/hhn098",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Markus Konrad Brunnermeier",
+    "Lasse Heje Pedersen"
+   ],
+   "date": "2008",
+   "cited_by": 6060,
+   "excerpt": "We provide a model that links an asset's market liquidity (i.e., the ease with which it is traded) and traders' funding liquidity (i.e., the ease with which they can obtain funding). Traders provide market liquidity, and their ability to do so depends on their availability of funding. Conversely, traders' funding, i.e., their capital and margin requirements, depends on the assets' market liquidity. We show that, under certain conditions, margins are destabilizing and market liquidity and funding liquidity are mutually reinforcing, leading to liquidity spirals. The model explains the empirically documented features that market liquidity (i) can suddenly dry up, (ii) has commonality across securities, (iii) is related to volatility, (iv) is subject to “flight to quality,” and (v) co-moves with the market. The model provides new testable predictions, including that speculators' capital is a driver of market liquidity and risk premiums.",
+   "checked": {
+    "at": "2026-12-14T22:53:42+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Procyclical Leverage and Value-at-Risk",
+   "url": "https://doi.org/10.1093/rfs/hht068",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Tobias Adrian",
+    "Hyun Song Shin"
+   ],
+   "date": "2013",
+   "cited_by": 662,
+   "excerpt": "The availability of credit varies over the business cycle through shifts in the leverage of financial intermediaries. Empirically, we find that intermediary leverage is negatively aligned with the banks' Value-at-Risk (VaR). Motivated by the evidence, we explore a contracting model that captures the observed features. Under general conditions on the outcome distribution given by extreme value theory (EVT), intermediaries maintain a constant probability of default to shifts in the outcome distribution, implying substantial deleveraging during downturns. For some parameter values, we can solve the model explicitly, thereby endogenizing the VaR threshold probability from the contracting problem.",
+   "checked": {
+    "at": "2026-12-14T22:53:42+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Credit Booms Gone Bust: Monetary Policy, Leverage Cycles, and Financial Crises, 1870–2008",
+   "url": "https://doi.org/10.1257/aer.102.2.1029",
+   "publisher": "American Economic Review",
+   "authors": [
+    "Moritz HP. Schularick",
+    "Alan M. Taylor"
+   ],
+   "date": "2012",
+   "cited_by": 3254,
+   "excerpt": "The financial crisis has refocused attention on money and credit fluctuations, financial crises, and policy responses. We study the behavior of money, credit, and macroeconomic indicators over the long run based on a new historical dataset for 14 countries over the years 1870–2008. Total credit has increased strongly relative to output and money in the second half of the twentieth century. Monetary policy responses to financial crises have also been more aggressive, but the output costs of crises have remained large. Credit growth is a powerful predictor of financial crises, suggesting that policymakers ignore credit at their peril. JEL: E32, E44, E52, G01, N10, N20",
+   "checked": {
+    "at": "2026-12-14T22:53:42+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Two Monetary Tools: Interest Rates and Haircuts",
+   "url": "https://doi.org/10.1086/657530",
+   "publisher": "NBER Macroeconomics Annual",
+   "authors": [
+    "Adam B. Ashcraft",
+    "Nicolae Bogdan Garleanu",
+    "Lasse Heje Pedersen"
+   ],
+   "date": "2011",
+   "cited_by": 197,
+   "excerpt": "We study a production economy with multiple sectors financed by issuing securities to agents who face capital constraints. Binding capital constraints propagate business cycles, and a reduction of the interest rate can increase the required return of high-haircut assets since it can increase the shadow cost of capital for constrained agents. The required return can be lowered by easing funding constraints through lowering haircuts. To assess empirically the power of the haircut tool, we study the introduction of the legacy Term Asset-Backed Securities Loan Facility (TALF). By considering unpredictable rejections of bonds from TALF, we estimate that haircuts had a significant effect on prices. Further, unique survey evidence suggests that lowering haircuts could reduce required returns by more than 3% and provides broader evidence on the demand sensitivity to haircuts.",
+   "checked": {
+    "at": "2026-12-14T22:53:42+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "The Impact of Financial Leverage on the Financial Performance of the Firms Listed on the Tokyo Stock Exchange",
+   "url": "https://doi.org/10.1177/21582440231204099",
+   "publisher": "SAGE Open",
+   "authors": [
+    "Richard Arhinful",
+    "Mehrshad Radmehr"
+   ],
+   "date": "2023",
+   "cited_by": 247,
+   "excerpt": "Japan is widely regarded as one of the world’s most developed nations. The country’s electronics industry, in particular, is consistently ranked among the global leaders in innovatiion. Industries such as automotive, construction, electronics, metal, and telecommunications, companies have traditionally leaned more heavily on debt financing for both their day-to-day operations and investment endeavors, rather than relying on equity financing. In Japan, debt financing is favored as cost-effective source of capital compared to equity financing. The study selected 257 automotive, construction, electronic, metal, and telecommunications companies between 2000 and 2021. To find the effect of financial leverage on financial performance, the study used the random effect and the GMM to estimate the effect of the firms’ leverage on financial performance. The study found that interest coverage has a positive and statistically significant effect on ROA, ROE, and Tobin’s Q. The study discovered that cash coverage has a positive and statistically significant effect on ROE. The study found that debt service obligations have a negative and statistically significant effect on financial performance.",
+   "checked": {
+    "at": "2026-12-14T22:53:42+00:00",
+    "status": 302
+   },
+   "n": 16
+  }
+ ],
+ "words": 881,
+ "read_min": 4,
+ "check": {
+  "supported": 25,
+  "partial": 4,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 4,
+  "gemini-3.5-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
