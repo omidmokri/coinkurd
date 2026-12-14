@@ -272,7 +272,14 @@
   function indData(sym, tf, id) {   /* what the indicator's own code produced on Omid's server, nothing of the code itself */
     var k = sym + '|' + tf + '|' + id, c = IND[k]; if (c && Date.now() - c.at < 120e3) return c.p;
     var q = 'ind/' + id + '?s=' + encodeURIComponent(sym) + '&tf=' + tf;
-    var p = J(SRV + q, 25000).then(null, function () { return J(API + q, 25000); }).then(function (j) {
+    function get(n) {   /* the server answers queued/not_ready while it computes a new symbol or timeframe: ask again a few times */
+      return J(SRV + q, 25000).then(null, function () { return J(API + q, 25000); }).then(function (j) {
+        if (j && j.error && n > 0) return new Promise(function (r) { setTimeout(r, 6000); }).then(function () { return get(n - 1); });
+        return j;
+      });
+    }
+    var p = get(6).then(function (j) {
+      if (j && j.error) IND[k].at = Date.now() - 100e3;
       var s = (j && Array.isArray(j.signals) ? j.signals : []).filter(function (x) { return x && (x.side === 'buy' || x.side === 'sell') && isFinite(x.t); }), l = s[s.length - 1];
       SIG[k] = { side: l ? l.side : null, t: l ? l.t : null, entry: l ? +l.entry : null, asOf: j && j.asOf, ok: true };
       return { lines: (j && j.lines) || {}, sig: s, segs: (j && j.segs) || [], ok: true };
@@ -458,13 +465,13 @@
     'background:linear-gradient(135deg,rgba(124,58,237,.96),rgba(14,165,233,.94));box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.25);animation:tvmki .8s cubic-bezier(.2,.9,.2,1) both}' +
     '.tvmk-c.sell{background:linear-gradient(135deg,rgba(219,39,119,.96),rgba(234,88,12,.94))}.tvmk-c.info{background:linear-gradient(135deg,rgba(16,185,129,.95),rgba(14,165,233,.94))}' +
     '.tvmk-c b{display:block;font-size:26px;font-weight:900;line-height:1.35;margin-bottom:4px}.tvmk-c small{display:block;font-size:14px;opacity:.9;margin-top:6px}.tvmk-c i{font-style:normal;direction:ltr;unicode-bidi:isolate}' +
-    '@keyframes tvmki{from{opacity:0;transform:translateY(24px) scale(.94)}}';
+    '@keyframes tvmki{from{opacity:0;transform:translateY(24px) scale(.94)}}.pm-toast,.pm-toasts{display:none!important}';
+  function mkcss() { var w = tvWin(), doc; try { doc = w.document; } catch (e) { return; } if (doc && doc.head && !doc.getElementById('tvmk-st')) { var st = doc.createElement('style'); st.id = 'tvmk-st'; st.textContent = MKCSS; doc.head.appendChild(st); } }
   function clearMark() { var w = tvWin(); try { if (w && w.document) w.document.querySelectorAll('.tvmk-r,.tvmk-c').forEach(function (e) { e.remove(); }); } catch (e) { } }
   /* a ring on the signal's candle and a small card beside it, drawn inside the chart's own page */
   function mark(c, i, price, html, kind) {
     var w = tvWin(), doc; try { doc = w.document; } catch (e) { return; } if (!doc || !doc.body) return;
-    clearMark();
-    if (!doc.getElementById('tvmk-st')) { var st = doc.createElement('style'); st.id = 'tvmk-st'; st.textContent = MKCSS; doc.head.appendChild(st); }
+    clearMark(); mkcss();
     var r = c.box.getBoundingClientRect(), x = null, y = null;
     try { x = c.chart.timeScale().logicalToCoordinate(i); y = price != null ? c.main.priceToCoordinate(price) : null; } catch (e) { }
     var cd = doc.createElement('div'); cd.className = 'tvmk-c ' + (kind || ''); cd.innerHTML = html;
@@ -481,7 +488,7 @@
   function chartStory(sc) {
     waitCell(sc, 25000).then(function (c) {
       if (!c || cur !== sc) return;
-      try { c.chart.applyOptions({ layout: { fontSize: 15 } }); } catch (e) { }
+      mkcss(); try { c.chart.applyOptions({ layout: { fontSize: 15 } }); } catch (e) { }
       var n = c.bars.length; try { c.chart.timeScale().setVisibleLogicalRange({ from: n - 95, to: n + 6 }); } catch (e) { }
       indData(sc.sym.s, sc.tf, sc.id).then(function (dt) {
         later(function () {
