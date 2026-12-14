@@ -179,12 +179,15 @@ function forwardPart(b) {
 
 // ---------------------------------------------------------------- the runner page, patched from outside
 const WANT_JS = `
-;window.__want = function (s, tf) {
+;window.__want = function (s, tf, only) {
   if (stopped || !TFS[tf] || !tfOk(s, tf)) return 0;
   const key = s + '|' + tf + '|1';
   if (active.some(u => u.key === key)) return 2;
-  const ids = liveIds().filter(id => tfsFor(id).includes(tf)); if (!ids.length) return 0;
-  const i = units.findIndex(u => u.key === key); if (i >= 0) units.splice(i, 1); else inQ.add(key);
+  let ids = liveIds().filter(id => tfsFor(id).includes(tf));
+  if (Array.isArray(only)) ids = ids.filter(id => only.includes(id));
+  if (!ids.length) return 0;
+  const i = units.findIndex(u => u.key === key);
+  if (i >= 0) { const q = units.splice(i, 1)[0]; for (const id of (q && q.ids) || []) if (!ids.includes(id)) ids.push(id); } else inQ.add(key);
   startUnit({ key, s, tf, send: true, ids, left: 0, res: {}, scn: {}, styles: {}, prio: 1 });
   return 1;
 };`;
@@ -234,16 +237,42 @@ async function diag() {
 }
 
 // a site visitor opened a market and timeframe that has no result yet: run it now (at most a few at a time)
-const wantAt = new Map(); let wantWin = 0, wantN = 0;
-async function want(s, tf) {
-  const k = s + '|' + tf, now = Date.now();
-  if (!page || !SYMS.includes(s) || (wantAt.get(k) || 0) > now - 10 * 60e3) return false;
+// a market and timeframe someone has open on the site runs first, for the indicators on that chart only, on any market
+// the sources have (not only the listed ones), and again after every closed candle while the chart stays open
+const WANT_CAP = +process.env.WANT_CAP || 1200;                     // most runs asked from the site in 10 minutes
+const wantAt = new Map(), pend = new Map(); let wantWin = 0, wantN = 0;
+const coolOf = tf => Math.min(10 * 60e3, Math.max(40e3, secOf(tf) * 1000));
+function wantable(s, tf) { const k = MK.kindOf(s); return !!k && MK.tfOk(k, tf) && TFS.includes(tf) && !((NODATA.get(s + '|' + tf) || 0) > Date.now()); }
+function want(s, tf, id) {
+  const key = s + '|' + tf, now = Date.now(), wk = key + '|' + (id || '*');
+  if (!page || !wantable(s, tf) || (wantAt.get(wk) || 0) > now - coolOf(tf)) return false;
   if (now - wantWin > 10 * 60e3) { wantWin = now; wantN = 0; }
-  if (wantN >= 40) return false;
-  wantAt.set(k, now); wantN++;
-  if (wantAt.size > 5000) for (const [q, t] of wantAt) if (t < now - 10 * 60e3) wantAt.delete(q);
-  try { const r = await page.evaluate(([a, b]) => window.__want ? window.__want(a, b) : 0, [s, tf]); if (r) log('run now (opened on the site):', s, tf); return !!r; } catch { return false; }
+  if (wantN >= WANT_CAP) return false;
+  wantAt.set(wk, now); wantN++;
+  if (wantAt.size > 20000) for (const [q, t] of wantAt) if (t < now - 10 * 60e3) wantAt.delete(q);
+  let p = pend.get(key);
+  if (!p) { p = { s, tf, ids: new Set(), all: false, tries: 0 }; pend.set(key, p); setTimeout(() => flushWant(key), 400); }
+  if (id) p.ids.add(id); else p.all = true;
+  return true;
 }
+async function flushWant(key) {
+  const p = pend.get(key); if (!p) return;
+  let r = 0;
+  try { r = await page.evaluate(([a, b, c]) => window.__want ? window.__want(a, b, c) : 0, [p.s, p.tf, p.all ? null : [...p.ids]]); } catch { }
+  if (r === 2 && ++p.tries < 60) { setTimeout(() => flushWant(key), 4000); return; }   // this chart is running now: its next run starts when it ends
+  pend.delete(key);
+  if (r === 1) log('run now (open on the site):', p.s, p.tf, p.all ? 'all' : [...p.ids].join(' '));
+}
+// a result made before the newest closed candle of its timeframe
+function lastBar(j) {
+  if (!j || typeof j !== 'object') return 0;
+  if (isT(j.a)) return j.a;
+  if (!Array.isArray(j.x) || j.x.length < 2 || !isT(j.x[0])) return 0;
+  let t = j.x[0]; for (let i = 2; i < j.x.length; i++) t += (j.x[i] | 0) * j.x[1];
+  return t;
+}
+const isOld = (t, tf) => !t || t + 2 * secOf(tf) <= Math.floor(Date.now() / 1000);
+const maxAge = tf => Math.max(5, Math.min(30, Math.floor(secOf(tf) / 6)));
 function patchRunner(js) {
   const P = [
     ['const POOL = 8, UNITS = 3,', `const POOL = ${HELPERS}, UNITS = ${UNITS},`],
@@ -458,15 +487,30 @@ const api = http.createServer(async (req, res) => {
     if ((p[1] === 'ind' || p[1] === 'scene') && p.length === 3 && ID_RE.test(id)) {
       const other = [...u.searchParams.keys()].some(k => k !== 's' && k !== 'tf');
       if (!other && MK.SYM_RE.test(s) && ALL_TFS.includes(tf)) {
+        const all = await readRes(s, tf);
+        let rec = null; try { rec = all && all[id] ? JSON.parse(all[id]) : null; } catch { }
+        if (rec && isOld(lastBar(rec), tf)) want(s, tf, id);            // a newer candle has closed: run it again for this chart
+        const cc = { 'cache-control': 'public, max-age=' + maxAge(tf) };
         if (p[1] === 'ind') {
-          const all = await readRes(s, tf), L = await baseList(), def = (L && L.list && L.list.find(x => x.id === id)) || (STY[id] && { id, style: STY[id] });
-          if (all && all[id] && def) { try { const o = decodeRec(def, s, tf, JSON.parse(all[id]), PRUNE); if (o) return send(res, req, 200, o); } catch { } }
+          const L = await baseList(), def = (L && L.list && L.list.find(x => x.id === id)) || (STY[id] && { id, style: STY[id] });
+          if (rec && def) {
+            const tag = '"i' + (rec.r | 0) + '-' + lastBar(rec) + '"';
+            if (req.headers['if-none-match'] === tag) return send(res, req, 304, '', { ...cc, etag: tag });
+            try { const o = decodeRec(def, s, tf, rec, PRUNE); if (o) return send(res, req, 200, o, { ...cc, etag: tag }); } catch { }
+          }
         } else {
           const z = await readScn(s, tf, id), b = z && z.slice(z.indexOf(':') + 1);
-          if (b && /^[A-Za-z0-9+/]+={0,2}$/.test(b)) return send(res, req, 200, Buffer.from(b, 'base64'), { 'content-encoding': 'gzip' });
+          if (b && /^[A-Za-z0-9+/]+={0,2}$/.test(b)) {
+            const tag = '"s' + z.slice(0, z.indexOf(':')) + '-' + b.length + '"';
+            if (req.headers['if-none-match'] === tag) return send(res, req, 304, '', { ...cc, etag: tag });
+            return send(res, req, 200, Buffer.from(b, 'base64'), { 'content-encoding': 'gzip', ...cc, etag: tag });
+          }
         }
       }
-      if (!other && MK.SYM_RE.test(s) && ALL_TFS.includes(tf)) { want(s, tf); return send(res, req, 404, { error: 'not_ready', queued: 1 }); }   // not made here yet: run it now
+      if (!other && MK.SYM_RE.test(s) && ALL_TFS.includes(tf)) {        // not made here yet: run it now
+        const q = wantable(s, tf) && (want(s, tf, id) || pend.has(s + '|' + tf) || (wantAt.get(s + '|' + tf + '|' + id) || 0) > Date.now() - coolOf(tf));
+        return send(res, req, 404, q ? { error: 'not_ready', queued: 1 } : { error: 'not_ready' });
+      }
       return proxySig(req, res, u.pathname, u.search);
       // (the visitor's own browser then asks sig.entekhab.net: proxied from here, every visitor would share this server's one address there)
     }
