@@ -1,0 +1,781 @@
+{
+ "slug": "2026-12-14-managing-asymmetric-carry-trade-crash-risk-in-high-volatility-re",
+ "date": "2026-12-14",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-14T18:49:41+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "USDJPY",
+  "US10Y",
+  "VIX",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 105.51,
+   "chg_1d": -0.15,
+   "chg_1w": 0.58,
+   "chg_1m": 2.53,
+   "chg_1y": 6.8,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-11",
+   "close": 161.201,
+   "chg_1d": 0.0,
+   "chg_1w": 0.09,
+   "chg_1m": 0.94,
+   "chg_1y": 4.26,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 23.25,
+   "chg_1d": -11.36,
+   "chg_1w": 7.29,
+   "chg_1m": 24.33,
+   "chg_1y": 40.91,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-11",
+   "close": 4.883,
+   "chg_1d": -0.93,
+   "chg_1w": -2.77,
+   "chg_1m": -2.3,
+   "chg_1y": 17.27,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-10",
+   "close": 4.93,
+   "chg_1m": 0.05,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     8,
+     9,
+     10
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     11
+    ],
+    [
+     7,
+     10
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [],
+    [
+     5,
+     9
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     2
+    ],
+    [
+     5
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [],
+    [
+     7,
+     10
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    12
+   ],
+   [
+    5
+   ],
+   [
+    7
+   ],
+   [],
+   []
+  ],
+  "mistakes": [
+   [
+    11
+   ],
+   [],
+   [],
+   [
+    7,
+    10
+   ],
+   [
+    3
+   ]
+  ],
+  "terms": [
+   [
+    12
+   ],
+   [
+    11
+   ],
+   [],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [
+     {
+      "expr": "4.883 - 4.851",
+      "result": "0.032",
+      "given": {}
+     },
+     {
+      "expr": "4.851 - 4.736",
+      "result": "0.115",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "100000 × 2",
+      "result": "200000",
+      "given": {
+       "hypothetical account equity (USD)": 100000.0,
+       "hypothetical leverage": 2.0
+      }
+     },
+     {
+      "expr": "200000 × 161.201",
+      "result": "32240200",
+      "given": {
+       "hypothetical position size (USD)": 200000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "200000 × 4.736 ÷ 100",
+      "result": "9472",
+      "given": {
+       "hypothetical position size (USD)": 200000.0
+      }
+     },
+     {
+      "expr": "9472 ÷ 365",
+      "result": "25.95",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "161.201 × 2.5 ÷ 100",
+      "result": "4.030025",
+      "given": {
+       "hypothetical spot decline (%)": 2.5
+      }
+     },
+     {
+      "expr": "161.201 - 4.030025",
+      "result": "157.170975",
+      "given": {}
+     },
+     {
+      "expr": "200000 × 2.5 ÷ 100",
+      "result": "5000",
+      "given": {
+       "hypothetical position size (USD)": 200000.0,
+       "hypothetical spot decline (%)": 2.5
+      }
+     },
+     {
+      "expr": "5000 ÷ 100000 × 100",
+      "result": "5.0",
+      "given": {
+       "hypothetical account equity (USD)": 100000.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Managing Asymmetric Carry Trade Crash Risk in High Volatility Regimes",
+   "dek": "A technical framework for professional traders to evaluate currency carry drawdowns, measure volatility skew, and defend capital against sudden funding liquidity shocks.",
+   "sections": [
+    {
+     "h": "Macro Backdrop: Currency Valuations and Shifting Monetary Expectations",
+     "t": [
+      "The USD/JPY exchange rate closed at 161.201, while the US Dollar Index recorded a level of 105.51. These elevated valuations coincide with active monetary policy adjustments in the United States, where the Federal Open Market Committee recently lifted its target range for the federal funds rate to between 4.0% and 4.25%. This rate increase represents the second quarter-point hike by the Federal Reserve since September.",
+      "Federal Reserve officials have continued to convey a restrictive policy outlook. St. Louis Fed President Alberto Musalem stated that further interest rate increases will be required through the spring to return inflation to the 2% objective, highlighting that inflation has exceeded this target for more than 5½ years running. Market pricing actively reflects this trajectory. Kalshi prediction markets price a 77.6% implied probability of a 25-basis-point hike on January 27, 2027, alongside a 54.1% probability of another 25-basis-point increase on March 17, 2027. Similarly, data from the CME FedWatch tool shows an 85% chance of a rate increase in January.",
+      "Yields across the US Treasury curve reflect these tightening expectations. The 10-year Treasury note yield stood at 4.883% on December 11 before settling at 4.851% on December 14, marking a compression of 0.032 percentage points. Concurrently, the 2-year note yield registered at 4.736% and the 30-year bond yield stood at 5.231%, producing a positive yield spread of 0.115 percentage points between the 10-year and 2-year maturities.",
+      "Financial conditions are simultaneously exhibiting signs of cross-asset stress. The Cboe Volatility Index closed at 23.25, reflecting broader investor concerns that continued monetary policy tightening will suppress economic expansion. Institutional positioning indicates that collective hedge fund adjustments have driven rapid repricing across equity markets during sessions of heavy selling. At the same time, major East Asian economies—Japan, China, and South Korea, which together account for more than $28 trillion in combined gross domestic product—are attending the Group of 20 summit in Miami alongside US counterparts."
+     ]
+    },
+    {
+     "h": "Theoretical Foundation: Why Carry Excess Returns Reflect Crash Risk",
+     "t": [
+      "The foundational benchmark for pricing foreign exchange returns is the Uncovered Interest Rate Parity hypothesis. Under this theoretical model, the expected change in the spot exchange rate between two sovereign currencies should match the difference between their respective nominal interest rates. If this parity condition held continuously in live trading, an investor borrowing in a low-interest funding currency to purchase a high-interest target currency would realize an expected excess return of zero over the holding period, because currency depreciation would offset the interest differential.",
+      "Active participants harvest positive interest rate spreads by funding long positions in high-yielding currencies with low-yielding debt. Carry trade excess returns represent structural compensation for bearing asymmetric downside crash risk.",
+      "Carry positions generate steady, incremental yield during periods of financial stability. When global risk tolerance contracts, the target currency depreciates against the funding currency in an abrupt, rapid repricing. The cumulative carry premium harvested during tranquil environments functions as an accumulated insurance fee earned by the trader for underwriting systemic tail risk."
+     ]
+    },
+    {
+     "h": "What the Research Proves: Negative Skewness, Deleveraging, and Liquidity Spirals",
+     "t": [
+      "A liquidity crisis is defined as an acute shortage of liquidity across market, funding, or accounting channels. A liquid market absorbs trading volume without large changes in price, but severe deterioration in external financing conditions can force asset prices well below fundamental valuation levels.",
+      "When broader market volatility rises—such as the VIX trading at an elevated level of 23.25—heavy market volatility and stock selling lead experts to look at mass hedge fund moves as a swing factor in the rapid repricing of risk."
+     ]
+    },
+    {
+     "h": "Practical Implementation: Tracking Risk Reversals and Funding Stress",
+     "t": [
+      "To evaluate options skew, market participants analyze the risk reversal, which measures the volatility skew or functions as a trading strategy.",
+      "When the implied volatility of downside USD puts exceeds the implied volatility of upside USD calls, market participants are willing to pay a premium to protect against a downward spot collapse. A widening negative skew in USD/JPY indicates that institutional capital is paying higher costs for protection against a rapid unwind of carry positions.",
+      "Traders must also evaluate the resilience of the underlying interest rate differential against shifts in yields. With the US 10-year Treasury yield at 4.851% and the 2-year yield at 4.736%, carry positions continue to collect positive yield. However, when macro sentiment shifts toward concerns that tighter monetary policy will restrict growth, yield spreads become volatile, reducing the margin of safety provided by carry income.",
+      "Market volatility can be tracked through equity volatility indicators such as the VIX, which recorded a level of 23.25."
+     ]
+    },
+    {
+     "h": "Worked Example: Stress-Testing a USD/JPY Long Exposure on Today's Yield Differentials",
+     "t": [
+      "To evaluate downside vulnerability under current market conditions, we model a long USD/JPY exposure established at the reference price of 161.201. We define a portfolio with a hypothetical account equity of 100,000 USD using a hypothetical leverage factor of 2, establishing an aggregate position size of 200,000 USD. At the exchange rate of 161.201 JPY per USD, this trade corresponds to an exposure value of 32,240,200 JPY.",
+      "Next, we calculate the gross interest yield generated by the trade. Applying the US 2-year Treasury yield of 4.736% as the asset return benchmark, the 200,000 USD exposure yields 9,472 USD in gross interest across an annual holding period.",
+      "We now simulate an adverse spot correction of 2.5%. A 2.5% decline from 161.201 JPY reduces the spot exchange rate by 4.030025 JPY to 157.170975 JPY. Across the 200,000 USD position, this spot movement produces a principal loss of 5,000 USD, representing 5.0% of the initial account equity."
+     ]
+    },
+    {
+     "h": "Execution Traps: Over-Leveraging Positive Carry and Flawed Stop-Loss Assumptions",
+     "t": [
+      "During an acute liquidity crisis, market liquidity deteriorates rapidly, leaving the market unable to absorb trading volume without large changes in price and causing difficulty in trading assets.",
+      "Another critical error is misinterpreting carry accrual as risk-free interest. Because daily carry generates steady, positive cash flow during quiet sessions, traders frequently increase position leverage to boost returns. However, economic theory shows that carry returns represent compensation for absorbing non-normal drawdown risk. High leverage turns moderate spot fluctuations into irrecoverable capital losses.",
+      "A VIX level of 23.25 coincides with market volatility where mass hedge fund moves become a swing factor during heavy selling.",
+      "Maintaining large, unhedged carry trades during periods of elevated volatility without options protection or dynamic leverage controls exposes capital to severe funding spirals. Never assume that historical exchange rate stability will prevent rapid execution gaps during market unwind phases."
+     ]
+    }
+   ],
+   "checklist": [
+    "Measure the risk reversal in options to evaluate the volatility skew.",
+    "Track sovereign yield benchmarks, including the US 2-year yield at 4.736% and the 10-year yield at 4.851%, to calculate real-time interest rate differentials.",
+    "Evaluate broad financial market risk through volatility gauges like the VIX at 23.25 to gauge the risk of institutional deleveraging.",
+    "Stress-test portfolio exposure against historical adverse price shocks to calculate how many days of carry income are erased by standard spot drawdowns.",
+    "Scale position leverage dynamically based on prevailing market volatility rather than maintaining constant notional lot sizes."
+   ],
+   "mistakes": [
+    "Ignoring the reality that a liquidity crisis is an acute shortage of liquidity.",
+    "Treating positive carry yield as risk-free passive income rather than economic compensation for bearing sudden tail-risk drawdowns.",
+    "Increasing position leverage to compensate for modest daily carry accruals, which drastically magnifies vulnerability to standard statistical corrections.",
+    "Disregarding broader equity volatility and mass hedge fund moves across financial markets.",
+    "Ignoring market-implied probabilities for monetary policy shifts, such as the 77.6% Kalshi probability for an upcoming rate hike."
+   ],
+   "terms": [
+    [
+     "Risk Reversal",
+     "A measure of volatility skew or a trading strategy."
+    ],
+    [
+     "Liquidity Crisis",
+     "An acute shortage of market, funding, or accounting liquidity that could reflect a fall in asset prices below their long-run fundamental price or difficulty in trading assets."
+    ],
+    [
+     "Carry Trade",
+     "An investment strategy where capital is borrowed in a low-interest-rate currency to fund long positions in a higher-yielding asset."
+    ],
+    [
+     "Uncovered Interest Rate Parity",
+     "An economic theoretical framework stating that the difference in interest rates between two countries equals the expected change in their exchange rates."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "مدیریت خطر ریزش نامتقارن استراتژی Carry Trade در رژیم‌های نوسان بالا",
+   "dek": "یک چارچوب فنی برای معامله‌گران حرفه‌ای جهت ارزیابی دروداون‌های استراتژی کری (Carry)، سنجش اریب نوسان (Volatility Skew) و دفاع از سرمایه در برابر شوک‌های ناگهانی نقدینگی تامین مالی.",
+   "sections": [
+    {
+     "h": "پیش‌زمینه کلان: ارزش‌گذاری ارزها و تغییر انتظارات پولی",
+     "t": [
+      "نرخ برابری USD/JPY در 161.201 بسته شد، در حالی که شاخص دلار آمریکا سطح 105.51 را ثبت کرد. این ارزش‌گذاری‌های بالا هم‌زمان با تعدیل‌های فعال سیاست پولی در ایالات متحده رخ می‌دهد، جایی که کمیته بازار باز فدرال اخیراً محدوده هدف خود را برای نرخ بهره وجوه فدرال به 4.0% تا 4.25% افزایش داده است. این افزایش نرخ، دومین رشد ربع واحد درصدی توسط فدرال رزرو از ماه سپتامبر تاکنون محسوب می‌شود.",
+      "مقامات فدرال رزرو همچنان به مخابره چشم‌انداز انقباضی سیاست پولی ادامه می‌دهند. Alberto Musalem، رئیس فدرال رزرو سنت لوئیس، اظهار داشت که برای بازگرداندن تورم به هدف 2 درصدی، افزایش بیشتر نرخ بهره در طول بهار مورد نیاز خواهد بود و تأکید کرد که تورم بیش از 5½ سال متوالی است که از این هدف فراتر رفته است. قیمت‌گذاری بازار به‌طور فعال این مسیر را منعکس می‌کند. بازارهای پیش‌بینی Kalshi احتمال ضمنی 77.6 درصدی را برای افزایش 25 نقطه پایه‌ای در 27 ژانویه 2027، در کنار احتمال 54.1 درصدی برای افزایش 25 نقطه پایه‌ای دیگری در 17 مارس 2027 قیمت‌گذاری می‌کنند. به همین ترتیب، داده‌های ابزار CME FedWatch احتمال 85 درصدی را برای افزایش نرخ بهره در ماه ژانویه نشان می‌دهد.",
+      "بازدهی در سراسر منحنی اوراق خزانه داری آمریکا منعکس‌کننده این انتظارات انقباضی است. بازده اوراق 10 ساله خزانه داری در 11 دسامبر در سطح 4.883% قرار داشت و سپس در 14 دسامبر در 4.851% تثبیت شد که نشان‌دهنده فشرده‌سازی 0.032 واحد درصدی است. هم‌زمان، بازده اوراق 2 ساله در 4.736% ثبت شد و بازده اوراق قرضه 30 ساله در 5.231% قرار گرفت که اسپرد بازدهی مثبت 0.115 واحد درصدی را بین سررسیدهای 10 ساله و 2 ساله ایجاد کرد.",
+      "شرایط مالی هم‌زمان نشانه‌هایی از فشار میان‌دارایی (Cross-Asset Stress) را بروز می‌دهند. شاخص نوسان Cboe در 23.25 بسته شد که منعکس‌کننده نگرانی‌های گسترده‌تر سرمایه‌گذاران از این موضوع است که تداوم انقباض سیاست پولی موجب سرکوب رشد اقتصادی خواهد شد. پوزیشن‌گیری نهادی نشان می‌دهد که تعدیل‌های دسته‌جمعی صندوق‌های پوشش ریسک (Hedge Funds) باعث قیمت‌گذاری مجدد سریع در سراسر بازارهای سهام طی جلسات فروش سنگین شده است. در همان حال، اقتصادهای بزرگ شرق آسیا — ژاپن، چین و کره جنوبی که در مجموع بیش از $28 تریلیون از تولید ناخالص داخلی جهانی را تشکیل می‌دهند — در کنار همتایان آمریکایی خود در نشست گروه 20 در میامی شرکت می‌کنند."
+     ]
+    },
+    {
+     "h": "مبنای نظری: چرا بازده‌های مازاد کری منعکس‌کننده خطر ریزش هستند؟",
+     "t": [
+      "معیار بنیادی برای قیمت‌گذاری بازدهی ارزهای خارجی، فرضیه پرتی نرخ بهره پوشش‌نشانده (Uncovered Interest Rate Parity) است. طبق این مدل نظری، تغییر پیش‌بینی‌شده در نرخ برابری نقدی (Spot) بین دو ارز حاکمیتی باید با تفاوت بین نرخ‌های بهره اسمی مربوط به آن‌ها برابر باشد. اگر این شرط پرتی به‌طور مداوم در معاملات زنده برقرار بود، سرمایه‌گذاری که با استقراض در یک ارز تامین مالی با نرخ بهره پایین، اقدام به خرید یک ارز هدف با نرخ بهره بالا می‌کرد، بازده مازاد متوقع صفری را در طول دوره نگهداری تجربه می‌کرد، زیرا افت ارزش ارز، مابه‌التفاوت نرخ بهره را خنثی می‌کرد.",
+      "فعالان فعال بازار با اخذ پوزیشن‌های خرید (Long) در ارزهای با بازده بالا و تامین مالی آن از طریق بدهی‌های با بازده پایین، اسپرد نرخ بهره مثبتی را برداشت می‌کنند. بازده‌های مازاد معاملات کری (Carry Trade) نشان‌دهنده پاداش ساختاری برای تحمل خطر ریزش نامتقارن نزولی است.",
+      "پوزیشن‌های کری در دوره‌های ثبات مالی، بازدهی مستمر و تدریجی ایجاد می‌کنند. زمانی که تحمل ریسک جهانی کاهش می‌یابد، ارزش ارز هدف در برابر ارز تامین مالی طی یک قیمت‌گذاری مجدد ناگهانی و سریع تضعیف می‌شود. پریمیوم کری تجمعی که در محیط‌های آرام برداشت می‌شود، مانند یک کارمزد بیمه انباشته عمل می‌کند که معامله‌گر برای پذیرش ریسک دمی (Tail Risk) سیستماتیک دریافت کرده است."
+     ]
+    },
+    {
+     "h": "اثبات‌های پژوهشی: اریب منفی، اهرم‌زدایی و مارپیچ‌های نقدینگی",
+     "t": [
+      "بحران نقدینگی به‌عنوان کمبود حاد نقدینگی در کانال‌های بازار، تامین مالی یا حسابداری تعریف می‌شود. یک بازار نقد، حجم معاملات را بدون تغییرات بزرگ در قیمت جذب می‌کند، اما تضعیف شدید شرایط تامین مالی خارجی می‌تواند قیمت دارایی‌ها را به بسیار پایین‌تر از سطوح ارزش‌گذاری بنیادی سوق دهد.",
+      "هنگامی که نوسانات گسترده‌تر بازار افزایش می‌یابد — مانند معامله VIX در سطح بالا 23.25 — نوسانات سنگین بازار و فروش سهام باعث می‌شود کارشناسان حرکات انبوه صندوق‌های پوشش ریسک را به‌عنوان یک عامل تعیین‌کننده در قیمت‌گذاری مجدد و سریع ریسک مد نظر قرار دهند."
+     ]
+    },
+    {
+     "h": "پیاده‌سازی عملی: ردیابی Risk Reversals و فشار تامین مالی",
+     "t": [
+      "برای ارزیابی اریب اختیارات معامله (Options Skew)، فعالان بازار اقدام به تحلیل Risk Reversal می‌کنند که اریب نوسان را اندازه‌گیری کرده یا به‌عنوان یک استراتژی معاملاتی عمل می‌کند.",
+      "هنگامی که نوسان ضمنی (Implied Volatility) برای اختیارات فروش (Puts) نزولی USD از نوسان ضمنی اختیارات خرید (Calls) صعودی USD فراتر می‌رود، فعالان بازار حاضرند برای محافظت در برابر سقوط ناگهانی نرخ اسپات، پریمیوم بپردازند. عمیق‌تر شدن اریب منفی در USD/JPY نشان می‌دهد که سرمایه نهادی هزینه‌های بالاتری را برای پوشش ریسک در برابر جمع شدن سریع پوزیشن‌های کری پرداخت می‌کند.",
+      "معامله‌گران همچنین باید تاب‌آوری مابه‌التفاوت نرخ بهره زمینه‌ای را در برابر تغییرات بازدهی ارزیابی کنند. با قرار داشتن بازده اوراق 10 ساله خزانه داری آمریکا در 4.851% و بازده اوراق 2 ساله در 4.736%، پوزیشن‌های کری همچنان به جمع‌آوری بازده مثبت ادامه می‌دهند. با این حال، وقتی احساسات کلان به سمت نگرانی از سرکوب رشد اقتصادی توسط سیاست‌های انقباضی شیفت می‌کند، اسپردهای بازدهی پرنوسان شده و حاشیه امنیتی حاصل از درآمد کری را کاهش می‌دهند.",
+      "نوسانات بازار را می‌توان از طریق شاخص‌های نوسان سهام مانند VIX که سطح 23.25 را ثبت کرده است، ردیابی کرد."
+     ]
+    },
+    {
+     "h": "نمونه عملی: آزمون فشار پوزیشن خرید USD/JPY بر اساس اسپردهای بازدهی فعلی",
+     "t": [
+      "برای ارزیابی آسیب‌پذیری نزولی در شرایط فعلی بازار، یک پوزیشن خرید USD/JPY را در قیمت مرجع 161.201 مدل‌سازی می‌کنیم. حسابی فرض با سرمایه 100,000 USD و اهرم فرضی 2 را تعریف می‌کنیم که حجم کل پوزیشنی معادل 200,000 USD ایجاد می‌کند. در نرخ برابری 161.201 JPY به ازای هر USD، این معامله معادل ارزش مواجهه 32,240,200 JPY است.",
+      "سپس، بازده ناخالص بهره حاصل از معامله را محاسبه می‌کنیم. با اعمال بازده اوراق 2 ساله خزانه داری آمریکا در سطح 4.736% به عنوان معیار بازده دارایی، پوزیشن 200,000 USD در طول یک دوره نگهداری سالانه 9,472 USD بهره ناخالص ایجاد می‌کند.",
+      "اکنون یک اصلاح قیمتی ناگوار 2.5% را در نرخ اسپات شبیه‌سازی می‌کنیم. افت 2.5% از 161.201 JPY باعث کاهش نرخ برابری اسپات به میزان 4.030025 JPY شده و آن را به 157.170975 JPY می‌رساند. در کل پوزیشن 200,000 USD، این حرکت اسپات زیان اصل سرمایه‌ای معادل 5,000 USD ایجاد می‌کند که نشان‌دهنده 5.0% از سرمایه اولیه حساب است."
+     ]
+    },
+    {
+     "h": "تله‌های اجرایی: استفاده بیش از حد از اهرم در کری مثبت و فرض‌های نادرست حد زیان",
+     "t": [
+      "در طول یک بحران حاد نقدینگی، نقدینگی بازار به سرعت تضعیف می‌شود و بازار را از جذب حجم معاملات بدون تغییرات شدید قیمت ناتوان می‌سازد و معامله دارایی‌ها را با دشواری مواجه می‌کند.",
+      "اشتباه بحرانی دیگر، تفسیر نادرست انباشت کری به عنوان بهره بدون ریسک است. از آنجا که کری روزانه در جلسات آرام، جریان نقدینگی مثبت و مستمری ایجاد می‌کند، معامله‌گران اغلب اهرم پوزیشن را برای افزایش بازدهی افزایش می‌دهند. با این حال، تئوری اقتصادی نشان می‌دهد که بازدهی کری پاداشی برای جذب ریسک دروداون غیرنرمال است. اهرم بالا نوسانات ملایم قیمت اسپات را به زیان‌های غیرقابل جبران سرمایه تبدیل می‌کند.",
+      "سطح VIX در 23.25 هم‌زمان با نوساناتی در بازار است که در آن حرکات انبوه صندوق‌های پوشش ریسک به یک عامل تعیین‌کننده در طول فروش‌های سنگین تبدیل می‌شود.",
+      "نگه داشتن پوزیشن‌های بزرگ و بدون پوشش ریسک (Unhedged) کری در دوره‌های نوسان بالا، بدون ابزارهای حمایتی اختیارات معامله یا کنترل‌های دینامیک اهرم، سرمایه را در معرض مارپیچ‌های شدید تامین مالی قرار می‌دهد. هرگز فرض نکنید ثبات تاریخی نرخ برابری مانع شکاف‌های قیمتی سریع در زمان تسویه پوزیشن‌های بازار خواهد شد."
+     ]
+    }
+   ],
+   "checklist": [
+    "اندازه‌گیری Risk Reversal در اختیارات معامله برای ارزیابی اریب نوسان (Volatility Skew).",
+    "ردیابی بنچمارک‌های بازدهی اوراق حاکمیتی، از جمله بازده اوراق 2 ساله آمریکا در 4.736% و اوراق 10 ساله در 4.851%، برای محاسبه لحظه‌ای مابه‌التفاوت نرخ بهره.",
+    "ارزیابی ریسک کلی بازار مالی از طریق شاخص‌های نوسان مانند VIX در 23.25 جهت سنجش ریسک اهرم‌زدایی نهادی.",
+    "انجام آزمون فشار (Stress-Test) بر روی پورتفولیو در برابر شوک‌های قیمتی ناگوار تاریخی برای محاسبه این‌که چند روز درآمد کری توسط دروداون‌های استاندارد اسپات از بین می‌رود.",
+    "تعدیل پویا و پله‌ای اهرم پوزیشن بر اساس نوسانات حاکم بر بازار به جای ثابت نگه داشتن حجم اسمی پوزیشن‌ها."
+   ],
+   "mistakes": [
+    "نادیده گرفتن این واقعیت که بحران نقدینگی، کمبود حاد نقدینگی است.",
+    "نگاه به بازده مثبت کری به‌عنوان درآمد غیرفعال بدون ریسک، به جای پاداش اقتصادی برای تحمل دروداون‌های ناگهانی ریسک دمی.",
+    "افزایش اهرم پوزیشن برای جبران انباشت‌های جزئی کری روزانه، که آسیب‌پذیری در برابر اصلاح‌های آماری استاندارد را به‌شدت تشدید می‌کند.",
+    "بی‌توجهی به نوسانات گسترده‌تر بازار سهام و حرکات انبوه صندوق‌های پوشش ریسک در بازارهای مالی.",
+    "نادیده گرفتن احتمالات ضمنی بازار برای تغییرات سیاست پولی، مانند احتمال 77.6 درصدی Kalshi برای افزایش آتی نرخ بهره."
+   ],
+   "terms": [
+    [
+     "Risk Reversal",
+     "معیاری برای سنجش اریب نوسان (Volatility Skew) یا یک استراتژی معاملاتی."
+    ],
+    [
+     "Liquidity Crisis",
+     "کمبود حاد نقدینگی بازار، تامین مالی یا حسابداری که می‌تواند منعکس‌کننده افت قیمت دارایی‌ها به زیر قیمت بنیادی بلندمدت آن‌ها یا دشواری در معامله دارایی‌ها باشد."
+    ],
+    [
+     "Carry Trade",
+     "یک استراتژی سرمایه‌گذاری که در آن سرمایه با نرخ بهره پایین استقراض می‌شود تا پوزیشن‌های خرید (Long) در دارایی با بازده بالاتر تامین مالی شوند."
+    ],
+    [
+     "Uncovered Interest Rate Parity",
+     "یک چارچوب نظری اقتصادی که بیان می‌کند تفاوت در نرخ‌های بهره بین دو کشور برابر با تغییرات پیش‌بینی‌شده در نرخ برابری ارز آن‌ها است."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بەڕێوەبردنی مەترسی داڕمانی مامەڵەی ئاڵوگۆڕی سوود (Carry Trade) لە ڕژێمەکانی فۆلاتلیتی بەرزدا",
+   "dek": "چوارچێوەیەکی تەکنیکی بۆ مامەڵەکارانی پیشەگەر بۆ هەڵسەنگاندنی داڕمانی دراوی carry، پێوانی لاریی لەرزۆکی (volatility skew)، و پاراستنی سەرمایە لە شۆکە لەپڕەکانی نەختینەییی دابینکردنی دارایی.",
+   "sections": [
+    {
+     "h": "پاشخانی ماکرۆ: هەڵسەنگاندنی دراوەکان و گۆڕانی چاوەڕوانییە نەقدییەکان",
+     "t": [
+      "ڕێژەی ئاڵوگۆڕی USD/JPY لە 161.201 داخرایەوە، لە کاتێکدا پێوەری دۆلاری ئەمریکی ئاستی 105.51ی تۆمار کرد. ئەم هەڵسەنگاندنە بەرزانە هاوکاتن لەگەڵ ڕێکخستنەوە چالاکەکانی سstated سیاسەتی نەقدی لە ویلایەتە یەکگرتووەکان، کە تێیدا کۆمیتەی بازاڕی کراوەی فیدراڵی (FOMC) بەم دواییانە مەودای ئامانجی بۆ ڕێژەی فایدەی فیدراڵی بۆ نێوان 4.0% و 4.25% بەرزکردەوە. ئەم بەرزکردنەوەی ڕێژەیە دووەم بەرزکردنەوەی چوارەکە پێنجییە لەلایەن وەزارەتی دارایی فیدراڵییەوە لە مانگی سێپتەمبەرەوە.",
+      "بەپرسانی یەدەگی فیدراڵی بەردەوامن لە گەیاندنی ڕوانگەیەکی سیاسەتی سنووردارکەر. ئەلبێرتۆ موسالێم سەرۆکی St. Louis Fed ڕایگەیاند کە بەرزکردنەوەی زیاتری ڕێژەی فایدە پێویست دەبێت تا وەرزی بەهار بۆ گەڕاندنەوەی هەڵاوسان بۆ ئامانجی 2%، و ئاماژەی بەوەدا کە هەڵاوسان بۆ زیاتر لە 5½ ساڵە ئەم ئامانجەی تێپەڕاندووە. نرخاندنی بازاڕ بە چالاکی ئەم ڕێڕەوە نیشان دەدات. بازاڕەکانی پێشبینی Kalshi ئەگەری ناڕاستەوخۆی 77.6% نرخ دەکەن بۆ بەرزکردنەوەی 25 خاڵی بنەڕەتی لە 27ی کانوونی دووەمی 2027، لەگەڵ ئەگەری 54.1% بۆ بەرزکردنەوەیەکی دیکەی 25 خاڵی بنەڕەتی لە 17ی ئاداری 2027. بە هەمان شێوە، داتاکانی ئامرازی CME FedWatch ئەگەری 85% بۆ بەرزکردنەوەی ڕێژەکە لە کانوونی دووەمدا نیشان دەدەن.",
+      "داهاتەکان (yields) لە سەرانسەری کەوانەی گەنجینەی ئەمریکادا ئەم چاوەڕوانییانەی توندکردنەوە ڕەنگ دەدەنەوە. داهاتی ڕاگەیەندراوی 10-ساڵەی گەنجینە لە 4.883% بوو لە 11ی کانونی یەکەم پێش ئەوەی لە 4.851% جێگیر ببێت لە 14ی کانونی یەکەم، کە داڕمانێکی 0.032 خاڵی سەدی نیشان دەدات. هاوکات، داهاتی تێبینی 2-ساڵە لە 4.736% تۆمارکرا و داهاتی سەنەدی 30-ساڵە لە 5.231% وەستا، کە جیاوازی داهاتی ئەرێنی 0.115 خاڵی سەدی لە نێوان ماوەکانی 10-ساڵە و 2-ساڵەدا دروست کرد.",
+      "مەرجە داراییەکان هاوکات نیشانەکانی پەستانی نێوان سەرمایەکان دەردەخەن. پێوەری Cboe Volatility Index (VIX) لە 23.25 داخرایەوە، کە نیشاندەری نیگەرانییە بەربڵاوەکانی بەبەرهێنەرانە لەوەی بەردەوامی توندکردنەوەی سیاسەتی نەقدی گەشەی ئابووری دەپوکێنێتەوە. پێگەگرتنی دامەزراوەیی نیشان دەدات کە ڕێکخستنەوە کۆمەڵایەتییەکانی هێج فەندەکان بوونەتە هۆی نرخاندنەوەی خێرا لە سەرانسەری بازاڕەکانی پشکدا لە سەردەمی فرۆشتنی قورسدا. لە هەمان کاتدا، ئابوورییە گەورەکانی ڕۆژهەڵاتی ئاسیا—ژاپۆن، چین، و کۆریای باشوور، کە پێکەوە زیاتر لە $28 تریلیۆن لە کۆی بەرهەمی ناوخۆیی پێکدەهێنن—بەشدارن لە لوتکەی Group of 20 لە میامی لەگەڵ هاوبەشە ئەمریکییەکانیاندا."
+     ]
+    },
+    {
+     "h": "بنەمای تیۆری: چرا ڕێژەی زیادەی Carry ڕەنگدانەوەی مەترسی داڕمانە",
+     "t": [
+      "پێوەری بنەڕەتی بۆ نرخاندنی داهاتی ئاڵوگۆڕی دراوی بیانی بریتییە لە گریمانەی Uncovered Interest Rate Parity (یەکسانی ڕێژەی فایدەی دانەپۆشراو). لە ژێر ئەم مۆدێلە تیۆرییەدا، گۆڕانی چاوەڕوانکراو لە ڕێژەی ئاڵوگۆڕی ڕاستەوخۆ (spot) لە نێوان دوو دراوی سەروەردا دەبێت هاوتا بێت لەگەڵ جیاوازی نێوان ڕێژەی فایدەی پێوانەیی (nominal)یان. ئەگەر ئەم مەرجەی یەکسانییە بە بەردەوامی لە مامەڵەی ڕاستەوخۆدا بپارێزرێت، بەبەرهێنەرێک کە قەرز بە دراوێکی دابینکردنی دارایی کەم-سوود وەردەگرێت بۆ کڕینی دراوێکی ئامانجی بەرز-سوود، داهاتێکی زیادەی چاوەڕوانکراوی صفر بەدەستدەهێنێت لە ماوەی ڕاگرتنەکەدا، چونکە دابەزینی بەهای دراوەکە جیاوازی فایدەکە پووچەڵ دەکاتەوە.",
+      "بەشداربووانی چالاک جیاوازی ڕێژەی فایدەی ئەرێنی بەدەستدەهێنن بە دابینکردنی دارایی پێگە درێژەکان (long positions) لە دراوە بەرز-داهاتەکاندا بە بەکارهێنانی قەرزی کەم-داهات. داهاتە زیادەکانی carry trade بریتیین لە قەرەبووی پێکهاتەیی بۆ هەڵگرتنی مەترسی داڕمانی ناهاوسەنگ (asymmetric downside crash risk).",
+      "پێگەکان لە carry داهاتێکی جێگیر و پلەبەپلە لە ماوەی سەقامگیری داراییدا دروست دەکەن. کاتێک بەرگەگرتنی مەترسی جیهانی کەم دەبێتەوە، دراوی ئامانج بەرامبەر دراوی دابینکردنی دارایی بە شێوەیەکی لەپڕ و خێرا نرخەکەی دادەبەزێت. بڕی کەڵەکەبووی carry کە لە ژینگەی ئارامدا کۆکراوەتەوە وەک پارەی بیمەی کەڵەکەبوو کاردەکات کە مامەڵەکارەکە بەدەستی هێناوە بۆ گرتنەئەستۆی مەترسی سیستماتیکی تەواو (tail risk)."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەسەلمێنن: لاری نەرێنی، کەمکردنەوەی قەرز (Deleveraging)، و خولگەکانی نەختینەیی",
+     "t": [
+      "قەیرانی نەختینەیی (liquidity crisis) پێناسە دەکرێت بە کەمیی توندی نەختینەیی لە سەرانسەری کەناڵەکانی بازاڕ، دابینکردنی دارایی، یان ژمێریاریدا. بازاڕێکی نەختینەیی قەبارەی مامەڵەکردن هەڵدەمژێت بەبێ گۆڕانی گەورە لە نرخدا، بەڵام تێکچوونی توند لە مەرجەکانی دابینکردنی دارایی دەرەکیدا دەکرێت نرخەکانی سەرمایە زۆر بە خوارەوەی ئاستی هەڵسەنگاندنی بنەڕەتی ببات.",
+      "کاتێک لەرزۆکی گشتی بازاڕ بەرز دەبێتەوە—وەک مامەڵەکردنی VIX لە ئاستی بەرزی 23.25—لەرزۆکی قورسی بازاڕ و فرۆشتنی پشکەکان وا لە پسپۆڕان دەکەن سەیر بزووتنەوە بەکۆمەڵەکانی هێج فەندەکان بکەن وەک هۆکارێکی یەکلاکەرەوە لە نرخاندنەوەی خێرای مەترسیدا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی کرداری: بەدواداچوون بۆ Pێچەوانەبوونەوەی مەترسی (Risk Reversals) و پەستانی دابینکردنی دارایی",
+     "t": [
+      "بۆ هەڵسەنگاندنی لاریی بژاردەکان (options skew)، بەشداربووانی بازاڕ شیکاری بۆ ڕێچەوانەبوونەوەی مەترسی (risk reversal) دەکەن، کە لاریی لەرزۆکی دەپێوێت یان وەک ستراتیژییەکی مامەڵەکردن کاردەکات.",
+      "کاتێک لەرزۆکی ناڕاستەوخۆی (implied volatility) بژاردەکانی فرۆشتنی دۆلار (USD puts) دەپەڕێتەوە بەسەر لەرزۆکی ناڕاستەوخۆی بژاردەکانی کڕینی دۆلار (USD calls)، بەشداربووانی بازاڕ ئامادەن تێچووی زیاتر (premium) بدەن بۆ پاراستن بەرامبەر داڕمانی ڕاستەوخۆی بەها. بەرفراوانبوونی لاری نەرێنی لە USD/JPY نیشان دەدەت کە سەرمایەی دامەزراوەیی تێچووی بەرزتر دەدات بۆ پاراستن بەرامبەر هەڵوەشاندنەوەی خێرای پێگەکانی carry.",
+      "پێویستە مامەڵەکاران هەروەها بەرگەگرتنی جیاوازی ڕێژەی فایدەی بنەڕەتی بەرامبەر گۆڕانکارییەکانی داهات هەڵبەسەنگێنن. لەگەڵ داهاتی 10-ساڵەی گەنجینەی ئەمریکا لە 4.851% و داهاتی 2-ساڵە لە 4.736%، پێگەکانی carry بەردەوامن لە کۆکردنەوەی داهاتی ئەرێنی. بەڵام کاتێک دەروونناسی ماکرۆ دەگۆڕێت بەرەو نیگەرانی لەوەی سیاسەتی نەقدی توندتر گەشەکردن سنووردار دەکات، جیاوازی داهاتەکان لەرزۆک دەبن، کە ئەمەش ئاستی پارێزراوی (margin of safety) دابینکراو لەلایەن داهاتی carry کەم دەکاتەوە.",
+      "لەرزۆکی بازاڕ دەکرێت بەدواداچوونی بۆ بکرێت لە ڕێگەی پێوەرەکانی لەرزۆکی پشکەوە وەک VIX، کە ئاستی 23.25ی تۆمارکرد."
+     ]
+    },
+    {
+     "h": "نموونەی کرداری: تاقیکردنەوەی پەستان (Stress-Testing) بۆ پێگەی درێژی USD/JPY لەسەر جیاوازی داهاتەکانی ئەمڕۆ",
+     "t": [
+      "بۆ هەڵسەنگاندنی زیانبەخشبوونی دابەزین لە ژێر مەرجەکانی ئێستای بازاڕدا، ئێمە مۆدێلی پێگەیەکی درێژی USD/JPY دەکەین کە لە نرخی ئاماژەپێکراوی 161.201 تۆمارکراوە. ئێمە پۆرتفۆلیۆیەک بە سەرمایەی هەژماری فەرزیی 100,000 USD پێناسە دەکەین بە بەکارهێنانی فاکتەری ڕافعەی فەرزیی 2، کە قەبارەی گشتی پێگە لە 200,000 USD دادەمەزرێنێت. لە ڕێژەی ئاڵوگۆڕی 161.201 JPY بۆ هەر USD، ئەم مامەڵەیە هاوتا کۆمەڵێک بەهای 32,240,200 JPY دەبەخشێت.",
+      "دواتر، ئێمە داهاتی فایدەی گشتی بەدەستهاتوو لە مامەڵەکە هەژمار دەکەین. بە جێبەجێکردنی داهاتی 2-ساڵەی گەنجینەی ئەمریکا لە 4.736% وەکو پێوەری داهاتی سەرمایە، پێگەی 200,000 USD بڕی 9,472 USD فایدەی گشتی دەبەخشێت لە ماوەی ڕاگرتنی ساڵانەدا.",
+      "ئێستا ئێمە ڕاستکردنەوەیەکی ناڕاستەوخۆی ڕاستەوخۆ (spot correction)ی 2.5% پێشبینی دەکەین. دابەزینی 2.5% لە 161.201 JPY ڕێژەی ئاڵوگۆڕی ڕاستەوخۆ بە بڕی 4.030025 JPY کەم دەکاتەوە بۆ 157.170975 JPY. لە سەرانسەری پێگەی 200,000 USD، ئەم بزووتنەوە ڕاستەوخۆیە زیانی سەرەکی 5,000 USD دروست دەکات، کە نیشاندەری 5.0%ی سەرمایەی سەرەتایی هەژمارەکەیە."
+     ]
+    },
+    {
+     "h": "تەڵەکانی جێبەجێکردن: ڕافعەی زۆر لە Carryی ئەرێنی و گریمانە هەڵەکانی Stop-Loss",
+     "t": [
+      "لە کاتی قەیرانی نەختینەیی تونددا، نەختینەیی بازاڕ بە خێرایی تێکدەچێت، و دەبێتە هۆی ئەوەی بازاڕ نەتوانێت قەبارەی مامەڵەکردن هەڵبمژێت بەبێ گۆڕانی گەورە لە نرخدا و دروستبوونی زەحمەتی لە مامەڵەکردنی سەرمایەکاندا.",
+      "هەڵەیەکی تری گرنگ بریتییە لە لێکدانەوەی هەڵە بۆ کەڵەکەبوونی carry وەک فایدەی بێ-مەترسی. چونکە carry ڕۆژانە تاهاتێکی نەقدی جێگیر و ئەرێنی لە دانیشتنە ئارامەکاندا دروست دەکات، مامەڵەکاران زۆرجار ڕافعەی پێگەکان بەرز دەکەنەوە بۆ زیادکردنی داهاتەکان. بەڵام تیۆری ئابووری نیشان دەدات کە داهاتەکانی carry قەرەبووکردنەوەن بۆ هەڵگرتنی مەترسی داڕمانی نائاسایی. ڕافعەی بەرز گۆڕانکارییە مامناوەندەکانی نرخە ڕاستەوخۆکان دەگۆڕێت بۆ زیانی سەرمایەی قەرەبوو نەکراوە.",
+      "ئاستی VIX لە 23.25 هاوکاتە لەگەڵ لەرزۆکی بازاڕ کاتێک بزووتنەوە بەکۆمەڵەکانی هێج فەندەکان دەبنە هۆکاری یەکلاکەرەوە لە کاتی فرۆشتنی قورسدا.",
+      "ڕاگرتنی پێگە گەورەکان و نەپۆشراوەکانی carry لە سەردەمی لەرزۆکی بەرزدا بەبێ پاراستنی بژاردەکان یان کۆنتڕۆڵی ڕافعەی دینامیکی، سەرمایە ڕووبەڕووی خولگەکانی توندی دابینکردنی دارایی دەکاتەوە. هەرگیزا و هەرگیز گریمانەی ئەوە مەکە کە سەقامگیری مێژوویی ڕێژەی ئاڵوگۆڕ ڕێگری لە کەلێنەکانی جێبەجێکردنی خێرا (execution gaps) دەکات لە کاتی قۆناغەکانی هەڵوەشاندنەوەی بازاڕدا."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێوانی risk reversal لە بژاردەکاندا بۆ هەڵسەنگاندنی volatility skew.",
+    "بەدواداچوون بۆ پێوەرەکانی داهاتی سەروەری، بە داهاتی 2-ساڵەی ئەمریکا لە 4.736% و داهاتی 10-ساڵە لە 4.851%، بۆ هەژمارکردنی جیاوازی ڕێژەی فایدە لە کاتی ڕاستەقینەدا.",
+    "هەڵسەنگاندنی مەترسی بەربڵاوی بازاڕی دارایی لە ڕێگەی پێوەرەکانی لەرزۆکی وەک VIX لە 23.25 بۆ پێوانی مەترسی کەمکردنەوەی قەرزی دامەزراوەیی.",
+    "تاقیکردنەوەی پەستان لەسەر کرانەوەی پۆرتفۆلیۆ بەرامبەر شۆکە مێژوویییە ناڕاستەوخۆکانی نرخ بۆ هەژمارکردنی ئەوەی چەند ڕۆژ لە داهاتی carry دەسڕدرێنەوە بەهۆی داڕمانە ڕاستەوخۆکانەوە.",
+    "پلەبەپلەکردنی ڕافعەی پێگەکان بە شێوەیەکی دینامیکی لەسەر بنەمای لەرزۆکی باوی بازاڕ نەک ڕاگرتنی قەبارەی وەهمیی نەگۆڕ."
+   ],
+   "mistakes": [
+    "پشتگوێخستنی ئەو ڕاستییەی کە قەیرانی نەختینەیی کەمیی توندی نەختینەیییە.",
+    "مامەڵەکردن لەگەڵ داهاتی ئەرێنی carry وەک داهاتی ناچالاکی بێ-مەترسی نەک قەرەبووی ئابووری بۆ هەڵگرتنی مەترسییەکانی داڕمانی لەپڕی تەواو.",
+    "زیادکردنی ڕافعەی پێگەکان بۆ قەرەبووکردنەوەی کەڵەکەبوونی ڕۆژانەی کەمی carry، کە بە توندی زیانبەخشبوون بەرامبەر ڕاستکردنەوە ئامارییە ستانداردەکان زیاد دەکات.",
+    "پشتگوێخستنی لەرزۆکی بەربڵاوتری پشکەکان و بزووتنەوە بەکۆمەڵەکانی هێج فەندەکان لە سەرانسەری بازاڕە داراییەکاندا.",
+    "پشتگوێخستنی ئەگەرە نادیارەکانی بازاڕ بۆ گۆڕانکارییەکانی سیاسەتی نەقدی، وەک ئەگەری 77.6%ی Kalshi بۆ بەرزکردنەوەی ڕێژەی فایدەی داهاتوو."
+   ],
+   "terms": [
+    [
+     "Risk Reversals",
+     "پێوەرێکە بۆ لاریی لەرزۆکی (volatility skew) یان ستراتیژییەکی مامەڵەکردنە."
+    ],
+    [
+     "Liquidity Crisis",
+     "کەمیی توندی نەختینەیی بازاڕ، دابینکردنی دارایی، یان ژمێریاری کە دەکرێت ڕەنگدانەوەی دابەزینی نرخەکانی سەرمایە بێت بۆ خوارەوەی نرخی بنەڕەتی درێژخایەنیان یان زەحمەتی لە مامەڵەکردنی سەرمایەکاندا."
+    ],
+    [
+     "Carry Trade",
+     "ستراتیژییەکی بەبەرهێنانە کە تێیدا سەرمایە بە دراوێکی کەم-فایدە قەرز دەکرێت بۆ دابینکردنی دارایی پێگە درێژەکان لە سەرمایەیەکی بەرز-داهاتتردا."
+    ],
+    [
+     "Uncovered Interest Rate Parity",
+     "چوارچێوەیەکی تیۆری ئابوورییە کە دەڵێت جیاوازی ڕێژەی فایدە لە نێوان دوو وڵاتدا یەکسانە لەگەڵ گۆڕانی چاوەڕوانکراو لە ڕێژەی ئاڵوگۆڕییاندا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 105.51 on 2026-12-11; change over 1 day: -0.15%; change over 1 week: 0.58%; change over 1 month: 2.53%; change over 1 year: 6.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T18:28:27+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "USD/JPY — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-11",
+   "excerpt": "USD/JPY (JPY), source ECB reference rate · Frankfurter (close only): daily close 161.201 on 2026-12-11; change over 1 day: 0.0%; change over 1 week: 0.09%; change over 1 month: 0.94%; change over 1 year: 4.26%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T18:28:27+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-14",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 77.6, \"hold\": 20.0, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 54.1, \"hold\": 37.8, \"cut 25bp\": 4.3}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-14T18:28:48+00:00",
+    "status": 429
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation",
+   "url": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-14T14:00: St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation. The article's own text: Musalem spoke Monday to CNBC and voiced a hawkish tone on inflation. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu St. Louis Fed President Alberto Musalem said Monday he expects additional interest rate hikes will be necessary to get inflation back down to the central bank's goal. \"I believe we need to do more work, and I believe we need to do more work through the spring of this year,\" the policymaker said during an interview on CNBC's \" Squawk Box .\" \"So I see a few more rate increases.\" The comments come less than a week after the Federal Open Market Committee approved a quarter percentage point increase for its key interest rate. It was the second such move since September for a central bank that has missed its 2% inflation target for more than 5½ years running. While Musalem is not a voting member of the FOMC this year, he participates in the meetings and joins his colleagues in sharing economic forecasts, including the so-called dot plot of individual officials' expectations for rates. Musalem will vote again in 2028. Though he declined to share his specific dot on the grid, he did voice a hawkish tone for where he sees monetary policy headed. The two increases were \"about removing policy…",
+   "checked": {
+    "at": "2026-12-14T18:28:48+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "U.S. Treasurys edge higher as investors weigh further rates hikes",
+   "url": "https://www.cnbc.com/2026/12/14/treasury-yields-bonds-fed.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-14T10:07: U.S. Treasurys edge higher as investors weigh further rates hikes. The article's own text: U.S. Treasury yields fell on Monday as investors weighed the prospect of further Federal Reserve rate hikes in 2027. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The yield on the 30-year bond was down more than 3 basis points at 5.231%, as was the 10-year note yield — the main benchmark for mortgages, auto loans and credit card debt — at 4.851%. The 2-year note yield slid more than 2 basis points to 4.736%. One basis point is equal to 0.01%, and yields and prices move in opposite directions. The 2-year yield, which trades more closely to the Fed's overnight rate, rose faster than the 10-year after the Fed raised rates by a quarter percentage point on Wednesday. That brought its benchmark interest rate to a target range of 4% to 4.25%. The central bank also raised its median end-2027 projection from 4.15% to 4.6% in September as the Fed looks to bring inflation back closer to the 2% mark. As it stands, traders are largely expecting a rate hike in January, seeing an 85% chance of another quarter-point raise, per the CME FedWatch tool . Investors will now be watching Tuesday's U.S. producer price index, with Trading Economics forecasting a 0.1% monthly decline in November after a 0.3% rise in…",
+   "checked": {
+    "at": "2026-12-14T18:28:48+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.883 on 2026-12-11; change over 1 day: -0.93%; change over 1 week: -2.77%; change over 1 month: -2.3%; change over 1 year: 17.27%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T18:28:27+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 23.25 on 2026-12-11; change over 1 day: -11.36%; change over 1 week: 7.29%; change over 1 month: 24.33%; change over 1 year: 40.91%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T18:28:27+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "China, Japan and South Korea bring competing interests to G20",
+   "url": "https://www.aljazeera.com/economy/2026/12/14/china-japan-and-south-korea-bring-competing-interests-to-g20?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-14T09:41: China, Japan and South Korea bring competing interests to G20. The article's own text: What will be on the agenda as the East Asian nations with a combined GDP of more than $28 trillion attend the summit. x whatsapp-stroke copylink google Add Al Jazeera on Google info In Miami, Chinese President Xi Jinping will hold face-to-face talks with his US counterpart, Donald Trump, for the fourth time this year [File: Kylie Cooper-Pool/Getty Images via AFP] By John Power Published On 14 Dec 2026 14 Dec 2026 China, Japan and South Korea, East Asia’s leading economies, will be among the countries participating in this week’s annual Group of 20 (G20) summit in the US city of Miami. G20 is a grouping of 19 leading economic powers, plus the European Union and the African Union. It accounts for roughly 80-85 percent of global gross domestic product (GDP). While the Asian giants are influential players on the global stage with a combined GDP of more than $28 trillion, they differ markedly in terms of political systems, geopolitical alignments and core interests. China, a one-party state led by the Chinese Communist Party (CCP), is locked in an intense geopolitical rivalry with the United States. Japan and South Korea are liberal democracies that rank among the closest US allies. Here’s a look at the East Asian countries’ key priorities at the two-day summit starting on Monday: China, the world’s second-largest economy, regularly uses the G20 and other international fora to…",
+   "checked": {
+    "at": "2026-12-14T18:28:49+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "Markets fear tighter Fed policy will choke economic growth. These gauges show it’s already happening.",
+   "url": "https://www.marketwatch.com/story/markets-fear-tighter-fed-policy-will-choke-economic-growth-these-gauges-show-its-already-happening-d8c20cd4?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by MarketWatch on 2026-12-13T14:00: Markets fear tighter Fed policy will choke economic growth. These gauges show it’s already happening.",
+   "checked": {
+    "at": "2026-12-14T18:28:49+00:00",
+    "status": 401
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "Hedge funds gave an early hint about the rapid repricing of risk in the 2026 stock market",
+   "url": "https://www.cnbc.com/2026/12/13/hedge-funds-stock-market-selling.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-13T13:37: Hedge funds gave an early hint about the rapid repricing of risk in the 2026 stock market. The article's own text: Heavy days of stock selling and high market volatility have led some investing experts to take a closer look at mass hedge fund moves as a swing factor.",
+   "checked": {
+    "at": "2026-12-14T18:28:50+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Liquidity crisis",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Liquidity_crisis",
+   "date": "2026-10-12",
+   "excerpt": "In financial economics, a liquidity crisis is an acute shortage of liquidity. Liquidity may refer to market liquidity, funding liquidity, or accounting liquidity. Additionally, some economists define a market to be liquid if it can absorb \"liquidity trades\" without large changes in price. This shortage of liquidity could reflect a fall in asset prices below their long-run fundamental price, deterioration in external financing conditions, reduction in the number of market participants, or simply difficulty in trading assets.",
+   "checked": {
+    "at": "2026-12-14T18:28:50+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Risk reversal",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Risk_reversal",
+   "date": "2025-04-27",
+   "excerpt": "In finance, risk reversal can refer to a measure of the volatility skew or to a trading strategy.",
+   "checked": {
+    "at": "2026-12-14T18:28:50+00:00",
+    "status": 200
+   },
+   "n": 12
+  }
+ ],
+ "words": 1275,
+ "read_min": 6,
+ "check": {
+  "supported": 20,
+  "partial": 14,
+  "unsupported": 2,
+  "unchecked": 0,
+  "numbers": 3
+ },
+ "models": {
+  "gemini-3.8-flash": 1,
+  "gemini-flash-latest": 1,
+  "gemini-3.5-flash": 1,
+  "gemini-3.6-flash": 3
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
