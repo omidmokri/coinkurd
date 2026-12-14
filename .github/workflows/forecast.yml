@@ -1,0 +1,102 @@
+name: Forecast article
+
+# One article a day in topic 108315 of @Coin_Kurd_Group (owner, 2026-12-14): an event of the coming year that the
+# prediction markets price above 50%, about 2850 characters, title, emoji, four hashtags and the social links;
+# never the same subject twice (scripts/bot_forecast.py). It has its own run, so translations and the other
+# channel posts never hold it back; the bot's own key (COIN_KURD_API_KEY) comes first.
+on:
+  schedule:
+    - cron: "7 9 * * *"        # 12:37 Tehran
+    - cron: "7 12 * * *"       # a second chance; it does nothing when the day's article is out
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "1 = only write, check and print the article"
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forecast
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          pip install requests beautifulsoup4 pillow arabic-reshaper python-bidi fonttools
+          python scripts/infocard.py --check || echo "::warning::Persian text shaping is broken; the article goes out without its card"
+      - name: Load state branch
+        run: |
+          git config --global user.name  "Omid Dabbaghchi Mokri"
+          git config --global user.email "omidmokri@users.noreply.github.com"
+          git fetch origin refbot-state:refbot-state
+          git worktree add state refbot-state
+          git worktree add --detach mainwt origin/main
+      - name: Write and post
+        env:
+          PYTHONUNBUFFERED: "1"
+          DRY: ${{ inputs.dry }}
+          REF_BOT_TOKEN: ${{ secrets.REF_BOT_TOKEN }}
+          CHANNEL: "@Coin_Kurd"
+          GROUP: "@Coin_Kurd_Group"
+          FORECAST_TOPIC: "108315"
+          FC_STATE: state/forecast.json
+          MAIN_WORKTREE: mainwt
+          STATE_PATH: /tmp/unused/referrals.json
+          PUBLIC_PATH: /tmp/unused/leaderboard.json
+          COIN_KURD_API_KEY: ${{ secrets.COIN_KURD_API_KEY }}
+          ALI_API_KEY: ${{ secrets.ALI_API_KEY }}
+          AZARI_API_KEY: ${{ secrets.AZARI_API_KEY }}
+          HAMA_ADI_KEY: ${{ secrets.HAMA_ADI_KEY }}
+          HANA_ADI_KEY: ${{ secrets.HANA_ADI_KEY }}
+          HANA2_ADI_KEY: ${{ secrets.HANA2_ADI_KEY }}
+          KURD_ADI_KEY: ${{ secrets.KURD_ADI_KEY }}
+          MOKRI_API_KEY: ${{ secrets.MOKRI_API_KEY }}
+          OMID_API_KEY: ${{ secrets.OMID_API_KEY }}
+          SALAH_API_KEY: ${{ secrets.SALAH_API_KEY }}
+          SARA_API_KEY: ${{ secrets.SARA_API_KEY }}
+          ALI_PRO_KEY: ${{ secrets.ALI_PRO_KEY }}   
+          OMID01_ADI_KEY: ${{ secrets.OMID01_ADI_KEY }}
+          OMID02_ADI_KEY: ${{ secrets.OMID02_ADI_KEY }}
+          OMID03_ADI_KEY: ${{ secrets.OMID03_ADI_KEY }}
+          OMID04_ADI_KEY: ${{ secrets.OMID04_ADI_KEY }}
+          OMID05_ADI_KEY: ${{ secrets.OMID05_ADI_KEY }}
+          OMID06_ADI_KEY: ${{ secrets.OMID06_ADI_KEY }}
+          OMID07_ADI_KEY: ${{ secrets.OMID07_ADI_KEY }}
+          OMID08_ADI_KEY: ${{ secrets.OMID08_ADI_KEY }}
+          OMID09_ADI_KEY: ${{ secrets.OMID09_ADI_KEY }}
+          OMID10_ADI_KEY: ${{ secrets.OMID10_ADI_KEY }}
+          OMID11_ADI_KEY: ${{ secrets.OMID11_ADI_KEY }}
+          OMID12_ADI_KEY: ${{ secrets.OMID12_ADI_KEY }}
+          OMID13_ADI_KEY: ${{ secrets.OMID13_ADI_KEY }}
+          OMID14_ADI_KEY: ${{ secrets.OMID14_ADI_KEY }}
+          OMID15_ADI_KEY: ${{ secrets.OMID15_ADI_KEY }}
+          KEY01_API_KEY: ${{ secrets.KEY01_API_KEY }}
+          KEY02_API_KEY: ${{ secrets.KEY02_API_KEY }}
+          KEY03_API_KEY: ${{ secrets.KEY03_API_KEY }}
+          KEY04_API_KEY: ${{ secrets.KEY04_API_KEY }}
+          KEY05_API_KEY: ${{ secrets.KEY05_API_KEY }}
+          KEY06_API_KEY: ${{ secrets.KEY06_API_KEY }}
+          KEY07_API_KEY: ${{ secrets.KEY07_API_KEY }}
+          KEY08_API_KEY: ${{ secrets.KEY08_API_KEY }}
+        run: python scripts/forecast_post.py
+      - name: Save state
+        if: always()
+        run: |
+          cd state
+          [ -f forecast.json ] || exit 0
+          git add forecast.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "forecast state $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:refbot-state && exit 0
+            git pull -q --rebase -X theirs origin refbot-state
+            sleep 10
+          done
