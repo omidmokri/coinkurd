@@ -17,7 +17,7 @@ const DAY = 86400;
 const TFX = { '1m': 60, '3m': 180, '5m': 300, '15m': 900, '30m': 1800, '45m': 2700, '1h': 3600, '2h': 7200, '3h': 10800, '4h': 14400,
   '6h': 21600, '8h': 28800, '12h': 43200, '1d': 86400, '3d': 259200, '1w': 604800, '1M': 2592000 };
 const TF_IDS = Object.keys(TFX);
-const SYM_RE = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1|_IRT)?|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6}|X_[A-Z0-9]{5,20}|CH_[A-Z]{4,6}|E_[A-Z0-9]{2,10})$/;
+const SYM_RE = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1|_IRT|_PERP)?|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6}|X_[A-Z0-9]{5,20}|CH_[A-Z]{4,6}|E_[A-Z0-9]{2,10})$/;
 // Bitcoin network data that TradingView has as QUANDL:BCHAIN/… (daily), from blockchain.info's free charts
 const CHAIN = { HRATE: 'hash-rate', DIFF: 'difficulty', MKPRU: 'market-price', MKTCP: 'market-cap', NTRAN: 'n-transactions', MIREV: 'miners-revenue', TRFEE: 'transaction-fees', TOTBC: 'total-bitcoins', NADDU: 'n-unique-addresses', ETRVU: 'estimated-transaction-volume-usd' };
 // Iran's market as the site lists it: key -> [tgju grade, group, ÷, daily only, Persian name]
@@ -59,6 +59,7 @@ function kindOf(s) {
   if (s.startsWith('IR_')) { const k = s.slice(3); return IRCAT[k] ? { kind: 'ir', key: k } : null; }
   if (s.startsWith('FX_')) { const a = s.slice(3, 6), b = s.slice(6); return a !== b && /^[A-Z]{3}$/.test(a) ? { kind: 'fx2', a, b } : null; }
   if (s.startsWith('X_')) return { kind: 'pair', pair: s.slice(2) };
+  if (s.endsWith('_PERP')) { const b = s.slice(0, -5); return /^[A-Z0-9]{1,12}$/.test(b) ? { kind: 'perp', base: b } : null; }
   if (s.endsWith('_F1')) { const b = s.slice(0, -3); return FUTC.includes(b) ? { kind: 'fut', base: b } : null; }
   if (s.endsWith('_IRT')) return { kind: 'irt', base: RENAMED[s.slice(0, -4)] || s.slice(0, -4) };
   const m = /^([A-Z0-9]{1,12})_([A-Z]{3})$/.exec(s);
@@ -202,6 +203,33 @@ async function cryptoRows(pair, tf, onlyBinance, T) {
   return [];
 }
 const LONG_TF = new Set(['1d', '3d', '1w', '1M']);
+
+// ---- <BASE>_PERP: USDT perpetual futures (gold, silver, oil, index and share contracts too): Binance futures, then Bybit's
+// linear perpetuals, then OKX's USDT swaps (OKX lists 1000PEPE as PEPE: its prices are scaled to the contract's unit)
+async function fapiRows(pair, iv, want, T) {
+  let rows = [], end = '';
+  for (let p = 0; p < 5 && rows.length < want; p++) {
+    const j = await getJ(`https://fapi.binance.com/fapi/v1/klines?symbol=${pair}&interval=${iv}&limit=1500${end}`, 8000, 0, T);
+    if (!Array.isArray(j)) throw new Error('src');
+    if (!j.length) break;
+    rows = j.map(k => [k[0] / 1000, ...nums(k)]).concat(rows);
+    if (j.length < 1500) break;
+    end = '&endTime=' + (j[0][0] - 1);
+  }
+  return rows;
+}
+async function perpRows(base, tf, T) {
+  const pair = base + 'USDT', m = /^1000000/.test(base) ? 1e6 : /^1000/.test(base) ? 1e3 : 1, coin = base.replace(/^1000000|^1000/, '');
+  const srcs = [
+    async () => { const p = planTf(tf, BN_NAT); return p ? { p, rows: await fapiRows(pair, p.base, 1000 * p.n + p.n, T) } : null; },
+    async () => { const p = planTf(tf, Object.keys(BY_NAT)); return p ? { p, rows: await bybitRows('linear', pair, BY_NAT[p.base], 1000 * p.n + p.n, 0, T) } : null; },
+    async () => { const p = planTf(tf, Object.keys(OK_NAT)); return p ? { p, rows: (await okxRows(coin + '-USDT-SWAP', OK_NAT[p.base], 1000 * p.n + p.n, T)).map(r => [r[0], r[1] * m, r[2] * m, r[3] * m, r[4] * m, r[5]]) } : null; },
+  ];
+  for (const f of srcs) {
+    try { const r = await f(); if (r && r.rows.length) return r.p.n === 1 ? dedupRows(r.rows) : rollUp(dedupRows(r.rows), tf); } catch { }
+  }
+  return [];
+}
 
 // ---- BTC_F1: Bybit's quarterlies (BTCUSD + H/M/U/Z + year), each bar from the contract still trading when it closes
 const MCODE = { 3: 'H', 6: 'M', 9: 'U', 12: 'Z' };
@@ -431,6 +459,7 @@ async function marketRows(sym, tf, now, T = null) {
     const m = !rows.length && /^(1000000|10000|1000|1M)([A-Z0-9]{2,10})$/.exec(k.base);
     if (m) { const x = m[1] === '1M' ? 1e6 : +m[1]; rows = (await cryptoRows(m[2] + 'USDT', tf, false, T)).map(r => [r[0], r[1] * x, r[2] * x, r[3] * x, r[4] * x, r[5] / x]); }
   }
+  else if (k.kind === 'perp') rows = await perpRows(k.base, tf, T);
   else if (k.kind === 'ext') rows = k.src === 'cmc' ? await cmcRows(k.what, tf, now) : k.src === 'oi' ? await oiRows(k.what, tf, T)
     : k.src === 'cm' ? dailyRows((k.what === 'RCAP' ? await rcapPts(now) : await cmPts(k.what, now)).map(([t, v]) => [t + DAY, v]), tf) : await yahooRows(k.what, tf, T);
   else if (k.kind === 'pair') {

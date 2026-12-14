@@ -180,6 +180,7 @@ function forwardPart(b) {
 
 // ---------------------------------------------------------------- the runner page, patched from outside
 const WANT_JS = `
+;window.__ids = function () { try { return liveIds(); } catch (e) { return []; } };
 ;window.__want = function (s, tf, only) {
   if (stopped) return -1;
   if (!TFS[tf]) return -2;
@@ -305,6 +306,32 @@ async function flushWant(key) {
   if (r === 2 && ++p.tries < 60) { setTimeout(() => flushWant(key), 4000); return; }   // this chart is running now: its next run starts when it ends
   pend.delete(key);
   if (r === 1 || r === 3) log(r === 3 ? 'moved first (open on the site):' : 'run now (open on the site):', p.s, p.tf, p.all ? 'all' : [...p.ids].join(' '));
+}
+// ---- the important markets are kept ready on every timeframe: every minute, each result of Omid's main indicators that a
+// newer candle has made old (or that is missing) is asked first, as a chart open on the site would ask it
+const envList = (v, d) => String(v || d).split(',').map(x => x.trim()).filter(Boolean);
+const WARM_SYMS = envList(process.env.WARM_SYMS, 'BTC,ETH,XAU_PERP,XAG_PERP,SOL,BNB,XRP,DOGE,BTC_PERP,ETH_PERP').filter(x => MK.SYM_RE.test(x));
+const WARM_FAST = new Set(envList(process.env.WARM_FAST, 'BTC,ETH,XAU_PERP'));          // also on 1 and 3 minutes
+const WARM_IDS = envList(process.env.WARM_IDS, 'kurdistani-mokri,kurdistan-omid-d-mokri,kurdistan-eagle-v2,kurdistan-eagle-pro,kurdistan-eagle-pro-md3po,kurdistan-roj,kurdistan-roj-rsi');
+const WARM = { rounds: 0, asked: 0, ids: [], at: 0, ms: 0 };
+async function warm() {
+  if (!page || process.env.WARM === '0') return;
+  const t0 = Date.now();
+  let live = [];
+  try { live = await page.evaluate(() => (window.__ids ? window.__ids() : [])); } catch { return; }
+  if (!Array.isArray(live) || !live.length) return;
+  const ids = WARM_IDS.includes('all') ? live : WARM_IDS.filter(id => live.includes(id));
+  WARM.ids = ids; if (!ids.length) return;
+  for (const s of WARM_SYMS) for (const tf of TFS) {
+    if ((tf === '1m' || tf === '3m') && !WARM_FAST.has(s)) continue;
+    if (!wantable(s, tf)) continue;
+    const all = await readRes(s, tf);
+    for (const id of ids) {
+      let rec = null; try { rec = all && all[id] ? JSON.parse(all[id]) : null; } catch { }
+      if (!rec || isOld(lastBar(rec), tf)) { if (want(s, tf, id)) WARM.asked++; }
+    }
+  }
+  WARM.rounds++; WARM.at = Date.now(); WARM.ms = Date.now() - t0;
 }
 // a result made before the newest closed candle of its timeframe
 function lastBar(j) {
@@ -513,7 +540,7 @@ const api = http.createServer(async (req, res) => {
     if (p[1] === 'state' && p.length === 2) {
       let pg = null; try { pg = page ? await page.evaluate(() => window.__wstate ? window.__wstate() : null) : null; } catch { pg = 'error'; }
       const nd = [...NODATA].filter(([, t]) => t > Date.now());
-      return send(res, req, 200, { now: Math.floor(Date.now() / 1000), lastStore: Math.floor(storeAt / 1000), signedAt: Math.floor(signedAt / 1000), want: WST, noData: nd.length, noDataSome: nd.slice(0, 20).map(([k]) => [k, NOWHY.get(k) || '']), page: pg }, { 'cache-control': 'no-store' });
+      return send(res, req, 200, { now: Math.floor(Date.now() / 1000), lastStore: Math.floor(storeAt / 1000), signedAt: Math.floor(signedAt / 1000), want: WST, warm: { ...WARM, syms: WARM_SYMS }, noData: nd.length, noDataSome: nd.slice(0, 20).map(([k]) => [k, NOWHY.get(k) || '']), page: pg }, { 'cache-control': 'no-store' });
     }
     if (p[1] === 'diag' && p.length === 2) {                        // why each script the vault marked as failing does not run
       let r = {}, libs = {}; try { r = page ? await page.evaluate(() => window.__dres || {}) : {}; } catch { }
@@ -576,7 +603,7 @@ async function main() {
     headless: true, args: ['--disable-dev-shm-usage', '--js-flags=--max-old-space-size=4096'], viewport: { width: 1280, height: 900 }, locale: 'fa-IR',
   });
   await routes(ctx);
-  setInterval(report, 10 * 60e3); setInterval(() => trimScenes().catch(() => { }), 3600e3);
+  setInterval(report, 10 * 60e3); setTimeout(() => setInterval(() => { if (Date.now() - signedAt > 60e3) warm().catch(() => { }); }, 60e3), 30e3); setInterval(() => trimScenes().catch(() => { }), 3600e3);
   let fails = 0;
   for (;;) {
     try {
