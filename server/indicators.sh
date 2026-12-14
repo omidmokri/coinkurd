@@ -10,7 +10,7 @@
 #   4. gives the trade bot the EntekhabSignals strategy (paper money only; dry_run must stay true)
 # Indicator code stays in the vault; nothing here stores it. Real-money trading stays Omid's own decision.
 set -Eeuo pipefail
-COMMIT="dea3018ad3e7fc8e9e6b8da0929bf00d30ea1710"
+COMMIT="8713235f3a26513aa51e84ac56f6fcd82fd5cc7a"
 VAULT_URL="https://entekhab-vault.omid-mokri.workers.dev"
 KEY=/etc/entekhab/runner-key.pem
 DIR=/opt/entekhab/indicators
