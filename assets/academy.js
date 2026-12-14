@@ -349,21 +349,29 @@
     var btn = $('.ac-yt-b', b); if (!btn) return;
     var id = (b.dataset.yt || '').replace(/[^\w-]/g, ''); if (!id) return;
     var started = false;
+    function url(muted, at) {
+      return 'https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1' +
+        (muted ? '&mute=1' : '') + (at ? '&start=' + at : '') + '&origin=' + encodeURIComponent(location.origin) + '&hl=' + (CKB ? 'ckb' : 'fa');
+    }
     function start(muted) {
       if (started) return; started = true;
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1' +
-        (muted ? '&mute=1' : '') + '&origin=' + encodeURIComponent(location.origin) + '&hl=' + (CKB ? 'ckb' : 'fa');
+      var f = document.createElement('iframe'), at = 0;
+      f.src = url(muted, 0);
       f.title = btn.getAttribute('aria-label') || 'video'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
       f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       b.innerHTML = ''; b.appendChild(f);
       if (muted) {
+        // keep the playing time, so "sound on" goes on from the same moment
+        var hear = function (e) {
+          if (e.source !== f.contentWindow) return;
+          try { var d = JSON.parse(e.data); if (d.info && d.info.currentTime) at = Math.floor(d.info.currentTime); } catch (x) {}
+        };
+        window.addEventListener('message', hear);
+        f.addEventListener('load', function () { try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1 }), '*'); } catch (x) {} }, { once: true });
         var u = document.createElement('button'); u.type = 'button'; u.className = 'ac-unmute';
         u.textContent = CKB ? '🔊 دەنگ هەڵبکە' : '🔊 روشن کردن صدا';
-        u.onclick = function () {
-          ['unMute', 'playVideo'].forEach(function (c) { try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: c, args: [] }), '*'); } catch (e) {} });
-          u.remove();
-        };
+        // browsers stop a muted film that is unmuted from outside, so the press reloads it with sound from the same moment
+        u.onclick = function () { window.removeEventListener('message', hear); f.src = url(false, at); u.remove(); };
         b.appendChild(u);
       }
       act('video', root.dataset.lid || ''); save();
