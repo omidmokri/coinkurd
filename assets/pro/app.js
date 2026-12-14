@@ -1453,6 +1453,9 @@
     leg.innerHTML = out;
   };
   var PENDK = { err: 'oursFail', none: 'oursNoScene', calc: 'oursCalc' };   /* «our» indicator without a picture yet: what the legend says */
+  /* the indicator rows on the price chart fold away behind one small arrow (TradingView's «hide indicator legend»),
+     on computers as on phones; the choice is kept for next time */
+  var LEGF = (function () { try { return localStorage.getItem('ek_legfold') === '1'; } catch (e) { return false; } })();
   Cell.prototype.legendInds = function (idx) {
     var box = this.legInds; if (!box) return;
     var self = this, html = '', VALS = [], SIG = [], VU = {}, PG = {}, nM = 0;
@@ -1479,11 +1482,14 @@
     /* on a phone there is no hover to reveal these buttons, so they always show (mshell.css); the rows can fold away
        behind one small button so they never sit on the candles, as in TradingView's app */
     var nI = nM;
-    if (de.classList.contains('pm-mob') && nI) html = '<button type="button" class="pm-ib pm-lcol' + (this.lindsFold ? ' fold' : '') + '" data-a="fold" aria-expanded="' + !this.lindsFold + '" title="' + esc(T(this.lindsFold ? 'show' : 'hide')) + '" aria-label="' + esc(T(this.lindsFold ? 'show' : 'hide') + ' · ' + T('indicators')) + '">' + ic('chev') + (this.lindsFold ? '<span>' + nI + '</span>' : '') + '</button>' + (this.lindsFold ? '' : html);
+    if (nI) {
+      var fbtn = '<button type="button" class="pm-ib pm-lcol' + (LEGF ? ' fold' : '') + '" data-a="fold" aria-expanded="' + !LEGF + '" title="' + esc(T(LEGF ? 'show' : 'hide')) + '" aria-label="' + esc(T(LEGF ? 'show' : 'hide') + ' · ' + T('indicators')) + '">' + ic('chev') + (LEGF ? '<span>' + nI + '</span>' : '') + '</button>';
+      html = LEGF ? fbtn : de.classList.contains('pm-mob') ? fbtn + html : html + fbtn;
+    }
     /* the rows are rebuilt only when the list itself changes. A price tick or a move of the crosshair changes the
        numbers alone, so the eye, gear and × stay under the pointer and a click on them always lands */
-    var sig = LANG + '#' + (de.classList.contains('pm-mob') ? 'm' : 'd') + (this.lindsFold ? 'f' : '') + '#' + SIG.join('~');
-    if (box._sig === sig && !(de.classList.contains('pm-mob') && this.lindsFold)) {
+    var sig = LANG + '#' + (de.classList.contains('pm-mob') ? 'm' : 'd') + (LEGF ? 'f' : '') + '#' + SIG.join('~');
+    if (box._sig === sig && !LEGF) {
       var rows = $$('.pm-li', box).concat(this._plg ? $$('.pm-li', this._plg) : []);
       if (rows.length === VALS.length) { rows.forEach(function (r) { var e = r.querySelector('.pm-lvv'), q = VU[r.getAttribute('data-u')]; if (e && q != null && e._v !== q) { e._v = q; e.innerHTML = q; } }); this.plgPos(); return; }
     }
@@ -1492,7 +1498,7 @@
     var plg = this._plg; if (!plg) { plg = this._plg = h('<div class="pm-plg"></div>'); this.el.appendChild(plg); }
     plg.innerHTML = Object.keys(PG).map(function (k) { return '<div class="pm-linds pm-plk" data-k="' + k + '">' + PG[k].join('') + '</div>'; }).join('');
     this.plgPos();
-    var fb = $('.pm-lcol', box); if (fb) fb.onclick = function (e) { e.stopPropagation(); self.lindsFold = !self.lindsFold; self.legendInds(); };
+    var fb = $('.pm-lcol', box); if (fb) fb.onclick = function (e) { e.stopPropagation(); LEGF = !LEGF; try { localStorage.setItem('ek_legfold', LEGF ? '1' : '0'); } catch (er) { } cells.forEach(function (c) { c.legendInds(); }); };
     $$('.pm-li', box).concat($$('.pm-li', plg)).forEach(function (row) {
       var u = row.getAttribute('data-u'), x = self.cfg.inds.filter(function (z) { return z.u === u; })[0]; if (!x) return;
       $$('button', row).forEach(function (b) {
@@ -2129,8 +2135,18 @@
       b.onclick = function () { cat = k; sub = 'all'; $$('.pm-sstab', cats).forEach(function (x) { x.classList.toggle('on', x === b); }); paintSubs(); draw(); };
       cats.appendChild(b);
     });
+    /* once the lists are in, a category or a sub-tab with no market in it is not offered (no empty tab) */
+    function prune() {
+      if (!M) return;
+      $$('.pm-sstab', cats).forEach(function (b) { var k = b.getAttribute('data-t'); b.style.display = k !== 'all' && k !== 'watch' && !listOf(k, 'all').length ? 'none' : ''; });
+      if (cat !== 'all' && cat !== 'watch' && !listOf(cat, 'all').length) { cat = 'all'; sub = 'all'; $$('.pm-sstab', cats).forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-t') === 'all'); }); }
+      if (TABS[cat] && sub !== 'all' && !listOf(cat, sub).length) sub = 'all';
+    }
     function paintSubs() {
-      subs.innerHTML = ''; var L = TABS[cat]; subs.hidden = !L;
+      subs.innerHTML = ''; var L = TABS[cat];
+      if (L && M) L = L.filter(function (o) { return o[0] === 'all' || listOf(cat, o[0]).length; });
+      if (L && L.length < 3) L = null;            /* «all» and one other say nothing more than «all» alone */
+      subs.hidden = !L;
       (L || []).forEach(function (o) {
         var b = h('<button type="button" class="pm-chip pm-sschip' + (o[0] === sub ? ' on' : '') + '"></button>'); b.textContent = o[1];
         b.onclick = function () { sub = o[0]; $$('.pm-sschip', subs).forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); };
@@ -2139,7 +2155,8 @@
     }
     paintSubs();
     function names(x) { var I = P.inst(x); return I && I.name && typeof I.name === 'object' ? [I.name.fa, I.name.ckb, I.name.ar, I.name.en].join(' ').toLowerCase() : ''; }
-    function source() {
+    function source() { return listOf(cat, sub); }
+    function listOf(cat, sub) {
       if (!M) return [];
       var loc = M.loc || [], xq = M.xq || [], goldC = function (x) { return /^(XAUT|PAXG)(_|$)/.test(x); };
       /* gold and silver: the world ounce in dollars (tgju) for every reader, Iran's own gold and coin markets as well
@@ -2197,7 +2214,7 @@
       if (e.key === 'Enter') { e.preventDefault(); closeModal(); pick(it[sel].getAttribute('data-s')); }
     };
     modal(pick === applySym ? T('symbol') : T('addSym'), box, { wide: true });
-    (P.markets ? P.markets() : P.universe().then(function (u) { return { usdt: u, irt: [], ir: [] }; })).then(function (m) { M = m; draw(); }); draw();
+    (P.markets ? P.markets() : P.universe().then(function (u) { return { usdt: u, irt: [], ir: [] }; })).then(function (m) { M = m; prune(); paintSubs(); draw(); }); draw();
     setTimeout(function () { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }, 40);
   }
 
@@ -4425,6 +4442,10 @@
     var a = active(); if (!a) return;
     if (e.key === 'Escape') { if (openModal) closeModal(); else if (openMenu) closeMenu(); else if (openFly) closeFly(); else if (a.drawer.busy()) a.drawer.cancel(); else if (openFly) closeFly(); else if (curTool || eraserOn) setTool(null); else a.drawer.select(null); return; }
     if ((e.key === 'Delete' || e.key === 'Backspace') && a.drawer.sel) { e.preventDefault(); removeDrawing(a, a.drawer.sel); return; }
+    /* Alt+Shift+← (Option+Shift+← on a Mac): back to the live candle, as in TradingView, on every chart of the layout */
+    if (e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && (e.key === 'ArrowLeft' || e.code === 'ArrowLeft') && !openModal) {
+      e.preventDefault(); cells.forEach(function (c) { try { if (c.chart) c.chart.timeScale().scrollToRealTime(); } catch (er) { } }); return;
+    }
     if (/^Arrow(Left|Right|Up|Down)$/.test(e.key) && a.drawer.sel && !e.ctrlKey && !e.metaKey && !e.altKey && !openModal && a.drawer.nudge && a.drawer.nudge(e.key, e.shiftKey)) { e.preventDefault(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) doRedo(); else doUndo(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); doRedo(); return; }
