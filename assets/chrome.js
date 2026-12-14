@@ -166,7 +166,10 @@
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
   };
   /* clickjacking protection: GitHub Pages cannot send X-Frame-Options / frame-ancestors */
-  if (window.top !== window.self) { try { window.top.location.href = location.href; } catch (e) { d.body && (d.body.style.display = 'none'); } }
+  /* one exception: the site's own TV page (/tv/) shows site pages in a frame of its own */
+  var TVF = false; try { TVF = window.top !== window.self && window.top.location.origin === location.origin && /^\/tv\//.test(window.top.location.pathname); } catch (e) { }
+  if (TVF) de.classList.add('ek-tvf');
+  else if (window.top !== window.self) { try { window.top.location.href = location.href; } catch (e) { d.body && (d.body.style.display = 'none'); } }
   /* inside one of the apps (Android, Windows, or the iPhone/desktop web app): no "get the app" prompts */
   var UA = navigator.userAgent || '', APP = /EntekhabApp|EntekhabWin/i.test(UA) || navigator.standalone === true || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   if (APP) de.classList.add('ek-app');

@@ -2880,6 +2880,12 @@
     var p = m[1] === 'z' && window.DecompressionStream ? new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text() : Promise.resolve(new TextDecoder().decode(bytes));
     p.then(function (txt) {
       var o = JSON.parse(txt); if (!o || o.v !== 1) return;
+      /* a link with Coin_Kurd's own indicators (the TV channel's QR codes) can reach a visitor whose browser has not got
+         their list yet: wait for it (up to 15 seconds) so sane() does not drop them */
+      var need = [], tries = 0;
+      (Array.isArray(o.c) ? o.c : []).forEach(function (c) { (c && Array.isArray(c.inds) ? c.inds : []).forEach(function (x) { if (x && /^our_/.test(x.id)) need.push(x.id); }); });
+      (function wait() { if (need.some(function (id) { return !I.DEF[id]; }) && tries++ < 30) return setTimeout(wait, 500); ask(); })();
+      function ask() {
       confirmBox(T('sharedTitle'), T('sharedQ'), function () {
         var L = S.get('ek_pro_layouts', []); if (!Array.isArray(L)) L = [];
         L.unshift({ n: T('beforeShare') + ' ' + fmtD(Math.floor(Date.now() / 1000), 'date'), at: Date.now(), s: JSON.parse(JSON.stringify(st)) }); S.set('ek_pro_layouts', L);
@@ -2891,6 +2897,7 @@
         });
         buildGrid(); save(); toast(T('sharedOpened'));
       }, T('open'));
+      }
     }).catch(function () { toast(T('badShare')); });
   }
   function cleanDraw(x) {
