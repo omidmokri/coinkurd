@@ -332,7 +332,17 @@
       w.scrollBy({ top: Math.round(w.innerHeight * 0.5), behavior: 'smooth' });
     }, Math.max(6000, Math.min(9000, dur * 1000 / 8)));
   }
-  frame.addEventListener('load', function () { cleanFrame(); if (cur && cur.scroll) autoScroll(cur.dur); });
+  function toChart() {   /* an observatory page opens on its menus: bring its own chart to the top of the screen */
+    var w, d; try { w = frame.contentWindow; d = w.document; } catch (e) { return false; }
+    if (!d || !/\/charts\//.test(w.location.pathname)) return false;
+    var n = 0, t = setInterval(function () {
+      var el = d.querySelector('.cz-chart'); if (++n > 20) clearInterval(t); if (!el) return;
+      clearInterval(t); var y = el.getBoundingClientRect().top + d.scrollingElement.scrollTop - 110;
+      w.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }, 500);
+    return true;
+  }
+  frame.addEventListener('load', function () { cleanFrame(); if (!toChart() && cur && cur.scroll) autoScroll(cur.dur); });
   var lastUrl = '';
   function showFrame(url, mode) {
     clearInterval(scrollT);
