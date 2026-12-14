@@ -1459,14 +1459,14 @@
     this.cfg.inds.forEach(function (x, j) {
       var D = I.DEF[x.id], rec = self.series[x.u], v = self.lastVals && self.lastVals[x.u];
       var slOn = function (k, g) { var v = x.st && x.st[k]; return v === 1 || (v !== 0 && !!g); }, name = statusName(x, slOn('si', st.look.iInp)), vals = '';
-      if (rec && rec.pine && !x.off) { var bare = !slOn('si', st.look.iInp); name = P.Pine.title(rec, bare) || name; if (bare) name = String(name).replace(/\s*\([^()]*\)\s*$/, ''); var n0 = (self.replay ? self.replay.i + 1 : self.bars.length); vals = P.Pine.legend(rec, idx == null ? null : Math.min(idx, n0 - 1)); if (rec.spot) vals += ' <span class="pm-mute" title="' + esc(T('oursSpotH', { s: rec.spot })) + '">' + esc(T('oursSpot')) + '</span>'; }
+      if (rec && rec.pine && !x.off) { var bare = !slOn('si', st.look.iInp); name = P.Pine.title(rec, bare) || name; if (bare) name = String(name).replace(/\s*\([^()]*\)\s*$/, ''); var n0 = (self.replay ? self.replay.i + 1 : self.bars.length); vals = P.Pine.legend(rec, idx == null ? null : Math.min(idx, n0 - 1)); }
       else if (rec && rec.pend && !x.off) vals = '<span class="pm-mute">' + esc(T(PENDK[rec.pend] || 'loading')) + '</span>';
       else if (D && rec && v && !x.off) {
         var n = (self.replay ? self.replay.i + 1 : self.bars.length), i = idx == null ? n - 1 : idx;
         if (D.leg) vals = D.leg.map(function (k) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val)) return ''; var col = k === 'v' ? I.kvolRgba(v.base[i], 1) : (v.col[k] && v.col[k][i]) || '#9ca3af'; return '<b style="color:' + col + '">' + P.fmtV(val) + '</b>'; }).join(' ');
         else vals = rec.keys.map(function (k, q) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val) || (D.sparse && D.sparse[k])) return ''; var PQ = D.tvb ? plotSt(x, D, q) : null; if (PQ && PQ.h) return ''; var col = PQ && D.plots[q][1] !== 'hist' ? PQ.c : D.plots[q][2] || '#9ca3af'; return '<b style="color:' + col + '">' + (x.id === 'vol' && k === 'vol' ? P.fmtV(val) : Math.abs(val) >= 1000 || D.pane !== true ? self.fmt(val) : val.toFixed(2)) + '</b>'; }).join(' ');
       }
-      if (!slOn('sv', st.look.iVals) && !(rec && rec.pend && !rec.pine && !x.off)) vals = ''; if (!st.look.iTitle) name = '';   /* «not ready yet» shows even with values off */
+      if (!slOn('sv', st.look.iVals) && !(rec && rec.pend && !rec.pine && !x.off)) vals = ''; if (!st.look.iTitle) name = ''; if (rec && rec.pine && rec.spot && !x.off) vals += ' <span class="pm-mute" title="' + esc(T('oursSpotH', { s: rec.spot })) + '">' + esc(T('oursSpot')) + '</span>';   /* the «spot» tag stays even with values off */   /* «not ready yet» shows even with values off */
       /* an indicator drawn in its own pane (RSI, MACD, «our» oscillators): its row sits at the top of that pane, as in TradingView */
       var pk = rec && !x.off && rec.pane > 0 ? rec.pane : 0;
       VALS.push(vals); VU[x.u] = vals; SIG.push(x.u + '|' + (x.off ? 1 : 0) + '|' + name + '|' + pk);
