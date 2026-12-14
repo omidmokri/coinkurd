@@ -10,6 +10,8 @@
      and for anything it has not made yet, sig.entekhab.net does as before */
   var API = 'https://sig.entekhab.net/v1/', SRV = 'https://77-216-236-152.sslip.io/v1/', IND = API, LS = 'ek_ours_list', TTL = 60e3, MAXN = 5000;
   var ORDER = I.ORDER_OURS = [], META = {}, SYMS = {}, DATA = {}, BUSY = {}, MISS = {}, MEMO = {};
+  /* the timeframes these indicators are worked out and shown on (Omid, Dec 14): 1, 5 and 15 minutes, 1, 2 and 4 hours, day, week */
+  var TF8 = ['1m', '5m', '15m', '1h', '2h', '4h', '1d', '1w'];
   var HEX = /^#[0-9a-f]{6}$/i, RID = /^[a-z0-9][a-z0-9-]{1,40}$/, RTF = /^\d{1,3}(?:m|h|d|w|M)$/, RKEY = /^[A-Za-z0-9_ -]{1,40}$/;
   var st = { list: 'wait', srv: 'wait' };   /* list: wait · ok · fail, what the dialog says while the list is away; srv: Omid's own server's list */
   /* the markets Omid's server can work out (the same rule as the server's own): any coin an exchange lists, Iran's market,
@@ -39,7 +41,7 @@
     (Array.isArray(L.symbols) ? L.symbols : []).forEach(function (s) { if (typeof s === 'string' && s.length < 24) syms[s] = 1; });
     L.list.slice(0, 200).forEach(function (x) {
       if (!x || !RID.test(x.id || '') || !x.name || !x.style || !x.style.lines || typeof x.style.lines !== 'object' || !Array.isArray(x.tfs)) return;
-      var id = pid(x.id), sl = x.style.lines, keys = Object.keys(sl).filter(function (k) { return RKEY.test(k); }).slice(0, 16), tfs = x.tfs.filter(function (t) { return RTF.test(t); });
+      var id = pid(x.id), sl = x.style.lines, keys = Object.keys(sl).filter(function (k) { return RKEY.test(k); }).slice(0, 16), tfs = TF8.filter(function (t) { return x.tfs.indexOf(t) >= 0; });
       if (!tfs.length || order.indexOf(id) >= 0) return;
       var en = String(x.name.en || x.id).slice(0, 60), fa = String(x.name.fa || en).slice(0, 60);
       META[id] = { id: x.id, tfs: tfs };
