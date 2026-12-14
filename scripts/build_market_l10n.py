@@ -82,7 +82,7 @@ def about_html(code, tr, en_section):
     def rep(m):
         t = re.sub(r"\s+", " ", m.group(2)).strip()
         return "<" + m.group(1) + ">" + tr.get("about." + pro_l10n.h(t), t) + "</" + m.group(1) + ">"
-    return re.sub(r"<(h2|li|p)>(.*?)</\1>", rep, en_section, flags=re.S)
+    return re.sub(r"<(h2|li|p|dt|dd)>(.*?)</\1>", rep, en_section, flags=re.S)
 
 
 def page(tpl, code, tr, src, ready, pack_src):

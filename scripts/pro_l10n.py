@@ -159,7 +159,7 @@ def page_blocks(doc=None):
             out["seo.sub"] = m.group(1).strip()
     sec = re.search(r'<section class="pm-about" data-lang="en"[^>]*>(.*?)</section>', doc, re.S)
     if sec:
-        for m in re.finditer(r"<(h2|li|p)>(.*?)</\1>", sec.group(1), re.S):
+        for m in re.finditer(r"<(h2|li|p|dt|dd)>(.*?)</\1>", sec.group(1), re.S):
             t = re.sub(r"\s+", " ", m.group(2)).strip()
             if t:
                 out["about." + h(t)] = t

@@ -75,7 +75,7 @@ def main():
         ok("a language without its page text works but says noindex", '<meta name="robots" content="noindex,follow">' in jp and "noindex" not in de)
         ok("…and its page text is the English, not someone else's", "<title>Live market: multi-chart, replay and price alerts | entekhab.net</title>" in es)
         ok("the heading in the language, the Persian one hidden", '<span data-lang="de">«de» Live market</span>' in de and '<span data-lang="fa" hidden>' in de)
-        ok("the about section in the language (tags kept), the Persian one hidden", '<section class="pm-about" data-lang="de" lang="de" dir="ltr">' in de and "<b>«de» 17 chart types:</b>" in de and '<section class="pm-about" data-lang="fa" hidden>' in de)
+        ok("the about section in the language (tags kept), the Persian one hidden", '<section class="pm-about" data-lang="de" lang="de" dir="ltr">' in de and "<b>«de» A full screener:</b>" in de and '<section class="pm-about" data-lang="fa" hidden>' in de)
         ok("no Arabic layer on these pages", 'id="ek-ar-h"' not in de and "/assets/ar.js" not in de)
         ok("no redirect script (that one is for /market/ itself)", 'id="pm-lang-go"' not in de)
         ok("the shared header in English from the first paint", ">Live market<" in de or ">Market<" in de, re.findall(r'class="ek-i[^"]*"[^>]*>([^<]*)<', de)[:6])
