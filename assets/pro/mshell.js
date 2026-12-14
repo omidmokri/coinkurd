@@ -224,7 +224,7 @@
    ?fit=1 turns it on in this browser (kept), ?fit=0 off. */
 (function () {
   'use strict';
-  var PREVIEW = true;   /* shown to Omid first: on only after ?fit=1 until he says yes */
+  var PREVIEW = false;  /* Omid approved it Dec 14: on for every computer, ?fit=0 turns it off in a browser */
   var d = document, de = d.documentElement, P = window.PRO = window.PRO || {};
   var on = !PREVIEW;
   try {
