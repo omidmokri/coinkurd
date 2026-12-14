@@ -11,7 +11,13 @@
   var API = 'https://sig.entekhab.net/v1/', SRV = 'https://77-216-236-152.sslip.io/v1/', IND = API, LS = 'ek_ours_list', TTL = 60e3, MAXN = 5000;
   var ORDER = I.ORDER_OURS = [], META = {}, SYMS = {}, DATA = {}, BUSY = {}, MISS = {}, MEMO = {};
   var HEX = /^#[0-9a-f]{6}$/i, RID = /^[a-z0-9][a-z0-9-]{1,40}$/, RTF = /^\d{1,3}(?:m|h|d|w|M)$/, RKEY = /^[A-Za-z0-9_ -]{1,40}$/;
-  var st = { list: 'wait' };                                         /* wait · ok · fail: what the dialog says while the list is away */
+  var st = { list: 'wait', srv: 'wait' };   /* list: wait · ok · fail, what the dialog says while the list is away; srv: Omid's own server's list */
+  /* the markets Omid's server can work out (the same rule as the server's own): any coin an exchange lists, Iran's market,
+     forex. Since Dec 14 the server runs any of them the moment someone opens it, not only the ones on its list */
+  var SYMOK = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1|_IRT)?|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6})$/, NOTE = {};
+  /* how often an open chart asks again: a 1-minute chart every 20 seconds, longer ones every minute */
+  var TFU = { m: 60, h: 3600, d: 86400, w: 604800, M: 2592000 };
+  function ttl(tf) { var m = /^(\d+)(m|h|d|w|M)$/.exec(tf || ''), sec = m ? +m[1] * TFU[m[2]] : 3600; return Math.max(15e3, Math.min(TTL, sec * 1000 / 3)); }
   function num(x) { return typeof x === 'number' && isFinite(x); }
   function isT(t) { return Number.isInteger(t) && t > 946684800 && t < 4102444800; }
   function pid(id) { return 'our_' + id.replace(/[^a-z0-9]/g, ''); }
@@ -55,8 +61,8 @@
     return true;
   }
   /* a futures market the server does not run itself (BTC_PERP, a quarterly without its own run) reads its coin's spot results: same candle times, prices a hair apart */
-  function src(s) { if (SYMS[s] === 1) return s; var m = /^([A-Z0-9]{1,12})_(PERP|F1)$/.exec(s || ''); return m && SYMS[m[1]] === 1 ? m[1] : s; }
-  function avail(id, s, tf) { var m = META[id]; return !!m && SYMS[src(s)] === 1 && m.tfs.indexOf(tf) >= 0; }
+  function src(s) { if (SYMS[s] === 1) return s; var m = /^([A-Z0-9]{1,12})_(PERP|F1)$/.exec(s || ''); return m && (SYMS[m[1]] === 1 || IND === SRV) ? m[1] : s; }
+  function avail(id, s, tf) { var m = META[id]; return !!m && m.tfs.indexOf(tf) >= 0 && (SYMS[src(s)] === 1 || (IND === SRV && SYMOK.test(src(s)))); }
 
   /* only what the chart needs, every number and colour checked again here */
   function clean(j) {
@@ -95,7 +101,8 @@
       if (!old || !old.d || !d || old.d.ran !== d.ran || old.d.asOf !== d.asOf) { delete MEMO[k]; if (P.redrawInds) P.redrawInds(); }
     }, function (e) {
       DATA[k] = { at: Date.now(), d: old && old.d || null };                         /* no new request for a minute, whatever went wrong */
-      if (e && e.status === 404 && !(old && old.d)) miss(id, s, tf, k);
+      /* Omid's server starts a market it has not made yet as soon as it is asked: «not ready» only if it is still missing after 8 minutes */
+      if (e && e.status === 404 && !(old && old.d)) { var t0 = NOTE[k] || (NOTE[k] = Date.now()); if (IND !== SRV || Date.now() - t0 > 8 * 60e3) miss(id, s, tf, k); }
     }).then(function () { delete BUSY[k]; });
   }
 
@@ -103,8 +110,8 @@
   function values(id, bars) {
     var c = I.cur, n = bars.length, out = {}; if (!c || !c.cfg || !n || !META[id]) return out;
     var s = c.cfg.sym, tf = c.cfg.tf, k = id + '|' + s + '|' + tf;
-    if (!avail(id, s, tf)) { if (st.list === 'ok') miss(id, s, tf, k); return out; }
-    var rec = DATA[k]; if (!rec || Date.now() - rec.at > TTL) fetchOne(id, s, tf, k);
+    if (!avail(id, s, tf)) { if (st.list === 'ok' && !(st.srv === 'wait' && SYMOK.test(src(s)))) miss(id, s, tf, k); return out; }
+    var rec = DATA[k]; if (!rec || Date.now() - rec.at > (rec.d ? ttl(tf) : 15e3)) fetchOne(id, s, tf, k);
     var d = rec && rec.d; if (!d) return out;
     var sig = n + ':' + bars[0].t + ':' + bars[n - 1].t + ':' + d.ran + ':' + d.asOf, m = MEMO[k];
     if (m && m.sig === sig) return m.out;
@@ -138,11 +145,11 @@
       if (before !== JSON.stringify(ORDER) + JSON.stringify(ORDER.map(function (id) { return I.DEF[id].plots; })) && P.redrawInds) P.redrawInds(true);
     }).catch(function () { if (!ORDER.length) st.list = 'fail'; });
     P.getJSON(SRV + 'list', 15000).then(function (L) {
-      if (!L || !L.server || !reg(L)) return;
-      IND = SRV; MISS = {};
+      if (!L || !L.server || !reg(L)) { st.srv = 'fail'; return; }
+      IND = SRV; MISS = {}; st.srv = 'ok';
       try { localStorage.setItem(LS, JSON.stringify(L)); } catch (e) { }
       st.list = 'ok'; if (P.redrawInds) P.redrawInds(true);
-    }, function () { });
+    }, function () { st.srv = 'fail'; });
   }
   /* the full picture (pine.js draws it as TradingView does): everything the script's code drew on Omid's server, with
      its own Inputs. With the script's own settings it is read as stored; with a visitor's own values the server runs the
@@ -179,9 +186,10 @@
   }
   /* { st: 'ok', sc } · 'wait' · 'none' (no picture for this market yet: the old lines are drawn) · 'err' · 'same' */
   function sceneOf(id, s, tf, ov) {
-    if (!META[id] || !avail(id, s, tf)) return { st: 'none' };
+    if (!META[id]) return { st: 'none' };
+    if (!avail(id, s, tf)) return st.srv === 'wait' && SYMOK.test(src(s)) && META[id].tfs.indexOf(tf) >= 0 ? { st: 'wait' } : { st: 'none' };
     var ok = ovKey(ov), k = id + '|' + s + '|' + tf + '|' + ok, r = SC[k];
-    if (!r || (!r.busy && Date.now() - r.at > (r.st === 'err' ? 60e3 : ok ? 36e5 : SCT))) sceneFetch(id, s, tf, ok ? ov : null, k);
+    if (!r || (!r.busy && Date.now() - r.at > (r.st === 'err' ? 60e3 : ok ? 36e5 : r.st === 'none' ? 15e3 : Math.min(SCT, ttl(tf))))) sceneFetch(id, s, tf, ok ? ov : null, k);
     r = SC[k];
     if (ok && r.st === 'same') return sceneOf(id, s, tf, null);
     /* Omid's server runs a market and timeframe as soon as someone opens it: say so for the first minutes */
