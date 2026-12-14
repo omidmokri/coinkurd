@@ -1,0 +1,559 @@
+1
+00:00:00,000 --> 00:00:03,780
+This is part 9 of the 15-part ODM tutorial series.
+
+2
+00:00:04,760 --> 00:00:08,000
+Today in this educational documentary, we'll dive into Chapter 9 of the ODM book,
+
+3
+00:00:08,080 --> 00:00:10,960
+written by Omid Dabbaghchi Mokri.
+
+4
+00:00:11,840 --> 00:00:14,520
+You see, this chapter is exactly where it shows us
+
+5
+00:00:14,520 --> 00:00:17,580
+how the overall market context and environment
+
+6
+00:00:17,740 --> 00:00:20,360
+can completely alter the fate
+
+7
+00:00:20,440 --> 00:00:22,060
+of a very precise trading plan.
+
+8
+00:00:22,960 --> 00:00:25,440
+We'll examine the seven key features that shape this context,
+
+9
+00:00:25,560 --> 00:00:28,520
+and see how to interpret this data scientifically,
+
+10
+00:00:28,520 --> 00:00:32,540
+free from common market illusions.
+
+11
+00:00:33,360 --> 00:00:36,560
+Now, let's take a quick look at today's roadmap.
+
+12
+00:00:36,880 --> 00:00:39,520
+First, we'll start with the introduction and the market regime map,
+
+13
+00:00:39,880 --> 00:00:42,440
+then move on to timeframe alignment and levels,
+
+14
+00:00:42,600 --> 00:00:45,100
+stop loss mechanics and liquidity clusters,
+
+15
+00:00:45,480 --> 00:00:47,380
+liquidity scores and news,
+
+16
+00:00:47,780 --> 00:00:50,840
+followed by an integrated look across four major markets,
+
+17
+00:00:51,020 --> 00:00:54,420
+and wrap it all up with precise research findings.
+
+18
+00:00:55,440 --> 00:00:58,740
+Part one: Introduction and Market Regime Map.
+
+19
+00:00:59,260 --> 00:01:02,580
+Here, we'll draw a clear line between proven scientific facts
+
+20
+00:01:02,620 --> 00:01:05,680
+and market hypotheses.
+
+21
+00:01:06,500 --> 00:01:09,860
+Imagine two traders executing the exact same plan.
+
+22
+00:01:10,820 --> 00:01:13,860
+One makes a profit, and the other takes a loss.
+
+23
+00:01:14,420 --> 00:01:16,840
+And neither of them made a mistake!
+
+24
+00:01:17,260 --> 00:01:20,860
+The only difference here was the market context.
+
+25
+00:01:21,680 --> 00:01:24,820
+If we simply average out journal results
+
+26
+00:01:24,820 --> 00:01:26,900
+and ignore the context,
+
+27
+00:01:27,240 --> 00:01:29,860
+the conclusion will be heavily misleading.
+
+28
+00:01:30,720 --> 00:01:34,040
+To truly understand this context, we must separate fact from hypothesis.
+
+29
+00:01:34,900 --> 00:01:38,460
+For instance, volatility clustering is an established scientific fact,
+
+30
+00:01:39,440 --> 00:01:43,220
+while the claim that a specific indicator separates it best,
+
+31
+00:01:43,440 --> 00:01:46,660
+It's just a hypothesis that needs to be tested thoroughly.
+
+32
+00:01:47,560 --> 00:01:51,440
+The ODM book's approach does not accept any claim
+
+33
+00:01:51,440 --> 00:01:53,880
+as a filter without sufficient evidence.
+
+34
+00:02:30,360 --> 00:02:33,220
+The market regime map classifies the current state
+
+35
+00:02:33,220 --> 00:02:36,440
+based on the ADX indicator for trend strength
+
+36
+00:02:36,700 --> 00:02:39,500
+and the ATR percentile for volatility level.
+
+37
+00:02:40,040 --> 00:02:42,740
+But there's a truly critical point here:
+
+38
+00:02:43,600 --> 00:02:48,040
+These calculations must be based strictly on closed candles.
+
+39
+00:02:48,740 --> 00:02:52,580
+Why? To prevent that fatal look-ahead bias.
+
+40
+00:02:53,000 --> 00:02:56,600
+We cannot use information that didn't exist at decision time
+
+41
+00:02:56,600 --> 00:02:58,600
+to go back and label the past.
+
+42
+00:02:59,340 --> 00:03:01,740
+Doing that is just fooling ourselves.
+
+43
+00:03:40,880 --> 00:03:44,780
+In the ODM tool, using this framework is a step-by-step process.
+
+44
+00:03:45,260 --> 00:03:48,620
+First, by enabling the regime map and setting thresholds,
+
+45
+00:03:48,780 --> 00:03:50,700
+you tag your trades,
+
+46
+00:03:51,420 --> 00:03:54,900
+then you build the plan and record the tags in the journal.
+
+47
+00:03:55,340 --> 00:03:58,280
+The next step is reading the broken-down statistics.
+
+48
+00:03:58,900 --> 00:04:02,420
+Remember, only after gathering enough data
+
+49
+00:04:02,420 --> 00:04:06,360
+and reviewing the evidence can we turn them into filters.
+
+50
+00:04:07,020 --> 00:04:09,200
+If we don't follow this sequence,
+
+51
+00:04:09,200 --> 00:04:12,160
+we easily fall into the overfitting trap
+
+52
+00:04:12,160 --> 00:04:15,440
+and mistake completely random patterns for real ones.
+
+53
+00:04:16,339 --> 00:04:19,040
+To understand this better,
+
+54
+00:04:19,180 --> 00:04:22,740
+let's look at solved Example 9-1 from the book.
+
+55
+00:04:23,560 --> 00:04:28,080
+Suppose a journal's overall average is 0.08 R.
+
+56
+00:04:28,860 --> 00:04:30,820
+Well, that number is quite vague.
+
+57
+00:04:31,740 --> 00:04:34,680
+But when we break down the same stats by regime,
+
+58
+00:04:34,960 --> 00:04:37,260
+the reality finally reveals itself.
+
+59
+00:04:37,960 --> 00:04:42,800
+We see the strategy yields 0.80 R in a trending regime,
+
+60
+00:04:43,440 --> 00:04:47,680
+yet in a ranging regime, its expected value turns negative.
+
+61
+00:04:47,700 --> 00:04:50,460
+-0.40 R.
+
+62
+00:04:51,120 --> 00:04:55,380
+That's the incredible power of statistical differentiation.
+
+63
+00:04:56,200 --> 00:05:00,000
+Now for Part Two: Timeframe Alignment.
+
+64
+00:05:00,000 --> 00:05:03,000
+We run the numbers and get 1.51.
+
+65
+00:05:03,300 --> 00:05:05,600
+This falls below the required threshold.
+
+66
+00:05:05,800 --> 00:05:10,900
+What does that mean? Statistically, across 100 trades, this difference isn't significant,
+
+67
+00:05:11,100 --> 00:05:16,000
+and to rely on it, we need a sample of over 300 trades.
+
+68
+00:05:16,400 --> 00:05:20,100
+Part Three: Stop Loss and Liquidation Clusters.
+
+69
+00:05:20,600 --> 00:05:25,200
+Let's separate mechanical reality from the stop-hunting illusion.
+
+70
+00:05:26,000 --> 00:05:31,600
+Stop hunting is one of the most debated and controversial topics among traders.
+
+71
+00:05:32,200 --> 00:05:36,500
+The mechanical reality is that stop orders cluster around obvious zones,
+
+72
+00:05:37,100 --> 00:05:41,200
+and when price reaches them, they mechanically turn into market orders,
+
+73
+00:05:41,300 --> 00:05:44,600
+which can push the price in a specific direction.
+
+74
+00:05:45,500 --> 00:05:48,000
+This is a purely mechanical process.
+
+75
+00:05:48,500 --> 00:05:53,000
+Yet the claim that big players deliberately move price to hit stop losses
+
+76
+00:05:53,400 --> 00:05:56,900
+remains completely unproven, and the ODM tool
+
+77
+00:05:57,200 --> 00:06:01,600
+never bases its calculations on such illusions.
+
+78
+00:06:02,400 --> 00:06:06,500
+Using the stop loss map in ODM is very precise.
+
+79
+00:06:06,800 --> 00:06:10,400
+First, check the box to display the clusters.
+
+80
+00:06:11,100 --> 00:06:15,400
+Then enter your stop loss and measure its distance to these clusters in ATR.
+
+81
+00:06:16,100 --> 00:06:20,000
+Many widen their stop loss out of fear of getting hunted.
+
+82
+00:06:20,400 --> 00:06:25,600
+But the tool shows how this damages your position size and risk-to-reward ratio.
+
+83
+00:06:26,400 --> 00:06:30,900
+The goal is to make informed decisions, not blind changes driven by fear.
+
+84
+00:06:31,700 --> 00:06:36,900
+Example 4-9 proves this mathematical reality brilliantly.
+
+85
+00:06:37,600 --> 00:06:44,000
+When fear makes you move your stop loss from 1.0 ATR to 1.3 ATR,
+
+86
+00:06:44,500 --> 00:06:47,500
+you might seemingly avoid a few random stop-outs,
+
+87
+00:06:48,000 --> 00:06:54,700
+but your position size drops from 100 units to around 76.92 units.
+
+88
+00:06:55,700 --> 00:07:03,800
+The result? Your average profit per trade drops from 0.15 R to 0.143 R.
+
+89
+00:07:04,800 --> 00:07:09,300
+So mathematically, widening your stop loss actually works against you.
+
+90
+00:07:10,400 --> 00:07:15,000
+Moving on to Part Four: Liquidity Score and News.
+
+91
+00:07:15,500 --> 00:07:19,400
+Here, we face hidden execution costs and sudden volatility.
+
+92
+00:07:20,000 --> 00:07:25,600
+Did you know many of your main costs are completely hidden on the chart?
+
+93
+00:07:26,200 --> 00:07:31,800
+The chart only shows past traded prices, not the price where your order will actually fill.
+
+94
+00:07:32,800 --> 00:07:38,100
+The Liquidity Score in ODM combines spread, market depth, and volume.
+
+95
+00:07:38,700 --> 00:07:45,700
+It estimates the hidden slippage you'll face when executing a target volume at any given hour.
+
+96
+00:07:46,200 --> 00:07:49,300
+Let me break this down with Example 9-6.
+
+97
+00:07:49,800 --> 00:07:56,300
+On paper, your entry is set at 100, stop loss at 98, and target at 106,
+
+98
+00:07:56,700 --> 00:08:01,000
+giving you an excellent theoretical 3:1 risk-to-reward ratio.
+
+99
+00:08:02,000 --> 00:08:03,900
+But what happens in real execution?
+
+100
+00:08:04,300 --> 00:08:10,500
+With just 0.2% slippage on entry and deducting standard fees,
+
+101
+00:08:10,600 --> 00:08:14,900
+this attractive ratio drops sharply to 2.48.
+
+102
+00:08:15,700 --> 00:08:20,500
+For strategies with thin margins, this seemingly small slippage
+
+103
+00:08:20,600 --> 00:08:24,600
+can be the clear line between making a profit and suffering a total loss.
+
+104
+00:08:25,400 --> 00:08:30,600
+A fatal mistake here is mistaking the chart price for the actual execution price,
+
+105
+00:08:31,500 --> 00:08:35,700
+or failing to break up very large market orders.
+
+106
+00:08:36,299 --> 00:08:40,799
+Worst of all is ignoring slippage when executing stop losses.
+
+107
+00:08:41,600 --> 00:08:47,100
+Stop losses usually trigger during sharp market moves when liquidity depth is at its thinnest.
+
+108
+00:08:48,200 --> 00:08:53,700
+Trading right during major news releases—when spreads blow out massively
+
+109
+00:08:53,800 --> 00:08:56,800
+and volatility spikes—is financial suicide.
+
+110
+00:08:57,400 --> 00:09:04,400
+ODM's news alerts are specifically designed to prevent these costly surprises.
+
+111
+00:09:05,200 --> 00:09:09,400
+Part Five: A Unified View Across Four Markets.
+
+112
+00:09:10,000 --> 00:09:14,400
+Let's compare the structure and physical differences across various assets.
+
+113
+00:09:15,200 --> 00:09:19,400
+Every market has its own structure and physical realities.
+
+114
+00:09:19,800 --> 00:09:24,900
+In crypto, we're dealing with a 24/7 market that never sleeps.
+
+115
+00:09:25,400 --> 00:09:33,500
+Yet funding rates are a heavy hidden cost, and liquidation cascades are an inevitable structural reality.
+
+116
+00:09:34,000 --> 00:09:39,500
+By contrast, in Forex and metals like gold and silver, we deal with distinct trading sessions,
+
+117
+00:09:39,800 --> 00:09:46,200
+weekend gaps, and volatility heavily tied to market opens and macro data.
+
+118
+00:09:47,000 --> 00:09:50,800
+You definitely cannot treat all these markets the exact same way.
+
+119
+00:09:51,600 --> 00:09:57,100
+Now we reach Part Six, perhaps the most critical part of this documentary: Research Findings and Conclusion.
+
+120
+00:09:58,000 --> 00:10:00,000
+Where we must humbly accept the null hypothesis.
+
+121
+00:10:00,000 --> 00:10:03,800
+Looking at it, the data has an interesting story to tell.
+
+122
+00:10:03,800 --> 00:10:07,700
+Most out-of-sample estimates are very close to zero.
+
+123
+00:10:07,700 --> 00:10:14,300
+Even in Forex, the regime feature recorded an expectancy of -0.084 R.
+
+124
+00:10:14,300 --> 00:10:16,500
+But here's the main point:
+
+125
+00:10:16,500 --> 00:10:24,200
+After applying the Holm correction, absolutely none of these hypotheses were statistically significant.
+
+126
+00:10:24,200 --> 00:10:27,300
+The numbers are speaking clearly to us.
+
+127
+00:10:27,300 --> 00:10:30,700
+So, what's the crucial takeaway here?
+
+128
+00:10:30,700 --> 00:10:35,400
+It's that with complete academic honesty, we must accept the null hypothesis.
+
+129
+00:10:35,400 --> 00:10:43,000
+This study's key finding proves these context features have no universal, pre-proven trading edge.
+
+130
+00:10:43,000 --> 00:10:44,800
+What does that mean?
+
+131
+00:10:44,800 --> 00:10:50,600
+It means these features should only be used as tags in your journal to log market states,
+
+132
+00:10:50,600 --> 00:10:55,400
+not as filters to blindly accept or reject trades,
+
+133
+00:10:55,400 --> 00:11:00,100
+unless you've proven them yourself through dedicated backtesting on your own strategy.
+
+134
+00:11:00,100 --> 00:11:04,000
+There are no profit guarantees or definitive recommendations here.
+
+135
+00:11:04,000 --> 00:11:07,100
+Everything depends on your precise data.
+
+136
+00:11:07,100 --> 00:11:13,200
+This chapter was truly a great lesson in avoiding mental illusions
+
+137
+00:11:13,200 --> 00:11:16,600
+and relying solely on segmented statistics.
+
+138
+00:11:16,600 --> 00:11:20,700
+I strongly recommend solving the exercises at the end of Chapter 9
+
+139
+00:11:20,700 --> 00:11:24,800
+to fully master these concepts and mathematical calculations.
+
+140
+00:11:24,800 --> 00:11:30,600
+Check out the ODM tool for free on Entekhab live market: entekhab.net/market

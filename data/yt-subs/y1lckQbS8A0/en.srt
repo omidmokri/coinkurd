@@ -1,0 +1,287 @@
+1
+00:00:00,000 --> 00:00:01,000
+Hello.
+
+2
+00:00:01,000 --> 00:00:05,000
+This is part 5 of the 15-part ODM training series.
+
+3
+00:00:05,000 --> 00:00:10,000
+Today, we are entering a precise, scientific, and admittedly ruthless statistical laboratory.
+
+4
+00:00:10,000 --> 00:00:25,000
+We will dissect common trading illusions and evaluate strategies exclusively based on the objective methodology in Chapter 5 of the ODM book by Omid Dabbaghchi Mokri.
+
+5
+00:00:26,000 --> 00:00:29,000
+In this structured review, we first define the foundations of measurement and uncertainty.
+
+6
+00:00:29,000 --> 00:00:31,000
+Then, we move on to simulation and trade dependency.
+
+7
+00:00:31,000 --> 00:00:33,000
+After that, we uncover the data mining trap.
+
+8
+00:00:33,000 --> 00:00:36,000
+We will perform a trade autopsy and examine the effect of time.
+
+9
+00:00:36,000 --> 00:00:42,000
+Finally, we will close this research with a clear look at real results in the crypto market and supplementary experiments.
+
+10
+00:00:49,000 --> 00:00:54,000
+Part one, foundations of measurement and uncertainty.
+
+11
+00:00:54,000 --> 00:00:59,000
+The basis of our scientific work is knowing exactly what we are measuring.
+
+12
+00:00:59,000 --> 00:01:04,000
+You surely know why a beautiful equity curve alone is never enough.
+
+13
+00:01:04,000 --> 00:01:11,000
+In ODM, the result of every trade is measured in a common unit called R, or the initial trade risk.
+
+14
+00:01:11,000 --> 00:01:17,000
+This way, we completely eliminate the deception of raw monetary amounts and measure pure performance.
+
+15
+00:01:17,000 --> 00:01:23,000
+Although we must always remember that trading costs severely erode small R values.
+
+16
+00:01:25,000 --> 00:01:27,000
+Now we arrive at a fundamental question.
+
+17
+00:01:27,000 --> 00:01:31,000
+How many trades are really enough to judge a strategy?
+
+18
+00:01:31,000 --> 00:01:34,000
+The most common evaluation error is trusting a small sample.
+
+19
+00:01:34,000 --> 00:01:36,000
+For example, a set of 20 or 30 trades.
+
+20
+00:01:36,000 --> 00:01:40,000
+Mathematically, it tells us almost nothing meaningful about the future of a system.
+
+21
+00:01:41,000 --> 00:01:49,000
+You might be surprised, but to detect a very small edge of 0.1 R in the market with 80% power,
+
+22
+00:01:49,000 --> 00:01:51,000
+you don't need a few dozen trades.
+
+23
+00:01:51,000 --> 00:01:54,000
+You need between 784 and over 1,300 trades.
+
+24
+00:01:54,000 --> 00:01:57,000
+Small effects require very large statistical samples.
+
+25
+00:01:58,000 --> 00:02:02,000
+Don't forget that a sample mean always has uncertainty.
+
+26
+00:02:02,000 --> 00:02:06,000
+A simple win rate in small samples is mathematically highly deceptive and unstable.
+
+27
+00:02:06,000 --> 00:02:14,000
+That is why the ODM methodology strictly relies on using a more robust metric called the Wilson score interval.
+
+28
+00:02:14,000 --> 00:02:17,000
+To give us a much more accurate assessment of this uncertainty.
+
+29
+00:02:18,000 --> 00:02:21,000
+Part two, simulation and trade dependency.
+
+30
+00:02:22,000 --> 00:02:24,000
+With the foundations of measurement established, we must enter the simulation phase.
+
+31
+00:02:24,000 --> 00:02:26,000
+Trades are not independent events.
+
+32
+00:02:26,000 --> 00:02:30,000
+When correlated assets crash together in a calendar month,
+
+33
+00:02:30,000 --> 00:02:34,000
+treating them as independent events artificially shrinks your margin of error.
+
+34
+00:02:34,000 --> 00:02:39,000
+To understand true risk, we use advanced cluster bootstrap sampling.
+
+35
+00:02:39,000 --> 00:02:41,000
+To examine trades from the same phase together.
+
+36
+00:02:42,000 --> 00:02:45,000
+A single backtest is just one lucky or unlucky path in the past.
+
+37
+00:02:45,000 --> 00:02:53,000
+But a Monte Carlo distribution reshuffles these results tens of thousands of times to reveal the devastating drawdowns lurking at the 95th percentile.
+
+38
+00:02:54,000 --> 00:02:57,000
+Part three, validation testing and the data mining trap.
+
+39
+00:02:58,000 --> 00:03:00,000
+Now, how do we protect ourselves from our own cognitive biases?
+
+40
+00:03:01,000 --> 00:03:06,000
+Tweaking parameters to create a beautiful in-sample curve is a dangerous trap and a sign of overfitting.
+
+41
+00:03:06,000 --> 00:03:10,000
+Conversely, out-of-sample testing is the brutal reality check.
+
+42
+00:03:11,000 --> 00:03:12,000
+Pay attention to the number of tests.
+
+43
+00:03:12,000 --> 00:03:17,000
+If you recklessly data-mine, testing, say, 240 different combinations,
+
+44
+00:03:17,000 --> 00:03:19,000
+it is almost guaranteed that you will find a false positive.
+
+45
+00:03:19,000 --> 00:03:23,000
+That is why the best result among those 240 settings is not reliable at all.
+
+46
+00:03:23,000 --> 00:03:27,000
+To counter the risk of multiple testing, ODM applies a strict penalty called the Holm correction.
+
+47
+00:03:28,000 --> 00:03:31,000
+Part four, trade autopsy and the time effect.
+
+48
+00:03:32,000 --> 00:03:37,000
+The next step is to dissect the microscopic anatomy of a trade while it is still open.
+
+49
+00:03:37,000 --> 00:03:44,000
+Using the concepts of MAE, the maximum adverse excursion, and MFE, the maximum favorable excursion.
+
+50
+00:03:44,000 --> 00:03:50,000
+We understand if our stop loss was too tight or our target was set too far.
+
+51
+00:03:51,000 --> 00:03:53,000
+When analyzing micro-risks, don't forget the time effect.
+
+52
+00:03:53,000 --> 00:03:57,000
+Apparent advantages related to the time of day often disappear completely out-of-sample.
+
+53
+00:03:57,000 --> 00:03:59,000
+Also, the issue of correlation is very serious.
+
+54
+00:03:59,000 --> 00:04:02,000
+Having three trades on correlated assets at the same time,
+
+55
+00:05:00,000 --> 00:05:03,000
+with a correlation of 0.9,
+
+56
+00:05:03,000 --> 00:05:07,000
+is no longer three independent bets with 1% risk each.
+
+57
+00:05:07,000 --> 00:05:12,000
+It is essentially equivalent to a concentrated trade with 3% risk.
+
+58
+00:05:12,000 --> 00:05:17,000
+Part five, real results and a look at data in the crypto market.
+
+59
+00:05:18,000 --> 00:05:21,000
+We looked at four different markets.
+
+60
+00:05:21,000 --> 00:05:28,000
+And here we review exactly what the data showed in the crypto market, without any exaggeration.
+
+61
+00:05:28,000 --> 00:05:33,000
+The random entry estimate is -0.043 R.
+
+62
+00:05:33,000 --> 00:05:40,000
+The Donchian breakout strategy recorded -0.046 R.
+
+63
+00:05:40,000 --> 00:05:45,000
+And the forward walk result is -0.008.
+
+64
+00:05:45,000 --> 00:05:54,000
+These are real zero and negative results, showing the heavy gravity of trading costs as clearly as possible.
+
+65
+00:05:55,000 --> 00:06:00,000
+Part six, supplementary tests and a summary of the complete research record.
+
+66
+00:06:01,000 --> 00:06:07,000
+We performed supplementary tests for the second version with wider ranges and other entry rules like EMA,
+
+67
+00:06:07,000 --> 00:06:12,000
+RSI, and Bollinger Bands on both halves of the data.
+
+68
+00:06:12,000 --> 00:06:22,000
+The complete research record regarding effect size and confidence intervals again confirmed negative and zero returns after deducting costs.
+
+69
+00:06:22,000 --> 00:06:32,000
+The first step to achieving genuine risk management is exactly this psychological acceptance by solving the exercises at the end of this chapter.
+
+70
+00:06:33,000 --> 00:06:38,000
+Put aside illusions and measure market reality based on solid data.
+
+71
+00:06:38,000 --> 00:06:42,000
+See the ODM tool for free on the entekhab live market.
+
+72
+00:06:42,000 --> 00:06:45,000
+entekhab.net/market

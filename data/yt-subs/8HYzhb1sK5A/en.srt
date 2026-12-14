@@ -1,0 +1,695 @@
+1
+00:00:00,500 --> 00:00:05,200
+This is part 11 of the 15-part ODM training series.
+
+2
+00:00:05,600 --> 00:00:10,900
+In this video tutorial, we're taking a deep dive into chapter 11 of the ODM book,
+
+3
+00:00:11,200 --> 00:00:14,100
+written by Omid Dabbaghchi Mokri.
+
+4
+00:00:14,400 --> 00:00:16,500
+So, what are we covering today?
+
+5
+00:00:16,800 --> 00:00:21,000
+We're exploring the hidden layers of a trader's psychology and behavior.
+
+6
+00:00:21,300 --> 00:00:26,100
+We'll see how data-driven tools can act like a perfect mirror,
+
+7
+00:00:26,400 --> 00:00:30,100
+reflecting the true reality of our behavior back to us.
+
+8
+00:00:30,800 --> 00:00:34,600
+Alright, our roadmap today has five main stops.
+
+9
+00:00:35,100 --> 00:00:38,300
+First, we'll examine the trader and behavioral economics;
+
+10
+00:00:38,700 --> 00:00:41,500
+second, we'll look at behavioral memory and confidence;
+
+11
+00:00:41,900 --> 00:00:44,400
+third is the regret index and budget;
+
+12
+00:00:44,800 --> 00:00:48,000
+fourth, we have the automated trading journal;
+
+13
+00:00:48,300 --> 00:00:51,900
+and finally, in section five, we'll see what the data actually reveals.
+
+14
+00:00:52,300 --> 00:00:53,600
+Let's get started.
+
+15
+00:00:54,000 --> 00:00:57,100
+Part one: The trader and behavioral economics—
+
+16
+00:00:57,500 --> 00:01:02,900
+that unpredictable human variable in the trading system.
+
+17
+00:01:03,400 --> 00:01:08,300
+Look, no trading plan executes itself, right?
+
+18
+00:01:08,700 --> 00:01:13,100
+Because you, the trader, are an inseparable part of this system.
+
+19
+00:01:13,500 --> 00:01:18,400
+The truth is, between a strategy on paper and how it's executed in practice,
+
+20
+00:01:18,600 --> 00:01:20,700
+there is a world of difference.
+
+21
+00:01:21,000 --> 00:01:24,800
+Suppose your strategy looks completely profitable on paper,
+
+22
+00:01:25,100 --> 00:01:29,900
+but when someone tired, emotional, or fearful sits at the screen,
+
+23
+00:01:30,200 --> 00:01:31,100
+what happens?
+
+24
+00:01:31,500 --> 00:01:35,100
+Out of fear, they might move their stop loss prematurely.
+
+25
+00:01:35,500 --> 00:01:40,300
+That single move destroys the mathematical integrity of the plan,
+
+26
+00:01:40,600 --> 00:01:42,000
+and the final outcome...
+
+27
+00:01:42,300 --> 00:01:46,100
+well, it no longer has anything to do with the original strategy.
+
+28
+00:01:46,700 --> 00:01:49,100
+So, where does this execution flaw come from?
+
+29
+00:01:49,400 --> 00:01:51,400
+It's rooted in behavioral economics.
+
+30
+00:01:51,800 --> 00:01:53,700
+Here's the key to the whole thing:
+
+31
+00:01:54,100 --> 00:01:56,300
+A concept called loss aversion.
+
+32
+00:01:56,800 --> 00:02:01,300
+Famous research by Kahneman and Tversky back in 1992
+
+33
+00:02:01,700 --> 00:02:07,600
+showed that scientifically, we feel the pain of a loss about 2.25 times
+
+34
+00:02:07,800 --> 00:02:10,400
+more intensely than an equal gain.
+
+35
+00:02:10,800 --> 00:02:12,800
+Can you believe it? More than double!
+
+36
+00:02:13,200 --> 00:02:18,000
+And this exact innate bias makes us hold losing trades way too long,
+
+37
+00:02:18,500 --> 00:02:22,900
+all with the false hope that price might bounce back to our entry point.
+
+38
+00:02:23,500 --> 00:02:27,800
+And the brutal mathematical reality of loss aversion
+
+39
+00:02:28,100 --> 00:02:30,300
+is honestly shocking.
+
+40
+00:02:30,700 --> 00:02:32,200
+Look at it this way:
+
+41
+00:02:32,600 --> 00:02:36,400
+If your account drops by 50%,
+
+42
+00:02:36,800 --> 00:02:40,700
+do you think you only need a 50% gain to recover?
+
+43
+00:02:41,000 --> 00:02:42,800
+Not at all.
+
+44
+00:02:43,200 --> 00:02:46,700
+You need an exact 100% gain,
+
+45
+00:02:47,000 --> 00:02:50,800
+just to get back to your original break-even point.
+
+46
+00:02:51,300 --> 00:02:56,600
+Mathematically, a heavy loss makes the comeback drastically harder and costlier.
+
+47
+00:02:57,000 --> 00:03:00,200
+It's a fact you simply cannot escape.
+
+48
+00:03:00,900 --> 00:03:03,000
+Let's move on to part two:
+
+49
+00:03:03,400 --> 00:03:06,000
+Behavioral memory and confidence.
+
+50
+00:03:06,400 --> 00:03:10,200
+This part is about calibrating our inner instincts.
+
+51
+00:03:10,800 --> 00:03:14,200
+To help us manage these psychological challenges,
+
+52
+00:03:14,500 --> 00:03:18,800
+the ODM tool steps in like a completely neutral mirror.
+
+53
+00:03:19,300 --> 00:03:21,200
+Let's be honest.
+
+54
+00:03:21,600 --> 00:03:26,100
+Human memory is full of biases, reshaping everything in our favor.
+
+55
+00:03:26,500 --> 00:03:30,600
+We always love to justify our mistakes, don't we?
+
+56
+00:03:31,000 --> 00:03:33,200
+So what does ODM do?
+
+57
+00:03:33,700 --> 00:03:38,400
+It mechanically and precisely records whenever you deviate from your plan.
+
+58
+00:03:38,900 --> 00:03:42,000
+Did you move your stop loss?
+
+59
+00:03:42,300 --> 00:03:47,400
+Or did you jump into a revenge trade right after taking a loss?
+
+60
+00:03:47,900 --> 00:03:51,800
+This system is, in fact, your behavioral memory.
+
+61
+00:03:52,000 --> 00:03:56,400
+It records everything bluntly and precisely.
+
+62
+00:03:57,000 --> 00:03:59,300
+What’s the next step?
+
+63
+00:03:59,700 --> 00:04:02,000
+Calibrating confidence.
+
+64
+00:04:02,400 --> 00:04:07,900
+Our minds are heavily influenced by things like the disposition effect and overconfidence.
+
+65
+00:04:08,500 --> 00:04:13,200
+Often, we feel 90% confident about a trade,
+
+66
+00:04:13,400 --> 00:04:16,300
+and tell ourselves: this can't fail!
+
+67
+00:04:16,800 --> 00:04:22,200
+While historically, stats show only 55% of such trades succeed.
+
+68
+00:04:22,800 --> 00:04:27,500
+This tool is designed to compare your gut feeling with your actual win rate,
+
+69
+00:04:28,000 --> 00:04:32,300
+to see how well your feelings align with reality.
+
+70
+00:04:32,900 --> 00:04:37,900
+When a tool like the Brier Skill Score rates that subjective confidence,
+
+71
+00:04:38,400 --> 00:04:43,400
+you might see numbers like -0.343.
+
+72
+00:04:44,100 --> 00:04:46,900
+Now, what does this negative score mean?
+
+73
+00:04:47,300 --> 00:04:52,000
+Mathematically, it means your confident forecast as a trader
+
+74
+00:04:52,300 --> 00:04:57,000
+was worse than a blind guess based on the baseline average!
+
+75
+00:04:57,600 --> 00:04:59,950
+Yeah, reality can be that harsh.
+
+76
+00:05:00,000 --> 00:05:02,040
+We have innovative mechanisms.
+
+77
+00:05:02,040 --> 00:05:04,760
+One of them is the regret factor.
+
+78
+00:05:04,760 --> 00:05:07,080
+Now, what does this factor do?
+
+79
+00:05:07,080 --> 00:05:10,200
+It measures the gap between what you planned
+
+80
+00:05:10,200 --> 00:05:12,280
+and what you actually executed,
+
+81
+00:05:12,280 --> 00:05:15,480
+calculated in terms of R.
+
+82
+00:05:15,480 --> 00:05:17,000
+To put it simply,
+
+83
+00:05:17,000 --> 00:05:20,160
+it shows you that when FOMO hits
+
+84
+00:05:20,160 --> 00:05:23,080
+and you rush into the market,
+
+85
+00:05:23,080 --> 00:05:25,800
+exactly how much of your trade's value
+
+86
+00:05:25,800 --> 00:05:28,640
+you destroyed right from the start.
+
+87
+00:05:28,640 --> 00:05:32,320
+Another vital tool to control post-loss emotions
+
+88
+00:05:32,320 --> 00:05:36,080
+is having a hard limit.
+
+89
+00:05:36,080 --> 00:05:38,920
+I mean a daily loss budget.
+
+90
+00:05:38,920 --> 00:05:43,320
+This cap must be set before your trading day begins.
+
+91
+00:05:43,320 --> 00:05:45,520
+and strictly non-negotiable.
+
+92
+00:05:45,520 --> 00:05:48,680
+This is a pure mathematical necessity,
+
+93
+00:05:48,680 --> 00:05:52,480
+to prevent the terrifying Gambler's Ruin scenario.
+
+94
+00:05:52,480 --> 00:05:56,120
+So on days when emotions start taking over,
+
+95
+00:05:56,120 --> 00:05:59,880
+it stops us from making destructive decisions.
+
+96
+00:05:59,880 --> 00:06:01,960
+Let me give you an example.
+
+97
+00:06:01,960 --> 00:06:04,600
+Imagine that across your entire account,
+
+98
+00:06:04,600 --> 00:06:08,600
+you've set a 2% daily loss budget.
+
+99
+00:06:08,600 --> 00:06:09,310
+Right?
+
+100
+00:06:09,360 --> 00:06:12,480
+This budget is hit with exactly four losing trades,
+
+101
+00:06:12,480 --> 00:06:16,400
+each risking just 0.5%.
+
+102
+00:06:16,400 --> 00:06:18,880
+As soon as this allowance is spent,
+
+103
+00:06:18,880 --> 00:06:21,840
+the system warns: budget depleted.
+
+104
+00:06:21,840 --> 00:06:25,200
+And that's where you make an absolute,
+
+105
+00:06:25,200 --> 00:06:28,240
+completely emotionless stop,
+
+106
+00:06:28,240 --> 00:06:31,760
+and close the laptop for the day.
+
+107
+00:06:31,760 --> 00:06:34,040
+Part four of our system:
+
+108
+00:06:34,040 --> 00:06:36,960
+the trader's automated journal.
+
+109
+00:06:36,960 --> 00:06:40,960
+Where we eliminate survivorship bias from our results.
+
+110
+00:06:40,960 --> 00:06:44,720
+All these complex measurements I mentioned
+
+111
+00:06:44,720 --> 00:06:48,880
+are impossible without an automated journal.
+
+112
+00:06:48,880 --> 00:06:49,840
+Why?
+
+113
+00:06:49,840 --> 00:06:52,720
+Because in manual journaling,
+
+114
+00:06:52,720 --> 00:06:57,000
+we conveniently forget painful losses,
+
+115
+00:06:57,000 --> 00:06:59,040
+or leave them out entirely.
+
+116
+00:06:59,040 --> 00:07:01,400
+This is called survivorship bias.
+
+117
+00:07:01,400 --> 00:07:04,400
+The very thing that makes our results on paper
+
+118
+00:07:04,400 --> 00:07:07,600
+falsely appear profitable.
+
+119
+00:07:07,600 --> 00:07:10,560
+So what does the ODM tool do?
+
+120
+00:07:10,560 --> 00:07:13,080
+It records everything impartially,
+
+121
+00:07:13,080 --> 00:07:16,400
+It saves it right then and there with an exact timestamp.
+
+122
+00:07:16,400 --> 00:07:20,080
+And this completely eliminates bias.
+
+123
+00:07:20,080 --> 00:07:23,480
+In fact, the real power of this journal
+
+124
+00:07:23,480 --> 00:07:26,520
+lies in automated data linking.
+
+125
+00:07:26,520 --> 00:07:28,960
+Meaning the system effortlessly
+
+126
+00:07:28,960 --> 00:07:31,760
+takes raw market data like ATR
+
+127
+00:07:31,760 --> 00:07:33,640
+and ADX,
+
+128
+00:07:33,640 --> 00:07:36,600
+right at your moment of entry,
+
+129
+00:07:36,600 --> 00:07:39,400
+and ties it to your psychological inputs
+
+130
+00:07:39,400 --> 00:07:42,160
+and exact execution time.
+
+131
+00:07:42,160 --> 00:07:43,920
+What's the result?
+
+132
+00:07:43,920 --> 00:07:46,880
+You get a flawless,
+
+133
+00:07:46,880 --> 00:07:49,720
+clean, and complete dataset—
+
+134
+00:07:49,720 --> 00:07:53,000
+all without having to, during those high-stress trading moments,
+
+135
+00:07:53,000 --> 00:07:56,360
+do even a single extra task.
+
+136
+00:07:56,360 --> 00:07:59,400
+We've reached our fifth and final section.
+
+137
+00:07:59,400 --> 00:08:02,400
+What did this data actually show us?
+
+138
+00:08:02,400 --> 00:08:05,400
+Let's look at the naked truth of the results.
+
+139
+00:08:05,400 --> 00:08:09,160
+Now let's take a strictly scientific and rigorous look
+
+140
+00:08:09,160 --> 00:08:12,280
+at the raw backtest results across crypto,
+
+141
+00:08:12,280 --> 00:08:15,400
+Forex, and metals markets.
+
+142
+00:08:15,400 --> 00:08:19,040
+Honestly, the data is blunt and straightforward.
+
+143
+00:08:19,040 --> 00:08:22,840
+Applying a daily loss budget showed zero—
+
+144
+00:08:22,840 --> 00:08:27,000
+I emphasize, zero improvement in our average R-multiple.
+
+145
+00:08:27,000 --> 00:08:30,600
+Its impact was exactly zero,
+
+146
+00:08:30,600 --> 00:08:34,880
+or arguably, slightly leaning negative.
+
+147
+00:08:34,880 --> 00:08:36,640
+So, what does this tell us?
+
+148
+00:08:36,640 --> 00:08:40,440
+It proves a daily budget definitely prevents you from blowing up,
+
+149
+00:08:40,440 --> 00:08:44,400
+but on its own, it creates no real trading edge,
+
+150
+00:08:44,400 --> 00:08:47,240
+and it won't work miracles.
+
+151
+00:08:47,240 --> 00:08:50,400
+As for the predictions,
+
+152
+00:08:50,400 --> 00:08:53,840
+the machine's Brier Skill Score
+
+153
+00:08:53,840 --> 00:08:57,400
+was completely negative across all markets.
+
+154
+00:08:57,400 --> 00:09:02,440
+-0.014 in crypto,
+
+155
+00:09:02,440 --> 00:09:06,960
+-0.007 in forex,
+
+156
+00:09:06,960 --> 00:09:11,480
+and -0.004 in metals.
+
+157
+00:09:11,480 --> 00:09:14,440
+What do these numbers clearly tell us?
+
+158
+00:09:14,440 --> 00:09:18,080
+It means the machine's probabilistic forecasts
+
+159
+00:09:18,080 --> 00:09:21,320
+performed even worse than a flat guess
+
+160
+00:09:21,320 --> 00:09:24,080
+based on the baseline average.
+
+161
+00:09:24,080 --> 00:09:26,880
+But what about the feature we call
+
+162
+00:09:26,880 --> 00:09:30,600
+'Plan Quality Green Light'?
+
+163
+00:09:30,600 --> 00:09:34,080
+Data showed that only in the metals market
+
+164
+00:09:34,080 --> 00:09:37,200
+did this tool yield a meaningful positive effect,
+
+165
+00:09:37,200 --> 00:09:41,440
+amounting to +0.238 R.
+
+166
+00:09:41,440 --> 00:09:45,320
+In all other markets, it practically failed.
+
+167
+00:09:45,320 --> 00:09:48,640
+So we firmly emphasize here
+
+168
+00:09:48,640 --> 00:09:52,560
+that this is strictly a single-market phenomenon.
+
+169
+00:09:52,560 --> 00:09:54,320
+Please, under no circumstances,
+
+170
+00:09:54,320 --> 00:09:57,520
+view this as a general rule
+
+171
+00:09:57,520 --> 00:09:59,400
+or guaranteed profit.
+
+172
+00:10:00,000 --> 00:10:01,200
+Stay cautious.
+
+173
+00:10:01,500 --> 00:10:06,000
+Check out the free ODM tool on Entekhab's live market:
+
+174
+00:10:06,000 --> 00:10:08,800
+entekhab.net/market

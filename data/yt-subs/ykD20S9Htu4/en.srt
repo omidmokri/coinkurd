@@ -1,0 +1,459 @@
+1
+00:00:00,000 --> 00:00:04,540
+This is part 10 of the 15-part ODM tutorial series.
+
+2
+00:00:04,540 --> 00:00:12,080
+Hello everyone! Today, we're diving into Chapter 10 of the ODM book by Omid Dabbaghchi Mokri.
+
+3
+00:00:12,080 --> 00:00:16,580
+In this tutorial, we're tackling a fascinating topic:
+
+4
+00:00:16,580 --> 00:00:20,880
+The precise architecture and mathematical assembly of a trade.
+
+5
+00:00:20,880 --> 00:00:25,760
+So without further ado, let's jump right into this exciting world.
+
+6
+00:00:25,760 --> 00:00:31,060
+Our roadmap for building a position covers six vital steps:
+
+7
+00:00:31,060 --> 00:00:34,000
+We'll start with the introduction and the entry zone,
+
+8
+00:00:34,000 --> 00:00:38,640
+move on to smart scaling-in and volume distribution optimization,
+
+9
+00:00:38,640 --> 00:00:43,680
+integrate this structure with risk, examine market nuances,
+
+10
+00:00:43,680 --> 00:00:49,920
+and finally reach the best part: what the research data revealed.
+
+11
+00:00:49,920 --> 00:00:55,440
+Alright, let's begin with part one: Introduction and Entry Zone.
+
+12
+00:00:55,440 --> 00:01:00,360
+Look, what does opening a position mean to a beginner?
+
+13
+00:01:00,360 --> 00:01:06,240
+Simply clicking a button emotionally, right in the heat of the moment.
+
+14
+00:01:06,240 --> 00:01:09,180
+But professionals don't see it that way.
+
+15
+00:01:09,180 --> 00:01:14,000
+They view a position as a structure—an engineered structure—
+
+16
+00:01:14,000 --> 00:01:22,520
+designed in the ODM tool with precise entry zones, calculated sizing, and a strict stop loss before clicking anything.
+
+17
+00:01:22,520 --> 00:01:26,840
+Remember: a position is built, not clicked.
+
+18
+00:01:26,840 --> 00:01:34,600
+Have you ever seen your paper profit differ from what's actually in your account?
+
+19
+00:01:34,600 --> 00:01:41,440
+In 1988, André Perold introduced a concept called Implementation Shortfall.
+
+20
+00:01:41,440 --> 00:01:45,760
+It refers directly to these invisible costs:
+
+21
+00:01:45,760 --> 00:01:53,620
+things like fees, slippage, or unfilled orders that ultimately eat away at your real returns.
+
+22
+00:01:53,620 --> 00:01:59,540
+To control these costs and volatility, we use an entry zone.
+
+23
+00:01:59,540 --> 00:02:04,780
+In the ODM software, you follow four clear steps.
+
+24
+00:02:04,780 --> 00:02:08,520
+First: define the reference price and stop loss.
+
+25
+00:02:08,520 --> 00:02:13,480
+Second: set the zone width based on ATR and the number of tiers.
+
+26
+00:02:13,480 --> 00:02:18,860
+Step three: the tool calculates the risk budget assuming all tiers fill.
+
+27
+00:02:18,860 --> 00:02:25,480
+And finally, historical candle simulation shows how much your average entry improved.
+
+28
+00:02:25,480 --> 00:02:31,720
+Of course, there are common pitfalls you must watch out for.
+
+29
+00:02:31,720 --> 00:02:37,640
+The most dangerous one? Shifting your entry zone after the price moves,
+
+30
+00:02:37,640 --> 00:02:43,660
+dragging up a missed zone—which is purely emotional price chasing.
+
+31
+00:02:43,660 --> 00:02:47,360
+When a plan expires, it's expired.
+
+32
+00:02:47,360 --> 00:02:52,960
+And please, never confuse an entry zone with averaging down on a losing trade.
+
+33
+00:02:52,960 --> 00:02:58,600
+Now we move to part two, where we dive into the math of smart scaled entries.
+
+34
+00:02:58,600 --> 00:03:03,660
+In this framework, volume distribution across levels isn't random anymore.
+
+35
+00:03:03,660 --> 00:03:10,260
+As price moves further from our entry, the odds of hitting that level naturally decrease.
+
+36
+00:03:10,260 --> 00:03:15,420
+Where’s the mathematical basis for this? In a model called the reflection principle.
+
+37
+00:03:15,420 --> 00:03:22,940
+It shows how to use volatility and ATR to estimate the probability of hitting a deeper order.
+
+38
+00:03:22,940 --> 00:03:27,640
+So, closer levels have higher odds, while deeper levels have lower odds.
+
+39
+00:03:27,640 --> 00:03:31,720
+Let's take a look at this table from Example 10-3 in the book.
+
+40
+00:03:31,720 --> 00:03:38,400
+Three weighting methods are compared here: equal share, hit-probability proportional share, and equal risk.
+
+41
+00:03:38,400 --> 00:03:41,780
+Here’s the really interesting part:
+
+42
+00:03:41,780 --> 00:03:49,560
+While probability-based weighting can maximize filled volume, it doesn't inherently increase the trade's expected value.
+
+43
+00:03:49,560 --> 00:03:53,900
+Meaning higher volume doesn't necessarily mean better returns.
+
+44
+00:03:53,900 --> 00:03:56,460
+Let's be honest:
+
+45
+00:03:56,460 --> 00:04:02,740
+We often hope that last, deepest level miraculously gets filled, don't we?
+
+46
+00:04:02,740 --> 00:04:06,680
+That’s precisely the dangerous mental trap.
+
+47
+00:04:06,680 --> 00:04:12,920
+Counting on an order that never fills, or over-relying on estimated probabilities,
+
+48
+00:04:12,920 --> 00:04:16,339
+can completely derail your setup.
+
+49
+00:04:16,339 --> 00:04:26,360
+That’s why the ODM journal tracks execution drift, showing exactly how far our assumptions were from reality.
+
+50
+00:04:26,360 --> 00:04:32,960
+Alright, let's move to part three, another pillar of this architecture: the target volume distribution optimizer.
+
+51
+00:04:32,960 --> 00:04:38,840
+The goal here is finding the most efficient exit combination from TP1 to TP4.
+
+52
+00:04:38,840 --> 00:04:46,060
+In Example 10-4, we see how the math plays out for a 40-30-20-10 distribution.
+
+53
+00:04:46,060 --> 00:04:53,920
+The subtle point is that the total expected value of this mix is simply a linear combination of each individual target's expected value.
+
+54
+00:04:53,920 --> 00:04:57,860
+But this raises a challenging question:
+
+55
+00:04:57,860 --> 00:05:00,000
+Is this optimizer just fooling itself,
+
+56
+00:05:00,000 --> 00:05:04,300
+when you test 286 possible combinations
+
+57
+00:05:04,300 --> 00:05:07,300
+against historical market data?
+
+58
+00:05:07,300 --> 00:05:11,600
+A huge risk emerges, known as backtest overfitting.
+
+59
+00:05:11,600 --> 00:05:16,300
+The software might just take random noise and an illusion
+
+60
+00:05:16,300 --> 00:05:19,900
+and present it to you as a definitive edge.
+
+61
+00:05:20,000 --> 00:05:23,500
+To counter this dangerous mirage,
+
+62
+00:05:23,500 --> 00:05:28,000
+ODM builds a multi-layered, scientific defense.
+
+63
+00:05:28,000 --> 00:05:31,400
+This defense begins with ruthless testing on unseen data,
+
+64
+00:05:31,400 --> 00:05:34,800
+known as out-of-sample testing,
+
+65
+00:05:34,800 --> 00:05:38,800
+continues with walk-forward testing and pruning options,
+
+66
+00:05:38,800 --> 00:05:44,200
+and finishes by applying strict Holm correction for multiple testing.
+
+67
+00:05:44,200 --> 00:05:48,600
+These defensive layers work together to ensure
+
+68
+00:05:48,600 --> 00:05:51,900
+that against new market data,
+
+69
+00:05:51,900 --> 00:05:55,000
+your results maintain true robustness.
+
+70
+00:05:55,000 --> 00:05:58,300
+Now, on to part four.
+
+71
+00:05:58,300 --> 00:06:02,400
+So far, we've designed all the structural pieces.
+
+72
+00:06:02,400 --> 00:06:05,200
+Now we need to integrate them all
+
+73
+00:06:05,200 --> 00:06:09,300
+under one absolute, impenetrable ceiling:
+
+74
+00:06:09,300 --> 00:06:12,400
+the total risk budget.
+
+75
+00:06:12,400 --> 00:06:15,400
+In one of the book's examples, we see that
+
+76
+00:06:15,400 --> 00:06:17,900
+based on the overall fraction for a 10,000-unit account,
+
+77
+00:06:17,900 --> 00:06:21,700
+the absolute maximum loss ceiling
+
+78
+00:06:21,700 --> 00:06:26,100
+is locked strictly at 1.75%.
+
+79
+00:06:26,100 --> 00:06:30,800
+What does this mean? If all your order tiers get filled
+
+80
+00:06:30,800 --> 00:06:34,800
+and then all hit stop loss,
+
+81
+00:06:34,800 --> 00:06:41,000
+your total loss will never exceed these 175 units.
+
+82
+00:06:41,000 --> 00:06:45,000
+Here lies a very dangerous trap:
+
+83
+00:06:45,000 --> 00:06:48,000
+the "larger budget" trap.
+
+84
+00:06:48,000 --> 00:06:51,300
+Never inflate your risk budget hoping
+
+85
+00:06:51,300 --> 00:06:55,700
+that distant tiers won't get filled.
+
+86
+00:06:55,700 --> 00:07:00,200
+The budget must strictly be capped based on the worst-case scenario:
+
+87
+00:07:00,200 --> 00:07:04,300
+all tiers getting completely filled.
+
+88
+00:07:04,300 --> 00:07:08,800
+Why? Because during sudden market liquidations,
+
+89
+00:07:08,800 --> 00:07:13,800
+that exact worst-case scenario will unfold.
+
+90
+00:07:13,800 --> 00:07:17,400
+In part five, we have to ask:
+
+91
+00:07:17,400 --> 00:07:21,200
+How does this integrated framework perform across different markets?
+
+92
+00:07:21,200 --> 00:07:25,600
+Every market has its own quirks.
+
+93
+00:07:25,600 --> 00:07:30,400
+In crypto, leverage liquidations and simultaneous scale-in fills
+
+94
+00:07:30,400 --> 00:07:33,600
+pose a serious risk.
+
+95
+00:07:33,600 --> 00:07:37,900
+In forex, spreads on tight scaled entries
+
+96
+00:07:37,900 --> 00:07:41,400
+can become extremely costly.
+
+97
+00:07:41,400 --> 00:07:44,700
+And in metals, weekend price gaps
+
+98
+00:07:44,700 --> 00:07:49,700
+can wipe out your precise calculations in a single leap.
+
+99
+00:07:49,700 --> 00:07:55,600
+Each market demands its own structural considerations.
+
+100
+00:07:55,600 --> 00:08:00,900
+Alright. We arrive at the climax of this educational documentary:
+
+101
+00:08:00,900 --> 00:08:03,900
+what the data actually revealed.
+
+102
+00:08:03,900 --> 00:08:09,100
+What was the brutal statistical reality across three different markets?
+
+103
+00:08:09,100 --> 00:08:12,900
+This is the Table 10-9 life table.
+
+104
+00:08:12,900 --> 00:08:16,600
+The ODM research bluntly shows that
+
+105
+00:08:16,600 --> 00:08:19,700
+none of these three features—
+
+106
+00:08:19,700 --> 00:08:22,500
+namely entry zone, smart scaling,
+
+107
+00:08:22,500 --> 00:08:25,700
+and distribution optimizer, after applying the Holm correction—
+
+108
+00:08:25,700 --> 00:08:31,000
+could produce any statistically significant edge.
+
+109
+00:08:31,000 --> 00:08:35,200
+Look at this number: exactly zero.
+
+110
+00:08:35,200 --> 00:08:38,299
+This is the figure obtained from out-of-sample data in forex and metals
+
+111
+00:08:38,299 --> 00:08:41,799
+for smart scaling.
+
+112
+00:08:41,799 --> 00:08:45,600
+This number loudly proves that
+
+113
+00:08:45,600 --> 00:08:49,200
+position management and assembly tools
+
+114
+00:08:49,200 --> 00:08:53,400
+can never create profitability out of thin air.
+
+115
+00:08:53,400 --> 00:08:56,000
+They don't work magic.

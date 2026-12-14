@@ -1,0 +1,271 @@
+1
+00:00:00,000 --> 00:00:01,200
+Hello.
+
+2
+00:00:01,200 --> 00:00:05,700
+Welcome to part six of the 15-part ODM training series.
+
+3
+00:00:06,200 --> 00:00:13,500
+This educational documentary is based exactly on chapter six of Omid Dabbaghchi Mokri's book.
+
+4
+00:00:13,800 --> 00:00:20,500
+We are going to examine the scientific and precise facts of trading filters without any exaggeration or illusions.
+
+5
+00:00:21,000 --> 00:00:25,000
+In this part, we will first examine the basic concepts and rules of filters.
+
+6
+00:00:25,300 --> 00:00:28,500
+Then we will move on to trend filters and ATR percentiles.
+
+7
+00:00:28,800 --> 00:00:33,500
+Next, we will put volume, structure, and funding under the microscope.
+
+8
+00:00:33,800 --> 00:00:36,800
+We'll learn the rule for determining total fractional size.
+
+9
+00:00:37,100 --> 00:00:40,500
+We'll get familiar with the risks of combining filters and overfitting.
+
+10
+00:00:40,800 --> 00:00:45,500
+And finally, we'll see what real market data actually shows us.
+
+11
+00:00:46,500 --> 00:00:48,500
+Alright, let's start with the first part.
+
+12
+00:00:48,800 --> 00:00:51,500
+The concept and basic rules of filters.
+
+13
+00:00:51,800 --> 00:00:55,500
+What does a filter actually change in our trading system?
+
+14
+00:00:56,200 --> 00:00:59,500
+Look, a filter is just a rule.
+
+15
+00:00:59,800 --> 00:01:03,500
+It simply removes some of our potential entries.
+
+16
+00:01:03,800 --> 00:01:05,500
+And that's all it does.
+
+17
+00:01:05,800 --> 00:01:09,500
+Note that a filter doesn't create new trades for you at all.
+
+18
+00:01:09,800 --> 00:01:12,500
+It just acts like a sieve.
+
+19
+00:01:12,800 --> 00:01:18,500
+It reduces our sample size and inherently increases uncertainty.
+
+20
+00:01:19,000 --> 00:01:23,500
+This means evaluating any trading tool is just a brutal statistical comparison.
+
+21
+00:01:23,800 --> 00:01:25,500
+Comparison of what?
+
+22
+00:01:25,800 --> 00:01:33,500
+Comparing the world of all entries with a smaller world called entries that passed the filter.
+
+23
+00:01:33,800 --> 00:01:37,500
+This is the only way to know if our tool actually works or not.
+
+24
+00:01:38,200 --> 00:01:42,500
+That's why you must record these three items in your trading journal.
+
+25
+00:01:42,800 --> 00:01:45,500
+Number of passing entries.
+
+26
+00:01:45,800 --> 00:01:48,500
+Average R of passing entries.
+
+27
+00:01:48,800 --> 00:01:51,500
+And the average R of the removed entries.
+
+28
+00:01:51,800 --> 00:01:53,500
+Why?
+
+29
+00:01:53,800 --> 00:02:00,500
+Because a filter is only valuable if the trades it removes have mathematically worse results.
+
+30
+00:02:00,800 --> 00:02:03,500
+Compared to the ones it keeps.
+
+31
+00:02:04,000 --> 00:02:07,500
+We now reach the second part: trend filters and ATR percentile.
+
+32
+00:02:07,800 --> 00:02:14,500
+This includes the ADX indicator, 200 EMA, and volatility regime analysis.
+
+33
+00:02:15,000 --> 00:02:18,500
+The trend filter in ODM has a completely scientific basis.
+
+34
+00:02:18,800 --> 00:02:21,500
+It operates based on the autocorrelation of intervals.
+
+35
+00:02:21,800 --> 00:02:25,500
+Here, we combine ADX, 200 EMA, and the higher timeframe trend.
+
+36
+00:02:25,800 --> 00:02:29,500
+As mentioned in the ODM book, an ADX below 20 is considered a weak trend boundary.
+
+37
+00:02:29,800 --> 00:02:32,500
+But what is the common mistake traders make?
+
+38
+00:02:32,800 --> 00:02:36,500
+Many think a high ADX number means you should enter a trade right now.
+
+39
+00:02:36,800 --> 00:02:41,500
+While this indicator often just confirms the existence of a past trend with a lag.
+
+40
+00:02:41,800 --> 00:02:44,500
+It does not necessarily mean that the trend will continue.
+
+41
+00:02:45,000 --> 00:02:48,500
+The next filter is the ATR percentile, which focuses on volatility clustering.
+
+42
+00:02:48,800 --> 00:02:52,500
+This filter measures the current volatility rank over the last 500 candles.
+
+43
+00:02:52,800 --> 00:02:55,500
+This helps us understand the market's volatility regime.
+
+44
+00:02:55,800 --> 00:02:59,500
+A dangerous mistake here is confusing a low percentile with a low-risk, safe market.
+
+45
+00:02:59,800 --> 00:03:04,500
+The biggest hidden danger is trading in a very quiet market with a very tight stop loss.
+
+46
+00:03:04,800 --> 00:03:09,500
+This is exactly where fixed commission costs can eat up all your edge.
+
+47
+00:03:10,000 --> 00:03:12,500
+Part three: volume, structure, and funding.
+
+48
+00:03:12,800 --> 00:03:17,500
+Here we want to examine VWAP, logical stop loss, and the risks of crowded positioning.
+
+49
+00:03:18,000 --> 00:03:22,500
+The relative volume and VWAP filter is based on the idea that high-volume moves carry more information.
+
+50
+00:03:22,800 --> 00:03:27,500
+Its job in ODM is to compare volume with the 20-candle average and the VWAP side.
+
+51
+00:03:27,800 --> 00:03:30,500
+This is to filter out unsupported breakouts.
+
+52
+00:03:30,800 --> 00:03:36,500
+But be careful not to ignore the natural effect of the time of day on trading volume.
+
+53
+00:03:36,800 --> 00:03:39,500
+Not every high volume represents the collective will of the market.
+
+54
+00:03:40,000 --> 00:03:42,500
+What about a stop loss based on structure?
+
+55
+00:03:42,800 --> 00:03:47,500
+Scientifically, your exit should be exactly where your trading plan hypothesis is invalidated.
+
+56
+00:03:47,800 --> 00:03:51,500
+In ODM, this means placing the stop loss behind the last 20-candle swing.
+
+57
+00:03:51,800 --> 00:03:56,500
+The statistical result is that the trade size is automatically determined by this structural distance.
+
+58
+00:03:56,800 --> 00:04:01,500
+And please do not forget that moving your stop loss after entry is a highly damaging mistake.
+
+59
+00:04:02,000 --> 00:04:05,500
+For crypto markets, we have the funding and open interest filter.
+
+60
+00:04:05,800 --> 00:04:09,500
+We compare the current funding with the 80th percentile of the past to gauge the risk of crowded positioning.
+
+61
+00:04:09,800 --> 00:04:13,500
+But don't get it wrong, a high funding rate doesn't necessarily mean the market will reverse immediately.
+
+62
+00:04:13,800 --> 00:04:20,500
+Instead, its direct effect is imposing a definite cost for holding your position, which eats into your final profit even if the trend continues.
+
+63
+00:04:21,000 --> 00:04:23,500
+Moving on to the fourth section.
+
+64
+00:05:00,000 --> 00:05:03,000
+The rule for position sizing with all its nuances.
+
+65
+00:05:03,000 --> 00:05:08,000
+And how we should control the risk of overestimation in our positions.
+
+66
+00:05:08,000 --> 00:05:15,000
+The full Kelly formula maximizes theoretical growth, which in this example is 10.
+
+67
+00:05:15,000 --> 00:05:21,000
+But in the real world, the smallest calculation error can lead to disaster.
+
+68
+00:05:21,000 --> 00:05:33,000
+That's why using a fraction of Kelly, like a quarter-Kelly which is 2.5 here, gives you a vital safety margin against estimation errors.
