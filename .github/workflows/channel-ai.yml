@@ -1,0 +1,112 @@
+name: Channel AI posts
+
+# The dossiers (7 a day) and the market analysis (3 a day) for @Coin_Kurd. The bot itself runs on the owner's
+# server since 2026-12-11 and has no Gemini key there, so these two kinds of post are made here, where the keys
+# are (owner, 2026-12-14: Telegram work must never wait behind other work). The job only sends posts and never
+# reads the bot's updates, so it does not disturb the bot on the server. The bot's own key (COIN_KURD_API_KEY)
+# comes first; the site's other keys are only a reserve. Each run lasts about 55 minutes and starts the next.
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: channel-ai
+  cancel-in-progress: false
+
+jobs:
+  posts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          pip install requests beautifulsoup4 pillow arabic-reshaper python-bidi fonttools playwright
+          python scripts/infocard.py --check || echo "::error::Persian text shaping is broken; posts go out without pictures"
+
+      - name: Load state branch
+        run: |
+          git config --global user.name  "Omid Dabbaghchi Mokri"
+          git config --global user.email "omidmokri@users.noreply.github.com"
+          git fetch origin refbot-state:refbot-state
+          git worktree add state refbot-state
+          git worktree add --detach mainwt origin/main
+
+      - name: Mark start
+        id: t0
+        run: echo "at=$(date +%s)" >> "$GITHUB_OUTPUT"
+
+      - name: Make the posts
+        env:
+          PYTHONUNBUFFERED: "1"
+          REF_BOT_TOKEN: ${{ secrets.REF_BOT_TOKEN }}
+          CHANNEL: "@Coin_Kurd"
+          CHANNEL_LINK: "https://t.me/Coin_Kurd"
+          GROUP: "@Coin_Kurd_Group"
+          ADMIN_IDS: ${{ vars.ADMIN_IDS }}
+          RUN_SECONDS: "3300"
+          CARD_STYLES: "on"                  # the owner approved the six HTML card designs on 2026-12-04
+          CHROME: /usr/bin/google-chrome
+          CH_STATE: state/channel_ai.json
+          MAIN_WORKTREE: mainwt
+          STATE_PATH: /tmp/unused/referrals.json   # refbot's own state is never read or written here
+          PUBLIC_PATH: /tmp/unused/leaderboard.json
+          GH_TOKEN: ${{ github.token }}
+          COIN_KURD_API_KEY: ${{ secrets.COIN_KURD_API_KEY }}
+          ALI_API_KEY: ${{ secrets.ALI_API_KEY }}
+          AZARI_API_KEY: ${{ secrets.AZARI_API_KEY }}
+          HAMA_ADI_KEY: ${{ secrets.HAMA_ADI_KEY }}
+          HANA_ADI_KEY: ${{ secrets.HANA_ADI_KEY }}
+          HANA2_ADI_KEY: ${{ secrets.HANA2_ADI_KEY }}
+          KURD_ADI_KEY: ${{ secrets.KURD_ADI_KEY }}
+          MOKRI_API_KEY: ${{ secrets.MOKRI_API_KEY }}
+          OMID_API_KEY: ${{ secrets.OMID_API_KEY }}
+          SALAH_API_KEY: ${{ secrets.SALAH_API_KEY }}
+          SARA_API_KEY: ${{ secrets.SARA_API_KEY }}
+          ALI_PRO_KEY: ${{ secrets.ALI_PRO_KEY }}   # Gemini Pro account key, added 2026-12-13
+          OMID01_ADI_KEY: ${{ secrets.OMID01_ADI_KEY }}
+          OMID02_ADI_KEY: ${{ secrets.OMID02_ADI_KEY }}
+          OMID03_ADI_KEY: ${{ secrets.OMID03_ADI_KEY }}
+          OMID04_ADI_KEY: ${{ secrets.OMID04_ADI_KEY }}
+          OMID05_ADI_KEY: ${{ secrets.OMID05_ADI_KEY }}
+          OMID06_ADI_KEY: ${{ secrets.OMID06_ADI_KEY }}
+          OMID07_ADI_KEY: ${{ secrets.OMID07_ADI_KEY }}
+          OMID08_ADI_KEY: ${{ secrets.OMID08_ADI_KEY }}
+          OMID09_ADI_KEY: ${{ secrets.OMID09_ADI_KEY }}
+          OMID10_ADI_KEY: ${{ secrets.OMID10_ADI_KEY }}
+          OMID11_ADI_KEY: ${{ secrets.OMID11_ADI_KEY }}
+          OMID12_ADI_KEY: ${{ secrets.OMID12_ADI_KEY }}
+          OMID13_ADI_KEY: ${{ secrets.OMID13_ADI_KEY }}
+          OMID14_ADI_KEY: ${{ secrets.OMID14_ADI_KEY }}
+          OMID15_ADI_KEY: ${{ secrets.OMID15_ADI_KEY }}
+          KEY01_API_KEY: ${{ secrets.KEY01_API_KEY }}
+          KEY02_API_KEY: ${{ secrets.KEY02_API_KEY }}
+          KEY03_API_KEY: ${{ secrets.KEY03_API_KEY }}
+          KEY04_API_KEY: ${{ secrets.KEY04_API_KEY }}
+          KEY05_API_KEY: ${{ secrets.KEY05_API_KEY }}
+          KEY06_API_KEY: ${{ secrets.KEY06_API_KEY }}
+          KEY07_API_KEY: ${{ secrets.KEY07_API_KEY }}
+          KEY08_API_KEY: ${{ secrets.KEY08_API_KEY }}
+        run: python scripts/channel_ai.py
+
+      - name: Start next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ran=$(( $(date +%s) - ${{ steps.t0.outputs.at }} ))
+          if [ "$ran" -lt 300 ]; then
+            echo "::warning::the run ended after ${ran}s; the hourly schedule restarts it"
+            exit 0
+          fi
+          for i in 1 2 3 4 5; do
+            gh workflow run channel-ai.yml --repo "${{ github.repository }}" --ref main && exit 0
+            sleep 30
+          done
+          echo "::warning::could not start the next run; the hourly schedule restarts it"

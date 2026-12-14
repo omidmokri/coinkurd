@@ -2187,8 +2187,12 @@ def main():
     log.info("running as @%s for %ss, %d users", BOT_USERNAME, RUN_SECONDS, len(s["users"]))
     F.start(s, group_send, group_delete, GROUP, MAIN_WT, edit_media_fn=group_edit_media)
     V.start(s, group_send, CHANNEL, sorted(ADMIN_IDS), MAIN_WT)
-    DP.start(s, group_send, CHANNEL, sorted(ADMIN_IDS), MAIN_WT)
-    OA.start(s, group_send, CHANNEL, sorted(ADMIN_IDS), MAIN_WT, DP.push_files, V.SIG)
+    # The dossiers and the market analysis need Gemini. Since the bot moved to the server (Dec 11) they are made
+    # by the channel-ai workflow on GitHub, where the keys are (scripts/channel_ai.py); the bot makes them itself
+    # only when AI_CHANNEL_POSTS=bot, so the channel never gets them twice.
+    if os.environ.get("AI_CHANNEL_POSTS", "actions") == "bot":
+        DP.start(s, group_send, CHANNEL, sorted(ADMIN_IDS), MAIN_WT)
+        OA.start(s, group_send, CHANNEL, sorted(ADMIN_IDS), MAIN_WT, DP.push_files, V.SIG)
     HB.start(s, group_send, edit_in_place, CHANNEL, MAIN_WT, DP.push_files, group=GROUP)
     CL.start(s, group_send, CHANNEL)
     DG.start(s, group_send, CHANNEL, D.load,
