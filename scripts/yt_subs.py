@@ -175,23 +175,33 @@ def transcribe(vid, dur):
     return (lang or "fa"), lines
 
 
+def _tr_batch(batch, src, dst, depth=0):
+    """Translate a list of strings, keyed by number so lines can't drift; split the batch if the model slips."""
+    keyed = {str(i + 1): t for i, t in enumerate(batch)}
+    prompt = (f"Translate these numbered subtitle lines from {LANGS.get(src, src)} into {LANGS[dst]}. They are one "
+              "video's subtitles in order, so keep the meaning across lines, but translate each numbered line on its "
+              "own and keep every number. Short enough to read as a subtitle. Natural spoken language, not word for "
+              "word. Never merge or split lines.\n" + RULES +
+              f'Answer JSON only, with exactly the same {len(batch)} keys: {{"t": {{"1": "...", ...}}}}\n\n'
+              + json.dumps(keyed, ensure_ascii=False))
+    for _ in range(2):
+        got = call([{"text": prompt}], max_tokens=16384).get("t") or {}
+        if isinstance(got, list) and len(got) == len(batch):
+            return [str(t).strip() for t in got]
+        if isinstance(got, dict) and all(k in got for k in keyed):
+            return [str(got[k]).strip() for k in keyed]
+        print(f"  {dst}: answer did not cover {len(batch)} lines, asking again")
+    if len(batch) > 1 and depth < 4:
+        h = len(batch) // 2
+        return _tr_batch(batch[:h], src, dst, depth + 1) + _tr_batch(batch[h:], src, dst, depth + 1)
+    raise RuntimeError(f"{dst}: line count never matched")
+
+
 def translate(lines, src, dst):
     out = []
-    for i in range(0, len(lines), 80):
-        batch = [x["t"] for x in lines[i:i + 80]]
-        prompt = (f"Translate these subtitle lines from {LANGS.get(src, src)} into {LANGS[dst]}. They are one video's "
-                  "subtitles in order, so keep the meaning across lines, but give exactly one translated line for each "
-                  f"input line, the same count ({len(batch)}), short enough to read as a subtitle. Natural spoken "
-                  "language, not word for word.\n" + RULES +
-                  'Answer JSON only: {"t": ["...", ...]}\n\n' + json.dumps(batch, ensure_ascii=False))
-        for _ in range(3):
-            got = call([{"text": prompt}], max_tokens=16384).get("t") or []
-            if len(got) == len(batch):
-                break
-            print(f"  {dst}: got {len(got)} lines for {len(batch)}, asking again")
-        else:
-            raise RuntimeError(f"{dst}: line count never matched")
-        out += [str(t).strip() for t in got]
+    for i in range(0, len(lines), 30):
+        batch = [x["t"] for x in lines[i:i + 30]]
+        out += _tr_batch(batch, src, dst)
     return [dict(x, t=t) for x, t in zip(lines, out)]
 
 
