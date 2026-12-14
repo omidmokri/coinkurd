@@ -216,3 +216,75 @@
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
   P.mshell = { on: function () { return active; }, show: show, sheetH: function () { var m = root && root.querySelector('.pm-modal.pm-sheet'); return m ? m._f : null; } };
 })();
+
+/* entekhab.net — /market/ on a computer: the same full-screen workspace (html.pm-dfit, mshell.css).
+   The chart and every tool fill the window exactly at any size, the page never scrolls, and the site's header steps
+   away. The انتخاب logo at the start of the toolbar brings the header back: on hover it slides down and steps away
+   again when the pointer leaves it; a click keeps it open until a click on the chart, Esc or a second click.
+   ?fit=1 turns it on in this browser (kept), ?fit=0 off. */
+(function () {
+  'use strict';
+  var PREVIEW = true;   /* shown to Omid first: on only after ?fit=1 until he says yes */
+  var d = document, de = d.documentElement, P = window.PRO = window.PRO || {};
+  var on = !PREVIEW;
+  try {
+    var q = /[?&]fit=([01])(?:&|$)/.exec(location.search);
+    if (q) localStorage.setItem('ek_dfit', q[1]);
+    var k = localStorage.getItem('ek_dfit'); on = PREVIEW ? k === '1' : k !== '0';
+  } catch (e) { }
+  if (!on || !window.matchMedia) return;
+  var MOB = matchMedia('(max-width:899px), (max-height:520px) and (pointer:coarse)');
+  var T = function (k) { var a = P.app; return a && a.T ? a.T(k) : k; };
+  var pin = false, hideT = 0, logo = null;
+
+  function apply() {
+    var want = !MOB.matches;
+    de.classList.toggle('pm-dfit', want);
+    if (!want) show(false);
+    dress();
+    setTimeout(function () { try { dispatchEvent(new Event('resize')); } catch (e) { } }, 30);
+  }
+  function busy() { var m = d.getElementById('ekm'), s = d.getElementById('ekq'); return !!(m && m.classList.contains('open')) || !!(s && s.offsetParent); }
+  function show(v) {
+    clearTimeout(hideT);
+    if (!v) pin = false;
+    de.classList.toggle('pm-dshow', !!v);
+    if (logo) logo.setAttribute('aria-expanded', v ? 'true' : 'false');
+  }
+  function later() { clearTimeout(hideT); if (pin) return; hideT = setTimeout(function () { if (busy()) { later(); return; } show(false); }, 450); }
+  function dress() {
+    var root = d.getElementById('pro'), top = root && root.querySelector('.pm-top');
+    if (!top || top.querySelector('.pm-dlogo')) return;
+    logo = d.createElement('button'); logo.type = 'button'; logo.className = 'pm-dlogo';
+    logo.setAttribute('aria-label', T('mshSite')); logo.title = T('mshSite'); logo.setAttribute('aria-expanded', 'false');
+    logo.innerHTML = '<img src="/assets/logo-h.webp" alt="" width="64" height="40">';
+    logo.addEventListener('mouseenter', function () { if (de.classList.contains('pm-dfit')) show(true); });
+    logo.addEventListener('mouseleave', function () { if (de.classList.contains('pm-dfit')) later(); });
+    logo.onclick = function () { if (pin) { show(false); return; } pin = true; show(true); };
+    top.insertBefore(logo, top.firstChild);
+  }
+  function start() {
+    var h = d.getElementById('ekh');
+    if (h) {
+      h.addEventListener('mouseenter', function () { clearTimeout(hideT); });
+      h.addEventListener('mouseleave', function () { if (de.classList.contains('pm-dshow')) later(); });
+    }
+    var b = d.getElementById('ekb');
+    if (b) {
+      b.addEventListener('mouseenter', function () { clearTimeout(hideT); });
+      b.addEventListener('mouseleave', function () { if (de.classList.contains('pm-dshow')) later(); });
+    }
+    d.addEventListener('pointerdown', function (e) {
+      if (!de.classList.contains('pm-dshow')) return;
+      if (e.target.closest && e.target.closest('#ekh,#ekb,#ekm,#ekq,.pm-dlogo')) return;
+      show(false);
+    }, true);
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && de.classList.contains('pm-dshow')) show(false); });
+    var root = d.getElementById('pro');
+    if (root && window.MutationObserver) new MutationObserver(function () { if (!root.querySelector('.pm-dlogo')) dress(); }).observe(root, { childList: true, subtree: true });
+    if (MOB.addEventListener) MOB.addEventListener('change', apply); else MOB.addListener(apply);
+    apply();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
+  P.dfit = { on: function () { return de.classList.contains('pm-dfit'); }, show: show };
+})();

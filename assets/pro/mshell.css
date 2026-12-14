@@ -103,3 +103,21 @@ html.pm-mob #pro.pm-light .pm-li{background:rgba(255,255,255,.78);color:#20201e}
 html.pm-mob #pro.pm-light .pm-bot::before,html.pm-mob #pro.pm-light .pm-mgrip i,html.pm-mob #pro.pm-light .pm-menu::before{background:rgba(0,0,0,.22)}
 html.pm-mob #pro.pm-light .pm-mlogo:active,html.pm-mob #pro.pm-light .pm-mmore:active,html.pm-mob #pro.pm-light .pm-lact .pm-ib:active{background:rgba(0,0,0,.08)}
 html.pm-mob #pro.pm-light .pm-lcol{background:rgba(255,255,255,.78);color:#20201e}
+
+/* /market/ on a computer (mshell.js sets html.pm-dfit): the workspace fills the window, the site's header on call */
+html.pm-dfit,html.pm-dfit body{height:100%;overflow:hidden!important;overscroll-behavior:none}
+html.pm-dfit body{margin:0}
+html.pm-dfit .ek-skip,html.pm-dfit .pm-about,html.pm-dfit #ekf,html.pm-dfit .pm-head,html.pm-dfit #ask-fab{display:none!important}
+html.pm-dfit .pm-page{padding:0!important;margin:0!important;max-width:none!important}
+html.pm-dfit #pro{position:fixed!important;inset:0;height:auto!important;min-height:0!important;max-height:none!important;width:auto!important;margin:0!important;border:0!important;border-radius:0!important;z-index:30}
+html.pm-dfit #ekh{position:fixed!important;top:0;left:0;right:0;z-index:250;transform:translateY(-115%);transition:transform .25s cubic-bezier(.2,.8,.2,1);pointer-events:none;margin:0!important}
+html.pm-dfit.pm-dshow #ekh{transform:none;pointer-events:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.55))}
+html.pm-dfit #ekh{background:rgba(9,10,13,.97)!important;-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+#pro .pm-dlogo{display:none}
+html.pm-dfit #pro .pm-dlogo{flex:0 0 auto;display:grid;place-items:center;width:42px;height:32px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}
+html.pm-dfit .pm-dlogo img{width:34px;height:auto;max-height:24px;object-fit:contain;display:block}
+html.pm-dfit .pm-dlogo:hover,html.pm-dfit.pm-dshow .pm-dlogo{background:rgba(255,255,255,.08)}
+html.pm-dfit #pro.pm-light .pm-dlogo:hover,html.pm-dfit.pm-dshow #pro.pm-light .pm-dlogo{background:rgba(0,0,0,.06)}
+@media (prefers-reduced-motion:reduce){html.pm-dfit #ekh{transition:none!important}}
+html.pm-dfit #ekb{position:fixed!important;z-index:250;transform:translateY(130%);transition:transform .25s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+html.pm-dfit.pm-dshow #ekb{transform:none;pointer-events:auto;filter:drop-shadow(0 -8px 24px rgba(0,0,0,.55))}
