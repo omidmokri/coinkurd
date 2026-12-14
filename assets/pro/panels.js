@@ -345,11 +345,24 @@
     if (d < 0) wl.insertBefore(row, sib); else wl.insertBefore(sib, row);
     commitOrder(wl, box);
   }
+  /* owner 2026-12-14: the price column is as wide as its longest price (toman prices are long), and the name takes the rest on one line */
+  var fitT = 0, fitRg = null;
+  function fitW(r) {
+    if (fitT) return;
+    fitT = requestAnimationFrame(function () {
+      fitT = 0; var wl = r.parentNode, box = wl && wl.parentNode; if (!box || !box.querySelectorAll) return;
+      var m = 0; fitRg = fitRg || document.createRange();
+      Array.prototype.forEach.call(box.querySelectorAll('.pm-wl .pm-wc'), function (c) { fitRg.selectNodeContents(c); var w = fitRg.getBoundingClientRect().width; if (w > m) m = w; });
+      var want = Math.max(56, Math.min(150, Math.ceil(m) + 4)), cur = parseFloat(box.style.getPropertyValue('--pm-wcw')) || 0;
+      if (Math.abs(want - cur) > 1) box.style.setProperty('--pm-wcw', want + 'px');
+    });
+  }
   function paintRow(r, s, flash) {
     var t = P.tickers.d[s]; if (!t) return;
     var c = $('.pm-wc', r), p = $('.pm-wp', r);
     c.textContent = fmtP(s, t.c); p.textContent = (t.chg >= 0 ? '+' : '') + (t.chg == null ? '—' : t.chg.toFixed(2) + '%'); p.className = 'pm-num pm-wp ' + (t.chg >= 0 ? 'up' : 'dn');
     if (flash && t.prev != null && t.prev !== t.c) { c.classList.remove('fu', 'fd'); void c.offsetWidth; c.classList.add(t.c > t.prev ? 'fu' : 'fd'); }
+    fitW(r);
     r.title = t.src === 'site' ? T('fromSnapshot') : t.src === 'irt' || t.src === 'fiat' ? T('computed') : t.src === 'fxr' ? T('refRate') : t.src === 'tgju' ? 'tgju.org' : '';
   }
   function summary(box) {
