@@ -5,6 +5,8 @@
 (() => {
   'use strict';
   const BAK = 'ek_bf_pref_nostream', PREF = 'ek_bf_pref', SND = 'ek_bf_snd', SYM = 'ek_bf_sym', LNG = 'ck_lang';
+  /* only «نبرد من» itself: the TV channel (/tv/) and its other pages are left alone, the battle inside the TV still gets it */
+  if (!/^\/battle\//.test(location.pathname)) return;
   let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
   const LS = window.localStorage;
   if (q.get('stream') !== '1') {

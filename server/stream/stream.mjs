@@ -1,4 +1,4 @@
-// «نبرد من» 24/7 YouTube live. A real Chromium window on a virtual screen (Xvfb) shows entekhab.net/battle/?stream=1,
+// entekhab.net 24/7 YouTube live («تلویزیون انتخاب» at /tv/?stream=1, or «نبرد من» at /battle/?stream=1). A real Chromium window on a virtual screen (Xvfb) shows the page,
 // PulseAudio collects its sound, ffmpeg sends picture + sound to YouTube. MODE=bench only measures and prints one line.
 // The stream key is read from KEY_FILE and never written to the log.
 import { spawn } from 'node:child_process';
@@ -75,7 +75,7 @@ log(`#start ${W}x${H}${RS < 1 ? ` (drawn at ${RW}x${RH})` : ''}@${FPS} ${VB}k ${
 await sleep(25000);   // the scene loads, connects to the exchanges and settles
 
 const pageFps = async (s = 8) => page.evaluate(ms => new Promise(res => { let n = 0; const t0 = performance.now(); const f = () => { n++; if (performance.now() - t0 < ms) requestAnimationFrame(f); else res(+(n * 1000 / (performance.now() - t0)).toFixed(1)); }; requestAnimationFrame(f); }), s * 1000).catch(() => 0);
-const price = () => page.evaluate(() => (document.getElementById('px') || {}).textContent || '').catch(() => '');
+const price = () => page.evaluate(() => (document.querySelector('#px,#tv-btc') || {}).textContent || '').catch(() => '');
 
 /* 3. ffmpeg */
 function ffArgs(out) {
