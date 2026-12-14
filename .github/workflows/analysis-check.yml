@@ -28,7 +28,12 @@ jobs:
           python - <<'PY'
           import logging, bot_onchain as OA
           logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-          text, snap = OA.write()
+          _chk = OA.check
+          def check(t):
+              print("----- DRAFT -----"); print(t); print("----- END -----")
+              return _chk(t)
+          OA.check = check
+          text, snap = OA.write(tries=1)
           print("RESULT:", "passed" if text else "dropped")
           print(text or "")
           PY
