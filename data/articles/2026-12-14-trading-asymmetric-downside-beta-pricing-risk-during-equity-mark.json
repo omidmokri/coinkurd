@@ -1,0 +1,762 @@
+{
+ "slug": "2026-12-14-trading-asymmetric-downside-beta-pricing-risk-during-equity-mark",
+ "date": "2026-12-14",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-14T03:30:54+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX",
+  "NVDA",
+  "META",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 7066.17,
+   "chg_1d": 0.28,
+   "chg_1w": -3.16,
+   "chg_1m": -7.26,
+   "chg_1y": 2.61,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 26312.85,
+   "chg_1d": 1.28,
+   "chg_1w": -2.17,
+   "chg_1m": -7.27,
+   "chg_1y": 2.08,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-11",
+   "close": 127.53,
+   "chg_1d": 1.56,
+   "chg_1w": -8.13,
+   "chg_1m": -26.59,
+   "chg_1y": -30.61,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "META",
+   "name": "Meta",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-11",
+   "close": 687.34,
+   "chg_1d": 5.85,
+   "chg_1w": 9.85,
+   "chg_1m": 9.32,
+   "chg_1y": 5.72,
+   "source": "Meta · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/META/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-11",
+   "close": 23.25,
+   "chg_1d": -11.36,
+   "chg_1w": 7.29,
+   "chg_1m": 24.33,
+   "chg_1y": 40.91,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5,
+     6
+    ],
+    [
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   ],
+   [
+    [
+     12,
+     13
+    ],
+    [
+     14
+    ],
+    []
+   ],
+   [
+    [
+     15
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     18,
+     19
+    ]
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     1,
+     9
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     20
+    ],
+    [
+     9
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [
+    9
+   ]
+  ],
+  "mistakes": [
+   [
+    15
+   ]
+  ],
+  "terms": [
+   [
+    12,
+    13
+   ],
+   [
+    14
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading Asymmetric Downside Beta: Pricing Risk During Equity Market Deleveraging",
+   "dek": "Learn how to estimate downside beta, evaluate asymmetric tail exposure, and structure portfolio risk management frameworks during hawkish monetary policy shifts and market downturns.",
+   "sections": [
+    {
+     "h": "Market Context: Hawkish Monetary Expectations and Equity Deleveraging",
+     "t": [
+      "The S&P 500 closed at 7066.17 on December 11, 2026, marking a 1-month decline of 7.26%, while the Nasdaq 100 index closed at 26312.85 with a 1-month drop of 7.27%.",
+      "Shifts in Federal Reserve policy communication and concerns that tighter Fed policy will choke economic growth have accompanied equity market selling. Market reports indicate that expectations of a protective monetary policy safety net—often referred to as the Fed put—have diminished following anti-inflation commentary, prompting hedge funds to rapidly reprice risk exposure.",
+      "The Volatility Index closed at 23.25 after advancing 24.33% over the past month. Nvidia closed at 127.53 down 26.59% over one month amid AI financing fears and valuation scrutiny, while Meta closed at 687.34 with a 1-month gain of 9.32%."
+     ]
+    },
+    {
+     "h": "The Theoretical Model: Defining Downside Beta vs. Standard CAPM Beta",
+     "t": [
+      "Standard financial models rely on market beta to quantify the systematic risk of an individual security, defined as the expected movement of an individual asset price relative to overall market movements. Standard beta measures non-diversifiable systematic risk.",
+      "Downside risk specifically addresses the financial risk associated with losses, defined as the risk of actual returns falling below expected returns.",
+      "Downside beta isolates systematic risk by measuring an asset's covariance with the benchmark exclusively on trading days when the market index falls below a designated threshold, such as zero or the mean market return. By isolating market downturns, downside beta captures asymmetric tail risk that standard linear capital asset pricing models fail to identify."
+     ]
+    },
+    {
+     "h": "Academic Evidence: Asymmetric Risk Premia and Bear Market Co-Movement",
+     "t": [
+      "Empirical asset pricing research demonstrates that investors demand additional economic compensation for holding assets that exhibit high sensitivity during market declines. A study shows that the cross section of stock returns reflects an annualized downside risk premium of approximately 6%, proving that downside risk compensation is distinct from standard market beta, firm size, value, or momentum characteristics.",
+      "Research confirms that market uncertainty and variance asymmetry drive return differentials. A paper in Management Science established that separating total return variance into positive and negative market variance components predicts future excess equity returns. Additionally, research demonstrated that portfolios correlated with economic uncertainty carry an annualized 8% risk premium compared to minimally correlated portfolios.",
+      "Tail-risk dynamics and institutional capital constraints also influence asymmetric risk pricing. Research demonstrated that equity risk premia are strongly correlated with negative tail-risk skewness rather than simple volatility. Furthermore, research revealed that the financial constraints of financial market intermediaries coincide with low asset prices and high risk premiums, driving asset return predictability."
+     ]
+    },
+    {
+     "h": "Implementation Guide: Estimating Downside Beta and Downside Risk Premium",
+     "t": [
+      "To measure downside beta practically, an analyst must first filter historical daily price returns into two separate subsets based on benchmark performance. The returns are divided into days where the broad market index return exceeds its mean or zero, and days where the benchmark return is negative.",
+      "Downside beta is computed by taking the sample covariance between asset returns and market returns on negative benchmark days, divided by the sample variance of the market return across those same negative days."
+     ]
+    },
+    {
+     "h": "Worked Example: Hedging a Tech-Heavy Portfolio Using Today's S&P 500 and VIX Data",
+     "t": [
+      "On December 11, 2026, the S&P 500 closed at 7066.17 points while the VIX index closed at 23.25 points."
+     ]
+    },
+    {
+     "h": "Common Pitfalls: Over-Reliance on Unconditional Beta and Execution Risks",
+     "t": [
+      "A major error in risk pricing is assuming linear unconditional beta remains static during equity market declines. Standard beta averages gain and loss days together, obscuring severe drawdowns when high market volatility leads to mass hedge fund moves.",
+      "Another frequent mistake is assuming unhedged digital or alternative assets act as safe havens during equity drawdowns. Empirical research analyzing international equity markets during bear market conditions demonstrated that major cryptocurrencies like Bitcoin and Ethereum failed to act as safe havens, instead increasing overall portfolio downside risk.",
+      "Risk Warning: The Volatility Index closed at 23.25 after a 24.33% monthly increase. Relying purely on standard historical risk models without accounting for volatility shifts can introduce unmodeled risk."
+     ]
+    }
+   ],
+   "checklist": [
+    "Filter historical daily equity return data to separate benchmark returns into positive and negative return subsets.",
+    "Compute downside covariance strictly on negative market benchmark days to derive the empirical downside beta.",
+    "Calculate the downside asymmetry ratio by dividing downside beta by standard unconditional market beta.",
+    "Market participants monitor index volatility gauges alongside market liquidity conditions."
+   ],
+   "mistakes": [
+    "Relying on standard unconditional linear beta during market drawdowns, which systematically understates actual portfolio risk."
+   ],
+   "terms": [
+    [
+     "Systematic Risk",
+     "The non-diversifiable vulnerability of an asset to broad market outcomes and aggregate macroeconomic events."
+    ],
+    [
+     "Downside Risk",
+     "The financial risk of actual investment returns falling below expected returns."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معامله‌گری بتا نزولی ناهمقارن: قیمت‌گذاری ریسک در دوران اهرم‌زدایی بازار سهام",
+   "dek": "بیاموزید که چگونه بتا نزولی را برآورد کنید، مواجهه ناهمقارن با ریسک دم (Tail Risk) را ارزیابی نمایید و چارچوب‌های مدیریت ریسک سبد دارایی را در جریان چرخش‌های انقباضی سیاست پولی و رکودهای بازاری ساختاردهی کنید.",
+   "sections": [
+    {
+     "h": "بستر بازار: انتظارات انقباضی پولی و اهرم‌زدایی از بازار سهام",
+     "t": [
+      "شاخص S&P 500 در تاریخ 11 دسامبر 2026 در سطح 7066.17 بسته شد که نشان‌دهنده افت 1 ماهه 7.26 درصدی است، در حالی که شاخص Nasdaq 100 در سطح 26312.85 با افت 1 ماهه 7.27 درصدی به کار خود پایان داد.",
+      "تغییرات در ادبیات ارتباطی سیاست‌های فدرال رزرو و نگرانی‌ها از این‌که سیاست‌های انقباضی‌تر Fed باعث خفگی رشد اقتصادی خواهد شد، با افت و فروش در بازار سهام همراه بوده است. گزارش‌های بازار نشان می‌دهد که انتظارات برای وجود یک تور ایمنی سیاست پولی حمایتی—که اغلب از آن به عنوان Fed put یاد می‌شود—در پی اظهارات ضد تورمی کاهش یافته و صندوق‌های پوشش ریسک (Hedge Funds) را وادار کرده است تا مواجهه با ریسک را به سرعت بازقیمت‌گذاری کنند.",
+      "شاخص Volatility Index پس از رشد 24.33 درصدی در طول ماه گذشته، در سطح 23.25 بسته شد. سهام Nvidia در میان هراس از تامین مالی هوش مصنوعی و بررسی‌های سخت‌گیرانه ارزش‌گذاری، در سطح 127.53 بسته شد که افت 1 ماهه 26.59 درصدی را ثبت کرد، در حالی که Meta با رشد 1 ماهه 9.32 درصدی در سطح 687.34 به کار خود پایان داد."
+     ]
+    },
+    {
+     "h": "مدل نظری: تعریف بتا نزولی در برابر بتا استاندارد CAPM",
+     "t": [
+      "مدل‌های مالی استاندارد برای کمی‌سازی ریسک سیستماتیک یک اوراق بهادار منفرد به بتا بازار متکی هستند، که به عنوان حرکت متوقع قیمت یک دارایی منفرد نسبت به حرکات کلی بازار تعریف می‌شود. بتا استاندارد، ریسک سیستماتیک غیرقابل تنوع‌بخشی را اندازه‌گیری می‌کند.",
+      "ریسک نزولی (Downside Risk) مشخصاً به ریسک مالی مرتبط با زیان‌ها می‌پردازد که به عنوان ریسک تنزل بازده‌های واقعی به زیر بازده‌های مورد انتظار تعریف می‌شود.",
+      "بتا نزولی با اندازه‌گیری کواریانس یک دارایی با شاخص مرجع منحصراً در روزهای معاملاتی که شاخص بازار به زیر یک آستانه مشخص (مانند صفر یا میانگین بازده بازار) سقوط می‌کند، ریسک سیستماتیک را ایزوله می‌سازد. بتا نزولی با جداسازی افت‌های بازار، ریسک دم ناهمقارنی را ثبت می‌کند که مدل‌های خطی استاندارد قیمت‌گذاری دارایی‌های سرمایه‌ای (CAPM) در شناسایی آن ناکام هستند."
+     ]
+    },
+    {
+     "h": "شواهد آکادمیک: صرف ریسک ناهمقارن و هم‌حرکتی در بازار نزولی",
+     "t": [
+      "تحقیقات تجربی قیمت‌گذاری دارایی‌ها نشان می‌دهد که سرمایه‌گذاران برای نگهداری دارایی‌هایی که حساسیت بالایی در زمان افت بازار نشان می‌دهند، خواستار جبران اقتصادی اضافی (صرف ریسک) هستند. یک مطالعه نشان می‌دهد که مقطع بازده سهام بازتاب‌دهنده صرف ریسک نزولی سالانه‌شده حدوداً 6 درصدی است، که اثبات می‌کند جبران ریسک نزولی متمایز از بتا استاندارد بازار، اندازه شرکت، ارزش، یا ویژگی‌های مومنتوم است.",
+      "تحقیقات تایید می‌کند که عدم قطعیت بازار و ناهمقرانی واریانس، محرک دیفرانسیل‌های بازده هستند. مقاله‌ای در Management Science اثبات کرد که تفکیک واریانس بازده کل به مولفه‌های واریانس مثبت و منفی بازار، بازده‌های اضافی آینده سهام را پیش‌بینی می‌کند. علاوه بر این، تحقیقات نشان داد سبدهایی که با عدم قطعیت اقتصادی همبستگی دارند، در مقایسه با سبدهای با همبستگی حداقل، دارای صرف ریسک سالانه‌شده 8 درصدی هستند.",
+      "دینامیک‌های ریسک دم و محدودیت‌های سرمایه نهادی نیز بر قیمت‌گذاری ریسک ناهمقارن تاثیر می‌گذارند. تحقیقات نشان داد که صرف ریسک سهام به جای نوسان‌پذیری ساده، به شدت با چولگی منفی ریسک دم همبستگی دارد. علاوه بر این، تحقیقات فاش کرد که محدودیت‌های مالی واسطه‌های بازار مالی با قیمت پایین دارایی‌ها و صرف ریسک بالا همزمان است که موجب پیش‌بینی‌پذیری بازده دارایی‌ها می‌شود."
+     ]
+    },
+    {
+     "h": "راهنمای اجرا: برآورد بتا نزولی و صرف ریسک نزولی",
+     "t": [
+      "برای اندازه‌گیری عملی بتا نزولی، یک تحلیل‌گر باید ابتدا بازده‌های قیمتی روزانه تاریخی را بر اساس عملکرد شاخص مرجع به دو زیرمجموعه مجزا فیلتر کند. بازده‌ها به روزهایی تقسیم می‌شوند که بازده شاخص کل بازار از میانگین خود یا صفر فراتر می‌رود، و روزهایی که بازده شاخص مرجع منفی است.",
+      "بتا نزولی از طریق محاسبه کواریانس نمونه‌ای بین بازده دارایی و بازده بازار در روزهای منفی شاخص مرجع، تقسیم بر واریانس نمونه‌ای بازده بازار در همان روزهای منفی به دست می‌آید."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: پوشش ریسک یک سبد دارایی سنگین از سهام فناوری با استفاده از داده‌های امروز S&P 500 و VIX",
+     "t": [
+      "در تاریخ 11 دسامبر 2026، شاخص S&P 500 در 7066.17 واحد و شاخص VIX در 23.25 واحد بسته شدند."
+     ]
+    },
+    {
+     "h": "خطاهای رایج: اتکای بیش از حد به بتا غیرمشروط و ریسک‌های اجرایی",
+     "t": [
+      "یک خطای بزرگ در قیمت‌گذاری ریسک، فرض ثابت ماندن بتا غیرمشروط خطی در جریان افت‌های بازار سهام است. بتا استاندارد روزهای سود و زیان را با هم میانگین می‌گیرد، که این امر افت‌های شدید (Drawdowns) را زمانی که نوسان‌پذیری بالای بازار منجر به اقدامات دسته‌جمعی صندوق‌های پوشش ریسک می‌شود، پنهان می‌کند.",
+      "خطای مکرر دیگر این است که فرض شود دارایی‌های دیجیتال یا جایگزین بدون پوشش ریسک، به عنوان پناهگاه‌های امن (Safe Havens) در طول افت‌های بازار سهام عمل می‌کنند. تحقیقات تجربی با تحلیل بازارهای جهانی سهام در شرایط بازار نزولی نشان داد که رمزارزهای اصلی مانند Bitcoin و Ethereum نتوانستند به عنوان پناهگاه امن عمل کنند و در عوض ریسک نزولی کلی سبد دارایی را افزایش دادند.",
+      "هشدار ریسک: شاخص Volatility Index پس از افزایش ماهانه 24.33 درصدی در سطح 23.25 بسته شد. اتکای صرف به مدل‌های ریسک تاریخی استاندارد بدون در نظر گرفتن تغییرات نوسان‌پذیری می‌تواند ریسک‌های مدل‌نشده‌ای را وارد کند."
+     ]
+    }
+   ],
+   "checklist": [
+    "داده‌های بازده روزانه تاریخی سهام را فیلتر کنید تا بازده‌های شاخص مرجع به زیرمجموعه‌های بازده مثبت و منفی تقسیم شوند.",
+    "کواریانس نزولی را دقیقاً در روزهای منفی شاخص مرجع بازار محاسبه کنید تا بتا نزولی تجربی به دست آید.",
+    "نسبت ناهمقرانی نزولی را با تقسیم بتا نزولی بر بتا غیرمشروط و استاندارد بازار محاسبه کنید.",
+    "فعالان بازار سنجه‌های نوسان‌پذیری شاخص را در کنار شرایط نقدشوندگی بازار رصد می‌کنند."
+   ],
+   "mistakes": [
+    "اتکا به بتا خطی غیرمشروط استاندارد در طول افت‌های بازار، که به طور سیستماتیک ریسک واقعی سبد دارایی را کمتر از حد واقع برآورد می‌کند."
+   ],
+   "terms": [
+    [
+     "Systematic Risk",
+     "آسیب‌پذیری غیرقابل تنوع‌بخشی یک دارایی در برابر پیامدهای کلی بازار و رویدادهای کلان اقتصادی."
+    ],
+    [
+     "Downside Risk",
+     "ریسک مالی تنزل بازده‌های واقعی سرمایه‌گذاری به زیر بازده‌های مورد انتظار."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مامەڵەکردن بە بێتای نەرێنیی ناهاوسەنگ: نرخاندنی مەترسی لە کاتی دابەزینی سەرماوەی بازاڕی پشکەکاندا",
+   "dek": "فێربە چۆن بێتای نەرێنی (Downside Beta) دەخەملێنیت، هەڵسەنگاندن بۆ بەرکەوتنی کلکی ناهاوسەنگ دەکەیت، و چوارچێوەی بەڕێوەبردنی مەترسیی پۆرتفۆلیۆ ڕێکدەخەیت لە کاتی گۆڕانکارییە توندەکانی سیاسەتی نەقدی و دابەزینەکانی بازاڕدا.",
+   "sections": [
+    {
+     "h": "کۆنتێکستی بازاڕ: چاوەڕوانییە توندەکانی سیاسەتی نەقدی و کەمبوونەوەی سەرماوەی پشکەکان",
+     "t": [
+      "پێوەری S&P 500 لە ١١ی دیسەمبەری ٢٠٢٦دا لە ئاستی 7066.17 داخرا، کە دابەزینی مانگانەی 7.26% تۆمارکرد، لەکاتێکدا پێوەری Nasdaq 100 لە ئاستی 26312.85 داخرا بە دابەزینی مانگانەی 7.27%.",
+      "گۆڕانکاری لە پەیوەندییەکانی سیاسەتی یەدەگی فیدراڵی (Fed) و نیگەرانییەکان لەوەی سیاسەتی توندتری فیدراڵی گەشەی ئابووری دەخنکێنێت، هاوڕێی فڕۆشتنەکان بووە لە بازاڕی پشکەکاندا. ڕاپۆرتەکانی بازاڕ ئاماژە بەوە دەکەن کە چاوەڕوانییەکان بۆ تۆڕی سەرەکی پاراستنی سیاسەتی نەقدی—کە زۆرجار بە Fed put ناودەبرێت—کەمبوونەتەوە دوای لێدوانەکانی دژی هەڵاوسان، کە ئەمەش سندوقەکانی دڵنیایی (Hedge funds) ژێرخان کردووە بۆ دووبارە نرخاندنەوەی خێرای مەترسییەکان.",
+      "پێوەری توندوتیژی (Volatility Index) لە ئاستی 23.25 داخرا دوای ئەوەی لە مانگی ڕابردوودا 24.33% زیادی کرد. پشکی Nvidia لە ئاستی 127.53 داخرا و بەڕێژەی 26.59% لە ماوەی یەک مانگدا دابەزی لە نێوەندی ترسی دابینکردنی دارایی زیرەکی دەستکرد و وردبینی نرخاندندا، لەکاتێکدا پشکی Meta لە ئاستی 687.34 داخرا بە دەستکەوتی مانگانەی 9.32%."
+     ]
+    },
+    {
+     "h": "مۆدێلی تیۆری: پێناسەکردنی بێتای نەرێنی بەرامبەر بێتای ستانداری CAPM",
+     "t": [
+      "مۆدێلە داراییە ستانداردەکان پشتیان بە بێتای بازاڕ بەستووە بۆ دیاریکردنی چەندایەتی مەترسی سیستماتیکی داراییەکی دیاریکراو، کە وەک جووڵەی چاوەڕوانکراوی نرخی داراییەک بەراورد بە جووڵەی گشتی بازاڕ پێناسە دەکرێت. بێتای ستاندارد مەترسی سیستماتیکی نەڕەخساو بۆ فرەجۆرکردن دەپێوێت.",
+      "مەترسی نەرێنی (Downside risk) بە تایبەتی ئاماژە بە مەترسی دارایی پەیوەندیدار بە زیانەکان دەکات، کە وەک مەترسی دابەزینی گەڕانەوەی ڕاستەقینە بۆ ژێر گەڕانەوەی چاوەڕوانکراو پێناسە دەکرێت.",
+      "بێتای نەرێنی مەترسی سیستماتیکی جیادەکاتەوە بە پێوانی هاوگۆڕانی (Covariance) داراییەک لەگەڵ پێوەرەکەدا تەنها لەو ڕۆژانەی مامەڵەکردندا کە پێوەری بازاڕ دەکەوێتە ژێر ئاستێکی دیاریکراوەوە، وەک سفر یاخود ناوەندە گەڕانەوەی بازاڕ. بە جیاکردنەوەی دابەزینەکانی بازاڕ، بێتای نەرێنی مەترسی کلکی ناهاوسەنگ تۆمار دەکات کە مۆدێلە هێڵییە ستانداردەکانی نرخاندنی داراییەکانی سەرماوە (CAPM) ناتوانن دەستنیشانی بکەن."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەکادیمی: پاداشتی مەترسی ناهاوسەنگ و هاوجووڵەیی بازاڕی ورچ (Bear Market)",
+     "t": [
+      "تۆژینەوە ئەزموونییەکانی نرخاندنی داراییەکان دەریخستووە کە وەبەرهێنەران داوای قەرەبووی ئابووری زیادە دەکەن بۆ هەڵگرتنی ئەو داراییانەی کە هەستیاری بەرز لە کاتی دابەزینی بازاڕدا نیشان دەدەن. توێژینەوەیەک دەریخستووە کە بەشی ئاسۆیی گەڕانەوەی پشکەکان پاداشتی مەترسی نەرێنیی ساڵانەی نزیکەی 6% دەربڕێت، کە دەیسەلمێنێت قەرەبووی مەترسی نەرێنی جیاوازە لە بێتای ستانداری بازاڕ، قەبارەی کۆمپانیا، بەها، یاخود تایبەتمەندییەکانی مۆمێنتۆم.",
+      "توێژینەوەکان پشتڕاستی دەکەنەوە کە نادڵنیایی بازاڕ و ناهاوسەنگی جیاوازی (Variance asymmetry) دەبنە هۆی جیاوازی گەڕانەوە. وتارێک لە گۆڤاری Management Science دەریخست کە دابەشکردنی جیاوازی گەڕانەوەی گشتی بۆ بەشەکانی جیاوازی ئەرێنی و نەرێنی بازاڕ، پێشبینی گەڕانەوەی زیادەی پشکەکانی داهاتوو دەکات. سەرەڕای ئەمەش، توێژینەوەکان دەریانخست کە ئەو پۆرتفۆلیۆیانەی کە پەیوەندییان بە نادڵنیایی ئابوورییەوە هەیە، پاداشتی مەترسی ساڵانەی 8% هەڵدەگرن بەراورد بەو پۆرتفۆلیۆیانەی کە کەمترین پەیوەندییان هەیە.",
+      "دیانامیکی مەترسی کلک (Tail-risk) و سنوورداربوونی سەرماوەی دامەزراوەیی کاردەکەنە سەر نرخاندنی مەترسی ناهاوسەنگ. توێژینەوەکان دەریانخست کە پاداشتی مەترسی پشکەکان بە توندی پەیوەندییان بە لاربڕینی مەترسی کلکی نەرێنییەوە هەیە نەک تەنها توندوتیژی ڕووت. وێڕای ئەمەش، توێژینەوەکان ئاشکرایان کرد کە سنوورداربوونی دارایی ناوبژیکارانی بازاڕی دارایی هاوکاتە لەگەڵ نرخی کەمی داراییەکان و پاداشتی مەترسی بەرز، کە دەبێتە هۆی پێشبینیکردنی گەڕانەوەی داراییەکان."
+     ]
+    },
+    {
+     "h": "ڕێنمایی جێبەجێکردن: خەملاندنی بێتای نەرێنی و پاداشتی مەترسی نەرێنی",
+     "t": [
+      "بۆ پێوانی بێتای نەرێنی بە شێوەیەکی کرداری، پێویستە شیکەرەوە لە سەرەتادا گەڕانەوەی نرخەکانی ڕۆژانەی مێژوویی فیلتەر بکات بۆ دوو کۆمەڵەی لاوەکی جیاواز لەسەر بنەمای ئەنجامی پێوەرەکە. گەڕانەوەکان دابەش دەکرێن بۆ ئەو ڕۆژانەی کە گەڕانەوەی پێوەری گشتی بازاڕ لە ناوەندەکەی یان لە سفر تێدەپەڕێنێت، و ئەو ڕۆژانەی کە گەڕانەوەی پێوەرەکە نەرێنییە.",
+      "بێتای نەرێنی ئەژمار دەکرێت بە وەرگرتنی هاوگۆڕانی نموونەکە (Sample covariance) لە نێوان گەڕانەوەی داراییەکان و گەڕانەوەی بازاڕ لە ڕۆژە نەرێنییەکانی پێوەرەکەدا، دابەشکراو بەسەر جیاوازی نموونەی (Sample variance) گەڕانەوەی بازاڕ لەسەر هەمان ئەو ڕۆژە نەرێنییانە."
+     ]
+    },
+    {
+     "h": "نموونەی کرداری: پاراستنی (Hedging) پۆرتفۆلیۆیەکی پڕ لە تەکنەلۆجیا بە بەکارهێنانی داتاکانی ئەمڕۆی S&P 500 و VIX",
+     "t": [
+      "لە ١١ی دیسەمبەری ٢٠٢٦دا، پێوەری S&P 500 لە ئاستی 7066.17 خاڵدا داخرا لەکاتێکدا پێوەری VIX لە ئاستی 23.25 خاڵدا داخرا."
+     ]
+    },
+    {
+     "h": "هەڵە باوەکان: پشتبەستنی زۆر بە بێتای بێمەرج و مەترسییەکانی جێبەجێکردن",
+     "t": [
+      "هەڵەیەکی گەورە لە نرخاندنی مەترسیدا بریتییە لە سەلماندنی ئەوەی کە بێتای هێڵی بێمەرج بە جێگیری دەمێنێتەوە لە کاتی دابەزینی بازاڕی پشکەکاندا. بێتای ستاندارد ناوەندی ڕۆژانی قازانج و زیان پێکەوە وەردەگرێت، کە ئەمەش دابەزینە توندەکان دەشارێتەوە کاتێک توندوتیژی بەرزی بازاڕ دەبێتە هۆی جووڵەی بەکۆمەڵی سندوقەکانی دڵنیایی.",
+      "هەڵەیەکی تری دووبارەبۆوە ئەوەیە کە وابیربکرێتەوە داراییە دیجیتاڵی یان بەدیلە پارێزراونەکراوەکان (Unhedged) وەک پەناگەی ئارام کاردەکەن لە کاتی دابەزینی پشکەکاندا. توێژینەوە ئەزموونییەکان کە شیکارییان بۆ بازاڕە نێودەوڵەتییەکانی پشک کردووە لە کاتی بارودۆخی بازاڕی ورچدا، دەریانخستووە کە دراوە دیجیتاڵییە سەرەکییەکانی وەکو Bitcoin و Ethereum نەیاونتوانیوە وەک پەناگەی ئارام کاربکەن، بەڵکو لە умеستی دا مەترسی نەرێنیی گشتی پۆرتفۆلیۆیان زیادرکردووە.",
+      "ئاگاداری مەترسی: پێوەری توندوتیژی لە ئاستی 23.25 داخرا دوای زیادبوونی مانگانەی 24.33%. پشتبەستنی ڕووت بە مۆدێلە مێژووییە ستانداردەکانی مەترسی بەبێ لەبەرچاوگرتنی گۆڕانکارییەکانی توندوتیژی، دەکرێت مەترسی دیارینەکراو بێنێتە ئاراوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "فیلتەرکردنی داتای مێژوویی گەڕانەوەی ڕۆژانەی پشکەکان بۆ جیاکردنەوەی گەڕانەوەی پێوەرەکە بۆ کۆمەڵە لاوەکییەکانی گەڕانەوەی ئەرێنی و نەرێنی.",
+    "ئەژمارکردنی هاوگۆڕانی نەرێنی تەنها لە ڕۆژە نەرێنییەکانی پێوەری بازاڕدا بۆ دەرهێنانی بێتای نەرێنی ئەزموونی.",
+    "ئەژمارکردنی ڕێژەی ناهاوسەنگی نەرێنی بە دابەشکردنی بێتای نەرێنی بەسەر بێتای ستانداری بێمەرجی بازاڕدا.",
+    "بەشداربووانی بازاڕ چاودێری پێوەرەکانی توندوتیژیی پێوەرەکان دەکەن لەگەڵ بارودۆخی نەقدیینەی بازاڕدا."
+   ],
+   "mistakes": [
+    "پشتبەستن بە بێتای هێڵکاری ستانداری بێمەرج لە کاتی دابەزینەکانی بازاڕدا، کە بە شێوەیەکی سیستماتیکی مەترسی ڕاستەقینەی پۆرتفۆلیۆ کەم دەنرخێنێت."
+   ],
+   "terms": [
+    [
+     "مەترسی سیستماتیکی (Systematic Risk)",
+     "لاوازیی نەڕەخساو بۆ فرەجۆرکردنی داراییەک بەرامبەر ئەنجامەکانی گشتی بازاڕ و ڕووداوە ئابوورییە گەورەکان."
+    ],
+    [
+     "مەترسی نەرێنی (Downside Risk)",
+     "مەترسی دارایی دابەزینی گەڕانەوەی ڕاستەقینەی وەبەرهێنان بۆ ژێر گەڕانەوە چاوەڕوانکراوەکان."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7066.17 on 2026-12-11; change over 1 day: 0.28%; change over 1 week: -3.16%; change over 1 month: -7.26%; change over 1 year: 2.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T03:27:35+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 26312.85 on 2026-12-11; change over 1 day: 1.28%; change over 1 week: -2.17%; change over 1 month: -7.27%; change over 1 year: 2.08%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T03:27:35+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Warsh killed the Fed put. Here's how that changes our approach to stocks",
+   "url": "https://www.cnbc.com/investingclub/2026/12/13/cramer-warsh-killed-the-fed-put-how-that-changes-our-approach-to-stocks.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-13T17:35: Warsh killed the Fed put. Here's how that changes our approach to stocks. The article's own text: There may be pain ahead, but there are too many reasons to stay the course.",
+   "checked": {
+    "at": "2026-12-14T03:27:36+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Markets fear tighter Fed policy will choke economic growth. These gauges show it’s already happening.",
+   "url": "https://www.marketwatch.com/story/markets-fear-tighter-fed-policy-will-choke-economic-growth-these-gauges-show-its-already-happening-d8c20cd4?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by MarketWatch on 2026-12-13T14:00: Markets fear tighter Fed policy will choke economic growth. These gauges show it’s already happening.",
+   "checked": {
+    "at": "2026-12-14T03:27:36+00:00",
+    "status": 401
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Hedge funds gave an early hint about the rapid repricing of risk in the 2026 stock market",
+   "url": "https://www.cnbc.com/2026/12/13/hedge-funds-stock-market-selling.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-13T13:37: Hedge funds gave an early hint about the rapid repricing of risk in the 2026 stock market. The article's own text: Heavy days of stock selling and high market volatility have led some investing experts to take a closer look at mass hedge fund moves as a swing factor.",
+   "checked": {
+    "at": "2026-12-14T03:27:37+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "What made the Fed change its tune on inflation — and start talking tough about raising rates",
+   "url": "https://www.marketwatch.com/story/what-made-the-fed-change-its-tune-on-inflation-and-start-talking-tough-about-raising-rates-7e07870b?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-11",
+   "excerpt": "Headline published by MarketWatch on 2026-12-11T18:01: What made the Fed change its tune on inflation — and start talking tough about raising rates",
+   "checked": {
+    "at": "2026-12-14T03:27:37+00:00",
+    "status": 401
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 127.53 on 2026-12-11; change over 1 day: 1.56%; change over 1 week: -8.13%; change over 1 month: -26.59%; change over 1 year: -30.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T03:27:35+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "data",
+   "title": "Meta — Meta · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/META/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Meta (USD), source Meta · Yahoo Finance: daily close 687.34 on 2026-12-11; change over 1 day: 5.85%; change over 1 week: 9.85%; change over 1 month: 9.32%; change over 1 year: 5.72%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T03:27:36+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-11",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 23.25 on 2026-12-11; change over 1 day: -11.36%; change over 1 week: 7.29%; change over 1 month: 24.33%; change over 1 year: 40.91%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T03:27:36+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "Fears of an AI bubble have waned, but not gone away, as 2027 nears",
+   "url": "https://www.aljazeera.com/economy/2026/12/14/fears-of-an-ai-bubble-have-waned-but-not-gone-away-as-2027-nears?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-14T00:05: Fears of an AI bubble have waned, but not gone away, as 2027 nears. The article's own text: US stocks are substantially less expensive than at the start of 2026, but still pricey by historical standards. x whatsapp-stroke copylink google Add Al Jazeera on Google info A screen displays the testimony of Jensen Huang, CEO of NVIDIA, on the floor at the New York Stock Exchange, on December 3, 2026 [Seth Wenig/AP Photo] By John Power Published On 14 Dec 2026 14 Dec 2026 As 2025 drew to a close, the question of whether artificial intelligence (AI) was a bubble preoccupied Wall Street forecasts at institutions from JP Morgan to Deutsche Bank. Twelve months on, with 2026 nearing its end, fears that AI is a bubble waiting to burst may have eased, but they have not gone away. After a tech-driven sell-off in October and November erased most of the year’s gains on Wall Street, US stocks are substantially less expensive than they were at the start of 2026. Whether AI companies’ eye-watering valuations are justified will depend on the frontier technology proving capable of generating bumper profits in the future, an assumption baked into the multi-trillion-dollar investment frenzy underpinning the sector. “The key thing to watch over the next year or two is whether AI will actually begin yielding returns,” Clement Bohr, a macroeconomist at UCLA Anderson School of Management in Los Angeles, told Al Jazeera. “That is, will we begin seeing higher productivity across the economy from…",
+   "checked": {
+    "at": "2026-12-14T03:27:36+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "news",
+   "title": "AI financing fears and a hawkish Fed hammer stocks. Here's what we're buying and selling",
+   "url": "https://www.cnbc.com/investingclub/2026/12/12/ai-financing-fears-and-a-hawkish-fed-hammer-stocks-heres-what-were-buying-and-selling.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-12",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-12T15:33: AI financing fears and a hawkish Fed hammer stocks. Here's what we're buying and selling. The article's own text: We trimmed a number of trim positions and selectively bought the dip in other names.",
+   "checked": {
+    "at": "2026-12-14T03:27:37+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Beta (finance)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Beta_(finance)",
+   "date": "2026-10-26",
+   "excerpt": "In finance, the beta is a statistic that measures the expected increase or decrease of an individual stock price in proportion to movements of the stock market as a whole. Beta can be used to indicate the contribution of an individual asset to the market risk of a portfolio when it is added in small quantity. It refers to an asset's non-diversifiable risk, systematic risk, or market risk. Beta is not a measure of idiosyncratic risk.",
+   "checked": {
+    "at": "2026-12-14T03:27:38+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "ref",
+   "title": "Systematic risk",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Systematic_risk",
+   "date": "2026-12-07",
+   "excerpt": "In finance and economics, systematic risk is vulnerability to events which affect aggregate outcomes such as broad market returns, total economy-wide resource holdings, or aggregate income. In many contexts, events like earthquakes, epidemics and major weather catastrophes pose aggregate risks that affect not only the distribution but also the total amount of resources. That is why it is also known as contingent risk, unplanned risk or risk events. If every possible outcome of a stochastic economic process is characterized by the same aggregate result, the process then has no aggregate risk.",
+   "checked": {
+    "at": "2026-12-14T03:27:38+00:00",
+    "status": 200
+   },
+   "n": 13
+  },
+  {
+   "kind": "ref",
+   "title": "Downside risk",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Downside_risk",
+   "date": "2026-09-08",
+   "excerpt": "Downside risk is the financial risk associated with losses. That is, it is the risk of the actual return being below the expected return, or the uncertainty about the magnitude of that difference.",
+   "checked": {
+    "at": "2026-12-14T03:27:37+00:00",
+    "status": 200
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Downside Risk",
+   "url": "https://doi.org/10.1093/rfs/hhj035",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Andrew Ang",
+    "Joseph S. Chen",
+    "Yuhang Xing"
+   ],
+   "date": "2006",
+   "cited_by": 1327,
+   "excerpt": "Economists have long recognized that investors care differently about downside losses versus upside gains. Agents who place greater weight on downside risk demand additional compensation for holding stocks with high sensitivities to downside market movements. We show that the cross section of stock returns reflects a downside risk premium of approximately 6% per annum. Stocks that covary strongly with the market during market declines have high average returns. The reward for beasring downside risk is not simply compensation for regular market beta, nor is it explained by coskewness or liquidity risk, or by size, value, and momentum characteristics. (JEL C12, C15, C32, G12)",
+   "checked": {
+    "at": "2026-12-14T03:27:38+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Risk, Uncertainty, and Expected Returns",
+   "url": "https://doi.org/10.1017/s0022109016000417",
+   "publisher": "Journal of Financial and Quantitative Analysis",
+   "authors": [
+    "Turan G. Bali",
+    "Hao Zhou"
+   ],
+   "date": "2016",
+   "cited_by": 199,
+   "excerpt": "A conditional asset pricing model with risk and uncertainty implies that the time-varying exposures of equity portfolios to the market and uncertainty factors carry positive risk premia. The empirical results from the size, book-to-market, momentum, and industry portfolios indicate that the conditional covariances of equity portfolios with market and uncertainty predict the time-series and cross-sectional variation in stock returns. We find that equity portfolios that are highly correlated with economic uncertainty proxied by the variance risk premium (VRP) carry a significant annualized 8% premium relative to portfolios that are minimally correlated with VRP.",
+   "checked": {
+    "at": "2026-12-14T03:27:38+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "Good and Bad Variance Premia and Expected Returns",
+   "url": "https://doi.org/10.1287/mnsc.2017.2890",
+   "publisher": "Management Science",
+   "authors": [
+    "Mete Kılıç",
+    "Ivan Shaliastovich"
+   ],
+   "date": "2018",
+   "cited_by": 151,
+   "excerpt": "We measure “good” and “bad” variance premia that capture risk compensations for the realized variation in positive and negative market returns, respectively. The two variance premium components jointly predict excess returns over the next one and two years with statistically significant positive (negative) coefficients on the good (bad) component. The R2s reach about 10% for aggregate equity and portfolio returns and 20% for corporate bond returns. To explain the new empirical evidence, we develop a model that highlights the differential impact of upside and downside risk on equity and variance risk premia. The online appendix is available at https://doi.org/10.1287/mnsc.2017.2890 . This paper was accepted by Neng Wang, finance.",
+   "checked": {
+    "at": "2026-12-14T03:27:38+00:00",
+    "status": 302
+   },
+   "n": 17
+  },
+  {
+   "kind": "paper",
+   "title": "Do Intermediaries Matter for Aggregate Asset Prices?",
+   "url": "https://doi.org/10.1111/jofi.13086",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Valentin Haddad",
+    "Tyler Muir"
+   ],
+   "date": "2021",
+   "cited_by": 165,
+   "excerpt": "Poor financial health of intermediaries coincides with low asset prices and high risk premiums. Is this because intermediaries matter for asset prices, or because their health correlates with economy‐wide risk aversion? In the first case, return predictability should be more pronounced for asset classes in which households are less active. We provide evidence supporting this prediction, suggesting that a quantitatively sizable fraction of risk premium variation in several large asset classes such as credit or mortgage‐backed securities (MBS) is due to intermediaries. Movements in economy‐wide risk aversion create the opposite pattern, and we find this channel also matters.",
+   "checked": {
+    "at": "2026-12-14T03:27:38+00:00",
+    "status": 302
+   },
+   "n": 18
+  },
+  {
+   "kind": "paper",
+   "title": "Risk premia: asymmetric tail risks and excess returns",
+   "url": "https://doi.org/10.1080/14697688.2016.1183035",
+   "publisher": "Quantitative Finance",
+   "authors": [
+    "Yves Lempérière",
+    "Cyril Deremble",
+    "Trung-Tu Nguyen"
+   ],
+   "date": "2016",
+   "cited_by": 101,
+   "excerpt": "We present extensive evidence that \"Risk Premium\" is strongly correlated with tail-risk skewness, but very little with volatility. We introduce a new, intuitive definition of skewness, and elicit a linear relationship between the Sharpe ratio of various risk premium strategies (Equity, Fama-French, FX Carry, short vol, bonds, credit) and their negative skewness. We find a clear exception to this rule: Trend Following (and perhaps the Fama-French \"High minus Low\"), that has positive skewness and positive excess return, suggesting that some strategies are not risk premia, but genuine market anomalies. Based on our results, we propose an objective criterion to assess the quality of a risk premium portfolio.",
+   "checked": {
+    "at": "2026-12-14T03:27:38+00:00",
+    "status": 302
+   },
+   "n": 19
+  },
+  {
+   "kind": "paper",
+   "title": "Are cryptocurrencies a safe haven for equity markets? An international perspective from the COVID-19 pandemic",
+   "url": "https://doi.org/10.1016/j.ribaf.2020.101248",
+   "publisher": "Research in International Business and Finance",
+   "authors": [
+    "Thomas Conlon",
+    "Shaen Corbet",
+    "Richard J. McGee"
+   ],
+   "date": "2020",
+   "cited_by": 712,
+   "excerpt": "The COVID-19 pandemic provided the first widespread bear market conditions since the inception of cryptocurrencies. We test the widely mooted safe haven properties of Bitcoin, Ethereum and Tether from the perspective of international equity index investors. Bitcoin and Ethereum are not a safe haven for the majority of international equity markets examined, with their inclusion adding to portfolio downside risk. Only investors in the Chinese CSI 300 index realized modest downside risk benefits (contingent on very limited allocations to Bitcoin or Ethereum). As Tether successfully maintained its peg to the US dollar during the COVID-19 turmoil, it acted as a safe haven investment for all of the international indices examined. We caveat the latter findings with a warning that Tether's dollar peg has not always been maintained, with evidence of impaired downside risk hedging properties earlier in our sample.",
+   "checked": {
+    "at": "2026-12-14T03:27:38+00:00",
+    "status": 302
+   },
+   "n": 20
+  }
+ ],
+ "words": 708,
+ "read_min": 3,
+ "check": {
+  "supported": 12,
+  "partial": 15,
+  "unsupported": 3,
+  "unchecked": 0,
+  "numbers": 7
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
