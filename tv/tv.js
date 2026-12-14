@@ -511,9 +511,20 @@
       '<div class="lst">' + N.map(function (n, i) { return '<div class="gl" style="animation-delay:' + (1 + i * .25) + 's"><span class="tag">' + esc(CATN[n.category] || 'خبر') + '</span><span>' + esc(n.tfa || n.title) + ' <small>· ' + esc(n.source || '') + ' • ' + ago(Date.parse(n.date) / 1000) + '</small></span></div>'; }).join('') + '</div></div>';
   }
   /* the last 24 hours of news by subject (Omid, Dec 14): institutions, law & government, on-chain, security, macro, markets */
+  var KW = (function (o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = new RegExp('\\b(?:' + o[k] + ')\\b', 'i'); }); return r; })({
+    etf_institutional: 'etfs?|funds?|institution\\w*|blackrock|fidelity|treasur\\w*|strategy|saylor|banks?|inflows?|outflows?|grayscale|msci|asset managers?',
+    regulation: 'sec|cftc|laws?|bills?|regulat\\w*|courts?|congress|senate|government|bans?|banned|tax|taxes|taxation|policy|lawmakers?|sanctions?|legal\\w*|licen[cs]\\w*|clarity act|genius act|eu|mica|esma|fca|supervisors?|regulators?',
+    onchain: 'on-?chain|whales?|miners?|mining|hash\\w*|wallets?|address\\w*|reserves?|supply|holders?|staking|stakers?|validators?|mempool|fees|dormant',
+    security: 'hack\\w*|exploit\\w*|breach\\w*|scam\\w*|phish\\w*|stolen|steal\\w*|attack\\w*|vulnerab\\w*|drain\\w*|ransom\\w*|fraud\\w*|seiz\\w*|malware|leak\\w*',
+    w_macro: 'inflation|fed|federal reserve|rates?|gdp|jobs?|employment|unemployment|econom\\w*|tariffs?|central banks?|ecb|yields?|dollar|cpi|pce|recession|treasur\\w*|bonds?',
+    w_rates: 'inflation|fed|federal reserve|rates?|yields?|cpi|pce|bonds?|treasur\\w*|central banks?|ecb',
+    w_stocks: 'stocks?|shares?|earnings|nasdaq|s&p|dow|index|trading', w_commod: 'gold|silver|oil|crude|commodit\\w*|copper|gas'
+  });
   function digest() {
     var since = Date.now() - 864e5, G2 = {};
-    news().filter(function (x) { return Date.parse(x.date) >= since; }).forEach(function (x) { var c = CATN[x.category] || 'کریپتو'; (G2[c] = G2[c] || []).push(x); });
+    /* the feeds' own categories are rough: a headline counts under a subject only when it is about it (same words as the
+       YouTube digest on the stream server) */
+    news().filter(function (x) { return Date.parse(x.date) >= since && (!KW[x.category] || KW[x.category].test(x.title || '')); }).forEach(function (x) { var c = CATN[x.category] || 'کریپتو'; (G2[c] = G2[c] || []).push(x); });
     return G2;
   }
   function cardDigest(cats) {
