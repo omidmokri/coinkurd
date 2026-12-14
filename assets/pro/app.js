@@ -3872,12 +3872,12 @@
         '<button type="button" class="pm-tb pm-odtb" id="pm-odm" title="' + esc(T('odTitle')) + '">' + ic('layers') + '<span>' + esc(T('odBtn')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-tpl" title="' + esc(T('templates')) + '">' + ic('tpl') + '<span class="pm-hide-s">' + esc(T('templates')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-rep">' + ic('replay') + '<span>' + esc(T('replay')) + '</span></button>' +
-        '<button type="button" class="pm-tb" id="pm-code" title="' + esc(T('scriptEd')) + '">' + ic('code') + '<span class="pm-hide-s">' + esc(T('scriptShort')) + '</span></button>' +
-        '<button type="button" class="pm-tb" id="pm-scr" title="' + esc(T('screenerBtn')) + '">' + ic('scan') + '<span class="pm-hide-s">' + esc(T('screenerBtn')) + '</span></button>' +
-        '<button type="button" class="pm-tb" id="pm-pf" title="' + esc(T('pfTitle')) + '">' + ic('wallet') + '<span class="pm-hide-s">' + esc(T('pfShort')) + '</span></button>' +
+        '<button type="button" class="pm-tb pm-tbx" id="pm-code" title="' + esc(T('scriptEd')) + '">' + ic('code') + '<span class="pm-hide-s">' + esc(T('scriptShort')) + '</span></button>' +
+        '<button type="button" class="pm-tb pm-tbx" id="pm-scr" title="' + esc(T('screenerBtn')) + '">' + ic('scan') + '<span class="pm-hide-s">' + esc(T('screenerBtn')) + '</span></button>' +
+        '<button type="button" class="pm-tb pm-tbx" id="pm-pf" title="' + esc(T('pfTitle')) + '">' + ic('wallet') + '<span class="pm-hide-s">' + esc(T('pfShort')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-xt" title="' + esc(T('xt_title')) + '" aria-haspopup="menu">' + ic('plus') + '<span class="pm-hide-s">' + esc(T('xt_btn')) + '</span></button>' +
-        '<button type="button" class="pm-tb" id="pm-bt" title="' + esc(T('tester')) + '">' + ic('bt') + '<span class="pm-hide-s">' + esc(T('testerShort')) + '</span></button>' +
-        '<button type="button" class="pm-tb" id="pm-alert">' + ic('bell') + '<span>' + esc(T('alert')) + '</span></button>' +
+        '<button type="button" class="pm-tb pm-tbx" id="pm-bt" title="' + esc(T('tester')) + '">' + ic('bt') + '<span class="pm-hide-s">' + esc(T('testerShort')) + '</span></button>' +
+        '<button type="button" class="pm-tb pm-tbx" id="pm-alert">' + ic('bell') + '<span>' + esc(T('alert')) + '</span></button>' +
         '<button type="button" class="pm-ib" id="pm-lay" title="' + esc(T('layout')) + '">' + ic('grid') + '</button>' +
         '<button type="button" class="pm-ib" id="pm-undo" title="' + esc(T('undo')) + '">' + ic('undo') + '</button>' +
         '<button type="button" class="pm-ib" id="pm-redo" title="' + esc(T('redo')) + '">' + ic('redo') + '</button>' +
@@ -3913,6 +3913,26 @@
       })).concat([{ sep: 1 }, { html: (function () { var p = h('<p class="pm-mnote"></p>'); p.textContent = T('exNote'); return p; })() }]));
     };
     $('#pm-code').onclick = function () { scriptEditor(null); };
+    /* owner 2026-12-14: when the top bar does not fit, an arrow at each end that still hides buttons says there is more, and moves it */
+    (function () {
+      var top = $('.pm-top', root); if (!top) return;
+      if (getComputedStyle(root).position === 'static') root.style.position = 'relative';
+      var mk = function (side) { var b = h('<button type="button" class="pm-tarr pm-tarr' + side + '" tabindex="-1" aria-hidden="true" hidden>' + ic('chev') + '</button>'); root.appendChild(b); return b; };
+      var L = mk('l'), R = mk('r');
+      function upd() {
+        var max = top.scrollWidth - top.clientWidth, x = top.scrollLeft, rtl = getComputedStyle(top).direction === 'rtl';
+        var r = top.getBoundingClientRect(), pr = root.getBoundingClientRect();
+        [L, R].forEach(function (b) { b.style.top = (r.top - pr.top + root.clientTop) + 'px'; b.style.height = r.height + 'px'; });
+        L.style.left = (r.left - pr.left - root.clientLeft) + 'px'; R.style.left = (r.right - pr.left - root.clientLeft - 26) + 'px';
+        var leftEnd = rtl ? -x >= max - 2 : x <= 2, rightEnd = rtl ? x >= -2 : x >= max - 2;
+        L.hidden = max <= 2 || leftEnd; R.hidden = max <= 2 || rightEnd;
+      }
+      L.onclick = function () { top.scrollBy({ left: -top.clientWidth * 0.6, behavior: 'smooth' }); };
+      R.onclick = function () { top.scrollBy({ left: top.clientWidth * 0.6, behavior: 'smooth' }); };
+      top.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
+      try { new ResizeObserver(upd).observe(top); } catch (e) { }
+      setTimeout(upd, 300); setTimeout(upd, 1500);
+    })();
     $('#pm-pf').onclick = function () { if (P.portfolio) P.portfolio(); };
     $('#pm-odm').onclick = function () { if (P.odmDialog) P.odmDialog(); };
     $('#pm-xt').onclick = function () { if (P.xtMenu) P.xtMenu(this); };

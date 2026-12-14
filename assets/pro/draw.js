@@ -779,6 +779,21 @@
     }
     return { t: Math.round(l2t(bars, lg, sec)), p: p };
   };
+  /* Shift held while placing or dragging a point, as in TradingView: the segment from the point before it is kept
+     level, upright or at 45 degrees on screen (a level line keeps that point's exact price, an upright one its exact time) */
+  Drawer.prototype.shift = function (e, q, A) {
+    if (!e || !e.shiftKey || !A || A.p == null) return null;
+    var a = this.toPx(A); if (!a || a.x == null || a.y == null) return null;
+    var dx = q.x - a.x, dy = q.y - a.y; if (!dx && !dy) return null;
+    var oct = ((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8, pt;
+    if (oct === 0 || oct === 4) { pt = this.toData(q.x, a.y); if (pt) pt.p = A.p; return pt; }
+    if (oct === 2 || oct === 6) { pt = this.toData(a.x, q.y); if (pt) pt.t = A.t; return pt; }
+    var ang = oct * Math.PI / 4, c = Math.cos(ang), sn = Math.sin(ang), L = dx * c + dy * sn;
+    pt = this.toData(a.x + L * c, a.y + L * sn, true); if (!pt) return null;
+    var px = this.toPx(pt), m = sn / c;
+    if (px && px.x != null) { var pp = this.o.series.coordinateToPrice(a.y + (px.x - a.x) * m); if (pp != null) pt.p = pp; }
+    return pt;
+  };
   Drawer.prototype.toPx = function (pt) {
     var o = this.o, lg = t2l(o.bars(), pt.t, o.sec()); if (lg == null) return null;
     /* the chart answers only whole bars (a half bar came back as 0, which threw every pitchfork's median and any
@@ -1071,6 +1086,7 @@
     if (!this.inPane(q)) return;
     if (this.tool) {
       var pt = this.toData(q.x, q.y); if (!pt) return;
+      var spt = this.cur && this.cur.pts.length >= 2 ? this.shift(e, q, this.cur.pts[this.cur.pts.length - 2]) : null; if (spt) pt = spt;
       this._eat = true; stop(e); this.lockChart(true);
       var k = this.tool, need = TOOLS[k].n;
       if (need === -1) { this.cur = { id: uid(), k: k, pts: [pt], s: this.style(k) }; this._brush = true; this.req(); return; }
@@ -1118,7 +1134,7 @@
     if (this.cur && this.tool) {
       stop(e);
       if (this._brush) { var bp = this.toData(q.x, q.y, false); if (bp) { var lp = this.cur.pts[this.cur.pts.length - 1], lpx = this.toPx(lp); if (!lpx || Math.hypot(lpx.x - q.x, lpx.y - q.y) > 3) this.cur.pts.push(bp); } this.req(); return; }
-      var pt = this.toData(q.x, q.y); if (pt) { this.cur.pts[this.cur.pts.length - 1] = pt; this.req(); }
+      var pt = (this.cur.pts.length >= 2 && this.shift(e, q, this.cur.pts[this.cur.pts.length - 2])) || this.toData(q.x, q.y); if (pt) { this.cur.pts[this.cur.pts.length - 1] = pt; this.req(); }
       return;
     }
     if (this.drag) {
@@ -1138,7 +1154,7 @@
       else if (D.part === 'sl') { d.pts[2].p = now.p; }
       else if (D.part === 'end') { var te = this.toData(q.x, q.y); if (te && te.t > d.pts[0].t) { d.pts[1].t = te.t; d.pts[2].t = te.t; } }
       else {
-        var np = this.toData(q.x, q.y); if (!np) return;
+        var np = (d.pts.length === 2 && (D.part === 0 || D.part === 1) && this.shift(e, q, d.pts[1 - D.part])) || this.toData(q.x, q.y); if (!np) return;
         /* a position's entry moves on its own: its target and its stop stay where they are (drag the box itself to move all three) */
         if (d.k === 'long' || d.k === 'short') d.pts[0] = { t: Math.min(np.t, D.orig[1].t - sec), p: np.p };
         else d.pts[D.part] = np;
@@ -1155,7 +1171,7 @@
     var q = this.local(e);
     if (this._brush && this.cur) { this._brush = false; this._eat = false; this.lockChart(false); if (this.cur.pts.length > 1) this.finish(); else { this.cur = null; this.req(); } return; }
     if (this.cur && this._downAt && this.cur.pts.length === 2 && TOOLS[this.cur.k].n > 0 && Math.hypot(q.x - this._downAt.x, q.y - this._downAt.y) > 6) {
-      var pt = this.toData(q.x, q.y); this._downAt = null;
+      var pt = this.shift(e, q, this.cur.pts[0]) || this.toData(q.x, q.y); this._downAt = null;
       if (pt) { this.cur.pts[1] = pt; if (TOOLS[this.cur.k].n === 2) { this._eat = false; this.lockChart(false); return this.finish(); } this.cur.pts.push({ t: pt.t, p: pt.p }); }
     }
     this._downAt = null;

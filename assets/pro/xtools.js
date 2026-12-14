@@ -417,7 +417,11 @@
   P.xtools = { deriv: door(deriv), heat: door(heat), ratio: door(ratioDialog), season: door(season) };
   P.xtMenu = function (anchor) {
     if (!boot()) return;
-    A.menu(anchor, [{ label: T('xt_deriv'), icon: 'vrp', act: deriv }, { label: T('xt_heat'), icon: 'grid', act: heat }, { label: T('xt_ratio'), icon: 'scale', act: ratioDialog }, { label: T('xt_season'), icon: 'cal', act: season },
+    /* owner 2026-12-14: backtest, portfolio and screener moved here from the top bar; the script editor and alerts too */
+    var press = function (id) { return function () { var b = d.getElementById(id); if (b) setTimeout(function () { b.click(); }, 0); }; };
+    A.menu(anchor, [{ label: T('testerShort'), icon: 'bt', act: press('pm-bt') }, { label: T('pfShort'), icon: 'wallet', act: press('pm-pf') }, { label: T('screenerBtn'), icon: 'scan', act: press('pm-scr') },
+      { label: T('scriptShort'), icon: 'code', act: press('pm-code') }, { label: T('alert'), icon: 'bell', act: press('pm-alert') }, { sep: 1 },
+      { label: T('xt_deriv'), icon: 'vrp', act: deriv }, { label: T('xt_heat'), icon: 'grid', act: heat }, { label: T('xt_ratio'), icon: 'scale', act: ratioDialog }, { label: T('xt_season'), icon: 'cal', act: season },
       /* owner 2026-12-13: the timeframe matrix and the risk centre live in Tools */
       { sep: 1 }, { label: T('mtfTitle'), icon: 'grid', act: function () { if (P.mtf) P.mtf(); } }, { label: T('rcTitle'), icon: 'scale', act: function () { if (P.riskCentre) P.riskCentre(); } }]);
   };
