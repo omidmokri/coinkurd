@@ -136,9 +136,11 @@ def call(parts, max_tokens=16384, tries=3):
 def transcribe(vid, dur):
     url = f"https://www.youtube.com/watch?v={vid}"
     lines, lang = [], None
-    start = 0
-    while start < dur:
-        end = min(dur, start + CHUNK)
+    # clips to do, in order; a clip whose answer covers far too little of its time is split in two and done again,
+    # because the model sometimes stops writing partway through a clip
+    todo = [(s0, min(dur, s0 + CHUNK), 0) for s0 in range(0, dur, CHUNK)]
+    while todo:
+        start, end, depth = todo.pop(0)
         prompt = (f"Transcribe everything spoken in this clip of the video, from {start} s to {end} s of the whole "
                   "video, word for word in the language spoken (do not translate). Split it into subtitle lines of "
                   "at most about 12 words or 7 seconds each, ending at natural pauses. Give each line's start and end "
@@ -158,6 +160,7 @@ def transcribe(vid, dur):
             shift = start
         else:
             shift = 0
+        clip = []
         for x in got:
             s, e = secs(x.get("s", 0)) + shift, secs(x.get("e", 0)) + shift
             t = re.sub(r"\s+", " ", str(x.get("t", ""))).strip()
@@ -165,9 +168,18 @@ def transcribe(vid, dur):
                 continue
             s = min(max(s, start), end)
             e = min(max(e, s + 0.8), end + 1)
-            lines.append({"s": s, "e": e, "t": t})
+            clip.append({"s": s, "e": e, "t": t})
         print(f"  {vid} {start}-{end}s: {len(got)} lines ({lang})")
-        start = end
+        span = end - start
+        covered = sum(x["e"] - x["s"] for x in clip)
+        last = max((x["e"] for x in clip), default=start)
+        thin = span >= 60 and (covered < 0.4 * span or last < end - 0.35 * span)
+        if thin and depth < 2 and (clip or depth == 0):
+            mid = start + span // 2
+            print(f"  {vid} {start}-{end}s covers only {covered:.0f}s, splitting it")
+            todo[:0] = [(start, mid, depth + 1), (mid, end, depth + 1)]
+            continue
+        lines += clip
     lines.sort(key=lambda x: x["s"])
     for a, b in zip(lines, lines[1:]):          # no overlap: a line ends where the next begins
         if a["e"] > b["s"]:
