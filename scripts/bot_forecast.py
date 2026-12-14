@@ -40,6 +40,9 @@ RAW = "https://raw.githubusercontent.com/" + os.environ.get("GITHUB_REPOSITORY",
 # subjects the channel does not write a "will it happen" article about
 SKIP = re.compile(r"\b(die|dies|death|dead|assassinat\w*|killed|murder|suicide|pregnan\w*|arrest\w*|sex\w*|"
                   r"porn\w*|rape|shooting|nuclear (?:weapon|strike|detonation)|tweets?|posts? on x)\b", re.I)
+# small token launches and the like interest few readers; the article is for a broad audience
+NICHE = re.compile(r"\b(fdv|airdrop|token launch|launch a token|pre-?market|tge|points program|mindshare|"
+                   r"kaito|pump\.fun|memecoin|holders|followers|subscribers|mentions?|say \"|said)\b", re.I)
 SPORT = re.compile(r"\b(vs\.?|beat|win on|match|game \d|fight|ufc|nfl|nba|nhl|mlb|epl|premier league)\b", re.I)
 STOP = set("the a an of to in on for and with is are as at by from will be before after than more less by end "
            "2026 2027 2028 does do any who what which or not its it this that his her their".split())
@@ -101,7 +104,9 @@ def polymarket(now):
                 vol = float(m.get("volumeNum") or m.get("volume") or 0)
                 if not (MIN_P <= p <= MAX_P) or vol < MIN_VOLUME:
                     continue
-                out.append({
+                if NICHE.search((m.get("question") or "") + " " + (ev.get("title") or "")):
+                    continue
+                out.append({"evol": float(ev.get("volume") or 0), "comments": int(ev.get("commentCount") or 0),
                     "src": "پالی‌مارکت", "id": "pm:" + str(m.get("id")), "event": "pm:" + str(ev.get("id")),
                     "q": m.get("question") or ev.get("title") or "", "event_title": ev.get("title") or "",
                     "rules": (m.get("description") or ev.get("description") or "")[:1800],
@@ -197,8 +202,8 @@ def pick(st, cands):
     newf = [c for c in fresh if c["field"] not in recent_fields]
     pool = newf or fresh
     # big markets first; a probability far from a coin toss is a clearer forecast
-    pool.sort(key=lambda c: c["vol"] * (0.6 + abs(c["p"] - 0.5)), reverse=True)
-    return pool[:4]
+    pool.sort(key=lambda c: (c.get("evol") or c["vol"]) * (0.6 + abs(c["p"] - 0.5)), reverse=True)
+    return pool[:8]
 
 
 # ------------------------------------------------------------------ 3. facts
@@ -251,10 +256,10 @@ def facts(c, now):
     if c.get("month") not in (None, ""):
         lines.append(f"تغییر احتمال در ماه گذشته: {pts(c['month'])} واحد درصد")
     lines.append("قانون داوری بازار (انگلیسی): " + re.sub(r"\s+", " ", c["rules"]).strip())
-    hl = news(c["event_title"] or c["q"])
+    hl = news(c["event_title"] or c["q"], 8)
     if hl:
         lines.append("تیترهای خبری اخیر (انگلیسی):\n" + "\n".join(hl))
-    return "\n".join(x for x in lines if x), pct
+    return "\n".join(x for x in lines if x), pct, len(hl)
 
 
 # ------------------------------------------------------------------ 4. the article
@@ -291,6 +296,7 @@ WRITE = """نقش تو سردبیر ارشد و تحلیلگر آینده‌پژ
 
 قانون‌های قطعی:
 - کل متن بین ۲۷۰۰ و ۳۰۰۰ کاراکتر باشد (حدود ۲۸۵۰)
+- هر دلیل و ادعا باید از قانون بازار یا یکی از تیترهای خبری بیاید؛ جمله‌های کلی و پرکننده و ادعای بی‌پشتوانه ننویس
 - عدد احتمال را دقیقاً همان عدد داده بنویس؛ هیچ عدد، تاریخ، نام یا رویدادی از خودت نساز؛ فقط از داده‌ها
 - زمان رویداد را با همان تاریخ داوری بازار بگو (ماه و سال میلادی)، نه با عبارت مبهم «سال آینده»
 - نام هیچ رسانه یا خبرگزاری را ننویس؛ فقط نام بازار پیش‌بینی در بخش «احتمال امروز» می‌آید
@@ -368,7 +374,9 @@ def tidy(t):
 
 
 def write(c, now, tries=3):
-    data, pct = facts(c, now)
+    data, pct, nh = facts(c, now)
+    if nh < 3:                                      # too little reported about it to write facts, not filler
+        return None, [f"only {nh} news items"]
     base = WRITE + f"\n\nامروز {now:%Y-%m-%d} است و «سال آینده» یعنی ۱۲ ماه پیش رو.\n\nداده‌ها:\n" + data
     prompt, post, pr = base, "", []
     for _ in range(tries):
@@ -424,12 +432,17 @@ def run(st, send_fn, chat, dry=False, push_files=None, worktree="", now=None):
     if len(cands) < 20:
         cands += kalshi(now)
     log.info("candidates above 50%%: %d", len(cands))
-    for c in pick(st, cands):
+    chosen = pick(st, cands)
+    if dry:
+        for c in chosen:
+            log.info("pool: %.0f%% ev$%.0fk [%s] %s", c["p"] * 100, (c.get("evol") or c["vol"]) / 1e3, c["field"], c["q"][:90])
+    for c in chosen:
         log.info("trying %s %.0f%% [%s] %s", c["id"], c["p"] * 100, c["field"], c["q"][:90])
         post, pr = write(c, now)
         if not post:
             log.info("dropped: %s", pr[:3])
-            st.setdefault("markets", []).append(c["id"])   # not tried again tomorrow
+            if not dry:
+                st.setdefault("markets", []).append(c["id"])   # not tried again tomorrow
             continue
         if dry:
             return post, None, c
