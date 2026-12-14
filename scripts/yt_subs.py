@@ -1,0 +1,257 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Subtitles for the Coin_Kurd YouTube channel, made by Gemini from the free key pool (scripts/ai.py).
+
+For each video in data/yt-subs/queue.json that has no subtitles yet:
+  1. Gemini watches the public video straight from its YouTube address, a few minutes at a time (each clip asked
+     for on its own keeps the timing close; one long request drifts), and writes what is said, with times, in the
+     language spoken.
+  2. The lines are translated, keeping the same timing, into the other two of Persian, Sorani Kurdish and English.
+  3. Three .srt files are written to data/yt-subs/<video id>/{fa,ckb,en}.srt and a note in data/yt-subs/done.json.
+
+The owner's names and terms are fixed in every prompt: ODM is always written in Latin letters, and his name is
+«مهندس امید دباغچی مکری» / «ئەندازیار ئومێد دەباغچی مکری» / "Omid Dabbaghchi Mokri".
+
+  python scripts/yt_subs.py                # every queued video not done yet, as far as the day's quota goes
+  python scripts/yt_subs.py --ids ID,ID     # only these
+  python scripts/yt_subs.py --limit 5
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import time
+
+import requests
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ai  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIR = os.path.join(ROOT, "data", "yt-subs")
+QUEUE = os.path.join(DIR, "queue.json")
+DONE = os.path.join(DIR, "done.json")
+CHUNK = int(os.environ.get("YT_SUB_CHUNK", "300"))   # seconds of video per request
+LANGS = {"fa": "Persian (Farsi)", "ckb": "Central Kurdish (Sorani, Arabic script)", "en": "English"}
+
+RULES = """Fixed spellings, always:
+- The book and system is called "ODM", written in Latin capitals in every language. Never «اودیم», «او دی ام», «اودی ام» or any other spelling.
+- The author's name: Persian «مهندس امید دباغچی مکری», Sorani «ئەندازیار ئومێد دەباغچی مکری», English "Omid Dabbaghchi Mokri". «مکری», never «موکری».
+- The channel is "Coin_Kurd"; the site is entekhab.net.
+- Keep crypto and trading terms that people say in English (Bitcoin, futures, stop loss, take profit, leverage, Binance, TradingView …) in the form usual in that language; tickers (BTC, ETH, USDT) stay in Latin letters.
+"""
+
+
+def ts(sec):
+    sec = max(0.0, sec)
+    h, r = divmod(int(sec * 1000), 3600000)
+    m, r = divmod(r, 60000)
+    s, ms = divmod(r, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+
+def secs(v):
+    """'1:02.5', '01:02', '62.5' or a number -> seconds"""
+    if isinstance(v, (int, float)):
+        return float(v)
+    parts = str(v).strip().replace(",", ".").split(":")
+    out = 0.0
+    for p in parts:
+        out = out * 60 + float(p or 0)
+    return out
+
+
+def call(parts, max_tokens=16384, tries=3):
+    """one multimodal request on the pool, rotating keys and models the way ai.generate does"""
+    while True:
+        k, m = ai.key(), ai.model()
+        if not k:
+            raise RuntimeError("no Gemini key")
+        body = {"contents": [{"role": "user", "parts": parts}],
+                "generationConfig": {"temperature": 0.1, "maxOutputTokens": max_tokens,
+                                     "responseMimeType": "application/json",
+                                     "mediaResolution": "MEDIA_RESOLUTION_LOW"}}
+        tc = ai.thinking(m)
+        if tc:
+            body["generationConfig"]["thinkingConfig"] = tc
+        last = ""
+        for i in range(tries):
+            gap = ai.MIN_GAP - (time.time() - ai._last.get((ai._kid(k), m), 0.0))
+            if gap > 0:
+                time.sleep(gap)
+            ai._last[(ai._kid(k), m)] = time.time()
+            try:
+                r = requests.post(f"{ai.BASE}/models/{m}:generateContent", headers={"x-goog-api-key": k},
+                                  json=body, timeout=600)
+            except requests.exceptions.Timeout:
+                last = "timeout"
+                continue
+            if r.status_code == 400 and "thinking" in r.text.lower():
+                body["generationConfig"].pop("thinkingConfig", None)
+                continue
+            if r.status_code == 400 and "mediaResolution" in r.text:
+                body["generationConfig"].pop("mediaResolution", None)
+                continue
+            if r.status_code == 429:
+                if "PerDay" in r.text or "per day" in r.text.lower():
+                    last = "daily quota"
+                    break
+                time.sleep(30 * (i + 1))
+                last = "429"
+                continue
+            if r.status_code in (500, 503, 504):
+                time.sleep(20 * (i + 1))
+                last = str(r.status_code)
+                continue
+            if r.status_code >= 400:
+                last = f"{r.status_code}: {r.text[:200]}"
+                if r.status_code in (401, 403):
+                    break
+                raise RuntimeError(f"{r.status_code} on {m}: {r.text[:300]}")
+            data = r.json()
+            try:
+                text = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+            except (KeyError, IndexError):
+                last = "empty: " + str(data)[:200]
+                continue
+            text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+            try:
+                return json.loads(text)
+            except json.JSONDecodeError:
+                last = "bad json (" + (data["candidates"][0].get("finishReason") or "?") + ")"
+                continue
+        print(f"  key {ai._kid(k)} on {m}: {last}; next key")
+        ai.retire(k, last[:80], m)
+        if ai.rotate_key(m):
+            continue
+        fb = ai.fallbacks()
+        if not fb:
+            raise ai.QuotaError("every key and model spent for today")
+        ai._model = fb[0]
+        print(f"  moving to model {ai._model}")
+
+
+def transcribe(vid, dur):
+    url = f"https://www.youtube.com/watch?v={vid}"
+    lines, lang = [], None
+    start = 0
+    while start < dur:
+        end = min(dur, start + CHUNK)
+        prompt = (f"Transcribe everything spoken in this clip of the video, from {start} s to {end} s of the whole "
+                  "video, word for word in the language spoken (do not translate). Split it into subtitle lines of "
+                  "at most about 12 words or 7 seconds each, ending at natural pauses. Give each line's start and end "
+                  "in seconds measured from the very beginning of the whole video (so they lie between "
+                  f"{start} and {end}). If nothing is spoken, return an empty list. "
+                  'Answer JSON only: {"lang": "fa" | "ckb" | "kmr" | "en" | "ar" | "tr" | other ISO code, '
+                  '"lines": [{"s": 12.4, "e": 15.9, "t": "..."}]}\n' + RULES)
+        parts = [{"fileData": {"fileUri": url, "mimeType": "video/*"},
+                  "videoMetadata": {"startOffset": f"{start}s", "endOffset": f"{end}s"}},
+                 {"text": prompt}]
+        out = call(parts)
+        got = out.get("lines") or []
+        lang = lang or out.get("lang")
+        # some answers count from the clip's start, not the video's: move them over when they all fit the clip
+        ss = [secs(x.get("s", 0)) for x in got]
+        if got and start > 0 and max(ss) <= (end - start) + 2 and min(ss) < start - 5:
+            shift = start
+        else:
+            shift = 0
+        for x in got:
+            s, e = secs(x.get("s", 0)) + shift, secs(x.get("e", 0)) + shift
+            t = re.sub(r"\s+", " ", str(x.get("t", ""))).strip()
+            if not t:
+                continue
+            s = min(max(s, start), end)
+            e = min(max(e, s + 0.8), end + 1)
+            lines.append({"s": s, "e": e, "t": t})
+        print(f"  {vid} {start}-{end}s: {len(got)} lines ({lang})")
+        start = end
+    lines.sort(key=lambda x: x["s"])
+    for a, b in zip(lines, lines[1:]):          # no overlap: a line ends where the next begins
+        if a["e"] > b["s"]:
+            a["e"] = max(a["s"] + 0.5, b["s"] - 0.05)
+    return (lang or "fa"), lines
+
+
+def translate(lines, src, dst):
+    out = []
+    for i in range(0, len(lines), 80):
+        batch = [x["t"] for x in lines[i:i + 80]]
+        prompt = (f"Translate these subtitle lines from {LANGS.get(src, src)} into {LANGS[dst]}. They are one video's "
+                  "subtitles in order, so keep the meaning across lines, but give exactly one translated line for each "
+                  f"input line, the same count ({len(batch)}), short enough to read as a subtitle. Natural spoken "
+                  "language, not word for word.\n" + RULES +
+                  'Answer JSON only: {"t": ["...", ...]}\n\n' + json.dumps(batch, ensure_ascii=False))
+        for _ in range(3):
+            got = call([{"text": prompt}], max_tokens=16384).get("t") or []
+            if len(got) == len(batch):
+                break
+            print(f"  {dst}: got {len(got)} lines for {len(batch)}, asking again")
+        else:
+            raise RuntimeError(f"{dst}: line count never matched")
+        out += [str(t).strip() for t in got]
+    return [dict(x, t=t) for x, t in zip(lines, out)]
+
+
+BAD = re.compile(r"او\s?دی\s?ام|اودیم|ئۆ\s?دی\s?ئێم|موکری")
+
+
+def fix(t):
+    t = re.sub(r"او\s?دی\s?ام|اودیم|ئۆ\s?دی\s?ئێم", "ODM", t)
+    return t.replace("موکری", "مکری")
+
+
+def srt(lines):
+    return "\n".join(f"{i}\n{ts(x['s'])} --> {ts(x['e'])}\n{fix(x['t'])}\n" for i, x in enumerate(lines, 1))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ids", default="")
+    ap.add_argument("--limit", type=int, default=0)
+    a = ap.parse_args()
+    queue = json.load(open(QUEUE, encoding="utf-8"))
+    done = json.load(open(DONE, encoding="utf-8")) if os.path.exists(DONE) else {}
+    want = [x for x in queue if x["id"] not in done]
+    if a.ids:
+        ids = [i.strip() for i in a.ids.split(",") if i.strip()]
+        want = [x for x in queue if x["id"] in ids]
+    if a.limit:
+        want = want[:a.limit]
+    print(ai.pool_note())
+    made = 0
+    for v in want:
+        vid, dur = v["id"], int(v["dur"])
+        print(f"== {vid} ({dur}s) {v.get('title', '')[:50]}")
+        try:
+            lang, lines = transcribe(vid, dur)
+            if not lines:
+                done[vid] = {"lang": lang, "lines": 0, "note": "nothing spoken"}
+                continue
+            tracks = {lang: lines}                 # the spoken language's own track, whatever it is
+            for dst in LANGS:
+                if dst != lang:
+                    tracks[dst] = translate(lines, lang, dst)
+            os.makedirs(os.path.join(DIR, vid), exist_ok=True)
+            for lg, ls in tracks.items():
+                body = srt(ls)
+                assert not BAD.search(body), f"{vid}/{lg}: a forbidden spelling survived"
+                open(os.path.join(DIR, vid, f"{lg}.srt"), "w", encoding="utf-8").write(body)
+            done[vid] = {"lang": lang, "lines": len(lines), "at": time.strftime("%Y-%m-%d")}
+            made += 1
+        except ai.QuotaError as e:
+            print(f"stopping: {e}")
+            break
+        except Exception as e:  # noqa: BLE001
+            print(f"  {vid} failed: {e}")
+            continue
+        finally:
+            json.dump(done, open(DONE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"made subtitles for {made} video(s)")
+    print(ai.pool_report())
+
+
+if __name__ == "__main__":
+    main()
