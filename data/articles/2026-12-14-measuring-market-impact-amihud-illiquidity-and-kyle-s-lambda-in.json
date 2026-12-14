@@ -1,0 +1,613 @@
+{
+ "slug": "2026-12-14-measuring-market-impact-amihud-illiquidity-and-kyle-s-lambda-in",
+ "date": "2026-12-14",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-14T00:11:03+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-12",
+   "close": 47625.38,
+   "chg_1d": 1.41,
+   "chg_1w": 10.55,
+   "chg_1m": -33.35,
+   "chg_1y": -47.24,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-12",
+   "close": 1458.35,
+   "chg_1d": 0.6,
+   "chg_1w": 9.67,
+   "chg_1m": -27.8,
+   "chg_1y": -52.73,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   [
+    [
+     6,
+     7,
+     8
+    ],
+    [
+     6,
+     9
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     3
+    ],
+    [
+     3,
+     4,
+     7
+    ],
+    [
+     3,
+     4,
+     5,
+     6
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   [
+    [
+     6,
+     9
+    ],
+    [
+     3,
+     6
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    7
+   ],
+   [
+    6
+   ]
+  ],
+  "mistakes": [
+   [
+    6,
+    9
+   ]
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    7
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "47625.38 ÷ (1 + 1.41 ÷ 100)",
+      "result": "46963.20",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "47625.38 - 46963.20",
+      "result": "662.18",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1.41 ÷ 770",
+      "result": "0.001831",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.001831 × 5",
+      "result": "0.009155",
+      "given": {
+       "hypothetical block trade size (USD)": 5000000.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Measuring Market Impact: Amihud Illiquidity and Kyle's Lambda in Crypto",
+   "dek": "Learn how to evaluate order book fragility and price impact during low-volume crypto bounces to prevent slippage traps during regime shifts.",
+   "sections": [
+    {
+     "h": "Context: Bitcoin's Low-Volume Relief Rally After a 33% Monthly Drawdown",
+     "t": [
+      "Bitcoin recorded a 10.55% price recovery over a seven-day period to close at 47625.38 on 2026-12-12, following a steep monthly drawdown of -33.35%. Ethereum similarly stabilized with a 9.67% weekly gain to close at 1458.35 after a -27.8% monthly decline.",
+      "On Binance, daily BTC/USDT spot volume expanded from $1.10 billion on December 2 to $6.84 billion on December 3, but dropped back below $770 million nine days later.",
+      "Comparing the peak turnover of $6.84 billion to the subsequent volume below $770 million, trading volume fell 89%.",
+      "Macroeconomic pressures exacerbated market caution as the Federal Reserve delivered a quarter-point interest rate hike alongside 3.7% inflation data, causing Bitcoin to surrender gains after briefly touching $51,000 on Dec. 9. In addition, the broader crypto market faced extreme stress as Bitcoin's supply in profit dropped to 38.79%, its lowest reading since August 2018."
+     ]
+    },
+    {
+     "h": "Theoretical Framework: Market Microstructure, Kyle's Lambda, and Amihud Illiquidity",
+     "t": [
+      "Market microstructure focuses on the specific exchange mechanisms that dictate how orders are matched and how trade activity impacts prices and transaction costs. Key parameters include the bid-ask spread, which measures immediate round-trip trade costs, and market depth, which reflects total limit order volume queued across price levels.",
+      "Market impact measures how much an incoming buy or sell order shifts the prevailing market price against the trader. When market depth is deep, large orders are absorbed with minimal price movement. Conversely, when market depth thins, even modest order flow pushes prices significantly higher when buying or lower when selling.",
+      "To quantify this price sensitivity, microstructure researchers rely on two primary metrics: Amihud Illiquidity and Kyle's Lambda. The Amihud Illiquidity ratio measures absolute price return per unit of traded monetary volume over a selected period. Kyle's Lambda measures the price change generated per unit of net order flow, serving as an explicit metric for order book slope and slippage risk.",
+      "In high-volume environments, limit order books are dense with bids and asks, yielding low values for Kyle's Lambda and Amihud Illiquidity. In low-volume environments, market makers pull quotes, thinning order book depth. Consequently, any incoming trade encounters step-like price jumps, creating high slippage and false breakout signals."
+     ]
+    },
+    {
+     "h": "What the Research Says: Liquidity Droughts, Order Book Thinning, and Asymmetric Impact",
+     "t": [
+      "During the early December price decline, spot trading on Binance surged sixfold from $1.10 billion on December 2 to $6.84 billion on December 3.",
+      "When turnover subsequently fell by 89% back below $770 million, trading activity dropped following the Federal Reserve interest rate decision.",
+      "The supply in profit fell to 38.79%, and Bitcoin traded at $48,051."
+     ]
+    },
+    {
+     "h": "Practical Application: Estimating Market Impact and Slippage Before Execution",
+     "t": [
+      "Traders can estimate execution slippage before placing trades by computing simplified daily proxies for Amihud Illiquidity and price impact parameters. This calculation requires tracking absolute percentage price changes alongside daily spot turnover.",
+      "Second, divide this absolute percentage return by the total daily dollar volume in millions to establish the baseline Amihud Illiquidity ratio for the asset.",
+      "Third, multiply the calculated illiquidity ratio by the target trade block size in millions of dollars to estimate the expected percentage price impact generated by the order.",
+      "Compare the computed illiquidity metric against a seven-day moving average. If the current illiquidity ratio is significantly higher than its baseline average, avoid market orders and utilize time-weighted average price execution to minimize execution slippage."
+     ]
+    },
+    {
+     "h": "Worked Example: Evaluating BTC/USDT Order Book Depth at $47,625",
+     "t": [
+      "On 2026-12-12, Bitcoin recorded a daily close price of 47625.38 with a 1-day gain of 1.41%.",
+      "Using the daily closing price of 47625.38 and the 1.41% daily increase, the starting price prior to the daily move is calculated as 46963.20.",
+      "Subtracting the starting price from the close yields an absolute price change of 662.18 dollars for the day.",
+      "During this period, daily turnover had collapsed below $770 million ($770 million USD spot volume). Dividing the 1.41% daily price return by 770 million dollars in turnover gives an Amihud Illiquidity ratio of 0.001831% per million dollars traded.",
+      "For a hypothetical $5,000,000 block trade, multiplying the illiquidity ratio by 5 yields an estimated price impact of 0.009155%."
+     ]
+    },
+    {
+     "h": "Microstructure Checklist and Execution Traps to Avoid",
+     "t": [
+      "When aggregate order book depth thins, large orders can change the market price.",
+      "When market depth thins, buying orders move the market price."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the current bid-ask spread to establish immediate baseline round-trip transaction costs.",
+    "Assess order book depth to evaluate available liquidity."
+   ],
+   "mistakes": [
+    "Executing large market orders in thin order books: Exposes orders to severe slippage as trade size consumes multiple ask depth levels."
+   ],
+   "terms": [
+    [
+     "Market Depth",
+     "The total volume of buy and sell limit orders available at various price levels surrounding the current market price."
+    ],
+    [
+     "Bid-Ask Spread",
+     "The price difference between the lowest active ask price and the highest active bid price quoted in an order book."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "سنجش اثر بازار: بی‌نقدشوندگی آمیهود و لاندای کایل در کریپتو",
+   "dek": "بیاموزید چگونه شکنندگی دفتر سفارشات (Order Book) و اثر قیمتی را در طول رالی‌های بازگشتی کم‌حجم کریپتو ارزیابی کنید تا در زمان تغییر رژیم بازار، در تله‌های لغزش قیمت (Slippage) گرفتار نشوید.",
+   "sections": [
+    {
+     "h": "زمینه‌سازی: رالی تنفسی کم‌حجم بیت‌کوین پس از افت ۳۳ درصدی ماهانه",
+     "t": [
+      "Bitcoin پس از افت شدید ماهانه -33.35%، بازیابی قیمتی 10.55% را در یک بازه هفت‌روزه ثبت کرد و در تاریخ 2026-12-12 در قیمت 47625.38 بسته شد. Ethereum نیز به همین ترتیب با رشد هفتگی 9.67% پس از کاهش ماهانه -27.8% تثبیت شد و در قیمت 1458.35 به کار خود پایان داد.",
+      "در صرافی Binance، حجم معاملات نقدی (Spot) روزانه BTC/USDT از 1.10 میلیارد دلار در 2 دسامبر به 6.84 میلیارد دلار در 3 دسامبر افزایش یافت، اما نه روز بعد مجدداً به زیر 770 میلیون دلار سقوط کرد.",
+      "با مقایسه اوج گردش مالی 6.84 میلیارد دلاری با حجم بعدی که زیر 770 میلیون دلار بود، حجم معاملات 89% کاهش یافت.",
+      "فشارهای کلان اقتصادی احتیاط بازار را تشدید کرد؛ زیرا Federal Reserve هم‌زمان با انتشار آمار تورم 3.7%، نرخ بهره را یک‌چهارم واحد افزایش داد که باعث شد بیت‌کوین پس از لمس کوتاه قیمت $51,000 در 9 دسامبر، سودهای خود را پس دهد. علاوه بر این، کل بازار کریپتو با استرس شدیدی مواجه شد، چرا که میزان عرضه در سود بیت‌کوین به 38.79% کاهش یافت که پایین‌ترین میزان از آگوست 2018 بود."
+     ]
+    },
+    {
+     "h": "چارچوب نظری: ریزساختار بازار، لاندای کایل و بی‌نقدشوندگی آمیهود",
+     "t": [
+      "ریزساختار بازار (Market Microstructure) بر مکانیسم‌های خاص صرافی تمرکز دارد که نحوه تطبیق سفارش‌ها و چگونگی تاثیر فعالیت‌های معاملاتی بر قیمت‌ها و هزینه‌های معاملاتی را تعیین می‌کنند. پارامترهای کلیدی شامل اسپرد پیشنهاد خرید و فروش (Bid-Ask Spread) است که هزینه‌های فوری معامله رفت‌وبرگشتی را می‌سنجد، و عمق بازار (Market Depth) که منعکس‌کننده حجم کل سفارش‌های لیمیت صف‌کشیده در سطوح مختلف قیمتی است.",
+      "اثر بازار (Market Impact) میزان تغییر قیمت جاری بازار را در اثر ورود یک سفارش خرید یا فروش علیه معامله‌گر می‌سنجد. زمانی که عمق بازار بالا باشد، سفارش‌های بزرگ با حداقل جابه‌جایی قیمت جذب می‌شوند. برعکس، زمانی که عمق بازار کاهش می‌یابد، حتی جریان سفارش‌های متوسط هنگام خرید، قیمت‌ها را به طور جدی به سمت بالا و هنگام فروش به سمت پایین می‌راند.",
+      "برای کمی‌سازی این حساسیت قیمتی، پژوهشگران ریزساختار بازار به دو معیار اصلی اتکا می‌کنند: بی‌نقدشوندگی آمیهود (Amihud Illiquidity) و لاندای کایل (Kyle's Lambda). نسبت بی‌نقدشوندگی آمیهود بازده قیمتی مطلق به ازای هر واحد حجم پولی معامله‌شده را در یک بازه زمانی مشخص می‌سنجد. لاندای کایل تغییر قیمت ایجادشده به ازای هر واحد جریان خالص سفارشات را اندازه‌گیری می‌کند و به عنوان معیاری صریح برای شیب دفتر سفارشات و ریسک اسلیپیج (Landed Slippage) عمل می‌کند.",
+      "در محیط‌های پرحجم، دفتر سفارشات لیمیت پر از پیشنهادهای خرید (Bids) و فروش (Asks) است که منجر به مقادیر پایین برای Kyle's Lambda و Amihud Illiquidity می‌شود. در محیط‌های کم‌حجم، بازارسازان سفارش‌های خود را لغو می‌کنند و عمق دفتر سفارشات را کاهش می‌دهند. در نتیجه، هر معامله ورودی با جهش‌های قیمتی پله‌ای مواجه می‌شود و اسلیپیج بالا و سیگنال‌های شکست جعلی (False Breakout) ایجاد می‌کند."
+     ]
+    },
+    {
+     "h": "یافته‌های پژوهش‌ها: خشکسالی نقدینگی، کم‌عمق شدن دفتر سفارشات و اثر نامتقارن",
+     "t": [
+      "در طول افت قیمت در اوایل دسامبر، معاملات اسپات در Binance شش برابر شد و از 1.10 میلیارد دلار در 2 دسامبر به 6.84 میلیارد دلار در 3 دسامبر رسید.",
+      "هنگامی که گردش مالی متعاقباً با 89% کاهش به زیر 770 میلیون دلار بازگشت، فعالیت‌های معاملاتی پس از تصمیم Federal Reserve در مورد نرخ بهره کاهش یافت.",
+      "میزان عرضه در سود به 38.79% کاهش یافت و Bitcoin در price $48,051 معامله شد."
+     ]
+    },
+    {
+     "h": "کاربرد عملی: برآورد اثر بازار و اسلیپیج قبل از اجرا",
+     "t": [
+      "معامله‌گران می‌توانند قبل از ثبت معاملات، با محاسبه تقریبی و ساده‌شده روزانه برای بی‌نقدشوندگی آمیهود و پارامترهای اثر قیمتی، اسلیپیج اجرا را برآورد کنند. این محاسبه مستلزم رصد تغییرات درصدی مطلق قیمت در کنار گردش مالی روزانه اسپات است.",
+      "دوم، این بازده درصدی مطلق را بر کل حجم دلاری روزانه به میلیون تقسیم کنید تا نسبت پایه بی‌نقدشوندگی آمیهود برای دارایی به دست آید.",
+      "سوم، نسبت بی‌نقدشوندگی محاسبه‌شده را در اندازه حجمی معامله مورد نظر (به میلیون دلار) ضرب کنید تا اثر درصدی متوقع قیمت که توسط سفارش ایجاد می‌شود را برآورد کنید.",
+      "معیار بی‌نقدشوندگی محاسبه‌شده را با میانگین متحرک هفت‌روزه مقایسه کنید. اگر نسبت بی‌نقدشوندگی فعلی به طور قابل توجهی بالاتر از میانگین پایه خود باشد، از سفارشات مارکت (Market Orders) اجتناب کرده و از روش اجرای میانگین قیمت وزنی زمانی (TWAP) استفاده کنید تا اسلیپیج اجرا به حداقل برسد."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: ارزیابی عمق دفتر سفارشات BTC/USDT در ۴۷,۶۲۵ دلار",
+     "t": [
+      "در تاریخ 2026-12-12، بیت‌کوین قیمت پایانی روزانه 47625.38 را با رشد 1-روزه 1.41% ثبت کرد.",
+      "با استفاده از قیمت پایانی روزانه 47625.38 و افزایش روزانه 1.41%، قیمت شروع قبل از حرکت روزانه 46963.20 محاسبه می‌شود.",
+      "تفریق قیمت شروع از قیمت پایانی، تغییر مطلق قیمت به میزان 662.18 دلار را برای آن روز به دست می‌دهد.",
+      "در این بازه زمانی، گردش مالی روزانه به زیر $770 million ($770 million USD حجم اسپات) سقوط کرده بود. تقسیم بازده قیمتی روزانه 1.41% بر 770 میلیون دلار گردش مالی، نسبت بی‌نقدشوندگی آمیهود 0.001831% به ازای هر میلیون دلار معامله‌شده را به دست می‌دهد.",
+      "برای یک معامله بلوکی فرضی $5,000,000، ضرب نسبت بی‌نقدشوندگی در 5، اثر قیمتی تخمینی 0.009155% را نتیجه می‌دهد."
+     ]
+    },
+    {
+     "h": "چک‌لیست ریزساختار و تله‌های اجرایی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "هنگامی که عمق کل دفتر سفارشات کاهش می‌یابد، سفارش‌های بزرگ می‌توانند قیمت بازار را تغییر دهند.",
+      "هنگامی که عمق بازار کم می‌شود، سفارش‌های خرید قیمت بازار را جابه‌جا می‌کنند."
+     ]
+    }
+   ],
+   "checklist": [
+    "اسپرد فعلی پیشنهاد خرید و فروش (Bid-Ask Spread) را محاسبه کنید تا هزینه‌های اولیه و فوری معامله رفت‌وبرگشتی مشخص شود.",
+    "عمق دفتر سفارشات را ارزیابی کنید تا نقدینگی موجود بررسی شود."
+   ],
+   "mistakes": [
+    "اجرای سفارش‌های بزرگ مارکت (Market) در دفتر سفارشات کم‌عمق: سفارش‌ها را در معرض اسلیپیج شدید قرار می‌دهد، زیرا حجم معامله چندین سطح از عمق سفارشات فروش (Ask) را مصرف می‌کند."
+   ],
+   "terms": [
+    [
+     "Market Depth",
+     "حجم کل سفارش‌های لیمیت خرید و فروش موجود در سطوح مختلف قیمتی اطراف قیمت جاری بازار."
+    ],
+    [
+     "Bid-Ask Spread",
+     "اختلاف قیمت بین پایین‌ترین قیمت فعال فروش (Ask) و بالاترین قیمت فعال خرید (Bid) درج‌شده در دفتر سفارشات."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانی کاریگەریی بازاڕ: ناڕەوانیی Amihud و Lambdaی Kyle لە کریپتۆدا",
+   "dek": "فێربە چۆن هەڵسەنگاندن بۆ شەکەتیی پەرتووکی فەرمانەکان (order book) و کاریگەریی نرخ بکەیت لە کاتی بەرزبوونەوە کاتییەکانی کریپتۆدا کە قەبارەیان کەمە، بۆ ڕێگریکردن لە تەڵەکانی خلیسکانی نرخ (slippage) لە کاتی گۆڕانی ڕژێمی بازاڕدا.",
+   "sections": [
+    {
+     "h": "پاشخان: بەرزبوونەوەی کاتیی کەم-قەبارەی بیتکۆین دوای دابەزینی مانگانەی 33%",
+     "t": [
+      "بیتکۆین بەرزبوونەوەیەکی نرخی بە ڕێژەی 10.55% لە ماوەی حەوت ڕۆژدا تۆمار کرد و لە ڕێکەوتی 2026-12-12 لە 47625.38 داهاترا، ئەمەش دوای دابەزینێکی توندی مانگانە بە ڕێژەی -33.35%. بە هەمان شێوە ئیسریۆم سەقامگیر بووەوە بە قازانجێکی هەفتانەی 9.67% و لە 1458.35 داهاترا دوای دابەزینی مانگانەی -27.8%.",
+      "لە بۆرسەی Binance، قەبارەی ڕۆژانەی سپۆتی BTC/USDT لە 1.10 ملیار دۆلار لە 2ی کانوونی دووەمەوە فراوان بوو بۆ 6.84 ملیار دۆلار لە 3ی کانوونی دووەمدا، بەڵام دوای نۆ ڕۆژ دابەزییەوە بۆ خوار 770 ملیۆن دۆلار.",
+      "لە بەراوردکردنی لوتکەی سووڕانەوەی سەرمایەی 6.84 ملیار دۆلاری لەگەڵ قەبارەی دواتر لە خوار 770 ملیۆن دۆلار، قەبارەی مامەڵەکردن بە ڕێژەی 89% دابەزی.",
+      "فشارە ئابوورییە گەورەکان (ماکرۆئابووری) وریایی بازاڕیان زیاتر کرد کاتێک فێدراڵ ڕیزەرف بەرزکردنەوەی تێژڕەی سوودی بە ڕێژەی چارەکێک خاڵ لەگەڵ داتای هەڵئاوسانی 3.7% ڕاگەیاند، ئەمەش بووە هۆی ئەوەی بیتکۆین دەستبەرداری قازانجەکانی ببێت دوای ئەوەی لە 9ی کانوونی دووەمدا بۆ ماوەیەکی کورت دەستی لە 51,000 دۆلار دا. جگە لەوەش، بازاڕی فراوانتری کریپتۆ ڕووبەڕووی گوشارێکی توند بووەوە کاتێک خستنەڕووی بیتکۆین لە قازانجدا دابەزی بۆ 38.79%، کە نزمترین ئاستییەتی لە ئابی 2018وە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی تیۆری: مایکرۆستراکچەری بازاڕ، Lambdaی Kyle، و ناڕەوانیی Amihud",
+     "t": [
+      "مایکرۆستراکچەری بازاڕ جەخت دەکاتەوە سەر میواندارییە تایبەتەکانی بۆرسە کە دیاری دەکەن چۆن فەرمانەکان هاوتا دەکرێن و چۆن چالاکیی مامەڵەکردن کاریگەری لەسەر نرخەکان و تێچووی مامەڵەکان دەکات. پارامەتەرە سەرەکییەکان بریتیین لە جیاوازیی کڕین و فروش (bid-ask spread)، کە تێچووی دەستبەجێی مامەڵەی چوون و هاتن دەپێوێت، و قووڵیی بازاڕ (market depth)، کە ڕەنگدانەوەی قەبارەی سەرجەم فەرمانە سنووردارەکانە (limit orders) کە لە ئاستە جیاوازەکانی نرخدا ڕیزکراون.",
+      "کاریگەریی بازاڕ (Market impact) دەپێوێت کە فەرمانێکی کڕین یاخود فرۆشتنی هاتوو تا چەند نرخی باوی بازاڕ بە زیانی بازرگانەکە دەجووڵێنێت. کاتێک قووڵیی بازاڕ قووڵ بێت، فەرمانە گەورەکان بە کەمترین جووڵەی نرخ هەڵدەلووشرێن. بەپێچەوانەوە، کاتێک قووڵیی بازاڕ تەنک دەبێتەوە، تەنانەت ڕۆیشتنی فەرمانی مام ناوەندیش نرخەکان بە شێوەیەکی بە بەرچاو بەرەو سەرەوە دەبات لە کاتی کڕیندا یان بەرەو خوارەوە لە کاتی فرۆشتندا.",
+      "بۆ بڕسازیی (quantify) ئەم هەستیارییەی نرخ، توێژەرانی مایکرۆستراکچەر پشتیان بە دوو پێوەری سەرەکی بەستووە: ڕێژەی ناڕەوانیی Amihud (Amihud Illiquidity) و Lambdaی Kyle. ڕێژەی ناڕەوانیی Amihud بریتییە لە پێوانی گەڕانەوەی ڕەهای نرخ بەپێی یەکەی قەبارەی نەقدی مامەڵەپێکراو لە ماوەیەکی دەستنیشانکراودا. Lambdaی Kyle بریتییە لە پێوانی گۆڕانی نرخ لەسەر یەکەی خاوێنی ڕۆیشتنی فەرمانەکان، وەک پێوەرێکی ڕوون بۆ لاربوونی پەرتووکی فەرمانەکان و مەترسیی خلیسکانی نرخ (slippage risk) کاردەکات.",
+      "لە ژینگەکانی قەبارەی بەرزدا، پەرتووکی فەرمانە پلەدارەکان دەوڵەمەندە بە پێشنیارەکانی کڕین و فرۆشتن، کە نرخێکی نزم بۆ Lambdaی Kyle و ناڕەوانیی Amihud دەبەخشێت. لە ژینگەکانی قەبارەی نزمدا، دروستکەرانی بازاڕ (market makers) نرخەکان دەکێشنەوە، کە قووڵیی پەرتووکی فەرمانەکان تەنک دەکاتەوە. لە ئەنجامدا، هەر مامەڵەیەکی هاتوو تووشی بازدانی ئاست بە ئاستی نرخ دەبێتەوە، کە خلیسکانی بەرزی نرخ و ئاماژەی هەڵەی شکاندنی ئاستەکان (false breakout) دروست دەکات."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەڵێن: وشکەساڵیی ڕەوانی، تەنکبوونی پەرتووکی فەرمانەکان، و کاریگەریی نابەرامبەر",
+     "t": [
+      "لە کاتی دابەزینی نرخ لە سەرەتای کانوونی دووەمدا، مامەڵەی سپۆت لە Binance شەش بەرامبەر زیادی کرد لە 1.10 ملیار دۆلار لە 2ی کانوونی دووەمدا بۆ 6.84 ملیار دۆلار لە 3ی کانوونی دووەمدا.",
+      "کاتێک سووڕانەوەی سەرمایە دواتر بە ڕێژەی 89% دابەزییەوە بۆ خوار 770 ملیۆن دۆلار، چالاکیی مامەڵەکردن دابەزی دوای بڕیاری تێژڕەی سوودی فێدراڵ ڕیزەرف.",
+      "خستنەڕووی لە قازانجدا دابەزی بۆ 38.79%، و بیتکۆین لە 48,051 دۆلاردا مامەڵەی پێوەکرا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی پراتیكی: خەمڵاندنی کاریگەریی بازاڕ و خلیسکانی نرخ پێش جێبەجێکردن",
+     "t": [
+      "بازرگانان دەتوانن خەمڵاندن بۆ خلیسکانی نرخ لە کاتی جێبەجێکردندا بکەن پێش ئەنجامدانی مامەڵەکان بە هەژمارکردنی سادەکراوەی ڕۆژانە بۆ ناڕەوانیی Amihud و پارامەتەرەکانی کاریگەریی نرخ. ئەم هەژمارکردنە پێویستی بە بەدواداچوونی گۆڕانکاریی ڕێژەی سەدیی ڕەهای نرخ هەیە لەگەڵ سووڕانەوەی ڕۆژانەی سپۆت.",
+      "دووەم، ئەم گەڕانەوەی ڕێژەی سەدییە ڕەهایە دابەشی کۆی قەبارەی ڕۆژانەی دۆلار بکە بە ملیۆن بۆ دیاریکردنی ڕێژەی بنچینەیی ناڕەوانیی Amihud بۆ داراییەکە.",
+      "سێیەم، ڕێژەی هەژمارکراوی ناڕەوانییەکە بپێکە لە قەبارەی گەورەی ئامانجدار بۆ مامەڵەکە بە ملیۆن دۆلار بۆ خەمڵاندنی ڕێژەی سەدیی چاوەڕوانکراوی کاریگەریی نرخ کە لەلایەن فەرمانەکەوە دروست دەکرێت.",
+      "پێوەری ناڕەوانیی هەژمارکراو بەراورد بکە لەگەڵ تێکڕای جووڵاوی حەوت ڕۆژەدا. ئەگەر ڕێژەی ناڕەوانیی ئێستا بە شێوەیەکی بەرچاو بەرزتر بوو لە تێکڕای بنچینەیی، بەدوور بە لە فەرمانەکانی بازاڕ (market orders) و جێبەجێکردنی تێکڕای نرخی کات-کێشراو (TWAP) بەکاربهێنە بۆ کەمکردنەوەی خلیسکانی نرخ لە کاتی جێبەجێکردندا."
+     ]
+    },
+    {
+     "h": "نموونەی کارپێکراو: هەڵسەنگاندنی قووڵیی پەرتووکی فەرمانەکانی BTC/USDT لە 47,625 دۆلاردا",
+     "t": [
+      "لە 2026-12-12دا، بیتکۆین نرخی داخستنی ڕۆژانەی لە 47625.38 تۆمارکرد بە قازانجی 1-ڕۆژەی 1.41%.",
+      "بە بەکارهێنانی نرخی داخستنی ڕۆژانەی 47625.38 و زیادبوونی ڕۆژانەی 1.41%، نرخی دەستپێک پێش جووڵەی ڕۆژانەکە بە 46963.20 هەژمار دەکرێت.",
+      "دەرکردنی نرخی دەستپێک لە نرخی داخستن، گۆڕانی ڕەهای نرخ بە بڕی 662.18 دۆلار بۆ ڕۆژەکە بەدەستەوە دەدات.",
+      "لە بەشی ئەم ماوەیەدا، سووڕانەوەی ڕۆژانە هەرسی هێنابوو بۆ خوار 770 ملیۆن دۆلار (قەبارەی سپۆتی 770 ملیۆن دۆلاری USD). دابەشکردنی گەڕانەوەی نرخی ڕۆژانەی 1.41% بەسەر 770 ملیۆن دۆلاری سووڕانەوەدا، ڕێژەی ناڕەوانیی Amihud بە بڕی 0.001831% بۆ هر ملیۆن دۆلارێکی مامەڵەپێکراو دەبەخشێت.",
+      "بۆ مامەڵەیەکی گەورەی گریمانەیی 5,000,000 دۆلاری، لێکدانی ڕێژەی ناڕەوانی لە 5 کاریگەریی خەمڵێندراوی نرخ بە ڕێژەی 0.009155% بەدەستەوە دەدات."
+     ]
+    },
+    {
+     "h": "پێڕستی کۆنترۆڵی مایکرۆستراکچەر و تەڵەکانی جێبەجێکردن کە دەبێت ڕێگرییان لێ بكرێت",
+     "t": [
+      "کاتێک قووڵیی گشتیی پەرتووکی فەرمانەکان تەنک دەبێتەوە، فەرمانە گەورەکان دەتوانن نرخی بازاڕ بگۆڕن.",
+      "کاتێک قووڵیی بازاڕ تەنک دەبێتەوە، فەرمانەکانی کڕین نرخی بازاڕ دەکێشن."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازیی کڕین و فرۆشتنی (bid-ask spread) ئێستا هەژمار بکە بۆ دیاریکردنی تێچووی بنچینەیی دەستبەجێی مامەڵەی چوون و هاتن.",
+    "هەڵسەنگاندن بۆ قووڵیی پەرتووکی فەرمانەکان بکە بۆ پشکنینی ڕەوانیی بەردەست."
+   ],
+   "mistakes": [
+    "جێبەجێکردنی فەرمانە گەورەکانی بازاڕ (market orders) لە پەرتووکی فەرمانە تەنکەکاندا: فەرمانەکان ڕووبەڕووی خلیسکانی توندی نرخ دەکاتەوە کاتێک قەبارەی مامەڵەکە چەندین ئاستی قووڵیی فرۆشتن لەناو دەبات."
+   ],
+   "terms": [
+    [
+     "Market Depth",
+     "کۆی قەبارەی فەرمانە سنووردارەکانی (limit orders) کڕین و فرۆشتن کە لە ئاستە جیاوازەکانی نرخ لە دەوروبەری نرخی ئێستای بازاڕدا بەردەستن."
+    ],
+    [
+     "Bid-Ask Spread",
+     "جیاوازیی نرخ لە نێوان نزمترین نرخی چالاکی فرۆشتن (ask) و بەرزترین نرخی چالاکی کڕین (bid) کە لە پەرتووکی فەرمانەکاندا پێشنیازکراوە."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-12",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 47625.38 on 2026-12-12; change over 1 day: 1.41%; change over 1 week: 10.55%; change over 1 month: -33.35%; change over 1 year: -47.24%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T00:09:03+00:00",
+    "status": 202
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-12",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1458.35 on 2026-12-12; change over 1 day: 0.6%; change over 1 week: 9.67%; change over 1 month: -27.8%; change over 1 year: -52.73%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-14T00:09:03+00:00",
+    "status": 202
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin Price Crash: What an 89% Drop in Trading Volume Really Means",
+   "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-price-crash-spot-volume/",
+   "publisher": "NewsBTC",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by NewsBTC on 2026-12-13T22:20: Bitcoin Price Crash: What an 89% Drop in Trading Volume Really Means. The article's own text: Bitcoin spot trading volume surged sixfold on Binance before falling 89%. Discover what December's sell-off reveals about the strength of BTC's recovery. Strict editorial policy that focuses on accuracy, relevance, and impartiality Created by industry experts and meticulously reviewed The highest standards in reporting and publishing How Our News is Made Strict editorial policy that focuses on accuracy, relevance, and impartiality Morbi pretium leo et nisl aliquam mollis. Quisque arcu lorem, ultricies quis pellentesque nec, ullamcorper eu odio. The latest Bitcoin price crash brought a surge in spot trading that was largely missing during the sell-off at the start of the year. Daily Binance BTC/USDT spot volume jumped from $1.10 billion on December 2 to $6.84 billion on December 3. Nine days later, it was back below $770 million. The figures are USDT turnover, expressed approximately in dollars. Bitcoin was near $48,100 in a December 13 price snapshot, well above its recent lows but still far from the $60,000 area it lost at the beginning of the month. Much of the attention during the Bitcoin price crash was on futures liquidations. The spot market deserves a closer look, particularly now that the worst of the selling appears to have passed. The increase in trading activity makes a stronger case that December was a period of panic rather than another slow decline. The trouble…",
+   "checked": {
+    "at": "2026-12-14T00:09:03+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin Gains 2.6% in Turbulent Week as Zcash Reverses Quantum Scare Rally",
+   "url": "https://news.bitcoin.com/market-updates/bitcoin-gains-2-6-in-turbulent-week-as-zcash-reverses-quantum-scare-rally/",
+   "publisher": "Bitcoin.com News",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by Bitcoin.com News on 2026-12-13T21:45: Bitcoin Gains 2.6% in Turbulent Week as Zcash Reverses Quantum Scare Rally. The article's own text: Bitcoin finishes the week up 2.6% at $47,906 after a Fed rate hike and inflation data rattle crypto markets, while zcash tumbles 14.3% and TRON gains. Key Takeaways Bitcoin gained 4.4% to $ 48,051, retreating from $51,000 after a Federal Reserve rate hike and 3.7% inflation. Privacy coin ZEC plunged 14% to $730.58 and Solana fell 6.4%, while TRON rose 5.1% in uneven crypto trading. Bitcoin faces resistance at $50,000 as the Fed's hawkish 2027 outlook clouds recovery prospects. Fed Rate Hike and Inflation Data Weigh on Bitcoin Bitcoin was on course to end the week with a modest gain on Sunday, Dec. 13, despite surrendering much of the ground it had recovered following the previous week's quantum-computing-scare-induced sell-off. The leading cryptocurrency traded at $48,051 on Sunday, up 2.6% over seven days, while several major altcoins posted mixed performances. Bitcoin's weekly gain masked a largely disappointing second half of the week for the cryptocurrency, which briefly breached $51,000 on Dec. 9 , just hours before the Federal Open Market Committee (FOMC) announced its interest rate decision. Although the Federal Reserve's quarter-point rate hike was widely anticipated, bitcoin struggled to regain momentum following the announcement. The digital asset has since drifted lower, shedding more than $3,000, or approximately 6%, from Wednesday's peak. Its failure to reclaim…",
+   "checked": {
+    "at": "2026-12-14T00:09:03+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Why Bitcoin’s ‘mild’ 66% crash could be BTC’s deepest bear market yet",
+   "url": "https://ambcrypto.com/why-bitcoins-mild-66-crash-is-actually-btcs-deepest-bear-market-yet/",
+   "publisher": "AMBCrypto",
+   "date": "2026-12-13",
+   "excerpt": "Headline published by AMBCrypto on 2026-12-13T21:00: Why Bitcoin’s ‘mild’ 66% crash could be BTC’s deepest bear market yet. The article's own text: Many crypto observers have called the current bear market \"shallow\", but it might actually be Bitcoin's deepest Market Cap: $1.743T Bitcoin Dominance: 55.25% 24h Market Cap Change: $-3.97 Why Bitcoin’s ‘mild’ 66% crash could be BTC’s deepest bear market yet The supply in profit fell to 38.79% during the recent sell-off, the most dire reading since August 2018. Written by Written by Akashnath S Reviewed by Reviewed by Jacob Thomas Updated 16:00 EST December 13, 2026 Share Share https://ambcrypto.com/why-bitcoins-mild-66-crash-is-actually-btcs-deepest-bear-market-yet/ Share https://ambcrypto.com/why-bitcoins-mild-66-crash-is-actually-btcs-deepest-bear-market-yet/ show = window.scrollY > 200) \" class=\"col-span-full w-full\"> Back to Top The Bitcoin [BTC] 4-year cycle proposes that the leading crypto’s price trends follow a fixed cycle of bullish expansion, a FOMO top, a steep, aggressive correction, and another accumulation phase in preparation for the next bull run. Like the four seasons of the year, it is expected that these four phases occur like clockwork. Sometimes the timing doesn’t line up with previous cycles, renewing debate that the cycle is dead, or perhaps has just changed. The Bitcoin halving is a useful anchor for the 4-year cycle idea. The last two halving events came on the 11th of May, 2020, and the 20th of April, 2024. The subsequent cycle tops came 548 days (at…",
+   "checked": {
+    "at": "2026-12-14T00:09:03+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "Market depth",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Market_depth",
+   "date": "2026-06-16",
+   "excerpt": "In finance, market depth is a real-time list displaying the quantity to be sold versus unit price. The list is organized by price level and is reflective of real-time market activity. Mathematically, it is the size of an order needed to move the market price by a given amount. If the market is deep, a large order is needed to change the price.",
+   "checked": {
+    "at": "2026-12-14T00:09:03+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Bid–ask spread",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bid%E2%80%93ask_spread",
+   "date": "2026-02-21",
+   "excerpt": "The bid–ask spread is the difference between the prices quoted for an immediate sale (ask) and an immediate purchase (bid) for stocks, futures contracts, options, or currency pairs in some auction scenario. The size of the bid–ask spread in a security is one measure of the liquidity of the market and of the size of the transaction cost. If the spread is 0 then it is a frictionless asset.",
+   "checked": {
+    "at": "2026-12-14T00:09:04+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Market microstructure",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Market_microstructure",
+   "date": "2026-09-19",
+   "excerpt": "Market microstructure is a branch of finance concerned with the details of how exchange occurs in markets. While the theory of market microstructure applies to the exchange of real or financial assets, more evidence is available on the microstructure in the financial field due to the availability of transactions data from them. The major thrust of market microstructure research examines the ways in which the working processes of a market affect determinants of transaction costs, prices, quotes, volume, and trading behavior. In the twenty-first century, innovations have allowed an expansion into the study of the impact of market microstructure on the incidence of market abuse, such as insider trading, market manipulation and broker-client conflict.",
+   "checked": {
+    "at": "2026-12-14T00:09:04+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Market impact",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Market_impact",
+   "date": "2026-10-17",
+   "excerpt": "In financial markets, market impact is the effect that a market participant has when it buys or sells an asset. It is the extent to which the buying or selling moves the price against the buyer or seller, i.e., upward when buying and downward when selling. It is closely related to market liquidity; in many cases the terms are synonymous.",
+   "checked": {
+    "at": "2026-12-14T00:09:04+00:00",
+    "status": 200
+   },
+   "n": 9
+  }
+ ],
+ "words": 742,
+ "read_min": 4,
+ "check": {
+  "supported": 21,
+  "partial": 9,
+  "unsupported": 8,
+  "unchecked": 0,
+  "numbers": 4
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
