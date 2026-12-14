@@ -343,17 +343,36 @@
   var root = $('#ac'); if (!root) return;
   var page = root.dataset.page;
   BASE = root.dataset.base || '/academy';
-  // chapter film: the YouTube player (privacy-enhanced domain) loads only when the visitor presses play
+  // chapter film: plays by itself, muted (browsers allow autoplay only without sound), once the film box is on screen;
+  // a big "sound on" button turns the sound on. A press on the still plays it with sound at once.
   $$('.ac-yt').forEach(function (b) {
     var btn = $('.ac-yt-b', b); if (!btn) return;
-    btn.onclick = function () {
-      var id = (b.dataset.yt || '').replace(/[^\w-]/g, ''); if (!id) return;
+    var id = (b.dataset.yt || '').replace(/[^\w-]/g, ''); if (!id) return;
+    var started = false;
+    function start(muted) {
+      if (started) return; started = true;
       var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&hl=' + (CKB ? 'ckb' : 'fa');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1' +
+        (muted ? '&mute=1' : '') + '&origin=' + encodeURIComponent(location.origin) + '&hl=' + (CKB ? 'ckb' : 'fa');
       f.title = btn.getAttribute('aria-label') || 'video'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
       f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      b.innerHTML = ''; b.appendChild(f); act('video', root.dataset.lid || ''); save();
-    };
+      b.innerHTML = ''; b.appendChild(f);
+      if (muted) {
+        var u = document.createElement('button'); u.type = 'button'; u.className = 'ac-unmute';
+        u.textContent = CKB ? '🔊 دەنگ هەڵبکە' : '🔊 روشن کردن صدا';
+        u.onclick = function () {
+          ['unMute', 'playVideo'].forEach(function (c) { try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: c, args: [] }), '*'); } catch (e) {} });
+          u.remove();
+        };
+        b.appendChild(u);
+      }
+      act('video', root.dataset.lid || ''); save();
+    }
+    btn.onclick = function () { start(false); };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { io.disconnect(); start(true); } }); }, { threshold: 0.5 });
+      io.observe(b);
+    }
   });
 
   function goTab(k) {

@@ -138,5 +138,7 @@ a:focus-visible>.cb{outline:none;filter:drop-shadow(0 0 6px #f7931a)}
 .ac-play{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#000;font-size:30px;padding-left:6px;box-sizing:border-box;box-shadow:0 0 0 10px rgba(247,147,26,.22),0 8px 26px rgba(0,0,0,.5);transition:transform .2s}
 .ac-yt-b:hover .ac-play{transform:scale(1.08)}
 .ac-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ac-unmute{position:absolute;z-index:2;inset-inline-start:12px;bottom:56px;padding:10px 16px;border:0;border-radius:999px;background:var(--acc);color:#000;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.ac-unmute:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .ac-lang{font-weight:700;border-color:var(--acc)}
 @media (max-width:600px){.ac-play{width:60px;height:60px;font-size:24px}}
