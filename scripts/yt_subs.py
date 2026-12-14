@@ -164,8 +164,8 @@ def transcribe(vid, dur):
         for x in got:
             s, e = secs(x.get("s", 0)) + shift, secs(x.get("e", 0)) + shift
             t = re.sub(r"\s+", " ", str(x.get("t", ""))).strip()
-            if not t:
-                continue
+            if not t or s > end + 1.5 or e < start - 1.5:
+                continue                       # outside this clip: the model ran past it, the next clip has it
             s = min(max(s, start), end)
             e = min(max(e, s + 0.8), end + 1)
             clip.append({"s": s, "e": e, "t": t})
@@ -173,7 +173,9 @@ def transcribe(vid, dur):
         span = end - start
         covered = sum(x["e"] - x["s"] for x in clip)
         last = max((x["e"] for x in clip), default=start)
-        thin = span >= 60 and (covered < 0.4 * span or last < end - 0.35 * span)
+        edges = [start] + [t for x in sorted(clip, key=lambda x: x["s"]) for t in (x["s"], x["e"])] + [end]
+        hole = max((edges[i + 1] - edges[i] for i in range(0, len(edges) - 1, 2)), default=span)
+        thin = span >= 60 and (covered < 0.4 * span or last < end - 0.35 * span or hole > max(40, 0.3 * span))
         if thin and depth < 2 and (clip or depth == 0):
             mid = start + span // 2
             print(f"  {vid} {start}-{end}s covers only {covered:.0f}s, splitting it")
