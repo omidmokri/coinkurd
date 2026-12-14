@@ -207,7 +207,7 @@
   };
   /* funds whose tgju numbers can't be trusted (history stops weeks ago, the price stands still or moves against the metal
      the fund holds): left out of every list; a chart already saved on one still opens */
-  var IRHIDE = { GFLOTUSS: 1, GFNAHAL: 1, SFSILVER: 1, SFSIMIN: 1, SFNOGHRABI: 1, SFNOGHRAN: 1, SFNOGHRIN: 1, GFRITON: 1, GFZAR: 1, GFZARVAN: 1, GFZOMOROD: 1, GFGHYRAT: 1, GFNAAB: 1, GFNEGINFARS: 1 };
+  var IRHIDE = { GFLOTUSS: 1, GFNAHAL: 1, SFSILVER: 1, SFSIMIN: 1, SFNOGHRABI: 1, SFNOGHRAN: 1, SFNOGHRIN: 1 };
   P.irList = function () { return CAT.filter(function (r) { return !IRHIDE[r[0]]; }).map(function (r) { return 'IR_' + r[0]; }).filter(P.hasLogo); };
   P.irGroup = function (sym) { var i = P.inst(sym); return i && i.grp; };
 
