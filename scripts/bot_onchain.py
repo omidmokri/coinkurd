@@ -214,6 +214,8 @@ def tidy(t):
                 x = "₿ " + x.replace("بیت کوین:", "بیت‌کوین:", 1)
         elif _loose(x) in heads:
             x = heads[_loose(x)]
+        # a price written with the decimal mark, "۴۶٫۴۶۳ دلار", reads as forty-six dollars: the thousands mark
+        x = re.sub(r"(?<![۰-۹٫٬])([۰-۹]{2,3})٫([۰-۹]{3})(?![۰-۹٫٬])(?=\s*دلار)", r"\1٬\2", x)
         if "|" in x and not x.startswith("|"):
             x = re.sub(r"\s*\|\s*", "؛ ", x)
         out.append(x)
