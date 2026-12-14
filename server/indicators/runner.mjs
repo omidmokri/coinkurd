@@ -35,7 +35,7 @@ const TFS = (process.env.TFS || 'all') === 'all' ? ALL_TFS : process.env.TFS.spl
 const MARKETS = process.env.MARKETS || 'all';                       // all, or top:N (the N biggest coins plus Iran, forex, futures)
 const D1_ROWS = +process.env.D1_ROWS || 80000;                      // most rows a day sent on to Cloudflare (its free limit is 100 000)
 const SCN_GB = +process.env.SCN_GB || 20;                           // most disk the full pictures may use
-const RELOGIN_MS = 20 * 3600e3, LOOK_MS = 60e3, ORIGINS = ['https://entekhab.net', 'https://www.entekhab.net'];
+const STALL_MS = 20 * 60e3, RELOGIN_MS = 20 * 3600e3, LOOK_MS = 60e3, ORIGINS = ['https://entekhab.net', 'https://www.entekhab.net'];
 const log = (...a) => console.log(new Date().toISOString().slice(0, 19).replace('T', ' '), ...a);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const secOf = tf => (tf === '1M' ? 2592000 : MK.TFX[tf]);
@@ -99,7 +99,7 @@ async function keepFit(fit) {
 }
 
 // ---------------------------------------------------------------- candles, straight from the sources
-const bars = new Map(), BARS_MAX = 6000, NODATA = new Map();
+const bars = new Map(), BARS_MAX = 6000, NODATA = new Map(), NOWHY = new Map();
 async function candles(s, tf) {
   const k = MK.kindOf(s);
   if (!k || !Object.prototype.hasOwnProperty.call(MK.TFX, tf)) return [400, { error: 'bad' }];
@@ -110,7 +110,7 @@ async function candles(s, tf) {
   if (!e) {
     e = MK.marketRows(s, tf, now, []).then(r => { if (!r || !r.length) throw new Error('empty'); return r; });
     bars.set(key, e);
-    e.catch(() => { bars.delete(key); NODATA.set(s + '|' + tf, Date.now() + 600e3); });
+    e.catch(er => { bars.delete(key); NODATA.set(s + '|' + tf, Date.now() + 600e3); NOWHY.set(s + '|' + tf, String(er && er.message || er).replace(/https?:\/\/\S+/g, '(url)').slice(0, 80)); if (NOWHY.size > 3000) NOWHY.delete(NOWHY.keys().next().value); });
     while (bars.size > BARS_MAX) bars.delete(bars.keys().next().value);
   }
   try { return [200, { k: await e }]; } catch { return [502, { error: 'no data' }]; }
@@ -135,6 +135,7 @@ async function trimScenes() {
   for (const [n, v] of old) { if (scnBytes <= cap * 0.9) break; try { await fsp.unlink(path.join(DATA, 'scn', n)); } catch { } scnIdx.delete(n); scnBytes -= v.size; }
   log('pictures over', SCN_GB, 'GB: the oldest were removed; now', (scnBytes / 1073741824).toFixed(1), 'GB');
 }
+let storeAt = Date.now();
 const stat = { runs: 0, units: 0, sent: 0, sentRows: 0, day: '', rowsToday: 0, since: Date.now(), last10: 0, perTf: {} };
 async function store(b) {
   const s = String(b.s || ''), tf = String(b.tf || '');
@@ -155,7 +156,7 @@ async function store(b) {
     await serial(f, () => writeAtomic(f, z));
     const o = scnIdx.get(n); scnBytes += z.length - (o ? o.size : 0); scnIdx.set(n, { size: z.length, at: Date.now() });
   }
-  stat.runs += rk.length; stat.units++; stat.perTf[tf] = (stat.perTf[tf] || 0) + rk.length;
+  stat.runs += rk.length; stat.units++; stat.perTf[tf] = (stat.perTf[tf] || 0) + rk.length; if (rk.length) storeAt = Date.now();
   return rk.length;
 }
 async function readRes(s, tf) { try { return JSON.parse(await fsp.readFile(path.join(DATA, 'res', fileKey(s, tf) + '.json'), 'utf8')); } catch { return null; } }
@@ -180,17 +181,54 @@ function forwardPart(b) {
 // ---------------------------------------------------------------- the runner page, patched from outside
 const WANT_JS = `
 ;window.__want = function (s, tf, only) {
-  if (stopped || !TFS[tf] || !tfOk(s, tf)) return 0;
+  if (stopped) return -1;
+  if (!TFS[tf]) return -2;
+  if (!tfOk(s, tf)) return -3;
   const key = s + '|' + tf + '|1';
-  if (active.some(u => u.key === key)) return 2;
   let ids = liveIds().filter(id => tfsFor(id).includes(tf));
   if (Array.isArray(only)) ids = ids.filter(id => only.includes(id));
-  if (!ids.length) return 0;
+  if (!ids.length) return -4;
+  const a = active.find(u => u.key === key);
+  if (a) {                                   // already running for the automatic queue: its waiting runs go first now
+    a.prio = 1;
+    const mine = jobs.filter(j => j.unit === a);
+    if (mine.length) { jobs = jobs.filter(j => j.unit !== a); jobs.unshift(...mine); }
+    pump(); return 3;
+  }
   const i = units.findIndex(u => u.key === key);
   if (i >= 0) { const q = units.splice(i, 1)[0]; for (const id of (q && q.ids) || []) if (!ids.includes(id)) ids.push(id); } else inQ.add(key);
   startUnit({ key, s, tf, send: true, ids, left: 0, res: {}, scn: {}, styles: {}, prio: 1 });
   return 1;
-};`;
+};
+// a run that never ends would hold its helper, and a market whose candles never come would hold a whole unit, for good:
+// every 30 seconds such a run is ended (as a timeout) and the queue moves on
+;(function () {
+  const STUCK_BARS = 180e3, STUCK_JOB = RUN_MS + 120e3;
+  const wd = window.__wd = { jobs: 0, units: 0, orphans: 0, last: 0 };
+  setInterval(() => {
+    if (stopped) return;
+    const now = performance.now(), t = Date.now(); let ch = false;
+    for (const slot of slots) { const j = slot.job; if (j && j.t0 && now - j.t0 > STUCK_JOB) { try { finish(slot, { kind: 'timeout' }); spawn(slot); } catch { } wd.jobs++; ch = true; } }
+    for (const u of active.slice()) {
+      if (u.probe) continue;
+      if (u.running) { if (u.t0 && t - u.t0 > STUCK_BARS) { u.cancel = true; u.running = false; try { endUnit(u); } catch { } wd.units++; ch = true; } continue; }
+      if (u.left > 0 && !jobs.some(j => j.unit === u) && !slots.some(x => x.job && x.job.unit === u)) { u.left = 0; try { endUnit(u); } catch { } wd.orphans++; ch = true; }
+    }
+    if (ch) { wd.last = t; pump(); }
+  }, 30e3);
+  // what the queue holds now: markets, timeframes and counts only
+  window.__wstate = function () {
+    const now = performance.now(), t = Date.now(), byTf = {};
+    for (const u of units) byTf[u.tf] = (byTf[u.tf] || 0) + 1;
+    return {
+      stopped, auto: !!(document.getElementById('auto') || {}).checked, queued: units.length, queuedByTf: byTf,
+      active: active.map(u => ({ k: String(u.key).slice(0, 40), run: !!u.running, left: u.left | 0, prio: !!u.prio, probe: !!u.probe, age: u.t0 ? Math.round((t - u.t0) / 1000) : null })),
+      jobs: jobs.length, prioJobs: jobs.filter(j => j.unit && j.unit.prio).length,
+      slots: slots.map(x => x.job ? { k: String(x.job.unit.key).slice(0, 40), age: Math.round((now - (x.job.t0 || now)) / 1000), w: !!x.w } : { idle: 1, w: !!x.w }),
+      done: doneJobs, sendFails: sendFail, noData: dataBad.size, noDataSome: [...dataBad.keys()].slice(0, 12), wd,
+    };
+  };
+})();`;
 // the scripts the vault's own check could not run: each is tried on BTC and what stopped it is noted (the kind of error
 // and the names of Pine's own functions on that line, from the engine's fixed list). Only that is kept; no code, no output.
 const DIAG_JS = `
@@ -241,14 +279,18 @@ async function diag() {
 // the sources have (not only the listed ones), and again after every closed candle while the chart stays open
 const WANT_CAP = +process.env.WANT_CAP || 1200;                     // most runs asked from the site in 10 minutes
 const wantAt = new Map(), pend = new Map(); let wantWin = 0, wantN = 0;
+const WST = { asked: 0, noPage: 0, notWantable: 0, cool: 0, capped: 0, queued: 0, r: {}, last: [] };
 const coolOf = tf => Math.min(10 * 60e3, Math.max(40e3, secOf(tf) * 1000));
 function wantable(s, tf) { const k = MK.kindOf(s); return !!k && MK.tfOk(k, tf) && TFS.includes(tf) && !((NODATA.get(s + '|' + tf) || 0) > Date.now()); }
 function want(s, tf, id) {
   const key = s + '|' + tf, now = Date.now(), wk = key + '|' + (id || '*');
-  if (!page || !wantable(s, tf) || (wantAt.get(wk) || 0) > now - coolOf(tf)) return false;
+  WST.asked++;
+  if (!page) { WST.noPage++; return false; }
+  if (!wantable(s, tf)) { WST.notWantable++; return false; }
+  if ((wantAt.get(wk) || 0) > now - coolOf(tf)) { WST.cool++; return false; }
   if (now - wantWin > 10 * 60e3) { wantWin = now; wantN = 0; }
-  if (wantN >= WANT_CAP) return false;
-  wantAt.set(wk, now); wantN++;
+  if (wantN >= WANT_CAP) { WST.capped++; return false; }
+  wantAt.set(wk, now); wantN++; WST.queued++;
   if (wantAt.size > 20000) for (const [q, t] of wantAt) if (t < now - 10 * 60e3) wantAt.delete(q);
   let p = pend.get(key);
   if (!p) { p = { s, tf, ids: new Set(), all: false, tries: 0 }; pend.set(key, p); setTimeout(() => flushWant(key), 400); }
@@ -258,10 +300,11 @@ function want(s, tf, id) {
 async function flushWant(key) {
   const p = pend.get(key); if (!p) return;
   let r = 0;
-  try { r = await page.evaluate(([a, b, c]) => window.__want ? window.__want(a, b, c) : 0, [p.s, p.tf, p.all ? null : [...p.ids]]); } catch { }
+  try { r = await page.evaluate(([a, b, c]) => window.__want ? window.__want(a, b, c) : 0, [p.s, p.tf, p.all ? null : [...p.ids]]); } catch { r = -9; }
+  WST.r[r] = (WST.r[r] || 0) + 1; WST.last.push([Math.floor(Date.now() / 1000), p.s, p.tf, r]); if (WST.last.length > 15) WST.last.shift();
   if (r === 2 && ++p.tries < 60) { setTimeout(() => flushWant(key), 4000); return; }   // this chart is running now: its next run starts when it ends
   pend.delete(key);
-  if (r === 1) log('run now (open on the site):', p.s, p.tf, p.all ? 'all' : [...p.ids].join(' '));
+  if (r === 1 || r === 3) log(r === 3 ? 'moved first (open on the site):' : 'run now (open on the site):', p.s, p.tf, p.all ? 'all' : [...p.ids].join(' '));
 }
 // a result made before the newest closed candle of its timeframe
 function lastBar(j) {
@@ -279,6 +322,7 @@ function patchRunner(js) {
     ['BUDGET = 60000', 'BUDGET = 1e15'],
     // on the server many markets run at once, so one script may take longer than the vault's own 3 minutes
     ['RUN_MS = 180e3', 'RUN_MS = 600e3'],
+    ['active.push(u); u.running = true;', 'active.push(u); u.running = true; u.t0 = Date.now();'],
     // a library saved with its version in the name (enhanced_ta_14) is taken first for that version
     ['  const it = items.find(x => want.includes(norm(x.name)));',
       '  const ver = String(path || \'\').split(\'/\')[2] || \'\', au = norm(String(path || \'\').split(\'/\')[0] || \'\'), aw = au ? want.map(w => au + w) : [];\n'
@@ -466,6 +510,11 @@ const api = http.createServer(async (req, res) => {
     if (req.method !== 'GET' || p[0] !== 'v1') return send(res, req, 404, { error: 'not_found' });
     if (limited(ip)) return send(res, req, 429, { error: 'slow_down' });
     if (p[1] === 'health') return send(res, req, 200, { ok: true, cores: CORES, memMB: MEM_MB, helpers: HELPERS, markets: SYMS.length, tfs: TFS, results: stat.runs, units: stat.units, cloudflareRowsToday: stat.rowsToday, picturesGB: +(scnBytes / 1073741824).toFixed(2), state: lastState }, { 'cache-control': 'no-store' });
+    if (p[1] === 'state' && p.length === 2) {
+      let pg = null; try { pg = page ? await page.evaluate(() => window.__wstate ? window.__wstate() : null) : null; } catch { pg = 'error'; }
+      const nd = [...NODATA].filter(([, t]) => t > Date.now());
+      return send(res, req, 200, { now: Math.floor(Date.now() / 1000), lastStore: Math.floor(storeAt / 1000), signedAt: Math.floor(signedAt / 1000), want: WST, noData: nd.length, noDataSome: nd.slice(0, 20).map(([k]) => [k, NOWHY.get(k) || '']), page: pg }, { 'cache-control': 'no-store' });
+    }
     if (p[1] === 'diag' && p.length === 2) {                        // why each script the vault marked as failing does not run
       let r = {}, libs = {}; try { r = page ? await page.evaluate(() => window.__dres || {}) : {}; } catch { }
       const want = [...new Set(Object.values(r).flatMap(x => Object.values(x || {})).filter(e => e && e.k === 'import' && typeof e.lib === 'string').map(e => e.lib))];
@@ -533,6 +582,10 @@ async function main() {
     try {
       if (!page || page.isClosed() || Date.now() - signedAt > RELOGIN_MS) await open();
       await look(); fails = 0;
+      if (Date.now() - Math.max(storeAt, signedAt) > STALL_MS) {
+        let busy = true; try { const w = await page.evaluate(() => window.__wstate ? window.__wstate() : null); busy = !w || w.queued > 0 || w.active.length > 0; } catch { }
+        if (busy) { log('no result stored for', Math.round((Date.now() - storeAt) / 60e3), 'min: opening the runner page again'); storeAt = Date.now(); await open(); }
+      }
       if (!diagAt && Date.now() - signedAt > 90e3) await diag();
     } catch (e) {
       fails++; log('problem:', String(e && e.message || e).slice(0, 200), '- trying again');
