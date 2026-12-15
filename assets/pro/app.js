@@ -827,6 +827,7 @@
     else if (t === 'renko' || t === 'lbreak') s = ch.addSeries(LW.CandlestickSeries, { upColor: UP, downColor: DN, borderUpColor: BU, borderDownColor: BD, wickVisible: false });
     else s = ch.addSeries(LW.CandlestickSeries, { upColor: L.body ? UP : 'rgba(0,0,0,0)', downColor: L.body ? DN : 'rgba(0,0,0,0)', borderVisible: !!L.border, borderUpColor: BU, borderDownColor: BD, wickVisible: !!L.wick, wickUpColor: WU, wickDownColor: WD });
     this.main = s; this.applyPrec(); setWatermark(this);
+    try { s.attachPrimitive(this.cdPrim()); } catch (e) { this._cd = null; }
     var self = this;
     this.drawer = new P.Drawer({ chart: ch, series: s, el: this.box, bars: function () { return self.disp; }, sec: function () { return self.tfSec(); }, sym: function () { return self.cfg.sym; },
       list: function (sym) { return DRAW[sym]; }, changed: drawChanged, fmt: function (p) { return self.fmt(p); }, T: T, touch: function () { return matchMedia('(pointer: coarse)').matches; },
@@ -842,11 +843,43 @@
     if (curTool && st.active === this.i) this.drawer.setTool(curTool);
     this.mk = LW.createSeriesMarkers(s, []);
   };
+  /* owner 2026-12-15, as on TradingView: the live price line takes the colour of the bar being formed, the up colour while
+     it is rising and the down colour while it is falling (a colour picked in the settings still wins) */
+  Cell.prototype.plCol = function (b) {
+    var L = st.look; if (L.plc) return L.plc;
+    var D = this.disp || []; b = b || D[D.length - 1];
+    if (!b || b.o == null || /^(line|linemk|step|area|baseline|columns)$/.test(this.dType())) return '';
+    return b.c >= b.o ? L.up : L.dn;
+  };
+  Cell.prototype.syncPL = function () {
+    if (!this.main) return; var c = this.plCol();
+    if (c !== this._plc) { this._plc = c; try { this.main.applyOptions({ priceLineColor: c }); } catch (e) { } }
+    if (this._cd && this._cd.req) this._cd.req();
+  };
+  /* the time left on the bar being formed, drawn on the price scale right under the last-price label (TradingView's countdown) */
+  function inkOn(bg) { var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(bg || ''); if (!m) return '#ffffff'; var y = (parseInt(m[1], 16) * 299 + parseInt(m[2], 16) * 587 + parseInt(m[3], 16) * 114) / 1000; return y > 150 ? '#000000' : '#ffffff'; }
+  Cell.prototype.cdPrim = function () {
+    var self = this, cd = this._cd = { txt: '', req: null };
+    var view = {
+      coordinate: function () {
+        var D = self.disp, b = D && D[D.length - 1]; if (!b || !self.main) return -100;
+        var y = self.main.priceToCoordinate(b.c); if (y == null) return -100;
+        var fs = (self.chart.options().layout || {}).fontSize || 12; return y + Math.round(fs * 1.6);
+      },
+      text: function () { return cd.txt; },
+      backColor: function () { return self.plCol() || st.look.line || '#787b86'; },
+      textColor: function () { return inkOn(self.plCol() || st.look.line); },
+      visible: function () { return !!cd.txt && !!st.look.lastLab; },
+      tickVisible: function () { return false; }
+    };
+    return { attached: function (p) { cd.req = p.requestUpdate; }, detached: function () { cd.req = null; }, updateAllViews: function () { },
+      priceAxisViews: function () { return cd.txt ? [view] : []; } };
+  };
   Cell.prototype.applyPrec = function () {
     var pr = this.prec(), tmn = P.isLocal && P.isLocal(this.cfg.sym) && pr === 0 && st.look.prec < 0;
     /* toman (and yen, won, dong …) prices run to hundreds of millions: grouped digits on the axis (only for this series, not the oscillators) */
     var L = st.look;
-    if (this.main) this.main.applyOptions({ lastValueVisible: !!L.lastLab, priceLineVisible: !!L.last, priceLineColor: L.plc || rgba(L.ccol, 0.8), priceLineStyle: L.pls, priceLineWidth: L.plw, title: (this._stt = this.scaleTitle()),
+    if (this.main) this.main.applyOptions({ lastValueVisible: !!L.lastLab, priceLineVisible: !!L.last, priceLineColor: (this._plc = this.plCol()), priceLineStyle: L.pls, priceLineWidth: L.plw, title: (this._stt = this.scaleTitle()),
       priceFormat: tmn ? { type: 'custom', minMove: 1, formatter: function (p) { return Math.round(p).toLocaleString('en-US'); } } : { type: 'price', precision: pr, minMove: Math.pow(10, -pr) } });
     var sc = this.cfg.scale, o = { mode: sc.mode, autoScale: !!sc.auto && !(L.lock && sc.mode === 0), invertScale: !!sc.inv };
     this.chart.priceScale('right').applyOptions(o); if (L.pscale === 'left' || L.pscale === 'both') { try { this.chart.priceScale('left').applyOptions(o); } catch (e) { } }
@@ -1448,7 +1481,7 @@
   Cell.prototype.legendLast = function (b, prev) {
     var leg = $('.pm-ohlc', this.el); if (!leg) return;
     var D = this.disp, n = D.length, live = !b; if (!b) { b = D[n - 1]; prev = D[n - 2]; }
-    if (live) this.tickHooks();
+    if (live) { this.tickHooks(); this.syncPL(); }
     if (!b) { leg.textContent = ''; return; }
     var ch = prev ? (b.c / prev.c - 1) * 100 : 0, cls = b.c >= b.o ? 'up' : 'dn', f = this.fmt.bind(this);
     var LS = st.look, out = '', dc = prev ? b.c - prev.c : 0, tk = LS.sDay && P.tickers && P.tickers.d[this.cfg.sym];
@@ -3912,16 +3945,21 @@
     f.onsubmit = function (e) { e.preventDefault(); var dv = $('input[type=date]', f).value, tv = $('input[type=time]', f).value || '00:00'; var ts = Date.parse(dv + 'T' + tv + ':00Z') / 1000; if (!isFinite(ts)) return; closeModal(); goDate(active(), ts); };
     modal(T('goTo'), f);
   }
+  function cdText(cell) {
+    var D = cell.disp, sec = cell.tfSec(); if (!st.look.cd || !D || !D.length || cell.replay || sec < 60) return '';
+    var t0 = D[D.length - 1].t, end = t0 + sec;
+    if (sec >= 28 * 86400) { var d = new Date(t0 * 1000), m = Math.max(1, Math.round(sec / (30 * 86400))); end = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + m, d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes()) / 1000; }
+    var left = end - Date.now() / 1000;
+    if (left < 0 || left > end - t0) return '';
+    var dd = Math.floor(left / 86400), hh = Math.floor(left % 86400 / 3600), mm = Math.floor(left % 3600 / 60), ss = Math.floor(left % 60);
+    return (dd ? dd + 'd ' : '') + (dd || hh ? String(hh).padStart(2, '0') + ':' : '') + String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
+  }
   function clockTick() {
     var c = $('#pm-clock'); if (c) c.textContent = fmtT(Math.floor(Date.now() / 1000), 'hms') + ' (' + tzLabel() + ')';
     cells.forEach(function (cell) {
-      var e = $('.pm-cd', cell.el); if (!e) return;
-      var D = cell.disp, sec = cell.tfSec(); if (!st.look.cd || !D.length || cell.replay || sec < 60 || !cell.feed || cell.feed.state === 'snap') { e.textContent = ''; return; }
-      var left = D[D.length - 1].t + sec - Date.now() / 1000;
-      if (left < 0 || left > sec) { e.textContent = ''; return; }
-      var dd = Math.floor(left / 86400), hh = Math.floor(left % 86400 / 3600), mm = Math.floor(left % 3600 / 60), ss = Math.floor(left % 60);
-      e.textContent = '⏱ ' + (dd ? dd + 'd ' : '') + (dd || hh ? String(hh).padStart(2, '0') + ':' : '') + String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
-      e.title = T('countdown');
+      var e = $('.pm-cd', cell.el); if (e && e.textContent) e.textContent = '';   /* the countdown lives on the price scale now */
+      if (!cell._cd) return;
+      var t = cdText(cell); if (t !== cell._cd.txt) { cell._cd.txt = t; if (cell._cd.req) cell._cd.req(); }
     });
   }
 
