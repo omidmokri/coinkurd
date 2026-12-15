@@ -520,14 +520,14 @@
       pnSig = h; box.innerHTML = h.replace(/\sid="[^"]*"/g, '');
       /* live numbers change the words, not the layout: the size found for the card is kept until its layout changes */
       var shape = h.replace(/>[^<]*</g, '><');
-      if (shape !== pnShape) { pnShape = shape; pnFitCard(); }
+      if (shape !== pnShape) { pnShape = shape; pnFitCard(); clearTimeout(pnRefit); pnRefit = setTimeout(pnFitCard, 2600); }
       else { var w = box.querySelector('.cd-in') || box.firstElementChild; if (w && pnZ !== 1) w.style.zoom = pnZ.toFixed(2); pnWrap(w); }
     }
     var A = src.querySelectorAll('canvas'), B = box.querySelectorAll('canvas');
     for (var i = 0; i < A.length && i < B.length; i++) try { if (B[i].width !== A[i].width) B[i].width = A[i].width; if (B[i].height !== A[i].height) B[i].height = A[i].height; B[i].getContext('2d').drawImage(A[i], 0, 0); } catch (e) { }
     return true;
   }
-  var pnShape = '', pnZ = 1;
+  var pnShape = '', pnZ = 1, pnRefit = 0;
   /* a row laid out for the wide screen (blocks, chips) wraps onto more lines here instead of shrinking the whole card */
   function pnWrap(w) {
     if (!w) return;
@@ -543,9 +543,12 @@
     pnWrap(w);
     var all = Array.prototype.slice.call(w.querySelectorAll(':scope>*,:scope>*>*'));   /* two levels: deeper rows clip their own overflow */
     /* measured on screen, so the card's own zoom and the panel's are both counted */
+    /* only flowing content counts: glows and badges placed absolutely sit outside on purpose; too wide rows were wrapped above */
+    all = all.filter(function (e) { var p = getComputedStyle(e).position; return p !== 'absolute' && p !== 'fixed'; });
+    var why = '';
     function over() {
       var r = c.getBoundingClientRect(), k;
-      for (k = 0; k < all.length; k++) { var q = all[k].getBoundingClientRect(); if (!q.width && !q.height) continue; if (q.bottom > r.bottom + 1 || q.right > r.right + 1 || q.left < r.left - 1) return true; }
+      for (k = 0; k < all.length; k++) { var q = all[k].getBoundingClientRect(); if (!q.width && !q.height) continue; if (q.bottom > r.bottom + 1) { why = all[k].className || all[k].tagName; return true; } }
       return false;
     }
     while (over() && z > 0.56) { z -= 0.04; w.style.zoom = z.toFixed(2); }
@@ -555,7 +558,7 @@
     if (/[?&]dbg=1/.test(location.search)) {   /* test only: the size the card got */
       var d = $('pnDbg') || document.body.appendChild(Object.assign(document.createElement('pre'), { id: 'pnDbg' }));
       d.style.cssText = 'position:fixed;left:0;bottom:0;z-index:99;font:12px monospace;color:#0f0;background:#000;margin:0;padding:4px';
-      d.textContent = 'z=' + z.toFixed(2) + ' n=' + all.length;
+      d.textContent = 'z=' + z.toFixed(2) + ' n=' + all.length + ' stop=' + why;
     }
   }
   function pnAir(sc) {
