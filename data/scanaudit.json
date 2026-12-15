@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T18:24:40.752096+00:00",
+ "updated_at": "2026-12-15T18:53:20.038650+00:00",
  "window": [
   "2026-09-27T20:00:00+00:00",
   "2026-12-14T18:00:00+00:00"
@@ -12,24 +12,24 @@
  "method": "signed 24h move after findings vs the same coins/directions shifted together by every k hours (exact circular-shift test)",
  "patterns": {
   "ema_death_cross": {
-   "n": 627,
-   "obs": 0.3,
-   "win": 56.0,
+   "n": 622,
+   "obs": 0.29,
+   "win": 55.9,
    "mid": 0.72,
-   "lo": -1.04,
-   "hi": 1.95,
-   "p": 0.407,
+   "lo": -1.14,
+   "hi": 1.97,
+   "p": 0.3939,
    "shifts": 1823,
    "verdict": "no_edge"
   },
   "_all": {
-   "n": 6247,
+   "n": 6238,
    "obs": -0.21,
    "win": 48.4,
    "mid": 0.0,
    "lo": -0.39,
    "hi": 0.28,
-   "p": 0.147,
+   "p": 0.1509,
    "shifts": 1823,
    "verdict": "no_edge"
   },
@@ -56,13 +56,13 @@
    "verdict": "no_edge"
   },
   "volume_spike": {
-   "n": 1570,
+   "n": 1569,
    "obs": -0.65,
    "win": 44.4,
    "mid": 0.01,
    "lo": -0.53,
    "hi": 0.58,
-   "p": 0.0214,
+   "p": 0.0208,
    "shifts": 1823,
    "verdict": "worse"
   },
@@ -78,13 +78,13 @@
    "verdict": "worse"
   },
   "rsi_overbought": {
-   "n": 543,
-   "obs": 1.87,
+   "n": 542,
+   "obs": 1.86,
    "win": 68.3,
    "mid": 0.7,
    "lo": -0.66,
-   "hi": 1.59,
-   "p": 0.0483,
+   "hi": 1.6,
+   "p": 0.0494,
    "shifts": 1823,
    "verdict": "better"
   },
@@ -111,13 +111,13 @@
    "verdict": "no_edge"
   },
   "ema_golden_cross": {
-   "n": 592,
-   "obs": -1.39,
-   "win": 34.3,
+   "n": 590,
+   "obs": -1.38,
+   "win": 34.4,
    "mid": -0.74,
    "lo": -1.62,
-   "hi": 0.14,
-   "p": 0.1366,
+   "hi": 0.16,
+   "p": 0.1399,
    "shifts": 1823,
    "verdict": "no_edge"
   }
