@@ -337,7 +337,7 @@
     if (!d || !d.head || !/\/charts\/[^/]+\//.test(w.location.pathname)) return false;
     var st = d.createElement('style');
     st.textContent = '.ob-crumb,.ob-head,.ob-door,.ob-about,main>.ob-stage,.ob-top,.ob-acts,#ob-toast{display:none!important}' +
-      '#ob.ob-fs{padding:12px 18px!important}html,body{background:#070b1a!important}';
+      '#ob.ob-fs{padding:12px 18px!important}html,body{background:#070b1a!important}*{scrollbar-width:none!important}';
     d.head.appendChild(st);
     var n = 0, t = setInterval(function () {
       if (++n > 40) clearInterval(t);
@@ -377,7 +377,7 @@
     i.style.transition = 'width ' + dur + 's linear'; i.style.width = '100%';
   }
   function side(sc) {
-    $('tvNowT').textContent = sc.title; $('tvNowS').textContent = sc.kicker && sc.kicker !== 'تلویزیون انتخاب' ? sc.kicker : '';
+    $('tvNowT').textContent = sc.title; $('tvNowS').textContent = sc.kicker && sc.kicker !== 'تلویزیون انتخاب' && !(sc.url && sc.mode === 'front') ? sc.kicker : '';   /* over a full screen it would touch the frame's edge */
     var c = $('tvCtx'); c.classList.remove('on');
     if (sc.ctx) setTimeout(function () { c.innerHTML = sc.ctx; c.classList.add('on'); }, 500);
     /* nothing may sit on top of anything else: the QR and the corner tiles appear only where the stage leaves room */
