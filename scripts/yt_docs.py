@@ -57,7 +57,7 @@ def title_of(vid, cache):
 
 
 def safe_name(t):
-    t = re.sub(r'[\\/:*?"<>|​-‏‪-‮\r\n\t]+', " ", t)
+    t = re.sub("[\\\\/:*?\"<>|\u200b\u200e\u200f\u202a-\u202e\r\n\t]+", " ", t)
     t = re.sub(r"\s+", " ", t).strip(" .")
     return (t[:120].strip(" .") or "video")
 
