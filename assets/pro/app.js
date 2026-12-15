@@ -244,6 +244,8 @@
   /* ---------------------------------------------------------------- the chart's look: colours, grid, crosshair, font, scales.
      One set for every chart of the workspace, kept with the workspace (so a shared link carries it too). */
   var FONTS = [['sans', 'Vazirmatn, "Space Grotesk", Tahoma, sans-serif'], ['serif', 'Vazirmatn, Georgia, "Times New Roman", serif'], ['mono', 'ui-monospace, SFMono-Regular, Consolas, monospace'], ['tv', '-apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, Ubuntu, Vazirmatn, sans-serif']];
+  /* owner 2026-12-15: in English the chart's default face is TradingView's own (the 'tv' stack); other languages keep theirs */
+  function chartFont(L) { return L.font === 0 && LANG === 'en' ? FONTS[3][1] : FONTS[L.font][1]; }
   var LOOK0 = {
     theme: 'dark', bg: '#0b0b0c', bg2: '', text: '#b8b8b2', font: 0, fsize: 11,
     up: '#34d399', dn: '#ff5a4d', body: 1, border: 1, wick: 1, hollow: 0, bcol: '', wcol: '', line: '#f7931a', lw: 2,
@@ -557,7 +559,7 @@
     var L = st.look, dark = !isLight(), gvc = rgba(L.gvc || L.grid, L.ga / 100), ghc = rgba(L.ghc || L.grid, L.ga / 100), bd = L.slc || rgba(L.text, 0.22), rv = L.pscale === 'right' || L.pscale === 'both' || L.pscale === 'auto';
     return {
       layout: { background: L.bg2 ? { type: 'gradient', topColor: L.bg, bottomColor: L.bg2 } : { type: 'solid', color: L.bg },
-        textColor: L.text, fontFamily: FONTS[L.font][1], fontSize: L.fsize, attributionLogo: false,
+        textColor: L.text, fontFamily: chartFont(L), fontSize: L.fsize, attributionLogo: false,
         panes: { separatorColor: L.sepc || rgba(L.text, 0.14), separatorHoverColor: rgba(L.ccol, 0.3), enableResize: true } },
       grid: { vertLines: { color: gvc, visible: !!L.gv, style: L.gs | 0 }, horzLines: { color: ghc, visible: !!L.gh, style: L.gs | 0 } },
       rightPriceScale: { visible: rv, alignLabels: !!L.noOv, borderVisible: !!L.border2, borderColor: bd, scaleMargins: { top: L.mtop / 100, bottom: L.mbot / 100 } },
@@ -577,7 +579,7 @@
     var L = st.look, txt = L.wm === 1 || (L.wm === 2 && cell.replay) ? (cell.blind ? '?  ·  ' + tfLabel(cell.blind.base) : L.wmt || P.pair(cell.cfg.sym) + '  ·  ' + tfLabel(cell.cfg.tf)) : '';
     if (cell._wm) { try { cell._wm.detach(); } catch (e) { } cell._wm = null; }
     if (!txt || !LW.createTextWatermark) return;
-    try { cell._wm = LW.createTextWatermark(cell.chart.panes()[0], { horzAlign: 'center', vertAlign: 'center', lines: [{ text: txt, color: rgba(L.wmcol, L.wma / 100), fontSize: L.wmsize, fontFamily: FONTS[L.font][1] }] }); } catch (e) { }
+    try { cell._wm = LW.createTextWatermark(cell.chart.panes()[0], { horzAlign: 'center', vertAlign: 'center', lines: [{ text: txt, color: rgba(L.wmcol, L.wma / 100), fontSize: L.wmsize, fontFamily: chartFont(L) }] }); } catch (e) { }
   }
   function seriesLook(cell) {
     var L = st.look, t = cell.cfg.type, UP = L.up, DN = L.dn, s = cell.main; if (!s) return;
@@ -1816,7 +1818,7 @@
 
   /* ---- Kurdistani Volume: what Lightweight Charts has no series for — its marks, its background
      by the volume trend and its info panel — painted on the indicator's own pane */
-  var KV_LTF = ['', '1m', '3m', '5m', '15m', '30m', '1h', '4h'], kvFont = '';
+  var KV_LTF = ['', '1m', '3m', '5m', '15m', '30m', '1h', '4h'], kvFont = '', kvL = '';
   function KVol(cell, rec) {
     var self = this; this.cell = cell; this.rec = rec; this.vals = null; this.req = function () { };
     function view(z, fn) { return { zOrder: function () { return z; }, renderer: function () { return { draw: function (tg) { tg.useMediaCoordinateSpace(function (sp) { try { fn.call(self, sp.context, sp.mediaSize.width, sp.mediaSize.height); } catch (e) { } }); } }; } }; }
@@ -1842,7 +1844,7 @@
   KVol.prototype.paintTop = function (ctx, W, H) {
     var v = this.vals, q = this.rec.x.p, s = this.rec.list[1], cell = this.cell; if (!v || !s) return;
     var R = this.range();
-    if (!kvFont) { try { kvFont = getComputedStyle(cell.el).fontFamily || 'Vazirmatn,system-ui,sans-serif'; } catch (e) { kvFont = 'system-ui,sans-serif'; } }
+    if (!kvFont || kvL !== LANG) { kvL = LANG; try { kvFont = getComputedStyle(cell.el).fontFamily || 'Vazirmatn,system-ui,sans-serif'; } catch (e) { kvFont = 'system-ui,sans-serif'; } }
     if (R) {
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       var fs = Math.max(8, Math.min(12, R.w * 1.1));
