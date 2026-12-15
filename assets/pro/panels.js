@@ -252,7 +252,7 @@
     if (q) syms = syms.filter(function (s) { var I = P.inst ? P.inst(s) : null; return s.toLowerCase().indexOf(q) >= 0 || (I && I.name && (I.name.fa + I.name.ckb + I.name.ar + I.name.en).toLowerCase().indexOf(q) >= 0); });
     if (W.sort) { var k = W.sort.k, dd = W.sort.d; syms = syms.slice().sort(function (a, b) { var x = P.tickers.d[a], y = P.tickers.d[b]; var va = k === 's' ? a : x ? (k === 'c' ? x.c : x.chg) : null, vb = k === 's' ? b : y ? (k === 'c' ? y.c : y.chg) : null; if (va == null) return 1; if (vb == null) return -1; return (va > vb ? 1 : va < vb ? -1 : 0) * dd; }); }
     want('watch', syms.length > 40 ? syms.slice(0, 30) : syms);
-    var act = A.active() && A.active().cfg.sym, plain = W.sort || W.ff || W.fs || q || !editable(), seq = syms, hid = {}, canDrag = !(W.sort || W.ff || W.fs || q);
+    var act = A.active() && A.active().cfg.sym, plain = W.sort || W.ff || W.fs || q || !editable(), seq = syms, hid = {}, canDrag = !(W.ff || W.fs || q || (W.sort && editable() && sections().length));
     if (!plain && sections().length) {                    /* in its own order: headers between the rows; a collapsed header hides its rows */
       var okSet = {}; syms.forEach(function (x) { okSet[x] = 1; }); seq = []; var cur = null;
       W.col = W.col || {};
@@ -272,13 +272,15 @@
         (editable() ? '<button type="button" class="pm-ib pm-wx" aria-label="' + esc(T('remove')) + '">' + ic('x') + '</button>' : '') + '</div>';
     }).join('') : '<p class="pm-empty">' + esc(W.ff || W.fs ? T('noFlagged') : T('emptyList')) + '</p>';
     wl.classList.toggle('pm-nodrag', !canDrag);
-    if (canDrag) $$('.pm-wg', wl).forEach(function (g) { g.onpointerdown = function (e) { dragRow(e, g, wl, box); }; });
+    /* owner 2026-12-15, as on TradingView: a row is dragged from anywhere on it (with the mouse once it moves a few pixels,
+       on a phone after a short press so a swipe still scrolls the list); a sorted list keeps the order it shows and drops the sort */
+    if (canDrag) $$('.pm-wr', wl).forEach(function (r) { r.onpointerdown = function (e) { rowPress(e, r, wl, box); }; });
     $$('.pm-wr', wl).forEach(function (r) {
       var s = r.getAttribute('data-s');
       $('.pm-wn', r).onclick = function () { A.applySym(s); };
       $('.pm-wf', r).onclick = function (e) { flagMenu(e.currentTarget, s, box); };
       var x = $('.pm-wx', r); if (x) x.onclick = function () { removeFrom(s); rows(box); };
-      r.oncontextmenu = function (e) { e.preventDefault(); rowMenu(r, s, box); };
+      r.oncontextmenu = function (e) { e.preventDefault(); if (dragOn || Date.now() - dragEnd < 400) return; rowMenu(r, s, box); };
       paintRow(r, s);
     });
     $$('.pm-wsec', wl).forEach(function (r) {
@@ -311,14 +313,30 @@
     }
     rows(box);
   }
-  function dragRow(e, g, wl, box) {
-    if (e.button > 0) return;
-    var row = g.closest('.pm-wr'); if (!row) return;
+  var dragOn = false, dragEnd = 0;
+  function rowPress(e, row, wl, box) {
+    if (e.button > 0 || dragOn) return;
+    var t = e.target; if (t.closest && t.closest('.pm-wf, .pm-wx')) return;
+    var grip = t.closest && t.closest('.pm-wg'), touch = e.pointerType === 'touch' || e.pointerType === 'pen';
+    if (grip) { dragRow(e, row, wl, box); return; }
+    var pid = e.pointerId, x0 = e.clientX, y0 = e.clientY, D = document, tm = null;
+    function off() { clearTimeout(tm); D.removeEventListener('pointermove', mv); D.removeEventListener('pointerup', off); D.removeEventListener('pointercancel', off); }
+    function mv(ev) {
+      if (ev.pointerId !== pid) return;
+      var d = Math.max(Math.abs(ev.clientX - x0), Math.abs(ev.clientY - y0));
+      if (touch) { if (d > 8) off(); return; }                 /* a swipe on a phone scrolls the list */
+      if (d > 5) { off(); dragRow(ev, row, wl, box); }
+    }
+    if (touch) tm = setTimeout(function () { off(); try { navigator.vibrate && navigator.vibrate(12); } catch (er) { } dragRow({ clientY: y0, pointerId: pid, button: 0, preventDefault: function () { } }, row, wl, box); }, 320);
+    D.addEventListener('pointermove', mv); D.addEventListener('pointerup', off); D.addEventListener('pointercancel', off);
+  }
+  function dragRow(e, row, wl, box) {
+    if (e.button > 0 || !row) return;
     e.preventDefault();
     var moved = false, y0 = e.clientY, timer = null, lastY = e.clientY;
     /* the row moves in the page while it is dragged, which drops a pointer capture: follow the pointer on the document */
     var pid = e.pointerId, D = document;
-    row.classList.add('pm-drag'); wl.classList.add('pm-dragging');
+    dragOn = true; row.classList.add('pm-drag'); wl.classList.add('pm-dragging');
     function place(y) {
       var items = $$('.pm-wr, .pm-wsec', wl).filter(function (x) { return x !== row; }), before = null;
       for (var i = 0; i < items.length; i++) { var r = items[i].getBoundingClientRect(); if (y < r.top + r.height / 2) { before = items[i]; break; } }
@@ -330,14 +348,17 @@
       if (d) { wl.scrollTop += d; place(lastY); }
     }
     function mv(ev) { if (ev.pointerId !== pid) return; ev.preventDefault(); lastY = ev.clientY; if (Math.abs(ev.clientY - y0) > 3) place(ev.clientY); }
+    function tmv(ev) { if (ev.cancelable) ev.preventDefault(); }   /* a finger that drags a row does not scroll the page */
+    function clk(ev) { ev.stopPropagation(); ev.preventDefault(); }  /* the click that ends a drag does not open the symbol */
     timer = setInterval(edge, 30);
     function end(ev) {
       if (ev && ev.pointerId !== pid) return;
-      clearInterval(timer); D.removeEventListener('pointermove', mv); D.removeEventListener('pointerup', end); D.removeEventListener('pointercancel', end);
-      row.classList.remove('pm-drag'); wl.classList.remove('pm-dragging');
-      if (moved) commitOrder(wl, box);
+      clearInterval(timer); D.removeEventListener('pointermove', mv); D.removeEventListener('pointerup', end); D.removeEventListener('pointercancel', end); D.removeEventListener('touchmove', tmv, { passive: false });
+      row.classList.remove('pm-drag'); wl.classList.remove('pm-dragging'); dragOn = false; dragEnd = Date.now();
+      D.addEventListener('click', clk, true); setTimeout(function () { D.removeEventListener('click', clk, true); }, 60);
+      if (moved) { if (W.sort) { W.sort = null; saveW(); } commitOrder(wl, box); }
     }
-    D.addEventListener('pointermove', mv, { passive: false }); D.addEventListener('pointerup', end); D.addEventListener('pointercancel', end);
+    D.addEventListener('pointermove', mv, { passive: false }); D.addEventListener('pointerup', end); D.addEventListener('pointercancel', end); D.addEventListener('touchmove', tmv, { passive: false });
   }
   function moveBy(s, d, box) {
     var wl = $('.pm-wl', box), row = wl && wl.querySelector('.pm-wr[data-s="' + s + '"]'); if (!row) return;
