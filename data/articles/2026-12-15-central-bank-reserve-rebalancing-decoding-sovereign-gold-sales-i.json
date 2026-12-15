@@ -1,0 +1,778 @@
+{
+ "slug": "2026-12-15-central-bank-reserve-rebalancing-decoding-sovereign-gold-sales-i",
+ "date": "2026-12-15",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-15T23:42:44+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "GOLD",
+  "SILVER",
+  "DXY",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-14",
+   "close": 3689.6,
+   "chg_1d": -1.45,
+   "chg_1w": -2.52,
+   "chg_1m": -5.04,
+   "chg_1y": -14.45,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "SILVER",
+   "name": "Silver (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-14",
+   "close": 41.73,
+   "chg_1d": -3.61,
+   "chg_1w": -6.51,
+   "chg_1m": -16.49,
+   "chg_1y": -34.72,
+   "source": "COMEX silver futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SI%3DF/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 105.92,
+   "chg_1d": 0.39,
+   "chg_1w": 1.22,
+   "chg_1m": 2.67,
+   "chg_1y": 7.7,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-14",
+   "close": 4.859,
+   "chg_1d": -0.49,
+   "chg_1w": -2.9,
+   "chg_1m": -4.78,
+   "chg_1y": 17.34,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-14",
+   "close": 4.86,
+   "chg_1m": -0.24,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     2,
+     3,
+     4
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   [
+    [],
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     3
+    ],
+    [
+     10,
+     11
+    ]
+   ],
+   [
+    [
+     10,
+     12,
+     2
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [],
+    [
+     10
+    ]
+   ],
+   [
+    [],
+    [
+     1
+    ],
+    [
+     13,
+     14
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    2
+   ],
+   [
+    1
+   ],
+   [
+    3
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    1
+   ],
+   []
+  ],
+  "terms": [
+   [],
+   [
+    1,
+    5
+   ],
+   [
+    7
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [
+     {
+      "expr": "4.65 ÷ 7.2",
+      "result": "0.6458",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "80 - 36",
+      "result": "44",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "36 ÷ 80 × 100",
+      "result": "45",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1.5 ÷ 100",
+      "result": "1500",
+      "given": {
+       "hypothetical account (USD)": 100000.0,
+       "risk per trade (%)": 1.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "3689.6 × (1 - 2 ÷ 100)",
+      "result": "3615.808",
+      "given": {}
+     },
+     {
+      "expr": "3689.6 - 3615.808",
+      "result": "73.792",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Central Bank Reserve Rebalancing: Decoding Sovereign Gold Sales in High Yield Regimes",
+   "dek": "Learn how elevated bond yields prompt central bank reallocations and how macro traders can evaluate sovereign supply shocks across commodity markets.",
+   "sections": [
+    {
+     "h": "Context: Sovereign Balance Sheet Stress and Recent Central Bank Gold Sales",
+     "t": [
+      "The Reserve Bank of Australia announced it sold nearly half its gold holdings, liquidating around 36 metric tons to convert the asset into liquid foreign currency. Assistant Governor Christopher Kent stated that the principal reason the RBA holds official reserve assets is to intervene in the foreign exchange market to support the Australian dollar if required.",
+      "This liquidation marks the RBA's first gold divestment since 1997, altering a position that had remained consistent at 80 metric tons for three decades. The central bank began selling in late September at an average price of $4,140 per troy ounce and completed trades before mid-November, generating 7.2 billion Australian dollars ($4.65 billion USD) in proceeds. This yield exchange represents an implicit conversion rate of 0.6458 USD per Australian dollar.",
+      "New York Federal Reserve President John Williams noted that further monetary policy tightening will likely be appropriate, pointing to unemployment falling to as low as 3.75% and inflation returning to the 2% target by 2029. In market pricing, Kalshi implied odds indicate a 78.9% probability of a 25 basis point rate hike at the January 27, 2027 meeting, while the U.S. 10-year Treasury yield traded at 4.859% on December 14, 2026."
+     ]
+    },
+    {
+     "h": "The Theoretical Framework: Sovereign Portfolio Optimization and Yield Opportunity Cost",
+     "t": [
+      "Central bank reserve management operates under a continuous trade-off between liquidity, security, and yield return. Sovereign entities hold foreign exchange reserves and precious metals to absorb balance-of-payment shocks, settle foreign debt, and maintain intervention capability during domestic currency weakness.",
+      "Physical gold provides ultimate credit-risk immunity but pays zero coupon yield. When short-term foreign sovereign risk-free rates rise, the foregone interest—or opportunity cost—of holding bullion expands significantly. Consequently, sovereign portfolio models dictate shifting out of static store-of-value assets into short-duration interest-bearing instruments to protect net interest income and improve foreign exchange intervention readiness.",
+      "When short-term sovereign paper offers high nominal returns, track official balance sheet updates for central bank portfolio adjustments. Sovereign entities frequently reallocate non-earning assets into liquid cash instruments to prepare for exchange rate stabilization."
+     ]
+    },
+    {
+     "h": "Academic Findings: How Interest Rate Differentials Trigger Central Bank Rebalancing",
+     "t": [
+      "A paper demonstrated that currency pegs, international trade flows, and financial flows act as principal determinants of foreign exchange reserve composition, exhibiting striking stability over time.",
+      "Research evaluated sovereign reserve accumulation in emerging markets, concluding that while reserves provide precautionary insurance against volatility in capital flows, a large fraction of reserves could be diversified into less liquid but higher-yielding foreign assets. Additionally, a study showed that foreign demand for U.S. safe assets generates a convenience yield linked to U.S. dollar valuation via the Treasury basis.",
+      "Geopolitical sanctions also influence central bank reserve composition. A study analyzed the G7 asset freezes on Russian central bank holdings, demonstrating how central monetary authorities have been enlisted in monetary and financial warfare. Historical precedents, such as the collapse of the Gold Pool, emphasize that inflationary U.S. policies weakened confidence in the dollar."
+     ]
+    },
+    {
+     "h": "Step-by-Step Trader Application: Tracking Central Bank Reserve Flows and Gold Sensitivity",
+     "t": [
+      "To systematically evaluate potential central bank supply shocks and gold price movements, macro traders can adopt the following structured workflow:",
+      "Monitor sovereign benchmark yield levels, particularly the U.S. 10-year Treasury yield.",
+      "Review official central bank statements to detect physical divestment programs and foreign currency proceeds.",
+      "Assess macroeconomic policy expectations by monitoring rate hike probabilities on market platforms such as Kalshi.",
+      "Monitor futures settlement prices, such as COMEX gold and silver."
+     ]
+    },
+    {
+     "h": "Worked Example: Analyzing Today's US10Y Yields, DXY Levels, and Gold Liquidation Trajectory",
+     "t": [
+      "Consider a macro trader evaluating the reserve reallocation by the Reserve Bank of Australia alongside market data on December 14, 2026. The U.S. 10-year Treasury yield closed at 4.859%, the US Dollar Index (DXY) settled at 105.92, and COMEX gold futures closed at $3,689.6 per troy ounce.",
+      "To calculate the remaining gold holdings of the Reserve Bank of Australia after its reported liquidation, the trader subtracts the 36 metric tons sold from the initial 80 metric ton reserve, leaving 44 metric tons.",
+      "Dividing 36 metric tons by the initial 80 metric tons shows that the RBA liquidated 45 percent of its total gold holdings.",
+      "For a hypothetical trading account of $100,000 USD risk-managed at 1.5 percent per trade, the maximum risk budget is $1,500 USD.",
+      "With COMEX gold futures at $3,689.6 per troy ounce and a stop-loss set 2 percent below entry at $3,615.808, the dollar risk per ounce is $73.792."
+     ]
+    },
+    {
+     "h": "Risk Factors and Common Pitfalls When Trading Sovereign Reserve Activity",
+     "t": [
+      "Macro traders analyzing official reserve shifts must remain aware of specific institutional and market execution risks:",
+      "Central bank liquidations can be executed prior to public reporting, meaning official announcements lag sales.",
+      "Bond yields can rise while store-of-value assets buckle, though safe-haven demand during equity sell-offs can cause Treasury yields to fall."
+     ]
+    }
+   ],
+   "checklist": [
+    "Track U.S. Treasury yield movements (US10Y).",
+    "Check official central bank statements for changes in physical gold reserves and currency proceeds.",
+    "Monitor interest rate target probabilities on Kalshi to gauge policy tightening expectations.",
+    "Calculate trade position sizing using fixed risk percentages before placing orders in futures markets."
+   ],
+   "mistakes": [
+    "Ignoring foreign exchange intervention requirements when analyzing central bank asset allocations.",
+    "Taking leveraged commodity positions without adjusting stop-loss distances for yield-driven market volatility."
+   ],
+   "terms": [
+    [
+     "Opportunity Cost of Capital",
+     "The foregone interest or investment return resulting from holding a non-yielding asset instead of an interest-bearing financial instrument."
+    ],
+    [
+     "Foreign Exchange Reserves",
+     "Foreign currency held by a central monetary authority to support domestic currency stability."
+    ],
+    [
+     "Treasury Basis",
+     "The yield gap between U.S. government bonds and currency-hedged foreign sovereign bonds, reflecting international demand for U.S. safe assets."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "بازتنظیم ذخایر بانک‌های مرکزی: تحلیل رمزگشایی فروش طلا توسط حاکمیت‌ها در رژیم‌های بازدهی بالا",
+   "dek": "بیاموزید چگونه افزایش بازدهی اوراق قرضه موجب بازتخصیص دارایی‌ها توسط بانک‌های مرکزی می‌شود و چگونه معامله‌گران کلان می‌توانند شوک‌های عرضه حاکمیتی را در بازارهای کمودیتی ارزیابی کنند.",
+   "sections": [
+    {
+     "h": "زمینه‌سازی: فشار بر ترازنامه حاکمیتی و فروش‌های اخیر طلا توسط بانک‌های مرکزی",
+     "t": [
+      "بانک مرکزی استرالیا (Reserve Bank of Australia) اعلام کرد که نزدیک به نیمی از ذخایر طلای خود را به فروش رسانده و حدود 36 تن متری را نقد کرده تا این دارایی را به ارزهای خارجی نقدپذیر تبدیل کند. کریستوفر کنت، معاون فرماندار این بانک اظهار داشت که دلیل اصلی نگهداری دارایی‌های ذخیره رسمی توسط RBA، مداخله در بازار ارز برای حمایت از دلار استرالیا در صورت نیاز است.",
+      "این نقدسازی، نخستین خروج RBA از سرمایه‌گذاری طلا از سال 1997 محسوب می‌شود و موضعی را که برای سه دهه در سطح 80 تن متری ثابت مانده بود، تغییر می‌دهد. بانک مرکزی فروش خود را در اواخر سپتامبر با میانگین قیمت 4,140 دلار به ازای هر اونس تروا آغاز کرد و معامله را پیش از اواسط نوامبر به پایان رساند که 7.2 میلیارد دلار استرالیا (4.65 میلیارد دلار آمریکا) عایدی به همراه داشت. این تبادل بازدهی، نشان‌دهنده نرخ تبدیل ضمنی 0.6458 دلار آمریکا به ازای هر دلار استرالیا است.",
+      "جان ویلیامز، رئیس فدرال رزرو نیویورک خاطرنشان کرد که انقباض بیشتر سیاست پولی احتمالاً مناسب خواهد بود و به کاهش نرخ بیکاری تا 3.75% و بازگشت تورم به هدف 2% تا سال 2029 اشاره کرد. در قیمت‌گذاری بازار، احتمالات ضمنی Kalshi نشان‌دهنده شانس 78.9% برای افزایش 25 واحد پایه‌ای نرخ بهره در نشست 27 ژانویه 2027 است، در حالی که بازدهی اوراق 10 ساله خزانه داری آمریکا در 14 دسامبر 2026 در سطح 4.859% معامله شد."
+     ]
+    },
+    {
+     "h": "چارچوب نظری: بهینه‌سازی سبد دارایی‌های حاکمیتی و هزینه فرصت بازدهی",
+     "t": [
+      "مدیریت ذخایر بانک مرکزی تحت یک موازنه مداوم میان نقدشوندگی، امنیت و بازدهی عمل می‌کند. نهادهای حاکمیتی ذخایر ارزی و فلزات گرانبها را برای جذب شوک‌های تراز پرداخت‌ها، تسویه دیون خارجی و حفظ توانایی مداخله در زمان تضعیف ارز داخلی نگهداری می‌کنند.",
+      "طلای فیزیکی مصونیت کامل در برابر ریسک اعتباری ایجاد می‌کند اما هیچ بازدهی کوپنی پرداخت نمی‌کند. هنگامی که نرخ‌های بدون ریسک حاکمیتی خارجی در کوتاه‌مدت افزایش می‌یابند، سود از دست رفته—یا هزینه فرصت—نگهداری شمش طلا به شدت گسترش می‌یابد. در نتیجه، مدل‌های سبد دارایی حاکمیتی حکم می‌کنند که سرمایه‌ها از دارایی‌های ثابت حفظ ارزش به سمت ابزارهای درآمد ثابت کوتاه‌مدت سوق داده شوند تا از درآمد خالص بهره محافظت شده و آمادگی برای مداخله ارزی بهبود یابد.",
+      "هنگامی که اوراق حاکمیتی کوتاه‌مدت بازدهی اسمی بالایی ارائه می‌دهند، به‌روزرسانی‌های رسمی ترازنامه را برای بررسی تعدیلات سبد دارایی بانک مرکزی دنبال کنید. نهادهای حاکمیتی اغلب دارایی‌های فاقد درآمد را مجدداً به ابزارهای نقدینگی نقدینه‌محور تخصیص می‌دهند تا برای تثبیت نرخ ارز آماده شوند."
+     ]
+    },
+    {
+     "h": "یافته‌های دانشگاهی: چگونه تفاوت‌های نرخ بهره موجب بازتنظیم دارایی‌های بانک مرکزی می‌شوند",
+     "t": [
+      "یک مقاله علمی نشان داد که میخکوب‌های ارزی، جریان‌های تجارت بین‌الملل و جریان‌های مالی به عنوان تعیین‌کننده‌های اصلی ترکیب ذخایر ارزی عمل می‌کنند و ثبات چشمگیری را در طول زمان به نمایش می‌گذارند.",
+      "پژوهشی به ارزیابی انباشت ذخایر حاکمیتی در بازارهای نوظهور پرداخت و به این نتیجه رسید که اگرچه ذخایر پوششی احتیاطی در برابر نوسانات جریان سرمایه ایجاد می‌کنند، اما بخش بزرگی از ذخایر می‌تواند به دارایی‌های خارجی کم‌نقدتر اما با بازدهی بالاتر تنوع‌بخشی شود. علاوه بر این، مطالعه‌ای نشان داد که تقاضای خارجی برای دارایی‌های امن آمریکا، بازدهی رفاهی (convenience yield) ایجاد می‌کند که از طریق مبنای خزانه‌داری (Treasury basis) به ارزش‌گذاری دلار آمریکا متصل است.",
+      "تحریم‌های ژئوپلیتیک نیز بر ترکیب ذخایر بانک‌های مرکزی تاثیر می‌گذارند. مطالعه‌ای مسدودسازی دارایی‌های بانک مرکزی روسیه توسط G7 را تحلیل کرد و نشان داد که چگونه مقامات پولی مرکزی در جنگ‌های پولی و مالی به کار گرفته شده‌اند. پیشینه‌های تاریخی، مانند فروپاشی Gold Pool، تاکید می‌کنند که سیاست‌های تورمی آمریکا اعتماد به دلار را تضعیف کرد."
+     ]
+    },
+    {
+     "h": "کاربرد گام به گام برای معامله‌گران: ردیابی جریان‌های ذخایر بانک مرکزی و حساسیت طلا",
+     "t": [
+      "برای ارزیابی سیستماتیک شوک‌های عرضه احتمالی بانک مرکزی و حرکات قیمت طلا، معامله‌گران کلان می‌توانند گردش کار ساختاریافته زیر را به کار گیرند:",
+      "سطوح بازدهی اوراق قرضه شاخص حاکمیتی، به ویژه بازدهی اوراق 10 ساله خزانه‌داری آمریکا را زیر نظر بگیرید.",
+      "بیانیه‌های رسمی بانک مرکزی را مرور کنید تا برنامه‌های خروج از سرمایه‌گذاری فیزیکی و عایدی‌های ارزی را شناسایی کنید.",
+      "انتظارات سیاست‌های کلان اقتصادی را با رصد احتمالات افزایش نرخ بهره در پلتفرم‌های بازار مانند Kalshi ارزیابی کنید.",
+      "قیمت‌های تسویه قراردادهای آتی، مانند طلای COMEX و نقره را رصد کنید."
+     ]
+    },
+    {
+     "h": "نمونه کاربردی: تحلیل بازدهی امروز US10Y، سطوح DXY و مسیر نقدسازی طلا",
+     "t": [
+      "معامله‌گر کلانی را در نظر بگیرید که بازتخصیص ذخایر توسط Reserve Bank of Australia را همراه با داده‌های بازار در 14 دسامبر 2026 ارزیابی می‌کند. بازدهی اوراق 10 ساله خزانه‌داری آمریکا در 4.859% بسته شد، شاخص دلار آمریکا (DXY) در 105.92 قرار گرفت و معاملات آتی طلای COMEX در $3,689.6 به ازای هر اونس تروا بسته شد.",
+      "برای محاسبه باقی‌مانده ذخایر طلای Reserve Bank of Australia پس از نقدسازی گزارش‌شده، معامله‌گر 36 تن متری فروخته شده را از ذخیره اولیه 80 تن متری کسر می‌کند که 44 تن متری باقی می‌ماند.",
+      "تقسیم 36 تن متری بر 80 تن متری اولیه نشان می‌دهد که RBA معادل 45 درصد از کل ذخایر طلای خود را نقد کرده است.",
+      "برای یک حساب معاملاتی فرضی $100,000 دلاری که ریسک آن در سطح 1.5 درصد در هر معامله مدیریت می‌شود، حداکثر بودجه ریسک $1,500 دلار است.",
+      "با قرار داشتن معاملات آتی طلای COMEX در $3,689.6 به ازای هر اونس تروا و تعیین stop-loss در 2 درصد پایین‌تر از نقطه ورود در $3,615.808، ریسک دلاری به ازای هر اونس $73.792 است."
+     ]
+    },
+    {
+     "h": "فاکتورهای ریسک و اشتباهات رایج هنگام معامله بر اساس فعالیت ذخایر حاکمیتی",
+     "t": [
+      "معامله‌گران کلان که تغییرات ذخایر رسمی را تحلیل می‌کنند باید از ریسک‌های اجرایی خاص نهادی و بازاری آگاه باشند:",
+      "نقدسازی‌های بانک مرکزی می‌تواند پیش از گزارش‌دهی عمومی اجرا شود، به این معنی که اعلامیه‌های رسمی عقب‌تر از فروش‌های واقعی هستند.",
+      "بازدهی اوراق قرضه می‌تواند همزمان با سقوط دارایی‌های حفظ ارزش افزایش یابد، اگرچه تقاضا برای پناهگاه امن در طول ریزش بازار سهام می‌تواند باعث افت بازدهی اوراق خزانه‌داری شود."
+     ]
+    }
+   ],
+   "checklist": [
+    "حرکات بازدهی اوراق خزانه‌داری آمریکا (US10Y) را ردیابی کنید.",
+    "بیانیه‌های رسمی بانک مرکزی را برای تغییرات در ذخایر طلای فیزیکی و عایدی‌های ارزی بررسی کنید.",
+    "احتمالات نرخ بهره هدف را در Kalshi رصد کنید تا انتظارات انقباض پولی را بسنجید.",
+    "پیش از ثبت سفارش در بازارهای آتی، حجم موقعیت معاملاتی را با استفاده از درصدهای ریسک ثابت محاسبه کنید."
+   ],
+   "mistakes": [
+    "نادیده گرفتن الزامات مداخله ارزی هنگام تحلیل تخصیص دارایی‌های بانک مرکزی.",
+    "اتخاذ موقعیت‌های اهرم‌دار در کمودیتی‌ها بدون تعدیل فاصله stop-loss برای نوسانات بازار ناشی از بازدهی."
+   ],
+   "terms": [
+    [
+     "Opportunity Cost of Capital",
+     "سود یا بازده سرمایه‌گذاری فوت‌شده ناشی از نگهداری یک دارایی فاقد بازده به جای یک ابزار مالی دارای بهره."
+    ],
+    [
+     "Foreign Exchange Reserves",
+     "ارز خارجی نگهداری‌شده توسط مقام پولی مرکزی برای حمایت از ثبات ارز داخلی."
+    ],
+    [
+     "Treasury Basis",
+     "شکاف بازدهی بین اوراق قرضه دولتی آمریکا و اوراق قرضه حاکمیتی خارجی پوشش‌داده‌شده ارزی که منعکس‌کننده تقاضای بین‌المللی برای دارایی‌های امن آمریکا است."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێکخستنەوەی یەدەکەکانی بانکی ناوەندی: شیکردنەوەی فرۆشتنی زێڕی حکومی لە ڕژێمەکانی داھاتی بەرزدا",
+   "dek": "فێربە چۆن بەرزبوونەوەی داھاتی سەنەدات دەبێتە ھۆی سەرلەنوێ تەرخانکردنەوەی داراییەکانی بانکی ناوەندی و چۆن بازرگانانی ماکرۆ دەتوانن شۆکەکانی خستنەڕووی حکومی لەسەر تەواوی بازاڕەکانی کاڵا ھەڵبسەنگێنن.",
+   "sections": [
+    {
+     "h": "زەمینە: پەستانی پەڕەی هاوسەنگیی حکومی و فرۆشتنەکانی ئەمدوایەی زێڕ لەلایەن بانکی ناوەندییەوە",
+     "t": [
+      "بانکی یەدەکی ئوسترالیا ڕایگەیاند کە نزیکەی نیوەی داراییەکانی زێڕی خۆی فرۆشتووە، کە نزیکەی 36 تۆنی مەتری دەبێت بۆ ئەوەی ئەم داراییە بگوڕێتەوە بۆ دراوی بیانی نەقد. جێگری پارێزگار Christopher Kent ڕایگەیاند کە هۆکاری سەرەکی ڕاگرتنی داراییەکانی یەدەکی فەرمی لەلایەن RBAوە دەستوەردانە لە بازاڕی ئاڵوگۆڕی دراوی بیانی بۆ پشتیوانیکردن لە دۆلاری ئوسترالی لە صورتێکدا ئەگەر پێویست بکات.",
+      "ئەم داماڵینی سەرمایەیە یەکەمین کەمکردنەوەی زێڕی RBAیە لە ساڵی 1997ەوە، کە گۆڕانکاری بەسەر پێگەیەکدا هێنا کە بۆ ماوەی سێ دەیە لە 80 تۆنی مەتریدا بە جێگیری مابووەوە. بانکی ناوەندی لە کۆتایی مانگی سێپتەمبەردا دەستی بە فرۆشتن کرد بە تێکڕای نرخی $4,140 بۆ هەر ئۆنسەیەکی تڕۆیی و پێش ناوەڕاستی تشرینی دووەم مامەڵەکانی تەواو کرد، کە 7.2 ملیار دۆلاری ئوسترالی ($4.65 ملیار دۆلاری ئەمریکی) داھاتی لێکەوتەوە. ئەم ئاڵوگۆڕی داھاتە گوزارشت لە ڕێژەیەکی گۆڕینەوەی ناڕاستەوخۆی 0.6458 USD بۆ هەر دۆلارێکی ئوسترالی دەکات.",
+      "سەرۆکی بانکی فیدراڵی یەدەک لە نیۆیۆرک John Williams ئاماژەی بەوە دا کە توندکردنەوەی زیاتری سیاسەتی نەقدی ئەگەری هەیە گونجاو بێت، بە ئاماژەدان بە دابەزینی بێکاری بۆ ئاستی نزم کە 3.75%ە و گەڕانەوەی هەڵئاوسان بۆ ئامانجی 2% تا ساڵی 2029. لە نرخاندنی بازاڕدا، ئەگەرەکانی سەر Kalshi ئاماژە بە ئەگەری 78.9% دەکەن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027، لە کاتێکدا داھاتی سەنەدی 10 ساڵەی گەنجینەی ئەیالەتە یەکگرتووەکان لە 14ی کانوونی اولی 2026دا بە 4.859% مامەڵەی پێوەکرا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی تیۆری: گونجاندنی پۆرتفۆلیۆی حکومی و تێچووی دەرفەتی داھات",
+     "t": [
+      "بەڕێوەبردنی یەدەکەکانی بانکی ناوەندی لە چوارچێوەی هاوسەنگییەکی بەردەوامدا کاردەکات لە نێوان نەقدییەت، ئاسایش، و گەڕانەوەی داھات. قەوارە حکومییەکان یەدەکەکانی ئاڵوگۆڕی دراوی بیانی و کانزا بەنرخەکان ڕادەگرن بۆ مژینی شۆکەکانی تەرازوی پەیوەندییە نێودەوڵەتییەکان، دانانی قەرزی بیانی، و پاراستنی توانای دەستوەردان لە کاتی بێهێزبوونی دراوی ناوخۆییدا.",
+      "زێڕی فیزیکی بەرگری تەواو لە مەترسیی کادیر دابین دەکات بەڵام هیچ کوپۆنێکی داھات نادات. کاتێک ڕێژەی بێ مەترسیی حکومی بیانی کورتخایەن بەرز دەبێتەوە، سوودی لەدەستچوو—یاخود تێچووی دەرفەت—لە ڕاگرتنی زێڕ بە شێوەیەکی بەرچاو زیاد دەکات. لە ئەنجامدا، مۆدێلەکانی پۆرتفۆلیۆی حکومی ڕێنمایی دەکەن لە جێهێشتنی داراییە جێگیرەکانی پاراستنی بەها بەرەو ئامرازەکانی کورتخایەنی سوودبەخش بۆ پاراستنی داھاتی سوودی پاک و باشترکردنی ئامادەیی دەستوەردان لە ئاڵوگۆڕی دراوی بیانیدا.",
+      "کاتێک کاغەزە حکومییە کورتخایەنەکان داھاتی سەرهێڵی بەرز پێشکەش دەکەن، چاودێری نوێکردنەوە فەرمییەکانی پەڕەی هاوسەنگی بکە بۆ گونجاندنی پۆرتفۆلیۆی بانکی ناوەندی. قەوارە حکومییەکان زۆرجار داراییە بێ-داھاتەکان سەرلەنوێ تەرخان دەکەنەوە بۆ ئامرازەکانی نەقدی شل بۆ ئامادەکاری ئارامکردنەوەی ڕێژەی ئاڵوگۆڕ."
+     ]
+    },
+    {
+     "h": "دۆزینەوە ئەکادیمییەکان: چۆن جیاوازییەکانی ڕێژەی سوود دەبێتە هۆی ڕێکخستنەوەی بانکی ناوەندی",
+     "t": [
+      "تەوەرەیەک دەریخست کە بەستنەوەی دراوەکان، ڕەوتەکانی بازرگانی نێودەوڵەتی، و ڕەوتە داراییەکان وەک دیاریکەری سەرەکی پێکاتەی یەدەکی ئاڵوگۆڕی دراوی بیانی کاردەکەن، کە سەقامگیرییەکی سەرسوڕهێنەر بە تێپەڕبوونی کات نیشان دەدەن.",
+      "توێژینەوەیەک کەڵەکەکردنی یەدەکی حکومی لە بازاڕە تازەپێگەیشتووەکاندا هەڵسەنگاند، بەو ئەنجامەی گەیشت کە لەکاتێکدا یەدەکەکان دڵنیایی خۆپارێزی دژ بە نەسەقامگیری لە ڕەوتی سەرمایە دابین دەکەن، بەشێکی گەورەی یەدەکەکان دەکرێت هەمەجۆر بكرێن بۆ دارایی بیانی کەمتر نەقد بەڵام بە داھاتی بەرزتر. جگە لەوەش، توێژینەوەیەک نیشانیدا کە داواکاری بیانی بۆ داراییە ئارامەکانی ئەمریکا داھاتێکی ئاسانکاری (convenience yield) دروست دەکات کە بە بەهادانی دۆلاری ئەمریکییەوە لە ڕێگەی مەودای گەنجینەوە (Treasury basis) بەستراوەتەوە.",
+      "سزاکانی جیۆپۆلەتیکیش کاردەبڕنە سەر پێکاتەی یەدەکی بانکی ناوەندی. توێژینەوەیەک شیکردنەوەی بۆ سڕکردنی داراییەکانی فیدرالی ڕووسیا لەلایەن G7 کرد، کە نیشانیدا چۆن دەسەڵاتە نەقدییە ناوەندییەکان لە جەنگی نەقدی و داراییدا بەکارهێنراون. پێشینە مێژوویییەکان، وەک داڕمانی Gold Pool، جەخت لەوە دەکەنەوە کە سیاسەتەکانی هەڵئاوسانی ئەمریکا متمانەی بە دۆلار بێهێز کرد."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی هەنگاو بە هەنگاوی بازرگان: بەدواداچوونی ڕەوتی یەدەکی بانکی ناوەندی و هەستیاریی زێڕ",
+     "t": [
+      "بۆ هەڵسەنگاندنی بەسیستەمیی شۆکەکانی ئەگەری خستنەڕووی بانکی ناوەندی و جوڵەی نرخەکانی زێڕ، بازرگانانی ماکرۆ دەتوانن ئەم ڕێڕەوە کارەی خوارەوە بگرنە بەر:",
+      "چاودێریکردنی ئاستی داھاتی پێوەری حکومی، بە تایبەتی داھاتی سەنەدی 10 ساڵەی گەنجینەی ئەمریکا.",
+      "پێداچوونەوەی ڕاگەیەندراوە فەرمییەکانی بانکی ناوەندی بۆ دۆزینەوەی بەرنامەکانی داماڵینی فیزیکی و داھاتەکانی دراوی بیانی.",
+      "هەڵسەنگاندنی چاوەڕوانییەکانی سیاسەتی ئابووری کلکی بە چاودێریکردنی ئەگەرەکانی بەرزکردنەوەی ڕێژەی سوود لەسەر پلاتفۆرمەکانی بازاڕ وەک Kalshi.",
+      "چاودێریکردنی نرخەکانی یەکلاکردنەوەی گرێبەستە ئاییندەییەکان، وەک زێڕ و زیوی COMEX."
+     ]
+    },
+    {
+     "h": "نموونەی شیکارکراو: شیکردنەوەی داھاتی ئەمڕۆی US10Y، ئاستەکانی DXY، و ڕێڕەوی گۆڕینەوەی زێڕ بۆ نەقد",
+     "t": [
+      "بازرگانێکی ماکرۆ لەبەرچاو بگرە کە هەڵسەنگاندن بۆ سەرلەنوێ تەرخانکردنەوەی یەدەکەکانی بانکی یەدەکی ئوسترالیا دەکات لەگەڵ داتاکانی بازاڕ لە 14ی کانوونی اولی 2026. داھاتی سەنەدی 10 ساڵەی گەنجینەی ئەمریکا لە 4.859% داخرا، پێوەری دۆلاری ئەمریکی (DXY) لە 105.92 جێگیر بوو، و گرێبەستە ئاییندەییەکانی زێڕی COMEX لە $3,689.6 بۆ هەر ئۆنسەیەکی تڕۆیی داخرا.",
+      "بۆ هەژمارکردنی پاشماوەی داراییەکانی زێڕی بانکی یەدەکی ئوسترالیا دوای داماڵینە ڕاگەیەندراوەکەی، بازرگانەکە 36 تۆنی مەتری فرۆشراو لە یەدەکی سەرەتایی 80 تۆنی مەتری کەم دەکاتەوە، کە 44 تۆنی مەتری دەمێنێتەوە.",
+      "دابەشکردنی 36 تۆنی مەتر بەسەر 80 تۆنی مەتری سەرەتاییدا نیشانی دەدات کە RBA ڕێژەی 45 سەدی تەواوی داراییەکانی زێڕی خۆی داماڵیوە.",
+      "بۆ ئەژمارێکی بازرگانی گریمانەیی $100,000 USD کە مەترسییەکەی بە 1.5 سەد بۆ هەر مامەڵەیەک بەڕێوەدەبرێت، زۆرترین بوودجەی مەترسی $1,500 USDیە.",
+      "لەگەڵ گرێبەستە ئاییندەییەکانی زێڕی COMEX لە $3,689.6 بۆ هەر ئۆنسەیەکی تڕۆیی و دابینکردنی ڕاگرتنی زیان (stop-loss) بە ڕێژەی 2 سەد لە خوار چوونه‌ژووره‌وه‌ لە $3,615.808، مەترسیی دۆلار بۆ هەر ئۆنسەیەک $73.792 دەبێت."
+     ]
+    },
+    {
+     "h": "هۆکارەکانی مەترسی و هەڵە باوەکان لە کاتی بازرگانیکردن بە چالاکیی یەدەکی حکومییەوە",
+     "t": [
+      "بازرگانانی ماکرۆ کە شیکردنەوە بۆ گۆڕانکارییەکانی یەدەکی فەرمی دەکەن دەبێت ئاگاداری مەترسییە تایبەتەکانی جێبەجێکردنی دامەزراوەیی و بازاڕ بن:",
+      "داماڵینەکانی بانکی ناوەندی دەکرێت پێش ڕاپۆرتکردنی گشتی جێبەجێ بكرێن، واتە ڕاگەیەندراوە فەرمییەکان لە دوای فرۆشتنەکانەوە دەبن.",
+      "داھاتی سەنەدات دەکرێت بەرز ببێتەوە لە کاتی داڕمانی داراییەکانی پاراستنی بەها، ئەگەرچی داواکاری پەناگەی ئارام لە کاتی دابەزینی پشکەکاندا دەکرێت ببێتە هۆی دابەزینی داھاتی سەنەداتی گەنجینە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەدواداچوون بۆ جوڵەکانی داھاتی سەنەدی گەنجینەی ئەمریکا (US10Y) بکە.",
+    "پشکنین بۆ ڕاگەیەندراوە فەرمییەکانی بانکی ناوەندی بکە بۆ گۆڕانکاری لە یەدەکەکانی زێڕی فیزیکی و داھاتەکانی دراو.",
+    "چاودێری ئەگەری ئامانجەکانی ڕێژەی سوود لەسەر Kalshi بکە بۆ پێوانەکردنی چاوەڕوانییەکانی توندکردنەوەی سیاسەت.",
+    "قەبارەی پێگەی مامەڵە هەژمار بکە بە بەکارهێنانی ڕێژە سەدییە جێگیرەکانی مەترسی پێش دانانی داواکاری لە بازاڕەکانی ئاییندەدا."
+   ],
+   "mistakes": [
+    "فەرامۆشکردنی پێداویستییەکانی دەستوەردانی ئاڵوگۆڕی دراوی بیانی لە کاتی شیکردنەوەی تەرخانکردنی داراییەکانی بانکی ناوەندیدا.",
+    "وەرگرتنی پێگە سەرمایەدارییە بەکارهێنراوەکان (leveraged) لە کاڵاکاندا بەبێ گونجاندنی مەوداکانی ڕاگرتنی زیان (stop-loss) بۆ نەسەقامگیری بازاڕ کە بەهۆی داھاتەوە دروستبووە."
+   ],
+   "terms": [
+    [
+     "Opportunity Cost of Capital",
+     "سوودی لەدەستچوو یاخود گەڕانەوەی وەبەرهێنان کە لە ئەنجامی ڕاگرتنی داراییەکی بێ-داھات دروست دەبێت لە شوێنی ئامرازێکی دارایی سوودبەخش."
+    ],
+    [
+     "Foreign Exchange Reserves",
+     "دراوی بیانی کە لەلایەن دەسەڵاتێکی نەقدی ناوەندییەوە ڕادەگیرێت بۆ پشتیوانیکردنی سەقامگیریی دراوی ناوخۆیی."
+    ],
+    [
+     "Treasury Basis",
+     "کەلێنی داھاتی نێوان سەنەدەکانی حکومەتی ئەمریکا و سەنەدەکانی حکومی بیانی پارێزراو لە گۆڕانی دراو، کە گوزارشت لە داواکاری نێودەوڵەتی بۆ داراییە ئارامەکانی ئەمریکا دەکات."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Australian central bank sells almost half its gold reserves as U.S. dollar strength weighs",
+   "url": "https://www.cnbc.com/2026/12/15/australia-central-bank-gold-sale.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-15T12:45: Australian central bank sells almost half its gold reserves as U.S. dollar strength weighs. The article's own text: It marks the Reserve Bank of Australia’s first gold divestment in almost 30 years. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Australia's central bank said Tuesday it had sold nearly half its gold holdings, converting the proceeds into foreign currency it could deploy quickly if it needed to support the Australian dollar. In a speech in Sydney, Christopher Kent, assistant governor of financial markets, said the Reserve Bank of Australia had sold around 36 metric tons of the yellow metal. The central bank will keep the 7.2 billion Australian dollars ($4.65 billion) in proceeds as foreign currency. It marked the RBA's first gold divestment since 1997, with its gold holdings remaining consistent at 80 tons for the past three decades. The RBA began selling in late September at an average price of $4,140 per troy ounce. It completed the trades before volatility picked up in mid-November, with delivery in early December. \"The principal reason the RBA holds official reserve assets is to be able to intervene in the foreign exchange market to support the Australian dollar, if required,\" Kent said on Tuesday. He added that the RBA rarely needs to draw on its foreign reserves, and has not intervened in…",
+   "checked": {
+    "at": "2026-12-15T23:38:41+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.859 on 2026-12-14; change over 1 day: -0.49%; change over 1 week: -2.9%; change over 1 month: -4.78%; change over 1 year: 17.34%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T23:38:21+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-15",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 78.9, \"hold\": 18.6, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 55.7, \"hold\": 36.0, \"cut 25bp\": 4.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-15T23:38:41+00:00",
+    "status": 429
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "New York Fed President Williams points to more rate hikes, cites AI's impact",
+   "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-15T18:22: New York Fed President Williams points to more rate hikes, cites AI's impact. The article's own text: Williams expressed confidence that inflation will continue to drift lower, but sees the central bank needing to continue to hike. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu New York Federal Reserve President John Williams expressed confidence Tuesday that inflation will continue to drift lower, but said he also sees the central bank needing to continue to raise interest rates. Williams said he foresees a scenario where economic growth is strong and stable, unemployment continues to fall to as low as 3.75% and inflation eventually gets back to the Fed's 2% target by 2029. Though he did not specify how many moves he thinks the Federal Open Market Committee will need to make, he did indicate additional monetary policy tightening is on the horizon. \"My outlook is based on an assumption that some further tightening of the stance of policy will likely be appropriate next year to support the achievement of our dual mandate goals,\" Williams said in prepared remarks for the Global Interdependence Center's College of Central Bankers Symposium. The comments come less than a week after the FOMC approved a quarter percentage point rate hike , taking the central bank's key overnight borrowing rate to a…",
+   "checked": {
+    "at": "2026-12-15T23:38:41+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "paper",
+   "title": "The Currency Composition of Foreign Exchange Reserves: Retrospect and Prospect",
+   "url": "https://doi.org/10.5089/9781451855272.001",
+   "publisher": "IMF Working Paper",
+   "authors": [
+    "Barry J. Eichengreen",
+    "Donald J. Mathieson"
+   ],
+   "date": "2000",
+   "cited_by": 163,
+   "excerpt": "This paper examines the determinants of the currency composition of international reserves. Our single most important finding is the striking stability over time of the relationship between the demand for reserves denominated in different currencies and its principal determinants: trade flows, financial flows and currency pegs. This result contrasts sharply with recent predictions of sharp shifts in the currency composition of central banks’ holdings of foreign exchange. The message would seem to be that in this, as in other respects, the international monetary system is in a mode of gradual, continuous evolution, not of rapid, discontinuous change.",
+   "checked": {
+    "at": "2026-12-15T23:38:42+00:00",
+    "status": 302
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "International Reserves in Emerging Market Countries: Too Much of a Good Thing?",
+   "url": "https://doi.org/10.1353/eca.2007.0013",
+   "publisher": "Brookings Papers on Economic Activity",
+   "authors": [
+    "Olivier Jeanne"
+   ],
+   "date": "2007",
+   "cited_by": 328,
+   "excerpt": "This paper considers whether the recent buildup in emerging market countries’ international reserves can be justified as precautionary insurance against volatility in capital flows. It presents a simple, welfare-based model of the optimal level of reserves to deal with the risk of capital account crises and calibrates the model for emerging market countries. The levels of reserves observed in many countries in the recent period, in particular in Latin America, are found to be within the range of the model’s predictions. However, the reserves buildup in Asian emerging market countries seems difficult to justify on precautionary grounds. A large fraction of their reserves could thus be diversified into less liquid but higher-yielding foreign assets. The paper concludes by discussing the challenges and opportunities associated with the management of large quantities of sovereign assets in emerging market countries.",
+   "checked": {
+    "at": "2026-12-15T23:38:42+00:00",
+    "status": 302
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Foreign Safe Asset Demand and the Dollar Exchange Rate",
+   "url": "https://doi.org/10.1111/jofi.13003",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Zhengyang Jiang",
+    "Arvind Krishnamurthy",
+    "Hanno N. Lustig"
+   ],
+   "date": "2021",
+   "cited_by": 402,
+   "excerpt": "We develop a theory that links the U.S. dollar's valuation in FX markets to the convenience yield that foreign investors derive from holding U.S. safe assets. We show that this convenience yield can be inferred from the Treasury basis, the yield gap between U.S. government and currency‐hedged foreign government bonds. Consistent with the theory, a widening of the basis coincides with an immediate appreciation and a subsequent depreciation of the dollar. Our results lend empirical support to models that impute a special role to the United States as the world's provider of safe assets and the dollar as the world's reserve currency.",
+   "checked": {
+    "at": "2026-12-15T23:38:42+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "The Gold Pool (1961–1968) and the Fall of the Bretton Woods System: Lessons for Central Bank Cooperation",
+   "url": "https://doi.org/10.1017/s0022050719000548",
+   "publisher": "The Journal of Economic History",
+   "authors": [
+    "Michael David Bordo",
+    "Éric Monnet",
+    "Alain Naef"
+   ],
+   "date": "2019",
+   "cited_by": 55,
+   "excerpt": "The Gold Pool was probably the most ambitious case of central bank cooperation in history. Major central banks pooled interventions to stabilize the dollar price of gold. Why did it collapse? From at least 1964, the fate of the Pool was, in fact, tied to sterling, the first line of defense for the dollar. Sterling’s devaluation in November 1967 eventually spurred speculation and unbearable losses for the Pool. Inflationary U.S. policies were weakening confidence in the dollar. The demise of the Pool provides a striking example of contagion between reserve currencies and the limits of central bank cooperation.",
+   "checked": {
+    "at": "2026-12-15T23:38:42+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Weaponisation of finance: the role of European central banks and financial sanctions against Russia",
+   "url": "https://doi.org/10.1080/01402382.2022.2155906",
+   "publisher": "West European Politics",
+   "authors": [
+    "Lucia Quaglia",
+    "Amy Verdun"
+   ],
+   "date": "2023",
+   "cited_by": 46,
+   "excerpt": "In response to Russia’s full-scale invasion of Ukraine, the Group of Seven (G7) countries and the European Union (EU) adopted a variety of financial sanctions, including the freezing of foreign reserve assets of the Central Bank of Russia held by other central banks. Drawing on a Principal-Agent framework and on speeches, newspaper articles and interviews with policy-makers, this study examines what it means for the ECB and the central banks of the Eurosystem to be involved in these sanctions. As a consequence of these actions, these central banks have been enlisted in monetary and financial warfare. Moreover, the three-fold objective of the ECB has de facto effectively been reweighted somewhat, as the focus on ‘price stability’ (primary objective) has become seemingly temporarily less prominent. Instead, the secondary and tertiary objectives have moved centre-stage, favouring geopolitical considerations.",
+   "checked": {
+    "at": "2026-12-15T23:38:42+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3689.6 on 2026-12-14; change over 1 day: -1.45%; change over 1 week: -2.52%; change over 1 month: -5.04%; change over 1 year: -14.45%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T23:38:20+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "data",
+   "title": "Silver (ounce) — COMEX silver futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SI%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Silver (ounce) (USD/oz), source COMEX silver futures · Yahoo Finance: daily close 41.73 on 2026-12-14; change over 1 day: -3.61%; change over 1 week: -6.51%; change over 1 month: -16.49%; change over 1 year: -34.72%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T23:38:20+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 105.92 on 2026-12-14; change over 1 day: 0.39%; change over 1 week: 1.22%; change over 1 month: 2.67%; change over 1 year: 7.7%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T23:38:21+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "news",
+   "title": "Gold and bitcoin buckled in 2026 as bond yields rose. Here is how the ‘store of value’ debate is shifting.",
+   "url": "https://www.marketwatch.com/story/gold-and-bitcoin-buckled-in-2026-as-bond-yields-rose-here-is-how-the-store-of-value-debate-is-shifting-291c9e52?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by MarketWatch on 2026-12-15T12:30: Gold and bitcoin buckled in 2026 as bond yields rose. Here is how the ‘store of value’ debate is shifting.",
+   "checked": {
+    "at": "2026-12-15T23:38:42+00:00",
+    "status": 401
+   },
+   "n": 13
+  },
+  {
+   "kind": "news",
+   "title": "Treasury yields steady as traders brace for wholesale inflation data",
+   "url": "https://www.cnbc.com/2026/12/15/treasury-yields-wholesale-inflation-data.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-15T07:26: Treasury yields steady as traders brace for wholesale inflation data. The article's own text: Longer-dated Treasury yields rose slightly following the latest producer price inflation report. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Treasury yields fell on Tuesday as the safe-haven trade caught a bid as U.S. equities sold off for another day . The yield on the 10-year Treasury note — the main benchmark for mortgages, auto loans and credit card debt — fell more than 2 basis points to 4.835%. The yield on the 2-year Treasury note , which reacts most to short-term Federal Reserve interest rate policy, dropped more than 5 basis points to 4.683%. The 30-year Treasury note yield, traditionally a gauge of the geopolitical temperature, slid less than 1 basis point to 5.24%. One basis point equals 0.01%, or 1/100th of 1%, and yields and prices move inversely to one another. The 10-year yield was higher earlier in the day after the latest economic report showed core wholesale inflation remains elevated , even in the face of weaker energy prices. November producer price inflation showed a seasonally adjusted 0.1% decline last month, putting the annual rate at 5.7%, according to the Bureau of Labor Statistics on Tuesday. Economists polled by Dow Jones were anticipating a drop of 0.1% and a…",
+   "checked": {
+    "at": "2026-12-15T23:38:42+00:00",
+    "status": 200
+   },
+   "n": 14
+  }
+ ],
+ "words": 861,
+ "read_min": 4,
+ "check": {
+  "supported": 17,
+  "partial": 14,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 0
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
