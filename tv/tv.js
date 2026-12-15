@@ -462,9 +462,12 @@
     if (Date.now() - qrAt < 3600e3) return; qrAt = Date.now();
     var q = $('tvTgq'); q.classList.add('on'); setTimeout(function () { q.classList.remove('on'); }, 40000);
   }
+  var AT = Q.get('at'), PAGE = Q.get('page');   /* for checking one scene: ?at=<words of its title> or ?page=/path/ */
   function next() {
     if (NEWV) { location.reload(); return; }
     qrMoment();
+    if (PAGE && /^\/[a-z0-9\/-]*$/.test(PAGE)) { var pg = PAGE; PAGE = null; play(pageScene(pg)); return; }
+    if (AT) { for (var g = 0; g < 300; g++) { if (!QUEUE.length) chapter(); var t = QUEUE[0]; if (t && ((t.title || '') + (t.sting || '')).indexOf(AT) >= 0) break; QUEUE.shift(); } AT = null; }
     if (!QUEUE.length) chapter();
     var sc = QUEUE.shift(); if (!sc) sc = quoteScene();
     for (var w = 0; w < QUEUE.length && w < 4; w++) if (QUEUE[w] && QUEUE[w].hold && QUEUE[w].sym && QUEUE[w].id) { indData(QUEUE[w].sym.s, QUEUE[w].tf, QUEUE[w].id); break; }
