@@ -62,7 +62,7 @@
   const XL = (() => { try { const c = localStorage.getItem('ek_l'); return c && localStorage.getItem('ek_ar') !== '1' ? c : '' } catch (e) { return '' } })();
   let XT = {};
   if (XL) fetch('/data/live_tr/' + XL + '.json?v=' + Math.floor(Date.now() / 3e5)).then(r => r.ok ? r.json() : null).then(j => { if (j && j.news) { XT = j.news; if (st.mounted) remount() } }).catch(() => { });
-  const trTitle = it => { if (XL && lang === 'en' && XT[it.id]) return XT[it.id];   // the Persian tab's headlines come translated from Persian too if (!wantTr(it)) return null; return (lang === 'en' ? it.ten : (it['t' + lang] || (!it._fa && it.tfa))) || CT.get(it.title + '|' + tgt(it)) || null };
+  const trTitle = it => { if (XL && lang === 'en' && XT[it.id]) return XT[it.id]; /* the Persian tab's headlines come translated from Persian too */ if (!wantTr(it)) return null; return (lang === 'en' ? it.ten : (it['t' + lang] || (!it._fa && it.tfa))) || CT.get(it.title + '|' + tgt(it)) || null };
   const tgt = it => lang === 'en' ? 'en' : (lang === 'ckb' ? 'ckb' : 'fa');
   const shownTitle = it => trTitle(it) || it.title;
   const dirOf = s => /[؀-ۿ]/.test(s) ? 'rtl' : 'ltr';
