@@ -152,7 +152,9 @@ def transcribe(vid, dur):
                   "videoMetadata": {"startOffset": f"{start}s", "endOffset": f"{end}s"}},
                  {"text": prompt}]
         out = call(parts)
-        got = out.get("lines") or []
+        if isinstance(out, list):              # some answers are the bare list of lines, or [{"lang":..,"lines":..}]
+            out = out[0] if len(out) == 1 and isinstance(out[0], dict) and "lines" in out[0] else {"lines": out}
+        got = [x for x in (out.get("lines") or []) if isinstance(x, dict)]
         lang = lang or out.get("lang")
         # some answers count from the clip's start, not the video's: move them over when they all fit the clip
         ss = [secs(x.get("s", 0)) for x in got]
@@ -199,7 +201,8 @@ def _tr_batch(batch, src, dst, depth=0):
               f'Answer JSON only, with exactly the same {len(batch)} keys: {{"t": {{"1": "...", ...}}}}\n\n'
               + json.dumps(keyed, ensure_ascii=False))
     for _ in range(2):
-        got = call([{"text": prompt}], max_tokens=16384).get("t") or {}
+        ans = call([{"text": prompt}], max_tokens=16384)
+        got = (ans.get("t") or {}) if isinstance(ans, dict) else ans
         if isinstance(got, list) and len(got) == len(batch):
             return [str(t).strip() for t in got]
         if isinstance(got, dict) and all(k in got for k in keyed):
