@@ -1,0 +1,733 @@
+{
+ "slug": "2026-12-15-navigating-interest-rate-volatility-shocks-and-central-bank-poli",
+ "date": "2026-12-15",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-15T11:56:04+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "SPX",
+  "NDX",
+  "VIX",
+  "BTC"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 6984.58,
+   "chg_1d": -1.15,
+   "chg_1w": -3.29,
+   "chg_1m": -8.01,
+   "chg_1y": 1.21,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 25951.63,
+   "chg_1d": -1.37,
+   "chg_1w": -1.9,
+   "chg_1m": -8.26,
+   "chg_1y": 1.03,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 24.61,
+   "chg_1d": 5.85,
+   "chg_1w": 5.8,
+   "chg_1m": 27.51,
+   "chg_1y": 49.33,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-14",
+   "close": 4.859,
+   "chg_1d": -0.49,
+   "chg_1w": -2.9,
+   "chg_1m": -4.78,
+   "chg_1y": 17.34,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-14",
+   "close": 45740.22,
+   "chg_1d": -3.91,
+   "chg_1w": -3.56,
+   "chg_1m": -28.7,
+   "chg_1y": -48.12,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-11",
+   "close": 4.88,
+   "chg_1m": -0.1,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10,
+     11,
+     12,
+     4
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     10
+    ],
+    [],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     1
+    ],
+    [
+     13
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    5
+   ],
+   [
+    6
+   ],
+   [
+    14
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "100000 × 1.0 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account balance (USD)": 100000.0,
+       "risk limit percentage (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "6984.58 × 5.0 ÷ 100",
+      "result": "349.229",
+      "given": {
+       "stop loss distance percentage (%)": 5.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1000 ÷ 349.229",
+      "result": "2.86",
+      "given": {
+       "risk capital (USD)": 1000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "2.86 × 6984.58",
+      "result": "19975.90",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Navigating Interest Rate Volatility Shocks and Central Bank Policy Shifts",
+   "dek": "Learn how shifting monetary policy expectations and volatility spikes impact asset valuations, and master an evidence-based risk framework for portfolio adjustments.",
+   "sections": [
+    {
+     "h": "The Rate Hike Resurgence: Decoupling from Rate Cut Assumptions",
+     "t": [
+      "Central bank monetary policy expectations are shifting as policymakers contend with persistent inflation. St. Louis Fed President Alberto Musalem stated that additional interest rate increases will be necessary through the spring to bring inflation back to the central bank target, following two quarter-point rate hikes. This hawkish tone was voiced during an interview on CNBC.",
+      "Market-implied odds on Kalshi now reflect a 76.4% probability of a 25 basis point rate hike at the January 27, 2027 meeting, alongside a 21.2% probability of a policy hold. Furthermore, global financial markets are preparing for policy decisions from the European Central Bank, the Bank of England, and the Bank of Japan, creating a synchronized period of monetary uncertainty across global asset classes."
+     ]
+    },
+    {
+     "h": "Deconstructing Rate Volatility and Term Premium Spillovers",
+     "t": [
+      "Implied volatility of an option contract is the value of the volatility of the underlying instrument which, when input in an option pricing model, returns a theoretical value equal to the price of the option, and can be used to forecast future realized volatility.",
+      "The monetary transmission mechanism is the process by which monetary policy decisions affect the broader macroeconomy through multiple channels, including asset prices, money markets, credit channels, and equity markets.",
+      "The equity market Volatility Index closed at 24.61 points."
+     ]
+    },
+    {
+     "h": "Empirical Research: How Rate Uncertainty Drives Cross-Asset De-Risking",
+     "t": [
+      "Academic research demonstrates that an increase in macroeconomic volatility is associated with an increase in discount rates and carries a positive risk premium across asset prices.",
+      "Individual stocks react in a highly heterogeneous fashion to monetary policy shocks. Firms with low cash flows, small size, poor credit ratings, low debt to capital ratios, high price-earnings ratios, or a high Tobin's q are affected significantly more by monetary policy.",
+      "These empirical dynamics are evident in recent cross-asset asset movements. The S&P 500 closed at 6984.58 and the Nasdaq 100 closed at 25951.63, while digital assets experienced sharp drawdowns, with Bitcoin falling to a daily close of 45740.22 USDT as high bond yields reduced the incentive for market participants to buy price dips."
+     ]
+    },
+    {
+     "h": "Practical Framework: Calibrating Portfolio Risk to Bond Market Volatility",
+     "t": [
+      "Managing risk during monetary repricing requires adjusting position sizes to account for expanding market volatility rather than maintaining fixed nominal contract allocations. When market volatility increases, holding constant contract sizes expands total portfolio variance.",
+      "A volatility-scaling risk model divides the predetermined account risk capital by the current distance to the target stop-loss level. As asset volatility expands and requires wider stop-loss buffers, this formula automatically scales down the nominal position size to preserve account capital.",
+      "Track daily shifts in benchmark bond yields alongside equity volatility metrics. If price volatility doubles, reducing position sizes by half maintains a consistent portfolio risk exposure without requiring subjective timing decisions."
+     ]
+    },
+    {
+     "h": "Worked Example: Calculating Position Adjustments on Today's Market Data",
+     "t": [
+      "Consider a hypothetical portfolio with an account balance of $100,000 USD and a strict risk limit of 1.0% per trade. Multiplying the total balance by the target risk percentage establishes a maximum allowable loss of $1,000 USD for the trade setup.",
+      "The S&P 500 closed at 6984.58 points. Assuming a hypothetical stop-loss distance of 5.0% to accommodate elevated daily volatility, the price risk per index unit is calculated at 349.229 points.",
+      "Dividing the maximum risk capital of $1,000 USD by the per-unit stop-loss distance of 349.229 points yields a maximum allowable position size of approximately 2.86 index units.",
+      "Multiplying the calculated 2.86 units by the current S&P 500 index level of 6984.58 points results in a maximum allowable nominal position exposure of $19,975.90 USD. Expanding stop-loss parameters during high-volatility periods automatically reduces total nominal leverage."
+     ]
+    },
+    {
+     "h": "Risks, Regime Shifts, and Common Execution Mistakes",
+     "t": [
+      "Trading during monetary tightening cycles exposes capital to sudden execution risks. Macroeconomic announcements, such as the latest producer price inflation report, can trigger sudden shifts in Treasury yields and rapid changes in cross-asset correlations.",
+      "Large institutional funds are backing away from U.S. stocks just ahead of a record $7.7 trillion options event.",
+      "Failing to expand stop-loss parameters and reduce unit sizing during volatility spikes exposes portfolios to severe capital drawdowns if benchmark yields re-price rapidly."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate maximum allowable risk capital in absolute currency terms before opening any position.",
+    "Review market-implied central bank policy probabilities ahead of major economic announcements.",
+    "Measure market stop-loss distances in percentage terms to adapt to expanding daily price ranges.",
+    "Scale down nominal position trade sizes when market implied volatility indicators move higher."
+   ],
+   "mistakes": [
+    "Maintaining constant nominal position sizes during high-volatility periods, which exponentially increases portfolio variance.",
+    "Ignoring bond yield trends and central bank interest rate channels when trading equity indices or digital assets.",
+    "Assuming central bank rate cut cycles will proceed as expected when monetary policy officials explicitly signal further interest rate hikes."
+   ],
+   "terms": [
+    [
+     "Implied Volatility",
+     "The forward-looking measure of expected underlying asset price fluctuations derived from option pricing models."
+    ],
+    [
+     "Monetary Transmission Mechanism",
+     "The process through which central bank policy decisions influence asset prices, money markets, and broader economic activity."
+    ],
+    [
+     "FTSE 100 Index",
+     "A equity index representing 100 highly capitalised blue-chip companies listed on the London Stock Exchange."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "مدیریت شوک‌های نوسانی نرخ بهره و تغییرات سیاست‌گذاری بانک‌های مرکزی",
+   "dek": "بیاموزید که چگونه تغییر انتظارات سیاست پولی و جهش‌های نوسان بر ارزش‌گذاری دارایی‌ها تأثیر می‌گذارند و بر یک چارچوب ریسک مبتنی بر شواهد برای تعدیل سبد دارایی مسلط شوید.",
+   "sections": [
+    {
+     "h": "احیای روند افزایش نرخ بهره: واگرایی از فرضیات کاهش نرخ",
+     "t": [
+      "انتظارات از سیاست پولی بانک مرکزی در حال تغییر است زیرا سیاست‌گذاران با تورم پایدار دست‌وپنجه نرم می‌کنند. Alberto Musalem، رئیس Fed سنت لوئیس، پس از دو مرحله افزایش ربع واحدی نرخ بهره، اظهار داشت که افزایش بیشتر نرخ بهره تا بهار برای بازگرداندن تورم به هدف بانک مرکزی ضروری خواهد بود. این موضع هاوکیش (انقباضی) طی مصاحبه‌ای در CNBC مطرح شد.",
+      "احتمالات ضمنی بازار در Kalshi اکنون نشان‌دهنده احتمال 76.4% برای افزایش 25 نقطه پایه‌ای نرخ بهره در نشست 27 ژانویه 2027، همراه با احتمال 21.2% برای تثبیت سیاست پولی است. علاوه بر این، بازارهای مالی جهانی در حال آماده‌سازی برای تصمیمات سیاست‌گذاری بانک مرکزی اروپا، بانک انگلستان و بانک ژاپن هستند که دوره‌ای هم‌زمان از عدم قطعیت پولی را در طبقات مختلف دارایی در سراسر جهان ایجاد می‌کند."
+     ]
+    },
+    {
+     "h": "تحلیل نوسانات نرخ بهره و سرایت پریمیوم ترم (پاداش ریسک سررسید)",
+     "t": [
+      "نوسان ضمنی (Implied volatility) یک قرارداد اختیار معامله، مقداری از نوسان دارایی پایه است که وقتی وارد مدل قیمت‌گذاری اختیار معامله می‌شود، ارزش نظری معادل قیمت اختیار معامله را ارائه می‌دهد و می‌توان از آن برای پیش‌بینی نوسانات محقق‌شده آینده استفاده کرد.",
+      "مکانیسم انتقال پولی (Monetary transmission mechanism) فرآیندی است که از طریق آن تصمیمات سیاست پولی از طریق کانال‌های متعدد، از جمله قیمت دارایی‌ها، بازارهای پول، کانال‌های اعتباری و بازارهای سهام، بر اقتصاد کلان تأثیر می‌گذارد.",
+      "شاخص نوسانات بازار سهام (VIX) در 24.61 واحد بسته شد."
+     ]
+    },
+    {
+     "h": "پژوهش تجربی: چگونه عدم قطعیت نرخ بهره موجب ریسک‌زدایی در میان‌دارایی‌ها می‌شود",
+     "t": [
+      "تحقیقات دانشگاهی نشان می‌دهد که افزایش نوسانات اقتصاد کلان با افزایش نرخ‌های تنزیل همراه است و پاداش ریسک مثبت (Positive risk premium) را در قیمت دارایی‌ها به همراه دارد.",
+      "سهام شرکت‌های مختلف به شکلی کاملاً ناهمگون به شوک‌های سیاست پولی واکنش نشان می‌دهند. شرکت‌هایی با جریان‌های نقدی پایین، اندازه کوچک، رتبه‌های اعتباری ضعیف، نسبت پایین بدهی به سرمایه، نسبت‌های قیمت به درآمد (P/E) بالا یا q توبین بالا، به نحو چشمگیری بیشتر تحت تأثیر سیاست‌های پولی قرار می‌گیرند.",
+      "این دینامیک‌های تجربی در تحرکات اخیر دارایی‌های مختلف مشهود است. S&P 500 در 6984.58 و Nasdaq 100 در 25951.63 بسته شدند، در حالی که دارایی‌های دیجیتال افت شدیدی را تجربه کردند؛ به طوری که Bitcoin به بسته شدن روزانه 45740.22 USDT رسید، زیرا بازده بالای اوراق قرضه انگیزه معامله‌گران را برای خرید در افت‌های قیمتی کاهش داد."
+     ]
+    },
+    {
+     "h": "چارچوب کاربردی: تنظیم ریسک سبد دارایی با نوسانات بازار اوراق قرضه",
+     "t": [
+      "مدیریت ریسک در طول قیمت‌گذاری مجدد پولی، نیازمند تعدیل حجم پوزیشن‌ها برای مواجهه با نوسانات رو به گسترش بازار است، نه حفظ تخصیص‌های اسمی ثابت قراردادها. وقتی نوسانات بازار افزایش می‌یابد، ثابت نگه داشتن حجم قراردادها باعث افزایش واریانس کل سبد دارایی می‌شود.",
+      "یک مدل ریسک مبتنی بر مقیاس‌گذاری نوسانات (Volatility-scaling)، سرمایه ریسک تعیین‌شده حساب را بر فاصله فعلی تا حد حد ضرر (Stop-loss) هدف تقسیم می‌کند. از آنجا که با افزایش نوسانات دارایی به حد ضررهای عریض‌تری نیاز است، این فرمول به طور خودکار حجم اسمی پوزیشن را کاهش می‌دهد تا سرمایه حساب حفظ شود.",
+      "تغییرات روزانه بازده اوراق قرضه شاخص را در کنار معیارهای نوسان سهام دنبال کنید. اگر نوسانات قیمت دو برابر شد، کاهش حجم پوزیشن‌ها به میزان نصف، ریسک یکنواختی را برای سبد دارایی بدون نیاز به تصمیم‌گیری‌های ذهنی برای زمان‌بندی بازار حفظ می‌کند."
+     ]
+    },
+    {
+     "h": "مثال عملی: محاسبات تعدیل پوزیشن بر اساس داده‌های امروز بازار",
+     "t": [
+      "یک سبد دارایی فرض را با موجودی حساب 100,000 USD و حد ریسک سخت‌گیرانه 1.0% در هر معامله در نظر بگیرید. ضرب کردن موجودی کل در درصد ریسک هدف، حداکثر زیان مجاز 1,000 USD را برای این موقعیت معاملاتی تعیین می‌کند.",
+      "شاخص S&P 500 در 6984.58 واحد بسته شد. با فرض یک حد ضرر فرضی به فاصله 5.0% برای پوشش نوسانات بالای روزانه، ریسک قیمت به ازای هر واحد شاخص 349.229 واحد محاسبه می‌شود.",
+      "تقسیم حداکثر سرمایه ریسک 1,000 USD بر فاصله حد ضرر به ازای هر واحد (349.229 واحد)، حداکثر حجم مجاز پوزیشن را حدود 2.86 واحد شاخص به دست می‌دهد.",
+      "ضرب 2.86 واحد محاسبه‌شده در سطح فعلی شاخص S&P 500 که 6984.58 واحد است، منجر به حداکثر حجم اسمی مجاز برای پوزیشن به میزان 19,975.90 USD می‌شود. عریض‌تر کردن پارامترهای حد ضرر در دوره‌های نوسان بالا، به طور خودکار اهرم اسمی کل را کاهش می‌دهد."
+     ]
+    },
+    {
+     "h": "ریسک‌ها، تغییرات رژیم بازار و اشتباهات رایج در اجرا",
+     "t": [
+      "معامله‌گری در طول دوره‌های انقباض پولی، سرمایه را در معرض ریسک‌های ناگهانی اجرا قرار می‌دهد. اعلامیه‌های اقتصاد کلان، مانند آخرین گزارش تورم قیمت تولیدکننده، می‌توانند باعث تغییرات ناگهانی در بازده اوراق قرضه خزانه و تغییرات سریع در همبستگی بین دارایی‌ها شوند.",
+      "صندوق‌های بزرگ نهادی درست پیش از یک رویداد انقضای اختیار معامله رکوردشکن 7.7 تریلیون دلاری، در حال عقب‌نشینی از سهام ایالات متحده هستند.",
+      "عدم موفقیت در عریض‌تر کردن پارامترهای حد ضرر و کاهش حجم واحدها در طول جهش‌های نوسانی، در صورت قیمت‌گذاری مجدد و سریع بازده اوراق قرضه شاخص، سبد دارایی را در معرض افت‌های شدید سرمایه (Drawdown) قرار می‌دهد."
+     ]
+    }
+   ],
+   "checklist": [
+    "قبل از باز کردن هر پوزیشن، حداکثر سرمایه ریسک مجاز را به ارزش مطلق ارز محاسبه کنید.",
+    "احتمالات ضمنی سیاست‌های بانک مرکزی در بازار را پیش از اعلامیه‌های مهم اقتصادی بررسی کنید.",
+    "فاصله حد ضرر در بازار را بر حسب درصد اندازه‌گیری کنید تا با دامنه‌های رو به گسترش قیمت روزانه سازگار شوید.",
+    "وقتی نشانگرهای نوسان ضمنی بازار به سمت بالاتر حرکت می‌کنند، حجم معاملات اسمی پوزیشن‌ها را کاهش دهید."
+   ],
+   "mistakes": [
+    "حفظ حجم ثابت اسمی پوزیشن‌ها در دوره‌های نوسان بالا که واریانس سبد دارایی را به صورت نمایی افزایش می‌دهد.",
+    "نادیده گرفتن روند بازده اوراق قرضه و کانال‌های نرخ بهره بانک مرکزی هنگام معامله شاخص‌های سهام یا دارایی‌های دیجیتال.",
+    "فرض بر این‌که دوره‌های کاهش نرخ بهره بانک مرکزی طبق انتظار پیش خواهد رفت، در حالی که مقامات سیاست پولی صراحتاً از افزایش بیشتر نرخ بهره سخن می‌گویند."
+   ],
+   "terms": [
+    [
+     "Implied Volatility",
+     "معیاری آینده‌نگر برای سنجش نوسانات متوقع قیمت دارایی پایه که از مدل‌های قیمت‌گذاری اختیار معامله به دست می‌آید."
+    ],
+    [
+     "Monetary Transmission Mechanism",
+     "فرآیندی که از طریق آن تصمیمات سیاست‌گذاری بانک مرکزی بر قیمت دارایی‌ها، بازارهای پول و فعالیت‌های گسترده‌تر اقتصادی تأثیر می‌گذارد."
+    ],
+    [
+     "FTSE 100 Index",
+     "یک شاخص سهام که نماینده 100 شرکت بزرگ و معتبر (Blue-chip) پذیرفته‌شده در بورس اوراق بهادار لندن است."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێنمایی تێپەڕاندنی شۆکەکانی توندیی بەرزوبوونه‌وه‌ی ڕێژەی سوود و گۆڕانکارییە سیاسەتییەکانی بانکی ناوەندی",
+   "dek": "فێربە کە چۆن گۆڕانکاری لە چاوەڕوانییەکانی سیاسەتی نەقدی و بەرزبوونەوەی لەناکاوی توندیی بەرزوبوونه‌وه‌ کاردەکەنە سەر نرخاندنی سەرمایەکان، و پەرە بە چوارچێوەیەکی بەڵگەدار بدە بۆ تێگەیشتن لە مەترسییەکان و ڕێکخستنی پۆرتفۆلیۆ.",
+   "sections": [
+    {
+     "h": "سەرهەڵدانەوەی بەرزکردنەوەی ڕێژەی سوود: جیابوونەوە لە پێشبینییەکانی کەمکردنەوەی ڕێژەی سوود",
+     "t": [
+      "چاوەڕوانییەکانی سیاسەتی نەقدی بانکی ناوەندی لە گۆڕانداندایە لەگەڵ بەردەوامبوونی هەڵئاوسان. سەرۆکی Fedی St. Louis، Alberto Musalem ڕایگەیاند کە بەرزکردنەوەی زیاتری ڕێژەی سوود تا لەدایکبوونی بەهار پێویست دەبێت بۆ گەڕاندنەوەی هەڵئاوسان بۆ ئامانجی بانکی ناوەندی، دوای دوو جار بەرزکردنەوەی ڕێژەی سوود بە بڕی چارەکە خاڵێک. ئەم تۆنە توندە (hawkish) لە کاتی چاوپێکەوتنێکدا لەگەڵ CNBC دەربڕدرا.",
+      "گەڕانەوەی گریمانەیییەکانی بازاڕ لەسەر Kalshi ئێستا ئەگەری 76.4% دەردەخەن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 basis point لە کۆبوونەوەی 27ی کانوونی دووەمی 2027، لەگەڵ ئەگەری 21.2% بۆ هێشتنەوەی سیاسەتەکە وەک خۆی. سەرەڕای ئەوەش، بازاڕە داراییەکانی جیهان خۆیان ئامادە دەکەن بۆ بڕیارەکانی سیاسەتی نەقدی لەلایەن European Central Bank، Bank of England، و Bank of Japan، کە کەشێکی هاوکاتی نادڵنیایی نەقدی لە سەرجەم پۆلە داراییەکانی جیهان دروستکردووە."
+     ]
+    },
+    {
+     "h": "شیکردنەوەی توندیی بەرزوبوونه‌وه‌ی ڕێژەی سوود و کارگەرییەکانی Term Premium",
+     "t": [
+      "Implied volatility (توندوتیژیی شاردراوە)ی بەڵگەنامەی بژاردە (option contract) بریتییە لە بەهای بەرزوبوونه‌وه‌ی ئامرازی بنەڕەتی کە کاتێک دەخرێتە ناو مۆدێلی نرخاندنی بژاردەوە، بەهایەکی تیۆری بەراورد بە نرخی بژاردەکە دەدات بەدەستەوە، و دەکرێت بۆ پێشبینیکردنی توندیی بەرزوبوونه‌وه‌ی ڕاستەقینەی ئاینده بەکاربهێنرێت.",
+      "میکانیزمی گواستنەوەی نەقدی (monetary transmission mechanism) بریتییە لەو پڕۆسەیەی کە تێیدا بڕیارەکانی سیاسەتی نەقدی کاریگەری دەکەنە سەر ئابووریی کللی لە ڕێگەی کەناڵی جیاوازەوە، لەوانە نرخی سەرمایەکان، بازاڕەکانی پاره، کەناڵەکانی کرێدیت، و بازاڕەکانی پشک.",
+      "پێوەری توندیی بەرزوبوونه‌وه‌ی بازاڕی پشک (Volatility Index) لە ئاستی 24.61 خاڵدا داخرایەوە."
+     ]
+    },
+    {
+     "h": "توێژینەوەی ئەزموونی: چۆن نادڵنیایی ڕێژەی سوود دەبێتە هۆی دابەزاندنی مەترسی لە سەرجەم داراییەکاندا",
+     "t": [
+      "توێژینەوە ئەکادیمییەکان دەری دەخەن کە بەرزبوونەوەی توندیی بەرزوبوونه‌وه‌ی ئابووریی گشتی بەستراوەتەوە بە بەرزبوونەوەی ڕێژەی داشکاندن و پاداشتی مەترسیی ئەرێنی (risk premium) لەسەر نرخی سەرمایەکان دروست دەکات.",
+      "پشکە تاکەکەسییەکان بە شێوازێکی زۆر ناچوونەکەر کاردانەوە دەنوێنن بەرامبەر شۆکەکانی سیاسەتی نەقدی. ئەو کۆمپانیایانەی ته‌زرەی نەقدی کەم، قەبارەی بچووک، پلەی کرێدیتی لاواز، ڕێژەی نزمی قەرز بۆ سەرمایە، ڕێژەی بەرزی P/E، یان Tobin's q بەرزیان هەیە، بە شێوەیەکی زۆر بەرچاوتر بە سیاسەتی نەقدی کاریگەر دەبن.",
+      "ئەم دینامیکییە ئەزموونییانە لە جووڵەکانی دوایی داراییە جیاوازەکاندا ڕوونن. پێوەری S&P 500 لە ئاستی 6984.58 و Nasdaq 100 لە ئاستی 25951.63 داخرانەوە، لەکاتێکدا داراییە دیجیتاڵییەکان تووشی دابەزینی توند بوونەوە، بە شێوەیەک Bitcoin داخرانی ڕۆژانەی گەیشتە 45740.22 USDT بەهۆی ئەوەی ڕێژەی بەرزی سوودی سەندەکان هانی بەشداربووانی بازاڕی نەدەدا بۆ ئاڵوگۆڕ لە کاتی دابەزینی نرخەکاندا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی پرۆسەیی: ڕێکخستنی مەترسی پۆرتفۆلیۆ لەگەڵ توندیی بەرزوبوونه‌وه‌ی بازاڕی سەندەکان",
+     "t": [
+      "بەڕێوەبردنی مەترسی لە کاتی سەرلەنوێ نرخاندنەوەی نەقدیدا پێویستی بە ڕێکخستنی قەبارەی پۆزیستۆنەکان هەیە بۆ لەبەرچاوگرتنی فرەوانبوونی توندیی بەرزوبوونه‌وه‌ی بازاڕ، لەبری هێشتنەوەی تەرخانکردنی نەغدی جێگیر. کاتێک توندیی بەرزوبوونه‌وه‌ی بازاڕ بەرز دەبێتەوە، هێشتنەوەی قەبارەی جێگیری بۆندس یان ئامرازەکان جیاوازیی گشتی پۆرتفۆلیۆ زیاتر دەکات.",
+      "مۆدێلێکی مەترسی پیوانەکراو بە توندی بەرزوبوونه‌وه‌ (volatility-scaling risk model) سەرمایەی دیاریکراوی مەترسیی هەژمارەکە دابەشی دووریی ئێستا دەکات تا ئاستی ئامانجی stop-loss. کاتێک توندی بەرزوبوونه‌وه‌ی داراییەکان کێش دەبات و پێویستی بە ناوچەی stop-lossی فراوانتر دەبێت، ئەم هاوکێشەیە بە شێوەیەکی ئۆتۆماتیکی قەبارەی ناودێری پۆزیسیۆنەکە کەم دەکاتەوە بۆ پاراستنی سەرمایەی هەژمارەکە.",
+      "چاودێری گۆڕانکارییە ڕۆژانەکانی سوودی سەندە بنچینەیییەکان بکە لەگەڵ پێوەرەکانی توندی بەرزوبوونه‌وه‌ی پشکەکان. ئەگەر توندی بەرزوبوونه‌وه‌ی نرخ دوو هێندە بوو، کەمکردنەوەی قەبارەی پۆزیسیۆنەکان بۆ نیوە، ئاستی مەترسیی پۆرتفۆلیۆ بە جێگیری دەهێڵێتەوە بەبێ پێویستی بە بڕیاری تاکەکەسیی کاتدیاریکردن."
+     ]
+    },
+    {
+     "h": "نموونەی کارپێکراو: هەژمارکردنی ڕێکخستنی پۆزیسیۆن لەسەر داتاکانی ئه‌مڕۆی بازاڕ",
+     "t": [
+      "پۆرتفۆلیۆیەکی گریمانەیی لەبەرچاو بگرە بە باڵانسی 100,000 USD و سنووری مەترسیی توندی 1.0% بۆ هر مامەڵەیەک. لێکدانی باڵانسی گشتی لەگەڵ ڕێژەی سەدیی مەترسی ئامانجدار، زیانی ڕێگەپێدراوی زۆرترین بە بڕی 1,000 USD بۆ مامەڵەکە دیاری دەکات.",
+      "پێوەری S&P 500 لە ئاستی 6984.58 خاڵدا داخرایەوە. بە گریمانەکردنی دووریی stop-lossی 5.0% بۆ لەخۆگرتنی توندی بەرزوبوونه‌وه‌ی بەرزی ڕۆژانە، مەترسیی نرخ بۆ هەر یەکەیەکی پێوەرەکە بە 349.229 خاڵ هەژمار دەکرێت.",
+      "دابەشکردنی زۆرترین سەرمایەی مەترسی کە 1,000 USDیە بەسەر دووریی stop-lossی 349.229 خاڵ بۆ هەر یەکەیەک، زۆرترین قەبارەی پۆزیسیۆنی ڕێگەپێدراو کە نزیکەی 2.86 یەکەی پێوەرەکەیە دەدات بەدەستەوە.",
+      "لێکدانی 2.86 یەکەی هەژمارکراو لەگەڵ ئاستی ئێستای پێوەری S&P 500 کە 6984.58 خاڵە، دەبێتە هۆی دروستبوونی زۆرترین مەترسیی ناودێری پۆزیسیۆن بە بڕی 19,975.90 USD. فراوانکردنی پارامەتەرەکانی stop-loss لە کاتەکانی توندیی بەرزوبوونه‌وه‌ی بەرزدا، بە ئۆتۆماتیکی ڕێژەی گشتی لێڤریجی ناودێر کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "مەترسییەکان، گۆڕانکاریی ڕژێمەکان، و هەڵە باوەکانی جێبەجێکردن",
+     "t": [
+      "مامەڵەکردن لە کاتی خولەکانی توندکردنەوەی نەقدی، سەرمایە تووشی مەترسییەکانی جێبەجێکردنی لەناکاو دەکاتەوە. ڕاگەیاندنە ئابوورییە گشتییەکان، وەکو نوێترین ڕاپۆرتی هەڵئاوسانی نرخی بەرهەمهێنەران، دەکرێت ببنە هۆی گۆڕانکاریی لەناکاو لە سوودی سەندەکانی گەنجینە و گۆڕانی خێرا لە پەیوەندی نێوان داراییە جیاوازەکاندا.",
+      "سندوقە دامەزراوەییە گەورەکان پاشەکشە لە پشکەکانی ویلایەتە یەکگرتووەکان دەکەن لە بەرامبەر ڕووداوێکی پێوانەیی بژاردەکان (options event) بە بەهای 7.7 تریلیۆن دۆلار.",
+      "نەبوونی فراوانکردنی پارامەتەرەکانی stop-loss و کەمنەکردنەوەی قەبارەی یەکەکان لە کاتی بەرزبوونەوەی توندی بەرزوبوونه‌وه‌دا، پۆرتفۆلیۆکان تووشی دابەزینی سەختی سەرمایە دەکاتەوە ئەگەر سوودی سەندە بنچینەیییەکان بە خێرایی سەرلەنوێ بنرخێندرێنەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش کردنی هەر پۆزیسیۆنێک، زۆرترین سەرمایەی مەترسی ڕێگەپێدراو بە بڕی دراوی ڕەها هەژمار بکە.",
+    "پێش ڕاگەیاندنە ئابوورییە گەورەکان، چاوخشاندنەوە بۆ ئەگەرەکانی سیاسەتی بانکی ناوەندی لە بازاڕدا بکە.",
+    "دووریی stop-lossی بازاڕ بە ڕێژەی سەدی بپێوە بۆ گونجاندن لەگەڵ فراوانبوونی مەودای ڕۆژانەی نرخەکان.",
+    "کاتێک پێوەرەکانی توندی بەرزوبوونه‌وه‌ی بازاڕ ڕوو لە بەرزبوونەوە دەکەن، قەبارەی پۆزیسیۆنی ناودێر کەم بکەرەوە."
+   ],
+   "mistakes": [
+    "هێشتنەوەی قەبارەی جێگیری پۆزیسیۆنە ناودێرەکان لە کاتەکانی توندیی بەرزوبوونه‌وه‌ی بەرزدا، کە جیاوازیی پۆرتفۆلیۆ بە شێوەیەکی ئاسایی زیاد دەکات.",
+    "پشتگوێخستنی ئاڕاستەی سوودی سەندەکان و کەناڵەکانی ڕێژەی سوودی بانکی ناوەندی لە کاتی مامەڵەکردن بە پێوەرەکانی پشک یان داراییە دیجیتاڵییەکان.",
+    "داڕشتنی ئەو گریمانەیەی کە خولەکانی کەمکردنەوەی ڕێژەی سوود وەکو چاوەڕوانکراو بەردەوام دەبن، لەکاتێکدا بەرپرسانی سیاسەتی نەقدی بە ڕوونی ئاماژە بە بەرزکردنەوەی زیاتری ڕێژەی سوود دەکەن."
+   ],
+   "terms": [
+    [
+     "Implied Volatility",
+     "پێوەرێکی ڕوانین بۆ داهاتوو بۆ نادڵنیایی و بەرزوبوونه‌وه‌ی چاوەڕوانکراوی نرخی دارایی بنەڕەتی کە لە مۆدێلەکانی نرخاندنی بژاردەوە وەردەگیرێت."
+    ],
+    [
+     "Monetary Transmission Mechanism",
+     "ئەو پرۆسەیەی کە تێیدا بڕیارەکانی سیاسەتی بانکی ناوەندی کاریگەری دەکەنە سەر نرخی سەرمایەکان، بازاڕەکانی پاره، و چالاکییە ئابوورییە گشتییەکان."
+    ],
+    [
+     "FTSE 100 Index",
+     "پێوەرێکی پشکەکان کە نوێنەرایەتی 100 کۆمپانیای گەورەی خاوەن سەرمایەی بەرز دەکات کە لە بورسەی لەندەن تۆمارکراون."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Treasury yields steady as traders brace for wholesale inflation data",
+   "url": "https://www.cnbc.com/2026/12/15/treasury-yields-wholesale-inflation-data.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-15T07:26: Treasury yields steady as traders brace for wholesale inflation data. The article's own text: Treasury yields steadied as traders looked ahead to the latest producer price inflation print for November. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Treasury yields steadied Tuesday as investors await the latest producer price inflation print for November for clearer insights into the domestic economic picture in the last full trading week of 2026. Yields on the 10-year Treasury note — the main benchmark for mortgages, auto loans and credit card debt — were unchanged at 4.8631% in early trade. The 30-year Treasury note yield, which traditionally moves on geopolitical events, was also flat at 5.2487%. Meanwhile, the yield on the 2-year Treasury note , which tends to react in line with short-term Federal Reserve interest rate decisions, moved 1 basis point lower to 4.7253%. One basis point equals 0.01%, or 1/100th of 1%, and yields and prices move inversely to one another. It comes after Treasury yields tumbled on Monday amid a fresh sell-off in U.S. equities, which saw investors rotate into bonds as banking and tech stocks tanked. Yields on the 2-year, 10-year and 30-year notes all ended the session 3 basis points lower. With the odds of a fresh 25-basis-point rate hike from the Fed in…",
+   "checked": {
+    "at": "2026-12-15T11:47:53+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation",
+   "url": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-14T14:00: St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation. The article's own text: Musalem spoke Monday to CNBC and voiced a hawkish tone on inflation. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu St. Louis Fed President Alberto Musalem said Monday he expects additional interest rate hikes will be necessary to get inflation back down to the central bank's goal. \"I believe we need to do more work, and I believe we need to do more work through the spring of this year,\" the policymaker said during an interview on CNBC's \" Squawk Box .\" \"So I see a few more rate increases.\" The comments come less than a week after the Federal Open Market Committee approved a quarter percentage point increase for its key interest rate. It was the second such move since September for a central bank that has missed its 2% inflation target for more than 5½ years running. While Musalem is not a voting member of the FOMC this year, he participates in the meetings and joins his colleagues in sharing economic forecasts, including the so-called dot plot of individual officials' expectations for rates. Musalem will vote again in 2028. Though he declined to share his specific dot on the grid, he did voice a hawkish tone for where he sees monetary policy headed. The two increases were \"about removing policy…",
+   "checked": {
+    "at": "2026-12-15T11:47:53+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-15",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 76.4, \"hold\": 21.2, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 56.1, \"hold\": 36.1, \"cut 25bp\": 3.9}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-15T11:47:52+00:00",
+    "status": 429
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin Dips to $44K as Strong Dollar and Central Bank Week Weigh on Crypto",
+   "url": "https://decrypt.co/385126/bitcoin-dips-to-44k-as-strong-dollar-and-central-bank-week-weigh-on-crypto",
+   "publisher": "Decrypt",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by Decrypt on 2026-12-15T10:40: Bitcoin Dips to $44K as Strong Dollar and Central Bank Week Weigh on Crypto. The article's own text: Analysts say a hawkish Fed, a resurgent dollar and rate decisions in Europe and Japan are draining risk appetite, with dip-buyers in no rush. Bitcoin Dips to $44K as Strong Dollar and Central Bank Week Weigh on Crypto Bitcoin is the leading crypto asset by market cap. Image: Shutterstock/Decrypt Create an account to save your articles. Add on Google Add Decrypt as your preferred source to see more of our stories on Google. In brief Bitcoin dipped to levels under $44,000 Monday morning before rebounding, and is down 6.1% on the week. Analysts pointed to a dollar near 21-month highs and this week's ECB, Bank of England and Bank of Japan meetings. HashKey's Tim Sun said elevated bond yields mean \"capital feels no urgency to buy the dip.\" Bitcoin slipped to levels under $44,000 Tuesday morning, as analysts pointed to a strengthening dollar and a packed week of central bank meetings. The leading cryptocurrency dipped as low as $43,666 during the past 24 hours, according to CoinGecko data , before rebounding to trade at $45,244, down 4.5% on the day and 6.1% over the past week. You can now act on the news you read: Go long or short BTC with perpetual futures, all from your Decrypt Money Account. It continues an punishing streak for the cryptocurrency, which slid under $46,000 on Friday, two days after the Federal Reserve raised its benchmark rate by a quarter point to 4%–4.25%,…",
+   "checked": {
+    "at": "2026-12-15T11:47:53+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "ref",
+   "title": "Implied volatility",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Implied_volatility",
+   "date": "2026-11-05",
+   "excerpt": "In financial mathematics, the implied volatility (IV) of an option contract is that value of the volatility of the underlying instrument which, when input in an option pricing model, will return a theoretical value equal to the price of the option. A non-option financial instrument that has embedded optionality, such as an interest rate cap, can also have an implied volatility. Implied volatility, a forward-looking and subjective measure, differs from historical volatility because the latter is calculated from known past returns of a security. Implied volatility is also used as a predictor in models that forecast future realized volatility. To understand where implied volatility stands in terms of the underlying, implied volatility rank is used to understand its implied volatility from a one-year high and low IV.",
+   "checked": {
+    "at": "2026-12-15T11:47:53+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "Monetary transmission mechanism",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Monetary_transmission_mechanism",
+   "date": "2026-10-16",
+   "excerpt": "The monetary transmission mechanism is the process by which monetary policy decisions affect the broader macroeconomy through multiple channels including asset prices, money markets, and general economic conditions. Such decisions are implemented through various tools including interest rates, money supply, and central bank balance sheet operations to influence aggregate demand, inflation, and overall economic performance. The transmission process operates through several key channels: the traditional interest rate channel, the credit channel, the money market channel, and various asset price channels including exchange rates and equity markets. These channels often work simultaneously and with varying importance across different economic conditions and institutional frameworks.",
+   "checked": {
+    "at": "2026-12-15T11:47:54+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 24.61 on 2026-12-14; change over 1 day: 5.85%; change over 1 week: 5.8%; change over 1 month: 27.51%; change over 1 year: 49.33%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T11:47:32+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Volatility, the Macroeconomy, and Asset Prices",
+   "url": "https://doi.org/10.1111/jofi.12110",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Ravi Bansal",
+    "Dana Kiku",
+    "Ivan Shaliastovich"
+   ],
+   "date": "2014",
+   "cited_by": 370,
+   "excerpt": "How important are volatility fluctuations for asset prices and the macroeconomy? We find that an increase in macroeconomic volatility is associated with an increase in discount rates and a decline in consumption. We develop a framework in which cash flow, discount rate, and volatility risks determine risk premia and show that volatility plays a significant role in explaining the joint dynamics of returns to human capital and equity. Volatility risk carries a sizable positive risk premium and helps account for the cross section of expected returns. Our evidence demonstrates that volatility is important for understanding expected returns and macroeconomic fluctuations.",
+   "checked": {
+    "at": "2026-12-15T11:47:54+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Taking Stock: Monetary Policy Transmission to Equity Markets",
+   "url": "https://doi.org/10.1353/mcb.2004.0063",
+   "publisher": "Journal of money credit and banking",
+   "authors": [
+    "Michael Ehrmann",
+    "Marcel Fratzscher"
+   ],
+   "date": "2004",
+   "cited_by": 534,
+   "excerpt": "This paper analyses the effects of U.S. monetary policy on stock markets. We present evidence that individual stocks react in a highly heterogeneous fashion to U.S. monetary policy shocks and relate this heterogeneity to financial constraints and Tobin's q. First, we show that there are strong industry-specific effects of U.S. monetary policy. Second, we also find that for the 500 individual stocks comprising the S&P500 the firms with low cash flows, small size, poor credit ratings, low debt to capital ratios, high price-earnings ratios, or a high Tobin's q are affected significantly more by monetary policy.",
+   "checked": {
+    "at": "2026-12-15T11:47:54+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 6984.58 on 2026-12-14; change over 1 day: -1.15%; change over 1 week: -3.29%; change over 1 month: -8.01%; change over 1 year: 1.21%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T11:47:31+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 25951.63 on 2026-12-14; change over 1 day: -1.37%; change over 1 week: -1.9%; change over 1 month: -8.26%; change over 1 year: 1.03%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T11:47:31+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-14",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 45740.22 on 2026-12-14; change over 1 day: -3.91%; change over 1 week: -3.56%; change over 1 month: -28.7%; change over 1 year: -48.12%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T11:47:32+00:00",
+    "status": 202
+   },
+   "n": 12
+  },
+  {
+   "kind": "news",
+   "title": "Big funds are backing away from U.S. stocks just ahead of a record $7.7 trillion options event",
+   "url": "https://www.marketwatch.com/story/big-funds-are-backing-away-from-u-s-stocks-just-ahead-of-a-record-7-7-trillion-options-event-6f52904e?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by MarketWatch on 2026-12-14T11:22: Big funds are backing away from U.S. stocks just ahead of a record $7.7 trillion options event",
+   "checked": {
+    "at": "2026-12-15T11:47:53+00:00",
+    "status": 401
+   },
+   "n": 13
+  },
+  {
+   "kind": "ref",
+   "title": "FTSE 100 Index",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/FTSE_100_Index",
+   "date": "2026-12-10",
+   "excerpt": "The Financial Times Stock Exchange 100 Index, also called the FTSE 100 Index, FTSE 100, FTSE or, informally, the \"Footsie\", is the United Kingdom's best-known stock market index and represents the 100 most highly capitalised blue chips listed on the London Stock Exchange.",
+   "checked": {
+    "at": "2026-12-15T11:47:54+00:00",
+    "status": 200
+   },
+   "n": 14
+  }
+ ],
+ "words": 793,
+ "read_min": 4,
+ "check": {
+  "supported": 21,
+  "partial": 7,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 0
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
