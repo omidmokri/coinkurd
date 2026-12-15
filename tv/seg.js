@@ -127,8 +127,13 @@
     var L = noEmoji(it.fa).split(/\n+/).map(function (s) { return s.replace(/^[-–•·*\s]+/, '').trim(); }).filter(Boolean), head = L.shift() || '';
     L = L.filter(function (s) { return s.length > 12 && !/^(زمینه|جمع‌بندی|نتیجه|منبع|#)/.test(s); }).slice(0, 4);
     var t = Date.parse(it.at) / 1000;
-    return '<div class="cd wide oc">' + K('خبر آنچین • ' + ago(t)) + '<div class="oc-in"><div class="oc-img gl">' + (it.img ? '<img src="' + esc(it.img) + '" alt="">' : '') + '</div>' +
-      '<div class="oc-tx"><h2 class="oc-h">' + kin(esc(head)) + '</h2><div class="lst">' + L.map(function (s, j) { return '<div class="gl" style="animation-delay:' + (1 + j * .35) + 's"><b class="n">' + fn(j + 1, 0) + '</b><span>' + esc(s) + '</span></div>'; }).join('') + '</div></div></div></div>';
+    return '<div class="cd wide sld oc">' + K('خبر آنچین • ' + ago(t)) + '<h2>' + kin(esc(head.length > 70 ? head.slice(0, 68) + '…' : head)) + '</h2>' + slideHtml(L.map(function (x) { return { t: x }; }), it.img) + '</div>';
+  }
+  /* points shown one at a time, big (tv.js turns them); with a picture beside them when there is one */
+  function slideHtml(P, img) {
+    return '<div class="sl' + (img ? ' th' : '') + '">' + (img ? '<div class="sl-img gl"><img src="' + esc(img) + '" alt=""></div>' : '') + '<div class="sl-st">' +
+      P.map(function (q, j) { return '<div class="s gl"><b class="sn">' + fn(j + 1, 0) + '</b><span>' + (q.h ? '<em>' + esc(q.h) + '</em>' : '') + esc(q.t) + '</span></div>'; }).join('') +
+      '</div></div><div class="sl-dots">' + P.map(function () { return '<i></i>'; }).join('') + '</div>';
   }
   function analysisCard() {
     var it = ((X.onchain_analysis && X.onchain_analysis.items) || [])[0]; if (!it || !it.fa) return '';
@@ -139,9 +144,7 @@
     }
     var t = Date.parse(it.at) / 1000;
     var h0 = noEmoji(txt.split('\n')[0]).replace(/\s+/g, ' ').trim(); if (h0.length > 46 || /[0-9۰-۹$]/.test(h0)) h0 = 'بازار از دید داده‌های زنجیره';
-    return '<div class="cd wide an-c">' + K('تحلیل آنچین انتخاب • ' + ago(t)) + '<h2>' + kin(esc(h0)) + '</h2><div class="an">' +
-      secs.map(function (s, j) { return '<div class="gl" style="animation-delay:' + (.8 + j * .4) + 's"><h4>' + esc(s[0]) + '</h4><p>' + esc(s[1]) + '</p></div>'; }).join('') + '</div>' +
-      '<p class="note">تاریخ این تحلیل: ' + esc(new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long' }).format(new Date(t * 1000))) + '</p></div>';
+    return '<div class="cd wide sld an-c">' + K('تحلیل آنچین انتخاب • ' + ago(t)) + '<h2>' + kin(esc(h0)) + '</h2>' + slideHtml(secs.map(function (x) { return { h: x[0], t: x[1] }; })) + '</div>';
   }
 
   /* ---------- a glance at the Bitcoin network ---------- */

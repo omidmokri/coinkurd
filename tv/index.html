@@ -9,7 +9,7 @@
 <meta name="description" content="تلویزیون ۲۴ ساعتهٔ انتخاب: سینمای سه‌بعدی بازار با اندیکاتورهای اختصاصی کانال، خبر و واکنش بازار، آنچین، مشتقات، آکادمی و همهٔ ابزارهای entekhab.net.">
 <link rel="icon" href="/favicon.ico">
 <link rel="preload" href="/assets/fonts/Vazirmatn-Black.woff2?v=1" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/tv/tv.css?v=9">
+<link rel="stylesheet" href="/tv/tv.css?v=10">
 </head>
 <body>
 <div id="tv" aria-live="off">
@@ -21,10 +21,10 @@
 
   <div class="tv-bug">
     <img src="/assets/logo-h.webp" alt="انتخاب">
-    <div><b>تلویزیون انتخاب</b><span class="tv-live"><i></i>زنده</span><small id="tvNowS"></small></div>
+    <div><b>تلویزیون انتخاب</b><span class="tv-bug2"><span class="tv-live"><i></i>زنده</span><small id="tvNowS"></small></span></div>
   </div>
-  <div class="tv-clock"><b id="tvTime">--:--</b><small id="tvDate"></small></div>
-  <div class="tv-now"><small>اکنون</small><b id="tvNowT"></b><span>بعدی: <em id="tvNext"></em></span></div>
+  <div class="tv-clock"><span id="tvDate"></span> <span id="tvTime">--:--</span></div>
+  <div class="tv-now"><b id="tvNowT"></b><span>بعدی: <em id="tvNext"></em></span></div>
 
   <aside class="tv-ctx" id="tvCtx"></aside>
   <div class="tv-dash" id="tvDash"></div>
@@ -42,6 +42,7 @@
       <div class="tv-tick" id="tvTick"></div>
     </div>
   </footer>
+  <div class="tv-tc" id="tvTC"><div class="tv-tc-in"><span id="tvTCK"></span><b id="tvTCT"></b><p id="tvTCD"></p></div></div>
   <div class="tv-sting" id="tvSting"><i></i><i></i><i></i><div><img src="/assets/logo-h.webp" alt=""><b id="tvStingT"></b></div></div>
   <span id="tv-btc" hidden></span>
 </div>
@@ -49,9 +50,9 @@
 <script src="/assets/vendor/qrcode.js?v=1"></script>
 <script src="/assets/land.js"></script>
 <script src="/assets/world/math.js"></script>
-<script src="/tv/tv3d.js?v=4"></script>
-<script src="/tv/seg.js?v=2"></script>
+<script src="/tv/tv3d.js?v=5"></script>
+<script src="/tv/seg.js?v=3"></script>
 <script src="/tv/sound.js?v=1"></script>
-<script src="/tv/tv.js?v=12"></script>
+<script src="/tv/tv.js?v=13"></script>
 </body>
 </html>

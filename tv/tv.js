@@ -202,7 +202,7 @@
   /* ---------- clock: Tehran time and the Persian date ---------- */
   var fT = new Intl.DateTimeFormat('fa-IR', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', hour12: false });
   var fD = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { timeZone: 'Asia/Tehran', weekday: 'long', day: 'numeric', month: 'long' });
-  function clock() { var n = new Date(); $('tvTime').textContent = fT.format(n); $('tvDate').textContent = fD.format(n) + ' • تهران'; }
+  function clock() { var n = new Date(); $('tvTime').textContent = fT.format(n); $('tvDate').textContent = fD.format(n); }
   setInterval(clock, 5000); clock();
 
   /* ---------- bottom crawl: the latest news in Persian ---------- */
@@ -370,14 +370,16 @@
     var z = 1; w.style.zoom = '';
     /* layout boxes only: the words' own entrance animations move them for a moment and must not count as overflow */
     function over() { var a = w.getBoundingClientRect(), b = c.getBoundingClientRect(); return a.height > b.height + 2; }
-    while (over() && z > 0.6) { z -= 0.06; w.style.zoom = z.toFixed(2); }
+    while (over() && z > 0.78) { z -= 0.04; w.style.zoom = z.toFixed(2); }
+    var rows = w.querySelectorAll('.lst>div,.an>div,.wl-row:not(.big),.net-tx'), k = rows.length - 1;   /* text never smaller than readable: the last rows go instead */
+    while (over() && k > 0) rows[k--].style.display = 'none';
   }
   function prog(dur) {
     var i = $('tvProg'); i.style.transition = 'none'; i.style.width = '0'; void i.offsetWidth;
     i.style.transition = 'width ' + dur + 's linear'; i.style.width = '100%';
   }
   function side(sc) {
-    $('tvNowT').textContent = sc.title; $('tvNowS').textContent = sc.kicker && sc.kicker !== 'تلویزیون انتخاب' && !(sc.url && sc.mode === 'front') ? sc.kicker : '';   /* over a full screen it would touch the frame's edge */
+    $('tvNowT').textContent = sc.title; $('tvNowS').textContent = sc.kicker && sc.kicker !== 'تلویزیون انتخاب' ? sc.kicker : '';   /* on the same line as «زنده» (Omid, Dec 15) */
     var c = $('tvCtx'); c.classList.remove('on');
     if (sc.ctx) setTimeout(function () { c.innerHTML = sc.ctx; c.classList.add('on'); }, 500);
     /* nothing may sit on top of anything else: the QR and the corner tiles appear only where the stage leaves room */
@@ -396,8 +398,14 @@
     cur = sc; lastChange = Date.now();
     sting(sc.sting || sc.title, function () {
       d.getElementById('tv').classList.toggle('red', !!sc.brk);
-      Promise.resolve(sc.prep ? sc.prep(sc) : null).catch(function () { }).then(function () {
+      /* a title card first, long enough to read what the scene is about (Omid, Dec 15); the scene gets ready behind it */
+      hideFrame(); showCard(''); $('tvL3').classList.remove('on', 'mini');
+      $('tvTCK').textContent = sc.kicker || 'تلویزیون انتخاب'; $('tvTCT').textContent = sc.title || ''; $('tvTCD').textContent = sc.desc || '';
+      var tc = $('tvTC'); tc.classList.remove('on'); void tc.offsetWidth; tc.classList.add('on');
+      var held = new Promise(function (r) { setTimeout(r, TC_MS); });
+      Promise.all([Promise.resolve(sc.prep ? sc.prep(sc) : null).catch(function () { }), held]).then(function () {
         if (cur !== sc) return;
+        tc.classList.remove('on');
         if (sc.bad) { clearTimeout(timer); next(); return; }
         try { if (sc.set) sc.set(); else G.warp({}); } catch (e) { }
         if (sc.url) showFrame(sc.url, sc.mode); else hideFrame();
@@ -410,8 +418,9 @@
         if (sc.after) try { sc.after(sc); } catch (e) { }
       });
     });
-    clearTimeout(timer); timer = setTimeout(next, sc.dur * 1000);
+    clearTimeout(timer); timer = setTimeout(next, sc.dur * 1000 + TC_MS);
   }
+  var TC_MS = 4600;
   function next() {
     if (NEWV) { location.reload(); return; }
     if (!QUEUE.length) chapter();
@@ -434,7 +443,7 @@
     var u = path + (path.indexOf('#') >= 0 ? '' : (path.indexOf('?') >= 0 ? '&' : '?') + 'lang=fa');
     if (path.indexOf('#') >= 0) u = path.replace('#', '?lang=fa#');
     if (path === '/battle/') u = '/battle/?stream=1&lang=fa';
-    var battle = path === '/battle/', front = FRONT.test(path) || (extra && extra.mode === 'front'), facts = pageCtx(path);
+    var battle = path === '/battle/', front = true, facts = '';   /* every page full screen, readable; never a small floating page (Omid, Dec 15) */
     return Object.assign({ title: p[1], kicker: k || 'گشتی در انتخاب', desc: p[2], url: u, dur: battle ? 90 : front ? 48 : 52, mode: front ? 'front' : 'holoL',
       scroll: path.indexOf('#') < 0 && !battle && !/^\/(market|station|world|bubbles|heatmap|charts)\//.test(path), qr: 'https://' + SITE + path,
       set: function () { warp(null, 16); },
@@ -680,17 +689,26 @@
     var L = lessons(); if (!L.length) return [];
     var i = (+ls.get('tv_lesson') || 0) % L.length; ls.set('tv_lesson', String(i + 1));
     var x = L[i], url = '/academy/' + x.f.id + '/' + x.l.id + '/';
-    var sc = { title: x.l.t, kicker: 'آکادمی • ' + x.f.t, sting: 'آکادمی انتخاب', desc: x.l.g || '', dur: 42, qr: 'https://' + SITE + url,
-      set: function () { G.warp({ color: 0x38bdf8, speed: 14 }); },
-      card: function () {
-        return '<div class="cd wide">' + K('آکادمی • ' + x.f.t + ' • درس ' + fn(i + 1, 0) + ' از ' + fn(L.length, 0)) + '<h2>' + kin(esc(x.l.t)) + '</h2>' + (x.l.g ? '<h3>' + esc(x.l.g) + '</h3>' : '') +
-          '<div class="lst">' + (x.l.k || []).slice(0, 4).map(function (k, j) { return '<div class="gl" style="animation-delay:' + (1 + j * .5) + 's"><b class="n">' + fn(j + 1, 0) + '</b><span>' + esc(k) + '</span></div>'; }).join('') + '</div>' +
-          ((x.l.mk || []).length ? '<p class="note">اشتباه رایج: ' + esc(x.l.mk[0]) + '</p>' : '') + '</div>';
-      } };
-    var pg = { title: x.l.t, kicker: 'آکادمی • متن کامل درس', desc: 'متن کامل درس در آکادمی انتخاب', url: url + '?lang=fa', mode: 'holoL', dur: 45, scroll: true, qr: sc.qr,
+    /* one point at a time, large, long enough to read (Omid, Dec 15): the lesson's key points, then the common mistake */
+    var pts = (x.l.k || []).slice(0, 4).map(function (k) { return { t: k }; });
+    if ((x.l.mk || []).length) pts.push({ t: x.l.mk[0], mk: 1 });
+    var thumb = x.l.v && /^[\w-]{11}$/.test(x.l.v) ? 'https://i.ytimg.com/vi/' + x.l.v + '/hqdefault.jpg' : '';
+    var sc = { title: x.l.t, kicker: 'آکادمی • ' + x.f.t, sting: 'آکادمی انتخاب', desc: x.l.g || '', dur: 8 + pts.length * SLIDE / 1000,
       set: function () { G.warp({ color: 0x38bdf8, speed: 10 }); },
-      card: function () { return '<div class="cd side-only">' + K('آکادمی انتخاب') + '<h2>' + kin(esc(x.f.t)) + '</h2><p>' + esc(x.f.s || '') + '</p></div>'; } };
-    return [sc, pg];
+      card: function () {
+        return '<div class="cd wide sld">' + K('آکادمی • ' + x.f.t) + '<h2>' + kin(esc(x.l.t)) + '</h2>' +
+          '<div class="sl' + (thumb ? ' th' : '') + '">' + (thumb ? '<div class="sl-img gl"><img src="' + thumb + '" alt=""></div>' : '') + '<div class="sl-st">' +
+          pts.map(function (q, j) { return '<div class="s gl' + (q.mk ? ' mk' : '') + '"><b class="sn">' + (q.mk ? '!' : fn(j + 1, 0)) + '</b><span>' + (q.mk ? '<em>اشتباه رایج</em>' : '') + esc(q.t) + '</span></div>'; }).join('') +
+          '</div></div><div class="sl-dots">' + pts.map(function () { return '<i></i>'; }).join('') + '</div></div>';
+      },
+      live: function (el) { slides(el); } };
+    return [sc];
+  }
+  var SLIDE = 9000;
+  function slides(el) {   /* shows the card's points one by one, each for SLIDE ms */
+    var S2 = el.querySelectorAll('.sl .s'), D2 = el.querySelectorAll('.sl-dots i'), i = 0; if (!S2.length) return;
+    function show() { [].forEach.call(S2, function (e, j) { e.classList.toggle('on', j === i); }); [].forEach.call(D2, function (e, j) { e.classList.toggle('on', j <= i); }); }
+    show(); every(function () { if (i < S2.length - 1) { i++; show(); } }, SLIDE);
   }
   function filmScene() {
     var F = lessons().filter(function (x) { return x.l.v && /^[\w-]{11}$/.test(x.l.v); }); if (!F.length) return null;
@@ -735,8 +753,8 @@
   function onchainScenes() {
     if (!S) return [];
     var L = S.onchainItems(D), k = OCI++;
-    var sc = k % 3 === 2 ? (function () { var h = S.analysisCard(); return h ? { title: 'تحلیل آنچین انتخاب', kicker: 'آنچین', sting: 'تحلیل آنچین', desc: 'رژیم بازار از دید داده‌های زنجیره', dur: 40, set: function () { warp(0x34d399, 12); }, card: function () { return h; } } : null; })()
-      : L.length ? (function () { var it = L[(k - Math.floor(k / 3)) % L.length]; return { title: 'خبر آنچین', kicker: 'آنچین', sting: 'خبر آنچین', desc: S.noEmoji(it.fa).split('\n')[0].slice(0, 120), dur: 36, set: function () { warp(0x34d399, 12); }, card: function () { return S.onchainCard(it); } }; })() : null;
+    var sc = k % 3 === 2 ? (function () { var h = S.analysisCard(); return h ? { title: 'تحلیل آنچین انتخاب', kicker: 'آنچین', sting: 'تحلیل آنچین', desc: 'رژیم بازار از دید داده‌های زنجیره', dur: 8 + 4 * SLIDE / 1000, set: function () { warp(0x34d399, 12); }, card: function () { return h; }, live: function (el) { slides(el); } } : null; })()
+      : L.length ? (function () { var it = L[(k - Math.floor(k / 3)) % L.length]; return { title: 'خبر آنچین', kicker: 'آنچین', sting: 'خبر آنچین', desc: S.noEmoji(it.fa).split('\n')[0].slice(0, 120), dur: 8 + 4 * SLIDE / 1000, set: function () { warp(0x34d399, 12); }, card: function () { return S.onchainCard(it); }, live: function (el) { slides(el); } }; })() : null;
     return sc ? [sc].concat(k % 2 ? [pageScene('/onchain/', 'آنچین', { dur: 40, mode: 'front' })] : []) : [];
   }
   function whaleScene(e) {

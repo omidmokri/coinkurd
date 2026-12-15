@@ -10,7 +10,7 @@
   var d = document, STREAM = /[?&]stream=1\b/.test(location.search);
   var cv = d.getElementById('tvGL');
   var R = new T.WebGLRenderer({ canvas: cv, antialias: !STREAM, alpha: false, powerPreference: 'high-performance' });
-  var Q = STREAM ? 0.62 : Math.min(1.25, devicePixelRatio || 1);           /* internal resolution: 1280×720 × Q */
+  var Q = STREAM ? 0.52 : Math.min(1.25, devicePixelRatio || 1);           /* internal resolution: 1280×720 × Q */
   function size() { R.setPixelRatio(1); R.setSize(Math.round(1280 * Q), Math.round(720 * Q), false); cv.style.width = '1280px'; cv.style.height = '720px'; }
   size();
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -341,7 +341,7 @@
     if (now - fpsAt > 6000) {                                      /* too slow: draw fewer pixels; plenty of room: a few more */
       var f = frames * 1000 / (now - fpsAt); frames = 0; fpsAt = now;
       if (!busy && f < target * .7 && Q > .42) { Q = Math.max(.42, Q - .08); size(); }
-      else if (!busy && f > target * .97 && Q < (STREAM ? .7 : 1)) { Q = Math.min(STREAM ? .7 : 1, Q + .04); size(); }
+      else if (!busy && f > target * .97 && Q < (STREAM ? .6 : 1)) { Q = Math.min(STREAM ? .6 : 1, Q + .04); size(); }
       window.TV3D.fps = Math.round(f);
     }
   }
