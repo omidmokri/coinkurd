@@ -1605,10 +1605,27 @@
   };
   Cell.prototype.onRange = function (r) {
     if (r) { this.hlUpd(); this.lockUpd(); }
+    this.rtUpd();
     if (!r || this.replay) return;
     if (r.from < 40 && this.feed && !this.feed.full && !this.feed.busy) this.feed.more();
     if (st.sync.time && !syncing && st.active === this.i) syncTime(this);
     this.ovl.update();
+  };
+  /* owner 2026-12-15, as on TradingView: once the chart is scrolled back into history a round arrow at its bottom right
+     brings it back to the live candle; it hides again once the latest candles are in view */
+  Cell.prototype.rtUpd = function () {
+    var ts, sp, ro, self = this; try { ts = this.chart.timeScale(); sp = ts.scrollPosition(); ro = ts.options().rightOffset || 0; } catch (e) { return; }
+    var show = !this.replay && this.bars.length > 1 && isFinite(sp) && sp < ro - 2, el = this._rtb;
+    if (!el) {
+      if (!show) return;
+      var lb = T('kb_live'); if (!lb || lb === 'kb_live') lb = 'Back to the live candle';
+      el = this._rtb = h('<button type="button" class="pm-rtb" title="' + esc(lb) + '" aria-label="' + esc(lb) + '"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3.5 7.5 8 3 12.5M8.5 3.5 13 8l-4.5 4.5"/></svg></button>');
+      el.onpointerdown = function (e) { e.stopPropagation(); };
+      el.onclick = function (e) { e.stopPropagation(); try { self.chart.timeScale().scrollToRealTime(); } catch (er) { } };
+      this.el.appendChild(el);
+    }
+    if (show) { var th = 0, pw = 0; try { th = ts.height(); } catch (e) { } try { pw = this.chart.priceScale('right').width(); } catch (e) { } el.style.bottom = (th + 10) + 'px'; el.style.right = (pw + 10) + 'px'; }
+    el.classList.toggle('on', show);
   };
   Cell.prototype.onClick = function (p) {
     if (!p || !p.point) return;
