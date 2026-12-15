@@ -260,7 +260,7 @@
     pc: 0, bu: '', bd: '', wu: '', wd: '', prec: -1,
     sLogo: 1, sTitle: 1, sTm: 'name', sMkt: 1, sVals: 1, sChg: 1, sVol: 1, sDay: 0, sBuy: 0,
     iTitle: 1, iInp: 0, iVals: 0, iBg: 0, iBga: 50, lkv: 2,
-    sCur: 'hidden', sAL: 'hidden', lock: 0, lockR: 0, noOv: 1, plus: 0, cd: 1, sName: 0, plc: '', pls: 2, plw: 1, symV: 'scale', indL: 'v', hlc: '', bam: 'h', bidc: '#2962ff', askc: '#f23645',
+    sCur: 'always', sAL: 'hidden', lock: 0, lockR: 0, noOv: 1, plus: 0, cd: 1, sName: 0, plc: '', pls: 2, plw: 1, symV: 'scale', indL: 'v', hlc: '', bam: 'h', bidc: '#2962ff', askc: '#f23645',
     dow: 0, dfmt: 'auto', h12: 0,
     gvc: '', ghc: '', sepc: '', slc: '', navb: 'hidden', paneb: 'hidden',
     tPos: 1, t1c: 0, tSnd: 1, tVol: 50, tSound: 'thin', tRej: 0, tRev: 1, tCtl: 'hover', tProj: 1, tPnl: 1, tPnlP: 'pct', tPnlB: 'pct', tExe: 1, tExeL: 0, tExt: 0, tAlign: 'center', tSnap: 1,
@@ -338,7 +338,9 @@
     L.prec = o.prec == null ? -1 : rng(o.prec, -1, 12, -1) | 0; L.iBga = rng(o.iBga, 0, 100, 50); L.lockR = rng(o.lockR, 0, 1e15, 0); L.pls = rng(o.pls, 0, 4, 2) | 0; L.plw = rng(o.plw, 1, 4, 1) | 0;
     L.tVol = rng(o.tVol, 0, 100, 50); L.aVol = rng(o.aVol, 0, 100, 100); L.hilo = rng(o.hilo, 0, 2, 0) | 0; L.wm = rng(o.wm, 0, 2, 0) | 0;
     /* owner 2026-12-15, as on TradingView: every chart shows the High and Low of the screen on the price scale, and under the last price its change in percent and the countdown; looks saved before get them once */
-    if (!(o.lkv >= 3)) { L.hilo = L.hilo || 1; L.cd = 1; L.lpct = 1; } L.lkv = 3;
+    if (!(o.lkv >= 3)) { L.hilo = L.hilo || 1; L.cd = 1; L.lpct = 1; }
+    /* owner 2026-12-15: the currency and unit under the price scale shows for everyone, as on TradingView; looks saved before get it once */
+    if (!(o.lkv >= 4)) L.sCur = 'always'; L.lkv = 4;
     return L;
   }
   function rgba(hx, a) { var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hx || ''); return m ? 'rgba(' + parseInt(m[1], 16) + ',' + parseInt(m[2], 16) + ',' + parseInt(m[3], 16) + ',' + a + ')' : hx; }
