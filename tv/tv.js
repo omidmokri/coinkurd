@@ -353,7 +353,8 @@
     var w, d; try { w = frame.contentWindow; d = w.document; } catch (e) { return false; }
     if (!d || !d.head || !/\/charts\/[^/]+\//.test(w.location.pathname)) return false;
     var st = d.createElement('style');
-    st.textContent = '.ob-crumb,.ob-head,.ob-door,.ob-about,main>.ob-stage,.ob-top,.ob-acts,#ob-toast{display:none!important}' +
+    st.textContent = '.ob-crumb,.ob-head,.ob-door,.ob-about,main>.ob-stage,.ob-top,.ob-acts,#ob-toast,.ob-tools,.ob-more{display:none!important}' +
+      '#ob.ob-fs .ob-stage{height:calc(100vh - 30px)!important}' +   /* the chart itself, never its control bar (Omid, Dec 15) */
       '#ob.ob-fs{padding:12px 18px!important}html,body{background:#070b1a!important}*{scrollbar-width:none!important}';
     d.head.appendChild(st);
     var n = 0, t = setInterval(function () {
@@ -414,16 +415,20 @@
        stays empty; the label beside «زنده» and the card's own small label go when they repeat what is already there */
     var c1 = card.firstElementChild, h2 = c1 && c1.querySelector('h2'), ht = h2 ? h2.textContent : '', pill = c1 && c1.querySelector('.cd-k');
     var top = sc.url ? sc.title || '' : '';
+    if (top) try {   /* a page that names itself in its own heading needs no second name beside «زنده» */
+      var fw = frame.contentWindow, H = frame.contentDocument.querySelectorAll('h1,h2');
+      for (var hi = 0; hi < H.length && hi < 6; hi++) if (vis(H[hi], fw) && twice(top, H[hi].textContent)) { top = ''; break; }
+    } catch (e) { }
     if (pill && (twice(pill.textContent, ht) || twice(pill.textContent, sc.kicker) || twice(pill.textContent, top))) pill.remove();
     var kk = sc.kicker && sc.kicker !== 'تلویزیون انتخاب' ? sc.kicker : '', pt = c1 && c1.querySelector('.cd-k') ? c1.querySelector('.cd-k').textContent : '';
     if (twice(kk, top) || twice(kk, ht) || twice(kk, pt)) kk = '';
-    $('tvNowT').textContent = top; $('tvNowS').textContent = kk;   /* on the same line as «زنده» (Omid, Dec 15) */
+    /* the top centre stays empty (Omid, Dec 15: «وسط کلا خالی»); the one name goes on the line of «زنده» */
+    $('tvNowT').textContent = ''; $('tvNowS').textContent = top || kk;
     var c = $('tvCtx'); c.classList.remove('on');
     if (sc.ctx) setTimeout(function () { c.innerHTML = sc.ctx; c.classList.add('on'); }, 500);
     /* nothing may sit on top of anything else: the QR and the corner tiles appear only where the stage leaves room */
     var c0 = card.firstElementChild, wide = c0 && /\b(wide|quote|tall)\b/.test(c0.className), sideOnly = c0 && /\bside-only\b/.test(c0.className);
     $('tvQrBox').classList.add('off');
-    $('tvNext').textContent = (QUEUE[0] && QUEUE[0].title) || 'سرخط بازار';
     $('tvDash').classList.add('off');
   }
 
@@ -431,38 +436,87 @@
   var QUEUE = [], timer = 0, lastChange = Date.now(), SCI = [];
   function every(f, ms) { var t = setInterval(f, ms); SCI.push(t); return t; }      /* a scene's own clocks stop with the scene */
   function later(f, ms) { var sc = cur; var t = setTimeout(function () { if (cur === sc) f(); }, ms); SCI.push(t); return t; }
+  /* the control room (Omid, Dec 15: «مثل یک کارگردان حرفه‌ای»): a scene is made ready off air, behind the channel's own
+     card; only once its data has arrived and drawn does its title card come, then the cut. A scene that fails the check
+     is skipped; an error, an empty chart, a loading or retry state never reaches the air. */
+  var BADTX = /نرسید|نرسیده|تلاش دوباره|دوباره امتحان|دوباره تلاش|درون قاب|در حال بارگذاری|در حال دریافت|پاسخ ندادند|خطا در |داده‌ای نیست|موجود نیست|\bLoading\b|\bRetry\b|\bError\b|Failed to/i;
+  function vis(e, w) { if (!e) return false; var r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false; var cs = w.getComputedStyle(e); return cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.05; }
+  function frameBad() {   /* something on the visible screen that must never be broadcast */
+    var w, d; try { w = frame.contentWindow; d = frame.contentDocument; } catch (e) { return ''; }
+    if (!d || !d.body) return '';
+    var L = d.querySelectorAll('.ob-status:not([hidden]),.ob-err,.ob-wait,#ob-retry,.sw-note.s-framed');
+    for (var i = 0; i < L.length; i++) if (vis(L[i], w) && (L[i].textContent || '').trim()) return 'el:' + (L[i].className || L[i].id);
+    var tx = '', vh = w.innerHeight, E = d.body.querySelectorAll('h1,h2,h3,h4,p,b,strong,span,div,button,td,li');
+    for (var j = 0; j < E.length && j < 3000; j++) {
+      var e = E[j]; if (e.children.length > 2) continue; var r = e.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh || r.width < 2) continue; var t = e.textContent || ''; if (t.length < 200) tx += ' ' + t;
+    }
+    var m = tx.match(BADTX); return m ? 'tx:' + m[0] : '';
+  }
+  function frameFull() {   /* something real drew: a picture, a chart, a table or enough words on the screen */
+    var w, d; try { w = frame.contentWindow; d = frame.contentDocument; } catch (e) { return false; }
+    if (!d || !d.body || d.readyState === 'loading') return false;
+    var vh = w.innerHeight, C = d.querySelectorAll('canvas,svg,img,video,table');
+    for (var i = 0; i < C.length; i++) { var r = C[i].getBoundingClientRect(); if (r.width * r.height > 60000 && r.bottom > 0 && r.top < vh && vis(C[i], w)) return true; }
+    return (d.body.innerText || '').replace(/\s+/g, ' ').length > 400;
+  }
+  function frameOk(sc, ms) {   /* good for two checks in a row (a second apart), within ms; otherwise not this scene */
+    return new Promise(function (res) {
+      var t0 = Date.now(), good = 0;
+      (function poll() {
+        if (cur !== sc) return res(false);
+        var ok = !frameBad() && frameFull(); good = ok ? good + 1 : 0;
+        if (good >= 2) return res(true);
+        if (Date.now() - t0 > ms) return res(false); setTimeout(poll, 500);
+      })();
+    });
+  }
+  var skips = 0;
+  function ident() {   /* the channel's own card, while the next scene gets ready off air */
+    var tc = $('tvTC'); $('tvTCK').textContent = 'زنده'; $('tvTCT').textContent = 'تلویزیون انتخاب'; $('tvTCD').textContent = 'بازار، خبر و اندیکاتورهای کانال؛ ۲۴ ساعته';
+    tc.classList.add('id'); if (!tc.classList.contains('on')) { void tc.offsetWidth; tc.classList.add('on'); }
+  }
   function play(sc) {
     SCI.forEach(function (t) { clearInterval(t); clearTimeout(t); }); SCI = []; clearMark();
     cur = sc; lastChange = Date.now();
-    sting(sc.sting || sc.title, function () {
-      d.getElementById('tv').classList.toggle('red', !!sc.brk);
-      /* a title card first, long enough to read what the scene is about (Omid, Dec 15); the scene gets ready behind it */
-      hideFrame(); showCard(''); $('tvL3').classList.remove('on', 'mini'); $('tvNowT').textContent = ''; $('tvNowS').textContent = '';
-      $('tvTCK').textContent = sc.kicker && !twice(sc.kicker, sc.title) ? sc.kicker : 'تلویزیون انتخاب'; $('tvTCT').textContent = sc.title || ''; $('tvTCD').textContent = sc.desc || '';
-      var tc = $('tvTC'); tc.classList.remove('on'); void tc.offsetWidth; tc.classList.add('on');
-      var held = new Promise(function (r) { setTimeout(r, TC_MS); });
-      Promise.all([Promise.resolve(sc.prep ? sc.prep(sc) : null).catch(function () { }), held]).then(function () {
+    var tc = $('tvTC');
+    hideFrame(); showCard(''); $('tvL3').classList.remove('on', 'mini'); $('tvNowT').textContent = ''; $('tvNowS').textContent = '';
+    ident();
+    clearTimeout(timer); timer = setTimeout(next, sc.dur * 1000 + TC_MS + 60000);   /* only if the scene never went on air */
+    Promise.resolve(sc.prep ? sc.prep(sc) : null).catch(function () { }).then(function () {
+      if (cur !== sc) return;
+      if (sc.bad) return false;
+      if (!sc.url) return true;
+      return preload(sc.url).then(function () { return sc.hold ? waitReady(sc, 20000) : 1; }).then(function (r) { return r ? frameOk(sc, sc.hold ? 6000 : 15000) : false; });
+    }).then(function (ok) {
+      if (cur !== sc || ok === undefined) return;
+      if (!ok) { if (++skips < 12) { clearTimeout(timer); next(); } else { skips = 0; clearTimeout(timer); QUEUE = []; next(); } return; }
+      skips = 0;
+      sting(sc.sting || sc.title, function () {
         if (cur !== sc) return;
-        if (sc.bad) { clearTimeout(timer); next(); return; }
-        if (!sc.url) return 1;
-        return preload(sc.url).then(function () { return sc.hold ? waitReady(sc, 20000) : 1; });
-      }).then(function (ok) {
-        if (cur !== sc || ok === undefined) return;
-        if (!ok) { clearTimeout(timer); next(); return; }   /* a chart that never got ready: the next scene, the title card still up */
-        tc.classList.remove('on');
-        clearTimeout(timer); timer = setTimeout(next, sc.dur * 1000);
-        try { if (sc.set) sc.set(); else G.warp({}); } catch (e) { }
-        if (sc.url) showFrame(sc.url, sc.mode); else hideFrame();
-        var html = ''; try { html = sc.card ? sc.card(sc) : ''; } catch (e) { html = ''; }
-        showCard(html);
-        if (sc.live && card.firstElementChild) try { sc.live(card.firstElementChild); } catch (e) { }
-        $('tvL3').classList.remove('on', 'mini');   /* no lower third: the title is said once, at the top or on the card */
-        side(sc); prog(sc.dur);
-        if (sc.brk) G.shake(1.4);
-        if (sc.after) try { sc.after(sc); } catch (e) { }
+        d.getElementById('tv').classList.toggle('red', !!sc.brk);
+        /* the scene's own title card, long enough to read what it is about (Omid, Dec 15) */
+        tc.classList.remove('id');
+        $('tvTCK').textContent = sc.kicker && !twice(sc.kicker, sc.title) ? sc.kicker : 'تلویزیون انتخاب'; $('tvTCT').textContent = sc.title || ''; $('tvTCD').textContent = sc.desc || '';
+        tc.classList.remove('on'); void tc.offsetWidth; tc.classList.add('on');
+        setTimeout(function () {
+          if (cur !== sc) return;
+          if (sc.url && frameBad()) { clearTimeout(timer); next(); return; }   /* broke while its title was up: not on air */
+          tc.classList.remove('on');
+          clearTimeout(timer); timer = setTimeout(next, sc.dur * 1000);
+          try { if (sc.set) sc.set(); else G.warp({}); } catch (e) { }
+          if (sc.url) showFrame(sc.url, sc.mode); else hideFrame();
+          var html = ''; try { html = sc.card ? sc.card(sc) : ''; } catch (e) { html = ''; }
+          showCard(html);
+          if (sc.live && card.firstElementChild) try { sc.live(card.firstElementChild); } catch (e) { }
+          side(sc); prog(sc.dur);
+          if (sc.brk) G.shake(1.4);
+          if (sc.after) try { sc.after(sc); } catch (e) { }
+          /* on air, the page is watched: the moment it shows an error or a retry it is cut away */
+          if (sc.url) every(function () { if (cur === sc && frameBad()) { hideFrame(); clearTimeout(timer); next(); } }, 1500);
+        }, TC_MS);
       });
     });
-    clearTimeout(timer); timer = setTimeout(next, sc.dur * 1000 + TC_MS + 40000);   /* only if the scene never went on air */
   }
   var TC_MS = 4600;
   /* the channel's QR: about once an hour, for a short while over the footer's corner, then it fades away (Omid, Dec 15) */
@@ -472,8 +526,25 @@
     var q = $('tvTgq'); q.classList.add('on'); setTimeout(function () { q.classList.remove('on'); }, 40000);
   }
   var AT = Q.get('at'), PAGE = Q.get('page');   /* for checking one scene: ?at=<words of its title> or ?page=/path/ */
+  /* ?audit=1: every page the channel can show is loaded off air and checked the same way; a table says which would air */
+  function audit() {
+    var L = TOURL.filter(function (p) { return !/^\/swap\//.test(p); }), R = [], i = 0;
+    if (S && S.OBS) S.OBS.forEach(function (o) { if (L.indexOf(o.p) < 0) L.push(o.p); });
+    var sc = { audit: 1 }; cur = sc; clearTimeout(timer);
+    function row() { $('tvTCT').textContent = 'بررسی ' + fn(i, 0) + ' از ' + fn(L.length, 0); }
+    (function one() {
+      if (i >= L.length) {
+        $('tvTC').classList.remove('on');
+        showCard('<div class="cd wide"><div style="columns:2;font-size:13px;line-height:1.5;direction:ltr;text-align:left">' + R.map(function (r) { return '<div style="color:' + (r[1] ? '#34d399' : '#f87171') + '">' + esc(r[0]) + ' ' + esc(r[2]) + '</div>'; }).join('') + '</div></div>');
+        return;
+      }
+      var p = L[i++]; row(); var ps = pageScene(p);
+      preload(ps.url).then(function () { return frameOk(sc, 15000); }).then(function (ok) { R.push([p, ok, ok ? '' : (frameBad() || (frameFull() ? '' : 'empty'))]); one(); });
+    })();
+  }
   function next() {
     if (NEWV) { location.reload(); return; }
+    if (Q.get('audit') === '1') { if (!cur) audit(); return; }
     qrMoment();
     if (PAGE && /^\/[a-z0-9\/-]*$/.test(PAGE)) { var pg = PAGE; PAGE = null; play(pageScene(pg)); return; }
     if (AT) { for (var g = 0; g < 300; g++) { if (!QUEUE.length) chapter(); var t = QUEUE[0]; if (t && ((t.title || '') + (t.sting || '')).indexOf(AT) >= 0) break; QUEUE.shift(); } AT = null; }
@@ -493,7 +564,38 @@
   /* ---------- scenes ---------- */
   /* the site's own pages: data pages fill the screen flat (front), the rest float beside a short card */
   var FRONT = /^\/(heatmap|bubbles|money-flow|etf|whales|world|onchain|charts|liquidity|derivatives|calendar|market|battle)\b/;
+  /* the swap, told in motion: one coin turns into another across networks, at today's prices. The real /swap page refuses
+     to work inside a frame (for its users' safety), so it is never framed on air (Omid, Dec 15) */
+  var SWP = [['ETH', 'USDT', 'اتریوم', 'تتر'], ['BNB', 'ETH', 'بی‌ان‌بی', 'اتریوم'], ['BTC', 'USDT', 'بیت‌کوین', 'تتر'], ['SOL', 'USDC', 'سولانا', 'یو‌اس‌دی‌سی'], ['XRP', 'BNB', 'ریپل', 'بی‌ان‌بی']];
+  var SWNET = ['BNB Chain', 'Ethereum', 'Arbitrum', 'Polygon', 'Base', 'Optimism', 'Avalanche', 'Solana', 'Linea', 'zkSync'];
+  function swPrice(c) { if (c === 'USDT' || c === 'USDC') return 1; var x = coin(c); return LIVE[c] ? LIVE[c].p : x && x.price; }
+  function swapScene(k) {
+    var P = SWP.filter(function (p) { return swPrice(p[0]) && swPrice(p[1]); });
+    return { title: 'تبدیل رمزارز در چند ثانیه', kicker: k || 'در انتخاب', sting: 'سواپ انتخاب', desc: 'با کیف‌پول خودت، روی ۴۶ شبکه', dur: 34, bad: P.length < 2,
+      set: function () { warp(0x34d399, 22); },
+      card: function () {
+        return '<div class="cd wide swp"><h2>' + kin('یک رمزارز، در چند ثانیه رمزارز دیگر') + '</h2>' +
+          '<div class="swx"><div class="tok a"><i id="swA"></i><b id="swAn"></b><small id="swAf"></small></div>' +
+          '<div class="swpath"><em></em><em></em><em></em><em></em><em></em><span id="swNet"></span></div>' +
+          '<div class="tok b"><i id="swB"></i><b id="swBn"></b><small id="swBf"></small></div></div>' +
+          '<div class="swf"><div><b>۴۶ شبکه</b><span>از بی‌ان‌بی چین و اتریوم تا آربیتروم</span></div><div><b>کیف‌پول خودت</b><span>دارایی‌ات پیش هیچ‌کس نمی‌ماند</span></div><div><b>کارمزد شفاف</b><span>پیش از امضا، روی همان صفحه</span></div></div>' +
+          '<p class="note">قیمت‌ها تقریبی و لحظه‌ای</p></div>';
+      },
+      live: function (el) {
+        var i = 0, n = 0;
+        function show() {
+          var p = P[i++ % P.length], a = swPrice(p[0]), b = swPrice(p[1]), amt = p[0] === 'BTC' ? 0.1 : p[0] === 'ETH' || p[0] === 'BNB' || p[0] === 'SOL' ? 1 : 1000;
+          var box = el.querySelector('.swx'); box.classList.remove('go'); void box.offsetWidth;
+          el.querySelector('#swA').textContent = p[0]; el.querySelector('#swAn').textContent = fn(amt, 4); el.querySelector('#swAf').textContent = p[2];
+          el.querySelector('#swB').textContent = p[1]; el.querySelector('#swBn').textContent = px(amt * a / b); el.querySelector('#swBf').textContent = p[3];
+          el.querySelector('#swNet').textContent = SWNET[n++ % SWNET.length];
+          box.classList.add('go');
+        }
+        show(); every(show, 6500);
+      } };
+  }
   function pageScene(path, k, extra) {
+    if (/^\/swap\//.test(path)) return swapScene(k);
     var p = PG[path] || [path, k || 'گشتی در انتخاب', '', 'more'];
     var u = path + (path.indexOf('#') >= 0 ? '' : (path.indexOf('?') >= 0 ? '&' : '?') + 'lang=fa');
     if (path.indexOf('#') >= 0) u = path.replace('#', '?lang=fa#');
