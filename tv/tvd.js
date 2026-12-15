@@ -538,6 +538,13 @@
     while (over() && z > 0.56) { z -= 0.04; w.style.zoom = z.toFixed(2); }
     /* and grows to fill the panel, so no empty band is left under (or over) it */
     if (z === 1) { while (!over() && z < 1.5) { z += 0.04; w.style.zoom = z.toFixed(2); } if (over()) { z -= 0.04; w.style.zoom = z.toFixed(2); } }
+    if (/[?&]dbg=1/.test(location.search)) {   /* test only: what holds the card's size back */
+      var r = c.getBoundingClientRect(), wide = [];
+      Array.prototype.forEach.call(w.querySelectorAll('*'), function (e) { var q = e.getBoundingClientRect(); if (q.width && (q.right > r.right + 1 || q.left < r.left - 1)) wide.push((e.className || e.tagName) + ':' + Math.round(q.left - r.left) + '/' + Math.round(r.right - q.right)); });
+      var d = $('pnDbg') || document.body.appendChild(Object.assign(document.createElement('pre'), { id: 'pnDbg' }));
+      d.style.cssText = 'position:fixed;left:0;bottom:0;z-index:99;max-width:760px;white-space:pre-wrap;font:12px monospace;color:#0f0;background:#000;margin:0;padding:4px';
+      d.textContent = 'z=' + z.toFixed(2) + ' sh=' + w.scrollHeight + ' ch=' + c.clientHeight + ' sw=' + w.scrollWidth + ' cw=' + c.clientWidth + ' same=' + (w === c) + '\n' + wide.slice(0, 12).join('  ');
+    }
   }
   function pnAir(sc) {
     if (!PN) return; pnHead(sc); pnNoHead(false);
