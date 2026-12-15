@@ -1,0 +1,703 @@
+1
+00:00:00,000 --> 00:00:02,500
+Chapter 13 of the ODM book
+
+2
+00:00:02,500 --> 00:00:05,500
+Written by Omid Dabbaghchi Mokri
+
+3
+00:00:06,000 --> 00:00:14,500
+The previous 12 chapters of ODM described the scientific logic and research results of each capability
+
+4
+00:00:15,000 --> 00:00:20,500
+This chapter looks to the future and presents 333 new ideas to expand ODM
+
+5
+00:00:20,500 --> 00:00:27,500
+101 ideas are directly in this chapter and 232 in the appendix, all categorized by topic
+
+6
+00:00:28,000 --> 00:00:31,500
+For the mature trader, this chapter is not just a wish list
+
+7
+00:00:31,500 --> 00:00:36,500
+It is a roadmap for strengthening the science behind trading tools
+
+8
+00:00:36,500 --> 00:00:43,500
+In this lesson, we will step-by-step explore the eight main areas of these 101 ideas and their real-world application
+
+9
+00:00:45,000 --> 00:00:47,500
+The process of collecting these ideas was rigorous
+
+10
+00:00:48,000 --> 00:00:56,000
+No two ideas share the same mechanism or goal, and none repeat the 43 existing ODM capabilities
+
+11
+00:00:56,500 --> 00:00:58,000
+Each idea covers three things
+
+12
+00:00:58,500 --> 00:01:04,500
+What it does, how it affects your mental model or journal, and finally, the testing method
+
+13
+00:01:05,000 --> 00:01:14,000
+This last part is crucial, as previous chapters showed many interesting ideas fail when tested on real data
+
+14
+00:01:14,500 --> 00:01:18,500
+Therefore, none of these 333 ideas have proven capability yet
+
+15
+00:01:19,000 --> 00:01:26,000
+Each must pass through recording, sample validation data, and correction for the entire year of 1979
+
+16
+00:01:26,000 --> 00:01:30,000
+And must be verified according to the chapters on backtesting and analysis
+
+17
+00:01:30,500 --> 00:01:35,000
+They are all designed for a free website, with consent, and anonymously for users
+
+18
+00:01:36,500 --> 00:01:39,500
+The first part is risk and capital management
+
+19
+00:01:40,000 --> 00:01:43,500
+The first idea is tiered capital drawdown
+
+20
+00:01:43,500 --> 00:01:52,000
+Reducing volume at 5% and 10% levels to see in simulation if it reduces drawdown or just limits profit
+
+21
+00:01:52,000 --> 00:01:59,500
+The second is open risk heat, aggregating all concurrent plan risks to see the total loss if all stop losses hit
+
+22
+00:02:00,000 --> 00:02:05,500
+The third is the ceiling of maximum historical loss to stay within a known psychological zone
+
+23
+00:02:06,000 --> 00:02:13,000
+The fourth is volume scaling, allowing size increases only after 20 consistent trades, not just two wins
+
+24
+00:02:13,500 --> 00:02:20,000
+The fifth is the risk budget per asset group to separate Bitcoin, major altcoins, and memecoins
+
+25
+00:02:20,500 --> 00:02:25,500
+A mature trader first checks the total open risk and group budget before entering
+
+26
+00:02:26,500 --> 00:02:30,500
+The next part is risk management continuity
+
+27
+00:02:30,500 --> 00:02:41,000
+The sixth idea is the fat-tail coefficient, accounting for major gaps and slippage that can make real losses exceed planned ones
+
+28
+00:02:41,500 --> 00:02:44,000
+The seventh idea is the probability of ruin
+
+29
+00:02:44,500 --> 00:02:54,500
+It provides a statistical estimate based on win rate, risk-reward ratio, and risk percentage, tested via thousands of Monte Carlo simulations
+
+30
+00:02:55,000 --> 00:02:59,000
+The eighth idea is the recovery counter for 10%, 20%, or 50% drawdowns
+
+31
+00:02:59,500 --> 00:03:05,000
+If you lose 50%, you need a 200% gain to break even.
+
+32
+00:03:05,500 --> 00:03:13,000
+The ninth concept is the leverage ceiling, which determines the optimal leverage based on stop loss distance and liquidation margin.
+
+33
+00:03:13,500 --> 00:03:18,000
+In practice, always set your stop loss first, then choose leverage below the red line.
+
+34
+00:03:19,500 --> 00:03:23,000
+Concepts ten through seven are visual and complete the system.
+
+35
+00:03:23,500 --> 00:03:28,000
+The profit withdrawal fund follows a rule of withdrawing 20% of realized profits.
+
+36
+00:03:28,500 --> 00:03:32,500
+It separates paper profits from withdrawn profits.
+
+37
+00:03:33,000 --> 00:03:37,500
+The hidden volatility filter, like the internet, reveals the true break-even point.
+
+38
+00:03:38,500 --> 00:03:43,500
+Daily volatility uses the account's drawdown limit alongside the comfort zone.
+
+39
+00:03:44,000 --> 00:03:45,500
+It compares it to a 2% risk.
+
+40
+00:03:46,000 --> 00:03:52,000
+Locked capital gains distinguish between a month's profit and a two-day gain.
+
+41
+00:03:52,500 --> 00:03:59,500
+Volume based on daily volatility, using the Moreira and Muir 2017 method, reduces volume on bad days.
+
+42
+00:04:00,000 --> 00:04:07,000
+It also sets a lower risk ceiling for assets under two years old, predicting the longest losing streak in 100 to 200 trades.
+
+43
+00:04:07,500 --> 00:04:12,000
+And the minimum required capital protects the trader from excessive leverage and premature liquidation.
+
+44
+00:04:13,500 --> 00:04:18,500
+The second area is psychology and trader behavior, starting before entering a trade.
+
+45
+00:04:19,000 --> 00:04:22,000
+Billy Palmer suggests choosing the primary motive.
+
+46
+00:04:22,500 --> 00:04:24,000
+System signal estimation.
+
+47
+00:04:24,500 --> 00:04:27,500
+Fear of missing out (FOMO) or revenge trading.
+
+48
+00:04:28,000 --> 00:04:31,000
+So you can see later which one causes losses.
+
+49
+00:04:31,500 --> 00:04:35,000
+The state of the two-process theory asks about sleep.
+
+50
+00:04:35,500 --> 00:04:37,500
+It records stress and excitement.
+
+51
+00:04:38,000 --> 00:04:40,500
+Noting that correlation is not causation.
+
+52
+00:04:41,500 --> 00:04:46,500
+The cooling-off lock pauses trading for half an hour or a day after a major loss to create a plan.
+
+53
+00:04:47,000 --> 00:04:53,000
+Advising an imaginary friend, based on Grossman and Croci 2014, by writing advice for two days.
+
+54
+00:04:53,500 --> 00:05:00,000
+FOMO alerts after long candles ask if the rule was written beforehand, analyzing pre-failure Klein 2007.
+
+55
+00:05:00,000 --> 00:05:03,000
+With these six steps, the final prevention of failure is recognized.
+
+56
+00:05:05,000 --> 00:05:09,000
+After entering a trade, trader behavior is the most sensitive point.
+
+57
+00:05:10,000 --> 00:05:17,000
+Adhering to the plan distinguishes execution in profit and loss, so you know if you had a bad trade.
+
+58
+00:05:17,000 --> 00:05:18,000
+Not a lack of skill.
+
+59
+00:05:19,000 --> 00:05:24,000
+Monitoring revenge trading shows the pattern of loss followed by a faster, larger plan like a mirror.
+
+60
+00:05:25,000 --> 00:05:36,000
+A letter to your future self, inspired by Gollwitzer 1999, is a sentence written in calm, such as 'loss is part of the job,' shown when approaching a stop loss.
+
+61
+00:05:37,000 --> 00:05:42,000
+The monitor counts self-criticism and insults, suggesting simple descriptions.
+
+62
+00:05:42,000 --> 00:05:44,000
+Without psychological labeling.
+
+63
+00:05:45,000 --> 00:05:49,000
+It also shows the exact loss amount clearly when accepting a loss.
+
+64
+00:05:49,000 --> 00:05:56,000
+And it reveals the stop loss manipulation count based on the 1985 Shifrin and Statman study, showing the implementation of double stop loss.
+
+65
+00:05:59,000 --> 00:06:02,000
+Five final ideas in the field of psychology.
+
+66
+00:06:02,000 --> 00:06:05,000
+Learning honestly from experience and feedback.
+
+67
+00:06:06,000 --> 00:06:07,000
+In a state of being blind to the outcome.
+
+68
+00:06:08,000 --> 00:06:13,000
+First, you only see the trade process and grade it, then the profit or loss is revealed.
+
+69
+00:06:14,000 --> 00:06:19,000
+This counters the outcome bias discussed by Baron and Hershey in 1988.
+
+70
+00:06:20,000 --> 00:06:25,000
+The process reward gives a special mark for every ten trades without stop loss manipulation.
+
+71
+00:06:25,000 --> 00:06:27,000
+Provided that the person remains, otherwise it becomes gambling.
+
+72
+00:06:28,000 --> 00:06:33,000
+It shows the weakness hours map, such as at midnight.
+
+73
+00:06:33,000 --> 00:06:39,000
+It checks data by splitting it into two halves to ensure there is no noise.
+
+74
+00:06:39,000 --> 00:06:49,000
+The bias dictionary explains concepts like Tversky and Kahneman's 1974 anchoring, and the belief tracker compares market beliefs with Monte Carlo statistics.
+
+75
+00:06:51,000 --> 00:06:56,000
+The third area is the journal and trade review, which builds the trader's intellectual capital.
+
+76
+00:06:57,000 --> 00:07:00,000
+Weekly written reports track the number of trades and adherence to rules.
+
+77
+00:07:00,000 --> 00:07:05,000
+It prepares the magnitude of the trade and questions for the next week to make the writing task easier.
+
+78
+00:07:06,000 --> 00:07:11,000
+It records the setup type, such as trendline breaks or pullbacks.
+
+79
+00:07:11,000 --> 00:07:15,000
+It shows which setups remain stable in out-of-sample data.
+
+80
+00:07:16,000 --> 00:07:23,000
+It saves the entry chart screenshot in the memory to ensure that after months, the memory confirms your decision was profitable.
+
+81
+00:07:24,000 --> 00:07:29,000
+In the statistical estimation idea, you first estimate the win rate and average, then see the reality.
+
+82
+00:07:30,000 --> 00:07:36,000
+Also, replaying candle by candle with simple notes to search for similar trades.
+
+83
+00:07:36,000 --> 00:07:38,000
+They separate the decision from the outcome.
+
+84
+00:07:38,000 --> 00:07:43,000
+Maintaining a journal requires self-satisfaction.
+
+85
+00:07:43,000 --> 00:07:50,000
+The profit and loss heat calendar marks days with colors to quickly see loss streaks and behavioral changes.
+
+86
+00:07:51,000 --> 00:08:01,000
+It records missed trades and simulates them on subsequent candles to see if the fear was justified or a mistake.
+
+87
+00:08:02,000 --> 00:08:05,000
+It removes quick voice notes in the browser by linking them to text.
+
+88
+00:08:06,000 --> 00:08:10,000
+The post-trade score gives separate grades for analysis, execution, and risk management.
+
+89
+00:08:11,000 --> 00:08:19,000
+Our goal is to record processes like stop loss in all trades or not exceeding two trades a day to stay in control.
+
+90
+00:08:20,000 --> 00:08:25,000
+And marginal notes on the equity curve explain the reason for every rise and fall.
+
+91
+00:08:27,000 --> 00:08:31,000
+The final five ideas of the journal create a connection between history and the scientific journey.
+
+92
+00:08:32,000 --> 00:08:34,000
+Importing trades from the exchange file.
+
+93
+00:08:34,000 --> 00:08:38,000
+It turns unwritten annual experiences into a primary journal for analysis.
+
+94
+00:08:39,000 --> 00:08:44,000
+It asks if the seven-day review after the excitement cools down confirms these decisions.
+
+95
+00:08:45,000 --> 00:08:53,000
+The coach and student feature allows sending the journal or trades as a file to a trusted coach without revealing sensitive parts.
+
+96
+00:08:54,000 --> 00:08:56,000
+Categorizing the cause of loss between analytical errors.
+
+97
+00:08:57,000 --> 00:08:59,000
+And poor execution.
+
+98
+00:08:59,000 --> 00:09:05,000
+It distinguishes between over-trading, sudden news, and bad luck, often showing the problem isn't in the analysis.
+
+99
+00:09:06,000 --> 00:09:16,000
+Finally, the trade log confirms personal beliefs like volume confirmation as a test metric, recording sample sizes to statistically prove or disprove them.
+
+100
+00:09:18,000 --> 00:09:22,000
+The fourth area is order execution and recording.
+
+101
+00:09:22,000 --> 00:09:25,000
+Because a good plan on paper is ruined by poor execution.
+
+102
+00:09:26,000 --> 00:09:30,000
+The order template copies the entry prices.
+
+103
+00:09:30,000 --> 00:09:39,000
+It prepares the stop loss and TP1 to TP4 in the exchange form order to minimize entry errors.
+
+104
+00:09:40,000 --> 00:09:45,000
+Checking the exchange tick and lot shows if the entry and risk-to-reward ratio fall within the defined limits.
+
+105
+00:09:45,000 --> 00:09:50,000
+The pre-entry checklist performs a final check of order type, leverage, and stop loss.
+
+106
+00:09:52,000 --> 00:09:59,000
+Also, selecting the order type—market, limit, or stop limit—for entries, exits, and partial fills.
+
+107
+00:10:00,000 --> 00:10:02,000
+It opens.
+
+108
+00:10:02,000 --> 00:10:08,000
+The simulator also shows the cost of slippage with limit orders in case of potential non-fill.
+
+109
+00:10:09,000 --> 00:10:14,000
+Five more execution ideas refine the connection between the plan and the real market.
+
+110
+00:10:15,000 --> 00:10:17,000
+Splitting the time of large orders.
+
+111
+00:10:17,000 --> 00:10:23,000
+For example, five parts in twenty minutes reduces the impact of the order and price slippage in low-liquidity markets.
+
+112
+00:10:24,000 --> 00:10:34,000
+Monitoring the difference between plan and execution allows recording actual fill prices to measure real R-multiples without needing to link accounts.
+
+113
+00:10:35,000 --> 00:10:41,000
+Plan sections save every action on the stop loss with its time to reveal impulsive decision-making.
+
+114
+00:10:42,000 --> 00:10:46,000
+Distributing volume across all sub-accounts unifies the overall risk management.
+
+115
+00:10:47,000 --> 00:10:51,000
+Finally, a calm pause before entry poses a key question.
+
+116
+00:10:52,000 --> 00:10:55,000
+If you read the plan again in ten minutes, would you still want the same thing?
+
+117
+00:10:56,000 --> 00:10:59,000
+This pause filters out impulsive decisions.
+
+118
+00:11:00,000 --> 00:11:03,000
+The fifth area is market data and analysis.
+
+119
+00:11:04,000 --> 00:11:06,000
+All of which rely on free public sources.
+
+120
+00:11:07,000 --> 00:11:12,000
+The first is the order book wall view, which shows large volumes near the price as simple bars.
+
+121
+00:11:13,000 --> 00:11:16,000
+But because these walls might not be stable and can be manipulated.
+
+122
+00:11:17,000 --> 00:11:18,000
+They are just a foundation, not a signal.
+
+123
+00:11:19,000 --> 00:11:25,000
+Second, the overall ratio of long and short accounts warns when the majority of the market is crowded on the same side.
+
+124
+00:11:26,000 --> 00:11:32,000
+Third, the price difference between futures and spot is an optional filter that measures the level of leverage optimism.
+
+125
+00:11:33,000 --> 00:11:36,000
+Fourth, recording the Fear and Greed index alongside the plan.
+
+126
+00:11:37,000 --> 00:11:46,000
+The trader doesn't use these four tools to predict the market, but after a few months, they see in their journal how their plans performed during the fear of this crowding.
+
+127
+00:11:47,000 --> 00:11:51,000
+Six other market data ideas increase the precision of setting levels.
+
+128
+00:11:52,000 --> 00:11:55,000
+Volume Profile and the point of control, meaning the POC.
+
+129
+00:11:56,000 --> 00:12:00,000
+It shows high-volume areas so you don't place a stop loss in an unjustified spot.
+
+130
+00:12:01,000 --> 00:12:09,000
+The calculated entry at a logical point, like the last price bottom or a news event, is calculated so that the entry relies on logic, not emotion.
+
+131
+00:12:10,000 --> 00:12:15,000
+Open gaps and their midpoints are marked as potential targets or support/resistance and must be measured in backtesting.
+
+132
+00:12:16,000 --> 00:12:21,000
+Price deviation between channels and bands provides a second look to find liquidity gaps.
+
+133
+00:12:22,000 --> 00:12:27,000
+Bitcoin dominance alongside altcoin plans shows the direction of money inflow or outflow.
+
+134
+00:12:28,000 --> 00:12:35,000
+Finally, the volatility of the stop loss and target is measured against historical data to see if your target is realistic or overly optimistic.
+
+135
+00:12:37,000 --> 00:12:43,000
+The sixth area is learning and teaching, which prevents the trader from focusing only on one tool they are familiar with.
+
+136
+00:12:44,000 --> 00:12:52,000
+A step-by-step roadmap creates a phased path from the first simple plan to filters and journaling so beginners don't get lost between the boxes.
+
+137
+00:12:53,000 --> 00:12:59,000
+The ODM system asks about your plan, what the risk of each trade is, so no one enters with numbers they don't understand.
+
+138
+00:13:01,000 --> 00:13:08,000
+This code deepens understanding in your own language based on the work of Omid Dabbaghchi Mokri and his colleagues in 1994.
+
+139
+00:13:09,000 --> 00:13:19,000
+Estimate and then see; a part of the chart hides the past for risk-free training, and the error review times are based on the three-step review by Omid Dabbaghchi Mokri and his colleagues in 2006.
+
+140
+00:13:20,000 --> 00:13:21,000
+Repeating errors turns them into stable habits.
+
+141
+00:13:23,000 --> 00:13:28,000
+Five other ideas in the learning area provide training roles without financial risk.
+
+142
+00:13:29,000 --> 00:13:38,000
+In the 'find the error' idea, a hypothetical plan with errors like stop loss and liquidation price is shown to train your eye to spot mistakes.
+
+143
+00:13:39,000 --> 00:13:48,000
+Training the plan with specific conditions, such as an R:R ratio not less than two and a risk of one percent, checks only the process, not the market result.
+
+144
+00:13:49,000 --> 00:13:53,000
+Your plan versus the ideal plan highlights differences for discussion and journal notes.
+
+145
+00:13:54,000 --> 00:14:01,000
+The 'boss question' before marking any filter prevents the use of common filters and compares your answer with backtesting.
+
+146
+00:14:02,000 --> 00:14:06,000
+Also, one-minute videos that can be taken from the direct Discord polls.
+
+147
+00:14:07,000 --> 00:14:09,000
+It shows every feature practically.
+
+148
+00:14:10,000 --> 00:14:16,000
+The seventh area is the community and channel, based on voluntary participation and full privacy protection.
+
+149
+00:14:17,000 --> 00:14:23,000
+Anonymous group statistics show general metrics like average R:R and win rate without revealing any identity.
+
+150
+00:14:24,000 --> 00:14:29,000
+Sharing the plan via an anonymous link shows only the structure and ratios, not the capital size.
+
+151
+00:14:31,000 --> 00:14:39,000
+The monthly process challenge rewards discipline and stop loss adherence over raw profit, shifting the culture from performance-based gains.
+
+152
+00:14:40,000 --> 00:14:49,000
+The anonymous peer-coaching, one-click backtest template library, daily polls, weekly reviews, and hypothetical model journals foster collective learning.
+
+153
+00:14:50,000 --> 00:14:59,000
+The core point of voting for future features is that majority votes only set priority; they never replace backtesting and out-of-sample data.
+
+154
+00:15:00,000 --> 00:15:05,000
+Collective translation also enriches the tool for Sorani, Persian, and English speakers.
+
+155
+00:15:06,000 --> 00:15:13,000
+The eighth area, tools, alerts, and automation, makes the trader's daily routine easy and seamless.
+
+156
+00:15:13,000 --> 00:15:22,000
+The offline desktop version is suitable for those with unstable internet, keeping data secure on the user's device.
+
+157
+00:15:22,000 --> 00:15:27,000
+Exporting to CSV and JSON gives you full ownership of your data.
+
+158
+00:15:27,000 --> 00:15:31,000
+Level labels speed up transferring price levels to your chart.
+
+159
+00:15:31,000 --> 00:15:39,000
+Morning summaries and alerts for approaching entry levels via Telegram bot or web browser save hours of time.
+
+160
+00:15:39,000 --> 00:15:43,000
+Screen sharing via Discord is useful for both teachers and students.
+
+161
+00:15:43,000 --> 00:15:47,000
+There is also a reminder calendar so you never forget your weekly review.
+
+162
+00:15:47,000 --> 00:15:53,000
+Keyboard shortcuts generate single-page printed reports or PDFs before making final decisions.
+
+163
+00:15:53,000 --> 00:15:58,000
+And overnight backtesting helps find plans that have adapted to market changes.
+
+164
+00:15:58,000 --> 00:15:59,000
+They complete the process.
+
+165
+00:16:00,000 --> 00:16:09,000
+Chapter 13 shows that the ODM roadmap includes 333 new ideas: 101 in this section and 232 in the appendix.
+
+166
+00:16:09,000 --> 00:16:11,000
+All of them are free.
+
+167
+00:16:11,000 --> 00:16:14,000
+Without repetition, serving the trader's discipline.
+
+168
+00:16:14,000 --> 00:16:17,000
+But the most important meaning of this section is its scientific methodology.
+
+169
+00:16:17,000 --> 00:16:22,000
+No idea is accepted just because it is popular, famous, or has received many votes.
+
+170
+00:16:22,000 --> 00:16:25,000
+Every suggestion must be pre-recorded.
+
+171
+00:16:25,000 --> 00:16:28,000
+It must pass out-of-sample data and validation tests.
+
+172
+00:16:29,000 --> 00:16:33,000
+As a practical step, choose one real weakness in your journal from now on.
+
+173
+00:16:33,000 --> 00:16:37,000
+Write down the monthly goal and the method for fixing it in advance.
+
+174
+00:16:37,000 --> 00:16:42,000
+Measure it honestly and keep only what proves useful in practice.
+
+175
+00:16:42,000 --> 00:16:46,000
+ODM is now available in the live market on the entekhab.net website.
+
+176
+00:16:46,000 --> 00:16:49,000
+At the address entekhab.net/market

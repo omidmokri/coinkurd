@@ -1,0 +1,1171 @@
+1
+00:00:00,000 --> 00:00:05,700
+Welcome to Part 12 of the ODM book, written by Omid Dabbaghchi Mokri.
+
+2
+00:00:06,700 --> 00:00:10,500
+In this part, we look at ODM tools and learning experiments.
+
+3
+00:00:10,500 --> 00:00:12,800
+We will introduce three main tools.
+
+4
+00:00:12,800 --> 00:00:14,700
+The educational mode for terminology.
+
+5
+00:00:14,700 --> 00:00:20,500
+What-if scenarios for results, and stress testing for the market's worst historical days.
+
+6
+00:00:21,000 --> 00:00:26,500
+As seen in Figure 12-1, scientific learning follows a four-stage cycle.
+
+7
+00:00:26,500 --> 00:00:30,500
+Hypothesis, experiment, measurement, and conclusion.
+
+8
+00:00:31,000 --> 00:00:33,500
+Three rules distinguish this cycle from others.
+
+9
+00:00:33,500 --> 00:00:36,000
+The hypothesis must be written down before the result.
+
+10
+00:00:36,000 --> 00:00:42,500
+In every experiment, only one variable changes, and all results—even bad ones—must be recorded in the journal.
+
+11
+00:00:43,000 --> 00:00:49,500
+Remember, every ODM feature is for you only; none provide signals or profit guarantees.
+
+12
+00:00:50,000 --> 00:00:56,500
+According to research by Ericsson and colleagues in 1993, proficiency comes from deliberate practice.
+
+13
+00:00:57,000 --> 00:00:59,500
+This is because the market does not provide clean feedback on its own.
+
+14
+00:00:59,500 --> 00:01:03,500
+Simulation and journaling provide this feedback for the trader.
+
+15
+00:01:04,500 --> 00:01:07,500
+The first tool in this experiment is the educational mode.
+
+16
+00:01:08,000 --> 00:01:18,500
+This mode explains technical terms like stop loss, R:R, ATR, drawdown, and MAAR with a brief definition and simple example when used.
+
+17
+00:01:19,000 --> 00:01:25,500
+For example, next to R:R, it writes that for every 100 units of risk, we have 200 units of target.
+
+18
+00:01:26,000 --> 00:01:33,000
+This corrects mental errors in using unknown terms, as a journal with incorrect terminology has no analytical value.
+
+19
+00:01:33,500 --> 00:01:43,500
+Two cognitive psychology principles are behind this: the testing effect by Roediger and Karpicke (2006), and the difficulty of reading materials discussed by Bjork (1994).
+
+20
+00:01:44,000 --> 00:01:47,500
+Placing definitions next to the trade's generated numbers.
+
+21
+00:01:47,500 --> 00:01:49,500
+Reduces cognitive load.
+
+22
+00:01:50,000 --> 00:01:57,500
+However, this mode does not replace study, and its actual impact on trade journaling has not yet been measured by human research.
+
+23
+00:01:59,000 --> 00:02:04,500
+Learning terms has a logical sequence that the book suggests in five levels.
+
+24
+00:02:05,000 --> 00:02:09,500
+Level one is trade structure, such as long, short, stop loss, and trade size.
+
+25
+00:02:10,000 --> 00:02:14,500
+Level two is the most important mental leap: shifting from price to R-units.
+
+26
+00:02:15,000 --> 00:02:17,500
+This is the distance between entry and stop loss.
+
+27
+00:02:18,000 --> 00:02:24,500
+For example, if the entry is 100 and the stop loss is 95, one R equals five price units.
+
+28
+00:02:25,000 --> 00:02:32,500
+For a long trade, R equals exit price minus entry price divided by stop loss distance; for short, the numerator is reversed.
+
+29
+00:02:33,000 --> 00:02:37,500
+With R, we can compare trading any coin with gold or the Euro.
+
+30
+00:02:38,000 --> 00:02:41,500
+Level three is market conditions and states, such as ATR and funding.
+
+31
+00:02:42,000 --> 00:02:45,500
+Level four is reliable like MAE.
+
+32
+00:02:46,000 --> 00:02:48,500
+Monte Carlo and out-of-sample testing.
+
+33
+00:02:49,000 --> 00:02:53,500
+Level five is management and behavior like partial profit and trailing stop.
+
+34
+00:02:54,000 --> 00:02:57,500
+To use the tutorial mode, estimate the meaning before reading the definition of each number.
+
+35
+00:02:58,000 --> 00:03:00,500
+Write the errors in your own words.
+
+36
+00:03:01,000 --> 00:03:03,500
+Turn it off after a few weeks to test yourself.
+
+37
+00:03:05,000 --> 00:03:08,500
+Five common errors in understanding terms repeat frequently.
+
+38
+00:03:09,000 --> 00:03:12,500
+First, not knowing that a high win rate does not mean a good plan.
+
+39
+00:03:13,000 --> 00:03:18,500
+For an R:R of 2, the break-even win rate is near 1/3, but a 50% win rate with an R:R of 0.5 is a losing plan.
+
+40
+00:03:19,000 --> 00:03:24,500
+Second, confusing stop loss with liquidation, because if the stop loss is further than the liquidation price, it is practically non-existent.
+
+41
+00:03:25,000 --> 00:03:28,500
+Third, reading ATR to predict direction.
+
+42
+00:03:29,000 --> 00:03:31,500
+While it only measures the magnitude of movement.
+
+43
+00:03:32,000 --> 00:03:35,500
+Fourth, calculating drawdown from the account start instead of the peak.
+
+44
+00:03:36,000 --> 00:03:39,500
+Fifth, relying on averages for heavy tail distributions.
+
+45
+00:03:40,000 --> 00:03:45,500
+Also, crypto perpetual funding should not be confused with forex and commodity swaps.
+
+46
+00:03:46,000 --> 00:03:54,500
+In the 12-1 analysis example, a plan with a 40% win rate and an average profit of 2R and loss of 1R has an expectancy of 0.2R.
+
+47
+00:03:55,000 --> 00:04:00,500
+Meaning 6.7 points over 33.3%, at a cost of 0.05R, becomes 0.15R.
+
+48
+00:04:01,000 --> 00:04:06,500
+In a few trades, the win rate easily fluctuates, so this is just an estimate.
+
+49
+00:04:08,000 --> 00:04:11,500
+The second testing tool is 'what-if' scenarios.
+
+50
+00:04:12,000 --> 00:04:15,500
+This tool changes only one plan parameter, such as stop loss distance or TP2 location.
+
+51
+00:04:16,000 --> 00:04:19,500
+And shows the result on the same data.
+
+52
+00:04:20,000 --> 00:04:26,500
+For sensitivity analysis, changing one parameter at a time is the standard, as Saltelli and colleagues explained in 2008.
+
+53
+00:04:27,000 --> 00:04:30,500
+When we change two things together, we no longer know which one caused the effect.
+
+54
+00:04:31,000 --> 00:04:36,500
+In sensitivity analysis, we must look for plateaus, not sharp peaks.
+
+55
+00:04:37,000 --> 00:04:43,500
+In a plateau, the result remains stable and good across a wide range of parameters, but a sharp peak means the plan is just curve-fitted to past noise.
+
+56
+00:05:00,000 --> 00:05:04,000
+This is the backtesting line that Pishoff introduced in 1975.
+
+57
+00:05:04,000 --> 00:05:07,000
+Scenarios can prevent post-loss storytelling.
+
+58
+00:05:07,000 --> 00:05:12,000
+But if you look for a parameter after a loss that hides that loss.
+
+59
+00:05:12,000 --> 00:05:14,000
+It is called a backtesting tool.
+
+60
+00:05:14,000 --> 00:05:19,000
+The fourth rule is to write your prediction and confidence level in the journal before execution.
+
+61
+00:05:19,000 --> 00:05:24,000
+The second stage of scenarios is optimization and testing their validity.
+
+62
+00:05:24,000 --> 00:05:28,000
+If we change a parameter multiple times and choose the best result.
+
+63
+00:05:28,000 --> 00:05:35,000
+Only when all types are just random noise, the best one will perform better than average by chance.
+
+64
+00:05:35,000 --> 00:05:38,000
+Table 12.2 shows the indicators.
+
+65
+00:05:38,000 --> 00:05:43,000
+Without the square root approximation equation of the natural logarithm of the number of types.
+
+66
+00:05:43,000 --> 00:05:45,000
+When you test five types.
+
+67
+00:05:45,000 --> 00:05:49,000
+The maximum expected is 1.79 times the standard error.
+
+68
+00:05:49,000 --> 00:05:59,000
+In ten types it becomes 2.15, in twenty 2.45, in fifty 2.80, and in a hundred it reaches 3.03 times the standard error.
+
+69
+00:05:59,000 --> 00:06:07,000
+Discussing 520 independent tests, the probability of at least one discovery is about 64 percent.
+
+70
+00:06:07,000 --> 00:06:14,000
+In 2004, Bailey and Lopez de Prado showed that backtests weaken out-of-sample.
+
+71
+00:06:14,000 --> 00:06:16,000
+Therefore, implement three rules.
+
+72
+00:06:16,000 --> 00:06:19,000
+Count all scenarios and record them.
+
+73
+00:06:19,000 --> 00:06:22,000
+Test the variable on out-of-sample data.
+
+74
+00:06:22,000 --> 00:06:24,000
+And look for the plateau.
+
+75
+00:06:25,000 --> 00:06:28,000
+To work with scenarios, the ODM book suggests six steps.
+
+76
+00:06:28,000 --> 00:06:33,000
+Writing the hypothesis in one day, recording the prediction and confidence.
+
+77
+00:06:33,000 --> 00:06:37,000
+Changing only one parameter while leaving the risk.
+
+78
+00:06:37,000 --> 00:06:40,000
+Reading the result on the same data and checking.
+
+79
+00:06:40,000 --> 00:06:43,000
+Seeing the neighbor values and writing the final judgment.
+
+80
+00:06:43,000 --> 00:06:50,000
+In example 12.2 on ten hypothetical trades, a stop loss of 1 ATR gave a return of 0.18 R.
+
+81
+00:06:50,000 --> 00:06:53,000
+1.5 ATR gave 0.61 R.
+
+82
+00:06:53,000 --> 00:06:55,000
+2 ATR gave 0.425 R.
+
+83
+00:06:55,000 --> 00:07:00,000
+But 0.75 ATR gave a loss of 2.73 R.
+
+84
+00:07:00,000 --> 00:07:03,000
+This is a sensitive curve, not a plateau, and it is only ten trades.
+
+85
+00:07:03,000 --> 00:07:08,000
+Now look at figure 12.2 in the actual research data.
+
+86
+00:07:08,000 --> 00:07:17,000
+Bitcoin and Ethereum 4-hour charts on Binance from 2020 to October 2026.
+
+87
+00:07:17,000 --> 00:07:22,000
+With two stop loss variations from 0.5 to 4 ATR on random entries.
+
+88
+00:07:22,000 --> 00:07:29,000
+The average R in crypto went from -0.125 to -0.002.
+
+89
+00:07:29,000 --> 00:07:30,000
+And in Forex and metals
+
+90
+00:07:30,000 --> 00:07:33,500
+This third secret is the stress test that the plan
+
+91
+00:07:33,500 --> 00:07:36,800
+It examines major historical crises.
+
+92
+00:07:37,500 --> 00:07:41,500
+Normal backtesting usually happens on calm days and
+
+93
+00:07:41,500 --> 00:07:43,500
+hides the heavy, difficult parts.
+
+94
+00:07:43,500 --> 00:07:47,500
+That is why stress testing is complementary and corrects
+
+95
+00:07:47,500 --> 00:07:49,000
+the error of overconfidence.
+
+96
+00:07:49,000 --> 00:07:52,500
+The kind of thinking that sometimes misleads people.
+
+97
+00:07:53,000 --> 00:07:57,500
+In financial markets, large moves happen more often than
+
+98
+00:07:57,500 --> 00:08:00,000
+what a normal distribution predicts.
+
+99
+00:08:00,000 --> 00:08:04,000
+Which Taleb deeply criticized in 2007 regarding the models
+
+100
+00:08:04,000 --> 00:08:07,000
+that were technically discussed in 2006.
+
+101
+00:08:07,500 --> 00:08:10,000
+Stress testing is of two types.
+
+102
+00:08:10,000 --> 00:08:15,000
+Historical, which ODM implements, and hypothetical, which the trader
+
+103
+00:08:15,000 --> 00:08:18,000
+can create using scenarios.
+
+104
+00:08:18,500 --> 00:08:22,000
+Like applying the worst historical loss in one and a half.
+
+105
+00:08:22,500 --> 00:08:25,000
+Five phenomena repeat during crises.
+
+106
+00:08:25,500 --> 00:08:28,000
+Price gaps that bypass the stop loss.
+
+107
+00:08:28,500 --> 00:08:30,500
+Consecutive losses.
+
+108
+00:08:31,000 --> 00:08:33,500
+Unusual volatility like funding and spreads.
+
+109
+00:08:34,000 --> 00:08:36,500
+Increased correlation between assets.
+
+110
+00:08:37,000 --> 00:08:40,500
+And thin liquidity with temporary exchange outages.
+
+111
+00:08:41,500 --> 00:08:46,500
+In stress testing, three main numbers are tracked and
+
+112
+00:08:46,500 --> 00:08:49,500
+the first is the maximum capital drawdown.
+
+113
+00:08:50,000 --> 00:08:54,500
+When you put a fixed percentage at risk in every trade.
+
+114
+00:08:54,500 --> 00:08:58,500
+An asymmetric imbalance in recovery is created.
+
+115
+00:08:59,000 --> 00:09:02,500
+For example, a 10% drop is not recovered by a 10% gain.
+
+116
+00:09:03,000 --> 00:09:06,000
+Instead, it requires 11.1%.
+
+117
+00:09:06,500 --> 00:09:10,500
+Table 12-4 shows this imbalance in trade performance
+
+118
+00:09:11,000 --> 00:09:13,500
+with a 1% risk.
+
+119
+00:09:13,500 --> 00:09:18,500
+4 consecutive losses create a 3.94% drawdown and
+
+120
+00:09:18,500 --> 00:09:22,500
+require 4.16% in profit to recover.
+
+121
+00:09:22,500 --> 00:09:27,500
+Also, a 9.56% loss on a drop and 10.57% on a drop.
+
+122
+00:09:28,000 --> 00:09:32,500
+But when the risk becomes 2%.
+
+123
+00:09:32,500 --> 00:09:36,500
+4 losses of 7.76% drop and 8.42% on a drop.
+
+124
+00:09:37,000 --> 00:09:41,500
+6 losses of 12.91% on a drop and 18.29% on a drop.
+
+125
+00:09:42,000 --> 00:09:46,500
+In example 12-3.
+
+126
+00:09:46,500 --> 00:09:52,500
+If in the 2% plan, only one of the 4 losses due to a gap
+
+127
+00:09:52,500 --> 00:09:58,500
+becomes 1.5, the drop increases from 7.76% to 8.70%.
+
+128
+00:10:00,000 --> 00:10:03,500
+These probabilities become 92.5% for 6 losses,
+
+129
+00:10:03,500 --> 00:10:07,500
+75% for 8 losses, and 38% for 10 losses.
+
+130
+00:10:08,000 --> 00:10:12,500
+Meaning a normal plan can have 8 consecutive losses without being flawed.
+
+131
+00:10:13,000 --> 00:10:16,500
+And in reality, because losses come in clusters due to changing market conditions,
+
+132
+00:10:16,500 --> 00:10:18,000
+this table is 80% optimistic.
+
+133
+00:10:19,000 --> 00:10:20,500
+The third number is the gap effect.
+
+134
+00:10:21,000 --> 00:10:26,500
+With 1% risk and a 4% stop loss distance, the position size is 25% of capital.
+
+135
+00:10:27,000 --> 00:10:30,000
+If the market gaps 6% against you,
+
+136
+00:10:30,000 --> 00:10:34,500
+the loss becomes 1.5% of capital, meaning 1.5R.
+
+137
+00:10:35,000 --> 00:10:38,500
+With high leverage, a small price move can lead to liquidation.
+
+138
+00:10:40,000 --> 00:10:45,500
+For stress testing, we rely on documented events by moving through historical data.
+
+139
+00:10:46,000 --> 00:10:51,000
+In crypto, March 12, 2020, when Bitcoin crashed and stocks plummeted.
+
+140
+00:10:51,000 --> 00:10:56,000
+May 19, 2021, and the Terra Luna crash in May 2022.
+
+141
+00:10:56,000 --> 00:11:06,500
+The FTX crash in November 2022 and the massive liquidations of October 2025, which according to research in 2026,
+
+142
+00:11:07,000 --> 00:11:12,500
+the order book depth in hyper-liquidity still hadn't returned to previous levels 23 days later.
+
+143
+00:11:13,000 --> 00:11:19,500
+In Forex and gold, the removal of the Swiss Franc peg on January 15, 2015,
+
+144
+00:11:19,500 --> 00:11:24,000
+which is the strongest evidence that a stop loss is not a guarantee, and the Brexit referendum in 2016.
+
+145
+00:11:24,000 --> 00:11:27,000
+The gold flash crash in April 2013.
+
+146
+00:11:28,000 --> 00:11:35,000
+We must also be aware of the survival bias, although testing 4 crashed coins in the study
+
+147
+00:11:35,000 --> 00:11:38,000
+was only slightly less damaging than the first ten coins.
+
+148
+00:11:39,000 --> 00:11:41,000
+In 6 steps, make a normal backtest your foundation.
+
+149
+00:11:41,000 --> 00:11:43,000
+Select the timeframe for the runs.
+
+150
+00:11:43,000 --> 00:11:45,000
+Write down your endurance in advance.
+
+151
+00:11:45,000 --> 00:11:48,000
+Implement the plan with changes and track the results.
+
+152
+00:11:48,000 --> 00:11:50,000
+Only adjust your risk when a threshold is crossed.
+
+153
+00:11:51,000 --> 00:11:56,000
+Now we summarize all the secrets of the ODM book in an 8-stage case study.
+
+154
+00:11:57,000 --> 00:12:00,000
+The numbers are hypothetical to demonstrate the methods, not to promise profits.
+
+155
+00:12:01,000 --> 00:12:06,000
+The trades have a $10,000 capital, working on a major coin in the 4-hour timeframe.
+
+156
+00:12:06,000 --> 00:12:09,000
+And a 1% risk means 100 units of R.
+
+157
+00:12:10,000 --> 00:12:15,000
+In the first stage, activate the training mode and write down the expected results, assumptions, and acceptance criteria.
+
+158
+00:12:16,000 --> 00:12:18,000
+Expect a positive net expectancy outside the sample.
+
+159
+00:12:19,000 --> 00:12:21,000
+Stress test drawdown should be less than 8%.
+
+160
+00:12:22,000 --> 00:12:24,000
+At least 30 backtest trades.
+
+161
+00:12:25,000 --> 00:12:29,000
+In the second stage, as we see in table 12,
+
+162
+00:12:29,000 --> 00:12:34,000
+The first entry is 0.1 units at price 100, the second is 0.1 units at 98,
+
+163
+00:12:34,000 --> 00:12:36,000
+Which averages out to 99.
+
+164
+00:12:37,000 --> 00:12:38,000
+Stop loss is at 94.
+
+165
+00:12:38,000 --> 00:12:41,000
+Meaning a range of 5 units for a total of 600 units.
+
+166
+00:12:42,000 --> 00:12:48,000
+If only the first one is filled, it is 61 units, meaning 0.6%.
+
+167
+00:12:48,000 --> 00:12:50,000
+Therefore, 1% is the maximum risk.
+
+168
+00:12:51,000 --> 00:12:57,000
+The three targets are 1.5, 2.5, and 4 R, distributed at 40%, 30%, and 30%.
+
+169
+00:12:57,000 --> 00:13:01,000
+Hitting all three gives 255 units, meaning 2.55 R net.
+
+170
+00:13:03,000 --> 00:13:07,000
+In the third stage, we examine costs, volume, and candle noise.
+
+171
+00:13:08,000 --> 00:13:14,000
+Total trade cost is 0.05% per side, and slippage of 0.02% is applied to entries and stop loss.
+
+172
+00:13:15,000 --> 00:13:18,000
+The nominal value of the entries is 1900 units.
+
+173
+00:13:18,000 --> 00:13:20,000
+Meaning 19.8% of the capital.
+
+174
+00:13:21,000 --> 00:13:24,000
+Therefore, the effective leverage is less than one, and the risk of liquidation is eliminated.
+
+175
+00:13:25,000 --> 00:13:31,000
+In the scenario of hitting all three targets, the cost is nearly 2.5 units or 0.025 R.
+
+176
+00:13:32,000 --> 00:13:37,000
+And when the stop loss is hit, the total loss reaches 102.71, meaning 1.027 R.
+
+177
+00:13:38,000 --> 00:13:41,000
+Accordingly, the fixed cost is nearly 3% of R.
+
+178
+00:13:42,000 --> 00:13:49,000
+In the study, the total funding every 8 hours was 0.009%, and the funding for each 4-hour trade was 0.002 R.
+
+179
+00:13:50,000 --> 00:13:53,000
+Regarding candle noise, when a 4-hour candle hits both the stop loss and TP1.
+
+180
+00:13:54,000 --> 00:14:00,000
+ODM checks the 1-hour candle, and if it remains unclear, it moves the stop loss earlier.
+
+181
+00:14:00,000 --> 00:14:05,000
+In the study, only 0.657% of trades remained unclear.
+
+182
+00:14:07,000 --> 00:14:12,000
+In the fourth stage, we divide 60 trades before each deployment into 40 in-sample and 20 out-of-sample trades.
+
+183
+00:14:13,000 --> 00:14:14,000
+Table 129 shows the results.
+
+184
+00:14:15,000 --> 00:14:20,000
+In the in-sample, there are 18 winners with a 45% win rate and an average profit of 2 R.
+
+185
+00:14:20,000 --> 00:14:26,000
+After deducting the 0.03 R cost, the net mathematical expectation becomes 0.32 R.
+
+186
+00:14:27,000 --> 00:14:33,000
+However, in the out-of-sample, there are only 8 winners with a 40% win rate and an average profit of 1.8 R.
+
+187
+00:14:33,000 --> 00:14:40,000
+The net expectation drops to 0.09 R, which is about 1/3 of the in-sample.
+
+188
+00:14:41,000 --> 00:14:44,000
+With 20 trades, the standard error of the win rate is 11 percentage points.
+
+189
+00:14:45,000 --> 00:14:47,000
+Therefore, the result is not statistically significant.
+
+190
+00:14:48,000 --> 00:14:49,000
+In the partial curve.
+
+191
+00:14:50,000 --> 00:14:56,000
+The in-sample statistics give a total curve of 18.5% and a quarterly of 4.375%.
+
+192
+00:14:56,000 --> 00:14:59,000
+But at the lower bound of the ODM,
+
+193
+00:15:00,000 --> 00:15:03,000
+it remains negative.
+
+194
+00:15:03,000 --> 00:15:05,000
+Therefore, it is stopped at one percent.
+
+195
+00:15:05,000 --> 00:15:13,000
+In the study, the quarterly probability of account depletion reached zero by reducing the size.
+
+196
+00:15:13,000 --> 00:15:15,000
+But most of the trades remained at the initial capital.
+
+197
+00:15:15,000 --> 00:15:20,000
+In the fifth stage, only one change is tested.
+
+198
+00:15:20,000 --> 00:15:21,000
+The ADX trend filter.
+
+199
+00:15:21,000 --> 00:15:28,000
+In the actual study, the F1 trend filter only added 0.027 R, so it was not effective.
+
+200
+00:15:28,000 --> 00:15:33,000
+It is true that it brought the drawdown from 923.33 to 40.400.
+
+201
+00:15:33,000 --> 00:15:40,000
+But only because it reduced the number of trades from 30,000 to 400.
+
+202
+00:15:40,000 --> 00:15:43,000
+And at the same time, the loss streak reached 25 from 18.
+
+203
+00:15:43,000 --> 00:15:45,000
+Therefore, the box remains closed.
+
+204
+00:15:45,000 --> 00:15:47,000
+In the exits as well.
+
+205
+00:15:47,000 --> 00:15:51,000
+My hours in any market were not effective.
+
+206
+00:15:51,000 --> 00:15:54,000
+By following the plan, it only gave a small amount in Forex.
+
+207
+00:15:54,000 --> 00:15:59,000
+In the sixth stage, the plan is evaluated on another coin and market condition.
+
+208
+00:15:59,000 --> 00:16:01,000
+In the seventh stage.
+
+209
+00:16:01,000 --> 00:16:06,000
+Only five specific scenarios are examined, and the plan is tested on four crypto pairs.
+
+210
+00:16:06,000 --> 00:16:13,000
+In the study, three of those four pairs crossed the 8% ceiling and reached 15.9% in May 2021.
+
+211
+00:16:13,000 --> 00:16:23,000
+In the eighth stage, the trader sets a 2% daily loss budget and decides in the simulation.
+
+212
+00:16:23,000 --> 00:16:28,000
+Start with a 1% risk amount and review after three trades.
+
+213
+00:16:28,000 --> 00:16:33,000
+Every market has its own structure and risks, summarized in Table 12.
+
+214
+00:16:33,000 --> 00:16:35,000
+In crypto.
+
+215
+00:16:35,000 --> 00:16:38,000
+It gives two advantages to funding and open interest.
+
+216
+00:16:38,000 --> 00:16:41,000
+Scenarios are dependent on holding time and funding.
+
+217
+00:16:41,000 --> 00:16:45,000
+The main risks are liquidity chains and exchange outages.
+
+218
+00:16:45,000 --> 00:16:50,000
+In Forex, pips, lots, swaps, and spreads are important.
+
+219
+00:16:50,000 --> 00:16:54,000
+Spread is sensitive compared to a short stop loss.
+
+220
+00:16:54,000 --> 00:16:57,000
+And weekend gaps are risks.
+
+221
+00:16:57,000 --> 00:17:01,000
+In the study, break-even after TP1 was only profitable in Forex.
+
+222
+00:17:01,000 --> 00:17:04,000
+In gold, macroeconomic news.
+
+223
+00:17:04,000 --> 00:17:07,000
+Liquidity and weekend BAP are important.
+
+224
+00:17:07,000 --> 00:17:11,000
+In March 2020, we saw it is not always a safe haven.
+
+225
+00:17:11,000 --> 00:17:16,000
+In gold, volatility and slippage are double that of gold, and margin rule changes are structural risks.
+
+226
+00:17:16,000 --> 00:17:21,000
+An important finding of the test was that in no market did the loss exceed -1.1.
+
+227
+00:17:21,000 --> 00:17:23,000
+Or get worse.
+
+228
+00:17:23,000 --> 00:17:30,000
+But with isolated margin and 20x leverage, 48.2% of crypto trades and 11.1% of gold trades were lost.
+
+229
+00:17:30,000 --> 00:17:33,000
+When backtesting historical stress, it asks:
+
+230
+00:17:33,000 --> 00:17:36,000
+What happens to the plan during those crises?
+
+231
+00:17:36,000 --> 00:17:38,000
+Monte Carlo asks a deeper question.
+
+232
+00:17:38,000 --> 00:17:43,000
+What if these trades were shuffled and given a different sequence?
+
+233
+00:17:43,000 --> 00:17:47,000
+Table 12-11 shows the Monte Carlo results of the study
+
+234
+00:17:47,000 --> 00:17:52,000
+On the base plan of breaking the 24-hour Donchian channel in crypto.
+
+235
+00:17:52,000 --> 00:17:57,000
+With 1% risk over 5,284 trades and 2,000 runs.
+
+236
+00:17:57,000 --> 00:18:04,000
+The median final capital is 1.052, and at the 95th percentile, it reaches 4.009.
+
+237
+00:18:04,000 --> 00:18:09,000
+But at the 5th percentile, meaning in one out of every 20 runs,
+
+238
+00:18:09,000 --> 00:18:13,000
+The capital drops to 0.291.
+
+239
+00:18:13,000 --> 00:18:16,000
+Meaning more than 70% of the account is lost.
+
+240
+00:18:16,000 --> 00:18:24,000
+More strongly, the median maximum drawdown is 58.6%, and at the 95th percentile, it reaches 81.7%.
+
+241
+00:18:24,000 --> 00:18:33,000
+This exceeds the trader's psychological endurance and proves that the stop loss
+
+242
+00:18:33,000 --> 00:18:36,000
+should not be placed on a single capital line.
+
+243
+00:18:36,000 --> 00:18:41,000
+Table 12-12 summarizes the four main results of the study
+
+244
+00:18:41,000 --> 00:18:45,000
+which, after adjusting for noise and correlation, are as follows.
+
+245
+00:18:45,000 --> 00:18:51,000
+Based on crypto data from 2020 and forex and metals from 2012
+
+246
+00:18:51,000 --> 00:18:54,000
+up to October 2026.
+
+247
+00:18:54,000 --> 00:18:56,000
+In the H1 test,
+
+248
+00:18:56,000 --> 00:19:00,000
+random entry with the base plan in all three markets
+
+249
+00:19:00,000 --> 00:19:02,000
+was negative.
+
+250
+00:19:02,000 --> 00:19:05,000
+Negative 0.043 ATR in crypto.
+
+251
+00:19:05,000 --> 00:19:09,000
+Negative 0.054 in forex and negative 0.062
+
+252
+00:19:09,000 --> 00:19:11,000
+in metals.
+
+253
+00:19:11,000 --> 00:19:13,000
+In S2,
+
+254
+00:19:13,000 --> 00:19:16,000
+the Donchian 26 breakout was also negative in all three markets.
+
+255
+00:19:16,000 --> 00:19:23,000
+In the forward S12 test, which involved 20,600 trades,
+
+256
+00:19:23,000 --> 00:19:28,000
+the best configuration was chosen from 240 combinations.
+
+257
+00:19:28,000 --> 00:19:32,000
+Out-of-sample results were indistinguishable from zero in any market.
+
+258
+00:19:32,000 --> 00:19:37,000
+The only improvement was the data-driven fixed stop loss in H15.
+
+259
+00:19:37,000 --> 00:19:41,000
+Positive 0.041 in crypto,
+
+260
+00:19:41,000 --> 00:19:45,000
+0.047 in forex, and 0.066 in metals.
+
+261
+00:19:45,000 --> 00:19:50,000
+But its average in crypto is still negative 0.0067 ATR.
+
+262
+00:19:50,000 --> 00:19:55,000
+The true value of ODM is the early adjustment of the hypothesis in positions.
+
+263
+00:19:55,000 --> 00:20:00,000
+To see the plan in reality, the book presents two real trades.
+
+264
+00:20:00,000 --> 00:20:06,000
+The twelfth image shows a EUR/USD trade on October 16, 2026.
+
+265
+00:20:06,000 --> 00:20:18,000
+A long signal came on Friday at 6:00 AM UTC, and the entry was executed at 1.12449.
+
+266
+00:20:18,000 --> 00:20:22,000
+With a stop loss at 1.12037, which was about 41 pips.
+
+267
+00:20:22,000 --> 00:20:25,000
+The price did not reach TP1, and the position went through the weekend.
+
+268
+00:20:25,000 --> 00:20:34,000
+It closed Friday at 1.12381, but on Sunday, October 18 at 22:00, the market opened with a gap at 1.12038.
+
+269
+00:20:34,000 --> 00:20:37,000
+And the stop loss at 1.12031 was triggered.
+
+270
+00:20:37,000 --> 00:20:38,000
+A negative result of 1.03 R.
+
+271
+00:20:38,000 --> 00:20:41,000
+The lesson is that the weekend gap doesn't exist in crypto.
+
+272
+00:20:41,000 --> 00:20:49,000
+The GBP/USD pair hit TP1 on Friday, but the rest was stopped out at 0.054 R.
+
+273
+00:20:51,000 --> 00:20:58,000
+The twelfth image shows the two pending orders on the 4-hour gold chart from October 14, 2026.
+
+274
+00:20:58,000 --> 00:21:08,000
+The short signal came on Wednesday at 4:00 UTC and entry was executed at 18:00 at $4083.395.
+
+275
+00:21:08,000 --> 00:21:15,000
+The stop loss was set at $4125.524, with TP1 and TP2 marked below.
+
+276
+00:21:15,000 --> 00:21:27,000
+Just before 22:00, it spiked to $4146.395 and the stop loss was triggered at $4126.136.
+
+277
+00:21:27,000 --> 00:21:33,000
+A 61-cent slippage, which was within the 0.015% margin I had estimated for gold.
+
+278
+00:21:33,000 --> 00:21:39,000
+The net result was 1.014 R, and the stop loss performed its duty exactly.
+
+279
+00:21:39,000 --> 00:21:49,000
+At the same time, gold gave a short signal and was stopped out the next day at 1.014 R, showing the correlation risk between metals.
+
+280
+00:21:49,000 --> 00:21:55,000
+These four trades weren't profitable, but I'm showing how the plan kept losses within the defined limits.
+
+281
+00:21:56,000 --> 00:22:01,000
+At the end of this section, we see all the pieces of the learning experiment come together.
+
+282
+00:22:01,000 --> 00:22:08,000
+We will start the terminology training next, and the journal must be written accurately and without errors.
+
+283
+00:22:08,000 --> 00:22:12,000
+Sensitivity analysis scenarios: what if one factor changes at a time?
+
+284
+00:22:12,000 --> 00:22:17,000
+The results are only reliable when they create a buffer around the parameter.
+
+285
+00:22:17,000 --> 00:22:22,000
+Record all scenario numbers and test the winner on out-of-sample data.
+
+286
+00:22:22,000 --> 00:22:30,000
+Stress testing checks the plan against historical crises and crashes, while Monte Carlo shows capital drawdown in real modes.
+
+287
+00:22:31,000 --> 00:22:36,000
+The case study showed that all of this fades into a disciplined routine.
+
+288
+00:22:36,000 --> 00:22:39,000
+Remember to test the acceptance criteria as well.
+
+289
+00:22:39,000 --> 00:22:41,000
+Only one change at each step.
+
+290
+00:22:41,000 --> 00:22:46,000
+Evaluate new data and record even the unsuccessful results.
+
+291
+00:22:46,000 --> 00:22:56,000
+No indicator guarantees profit; the true value of ODM lies in rejecting weak signals and protecting capital.
+
+292
+00:22:56,000 --> 00:23:01,000
+ODM is now available in the live market on the entekhab.net website.
+
+293
+00:23:01,000 --> 00:23:07,000
+At the address entekhab.net/market
