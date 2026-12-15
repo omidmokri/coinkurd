@@ -446,3 +446,15 @@ html.tv-dual,html.tv-dual body{background:#05040f}
 .pn-nw p{font-size:14px;font-weight:700;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pn-pg{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.06)}
 .pn-pg i{display:block;height:100%;width:0;background:var(--halo)}
+/* ---- Instagram safe area (Omid, Dec 15): on phones taller than 9:16 the Instagram app fills the screen and cuts about a tenth
+   off each side, and its own name/LIVE bar (top) and comment bar (bottom) cover the panel's edges. With .safe every text and
+   number sits in the middle column that every phone shows; the edges keep only the background. ---- */
+.pn.safe{--sx:48px}
+.pn.safe .pn-top,.pn.safe .pn-nw{display:none}
+.pn.safe .pn-hd{top:80px;left:var(--sx);right:var(--sx);height:92px}
+.pn.safe .pn-body,.pn.safe.nonw .pn-body{top:178px;left:var(--sx);right:var(--sx);bottom:184px}
+.pn.safe.nohd .pn-body{top:82px}
+.pn.safe.nopx .pn-body,.pn.safe.nopx.nonw .pn-body{bottom:118px}
+.pn.safe .pn-px,.pn.safe.nonw .pn-px{top:624px;left:var(--sx);right:var(--sx);height:60px}
+.pn.safe .pn-pg{top:74px;bottom:auto;left:var(--sx);right:var(--sx);height:3px;border-radius:3px}
+.pn.safe .pn-id b{font-size:30px}

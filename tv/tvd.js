@@ -432,6 +432,7 @@
       '<div class="pn-body i" id="pnBody"><iframe id="pnFrame" title="entekhab.net" scrolling="no" tabindex="-1"></iframe><div class="pn-cd tv-type on" id="pnCard"></div>' +
       '<div class="pn-id" id="pnId"><img src="/assets/logo-h.webp" alt=""><small id="pnIdK"></small><b id="pnIdT">بازار، خبر و اندیکاتورهای کانال</b><p id="pnIdD">۲۴ ساعته، از entekhab.net</p></div></div>' +
       '<div class="pn-px" id="pnPx"></div><div class="pn-nw" id="pnNw"><span class="pn-tag" id="pnNwK"></span><p id="pnNwT"></p></div><div class="pn-pg"><i id="pnPg"></i></div>';
+    if (/[?&]safe=1/.test(location.search)) el.classList.add('safe');   /* Instagram safe area, preview only until Omid approves */
     d.body.appendChild(el); de.classList.add('tv-dual'); PN = el;
     $('pnFrame').addEventListener('load', pnLoaded);
     setInterval(pnTick, 5000); setInterval(pnNews, 9000); pnTick(); pnNews();
