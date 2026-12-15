@@ -407,8 +407,10 @@
     var i = $('tvProg'); i.style.transition = 'none'; i.style.width = '0'; void i.offsetWidth;
     i.style.transition = 'width ' + dur + 's linear'; i.style.width = '100%';
   }
+  /* one word once on a screen (Omid, Dec 15: «۱۰ کلمه تکراری ... یه بار گفتی»): a label that the title already says goes */
+  function twice(a, b) { a = String(a || ''); b = String(b || ''); return a.split(/[\s•:،]+/).some(function (w) { return w.length >= 4 && b.indexOf(w) >= 0; }); }
   function side(sc) {
-    $('tvNowT').textContent = sc.title; $('tvNowS').textContent = sc.kicker && sc.kicker !== 'تلویزیون انتخاب' ? sc.kicker : '';   /* on the same line as «زنده» (Omid, Dec 15) */
+    $('tvNowT').textContent = sc.title; $('tvNowS').textContent = sc.kicker && sc.kicker !== 'تلویزیون انتخاب' && !twice(sc.kicker, sc.title) ? sc.kicker : '';   /* on the same line as «زنده» (Omid, Dec 15) */
     var c = $('tvCtx'); c.classList.remove('on');
     if (sc.ctx) setTimeout(function () { c.innerHTML = sc.ctx; c.classList.add('on'); }, 500);
     /* nothing may sit on top of anything else: the QR and the corner tiles appear only where the stage leaves room */
@@ -429,7 +431,7 @@
       d.getElementById('tv').classList.toggle('red', !!sc.brk);
       /* a title card first, long enough to read what the scene is about (Omid, Dec 15); the scene gets ready behind it */
       hideFrame(); showCard(''); $('tvL3').classList.remove('on', 'mini');
-      $('tvTCK').textContent = sc.kicker || 'تلویزیون انتخاب'; $('tvTCT').textContent = sc.title || ''; $('tvTCD').textContent = sc.desc || '';
+      $('tvTCK').textContent = sc.kicker && !twice(sc.kicker, sc.title) ? sc.kicker : 'تلویزیون انتخاب'; $('tvTCT').textContent = sc.title || ''; $('tvTCD').textContent = sc.desc || '';
       var tc = $('tvTC'); tc.classList.remove('on'); void tc.offsetWidth; tc.classList.add('on');
       var held = new Promise(function (r) { setTimeout(r, TC_MS); });
       Promise.all([Promise.resolve(sc.prep ? sc.prep(sc) : null).catch(function () { }), held]).then(function () {
@@ -447,7 +449,7 @@
         var html = ''; try { html = sc.card ? sc.card(sc) : ''; } catch (e) { html = ''; }
         showCard(html);
         if (sc.live && card.firstElementChild) try { sc.live(card.firstElementChild); } catch (e) { }
-        lower(sc.kicker || 'تلویزیون انتخاب', sc.title, sc.desc);
+        if (sc.url) lower(sc.kicker || 'تلویزیون انتخاب', sc.title, sc.desc);   /* a card carries its own heading: no second label under it */
         side(sc); prog(sc.dur);
         if (sc.brk) G.shake(1.4);
         if (sc.after) try { sc.after(sc); } catch (e) { }

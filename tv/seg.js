@@ -127,7 +127,7 @@
     var L = noEmoji(it.fa).split(/\n+/).map(function (s) { return s.replace(/^[-–•·*\s]+/, '').trim(); }).filter(Boolean), head = L.shift() || '';
     L = L.filter(function (s) { return s.length > 12 && !/^(زمینه|جمع‌بندی|نتیجه|منبع|#)/.test(s); }).slice(0, 4);
     var t = Date.parse(it.at) / 1000;
-    return '<div class="cd wide sld oc">' + K('خبر آنچین • ' + ago(t)) + '<h2>' + kin(esc(head.length > 70 ? head.slice(0, 68) + '…' : head)) + '</h2>' + slideHtml(L.map(function (x) { return { t: x }; }), it.img) + '</div>';
+    return '<div class="cd wide sld oc">' + K(ago(t)) + '<h2>' + kin(esc(head.length > 70 ? head.slice(0, 68) + '…' : head)) + '</h2>' + slideHtml(L.map(function (x) { return { t: x }; }), it.img) + '</div>';
   }
   /* points shown one at a time, big (tv.js turns them); with a picture beside them when there is one */
   function slideHtml(P, img) {
@@ -144,7 +144,7 @@
     }
     var t = Date.parse(it.at) / 1000;
     var h0 = noEmoji(txt.split('\n')[0]).replace(/\s+/g, ' ').trim(); if (h0.length > 46 || /[0-9۰-۹$]/.test(h0)) h0 = 'بازار از دید داده‌های زنجیره';
-    return '<div class="cd wide sld an-c">' + K('تحلیل آنچین انتخاب • ' + ago(t)) + '<h2>' + kin(esc(h0)) + '</h2>' + slideHtml(secs.map(function (x) { return { h: x[0], t: x[1] }; })) + '</div>';
+    return '<div class="cd wide sld an-c">' + K(ago(t)) + '<h2>' + kin(esc(h0)) + '</h2>' + slideHtml(secs.map(function (x) { return { h: x[0], t: x[1] }; })) + '</div>';
   }
 
   /* ---------- a glance at the Bitcoin network ---------- */
