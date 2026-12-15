@@ -70,7 +70,7 @@ case "${1:-status}" in
            echo "measuring: the YouTube live pauses for about 3 minutes and then starts again by itself"
            docker compose stop stream >/dev/null 2>&1
            for P in 0 1; do echo "--- phone panel $([ $P = 1 ] && echo on || echo off)"
-             docker compose run --rm --no-deps -e MODE=bench -e PANEL=$P -e BENCH_SECONDS=40 stream 2>&1 | grep -E '#bench|#fatal' | hide; done
+             docker compose run --rm -T --no-deps -e MODE=bench -e PANEL=$P -e BENCH_SECONDS=40 stream 2>&1 | grep -E '#bench|#fatal' | hide; done
            docker compose up -d stream >/dev/null 2>&1 && echo "YouTube live: started again" ;;
   key)     [ "$(id -u)" = 0 ] || { echo "run as root"; exit 1; }; read -rsp "Paste the new YouTube stream key (hidden): " K </dev/tty; echo
            K=$(printf '%s' "$K" | tr -d '[:space:]'); [[ "$K" =~ ^[A-Za-z0-9_-]{8,64}$ ]] || { echo "not a stream key"; exit 1; }
