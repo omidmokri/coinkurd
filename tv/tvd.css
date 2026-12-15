@@ -408,8 +408,14 @@ html.tv-dual,html.tv-dual body{background:#05040f}
 .pn-cd .w{opacity:1!important;transform:none!important}
 .pn-cd .cd h2{font-size:30px;max-height:none}
 .pn-cd .cd p{font-size:18px;line-height:1.75}
-.pn-cd .big{flex-wrap:wrap}
-.pn-cd .big>div{min-width:44%}
+.pn-cd .big,.pn-cd .net-st,.pn-cd .wh-tot,.pn-cd .cons{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* at phone width every side-by-side layout stacks: picture on top, words under it, never squeezed into a sliver */
+.pn-cd .film,.pn-cd .oc-in,.pn-cd .ins,.pn-cd .two,.pn-cd .wl-list{grid-template-columns:minmax(0,1fr)}
+.pn-cd .sl,.pn-cd .sl.th{display:flex;flex-direction:column;align-items:stretch;gap:14px;min-height:0}
+.pn-cd .sl-img,.pn-cd .sl.th .sl-img{flex:none;width:100%;height:240px}
+.pn-cd .sl-st,.pn-cd .sl.th .sl-st{flex:none;width:100%;min-height:230px}
+.pn-cd .sl .s{padding:16px 18px;gap:16px}
+.pn-cd .sl .s span{font-size:24px;-webkit-line-clamp:5}
 .pn-cd .swpath em{display:none}
 .pn-id{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px;text-align:center;opacity:0;transition:opacity .5s;
   background:radial-gradient(90% 60% at 50% 40%,rgba(139,92,246,.35),transparent 70%),#0b0824}
