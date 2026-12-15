@@ -34,6 +34,29 @@ DIR = os.path.join(ROOT, "data", "yt-subs")
 QUEUE = os.path.join(DIR, "queue.json")
 DONE = os.path.join(DIR, "done.json")
 CHUNK = int(os.environ.get("YT_SUB_CHUNK", "300"))   # seconds of video per request
+PART = os.path.join(DIR, "_part")                     # work in progress on long videos, kept between runs
+T0 = time.time()
+BUDGET = int(os.environ.get("YT_SUB_BUDGET", "19200"))  # stop cleanly before the job's own time limit
+
+
+class OutOfTime(Exception):
+    pass
+
+
+def part_load(vid):
+    p = os.path.join(PART, f"{vid}.json")
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
+
+
+def part_save(vid, data):
+    os.makedirs(PART, exist_ok=True)
+    json.dump(data, open(os.path.join(PART, f"{vid}.json"), "w", encoding="utf-8"), ensure_ascii=False)
+
+
+def part_drop(vid):
+    p = os.path.join(PART, f"{vid}.json")
+    if os.path.exists(p):
+        os.remove(p)
 LANGS = {"fa": "Persian (Farsi)", "ckb": "Central Kurdish (Sorani, Arabic script)", "en": "English"}
 
 RULES = """Fixed spellings, always:
@@ -140,7 +163,15 @@ def transcribe(vid, dur, spans=None):
     # because the model sometimes stops writing partway through a clip
     todo = [(s0, min(dur, s0 + CHUNK), 0) for s0 in range(0, dur, CHUNK)] if spans is None else \
         [(a, b, 1) for a, b in spans]          # fill mode: only these holes, already small, split once more if thin
+    saved = part_load(vid) if spans is None else None
+    if saved and "todo" in saved:              # a long video an earlier run got partway through
+        lines, lang, todo = saved["lines"], saved.get("lang"), [tuple(x) for x in saved["todo"]]
+        print(f"  {vid}: resuming, {len(lines)} lines kept, {len(todo)} clips left")
     while todo:
+        if spans is None:
+            part_save(vid, {"lang": lang, "lines": lines, "todo": todo})
+        if time.time() - T0 > BUDGET:
+            raise OutOfTime(f"{vid}: time is up, kept for the next run")
         start, end, depth = todo.pop(0)
         prompt = (f"Transcribe everything spoken in this clip of the video, from {start} s to {end} s of the whole "
                   "video, word for word in the language spoken (do not translate). Split it into subtitle lines of "
@@ -189,6 +220,8 @@ def transcribe(vid, dur, spans=None):
     for a, b in zip(lines, lines[1:]):          # no overlap: a line ends where the next begins
         if a["e"] > b["s"]:
             a["e"] = max(a["s"] + 0.5, b["s"] - 0.05)
+    if spans is None:
+        part_save(vid, {"lang": lang, "lines": lines, "todo": [], **({"tracks": saved["tracks"]} if saved and saved.get("tracks") else {})})
     return (lang or "fa"), lines
 
 
@@ -328,19 +361,25 @@ def main():
             lang, lines = transcribe(vid, dur)
             if not lines:
                 done[vid] = {"lang": lang, "lines": 0, "note": "nothing spoken"}
+                part_drop(vid)
                 continue
-            tracks = {lang: lines}                 # the spoken language's own track, whatever it is
+            saved = part_load(vid) or {}
+            tracks = saved.get("tracks") or {lang: lines}   # the spoken language's own track, whatever it is
             for dst in LANGS:
-                if dst != lang:
+                if dst != lang and dst not in tracks:
+                    if time.time() - T0 > BUDGET:
+                        raise OutOfTime(f"{vid}: time is up, kept for the next run")
                     tracks[dst] = translate(lines, lang, dst)
+                    part_save(vid, {"lang": lang, "lines": lines, "todo": [], "tracks": tracks})
             os.makedirs(os.path.join(DIR, vid), exist_ok=True)
             for lg, ls in tracks.items():
                 body = srt(ls)
                 assert not BAD.search(body), f"{vid}/{lg}: a forbidden spelling survived"
                 open(os.path.join(DIR, vid, f"{lg}.srt"), "w", encoding="utf-8").write(body)
             done[vid] = {"lang": lang, "lines": len(lines), "at": time.strftime("%Y-%m-%d")}
+            part_drop(vid)
             made += 1
-        except ai.QuotaError as e:
+        except (ai.QuotaError, OutOfTime) as e:
             print(f"stopping: {e}")
             break
         except Exception as e:  # noqa: BLE001
