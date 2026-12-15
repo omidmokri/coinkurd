@@ -20,8 +20,10 @@ case "${1:-status}" in
            esac
            sed -i '/^PAGE_URL=/d' .env; echo "PAGE_URL=$U" >> .env; docker compose up -d --force-recreate stream >/dev/null && echo "live now shows: $U" ;;
   instagram)
-           # Instagram Live from the same picture YouTube gets (no second drawing or encoding). Instagram ends each live
-           # after about 4 hours; then run this again with the new key. YouTube is never touched by any of this.
+           # Instagram Live from the same picture YouTube gets (no second drawing): the whole 16:9 frame is placed in Instagram's
+           # upright 720x1280 frame with the channel's dark colour above and below, encoded at the lowest-cost setting and at
+           # lower priority than the YouTube live. Instagram ends each live after about 4 hours; then run this again with the
+           # new key. YouTube is never touched by any of this.
            [ "$(id -u)" = 0 ] || { echo "run as root"; exit 1; }
            [ "$(docker inspect -f '{{.State.Status}}' "$C" 2>/dev/null)" = running ] || { echo "the YouTube live is not running here; start it first: entekhab-stream start"; exit 1; }
            case "${2:-start}" in
@@ -36,7 +38,10 @@ case "${1:-status}" in
                      [[ "$K" =~ ^[A-Za-z0-9._~?=\&%:+-]{8,600}$ ]] || { unset K; echo "that does not look like the Stream key"; exit 1; }
                      printf '%s/%s' "${U%/}" "$K" | docker exec -i "$C" sh -c 'umask 077; cat > /tmp/ig.url'; unset K U
                      docker exec -d "$C" sh -c 'U=$(cat /tmp/ig.url); rm -f /tmp/ig.url; date -u "+%H:%M UTC" > /tmp/ig.start; echo $$ > /tmp/ig.pid
-                       exec ffmpeg -hide_banner -loglevel error -nostats -fflags +genpts -i "udp://127.0.0.1:5010?fifo_size=1000000&overrun_nonfatal=1&timeout=60000000" -map 0 -c copy -bsf:a aac_adtstoasc -f flv -flvflags no_duration_filesize "$U" > /tmp/ig.log 2>&1'
+                       exec nice -n 10 ffmpeg -hide_banner -loglevel error -nostats -threads 1 -fflags +genpts -i "udp://127.0.0.1:5010?fifo_size=1000000&overrun_nonfatal=1&timeout=60000000" -map 0:v -map 0:a \
+                         -vf "scale=720:-2:flags=bilinear,pad=720:1280:0:(oh-ih)/2:color=0x0b0a1f" -c:v libx264 -preset ultrafast -tune zerolatency -threads 2 \
+                         -pix_fmt yuv420p -b:v 2500k -maxrate 2500k -bufsize 5000k -g 60 -keyint_min 60 -sc_threshold 0 -c:a copy -bsf:a aac_adtstoasc \
+                         -f flv -flvflags no_duration_filesize "$U" > /tmp/ig.log 2>&1'
                      echo "connecting to Instagram ..."; sleep 15
                      if ig_on; then echo "instagram: sending. Now press 'Go live' in Instagram Live Producer. It ends by itself after about 4 hours."
                      else echo "instagram did not take the picture:"; docker exec "$C" sh -c 'tail -n 5 /tmp/ig.log 2>/dev/null' | hide; exit 1; fi ;;
