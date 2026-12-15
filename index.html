@@ -1002,7 +1002,7 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 initMode();tilesInit();load().then(()=>{const m=location.hash.match(/^#p(\d+)/);if(m)openPost(+m[1]);else goHash()}).catch(e=>{try{reveal()}catch(_){}$('#out').innerHTML=`<div class="empty">⚠ ${esc(e.message)}</div>`});
 </script>
 <script>setTimeout(function(){if(!window.__rv)document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('v')})},4000)</script>
-<script src="/assets/news.js?v=6" defer></script>
+<script src="/assets/news.js?v=7" defer></script>
 <script src="/assets/wimport.js?v=1" defer></script>
 <script src="/assets/chrome.js?v=43" defer></script><script src="/assets/ask.js?v=15" defer></script>
 <script>(function(){/* Tonight's class is 20:00 Tehran = 16:30 UTC (Iran has kept UTC+3:30 all year since 2022).

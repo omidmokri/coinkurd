@@ -65,12 +65,12 @@ def gtx_factory(pace):
     import requests
     sess = requests.Session()
 
-    def make(code):
+    def make(code, sl="en"):
         tl = gcode(code)
 
         def tr(text):
             pace.wait()
-            r = sess.post(GTX, params={"client": "gtx", "sl": "en", "tl": tl, "dt": "t"},
+            r = sess.post(GTX, params={"client": "gtx", "sl": sl, "tl": tl, "dt": "t"},
                           data={"q": text}, timeout=30)
             if r.status_code == 429:
                 raise RuntimeError("429 too many requests")

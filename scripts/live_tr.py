@@ -7,6 +7,7 @@ Why: assets/i18n.js translates the page from dictionaries of the site's own stri
 changes every few minutes and is never in them, so a reader who picked Hindi or German saw them in English.
 
 What it does, each data run (update.yml), with Google's free web endpoint (scripts/i18n_gt.py, no Gemini calls):
+  - the newest Persian headlines of the "Persian" tab (news.json regional), translated from Persian, under the same ids
   - the newest channel posts' English titles (posts_week.json tr.en) and the newest headlines of the "Global crypto" and "World markets" tabs -> data/live_tr/<code>.json {"news": {id: title}, "posts": {id: title}}
     (a file per language, fetched only by a reader in that language, so news.json stays the size it was)
   - the AI report's English headline and bullets -> data/brain.json report[<code>] (read where report[lang] is read)
@@ -29,9 +30,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 OUTDIR = os.path.join(DATA, "live_tr")
 CACHE = os.path.join(OUTDIR, "_cache.json")
+FA_CACHE = os.path.join(OUTDIR, "_cache_fa.json")
 LIVE = ["kmr", "cn", "nl", "fr", "de", "hi", "it", "pt", "br", "ru", "es", "tr", "vi"]   # the globe on 2026-11-26
 OWN = {"fa", "ckb", "en", "ar"}
-N_NEWS, N_WORLD, N_POSTS = 40, 20, 16
+N_NEWS, N_WORLD, N_POSTS, N_FA = 40, 20, 16, 24
 
 
 def load(p, d):
@@ -60,6 +62,39 @@ def langs():
     return list(LIVE)
 
 
+def fa_ok(code, src, got):
+    """a Persian headline's translation: not empty, not the Persian line back, no Persian or Arabic letters in a
+    language that is not written in them (the same reasons i18n_site.check gives for English sources)"""
+    if not isinstance(got, str) or not got.strip() or got.strip() == src.strip():
+        return False
+    if len(got) > 4 * len(src) + 60:
+        return False
+    S = G.S
+    if code not in S.pro_l10n.ARABIC_OK and S.ARABIC.search(got):
+        return False
+    sc = S.SCRIPT.get(code)
+    return not (sc and not __import__("re").search(sc, got))
+
+
+def translate_fa(code, chunk, tr_fn):
+    """{persian: translation}; chunk joined a line each, one by one when the lines do not come back one for one"""
+    out = {}
+    if len(chunk) == 1:
+        got = tr_fn(chunk[0][:4900])
+        if fa_ok(code, chunk[0], got):
+            out[chunk[0]] = got.strip()
+        return out
+    lines = (tr_fn("\n".join(chunk)) or "").split("\n")
+    if len(lines) != len(chunk):
+        for k in chunk:
+            out.update(translate_fa(code, [k], tr_fn))
+        return out
+    for k, t in zip(chunk, lines):
+        if fa_ok(code, k, t):
+            out[k] = t.strip()
+    return out
+
+
 def report_lines(rep):
     """the English report as the homepage shows it: the headline, then one line per bullet"""
     body = [ln.strip().lstrip("•-* ").strip() for ln in (rep.get("body") or "").split("\n")]
@@ -82,6 +117,8 @@ def main():
     narr = load(os.path.join(DATA, "narratives.json"), {})
     heads = list(dict.fromkeys((h.get("title") or "").strip() for n in (narr.get("narratives") or [])[:10]
                                for h in (n.get("headlines") or [])[:2] if (h.get("title") or "").strip()))
+    fa_items = [i for i in ((news.get("regional") or {}).get("items") or [])[:N_FA] if i.get("id") and i.get("title")]
+    fa_want = list(dict.fromkeys(i["title"].strip() for i in fa_items))
     rep_en = ((brain.get("report") or {}).get("en")) or {}
     rlines = report_lines(rep_en) if rep_en.get("headline") else []
     want = list(dict.fromkeys(rlines + list(ptitle.values()) + [i["title"].strip() for i in items] + heads))
@@ -116,6 +153,25 @@ def main():
                 stopped = True
                 break
 
+    # the Persian tab's headlines, translated from Persian (a separate cache, so a Persian line never meets an English one)
+    fa_cache = load(FA_CACHE, {})
+    for code in codes:
+        c = fa_cache.setdefault(code, {})
+        todo = [k for k in fa_want if k not in c]
+        if stopped or not todo:
+            continue
+        tr_fn = counted(make(code, "fa"))
+        for chunk in G.chunks(todo):
+            try:
+                c.update(translate_fa(code, chunk, tr_fn))
+            except Exception as e:  # noqa: BLE001
+                print(f"{code} (fa): stopped ({str(e)[:80]})")
+                stopped = True
+                break
+    fa_keep = set(fa_want)
+    fa_cache = {code: {k: v for k, v in m.items() if k in fa_keep} for code, m in fa_cache.items() if code in codes}
+    dump(FA_CACHE, fa_cache)
+
     # keep only what is still shown
     keep = set(want)
     cache = {code: {k: v for k, v in m.items() if k in keep} for code, m in cache.items() if code in codes}
@@ -124,7 +180,9 @@ def main():
     for code in codes:
         c = cache.get(code, {})
         dump(os.path.join(OUTDIR, code + ".json"),
-             {"news": {i["id"]: c[i["title"].strip()] for i in items if i["title"].strip() in c},
+             {"news": {**{i["id"]: c[i["title"].strip()] for i in items if i["title"].strip() in c},
+                       **{i["id"]: fa_cache.get(code, {})[i["title"].strip()] for i in fa_items
+                          if i["title"].strip() in fa_cache.get(code, {})}},
               "posts": {pid: c[t] for pid, t in ptitle.items() if t in c},
               "heads": {t: c[t] for t in heads if t in c},
               "at": news.get("updated_at")})
