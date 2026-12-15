@@ -288,9 +288,12 @@
     crimson: { bg: '#0f0709', bg2: '#1a0a0e', text: '#d6b8bd', up: '#e2e8f0', dn: '#e11d48', grid: '#e11d48', ga: 5, ccol: '#fb7185', line: '#e11d48' },
     galaxy: { bg: '#0b0720', bg2: '#150d38', text: '#c4b5fd', up: '#a78bfa', dn: '#f472b6', grid: '#a78bfa', ga: 7, ccol: '#c4b5fd', line: '#a78bfa' },
     retro: { bg: '#000000', bg2: '', text: '#33ff66', up: '#33ff66', dn: '#ff3b30', grid: '#33ff66', ga: 9, ccol: '#ffcc00', line: '#33ff66' },
-    glass: { bg: '#10141c', bg2: '#1b2230', text: '#c3cad6', up: '#7ee0c3', dn: '#f08aa0', grid: '#c3cad6', ga: 5, ccol: '#9fb0c8', line: '#8ab4ff' }
+    glass: { bg: '#10141c', bg2: '#1b2230', text: '#c3cad6', up: '#7ee0c3', dn: '#f08aa0', grid: '#c3cad6', ga: 5, ccol: '#9fb0c8', line: '#8ab4ff' },
+    /* owner 2026-12-15: «Coin_Kurd», colours read from the owner's own chart: navy fading to black, blue and magenta candles, green scale,
+       dotted last-price line, navy High and Low labels. One of the list, never the default */
+    coinkurd: { bg: '#031825', bg2: '#000000', text: '#00d58b', up: '#4261be', dn: '#d00375', grid: '#4261be', ga: 0, gs: 0, ccol: '#8f9cb3', cdash: 3, wmcol: '#4261be', line: '#4261be', font: 3, fsize: 12, pls: 1, hlc: '#142e61' }
   };
-  var THEME_LIST = [['tv', 'thTv'], ['dark', 'thDark'], ['navy', 'thNavy'], ['midnight', 'thMid'], ['obsidian', 'thObs'], ['aurora', 'thAur'], ['cyber', 'thCyb'], ['ocean', 'thOce'], ['emerald', 'thEme'],
+  var THEME_LIST = [['tv', 'thTv'], ['coinkurd', 'thCk'], ['dark', 'thDark'], ['navy', 'thNavy'], ['midnight', 'thMid'], ['obsidian', 'thObs'], ['aurora', 'thAur'], ['cyber', 'thCyb'], ['ocean', 'thOce'], ['emerald', 'thEme'],
     ['gold', 'thGold'], ['crimson', 'thCri'], ['galaxy', 'thGal'], ['retro', 'thRet'], ['glass', 'thGla'], ['arctic', 'thArc'], ['paper', 'thPaper'], ['light', 'thLight']];
   /* how a candle gets its colour: by its own direction, or by a rule read from the bars (see cmBuild) */
   var CMODES2 = ['std', 'vol', 'rsi', 'trend', 'mom'];
@@ -3900,7 +3903,7 @@
     if (m) m.classList.add('pm-cs2m');
   }
   var CS_ORIG = null, CS_IC = { sym: 'candle', status: 'eye', scales: 'scale', canvas: 'brush', trading: 'long', alerts: 'bell', events: 'cal', cross: 'cross', draw: 'trend' };
-  function LOOK0_COL() { var o = {}; ['bg', 'bg2', 'text', 'up', 'dn', 'grid', 'ga', 'gs', 'ccol', 'cdash', 'wmcol', 'line', 'font', 'fsize'].forEach(function (k) { o[k] = LOOK0[k]; }); return o; }
+  function LOOK0_COL() { var o = {}; ['bg', 'bg2', 'text', 'up', 'dn', 'grid', 'ga', 'gs', 'ccol', 'cdash', 'wmcol', 'line', 'font', 'fsize', 'pls', 'hlc'].forEach(function (k) { o[k] = LOOK0[k]; }); return o; }
 
   function settingsMenu(anchor) {
     var items = [{ label: T('csTitle'), icon: 'gear', act: function () { chartSettings('sym'); } }, { sep: 1 },
