@@ -3,385 +3,553 @@
 Hello.
 
 2
-00:00:01,000 --> 00:00:05,700
-Welcome to part three of the 15-part ODM premium course.
+00:00:01,000 --> 00:00:06,740
+Welcome to episode 3 of the 15-part ODM premium training course.
 
 3
-00:00:05,700 --> 00:00:15,300
-In this series, we follow the ODM book directly, written by Omid Dabbaghchi Mokri.
+00:00:06,740 --> 00:00:11,240
+In this series, we follow the exact text of the ODM book,
 
 4
-00:00:15,300 --> 00:00:19,600
-In this episode, we want to unmask a silent killer.
+00:00:11,240 --> 00:00:15,300
+written by Omid Dabbaghchi Mokri.
 
 5
-00:00:19,600 --> 00:00:27,800
-We are talking about hidden costs that quietly devour the profits you calculated on paper.
+00:00:15,300 --> 00:00:19,340
+In this episode, we're going to expose a silent killer.
 
 6
-00:00:27,800 --> 00:00:34,300
-So let's get straight to it and see what actually happens in real trading accounts.
+00:00:19,340 --> 00:00:23,460
+We'll talk about hidden costs that quietly
 
 7
-00:00:34,300 --> 00:00:37,300
-Our path for today is clearly defined.
+00:00:23,460 --> 00:00:28,260
+eat away the paper profits you calculated for yourself.
 
 8
-00:00:37,300 --> 00:00:42,400
-We start by examining real trading costs and their impact on mathematical expectation.
+00:00:28,260 --> 00:00:33,400
+So without delay, let's see what really happens in real trading accounts.
 
 9
-00:00:42,400 --> 00:00:46,400
-Then we move on to the precise architecture of risk and the reality of leverage.
+00:00:33,400 --> 00:00:37,160
+Our roadmap for today is crystal clear.
 
 10
-00:00:46,400 --> 00:00:54,500
-Finally, we will review how to work with the ODM tool and look at the results of a data-driven study.
+00:00:37,160 --> 00:00:42,180
+We'll start by analyzing real trading costs and their impact on expected value,
 
 11
-00:00:54,500 --> 00:01:01,200
-Well, part one: the real costs of a trade, the invisible leak of your profits.
+00:00:42,180 --> 00:00:46,880
+then move on to precise risk architecture and the reality of leverage.
 
 12
-00:01:01,200 --> 00:01:04,200
-See, every entry and exit in the market has a cost.
+00:00:46,880 --> 00:00:51,040
+Finally, we'll review working with the ODM tool
 
 13
-00:01:04,200 --> 00:01:07,400
-These costs act like an invisible tax.
+00:00:51,040 --> 00:00:54,920
+and take a look at the results of a purely data-driven research study.
 
 14
-00:01:07,400 --> 00:01:11,400
-And in the professional world, we measure them in units of R, or risk.
+00:00:54,920 --> 00:00:56,660
+Alright, part one:
 
 15
-00:01:11,400 --> 00:01:15,300
-Let's examine these profit-leak mechanisms more closely.
+00:00:56,660 --> 00:01:01,260
+Real trading costs—the invisible leak in your profits.
 
 16
-00:01:15,300 --> 00:01:18,300
-First of all, we have Maker and Taker fees.
+00:01:01,260 --> 00:01:45,040
+Look, every entry and exit in the market has a cost. These costs act like an invisible tax, and in the professional world, we measure them in terms of R, or risk. Let's examine these profit leakage mechanisms more closely.
 
 17
-00:01:18,300 --> 00:01:21,300
-A Maker is someone who provides liquidity to the market.
+00:01:45,040 --> 00:02:01,280
+First off, we have maker and taker fees. A maker provides liquidity to the market, and a taker removes that liquidity.
 
 18
-00:01:21,300 --> 00:01:23,300
-And a Taker is the one who takes that liquidity.
+00:02:01,280 --> 00:02:16,560
+Following the book's example, assume the maker fee is 0.02% and the taker fee is 0.05%.
 
 19
-00:01:23,300 --> 00:01:28,300
-Following the book's example, assume the Maker fee is 0.02 percent.
+00:02:16,560 --> 00:02:23,460
+This shows how much your order execution type can impact the final cost.
 
 20
-00:01:28,300 --> 00:01:31,300
-And the Taker fee is 0.05 percent.
+00:02:23,460 --> 00:02:26,560
+Next, we come to slippage.
 
 21
-00:01:31,300 --> 00:01:36,300
-This shows how much your order execution type can affect the final cost.
+00:02:26,560 --> 00:02:33,220
+Slippage is the difference between the price you expected and the price your order actually filled at.
 
 22
-00:01:36,300 --> 00:01:38,300
-Next, we reach slippage.
+00:02:33,220 --> 00:03:20,860
+During volatile market gaps, this phenomenon aggressively eats up your stop losses. And finally, we have funding, which is the cost of holding a position in perpetual contracts.
 
 23
-00:01:38,300 --> 00:01:43,300
-Slippage is the difference between the price you expected and the price your order was actually filled at.
+00:03:20,860 --> 00:03:28,760
+The key point here is that the structure of these costs varies across different markets.
 
 24
-00:01:43,300 --> 00:01:49,300
-During volatile market gaps, this phenomenon aggressively devours your stop loss.
+00:03:28,760 --> 00:03:33,780
+In the crypto market, you mainly deal with fees, slippage, and funding;
 
 25
-00:01:49,300 --> 00:01:53,300
-And finally, we have Funding, which is the cost of holding a position in perpetual contracts.
+00:03:33,780 --> 00:03:46,780
+but if you move to Forex and metals, like EUR/USD or gold, your main costs become spread and overnight swap.
 
 26
-00:01:53,300 --> 00:01:57,300
-The important point here is that the structure of these costs varies across different markets.
+00:03:46,780 --> 00:03:51,960
+That's why we can't simply say, for example, that gold is cheaper than silver;
 
 27
-00:01:57,300 --> 00:02:02,300
-In the crypto market, you are mostly dealing with fees, slippage, and Funding.
+00:03:51,960 --> 00:03:58,120
+because the stop loss distance in each market is shaped precisely by that market's cost structure.
 
 28
-00:02:02,300 --> 00:02:08,300
-But if you go into Forex and metals like EUR/USD or gold, your main costs become spread and overnight swap.
+00:03:58,120 --> 00:04:00,060
+Now for part two:
 
 29
-00:02:08,300 --> 00:02:16,300
-That's why we can't simply say gold is cheaper than silver, because the stop loss distance in each market is shaped by that market's specific cost structure.
+00:04:00,060 --> 00:04:07,120
+A tax on expected value—how these costs weaken your trading system.
 
 30
-00:02:16,300 --> 00:02:19,300
-We arrive at part two: a tax on mathematical expectation.
+00:04:07,120 --> 00:04:11,340
+Imagine your trading system is a water bucket.
 
 31
-00:02:19,300 --> 00:02:23,300
-How these costs weaken your trading system.
+00:04:11,340 --> 00:04:17,600
+These tiny, microscopic fees are like small holes that drain this bucket drop by drop.
 
 32
-00:02:23,300 --> 00:02:26,300
-Imagine your trading system is a bucket of water.
+00:04:17,600 --> 00:05:00,000
+The exact net expected value formula is obtained by subtracting these average costs from the gross expected value.
 
 33
-00:02:26,300 --> 00:02:30,300
-These tiny, microscopic fees are like small holes that drain the bucket drop by drop.
+00:05:00,000 --> 00:05:02,320
+Your risk amount becomes exactly $100.
 
 34
-00:02:30,300 --> 00:02:35,300
-The net mathematical expectation formula is derived by subtracting these average costs from the gross expectation.
+00:05:02,940 --> 00:05:05,880
+Now, no matter how far your stop loss is,
 
 35
-00:02:35,300 --> 00:02:40,300
-In the ODM book, we have an interesting example showing a system with a 0.2 R gross edge on paper.
+00:05:05,880 --> 00:05:08,280
+the position size must be calculated in a way
 
 36
-00:02:40,300 --> 00:02:46,300
-It seems profitable, but if the stop loss is too tight and costs eat up a large portion of it,
+00:05:08,280 --> 00:05:10,960
+that if the market hits your stop loss,
 
 37
-00:02:46,300 --> 00:02:51,300
-it easily turns into a losing system with -0.08 R.
+00:05:10,960 --> 00:05:13,400
+you lose exactly that $100,
 
 38
-00:02:51,300 --> 00:02:53,300
-Why is that?
+00:05:13,400 --> 00:05:15,120
+not even a single cent more.
 
 39
-00:02:53,300 --> 00:02:58,300
-Because a fixed percentage cost becomes significantly more destructive as your stop loss gets tighter.
+00:05:15,680 --> 00:05:17,920
+And this has nothing to do
 
 40
-00:05:00,000 --> 00:05:03,000
-Your risk amount will be exactly $100.
+00:05:17,920 --> 00:05:20,640
+with how confident you are in your analysis.
 
 41
-00:05:03,000 --> 00:05:14,000
-Now, regardless of your stop loss distance, the position size must be calculated so that if the market hits your stop loss,
+00:05:20,640 --> 00:05:22,840
+Alright, let's move on to section four:
 
 42
-00:05:14,000 --> 00:05:19,000
-you lose exactly that $100, not a cent more.
+00:05:22,840 --> 00:05:24,780
+The reality of leverage and margin;
 
 43
-00:05:19,000 --> 00:05:24,000
-And this has nothing to do with how confident you are in your analysis.
+00:05:25,320 --> 00:05:28,780
+where many common market myths get buried.
 
 44
-00:05:24,000 --> 00:05:27,000
-Well, let's move on to the fourth section.
+00:05:28,780 --> 00:05:31,420
+Remember this sentence forever:
 
 45
-00:05:27,000 --> 00:05:30,000
-The reality of leverage and margin.
+00:05:31,420 --> 00:05:34,820
+"Leverage never changes your risk amount."
 
 46
-00:05:30,000 --> 00:05:34,000
-Where many common market myths are buried.
+00:05:35,240 --> 00:05:37,060
+This is a counterintuitive rule,
 
 47
-00:05:34,000 --> 00:05:37,000
-Remember this sentence forever.
+00:05:37,060 --> 00:05:40,240
+but in the book, it is fully proven mathematically.
 
 48
-00:05:37,000 --> 00:05:40,000
-Leverage does not change risk.
+00:05:40,700 --> 00:05:43,800
+The point is, as long as you do your position sizing
 
 49
-00:05:40,000 --> 00:05:43,000
-This is a counter-intuitive rule.
+00:05:43,800 --> 00:05:46,060
+based on that risk algorithm,
 
 50
-00:05:43,000 --> 00:05:47,000
-But in the ODM book, it is mathematically proven.
+00:05:46,700 --> 00:05:48,800
+the only thing your leverage does
 
 51
-00:05:47,000 --> 00:05:54,000
-The point is that as long as you size your positions based on that risk algorithm,
+00:05:48,800 --> 00:05:52,280
+is change the initial margin locked in the exchange.
 
 52
-00:05:54,000 --> 00:05:59,000
-leverage only changes the amount of initial margin locked in the exchange.
+00:05:52,880 --> 00:05:55,600
+Leverage does not in any way change your dollar risk
 
 53
-00:05:59,000 --> 00:06:06,000
-Leverage does not increase or decrease your dollar risk if your stop loss is hit.
+00:05:55,600 --> 00:05:57,700
+in the event of hitting the stop loss,
 
 54
-00:06:06,000 --> 00:06:11,000
-However, in this space, you must fully understand the concept of liquidation price.
+00:05:57,700 --> 00:05:59,340
+whether to increase it or decrease it.
 
 55
-00:06:11,000 --> 00:06:16,000
-Liquidation is the price at which the exchange forcibly closes your position.
+00:05:59,880 --> 00:06:01,640
+However, in this space,
 
 56
-00:06:16,000 --> 00:06:21,000
-If you use isolated margin, only the collateral you put into that specific position is at risk,
+00:06:01,640 --> 00:06:04,560
+you must understand the concept of "liquidation price" very well.
 
 57
-00:06:21,000 --> 00:06:23,000
-and the rest of your account is protected.
+00:06:04,560 --> 00:06:07,360
+Liquidation is the exact price
 
 58
-00:06:23,000 --> 00:06:32,000
-But in cross mode, your entire account balance is vulnerable to extreme market events or fat-tail risks.
+00:06:07,360 --> 00:06:09,960
+at which the exchange forcibly closes your position.
 
 59
-00:06:32,000 --> 00:06:35,000
-However, there is one vital exception.
+00:06:10,520 --> 00:06:12,480
+If you use isolated margin,
 
 60
-00:06:35,000 --> 00:06:39,000
-The only scenario where leverage actually increases your risk.
+00:06:12,480 --> 00:06:16,020
+only the collateral you put up for that specific position is at risk.
 
 61
-00:06:39,000 --> 00:06:41,000
-When?
+00:06:16,020 --> 00:06:18,240
+and the rest of your account stays protected.
 
 62
-00:06:41,000 --> 00:06:47,000
-When you use such high leverage that your liquidation price gets very close to your entry price.
+00:06:18,780 --> 00:06:20,340
+However, in cross mode,
 
 63
-00:06:47,000 --> 00:06:55,000
-In this deadly scenario, the exchange forcibly closes your position before it even hits your planned stop loss.
+00:06:20,340 --> 00:06:22,900
+your entire account balance against extreme market events
 
 64
-00:06:55,000 --> 00:06:57,000
-That is when disaster strikes.
+00:06:22,900 --> 00:06:24,860
+or those tail-end risks
 
 65
-00:06:57,000 --> 00:07:02,000
-The good news is that the comprehensive risk formula behaves consistently across all markets.
+00:06:24,860 --> 00:06:27,640
+will be completely defenseless and exposed.
 
 66
-00:07:02,000 --> 00:07:09,000
-It doesn't matter if you're calculating volume in coins for Bitcoin, lots for Forex, or ounces for gold and silver.
+00:06:28,380 --> 00:06:31,240
+That said, there's just one critical exception—
 
 67
-00:07:09,000 --> 00:07:11,000
-The logic is the same everywhere.
+00:06:31,240 --> 00:06:33,360
+the only scenario where
 
 68
-00:07:11,000 --> 00:07:16,000
-Risk capital divided by the stop loss distance always leads you to that same fixed, pre-determined risk amount.
+00:06:33,360 --> 00:06:35,700
+leverage actually increases your risk.
 
 69
-00:07:16,000 --> 00:07:19,000
-Now we reach the fifth section: working with the ODM tool.
+00:06:35,700 --> 00:06:36,760
+When is that?
 
 70
-00:07:19,000 --> 00:07:24,000
-Let's see these precise mathematical theories within the tool's operational environment.
+00:06:37,040 --> 00:06:39,280
+When you use leverage so high
 
 71
-00:07:24,000 --> 00:07:30,000
-To configure these costs perfectly in the ODM tool, we have a five-step checklist.
+00:06:39,280 --> 00:06:41,440
+that the liquidation price
 
 72
-00:07:30,000 --> 00:07:36,000
-First, you must enable costs, then enter the fees, slippage, and funding rates.
+00:06:41,440 --> 00:06:45,040
+ends up getting way too close to your entry price.
 
 73
-00:07:36,000 --> 00:07:41,000
-But the golden rule here is the fifth step: the double-cost stress test.
+00:06:45,620 --> 00:06:47,240
+In this deadly situation,
 
 74
-00:07:41,000 --> 00:07:48,000
-You see, a strategy that can survive under double the costs,
+00:06:47,240 --> 00:06:49,680
+the exchange forcibly closes your position before
 
 75
-00:07:48,000 --> 00:07:53,000
-is the one that has a real margin of safety in market execution.
+00:06:49,680 --> 00:06:52,380
+it even reaches your planned stop loss.
 
 76
-00:07:53,000 --> 00:07:57,000
-Using the ODM tool helps us avoid deadly mistakes.
+00:06:52,380 --> 00:06:53,780
+It forces a close.
 
 77
-00:07:57,000 --> 00:08:02,000
-Mistakes like ignoring slippage, forgetting funding on multi-day positions,
+00:06:54,280 --> 00:06:56,120
+That's where disaster strikes.
 
 78
-00:08:02,000 --> 00:08:05,000
-or incorrect position sizing based on leverage.
+00:06:56,540 --> 00:06:59,060
+The good news is that the comprehensive risk formula
 
 79
-00:08:05,000 --> 00:08:11,000
-But do you know what one of the biggest behavioral traps is? It's when a trader, after a few consecutive wins,
+00:06:59,060 --> 00:07:01,720
+behaves consistently across all markets.
 
 80
-00:08:11,000 --> 00:08:16,000
-feels a false sense of security and increases their risk.
+00:07:02,280 --> 00:07:04,960
+It doesn't matter if you're calculating volume in coins for Bitcoin,
 
 81
-00:08:16,000 --> 00:08:20,000
-Instead of acting logically and trusting their fixed fractional model.
+00:07:04,960 --> 00:07:07,760
+in lots for Forex, or in ounces for gold and silver.
 
 82
-00:08:20,000 --> 00:08:23,000
-Finally, the sixth section: findings from data-driven research.
+00:07:08,520 --> 00:07:10,740
+The logic is identical everywhere:
 
 83
-00:08:23,000 --> 00:08:28,000
-It's time to face the facts and empirical results without any exaggeration.
+00:07:10,740 --> 00:07:14,180
+Risk capital divided by stop loss distance
 
 84
-00:08:28,000 --> 00:08:31,000
-The data obtained here is truly sobering.
+00:07:14,780 --> 00:07:18,480
+will always bring you to that exact, predetermined risk amount.
 
 85
-00:08:31,000 --> 00:08:42,000
-When we tested a series of random, edge-less entries on a base plan across crypto, Forex, and metals, and applied real costs to them,
+00:07:19,180 --> 00:07:21,560
+Now we move to section five:
 
 86
-00:08:42,000 --> 00:08:45,000
-the results were negative everywhere and statistically significant.
+00:07:21,560 --> 00:07:23,320
+Working with the ODM tool.
 
 87
-00:08:45,000 --> 00:08:48,000
-These findings show something very bluntly.
+00:07:23,920 --> 00:07:25,800
+Let's see these precise mathematical theories
 
 88
-00:08:48,000 --> 00:08:52,000
-Costs can easily shatter paper profits.
+00:07:25,800 --> 00:07:28,240
+in the tool's live environment.
 
 89
-00:08:52,000 --> 00:08:57,000
-This data shatters the illusion of profitability without a trading edge once and for all.
+00:07:28,660 --> 00:07:31,340
+To configure these costs flawlessly
 
 90
-00:08:57,000 --> 00:09:00,000
-Well, we have reached the end of chapter three.
+00:07:31,340 --> 00:07:33,280
+within the ODM tool,
 
 91
-00:09:00,000 --> 00:09:06,000
-Make sure to solve the numerical exercises at the end of the chapter for the ODM book,
+00:07:33,280 --> 00:07:35,540
+We have a 5-step checklist.
 
 92
-00:09:06,000 --> 00:09:09,000
-so the concept of R fully sinks in.
+00:07:35,940 --> 00:07:37,940
+First, you must clarify your costs,
 
 93
-00:09:09,000 --> 00:09:16,000
-But before we say goodbye, ask yourself: does your current trading system
+00:07:37,940 --> 00:07:41,420
+then factor in fees, slippage, and funding.
 
 94
-00:09:16,000 --> 00:09:21,000
-even have the ability to survive under the weight of these hidden costs?
+00:07:42,060 --> 00:07:44,080
+But the golden key to all this
 
 95
-00:09:21,000 --> 00:09:26,000
-Check out the ODM tool for free on the entekhab live market.
+00:07:44,080 --> 00:07:45,740
+is step five:
 
 96
-00:09:26,000 --> 00:09:30,000
-entekhab.net/market
+00:07:45,740 --> 00:07:48,220
+a stress test with double the costs.
 
 97
-00:09:30,000 --> 00:09:32,000
-I'll see you in part four.
+00:07:48,860 --> 00:07:50,020
+Look,
+
+98
+00:07:50,020 --> 00:07:52,960
+a strategy that can survive under double the expenses
+
+99
+00:07:52,960 --> 00:07:54,880
+and still stay profitable,
+
+100
+00:07:54,880 --> 00:07:57,920
+is the one with a real margin of safety in market execution.
+
+101
+00:07:58,440 --> 00:08:00,900
+Using the ODM tool helps us
+
+102
+00:08:00,900 --> 00:08:03,420
+avoid fatal mistakes,
+
+103
+00:08:03,740 --> 00:08:05,420
+errors like
+
+104
+00:08:05,420 --> 00:08:07,060
+ignoring slippage,
+
+105
+00:08:07,060 --> 00:08:09,700
+forgetting funding fees on multi-day positions,
+
+106
+00:08:09,700 --> 00:08:12,680
+or improper position sizing based on leverage.
+
+107
+00:08:13,180 --> 00:08:15,820
+Do you know what one of the biggest behavioral traps is?
+
+108
+00:08:16,200 --> 00:08:18,020
+It's when a trader, after a few consecutive wins,
+
+109
+00:08:18,020 --> 00:08:21,080
+gets a false sense of security and increases their risk
+
+110
+00:08:21,560 --> 00:08:23,260
+instead of acting rationally
+
+111
+00:08:23,260 --> 00:08:25,700
+and trusting their fixed-fraction model.
+
+112
+00:08:26,200 --> 00:08:28,060
+Finally, section six:
+
+113
+00:08:28,060 --> 00:08:30,360
+Data-driven research findings.
+
+114
+00:08:30,900 --> 00:08:33,780
+It's time to face the unvarnished facts
+
+115
+00:08:33,780 --> 00:08:35,960
+and empirical results.
+
+116
+00:08:36,480 --> 00:08:39,159
+The data gathered here is a real eye-opener.
+
+117
+00:08:39,500 --> 00:08:41,960
+When we tested random, edge-less entries
+
+118
+00:08:41,960 --> 00:08:44,400
+on the baseline plan across all three markets—
+
+119
+00:08:44,400 --> 00:08:47,240
+crypto, Forex, and metals—
+
+120
+00:08:47,240 --> 00:08:49,740
+and applied real-world costs to them,
+
+121
+00:08:49,740 --> 00:08:53,440
+The results were universally negative and statistically significant.
+
+122
+00:08:54,120 --> 00:08:56,880
+These findings show one thing very clearly:
+
+123
+00:08:57,220 --> 00:08:58,740
+Costs can easily
+
+124
+00:08:58,740 --> 00:09:01,220
+wipe out paper profits.
+
+125
+00:09:01,600 --> 00:09:04,600
+This data permanently shatters the illusion of profitability
+
+126
+00:09:04,600 --> 00:09:06,940
+without having a trading edge.
+
+127
+00:09:07,460 --> 00:09:09,440
+Well, we've reached the end of chapter three.
+
+128
+00:09:09,880 --> 00:09:12,060
+Be sure to do the numerical exercises
+
+129
+00:09:12,060 --> 00:09:14,260
+at the end of the book chapter
+
+130
+00:09:14,260 --> 00:09:17,700
+so you fully grasp the concept of R.
+
+131
+00:09:18,260 --> 00:09:20,160
+But before we say goodbye,
+
+132
+00:09:20,540 --> 00:09:21,760
+ask yourself:
+
+133
+00:09:22,140 --> 00:09:24,080
+Does your current trading system
+
+134
+00:09:24,080 --> 00:09:26,200
+even have the ability to survive under the weight
+
+135
+00:09:26,200 --> 00:09:28,560
+of these silent costs?
+
+136
+00:09:29,040 --> 00:09:31,280
+Check out the ODM tool for free
+
+137
+00:09:31,280 --> 00:09:33,440
+in the live market on Entekhab:
+
+138
+00:09:33,940 --> 00:09:37,060
+entekhab.net/market
+
+139
+00:09:37,660 --> 00:09:39,520
+See you in part four.
