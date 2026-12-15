@@ -83,11 +83,11 @@ If the stop loss is half a percent.
 The cost reaches 0.28R and for a one R target, you need a 64 percent win rate just to break even.
 
 22
-00:01:29,210 --> 00:01:32,290
+00:01:29,210 --> 00:01:32,289
 When the stop loss is two percent,
 
 23
-00:01:32,290 --> 00:01:34,390
+00:01:32,289 --> 00:01:34,390
 the cost becomes 0.07R.
 
 24
@@ -147,11 +147,11 @@ the final equity change.
 Remember, recovering from loss has no chance! A division of 25
 
 38
-00:03:18,810 --> 00:03:25,580
+00:03:18,810 --> 00:03:25,579
 over 225 posts with 33.3% profit and halving
 
 39
-00:03:25,580 --> 00:03:29,680
+00:03:25,579 --> 00:03:29,680
 of required capital needs 100% profit.
 
 40
@@ -163,453 +163,961 @@ In a 1-to-5 ratio for a 20 Donchian breakout on 4-hour
 crypto with a risk of 100 in simple permutation, the distribution of
 
 42
+00:03:42,300 --> 00:03:44,966
+The results of running 2,500 p50 simulations
+
+43
+00:03:44,966 --> 00:03:48,340
+in 4-hour crypto against the real line
+
+44
+00:03:48,340 --> 00:03:50,133
+are drawn in orange.
+
+45
+00:03:50,133 --> 00:03:52,066
+With 5,284
+
+46
+00:03:52,066 --> 00:03:54,333
+trades and a 1% risk,
+
+47
+00:03:54,333 --> 00:03:57,266
+the median final capital is 0.52 times the initial amount,
+
+48
+00:03:57,266 --> 00:04:01,600
+and 47.6% of the paths end in a loss.
+
+49
+00:04:01,600 --> 00:04:03,666
+The median maximum drawdown
+
+50
+00:04:03,666 --> 00:04:06,300
+is 58.6%, and the 95th percentile
+
+51
+00:04:06,300 --> 00:04:09,466
+is 81.7%, whereas the real path
+
+52
+00:04:09,466 --> 00:04:12,100
+dropped by 75.8%.
+
+53
+00:04:12,100 --> 00:04:14,433
+In Forex, 87.4% of the paths
+
+54
+00:04:14,433 --> 00:04:17,600
+remained below the initial capital.
+
+55
+00:04:17,600 --> 00:04:20,600
+In gold and silver, it was 92.262-fold,
+
+56
+00:04:20,600 --> 00:04:22,733
+but the edge expectation is an illusion because the average edge expectation
+
+57
+00:04:22,733 --> 00:04:26,366
+is negative across all three timeframes.
+
+58
+00:04:26,366 --> 00:04:28,966
+This means no valid action occurred.
+
+59
+00:04:28,966 --> 00:04:31,366
+Without an edge, even with a high win rate of 61%,
+
+60
+00:04:31,366 --> 00:04:35,466
+a 60 to 80% drawdown is normal.
+
+61
+00:04:35,466 --> 00:04:37,600
+If the drawdown in a live account
+
+62
+00:04:37,600 --> 00:04:40,400
+exceeds the 90th percentile multiple times,
+
+63
+00:04:40,400 --> 00:04:42,800
+the plan must be reviewed.
+
+64
+00:04:43,433 --> 00:04:44,400
+When a plan's parameters
+
+65
+00:04:44,400 --> 00:04:46,900
+are tweaked so much just to make the backtest look good,
+
+66
+00:04:46,900 --> 00:04:49,466
+it suffers from overfitting.
+
+67
+00:04:49,466 --> 00:04:52,400
+Out-of-sample testing splits the data chronologically;
+
+68
+00:04:52,400 --> 00:04:54,633
+the settings are trained on the blue portion,
+
+69
+00:04:54,633 --> 00:04:58,533
+selected, and then tested on the unseen orange portion.
+
+70
+00:04:58,533 --> 00:05:02,266
+To prevent relying on a single final period,
+
+71
+00:05:02,266 --> 00:05:04,733
+ODM uses this walk-forward test:
+
+72
+00:05:04,733 --> 00:05:07,766
+24 months of training and 6 months of testing
+
+73
+00:05:07,766 --> 00:05:12,333
+in 9 consecutive windows, with protection against future data leakage.
+
+74
+00:05:12,333 --> 00:05:15,666
+Figure 5.3 shows the results of edge 12.
+
+75
+00:05:15,666 --> 00:05:18,500
+In 20,600 out-of-sample crypto trades,
+
+76
+00:05:18,500 --> 00:05:23,033
+the average of the best in-sample settings was positive 0.14 R,
+
+77
+00:05:23,033 --> 00:05:25,266
+but out-of-sample it dropped to negative 0.008 R,
+
+78
+00:05:25,266 --> 00:05:28,666
+and the selections were unstable from one window to another.
+
+79
+00:05:28,666 --> 00:05:34,800
+Forex and metals were not consistent either.
+
+80
+00:05:34,800 --> 00:05:38,300
+In practice, the out-of-sample test is a one-time use card;
+
+81
+00:05:38,300 --> 00:05:41,266
+if it fails, going back and fixing it is not allowed.
+
+82
+00:05:43,366 --> 00:05:45,500
+In ODM forward testing,
+
+83
+00:05:45,500 --> 00:05:48,500
+4 ATR coefficients, -----------------------------------> 240
+
+84
+00:05:48,500 --> 00:05:52,433
+2 first targets, 5 different stop losses, and 6 filters create 240 combinations.
+
+85
+00:05:52,433 --> 00:05:54,266
+If none of them have an edge,
+
+86
+00:05:54,266 --> 00:05:57,700
+the maximum of 240 edgeless tests averages 0.154 R
+
+87
+00:05:57,700 --> 00:06:01,333
+with a P-value of 0.005.
+
+88
+00:06:01,333 --> 00:06:04,533
+It's misleading, but it's just a coincidence.
+
+89
+00:06:04,533 --> 00:06:07,600
+Even in 16 independent ineffective tests,
+
+90
+00:06:07,600 --> 00:06:11,400
+the probability of seeing at least one false result is 56%.
+
+91
 00:06:15,487 --> 00:06:21,107
 The final trade result is just the end of the story.
 
-43
+92
 00:06:21,677 --> 00:06:26,957
 MAE and MFE price movement ratio is required to see the path inside the trade.
 
-44
+93
 00:06:27,527 --> 00:06:33,187
 MAE is the maximum adverse excursion before stop loss and MFE is the maximum favorable excursion.
 
-45
+94
 00:06:33,577 --> 00:06:35,047
 Both of them are measured in R.
 
-46
+95
 00:06:35,777 --> 00:06:46,057
 Figure of percentage scatter plot of the actual breakout of Donchian 20 on 4-hour Bitcoin with 467 trades, 178 winners, 1,768 orange zone periods has
 
-47
+96
 00:06:46,877 --> 00:06:52,397
 In this hour you see whether the winners faced heavy pressure
 
-48
+97
 00:06:52,897 --> 00:06:56,717
 or retreated after seeing partial profits first.
 
-49
+98
 00:06:57,377 --> 00:07:02,307
 Also, the Wilder's RSI measures exit quality and the R RSI indicates room above and below.
 
-50
+99
 00:07:07,687 --> 00:07:09,287
 And an analysis
 
-51
+100
 00:07:30,041 --> 00:07:33,841
 Figure 5.9 shows two important crypto research charts.
 
-52
+101
 00:07:34,431 --> 00:07:37,731
 Left side is the pumpkin distribution of the MFE of winning trades.
 
-53
+102
 00:07:37,941 --> 00:07:45,751
 Half of the winners moved at least 0.64 R against the direction before winning.
 
-54
+103
 00:07:46,151 --> 00:07:49,861
 20% or 0.88 R and 10% 0.92 R.
 
-55
+104
 00:07:50,281 --> 00:07:54,311
 Therefore, any stop loss closer than 0.6 R
 
-56
+105
 00:07:54,671 --> 00:07:57,011
 will trap half of the winners before they win.
 
-57
+106
 00:07:57,301 --> 00:08:01,011
 Right side shows the MFE distribution during the drawdown period.
 
-58
+107
 00:08:01,421 --> 00:08:08,081
 Based on this same idea, Griumani tested 50 stop losses based on data from 993 winners.
 
-59
+108
 00:08:08,751 --> 00:08:13,591
 In a sample run of 105,533 crypto trades.
 
-60
+109
 00:08:13,891 --> 00:08:17,661
 0.041 R was better than a 1.5 ATR stop loss.
 
-61
+110
 00:08:18,241 --> 00:08:23,491
 In Forex it is 0.047 and in metals 0.066 R.
 
-62
+111
 00:08:24,091 --> 00:08:29,301
 But does the radar show a proportional divergence due to lower volume further from the stop loss?
 
-63
-00:08:29,841 --> 00:08:33,791
+112
+00:08:29,841 --> 00:08:33,790
 Its average in crypto futures is still within the expected range.
 
-64
+113
 00:08:47,240 --> 00:08:50,840
 That means the second scenario is when the price enters and leaves the room.
 
-65
+114
 00:08:52,540 --> 00:08:55,540
 In our analysis, what risk and leverage do you use for your trades?
 
-66
+115
 00:08:56,040 --> 00:09:00,840
 Because open trades and the dual fate of your trades
 
-67
+116
+00:09:00,850 --> 00:09:05,190
+When you split data into small grid cells,
+
+117
+00:09:05,190 --> 00:09:08,800
+you fall into the multiple testing trap.
+
+118
+00:09:08,800 --> 00:09:11,490
+For example, thirty thousand edgeless trades,
+
+119
+00:09:11,490 --> 00:09:15,220
+when split across 168 hour and day cells,
+
+120
+00:09:15,220 --> 00:09:20,190
+the best cell averages 0.76 R instead of 0.2,
+
+121
+00:09:20,190 --> 00:09:24,830
+and about 8.4 cells appear statistically significant purely by chance.
+
+122
+00:09:24,830 --> 00:09:28,170
+Figure 5.5 proves the same reality in 1-hour crypto:
+
+123
+00:09:28,170 --> 00:09:30,000
+only 8 cells out of 168.
+
+124
+00:09:30,000 --> 00:09:31,240
+At the session level,
+
+125
+00:09:31,240 --> 00:09:36,400
+the weekend in crypto at the US session close was better for breakouts,
+
+126
+00:09:36,400 --> 00:09:39,080
+but it didn't repeat in Forex and metals.
+
+127
+00:09:39,080 --> 00:09:41,440
+Follow the four action rules:
+
+128
+00:09:41,440 --> 00:09:44,160
+Count and write beforehand, keep the categories broad,
+
+129
+00:09:44,160 --> 00:09:48,640
+Test out-of-sample and report all categories.
+
+130
+00:09:48,640 --> 00:09:53,440
+The second meaning of time goes beyond entries and exits.
+
+131
+00:09:53,440 --> 00:09:57,560
+Here we analyze and use competing risks,
+
+132
 00:10:00,000 --> 00:10:04,000
 Hitting TP1 or getting stopped out, with one happening instead of the other in the split.
 
-68
+133
 00:10:06,000 --> 00:10:13,000
 The previous image shows 6 probabilities of TP being hit with a solid line and stop loss with a dashed line on 3 crypto timeframes.
 
-69
+134
 00:10:15,000 --> 00:10:22,000
 We see both lines are very close to each other; both gravitate near the middle and most trades end up close to 20 candles.
 
-70
+135
 00:10:23,000 --> 00:10:27,000
 This is also the final result of the assumed scenario 16, meaning the premature exit of the candle over time.
 
-71
+136
 00:10:28,000 --> 00:10:33,000
 Which in the sample drawdowns is only minus 0.002 R compared to a win rate of 0.10.
 
-72
+137
 00:10:33,000 --> 00:10:36,000
 Time-based exits are just for a premature random exit.
 
-73
+138
 00:10:37,000 --> 00:10:45,000
 In the trading room, besides the operator and duration, also record those operators who did not enter the room safely, otherwise the data will be flawed.
 
-74
+139
 00:10:47,000 --> 00:10:53,000
 The correlation ratio shows the harmony and movement of returns of two assets between minus 1 and plus 1.
 
-75
+140
 00:10:54,000 --> 00:10:57,000
 You must always measure the correlation of returns.
 
-76
+141
 00:10:57,000 --> 00:11:01,000
 Not the prices, and ODM uses a 60-candle window.
 
-77
+142
 00:11:02,000 --> 00:11:06,000
 Position direction matters; two buys on two correlated assets align.
 
-78
+143
 00:11:06,000 --> 00:11:11,000
 In the case of a short sell, the chart is inverted and the size is based on the difference.
 
-79
+144
 00:11:12,000 --> 00:11:16,000
 Table 5-7 shows the effective risk of correlated positions with a 1-to-1 risk ratio.
 
-80
+145
 00:11:17,000 --> 00:11:22,000
 At zero correlation, the cumulative drawdown is 1.73 percent with a certain drawdown of its own.
 
-81
+146
 00:11:23,000 --> 00:11:30,000
 But at 0.9 correlation, the effective risk reaches 2.90 percent and the number of drawdowns becomes 1.07.
 
-82
+147
 00:11:31,000 --> 00:11:34,000
 Meaning one position in practice has a one-hundred-percent drawdown.
 
-83
+148
 00:11:35,000 --> 00:11:46,000
 In ODM, presenting position checks via the correlation box helps balance overall risk, ignoring margin changes from single position losses.
 
-84
+149
 00:11:47,000 --> 00:11:52,000
 The biggest mistake traders make is assuming correlation remains constant.
 
-85
+150
 00:11:53,000 --> 00:11:59,000
 During crises and crashes, correlation shoots up precisely when you need diversification the most.
 
-86
+151
 00:12:00,000 --> 00:12:04,000
 Figure 5-7 shows the daily return correlation matrix of top cryptos.
 
-87
+152
 00:12:05,000 --> 00:12:18,000
 In 2370 normal days, the average correlation of two tokens is 0.5112, but in 125 crash days it jumps to 0.647.
 
-88
+153
 00:12:19,000 --> 00:12:30,000
 In Forex and metals, gold and silver are at 0.735, EUR/USD and GBP/USD at 0.610, and USD with EUR/USD is minus 0.
 
-89
+154
 00:12:30,000 --> 00:12:33,000
 Now we move on to the expected results of the ODM research in the form of some visual mental models on top cryptos from 2020 to October 2026.
 
-90
+155
 00:12:33,000 --> 00:12:37,000
 In terms of actual buying, fees, and funding.
 
-91
+156
 00:12:37,000 --> 00:12:42,000
 Two main losses when water was given to the chart where the sibling plan on entry was automatic in 89999 trades.
 
-92
+157
 00:12:42,000 --> 00:12:46,000
 The average price of 1 over 743 R is 10.
 
-93
+158
 00:12:46,000 --> 00:12:52,000
 And on breaking two MB at 62426 in trades, the price is 0.046 R.
 
-94
+159
 00:12:52,000 --> 00:12:58,000
 Figure 58 shows the capital line of the asset using a logarithmic scale.
 
-95
+160
 00:12:58,000 --> 00:13:04,000
 In one candle, both entries continue with a risk of less than one in 100 thousand of the capital.
 
-96
+161
 00:13:04,000 --> 00:13:09,000
 Because in the multi-timeframe, a large part of the profit is missed.
 
-97
+162
 00:13:09,000 --> 00:13:14,000
 In the 4-hour timeframe, the automatic ended with 0.071x and the breakout with 1.081x.
 
-98
+163
+00:13:16,880 --> 00:13:23,950
+Figure 5.8: Donchian 20 breakout across 62,426 trades,
+
+164
+00:13:23,950 --> 00:13:24,810
+unadjusted 0.46 R.
+
+165
+00:13:24,880 --> 00:13:28,330
+Figure 5.8 shows the basket's equity curve on a logarithmic scale.
+
+166
+00:13:28,920 --> 00:13:33,560
+On H1, both trend-following entries dropped
+
+167
+00:13:33,560 --> 00:13:35,770
+to less than 1 in 100,000 equity.
+
+168
+00:13:35,770 --> 00:13:38,520
+Because on lower timeframes,
+
+169
+00:13:38,520 --> 00:13:40,240
+costs eat up a large portion.
+
+170
+00:13:40,830 --> 00:13:44,710
+On H4, random hit 0.071
+
+171
 00:13:45,000 --> 00:13:47,600
 In outputting the 12 features, none of the models were meaningful.
 
-99
+172
 00:13:51,600 --> 00:13:54,700
 The performance of 16 hypotheses and symmetry testing
 
-100
+173
 00:13:55,300 --> 00:13:57,700
 Only four of them passed the models.
 
-101
+174
 00:13:57,700 --> 00:14:01,400
 Pair testing (like H8) is more than 10 times more accurate in filters
 
-102
+175
 00:14:03,500 --> 00:14:06,100
 Symmetry (TOST): separating "zero in practice" from "undecided"
 
-103
+176
+00:14:07,000 --> 00:14:10,000
+and only H15 showed minor relative improvement.
+
+177
+00:14:10,000 --> 00:14:12,000
+None of the five filters
+
+178
+00:14:12,000 --> 00:14:15,000
+or four exits passed the test.
+
+179
+00:14:15,000 --> 00:14:17,000
+Green Light and speed count failed to pass.
+
+180
+00:14:17,000 --> 00:14:21,000
+A subtle statistical point is that paired exit tests
+
+181
+00:14:21,000 --> 00:14:22,000
+like H8
+
+182
+00:14:22,000 --> 00:14:25,000
+are over 10 times more sensitive than filters
+
+183
+00:14:25,000 --> 00:14:27,000
+because they are applied to the exact same signals.
+
+184
+00:14:27,000 --> 00:14:29,000
+Therefore, always backtest exit rules
+
+185
+00:14:29,000 --> 00:14:32,000
+on the exact same historical trades.
+
+186
+00:14:32,000 --> 00:14:36,000
+More importantly, non-significance does not mean a stop.
+
+187
+00:14:36,000 --> 00:14:37,000
+Equivalence testing,
+
+188
+00:14:37,000 --> 00:14:38,000
+meaning TOST,
+
+189
+00:14:38,000 --> 00:14:41,000
+categorizes null results into three groups:
+
+190
+00:14:41,000 --> 00:14:45,000
+True null like breakeven and speed count within 0.01 R,
+
+191
+00:14:45,000 --> 00:14:47,000
+small effect,
+
+192
+00:14:47,000 --> 00:14:51,000
+and inconclusive like Trend-Matching, Volume, and Green Light filters, which require more data.
+
+193
 00:14:54,400 --> 00:14:58,300
 Why did none of the exit rules change the frequency signal?
 
-104
+194
 00:14:58,800 --> 00:15:00,000
 The answer is strong in the AR unit root theory
 
-105
+195
 00:15:00,279 --> 00:15:04,709
 Fair variance testing and target achievement
 
-106
+196
 00:15:04,709 --> 00:15:08,719
 In fair variance, no entry justification changes the agent's expectation
 
-107
+197
 00:15:08,719 --> 00:15:11,379
 Instead, only the distribution shape changes
 
-108
+198
 00:15:11,379 --> 00:15:16,669
 The probability of reaching KR+ before IR is equal to the (k + 1) ratio
 
-109
+199
 00:15:16,669 --> 00:15:18,599
 Crypto lines on the fair variance line
 
-110
+200
 00:15:18,599 --> 00:15:27,979
 For example, in multi-level games, 1R, 2R, 3R and base ODM break-even (84) or unfair expectation (0.24) equal the small price
 
-111
+201
 00:15:27,979 --> 00:15:32,189
 Figure 5 shows this on real crypto data
 
-112
+202
 00:15:32,189 --> 00:15:40,389
 The blue line goes above the automatic and the orange line breaks the two, with investors close and roots on the line with the game's bounding box playing
 
-113
+203
 00:15:40,389 --> 00:15:45,749
 And the small part of the automatic is from historical time tops
 
-114
+204
 00:15:45,749 --> 00:15:52,549
 The basic rule is that a 1 to 3 ratio alone is not better than 1 to 1; if there is a chance, it must be an entry
 
-115
+205
 00:15:53,535 --> 00:16:01,855
 Comparing ODM and OCO backtests on the same signal and stop loss, ODM is not better than OCO in profit return
 
-116
+206
 00:16:01,855 --> 00:16:05,735
 Figure 5.11 shows the analysis in Forex
 
-117
+207
 00:16:05,735 --> 00:16:12,165
 The Gaussian confidence interval of 1 to R and factor 5 and the ODM shoulder tightly overlap and neither is positive
 
-118
+208
 00:16:12,165 --> 00:16:14,745
 For example, in automatic, basic ODM is negative
 
-119
+209
 00:16:15,000 --> 00:16:20,000
 The second version of the torch, height,
 
-120
+210
 00:16:20,000 --> 00:16:26,000
 With the pre-configured coordination of 1.7 in November 2026,
 
-121
+211
 00:16:26,000 --> 00:16:29,000
 It expanded the tests.
 
-122
+212
 00:16:29,000 --> 00:16:33,000
 In the first test,
 
-123
+213
 00:16:33,000 --> 00:16:37,000
 it repeated the full autonomous testing of the same moon quadrants H1,
 
-124
+214
 00:16:37,000 --> 00:16:42,000
 H2, H13, and H15,
 
-125
+215
 00:16:42,000 --> 00:16:45,000
 and illuminated the four fallen assets as well.
 
-126
+216
 00:16:45,000 --> 00:16:46,000
 RTT,
 
-127
+217
 00:16:46,000 --> 00:16:50,000
 STRM waves showed similar patterns.
 
-128
+218
 00:16:50,000 --> 00:16:54,000
 Figure 5 reveals the risk of remaining biased
 
-129
+219
 00:16:54,000 --> 00:16:55,000
 clearly.
 
-130
+220
 00:16:55,000 --> 00:17:02,000
 All initial data had annual returns ranging from 3.3 to 73.5 percent,
 
-131
+221
 00:17:02,000 --> 00:17:07,000
 but with RTT the annual reached 92.9 pts.
 
-132
+222
+00:17:08,917 --> 00:17:11,781
+represents the same four non-performers of H1,
+
+223
+00:17:11,781 --> 00:17:16,035
+repeating H2, H13, and H15,
+
+224
+00:17:16,035 --> 00:17:18,310
+and highlighting the four doomed coins: LUNA,
+
+225
+00:17:18,310 --> 00:17:22,871
+FTT, SRM, and WAVES.
+
+226
+00:17:22,871 --> 00:17:26,223
+Figure 5.15 reveals
+
+227
+00:17:26,223 --> 00:17:28,271
+the risk of survivor bias.
+
+228
+00:17:28,271 --> 00:17:31,042
+All top coins had annual growth
+
+229
+00:17:31,042 --> 00:17:34,492
+up from 3.73 to 3.5%,
+
+230
+00:17:34,492 --> 00:17:36,241
+increased,
+
+231
+00:17:36,241 --> 00:17:39,207
+but FTT lost 92.6% annually
+
+232
+00:17:39,207 --> 00:17:43,418
+and LUNA lost 98.3%.
+
+233
+00:17:43,418 --> 00:17:47,625
+Plan B's B0 target on buys turned positive
+
+234
+00:17:47,625 --> 00:17:49,967
+only in the golden group,
+
+235
+00:17:49,967 --> 00:17:53,491
+while Plan C's ODM metric suffered no damage.
+
+236
+00:17:53,491 --> 00:17:58,694
+In E2, the classic EMA, RSI, and Bollinger rules were tested.
+
+237
+00:17:58,694 --> 00:18:01,791
+None were positive after costs,
+
+238
+00:18:01,791 --> 00:18:04,721
+and RSI and Bollinger in crypto
+
+239
+00:18:04,721 --> 00:18:07,641
+performed even worse than random entries.
+
+240
+00:18:07,641 --> 00:18:10,875
+The plan tolerates worse entries.
+
+241
+00:18:10,875 --> 00:18:15,424
+To isolate the effect of R on costs,
+
+242
+00:18:15,424 --> 00:18:18,397
+the E3 test calculated net costs from 0
+
+243
+00:18:18,397 --> 00:18:20,916
+up to 3.
+
+244
+00:18:20,916 --> 00:18:23,730
+In Figure 5.16, we see that at 0 cost,
+
+245
+00:18:23,730 --> 00:18:26,634
+random entries across all six groups
+
+246
+00:18:26,634 --> 00:18:28,532
+are close to 0.
+
+247
+00:18:28,532 --> 00:18:31,455
+Thus, the H1 loss is almost entirely due to costs.
+
+248
+00:18:31,455 --> 00:18:34,757
+In breakout entries, at best,
+
+249
+00:18:34,757 --> 00:18:37,720
+gross H is around 2% of R,
+
+250
+00:18:37,720 --> 00:18:40,732
+meaning they recover less than half of the costs.
+
+251
+00:18:40,732 --> 00:18:43,158
+And unfeasibility is high.
+
+252
 00:18:45,000 --> 00:18:46,000
 However, despite
 
-133
+253
 00:18:46,000 --> 00:18:47,000
 that system
 
-134
+254
 00:18:47,000 --> 00:18:50,000
 showing performance in 24 hours and 26 out of 30 boxes,
 
-135
+255
 00:18:50,000 --> 00:18:54,000
 the EMA crossover in the initial data shifted from a positive 0.035
 
-136
+256
 00:18:54,000 --> 00:19:01,000
 to 0.048 in the second half, so always split both halves of your journal.
 
-137
+257
 00:19:05,000 --> 00:19:09,000
 Figure 5 also shows chart 6 for the groups combined.
 
-138
+258
 00:19:09,000 --> 00:19:17,000
 H1 in both groups, H2, H15 in 5, and H17 in 14 passed and
 
-139
+259
 00:19:17,000 --> 00:19:22,000
 none contradicted the 24 dreams.
 
-140
+260
 00:19:22,000 --> 00:19:24,000
 Market results
 
-141
+261
 00:19:24,000 --> 00:19:25,000
 like green zones
 
-142
+262
+00:19:28,320 --> 00:19:30,080
+In test E-18,
+
+263
+00:19:30,640 --> 00:19:34,960
+every data point supported both half-times and 26 out of 30 targets,
+
+264
+00:19:35,280 --> 00:19:42,280
+but the EMA crossover was +0.035 in the first half of the data and became +0.048 in the second half.
+
+265
+00:19:42,960 --> 00:19:45,760
+So always check both halves of your journal.
+
+266
+00:19:46,200 --> 00:19:49,640
+Figure 5.17 shows the performance of all 6 groups together.
+
+267
+00:19:49,960 --> 00:19:58,080
+None of the 6 groups passed H2, H15 of 5, or H13 of 14, and
+
+268
+00:19:58,080 --> 00:19:59,120
+none of the 24 estimates were reversed.
+
+269
 00:20:00,000 --> 00:20:03,000
 if we notice the problems returning
 
-143
+270
 00:20:04,000 --> 00:20:09,000
 Summary of part five and the practical approach
 
-144
+271
 00:20:10,000 --> 00:20:15,000
 Every practice is just one example and should be read with a confidence interval
 
-145
+272
 00:20:15,000 --> 00:20:18,000
 instead of relying on the mean
 
-146
+273
 00:20:18,000 --> 00:20:25,000
 Precisely measure position sizing from the Monte Carlo distribution, selector, simultaneous position correlation, and drawdown
 
-147
+274
 00:20:25,000 --> 00:20:32,000
 To prevent overfitting and self-delusion, pre-register your journal before any major test
 
-148
+275
 00:20:32,000 --> 00:20:38,000
 Use out-of-sample data only once, implement Holm correction, and keep the negative and zero results too
 
-149
+276
 00:20:39,000 --> 00:20:44,000
 MAE MFU time effect only has value when it remains out-of-sample
 
-150
+277
 00:20:45,000 --> 00:20:48,000
 Minimizing slippage is the most effective step
 
-151
+278
 00:20:48,000 --> 00:20:51,000
 The main message of this schedule is direction.
 
-152
+279
 00:20:51,000 --> 00:20:58,000
 ODM is a tool for planning, measurement, and honesty, not a creator of edges; it helps you measure your real edge accurately as you enter the market.
 
-153
+280
 00:20:59,000 --> 00:21:05,000
 ODM is now available in the live market on the entekhab.net website.
 
-154
+281
 00:21:05,000 --> 00:21:12,000
 Under the symbol entekhab.net/market, Engineer Omid Dabbaghchi Mokri.

@@ -399,321 +399,545 @@ Even if all of them were counted optimistically, the average R was only zero poi
 Zero point zero twenty-seven in Forex, and zero point zero
 
 101
+00:09:40,940 --> 00:09:45,840
+The final uncertainty rate of ODM for all phases was 0.54% in crypto,
+
+102
+00:09:45,840 --> 00:09:49,660
+0.91% in forex, and 1% in metals.
+
+103
+00:09:49,920 --> 00:09:53,180
+Even if all of them were calculated optimistically,
+
+104
+00:09:53,180 --> 00:09:57,280
+the average R would improve by only 0.016 in crypto,
+
+105
+00:09:57,280 --> 00:10:01,760
+0.027 in forex, and 0.030 in metals, which would not overcome their negative sign.
+
+106
+00:10:04,280 --> 00:10:08,260
+Features: The candles themselves are correct, but market data is never retrieved completely clean.
+
+107
+00:10:11,580 --> 00:10:15,140
+Connection drops, file re-creations, and
+
+108
+00:10:15,140 --> 00:10:18,320
+boundary differences silently creep into the results,
+
+109
+00:10:18,320 --> 00:10:22,140
+just as Dacorne et al. (2017) discussed.
+
+110
+00:10:22,560 --> 00:10:24,100
+The general rule is clear:
+
+111
+00:10:24,100 --> 00:10:29,560
+Check the data before use, filter out anything that deviates, and report it.
+
+112
+00:10:29,560 --> 00:10:34,340
+First issue: Duplicate candles, meaning two rows with the same open time.
+
+113
+00:10:34,340 --> 00:10:40,480
+If not removed, indicators like EMA and ATR14 will miscalculate time intervals.
+
+114
+00:10:40,480 --> 00:10:43,040
+Second issue: Corrupted candles,
+
+115
+00:10:43,040 --> 00:10:46,040
+when the high price is lower than the open or close,
+
+116
+00:10:46,040 --> 00:10:48,740
+the low price is higher than them,
+
+117
+00:10:48,740 --> 00:10:50,940
+there is a zero or negative price,
+
+118
+00:10:50,940 --> 00:10:53,600
+or both range and volume are zero.
+
+119
+00:10:53,600 --> 00:10:57,800
+In forex and metals, due to the lack of volume across all data,
+
+120
+00:10:57,800 --> 00:10:59,880
+only zero range is checked.
+
+121
+00:10:59,880 --> 00:11:01,100
+Be careful:
+
+122
+00:11:01,100 --> 00:11:04,120
+Never consider long wicks and dojis as corrupt and delete them,
+
+123
+00:11:04,120 --> 00:11:08,600
+because those are precisely the real tests of a stop loss.
+
+124
+00:11:09,640 --> 00:11:11,820
+We must completely distinguish between two concepts:
+
+125
+00:11:11,820 --> 00:11:17,200
+Price gaps, which are a real part of the market, and data gaps,
+
+126
+00:11:17,200 --> 00:11:20,780
+meaning candles that should be in the file but are missing.
+
+127
+00:11:20,780 --> 00:11:25,520
+For example, a 30-day crypto month should have 720 one-hour candles.
+
+128
+00:11:25,520 --> 00:11:32,680
+Filling missing candles with flat candles or interpolation is wrong because it creates imaginary prices and trades.
+
+129
+00:11:32,680 --> 00:11:34,740
+The study does not fill the gaps;
+
+130
+00:11:34,740 --> 00:11:37,160
+instead, it counts them.
+
+131
+00:11:37,160 --> 00:11:40,860
+In the crypto data, there were no duplicate rows,
+
+132
+00:11:40,860 --> 00:11:45,900
+there was only 1 corrupted candle and 1 missing candle per hourly sequence,
+
+133
+00:11:45,900 --> 00:11:47,000
+except for LTC,
+
+134
+00:11:47,000 --> 00:11:54,760
+SOL, and XRP, which had a 72-candle 3-day gap, reaching up to 121 missing candles, roughly 0.32%.
+
+135
+00:11:54,760 --> 00:11:58,360
+In 1-hour Forex, it was about 1.4%, and
+
+136
+00:11:58,360 --> 00:12:03,300
+in gold and silver, it was around 5.8%.
+
+137
+00:12:03,300 --> 00:12:06,060
+In 4-hour and daily charts, it was below 0.6%.
+
+138
+00:12:06,060 --> 00:12:08,800
+Weekend breaks were not counted as missing.
+
+139
+00:12:08,800 --> 00:12:15,600
+Exchange slippage and extreme events are measured without smoothing using ODM stress testing.
+
+140
+00:12:16,320 --> 00:12:21,860
+Timestamping is one of the most hidden sources of error in backtesting, with 4 main ambiguities:
+
+141
+00:12:21,860 --> 00:12:25,240
+First: open time versus close time.
+
+142
+00:12:25,240 --> 00:12:30,007
+Confusing these two shifts all indicators and decisions by 1 candle.
+
+143
 00:12:30,057 --> 00:12:32,547
 The daily candle in all markets is not the same,
 
-102
+144
 00:12:32,547 --> 00:12:34,767
 Because the definition of a day is different.
 
-103
+145
 00:12:35,947 --> 00:12:40,107
 Figure 43 shows daily zones in different markets on a single time axis.
 
-104
+146
 00:12:41,327 --> 00:12:42,627
 In crypto,
 
-105
+147
 00:12:42,627 --> 00:12:44,017
 For example on Binance,
 
-106
+148
 00:12:44,187 --> 00:12:48,967
 The market never closes and the daily candle conventionally starts at 00:00 UTC.
 
-107
+149
 00:12:49,347 --> 00:12:52,317
 This can turn a single movement into two days.
 
-108
+150
 00:12:52,937 --> 00:12:56,437
 In Forex, the trading day commonly starts at
 
-109
+151
+00:13:00,080 --> 00:13:01,900
+Fourth,
+
+152
+00:13:01,900 --> 00:13:06,100
+Daylight Saving Time, which repeats an hour in local time data,
+
+153
+00:13:06,100 --> 00:13:07,080
+meaning it doubles it.
+
+154
+00:13:07,080 --> 00:13:09,300
+However, UTC does not have this issue.
+
+155
+00:13:09,300 --> 00:13:12,010
+For Iranian and Iraqi traders
+
+156
+00:13:12,010 --> 00:13:14,750
+whose local time is a few hours
+
+157
+00:13:14,750 --> 00:13:17,800
+different from UTC, they must always double-check
+
+158
+00:13:17,800 --> 00:13:20,740
+to align their platform's date with the backtest data.
+
+159
+00:13:20,740 --> 00:13:24,880
+Daily candles don't mean the same thing across all markets,
+
+160
+00:13:24,880 --> 00:13:26,740
+because the definition of a day varies.
+
+161
+00:13:26,740 --> 00:13:32,180
+Figure 4 shows the daily boundaries of different markets on a single timeline.
+
+162
+00:13:32,180 --> 00:13:33,400
+In crypto,
+
+163
+00:13:33,400 --> 00:13:39,340
+for instance on Binance, the market never closes and the daily candle conventionally starts at 00:00 UTC.
+
+164
+00:13:39,340 --> 00:13:43,730
+This can split a single continuous move across two days.
+
+165
 00:13:45,000 --> 00:13:46,900
 Forex, gold, and
 
-110
+166
 00:13:46,900 --> 00:13:50,000
 Silver from Friday night
 
-111
+167
 00:13:50,000 --> 00:13:54,700
 Until Sunday night UTC is closed
 
-112
+168
 00:13:54,700 --> 00:13:58,200
 And reopen Monday with a different gap.
 
-113
+169
 00:13:58,200 --> 00:14:01,500
 If the stop loss is inside this gap,
 
-114
+170
 00:14:01,500 --> 00:14:07,600
 Your order executes at Monday's opening price and
 
-115
+171
 00:14:07,600 --> 00:14:10,500
 The loss will be more than 1R.
 
-116
+172
 00:14:10,500 --> 00:14:12,800
 Look at example 43.
 
-117
+173
 00:14:12,800 --> 00:14:19,000
 A $10,000 account, 1% risk, meaning $100.
 
-118
+174
 00:14:19,000 --> 00:14:23,600
 Buy at 100 and stop loss at 98.
 
-119
+175
 00:14:23,600 --> 00:14:26,500
 So the position size is fifty units.
 
-120
+176
 00:14:26,500 --> 00:14:35,000
 The trade remains open over the weekend and closes Monday at the price of 92.6.
 
-121
+177
 00:14:35,000 --> 00:14:39,300
 The loss of each is 4 dollars, and the total loss will be 200 dollars.
 
-122
+178
 00:14:39,300 --> 00:14:43,600
 Meaning 2R drawdown, twice the planned risk.
 
-123
+179
 00:14:43,600 --> 00:14:49,000
 So the one percent risk of a guaranteed fee
 
-124
+180
 00:15:00,000 --> 00:15:03,000
 For serious backtesting, you don't need to buy expensive data
 
-125
+181
 00:15:03,000 --> 00:15:06,000
 Provided you know how to represent free sources
 
-126
+182
 00:15:06,000 --> 00:15:13,000
 This note for crypto is the general archive of Binance data and Binance.vision
 
-127
+183
 00:15:13,000 --> 00:15:19,000
 From January 2020 to October 2026
 
-128
+184
 00:15:19,000 --> 00:15:26,000
 For permanent links, we always used USDT to check the market
 
-129
+185
 00:15:26,000 --> 00:15:32,000
 For EUR, USD, GBP, USD, JPY
 
-130
+186
 00:15:32,000 --> 00:15:38,000
 Zero to minimum one minute BD Histdata.com
 
-131
+187
 00:15:38,000 --> 00:15:47,000
 Used from 2012 to 2026 after Lucas critique validation
 
-132
+188
 00:15:47,000 --> 00:15:54,000
 Because Histdata does not have volume F3
 
-133
+189
 00:15:54,000 --> 00:16:01,000
 T5 relative volume VAP was used in the markets
 
-134
+190
 00:16:01,000 --> 00:16:09,000
 A major limitation of free data is survivorship bias, discussed by Brown et al. in 1992
 
-135
+191
 00:16:09,000 --> 00:16:14,000
 Only surviving assets are seen
 
-136
+192
 00:16:14,000 --> 00:16:24,000
 To delay this version two of the note, 32,969 rooms were tested on 4 coins, removing Luna
 
-137
+193
 00:16:24,000 --> 00:16:32,000
 FTT and SRM for vesting, giving a price of 0.032R
 
-138
+194
 00:16:32,000 --> 00:16:40,000
 Consistent with major coins, the other two coins independently repeated, giving 0.039R
 
-139
+195
 00:16:40,000 --> 00:16:47,000
 Even if cached data has minor flaws
 
-140
+196
 00:16:47,000 --> 00:16:53,000
 A hidden danger can make all backtests worthless
 
-141
+197
 00:16:53,000 --> 00:16:57,000
 Look-ahead bias
 
-142
+198
 00:16:57,000 --> 00:17:04,000
 Meaning the unintended use of information that did not exist at the time of the decision
 
-143
+199
 00:17:04,000 --> 00:17:12,000
 What makes this error more dangerous is that the larger it is, the better the equity curve looks
 
-144
+200
 00:17:12,000 --> 00:17:17,000
 There are four common ways this happens
 
-145
+201
 00:17:17,000 --> 00:17:30,000
 First, generating signals on the close of the current candle and recording entry in the same candle
 
-146
+202
 00:17:30,220 --> 00:17:36,820
 Using future information that did not exist at the decision time
 
-147
+203
 00:17:36,820 --> 00:17:41,020
 First and second methods: Close of an unclosed candle and reserve timeframe candle
 
-148
+204
 00:17:41,020 --> 00:17:44,620
 Third method: Estimating percentile and kelly from all historical data
 
-149
+205
 00:17:44,620 --> 00:17:48,520
 Fourth method: Optimization and curve fitting on the same data
 
-150
+206
 00:17:58,600 --> 00:18:01,720
 Figure 4 shows the four time-series arrangements organized in ODM.
 
-151
+207
 00:18:03,560 --> 00:18:05,360
 Now that it's completely clear.
 
-152
+208
 00:18:05,360 --> 00:18:09,460
 All filters and ATR values are read on the signal candle.
 
-153
+209
 00:18:10,060 --> 00:18:12,460
 Meaning the last candle is fully closed.
 
-154
+210
 00:18:12,760 --> 00:18:16,760
 Entry is executed at the open of the next candle
 
-155
+211
 00:18:16,760 --> 00:18:17,860
 along with price slippage.
 
-156
+212
 00:18:18,260 --> 00:18:23,860
 True, this delays entry by one candle, but in live markets, this profit happens just like that.
 
-157
+213
 00:18:24,560 --> 00:18:27,860
 To see the risk of data leakage, look at the fourth example.
 
-158
+214
 00:18:28,360 --> 00:18:32,560
 We have 230 valid signals with a true 1R risk and 1R target.
 
-159
+215
 00:18:33,160 --> 00:18:35,660
 The win rate is 50%, with a repeat of the R ceiling.
 
-160
+216
 00:18:36,360 --> 00:18:41,860
 If a strict filter is applied requiring the entry candle to close in the direction of the main trend,
 
-161
+217
 00:18:42,260 --> 00:18:43,660
 this is future data.
 
-162
+218
 00:18:44,360 --> 00:18:52,860
 130 signals pass with a 55% win rate, repeating 0.10R and 20R profit without any linear hedge.
 
-163
+219
 00:18:53,460 --> 00:18:56,960
 In live markets, this profit materializes instantly.
 
-164
+220
 00:18:58,520 --> 00:19:08,920
 All ODM filters, from the volatility volume filter to the volume tick filter and the funding congestion filter, work in this exact way and are only read on the signal candle.
 
-165
+221
 00:19:09,320 --> 00:19:16,620
 Funding is measured only against its past percentiles, and a minimum specified number of trades is required to estimate the market curve.
 
-166
+222
 00:19:17,120 --> 00:19:20,120
 When future execution is fully accounted for.
 
-167
+223
 00:19:20,120 --> 00:19:23,720
 None of the star-like filters perform poorly in any market.
 
-168
+224
 00:19:24,120 --> 00:19:29,520
 While the volume filter is not used in forex and commodities, and the congestion filter is not used outside of crypto.
 
-169
+225
 00:19:30,220 --> 00:19:39,920
 The exemplary reason for the core research design, tested on 89,990 random signals and 62,426 dummy candles across 20 cryptos.
 
-170
+226
 00:19:40,320 --> 00:19:47,520
 27,038,080 in forex and 18,219,997 in commodities.
 
-171
+227
 00:19:48,020 --> 00:19:51,020
 All of this after repeating negative and positive R.
 
-172
+228
 00:19:53,360 --> 00:19:56,260
 Finally, we wrap up all the principles of part four.
 
-173
+229
 00:19:56,960 --> 00:19:59,950
 A candle only hides four numbers and its internal range.
 
-174
+230
 00:20:00,000 --> 00:20:03,000
 Now two technological candlestick patterns from a few weeks ago are destroyed,
 
-175
+231
 00:20:03,000 --> 00:20:06,000
 successfully filled for the charts.
 
-176
+232
 00:20:06,000 --> 00:20:11,000
 All times are converted to UTC, and daily limits and weekend gaps are accounted for.
 
-177
+233
 00:20:11,000 --> 00:20:16,000
 Look-ahead bias is also avoided by separating the signal candle from the prices of the subsequent candle.
 
-178
+234
 00:20:17,000 --> 00:20:22,000
 None of these guarantee profits, but with the numbers you see, you get closer to reality.
 
-179
+235
 00:20:22,000 --> 00:20:26,000
 Now ODM is available in the live market on the entekhab.net website.
 
-180
+236
 00:20:26,000 --> 00:20:30,000
 At entekhab.net/market

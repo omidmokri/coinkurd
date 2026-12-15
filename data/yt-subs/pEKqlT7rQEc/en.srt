@@ -111,7 +111,7 @@ average return,
 and status of indicators like EMA and MACD are analyzed.
 
 29
-00:01:44,998 --> 00:01:47,568
+00:01:44,997 --> 00:01:47,568
 If in 10 similar setups the stop loss was hit eight times,
 
 30
@@ -199,885 +199,969 @@ Read the summary as a warning
 Here, do not make four common mistakes: do not treat the win rate as certainty, do not tweak cases to get your desired result, do not ignore noisy neighbors, and do not view the mirror as a fixed back test
 
 51
-00:03:45,000 --> 00:03:47,000
+00:03:45,000 --> 00:03:46,730
 See what happened when the mirror alerted you and you still entered?
 
 52
+00:03:46,780 --> 00:03:50,140
+When the future says that in a similar situation,
+
+53
+00:03:50,140 --> 00:03:52,840
+a stop loss was hit six times,
+
+54
+00:03:52,840 --> 00:03:55,320
+that means 60%.
+
+55
+00:03:55,320 --> 00:03:59,140
+Many traders take this number as a certainty.
+
+56
+00:03:59,140 --> 00:04:02,060
+Look at Table 8, which shows the effect of sample size
+
+57
+00:04:02,060 --> 00:04:05,200
+using the Wilson confidence interval.
+
+58
+00:04:05,200 --> 00:04:07,160
+For that same 60% rate,
+
+59
+00:04:07,160 --> 00:04:10,700
+when the number of neighbors is 10 and 6 of them are stop losses,
+
+60
+00:04:10,700 --> 00:04:15,440
+the 95% confidence interval is from 31% to 83%.
+
+61
+00:04:15,440 --> 00:04:16,760
+A very wide range.
+
+62
+00:04:16,760 --> 00:04:20,680
+With 50 neighbors, it becomes 46% to 72%.
+
+63
+00:04:20,680 --> 00:04:24,000
+With 100 neighbors, it becomes 50% to 69%.
+
+64
+00:04:24,080 --> 00:04:28,080
+Only with 463 coins does it reach 55% to 65% for the
+
+65
+00:04:28,080 --> 00:04:32,080
+same rate. But the data is completely different.
+
+66
+00:04:32,080 --> 00:04:35,120
+Another issue is the independence of the coins.
+
+67
+00:04:35,120 --> 00:04:38,400
+Consecutive candles in a single week might
+
+68
+00:04:38,400 --> 00:04:40,980
+only have the value of one or two independent bins.
+
+69
+00:04:40,980 --> 00:04:45,400
+That is why ODM sets a minimum time interval between coins.
+
+70
+00:04:45,400 --> 00:04:50,000
+Figure 8-1 shows the short-term R-N stability with increasing k on
+
+71
+00:04:50,000 --> 00:04:54,000
+Bitcoin and Ethereum on the 4-hour timeframe,
+
+72
+00:04:54,000 --> 00:04:58,500
+with 4,069 random trades and 1,682 breakout trades.
+
+73
 00:05:00,320 --> 00:05:04,752
 22% orange percentile and 75%, checked 595 times.
 
-53
+74
 00:05:05,522 --> 00:05:07,722
 During a random entry, 5 times.
 
-54
+75
 00:05:08,282 --> 00:05:13,382
 Wide check within the range of 0.988 to 0.933.
 
-55
+76
 00:05:14,102 --> 00:05:20,172
 But at k=200 it stabilizes, staying within the range of 0.239 to 0.173.
 
-56
+77
 00:05:21,142 --> 00:05:27,422
 With this 18 stability, its correlation with true R:R never exceeded 0.05 in any case.
 
-57
+78
 00:05:28,022 --> 00:05:29,982
 Also, two hidden aspects of stability.
 
-58
+79
 00:05:30,822 --> 00:05:31,842
 The survivorship stability aspect.
 
-59
+80
 00:05:32,222 --> 00:05:35,032
 Because remaining coins are not in their baseline state.
 
-60
+81
 00:05:35,792 --> 00:05:42,342
 Even though the study included 4 dead coins like LUNA, FTT, SRM, and others, the results shifted.
 
-61
+82
 00:05:43,432 --> 00:05:44,912
 Second, regime leverage.
 
-62
+83
 00:05:45,502 --> 00:05:48,642
 Always check the date distribution of your studies.
 
-63
+84
 00:05:50,279 --> 00:05:55,849
 The second tool, the Plan Quality Score, summarizes several features of your plan into a single number.
 
-64
-00:05:56,559 --> 00:05:57,359
+85
+00:05:56,558 --> 00:05:57,359
 Why is it important?
 
-65
+86
 00:05:58,339 --> 00:06:01,349
 Because it prevents outcome bias, as Taleb discusses.
 
-66
+87
 00:06:01,809 --> 00:06:02,309
 It keeps you from judging decisions based purely on outcomes, since a good plan can sometimes lose money by luck, and a bad plan can make a profit.
 
-67
+88
 00:06:01,809 --> 00:06:07,489
 It keeps you from judging decisions based purely on outcomes, since a good plan can sometimes lose money by luck, and a bad plan can make a profit.
 
-68
+89
 00:06:08,649 --> 00:06:09,149
 The idea relies on aviation safety checklists and Munger's research on complex multi-variable systems.
 
-69
+90
 00:06:08,649 --> 00:06:15,319
 The idea relies on aviation safety checklists and Munger's research on complex multi-variable systems.
 
-70
+91
 00:06:16,049 --> 00:06:19,809
 In ODM, it's a score that reveals hidden weak points in your system.
 
-71
+92
 00:06:20,199 --> 00:06:23,659
 Look at Table 8-2, which shows the structure of a hypothetical plan.
 
-72
+93
 00:06:24,229 --> 00:06:26,999
 30 points for risk-to-reward ratio.
 
-73
+94
 00:06:27,239 --> 00:06:29,549
 ATR-based stop loss distance: 30 points.
 
-74
+95
 00:06:29,879 --> 00:06:33,459
 Target alignment: 20 points, and entry points: 20 points.
 
-75
+96
 00:06:33,999 --> 00:06:37,699
 For risk-to-reward, scoring is calibrated between 0.5 and 2.
 
-76
-00:06:38,249 --> 00:06:41,559
+97
+00:06:38,249 --> 00:06:41,558
 For stop loss, a trapezoidal framework is used.
 
-77
+98
 00:06:41,999 --> 00:06:47,299
 Between 1 and 2.5 ATR is ideal, because a very tight stop loss gets hit by noise, while one that's too far shrinks position size.
 
-78
+99
 00:06:49,052 --> 00:06:54,992
 See solved example 8-2 to see how a trader applies this scoring system in practice.
 
-79
+100
 00:06:55,422 --> 00:07:00,062
 Suppose Plan P1 has an average target of 1.4 R.
 
-80
+101
 00:07:00,352 --> 00:07:04,232
 Its stop loss is 0.6 ATR, targets are correctly aligned, and
 
-81
+102
 00:07:04,512 --> 00:07:06,242
 it has one clear entry point.
 
-82
+103
 00:07:06,682 --> 00:07:10,402
 The scores become 18 for risk-to-reward,
 
-83
+104
 00:07:11,142 --> 00:07:16,562
 only 6 out of 30 for stop loss, 20 for target alignment, and 12 for entry.
 
-84
+105
 00:07:17,192 --> 00:07:19,422
 The total score is 56 out of 100.
 
-85
+106
 00:07:20,062 --> 00:07:24,642
 While most components are fine, its obvious weakness lies in the stop loss.
 
-86
+107
 00:07:25,192 --> 00:07:31,272
 If the stop loss is adjusted to 1.2 ATR and targets are kept at the same 1.4 ratio, the stop loss score jumps to 30, bringing the total to 80.
 
-87
+108
 00:07:31,902 --> 00:07:34,122
 All without changing the core money management rules.
 
-88
+109
 00:07:34,672 --> 00:07:37,742
 This is how we diagnose plans in ODM.
 
-89
+110
 00:07:38,072 --> 00:07:41,322
 Scores don't just point out flaws; first, locate the weakest link.
 
-90
+111
 00:07:41,642 --> 00:07:46,822
 Ask whether the weakness is structural or just a temporary limitation of the setup.
 
-91
+112
 00:07:47,242 --> 00:07:51,182
 Then, based purely on market behavior, we evaluate the score for the setup plan.
 
-92
+113
 00:07:53,085 --> 00:07:57,585
 Quality scoring has three major risks that traders must be aware of.
 
-93
+114
 00:07:58,475 --> 00:08:01,565
 First, how changing condition weights alters the rankings.
 
-94
+115
 00:08:02,265 --> 00:08:05,405
 In example 83, using condition system W1...
 
-95
+116
 00:08:06,075 --> 00:08:09,175
 Plan X gets 65, while Plan Y gets 73.
 
-96
+117
 00:08:09,875 --> 00:08:11,075
 Meaning Y is the winner.
 
-97
+118
 00:08:11,805 --> 00:08:14,395
 However, when we use condition system W2...
 
-98
+119
 00:08:14,755 --> 00:08:18,425
 X becomes 72, Y becomes 68, and the winner reverses.
 
-99
+120
 00:08:19,195 --> 00:08:24,625
 Therefore, sensitivity analysis, equal-weight scoring, and logging condition states in the journal are necessary.
 
-100
+121
 00:08:25,275 --> 00:08:26,705
 Second, Goodhart's Law.
 
-101
-00:08:27,395 --> 00:08:34,934
+122
+00:08:27,395 --> 00:08:34,933
 When a measure becomes a target, it ceases to be a good measure, and traders optimize for scores rather than profits.
 
-102
+123
 00:08:35,635 --> 00:08:38,775
 Third, combining non-substitutable factors.
 
-103
+124
 00:08:39,865 --> 00:08:43,595
 A logical flaw like placing Target 2 below the lowest low cannot be compensated by any other score.
 
-104
+125
 00:08:44,225 --> 00:08:47,275
 This is why ODM separates these validations from the soft score.
 
-105
+126
 00:08:47,975 --> 00:08:52,735
 Remember, a score of 80 does not mean an 80% win rate; until validated in a backtest...
 
-106
+127
 00:08:53,095 --> 00:08:55,485
 It is merely a discipline checklist.
 
-107
+128
 00:08:56,815 --> 00:08:58,545
 The Negative Twin concept: a control group for the setup.
 
-108
+129
 00:08:59,815 --> 00:09:02,405
 An original concept by Engineer Omid Dabbaghchi Mokri.
 
-109
+130
 00:09:02,925 --> 00:09:03,835
 The concept is very clear.
 
-110
+131
 00:09:04,605 --> 00:09:07,455
 Test the exact same setup in the opposite direction...
 
-111
+132
 00:09:07,805 --> 00:09:09,975
 To establish a control group.
 
-112
+133
 00:09:10,595 --> 00:09:11,785
 Why is this necessary?
 
-113
+134
 00:09:12,485 --> 00:09:16,715
 Because in an uptrending market, long trades show profits, making the trader feel satisfied...
 
-114
+135
 00:09:17,195 --> 00:09:20,105
 When in reality, it might just be the market's trend drift generating that profit.
 
-115
+136
 00:09:20,825 --> 00:09:24,095
 Just like placebos in medical science testing.
 
-116
+137
 00:09:24,445 --> 00:09:27,895
 A new drug must be compared against a placebo.
 
-117
+138
 00:09:28,535 --> 00:09:30,625
 As in Edison's trial experiments.
 
-118
+139
 00:09:31,015 --> 00:09:33,575
 True edge must be isolated from market drift.
 
-119
+140
 00:09:34,005 --> 00:09:35,295
 How do you create a negative twin?
 
-120
+141
 00:09:36,015 --> 00:09:48,665
 If the main plan is a Buy with a 2 ATR stop loss below and targets 1, 2, and 3 R above, its twin is a Sell at the same price with a 2 ATR stop loss above and the same targets below.
 
-121
+142
 00:09:49,045 --> 00:09:51,205
 Following the same rule as trailing for both sides.
 
-122
+143
 00:09:51,735 --> 00:09:53,185
 However, its balance is not perfect.
 
-123
+144
 00:09:54,275 --> 00:09:59,995
 Funding in crypto, swap in forex, and market squeezes must be taken into account in the report.
 
-124
+145
 00:10:00,000 --> 00:10:01,400
 From this, two components are formed.
 
-125
+146
 00:10:01,400 --> 00:10:06,300
 The structural component equals L plus S divided by two.
 
-126
+147
 00:10:06,300 --> 00:10:11,800
 This requires taking both directions together, factoring in costs and exit methods.
 
-127
+148
 00:10:11,800 --> 00:10:18,300
 The directional component equals L minus S divided by two, which shows the advantage of choosing the correct direction.
 
-128
+149
 00:10:18,300 --> 00:10:21,100
 There are three key takeaways here.
 
-129
+150
 00:10:21,100 --> 00:10:25,000
 First, market drift is removed in the directional component.
 
-130
+151
 00:10:25,000 --> 00:10:28,600
 Therefore, it must be compared against a random entry.
 
-131
+152
 00:10:28,600 --> 00:10:32,700
 Second, if the structural component is large and positive,
 
-132
+153
 00:10:32,700 --> 00:10:35,700
 this is not good news, but rather a warning sign of danger.
 
-133
+154
 00:10:35,700 --> 00:10:45,900
 Because with high trading volume and price volatility, random entries might yield a profit in both directions, which could indicate data leaks or simulation errors.
 
-134
+155
 00:10:45,900 --> 00:10:54,500
 Third, because simultaneous buying and selling are negatively correlated, the standard error of the difference becomes larger, requiring a larger sample size.
 
-135
+156
 00:10:56,300 --> 00:11:00,100
 Two practical examples based on 400 trades clarify this logically.
 
-136
+157
 00:11:00,100 --> 00:11:05,300
 In example 8410, buy yields 0.10 R and sell yields 0.09 R.
 
-137
+158
 00:11:05,300 --> 00:11:10,300
 The directional component is only 0.005 R, which is completely insignificant.
 
-138
+159
 00:11:10,300 --> 00:11:15,600
 However, the structural component is 0.0925 R with a statistic of 4.6.
 
-139
+160
 00:11:15,600 --> 00:11:22,400
 The correct decision is not to accept the setups, but to inspect the simulation for data leaks, error costs, or funding issues.
 
-140
+161
 00:11:22,400 --> 00:11:30,600
 In example 8515, buy yields 0.12 R and sell yields -0.1 R; the difference is 0.22 R with a statistic of 1.78, which is less than the 1.96 threshold.
 
-141
+162
 00:11:30,600 --> 00:11:39,200
 So with 400 trades, it is rejected, indicating that roughly 483 trades are required.
 
-142
+163
 00:11:39,200 --> 00:11:44,800
 In ODM, there is no checkbox for trailing. Reduce funding costs.
 
-143
+164
 00:11:44,800 --> 00:11:51,200
 Read the components and compare them with a random entry.
 
-144
+165
 00:11:51,200 --> 00:11:55,300
 Never combine trailing with live hedge trades.
 
-145
+166
 00:11:55,500 --> 00:11:59,500
 Fourth, tool comparison with alternative coins or timeframes.
 
-146
+167
 00:11:59,500 --> 00:12:02,300
 This tool examines two different questions.
 
-147
+168
 00:12:03,000 --> 00:12:05,200
 Robustness and opportunity cost.
 
-148
+169
 00:12:05,200 --> 00:12:12,200
 In the robustness question, we ask whether the rule works in the 2818 condition, or if it has overfitted and only learned one specific symbol.
 
-149
+170
 00:12:12,200 --> 00:12:17,900
 As Prado says, the ultimate test of reliability is unseen data.
 
-150
+171
 00:12:17,900 --> 00:12:24,900
 A slight degradation of results on alternative coins is normal due to the curse of dimensionality.
 
-151
+172
 00:12:24,900 --> 00:12:30,300
 However, a complete reversal indicates noise or a change in the market structure.
 
-152
+173
 00:12:30,300 --> 00:12:34,500
 The biggest risk here is over-testing.
 
-153
+174
 00:12:34,500 --> 00:12:45,800
 If you test a plan on 10 coins and 3 timeframes—that's 30 tests—and just pick the best one, even without any edge, the probability of finding a false positive at a 5% significance level rises to 79%.
 
-154
+175
 00:12:45,800 --> 00:12:51,500
 This is why researchers like Harvey, Liu, and López de Prado issue warnings.
 
-155
+176
 00:12:51,500 --> 00:12:59,600
 The Bonferroni correction sets the significance threshold per test to 0.0017, and it is better to pre-register alternative lists before viewing results.
 
-156
+177
 00:13:01,000 --> 00:13:05,400
 Another major mistake when evaluating alternatives is ignoring the correlation between assets.
 
-157
+178
 00:13:05,400 --> 00:13:11,700
 Bitcoin, Ethereum, and altcoins mostly move together.
 
-158
+179
 00:13:11,700 --> 00:13:22,100
 In the study, the average daily correlation of the 10 coins is 0.578, and that between Bitcoin and Ethereum is 0.836.
 
-159
+180
 00:13:22,100 --> 00:13:29,900
 Look at Example 8.6: if you test a plan on 3 major coins with a correlation of 0.8,
 
-160
+181
 00:13:29,900 --> 00:13:33,000
 the effective number of independent assets is only 1.15.
 
-161
+182
 00:13:33,000 --> 00:13:35,900
 Meaning it is closer to just one test, not three.
 
-162
+183
 00:13:35,900 --> 00:13:42,800
 However, gold has a low correlation of 0.22, providing 2.14 independent assets.
 
-163
+184
 00:13:42,800 --> 00:13:50,500
 Therefore, gold or two alternative currencies are much more independent for Bitcoin than 24 altcoins.
 
-164
+185
 00:13:50,500 --> 00:14:02,100
 In Example 8.7, if out of three coins A, B, and C, you only choose the best one with an average of 0.12 R and p = 0.046, you might think it is statistically significant.
 
-165
+186
 00:14:02,100 --> 00:14:10,000
 However, after the Bonferroni correction, p becomes 0.14, and the average across all three is only 0.04 R.
 
-166
+187
 00:14:10,000 --> 00:14:11,600
 So, the evidence is insufficient.
 
-167
+188
 00:14:13,300 --> 00:14:16,800
 Opportunity cost, timeframe cost, and parameter plateau.
 
-168
+189
 00:14:17,400 --> 00:14:22,000
 The second question in evaluation is opportunity cost, as shown in Example 8.8.
 
-169
+190
 00:14:22,000 --> 00:14:26,500
 The exact same rule on the 4-hour timeframe executes 120 trades annually with an average of 0.1 R,
 
-170
+191
 00:14:26,500 --> 00:14:28,500
 which equals 12 R per year.
 
-171
+192
 00:14:28,500 --> 00:14:32,200
 However, on the daily timeframe, it takes 30 trades with an average of 0.25 R,
 
-172
+193
 00:14:32,200 --> 00:14:34,600
 which equals 7.5 R.
 
-173
+194
 00:14:34,600 --> 00:14:38,800
 Despite a higher quality per trade on the daily timeframe, the total annual yield of the 4-hour timeframe is higher.
 
-174
+195
 00:14:38,800 --> 00:14:41,300
 Therefore, it is better to prioritize it.
 
-175
+196
 00:14:41,300 --> 00:14:45,000
 Also, lower timeframes are tougher because transaction costs are around 0.14% in crypto.
 
-176
+197
 00:14:45,300 --> 00:14:49,300
 With a 1% stop loss, this cost amounts to 0.14 R.
 
-177
+198
 00:14:49,300 --> 00:14:53,300
 However, with a 0.5% stop loss, it jumps to 0.28 R,
 
-178
+199
 00:14:53,300 --> 00:14:57,400
 which eats up your profits. Even within the same market, parameter variations must be evaluated
 
-179
+200
 00:14:57,400 --> 00:15:00,000
 to see if there is a stable plateau or just an isolated peak.
 
-180
+201
 00:15:00,000 --> 00:15:03,000
 These five elements form the core of the self-confidence model.
 
-181
+202
 00:15:03,000 --> 00:15:06,500
 Meaning no profit was made or lost.
 
-182
+203
 00:15:08,000 --> 00:15:13,000
 Every market has its own characteristics, and boundaries shouldn't be copied blindly.
 
-183
+204
 00:15:13,800 --> 00:15:17,500
 Look at table 8C, which summarizes the risks and warnings for all four instruments.
 
-184
+205
 00:15:18,000 --> 00:15:26,000
 In the mirror of history, sample sizes were small, data was missing, and regime changes were ignored.
 
-185
+206
 00:15:26,000 --> 00:15:33,000
 In the quality score, the weight of risk alignment and stop loss distance must be different for each market.
 
-186
+207
 00:15:33,000 --> 00:15:38,000
 In perpetual contracts, drift, funding imbalance, swaps, and leverage become important.
 
-187
+208
 00:15:38,000 --> 00:15:43,000
 In alternative evaluations, high latency and inter-coin correlation are the main risks.
 
-188
+209
 00:15:43,000 --> 00:15:49,000
 Bitcoin in particular has a longer history, but it has seen several different regimes and has 8-hour funding.
 
-189
+210
 00:15:49,000 --> 00:15:53,000
 Ethereum has a wider stop loss percentage compared to the asset price.
 
-190
+211
 00:15:53,000 --> 00:15:58,000
 In EUR/USD, the spread has a larger impact relative to the stop loss, and session hours are important.
 
-191
+212
 00:15:58,500 --> 00:16:02,000
 Gold and silver have weekend gaps and macro impacts.
 
-192
+213
 00:16:02,000 --> 00:16:06,500
 Silver is more volatile and has lower suitable liquidity.
 
-193
+214
 00:16:06,500 --> 00:16:12,000
 In all five markets, the base plan was built on random noise and Donchian breakouts.
 
-194
+215
 00:16:13,500 --> 00:16:16,000
 Now let's see what the actual research data of ODM shows.
 
-195
+216
 00:16:16,000 --> 00:16:23,500
 On over 105,000 crypto trades, 55,000 Forex trades, and 134,000 metals trades out-of-sample.
 
-196
+217
 00:16:23,500 --> 00:16:30,000
 The mirror predicted reaching TP1 for each trade using only 203 candles from the training window.
 
-197
+218
 00:16:31,000 --> 00:16:35,500
 The result of S13 and key finding 8.1 was conclusive.
 
-198
+219
 00:16:35,500 --> 00:16:42,000
 The skill score of the mirror decision was -0.04 in crypto and -0.007 in Forex.
 
-199
+220
 00:16:42,000 --> 00:16:45,000
 Both were statistically significant after Holm correction.
 
-200
+221
 00:16:45,000 --> 00:16:49,000
 And in metals, the p-value was 0.004.
 
-201
+222
 00:16:49,000 --> 00:16:53,000
 Meaning the mirror's prediction was worse than the simple baseline of the training set.
 
-202
+223
 00:16:53,000 --> 00:16:57,000
 Figure 8C explains the reason for crypto.
 
-203
+224
 00:16:57,000 --> 00:17:04,000
 Points on the top-left are above the perfect calibration line, and those on the right are below it.
 
-204
+225
 00:17:04,000 --> 00:17:10,000
 When the mirror gave a low probability, it actually happened more often, and when it gave a high probability, less often.
 
-205
+226
 00:17:10,000 --> 00:17:17,000
 The mirror mistook noise for information, even though slow noise was queried for its own baseline.
 
-206
+227
 00:17:18,500 --> 00:17:25,000
 The studies also conducted tests H14, T2, and H2 across all three markets.
 
-207
+228
 00:17:25,000 --> 00:17:29,500
 In H14, the quality score I1 turned green when the lower bound of confidence
 
-208
+229
 00:17:30,240 --> 00:17:32,280
 meant the difference was above zero.
 
-209
+230
 00:17:32,280 --> 00:17:35,800
 The difference between independent trades and all trades.
 
-210
+231
 00:17:35,800 --> 00:17:38,480
 In crypto, positive 0.046 R and
 
-211
+232
 00:17:38,480 --> 00:17:41,280
 In Forex, it was negative 0.015 R,
 
-212
+233
 00:17:41,280 --> 00:17:43,120
 none of which were statistically significant.
 
-213
+234
 00:17:43,120 --> 00:17:45,720
 Only in metals, it was positive 0.238 R,
 
-214
+235
 00:17:45,720 --> 00:17:48,760
 significant with a p-value of 0.01.
 
-215
+236
 00:17:48,760 --> 00:17:51,040
 This is a single-market result and just a hypothesis,
 
-216
+237
 00:17:51,040 --> 00:17:52,560
 not a proven principle.
 
-217
+238
 00:17:53,320 --> 00:17:55,080
 In finding 8-2,
 
-218
+239
 00:17:55,080 --> 00:17:58,080
 the T2 joint test on the 20 Donchian breakout
 
-219
+240
 00:17:58,080 --> 00:18:00,080
 was positive 0.04 in crypto,
 
-220
+241
 00:18:00,080 --> 00:18:02,960
 negative 0.044 in Forex, and
 
-221
+242
 00:18:02,960 --> 00:18:06,080
 positive 0.064 R in metals,
 
-222
+243
 00:18:06,080 --> 00:18:08,640
 with a p-value of 1 across all three.
 
-223
+244
 00:18:08,640 --> 00:18:10,840
 Meaning no directional edge was proven.
 
-224
+245
 00:18:11,200 --> 00:18:14,400
 Also, the Donchian breakout after crossover across all three markets and
 
-225
+246
 00:18:14,400 --> 00:18:16,760
 all 24 coins was negative,
 
-226
+247
 00:18:16,760 --> 00:18:19,640
 so cherry-picking a good cell after seeing the data is wrong.
 
-227
+248
 00:18:21,440 --> 00:18:24,400
 Now, how does an advanced trader integrate all four tools
 
-228
+249
 00:18:24,400 --> 00:18:26,680
 into their daily routine?
 
-229
+250
 00:18:26,680 --> 00:18:28,480
 Before executing a trade,
 
-230
+251
 00:18:28,480 --> 00:18:31,440
 first fully follow your plan and ensure
 
-231
+252
 00:18:31,440 --> 00:18:34,720
 no veto risks like hard learning
 
-232
+253
 00:18:34,720 --> 00:18:36,560
 or target rankings have been violated.
 
-233
+254
 00:18:36,560 --> 00:18:39,240
 Next, review the Quality Score matrix.
 
-234
+255
 00:18:39,240 --> 00:18:42,280
 If the setup has signature and market confluence,
 
-235
+256
 00:18:42,280 --> 00:18:45,440
 take it, but never modify your plan just to chase points.
 
-236
+257
 00:18:45,880 --> 00:18:48,680
 Then check the historical mirror,
 
-237
+258
 00:18:48,680 --> 00:18:51,640
 not as a prediction, but as a sanity check.
 
-238
+259
 00:18:51,640 --> 00:18:54,480
 Look at the neighbor count, uncertainty span,
 
-239
+260
 00:18:54,480 --> 00:18:57,480
 and confidence to ensure they don't all belong to a single regime.
 
-240
+261
 00:18:57,840 --> 00:18:59,920
 And during the setup evaluation phase,
 
-241
+262
 00:19:00,240 --> 00:19:03,120
 The negative core alongside a testing framework
 
-242
+263
 00:19:03,120 --> 00:19:06,040
 and data forecasting in the positions and correlations list,
 
-243
+264
 00:19:06,040 --> 00:19:07,240
 record them in the journal.
 
-244
+265
 00:19:07,720 --> 00:19:09,200
 After closing the trade,
 
-245
+266
 00:19:09,200 --> 00:19:12,040
 return to the ODM journal.
 
-246
+267
 00:19:12,040 --> 00:19:14,240
 This is where, for the first time, your values
 
-247
+268
 00:19:14,240 --> 00:19:16,440
 are evaluated against recorded evidence
 
-248
+269
 00:19:16,440 --> 00:19:18,480
 and bad habits are discovered.
 
-249
+270
 00:19:20,720 --> 00:19:22,240
 In short:
 
-250
+271
 00:19:22,240 --> 00:19:25,280
 The historical mirror shows how similar past situations
 
-251
+272
 00:19:25,280 --> 00:19:28,040
 ended, provided the specifications
 
-252
+273
 00:19:28,040 --> 00:19:30,880
 are exact and unmanipulated, and small sample
 
-253
+274
 00:19:30,880 --> 00:19:32,040
 uncertainty is considered.
 
-254
+275
 00:19:32,560 --> 00:19:35,760
 A quality score without showing its components and sensitivity analysis
 
-255
+276
 00:19:35,760 --> 00:19:37,040
 will not solve the problems.
 
-256
+277
 00:19:37,040 --> 00:19:38,600
 The negative heart,
 
-257
+278
 00:19:38,600 --> 00:19:41,360
 which is the personal idea of Omid Dabbaghchi Mokri
 
-258
+279
 00:19:41,360 --> 00:19:43,160
 and an unconfirmed concept,
 
-259
+280
 00:19:43,160 --> 00:19:46,200
 creates a comparison group for your setup,
 
-260
+281
 00:19:46,200 --> 00:19:49,360
 and measures the comparison against a free alternative,
 
-261
+282
 00:19:49,360 --> 00:19:52,400
 provided that extensive testing of inter-asset correlation
 
-262
+283
 00:19:52,400 --> 00:19:53,360
 is taken into account.
 
-263
+284
 00:19:53,680 --> 00:19:56,480
 None of them predict the future, and research has not
 
-264
+285
 00:19:56,480 --> 00:19:59,160
 generally confirmed any of them as a signal;
 
-265
+286
 00:19:59,160 --> 00:20:00,000
 rather, each of them—
 
-266
+287
 00:20:00,000 --> 00:20:02,000
 choice memory,
 
-267
+288
 00:20:02,000 --> 00:20:03,400
 outcome bias,
 
-268
+289
 00:20:03,400 --> 00:20:07,600
 attributing profit to skill, and scaling from a single symbol—
 
-269
+290
 00:20:07,600 --> 00:20:11,200
 should always be measured with backtesting alongside and above randomness.
 
-270
+291
 00:20:11,200 --> 00:20:15,100
 ODM is now available on the live market on entekhab.net.
 
-271
+292
 00:20:15,100 --> 00:20:18,400
 At the address entekhab.net/market

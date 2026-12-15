@@ -95,473 +95,629 @@ Stop loss, risk, size, target, source, time, and cost.
 The value of a signal does not depend on its rank.
 
 25
+00:02:49,500 --> 00:02:51,500
+The first trader makes a plan.
+
+26
+00:02:52,000 --> 00:02:56,000
+Stop loss at 98, which means two percent away from entry.
+
+27
+00:02:56,000 --> 00:03:00,000
+Risking one percent of their account, which is 100 units.
+
+28
+00:03:00,000 --> 00:03:02,000
+So their position size becomes 5,000 units.
+
+29
+00:03:02,000 --> 00:03:06,000
+Their first target is at 102, second target at 104.
+
+30
+00:03:06,000 --> 00:03:11,000
+Here, the worst normal loss is only -1R,
+
+31
+00:03:11,000 --> 00:03:12,000
+which is 100 units.
+
+32
+00:03:12,000 --> 00:03:14,500
+The second trader enters on the exact same signal,
+
+33
+00:03:14,500 --> 00:03:17,500
+but without a stop and using the entire 10,000 units.
+
+34
+00:03:17,500 --> 00:03:21,000
+At a certain point, a 100% loss on the trade wipes out their entire account.
+
+35
+00:03:21,000 --> 00:03:24,000
+Entry and leverage are the most attractive parts,
+
+36
+00:03:24,000 --> 00:03:27,000
+but position size, stop loss, and exit are what determine survival.
+
+37
+00:03:28,000 --> 00:03:31,000
+The biggest habit you need to change
+
+38
+00:03:31,000 --> 00:03:34,000
+is evaluating decisions based on the outcome of a single trade.
+
+39
+00:03:34,000 --> 00:03:37,000
+In a 2x2 matrix, we have two dimensions:
+
+40
+00:03:37,000 --> 00:03:39,000
+process and outcome.
+
+41
+00:03:39,000 --> 00:03:42,000
+When you have a good process and a good outcome together,
+
+42
+00:03:42,000 --> 00:03:43,500
+that is well-deserved.
+
+43
+00:03:43,500 --> 00:03:47,000
+When the process is bad and you take a loss, that is also well-deserved.
+
+44
+00:03:47,000 --> 00:03:50,000
+But take a look at the other two boxes.
+
+45
+00:03:50,000 --> 00:03:55,000
+A good process with a loss is called bad luck, and carries the risk of making you abandon the right rules.
+
+46
 00:03:59,540 --> 00:04:09,270
 Let's take a hypothetical example from the book to see the power of a plan.
 
-26
+47
 00:04:09,270 --> 00:04:15,430
 Imagine your account is 10,000 and a buy signal is issued at price 100.
 
-27
+48
 00:04:15,430 --> 00:04:20,670
 The first trader sets a plan,
 
-28
+49
 00:04:20,670 --> 00:04:30,830
 Stop loss at 98, meaning 2 percent away from entry, risking 1 percent of the account,
 
-29
+50
 00:04:30,830 --> 00:04:35,900
 Which means 100, so the size is 5,000.
 
-30
+51
 00:04:35,900 --> 00:04:39,790
 His first target is at 102, and his second target is at 104.
 
-31
+52
 00:04:39,790 --> 00:04:48,750
 Here the worst normal loss is just one year, meaning true.
 
-32
+53
 00:04:48,750 --> 00:04:56,860
 The second trader enters with the same signal but with a stop loss and all 10,000 units.
 
-33
+54
 00:04:56,860 --> 00:04:59,950
 A ten percent type of the trade destroys the entire account.
 
-34
+55
 00:05:00,000 --> 00:05:06,000
 ODM - Part 1: Why good decisions still lose?
 
-35
+56
 00:05:07,000 --> 00:05:15,000
 With a 40% win rate, the probability of 8 losses in a row is 54%, and 5 losses in a row in 100 trades is 79.6%.
 
-36
+57
 00:05:15,000 --> 00:05:20,000
 Decision first of all with a calm mind, process evaluation tool: plan compliance, plan quality, and execution quality to evaluate it.
 
-37
+58
 00:05:20,000 --> 00:05:26,000
 A profit of 500 dollars in Bitcoin, 80 platinum dollars, and 15 dollars in silver cannot be directly compared.
 
-38
+59
 00:05:26,000 --> 00:05:36,000
 We need a common unit, which is the R language that the lesson published, where R is equal to the money lost when hitting the stop loss.
 
-39
+60
 00:05:36,000 --> 00:05:41,000
 Trade result is equal to the profit or loss of the price divided by the stop loss distance.
 
-40
+61
 00:05:41,000 --> 00:05:46,000
 Or an example of layering buy at 100 with a stop at 192.5 and exit at 112 makes 2.4R.
 
-41
+62
 00:05:46,000 --> 00:05:52,000
 Selling at 200 with a stop at 202.84 and exit at 184 makes 2R, early exit at half the stop distance makes -0.5R.
 
-42
+63
 00:05:52,000 --> 00:05:54,000
 The R language in percentage and money is better as it only measures the quality of the decision.
 
-43
+64
 00:05:54,000 --> 00:06:00,000
 ODM - Part 1: Risk-to-reward ratio and expectation before entering, not the result. Expectation = (Win × Average Profit) - (Loss × Average Loss)
 
-44
+65
 00:06:00,000 --> 00:06:03,000
 Rule of 40% win and 2.0R profit; expectation 0.4R.
 
-45
+66
 00:06:03,000 --> 00:06:05,000
 Rule of 70% win and 0R profit; expectation only 0R -
 
-46
+67
 00:06:05,000 --> 00:06:11,000
 Before entering, target distance divided by stop loss distance gives you the risk-to-reward ratio. In this ODM, the targets directly determine this with R.
 
-47
+68
 00:06:11,000 --> 00:06:17,000
 Like the first target at 1R and second target at 2R, but remember this ratio is a plan, not the result.
 
-48
+69
 00:06:17,000 --> 00:06:21,000
 To know how much your rule yields in the long run, you need mathematical expectation.
 
-49
+70
 00:06:21,000 --> 00:06:24,000
 Meaning win rate multiplied by average profit minus loss rate multiplied by average loss.
 
-50
+71
 00:06:24,000 --> 00:06:28,000
 Third rule: make an assumption, first rule 40% win and 2.5R profit, its expectation 0.4R.
 
-51
+72
 00:06:28,000 --> 00:06:33,000
 Second rule with 70% win and 0.5R profit, its expectation only 0.05R.
 
-52
+73
 00:06:33,000 --> 00:06:38,000
 Third rule with 55% win and 1R profit gives 0.1R.
 
-53
+74
 00:06:38,000 --> 00:06:46,000
 ODM - Part 1: Breakeven point and sample size. Breakeven win rate = 1 ÷ (1 + b). At 2 times profit to loss, breakeven is 33.3%.
 
-54
+75
 00:06:46,000 --> 00:06:52,000
 A farther target requires a lower win rate, but seeks less to ensure reliability; about 860 trades are needed.
 
-55
+76
 00:06:52,000 --> 00:06:55,000
 If you know the profit-to-loss average, you can find the breakeven win rate.
 
-56
+77
 00:06:55,000 --> 00:07:00,000
 Which is equal to 1 divided by 1 plus that ratio seen in the table without fees.
 
-57
+78
 00:07:00,000 --> 00:07:08,000
 When profit is 2 times loss, 33.3% win is needed, when 1 to 1 it is 50%, when 1.5 times it is 40%.
 
-58
+79
 00:07:08,000 --> 00:07:13,000
 When it is 2 times it is 33.3%, when it is 3 times it is 25%.
 
-59
+80
 00:07:13,000 --> 00:07:21,000
 But beware, a farther target gets reached by price less often, and in the new edition of the book these two balanced each other, also mathematical expectation is an estimate, not a fixed number.
 
-60
+81
 00:07:21,000 --> 00:07:25,000
 By shifting the 1.5R metric in the trade, it evaluates the 0.15R metric.
 
-61
+82
 00:07:25,000 --> 00:07:29,000
 To prove a 0.1 R edge, about 865 trades are needed.
 
-62
+83
 00:07:29,000 --> 00:07:33,000
 Deciding based on 30 or 50 trades is just noise.
 
-63
+84
 00:07:33,000 --> 00:07:36,000
 ODM - Part 1: Costs based on R
 
-64
+85
 00:07:36,000 --> 00:07:41,000
 Trading fees, slippage, and funding reduce R; a 0.012 fee on a 0.5 stop becomes 0.24R.
 
-65
+86
 00:07:41,000 --> 00:07:44,000
 The same fee with a stop of 2 becomes 0.16 R.
 
-66
+87
 00:07:44,000 --> 00:07:48,000
 An overly tight stop makes the expected value negative.
 
-67
+88
 00:07:48,000 --> 00:07:53,000
 Assume a 0.005 percent entry slippage plus 0.02 percent exit slippage.
 
-68
+89
 00:07:53,000 --> 00:07:59,000
 Total cost becomes 0.12 percent, and if stopped out, it reaches 0.4 percent.
 
-69
+90
 00:07:59,000 --> 00:08:05,000
 In the table, you see a 2 percent stop makes this cost 0.06 R.
 
-70
+91
 00:08:05,000 --> 00:08:09,000
 A 1 percent stop is 0.12 R, but a 0.5 percent stop
 
-71
+92
 00:08:09,000 --> 00:08:14,000
 Becomes 0.24 R, meaning a strategy with 0.2 R gross expectancy
 
-72
+93
 00:08:14,000 --> 00:08:17,000
 Becomes harmful after costs; ODM includes these costs in simulation.
 
-73
+94
 00:08:17,000 --> 00:08:21,000
 ODM - Part 1: Cost calculation and effective leverage
 
-74
+95
 00:08:21,000 --> 00:08:26,000
 10,000 account and 1% risk with a 2 stop: 0.1R cost; same account and risk with 0.5 stop: 0.24R cost.
 
-75
+96
 00:08:26,000 --> 00:08:31,000
 Leverage is the result of risk and stop, not a choice; every market has its own specific costs and risks.
 
-76
+97
 00:08:31,000 --> 00:08:36,000
 Now if the stop is half a percent for the same capital, margin becomes 20 thousand and effective leverage becomes 2.
 
-77
+98
 00:08:36,000 --> 00:08:40,000
 The cost also becomes 0.24 R, meaning 0.24R.
 
-78
+99
 00:08:40,000 --> 00:08:46,000
 The golden rule is that leverage is a result, not a choice, derived from risk and stop distance.
 
-79
+100
 00:08:46,000 --> 00:08:50,000
 In real trading, account for various market costs: funding in crypto and spread.
 
-80
+101
 00:08:50,000 --> 00:08:55,000
 Overnight swaps and weekend gaps in Forex and gold and silver.
 
-81
+102
 00:08:55,000 --> 00:09:00,000
 ODM - Part 1: Capital allocation and position sizing
 
-82
+103
 00:09:00,000 --> 00:09:07,000
 A 26% drawdown requires 25% growth, 50% requires 100%, and a 75% drawdown requires at least 300% growth.
 
-83
+104
 00:09:07,000 --> 00:09:13,000
 8 cycles with 21% risk give a 27.7% drawdown, and with 10, a 57% drawdown; sizing comes from fixed risk, not confidence.
 
-84
+105
 00:09:13,000 --> 00:09:18,000
 Why is position risk larger than the win rate?
 
-85
+106
 00:09:18,000 --> 00:09:21,000
 Because drawdowns and position sizing are not symmetrical.
 
-86
+107
 00:09:21,000 --> 00:09:28,000
 If a 100-unit account drops to 92, to recover it needs 11.11 percent growth.
 
-87
+108
 00:09:28,000 --> 00:09:34,000
 In the sizing table, you see a 20 percent drawdown requires 25 percent growth.
 
-88
+109
 00:09:34,000 --> 00:09:38,000
 A 33.3 percent drawdown requires 50 percent.
 
-89
+110
 00:09:38,000 --> 00:09:43,000
 A 50 percent drawdown requires 100 percent growth, and a 75 percent drawdown requires 300 percent growth.
 
-90
+111
 00:09:43,000 --> 00:09:47,000
 Now go back to the 8-cycle series.
 
-91
+112
 00:09:47,000 --> 00:09:51,000
 With a 1% risk, I dropped to around 7.7.
 
-92
+113
 00:10:00,000 --> 00:10:03,000
 It also falls 100% at less than $1804.
 
-93
+114
 00:10:03,000 --> 00:10:09,000
 But in the case of a break, a 100 drop reaches $57732.
 
-94
+115
 00:10:09,000 --> 00:10:12,000
 That is why ODM gives you this fixed risk size.
 
-95
+116
 00:10:14,000 --> 00:10:19,000
 Before opening any position, check these six checkpoints:
 
-96
+117
 00:10:19,000 --> 00:10:23,000
 1. I wrote my idea in one sentence and know what invalidates it.
 
-97
+118
 00:10:24,000 --> 00:10:29,000
 2. The stop loss is at my hypothesis invalidation point, not where my heart wants.
 
-98
+119
 00:10:30,000 --> 00:10:34,000
 3. Risk is set to the specified first percentage and position size is calculated.
 
-99
+120
 00:10:35,000 --> 00:10:39,000
 4. Targets are written based on R and have reduced estimated costs.
 
-100
+121
 00:10:41,000 --> 00:10:46,000
 5. I know if price gaps past the stop loss, the loss will exceed IR and I can handle it.
 
-101
+122
 00:10:47,000 --> 00:10:53,000
 6. I know what to decide if I stray from the plan mid-trade and I wrote it before entering.
 
-102
+123
 00:10:54,000 --> 00:10:58,000
 If the answer to any of them is no, do not enter.
 
-103
+124
 00:10:58,000 --> 00:11:04,000
 In ODM, checkpoints 2 to 4 fill automatically and 1, 5, and 6 are written in the journal notes.
 
-104
+125
 00:11:06,000 --> 00:11:09,000
 No trader consistently writes a journal.
 
-105
+126
 00:11:09,000 --> 00:11:11,000
 For four structural reasons.
 
-106
+127
 00:11:11,000 --> 00:11:15,000
 Manual logging cost is high, especially after a loss.
 
-107
+128
 00:11:15,000 --> 00:11:20,000
 Logging after the event distorts the story and rewrites the past.
 
-108
+129
 00:11:20,000 --> 00:11:23,000
 Which is called hindsight bias.
 
-109
+130
 00:11:23,000 --> 00:11:26,000
 The template is not fixed and statistical feedback is not automatic.
 
-110
+131
 00:11:27,000 --> 00:11:30,000
 ODM's solution is that it turns journaling into a secondary product of the plan.
 
-111
+132
 00:11:30,000 --> 00:11:37,000
 As soon as you create the plan, entry, targets, size, and stop loss are automatically logged.
 
-112
+133
 00:11:37,000 --> 00:11:45,000
 When the simulation or trade ends, performance results, drawdowns, and maximum favorable/unfavorable excursion metrics mentioned by Jousvini can top the list.
 
-113
+134
 00:11:45,000 --> 00:11:49,000
 Logging before the event fixes the template and only inner notes and trade psychology are added in the notes column.
 
-114
+135
 00:11:51,000 --> 00:11:55,000
 Reading the journal and the philosophy of the checkbox.
 
-115
+136
 00:11:55,000 --> 00:12:01,000
 In this monthly example, total 10 trades is 4.5R, check equity is 0.45R.
 
-116
+137
 00:12:01,000 --> 00:12:05,000
 Win rate is 95%, average win is 1.8R and average loss is 0.9R.
 
-117
+138
 00:12:05,000 --> 00:12:09,000
 But due to the 0.47R metric, a profitable trade might not remain viable.
 
-118
+139
 00:12:09,000 --> 00:12:15,000
 Despite that, two annual ranks of 0.5R tell us the trader exited before the stop.
 
-119
+140
 00:12:15,000 --> 00:12:18,000
 Meaning the issue is in execution.
 
-120
+141
 00:12:18,000 --> 00:12:21,000
 Right here is why the checkbox philosophy becomes important.
 
-121
+142
 00:12:42,500 --> 00:12:46,500
 Now all the pieces make up the ODM workflow in eight clear steps.
 
-122
+143
 00:12:46,500 --> 00:12:49,500
 The first step is the idea, writing your hypothesis in a single sentence.
 
-123
+144
 00:12:50,000 --> 00:12:54,000
 The second step is creating the plan, setting entry, stop, target, risk, and position size.
 
-124
+145
 00:12:55,000 --> 00:12:58,500
 The third step is filtering, where filters only provide information and do not reject the plan.
 
-125
+146
 00:12:59,000 --> 00:13:04,000
 The fourth step is simulation on past candles including costs, using R-language for testing, not blind confidence.
 
-126
+147
 00:13:04,500 --> 00:13:07,000
 The fifth step is forward testing to build trust in the plan.
 
-127
+148
 00:13:07,500 --> 00:13:12,000
 The sixth step is the decision, execution, modification, or rejection, which you alone carry out.
 
-128
+149
 00:13:12,500 --> 00:13:17,000
 The seventh step is recording in the journal with real results.
 
-129
+150
 00:13:17,500 --> 00:13:23,500
 The eighth step is review, for example every fifty trades, to see the expectancy and return.
 
-130
+151
 00:13:24,500 --> 00:13:28,500
 How do you use all of this in live trading?
 
-131
+152
 00:13:29,000 --> 00:13:36,000
 ODM gives you a summary table on the chart that provides context, with custom colors and data shown next to numbers to reduce mental load.
 
-132
+153
 00:13:36,500 --> 00:13:41,000
 Keep the reading order: first risk and size, then the profit-to-risk and cost ratio, then filters, and finally simulation.
 
-133
+154
 00:13:41,500 --> 00:13:53,000
 For example, a target of 2 R with a cost of 0.06 R gives a net 1.924 R; the backtests and forward tests of this book in crypto across 415 trades accurately showed how basic BH entry plans have low transaction costs.
 
-134
+155
 00:13:53,000 --> 00:13:59,000
 No filter could stop you, and a data-driven stop loss at 0.041 R was better.
 
-135
+156
 00:14:00,000 --> 00:14:04,000
 At the end of the first part, let's fix the big picture in our minds.
 
-136
+157
 00:14:04,500 --> 00:14:08,000
 ODM is a trading planner, neither a signal generator nor a promise of profit.
 
-137
+158
 00:14:08,500 --> 00:14:15,000
 Finally, answer the seven questions of the plan correctly and check your trading list item by item.
 
-138
+159
 00:14:15,500 --> 00:14:23,000
 Evaluate decisions by process, not by a single trade outcome; measure everything in R, keep costs in mind via R, and don't forget drawdowns and recovery.
 
-139
+160
+00:14:23,680 --> 00:14:25,040
+It was a bit risky.
+
+161
+00:14:25,040 --> 00:14:26,500
+There was no filter in place,
+
+162
+00:14:26,500 --> 00:14:27,720
+and only a stop loss
+
+163
+00:14:27,720 --> 00:14:29,640
+based on data at 0.0414
+
+164
+00:14:29,640 --> 00:14:30,820
+would have been better.
+
+165
+00:14:32,220 --> 00:14:33,740
+At the end of part one,
+
+166
+00:14:33,740 --> 00:14:36,120
+let's solidify the core concepts in our mind.
+
+167
+00:14:36,120 --> 00:14:37,880
+ODM is trade planning,
+
+168
+00:14:37,880 --> 00:14:40,840
+not a signal generator, nor a guarantee of profit.
+
+169
+00:14:40,840 --> 00:14:42,260
+Before clicking the button,
+
+170
+00:14:42,260 --> 00:14:44,280
+answer the 7 plan questions
+
+171
+00:14:44,280 --> 00:14:46,900
+and check the 6 decision list items.
+
+172
+00:14:46,900 --> 00:14:48,380
+Evaluate your decisions by the process,
+
+173
+00:14:48,380 --> 00:14:50,720
+not by the outcome of a single trade.
+
+174
+00:14:50,720 --> 00:14:52,400
+Measure everything in terms of R.
+
+175
+00:14:52,400 --> 00:14:54,220
+See your break-even point and
+
+176
+00:14:54,220 --> 00:14:55,800
+costs relative to R,
+
+177
+00:14:55,800 --> 00:14:58,340
+and don't forget the math of drawdowns and recovery.
+
+178
 00:15:00,000 --> 00:15:08,000
 Small and managed risk is the key; stick to the eight steps of the workflow and let your past journal become your growth engine.
 
-140
+179
 00:15:09,000 --> 00:15:13,000
 A plan does not make you profitable, but it gives you clarity and discipline.
 
-141
+180
 00:15:14,000 --> 00:15:17,000
 The ODM book is available in the live market on the Coin_Kurd website.
 
-142
+181
 00:15:18,000 --> 00:15:20,000
 At the address entekhab.net/market.

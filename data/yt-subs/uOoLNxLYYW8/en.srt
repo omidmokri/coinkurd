@@ -107,669 +107,881 @@ Fourfold trades are needed.
 So removing 175 trades doubles the standard error.
 
 28
+00:02:01,000 --> 00:02:02,920
+Filters can also cause harm.
+
+29
+00:02:03,360 --> 00:02:07,160
+They might eliminate the successful portion of pivot trades,
+
+30
+00:02:07,160 --> 00:02:09,280
+concentrate risk within a single regime,
+
+31
+00:02:10,039 --> 00:02:12,320
+reduce the evaluation sample size,
+
+32
+00:02:12,480 --> 00:02:16,240
+or magnify the stop loss offset by a fraction of ATR.
+
+33
+00:02:16,240 --> 00:02:20,280
+For an accurate measurement, each filter must be tested individually.
+
+34
+00:02:20,880 --> 00:02:24,440
+If five independent statistics each cut the trades in half,
+
+35
+00:02:25,000 --> 00:02:27,280
+only about 3.1% remains,
+
+36
+00:02:27,720 --> 00:02:30,920
+meaning 31 trades out of a thousand, which serves no purpose.
+
+37
+00:02:31,320 --> 00:02:35,600
+The ODM study tested four types of random entries
+
+38
+00:02:35,600 --> 00:02:38,400
+so that no pre-existing edge would distort the results,
+
+39
+00:02:38,520 --> 00:02:42,240
+alongside analyzing the drawdown breakdown for 22 analyses.
+
+40
+00:02:42,240 --> 00:02:47,320
+The base plan: 1% risk, leverage 1,
+
+41
+00:02:47,320 --> 00:02:50,800
+a stop loss of 1.5ATR, and two targets of 1R and 2R.
+
+42
+00:02:50,800 --> 00:02:53,840
+Figure 6.1 shows the results of the 75 filters
+
+43
+00:02:53,840 --> 00:02:58,600
+on 89,994 random crypto entries on Binance
+
+44
+00:02:58,600 --> 00:03:02,240
+from 2020 to October 2026.
+
+45
+00:03:02,240 --> 00:03:05,320
+After Holm adjustment, no result was statistically significant.
+
+46
+00:03:05,880 --> 00:03:08,760
+A filter that works in one market
+
+47
+00:03:08,800 --> 00:03:11,680
+does not automatically apply to other markets.
+
+48
+00:03:11,680 --> 00:03:14,240
+Figure 6.2 shows the applicability
+
+49
+00:03:14,240 --> 00:03:18,640
+of the six tools across the overall crypto basket averages;
+
+50
 00:03:20,000 --> 00:03:22,000
 A filter can also cause harm.
 
-29
+51
 00:03:22,000 --> 00:03:27,000
 It might remove bear market short trades and concentrate risk on one side.
 
-30
+52
 00:03:27,000 --> 00:03:31,000
 It may reduce evaluation samples or make stop-loss approximations relatively large.
 
-31
+53
 00:03:33,000 --> 00:03:37,000
 For accurate measurement, every single filter must be tested separately.
 
-32
+54
 00:03:37,000 --> 00:03:44,000
 If five independent streaks break the trades, only about 131 remain.
 
-33
+55
 00:03:44,000 --> 00:03:47,000
 Meaning 31 trades out of 1000 have no reliability at all.
 
-34
+56
 00:03:47,000 --> 00:03:56,000
 ODM was tested on 400 random types so that no preconceived bias affects the 20-candle Donchian channel shape analysis.
 
-35
+57
 00:03:57,000 --> 00:04:05,000
 The base plan is RSI 1, leverage 1, stop loss 1.5 ATR, and take profit targets of 1 ATR and 2 ATR.
 
-36
+58
 00:04:05,000 --> 00:04:15,000
 Figure 6-1 shows the result of all five filters on 89,994 random crypto assets on Binance from 2020 to October 2026.
 
-37
+59
 00:04:16,000 --> 00:04:19,000
 Direct correction of the mean showed no columns, meaning none came out.
 
-38
+60
+00:04:22,880 --> 00:04:30,000
+ADX was only at 0.28, 29.57.
+
+61
 00:05:00,000 --> 00:05:00,500
 A filter that works in this market does not automatically apply in other markets.
 
-39
+62
 00:05:00,000 --> 00:05:04,000
 Bot 29 coin 50 heat.
 
-40
+63
 00:05:04,000 --> 00:05:07,000
 In the time frame filter, cut eight.
 
-41
+64
 00:05:07,000 --> 00:05:10,000
 That gives a signal, it has been tested.
 
-42
+65
 00:05:10,000 --> 00:05:13,000
 No unhealthy manipulation was involved.
 
-43
+66
 00:05:13,000 --> 00:05:14,000
 The direction is just two inside candles to laugh at.
 
-44
+67
 00:05:14,000 --> 00:05:19,000
 To use the ODM filter, execute 5 separate steps.
 
-45
+68
 00:05:19,000 --> 00:05:22,000
 First, backtest the table without a filter.
 
-46
+69
 00:05:22,000 --> 00:05:24,000
 Then, apply the filter.
 
-47
+70
 00:05:24,000 --> 00:05:33,000
 Compare the number of trades, win rate, and max drawdown, and be careful if trades are under 80.
 
-48
+71
 00:05:33,000 --> 00:05:36,000
 Check the sample on raw data first.
 
-49
+72
 00:05:36,000 --> 00:05:40,000
 Protect yourself from these four different mistakes.
 
-50
+73
 00:05:40,000 --> 00:05:44,000
 ADX is very high, very close to a short-term trend reversal.
 
-51
+74
 00:05:44,000 --> 00:05:49,000
 EMA 200 is not magical; change the daily filter to return the strategy.
 
-52
+75
 00:05:49,000 --> 00:05:56,000
 And search for the best level in the same data without overfitting.
 
-53
+76
 00:05:56,000 --> 00:06:01,000
 In this general sample 6-14, the difference in 200 trades was only 1.3 in the metric proven by validation.
 
-54
+77
 00:06:01,000 --> 00:06:08,000
 Figure 6-2 shows the result of ADX levels on various timeframes.
 
-55
+78
 00:06:08,000 --> 00:06:14,000
 In all three timeframes, the win rate was below zero, and 0.35 and 0.14 were even worse.
 
-56
+79
 00:06:14,000 --> 00:06:21,000
 The percentage difference of this 1 ATR was 0.027 ATR.
 
-57
+80
 00:06:21,000 --> 00:06:24,000
 In short, there is no unsafe manipulation.
 
-58
+81
 00:06:24,000 --> 00:06:29,000
 The remaining question is whether the filter works better at least in major altcoins.
 
-59
+82
 00:06:29,000 --> 00:06:33,000
 Pojin was introduced as a daily reference.
 
-60
+83
 00:06:33,000 --> 00:06:42,000
 Simply put, when price is above the daily EMA 200, the formula is calculated 50 periods earlier.
 
-61
+84
 00:06:42,000 --> 00:06:45,000
 Hello everyone,
 
-62
+85
 00:06:45,000 --> 00:06:48,000
 and good morning to you both.
 
-63
+86
 00:06:48,000 --> 00:07:00,000
 Figure 6-3 shows the daily RSI chart for Apple, which has left a divergence between buying and selling on our chart.
 
-64
+87
 00:07:00,000 --> 00:07:03,000
 When you see this, you might think the trend is about to reach zero.
 
-65
+88
 00:07:03,000 --> 00:07:08,000
 After correcting the basis and the minimum, no box in any market is separated from zero.
 
-66
+89
 00:07:08,000 --> 00:07:12,000
 Market behaviors are also different.
 
-67
+90
 00:07:12,000 --> 00:07:21,000
 In this clip, the 200 EMA has been checked for eight days in Forex, and in the Asian sessions of Gold,
 
-68
+91
 00:07:21,000 --> 00:07:24,000
 it changes right there.
 
-69
+92
 00:07:24,000 --> 00:07:31,000
 It was at the bottom, and at the start of the week, the trend corrected itself.
 
-70
+93
 00:07:31,000 --> 00:07:33,000
 There is no data at all in the data.
 
-71
+94
 00:07:33,000 --> 00:07:40,000
 This is 0.008 R in Forex and 0.04 R in cryptocurrencies.
 
-72
+95
 00:07:40,000 --> 00:07:43,000
 Both of them are based on the same volume.
 
-73
+96
 00:07:43,000 --> 00:07:52,000
 The second filter is the ATR percentile, which prevents trading with an unchanging plan in all market conditions.
 
-74
+97
 00:07:52,000 --> 00:07:56,000
 Without considering the ATR rate.
 
-75
+98
 00:07:56,000 --> 00:07:59,000
 Price movement is predictable to some extent.
 
-76
+99
 00:07:59,000 --> 00:08:10,000
 The phenomenon of volatility clustering is shown by Mandelbrot in 1963 and Engle with the ARCH model in 1982.
 
-77
+100
 00:08:10,000 --> 00:08:15,000
 The ATR is plotted on this chart with a trend correction of 4 candles.
 
-78
+101
 00:08:15,000 --> 00:08:21,000
 In the example of 5, 10 candles, only about 11% is high at that time.
 
-79
+102
 00:08:21,000 --> 00:08:26,000
 The ATR percentile places the indicator within past windows.
 
-80
+103
 00:08:26,000 --> 00:08:32,000
 For example, the previous 500 candles are entered, and past data is never used.
 
-81
+104
 00:08:32,000 --> 00:08:37,000
 The secret behind this filter is that it guides trading based on volume.
 
-82
+105
 00:08:37,000 --> 00:08:49,000
 In example 6-6, with a sound cost of 0.47 and 32 C1, 5.1 ATR is spent in a calm market at 0.31 R.
 
-83
+106
 00:08:49,000 --> 00:08:55,000
 On the 0.2-ounce side and with the dollar, it is only 0.05 R.
 
-84
+107
 00:08:55,000 --> 00:08:59,000
 That is more than 6 times the difference.
 
-85
+108
 00:08:59,000 --> 00:09:06,000
 When using the ATR percentile filter in ODM, take four steps.
 
-86
+109
 00:09:06,000 --> 00:09:16,000
 Find the window for each timeframe, backtest the model's trend, and keep it between 20 and 80, testing each of the three separately.
 
-87
+110
 00:09:16,000 --> 00:09:20,000
 Backtest and the result in 3 RSI will be quite accurate and high.
 
-88
+111
 00:09:20,000 --> 00:09:25,000
 Be careful with stop loss percentages; for example, 6, in a volatile market, the stop loss should not be less than one ATR.
 
-89
+112
 00:09:25,000 --> 00:09:34,000
 Also, low volatility does not mean safety, because a strong momentum can easily break through and slip the price.
 
-90
+113
 00:09:34,000 --> 00:09:43,000
 In research where this was tested on the S&P 500, the stop loss must be at least one ATR.
 
-91
+114
 00:09:43,000 --> 00:09:50,000
 In crypto, the 4th trade only made 0.008 R according to the 1x hold.
 
-92
+115
 00:09:50,000 --> 00:10:00,000
 In Forex it was 100%, and in Canada 97.7 TP because the structural stop loss was much further away from 1 ATR.
 
-93
+116
 00:10:00,000 --> 00:10:02,320
 Relative volume filter and VWAP.
 
-94
+117
 00:10:02,320 --> 00:10:04,830
 They give a divergence of 10133.
 
-95
+118
 00:10:05,000 --> 00:10:08,830
 If the relative volume is 1.67 to 2, the price will...
 
-96
+119
 00:10:09,120 --> 00:10:12,330
 Buying in the festival takes your money, but selling gives it to you.
 
-97
+120
 00:10:13,320 --> 00:10:16,510
 In ODM, first only the relative volume,
 
-98
+121
 00:10:16,510 --> 00:10:22,390
 then only VWAP, then individual ones are tracked outside the sample.
 
-99
+122
 00:10:22,390 --> 00:10:24,160
 Beware of the impact of the daily opening hours and data on. B.
 
-100
+123
 00:10:25,000 --> 00:10:28,270
 The difference in market structure in this filter is very noticeable.
 
-101
+124
 00:10:29,020 --> 00:10:34,340
 Crypto has a real volume algorithmic structure.
 
-102
+125
 00:10:34,340 --> 00:10:39,460
 Although a large part of it is high-frequency automated trading.
 
-103
+126
 00:10:39,730 --> 00:10:43,090
 But for a decentralized one, it only has tick volume, and power data has no volume in it.
 
-104
+127
 00:10:43,230 --> 00:10:51,980
 Therefore, the festival was not tested in Forex and stocks, unlike in crypto.
 
-105
+128
 00:10:52,410 --> 00:11:02,650
 The importance of the H5 timeframe on entry and breakouts only left 119.1 trades and gave an initial 0.033 R.
 
-106
+129
 00:11:02,650 --> 00:11:07,660
 But the modem hit its ceiling and gave a 0.828 R hold.
 
-107
+130
 00:11:08,040 --> 00:11:14,490
 Because there is no breakout trap, it enjoys analyzing the breakout of the 20-candle Donchian.
 
-108
+131
 00:11:14,790 --> 00:11:15,290
 Figure 65 shows the result of this breakout according to the S&P 500 relative volume basket in the 4-hour timeframe, showing that the food basket only has 37 trades.
 
-109
+132
 00:11:15,290 --> 00:11:17,690
 Pointer 0.08 R ratio was made.
 
-110
+133
 00:11:17,890 --> 00:11:20,190
 The average is still negative, 0.037 R remaining.
 
-111
+134
 00:11:20,690 --> 00:11:23,490
 And inside, the other one that was placed did not repeat.
 
-112
+135
 00:11:24,290 --> 00:11:27,690
 In the home room, reap the volume wells and compare your success.
 
-113
+136
 00:11:29,670 --> 00:11:31,970
 The fourth signal is the structural stop loss.
 
-114
+137
 00:11:32,270 --> 00:11:35,570
 Which faces stop loss slippage with price.
 
-115
+138
 00:11:35,870 --> 00:11:38,870
 This is a logical principle.
 
-116
+139
 00:11:40,170 --> 00:11:44,570
 The stop loss must be at the point that completely invalidates the trade hypothesis.
 
-117
+140
 00:11:45,170 --> 00:11:46,870
 Not based on psychological micromanagement.
 
-118
+141
 00:11:47,370 --> 00:11:49,270
 The structure relies on the swing.
 
-119
+142
 00:11:49,670 --> 00:11:53,270
 A turning point confirmed by several candles on both sides.
 
-120
+143
 00:11:53,970 --> 00:11:55,370
 Securing the future.
 
-121
+144
 00:11:55,770 --> 00:11:57,270
 With a slight margin added.
 
-122
+145
 00:11:57,870 --> 00:11:59,670
 The fundamental point is the volume rule.
 
-123
+146
 00:12:00,070 --> 00:12:06,670
 Volume equals risk amount divided by stop loss distance, so a further stop loss does not increase risk.
 
-124
+147
 00:12:07,170 --> 00:12:14,770
 Chart six of the method shows entry optimization, calculated in example six with a 10,000 account and 10 risk.
 
-125
+148
 00:12:15,170 --> 00:12:17,570
 Percentage stop loss yields 2.5 units.
 
-126
+149
 00:12:17,870 --> 00:12:21,070
 Stop loss of 0.5 ATR yields 33.3 units.
 
-127
+150
 00:12:21,470 --> 00:12:25,270
 Structural stop loss with swing and margin yields 18.2 units.
 
-128
+151
 00:12:25,970 --> 00:12:29,970
 They have this sense of approach, but the goal of one R is
 
-129
+152
 00:12:30,000 --> 00:12:36,000
 To use the structural stop loss in ODM,
 
-130
+153
 00:12:36,000 --> 00:12:38,000
 Also determine the swing as the acceptance level.
 
-131
+154
 00:12:38,000 --> 00:12:41,000
 Add a margin,
 
-132
+155
 00:12:41,000 --> 00:12:45,000
 If the distance was too much and more than 4 ATR methodology,
 
-133
+156
 00:12:45,000 --> 00:12:50,000
 Derive the volume from the distance and backtest it with other strategies as well.
 
-134
+157
 00:12:50,000 --> 00:12:53,000
 A serious risk in crypto is leverage,
 
-135
+158
 00:12:53,000 --> 00:12:56,000
 In liquidating the pressure of i15,
 
-136
+159
 00:12:56,000 --> 00:13:01,000
 With 5x leverage, no leverage-induced stop loss occurred,
 
-137
+160
 00:13:01,000 --> 00:13:06,000
 But with 20x leverage, almost the trade was at risk,
 
-138
+161
 00:13:06,000 --> 00:13:08,000
 The accounts were liquidated.
 
-139
+162
 00:13:08,000 --> 00:13:11,000
 In gold, silver, and Forex for the weekend, methodology applies.
 
-140
+163
 00:13:11,000 --> 00:13:16,000
 In example six, it made a percentage loss of 145.51 units.
 
-141
+164
 00:13:16,000 --> 00:13:19,000
 All 182 entries and stop losses were executed,
 
-142
+165
 00:13:19,000 --> 00:13:24,000
 This on the short mall with i4 the record doubles
 
-143
+166
 00:13:24,000 --> 00:13:27,000
 MA and MFI will be helpful.
 
-144
+167
 00:13:27,000 --> 00:13:29,000
 In the results,
 
-145
+168
 00:13:29,000 --> 00:13:33,000
 H6 was negative in all three markets but remained profitable,
 
-146
+169
 00:13:33,000 --> 00:13:35,000
 Chart seven also remained profitable.
 
-147
+170
 00:13:35,000 --> 00:13:40,000
 Conversely, the stop loss based on i2 data in section seven,
 
-148
+171
 00:13:40,000 --> 00:13:45,000
 Performed better than 1.5 ATR in all three markets.
 
-149
+172
 00:13:45,850 --> 00:13:49,750
 Funding does not always have an expiration time.
 
-150
+173
 00:13:49,750 --> 00:13:54,750
 Funding is paid every eight hours.
 
-151
+174
 00:13:54,750 --> 00:13:59,850
 When the market is calm, buyers pay sellers,
 
-152
+175
 00:13:59,850 --> 00:14:04,250
 and when the market is the opposite,
 
-153
+176
 00:14:04,250 --> 00:14:11,950
 the payment amount equals the note value times the funding rate.
 
-154
+177
 00:14:11,950 --> 00:14:21,950
 The example of the six important rules of the test reveals a 1,721 payment for a 10,000 position.
 
-155
+178
 00:14:21,950 --> 00:14:35,050
 At a rate of 0.01 it is 21 units, but at 0.05 it becomes 505 units.
 
-156
+179
 00:14:35,050 --> 00:14:41,050
 If the stop loss is two percent,
 
-157
+180
 00:14:41,050 --> 00:14:45,350
 this is more than half an R just to keep the position open.
 
-158
+181
 00:14:45,350 --> 00:14:54,450
 Open interest shows where contracts are made, with price rises alongside rising open interest when new buyers enter, and reversals when they drop.
 
-159
+182
 00:14:54,450 --> 00:15:00,000
 However, these are all heart-based rather than rules, because strong trends can continue for months with high funding.
 
-160
+183
 00:15:00,000 --> 00:15:05,000
 The sixth tool is partial Kelly, measuring position size rather than entry and exit filters.
 
-161
+184
 00:15:05,000 --> 00:15:11,000
 A type of Kelly shown in 1956 and later 2000 and 2006 for maximizing wealth growth.
 
-162
+185
 00:15:11,000 --> 00:15:16,000
 A 900% ratio brought to a profit.
 
-163
+186
 00:15:16,000 --> 00:15:21,000
 Meaning my win rate divided by the loss rate over the R.
 
-164
+187
 00:15:21,000 --> 00:15:27,000
 If engineering tells you not to grouping, don't.
 
-165
+188
 00:15:27,000 --> 00:15:35,000
 In the example of 6-12, how much with a win rate of 62 percent and an R of half is a negative Kelly.
 
-166
+189
 00:15:35,000 --> 00:16:15,000
 Table 6-4 shows a win rate of 40 percent and an R of two, which is big.
 
-167
+190
+00:16:16,220 --> 00:16:18,820
+Full Kelly at 70%
+
+191
+00:16:18,820 --> 00:16:21,180
+yields maximum growth at a rate of 0.97%,
+
+192
+00:16:21,180 --> 00:16:24,760
+Half Kelly yields 57.6% of that growth,
+
+193
+00:16:24,760 --> 00:16:27,120
+and Quarter Kelly yields 45%.
+
+194
+00:16:27,120 --> 00:16:29,140
+However, doubling Kelly
+
+195
+00:16:29,140 --> 00:16:31,900
+increases growth to only 7%
+
+196
+00:16:31,900 --> 00:16:34,480
+while drawdown increases by 125%.
+
+197
+00:16:34,480 --> 00:16:36,340
+In Example 6.14,
+
+198
+00:16:36,340 --> 00:16:38,860
+misestimating the win rate from 50% to 40%
+
+199
+00:16:38,860 --> 00:16:40,860
+turns Full Kelly into a loss,
+
+200
+00:16:40,860 --> 00:16:42,820
+but Fractional Kelly
+
+201
+00:16:42,820 --> 00:16:44,900
+protects the account.
+
+202
+00:16:44,900 --> 00:16:47,400
+In real markets,
+
+203
+00:16:47,400 --> 00:16:49,680
+uncertainties prevent us from using Full Kelly.
+
+204
+00:16:49,680 --> 00:16:51,660
+A small sample over a range of Kelly trades
+
+205
+00:16:51,660 --> 00:16:53,920
+fluctuates between 16% and 36%
+
+206
+00:16:53,920 --> 00:16:55,680
+for a regime run.
+
+207
+00:16:55,680 --> 00:16:57,780
+Losses accumulate in gaps
+
+208
+00:16:57,780 --> 00:17:00,260
+among correlated simultaneous trades, including BTC and ETH.
+
+209
+00:17:00,260 --> 00:17:02,680
+In Example 6.15,
+
+210
+00:17:02,680 --> 00:17:05,260
+10 consecutive losses with Full Kelly
+
+211
+00:17:05,260 --> 00:17:07,660
+wipe out 65% of the account,
+
+212
+00:17:07,660 --> 00:17:10,700
+but with Fractional Kelly, only 22%.
+
+213
+00:17:10,700 --> 00:17:13,400
+In ODM, have at least 30 trades,
+
+214
+00:17:13,400 --> 00:17:15,740
+and choose Fractional Kelly with a 2% cap.
+
+215
+00:17:15,740 --> 00:17:18,160
+Compare the max drawdown with fixed risk, and
+
+216
+00:17:18,160 --> 00:17:20,859
+be mindful of high drawdowns.
+
+217
+00:17:20,859 --> 00:17:23,940
+Figure 6.8 shows a 10-coin 4-hour portfolio.
+
+218
+00:17:23,940 --> 00:17:26,300
+With random entries,
+
+219
+00:17:26,300 --> 00:17:28,900
+Fractional Kelly with a 2% cap has a max drawdown of 93.3%.
+
+220
 00:17:30,250 --> 00:17:33,850
 How partial key replacements and E4 results work
 
-168
+221
 00:17:38,460 --> 00:17:42,360
 In the simulation of 100 account selection trials, it went to zero.
 
-169
+222
 00:17:42,360 --> 00:17:47,860
 Yet the final capital of eighty remained below the start.
 
-170
+223
 00:17:47,860 --> 00:17:53,460
 It controls the drawdown but did not adjust.
 
-171
+224
 00:17:55,050 --> 00:18:01,050
 When you mix hundreds of different parameters, you fall into a forest of chaos and randomness.
 
-172
+225
 00:18:01,050 --> 00:18:08,350
 Five filters enabled or disabled create 32 combinations, and changing levels tests fifty with hundreds more.
 
-173
+226
 00:18:08,350 --> 00:18:13,850
 Choosing the best among them falls into selection bias and the winning lottery curse.
 
-174
+227
 00:18:13,850 --> 00:18:18,350
 As Barry and Lopez-De-Prado explained in 2014.
 
-175
+228
 00:18:18,350 --> 00:18:21,450
 The numbers are staggering.
 
-176
+229
 00:18:21,450 --> 00:18:29,850
 In 240 BS configurations with 400 trades, the best setup shows an R of only around 0.14 in data.
 
-177
+230
 00:18:29,850 --> 00:18:33,850
 Only after costs would profit be wiped out.
 
-178
+231
 00:18:33,850 --> 00:18:41,250
 To expose the overfitting, it used the step-by-step test of Bailey 2008.
 
-179
+232
 00:18:41,250 --> 00:18:45,000
 It was 24 months of training and 6 months of testing.
 
-180
+233
 00:18:45,000 --> 00:18:51,000
 31 tests at the 0.05 level, with nearly 80% probability of truth
 
-181
+234
 00:18:51,000 --> 00:19:04,000
 Bonferroni volume correction and filter integration in crypto: six golden rules for mixing and logging changes smoothly.
 
-182
+235
 00:19:04,000 --> 00:19:10,000
 Select all of these offline and log every single change in the journal.
 
-183
+236
 00:19:11,000 --> 00:19:17,000
 At the end of this section, let's test how all three markets give a clear, strong message.
 
-184
+237
 00:19:17,000 --> 00:20:00,000
 In the new main case 62, the 65s...
 
-185
+238
 00:20:00,000 --> 00:20:04,000
 Part 16 - The 5 ODM filters tested on 89,999 crypto trades,
 
-186
+239
 00:20:04,000 --> 00:20:09,000
 27,000 forex trades, and 18,000 commodities trades.
 
-187
+240
 00:20:09,000 --> 00:20:13,000
 None of the markets had a homework correction ready.
 
-188
+241
 00:20:13,000 --> 00:20:21,000
 The biggest number was 0.033 arb for volume and VWAP in crypto, which had no zero in the median mode.
 
-189
+242
 00:20:21,000 --> 00:20:26,000
 This doesn't mean filters are useless everywhere.
 
-190
+243
 00:20:26,000 --> 00:20:34,000
 Rather, it means a filter alone cannot guarantee a profitable room, and the part's job is only to protect capital by making it.
 
-191
+244
 00:20:34,000 --> 00:20:43,000
 If you have a plan with an edge, only an orderly journal, median mode, and out-of-sample testing can make the filter truly help your capital.
 
-192
+245
 00:20:43,000 --> 00:20:46,000
 Now ODM is available in the live market on entekhab.net.
 
-193
+246
 00:20:46,000 --> 00:20:50,000
 At the entekhab address, don't miss the market.
 
-194
+247
 00:20:50,000 --> 00:20:56,000
 Omid Dabbaghchi Mokri
