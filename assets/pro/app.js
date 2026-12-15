@@ -1586,7 +1586,9 @@
       /* an indicator drawn in its own pane (RSI, MACD, «our» oscillators): its row sits at the top of that pane, as in TradingView */
       var pk = rec && !x.off && rec.pane > 0 ? rec.pane : 0;
       VALS.push(vals); VU[x.u] = vals; SIG.push(x.u + '|' + (x.off ? 1 : 0) + '|' + name + '|' + pk);
-      var row = '<div class="pm-li' + (x.off ? ' off' : '') + '" data-u="' + esc(x.u) + '"><span class="pm-ln">' + esc(name) + '</span> <span class="pm-lvv">' + vals + '</span>' +
+      /* as TradingView's status line: the title, then its inputs in grey without brackets («SMA 9 close») */
+      var nmA = String(name || ''), nmB = '', nmM = /^(.*\S)\s*\(([^()]*)\)\s*$/.exec(nmA); if (nmM) { nmA = nmM[1]; nmB = nmM[2].split(/\s*,\s*/).join(' '); }
+      var row = '<div class="pm-li' + (x.off ? ' off' : '') + '" data-u="' + esc(x.u) + '"><span class="pm-ln">' + esc(nmA) + '</span>' + (nmB ? ' <span class="pm-la">' + esc(nmB) + '</span>' : '') + ' <span class="pm-lvv">' + vals + '</span>' +
         '<span class="pm-lact"><button type="button" class="pm-ib" data-a="eye" title="' + esc(T(x.off ? 'show' : 'hide')) + '" aria-label="' + esc(T(x.off ? 'show' : 'hide') + ' · ' + name) + '">' + ic(x.off ? 'eyeoff' : 'eye') + '</button>' +
         (D ? '<button type="button" class="pm-ib" data-a="set" title="' + esc(T('settings')) + '" aria-label="' + esc(T('settings') + ' · ' + name) + '">' + ic('gear') + '</button>' : '') +
         '<button type="button" class="pm-ib" data-a="del" title="' + esc(T('remove')) + '" aria-label="' + esc(T('remove') + ' · ' + name) + '">' + ic('x') + '</button></span></div>';
