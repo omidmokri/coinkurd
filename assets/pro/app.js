@@ -3102,7 +3102,9 @@
     var s = x.s || {}, col = /^#[0-9a-fA-F]{6}$/.test(s.c) ? s.c : '#f7931a';
     var o = { c: col, w: Math.max(1, Math.min(6, +s.w || 1)), d: [0, 1, 2].indexOf(s.d) >= 0 ? s.d : 0, x: typeof s.x === 'string' ? s.x.slice(0, 120) : undefined, l: !!s.l, r: !!s.r, f: s.f !== false };
     if (isFinite(s.fs)) o.fs = Math.max(8, Math.min(48, +s.fs));
-    if (isFinite(s.fo)) o.fo = Math.max(0, Math.min(0.6, +s.fo));
+    if (isFinite(s.fo)) o.fo = Math.max(0, Math.min(x.k === 'channel' ? 1 : 0.6, +s.fo));
+    if (/^#[0-9a-fA-F]{6}$/.test(s.fc)) o.fc = s.fc;
+    if (Array.isArray(s.cl)) o.cl = s.cl.slice(0, 7).map(function (L) { L = L || {}; var q = { v: isFinite(L.v) ? Math.max(-10, Math.min(10, +L.v)) : 0, on: !!L.on }; if (/^#[0-9a-fA-F]{6}$/.test(L.c)) q.c = L.c; if (isFinite(L.w)) q.w = Math.max(1, Math.min(6, +L.w)); if ([0, 1, 2].indexOf(L.d) >= 0) q.d = L.d; return q; });
     if (isFinite(s.dv)) o.dv = Math.max(0.5, Math.min(5, +s.dv));
     if (isFinite(s.rows)) o.rows = Math.max(6, Math.min(80, Math.round(+s.rows)));
     if (/^#[0-9a-fA-F]{6}$/.test(s.tc)) o.tc = s.tc;
@@ -4566,7 +4568,7 @@
   var EXTK = { trend: 1, arrow: 1, channel: 1, fib: 1, fibext: 1, info: 1, regress: 1, flat: 1, fibch: 1 };
   var FILLK = { table: 1, rect: 1, circle: 1, channel: 1, rrect: 1, circ: 1, poly: 1, tri3: 1, arc: 1, regress: 1, flat: 1, disjoint: 1, pitch: 1, schiff: 1, mschiff: 1, inside: 1, fibch: 1, gannbox: 1, gannsqf: 1, gannsq: 1, xabcd: 1, cypher: 1, hs: 1, tri: 1, tcycle: 1, proj: 1 };
   var TFCATS = [['S', 'vSec'], ['m', 'vMin'], ['h', 'vHour'], ['D', 'vDay'], ['W', 'vWeek'], ['M', 'vMonth']];
-  function drawSettings(cell, dd) {
+  function drawSettings(cell, dd, openTab) {
     var sym = cell.cfg.sym, s = dd.s || {}, k = dd.k, tabs = [['style', 'stStyle']];
     if (P.TEXTY[k] || k === 'emoji') tabs.push(['text', 'stText']);
     tabs.push(['coord', 'stCoord'], ['vis', 'stVis']);
@@ -4577,9 +4579,28 @@
     var P1 = h('<div></div>'), col = h('<input type="color" class="pm-in">'); col.value = /^#[0-9a-f]{6}$/i.test(s.c || '') ? s.c : '#f7931a'; P1.appendChild(row('stColor', col));
     var wd = h('<select class="pm-in"></select>'); [1, 2, 3, 4, 5, 6].forEach(function (n) { var o = h('<option></option>'); o.value = n; o.textContent = n + 'px'; if ((s.w || 1) === n) o.selected = true; wd.appendChild(o); }); P1.appendChild(row('stWidth', wd));
     var dsh = h('<select class="pm-in"></select>'); [['stSolid', 0], ['stDashed', 1], ['stDotted', 2]].forEach(function (x) { var o = h('<option></option>'); o.value = x[1]; o.textContent = T(x[0]); if ((s.d || 0) === x[1]) o.selected = true; dsh.appendChild(o); }); P1.appendChild(row('stLine', dsh));
-    var fl = null, fo = null, exl = null, exr = null, lvIn = null, dv = null, rows = null;
-    if (FILLK[k]) { fl = h('<input type="checkbox">'); fl.checked = s.f !== false; P1.appendChild(row('stFill', fl)); fo = h('<input type="range" min="0" max="60" step="1" class="pm-rng">'); fo.value = Math.round((s.fo != null ? s.fo : 0.1) * 100); P1.appendChild(row('stOpacity', fo)); }
-    if (EXTK[k]) { if (k === 'trend' || k === 'arrow' || k === 'info') { exl = h('<input type="checkbox">'); exl.checked = !!s.l; P1.appendChild(row('stExtL', exl)); } exr = h('<input type="checkbox">'); exr.checked = !!s.r; P1.appendChild(row('stExtR', exr)); }
+    var fl = null, fo = null, exl = null, exr = null, lvIn = null, dv = null, rows = null, clRows = null, fcl = null, exS = null;
+    if (k === 'channel') {
+      /* as TradingView: a row per level (-0.25 … 1.25) with its tick, value, colour and line; 0 and 1 are always drawn.
+         The 0 row is the drawing's own colour, thickness and line style. Then Extend and Background. */
+      [col, wd, dsh].forEach(function (el) { var r0 = el.closest('.pm-drow'); if (r0) r0.style.display = 'none'; });
+      clRows = []; P.chanLv(s).forEach(function (L, i) {
+        var r = h('<div class="pm-drow pm-clv"><input type="checkbox"><input class="pm-in" dir="ltr" inputmode="decimal"><input type="color" class="pm-in"><select class="pm-in"></select></div>'), ins = $$('input', r), se = $('select', r);
+        ins[0].checked = L.on; ins[1].value = String(L.v); if (L.v === 0 || L.v === 1) { ins[0].style.visibility = 'hidden'; ins[0].checked = true; }
+        ins[2].value = /^#[0-9a-f]{6}$/i.test(L.c || '') ? L.c : col.value;
+        [[1, 0], [2, 0], [3, 0], [4, 0], [1, 1], [1, 2], [2, 1], [2, 2]].forEach(function (z) { var o = h('<option></option>'); o.value = z.join(':'); o.textContent = z[0] + 'px ' + ['━━', '┅┅', '┈┈'][z[1]]; se.appendChild(o); });
+        var lw0 = L.w || s.w || 1, ld0 = L.d != null ? L.d : (s.d || 0); se.value = lw0 + ':' + ld0; if (!se.value) se.value = '1:0';
+        if (L.v === 0) { ins[2].value = col.value; ins[2].oninput = function () { col.value = ins[2].value; }; se.onchange = function () { var z = se.value.split(':'); wd.value = z[0]; dsh.value = z[1]; }; }
+        clRows.push({ on: ins[0], v: ins[1], c: ins[2], l: se, base: L.v === 0 }); P1.appendChild(r);
+      });
+      exS = h('<select class="pm-in"></select>'); [['exNone', 0], ['exLeft', 3], ['exRight', 1], ['exBoth', 2]].forEach(function (z) { var o = h('<option></option>'); o.value = z[1]; o.textContent = T(z[0]); exS.appendChild(o); });
+      exS.value = s.l && s.r ? 2 : s.r ? 1 : s.l ? 3 : 0; P1.appendChild(row('stExtend', exS));
+      fl = h('<input type="checkbox">'); fl.checked = s.f !== false; fcl = h('<input type="color" class="pm-in">'); fcl.value = /^#[0-9a-f]{6}$/i.test(s.fc || '') ? s.fc : col.value;
+      fo = h('<input type="range" min="0" max="100" step="1" class="pm-rng">'); fo.value = Math.round((s.fo != null ? s.fo : 0.2) * 100);
+      var bgr = row('stFill', fl); bgr.appendChild(fcl); bgr.appendChild(fo); P1.appendChild(bgr);
+    }
+    else if (FILLK[k]) { fl = h('<input type="checkbox">'); fl.checked = s.f !== false; P1.appendChild(row('stFill', fl)); fo = h('<input type="range" min="0" max="60" step="1" class="pm-rng">'); fo.value = Math.round((s.fo != null ? s.fo : 0.1) * 100); P1.appendChild(row('stOpacity', fo)); }
+    if (EXTK[k] && k !== 'channel') { if (k === 'trend' || k === 'arrow' || k === 'info') { exl = h('<input type="checkbox">'); exl.checked = !!s.l; P1.appendChild(row('stExtL', exl)); } exr = h('<input type="checkbox">'); exr.checked = !!s.r; P1.appendChild(row('stExtR', exr)); }
     if (LVKIND[k]) { var def = LVKIND[k] === 'FIB' ? P.FIB : LVKIND[k] === 'FIBX' ? P.FIBX : P.LV[k]; lvIn = h('<input class="pm-in" dir="ltr" maxlength="200">'); lvIn.value = (s.lv && s.lv.length ? s.lv : def).join(', '); P1.appendChild(row('stLevels', lvIn)); var rs = h('<button type="button" class="pm-btn sm"></button>'); rs.textContent = T('stReset'); rs.onclick = function () { lvIn.value = def.join(', '); }; P1.appendChild(rs); }
     if (k === 'regress') { dv = h('<input type="number" class="pm-in" min="0.5" max="5" step="0.1" dir="ltr">'); dv.value = s.dv || 2; P1.appendChild(row('stDev', dv)); }
     var bmS = null, mirC = null, flipC = null, gfC = null, gaC = null, grC = null, gpIn = null;
@@ -4604,13 +4625,14 @@
     }
     /* coordinates: each anchor's price and time (UTC) */
     var P3 = h('<div class="pm-dcoord"></div>'), cin = [];
-    dd.pts.slice(0, 12).forEach(function (p, i) {
+    var coffIn = null; (k === 'channel' && dd.pts.length === 3 ? dd.pts.slice(0, 2) : dd.pts.slice(0, 12)).forEach(function (p, i) {
       var r = h('<div class="pm-drow2"><b></b><input class="pm-in" dir="ltr" inputmode="decimal"><input class="pm-in" dir="ltr" maxlength="16" placeholder="YYYY-MM-DD HH:MM"></div>');
       $('b', r).textContent = '#' + (i + 1); var ins = $$('input', r);
       ins[0].value = p.p == null ? '' : String(+p.p.toPrecision(10)); if (p.p == null) ins[0].disabled = true;
       ins[1].value = new Date(p.t * 1000).toISOString().slice(0, 16).replace('T', ' ');
       cin.push(ins); P3.appendChild(r);
     });
+    if (k === 'channel' && dd.pts.length === 3) { var A0 = dd.pts[0], B0 = dd.pts[1], C0 = dd.pts[2], tB0 = B0.t - A0.t, at0 = tB0 ? A0.p + (B0.p - A0.p) * (C0.t - A0.t) / tB0 : A0.p; coffIn = h('<input class="pm-in" dir="ltr" inputmode="decimal">'); coffIn.value = String(+(C0.p - at0).toPrecision(10)); P3.appendChild(row('stOffset', coffIn)); }
     if (dd.pts.length > 12) { var more = h('<p class="pm-p"></p>'); more.textContent = T('stManyPts'); P3.appendChild(more); }
     var nt = h('<p class="pm-p pm-mute"></p>'); nt.textContent = T('stUtc'); P3.appendChild(nt); panes.coord = P3;
     /* visibility on timeframes */
@@ -4625,7 +4647,10 @@
     /* the style the form is showing, shared by OK and by "save these settings" */
     function collect(bad) {
     var ns = { c: col.value, w: +wd.value, d: +dsh.value };
-    if (fl) { ns.f = fl.checked; ns.fo = Math.max(0, Math.min(0.6, +fo.value / 100)); }
+    if (fl) { ns.f = fl.checked; ns.fo = Math.max(0, Math.min(k === 'channel' ? 1 : 0.6, +fo.value / 100)); }
+    if (fcl) ns.fc = fcl.value;
+    if (exS) { var ev = +exS.value; ns.l = ev === 2 || ev === 3; ns.r = ev === 1 || ev === 2; }
+    if (clRows) { var cbad = false; ns.cl = clRows.map(function (R) { var v = parseFloat(String(R.v.value).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; })); if (!isFinite(v) || v < -10 || v > 10) cbad = true; var z = R.l.value.split(':'); var o2 = R.base ? { v: v, on: true } : { v: v, on: R.on.checked, w: +z[0], d: +z[1] }; if (!R.base && R.c.value.toLowerCase() !== col.value.toLowerCase()) o2.c = R.c.value; return o2; }); if (cbad) { toast(T('stBadLv')); return null; } }
     if (exl) ns.l = exl.checked; if (exr) ns.r = exr.checked;
     if (lvIn) { var lv = lvIn.value.split(/[,\s،]+/).filter(Boolean).map(Number); if (!lv.length || lv.length > 24 || lv.some(function (v) { return !isFinite(v) || v < -10 || v > 100; })) { toast(T('stBadLv')); return null; } ns.lv = lv; }
     if (dv) ns.dv = Math.max(0.5, Math.min(5, +dv.value || 2)); if (rows) ns.rows = Math.max(6, Math.min(80, Math.round(+rows.value || 24)));
@@ -4713,31 +4738,89 @@
         var keep = Math.abs(tt - Math.floor(p.t / 60) * 60) < 1 ? p.t : tt;     /* the minutes field drops seconds: leave the time alone when unchanged */
         return { t: Math.round(keep), p: p.p == null ? null : pr };
       });
+      if (coffIn && npts.length === 3) { var cv = parseFloat(String(coffIn.value).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; }).replace(/[,٬]/g, '')); if (!isFinite(cv)) bad = true; else npts[2] = { t: npts[0].t, p: npts[0].p + cv }; }
       if (bad) { toast(T('stBadPt')); return; }
       closeModal();
       mutate(sym, function (L) { L.forEach(function (x) { if (x.id === dd.id) { var keepS = x.s || {}; x.s = Object.assign({}, keepS, ns); if (!hv.length) delete x.s.hv; x.pts = npts; lastStyle = { c: x.s.c, w: x.s.w, d: x.s.d }; } }); });
       var nd = cell.drawer.find(dd.id); if (nd) { cell.drawer.select(nd.id); selBar(cell, nd); }
     };
-    modal(T('t_' + k) + ' · ' + T('settings'), f, { nofocus: true });
+    modal(T('t_' + k), f, { nofocus: true });
+    if (openTab) { var ti = tabs.map(function (t) { return t[0]; }).indexOf(openTab); if (ti >= 0) { var tbs = $$('.pm-dtab', tb); if (tbs[ti]) tbs[ti].click(); } }
   }
   on('drawsel', function (cell, dd) { selBar(cell, dd); });
-  /* the small bar over a selected drawing: colour, width, style, extend, text, alert, lock, copy, delete */
+  /* the small bar over a selected drawing, as TradingView's (owner 2026-12-15 23:07): line colour, background colour,
+     text colour, thickness, line style, settings, alert, lock, delete, and «more» with order, clone, hide */
   var COLORS = ['#f7931a', '#facc15', '#34d399', '#38bdf8', '#a78bfa', '#f472b6', '#ff5a4d', '#e5e7eb'];
+  var TVPAL = [
+    ['#ffffff', '#d1d4dc', '#b2b5be', '#9598a1', '#787b86', '#5d606b', '#434651', '#2a2e39', '#131722', '#000000'],
+    ['#f23645', '#ff9800', '#ffeb3b', '#4caf50', '#089981', '#00bcd4', '#2962ff', '#673ab7', '#9c27b0', '#e91e63'],
+    ['#fccbcd', '#ffe0b2', '#fff9c4', '#c8e6c9', '#ace5dc', '#b2ebf2', '#bbd9fb', '#d1c4e9', '#e1bee7', '#f8bbd0'],
+    ['#faa1a4', '#ffcc80', '#fff59d', '#a5d6a7', '#70ccbd', '#80deea', '#90bff9', '#b39ddb', '#ce93d8', '#f48fb1'],
+    ['#f7525f', '#ffb74d', '#fff176', '#81c784', '#42bda8', '#4dd0e1', '#5b9cf6', '#9575cd', '#ba68c8', '#f06292'],
+    ['#f7931a', '#f57c00', '#fbc02d', '#388e3c', '#056656', '#0097a7', '#1848cc', '#512da8', '#7b1fa2', '#c2185b'],
+    ['#b22833', '#e65100', '#f57f17', '#1b5e20', '#00332a', '#006064', '#0c3299', '#311b92', '#4a148c', '#880e4f']
+  ];
+  var SBIC = {
+    pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="m14 7 3 3"/>',
+    fillc: '<path d="M5 13 12 6l6 6-7 7z"/><path d="M9 3l3 3"/><path d="M20 15s1.5 1.8 1.5 2.8a1.5 1.5 0 0 1-3 0c0-1 1.5-2.8 1.5-2.8z"/>',
+    textc: '<path d="M6 5h12"/><path d="M12 5v12"/>',
+    wid: '<path d="M4 6h16" stroke-width="1"/><path d="M4 11h16" stroke-width="2"/><path d="M4 17h16" stroke-width="3"/>',
+    sty: '<path d="M3 12h4M10 12h4M17 12h4"/>',
+    dots: '<circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/>',
+    grip: '<circle cx="9" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7" r="1" fill="currentColor"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/><circle cx="9" cy="17" r="1" fill="currentColor"/><circle cx="15" cy="17" r="1" fill="currentColor"/>'
+  };
+  function sbi(n) { return '<svg class="pm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SBIC[n] + '</svg>'; }
+  var LINEK = { trend: 1, ray: 1, ext: 1, hline: 1, hray: 1, vline: 1, arrow: 1, info: 1, angle: 1, cross: 1, path: 1, poly: 1, curve: 1, dcurve: 1, arc: 1 };
+  /* TradingView's colour picker: its palette, a custom colour, and for a background its opacity */
+  function colorPop(anchor, cur, alpha, pick) {
+    var box = h('<div class="pm-cpk"></div>');
+    TVPAL.forEach(function (row, ri) {
+      var r = h('<div class="pm-cpr' + (ri === 1 ? ' gap' : '') + '"></div>');
+      row.forEach(function (c) { var b = h('<button type="button" class="pm-cps" aria-label="' + c + '"></button>'); b.style.background = c; if (String(cur).toLowerCase() === c) b.classList.add('on'); b.onclick = function (e) { e.stopPropagation(); pick(c, null); closeMenu(); }; r.appendChild(b); });
+      box.appendChild(r);
+    });
+    var cu = h('<label class="pm-cpplus" title="+">+<input type="color"></label>'), ci = $('input', cu); ci.value = /^#[0-9a-f]{6}$/i.test(cur || '') ? cur : '#f7931a';
+    ci.oninput = function () { pick(ci.value, null); }; ci.onclick = function (e) { e.stopPropagation(); };
+    box.appendChild(h('<div class="pm-msep"></div>')); box.appendChild(cu);
+    if (alpha != null) {
+      var op = h('<div class="pm-cpop"><span></span><div><input type="range" min="0" max="100" step="1" class="pm-rng"><b dir="ltr"></b></div></div>'), rg = $('input', op), lb = $('b', op);
+      $('span', op).textContent = T('stOpacityS'); rg.value = Math.round(alpha * 100); lb.textContent = rg.value + '%';
+      rg.oninput = function () { lb.textContent = rg.value + '%'; pick(null, +rg.value / 100); }; rg.onclick = function (e) { e.stopPropagation(); };
+      box.appendChild(op);
+    }
+    box.onclick = function (e) { e.stopPropagation(); };
+    menu(anchor, [{ html: box }]);
+  }
   function selBar(cell, dd) {
     $$('.pm-selbar').forEach(function (x) { x.remove(); });
     if (!dd) return;
-    var sym = cell.cfg.sym, bar = h('<div class="pm-selbar" role="toolbar"></div>');
-    function upd(f) { mutate(sym, function (L) { L.forEach(function (x) { if (x.id === dd.id) { x.s = x.s || {}; f(x); lastStyle = { c: x.s.c, w: x.s.w, d: x.s.d }; } }); }); var nd = cell.drawer.find(dd.id); if (nd) selBar(cell, nd); }
-    COLORS.forEach(function (c) { var b = h('<button type="button" class="pm-sw' + ((dd.s && dd.s.c) === c ? ' on' : '') + '" style="background:' + c + '" aria-label="' + c + '"></button>'); b.onclick = function () { upd(function (x) { x.s.c = c; }); }; bar.appendChild(b); });
-    var w = h('<button type="button" class="pm-ib pm-wb">' + ((dd.s && dd.s.w) || 1) + 'px</button>'); w.onclick = function () { upd(function (x) { x.s.w = ((x.s.w || 1) % 4) + 1; }); }; bar.appendChild(w);
-    var ds = h('<button type="button" class="pm-ib pm-wb">' + ['━', '┅', '┈'][(dd.s && dd.s.d) || 0] + '</button>'); ds.onclick = function () { upd(function (x) { x.s.d = ((x.s.d || 0) + 1) % 3; }); }; bar.appendChild(ds);
-    if (EXTK[dd.k]) { var ex = h('<button type="button" class="pm-ib pm-wb' + (dd.s && dd.s.r ? ' on' : '') + '" title="' + esc(T('extend')) + '">→|</button>'); ex.onclick = function () { upd(function (x) { x.s.r = !x.s.r; }); }; bar.appendChild(ex); }
-    var gs = h('<button type="button" class="pm-ib pm-gsb" title="' + esc(T('settings')) + '">' + ic('gear') + '<span>' + esc(T('settings')) + '</span></button>'); gs.onclick = function () { drawSettings(cell, cell.drawer.find(dd.id) || dd); }; bar.appendChild(gs);
-    if (P.TEXTY[dd.k]) { var tx = h('<button type="button" class="pm-ib" title="' + esc(T('editText')) + '">' + ic('text') + '</button>'); tx.onclick = function () { editText(dd); }; bar.appendChild(tx); }
-    if (['hline', 'hray', 'trend', 'ray', 'ext', 'channel'].indexOf(dd.k) >= 0 && P.alertDialog) { var al = h('<button type="button" class="pm-ib" title="' + esc(T('alertHere')) + '">' + ic('bell') + '</button>'); al.onclick = function () { P.alertDialog(cell, dd.k === 'hline' || dd.k === 'hray' ? { price: dd.pts[0].p } : { draw: dd }); }; bar.appendChild(al); }
-    var lk = h('<button type="button" class="pm-ib" title="' + esc(T(dd.lk ? 'unlock' : 'lock')) + '">' + ic(dd.lk ? 'lock' : 'unlock') + '</button>'); lk.onclick = function () { upd(function (x) { x.lk = !x.lk; }); }; bar.appendChild(lk);
-    var cp = h('<button type="button" class="pm-ib" title="' + esc(T('clone')) + '">' + ic('copy') + '</button>'); cp.onclick = function () { var nd = JSON.parse(JSON.stringify(dd)); nd.id = P.uid(); var sec = cell.tfSec() * 5; nd.pts.forEach(function (p) { p.t += sec; }); mutate(sym, function (L) { L.push(nd); }); cell.drawer.select(nd.id); }; bar.appendChild(cp);
-    var del = h('<button type="button" class="pm-ib pm-del" title="' + esc(T('remove')) + '">' + ic('trash') + '</button>'); del.onclick = function () { removeDrawing(cell, dd.id); }; bar.appendChild(del);
+    var sym = cell.cfg.sym, bar = h('<div class="pm-selbar" role="toolbar"></div>'), s0 = dd.s || {}, k = dd.k, col0 = s0.c || '#f7931a';
+    function upd(f, keep) { mutate(sym, function (L) { L.forEach(function (x) { if (x.id === dd.id) { x.s = x.s || {}; f(x); lastStyle = { c: x.s.c, w: x.s.w, d: x.s.d }; } }); }); var nd = cell.drawer.find(dd.id); if (nd && !keep) selBar(cell, nd); else if (nd) dd = nd; }
+    function btn(icon, title, cls, under) { var b = h('<button type="button" class="pm-ib pm-sbb' + (cls ? ' ' + cls : '') + '" title="' + esc(title) + '" aria-label="' + esc(title) + '">' + icon + (under ? '<i class="pm-sbu"></i>' : '') + '</button>'); if (under) $('.pm-sbu', b).style.background = under; bar.appendChild(b); return b; }
+    bar.appendChild(h('<span class="pm-sbgrip" aria-hidden="true">' + sbi('grip') + '</span>'));
+    var pc = btn(sbi('pen'), T('stColor'), '', col0); pc.onclick = function (e) { e.stopPropagation(); colorPop(pc, col0, null, function (c) { if (c) upd(function (x) { x.s.c = c; }); }); };
+    if (FILLK[k]) { var fc0 = s0.fc || col0, fb = btn(sbi('fillc'), T('stFill'), '', s0.f === false ? 'transparent' : fc0); fb.onclick = function (e) { e.stopPropagation(); colorPop(fb, fc0, s0.fo != null ? s0.fo : (k === 'channel' ? 0.2 : 0.1), function (c, a) { upd(function (x) { if (c) { x.s.fc = c; x.s.f = true; } if (a != null) { x.s.fo = Math.max(0, Math.min(k === 'channel' ? 1 : 0.6, a)); x.s.f = true; } }, a != null); }); }; }
+    if (P.TEXTY[k] && k !== 'emoji') { var tc0 = s0.tc || col0, tcb = btn(sbi('textc'), T('stTextC'), '', tc0); tcb.onclick = function (e) { e.stopPropagation(); colorPop(tcb, tc0, null, function (c) { if (c) upd(function (x) { x.s.tc = c; }); }); }; }
+    var wb = btn(sbi('wid'), T('stWidth')); wb.onclick = function (e) { e.stopPropagation(); menu(wb, [1, 2, 3, 4].map(function (n) { var ln = h('<i class="pm-sbw"></i>'); ln.style.height = n + 'px'; return { label: n + 'px', on: (s0.w || 1) === n, act: function () { upd(function (x) { x.s.w = n; }); } }; })); };
+    if (LINEK[k]) { var sb = btn(sbi('sty'), T('stLine')); sb.onclick = function (e) { e.stopPropagation(); menu(sb, [['stSolid', 0], ['stDashed', 1], ['stDotted', 2]].map(function (z) { return { label: ['━━━', '┅┅┅', '┈┈┈'][z[1]] + '  ' + T(z[0]), on: (s0.d || 0) === z[1], act: function () { upd(function (x) { x.s.d = z[1]; }); } }; })); }; }
+    var gs = btn(ic('gear'), T('settings'), 'pm-gsb'); gs.onclick = function () { drawSettings(cell, cell.drawer.find(dd.id) || dd); };
+    if (['hline', 'hray', 'trend', 'ray', 'ext', 'channel'].indexOf(k) >= 0 && P.alertDialog) { var al = btn(ic('bell'), T('alertHere')); al.onclick = function () { P.alertDialog(cell, k === 'hline' || k === 'hray' ? { price: dd.pts[0].p } : { draw: dd }); }; }
+    var lk = btn(ic(dd.lk ? 'lock' : 'unlock'), T(dd.lk ? 'unlock' : 'lock'), dd.lk ? 'on' : ''); lk.onclick = function () { upd(function (x) { x.lk = !x.lk; }); };
+    var del = btn(ic('trash'), T('remove'), 'pm-del'); del.onclick = function () { removeDrawing(cell, dd.id); };
+    var mo = btn(sbi('dots'), T('more')); mo.onclick = function (e) {
+      e.stopPropagation();
+      var it = [];
+      if (EXTK[k]) [['exNone', 0], ['exLeft', 3], ['exRight', 1], ['exBoth', 2]].forEach(function (z) { if (z[1] === 3 && !(k === 'trend' || k === 'arrow' || k === 'info' || k === 'channel')) return; var cur = s0.l && s0.r ? 2 : s0.r ? 1 : s0.l ? 3 : 0; it.push({ label: T(z[0]), on: cur === z[1], act: function () { upd(function (x) { x.s.l = z[1] === 2 || z[1] === 3; x.s.r = z[1] === 1 || z[1] === 2; }); } }); });
+      if (it.length) it.push({ sep: 1 });
+      it.push({ label: T('toFront'), icon: 'layers', act: function () { mutate(sym, function (L) { var i = L.findIndex(function (x) { return x.id === dd.id; }); if (i >= 0) L.push(L.splice(i, 1)[0]); }); } });
+      it.push({ label: T('toBack'), act: function () { mutate(sym, function (L) { var i = L.findIndex(function (x) { return x.id === dd.id; }); if (i >= 0) L.unshift(L.splice(i, 1)[0]); }); } });
+      it.push({ label: T('visIntervals'), act: function () { drawSettings(cell, cell.drawer.find(dd.id) || dd, 'vis'); } });
+      it.push({ sep: 1 });
+      it.push({ label: T('clone'), icon: 'copy', hint: 'Ctrl + Drag', act: function () { var nd = JSON.parse(JSON.stringify(dd)); nd.id = P.uid(); var sec = cell.tfSec() * 5; nd.pts.forEach(function (p) { p.t += sec; }); mutate(sym, function (L) { L.push(nd); }); cell.drawer.select(nd.id); } });
+      it.push({ sep: 1 });
+      it.push({ label: T('hideDrawing'), icon: 'eyeoff', act: function () { upd(function (x) { x.hd = true; }, true); cell.drawer.select(null); } });
+      menu(mo, it);
+    };
     cell.el.appendChild(bar);
   }
   function removeDrawing(cell, id) { var sym = cell.cfg.sym; mutate(sym, function (L) { var k = L.findIndex(function (x) { return x.id === id; }); if (k >= 0) L.splice(k, 1); }); cell.drawer.select(null); }
