@@ -4764,6 +4764,7 @@
 
   /* ---- keyboard */
   d.addEventListener('keydown', function (e) {
+    if (root && openModal && e.key === 'Escape') { e.preventDefault(); closeModal(); return; }   /* as on TradingView, Esc closes a dialog also while its text box has the cursor */
     if (!root || e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
     var a = active(); if (!a) return;
     if (e.key === 'Escape') { if (openModal) closeModal(); else if (openMenu) closeMenu(); else if (openFly) closeFly(); else if (a.drawer.busy()) a.drawer.cancel(); else if (openFly) closeFly(); else if (curTool || eraserOn) setTool(null); else a.drawer.select(null); return; }
