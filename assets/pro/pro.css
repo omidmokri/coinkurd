@@ -1465,21 +1465,84 @@ html.pm-mob #pro .pm-li>.pm-la{flex:0 1 auto}
 #pro .pm-drow.pm-clv select.pm-in{flex:0 0 110px}
 #pro .pm-drow .pm-rng{flex:1 1 90px;min-width:70px}
 
-/* owner 2026-12-15 23:07: the selected drawing's bar as TradingView's — icons with the colour underneath, a grip,
-   and its colour picker (palette rows, a custom colour, opacity) */
-#pro .pm-selbar{gap:2px;padding:3px 4px;border-radius:6px;background:#1e222d;border-color:#2a2e39;top:8px}
-#pro .pm-sbgrip{display:inline-flex;color:#6a6d78;width:14px;justify-content:center;cursor:grab}
-#pro .pm-sbgrip .pm-ic{width:16px;height:16px}
-#pro .pm-sbb{position:relative;width:32px;height:32px;border-radius:4px}
-#pro .pm-sbb .pm-ic{width:18px;height:18px}
+/* owner 2026-12-15 23:07: the selected drawing's bar as TradingView's — 38-pixel buttons on #1f1f1f, a grip,
+   colour buttons with the colour under them, a thickness button with its «Npx», and TradingView's colour picker */
+#pro .pm-selbar{gap:0;padding:0;height:38px;border-radius:6px;background:#1f1f1f;border:0;box-shadow:0 2px 4px rgba(0,0,0,.4);top:8px;color:#dbdbdb}
+#pro .pm-sbgrip{display:inline-flex;align-items:center;justify-content:center;width:24px;height:38px;color:#575757;cursor:grab;flex:0 0 24px}
+#pro .pm-sbgrip:active{cursor:grabbing}
+#pro .pm-sbb{position:relative;width:38px;height:38px;min-width:38px;border-radius:0;color:#dbdbdb;background:none;display:inline-flex;align-items:center;justify-content:center;padding:0}
+#pro .pm-sbb:hover{background:#2e2e2e}
+#pro .pm-sbb .pm-ic{width:28px;height:28px}
+#pro .pm-sbb.pm-sbc .pm-ic{width:16px;height:16px;position:absolute;left:11px;top:7px}
 #pro .pm-sbb.on{color:#2962ff}
-#pro .pm-sbu{position:absolute;left:8px;right:8px;bottom:4px;height:3px;border-radius:2px}
-#pro.pm-light .pm-selbar{background:#fff;border-color:#e0e3eb}
-.pm-cpk{padding:8px 10px;display:flex;flex-direction:column;gap:3px}
-.pm-cpr{display:flex;gap:3px}.pm-cpr.gap{margin-bottom:8px}
-.pm-cps{width:18px;height:18px;border-radius:3px;border:1px solid rgba(255,255,255,.12);padding:0;cursor:pointer}
-.pm-cps.on{outline:2px solid #2962ff;outline-offset:1px}
-.pm-cpplus{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;font-size:20px;line-height:1;color:#d1d4dc;cursor:pointer;position:relative}
-.pm-cpplus input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.pm-cpop{display:flex;flex-direction:column;gap:6px;margin-top:6px;font-size:12px;color:#b2b5be}
-.pm-cpop>div{display:flex;align-items:center;gap:8px}.pm-cpop .pm-rng{flex:1 1 auto}.pm-cpop b{font-weight:400;min-width:40px;text-align:center;border:1px solid #434651;border-radius:4px;padding:2px 4px}
+#pro .pm-sbu{position:absolute;left:8px;top:27px;width:22px;height:4px;border-radius:1px;background:#000;overflow:hidden}
+#pro .pm-sbu i{position:absolute;inset:0;display:block}
+#pro .pm-sbb.pm-sbwb{width:auto;padding:0 10px 0 9px;gap:6px}
+#pro .pm-sbwl{display:inline-flex;align-items:center;width:18px;height:18px}#pro .pm-sbwl i{display:block;width:18px;background:currentColor;border-radius:1px}
+#pro .pm-sbwt{font-size:14px;color:#dbdbdb;font-family:-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif}
+#pro.pm-light .pm-selbar{background:#fff;color:#131722;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+#pro.pm-light .pm-sbb,#pro.pm-light .pm-sbwt{color:#131722}#pro.pm-light .pm-sbb:hover{background:#f0f3fa}#pro.pm-light .pm-sbgrip{color:#b2b5be}
+/* TradingView's menus off that bar */
+#pro .pm-menu.pm-tvm{background:#1f1f1f;border:0;border-radius:6px;padding:6px 0;box-shadow:0 2px 4px rgba(0,0,0,.4);min-width:180px;color:#dbdbdb;font-size:14px}
+#pro .pm-tvm .pm-mi{border-radius:0;padding:0 12px;height:32px;gap:10px;color:#dbdbdb;white-space:nowrap}
+#pro .pm-tvm .pm-mi:hover,#pro .pm-tvm .pm-mi.open{background:#2e2e2e}
+#pro .pm-tvm .pm-mi.on{background:#2e2e2e;color:#dbdbdb}#pro .pm-tvm .pm-mi.on::after{content:none}
+#pro .pm-tvm .pm-mi small{color:#8c8c8c;font-size:13px;margin-inline-start:24px}
+#pro .pm-tvm .pm-msep{background:#4a4a4a;margin:6px 0}
+#pro .pm-mar{width:16px;height:16px;flex:0 0 16px;margin-inline-start:12px;background:currentColor;opacity:.7;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 4l4 4-4 4' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") center/16px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 4l4 4-4 4' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") center/16px no-repeat}
+[dir=rtl] .pm-mar,.pm-menu[dir=rtl] .pm-mar{transform:scaleX(-1)}
+#pro .pm-menu.pm-msub{position:absolute;max-height:none}
+#pro .pm-mwl{display:inline-flex;align-items:center;width:28px;height:28px;flex:0 0 28px}#pro .pm-mwl>i{display:block;width:28px;background:currentColor}#pro .pm-mwl .pm-ic{width:28px;height:28px}
+#pro.pm-light .pm-menu.pm-tvm{background:#fff;color:#131722;box-shadow:0 2px 4px rgba(0,0,0,.2)}#pro.pm-light .pm-tvm .pm-mi{color:#131722}#pro.pm-light .pm-tvm .pm-mi:hover,#pro.pm-light .pm-tvm .pm-mi.on,#pro.pm-light .pm-tvm .pm-mi.open{background:#f0f3fa}
+/* the colour picker: 250 wide, 17-pixel swatches on a 23-pixel step, a wider gap under the second row */
+#pro .pm-menu.pm-cpm{width:250px;min-width:250px;max-width:250px;padding:6px 12px 12px;background:#1f1f1f;border:0;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.4);overflow:visible;max-height:none}
+.pm-cpk{display:flex;flex-direction:column;gap:6px;padding:0}
+.pm-cpr{display:flex;gap:6px}.pm-cpr.gap{margin-bottom:6px}
+.pm-cps{width:17px;height:17px;flex:0 0 17px;border-radius:2px;border:1px solid rgba(255,255,255,.12);padding:0;cursor:pointer;box-sizing:border-box}
+.pm-cps:hover{transform:scale(1.18)}
+.pm-cps.on{box-shadow:0 0 0 1px #1f1f1f,0 0 0 3px #dbdbdb}
+.pm-cpsep{height:1px;background:#4a4a4a;margin:6px 0 2px}
+.pm-cpplus{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:4px;color:#dbdbdb;cursor:pointer;position:relative}
+.pm-cpplus:hover{background:#2e2e2e}
+.pm-cpplus input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.pm-cpop{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.pm-cpt{font-size:12px;color:#8c8c8c;line-height:16px}
+.pm-cpor{display:flex;align-items:center;gap:12px}
+.pm-cprg{-webkit-appearance:none;appearance:none;width:169px;height:10px;border-radius:5px;margin:0;cursor:pointer;background:linear-gradient(90deg,transparent,var(--cpc,#f7931a)),repeating-conic-gradient(#636363 0 25%,#2e2e2e 0 50%) 0 0/10px 10px}
+.pm-cprg::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#1f1f1f;border:2px solid #fff;box-sizing:border-box}
+.pm-cprg::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#1f1f1f;border:2px solid #fff;box-sizing:border-box}
+.pm-cpin{display:inline-flex;align-items:center;justify-content:flex-end;width:47px;height:26px;border:1px solid #575757;border-radius:4px;box-sizing:border-box;padding:0 5px 0 2px;color:#dbdbdb;font-size:13px;direction:ltr}
+.pm-cpin input{width:24px;min-width:0;flex:0 0 24px;background:none;border:0;color:inherit;font:inherit;padding:0;outline:0;text-align:right}
+.pm-cpseg{display:flex;border:1px solid #575757;border-radius:3px;overflow:hidden;width:fit-content}
+.pm-cpsg{width:57px;height:32px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;padding:0;color:#dbdbdb;cursor:pointer}
+.pm-cpsg+.pm-cpsg{border-inline-start:1px solid #575757}
+.pm-cpsg>i{display:block;width:31px;background:currentColor}
+.pm-cpsg.pm-cpsd{width:76px}.pm-cpsg .pm-ic{width:28px;height:28px}
+.pm-cpsg:hover{background:#2e2e2e}.pm-cpsg.on{background:#f2f2f2;color:#0f0f0f}
+#pro.pm-light .pm-menu.pm-cpm{background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2)}#pro.pm-light .pm-cps.on{box-shadow:0 0 0 1px #fff,0 0 0 3px #131722}#pro.pm-light .pm-cpplus,#pro.pm-light .pm-cpin,#pro.pm-light .pm-cpsg{color:#131722}#pro.pm-light .pm-cpsg.on{background:#131722;color:#fff}
+
+/* owner 2026-12-15 23:07: TradingView's «Line» row, line ends, INFO block and the Text tab of the line tools */
+#pro .pm-tvlr{display:flex;align-items:center;gap:8px}
+#pro .pm-tvlb{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 8px;border:1px solid #575757;border-radius:6px;background:none;color:#dbdbdb;cursor:pointer}
+#pro .pm-tvlb:hover{border-color:#8c8c8c}
+#pro .pm-tvsw{display:inline-block;position:relative;width:22px;height:22px;border-radius:4px;overflow:hidden;background:repeating-conic-gradient(#636363 0 25%,#2e2e2e 0 50%) 0 0/8px 8px}
+#pro .pm-tvsw>i{position:absolute;inset:0}
+#pro .pm-tvln{display:inline-block;width:28px;height:0;border-top:1px solid #dbdbdb}
+#pro .pm-tvend{padding:0 4px 0 2px;gap:0}#pro .pm-tvend .pm-mar{margin-inline-start:0;width:12px;flex-basis:12px}
+#pro .pm-tvck{justify-content:flex-start;gap:10px;cursor:pointer}#pro .pm-tvck input{margin:0;width:16px;height:16px;accent-color:#2962ff}
+#pro .pm-tvsec{font-size:11px;letter-spacing:.06em;color:#8c8c8c;text-transform:uppercase;margin:12px 0 2px}
+#pro .pm-tvdd{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-width:160px;cursor:pointer;text-align:start}
+#pro .pm-tvdd span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pro .pm-mck{display:inline-block;width:16px;height:16px;flex:0 0 16px;border:1px solid #8c8c8c;border-radius:3px;box-sizing:border-box;position:relative}
+#pro .pm-mck.on{background:#2962ff;border-color:#2962ff}
+#pro .pm-mck.on::after{content:'';position:absolute;left:4.5px;top:1.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#pro .pm-tvtext{display:flex;flex-direction:column;gap:10px}
+#pro .pm-tvtr{display:flex;align-items:center;gap:8px}
+#pro .pm-tvcb{padding:0 5px}
+#pro .pm-tvfs{width:80px;flex:0 0 80px}
+#pro .pm-tvtg{width:34px;height:34px;border:1px solid #575757;border-radius:6px;background:none;color:#dbdbdb;cursor:pointer;font-size:15px;font-family:Georgia,serif}
+#pro .pm-tvtg.on{background:#f2f2f2;color:#0f0f0f;border-color:#f2f2f2}
+#pro .pm-tvta{width:100%;box-sizing:border-box;min-height:74px;resize:vertical}
+#pro.pm-light .pm-tvlb,#pro.pm-light .pm-tvtg{color:#131722;border-color:#d1d4dc}#pro.pm-light .pm-tvtg.on{background:#131722;color:#fff}
+#pro .pm-dset .pm-dpane>div>.pm-drow:not(.pm-clv){justify-content:flex-start}
+#pro .pm-dset .pm-dpane>div>.pm-drow:not(.pm-clv):not(.pm-tvck)>span:first-child{flex:0 0 132px}
