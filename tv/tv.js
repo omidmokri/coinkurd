@@ -410,7 +410,14 @@
   /* one word once on a screen (Omid, Dec 15: «۱۰ کلمه تکراری ... یه بار گفتی»): a label that the title already says goes */
   function twice(a, b) { a = String(a || ''); b = String(b || ''); return a.split(/[\s•:،]+/).some(function (w) { return w.length >= 4 && b.indexOf(w) >= 0; }); }
   function side(sc) {
-    $('tvNowT').textContent = sc.title; $('tvNowS').textContent = sc.kicker && sc.kicker !== 'تلویزیون انتخاب' && !twice(sc.kicker, sc.title) ? sc.kicker : '';   /* on the same line as «زنده» (Omid, Dec 15) */
+    /* each word once on a screen (Omid, Dec 15): a page or chart is named at the top; a card names itself, so the top
+       stays empty; the label beside «زنده» and the card's own small label go when they repeat what is already there */
+    var c1 = card.firstElementChild, h2 = c1 && c1.querySelector('h2'), ht = h2 ? h2.textContent : '', pill = c1 && c1.querySelector('.cd-k');
+    var top = sc.url ? sc.title || '' : '';
+    if (pill && (twice(pill.textContent, ht) || twice(pill.textContent, sc.kicker) || twice(pill.textContent, top))) pill.remove();
+    var kk = sc.kicker && sc.kicker !== 'تلویزیون انتخاب' ? sc.kicker : '', pt = c1 && c1.querySelector('.cd-k') ? c1.querySelector('.cd-k').textContent : '';
+    if (twice(kk, top) || twice(kk, ht) || twice(kk, pt)) kk = '';
+    $('tvNowT').textContent = top; $('tvNowS').textContent = kk;   /* on the same line as «زنده» (Omid, Dec 15) */
     var c = $('tvCtx'); c.classList.remove('on');
     if (sc.ctx) setTimeout(function () { c.innerHTML = sc.ctx; c.classList.add('on'); }, 500);
     /* nothing may sit on top of anything else: the QR and the corner tiles appear only where the stage leaves room */
@@ -430,7 +437,7 @@
     sting(sc.sting || sc.title, function () {
       d.getElementById('tv').classList.toggle('red', !!sc.brk);
       /* a title card first, long enough to read what the scene is about (Omid, Dec 15); the scene gets ready behind it */
-      hideFrame(); showCard(''); $('tvL3').classList.remove('on', 'mini');
+      hideFrame(); showCard(''); $('tvL3').classList.remove('on', 'mini'); $('tvNowT').textContent = ''; $('tvNowS').textContent = '';
       $('tvTCK').textContent = sc.kicker && !twice(sc.kicker, sc.title) ? sc.kicker : 'تلویزیون انتخاب'; $('tvTCT').textContent = sc.title || ''; $('tvTCD').textContent = sc.desc || '';
       var tc = $('tvTC'); tc.classList.remove('on'); void tc.offsetWidth; tc.classList.add('on');
       var held = new Promise(function (r) { setTimeout(r, TC_MS); });
@@ -449,7 +456,7 @@
         var html = ''; try { html = sc.card ? sc.card(sc) : ''; } catch (e) { html = ''; }
         showCard(html);
         if (sc.live && card.firstElementChild) try { sc.live(card.firstElementChild); } catch (e) { }
-        if (sc.url) lower(sc.kicker || 'تلویزیون انتخاب', sc.title, sc.desc);   /* a card carries its own heading: no second label under it */
+        $('tvL3').classList.remove('on', 'mini');   /* no lower third: the title is said once, at the top or on the card */
         side(sc); prog(sc.dur);
         if (sc.brk) G.shake(1.4);
         if (sc.after) try { sc.after(sc); } catch (e) { }
