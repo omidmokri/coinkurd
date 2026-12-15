@@ -1,0 +1,784 @@
+{
+ "slug": "2026-12-15-quantifying-order-flow-toxicity-and-liquidity-collapse-in-volati",
+ "date": "2026-12-15",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-15T13:23:07+00:00",
+ "cat": "method",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX",
+  "NVDA",
+  "BTC"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 6984.58,
+   "chg_1d": -1.15,
+   "chg_1w": -3.29,
+   "chg_1m": -8.01,
+   "chg_1y": 1.21,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 25951.63,
+   "chg_1d": -1.37,
+   "chg_1w": -1.9,
+   "chg_1m": -8.26,
+   "chg_1y": 1.03,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-14",
+   "close": 123.62,
+   "chg_1d": -3.07,
+   "chg_1w": -5.54,
+   "chg_1m": -25.62,
+   "chg_1y": -31.68,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-14",
+   "close": 45740.22,
+   "chg_1d": -3.91,
+   "chg_1w": -3.56,
+   "chg_1m": -28.7,
+   "chg_1y": -48.12,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     9,
+     10
+    ],
+    []
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12,
+     13,
+     14
+    ],
+    [
+     15,
+     16,
+     17
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     4,
+     6
+    ],
+    [
+     7
+    ],
+    [
+     7
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   [
+    [
+     3,
+     10
+    ],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "tip",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [
+    16
+   ],
+   [
+    10
+   ],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(123.62 - 125.53) ÷ 125.53 × 100",
+      "result": "-1.52",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "121 ÷ 240.6 × 100",
+      "result": "50.29",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "70.64 ÷ (1 + 45 ÷ 100)",
+      "result": "48.72",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "50000 × 1 ÷ 100",
+      "result": "500",
+      "given": {
+       "hypothetical account capital (USD)": 50000.0,
+       "maximum risk per trade (%)": 1.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Quantifying Order Flow Toxicity and Liquidity Collapse in Volatile Markets",
+   "dek": "Learn how volume-synchronized probability of toxicity detects adverse selection and order book exhaustion before extreme liquidity black holes occur in market selloffs.",
+   "sections": [
+    {
+     "h": "1. Context: Recent De-Risking and Market Microstructure Fragility",
+     "t": [
+      "The S&P 500 declined by 8.01% over the past month, while the Nasdaq 100 fell by 8.26%. Big funds are backing away from U.S. stocks just ahead of a record $7.7 trillion options event.",
+      "Individual tech equities and cryptocurrency assets have shown even sharper contractions. Nvidia shares dropped 25.62% over the past month, closing at $123.62, while Bitcoin surrendered recent gains to trade at $44,814 after falling 28.7% over the month. This aggressive selloff coincided with forced liquidations on decentralized venues like Hyperliquid, where $70.64 million in Bitcoin positions were wiped out in just two separate minutes on Monday.",
+      "Despite the stock-market selloff, fund managers are still bullish. And that’s why Bank of America is still bearish."
+     ]
+    },
+    {
+     "h": "2. Theoretical Framework: Order Flow Toxicity and Adverse Selection",
+     "t": [
+      "Market microstructure is a branch of finance concerned with the working processes of a market and how they affect determinants of transaction costs, prices, quotes, volume, and trading behavior.",
+      "Order flow toxicity measures the probability that incoming market orders originate from informed traders seeking to exploit stale liquidity. When toxicity escalates, market liquidity transitions from a continuous state to a fragmented, discontinuous state. Passive liquidity providers cancel their bids, causing order book depth to evaporate and exposing the asset to severe slippage and rapid price jumps."
+     ]
+    },
+    {
+     "h": "3. Empirical Evidence: The Research Behind VPIN and Liquidity Deficits",
+     "t": [
+      "Research shows that the probability of information-based trading is lower for high volume stocks and provides evidence of the economic importance of information-based trading on spreads.",
+      "The May 6, 2010 flash crash was a trillion-dollar intraday event lasting approximately 36 minutes. During the event, a large automated selling program executed in the E-mini S&P 500 futures market, and High-Frequency Traders did not change their trading patterns while relying on local liquidity supply.",
+      "Empirical evidence confirms that investor sentiment affects stock volatility through the mediating path of the Volume-Synchronized Probability of Informed Trading (VPIN). Furthermore, research illustrates how order migration to dark pools bypasses time priority and weakens venue competitiveness, contributing to market fragmentation."
+     ]
+    },
+    {
+     "h": "4. Step-by-Step Methodology: Calculating Volume-Synchronized Toxicity",
+     "t": [
+      "Traditional liquidity metrics rely on time-based sampling, which distorts order flow signals during high-volatility events because trade frequency accelerates rapidly. Volume-synchronized probability of toxicity solves this issue by slicing trade data into constant volume buckets rather than fixed clock-time intervals, ensuring that each bucket contains an identical amount of transacted volume.",
+      "To calculate VPIN, first define a fixed volume bucket size based on average daily volume. For each volume bucket, classify incoming trades into buy volume or sell volume using trade sign algorithms or tick-rule conventions. Calculate the order imbalance for each bucket as the absolute difference between buy volume and sell volume.",
+      "Next, compute VPIN by summing the order imbalances over a rolling window of volume buckets and dividing by the total volume transacted across those buckets. A rising VPIN value indicates that aggressive order flow is becoming heavily unidirectional, signaling high order flow toxicity and warning that passive liquidity providers are about to pull quotes."
+     ]
+    },
+    {
+     "h": "5. Worked Example: Measuring Toxicity on NVDA and BTC Liquidation Data",
+     "t": [
+      "Consider the market dynamics of Nvidia leading into the mid-December contraction. Nvidia fell 3.1% to close at $123.62 on Monday, dropping below its November 20 price of $125.53. Comparing the December 14 close of $123.62 directly to the $125.53 level reveals a net decline of 1.52% from the pre-announcement benchmark, reversing the previous 31% surge seen on November 23.",
+      "Analyzing market fragmentation and liquidation dynamics in Bitcoin reveals extreme order flow toxicity on decentralized venues. On December 14, Corvan recorded $240.6 million in Bitcoin liquidations across five exchanges, with Hyperliquid accounting for $121 million of that total. This indicates that Hyperliquid alone generated 50.29% of all liquidations tracked by Corvan during the session.",
+      "Furthermore, Hyperliquid recorded $70.64 million in Bitcoin liquidations in just two separate minutes on Monday, which exceeded the venue's entire weekend liquidation total by 45%.",
+      "To manage risk using liquidity metrics on Nvidia trading at $123.62, assume a hypothetical trading account of $50,000 USD with a strict maximum risk per trade of 1%. The maximum dollar loss allowed is $500 USD."
+     ]
+    },
+    {
+     "h": "6. Execution Strategy: Risk Checklist and Microstructure Pitfalls",
+     "t": [
+      "Big funds are backing away from U.S. stocks just ahead of a record $7.7 trillion options event, which can impact market liquidity and bid-ask spreads.",
+      "Monitor rolling VPIN thresholds across major derivative exchanges alongside order book depth charts to spot institutional adverse selection before execution queues clear.",
+      "Never rely on clock-time volume bars or static limit orders during liquidation spikes, as toxic order flow rapidly consumes displayed order book quotes and causes extreme execution slippage."
+     ]
+    }
+   ],
+   "checklist": [
+    "Track order imbalance across volume-synchronized buckets rather than fixed time bars to measure toxicity accurately.",
+    "Monitor cross-venue liquidation concentrations to detect localized liquidity exhaustion early.",
+    "Adjust position sizing downward when rolling VPIN metrics cross historical toxicity danger thresholds.",
+    "Identify pending options expiration dates to anticipate institutional de-risking and potential depth reduction."
+   ],
+   "mistakes": [
+    "Using standard clock-time bars to assess liquidity during fast selloffs, which misses volume clustering and masks toxic order flow.",
+    "Assuming high trading volume always guarantees deep order book liquidity, ignoring that informed traders can exhaust depth rapidly.",
+    "Placing market stop-loss orders in fragmented venues during liquidations, exposing trades to severe price slippage."
+   ],
+   "terms": [
+    [
+     "Order Flow Toxicity",
+     "The condition where incoming market orders predominantly originate from informed traders, increasing adverse selection risk for market makers."
+    ],
+    [
+     "VPIN",
+     "Volume-synchronized probability of informed trading."
+    ],
+    [
+     "Bid-Ask Spread",
+     "The price difference between the lowest ask quote and highest bid quote, serving as a key indicator of market liquidity and transaction costs."
+    ],
+    [
+     "Adverse Selection",
+     "The risk market makers face when passive limit orders are executed against traders with superior short-term market information."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "کمّی‌سازی مسمومیت جریان سفارشات و فروپاشی نقدینگی در بازارهای پرنوسان",
+   "dek": "بیاموزید که چگونه احتمال مسمومیت همگام‌شده با حجم، انتخاب نامساعد و تخلیه عمق دفتر سفارشات را پیش از وقوع سیاهچاله‌های شدید نقدینگی در ریزش‌های بازار شناسایی می‌کند.",
+   "sections": [
+    {
+     "h": "۱. زمینه: ریسک‌زدایی اخیر و شکنندگی ریزساختار بازار",
+     "t": [
+      "شاخص S&P 500 طی ماه گذشته 8.01% کاهش یافت، در حالی که Nasdaq 100 حدود 8.26% افت کرد. صندوق‌های بزرگ درست پیش از رویداد سررسید اختیارات معامله به ارزش حدنصاب 7.7 تریلیون دلار، در حال عقب‌نشینی از سهام ایالات متحده هستند.",
+      "سهام فناوری به صورت فردی و دارایی‌های رمزارز انقباض‌های شدیدتری را نشان داده‌اند. سهام Nvidia طی ماه گذشته 25.62% افت کرد و در قیمت $123.62 بسته شد، در حالی که Bitcoin پس از افت 28.7% طی ماه، سودهای اخیر خود را واگذار کرد تا در قیمت $44,814 معامله شود. این فروش تهاجمی همزمان با لیکوییدشن‌های اجباری در پلتفرم‌های غیرمتمرکز مانند Hyperliquid بود، جایی که تنها در دو دقیقه مجزا در روز دوشنبه، 70.64 میلیون دلار از پوزیشن‌های Bitcoin نابود شد.",
+      "با وجود ریزش بازار سهام، مدیران صندوق‌ها همچنان صعودی فکر می‌کنند. و به همین دلیل است که Bank of America همچنان نزولی است."
+     ]
+    },
+    {
+     "h": "۲. چارچوب نظری: مسمومیت جریان سفارشات و انتخاب نامساعد",
+     "t": [
+      "ریزساختار بازار شاخه‌ای از دانش مالی است که به فرآیندهای عملیاتی بازار و نحوه تأثیر آن‌ها بر تعیین‌کننده‌های هزینه‌های معاملاتی، قیمت‌ها، مظنه‌ها، حجم و رفتار معاملاتی می‌پردازد.",
+      "مسمومیت جریان سفارشات (Order Flow Toxicity) احتمالی را اندازه‌گیری می‌کند که سفارشات بازار ورودی از سوی معامله‌گران مطلع (Informed Traders) صادر شده باشند که قصد دارند از نقدینگی قدیمی بهره‌برداری کنند. هنگام تشدید مسمومیت، نقدینگی بازار از یک وضعیت پیوسته به یک وضعیت گسسته و تکه‌تکه تغییر می‌یابد. تأمین‌کنندگان غیرفعال نقدینگی تقاضاهای خود (Bids) را لغو می‌کنند و باعث تبخیر عمق دفتر سفارشات و قرار گرفتن دارایی در معرض اسلیپیج (Slippage) شدید و جهش‌های سریع قیمتی می‌شوند."
+     ]
+    },
+    {
+     "h": "۳. شواهد تجربی: تحقیقات پشت VPIN و کسری‌های نقدینگی",
+     "t": [
+      "تحقیقات نشان می‌دهد که احتمال معاملات مبتنی بر اطلاعات برای سهام با حجم بالا کمتر است و شواهدی از اهمیت اقتصادی معاملات مبتنی بر اطلاعات بر اسپرد عرضه و تقاضا ارائه می‌دهد.",
+      "سقوط ناگهانی (Flash Crash) ۶ مه ۲۰۱۰ یک رویداد درون‌روزی تریلیون دلاری بود که حدود ۳۶ دقیقه به طول انجامید. در طول این رویداد، یک برنامه فروش خودکار بزرگ در بازار آتی E-mini S&P 500 اجرا شد و معامله‌گران بسامدبالا (HFT) در حالی که به عرضه نقدینگی محلی اتکا داشتند، الگوهای معاملاتی خود را تغییر ندادند.",
+      "شواهد تجربی تأیید می‌کند که سنتیمنت سرمایه‌گذاران از طریق مسیر میانجی احتمال معاملات مبتنی بر اطلاعات همگام‌شده با حجم (VPIN)، بر نوسانات سهام تأثیر می‌گذارد. علاوه بر این، تحقیقات نشان می‌دهد که چگونه انتقال سفارشات به استخرهای تاریک (Dark Pools) اولویت زمانی را دور می‌زند و رقابت‌پذیری پلتفرم‌ها را تضعیف می‌کند و به تکه‌تکه شدن بازار دامن می‌زند."
+     ]
+    },
+    {
+     "h": "۴. روش‌شناسی گام‌به‌گام: محاسبه مسمومیت همگام‌شده با حجم",
+     "t": [
+      "معیارهای سنتی نقدینگی بر نمونه‌برداری مبتنی بر زمان متکی هستند، که سیگنال‌های جریان سفارش را در طول رویدادهای پرنوسان تحریف می‌کند، زیرا فراوانی معاملات به سرعت شتاب می‌گیرد. احتمال مسمومیت همگام‌شده با حجم، این مشکل را با تقسیم داده‌های معاملاتی به سبدهای حجم ثابت به جای فواصل زمانی ثابت ساعت حل می‌کند و تضمین می‌کند که هر سبد حاوی مقدار یکسانی از حجم معامله‌شده است.",
+      "برای محاسبه VPIN، ابتدا یک اندازه ثابت برای سبد حجم بر اساس میانگین حجم روزانه تعریف کنید. برای هر سبد حجم، معاملات ورودی را با استفاده از الگوریتم‌های نشانه‌گذاری معامله یا قوانین تیک به حجم خرید یا فروش دسته‌بندی کنید. عدم تعادل سفارشات را برای هر سبد به عنوان قدر مطلق اختلاف بین حجم خرید و حجم فروش محاسبه کنید.",
+      "سپس، VPIN را با جمع بستن عدم تعادل سفارشات در یک پنجره متحرک از سبدهای حجم و تقسیم آن بر کل حجم معامله‌شده در آن سبدها محاسبه کنید. افزایش مقدار VPIN نشان می‌دهد که جریان سفارشات تهاجمی به شدت یک‌طرفه می‌شود، که سیگنال‌دهنده مسمومیت بالای جریان سفارش است و هشدار می‌دهد که تأمین‌کنندگان غیرفعال نقدینگی در آستانه کشیدن مظنه‌های خود هستند."
+     ]
+    },
+    {
+     "h": "۵. مثال عملی: اندازه‌گیری مسمومیت بر روی داده‌های لیکوییدشن NVDA و BTC",
+     "t": [
+      "دینامیک بازار Nvidia را پیش از انقباض اواسط دسامبر در نظر بگیرید. Nvidia در روز دوشنبه با 3.1% کاهش به $123.62 رسید و پایین‌تر از قیمت ۲۰ نوامبر خود یعنی $125.53 قرار گرفت. مقایسه مستقیم قیمت بسته شدن دسامبر ۱۴ در $123.62 با سطح $125.53 نشان‌دهنده افت خالص 1.52% از معیار قبل از اطلاعیه است و جهش 31% قبلی دیده شده در ۲۳ نوامبر را معکوس می‌کند.",
+      "تحلیل تکه‌تکه شدن بازار و دینامیک لیکوییدشن در Bitcoin، مسمومیت شدید جریان سفارشات را در پلتفرم‌های غیرمتمرکز فاش می‌کند. در ۱۴ دسامبر، Corvan حدود $240.6 میلیون دلار لیکوییدشن Bitcoin را در پنج صرافی ثبت کرد که Hyperliquid سهمی معادل $121 میلیون دلار از این کل داشت. این نشان می‌دهد که Hyperliquid به تنهایی 50.29% از کل لیکوییدشن‌های ردگیری‌شده توسط Corvan را در آن جلسه معاملاتی ایجاد کرده است.",
+      "علاوه بر این، Hyperliquid تنها در دو دقیقه مجزا در روز دوشنبه 70.64 میلیون دلار لیکوییدشن Bitcoin ثبت کرد که 45% از کل لیکوییدشن‌های آخر هفته این پلتفرم فراتر رفت.",
+      "برای مدیریت ریسک با استفاده از معیارهای نقدینگی در معامله Nvidia در $123.62، یک حساب معاملاتی فرض‌شده $50,000 دلاری را با ریسک حداکثر 1% در هر معامله فرض کنید. حداکثر زیان دلاری مجاز $500 دلار است."
+     ]
+    },
+    {
+     "h": "۶. استراتژی اجرا: چک‌لیست ریسک و دام‌های ریزساختار",
+     "t": [
+      "صندوق‌های بزرگ درست پیش از رویداد سررسید اختیارات معامله به ارزش حدنصاب 7.7 تریلیون دلار، در حال عقب‌نشینی از سهام ایالات متحده هستند که می‌تواند بر نقدینگی بازار و اسپرد عرضه و تقاضا تأثیر بگذارد.",
+      "آستانه‌های متحرک VPIN را در صرافی‌های اصلی مشتقات در کنار نمودارهای عمق دفتر سفارشات زیر نظر بگیرید تا انتخاب نامساعد نهادی را قبل از خالی شدن صف‌های اجرا شناسایی کنید.",
+      "هرگز در طول اسپایک‌های لیکوییدشن به کندل‌های حجمی مبتنی بر زمان یا سفارشات لیمیت استاتیک اتکا نکنید، زیرا جریان سفارشات مسموم به سرعت مظنه‌های نمایش‌داده‌شده در دفتر سفارشات را می‌بلعد و باعث اسلیپیج شدیدی در اجرا می‌شود."
+     ]
+    }
+   ],
+   "checklist": [
+    "عدم تعادل سفارشات را در سبدهای همگام‌شده با حجم به جای کندل‌های زمانی ثابت ردگیری کنید تا مسمومیت را به دقت بسنجید.",
+    "تمرکز لیکوییدشن در صرافی‌های مختلف را زیر نظر بگیرید تا تخلیه نقدینگی منطقه‌ای را زودتر تشخیص دهید.",
+    "وقتی معیارهای متحرک VPIN از آستانه‌های خطر مسمومیت تاریخی عبور می‌کنند، حجم پوزیشن را به سمت پایین تنظیم کنید.",
+    "تاریخ‌های سررسید اختیارات معامله پیش رو را شناسایی کنید تا ریسک‌زدایی نهادی و کاهش احتمالی عمق را پیش‌بینی نمایید."
+   ],
+   "mistakes": [
+    "استفاده از کندل‌های زمانی استاندارد برای ارزیابی نقدینگی در طول ریزش‌های سریع، که باعث از دست رفتن خوشه‌بندی حجم و پنهان ماندن جریان سفارشات مسموم می‌شود.",
+    "فرض اینکه حجم بالای معاملاتی همیشه نقدینگی عمیق دفتر سفارشات را تضمین می‌کند، بدون در نظر گرفتن اینکه معامله‌گران مطلع می‌توانند عمق را به سرعت خالی کنند.",
+    "قراردادن سفارشات حد ضرر با قیمت بازار (Market Stop-Loss) در پلتفرم‌های تکه‌تکه‌شده در طول لیکوییدشن‌ها، که معاملات را در معرض اسلیپیج شدید قیمتی قرار می‌دهد."
+   ],
+   "terms": [
+    [
+     "Order Flow Toxicity",
+     "شرایطی که در آن سفارشات بازار ورودی عمدتاً از سوی معامله‌گران مطلع صادر می‌شوند و ریسک انتخاب نامساعد را برای بازارسازان افزایش می‌دهند."
+    ],
+    [
+     "VPIN",
+     "احتمال معاملات مبتنی بر اطلاعات همگام‌شده با حجم."
+    ],
+    [
+     "Bid-Ask Spread",
+     "تفاوت قیمت بین پایین‌ترین مظنه فروش و بالاترین مظنه خرید که به عنوان یک شاخص کلیدی برای نقدینگی بازار و هزینه‌های معاملاتی عمل می‌کند."
+    ],
+    [
+     "Adverse Selection",
+     "ریسکی که بازارسازان با آن مواجه می‌شوند زمانی که سفارشات لیمیت غیرفعال آن‌ها در برابر معامله‌گرانی با اطلاعات کوتاه‌مدت برتر اجرا می‌شوند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دیاریکردنی ژمارەییی ژەهراویبوونی ڕەوتی داواکارییەکان و داڕمانی نەختینەیی لە بازاڕە توندوتیژەکاندا",
+   "dek": "فێر ببە چۆن ئەگەری ژەهراویبوونی هاوکاتکراو لەگەڵ قەبارە، هەڵبژاردنی پێچەوانە و ماندووبوونی پەڕتووکی داواکارییەکان دەستنیشان دەکات پێش ئەوەی چاڵە ڕەشە توندەکانی نەختینەیی لە فرۆشتنە گەورەکانی بازاڕدا ڕوو بدەن.",
+   "sections": [
+    {
+     "h": "1. دەق: کەمکردنەوەی مەترسییەکانی دوایی و ناسکیی پێکهاتەی وردی بازاڕ",
+     "t": [
+      "پێنوێنی S&P 500 بە ڕێژەی 8.01% لە مانگی ڕابردوودا دابەزیوە، لەکاتێکدا پێنوێنی Nasdaq 100 بە ڕێژەی 8.26% دابەزیوە. سندوقە گەورەکان پاشەکشە لە پشکەکانی ئەمریکا دەکەن ڕێک پێش ڕووداوێکی پێوانەیی بژاردەکان (options) بە بەهای 7.7 ترلیۆن دۆلار.",
+      "پشکە تاکی کۆمپانیاکانی تەکنەلۆجیا و سەرمایەی دراوی دیجیتاڵی پاشەکشەی توندتریان نیشانداوە. پشکەکانی Nvidia بە ڕێژەی 25.62% لە مانگی ڕابردوودا دابەزین، و لە $123.62 داخراون، لەکاتێکدا Bitcoin دەستکەوتەکانی دوایی لەدەستداوە و لە $44,814 مامەڵەی پێوەدەکرێت دوای دابەزینی 28.7% لە مانگەدا. ئەم فرۆشتنە توندە هاوکات بوو لەگەڵ تەسفیەکردنی زۆرەملێ لە شوێنە ناوسەنتەرییەکان وەکو Hyperliquid، کە تێیدا پۆزیشنەکانی Bitcoin بە بەهای $70.64 ملیۆن دۆلار تەنها لە دوو خولەکی جیاوازدا لە ڕۆژی دووشەممەدا سڕرانەوە.",
+      "سەرڕای فرۆشتنەوەکان لە بازاڕی پشکەکاندا، بەڕێوەبەرانی سندوقەکان هێشتا گەشبینن. و هەر بۆیەش Bank of America هێشتا سستبینە."
+     ]
+    },
+    {
+     "h": "2. چوارچێوەی تیۆری: ژەهراویبوونی ڕەوتی داواکارییەکان و هەڵبژاردنی پێچەوانە",
+     "t": [
+      "پێکهاتەی وردی بازاڕ (Market microstructure) لقیێکە لە زانستی دارایی کە بایەخ بە پرۆسەکانی کارکردنی بازاڕ دەدات و چۆنیەتی کاریگەرییان لەسەر دیاریکەرەکانی تێچووی مامەڵەکردن، نرخەکان، نرخە پێشنیازکراوەکان، قەبارە، و ڕەفتاری مامەڵەکردن.",
+      "ژەهراویبوونی ڕەوتی داواکارییەکان ئەگەری ئەوە دەپێوێت کە داواکارییە هاتووچۆکردووەکانی بازاڕ لەلایەن مامەڵەکارانی ئاگادارەوە سەرچاوەیان گرتووە کە هەوڵی قۆستنەوەی نەختینەییی ڕاوەستاو دەدەن. کاتێک ژەهراویبوون زیاد دەکات، نەختینەییی بازاڕ لە دۆخێکی بەردەوامەوە دەگۆڕێت بۆ دۆخێکی پارچەپارچەبوو و نادەوام. دابینکەرانی ناچالاکی نەختینەیی داواکارییەکانی کڕینیان (bids) هەڵدەوەشێننەوە، ئەمەش دەبێتە هۆی بەهەڵمبوونی قووڵایی پەڕتووکی داواکارییەکان و ڕووبەڕووکردنەوەی سەرمایەکە بۆ گلیسکانی سەختی نرخ (slippage) و بازدانی خێرای نرخ."
+     ]
+    },
+    {
+     "h": "3. بەڵگەی ئەزموونی: توێژینەوەکانی پشتی VPIN و کورتهێنانی نەختینەیی",
+     "t": [
+      "توێژینەوەکان نیشانی دەدەن کە ئەگەری مامەڵەکردنی لەسەر بنەمای زانیاری نزمترە بۆ ئەو پشکانەی قەبارەیان بەرزە و بەڵگە لەسەر گرنگی ئابووری مامەڵەکردنی لەسەر بنەمای زانیاری لەسەر جیاوازییەکانی نرخ (spreads) دابین دەکات.",
+      "داڕمانی خێرای (flash crash) 6ی ئایاری 2010 ڕووداوێکی ناوخۆیی ڕۆژێک بوو بە بەهای ترلیۆنێک دۆلار کە نزیکەی 36 خولەکی خایاند. لە کاتی ڕووداوەکەدا، بەرنامەیەکی گەورەی ئۆتۆماتیکی فرۆشتن لە بازاڕی داهاتووەکانی E-mini S&P 500 جێبەجێ کرا، و مامەڵەکارانی فرێکوێنس بەرز (High-Frequency Traders) شێوازی مامەڵەکردنی خۆیان نەگۆڕی لەکاتێکدا پشتیان بە دابینکردنی نەختینەیی ناوخۆیی دەبەست.",
+      "بەڵگە ئەزموونییەکان پشتڕاستی دەکەنەوە کە هەستی وەبەرهێنەران کاریگەری لەسەر توندوتیژیی پشکەکان دادەنێت لە ڕێگەی ڕێڕەوی ناوەندگێڕی ئەگەری هاوکاتکراوی قەبارەی مامەڵەکردنی ئاگادارانە (VPIN). سەرەڕای ئەمەش، توێژینەوەکان ڕوونی دەکەنەوە چۆن گواستنەوەی داواکارییەکان بۆ حەوزە تاریکەکان (dark pools) پێشینەی کات دەبڕێت و کێبڕکێی شوێنەکان لاواز دەکات، کە ئەمەش بەشدارە لە پارچەپارچەبوونی بازاڕ."
+     ]
+    },
+    {
+     "h": "4. مێتۆدۆلۆژیی هەنگاو بە هەنگاو: هەژمارکردنی ژەهراویبوونی هاوکاتکراو لەگەڵ قەبارە",
+     "t": [
+      "پێوەرە نەریتییەکانی نەختینەیی پشت بە نموونەگیریی کات-بنەما دەبەستن، کە نیشانەکانی ڕەوتی داواکاری لە کاتی ڕووداوە توندوتیژەکاندا تێکدەدەن چونکە دووبارەبوونەوەی مامەڵەکان بە خێرایی زیاد دەکات. ئەگەری ژەهراویبوونی هاوکاتکراو لەگەڵ قەبارە ئەم کێشەیە چارەسەر دەکات بە دابەشکردنی داتاكانی مامەڵەکردن بۆ حەوزەکانی قەبارەی جێگیر لەبری ماوەکانی کاتی بەردەوام، بەمەش دڵنیایی دەدات کە هر حەوزێک بڕێکی وەک یەکی قەبارەی مامەڵەپێکراوی تێدایە.",
+      "بۆ هەژمارکردنی VPIN، یەکەمجار قەبارەی حەوزی جێگیر لەسەر بنەمای تێکڕای قەبارەی ڕۆژانە دیاری بکە. بۆ هر حەوزێکی قەبارە، داواکارییە هاتووچۆکردووەکان پۆڵێن بکە بۆ قەبارەی کڕین یاخود قەبارەی فرۆشتن بە بەکارهێنانی ئەلگۆریتمەکانی هێمای مامەڵە یان یاساکانی تیک (tick-rule). ناداوەریی داواکارییەکان (order imbalance) بۆ هر حەوزێک هەژمار بکە وەک جیاوازیی ڕەها لە نێوان قەبارەی کڕین و قەبارەی فرۆشتن.",
+      "پاشان، VPIN هەژمار بکە بە کۆکردنەوەی ناداوەریی داواکارییەکان لەسەر پەنجەرەیەکی بزۆکی حەوزەکانی قەبارە و دابەشکردنی بەسەر کۆی قەبارەی مامەڵەپێکراو لەو حەوزانەدا. بەرزبوونەوەی بەهای VPIN نیشان دەدات کە ڕەوتی داواکاریی توند بە توندی دەبێتە یەک ئاڕاستە، کە ئەمەش نیشانەی ژەهراویبوونی بەرزی ڕەوتی داواکارییەکانە و ئاگاداری دەدات کە دابینکەرانی ناچالاکی نەختینەیی لە لێواری کێشانەوەی نرخەکانیاندراون."
+     ]
+    },
+    {
+     "h": "5. نموونەی کارپێکراو: پێوانی ژەهراویبوون لەسەر داتاکانی تەسفیەی NVDA و BTC",
+     "t": [
+      "دیانامیکی بازاڕی Nvidia لەبەرچاو بگرە بەرەو پاشەکشەی ناوەڕاستی مانگی دوازدە. Nvidia بە ڕێژەی 3.1% دابەزی و لە $123.62 لە ڕۆژی دووشەممەدا داخرا، کە دابەزییە خوار نرخی 20ی تشرینی دووەم کە $125.53 بوو. بەراوردکردنی ڕاستەوخۆی داخرانی 14ی کانوونی یەکەمی $123.62 لەگەڵ ئاستی $125.53 دابەزینێکی پاکژ بە ڕێژەی 1.52% لە پێوەری پێش ڕاگەیاندن دەردەخات، کە هەڵگەڕانەوەی بەرزبوونەوەی پێشووی 31%ی ڕۆژی 23ی تشرینی دووەمە.",
+      "شیکردنەوەی پارچەپارچەبوونی بازاڕ و دیانامیکی تەسفیەکردن لە Bitcoin دا ژەهراویبوونی توندی ڕەوتی داواکارییەکان لە شوێنە ناوسەنتەرییەکان دەردەخات. لە 14ی کانوونی یەکەمدا، Corvan بڕی $240.6 ملیۆن دۆلاری لە تەسفیەکردنی Bitcoin لە پێنج بورصە تۆمارکرد، کە Hyperliquid بە تەنها $121 ملیۆن دۆلاری لەو کۆیە پێکهێنابوو. ئەمەش نیشان دەدات کە Hyperliquid بە تەنها 50.29%ی کۆی تەسفیەکردنەکانی چاودێریکراو لەلایەن Corvan لەو دانیشتنەدا دروستکردووە.",
+      "سەرەڕای ئەمەش، Hyperliquid بڕی $70.64 ملیۆن دۆلاری لە تەسفیەکردنی Bitcoin تەنها لە دوو خولەکی جیاوازدا لە ڕۆژی دووشەممەدا تۆمارکرد، کە 45% زیاتر بوو لە کۆی تەسفیەکردنی تەواوی کۆتایی هەفتەی ئەو شوێنە.",
+      "بۆ بەڕێوەبردنی مەترسی بە بەکارهێنانی پێوەرەکانی نەختینەیی لەسەر مامەڵەکردنی Nvidia لە $123.62، گریمانەی هەژمارێکی فەرزکراوی مامەڵەکردن بە $50,000 USD بکه بە مەترسیی زۆرینەی توند کە 1% بێت بۆ هر مامەڵەیەک. زۆرترین زیانی دۆلاری ڕێگەپێدراو بریتییە لە $500 USD."
+     ]
+    },
+    {
+     "h": "6. ستراتیژیی جێبەجێکردن: لیستی پشکنینی مەترسی و کەلەبەرەکانی پێکهاتەی ورد",
+     "t": [
+      "سندوقە گەورەکان پاشەکشە لە پشکەکانی ئەمریکا دەکەن ڕێک پێش ڕووداوێکی پێوانەیی بژاردەکان بە بەهای 7.7 ترلیۆن دۆلار، کە دەکرێت کاریگەری لەسەر نەختینەییی بازاڕ و جیاوازیی نرخەکان (bid-ask spreads) دابنێت.",
+      "چاودێری بەرزی ئاستەکانی VPINی بزۆک بکه لە سەرانسەری بورصە سەرەکییەکانی داڕێژراوەکان (derivatives) لەگەڵ هێڵکارییەکانی قووڵایی پەڕتووکی داواکارییەکان بۆ دەستنیشانکردنی هەڵبژاردنی پێچەوانەی دامەزراوەیی پێش ئەوەی ڕیزەکانی جێبەجێکردن پاک ببنەوە.",
+      "هەرگیز پشت بە شەقڵەکانی قەبارەی کاتی-کاژێر یان داواکارییە جێگیرەکانی سنووردار نەبەستە لە کاتی بەرزبوونەوەی تەسفیەکردنەکاندا، چونکە ڕەوتی داواکاریی ژەهراوی بە خێرایی داواکارییە نیشاندراوەکانی پەڕتووکی داواکارییەکان دەخوات و دەبێتە هۆی گلیسکانی سەختی جێبەجێکردن."
+     ]
+    }
+   ],
+   "checklist": [
+    "چاودێریی ناداوەریی داواکارییەکان لە سەرانسەری حەوزە هاوکاتکراوەکانی قەبارە بکه لەبری شەقڵە کاتییە جێگیرەکان بۆ پێوانی ژەهراویبوون بە وردی.",
+    "چاودێریی خستنەگەڕی تەسفیەکردنی نێوان شوێنەکان بکه بۆ دەستنیشانکردنی زووی ماندووبوونی نەختینەییی ناوچەیی.",
+    "قەبارەی پۆزیشنەکە بەرەو خوارەوە بگۆڕە کاتێک پێوەرەکانی VPINی بزۆک ئاستە مەترسیدارەکانی ژەهراویبوونی مێژوویی دەبەزێنن.",
+    "بەروارەکانی بەسەرچوونی بژاردە هەڵپەسێردراوەکان دیاری بکە بۆ پێشبینیکردنی کەمکردنەوەی مەترسی دامەزراوەیی و ئەگەری کەمبوونەوەی قووڵایی."
+   ],
+   "mistakes": [
+    "بەکارهێنانی شەقڵەکانی کاتی ئاسایی بۆ هەڵسەنگاندنی نەختینەیی لە کاتی فرۆشتنە خێراکاندا، کە دەبێتە هۆی لەدەستدانی کۆبوونەوەی قەبارە و شاردنەوەی ڕەوتی داواکاریی ژەهراوی.",
+    "گریمانەکردنی ئەوەی کە قەبارەی بەرزی مامەڵەکردن هەمیشە دەستەبەری نەختینەییی قووڵی پەڕتووکی داواکارییەکان دەکات، بەبێ ڕەچاوکردنی ئەوەی مامەڵەکارانی ئاگادار دەتوانن قووڵایی بە خێرایی بەتاڵ بکەنەوە.",
+    "دانانی داواکارییەکانی ڕاگرتنی زیان (stop-loss) لە بازاڕ لە شوێنە پارچەپارچەبووەکاندا لە کاتی تەسفیەکردندا، کە مامەڵەکان ڕووبەڕووی گلیسکانی سەختی نرخ دەکاتەوە."
+   ],
+   "terms": [
+    [
+     "Order Flow Toxicity",
+     "ئەو دۆخەی کە تێیدا داواکارییە هاتووچۆکراوەکانی بازاڕ بە زۆری لە مامەڵەکارانی ئاگادارەوە سەرچاوە دەگرن، کە مەترسی هەڵبژاردنی پێچەوانە بۆ دروستکەرانی بازاڕ زیاد دەکات."
+    ],
+    [
+     "VPIN",
+     "ئەگەری هاوکاتکراوی قەبارەی مامەڵەکردنی ئاگادارانە."
+    ],
+    [
+     "Bid-Ask Spread",
+     "جیاوازیی نرخ لە نێوان نزمترین نرخی پێشنیازکراو بۆ فرۆشتن (ask) و بەرزترین نرخی پێشنیازکراو بۆ کڕین (bid)، کە وەکو پێوەرێکی سەرەکی نەختینەییی بازاڕ و تێچووەکانی مامەڵەکردن خزمەت دەکات."
+    ],
+    [
+     "Adverse Selection",
+     "ئەو مەترسییەی ڕووبەڕووی دروستکەرانی بازاڕ دەبێتەوە کاتێک داواکارییە سنووردارە ناچالاکەکان لە بەرامبەر مامەڵەکارانێک جێبەجێ دەکرێن کە زانیاریی کورتخایەنی باشتریان لەسەر بازاڕ هەیە."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 6984.58 on 2026-12-14; change over 1 day: -1.15%; change over 1 week: -3.29%; change over 1 month: -8.01%; change over 1 year: 1.21%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T13:17:45+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 25951.63 on 2026-12-14; change over 1 day: -1.37%; change over 1 week: -1.9%; change over 1 month: -8.26%; change over 1 year: 1.03%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T13:17:45+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Big funds are backing away from U.S. stocks just ahead of a record $7.7 trillion options event",
+   "url": "https://www.marketwatch.com/story/big-funds-are-backing-away-from-u-s-stocks-just-ahead-of-a-record-7-7-trillion-options-event-6f52904e?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by MarketWatch on 2026-12-14T11:22: Big funds are backing away from U.S. stocks just ahead of a record $7.7 trillion options event",
+   "checked": {
+    "at": "2026-12-15T13:17:46+00:00",
+    "status": 401
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 123.62 on 2026-12-14; change over 1 day: -3.07%; change over 1 week: -5.54%; change over 1 month: -25.62%; change over 1 year: -31.68%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T13:17:45+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-14",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 45740.22 on 2026-12-14; change over 1 day: -3.91%; change over 1 week: -3.56%; change over 1 month: -28.7%; change over 1 year: -48.12%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T13:17:46+00:00",
+    "status": 202
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia shares erase all gains since Jensen Huang returned as CEO",
+   "url": "https://www.cnbc.com/2026/12/15/nvidia-stock-jensen-huang-return.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-15T04:29: Nvidia shares erase all gains since Jensen Huang returned as CEO. The article's own text: Nvidia shares fell 3.1% to $123.62, their lowest close since May 2025, erasing all gains since the company announced Jensen Huang’s return as CEO. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Nvidia shares fell 3.1% to close at $123.62 on Monday, the lowest close since May 2025, wiping out all the gains since the chipmaker announced Jensen Huang 's return as CEO three weeks earlier. The stock slipped below its Nov. 20 price of $125.53, the last day before the announcement. Shares jumped 31% on Nov. 23 after Nvidia announced Huang's reinstatement, less than two weeks after the board accepted his resignation. Cody Acree, an analyst for financial services firm StoneX, cut Nvidia's price target to $200 from $270 and kept his buy rating in a Friday note. Of the analysts tracked by LSEG, 52 rate Nvidia a buy or strong buy, 10 rate it a hold and two rate it a sell or strong sell. The median price target is $230. Nvidia shares have fallen below the lowest level prior to Jensen Huang's return. After Monday's close, The New York Times reported that Director of National Intelligence Jay Clayton and Vice President JD Vance 's national security advisor Cliff Sims, helped reassure Nvidia's board as President…",
+   "checked": {
+    "at": "2026-12-15T13:17:46+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin crashes below $45,000 as Hyperliquid whales bet on further downside",
+   "url": "https://cryptoslate.com/bitcoin-crashes-below-45000-as-hyperliquid-whales-bet-on-further-downside/",
+   "publisher": "CryptoSlate",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by CryptoSlate on 2026-12-15T12:50: Bitcoin crashes below $45,000 as Hyperliquid whales bet on further downside. The article's own text: Hyperliquid accounted for nearly half of tracked Bitcoin liquidations as the cryptocurrency surrendered its recent recovery above $50,000. Image by CryptoSlate Liquidations BTC 1.99% · 24h Bitcoin crashes below $45,000 as Hyperliquid whales bet on further downside The decentralized exchange accounted for nearly half of tracked Bitcoin liquidations as bullish traders faced a $119 million wipeout in leveraged positions. Hyperliquid recorded $70.64 million in Bitcoin liquidations in two separate minutes on Monday, exceeding the entire weekend’s total by 45%. The selloff pushed Bitcoin below $45,000 less than a week after it reclaimed $50,000. The flagship cryptocurrency was trading at $44,814 at press time, down approximately 4%. Hyperliquid accounted for nearly half of the Bitcoin liquidations recorded by market trackers Corvan and Liqwall on Dec. 14, with approximately $121 million in positions forcibly closed on the decentralized perpetual futures exchange. Corvan recorded $240.6 million in Bitcoin liquidations across five exchanges, while Liqwall recorded $267 million across nine. Despite differences in exchange coverage, both trackers identified Hyperliquid as the largest liquidation venue. Bitcoin liquidation value across the exchanges each tracker counted for the Dec. 14 UTC session. The trackers list different exchanges and report different totals for some exchanges they…",
+   "checked": {
+    "at": "2026-12-15T13:17:46+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Despite the stock-market selloff, fund managers are still bullish. And that’s why Bank of America is still bearish.",
+   "url": "https://www.marketwatch.com/story/despite-the-stock-market-selloff-fund-managers-are-still-bullish-and-thats-why-bank-of-america-is-still-bearish-eba6f920?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by MarketWatch on 2026-12-15T11:53: Despite the stock-market selloff, fund managers are still bullish. And that’s why Bank of America is still bearish.",
+   "checked": {
+    "at": "2026-12-15T13:17:46+00:00",
+    "status": 401
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Market microstructure",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Market_microstructure",
+   "date": "2026-09-19",
+   "excerpt": "Market microstructure is a branch of finance concerned with the details of how exchange occurs in markets. While the theory of market microstructure applies to the exchange of real or financial assets, more evidence is available on the microstructure in the financial field due to the availability of transactions data from them. The major thrust of market microstructure research examines the ways in which the working processes of a market affect determinants of transaction costs, prices, quotes, volume, and trading behavior. In the twenty-first century, innovations have allowed an expansion into the study of the impact of market microstructure on the incidence of market abuse, such as insider trading, market manipulation and broker-client conflict.",
+   "checked": {
+    "at": "2026-12-15T13:17:46+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Bid–ask spread",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bid%E2%80%93ask_spread",
+   "date": "2026-02-21",
+   "excerpt": "The bid–ask spread is the difference between the prices quoted for an immediate sale (ask) and an immediate purchase (bid) for stocks, futures contracts, options, or currency pairs in some auction scenario. The size of the bid–ask spread in a security is one measure of the liquidity of the market and of the size of the transaction cost. If the spread is 0 then it is a frictionless asset.",
+   "checked": {
+    "at": "2026-12-15T13:17:46+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Liquidity, Information, and Infrequently Traded Stocks",
+   "url": "https://doi.org/10.1111/j.1540-6261.1996.tb04074.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "David A. Easley",
+    "Nicholas M. Kiefer",
+    "Maureen O’Hara"
+   ],
+   "date": "1996",
+   "cited_by": 1694,
+   "excerpt": "This article investigates whether differences in information-based trading can explain observed differences in spreads for active and infrequently traded stocks. Using a new empirical technique, we estimate the risk of information-based trading for a sample of New York Stock Exchange (NYSE) listed stocks. We use the information in trade data to determine how frequently new information occurs, the composition of trading when it does, and the depth of the market for different volume-decile stocks. Our most important empirical result is that the probability of information-based trading is lower for high volume stocks. Using regressions, we provide evidence of the economic importance of information-based trading on spreads.",
+   "checked": {
+    "at": "2026-12-15T13:17:47+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "2010 flash crash",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2010_flash_crash",
+   "date": "2026-12-04",
+   "excerpt": "The flash crash of May 6, 2010, also known as the crash of 2:45 or simply the flash crash, was a United States trillion-dollar flash crash which started at 2:32 p.m. EDT and lasted for approximately 36 minutes.",
+   "checked": {
+    "at": "2026-12-15T13:17:46+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "The Flash Crash: High‐Frequency Trading in an Electronic Market",
+   "url": "https://doi.org/10.1111/jofi.12498",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Andrei Kirilenko",
+    "Albert S. Kyle",
+    "Mehrdad Samadi"
+   ],
+   "date": "2017",
+   "cited_by": 1539,
+   "excerpt": "We study intraday market intermediation in an electronic market before and during a period of large and temporary selling pressure. On May 6, 2010, U.S. financial markets experienced a systemic intraday event—the Flash Crash—where a large automated selling program was rapidly executed in the E‐mini S&P 500 stock index futures market. Using audit trail transaction‐level data for the E‐mini on May 6 and the previous three days, we find that the trading pattern of the most active nondesignated intraday intermediaries (classified as High‐Frequency Traders) did not change when prices fell during the Flash Crash.",
+   "checked": {
+    "at": "2026-12-15T13:17:47+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "The Flash Crash: A Cautionary Tale About Highly Fragmented Markets",
+   "url": "https://doi.org/10.1287/mnsc.2018.3040",
+   "publisher": "Management Science",
+   "authors": [
+    "Albert J. Menkveld",
+    "Bart Zhou Yueshen"
+   ],
+   "date": "2018",
+   "cited_by": 143,
+   "excerpt": "A breakdown of cross-market arbitrage activity could make markets more fragile and result in price crashes. We provide suggestive evidence for this novel channel based on a high-frequency analysis of the most salient crash in recent history: The Flash Crash. We further show that such an event can be extremely costly for a large seller trading in a particular venue as the seller effectively relies on local liquidity supply only. These findings highlight the vulnerability of today’s highly fragmented markets. This paper was accepted by Gustavo Manso, finance.",
+   "checked": {
+    "at": "2026-12-15T13:17:47+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Deciphering the Liquidity and Credit Crunch 2007–2008",
+   "url": "https://doi.org/10.1257/jep.23.1.77",
+   "publisher": "The Journal of Economic Perspectives",
+   "authors": [
+    "Markus Konrad Brunnermeier"
+   ],
+   "date": "2009",
+   "cited_by": 4200,
+   "excerpt": "The financial market turmoil in 2007 and 2008 has led to the most severe financial crisis since the Great Depression and threatens to have large repercussions on the real economy. The bursting of the housing bubble forced banks to write down several hundred billion dollars in bad loans caused by mortgage delinquencies. At the same time, the stock market capitalization of the major banks declined by more than twice as much. While the overall mortgage losses are large on an absolute scale, they are still relatively modest compared to the $8 trillion of U.S. stock market wealth lost between October 2007, when the stock market reached an all-time high, and October 2008. This paper attempts to explain the economic mechanisms that caused losses in the mortgage market to amplify into such large dislocations and turmoil in the financial markets, and describes common economic threads that explain the plethora of market declines, liquidity dry-ups, defaults, and bailouts that occurred after the crisis broke in summer 2007.",
+   "checked": {
+    "at": "2026-12-15T13:17:47+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Effects of investor sentiment on stock volatility: new evidences from multi-source data in China’s green stock markets",
+   "url": "https://doi.org/10.1186/s40854-022-00381-2",
+   "publisher": "Financial Innovation",
+   "authors": [
+    "Yang Gao",
+    "Chengjie Zhao",
+    "Bianxia Sun"
+   ],
+   "date": "2022",
+   "cited_by": 152,
+   "excerpt": "The effect of investor sentiment on stock volatility is a highly attractive research question in both the academic field and the real financial industry. With the proposal of China's \"dual carbon\" target, green stocks have gradually become an essential branch of Chinese stock markets. Focusing on 106 stocks from the new energy, environmental protection, and carbon-neutral sectors, we construct two investor sentiment proxies using Internet text and stock trading data, respectively. The Internet sentiment is based on posts from Eastmoney Guba, and the trading sentiment comes from a variety of trading indicators. In addition, we divide the realized volatility into continuous and jump parts, and then investigate the effects of investor sentiment on different types of volatilities. Our empirical findings show that both sentiment indices impose significant positive impacts on realized, continuous, and jump volatilities, where trading sentiment is the main factor. We further explore the mediating effect of information asymmetry, measured by the volume-synchronized probability of informed trading (VPIN), on the path of investor sentiment affecting stock volatility. It is evidenced that investor sentiments are positively correlated with the VPIN, and they can affect volatilities through the VPIN. We then divide the total sample around the coronavirus disease 2019 (COVID-19) pandemic.…",
+   "checked": {
+    "at": "2026-12-15T13:17:47+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "Trading rules, competition for order flow and market fragmentation",
+   "url": "https://doi.org/10.1016/j.jfineco.2014.09.010",
+   "publisher": "Journal of Financial Economics",
+   "authors": [
+    "Amy Kwan",
+    "Ronald W. Masulis",
+    "Thomas H. McInish"
+   ],
+   "date": "2014",
+   "cited_by": 141,
+   "excerpt": "We investigate competition between traditional stock exchanges and new dark trading venues using an important difference in regulatory treatment. Securities and Exchange Commission required minimum pricing increments constrain some stock spreads, causing large limit order queues. Dark pools allow some traders to bypass existing limit order queues with minimal price improvement. Using a regression discontinuity design , we find that spread constraints significantly weaken exchanges׳ competitiveness. As more orders migrate to dark pools, the probability of subsequent order execution there increases, raising liquidity. The ability to circumvent time priority of displayed limit orders is one cause of the rapid rise in US equity market fragmentation.",
+   "checked": {
+    "at": "2026-12-15T13:17:47+00:00",
+    "status": 302
+   },
+   "n": 17
+  }
+ ],
+ "words": 897,
+ "read_min": 4,
+ "check": {
+  "supported": 21,
+  "partial": 8,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 5,
+  "gemini-3.5-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
