@@ -133,12 +133,13 @@ def call(parts, max_tokens=16384, tries=3):
         print(f"  moving to model {ai._model}")
 
 
-def transcribe(vid, dur):
+def transcribe(vid, dur, spans=None):
     url = f"https://www.youtube.com/watch?v={vid}"
     lines, lang = [], None
     # clips to do, in order; a clip whose answer covers far too little of its time is split in two and done again,
     # because the model sometimes stops writing partway through a clip
-    todo = [(s0, min(dur, s0 + CHUNK), 0) for s0 in range(0, dur, CHUNK)]
+    todo = [(s0, min(dur, s0 + CHUNK), 0) for s0 in range(0, dur, CHUNK)] if spans is None else \
+        [(a, b, 1) for a, b in spans]          # fill mode: only these holes, already small, split once more if thin
     while todo:
         start, end, depth = todo.pop(0)
         prompt = (f"Transcribe everything spoken in this clip of the video, from {start} s to {end} s of the whole "
@@ -234,11 +235,82 @@ def srt(lines):
     return "\n".join(f"{i}\n{ts(x['s'])} --> {ts(x['e'])}\n{fix(x['t'])}\n" for i, x in enumerate(lines, 1))
 
 
+def read_srt(path):
+    out = []
+    for blk in open(path, encoding="utf-8").read().strip().split("\n\n"):
+        ls = blk.strip().split("\n")
+        if len(ls) < 3 or "-->" not in ls[1]:
+            continue
+        a, b = [secs(x.strip().replace(",", ".")) for x in ls[1].split("-->")]
+        out.append({"s": a, "e": b, "t": " ".join(ls[2:])})
+    return out
+
+
+def holes(lines, dur, gap=30):
+    """Stretches of more than `gap` seconds with no subtitle line (start and end of the video included)."""
+    edges = [0.0] + [t for x in lines for t in (x["s"], x["e"])] + [float(dur)]
+    out = []
+    for i in range(0, len(edges) - 1, 2):
+        a, b = edges[i], edges[i + 1]
+        if b - a > gap:
+            out.append((max(0, int(a) - 1), min(dur, int(b) + 2)))
+    return out
+
+
+def fill(v, done):
+    """Fill the holes in a video's existing tracks: transcribe only the empty stretches, translate, merge."""
+    vid, dur = v["id"], int(v["dur"])
+    lang = done[vid]["lang"]
+    have = {lg: read_srt(os.path.join(DIR, vid, f"{lg}.srt")) for lg in LANGS}
+    spans = holes(have[lang], dur)
+    if not spans:
+        print(f"  {vid}: no holes")
+        return 0
+    print(f"  {vid}: holes {spans}")
+    _, new = transcribe(vid, dur, spans)
+    new = [x for x in new if not any(y["s"] < x["e"] - 0.3 and x["s"] < y["e"] - 0.3 for y in have[lang])]
+    if not new:
+        return 0
+    add = {lang: new}
+    for dst in LANGS:
+        if dst != lang:
+            add[dst] = translate(new, lang, dst)
+    for lg in LANGS:
+        ls = sorted(have[lg] + add[lg], key=lambda x: x["s"])
+        for a, b in zip(ls, ls[1:]):
+            if a["e"] > b["s"]:
+                a["e"] = max(a["s"] + 0.5, b["s"] - 0.05)
+        body = srt(ls)
+        assert not BAD.search(body), f"{vid}/{lg}: a forbidden spelling survived"
+        open(os.path.join(DIR, vid, f"{lg}.srt"), "w", encoding="utf-8").write(body)
+    done[vid]["lines"] = len(have[lang]) + len(new)
+    done[vid]["filled"] = time.strftime("%Y-%m-%d")
+    return len(new)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ids", default="")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--fill", default="", help="ids whose existing tracks have holes to fill")
     a = ap.parse_args()
+    if a.fill:
+        queue = {x["id"]: x for x in json.load(open(QUEUE, encoding="utf-8"))}
+        done = json.load(open(DONE, encoding="utf-8"))
+        print(ai.pool_note())
+        for vid in [i.strip() for i in a.fill.split(",") if i.strip()]:
+            print(f"== fill {vid}")
+            try:
+                print(f"  {vid}: {fill(queue[vid], done)} lines added")
+            except ai.QuotaError as e:
+                print(f"stopping: {e}")
+                break
+            except Exception as e:  # noqa: BLE001
+                print(f"  {vid} failed: {e}")
+            finally:
+                json.dump(done, open(DONE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(ai.pool_report())
+        return
     queue = json.load(open(QUEUE, encoding="utf-8"))
     done = json.load(open(DONE, encoding="utf-8")) if os.path.exists(DONE) else {}
     want = [x for x in queue if x["id"] not in done]

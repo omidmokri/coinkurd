@@ -14,6 +14,10 @@ on:
         description: "at most this many videos (0: as far as the quota goes)"
         required: false
         default: "0"
+      fill:
+        description: "fill the empty stretches in these videos' existing tracks first (ids, comma separated)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -79,7 +83,11 @@ jobs:
       - run: pip install -q requests
       - name: Make subtitles
         env: { PYTHONUNBUFFERED: "1" }
-        run: python scripts/yt_subs.py --ids "${{ inputs.ids }}" --limit "${{ inputs.limit }}"
+        run: |
+          if [ -n "${{ inputs.fill }}" ]; then python scripts/yt_subs.py --fill "${{ inputs.fill }}"; fi
+          if [ -n "${{ inputs.ids }}" ] || [ -z "${{ inputs.fill }}" ]; then
+            python scripts/yt_subs.py --ids "${{ inputs.ids }}" --limit "${{ inputs.limit }}"
+          fi
       - name: Save
         if: always()
         run: |
