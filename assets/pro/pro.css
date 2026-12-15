@@ -1434,3 +1434,14 @@ html.pm-mob .pm-modal.pm-sxm2 .pm-mbox{height:var(--pm-sh,90dvh)}
 .pm-srz{display:none}@media (min-width:900px){#pro .pm-side{position:relative}#pro .pm-spanel{width:var(--pm-sw,300px)}#pro .pm-srz{display:block;position:absolute;top:0;bottom:0;left:-3px;width:7px;z-index:8;cursor:col-resize;touch-action:none}#pro .pm-srz:hover,#pro.pm-sizing .pm-srz{background:linear-gradient(to right,transparent 2px,#2962ff 2px,#2962ff 4px,transparent 4px)}#pro.pm-sizing,#pro.pm-sizing *{cursor:col-resize!important;user-select:none}#pro.pm-noside .pm-srz,#pro.pm-sidepine .pm-srz{display:none}#pro.pm-sidepine .pm-spanel{width:min(560px,44vw)}}
 #pro .pm-tarr.pm-tarrz{opacity:.35;cursor:default}
 #pro .pm-wn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#pro .pm-wr .pm-wc,#pro .pm-wr .pm-wp{white-space:nowrap}
+/* owner 2026-12-15: indicator names a little larger, and the name of an indicator that is on in turquoise (off ones stay dim) */
+#pro .pm-linds .pm-li,#pro .pm-plg .pm-li{font-size:13px}
+html.pm-mob #pro .pm-linds .pm-li,html.pm-mob #pro .pm-plg .pm-li{font-size:13px}
+#pro .pm-li:not(.off)>.pm-ln{color:#2dd4bf;font-weight:600}
+#pro.pm-light .pm-li:not(.off)>.pm-ln{color:#0d8f84}
+/* owner 2026-12-15, TradingView's «scroll to the most recent bar» arrow (app.js rtUpd) */
+.pm-rtb{position:absolute;z-index:6;width:30px;height:30px;border-radius:50%;display:none;align-items:center;justify-content:center;padding:0;border:1px solid rgba(255,255,255,.16);background:rgba(30,32,38,.92);color:#e6e6e3;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.pm-rtb.on{display:inline-flex}
+.pm-rtb:hover{background:#2dd4bf;color:#062a26;border-color:#2dd4bf}
+#pro.pm-light .pm-rtb{background:#fff;color:#20201e;border-color:rgba(0,0,0,.16)}
+html.pm-mob #pro .pm-rtb{width:38px;height:38px}
