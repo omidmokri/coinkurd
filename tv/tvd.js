@@ -430,7 +430,7 @@
     el.innerHTML = '<div class="pn-top"><img src="/assets/logo-h.webp" alt=""><div class="pn-brand"><b>تلویزیون انتخاب</b><span class="pn-live"><i></i>زنده</span></div><span class="pn-clk" id="pnClk"></span></div>' +
       '<div class="pn-hd" id="pnHd"><span class="pn-k" id="pnK"></span><h1 class="pn-t" id="pnT"></h1></div>' +
       '<div class="pn-body i" id="pnBody"><iframe id="pnFrame" title="entekhab.net" scrolling="no" tabindex="-1"></iframe><div class="pn-cd tv-type on" id="pnCard"></div>' +
-      '<div class="pn-id" id="pnId"><img src="/assets/logo-h.webp" alt=""><small id="pnIdK">زنده</small><b id="pnIdT">تلویزیون انتخاب</b><p id="pnIdD">بازار، خبر و اندیکاتورهای کانال؛ ۲۴ ساعته</p></div></div>' +
+      '<div class="pn-id" id="pnId"><img src="/assets/logo-h.webp" alt=""><small id="pnIdK"></small><b id="pnIdT">بازار، خبر و اندیکاتورهای کانال</b><p id="pnIdD">۲۴ ساعته، از entekhab.net</p></div></div>' +
       '<div class="pn-px" id="pnPx"></div><div class="pn-nw" id="pnNw"><span class="pn-tag" id="pnNwK"></span><p id="pnNwT"></p></div><div class="pn-pg"><i id="pnPg"></i></div>';
     d.body.appendChild(el); de.classList.add('tv-dual'); PN = el;
     $('pnFrame').addEventListener('load', pnLoaded);
