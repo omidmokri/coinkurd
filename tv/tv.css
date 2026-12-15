@@ -270,7 +270,6 @@ html.tv-stream,html.tv-stream body{cursor:none}
 .tv-tgq #tvTgQr{width:70px;height:70px;background:#fff;border-radius:6px;padding:4px;flex:none}
 .tv-tgq #tvTgQr svg{width:100%;height:100%;display:block}
 .tv-tgq b{font-size:13.5px;font-weight:800;color:#fff;line-height:1.3}
-.tv-bot .tv-px,.tv-bot .tv-crawl{margin-left:196px}
 .tv-dash{display:none!important}
 .tv-scr.hold{opacity:0!important}
 .cd-in{display:flex;flex-direction:column;gap:inherit;align-items:inherit;justify-content:flex-start;text-align:inherit;width:100%;min-height:0;flex:none}
@@ -324,3 +323,7 @@ html.tv-stream,html.tv-stream body{cursor:none}
 .sl-dots i{width:34px;height:6px;border-radius:3px;background:rgba(255,255,255,.18);transition:background .5s}
 .sl-dots i.on{background:linear-gradient(90deg,#8b5cf6,#22d3ee)}
 .sl .s span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.sl .s span em{display:block}
+/* the QR comes and goes (once an hour); the footer keeps its full width */
+.tv-tgq{width:auto!important;padding:0 16px 0 10px!important;opacity:0;visibility:hidden;transform:translateX(-30px);transition:opacity 3.5s ease,transform 1.2s cubic-bezier(.2,.9,.2,1),visibility 0s 3.5s;border-radius:0 14px 0 0}
+.tv-tgq.on{opacity:1;visibility:visible;transform:none;transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.9,.2,1)}
+.tv-tgq b{font-size:17px!important;letter-spacing:.3px}

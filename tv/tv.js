@@ -421,8 +421,15 @@
     clearTimeout(timer); timer = setTimeout(next, sc.dur * 1000 + TC_MS);
   }
   var TC_MS = 4600;
+  /* the channel's QR: about once an hour, for a short while over the footer's corner, then it fades away (Omid, Dec 15) */
+  var qrAt = Q.get('qr') === '1' ? 0 : Date.now() - 3600e3 + 5 * 60e3;
+  function qrMoment() {
+    if (Date.now() - qrAt < 3600e3) return; qrAt = Date.now();
+    var q = $('tvTgq'); q.classList.add('on'); setTimeout(function () { q.classList.remove('on'); }, 40000);
+  }
   function next() {
     if (NEWV) { location.reload(); return; }
+    qrMoment();
     if (!QUEUE.length) chapter();
     var sc = QUEUE.shift(); if (!sc) sc = quoteScene();
     play(sc);
