@@ -78,6 +78,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q requests
       - name: Make subtitles
+        env: { PYTHONUNBUFFERED: "1" }
         run: python scripts/yt_subs.py --ids "${{ inputs.ids }}" --limit "${{ inputs.limit }}"
       - name: Save
         if: always()

@@ -176,7 +176,7 @@ def transcribe(vid, dur):
         edges = [start] + [t for x in sorted(clip, key=lambda x: x["s"]) for t in (x["s"], x["e"])] + [end]
         hole = max((edges[i + 1] - edges[i] for i in range(0, len(edges) - 1, 2)), default=span)
         thin = span >= 60 and (covered < 0.4 * span or last < end - 0.35 * span or hole > max(40, 0.3 * span))
-        if thin and depth < 2 and (clip or depth == 0):
+        if thin and depth < 2:
             mid = start + span // 2
             print(f"  {vid} {start}-{end}s covers only {covered:.0f}s, splitting it")
             todo[:0] = [(start, mid, depth + 1), (mid, end, depth + 1)]
