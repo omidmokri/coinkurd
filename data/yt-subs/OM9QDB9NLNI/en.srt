@@ -1,271 +1,371 @@
 1
-00:00:00,000 --> 00:00:01,200
+00:00:00,000 --> 00:00:01,250
 Hello.
 
 2
-00:00:01,200 --> 00:00:05,700
-Welcome to part six of the 15-part ODM training series.
+00:00:01,250 --> 00:00:06,130
+Welcome to part six of the fifteen-part ODM training series.
 
 3
-00:00:06,200 --> 00:00:13,500
-This educational documentary is based exactly on chapter six of Omid Dabbaghchi Mokri's book.
+00:00:06,130 --> 00:00:12,830
+This educational documentary is prepared strictly based on chapter six of the book by Omid Dabbaghchi Mokri.
 
 4
-00:00:13,800 --> 00:00:20,500
-We are going to examine the scientific and precise facts of trading filters without any exaggeration or illusions.
+00:00:12,830 --> 00:00:20,310
+Here we are going to examine the scientific and precise realities of trading filters without any exaggeration or illusions.
 
 5
-00:00:21,000 --> 00:00:25,000
-In this part, we will first examine the basic concepts and rules of filters.
+00:00:21,130 --> 00:00:25,430
+In this part, we first review the basic concepts and rules of filters.
 
 6
-00:00:25,300 --> 00:00:28,500
-Then we will move on to trend filters and ATR percentiles.
+00:00:25,430 --> 00:00:28,530
+Then we move on to trend filters and the ATR percentile.
 
 7
-00:00:28,800 --> 00:00:33,500
-Next, we will put volume, structure, and funding under the microscope.
+00:00:28,530 --> 00:00:33,370
+Next, we put volume, structure, and funding under the magnifying glass.
 
 8
-00:00:33,800 --> 00:00:36,800
-We'll learn the rule for determining total fractional size.
+00:00:33,370 --> 00:00:36,940
+We learn the rule for determining total fractional volume.
 
 9
-00:00:37,100 --> 00:00:40,500
-We'll get familiar with the risks of combining filters and overfitting.
+00:00:36,940 --> 00:00:41,670
+We get familiar with the danger of combining filters and its preprocessing.
 
 10
-00:00:40,800 --> 00:00:45,500
-And finally, we'll see what real market data actually shows us.
+00:00:41,670 --> 00:00:45,690
+And finally, we see what real market data is actually showing us.
 
 11
-00:00:46,500 --> 00:00:48,500
-Alright, let's start with the first part.
+00:00:46,560 --> 00:00:49,310
+Well, we start our work with the first section.
 
 12
-00:00:48,800 --> 00:00:51,500
-The concept and basic rules of filters.
+00:00:49,310 --> 00:00:51,560
+Concept and basic rules of filters.
 
 13
-00:00:51,800 --> 00:00:55,500
-What does a filter actually change in our trading system?
+00:00:51,560 --> 00:00:55,430
+What on earth does a filter actually change in our trading system?
 
 14
-00:00:56,200 --> 00:00:59,500
-Look, a filter is just a rule.
+00:00:56,440 --> 00:01:04,379
+Look, a filter is solely a rule that eliminates some of the possible inputs we have.
 
 15
-00:00:59,800 --> 00:01:03,500
-It simply removes some of our potential entries.
+00:01:04,379 --> 00:01:05,590
+And that is its entire job.
 
 16
-00:01:03,800 --> 00:01:05,500
-And that's all it does.
+00:01:05,590 --> 00:01:11,390
+Pay attention, a filter does not create any new trades for you at all.
 
 17
-00:01:05,800 --> 00:01:09,500
-Note that a filter doesn't create new trades for you at all.
+00:01:11,390 --> 00:01:18,430
+It just acts like a sieve that makes the size of our statistical sample smaller
 
 18
-00:01:09,800 --> 00:01:12,500
-It just acts like a sieve.
+00:01:18,430 --> 00:01:21,330
+and inherently increases uncertainty.
 
 19
-00:01:12,800 --> 00:01:18,500
-It reduces our sample size and inherently increases uncertainty.
+00:01:21,990 --> 00:01:28,080
+This means evaluating any trading tool is purely a ruthless statistical comparison.
 
 20
-00:01:19,000 --> 00:01:23,500
-This means evaluating any trading tool is just a brutal statistical comparison.
+00:01:28,080 --> 00:01:29,150
+A comparison of what?
 
 21
-00:01:23,800 --> 00:01:25,500
-Comparison of what?
+00:01:29,150 --> 00:01:34,620
+A comparison of the universe of all inputs with the smaller universe called
 
 22
-00:01:25,800 --> 00:01:33,500
-Comparing the world of all entries with a smaller world called entries that passed the filter.
+00:01:34,620 --> 00:01:37,400
+inputs that passed through the filter.
 
 23
-00:01:33,800 --> 00:01:37,500
-This is the only way to know if our tool actually works or not.
+00:01:37,940 --> 00:01:43,730
+This is the only way to figure out if our tool actually works or not.
 
 24
-00:01:38,200 --> 00:01:42,500
-That's why you must record these three items in your trading journal.
+00:01:44,590 --> 00:01:49,110
+For this reason, you must definitely record these three items in your trading journal:
 
 25
-00:01:42,800 --> 00:01:45,500
-Number of passing entries.
+00:01:49,810 --> 00:01:52,210
+The number of passing inputs,
 
 26
-00:01:45,800 --> 00:01:48,500
-Average R of passing entries.
+00:01:53,110 --> 00:01:55,890
+the average R of the passing inputs,
 
 27
-00:01:48,800 --> 00:01:51,500
-And the average R of the removed entries.
+00:01:56,320 --> 00:01:59,550
+and the average R of the eliminated inputs.
 
 28
-00:01:51,800 --> 00:01:53,500
-Why?
+00:02:00,160 --> 00:02:11,760
+Why? Because a filter is only valuable when the trades it eliminates have a worse mathematical result than the ones it keeps.
 
 29
-00:01:53,800 --> 00:02:00,500
-Because a filter is only valuable if the trades it removes have mathematically worse results.
+00:02:12,840 --> 00:02:19,730
+We reach the second section; trend filters and the ATR percentile,
 
 30
-00:02:00,800 --> 00:02:03,500
-Compared to the ones it keeps.
+00:02:19,730 --> 00:02:27,280
+which includes the ADX indicator, the 20 EMA, and volatility regime review.
 
 31
-00:02:04,000 --> 00:02:07,500
-We now reach the second part: trend filters and ATR percentile.
+00:02:28,110 --> 00:02:34,510
+The trend filter in ODM has a completely scientific basis and works based on interval autocorrelation.
 
 32
-00:02:07,800 --> 00:02:14,500
-This includes the ADX indicator, 200 EMA, and volatility regime analysis.
+00:02:34,510 --> 00:02:40,190
+Here we combine the ADX, the 20 EMA, and the higher timeframe trend.
 
 33
-00:02:15,000 --> 00:02:18,500
-The trend filter in ODM has a completely scientific basis.
+00:02:40,190 --> 00:02:46,420
+As shown in the ODM book example, an ADX below 20 is considered the border of a weak trend.
 
 34
-00:02:18,800 --> 00:02:21,500
-It operates based on the autocorrelation of intervals.
+00:02:46,420 --> 00:02:48,490
+But what is the common mistake made by traders?
 
 35
-00:02:21,800 --> 00:02:25,500
-Here, we combine ADX, 200 EMA, and the higher timeframe trend.
+00:02:49,170 --> 00:02:54,540
+Many think that a high ADX number means you should jump into a trade right now.
 
 36
-00:02:25,800 --> 00:02:29,500
-As mentioned in the ODM book, an ADX below 20 is considered a weak trend boundary.
+00:02:54,540 --> 00:03:01,790
+While this indicator is often lagging and only confirms the existence of a trend in the past,
 
 37
-00:02:29,800 --> 00:02:32,500
-But what is the common mistake traders make?
+00:03:01,790 --> 00:03:04,840
+not that the trend will necessarily continue.
 
 38
-00:02:32,800 --> 00:02:36,500
-Many think a high ADX number means you should enter a trade right now.
+00:03:05,610 --> 00:03:10,100
+The next filter is the ATR percentile, which focuses on the phenomenon of volatility clustering.
 
 39
-00:02:36,800 --> 00:02:41,500
-While this indicator often just confirms the existence of a past trend with a lag.
+00:03:10,100 --> 00:03:15,840
+This filter measures the current volatility rank over the past 500 candles
 
 40
-00:02:41,800 --> 00:02:44,500
-It does not necessarily mean that the trend will continue.
+00:03:15,840 --> 00:03:18,810
+so we can figure out the market's volatility regime.
 
 41
-00:02:45,000 --> 00:02:48,500
-The next filter is the ATR percentile, which focuses on volatility clustering.
+00:03:18,810 --> 00:03:22,940
+The dangerous mistake here is mistaking a low percentile for a low-risk and safe market.
 
 42
-00:02:48,800 --> 00:02:52,500
-This filter measures the current volatility rank over the last 500 candles.
+00:03:22,940 --> 00:03:29,680
+The biggest hidden danger is trading in a very calm market with a very tight stop loss.
 
 43
-00:02:52,800 --> 00:02:55,500
-This helps us understand the market's volatility regime.
+00:03:29,680 --> 00:03:35,110
+This is precisely where the fixed cost of fees can swallow up your entire edge.
 
 44
-00:02:55,800 --> 00:02:59,500
-A dangerous mistake here is confusing a low percentile with a low-risk, safe market.
+00:03:35,750 --> 00:03:41,730
+Part three; volume, structure, and funding.
 
 45
-00:02:59,800 --> 00:03:04,500
-The biggest hidden danger is trading in a very quiet market with a very tight stop loss.
+00:03:41,730 --> 00:03:48,000
+Here we want to examine VWAP, logical stop loss, and the dangers of crowded positioning.
 
 46
-00:03:04,800 --> 00:03:09,500
-This is exactly where fixed commission costs can eat up all your edge.
+00:03:48,720 --> 00:03:54,340
+The relative volume and VWAP filter is based on the idea that a move with high volume
 
 47
-00:03:10,000 --> 00:03:12,500
-Part three: volume, structure, and funding.
+00:03:54,340 --> 00:03:56,420
+carries more information within itself.
 
 48
-00:03:12,800 --> 00:03:17,500
-Here we want to examine VWAP, logical stop loss, and the risks of crowded positioning.
+00:03:56,420 --> 00:04:04,660
+Its job in ODM is to compare volume with the average of the past 20 candles and the VWAP side
 
 49
-00:03:18,000 --> 00:03:22,500
-The relative volume and VWAP filter is based on the idea that high-volume moves carry more information.
+00:04:04,660 --> 00:04:07,940
+so that unsupported breakouts get filtered out.
 
 50
-00:03:22,800 --> 00:03:27,500
-Its job in ODM is to compare volume with the 20-candle average and the VWAP side.
+00:04:07,940 --> 00:04:14,910
+But watch out, you shouldn't ignore the natural effect of the time of day on trading volume.
 
 51
-00:03:27,800 --> 00:03:30,500
-This is to filter out unsupported breakouts.
+00:04:14,910 --> 00:04:17,600
+Not every high volume means the collective will of the market.
 
 52
-00:03:30,800 --> 00:03:36,500
-But be careful not to ignore the natural effect of the time of day on trading volume.
+00:04:18,329 --> 00:04:20,670
+What about a structure-based stop loss?
 
 53
-00:03:36,800 --> 00:03:39,500
-Not every high volume represents the collective will of the market.
+00:04:20,670 --> 00:04:26,390
+Scientifically, your exit should be precisely at the point where your trade plan's hypothesis is invalidated.
 
 54
-00:03:40,000 --> 00:03:42,500
-What about a stop loss based on structure?
-
-55
-00:03:42,800 --> 00:03:47,500
-Scientifically, your exit should be exactly where your trading plan hypothesis is invalidated.
-
-56
-00:03:47,800 --> 00:03:51,500
+00:04:26,390 --> 00:04:32,220
 In ODM, this means placing the stop loss behind the last 20-candle swing.
 
+55
+00:04:32,220 --> 00:04:37,960
+The statistical result of this is that the trade size is automatically determined based on this structural distance.
+
+56
+00:04:37,960 --> 00:04:45,550
+And please don't forget that moving the stop loss after entry is an extremely damaging mistake.
+
 57
-00:03:51,800 --> 00:03:56,500
-The statistical result is that the trade size is automatically determined by this structural distance.
-
-58
-00:03:56,800 --> 00:04:01,500
-And please do not forget that moving your stop loss after entry is a highly damaging mistake.
-
-59
-00:04:02,000 --> 00:04:05,500
+00:04:46,200 --> 00:04:50,490
 For crypto markets, we have the funding and open interest filter.
 
-60
-00:04:05,800 --> 00:04:09,500
-We compare the current funding with the 80th percentile of the past to gauge the risk of crowded positioning.
+58
+00:04:50,490 --> 00:04:55,660
+We compare the current funding with the past 80th percentile to gauge the risk of crowded positioning.
 
-61
-00:04:09,800 --> 00:04:13,500
-But don't get it wrong, a high funding rate doesn't necessarily mean the market will reverse immediately.
-
-62
-00:04:13,800 --> 00:04:20,500
-Instead, its direct effect is imposing a definite cost for holding your position, which eats into your final profit even if the trend continues.
-
-63
-00:04:21,000 --> 00:04:23,500
-Moving on to the fourth section.
-
-64
+59
 00:05:00,000 --> 00:05:03,000
-The rule for position sizing with all its nuances.
+The rule for sizing positions with fractional Kelly.
 
-65
-00:05:03,000 --> 00:05:08,000
+60
+00:05:03,000 --> 00:05:07,000
 And how we should control the risk of overestimation in our positions.
 
+61
+00:05:08,000 --> 00:05:14,000
+The complete general formula maximizes theoretical growth, which in this example is 10.
+
+62
+00:05:15,000 --> 00:05:20,000
+But in the real world, the smallest calculation mistake can cause a disaster.
+
+63
+00:05:21,000 --> 00:05:32,000
+That's why using a fraction of the total, like a quarter which here is 2.5, gives you an excellent and vital safety margin against estimation errors.
+
+64
+00:05:33,000 --> 00:05:44,000
+Now why is the 2 percent figure so important? Because real markets are full of devastating fat-tailed events, like weekend price gaps or sudden news.
+
+65
+00:05:44,000 --> 00:05:54,000
+For this reason, within the ODM framework, a strict and absolute 2 percent risk cap is applied to fractional total calculations to guarantee your account's survival.
+
 66
-00:05:08,000 --> 00:05:15,000
-The full Kelly formula maximizes theoretical growth, which in this example is 10.
+00:05:55,000 --> 00:06:00,000
+Part five, combining filters and the danger of overestimation.
 
 67
-00:05:15,000 --> 00:05:21,000
-But in the real world, the smallest calculation error can lead to disaster.
+00:06:00,000 --> 00:06:07,000
+This is what we call the jungle of branching paths, and you must strictly avoid it.
 
 68
-00:05:21,000 --> 00:05:33,000
-That's why using a fraction of Kelly, like a quarter-Kelly which is 2.5 here, gives you a vital safety margin against estimation errors.
+00:06:08,000 --> 00:06:12,000
+The number 31 shows us a deadly statistical illusion.
+
+69
+00:06:12,000 --> 00:06:22,000
+If you have 1000 initial entries and want to combine 5 independent filters, each giving way to only half of the setups,
+
+70
+00:06:22,000 --> 00:06:33,000
+in the end, exactly and only 31 trades are left for you, and backtesting on just 31 trades is statistically completely meaningless and worthless.
+
+71
+00:06:34,000 --> 00:06:41,000
+And this is precisely the definition of overestimation. Meaning you found the best parameter combination based on past data,
+
+72
+00:06:41,000 --> 00:06:48,000
+which looks great on paper, but its actual average return in the real market will definitely be zero.
+
+73
+00:06:49,000 --> 00:06:52,000
+We've reached part six, what the data showed.
+
+74
+00:06:52,000 --> 00:07:00,000
+Let's examine the real, unretouched results of these filters in crypto, forex, and metals markets.
+
+75
+00:07:01,000 --> 00:07:04,000
+This rigorous research was conducted on nearly 90,000 random entries.
+
+76
+00:07:05,000 --> 00:07:07,000
+The data is overwhelmingly striking.
+
+77
+00:07:07,000 --> 00:07:12,000
+After the Holm statistical correction, the number of filters that reached statistical significance
+
+78
+00:07:12,000 --> 00:07:14,000
+was exactly zero.
+
+79
+00:07:15,000 --> 00:07:18,000
+The trend filter let only 26.3 percent through.
+
+80
+00:07:18,000 --> 00:07:21,000
+Sufficient volatility, 34.3 percent.
+
+81
+00:07:21,000 --> 00:07:27,000
+The volume and VWAP filter, by letting through only 19.1 percent of trades,
+
+82
+00:07:27,000 --> 00:07:30,000
+had a very small and unconfirmed improvement.
+
+83
+00:07:30,000 --> 00:07:35,000
+The effect of the structure filter, with a passing share of 34.6 percent, was negative.
+
+84
+00:07:35,000 --> 00:07:39,000
+And the funding effect, with 83.3 percent passing, was completely zero.
+
+85
+00:07:40,000 --> 00:07:42,000
+So what is the quick and scientific conclusion of this chapter?
+
+86
+00:07:42,000 --> 00:07:46,000
+Filters only make your sample size smaller.
+
+87
+00:07:46,000 --> 00:07:53,000
+They can never magically create a mathematical edge for an edge-free and random entry.
+
+88
+00:07:53,000 --> 00:08:01,000
+If your strategy until today has been based purely on adding filters to a weak entry,
+
+89
+00:08:01,000 --> 00:08:06,000
+you must know that a filter alone does not perform any miracles.
+
+90
+00:08:06,000 --> 00:08:09,000
+This is a mathematical reality in financial markets.
+
+91
+00:08:09,000 --> 00:08:16,000
+Make sure to do the end-of-chapter exercises in the book so these concepts are deeply ingrained in your mind.
+
+92
+00:08:16,000 --> 00:08:21,000
+And finally, check out the ODM tool for free on the live Entekhab market:
+
+93
+00:08:21,000 --> 00:08:24,000
+entekhab.net/market

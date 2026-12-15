@@ -1,0 +1,311 @@
+1
+00:00:00,000 --> 00:00:05,460
+Part 3 of ODM, written by Omid Dabbaghchi Mokri.
+
+2
+00:00:05,460 --> 00:00:11,750
+The plan you create on paper faces two important realities in a real account.
+
+3
+00:00:11,750 --> 00:00:18,250
+First: just as there is a room and a small entry, sometimes it is larger than the entire edge of the strategy.
+
+4
+00:00:18,250 --> 00:00:26,560
+Second: the plan alone does not speak of the smallest room, while size has the most impact on a trader's survival.
+
+5
+00:00:26,560 --> 00:00:29,830
+This part is based on two main principles.
+
+6
+00:00:29,830 --> 00:00:32,720
+First: cost follows performance, not money.
+
+7
+00:00:32,720 --> 00:00:38,860
+Two dollars in trade fee, depending on the stop loss, can be two percent of your risk or some other percentage.
+
+8
+00:00:38,860 --> 00:00:42,920
+Second: size comes from risk, not leverage.
+
+9
+00:00:42,920 --> 00:00:49,340
+The numbers in these examples are estimated and hypothetical, so always adjust your own exchange table.
+
+10
+00:00:50,140 --> 00:00:54,430
+The cost of each trade is divided into four groups.
+
+11
+00:00:54,430 --> 00:00:59,980
+The first group is explicit cost, like trade fees on exchanges and commissions in forex.
+
+12
+00:00:59,980 --> 00:01:05,500
+The second group is implicit cost and execution itself, which includes spread and slippage.
+
+13
+00:01:05,500 --> 00:01:12,840
+The third group is holding cost, funding fees in perpetual contracts, and swaps in forex and metals.
+
+14
+00:01:12,840 --> 00:01:17,530
+The fourth group is the opportunity cost of capital locked in margin.
+
+15
+00:01:17,530 --> 00:01:23,690
+All these costs are calculated the same way for winning and losing trades, and their impact is always negative.
+
+16
+00:01:23,690 --> 00:01:27,720
+To measure cost with a common unit, we use 4.
+
+17
+00:01:27,720 --> 00:01:34,020
+Cost in R: equal to the total cost percentage divided by the stop loss percentage.
+
+18
+00:01:34,020 --> 00:01:40,910
+The closer the stop loss, the larger the position size for the same risk, and the cost in R increases by the same proportion.
+
+19
+00:02:22,270 --> 00:02:25,450
+On exchanges, there are two types of trading fees.
+
+20
+00:02:25,450 --> 00:02:34,910
+A maker places a limit order in the order book and provides liquidity to the market, while a taker gets filled immediately and takes liquidity.
+
+21
+00:02:34,910 --> 00:02:42,240
+In close examples from standard levels, the maker fee is 0.02 percent and the taker fee is 0.05 percent.
+
+22
+00:02:42,240 --> 00:02:49,580
+It is important to know that the fee is calculated on the notional value, not the margin, and entry and exit fees are charged twice.
+
+23
+00:02:49,580 --> 00:02:58,690
+As seen in table three for a two percent stop loss, a taker entry and exit is 0.1 percent, meaning 0.05R.
+
+24
+00:02:58,690 --> 00:03:04,280
+A maker entry and taker exit becomes 0.035R.
+
+25
+00:03:04,280 --> 00:03:07,310
+And both sides as maker is 0.02R.
+
+26
+00:03:07,310 --> 00:03:11,750
+But a limit order does not always get filled and can suffer from unfavorable skipping.
+
+27
+00:03:11,750 --> 00:03:16,440
+That is why the ODM research cautiously applies the taker fee to all executions.
+
+28
+00:03:58,150 --> 00:04:04,480
+Slippage is the difference between the expected price and the actual fill price.
+
+29
+00:04:04,480 --> 00:04:06,980
+This comes from three sources.
+
+30
+00:04:06,980 --> 00:04:12,090
+Half the spread, order book depth, and price movement speed during news or volatility.
+
+31
+00:04:12,090 --> 00:04:17,060
+Stop loss slippage is usually larger because the price moves rapidly against you.
+
+32
+00:04:17,060 --> 00:05:00,000
+When the gap causes your loss to exceed 1R, let's look at a Bitcoin chart example, an account of 10,000 dollars and a risk of one percent meaning 100 dollars, buying at 60,000 and stop loss at 58,200 which is three percent away, with a breakout downwards of 0.055 BTC with a notional value of 3,300 dollars and a risk of 99 dollars, where fees on both sides are 3 dollars and 30 cents and a slippage of 0.02 percent on each side is 1 dollar and 32 cents, total cost is 4 dollars and 62 cents meaning 0.047R so hitting the stop loss becomes minus 1.047R.
+
+33
+00:10:00,000 --> 00:10:05,000
+This shows that capital protection is more important than anything else.
+
+34
+00:10:05,000 --> 00:10:12,000
+The second reason for keeping risk fixed is the chain of drawdowns.
+
+35
+00:10:12,000 --> 00:10:18,000
+Every strategy only has the capacity for four consecutive mathematical drawdowns.
+
+36
+00:10:18,000 --> 00:10:25,000
+You might face eight or ten consecutive drawdowns.
+
+37
+00:10:25,000 --> 00:10:32,000
+Table 3-6 shows how much the account capital drops after eight and ten consecutive drawdowns.
+
+38
+00:10:32,000 --> 00:10:38,000
+With a risk of 1 percent, eight drawdowns drop it by 7.73 percent and ten drawdowns by only 9.56 percent.
+
+39
+00:10:38,000 --> 00:10:43,000
+Which is easily recoverable.
+
+40
+00:10:43,000 --> 00:10:49,000
+With a risk of 2 percent, the drop reaches 14.92 percent and
+
+41
+00:11:15,290 --> 00:11:18,890
+Misunderstanding the leverage concept is the cause of many losses.
+
+42
+00:11:19,030 --> 00:11:24,090
+In futures, leverage only determines how much of your initial account balance you risk.
+
+43
+00:11:24,220 --> 00:11:28,590
+Initial margin equals notional value divided by leverage.
+
+44
+00:11:28,830 --> 00:11:32,790
+Leverage itself does not change the notional value, profit, and loss.
+
+45
+00:11:33,090 --> 00:11:39,690
+Look at the top of table three for a 2,000 dollar position with a stop loss of 500 on a 10,000 dollar account.
+
+46
+00:11:39,800 --> 00:11:43,100
+With 1x leverage, 2,000 dollars of margin is locked.
+
+47
+00:11:43,350 --> 00:11:44,950
+With 2x, 1,000 dollars.
+
+48
+00:11:45,410 --> 00:11:47,010
+With 5x, 400 dollars.
+
+49
+00:11:47,390 --> 00:11:49,090
+With 10x, 200 dollars.
+
+50
+00:11:49,280 --> 00:11:51,180
+And with 20x, only 100 dollars.
+
+51
+00:11:51,450 --> 00:11:57,350
+But the final stop remains independent of leverage, and in all five rows, the risk is 100 dollars and does not change.
+
+52
+00:11:57,650 --> 00:12:01,450
+Also, the selected leverage is multiplied by the effective leverage.
+
+53
+00:12:30,360 --> 00:12:36,096
+In theory, initial margin and effective leverage
+
+54
+00:12:36,096 --> 00:12:46,196
+Initial margin = notional value ÷ leverage
+
+55
+00:12:46,196 --> 00:12:52,336
+In a 20,000 dollar position, the risk remains 100 dollars from 10x to 20x.
+
+56
+00:12:52,336 --> 00:12:57,676
+Effective leverage = notional value ÷ total account capital
+
+57
+00:12:57,676 --> 00:13:05,456
+Maintenance margin is the threshold for margin call or forced liquidation.
+
+58
+00:13:06,136 --> 00:13:11,756
+Isolated, cross, and liquidation price
+
+59
+00:13:11,756 --> 00:13:17,776
+Isolated only puts the position's margin at risk, cross puts the whole account
+
+60
+00:13:17,776 --> 00:13:21,486
+Liquidation price is calculated by mark price, not the last price
+
+61
+00:13:21,486 --> 00:13:25,906
+Bitcoin example at 60,000 with 50x leverage, liquidated before stop loss.
+
+62
+00:13:25,906 --> 00:13:30,026
+Liquidation before stop loss gives you the R-multiple signal of your plan.
+
+63
+00:13:45,000 --> 00:13:48,000
+An even more important aspect is that the liquidation chart falls before the stop loss.
+
+64
+00:13:48,000 --> 00:13:50,000
+Figure 3.2 shows this relationship.
+
+65
+00:13:50,000 --> 00:13:54,000
+Wherever that is, expect the type of liquidation to drop below the stop loss.
+
+66
+00:13:54,000 --> 00:13:57,000
+It gets liquidated before the stop loss for protection.
+
+67
+00:13:57,000 --> 00:14:01,000
+We use a dual security assistant so the liquidation distance is at least twice the stop loss.
+
+68
+00:14:01,000 --> 00:14:05,000
+With a 0.5% safety margin and a 5% stop loss,
+
+69
+00:14:05,000 --> 00:14:08,000
+the maximum liquidation risk is 9.57.
+
+70
+00:14:08,000 --> 00:14:11,000
+Meaning it is nine times marginable and down ten percent.
+
+71
+00:14:11,000 --> 00:14:16,000
+Four other modes are not splitting the margin with a much closer stop loss,
+
+72
+00:14:16,000 --> 00:14:20,000
+two cross cap modes and tone-scale drops where liquidation jumps over.
+
+73
+00:14:20,000 --> 00:14:24,000
+Macro foresight crash with a quick cut and a small margin.
+
+74
+00:14:24,000 --> 00:14:29,000
+Leverage window and selection algorithm
+
+75
+00:20:00,418 --> 00:20:01,298
+activated in the account.
+
+76
+00:20:02,138 --> 00:20:05,158
+Now ODM is available in the live market of entekhab.net mall.
+
+77
+00:20:05,868 --> 00:20:08,528
+At the address entekhab.net/market
+
+78
+00:20:09,738 --> 00:20:14,288
+Omid Dabbaghchi Mokri

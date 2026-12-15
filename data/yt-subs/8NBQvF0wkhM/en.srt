@@ -1,331 +1,331 @@
 1
-00:00:00,000 --> 00:00:04,500
-This is the second part of the 15-part ODM training series.
+00:00:00,000 --> 00:00:04,000
+This is part two of the 15-part ODM training series.
 
 2
-00:00:04,500 --> 00:00:12,500
-In this episode, we will calmly and carefully go through the second chapter of the ODM book by Omid Dabbaghchi Mokri.
+00:00:04,000 --> 00:00:12,000
+In this episode, we calmly and carefully dive into chapter two of the ODM book by Omid Dabbaghchi Mokri.
 
 3
-00:00:12,500 --> 00:00:24,500
-A chapter that shows us how to build the framework and plan of a trade in a scientific and calculated way, long before hitting the buy or sell button.
+00:00:13,000 --> 00:00:24,000
+A chapter that shows us how, long before clicking buy or sell, we must build the skeleton and blueprint of a trade scientifically and calculatedly.
 
 4
-00:00:24,500 --> 00:00:30,500
+00:00:24,000 --> 00:00:30,000
 This is exactly what separates a systematic trader from a gambler.
 
 5
-00:00:30,500 --> 00:00:34,500
-Alright, welcome to the architectural plan of trading.
+00:00:31,000 --> 00:00:34,000
+Alright, welcome to the trading architecture blueprint.
 
 6
-00:00:34,500 --> 00:00:41,500
-We are going to examine these points step-by-step, without any hype or empty promises.
+00:00:34,000 --> 00:00:41,000
+We are going to review these items step-by-step and without any hype or empty promises.
 
 7
-00:00:41,500 --> 00:00:44,500
-One, anatomy of the plan and entries.
+00:00:41,000 --> 00:00:44,000
+One, anatomy of the blueprint and inputs.
 
 8
-00:00:44,500 --> 00:00:47,500
+00:00:44,000 --> 00:00:47,000
 Two, stop loss and take profit targets.
 
 9
-00:00:47,500 --> 00:00:50,500
-Three, risk-to-reward and break-even.
+00:00:47,000 --> 00:00:50,000
+Three, risk to reward and break-even.
 
 10
-00:00:50,500 --> 00:00:53,500
+00:00:50,000 --> 00:00:53,000
 Four, working with the ODM tool.
 
 11
-00:00:53,500 --> 00:00:56,500
-Five, why is OCO not enough?
+00:00:53,000 --> 00:00:56,000
+Five, why OCO is not enough?
 
 12
-00:00:56,500 --> 00:00:59,500
-And finally, part six, what the data showed.
+00:00:56,000 --> 00:00:59,000
+And finally, section six, what the data showed.
 
 13
-00:01:40,500 --> 00:01:44,500
-Part one, anatomy of the plan and entries.
+00:01:00,000 --> 00:01:04,000
+Part one, anatomy of the blueprint and inputs.
 
 14
-00:01:44,500 --> 00:01:50,500
-You know, a real position is formed long before your hand goes to the button.
+00:01:04,000 --> 00:01:10,000
+You know, a real position forms long before your hand goes to the button.
 
 15
-00:01:50,500 --> 00:01:56,500
-A principled trade is built on a foundation of pre-calculated, definitive decisions.
+00:01:10,000 --> 00:01:17,000
+A principled trade is built on a foundation of pre-calculated, definitive decisions,
 
 16
-00:01:56,500 --> 00:02:00,500
-Not in the heated and emotional moments of the market.
+00:01:17,000 --> 00:01:20,000
+not in the tense and emotional moments of the market.
 
 17
-00:02:00,500 --> 00:02:05,500
-To understand this foundation, we must first get to know our unit of measurement.
+00:01:21,000 --> 00:01:26,000
+To understand this foundation, we first need to get familiar with our units of measurement.
 
 18
-00:02:05,500 --> 00:02:08,500
+00:01:26,000 --> 00:01:28,000
 We measure everything in R.
 
 19
-00:02:08,500 --> 00:02:13,500
-R is exactly the amount you lose if your stop loss is hit.
+00:01:28,000 --> 00:01:34,000
+R is precisely the amount you lose if your stop loss gets hit.
 
 20
-00:02:13,500 --> 00:02:19,500
-By doing this, we completely separate our mathematical plan from emotions and total account size.
+00:01:34,000 --> 00:01:40,000
+By doing this, we completely separate our mathematical blueprint from emotions and total account size.
 
 21
-00:02:19,500 --> 00:02:28,500
-When you think in R instead of dollars or USDT, the fear of losing capital is replaced by scientific risk management.
+00:01:40,000 --> 00:01:49,000
+When you think in R instead of dollars or USDT, the fear of losing capital gives way to purely scientific risk management.
 
 22
-00:02:29,500 --> 00:02:36,500
-When you design laddered entries, this scaling dynamically changes your average price and total risk.
+00:01:49,000 --> 00:01:55,000
+When you design scaled entries, this scaling dynamically changes your average price and total risk.
 
 23
-00:02:36,500 --> 00:02:46,500
-Note that this means precisely designing an entry zone, which is worlds apart from the toxic habit of buying more to average down a losing trade.
+00:01:55,000 --> 00:02:01,000
+Pay attention, this means precisely designing an entry zone which is worlds apart from that toxic habit
 
 24
-00:02:46,500 --> 00:02:55,500
-Here, the risk budget is locked from the start so that if the stop loss is hit, your loss never exceeds one R.
+00:02:01,000 --> 00:02:06,000
+of buying more in a losing trade, aka averaging down.
 
 25
-00:02:57,500 --> 00:03:01,500
-We arrive at the second part, stop loss and take profit targets.
+00:02:06,000 --> 00:02:13,000
+Here, the risk budget is locked from the very beginning, so if you hit your stop loss, your loss never exceeds one R.
 
 26
-00:03:01,500 --> 00:03:06,500
-Now it's time to build the load-bearing walls of this plan.
+00:02:13,000 --> 00:02:17,000
+We reach part two, stop loss and take profit targets.
 
 27
-00:03:06,500 --> 00:03:15,500
-Meaning the exact structural boundaries that show when our idea is rewarded and when it is completely invalidated.
+00:02:17,000 --> 00:02:25,000
+Now it's time to build the load-bearing walls of this blueprint, meaning the exact structural boundaries that show
 
 28
-00:03:16,500 --> 00:03:20,500
-A critically important point.
+00:02:25,000 --> 00:02:28,000
+when our idea gets rewarded and when it is completely invalidated.
 
 29
-00:03:20,500 --> 00:03:25,500
-The stop loss is not determined by how much your pocket can handle losing.
+00:02:29,000 --> 00:02:31,000
+A critically vital point,
 
 30
-00:03:25,500 --> 00:03:28,500
-Rather, it is exactly the point of invalidation for the idea.
+00:02:31,000 --> 00:02:36,000
+stop loss is not determined by how much loss your pocket can tolerate,
 
 31
-00:03:28,500 --> 00:03:35,500
-Where the market firmly screams in your face, proving your assumption was wrong from the start.
+00:02:36,000 --> 00:02:40,000
+Rather, it's the exact point of invalidation of the idea.
 
 32
-00:03:35,500 --> 00:03:39,500
-And staying in that trade no longer has any scientific justification.
+00:02:40,000 --> 00:02:46,000
+Where the market firmly shouts in your face and proves your hypothesis was wrong from the start
 
 33
-00:03:40,500 --> 00:03:43,500
-There are various methods to determine this point.
+00:02:46,000 --> 00:02:50,000
+And staying in that trade no longer has any scientific justification.
 
 34
-00:03:43,500 --> 00:03:53,500
-Although using market structure is very popular, the core research of this ODM book focuses on a completely objective stop loss.
+00:02:50,000 --> 00:02:55,000
+There are different methods to determine this point, and although using market structure is very popular,
 
 35
-00:03:53,500 --> 00:03:56,500
-One and a half times the ATR.
+00:02:55,000 --> 00:03:01,000
+But the foundational research of this book focuses on a completely objective stop loss.
 
 36
-00:03:56,500 --> 00:04:00,500
-Or the market volatility itself.
+00:03:01,000 --> 00:03:04,000
+1.5 times the ATR, or market volatility.
 
 37
-00:04:00,500 --> 00:04:08,500
-This choice was made so we could maintain scientific consistency across all backtests and avoid personal bias in the data.
+00:03:04,000 --> 00:03:11,000
+This choice was made so we could maintain scientific consistency across all backtests and prevent personal bias from entering the data.
 
 38
-00:04:09,500 --> 00:04:13,500
-But what is a trader's deadliest behavioral error?
+00:03:12,000 --> 00:03:16,000
+But what is a trader's deadliest behavioral mistake?
 
 39
-00:04:13,500 --> 00:04:18,500
-Moving the stop loss when the price is moving toward a loss.
+00:03:16,000 --> 00:03:24,000
+Moving the stop loss when the price is heading toward a loss; this destroys the mathematical integrity of your plan in the blink of an eye.
 
 40
-00:04:18,500 --> 00:04:23,500
-In the blink of an eye, this destroys the entire mathematical integrity of your plan.
+00:03:24,000 --> 00:03:33,000
+Other mistakes, like baseless targets or ignoring fees, are also the silent killers of your account.
 
 41
-00:04:23,500 --> 00:04:30,500
-Other errors like baseless targets or ignoring fees are also silent killers of your account.
+00:03:34,000 --> 00:03:37,000
+Section 3: Risk to reward and break-even.
 
 42
-00:04:31,500 --> 00:04:35,500
-Part three, risk-to-reward and break-even.
-
-43
-00:04:35,500 --> 00:04:44,500
+00:03:37,000 --> 00:03:43,000
 Let's test the stress-bearing capacity of this plan against a brutal reality called the break-even win rate.
 
-44
-00:04:44,500 --> 00:04:51,500
+43
+00:03:44,000 --> 00:03:50,000
 Let's see how successful our strategy actually needs to be just to survive in the market long-term.
 
+44
+00:03:50,000 --> 00:03:53,000
+We have a simple formula,
+
 45
-00:04:52,500 --> 00:04:55,500
-We have a simple formula.
+00:03:53,000 --> 00:03:59,000
+One divided by one plus R; with this formula, we arrive at an interesting truth.
 
 46
-00:04:55,500 --> 00:05:00,000
-One divided by one plus R.
+00:03:59,000 --> 00:04:11,000
+A strategy with a seemingly attractive risk-to-reward of 1.5 definitely needs a 40% win rate just to survive under ideal conditions without friction.
 
 47
-00:05:00,000 --> 00:05:02,000
-Let's bring these variables into the real world.
+00:04:11,000 --> 00:04:19,000
+Meaning if your system cannot reach the target at least 40% of the time, even without considering costs, it is doomed to failure.
 
 48
-00:05:02,000 --> 00:05:11,000
-In this section, we see how to apply these concepts within the ODM framework to systematically engineer a trade.
+00:04:19,000 --> 00:04:24,000
+But the real market is not without friction; when real costs come into play
 
 49
-00:05:12,000 --> 00:05:16,000
-The reality is that in a multi-target plan, it is very rare to capture the full theoretical maximum profit.
+00:04:24,000 --> 00:04:32,000
+Like commissions and slippage, represented by the letter C, our required win rate goes up noticeably.
 
 50
-00:05:16,000 --> 00:05:21,000
-A 2.33R plan in practice, strictly dependent on your pre-defined rules for moving the stop loss,
+00:04:32,000 --> 00:04:36,000
+Especially for those who set very small stop losses.
 
 51
-00:05:21,000 --> 00:05:26,000
-will ultimately give you a net profit between 0.67R and 1R.
+00:04:36,000 --> 00:04:45,000
+These costs act like a heavy weight, causing many strategies that look profitable on paper to actually just make money for exchanges.
 
 52
-00:05:26,000 --> 00:05:30,000
-So, you must manage your expectations based on the reality of dynamic management.
+00:04:46,000 --> 00:04:50,000
+Section 4: Working with the ODM tool.
 
 53
-00:05:31,000 --> 00:05:36,000
-These seven steps are your clear path in the ODM tool, from the initial idea to logging it in your journal.
+00:04:50,000 --> 00:04:53,000
+Well, how do we implement these formulas?
 
 54
-00:05:36,000 --> 00:05:38,000
-But please, pay close attention to the fourth step.
+00:05:00,000 --> 00:05:02,000
+Let's bring the components into the real world.
 
 55
-00:05:38,000 --> 00:05:44,000
-At this stage, the tool calculates your exact position size solely based on your allowed risk budget
+00:05:02,000 --> 00:05:11,000
+In this section, we see how to apply these concepts within the framework of the ODM tool to engineer a trade completely systematically.
 
 56
-00:05:44,000 --> 00:05:46,000
-and the distance to your stop loss.
+00:05:12,000 --> 00:05:18,000
+The reality is that in a multi-target plan, it rarely happens that you capture that maximum theoretical profit completely.
 
 57
-00:05:46,000 --> 00:05:51,000
-Trade volume is never determined by arbitrary leverage or just based on your account balance.
+00:05:18,000 --> 00:05:31,000
+A 2.5 to 3 R plan, in practice and entirely dependent on your pre-determined rules for moving the stop loss, ultimately yields something between 0.67
 
 58
-00:05:51,000 --> 00:05:53,000
-We arrive at the fifth section.
+00:05:31,000 --> 00:05:35,000
+To 1 R of guaranteed profit.
 
 59
-00:05:53,000 --> 00:05:55,000
-Why is OCO not enough?
+00:05:35,000 --> 00:05:35,950
+So we must manage our expectations based on reality.
 
 60
-00:05:55,000 --> 00:06:01,000
-Many traders mistakenly think that just executing an order on an exchange means they have a plan.
+00:05:36,000 --> 00:05:43,000
+These seven steps are your clear path in the ODM tool;
 
 61
-00:06:01,000 --> 00:06:03,000
-And they only rely on OCO orders.
+00:05:43,000 --> 00:05:45,000
+From idea to journal entry.
 
 62
-00:06:04,000 --> 00:06:08,000
-See, OCO orders are great for execution on the exchange server.
+00:05:45,000 --> 00:05:48,000
+But please pay close attention to the fourth step.
 
 63
-00:06:08,000 --> 00:06:16,000
-But they are completely blind to multi-target goals, trailing rules,
+00:05:48,000 --> 00:05:55,000
+At this stage, the tool calculates your exact position size solely and strictly based on your allowed risk budget
 
 64
-00:06:16,000 --> 00:06:18,000
-and the position sizing math that is mandatory in the ODM map.
+00:05:55,000 --> 00:05:57,000
+and the stop loss distance.
 
 65
-00:06:18,000 --> 00:06:24,000
-The ODM tool fills exactly this gap so you can engineer all variables in one map before entering.
+00:05:57,000 --> 00:06:00,000
+Trade size is never determined
 
 66
-00:06:24,000 --> 00:06:27,000
-Part six, what the data has shown.
+00:06:00,000 --> 00:06:00,950
+by dummy leverage or just by your account balance.
 
 67
-00:06:27,000 --> 00:06:29,000
-Finally, we have reached the inspection section.
+00:06:01,000 --> 00:06:06,000
+We reach the fifth part, why is OCO not enough?
 
 68
-00:06:29,000 --> 00:06:33,000
-The conclusions of this chapter are based on cold, hard crypto market data.
+00:06:06,000 --> 00:06:17,000
+Many traders mistakenly think that simply executing an order on the exchange means they have scale-ins and rely only on OCO orders.
 
 69
-00:06:33,000 --> 00:06:35,000
-Without any promotional retouching.
+00:06:17,000 --> 00:06:27,000
+Look, an OCO order is great for executing on the exchange server, but for multi-step targets,
 
 70
-00:06:35,000 --> 00:06:37,000
-It's time to face reality.
+00:06:27,000 --> 00:06:35,000
+price trailing rules, and the sizing mathematics required in the ODM map,
 
 71
-00:06:38,000 --> 00:06:40,000
-The data is completely blunt and straightforward.
+00:06:35,000 --> 00:06:37,000
+it is completely blind.
 
 72
-00:06:40,000 --> 00:06:45,000
-A strategy without a statistical edge at the entry point creates no advantage for you.
+00:06:37,000 --> 00:06:44,000
+The ODM tool fills this exact gap so you can engineer all variables in a single map before entering.
 
 73
-00:06:45,000 --> 00:06:52,000
-The result is a negative mathematical expectation of 0.043R per trade, purely due to commission costs.
+00:06:44,000 --> 00:06:48,000
+Part six, what the data showed.
 
 74
-00:06:53,000 --> 00:06:57,000
-Research proves that splitting profit targets or moving the stop loss to the entry point
+00:06:48,000 --> 00:06:58,000
+Finally, we reached the audit section; this chapter's conclusions are based on the cold, hard data of the crypto market without any promotional sugarcoating.
 
 75
-00:06:57,000 --> 00:06:59,000
-does not change the mathematical foundation.
+00:06:58,000 --> 00:07:01,000
+It is time to face reality.
 
 76
-00:06:59,000 --> 00:07:01,000
-It only changes the psychological profile of the results.
+00:07:02,000 --> 00:07:04,000
+The data is completely explicit and blunt.
 
 77
-00:07:01,000 --> 00:07:07,000
-For example, by pushing the profit target further, the hit rate for a 2R target drops significantly to 33%.
+00:07:04,000 --> 00:07:15,000
+A map that lacks a statistical edge at the entry point creates no advantage for you, resulting in a negative mathematical expectation of
 
 78
-00:07:07,000 --> 00:07:11,000
-This aligns perfectly with the break-even formulas we reviewed.
+00:07:15,000 --> 00:07:21,000
+-0.043R per trade, purely and directly due to fee friction.
 
 79
-00:07:11,000 --> 00:07:14,000
-It is a bitter, yet liberating truth.
+00:07:21,000 --> 00:07:36,000
+Studies have proven that splitting profit targets or moving the stop loss to entry does not change the mathematical foundation, it only alters the psychological shape of execution results.
 
 80
-00:07:14,000 --> 00:07:19,000
-Ultimately, this analysis showed us how much trading requires
+00:07:36,000 --> 00:07:46,000
+For instance, by pushing the profit target further away, the hit rate for a 2R target drops dramatically and hits the 33 percent mark.
 
 81
-00:07:19,000 --> 00:07:21,000
-a structured and pre-calculated discipline.
+00:07:46,000 --> 00:07:53,000
+This exactly matches the server formulas we examined and is a bitter yet liberating truth.
 
 82
-00:07:21,000 --> 00:07:24,000
-Check out the ODM tool for free on the entekhab.net market.
+00:07:53,000 --> 00:08:02,000
+Ultimately, this review showed us how much trading requires structured and pre-calculated discipline.
 
 83
-00:07:24,000 --> 00:07:27,000
-entekhab.net/market
+00:08:02,000 --> 00:08:03,000
+Check out the ODM tool for free on entekhab.net/market

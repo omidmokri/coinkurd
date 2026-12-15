@@ -1,0 +1,579 @@
+1
+00:00:00,000 --> 00:00:06,000
+Welcome to the second part of the ODM book, written by Omid Dabbaghchi Mokri.
+
+2
+00:00:06,000 --> 00:00:11,000
+Real position sizing is the second step of a trade.
+
+3
+00:00:11,000 --> 00:00:18,000
+This section explains where to buy or sell, and how the second placement choice works,
+
+4
+00:00:18,000 --> 00:00:26,000
+The example numbers in this section are hypothetical for easier explanation.
+
+5
+00:00:26,000 --> 00:00:31,000
+However, the research figures are real.
+
+6
+00:00:31,000 --> 00:00:40,000
+As seen in figure 2-1, a trade setup has five parts: idea and direction,
+
+7
+00:00:40,000 --> 00:00:48,000
+stop loss, entry point, take profit targets TP1 to TP4, and position size.
+
+8
+00:00:48,000 --> 00:00:53,000
+A healthy sequence starts with the idea and the stop loss.
+
+9
+00:00:53,000 --> 00:01:02,000
+Because the stop loss distance determines the position size, and the risk unit is the amount risked at the stop loss.
+
+10
+00:01:02,000 --> 00:01:08,000
+With a 100 dollar risk, a 250 dollar profit becomes 2.5R.
+
+11
+00:01:08,000 --> 00:01:13,000
+A 50 dollar loss becomes negative 0.5R.
+
+12
+00:01:13,000 --> 00:01:22,000
+Pre-entry planning, loss avoidance shields, and leverage effects were discussed in previous chapters.
+
+13
+00:01:52,000 --> 00:01:57,000
+Many trading ideas are about a zone rather than a single exact price.
+
+14
+00:01:57,000 --> 00:02:05,000
+Staged entry divides that zone into multiple orders while the overall risk and shared stop loss are determined upfront.
+
+15
+00:02:05,000 --> 00:02:12,000
+This is very different from averaging down losses, where a trader increases risk with a wider stop loss.
+
+16
+00:02:12,000 --> 00:02:21,000
+ODM is designed for planned staged entry; Figure 2-2 shows an example for a short position rather than near 100 feet.
+
+17
+00:02:21,000 --> 00:02:29,000
+Three limit levels are set at 192, 8, and 92, each taking one-eighth with a shared stop loss at 94.
+
+18
+00:02:29,000 --> 00:02:34,000
+If only the first level fills, the average is 100 and the risk is 148.
+
+19
+00:02:34,000 --> 00:02:38,000
+With two levels, the average is 99 and the risk is 80.
+
+20
+00:02:38,000 --> 00:03:23,000
+With all three levels, the average is 92.8 and the risk is 96 from a budget of 108, so monetary risk increases as levels fill.
+
+21
+00:03:23,000 --> 00:03:38,000
+Therefore, monetary risk increases as levels fill, adjusted by policy so that risk remains 100.
+
+22
+00:03:39,000 --> 00:03:46,000
+When the average entry changes, both the stop loss distance and target distances change.
+
+23
+00:03:46,000 --> 00:03:49,000
+Thus, the R-multiple of each target is not fixed.
+
+24
+00:03:49,000 --> 00:03:59,000
+Table 2-2 shows this truth in the same previous example with a stop loss of 92.4 and four targets at 102, 106, 110, and 218.
+
+25
+00:03:59,000 --> 00:04:07,000
+If all three levels fill and the average is 92.8, TP1 equals 1R and TP4 becomes 5R.
+
+26
+00:04:07,000 --> 00:04:15,000
+However, if the price only fills the first level and goes up, that same TP1 only gives 0.33R.
+
+27
+00:04:15,000 --> 00:04:59,950
+With 30% allocation for targets, the overall R-multiples in the three cases become 0.07, 1.48, and 2.10, always beating worst-case pre-entry, while staged entry is also compared to market entry.
+
+28
+00:05:00,000 --> 00:05:07,000
+It discusses how in random movement, no mathematical exit or monitoring rule beats bad baseline results.
+
+29
+00:05:07,000 --> 00:05:15,000
+The research under the H1 hypothesis showed that the net R-multiple of random entries in crypto is negative 0.043R.
+
+30
+00:05:16,000 --> 00:05:18,000
+So, how ready are you to improve your behavior?
+
+31
+00:05:18,000 --> 00:05:23,000
+Enriching the journal and matching the resistance creates excessive profit.
+
+32
+00:05:24,000 --> 00:05:32,000
+You can set it based on the global price or percentage and use the final part as a trend line support.
+
+33
+00:05:32,000 --> 00:05:39,000
+However, they should not become something that shouldn't happen.
+
+34
+00:05:39,000 --> 00:05:43,000
+In the twenty-four-five grid, facing a one-two pattern against the scheme, we see six-two tit-for-tat moves.
+
+35
+00:05:44,000 --> 00:05:52,000
+Although the risk-to-reward ratio for general fine tuning is 2.2, suppose the price reaches TP1 and then hits the stop loss.
+
+36
+00:05:52,000 --> 00:05:58,000
+Moving the stop results in a net negative of 0.2R.
+
+37
+00:05:58,000 --> 00:06:01,000
+That means a 19.2 USDT loss.
+
+38
+00:06:02,000 --> 00:06:09,000
+Recording this and taking it makes the journal accurate.
+
+39
+00:06:09,000 --> 00:06:15,000
+Moving the stop to the entry makes that situation a net 0.4R.
+
+40
+00:06:15,000 --> 00:06:21,000
+However, in testing H18 in crypto and metals, it had no significant effect.
+
+41
+00:06:21,000 --> 00:06:24,000
+Only in forex was it 0.009R.
+
+42
+00:06:24,000 --> 00:06:49,000
+Break-even win rate and mathematical expectation.
+
+43
+00:06:49,000 --> 00:06:58,000
+Using the risk-to-reward ratio for a 2-to-1 target is correct when it comes from backtest win rates and cost data.
+
+44
+00:06:58,000 --> 00:07:05,000
+Generally in the research, only predicting the historical ODM charts in the H13 assumption showed no performance impact.
+
+45
+00:07:05,000 --> 00:07:14,000
+The break-even win rate is the minimum rate that makes the mathematical expectation zero, and its formula is 1 divided by (1 + R).
+
+46
+00:07:14,000 --> 00:07:23,000
+For a 1.5R ratio, the break-even is 40%, and for 2R, it is 33.33%.
+
+47
+00:07:23,000 --> 00:07:33,000
+For 3R it is 25%, and the win rates and R-expectations do not increase because the second target becomes smaller.
+
+48
+00:07:33,000 --> 00:07:40,000
+Another crucial point is the reliability of numbers: a 40% win rate across 100 trades.
+
+49
+00:07:40,000 --> 00:07:50,000
+The margin of error is 4.9% and with a 95% confidence interval it becomes around 9.6% higher or lower.
+
+50
+00:07:50,000 --> 00:07:53,000
+Meaning between 35%.
+
+51
+00:07:53,000 --> 00:07:57,000
+Even with 400 trades, the margin is 4.8%.
+
+52
+00:07:57,000 --> 00:08:01,000
+In 30 or 50 trades, nothing is proven.
+
+53
+00:08:01,000 --> 00:08:07,000
+In multi-target charts, the expectation is derived from the outputs of all path levels.
+
+54
+00:08:07,000 --> 00:08:17,000
+For example, in a hypothetical case where the probability of reaching TP1.55 was felt, the chart output came out as only 0.144R.
+
+55
+00:08:17,000 --> 00:08:26,000
+Trading fees and moving the break-even point in the real world push the break-even point upwards.
+
+56
+00:08:26,000 --> 00:08:36,000
+If we call the fee of each trade in R as C, then C equals the round-trip fee divided by the stop loss distance; higher leverage doesn't make the fee negligible.
+
+57
+00:08:36,000 --> 00:08:44,000
+The break-even formula becomes (1 + C) divided by (1 + R).
+
+58
+00:08:44,000 --> 00:08:54,000
+In crypto fees, it's 0.05% for each side and slippage is 0.02%.
+
+59
+00:08:54,000 --> 00:09:02,000
+Total fees become 0.12%; with a 1% stop loss, C becomes 0.12R.
+
+60
+00:09:02,000 --> 00:09:11,000
+And for an R of 2, the break-even is at 33.33% and rises to 37.33%.
+
+61
+00:09:11,000 --> 00:09:19,000
+For scalping with a 0.4% stop loss, 0.48 becomes break-even, yielding 49.33%.
+
+62
+00:09:19,000 --> 00:09:26,000
+However, a swing trader with a 5% stop loss gets only 34.16%.
+
+63
+00:09:26,000 --> 00:09:30,000
+There are five sources of cost.
+
+64
+00:09:30,000 --> 00:09:37,000
+Spread, funding in crypto, and swap overnight in forex and commodities.
+
+65
+00:09:37,000 --> 00:09:43,000
+In crypto, the base cost takes about 0.045R.
+
+66
+00:09:43,000 --> 00:09:51,000
+Swap is not modeled in the study, but calculated as an exposure.
+
+67
+00:09:51,000 --> 00:10:00,000
+66.7% of 4-hour forex and daily trades pass through the 22:00 UTC wrap.
+
+68
+00:15:00,000 --> 00:15:04,000
+The four-part image shows each ending if you access the base chart.
+
+69
+00:15:04,000 --> 00:15:08,000
+By separating the timeframe and entry type
+
+70
+00:15:08,000 --> 00:15:15,000
+Stop loss before TP1, TP1 then stop loss, reaching TP2, and a closed trade at the end of the window
+
+71
+00:15:16,000 --> 00:15:19,000
+The author's finding presents a fundamental intersection
+
+72
+00:15:19,000 --> 00:15:23,000
+In the random framework of crypto with 30,000 trades per timeframe
+
+73
+00:15:23,000 --> 00:15:28,000
+The TP1 hit rate for 1-hour and 4-hour was at 0.4292 and
+
+74
+00:15:29,000 --> 00:15:32,000
+On the daily chart it was at 0.42926
+
+75
+00:15:32,000 --> 00:15:37,000
+On their second breakout it was at 0.507501 and 0.50231
+
+76
+00:15:37,000 --> 00:15:43,000
+And in forex and metals it was at the same 0.4875536
+
+77
+00:15:43,000 --> 00:15:49,000
+The logic is simple because stop loss and TP1 both use 1.5 ATR
+
+78
+00:15:49,000 --> 00:15:53,000
+Directionless random movement hit either with a probability close to 50%.
+
+79
+00:15:53,000 --> 00:15:58,000
+The study had target achievements from 0.5R to 4R with a 1R risk ratio.
+
+80
+00:15:58,000 --> 00:16:08,000
+For 2R in crypto, the actual win rate was 32.8% in random and 34.4% in breakout, right around the 33.3% break-even.
+
+81
+00:16:08,000 --> 00:16:11,000
+Therefore, there is no cheapness target.
+
+82
+00:16:52,000 --> 00:16:58,000
+OCO orders are two connected orders and provide capital protection for OCO operations.
+
+83
+00:16:58,000 --> 00:17:05,000
+Conclusion: single target, no trailing, cost cut, risk reduction, no drawdown, OCO order limit, and non-viable.
+
+84
+00:17:05,000 --> 00:17:09,000
+Backtest expiration T13 was only found in forex (0.0070).
+
+85
+00:17:09,000 --> 00:17:15,000
+Checking the surface, OCO is the single dominant point.
+
+86
+00:17:30,000 --> 00:17:35,000
+To understand the difference between ODM's single target and four-target distribution,
+
+87
+00:17:35,000 --> 00:17:39,000
+Let's look at the long-term example 2.6 and their second table.
+
+88
+00:17:39,000 --> 00:17:46,000
+A long position with a 5% stop loss at 95 and 30% of $100 gives us a size of 21.
+
+89
+00:17:46,000 --> 00:17:50,000
+And here we place our TP2.
+
+90
+00:17:50,000 --> 00:17:56,000
+The first chart shows all 21 at 120.
+
+91
+00:17:56,000 --> 00:18:03,000
+The second plan places 3% at 105, 30% at 110,
+
+92
+00:18:03,000 --> 00:18:09,000
+20% at 115, and 10% at 120,
+
+93
+00:18:09,000 --> 00:18:12,000
+with the same stop loss of 95.
+
+94
+00:18:12,000 --> 00:18:16,000
+The table shows four penalty scenarios.
+
+95
+00:18:16,000 --> 00:18:24,000
+In the first scenario, where the price directly reaches 120, it makes a profit of $3,400.
+
+96
+00:18:24,000 --> 00:18:28,000
+However, the split plan makes $200.
+
+97
+00:18:28,000 --> 00:18:30,000
+That means $200 less.
+
+98
+00:18:30,000 --> 00:18:39,000
+In the second scenario, where the price goes up to 112 and retraces back to 95,
+
+99
+00:18:39,000 --> 00:18:41,000
+the OCO gives a loss of $100.
+
+100
+00:18:41,000 --> 00:18:44,000
+However, the split plan gives a profit of $70.
+
+101
+00:18:44,000 --> 00:18:51,000
+In the third scenario, where it goes up to 106 and retraces,
+
+102
+00:18:51,000 --> 00:18:56,000
+the loss drops from $100 down to $20.
+
+103
+00:18:56,000 --> 00:19:00,000
+And in the fourth scenario, both of them result in a $100 loss.
+
+104
+00:19:00,000 --> 00:19:03,000
+Which of them performs better?
+
+105
+00:19:03,000 --> 00:19:05,000
+It is just a matter of luck and probability.
+
+106
+00:19:06,000 --> 00:19:10,000
+Figure 2.5 shows the results of real Binance data from 2020
+
+107
+00:19:10,000 --> 00:19:14,000
+up to October 2026.
+
+108
+00:19:14,000 --> 00:19:22,000
+The overall R-multiple performance with 95% confidence for the OCO single-target in grey,
+
+109
+00:19:22,000 --> 00:19:29,000
+versus the ODM plan and its break-even, trailing, and dynamic stop loss types in blue.
+
+110
+00:19:29,000 --> 00:19:33,000
+On random entry and Donchian breakout.
+
+111
+00:19:33,000 --> 00:19:38,000
+In all 18 cases, the average R-multiple is verified.
+
+112
+00:19:38,000 --> 00:19:44,000
+Like finding two standard deviations in 89,999 random entries for
+
+113
+00:19:44,000 --> 00:19:49,000
+32 R with a p-value of 0.040 R, and the baseline ODM plan
+
+114
+00:19:49,000 --> 00:19:53,000
+with a p-value of 0.043 R.
+
+115
+00:19:53,000 --> 00:19:56,000
+And their confidence intervals overlap.
+
+116
+00:19:56,000 --> 00:20:00,000
+Only the final summation covers six times the OCO R upon breakout.
+
+117
+00:22:30,000 --> 00:22:34,000
+Ethereum events and other markets
+
+118
+00:22:35,000 --> 00:22:40,000
+Ethereum events: Entry 04:00, Funding 08:00, Stop Loss 12:00
+
+119
+00:22:41,000 --> 00:22:48,000
+Ethereum result - R 1.44, consistent with Bitcoin (market correlation)
+
+120
+00:22:48,000 --> 00:22:53,000
+Forex and metals: EURUSD, USDJPY, gold and silver closed with a stop loss
+
+121
+00:22:53,000 --> 00:22:56,000
+GBPUSD after TP1 and stop loss on the other half reached -0.054R
+
+122
+00:22:56,000 --> 00:23:00,000
+Ethereum events and other markets
+
+123
+00:23:00,000 --> 00:23:08,000
+At 4 o'clock the position was precisely opened with 1.444045 Ethereum at 2358.46
+
+124
+00:23:08,000 --> 00:23:16,000
+At 8 o'clock a very small funding of 0.0065193 dollars
+
+125
+00:23:16,000 --> 00:23:22,000
+Meaning a negative 0.000065R was recorded
+
+126
+00:23:22,000 --> 00:23:32,000
+At 12 o'clock wick in the same Bitcoin candle stop loss at price 2425.40 resulted in a net negative of 1.007R
+
+127
+00:23:32,000 --> 00:23:38,000
+This is a real-world example of correlation risk
+
+128
+00:23:38,000 --> 00:23:46,000
+Two systems given a risk of 100 dollars each, both campaigns hit stop loss
+
+129
+00:23:46,000 --> 00:23:48,000
+The same selection rule in Forex and metals yielded similar results
+
+130
+00:23:48,000 --> 00:23:52,000
+Euro dollar at negative 1.036R
+
+131
+00:23:52,000 --> 00:23:55,000
+USDT Yen at negative 1.019
+
+132
+00:23:55,000 --> 00:24:01,000
+Silver 38 each first at negative 1.040R closed when stop loss was hit
+
+133
+00:24:01,000 --> 00:24:08,000
+Pound dollar also after taking TP1 and stop loss on the remaining half reached negative 0.054R
+
+134
+00:24:08,000 --> 00:24:10,000
+Summary of the second part and execution
+
+135
+00:24:10,000 --> 00:24:14,000
+The trading map has five parts and starts from the stop loss
+
+136
+00:24:14,000 --> 00:24:21,000
+R:R relies on scaling levels, price action and stop rules
+
+137
+00:24:21,000 --> 00:24:27,000
+Psychology saves capital and a plan without price action does not yield profit
+
+138
+00:24:27,000 --> 00:24:35,000
+Separating the plan and execution in reality measures the cost of discipline failure
+
+139
+00:25:00,220 --> 00:25:04,620
+Funding and swap add to costs making cost distribution uniform
+
+140
+00:25:05,320 --> 00:25:12,220
+The fourth phase alone cannot create the edge that entry and kinetic ideas do
+
+141
+00:25:12,220 --> 00:25:14,920
+Data from all three markets crypto
+
+142
+00:25:15,220 --> 00:25:20,420
+Forex and metals are exactly these overall
+
+143
+00:25:20,720 --> 00:25:25,920
+Fifth are the worst behavioral mistakes especially moving stop loss incorrectly
+
+144
+00:25:26,420 --> 00:25:29,720
+Now ODM is available in the live market of entekhab.net
+
+145
+00:25:30,620 --> 00:25:33,120
+In the URL entekhab.net/market
