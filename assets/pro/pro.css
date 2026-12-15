@@ -1456,3 +1456,30 @@ html.pm-mob #pro .pm-rtb svg{width:18px;height:18px}
 #pro .pm-li>.pm-lvv{margin-inline-start:4px}
 @media (hover:hover){#pro .pm-linds{gap:0;margin-top:0}#pro .pm-linds .pm-li,#pro .pm-plg .pm-li{min-height:24px;padding:0 4px}}
 html.pm-mob #pro .pm-li>.pm-la{flex:0 1 auto}
+
+/* owner 2026-12-15 23:07: the channel's level rows as TradingView's Style tab — tick, value, colour, line */
+#pro .pm-drow.pm-clv{justify-content:flex-start;gap:8px}
+#pro .pm-drow.pm-clv input[type=checkbox]{flex:0 0 18px}
+#pro .pm-drow.pm-clv input.pm-in:not([type]){flex:0 0 76px;width:76px}
+#pro .pm-drow.pm-clv input[type=color]{flex:0 0 40px;width:40px}
+#pro .pm-drow.pm-clv select.pm-in{flex:0 0 110px}
+#pro .pm-drow .pm-rng{flex:1 1 90px;min-width:70px}
+
+/* owner 2026-12-15 23:07: the selected drawing's bar as TradingView's — icons with the colour underneath, a grip,
+   and its colour picker (palette rows, a custom colour, opacity) */
+#pro .pm-selbar{gap:2px;padding:3px 4px;border-radius:6px;background:#1e222d;border-color:#2a2e39;top:8px}
+#pro .pm-sbgrip{display:inline-flex;color:#6a6d78;width:14px;justify-content:center;cursor:grab}
+#pro .pm-sbgrip .pm-ic{width:16px;height:16px}
+#pro .pm-sbb{position:relative;width:32px;height:32px;border-radius:4px}
+#pro .pm-sbb .pm-ic{width:18px;height:18px}
+#pro .pm-sbb.on{color:#2962ff}
+#pro .pm-sbu{position:absolute;left:8px;right:8px;bottom:4px;height:3px;border-radius:2px}
+#pro.pm-light .pm-selbar{background:#fff;border-color:#e0e3eb}
+.pm-cpk{padding:8px 10px;display:flex;flex-direction:column;gap:3px}
+.pm-cpr{display:flex;gap:3px}.pm-cpr.gap{margin-bottom:8px}
+.pm-cps{width:18px;height:18px;border-radius:3px;border:1px solid rgba(255,255,255,.12);padding:0;cursor:pointer}
+.pm-cps.on{outline:2px solid #2962ff;outline-offset:1px}
+.pm-cpplus{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;font-size:20px;line-height:1;color:#d1d4dc;cursor:pointer;position:relative}
+.pm-cpplus input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pm-cpop{display:flex;flex-direction:column;gap:6px;margin-top:6px;font-size:12px;color:#b2b5be}
+.pm-cpop>div{display:flex;align-items:center;gap:8px}.pm-cpop .pm-rng{flex:1 1 auto}.pm-cpop b{font-weight:400;min-width:40px;text-align:center;border:1px solid #434651;border-radius:4px;padding:2px 4px}
