@@ -349,3 +349,9 @@ html.ek-v3 #ekh .ek-brand,html.ek-v3 #ekh.ek-sc .ek-brand,html.nx-lite #ekh .ek-
 html.ek-v3 #ekh .ek-brand img,html.ek-v3 #ekh.ek-sc .ek-brand img{height:44px;filter:drop-shadow(0 3px 10px rgba(0,0,0,.65))}
 .ek-brand img{filter:none}
 @media (max-width:760px){html.ek-v3 #ekh .ek-brand img,html.ek-v3 #ekh.ek-sc .ek-brand img{height:38px}}
+/* owner 2026-12-15: English uses TradingView's own font on every page and on the live chart. It is the system stack that
+   tradingview.com sets (Trebuchet MS on Windows, San Francisco on Apple, Roboto on Android); like TradingView, no font file
+   is shipped. Vazirmatn stays last so Persian and Kurdish words inside an English page keep their face. Code, emoji and
+   the logo keep their own fonts. */
+html[lang=en]{--ek-font:-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,Vazirmatn,sans-serif}
+html[lang=en] body,html[lang=en] body :not(:is(code,pre,kbd,samp,svg,svg *,.ek-brand span,.pm-emo,.pm-emob,.pm-ecat,.pm-cfm,.pm-pebox,.pm-pebox *,.pm-pecon,.pm-pecon *,.pm-sct,.pm-sct *,.pm-scerr,.pm-scref p,.pm-oxn,.pm-odn,[class*="cm-"],[class*="cm-"] *,[class*="mono"],[class*="emoji"])){font-family:-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,Vazirmatn,sans-serif!important}
