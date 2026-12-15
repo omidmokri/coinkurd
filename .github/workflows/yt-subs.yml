@@ -84,9 +84,9 @@ jobs:
       - name: Make subtitles
         env: { PYTHONUNBUFFERED: "1" }
         run: |
-          if [ -n "${{ inputs.fill }}" ]; then python scripts/yt_subs.py --fill "${{ inputs.fill }}"; fi
+          if [ -n "${{ inputs.fill }}" ]; then python scripts/yt_subs.py --fill="${{ inputs.fill }}"; fi
           if [ -n "${{ inputs.ids }}" ] || [ -z "${{ inputs.fill }}" ]; then
-            python scripts/yt_subs.py --ids "${{ inputs.ids }}" --limit "${{ inputs.limit }}"
+            python scripts/yt_subs.py --ids="${{ inputs.ids }}" --limit "${{ inputs.limit }}"
           fi
       - name: Save
         if: always()
