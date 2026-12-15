@@ -736,7 +736,7 @@
     if (dv && dv.avg_funding != null && sym.c) (dv.avg_funding > 0.02 ? bear : bull).push('فاندینگ میانگین ' + fn(dv.avg_funding * 100, 3) + '٪؛ ' + (dv.avg_funding > 0.02 ? 'لانگ‌ها شلوغ‌اند.' : 'اهرم شلوغ نیست.'));
     if (e && sym.c === 'BTC') (e.t >= 0 ? bull : bear).push('آخرین روز ETFها: ' + (e.t > 0 ? '+' : '') + fn(e.t, 0) + ' میلیون دلار.');
     if (calNext) bear.push('رویداد مهم پیش رو: ' + evName(calNext) + '؛ نوسان اطراف انتشارش بالا می‌رود.');
-    return '<div class="cd wide scn">' + K('اگر این شود، آن می‌شود') + '<h2>' + kin(esc(sym.n) + (price ? ' • ' + px(price) : '')) + '</h2><div class="sc2"><div class="gl bull" style="animation-delay:.6s"><h4 class="up">▲ سناریوی صعودی</h4><ul>' + bull.slice(0, 3).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div><div class="gl bear" style="animation-delay:.9s"><h4 class="dn">▼ سناریوی نزولی</h4><ul>' + bear.slice(0, 3).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div><p class="note">تصویری از شرایط همین لحظه؛ نه پیش‌بینی و نه توصیهٔ مالی.</p></div>';
+    return '<div class="cd wide scn"><h2>' + kin(esc(sym.n) + (price ? ' • ' + px(price) : '')) + '</h2><div class="sc2"><div class="gl bull" style="animation-delay:.6s"><h4 class="up">▲ سناریوی صعودی</h4><ul>' + bull.slice(0, 3).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div><div class="gl bear" style="animation-delay:.9s"><h4 class="dn">▼ سناریوی نزولی</h4><ul>' + bear.slice(0, 3).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div><p class="note">تصویری از شرایط همین لحظه؛ نه پیش‌بینی و نه توصیهٔ مالی.</p></div>';
   }
   function cardConsensus(sym) {
     var cells = [];
