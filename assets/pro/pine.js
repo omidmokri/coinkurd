@@ -50,6 +50,7 @@
     var g = { cell: cell, x: x, sc: sc, pi: pi0, ts: times(sc.x), out: [], panes: {}, ps: pn.ps || {}, prec: num(pn.pr) ? pn.pr : null, nolab: !!pn.nl, hits: [], tbl: {} };
     var rec = { list: [], keys: [], def: D, x: x, pane: pi0, pine: g };
     var overlay = sc.d.ov !== 0 && !(D && D.osc && pi0 > 0);
+    g.dk = overlay ? 0 : pi0; g.osc = !overlay && sc.d.ov !== 0;      /* owner 2026-12-15: an oscillator drawn on the price chart by its code sits in its own pane, its dashboard table stays on the price chart */
     function paneOf(k) {
       if (g.panes[k]) return g.panes[k];
       var a = ch.addSeries(LW.LineSeries, { color: CLEAR, lineVisible: false, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, pointMarkersVisible: false, title: '',
@@ -205,7 +206,8 @@
       else if (z === 'normal') { if (p.k === 'p' && (onPane(p.d) || o.e.f)) perBar(C, o); }
       else if ((onPane(p.d) || o.e.f)) { if (p.k === 's' || p.k === 'c') shapes(C, o); else if (p.k === 'a') arrows(C, o); }
     });
-    if (k !== (g.sc.d.ov !== 0 ? 0 : g.pi)) return;
+    if (g.osc && k === 0 && z === 'top') tables(g, 0);
+    if (k !== g.dk) return;
     var sc = g.sc, ds = g.ps.dr || {};
     if (z === 'bottom') { if (sc.LF && !ds.lf) sc.LF.forEach(function (f) { linefill(C, f); }); if (sc.B && !ds.b) sc.B.forEach(function (b) { box(C, b, 1); }); }
     if (z === 'top') {
@@ -214,7 +216,7 @@
       if (sc.G && !ds.g) sc.G.forEach(function (l) { line(C, l); });
       if (sc.TR && !ds.tr) trades(C);
       if (sc.L && !ds.l) sc.L.forEach(function (l) { label(C, l); });
-      tables(g, k);
+      if (!g.osc) tables(g, k);
     }
   }
   function each(C, o, fn) {                    /* every scene bar that falls on the visible chart, with its x */
