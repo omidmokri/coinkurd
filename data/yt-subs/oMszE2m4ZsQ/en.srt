@@ -1,615 +1,719 @@
 1
 00:00:00,000 --> 00:00:05,000
-Part four of the ODM book,
+Part 4 of the ODM book
 
 2
-00:00:05,000 --> 00:00:13,000
-written by Engineer Omid Dabbaghchi Mokri.
+00:00:05,000 --> 00:00:12,000
+Written by Engineer Omid Dabbaghchi Mokri
 
 3
-00:00:13,000 --> 00:00:24,000
-If this process is incomplete, or you read more than intended,
+00:00:12,000 --> 00:00:24,000
+Every backtest, every journal, and every market that ODM shows is built on a series of candles
 
 4
 00:00:24,000 --> 00:00:34,000
-in these, two intertwined topics are frequent.
+If this course is not mastered or if one studies higher than the daily timeframe
 
 5
-00:00:34,000 --> 00:00:49,000
-Second is data quality, discussing how repetitive candle texts shrink.
+00:00:34,000 --> 00:00:43,000
+All subsequent accounts will be based on a wrong premise
 
 6
-00:00:49,000 --> 00:00:55,000
-How the data has been cleaned.
+00:00:43,000 --> 00:00:54,000
+In this sense, we encounter two intertwined topics
 
 7
-00:00:55,000 --> 00:00:59,000
+00:00:54,000 --> 00:00:59,000
 What does an OHLC candle hide?
 
 8
 00:00:59,000 --> 00:01:06,000
-Out of thousands of trades, it only saves four prices:
+Out of hundreds of trades, only four prices remain
 
 9
-00:01:06,000 --> 00:01:17,000
-Open, High, Low, Close
+00:01:06,000 --> 00:01:11,000
+Open price
 
 10
-00:01:17,000 --> 00:01:25,000
-A candle is a photo and a trade is a movie clip;
+00:01:11,000 --> 00:01:21,000
+Highest price, lowest price, and close price
 
 11
-00:01:25,000 --> 00:01:32,000
-price action is not recorded.
+00:01:21,000 --> 00:01:28,000
+Known as OHLC
 
 12
-00:01:32,000 --> 00:01:39,000
-Four recording methods: optimistic,
+00:01:28,000 --> 00:01:38,000
+In thousands of trades of a one-hour crypto candle
 
 13
-00:01:39,000 --> 00:01:45,000
-pessimistic and more clarity.
+00:01:38,000 --> 00:01:45,000
+Only these four numbers remain
 
 14
-00:01:45,000 --> 00:01:55,000
-Backtesting without considering this is not reliable.
+00:01:45,000 --> 00:01:50,000
+What gets lost is the price path
 
 15
-00:01:55,000 --> 00:02:01,000
-It is not known whether the highest price was before the lowest or vice versa.
+00:01:50,000 --> 00:01:58,000
+It is not known whether the highest price occurred before the lowest price or vice versa
 
 16
-00:02:01,000 --> 00:02:07,000
-A candle is a photo.
+00:01:58,000 --> 00:02:04,000
+A candle is a photo
 
 17
-00:02:07,000 --> 00:02:15,000
-But your trade is a movie.
+00:02:04,000 --> 00:02:07,000
+But your trade is a movie
 
 18
-00:02:15,000 --> 00:02:25,000
-When stop loss and take profit are both hit inside the candle's mode.
+00:02:07,000 --> 00:02:13,000
+Stop loss and take profit times both fall within the range of a single candle
 
 19
-00:02:25,000 --> 00:02:36,000
-The order of hitting them turns the outcome from profit to loss.
+00:02:13,000 --> 00:02:18,000
+The order of their hit determines profit or loss
 
 20
-00:02:36,000 --> 00:02:45,000
-The tools use four records.
+00:02:18,000 --> 00:02:24,000
+These secrets use four assumptions
 
 21
-00:02:45,000 --> 00:02:52,000
-Optimistic hits take profit first.
+00:02:24,000 --> 00:02:27,000
+Optimistic puts the target first
 
 22
-00:02:52,000 --> 00:03:00,000
-Pessimistic hits stop loss first.
+00:02:27,000 --> 00:02:31,000
+Pessimistic puts the stop loss first
 
 23
-00:03:00,000 --> 00:03:16,000
-Geometric rule estimates the close price near the high or low price.
+00:02:31,000 --> 00:02:37,000
+The geometric rule estimates the close price near the highest or lowest price
 
 24
-00:03:16,000 --> 00:03:19,000
-It is not guaranteed.
+00:02:37,000 --> 00:02:40,000
+Which is not guaranteed
 
 25
-00:03:19,000 --> 00:03:24,000
-But the fourth record
+00:02:40,000 --> 00:02:49,000
+But the fourth assumption, which ODM uses, looks at smaller candles
 
 26
-00:03:24,000 --> 00:03:36,000
-which ODM uses, looks at smaller candles.
+00:02:49,000 --> 00:02:58,000
+Any backtest without stating its core assumption has no meaning
 
 27
-00:03:36,000 --> 00:03:44,000
-No backtest without considering its assumptions is reliable.
+00:02:58,000 --> 00:03:05,000
+A larger timeframe always has more sub-candles
 
 28
-00:03:44,000 --> 00:03:56,000
-Timeframe and precise sub-candle definition.
+00:03:05,000 --> 00:03:10,000
+But the relationship is not that simple
 
 29
-00:03:56,000 --> 00:04:02,000
-The ratio of levels distance to the clustered candle range,
+00:03:10,000 --> 00:03:15,000
+When the timeframe becomes larger
 
 30
-00:04:02,000 --> 00:04:05,000
-not just the timeframe alone.
+00:03:15,000 --> 00:03:20,000
+The trader chooses a larger stop loss and take profit distance
 
 31
-00:04:05,000 --> 00:04:11,000
-In crypto, Ether:
+00:03:20,000 --> 00:03:27,000
+This is the determinant of the distance ratio of the standard levels in the ODM strategy.
 
 32
-00:04:11,000 --> 00:04:19,000
-1-hour 0.40%, 4-hour 0.33%,
+00:03:27,000 --> 00:03:30,000
+In the research data,
 
 33
-00:04:19,000 --> 00:04:22,000
-daily 0.36%.
+00:03:30,000 --> 00:03:41,000
+Stop loss and TP based on Keltner's ATR introduced in 1978.
 
 34
-00:04:22,000 --> 00:04:29,000
-C_dukh co-candle:
+00:03:41,000 --> 00:03:49,000
+The collinearity ratio in crypto on the 1-hour timeframe was 0.40 percent.
 
 35
-00:04:29,000 --> 00:04:33,000
-entry candle,
+00:03:49,000 --> 00:03:56,000
+On the 4-hour it was 0.33 percent, and on the daily it was 0.36 percent.
 
 36
-00:04:33,000 --> 00:04:36,000
-trade duration
+00:03:56,000 --> 00:04:02,000
+According to the precise definition,
 
 37
-00:04:36,000 --> 00:04:41,000
-and multi-stage entry.
+00:04:02,000 --> 00:04:07,000
+In a buying plan, when the lowest candle price meets the stop loss and the highest price reaches the target, it yields accurate collinearity.
 
 38
-00:04:41,000 --> 00:04:46,000
-Both C_dukh conditions are resolved to return more precise data.
+00:04:07,000 --> 00:04:12,000
+This problem is observed in two aspects.
 
 39
-00:04:46,000 --> 00:04:53,000
-Why is the co-candle not a minor error?
+00:04:12,000 --> 00:04:16,000
+In the entering candle.
 
 40
-00:04:53,000 --> 00:04:57,000
-Look at image four.
+00:04:16,000 --> 00:04:20,000
+In the trading period candle and in multi-degree entries.
 
 41
-00:05:00,000 --> 00:05:04,580
-The daily is lower.
+00:04:20,000 --> 00:04:27,000
+Look at figure four.
 
 42
-00:05:04,580 --> 00:05:09,810
-A 1-hour candle only has 4 numbers,
+00:04:27,000 --> 00:04:37,000
+Here one candle is seen, but two different price paths inside it are possible, creating two completely opposite outcomes for a plan.
 
 43
-00:05:09,810 --> 00:05:16,030
-As seen in table 4-2, in the research's base design, the dual timeframes are pre-defined.
+00:04:37,000 --> 00:04:46,000
+Round percentage of small collinearity trades becomes visible, but for two reasons it yields high risk.
 
 44
-00:05:16,030 --> 00:05:22,280
-For a 1-hour timeframe, 15-minute candles are used, and for 4-hour and daily, 1-hour candles are used.
+00:04:46,000 --> 00:04:56,000
+First, the one-sided optimistic assumption error does not cancel itself out like a pyramid error and accumulates.
 
 45
-00:05:22,280 --> 00:05:28,180
-In crypto, which operates 24/7, the data comes from Binance's archives.
+00:04:56,000 --> 00:04:59,996
+Second, the error volume of each trade is large.
 
 46
-00:05:28,180 --> 00:05:38,830
-In Forex and gold, 15-minute and 1-hour candles are constructed from 1-minute candle zero data, and 4-hour and daily are tied to 22:00 UTC.
+00:05:00,046 --> 00:05:01,766
+Daily is lower.
 
 47
-00:05:38,830 --> 00:05:43,330
-Because we cannot go infinitely to more precise timeframes.
+00:05:01,766 --> 00:05:09,286
+A 1-hour candle has only 4 numbers, but that same hour with four 15-minute candles gives 16 numbers and time sequences.
 
 48
-00:05:43,330 --> 00:05:46,330
-In the final content, the stop loss rule is applied.
+00:05:09,826 --> 00:05:16,036
+As you can see in table four, in the basic research design the multi-timeframes are pre-defined.
 
 49
-00:05:47,000 --> 00:05:54,530
-Four proofs for the stop loss rule:
+00:05:16,486 --> 00:05:22,256
+For the 1-hour timeframe, 15-minute candles are used, and for the 4-hour and daily, 1-hour candles are used.
 
 50
-00:05:55,000 --> 00:05:57,250
-First, opportunity cost imbalance:
+00:05:22,616 --> 00:05:28,026
+In crypto, which operates 24 hours, the data comes from the Binance archive.
 
 51
-00:05:57,250 --> 00:06:06,930
-Real capital loss versus the plastic pulse country defines a lower limit for execution with non-cash points.
+00:05:28,696 --> 00:05:38,456
+In Forex and commodities, 15-minute and hourly candles are built from 1-minute tick data, and 4-hour and daily are tied to 22:00 UTC.
 
 52
-00:06:06,930 --> 00:06:11,930
-Measuring maximum error using the formula (1 + q) x g.
+00:05:38,836 --> 00:05:43,346
+Because we cannot transition to a more precise timeframe.
 
 53
-00:06:11,930 --> 00:06:16,130
-During high-volatility moments, stop loss is often filled with price slippage.
+00:05:43,346 --> 00:05:46,546
+In the final neuron, the stop loss rule is implemented.
 
 54
-00:06:16,130 --> 00:06:18,130
-It sets the data in the following manner.
+00:05:47,164 --> 00:05:52,484
+Four pieces of evidence for the stop loss rule in the final neuron are not just emotional protection.
 
 55
-00:06:18,130 --> 00:06:21,130
-Third, measuring error:
+00:05:52,574 --> 00:05:54,714
+Rather, there are four solid pillars behind it.
 
 56
-00:06:21,130 --> 00:06:26,130
-If it falls into final ambiguity and gives the target take profit with R.
+00:05:55,234 --> 00:05:57,244
+First, the asymmetry of error cost.
 
 57
-00:06:26,130 --> 00:06:33,530
-Maximum error difference is equal to q times the total error of one, for example at 4.8 percent, final ambiguity is the second target.
+00:05:57,564 --> 00:06:06,494
+Recording a real loss from profit causes real money loss in the market, but missing a subscribed plan can later be analyzed with better data.
 
 58
-00:06:33,530 --> 00:06:37,730
-The upper bound of the guess is 0.144 R in each trade.
+00:06:07,014 --> 00:06:09,324
+Second, compared to equal probability.
 
 59
-00:06:37,730 --> 00:06:44,230
-Fourth, during sharp market surges and liquidations, stop loss is often hit earlier due to price slippage.
+00:06:09,604 --> 00:06:11,494
+With a target of 2R and a stop of 1R.
 
 60
-00:06:44,230 --> 00:06:52,230
-How does the trader practically apply this analysis in ODM?
+00:06:11,864 --> 00:06:13,914
+It gives a 50-50 probability for R.
 
 61
-00:06:52,230 --> 00:06:57,830
-First, they create a plan and check the quarter-overlap check boxes.
+00:06:14,204 --> 00:06:15,004
+But the stop rule...
 
 62
-00:06:57,830 --> 00:07:01,130
-The program checks the main timeframe.
+00:06:15,460 --> 00:06:16,620
+Four proofs for the stop loss rule
 
 63
-00:07:01,130 --> 00:07:04,330
-Whenever two levels are touched in one candle.
+00:06:18,140 --> 00:06:20,900
+Average error cost: real money loss versus plastic countries
 
 64
-00:07:04,330 --> 00:07:09,630
-The smaller candles of the same period are framed chronologically.
+00:06:21,560 --> 00:06:23,660
+The justification defines a lower limit for the result with a defect
 
 65
-00:07:09,630 --> 00:07:15,330
-The first smaller candle that touches only one level gives the trade.
+00:06:24,440 --> 00:06:27,820
+Measuring the maximum error with the formula (1 + G) x q
 
 66
-00:07:15,330 --> 00:07:18,430
-And finally, any trade gets its ambiguity label.
+00:06:28,560 --> 00:06:30,620
+In highly volatile moments, stop loss is often filled with price slippage
 
 67
-00:07:18,430 --> 00:07:21,730
-Final open or ambiguous status is received.
+00:06:46,120 --> 00:06:48,860
+Practical implementation in ODM and examples
 
 68
-00:07:21,730 --> 00:07:23,530
-Look at example 4.2.
+00:06:50,960 --> 00:06:53,220
+Step-by-step in creating a complete plan for executing every trade
 
 69
-00:07:23,530 --> 00:07:31,930
-Coin 100, stop loss 99, target 102, meaning a 2R target.
+00:06:53,880 --> 00:06:56,140
+Example 4-2: Buy at 100, stop loss 99, target 102
 
 70
-00:07:31,930 --> 00:07:36,930
-A 1-hour candle opens at 100.
+00:06:56,740 --> 00:06:59,080
+First quarter not reached, second quarter only hits stop loss
 
 71
-00:07:36,930 --> 00:07:45,330
-Highest price 102.2, lowest price 98.80, both levels are touched.
+00:06:59,640 --> 00:07:01,960
+Real result -1R, today, +2R optimistic average
 
 72
-00:07:45,330 --> 00:07:49,330
-In the first quarter, no level is touched.
+00:07:06,300 --> 00:07:07,760
+First they create the plan and
 
 73
-00:07:49,330 --> 00:07:56,530
-In the second quarter, the lowest price reaches 98.8, but the highest price does not reach 102.
+00:07:07,760 --> 00:07:09,540
+Check boxes to verify every quarter
 
 74
-00:07:56,530 --> 00:08:01,530
-So the stop loss is hit sooner and the trade closes at negative 1R.
+00:07:10,460 --> 00:07:12,200
+The program checks the main timeframe.
 
 75
-00:08:01,530 --> 00:08:04,530
-The third and fourth quarters no longer matter.
+00:07:12,900 --> 00:07:15,040
+Whenever two levels are hit in a single candle,
 
 76
-00:08:04,530 --> 00:08:08,730
-Data errors, Forex without central volume, Bid and Ask only.
+00:07:15,320 --> 00:07:18,480
+It processes the smaller candles of the same period in chronological order.
 
 77
-00:08:08,730 --> 00:08:12,330
-Four common errors: over-reliance on speed, blind trust, over-allocation, and ignoring the journal.
+00:07:19,120 --> 00:07:22,060
+The first small candle that hits only one level makes the decision,
 
 78
-00:08:12,330 --> 00:08:17,130
-The journal records three things: overlap presence, resolution method, and the candle.
+00:07:22,540 --> 00:07:25,020
+And finally every trade is labeled unclearly
 
 79
-00:08:17,130 --> 00:08:21,030
-If the final ambiguity is high, check the stop and target distance.
+00:07:25,540 --> 00:07:27,200
+Gets a resolved or unclear final status.
 
 80
-00:08:21,030 --> 00:08:27,030
-Research results on overlap for members who hit both stop loss and TP1, previewed with smaller candles.
+00:07:28,240 --> 00:07:30,000
+Look at example 4-2.
 
 81
-00:08:27,030 --> 00:08:31,030
-In the basic design, the stop loss is 1.5 times ATR and the first target is 1R.
+00:07:30,000 --> 00:07:36,000
+Practical implementation in ODM and examples
 
 82
-00:08:31,030 --> 00:08:38,530
-Meaning for both to be touched in a non-movement candle, the candle size needs to be about 3 times ATR, which is rare.
+00:07:37,000 --> 00:07:41,000
+Step-by-step in creating a plan until executing every trade
 
 83
-00:08:38,530 --> 00:08:43,530
-Figure 4.2 shows overlap ratios by separating coin and timeframe.
+00:07:42,000 --> 00:07:46,000
+Example 4-2: Buy at 100, stop loss 99, target 102
 
 84
-00:08:43,530 --> 00:08:46,530
-Preprocessing with smaller candles.
+00:07:46,000 --> 00:07:52,000
+First quarter not reached, second quarter only hits stop loss
 
 85
-00:08:46,530 --> 00:08:50,530
-Spurious non-movement view and Donchian breakout together.
+00:07:52,000 --> 00:07:57,000
+Real result -1R, today, +2R optimistic average
 
 86
-00:08:50,530 --> 00:08:59,030
-Out of 152,238 crypto samples, only 0.37% hit both levels on the first candle touch.
+00:07:57,000 --> 00:08:01,000
+The third and fourth candles no longer appear
 
 87
-00:08:59,030 --> 00:09:09,030
-In Forex out of 65,074 samples it was 0.70%, and in commodities out of 39,972 samples it was 0.69%.
+00:08:01,000 --> 00:08:06,000
+Markets, both in the books and the journal
 
 88
-00:09:09,030 --> 00:09:13,030
-With the highest ratio in 1-hour Forex being 0.90%.
+00:08:06,000 --> 00:08:10,000
+Crypto is 24/7; Forex has no central volume and has Bid and Ask
 
 89
-00:09:13,030 --> 00:09:20,030
-The final ODM ambiguity score for all stages in crypto was 0.54%, in Forex 0.91%, and in commodities 1%.
+00:08:10,000 --> 00:08:15,000
+Four common mistakes: overconfidence, absolute trust, over-allocation, and neglecting the journal
 
 90
-00:09:20,030 --> 00:09:28,030
-Even if all of them were calculated optimistically, the average R was only 0.016 in crypto, 0.027 in Forex, and 0.0
+00:08:15,000 --> 00:08:20,000
+The journal records three things: the presence of the confluence, the resolution method, and the candle
 
 91
-00:12:30,680 --> 00:12:33,868
-The daily candle is not identical across all markets,
+00:08:20,000 --> 00:08:26,000
+If the final swing high is high, check the distance of stop and target
 
 92
-00:12:33,868 --> 00:12:36,288
-because the definition of a day varies.
+00:08:45,000 --> 00:08:50,000
+In one hundred and fifty-two thousand two hundred and thirty-eight crypto trades,
 
 93
-00:12:36,638 --> 00:12:41,478
-The diagram illustrates how daily candle boundaries align on a single timeline across different markets.
+00:08:50,000 --> 00:08:55,000
+Only zero point thirty-seven percent hit both levels in the first touching candle.
 
 94
-00:12:41,988 --> 00:12:43,168
-In crypto,
+00:08:56,000 --> 00:09:00,000
+In Forex, out of sixty-five thousand and seventy-four trades,
 
 95
-00:12:43,518 --> 00:12:45,348
-for example on Binance,
+00:09:00,000 --> 00:09:09,000
+Zero point seventy percent, and in commodities out of thirty-nine thousand nine hundred and seventy-two trades, zero point sixty-nine percent.
 
 96
-00:12:45,448 --> 00:12:49,578
-the market never closes and the daily candle conventionally starts at 00:00 UTC.
+00:09:09,000 --> 00:09:14,000
+With the highest rate in the Forex one-hour timeframe being zero point ninety percent.
 
 97
-00:12:50,108 --> 00:12:53,308
-However, this can merge a unified movement into two days.
+00:09:14,000 --> 00:09:20,000
+The ODM final uncertainty calculation for all stages in crypto was zero point fifty-four percent,
 
 98
-00:12:54,248 --> 00:12:57,678
-In Forex, the trading day commonly starts at
+00:09:20,000 --> 00:09:25,000
+In Forex, zero point ninety-one percent, and in commodities, one percent.
 
 99
-00:13:45,000 --> 00:13:51,000
-Forex Zero Zero Eight begins until Sunday night in universal time closes, and reopens Monday at a different price gap.
+00:09:25,000 --> 00:09:33,000
+Even if all of them were counted optimistically, the average R was only zero point zero six in crypto,
 
 100
-00:13:51,000 --> 00:13:55,000
-If your stop loss is placed inside this gap,
+00:09:33,000 --> 00:09:39,000
+Zero point zero twenty-seven in Forex, and zero point zero
 
 101
-00:13:55,000 --> 00:14:01,000
-the broker executes it at Monday's opening price and
+00:12:30,057 --> 00:12:32,547
+The daily candle in all markets is not the same,
 
 102
-00:14:01,000 --> 00:14:06,000
-the loss exceeds 1 R.
+00:12:32,547 --> 00:12:34,767
+Because the definition of a day is different.
 
 103
-00:14:06,000 --> 00:14:09,000
-Look at the four-hour example.
+00:12:35,947 --> 00:12:40,107
+Figure 43 shows daily zones in different markets on a single time axis.
 
 104
-00:14:09,000 --> 00:14:17,000
-A $10,000 account risks 1%, which is $100.
+00:12:41,327 --> 00:12:42,627
+In crypto,
 
 105
-00:14:17,000 --> 00:14:23,000
-Buying at 100 with a stop loss at 98,
+00:12:42,627 --> 00:12:44,017
+For example on Binance,
 
 106
-00:14:23,000 --> 00:14:27,000
-so the position size is 50 units.
+00:12:44,187 --> 00:12:48,967
+The market never closes and the daily candle conventionally starts at 00:00 UTC.
 
 107
-00:14:27,000 --> 00:14:33,000
-The trade remains open over the weekend and opens Monday at a price of 92.6.
+00:12:49,347 --> 00:12:52,317
+This can turn a single movement into two days.
 
 108
-00:14:33,000 --> 00:14:40,000
-The loss per unit is 4 dollars and the total loss becomes 200 dollars.
+00:12:52,937 --> 00:12:56,437
+In Forex, the trading day commonly starts at
 
 109
-00:14:40,000 --> 00:14:45,000
-Meaning a 2 R result, double the planned risk.
+00:13:45,000 --> 00:13:46,900
+Forex, gold, and
 
 110
-00:14:45,000 --> 00:15:00,000
-Thus, the 1 percent risk is not guaranteed.
+00:13:46,900 --> 00:13:50,000
+Silver from Friday night
 
 111
-00:17:30,550 --> 00:17:37,650
-Arorsim pointed this out in 2016, and two years ago Bell and colleagues solved it by delaying model drawing and book forward.
+00:13:50,000 --> 00:13:54,700
+Until Sunday night UTC is closed
 
 112
-00:17:38,420 --> 00:17:42,820
-The image shows a structured sequence of timeframes in ODM.
+00:13:54,700 --> 00:13:58,200
+And reopen Monday with a different gap.
 
 113
-00:17:43,950 --> 00:17:45,550
-The calculation is completely clear.
+00:13:58,200 --> 00:14:01,500
+If the stop loss is inside this gap,
 
 114
-00:17:45,550 --> 00:17:49,950
-All filters and the ATR value are read from the signal candle.
+00:14:01,500 --> 00:14:07,600
+Your order executes at Monday's opening price and
 
 115
-00:17:50,320 --> 00:17:52,220
-Meaning the last fully closed candle.
+00:14:07,600 --> 00:14:10,500
+The loss will be more than 1R.
 
 116
-00:17:52,620 --> 00:17:56,620
-Entry occurs at the opening price of the next candle alongside the price grid
+00:14:10,500 --> 00:14:12,800
+Look at example 43.
 
 117
-00:17:56,920 --> 00:17:57,820
-execution.
+00:14:12,800 --> 00:14:19,000
+A $10,000 account, 1% risk, meaning $100.
 
 118
-00:17:58,220 --> 00:18:03,420
-True, this delays the entry slightly, but in a live market, exactly this happens.
+00:14:19,000 --> 00:14:23,600
+Buy at 100 and stop loss at 98.
 
 119
-00:18:04,120 --> 00:18:07,720
-To see the risk of data leakage, check out the four-hour example.
+00:14:23,600 --> 00:14:26,500
+So the position size is fifty units.
 
 120
-00:18:08,150 --> 00:18:12,150
-There are 200 signal-free BH signals with strictly 1 R and 1 R target.
+00:14:26,500 --> 00:14:35,000
+The trade remains open over the weekend and closes Monday at the price of 92.6.
 
 121
-00:18:12,480 --> 00:18:15,580
-Win rate is 50 percent with a zero R-multiple average.
+00:14:35,000 --> 00:14:39,300
+The loss of each is 4 dollars, and the total loss will be 200 dollars.
 
 122
-00:18:16,350 --> 00:18:22,250
-If a filter requires no guilt that asks the entry candle to close the trade direction.
+00:14:39,300 --> 00:14:43,600
+Meaning 2R drawdown, twice the planned risk.
 
 123
-00:18:22,750 --> 00:18:23,750
-This is future data.
+00:14:43,600 --> 00:14:49,000
+So the one percent risk of a guaranteed fee
 
 124
-00:18:24,650 --> 00:18:30,150
-One hundred signals pass with a 55 percent win rate.
+00:15:00,000 --> 00:15:03,000
+For serious backtesting, you don't need to buy expensive data
 
 125
-00:18:30,150 --> 00:18:32,550
-Average of 0.1 R and 2 R profit.
+00:15:03,000 --> 00:15:06,000
+Provided you know how to represent free sources
 
 126
-00:18:32,550 --> 00:18:33,850
-Without any real leverage.
+00:15:06,000 --> 00:15:13,000
+This note for crypto is the general archive of Binance data and Binance.vision
 
 127
-00:18:34,350 --> 00:18:36,850
-In the live market, that profit is made immediately.
+00:15:13,000 --> 00:15:19,000
+From January 2020 to October 2026
 
 128
-00:18:37,850 --> 00:18:42,950
-All ODM filters, from the ODM volatility filter,
+00:15:19,000 --> 00:15:26,000
+For permanent links, we always used USDT to check the market
 
 129
-00:18:42,950 --> 00:18:46,950
-to the volume and structure filter, and the funding crowding filter,
+00:15:26,000 --> 00:15:32,000
+For EUR, USD, GBP, USD, JPY
 
 130
-00:18:47,350 --> 00:18:50,650
-operate with this logic and are only read on the signal candle.
+00:15:32,000 --> 00:15:38,000
+Zero to minimum one minute BD Histdata.com
 
 131
-00:18:51,550 --> 00:18:55,950
-Funding is measured only against its past percentiles, and
+00:15:38,000 --> 00:15:47,000
+Used from 2012 to 2026 after Lucas critique validation
 
 132
-00:18:55,950 --> 00:18:59,750
-to smooth out the partial carry, a minimum number of trades is set.
+00:15:47,000 --> 00:15:54,000
+Because Histdata does not have volume F3
 
 133
-00:19:00,250 --> 00:19:03,450
-When future data collection is fully completed,
+00:15:54,000 --> 00:16:01,000
+T5 relative volume VAP was used in the markets
 
 134
-00:19:03,450 --> 00:19:06,950
-none of the asset filters fail in any market, meaning no false signals.
+00:16:01,000 --> 00:16:09,000
+A major limitation of free data is survivorship bias, discussed by Brown et al. in 1992
 
 135
-00:19:07,250 --> 00:19:10,150
-While the volume filter is used in Forex and metals,
+00:16:09,000 --> 00:16:14,000
+Only surviving assets are seen
 
 136
-00:19:10,150 --> 00:19:13,150
-and the crowding filter is used in crypto.
+00:16:14,000 --> 00:16:24,000
+To delay this version two of the note, 32,969 rooms were tested on 4 coins, removing Luna
 
 137
-00:19:13,950 --> 00:19:19,950
-The reason for this basic design is that it was tested on 89,999 random signals and
+00:16:24,000 --> 00:16:32,000
+FTT and SRM for vesting, giving a price of 0.032R
 
 138
-00:19:19,950 --> 00:19:22,950
-22,426 second and third candle formations across 20 cryptos.
+00:16:32,000 --> 00:16:40,000
+Consistent with major coins, the other two coins independently repeated, giving 0.039R
 
 139
-00:19:23,550 --> 00:19:27,350
-27,038 and 3,880 in Forex,
+00:16:40,000 --> 00:16:47,000
+Even if cached data has minor flaws
 
 140
-00:19:27,750 --> 00:19:32,950
-and 18,021,975 in metals.
+00:16:47,000 --> 00:16:53,000
+A hidden danger can make all backtests worthless
 
 141
-00:19:33,350 --> 00:19:36,350
-All of this is after filtering out their raw returns.
+00:16:53,000 --> 00:16:57,000
+Look-ahead bias
 
 142
-00:19:37,550 --> 00:19:40,150
-Finally, we encode all the principles of part four.
+00:16:57,000 --> 00:17:04,000
+Meaning the unintended use of information that did not exist at the time of the decision
 
 143
-00:19:40,850 --> 00:19:43,950
-A candle only hides four numbers and its inner wick.
+00:17:04,000 --> 00:17:12,000
+What makes this error more dangerous is that the larger it is, the better the equity curve looks
 
 144
-00:19:44,450 --> 00:19:50,450
-Confirmation bias creates a one-sided and flawed view that alone cannot change the R-multiple average.
+00:17:12,000 --> 00:17:17,000
+There are four common ways this happens
 
 145
-00:19:50,850 --> 00:19:59,950
-ODM reads smaller candles for estimation and sets the stop loss at the end of the candle to determine the outcome, with the highest impact driven by the multi-period compounding equation.
+00:17:17,000 --> 00:17:30,000
+First, generating signals on the close of the current candle and recording entry in the same candle
 
 146
-00:20:00,000 --> 00:20:00,500
-In data quality.
+00:17:30,220 --> 00:17:36,820
+Using future information that did not exist at the decision time
 
 147
-00:20:00,000 --> 00:20:03,000
-Costly backtesting remains for
+00:17:36,820 --> 00:17:41,020
+First and second methods: Close of an unclosed candle and reserve timeframe candle
 
 148
-00:20:03,000 --> 00:20:06,000
-traders to fill with difficulty.
+00:17:41,020 --> 00:17:44,620
+Third method: Estimating percentile and kelly from all historical data
 
 149
-00:20:06,000 --> 00:20:11,000
-All times are converted to UTC, and daily and weekend gaps are taken into account.
+00:17:44,620 --> 00:17:48,520
+Fourth method: Optimization and curve fitting on the same data
 
 150
-00:20:11,000 --> 00:20:16,000
-Look-ahead bias is avoided by separating the signal candle from the subsequent price action.
+00:17:58,600 --> 00:18:01,720
+Figure 4 shows the four time-series arrangements organized in ODM.
 
 151
-00:20:17,000 --> 00:20:22,000
-No one can guarantee profits, but looking at these numbers, it gets closer to reality.
+00:18:03,560 --> 00:18:05,360
+Now that it's completely clear.
 
 152
-00:20:22,000 --> 00:20:26,000
-Now ODM is available in the live market on entekhab.net.
+00:18:05,360 --> 00:18:09,460
+All filters and ATR values are read on the signal candle.
 
 153
-00:20:26,000 --> 00:20:29,000
-At the address entekhab.net/market
+00:18:10,060 --> 00:18:12,460
+Meaning the last candle is fully closed.
 
 154
-00:20:30,000 --> 00:20:36,000
-Omid Dabbaghchi Mokri
+00:18:12,760 --> 00:18:16,760
+Entry is executed at the open of the next candle
+
+155
+00:18:16,760 --> 00:18:17,860
+along with price slippage.
+
+156
+00:18:18,260 --> 00:18:23,860
+True, this delays entry by one candle, but in live markets, this profit happens just like that.
+
+157
+00:18:24,560 --> 00:18:27,860
+To see the risk of data leakage, look at the fourth example.
+
+158
+00:18:28,360 --> 00:18:32,560
+We have 230 valid signals with a true 1R risk and 1R target.
+
+159
+00:18:33,160 --> 00:18:35,660
+The win rate is 50%, with a repeat of the R ceiling.
+
+160
+00:18:36,360 --> 00:18:41,860
+If a strict filter is applied requiring the entry candle to close in the direction of the main trend,
+
+161
+00:18:42,260 --> 00:18:43,660
+this is future data.
+
+162
+00:18:44,360 --> 00:18:52,860
+130 signals pass with a 55% win rate, repeating 0.10R and 20R profit without any linear hedge.
+
+163
+00:18:53,460 --> 00:18:56,960
+In live markets, this profit materializes instantly.
+
+164
+00:18:58,520 --> 00:19:08,920
+All ODM filters, from the volatility volume filter to the volume tick filter and the funding congestion filter, work in this exact way and are only read on the signal candle.
+
+165
+00:19:09,320 --> 00:19:16,620
+Funding is measured only against its past percentiles, and a minimum specified number of trades is required to estimate the market curve.
+
+166
+00:19:17,120 --> 00:19:20,120
+When future execution is fully accounted for.
+
+167
+00:19:20,120 --> 00:19:23,720
+None of the star-like filters perform poorly in any market.
+
+168
+00:19:24,120 --> 00:19:29,520
+While the volume filter is not used in forex and commodities, and the congestion filter is not used outside of crypto.
+
+169
+00:19:30,220 --> 00:19:39,920
+The exemplary reason for the core research design, tested on 89,990 random signals and 62,426 dummy candles across 20 cryptos.
+
+170
+00:19:40,320 --> 00:19:47,520
+27,038,080 in forex and 18,219,997 in commodities.
+
+171
+00:19:48,020 --> 00:19:51,020
+All of this after repeating negative and positive R.
+
+172
+00:19:53,360 --> 00:19:56,260
+Finally, we wrap up all the principles of part four.
+
+173
+00:19:56,960 --> 00:19:59,950
+A candle only hides four numbers and its internal range.
+
+174
+00:20:00,000 --> 00:20:03,000
+Now two technological candlestick patterns from a few weeks ago are destroyed,
+
+175
+00:20:03,000 --> 00:20:06,000
+successfully filled for the charts.
+
+176
+00:20:06,000 --> 00:20:11,000
+All times are converted to UTC, and daily limits and weekend gaps are accounted for.
+
+177
+00:20:11,000 --> 00:20:16,000
+Look-ahead bias is also avoided by separating the signal candle from the prices of the subsequent candle.
+
+178
+00:20:17,000 --> 00:20:22,000
+None of these guarantee profits, but with the numbers you see, you get closer to reality.
+
+179
+00:20:22,000 --> 00:20:26,000
+Now ODM is available in the live market on the entekhab.net website.
+
+180
+00:20:26,000 --> 00:20:30,000
+At entekhab.net/market

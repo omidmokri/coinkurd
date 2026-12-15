@@ -1,0 +1,983 @@
+1
+00:00:00,000 --> 00:00:02,700
+Chapter 10 of the ODM book,
+
+2
+00:00:02,700 --> 00:00:05,900
+written by Engineer Omid Dabbaghchi Mokri.
+
+3
+00:00:05,900 --> 00:00:09,300
+For a novice trader,
+
+4
+00:00:09,300 --> 00:00:14,800
+a position is just clicking two buttons. But then, all subsequent decisions are made in the heat of the moment and driven by emotion.
+
+5
+00:00:14,800 --> 00:00:20,000
+A professional trader designs the position and its structure before clicking anything.
+
+6
+00:00:20,000 --> 00:00:24,300
+Entry price, stop loss, and multiple profit targets.
+
+7
+00:00:24,300 --> 00:00:26,900
+This chapter breaks down three distinct decisions:
+
+8
+00:00:26,900 --> 00:00:34,000
+entry zone, scaled entry, and splitting targets from TP1 to TP4.
+
+9
+00:00:34,000 --> 00:00:40,700
+The ODM journal logs them properly to reveal where the trade's strengths and weaknesses lie.
+
+10
+00:00:40,700 --> 00:00:47,700
+Every feature here is a checkbox, enabled by default only if it passes backtesting.
+
+11
+00:00:47,700 --> 00:00:51,100
+In a multi-level entry zone,
+
+12
+00:00:51,100 --> 00:00:58,600
+the risk budget—meaning 1R—is the total loss if all levels fill and the stop loss is hit.
+
+13
+00:00:58,600 --> 00:01:05,500
+Position size is determined by dividing the risk amount by the weighted average distance from entry to stop loss.
+
+14
+00:01:05,500 --> 00:01:08,700
+Yet what we see on the chart differs from the actual account balance.
+
+15
+00:01:08,700 --> 00:01:18,400
+Andre Perold defined this in 1988 as execution shortfall: fees, slippage, and unfilled orders.
+
+16
+00:01:18,400 --> 00:01:25,300
+In the first example, with a $10,000 account and 1% risk, stop loss is at 95% and target at 106%.
+
+17
+00:01:25,300 --> 00:01:31,200
+A single entry at 100% is 21 units, yielding 120 units—a 1.2R profit.
+
+18
+00:01:31,200 --> 00:02:21,500
+Three tiers at 100%, 99%, and 98% total 25 units and yield 1.75R; but if only tier one fills, profit drops to 50 units.
+
+19
+00:02:21,500 --> 00:02:30,300
+An entry zone sets a price range instead of a single point, curbing entry obsession and impulsive trades.
+
+20
+00:02:30,300 --> 00:02:32,900
+The underlying math is algorithmic.
+
+21
+00:02:32,900 --> 00:03:25,100
+Deeper limit orders improve risk-reward, but have lower fill rates and risk adverse selection, as deep dips often signal breakdown or trend changes.
+
+22
+00:03:25,100 --> 00:03:29,400
+In the second example, with a 95% stop loss and 106% target,
+
+23
+00:03:29,400 --> 00:03:44,200
+the expected value is -0.096R at 100, -0.0025R at 97, and peaks at +0.0693R at 98.
+
+24
+00:03:44,200 --> 00:03:57,900
+The first figure in this chapter shows level hit probabilities on 4-hour BTC and ETH. At 1 ATR, the empirical rate is 72.7% versus 75.0% theoretical.
+
+25
+00:03:57,900 --> 00:04:09,200
+Zone width shouldn't be a fixed percentage; it should be measured by volatility using Wilder's 1978 ATR.
+
+26
+00:04:09,200 --> 00:04:19,600
+Three criteria apply: price structure (subjective), volatility via ATR multiplier (objective), and a stop-loss constraint so the deepest tier isn't too close.
+
+27
+00:04:19,600 --> 00:04:59,950
+In the ODM study, three tiers were placed at 0.25, 0.5, and 0.75 ATR, but entries carry costs: fees and slippage as a percentage of price,
+
+28
+00:05:00,000 --> 00:05:02,260
+which lead to worse fills.
+
+29
+00:05:02,720 --> 00:05:05,280
+Spread and volatility are higher in gold and leverage.
+
+30
+00:05:05,740 --> 00:05:07,720
+At the same time, you must avoid four mistakes:
+
+31
+00:05:08,100 --> 00:05:12,200
+Comparing only filled trades instead of the entire plan's unconditional expectation,
+
+32
+00:05:12,440 --> 00:05:14,160
+excessive zone widening,
+
+33
+00:05:14,400 --> 00:05:16,500
+moving the zone after price breaks through,
+
+34
+00:05:16,740 --> 00:05:19,460
+and confusing the zone with averaging down.
+
+35
+00:05:21,620 --> 00:05:24,080
+Zone simulation has three limitations:
+
+36
+00:05:24,300 --> 00:05:29,800
+Intra-candle sequence is unknown, and ODM assumes the worst-case for stop loss ambiguity;
+
+37
+00:05:30,120 --> 00:05:32,220
+it cannot see the order queue within a single tick;
+
+38
+00:05:32,600 --> 00:05:35,060
+and no order in the simulation has slippage.
+
+39
+00:05:35,580 --> 00:05:41,340
+The second image in this section shows test results on 10 Binance coins across 3 timeframes.
+
+40
+00:05:41,840 --> 00:05:48,160
+The top shows fill rate, and the bottom shows average net R of filled trades in training and testing.
+
+41
+00:05:48,500 --> 00:05:55,600
+The first level fill rate in this market was over 90%, from 90.2% to 92.5%.
+
+42
+00:05:55,980 --> 00:06:01,640
+In crypto, the test difference was 0.016R with a p-value of 1,
+
+43
+00:06:01,760 --> 00:06:04,060
+though in training it was 0.026.
+
+44
+00:06:04,720 --> 00:06:09,340
+In forex, it was 0.032 with a p-value of 0.389,
+
+45
+00:06:09,640 --> 00:06:12,460
+and in metals, 0.020 with a p-value of 1.
+
+46
+00:06:13,180 --> 00:06:18,020
+So the entry zone showed poor reliability and remains disabled.
+
+47
+00:06:19,280 --> 00:06:27,660
+Smart tiered entry distributes size based on price reach probability so traders avoid the unsupported tier mistake,
+
+48
+00:06:27,940 --> 00:06:30,460
+meaning placing large size at a deep tier that rarely fills.
+
+49
+00:06:31,020 --> 00:06:33,380
+The baseline starting point
+
+50
+00:06:33,580 --> 00:06:37,740
+is the 1988 Karatzas and Shreve reflection principle.
+
+51
+00:06:38,240 --> 00:06:45,860
+In that formula, touch probability equals 2 times 1 minus the standard normal CDF over current standard deviation.
+
+52
+00:06:46,000 --> 00:06:52,380
+The number 2 comes from the fact that price can either reverse or continue after a touch,
+
+53
+00:06:52,800 --> 00:06:55,540
+making a touch more probable than a close at that level.
+
+54
+00:06:56,020 --> 00:07:00,240
+Point three shows these probabilities for s = 2, s = 3.
+
+55
+00:07:00,540 --> 00:07:05,460
+At fractional ATR, the probability is over 90%; at 1 ATR it drops
+
+56
+00:07:05,680 --> 00:07:09,320
+to 61.7% or 73.9%,
+
+57
+00:07:09,560 --> 00:07:13,820
+and at 2 ATR, it becomes 31.7% or 50.5%.
+
+58
+00:07:14,340 --> 00:07:17,360
+This model is only a starting point because trend,
+
+59
+00:07:17,520 --> 00:07:19,420
+volatility clustering,
+
+60
+00:07:19,680 --> 00:07:21,520
+heavy tails, and price drift violate these assumptions.
+
+61
+00:07:23,080 --> 00:07:27,200
+Instead of relying on a theoretical driftless model,
+
+62
+00:07:27,340 --> 00:07:31,280
+touch probability can be estimated directly from the asset's own history.
+
+63
+00:07:31,620 --> 00:07:33,740
+For each historical candle,
+
+64
+00:07:33,840 --> 00:07:37,940
+we measure the largest adverse excursion over the window and divide it by that candle's ATR,
+
+65
+00:07:38,100 --> 00:07:41,320
+which is the normalized MAE.
+
+66
+00:07:41,640 --> 00:07:45,740
+Normalizing by ATR standardizes across different volatility regimes.
+
+67
+00:07:46,080 --> 00:07:49,780
+But past data doesn't predict the future; it's just a hypothesis requiring 4 validation steps:
+
+68
+00:07:50,080 --> 00:07:52,940
+First, each symbol and timeframe must be measured separately.
+
+69
+00:07:53,140 --> 00:07:56,920
+Second, overlapping windows provide fewer independent observations,
+
+70
+00:07:57,160 --> 00:07:59,740
+so ODM uses monthly block bootstrap.
+
+71
+00:07:59,980 --> 00:08:07,640
+Third, calibration must be tested out-of-sample with the 1950 Brier score to see if a 45% forecast is truly around 45% in practice.
+
+72
+00:08:07,940 --> 00:08:10,960
+Fourth, market regimes and trends must be separated.
+
+73
+00:08:12,240 --> 00:08:16,380
+When placing 3 tiers at 92, 92, 92.8 with a 92.5 stop loss and a 100-unit budget, there are 3 weighting methods:
+
+74
+00:08:16,640 --> 00:08:20,440
+with touch probabilities of 80%, 62%, and 45%.
+
+75
+00:08:20,740 --> 00:08:24,640
+Under equal sizing, the total size is 25 units,
+
+76
+00:08:24,880 --> 00:08:30,360
+the average entry is 92.9, and the expected fill rate is 62.3%.
+
+77
+00:08:30,820 --> 00:08:37,960
+Under probability weighting, the tiers get 42.78, 33.16, and 24.06 units,
+
+78
+00:08:38,280 --> 00:08:43,539
+the size is 23.88 units, and the fill rate rises to 66%,
+
+79
+00:08:43,820 --> 00:08:47,180
+but the average entry price worsens to 92.919.
+
+80
+00:08:47,600 --> 00:08:52,520
+Under equal risk, deeper tiers get more size, and total size is 26.11 units.
+
+81
+00:08:52,840 --> 00:08:56,800
+The key point is that probability weighting increases filled volume,
+
+82
+00:08:56,940 --> 00:08:58,740
+not mathematical expectancy.
+
+83
+00:08:59,040 --> 00:09:04,780
+Also, laddering doesn't create edge; filling only 1 tier results in a 41.67% loss,
+
+84
+00:09:05,020 --> 00:09:08,800
+or 51.09 units, while R remains 1.2.
+
+85
+00:09:09,900 --> 00:09:11,460
+In practice,
+
+86
+00:09:11,680 --> 00:09:16,780
+in crypto, mass liquidations can fill all tiers together in just minutes.
+
+87
+00:09:17,060 --> 00:09:20,140
+In forex, tier spacing must be wider than the spread.
+
+88
+00:09:20,420 --> 00:09:25,340
+And in gold and silver, touch probability varies by session.
+
+89
+00:09:25,740 --> 00:09:27,800
+Four common mistakes here are:
+
+90
+00:09:27,920 --> 00:09:30,020
+placing a final tier with negligible probability,
+
+91
+00:09:30,260 --> 00:09:32,600
+Overconfidence in estimated numbers,
+
+92
+00:09:32,920 --> 00:09:35,640
+increasing the tiers, which leads to overfitting,
+
+93
+00:09:35,800 --> 00:09:38,840
+and lowering the stop loss after tiers are filled.
+
+94
+00:09:39,160 --> 00:09:43,560
+The ODM journal measures personal calibration and execution drift.
+
+95
+00:09:43,860 --> 00:09:49,600
+Figure 3 of this section shows calibration results on 4-hour BTC and ETH.
+
+96
+00:10:00,750 --> 00:10:03,950
+Across 27,131 trials,
+
+97
+00:10:03,950 --> 00:10:07,720
+the estimated probabilities were very close to reality,
+
+98
+00:10:07,720 --> 00:10:11,160
+such as 93.2 versus 93.3 percent.
+
+99
+00:10:11,160 --> 00:10:14,930
+However, in outcomes, the metric was less than 0.002.
+
+100
+00:10:14,930 --> 00:10:18,330
+In the T8 test versus the baseline,
+
+101
+00:10:18,330 --> 00:10:21,950
+the execution difference was only 0.001 R,
+
+102
+00:10:21,950 --> 00:10:24,580
+and in Forex and metals, exactly 0.
+
+103
+00:10:24,580 --> 00:10:27,530
+Therefore, this feature also remains disabled.
+
+104
+00:10:28,790 --> 00:10:33,450
+Third decision: splitting exit volume across TP1 through TP4,
+
+105
+00:10:33,450 --> 00:10:36,560
+which are placed from 1R to 4R.
+
+106
+00:10:36,560 --> 00:10:39,810
+The ODM optimizer tests various combinations
+
+107
+00:10:39,810 --> 00:10:42,750
+to eliminate dependence on magic numbers.
+
+108
+00:10:42,750 --> 00:10:46,610
+In the maximum achieved target model ignoring stop loss,
+
+109
+00:10:46,610 --> 00:10:50,040
+the fourth sample produces a distribution where 40% of trades reach,
+
+110
+00:10:50,040 --> 00:10:53,860
+25% pass, and 10% hit across TP1 to TP4.
+
+111
+00:10:53,860 --> 00:10:58,240
+Here, a 40, 30, 20, 10 split
+
+112
+00:10:58,240 --> 00:11:01,850
+yields a mathematical expectation of only 0.005 R.
+
+113
+00:11:01,850 --> 00:11:05,480
+Yet placing all volume at TP1 yields 0.20 R.
+
+114
+00:11:05,480 --> 00:11:09,190
+A surprising result is that mathematical expectation alone is misleading.
+
+115
+00:11:09,190 --> 00:11:12,240
+So if mathematical expectation is the only metric,
+
+116
+00:11:12,240 --> 00:11:15,800
+the optimizer will always allocate 100% of volume to a single target.
+
+117
+00:11:15,800 --> 00:11:19,160
+However, in trending markets, the standard deviation of TP4
+
+118
+00:11:19,160 --> 00:11:22,260
+is 2.07 compared to TP1.
+
+119
+00:11:22,260 --> 00:11:25,280
+Therefore, the mean-to-standard-deviation ratio,
+
+120
+00:11:25,280 --> 00:11:28,080
+minimum drawdown, and geometric equity growth...
+
+121
+00:11:28,080 --> 00:11:30,690
+or aim to reduce losing streaks.
+
+122
+00:11:31,730 --> 00:11:35,590
+The biggest risk of an optimizer is overfitting,
+
+123
+00:11:35,590 --> 00:11:40,100
+which Bailey and colleagues warned about in 2014.
+
+124
+00:11:40,100 --> 00:11:44,530
+If we test all combinations of four targets in 10% steps,
+
+125
+00:11:44,530 --> 00:11:47,030
+we get 286 distributions.
+
+126
+00:11:47,030 --> 00:11:51,230
+Table 7 shows the results of an educational simulation with synthetic data
+
+127
+00:11:51,230 --> 00:11:53,880
+and 2,000 iterations,
+
+128
+00:11:53,880 --> 00:11:57,840
+in a world where the mathematical expectation of all distributions is exactly 0.
+
+129
+00:11:57,840 --> 00:12:01,570
+In a 60-trade sample, the best training distribution
+
+130
+00:12:01,570 --> 00:12:05,180
+shows an average fictional gain of 0.124 R,
+
+131
+00:12:05,180 --> 00:12:08,660
+but in testing, it is only 0.006 R.
+
+132
+00:12:08,660 --> 00:12:14,020
+At 300 trades: 0.052 vs. 0.005; and at 1,500 trades:
+
+133
+00:12:14,020 --> 00:12:19,020
+it is 0.024 versus negative 0.002 R.
+
+134
+00:12:19,020 --> 00:12:22,600
+To counter this trap, there are four antidotes:
+
+135
+00:12:22,600 --> 00:12:25,340
+out-of-sample testing,
+
+136
+00:12:25,340 --> 00:12:28,240
+Pardo's 2008 walk-forward testing,
+
+137
+00:12:28,240 --> 00:12:31,270
+narrowing options down to a shortlist,
+
+138
+00:12:31,270 --> 00:12:34,240
+and Holm's correction or the adjusted Sharpe ratio,
+
+139
+00:12:34,240 --> 00:12:37,260
+along with checking the stability of neighboring distributions.
+
+140
+00:12:37,990 --> 00:12:41,640
+To use the optimizer in ODM, follow these six steps:
+
+141
+00:12:41,640 --> 00:12:46,190
+First, set up your plan with TP1 to TP4 and check the box.
+
+142
+00:12:46,190 --> 00:12:49,830
+Second, view the shortlist of candidate distributions.
+
+143
+00:12:49,830 --> 00:12:54,880
+Third, split data into 70% for training and 30% for testing.
+
+144
+00:12:54,880 --> 00:12:59,610
+Fourth, read training and testing results side by side and note the overfitting warning.
+
+145
+00:12:59,610 --> 00:13:03,500
+Fifth, choose your preferred metric and observe its impact on drawdown.
+
+146
+00:13:03,500 --> 00:13:07,950
+Sixth, treat the result only as a suggestion and log the final decision in your journal.
+
+147
+00:13:07,950 --> 00:13:11,560
+In real markets, there are three obstacles:
+
+148
+00:13:11,560 --> 00:13:16,860
+First: step size; with a volume of 0.07 lots and a 0.01 step size,
+
+149
+00:13:16,860 --> 00:13:21,350
+a 40, 30, 20, 10 distribution
+
+150
+00:13:21,350 --> 00:13:27,560
+becomes 0.03, 0.02, 0.01, 0.01 using the largest remainder method,
+
+151
+00:13:27,560 --> 00:13:32,390
+Meaning 43%, 29%, 14%, and 14%.
+
+152
+00:13:32,390 --> 00:13:35,770
+So on small accounts, it's better to reduce the number of targets.
+
+153
+00:13:35,770 --> 00:13:39,340
+Second: funding and overnight swap fees on distant targets.
+
+154
+00:13:39,340 --> 00:13:43,700
+Third: weekend gaps, which can push stop-loss losses beyond 1R.
+
+155
+00:13:47,420 --> 00:13:50,430
+In target allocation, four mistakes are common:
+
+156
+00:13:50,430 --> 00:13:53,600
+taking a single backtest result as a magic number,
+
+157
+00:13:53,600 --> 00:13:59,290
+splitting based on fear under Kahneman and Tversky’s 1979 prospect theory,
+
+158
+00:13:59,290 --> 00:14:02,150
+altering the allocation mid-trade,
+
+159
+00:14:02,150 --> 00:14:05,240
+and ignoring Kelly for four exits.
+
+160
+00:14:05,240 --> 00:14:08,430
+The ODM journal records the planned allocation,
+
+161
+00:14:08,430 --> 00:14:12,120
+the executed one, and each trade's MFE,
+
+162
+00:14:12,120 --> 00:14:16,120
+to reveal whether targets are too tight or unrealistic.
+
+163
+00:14:16,120 --> 00:14:20,570
+Figure 4 shows the T14 test results for five preset allocations
+
+164
+00:14:20,570 --> 00:14:25,170
+against the baseline plan of 50% at 1R and 50% at 2R,
+
+165
+00:14:25,170 --> 00:14:28,570
+on the 4-hour timeframe for BTC, ETH, and 10 coins combined.
+
+166
+00:14:28,570 --> 00:14:32,930
+In testing, the crypto difference was 0.009R under Holm 1,
+
+167
+00:14:32,930 --> 00:14:37,020
+-0.008 in forex, and 0.034 in metals
+
+168
+00:14:37,020 --> 00:14:40,820
+under a Holm value of 0.517.
+
+169
+00:14:40,820 --> 00:14:45,590
+Even when an allocation was picked repeatedly in forward testing,
+
+170
+00:14:45,590 --> 00:14:49,580
+its test average across 4-hour crypto was -0.023R.
+
+171
+00:14:49,580 --> 00:14:52,680
+Consistency of selection does not mean it's optimal.
+
+172
+00:14:57,640 --> 00:15:00,000
+Before anything else, we need to know our total risk.
+
+173
+00:15:01,000 --> 00:15:05,180
+Here, position sizing blends the Part 3 requirements
+
+174
+00:15:05,180 --> 00:15:09,840
+with the 1956 Kelly criterion from Part 6.
+
+175
+00:15:09,840 --> 00:15:12,800
+The proper sequence has four steps.
+
+176
+00:15:12,800 --> 00:15:17,920
+First, calculate Kelly and use only a fraction, like Quarter Kelly.
+
+177
+00:15:17,920 --> 00:15:21,840
+In Example 5, with a 38% win rate
+
+178
+00:15:21,840 --> 00:15:28,320
+and a 2:1 reward-to-risk ratio, Kelly is 7% and Quarter Kelly is 1.75%,
+
+179
+00:15:28,320 --> 00:15:30,560
+which is below the 2% cap.
+
+180
+00:15:30,560 --> 00:15:35,500
+Second, set the risk budget assuming a full fill,
+
+181
+00:15:35,500 --> 00:15:38,860
+Which, for a 10,000 capital, equals 175 units.
+
+182
+00:15:38,860 --> 00:15:45,740
+Third, with three equal levels at 192, 92, 83 and a stop loss of 92.5,
+
+183
+00:15:45,740 --> 00:15:49,200
+each level is 4.58 units, with a total volume of 43.75 units.
+
+184
+00:15:49,200 --> 00:15:53,500
+If only the first level fills, the loss is 72.92 units;
+
+185
+00:15:53,500 --> 00:15:59,040
+two levels is 131.25, and three levels is 175 units.
+
+186
+00:15:59,040 --> 00:16:00,310
+Fourth, distribute the volume across targets.
+
+187
+00:16:00,360 --> 00:16:04,720
+In the previous example,
+
+188
+00:16:04,720 --> 00:16:09,840
+since not all levels fill every time, the actual expected risk
+
+189
+00:16:09,840 --> 00:16:14,720
+is only 114.19 units, which is 1.14%.
+
+190
+00:16:14,720 --> 00:16:17,520
+Here lies a dangerous temptation:
+
+191
+00:16:17,520 --> 00:16:22,520
+scaling up the budget by a 1.533 factor to reach 268 units.
+
+192
+00:16:22,520 --> 00:16:26,720
+But during a sudden flash crash, when all levels fill,
+
+193
+00:16:26,720 --> 00:16:30,840
+the loss reaches 2.68%, breaching the 2% cap.
+
+194
+00:16:30,840 --> 00:16:35,540
+Partial fills act as a safety margin, not a chance to increase risk.
+
+195
+00:16:35,540 --> 00:16:40,180
+Also, in a multi-level plan, partial-loss scenarios are frequent;
+
+196
+00:16:40,180 --> 00:16:44,880
+that's why Vince and Sorkobekin's empirical logarithmic formula is more accurate.
+
+197
+00:16:44,880 --> 00:16:47,400
+Kelly is also extremely sensitive.
+
+198
+00:16:47,400 --> 00:16:52,380
+Over 100 trades, with a 38% win rate,
+
+199
+00:16:52,380 --> 00:16:56,980
+and a standard deviation of 0.0485,
+
+200
+00:16:56,980 --> 00:17:00,940
+Kelly can turn negative or more than double.
+
+201
+00:17:00,940 --> 00:17:06,040
+That's why Quarter Kelly, an absolute cap, and a minimum of 30 trades are essential.
+
+202
+00:17:06,040 --> 00:17:10,000
+Finally, three simultaneous positions at 1.75%
+
+203
+00:17:10,000 --> 00:17:14,000
+will lose 5.25% in a market-wide drop,
+
+204
+00:17:14,000 --> 00:17:17,940
+because crypto correlation is 0.511 on normal days,
+
+205
+00:17:17,940 --> 00:17:22,440
+and reaches 0.647 during the worst 5% of days.
+
+206
+00:17:25,200 --> 00:17:28,800
+Viewing crypto, forex, gold, and silver all through the same lens:
+
+207
+00:17:28,800 --> 00:17:34,400
+crypto runs 24/7 with long wicks, funding rates, and simultaneous liquidation risks.
+
+208
+00:17:34,400 --> 00:17:38,480
+Forex has spreads, 0.01 lot increments, and overnight swaps.
+
+209
+00:17:38,480 --> 00:17:41,640
+Gold has weekend gaps and high-impact economic news.
+
+210
+00:17:41,640 --> 00:17:45,740
+And silver has wider spreads and heavier margin requirements than gold.
+
+211
+00:17:45,740 --> 00:17:50,360
+To measure the impact of position sizing structure,
+
+212
+00:17:50,360 --> 00:17:54,880
+the ODM study tested all three features: T1,
+
+213
+00:17:54,880 --> 00:17:58,600
+T8, and T14 on edgeless, random, and Donchian 20 breakout entries,
+
+214
+00:17:58,600 --> 00:18:03,560
+using Binance data from 2020 to October 2023,
+
+215
+00:18:03,560 --> 00:18:07,040
+and data from 2012 to 2023.
+
+216
+00:18:07,040 --> 00:18:10,840
+The overall results across all three markets are clear:
+
+217
+00:18:10,840 --> 00:18:14,660
+none of the three features remained significant after Holm correction;
+
+218
+00:18:14,660 --> 00:18:17,660
+so all three checkboxes remain off.
+
+219
+00:18:17,660 --> 00:18:22,580
+The core takeaway is this:
+
+220
+00:18:22,580 --> 00:18:28,600
+position sizing cannot make an edgeless, negative-R signal profitable;
+
+221
+00:18:28,600 --> 00:18:32,560
+it merely alters win rate and variance.
+
+222
+00:18:34,780 --> 00:18:39,500
+Why didn't complex weighting and granular scaling provide a major edge?
+
+223
+00:18:39,500 --> 00:18:44,960
+The answer lies in the probability of hitting targets before a 1R loss.
+
+224
+00:18:44,960 --> 00:18:48,260
+In a driftless random walk,
+
+225
+00:18:48,260 --> 00:18:53,020
+the probability of reaching a k-R target equals 1 / (1 + k).
+
+226
+00:18:53,020 --> 00:18:59,760
+That is, for 1, 2, 3, and 4-R: 66.7%, 50%, 33.3%, 25%, and 20% respectively.
+
+227
+00:18:59,760 --> 00:19:04,380
+Empirical data across all three markets closely matched these theoretical values for both entries.
+
+228
+00:19:04,380 --> 00:19:07,200
+For example,
+
+229
+00:19:07,200 --> 00:19:12,880
+the share of trades reaching 2R before a 1R loss was between 32.5% and 34.5%,
+
+230
+00:19:12,880 --> 00:19:15,040
+versus the theoretical 33.3%.
+
+231
+00:19:15,040 --> 00:19:19,220
+This reveals the second key finding: there is little room for complex weighting.
+
+232
+00:19:19,220 --> 00:19:22,580
+Of course, limitations exist:
+
+233
+00:19:22,580 --> 00:19:27,380
+such as large-cap survivorship bias and unobserved order books,
+
+234
+00:19:27,380 --> 00:19:30,820
+and the absence of large effects doesn't rule out small ones.
+
+235
+00:19:32,960 --> 00:19:35,760
+In conclusion:
+
+236
+00:19:35,760 --> 00:19:40,220
+position sizing is the art of managing three clear trade-offs,
+
+237
+00:19:40,220 --> 00:19:42,720
+not a search for magic numbers.
+
+238
+00:19:42,720 --> 00:19:46,720
+Scaling in trades fill probability for price improvement.
+
+239
+00:19:46,720 --> 00:19:51,060
+Hit-probability weighting maximizes filled volume,
+
+240
+00:19:51,060 --> 00:19:54,040
+but does not necessarily boost mathematical expectancy.
+
+241
+00:19:54,040 --> 00:19:58,800
+Optimizing your target distribution can only be achieved through live testing, and it must
+
+242
+00:19:58,800 --> 00:20:00,000
+be viewed as a tool to understand the average and spread.
+
+243
+00:20:00,000 --> 00:20:02,160
+It only changes how you handle the risk,
+
+244
+00:20:02,160 --> 00:20:05,120
+and the best decision will come from your own journal.
+
+245
+00:20:05,120 --> 00:20:08,680
+ODM is now available on the Entekhab website's live market
+
+246
+00:20:08,680 --> 00:20:12,000
+at entekhab.net/market.

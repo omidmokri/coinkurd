@@ -1,0 +1,1551 @@
+1
+00:00:00,500 --> 00:00:02,890
+Part nine of the ODM book,
+
+2
+00:00:02,890 --> 00:00:05,920
+written by engineer Omid Dabbaghchi Mokri.
+
+3
+00:00:05,920 --> 00:00:08,790
+Suppose two traders set up the exact same plan,
+
+4
+00:00:08,790 --> 00:00:11,230
+an entry on a high breakout,
+
+5
+00:00:11,230 --> 00:00:13,880
+a stop loss below the last swing low,
+
+6
+00:00:13,880 --> 00:00:16,890
+and three targets at 1x, 2x, and 3x the stop loss distance.
+
+7
+00:00:16,890 --> 00:00:20,310
+The first one hits all three targets in a trending context,
+
+8
+00:00:20,310 --> 00:00:24,340
+while the second gets stopped out three times in a sideways market.
+
+9
+00:00:24,340 --> 00:00:27,600
+Neither of them made an execution error.
+
+10
+00:00:27,600 --> 00:00:30,120
+The difference lies in the market context,
+
+11
+00:00:30,120 --> 00:00:33,150
+meaning the environment in which the plan is executed.
+
+12
+00:00:33,150 --> 00:00:37,380
+The seven features in this part each capture one aspect of this environment:
+
+13
+00:00:37,380 --> 00:00:39,290
+market regime,
+
+14
+00:00:39,290 --> 00:00:41,250
+timeframe alignment,
+
+15
+00:00:41,250 --> 00:00:42,450
+level selection,
+
+16
+00:00:42,450 --> 00:00:44,030
+stop hunting,
+
+17
+00:00:44,030 --> 00:00:45,390
+liquidation clusters,
+
+18
+00:00:45,390 --> 00:00:47,400
+liquidity score, and major news events.
+
+19
+00:00:47,400 --> 00:00:49,520
+Their goal isn't just to find buy points,
+
+20
+00:00:49,520 --> 00:00:52,480
+but to answer this key journal question:
+
+21
+00:00:52,480 --> 00:00:54,890
+Under what conditions was this result achieved?
+
+22
+00:00:54,890 --> 00:00:56,660
+Can it be repeated?
+
+23
+00:00:57,600 --> 00:01:00,910
+Why is averaging across all conditions misleading?
+
+24
+00:01:00,910 --> 00:01:06,240
+Suppose the average of 100 trades in a journal is negative 0.5R.
+
+25
+00:01:06,240 --> 00:01:09,410
+Maybe all trades were slightly bad,
+
+26
+00:01:09,410 --> 00:01:14,550
+or maybe 60 trades were positive in one condition and 40 trades were heavily negative in another.
+
+27
+00:01:14,550 --> 00:01:16,990
+In statistics, this phenomenon is called heterogeneity,
+
+28
+00:01:16,990 --> 00:01:20,080
+and its famous example is Simpson's paradox.
+
+29
+00:01:20,080 --> 00:01:23,900
+Only separating the stats by context reveals the truth.
+
+30
+00:01:23,900 --> 00:01:28,080
+In this section, proven scientific facts are separated from assumptions.
+
+31
+00:01:28,080 --> 00:01:30,000
+Volatility clustering,
+
+32
+00:01:30,000 --> 00:01:34,610
+liquidity disruptions, and volatility jumps around news events are proven,
+
+33
+00:01:34,610 --> 00:01:38,920
+but more complex events aimed at improving true R remain hypothetical.
+
+34
+00:01:38,920 --> 00:01:41,440
+Comprehensive ODM research on 40 Keltner Channels
+
+35
+00:01:41,440 --> 00:01:45,890
+and Donchian breakouts across 20 cryptos, 10 Forex pairs, and commodities
+
+36
+00:01:45,890 --> 00:01:48,820
+showed that no tested feature
+
+37
+00:01:48,820 --> 00:01:53,380
+remained statistically significant after Holm's 1979 correction.
+
+38
+00:01:54,370 --> 00:01:57,860
+Every ODM feature includes a selection checkbox
+
+39
+00:01:57,860 --> 00:02:00,730
+and is included in calculations only when checked.
+
+40
+00:02:00,730 --> 00:02:03,630
+By default, only features that proved successful
+
+41
+00:02:03,630 --> 00:02:06,110
+in backtesting remain selected.
+
+42
+00:02:06,110 --> 00:02:10,199
+Traders can use any framework feature in three ways:
+
+43
+00:02:10,199 --> 00:02:11,780
+First, as a label;
+
+44
+00:02:11,780 --> 00:02:14,910
+it records the trade alongside its condition without altering decisions,
+
+45
+00:02:14,910 --> 00:02:17,470
+which is the safest approach.
+
+46
+00:02:17,470 --> 00:02:19,680
+Second, as an alert;
+
+47
+00:02:19,680 --> 00:02:22,060
+the system announces the condition,
+
+48
+00:02:22,060 --> 00:02:24,570
+leaving the final decision to the trader.
+
+49
+00:02:24,570 --> 00:02:26,470
+Third, as a filter;
+
+50
+00:02:26,470 --> 00:02:29,270
+the setup is skipped or sized down under unfavorable conditions.
+
+51
+00:02:29,270 --> 00:02:35,600
+The correct sequence is always this:
+
+52
+00:02:35,600 --> 00:02:37,600
+First, label,
+
+53
+00:02:37,600 --> 00:02:40,000
+then segmented statistics,
+
+54
+00:02:40,000 --> 00:02:43,550
+and only with out-of-sample proof: alerts or filters.
+
+55
+00:02:43,550 --> 00:02:46,450
+The main reason for this is overfitting.
+
+56
+00:02:46,450 --> 00:02:48,700
+Testing seven filters across multiple thresholds
+
+57
+00:02:48,700 --> 00:02:50,830
+creates hundreds of combinations,
+
+58
+00:02:50,830 --> 00:02:53,970
+some of which only look good by pure chance.
+
+59
+00:02:53,970 --> 00:02:57,370
+This is the exact same multiple testing problem
+
+60
+00:02:57,370 --> 00:03:00,240
+discussed in the Sharpe ratio section.
+
+61
+00:03:00,240 --> 00:03:03,000
+Bailey and López de Prado in 2014.
+
+62
+00:03:04,220 --> 00:03:07,050
+The market regime map classifies the current state by trend
+
+63
+00:03:07,050 --> 00:03:09,790
+and volatility,
+
+64
+00:03:09,790 --> 00:03:12,930
+so traders don't use the same approach in all conditions.
+
+65
+00:03:12,930 --> 00:03:16,200
+In science, facts about volatility have been proven:
+
+66
+00:03:16,200 --> 00:03:18,810
+volatility clustering, which Mandelbrot
+
+67
+00:03:18,810 --> 00:03:21,760
+identified in 1963,
+
+68
+00:03:21,760 --> 00:03:23,020
+heavy tails,
+
+69
+00:03:23,020 --> 00:03:27,200
+and that predicting volatility size is easier than predicting price direction.
+
+70
+00:03:27,200 --> 00:03:30,020
+The ARCH and GARCH models were built on this,
+
+71
+00:03:30,020 --> 00:03:33,900
+and Hamilton presented the Markov regime-switching model in 1989.
+
+72
+00:03:33,900 --> 00:03:36,510
+Instead of complex hidden models, ODM
+
+73
+00:03:36,510 --> 00:03:39,000
+uses two visible indicators:
+
+74
+00:03:39,000 --> 00:03:42,150
+14-period ADX for trend strength regardless of direction,
+
+75
+00:03:42,150 --> 00:03:45,850
+and 100-period ATR percentile for relative volatility.
+
+76
+00:03:45,850 --> 00:03:49,070
+For example, if out of the last 250 values,
+
+77
+00:03:49,070 --> 00:03:51,250
+190 are smaller,
+
+78
+00:03:51,250 --> 00:03:53,910
+the percentile is 76%.
+
+79
+00:03:53,910 --> 00:03:56,430
+As seen in Table 9.2,
+
+80
+00:03:56,430 --> 00:03:59,380
+these two axes create four quadrants:
+
+81
+00:03:59,380 --> 00:04:01,020
+calm and steady trend,
+
+82
+00:04:01,020 --> 00:04:02,840
+sharp and high-volatility trend,
+
+83
+00:04:02,840 --> 00:04:04,380
+compressed range,
+
+84
+00:04:04,380 --> 00:04:06,300
+and high-volatility directional-less range,
+
+85
+00:04:06,300 --> 00:04:08,800
+where an ATR stop loss gets hit
+
+86
+00:04:08,800 --> 00:04:12,000
+without a trend to justify a distant target.
+
+87
+00:04:13,250 --> 00:04:16,760
+Regime labeling has twelve important requirements:
+
+88
+00:04:16,760 --> 00:04:19,079
+First, looking ahead.
+
+89
+00:04:19,079 --> 00:04:22,060
+That's why ODM only counts closed candles before entry.
+
+90
+00:04:22,060 --> 00:04:24,440
+Second, hard boundaries.
+
+91
+00:04:24,440 --> 00:04:27,140
+where by using hysteresis and setting two separate thresholds,
+
+92
+00:04:27,140 --> 00:04:30,840
+it reduces false signals—25 for entry and 20 for exit.
+
+93
+00:04:30,840 --> 00:04:32,930
+Third, small sample sizes.
+
+94
+00:04:32,930 --> 00:04:36,120
+Because 30 trades split across four buckets
+
+95
+00:04:36,120 --> 00:04:39,820
+leaves only about 7 trades per bucket.
+
+96
+00:04:39,820 --> 00:04:43,470
+Fourth, over-optimization of thresholds on historical data.
+
+97
+00:04:43,470 --> 00:04:45,490
+Fifth, misunderstanding the concepts,
+
+98
+00:04:45,490 --> 00:04:48,660
+because a range can be volatile, and high ADX can lag.
+
+99
+00:04:48,660 --> 00:04:51,670
+In ODM, the regime map matrix is plotted,
+
+100
+00:04:51,670 --> 00:04:53,430
+the thresholds are specified,
+
+101
+00:04:53,430 --> 00:04:58,670
+and the system logs every trade with its entry and exit regime names.
+
+102
+00:04:58,670 --> 00:05:00,000
+In Example 9.1,
+
+103
+00:05:00,000 --> 00:05:00,800
+a 50-trade journal had an overall average of only 0.08R.
+
+104
+00:05:01,000 --> 00:05:02,500
+However, when separated,
+
+105
+00:05:02,500 --> 00:05:08,000
+20 trend trades had an average of 0.85R, totaling +16R,
+
+106
+00:05:08,000 --> 00:05:13,200
+while 30 range trades averaged -0.4R, totaling -12R.
+
+107
+00:05:13,200 --> 00:05:19,400
+Even so, 20 trades is a small sample, and adding a filter must be tested on fresh data.
+
+108
+00:05:20,600 --> 00:05:23,700
+Regime behavior varies across different markets,
+
+109
+00:05:23,700 --> 00:05:26,800
+which is why ODM measures percentile based on the history of that specific symbol.
+
+110
+00:05:26,800 --> 00:05:34,300
+In Crypto, the market runs 24/7, and when Bitcoin changes regime, many altcoins follow suit.
+
+111
+00:05:34,300 --> 00:05:40,900
+Testing a Funding Rate filter named H7 had no impact, yielding an outcome of 0R.
+
+112
+00:05:40,900 --> 00:05:44,400
+In Forex, uncertainty depends on the session hours.
+
+113
+00:05:44,400 --> 00:05:48,000
+Asia is quieter, while the London-New York overlap is the most volatile,
+
+114
+00:05:48,000 --> 00:05:51,400
+and weekend gaps spike Monday's ATR.
+
+115
+00:05:51,400 --> 00:05:56,500
+In gold and silver, silver is more volatile and less liquid.
+
+116
+00:05:56,500 --> 00:06:00,500
+A trader shouldn't use the gold regime as an excuse when trading silver.
+
+117
+00:06:00,500 --> 00:06:02,400
+Now take a look at Figure 9.2.
+
+118
+00:06:02,400 --> 00:06:13,100
+This figure shows the net average R across 4 regime buckets for random entries and a 20/10 breakout setup on 10 Binance coins over a 4-hour timeframe.
+
+119
+00:06:13,100 --> 00:06:19,200
+In random entries, all 4 buckets are negative with no statistically significant difference from the total.
+
+120
+00:06:19,200 --> 00:06:24,600
+In the breakout setup, the high ADX and low ATR bucket performed worse in crypto,
+
+121
+00:06:24,600 --> 00:06:31,200
+However, in metals it was not different from 0, and the T11 rule was not statistically significant in any market after the Holm correction.
+
+122
+00:06:31,700 --> 00:06:35,700
+The second feature: multi-timeframe alignment and how it works.
+
+123
+00:06:35,700 --> 00:06:45,300
+Many traders look at only one timeframe—for example, seeing a nice pattern on the 15-minute chart while forgetting the daily timeframe is moving in the opposite direction.
+
+124
+00:06:45,300 --> 00:06:55,500
+Scientifically, the heterogeneous market hypothesis by Müller et al. (1997) showed that volatility across time scales is correlated.
+
+125
+00:06:55,500 --> 00:07:01,700
+However, assuming a larger timeframe's trend can predict a smaller timeframe's trend remains a hypothesis that must be tested.
+
+126
+00:07:01,700 --> 00:07:05,400
+In ODM, there are two definitions for trend alignment:
+
+127
+00:07:05,400 --> 00:07:11,100
+First: candle closes above or below the 200 EMA, which is clear but whipsaws quickly in a range-bound market.
+
+128
+00:07:11,100 --> 00:07:14,700
+Second: swing highs and lows market structure, which is more subjective;
+
+129
+00:07:14,700 --> 00:07:17,100
+The important thing is for the definition to remain consistent.
+
+130
+00:07:17,100 --> 00:07:25,600
+Nison's rule for timeframe selection is 2.5 to 6 times, such as 1-hour, 4-hour, daily, and weekly.
+
+131
+00:07:25,600 --> 00:07:37,700
+In ODM, you choose the cell, define the timeframes and trend method, and the software logs the number of aligned timeframes separately for each trade in the journal to test it in simulation.
+
+132
+00:07:37,800 --> 00:07:42,500
+When using alignment, there are several common mistakes:
+
+133
+00:07:42,500 --> 00:07:48,300
+Three timeframes aligning with the 200 EMA after an extended move are not independent pieces of evidence;
+
+134
+00:07:48,300 --> 00:07:53,400
+Strict conditions like 4 out of 4 drastically reduce trade volume and miss good setups;
+
+135
+00:07:53,400 --> 00:07:58,700
+Also, ignoring lower timeframes can lead to early entries right into a deep correction.
+
+136
+00:07:58,700 --> 00:08:07,800
+In Example 9-2, out of 100 trades, 60 aligned plans had a 45% win rate, while 40 unaligned plans had a 30% win rate.
+
+137
+00:08:07,800 --> 00:08:13,400
+Although there is a 15 percentage point difference, the p-value (p = 0.51, which is less than 0.96) shows it is not statistically significant.
+
+138
+00:08:13,400 --> 00:08:19,000
+To prove this difference with 80% statistical power, more than 300 trades are needed;
+
+139
+00:08:19,000 --> 00:08:21,700
+Until then, it remains merely an opinion.
+
+140
+00:08:21,700 --> 00:08:30,900
+Figure 9-2 shows the results of an ODM study on random 1-hour entries across 10 coins based on the number of aligned timeframes from 0 to 3.
+
+141
+00:08:30,900 --> 00:08:33,700
+No monotonic relationship is observed,
+
+142
+00:08:33,700 --> 00:08:41,100
+and the T5 test was not statistically significant in any market after Holm correction, nor did it replicate on Donchian channels across the second 10 coins.
+
+143
+00:08:41,100 --> 00:08:44,300
+The third feature: memory of support and resistance levels;
+
+144
+00:08:44,300 --> 00:08:49,000
+Meaning a list of price zones where the market previously reacted.
+
+145
+00:08:49,000 --> 00:08:52,700
+This reduces errors caused by drawing lines subjectively.
+
+146
+00:08:52,700 --> 00:09:02,400
+Scientifically, Osler (2003) reported using bank order book data in FX that orders cluster around round numbers;
+
+147
+00:09:02,400 --> 00:09:05,900
+However, testing this hypothesis in crypto or metals remains speculative.
+
+148
+00:09:05,900 --> 00:09:10,900
+In ODM, a level is a zone, not a single line; it uses a classification based on ATR,
+
+149
+00:09:10,900 --> 00:09:17,300
+For example, 0.5 ATR, requiring at least two touches and a minimum reaction of 1 ATR;
+
+150
+00:09:17,300 --> 00:09:20,100
+Danny and Biggy are small examples here.
+
+151
+00:09:20,100 --> 00:09:29,800
+A level with 3 bounces out of 4 touches appears to be 75%; but the Wilson confidence interval is 30% to 95%, which is not decisive at all.
+
+152
+00:09:29,800 --> 00:09:34,600
+In ODM, you activate the cell, the conditions determine data prediction,
+
+153
+00:09:34,600 --> 00:09:39,100
+the system shows entries and targets from levels,
+
+154
+00:09:39,100 --> 00:09:43,500
+then memory accuracy is compared with random points.
+
+155
+00:09:44,400 --> 00:09:47,400
+Level behavior changes according to the market:
+
+156
+00:09:47,400 --> 00:09:49,600
+in Forex, round numbers;
+
+157
+00:09:49,600 --> 00:09:53,100
+in gold, multiples of $50 and $100;
+
+158
+00:09:53,100 --> 00:09:57,200
+in Bitcoin, multiples of $10,000 and all-time highs draw attention.
+
+159
+00:09:57,200 --> 00:10:00,000
+Although in crypto, despite the low ratio, separating biases is a difficult task.
+
+160
+00:10:00,000 --> 00:10:02,040
+It makes returning tricky.
+
+161
+00:10:02,040 --> 00:10:04,280
+Four common mistakes are:
+
+162
+00:10:04,280 --> 00:10:06,320
+drawing lines based on personal taste,
+
+163
+00:10:06,320 --> 00:10:08,200
+relying on old levels,
+
+164
+00:10:08,200 --> 00:10:10,140
+assuming a level will never break,
+
+165
+00:10:10,140 --> 00:10:13,560
+and cluttering the chart with too many levels without any clear filter.
+
+166
+00:10:14,040 --> 00:10:15,480
+In the third example,
+
+167
+00:10:15,480 --> 00:10:17,400
+a high-density plan of 100 level TPs
+
+168
+00:10:17,400 --> 00:10:22,340
+was set, 22 of which hit the target, meaning 55%.
+
+169
+00:10:22,840 --> 00:10:27,760
+Another plan at the same distance without levels had 18 hit the target, meaning 45%.
+
+170
+00:10:28,260 --> 00:10:32,740
+Here, the p-value statistic is 0.89, which is much lower than 0.96.
+
+171
+00:10:33,240 --> 00:10:36,560
+So level memory, if it exists, should only remain as a tolerance.
+
+172
+00:10:37,060 --> 00:10:40,480
+In the ODM research as well, test T6—
+
+173
+00:10:40,480 --> 00:10:43,080
+meaning rejecting a trade when
+
+174
+00:10:43,080 --> 00:10:45,200
+a confirmed level exists between entry and TP1—
+
+175
+00:10:45,200 --> 00:10:50,040
+yielded 0 R in crypto, and 0 in Forex and metals, showing no meaningful result.
+
+176
+00:10:51,980 --> 00:10:58,080
+A stop loss hunting map aims to estimate areas where traders' stop losses are clustered,
+
+177
+00:10:58,080 --> 00:11:00,840
+such as round numbers and obvious swing highs and lows.
+
+178
+00:11:00,840 --> 00:11:04,880
+For a scientific discussion, we must separate 3 claims.
+
+179
+00:11:05,380 --> 00:11:08,040
+1. Concentration of stop orders in obvious zones,
+
+180
+00:11:08,040 --> 00:11:13,280
+which Osler and Harris also pointed out back in 2000-2003.
+
+181
+00:11:13,780 --> 00:11:15,980
+2. When price reaches that level,
+
+182
+00:11:15,980 --> 00:11:19,740
+the stops turn into market orders and push the price briefly.
+
+183
+00:11:19,740 --> 00:11:24,080
+This is a mechanical fact...
+
+184
+00:11:24,580 --> 00:11:27,960
+3. The big players intentionally push the price there
+
+185
+00:11:27,960 --> 00:11:29,840
+and bring it back.
+
+186
+00:11:29,840 --> 00:11:32,740
+This claim carries a high cost in major markets.
+
+187
+00:11:32,740 --> 00:11:36,080
+It is mostly illegal and hard to prove using public data.
+
+188
+00:11:36,580 --> 00:11:38,540
+ODM does not accept the third claim.
+
+189
+00:11:38,540 --> 00:11:41,320
+Instead, it tests the statistical hypothesis.
+
+190
+00:11:41,320 --> 00:11:43,960
+Does a brief overshoot,
+
+191
+00:11:43,960 --> 00:11:46,060
+for example less than 0.3 ATR,
+
+192
+00:11:46,060 --> 00:11:48,280
+and a return inside the cluster area,
+
+193
+00:11:48,280 --> 00:11:50,000
+occur more often than at similar control points?
+
+194
+00:11:50,500 --> 00:11:55,740
+Without a control group, any random reversal is mistakenly counted as hunting.
+
+195
+00:11:56,480 --> 00:11:59,800
+The idea of widening the stop loss to avoid getting hit
+
+196
+00:11:59,800 --> 00:12:01,840
+has a mathematical trade-off.
+
+197
+00:12:01,840 --> 00:12:04,080
+With fixed dollar risk,
+
+198
+00:12:04,080 --> 00:12:07,640
+position size = dollar risk / stop loss distance,
+
+199
+00:12:07,640 --> 00:12:10,040
+and the target R also becomes smaller.
+
+200
+00:12:10,540 --> 00:12:11,940
+Look at Example 9-4.
+
+201
+00:12:11,940 --> 00:12:16,320
+A buy entry at 101 and target at 104 with $100 dollar risk.
+
+202
+00:12:16,320 --> 00:12:20,940
+With a stop loss at 100, the size is 100 units and the target is 3 R.
+
+203
+00:12:21,440 --> 00:12:23,680
+With a stop loss at 98.70,
+
+204
+00:12:23,680 --> 00:12:28,160
+the size drops to about 76.92 units and the target becomes 2.308 R.
+
+205
+00:12:28,660 --> 00:12:30,680
+Over 100 trades,
+
+206
+00:12:30,680 --> 00:12:35,760
+the tight stop gives 15 R profit with 25 wins and 60 stops.
+
+207
+00:12:36,260 --> 00:12:38,140
+The wider stop reduces the stops to 48
+
+208
+00:12:38,140 --> 00:12:41,080
+and increases the wins to 27,
+
+209
+00:12:41,080 --> 00:12:43,920
+but the net R drops to 14.31,
+
+210
+00:12:43,920 --> 00:12:45,180
+which is slightly worse.
+
+211
+00:12:45,680 --> 00:12:47,140
+In ODM, they activate the map.
+
+212
+00:12:47,140 --> 00:12:51,740
+They see cluster alerts and by moving the stop loss, tracking volume changes and
+
+213
+00:12:51,740 --> 00:12:53,500
+measuring the average R.
+
+214
+00:12:54,000 --> 00:12:55,640
+In Forex, spread expansion, and
+
+215
+00:12:55,640 --> 00:12:59,620
+in crypto, the mark price or last price is important in this regard.
+
+216
+00:13:00,120 --> 00:13:03,560
+Therefore, fear of loss should not be justified by hunting.
+
+217
+00:13:04,060 --> 00:13:08,620
+What do ODM research data show about the location of the stop loss?
+
+218
+00:13:09,120 --> 00:13:10,620
+Test T7
+
+219
+00:13:10,620 --> 00:13:16,160
+compared placing a 0.25 ATR stop loss beyond the nearest 20-candle high or low with a fixed stop loss of
+
+220
+00:13:16,160 --> 00:13:20,020
+1.5 ATR on random entries.
+
+221
+00:13:20,520 --> 00:13:22,720
+The out-of-sample effect in crypto was 0.0005 R,
+
+222
+00:13:22,720 --> 00:13:27,560
+in Forex 0.0003 R, and in metals 0.0022 R,
+
+223
+00:13:27,560 --> 00:13:29,840
+which was not significant in any market.
+
+224
+00:13:30,340 --> 00:13:32,380
+However, in contrast,
+
+225
+00:13:32,380 --> 00:13:34,760
+the ODM data-driven stop loss named H15,
+
+226
+00:13:34,760 --> 00:13:37,840
+which takes its distance from the MA of past similar trades,
+
+227
+00:13:37,840 --> 00:13:40,760
+outperformed 1.5 ATR across all three markets.
+
+228
+00:13:41,260 --> 00:13:45,260
+However, their own average in crypto still remained slightly negative.
+
+229
+00:13:45,760 --> 00:13:48,620
+An interesting point is the rate of false stop-outs.
+
+230
+00:13:48,620 --> 00:13:51,360
+With completely random entries,
+
+231
+00:13:51,360 --> 00:13:54,720
+37.5% of crypto stop losses,
+
+232
+00:13:54,720 --> 00:14:00,480
+39% of Forex, and 38.6% of metals returned to the 1 R area after hitting the stop.
+
+233
+00:14:00,980 --> 00:14:04,740
+So price reversals after hitting a stop loss are very common even in normal markets.
+
+234
+00:14:09,800 --> 00:14:15,800
+The fifth feature is setting targets near liquidation clusters, as an alternative to arbitrary targets.
+
+235
+00:14:16,300 --> 00:14:20,200
+In leveraged contracts, when the remaining margin falls below the maintenance level,
+
+236
+00:14:20,200 --> 00:14:23,660
+the exchange forcibly closes the position with a market order.
+
+237
+00:14:24,160 --> 00:14:26,600
+Chain liquidations lead to a liquidation cascade.
+
+238
+00:14:27,100 --> 00:14:30,520
+Like the flash crash of March 12, 2020, when a collapse occurred,
+
+239
+00:14:30,520 --> 00:14:33,980
+or in 2021 when they modernized the liquidations.
+
+240
+00:14:34,480 --> 00:14:37,060
+Although news and low liquidity also played a role,
+
+241
+00:14:37,060 --> 00:14:39,800
+But there is a major limitation.
+
+242
+00:14:39,800 --> 00:14:43,300
+Exchanges do not publish individual positions.
+
+243
+00:14:43,800 --> 00:14:48,380
+Heatmaps are just estimates based on open positions and leverage assumptions,
+
+244
+00:14:48,380 --> 00:14:52,800
+like 25x or 50x. That's why two websites give two different maps.
+
+245
+00:14:53,300 --> 00:14:59,980
+If there really is a cluster, it can act like a magnet and pull the price toward itself.
+
+246
+00:15:00,000 --> 00:15:01,760
+It can distort price structure.
+
+247
+00:15:01,760 --> 00:15:03,040
+Or act as an accelerator, reversing the price
+
+248
+00:15:03,040 --> 00:15:05,760
+after forced orders are triggered.
+
+249
+00:15:05,760 --> 00:15:07,520
+In these cases,
+
+250
+00:15:07,520 --> 00:15:10,480
+setting the target slightly before the cluster is better than inside it.
+
+251
+00:15:11,600 --> 00:15:13,680
+To evaluate approaching the target
+
+252
+00:15:13,680 --> 00:15:15,200
+before the liquidation cluster,
+
+253
+00:15:15,200 --> 00:15:17,440
+look at the 9-5 example.
+
+254
+00:15:17,440 --> 00:15:20,080
+Buy at 100, stop loss at 95,
+
+255
+00:15:20,080 --> 00:15:22,240
+so the risk is 5 points.
+
+256
+00:15:22,240 --> 00:15:24,960
+TP2 at 110 equals 2R,
+
+257
+00:15:24,960 --> 00:15:27,440
+at 109.5 equals 1.9R.
+
+258
+00:15:27,440 --> 00:15:30,240
+With a 40% probability, 110
+
+259
+00:15:30,240 --> 00:15:34,320
+gives an expectancy of 0.2R, while 109.5 gives 0.16R, which is worse.
+
+260
+00:15:35,440 --> 00:15:37,280
+However, if approaching it brings the win rate
+
+261
+00:15:37,280 --> 00:15:41,600
+up to 48%, the expectancy rises to 0.392R.
+
+262
+00:15:44,320 --> 00:15:47,200
+The break-even point is 41.4%,
+
+263
+00:15:47,200 --> 00:15:50,400
+and a single test shows whether this increase actually happens or not.
+
+264
+00:15:51,680 --> 00:15:53,680
+Apart from that, the data source and preparation time
+
+265
+00:15:53,680 --> 00:15:55,760
+are logged in the journal, and in simulation
+
+266
+00:15:55,760 --> 00:15:58,800
+they test the target based on the cluster relation.
+
+267
+00:16:00,080 --> 00:16:03,600
+This feature was not available for spot and decentralized Forex; you just have to
+
+268
+00:16:03,600 --> 00:16:06,720
+also consider the funding cost.
+
+269
+00:16:06,720 --> 00:16:09,200
+Due to the lack of free historical data,
+
+270
+00:16:09,200 --> 00:16:11,040
+T12-T14 have not been tested.
+
+271
+00:16:11,040 --> 00:16:12,800
+However, the baseline is the benchmark.
+
+272
+00:16:12,800 --> 00:16:15,280
+In a random entry, roughly one-third of trades
+
+273
+00:16:15,280 --> 00:16:18,880
+reach 1R, and one-sixth reach 2R; any claim must
+
+274
+00:16:18,880 --> 00:16:21,440
+outperform this baseline.
+
+275
+00:16:23,360 --> 00:16:25,440
+The liquidity score addresses the mental error
+
+276
+00:16:25,440 --> 00:16:27,920
+of assuming screen price and actual execution price
+
+277
+00:16:27,920 --> 00:16:30,480
+are identical.
+
+278
+00:16:31,040 --> 00:16:33,680
+Larry Harris (2003) defined 4 dimensions for liquidity:
+
+279
+00:16:33,680 --> 00:16:36,880
+width, depth, and resiliency.
+
+280
+00:16:38,080 --> 00:16:40,720
+ODM measures three practical components:
+
+281
+00:16:41,200 --> 00:16:43,840
+First, the relative spread, which market order traders
+
+282
+00:16:43,840 --> 00:16:47,280
+pay roughly half on entry and half on exit, modeled by Roll in 1984.
+
+283
+00:16:47,280 --> 00:16:49,680
+
+
+284
+00:16:51,200 --> 00:16:53,280
+Second, order book depth.
+
+285
+00:16:53,280 --> 00:16:55,680
+If available depth is $200k and
+
+286
+00:16:55,680 --> 00:16:57,920
+the market order is $500k,
+
+287
+00:16:57,920 --> 00:16:59,680
+slippage occurs.
+
+288
+00:17:00,160 --> 00:17:02,080
+Third, volume and illiquidity relationship,
+
+289
+00:17:02,080 --> 00:17:04,960
+Amihud in 2002.
+
+290
+00:17:05,040 --> 00:17:07,280
+For large orders, market impact grows roughly
+
+291
+00:17:07,280 --> 00:17:10,800
+with the square root of the ratio of order size to daily volume,
+
+292
+00:17:10,800 --> 00:17:14,400
+as shown in Almgren et al. (2005).
+
+293
+00:17:16,079 --> 00:17:18,560
+In ODM, a score from 0 to 100 is calculated for the chosen symbol
+
+294
+00:17:18,560 --> 00:17:20,640
+and timeframe.
+
+295
+00:17:21,599 --> 00:17:23,680
+If an order exceeds available depth,
+
+296
+00:17:23,680 --> 00:17:25,920
+an alert appears recommending the trader reduce size,
+
+297
+00:17:25,920 --> 00:17:28,800
+split the order, or change the timeframe.
+
+298
+00:17:31,280 --> 00:17:33,840
+In My Plan settings, slippage parameters are factored in as transaction costs.
+
+299
+00:17:35,600 --> 00:17:37,440
+Look at example 9-6.
+
+300
+00:17:37,440 --> 00:17:40,960
+Buy at 100, stop loss at 98, and target at 106,
+
+301
+00:17:40,960 --> 00:17:44,960
+The theoretical R:R ratio is 3.
+
+302
+00:17:45,920 --> 00:17:47,600
+Just a 0.2% entry slippage
+
+303
+00:17:47,600 --> 00:17:50,880
+makes the execution price 100.2 and drops the ratio to 2.64.
+
+304
+00:17:52,800 --> 00:17:55,440
+By adding a 0.05% fee on each side,
+
+305
+00:17:55,440 --> 00:17:58,640
+the net ratio becomes 2.48.
+
+306
+00:18:00,160 --> 00:18:02,400
+With a 30% win rate,
+
+307
+00:18:02,400 --> 00:18:04,720
+the expected value without fees drops from 0.2R
+
+308
+00:18:04,720 --> 00:18:08,080
+to 0.04R, losing almost all of its profit.
+
+309
+00:18:09,440 --> 00:18:11,920
+A common mistake is ignoring stop loss slippage
+
+310
+00:18:11,920 --> 00:18:14,880
+or mistaking daily volume for real-time market depth.
+
+311
+00:18:16,080 --> 00:18:17,680
+Although the T5 test wasn't meaningful in crypto,
+
+312
+00:18:17,680 --> 00:18:20,800
+the impact of costs in the data was very clear.
+
+313
+00:18:22,320 --> 00:18:24,240
+Without costs, the random entry was 0.002R,
+
+314
+00:18:24,240 --> 00:18:28,960
+but with triple costs, it reached negative 0.117R.
+
+315
+00:18:30,640 --> 00:18:33,840
+Figure 9-3 shows this coin-by-coin sensitivity over 10 hours;
+
+316
+00:18:35,040 --> 00:18:37,200
+doubling the base cost across all 10 coins
+
+317
+00:18:37,200 --> 00:18:39,840
+sharply pushes down the average net R.
+
+318
+00:18:41,760 --> 00:18:44,640
+The seventh feature is alerting scheduled major news events,
+
+319
+00:18:44,640 --> 00:18:47,360
+which likely has the strongest scientific backing.
+
+320
+00:18:49,120 --> 00:18:52,080
+Andersen and Bollerslev proved in 1998 that macro announcements
+
+321
+00:18:52,080 --> 00:18:56,080
+cause sharp volatility jumps.
+
+322
+00:18:57,440 --> 00:19:00,240
+Under normal conditions, 24-hour volatility estimates
+
+323
+00:19:00,240 --> 00:19:03,920
+that hourly volatility is derived by dividing by the square root of 24;
+
+324
+00:19:04,560 --> 00:19:07,280
+for example, 0.5% becomes 2.45%,
+
+325
+00:19:08,400 --> 00:19:10,880
+but around news, price can move 2 to 10 times more than usual
+
+326
+00:19:10,880 --> 00:19:14,080
+and gap right over your stop loss.
+
+327
+00:19:15,120 --> 00:19:18,240
+A stop loss only submits an order and doesn't protect against slippage.
+
+328
+00:19:19,280 --> 00:19:20,880
+In Example 9-7,
+
+329
+00:19:20,880 --> 00:19:23,600
+the stop loss is 0.8% below the entry,
+
+330
+00:19:23,600 --> 00:19:26,400
+but the news causes price to gap 2% lower.
+
+331
+00:19:27,680 --> 00:19:30,400
+Here the real loss is 2.5R, not 1R,
+
+332
+00:19:30,400 --> 00:19:33,840
+which means 5% of the account, if each R is 2%.
+
+333
+00:19:34,960 --> 00:19:37,360
+In ODM, event lists like FOMC,
+
+334
+00:19:37,360 --> 00:19:40,240
+CPI, and NFP are selected;
+
+335
+00:19:40,240 --> 00:19:42,800
+the software alerts you if they overlap with the plan's timeframe
+
+336
+00:19:42,800 --> 00:19:45,360
+and logs the news before placing the trade.
+
+337
+00:19:46,480 --> 00:19:49,600
+It doesn't cover unscheduled sudden events, and due to a lack of free historical data,
+
+338
+00:19:49,600 --> 00:19:51,760
+it hasn't been backtested.
+
+339
+00:19:54,240 --> 00:19:57,680
+The double-sided structure differs across the four markets:
+
+340
+00:19:57,680 --> 00:20:00,000
+crypto has bid/ask and leverage.
+
+341
+00:20:00,000 --> 00:20:01,760
+There are no overnight gaps, but funding fees,
+
+342
+00:20:01,760 --> 00:20:03,440
+mark price,
+
+343
+00:20:03,440 --> 00:20:04,640
+auto-deleveraging,
+
+344
+00:20:04,640 --> 00:20:07,520
+liquidation fees, and high coin correlations exist.
+
+345
+00:20:07,520 --> 00:20:09,680
+Forex: three sessions—Tokyo,
+
+346
+00:20:09,680 --> 00:20:11,520
+London, and New York—are in rotation.
+
+347
+00:20:11,520 --> 00:20:14,320
+The London-New York overlap has the highest volume and lowest spreads.
+
+348
+00:20:14,320 --> 00:20:17,440
+It has swaps and weekend gaps.
+
+349
+00:20:17,440 --> 00:20:20,880
+Gold and silver: similarly have weekend gaps and
+
+350
+00:20:20,880 --> 00:20:24,800
+are often tied to the dollar and real interest rates.
+
+351
+00:20:24,800 --> 00:20:27,600
+Silver is more volatile with wider spreads.
+
+352
+00:20:27,600 --> 00:20:30,160
+Now look at Image 94,
+
+353
+00:20:30,160 --> 00:20:32,000
+which shows a summary of testing the five features
+
+354
+00:20:32,000 --> 00:20:34,320
+on the out-of-sample mean trend in crypto,
+
+355
+00:20:34,320 --> 00:20:36,960
+along with the orange in-sample line.
+
+356
+00:20:36,960 --> 00:20:38,800
+There are no green bars,
+
+357
+00:20:38,800 --> 00:20:41,680
+meaning no market feature passed my correction,
+
+358
+00:20:41,680 --> 00:20:45,920
+and the smallest p-value is 0.385.
+
+359
+00:20:45,920 --> 00:20:48,800
+The main result of 92 yields one golden unit.
+
+360
+00:20:48,800 --> 00:20:50,720
+T11 in Forex.
+
+361
+00:20:50,720 --> 00:20:54,480
+In-sample gave a positive 0.062 RE,
+
+362
+00:20:54,480 --> 00:20:58,480
+but out-of-sample it turned negative, to -0.084 RE.
+
+363
+00:20:58,480 --> 00:21:03,360
+So in-sample results alone are never a basis for decision-making.
+
+364
+00:21:03,360 --> 00:21:05,680
+At the end of part nine,
+
+365
+00:21:05,680 --> 00:21:08,000
+the overall picture is completely clear.
+
+366
+00:21:08,000 --> 00:21:11,760
+The seven market structure features in ODM
+
+367
+00:21:11,760 --> 00:21:13,760
+are not for predicting the market,
+
+368
+00:21:13,760 --> 00:21:16,160
+but to transparently filter journal results separately
+
+369
+00:21:16,160 --> 00:21:19,120
+so that the overall average's illusion is eliminated.
+
+370
+00:21:19,120 --> 00:21:20,960
+In this part, we saw volatility clustering,
+
+371
+00:21:20,960 --> 00:21:23,440
+liquidity costs and price slippage,
+
+372
+00:21:23,440 --> 00:21:26,000
+and volatility jumps around scheduled news events
+
+373
+00:21:26,000 --> 00:21:28,640
+are established realities.
+
+374
+00:21:28,640 --> 00:21:30,720
+On the other hand, the benefits of regime filtering,
+
+375
+00:21:30,720 --> 00:21:32,080
+timeframe alignment,
+
+376
+00:21:32,080 --> 00:21:33,440
+level strength,
+
+377
+00:21:33,440 --> 00:21:35,600
+and hunting stop losses and liquidation cluster targets
+
+378
+00:21:35,600 --> 00:21:37,680
+are all doubtful.
+
+379
+00:21:37,680 --> 00:21:40,000
+In the data from the three markets, none of the five tested features
+
+380
+00:21:40,000 --> 00:21:44,320
+were significant after multiple testing correction.
+
+381
+00:21:44,320 --> 00:21:47,920
+So the correct approach for a professional trader is always one sequence:
+
+382
+00:21:47,920 --> 00:21:50,240
+First, act only as an activity player;
+
+383
+00:21:50,240 --> 00:21:53,200
+continuously collect separated statistics;
+
+384
+00:21:53,200 --> 00:21:55,760
+and only when you have out-of-sample evidence
+
+385
+00:21:55,760 --> 00:21:57,920
+and a proper backtest of your 100 trades,
+
+386
+00:21:57,920 --> 00:22:00,320
+turn it into an alert or filter.
+
+387
+00:22:00,320 --> 00:22:02,960
+Now ODM is available on the live market on the Entekhab website
+
+388
+00:22:02,960 --> 00:22:07,280
+at entekhab.net/market.

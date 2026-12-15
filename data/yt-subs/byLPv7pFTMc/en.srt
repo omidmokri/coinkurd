@@ -1,0 +1,659 @@
+1
+00:00:51,527 --> 00:00:55,457
+To understand exits,
+
+2
+00:00:55,457 --> 00:00:58,747
+we measure the outcome of every trade in R,
+
+3
+00:00:58,747 --> 00:01:03,807
+meaning multiples of the initial risk.
+
+4
+00:01:03,807 --> 00:01:09,237
+Expectancy is determined by the win rate and the risk-to-reward ratio,
+
+5
+00:01:09,237 --> 00:01:13,167
+minus transaction costs.
+
+6
+00:01:13,807 --> 00:01:17,897
+Table 7 shows this relationship for a zero expectancy.
+
+7
+00:01:18,437 --> 00:01:22,527
+If winners are twice the losers and costs are zero,
+
+8
+00:01:22,527 --> 00:01:26,857
+a 33.3% win rate is enough.
+
+9
+00:01:27,277 --> 00:01:32,487
+However, a 0.1R cost raises this requirement to 36.7%.
+
+10
+00:01:32,837 --> 00:01:37,467
+Psychologically, a 50% drawdown requires 100% growth to recover.
+
+11
+00:01:37,867 --> 00:01:45,817
+Also, studies like Shefrin & Statman 1985, Kahneman 1973, Thaler 1977, and ODM 1998 show that traders sell winners too early and hold losers too long.
+
+12
+00:02:21,579 --> 00:02:25,429
+This disposition effect,
+
+13
+00:02:25,749 --> 00:02:29,349
+provides a false sense of comfort,
+
+14
+00:02:29,699 --> 00:02:33,949
+but in a ruthless market without costs, it destroys expectancy.
+
+15
+00:02:34,559 --> 00:02:39,269
+Table 7 shows two plan examples where Type 1 exits half the trade at 1R,
+
+16
+00:02:39,269 --> 00:02:41,429
+and Type 2 exits at 2R.
+
+17
+00:02:42,229 --> 00:02:46,529
+In the break-even plan V0,
+
+18
+00:02:46,729 --> 00:02:50,809
+50% is negative 1R,
+
+19
+00:02:51,189 --> 00:02:54,929
+16.7% is zero,
+
+20
+00:02:55,249 --> 00:03:00,789
+and 33.3% is positive 1.5R.
+
+21
+00:03:01,399 --> 00:03:05,769
+In the break-even plan V1,
+
+22
+00:03:06,299 --> 00:03:11,079
+zero disappears, 25% becomes 0.5R,
+
+23
+00:03:11,319 --> 00:03:16,239
+and 25% becomes 1.5R.
+
+24
+00:03:16,889 --> 00:03:24,389
+According to Williams' optimal stopping theorem in 1991, both paths have zero expectancy.
+
+25
+00:03:24,999 --> 00:03:29,439
+Exit rules change expectancy through only four ways.
+
+26
+00:03:29,919 --> 00:03:35,159
+The actual components are reducing costs,
+
+27
+00:03:35,399 --> 00:03:39,809
+protection against human biases, and geometric growth.
+
+28
+00:03:56,852 --> 00:04:00,422
+The first rule in ODM compares trailing stop losses.
+
+29
+00:04:00,852 --> 00:04:04,332
+New theories that evaluate multiple factors together.
+
+30
+00:04:05,022 --> 00:04:07,452
+V0 is generally neutral and break-even,
+
+31
+00:04:07,782 --> 00:04:17,672
+V1 is break-even after phase 1, V2 is trailing by double the ATR, V3 is trailing by percentage with the same initial width,
+
+32
+00:04:17,992 --> 00:04:21,262
+and V4 is ATR trailing and break-even.
+
+33
+00:04:21,902 --> 00:04:27,312
+Slider introduced the ATR in 1978 and Kaufman in 2013,
+
+34
+00:04:27,572 --> 00:04:30,212
+explaining this family.
+
+35
+00:04:30,832 --> 00:04:35,522
+The common rule is: the stop loss only moves in the direction of profit and never goes backward.
+
+36
+00:04:36,132 --> 00:04:40,932
+In practice, you configure this in the ODM plan settings and check the comparison checkbox.
+
+37
+00:04:41,562 --> 00:04:50,492
+The message repeatedly emphasizes all rules separately on the same inputs and applies the candle's stop loss to the next input until a visual event occurs.
+
+38
+00:05:00,000 --> 00:05:05,000
+In short, break-even only profits when the trades and expansions are not double the closed trades.
+
+39
+00:05:07,000 --> 00:05:12,000
+Table 6-7 summarizes the evaluations of each market on trailing and break-even.
+
+40
+00:05:12,000 --> 00:05:15,000
+In the constant gear of crypto,
+
+41
+00:05:15,000 --> 00:05:18,000
+the market is always open and has no weekends.
+
+42
+00:05:18,000 --> 00:05:23,000
+However, flash crashes and chain liquidations hit nearby stop losses.
+
+43
+00:05:23,000 --> 00:05:25,000
+In forex and gold,
+
+44
+00:05:25,000 --> 00:05:33,000
+Monday gaps and spread widening in low-liquidity hours cause large spikes and swap-rollover reversals not modeled.
+
+45
+00:05:33,000 --> 00:05:40,000
+The most common trader mistake is manually moving the stop loss out of trust, hope, or misunderstanding of win rate increases.
+
+46
+00:05:41,000 --> 00:05:50,000
+Out of 89,990 random crypto rooms, break-even and trailing had win rates of 36.6 or 49.9 percent.
+
+47
+00:05:51,000 --> 00:05:57,000
+Yet the average R only ranged from 1 to 9, and none of these corrected the campaign's proper etiquette.
+
+48
+00:05:58,000 --> 00:06:05,000
+The second tool is a data-driven stop loss based on maximum adverse excursion, meaning MAE.
+
+49
+00:06:06,000 --> 00:06:12,000
+Joswiak used this technique in 1997 to manage trades.
+
+50
+00:06:12,000 --> 00:06:19,000
+Instead of guessing a flat number, we take the 90th percentile of winning MAE as our ATR.
+
+51
+00:06:19,000 --> 00:06:24,000
+Because the distribution is long-tailed and skewed.
+
+52
+00:06:24,000 --> 00:06:33,000
+Table 78 shows the impact of stop loss width in a 20-trade sample, let ATR be 2 percent and 30.4.
+
+53
+00:06:33,000 --> 00:06:39,000
+When the stop loss widens from 1 ATR to 3 ATR, the number of winners in the hands becomes 0.
+
+54
+00:06:40,000 --> 00:06:45,000
+The return on R drops from 0.07 to 0.023.
+
+55
+00:06:45,000 --> 00:06:50,000
+Position sizing for a 100 risk drops from 5000 to 1667.
+
+56
+00:06:52,000 --> 00:06:57,000
+Adhering to MAE winners has three scientific metrics.
+
+57
+00:06:57,000 --> 00:06:58,000
+First is censorship.
+
+58
+00:06:58,000 --> 00:07:07,000
+If past data was tested with a 1.5 ATR stop, no winner exceeded that MAE and the strategy only confirms a missing distance.
+
+59
+00:07:07,000 --> 00:07:12,000
+Second is reversing the movement without a stop across all fingers.
+
+60
+00:07:12,000 --> 00:07:14,000
+Second is retention bias.
+
+61
+00:07:14,000 --> 00:07:20,000
+Looking at only the winners is not enough and it must impact all trades overall.
+
+62
+00:07:20,000 --> 00:07:25,000
+The third is market regime change. Calculating it requires finger-practice.
+
+63
+00:07:25,000 --> 00:07:34,000
+In ODM and the ID invention, it finds the history of 200 similar trades by PED, distance from EMA 205, ATR style, and volume.
+
+64
+00:07:34,000 --> 00:07:43,000
+Then the winning system style is suggested between 0.5 to 4 ATR and tested on out-of-sample data.
+
+65
+00:07:44,000 --> 00:07:50,000
+Figure 72 shows MAE distribution without stop loss in 4-hour random crypto candles.
+
+66
+00:07:51,000 --> 00:07:57,000
+For 23,865 trades that reached the TP target versus 6,135 that didn't.
+
+67
+00:07:58,000 --> 00:08:02,000
+As seen, both distributions converge sharply together.
+
+68
+00:08:02,000 --> 00:08:10,000
+The 44th line of base stop is 1.5 ATR and the system line is 90 at 4.19 ATR.
+
+69
+00:08:10,000 --> 00:08:14,000
+In the study, MAE pass was the strongest overall result.
+
+70
+00:08:14,000 --> 00:08:21,000
+In crypto it's positive 0.041 R, in forex positive 0.047, and in metals positive 0.066 R.
+
+71
+00:08:21,000 --> 00:08:23,000
+All of them with a p-value of 0.002.
+
+72
+00:08:23,000 --> 00:08:28,000
+However, the mean of the stop itself in crypto and forex was still negative.
+
+73
+00:08:28,000 --> 00:08:32,000
+Meaning less bad rather than making a profit.
+
+74
+00:08:32,000 --> 00:08:36,000
+In contrast, the T7 stop was not profitable in any market.
+
+75
+00:08:37,000 --> 00:08:41,000
+Third is the time clock, which is a special idea by Omid Dabbaghchi Mokri.
+
+76
+00:08:41,000 --> 00:08:45,000
+If a trade does not move within a specified number of candles.
+
+77
+00:08:45,000 --> 00:08:50,000
+We exit so capital isn't stuck in a dead trade and opportunity cost is avoided.
+
+78
+00:08:50,000 --> 00:08:56,000
+This tool tracks candles instead of price and relies on survival analysis and event history.
+
+79
+00:08:56,000 --> 00:09:00,000
+TP1, stop loss, or time exit.
+
+80
+00:09:00,000 --> 00:09:03,000
+In the ID invention, the probability of reaching TP1 after one candle is estimated.
+
+81
+00:09:03,000 --> 00:09:10,000
+In the book's 1,000-trade sample, the survival metric until the end is observed at candle 20 and saves 16 R.
+
+82
+00:09:10,000 --> 00:09:18,000
+But the side metric comes for candle 10, stops at candle 30, and saves 26 R.
+
+83
+00:09:18,000 --> 00:09:24,000
+Also in crypto perpetual futures, the funding fee until time exit reaches 0.21 to 0.36 R.
+
+84
+00:09:25,000 --> 00:09:30,000
+To use the time clock in ODM, you specify the number of candles or take the suggested stay duration.
+
+85
+00:09:30,000 --> 00:09:33,000
+Then it checks three numbers.
+
+86
+00:09:33,000 --> 00:09:39,000
+Net R average, number of trades closed by the time clock, and most importantly, the average of those trades if they hadn't been closed.
+
+87
+00:09:39,000 --> 00:09:45,000
+If the last one is positive, the time clock killed the winners.
+
+88
+00:09:46,000 --> 00:09:48,000
+Candle meaning differs across markets.
+
+89
+00:10:00,000 --> 00:10:02,000
+A 20-candle one-hour chart in crypto is 20 real hours,
+
+90
+00:10:03,000 --> 00:10:07,000
+but in forex and metals it might fall into the quiet Asian session or the weekend.
+
+91
+00:10:08,000 --> 00:10:12,000
+Of course, this is about capturing sub-trillion profitable trades,
+
+92
+00:10:13,000 --> 00:10:16,000
+setting a very small size and standardizing it with a stop loss.
+
+93
+00:10:17,000 --> 00:10:19,000
+As a result of hedging applied to the H16 timeframe,
+
+94
+00:10:20,000 --> 00:10:29,000
+the time difference here was -0.002 negative in crypto, -0.001 negative in forex, and +0.002 positive in metals,
+
+95
+00:10:30,000 --> 00:10:33,000
+meaning the cost of straying from the baseline value frees up capital.
+
+96
+00:10:35,000 --> 00:10:44,000
+Fourth is the emergency exit plan; which is a set of pre-written rules to handle two unexpected scenarios and prevent emotional attachment and wishful thinking.
+
+97
+00:10:45,000 --> 00:10:54,000
+Using scientific pre-commitment in behavioral economics, inspired by the Gole Visa checklist in 1999 and the aviation and surgery checklists in 2009.
+
+98
+00:10:55,000 --> 00:11:01,000
+It covers six types of events: sharp moves, gaps, breaks, disconnections, leverage limits, and news.
+
+99
+00:11:01,000 --> 00:11:08,000
+Along with a 1.5 ATR stop loss, the candle-close rule works well
+
+100
+00:11:08,000 --> 00:11:13,000
+to protect against stop-loss fakeouts.
+
+101
+00:11:13,000 --> 00:11:19,000
+It breaks the correlation between psychological stress and scheduled news events.
+
+102
+00:11:20,000 --> 00:11:24,000
+The book's case study reveals an important logical point,
+
+103
+00:11:24,000 --> 00:11:28,000
+when the stop loss is tight, like 1.5 ATR,
+
+104
+00:11:29,000 --> 00:11:35,000
+the exit rule based on a 2.5 ATR candle close doesn't work because the stop loss gets hit much sooner.
+
+105
+00:11:35,000 --> 00:11:39,000
+The vertical analysis of this plan requires a wider stop of around 4 ATR,
+
+106
+00:11:39,000 --> 00:11:43,000
+disconnections, and fakeouts.
+
+107
+00:11:43,000 --> 00:11:51,000
+In the ODM method, risk and emergency actions must be written down before entering a trade,
+
+108
+00:11:51,000 --> 00:11:57,000
+because writing them down during the heat of a live trade is just making excuses, not pre-commitment.
+
+109
+00:11:57,000 --> 00:12:02,000
+To protect against disconnections,
+
+110
+00:12:02,000 --> 00:12:08,000
+always place the stop loss directly on the broker server, not just as a mobile notification.
+
+111
+00:12:08,000 --> 00:12:17,000
+The journal records compliance rates and repeated behavioral flaws within the framework of behavioral biases I4.
+
+112
+00:12:17,000 --> 00:12:25,000
+Statistical analysis shows that opening positions under I5 pressure across six days of crypto trading results in 112 signals.
+
+113
+00:12:26,000 --> 00:12:30,000
+Across all four leverage levels of 1.5x and 2x,
+
+114
+00:12:30,368 --> 00:12:35,838
+every plan is built on price, ATR, and hourly structure, and price and time conditions change.
+
+115
+00:12:36,238 --> 00:12:42,668
+Table seven introduces a simple decay model, showing when the passing time reaches one half-life,
+
+116
+00:12:42,888 --> 00:12:49,318
+fifty percent confidence remains, after two half-lives it drops to 25 percent, and after three half-lives only 12.5 percent.
+
+117
+00:12:49,838 --> 00:12:54,228
+Now let's look at an example of a three-day plan, one hundred with an ATR of two and a stop of three.
+
+118
+00:12:54,228 --> 00:13:02,978
+When the position size for one hundred reduces to 33.3 units, if after three days the ATR becomes 3.1.
+
+119
+00:13:03,258 --> 00:13:08,758
+The old stop effectively becomes 0.97 ATR, meaning very tight.
+
+120
+00:13:08,758 --> 00:13:14,758
+That position is 35.5 percent larger than the size of May 21.5 units.
+
+121
+00:13:19,408 --> 00:13:24,748
+Traders often confuse the expiration time with the plan's validity time.
+
+122
+00:13:25,298 --> 00:13:31,238
+Chart seven clearly shows the difference; expiration time is specific to open trades.
+
+123
+00:13:31,538 --> 00:13:37,188
+It asks whether the maneuver still has value; the action is setting the trade and its logic is opportunity cost.
+
+124
+00:13:37,188 --> 00:13:41,578
+However, plan expiration applies to open or unfilled plans.
+
+125
+00:13:41,848 --> 00:13:48,608
+It asks if the confidence interval is still reliable; the action is rushing or cancellation, and its logic is information accumulation.
+
+126
+00:13:48,858 --> 00:13:54,788
+Expiration does not automatically close an open trade; in ODM, at creation time you set the trade expiration.
+
+127
+00:13:55,158 --> 00:14:01,458
+For a few days' 4-hour charts, or a few weeks' daily charts, when the time horizon grows.
+
+128
+00:14:01,818 --> 00:14:06,548
+Recreation using today's ATR, extension by writing the reason.
+
+129
+00:14:06,908 --> 00:14:12,888
+Or abandonment, this prevents the impact of sunk costs and holding onto old plans.
+
+130
+00:14:13,465 --> 00:14:19,955
+In the second phase of inner layer testing, which is the feature sieving.
+
+131
+00:14:19,955 --> 00:14:23,025
+Multi-tier plans of a single test.
+
+132
+00:14:23,265 --> 00:14:30,215
+In that plan, regarding the model's entry direction, limit thresholds are set at 0.25, 0.5, and 0.75 ATR.
+
+133
+00:14:30,215 --> 00:14:36,105
+The reliable duration of one eighth-quarter is, 42 reduced to 1-hour 23, and 4-hour filtered for daily.
+
+134
+00:14:36,605 --> 00:14:42,265
+Figure seven shows the cumulative ratio of first-tier fulfillment on a logarithmic scale in crypto.
+
+135
+00:14:42,805 --> 00:14:55,955
+In the first quarter of the duration, 92.5% of 1-hour plans, 92.3% of 4-hour, and 92.1% of daily plans were fulfilled.
+
+136
+00:15:00,000 --> 00:15:04,000
+There was no time lag, so no structural delay in fulfillment.
+
+137
+00:15:04,000 --> 00:15:12,000
+Fulfillment of multi-tier plans and sieving
+
+138
+00:15:12,000 --> 00:15:19,000
+Cumulative fulfillment ratio of entry tiers, 21 pyramid entries
+
+139
+00:15:19,000 --> 00:15:23,000
+1-hour
+
+140
+00:15:23,000 --> 00:15:27,000
+4-hour
+
+141
+00:15:27,000 --> 00:15:31,000
+Daily
+
+142
+00:15:31,000 --> 00:15:39,000
+Candle after plan creation (Hill algorithm + fifth source)
+
+143
+00:15:39,000 --> 00:15:43,000
+Source: ODM documentation, see it on 2023/02/23
+
+144
+00:15:43,000 --> 00:15:54,000
+Results of sieving abrupt exits and expiration
+
+145
+00:15:55,000 --> 00:16:02,000
+Total results of data across three markets
+
+146
+00:16:02,000 --> 00:16:22,000
+Breakeven and best ratio
+
+147
+00:16:22,000 --> 00:16:27,000
+In terms of proximity to the top three and response
+
+148
+00:16:27,000 --> 00:16:33,000
+But none of them yielded a loss
+
+149
+00:16:33,000 --> 00:16:38,000
+Only breakeven in Forex and a trillionth of a percent in metals, meaning the market trended
+
+150
+00:16:38,000 --> 00:16:44,000
+Only the stop loss of data in 83 markets had this issue
+
+151
+00:16:44,000 --> 00:16:49,000
+But it must be read carefully.
+
+152
+00:16:49,000 --> 00:16:57,000
+Part of its improvement might just be due to the narrowing of the chart frame via stop losses, rather than historical AI intelligence.
+
+153
+00:16:57,000 --> 00:17:03,000
+In short, this section says it is not a clear and scientific system.
+
+154
+00:17:03,230 --> 00:17:04,430
+ODM - Part 7
+
+155
+00:17:04,430 --> 00:17:06,329
+Section summary and practical results
+
+156
+00:17:06,630 --> 00:17:10,030
+Exit rules change the distribution, rather than creating a trade out of nothing.
+
+157
+00:17:10,030 --> 00:17:13,930
+Write down and record all exit rules before entering.
+
+158
+00:17:13,930 --> 00:17:17,230
+Only activate online signals that prove successful on out-of-sample data.
+
+159
+00:17:17,430 --> 00:17:21,530
+The practical result of this section for a successful trader.
+
+160
+00:17:21,530 --> 00:17:24,230
+Write down exit rules before entering.
+
+161
+00:17:24,230 --> 00:17:27,530
+Record any stop loss changes in your journal.
+
+162
+00:17:27,530 --> 00:17:34,430
+Activate any exit signal only when it proves itself on out-of-sample data.
+
+163
+00:17:34,430 --> 00:17:37,430
+ODM is now available in the live market on entekhab.net.
+
+164
+00:17:37,430 --> 00:17:39,530
+At the address entekhab.net/market
+
+165
+00:17:39,530 --> 00:17:44,230
+Engineer Omid Dabbaghchi Mokri
