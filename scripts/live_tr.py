@@ -103,7 +103,7 @@ def report_lines(rep):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--max-requests", type=int, default=int(os.environ.get("LIVE_TR_MAX", "80")))
+    ap.add_argument("--max-requests", type=int, default=int(os.environ.get("LIVE_TR_MAX", "170")))
     a = ap.parse_args()
 
     news = load(os.path.join(DATA, "news.json"), {})
