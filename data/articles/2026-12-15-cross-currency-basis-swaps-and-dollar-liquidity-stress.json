@@ -1,0 +1,662 @@
+{
+ "slug": "2026-12-15-cross-currency-basis-swaps-and-dollar-liquidity-stress",
+ "date": "2026-12-15",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-15T07:24:10+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "DXY",
+  "EURUSD",
+  "GBPUSD",
+  "USDJPY"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 105.92,
+   "chg_1d": 0.39,
+   "chg_1w": 1.22,
+   "chg_1m": 2.67,
+   "chg_1y": 7.7,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-14",
+   "close": 1.0754,
+   "chg_1d": -0.61,
+   "chg_1w": -1.02,
+   "chg_1m": -2.7,
+   "chg_1y": -8.26,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "GBPUSD",
+   "name": "GBP/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-14",
+   "close": 1.2873,
+   "chg_1d": -0.65,
+   "chg_1w": -0.87,
+   "chg_1m": -2.68,
+   "chg_1y": -3.52,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-14",
+   "close": 161.865,
+   "chg_1d": 0.41,
+   "chg_1w": 0.89,
+   "chg_1m": 1.17,
+   "chg_1y": 4.03,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     3
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    []
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    [],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    []
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8,
+     9
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    1
+   ],
+   [
+    6
+   ],
+   [
+    3
+   ],
+   [
+    7
+   ]
+  ],
+  "mistakes": [
+   [
+    6
+   ],
+   [
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "5.234 - 4.721",
+      "result": "0.513",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "1.0754 × (1 + 4.721 ÷ 100) ÷ (1 + 3.0 ÷ 100)",
+      "result": "1.0934",
+      "given": {
+       "hypothetical euro funding rate (%)": 3.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1.0 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical portfolio size (USD)": 100000.0,
+       "maximum risk allowance (%)": 1.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Cross-Currency Basis Swaps and Dollar Liquidity Stress",
+   "dek": "Learn how covered interest parity deviations signal dollar liquidity squeezes across major currency pairs prior to major monetary policy announcements.",
+   "sections": [
+    {
+     "h": "Central Bank Super Week and the USD Funding Landscape",
+     "t": [
+      "Central bank policy path drives global US dollar liquidity across international money markets. Kalshi decision markets show market-implied odds of 78.1% for a 25 basis point rate hike at the January 27, 2027 Federal Reserve meeting, alongside a 19.4% probability of a rate hold. Federal Reserve policymaker Alberto Musalem indicated that additional rate increases will be necessary through the spring to bring inflation back down to target, following the central bank decision to raise the target range to 4.0–4.25%.",
+      "This hawkish monetary outlook has driven significant adjustments across fixed income and foreign exchange markets. The US Dollar Index reached a daily close of 105.92 on December 14, 2026, while EUR/USD settled at 1.0754. Benchmark US Treasury yields reflect elevated borrowing costs, with the 2-year note yield at 4.721%, the 10-year note yield at 4.849%, and the 30-year bond yield at 5.234%."
+     ]
+    },
+    {
+     "h": "The Mechanics of Covered Interest Parity and Cross-Currency Basis",
+     "t": [
+      "Covered interest rate parity represents a theoretical baseline condition in foreign exchange markets. According to parity theory, the interest rate differential between two currencies should equal the percentage difference between the spot exchange rate and the forward exchange rate. Under perfect capital mobility and asset substitutability, arbitrage prevents market participants from earning risk-free profits by borrowing in a low-yield currency, converting to a high-yield currency, and hedging the currency risk via a forward contract.",
+      "A cross-currency basis swap allows institutions to exchange interest cash flows and principal amounts in different currencies. The cross-currency basis measures the residual premium or discount required to borrow US dollars synthetically through foreign exchange swaps relative to direct dollar cash markets. When dollar funding becomes constrained, foreign financial institutions pay a premium to obtain dollars, driving the cross-currency basis negative and creating pricing deviations from theoretical parity."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Balance Sheet Constraints and Post-Crisis CIP Breakdown",
+     "t": [
+      "Empirical research demonstrates that covered interest parity no longer holds continuously in global financial markets. Research documented large, persistent, and systematic deviations from covered interest parity across major currencies. This research revealed that these deviations are not explained away by credit risk or transaction costs, but rather point to a causal effect of banking regulation on asset prices, becoming particularly strong at quarter-end reporting dates.",
+      "Additional academic studies highlight how structural balance sheet mismatches amplify funding squeezes. Research showed that European banks built large US dollar asset positions that produced structural US dollar funding needs. When interbank and swap markets became impaired, international central bank swap lines provided US dollars to relieve funding stress.",
+      "Furthermore, research found that while covered interest parity holds fairly well when using marginal funding costs, high-rated banks enjoy arbitrage opportunities. However, these arbitrage trades are difficult to scale because funding costs increase as position sizes grow. In European markets, research applying an approach in the spirit of Antonakakis et al. (2020) observed interest rate swap dynamic connectedness, with EUR and DKK acting as the most prominent transmitters of shocks."
+     ]
+    },
+    {
+     "h": "Detecting Synthetic USD Funding Costs across Major Currencies",
+     "t": [
+      "To measure dollar funding stress, traders evaluate the synthetic dollar rate derived from foreign exchange swap markets against benchmark US Treasury rates. The synthetic dollar borrowing rate is calculated by combining local currency funding costs with the annualized swap points embedded in forward exchange contracts. When synthetic funding costs exceed direct cash market borrowing rates, it signals elevated demand for dollar liquidity relative to available bank balance sheet capacity.",
+      "Traders should regularly compute the yield spread across Treasury tenors to gauge structural curve shifts prior to policy announcements. Comparing the 30-year Treasury yield of 5.234% against the 2-year yield of 4.721% yields a curve spread of 0.513 percentage points, offering insight into long-term rate expectations versus short-term funding pressures."
+     ]
+    },
+    {
+     "h": "Worked Example: Arbitraging FX Swap Implied Rates on Current Market Figures",
+     "t": [
+      "A quantitative assessment of FX swap pricing begins by comparing theoretical forward rates against prevailing spot and yield figures. Using the EUR/USD spot rate of 1.0754 and the 2-year US Treasury yield of 4.721%, along with a hypothetical euro funding rate of 3.0%, the theoretical 1-year covered forward rate is calculated using the interest rate parity equation.",
+      "Evaluating this interest rate relationship yields the theoretical forward exchange rate:",
+      "To manage risk when monitoring market dislocations, an institution with a hypothetical portfolio of 100,000 USD restricting maximum trade risk to 1.0% allocates a strict capital risk limit."
+     ]
+    },
+    {
+     "h": "Execution Pitfalls and Risk Controls During Dollar Liquidity Squeezes",
+     "t": [
+      "Trading covered interest parity dislocations involves substantial structural risks. Bank balance sheet constraints around regulatory reporting periods can cause pricing disparities to widen significantly rather than converge, imposing mark-to-market losses on position holders.",
+      "Liquidity squeezes can rapidly escalate during periods of market stress. When dealer financial institutions face balance sheet capacity limits, access to synthetic dollar funding via foreign exchange swaps can tighten sharply, forcing market participants to settle obligations under unfavorable spot prices."
+     ]
+    }
+   ],
+   "checklist": [
+    "Monitor Kalshi market odds for Federal Reserve policy changes to gauge upcoming dollar liquidity shifts.",
+    "Calculate synthetic dollar borrowing costs from spot and forward currency rates to identify covered interest parity deviations.",
+    "Compare benchmark Treasury yields across 2-year, 10-year, and 30-year tenors to evaluate term structure movements.",
+    "Check quarter-end calendar dates when balance sheet constraints tighten dealer liquidity provisions."
+   ],
+   "mistakes": [
+    "Assuming unhedged interest rate differentials guarantee profit without accounting for exchange rate movement risks.",
+    "Overlooking balance sheet regulatory constraints that cause covered interest parity deviations to persist rather than immediately arbitrage away.",
+    "Ignoring liquidity capacity limits of swap dealers during periods of acute dollar funding squeezes."
+   ],
+   "terms": [
+    [
+     "Covered Interest Parity",
+     "A theoretical financial condition where interest rate differentials between two currencies equal the percentage spread between spot and forward exchange rates."
+    ],
+    [
+     "Cross-Currency Basis Swap",
+     "An over-the-counter derivative contract in which two counterparties exchange interest payments and principal amounts in different currencies."
+    ],
+    [
+     "Foreign Exchange Reserves",
+     "Foreign currency deposits, gold, and financial assets held by national central banks and monetary authorities to back liabilities."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "سواپ‌های کراس‌کرنسی بیسیس و فشار نقدینگی دلار",
+   "dek": "بیاموزید چگونه انحرافات برابری پوشش‌داده‌شده نرخ بهره، نشان‌دهنده فشار نقدینگی دلار در جفت‌ارزهای اصلی پیش از اعلامیه‌های مهم سیاست پولی است.",
+   "sections": [
+    {
+     "h": "ابرهفته بانک‌های مرکزی و چشم‌انداز تامین مالی USD",
+     "t": [
+      "مسیر سیاست‌گذاری بانک‌های مرکزی، نقدینگی جهانی دلار آمریکا را در بازارهای بین‌المللی پول هدایت می‌کند. بازارهای پیش‌بینی Kalshi نشان‌دهنده احتمالات ضمنی بازار به میزان 78.1% برای افزایش 25 واحد پایه‌ای نرخ بهره در نشست 27 ژانویه 2027 فدرال رزرو، همراه با احتمال 19.4% برای تثبیت نرخ بهره است. Alberto Musalem، از سیاست‌گذاران فدرال رزرو، پس از تصمیم بانک مرکزی برای افزایش دامنه هدف به 4.0–4.25%، اشاره کرد که افزایش‌های بعدی نرخ بهره تا فصل بهار برای بازگرداندن تورم به سطح هدف ضروری خواهد بود.",
+      "این چشم‌انداز انقباضی (hawkish) پولی منجر به تعدیلات چشمگیری در بازارهای درآمد ثابت و ارزهای خارجی شده است. شاخص دلار آمریکا (US Dollar Index) در 14 دسامبر 2026 به قیمت پایانی روزانه 105.92 رسید، در حالی که EUR/USD در سطح 1.0754 بسته شد. بازدهی اوراق قرضه شاخص خزانه داری آمریکا منعکس‌کننده هزینه‌های بالای استقراض است؛ به‌طوری که بازده اوراق 2 ساله در سطح 4.721%، اوراق 10 ساله در سطح 4.849% و اوراق 30 ساله در سطح 5.234% قرار دارد."
+     ]
+    },
+    {
+     "h": "مکانیسم‌های برابری پوشش‌داده‌شده نرخ بهره و کراس‌کرنسی بیسیس",
+     "t": [
+      "برابری پوشش‌داده‌شده نرخ بهره (CIP) نشان‌دهنده یک حالت پایه نظری در بازارهای ارز است. طبق نظریه برابری، تفاوت نرخ بهره بین دو ارز باید برابر با اختلاف درصدی بین نرخ ارز نقدی (spot) و نرخ ارز آتی (forward) باشد. تحت شرایط تحرک کامل سرمایه و جایگزینی‌پذیری دارایی‌ها، آربیتراژ مانع از آن می‌شود که فعالان بازار بتوانند از طریق استقراض با یک ارز دارای بازده پایین، تبدیل آن به ارز با بازده بالا و پوشش ریسک ارزی (hedging) از طریق قرارداد آتی، سود بدون ریسک کسب کنند.",
+      "یک سواپ کراس‌کرنسی بیسیس (Cross-Currency Basis Swap) به نهادها اجازه می‌دهد جریان‌های نقدی بهره و مبالغ اصل سرمایه را به ارزهای مختلف مبادله کنند. کراس‌کرنسی بیسیس، پریمیوم یا دیسکاونت باقی‌مانده مورد نیاز برای استقراض ترکیبی (synthetic) دلار آمریکا از طریق سواپ‌های ارزی را نسبت به بازارهای نقدی مستقیم دلار اندازه‌گیری می‌کند. هنگامی که تامین مالی دلاری محدود می‌شود، نهادهای مالی خارجی برای دستیابی به دلار پریمیوم پرداخت می‌کنند که این امر کراس‌کرنسی بیسیس را منفی کرده و انحرافات قیمتی از برابری نظری ایجاد می‌کند."
+     ]
+    },
+    {
+     "h": "شواهد تجربی: محدودیت‌های ترازنامه و شکست CIP پس از بحران",
+     "t": [
+      "تحقیقات تجربی نشان می‌دهد که برابری پوشش‌داده‌شده نرخ بهره دیگر به صورت مداوم در بازارهای مالی جهانی برقرار نیست. پژوهش‌ها انحرافات بزرگ، مداوم و سیستماتیکی را از برابری پوشش‌داده‌شده نرخ بهره در ارزهای اصلی ثبت کرده‌اند. این تحقیقات کشف کرد که این انحرافات با ریسک اعتباری یا هزینه‌های معاملاتی قابل توضیح نیستند، بلکه به یک اثر علی از مقررات بانکی بر قیمت دارایی‌ها اشاره دارند که به‌ویژه در تاریخ‌های گزارش‌دهی پایان پاییز یا پایان سه‌ماهه بسیار پررنگ می‌شوند.",
+      "مطالعات دانشگاهی اضافی برجسته می‌سازند که چگونه عدم تطابق‌های ساختاری ترازنامه، فشارهای تامین مالی را تشدید می‌کند. تحقیقات نشان داد که بانک‌های اروپایی پوزیشن‌های دارایی بزرگی به دلار آمریکا ایجاد کردند که نیازهای ساختاری تامین مالی دلاری تولید می‌کرد. هنگامی که بازارهای بین‌بانکی و سواپ دچار اختلال شدند، خطوط سواپ بانک‌های مرکزی بین‌المللی برای کاهش فشار تامین مالی، دلار آمریکا فراهم کردند.",
+      "علاوه بر این، تحقیقات نشان داد اگرچه برابری پوشش‌داده‌شده نرخ بهره هنگام استفاده از هزینه‌های تامین مالی نهایی تا حدودی برقرار است، اما بانک‌های با رتبه اعتباری بالا از فرصت‌های آربیتراژ بهره‌مند می‌شوند. با این حال، مقیاس‌پذیری این معاملات آربیتراژی دشوار است زیرا با افزایش حجم پوزیشن‌ها، هزینه‌های تامین مالی نیز افزایش می‌یابد. در بازارهای اروپایی، تحقیقاتی که از رویکردی مشابه Antonakakis و همکاران (2020) بهره بردند، پیوستگی پویا (dynamic connectedness) سواپ نرخ بهره را مشاهده کردند که در آن EUR و DKK به عنوان برجسته‌ترین فرستندگان شوک عمل می‌کردند."
+     ]
+    },
+    {
+     "h": "شناسایی هزینه‌های تامین مالی ترکیبی USD در ارزهای اصلی",
+     "t": [
+      "برای سنجش فشار تامین مالی دلار، معامله‌گران نرخ ترکیبی دلار که از بازارهای سواپ ارز به دست می‌آید را در برابر نرخ‌های اوراق قرضه شاخص خزانه داری آمریکا ارزیابی می‌کنند. نرخ استقراض ترکیبی دلار از طریق ترکیب هزینه‌های تامین مالی ارز محلی با نقاط سواپ سالانه شده (swap points) موجود در قراردادهای ارز آتی محاسبه می‌شود. زمانی که هزینه‌های تامین مالی ترکیبی از نرخ‌های استقراض مستقیم بازار نقدی پیشی می‌گیرد، نشان‌دهنده تقاضای بالا برای نقدینگی دلار نسبت به ظرفیت موجود ترازنامه بانک‌ها است.",
+      "معامله‌گران باید به طور منظم اسپرد بازدهی را در سررسیدهای مختلف اوراق خزانه داری محاسبه کنند تا تغییرات ساختاری منحنی را پیش از اعلام سیاست‌ها بسنجند. مقایسه بازدهی اوراق 30 ساله خزانه داری به میزان 5.234% در برابر بازدهی 2 ساله 4.721%، اسپرد منحنی 0.513 واحد درصدی را نشان می‌دهد که دیدگاهی در مورد انتظارات نرخ بهره بلندمدت در برابر فشارهای تامین مالی کوتاه‌مدت ارائه می‌دهد."
+     ]
+    },
+    {
+     "h": "نمونه عملی: آربیتراژ نرخ‌های ضمنی سواپ FX بر اساس آمار فعلی بازار",
+     "t": [
+      "ارزیابی کمی قیمت‌گذاری سواپ FX با مقایسه نرخ‌های آتی نظری در برابر ارقام فعلی نقدی و بازدهی آغاز می‌شود. با استفاده از نرخ نقدی EUR/USD برابر با 1.0754 و بازده اوراق 2 ساله خزانه داری آمریکا برابر با 4.721%، همراه با نرخ فرض‌شده 3.0% برای تامین مالی یورو، نرخ آتی پوشش‌داده‌شده نظری 1 ساله با استفاده از معادله برابری نرخ بهره محاسبه می‌شود.",
+      "ارزیابی این رابطه نرخ بهره، نرخ ارز آتی نظری را نتیجه می‌دهد:",
+      "برای مدیریت ریسک هنگام پایش ناهنجاری‌های بازار، نهادی با پورتفوی فرضی 100,000 USD که حداکثر ریسک معامله را به 1.0% محدود می‌کند، یک حد ریسک سرمایه سخت‌گیرانه اختصاص می‌دهد."
+     ]
+    },
+    {
+     "h": "چالش‌های اجرایی و کنترل ریسک در طول فشارهای نقدینگی دلار",
+     "t": [
+      "معامله بر اساس انحرافات برابری پوشش‌داده‌شده نرخ بهره شامل ریسک‌های ساختاری عمده‌ای است. محدودیت‌های ترازنامه بانک‌ها در دوره‌های گزارش‌دهی نظارتی می‌تواند به جای همگرایی، باعث گسترش قابل توجه ناهنجاری‌های قیمت‌گذاری شده و زیان‌های تجدید ارزیابی به قیمت روز (mark-to-market) را بر دارندگان پوزیشن تحمیل کند.",
+      "فشارهای نقدینگی می‌توانند در طول دوره‌های استرس بازار به سرعت تصاعدی شوند. هنگامی که نهادهای مالی کارگزار (dealer) با محدودیت ظرفیت ترازنامه مواجه می‌شوند، دسترسی به تامین مالی ترکیبی دلار از طریق سواپ‌های ارزی می‌تواند به شدت محدود شود و فعالان بازار را مجبور کند تا تعهدات خود را تحت نرخ‌های نقدی نامطلوب تسویه کنند."
+     ]
+    }
+   ],
+   "checklist": [
+    "احتمالات بازار Kalshi را برای تغییرات سیاست فدرال رزرو زیر نظر بگیرید تا تغییرات آتی نقدینگی دلار را بسنجید.",
+    "هزینه‌های استقراض ترکیبی دلار را از نرخ‌های نقدی و آتی ارز محاسبه کنید تا انحرافات برابری پوشش‌داده‌شده نرخ بهره را شناسایی نمایید.",
+    "بازدهی اوراق قرضه شاخص خزانه داری را در سررسیدهای 2 ساله، 10 ساله و 30 ساله مقایسه کنید تا حرکت ساختار سررسید را ارزیابی نمایید.",
+    "تاریخ‌های تقویم پایان سه‌ماهه را بررسی کنید، زمانی که محدودیت‌های ترازنامه، عرضه نقدینگی کارگزاران را محدود می‌کند."
+   ],
+   "mistakes": [
+    "فرض اینکه تفاوت نرخ بهره پوشش‌داده‌نشده بدون در نظر گرفتن ریسک‌های نوسان نرخ ارز، سود را تضمین می‌کند.",
+    "نادیده گرفتن محدودیت‌های نظارتی ترازنامه که باعث می‌شود انحرافات برابری پوشش‌داده‌شده نرخ بهره تداوم یابد و بلافاصله از طریق آربیتراژ از بین نرود.",
+    "جاهل بودن نسبت به محدودیت‌های ظرفیت نقدینگی کارگزاران سواپ در دوره‌های فشار شدید تامین مالی دلار."
+   ],
+   "terms": [
+    [
+     "Covered Interest Parity",
+     "یک حالت مالی نظری که در آن تفاوت نرخ بهره بین دو ارز برابر با اختلاف درصدی بین نرخ ارز نقدی و آتی است."
+    ],
+    [
+     "Cross-Currency Basis Swap",
+     "یک قرارداد مشتقه خارج از بورس (OTC) که در آن دو طرف معامله، پرداخت‌های بهره و مبالغ اصل سرمایه را به ارزهای مختلف مبادله می‌کنند."
+    ],
+    [
+     "Foreign Exchange Reserves",
+     "سپرده‌های ارز خارجی، طلا و دارایی‌های مالی نگهداری‌شده توسط بانک‌های مرکزی و مقامات پولی کشورها برای پشتوانه تعهدات."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سواپەکانی بەیسسی دراوی جیاواز و پەستانی نەختینەییی دۆلار",
+   "dek": "فێربە کە چۆن لادانەکانی یەکسانیی ڕێژەی سووی داپۆشراو نیشانەی گوشاری نەختینەییی دۆلارن لە نێوان جووتە دراوە سەرەکییەکاندا پێش ڕاگەیاندنە سەرەکییەکانی سیاسەتی نەختینەیی.",
+   "sections": [
+    {
+     "h": "سوپەر هەفتەی بانکە ناوەندییەکان و دیمەنی دابینکردنی سەرمایەی USD",
+     "t": [
+      "ئاڕاستەی سیاسەتی بانکی ناوەندی نەختینەییی دۆلاری ئەمریکی لەسەر ئاستی جیهان لە بازاڕە نێودەوڵەتییەکانی پولدا بەڕێوەدەبات. بازاڕەکانی بڕیاردانی Kalshi ئەگەری داڕێژراوی بازاڕ بە 78.1% دەخەنە ڕوو بۆ بەرزکردنەوەی ڕێژەی سوو بە بڕی 25 خاڵی بەیس لە کۆبوونەوەی 27ی کانوونی دووەمی 2027ی ئەنجومەنی یەدەگی فیدراڵی، لەگەڵ ئەگەری 19.4% بۆ هێشتنەوەی ڕێژەی سوو وەک خۆی. داڕێژەری سیاسەتی یەدەگی فیدراڵی Alberto Musalem ئاماژەی بەوەدا کە بەرزکردنەوەی زیاتری ڕێژەی سوو تا بەهار پێویست دەبێت بۆ هێنانەخوارەوەی هەڵئاوسان بۆ ئاستی ئامانجکراو، دوای بڕیاری بانکی ناوەندی بۆ بەرزکردنەوەی مەودای ئامانجکراو بۆ 4.0–4.25%.",
+      "ئەم تێڕوانینە توندەی سیاسەتی نەختینەیی بووەتە هۆی گونجاندنی بەرچاو لە بازاڕەکانی داهاتی جێگیر و ئاڵوگۆڕی دراوی بیستراودا. پێنوێنی دۆلاری ئەمریکی لە 14ی کانوونی یەکەمی 2026دا گەیشتە داخستنی ڕۆژانەی 105.92، لە کاتێکدا EUR/USD لە 1.0754دا جێگیر بوو. داهاتی سەندە هەڵسەنگێندراوەکانی گەنجینەی ئەمریکا ڕەنگدانەوەی تێچووی بەرزی قەرزکردنە، بەجۆرێک داهاتی سەندەی 2-ساڵە لە 4.721%، داهاتی سەندەی 10-ساڵە لە 4.849%، و داهاتی سەندەی 30-ساڵە لە 5.234%دایە."
+     ]
+    },
+    {
+     "h": "میکانیزمی یەکسانیی ڕێژەی سووی داپۆشراو و بەیسی دراوی جیاواز",
+     "t": [
+      "یەکسانیی ڕێژەی سووی داپۆشراو (CIP) نوێنەرایەتی مەرجێکی بنەڕەتی تیۆری دەکات لە بازاڕەکانی ئاڵوگۆڕی دراوی بیستراودا. بەپێی تیۆری یەکسانی، جیاوازی ڕێژەی سوو لە نێوان دوو دراودا دەبێت یەکسان بێت بە جیاوازی لەسەدی نێوان ڕێژەی ئاڵوگۆڕی دەستبەجێ (spot) و ڕێژەی ئاڵوگۆڕی داهاتوو (forward). لەژێر جووڵەی تەواوی سەرمایە و جێگرتنەوەی داراییەکاندا، ئاربیتراژ ڕێگری لە بەشداربووانی بازاڕ دەکات لە دەستکەوتنی قازانجی بێ مەترسی لە ڕێگەی قەرزکردن بە دراوێکی داهات-نزم، گۆڕینی بۆ دراوێکی داهات-بەرز، و هێجکردنی مەترسی دراو لە ڕێگەی گرێبەستی فورواردەوە.",
+      "سواپێکی بەیسی دراوی جیاواز ڕێگە بە دامەزراوەکان دەدات ڕەوتی نەقدیی سوو و بڕی سەرمایەی سەرەکی بە دراوە جیاوازەکان ئاڵوگۆڕ بکەن. بەیسی دراوی جیاواز پێوەری ئەو بەخشیشە (premium) یان داشکاندنە بەجێماوەیە کە پێویستە بۆ قەرزکردنی پێکهێنراوی (synthetic) دۆلاری ئەمریکی لە ڕێگەی سواپەکانی ئاڵوگۆڕی دراوەوە بەبەراورد بە بازاڕە ڕاستەوخۆکانی نەقدی دۆلار. کاتێک دابینکردنی دۆلار تووشی سنوورداربوون دەبێت، دامەزراوە داراییە بیانییەکان بەخشیشێک دەدەن بۆ دەستکەوتنی دۆلار، کە ئەمەش بەیسی دراوی جیاواز دەکاتە نێگەتیڤ و لادانی نرخ لە یەکسانی تیۆری دروست دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەزموونی: سنوورداربوونی سوتەمەنی ترازنامە و تێکچوونی CIPی دوای قەیران",
+     "t": [
+      "توێژینەوە ئەزموونییەکان دەریئەخەن کە یەکسانیی ڕێژەی سووی داپۆشراو چیتر بە بەردەوامی لە بازاڕە داراییە جیهانییەکاندا کار ناکات. توێژینەوەکان لادانی گەورە، بەردەوام و سیستماتیکیان لە یەکسانیی ڕێژەی سووی داپۆشراو لە سەرجەم دراوە سەرەکییەکاندا بەڵگەدار کردووە. ئەم توێژینەوانە دەریانخست کە ئەم لادانانە بە مەترسیی ئۆتۆماتیکی قەرز یان تێچووی مامەڵەکان ڕوون ناکرێنەوە، بەڵکو ئاماژە بە کاریگەریی هۆکاریی ڕێساکانی باری بانکی دەکەن لەسەر نرخی داراییەکان، کە بە تایبەتی لە بەروارەکانی ڕاپۆرتی کۆتایی چارەکەکاندا بەهێز دەبن.",
+      "توێژینەوە ئەکادیمییە زیادەکان تیشک دەخەنە سەر ئەوەی چۆن ناڕێکیی پێکهاتەییی ترازنامە گوشارەکانی دابینکردنی سەرمایە بەهێزتر دەکەن. توێژینەوەکان دەریانخستووە کە بانکە ئەوروپییەکان پێگەی گەورەی داراییان بە دۆلاری ئەمریکی دروستکردووە کە پێویستیی پێکهاتەییی دابینکردنی سەرمایەی دۆلاری ئەمریکی دروستکردووە. کاتێک بازاڕەکانی نێوان بانکەکان و سواپ تووشی گرفت بوون، هێڵەکانی سواپی بانکی ناوەندیی نێودەوڵەتی دۆلاری ئەمریکییان بۆ کەمکردنەوەی پەستانی دابینکردنی سەرمایە دابینکرد.",
+      "عەلاوە بەمەش، توێژینەوەکان دەریانخستووە کە لە کاتێکدا یەکسانیی ڕێژەی سووی داپۆشراو تا ڕادەیەک باش کار دەکات کاتێک تێچووی پەراوێزیی دابینکردنی سەرمایە بەکاردێت، بانکە خاوەن پۆلێنە بەرزەکان سوود لە دەرفەتەکانی ئاربیتراژ وەردەگرن. بەڵام، ئەم مامەڵانەی ئاربیتراژ زەحمەتە پەیوەست بە قەبارە زیاد بكرێن چونکە تێچووی دابینکردنی سەرمایە بە زیادبوونی قەبارەی پێگەکان بەرز دەبێتەوە. لە بازاڕە ئەوروپییەکاندا، توێژینەوەیەک بە بەکارهێنانی ڕێبازێک لەسەر شێوازی Antonakakis et al. (2020) پێوەندیی داینامیکی سواپی ڕێژەی سووی بەدی کرد، کە تێیدا EUR و DKK وەک دیارترین گواستەرەوەی شۆکەکان کاریان دەکرد."
+     ]
+    },
+    {
+     "h": "دۆزینەوەی تێچووی پێکهێنراوی دابینکردنی USD لە سەرجەم دراوە سەرەکییەکاندا",
+     "t": [
+      "بۆ پێوانی پەستانی دابینکردنی دۆلار، مامەڵەکاران ڕێژەی دۆلاری پێکهێنراو (synthetic) کە لە بازاڕەکانی سواپی ئاڵوگۆڕی دراوەوە دەستکەوتووە بەبەراورد لەگەڵ ڕێژەی سەندەکانی گەنجینەی ئەمریکا هەڵدەسەنگێنن. ڕێژەی قەرزکردنی دۆلاری پێکهێنراو بە تێکەڵکردنی تێچووی دابینکردنی سەرمایەی دراوی خۆجێیی لەگەڵ خاڵەکانی سواپی ساڵانەکراوی ناو گرێبەستەکانی فورواردا حیساب دەکرێت. کاتێک تێچووی دابینکردنی سەرمایەی پێکهێنراو لە ڕێژەی قەرزکردنی بازاڕی نەقدی ڕاستەوخۆ زیاتر دەبێت، ئاماژەیە بۆ داواکاری بەرز بۆ نەختینەییی دۆلار بەبەراورد بە توانای بەردەست لە ترازنامەی بانکەکاندا.",
+      "مامەڵەکاران دەبێت بە بەردەوامی خستنەڕووی داهات (yield spread) لە سەرجەم ماوەکانی گەنجینەدا حیساب بژمێرن بۆ پێوانی جووڵە پێکهاتەیییەکانی کەوانەکە پێش ڕاگەیاندنی سیاسەتەکان. بەراوردکردنی داهاتی سەندەی 30-ساڵەی گەنجینە کە 5.234%یە لەگەڵ داهاتی 2-ساڵە کە 4.721%یە، جیاوازیی کەوانەیی 0.513 خاڵی لەسەدی دەدات، کە تێگەیشتن سەبارەت بە چاوەڕوانییەکانی ڕێژەی سووی ماوەدرێژ بەبەراورد بە پەستانەکانی دابینکردنی سەرمایەی ماوەکورت دابین دەکات."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەکراو: ئاربیتراژکردنی ڕێژە ئاماژەپێکراوەکانی FX Swap لەسەر ئامارەکانی ئۆپەراسیۆنی ئاسایی بازاڕ",
+     "t": [
+      "هەڵسەنگاندنێکی چەندایەتی بۆ نرخاندنی FX swap بە بەراوردکردنی ڕێژەکانی فورواردی تیۆری لەگەڵ ئامارەکانی هەنووکەیی دەستبەجێ (spot) و داهات (yield) دەست پێدەکات. بە بەکارهێنانی ڕێژەی دەستبەجێی EUR/USD لە 1.0754 و داهاتی سەندەی 2-ساڵەی گەنجینەی ئەمریکا لە 4.721%، لەگەڵ ڕێژەی گریمانەییی دابینکردنی سەرمایەی یۆرۆ لە 3.0%، ڕێژەی فورواردی داپۆشراوی 1-ساڵەی تیۆری بە بەکارهێنانی هاوکێشەی یەکسانیی ڕێژەی سوو حیساب دەکرێت.",
+      "هەڵسەنگاندنی ئەم پەیوەندییەی ڕێژەی سوو ڕێژەی ئاڵوگۆڕی فورواردی تیۆری بەدەست دەهێنێت:",
+      "بۆ بەڕێوەبردنی مەترسی کاتێک چاودێریی تێکچوونی بازاڕ دەکرێت، دامەزراوەیەک بە پۆرتفۆلیۆیەکی گریمانەییی 100,000 USD کە مەترسیی زۆرترین مامەڵە بۆ 1.0% سنووردار دەکات، سنوورێکی توندی مەترسیی سەرمایە تەرخان دەکات."
+     ]
+    },
+    {
+     "h": "کۆسپەکانی جێبەجێکردن و کۆنترۆڵی مەترسی لە کاتی کەمبوونەوەی نەختینەییی دۆلاردا",
+     "t": [
+      "مامەڵەکردن لەسەر تێکچوونەکانی یەکسانیی ڕێژەی سووی داپۆشراو مەترسیی پێکهاتەییی بەرچاوی تێدایە. سنوورداربوونی ترازنامەی بانکەکان لە دەوروبەری ماوەکانی ڕاپۆرتی ڕێکخستنیدا دەکرێت ببێتە هۆی ئەوەی جیاوازییەکانی نرخاندن بە شێوەیەکی بەرچاو فراوانتر ببن لەبری ئەوەی یەکبگرنەوە، کە ئەمەش زەرەری مارک-تو-مارکێت بەسەر خاوەن پێگەکاندا دەسەپێنێت.",
+      "کەمبوونەوەی نەختینەیی دەکرێت بە خێرایی لە کاتی ماوەکانی پەستانی بازاڕدا پەرە بسێنێت. کاتێک دامەزراوە داراییەکانی دیلەر ڕووبەڕووی سنوورداریی توانای ترازنامە دەبنەوە، دەستگەیشتن بە دابینکردنی پێکهێنراوی دۆلار لە ڕێگەی سواپەکانی ئاڵوگۆڕی دراوەوە دەکرێت بە توندی بەرتەسک ببێتەوە، کە بەشداربووانی بازاڕ ناچار دەکات پابەندبوونی خۆیان لەژێر نرخە دەستبەجێیە نەگونجاوەکاندا جێبەجێ بگەڕێننەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "چاودێریکردنی ئەگەرەکانی بازاڕی Kalshi بۆ گۆڕانکارییەکانی سیاسەتی یەدەگی فیدراڵی بۆ پێوانی گۆڕانکارییەکانی داهاتووی نەختینەییی دۆلار.",
+    "حیسابکردنی تێچووی قەرزکردنی دۆلاری پێکهێنراو لە ڕێژەکانی دەستبەجێ و فورواردی دراو بۆ دەستنیشانکردنی لادانەکانی یەکسانیی ڕێژەی سووی داپۆشراو.",
+    "بەراوردکردنی داهاتی سەندە هەڵسەنگێندراوەکانی گەنجینە لە سەرجەم ماوەکانی 2-ساڵە، 10-ساڵە و 30-ساڵەدا بۆ هەڵسەنگاندنی جووڵەکانی پێکهاتەی ماوەیی.",
+    "پشکنینی بەروارەکانی ڕۆژژمێری کۆتایی چارەک کاتێک سنوورداربوونی ترازنامە دابینکردنی نەختینەییی دیلەر بەرتەسک دەکاتەوە."
+   ],
+   "mistakes": [
+    "فەرزکردنی ئەوەی جیاوازییەکانی ڕێژەی سووی هێج‌نەکراو قازانج مسۆگەر دەکەن بێ ڕەچاوکردنی مەترسییەکانی جووڵەی ڕێژەی ئاڵوگۆڕی دراو.",
+    "فەرامۆشکردنی سنوورداربوونی ڕێکخستنیی ترازنامە کە دەبێتە هۆی مانەوەی لادانەکانی یەکسانیی ڕێژەی سووی داپۆشراو لەبری ئەوەی دەستبەجێ ڕێگە بە ئاربیتراژ بدات.",
+    "پشتگوێخستنی سنووری توانای نەختینەییی دیلەرەکانی سواپ لە ماوەکانی پەستانی توندی دابینکردنی سەرمایەی دۆلاردا."
+   ],
+   "terms": [
+    [
+     "Covered Interest Parity",
+     "مەرجێکی دارایی تیۆرییە کە تێیدا جیاوازیی ڕێژەی سوو لە نێوان دوو دراودا یەکسانە بە جیاوازی لەسەدی نێوان ڕێژەی ئاڵوگۆڕی دەستبەجێ و فوروارد."
+    ],
+    [
+     "Cross-Currency Basis Swap",
+     "گرێبەستێکی داڕێژراوی دەرەوەی بورسەیە (OTC) کە تێیدا دوو لایەن دراوەکان و ڕەوتی نەقدیی سوو و بڕی سەرمایەی سەرەکی بە دراوی جیاواز ئاڵوگۆڕ دەکەن."
+    ],
+    [
+     "Foreign Exchange Reserves",
+     "سپاردەی دراوی بیانی، زێڕ، و داراییە داراییەکانن کە لەلایەن بانکە ناوەندییە نیشتمانییەکان و دەسەڵاتە نەختینەیییەکانەوە بۆ پاڵپشتیکردنی پابەندبوونییەکان دەپارێزرێن."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-15",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 78.1, \"hold\": 19.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 55.8, \"hold\": 36.4, \"cut 25bp\": 3.9}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-15T07:21:25+00:00",
+    "status": 429
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation",
+   "url": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-14T14:00: St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation. The article's own text: Musalem spoke Monday to CNBC and voiced a hawkish tone on inflation. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu St. Louis Fed President Alberto Musalem said Monday he expects additional interest rate hikes will be necessary to get inflation back down to the central bank's goal. \"I believe we need to do more work, and I believe we need to do more work through the spring of this year,\" the policymaker said during an interview on CNBC's \" Squawk Box .\" \"So I see a few more rate increases.\" The comments come less than a week after the Federal Open Market Committee approved a quarter percentage point increase for its key interest rate. It was the second such move since September for a central bank that has missed its 2% inflation target for more than 5½ years running. While Musalem is not a voting member of the FOMC this year, he participates in the meetings and joins his colleagues in sharing economic forecasts, including the so-called dot plot of individual officials' expectations for rates. Musalem will vote again in 2028. Though he declined to share his specific dot on the grid, he did voice a hawkish tone for where he sees monetary policy headed. The two increases were \"about removing policy…",
+   "checked": {
+    "at": "2026-12-15T07:21:26+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "U.S. Treasurys edge higher as investors weigh further rates hikes",
+   "url": "https://www.cnbc.com/2026/12/14/treasury-yields-bonds-fed.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-14T10:07: U.S. Treasurys edge higher as investors weigh further rates hikes. The article's own text: Treasury yields fell on Monday as investors sought safety in bonds amid another sell-off in U.S. equities. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Treasury yields fell on Monday as investors sought safety in bonds amid another sell-off in U.S. equities . The yield on the 30-year bond was down more than 3 basis points at 5.234%. The 10-year note yield — the main benchmark for mortgages, auto loans and credit card debt — also dropped more than 3 basis points to 4.849%. The 2-year note yield slid more than 3 basis points as well to 4.721%. One basis point is equal to 0.01%, and yields and prices move in opposite directions. Yields fell last week as the U.S. stock market was rocked by concerns about the future of the data center buildout and the prospect of more interest rate hikes by the Federal Reserve in the new year. On Wednesday, the Fed raised rates by a quarter percentage point , bringing its benchmark interest rate to a target range of 4% to 4.25%. The central bank also raised its median end-2027 projection from 4.15% to 4.6% in September as the Fed looks to bring inflation back closer to the 2% mark. Looking toward the central bank's next meeting in January, traders are largely…",
+   "checked": {
+    "at": "2026-12-15T07:21:27+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 105.92 on 2026-12-14; change over 1 day: 0.39%; change over 1 week: 1.22%; change over 1 month: 2.67%; change over 1 year: 7.7%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T07:21:25+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-14",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.0754 on 2026-12-14; change over 1 day: -0.61%; change over 1 week: -1.02%; change over 1 month: -2.7%; change over 1 year: -8.26%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T07:21:25+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "Interest rate parity",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Interest_rate_parity",
+   "date": "2026-09-13",
+   "excerpt": "Interest rate parity is a no-arbitrage condition representing an equilibrium state under which investors compare interest rates available on bank deposits in two countries. The fact that this condition does not always hold allows for potential opportunities to earn riskless profits from covered interest arbitrage. Two assumptions central to interest rate parity are capital mobility and perfect substitutability of domestic and foreign assets. Given foreign exchange market equilibrium, the interest rate parity condition implies that the expected return on domestic assets will equal the exchange rate-adjusted expected return on foreign currency assets. Investors then cannot earn arbitrage profits by borrowing in a country with a lower interest rate, exchanging for foreign currency, and investing in a foreign country with a higher interest rate, due to gains or losses from exchanging back to their domestic currency at maturity. Interest rate parity takes on two distinctive forms: uncovered interest rate parity refers to the parity condition in which exposure to foreign exchange risk is uninhibited, whereas covered interest rate parity refers to the condition in which a forward contract has been used to cover exchange rate risk. Each form of the parity condition demonstrates a unique relationship with implications for the forecasting of future exchange rates: the forward exchange…",
+   "checked": {
+    "at": "2026-12-15T07:21:27+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Deviations from Covered Interest Rate Parity",
+   "url": "https://doi.org/10.1111/jofi.12620",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Wenxin Du",
+    "ALEXANDER TEPPER",
+    "Adrien Verdelhan"
+   ],
+   "date": "2018",
+   "cited_by": 856,
+   "excerpt": "We find that deviations from the covered interest rate parity (CIP) condition imply large, persistent, and systematic arbitrage opportunities in one of the largest asset markets in the world. Contrary to the common view, these deviations for major currencies are not explained away by credit risk or transaction costs. They are particularly strong for forward contracts that appear on banks' balance sheets at the end of the quarter, pointing to a causal effect of banking regulation on asset prices. The CIP deviations also appear significantly correlated with other fixed income spreads and with nominal interest rates.",
+   "checked": {
+    "at": "2026-12-15T07:21:27+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "The Dollar Shortage in Global Banking and the International Policy Response",
+   "url": "https://doi.org/10.1111/j.1468-2362.2012.01300.x",
+   "publisher": "International Finance",
+   "authors": [
+    "Patrick M. McGuire",
+    "Goetz von Peter"
+   ],
+   "date": "2012",
+   "cited_by": 301,
+   "excerpt": "Among the policy responses to the global financial crisis, the international provision of US dollars via central bank swap lines stands out. This paper studies the build‐up of stresses on banks’ balance sheets that led to this coordinated policy response. We reconstruct the worldwide consolidated balance sheets of the major national banking systems to investigate the structure of their global operations across offices worldwide, shedding light on how their international asset positions were funded across currencies and counterparties. The analysis shows how the growth in European banks’ US dollar assets produced structural US dollar funding needs, setting the stage for the global dollar shortage when interbank and swap markets became impaired. We demonstrate that such vulnerabilities are best measured along the contours of banks’ consolidated balance sheets, rather than along national borders.",
+   "checked": {
+    "at": "2026-12-15T07:21:27+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Covered Interest Parity Arbitrage",
+   "url": "https://doi.org/10.1093/rfs/hhac026",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Dagfinn Rime",
+    "Andreas Schrimpf",
+    "Olav Syrstad"
+   ],
+   "date": "2022",
+   "cited_by": 186,
+   "excerpt": "To understand deviations from covered interest parity (CIP), it is crucial to account for heterogeneity in funding costs across both banks and currency areas. For most market participants, the no-arbitrage relation holds fairly well when implemented using marginal funding costs and risk-free investment instruments. However, a few high-rated banks do enjoy CIP-arbitrage opportunities. Dealers avert inventory imbalances stemming from lower-rated banks’ usage of FX swaps to obtain dollar funding by inducing opposite (arbitrage) flows from high-rated banks. Arbitrage trades are difficult to scale, however, because funding costs increase as soon as arbitrageurs increase positions. Authors have furnished an Internet Appendix, which is available on the Oxford University Press Web site next to the link to the final published paper online.",
+   "checked": {
+    "at": "2026-12-15T07:21:27+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Independent policy, dependent outcomes: A game of cross-country dominoes across European yield curves",
+   "url": "https://doi.org/10.1016/j.intfin.2022.101658",
+   "publisher": "Journal of International Financial Markets Institutions and Money",
+   "authors": [
+    "Alexis Stenfors",
+    "Ioannis Chatziantoniou",
+    "David Gabauer"
+   ],
+   "date": "2022",
+   "cited_by": 57,
+   "excerpt": "This study investigates the dynamic transmission mechanism between 2Y, 5Y and 10Y interest rate swaps (IRS) for six European currencies (CHF, DKK, EUR, GBP, NOK and SEK) from August 6, 1999 to March 4, 2021 applying the time-varying parameter vector autoregressive connectedness approach in the spirit of Antonakakis et al. (2020). Furthermore, we propose a novel conditional connectedness approach that extends the original framework (Diebold and Yilmaz, 2012, 2014) by analysing dynamic connectedness measures in more depth and improving the interpretability of information concerning the cross-maturity/cross-currency propagation mechanism. We document that EUR and DKK have been the most prominent transmitters of shocks in the network. We also find that the 10Y IRS has increasingly assumed a net-transmitting role at the expense of the 2Y IRS—in line with a shift towards unconventional monetary policy and quantitative easing. From a policy-making perspective, this implies means that the role of the domestic short-term interest rate has become significantly less relevant for the monetary transmission mechanism at the expense of the foreign long-term interest rate.",
+   "checked": {
+    "at": "2026-12-15T07:21:27+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "List of countries by foreign exchange reserves",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_countries_by_foreign_exchange_reserves",
+   "date": "2026-12-05",
+   "excerpt": "Foreign exchange reserves, also called Forex reserves, in a strict sense, are foreign-currency deposits held by nationals and monetary authorities. However, in popular usage and in the list below, it also includes gold reserves, special drawing rights (SDRs), and IMF reserve positions because this total figure, is more readily available and also arguably more meaningful. These foreign-currency deposits are the financial assets of the central banks and monetary authorities that are held in different reserve currencies and which are used to back its liabilities. Before the end of the gold standard, gold was the preferred reserve currency.",
+   "checked": {
+    "at": "2026-12-15T07:21:27+00:00",
+    "status": 200
+   },
+   "n": 11
+  }
+ ],
+ "words": 926,
+ "read_min": 4,
+ "check": {
+  "supported": 22,
+  "partial": 3,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 5
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
