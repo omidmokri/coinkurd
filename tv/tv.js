@@ -368,7 +368,8 @@
     var w = c.firstElementChild && c.firstElementChild.classList.contains('cd-in') ? c.firstElementChild : null;
     if (!w) { w = d.createElement('div'); w.className = 'cd-in'; while (c.firstChild) w.appendChild(c.firstChild); c.appendChild(w); }
     var z = 1; w.style.zoom = '';
-    function over() { return c.scrollHeight > c.clientHeight + 2 || w.scrollWidth > w.clientWidth + 2 || [].some.call(w.querySelectorAll('h2'), function (h) { return h.scrollHeight > h.clientHeight + 2 || h.scrollWidth > h.clientWidth + 2; }); }
+    /* layout boxes only: the words' own entrance animations move them for a moment and must not count as overflow */
+    function over() { var a = w.getBoundingClientRect(), b = c.getBoundingClientRect(); return a.height > b.height + 2; }
     while (over() && z > 0.6) { z -= 0.06; w.style.zoom = z.toFixed(2); }
   }
   function prog(dur) {
