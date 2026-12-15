@@ -514,36 +514,48 @@
   /* a card scene: the same card, copied over and laid out for the narrow screen (canvases copied as pictures) */
   function pnCardCopy() {
     var src = card.firstElementChild, box = $('pnCard');
-    if (!src) { box.innerHTML = ''; pnSig = ''; return false; }
+    if (!src) { box.innerHTML = ''; pnSig = ''; pnShape = ''; return false; }
     var h = src.outerHTML;
     if (h !== pnSig) {
       pnSig = h; box.innerHTML = h.replace(/\sid="[^"]*"/g, '');
-      var w = box.querySelector('.cd-in'); if (w) w.style.zoom = '';
-      pnFitCard();
+      /* live numbers change the words, not the layout: the size found for the card is kept until its layout changes */
+      var shape = h.replace(/>[^<]*</g, '><');
+      if (shape !== pnShape) { pnShape = shape; pnFitCard(); }
+      else { var w = box.querySelector('.cd-in') || box.firstElementChild; if (w && pnZ !== 1) w.style.zoom = pnZ.toFixed(2); pnWrap(w); }
     }
     var A = src.querySelectorAll('canvas'), B = box.querySelectorAll('canvas');
     for (var i = 0; i < A.length && i < B.length; i++) try { if (B[i].width !== A[i].width) B[i].width = A[i].width; if (B[i].height !== A[i].height) B[i].height = A[i].height; B[i].getContext('2d').drawImage(A[i], 0, 0); } catch (e) { }
     return true;
   }
-  function pnFitCard() {
-    var c = $('pnCard').firstElementChild; if (!c) return;
-    var w = c.querySelector('.cd-in') || c, z = 1; w.style.zoom = '';
-    function over() { return w.scrollHeight > c.clientHeight + 2 || w.scrollWidth > c.clientWidth + 2; }
-    /* a row laid out for the wide screen (blocks, chips) wraps onto more lines here instead of shrinking the whole card */
+  var pnShape = '', pnZ = 1;
+  /* a row laid out for the wide screen (blocks, chips) wraps onto more lines here instead of shrinking the whole card */
+  function pnWrap(w) {
+    if (!w) return;
     Array.prototype.forEach.call(w.querySelectorAll('*'), function (e) {
       if (e.scrollWidth <= e.clientWidth + 2) return;
       var st = getComputedStyle(e);
       if (st.display.indexOf('flex') >= 0 && st.flexWrap === 'nowrap' && st.flexDirection.indexOf('row') === 0 && st.overflowX === 'visible') { e.style.flexWrap = 'wrap'; e.style.rowGap = '10px'; }
     });
+  }
+  function pnFitCard() {
+    var c = $('pnCard').firstElementChild; if (!c) return;
+    var w = c.querySelector('.cd-in') || c, z = 1; w.style.zoom = '';
+    pnWrap(w);
+    var all = Array.prototype.slice.call(w.querySelectorAll(':scope>*,:scope>*>*'));   /* two levels: deeper rows clip their own overflow */
+    /* measured on screen, so the card's own zoom and the panel's are both counted */
+    function over() {
+      var r = c.getBoundingClientRect(), k;
+      for (k = 0; k < all.length; k++) { var q = all[k].getBoundingClientRect(); if (!q.width && !q.height) continue; if (q.bottom > r.bottom + 1 || q.right > r.right + 1 || q.left < r.left - 1) return true; }
+      return false;
+    }
     while (over() && z > 0.56) { z -= 0.04; w.style.zoom = z.toFixed(2); }
-    /* and grows to fill the panel, so no empty band is left under (or over) it */
-    if (z === 1) { while (!over() && z < 1.5) { z += 0.04; w.style.zoom = z.toFixed(2); } if (over()) { z -= 0.04; w.style.zoom = z.toFixed(2); } }
-    if (/[?&]dbg=1/.test(location.search)) {   /* test only: what holds the card's size back */
-      var r = c.getBoundingClientRect(), wide = [];
-      Array.prototype.forEach.call(w.querySelectorAll('*'), function (e) { var q = e.getBoundingClientRect(); if (q.width && (q.right > r.right + 1 || q.left < r.left - 1)) wide.push((e.className || e.tagName) + ':' + Math.round(q.left - r.left) + '/' + Math.round(r.right - q.right)); });
+    /* and grows to fill the panel, so no empty band is left under it */
+    if (z === 1) { while (!over() && z < 1.6) { z += 0.04; w.style.zoom = z.toFixed(2); } if (over()) { z -= 0.04; w.style.zoom = z.toFixed(2); } }
+    pnZ = z;
+    if (/[?&]dbg=1/.test(location.search)) {   /* test only: the size the card got */
       var d = $('pnDbg') || document.body.appendChild(Object.assign(document.createElement('pre'), { id: 'pnDbg' }));
-      d.style.cssText = 'position:fixed;left:0;bottom:0;z-index:99;max-width:760px;white-space:pre-wrap;font:12px monospace;color:#0f0;background:#000;margin:0;padding:4px';
-      d.textContent = 'z=' + z.toFixed(2) + ' sh=' + w.scrollHeight + ' ch=' + c.clientHeight + ' sw=' + w.scrollWidth + ' cw=' + c.clientWidth + ' same=' + (w === c) + '\n' + wide.slice(0, 12).join('  ');
+      d.style.cssText = 'position:fixed;left:0;bottom:0;z-index:99;font:12px monospace;color:#0f0;background:#000;margin:0;padding:4px';
+      d.textContent = 'z=' + z.toFixed(2) + ' n=' + all.length;
     }
   }
   function pnAir(sc) {
