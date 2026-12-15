@@ -3502,6 +3502,9 @@
     var c = $('.pm-scc', el), al = $('.pm-scal', el), sc = this.cfg.scale;
     c.className = 'pm-scc pm-v-' + L.sCur; c.textContent = this.blind ? '' : P.fx ? curLabel(P.fx.cur()) : 'USDT';
     al.className = 'pm-scal pm-v-' + L.sAL; $('[data-m=a]', el).classList.toggle('on', !!sc.auto); $('[data-m=l]', el).classList.toggle('on', sc.mode === 1);
+    /* as on TradingView, with indicator panes under the price the label sits at the foot of the price pane, not under the last pane */
+    var p0 = 0; try { var pz = this.chart.panes(); if (pz.length > 1 && pz[0].getHeight) p0 = pz[0].getHeight(); } catch (e) { }
+    if (p0) { el.style.bottom = ''; el.style.top = Math.max(0, p0 - el.offsetHeight - 2) + 'px'; } else el.style.top = '';
   };
   /* «Plus button»: a + on the price scale at the crosshair: an alert, a line or a position at that price */
   Cell.prototype.plusMove = function (p) {
@@ -3558,7 +3561,7 @@
   };
   Cell.prototype.paneUpd = function () {
     var L = st.look, self = this, box = this._pbx, ps = this.chart.panes();
-    this.plgPos();
+    this.plgPos(); this.scw();
     if (L.paneb === 'hidden' || ps.length < 2) { if (box) { box.innerHTML = ''; box._h = ''; } return; }
     if (!box) { box = this._pbx = h('<div class="pm-pbx"></div>'); this.el.appendChild(box); }
     box.className = 'pm-pbx pm-v-' + L.paneb;
