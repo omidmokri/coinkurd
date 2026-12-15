@@ -55,7 +55,8 @@
   function worldRows() {
     var M = window.WL && WL.M, now = new Date(), R = []; if (!M) return R;
     var p = fact('pop'); if (p) R.push({ k: 'pop', big: 1, v: M.stock(p.base, p.epoch, p.per_year, now), u: 'people', dg: 0 });
-    ['births', 'deaths', 'growth'].forEach(function (k) { var f = fact(k); if (f) { var a = M.flow(f.per_year, now); R.push({ k: k, v: a[1], y: a[0], u: f.unit, dg: 0, today: 1 }); } });
+    /* population is one tile: today's births, deaths and net growth sit under it as one line, never as tiles of their own (Omid, Dec 15) */
+    if (R[0]) R[0].sub = ['births', 'deaths', 'growth'].map(function (k) { var f = fact(k); return f ? [k, M.flow(f.per_year, now)[1]] : null; }).filter(Boolean);
     var db = X.world && X.world.usdebt, dv = db && M.debt(db, now); if (dv) R.push({ k: 'usdebt', v: dv, u: 'usd', dg: 0 });
     ['military', 'gdp', 'oil', 'gold', 'co2', 'online'].forEach(function (k) { var f = fact(k); if (f) { var a = M.flow(f.per_year, now); R.push({ k: k, v: a[0], y: null, u: f.unit, dg: f.unit === 't' && f.per_year < 1e5 ? 2 : 0, year: 1 }); } });
     var w = X.world && X.world.btc; if (w && w.tip && M.supplySat) R.push({ k: 'btc', v: M.supplySat(w.tip) / 1e8, u: 'btc', dg: 2 });
@@ -63,13 +64,15 @@
   }
   function worldRowHtml(r) {
     var nf = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: r.dg, minimumFractionDigits: r.dg });
-    return '<span class="wl-v' + (r.big ? ' big' : '') + '">' + (r.u === 'usd' ? '$' : '') + nf.format(r.v) + '</span><span class="wl-u">' + esc(r.u === 'usd' ? '' : WU[r.u] || '') + (r.today ? ' • امروز' : r.year ? ' • امسال' : '') + '</span>';
+    var nf0 = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 0 }), SN = { births: 'تولد', deaths: 'مرگ', growth: 'رشد خالص' };
+    return '<span class="wl-v' + (r.big ? ' big' : '') + '">' + (r.u === 'usd' ? '$' : '') + nf.format(r.v) + '</span><span class="wl-u">' + esc(r.u === 'usd' ? '' : WU[r.u] || '') + (r.today ? ' • امروز' : r.year ? ' • امسال' : '') + '</span>' +
+      (r.sub && r.sub.length ? '<span class="wl-sub">امروز: ' + r.sub.map(function (x) { return SN[x[0]] + ' <i>' + nf0.format(x[1]) + '</i>'; }).join(' • ') + '</span>' : '');
   }
   function world() {
     var R = worldRows();
     return '<div class="cd tall wl">' + K('جهان زنده • همین لحظه') + '<h2>' + kin('شمارنده‌های زندهٔ جهان') + '</h2><div class="wl-list">' +
       R.map(function (r, i) { return '<div class="wl-row gl' + (r.big ? ' big' : '') + '" data-k="' + r.k + '" style="animation-delay:' + (.5 + i * .08) + 's"><small>' + esc(WN[r.k] || r.k) + '</small><b>' + worldRowHtml(r) + '</b></div>'; }).join('') +
-      '</div><p class="note">منبع: سازمان ملل، صندوق بین‌المللی پول، سیپری، خزانه‌داری آمریکا و…؛ همان صفحهٔ entekhab.net/world</p></div>';
+      '</div><p class="note">منبع: سازمان ملل، صندوق بین‌المللی پول، سیپری و خزانه‌داری آمریکا</p></div>';
   }
   function worldLive(el) {
     return setInterval(function () { worldRows().forEach(function (r) { var b = el.querySelector('.wl-row[data-k="' + r.k + '"] b'); if (b) b.innerHTML = worldRowHtml(r); }); }, 120);
@@ -135,9 +138,10 @@
       var line = (an && an[1]) || (da && da[1]) || m[3].split('\n')[0]; if (line) secs.push([m[2].trim(), line.trim()]);
     }
     var t = Date.parse(it.at) / 1000;
-    return '<div class="cd wide">' + K('تحلیل آنچین انتخاب • ' + ago(t)) + '<h2>' + kin(esc(noEmoji(txt.split('\n')[0]).slice(0, 90))) + '</h2><div class="an">' +
+    var h0 = noEmoji(txt.split('\n')[0]).replace(/\s+/g, ' ').trim(); if (h0.length > 46 || /[0-9۰-۹$]/.test(h0)) h0 = 'بازار از دید داده‌های زنجیره';
+    return '<div class="cd wide an-c">' + K('تحلیل آنچین انتخاب • ' + ago(t)) + '<h2>' + kin(esc(h0)) + '</h2><div class="an">' +
       secs.map(function (s, j) { return '<div class="gl" style="animation-delay:' + (.8 + j * .4) + 's"><h4>' + esc(s[0]) + '</h4><p>' + esc(s[1]) + '</p></div>'; }).join('') + '</div>' +
-      '<p class="note">تاریخ این تحلیل: ' + esc(new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long' }).format(new Date(t * 1000))) + ' • متن کامل در entekhab.net/onchain</p></div>';
+      '<p class="note">تاریخ این تحلیل: ' + esc(new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long' }).format(new Date(t * 1000))) + '</p></div>';
   }
 
   /* ---------- a glance at the Bitcoin network ---------- */
@@ -227,7 +231,7 @@
   }
   function etfCard(E) {
     E = E || {};
-    return '<div class="cd wide">' + K('ETFها • پول نهادها') + '<h2>' + kin('صندوق‌های ETF بیت‌کوین و اتریوم') + '</h2><div class="two">' + etfSide(E.btc, 'بیت‌کوین') + etfSide(E.eth, 'اتریوم') + '</div><p class="note">ارقام به میلیون دلار؛ داده‌های روزانهٔ صفحهٔ entekhab.net/etf</p></div>';
+    return '<div class="cd wide">' + K('ETFها • پول نهادها') + '<h2>' + kin('صندوق‌های ETF بیت‌کوین و اتریوم') + '</h2><div class="two">' + etfSide(E.btc, 'بیت‌کوین') + etfSide(E.eth, 'اتریوم') + '</div><p class="note">ارقام به میلیون دلار؛ ورود و خروج روزانهٔ صندوق‌ها</p></div>';
   }
   function instCard(E) {
     var t = (E && E.tre) || {}, b = t.btc || {}, e = t.eth || {}, gold = ((E && E.world && E.world.top) || []).filter(function (x) { return x.s === 'GOLD'; })[0];

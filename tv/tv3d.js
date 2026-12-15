@@ -13,6 +13,7 @@
   var Q = STREAM ? 0.62 : Math.min(1.25, devicePixelRatio || 1);           /* internal resolution: 1280×720 × Q */
   function size() { R.setPixelRatio(1); R.setSize(Math.round(1280 * Q), Math.round(720 * Q), false); cv.style.width = '1280px'; cv.style.height = '720px'; }
   size();
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var SKY = 0x0d0a2a;                                                     /* deep indigo, never black (Omid, Dec 14: cheerful, lively) */
   var S = new T.Scene(); S.background = new T.Color(SKY); S.fog = new T.FogExp2(SKY, 0.014);
   var C = new T.PerspectiveCamera(48, 16 / 9, 0.1, 600);
@@ -58,7 +59,19 @@
 
   /* ---------- sets ---------- */
   var SET = null, SETNAME = '', ANIM = [];   /* per-frame updates of the current set */
-  function clear() { if (SET) { S.remove(SET); dispose(SET); } SET = new T.Group(); S.add(SET); ANIM = []; }
+  /* words in the 3D world are real page text laid over the canvas at the projected point, so they stay sharp even
+     when the GPU-less stream draws the 3D at a lower resolution (Omid, Dec 15: the money-flow labels were blurry) */
+  var LBOX = d.createElement('div'); LBOX.className = 't3l-box'; cv.parentNode.insertBefore(LBOX, cv.nextSibling);
+  var HL = [], PV = new T.Vector3();
+  function hl(html, cls, p) { var e = d.createElement('div'); e.className = 't3l ' + (cls || ''); e.innerHTML = html; LBOX.appendChild(e); var o = { e: e, p: p }; HL.push(o); return o; }
+  function placeHL() {
+    for (var i = 0; i < HL.length; i++) {
+      var h = HL[i]; PV.copy(h.p).project(C);
+      if (PV.z > 1 || Math.abs(PV.x) > 1.1 || Math.abs(PV.y) > 1.1) { h.e.style.opacity = 0; continue; }
+      h.e.style.opacity = 1; h.e.style.transform = 'translate(' + ((PV.x + 1) * 640).toFixed(1) + 'px,' + ((1 - PV.y) * 360).toFixed(1) + 'px) translate(-50%,-100%)';
+    }
+  }
+  function clear() { if (SET) { S.remove(SET); dispose(SET); } SET = new T.Group(); S.add(SET); ANIM = []; HL.forEach(function (h) { h.e.remove(); }); HL = []; }
   var BOX = new T.BoxGeometry(1, 1, 1);
   var UP = new T.Color(0x22c55e), DN_ = new T.Color(0xef4444);
 
@@ -154,10 +167,10 @@
     clear(); SETNAME = 'flow';
     var L = (o.coins || []).slice(0, 8), core = glow(0x8b5cf6, 16); core.position.set(0, 8, 0); SET.add(core);
     var core2 = glow(0x22d3ee, 9); core2.position.set(0, 8, .5); SET.add(core2);
-    var cl = label(o.core || 'بازار', { h: 3.2, fs: 64, bg: 'rgba(20,14,60,.78)' }); cl.position.set(0, 8, 2); SET.add(cl);
+    hl('<b>' + esc(o.core || 'بازار') + '</b>', 'core', new T.Vector3(0, 11.5, 0));
     var P = 60 * Math.max(1, L.length), g = new T.BufferGeometry(), pos = new Float32Array(P * 3), col = new Float32Array(P * 3), st = [];
     /* the coins stand on a flat ring, all at one height and far apart, so no label ever sits on another */
-    var nodes = L.map(function (x, k) { var a = k / L.length * Math.PI * 2 + Math.PI / 2; var p = new T.Vector3(Math.cos(a) * 30, 6, Math.sin(a) * 30); var s = glow(x.v >= 0 ? 0x34d399 : 0xf472b6, 6); s.position.copy(p); SET.add(s); var lb = label(x.s + '\n' + x.t, { h: 3.6, fs: 56, bg: x.v >= 0 ? 'rgba(6,78,59,.85)' : 'rgba(131,24,67,.85)' }); lb.position.set(p.x, p.y + 4.6, p.z); SET.add(lb); return { p: p, v: x.v, sp: Math.min(1.2, .15 + Math.log10(1 + Math.abs(x.v) / 1e6) * .25) }; });
+    var nodes = L.map(function (x, k) { var a = k / L.length * Math.PI * 2 + Math.PI / 2; var p = new T.Vector3(Math.cos(a) * 30, 6, Math.sin(a) * 30); var s = glow(x.v >= 0 ? 0x34d399 : 0xf472b6, 6); s.position.copy(p); SET.add(s); hl('<b>' + esc(x.s) + '</b><i>' + esc(x.t) + '</i>', x.v >= 0 ? 'up' : 'dn', new T.Vector3(p.x, p.y + 3.4, p.z)); return { p: p, v: x.v, sp: Math.min(1.2, .15 + Math.log10(1 + Math.abs(x.v) / 1e6) * .25) }; });
     for (var i = 0; i < P; i++) { var nd = nodes[i % nodes.length]; st.push({ n: nd, u: Math.random() }); var c2 = nd.v >= 0 ? [.2, .83, .6] : [.96, .45, .71]; col.set(c2, i * 3); }
     g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3));
     var pts = new T.Points(g, new T.PointsMaterial({ size: .8, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); SET.add(pts);
@@ -323,7 +336,7 @@
     C.lookAt(tmpL); var fv = fovA + (fovB - fovA) * u; if (Math.abs(C.fov - fv) > .01) { C.fov = fv; C.updateProjectionMatrix(); }
     dust.rotation.y = t * .01;
     for (var i = 0; i < ANIM.length; i++) ANIM[i](t, dt);
-    R.render(S, C);
+    R.render(S, C); if (HL.length) placeHL();
     frames++;
     if (now - fpsAt > 6000) {                                      /* too slow: draw fewer pixels; plenty of room: a few more */
       var f = frames * 1000 / (now - fpsAt); frames = 0; fpsAt = now;

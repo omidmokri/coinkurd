@@ -26,8 +26,7 @@
      run on their perpetual futures, which trade around the clock */
   var SYMS = [
     { s: 'BTC', n: 'بیت‌کوین', c: 'BTC' }, { s: 'XAU_PERP', n: 'طلا (انس جهانی)', q: 'GOLD' }, { s: 'ETH', n: 'اتریوم', c: 'ETH' },
-    { s: 'XRP', n: 'ریپل', c: 'XRP' }, { s: 'XAG_PERP', n: 'نقره (انس)', q: 'SILVER' }, { s: 'BNB', n: 'بی‌ان‌بی', c: 'BNB' },
-    { s: 'QQQ_PERP', n: 'نزدک ۱۰۰', q: 'NDX' }
+    { s: 'XRP', n: 'ریپل', c: 'XRP' }, { s: 'BNB', n: 'بی‌ان‌بی', c: 'BNB' }
   ];
   var INAME = {};                       /* indicator id → its Persian name, from the server's list */
   var PAGES = [
@@ -242,7 +241,8 @@
     $('tvDash').innerHTML = T.slice(0, 6).map(function (t) { return '<div><small>' + esc(t[0]) + '</small><b class="' + t[3] + '">' + esc(t[1]) + '</b><em>' + esc(t[2]) + '</em></div>'; }).join('');
   }
 
-  /* ---------- QR to the same thing on the site ---------- */
+  /* ---------- the one QR on screen: the channel, small, black on white, in the footer's corner (Omid, Dec 15) ---------- */
+  (function () { try { var q = window.qrcode(0, 'M'); q.addData('https://t.me/Coin_Kurd'); q.make(); $('tvTgQr').innerHTML = q.createSvgTag({ cellSize: 2, margin: 0, scalable: true }); } catch (e) { } })();
   function qr(url, label) {
     try { var q = window.qrcode(0, 'L'); q.addData(url); q.make(); $('tvQr').innerHTML = q.createSvgTag({ cellSize: 2, margin: 0, scalable: true }); }
     catch (e) { $('tvQr').innerHTML = ''; }
@@ -332,14 +332,18 @@
       w.scrollBy({ top: Math.round(w.innerHeight * 0.5), behavior: 'smooth' });
     }, Math.max(6000, Math.min(9000, dur * 1000 / 8)));
   }
-  function toChart() {   /* an observatory page opens on its menus: bring its own chart to the top of the screen */
+  function toChart() {   /* an observatory page: its own chart fills the screen; the menus, tabs, titles and texts never show (Omid, Dec 15) */
     var w, d; try { w = frame.contentWindow; d = w.document; } catch (e) { return false; }
-    if (!d || !/\/charts\//.test(w.location.pathname)) return false;
+    if (!d || !d.head || !/\/charts\/[^/]+\//.test(w.location.pathname)) return false;
+    var st = d.createElement('style');
+    st.textContent = '.ob-crumb,.ob-head,.ob-door,.ob-about,main>.ob-stage,.ob-top,.ob-acts,#ob-toast{display:none!important}' +
+      '#ob.ob-fs{padding:12px 18px!important}html,body{background:#070b1a!important}';
+    d.head.appendChild(st);
     var n = 0, t = setInterval(function () {
-      var el = d.querySelector('.cz-chart'); if (++n > 20) clearInterval(t); if (!el) return;
-      clearInterval(t); var y = el.getBoundingClientRect().top + d.scrollingElement.scrollTop - 110;
-      w.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-    }, 500);
+      if (++n > 40) clearInterval(t);
+      var ob = d.getElementById('ob'); if (!ob || !w.OB || !w.OB.fullscreen || ob.querySelector('.ob-wait') || !ob.querySelector('canvas,svg')) return;
+      clearInterval(t); if (!ob.classList.contains('ob-fs')) w.OB.fullscreen(ob); ob.scrollTop = 0;
+    }, 400);
     return true;
   }
   frame.addEventListener('load', function () { cleanFrame(); if (!toChart() && cur && cur.scroll) autoScroll(cur.dur); });
@@ -348,7 +352,7 @@
     clearInterval(scrollT);
     if (url !== lastUrl || url.indexOf('/market/') >= 0) { lastUrl = url; frame.src = url; }
     scr.className = 'tv-scr'; void scr.offsetWidth;
-    setTimeout(function () { scr.className = 'tv-scr on ' + (mode || 'front'); }, 60);
+    setTimeout(function () { scr.className = 'tv-scr on ' + (mode || 'front') + (cur && cur.hold ? ' hold' : ''); }, 60);
     G.busy(mode === 'front');                               /* the 3D world behind a full screen needs few frames */
   }
   function hideFrame() {
@@ -358,7 +362,15 @@
   }
   /* words arrive one by one, turning in from the depth */
   function kin(h) { return String(h).split(/(\s+)/).map(function (w, i) { return /^\s+$/.test(w) || !w ? w : '<span class="w" style="animation-delay:' + (0.25 + i * 0.035).toFixed(3) + 's">' + w + '</span>'; }).join(''); }
-  function showCard(html) { card.innerHTML = html || ''; card.classList.toggle('on', !!html); }
+  function showCard(html) { card.innerHTML = html || ''; card.classList.toggle('on', !!html); fitCard(); setTimeout(fitCard, 700); setTimeout(fitCard, 2200); }
+  function fitCard() {
+    var c = card.firstElementChild; if (!c) return;
+    var w = c.firstElementChild && c.firstElementChild.classList.contains('cd-in') ? c.firstElementChild : null;
+    if (!w) { w = d.createElement('div'); w.className = 'cd-in'; while (c.firstChild) w.appendChild(c.firstChild); c.appendChild(w); }
+    var z = 1; w.style.zoom = '';
+    function over() { return c.scrollHeight > c.clientHeight + 2 || w.scrollWidth > w.clientWidth + 2 || [].some.call(w.querySelectorAll('h2'), function (h) { return h.scrollHeight > h.clientHeight + 2 || h.scrollWidth > h.clientWidth + 2; }); }
+    while (over() && z > 0.6) { z -= 0.06; w.style.zoom = z.toFixed(2); }
+  }
   function prog(dur) {
     var i = $('tvProg'); i.style.transition = 'none'; i.style.width = '0'; void i.offsetWidth;
     i.style.transition = 'width ' + dur + 's linear'; i.style.width = '100%';
@@ -369,9 +381,9 @@
     if (sc.ctx) setTimeout(function () { c.innerHTML = sc.ctx; c.classList.add('on'); }, 500);
     /* nothing may sit on top of anything else: the QR and the corner tiles appear only where the stage leaves room */
     var c0 = card.firstElementChild, wide = c0 && /\b(wide|quote|tall)\b/.test(c0.className), sideOnly = c0 && /\bside-only\b/.test(c0.className);
-    var qb = $('tvQrBox'); if (sc.qr && !wide && sc.mode !== 'front') { qr(sc.qr, sc.qrl); qb.classList.remove('off'); } else qb.classList.add('off');
+    $('tvQrBox').classList.add('off');
     $('tvNext').textContent = (QUEUE[0] && QUEUE[0].title) || 'سرخط بازار';
-    $('tvDash').classList.toggle('off', !!(sc.ctx || sc.url || wide || (c0 && !sideOnly)));
+    $('tvDash').classList.add('off');
   }
 
   /* ---------- the scene queue ---------- */
@@ -384,6 +396,8 @@
     sting(sc.sting || sc.title, function () {
       d.getElementById('tv').classList.toggle('red', !!sc.brk);
       Promise.resolve(sc.prep ? sc.prep(sc) : null).catch(function () { }).then(function () {
+        if (cur !== sc) return;
+        if (sc.bad) { clearTimeout(timer); next(); return; }
         try { if (sc.set) sc.set(); else G.warp({}); } catch (e) { }
         if (sc.url) showFrame(sc.url, sc.mode); else hideFrame();
         var html = ''; try { html = sc.card ? sc.card(sc) : ''; } catch (e) { html = ''; }
@@ -398,6 +412,7 @@
     clearTimeout(timer); timer = setTimeout(next, sc.dur * 1000);
   }
   function next() {
+    if (NEWV) { location.reload(); return; }
     if (!QUEUE.length) chapter();
     var sc = QUEUE.shift(); if (!sc) sc = quoteScene();
     play(sc);
@@ -419,8 +434,8 @@
     if (path.indexOf('#') >= 0) u = path.replace('#', '?lang=fa#');
     if (path === '/battle/') u = '/battle/?stream=1&lang=fa';
     var battle = path === '/battle/', front = FRONT.test(path) || (extra && extra.mode === 'front'), facts = pageCtx(path);
-    return Object.assign({ title: p[1], kicker: k || 'گشتی در انتخاب', desc: front ? (p[2] + ' • ' + SITE + path.replace(/[?#].*$/, '')) : p[2], url: u, dur: battle ? 90 : front ? 48 : 52, mode: front ? 'front' : 'holoL',
-      scroll: path.indexOf('#') < 0 && !battle && !/^\/(market|station|world|bubbles|heatmap)\//.test(path), qr: 'https://' + SITE + path,
+    return Object.assign({ title: p[1], kicker: k || 'گشتی در انتخاب', desc: p[2], url: u, dur: battle ? 90 : front ? 48 : 52, mode: front ? 'front' : 'holoL',
+      scroll: path.indexOf('#') < 0 && !battle && !/^\/(market|station|world|bubbles|heatmap|charts)\//.test(path), qr: 'https://' + SITE + path,
       set: function () { warp(null, 16); },
       card: front ? null : function () { return '<div class="cd side-only">' + K(k || 'گشتی در انتخاب') + '<h2>' + kin(esc(p[1])) + '</h2><p>' + esc(p[2]) + '</p>' + (facts ? '<div class="gl facts">' + facts + '</div>' : '') + '</div>'; } }, extra || {});
   }
@@ -456,6 +471,44 @@
         if (Date.now() - t0 > ms) return res(null); setTimeout(poll, 500);
       })();
     });
+  }
+  function cellReady(c) {
+    if (!c || !c.main || !c.bars || c.bars.length < 60) return false;
+    var r = c.series && c.series.tv0; return !!(r && r.pine && !r.pend);
+  }
+  function waitReady(sc, ms) {
+    return new Promise(function (res) {
+      var t0 = Date.now();
+      (function poll() {
+        if (cur !== sc) return res(null);
+        var c = tvCell(); if (cellReady(c)) return res(c);
+        if (Date.now() - t0 > ms) return res(null); setTimeout(poll, 400);
+      })();
+    });
+  }
+  var TFSEC = { '1m': 60, '5m': 300, '15m': 900, '1h': 3600, '2h': 7200, '4h': 14400, '1d': 86400 };
+  function within(p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(function () { r(null); }, ms); })]); }
+  function usable(tf, id, dt) {   /* data from the indicator's own run, and (except Mokri's structure lines) a signal that is not ancient */
+    if (!dt || !dt.ok) return false;
+    if (!(dt.sig.length || dt.segs.length || Object.keys(dt.lines || {}).length)) return false;
+    if (/mokri$/.test(id) && !/omid/.test(id)) return true;
+    var s = dt.sig[dt.sig.length - 1]; return !!s && Date.now() / 1000 - s.t < 300 * (TFSEC[tf] || 3600);
+  }
+  function pickCombo(sc) {   /* the planned chart if it is good; otherwise the same timeframe's other indicator, then Bitcoin, then Eagle on 4h/1D */
+    var C = [], seen = {};
+    function add(sym, tf, id) { var k = sym.s + '|' + tf + '|' + id; if (sym && id && !seen[k]) { seen[k] = 1; C.push([sym, tf, id]); } }
+    add(sc.sym, sc.tf, sc.id); (TFMAP[sc.tf] || []).forEach(function (id) { add(sc.sym, sc.tf, id); });
+    (TFMAP[sc.tf] || []).forEach(function (id) { add(SYMS[0], sc.tf, id); });
+    add(sc.sym, '4h', 'kurdistan-eagle-v2'); add(SYMS[0], '4h', 'kurdistan-eagle-v2'); add(SYMS[0], '1d', 'kurdistan-eagle-v2');
+    var i = 0;
+    return (function nx() {
+      if (i >= C.length || cur !== sc) return Promise.resolve(false);
+      var c = C[i++];
+      return within(indData(c[0].s, c[1], c[2]), 7000).then(function (dt) {
+        if (!usable(c[1], c[2], dt)) return nx();
+        sc.sym = c[0]; sc.tf = c[1]; sc.id = c[2]; sc.title = c[0].n + ' • ' + TFN[c[1]] + ' • ' + iname(c[2]); return true;
+      });
+    })();
   }
   function ease(k) { return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
   function zoomTo(c, from, to, ms) {
@@ -496,10 +549,12 @@
   function barAt(B, t) { var lo = 0, hi = B.length - 1, k = -1; while (lo <= hi) { var m = (lo + hi) >> 1; if (B[m].t <= t) { k = m; lo = m + 1; } else hi = m - 1; } return k; }
   /* the chart's own story: open on the recent candles, then glide to the indicator's last signal and explain it */
   function chartStory(sc) {
-    waitCell(sc, 25000).then(function (c) {
-      if (!c || cur !== sc) return;
+    waitReady(sc, 18000).then(function (c) {
+      if (cur !== sc) return;
+      if (!c) { clearTimeout(timer); next(); return; }   /* not ready: the next scene, never an empty chart or a loading line */
       mkcss(); try { c.chart.applyOptions({ layout: { fontSize: 15 } }); } catch (e) { }
       var n = c.bars.length; try { c.chart.timeScale().setVisibleLogicalRange({ from: n - 95, to: n + 6 }); } catch (e) { }
+      setTimeout(function () { if (cur === sc) scr.classList.remove('hold'); }, 900);
       indData(sc.sym.s, sc.tf, sc.id).then(function (dt) {
         later(function () {
           var B = c.bars, N = B.length, s0 = (dt.sig || [])[dt.sig.length - 1], mokri = /mokri$/.test(sc.id) && !/omid/.test(sc.id);
@@ -528,11 +583,11 @@
   }
   function chartScene(sym, tf, extra) {
     var ids = TFMAP[tf] || [IDS[0]], id = ids[(CH + VIEW) % ids.length]; VIEW++;
-    return Object.assign({ sym: sym, tf: tf, id: id, title: sym.n + ' • ' + TFN[tf] + ' • ' + iname(id), kicker: 'بازار زنده • اندیکاتور کانال', sting: sym.n + ' • ' + TFN[tf],
-      desc: 'دقیقاً همان‌طور که کد اندیکاتور رسم می‌کند • ' + SITE + '/market', dur: 58, mode: 'front', qr: shareUrl(sym, tf, id), qrl: SITE + '/market',
+    return Object.assign({ sym: sym, tf: tf, id: id, title: sym.n + ' • ' + TFN[tf] + ' • ' + iname(id), kicker: 'بازار زنده • اندیکاتور کانال', sting: 'بازار زنده', hold: 1,
+      desc: 'دقیقاً همان‌طور که کد اندیکاتور رسم می‌کند', dur: 58, mode: 'front', qr: shareUrl(sym, tf, id), qrl: SITE + '/market',
       url: '/market/?mshell=0&lang=fa&tv=1&k=' + (VIEW % 9),
       set: function () { warp(0x8b5cf6, 10); },
-      prep: function (sc) { window.__ekTVState = chartState(sym, tf, id); return oursList(); },
+      prep: function (sc) { return oursList().then(function () { return pickCombo(sc); }).then(function (ok) { if (!ok) sc.bad = 1; else window.__ekTVState = chartState(sc.sym, sc.tf, sc.id); }); },
       after: function (sc) { chartStory(sc); } }, extra || {});
   }
 
@@ -572,7 +627,7 @@
   }
   function cardQuote(q) {
     q = q || pick(QUOTES);
-    return '<div class="cd quote"><div class="qm">«</div><h2>' + kin(esc(q)) + '</h2><small>جملهٔ امروز برای ذهن معامله‌گر • فضای من در ' + SITE + '/me</small></div>';
+    return '<div class="cd quote"><div class="qm">«</div><h2>' + kin(esc(q)) + '</h2><small>جملهٔ امروز برای ذهن معامله‌گر</small></div>';
   }
   function cardTalk(t) { return '<div class="cd">' + K('درک بازار') + '<h2>' + kin(esc(t[0])) + '</h2><p class="gl" style="padding:14px 18px;animation:rise .8s 1s both">' + esc(t[1]) + '</p><p class="note">این توضیح آموزشی است، نه توصیهٔ مالی.</p></div>'; }
   function cardScenario(sym) {
@@ -607,7 +662,7 @@
       cells.slice(0, 8).map(function (x, j) { return '<div class="gl" style="animation-delay:' + (.5 + j * .1) + 's"><small>' + esc(TFN[x.tf]) + '</small><b>' + esc(iname(x.id)) + '</b><em class="' + (x.o.side === 'buy' ? 'up' : 'dn') + '">' + sideFa(x.o.side) + (x.o.t ? ' • ' + ago(x.o.t) : '') + '</em></div>'; }).join('') +
       '</div><p class="note">آخرین سیگنال هر اندیکاتور روی تایم‌فریم خودش؛ توصیهٔ مالی نیست.</p></div>';
   }
-  function cardPromo(p) { return '<div class="cd">' + K('در انتخاب') + '<h2>' + kin(esc(p[1])) + '</h2><p>' + kin(esc(p[2])) + '</p><h3 class="ltr" style="animation:rise .8s 1.5s both">' + SITE + esc(p[0].replace(/#.*$/, '')) + '</h3></div>'; }
+  function cardPromo(p) { return '<div class="cd">' + K('در انتخاب') + '<h2>' + kin(esc(p[1])) + '</h2><p>' + kin(esc(p[2])) + '</p></div>'; }
   function cardBreaking(n) { return '<div class="cd brk">' + K('خبر فوری • ' + (CATN[n.category] || 'بازار')) + '<h2>' + kin(esc(n.tfa || n.title)) + '</h2><p class="note">' + esc(n.source || '') + ' • ' + ago(Date.parse(n.date) / 1000) + '</p></div>'; }
   function cardCal(e) {
     var m = Math.max(0, Math.round((e.t - Date.now() / 1000) / 60));
@@ -631,7 +686,7 @@
           '<div class="lst">' + (x.l.k || []).slice(0, 4).map(function (k, j) { return '<div class="gl" style="animation-delay:' + (1 + j * .5) + 's"><b class="n">' + fn(j + 1, 0) + '</b><span>' + esc(k) + '</span></div>'; }).join('') + '</div>' +
           ((x.l.mk || []).length ? '<p class="note">اشتباه رایج: ' + esc(x.l.mk[0]) + '</p>' : '') + '</div>';
       } };
-    var pg = { title: x.l.t, kicker: 'آکادمی • متن کامل درس', desc: 'درس کامل روی سایت؛ کد QR را اسکن کن', url: url + '?lang=fa', mode: 'holoL', dur: 45, scroll: true, qr: sc.qr,
+    var pg = { title: x.l.t, kicker: 'آکادمی • متن کامل درس', desc: 'متن کامل درس در آکادمی انتخاب', url: url + '?lang=fa', mode: 'holoL', dur: 45, scroll: true, qr: sc.qr,
       set: function () { G.warp({ color: 0x38bdf8, speed: 10 }); },
       card: function () { return '<div class="cd side-only">' + K('آکادمی انتخاب') + '<h2>' + kin(esc(x.f.t)) + '</h2><p>' + esc(x.f.s || '') + '</p></div>'; } };
     return [sc, pg];
@@ -640,9 +695,9 @@
     var F = lessons().filter(function (x) { return x.l.v && /^[\w-]{11}$/.test(x.l.v); }); if (!F.length) return null;
     var i = (+ls.get('tv_film') || 0) % F.length; ls.set('tv_film', String(i + 1));
     var x = F[i], url = '/academy/' + x.f.id + '/' + x.l.id + '/';
-    return { title: 'فیلم: ' + x.l.t, kicker: 'فیلم‌های آموزشی انتخاب', sting: 'فیلم آموزشی', desc: 'فیلم این درس روی سایت است؛ کد QR را اسکن کن.', dur: 30, qr: 'https://' + SITE + url,
+    return { title: 'فیلم: ' + x.l.t, kicker: 'فیلم‌های آموزشی انتخاب', sting: 'فیلم آموزشی', desc: 'فیلم این درس در آکادمی انتخاب است', dur: 30, qr: 'https://' + SITE + url,
       set: function () { G.warp({ color: 0xe11d2e, speed: 22 }); },
-      card: function () { return '<div class="cd wide">' + K('فیلم آموزشی • ' + x.f.t) + '<div class="film"><div class="th"><img src="https://i.ytimg.com/vi/' + x.l.v + '/hqdefault.jpg" alt=""></div><div><h2>' + kin(esc(x.l.t)) + '</h2><p>' + esc(x.l.g || '') + '</p><h3>فیلمش اینجاست: <span class="ltr">' + SITE + esc(url) + '</span></h3></div></div></div>'; } };
+      card: function () { return '<div class="cd wide">' + K('فیلم آموزشی • ' + x.f.t) + '<div class="film"><div class="th"><img src="https://i.ytimg.com/vi/' + x.l.v + '/hqdefault.jpg" alt=""></div><div><h2>' + kin(esc(x.l.t)) + '</h2><p>' + esc(x.l.g || '') + '</p></div></div></div>'; } };
   }
   function quoteScene() { var q = pick(QUOTES); return { title: 'جملهٔ امروز', kicker: 'فضای من', desc: SND.credit || '', dur: 18, set: function () { G.warp({ color: 0xffb347, speed: 8 }); }, card: function () { return cardQuote(q); }, qr: 'https://' + SITE + '/me/', qrl: SITE + '/me' }; }
   var TK = Math.floor(Math.random() * TALK.length);
@@ -673,7 +728,7 @@
     if (!S || !window.WL) return [];
     var a = [{ title: 'جهان در همین لحظه', kicker: 'جهان زنده', sting: 'جهان زنده', desc: 'جمعیت، تولد، مرگ، بدهی آمریکا و هزینهٔ نظامی؛ ثانیه به ثانیه', dur: 42, set: setGlobe,
       card: function () { return S.world(); }, live: function (el) { SCI.push(S.worldLive(el)); } }];
-    if (WI++ % 2) a.push(pageScene('/world/', 'جهان زنده', { dur: 40, mode: 'front' }));
+    WI++;
     return a;
   }
   function onchainScenes() {
@@ -755,6 +810,7 @@
     A.push({ title: 'جمع‌بندی ' + sym.n, kicker: 'هم‌نظری اندیکاتورها', sting: 'جمع‌بندی', desc: 'سیگنال‌های همهٔ تایم‌فریم‌ها کنار هم', dur: 30, set: function () { warp(0xfbbf24, 22); }, card: function () { return cardConsensus(sym); }, qr: 'https://' + SITE + '/indicators/', qrl: SITE + '/indicators',
       prep: function () { return Promise.all(TFS.map(function (tf) { return Promise.all((TFMAP[tf] || []).map(function (id) { return lastSig(sym.s, tf, id); })); })).catch(function () { }); } });
     A.push(story() || tour());
+    A.forEach(function (sc) { if (sc && sc.hold && sc.sym) indData(sc.sym.s, sc.tf, sc.id); });
     push(A);
   }
 
@@ -844,6 +900,15 @@
   setInterval(function () { if (Date.now() - lastChange > 10 * 60e3) location.reload(); }, 60000);
   /* the stream runs for days: reload now and then to free memory */
   if (STREAM) setTimeout(function () { location.reload(); }, 20 * 3600e3);
+  /* a new version of the channel reaches the stream by itself: checked every 10 minutes, picked up between two scenes */
+  var VER = null, NEWV = false;
+  function verCheck() {
+    fetch('/tv/index.html', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : null; }).then(function (t) {
+      if (!t) return; var v = (t.match(/\/tv\/[a-z0-9]+\.(?:js|css)\?v=[0-9]+/g) || []).join('|'); if (!v) return;
+      if (VER === null) VER = v; else if (v !== VER) NEWV = true;
+    }).catch(function () { });
+  }
+  verCheck(); setInterval(verCheck, 10 * 60e3);
   window.TVDBG = { next: next, queue: function () { return QUEUE; }, digest: digest, cur: function () { return cur; }, push: function (k) {
     var M = { chart: function () { return [chartScene(SYMS[0], '4h')] }, obs: obsScenes, net: function () { return [netScene()]; }, world: worldScenes, onchain: onchainScenes, whale: function () { return [whaleScene()]; }, flow: flowScenes, etf: etfScenes, count: function () { return [countScene()]; }, head: function () { return [{ title: 'سرخط', dur: 34, set: setGlobe, card: cardHead }]; } };
     QUEUE = (M[k] ? M[k]() : []).filter(Boolean).concat(QUEUE); next(); }, bulletin: function () { lastHour = -1; bulletin(); } };

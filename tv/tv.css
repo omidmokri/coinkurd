@@ -33,7 +33,7 @@ html.tv-stream,html.tv-stream body{cursor:none}
 /* ---- kinetic type and glass cards ---- */
 .tv-type{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s}
 .tv-type.on{opacity:1}
-.cd{position:absolute;right:70px;left:330px;top:100px;bottom:162px;display:flex;flex-direction:column;gap:14px;justify-content:center;overflow:hidden}
+.cd{position:absolute;right:70px;left:330px;top:100px;bottom:162px;display:flex;flex-direction:column;gap:14px;justify-content:safe center;overflow:hidden}
 .cd.wide{left:70px}
 .cd-k{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(90deg,#8b5cf6,#22d3ee 55%,#34d399);border-radius:999px;padding:5px 16px;animation:kin .7s cubic-bezier(.2,.9,.2,1) both;box-shadow:0 6px 26px rgba(139,92,246,.45);text-shadow:0 1px 4px rgba(0,0,0,.35)}
 .cd h2{font-size:42px;font-weight:900;line-height:1.3;text-shadow:0 4px 24px rgba(13,10,42,.85);max-height:2.65em;overflow:hidden;flex:none}
@@ -115,7 +115,7 @@ html.tv-stream,html.tv-stream body{cursor:none}
 .tv-dash small{font-size:12px;color:var(--mute);display:block}
 .tv-dash b{font-size:16px;font-weight:900;display:block}
 .tv-dash em{font-style:normal;font-size:12px;color:var(--mute)}
-.tv-qr{position:absolute;right:22px;bottom:158px;z-index:4;display:flex;gap:9px;align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:7px 9px;transition:transform .8s cubic-bezier(.2,.9,.2,1),opacity .6s}
+.tv-qr{display:none!important;position:absolute;right:22px;bottom:158px;z-index:4;display:flex;gap:9px;align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:7px 9px;transition:transform .8s cubic-bezier(.2,.9,.2,1),opacity .6s}
 .tv-qr.off{transform:translateX(320px);opacity:0}
 .tv-qr #tvQr{width:66px;height:66px;background:#fff;border-radius:7px;padding:3px;flex:none}
 .tv-qr #tvQr svg{width:100%;height:100%;display:block}
@@ -255,3 +255,26 @@ html.tv-stream,html.tv-stream body{cursor:none}
 .tv-snd{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 18px;font:900 15px Vazirmatn,sans-serif;color:#fff;cursor:pointer;background:linear-gradient(90deg,#8b5cf6,#22d3ee);box-shadow:0 10px 30px rgba(139,92,246,.5)}
 .tv-snd i{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.5}.tv-snd.on i{opacity:1;animation:blink 1.2s infinite}
 .tv-snd .b{display:none}.tv-snd.on .a{display:none}.tv-snd.on .b{display:inline}
+/* sharp page text over the 3D world (tv3d.js) */
+.t3l-box{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.t3l{position:absolute;left:0;top:0;transition:opacity .4s;direction:rtl;text-align:center;white-space:nowrap;padding:7px 14px;border-radius:12px;color:#fff;font-family:Vazirmatn,Tahoma,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.18)}
+.t3l b{display:block;font-size:20px;font-weight:900;line-height:1.25;direction:ltr}
+.t3l i{display:block;font-style:normal;font-size:16px;font-weight:800;line-height:1.35;font-variant-numeric:tabular-nums}
+.t3l.up{background:linear-gradient(135deg,rgba(5,150,105,.92),rgba(13,148,136,.9))}
+.t3l.dn{background:linear-gradient(135deg,rgba(219,39,119,.92),rgba(190,24,93,.9))}
+.t3l.core{background:linear-gradient(135deg,rgba(124,58,237,.94),rgba(14,165,233,.9));padding:9px 18px}
+.t3l.core b{font-size:22px;direction:rtl}
+
+/* one small QR for the channel, always in the same corner of the footer (Omid, Dec 15) */
+.tv-tgq{position:absolute;left:0;bottom:0;height:84px;width:196px;z-index:7;display:flex;align-items:center;gap:10px;padding:0 12px;background:linear-gradient(180deg,rgba(20,14,56,.96),rgba(13,10,42,1));border-top:2px solid transparent;border-image:var(--halo) 1;direction:ltr}
+.tv-tgq #tvTgQr{width:70px;height:70px;background:#fff;border-radius:6px;padding:4px;flex:none}
+.tv-tgq #tvTgQr svg{width:100%;height:100%;display:block}
+.tv-tgq b{font-size:13.5px;font-weight:800;color:#fff;line-height:1.3}
+.tv-bot .tv-px,.tv-bot .tv-crawl{margin-left:196px}
+.tv-dash{display:none!important}
+.tv-scr.hold{opacity:0!important}
+.cd-in{display:flex;flex-direction:column;gap:inherit;align-items:inherit;justify-content:flex-start;text-align:inherit;width:100%;min-height:0;flex:none}
+.cd h2{overflow-wrap:break-word}
+.wl-sub{display:block;font-size:15px;font-weight:700;color:#c4b5fd;margin-top:6px;line-height:1.5}
+.wl-sub i{font-style:normal;color:#fff;font-weight:900}
+.wl-sub{flex-basis:100%}
