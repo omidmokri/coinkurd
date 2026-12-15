@@ -404,8 +404,9 @@ html.tv-dual,html.tv-dual body{background:#05040f}
 .pn-body>.pn-cd.tv-type{position:absolute;inset:0;opacity:0;transition:opacity .5s;background:radial-gradient(120% 70% at 50% 0%,rgba(139,92,246,.22),transparent 70%),#0b0824}
 .pn-body.c>.pn-cd.tv-type{opacity:1}
 .pn-cd .cd,.pn-cd .cd.wide,.pn-cd .cd.tall{position:absolute;inset:14px;left:14px;right:14px;top:14px;bottom:14px;width:auto;justify-content:flex-start;gap:12px;padding-top:6px}
-.pn-cd *{animation:none!important;transition:none!important}
-.pn-cd .w{opacity:1!important;transform:none!important}
+.pn-cd:not(.mv) *{animation:none!important;transition:none!important}
+.pn-cd.mv *{transition:none!important}
+.pn-cd:not(.mv) .w{opacity:1!important;transform:none!important}
 .pn-cd .cd h2{font-size:30px;max-height:none}
 .pn-cd .cd p{font-size:18px;line-height:1.75}
 .pn-cd .big,.pn-cd .net-st,.pn-cd .wh-tot,.pn-cd .cons{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -458,3 +459,12 @@ html.tv-dual,html.tv-dual body{background:#05040f}
 .pn.safe .pn-px,.pn.safe.nonw .pn-px{top:624px;left:var(--sx);right:var(--sx);height:60px}
 .pn.safe .pn-pg{top:74px;bottom:auto;left:var(--sx);right:var(--sx);height:3px;border-radius:3px}
 .pn.safe .pn-id b{font-size:30px}
+/* ---- motion (Omid, Dec 15): each new card enters with the big screen's own choreography (words, tiles and rows in turn), and
+   the headline and the opening title enter the same way. Once per scene, transform and opacity only, so the server draws extra
+   for about two seconds a scene; live numbers then change in place without playing it again. ---- */
+@keyframes pnin{from{opacity:0;transform:translate3d(0,22px,0)}}
+.pn-hd.mv>.pn-k{animation:kin .7s cubic-bezier(.2,.9,.2,1) both}
+.pn-hd.mv>.pn-t{animation:pnin .8s .12s cubic-bezier(.2,.9,.2,1) both}
+.pn-body.i>.pn-id>small{animation:kin .7s .1s cubic-bezier(.2,.9,.2,1) both}
+.pn-body.i>.pn-id>b{animation:pnin .9s .2s cubic-bezier(.2,.9,.2,1) both}
+.pn-body.i>.pn-id>p{animation:pnin .9s .45s cubic-bezier(.2,.9,.2,1) both}

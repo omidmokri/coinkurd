@@ -504,6 +504,7 @@
   function pnHead(sc) {
     var k = sc && sc.kicker && !twice(sc.kicker, sc.title) && pnNorm(sc.kicker) !== pnNorm('تلویزیون انتخاب') ? sc.kicker : '';
     $('pnK').textContent = k; $('pnK').style.display = k ? '' : 'none'; $('pnT').textContent = (sc && (sc.title || sc.sting)) || '';
+    var e = $('pnHd'), t = $('pnT').textContent + '|' + k; if (e.dataset.t !== t) { e.dataset.t = t; e.classList.remove('mv'); void e.offsetWidth; e.classList.add('mv'); }
   }
   function pnIdent(sc) {
     if (!PN) return; clearInterval(pnCopy); clearInterval(pnScr);
@@ -518,17 +519,23 @@
     if (!src) { box.innerHTML = ''; pnSig = ''; pnShape = ''; return false; }
     var h = src.outerHTML;
     if (h !== pnSig) {
-      pnSig = h; box.innerHTML = h.replace(/\sid="[^"]*"/g, '');
-      /* live numbers change the words, not the layout: the size found for the card is kept until its layout changes */
+      /* live numbers change the words, not the layout: a new layout is drawn, sized and then played in (the big screen's own
+         entrance); the same layout only gets its words changed in place, so nothing jumps or plays twice */
       var shape = h.replace(/>[^<]*</g, '><');
-      if (shape !== pnShape) { pnShape = shape; pnFitCard(); clearTimeout(pnRefit); pnRefit = setTimeout(pnFitCard, 2600); }
-      else { var w = box.querySelector('.cd-in') || box.firstElementChild; if (w && pnZ !== 1) w.style.zoom = pnZ.toFixed(2); pnWrap(w); }
+      if (shape !== pnShape) {
+        box.classList.remove('mv'); pnSig = h; box.innerHTML = h.replace(/\sid="[^"]*"/g, ''); pnShape = shape;
+        pnFitCard(); void box.offsetWidth; box.classList.add('mv'); clearTimeout(pnRefit); pnRefit = setTimeout(pnFitCard, 2600);
+      } else { pnSig = h; pnText(src, box); }
     }
     var A = src.querySelectorAll('canvas'), B = box.querySelectorAll('canvas');
     for (var i = 0; i < A.length && i < B.length; i++) try { if (B[i].width !== A[i].width) B[i].width = A[i].width; if (B[i].height !== A[i].height) B[i].height = A[i].height; B[i].getContext('2d').drawImage(A[i], 0, 0); } catch (e) { }
     return true;
   }
   var pnShape = '', pnZ = 1, pnRefit = 0;
+  function pnText(a, b) {   /* same layout: copy only the words across, node by node */
+    var x = d.createTreeWalker(a, 4), y = d.createTreeWalker(b, 4), p, q;
+    while ((p = x.nextNode()) && (q = y.nextNode())) if (q.nodeValue !== p.nodeValue) q.nodeValue = p.nodeValue;
+  }
   /* a row laid out for the wide screen (blocks, chips) wraps onto more lines here instead of shrinking the whole card */
   function pnWrap(w) {
     if (!w) return;
