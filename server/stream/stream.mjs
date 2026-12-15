@@ -12,10 +12,19 @@ const W = +E.WIDTH || 1920, H = +E.HEIGHT || 1080, FPS = +E.FPS || 30;
 // processor, same picture, a little softer. The page is laid out exactly as at full size (device scale factor = RENDER_SCALE).
 const RS = Math.min(1, Math.max(.4, +E.RENDER_SCALE || 1)), RW = 2 * Math.round(W * RS / 2), RH = 2 * Math.round(H * RS / 2);
 const VB = +E.VBITRATE || 8000, PRESET = E.PRESET || 'veryfast', GL = E.GL || 'swiftshader';
-const URL0 = E.PAGE_URL || 'https://entekhab.net/battle/?stream=1';
+const URL1 = E.PAGE_URL || 'https://entekhab.net/battle/?stream=1';
+const URL0 = PANEL && !/[?&]dual=1/.test(URL1) ? URL1 + (URL1.includes('?') ? '&' : '?') + 'dual=1' : URL1;
 const INGEST = E.INGEST || 'rtmps://a.rtmps.youtube.com:443/live2';
 const BENCH_S = +E.BENCH_SECONDS || 20;
 const RELAY = E.RELAY_PORT === '0' ? 0 : (+E.RELAY_PORT || 5010);   // local copy for Instagram; 0 turns it off
+// PANEL=1: the page (with &dual=1) also draws the upright 9:16 phone panel to the right of the 16:9 picture. The window
+// grows to hold both; YouTube's picture is still cut from the top left exactly as before, and the panel's place on the
+// virtual screen is written to /tmp/panel.geo for 'entekhab-stream instagram' (Omid, Dec 15). Off: nothing changes.
+const PANEL = E.PANEL === '1';
+const PWC = PANEL ? Math.round(H * 15 / 16) : 0, PHC = PANEL ? Math.round(H * 5 / 3) : 0;   // panel, CSS px (675×1200 for 720p)
+const WW = W + PWC, WH = Math.max(H, PHC);                                                // the whole window, CSS px
+const SW = 2 * Math.round(WW * RS / 2), SH = 2 * Math.round(WH * RS / 2);                 // the virtual screen, real px
+const PGEO = PANEL ? { w: 2 * Math.floor(PWC * RS / 2), h: 2 * Math.floor(PHC * RS / 2), x: Math.ceil(W * RS), y: 0 } : null;
 const DISP = ':99';
 let KEY = '';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -36,7 +45,7 @@ function run(cmd, args, name, env) {
 async function waitFor(path, ms) { const t = Date.now(); while (!existsSync(path)) { if (Date.now() - t > ms) return false; await sleep(200); } return true; }
 
 /* 1. virtual screen and sound card */
-const xvfb = run('Xvfb', [DISP, '-screen', '0', `${RW}x${RH}x24`, '-nolisten', 'tcp', '-nocursor'], 'xvfb');
+const xvfb = run('Xvfb', [DISP, '-screen', '0', `${SW}x${SH}x24`, '-nolisten', 'tcp', '-nocursor'], 'xvfb');
 xvfb.on('exit', c => fatal('virtual screen stopped (' + c + ')'));
 if (!(await waitFor('/tmp/.X11-unix/X99', 15000))) fatal('virtual screen did not start');
 mkdirSync('/tmp/xdg', { recursive: true, mode: 0o700 });
@@ -58,7 +67,7 @@ const ctx = await chromium.launchPersistentContext(PROFILE, {
   headless: false, viewport: null, locale: 'fa-IR', timezoneId: 'UTC',
   env: { ...process.env, DISPLAY: DISP },
   ignoreDefaultArgs: ['--enable-automation', '--mute-audio', '--hide-scrollbars'],
-  args: ['--kiosk', '--start-fullscreen', `--window-size=${W},${H}`, '--window-position=0,0', '--autoplay-policy=no-user-gesture-required', '--lang=fa',
+  args: ['--kiosk', '--start-fullscreen', `--window-size=${WW},${WH}`, '--window-position=0,0', '--autoplay-policy=no-user-gesture-required', '--lang=fa',
     '--no-first-run', '--noerrdialogs', '--disable-infobars', '--disable-session-crashed-bubble', '--hide-crash-restore-bubble',
     '--disable-translate', '--ignore-gpu-blocklist', `--force-device-scale-factor=${RS}`, ...GLARGS],
 }).catch(e => fatal('browser did not start: ' + e.message));
@@ -72,7 +81,8 @@ page.on('crash', () => { log('#warn page crashed, reloading'); page.reload({ tim
 page.on('pageerror', e => log('[page]', String(e.message || e).slice(0, 200)));
 await page.goto(URL0, { waitUntil: 'domcontentloaded', timeout: 90000 }).catch(e => fatal('page did not open: ' + e.message));
 const gpu = await page.evaluate(() => { try { const c = document.createElement('canvas').getContext('webgl'), x = c.getExtension('WEBGL_debug_renderer_info'); return c.getParameter(x.UNMASKED_RENDERER_WEBGL); } catch (e) { return 'none'; } }).catch(() => 'none');
-log(`#start ${W}x${H}${RS < 1 ? ` (drawn at ${RW}x${RH})` : ''}@${FPS} ${VB}k ${PRESET} gl=${GL} (${String(gpu).slice(0, 80)}) sound=${AUDIO ? 'on' : 'off'} mode=${MODE}`);
+if (PGEO) writeFileSync('/tmp/panel.geo', `${PGEO.w}x${PGEO.h}+${PGEO.x}+${PGEO.y}\n`);
+log(`#start ${W}x${H}${RS < 1 ? ` (drawn at ${RW}x${RH})` : ''}${PGEO ? ` + phone panel ${PGEO.w}x${PGEO.h}` : ''}@${FPS} ${VB}k ${PRESET} gl=${GL} (${String(gpu).slice(0, 80)}) sound=${AUDIO ? 'on' : 'off'} mode=${MODE}`);
 await sleep(25000);   // the scene loads, connects to the exchanges and settles
 
 const pageFps = async (s = 8) => page.evaluate(ms => new Promise(res => { let n = 0; const t0 = performance.now(); const f = () => { n++; if (performance.now() - t0 < ms) requestAnimationFrame(f); else res(+(n * 1000 / (performance.now() - t0)).toFixed(1)); }; requestAnimationFrame(f); }), s * 1000).catch(() => 0);
@@ -110,13 +120,19 @@ if (MODE === 'bench') {
     f.stderr.on('data', d => o += d); f.on('exit', () => { log('#sound', (o.match(/(mean|max)_volume: [-\d.]+ dB/g) || ['none']).join(' · ')); r(); }); });
   const idle = await pageFps(8);
   const ff = startFf('null'); prog = {};
-  await sleep(5000); const t0 = Date.now(), f0 = +prog.frame || 0;
+  // with the panel: a second encode of the panel alone, the same settings as 'entekhab-stream instagram' uses
+  const pf = PGEO ? run('nice', ['-n', '10', 'ffmpeg', '-hide_banner', '-loglevel', 'error', '-nostats', '-f', 'x11grab', '-draw_mouse', '0', '-framerate', String(FPS),
+    '-video_size', `${PGEO.w}x${PGEO.h}`, '-i', `${DISP}.0+${PGEO.x},${PGEO.y}`, '-vf', 'scale=720:1280:flags=bicubic', '-c:v', 'libx264', '-preset', 'ultrafast',
+    '-tune', 'zerolatency', '-threads', '2', '-pix_fmt', 'yuv420p', '-b:v', '2500k', '-f', 'null', '-'], 'panel', { DISPLAY: DISP }) : null;
+  const cpu = () => { const a = readFileSync('/proc/stat', 'utf8').split('\n')[0].trim().split(/\s+/).slice(1).map(Number); return [a.reduce((x, y) => x + y, 0), a[3] + (a[4] || 0)]; };
+  await sleep(5000); const t0 = Date.now(), f0 = +prog.frame || 0, c0 = cpu();
   const busy = await pageFps(BENCH_S - 6);
   await sleep(1000);
-  const enc = ((+prog.frame || 0) - f0) / ((Date.now() - t0) / 1000);
-  ff.kill('SIGINT');
+  const enc = ((+prog.frame || 0) - f0) / ((Date.now() - t0) / 1000), c1 = cpu();
+  const cpuBusy = +(100 * (1 - (c1[1] - c0[1]) / Math.max(1, c1[0] - c0[0]))).toFixed(1);
+  ff.kill('SIGINT'); if (pf) pf.kill('SIGINT');
   const p = await price();
-  console.log('#bench ' + JSON.stringify({ w: W, h: H, rs: RS, fps: FPS, gl: GL, gpu: String(gpu).slice(0, 60), pageFpsIdle: idle, pageFpsEncoding: busy, encodeFps: +enc.toFixed(1), speed: prog.speed || '', sound: AUDIO, price: p }));
+  console.log('#bench ' + JSON.stringify({ w: W, h: H, rs: RS, fps: FPS, gl: GL, gpu: String(gpu).slice(0, 60), pageFpsIdle: idle, pageFpsEncoding: busy, encodeFps: +enc.toFixed(1), speed: prog.speed || '', cpuBusyPct: cpuBusy, panel: PGEO ? `${PGEO.w}x${PGEO.h}` : 'off', sound: AUDIO, price: p }));
   CLOSING = true; await browser.close().catch(() => {}); process.exit(0);
 }
 
