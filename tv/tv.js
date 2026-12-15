@@ -485,7 +485,7 @@
   /* the site's own pages: data pages fill the screen flat (front), the rest float beside a short card */
   var FRONT = /^\/(heatmap|bubbles|money-flow|etf|whales|world|onchain|charts|liquidity|derivatives|calendar|market|battle)\b/;
   function pageScene(path, k, extra) {
-    var p = PG[path] || [path, path, '', 'more'];
+    var p = PG[path] || [path, k || 'گشتی در انتخاب', '', 'more'];
     var u = path + (path.indexOf('#') >= 0 ? '' : (path.indexOf('?') >= 0 ? '&' : '?') + 'lang=fa');
     if (path.indexOf('#') >= 0) u = path.replace('#', '?lang=fa#');
     if (path === '/battle/') u = '/battle/?stream=1&lang=fa';
@@ -809,7 +809,7 @@
     if (!S) return [];
     var i = OBSI++ % S.OBS.length, o = S.OBS[i]; ls.set('tv_obs', String(OBSI));
     return [{ title: o.t, kicker: 'رصدخانهٔ انتخاب', sting: 'رصدخانه', desc: 'داده‌های زنجیرهٔ بیت‌کوین، به زبان ساده', dur: 28, set: setGlobe,
-      card: function () { return S.obsCard(i, D.etf, D); } }, pageScene(o.p, 'رصدخانهٔ انتخاب', { dur: 42 })];
+      card: function () { return S.obsCard(i, D.etf, D); } }, pageScene(o.p, 'رصدخانهٔ انتخاب', { dur: 42, title: o.t + ': نمودار زنده', desc: 'نمودار خود رصدخانه، تمام‌صفحه' })];
   }
   function netScene() {
     if (!S) return null;
