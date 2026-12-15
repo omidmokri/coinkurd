@@ -139,7 +139,7 @@
     var mx = 0, my = 0; for (i = 0; i < n; i++) { mx += xs[i]; my += ys[i]; } mx /= n; my /= n;
     var sxy = 0, sxx = 0; for (i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) * (xs[i] - mx); }
     var m = sxx ? sxy / sxx : 0, c = my - m * mx, sd = 0; for (i = 0; i < n; i++) { var e = ys[i] - (m * xs[i] + c); sd += e * e; } sd = Math.sqrt(sd / n);
-    var dv = s.dv || 2, ts = D.o.chart.timeScale(), x0 = P.lx(ts, xs[0]), x1 = P.lx(ts, xs[n - 1]), se = D.o.series;
+    var dv = s.dv || 2, ts = D.o.chart.timeScale(), x0 = P_.lx(ts, xs[0]), x1 = P_.lx(ts, xs[n - 1]), se = D.o.series;
     function ln(off) { var A = { x: x0, y: se.priceToCoordinate(m * xs[0] + c + off) }, B = { x: x1, y: se.priceToCoordinate(m * xs[n - 1] + c + off) }; return [A, B]; }
     var U = ln(dv * sd), M = ln(0), Lo = ln(-dv * sd);
     if (!ok(U[0]) || !ok(Lo[1]) || x0 == null || x1 == null) return;
