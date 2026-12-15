@@ -706,7 +706,12 @@
           return { draw: function (target) { target.useMediaCoordinateSpace(function (s) { try { self.paint(s.context, s.mediaSize.width, s.mediaSize.height); } catch (e) { if (window.console) console.error(e); } }); } };
         } }];
       },
-      priceAxisViews: function () { return self.axisViews(); }
+      priceAxisViews: function () { return self.axisViews(); },
+      /* as TradingView, a selected drawing marks its span on both scales: a label at its first and last time on the
+         time scale, and a band between its outermost prices and times (owner 2026-12-15 23:07) */
+      timeAxisViews: function () { return self.timeViews(); },
+      priceAxisPaneViews: function () { return [self.bandView('p')]; },
+      timeAxisPaneViews: function () { return [self.bandView('t')]; }
     };
     this._ev = {};
     ['pointerdown', 'mousedown', 'touchstart'].forEach(function (n) { self._ev[n] = function (e) { self.down(e, n); }; o.el.addEventListener(n, self._ev[n], { capture: true, passive: false }); });
@@ -804,9 +809,18 @@
     return { x: x, y: y };
   };
 
+  /* the channel's price offset: how far its second line sits from line #1-#2, measured at the third anchor's time */
+  function chanOff(pts) { var A = pts[0], B = pts[1], C = pts[2]; if (!C) return 0; var tB = B.t - A.t, at = tB ? A.p + (B.p - A.p) * (C.t - A.t) / tB : A.p; return C.p - at; }
+  /* its levels as TradingView's Style tab: -0.25 … 1.25, 0 and 1 the channel itself, 0.5 the dashed middle */
+  var CHLV = [[-0.25, 0], [0, 1], [0.25, 0], [0.5, 1], [0.75, 0], [1, 1], [1.25, 0]];
+  function chanLv(s) {
+    var L = Array.isArray(s.cl) && s.cl.length === CHLV.length ? s.cl : null;
+    return CHLV.map(function (z, i) { var o = L ? L[i] || {} : {}; return { v: o.v != null && isFinite(o.v) ? +o.v : z[0], on: o.on != null ? !!o.on : !!z[1], c: o.c || null, w: o.w || null, d: o.d != null ? o.d : (z[0] === 0.5 ? 1 : null) }; });
+  }
+  P.CHLV = CHLV; P.chanLv = chanLv;
   /* ---------------------------------------------------------------- derived geometry of a drawing (data space → pixels) */
   Drawer.prototype.geo = function (d, W, H) {
-    var self = this, px = d.pts.map(function (p) { return self.toPx(p); }), g = { px: px, lines: [], polys: [], texts: [] };
+    var self = this, px = d.pts.map(function (p) { return self.toPx(p); }), g = { px: px, lines: [], polys: [], texts: [], hitl: [] };
     if (px.some(function (p) { return !p || p.x == null; })) return null;
     var k = d.k, s = d.s || DEF, a = px[0], b = px[1], c = px[2];
     if (GEO[k]) { g.ops = []; GEO[k](this, d, g, px, W, H, s); return g; }
@@ -822,12 +836,27 @@
     else if (k === 'hray') { if (a.y != null) g.lines.push([a.x, a.y, W, a.y]); }
     else if (k === 'vline') g.lines.push([a.x, 0, a.x, H]);
     else if (k === 'channel' && c) {
-      var tB = d.pts[1].t - d.pts[0].t, at = tB ? d.pts[0].p + (d.pts[1].p - d.pts[0].p) * (d.pts[2].t - d.pts[0].t) / tB : d.pts[0].p, off = d.pts[2].p - at;
-      var A2 = this.toPx({ t: d.pts[0].t, p: d.pts[0].p + off }), B2 = this.toPx({ t: d.pts[1].t, p: d.pts[1].p + off }),
-        Am = this.toPx({ t: d.pts[0].t, p: d.pts[0].p + off / 2 }), Bm = this.toPx({ t: d.pts[1].t, p: d.pts[1].p + off / 2 });
-      var md = s.r ? 1 : 0;
-      seg(a, b, md); seg(A2, B2, md); g.mid = []; if (Am.y != null && Bm.y != null) { var E = md ? toEdge(Am.x, Am.y, Bm.x, Bm.y, W, H) : [Bm.x, Bm.y]; g.mid.push([Am.x, Am.y, E[0], E[1]]); }
-      if (g.lines.length === 2) g.polys.push([[g.lines[0][0], g.lines[0][1]], [g.lines[0][2], g.lines[0][3]], [g.lines[1][2], g.lines[1][3]], [g.lines[1][0], g.lines[1][1]]]);
+      /* TradingView's parallel channel: line #1-#2, the same line moved by the price offset, and the 0.5 line between,
+         dashed. Six handles when selected: the four corners and the middle of each line (owner 2026-12-15 23:07) */
+      var off = chanOff(d.pts), A2 = this.toPx({ t: d.pts[0].t, p: d.pts[0].p + off }), B2 = this.toPx({ t: d.pts[1].t, p: d.pts[1].p + off });
+      var md = s.l && s.r ? 2 : s.r ? 1 : s.l ? 3 : 0, CL = chanLv(s);
+      function cseg(v) {
+        var P0 = self.toPx({ t: d.pts[0].t, p: d.pts[0].p + off * v }), P1 = self.toPx({ t: d.pts[1].t, p: d.pts[1].p + off * v });
+        if (!P0 || !P1 || P0.y == null || P1.y == null) return null;
+        /* extended ends are taken to the same x on every line, so the background between them stays a true band */
+        var dx = P1.x - P0.x, sl = dx ? (P1.y - P0.y) / dx : 0, dir = dx >= 0 ? 1 : -1, xs = P0.x, xe = P1.x;
+        if (dx && (md === 2 || md === 3)) xs = dir > 0 ? -W : 2 * W;
+        if (dx && (md === 1 || md === 2)) xe = dir > 0 ? 2 * W : -W;
+        return [xs, P0.y + sl * (xs - P0.x), xe, P0.y + sl * (xe - P0.x)];
+      }
+      g.mid = []; g.clv = [];
+      CL.forEach(function (L) { if (!L.on) return; var l = cseg(L.v); if (l) { g.clv.push({ l: l, v: L.v, c: L.c, w: L.w, d: L.d }); g.hitl.push(l); } });
+      var l0 = cseg(0), l1 = cseg(1);
+      if (l0 && l1 && s.f !== false) g.polys.push([[l0[0], l0[1]], [l0[2], l0[3]], [l1[2], l1[3]], [l1[0], l1[1]]]);
+      if (l0) g.hitl.push(l0); if (l1) g.hitl.push(l1);
+      if (A2 && B2 && A2.y != null && B2.y != null && a.y != null && b.y != null)
+        g.hx = [{ x: A2.x, y: A2.y, part: 'a2' }, { x: B2.x, y: B2.y, part: 'b2' }, { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, part: 'm1' }, { x: (A2.x + B2.x) / 2, y: (A2.y + B2.y) / 2, part: 'm2' }];
+      g.nopx = { 2: 1 }; g.nofillhit = 1;   /* TradingView: a click inside the channel's background does not take it */
     }
     else if (k === 'rect' || k === 'measure' || k === 'circle') { g.box = [Math.min(a.x, b.x), Math.min(a.y, b.y), Math.abs(b.x - a.x), Math.abs(b.y - a.y)]; }
     else if (k === 'fib' || k === 'fibext') {
@@ -889,8 +918,10 @@
     var s = d.s || DEF, col = s.c || DEF.c, lw = (s.w || 1) + (hovered ? 0.6 : 0), fmt = this.o.fmt, T = this.o.T, k = d.k;
     ctx.lineWidth = lw; ctx.strokeStyle = col; dash(ctx, s.d);
     if (g.ops) runOps(ctx, g, col, lw, s.d, s);
-    g.polys.forEach(function (pl) { ctx.fillStyle = rgba(col, 0.07); ctx.beginPath(); pl.forEach(function (p, i) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.fill(); });
+    var fa = s.fo != null ? +s.fo : k === 'channel' ? 0.2 : 0.07, fcol = /^#[0-9a-f]{6}$/i.test(s.fc || '') ? s.fc : col;
+    g.polys.forEach(function (pl) { ctx.fillStyle = rgba(fcol, fa); ctx.beginPath(); pl.forEach(function (p, i) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.fill(); });
     g.lines.forEach(function (l) { ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); ctx.stroke(); });
+    if (g.clv) g.clv.forEach(function (L) { var l = L.l; ctx.save(); ctx.strokeStyle = L.c || col; ctx.lineWidth = L.w || lw; dash(ctx, L.d != null ? L.d : s.d); ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); ctx.stroke(); ctx.restore(); });
     if (g.half) { ctx.save(); ctx.globalAlpha = 0.75; g.half.forEach(function (l) { ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); ctx.stroke(); }); ctx.restore(); }
     if (g.mid) { ctx.save(); ctx.setLineDash([4, 4]); ctx.globalAlpha = 0.7; g.mid.forEach(function (l) { ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); ctx.stroke(); }); ctx.restore(); }
     if (k === 'arrow' && g.lines.length) {
@@ -1019,16 +1050,47 @@
         if (hm !== 'normal') { ctx.globalAlpha = 1; ctx.fillStyle = hm === 'contrast' ? '#0b0b0c' : c; ctx.beginPath(); ctx.arc(x, y, 1.4, 0, Math.PI * 2); ctx.fill(); }
         ctx.globalAlpha = 1;
       }
-      g.px.forEach(function (p, pi) { if (pi && g.pos) return; if (p.y == null && k !== 'vline') return; knob(p.x, p.y == null ? H / 2 : p.y, col, pi); });
+      g.px.forEach(function (p, pi) { if (pi && g.pos) return; if (g.nopx && g.nopx[pi]) return; if (p.y == null && k !== 'vline') return; knob(p.x, p.y == null ? H / 2 : p.y, col, pi); });
+      if (g.hx) g.hx.forEach(function (p) { knob(p.x, p.y, col, p.part); });
       if (g.pos) { var Q = g.pos, xr = Q.xr != null ? Q.xr : Math.max(Q.x0, Q.x1); [[xr, Q.yt], [xr, Q.ys], [xr, Q.ye]].forEach(function (p) { knob(p[0], p[1], '#e5e7eb', -9); }); }
     }
     d._g = g;
+  };
+  Drawer.prototype.selSpan = function () {
+    if (this.o.pn || !this.sel || this.drag && !this.drag.moved && false) return null;
+    var d = this.find(this.sel); if (!d || d.hd || !d.pts || !d.pts.length || d.k === 'brush' || d.k === 'hline' || d.k === 'hray' || d.k === 'atext') return null;
+    var self = this, xs = [], ys = [], pr = [];
+    var pts = d.pts; if (d.k === 'channel' && pts.length === 3) { var o = chanOff(pts); pts = [pts[0], pts[1], { t: pts[0].t, p: pts[0].p + o }, { t: pts[1].t, p: pts[1].p + o }]; }
+    pts.forEach(function (p) { var q = self.toPx(p); if (q && q.x != null) xs.push({ x: q.x, t: p.t }); if (q && q.y != null && p.p != null) { ys.push(q.y); pr.push(p.p); } });
+    if (!xs.length) return null;
+    xs.sort(function (a, b) { return a.x - b.x; });
+    return { d: d, x0: xs[0], x1: xs[xs.length - 1], y0: ys.length ? Math.min.apply(null, ys) : null, y1: ys.length ? Math.max.apply(null, ys) : null, col: (d.s && d.s.c) || DEF.c };
+  };
+  Drawer.prototype.timeViews = function () {
+    var S = this.selSpan(); if (!S) return [];
+    var self = this, tf = this.o.chart.options().localization.timeFormatter, out = [];
+    [S.x0, S.x1].forEach(function (X, i) {
+      if (i && X.t === S.x0.t) return;
+      out.push({ coordinate: function () { var q = self.toPx({ t: X.t, p: null }); return q && q.x != null ? q.x : -100; }, text: function () { try { return tf ? tf(X.t) : String(X.t); } catch (e) { return ''; } },
+        textColor: function () { return '#0b0b0c'; }, backColor: function () { return S.col; }, visible: function () { return true; }, tickVisible: function () { return true; } });
+    });
+    return out;
+  };
+  Drawer.prototype.bandView = function (ax) {
+    var self = this;
+    return { zOrder: function () { return 'normal'; }, renderer: function () {
+      return { draw: function (target) { target.useMediaCoordinateSpace(function (sc) {
+        var S = self.selSpan(); if (!S) return; var c = sc.context; c.fillStyle = rgba(S.col, 0.18);
+        if (ax === 't') { if (S.x1.x > S.x0.x) c.fillRect(S.x0.x, 0, S.x1.x - S.x0.x, sc.mediaSize.height); }
+        else if (S.y0 != null && S.y1 > S.y0) c.fillRect(0, S.y0, sc.mediaSize.width, S.y1 - S.y0);
+      }); } };
+    } };
   };
   Drawer.prototype.axisViews = function () {
     var self = this, out = [], L = this.list(), s = this.o.series;
     L.forEach(function (d) {
       if (d.hd) return;
-      var want = (d.k === 'hline' || d.k === 'hray') ? [d.pts[0].p] : self.sel === d.id ? d.pts.map(function (p) { return p.p; }) : [];
+      var want = (d.k === 'hline' || d.k === 'hray') ? [d.pts[0].p] : self.sel !== d.id ? [] : d.k === 'channel' && d.pts.length === 3 ? (function (o) { return [d.pts[0].p, d.pts[1].p, d.pts[0].p + o, d.pts[1].p + o]; })(chanOff(d.pts)) : d.pts.map(function (p) { return p.p; });
       want.forEach(function (p) {
         if (p == null) return; var col = (d.s && d.s.c) || DEF.c;
         out.push({ coordinate: function () { var y = s.priceToCoordinate(p); return y == null ? -100 : y; }, text: function () { return self.o.fmt(p); },
@@ -1046,11 +1108,13 @@
       if (this.sel === d.id) {
         /* a position's target and stop sit exactly where its second and third anchors are; taking those as plain anchors
            moved the whole position, so its target and its stop could never be dragged on their own. Only the entry is an anchor here. */
-        for (var j = 0; j < g.px.length; j++) { if (j && g.pos) break; var p = g.px[j]; if (p && Math.hypot(x - p.x, y - (p.y == null ? y : p.y)) <= tol + 3) return { d: d, part: j }; }
+        if (g.hx) for (var jx = 0; jx < g.hx.length; jx++) { var hq = g.hx[jx]; if (Math.hypot(x - hq.x, y - hq.y) <= tol + 3) return { d: d, part: hq.part }; }
+        for (var j = 0; j < g.px.length; j++) { if (j && g.pos) break; if (g.nopx && g.nopx[j]) continue; var p = g.px[j]; if (p && Math.hypot(x - p.x, y - (p.y == null ? y : p.y)) <= tol + 3) return { d: d, part: j }; }
         if (g.pos) { var Q = g.pos, xr = Q.xr != null ? Q.xr : Math.max(Q.x0, Q.x1); if (Math.hypot(x - xr, y - Q.yt) <= tol + 3) return { d: d, part: 'tg' }; if (Math.hypot(x - xr, y - Q.ys) <= tol + 3) return { d: d, part: 'sl' }; if (Math.hypot(x - xr, y - Q.ye) <= tol + 3) return { d: d, part: 'end' }; }
       }
       var near = false;
       g.lines.forEach(function (l) { if (dseg(x, y, l[0], l[1], l[2], l[3]) <= tol) near = true; });
+      if (!near && g.hitl) g.hitl.forEach(function (l) { if (dseg(x, y, l[0], l[1], l[2], l[3]) <= tol) near = true; });
       if (!near && g.fan) g.fan.forEach(function (f) { if (dseg(x, y, f.x0, f.y0, f.x1, f.y1) <= tol) near = true; });
       if (!near && g.levels) g.levels.forEach(function (Lv) { if (x >= Lv.x0 - tol && x <= Lv.x1 + tol && Math.abs(y - Lv.y) <= tol) near = true; });
       if (!near && g.box) { var b = g.box; near = x >= b[0] - tol && x <= b[0] + b[2] + tol && y >= b[1] - tol && y <= b[1] + b[3] + tol; }
@@ -1058,13 +1122,25 @@
       if (!near && g.pos) { var q = g.pos, x0 = Math.min(q.x0, q.x1), x1 = Math.max(q.x0, q.x1), y0 = Math.min(q.yt, q.ys), y1 = Math.max(q.yt, q.ys); near = x >= x0 && x <= x1 && y >= y0 && y <= y1; }
       if (!near && g.path) for (var m = 1; m < g.path.length; m++) { var a = g.path[m - 1], c = g.path[m]; if (a.y != null && c.y != null && dseg(x, y, a.x, a.y, c.x, c.y) <= tol) { near = true; break; } }
       if (!near && g.ops) near = hitOps(g, x, y, tol);
-      if (!near && g.polys.length) g.polys.forEach(function (pl) { if (inPoly(x, y, pl)) near = true; });
+      if (!near && g.polys.length && !g.nofillhit) g.polys.forEach(function (pl) { if (inPoly(x, y, pl)) near = true; });
       if (near) return { d: d, part: 'body' };
     }
     /* asked from the chart with a point below the price pane: the pane it falls in answers, in its own coordinates */
     if (!own) for (var q = 0; q < this.kids.length; q++) { var K = this.kids[q], pn = K.pane(), ly = y + this.pane().top - pn.top; if (ly >= 0 && ly <= pn.h) { var hk = K.hit(x, ly); if (hk) return hk; } }
     return null;
   };
+  /* TradingView's channel handles: a corner of line #1-#2 moves that end and the other line follows it at the same
+     offset; a corner of the other line moves that end of both lines; the middle of a line moves that line alone */
+  function chanDrag(self, D, d, e, q, now) {
+    var O = D.orig, off = chanOff(O), A = O[0], B = O[1], dp = now.p - D.from.p, part = D.part;
+    if (part === 'm1') { d.pts = [{ t: A.t, p: A.p + dp }, { t: B.t, p: B.p + dp }, { t: A.t, p: A.p + off }]; return; }
+    if (part === 'm2') { d.pts = [{ t: A.t, p: A.p }, { t: B.t, p: B.p }, { t: A.t, p: A.p + off + dp }]; return; }
+    var np = self.toData(q.x, q.y); if (!np) return;
+    if (part === 0) { var s0 = self.shift(e, q, B); if (s0) np = s0; d.pts = [np, { t: B.t, p: B.p }, { t: np.t, p: np.p + off }]; }
+    else if (part === 1) { var s1 = self.shift(e, q, A); if (s1) np = s1; d.pts = [{ t: A.t, p: A.p }, np, { t: A.t, p: A.p + off }]; }
+    else if (part === 'a2' || part === 2) d.pts = [{ t: np.t, p: np.p - off }, { t: B.t, p: B.p }, { t: np.t, p: np.p }];
+    else if (part === 'b2') d.pts = [{ t: A.t, p: A.p }, { t: np.t, p: np.p - off }, { t: A.t, p: A.p + off }];
+  }
   function inPoly(x, y, pl) { var c = false; for (var i = 0, j = pl.length - 1; i < pl.length; j = i++) { var a = pl[i], b = pl[j]; if (((a[1] > y) !== (b[1] > y)) && (x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0])) c = !c; } return c; }
 
   /* ---------------------------------------------------------------- pointer handling */
@@ -1157,7 +1233,8 @@
       if (D.part === 'body') {
         var dl = Math.round(t2l(bars, now.t, sec) - t2l(bars, D.from.t, sec)), dp = now.p - D.from.p;
         d.pts = D.orig.map(function (p) { return { t: Math.round(l2t(bars, t2l(bars, p.t, sec) + dl, sec)), p: p.p == null ? null : p.p + dp }; });
-      } else if (D.part === 'tg') { d.pts[1].p = now.p; }
+      } else if (d.k === 'channel' && d.pts.length === 3) { chanDrag(this, D, d, e, q, now); }
+      else if (D.part === 'tg') { d.pts[1].p = now.p; }
       else if (D.part === 'sl') { d.pts[2].p = now.p; }
       else if (D.part === 'end') { var te = this.toData(q.x, q.y); if (te && te.t > d.pts[0].t) { d.pts[1].t = te.t; d.pts[2].t = te.t; } }
       else {
@@ -1207,6 +1284,7 @@
   Drawer.prototype.finish = function () {
     var d = this.cur; this.cur = null;
     if (!d) return;
+    if (d.k === 'channel' && d.pts.length === 3) { var cof = chanOff(d.pts); d.pts[2] = { t: d.pts[0].t, p: d.pts[0].p + cof }; }
     if (TOOLS[d.k].tmp) { if (this.o.zoom) this.o.zoom(d); this.setTool(null); this.o.toolDone && this.o.toolDone(); return; }
     if ((d.k === 'curve' || d.k === 'dcurve') && d.pts.length === 2) {
       /* like TradingView: two clicks, then the bend handle sits off the middle of the line, ready to drag */
