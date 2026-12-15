@@ -12,15 +12,17 @@ const W = +E.WIDTH || 1920, H = +E.HEIGHT || 1080, FPS = +E.FPS || 30;
 // processor, same picture, a little softer. The page is laid out exactly as at full size (device scale factor = RENDER_SCALE).
 const RS = Math.min(1, Math.max(.4, +E.RENDER_SCALE || 1)), RW = 2 * Math.round(W * RS / 2), RH = 2 * Math.round(H * RS / 2);
 const VB = +E.VBITRATE || 8000, PRESET = E.PRESET || 'veryfast', GL = E.GL || 'swiftshader';
+const PANEL = E.PANEL === '1';
 const URL1 = E.PAGE_URL || 'https://entekhab.net/battle/?stream=1';
-const URL0 = PANEL && !/[?&]dual=1/.test(URL1) ? URL1 + (URL1.includes('?') ? '&' : '?') + 'dual=1' : URL1;
+// The panel lives in /tv/dual.html for now (the plain /tv/ page has no panel), so PANEL mode opens that page.
+const URLP = PANEL ? URL1.replace(/\/tv\/(index\.html)?(?=[?#]|$)/, '/tv/dual.html') : URL1;
+const URL0 = PANEL && !/[?&]dual=1/.test(URLP) ? URLP + (URLP.includes('?') ? '&' : '?') + 'dual=1' : URLP;
 const INGEST = E.INGEST || 'rtmps://a.rtmps.youtube.com:443/live2';
 const BENCH_S = +E.BENCH_SECONDS || 20;
 const RELAY = E.RELAY_PORT === '0' ? 0 : (+E.RELAY_PORT || 5010);   // local copy for Instagram; 0 turns it off
 // PANEL=1: the page (with &dual=1) also draws the upright 9:16 phone panel to the right of the 16:9 picture. The window
 // grows to hold both; YouTube's picture is still cut from the top left exactly as before, and the panel's place on the
 // virtual screen is written to /tmp/panel.geo for 'entekhab-stream instagram' (Omid, Dec 15). Off: nothing changes.
-const PANEL = E.PANEL === '1';
 const PWC = PANEL ? Math.round(H * 15 / 16) : 0, PHC = PANEL ? Math.round(H * 5 / 3) : 0;   // panel, CSS px (675×1200 for 720p)
 const WW = W + PWC, WH = Math.max(H, PHC);                                                // the whole window, CSS px
 const SW = 2 * Math.round(WW * RS / 2), SH = 2 * Math.round(WH * RS / 2);                 // the virtual screen, real px
