@@ -560,6 +560,9 @@ const api = http.createServer(async (req, res) => {
     if (req.method === 'OPTIONS') return send(res, req, 204, '');
     if (req.method !== 'GET' || p[0] !== 'v1') return send(res, req, 404, { error: 'not_found' });
     if (limited(ip)) return send(res, req, 429, { error: 'slow_down' });
+    // the list of Omid's indicators (names, timeframes, styles) and the check of failing scripts are read only by
+    // entekhab.net's own pages (the site's /market and the TV stream open entekhab.net): other callers get 403
+    if ((p[1] === 'list' || p[1] === 'diag') && !ORIGINS.includes(req.headers.origin)) return send(res, req, 403, { error: 'forbidden' });
     if (p[1] === 'health') return send(res, req, 200, { ok: true, cores: CORES, memMB: MEM_MB, helpers: HELPERS, markets: SYMS.length, tfs: TFS, preTfs: PRE_TFS, load: loadavg().map(x => +x.toFixed(2)), perMin10: perMin(10), perMin60: perMin(60), results: stat.runs, units: stat.units, cloudflareRowsToday: stat.rowsToday, picturesGB: +(scnBytes / 1073741824).toFixed(2), state: lastState }, { 'cache-control': 'no-store' });
     if (p[1] === 'state' && p.length === 2) {
       let pg = null; try { pg = page ? await page.evaluate(() => window.__wstate ? window.__wstate() : null) : null; } catch { pg = 'error'; }
