@@ -373,7 +373,7 @@
     var w, d; try { w = frame.contentWindow; d = w.document; } catch (e) { return false; }
     if (!d || !d.head || !/\/charts\/[^/]+\//.test(w.location.pathname)) return false;
     var st = d.createElement('style');
-    st.textContent = '.ob-crumb,.ob-head,.ob-door,.ob-about,main>.ob-stage,.ob-top,.ob-acts,#ob-toast,.ob-tools,.ob-more{display:none!important}' +
+    st.textContent = '.ob-crumb,.ob-head,.ob-door,.ob-about,main>.ob-stage,.ob-top,.ob-acts,#ob-toast,.ob-tools,.ob-more,.ob-tblbox,#ob-tbl,#ob-note{display:none!important}' +
       '#ob.ob-fs .ob-stage{height:calc(100vh - 30px)!important}' +   /* the chart itself, never its control bar (Omid, Dec 15) */
       '#ob.ob-fs{padding:12px 18px!important}html,body{background:#070b1a!important}*{scrollbar-width:none!important}';
     d.head.appendChild(st);
@@ -538,7 +538,7 @@
           if (sc.after) try { sc.after(sc); } catch (e) { }
           /* on air, the page is watched: the moment it shows an error or a retry it is cut away */
           if (sc.url) every(function () { if (cur === sc && frameBad()) { hideFrame(); clearTimeout(timer); next(); } }, 1500);
-        }, TC_MS);
+        }, sc.tcMs || TC_MS);
       });
     });
   }
@@ -941,10 +941,12 @@
   /* the observatory: its views in a fixed, logical order (value → holders → money → miners → cycle → leverage), each
      explained in one card over the turning Earth, then the view itself, live */
   function obsScenes() {
+    /* one scene: the observatory's own live chart, full screen (its value tiles sit on top of it); what the measure
+       means is said on its title card, held long enough to read. No half-empty card over an empty stage (Omid, Dec 15) */
     if (!S) return [];
-    var i = OBSI++ % S.OBS.length, o = S.OBS[i]; ls.set('tv_obs', String(OBSI));
-    return [{ title: o.t, kicker: 'رصدخانهٔ انتخاب', sting: 'رصدخانه', desc: 'داده‌های زنجیرهٔ بیت‌کوین، به زبان ساده', dur: 28, set: setGlobe,
-      card: function () { return S.obsCard(i, D.etf, D); } }, pageScene(o.p, 'رصدخانهٔ انتخاب', { dur: 42, title: o.t + ': نمودار زنده', desc: 'نمودار خود رصدخانه، تمام‌صفحه' })];
+    var i = OBSI++ % S.OBS.length, o = S.OBS[i], v = {}; ls.set('tv_obs', String(OBSI));
+    try { v = o.f(D.etf, D) || {}; } catch (e) { }
+    return [pageScene(o.p, 'رصدخانهٔ انتخاب', { dur: 50, title: o.t, sting: 'رصدخانه', desc: v.say || 'نمودار زندهٔ رصدخانه', tcMs: v.say ? 9000 : TC_MS })];
   }
   function netScene() {
     if (!S) return null;
