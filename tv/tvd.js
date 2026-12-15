@@ -442,13 +442,29 @@
     var q = (D.quotes && D.quotes.q) || {}, g = q.GOLD, T = [];
     ['BTC', 'ETH'].forEach(function (c) { var l = LIVE[c], m = coin(c), p = l ? l.p : m && m.price, ch = l ? l.c : m && m.chg24; if (p) T.push([CN[c], p, ch]); });
     if (g && g.p) T.push(['طلا', g.p, g.pc ? (g.p / g.pc - 1) * 100 : null]);
+    var S = pnSeen(); T = T.filter(function (x) { return !S.n[pnNum(px(x[1]))] && S.h.indexOf(pnNorm(x[0])) < 0 && S.c.indexOf(pnNorm(x[0])) < 0; });
+    $('tvPn').classList.toggle('nopx', !T.length);
     var h = T.map(function (x) { return '<div><small>' + esc(x[0]) + '</small><b>' + px(x[1]) + '</b><em class="' + cls(x[2]) + '">' + pct(x[2]) + '</em></div>'; }).join('');
     if ($('pnPx').innerHTML !== h) $('pnPx').innerHTML = h;
   }
+  /* what the panel already shows (header + body), so the strips below never repeat it (Omid: nothing twice on one screen) */
+  function pnNorm(t) { return String(t || '').replace(/[۰-۹]/g, function (c) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c); }).replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }).replace(/[\s\u200c\u200f\u200e:؛،,.«»"'!؟?•\-–—]+/g, ''); }
+  function pnDig(t) { return String(t || '').replace(/[۰-۹]/g, function (c) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c); }).replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }); }
+  function pnNum(t) { var m = pnDig(t).match(/\d[\d,٬]*/); return m ? m[0].replace(/[,٬]/g, '') : '#'; }   /* whole part only */
+  function pnSeen() {
+    var b = $('pnBody'), t = ($('pnHd').classList.contains('off') ? '' : $('pnHd').textContent) + ' ';
+    if (/\bc\b/.test(b.className)) t += $('pnCard').textContent;
+    else if (/\bf\b/.test(b.className)) try { t += $('pnFrame').contentDocument.body.innerText.slice(0, 30000); } catch (e) { }
+    else t += $('pnId').textContent;
+    var n = {}; (pnDig(t).match(/\d[\d,٬]*/g) || []).forEach(function (v) { n[v.replace(/[,٬]/g, '')] = 1; });
+    return { t: pnNorm(t), n: n, h: $('pnHd').classList.contains('off') ? '' : pnNorm($('pnHd').textContent), c: /\bc\b/.test(b.className) ? pnNorm($('pnCard').textContent) : '' };
+  }
+  function pnStrips() { pnTick(); pnNews(); }
   var pnNi = 0;
   function pnNews() {
-    if (!PN) return; var N = news().slice(0, 12); if (!N.length) return;
-    var x = N[pnNi++ % N.length], nw = $('pnNw'); nw.classList.remove('on'); void nw.offsetWidth;
+    if (!PN) return; var S = pnSeen(), N = news().slice(0, 12).filter(function (y) { return S.t.indexOf(pnNorm(y.tfa || y.title).slice(0, 28)) < 0; }), nw = $('pnNw');
+    $('tvPn').classList.toggle('nonw', !N.length); if (!N.length) { nw.classList.remove('on'); return; }
+    var x = N[pnNi++ % N.length]; nw.classList.remove('on'); void nw.offsetWidth;
     $('pnNwK').textContent = CATN[x.category] || 'خبر'; $('pnNwT').textContent = x.tfa || x.title; nw.classList.add('on');
   }
   /* the scene's page, at phone width: it loads with the big screen's, off air, and shows only when it drew cleanly */
@@ -476,13 +492,23 @@
       w.scrollBy({ top: Math.round(w.innerHeight * 0.6), behavior: 'smooth' });
     }, Math.max(5000, Math.min(8000, dur * 1000 / 9)));
   }
-  function pnShow(m) { var b = $('pnBody'); b.className = 'pn-body ' + m; }
-  function pnHead(sc) { $('pnK').textContent = sc && sc.kicker && !twice(sc.kicker, sc.title) ? sc.kicker : 'تلویزیون انتخاب'; $('pnT').textContent = (sc && (sc.title || sc.sting)) || 'تلویزیون انتخاب'; }
+  function pnShow(m) { var b = $('pnBody'); b.className = 'pn-body ' + m; setTimeout(pnStrips, 400); }
+  function pnNoHead(on) { $('pnHd').classList.toggle('off', on); $('tvPn').classList.toggle('nohd', on); }
+  function pnFrameHead(sc) {   /* a page that names itself in its own heading needs no second name above it */
+    var f = $('pnFrame'), t = sc.title || ''; if (!t) return;
+    try { var H = f.contentDocument.querySelectorAll('h1,h2'), fw = f.contentWindow;
+      for (var i = 0; i < H.length && i < 6; i++) if (vis(H[i], fw) && twice(t, H[i].textContent)) { $('pnT').textContent = ''; if (!$('pnK').textContent) pnNoHead(true); return; }
+    } catch (e) { }
+  }
+  function pnHead(sc) {
+    var k = sc && sc.kicker && !twice(sc.kicker, sc.title) && pnNorm(sc.kicker) !== pnNorm('تلویزیون انتخاب') ? sc.kicker : '';
+    $('pnK').textContent = k; $('pnK').style.display = k ? '' : 'none'; $('pnT').textContent = (sc && (sc.title || sc.sting)) || '';
+  }
   function pnIdent(sc) {
     if (!PN) return; clearInterval(pnCopy); clearInterval(pnScr);
-    $('pnIdK').textContent = sc ? (sc.kicker && !twice(sc.kicker, sc.title) ? sc.kicker : 'تلویزیون انتخاب') : 'زنده';
-    $('pnIdT').textContent = sc ? sc.title || '' : 'تلویزیون انتخاب'; $('pnIdD').textContent = sc ? sc.desc || '' : 'بازار، خبر و اندیکاتورهای کانال؛ ۲۴ ساعته';
-    $('pnHd').classList.toggle('off', !sc); if (sc) pnHead(sc);
+    $('pnIdK').textContent = ''; $('pnIdT').textContent = sc ? '' : 'بازار، خبر و اندیکاتورهای کانال';
+    $('pnIdD').textContent = sc ? sc.desc || '' : '۲۴ ساعته، از entekhab.net';
+    pnNoHead(!sc); if (sc) pnHead(sc);
     pnShow('i');
   }
   /* a card scene: the same card, copied over and laid out for the narrow screen (canvases copied as pictures) */
@@ -506,21 +532,22 @@
     while (over() && z > 0.56) { z -= 0.04; w.style.zoom = z.toFixed(2); }
   }
   function pnAir(sc) {
-    if (!PN) return; pnHead(sc); $('pnHd').classList.remove('off');
+    if (!PN) return; pnHead(sc); pnNoHead(false);
     var pg = $('pnPg'); pg.style.transition = 'none'; pg.style.width = '0'; void pg.offsetWidth; pg.style.transition = 'width ' + sc.dur + 's linear'; pg.style.width = '100%';
     clearInterval(pnCopy);
     if (sc.url && pnPage(sc.url)) {
-      pnIdent(sc); $('pnHd').classList.remove('off');
+      pnIdent(sc); pnNoHead(false);
       var f = $('pnFrame'), t0 = Date.now();
       (function wait() {   /* on air only once it drew, and never with an error or a loading state */
         if (cur !== sc) return;
-        if (!frameBad(f) && frameFull(f)) { pnShow('f'); if (sc.scroll) pnScroll(sc.dur); every(function () { if (cur === sc && frameBad(f)) pnShow('i'); }, 1500); return; }
+        if (!frameBad(f) && frameFull(f)) { pnFrameHead(sc); pnShow('f'); if (sc.scroll) pnScroll(sc.dur); every(function () { if (cur === sc && frameBad(f)) pnShow('i'); }, 1500); return; }
         if (Date.now() - t0 < 12000) setTimeout(wait, 500); else pnShow('i');
       })();
       return;
     }
-    if (pnCardCopy()) { pnShow('c'); pnCopy = setInterval(pnCardCopy, 2000); SCI.push(pnCopy); }
-    else { pnIdent(sc); $('pnHd').classList.remove('off'); }
+    /* a card names itself (as on the big screen), so the panel's top stays empty and the card gets the room */
+    if (pnCardCopy()) { pnNoHead(true); pnShow('c'); pnCopy = setInterval(pnCardCopy, 2000); SCI.push(pnCopy); }
+    else { pnIdent(sc); pnNoHead(false); }
   }
 
   /* words arrive one by one, turning in from the depth */
