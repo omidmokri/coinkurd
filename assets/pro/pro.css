@@ -1445,3 +1445,14 @@ html.pm-mob #pro .pm-linds .pm-li,html.pm-mob #pro .pm-plg .pm-li{font-size:13px
 #pro .pm-rtb:hover{background:#f0f3fa;color:#131722}
 html.pm-mob #pro .pm-rtb{width:34px;height:34px;border-radius:6px}
 html.pm-mob #pro .pm-rtb svg{width:18px;height:18px}
+/* owner 2026-12-15 23:01: the status line exactly as TradingView's, measured on its chart (dark theme): font stack, 13px,
+   weight 400, rows 24px tall one under the other, text 4px from the edge, inputs in grey (#8c8c8c) after the title */
+#pro .pm-leg .pm-ohlc,#pro .pm-linds .pm-li,#pro .pm-plg .pm-li{font-family:-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,Vazirmatn,sans-serif;font-size:13px;font-weight:400;line-height:normal;letter-spacing:0}
+#pro .pm-leg .pm-ohlc b,#pro .pm-li>.pm-lvv b{font-weight:400}
+#pro .pm-li:not(.off)>.pm-ln{font-weight:400}
+#pro .pm-li>.pm-la{color:#8c8c8c;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pro.pm-light .pm-li>.pm-la{color:#787b86}
+#pro .pm-li{gap:4px}
+#pro .pm-li>.pm-lvv{margin-inline-start:4px}
+@media (hover:hover){#pro .pm-linds{gap:0;margin-top:0}#pro .pm-linds .pm-li,#pro .pm-plg .pm-li{min-height:24px;padding:0 4px}}
+html.pm-mob #pro .pm-li>.pm-la{flex:0 1 auto}
