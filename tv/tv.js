@@ -280,8 +280,28 @@
   function poolNext(tf) {   /* the next indicator in turn that runs on this timeframe */
     if (!POOL.length) return null;
     var i = +ls.get('tv_ind') || 0;
-    for (var k = 0; k < POOL.length; k++) { var id = POOL[(i + k) % POOL.length]; if (tfsOf(id).indexOf(tf) >= 0) { ls.set('tv_ind', String(i + k + 1)); return id; } }
+    for (var k = 0; k < POOL.length; k++) { var id = POOL[(i + k) % POOL.length]; if (!LOUD[id] && tfsOf(id).indexOf(tf) >= 0) { ls.set('tv_ind', String(i + k + 1)); return id; } }
     return null;
+  }
+  /* an indicator whose drawing floods the chart with colour (a filled background) is not shown again; remembered a day */
+  var LOUD = {}; try { var lo = JSON.parse(ls.get('tv_loud') || '{}'); for (var lk in lo) if (Date.now() - lo[lk] < 86400e3) LOUD[lk] = lo[lk]; } catch (e) { }
+  function loud(id) { LOUD[id] = Date.now(); ls.set('tv_loud', JSON.stringify(LOUD)); }
+  function chartLoud() {   /* the director looks at the picture: a chart mostly covered by one strong colour does not air */
+    var d2; try { d2 = frame.contentDocument; } catch (e) { return false; }
+    var C = d2 ? d2.querySelectorAll('canvas') : [], worst = 0;
+    for (var i = 0; i < C.length; i++) {
+      var cv = C[i]; if (cv.width * cv.height < 300000) continue;
+      try {
+        var x = cv.getContext('2d'); if (!x) continue;
+        var img = x.getImageData(0, 0, cv.width, cv.height).data, n = 0, hit = 0;
+        for (var gy = 1; gy < 24; gy++) for (var gx = 1; gx < 40; gx++) {
+          var px2 = ((Math.floor(cv.height * gy / 24) * cv.width) + Math.floor(cv.width * gx / 40)) * 4, r = img[px2], g = img[px2 + 1], b = img[px2 + 2], a = img[px2 + 3];
+          n++; if (a > 60 && Math.max(r, g, b) - Math.min(r, g, b) > 70 && Math.max(r, g, b) > 120) hit++;
+        }
+        worst = Math.max(worst, hit / n);
+      } catch (e) { }
+    }
+    return worst > 0.3;
   }
   function iname(id) { return INAME[id] || id.replace(/-/g, ' '); }
   var IND = {}, SIG = {};
@@ -487,7 +507,11 @@
       if (cur !== sc) return;
       if (sc.bad) return false;
       if (!sc.url) return true;
-      return preload(sc.url).then(function () { return sc.hold ? waitReady(sc, 20000) : 1; }).then(function (r) { return r ? frameOk(sc, sc.hold ? 6000 : 15000) : false; });
+      return preload(sc.url).then(function () { return sc.hold ? waitReady(sc, 20000) : 1; }).then(function (r) { return r ? frameOk(sc, sc.hold ? 6000 : 15000) : false; })
+        .then(function (ok) {
+          if (!ok || !sc.hold || !sc.id) return ok;
+          return new Promise(function (r) { setTimeout(r, 1200); }).then(function () { if (chartLoud()) { loud(sc.id); return false; } return true; });
+        });
     }).then(function (ok) {
       if (cur !== sc || ok === undefined) return;
       if (!ok) { if (++skips < 12) { clearTimeout(timer); next(); } else { skips = 0; clearTimeout(timer); QUEUE = []; next(); } return; }
