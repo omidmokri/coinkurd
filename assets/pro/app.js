@@ -250,7 +250,7 @@
     grid: '#ffffff', ga: 3.5, gv: 1, gh: 1, gs: 0,
     cross: 0, ccol: '#f7931a', cw: 1, cdash: 1, clab: 1,
     wm: 0, wmt: '', wmsize: 44, wmcol: '#ffffff', wma: 6,
-    last: 1, lastLab: 1, hilo: 0, pscale: 'right', border2: 1, cmode: 'std',
+    last: 1, lastLab: 1, hilo: 1, lpct: 1, pscale: 'right', border2: 1, cmode: 'std',
     mtop: 8, mbot: 8, space: 7, roff: 8, sec: 0, tsBorder: 1,
     scroll: 1, zoom: 1, kinetic: 1, pinch: 1,
     /* TradingView's own Settings dialog (2026-12-12). Every new option starts where the chart already was, so nothing
@@ -265,7 +265,7 @@
     aLines: 1, aCol: '#f7931a', aAct: 1, aVol: 100, aHide: 1,
     evFut: 0, evBrk: 0, evBc: '#787b86', newsN: 1, ideasOf: 'posts'
   };
-  var BOOL2 = ['pc', 'sLogo', 'sTitle', 'sMkt', 'sVals', 'sChg', 'sVol', 'sDay', 'sBuy', 'iTitle', 'iInp', 'iVals', 'iBg', 'lock', 'noOv', 'plus', 'cd', 'sName', 'dow', 'h12',
+  var BOOL2 = ['lpct', 'pc', 'sLogo', 'sTitle', 'sMkt', 'sVals', 'sChg', 'sVol', 'sDay', 'sBuy', 'iTitle', 'iInp', 'iVals', 'iBg', 'lock', 'noOv', 'plus', 'cd', 'sName', 'dow', 'h12',
     'tPos', 't1c', 'tSnd', 'tRej', 'tRev', 'tProj', 'tPnl', 'tExe', 'tExeL', 'tExt', 'tSnap', 'aLines', 'aAct', 'aHide', 'evFut', 'evBrk', 'newsN'];
   var VIS3 = ['always', 'hover', 'hidden'], DFMTS = ['auto', 'dMy', 'Mdy', 'dmy', 'mdy', 'ymd'], PNLM = ['money', 'pct', 'ticks'], SOUNDS = ['thin', 'bell', 'pop', 'chime', 'ding'];
   var THEMES = {
@@ -325,13 +325,15 @@
     if (L.bcol && !L.bu && !L.bd) L.bu = L.bd = L.bcol; if (L.wcol && !L.wu && !L.wd) L.wu = L.wd = L.wcol; L.bcol = L.wcol = '';   /* one border or wick colour (before 2026-12-12) becomes the up and down pair */
     BOOL2.forEach(function (k) { if (k in o) L[k] = o[k] ? 1 : 0; });
     /* 2026-12-12: indicator Inputs and Values in the status line start off (owner's choice); looks saved before keep nothing of them */
-    if (!(o.lkv >= 2)) { L.iInp = 0; L.iVals = 0; } L.lkv = 2;
+    if (!(o.lkv >= 2)) { L.iInp = 0; L.iVals = 0; }
     function en(k, a) { if (a.indexOf(o[k]) >= 0) L[k] = o[k]; }
     en('sTm', ['name', 'desc', 'ticker']); ['sCur', 'sAL', 'navb', 'paneb', 'tCtl'].forEach(function (k) { en(k, VIS3); });
     en('symV', ['scale', 'pct']); en('indL', ['v', 'nv', 'h']); en('bam', ['h', 'v', 'vl']); en('dfmt', DFMTS); en('tPnlP', PNLM); en('tPnlB', PNLM);
     en('tAlign', ['left', 'center', 'right']); en('tSound', SOUNDS); en('ideasOf', ['posts', 'sigs']);
     L.prec = o.prec == null ? -1 : rng(o.prec, -1, 12, -1) | 0; L.iBga = rng(o.iBga, 0, 100, 50); L.lockR = rng(o.lockR, 0, 1e15, 0); L.pls = rng(o.pls, 0, 4, 2) | 0; L.plw = rng(o.plw, 1, 4, 1) | 0;
     L.tVol = rng(o.tVol, 0, 100, 50); L.aVol = rng(o.aVol, 0, 100, 100); L.hilo = rng(o.hilo, 0, 2, 0) | 0; L.wm = rng(o.wm, 0, 2, 0) | 0;
+    /* owner 2026-12-15, as on TradingView: every chart shows the High and Low of the screen on the price scale, and under the last price its change in percent and the countdown; looks saved before get them once */
+    if (!(o.lkv >= 3)) { L.hilo = L.hilo || 1; L.cd = 1; L.lpct = 1; } L.lkv = 3;
     return L;
   }
   function rgba(hx, a) { var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hx || ''); return m ? 'rgba(' + parseInt(m[1], 16) + ',' + parseInt(m[2], 16) + ',' + parseInt(m[3], 16) + ',' + a + ')' : hx; }
@@ -736,6 +738,48 @@
       else { m = (lo + hi) / 2; lo = m - (m - lo) * f; hi = m + (hi - m) * f; }
       if (hi > lo && isFinite(lo) && isFinite(hi)) try { sc.setVisibleRange({ from: lo, to: hi }); } catch (er) { }
     }, { capture: true, passive: false });
+    /* owner 2026-12-15, as on TradingView: the chart moves up and down with the mouse or a finger from the very first open. The library
+       only drags the price scale once auto-scale is off, so it goes off when the press starts and comes back if the drag is sideways or only a click */
+    (function () {
+      var dn = null;
+      function sc(on) { var o = { autoScale: on }, L = st.look; try { self.chart.priceScale('right').applyOptions(o); if (L.pscale === 'left' || L.pscale === 'both') self.chart.priceScale('left').applyOptions(o); } catch (er) { } }
+      function end() { if (!dn) return; var d = dn; dn = null; window.removeEventListener('pointermove', mv, true); window.removeEventListener('pointerup', end, true); window.removeEventListener('pointercancel', end, true); if (!d.v) sc(true); }
+      function mv(e) {
+        if (!dn || e.pointerId !== dn.id) return; var dx = Math.abs(e.clientX - dn.x), dy = Math.abs(e.clientY - dn.y), hs = self.chart.options().handleScroll;
+        if (dn.d) return;
+        if (curTool || !hs || hs === false || !hs.pressedMouseMove) { dn.d = 1; sc(true); return; }
+        if (dy >= 6 && dy >= dx * 0.6) { dn.d = 1; dn.v = 1; self.cfg.scale.auto = 0; paintTop(); save(); }
+        else if (dx >= 12) { dn.d = 1; sc(true); }
+      }
+      self.box.addEventListener('pointerdown', function (e) {
+        end(); var ch = self.chart; if (!ch || curTool || e.__ekd || e.defaultPrevented || (e.button != null && e.button !== 0) || !self.cfg.scale || !self.cfg.scale.auto) return;
+        var hs = ch.options().handleScroll; if (!hs || hs === false || !hs.pressedMouseMove) return;
+        try { if (!ch.priceScale('right').options().autoScale) return; } catch (er) { return; }
+        var br = self.box.getBoundingClientRect(), rw = 0, lw = 0; try { rw = ch.priceScale('right').width(); } catch (er) { } try { lw = ch.priceScale('left').width(); } catch (er) { }
+        if ((rw && e.clientX >= br.right - rw) || (lw && e.clientX <= br.left + lw)) return;
+        var he = ch.panes()[0] && ch.panes()[0].getHTMLElement && ch.panes()[0].getHTMLElement(), r = he && he.getBoundingClientRect();
+        if (!r || e.clientY < r.top || e.clientY > r.bottom) return;               /* the main pane only; the time scale and the oscillators keep theirs */
+        dn = { id: e.pointerId, x: e.clientX, y: e.clientY, d: 0, v: 0 }; sc(false);
+        window.addEventListener('pointermove', mv, true); window.addEventListener('pointerup', end, true); window.addEventListener('pointercancel', end, true);
+      }, true);
+    })();
+    /* owner 2026-12-15, as on TradingView: a double-click on a candle opens the chart's settings; a double-click on an indicator's
+       pane fills the chart with it and a second one gives the other panes back (a drawing keeps its own double-click, draw.js) */
+    this.box.addEventListener('dblclick', function (e) {
+      var ch = self.chart; if (!ch || curTool) return;
+      var br = self.box.getBoundingClientRect(), ps = ch.panes(), rw = 0, lw = 0, k = -1, r0 = null, i;
+      try { rw = ch.priceScale('right').width(); } catch (er) { } try { lw = ch.priceScale('left').width(); } catch (er) { }
+      if ((rw && e.clientX >= br.right - rw) || (lw && e.clientX <= br.left + lw)) return;      /* the scales keep their own double-click */
+      for (i = 0; i < ps.length; i++) { var he = ps[i].getHTMLElement && ps[i].getHTMLElement(), r = he && he.getBoundingClientRect(); if (r && e.clientY >= r.top && e.clientY <= r.bottom) { k = i; r0 = r; break; } }
+      if (k < 0) return;
+      if (k === 0 && self.main) {
+        var D = self.disp, lg = Math.round(ch.timeScale().coordinateToLogical(e.clientX - br.left - lw)), b = D && D[lg], y = e.clientY - r0.top;
+        if (b) { var yh = self.main.priceToCoordinate(b.h), yl = self.main.priceToCoordinate(b.l);
+          if (yh != null && yl != null && y >= Math.min(yh, yl) - 5 && y <= Math.max(yh, yl) + 5) { e.preventDefault(); if (st.active !== self.i) setActive(self.i); chartSettings('sym'); return; } }
+      }
+      if (ps.length < 2) return;
+      e.preventDefault(); self._pmax = self._pmax === k ? null : k; self.paneStretch(); self.paneUpd();
+    });
     this.makeMain();
     this.chart.subscribeCrosshairMove(function (p) { self.onCross(p); });
     this.chart.timeScale().subscribeVisibleLogicalRangeChange(function (r) { self.onRange(r); });
@@ -860,20 +904,27 @@
   function inkOn(bg) { var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(bg || ''); if (!m) return '#ffffff'; var y = (parseInt(m[1], 16) * 299 + parseInt(m[2], 16) * 587 + parseInt(m[3], 16) * 114) / 1000; return y > 150 ? '#000000' : '#ffffff'; }
   Cell.prototype.cdPrim = function () {
     var self = this, cd = this._cd = { txt: '', req: null };
-    var view = {
-      coordinate: function () {
-        var D = self.disp, b = D && D[D.length - 1]; if (!b || !self.main) return -100;
-        var y = self.main.priceToCoordinate(b.c); if (y == null) return -100;
-        var fs = (self.chart.options().layout || {}).fontSize || 12; return y + Math.round(fs * 1.6);
-      },
-      text: function () { return cd.txt; },
-      backColor: function () { return self.plCol() || st.look.line || '#787b86'; },
-      textColor: function () { return inkOn(self.plCol() || st.look.line); },
-      visible: function () { return !!cd.txt && !!st.look.lastLab; },
-      tickVisible: function () { return false; }
-    };
+    /* owner 2026-12-15: the change of the bar being formed against the close before it, in percent, right under the last price */
+    function pct() {
+      var D = self.disp, n = D ? D.length : 0; if (!st.look.lpct || n < 2 || self.replay || !self.main) return '';
+      var a = D[n - 2].c, b = D[n - 1].c; if (!(a > 0) || !isFinite(b)) return '';
+      var v = (b - a) / a * 100; return (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(2) + '%';
+    }
+    function at(row) {
+      var D = self.disp, b = D && D[D.length - 1]; if (!b || !self.main) return -100;
+      var y = self.main.priceToCoordinate(b.c); if (y == null) return -100;
+      var fs = (self.chart.options().layout || {}).fontSize || 12; return y + Math.round(fs * 1.6 * row);
+    }
+    function mk(txt, row) {
+      return { coordinate: function () { return at(row()); }, text: txt,
+        backColor: function () { return self.plCol() || st.look.line || '#787b86'; },
+        textColor: function () { return inkOn(self.plCol() || st.look.line); },
+        visible: function () { return !!txt() && !!st.look.lastLab; },
+        tickVisible: function () { return false; } };
+    }
+    var pv = mk(pct, function () { return 1; }), cv = mk(function () { return cd.txt; }, function () { return pct() ? 2 : 1; });
     return { attached: function (p) { cd.req = p.requestUpdate; }, detached: function () { cd.req = null; }, updateAllViews: function () { },
-      priceAxisViews: function () { return cd.txt ? [view] : []; } };
+      priceAxisViews: function () { var o = []; if (pct()) o.push(pv); if (cd.txt) o.push(cv); return o; } };
   };
   Cell.prototype.applyPrec = function () {
     var pr = this.prec(), tmn = P.isLocal && P.isLocal(this.cfg.sym) && pr === 0 && st.look.prec < 0;
@@ -1225,6 +1276,14 @@
     var ps = ch.panes(); for (var k = ps.length - 1; k >= 1; k--) { try { ch.removePane(k); } catch (e) { } }
   };
   Cell.prototype.buildInds = function () {
+    /* owner 2026-12-15: turning an indicator on or off rebuilds them all; the candles stay put (the same bars in view, the panes at the heights they had) */
+    var keep = null;
+    if (this.indSig && this.bars.length) try {
+      var ts0 = this.chart.timeScale(), ps0 = this.chart.panes(), m0 = this.paneMap(), D0 = this.disp;
+      keep = { lr: ts0.getVisibleLogicalRange(), t0: D0.length ? D0[0].t : null, i0: null, sf: { main: ps0[0].getStretchFactor() } };
+      try { if (keep.t0 != null) keep.i0 = ts0.timeToIndex(keep.t0, true); } catch (e) { }
+      m0.forEach(function (xs, k) { if (xs && xs[0] && ps0[k]) keep.sf[xs[0].u] = ps0[k].getStretchFactor(); });
+    } catch (e) { keep = null; }
     this.clearInds();
     var ch = this.chart, self = this, pane = 0, panes = [];
     this.cfg.inds.forEach(function (x) {
@@ -1233,7 +1292,7 @@
       if (D.ours && P.Pine && I.OURS && I.OURS.sceneOf) {          /* «our» indicators: everything the script's code drew, as TradingView draws it (pine.js) */
         var r = I.OURS.sceneOf(x.id, self.cfg.sym, self.cfg.tf, x.pn && x.pn.ov);
         if (r && r.sc) {
-          var pr = P.Pine.build(self, x, r.sc.d.ov === 0 ? ++pane : 0, r.sc); pr.st = r.st; pr.spot = I.OURS.spot ? I.OURS.spot(self.cfg.sym) : '';
+          var pr = P.Pine.build(self, x, r.sc.d.ov === 0 || D.osc ? ++pane : 0, r.sc); pr.st = r.st; pr.spot = I.OURS.spot ? I.OURS.spot(self.cfg.sym) : '';
           if (pr.paneInfo) panes.push(pr.paneInfo);
           self.series[x.u] = pr; return;
         }
@@ -1284,6 +1343,9 @@
     try { ps[0].setStretchFactor(ps.length > 2 ? 2.4 : 3); for (var k = 1; k < ps.length; k++) ps[k].setStretchFactor(1); } catch (e) { }
     this._panes = panes; if (this.drawer) this.drawer.setPanes(panes);      /* each indicator pane can be drawn on (draw.js) */
     this.paneStretch(); var me = this; setTimeout(function () { me.paneUpd(); }, 80);
+    if (keep && this._pmax == null) { try { var ps1 = ch.panes(), m1 = this.paneMap(), col1 = this._pcol || {}; if (keep.sf.main) ps1[0].setStretchFactor(keep.sf.main);
+      m1.forEach(function (xs, k) { var f = xs && xs[0] && !col1[xs[0].u] && keep.sf[xs[0].u]; if (f && ps1[k]) ps1[k].setStretchFactor(f); }); } catch (e) { } }
+    this._keepV = keep;
     this.indSig = this.cfg.inds.map(function (x) { return x.id + JSON.stringify(x.p) + (x.off ? 0 : 1) + (x.st ? JSON.stringify(x.st) : '') + (x.pn ? JSON.stringify(x.pn) : ''); }).join('|') + this.cfg.type;
   };
   Cell.prototype.indValues = function (x, bars) {
@@ -1390,6 +1452,11 @@
       if (rec.segs) rec.segs.vals = v;
       if (rec.kv) { rec.kv.vals = v; rec.kv.req(); }
     });
+    if (this._keepV) {
+      var kp = this._keepV, ts1 = this.chart.timeScale(), sh = 0; this._keepV = null;
+      try { if (kp.i0 != null) { var i1 = ts1.timeToIndex(kp.t0, true); if (i1 != null && isFinite(i1)) sh = i1 - kp.i0; } } catch (e) { sh = 0; }
+      try { if (kp.lr) ts1.setVisibleLogicalRange({ from: kp.lr.from + sh, to: kp.lr.to + sh }); } catch (e) { }
+    }
     kvBars(this, full || isNew);
     if (this.legInds) this.legendInds();
   };
@@ -2248,6 +2315,62 @@
       k === 'fiat' ? 'Binance × ' + T('refRate') : k === 'fxr' ? T('refRate') : k === 'fx2' ? (P.fx2Source ? P.fx2Source(x) : T('refRate')) : k === 'ir' ? 'tgju' : k === 'gm' ? (I.dom ? 'entekhab · CoinGecko' : 'entekhab') : I.src || '';
     return { d: d, ty: T(ty), ex: ex, I: I };
   }
+  /* ---- search (owner 2026-12-15, a standing rule): the market and indicator searches find what is meant however it is typed.
+     Every word of the query, in any order, is looked for in every name the item has (every language, short name, id, author),
+     Persian, Arabic and Kurdish letters, digits, spaces and half-spaces are made one, and one or two wrong letters are forgiven.
+     The index is built from the live lists each time a search opens, so a market or an indicator added later is found at once. */
+  var FSN = { '\u064A': '\u06CC', '\u0649': '\u06CC', '\u0626': '\u06CC', '\u06CE': '\u06CC', '\u0643': '\u06A9', '\u0629': '\u0647', '\u06C0': '\u0647', '\u06D5': '\u0647', '\u0623': '\u0627', '\u0625': '\u0627', '\u0622': '\u0627', '\u0671': '\u0627', '\u0624': '\u0648', '\u06C6': '\u0648', '\u06B5': '\u0644', '\u0695': '\u0631' };
+  function fsNorm(x) {
+    return String(x == null ? '' : x).toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\u200C\u200D]/g, '')
+      .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); }).replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); })
+      .replace(/[\u0600-\u06FF]/g, function (c) { return FSN[c] || c; });
+  }
+  function fsWords(x) { return fsNorm(x).split(/[^0-9a-z\u0600-\u06FF]+/).filter(Boolean); }
+  function fsDist(a, b, lim) {                     /* edit distance with swapped neighbours, stopping once it is past lim */
+    if (Math.abs(a.length - b.length) > lim) return lim + 1;
+    var n = a.length, m = b.length, p2 = null, p = [], c, i, j;
+    for (j = 0; j <= m; j++) p[j] = j;
+    for (i = 1; i <= n; i++) {
+      c = [i]; var lo = i;
+      for (j = 1; j <= m; j++) {
+        var k = a[i - 1] === b[j - 1] ? 0 : 1, v = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + k);
+        if (p2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+        c[j] = v; if (v < lo) lo = v;
+      }
+      if (lo > lim) return lim + 1; p2 = p; p = c;
+    }
+    return p[m];
+  }
+  /* names: fully searched (typos forgiven); more: words of a description, matched only from their start */
+  function fsIndex(names, more) {
+    var w = [], j = [], d = [];
+    names.forEach(function (f) { if (!f) return; var ws = fsWords(f); if (!ws.length) return; ws.forEach(function (x) { if (w.indexOf(x) < 0) w.push(x); }); j.push(ws.join('')); });
+    (more || []).forEach(function (f) { fsWords(f).forEach(function (x) { if (x.length > 2 && d.indexOf(x) < 0) d.push(x); }); });
+    return { w: w, j: j, d: d };
+  }
+  function fsScore(q, ix) {
+    var qw = fsWords(q); if (!qw.length) return 1;
+    var qj = qw.join(''), top = 0, i, k;
+    for (i = 0; i < ix.j.length; i++) { var J = ix.j[i]; if (J === qj) return 1000; if (J.indexOf(qj) === 0) top = Math.max(top, 600); else if (qj.length > 1 && J.indexOf(qj) >= 0) top = Math.max(top, 300); }
+    if (top) return top;
+    var sum = 0;
+    for (k = 0; k < qw.length; k++) {
+      var t = qw[k], best = 0, lim = t.length >= 7 ? 2 : 1;
+      for (i = 0; i < ix.w.length && best < 100; i++) {
+        var w = ix.w[i];
+        if (w === t) best = 100;
+        else if (w.indexOf(t) === 0) best = Math.max(best, 70);
+        else if (t.length > 1 && w.indexOf(t) >= 0) best = Math.max(best, 40);
+        else if (t.length >= 4 && best < 20 && (fsDist(t, w, lim) <= lim || (w.length > t.length && fsDist(t, w.slice(0, t.length), lim) <= lim))) best = 20;
+      }
+      for (i = 0; !best && i < ix.j.length; i++) if (t.length > 1 && ix.j[i].indexOf(t) >= 0) best = 30;
+      for (i = 0; !best && i < ix.d.length; i++) if (ix.d[i].indexOf(t) === 0) best = 10;
+      if (!best) return 0;
+      sum += best;
+    }
+    return sum / qw.length;
+  }
+  P.fsearch = { norm: fsNorm, index: fsIndex, score: fsScore };
   function symbolSearch(q, onPick) {             /* onPick: the watchlist's «add» uses the same search, every market */
     var pick = typeof onPick === 'function' ? onPick : applySym;
     var box = h('<div class="pm-ss"><div class="pm-sshead"><input class="pm-in" type="search" autocomplete="off" spellcheck="false"><div class="pm-sscat" role="tablist"></div><div class="pm-sssub"></div></div><div class="pm-ssl" role="listbox"></div><p class="pm-note pm-ssn"></p></div>');
@@ -2283,6 +2406,7 @@
       });
     }
     paintSubs();
+    var SIX = {};
     function names(x) { var I = P.inst(x); return I && I.name && typeof I.name === 'object' ? [I.name.fa, I.name.ckb, I.name.ar, I.name.en].join(' ').toLowerCase() : ''; }
     function source() { return listOf(cat, sub); }
     function listOf(cat, sub) {
@@ -2303,16 +2427,15 @@
       return (IRC ? M.ir : []).concat(M.usdt, xq, M.dom || [], M.fx2 || [], M.gm || [], metal, loc, IRC ? M.irt : [], M.fut || [], M.bs || []);
     }
     function draw() {
-      var raw = inp.value.trim(), s = raw.toUpperCase().replace(/[^A-Z0-9]/g, ''), low = raw.toLowerCase();
+      var raw = inp.value.trim();
       var seen = {}, r = [];
       source().forEach(function (x, i) {
         if (seen[x]) return; seen[x] = 1;
-        var key = x.replace(/[^A-Z0-9]/g, ''), I = P.inst(x) || {}, base = I.base || x, rank;
-        if (!raw) rank = 0;
-        else if (s && (base === s || key === s)) rank = 0;
-        else if (s && (base.indexOf(s) === 0 || key.indexOf(s) === 0)) rank = 1;
-        else if ((s && key.indexOf(s) >= 0) || (low && (names(x).indexOf(low) >= 0 || P.pair(x).toLowerCase().indexOf(low) >= 0 || coinName(base).toLowerCase().indexOf(low) >= 0))) rank = 2;
-        else return;
+        var rank = 0;
+        if (raw) {
+          var ix = SIX[x]; if (!ix) { var I = P.inst(x) || {}, base = I.base || x, f = symInfo(x); ix = SIX[x] = fsIndex([x, base, P.pair(x), coinName(base), names(x), I.quote], [f.d, f.ty, f.ex]); }
+          var sc = fsScore(raw, ix); if (!sc) return; rank = -sc;
+        }
         r.push([rank, i, x]);
       });
       r.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
@@ -2399,6 +2522,14 @@
   }
   var CKTV = [['ksc', 'DRuCJ6Bk-Kurdistani-Style-Cycle'], ['kspiral', 'tECCygHQ-Kurdistani-Bitcoin-Spiral-Historical-Logarithmic-Visualization'], ['kmacro', 'IUgkPeGI-Kurdistani-Macro-Regime']];
   function indDialog(start) {
+    var IIX = {}, CKS = {}; (I.ORDER_CK || []).concat(I.ORDER_OURS || []).forEach(function (id) { CKS[id] = 1; });
+    function indIx(id) {                          /* every name the indicator has, in every language, its short name, its id and its author */
+      if (IIX[id]) return IIX[id];
+      var D = I.DEF[id] || {}, k = LAYERS[id] ? 'ly_' : 'in_', nm = ['en', 'fa', 'ckb', 'ar'].map(function (l) { return P.tr(l, k + id); });
+      nm.push(T(k + id), id.replace(/_/g, ' '), typeof D.short === 'string' ? D.short : '', typeof D.name === 'string' ? D.name : '');
+      if (CKS[id]) nm.push('Coin_Kurd', 'Kurdistani');
+      return (IIX[id] = fsIndex(nm, [T('ind_' + id), P.tr('en', 'ind_' + id)]));
+    }
     var a = active(), box = h('<div class="pm-id"><div class="pm-idhead"><input class="pm-in" type="search" autocomplete="off"><div class="pm-idm" role="tablist"></div><div class="pm-idt"></div><div class="pm-idt pm-idt2"></div></div><div class="pm-idl"></div><h4 class="pm-h4"></h4><div class="pm-ida"></div><div class="pm-tplrow"></div></div>');
     var inp = $('input', box), mains = $('.pm-idm', box), tabs = $('.pm-idt', box), subs = $('.pm-idt2', box), list = $('.pm-idl', box), act = $('.pm-ida', box), main = start === 'strat' ? 'strat' : 'ind', tab = I.OURS ? 'ours' : 'over', sub = 'all';
     inp.placeholder = T('searchInd'); $('.pm-h4', box).textContent = T('activeInds');
@@ -2411,7 +2542,7 @@
       var q = inp.value.trim().toLowerCase(), all = I.ORDER_OVER.concat(I.ORDER_PANE, I.ORDER_COM, I.ORDER_CK, I.ORDER_PROF, I.ORDER_PAT, I.ORDER_SMC, Object.keys(LAYERS), I.ORDER_OURS || []);
       var mine = P.script ? P.script.list().map(function (x) { return x.id; }).filter(function (id) { return MYST.indexOf(id) < 0; }) : []; all = all.concat(mine);
       var ids = q ? all : main === 'opt' ? [] : main === 'smc' ? I.ORDER_SMC : main === 'mine' ? mine : main === 'prof' ? I.ORDER_PROF : main === 'pat' ? I.ORDER_PAT : main === 'strat' ? [] : tab === 'over' ? I.ORDER_OVER : tab === 'pane' ? I.ORDER_PANE : tab === 'com' ? I.ORDER_COM : tab === 'ck' ? I.ORDER_CK : tab === 'ours' ? (I.ORDER_OURS || []) : Object.keys(LAYERS);
-      ids = ids.filter(function (id) { var nm = (LAYERS[id] ? T('ly_' + id) : T('in_' + id)) + ' ' + id + ' ' + T('ind_' + id); return !q || nm.toLowerCase().indexOf(q) >= 0; });
+      if (q) { var SC = {}; ids = ids.filter(function (id) { var v = fsScore(q, indIx(id)); if (v) SC[id] = v; return v > 0; }); ids = ids.map(function (id, i) { return [id, i]; }).sort(function (A, B) { return SC[B[0]] - SC[A[0]] || A[1] - B[1]; }).map(function (A) { return A[0]; }); }
       /* the community list (ind2.js) is long: a row of styles under its tab, each with how many it holds */
       var showSub = !q && main === 'ind' && tab === 'com' && !!I.COMCATS; subs.style.display = showSub ? '' : 'none';
       if (showSub) {
@@ -2423,7 +2554,7 @@
       /* on the price first, then the oscillators (their own pane), each under its own heading whenever a list holds both */
       var isOsc = function (id) { var D = I.DEF[id]; return !!(D && D.pane); }, ovr = ids.filter(function (id) { return !isOsc(id); }), osc = ids.filter(isOsc);
       var split = main === 'ind' && ovr.length && osc.length; if (split) ids = ovr.concat(osc);
-      var sids = main === 'mine' && !q ? MYST : (q || main === 'strat') ? SIDS.filter(function (id) { return !q || (T('sg_' + id) + ' ' + id).toLowerCase().indexOf(q) >= 0; }) : [];
+      var sids = main === 'mine' && !q ? MYST : (q || main === 'strat') ? SIDS.filter(function (id) { return !q || fsScore(q, fsIndex(['en', 'fa', 'ckb', 'ar'].map(function (l) { return P.tr(l, 'sg_' + id); }).concat([T('sg_' + id), id]))) > 0; }) : [];
       list.innerHTML = ids.map(function (id, j) { return (split && (j === 0 || j === ovr.length) ? '<h5 class="pm-idh">' + esc(T(j ? 'cat_pane' : 'cat_over')) + ' <small>' + (j ? osc.length : ovr.length) + '</small></h5>' : '') + '<button type="button" class="pm-idi' + (I.DEF[id] && I.DEF[id].user ? ' pm-usr' : '') + '" data-id="' + id + '"><b>' + esc(LAYERS[id] ? T('ly_' + id) : T('in_' + id)) + '</b><small>' + esc(T('ind_' + id)) + '</small>' + ic('plus') + '</button>'; }).join('') +
         sids.map(function (id) { return '<button type="button" class="pm-idi" data-st="' + id + '"><b>' + esc(T('sg_' + id)) + '</b><small>' + esc(T('stratRun')) + '</small>' + ic('bt') + '</button>'; }).join('');
       if (main === 'opt' && !q) {
@@ -3606,6 +3737,7 @@
       P3.appendChild(sec('c2hLabels'));
       P3.appendChild(row(cb('noOv'), 'c2NoOv'));
       P3.appendChild(row(cb('plus'), 'c2Plus'));
+      P3.appendChild(row(cb('lpct'), 'c2Lpct'));
       P3.appendChild(row(cb('cd'), 'c2Cd'));
       var sv = h('<select class="pm-in pm-cs2s"></select>'), cur = V('last') && V('lastLab') ? 'vl' : V('lastLab') ? 'v' : V('last') ? 'l' : 'h';
       [['vl', T('c2ValLine')], ['v', T('c2Val')], ['l', T('c2Line')], ['h', T('c2vHidden')]].forEach(function (o) { var x = new Option(o[1], o[0]); if (o[0] === cur) x.selected = true; sv.appendChild(x); });
