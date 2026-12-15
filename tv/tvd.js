@@ -530,6 +530,8 @@
     var w = c.querySelector('.cd-in') || c, z = 1; w.style.zoom = '';
     function over() { return w.scrollHeight > c.clientHeight + 2 || w.scrollWidth > c.clientWidth + 2; }
     while (over() && z > 0.56) { z -= 0.04; w.style.zoom = z.toFixed(2); }
+    /* and grows to fill the panel, so no empty band is left under (or over) it */
+    if (z === 1) { while (!over() && z < 1.5) { z += 0.04; w.style.zoom = z.toFixed(2); } if (over()) { z -= 0.04; w.style.zoom = z.toFixed(2); } }
   }
   function pnAir(sc) {
     if (!PN) return; pnHead(sc); pnNoHead(false);
