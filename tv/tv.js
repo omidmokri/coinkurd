@@ -21,7 +21,7 @@
   var TFS = ['1m', '5m', '15m', '1h', '2h', '4h', '1d'];
   var TFN = { '1m': '۱ دقیقه', '5m': '۵ دقیقه', '15m': '۱۵ دقیقه', '1h': '۱ ساعته', '2h': '۲ ساعته', '4h': '۴ ساعته', '1d': 'روزانه' };
   /* every chapter shows five charts, from the big picture down and back; the two sets take turns */
-  var SLOTS = [['4h', '1h', '15m', '1d', '5m'], ['1d', '2h', '5m', '4h', '1m']];
+  var SLOTS = [['4h', '1h', '1d', '15m', '2h'], ['1d', '2h', '4h', '1h', '15m']];
   /* forex on the site has daily reference rates only, too few candles for the indicators: gold, silver and the Nasdaq-100
      run on their perpetual futures, which trade around the clock */
   var SYMS = [
@@ -264,13 +264,29 @@
       var have = {}; L.list.forEach(function (x) { have[x.id] = 1; });
       var ok = IDS.filter(function (id) { return have[id]; }); if (ok.length) IDS = ok;
       Object.keys(TFMAP).forEach(function (tf) { var a = TFMAP[tf].filter(function (id) { return have[id]; }); if (a.length) TFMAP[tf] = a; });
-      return L;
-    }).catch(function () { var c = null; try { c = JSON.parse(ls.get('ek_ours_list')); } catch (e) { } if (c && c.list) { OURS = c; regList(c); } return c; });
+      mkPool(L); return L;
+    }).catch(function () { var c = null; try { c = JSON.parse(ls.get('ek_ours_list')); } catch (e) { } if (c && c.list) { OURS = c; regList(c); mkPool(c); } return c; });
+  }
+  /* every indicator of the channel that draws on the price chart, in turn (Omid, Dec 15: «115 تا اندیکاتور داری فقط تو چسبیدی به همین یکی؟»);
+     Bitcoin-only long-cycle models and screeners stay out of a live chart */
+  var POOL = [], SKIP = /screener|spiral|s2f|power-law|rainbow|hodl|btc-log|bitcoin-atl|bitcoin-etf|onchain|on-chain|mvrv|cycle|institutional|performance|sector|movement|backtesting|btc-strategy|btc-quant|jackpot-v6/;
+  function mkPool(L) {
+    var lead = ['kurdistan-eagle-v2', 'kurdistan-roj', 'kurdistan-eagle-pro', 'kurdistan-omid-d-mokri', 'kurdistan-scalp-eagle', 'kurdistani-mokri'];
+    var rest = L.list.filter(function (x) { return x && x.id && x.style && x.style.pane === 'price' && !SKIP.test(x.id) && lead.indexOf(x.id) < 0 && !/-md3po$/.test(x.id); }).map(function (x) { return x.id; });
+    var P = [], j = 0; lead.filter(function (id) { return L.list.some(function (x) { return x.id === id; }); }).forEach(function (id) { P.push(id); for (var k = 0; k < 3 && j < rest.length; k++) P.push(rest[j++]); });
+    POOL = P.concat(rest.slice(j));
+  }
+  function tfsOf(id) { var x = OURS && OURS.list.filter(function (y) { return y.id === id; })[0]; return (x && x.tfs) || TFS; }
+  function poolNext(tf) {   /* the next indicator in turn that runs on this timeframe */
+    if (!POOL.length) return null;
+    var i = +ls.get('tv_ind') || 0;
+    for (var k = 0; k < POOL.length; k++) { var id = POOL[(i + k) % POOL.length]; if (tfsOf(id).indexOf(tf) >= 0) { ls.set('tv_ind', String(i + k + 1)); return id; } }
+    return null;
   }
   function iname(id) { return INAME[id] || id.replace(/-/g, ' '); }
   var IND = {}, SIG = {};
   function indData(sym, tf, id) {   /* what the indicator's own code produced on Omid's server, nothing of the code itself */
-    var k = sym + '|' + tf + '|' + id, c = IND[k]; if (c && Date.now() - c.at < 120e3) return c.p;
+    var k = sym + '|' + tf + '|' + id, c = IND[k]; if (c && Date.now() - c.at < (c.good ? 600e3 : 120e3)) return c.p;
     var q = 'ind/' + id + '?s=' + encodeURIComponent(sym) + '&tf=' + tf;
     function get(n) {   /* the server answers queued/not_ready while it computes a new symbol or timeframe: ask again a few times */
       return J(SRV + q, 25000).then(null, function () { return J(API + q, 25000); }).then(function (j) {
@@ -282,6 +298,7 @@
       if (j && j.error) IND[k].at = Date.now() - 100e3;
       var s = (j && Array.isArray(j.signals) ? j.signals : []).filter(function (x) { return x && (x.side === 'buy' || x.side === 'sell') && isFinite(x.t); }), l = s[s.length - 1];
       SIG[k] = { side: l ? l.side : null, t: l ? l.t : null, entry: l ? +l.entry : null, asOf: j && j.asOf, ok: true };
+      if (j && !j.error && IND[k]) IND[k].good = 1;
       return { lines: (j && j.lines) || {}, sig: s, segs: (j && j.segs) || [], ok: true };
     }, function () { SIG[k] = { ok: false }; return { lines: {}, sig: [], segs: [], ok: false }; });
     IND[k] = { at: Date.now(), p: p }; return p;
@@ -346,13 +363,25 @@
     }, 400);
     return true;
   }
-  frame.addEventListener('load', function () { cleanFrame(); if (!toChart() && cur && cur.scroll) autoScroll(cur.dur); });
+  var FL = 0;
+  frame.addEventListener('load', function () {
+    FL++; cleanFrame();
+    if (cur && cur.fcss) try { var fd = frame.contentDocument, fs = fd.createElement('style'); fs.textContent = cur.fcss; fd.head.appendChild(fs); frame.contentWindow.scrollTo(0, 0); } catch (e) { }
+    if (!toChart() && cur && cur.scroll) autoScroll(cur.dur);
+  });
+  /* the next page loads hidden, behind the title card; it goes on air only once it has drawn (Omid, Dec 15: never a blank screen) */
+  function preload(url) {
+    return new Promise(function (res) {
+      var n0 = FL, t0 = Date.now(); clearInterval(scrollT); lastUrl = url; frame.src = url;
+      (function poll() { if (FL > n0) return setTimeout(res, 1500); if (Date.now() - t0 > 15000) return res(); setTimeout(poll, 200); })();
+    });
+  }
   var lastUrl = '';
   function showFrame(url, mode) {
     clearInterval(scrollT);
-    if (url !== lastUrl || url.indexOf('/market/') >= 0) { lastUrl = url; frame.src = url; }
+    if (url !== lastUrl) { lastUrl = url; frame.src = url; }
     scr.className = 'tv-scr'; void scr.offsetWidth;
-    setTimeout(function () { scr.className = 'tv-scr on ' + (mode || 'front') + (cur && cur.hold ? ' hold' : ''); }, 60);
+    setTimeout(function () { scr.className = 'tv-scr on ' + (mode || 'front'); }, 60);
     G.busy(mode === 'front');                               /* the 3D world behind a full screen needs few frames */
   }
   function hideFrame() {
@@ -371,7 +400,7 @@
     /* layout boxes only: the words' own entrance animations move them for a moment and must not count as overflow */
     function over() { var a = w.getBoundingClientRect(), b = c.getBoundingClientRect(); return a.height > b.height + 2; }
     while (over() && z > 0.78) { z -= 0.04; w.style.zoom = z.toFixed(2); }
-    var rows = w.querySelectorAll('.lst>div,.an>div,.wl-row:not(.big),.net-tx'), k = rows.length - 1;   /* text never smaller than readable: the last rows go instead */
+    var rows = w.querySelectorAll('.lst>div,.an>div,.wl-row:not(.big),.net-tx,.sc2 li:nth-child(n+2)'), k = rows.length - 1;   /* text never smaller than readable: the last rows go instead */
     while (over() && k > 0) rows[k--].style.display = 'none';
   }
   function prog(dur) {
@@ -405,8 +434,14 @@
       var held = new Promise(function (r) { setTimeout(r, TC_MS); });
       Promise.all([Promise.resolve(sc.prep ? sc.prep(sc) : null).catch(function () { }), held]).then(function () {
         if (cur !== sc) return;
-        tc.classList.remove('on');
         if (sc.bad) { clearTimeout(timer); next(); return; }
+        if (!sc.url) return 1;
+        return preload(sc.url).then(function () { return sc.hold ? waitReady(sc, 20000) : 1; });
+      }).then(function (ok) {
+        if (cur !== sc || ok === undefined) return;
+        if (!ok) { clearTimeout(timer); next(); return; }   /* a chart that never got ready: the next scene, the title card still up */
+        tc.classList.remove('on');
+        clearTimeout(timer); timer = setTimeout(next, sc.dur * 1000);
         try { if (sc.set) sc.set(); else G.warp({}); } catch (e) { }
         if (sc.url) showFrame(sc.url, sc.mode); else hideFrame();
         var html = ''; try { html = sc.card ? sc.card(sc) : ''; } catch (e) { html = ''; }
@@ -418,7 +453,7 @@
         if (sc.after) try { sc.after(sc); } catch (e) { }
       });
     });
-    clearTimeout(timer); timer = setTimeout(next, sc.dur * 1000 + TC_MS);
+    clearTimeout(timer); timer = setTimeout(next, sc.dur * 1000 + TC_MS + 40000);   /* only if the scene never went on air */
   }
   var TC_MS = 4600;
   /* the channel's QR: about once an hour, for a short while over the footer's corner, then it fades away (Omid, Dec 15) */
@@ -432,6 +467,7 @@
     qrMoment();
     if (!QUEUE.length) chapter();
     var sc = QUEUE.shift(); if (!sc) sc = quoteScene();
+    for (var w = 0; w < QUEUE.length && w < 4; w++) if (QUEUE[w] && QUEUE[w].hold && QUEUE[w].sym && QUEUE[w].id) { indData(QUEUE[w].sym.s, QUEUE[w].tf, QUEUE[w].id); break; }
     play(sc);
   }
   function push(a) { Array.prototype.push.apply(QUEUE, a.filter(Boolean)); }
@@ -450,9 +486,10 @@
     var u = path + (path.indexOf('#') >= 0 ? '' : (path.indexOf('?') >= 0 ? '&' : '?') + 'lang=fa');
     if (path.indexOf('#') >= 0) u = path.replace('#', '?lang=fa#');
     if (path === '/battle/') u = '/battle/?stream=1&lang=fa';
-    var battle = path === '/battle/', front = true, facts = '';   /* every page full screen, readable; never a small floating page (Omid, Dec 15) */
+    var battle = path === '/battle/', front = true, facts = '', swap = /^\/swap\//.test(path);   /* every page full screen, readable; never a small floating page (Omid, Dec 15) */
     return Object.assign({ title: p[1], kicker: k || 'گشتی در انتخاب', desc: p[2], url: u, dur: battle ? 90 : front ? 48 : 52, mode: front ? 'front' : 'holoL',
-      scroll: path.indexOf('#') < 0 && !battle && !/^\/(market|station|world|bubbles|heatmap|charts)\//.test(path), qr: 'https://' + SITE + path,
+      scroll: path.indexOf('#') < 0 && !battle && !swap && !/^\/(market|station|world|bubbles|heatmap|charts)\//.test(path), qr: 'https://' + SITE + path,
+      fcss: swap ? '#sw-main>section:not(#sw-app),.sw-mob,.sw-mob-b,#sw-hist,#sw-rep,#sw-track{display:none!important}#sw-main{zoom:1.28;max-width:760px!important;margin:0 auto!important;padding-top:8px!important}.sw-hero{margin-bottom:6px!important}' : '',
       set: function () { warp(null, 16); },
       card: front ? null : function () { return '<div class="cd side-only">' + K(k || 'گشتی در انتخاب') + '<h2>' + kin(esc(p[1])) + '</h2><p>' + esc(p[2]) + '</p>' + (facts ? '<div class="gl facts">' + facts + '</div>' : '') + '</div>'; } }, extra || {});
   }
@@ -508,20 +545,19 @@
   function usable(tf, id, dt) {   /* data from the indicator's own run, and (except Mokri's structure lines) a signal that is not ancient */
     if (!dt || !dt.ok) return false;
     if (!(dt.sig.length || dt.segs.length || Object.keys(dt.lines || {}).length)) return false;
-    if (/mokri$/.test(id) && !/omid/.test(id)) return true;
-    var s = dt.sig[dt.sig.length - 1]; return !!s && Date.now() / 1000 - s.t < 300 * (TFSEC[tf] || 3600);
+    return true;
   }
   function pickCombo(sc) {   /* the planned chart if it is good; otherwise the same timeframe's other indicator, then Bitcoin, then Eagle on 4h/1D */
     var C = [], seen = {};
     function add(sym, tf, id) { var k = sym.s + '|' + tf + '|' + id; if (sym && id && !seen[k]) { seen[k] = 1; C.push([sym, tf, id]); } }
-    add(sc.sym, sc.tf, sc.id); (TFMAP[sc.tf] || []).forEach(function (id) { add(sc.sym, sc.tf, id); });
-    (TFMAP[sc.tf] || []).forEach(function (id) { add(SYMS[0], sc.tf, id); });
+    add(sc.sym, sc.tf, sc.id); for (var q = 0; q < 3; q++) add(sc.sym, sc.tf, poolNext(sc.tf));
+    add(SYMS[0], sc.tf, sc.id); add(SYMS[0], sc.tf, poolNext(sc.tf));
     add(sc.sym, '4h', 'kurdistan-eagle-v2'); add(SYMS[0], '4h', 'kurdistan-eagle-v2'); add(SYMS[0], '1d', 'kurdistan-eagle-v2');
     var i = 0;
     return (function nx() {
       if (i >= C.length || cur !== sc) return Promise.resolve(false);
       var c = C[i++];
-      return within(indData(c[0].s, c[1], c[2]), 7000).then(function (dt) {
+      return within(indData(c[0].s, c[1], c[2]), 9000).then(function (dt) {
         if (!usable(c[1], c[2], dt)) return nx();
         sc.sym = c[0]; sc.tf = c[1]; sc.id = c[2]; sc.title = c[0].n + ' • ' + TFN[c[1]] + ' • ' + iname(c[2]); return true;
       });
@@ -571,12 +607,10 @@
       if (!c) { clearTimeout(timer); next(); return; }   /* not ready: the next scene, never an empty chart or a loading line */
       mkcss(); try { c.chart.applyOptions({ layout: { fontSize: 15 } }); } catch (e) { }
       var n = c.bars.length; try { c.chart.timeScale().setVisibleLogicalRange({ from: n - 95, to: n + 6 }); } catch (e) { }
-      setTimeout(function () { if (cur === sc) scr.classList.remove('hold'); }, 900);
       indData(sc.sym.s, sc.tf, sc.id).then(function (dt) {
         later(function () {
-          var B = c.bars, N = B.length, s0 = (dt.sig || [])[dt.sig.length - 1], mokri = /mokri$/.test(sc.id) && !/omid/.test(sc.id);
-          if (s0) {
-            var i = barAt(B, s0.t); if (i < 0 || N - i > 400) return;
+          var B = c.bars, N = B.length, s0 = (dt.sig || [])[dt.sig.length - 1], i = s0 ? barAt(B, s0.t) : -1;
+          if (s0 && i >= 0 && N - i <= 400) {
             var b = B[i], entry = isFinite(s0.entry) && s0.entry > 0 ? s0.entry : b.c, now = B[N - 1].c, ch = (now / entry - 1) * 100, buy = s0.side === 'buy', k = N - 1 - i;
             zoomTo(c, Math.max(0, i - 30), Math.min(N + 4, i + 12), 4500).then(function () {
               if (cur !== sc) return;
@@ -585,21 +619,50 @@
                 'قیمت ورود: <i>' + px(entry) + '</i><br>از آن لحظه تا الان: <span style="font-weight:900">' + pct(ch) + '</span>' +
                 '<small>خروجی کد خود اندیکاتور است؛ توصیهٔ مالی نیست.</small>', buy ? '' : 'sell');
               SND.cue('signal', buy);
-              later(function () { clearMark(); zoomTo(c, N - 95, N + 6, 3200); }, 15000);
+              later(function () { clearMark(); zoomTo(c, N - 95, N + 6, 3200).then(function () { later(function () { lineStory(sc, c, true); }, 2500); }); }, 15000);
             });
-          } else if (mokri) {
-            zoomTo(c, N - 48, N + 6, 4000).then(function () {
-              if (cur !== sc) return;
-              mark(c, N - 1, null, '<b>' + esc(iname(sc.id)) + ' • ساختار بازار</b>مکری روی تایم‌فریم ' + esc(TFN[sc.tf]) + ' خط‌های ساختار را می‌کشد: سقف‌ها و کف‌های مهمی که قیمت به آن‌ها واکنش نشان می‌دهد. شکست هر خط یعنی تغییر ساختار.<small>خروجی کد خود اندیکاتور است؛ توصیهٔ مالی نیست.</small>', 'info');
-              later(function () { clearMark(); zoomTo(c, N - 95, N + 6, 3200); }, 15000);
-            });
-          }
+          } else lineStory(sc, c, false);
         }, STREAM ? 15000 : 12000);
       });
     });
   }
+  /* a trend line the indicator drew: where it starts, which way it runs, what it means (Omid, Dec 15:
+     «وقتی یه ترند لاین داری نشون میدی نباید بگی از اینجا شروع شده ترند لاینه؟») */
+  function lineAt(c) {
+    var r = c.series && c.series.tv0, G = r && r.pine && r.pine.sc && r.pine.sc.G, B = c.bars, N = B.length, best = null;
+    (G || []).forEach(function (l) {
+      if (!l || !isFinite(l.x1) || !isFinite(l.x2) || !isFinite(l.y1) || !isFinite(l.y2) || l.x2 === l.x1) return;
+      var a = l.x1 < l.x2 ? l : { x1: l.x2, y1: l.y2, x2: l.x1, y2: l.y1 }, i1 = barAt(B, a.x1), i2 = barAt(B, a.x2);
+      if (i1 < 0 || N - i1 > 260 || i2 - i1 < 6) return;
+      if (Math.abs(a.y2 - a.y1) / a.y1 < 0.002) return;   /* a flat level is not a trend line */
+      var sc2 = i2 - i1 + (i2 > N - 40 ? 200 : 0);   /* long lines that still reach the recent candles first */
+      if (!best || sc2 > best.s) best = { s: sc2, i1: i1, i2: i2, y1: a.y1, y2: a.y2 };
+    });
+    return best;
+  }
+  function lineStory(sc, c, after) {
+    if (cur !== sc) return;
+    var B = c.bars, N = B.length, L = lineAt(c), nm = esc(iname(sc.id));
+    if (L) {
+      var up = L.y2 > L.y1, slope = (L.y2 - L.y1) / Math.max(1, L.i2 - L.i1), lv = L.y1 + slope * (N - 1 - L.i1), now = B[N - 1].c, above = now >= lv, k = N - 1 - L.i1;
+      zoomTo(c, Math.max(0, L.i1 - 12), N + 6, 4500).then(function () {
+        if (cur !== sc) return;
+        mark(c, L.i1, L.y1, '<b>خط روند از این‌جا شروع شده</b>' + nm + ' این خط ' + (up ? 'صعودی' : 'نزولی') + ' را ' + fn(k, 0) + ' کندل پیش، از ' + (up ? 'کف' : 'سقف') + ' <i>' + px(L.y1) + '</i> کشیده است.<br>' +
+          'قیمت الان ' + (above ? 'بالای' : 'زیر') + ' خط است (خط حدود <i>' + px(lv) + '</i>)؛ ' +
+          (up ? (above ? 'تا وقتی بالای آن بماند، روند صعودی سر پاست.' : 'شکستن خط صعودی یعنی ضعف خریدارها.') : (above ? 'عبور از خط نزولی یعنی فشار فروش کم شده.' : 'تا وقتی زیر آن بماند، فروشنده‌ها دست بالا را دارند.')) +
+          '<small>خروجی کد خود اندیکاتور است؛ توصیهٔ مالی نیست.</small>', 'info');
+        later(function () { clearMark(); zoomTo(c, N - 95, N + 6, 3200); }, 15000);
+      });
+    } else if (!after) {
+      zoomTo(c, N - 60, N + 6, 4000).then(function () {
+        if (cur !== sc) return;
+        mark(c, N - 1, null, '<b>' + nm + '</b>روی ' + esc(sc.sym.n) + '، تایم‌فریم ' + esc(TFN[sc.tf]) + '. خط‌ها، ناحیه‌ها و رنگ کندل‌ها همان چیزی است که کد خود اندیکاتور روی این چارت کشیده است.<small>توصیهٔ مالی نیست.</small>', 'info');
+        later(function () { clearMark(); zoomTo(c, N - 95, N + 6, 3200); }, 15000);
+      });
+    }
+  }
   function chartScene(sym, tf, extra) {
-    var ids = TFMAP[tf] || [IDS[0]], id = ids[(CH + VIEW) % ids.length]; VIEW++;
+    var ids = TFMAP[tf] || [IDS[0]], id = poolNext(tf) || ids[(CH + VIEW) % ids.length]; VIEW++;
     return Object.assign({ sym: sym, tf: tf, id: id, title: sym.n + ' • ' + TFN[tf] + ' • ' + iname(id), kicker: 'بازار زنده • اندیکاتور کانال', sting: 'بازار زنده', hold: 1,
       desc: 'دقیقاً همان‌طور که کد اندیکاتور رسم می‌کند', dur: 58, mode: 'front', qr: shareUrl(sym, tf, id), qrl: SITE + '/market',
       url: '/market/?mshell=0&lang=fa&tv=1&k=' + (VIEW % 9),
@@ -668,7 +731,7 @@
     if (dv && dv.avg_funding != null && sym.c) (dv.avg_funding > 0.02 ? bear : bull).push('فاندینگ میانگین ' + fn(dv.avg_funding * 100, 3) + '٪؛ ' + (dv.avg_funding > 0.02 ? 'لانگ‌ها شلوغ‌اند.' : 'اهرم شلوغ نیست.'));
     if (e && sym.c === 'BTC') (e.t >= 0 ? bull : bear).push('آخرین روز ETFها: ' + (e.t > 0 ? '+' : '') + fn(e.t, 0) + ' میلیون دلار.');
     if (calNext) bear.push('رویداد مهم پیش رو: ' + evName(calNext) + '؛ نوسان اطراف انتشارش بالا می‌رود.');
-    return '<div class="cd wide">' + K('اگر این شود، آن می‌شود') + '<h2>' + kin(esc(sym.n) + (price ? ' • ' + px(price) : '')) + '</h2><div class="two"><div class="gl bull" style="animation-delay:.6s"><h4 class="up">▲ سناریوی صعودی</h4><ul>' + bull.slice(0, 4).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div><div class="gl bear" style="animation-delay:.9s"><h4 class="dn">▼ سناریوی نزولی</h4><ul>' + bear.slice(0, 4).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div><p class="note">تصویری از شرایط همین لحظه؛ نه پیش‌بینی و نه توصیهٔ مالی.</p></div>';
+    return '<div class="cd wide scn">' + K('اگر این شود، آن می‌شود') + '<h2>' + kin(esc(sym.n) + (price ? ' • ' + px(price) : '')) + '</h2><div class="sc2"><div class="gl bull" style="animation-delay:.6s"><h4 class="up">▲ سناریوی صعودی</h4><ul>' + bull.slice(0, 3).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div><div class="gl bear" style="animation-delay:.9s"><h4 class="dn">▼ سناریوی نزولی</h4><ul>' + bear.slice(0, 3).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div><p class="note">تصویری از شرایط همین لحظه؛ نه پیش‌بینی و نه توصیهٔ مالی.</p></div>';
   }
   function cardConsensus(sym) {
     var cells = [];
@@ -851,7 +914,7 @@
     if (!top || (cur && cur.brk)) return;
     SND.cue('news');
     interrupt([{ brk: 1, title: top.tfa || top.title, kicker: 'خبر فوری', sting: 'خبر فوری', desc: top.source || '', dur: 24, set: function () { warp(0xf472b6, 34); }, card: function () { return cardBreaking(top); }, qr: 'https://' + SITE + '/crypto-news/', qrl: SITE + '/crypto-news' },
-      chartScene(SYMS[0], '5m', { title: 'واکنش بیت‌کوین به خبر', kicker: 'بعد از خبر' })]);
+      chartScene(SYMS[0], '15m', { title: 'واکنش بیت‌کوین به خبر', kicker: 'بعد از خبر' })]);
     alertChip('خبر فوری');
   }
   function checkCal() {
@@ -874,7 +937,7 @@
     var ch = (now[1] / old[1] - 1) * 100; if (Math.abs(ch) < 1.2) return;
     moveAt = Date.now();
     interrupt([{ brk: 1, title: 'بیت‌کوین ' + pct(ch) + ' در ۱۵ دقیقه', kicker: 'حرکت تند بازار', sting: 'حرکت تند', dur: 20, set: function () { warp(ch > 0 ? 0x34d399 : 0xf472b6, 40); }, card: function () { return cardMove(ch); } },
-      chartScene(SYMS[0], '5m', { kicker: 'حرکت تند بازار' }), pageScene('/charts/liquidation-heatmap/', 'حرکت تند بازار', { dur: 45, mode: 'front' })]);
+      chartScene(SYMS[0], '15m', { kicker: 'حرکت تند بازار' }), pageScene('/charts/liquidation-heatmap/', 'حرکت تند بازار', { dur: 45, mode: 'front' })]);
     alertChip('حرکت تند');
   }
   function checkWhale() {   /* a fresh labelled move of $50M or more: the whale cue and its card, at most every half hour */
