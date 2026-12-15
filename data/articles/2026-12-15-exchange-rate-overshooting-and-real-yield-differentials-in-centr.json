@@ -1,0 +1,986 @@
+{
+ "slug": "2026-12-15-exchange-rate-overshooting-and-real-yield-differentials-in-centr",
+ "date": "2026-12-15",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-15T20:58:32+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "EURUSD",
+  "GBPUSD",
+  "USDJPY",
+  "DXY",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 105.92,
+   "chg_1d": 0.39,
+   "chg_1w": 1.22,
+   "chg_1m": 2.67,
+   "chg_1y": 7.7,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-14",
+   "close": 1.0754,
+   "chg_1d": -0.61,
+   "chg_1w": -1.02,
+   "chg_1m": -2.7,
+   "chg_1y": -8.26,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "GBPUSD",
+   "name": "GBP/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-14",
+   "close": 1.2873,
+   "chg_1d": -0.65,
+   "chg_1w": -0.87,
+   "chg_1m": -2.68,
+   "chg_1y": -3.52,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-14",
+   "close": 161.865,
+   "chg_1d": 0.41,
+   "chg_1w": 0.89,
+   "chg_1m": 1.17,
+   "chg_1y": 4.03,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-14",
+   "close": 4.859,
+   "chg_1d": -0.49,
+   "chg_1w": -2.9,
+   "chg_1m": -4.78,
+   "chg_1y": 17.34,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-11",
+   "close": 4.88,
+   "chg_1m": -0.1,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   [
+    [
+     9,
+     10
+    ],
+    [
+     9,
+     11,
+     10
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ],
+    [
+     17
+    ]
+   ],
+   [
+    [
+     18
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     9,
+     18
+    ],
+    [],
+    [
+     19
+    ]
+   ],
+   [
+    [
+     8,
+     18
+    ],
+    [
+     8
+    ],
+    [
+     2
+    ],
+    [],
+    [],
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    [
+     8,
+     11
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    8,
+    18
+   ],
+   [
+    3
+   ],
+   [],
+   [
+    9,
+    10
+   ]
+  ],
+  "mistakes": [
+   [
+    18
+   ],
+   [],
+   [
+    11,
+    12
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "terms": [
+   [
+    9,
+    10
+   ],
+   [
+    18
+   ],
+   [
+    11
+   ],
+   [
+    19
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "4.681 - 5.7",
+      "result": "-1.019",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.831 - 4.681",
+      "result": "0.15",
+      "given": {}
+     }
+    ],
+    [],
+    [
+     {
+      "expr": "50000 × 1.0 ÷ 100",
+      "result": "500",
+      "given": {
+       "hypothetical account (USD)": 50000.0,
+       "hypothetical risk per trade (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "500 ÷ 0.0080",
+      "result": "62500",
+      "given": {
+       "risk capital (USD)": 500.0,
+       "hypothetical stop distance (USD)": 0.008
+      }
+     }
+    ],
+    [
+     {
+      "expr": "0.0080 ÷ 1.0754 × 100",
+      "result": "0.7439",
+      "given": {
+       "hypothetical stop distance (USD)": 0.008
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1.0754 - 0.0200",
+      "result": "1.0554",
+      "given": {
+       "target distance (USD)": 0.02
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Exchange Rate Overshooting and Real Yield Differentials in Central Bank Windows",
+   "dek": "A theoretical and practical guide to currency overshooting models, real rate differentials, and quantitative trade structuring during major central bank policy decisions.",
+   "sections": [
+    {
+     "h": "1. Macro Context: Triple Central Bank Meetings and Dollar Resurgence",
+     "t": [
+      "On December 14, 2026, the US dollar index closed at 105.92, while EUR/USD closed at 1.0754 according to the European Central Bank reference rate.",
+      "The target range for the federal funds rate stands at 4.0–4.25%. Less than one week after the Federal Open Market Committee raised borrowing costs by 25 basis points, New York Federal Reserve President John Williams stated that further policy tightening remains likely to achieve the dual mandate, projecting that unemployment could fall to 3.75% and inflation return to the 2% target by 2029.",
+      "Market-implied probabilities derived from Kalshi prediction markets price a 79.3% chance of another 25 basis point rate increase at the January 27, 2027 meeting, with an 18.2% probability of a pause. For the March 17, 2027 meeting, market pricing assigns a 55.7% probability to a 25 basis point hike and a 36.0% probability to unchanged rates.",
+      "In Canada, annual inflation dropped to 2.4% in November from 3.1% in October, driven by a 13.6% monthly decline in gasoline prices, which reinforced expectations for the Bank of Canada to pause rate increases. In the United Kingdom, regular earnings growth decelerated to 3.4% in the three months to October, showing zero growth once adjusted for inflation, alongside an unemployment rate of 4.7%.",
+      "The 10-year Treasury yield closed at 4.859% on December 14, 2026, before settling at 4.831% on December 15, while the policy-sensitive 2-year yield fell to 4.681%. Meanwhile, the November producer price index recorded an annual rate of 5.7%, demonstrating that wholesale price pressures remain elevated despite falling energy prices."
+     ]
+    },
+    {
+     "h": "2. Theoretical Framework: The Dornbusch Overshooting Model",
+     "t": [
+      "The exchange rate overshooting model, developed by economist Rudi Dornbusch, provides a theoretical explanation for high levels of exchange rate volatility. The model explains why exchange rates initially move far beyond their long-run equilibrium level when an exogenous variable changes.",
+      "The Dornbusch framework is constructed on core assumptions: perfect capital mobility under uncovered interest rate parity, rational expectations among market participants, and an asymmetry in adjustment speeds between financial asset markets and real goods markets. Prices for physical goods and services are sticky and slow to change in the short run.",
+      "Under uncovered interest rate parity, the expected return on domestic bank deposits must equal the expected return on foreign currency deposits after accounting for anticipated currency appreciation or depreciation. If an economy maintains higher interest rates than its trading partners, investors can only remain indifferent between holding the two currencies if the higher-yielding currency is expected to depreciate over the holding period.",
+      "Sticky domestic goods prices are slow to adjust in the short run when an exogenous variable changes. Because adjustment lags in some parts of the economy induce compensating volatility in others, the short-term effect on the exchange rate can be greater than the long-run effect, causing the exchange rate to overshoot its long-term equilibrium value.",
+      "The initial overshooting of exchange rates derives from differential adjustment speeds of markets, consistent with uncovered interest rate parity and rational expectations. Over time, as goods prices adjust, the exchange rate moves back toward its long-term equilibrium value."
+     ]
+    },
+    {
+     "h": "3. Empirical Evidence: Real Yield Differentials vs Nominal Exchange Rates",
+     "t": [
+      "An empirical study investigated the transmission of monetary policy shocks. The authors demonstrated that contractionary shocks to U.S. monetary policy lead to persistent appreciations in U.S. nominal and real exchange rates, accompanied by persistent deviations from uncovered interest rate parity.",
+      "Empirical research analyzed both conventional and unconventional monetary policy shocks. The authors found empirical support for the Dornbusch overshooting hypothesis, demonstrating that changes in expected real interest rates play an important role in the transmission of monetary policy shocks.",
+      "Research on interest rate rules for monetary policy revealed that the deviation of the real exchange rate from its steady state depends on the present value of a weighted sum of inflation and output gap differentials.",
+      "In a rational expectations present-value model, an asset price manifests near-random walk behavior if fundamentals are I(1) and the discount factor is near one. However, the data show that the exchange rate helps predict these fundamentals.",
+      "Research links the U.S. dollar's valuation in FX markets to the convenience yield that foreign investors derive from holding U.S. safe assets. A widening of the Treasury basis coincides with an immediate appreciation and a subsequent depreciation of the dollar.",
+      "Research examining central bank intervention in Colombia showed that exchange rate intervention was ineffective in reversing or slowing down domestic currency appreciation during periods of overheating, as large-scale intervention became incompatible with meeting the inflation target, and currency derivative markets played a key role in blunting effectiveness."
+     ]
+    },
+    {
+     "h": "4. Practical Application: Constructing Real Interest Rate Differential Trades",
+     "t": [
+      "The Fisher equation states that the real interest rate is approximately the nominal interest rate minus the inflation rate.",
+      "The yield on the 2-year Treasury note reacts most to short-term Federal Reserve interest rate policy, and the real interest rate is approximately the nominal interest rate minus the inflation rate.",
+      "The real interest rate is approximately the nominal interest rate minus the inflation rate. When exogenous variables change, differential adjustment speeds between markets can cause exchange rates to overshoot in the short term.",
+      "Step four involves mapping the spot exchange rate distance from its multi-week moving baseline. When the spot rate exhibits a rapid deviation following a policy decision, traders do not immediately enter the market in the direction of the breakout. Instead, they wait for the exhaustion of the initial overshooting impulse, preparing to structure mean-reversion positions toward the equilibrium rate as sticky goods prices begin their gradual adjustment.",
+      "Foreign exchange options are derivative financial instruments that give the right but not the obligation to exchange money denominated in one currency into another currency at a pre-agreed exchange rate on a specified date."
+     ]
+    },
+    {
+     "h": "5. Worked Example: Evaluating EUR/USD and USD/JPY Skew Ahead of Policy Decisions",
+     "t": [
+      "We evaluate a quantitative measurement using available market data on December 15, 2026. The 2-year US Treasury yield stands at 4.681%, while annual producer price inflation is 5.7%. Applying the Fisher equation, we determine the US short-term real wholesale yield.",
+      "The resulting real wholesale yield of -1.019% illustrates that elevated nominal rates can still coincide with negative real yields when wholesale price pressures remain high. To evaluate yield curve structure, we calculate the slope between the 10-year Treasury yield of 4.831% and the 2-year yield of 4.681%.",
+      "Next, we structure a position sizing model on EUR/USD, which closed at 1.0754 on December 14, 2026.",
+      "Consider a hypothetical professional trading account with an equity balance of 50,000 USD. The trader establishes a risk parameter of 1.0% of account equity per trade, calculating the capital allocation at risk.",
+      "To structure an overshooting trade on EUR/USD, we divide the total risk capital by the price distance to derive the base currency position size.",
+      "We compute the percentage distance of the stop-loss relative to the entry price of 1.0754 to verify volatility parameters.",
+      "Subtracting this target distance of 0.0200 from the entry level of 1.0754 yields a target exit price of 1.0554, providing a quantitative trade setup anchored in risk management principles."
+     ]
+    },
+    {
+     "h": "6. Risk Management & Execution Checklist: Managing Event-Driven Liquidity Gaps",
+     "t": [
+      "On December 15, 2026, safe-haven demand drove US Treasury yields lower as equity markets experienced selling pressure, pushing the 30-year yield down to 5.235%. Interest rate parity relationships do not always hold.",
+      "Avoid placing unhedged stop-loss orders directly at major technical support or resistance levels immediately ahead of an interest rate decision, as liquidity sweeps can trigger stops during overshooting spikes before prices reverse toward equilibrium."
+     ]
+    }
+   ],
+   "checklist": [
+    "Verify the exact scheduled release times for central bank rate announcements and subsequent press conferences.",
+    "Calculate the 2-year real interest rate differential using local benchmark yields minus recent inflation data.",
+    "Review market-implied policy probabilities on prediction markets such as Kalshi to evaluate consensus expectations.",
+    "Determine position size in advance by dividing the fixed dollar risk budget by the price distance to the technical stop-loss.",
+    "The post-announcement overshooting expansion tends to adjust toward long-run equilibrium."
+   ],
+   "mistakes": [
+    "Confusing nominal interest rates with real interest rates, which leads to misinterpreting currency yield advantages under high inflation.",
+    "Entering market orders during the initial seconds of a central bank statement, which exposes accounts to extreme spread widening and slippage.",
+    "Assuming uncovered interest rate parity holds continuously in the short term, ignoring persistent empirical deviations documented in economic literature.",
+    "Assuming short-term exchange rate overshooting will persist rather than adjusting toward long-run equilibrium."
+   ],
+   "terms": [
+    [
+     "Exchange Rate Overshooting",
+     "A macroeconomic phenomenon where the short-term nominal exchange rate moves past its long-run equilibrium level following a policy shock due to sticky prices in goods markets."
+    ],
+    [
+     "Real Interest Rate",
+     "The rate of interest received by an investor after subtracting the rate of inflation, as described by the Fisher equation."
+    ],
+    [
+     "Uncovered Interest Rate Parity",
+     "A theoretical no-arbitrage condition stating that the difference in interest rates between two countries equals the expected change in their spot exchange rates."
+    ],
+    [
+     "Foreign Exchange Option",
+     "A financial derivative instrument granting the holder the right, but not the obligation, to exchange currencies at a specified exchange rate on a fixed date."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "اورشوتینگ نرخ ارز و مابه‌التفاوت بازده واقعی در پنجره‌های تصمیم‌گیری بانک مرکزی",
+   "dek": "راهنمای نظری و کاربردی برای مدل‌های اورشوتینگ ارز، مابه‌التفاوت نرخ واقعی و ساختاردهی کمی معاملات در طول تصمیمات کلیدی سیاست پولی بانک‌های مرکزی.",
+   "sections": [
+    {
+     "h": "۱. بافت کلان: نشست‌های سه‌گانه بانک‌های مرکزی و احیای دلار",
+     "t": [
+      "در ۱۴ دسامبر ۲۰۲۶، شاخص دلار آمریکا در سطح ۱۰۵.۹۲ بسته شد، در حالی که بر اساس نرخ مرجع بانک مرکزی اروپا، EUR/USD در ۱.۰۷۵۴ بسته شد.",
+      "محدوده هدف برای نرخ بهره فدرال رزرو در سطح ۴.۰–۴.۲۵٪ قرار دارد. کمتر از یک هفته پس از آنکه کمیته بازار آزاد فدرال هزینه وام‌گیری را ۲۵ نقطه پایه افزایش داد، جان ویلیامز، رئیس فدرال رزرو نیویورک اظهار داشت که انقباض بیشتر پولی برای دستیابی به ماموریت دوگانه همچنان محتمل است و پیش‌بینی کرد که نرخ بیکاری تا سال ۲۰۲۹ می‌تواند به ۳.۷۵٪ کاهش یابد و تورم به هدف ۲٪ بازگردد.",
+      "احتمالات ضمنی بازار برگرفته از بازارهای پیش‌بینی Kalshi، شانس ۷۹.۳٪ را برای افزایش ۲۵ نقطه پایه‌ای دیگر در نشست ۲۷ ژانویه ۲۰۲۷ و احتمال ۱۸.۲٪ را برای توقف تغییر نرخ قیمت‌گذاری می‌کنند. برای نشست ۱۷ مارس ۲۰۲۷، قیمت‌گذاری بازار احتمال ۵۵.۷٪ را به افزایش ۲۵ نقطه پایه‌ای و احتمال ۳۶.۰٪ را به عدم تغییر نرخ اختصاص می‌دهد.",
+      "در کانادا، تورم سالانه در ماه نوامبر تحت تاثیر کاهش ماهانه ۱۳.۶ درصدی قیمت بنزین به ۲.۴٪ رسید که نسبت به ۳.۱٪ در ماه اکتبر کاهش داشت؛ امر باعث تقویت انتظارات برای توقف افزایش نرخ بهره توسط بانک کانادا شد. در بریتانیا، رشد دستمزدهای عادی در سه ماه منتهی به اکتبر به ۳.۴٪ کاهش یافت که پس از تعدیل با تورم رشد صفر را نشان داد، در حالی که نرخ بیکاری در ۴.۷٪ قرار داشت.",
+      "بازده اوراق ۱۰ ساله خزانه داری در ۱۴ دسامبر ۲۰۲۶ در سطح ۴.۸۵۹٪ بسته شد و سپس در ۱۵ دسامبر در ۴.۸۳۱٪ تثبیت شد، در حالی که بازده ۲ ساله حساس به سیاست پولی به ۴.۶۸۱٪ کاهش یافت. در همین حال، شاخص قیمت تولیدکننده در ماه نوامبر نرخ سالانه ۵.۷٪ را ثبت کرد که نشان می‌دهد فشارهای قیمت عمده‌فروشی با وجود کاهش قیمت انرژی همچنان بالا است."
+     ]
+    },
+    {
+     "h": "۲. چارچوب نظری: مدل اورشوتینگ دورنبوش",
+     "t": [
+      "مدل اورشوتینگ (فراتر رفتن) نرخ ارز که توسط رودریگر دورنبوش اقتصاددان توسعه یافته است، تبیینی نظری برای سطوح بالای نوسان نرخ ارز ارائه می‌دهد. این مدل توضیح می‌دهد که چرا نرخ‌های ارز هنگام تغییر یک متغیر برون‌زا، در ابتدا بسیار فراتر از سطح تعادل بلندمدت خود حرکت می‌کنند.",
+      "چارچوب دورنبوش بر اساس فرض‌های بنیادی ساخته شده است: پویایی کامل سرمایه تحت برابری غیرپوششی نرخ بهره، انتظارات عقلایی در میان فعالان بازار، و عدم تقارن در سرعت تعدیل بین بازارهای دارایی مالی و بازارهای کالای واقعی. قیمت کالاها و خدمات واقعی در کوتاه مدت چسبنده بوده و به کندی تغییر می‌کنند.",
+      "تحت برابری غیرپوششی نرخ بهره، بازده مورد انتظار سپرده‌های بنکداری داخلی باید پس از لحاظ کردن تقویت یا تضعیف پیش‌بینی‌شده ارز، با بازده مورد انتظار سپرده‌های ارزی برابر باشد. اگر یک اقتصاد نرخ‌های بهره بالاتری نسبت به شرکای تجاری خود داشته باشد، سرمایه‌گذاران تنها زمانی بین نگهداری دو ارز بی‌تفاوت می‌مانند که انتظار برود ارز با بازده بالاتر در طول دوره نگهداری تضعیف شود.",
+      "قیمت‌های چسبنده کالاهای داخلی هنگام تغییر یک متغیر برون‌زا در کوتاه‌مدت به کندی تعدیل می‌شوند. از آنجا که وقفه‌های تعدیل در برخی بخش‌های اقتصاد موجب نوسانات جبرانی در بخش‌های دیگر می‌شود، اثر کوتاه‌مدت بر نرخ ارز می‌تواند بزرگتر از اثر بلندمدت باشد و باعث شود نرخ ارز از ارزش تعادلی بلندمدت خود فراتر رود (اورشوت کند).",
+      "اورشوتینگ اولیه نرخ ارز از سرعت‌های متفاوت تعدیل بازارها ناشی می‌شود که با برابری غیرپوششی نرخ بهره و انتظارات عقلایی همخوانی دارد. با مرور زمان و همزمان با تعدیل قیمت کالاها، نرخ ارز به سمت ارزش تعادلی بلندمدت خود باز می‌گردد."
+     ]
+    },
+    {
+     "h": "۳. شواهد تجربی: مابه‌التفاوت بازده واقعی در برابر نرخ‌های ارز اسمی",
+     "t": [
+      "یک مطالعه تجربی نحوه انتقال شوک‌های سیاست پولی را بررسی کرد. نویسندگان نشان دادند که شوک‌های انقباضی سیاست پولی ایالات متحده منجر به تقویت پایدار نرخ‌های ارز اسمی و واقعی دلار آمریکا همراه با انحرافات مداوم از برابری غیرپوششی نرخ بهره می‌شود.",
+      "تحقیقات تجربی هر دو شوک سیاست پولی متعارف و غیرمتعارف را تحلیل کردند. نویسندگان شواهد تجربی در تأیید فرضیه اورشوتینگ دورنبوش یافتند و نشان دادند که تغییرات در نرخ‌های بهره واقعی مورد انتظار نقش مهمی در انتقال شوک‌های سیاست پولی ایفا می‌کند.",
+      "پژوهش‌های مربوط به قواعد نرخ بهره برای سیاست پولی نشان داد که انحراف نرخ ارز واقعی از وضعیت پایدار خود به ارزش فعلی مجموع موزون مابه‌التفاوت‌های تورم و شکاف تولید بستگی دارد.",
+      "در یک مدل ارزش فعلی با انتظارات عقلایی، اگر متغیرهای بنیادی I(1) باشند و فاکتور تنزیل نزدیک به یک باشد، قیمت دارایی رفتاری شباهت‌مند به گام تصادفی نشان می‌دهد. با این حال، داده‌ها نشان می‌دهند که نرخ ارز به پیش‌بینی این متغیرهای بنیادی کمک می‌کند.",
+      "تحقیقات، ارزش‌گذاری دلار آمریکا در بازارهای FX را به بازده تسهیلاتی (convenience yield) مرتبط می‌کند که سرمایه‌گذاران خارجی از نگهداری دارایی‌های امن آمریکا به دست می‌آورند. عریض‌تر شدن مبنای اوراق خزانه‌داری با تقویت فوری و تضعیف بعدی دلار همزمان است.",
+      "تحقیقاتی که دخالت بانک مرکزی در کلمبیا را بررسی می‌کرد نشان داد که دخالت در نرخ ارز در معکوس کردن یا کند کردن روند تقویت ارز داخلی در دوره‌های داغ شدن بیش از حد اقتصاد ناکارآمد بوده است، زیرا دخالت‌های مقیاس‌بزرگ با دستیابی به هدف تورمی ناسازگار شد و بازارهای مشتقه ارز نقش کلیدی در تضعیف اثرگذاری ایفا کردند."
+     ]
+    },
+    {
+     "h": "۴. کاربرد عملی: ساخت معاملات مابه‌التفاوت نرخ بهره واقعی",
+     "t": [
+      "معادله فیشر بیان می‌کند که نرخ بهره واقعی تقریبأ برابر است با نرخ بهره اسمی منهای نرخ تورم.",
+      "بازده اوراق ۲ ساله خزانه‌داری بیشترین واکنش را به سیاست‌های نرخ بهره کوتاه‌مدت فدرال رزرو نشان می‌دهد و نرخ بهره واقعی تقریبأ برابر است با نرخ بهره اسمی منهای نرخ تورم.",
+      "نرخ بهره واقعی تقریبأ برابر است با نرخ بهره اسمی منهای نرخ تورم. هنگام تغییر متغیرهای برون‌زا، سرعت‌های متفاوت تعدیل بین بازارها می‌تواند باعث اورشوتینگ نرخ ارز در کوتاه‌مدت شود.",
+      "گام چهارم شامل ترسیم فاصله نرخ نقدی ارز از خط پایه میانگین متحرک چند‌هفته‌ای آن است. زمانی که نرخ نقدی پس از یک تصمیم سیاستی انحراف سریعی نشان می‌دهد، معامله‌گران بلافاصله در جهت شکست قیمتی وارد بازار نمی‌شوند. در عوض، آن‌ها منتظر فروکش کردن پالس اورشوتینگ اولیه می‌مانند و آماده می‌شوند تا با شروع تعدیل تدریجی قیمت‌های چسبنده کالاها، موقعیت‌های بازگشت به میانگین را به سمت نرخ تعادلی ساختاردهی کنند.",
+      "اختیارات معامله ارز (FX Options) ابزارهای مالی مشتقه‌ای هستند که حق - و نه تعهد - مبادله پول بر حسب یک ارز به ارز دیگر را با نرخ ارز از پیش توافق‌شده در یک تاریخ مشخص اعطا می‌کنند."
+     ]
+    },
+    {
+     "h": "۵. نمونه عملی: ارزیابی اسکوی EUR/USD و USD/JPY پیش از تصمیمات سیاستی",
+     "t": [
+      "ما یک سنجش کمی را با استفاده از داده‌های موجود بازار در ۱۵ دسامبر ۲۰۲۶ ارزیابی می‌کنیم. بازده اوراق ۲ ساله خزانه‌داری آمریکا در سطح ۴.۶۸۱٪ قرار دارد، در حالی که تورم سالانه قیمت تولیدکننده ۵.۷٪ است. با اعمال معادله فیشر، بازده عمده‌فروشی واقعی کوتاه‌مدت آمریکا را تعیین می‌کنیم.",
+      "بازده عمده‌فروشی واقعی به دست آمده معادل -۱.۰۱۹٪ نشان می‌دهد که نرخ‌های اسمی بالا همچنان می‌توانند هنگام بالا ماندن فشارهای قیمت عمده‌فروشی با بازده‌های واقعی منفی همزمان شوند. برای ارزیابی ساختار منحنی بازده، شیب بین بازده اوراق ۱۰ ساله خزانه‌داری با ۴.۸۳۱٪ و بازده ۲ ساله با ۴.۶۸۱٪ را محاسبه می‌کنیم.",
+      "سپس، یک مدل تعیین حجم موقعیت را روی EUR/USD ساختاردهی می‌کنیم که در ۱۴ دسامبر ۲۰۲۶ در ۱.۰۷۵۴ بسته شد.",
+      "یک حساب معاملاتی حرفه‌ای فرض کنید که مانده موجودی (equity) آن ۵۰,۰۰۰ USD است. معامله‌گر پارامتر ریسک ۱.۰٪ از موجودی حساب در هر معامله را تعیین کرده و تخصیص سرمایه در معرض ریسک را محاسبه می‌کند.",
+      "برای ساختاردهی یک معامله اورشوتینگ روی EUR/USD، کل سرمایه ریسک را بر فاصله قیمتی تقسیم می‌کنیم تا حجم موقعیت ارز پایه به دست آید.",
+      "ما فاصله درصدی حد ضرر (stop-loss) نسبت به قیمت ورود ۱.۰۷۵۴ را محاسبه می‌کنیم تا پارامترهای نوسان را تایید کنیم.",
+      "کاهش این فاصله هدف به میزان ۰.۰۲۰۰ از سطح ورود ۱.۰۷۵۴، قیمت خروج هدف ۱.۰۵۵۴ را به دست می‌دهد و یک ستاپ معاملاتی کمی مبتنی بر اصول مدیریت ریسک ارائه می‌کند."
+     ]
+    },
+    {
+     "h": "۶. چک‌لیست مدیریت ریسک و اجرا: مدیریت شکاف‌های نقدینگی ناشی از رویدادها",
+     "t": [
+      "در ۱۵ دسامبر ۲۰۲۶، تقاضا برای دارایی‌های امن بازده اوراق خزانه‌داری آمریکا را کاهش داد زیرا بازارهای سهام تحت فشار فروش قرار گرفتند و بازده ۳۰ ساله را به ۵.۲۳۵٪ پایین آوردند. روابط برابری نرخ بهره همیشه برقرار نیستند.",
+      "از قرار دادن سفارش‌های حد ضرر (stop-loss) بدون پوشش ریسک مستقیمأ روی سطوح حمایت یا مقاومت فنی اصلی بلافاصله قبل از تصمیم‌گیری نرخ بهره خودداری کنید، زیرا جمع‌آوری نقدینگی (liquidity sweeps) می‌تواند استاپ‌ها را در طول اسپایک‌های اورشوتینگ قبل از بازگشت قیمت‌ها به سمت تعادل فعال کند."
+     ]
+    }
+   ],
+   "checklist": [
+    "زمان‌های دقیق برنامه‌ریزی‌شده برای انتشار اعلامیه‌های نرخ بهره بانک مرکزی و کنفرانس‌های مطبوعاتی بعدی را تایید کنید.",
+    "مابه‌التفاوت نرخ بهره واقعی ۲ ساله را با استفاده از بازده اوراق شاخص محلی منهای داده‌های تورم اخیر محاسبه کنید.",
+    "احتمالات سیاستی ضمنی بازار را در بازارهای پیش‌بینی مانند Kalshi بررسی کنید تا انتظارات اجماع را ارزیابی نمایید.",
+    "حجم موقعیت را از قبل با تقسیم بودجه ریسک دلاری ثابت بر فاصله قیمتی تا حد ضرر (stop-loss) فنی تعیین کنید.",
+    "گسترش اورشوتینگ پس از اعلام خبر تمایل دارد به سمت تعادل بلندمدت تعدیل شود."
+   ],
+   "mistakes": [
+    "اشتباه گرفتن نرخ‌های بهره اسمی با نرخ‌های بهره واقعی، که منجر به تفسـیر نادرست مزایای بازده ارزی در شرایط تورم بالا می‌شود.",
+    "ورود با سفارش‌های مارکت (market orders) در ثانیه‌های اولیه انتشار بیانیه بانک مرکزی، که حساب‌ها را در معرض عریض شدن شدید اسپرد و لغزش قیمت (slippage) قرار می‌دهد.",
+    "فرض اینکه برابری غیرپوششی نرخ بهره به طور مداوم در کوتاه‌مدت برقرار است، و نادیده گرفتن انحرافات تجربی پایداری که در ادبیات اقتصادی مستند شده است.",
+    "فرض اینکه اورشوتینگ کوتاه‌مدت نرخ ارز تداوم خواهد داشت به جای اینکه به سمت تعادل بلندمدت تعدیل شود."
+   ],
+   "terms": [
+    [
+     "Exchange Rate Overshooting",
+     "یک پدیده کلان اقتصادی که در آن نرخ ارز اسمی کوتاه‌مدت به دلیل چسبندگی قیمت‌ها در بازارهای کالا، پس از یک شوک سیاستی فراتر از سطح تعادل بلندمدت خود حرکت می‌کند."
+    ],
+    [
+     "Real Interest Rate",
+     "نرخ بهره دریافتی توسط سرمایه‌گذار پس از کسر نرخ تورم، همانطور که توسط معادله فیشر توصیف شده است."
+    ],
+    [
+     "Uncovered Interest Rate Parity",
+     "یک شرط نظری عدم آربیتراژ که بیان می‌کند مابه‌التفاوت نرخ بهره بین دو کشور برابر با تغییر مورد انتظار در نرخ‌های ارز نقدی آن‌ها است."
+    ],
+    [
+     "Foreign Exchange Option",
+     "یک ابزار مالی مشتقه که به دارنده آن حق - و نه تعهد - مبادله ارزها را با نرخ ارز مشخص در یک تاریخ معین اعطا می‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "تێپەڕاندنی ڕێژەی ئاڵوگۆڕ (Overshooting) و جیاوازییەکانی بەرهەمی ڕاستەقینە لە پەنجەرەکانی بەنکی ناوەندیدا",
+   "dek": "ڕێنماییەکی تیۆری و کرداری بۆ مۆدێلەکانی تێپەڕاندنی دراو، جیاوازی ڕێژەی ڕاستەقینە، و داڕشتنی بازرگانی چەندایەتی لە کاتی بڕیارە سەرەکییەکانی سیاسەتی بەنکی ناوەندیدا.",
+   "sections": [
+    {
+     "h": "١. سیاقی ماکرۆ: کۆبوونەوە سیانەییەکانی بەنکی ناوەندی و بووژانەوەی دۆلار",
+     "t": [
+      "لە ١٤ی کانوونی دووەمی ٢٠٢٦، پێنوێنی دۆلاری ئەمریکی لە ١٠٥.٩٢ داخرا، لە کاتێکدا EUR/USD بەپێی ڕێژەی ئاماژەی بەنکی ناوەندی ئەورووپا لە ١.٠٧٥٤ داخرا.",
+      "مەودای ئامانج بۆ ڕێژەی فایدەی فیدراڵی لە ٤.٠–٤.٢٥% وەستاوە. کەمتر لە هەفتەیەک دوای ئەوەی کۆمیتەی بازاڕی کراوەی فیدراڵی (FOMC) تێچووی قەرزکردنی بە basis point ٢٥ بەرزکردەوە، سەرۆکی Federal Reserveی نیویۆرک John Williams ڕایگەیاند کە توندکردنەوەی زیاتری سیاسەت هێشتا ئەگەری هەیە بۆ بەدیھێنانی ڕاسپێردراوی دووانە، و پێشبینی کرد کە بێکاری بۆ ٣.٧٥% دابەزێت و هەڵئاوسان تا ساڵی ٢٠٢٩ بۆ ئامانجی ٢% بگەڕێتەوە.",
+      "ئەگەری ڕوونبووەوەی بازاڕ کە لە بازاڕەکانی پێشبینی Kalshi وەستێنراون، ئەگەری ٧٩.٣% بەرزبوونەوەی دیکەی ڕێژەی ۲٥ basis point لە کۆبوونەوەی ٢٧ی کانوونی دووەمی ٢٠٢٧ دادەنێن، لەگەڵ ئەگەری ١٨.٢% بۆ وەستان. بۆ کۆبوونەوەی ١٧ی ئاداری ٢٠٢٧، نرخەکانی بازاڕ ئەگەری ٥٥.٧% بە بەرزکردنەوەی ۲٥ basis point و ئەگەری ٣٦.٠% بە نەگۆڕانی ڕێژەکان دەدەن.",
+      "لە کانەدا، هەڵئاوسانی ساڵانە لە مانگی تشرینی دووەمدا بۆ ٢.٤% دابەزی لە ٣.١%ی مانگی تشرینی یەکەم، کە بەهۆی دابەزینی مانگانەی ١٣.٦%ی نرخەکانی بنزینەوە بوو، ئەمەش چاوەڕوانییەکانی بۆ Bank of Canada بەهێزتر کرد بۆ وەستاندنی بەرزکردنەوەی ڕێژەکان. لە شانشینی یەکگرتوو، گەشەی مووچەی ئاسایی بۆ ٣.٤% لە سێ مانگی کۆتایی تشرینی یەکەم خاوبووەوە، کە گەشەی سفر نیشان دەدات کاتێک بۆ هەڵئاوسان ڕێکدەخرێت، لەگەڵ ڕێژەی بێکاری ٤.٧%.",
+      "بەرهەمی ۱۰ ساڵەی Treasury لە ١٤ی کانوونی دووەمی ٢٠٢٦ لە ٤.٨٥٩% داخرا، بەرلەوەی لە ١٥ی کانوونی دووەم لە ٤.٨٣١% جێگیر بێت، لە کاتێکدا بەرهەمی ۲ ساڵەی هەستیار بە سیاسەت بۆ ٤.٦٨١% دابەزی. لە هەمان کاتدا، پێنوێنی نرخی بەرهەمهێنەری مانگی تشرینی دووەم ڕێژەی ساڵانەی ٥.٧%ی تۆمارکرد، کە نیشانی دەدات پەستانەکانی نرخی کۆمەڵە بە بەرزی دەمێننەوە با بەرهەمەکانی وزەش دابەزیبن."
+     ]
+    },
+    {
+     "h": "٢. چوارچێوەی تیۆری: مۆدێلی تێپەڕاندنی Dornbusch",
+     "t": [
+      "مۆدێلی تێپەڕاندنی ڕێژەی ئاڵوگۆڕ (exchange rate overshooting)، کە لەلایەن ئابووریناس Rudi Dornbusch گەشەی پێدراوە، شیکردنەوەیەکی تیۆری بۆ ئاستە بەرزەکانی بەرزبوونەوە و دابەزینی ڕێژەی ئاڵوگۆڕ (volatility) دابین دەکات. مۆدێلەکە ڕوونی دەکاتەوە کە چرا ڕێژەکانی ئاڵوگۆڕ لە سەرەتادا زۆر لە سەرووی ئاستی هاوسەنگی درێژخایەنیان دەجوولێن کاتێک گۆڕاوێکی دەرەکی دەگۆڕێت.",
+      "چوارچێوەی Dornbusch لەسەر گریمانە سەرەکییەکان دامەزراوە: جوولەی تەواوی سەرمایە لەژێر هاوسەنگی ڕێژەی فایدەی دانەپۆشراو (uncovered interest rate parity)، چاوەڕوانییە عەقڵانییەکان لە نێوان بەشداربووانی بازاڕدا، و ناهاوسەنگی لە خێرایی ڕێکخستن لە نێوان بازاڕەکانی دارایی و بازاڕەکانی کەلوپەلی ڕاستەقینەدا. نرخەکانی کەلوپەل و خزمەتگوزارییە فیزیکییەکان چەسپاون و لە ماوەی کورتخایەندا بە هێواشی دەگۆڕێن.",
+      "لەژێر هاوسەنگی ڕێژەی فایدەی دانەپۆشراودا، بەرهەمی چاوەڕوانکراو لەسەر وەدیعەکانی بەنکی ناوخۆیی دەبێت یەکسان بێت بە بەرهەمی چاوەڕوانکراو لەسەر وەدیعەکانی دراوی بیانی دوای لەبەرچاوگرتنی بەرزبوونەوە یان دابەزینی چاوەڕوانکراوی دراو. ئەگەر ئابوورییەک ڕێژەی فایدەی بەرزتر لە هاوبەشە بازرگانییەکانی بپارێزێت، بازرگانان تەنها دەتوانن بێلایەن بمێننەوە لە نێوان هەڵگرتنی دوو دراوەکەدا ئەگەر چاوەڕوان بكرێت دراوە بەرز-بەرهەمەکە لە ماوەی هەڵگرتنەکەدا دابەزێت.",
+      "نرخەکانی کەلوپەلی ناوخۆیی چەسپاو لە ماوەی کورتخایەندا بە هێواشی ڕێکدەخرێن کاتێک گۆڕاوێکی دەرەکی دەگۆڕێت. بەهۆی ئەوەی دواکەوتنی ڕێکخستن لە هەندێک بەشی ئابووریدا دەبێتە هۆی دروستبوونی بەرزبوونەوە و دابەزینی قەرەبووکارەوە لە بەشەکانی دیکەدا، کاریگەری کورتخایەن لەسەر ڕێژەی ئاڵوگۆڕ دەکرێت گەورەتر بێت لە کاریگەری درێژخایەن، کە دەبێتە هۆی ئەوەی ڕێژەی ئاڵوگۆڕ لە نرخی هاوسەنگی درێژخایەنی تێپەڕێنێت (overshoot).",
+      "تێپەڕاندنی سەرەتایی ڕێژەکانی ئاڵوگۆڕ لە خێراییەکانی ڕێکخستنی جیاوازی بازاڕەکانەوە سەرچاوە دەگرێت، بەپێی هاوسەنگی ڕێژەی فایدەی دانەپۆشراو و چاوەڕوانییە عەقڵانییەکان. بە تێپەڕبوونی کات، کاتێک نرخەکانی کەلوپەل ڕێکدەخرێن، ڕێژەی ئاڵوگۆڕ بەرەو نرخی هاوسەنگی درێژخایەنی دەگەڕێتەوە."
+     ]
+    },
+    {
+     "h": "٣. بەڵگەی ئەزموونی: جیاوازی بەرهەمی ڕاستەقینە بەرامبەر ڕێژەکانی ئاڵوگۆڕی نۆمیناڵ",
+     "t": [
+      "توێژینەوەیەکی ئەزموونی گواستنەوەی شۆکەکانی سیاسەتی نەقدی کۆڵییەوە. نووسەران نیشانیاندا کە شۆکە توندکەرەوەکان بۆ سیاسەتی نەقدی ویلایەتە یەکگرتووەکان دەبنە هۆی بەرزبوونەوەی بەردەوام لە ڕێژەکانی ئاڵوگۆڕی نۆمیناڵ و ڕاستەقینەی ئەمریکا، لەگەڵ لادانی بەردەوام لە هاوسەنگی ڕێژەی فایدەی دانەپۆشراو.",
+      "توێژینەوەی ئەزموونی شۆکەکانی سیاسەتی نەقدی تەقلیدی و ناتەقلیدی شیکردەوە. نووسەران پشتیوانی ئەزموونییان بۆ هیپۆتێزی تێپەڕاندنی Dornbusch دۆزییەوە، کە نیشانی دەدات گۆڕانکاری لە ڕێژەکانی فایدەی ڕاستەقینەی چاوەڕوانکراو ڕۆڵێکی گرنگ دەگێڕن لە گواستنەوەی شۆکەکانی سیاسەتی نەق دیدا.",
+      "توێژینەوە لەسەر یاساکانی ڕێژەی فایدە بۆ سیاسەتی نەقدی دەریخست کە لادانی ڕێژەی ئاڵوگۆڕی ڕاستەقینە لە ئاستی جێگیری خۆی بەستراوەتەوە بە بەهای ئێستای کۆکراوەیەکی وەزنکراوی هەڵئاوسان و جیاوازییەکانی کەلەبەری بەرهەمهێنان (output gap).",
+      "لە مۆدێلێکی بەهای ئێستای چاوەڕوانییە عەقڵانییەکاندا، نرخی سەرمایەیەک ڕەفتاری رێڕەوی نزیک-هەرەمەکی نیشان دەدات ئەگەر بنەماکان (fundamentals) I(1) بن و فاکتەری دابەزاندن نزیک لە یەک بێت. بەڵام داتاکان نیشان دەدەن کە ڕێژەی ئاڵوگۆڕ یاریدەدەره لە پێشبینیکردنی ئەم بنەمایانەدا.",
+      "توێژینەوە بەهای دۆلاری ئەمریکی لە بازاڕەکانی FX دەبەستێتەوە بە بەرهەمی ئاسانکاری (convenience yield) کە وەبەرهێنەرانی بیانی لە هەڵگرتنی سەرمایە ئارامەکانی ئەمریکاوە دەستیان دەکەوێت. فرەوانبوونی باسی Treasury هاوکاتە لەگەڵ بەرزبوونەوەی دەستبەجێ و دابەزینی دواتری دۆلار.",
+      "توێژینەوەیەک کە پشکنینی بۆ دەستوەردانی بەنکی ناوەندی لە کۆڵۆمبیا کردووە نیشانی دا کە دەستوەردانی ڕێژەی ئاڵوگۆڕ بێکاریگەر بوو لە پێچەوانەکردنەوە یان خاوکردنەوەی بەرزبوونەوەی دراوی ناوخۆیی لە سەردەمەکانی گەرمبوونی زۆردا، چونکە دەستوەردانی ئاست-گەورە نەگونجاو بوو لەگەڵ پێكانی ئامانجی هەڵئاوساندا، و بازاڕەکانی داڕێژراوی دراو ڕۆڵێکی سەرەکییان گێڕا لە کەمکردنەوەی کاریگەرییەکە."
+     ]
+    },
+    {
+     "h": "٤. جێبەجێکردنی کرداری: داڕشتنی بازرگانییەکانی جیاوازی ڕێژەی فایدەی ڕاستەقینە",
+     "t": [
+      "هاوکێشەی Fisher دەڵێت کە ڕێژەی فایدەی ڕاستەقینە تا ڕادەیەک یەکسانە بە ڕێژەی فایدەی نۆمیناڵ منهای ڕێژەی هەڵئاوسان.",
+      "بەرهەمی تێبینی ۲ ساڵەی Treasury زۆرترین کەرپەرچدانەوەی هەیە بۆ سیاسەتی ڕێژەی فایدەی کورتخایەنی Federal Reserve، و ڕێژەی فایدەی ڕاستەقینە تا ڕادەیەک یەکسانە بە ڕێژەی فایدەی نۆمیناڵ منهای ڕێژەی هەڵئاوسان.",
+      "ڕێژەی فایدەی ڕاستەقینە تا ڕادەیەک یەکسانە بە ڕێژەی فایدەی نۆمیناڵ منهای ڕێژەی هەڵئاوسان. کاتێک گۆڕاوە دەرەکییەکان دەگۆڕێن، خێراییەکانی ڕێکخستنی جیاواز لە نێوان بازاڕەکاندا دەتوانن ببنە هۆی تێپەڕاندنی ڕێژەکانی ئاڵوگۆڕ لە ماوەی کورتخایەندا.",
+      "هەنگاوی چوارەم بریتییە لە نەخشەکێشانی دووری ڕێژەی سپۆت لە هێڵی بنەڕەتی جوولەکراوی چەند هەفتەیی. کاتێک ڕێژەی سپۆت لادانێکی خێرا نیشان دەدات دوای بڕیارێکی سیاسەت، بازرگانان دەستبەجێ ناچنە ناو بازاڕەوە لە ئاڕاستەی شکاندا. لەبری ئەوە، ئەوان چاوەڕێی مانوووبوونی دەخڵە سەرەتاییەکەی تێپەڕاندن دەکەن، ئامادەکاری دەکەن بۆ داڕشتنی پۆزیشنەکانی گەڕانەوە بۆ ناوەند (mean-reversion) بەرەو ڕێژەی هاوسەنگی کاتێک نرخە چەسپاوەکانی کەلوپەل دەست بە ڕێکخستنی پلەبەپلەی خۆیان دەکەن.",
+      "ئۆپشنەکانی ئاڵوگۆڕی دراوی بیانی (FX Options) ئامرازی دارایی داڕێژراون کە ماف دەدەن بەڵام پابەندبوون نا کە پارەی بە یەک دراو دیاریکراو ئاڵوگۆڕ بكرێت بۆ دراوێکی دیکە بە ڕێژەیەکی ئاڵوگۆڕی پێشوەختە ڕێککەوتوولەسەر لە داتایەکی دیاریکراودا."
+     ]
+    },
+    {
+     "h": "٥. نموونەی کارپێکراو: هەڵسەنگاندنی لادانی EUR/USD و USD/JPY پێش بڕیارەکانی سیاسەت",
+     "t": [
+      "ئێمە پێوانەیەکی چەندایەتی هەڵدەسەنگێنین بە بەکارهێنانی داتای بەردەستی بازاڕ لە ١٥ی کانوونی دووەمی ٢٠٢٦. بەرهەمی ۲ ساڵەی US Treasury لە ٤.٦٨١% وەستاوە، لە کاتێکدا هەڵئاوسانی ساڵانەی نرخی بەرهەمهێنەر ٥.٧%یە. بە جێبەجێکردنی هاوکێشەی Fisher، ئێمە بەرهەمی کۆمەڵەی ڕاستەقینەی کورتخایەنی ئەمریکا دیاری دەکەین.",
+      "بەرهەمی کۆمەڵەی ڕاستەقینەی بەدەستهاتوو کە -١.٠١٩%یە نیشانی دەدات کە ڕێژە نۆمیناڵە بەرزەکان هێشتا دەتوانن هاوكات بن لەگەڵ بەرهەمە ڕاستەقینە نێگەتیڤەکان کاتێک پەستانەکانی نرخی کۆمەڵە بە بەرزی دەمێننەوە. بۆ هەڵسەنگاندنی پێکهاتەی چەماوەی بەرهەم، ئێمە لێژی لە نێوان بەرهەمی ۱۰ ساڵەی Treasury کە ٤.٨٣١%یە و بەرهەمی ۲ ساڵە کە ٤.٦٨١%یە هەژمار دەکەین.",
+      "دواتر، ئێمە مۆدێلێکی قەبارەی پۆزیشن لەسەر EUR/USD دروست دەکەین، کە لە ١٤ی کانوونی دووەمی ٢٠٢٦ لە ١.٠٧٥٤ داخرا.",
+      "حیسابێکی بازرگانی پیشەیی فەرزی لەبەرچاو بگرە بە باڵانسی سەرمایەی ٥٠,٠٠٠ USD. بازرگانەکە پارامیتەری مەترسی ١.٠% لە سەرمایەی حیسابەکە بۆ هەر بازرگانییەک دادەنێت، و دابەشکردنی سەرمایەی لەژێر مەترسیدا هەژمار دەکات.",
+      "بۆ داڕشتنی بازرگانی تێپەڕاندن (overshooting) لەسەر EUR/USD، ئێمە کۆی سەرمایەی مەترسی دابەشی دووری نرخەکە دەکەین بۆ بەدەستهێنانی قەبارەی پۆزیشنی دراوی بنەڕەتی.",
+      "ئێمە ڕێژەی سەدی دووری stop-loss بەراورد بە نرخی چوونه‌ژوورەوەی ١.٠٧٥٤ هەژمار دەکەین بۆ پشتڕاستکردنەوەی پارامیتەرەکانی بەرزبوونەوە و دابەزین (volatility).",
+      "دەرهێنانی ئەم دوورییە ئامانجدارە کە ٠.٠٢٠٠ە لە ئاستی چوونه‌ژوورەوەی ١.٠٧٥٤ نرخی دەرچوونی ئامانجدار لە ١.٠٥٥٤ بەدەست دەدات، کە ئامادەکارییەکی بازرگانی چەندایەتی لەسەر بنەمای پرەنسیپەکانی بەڕێوەبردنی مەترسی دابین دەکات."
+     ]
+    },
+    {
+     "h": "٦. بەڕێوەبردنی مەترسی و پێڕستی جێبەجێکردن: بەڕێوەبردنی کەلەبەرەکانی نەقدینەی ئاڕاستەکراو بە ڕووداوەکان",
+     "t": [
+      "لە ١٥ی کانوونی دووەمی ٢٠٢٦، داواکاری پەناگەی ئارام بەرهەمەکانی US Treasuryی بەرەو نزمتر برد کاتێک بازاڕەکانی پشکی تووشی پەستانی فڕۆشتن بوون، و بەرهەمی ٣٠ ساڵەی بۆ ٥.٢٣٥% دابەزاند. پەیوەندییەکانی هاوسەنگی ڕێژەی فایدە بەردەوام بەهێز نامێننەوە.",
+      "دوور بکەوەرەوە لە دانانی فەرمانەکانی stop-lossی پارێزراونەکراو (unhedged) ڕاستەوخۆ لە ئاستە سەرەکییەکانی پشتیوانی یان بەرگری تەکنیکی کەمێک پێش بڕیاری ڕێژەی فایدە، چونکە ڕاماڵینەکانی نەقدینە دەتوانن ببەنە هۆی چالاکبوونی stop-lossەکان لە کاتی بەرزبوونەوەکانی تێپەڕاندندا بەرلەوەی نرخەکان بەرەو هاوسەنگی پێچەوانە ببنەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشتڕاستکردنەوەی کاتە دروستە دیاریکراوەکانی بڵاوکردنەوە بۆ ڕاگەیاندنەکانی ڕێژەی بەنکی ناوەندی و کۆنگرە ڕۆژنامەوانییەکانی دواتر.",
+    "هەژمارکردنی جیاوازی ڕێژەی فایدەی ڕاستەقینەی ۲ ساڵە بە بەکارهێنانی بەرهەمەکانی بنەڕەتی ناوخۆیی منهای داتاکانی هەڵئاوسانی دوایی.",
+    "پێداچوونەوەی ئەگەری سیاسەتی ڕوونبووەوەی بازاڕ لە بازاڕەکانی پێشبینی وەک Kalshi بۆ هەڵسەنگاندنی چاوەڕوانییەکانی کۆدەنگی.",
+    "دیاریکردنی قەبارەی پۆزیشن پێشوەختە بە دابەشکردنی بودجەی مەترسی دۆلاری جێگیر بەسەر دووری نرخ تا stop-lossی تەکنیکی.",
+    "بەرفراوانبوونی تێپەڕاندنی دوای ڕاگەیاندن مەیل دەکات بەرەو هاوسەنگی درێژخایەن ڕێکبکرێتەوە."
+   ],
+   "mistakes": [
+    "تێکەڵکردنی ڕێژەکانی فایدەی نۆمیناڵ لەگەڵ ڕێژەکانی فایدەی ڕاستەقینە، کە دەبێتە هۆی لێکدانەوەی هەڵە بۆ باڵادەستی بەرهەمی دراو لەژێر هەڵئاوسانی بەرزدا.",
+    "چوونەناوەوەی فەرمانەکانی بازاڕ لە چرکە سەرەتاییەکانی بەیاننامەی بەنکی ناوەندیدا، کە حیسابەکان ڕووبەڕووی فرەوانبوونی زۆری spread و slippage دەکاتەوە.",
+    "گریمانەکردنی ئەوەی هاوسەنگی ڕێژەی فایدەی دانەپۆشراو بەردەوام لە ماوەی کورتخایەندا جێگیر دەبێت، بە بێئاگابوون لە لادانە ئەزموونییە بەردەوامەکانی تۆمارکراو لە ئەدەبیاتی ئابووریدا.",
+    "گریمانەکردنی ئەوەی تێپەڕاندنی ڕێژەی ئاڵوگۆڕی کورتخایەن دەمێنێتەوە لەبری ئەوەی بەرەو هاوسەنگی درێژخایەن ڕێکبکرێتەوە."
+   ],
+   "terms": [
+    [
+     "Exchange Rate Overshooting",
+     "دیاردەیەکی ماکرۆئابووری کە تێیدا ڕێژەی ئاڵوگۆڕی نۆمیناڵی کورتخایەن لە ئاستی هاوسەنگی درێژخایەنی خۆی تێدەپەڕێت دوای شۆکێکی سیاسەت بەهۆی نرخە چەسپاوەکان لە بازاڕەکانی کەلوپەلدا."
+    ],
+    [
+     "Real Interest Rate",
+     "ڕێژەی فایدەی وەرگیراو لەلایەن وەبەرهێنەرێکەوە دوای دەرکردنی ڕێژەی هەڵئاوسان، وەکو لە هاوکێشەی Fisherدا وەسفکراوە."
+    ],
+    [
+     "Uncovered Interest Rate Parity",
+     "مەرجێکی تیۆری بێ-ئاربیتراژ کە دەڵێت جیاوازی لە ڕێژەکانی فایدە لە نێوان دوو وڵاتدا یەکسانە بە گۆڕانکاری چاوەڕوانکراو لە ڕێژەکانی ئاڵوگۆڕی سپۆتیان."
+    ],
+    [
+     "Foreign Exchange Option",
+     "ئامرازێکی داڕێژراوی دارایی کە ماف دەداتە هەڵگرەکەی، سەرباری پابەندبوون، بۆ ئاڵوگۆڕکردنی دراوەکان بە ڕێژەیەکی ئاڵوگۆڕی دیاریکراو لە داتایەکی جێگیردا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 105.92 on 2026-12-14; change over 1 day: 0.39%; change over 1 week: 1.22%; change over 1 month: 2.67%; change over 1 year: 7.7%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T20:43:49+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-14",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.0754 on 2026-12-14; change over 1 day: -0.61%; change over 1 week: -1.02%; change over 1 month: -2.7%; change over 1 year: -8.26%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T20:43:49+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-15",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 79.3, \"hold\": 18.2, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 55.7, \"hold\": 36.0, \"cut 25bp\": 4.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-15T20:44:10+00:00",
+    "status": 429
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "New York Fed President Williams points to more rate hikes, cites AI's impact",
+   "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-15T18:22: New York Fed President Williams points to more rate hikes, cites AI's impact. The article's own text: Williams expressed confidence that inflation will continue to drift lower, but sees the central bank needing to continue to hike. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu New York Federal Reserve President John Williams expressed confidence Tuesday that inflation will continue to drift lower, but said he also sees the central bank needing to continue to raise interest rates. Williams said he foresees a scenario where economic growth is strong and stable, unemployment continues to fall to as low as 3.75% and inflation eventually gets back to the Fed's 2% target by 2029. Though he did not specify how many moves he thinks the Federal Open Market Committee will need to make, he did indicate additional monetary policy tightening is on the horizon. \"My outlook is based on an assumption that some further tightening of the stance of policy will likely be appropriate next year to support the achievement of our dual mandate goals,\" Williams said in prepared remarks for the Global Interdependence Center's College of Central Bankers Symposium. The comments come less than a week after the FOMC approved a quarter percentage point rate hike , taking the central bank's key overnight borrowing rate to a…",
+   "checked": {
+    "at": "2026-12-15T20:44:10+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Canada inflation cools to 2.4%, boosting odds of a rate hike pause — for now",
+   "url": "https://www.cnbc.com/2026/12/15/canada-inflation-bank-of-canada-interest-rates.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-15T13:43: Canada inflation cools to 2.4%, boosting odds of a rate hike pause — for now. The article's own text: Canada’s inflation slowed to 2.4% in November as gasoline prices fell, strengthening the case for the Bank of Canada to hold rates steady on Jan. 27. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Canada's annual inflation rate slowed to a weaker-than-expected 2.4% in November as gasoline prices tumbled, official data showed on Monday. The reading marked a significant shift down from 3.1% in October and was lower than the 2.6% forecast in a Reuters poll, strengthening the case for the Bank of Canada to keep interest rates on hold in January after two consecutive hikes. Gasoline prices fell 13.6% from October, Statistics Canada said, with the biggest monthly drop since April 2020, helped by higher North American refinery output. Gasoline was still 11.1% more expensive than a year earlier, down from a 30.9% annual increase in October. Excluding gasoline, consumer prices rose 2% from a year earlier, down from 2.2% in October. CPI-trim, which strips out the biggest price swings, eased to 1.7% from 1.8%, while CPI-median held at 2%. Headline inflation remained above the Bank of Canada's 2% target. In October, the central bank projected inflation would average about 3.4% in the fourth quarter. It comes…",
+   "checked": {
+    "at": "2026-12-15T20:44:10+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Pay growth fails to outstrip price rises for first time in more than three years",
+   "url": "https://www.bbc.co.uk/news/articles/c65y150d1n3go?at_medium=RSS&at_campaign=rss",
+   "publisher": "BBC Business",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by BBC Business on 2026-12-15T07:42: Pay growth fails to outstrip price rises for first time in more than three years. The article's own text: Growth in regular earnings slowed to 3.4% in the three months to October and was unchanged once the impact of inflation is taken into account. BBC Homepage Skip to content Accessibility Help Your account Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds More menu More menu Search BBC Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds Close menu BBC News Menu Home Climate World US & Canada UK Business Tech Science Entertainment & Arts Health More In Pictures BBC Verify Newsbeat Business New Tech Economy Artificial Intelligence Technology of Business Africa Business Paths to Success Pay growth fails to outstrip price rises for first time in more than three years Image source, Getty Images By Nick Edser Business reporter Published 15 December 2026, 07:24 GMT Updated 08:44 GMT Pay growth has failed to outstrip price rises for the first time in more than three years, official figures show. Growth in regular earnings slowed to 3.4% in the three months to October and was unchanged once the impact of inflation is taken into account, the Office for National Statistics (ONS) said. Overall, the data showed a \"mixed picture\" of the UK's jobs market, with payroll numbers broadly flat while the number of vacancies fell slightly, the ONS said. The unemployment rate in the three months to October was 4.7%, up slightly from the…",
+   "checked": {
+    "at": "2026-12-15T20:44:10+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.859 on 2026-12-14; change over 1 day: -0.49%; change over 1 week: -2.9%; change over 1 month: -4.78%; change over 1 year: 17.34%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T20:43:50+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Treasury yields steady as traders brace for wholesale inflation data",
+   "url": "https://www.cnbc.com/2026/12/15/treasury-yields-wholesale-inflation-data.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-15T07:26: Treasury yields steady as traders brace for wholesale inflation data. The article's own text: Longer-dated Treasury yields rose slightly following the latest producer price inflation report. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Treasury yields fell on Tuesday as the safe-haven trade caught a bid as U.S. equities sold off for another day . The yield on the 10-year Treasury note — the main benchmark for mortgages, auto loans and credit card debt — fell more than 2 basis points to 4.831%. The yield on the 2-year Treasury note , which reacts most to short-term Federal Reserve interest rate policy, dropped more than 5 basis points to 4.681%. The 30-year Treasury note yield, traditionally a gauge of the geopolitical temperature, slid less than 1 basis point to 5.235%. One basis point equals 0.01%, or 1/100th of 1%, and yields and prices move inversely to one another. The 10-year yield was higher earlier in the day after the latest economic report showed core wholesale inflation remains elevated , even in the face of weaker energy prices. November producer price inflation showed a seasonally adjusted 0.1% decline last month, putting the annual rate at 5.7%, according to the Bureau of Labor Statistics on Tuesday. Economists polled by Dow Jones were anticipating a drop of 0.1% and a…",
+   "checked": {
+    "at": "2026-12-15T20:44:11+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Overshooting model",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Overshooting_model",
+   "date": "2026-10-17",
+   "excerpt": "The overshooting model, or the exchange rate overshoot hypothesis, first developed by economist Rudi Dornbusch, is a theoretical explanation for high levels of exchange rate volatility. The key features of the model include the assumptions that goods' prices are sticky, or slow to change, in the short run, but the prices of currencies are flexible, that arbitrage in asset markets holds, via the uncovered interest parity equation, and that expectations of exchange rate changes are \"consistent\": that is, rational. The most important insight of the model is that adjustment lags in some parts of the economy can induce compensating volatility in others; specifically, when an exogenous variable changes, the short-term effect on the exchange rate can be greater than the long-run effect, so in the short term, the exchange rate overshoots its new equilibrium long-term value.",
+   "checked": {
+    "at": "2026-12-15T20:44:11+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Expectations and Exchange Rate Dynamics",
+   "url": "https://doi.org/10.1086/260506",
+   "publisher": "Journal of Political Economy",
+   "authors": [
+    "Rudiger W. Dornbusch"
+   ],
+   "date": "1976",
+   "cited_by": 5815,
+   "excerpt": "The paper develops a theory of exchange rate movements under perfect capital mobility, a slow adjustment of goods markets relative to asset markets, and consistent expectations. The perfect foresight path is derived and it is shown that along that along that path a monetary expansion causes the exchange rate to depreciate. An initial overshooting of exchange rates is shown to derive from differential adjustment speed of markets. The magnitude and persistence of the overshooting is developed in terms of the structural parameters of the model. To the extent that output responds to a monetary expansion in the short run, this acts a a dampening effect on exchange depreciation and may, in fact, lead to an increase in interest rates.",
+   "checked": {
+    "at": "2026-12-15T20:44:12+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Interest rate parity",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Interest_rate_parity",
+   "date": "2026-09-13",
+   "excerpt": "Interest rate parity is a no-arbitrage condition representing an equilibrium state under which investors compare interest rates available on bank deposits in two countries. The fact that this condition does not always hold allows for potential opportunities to earn riskless profits from covered interest arbitrage. Two assumptions central to interest rate parity are capital mobility and perfect substitutability of domestic and foreign assets. Given foreign exchange market equilibrium, the interest rate parity condition implies that the expected return on domestic assets will equal the exchange rate-adjusted expected return on foreign currency assets. Investors then cannot earn arbitrage profits by borrowing in a country with a lower interest rate, exchanging for foreign currency, and investing in a foreign country with a higher interest rate, due to gains or losses from exchanging back to their domestic currency at maturity. Interest rate parity takes on two distinctive forms: uncovered interest rate parity refers to the parity condition in which exposure to foreign exchange risk is uninhibited, whereas covered interest rate parity refers to the condition in which a forward contract has been used to cover exchange rate risk. Each form of the parity condition demonstrates a unique relationship with implications for the forecasting of future exchange rates: the forward exchange…",
+   "checked": {
+    "at": "2026-12-15T20:44:12+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Some Empirical Evidence on the Effects of Shocks to Monetary Policy on Exchange Rates",
+   "url": "https://doi.org/10.2307/2946646",
+   "publisher": "The Quarterly Journal of Economics",
+   "authors": [
+    "Martin Eichenbaum",
+    "Charles L. Evans"
+   ],
+   "date": "1995",
+   "cited_by": 1379,
+   "excerpt": "This paper investigates the effects of shocks to U. S. monetary policy on exchange rates. We consider three measures of these shocks: orthogonalized shocks to the federal funds rate, orthogonalized shocks to the ratio of nonborrowed to total reserves and changes in the Romer and Romer index of monetary policy. In sharp contrast to the literature, we find substantial evidence of a link between monetary policy and exchange rates. Specifically, according to our results a contractionary shock to U. S. monetary policy leads to (i) persistent, significant appreciations in U. S. nominal and real exchange rates and (ii) significant, persistent deviations from uncovered interest rate parity in favor of U. S. interest rates.",
+   "checked": {
+    "at": "2026-12-15T20:44:13+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "The effects of conventional and unconventional monetary policy on exchange rates",
+   "url": "https://doi.org/10.1016/j.jinteco.2019.01.015",
+   "publisher": "Journal of International Economics",
+   "authors": [
+    "Atsushi Inoue",
+    "Barbara Rossi"
+   ],
+   "date": "2019",
+   "cited_by": 151,
+   "excerpt": "What are the effects of monetary policy on exchange rates? And have unconventional monetary policies changed the way monetary policy is transmitted to international financial markets? According to conventional wisdom, expansionary monetary policy shocks in a country lead to that country's currency depreciation. We revisit the conventional wisdom during both conventional and unconventional monetary policy periods in the US by using a novel identification procedure that defines monetary policy shocks as changes in the whole yield curve due to unanticipated monetary policy moves and allows monetary policy shocks to differ depending on how they affect agents' expectations about the future path of interest rates as well as their perceived effects on the riskiness/uncertainty in the economy. Our empirical results show that: (i) a monetary policy easing leads to a depreciation of the country's spot nominal exchange rate in both conventional and unconventional periods; (ii) however, there is substantial heterogeneity in monetary policy shocks over time and their effects depend on the way they affect agents' expectations; (iii) we find favorable evidence to Dornbusch's (1976) overshooting hypothesis; (iv) changes in expected real interest rates play an important role in the transmission of monetary policy shocks.",
+   "checked": {
+    "at": "2026-12-15T20:44:13+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Taylor Rules and the Deutschmark-Dollar Real Exchange Rate",
+   "url": "https://doi.org/10.1353/mcb.2006.0070",
+   "publisher": "Journal of money credit and banking",
+   "authors": [
+    "Charles Engel",
+    "Kenneth D. West"
+   ],
+   "date": "2006",
+   "cited_by": 239,
+   "excerpt": "We explore the link between an interest rate rule for monetary policy and the behavior of the real exchange rate. The interest rate rule, in conjunction with some standard assumptions, implies that the deviation of the real exchange rate from its steady state depends on the present value of a weighted sum of inflation and output gap differentials. The weights are functions of the parameters of the interest rate rule. An initial look at German data yields some support for the model.",
+   "checked": {
+    "at": "2026-12-15T20:44:12+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Exchange Rates and Fundamentals",
+   "url": "https://doi.org/10.1086/429137",
+   "publisher": "Journal of Political Economy",
+   "authors": [
+    "Charles Engel",
+    "Kenneth D. West"
+   ],
+   "date": "2005",
+   "cited_by": 1165,
+   "excerpt": "We show analytically that in a rational expectations present‐value model, an asset price manifests near–random walk behavior if fundamentals are I(1) and the factor for discounting future fundamentals is near one. We argue that this result helps explain the well‐known puzzle that fundamental variables such as relative money supplies, outputs, inflation, and interest rates provide little help in predicting changes in floating exchange rates. As well, we show that the data do exhibit a related link suggested by standard models—that the exchange rate helps predict these fundamentals. The implication is that exchange rates and fundamentals are linked in a way that is broadly consistent with asset‐pricing models of the exchange rate.",
+   "checked": {
+    "at": "2026-12-15T20:44:13+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Foreign Safe Asset Demand and the Dollar Exchange Rate",
+   "url": "https://doi.org/10.1111/jofi.13003",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Zhengyang Jiang",
+    "Arvind Krishnamurthy",
+    "Hanno N. Lustig"
+   ],
+   "date": "2021",
+   "cited_by": 402,
+   "excerpt": "We develop a theory that links the U.S. dollar's valuation in FX markets to the convenience yield that foreign investors derive from holding U.S. safe assets. We show that this convenience yield can be inferred from the Treasury basis, the yield gap between U.S. government and currency‐hedged foreign government bonds. Consistent with the theory, a widening of the basis coincides with an immediate appreciation and a subsequent depreciation of the dollar. Our results lend empirical support to models that impute a special role to the United States as the world's provider of safe assets and the dollar as the world's reserve currency.",
+   "checked": {
+    "at": "2026-12-15T20:44:13+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "Is Central Bank Intervention Effective Under Inflation Targeting Regimes? The Case of Colombia",
+   "url": "https://doi.org/10.5089/9781451869491.001",
+   "publisher": "IMF Working Paper",
+   "authors": [
+    "Herman Kamil"
+   ],
+   "date": "2008",
+   "cited_by": 130,
+   "excerpt": "Policymakers in many emerging markets are attempting to resist currency appreciation while simultaneously meeting targets for inflation. Using the recent experience of Colombia between 2004 and 2007, this paper examines the effectiveness of the Central Bank's intervention in stemming domestic currency appreciation under an inflation targeting regime. The results indicate that exchange rate intervention was effective during 2004-2006, when foreign currency purchases were undertaken during a period of monetary easing. During 2007, on the other hand, intervention was ineffective in reversing or slowing down domestic currency appreciation, as large-scale intervention became incompatible with meeting the inflation target in an overheating economy. Currency derivative markets-which have grown in depth and sophistication-played a key role in blunting the effectiveness of intervention.",
+   "checked": {
+    "at": "2026-12-15T20:44:13+00:00",
+    "status": 302
+   },
+   "n": 17
+  },
+  {
+   "kind": "ref",
+   "title": "Real interest rate",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Real_interest_rate",
+   "date": "2026-11-29",
+   "excerpt": "The real interest rate is the rate of interest an investor, saver or lender receives after allowing for inflation. It can be described more formally by the Fisher equation, which states that the real interest rate is approximately the nominal interest rate minus the inflation rate.",
+   "checked": {
+    "at": "2026-12-15T20:44:12+00:00",
+    "status": 200
+   },
+   "n": 18
+  },
+  {
+   "kind": "ref",
+   "title": "Foreign exchange option",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Foreign_exchange_option",
+   "date": "2025-11-25",
+   "excerpt": "In finance, a foreign exchange option is a derivative financial instrument that gives the right but not the obligation to exchange money denominated in one currency into another currency at a pre-agreed exchange rate on a specified date. See Foreign exchange derivative.",
+   "checked": {
+    "at": "2026-12-15T20:44:12+00:00",
+    "status": 200
+   },
+   "n": 19
+  }
+ ],
+ "words": 1449,
+ "read_min": 7,
+ "check": {
+  "supported": 19,
+  "partial": 25,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 5,
+  "gemini-3.7-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
