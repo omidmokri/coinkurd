@@ -15,6 +15,7 @@ const VB = +E.VBITRATE || 8000, PRESET = E.PRESET || 'veryfast', GL = E.GL || 's
 const URL0 = E.PAGE_URL || 'https://entekhab.net/battle/?stream=1';
 const INGEST = E.INGEST || 'rtmps://a.rtmps.youtube.com:443/live2';
 const BENCH_S = +E.BENCH_SECONDS || 20;
+const RELAY = E.RELAY_PORT === '0' ? 0 : (+E.RELAY_PORT || 5010);   // local copy for Instagram; 0 turns it off
 const DISP = ':99';
 let KEY = '';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -87,7 +88,13 @@ function ffArgs(out) {
   a.push('-c:v', 'libx264', '-preset', PRESET, '-profile:v', 'high', '-pix_fmt', 'yuv420p',
     '-b:v', VB + 'k', '-maxrate', VB + 'k', '-bufsize', 2 * VB + 'k', '-g', String(2 * FPS), '-keyint_min', String(2 * FPS), '-sc_threshold', '0',
     '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-ac', '2', '-shortest');
-  return out === 'null' ? [...a, '-f', 'null', '-'] : [...a, '-f', 'flv', '-flvflags', 'no_duration_filesize', out];
+  if (out === 'null') return [...a, '-f', 'null', '-'];
+  // live: the same encoded picture goes to YouTube and, as a copy on this container's own loopback, to RELAY_PORT, where
+  // 'entekhab-stream instagram' can pick it up without encoding again. Nothing listening there costs nothing, and a failure
+  // of that copy is ignored (onfail=ignore), so it can never stop the YouTube live.
+  if (RELAY > 0) return [...a, '-map', '0:v', '-map', '1:a', '-flags', '+global_header', '-f', 'tee',
+    `[f=flv:flvflags=no_duration_filesize]${out}|[f=mpegts:onfail=ignore]udp://127.0.0.1:${RELAY}?pkt_size=1316`];
+  return [...a, '-f', 'flv', '-flvflags', 'no_duration_filesize', out];
 }
 let prog = {};
 function startFf(out) {
