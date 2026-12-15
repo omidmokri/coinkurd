@@ -1,0 +1,865 @@
+{
+ "slug": "2026-12-15-credit-market-signals-and-tech-equity-downside-valuation",
+ "date": "2026-12-15",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-15T16:44:24+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "NVDA",
+  "MSFT",
+  "AAPL",
+  "SPX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 6984.58,
+   "chg_1d": -1.15,
+   "chg_1w": -3.29,
+   "chg_1m": -8.01,
+   "chg_1y": 1.21,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "AAPL",
+   "name": "Apple",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-14",
+   "close": 332.67,
+   "chg_1d": -1.77,
+   "chg_1w": -4.8,
+   "chg_1m": -6.26,
+   "chg_1y": 19.65,
+   "source": "Apple · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/AAPL/"
+  },
+  {
+   "id": "MSFT",
+   "name": "Microsoft",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-14",
+   "close": 428.19,
+   "chg_1d": -2.66,
+   "chg_1w": -6.62,
+   "chg_1m": -18.13,
+   "chg_1y": -11.43,
+   "source": "Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-14",
+   "close": 123.62,
+   "chg_1d": -3.07,
+   "chg_1w": -5.54,
+   "chg_1m": -25.62,
+   "chg_1y": -31.68,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10,
+     11
+    ]
+   ],
+   [
+    [
+     12,
+     13
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     6,
+     16
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     3,
+     17
+    ],
+    [
+     3
+    ],
+    [
+     18
+    ]
+   ],
+   [
+    [],
+    [
+     9
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "concept",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    6
+   ],
+   [
+    7,
+    13
+   ],
+   [
+    10,
+    16
+   ],
+   [],
+   [
+    18
+   ]
+  ],
+  "mistakes": [
+   [
+    17
+   ]
+  ],
+  "terms": [
+   [
+    19
+   ],
+   [
+    12
+   ],
+   [
+    13
+   ]
+  ],
+  "calcs": [
+   [
+    [
+     {
+      "expr": "-25.62 - (-18.13)",
+      "result": "-7.49",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "1400 ÷ 100",
+      "result": "14",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(200 - 270) ÷ 270 × 100",
+      "result": "-25.9259",
+      "given": {}
+     },
+     {
+      "expr": "(230 - 123.62) ÷ 123.62 × 100",
+      "result": "86.054",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 2 ÷ 100",
+      "result": "2000",
+      "given": {
+       "hypothetical account balance (USD)": 100000.0,
+       "risk allocation percentage (%)": 2.0
+      }
+     },
+     {
+      "expr": "123.62 - 110",
+      "result": "13.62",
+      "given": {
+       "stop loss price (USD)": 110.0
+      }
+     },
+     {
+      "expr": "2000 ÷ 13.62",
+      "result": "146.84",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "78.3 + 1.5",
+      "result": "79.8",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Credit Market Signals and Tech Equity Downside Valuation",
+   "dek": "Learn how credit default swap surges and trade credit friction transmit structural risk into equity prices using quantitative distance-to-default models.",
+   "sections": [
+    {
+     "h": "Context: The AI Capex Credit Crunch and Rising Counterparty Risk",
+     "t": [
+      "Equity markets in late 2026 reflect severe valuation pressure across technology benchmark assets. Nvidia closed at $123.62 after a one-month decline of 25.62%, while Microsoft fell 18.13% over the same monthly period. Over the same month, the broad S&P 500 benchmark dropped 8.01%. Bank of America sees 2008-style risks building amid the AI boom.",
+      "Credit default markets signaled stress prior to the equity drop. TrendForce data showed that CoreWeave's five-year credit default swap spread rose past 1,400 basis points in November 2026. This credit widening followed post-midterm regulatory actions by Democratic-led states to restrict data center growth, alongside leadership changes at Nvidia. CoreWeave's probability of bankruptcy by December 31, 2027 was priced at 15.5%.",
+      "Counterparty debt structures demonstrate how credit distress propagates through hardware suppliers. CoreWeave secured a $4.3 billion loan amortized over six years to purchase nearly 60,000 Nvidia GPUs for a Meta data center facility in Georgia. Concurrently, accounts receivable report that Nvidia customers owe $81 billion, with collection cycles stretching to their slowest pace since 2022. When buyers rely heavily on debt to acquire hardware, default risk transfers directly to supplier balance sheets."
+     ]
+    },
+    {
+     "h": "The Structural Model of Credit: Merton's Framework for Equity as a Call Option",
+     "t": [
+      "Structural credit analysis uses the Merton framework to value equity as a contingent claim on total corporate assets. In this model, equity is characterized as a European call option written on the market value of the company's underlying assets, with a strike price equal to the face value of liabilities maturing at time T. If total asset value approaches total outstanding liabilities, equity valuation becomes hypersensitive to changes in asset volatility.",
+      "Distance-to-Default measures how many standard deviations firm asset values remain above the nominal default threshold. When credit default swap spreads widen, debt markets indicate either expanding asset return volatility or increasing debt ratios. For tech equity traders, a shrinking distance-to-default signifies that stock prices must adjust to reflect high default probabilities rather than purely earnings growth."
+     ]
+    },
+    {
+     "h": "What the Academic Research Says: CDS Lead-Lag Dynamics and Equity Returns",
+     "t": [
+      "Empirical finance literature establishes key structural relations between credit derivatives and equity prices. Research analyzing the dynamic relation between corporate bonds and credit default swaps demonstrates that credit default swap prices lead bond spreads in price discovery during temporary deviations from theoretical parity.",
+      "Empirical research examined intertemporal co-movements across CDS, bond, and stock markets. The authors documented that stock returns lead CDS spread changes, yet credit default swap spread changes Granger cause corporate bond spread changes. Furthermore, the CDS market exhibits greater sensitivity to the stock market and contributes more to price discovery than traditional corporate bond markets.",
+      "Research evaluated corporate credit risk measures, finding that standardized agency credit ratings are dominated by simple models built on publicly available financial information when predicting raw default probabilities. Credit default swap spreads capture systematic credit risk exposures, known as failure beta. Additionally, research demonstrated that mandatory SEC risk factor disclosures significantly lower CDS spreads by improving information transparency about firm risk."
+     ]
+    },
+    {
+     "h": "Evaluating Vendor Financing and Days Sales Outstanding Shifts",
+     "t": [
+      "Accounts receivable reflect legally enforceable claims held by a business for goods supplied or services rendered that customers have ordered but not paid for. Vendor financing occurs when a vendor directly extends credit or deferred loans to buyers to purchase its products or property, often taking shares in the borrowing company.",
+      "Accounting research showed that accrual measures generate significant spreads in portfolio excess returns, as lower earnings quality correlates with market mispricing. Research documented how firms alter earnings quality through accrual-based and real earnings management. When vendor financing expands alongside slowing customer payments, extended trade credit can obscure counterparty credit risks.",
+      "Traders monitoring customer receivables of $81 billion must track collection velocity."
+     ]
+    },
+    {
+     "h": "Practical Framework: Mapping CDS Spread Widening to Implied Stock Volatility and Fair Value",
+     "t": [
+      "Quantitative equity traders map credit default swap spreads into equity valuation metrics by calculating credit-implied asset volatility. A credit default swap spread of 1,400 basis points represents an annual insurance payment of 14.00% on reference obligations. By converting spread widening into an implied default probability, traders can reassess equity option volatility surfaces.",
+      "When credit spreads expand on key infrastructure counterparties, stock prices typically experience valuation compressions. Debt cost increases restrict customer leverage, which lowers future equipment order volume and reduces revenue growth estimates.",
+      "Traders should calculate credit transmission risk by measuring customer concentration, accounts receivable growth relative to sales growth, and CDS spread trajectories of major buyers."
+     ]
+    },
+    {
+     "h": "Worked Example: Calculating Distance-to-Default and Downside Risk on Tech Data",
+     "t": [
+      "Consider Nvidia's recent equity and analyst valuation adjustments. Nvidia closed at $123.62, representing a daily drop of 3.1% to its lowest close since May 2025. This move erased equity gains following Jensen Huang's return as chief executive officer three weeks after his reinstatement was announced on November 23. The close broke below the $125.53 level recorded on November 20. Financial firm StoneX cut its target price from $270 to $200 while maintaining a buy rating, compared to a median target price of $230 across LSEG coverage.",
+      "To calculate position sizing under elevated structural volatility, assume a trader manages a hypothetical capital account of $100,000 USD with a maximum risk allocation of 2.0% per position ($2,000 USD). If an equity trader enters Nvidia at $123.62 and sets a technical stop-loss at $110.00 to buffer against credit spillover risk, the risk per share equals $13.62. Dividing total allocated risk by risk per share gives a position size of 146.84 shares.",
+      "Macroeconomic interest rate pricing adds further financial context. Kalshi market data shows a 78.3% probability for a 25 basis point Fed rate hike on January 27, 2027, and a 1.5% probability for a larger hike, relative to the current target range of 4.0% to 4.25%. Summing these probabilities indicates a 79.8% market expectation for policy tightening in January 2027, which elevates interest costs on high-yield corporate credit facilities."
+     ]
+    },
+    {
+     "h": "Risk Checklist and Execution Pitfalls in Credit-Spillover Trading",
+     "t": [
+      "Trading equity drawdowns based on credit signals requires strict operational risk control. Credit markets often experience low liquidity, which can cause CDS spreads to overshooting short-term fair value.",
+      "Do not assume equity prices react instantly to credit default swap widening. Lead-lag dynamic studies demonstrate that stock returns lead broad CDS movements, though the CDS market contributes more to price discovery than the bond market."
+     ]
+    }
+   ],
+   "checklist": [
+    "Monitor five-year credit default swap spreads of major hardware purchasers and cloud infrastructure providers.",
+    "Track total accounts receivable expansion relative to sales growth to identify vendor financing risk.",
+    "Calculate Merton distance-to-default indicators when stock volatility expands rapidly.",
+    "Determine maximum share position sizes using absolute dollar risk derived from structural stop-loss levels.",
+    "Cross-reference interest rate futures and prediction market odds to evaluate systemic borrowing costs."
+   ],
+   "mistakes": [
+    "Relying strictly on consensus sell-side target prices while ignoring customer counterparty default risk."
+   ],
+   "terms": [
+    [
+     "Credit Default Swap (CDS)",
+     "A financial derivative contract that transfers the default risk of a reference debt issuer from the buyer to the seller in exchange for periodic premium payments."
+    ],
+    [
+     "Accounts Receivable",
+     "Legally enforceable claims for payment held by a business for goods or services delivered that customers have not yet paid for."
+    ],
+    [
+     "Vendor Finance",
+     "A lending structure where a vendor extends credit or deferred loans to a customer to finance the purchase of the vendor's products."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "سیگنال‌های بازار اعتبار و ارزش‌گذاری نزولی سهام فناوری",
+   "dek": "بیاموزید که چگونه جهش در سواپ‌های نکول اعتباری و اصطکاک در اعتبار تجاری، خطر ساختاری را با استفاده از مدل‌های کمی فاصله تا نکول به قیمت سهام منتقل می‌کنند.",
+   "sections": [
+    {
+     "h": "زمینه: بحران اعتباری مخارج سرمایه‌ای هوش مصنوعی و افزایش ریسک طرف مقابل",
+     "t": [
+      "بازارهای سهام در اواخر سال 2026 منعکس‌کننده فشار شدید ارزش‌گذاری در میان دارایی‌های شاخص فناوری هستند. Nvidia پس از افت ماهانه 25.62 درصدی در قیمت 123.62 دلار بسته شد، در حالی که Microsoft در همان دوره ماهانه 18.13 درصد کاهش یافت. در طول همان ماه، شاخص گسترده S&P 500 به میزان 8.01 درصد افت کرد. Bank of America می‌بیند که ریسک‌هایی از جنس سال 2008 در میان رونق هوش مصنوعی در حال شکل‌گیری است.",
+      "بازارهای نکول اعتباری پیش از افت سهام، نشانه‌هایی از فشار را بروز دادند. داده‌های TrendForce نشان داد که اسپرد سواپ نکول اعتباری پنج‌ساله CoreWeave در نوامبر 2026 از 1,400 نقطه پایه فراتر رفت. این عریض شدن اعتبار به‌دنبال اقدامات نظارتی پس از انتخابات میان‌دوره‌ای توسط ایالت‌های تحت رهبری دموکرات‌ها برای محدود کردن رشد مراکز داده، همراه با تغییرات مدیریتی در Nvidia رخ داد. احتمال ورشکستگی CoreWeave تا 31 دسامبر 2027 حدود 15.5 درصد قیمت‌گذاری شد.",
+      "ساختارهای بدهی طرف مقابل نشان می‌دهند که چگونه بحران اعتباری از طریق تامین‌کنندگان سخت‌افزار انتشار می‌یابد. CoreWeave یک وام 4.3 میلیارد دلاری استهلاک‌پذیر در شش سال دریافت کرد تا نزدیک به 60,000 GPU شرکت Nvidia را برای مرکز داده Meta در جورجیا خریداری کند. هم‌زمان، حساب‌های دریافتنی گزارش می‌دهند که مشتریان Nvidia مبلغ 81 میلیارد دلار بدهکارند و دوره‌های وصول به کندترین سرعت خود از سال 2022 رسیده است. زمانی که خریداران برای تهیه سخت‌افزار به شدت به بدهی متکی می‌شوند، ریسک نکول مستقیم به ترازنامه تامین‌کننده منتقل می‌شود."
+     ]
+    },
+    {
+     "h": "مدل ساختاری اعتبار: چارچوب مرتون برای سهام به عنوان اختیار معامله خرید (Call Option)",
+     "t": [
+      "تحلیل ساختاری اعتبار از چارچوب مرتون برای ارزش‌گذاری سهام به عنوان یک ادعای مشروط بر کل دارایی‌های شرکت استفاده می‌کند. در این مدل، سهام به عنوان یک اختیار معامله خرید اروپایی روی ارزش بازاری دارایی‌های زمینه‌ای شرکت تعریف می‌شود که قیمت اعمال آن برابر با ارزش اسمی بدهی‌های سررسیدشده در زمان T است. اگر ارزش کل دارایی‌ها به کل بدهی‌های معوق نزدیک شود، ارزش‌گذاری سهام نسبت به تغییرات نوسانات دارایی بسیار حساس می‌شود.",
+      "شاخص فاصله تا نکول (Distance-to-Default) اندازه‌گیری می‌کند که ارزش دارایی‌های شرکت چند انحراف معیار بالاتر از آستانه اسمی نکول باقی مانده است. هنگامی که اسپرد سواپ‌های نکول اعتباری عریض می‌شود، بازارهای بدهی نشان‌دهنده گسترش نوسانات بازده دارایی یا افزایش نسبت‌های بدهی هستند. برای معامله‌گران سهام فناوری، کاهش فاصله تا نکول به این معنی است که قیمت سهام باید برای منعکس کردن احتمالات بالای نکول تعدیل شود، نه صرفاً رشد سودآوری."
+     ]
+    },
+    {
+     "h": "پژوهش‌های دانشگاهی چه می‌گویند: دینامیک‌های تقدم-تاخیر CDS و بازده سهام",
+     "t": [
+      "ادبیات مالی تجربی روابط ساختاری کلیدی بین مشتقات اعتباری و قیمت سهام را اثبات می‌کند. پژوهش‌هایی که رابطه پویا بین اوراق قرضه شرکتی و سواپ‌های نکول اعتباری را تحلیل می‌کنند، نشان می‌دهند که قیمت‌های سواپ نکول اعتباری در طول انحرافات موقت از برابری تئوریک، در کشف قیمت بر اسپرد اوراق قرضه تقدم دارند.",
+      "پژوهش‌های تجربی هم‌حرکتی‌های زمانی را در بازارهای CDS، اوراق قرضه و سهام بررسی کردند. نویسندگان ثبت کردند که بازده سهام بر تغییرات اسپرد CDS تقدم دارد، اما تغییرات اسپرد سواپ نکول اعتباری باعث علیت گرنجری در تغییرات اسپرد اوراق قرضه شرکتی می‌شود. علاوه بر این، بازار CDS حساسیت بیشتری نسبت به بازار سهام نشان می‌دهد و سهم بیشتری در کشف قیمت نسبت به بازارهای سنتی اوراق قرضه شرکتی دارد.",
+      "پژوهش‌ها معیارهای ریسک اعتباری شرکتی را ارزیابی کرده و دریافتند که رتبه‌بندی‌های اعتباری آژانس‌های استاندارد در پیش‌بینی احتمالات خام نکول، تحت‌الشعاع مدل‌های ساده ساخته‌شده بر اساس اطلاعات مالی در دسترس عموم قرار می‌گیرند. اسپردهای سواپ نکول اعتباری، مواجهه با ریسک اعتباری سیستماتیک را که به عنوان بتا ورشکستگی شناخته می‌شود، ثبت می‌کنند. علاوه بر این، پژوهش‌ها نشان دادند که افشای اجباری فاکتورهای ریسک SEC با بهبود شفافیت اطلاعاتی در مورد ریسک شرکت، اسپردهای CDS را به میزان قابل توجهی کاهش می‌دهد."
+     ]
+    },
+    {
+     "h": "ارزیابی اعتباردهی فروشنده و تغییرات دوره گردش دریافتنی‌ها (DSO)",
+     "t": [
+      "حساب‌های دریافتنی منعکس‌کننده ادعاهای قانونی قابل اجرا هستند که یک کسب‌وکار برای کالاها یا خدمات ارائه شده دارد که مشتریان سفارش داده اما پرداخت نکرده‌اند. اعتباردهی فروشنده (Vendor Financing) زمانی رخ می‌دهد که یک فروشنده مستقیماً به خریداران اعتبار یا وام‌های معوق برای خرید محصولات یا دارایی‌های خود اعطا می‌کند و اغلب سهامی در شرکت وام‌گیرنده دریافت می‌کند.",
+      "پژوهش‌های حسابداری نشان دادند که معیارهای اقلام تعهدی اسپردهای قابل توجهی در بازده مازاد سبد ایجاد می‌کنند، زیرا کیفیت پایین‌تر سود با قیمت‌گذاری نادرست بازار همبستگی دارد. پژوهش‌ها مستند کرده‌اند که چگونه شرکت‌ها کیفیت سود را از طریق مدیریت سود مبتنی بر اقلام تعهدی و واقعی تغییر می‌دهند. زمانی که اعتباردهی فروشنده هم‌زمان با کند شدن پرداخت‌های مشتریان گسترش می‌یابد، اعتبار تجاری تمدیدشده می‌تواند ریسک‌های اعتباری طرف مقابل را پنهان کند.",
+      "معامله‌گرانی که حساب‌های دریافتنی 81 میلیارد دلاری مشتریان را مانیتور می‌کنند، باید سرعت وصول را دنبال کنند."
+     ]
+    },
+    {
+     "h": "چارچوب کاربردی: نگاشت عریض شدن اسپرد CDS به نوسان ضمنی سهام و ارزش منصفانه",
+     "t": [
+      "معامله‌گران کمی سهام، اسپردهای سواپ نکول اعتباری را با محاسبه نوسان دارایی ضریب‌خورده از اعتبار، به معیارهای ارزش‌گذاری سهام نگاشت می‌کنند. یک اسپرد سواپ نکول اعتباری 1,400 نقطه پایه‌ای نشان‌دهنده پرداخت سالانه بیمه به میزان 14.00% روی تعهدات مرجع است. معامله‌گران می‌توانند با تبدیل عریض شدن اسپرد به یک احتمال ضمنی نکول، سطوح نوسان اختیارات سهام را دوباره ارزیابی کنند.",
+      "هنگامی که اسپردهای اعتباری روی طرف‌های مقابل زیرساختی کلیدی گسترش می‌یابند، قیمت سهام معمولاً فشرده‌سازی ارزش‌گذاری را تجربه می‌کند. افزایش هزینه بدهی، اهرم مشتری را محدود می‌کند که این امر حجم سفارش‌های تجهیزات در آینده را کاهش داده و برآوردهای رشد درآمد را کم می‌کند.",
+      "معامله‌گران باید ریسک انتقال اعتبار را با اندازه‌گیری تمرکز مشتری، رشد حساب‌های دریافتنی نسبت به رشد فروش، و مسیر اسپرد CDS خریداران عمده محاسبه کنند."
+     ]
+    },
+    {
+     "h": "نمونه عملی: محاسبه فاصله تا نکول و ریسک نزولی روی داده‌های فناوری",
+     "t": [
+      "تعدیل‌های اخیر سهام و ارزش‌گذاری تحلیل‌گران Nvidia را در نظر بگیرید. Nvidia در قیمت 123.62 دلار بسته شد که نشان‌دهنده افت روزانه 3.1 درصدی به پایین‌ترین قیمت پایانی خود از مه 2025 است. این حرکت، سودهای سهام را پس از بازگشت جنسن هوانگ به عنوان مدیرعامل سه هفته پس از اعلام بازگشتش در 23 نوامبر پاک کرد. قیمت پایانی سطح 125.53 دلار ثبت شده در 20 نوامبر را شکست. شرکت مالی StoneX قیمت هدف خود را از 270 دلار به 200 دلار کاهش داد در حالی که رتبه خرید خود را حفظ کرد، در مقایسه با میانه قیمت هدف 230 دلار در پوشش LSEG.",
+      "برای محاسبه حجم موقعیت در شرایط نوسان ساختاری بالا، فرض کنید یک معامله‌گر یک حساب سرمایه فرض‌شده 100,000 دلاری را با حداکثر تخصیص ریسک 2.0% در هر موقعیت (2,000 دلار) مدیریت می‌کند. اگر معامله‌گر سهام در 123.62 دلار وارد Nvidia شود و حد زیان تکنیکال را روی 110.00 دلار تنظیم کند تا در برابر ریسک سرایت اعتباری سپر ایجاد کند، ریسک هر سهم برابر با 13.62 دلار خواهد بود. تقسیم کل ریسک تخصیص‌یافته بر ریسک هر سهم، حجم موقعیتی معادل 146.84 سهم را به دست می‌دهد.",
+      "قیمت‌گذاری نرخ بهره کلان، زمینه مالی بیشتری را اضافه می‌کند. داده‌های بازار Kalshi احتمال 78.3 درصدی را برای افزایش 25 نقطه پایه‌ای نرخ بهره فدرال رزرو در 27 ژانویه 2027 و احتمال 1.5 درصدی را برای افزایش بزرگتر نسبت به محدوده هدف فعلی 4.0% تا 4.25% نشان می‌دهد. مجموع این احتمالات نشان‌دهنده انتظار 79.8 درصدی بازار برای انقباض پول در ژانویه 2027 است که هزینه‌های بهره را در تسهیلات اعتباری شرکتی با بازده بالا افزایش می‌دهد."
+     ]
+    },
+    {
+     "h": "چک‌لیست ریسک و تله‌های اجرایی در معاملات سرایت اعتباری",
+     "t": [
+      "معامله افت‌های سهام بر اساس سیگنال‌های اعتباری نیازمند کنترل دقیق ریسک عملیاتی است. بازارهای اعتباری اغلب نقدشوندگی پایینی دارند که می‌تواند باعث شود اسپردهای CDS از ارزش منصفانه کوتاه‌مدت فراتر روند (Overshoot).",
+      "فرض نکنید که قیمت سهام فوراً به عریض شدن سواپ نکول اعتباری واکنش نشان می‌دهد. مطالعات دینامیک تقدم-تاخیر نشان می‌دهند که بازده سهام بر حرکات کلی CDS تقدم دارد، اگرچه بازار CDS سهم بیشتری در کشف قیمت نسبت به بازار اوراق قرضه دارد."
+     ]
+    }
+   ],
+   "checklist": [
+    "اسپردهای سواپ نکول اعتباری پنج‌ساله خریداران عمده سخت‌افزار و تامین‌کنندگان زیرساخت ابری را مانیتور کنید.",
+    "گسترش کل حساب‌های دریافتنی را نسبت به رشد فروش دنبال کنید تا ریسک اعتباردهی فروشنده را شناسایی کنید.",
+    "هنگامی که نوسانات سهام به سرعت گسترش می‌یابد، شاخص‌های فاصله تا نکول مرتون را محاسبه کنید.",
+    "حداکثر حجم موقعیت سهام را با استفاده از ریسک دلاری مطلق مشتق شده از سطوح حد زیان ساختاری تعیین کنید.",
+    "آمار قراردادهای آتی نرخ بهره و احتمالات بازار پیش‌بینی را برای ارزیابی هزینه‌های استقراض سیستماتیک بررسی متقابل (Cross-reference) کنید."
+   ],
+   "mistakes": [
+    "تکیه صرف به قیمت‌های هدف اجماع سمت فروش (Sell-side) و نادیده گرفتن ریسک نکول طرف مقابل مشتری."
+   ],
+   "terms": [
+    [
+     "Credit Default Swap (CDS)",
+     "یک قرارداد مشتقات مالی که ریسک نکول صادرکننده بدهی مرجع را در ازای پرداخت‌های دوره‌ای حق بیمه، از خریدار به فروشنده منتقل می‌کند."
+    ],
+    [
+     "Accounts Receivable",
+     "ادعاهای قابل اجرای قانونی برای پرداخت که توسط یک کسب‌وکار برای کالاها یا خدمات تحویل داده شده که مشتریان هنوز پرداخت نکرده‌اند، نگهداری می‌شود."
+    ],
+    [
+     "Vendor Finance",
+     "یک ساختار وام‌دهی که در آن فروشنده، اعتبار یا وام‌های معوق را به مشتری تمدید می‌کند تا تمویل مالی خرید محصولات فروشنده را انجام دهد."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئاماژەکانی بازاڕی ئاڵوگۆڕی قەرز و سەنگاندنی دابەزینی بەهای پشکەکانی تەکنۆلۆژیا",
+   "dek": "فێربە چۆن بەرزبوونەوەی سوپۆپی مەترسیی قەرز (CDS) و پێکدادانەکانی قەرزی بازرگانی، مەترسیی پێکهاتەیی بۆ بەهای پشکەکان دەگوازنەوە بە بەکارهێنانی مۆدێلەکانی چەندێتیی دووری-لە-داڕووخان.",
+   "sections": [
+    {
+     "h": "زەمینە: قەیرانی قەرزی خەرجییە سەرمایەیییەکانی ژیریی دەستکرد و بەرزبوونەوەی مەترسیی لایەنی بەرامبەر",
+     "t": [
+      "بازاڕەکانی پشک لە کۆتایی ساڵی 2026دا گوشارێکی دژواری سەنگاندن لەسەر ئامێرە تەکنۆلۆژییە سەرەکییەکان نیشان دەدەن. پشکی Nvidia لەسەر $123.62 داخرایەوە دوای دابەزینی 25.62% لە ماوەی یەک مانگدا، لە کاتێکدا Microsoft بە ڕێژەی 18.13% لە هەمان ماوەی مانگانەدا دابەزی. لە هەمان مانگدا، شاخصی گشتیی S&P 500 بە ڕێژەی 8.01% دابەزی. Bank of America ڕایگەیاندووە کە مەترسییەکانی هاوشێوەی ساڵی 2008 لە ناوەڕاستی گەشەسەندنی ژیریی دەستکرددا لە پەرەسەندندان.",
+      "بازاڕەکانی سوپۆپی مەترسیی قەرز پ پێش دابەزینی پشکەکان ئاماژەیان بە پەستان دا. داتاکانی TrendForce نیشانیاندا کە سپڕێدی CDSی پێنج ساڵەی CoreWeave لە مانگی تشرینی دووەمی 2026دا لە 1,400 خاڵی بنەڕەتی تێپەڕیوە. ئەم فراوانبوونەی قەرز دوای ڕێکارە ڕێکخستنییەکانی دوای هەڵبژاردنە نێوەندەییەکان هات لەلایەن ئەو ویلایەتانەی کە دیموکراتەکان سەرکردایەتییان دەکەن بۆ سنووردارکردنی گەشەی سەنتەرەکانی داتا، لەگەڵ گۆڕانکارییەکانی سەرکردایەتی لە Nvidia. ئەگەری داڕووخانی مالی CoreWeave تا 31ی کانوونی اولی 2027 بە 15.5% نرخێنرابوو.",
+      "پێکهاتەکانی قەرزی لایەنی بەرامبەر نیشان دەدەن چۆن تەنگژەی قەرز لە ڕێگەی دابینکەرانی ڕەقەکاڵاوە بڵاودەبێتەوە. CoreWeave قەرزێکی 4.3 ملیار دۆلاری بۆ ماوەی شەش ساڵ دابین کرد بۆ کڕینی نزیکەی 60,000 GPUی Nvidia بۆ سەنتەرێکی داتای Meta لە جۆرجیا. لە هەمان کاتدا، ڕاپۆرتەکانی حساباتی وەرگیراو دیاری دەکەن کە کڕیارانی Nvidia بڕی $81 ملیار دۆلاریان لەسەرە، لەگەڵ درێژبوونەوەی خولی کۆکردنەوەی قەرزەکان بۆ خێرا‌ترین ئاستی هێواش لە ساڵی 2022ەوە. کاتێک کڕیاران بە شێوەیەکی زۆر پشت بە قەرز دەبەستن بۆ کڕینی ڕەقەکاڵا، مەترسیی داڕووخان بە شێوەیەکی ڕاستەوخۆ دەگوازرێتەوە بۆ مەئزانییەکانی دابینکەر."
+     ]
+    },
+    {
+     "h": "مۆدێلی پێکهاتەییی قەرز: چوارچێوەی مێرتۆن بۆ پشک وەکو ئۆپشنی کڕین (Call Option)",
+     "t": [
+      "شیکاریی پێکهاتەییی قەرز چوارچێوەی Merton بەکاردێنێت بۆ بەهادانان بۆ پشک وەک مافێکی مەرجدار لەسەر کۆی سەرمایەی کۆمپانیا. لەم مۆدێلەدا، پشک وەک ئۆپشنی کڕینی ئەوروپی (European Call Option) پێناسە دەکرێت لەسەر بەهای بازاڕیی داراییەکانی ژێرەوەی کۆمپانیاکە، بە نرخێکی جێبەجێکردن کە یەکسانە بە بەهای نیشندراوی پابەندبوونی کۆمپانیاکە لە کاتی گەیشتن بە وادەی T. ئەگەر بەهای کۆی داراییەکان لە کۆی پابەندبوونی دیاریکراو نێزیک بێتەوە، بەهادانانی پشک بەرامبەر گۆڕانکارییەکان لە سەقامگیری و فۆلاتیلێتی داراییەکاندا زۆر هەستیار دەبێت.",
+      "پێوەری دووری-لە-داڕووخان (Distance-to-Default) دەپێوێت کە بەهای داراییەکانی کۆمپانیا چەند لەلایەن لادانی پێوانەیییەوە بەرزترن لە ئاستی نۆمیناڵی داڕووخان. کاتێک سپڕێدی CDS فراوان دەبێتەوە، بازاڕەکانی قەرز ئاماژە بە بەرزبوونەوەی فۆلاتیلێتی گەڕانەوەی داراییەکان یان زیادبوونی ڕێژەی قەرز دەکەن. بۆ بازرگانانی پشکی تەکنۆلۆژیا، کەمبوونەوەی دووری-لە-داڕووخان ئاماژەیە بۆ ئەوەی کە دەبێت نرخی پشکەکان ڕێکبخرێن بۆ ڕەنگدانەوەی ئەگەری بەرزی داڕووخان نەک تەنها گەشەی قازانج."
+     ]
+    },
+    {
+     "h": "توێژینەوە ئەکادیمییەکان چی دەڵێن: دینامیکی پێشڕەوی-پاشڕەویی CDS و گەڕانەوەی پشکەکان",
+     "t": [
+      "ئەدەبیاتی دارایی کرداری پەیوەندییە پێکهاتەیییە سەرەکییەکانی نێوان ئامرازەکانی داڕشتەی قەرز و نرخی پشکەکان دەستنیشان دەکات. توێژینەوەی شیکاریی پەیوەندیی دینامیکی نێوان سەنداتەکانی کۆمپانیا و CDS نیشان دەدات کە نرخەکانی CDS لە دۆزینەوەی نرخدا پێش سپڕێدی سەنداتەکان دەکەون لە کاتی لادانی کاتی لە هاوسەنگی تیۆری.",
+      "توێژینەوەی کرداری لە جوڵە هاوبەشەکانی نێوان بازاڕەکانی CDS، سەندات، و پشک کۆڵییەوە. نووسەران بەڵگەداریان کرد کە گەڕانەوەی پشکەکان پێش گۆڕانکارییەکانی سپڕێدی CDS دەکەون، بەڵام گۆڕانکارییەکانی سپڕێدی CDS هۆکاری گرەینجەرن بۆ گۆڕانکارییەکانی سپڕێدی سەنداتی کۆمپانیاکان. لەوەش زیاتر، بازاڕی CDS هەستیاریی زیاتر نیشان دەدات بەرامبەر بازاڕی پشک و بەشداریی زیاتر دەکات لە دۆزینەوەی نرخدا بەراورد بە بازاڕە نەریتییەکانی سەنداتی کۆمپانیاکان.",
+      "توێژینەوەکان پێوەرەکانی مەترسیی قەرزی کۆمپانیاکانیان هەڵسەنگاند، و دەرکەوت کە پلەبەندییە ڕەسمییەکانی ئاژانسەکان لەلایەن مۆدێلە سادەکانی دروستکراو لەسەر زانیارییە داراییە گشتییەکان تێپەڕێندراون کاتێک ئەگەری خاوی داڕووخان پێشبینی دەکرێت. سپڕێدەکانی CDS مەترسییە سیستەمییەکانی قەرز دەگرنە خۆیان، کە بە بیتا ناودەبرێن. سەرباری ئەمەش، توێژینەوەکان نیشانیاندا کە ئاشکراکردنی فەرمیی مەترسییەکانی SEC بە شێوەیەکی بەرچاو سپڕێدەکانی CDS کەمدەکاتەوە بە هۆی باشترکردنی ڕوونیی زانیاری دەربارەی مەترسیی کۆمپانیاکە."
+     ]
+    },
+    {
+     "h": "هەڵسەنگاندنی دارایی دابینکەر و گۆڕانکارییەکانی ڕۆژانی فرۆشتنی ماوەبەسرای پشکەکان (DSO)",
+     "t": [
+      "حساباتی وەرگیراو (Accounts Receivable) ڕەنگدانەوەی داواکارییە یاساییە جێبەجێکراوەکانن کە کۆمپانیا هەیەتی بۆ ئەو کەلوپەل یان خزمەتگوزارییانەی پێشکەش کراون بەڵام کڕیاران هێشتا پارەیان نەداوە. دارایی دابینکەر (Vendor Financing) کاتێک ڕوودەدات کە فروشێران بە شێوەیەکی ڕاستەوخۆ قەرز یان قەرزی دواخراو دەدەنە کڕیاران بۆ کڕینی بەرهەم یان موڵکەکانی، زۆرجار بە وەرگرتنی پشک لە کۆمپانیا قەرزکەرەکەدا.",
+      "توێژینەوەی حسابداری نیشانیدا کە پێوەرەکانی کەڵەکەبوون (Accruals) جیاوازیی بەرچاو لە گەڕانەوەی زێدەی پۆرتفۆلیۆدا دروست دەکەن، چونکە نزمبوونەوەی کوالێتیی قازانج هاوپەیوەندە بە هەڵەکردنی بازاڕ لە نرخاندندا. توێژینەوەکان بەڵگەداریان کردووە چۆن کۆمپانیاکان کوالێتیی قازانج لە ڕێگەی بەڕێوەبردنی کەڵەکەبوو و قازانجی ڕاستەقینەوە دەگۆڕن. کاتێک دارایی دابینکەر لەگەڵ هێواشبوونەوەی پێدانی پارەی کڕیاران فراوان دەبێتەوە، قەرزی بازرگانیی درێژکراوە دەتوانێت مەترسییەکانی قەرزی لایەنی بەرامبەر بشارێتەوە.",
+      "بازرگانانێک کە چاودێریی حساباتی وەرگیراوی کڕیاران بە بڕی $81 ملیار دۆلار دەکەن، دەبێت خێرایی کۆکردنەوەی قەرزەکان بپێون."
+     ]
+    },
+    {
+     "h": "چوارچێوەی پراکتیکی: نەخشەکێشانی فراوانبوونی سپڕێدی CDS بۆ فۆلاتیلێتی ناڕاستەوخۆی پشک و بەهای دادپەروەرانە",
+     "t": [
+      "بازرگانانی چەندێتیی پشکەکان سپڕێدەکانی CDS دەگوازنەوە بۆ پێوەرەکانی سەنگاندنی پشک بە هەژمارکردنی فۆلاتیلێتیی داراییی دەرهاوێژراو لە قەرزەوە. سپڕێدی CDSی 1,400 خاڵی بنەڕەتی نوێنەرایەتیی پارەدانی دڵنیاییی ساڵانەی 14.00% دەکات لەسەر پابەندبوونی ئاماژەپێکراو. بە گۆڕینی فراوانبوونی سپڕێد بۆ ئەگەری داڕووخانی ناڕاستەوخۆ، بازرگانان دەتوانن سەرهێڵەکانی فۆلاتیلێتیی ئۆپشنی پشکەکان هەڵسەنگێننەوە.",
+      "کاتێک سپڕێدەکانی قەرز لەسەر لایەنە بەرامبەرە سەرەکییەکانی ژێرخانەکە فراوان دەبنەوە، نرخی پشکەکان بە شێوەیەکی ئاسایی تووشی بەستنەوە و دابەزینی بەها (Valuation Compressions) دەبنەوە. بەرزبوونەوەی تێچووی قەرز توانای لێڤریجی کڕیاران کەم دەکاتەوە، کە ئەمەش قەبارەی داواکارییەکانی دااهاتووی ئامێرەکان کەم دەکاتەوە و مەزەندەکانی گەشەی دااهات دادەبەزێنێت.",
+      "بازرگانان دەبێت مەترسیی گواستنەوەی قەرز بپێون بە پێوانی چڕیی کڕیاران، گەشەی حساباتی وەرگیراو بەراورد بە گەشەی فرۆش، و ئاراستەی سپڕێدی CDSی کڕیارە سەرەکییەکان."
+     ]
+    },
+    {
+     "h": "نموونەی کرداری: هەژمارکردنی دووری-لە-داڕووخان و مەترسیی دابەزین لەسەر داتاکانی تەکنۆلۆژیا",
+     "t": [
+      "ڕێکخستنەوەکانی ئەم دواییەی بەها و شیکارییەکانی Nvidia لەبەرچاو بگرە. Nvidia لەسەر $123.62 داخرایەوە، کە دابەزینی ڕۆژانەی 3.1% نیشان دەدات بۆ نزمترین ئاستی داخران لە دوای ئایاری 2025ەوە. ئەم جوڵەیە دەستکەوتەکانی پشکی سڕییەوە دوای گەڕانەوەی Jensen Huang وەکو بەڕێوەبەری جێبەجێکار سێ هەفتە دوای ڕاگەیاندنی دووبارە دەستبەکاربوونی لە 23ی تشرینی دووەمدا. داخرانەکە ئاستی $125.53ی تۆمارکراوی 20ی تشرینی دووەمی شکاند. کۆمپانیای دارایی StoneX نرخی ئامانجی لە $270ەوە بۆ $200 کەمکردەوە لە کاتێکدا ڕیتینگی کڕینی هێشتەوە، بەراورد بە ناوەندی نرخی ئامانج کە $230 بوو لە ڕووماڵی LSEGدا.",
+      "بۆ هەژمارکردنی قەبارەی پۆزیستشن لە ژێر فۆلاتیلێتی پێکهاتەییی بەرزدا، گریمانە بکە بازرگانێک حسابێکی سەرمایەی فەرزکراوی $100,000 دۆلاری ئەمریکی بەڕێوەدەبات بە دیاریکردنی زۆرترین مەترسیی 2.0% بۆ هەر پۆزیشنێک ($2,000 دۆلاری ئەمریکی). ئەگەر بازرگانێکی پشک بچێتە ناو Nvidia لە $123.62 و وەستانی زیان (Stop-Loss)ی تەکنیکی لە $110.00 دابنێت بۆ پاراستن لە مەترسیی ڕژانی قەرز، مەترسی بۆ هەر پشکێک یەکسانە بە $13.62. دابەشکردنی کۆی مەترسیی دیاریکراو بەسەر مەترسی بۆ هەر پشکێک قەبارەی پۆزیشنەکە دەدات کە 146.84 پشکە.",
+      "نرخاندنی ڕێژەی سوودی ئابووریی گەورە ئاستێکی تر لە زەمینەی دارایی زیاتر دەکات. داتاکانی بازاڕی Kalshi ئەگەری 78.3% نیشان دەدەن بۆ بەرزکردنەوەی ڕێژەی سوودی فیدراڵی بە 25 خاڵی بنەڕەتی لە 27ی کانوونی دووەمی 2027، و ئەگەری 1.5% بۆ بەرزکردنەوەی گەورەتر، بەراورد بە مەودای ئامانجی ئێستا کە 4.0% تا 4.25%ە. کۆکردنەوەی ئەم ئەگەرانە ئاماژە بە چاوەڕوانیی 79.8%ی بازاڕ دەکات بۆ توندکردنەوەی سیاسەتی نەقدی لە کانوونی دووەمی 2027دا، کە تێچووی سوود لەسەر ئامرازەکانی قەرزی کۆمپانیاکان بە ڕێژەی بەرز زیاد دەکات."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی مەترسی و هەڵەکانی جێبەجێکردن لە بازرگانیی ڕژانی قەرزدا",
+     "t": [
+      "بازرگانیکردن لەسەر دابەزینی پشکەکان بەپێی ئاماژەکانی قەرز پێویستی بە کۆنتڕۆڵی توندی مەترسیی کارگێڕی هەیە. بازاڕەکانی قەرز زۆرجار تووشی نەبوونی نەقدینەیی دەبن، کە دەبێتە هۆی ئەوەی سپڕێدەکانی CDS لە بەهای دادپەروەرانەی کورتخایەن تێپەڕێن دەربچن.",
+      "گریمانە مەکە کە نرخی پشکەکان ڕاستەوخۆ پەرچەکردریان دەبێت بۆ فراوانبوونی CDS. توێژینەوەکانی دینامیکی پێشڕەوی-پاشڕەوی نیشان دەدەن کە گەڕانەوەی پشکەکان پێش جوڵە گشتییەکانی CDS دەکەوێت، ئەگەرچی بازاڕی CDS زیاتر بەشداری لە دۆزینەوەی نرخدا دەکات بەراورد بە بازاڕی سەندات."
+     ]
+    }
+   ],
+   "checklist": [
+    "چاودێریی سپڕێدی پێنج ساڵەی CDSی کڕیارە سەرەکییەکانی ڕەقەکاڵا و دابینکەرانی ژێرخانی هەور بکە.",
+    "بەدواداچوون بۆ فراوانبوونی کۆی حساباتی وەرگیراو بکە بەراورد بە گەشەی فرۆش بۆ دەستنیشانکردنی مەترسیی دارایی دابینکەر.",
+    "ئاماژەدەرەکانی دووری-لە-داڕووخانی Merton هەژمار بکە کاتێک فۆلاتیلێتی پشکەکان بە خێرایی فراوان دەبێت.",
+    "زۆرترین قەبارەی پۆزیشنی پشک دیاری بکە بە بەکارهێنانی مەترسیی ڕەهای دۆلار کە لە ئاستەکانی وەستانی زیانی پێکهاتەییەوە وەرگیراوە.",
+    "بەراوردی پێچەوانەی گرێبەستەکانی داهاتووی ڕێژەی سوود و ئەگەرەکانی بازاڕی پێشبینی بکە بۆ هەڵسەنگاندنی تێچووی سیستەمیی قەرزکردن."
+   ],
+   "mistakes": [
+    "پشتبەستنی تەواو بە نرخە ئامانجەکانی کەرتی فرۆشتن لە کاتێکدا مەترسیی داڕووخانی لایەنی بەرامبەری کڕیار پشتگوێ دەخرێت."
+   ],
+   "terms": [
+    [
+     "Credit Default Swap (CDS)",
+     "گرێبەستێکی داڕشتەی داراییە کە مەترسیی داڕووخانی دەرکەرێکی قەرزی دیاریکراو لە کڕیارەوە دەگوازێتەوە بۆ فروشێران لە بەرامبەر پارەدانی خولییدا."
+    ],
+    [
+     "Accounts Receivable",
+     "داواکارییە یاساییە جێبەجێکراوەکان بۆ پارەدان کە کۆمپانیا هەیەتی بۆ ئەو کەلوپەل یان خزمەتگوزارییانەی گەیەندراون بەڵام کڕیاران هێشتا پارەیان نەداوە."
+    ],
+    [
+     "Vendor Finance",
+     "پێکهاتەیەکی قەرزدانە کە تێیدا فروشێران قەرز یان قەرزی دواخراو دەداتە کڕیار بۆ دابینکردنی مالیی کڕینی بەرهەمەکانی فروشێرەکە."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 6984.58 on 2026-12-14; change over 1 day: -1.15%; change over 1 week: -3.29%; change over 1 month: -8.01%; change over 1 year: 1.21%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T16:34:57+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Microsoft — Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Microsoft (USD), source Microsoft · Yahoo Finance: daily close 428.19 on 2026-12-14; change over 1 day: -2.66%; change over 1 week: -6.62%; change over 1 month: -18.13%; change over 1 year: -11.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T16:34:58+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 123.62 on 2026-12-14; change over 1 day: -3.07%; change over 1 week: -5.54%; change over 1 month: -25.62%; change over 1 year: -31.68%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T16:34:58+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Subprime déjà vu? BofA sees 2008-style risks building amid the AI boom.",
+   "url": "https://www.marketwatch.com/story/subprime-deja-vu-bofa-sees-2008-style-risks-building-amid-the-ai-boom-6cb228e5?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by MarketWatch on 2026-12-14T19:15: Subprime déjà vu? BofA sees 2008-style risks building amid the AI boom.",
+   "checked": {
+    "at": "2026-12-15T16:34:58+00:00",
+    "status": 401
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "CoreWeave secures $4.3B loan to buy Nvidia GPUs for Meta data center",
+   "url": "https://cryptobriefing.com/coreweave-secures-43b-loan-to-buy-nvidia-gpus-for-meta-data-center/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-15T14:23: CoreWeave secures $4.3B loan to buy Nvidia GPUs for Meta data center. The article's own text: CoreWeave secured a $4.3 billion loan for Nvidia GPUs for a Meta data center. Bankruptcy by December 31, 2027 priced at 15.5% YES. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); CoreWeave has secured a $4.3 billion loan intended for the purchase of nearly 60,000 Nvidia GPUs, designated for a Meta data center in Georgia. The financing, which closed with substantial investor interest, is structured to be amortized over six years. The deal is backed by the GPUs and a Meta contract that ensures fixed payments, independent of actual usage. This development follows a series of strategic financial moves by CoreWeave to bolster its AI-cloud services, reflecting strong confidence from the financial markets in both the company’s and Meta’s commitments. The significant size of the credit facility suggests…",
+   "checked": {
+    "at": "2026-12-15T16:34:58+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "CoreWeave’s five-year CDS breaks above 1,400 bps on AI spending doubts, TrendForce says",
+   "url": "https://cryptobriefing.com/coreweave-cds-tops-1400-bps-ai-spending/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-15T14:06: CoreWeave’s five-year CDS breaks above 1,400 bps on AI spending doubts, TrendForce says. The article's own text: CoreWeave's five-year CDS spread broke above 1,400 bps in November 2026 after state data center curbs and an Nvidia leadership shake-up. State-level data center pushback and a brief Nvidia leadership change rattled confidence in AI infrastructure financing. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); The cost of insuring CoreWeave’s debt against default has climbed to distressed levels. According to TrendForce , the AI cloud provider’s five-year credit default swap spread broke above the 1,400 basis point threshold in November 2026. The market research firm tied the move to two shocks that hit AI stocks in the same month. The first came from politics. After the US midterm elections, Democratic-led states began pushing to halt new data center construction or raise the regulatory bar for it,…",
+   "checked": {
+    "at": "2026-12-15T16:34:58+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia Stock's New Risk? Customers Owe $81 Billion and Are Paying Slower Than Any Time Since 2022",
+   "url": "https://beincrypto.com/nvidia-customers-payment-days-stock/",
+   "publisher": "BeInCrypto",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by BeInCrypto on 2026-12-15T13:53: Nvidia Stock's New Risk? Customers Owe $81 Billion and Are Paying Slower Than Any Time Since 2022",
+   "checked": {
+    "at": "2026-12-15T16:34:58+00:00",
+    "status": 403
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "An Empirical Analysis of the Dynamic Relation between Investment‐Grade Bonds and Credit Default Swaps",
+   "url": "https://doi.org/10.1111/j.1540-6261.2005.00798.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Roberto Blanco",
+    "Simon Brennan",
+    "IAN W. MARSH"
+   ],
+   "date": "2005",
+   "cited_by": 1487,
+   "excerpt": "We test the theoretical equivalence of credit default swap (CDS) prices and credit spreads derived by Duffie (1999), finding support for the parity relation as an equilibrium condition. We also find two forms of deviation from parity. First, for three firms, CDS prices are substantially higher than credit spreads for long periods of time, arising from combinations of imperfections in the contract specification of CDSs and measurement errors in computing the credit spread. Second, we find short‐lived deviations from parity for all other companies due to a lead for CDS prices over credit spreads in the price discovery process.",
+   "checked": {
+    "at": "2026-12-15T16:34:59+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Co‐movement of Credit Default Swap, Bond and Stock Markets: an Empirical Analysis",
+   "url": "https://doi.org/10.1111/j.1468-036x.2007.00427.x",
+   "publisher": "European Financial Management",
+   "authors": [
+    "Lars Nordén",
+    "Martin Weber"
+   ],
+   "date": "2009",
+   "cited_by": 599,
+   "excerpt": "We analyse the relationship between credit default swap (CDS), bond and stock markets during 2000–2002. Focusing on the intertemporal co‐movement, we examine monthly, weekly and daily lead‐lag relationships in a vector autoregressive model and the adjustment between markets caused by cointegration. First, we find that stock returns lead CDS and bond spread changes. Second, CDS spread changes Granger cause bond spread changes for a higher number of firms than vice versa. Third, the CDS market is more sensitive to the stock market than the bond market and the strength of the co‐movement increases the lower the credit quality and the larger the bond issues. Finally, the CDS market contributes more to price discovery than the bond market and this effect is stronger for US than for European firms.",
+   "checked": {
+    "at": "2026-12-15T16:35:00+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Credit Ratings and Credit Risk: Is One Measure Enough?",
+   "url": "https://doi.org/10.1287/mnsc.2016.2514",
+   "publisher": "Management Science",
+   "authors": [
+    "Jens Hilscher",
+    "Mungo Ivor Wilson"
+   ],
+   "date": "2016",
+   "cited_by": 245,
+   "excerpt": "This paper investigates the information in corporate credit ratings. If ratings are to be informative indicators of credit risk, they must reflect what a risk-averse investor cares about: both raw default probability and systematic risk. We find that ratings are relatively inaccurate measures of raw default probability—they are dominated as predictors of failure by a simple model based on publicly available financial information. However, ratings do contain relevant information since they are related to a measure of exposure to common (and undiversifiable) variation in default probability (“failure beta”). Systematic risk is shown to be related to joint default probabilities in the context of the Merton [Merton RC (1974) On the pricing of corporate debt: The risk structure of interest rates. J. Finance 29(2):449–470] model. Empirically, it is related to credit default swap spreads and risk premia. Given the multidimensional nature of credit risk, it is not possible for one measure to capture all the relevant information. This paper was accepted by Gustavo Manso, finance.",
+   "checked": {
+    "at": "2026-12-15T16:34:59+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Effect of Risk Factor Disclosures on the Pricing of Credit Default Swaps",
+   "url": "https://doi.org/10.1111/1911-3846.12362",
+   "publisher": "Contemporary Accounting Research",
+   "authors": [
+    "Tzu‐Ting Chiu",
+    "Yuyan Guan",
+    "Jeong‐Bon Kim"
+   ],
+   "date": "2018",
+   "cited_by": 111,
+   "excerpt": "This study examines the relation between narrative risk disclosures in mandatory reports and the pricing of credit risk. In particular, we investigate whether and how the Securities and Exchange Commission (SEC) mandate of risk factor disclosures (RFDs) affects credit default swap (CDS) spreads. Based on the theory of Duffie and Lando (2001), we predict and find that CDS spreads decrease significantly after RFDs are made available in 10‐K/10‐Q filings. These results suggest that RFDs improve information transparency about the firm's underlying risk, thereby reducing the information risk premium in CDS spreads. The content analysis further reveals that disclosures pertinent to financial and idiosyncratic risk are especially relevant to credit investors. In cross‐sectional analyses, we document that RFDs are more useful for evaluating the business prospects and default risk of firms with greater information uncertainty/asymmetry. Overall, our findings imply that the SEC requirement for adding a risk factor section to periodic reports enhances the transparency of firm risk and facilitates credit investors in evaluating the credit quality of the firm.",
+   "checked": {
+    "at": "2026-12-15T16:35:00+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Accounts receivable",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Accounts_receivable",
+   "date": "2026-11-16",
+   "excerpt": "Accounts receivable are legally enforceable claims for payment held by a business for goods supplied or services rendered that customers have ordered but not paid for. The accounts receivable process involves customer onboarding, invoicing, collections, deductions, exception management, and finally, cash posting after the payment is collected.",
+   "checked": {
+    "at": "2026-12-15T16:34:59+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "ref",
+   "title": "Vendor finance",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vendor_finance",
+   "date": "2026-08-25",
+   "excerpt": "Vendor finance is a form of lending in which a vendor, instead of a bank or financial institution, lends money to be used by the borrower to buy the vendor's products or property. Vendor finance is usually in the form of deferred loans from, or shares subscribed by, the vendor. The vendor often takes shares in the borrowing company. This category of finance is generally used where the vendor's expectation or knowledge of the value of the business extending the credit is higher than that of the borrower's bankers, and usually at a higher interest rate than would be offered elsewhere.",
+   "checked": {
+    "at": "2026-12-15T16:34:59+00:00",
+    "status": 200
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Real and Accrual-Based Earnings Management in the Pre- and Post-Sarbanes-Oxley Periods",
+   "url": "https://doi.org/10.2308/accr.2008.83.3.757",
+   "publisher": "The Accounting Review",
+   "authors": [
+    "Daniel A. Cohen",
+    "Aiyesha Dey",
+    "Thomas Z. Lys"
+   ],
+   "date": "2008",
+   "cited_by": 3641,
+   "excerpt": "We document that accrual-based earnings management increased steadily from 1987 until the passage of the Sarbanes-Oxley Act (SOX) in 2002, followed by a significant decline after the passage of SOX. Conversely, the level of real earnings management activities declined prior to SOX and increased significantly after the passage of SOX, suggesting that firms switched from accrual-based to real earnings management methods after the passage of SOX. We also document that the accrual-based earnings management activities were particularly high in the period immediately preceding SOX. Consistent with these results, we find that firms that just achieved important earnings benchmarks used less accruals and more real earnings management after SOX when compared to similar firms before SOX. In addition, our analysis provides evidence that the increases in accrual-based earnings management in the period preceding SOX were concurrent with increases in equity-based compensation. Our results suggest that stock-option components provide a differential set of incentives with regard to accrual-based earnings management. We document that while new options granted during the current period are negatively associated with income-increasing accrual-based earnings management, unexercised options are positively associated with income-increasing accrual-based earnings management.",
+   "checked": {
+    "at": "2026-12-15T16:35:00+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Earnings Quality Measures and Excess Returns",
+   "url": "https://doi.org/10.1111/jbfa.12071",
+   "publisher": "Journal of Business Finance &amp Accounting",
+   "authors": [
+    "Pietro Perotti",
+    "Alfred Wagenhofer"
+   ],
+   "date": "2014",
+   "cited_by": 236,
+   "excerpt": "This paper examines how commonly used earnings quality measures fulfill a key objective of financial reporting, i.e., improving decision usefulness for investors. We propose a stock-price-based measure for assessing the quality of earnings quality measures. We predict that firms with higher earnings quality will be less mispriced than other firms. Mispricing is measured by the difference of the mean absolute excess returns of portfolios formed on high and low values of a measure. We examine persistence, predictability, two measures of smoothness, abnormal accruals, accruals quality, earnings response coefficient and value relevance. For a large sample of US non-financial firms over the period 1988-2007, we show that all measures except for smoothness are negatively associated with absolute excess returns, suggesting that smoothness is generally a favorable attribute of earnings. Accruals measures generate the largest spread in absolute excess returns, followed by smoothness and market-based measures. These results lend support to the widespread use of accruals measures as overall measures of earnings quality in the literature.",
+   "checked": {
+    "at": "2026-12-15T16:35:00+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "The Determinants of Credit Default Swap Premia",
+   "url": "https://doi.org/10.1017/s0022109009090061",
+   "publisher": "Journal of Financial and Quantitative Analysis",
+   "authors": [
+    "Jan Ericsson",
+    "Kris Jacobs",
+    "Rodolfo Oviedo"
+   ],
+   "date": "2009",
+   "cited_by": 758,
+   "excerpt": "Variables that in theory determine credit spreads have limited explanatory power in existing empirical work on corporate bond data. We investigate the linear relationship between theoretical determinants of default risk and default swap spreads. We find that estimated coefficients for a minimal set of theoretical determinants of default risk are consistent with theory and are significant statistically and economically. Volatility and leverage have substantial explanatory power in univariate and multivariate regressions. A principal component analysis of residuals and spreads indicates limited evidence for a residual common factor, confirming that the theoretical variables explain a significant amount of the variation in the data.",
+   "checked": {
+    "at": "2026-12-15T16:35:00+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia shares erase all gains since Jensen Huang returned as CEO",
+   "url": "https://www.cnbc.com/2026/12/15/nvidia-stock-jensen-huang-return.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-15T04:29: Nvidia shares erase all gains since Jensen Huang returned as CEO. The article's own text: Nvidia shares fell 3.1% to $123.62, their lowest close since May 2025, erasing all gains since the company announced Jensen Huang’s return as CEO. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Nvidia shares fell 3.1% to close at $123.62 on Monday, the lowest close since May 2025, wiping out all the gains since the chipmaker announced Jensen Huang 's return as CEO three weeks earlier. The stock slipped below its Nov. 20 price of $125.53, the last day before the announcement. Shares jumped 31% on Nov. 23 after Nvidia announced Huang's reinstatement, less than two weeks after the board accepted his resignation. Cody Acree, an analyst for financial services firm StoneX, cut Nvidia's price target to $200 from $270 and kept his buy rating in a Friday note. Of the analysts tracked by LSEG, 52 rate Nvidia a buy or strong buy, 10 rate it a hold and two rate it a sell or strong sell. The median price target is $230. Nvidia shares have fallen below the lowest level prior to Jensen Huang's return. After Monday's close, The New York Times reported that Director of National Intelligence Jay Clayton and Vice President JD Vance 's national security advisor Cliff Sims, helped reassure Nvidia's board as President…",
+   "checked": {
+    "at": "2026-12-15T16:34:59+00:00",
+    "status": 200
+   },
+   "n": 17
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-15",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 78.3, \"hold\": 19.2, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 56.1, \"hold\": 35.6, \"cut 25bp\": 4.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-15T16:34:58+00:00",
+    "status": 429
+   },
+   "n": 18
+  },
+  {
+   "kind": "ref",
+   "title": "Credit default swap",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Credit_default_swap",
+   "date": "2026-12-04",
+   "excerpt": "A credit default swap (CDS) is a financial contract that transfers the risk of a borrower failing to repay a debt. The CDS is a type of credit derivative. The buyer makes regular payments to the seller, and in return the seller agrees to pay the buyer if a borrower fails to repay a debt or another agreed credit event occurs. The borrower, called the reference entity, is usually a company or government and is not a party to the contract.",
+   "checked": {
+    "at": "2026-12-15T16:34:59+00:00",
+    "status": 200
+   },
+   "n": 19
+  }
+ ],
+ "words": 1135,
+ "read_min": 5,
+ "check": {
+  "supported": 18,
+  "partial": 10,
+  "unsupported": 3,
+  "unchecked": 0,
+  "numbers": 0
+ },
+ "models": {
+  "gemini-flash-latest": 1,
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
