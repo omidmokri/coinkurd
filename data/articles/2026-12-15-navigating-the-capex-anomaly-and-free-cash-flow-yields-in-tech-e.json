@@ -1,0 +1,876 @@
+{
+ "slug": "2026-12-15-navigating-the-capex-anomaly-and-free-cash-flow-yields-in-tech-e",
+ "date": "2026-12-15",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-15T05:49:05+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "NVDA",
+  "MSFT",
+  "GOOGL",
+  "SPX",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 6984.58,
+   "chg_1d": -1.15,
+   "chg_1w": -3.29,
+   "chg_1m": -8.01,
+   "chg_1y": 1.21,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "MSFT",
+   "name": "Microsoft",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-14",
+   "close": 428.19,
+   "chg_1d": -2.66,
+   "chg_1w": -6.62,
+   "chg_1m": -18.13,
+   "chg_1y": -11.43,
+   "source": "Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-14",
+   "close": 123.62,
+   "chg_1d": -3.07,
+   "chg_1w": -5.54,
+   "chg_1m": -25.62,
+   "chg_1y": -31.68,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "GOOGL",
+   "name": "Alphabet",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-14",
+   "close": 266.59,
+   "chg_1d": -0.84,
+   "chg_1w": -7.35,
+   "chg_1m": -10.75,
+   "chg_1y": -14.67,
+   "source": "Alphabet · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GOOGL/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-14",
+   "close": 4.859,
+   "chg_1d": -0.49,
+   "chg_1w": -2.9,
+   "chg_1m": -4.78,
+   "chg_1y": 17.34,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-11",
+   "close": 4.88,
+   "chg_1m": -0.1,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4,
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     8
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     11,
+     12
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     14
+    ],
+    [
+     14
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     11
+    ],
+    [
+     1
+    ],
+    [
+     9
+    ],
+    []
+   ],
+   [
+    [
+     7
+    ],
+    [
+     7
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     1
+    ],
+    [],
+    [],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     8,
+     9
+    ],
+    [
+     1
+    ],
+    [
+     16
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    12
+   ],
+   [
+    14
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     {
+      "expr": "6.14 - 4.96",
+      "result": "1.18",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "(270 - 200) ÷ 270 × 100",
+      "result": "25.93",
+      "given": {}
+     }
+    ],
+    [],
+    [
+     {
+      "expr": "(125.53 - 123.62) ÷ 125.53 × 100",
+      "result": "1.52",
+      "given": {}
+     }
+    ],
+    [],
+    [
+     {
+      "expr": "50000 × (1 ÷ 100)",
+      "result": "500.00",
+      "given": {
+       "account equity (USD)": 50000.0,
+       "risk limit (%)": 1.0
+      }
+     }
+    ],
+    [],
+    [
+     {
+      "expr": "58 × 123.62",
+      "result": "7169.96",
+      "given": {
+       "shares": 58.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Navigating the Capex Anomaly and Free Cash Flow Yields in Tech Equities",
+   "dek": "Learn how capital expenditure surges depress free cash flow yields and generate return anomalies across technology stocks during periods of rising benchmark yields.",
+   "sections": [
+    {
+     "h": "Context: The Great Tech Divergence and Capex Anxiety",
+     "t": [
+      "The US 10-year Treasury yield stands at 4.859%.",
+      "Kalshi probabilities reflect a 78.1% expectation of a 25 basis point rate hike at the January 27, 2027 Federal Reserve meeting.",
+      "Over the past month, the S&P 500 Index declined by 8.01% to close at 6984.58 points.",
+      "Microsoft closed at 428.19, Alphabet fell to 266.59, and Nvidia dropped 25.62% to close at 123.62.",
+      "Nvidia closed at its lowest price level since May 2025, completely erasing the market advances registered following the announcement of Jensen Huang returning as chief executive officer. The stock closed below its November 20 price of 125.53, reversing the 31% rally recorded on November 23.",
+      "Oracle reported that revenue increased 38% in the fiscal second quarter from 16.06 billion dollars a year earlier, and called for sales of about 23.72 billion dollars at the midpoint of the range for the current period.",
+      "Oracle reported a net income contraction to 4.96 billion dollars from 6.14 billion dollars a year earlier, representing a net income decline of 1.18 billion dollars.",
+      "Google will rent Oracle Cloud Infrastructure GPU clusters and deploy TPU clusters for its Gemini artificial intelligence models.",
+      "Bank of America sees 2008-style risks building amid the AI boom."
+     ]
+    },
+    {
+     "h": "The Concept: Corporate Overinvestment and the Capex Anomaly",
+     "t": [
+      "Free cash flow is the amount by which a business's operating cash flow exceeds its working capital needs and expenditures on fixed assets. Capital expenditures are money spent to buy or improve fixed assets, such as buildings, vehicles, equipment or land.",
+      "To evaluate asset risk, two-beta models break market risk into cash-flow news and discount-rate news, where cash-flow sensitivity represents a higher-risk component, termed bad beta, which commands a higher price of risk than discount-rate sensitivity."
+     ]
+    },
+    {
+     "h": "What the Research Says: Empirical Evidence on FCF Yields and Asset Growth",
+     "t": [
+      "Firms that substantially increase capital investments subsequently achieve negative benchmark-adjusted returns.",
+      "This negative return relationship is significantly stronger in firms possessing substantial investment discretion, defined by high operational cash flows and low debt ratios, as markets systematically underreact to the empire building implications of increased investment expenditures.",
+      "An empirical q-factor model consisting of the market factor, a size factor, an investment factor, and a profitability factor largely summarizes average stock returns, performing comparably to or better than the Fama-French 3-factor model and Carhart 4-factor model in capturing significant anomalies.",
+      "Acquisitions financed with internally generated funds significantly underperform those financed with debt."
+     ]
+    },
+    {
+     "h": "How to Apply It: Screening Capex-to-Operating Cash Flow Ratios",
+     "t": [
+      "Traders and portfolio managers can systematically identify free cash flow compression risk by constructing quantitative capital expenditure screens across equity holdings.",
+      "First, measure the ratio of trailing twelve-month capital expenditures to operating cash flow. Ratios exceeding historical multi-year baselines signal aggressive capital expansion.",
+      "Second, calculate the trailing free cash flow yield by dividing annual free cash flow by market capitalization. Compare this yield to prevailing risk-free benchmarks.",
+      "Third, assess the spread between the equity free cash flow yield and the US 10-year Treasury yield of 4.859%. Negative spreads indicate that equity holders are uncompensated for duration risk.",
+      "Fourth, check customer counterparty concentration. Determine whether capital expenditures correspond to firm long-term cloud host lease agreements or speculative capacity buildouts.",
+      "Monitor post-earnings announcement drift following capex guidance increases. If stock prices gap downward post-earnings on rising capital budget guidance, institutional distribution is active."
+     ]
+    },
+    {
+     "h": "Worked Example: Analyzing NVDA and Tech Capex Disconnects in Today's Market",
+     "t": [
+      "To analyze valuation drift, review recent sell-side revisions. Financial services firm StoneX analyst Cody Acree lowered the price target for Nvidia from 270 dollars to 200 dollars while maintaining a buy rating.",
+      "This price target adjustment represents a 25.93% reduction from the previous target level.",
+      "Nvidia closed on December 14 at 123.62, falling below its November 20 close of 125.53, which was recorded immediately prior to the corporate announcement.",
+      "This decline represents a 1.52% net drop below the pre-announcement price baseline.",
+      "To manage capital exposure when trading volatile technology equities under high benchmark yields, traders can apply explicit risk-reward parameters.",
+      "Consider a hypothetical trading account holding 50,000 USD in equity with a maximum account risk rule of 1% per position. The maximum allowed trade loss equals 500 USD.",
+      "Dividing the risk limit by the risk per share results in the maximum position size.",
+      "Multiplying 58 shares by the entry price of 123.62 USD requires a total capital allocation of 7169.96 USD."
+     ]
+    },
+    {
+     "h": "Risks and Common Mistakes: Confusing Growth Capex with Structural Degradation",
+     "t": [
+      "A primary mistake is evaluating capital expenditure increases without inspecting firm balance sheets and contractual revenue backlogs. For instance, Oracle expanded cloud hardware capabilities to support revenue deals with Google.",
+      "Ignoring macro rate pressure constitutes another critical error. With the US 10-year Treasury yield at 4.859%, high capital spending compresses immediate equity value unless revenue conversion occurs rapidly.",
+      "Do not treat internal cash-funded acquisitions as automatically low-risk. Academic findings indicate that acquisitions financed with internally generated funds underperform those financed with debt."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate trailing capital expenditure to operating cash flow ratios across tech stock holdings.",
+    "Compute free cash flow yields and screen out equities yielding below the benchmark risk-free rate.",
+    "Verify multi-year customer commitments and cloud cluster contracts before buying capex-heavy dips.",
+    "Determine exact position sizes using explicit stop-loss distances and strict percentage account risk limits."
+   ],
+   "mistakes": [
+    "Assuming that high capital expenditure automatically leads to higher equity performance without evaluating immediate operational cash flows.",
+    "Neglecting the impact of high benchmark interest rates on discounted future cash flows during technology capital cycles.",
+    "Confusing unmonitored internal cash reinvestment with disciplined, debt-financed capital growth strategies."
+   ],
+   "terms": [
+    [
+     "Capital Expenditure",
+     "Funds used by a business entity to acquire, maintain, or upgrade physical assets such as equipment, infrastructure, and property."
+    ],
+    [
+     "Capex Anomaly",
+     "The empirical stock market tendency where companies making substantial increases in capital investments subsequently underperform benchmark risk expectations."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "مواجهه با آنومالی Capex و بازدهی جریان نقدی آزاد در سهام فناوری",
+   "dek": "بیاموزید که چگونه جهش در هزینه‌های سرمایه‌ای باعث کاهش بازده جریان نقدی آزاد می‌شود و در دوره‌های افزایش بازده اوراق قرضه پایه، آنومالی بازدهی در سهام شرکت‌های فناوری ایجاد می‌کند.",
+   "sections": [
+    {
+     "h": "بستر موضوع: واگرایی بزرگ در بخش فناوری و نگرانی از هزینه‌های سرمایه‌ای",
+     "t": [
+      "بازده اوراق ۱۰ ساله خزانه‌داری آمریکا در سطح 4.859% قرار دارد.",
+      "احتمالات Kalshi نشان‌دهنده انتظار 78.1% برای افزایش ۲۵ واحد پایه‌ای نرخ بهره در نشست ۲۷ ژانویه ۲۰۲۷ فدرال رزرو است.",
+      "طی ماه گذشته، شاخص S&P 500 با 8.01% کاهش در 6984.58 واحد بسته شد.",
+      "سهام Microsoft در 428.19 بسته شد، Alphabet به 266.59 افت کرد و Nvidia با ریزش 25.62% در 123.62 به کار خود پایان داد.",
+      "قیمت پایانی Nvidia به پایین‌ترین سطح خود از مه ۲۰۲۵ رسید و رشد بازار پس از اعلام بازگشت Jensen Huang به‌عنوان مدیرعامل را به‌طور کامل خنثی کرد. این سهم پایین‌تر از قیمت ۱۲۰ نوامبر یعنی 125.53 بسته شد و رالی 31% ثبت‌شده در ۲۳ نوامبر را معکوس کرد.",
+      "شرکت Oracle گزارش داد که درآمد سه ماهه دوم مالی آن با 38% افزایش نسبت به 16.06 میلیارد دلار سال قبل رسیده و برای دوره جاری، فروش حدود 23.72 میلیارد دلار را در میانگین بازه پیش‌بینی کرده است.",
+      "شرکت Oracle افت سود خالص به 4.96 میلیارد دلار را از 6.14 میلیارد دلار در سال قبل گزارش داد که نشان‌دهنده کاهش 1.18 میلیارد دلاری در سود خالص است.",
+      "شرکت Google خوشه‌های GPU در زیرساخت ابری Oracle را اجاره کرده و خوشه‌های TPU را برای مدل‌های هوش مصنوعی Gemini خود مستقر خواهد کرد.",
+      "بانک Bank of America شاهد شکل‌گیری ریسک‌هایی از جنس بحران ۲۰۰۸ در میان رونق هوش مصنوعی است."
+     ]
+    },
+    {
+     "h": "مفهوم: سرمایه‌گذاری بیش از حد شرکتی و آنومالی Capex",
+     "t": [
+      "جریان نقدی آزاد (FCF) مقداری است که جریان نقدی عملیاتی یک کسب‌وکار از نیازهای سرمایه در گردش و هزینه‌های اموال و دارایی‌های ثابت فراتر می‌رود. هزینه‌های سرمایه‌ای (Capex) وجوهی است که صرف خرید یا بهبود دارایی‌های ثابت مانند ساختمان‌ها، وسایل نقلیه، تجهیزات یا زمین می‌شود.",
+      "برای ارزیابی ریسک دارایی، مدل‌های دو بتا ریسک بازار را به اخبار جریان نقدی و اخبار نرخ تنزیل تقسیم می‌کنند؛ جایی که حساسیت جریان نقدی نشان‌دهنده مؤلفه پرریسک‌تر است که بتا بد (bad beta) نامیده می‌شود و نرخ ریسک بالاتری را نسبت به حساسیت نرخ تنزیل طلب می‌کند."
+     ]
+    },
+    {
+     "h": "پژوهش‌ها چه می‌گویند: شواهد تجربی درباره بازده FCF و رشد دارایی‌ها",
+     "t": [
+      "شرکت‌هایی که هزینه‌های سرمایه‌ای خود را به میزان چشمگیری افزایش می‌دهند، متعاقباً بازدهی تعدیل‌شده بر اساس شاخص، به صورت منفی کسب می‌کنند.",
+      "این رابطه بازده منفی در شرکت‌هایی که اختیار سرمایه‌گذاری بالایی دارند (که با جریان‌های نقدی عملیاتی بالا و نسبت‌های بدهی پایین تعریف می‌شوند) به مراتب قوی‌تر است، زیرا بازارها به‌طور سیستماتیک واکنش کمتری به پیامدهای جاه‌طلبانه (empire building) افزایش هزینه‌های سرمایه‌ای نشان می‌دهند.",
+      "یک مدل تجربی factor-q که از فاکتور بازار، فاکتور اندازه، فاکتور سرمایه‌گذاری و فاکتور سودآوری تشکیل شده است، تا حد زیادی میانگین بازده سهام را خلاصه می‌کند و در ثبت آنومالی‌های بااهمیت، عملکردی مشابه یا بهتر از مدل ۳ فاکتوره Fama-French و مدل ۴ فاکتوره Carhart دارد.",
+      "ادغام‌ها و تملک‌هایی که با وجوه نقد داخلی تأمین مالی می‌شوند، عملکرد بسیار ضعیف‌تری نسبت به مواردی دارند که با بدهی تأمین مالی شده‌اند."
+     ]
+    },
+    {
+     "h": "نحوه به‌کارگیری: غربالگری نسبت هزینه‌های سرمایه‌ای به جریان نقدی عملیاتی",
+     "t": [
+      "معامله‌گران و مدیران سبد می‌توانند با ایجاد فیلترهای کمی هزینه‌های سرمایه‌ای در دارایی‌های سهامی، ریسک فشرده‌سازی جریان نقدی آزاد را به‌طور سیستماتیک شناسایی کنند.",
+      "نخست، نسبت هزینه‌های سرمایه‌ای ۱۲ ماهه گذشته به جریان نقدی عملیاتی را اندازه بگیرید. نسبت‌هایی که از خطوط پایه چندساله تاریخی فراتر می‌روند، سیگنالی از توسعه سرمایه‌ای تهاجمی هستند.",
+      "دوم، بازده جریان نقدی آزاد ۱۲ ماهه گذشته را از تقسیم جریان نقدی آزاد سالانه بر ارزش بازار محاسبه کنید. این بازده را با شاخص‌های نرخ بدون ریسک جاری مقایسه کنید.",
+      "سوم، اسپرد بین بازده جریان نقدی آزاد سهام و بازده اوراق ۱۰ ساله خزانه‌داری آمریکا که 4.859% است را ارزیابی کنید. اسپرد منفی نشان می‌دهد که دارندگان سهام در قبال ریسک رسا (duration risk) پاداشی دریافت نمی‌کنند.",
+      "چهارم، تمرکز طرف حساب‌های مشتریان را بررسی کنید. تعیین کنید که آیا هزینه‌های سرمایه‌ای با قراردادهای اجاره بلندمدت هاست ابری شرکت تطابق دارد یا صرف ظرفیت‌سازی‌های گمانه‌زنانه شده است.",
+      "روند حرکتی قیمت پس از اعلام سود (PEAD) را متعاقب افزایش پیش‌بینی Capex زیر نظر بگیرید. اگر قیمت سهام پس از اعلام سود و همراه با افزایش بودجه سرمایه‌ای گپ نزولی بزند، توزیع نهادی فعال است."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: تحلیل واگرایی NVDA و Capex فناوری در بازار امروز",
+     "t": [
+      "برای تحلیل انحراف ارزش‌گذاری، تجدیدنظرهای اخیر بخش فروش (Sell-side) را بررسی کنید. تحلیلگر موسسه خدمات مالی StoneX، آقای Cody Acree، جامعه هدف قیمتی Nvidia را از ۲۷۰ دلار به ۲۰۰ دلار کاهش داد و در عین حال رتبه خرید (Buy) را حفظ کرد.",
+      "این تعدیل تارگت قیمتی نشان‌دهنده کاهش 25.93% نسبت به سطح هدف قبلی است.",
+      "قیمت سهام Nvidia در ۱۴ دسامبر در 123.62 بسته شد و به پایین‌تر از قیمت پایانی ۲۰ نوامبر یعنی 125.53 افت کرد؛ قیمتی که دقیقاً قبل از اطلاعیه شرکتی ثبت شده بود.",
+      "این افت نشان‌دهنده کاهش خالص 1.52% به زیر مبنای قیمتی قبل از اطلاعیه است.",
+      "برای مدیریت ریسک سرمایه هنگام معامله سهام پرنوسان فناوری در شرایطی که بازده اوراق پایه بالاست، معامله‌گران می‌توانند پارامترهای مشخص ریسک به ریوارد را اعمال کنند.",
+      "یک حساب معامله‌گری فرضی با 50,000 USD سرمایه و قانون حداکثر ریسک ۱ درصد برای هر پوزیشن را در نظر بگیرید. حداکثر زیان مجاز در معامله برابر با 500 USD است.",
+      "تقسیم حد ریسک بر ریسک هر سهم، حداکثر حجم پوزیشن را به دست می‌دهد.",
+      "ضرب ۵۸ سهم در قیمت ورود 123.62 USD، نیازمند تخصیص سرمایه کلی به میزان 7169.96 USD است."
+     ]
+    },
+    {
+     "h": "ریسک‌ها و اشتباهات رایج: اشتباه گرفتن Capex رشدی با تخریب ساختاری",
+     "t": [
+      "اشتباه اصلی، ارزیابی افزایش هزینه‌های سرمایه‌ای بدون بررسی صورت‌های مالی شرکت و تعهدات درآمدی قراردادی است. به عنوان مثال، Oracle ظرفیت‌های سخت‌افزاری ابری خود را برای پشتیبانی از قراردادهای درآمدی با Google توسعه داد.",
+      "نادیده گرفتن فشار نرخ‌های کلان اقتصادی، اشتباه بحرانی دیگری است. با وجود بازده اوراق ۱۰ ساله خزانه‌داری آمریکا در سطح 4.859%، هزینه‌های سرمایه‌ای سنگین ارزش فوری سهام را فشرده می‌کند، مگر اینکه تبدیل آن به درآمد با سرعت بالا رخ دهد.",
+      "تملک‌های تأمین‌مالی‌شده با نقدینگی داخلی را به‌طور خودکار کم‌ریسک تلقی نکنید. یافته‌های آکادمیک نشان می‌دهد ادغام‌هایی که با منابع نقد داخلی تأمین مالی می‌شوند عملکرد ضعیف‌تری نسبت به موارد تأمین مالی شده با بدهی دارند."
+     ]
+    }
+   ],
+   "checklist": [
+    "نسبت هزینه‌های سرمایه‌ای ۱۲ ماهه گذشته به جریان نقدی عملیاتی را در سبد سهام فناوری محاسبه کنید.",
+    "بازده جریان نقدی آزاد را محاسبه کرده و سهامی را که بازدهی کمتر از نرخ بدون ریسک شاخص دارند، فیلتر کنید.",
+    "پیش از خرید در افت‌های ناشی از Capex سنگین، تعهدات چندساله مشتریان و قراردادهای خوشه‌ای ابری را تایید کنید.",
+    "حجم دقیق پوزیشن را با استفاده از حد زیان‌های مشخص و محدودیت‌های درصدی سخت‌گیرانه ریسک حساب تعیین کنید."
+   ],
+   "mistakes": [
+    "فرض اینکه هزینه‌های سرمایه‌ای بالا خودبه‌خود و بدون ارزیابی جریان‌های نقدی عملیاتی فوری، منجر به عملکرد بالاتر سهام می‌شود.",
+    "غفلت از تأثیر نرخ‌های بهره پایه بالا بر جریان‌های نقدی تنزیل‌شده آتی در طول چرخه سرمایه‌ای شرکت‌های فناوری.",
+    "اشتباه گرفتن سرمایه‌گذاری مجدد و کنترل‌نشده نقدینگی داخلی با استراتژی‌های انضباطی رشد سرمایه از طریق بدهی."
+   ],
+   "terms": [
+    [
+     "هزینه‌های سرمایه‌ای (Capital Expenditure / Capex)",
+     "وجوهی که یک بنگاه اقتصادی برای تصاحب، نگهداری یا ارتقای دارایی‌های فیزیکی مانند تجهیزات، زیرساخت‌ها و املاک استفاده می‌کند."
+    ],
+    [
+     "آنومالی هزینه‌های سرمایه‌ای (Capex Anomaly)",
+     "تمایل تجربی در بازار سهام که در آن شرکت‌هایی با افزایش چشمگیر در سرمایه‌گذاری‌های سرمایه‌ای، متعاقباً عملکردی ضعیف‌تر از انتظارات ریسک شاخص ثبت می‌کنند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێنیشاندانی نائاساییبوونی خەرجییە سەرمایەیییەکان (Capex) و دەستکەوتەکانی تێپەڕینی نەختی ئازاد لە پشکەکانی تەکنۆلۆژیادا",
+   "dek": "فێربە کە چۆن هەڵکشانی خەرجییە سەرمایەیییەکان دەستکەوتی تێپەڕینی نەختی ئازاد دادەبەزێنێت و نائاساییبوون لە گەڕانەوەی پشکەکانی تەکنۆلۆژیا لە سەردەمی بەرزبوونەوەی دەستکەوتی پێوەرەکاندا دروست دەکات.",
+   "sections": [
+    {
+     "h": "زەمینە: جیاوازییە گەورەکەی تەکنۆلۆژیا و دڵەڕاوکێی خەرجی سەرمایەیی",
+     "t": [
+      "دەستکەوتی سندۆقی 10 ساڵەی گەنجینەی ئەمریکا لەسەر ئاستی 4.859% دەوەستێت.",
+      "ئەگەرەکانی Kalshi ڕەنگدانەوەی پێشبینی 78.1% نیشان دەدەن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027ی ئەنجومەنی یەدەگی فیدراڵی.",
+      "لە ماوەی مانگی ڕابردوودا، پێوەری S&P 500 بە ڕێژەی 8.01% دابەزی و لە ئاستی 6984.58 خاڵدا داخررا.",
+      "پشکی Microsoft لە 428.19 داخررا، Alphabet دابەزی بۆ 266.59، و Nvidia بە ڕێژەی 25.62% دابەزی و لە 123.62 داخررا.",
+      "پشکی Nvidia لە نزمترین ئاستی نرخەکانی لە دوای ئایاری 2025ەوە داخررا، کە بە تەواوی ئەو پێشکەوتنانەی بازاڕی سڕییەوە کە دوای ڕاگەیاندنی گەڕانەوەی Jensen Huang وەک بەڕێوەبەری جێبەجێکار تۆمار کرابوون. پشکەکە لە خوار نرخی 20ی تشرینی دووەم کە 125.53 بوو داخررا، کە ئاڕاستەی ئەو هەڵکشانە 31%یەی پێچەوانە کردەوە لە 23ی تشرینی دووەم تۆمار کرابوو.",
+      "کۆمپانیای Oracle ڕاپۆرتی دا کە داهاتی لە چارەکی دووەمی داراییدا بە ڕێژەی 38% زیادی کردووە بە بەراورد بە 16.06 ملیار دۆلاری ساڵی پێشوو، و داوای فرۆشتنی نزیکەی 23.72 ملیار دۆلاری کردووە لە ناوەڕاستی مەودای ماوەی ئێستادا.",
+      "کۆمپانیای Oracle گرژبوونەوەی قازانجی پاکی ڕاگەیاند بۆ 4.96 ملیار دۆلار لە 6.14 ملیار دۆلاری ساڵی پێشوو، کە نیشاندەری دابەزینی قازانجی پاکە بە بڕی 1.18 ملیار دۆلار.",
+      "کۆمپانیای Google کۆمەڵە GPUکانی Oracle Cloud Infrastructure بەکرێ دەگرێت و کۆمەڵە TPUکان بۆ مودێلەکانی ژیری دەستکردی Geminiی خۆی جێبەجێ دەکات.",
+      "کۆمپانیای Bank of America دەبینێت کە مەترسییەکانی هاوشێوەی ساڵی 2008 لە ناوەڕاستی گەشەسەندنی ژیری دەستکرددا لە پەرەسەندندان."
+     ]
+    },
+    {
+     "h": "چەمکەکە: وەبەرهێنانی زۆری کۆمپانیاکان و نائاساییبوونی Capex",
+     "t": [
+      "تێپەڕینی نەختی ئازاد بریتییە لەو بڕەی کە نەختی گەڕۆکی کارگێڕیی کۆمپانیایەک لە پێداویستییەکانی سەرمایەی کار و خەرجییەکانی سەر سەرمایە نەگوێزراوەکان تێدەپەڕێنێت. خەرجییە سەرمایەیییەکان (Capex) ئەو پارەیەن کە بۆ کڕین یاخود باشترکردنی سەرمایە نەگوێزراوەکان خەرج دەکرێن، وەک باڵەخانەکان، هۆکارەکانی گواستنەوە، ئامێرەکان یان زەوی.",
+      "بۆ هەڵسەنگاندنی مەترسیی سەرمایە، مودێلە دوو-بێتاییەکان مەترسیی بازاڕ دەکەنە دوو بەشەوە: هەواڵەکانی تێپەڕینی نەخت و هەواڵەکانی ڕێژەی دابەزاندن (داشکاندن)، کە تێیدا هەستیاریی تێپەڕینی نەخت نوێنەرایەتی بەشێکی مەترسیدارتر دەکات، کە پێی دەوترێت بێتای خراپ (bad beta)، کە داوای نرخێکی بەرزتری مەترسی دەکات بە بەراورد بە هەستیاریی ڕێژەی دابەزاندن."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەڵێن: بەڵگەی بەڵگەنامەیی لەسەر دەستکەوتەکانی FCF و گەشەی سەرمایە",
+     "t": [
+      "ئەو کۆمپانیایانەی بە شێوەیەکی بەرفراوان وەبەرهێنانە سەرمایەیییەکانیان زیاد دەکەن، لە دوای ئەوەدا دەستکەوتی نەرێنیی ڕێکخراو بەرامبەر پێوەرەکان بەدەستدەهێنن.",
+      "ئەم پەیوەندییە نەرێنییەی گەڕانەوە بە شێوەیەکی بەرچاو بەهێزترە لەو کۆمپانیایانەی خاوەنی دەسەڵاتی زۆری وەبەرهێنانن، کە بە تێپەڕینی نەختی کارگێڕیی بەرز و ڕێژەی قەرزی نزم پێناسە دەکرێن، چونکە بازاڕەکان بە شێوەیەکی سیستماتیک کاردانەوەی کەمتریان هەیە بۆ لێکەوتەکانی دروستکردنی ئیمپراتۆریەت لە خەرجییە زۆربووەکانی وەبەرهێناندا.",
+      "مودێلێکی بەڵگەنامەییی q-factor کە پێکهاتووە لە هۆکاری بازاڕ، هۆکاری قەبارە، هۆکاری وەبەرهێنان، و هۆکاری قازانج بە شێوەیەکی بەرفراوان کورتەی تێکڕای گەڕانەوەی پشکەکان دەکات، کە ئاستی هاوشێوە یان باشترە لە مودێلی Fama-French 3-factor و مودێلی Carhart 4-factor لە دەستنیشانکردنی نائاساییبوونی بەرچاو.",
+      "ئەو کڕینانەی (Acquisitions) کە لە ڕێگەی سەرچاوە نەختییە ناوخۆییەکانەوە تەمویل دەکرێن بە شێوەیەکی بەرچاو ئاستیان نزمترە لەوانەی بە قەرز تەمویل دەکرێن."
+     ]
+    },
+    {
+     "h": "چۆن جێبەجێی بکەین: فلتەرکردنی ڕێژەی خەرجی سەرمایەیی بۆ تێپەڕینی نەختی کارگێڕی",
+     "t": [
+      "بازرگانان و بەڕێوەبەرانی پۆرتفۆلیۆ دەتوانن بە شێوەیەکی سیستماتیک مەترسیی پەستان لەسەر تێپەڕینی نەختی ئازاد دەستنیشان بکەن بە دروستکردنی فلتەری کوانتیتاتیڤی خەرجی سەرمایەیی لە سەرجەم خاوەندارێتیی پشکەکانیاندا.",
+      "یەکەم، ڕێژەی خەرجییە سەرمایەیییەکانی دوازدە مانگی ڕابردوو (TTM) بەراورد بە تێپەڕینی نەختی کارگێڕی بپێوە. ئەو ڕێژانەی لە هێڵە بنەڕەتییە مێژوویییەکانی چەندین ساڵە تێدەپەڕێن، ئاماژەن بۆ فراوانبوونی سەرمایەیی تاڕادەیەک شەڕەنگێزانە.",
+      "دووەم، دەستکەوتی تێپەڕینی نەختی ئازادی دوازدە مانگی ڕابردوو هەژمار بکە بە دابەشکردنی تێپەڕینی نەختی ئازادی ساڵانە بەسەر بەهای بازاڕیی کۆمپانیاکەدا. ئەم دەستکەوتە بەراورد بکە بە پێوەرە زاڵەکانی بێ-مەترسی.",
+      "سێیەم، هەڵسەنگاندن بۆ جیاوازیی (spread) نێوان دەستکەوتی تێپەڕینی نەختی ئازادی پشکەکان و دەستکەوتی سندۆقی 10 ساڵەی گەنجینەی ئەمریکا لە ئاستی 4.859% بکە. جیاوازییە نەرێنییەکان ئاماژەن بۆ ئەوەی خاوەن پشکەکان بۆ مەترسیی ماوەکەی (duration risk) قەرەبوو نەکراونەتەوە.",
+      "چوارەم، پشکنین بۆ چڕیی لایەنی بەرامبەری بەکاربەر بگەڕێنەوە. دیاری بکە ئایا خەرجییە سەرمایەیییەکان لەگەڵ ڕێککەوتننامە درێژخایەنەکانی بەکرێگرتنی هۆستی هەوریدا دەگونجێن یان تەنها دروستکردنی توانای گوماناوییانەیە.",
+      "چاودێریی لادانی دوای ڕاگەیاندنی دەستکەوتەکان (PEAD) بکە دوای بەرزبوونەوەی ڕێنماییەکانی Capex. ئەگەر نرخی پشکەکان دوای دەستکەوتەکان بە بەرەو خوارەوە کەلێنی دروست کرد لەسەر زیادبوونی ڕێنماییەکانی بودجەی سەرمایە، ئەوا دابەشکردنی دامەزراوەیی (institutional distribution) چالاکە."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەکە: شیکردنەوەی NVDA و پچڕانی پەیوەندیی Capexی تەکنۆلۆژیا لە بازاڕی ئەمڕۆدا",
+     "t": [
+      "بۆ شیکردنەوەی لادانی هەڵسەنگاندن، پێداچوونەوە بە پێداچوونەوەکانی ئەمدوایەی لایەنی فرۆشتن بکە. شیكەرەوەی دامەزراوەی خزمەتگوزارییە داراییەکانی StoneX بە ناوی Cody Acree ئامانجی نرخی بۆ Nvidia لە 270 دۆلارەوە بۆ 200 دۆلار دابەزاند لەکاتێکدا پلەی کڕینی ڕاگرت.",
+      "ئەم ڕێکخستنەی ئامانجی نرخ نوێنەرایەتی کەمکردنەوەی 25.93% دەکات لە ئاستی ئامانجی پێشوو.",
+      "پشکی Nvidia لە 14ی کانوونی یەکەم لە 123.62 داخررا، کە دابەزییە خوار داخستنی 20ی تشرینی دووەم لە 125.53، کە ڕاستەوخۆ پێش ڕاگەیاندنی کۆمپانیاکە تۆمار کرابوو.",
+      "ئەم دابەزینە نوێنەرایەتی دابەزینی پاکی 1.52% دەکات لە خوار هێڵی بنەڕەتی نرخی پێش ڕاگەیاندنەکە.",
+      "بۆ بەڕێوەبردنی بەرکەوتنی سەرمایە لە کاتی بازرگانیکردنی پشکە تەکنۆلۆژییە گۆڕاوەکاندا لەژێر دەستکەوتی بەرزی پێوەرەکاندا، بازرگانان دەتوانن پارامەتری ئاشکرای مەترسی-پاداشت جێبەجێ بکەن.",
+      "ئەژمارێکی گریمانەییی بازرگانی لەبەرچاو بگرە کە خاوەنی 50,000 USD سەرمایەیە بە یاسای ئەوپەڕی مەترسیی ئەژمار کە 1% بۆ هەر پۆزسیۆنێکە. ئەوپەڕی زەرەری ڕێگەپێدراوی بازرگانی یەکسانە بە 500 USD.",
+      "دابەشکردنی سنووری مەترسی بەسەر مەترسیی بۆ هەر پشکێک دەبێتە هۆی دیاریکردنی ئەوپەڕی قەبارەی پۆزسیۆن.",
+      "جاری کردنی 58 پشک بە نرخی چوونه‌ژووره‌وه‌ی 123.62 USD پێویستی بە تەرخانکردنی سەرمایەی تەواو هەیە بە بڕی 7169.96 USD."
+     ]
+    },
+    {
+     "h": "مەترسییەکان و هەڵە باوەکان: تێکەڵکردنی Capexی گەشەکردن لەگەڵ تێکچوونی پێکهاتەیی",
+     "t": [
+      "هەڵەی سەرەکی بریتییە لە هەڵسەنگاندنی زیابوونی خەرجییە سەرمایەیییەکان بێ تێبینیکردنی هاوسەنگیی دارایی کۆمپانیا و کەڵەکەبوونی داهاتی گرێبەستکراو. بۆ نموونە، کۆمپانیای Oracle تواناکانی ڕەقەکالای هەوری فراوان کرد بۆ پشتیوانیکردنی ڕێککەوتنەکانی داهات لەگەڵ Google.",
+      "پشتگوێخستنی پەستانی ڕێژەی ماکرۆ هەڵەیەکی یەکلاکەرەوەی دیکەیە. لەگەڵ دەستکەوتی سندۆقی 10 ساڵەی گەنجینەی ئەمریکا لە 4.859%، خەرجییە سەرمایەیییە بەرزەکان بەهای ڕاستەوخۆی پشکەکان دەپەستێون مەگەر گۆڕینی داهات بە خێرایی ڕووبدات.",
+      "دەستکەوتەکانی ناوخۆیی تەمویلکراو بە نەخت وەک کڕینی کەم-مەترسی بە شێوەیەکی ئۆتۆماتیکی سەیر مەکە. دۆزراوە ئەکادیمییەکان ئاماژە بەوە دەکەن کە ئەو کڕینانەی بە نەختی ناوخۆیی تەمویل دەکرێن ئاستیان نزمترە لەوانەی بە قەرز تەمویل دەکرێن."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی خەرجی سەرمایەیی دوازدە مانگی ڕابردوو بەراورد بە تێپەڕینی نەختی کارگێڕی هەژمار بکە لە سەرجەم خاوەندارێتی پشکە تەکنۆلۆژییەکاندا.",
+    "دەستکەوتەکانی تێپەڕینی نەختی ئازاد هەژمار بکە و ئەو پشکانە فلتەر بکە کە دەستکەوتیان لە ڕێژەی پێوەری بێ-مەترسی نزمترە.",
+    "پشتڕاستکردنەوە بۆ پابەندبوونی چەندین ساڵەی بەکاربەران و گرێبەستەکانی کۆمەڵەی هەوری بکە پێش کڕینی دابەزینە بەهۆی Capexی قورسەوە.",
+    "قەبارەی وردی پۆزسیۆن دیاری بکە بە بەکارهێنانی دووریی دیاریکراوی ڕاگرتنی زەرەر (stop-loss) و سنووری ڕەق و توندی ڕێژەی سەدیی مەترسیی ئەژمار."
+   ],
+   "mistakes": [
+    "داڕشتنی گریمانە کە خەرجیی سەرمایەییی بەرز بە شێوەیەکی ئۆتۆماتیکی دەبێتە هۆی ئاستی بەرزتری پشکەکان بێ هەڵسەنگاندنی تێپەڕینی نەختی کارگێڕیی ڕاستەوخۆ.",
+    "پشتگوێخستنی کاریگەریی ڕێژەی سوودی بەرزی پێوەرەکان لەسەر تێپەڕینی نەختی داهاتووی دابەزێنراو (داشکێندراو) لە ماوەی خولەکانی سەرمایەی تەکنۆلۆژیادا.",
+    "تێکەڵکردنی دووبارە وەبەرهێنانی نەختی ناوخۆیی چاودێری نەکراو لەگەڵ ستراتیژییەکانی گەشەی سەرمایەیی کە بە قەرز و بە دیسپلینەوە تەمویل دەکرێن."
+   ],
+   "terms": [
+    [
+     "Capital Expenditure (خەرجیی سەرمایەیی)",
+     "ئەو سەرمایەیەی کە لەلایەن دامەزراوەیەکی بازرگانییەوە بەکاردەهێنرێت بۆ بەدەستهێنان، ڕاگرتن، یان بەرزکردنەوەی ئاستی سەرمایە فیزیکییەکان وەک ئامێرەکان، ژێرخان، و موڵک."
+    ],
+    [
+     "Capex Anomaly (نائاساییبوونی Capex)",
+     "ئەو ئاڕاستە بەڵگەنامەیییەی بازاڕی پشکەکان کە تێیدا ئەو کۆمپانیایانەی زیادبوونی بەرچاو لە وەبەرهێنانی سەرمایەییدا دەکەن، لە دوای ئەوەدا ئاستیان نزمتر دەبێت لە پێشبینییەکانی مەترسیی پێوەر."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.859 on 2026-12-14; change over 1 day: -0.49%; change over 1 week: -2.9%; change over 1 month: -4.78%; change over 1 year: 17.34%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T05:43:57+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-15",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 78.1, \"hold\": 19.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 54.5, \"hold\": 37.4, \"cut 25bp\": 4.3}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-15T05:44:17+00:00",
+    "status": 429
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 6984.58 on 2026-12-14; change over 1 day: -1.15%; change over 1 week: -3.29%; change over 1 month: -8.01%; change over 1 year: 1.21%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T05:43:56+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Microsoft — Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Microsoft (USD), source Microsoft · Yahoo Finance: daily close 428.19 on 2026-12-14; change over 1 day: -2.66%; change over 1 week: -6.62%; change over 1 month: -18.13%; change over 1 year: -11.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T05:43:56+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 123.62 on 2026-12-14; change over 1 day: -3.07%; change over 1 week: -5.54%; change over 1 month: -25.62%; change over 1 year: -31.68%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T05:43:57+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Alphabet — Alphabet · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GOOGL/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Alphabet (USD), source Alphabet · Yahoo Finance: daily close 266.59 on 2026-12-14; change over 1 day: -0.84%; change over 1 week: -7.35%; change over 1 month: -10.75%; change over 1 year: -14.67%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-15T05:43:57+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia shares erase all gains since Jensen Huang returned as CEO",
+   "url": "https://www.cnbc.com/2026/12/15/nvidia-stock-jensen-huang-return.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-15T04:29: Nvidia shares erase all gains since Jensen Huang returned as CEO. The article's own text: Nvidia shares fell 3.1% to $123.62, their lowest close since May 2025, erasing all gains since the company announced Jensen Huang’s return as CEO. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Nvidia shares fell 3.1% to close at $123.62 on Monday, the lowest close since May 2025, wiping out all the gains since the chipmaker announced Jensen Huang 's return as CEO three weeks earlier. The stock slipped below its Nov. 20 price of $125.53, the last day before the announcement. Shares jumped 31% on Nov. 23 after Nvidia announced Huang's reinstatement, less than two weeks after the board accepted his resignation. Cody Acree, an analyst for financial services firm StoneX, cut Nvidia's price target to $200 from $270 and kept his buy rating in a Friday note. Of the analysts tracked by LSEG, 52 rate Nvidia a buy or strong buy, 10 rate it a hold and two rate it a sell or strong sell. The median price target is $230. Nvidia shares have fallen below the lowest level prior to Jensen Huang's return. After Monday's close, The New York Times reported that Director of National Intelligence Jay Clayton and Vice President JD Vance 's national security advisor Cliff Sims, helped reassure Nvidia's board as President…",
+   "checked": {
+    "at": "2026-12-15T05:44:17+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Oracle set to report earnings after the bell. Investors are nervous about capital costs",
+   "url": "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-14T17:00: Oracle set to report earnings after the bell. Investors are nervous about capital costs. The article's own text: Oracle headed into its quarterly earnings report with a challenging backdrop as capital costs are rising. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Oracle reported better-than-expected quarterly results on Monday and issued strong guidance for the current period. The stock rose in extended trading. Here's how the company performed relative to LSEG's consensus of estimates: Revenue increased 38% in the fiscal second quarter from $16.06 billion a year earlier, according to a statement . Net income slid to $4.96 billion, or $1.58 per share, from $6.14 billion, or $2.10 per share a year ago. Adjusted earnings per share in the quarter benefited from a $2.7 billion pre-tax gain on the sale of Oracle's stake in chip company Ampere to SoftBank Group . For the current period, Oracle called for annual revenue growth of 36% to 40%, which would equal sales of about $23.72 billion at the midpoint of the range, topping the $23.35 billion average analyst estimate, according to LSEG. The company is calling for adjusted earnings of $2.03 to $2.11 per share, while analysts on average expected earnings per share of $2.03. The software vendor's growth has accelerated in the past couple years due to an…",
+   "checked": {
+    "at": "2026-12-15T05:44:17+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "Google to rent Oracle Cloud GPU clusters, deploy TPU clusters for Gemini models",
+   "url": "https://cryptobriefing.com/google-to-rent-oracle-cloud-gpu-clusters-deploy-tpu-clusters-for-gemini-models/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-15T04:21: Google to rent Oracle Cloud GPU clusters, deploy TPU clusters for Gemini models. The article's own text: Google will rent GPU clusters from Oracle Cloud and deploy TPU clusters for Gemini models. Average rental price in December 2027 above $10 at 28.5% YES. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); Google has announced plans to rent GPU clusters from Oracle Cloud Infrastructure (OCI) to manage the rising demand for its Gemini models, according to Oracle co-CEO Clay Magouyrk. In addition to the GPU rentals, Google will deploy large-scale TPU clusters on OCI. This collaboration reflects an effort by Google to supplement its accelerator capacity using Oracle’s infrastructure, while also broadening TPU access beyond its own cloud services. The arrangement highlights the existing partnership between Google and Oracle, where they resell each other’s products, including Gemini through OCI. Developments in…",
+   "checked": {
+    "at": "2026-12-15T05:44:17+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "Subprime déjà vu? BofA sees 2008-style risks building amid the AI boom.",
+   "url": "https://www.marketwatch.com/story/subprime-deja-vu-bofa-sees-2008-style-risks-building-amid-the-ai-boom-6cb228e5?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-14",
+   "excerpt": "Headline published by MarketWatch on 2026-12-14T19:15: Subprime déjà vu? BofA sees 2008-style risks building amid the AI boom.",
+   "checked": {
+    "at": "2026-12-15T05:44:17+00:00",
+    "status": 401
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Free cash flow",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Free_cash_flow",
+   "date": "2026-12-12",
+   "excerpt": "In financial accounting, free cash flow (FCF) or free cash flow to firm (FCFF) is the amount by which a business's operating cash flow exceeds its working capital needs and expenditures on fixed assets. It is that portion of cash flow that can be extracted from a company and distributed to creditors and securities holders without causing issues in its operations. As such, it is an indicator of a company's financial flexibility and is of interest to holders of the company's equity, debt, preferred stock and convertible securities, as well as potential lenders and investors.",
+   "checked": {
+    "at": "2026-12-15T05:44:17+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Capital expenditure",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Capital_expenditure",
+   "date": "2026-12-01",
+   "excerpt": "Capital expenditure or capital expense is the money an organization or corporate entity spends to buy or improve its fixed assets, such as buildings, vehicles, equipment or land. It is considered a capital expenditure when funds are spent to purchase a new asset or to extend the useful life of existing assets, such as major structural repairs or upgrades.",
+   "checked": {
+    "at": "2026-12-15T05:44:17+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Bad Beta, Good Beta",
+   "url": "https://doi.org/10.1257/0002828043052240",
+   "publisher": "American Economic Review",
+   "authors": [
+    "John Y. Campbell",
+    "Tuomo Vuolteenaho"
+   ],
+   "date": "2004",
+   "cited_by": 1365,
+   "excerpt": "This paper explains the size and value “anomalies” in stock returns using an economically motivated two-beta model. We break the beta of a stock with the market portfolio into two components, one reflecting news about the market's future cash flows and one reflecting news about the market's discount rates. Intertemporal asset pricing theory suggests that the former should have a higher price of risk; thus beta, like cholesterol, comes in “bad” and “good” varieties. Empirically, we find that value stocks and small stocks have considerably higher cash-flow betas than growth stocks and large stocks, and this can explain their higher average returns. The poor performance of the capital asset pricing model (CAPM) since 1963 is explained by the fact that growth stocks and high-past-beta stocks have predominantly good betas with low risk prices.",
+   "checked": {
+    "at": "2026-12-15T05:44:18+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Capital Investments and Stock Returns",
+   "url": "https://doi.org/10.1017/s0022109000003173",
+   "publisher": "Journal of Financial and Quantitative Analysis",
+   "authors": [
+    "Sheridan D. Titman",
+    "K.C. John Wei",
+    "Feixue Xie"
+   ],
+   "date": "2004",
+   "cited_by": 1802,
+   "excerpt": "Firms that substantially increase capital investments subsequently achieve negative benchmark-adjusted returns. The negative abnormal capital investment/return relation is shown to be stronger for firms that have greater investment discretion, i.e., firms with higher cash flows and lower debt ratios, and is shown to be significant only in time periods when hostile takeovers were less prevalent. These observations are consistent with the hypothesis that investors tend to underreact to the empire building implications of increased investment expenditures. Although firms that increase capital investments tend to have high past returns and often issue equity, the negative abnormal capital investment/return relation is independent of the previously documented long-term return reversal and secondary equity issue anomalies.",
+   "checked": {
+    "at": "2026-12-15T05:44:18+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Digesting Anomalies: An Investment Approach",
+   "url": "https://doi.org/10.1093/rfs/hhu068",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Kewei Hou",
+    "Chen Xue",
+    "Lu Zhang"
+   ],
+   "date": "2014",
+   "cited_by": 2796,
+   "excerpt": "An empirical q-factor model consisting of the market factor, a size factor, an investment factor, and a profitability factor largely summarizes the cross section of average stock returns. A comprehensive examination of nearly 80 anomalies reveals that about one-half of the anomalies are insignificant in the broad cross section. More importantly, with a few exceptions, the q-factor model's performance is at least comparable to, and in many cases better than that of the Fama-French (1993) 3-factor model and the Carhart (1997) 4-factor model in capturing the remaining significant anomalies.",
+   "checked": {
+    "at": "2026-12-15T05:44:18+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "What determines the financing decision in corporate takeovers: Cost of capital, agency problems, or the means of payment?",
+   "url": "https://doi.org/10.1016/j.jcorpfin.2008.12.004",
+   "publisher": "Journal of Corporate Finance",
+   "authors": [
+    "Marina Martynova",
+    "Luc D. R. Renneboog"
+   ],
+   "date": "2009",
+   "cited_by": 285,
+   "excerpt": "How is a takeover bid financed and what is its impact on the expected value creation of the takeover? An analysis of the sources of transaction financing has been largely ignored in the takeover literature. Using a unique dataset, we show that external sources of financing (debt and equity) are frequently employed in takeovers involving cash payments. Acquisitions with the same means of payment but different sources of transaction funding are in fact quite distinct. Acquisitions financed with internally generated funds significantly underperform those financed with debt. The takeover financing decision is influenced by the bidder's pecking order preferences, its growth potential, and its corporate governance environment, all of which are related to the cost of external capital. The choice of equity versus internal cash or debt financing also depends on the bidder's strategic preferences with respect to the means of payment.",
+   "checked": {
+    "at": "2026-12-15T05:44:18+00:00",
+    "status": 302
+   },
+   "n": 16
+  }
+ ],
+ "words": 899,
+ "read_min": 4,
+ "check": {
+  "supported": 23,
+  "partial": 19,
+  "unsupported": 4,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.5-flash": 4,
+  "gemini-3.6-flash": 3
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
