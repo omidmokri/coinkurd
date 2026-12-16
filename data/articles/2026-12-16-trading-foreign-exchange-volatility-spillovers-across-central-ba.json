@@ -1,0 +1,693 @@
+{
+ "slug": "2026-12-16-trading-foreign-exchange-volatility-spillovers-across-central-ba",
+ "date": "2026-12-16",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-16T23:47:53+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "EURUSD",
+  "GBPUSD",
+  "USDJPY",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-15",
+   "close": 105.72,
+   "chg_1d": -0.19,
+   "chg_1w": 0.94,
+   "chg_1m": 2.23,
+   "chg_1y": 7.44,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-15",
+   "close": 1.0733,
+   "chg_1d": -0.2,
+   "chg_1w": -1.04,
+   "chg_1m": -2.55,
+   "chg_1y": -8.41,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "GBPUSD",
+   "name": "GBP/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-15",
+   "close": 1.2825,
+   "chg_1d": -0.37,
+   "chg_1w": -1.28,
+   "chg_1m": -2.83,
+   "chg_1y": -4.28,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-15",
+   "close": 162.042,
+   "chg_1d": 0.11,
+   "chg_1w": 0.86,
+   "chg_1m": 1.53,
+   "chg_1y": 4.02,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     2
+    ],
+    [
+     5,
+     2,
+     6
+    ]
+   ],
+   [
+    [],
+    [
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     5,
+     6
+    ],
+    [
+     1
+    ],
+    [],
+    [
+     4
+    ],
+    []
+   ],
+   [
+    [
+     9
+    ],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "tip",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    7
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "3.6 - 2.0",
+      "result": "1.6",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "25 × 78.1 ÷ 100",
+      "result": "19.525",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "50000 × 1.0 ÷ 100",
+      "result": "500",
+      "given": {
+       "hypothetical account size (USD)": 50000.0,
+       "risk per trade (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1.0733 - 0.0050",
+      "result": "1.0683",
+      "given": {
+       "stop distance (USD)": 0.005
+      }
+     }
+    ],
+    [
+     {
+      "expr": "500 ÷ 0.0050",
+      "result": "100000",
+      "given": {
+       "risk budget (USD)": 500.0,
+       "stop distance (USD)": 0.005
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading Foreign Exchange Volatility Spillovers Across Central Bank Windows",
+   "dek": "Learn how back-to-back rate decisions create cross-currency volatility spillovers and how to size risk using market-implied surprises.",
+   "sections": [
+    {
+     "h": "Context: The 48-Hour Central Bank Triple-Header and Current FX Regimes",
+     "t": [
+      "The macroeconomic landscape on December 16, 2026, is dominated by severe event risk across global foreign exchange markets. The Federal Reserve raised its benchmark interest rate to between 4.0% and 4.25% on December 9, indicating that further tightening remains on the table. Derivatives pricing on Kalshi reflects a 78.1% probability of a 25 basis point rate hike at the January 27, 2027 FOMC meeting, alongside a 19.4% chance of a rate hold.",
+      "These shifting Federal Reserve expectations exert substantial pressure across major currency pairs. The US Dollar Index closed at 105.72 on December 15, while EUR/USD declined to a close of 1.0733. Concurrently, the Japanese yen slid below 162 per dollar, approaching the historical lows that previously prompted a coordinated joint intervention of over 15 trillion yen (approximately $96 billion) when the currency fell below 163 in July.",
+      "European and British monetary policy windows are opening simultaneously amidst persistent price pressures. UK inflation remained steady at 3.6% in the year to November, holding well above the Bank of England's 2% target."
+     ]
+    },
+    {
+     "h": "The Concept: High-Frequency Monetary Policy Surprises and Volatility Spillovers",
+     "t": [
+      "A monetary policy surprise occurs when a central bank delivers an interest rate adjustment or forward guidance that diverges from market consensus. When market expectations are misaligned with central bank actions, asset prices reprice rapidly to reflect the new economic trajectory. Volatility spillovers happen when this sudden repricing in one primary pair creates cascading order flow adjustments across cross-currency pairs.",
+      "The theoretical anchor for currency pricing around interest rate decisions is interest rate parity. Uncovered interest rate parity posits that expected exchange rate movements eliminate interest rate differentials between two nations under perfect capital mobility. Covered interest rate parity represents a no-arbitrage equilibrium where forward exchange contracts compensate for interest rate differentials across domestic and foreign assets.",
+      "Central bank independence reinforces the transmission of policy signals to currency values. Autonomous central banks execute monetary policy decisions to preserve price stability without political intervention. Consequently, when independent central banks release decisions in close succession, capital shifts dynamically toward currencies offering superior risk-adjusted yields."
+     ]
+    },
+    {
+     "h": "Empirical Research: How Interest Rate Surprises Propagate Across Currency Pairs",
+     "t": [
+      "Empirical evidence highlights how policy news propagates through foreign exchange markets at high frequencies. A study examined five-minute intraday data and demonstrated that macroeconomic policy announcements exert their strongest statistical impact on exchange rates within 15 minutes of release, after which the shock intensity decays rapidly.",
+      "The mechanics of exchange rate reactions often deviate from standard theoretical models. Research documented that unexpected policy tightening can sometimes coincide with currency depreciation due to information channels, where markets interpret rate hikes as signals of unobserved economic weakness. Additionally, research showed that dollar trade invoicing and limits to arbitrage create persistent empirical deviations from uncovered interest rate parity.",
+      "Cross-border financial spillovers operate across multiple central bank policy regimes. Research evaluating asset-market effects across the Federal Reserve, Bank of England, European Central Bank, and Bank of Japan confirmed that policy surprises alter global asset prices primarily by shifting term premia. Furthermore, empirical findings established that forward discount bias consistently invalidates simple parity forecasts in live currency trading."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Calculating Implied Policy Surprises and Volatility Transmission",
+     "t": [
+      "To measure policy surprises, traders extract market-implied rate probabilities from short-term interest rate futures or prediction markets prior to the official announcement. The implied policy surprise is quantified by subtracting the pre-meeting expected interest rate change from the actual rate adjustment announced by the central bank committee.",
+      "Managing risk across synchronized central bank windows requires adjusting trade parameters dynamically. Traders scale position sizes inversely to implied volatility, widening protective stop distances to accommodate news-driven price dispersion while maintaining strict account equity caps."
+     ]
+    },
+    {
+     "h": "Worked Example: Pricing ECB and BoE Surprises on Today's EUR/USD and GBP/USD Figures",
+     "t": [
+      "To assess policy pressure on the Bank of England ahead of its rate decision, calculate the current inflation gap above target. UK annual inflation was reported at 3.6% in the year to November against the official 2.0% inflation target. Subtracting the target from the actual figure reveals an inflation overshoot of 1.6 percentage points.",
+      "Next, compute the market-implied interest rate change contribution for the Federal Reserve's upcoming meeting. With Kalshi market odds showing a 78.1% probability of a 25 basis point hike, multiply the 25 basis point increment by the probability. This calculation yields an expected rate increase contribution of 19.525 basis points.",
+      "For trade execution planning, calculate the maximum dollar risk budget for a trading account. On a hypothetical account balance of 50,000 USD with a maximum risk allocation of 1.0% per trade, multiplying the account balance by the risk percentage results in a risk budget of 500 USD.",
+      "Establish protective stop-loss boundaries based on current reference rates. Taking the EUR/USD reference rate of 1.0733 recorded on December 15 and setting a volatility stop distance of 0.0050 USD below entry places the stop-loss price level at 1.0683 USD.",
+      "Finally, determine the permitted position size in standard units. Dividing the risk budget of 500 USD by the stop-loss distance of 0.0050 USD determines a maximum trade allocation of 100,000 units of EUR/USD."
+     ]
+    },
+    {
+     "h": "Risk Execution & Mistakes to Avoid in Synchronized Decision Windows",
+     "t": [
+      "Macroeconomic announcements exert significant impacts on exchange rates within the 15 minutes post-announcement.",
+      "Cross-currency correlation spikes during back-to-back central bank windows. Avoid holding simultaneous unhedged positions across USD-denominated major pairs, as macro surprises in one meeting propagate volatility across connected quote currencies.",
+      "Executing orders inside extreme volatility spikes can result in fill prices significantly outside predefined stop-loss levels due to liquidity gaps."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate market-implied rate probabilities from short-term derivatives before central bank announcements.",
+    "Measure headline inflation gaps relative to central bank policy targets to assess policy tightening pressure.",
+    "Scale trade position sizes inversely to stop-loss distance to enforce strict equity risk limits."
+   ],
+   "mistakes": [
+    "Executing market orders during the initial release window when spread costs expand rapidly.",
+    "Assuming uncovered interest rate parity holds continuously during central bank decision events.",
+    "Stacking correlated positions across multiple major currency pairs during synchronized rate decisions."
+   ],
+   "terms": [
+    [
+     "Uncovered Interest Rate Parity",
+     "A theoretical condition stating that expected exchange rate movements offset interest rate differentials between countries."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معامله‌گری سرریزی نوسانات ارزی در پنجره‌های زمانی بانک‌های مرکزی",
+   "dek": "بیاموزید که چگونه تصمیمات متوالی نرخ بهره باعث سرریزی نوسانات بین‌ارزی می‌شود و چگونه با استفاده از سوپرایزهای ضمنی بازار، ریسک را اندازه‌گیری و مدیریت کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: رویداد سه گانه بانک‌های مرکزی در ۴۸ ساعت و رژیم‌های فعلی FX",
+     "t": [
+      "چشم‌انداز کلان اقتصادی در 16 دسامبر 2026 تحت سیطره ریسک‌های رویدادی شدید در بازارهای جهانی ارز است. Federal Reserve در 9 دسامبر نرخ بهره پایه خود را به ۴.۰٪ تا ۴.۲۵٪ افزایش داد و نشان داد که انقباض بیشتر همچنان روی میز است. قیمت‌گذاری مشتقات در Kalshi نشان‌دهنده احتمال 78.1٪ برای افزایش ۲۵ نقطه پایه‌ای نرخ بهره در جلسه FOMC در 27 ژانویه 2027، همراه با احتمال 19.4٪ برای حفظ نرخ بهره است.",
+      "این انتظارات متغیر از Federal Reserve فشار قابل توجهی بر جفت‌ارزهای اصلی وارد می‌کند. شاخص دلار آمریکا (US Dollar Index) در 15 دسامبر در 105.72 بسته شد، در حالی که EUR/USD تا نرخ 1.0733 کاهش یافت. هم‌زمان، ین ژاپن به زیر 162 به ازای هر دلار سقوط کرد و به کف‌های تاریخی نزدیک شد؛ یعنی همان سطوحی که پیشتر، هنگامی که این ارز در ماه جولای به زیر 163 افتاد، مداخله مشترک و هماهنگ بیش از 15 تریلیون ین (حدود $96 میلیارد) را رقم زد.",
+      "پنجره‌های سیاست پولی اروپا و بریتانیا هم‌زمان در میان فشارهای تورمی مداوم در حال باز شدن هستند. تورم بریتانیا در سال منتهی به نوامبر در سطح 3.6% ثابت ماند و بسیار بالاتر از هدف 2% Bank of England قرار گرفت."
+     ]
+    },
+    {
+     "h": "مفهوم: سوپرایزهای فرکانس‌بالای سیاست پولی و سرریزی نوسانات",
+     "t": [
+      "سوپرایز سیاست پولی زمانی رخ می‌دهد که یک بانک مرکزی تعدیل نرخ بهره یا راهنمایی پیشرویی (forward guidance) ارائه دهد که با اجماع بازار متفاوت باشد. هنگامی که انتظارات بازار با اقدامات بانک مرکزی همراستا نباشد، قیمت دارایی‌ها به سرعت بازقیمت‌گذاری می‌شوند تا مسیر اقتصادی جدید را منعکس کنند. سرریزی نوسانات (volatility spillovers) زمانی رخ می‌دهد که این بازقیمت‌گذاری ناگهانی در یک جفت‌ارز اصلی، باعث تعدیل‌های زنجیره‌ای جریان سفارشات (order flow) در جفت‌ارزهای متقاطع (cross-currency) شود.",
+      "تکیه‌گاه نظری قیمت‌گذاری ارز حول تصمیمات نرخ بهره، برابری نرخ بهره (interest rate parity) است. برابری نرخ بهره پوشش‌نیافته (uncovered interest rate parity) فرض می‌کند که تحرکات متوقع نرخ ارز، دیفرانسیل نرخ بهره بین دو کشور را تحت تحرک کامل سرمایه از بین می‌برد. برابری نرخ بهره پوشش‌داده‌شده (covered interest rate parity) نشان‌دهنده یک تعادل بدون آربیتراژ است که در آن قراردادهای آتی ارز، دیفرانسیل نرخ بهره میان دارایی‌های داخلی و خارجی را جبران می‌کنند.",
+      "استقلال بانک مرکزی، انتقال سیگنال‌های سیاستی به ارزش ارزها را تقویت می‌کند. بانک‌های مرکزی مستقل، تصمیمات سیاست پولی را برای حفظ ثبات قیمت‌ها بدون مداخله سیاسی اجرا می‌کنند. در نتیجه، زمانی که بانک‌های مرکزی مستقل تصمیمات خود را با فاصله‌ای کوتاه از یکدیگر منتشر می‌کنند، سرمایه به طور پویا به سمت ارزهایی حرکت می‌کند که بازدهی تعدیل‌شده بر اساس ریسک برتری ارائه می‌دهند."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی: نحوه انتشار سوپرایزهای نرخ بهره در جفت‌ارزها",
+     "t": [
+      "شواهد تجربی نشان می‌دهد که چگونه اخبار سیاستی با فرکانس‌های بالا در بازارهای ارز منتشر می‌شوند. یک مطالعه با بررسی داده‌های درون‌روزی پنج دقیقه‌ای نشان داد که بیانیه‌های سیاست‌های کلان اقتصادی بیشترین تأثیر آماری خود را بر نرخ ارز ظرف 15 دقیقه پس از انتشار اعمال می‌کنند و پس از آن شدت شوک به سرعت فروکش می‌کند.",
+      "مکانیسم واکنش نرخ ارز اغلب از مدل‌های نظری استاندارد انحراف دارد. تحقیقات نشان داده است که انقباض غیرمنتظره سیاستی گاهی می‌تواند به دلیل کانال‌های اطلاعاتی با تضعیف ارز هم‌زمان شود، چرا که بازارها افزایش نرخ بهره را به عنوان سیگنالی از ضعف اقتصادی پنهان تفسیر می‌کنند. علاوه بر این، تحقیقات نشان داد که صورت‌حساب‌های تجاری بر پایه دلار و محدودیت‌های آربیتراژ، انحرافات تجربی مداومی از برابری نرخ بهره پوشش‌نیافته ایجاد می‌کنند.",
+      "سرریزی‌های مالی فرامرزهای در رژیم‌های مختلف سیاست‌گذاری بانک‌های مرکزی عمل می‌کنند. تحقیقاتی که اثرات بازار دارایی را در میان Federal Reserve، Bank of England، European Central Bank و Bank of Japan ارزیابی می‌کرد، تأیید کرد که سوپرایزهای سیاستی، قیمت‌های جهانی دارایی‌ها را عمدتاً با تغییر پرمیوم ترم (term premia) تغییر می‌دهند. علاوه بر این، یافته‌های تجربی ثابت کرد که انحراف دیسکاونت آتی (forward discount bias) به طور مداوم پیش‌بینی‌های برابری ساده را در معاملات زنده ارز باطل می‌کند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: محاسبه سوپرایزهای سیاستی ضمنی و انتقال نوسانات",
+     "t": [
+      "برای اندازه‌گیری سوپرایزهای سیاستی، معامله‌گران احتمالات نرخ ضمنی بازار را از معاملات آتی نرخ بهره کوتاه‌مدت یا بازارهای پیش‌بینی قبل از بیانیه رسمی استخراج می‌کنند. سوپرایز سیاستی ضمنی با کسر تغییر نرخ بهره مورد انتظار قبل از جلسه از تعدیل واقعی نرخ اعلام‌شده توسط کمیته بانک مرکزی کلمی‌سازی می‌شود.",
+      "مدیریت ریسک در پنجره‌های زمانی هم‌زمان بانک‌های مرکزی مستلزم تعدیل پویا پارامترهای معاملاتی است. معامله‌گران حجم پوزیشن‌ها را به نسبت معکوس با نوسانات ضمنی (implied volatility) تنظیم می‌کنند و فاصله حد ضرر (stop-loss) حمایتی را گشادتر می‌کنند تا پراکندگی قیمت ناشی از اخبار را پوشش دهند و در عین حال سقف‌های سخت‌گیرانه سرمایه حساب را حفظ کنند."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: قیمت‌گذاری سوپرایزهای ECB و BoE بر روی آمار امروز EUR/USD و GBP/USD",
+     "t": [
+      "برای ارزیابی فشار سیاستی بر Bank of England پیش از تصمیم‌گیری نرخ بهره، شکاف تورم فعلی بالای هدف را محاسبه کنید. تورم سالانه بریتانیا در سال منتهی به نوامبر 3.6% در برابر هدف رسمی تورم 2.0% گزارش شد. کسر کردن هدف از رقم واقعی، انحراف تورمی 1.6 واحد درصدی را نشان می‌دهد.",
+      "سپس، سهم تغییر نرخ بهره ضمنی بازار را برای جلسه آتی Federal Reserve محاسبه کنید. با توجه به شانس بازار Kalshi که احتمال 78.1% برای افزایش ۲۵ نقطه پایه‌ای را نشان می‌دهد، مقدار ۲۵ نقطه پایه را در این احتمال ضرب کنید. این محاسبه سهم افزایش نرخ مورد انتظار برابر با 19.525 نقطه پایه را به دست می‌دهد.",
+      "برای برنامه‌ریزی اجرای معامله، حداکثر بودجه ریسک دلاری را برای یک حساب معاملاتی محاسبه کنید. در یک حساب فرضی با موجودی 50,000 USD و حداکثر تخصیص ریسک 1.0% در هر معامله، ضرب کردن موجودی حساب در درصد ریسک منجر به بودجه ریسک 500 USD می‌شود.",
+      "مرزهای حمایتی stop-loss را بر اساس نرخ‌های مرجع فعلی تعیین کنید. با در نظر گرفتن نرخ مرجع EUR/USD برابر با 1.0733 ثبت‌شده در 15 دسامبر و تنظیم فاصله حد ضرر نوسانی 0.0050 USD پایین‌تر از نقطه ورود، سطح قیمت stop-loss در 1.0683 USD قرار می‌گیرد.",
+      "در نهایت، حجم پوزیشن مجاز را بر حسب واحدهای استاندارد تعیین کنید. تقسیم بودجه ریسک 500 USD بر فاصله حد ضرر 0.0050 USD، حداکثر تخصیص معامله را 100,000 واحد از EUR/USD تعیین می‌کند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید در پنجره‌های تصمیم‌گیری هم‌زمان از آن‌ها اجتناب کرد",
+     "t": [
+      "بیانیه‌های کلان اقتصادی ظرف 15 دقیقه پس از انتشار، تأثیرات قابل توجهی بر نرخ ارز می‌گذارند.",
+      "همبستگی بین‌ارزی در طول پنجره‌های زمانی متوالی بانک‌های مرکزی جهش می‌کند. از داشتن پوزیشن‌های هم‌زمان بدون پوشش ریسک (unhedged) در جفت‌ارزهای اصلی پایه دلار خودداری کنید، زیرا سوپرایزهای کلان در یک جلسه، نوسانات را در سراسر ارزهای متقابل مرتبط گسترش می‌دهند.",
+      "اجرای سفارشات در داخل جهش‌های شدید نوسانی به دلیل شکاف‌های نقدینگی می‌تواند منجر به قیمت‌های معامله‌ای شود که به طور قابل توجهی خارج از سطوح پیش‌فرض stop-loss هستند."
+     ]
+    }
+   ],
+   "checklist": [
+    "احتمالات نرخ ضمنی بازار را از مشتقات کوتاه‌مدت قبل از بیانیه‌های بانک مرکزی محاسبه کنید.",
+    "شکاف‌های تورم کلی را نسبت به اهداف سیاستی بانک مرکزی اندازه‌گیری کنید تا فشار انقباض سیاستی را ارزیابی نمایید.",
+    "حجم پوزیشن‌های معاملاتی را به نسبت معکوس با فاصله stop-loss مقیاس‌بندی کنید تا محدودیت‌های سخت‌گیرانه ریسک سرمایه اعمال شود."
+   ],
+   "mistakes": [
+    "اجرای سفارشات بازار (market orders) در پنجره انتشار اولیه زمانی که هزینه‌های اسپرد به سرعت گسترش می‌یابند.",
+    "فرض اینکه برابری نرخ بهره پوشش‌نیافته به طور مداوم در طول رویدادهای تصمیم‌گیری بانک مرکزی برقرار است.",
+    "انباشت پوزیشن‌های دارای همبستگی در چند جفت‌ارز اصلی در طول تصمیم‌گیری‌های هم‌زمان نرخ بهره."
+   ],
+   "terms": [
+    [
+     "Uncovered Interest Rate Parity",
+     "یک شرط نظری که بیان می‌کند تحرکات متوقع نرخ ارز، دیفرانسیل نرخ بهره بین کشورها را خنثی می‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مامەڵەکردن بە پەڕینەوەی جێگیریی گۆڕینەوەی دراوی بیانی لە نێوان پەنجەرەکانی بانکی ناوەندیدا",
+   "dek": "فێربە چۆن بڕیارە یەکبەدوایەکەکانی ڕێژەی سوود دەبنە هۆی پەڕینەوەی جێگیری لە نێوان دراوەکاندا و چۆن قەبارەی مەترسی دیاری دەکەیت بەکارهێنانی سەرسوڕمانە ڕادەربڕدراوەکانی بازار.",
+   "sections": [
+    {
+     "h": "سیاق: سێینەی 48 سەعاتیی بانکی ناوەندی و ڕژێمەکانی ئێستای FX",
+     "t": [
+      "دیمەنی ئابووریی گەورە (ماکرۆئیکۆنۆمی) لە 16ی دیسەمبەری 2026دا لەژێر کاریگەریی مەترسیی ڕووداوی دژواردا بوو لە سەرانسەری بازاڕەکانی دراوی بیانیی جیهانیدا. یەدەگی فیدراڵی ڕێژەی سوودی بنچینەیی خۆی بەرزکردەوە بۆ نێوان 4.0% و 4.25% لە 9ی دیسەمبەردا، کە ئاماژەیە بۆ ئەوەی توندکردنەوەی زیاتر لەسەر مێزەکە دەمێنێتەوە. نرخاندنی دەرھێنراوەکان (derivatives) لەسەر Kalshi ئەگەری 78.1% نیشان دەدات بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنچینەیی لە کۆبوونەوەی FOMC لە 27ی ژانویەی 2027، لەگەڵ ئەگەری 19.4% بۆ هێشتنەوەی ڕێژەی سوود وەک خۆی.",
+      "ئەم چاوەڕوانییە گۆڕاوانەی یەدەگی فیدراڵی گوشارێکی بەرچاو دەخەنە سەر جووتە دراوە سەرەکییەکان. پێنوێنی دۆلاری ئەمریکی لە 105.72 داخرابوو لە 15ی دیسەمبەردا، لە کاتێکدا EUR/USD دابەزی بۆ داخرانی 1.0733. لە هەمان کاتدا، یەنی ژاپۆنی دابەزی بۆ خوار 162 بەرامبەر هەر دۆلارێک، کە نزیک دەبێتەوە لە نزمترین ئاستە مێژووییەکان کە پێشتر هاندەر بوو بۆ دەستوەردانی هاوبەشی زیاتر لە 15 تریلیۆن ین (نزیکەی 96 ملیار دۆلار) کاتێک دراوەکە لە مانگی تەمووزدا بەرزبووەوە بۆ خوار 163.",
+      "پەنجەرەکانی سیاسەتی دراوی ئەوروپی و بەریتانی هاوکات دەکرێنەوە لە نێوەندی بەردەوامیی گوشارەکانی نرخدا. هەڵاوسانی بەریتانیا لە ساڵی تا نۆڤەمبەردا لە 3.6%دا بە جێگیری مۆتەوە، کە زۆر لە سەرووی ئامانجی 2%ی بانکی ئینگلتەرادایە."
+     ]
+    },
+    {
+     "h": "چەمکەکە: سەرسوڕمانەکانی سیاسەتی دراوی فرێکوێنسی بەرز و پەڕینەوەی جێگیری",
+     "t": [
+      "سەرسوڕمانی سیاسەتی دراوی ئەو کاتە ڕوودەدات کە بانکێکی ناوەندی دەستکارییەکی ڕێژەی سوود یان ڕێنمایی بەرەو پێشەوە پێشکەش دەکات کە جیاوازە لە کۆدەنگی بازاڕ. کاتێک چاوەڕوانییەکانی بازاڕ هاوتەریب بن لەگەڵ کردەوەکانی بانکی ناوەندیدا، نرخەکانی دارایی بە خێرایی دووبارە دەستکاری دەکرێنەوە بۆ ڕەنگدانەوەی ڕێڕەوی ئابووری نوێ. پەڕینەوەی جێگیری (Volatility spillovers) کاتێک ڕوودەدات کە ئەم دووبارە نرخاندنەوە لەپڕەی لە یەک جووتی سەرەکیدا دەبێتە هۆی گۆڕانکاری زنجیرەیی لە شەپۆلی داواکاری لە سەرانسەری جووتە دراوە تێکەڵەکاندا.",
+      "لەنگەری تیۆری بۆ نرخاندنی دراو لە دەوروبەری بڕیارەکانی ڕێژەی سووددا بریتینییە لە یەکسانیی ڕێژەی سوود. یەکسانیی ڕێژەی سوودی دانەپۆشراو (Uncovered interest rate parity) ئەوە دەخاتە ڕوو کە جووڵەی چاوەڕوانکراوی ڕێژەی گۆڕینەوە جیاوازییەکانی ڕێژەی سوود لە نێوان دوو وڵاتدا لەناو دەبات لەژێر جووڵەی تەواوی سەرمایەدا. یەکسانیی ڕێژەی سوودی داپۆشراو (Covered interest rate parity) نوێنەرایەتی هاوسەنگیی بێ-ئاربیپراژ دەکات کە تێیدا گرێبەستەکانی گۆڕینەوەی داهاتوو قەرەبووی جیاوازییەکانی ڕێژەی سوود دەکەنەوە لە سەرانسەری داراییەکانی ناوخۆیی و بیانی کەدا.",
+      "سەربەخۆیی بانکی ناوەندی گواستنەوەی ئاماژەکانی سیاسەت بۆ بەهای دراوەکان بەهێزتر دەکات. بانکە ناوەندییە سەربەخۆکان بڕیارەکانی سیاسەتی دراوی جێبەجێ دەکەن بۆ پاراستنی جێگیریی نرخەکان بێ دەستوەردانی سیاسی. بەم پێیە، کاتێک بانکە ناوەندییە سەربەخۆکان بڕیارەکان بە دوای یەکدا دەردەکەن، سەرمایە بە شێوەیەکی دینامیکی دەگوازرێتەوە بەرەو ئەو دراوانەی کە داهاتی ڕاستکراوەی مەترسیی باڵاتر پێشکەش دەکەن."
+     ]
+    },
+    {
+     "h": "توێژینەوەی ئەزموونی: چۆن سەرسوڕمانەکانی ڕێژەی سوود لە نێوان جووتە دراوەکاندا بڵاودەبنەوە",
+     "t": [
+      "بەڵگە ئەزموونییەکان ڕوونی دەکەنەوە چۆن هەواڵەکانی سیاسەت لە ڕێگەی بازاڕەکانی دراوی بیانی بە فرێکوێنسی بەرز بڵاودەبنەوە. توێژینەوەیەک لە داتاکانی لەناو ڕۆژدا (intraday)ی پێنج خولەکی کۆڵییەوە و دەریخست کە ڕاگەیەندراوەکانی سیاسەتی ئابووریی گەورە بەهێزترین کاریگەریی ئامارییان لەسەر ڕێژەی گۆڕینەوە لە ماوەی 15 خولەکی یەکەمی ڕاگەیاندندا هەیە، دوای ئەوە توندی شوێنەوارەکە بە خێرایی کەمدەبێتەوە.",
+      "میکانیزمی کاردانەوەکانی ڕێژەی گۆڕینەوە زۆرجار لە مۆدێلە تیۆرییە ستانداردەکان لادەدەن. توێژینەوەکان بەڵگەداریان کردووە کە توندکردنەوەی نەخەمڵێنراوی سیاسەت هەندێک جار دەکرێت هاوكات بێت لەگەڵ دابەزینی بەهای دراو بەهۆی کەناڵەکانی زانیارییەوە، کە تێیدا بازاڕەکان بەرزکردنەوەی ڕێژەی سوود وەک ئاماژەیەک بۆ لاوازیی ئابووریی نەبینراو لێکدەدەنەوە. سەرەڕای ئەوەش، توێژینەوەکان نیشانیاندا کە دەركردنی فاکتەرەی بازرگانی بە دۆلار و سنوورەکانی ئاربیپراژ لادانی ئەزموونی بەردەوام لە یەکسانیی ڕێژەی سوودی دانەپۆشراو دروست دەکەن.",
+      "پەڕینەوە داراییەکانی سەروو سنوور لە سەرانسەری چەندین ڕژێمی سیاسەتی بانکی ناوەندیدا کار دەکەن. توێژینەوەیەک کە کاریگەرییەکانی بازاڕی دارایی لە سەرانسەری یەدەگی فیدراڵی، بانکی ئینگلتەرا، بانکی ناوەندی ئەوروپا و بانکی ژاپۆندا هەڵدەسەنگێنێت، پشتڕاستی کردەوە کە سەرسوڕمانەکانی سیاسەت بە پلەی یەکەم نرخەکانی دارایی جیهانی دەگۆڕن بە گۆڕینی پاداشتی ماوە (term premia). جگە لەوەش، دۆزینەوە ئەزموونییەکان سەلماندیان کە لایەنگیریی داشکاندنی داهاتوو بە بەردەوامی پێشبینییە سادەکانی یەکسانی لە مامەڵەکردنی زیندووی دراودا بەتاڵ دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: هەژمارکردنی سەرسوڕمانە ڕادەربڕدراوەکانی سیاسەت و گواستنەوەی جێگیری",
+     "t": [
+      "بۆ پێوانی سەرسوڕمانەکانی سیاسەت، مامەڵەکاران ئەگەرەکانی ڕێژەی رادەربڕدراوی بازاڕ لە گرێبەستەکانی داهاتووی ڕێژەی سوودی کورتخایەن یان بازاڕەکانی پێشبینی هەڵدەهێنجێنن پێش ڕاگەیاندنی فەرمی. سەرسوڕمانی سیاسەتی ڕادەربڕدراو دیاری دەکرێت بە دەرکردنی گۆڕانکاریی چاوەڕوانکراوی ڕێژەی سوودی پێش کۆبوونەوە لە گۆڕانکاریی ڕاستەقینەی ڕێژەی سوود کە لەلایەن کۆمیتەی بانکی ناوەندییەوە ڕادەگەیەنرێت.",
+      "بەڕێوەبردنی مەترسی لە نێوان پەنجەرە هاوكاتەکانی بانکی ناوەندیدا پێویستی بە دەستکاری کردنی دینامیکیی پارامێتەرەکانی مامەڵە هەیە. مامەڵەکاران قەبارەی پۆزسیۆنەکان بە شێوەیەکی پێچەوانە بەرامبەر جێگیریی ڕادەربڕدراو (implied volatility) دەگۆڕن، دووراییەکانی ستۆپ-لۆس بەرفراوان دەکەن بۆ خۆگونجاندن لەگەڵ بڵاوبوونەوەی نرخی ناشتەقینەی بەهۆی هەواڵەکان لە کاتێکدا سنووری توندی سەرمایەی ئەژمارەکە دەپارێزن."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەکراو: نرخاندنی سەرسوڕمانەکانی ECB و BoE لەسەر ئامارەکانی ئەمرۆی EUR/USD و GBP/USD",
+     "t": [
+      "بۆ هەڵسەنگاندنی گوشاری سیاسەت لەسەر بانکی ئینگلتەرا پێش بڕیاری ڕێژەی سوودی، کولێنەی (gap) هەڵاوسانی ئێستا لە سەرووی ئامانجەوە هەژمار بکە. هەڵاوسانی ساڵانەی بەریتانیا بە 3.6% بۆ ساڵی تا نۆڤەمبەر بەرامبەر ئامانجی فەرمیی هەڵاوسانی 2.0% ڕاگەیەندرا. دەرکردنی ئامانجەکە لە ژمارە ڕاستەقینەکە لادانی هەڵاوسان بە بڕی 1.6 خاڵی سەدی نیشان دەدات.",
+      "دوپاتە، بەشداریی گۆڕانکاریی ڕێژەی سوودی ڕادەربڕدراوی بازاڕ بۆ کۆبوونەوەی داهاتووی یەدەگی فیدراڵی هەژمار بکە. لەگەڵ ئەوەی ئەگەری بازاڕ لە Kalshi ڕێژەی 78.1% بۆ بەرزکردنەوەی 25 خاڵی بنچینەیی نیشان دەدات، زیادبوونی 25 خاڵی بنچینەیی جاربکەرەوە لە ئەگەرەکە. ئەم هەژمارکردنە بەشداریی بەرزبوونەوەی ڕێژەی چاوەڕوانکراو بە بڕی 19.525 خاڵی بنچینەیی بەدەستەوە دەدات.",
+      "بۆ پلاندانانی جێبەجێکردنی مامەڵە، زۆرترین بودجەی مەترسیی دۆلار بۆ ئەژمارێکی مامەڵەکردن هەژمار بکە. لەسەر بەڵانسێکی ئەژماری فەرزکراوی 50,000 USD لەگەڵ دابەشکردنی زۆرترین مەترسیی 1.0% بۆ هەر مامەڵەیەک، جارکردنەوەی بەڵانسی ئەژمارەکە لەگەڵ ڕێژەی سەدیی مەترسی دەبێتە هۆی بودجەی مەترسیی 500 USD.",
+      "سنوورەکانی ستۆپ-لۆسی پارێزەر لەسەر بنەمای ڕێژەی ئاماژەپێکراوی ئێستا دابنێ. بە وەرگرتنی ڕێژەی ئاماژەی EUR/USD ی 1.0733 لە 15ی دیسەمبەردا و دانانی دووریی ستۆپی جێگیری بە بڕی 0.0050 USD لە خوار چوونه‌ژوورەوە، ئاستی نرخی ستۆپ-لۆس لە 1.0683 USD دادەنێت.",
+      "لە کۆتاییدا، قەبارەی ڕێگەپێدراوی پۆزسیۆن بە یەکەی ستاندارد دیاری بکە. دابەشکردنی بودجەی مەترسیی 500 USD بەسەر دووریی ستۆپ-لۆسی 0.0050 USD زۆرترین تەرخانکردنی مامەڵە بە بڕی 100,000 یەکەی EUR/USD دیاری دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لێیان دووربکەویتەوە لە پەنجەرە بڕیاردانە هاوکاتەکاندا",
+     "t": [
+      "ڕاگەیاندنەکانی ئابووریی گەورە کاریگەریی بەرچاو لەسەر ڕێژەی گۆڕینەوە لە ماوەی 15 خولەکی دوای ڕاگەیاندنەکەدا دروست دەکەن.",
+      "پەیوەندیی نێوان دراوەکان (Cross-currency correlation) لە ماوەی پەنجەرەکانی یەکبەدوایەکی بانکی ناوەندیدا بەرزدەبێتەوە. دووربکەوەرەوە لە هەڵگرتنی پۆزسیۆنی هاوکاتی بێ-هێجکراو (unhedged) لە سەرانسەری جووتە سەرەکییەکانی بە دۆلار دیاریکراو، چونکە سەرسوڕمانەکانی ماکرۆ لە یەک کۆبوونەوەدا جێگیری لە سەرانسەری دراوە پەیوەندیدارەکاندا بڵاودەکەنەوە.",
+      "جێبەجێکردنی فەرمانەکان لە ناو بەرزبوونەوەی توندی جێگیریدا دەکرێت ببێتە هۆی نرخەکانی پڕکردنەوە کە بە شێوەیەکی بەرچاو لە دەرەوەی ئاستەکانی ستۆپ-لۆسی پێشتر دیاریکراودان بەهۆی کوڵێنەکانی نەقدینەیی (liquidity gaps)."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەگەرەکانی ڕێژەی ڕادەربڕدراوی بازاڕ لە دەرھێنراوە کورتخایەنەکان هەژمار بکە پێش ڕاگەیاندنەکانی بانکی ناوەندی.",
+    "کولێنەکانی هەڵاوسانی سەرەکی بپێوە بەراورد بە ئامانجەکانی سیاسەتی بانکی ناوەندی بۆ هەڵسەنگاندنی گوشاری توندکردنەوەی سیاسەت.",
+    "قەبارەی پۆزسیۆنی مامەڵەکان بە شێوەیەکی پێچەوانە بەرامبەر دووریی ستۆپ-لۆس بگۆڕە بۆ سەپاندنی سنووری توندی مەترسیی سەرمایە."
+   ],
+   "mistakes": [
+    "جێبەجێکردنی فەرمانەکانی بازاڕ لە ماوەی پەنجەرەی ڕاگەیاندنی سەرەتاییدا کاتێک تێچووی سپڕێد (spread) بە خێرایی بەرفراوان دەبێت.",
+    "فەرزکردنی ئەوەی کە یەکسانیی ڕێژەی سوودی دانەپۆشراو بە بەردەوامی دەمێنێتەوە لە کاتی ڕووداوەکانی بڕیاردانی بانکی ناوەندیدا.",
+    "کەڵەکەکردنی پۆزسیۆنە پەیوەندیدارەکان لە سەرانسەری چەندین جووتە دراوی سەرەکیدا لە کاتی بڕیارە هاوکاتەکانی ڕێژەی سووددا."
+   ],
+   "terms": [
+    [
+     "Uncovered Interest Rate Parity",
+     "مەرجێکی تیۆرییە کە دەڵێت جووڵەی چاوەڕوانکراوی ڕێژەی گۆڕینەوە جیاوازییەکانی ڕێژەی سوود لە نێوان وڵاتاندا بێکاریگەر دەکات."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-16",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 78.1, \"hold\": 19.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 55.1, \"hold\": 36.6, \"cut 25bp\": 4.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-16T23:43:14+00:00",
+    "status": 429
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Japan’s yen continues slide, nearing low that triggered intervention",
+   "url": "https://www.aljazeera.com/economy/2026/12/16/japans-yen-continues-slide-nearing-low-that-triggered-intervention?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-16T09:44: Japan’s yen continues slide, nearing low that triggered intervention. The article's own text: Currency sinks below 162 per dollar, close to 40-year low that prompted joint US-Japanese response. x whatsapp-stroke copylink google Add Al Jazeera on Google info Japanese yen and US dollar banknotes [File: Florence Lo/Reuters] By John Power Published On 16 Dec 2026 16 Dec 2026 Japan’s yen has resumed its slump against the US dollar, closing in on the 40-year low that triggered a rare coordinated intervention in currency markets earlier this year. Extending its slide since the start of December, the yen fell to below 162 per dollar on Wednesday, as the gap between Japanese and US interest rates continued to exert downward pressure on the currency. After the yen sank below 163 per dollar in July, Japan and the US coordinated the purchase of more than 15 trillion yen (worth about $96bn) to prop up the currency. Japanese officials have said they are ready to support the currency again if necessary, though analysts say officials are much less well positioned to move the needle than before amid rising interest rates in the US. The US Federal Reserve hiked its benchmark rate to between 4 percent and 4.25 percent on December 9, and signalled that it expects at least two further increases in the coming year. The Bank of Japan (BOJ), which has been shifting away from a decades-long policy of ultralow interest rates since 2024, is set to announce its latest rate decision on Friday.…",
+   "checked": {
+    "at": "2026-12-16T23:43:15+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-15",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 105.72 on 2026-12-15; change over 1 day: -0.19%; change over 1 week: 0.94%; change over 1 month: 2.23%; change over 1 year: 7.44%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T23:43:13+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-15",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.0733 on 2026-12-15; change over 1 day: -0.2%; change over 1 week: -1.04%; change over 1 month: -2.55%; change over 1 year: -8.41%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T23:43:14+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "What is happening to UK prices?",
+   "url": "https://www.bbc.co.uk/news/articles/c17rgd8e9gjo?at_medium=RSS&at_campaign=rss",
+   "publisher": "BBC Business",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by BBC Business on 2026-12-16T12:28: What is happening to UK prices?. The article's own text: UK inflation rose in September, pushed up by higher petrol and diesel prices. BBC Homepage Skip to content Accessibility Help Your account Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds More menu More menu Search BBC Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds Close menu BBC News Menu Home Climate World US & Canada UK Business Tech Science Entertainment & Arts Health More In Pictures BBC Verify Newsbeat Business New Tech Economy Artificial Intelligence Technology of Business Africa Business Paths to Success What is happening to UK prices? Image source, Getty Images Published 14 January 2011 Updated 16 December 2026 12:28 GMT Prices in the UK rose by 3.6% in the year to November, the highest rate of inflation in nearly a year and above the Bank of England's 2% target. It was the same rate as the month before, but has been elevated in recent months by higher petrol and diesel prices. For example, if a bottle of milk costs Â£1 but is Â£1.05 a year later, then annual milk inflation is 5%. The prices of hundreds of everyday items, including food and fuel, are tracked by the Office for National Statistics (ONS). This virtual \"basket of goods\" is regularly updated to reflect shopping trends, with alcohol-free beer, dashboard cameras, and pet grooming equipment among items added in 2026 , while premium bottled…",
+   "checked": {
+    "at": "2026-12-16T23:43:14+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "UK inflation rate remains at 3.6%",
+   "url": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_medium=RSS&at_campaign=rss",
+   "publisher": "BBC Business",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by BBC Business on 2026-12-16T08:32: UK inflation rate remains at 3.6%. The article's own text: Lower prices for diesel and petrol have helped offset higher inflation in food and clothing, the Office for National Statistics said. BBC Homepage Skip to content Accessibility Help Your account Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds More menu More menu Search BBC Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds Close menu BBC News Menu Home Climate World US & Canada UK Business Tech Science Entertainment & Arts Health More In Pictures BBC Verify Newsbeat Business New Tech Economy Artificial Intelligence Technology of Business Africa Business Paths to Success UK inflation rate holds steady as cheaper fuel offsets higher food costs Image source, Getty Images By Lucy Hooker Business reporter Published 16 December 2026, 07:11 GMT Updated 09:11 GMT Inflation stayed at 3.6% in the year to November, bringing to an end four months of back to back rises. Prices continued to rise at the same pace overall, despite sharp falls in petrol and diesel prices in November, the latest figure from the Office for National Statistics (ONS) showed. Cheaper fuel helped temper overall price rises, making up for steeper increases in the cost of food and clothing, the ONS said. The Bank of England will be looking closely at where prices were rising at it meets to decide whether to raise UK interest rates on Thursday. Many…",
+   "checked": {
+    "at": "2026-12-16T23:43:15+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Interest rate parity",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Interest_rate_parity",
+   "date": "2026-09-13",
+   "excerpt": "Interest rate parity is a no-arbitrage condition representing an equilibrium state under which investors compare interest rates available on bank deposits in two countries. The fact that this condition does not always hold allows for potential opportunities to earn riskless profits from covered interest arbitrage. Two assumptions central to interest rate parity are capital mobility and perfect substitutability of domestic and foreign assets. Given foreign exchange market equilibrium, the interest rate parity condition implies that the expected return on domestic assets will equal the exchange rate-adjusted expected return on foreign currency assets. Investors then cannot earn arbitrage profits by borrowing in a country with a lower interest rate, exchanging for foreign currency, and investing in a foreign country with a higher interest rate, due to gains or losses from exchanging back to their domestic currency at maturity. Interest rate parity takes on two distinctive forms: uncovered interest rate parity refers to the parity condition in which exposure to foreign exchange risk is uninhibited, whereas covered interest rate parity refers to the condition in which a forward contract has been used to cover exchange rate risk. Each form of the parity condition demonstrates a unique relationship with implications for the forecasting of future exchange rates: the forward exchange…",
+   "checked": {
+    "at": "2026-12-16T23:43:16+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Central bank independence",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Central_bank_independence",
+   "date": "2026-11-26",
+   "excerpt": "Central bank independence refers to the degree of autonomy and freedom a central bank has in conducting its monetary policy and managing the financial system and inflation targeting. The purpose of central bank independence is to maintain price stability, enhance the effectiveness of monetary policy, and ensure the stability of the financial system. Independent central banks have more credible and effective commitments to price stability. It is a key aspect of modern central banking, and has its roots in the recognition that monetary policy decisions should be based on the best interests of the economy as a whole, rather than being influenced by short-term political considerations.",
+   "checked": {
+    "at": "2026-12-16T23:43:17+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Effects of Macroeconomic News on High Frequency Exchange Rate Behavior",
+   "url": "https://doi.org/10.2307/2331101",
+   "publisher": "Journal of Financial and Quantitative Analysis",
+   "authors": [
+    "Álvaro Santos Almeida",
+    "Charles Goodhart",
+    "Richard G. Payne"
+   ],
+   "date": "1998",
+   "cited_by": 349,
+   "excerpt": "This paper studies the high frequency reaction of the DEM/USD exchange rate to publicly announced macroeconomic information emanating from Germany and the U.S. By using data sampled at a five-minute frequency, we are able to identify significant impacts of most announcements on the exchange rate change in the 15 minutes post-announcement, although the significance of these effects decreases rapidly as the interval over which the post-announcement change in exchange rates is increased. The direction of the exchange rate response conforms, in general, with a reaction function interpretation whereby reactions to macroeconomic news are driven by the likely operations of monetary authorities in domestic money markets. Further, we detect influences of German monetary policy decisions on the reaction of the exchange rate, and also differences between U.S. and German announcements in the exchange rate reaction time pattern.",
+   "checked": {
+    "at": "2026-12-16T23:43:17+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Exchange Rate Dynamics and Monetary Spillovers with Imperfect Financial Markets",
+   "url": "https://doi.org/10.1093/rfs/hhad078",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Özge Akıncı",
+    "Albert Queraltó"
+   ],
+   "date": "2019",
+   "cited_by": 145,
+   "excerpt": "We use a two-country New Keynesian model with financial frictions and dollar debt in balance sheets to investigate the foreign effects of U.S. monetary policy. Financial amplification works through an endogenous deviation from uncovered interest parity (UIP) arising from limits to arbitrage in private intermediation. Combined with dollar trade invoicing, this mechanism leads to large spillovers from U.S. policy, consistent with the evidence. Foreign monetary policies that attempt to stabilize the exchange rate reduce welfare, and may exacerbate exchange rate volatility. We document empirically a link between UIP deviations and measures of credit market frictions, as predicted by the model.",
+   "checked": {
+    "at": "2026-12-16T23:43:17+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Monetary policy surprises and exchange rate behavior",
+   "url": "https://doi.org/10.1016/j.jinteco.2021.103443",
+   "publisher": "Journal of International Economics",
+   "authors": [
+    "Refet S. Gürkaynak",
+    "A. Hakan Kara",
+    "Burçin Kısacıkoğlu"
+   ],
+   "date": "2021",
+   "cited_by": 115,
+   "excerpt": "Central banks unexpectedly tightening policy rates often observe the exchange value of their currency depreciate, rather than appreciate as predicted by standard models. We document this for Fed and ECB policy days using event studies and ask whether an information effect, where the public attributes the policy surprise to an unobserved state of the economy, may explain the abnormality. It turns out that many informational assumptions make a standard two-country New Keynesian model match this behavior. To identify the particular mechanism, we condition on multiple asset prices in the event study and model implications for these. We find that there is heterogeneity in this dimension in the event study and no model with a single regime can match the evidence. Further, even after conditioning on possible information effects driving longer term interest rates, there appear to be other drivers of exchange rates. Our results show that existing models have a long way to go in reconciling event study analysis with model-based mechanisms of asset pricing.",
+   "checked": {
+    "at": "2026-12-16T23:43:17+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Evaluating Asset-Market Effects of Unconventional Monetary Policy: A Cross-Country Comparison",
+   "url": "https://doi.org/10.17016/ifdp.2014.1101",
+   "publisher": "International Finance Discussion Paper",
+   "authors": [
+    "Chiara Scotti",
+    "John Harold Rogers",
+    "Jonathan H. Wright"
+   ],
+   "date": "2014",
+   "cited_by": 86,
+   "excerpt": "This paper examines the effects of unconventional monetary policy by the Federal Reserve, Bank of England, European Central Bank and Bank of Japan on bond yields, stock prices and exchange rates. We use common methodologies for the four central banks, with daily and intradaily asset price data. We emphasize the use of intradaily data to identify the causal effect of monetary policy surprises. We find that these policies are effective in easing financial conditions when policy rates are stuck at the zero lower bound, apparently largely by reducing term premia.",
+   "checked": {
+    "at": "2026-12-16T23:43:17+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Anomalies: Foreign Exchange",
+   "url": "https://doi.org/10.1257/jep.4.3.179",
+   "publisher": "The Journal of Economic Perspectives",
+   "authors": [
+    "Kenneth A. Froot",
+    "Richard H. Thaler"
+   ],
+   "date": "1990",
+   "cited_by": 1119,
+   "excerpt": "In what follows, we discuss the efficiency of foreign exchange markets. To manage what would otherwise be an enormous task, the question of efficiency is viewed below from the perspective of a single type of test: the test for what is called the forward discount bias. This test is easy to understand, and since it strongly rejects the null hypothesis, statistical power is not an issue. Naturally, in discussing this particular test we mention a variety of other empirical work designed to shed light on alternative explanations of the results.",
+   "checked": {
+    "at": "2026-12-16T23:43:17+00:00",
+    "status": 302
+   },
+   "n": 13
+  }
+ ],
+ "words": 958,
+ "read_min": 5,
+ "check": {
+  "supported": 23,
+  "partial": 4,
+  "unsupported": 2,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
