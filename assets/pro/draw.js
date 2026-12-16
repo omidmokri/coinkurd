@@ -242,9 +242,42 @@
     if (l1 && l2) g.ops.unshift({ t: 'pl', p: [[l1.p[0], l1.p[1]], [l1.p[2], l1.p[3]], [l2.p[2], l2.p[3]], [l2.p[0], l2.p[1]]], fill: 0.07, nostroke: 1 });
     return l0;
   }
-  GEO.schiff = function (D, d, g, P, W, H) { if (d.pts.length < 3) return base2(g, P); fork(D, d, g, W, H, { t: d.pts[0].t, p: (d.pts[0].p + d.pts[1].p) / 2 }); };
-  GEO.mschiff = function (D, d, g, P, W, H) { if (d.pts.length < 3) return base2(g, P); fork(D, d, g, W, H, { t: (d.pts[0].t + d.pts[1].t) / 2, p: (d.pts[0].p + d.pts[1].p) / 2 }); };
-  GEO.inside = function (D, d, g, P, W, H) {
+  /* TradingView's pitchfork (owner 2026-12-16): the median, then its levels (0.25 … 2) on both sides, each with its own
+     colour, thickness and style, the background between neighbouring levels in the outer level's colour, Extend lines,
+     and Style — Original, Schiff, Modified Schiff or Inside — on any of the four tools */
+  var PFTV = [[0.25, '#ffb74d', 0], [0.382, '#81c784', 0], [0.5, '#089981', 1], [0.618, '#089981', 0], [0.75, '#00acc1', 0], [1, '#2962ff', 1], [1.5, '#9c27b0', 0], [1.75, '#e91e63', 0], [2, '#f77c80', 0]];
+  var PFK = ['pitch', 'schiff', 'mschiff', 'inside'];
+  function pfLv(s) {
+    if (Array.isArray(s.pfl) && s.pfl.length) return s.pfl.map(function (L) { return { v: +L.v, on: !!L.on, c: L.c || '#2962ff', w: L.w || 1, d: L.d || 0 }; });
+    return PFTV.map(function (z) { return { v: z[0], c: z[1], on: !!z[2], w: 1, d: 0 }; });
+  }
+  function pfGeo(D, d, g, P, W, H, s, k) {
+    if (d.pts.length < 3) return base2(g, P);
+    var A = d.pts[0], B = d.pts[1], C = d.pts[2], st = s.ps != null && PFK[s.ps] ? PFK[s.ps] : k, M = { t: (B.t + C.t) / 2, p: (B.p + C.p) / 2 };
+    var O = st === 'schiff' ? { t: A.t, p: (A.p + B.p) / 2 } : st === 'mschiff' ? { t: (A.t + B.t) / 2, p: (A.p + B.p) / 2 } : A;
+    var Q1 = st === 'inside' ? { t: (A.t + B.t) / 2, p: (A.p + B.p) / 2 } : B, Q2 = st === 'inside' ? { t: (A.t + C.t) / 2, p: (A.p + C.p) / 2 } : C;
+    var dT = M.t - O.t, dP = M.p - O.p, mode = s.pex ? 2 : 1, fa = s.fo != null ? +s.fo : 0.2;
+    function ln(S, o) { var a = D.toPx(S), b = D.toPx({ t: S.t + dT, p: S.p + dP }); if (!ok(a) || !ok(b)) return null; return RAY(g, a, b, mode, W, H, o); }
+    var med = ln(M, null), o = D.toPx(O), m = D.toPx(M);
+    if (ok(o) && ok(m)) { var Sx = s.pex ? toEdge(m.x, m.y, o.x, o.y, W, H) : [o.x, o.y]; if (med) { med.p[0] = Sx[0]; med.p[1] = Sx[1]; } }
+    var pb = D.toPx(B), pc = D.toPx(C); if (ok(pb) && ok(pc)) L(g, pb.x, pb.y, pc.x, pc.y);
+    if (st !== 'pitch' && st !== 'inside') { var p0 = D.toPx(A); if (ok(p0) && ok(o)) L(g, p0.x, p0.y, o.x, o.y, { d: 1, ga: 0.6 }); }
+    if (st === 'inside') { var pa = D.toPx(A); if (ok(pa) && ok(pb) && ok(pc)) { L(g, pa.x, pa.y, pb.x, pb.y, { d: 1, ga: 0.6 }); L(g, pa.x, pa.y, pc.x, pc.y, { d: 1, ga: 0.6 }); } }
+    var lv = pfLv(s).filter(function (L) { return L.on && isFinite(L.v) && L.v > 0; }).sort(function (x, y) { return x.v - y.v; });
+    [Q1, Q2].forEach(function (Q) {
+      var prev = med && !s.pex && ok(m) ? { p: [m.x, m.y, med.p[2], med.p[3]] } : med;
+      lv.forEach(function (L) {
+        var op = ln({ t: M.t + (Q.t - M.t) * L.v, p: M.p + (Q.p - M.p) * L.v }, { c: L.c, w: L.w, d: L.d }); if (!op) return;
+        if (prev && s.f !== false) g.ops.unshift({ t: 'pl', p: [[prev.p[0], prev.p[1]], [prev.p[2], prev.p[3]], [op.p[2], op.p[3]], [op.p[0], op.p[1]]], fill: fa, c: L.c, nostroke: 1 });
+        prev = op;
+      });
+    });
+  }
+  PFK.forEach(function (k) { GEO[k] = function (D, d, g, P, W, H, s) { pfGeo(D, d, g, P, W, H, s || {}, k); }; });
+  P.PFTV = PFTV; P.pfLv = pfLv;
+  GEO.schiff0 = function (D, d, g, P, W, H) { if (d.pts.length < 3) return base2(g, P); fork(D, d, g, W, H, { t: d.pts[0].t, p: (d.pts[0].p + d.pts[1].p) / 2 }); };
+  GEO.mschiff0 = function (D, d, g, P, W, H) { if (d.pts.length < 3) return base2(g, P); fork(D, d, g, W, H, { t: (d.pts[0].t + d.pts[1].t) / 2, p: (d.pts[0].p + d.pts[1].p) / 2 }); };
+  GEO.inside0 = function (D, d, g, P, W, H) {
     if (d.pts.length < 3) return base2(g, P); var A = d.pts[0], B = d.pts[1], C = d.pts[2], M = { t: (B.t + C.t) / 2, p: (B.p + C.p) / 2 };
     var o = D.toPx(A), m = D.toPx(M); if (!ok(o) || !ok(m)) return; RAY(g, o, m, 1, W, H);
     var dT = M.t - A.t, dP = M.p - A.p, b1 = { t: (A.t + B.t) / 2, p: (A.p + B.p) / 2 }, c1 = { t: (A.t + C.t) / 2, p: (A.p + C.p) / 2 };
@@ -1390,7 +1423,7 @@
     var st = (this.o.styleFor && this.o.styleFor(k)) || {};
     var s = { c: st.c || (k === 'measure' ? '#38bdf8' : k === 'fib' || k === 'fibext' ? '#787b86' : DEF.c), w: st.w || DEF.w, d: st.d != null ? st.d : (k === 'fib' || k === 'fibext' ? 1 : 0) };
     /* the rest of a tool's saved default — fill, extensions, levels, text size, TradingView's options — comes along with it */
-    ['f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'ml', 'mc', 'mw', 'md', 'fl', 'tl', 'lw', 'ld', 'rv', 'pr', 'lvs', 'lm', 'lh', 'lvv', 'bo', 'ti', 'tv', 'th'].forEach(function (x) { if (st[x] !== undefined) s[x] = st[x]; });
+    ['f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'ml', 'mc', 'mw', 'md', 'fl', 'tl', 'lw', 'ld', 'rv', 'pr', 'lvs', 'lm', 'lh', 'lvv', 'bo', 'ti', 'tv', 'th', 'pfl', 'pex', 'ps'].forEach(function (x) { if (st[x] !== undefined) s[x] = st[x]; });
     if (k === 'text') s.x = '';
     if (k === 'emoji') { s.x = (this.o.emoji && this.o.emoji()) || '\u2B50'; s.fs = 26; }
     if (k === 'barpat') s.c = st.c || '#2962ff'; if (k === 'table') s.tb = [['', '', ''], ['', '', ''], ['', '', '']];
