@@ -111,7 +111,7 @@
     if (end) return Promise.reject(new Error('srv'));
     return P.getJSON(SRV + 'candles?s=' + base + '_PERP&tf=' + iv, 15000).then(function (j) {
       if (!j || !Array.isArray(j.k)) throw new Error('srv');
-      var r = j.k.map(function (k) { return { t: Math.floor(+k[0]), o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] }; }).filter(ok);
+      var r = j.k.map(function (k) { return { t: Math.floor(+k[0] > 1e11 ? k[0] / 1000 : +k[0]), o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] }; }).filter(ok);
       if (start) {
         var from = Math.floor(start / 1000);
         if (r.length && r[0].t > from + IV[iv]) throw new Error('gap');
