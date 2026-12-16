@@ -25,7 +25,7 @@
     zoom: { n: 2, tmp: 1 }
   };
   /* tools whose words the visitor types (double click edits them) */
-  var TEXTY = { text: 1, atext: 1, pin: 1, rect: 1, hline: 1, hray: 1, note: 1, signpost: 1, callout: 1, comment: 1, plabel: 1, pnote: 1, flag: 1, arrowup: 1, arrowdn: 1, arrowlt: 1, arrowrt: 1 };
+  var TEXTY = { text: 1, atext: 1, pin: 1, rect: 1, circle: 1, circ: 1, hline: 1, hray: 1, note: 1, signpost: 1, callout: 1, comment: 1, plabel: 1, pnote: 1, flag: 1, arrowup: 1, arrowdn: 1, arrowlt: 1, arrowrt: 1 };
   var ASKTEXT = { text: 1, atext: 1, pin: 1, table: 1, note: 1, callout: 1, comment: 1, signpost: 1 };
   var FIB = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1, 1.272, 1.618, 2.618];
   var FIBX = [0, 0.382, 0.618, 1, 1.272, 1.618, 2, 2.618];
@@ -850,19 +850,21 @@
   GEO.rrect = function (D, d, g, P) {
     var a = P[0], b = P[1], c = P[2]; if (!ok(a) || !ok(b)) return; if (!ok(c)) { L(g, a.x, a.y, b.x, b.y); return; }
     var dx = b.x - a.x, dy = b.y - a.y, Ln = Math.hypot(dx, dy) || 1, nx = -dy / Ln, ny = dx / Ln, h = (c.x - a.x) * nx + (c.y - a.y) * ny;
-    PL(g, [[a.x, a.y], [b.x, b.y], [b.x + nx * h, b.y + ny * h], [a.x + nx * h, a.y + ny * h]], { close: 1, fill: 0.12 });
+    PL(g, [[a.x, a.y], [b.x, b.y], [b.x + nx * h, b.y + ny * h], [a.x + nx * h, a.y + ny * h]], { close: 1, fill: 0.2 });
   };
-  GEO.circ = function (D, d, g, P) { var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var R = Math.hypot(b.x - a.x, b.y - a.y); PL(g, ell(a.x, a.y, R, R, 0, Math.PI * 2), { fill: 0.1 }); };
+  GEO.circ = function (D, d, g, P) { var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var R = Math.hypot(b.x - a.x, b.y - a.y), s = d.s || {}; PL(g, ell(a.x, a.y, R, R, 0, Math.PI * 2), { fill: 0.2 });
+    /* TradingView's circle: its text sits in the middle */
+    if (s.x) g.ops.push({ t: 'txt', s: s.x, x: a.x, y: a.y, c: s.tc || s.c || DEF.c, fs: s.fs || 14, tv: 1, b: s.bo, it: s.ti, align: 'center' }); };
   GEO.path = function (D, d, g, P) {
     var pts = P.filter(ok).map(function (p) { return [p.x, p.y]; }); if (pts.length < 2) return; PL(g, pts);
     var A = pts[pts.length - 2], B = pts[pts.length - 1], ang = Math.atan2(B[1] - A[1], B[0] - A[0]), z = 12;
     PL(g, [[B[0], B[1]], [B[0] - z * Math.cos(ang - 0.4), B[1] - z * Math.sin(ang - 0.4)], [B[0] - z * Math.cos(ang + 0.4), B[1] - z * Math.sin(ang + 0.4)]], { close: 1, fill: 1, w: 1 });
   };
-  GEO.poly = function (D, d, g, P) { var pts = P.filter(ok).map(function (p) { return [p.x, p.y]; }); if (pts.length < 2) return; PL(g, pts, { close: pts.length > 2 ? 1 : 0, fill: pts.length > 2 ? 0.12 : 0 }); };
+  GEO.poly = function (D, d, g, P) { var pts = P.filter(ok).map(function (p) { return [p.x, p.y]; }); if (pts.length < 2) return; PL(g, pts, { close: pts.length > 2 ? 1 : 0, fill: pts.length > 2 ? 0.2 : 0 }); };
   GEO.tri3 = GEO.poly;
   function quad(A, C, B) { return sample(function (u) { var v = 1 - u; return [v * v * A.x + 2 * v * u * C.x + u * u * B.x, v * v * A.y + 2 * v * u * C.y + u * u * B.y]; }, 60); }
   GEO.curve = function (D, d, g, P) { var a = P[0], b = P[1], c = P[2]; if (!ok(a) || !ok(b)) return; if (!ok(c)) { L(g, a.x, a.y, b.x, b.y); return; } PL(g, quad(a, c, b)); L(g, a.x, a.y, c.x, c.y, { d: 2, ga: 0.35, w: 1 }); L(g, b.x, b.y, c.x, c.y, { d: 2, ga: 0.35, w: 1 }); };
-  GEO.arc = function (D, d, g, P) { var a = P[0], b = P[1], c = P[2]; if (!ok(a) || !ok(b)) return; if (!ok(c)) { L(g, a.x, a.y, b.x, b.y); return; } PL(g, quad(a, { x: 2 * c.x - (a.x + b.x) / 2, y: 2 * c.y - (a.y + b.y) / 2 }, b), { fill: 0.1 }); };
+  GEO.arc = function (D, d, g, P) { var a = P[0], b = P[1], c = P[2]; if (!ok(a) || !ok(b)) return; if (!ok(c)) { L(g, a.x, a.y, b.x, b.y); return; } PL(g, quad(a, { x: 2 * c.x - (a.x + b.x) / 2, y: 2 * c.y - (a.y + b.y) / 2 }, b), { fill: 0.2 }); };
   GEO.dcurve = function (D, d, g, P) {
     var a = P[0], b = P[1], c = P[2]; if (!ok(a) || !ok(b)) return; if (!ok(c)) { L(g, a.x, a.y, b.x, b.y); return; }
     var c2 = { x: a.x + b.x - c.x, y: a.y + b.y - c.y };
@@ -1337,7 +1339,9 @@
       var bx = g.box;
       if (k === 'circle') {
         ctx.beginPath(); ctx.ellipse(bx[0] + bx[2] / 2, bx[1] + bx[3] / 2, bx[2] / 2, bx[3] / 2, 0, 0, Math.PI * 2);
-        if (s.f !== false) { ctx.fillStyle = rgba(col, 0.1); ctx.fill(); } ctx.stroke();
+        if (s.f !== false) { ctx.fillStyle = rgba(s.fc || col, s.fo != null ? s.fo : 0.2); ctx.fill(); } ctx.stroke();
+        /* TradingView's ellipse: its text in the middle */
+        if (s.x) { ctx.save(); ctx.setLineDash([]); ctx.font = (s.ti ? 'italic ' : '') + (s.bo ? '700 ' : '400 ') + (s.fs || 14) + 'px -apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, Ubuntu, Vazirmatn, sans-serif'; ctx.fillStyle = s.tc || col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s.x, bx[0] + bx[2] / 2, bx[1] + bx[3] / 2); ctx.restore(); }
       } else if (k === 'rect') {
         /* TradingView's rectangle: Extend left/right to the pane's edge, Border, Middle line, Background,
            and its text Top / Inside / Bottom with Left / Center / Right */
