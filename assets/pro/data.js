@@ -619,6 +619,8 @@
     }
   };
 
+  /* coins Omid asked to keep off /market: they are in no list, search or watchlist (Dec 16: XAI, mistaken for gold XAU) */
+  var HIDE_COINS = { XAI: 1 };
   /* ---------------------------------------------------------------- the symbol universe: every coin with its own logo that Binance lists against USDT */
   P.universe = function () {
     if (P._uni) return P._uni;
@@ -648,7 +650,7 @@
 
   /* the coins the site has its own logo for: a coin is never shown without it (site rule). null when unknown */
   P.logos = function () {
-    if (!P._logos) P._logos = getJSON('/data/logos/index.json', 15000).then(function (a) { var L = Array.isArray(a) && a.length ? new Set(a) : null; P._logoSet = L; return L; }, function () { return null; });
+    if (!P._logos) P._logos = getJSON('/data/logos/index.json', 15000).then(function (a) { var L = Array.isArray(a) && a.length ? new Set(a.filter(function (c) { return !HIDE_COINS[String(c).toUpperCase()]; })) : null; P._logoSet = L; return L; }, function () { return null; });
     return P._logos;
   };
 
