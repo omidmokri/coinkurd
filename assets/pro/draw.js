@@ -1685,12 +1685,17 @@
     var self = this, out = [], L = this.list(), s = this.o.series;
     L.forEach(function (d) {
       if (d.hd) return;
-      var want = (d.k === 'hline' || d.k === 'hray') ? [d.pts[0].p] : self.sel !== d.id && !(d.s && d.s.pl) ? [] : (d.k === 'long' || d.k === 'short') && !posOpt(d.s).prl ? [] : d.k === 'channel' && d.pts.length === 3 ? (function (o) { return [d.pts[0].p, d.pts[1].p, d.pts[0].p + o, d.pts[1].p + o]; })(chanOff(d.pts)) : d.pts.map(function (p) { return p.p; });
-      want.forEach(function (p) {
+      /* every point of every drawing gets a label view, and only the ones meant to show are visible. The price scale sizes
+         itself to the widest label text, visible or not, so selecting or deselecting a drawing no longer changes its width
+         and the whole chart no longer shifts sideways when you click the candles. */
+      var line = d.k === 'hline' || d.k === 'hray', pos = d.k === 'long' || d.k === 'short';
+      var all = line ? [d.pts[0].p] : d.k === 'channel' && d.pts.length === 3 ? (function (o) { return [d.pts[0].p, d.pts[1].p, d.pts[0].p + o, d.pts[1].p + o]; })(chanOff(d.pts)) : d.pts.map(function (p) { return p.p; });
+      var on = line || ((self.sel === d.id || (d.s && d.s.pl)) && !(pos && !posOpt(d.s).prl));
+      all.forEach(function (p) {
         if (p == null) return; var col = (d.s && d.s.c) || DEF.c;
         if (d.k === 'long' || d.k === 'short') { var po2 = posOpt(d.s), ix = d.pts.map(function (z) { return z.p; }).indexOf(p); col = ix === 1 ? po2.tc : ix === 2 ? po2.sc : po2.lc; }
         out.push({ coordinate: function () { var y = s.priceToCoordinate(p); return y == null ? -100 : y; }, text: function () { return self.o.fmt(p); },
-          textColor: function () { var m = /^#?([0-9a-f]{6})$/i.exec(col), v = m ? parseInt(m[1], 16) : 0xf7931a; return ((v >> 16) * 0.299 + ((v >> 8) & 255) * 0.587 + (v & 255) * 0.114) > 150 ? '#0b0b0c' : '#ffffff'; }, backColor: function () { return col; }, visible: function () { return true; }, tickVisible: function () { return true; } });
+          textColor: function () { var m = /^#?([0-9a-f]{6})$/i.exec(col), v = m ? parseInt(m[1], 16) : 0xf7931a; return ((v >> 16) * 0.299 + ((v >> 8) & 255) * 0.587 + (v & 255) * 0.114) > 150 ? '#0b0b0c' : '#ffffff'; }, backColor: function () { return col; }, visible: function () { return on; }, tickVisible: function () { return on; } });
       });
     });
     return out;
