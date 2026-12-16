@@ -1,0 +1,789 @@
+{
+ "slug": "2026-12-16-behavioral-risk-management-navigating-severe-market-drawdowns-wi",
+ "date": "2026-12-16",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-16T07:05:17+00:00",
+ "cat": "psychology",
+ "level": "intermediate",
+ "markets": [
+  "NVDA",
+  "BTC",
+  "MSFT",
+  "SPX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 6984.58,
+   "chg_1d": -1.15,
+   "chg_1w": -3.29,
+   "chg_1m": -8.01,
+   "chg_1y": 1.21,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "MSFT",
+   "name": "Microsoft",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-14",
+   "close": 428.19,
+   "chg_1d": -2.66,
+   "chg_1w": -6.62,
+   "chg_1m": -18.13,
+   "chg_1y": -11.43,
+   "source": "Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-14",
+   "close": 123.62,
+   "chg_1d": -3.07,
+   "chg_1w": -5.54,
+   "chg_1m": -25.62,
+   "chg_1y": -31.68,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-15",
+   "close": 44306.35,
+   "chg_1d": -3.13,
+   "chg_1w": -6.38,
+   "chg_1m": -32.2,
+   "chg_1y": -48.74,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     6,
+     7,
+     8
+    ]
+   ],
+   [
+    [
+     9,
+     10
+    ],
+    [
+     11,
+     10
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   [
+    [
+     14
+    ],
+    [
+     15
+    ],
+    [
+     16,
+     17
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    9,
+    10
+   ],
+   [
+    12,
+    14
+   ],
+   [
+    13
+   ],
+   [
+    11,
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "2.65 - 1.72",
+      "result": "0.93",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "123.62 ÷ (1 - 25.62 ÷ 100)",
+      "result": "166.20",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "44306.35 ÷ (1 - 32.2 ÷ 100)",
+      "result": "65348.60",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × (1 ÷ 100) ÷ (8 ÷ 100)",
+      "result": "12500",
+      "given": {
+       "hypothetical account capital (USD)": 100000.0,
+       "maximum risk per trade (%)": 1.0,
+       "stop loss distance (%)": 8.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "100000 × (1.5 ÷ 100) ÷ (10 ÷ 100)",
+      "result": "15000",
+      "given": {
+       "hypothetical account capital (USD)": 100000.0,
+       "maximum risk per trade (%)": 1.5,
+       "stop loss distance (%)": 10.0
+      }
+     }
+    ]
+   ],
+   [
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Behavioral Risk Management: Navigating Severe Market Drawdowns with Prospect Theory",
+   "dek": "A detailed guide on how psychological biases affect trading behavior during market selloffs and how to establish objective risk rules.",
+   "sections": [
+    {
+     "h": "Context: Severe Drawdowns and Sentiment Polarization",
+     "t": [
+      "The S&P 500 closed at 6984.58 on December 14, 2026, recording a 1-month decline of 8.01%, while Microsoft dropped 18.13% over the same 1-month period to close at 428.19 USD.",
+      "Technology equities and digital assets have experienced even deeper contractions. Nvidia shed 50% of its market value in under 50 trading days, closing at 123.62 USD on December 14, 2026, representing a 1-month drop of 25.62%. Meanwhile, Bitcoin fell to a daily close of 44306.35 USDT on December 15, 2026, marking a 1-month decline of 32.2%.",
+      "Despite these steep declines, market participants exhibit contradictory behaviors driven by sentiment polarization. Bank of America notes that institutional fund managers remain bullish despite the broader stock market selloff, keeping Bank of America itself bearish. In crypto markets, Bitcoin slipped below 45,000 USD, triggering approximately 14,600 BTC in loss-linked inflows to Binance over a 24-hour period on December 16, 2026, as short-term holders faced severe pressure and some long-term believers abandoned their positions."
+     ]
+    },
+    {
+     "h": "The Core Psychology: Prospect Theory and the Disposition Effect",
+     "t": [
+      "Understanding why traders hold losing positions during market crashes requires examining behavioral economics frameworks developed by Daniel Kahneman and Amos Tversky in 1979. Their prospect theory describes how individuals make choices under risk, demonstrating that human decisions systematically deviate from expected utility theory.",
+      "Prospect theory establishes that economic value is assigned to gains and losses relative to a baseline reference point rather than total wealth. The value function is typically concave for gains, inducing risk-averse choices when securing profits, but convex for losses, inducing risk-seeking behavior when trying to avoid realizing a loss. Furthermore, the value function is steeper for losses than for gains, producing loss aversion.",
+      "The disposition effect describes the tendency of investors to sell winning positions too early while holding losing positions for too long. Under the anchoring effect, decisions are influenced by a reference point or anchor."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: How Loss Aversion Erodes Portfolio Returns",
+     "t": [
+      "The Taiwan study showed that individuals, corporations, and dealers are reluctant to realize losses, while mutual funds and foreigners, who together account for less than 5% of all trades by value, are not.",
+      "Overconfidence and high trading turnover further compound behavioral drag during market drawdowns. In a study analyzing over 35,000 household accounts from February 1991 through January 1997, researchers found that male investors traded 45% more frequently than female investors due to overconfidence. This excessive trading reduced annual net returns for men by 2.65 percentage points, compared to a reduction of 1.72 percentage points for women, creating a 0.93 percentage point return deficit.",
+      "Additional research confirms the systemic influence of psychological framing on market pricing. Empirical studies show that prospect theory elements—including return volatility, skewness, and past capital gains—explain a majority of 23 prominent stock market anomalies. Furthermore, evidence from equity markets in Saudi Arabia demonstrates that the disposition effect, herding, and blue-chip bias significantly shape risk perception and investment decisions."
+     ]
+    },
+    {
+     "h": "Practical Framework: Rules-Based Risk Discipline to Counter Biases",
+     "t": [
+      "To overcome psychological traps like anchoring and loss aversion, traders must implement strict, pre-calculated risk parameters prior to opening any position. Operating without predetermined stop-loss boundaries leaves decision-making vulnerable to emotional distortion when drawdowns occur.",
+      "A robust behavioral risk framework relies on three core operational pillars: volatility-scaled position sizing, objective stop-loss placement, and mandatory drawdown loss caps. Volatility-scaled sizing ensures that position allocation contracts automatically when market volatility expands, preventing outsized dollar drawdowns in volatile assets.",
+      "Always establish exit price levels based on market technical structure or historical volatility prior to submitting an order. Never adjust a stop-loss order downward once a position is active, as moving stop levels is the primary mechanism through which loss aversion turns controlled risk into catastrophic drawdowns."
+     ]
+    },
+    {
+     "h": "Worked Example: Evaluating NVDA and BTC Risk Budgeting on Today's Figures",
+     "t": [
+      "To translate risk discipline into practical practice, consider how a trader can objectively evaluate past price anchors and compute position risk for Nvidia and Bitcoin using recent exchange data. On December 14, 2026, Nvidia closed at 123.62 USD, reflecting a 1-month decline of 25.62%. Dividing the current price by its net monthly factor reveals that Nvidia traded at 166.20 USD prior to this monthly drawdown.",
+      "Similarly, Bitcoin closed at 44306.35 USDT on December 15, 2026, down 32.2% over one month. Calculating the reference price prior to this contraction yields 65348.60 USDT. Identifying these mathematical starting points helps traders remove psychological anchors and view current market structures objectively.",
+      "Now consider a practical risk budgeting calculation. Assume a trader manages a hypothetical account capital of 100,000 USD and enforces a strict rule that maximum risk per trade cannot exceed 1% of portfolio value. If entering Nvidia at 123.62 USD with an 8% stop-loss distance, the maximum total position allocation permitted is 12500 USD.",
+      "Applying the same risk discipline to Bitcoin with hypothetical capital of 100,000 USD and a 1.5% portfolio risk budget, a 10% stop-loss distance dictates a maximum total position sizing of 15000 USD. By sizing positions directly from percentage risk distance, traders ensure that account drawdowns remain strictly bounded regardless of market volatility."
+     ]
+    },
+    {
+     "h": "Common Mistakes and Drawdown Management Checklist",
+     "t": [
+      "Relying on subjective hope rather than predefined exit rules during sharp market declines leads to severe capital erosion. When loss aversion takes control, traders frequently average down into declining assets without adjusting total portfolio risk exposure."
+     ]
+    }
+   ],
+   "checklist": [
+    "Define exact stop-loss price levels before placing any trade order to eliminate real-time emotional decisions.",
+    "Scale position allocations inversely with asset volatility to keep maximum dollar risk constant across positions.",
+    "Audit portfolio holdings weekly to identify un-realized loss accumulation and enforce disciplined stop execution.",
+    "Track personal trade turnover frequency to ensure overconfidence does not generate unnecessary commission drag."
+   ],
+   "mistakes": [
+    "Averaging down into losing positions without adjusting overall portfolio risk parameters during severe market drawdowns.",
+    "Anchoring trade evaluations to historical peak asset valuations instead of present market technical structure.",
+    "Holding declining assets while taking quick gains on profitable positions to seek short-term emotional relief."
+   ],
+   "terms": [
+    [
+     "Prospect Theory",
+     "A behavioral economic framework describing how individuals evaluate gains and losses asymmetrically under risk."
+    ],
+    [
+     "Disposition Effect",
+     "The tendency of investors to sell winning investments too quickly while holding losing assets too long."
+    ],
+    [
+     "Anchoring Effect",
+     "A cognitive bias where decision-making is influenced by an initial reference point."
+    ],
+    [
+     "Loss Aversion",
+     "A cognitive bias where the same situation is perceived as worse if it is framed as a loss rather than a gain."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "مدیریت ریسک رفتاری: مواجهه با ریزش‌های شدید بازار بر اساس نظریه چشم‌انداز",
+   "dek": "راهنمایی جامع درباره نحوه تأثیر تورش‌های روان‌شناختی بر رفتار معامله‌گران در زمان موج‌های فروش بازار و روش‌های تدوین قوانین عینی ریسک.",
+   "sections": [
+    {
+     "h": "زمینه: ریزش‌های شدید و دوقطبی شدن سنتیمنت بازار",
+     "t": [
+      "شاخص S&P 500 در تاریخ December 14, 2026 در سطح 6984.58 بسته شد و افت 1-ماهه 8.01% را ثبت کرد؛ در همین حال، Microsoft طی همین بازه 1-ماهه با 18.13% کاهش به 428.19 USD رسید.",
+      "سهام فناوری و دارایی‌های دیجیتال اصلاح‌های عمیق‌تری را تجربه کرده‌اند. Nvidia ظرف کمتر از 50 روز معاملاتی 50% از ارزش بازار خود را از دست داد و در December 14, 2026 در قیمت 123.62 USD بسته شد که نشان‌دهنده افت 1-ماهه 25.62% است. در همین حال، Bitcoin در روز December 15, 2026 به قیمت پایانی 44306.35 USDT سقوط کرد که ثبت‌کننده کاهش 1-ماهه 32.2% است.",
+      "با وجود این افت‌های شدید، فعالان بازار رفتارهای متناقضی ناشی از دوقطبی شدن سنتیمنت نشان می‌دهند. Bank of America اشاره می‌کند که مدیران صندوق‌های نهادی با وجود موج فروش کلی در بازار سهام، همچنان صعودی (bullish) باقی مانده‌اند، در حالی که خود Bank of America دیدگاهی نزولی (bearish) دارد. در بازار کریپتو، سقوط Bitcoin به زیر 45,000 USD، باعث ورود حدود 14,600 BTC همراه با زیان به Binance طی یک بازه 24-ساعته در December 16, 2026 شد؛ چرا که دارندگان کوتاه‌مدت تحت فشار شدیدی قرار گرفتند و برخی از باورمندان بلندمدت نیز پوزیشن‌های خود را رها کردند."
+     ]
+    },
+    {
+     "h": "روان‌شناسی پایه: نظریه چشم‌انداز و اثر تمایل (Disposition Effect)",
+     "t": [
+      "برای درک اینکه چرا معامله‌گران در زمان کرش بازار پوزیشن‌های زیان‌ده را باز نگه می‌دارند، باید چارچوب‌های اقتصاد رفتاری توسعه‌یافته توسط Daniel Kahneman و Amos Tversky در سال 1979 را بررسی کرد. نظریه چشم‌انداز (Prospect Theory) آن‌ها نحوه تصمیم‌گیری افراد تحت شرایط ریسک را توصیف کرده و نشان می‌دهد که تصمیمات انسان به‌طور سیستماتیک از نظریه مطلوبیت مورد انتظار انحراف دارد.",
+      "نظریه چشم‌انداز اثبات می‌کند که ارزش اقتصادی به‌جای ثروت کل، بر اساس یک نقطه مرجع پایه‌ای به سودها و زیان‌ها اختصاص می‌یابد. تابع ارزش معمولاً برای سودها مقعر است که منجر به تصمیمات ریسک‌گریزانه هنگام تثبیت سود می‌شود، اما برای زیان‌ها محدب است که هنگام تلاش برای جلوگیری از تحقق زیان، رفتار ریسک‌پذیرانه ایجاد می‌کند. علاوه بر این، شیب تابع ارزش برای زیان‌ها تندتر از سودهاست که باعث ایجاد زیان‌گریزی (loss aversion) می‌شود.",
+      "اثر تمایل (disposition effect) بیانگر تمایل سرمایه‌گذاران به فروش بسیار زود پوزیشن‌های سودده و نگهداری بسیار طولانی پوزیشن‌های زیان‌ده است. تحت تأثیر اثر لنگر انداختن (anchoring effect)، تصمیمات تحت تأثیر یک نقطه مرجع یا لنگر اولیه قرار می‌گیرند."
+     ]
+    },
+    {
+     "h": "شواهد تجربی: چگونه زیان‌گریزی باعث کاهش بازده سبد دارایی می‌شود",
+     "t": [
+      "مطالعه تایوان نشان داد که افراد، شرکت‌ها و معامله‌گران عمده تمایلی به تحقق زیان ندارند، در حالی که صندوق‌های سرمایه‌گذاری مشترک و سرمایه‌گذاران خارجی—که در مجموع کمتر از 5% از کل معاملات از نظر ارزش را تشکیل می‌دهند—چنین رفتاری ندارند.",
+      "بیش‌اعتمادی (overconfidence) و گردش معاملاتی بالا، افت رفتاری را در طول ریزش‌های بازار تشدید می‌کند. در پژوهشی که بیش از 35,000 حساب خانوار را از February 1991 تا January 1997 تحلیل کرد، محققان دریافتند که معامله‌گران مرد به دلیل بیش‌اعتمادی 45% بیشتر از معامله‌گران زن معامله کرده‌اند. این معاملات بیش از حد، بازده خالص سالانه مردان را 2.65 واحد درصد کاهش داد، در حالی که این کاهش برای زنان 1.72 واحد درصد بود و کسری بازده 0.93 واحد درصدی ایجاد کرد.",
+      "تحقیقات تکمیلی تأثیر سیستماتیک چارچوب‌بندی روان‌شناختی بر قیمت‌گذاری بازار را تأیید می‌کند. مطالعات تجربی نشان می‌دهد که عناصر نظریه چشم‌انداز—از جمله نوسان بازده، تورش نابرابری (skewness) و سودهای سرمایه‌ای گذشته—اکثریت 23 ناهنجاری برجسته بازار سهام را توضیح می‌دهند. علاوه بر این، شواهد حاصل از بازارهای سهام عربستان سعودی نشان می‌دهد که اثر تمایل، رفتار گله‌ای (herding) و تورش سهام شاخص‌ساز (blue-chip bias) به شکل قابل‌توجهی ادراک ریسک و تصمیمات سرمایه‌گذاری را شکل می‌دهند."
+     ]
+    },
+    {
+     "h": "چارچوب کاربردی: انضباط ریسک مبتنی بر قانون برای مقابله با تورش‌ها",
+     "t": [
+      "برای غلبه بر تله‌های روان‌شناختی مانند لنگر انداختن و زیان‌گریزی، معامله‌گران باید پارامترهای ریسک دقیق و از پیش محاسبه‌شده را قبل از باز کردن هر پوزیشنی اجرا کنند. فعالیت بدون حدود stop-loss از پیش تعیین‌شده، تصمیم‌گیری را در زمان وقوع ریزش‌ها در برابر انحرافات احساسی آسیب‌پذیر می‌کند.",
+      "یک چارچوب قوی ریسک رفتاری بر سه ستون عملیاتی اصلی استوار است: حجم‌دهی پوزیشن متناسب با نوسانات (volatility-scaled position sizing)، حد زیان‌گذاری (stop-loss) عینی، و سقف اجباری زیان در ریزش‌ها. حجم‌دهی متناسب با نوسانات تضمین می‌کند که با افزایش نوسانات بازار، تخصیص پوزیشن به صورت خودکار کاهش یابد و از افت‌های دلاری سنگین در دارایی‌های پرنوسان جلوگیری شود.",
+      "همواره سطوح قیمت خروج را بر اساس ساختار تکنیکال بازار یا نوسانات تاریخی قبل از ثبت سفارش تعیین کنید. هرگز حد زیان (stop-loss) را پس از فعال شدن پوزیشن به سمت پایین تعدیل نکنید، زیرا جابه‌جایی سطوح استاپ، مکانیسم اصلی تبدیل ریسک کنترل‌شده به ریزش‌های فاجعه‌بار تحت تأثیر زیان‌گریزی است."
+     ]
+    },
+    {
+     "h": "مثال عملی: ارزیابی بودجه‌بندی ریسک NVDA و BTC بر اساس آمار امروز",
+     "t": [
+      "برای تبدیل انضباط ریسک به عمل کاربردی، نحوه ارزیابی عینی لنگرهای قیمتی گذشته و محاسبه ریسک پوزیشن برای Nvidia و Bitcoin را با استفاده از داده‌های اخیر صرافی بررسی می‌کنیم. در December 14, 2026، سهم Nvidia در قیمت 123.62 USD بسته شد که نشان‌دهنده افت 1-ماهه 25.62% است. تقسیم قیمت فعلی بر ضریب خالص ماهانه نشان می‌دهد که Nvidia قبل از این ریزش ماهانه در 166.20 USD معامله می‌شده است.",
+      "به همین ترتیب، Bitcoin در December 15, 2026 در قیمت 44306.35 USDT بسته شد که طی یک ماه 32.2% کاهش داشت. محاسبه قیمت مرجع قبل از این انقباض، عدد 65348.60 USDT را به دست می‌دهد. شناسایی این نقاط شروع ریاضی به معامله‌گران کمک می‌کند لنگرهای روان‌شناختی را حذف کرده و ساختارهای فعلی بازار را به صورت عینی مشاهده کنند.",
+      "حال یک محاسبه کاربردی بودجه‌بندی ریسک را در نظر بگیرید. فرض کنید معامله‌گری سرمایه حسابی فرضی معادل 100,000 USD را مدیریت می‌کند و قانون سختی را اعمال می‌کند که حداکثر ریسک در هر معامله نباید از 1% ارزش سبد تجاوز کند. اگر ورود به Nvidia در 123.62 USD با فاصله حد زیان 8% انجام شود، حداکثر حجم کل پوزیشن مجاز 12500 USD خواهد بود.",
+      "با اعمال همین انضباط ریسک روی Bitcoin با سرمایه فرضی 100,000 USD و بودجه ریسک سبد 1.5%، فاصله حد زیان 10% حداکثر حجم پوزیشن 15000 USD را تعیین می‌کند. با تعیین حجم پوزیشن‌ها مستقیماً بر اساس فاصله درصدی ریسک، معامله‌گران تضمین می‌کنند که افت حساب صرف‌نظر از نوسانات بازار کاملاً محدود باقی می‌ماند."
+     ]
+    },
+    {
+     "h": "اشتباهات رایج و چک‌لیست مدیریت ریزش (Drawdown)",
+     "t": [
+      "تکیه بر امید ذهنی به‌جای قوانین خروج از پیش تعیین‌شده در طول سقوط‌های شدید بازار، منجر به از بین رفتن شدید سرمایه می‌شود. زمانی که کنترل در دست زیان‌گریزی قرار می‌گیرد، معامله‌گران مکرراً اقدام به کم کردن میانگین (average down) در دارایی‌های در حال سقوط می‌کنند بدون اینکه ریسک کل سبد را تعدیل کنند."
+     ]
+    }
+   ],
+   "checklist": [
+    "سطوح دقیق قیمت حد زیان (stop-loss) را قبل از ثبت هر سفارش معاملاتی تعیین کنید تا تصمیمات احساسی لحظه‌ای حذف شوند.",
+    "حجم پوزیشن‌ها را به نسبت معکوس با نوسانات دارایی تنظیم کنید تا حداکثر ریسک دلاری در میان پوزیشن‌های مختلف ثابت بماند.",
+    "دارایی‌های سبد را به صورت هفتگی حسابرسی کنید تا انباشت زیان‌های تحقق‌نیافته را شناسایی کرده و اجرای باانضباط استاپ را اعمال کنید.",
+    "فرکانس گردش معاملات شخصی را ردگیری کنید تا اطمینان حاصل شود که بیش‌اعتمادی باعث ایجاد هزینه اضافی کارمزد نمی‌شود."
+   ],
+   "mistakes": [
+    "کم کردن میانگین در پوزیشن‌های زیان‌ده بدون تعدیل پارامترهای کلی ریسک سبد در طول ریزش‌های شدید بازار.",
+    "لنگر انداختن ارزیابی‌های معاملاتی به سقف‌های قیمتی تاریخی دارایی به جای ساختار تکنیکال فعلی بازار.",
+    "نگه داشتن دارایی‌های در حال سقوط هم‌زمان با نقد کردن سریع سود در پوزیشن‌های سودده جهت کسب آرامش روانی کوتاه‌مدت."
+   ],
+   "terms": [
+    [
+     "Prospect Theory",
+     "یک چارچوب اقتصاد رفتاری که توصیف می‌کند افراد چگونه سودها و زیان‌ها را تحت شرایط ریسک به صورت نامتقارن ارزیابی می‌کنند."
+    ],
+    [
+     "Disposition Effect",
+     "تمایل سرمایه‌گذاران به فروش بسیار سریع سرمایه‌گذاری‌های سودده و در عین حال نگهداری بیش از حد دارایی‌های زیان‌ده."
+    ],
+    [
+     "Anchoring Effect",
+     "یک تورش شناختی که در آن تصمیم‌گیری تحت تأثیر یک نقطه مرجع یا لنگر اولیه قرار می‌گیرد."
+    ],
+    [
+     "Loss Aversion",
+     "یک تورش شناختی که در آن یک موقعیت یکسان، در صورتی که به عنوان زیان چارچوب‌بندی شود، بدتر از حالت سود ادراک می‌شود."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بەڕێوەبردنی مەترسیی ڕەفتاری: ئاڕاستەکردنی دابەزینی توندی بازاڕ بەپێی تیۆریی پرۆسپێکت",
+   "dek": "ڕێنیشاندەرێکی ورد لەسەر ئەوەی چۆن بەربەستە دەروونییەکان کاریگەری لەسەر ڕەفتاری مامەڵەکردن دەکەن لە کاتی دابەزینی بازاڕدا و چۆن یاسای بابەتییانەی مەترسی دابمەزرێنرێت.",
+   "sections": [
+    {
+     "h": "زەمینە: دابەزینی توند و جەمسەربەندیی هەستەکان",
+     "t": [
+      "پێنوێنی S&P 500 لە ١٤ی دیسەمبەری ٢٠٢٦ لە ئاستی 6984.58 داخرایەوە، کە دابەزینی ١ مانگی بە ڕێژەی 8.01% تۆمارکرد، لەکاتێکدا Microsoft بە ڕێژەی 18.13% لە هەمان ماوەی ١ مانگدا دابەزی و لە ئاستی 428.19 USD داخرایەوە.",
+      "پشکەکانی کەرتی تەکنەلۆجیا و داراییە دیجیتاڵییەکان دابەزینی قووڵتریان بەخۆوە بینیوە. Nvidia 50%ی بەهای بازاڕیی خۆی لە کەمتر لە ٥٠ ڕۆژی مامەڵەکردندا لەدەستدا و لە ١٤ی دیسەمبەری ٢٠٢٦ لە ئاستی 123.62 USD داخرایەوە، کە دابەزینی ١ مانگی بە ڕێژەی 25.62% نیشان دەدات. لە هەمان کاتدا، Bitcoin دابەزی بۆ داخرانی ڕۆژانەی 44306.35 USDT لە ١٥ی دیسەمبەری ٢٠٢٦، کە دابەزینی ١ مانگی بە ڕێژەی 32.2% تۆمارکرد.",
+      "سەرڕای ئەم دابەزینە توندانە، بەشداربووانی بازاڕ ڕەفتاری دژبەیەک لەخۆدەگرن کە بەهۆی جەمسەربەندیی هەستەکانەوە ئاڕاستە دەکرێن. Bank of America ئاماژە بەوە دەکات کە بەڕێوەبەرانی سندوقە دامەزراوەییەکان گەشبینن سەرڕای دابەزینی بەرفراوانی بازاڕی پشکەکان، کە ئەمەش وا دەکات Bank of America خۆی بە ڕەشبینی بمێنێتەوە. لە بازاڕەکانی کریپتۆدا، Bitcoin دابەزی بۆ ژێر 45,000 USD، کە بووە هۆی هێنانی نزیکەی 14,600 BTC بەشێوەی ڕەوتی هاتنەژوورەوەی پەیوەست بە زیان بۆ Binance لە ماوەی ٢٤ کاتژمێردا لە ١٦ی دیسەمبەری ٢٠٢٦، کاتێک هەڵگرانی کورتخایەن تووشی فۆشارێکی توند بوونەوە و هەندێک لە بڕوادارانی درێژخایەن دەستبەرداری پۆزیشنەکانیان بوون."
+     ]
+    },
+    {
+     "h": "دەروونناسیی ناوەکی: تیۆریی پرۆسپێکت و کاریگەریی دیسپۆزیشن",
+     "t": [
+      "تێگەیشتن لەوەی بۆچی مامەڵەکاران پۆزیشنە زیانبەخشەکان دەهێڵنەوە لە کاتی داڕمانی بازاڕدا، پێویستی بە پشکنینی چوارچێوەکانی ئابووریی ڕەفتاری هەیە کە لەلایەن Daniel Kahneman و Amos Tversky لە ساڵی ١٩٧٩ پەرەیان پێدراوە. تیۆریی پرۆسپێکت (Prospect Theory)ی ئەوان وەسفی ئەوە دەکات چۆن تاکی مرۆڤ لە کاتی مەترسیدا بڕیار دەدات، و نیشانی دەدات کە بڕیارەکانی مرۆڤ بە شێوەیەکی سیستماتیک لە تیۆریی سوودی چاوەڕوانکراو لادەدەن.",
+      "تیۆریی پرۆسپێکت دەیسەلمێنێت کە بەهای ئابووری دەبەخشرێتە دەستکەوت و زیانەکان بەبەراورد بە خاڵێکی سەرچاوەی بنەڕەتی نەک سەرمایەی گشتی. فۆنکشنی بەها بە گشتی کەوانەیییە بۆ دەستکەوتەکان، کە دەبێتە هۆی هەڵبژاردنی خۆدوورخستنەوە لە مەترسی لە کاتی مسۆگەرکردنی قازانجدا، بەڵام قووپاوە بۆ زیانەکان، کە دەبێتە هۆی ڕەفتاری مەترسیخواز لە کاتی هەوڵدان بۆ دوورکەوتنەوە لە بەدیهێنانی زیان. سەرەڕای ئەمەش، فۆنکشنی بەها بۆ زیانەکان بەرزترە و تیژترە تا بۆ دەستکەوتەکان، کە نەفرەتکردن لە زیان (Loss Aversion) دروست دەکات.",
+      "کاریگەریی دیسپۆزیشن (Disposition Effect) وەسفی مەیلداریی وەبەرهێنەران دەکات بۆ فڕۆشتنی زووی پۆزیشنە قازانج بەخشەکان لەکاتێکدا پۆزیشنە زیانبەخشەکان بۆ ماوەیەکی زۆر دەهێڵنەوە. لەژێر کاریگەریی لەنگەرگرتندا (Anchoring Effect)، بڕیارەکان بەهۆی خاڵێکی سەرچاوە یان لەنگەرێکەوە کاریگەرییان لەسەر دروست دەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئیمپریقی: چۆن نەفرەتکردن لە زیان گەڕانەوەی پۆرتفۆلیۆ دادەمڵێت",
+     "t": [
+      "لێکۆڵینەوەکەی تایوان نیشانی دا کە تاکەکان، کۆمپانیاکان، و بازرگانان دوودڵن لە بەدیهێنانی زیانەکان، لەکاتێکدا سندوقەکانی وەبەرهێنانی هاوبەش و بیانییەکان، کە پێکەوە کەمتر لە ٥%ی سەرجەم مامەڵەکان بەپێی بەها پێکدەهێنن، بەو شێوەیە نین.",
+      "بڕوا بەخۆبوونی زۆر و سووڕانەوەی بەرزی مامەڵەکردن ڕاکێشانی ڕەفتاری زۆرتر دەکەن لە کاتی دابەزینی بازاڕدا. لە لێکۆڵینەوەیەکدا کە شیکاریی بۆ زیاتر لە ٣٥,٠٠٠ هەژماری ماڵان کردووە لە فێبریوەری ١٩٩١ تا کانوونی دووەمی ١٩٩٧، توێژەران بۆیان دەرکەوت کە وەبەرهێنەرە پیاوەکان 45% زیاتر لە وەبەرهێنەرە ئافرەتەکان مامەڵەیان کردووە بەهۆی بڕوا بەخۆبوونی زۆرەوە. ئەم مامەڵەکردنە زۆرە گەڕانەوەی ساڵانەی پاکی بۆ پیاوان بە ڕێژەی 2.65 خاڵی سەدی کەمکردەوە، بەبەراورد بە کەمبوونەوەی 1.72 خاڵی سەدی بۆ ئافرەتان، کە کورتهێنانی گەڕانەوەی 0.93 خاڵی سەدی دروستکرد.",
+      "توێژینەوەی زیاتر کاریگەریی سیستماتیکی چوارچێوەدارکردنی دەروونی لەسەر نرخاندنی بازاڕ پشتڕاست دەکاتەوە. لێکۆڵینەوە ئیمپریقییەکان نیشانی دەدەن کە توخمەکانی تیۆریی پرۆسپێکت—لەوانە جێگیرنەبوونی گەڕانەوە (Volatility)، بەلاڕێداچوون، و دەستکەوتەکانی سەرمایەی ڕابردوو—ڕوونکردنەوە بۆ زۆرینەی ٢٣ ناڕێکیی دیاری بازاڕی پشکەکان دەکەن. سەرەڕای ئەمەش، بەڵگەکان لە بازاڕەکانی پشکی عەرەبستانی سعودیە نیشانی دەدەن کە کاریگەریی دیسپۆزیشن، ڕەفتاری گەلەجەمەعەت، و لایەنگری پشکە ناودارەکان (Blue-chip) بە شێوەیەکی بەرچاو تێگەیشتن لە مەترسی و بڕیارەکانی وەبەرهێنان شێوەڕێژ دەکەن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی پرۆسەیی: دیسپلینی مەترسیی لەسەر بنەمای یاسا بۆ بەرەنگاربوونەوەی بەربەستەکان",
+     "t": [
+      "بۆ تێپەڕاندنی تەڵە دەروونییەکانی وەک لەنگەرگرتن و نەفرەتکردن لە زیان، دەبێت مامەڵەکاران پێوەرەکانی مەترسیی توند و پێشوەختە هەژمارکراو جێبەجێ بڕیار بدەن پێش کردنەوەی هر پۆزیشنێک. کارکردن بێ دیاریکردنی سنووری پێشوەختەی ڕاگرتنی زیان (Stop-loss) بڕیاردان بەرامبەر شێواندنی سۆزداری کاتی دابەزینەکان بێپەرژین دەهێڵێتەوە.",
+      "چوارچێوەیەکی بەهێزی مەترسیی ڕەفتاری پشت بە سێ کۆڵەکەی کارگێڕیی سەرەکی دەبەستێت: قەبارەبەندیکردنی پۆزیشن بەپێی جێگیرنەبوون، دانانی بابەتییانەی ڕاگرتنی زیان، و سنووردارکردنی ناچاریی زیانی دابەزین. قەبارەبەندیکردنی پۆزیشن بەپێی جێگیرنەبوون دڵنیایی دەدات کە تەرخانکردنی پۆزیشن بە شێوەیەکی خۆکارانە کەمدەبێتەوە کاتێک جێگیرنەبوونی بازاڕ فراوان دەبێت، کە ڕێگری لە دابەزینی گەورەی دۆلاری لە داراییە جێگیرنەبووەکاندا دەکات.",
+      "هەمیشە ئاستەکانی نرخی چوونه‌دەره‌وە لەسەر بنەمای پێکهاتەی تەکنیکیی بازاڕ یان جێگیرنەبوونی مێژوویی پێش ناردنی فەرمان دابمەزرێنە. هەرگیزاوهەرگیز فەرمانی ڕاگرتنی زیان بەرەو خوارەوە گۆڕانکاری تێدا مەکە کاتێک پۆزیشن چالاکە، چونکە جوڵاندنی ئاستەکانی ڕاگرتن ئامرازی سەرەکییە کە لە ڕێگەیەوە نەفرەتکردن لە زیان مەترسیی کۆنترۆڵکراو دەگوڕێت بۆ دابەزینی کارەساتبار."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەیی: هەڵسەنگاندنی بودجەی مەترسیی NVDA و BTC لەسەر ئامارەکانی ئەمڕۆ",
+     "t": [
+      "بۆ وەرگێڕانی دیسپلینی مەترسی بۆ پراکتیکی کارکردن، ڕەچاوی ئەوە بکە چۆن مامەڵەکارێک دەتوانێت بە شێوەیەکی بابەتییانە لەنگەرەکانی نرخی ڕابردوو هەڵبەسەنگێنێت و مەترسیی پۆزیشن بۆ Nvidia و Bitcoin بەکارهێنانی ئامارەکانی دوایینی ئاڵوگۆڕ هەژمار بکات. لە ١٤ی دیسەمبەری ٢٠٢٦، Nvidia لە ئاستی 123.62 USD داخرایەوە، کە دابەزینی ١ مانگی بە ڕێژەی 25.62% نیشان دەدات. دابەشکردنی نرخی ئێستا بەسەر فاکتەری مانگانەی پاکیدا دەریدەخات کە Nvidia لە ئاستی 166.20 USD مامەڵەی پێوەکراوە پێش ئەم دابەزینە مانگانەیە.",
+      "بە هەمان شێوە، Bitcoin لە ١٥ی دیسەمبەری ٢٠٢٦ لە ئاستی 44306.35 USDT داخرایەوە، کە لە ماوەی یەک مانگدا 32.2% دابەزیوە. هەژمارکردنی نرخی سەرچاوە پێش ئەم دابەزینە 65348.60 USDT بەدەستەوە دەدات. دەستنیشانکردنی ئەم خاڵە سەرەتاییە بیرکارییانە یارمەتی مامەڵەکاران دەدات لەنگەرە دەروونییەکان لاببەن و پێکهاتەکانی ئێستای بازاڕ بە شێوەیەکی بابەتییانە ببێنن.",
+      "ئێستا ڕەچاوی هەژمارکردنی بودجەی مەترسیی کرداری بکە. بەپێشبینی ئەوەی مامەڵەکارێک بەڕێوەبردنی سەرمایەی هەژماری گریمانەییی 100,000 USD دەکات و یاسایەکی توند جێبەجێ دەکات کە مەترسیی زۆرینە بۆ هەر مامەڵەیەک نەتوانێت لە 1%ی بەهای پۆرتفۆلیۆ تێپەڕێت. ئەگەر چوونه‌ژووره‌وە بۆ Nvidia لە 123.62 USD بێت بە دووریی 8%ی ڕاگرتنی زیان، زۆرترین تەرخانکردنی ڕێگەپێدراوی پۆزیشن بریتییە لە 12500 USD.",
+      "بەکارهێنانی هەمان دیسپلینی مەترسی بۆ Bitcoin بە سەرمایەی گریمانەییی 100,000 USD و بودجەی مەترسیی پۆرتفۆلیۆی 1.5%، دووریی 10%ی ڕاگرتنی زیان دیاریکەری زۆرترین قەبارەی پۆزیشنی 15000 USD دەبێت. بە قەبارەبەندیکردنی پۆزیشنەکان ڕاستەوخۆ لە دووریی ڕێژەی سەدیی مەترسییەوە، مامەڵەکاران دڵنیایی دەدەن کە دابەزینەکانی هەژمار بە توندی سنووردار دەمێننەوە بەبێ گوێدانە جێگیرنەبوونی بازاڕ."
+     ]
+    },
+    {
+     "h": "هەڵە باوەکان و پێڕستی پشکنینی بەڕێوەبردنی دابەزین",
+     "t": [
+      "پشتبەستن بە هیوای کەسیی لەبری یاساکانی پێشوەختە دیاریکراوی چوونه‌دەرەوە لە کاتی دابەزینی توندی بازاڕدا دەبێتە هۆی داخورانی دژواری سەرمایە. کاتێک نەفرەتکردن لە زیان کۆنترۆڵ دەگرێتە دەست، مامەڵەکاران بەردەوام ناوەندەکان بەرەو خوارەوە (Average Down) دێنن لە داراییە دابەزیوەکاندا بێ ئەوەی بەرکەوتەی مەترسیی گشتیی پۆرتفۆلیۆ ڕاستبکەنەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئاستەکانی نرخی ڕاگرتنی زیان (Stop-loss) بە وردی دیاری بکە پێش تۆمارکردنی هەر فەرمانێکی مامەڵەکردن بۆ نەهێشتنی بڕیارە سۆزدارییەکانی کاتی کارکردن.",
+    "تەرخانکردنی پۆزیشنەکان بە پێچەوانەی جێگیرنەبوونی داراییەکە قەبارەبەند بکە بۆ هێشتنەوەی زۆرترین مەترسیی دۆلاری بە جێگیری لە سەرجەم پۆزیشنەکاندا.",
+    "هەفتانە وردبینی بۆ داراییەکانی پۆرتفۆلیۆ بکە بۆ دەستنیشانکردنی کەڵەکەبوونی زیانی بەدیینەهاتوو و جێبەجێکردنی جێبەجێکردنی دیسپلینکراوی ڕاگرتن.",
+    "چودووڕیی سووڕانەوەی مامەڵەی کەسیی خۆت تۆمار بکە بۆ دڵنیابوونەوە لەوەی بڕوا بەخۆبوونی زۆر خەرجیی کۆمسیۆنی پێویست دروست ناکات."
+   ],
+   "mistakes": [
+    "ناوەندکردنی نرخ بەرەو خوارەوە لە پۆزیشنە زیانبەخشەکاندا بێ ڕاستکردنەوەی پێوەرەکانی مەترسیی گشتیی پۆرتفۆلیۆ لە کاتی دابەزینی توندی بازاڕدا.",
+    "لەنگەرگرتنی هەڵسەنگاندنی مامەڵەکان لەسەر لوتکەی مێژووییی بەهای داراییەکان لەبری پێکهاتەی تەکنیکیی ئێستای بازاڕ.",
+    "هێشتنەوەی داراییە دابەزیوەکان لەکاتێکدا دەستکەوتی خێرا لە پۆزیشنە قازانج بەخشەکان وەردەگیرێت بۆ گەڕان بەدوای حەسانەوەی سۆزداریی کورتمەودا."
+   ],
+   "terms": [
+    [
+     "Prospect Theory",
+     "چوارچێوەیەکی ئابووریی ڕەفتاری کە وەسفی ئەوە دەکات چۆن تاکەکان دەستکەوت و زیانەکان بە شێوەیەکی ناداوەرانە و ناڕێک لەژێر مەترسیدا هەڵدەسەنگێنن."
+    ],
+    [
+     "Disposition Effect",
+     "مەیلداریی وەبەرهێنەران بۆ فڕۆشتنی زووی وەبەرهێنانە قازانج بەخشەکان لەکاتێکدا داراییە زیانبەخشەکان بۆ ماوەیەکی زۆر دەهێڵنەوە."
+    ],
+    [
+     "Anchoring Effect",
+     "بەربەستێکی مەعریفی کاتێک بڕیاردان بەهۆی خاڵێکی سەرچاوەی سەرەتاییەوە کاریگەریی لەسەر دروست دەبێت."
+    ],
+    [
+     "Loss Aversion",
+     "بەربەستێکی مەعریفی کاتێک هەمان بارودۆخ بە خراپتر سەیر دەکرێت ئەگەر وەک زیان چوارچێوەدار بکرێت نەک دەستکەوت."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 6984.58 on 2026-12-14; change over 1 day: -1.15%; change over 1 week: -3.29%; change over 1 month: -8.01%; change over 1 year: 1.21%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T06:58:50+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Microsoft — Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Microsoft (USD), source Microsoft · Yahoo Finance: daily close 428.19 on 2026-12-14; change over 1 day: -2.66%; change over 1 week: -6.62%; change over 1 month: -18.13%; change over 1 year: -11.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T06:58:51+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 123.62 on 2026-12-14; change over 1 day: -3.07%; change over 1 week: -5.54%; change over 1 month: -25.62%; change over 1 year: -31.68%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T06:58:51+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-15",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 44306.35 on 2026-12-15; change over 1 day: -3.13%; change over 1 week: -6.38%; change over 1 month: -32.2%; change over 1 year: -48.74%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T06:58:51+00:00",
+    "status": 202
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia’s stock has officially shed 50% in less than 50 trading days: ‘We think it will be hard for a while’",
+   "url": "https://www.marketwatch.com/story/nvidias-stock-has-officially-shed-50-in-less-than-50-trading-days-we-think-it-will-be-hard-for-a-while-781ee437?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by MarketWatch on 2026-12-15T22:20: Nvidia’s stock has officially shed 50% in less than 50 trading days: ‘We think it will be hard for a while’",
+   "checked": {
+    "at": "2026-12-16T06:58:51+00:00",
+    "status": 401
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Despite the stock-market selloff, fund managers are still bullish. And that’s why Bank of America is still bearish.",
+   "url": "https://www.marketwatch.com/story/despite-the-stock-market-selloff-fund-managers-are-still-bullish-and-thats-why-bank-of-america-is-still-bearish-eba6f920?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by MarketWatch on 2026-12-15T11:53: Despite the stock-market selloff, fund managers are still bullish. And that’s why Bank of America is still bearish.",
+   "checked": {
+    "at": "2026-12-16T06:58:52+00:00",
+    "status": 401
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin Price Drops Below $45K: Binance Sees 14,600 BTC in Loss Linked Inflows",
+   "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-price-binance-loss-inflows/",
+   "publisher": "NewsBTC",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by NewsBTC on 2026-12-16T05:12: Bitcoin Price Drops Below $45K: Binance Sees 14,600 BTC in Loss Linked Inflows. The article's own text: Bitcoin price drops below $45,000 as loss-linked Binance inflows hit 14,600 BTC. The latest ETF flows and on-chain data raise doubts over the recovery. Copy Strict editorial policy that focuses on accuracy, relevance, and impartiality Created by industry experts and meticulously reviewed The highest standards in reporting and publishing How Our News is Made Strict editorial policy that focuses on accuracy, relevance, and impartiality Morbi pretium leo et nisl aliquam mollis. Quisque arcu lorem, ultricies quis pellentesque nec, ullamcorper eu odio. Bitcoin price slipped below $45,000, and loss linked transfers from short term holders to Binance are picking up again. A December 16 analysis put loss linked inflow pressure at approximately 14,600 BTC over 24 hours, with Bitcoin trading around $44,300 at the time of the reading. The increase comes only days after Bitcoin exchange inflows from short term holders dropped sharply on both Binance and Coinbase. That earlier data covered overall inflows from recent holders, while the new chart focuses on profit and loss. The two measures are not directly comparable, but the return of loss linked inflows puts the recovery under fresh pressure. Bitcoin is approaching the area where it traded during the early December crash without the same level of pressure from this group of holders. On December 4, the loss linked inflow metric reached…",
+   "checked": {
+    "at": "2026-12-16T06:58:52+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Bloomberg Says Some Longtime Bitcoin Believers Have Had Enough",
+   "url": "https://beincrypto.com/bitcoin-believers-selling-quantum-ai-fears/",
+   "publisher": "BeInCrypto",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by BeInCrypto on 2026-12-16T05:03: Bloomberg Says Some Longtime Bitcoin Believers Have Had Enough",
+   "checked": {
+    "at": "2026-12-16T06:58:52+00:00",
+    "status": 403
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Prospect theory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Prospect_theory",
+   "date": "2026-11-29",
+   "excerpt": "Prospect theory is a theory of behavioral economics, judgment and decision making that was developed by Daniel Kahneman and Amos Tversky in 1979. The theory was cited in the decision to award Kahneman the 2002 Nobel Memorial Prize in Economics.",
+   "checked": {
+    "at": "2026-12-16T06:58:52+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Prospect Theory: An Analysis of Decision under Risk",
+   "url": "https://doi.org/10.2307/1914185",
+   "publisher": "Econometrica",
+   "authors": [
+    "Daniel J. Kahneman",
+    "Amos Tversky"
+   ],
+   "date": "1979",
+   "cited_by": 71247,
+   "excerpt": "This paper presents a critique of expected utility theory as a descriptive model of decision making under risk, and develops an alternative model, called prospect theory. Choices among risky prospects exhibit several pervasive effects that are inconsistent with the basic tenets of utility theory. In particular, people underweight outcomes that are merely probable in comparison with outcomes that are obtained with certainty. This tendency, called the certainty effect, contributes to risk aversion in choices involving sure gains and to risk seeking in choices involving sure losses. In addition, people generally discard components that are shared by all prospects under consideration. This tendency, called the isolation effect, leads to inconsistent preferences when the same choice is presented in different forms. An alternative theory of choice is developed, in which value is assigned to gains and losses rather than to final assets and in which probabilities are replaced by decision weights. The value function is normally concave for gains, commonly convex for losses, and is generally steeper for losses than for gains. Decision weights are generally lower than the corresponding probabilities, except in the range of low probabilities. Overweighting of low probabilities may contribute to the attractiveness of both insurance and gambling.",
+   "checked": {
+    "at": "2026-12-16T06:58:52+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Loss aversion",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Loss_aversion",
+   "date": "2026-12-14",
+   "excerpt": "In cognitive science and behavioral economics, loss aversion is a cognitive bias in which the same situation is perceived as worse if it is framed as a loss, rather than a gain. It should not be confused with risk aversion, which describes the rational behavior of valuing an uncertain outcome at less than its expected value.",
+   "checked": {
+    "at": "2026-12-16T06:58:52+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Disposition effect",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Disposition_effect",
+   "date": "2026-11-08",
+   "excerpt": "The disposition effect is the tendency, or disposition, of investors to sell their winning positions too early and to hold their losing positions too long. It is one of the first, and most studied investor behavior patterns documented in the modern behavioral finance literature.",
+   "checked": {
+    "at": "2026-12-16T06:58:52+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "ref",
+   "title": "Anchoring effect",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anchoring_effect",
+   "date": "2026-12-14",
+   "excerpt": "The anchoring effect is a psychological phenomenon in which an individual's judgments or decisions are influenced by a reference point or \"anchor\" which can be completely irrelevant.",
+   "checked": {
+    "at": "2026-12-16T06:58:52+00:00",
+    "status": 200
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Is the Aggregate Investor Reluctant to Realise Losses? Evidence from Taiwan",
+   "url": "https://doi.org/10.1111/j.1468-036x.2007.00367.x",
+   "publisher": "European Financial Management",
+   "authors": [
+    "Brad M. Barber",
+    "Yi‐Tsung Lee",
+    "Yu‐Jane Liu"
+   ],
+   "date": "2007",
+   "cited_by": 356,
+   "excerpt": "We ask whether the typical investor and the aggregate investor exhibit a bias known as the disposition effect, the tendency to sell investments that are held for a profit at a faster rate than investments held for a loss. We analyse all trading activity on the Taiwan Stock Exchange (TSE) for the five years ending in 1999. Using a dataset that contains all trades (over one billion) and the identity of every trader (nearly four million), we find that in aggregate, investors in Taiwan are about twice as likely to sell a stock if they are holding that stock for a gain rather than a loss. Eighty‐four percent of all Taiwanese investors sell winners at a faster rate than losers. Individuals, corporations, and dealers are reluctant to realise losses, while mutual funds and foreigners, who together account for less than 5% of all trades (by value), are not.",
+   "checked": {
+    "at": "2026-12-16T06:58:52+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Boys will be Boys: Gender, Overconfidence, and Common Stock Investment",
+   "url": "https://doi.org/10.1162/003355301556400",
+   "publisher": "The Quarterly Journal of Economics",
+   "authors": [
+    "Brad M. Barber",
+    "Terry Odean"
+   ],
+   "date": "2001",
+   "cited_by": 7228,
+   "excerpt": "Theoretical models predict that overconfident investors trade excessively. We test this prediction by partitioning investors on gender. Psychological research demonstrates that, in areas such as finance, men are more overconfident than women. Thus, theory predicts that men will trade more excessively than women. Using account data for over 35,000 households from a large discount brokerage, we analyze the common stock investments of men and women from February 1991 through January 1997. We document that men trade 45 percent more than women. Trading reduces men's net returns by 2.65 percentage points a year as opposed to 1.72 percentage points for women.",
+   "checked": {
+    "at": "2026-12-16T06:58:53+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Prospect Theory and Stock Market Anomalies",
+   "url": "https://doi.org/10.1111/jofi.13061",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Nicholas C. Barberis",
+    "Lawrence J. Jin",
+    "BAOLIAN WANG"
+   ],
+   "date": "2021",
+   "cited_by": 230,
+   "excerpt": "We present a new model of asset prices in which investors evaluate risk according to prospect theory and examine its ability to explain 23 prominent stock market anomalies. The model incorporates all of the elements of prospect theory, accounts for investors' prior gains and losses, and makes quantitative predictions about an asset's average return based on empirical estimates of the asset's return volatility, return skewness, and past capital gain. We find that the model can help explain a majority of the 23 anomalies.",
+   "checked": {
+    "at": "2026-12-16T06:58:53+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "Behavioral finance factors and investment decisions: A mediating role of risk perception",
+   "url": "https://doi.org/10.1080/23322039.2023.2239032",
+   "publisher": "Cogent Economics & Finance",
+   "authors": [
+    "Bashar Yaser Almansour",
+    "Sabri Elkrghli",
+    "Ammar Yaser Almansour"
+   ],
+   "date": "2023",
+   "cited_by": 460,
+   "excerpt": "Modern finance theory assumes that the stock market is efficient, and stock prices reflect all available information. However, behavioral finance theory argues that stock prices can be influenced by psychological and emotional factors. This study aims to examine the impact of behavioral finance factors on investment decisions in the Saudi equity markets through the mediating variable of risk perception. An online questionnaire was distributed to 150 individual investors, out of which 134 were returned and ready for analysis. The data is analyzed using structural equation modeling (SEM). The results show that herding, disposition effect, and blue chip bias have a significant positive impact on risk perception. Overconfidence has a significant positive effect only on investment decision making, but not on risk perception. Risk perception is found to be significantly positively related to investment decision making. All four behavioral finance factors have a significant positive indirect effect on investment decision making through risk perception. This study is conducted in a particular cultural context, namely Saudi Arabia, and may not be generalizable to other cultural contexts. Moreover, this study focused only on four behavioral finance factors, and there may be other factors that could impact risk perception and investment decision making. The results highlight the…",
+   "checked": {
+    "at": "2026-12-16T06:58:53+00:00",
+    "status": 302
+   },
+   "n": 17
+  }
+ ],
+ "words": 1008,
+ "read_min": 5,
+ "check": {
+  "supported": 23,
+  "partial": 6,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 6,
+  "gemini-3.5-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
