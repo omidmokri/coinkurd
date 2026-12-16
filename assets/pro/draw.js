@@ -1694,7 +1694,9 @@
       all.forEach(function (p) {
         if (p == null) return; var col = (d.s && d.s.c) || DEF.c;
         if (d.k === 'long' || d.k === 'short') { var po2 = posOpt(d.s), ix = d.pts.map(function (z) { return z.p; }).indexOf(p); col = ix === 1 ? po2.tc : ix === 2 ? po2.sc : po2.lc; }
-        out.push({ coordinate: function () { var y = s.priceToCoordinate(p); return y == null ? -100 : y; }, text: function () { return self.o.fmt(p); },
+        /* written as the price scale writes its own prices (no thousands commas), so a label is never wider than the scale's
+           own text and adding, selecting or finishing a drawing leaves the chart where it is, as in TradingView */
+        out.push({ coordinate: function () { var y = s.priceToCoordinate(p); return y == null ? -100 : y; }, text: function () { var pf = s.priceFormatter && s.priceFormatter(); return pf ? pf.format(p) : self.o.fmt(p); },
           textColor: function () { var m = /^#?([0-9a-f]{6})$/i.exec(col), v = m ? parseInt(m[1], 16) : 0xf7931a; return ((v >> 16) * 0.299 + ((v >> 8) & 255) * 0.587 + (v & 255) * 0.114) > 150 ? '#0b0b0c' : '#ffffff'; }, backColor: function () { return col; }, visible: function () { return on; }, tickVisible: function () { return on; } });
       });
     });
