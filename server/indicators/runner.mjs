@@ -121,6 +121,22 @@ async function candles(s, tf) {
   try { return [200, { k: await e }]; } catch { return [502, { error: 'no data' }]; }
 }
 
+// a perpetual contract's latest candles for /market, for visitors whose own network reaches no exchange (Iran, mostly):
+// asked again at most every 10 seconds per market and timeframe, whatever the number of visitors
+const live = new Map();
+async function liveCandles(s, tf) {
+  const k = MK.kindOf(s);
+  if (!k || k.kind !== 'perp' || !Object.prototype.hasOwnProperty.call(MK.TFX, tf) || !MK.tfOk(k, tf)) return [400, { error: 'bad' }];
+  const key = s + '|' + tf + '|' + Math.floor(Date.now() / 10e3);
+  let e = live.get(key);
+  if (!e) {
+    e = MK.marketRows(s, tf, Math.floor(Date.now() / 1000), []).then(r => { if (!r || !r.length) throw new Error('empty'); return r.slice(-1500); });
+    e.catch(() => { }); live.set(key, e);
+    while (live.size > 600) live.delete(live.keys().next().value);
+  }
+  try { return [200, { s, tf, k: await e }]; } catch { return [502, { error: 'no data' }]; }
+}
+
 // ---------------------------------------------------------------- the result store (latest result per market, timeframe, indicator)
 mkdirSync(path.join(DATA, 'res'), { recursive: true }); mkdirSync(path.join(DATA, 'scn'), { recursive: true });
 const fileKey = (...a) => a.map(x => encodeURIComponent(x)).join('~');
@@ -576,6 +592,11 @@ const api = http.createServer(async (req, res) => {
       const fit = {}; for (const id of Object.keys(SFIT)) fit[id] = SFIT[id].k;
       let names = []; try { names = page ? await page.evaluate(() => window.__names ? window.__names() : []) : []; } catch { }
       return send(res, req, 200, { at: diagAt, res: r, libs, fit, names }, { 'cache-control': 'no-store' });
+    }
+    if (p[1] === 'candles' && p.length === 2) {
+      if (!ORIGINS.includes(req.headers.origin)) return send(res, req, 403, { error: 'forbidden' });
+      const [st, o] = await liveCandles(u.searchParams.get('s') || '', u.searchParams.get('tf') || '');
+      return send(res, req, st, o, { 'cache-control': st === 200 ? 'public, max-age=5' : 'no-store' });
     }
     if (p[1] === 'list' && p.length === 2) { const L = await list(); return L ? send(res, req, 200, L) : proxySig(req, res, '/v1/list', ''); }
     const s = u.searchParams.get('s') || '', tf = u.searchParams.get('tf') || '';
