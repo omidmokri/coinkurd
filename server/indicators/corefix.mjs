@@ -11,7 +11,7 @@
 //   7. markets TradingView names outside the exchanges: CRYPTOCAP totals and dominance, US indices and ETFs, BTC
 //      network data, MVRV, XBT, 1000SHIB-style coins and A/B ratio tickers
 //   8. a script's own function named like its own type or a library alias: the function gets a new name (__f)
-export const CORE_VER = '2026-12-16f';   // a new one makes the server check the vault's failing scripts again
+export const CORE_VER = '2026-12-16g';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 1 + 2: own functions only block a rename; v5 reserved names
   ["  const ren = (s, from, to) => own.has(from) ? s : s.replace(",
@@ -312,7 +312,7 @@ export const CORE_FIXES = [
 //   d. a field of an older bar's object inside a call (nz(pivot[1].price)) (below)
 //   e. a name the engine never declared: the error says which kinds of code sit above it (his names become x) (below)
 //   f. a function the engine's first look missed: the script is read again with the full list of functions (below)
-//   g. a drawing method called on an na object (set_…, delete): nothing happens, as in Pine (below)
+//   g. a drawing method called on an na object (set_…, get_…, delete): nothing happens and get_… gives na, as in Pine (below)
 export const PINETS_FIXES = [
   // c. a loop variable named like a function or type (for pivot in …, for [i, ob] in …): its uses are renamed to
   //    pivot_var by the engine but the loop variable itself was not, so the script stopped with "pivot_var" undeclared
@@ -338,12 +338,12 @@ export const PINETS_FIXES = [
     + '{const TN_=' + T + ';if(!Z._s&&/Statement$|^VariableDeclaration$/.test(TN_.type)){Z._s=1;const B=(Z.message.split(String.fromCharCode(34))[1]||"").replace(/_var$/,""),N=w=>typeof w!="string"?"-":B&&w===B?"P":B&&w===B+"_var"?"P_var":B&&(w.endsWith("_"+B+"_var")||w.endsWith("_"+B))?w.split("_")[0]+"_"+(w.endsWith("_var")?"P_var":"P"):/^(param|init|call|get|set|let|const|var|params|pine|core|new|series|data)$/.test(w)?w:K(w),R=(n,d)=>!n||d>12?"~":n.type==="Identifier"?N(n.name):n.type==="Literal"?"0":n.type==="MemberExpression"?R(n.object,d+1)+(n.computed?"["+R(n.property,d+1)+"]":"."+N(n.property&&n.property.name)):n.type==="CallExpression"?R(n.callee,d+1)+"("+n.arguments.map(a=>R(a,d+1)).join(",")+")":n.type==="AssignmentExpression"?R(n.left,d+1)+"="+R(n.right,d+1):n.type==="ExpressionStatement"?R(n.expression,d):n.type==="VariableDeclaration"?n.kind+" "+n.declarations.map(x=>R(x.id,d+1)+"="+R(x.init,d+1)).join(","):n.type==="ConditionalExpression"?R(n.test,d+1)+"?"+R(n.consequent,d+1)+":"+R(n.alternate,d+1):/Binary|Logical/.test(n.type)?R(n.left,d+1)+n.operator+R(n.right,d+1):/^Array(Expression|Pattern)$/.test(n.type)?"["+n.elements.map(a=>R(a,d+1)).join(",")+"]":n.type==="UnaryExpression"?n.operator+R(n.argument,d+1):n.type==="ReturnStatement"?"return "+R(n.argument,d+1):/Function/.test(n.type)?"fn":n.type.replace(/Expression$/,"E");Z.message+="@@"+R(TN_,0).slice(0,320)+"@@";Z._N=N}if(!Z._a&&/Function/.test(TN_.type)){Z._a=1;const N=Z._N||K;Z.message+="##"+(TN_.id?N(TN_.id.name):"anon")+"("+(TN_.params||[]).map(x=>x.type==="Identifier"?N(x.name):x.type).join(",")+") n="+(TN_.body&&TN_.body.body?TN_.body.body.length:"e")+"##"}}'
     + 'Z.message+="<"+p.replace(/[^A-Za-z0-9._:()\\[\\]-]/g,"")}catch{}throw Z}}'],
   // g. a drawing method called on an na object (lines.get(0).set_xy2(…) while the slot is still na): Pine does nothing,
-  //    the engine stopped the whole script with "Cannot read properties of null". The set_… and delete calls in the
-  //    engine's own code for the script now skip an na object; a real object works as before.
+  //    the engine stopped the whole script with "Cannot read properties of null". The set_…, get_… and delete calls in
+  //    the engine's own code for the script now skip an na object (a get_… gives na); a real object works as before.
   [/return new Function\("",(\w)\)\(\)\}/,
-   (m, r) => 'return new Function("",' + r + '.replace(/\\.(set_\\w+|delete)\\(/g,"?.$1?.("))()}'],
+   (m, r) => 'return new Function("",' + r + '.replace(/\\.(set_\\w+|get_\\w+|delete)\\(/g,"?.$1?.("))()}'],
   [/new Function\("",`var _r = \$\{(\w)\}\n; return _r;`\)\(this\)/,
-   (m, p) => 'new Function("",`var _r = ${' + p + '.replace(/\\.(set_\\w+|delete)\\(/g,"?.$1?.(")}\n; return _r;`)(this)'],
+   (m, p) => 'new Function("",`var _r = ${' + p + '.replace(/\\.(set_\\w+|get_\\w+|delete)\\(/g,"?.$1?.(")}\n; return _r;`)(this)'],
   // f. a function the engine's first look missed (a name it learns only when it reaches the function): names used
   //    before that point were left as they were and later ones renamed, so a variable of that name went missing
   //    (pivot_var). The script is read again once with the full list of functions; nothing changes for other scripts.
