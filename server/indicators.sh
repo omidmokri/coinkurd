@@ -10,7 +10,7 @@
 #   4. gives the trade bot the EntekhabSignals strategy (paper money only; dry_run must stay true)
 # Indicator code stays in the vault; nothing here stores it. Real-money trading stays Omid's own decision.
 set -Eeuo pipefail
-COMMIT="52ff3dba81425212987affceead7ac3bdaa80b7f"
+COMMIT="6fc1d76f21e08263a18fa0fd76675bf873f3a6dc"
 VAULT_URL="https://entekhab-vault.omid-mokri.workers.dev"
 KEY=/etc/entekhab/runner-key.pem
 DIR=/opt/entekhab/indicators
@@ -49,7 +49,7 @@ ok "the vault let the server in (read-only runner sign-in)"
 say "2/5 runner files"
 mkdir -p "$DIR"; cd "$DIR"
 get() { curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/indicators/$1" -o "$1.new"; echo "$2  $1.new" | sha256sum -c --quiet || die "$1 did not match its checksum"; mv "$1.new" "$1"; }
-get runner.mjs 50c8d145ba3423154c47c1348c9f9f72f27f5b1257f8878640dd620112c5aa06
+get runner.mjs f7feac764304fd8a36d8e61c869f9404af187eb332ce505080fbc1fef8296c76
 get markets.mjs e73c21c8bd0bb40d76f21b5d352d84776ba5cf61fec6da93ef65c627ebb5b87b
 get corefix.mjs c56922ebb83bba4a0cdbf6e5b0d7d9b94ce377a90df5f52c5df11d53e2cf546e
 get Dockerfile 1aa8853a5334451558f5b360777ad72f9cd4c868ccbf27c9c8a67e72acfac3ec
