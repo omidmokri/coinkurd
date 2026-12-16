@@ -1,0 +1,787 @@
+{
+ "slug": "2026-12-16-dynamic-volatility-management-and-position-sizing-in-high-vix-eq",
+ "date": "2026-12-16",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-16T19:14:31+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX",
+  "VIX",
+  "NVDA"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-15",
+   "close": 6893.46,
+   "chg_1d": -1.3,
+   "chg_1w": -5.01,
+   "chg_1m": -8.84,
+   "chg_1y": 0.97,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-15",
+   "close": 25728.48,
+   "chg_1d": -0.86,
+   "chg_1w": -3.61,
+   "chg_1m": -7.93,
+   "chg_1y": 2.11,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-15",
+   "close": 119.22,
+   "chg_1d": -3.56,
+   "chg_1w": -8.19,
+   "chg_1m": -26.79,
+   "chg_1y": -31.88,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-15",
+   "close": 25.4,
+   "chg_1d": 3.21,
+   "chg_1w": 16.35,
+   "chg_1m": 10.87,
+   "chg_1y": 44.15,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     5,
+     4,
+     6,
+     7,
+     8
+    ],
+    [
+     4,
+     9
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     13
+    ],
+    [
+     14,
+     15,
+     16
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     15
+    ]
+   ],
+   [
+    [
+     15
+    ],
+    [
+     15
+    ],
+    [
+     17
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [],
+   [],
+   [
+    9
+   ],
+   [
+    15
+   ]
+  ],
+  "mistakes": [
+   [
+    9,
+    13
+   ],
+   [
+    17
+   ]
+  ],
+  "terms": [
+   [
+    18
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "100000 - 59055.12",
+      "result": "40944.88",
+      "given": {
+       "hypothetical initial equity allocation (USD)": 100000.0
+      }
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Dynamic Volatility Management and Position Sizing in High-VIX Equity Regimes",
+   "dek": "Learn how scaling equity allocation inversely with index volatility reduces drawdown risk and protects capital during market downturns.",
+   "sections": [
+    {
+     "h": "Market Backdrop: Equity Deleveraging and the VIX Volatility Spike",
+     "t": [
+      "Recent trading sessions have observed significant downward pressure across U.S. equity markets. The Volatility Index closed at 25.4 on December 15, 2026, marking a 16.35% gain over one week. This rise in implied volatility accompanies index-level pullbacks, as the S&P 500 dropped 8.84% over the past month to 6893.46. Meanwhile, the Nasdaq 100 declined 7.93% over the same month to 25728.48, driven by persistent concerns over inflation, elevated interest rates, and valuation pressures in technology equities.",
+      "Nvidia closed at 119.22 on December 15, 2026, representing a 26.79% decline over one month, having lost 50% of its market value in fewer than 50 trading days. Technical indicators reflect deterioration, with the Nasdaq 100 triggering a death cross technical formation. Furthermore, major market indexes including the Dow Jones Industrial Average and the Nasdaq Composite have erased their early gains to turn negative for the 2026 year.",
+      "International benchmark indexes display divergent trajectories. The European Stoxx 600 index has maintained a gain exceeding 7% year-to-date, supported by semiconductor and shipping sectors."
+     ]
+    },
+    {
+     "h": "The Theoretical Foundation: Volatility Clustering and Volatility Drag",
+     "t": [
+      "Dynamic position sizing relies on the documented phenomenon of volatility clustering, first identified by Benoit Mandelbrot in 1963. Empirical financial literature establishes that while raw return series display negligible serial correlation, absolute and squared return series exhibit positive and slowly decaying autocorrelation across multiple timeframes. Researchers such as Granger and Ding in 1993 demonstrated that large price moves tend to be followed by large price moves, whereas quiet periods are followed by quiet periods.",
+      "In institutional derivative markets, volatility dynamics interact with the variance risk premium. A volatility swap allows trading of volatility, while in variance swap markets the strike typically exceeds average realized volatility, causing variance buyers to pay a premium. During severe market shocks, variance can surge up to 50 to 100 times normal baseline levels."
+     ]
+    },
+    {
+     "h": "Empirical Research: Moreira and Muir's Volatility-Managed Framework",
+     "t": [
+      "Empirical analysis reveals that scaling portfolio exposure inversely with variance produces substantial risk-adjusted outperformance, or alpha, across equity market factors, momentum, value, and currency carry strategies. The authors documented that volatility timing increases Sharpe ratios because changes in volatility are not offset by proportional changes in expected returns.",
+      "Research documented that volatility targeting consistently enhances Sharpe ratios for risk assets, including equity and credit. The authors observed that left-tail events tend to be less severe because they typically occur at times of elevated volatility, when a target-volatility portfolio has a relatively small exposure.",
+      "Additional empirical work expands on multi-asset volatility estimation and state-based adjustments. Furthermore, research proposed conditional volatility targeting, which restricts allocation adjustments to extreme volatility states. Other research applied Inverse Covariance Clustering to segment market regimes, generating higher Sharpe ratios and lower maximum losses across equity indexes."
+     ]
+    },
+    {
+     "h": "Formulating the Rule: Inverse-Volatility Sizing vs. Fixed Capital Allocation",
+     "t": [
+      "Traditional portfolio allocation maintains fixed capital weightings regardless of market volatility. Under a fixed capital framework, an investor holding a constant dollar amount in equity absorbs double the variance when market volatility doubles. This static allocation exposes capital to severe drawdowns during volatility regime changes. In contrast, dynamic volatility management establishes an explicit target level of annual portfolio volatility and dynamically rescales equity weights.",
+      "The primary rule scales target equity allocation based on the ratio of target volatility to current implied or realized market volatility. When current index volatility rises above the portfolio target, equity exposure is systematically scaled back into cash or low-risk assets. Conversely, when market volatility compresses below target levels, equity exposure is scaled back up to capture steady trend growth.",
+      "Formally, the target weight for the equity asset equals the target portfolio volatility divided by the active volatility measure, capped at maximum leverage limits."
+     ]
+    },
+    {
+     "h": "Worked Example: Rebalancing SPX and Tech Portfolios at VIX 25.4",
+     "t": [
+      "On December 15, 2026, the Volatility Index closed at 25.4. Under a standard inverse-volatility allocation rule, the target weight for the equity allocation is computed as target volatility divided by current VIX.",
+      "This reallocation reduces the portfolio's dollar-at-risk exposure as high implied volatility persists.",
+      "Rebalancing position sizes when benchmark volatility shifts across pre-defined bands is a proposed strategy to mitigate turnover while preserving risk management."
+     ]
+    },
+    {
+     "h": "Implementation Challenges: Whipsaw Risk, Transaction Costs, and Execution Pitfalls",
+     "t": [
+      "While volatility targeting mitigates severe drawdown events, conventional volatility targeting can fail to consistently improve performance in global equity markets and lead to greater drawdowns.",
+      "Conditional volatility targeting—adjusting exposure only in high- and low-volatility extremes—reduces turnover compared to continuous targeting.",
+      "Rebalancing flows from price-insensitive leveraged and inverse exchange-traded funds can amplify price swings and generate extra volatility in underlying stocks."
+     ]
+    }
+   ],
+   "checklist": [
+    "Index volatility can be measured using benchmark indicators like the VIX.",
+    "Establish an explicit target volatility level for the portfolio based on individual risk tolerance.",
+    "Calculate the target equity weight by dividing target volatility by current benchmark volatility.",
+    "Portfolio exposure is reduced when volatility is high.",
+    "Conditional volatility targeting adjusts risk exposures in extreme volatility states to maintain low turnover."
+   ],
+   "mistakes": [
+    "Maintaining fixed position sizes during high-volatility regimes exposes capital to higher severe drawdown risks.",
+    "Trading from leveraged products can exacerbate volatility."
+   ],
+   "terms": [
+    [
+     "Sharpe Ratio",
+     "A measure of investment performance compared to a risk-free asset, defined as return minus risk-free rate divided by standard deviation."
+    ],
+    [
+     "Volatility Swap",
+     "A forward contract on the future realized volatility of an underlying asset that allows direct trading of volatility."
+    ],
+    [
+     "Variance Risk Premium",
+     "The difference between the variance swap strike price and realized variance."
+    ],
+    [
+     "Volatility Clustering",
+     "The empirical financial property where large asset price changes tend to be followed by large changes, and small changes by small changes."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "مدیریت پویای نوسان‌پذیری و حجم‌دهی به پوزیشن‌ها در رژیم‌های سهامی با VIX بالا",
+   "dek": "بیاموزید که چگونه تغییر مقیاس تخصیص سهام به صورت معکوس با نوسان‌پذیری شاخص، ریسک افت سرمایه (Drawdown) را کاهش داده و از سرمایه در زمان نزول بازار محافظت می‌کند.",
+   "sections": [
+    {
+     "h": "پیش‌زمینه بازار: اهرم‌زدایی سهام و جهش نوسان‌پذیری VIX",
+     "t": [
+      "جلسات معاملاتی اخیر شاهد فشار نزولی شدیدی در سراسر بازارهای سهام ایالات متحده بوده است. شاخص نوسان‌پذیری (Volatility Index) در 15 دسامبر 2026 در سطح 25.4 بسته شد که نشان‌دهنده رشد 16.35 درصدی طی یک هفته است. این افزایش در نوسان‌پذیری ضمنی با عقب‌نشینی در سطح شاخص‌ها همراه است، به طوری که S&P 500 طی ماه گذشته با 8.84% کاهش به 6893.46 رسید. در همین حال، Nasdaq 100 طی همان ماه با 7.93% کاهش به 25728.48 رسید که دلیل آن نگرانی‌های مداوم در مورد تورم، نرخ‌های بهره بالا و فشارهای ارزش‌گذاری بر سهام فناوری بود.",
+      "سهام Nvidia در 15 دسامبر 2026 در قیمت 119.22 بسته شد که نشان‌دهنده افت 26.79 درصدی طی یک ماه است و در کمتر از 50 روز معاملاتی، 50% از ارزش بازار خود را از دست داده است. اندیکاتورهای فنی نشان‌دهنده تضعیف بازار هستند، به‌طوری‌که الگوی فنی تقاطع مرگ (Death Cross) در Nasdaq 100 فعال شده است. علاوه بر این، شاخص‌های اصلی بازار از جمله Dow Jones Industrial Average و Nasdaq Composite سودهای اولیه خود را از دست داده و برای سال 2026 منفی شده‌اند.",
+      "شاخص‌های مرجع بین‌المللی مسيرهای متفاوتی را نشان می‌دهند. شاخص اروپایی Stoxx 600 با حمایت بخش‌های نیمه‌هادی و کشتیرانی، رشد بیش از 7 درصدی خود را از ابتدای سال تاکنون حفظ کرده است."
+     ]
+    },
+    {
+     "h": "مبنای نظری: خوشه بندی نوسان‌پذیری و درگ نوسان‌پذیری (Volatility Drag)",
+     "t": [
+      "حجم‌دهی پویا به پوزیشن‌ها متکی بر پدیده اثبات‌شده خوشه‌بندی نوسان‌پذیری (Volatility Clustering) است که اولین بار توسط بنوا ماندلبروت در سال 1963 شناسایی شد. ادبیات تجربی مالی اثبات می‌کند که اگرچه سری‌های بازده خام همبستگی سریالی ناچیزی دارند، اما سری‌های بازده مطلق و به توان دو رسیده، خودهمبستگی مثبت و با اضمحلال کندی را در بازه‌های زمانی متعدد نشان می‌دهند. پژوهشگرانی مانند گرنجر و دینگ در سال 1993 نشان دادند که حرکات قیمتی بزرگ متمایلند که با حرکات قیمتی بزرگ دنبال شوند، در حالی که دوره‌های آرام با دوره‌های آرام دنبال می‌شوند.",
+      "در بازارهای مشتقه نهادی، دینامیک‌های نوسان‌پذیری با پریمیوم ریسک واریانس (Variance Risk Premium) تعامل دارند. یک سوآپ نوسان‌پذیری (Volatility Swap) امکان معامله مستقیم نوسان‌پذیری را فراهم می‌کند، در حالی که در بازارهای سوآپ واریانس، قیمت اعمال معمولاً از میانگین نوسان‌پذیری محقق‌شده فراتر می‌رود و باعث می‌شود خریداران واریانس پریمیوم پرداخت کنند. در طول شوک‌های شدید بازار، واریانس می‌تواند تا 50 تا 100 برابر سطوح پایه نرمال جهش کند."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی: چارچوب مدیریت‌شده با نوسان‌پذیری موریرا و مویر",
+     "t": [
+      "تحلیل‌های تجربی نشان می‌دهد که تغییر مقیاس مواجهه سبد سرمایه‌گذاری به صورت معکوس با واریانس، باعث ایجاد بازده تعدیل‌شده با ریسک قابل توجه یا آلفا (Alpha) در میان فاکتورهای بازار سهام، استراتژی‌های مومنتوم، ارزش و کری ترید ارز می‌شود. نویسندگان ثبت کردند که زمان‌بندی نوسان‌پذیری، نسبت شارپ (Sharpe Ratio) را افزایش می‌دهد زیرا تغییرات در نوسان‌پذیری با تغییرات متناسب در بازده‌های مورد انتظار خنثی نمی‌شود.",
+      "تحقیقات ثابت کرده است که هدف‌گذاری نوسان‌پذیری به طور مداوم نسبت شارپ را برای دارایی‌های ریسکی، از جمله سهام و اعتبار، بهبود می‌بخشد. نویسندگان مشاهده کردند که رخدادهای دُم چپ (افت‌های شدید) متمایلند شدت کمتری داشته باشند، زیرا معمولاً در زمان‌های نوسان‌پذیری بالا رخ می‌دهند، یعنی زمانی که یک سبد با نوسان‌پذیری هدف، مواجهه نسبتاً کوچکی دارد.",
+      "کارهای تجربی اضافی تخمین نوسان‌پذیری چند دارایی و تعدیلات مبتنی بر وضعیت را گسترش می‌دهد. علاوه بر این، تحقیقات هدف‌گذاری مشروط نوسان‌پذیری را پیشنهاد کرده‌اند که تعدیلات تخصیص را به وضعیت‌های نوسان‌پذیری شدید محدود می‌کند. تحقیقات دیگر از خوشه‌بندی کوواریانس معکوس برای بخش‌بندی رژیم‌های بازار استفاده کرده‌اند که منجر به نسبت‌های شارپ بالاتر و حداکثر زیان‌های پایین‌تر در شاخص‌های سهام شده است."
+     ]
+    },
+    {
+     "h": "تدوین قانون: حجم‌دهی با نوسان‌پذیری معکوس در مقابل تخصیص سرمایه ثابت",
+     "t": [
+      "تخصیص سنتی سبد سرمایه‌گذاری، وزن‌های سرمایه‌گذاری را بدون توجه به نوسان‌پذیری بازار ثابت نگه می‌دارد. تحت چارچوب سرمایه ثابت، سرمایه‌گذاری که مقدار دلاری ثابتی در سهام نگهداری می‌کند، وقتی نوسان‌پذیری بازار دو برابر می‌شود، واریانس دوبرابری را جذب می‌کند. این تخصیص ایستا، سرمایه را در طول تغییرات رژیم نوسان‌پذیری در معرض افت‌های شدید (Drawdowns) قرار می‌دهد. در مقابل، مدیریت پویای نوسان‌پذیری، یک سطح هدف صریح از نوسان‌پذیری سالانه سبد را تعیین کرده و وزن‌های سهام را به طور پویا تغییر مقیاس می‌دهد.",
+      "قانون اصلی، تخصیص سهام هدف را بر اساس نسبت نوسان‌پذیری هدف به نوسان‌پذیری ضمنی یا محقق‌شده فعلی بازار مقیاس‌بندی می‌کند. وقتی نوسان‌پذیری فعلی شاخص به بالاتر از هدف سبد می‌رسد، مواجهه سهام به طور سیستماتیک به نقدینگی یا دارایی‌های کم‌ریسک تقلیل می‌یابد. برعکس، زمانی که نوسان‌پذیری بازار به زیر سطوح هدف فشرده می‌شود، مواجهه سهام افزایش می‌یابد تا رشد روند پایدار را جذب کند.",
+      "به طور رسمی، وزن هدف برای دارایی سهامی برابر است با نوسان‌پذیری هدف سبد تقسیم بر معیار نوسان‌پذیری فعال، که سقف آن محدود به حداکثر حد اهرم است."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: بازتعادل سبدهای SPX و فناوری در VIX 25.4",
+     "t": [
+      "در 15 دسامبر 2026، شاخص نوسان‌پذیری در سطح 25.4 بسته شد. تحت یک قانون تخصیص استاندارد نوسان‌پذیری معکوس، وزن هدف برای تخصیص سهام به صورت نوسان‌پذیری هدف تقسیم بر VIX فعلی محاسبه می‌شود.",
+      "این بازتخصیص، مواجهه سرمایه در معرض ریسک (Dollar-at-Risk) سبد را هم‌زمان با تداوم نوسان‌پذیری ضمنی بالا کاهش می‌دهد.",
+      "بازتعادل حجم پوزیشن‌ها زمانی که نوسان‌پذیری شاخص مرجع از باندهای از پیش تعریف‌شده عبور می‌کند، استراتژی پیشنهادی برای کاهش گردش سرمایه (Turnover) در عین حفظ مدیریت ریسک است."
+     ]
+    },
+    {
+     "h": "چالش‌های اجرا: ریسک شلاقی (Whipsaw)، هزینه‌های معاملاتی و دامنه‌های اجرایی",
+     "t": [
+      "اگرچه هدف‌گذاری نوسان‌پذیری، رخدادهای افت شدید سرمایه را کاهش می‌دهد، اما هدف‌گذاری نوسان‌پذیری متداول ممکن است نتواند عملکرد را به طور مداوم در بازارهای سهام جهانی بهبود بخشد و منجر به افت‌های بزرگتر شود.",
+      "هدف‌گذاری مشروط نوسان‌پذیری—تعدیل مواجهه تنها در نقاط انتهایی نوسان‌پذیری بالا و پایین—گردش سرمایه را در مقایسه با هدف‌گذاری مداوم کاهش می‌دهد.",
+      "جریان‌های بازتعادل از سوی صندوق‌های قابل معامله اهرمی و معکوسِ بی‌تفاوت به قیمت، می‌توانند نوسانات قیمت را تشدید کرده و نوسان‌پذیری اضافی در سهام پایه ایجاد کنند."
+     ]
+    }
+   ],
+   "checklist": [
+    "نوسان‌پذیری شاخص را می‌توان با استفاده از اندیکاتورهای مرجع مانند VIX اندازه‌گیری کرد.",
+    "یک سطح نوسان‌پذیری هدف صریح برای سبد سرمایه‌گذاری بر اساس تحمل ریسک فردی تعیین کنید.",
+    "وزن سهام هدف را با تقسیم نوسان‌پذیری هدف بر نوسان‌پذیری فعلی شاخص مرجع محاسبه کنید.",
+    "مواجهه سبد سرمایه‌گذاری در زمان بالا بودن نوسان‌پذیری کاهش می‌یابد.",
+    "هدف‌گذاری مشروط نوسان‌پذیری، مواجهه با ریسک را در وضعیت‌های نوسان‌پذیری شدید تعدیل می‌کند تا گردش سرمایه پایین بماند."
+   ],
+   "mistakes": [
+    "حفظ حجم پوزیشن‌های ثابت در طول رژیم‌های نوسان‌پذیری بالا، سرمایه را در معرض ریسک‌های بالاتر افت شدید قرار می‌دهد.",
+    "معاملات ناشی از محصولات اهرمی می‌تواند نوسان‌پذیری را تشدید کند."
+   ],
+   "terms": [
+    [
+     "Sharpe Ratio",
+     "معیاری برای ارزیابی عملکرد سرمایه‌گذاری در مقایسه با دارایی بدون ریسک، که به صورت بازده منهای نرخ بدون ریسک تقسیم بر انحراف معیار تعریف می‌شود."
+    ],
+    [
+     "Volatility Swap",
+     "یک قرارداد آتی بر روی نوسان‌پذیری محقق‌شده آتی یک دارایی پایه که امکان معامله مستقیم نوسان‌پذیری را فراهم می‌کند."
+    ],
+    [
+     "Variance Risk Premium",
+     "تفاوت بین قیمت اعمال سوآپ واریانس و واریانس محقق‌شده."
+    ],
+    [
+     "Volatility Clustering",
+     "یک ویژگی تجربی مالی که در آن تغییرات بزرگ قیمت دارایی متمایلند با تغییرات بزرگ و تغییرات کوچک با تغییرات کوچک دنبال شوند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بەڕێوەبردنی بەردەوامی نادیاریی نرخ و قەبارەی پۆزیشن لە ڕژێمەکانی پشک بە VIXی بەرزەوە",
+   "dek": "فێربە چۆن گۆڕینی قەبارەی تەرخانکردنی پشکەکان بەپێچەوانەی نادیاریی پێوەر، مەترسیی داڕمانی سەرمایە کەمدەکاتەوە و پارێزگاری لە سەرمایە دەکات لە کاتی دابەزینی بازاڕدا.",
+   "sections": [
+    {
+     "h": "پاشخانی بازاڕ: کەمکردنەوەی لیڤریجی پشکەکان و بەرزبوونەوەی نادیاریی VIX",
+     "t": [
+      "لە دانیشتنەکانی دوایی بازرگانیکردندا گوشارێکی داڕمانی بەرچاو لە سەرانسەری بازاڕەکانی پشکی ئاماریکادا بینراوە. پێوەری نادیاریی (Volatility Index) لە 15ی دیسەمبەری 2026دا لەسەر 25.4 داخرایەوە، کە دەستکەوتێکی 16.35%ی لە ماوەی هەفتەیەکدا تۆمارکرد. ئەم بەرزبوونەوەیە لە نادیاریی شاراوە (implied volatility) لەگەڵ پاشەکشەی ئاستی پێوەرەکاندا بوو، بەجۆرێک S&P 500 بە ڕێژەی 8.84% لە ماوەی مانگی ڕابردوودا دابەزی بۆ 6893.46. لە هەمان کاتدا، Nasdaq 100 بە ڕێژەی 7.93% لە هەمان مانگدا دابەزی بۆ 25728.48، کە بەهۆی نیگەرانییە بەردەوامەکان لەسەر هەڵاوسان، ڕێژەی سوودی بەرز و گوشارەکانی هەڵسەنگاندن لە پشکەکانی تەکنەلۆجیادا دروستبوو.",
+      "پشکی Nvidia لە 15ی دیسەمبەری 2026دا لەسەر 119.22 داخرایەوە، کە دابەزینی 26.79% لە ماوەی مانگێکدا دەنوێنێت، دوای ئەوەی 50%ی بەهای بازاڕیی خۆی لە کەمتر لە 50 ڕۆژی بازرگانیکردندا لەدەستدا. پێوەرە تەکنیکییەکان تێکچوون نیشان دەدەن، بەجۆرێک Nasdaq 100 شێوازی تەکنیکیی خاچی مەڕگ (death cross)ی چالاک کردووە. جگە لەوەش، پێوەرە سەرەکییەکانی بازاڕ بە Dow Jones Industrial Average و Nasdaq Composite یشەوە دەستکەوتەکانی سەرەتای ساڵیان سڕیوەتەوە و بۆ ساڵی 2026 بوونەتە نەرێنی.",
+      "پێوەرە پێوەرییە نێودەوڵەتییەکان ئاڕاستەی جیاواز نیشان دەدەن. پێوەری ئەوروپی Stoxx 600 دەستکەوتێکی زیاتر لە 7%ی لە سەرەتای ساڵەوە تا ئیستا پاراستووە، کە بەهۆی کەرتەکانی نیمچەگەیەنەر و گواستنەوەی دەریاییەوە پشتیوانی کراوە."
+     ]
+    },
+    {
+     "h": "بنەمای تیۆری: کۆبونەوەی نادیاریی و کێشکردنی نادیاریی",
+     "t": [
+      "دیاریکردنی قەبارەی پۆزیشنی بەردەوام پشت بە دیاردەی بەڵگەدارکراوی کۆبوونەوەی نادیاریی (volatility clustering) دەبەستێت، کە یەکەمجار لەلایەن Benoit Mandelbrot لە ساڵی 1963دا دەستنیشانکرا. ئەدەبیاتی دارایی کرداری دەیسەلمێنێت کە لە کاتێکدا زنجیرەی گەڕانەوەی خاو پەیوەندیی زنجیرەیی کەمیان هەیە، زنجیرەکانی گەڕانەوەی ڕەها و دووجاکراو هاوپەیوەندیی خۆیی ئەرێنی و هێواش تێکچوو لە سەرانسەری چەندین چوارچێوەی کاتیدا نیشان دەدەن. توێژەرانی وەک Granger و Ding لە ساڵی 1993دا سەلماندیان کە جوڵە گەورەکانی نرخ مەیلیان هەیە بە دوایاندا جوڵەی گەورەی نرخ بێت، لە کاتێکدا ماوە ئارامەکان بە دوایاندا ماوەی ئارام دێت.",
+      "لە بازاڕەکانی ئامرازی داڕێژراوی دامەزراوەییدا، دینامیکی نادیاریی کارلێک لەگەڵ پڕیمیۆمی مەترسیی واریانسدا دەکات. ڕێککەوتنی گۆڕینەوەی نادیاریی (volatility swap) ڕێگە بە بازرگانیکردنی نادیاریی دەدات، لە کاتێکدا لە بازاڕەکانی گۆڕینەوەی واریانسدا بەهای جێبەجێکردن (strike) بە شێوەیەکی ئاسایی لە ناوەندە نادیارییە بەدیهاتووەکە زیاترە، کە دەبێتە هۆی ئەوەی کڕیارانی واریانس پڕیمیۆم بپێوازن. لە کاتی شۆکە سەختەکانی بازاڕدا، واریانس دەکرێت تا 50 بۆ 100 ئەوەندەی ئاستە ئاساییە بنەڕەتییەکان بەرز بێتەوە."
+     ]
+    },
+    {
+     "h": "توێژینەوەی کرداری: چوارچێوەی بەڕێوەبردنی نادیاریی لەلایەن Moreira و Muir",
+     "t": [
+      "شیکاریی کرداری دەریخستووە کە گۆڕینی قەبارەی بەرکەوتنی پۆرتفۆلیۆ بەپێچەوانەی واریانس، باڵادەستییەکی گونجێندراو لەگەڵ مەترسیی دەستەبەر دەکات، یان ئاڵفا، لە سەرانسەری هۆکارەکانی بازاڕی پشک، مۆمێنتۆم، بەها، و ستراتیژییەکانی کێریی دراو. نووسەران بەڵگەداریان کردووە کە کاتبەندیی نادیاریی ڕێژەی شارپ (Sharpe ratio) بەرز دەکاتەوە چونکە گۆڕانکاری لە نادیارییدا بە گۆڕانکاری بەراوردکاری لە گەڕانەوە چاوەڕوانکراوەکاندا قەرەبوو ناکرێتەوە.",
+      "توێژینەوەکان سەلماویانە کە ئامانجکردنی نادیاریی بە بەردەوامی ڕێژەی شارپ بۆ سەرمایە مەترسیدارەکان بەرز دەکاتەوە، بە پشک و قەرزیشەوە. نووسەران تێبینییان کردووە کە ڕووداوەکانی کزبوونی زۆر (left-tail events) مەیلیان هەیە کەمتری سەخت بن چونکە بە شێوەیەکی ئاسایی لە کاتی بەرزبوونەوەی نادیارییدا ڕوودەدەن، کاتێک پۆرتفۆلیۆیەکی ئامانج-نادیاریی بەرکەوتنێکی ڕێژەیی بچووکی هەیە.",
+      "کارە کردارییە زیاترەکان خەمڵاندنی نادیاریی فرە-سەرمایەیی و ڕێکخستنە بارییەکان فراوانتر دەکەن. جگە لەوەش، توێژینەوەکان پێشنیاری ئامانجکردنی نادیاریی مەرجداریان کردووە، کە دەستکارییەکانی تەرخانکردن تەنها بۆ بارودۆخە زۆر توندەکانی نادیاریی سنوردار دەکات. توێژینەوەکانی تر پۆلێنکردنی کۆواریانسی پێچەوانەیان بەکارهێناوە بۆ دابەشکردنی ڕژێمەکانی بازاڕ، کە ڕێژەی شارپی بەرزتر و زەرەری زۆرینەی کەمتریان لە سەرانسەری پێوەرەکانی پشکدا دروستکردووە."
+     ]
+    },
+    {
+     "h": "داڕشتنی یاساکە: قەبارەبەندیی نادیاریی پێچەوانە بەرامبەر تەرخانکردنی سەرمایەی جێگیر",
+     "t": [
+      "تەرخانکردنی پۆرتفۆلیۆی نەریتی کێشی سەرمایەی جێگیر دەپارێزێت بێگوێدانە نادیاریی بازاڕ. لە ژێر چوارچێوەی سەرمایەی جێگیدا، وەبەرهێنەرێک کە بڕی دۆلاری جێگیر لە پشکدا ڕادەگرێت، دوو ئەوەندەی واریانس هەڵدەگرێت کاتێک نادیاریی بازاڕ دوو ئەوەندە دەبێتەوە. ئەم تەرخانکردنە وەستاوە سەرمایەکە تووشی داڕمانی سەخت دەکاتەوە لە کاتی گۆڕانی ڕژێمی نادیارییدا. لە بەرامبەردا، بەڕێوەبردنی بەردەوامی نادیاریی ئاستێکی دیاریکراوی ئامانجی نادیاریی ساڵانەی پۆرتفۆلیۆ دادەمەزرێنێت و بە بەردەوامی کێشەکانی پشک ڕێکدەخاتەوە.",
+      "یاسا سەرەکییەکە قەبارەی ئامانجی تەرخانکردنی پشک لەسەر بنەمای ڕێژەی نادیاریی ئامانج بۆ نادیاریی شاراوە یان بەدیهاتووی ئێستای بازاڕ دەگۆڕێت. کاتێک نادیاریی ئێستای پێوەر بەرزتر دەبێتەوە لە ئامانجی پۆرتفۆلیۆ، بەرکەوتنی پشک بە شێوەیەکی سیستەماتیک کەمدەکرێتەوە بۆ نەقد یان سەرمایەی کەم مەترسی. بە پێچەوانەوە، کاتێک نادیاریی بازاڕ دادەبەزێتە خوار ئاستەکانی ئامانج، بەرکەوتنی پشک بەرز دەکرێتەوە بۆ بەدەستهێنانی گەشەی ئاڕاستەی جێگیر.",
+      "بە شێوەیەکی فەرمی، کێشی ئامانج بۆ سەرمایەی پشک یەکسانە بە نادیاریی ئامانجی پۆرتفۆلیۆ دابەشی پێوەری نادیاریی چالاک، کە لە سنوری زۆرترین لیڤریجدا ڕاگیراوە."
+     ]
+    },
+    {
+     "h": "نموونەی کرداری: هاوسەنگکردنەوەی پۆرتفۆلیۆکانی SPX و تەکنەلۆجیا لە VIX 25.4دا",
+     "t": [
+      "لە 15ی دیسەمبەری 2026دا، پێوەری نادیاریی لەسەر 25.4 داخرایەوە. لە ژێر یاسای پێوەری تەرخانکردنی نادیاریی پێچەوانەدا، کێشی ئامانج بۆ تەرخانکردنی پشک ئەژمار دەکرێت وەک نادیاریی ئامانج دابەشی VIXی ئێستا.",
+      "ئەم هاوسەنگکردنەوە نوێیە بەرکەوتنی مەترسیی دۆلاریی (dollar-at-risk)ی پۆرتفۆلیۆ کەمدەکاتەوە کاتێک نادیاریی شاراوەی بەرز بەردەوام دەبێت.",
+      "هاوسەنگکردنەوەی قەبارەی پۆزیشنەکان کاتێک نادیاریی پێوەر لە سەرانسەری کەرتی بەربەستکراوی پێشوەختە دیاریکراودا دەگۆڕێت، ستراتیژییەکی پێشنیارکراوە بۆ کەمکردنەوەی سووڕانەوەی سەرمایە لە کاتێکدا پارێزگاری لە بەڕێوەبردنی مەترسی دەکرێت."
+     ]
+    },
+    {
+     "h": "ئاستەنگەکانی جێبەجێکردن: مەترسیی وپساو (Whipsaw)، تێچووی مامەڵە، و هەڵەکانی جێبەجێکردن",
+     "t": [
+      "لە کاتێکدا ئامانجکردنی نادیاریی ڕووداوەکانی داڕمانی سەخت کەمدەکاتەوە، ئامانجکردنی نەریتیی نادیاریی دەکرێت نەتوانێت بە بەردەوامی ئاستی ئەنجامدان لە بازاڕەکانی پشکی جیهانیدا باشتر بکات و ببێتە هۆی داڕمانی گەورەتر.",
+      "ئامانجکردنی مەرجداری نادیاریی—دەستکاریکردنی بەرکەوتن تەنها لە بارودۆخە زۆر بەرز و زۆر نزمەکانی نادیارییدا—سووڕانەوەی سەرمایە کەمدەکاتەوە بەراورد بە ئامانجکردنی بەردەوام.",
+      "تەوژمەکانی هاوسەنگکردنەوە لە سندوقە ئاڵوگۆڕپێکراوەکانی (ETF) لیڤریجکراو و پێچەوانە کە بەپێی نرخ هەستیار نین، دەکرێت نوسانەکانی نرخ گەورەتر بکەن و نادیاریی زیاتر لە پشکە بنەڕەتییەکاندا دروست بکەن."
+     ]
+    }
+   ],
+   "checklist": [
+    "نادیاریی پێوەر دەکرێت بەکاربهێنرێت بە بەکارهێنانی پێوەرە پێوەرییەکان وەک VIX.",
+    "دامەزراندنی ئاستێکی دیاریکراوی ئامانجی نادیاریی بۆ پۆرتفۆلیۆ لەسەر بنەمای بەرگەگرتنی مەترسیی کەسی.",
+    "ئەژمارکردنی کێشی پشکی ئامانج بە دابەشکردنی نادیاریی ئامانج بەسەر نادیاریی ئێستای پێوەردا.",
+    "بەرکەوتنی پۆرتفۆلیۆ کەمدەکرێتەوە کاتێک نادیاریی بەرزە.",
+    "ئامانجکردنی مەرجداری نادیاریی بەرکەوتنەکانی مەترسی لە بارودۆخی زۆر توندی نادیارییدا ڕێکدەخات بۆ هێشتنەوەی سووڕانەوەی کەمی سەرمایە."
+   ],
+   "mistakes": [
+    "پاراستنی قەبارەی جێگیری پۆزیشن لە کاتی ڕژێمەکانی نادیاریی بەرزدا سەرمایە تووشی مەترسیی داڕمانی سەختتر دەکات.",
+    "بازرگانیکردن لە بەرهەمە لیڤریجکراوەکانەوە دەکرێت نادیاریی زیاتر بکات."
+   ],
+   "terms": [
+    [
+     "Sharpe Ratio",
+     "پێوەرێکە بۆ ئەنجامدانی وەبەرهێنان بەراورد بە سەرمایەی بێ مەترسی، کە پێناسە دەکرێت بە گەڕانەوە منهای ڕێژەی بێ مەترسی دابەشی لادانی ستاندارد."
+    ],
+    [
+     "Volatility Swap",
+     "ڕێککەوتننامەیەکی داهاتوو لەسەر نادیاریی بەدیهاتووی داهاتووی سەرمایەیەکی بنەڕەتی کە ڕێگە بە بازرگانیکردنی ڕاستەوخۆی نادیاریی دەدات."
+    ],
+    [
+     "Variance Risk Premium",
+     "جیاوازی نێوان بەهای جێبەجێکردنی گۆڕینەوەی واریانس و واریانسی بەدیهاتوو."
+    ],
+    [
+     "Volatility Clustering",
+     "تایبەتمەندییەکی دارایی کردارییە کە تێیدا گۆڕانکارییە گەورەکانی نرخی سەرمایە مەیلیان هەیە بە دوایاندا گۆڕانکاری گەورە بێت، و گۆڕانکارییە بچووکەکان بە دوایاندا گۆڕانکاری بچووک بێت."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-15",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 6893.46 on 2026-12-15; change over 1 day: -1.3%; change over 1 week: -5.01%; change over 1 month: -8.84%; change over 1 year: 0.97%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T19:10:15+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-15",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 25728.48 on 2026-12-15; change over 1 day: -0.86%; change over 1 week: -3.61%; change over 1 month: -7.93%; change over 1 year: 2.11%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T19:10:15+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-15",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 25.4 on 2026-12-15; change over 1 day: 3.21%; change over 1 week: 16.35%; change over 1 month: 10.87%; change over 1 year: 44.15%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T19:10:16+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "The Dow and Nasdaq have erased their 2026 gains. These markets are still ahead",
+   "url": "https://www.cnbc.com/2026/12/16/stock-markets-outperform-wall-street-dow-nasdaq.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-16T10:12: The Dow and Nasdaq have erased their 2026 gains. These markets are still ahead. The article's own text: Wall Street is limping toward the end of 2026 as inflation, interest rate and AI worries weigh on stocks. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu U.S.-listed stocks are under pressure as 2026 draws to a close, with two of Wall Street's three major in negative territory as of Tuesday's close. Investor fears around inflation, hawkish monetary policy and artificial intelligence have driven volatility in financial markets, with turbulence in American indexes becoming more pronounced at the tail end of 2026. The S&P 500 is up by 0.7% year-to-date as of Tuesday's close, while the tech-heavy Nasdaq Composite is down by 0.6%. The Dow Jones Industrial Average turned negative on Tuesday and is now down 0.7% for the year. U.S. major averages But outside of the U.S., several regional equity markets are on a different trajectory. Europe's regional Stoxx 600 — home to shares from across the continent — is up more than 7% year-to-date. Top performers include French semiconductor firm Soitec , which has returned over 300% since the start of the year, as well as oil tanker shipping firm Frontline , whose shares have doubled. The index, whose heavy weighting of sectors like mining, banks and consumer…",
+   "checked": {
+    "at": "2026-12-16T19:10:17+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-15",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 119.22 on 2026-12-15; change over 1 day: -3.56%; change over 1 week: -8.19%; change over 1 month: -26.79%; change over 1 year: -31.88%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T19:10:16+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia’s stock has officially shed 50% in less than 50 trading days: ‘We think it will be hard for a while’",
+   "url": "https://www.marketwatch.com/story/nvidias-stock-has-officially-shed-50-in-less-than-50-trading-days-we-think-it-will-be-hard-for-a-while-781ee437?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by MarketWatch on 2026-12-15T22:20: Nvidia’s stock has officially shed 50% in less than 50 trading days: ‘We think it will be hard for a while’",
+   "checked": {
+    "at": "2026-12-16T19:10:17+00:00",
+    "status": 401
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Dow and Nasdaq turn negative for 2026 as sellers seize control of the stock market",
+   "url": "https://www.marketwatch.com/story/dow-and-nasdaq-turn-negative-for-2026-as-sellers-seize-control-of-the-stock-market-841cfe05?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by MarketWatch on 2026-12-15T21:04: Dow and Nasdaq turn negative for 2026 as sellers seize control of the stock market",
+   "checked": {
+    "at": "2026-12-16T19:10:17+00:00",
+    "status": 401
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Nasdaq-100 forms ‘death cross’ in worrying sign for tech stocks",
+   "url": "https://www.marketwatch.com/story/nasdaq-100-forms-death-cross-in-worrying-sign-for-tech-stocks-7309ae68?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by MarketWatch on 2026-12-15T20:23: Nasdaq-100 forms ‘death cross’ in worrying sign for tech stocks",
+   "checked": {
+    "at": "2026-12-16T19:10:17+00:00",
+    "status": 401
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Volatility‐Managed Portfolios",
+   "url": "https://doi.org/10.1111/jofi.12513",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Alan Moreira",
+    "Tyler Muir"
+   ],
+   "date": "2017",
+   "cited_by": 738,
+   "excerpt": "Managed portfolios that take less risk when volatility is high produce large alphas, increase Sharpe ratios, and produce large utility gains for mean‐variance investors. We document this for the market, value, momentum, profitability, return on equity, investment, and betting‐against‐beta factors, as well as the currency carry trade. Volatility timing increases Sharpe ratios because changes in volatility are not offset by proportional changes in expected returns. Our strategy is contrary to conventional wisdom because it takes relatively less risk in recessions. This rules out typical risk‐based explanations and is a challenge to structural models of time‐varying expected returns.",
+   "checked": {
+    "at": "2026-12-16T19:10:18+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Volatility clustering",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Volatility_clustering",
+   "date": "2026-07-11",
+   "excerpt": "In finance, volatility clustering refers to the observation, first noted by Mandelbrot (1963), that \"large changes tend to be followed by large changes, of either sign, and small changes tend to be followed by small changes.\" A quantitative manifestation of this fact is that, while returns themselves are uncorrelated, absolute returns or their squares display a positive, significant and slowly decaying autocorrelation function: corr(|rt|, |rt+τ |) > 0 for τ ranging from a few minutes to several weeks. This empirical property has been documented in the 90's by Granger and Ding (1993) and Ding and Granger (1996) among others; see also. Some studies point further to long-range dependence in volatility time series, see Ding, Granger and Engle (1993) and Barndorff-Nielsen and Shephard.",
+   "checked": {
+    "at": "2026-12-16T19:10:18+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Volatility swap",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Volatility_swap",
+   "date": "2026-08-31",
+   "excerpt": "In finance, a volatility swap is a forward contract on the future realised volatility of a given underlying asset. Volatility swaps allow investors to trade the volatility of an asset directly, much as they would trade a price index. Its payoff at expiration is equal to",
+   "checked": {
+    "at": "2026-12-16T19:10:18+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Variance risk premium",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Variance_risk_premium",
+   "date": "2022-01-18",
+   "excerpt": "Variance risk premium is a phenomenon on the variance swap market, of the variance swap strike being greater than the realized variance on average. For most trades, the buyer of variance ends up with a loss on the trade, while the seller profits. The amount that the buyer of variance typically loses in entering into the variance swap, is known as the variance risk premium. The variance risk premium can be naively justified by taking into account the large negative convexity of a short variance position; variance during rare times of crisis can be 50-100 times that of normal market conditions.",
+   "checked": {
+    "at": "2026-12-16T19:10:18+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "The Impact of Volatility Targeting",
+   "url": "https://doi.org/10.3905/jpm.2018.45.1.014",
+   "publisher": "The Journal of Portfolio Management",
+   "authors": [
+    "Campbell R. Harvey",
+    "Edward Hoyle",
+    "Russell Korgaonkar"
+   ],
+   "date": "2018",
+   "cited_by": 136,
+   "excerpt": "Recent studies show that volatility-managed equity portfolios realize higher Sharpe ratios than portfolios with a constant notional exposure. The authors show that this result only holds for risk assets, such as equity and credit, and they link this finding to the so-called leverage effect for those assets. In contrast, for bonds, currencies, and commodities, the impact of volatility targeting on the Sharpe ratio is negligible. However, the impact of volatility targeting goes beyond the Sharpe ratio: It reduces the likelihood of extreme returns across all asset classes. Particularly relevant for investors, left-tail events tend to be less severe because they typically occur at times of elevated volatility, when a target-volatility portfolio has a relatively small notional exposure. We also consider the popular 60–40 equity–bond balanced portfolio and an equity–bond–credit–commodity risk parity portfolio. Volatility scaling at both the asset and portfolio level improves Sharpe ratios and reduces the likelihood of tail events. TOPICS:Portfolio construction, tail risks, volatility measures",
+   "checked": {
+    "at": "2026-12-16T19:10:18+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Risk Everywhere: Modeling and Managing Volatility",
+   "url": "https://doi.org/10.1093/rfs/hhy041",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Tim Bollerslev",
+    "Benjamin T. Hood",
+    "John Huss"
+   ],
+   "date": "2018",
+   "cited_by": 433,
+   "excerpt": "Based on high-frequency data for more than fifty commodities, currencies, equity indices, and fixed-income instruments spanning more than two decades, we document strong similarities in realized volatility patterns within and across asset classes. Exploiting these similarities through panel-based estimation of new realized volatility models results in superior out-of-sample risk forecasts, compared to forecasts from existing models and conventional procedures that do not incorporate the similarities in volatilities. We develop a utility-based framework for evaluating risk models that shows significant economic gains from our new risk model. Lastly, we evaluate the effects of transaction costs and trading speed in implementing different risk models. Received March 7, 2016; editorial decision February 3, 2018 by Editor Andrew Karolyi. Authors have furnished an Internet Appendix, which is available on the Oxford University Press Web site next to the link to the final published paper online.",
+   "checked": {
+    "at": "2026-12-16T19:10:19+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Conditional Volatility Targeting",
+   "url": "https://doi.org/10.1080/0015198x.2020.1790853",
+   "publisher": "Financial Analysts Journal",
+   "authors": [
+    "Dion Bongaerts",
+    "Xiaowei Kang",
+    "Mathijs A. van Dijk"
+   ],
+   "date": "2020",
+   "cited_by": 36,
+   "excerpt": "In analyzing the performance of volatility-targeting strategies, we found that conventional volatility targeting fails to consistently improve performance in global equity markets and can lead to markedly greater drawdowns. Motivated by return patterns in various volatility states, we propose a strategy of conditional volatility targeting that adjusts risk exposures only in the extremes during high- and low-volatility states. This strategy consistently enhances Sharpe ratios and reduces drawdowns and tail risks, with low turnover and leverage, when used in the major equity markets and for momentum factors across regions. Conditional volatility management can also be applied to tactical allocations among multiple assets or risk factors.",
+   "checked": {
+    "at": "2026-12-16T19:10:19+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Dynamic portfolio optimization with inverse covariance clustering",
+   "url": "https://doi.org/10.1016/j.eswa.2022.118739",
+   "publisher": "Expert Systems with Applications",
+   "authors": [
+    "Yuanrong Wang",
+    "Tomaso Aste"
+   ],
+   "date": "2022",
+   "cited_by": 61,
+   "excerpt": "Market conditions change continuously. However, in portfolio investment strategies, it is hard to account for this intrinsic non-stationarity. In this paper, we propose to address this issue by using the Inverse Covariance Clustering (ICC) method to identify inherent market states and then integrate such states into a dynamic portfolio optimization process. Extensive experiments across three different markets, NASDAQ, FTSE and HS300, over a period of ten years, demonstrate the advantages of our proposed algorithm, termed Inverse Covariance Clustering-Portfolio Optimization (ICC-PO). The core of the ICC-PO methodology concerns the identification and clustering of market states from the analytics of past data and the forecasting of the future market state. It is therefore agnostic to the specific portfolio optimization method of choice. By applying the same portfolio optimization technique on a ICC temporal cluster, instead of the whole train period, we show that one can generate portfolios with substantially higher Sharpe Ratios, which are statistically more robust and resilient with great reductions in the maximum loss in extreme situations. This is shown to be consistent across markets, periods, optimization methods and selection of portfolio assets.",
+   "checked": {
+    "at": "2026-12-16T19:10:19+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "Are Leveraged and Inverse ETFs the New Portfolio Insurers?",
+   "url": "https://doi.org/10.17016/feds.2013.48",
+   "publisher": "Finance and Economics Discussion Series",
+   "authors": [
+    "Tugkan Tuzun"
+   ],
+   "date": "2013",
+   "cited_by": 43,
+   "excerpt": "This paper studies Leveraged and Inverse Exchange Traded Funds (LETFs) from a financial stability perspective. Mechanical positive-feedback rebalancing of LETFs resembles the portfolio insurance strategies, which contributed to the stock market crash of October 19, 1987 (Brady Report, 1988). I show that a 1% increase in broad stock-market indexes induces LETFs to originate rebalancing flows equivalent to $1.04 billion worth of stock. Price-insensitive and concentrated trading of LETFs results in price reaction and extra volatility in underlying stocks. Implied price impact calculations and empirical results suggest that they contributed to the stock market volatility in the 2008-2009 financial crisis and in the second half of 2011 when the European sovereign debt crisis came to the forefront. Although LETFs are not as large as portfolio insurers of the 1980s and have not been proven to disrupt stock market activity, their large and concentrated trading could be destabilizing during periods of high volatility.",
+   "checked": {
+    "at": "2026-12-16T19:10:19+00:00",
+    "status": 302
+   },
+   "n": 17
+  },
+  {
+   "kind": "ref",
+   "title": "Sharpe ratio",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sharpe_ratio",
+   "date": "2026-12-12",
+   "excerpt": "In finance, the Sharpe ratio measures the performance of an investment such as a security or portfolio compared to a risk-free asset, after adjusting for its risk. It is defined as the difference between the returns of the investment and the risk-free return, divided by the standard deviation of the investment returns. It represents the additional amount of return that an investor receives per unit of increase in risk.",
+   "checked": {
+    "at": "2026-12-16T19:10:18+00:00",
+    "status": 200
+   },
+   "n": 18
+  }
+ ],
+ "words": 869,
+ "read_min": 4,
+ "check": {
+  "supported": 13,
+  "partial": 16,
+  "unsupported": 3,
+  "unchecked": 0,
+  "numbers": 5
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
