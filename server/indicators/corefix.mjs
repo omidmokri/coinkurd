@@ -10,7 +10,8 @@
 //   6. error notes: names of old built-ins are shown (they say what is missing, never anything of his code)
 //   7. markets TradingView names outside the exchanges: CRYPTOCAP totals and dominance, US indices and ETFs, BTC
 //      network data, MVRV, XBT, 1000SHIB-style coins and A/B ratio tickers
-export const CORE_VER = '2026-12-16d';   // a new one makes the server check the vault's failing scripts again
+//   8. a script's own function named like its own type or a library alias: the function gets a new name (__f)
+export const CORE_VER = '2026-12-16e';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 1 + 2: own functions only block a rename; v5 reserved names
   ["  const ren = (s, from, to) => own.has(from) ? s : s.replace(",
@@ -297,6 +298,12 @@ export const CORE_FIXES = [
   ["return { kind: 'unsupported', fn: String(e.method), line };",
    "return { kind: 'unsupported', fn: String(e.method), line, msg: msgShape(msg), shape: e.shape };"],
 
+  // 8. a script's own function with the name of its own type or of a library alias (pivot(x) => … beside type pivot,
+  //    Drawing(…) => … beside import …/… as Drawing): the function's name and its calls get __f, nothing else changes
+  ["  s = ownReserved(loopHist(ternIdx(s))); if (!lib) s = overloads(s);",
+   "  s = ownReserved(loopHist(ternIdx(s))); if (!lib) s = overloads(fnClash(s));"],
+  ["function fixLoopsChars(code, lib) {",
+   "function fnClash(s) {\n  const own = new Set(); for (const m of s.matchAll(/^(?:export\\s+)?([A-Za-z_]\\w*)\\s*\\([^\\n]*?\\)\\s*=>/gm)) own.add(m[1]);\n  if (!own.size) return s;\n  const other = new Set();\n  for (const m of s.matchAll(/^(?:export\\s+)?type\\s+([A-Za-z_]\\w*)/gm)) other.add(m[1]);\n  for (const m of s.matchAll(/^\\s*import\\s+[^\\n]*?\\bas\\s+([A-Za-z_]\\w*)/gm)) other.add(m[1]);\n  for (const n of own) { if (!other.has(n)) continue; let t = n + '__f'; while (new RegExp('\\\\b' + t + '\\\\b').test(s)) t += '_';\n    s = s.replace(new RegExp('(?<![\\\\w.])' + n + '(?=\\\\s*\\\\()', 'g'), t); }\n  return s;\n}\nfunction fixLoopsChars(code, lib) {"],
 ];
 // Changes to the engine (pinets.js), same rule: only scripts that would otherwise stop are touched.
 //   a. a library function the saved library does not export (Trendoscope/ta/1 atr): the built-in ta function of that name
