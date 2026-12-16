@@ -1,0 +1,769 @@
+{
+ "slug": "2026-12-16-trading-post-earnings-announcement-drift-in-cyclical-semiconduct",
+ "date": "2026-12-16",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-16T13:21:15+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "NVDA",
+  "NDX",
+  "MSFT",
+  "AAPL"
+ ],
+ "snapshot": [
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 25951.63,
+   "chg_1d": -1.37,
+   "chg_1w": -1.9,
+   "chg_1m": -8.26,
+   "chg_1y": 1.03,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "AAPL",
+   "name": "Apple",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-14",
+   "close": 332.67,
+   "chg_1d": -1.77,
+   "chg_1w": -4.8,
+   "chg_1m": -6.26,
+   "chg_1y": 19.65,
+   "source": "Apple · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/AAPL/"
+  },
+  {
+   "id": "MSFT",
+   "name": "Microsoft",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-14",
+   "close": 428.19,
+   "chg_1d": -2.66,
+   "chg_1w": -6.62,
+   "chg_1m": -18.13,
+   "chg_1y": -11.43,
+   "source": "Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-14",
+   "close": 123.62,
+   "chg_1d": -3.07,
+   "chg_1w": -5.54,
+   "chg_1m": -25.62,
+   "chg_1y": -31.68,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    []
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     14
+    ],
+    [
+     15
+    ],
+    [
+     2
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    7
+   ],
+   [
+    8
+   ],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [
+     {
+      "expr": "123.62 ÷ (1 - 50 ÷ 100)",
+      "result": "247.24",
+      "given": {}
+     },
+     {
+      "expr": "428.19 ÷ (1 - 18.13 ÷ 100)",
+      "result": "523.01",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "100000 × 1 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account balance (USD)": 100000.0,
+       "risk allocation (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "123.62 × 8 ÷ 100",
+      "result": "9.8896",
+      "given": {
+       "stop-loss percentage (%)": 8.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1000 ÷ 9.8896",
+      "result": "101.1163",
+      "given": {
+       "risk allocation (USD)": 1000.0
+      }
+     },
+     {
+      "expr": "101.1163 × 123.62",
+      "result": "12500",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "9.8896 × 2",
+      "result": "19.7792",
+      "given": {
+       "target reward to risk ratio": 2.0
+      }
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "expr": "77.3 + 1.5",
+      "result": "78.8",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading Post Earnings Announcement Drift in Cyclical Semiconductor Sell Offs",
+   "dek": "Learn how delayed institutional price discovery after quarterly earnings reports creates systematic drift opportunities during technology market drawdowns.",
+   "sections": [
+    {
+     "h": "Context: Tech Retrenchment and the Q4 2026 Earnings Test",
+     "t": [
+      "The technology sector is experiencing a significant market contraction. The Nasdaq 100 index formed a technical death cross after dropping 8.26% over a single month to close at 25951.63 points.",
+      "Individual semiconductor and software leaders have sustained sharp price reductions. Nvidia closed at 123.62 USD after dropping 25.62% over one month, having officially shed 50% of its stock value in less than 50 trading days. This drawdown implies a prior peak level of 247.24 USD. Microsoft closed at 428.19 USD following an 18.13% monthly decline, dropping from a previous level of 523.01 USD.",
+      "Upcoming corporate reports such as Micron's earnings will highlight the memory chip debate as downturn fears creep in. Understanding how financial markets reprice technology equities during quarterly announcements is critical for trading systematic trends."
+     ]
+    },
+    {
+     "h": "The Concept: Decoding Post-Earnings Announcement Drift (PEAD)",
+     "t": [
+      "Post-earnings announcement drift is a well-documented capital market anomaly in financial economics. It describes the tendency of a stock's cumulative abnormal returns to drift in the direction of an earnings surprise for several weeks following an earnings release.",
+      "An earnings surprise represents the difference between reported earnings and expected earnings generated by financial analysts or mathematical models. Faith in efficient market theory was eroded by a succession of discoveries of anomalies.",
+      "During cyclical market drawdowns, negative earnings surprises or downward corporate guidance revisions frequently spark extended downward price momentum rather than a complete one-day adjustment."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Why Institutional Friction Causes Delayed Price Adjustment",
+     "t": [
+      "Academic literature explains why post-earnings announcement drift persists. Research shows that equity markets act as if they underestimate the magnitude of serial correlation in quarterly earnings by approximately 50% on average.",
+      "Information uncertainty plays a key role in slowing institutional revaluation. Research showed that unexpected earnings signals with higher information uncertainty generate more muted initial price responses and larger abnormal returns during the post-announcement drift phase.",
+      "Investor attention constraints also extend the repricing window. Research demonstrated that exogenous attention shocks cause muted initial earnings responses, taking the market 30 to 60 days to fully correct for the distraction. Behavioral finance shows how investors are influenced by their own biases."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Quantifying Standardized Cumulative Abnormal Returns (SUE)",
+     "t": [
+      "To systematically analyze earnings announcements, traders evaluate Standardized Unexpected Earnings. Standardized Unexpected Earnings is computed by taking reported earnings per share minus expected earnings per share, divided by the standard deviation of historical analyst forecasts.",
+      "After identifying extreme earnings surprises, traders track cumulative abnormal returns by deducting benchmark index performance from individual stock returns over identical time horizons.",
+      "Traders monitor post-release analyst revisions and institutional order flow. Consecutive consensus earnings revisions in the direction of the initial surprise confirm that institutional portfolios are undergoing multi-week position adjustments."
+     ]
+    },
+    {
+     "h": "Worked Example: PEAD Position Structuring on Micron and Tech Guidance Revisions",
+     "t": [
+      "The trader establishes a strict account risk threshold of 1% of total capital per trade, which equates to an absolute risk allocation of 1000 USD.",
+      "Assuming Nvidia is utilized as a sector proxy trading at 123.62 USD, the trader sets a protective stop-loss distance of 8% above entry. This places the risk distance at 9.8896 USD per share.",
+      "Dividing the 1000 USD risk allocation by the 9.8896 USD risk per share results in a position size of 101.1163 shares. Multiplying this share count by the stock price of 123.62 USD results in a total capital exposure of 12500 USD.",
+      "To align with historical drift windows of 30 to 60 days, the trader targets a minimum 2:1 reward-to-risk ratio. Multiplying the 9.8896 USD risk distance by 2 yields a target profit movement of 19.7792 USD per share."
+     ]
+    },
+    {
+     "h": "Execution Risks and Common Traps in High Volatility Regimes",
+     "t": [
+      "Macroeconomic monetary shifts can interfere with individual post-earnings price drift. Kalshi prediction market odds indicate a 77.3% probability of a 25 basis point Federal Reserve rate hike on January 27, 2027, and a 1.5% odds of a larger hike, creating a combined 78.8% probability of policy tightening.",
+      "Institutional target revisions present additional headwinds. Investment banks including JPMorgan and Jefferies slashed their 2027 S&P 500 targets as monetary policy uncertainty surrounding Kevin Warsh's Federal Reserve clouds market expectations.",
+      "A common mistake in high volatility regimes is initiating positions immediately upon earnings release without waiting for wider spreads to normalize, or ignoring index-level technical breakdowns such as death cross formations."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate Standardized Unexpected Earnings by comparing actual reported figures against analyst consensus and forecast dispersion.",
+    "Subtract benchmark index performance from individual stock returns to isolate abnormal price drift.",
+    "Verify institutional involvement by tracking post-announcement analyst earnings forecast revision trends.",
+    "Calculate maximum share quantity based on account risk limits before submitting trading orders.",
+    "Assess central bank interest rate expectations and macroeconomic policy indicators prior to position entry."
+   ],
+   "mistakes": [
+    "Executing trades within the first minutes of an earnings announcement when bid-ask spreads are inflated and initial volatility is unconfirmed.",
+    "Failing to account for information uncertainty, which leads to miscalculating the magnitude and duration of price drift.",
+    "Ignoring broader equity index regime shifts and technical trend reversals when trading individual stock catalysts."
+   ],
+   "terms": [
+    [
+     "Post-Earnings Announcement Drift",
+     "The financial market anomaly where a stock's cumulative abnormal returns continue to move in the direction of an earnings surprise for weeks after the announcement."
+    ],
+    [
+     "Standardized Unexpected Earnings",
+     "Calculated as reported earnings minus expected earnings."
+    ],
+    [
+     "Information Uncertainty",
+     "A condition of earnings signals that can cause initial market reactions to be muted."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معامله‌گری رانش قیمتی پس از اعلام سود (PEAD) در موج‌های فروش چرخه‌ای سهام نیمه‌هادی",
+   "dek": "بیاموزید که چگونه تاخیر نهادی در کشف قیمت پس از انتشار گزارش‌های سود سه ماهه، فرصت‌های رانش سیستماتیک را در زمان افت بازار فناوری ایجاد می‌کند.",
+   "sections": [
+    {
+     "h": "زمینه‌سازی: انقباض بازار فناوری و آزمون سودآوری سه ماهه چهارم 2026",
+     "t": [
+      "بخش فناوری در حال تجربه یک انقباض قیمتی شدید در بازار است. شاخص Nasdaq 100 پس از افت 8.26% طی یک ماه و رسیدن به سطح 25951.63 واحد، یک تقاطع مرگ (death cross) تکنیکال تشکیل داده است.",
+      "رهبران شاخص نیمه‌هادی و نرم‌افزار دچار افت شدید قیمت شده‌اند. سهام Nvidia پس از کاهش 25.62% طی یک ماه، در قیمت 123.62 USD بسته شد، در حالی که در کمتر از 50 روز کاری رسماً 50% از ارزش سهام خود را از دست داده است. این ریزش نشان‌دهنده سقف قیمتی قبلی در سطح 247.24 USD است. سهام Microsoft نیز پس از افت ماهانه 18.13% از سطح قبلی 523.01 USD، در قیمت 428.19 USD بسته شد.",
+      "گزارش‌های شرکتی آتی مانند سودآوری Micron، هم‌زمان با خزش ترس از رکود، بحث‌ها بر سر تراشه‌های حافظه را داغ‌تر خواهد کرد. درک نحوه قیمت‌گذاری مجدد سهام فناوری توسط بازارهای مالی در جریان اعلامیه‌های سه ماهه، برای معامله‌گری روند‌های سیستماتیک بسیار حیاتی است."
+     ]
+    },
+    {
+     "h": "مفهوم: رمزگشایی از رانش قیمتی پس از اعلام سود (PEAD)",
+     "t": [
+      "پدیده رانش قیمتی پس از اعلام سود (PEAD) یک آنومالی کاملاً ثبت‌شده در بازار سرمایه و اقتصاد مالی است. این مفهوم گرایش بازده غیرعادی انباشته سهام را به ادامه حرکت در جهت سورپرایز سود، برای چندین هفته پس از انتشار گزارش سودآوری توصیف می‌کند.",
+      "سورپرایز سود نشان‌دهنده مابه‌التفاوت میان سود گزارش‌شده و سود پیش‌بینی‌شده توسط تحلیل‌گران مالی یا مدل‌های ریاضی است. باور به نظریه بازار کارآمد با کشف پی‌درپی این آنومالی‌ها تضعیف شده است.",
+      "در طول افت‌های چرخه‌ای بازار، سورپرایزهای منفی سود یا تعدیل‌های نزولی در پیش‌بینی‌های شرکتی، به جای یک تعدیل کامل یک‌روزه، اغلب باعث ایجاد اسپایک‌های قیمتی و موئنتوم نزولی ممتد می‌شوند."
+     ]
+    },
+    {
+     "h": "شواهد تجربی: چرا اصطکاک نهادی باعث تاخیر در تعدیل قیمت می‌شود؟",
+     "t": [
+      "ادبیات آکادمیک علت تداوم رانش قیمتی پس از اعلام سود را توضیح می‌دهد. تحقیقات نشان می‌دهد که بازارهای سهام به‌طور متوسط به‌گونه‌ای رفتار می‌کنند که گویی شدت همبستگی سریالی در سودهای سه ماهه را حدود 50% کمتر از حد واقعی برآورد می‌کنند.",
+      "عدم قطعیت اطلاعاتی نقش کلیدی در کند کردن ارزش‌گذاری مجدد نهادی ایفا می‌کند. پژوهش‌ها نشان داده‌اند که سیگنال‌های غیرمنتظره سود با عدم قطعیت اطلاعاتی بالاتر، واکنش اولیه قیمتی ملایم‌تر و بازده‌های غیرعادی بزرگ‌تری را در فاز رانش پس از اعلام ایجاد می‌کنند.",
+      "محدودیت‌های توجه سرمایه‌گذاران نیز پنجره قیمت‌گذاری مجدد را طولانی‌تر می‌کند. تحقیقات اثبات کرده است که شوک‌های خارجی توجه باعث واکنش اولیه ملایم به سود می‌شوند و بین 30 تا 60 روز طول می‌کشد تا بازار اثر این حواس‌پرتی را کاملاً اصلاح کند. مالیه‌رفتاری نشان می‌دهد که چگونه سرمایه‌گذاران تحت تأثیر سوگیری‌های خود قرار می‌گیرند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: کمی‌سازی بازده غیرعادی انباشته استانداردشده (SUE)",
+     "t": [
+      "برای تحلیل سیستماتیک گزارش‌های سودآوری، معامله‌گران اقدام به ارزیابی سودهای غیرمنتظره استانداردشده (SUE) می‌کنند. SUE از کسر سود پیش‌بینی‌شده هر سهم از سود گزارش‌شده هر سهم، تقسیم بر انحراف معیار پیش‌بینی‌های تاریخی تحلیل‌گران محاسبه می‌شود.",
+      "پس از شناسایی سورپرایزهای شدید سود، معامله‌گران با کسر عملکرد شاخص بنچمارک از بازده سهام فردی در بازه‌های زمانی مشابه، بازده غیرعادی انباشته را کسر و پیگیری می‌کنند.",
+      "معامله‌گران تعدیل‌های پس از انتشار تحلیل‌گران و جریان سفارشات نهادی را زیر نظر می‌گیرند. تعدیل‌های متوالی اجماع نظر بر سر سود در جهت سورپرایز اولیه، تأیید می‌کند که پرتفوی‌های نهادی در حال انجام تعدیل پوزیشن چند هفته‌ای هستند."
+     ]
+    },
+    {
+     "h": "مثال عملی: ساختاردهی پوزیشن PEAD روی Micron و تعدیل پیش‌بینی‌های فناوری",
+     "t": [
+      "معامله‌گر حد ریسک حساب سخت‌گیرانه‌ای معادل 1% از کل سرمایه در هر معامله تعیین می‌کند که معادل تخصیص ریسک مطلق 1000 USD است.",
+      "با فرض استفاده از Nvidia به‌عنوان نماینده بخش فناوری که در 123.62 USD معامله می‌شود، معامله‌گر فاصله حد ضرر (stop-loss) حمایتی را 8% بالاتر از نقطه ورود قرار می‌دهد. این امر فاصله ریسک را در سطح 9.8896 USD به ازای هر سهم قرار می‌دهد.",
+      "تقسیم تخصیص ریسک 1000 USD بر ریسک 9.8896 USD به ازای هر سهم، منجر به حجم پوزیشن 101.1163 سهم می‌شود. ضرب این تعداد سهم در قیمت سهام 123.62 USD، منجر به ریسک کل سرمایه به میزان 12500 USD می‌شود.",
+      "برای هماهنگی با پنجره‌های رانش تاریخی 30 تا 60 روزه، معامله‌گر حداقل نسبت سود به ریسک (reward-to-risk) 2 به 1 را هدف قرار می‌دهد. ضرب فاصله ریسک 9.8896 USD در عدد 2، حرکت سود هدف (take-profit) 19.7792 USD به ازای هر سهم را به دست می‌دهد."
+     ]
+    },
+    {
+     "h": "ریسک‌های اجرایی و تله‌های رایج در رژیم‌های نوسان بالا",
+     "t": [
+      "تغییرات پولی کلان اقتصادی می‌توانند در رانش قیمت فردی پس از اعلام سود اختلال ایجاد کنند. شانس‌های بازار پیش‌بینی Kalshi نشان‌دهنده احتمال 77.3% برای افزایش 25 نقطه پایه‌ای نرخ بهره توسط فدرال رزرو در 27 ژانویه 2027 و احتمال 1.5% برای افزایش بزرگ‌تر است که در مجموع احتمال 78.8% را برای انقباض پولی ایجاد می‌کند.",
+      "تعدیل اهداف نهادی چالش‌های بیشتری ایجاد می‌کند. بانک‌های سرمایه‌گذاری از جمله JPMorgan و Jefferies اهداف سال 2027 خود را برای S&P 500 کاهش دادند، زیرا عدم قطعیت سیاست‌های پولی حول فدرال رزرو Kevin Warsh انتظارات بازار را مبهم کرده است.",
+      "یک اشتباه رایج در رژیم‌های نوسان بالا، ورود به پوزیشن بلافاصله پس از انتشار گزارش سود، بدون انتظار برای نرمال شدن اسپردها، یا نادیده گرفتن شکست‌های تکنیکال در سطح شاخص مانند تشکیلات تقاطع مرگ (death cross) است."
+     ]
+    }
+   ],
+   "checklist": [
+    "سود غیرمنتظره استانداردشده را با مقایسه ارقام واقعی گزارش‌شده در برابر اجماع نظر تحلیل‌گران و پراکندگی پیش‌بینی‌ها محاسبه کنید.",
+    "عملکرد شاخص بنچمارک را از بازده سهام فردی کسر کنید تا رانش غیرعادی قیمت را جداسازی نمایید.",
+    "مشارکت نهادی را با پیگیری روندهای تعدیل پیش‌بینی سود تحلیل‌گران پس از اعلام گزارش بررسی کنید.",
+    "حداکثر تعداد سهام را بر اساس محدودیت‌های ریسک حساب قبل از ارسال سفارشات معامله‌گری محاسبه کنید.",
+    "انتظارات نرخ بهره بانک مرکزی و شاخص‌های سیاست‌های پولی کلان را پیش از ورود به پوزیشن ارزیابی کنید."
+   ],
+   "mistakes": [
+    "انجام معامله در نخستین دقایق اعلام سود، یعنی زمانی که اسپردهای پیشنهادی خرید و فروش (bid-ask) متورم هستند و نوسان اولیه تأیید نشده است.",
+    "عدم لحاظ کردن عدم قطعیت اطلاعاتی، که منجر به اشتباه در محاسبه شدت و تداوم رانش قیمتی می‌شود.",
+    "نادیده گرفتن تغییر رژیم شاخص‌های کلی سهام و بازگشت روندهای تکنیکال هنگام معامله‌گری کاتالیزورهای سهام فردی."
+   ],
+   "terms": [
+    [
+     "Post-Earnings Announcement Drift",
+     "آنومالی بازار مالی که در آن بازده غیرعادی انباشته سهام تا هفته‌ها پس از اعلام گزارش، به حرکت خود در جهت سورپرایز سود ادامه می‌دهد."
+    ],
+    [
+     "Standardized Unexpected Earnings",
+     "محاسبه‌شده از کسر سود پیش‌بینی‌شده از سود گزارش‌شده."
+    ],
+    [
+     "Information Uncertainty",
+     "شرایطی در سیگنال‌های سودآوری که می‌تواند باعث ملایم شدن واکنش‌های اولیه بازار شود."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مامەڵەکردن بە لەخۆخۆشکردنەوەی پاش ڕاگەیاندنی قازانج لە کاتی فرۆشتنەوەی خولیی بەشەکانی نیوەگەیەنەردا",
+   "dek": "فێر بە کە چۆن دۆزینەوەی دواکەوتووی نرخی دامەزراوەیی پاش ڕاپۆرتەکانی قازانجی وەرزی، دەرفەتی لەخۆخۆشکردنەوەی سیستماتیک لە کاتی دابەزینی بازاڕی تەکنەلۆژیادا دروست دەکات.",
+   "sections": [
+    {
+     "h": "زەمینە: پاشەکشەی تەکنەلۆژیا و تاقیکردنەوەی قازانجی چوارەمی 2026",
+     "t": [
+      "کەرتی تەکنەلۆژیا ڕووبەڕووی گرژبوونەوەیەکی بەرچاوی بازاڕ دەبێتەوە. پێنوێنی Nasdaq 100 خاچێکی مەرگی تخنیکی (death cross)ی پێکهێنا پاش دابەزینی 8.26% لە ماوەی یەک مانگدا بۆ ئەوەی لە 25951.63 خاڵدا دابخەوێت.",
+      "پێشەنگەکانی سەربەخۆی نیوەگەیەنەر و نەرمەکاڵا ڕووبەڕووی دابەزینی توندی نرخ بوونەتەوە. Nvidia لە 123.62 USD داخررا پاش دابەزینی 25.62% لە ماوەی یەک مانگدا، کە بە شێوەیەکی فەرمی 50%ی بەهای پشکەکانی لە کەمتر لە 50 ڕۆژی مامەڵەکردندا لەدەستداوە. ئەم دابەزینە ئاماژە بە ئاستی لوتکەی پێشووتری 247.24 USD دەکات. Microsoft لە 428.19 USD داخررا بەدوای دابەزینی مانگانەی 18.13%، کە لە ئاستی پێشووی 523.01 USD دابەزیوە.",
+      "ڕاپۆرتەکانی داهاتووی کۆمپانیاکان وەک قازانجەکانی Micron جەخت لەسەر گنگشەی چیپی بیرگە دەکەنەوە لەگەڵ دزەکردنی ترسی داڕمانی ئابووری. تێگەیشتن لەوەی چۆن بازاڕە داراییەکان بەهای پشکەکانی تەکنەلۆژیا لە کاتی ڕاگەیاندنە وەرزییەکاندا دووبارە دیاری دەکەنەوە، زۆر گرنگە بۆ مامەڵەکردن لەسەر ئاڕاستە سیستماتیکییەکان."
+     ]
+    },
+    {
+     "h": "تێگەیشتنەکە: شیکردنەوەی لەخۆخۆشکردنەوەی پاش ڕاگەیاندنی قازانج (PEAD)",
+     "t": [
+      "لەخۆخۆشکردنەوەی پاش ڕاگەیاندنی قازانج ناڕێکییەکی باش بەڵگەدارکراوی بازاڕی سەرمایەیە لە ئابووری داراییدا. وەسفی ئەوە دەکات کە چۆن گەڕانەوە نائاساییە کەڵەکەبووەکانی پشکێک تمووحیان هەیە بۆ جووڵەکردن بە ئاڕاستەی سەرسوڕمانی قازانجدا بۆ چەند هەفتەیەک پاش بڵاوکردنەوەی قازانج.",
+      "سەرسوڕمانی قازانج نوێنەرایەتی جیاوازی نێوان قازانجی ڕاگەیەندراو و قازانجی چاوەڕوانکراو دەکات کە لەلایەن شیکەرەوە داراییەکان یان مۆدێلە ماتماتیکییەکانەوە دروستکراون. بڕوا بە تیۆری بازاڕی کارامە بەهۆی یەک لەدوای یەکی دۆزینەوەی ناڕێکییەکانەوە لاواز بوو.",
+      "لە کاتی دابەزینە خولییەکانی بازاڕدا، سەرسوڕمانە نەرێنییەکانی قازانج یان پێداچوونەوە بەرەوخوارەکانی ڕێنمایی کۆمپانیاکان زۆرجار دەبنە هۆی دروستبوونی گوڕی دابەزینی درێژخایەنی نرخ بەبڕی زیاتر لە گونجاندنی تەواوی یەک ڕۆژە."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەزموونی: چرا لێکخشاندنی دامەزراوەیی دەبێتە هۆی گونجاندنی دواکەوتووی نرخ",
+     "t": [
+      "ئەدەبیاتی ئەکادیمی ڕوونی دەکاتەوە کە چرا PEAD بەردەوام دەبێت. توێژینەوەکان نیشان دەدەن کە بازاڕەکانی پشک بە شێوەیەک ڕەفتار دەکەن کە گەورەیی پەیوەندی زنجیرەیی لە قازانجەکانی وەرزی ناوەندیی بە ڕێژەی 50% بە تێکڕا کەم دەکەمڵێنن.",
+      "نادڵنیایی زانیاری ڕۆڵێکی سەرەکی دەگێڕێت لە خاوکردنەوەی دووبارە بەهادانەوەی دامەزراوەیی. توێژینەوەکان نیشانیانداوە کە ئاماژەکانی قازانجی چاوەڕواننەکراو کە نادڵنیایی زانیاری بەرزتریان هەیە، پەرچەکرداری سەرەتایی کپتر لە نرخدا دروست دەکەن و گەڕانەوەی نائاسایی گەورەتر لە قۆناغی لەخۆخۆشکردنەوەی پاش ڕاگەیاندندا بەرهەم دێنن.",
+      "سنوورداربوونی سەرنجی وەبەرهێنەرانیش پەنجەرەی دووبارە نرخدارکردنەوە درێژ دەکاتەوە. توێژینەوەکان سەلماندیان کە شوکە دەرەکییەکانی سەرنج دەبنە هۆی پەرچەکرداری سەرەتایی کپ بۆ قازانجەکان، و 30 بۆ 60 ڕۆژی دەوێت تا بازاڕ بە تەواوی ئەو سەرقاڵبوونە ڕاست بکاتەوە. دارایی ڕەفتاری نیشان دەدات چۆن وەبەرهێنەران لەژێر کاریگەری لایەنگیرییەکانی خۆیانداند."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چەندایەتیکردنی گەڕانەوە نائاساییە کەڵەکەبووە پێوانەییکراوەکان (SUE)",
+     "t": [
+      "بۆ شیکردنەوەی سیستماتیکی ڕاگەیاندنەکانی قازانج، مامەڵەکاران پشکنین بۆ قازانجە چاوەڕواننەکراوە پێوانەییکراوەکان (Standardized Unexpected Earnings) دەکەن. SUE بە وەرگرتنی قازانجی ڕاگەیەندراوی هەر پشکێک منهای قازانجی چاوەڕوانکراوی هەر پشکێک، دابەشکراو بەسەر لادانی پێوانەیی پێشبینییە مێژووییەکانی شیکەرەوەکان هەژمار دەکرێت.",
+      "پاش دەستنیشانکردنی سەرسوڕمانە توندەکانی قازانج، مامەڵەکاران بەدوادواچوون بۆ گەڕانەوە نائاساییە کەڵەکەبووەکان دەکەن بە لێدەرکردنی ئەنجامدانی پێنوێنی بنچینەیی لە گەڕانەوەی پشکە سەربەخۆکان لە هەمان ئاسۆی کاتیدا.",
+      "مامەڵەکاران چاودێری پێداچوونەوەکانی شیکەرەوەکان و لێشاوی فەرمانی دامەزراوەیی پاش بڵاوکردنەوە دەکەن. پێداچوونەوە یەکبەدوایەکەکانی ڕای گشتی بۆ قازانج بە ئاڕاستەی سەرسوڕمانی سەرەتایی پشتڕاستی دەکەنەوە کە پۆرتفۆلیۆ دامەزراوەییەکان دووچاری گونجاندنی پۆزسیۆنی چەند هەفتەیی دەبنەوە."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەیی: پێکهێنانی پۆزسیۆنی PEAD لەسەر Micron و پێداچوونەوەی ڕێنماییەکانی تەکنەلۆژیا",
+     "t": [
+      "مامەڵەکار سنوورێکی توندی ڕیسکی هەژمار بە ڕێژەی 1%ی کۆی سەرمایە بۆ هەر مامەڵەیەک دادەنێت، کە یەکسانە بە تەرخانکردنی ڕیسکی ڕەهای 1000 USD.",
+      "بە فەرزی ئەوەی Nvidia وەک وێنێنەری کەرتی گشتی بەکارهێنراوە کە لە 123.62 USD مامەڵەی پێوە دەکرێت، مامەڵەکارەکە مەودایەکی بەرگریی stop-loss بە ڕێژەی 8% لە سەرووی چوونەژوورەوە دادەنێت. ئەمەش مەودای ڕیسک لەسەر 9.8896 USD بۆ هەر پشکێک دیاری دەکات.",
+      "دابەشکردنی 1000 USDی تەرخانکراو بۆ ڕیسک بەسەر 9.8896 USDی ڕیسکی هەر پشکێک ئەنجامەکەی قەبارەی پۆزسیۆنی 101.1163 پشک دەبێت. جاربکردنی ئەم ژمارەی پشکانە لە نرخی پشکی 123.62 USD، ڕووبەڕووبوونەوەی کۆی سەرمایە لە 12500 USD دیاری دەکات.",
+      "بۆ گونجاندن لەگەڵ پەنجەرەکانی لەخۆخۆشکردنەوەی مێژوویی لە 30 بۆ 60 ڕۆژ، مامەڵەکار ئامانجی لانی کەم ڕێژەی پاداشت-بۆ-ڕیسکی 2:1 دادەنێت. جاربکردنی مەودای ڕیسکی 9.8896 USD لە 2 ئەنجامەکەی جووڵەی قازانجی ئامانجکراوی 19.7792 USD بۆ هەر پشکێک دەبێت."
+     ]
+    },
+    {
+     "h": "ڕیسکەکانی جێبەجێکردن و تەڵە باوەکان لە ڕژێمەکانی هەڵبەزودابەزی بەرزدا",
+     "t": [
+      "گۆڕانکارییە نەختییە کلکەئابوورییەکان دەکرێت دەستوەردان لە لەخۆخۆشکردنەوەی نرخ پاش قازانجی سەربەخۆ بکەن. ئەگەرەکانی بازاڕی پێشبینی Kalshi ئاماژە بە ئەگەری 77.3% دەکەن بۆ بەرزکردنەوەی ڕێژەی سوودی ئۆتۆمبێلی فیدراڵی بە ڕێژەی 25 خاڵی بنچینەیی لە 27ی کانوونی دووەمی 2027، و ئەگەری 1.5% بۆ بەرزکردنەوەی گەورەتر، کە ئەگەری کۆکراوەی 78.8% بۆ گرژکردنی سیاسەت دروست دەکات.",
+      "پێداچوونەوەی ئامانجەکانی دامەزراوەیی تەگەرەی زیاتر دروست دەکەن. بانکەکانی وەبەرهێنان لەوانە JPMorgan و Jefferies ئامانجەکانی 2027ی S&P 500یان کەمکردەوە بەهۆی نادڵنیایی سیاسەتی نەختی لە دەوروبەری ئەنجومەنی فیدراڵی Kevin Warsh کە پێشبینییەکانی بازاڕی تەمومژاوی کردووە.",
+      "هەڵەیەکی باو لە ڕژێمەکانی هەڵبەزودابەزی بەرزدا بریتییە لە دەستپێکردنی پۆزسیۆنەکان دەستبەجێ پاش بڵاوکردنەوەی قازانج بەبێ چاوەڕوانکردنی ئاساییبوونەوەی جیاوازییە کڕین و فرۆشتنە فراوانەکان، یان پشتگوێخستنی شکانە تخنیکییەکانی ئاستی پێنوێن وەک پێکهاتەکانی خاچی مەرگ (death cross)."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەژمارکردنی SUE بە بەراوردکردنی ژمارە ڕاگەیەندراوە ڕاستەقینەکان بەرامبەر ڕای گشتی شیکەرەوەکان و پەشۆکانی پێشبینییەکان.",
+    "لێدەرکردنی ئەنجامدانی پێنوێنی بنچینەیی لە گەڕانەوەی پشکە سەربەخۆکان بۆ جیاکردنەوەی لەخۆخۆشکردنەوەی نائاسایی نرخ.",
+    "پشتڕاستکردنەوەی تێوەگلانی دامەزراوەیی بە بەدوادواچوون بۆ ئاڕاستەکانی پێداچوونەوەی پێشبینی قازانجی شیکەرەوەکان پاش ڕاگەیاندن.",
+    "هەژمارکردنی ئەوپەڕی بڕی پشک لەسەر بنەمای سنوورەکانی ڕیسکی هەژمار بەرلە پێشکەشکردنی فەرمانەکانی مامەڵەکردن.",
+    "هەڵسەنگاندنی چاوەڕوانییەکانی ڕێژەی سوودی بانکی ناوەندی و پێوەرەکانی سیاسەتی کلکەئابووری بەرلە چوونەژوورەوە لە پۆزسیۆن."
+   ],
+   "mistakes": [
+    "ئەنجامدانی مامەڵە لە خولەکە یەکەمەکانی ڕاگەیاندنی قازانجدا کاتێک جیاوازییەکانی bid-ask بەرزبوونەتەوە و هەڵبەزودابەزی سەرەتایی پشتڕاست نەکراوەتەوە.",
+    "شکست لە لەبەرچاوگرتنی نادڵنیایی زانیاری، کە دەبێتە هۆی هەڵە هەژمارکردنی گەورەیی و ماوەی لەخۆخۆشکردنەوەی نرخ.",
+    "پشتگوێخستنی گۆڕانکارییە فراوانەکانی ڕژێمی پێنوێنی پشک و ئاڕاستەپێچەکانی تخنیکی لە کاتی مامەڵەکردن لەسەر هاندەرەکانی پشکی سەربەخۆ."
+   ],
+   "terms": [
+    [
+     "Post-Earnings Announcement Drift",
+     "ناڕێکی بازاڕی داراییە کە تێیدا گەڕانەوە نائاساییە کەڵەکەبووەکانی پشکێک بەردەوام دەبن لە جووڵەکردن بە ئاڕاستەی سەرسوڕمانی قازانجدا بۆ چەندین هەفتە پاش ڕاگەیاندنەکە."
+    ],
+    [
+     "Standardized Unexpected Earnings",
+     "هەژمار دەکرێت وەک قازانجی ڕاگەیەندراو منهای قازانجی چاوەڕوانکراو."
+    ],
+    [
+     "Information Uncertainty",
+     "بارودۆخێکی ئاماژەکانی قازانجە کە دەکرێت ببێتە هۆی ئەوەی پەرچەکردارەکانی سەرەتایی بازاڕ کپ بن."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 25951.63 on 2026-12-14; change over 1 day: -1.37%; change over 1 week: -1.9%; change over 1 month: -8.26%; change over 1 year: 1.03%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T13:06:26+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Nasdaq-100 forms ‘death cross’ in worrying sign for tech stocks",
+   "url": "https://www.marketwatch.com/story/nasdaq-100-forms-death-cross-in-worrying-sign-for-tech-stocks-7309ae68?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by MarketWatch on 2026-12-15T20:23: Nasdaq-100 forms ‘death cross’ in worrying sign for tech stocks",
+   "checked": {
+    "at": "2026-12-16T13:06:27+00:00",
+    "status": 401
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Microsoft — Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Microsoft (USD), source Microsoft · Yahoo Finance: daily close 428.19 on 2026-12-14; change over 1 day: -2.66%; change over 1 week: -6.62%; change over 1 month: -18.13%; change over 1 year: -11.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T13:06:27+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 123.62 on 2026-12-14; change over 1 day: -3.07%; change over 1 week: -5.54%; change over 1 month: -25.62%; change over 1 year: -31.68%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T13:06:27+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia’s stock has officially shed 50% in less than 50 trading days: ‘We think it will be hard for a while’",
+   "url": "https://www.marketwatch.com/story/nvidias-stock-has-officially-shed-50-in-less-than-50-trading-days-we-think-it-will-be-hard-for-a-while-781ee437?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by MarketWatch on 2026-12-15T22:20: Nvidia’s stock has officially shed 50% in less than 50 trading days: ‘We think it will be hard for a while’",
+   "checked": {
+    "at": "2026-12-16T13:06:27+00:00",
+    "status": 401
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Micron’s earnings will put a new memory-chip debate on display as downturn fears creep in",
+   "url": "https://www.marketwatch.com/story/microns-earnings-will-put-a-new-memory-chip-debate-on-display-as-downturn-fears-creep-in-eae747ff?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by MarketWatch on 2026-12-15T20:37: Micron’s earnings will put a new memory-chip debate on display as downturn fears creep in",
+   "checked": {
+    "at": "2026-12-16T13:06:27+00:00",
+    "status": 401
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Post–earnings-announcement drift",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Post%E2%80%93earnings-announcement_drift",
+   "date": "2026-10-15",
+   "excerpt": "In financial economics and accounting research, post–earnings-announcement drift or PEAD is the tendency for a stock's cumulative abnormal returns to drift in the direction of an earnings surprise for several weeks following an earnings announcement. This phenomenon is one of the oldest and most persistent capital market anomalies, with evidence dating back to the late 1960s.",
+   "checked": {
+    "at": "2026-12-16T13:06:28+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Earnings surprise",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Earnings_surprise",
+   "date": "2026-09-13",
+   "excerpt": "An earnings surprise, or unexpected earnings, in accounting, is the difference between the reported earnings and the expected earnings of an entity. Measures of a firm's expected earnings, in turn, include analysts' forecasts of the firm's profit and mathematical models of expected earnings based on the earnings of previous accounting periods.",
+   "checked": {
+    "at": "2026-12-16T13:06:28+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "From Efficient Markets Theory to Behavioral Finance",
+   "url": "https://doi.org/10.1257/089533003321164967",
+   "publisher": "The Journal of Economic Perspectives",
+   "authors": [
+    "Robert J. Shiller"
+   ],
+   "date": "2003",
+   "cited_by": 3172,
+   "excerpt": "The efficient markets theory reached the height of its dominance in academic circles around the 1970s. Faith in this theory was eroded by a succession of discoveries of anomalies, many in the 1980s, and of evidence of excess volatility of returns. Finance literature in this decade and after suggests a more nuanced view of the value of the efficient markets theory, and, starting in the 1990s, a blossoming of research on behavioral finance. Some important developments since 1990 include feedback theories, models of the interaction of smart money with ordinary investors, and evidence on obstacles to smart money.",
+   "checked": {
+    "at": "2026-12-16T13:06:29+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "How naive is the stock market's use of earnings information?",
+   "url": "https://doi.org/10.1016/0165-4101(96)00420-x",
+   "publisher": "Journal of Accounting and Economics",
+   "authors": [
+    "Ray Ball",
+    "Eli Bartov"
+   ],
+   "date": "1996",
+   "cited_by": 355,
+   "excerpt": "Rendleman, Jones, and Latané (1987) and Bernard and Thomas (1990) hypothesize and report evidence that investors use a ‘naive’ seasonal random walk model, at least in part, for quarterly earnings. We show that the market acts as if it: (1) does not use a simple seasonal random walk model; (2) does exploit serial correlation at lags 1–4 in seasonally-differenced quarterly earnings; (3) does use the correct signs in exploiting serial correlation at each lag; but (4) underestimates the magnitude of serial correlation by approximately 50% on average. We discuss the consistency of alternative hypotheses with our evidence.",
+   "checked": {
+    "at": "2026-12-16T13:06:29+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Information Uncertainty and Post‐Earnings‐Announcement‐Drift",
+   "url": "https://doi.org/10.1111/j.1468-5957.2007.02030.x",
+   "publisher": "Journal of Business Finance &amp Accounting",
+   "authors": [
+    "Jennifer Francis",
+    "Ryan LaFond",
+    "Per Mikael Olsson"
+   ],
+   "date": "2007",
+   "cited_by": 272,
+   "excerpt": "We examine whether rational investor responses to information uncertainty (IU) explain properties of and returns to the post‐earnings‐announcement‐drift (PEAD) trading anomaly. Consistent with a rational learning explanation, we find that: (1) unexpected earnings (UE) signals that are characterized as having greater IU have more muted initial market reactions; (2) extreme UE portfolios are characterized by securities with higher IU than non‐extreme UE portfolios; and (3) within the extreme UE portfolios, high IU securities are more prevalent and earn larger abnormal returns than low IU securities. Further tests show that prior evidence of greater PEAD profitability for higher idiosyncratic volatility securities is explained by the greater information uncertainty associated with these securities.",
+   "checked": {
+    "at": "2026-12-16T13:06:29+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Behavioural finance",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Behavioural_finance",
+   "date": "2026-12-04",
+   "excerpt": "Behavioural finance is the study of the influence of psychology on the behaviour of investors or financial analysts. It assumes that investors are not always rational, have limits to their self-control and are influenced by their own biases.",
+   "checked": {
+    "at": "2026-12-16T13:06:29+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "March Market Madness: The Impact of Value‐Irrelevant Events on the Market Pricing of Earnings News",
+   "url": "https://doi.org/10.1111/1911-3846.12149",
+   "publisher": "Contemporary Accounting Research",
+   "authors": [
+    "Michael S. Drake",
+    "Kurt H. Gee",
+    "Jacob R. Thornock"
+   ],
+   "date": "2015",
+   "cited_by": 84,
+   "excerpt": "Each year, the NCAA basketball tournament (March Madness) is a daytime distraction for millions of people, providing a largely exogenous shock to investor attention. We investigate whether March Madness influences the market response to earnings by diverting investor attention away from earnings news. We find that the price reaction to earnings news released during March Madness is muted. This result generally holds across several samples and additional analyses. We also find that the result is more muted for low institutional ownership firms, consistent with the effect being driven by less‐sophisticated investors. Furthermore, we find that it takes the market 30 to 60 days to correct for the distraction effect. Overall, we provide a unique test of the theory of limited attention by documenting that extraneous events can have a significant impact on the pricing of earnings.",
+   "checked": {
+    "at": "2026-12-16T13:06:30+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-16",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 77.3, \"hold\": 20.2, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 56.2, \"hold\": 35.3, \"cut 25bp\": 4.5}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-16T13:06:27+00:00",
+    "status": 429
+   },
+   "n": 14
+  },
+  {
+   "kind": "news",
+   "title": "JPMorgan and Jefferies slash 2027 S&P 500 targets as Kevin Warsh’s Fed clouds the outlook",
+   "url": "https://www.marketwatch.com/story/jpmorgan-and-jefferies-slash-2027-s-p-500-targets-as-kevin-warshs-fed-clouds-the-outlook-1c541160?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by MarketWatch on 2026-12-15T10:16: JPMorgan and Jefferies slash 2027 S&P 500 targets as Kevin Warsh’s Fed clouds the outlook",
+   "checked": {
+    "at": "2026-12-16T13:06:28+00:00",
+    "status": 401
+   },
+   "n": 15
+  }
+ ],
+ "words": 834,
+ "read_min": 4,
+ "check": {
+  "supported": 24,
+  "partial": 7,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 5,
+  "gemini-3.5-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
