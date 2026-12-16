@@ -5206,6 +5206,8 @@
     var tx = null, fs = null, tcol = null, boB = null, itB = null, tvS = null, thS = null;
     /* TradingView's patterns: a Text row (colour, size, bold, italic) under Line */
     var PATK = { xabcd: 1, cypher: 1, hs: 1, abcd: 1, tri: 1, drives: 1 };
+    /* shapes and arrow marks whose Text tab is TradingView's: colour, size, bold, italic and the text */
+    var SHTX = { circle: 1, circ: 1, arrowmk: 1, arrowup: 1, arrowdn: 1, arrowlt: 1, arrowrt: 1 };
     if (PATK[k]) {
       tcol = h('<input type="color" class="pm-in pm-tvcol">'); tcol.value = /^#[0-9a-f]{6}$/i.test(s.tc || '') ? s.tc : '#ffffff';
       var ptb = h('<button type="button" class="pm-tvlb pm-tvcb"><i class="pm-tvsw"><i></i></i></button>'); $('.pm-tvsw i', ptb).style.background = tcol.value;
@@ -5216,20 +5218,20 @@
       var ptr = h('<div class="pm-drow"><span></span><div class="pm-tvtr"></div></div>'); $('span', ptr).textContent = T('stText'); [ptb, fs, boB, itB].forEach(function (el) { $('.pm-tvtr', ptr).appendChild(el); });
       var pln = $('.pm-tvline', P1); if (pln && pln.nextSibling) P1.insertBefore(ptr, pln.nextSibling); else P1.appendChild(ptr);
     }
-    else if (LXK[k] || k === 'channel' || k === 'rect' || k === 'circle' || k === 'circ' || MSK[k]) {
+    else if (LXK[k] || k === 'channel' || k === 'rect' || SHTX[k] || MSK[k]) {
       /* TradingView's Text tab for a line (and the parallel channel, written along its first line): colour, size, bold, italic, the text, and its alignment (vertical, horizontal) */
       var P2L = h('<div class="pm-tvtext"><div class="pm-tvtr"></div></div>'), tr0 = $('.pm-tvtr', P2L);
       tcol = h('<input type="color" class="pm-in pm-tvcol">'); tcol.value = /^#[0-9a-f]{6}$/i.test(s.tc || '') ? s.tc : (/^#[0-9a-f]{6}$/i.test(s.c || '') ? s.c : '#f7931a');
       var tcb = h('<button type="button" class="pm-tvlb pm-tvcb"><i class="pm-tvsw"><i></i></i></button>'); $('.pm-tvsw i', tcb).style.background = tcol.value;
       tcb.onclick = function (e) { e.stopPropagation(); colorPop(tcb, tcol.value, null, function (c) { if (c) { tcol.value = c; $('.pm-tvsw i', tcb).style.background = c; } }); };
-      fs = h('<select class="pm-in pm-tvfs"></select>'); [10, 11, 12, 14, 16, 20, 24, 28, 32, 40].forEach(function (n) { var o = h('<option></option>'); o.value = n; o.textContent = n; if ((s.fs || 14) === n) o.selected = true; fs.appendChild(o); });
+      fs = h('<select class="pm-in pm-tvfs"></select>'); [10, 11, 12, 14, 16, 20, 24, 28, 32, 40].forEach(function (n) { var o = h('<option></option>'); o.value = n; o.textContent = n; if ((s.fs || (k === 'arrowmk' ? 16 : 14)) === n) o.selected = true; fs.appendChild(o); });
       boB = h('<button type="button" class="pm-tvtg" aria-pressed="false"><b>B</b></button>'); itB = h('<button type="button" class="pm-tvtg" aria-pressed="false"><i>I</i></button>');
-      [[boB, s.bo], [itB, s.ti]].forEach(function (z) { z[0].classList.toggle('on', !!z[1]); z[0].onclick = function () { z[0].classList.toggle('on'); }; });
+      [[boB, k === 'arrowmk' ? s.bo !== false : s.bo], [itB, s.ti]].forEach(function (z) { z[0].classList.toggle('on', !!z[1]); z[0].onclick = function () { z[0].classList.toggle('on'); }; });
       tr0.appendChild(tcb); tr0.appendChild(fs); tr0.appendChild(boB); tr0.appendChild(itB);
       tx = h('<textarea class="pm-in pm-tvta" rows="3" maxlength="120"></textarea>'); tx.placeholder = T('stAddText'); tx.value = s.x || ''; P2L.appendChild(tx);
       tvS = h('<select class="pm-in"></select>'); [['t', 'posT'], ['m', k === 'rect' ? 'posIn' : 'posM'], ['b', 'posB']].forEach(function (z) { var o = h('<option></option>'); o.value = z[0]; o.textContent = T(z[1]); tvS.appendChild(o); }); tvS.value = s.tv || (k === 'rect' ? 'm' : 't');
       thS = h('<select class="pm-in"></select>'); [['l', 'posL'], ['c', 'posC'], ['r', 'posR']].forEach(function (z) { var o = h('<option></option>'); o.value = z[0]; o.textContent = T(z[1]); thS.appendChild(o); }); thS.value = s.th || (k === 'channel' ? 'l' : 'c');
-      var al = row('stTextAlign', tvS); al.appendChild(thS); if (!MSK[k] && k !== 'circle' && k !== 'circ') P2L.appendChild(al);
+      var al = row('stTextAlign', tvS); al.appendChild(thS); if (!MSK[k] && !SHTX[k]) P2L.appendChild(al);
       panes.text = P2L;
     }
     else if (P.TEXTY[k] || k === 'emoji') {
@@ -5303,7 +5305,7 @@
     }
     if (tx) ns.x = String(tx.value).slice(0, 120); if (k === 'emoji' && !P.emoOk(ns.x)) ns.x = '⭐'; if (fs) ns.fs = Math.max(8, Math.min(48, +fs.value || 14)); if (tcol) ns.tc = tcol.value;
     if (k !== 'channel') ns.ca = caV < 1 ? Math.max(0, caV) : 1;
-    if ((PATK[k] || k === 'circle' || k === 'circ') && boB) { ns.bo = boB.classList.contains('on'); ns.ti = itB.classList.contains('on'); }
+    if ((PATK[k] || SHTX[k]) && boB) { ns.bo = boB.classList.contains('on'); ns.ti = itB.classList.contains('on'); }
     if ((k === 'channel' || k === 'rect') && boB) { ns.bo = boB.classList.contains('on'); ns.ti = itB.classList.contains('on'); ns.tv = tvS.value; ns.th = thS.value; }
     if (mso) { mso.get(ns); if (boB) { ns.bo = boB.classList.contains('on'); ns.ti = itB.classList.contains('on'); } }
     if (LXK[k]) { ns.le = leV; ns.re = reV; ns.mp = mpC.checked; ns.pl = plC.checked; ns.sts = stsV.slice(); ns.sp = spS.value; ns.sa = saC.checked; if (boB) { ns.bo = boB.classList.contains('on'); ns.ti = itB.classList.contains('on'); ns.tv = tvS.value; ns.th = thS.value; } }
