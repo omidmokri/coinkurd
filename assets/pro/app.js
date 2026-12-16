@@ -3129,6 +3129,7 @@
     if (isFinite(s.ca) && +s.ca < 1) o.ca = Math.max(0, +s.ca);
     /* TradingView's line options: middle point, price labels, line ends, stats, text alignment */
     if (s.mp) o.mp = true; if (s.pl) o.pl = true; if (s.le === 1) o.le = 1; if (s.re === 1) o.re = 1; if (s.sa === true || s.sa === false) o.sa = s.sa; if (s.bo) o.bo = true; if (s.ti) o.ti = true;
+    if (isFinite(s.dg)) o.dg = Math.max(0, Math.min(14, Math.round(+s.dg))); if (s.sw === false) o.sw = false;
     if (Array.isArray(s.sts)) o.sts = s.sts.filter(function (v) { return ['pr', 'pc', 'pp', 'br', 'dr', 'ds', 'an', 'vo'].indexOf(v) >= 0; });
     if (['l', 'c', 'r'].indexOf(s.sp) >= 0) o.sp = s.sp; if (['t', 'm', 'b'].indexOf(s.tv) >= 0) o.tv = s.tv; if (['l', 'c', 'r'].indexOf(s.th) >= 0) o.th = s.th;
     if (/^#[0-9a-fA-F]{6}$/.test(s.fc)) o.fc = s.fc;
@@ -5218,6 +5219,15 @@
       var ptr = h('<div class="pm-drow"><span></span><div class="pm-tvtr"></div></div>'); $('span', ptr).textContent = T('stText'); [ptb, fs, boB, itB].forEach(function (el) { $('.pm-tvtr', ptr).appendChild(el); });
       var pln = $('.pm-tvline', P1); if (pln && pln.nextSibling) P1.insertBefore(ptr, pln.nextSibling); else P1.appendChild(ptr);
     }
+    /* TradingView's Elliott waves: Degree and Show wave under Line */
+    var EWK = { ewimp: 1, ewcor: 1, ewtri: 1, ewdbl: 1, ewtrp: 1 }, ewDg = null, ewSw = null;
+    if (EWK[k]) {
+      ewDg = h('<select class="pm-in"></select>'); ['Supermillennium', 'Millennium', 'Submillennium', 'Grand Supercycle', 'Supercycle', 'Cycle', 'Primary', 'Intermediate', 'Minor', 'Minute', 'Minuette', 'Subminuette', 'Micro', 'Submicro', 'Miniscule'].forEach(function (n, i) { var o = h('<option></option>'); o.value = i; o.textContent = n; ewDg.appendChild(o); });
+      ewDg.value = isFinite(s.dg) ? s.dg : 7;
+      var edr = h('<div class="pm-drow"><span></span><div class="pm-tvtr"></div></div>'); $('span', edr).textContent = T('ewDg'); $('.pm-tvtr', edr).appendChild(ewDg);
+      var esr = h('<label class="pm-drow pm-tvck"><input type="checkbox"><span></span></label>'); ewSw = $('input', esr); ewSw.checked = s.sw !== false; $('span', esr).textContent = T('ewSw');
+      var eln = $('.pm-tvline', P1); if (eln && eln.nextSibling) { P1.insertBefore(esr, eln.nextSibling); P1.insertBefore(edr, esr); } else { P1.appendChild(edr); P1.appendChild(esr); }
+    }
     else if (LXK[k] || k === 'channel' || k === 'rect' || SHTX[k] || MSK[k]) {
       /* TradingView's Text tab for a line (and the parallel channel, written along its first line): colour, size, bold, italic, the text, and its alignment (vertical, horizontal) */
       var P2L = h('<div class="pm-tvtext"><div class="pm-tvtr"></div></div>'), tr0 = $('.pm-tvtr', P2L);
@@ -5305,6 +5315,7 @@
     }
     if (tx) ns.x = String(tx.value).slice(0, 120); if (k === 'emoji' && !P.emoOk(ns.x)) ns.x = '⭐'; if (fs) ns.fs = Math.max(8, Math.min(48, +fs.value || 14)); if (tcol) ns.tc = tcol.value;
     if (k !== 'channel') ns.ca = caV < 1 ? Math.max(0, caV) : 1;
+    if (ewDg) { ns.dg = +ewDg.value; ns.sw = ewSw.checked; }
     if ((PATK[k] || SHTX[k]) && boB) { ns.bo = boB.classList.contains('on'); ns.ti = itB.classList.contains('on'); }
     if ((k === 'channel' || k === 'rect') && boB) { ns.bo = boB.classList.contains('on'); ns.ti = itB.classList.contains('on'); ns.tv = tvS.value; ns.th = thS.value; }
     if (mso) { mso.get(ns); if (boB) { ns.bo = boB.classList.contains('on'); ns.ti = itB.classList.contains('on'); } }
