@@ -25,7 +25,7 @@
     zoom: { n: 2, tmp: 1 }
   };
   /* tools whose words the visitor types (double click edits them) */
-  var TEXTY = { text: 1, atext: 1, pin: 1, rect: 1, circle: 1, circ: 1, hline: 1, hray: 1, note: 1, signpost: 1, callout: 1, comment: 1, plabel: 1, pnote: 1, flag: 1, arrowup: 1, arrowdn: 1, arrowlt: 1, arrowrt: 1 };
+  var TEXTY = { text: 1, atext: 1, pin: 1, rect: 1, circle: 1, circ: 1, hline: 1, hray: 1, note: 1, signpost: 1, callout: 1, comment: 1, plabel: 1, pnote: 1, flag: 1, arrowmk: 1, arrowup: 1, arrowdn: 1, arrowlt: 1, arrowrt: 1 };
   var ASKTEXT = { text: 1, atext: 1, pin: 1, table: 1, note: 1, callout: 1, comment: 1, signpost: 1 };
   var FIB = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1, 1.272, 1.618, 2.618];
   var FIBX = [0, 0.382, 0.618, 1, 1.272, 1.618, 2, 2.618];
@@ -829,13 +829,16 @@
   GEO.hl = function (D, d, g, P, W, H, s) { var pts = P.filter(ok).map(function (p) { return [p.x, p.y]; }); if (pts.length > 1) PL(g, pts, { w: Math.max(10, (s.w || 2) * 5), ga: 0.35, cap: 1 }); };
   GEO.arrowmk = function (D, d, g, P, W, H, s) {
     var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var dx = b.x - a.x, dy = b.y - a.y, Ln = Math.hypot(dx, dy); if (Ln < 2) return;
-    var ux = dx / Ln, uy = dy / Ln, nx = -uy, ny = ux, sw = 3 + (s.w || 2), hw = sw * 2.6, hl = Math.min(Ln * 0.5, hw * 1.8), bx = b.x - ux * hl, by = b.y - uy * hl;
-    PL(g, [[a.x + nx * sw, a.y + ny * sw], [bx + nx * sw, by + ny * sw], [bx + nx * hw, by + ny * hw], [b.x, b.y], [bx - nx * hw, by - ny * hw], [bx - nx * sw, by - ny * sw], [a.x - nx * sw, a.y - ny * sw]], { close: 1, fill: 0.85, w: 1 });
+    /* TradingView's arrow marker: a wedge from a sharp tail to a wide head, its text (bold, 16) at the tail */
+    var ux = dx / Ln, uy = dy / Ln, nx = -uy, ny = ux, hw = Math.max(7, Math.min(30, Ln * 0.07)), sw = hw * 0.42, hl = Math.min(Ln * 0.45, hw * 1.7), bx = b.x - ux * hl, by = b.y - uy * hl;
+    PL(g, [[a.x, a.y], [bx + nx * sw, by + ny * sw], [bx + nx * hw, by + ny * hw], [b.x, b.y], [bx - nx * hw, by - ny * hw], [bx - nx * sw, by - ny * sw]], { close: 1, fill: 1, w: 1 });
+    if (s.x) { var mfs = s.fs || 16; g.ops.push({ t: 'txt', s: s.x, x: a.x - ux * (mfs * 0.6 + 6), y: a.y - uy * (mfs * 0.6 + 6), c: s.tc || s.c || DEF.c, fs: mfs, tv: 1, b: s.bo !== false, it: s.ti, align: 'center' }); }
   };
   function mark(g, a, upw, s, T) {
     var x = a.x, y = a.y, z = 7 + (s.w || 2) * 2, dir = upw ? 1 : -1;
     PL(g, [[x, y], [x + z, y + dir * z], [x + z * 0.4, y + dir * z], [x + z * 0.4, y + dir * z * 2.2], [x - z * 0.4, y + dir * z * 2.2], [x - z * 0.4, y + dir * z], [x - z, y + dir * z]], { close: 1, fill: 0.9, w: 1 });
-    if (s.x) LAB_(g, s.x, x, y + dir * (z * 2.2 + 12), { align: 'center', fg: s.tc || '#0b0b0c' });
+    /* TradingView's arrow mark: its text plain, in the arrow's colour, under (or over) the arrow */
+    if (s.x) { var afs = s.fs || 14; g.ops.push({ t: 'txt', s: s.x, x: x, y: y + dir * (z * 2.2 + afs / 2 + 5), c: s.tc || s.c || DEF.c, fs: afs, tv: 1, b: s.bo, it: s.ti, align: 'center' }); }
   }
   GEO.arrowup = function (D, d, g, P, W, H, s) { if (ok(P[0])) mark(g, P[0], true, s); };
   GEO.arrowdn = function (D, d, g, P, W, H, s) { if (ok(P[0])) mark(g, P[0], false, s); };
@@ -843,7 +846,7 @@
   function markH(g, a, left, s) {
     var x = a.x, y = a.y, z = 7 + (s.w || 2) * 2, dir = left ? 1 : -1;
     PL(g, [[x, y], [x + dir * z, y - z], [x + dir * z, y - z * 0.4], [x + dir * z * 2.2, y - z * 0.4], [x + dir * z * 2.2, y + z * 0.4], [x + dir * z, y + z * 0.4], [x + dir * z, y + z]], { close: 1, fill: 0.9, w: 1 });
-    if (s.x) LAB_(g, s.x, x + dir * (z * 2.2 + 6), y, { align: left ? 'left' : 'right', fg: s.tc || '#0b0b0c' });
+    if (s.x) g.ops.push({ t: 'txt', s: s.x, x: x + dir * (z * 2.2 + 6), y: y, c: s.tc || s.c || DEF.c, fs: s.fs || 14, tv: 1, b: s.bo, it: s.ti, align: left ? 'left' : 'right' });
   }
   GEO.arrowlt = function (D, d, g, P, W, H, s) { if (ok(P[0])) markH(g, P[0], true, s); };
   GEO.arrowrt = function (D, d, g, P, W, H, s) { if (ok(P[0])) markH(g, P[0], false, s); };
