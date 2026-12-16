@@ -10,7 +10,7 @@
 //   6. error notes: names of old built-ins are shown (they say what is missing, never anything of his code)
 //   7. markets TradingView names outside the exchanges: CRYPTOCAP totals and dominance, US indices and ETFs, BTC
 //      network data, MVRV, XBT, 1000SHIB-style coins and A/B ratio tickers
-export const CORE_VER = '2026-12-16b';   // a new one makes the server check the vault's failing scripts again
+export const CORE_VER = '2026-12-16c';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 1 + 2: own functions only block a rename; v5 reserved names
   ["  const ren = (s, from, to) => own.has(from) ? s : s.replace(",
@@ -233,6 +233,8 @@ export const CORE_FIXES = [
    + "  for (const [p, c] of LIBS) { const ln = lineOfName(c, n); if (ln) return ' inlib=' + p + ' ' + roleOf(c, n, ln) + ' :: ' + shapeAt(c, ln); }\n"
    // a name found nowhere in his code (not even in a string or a comment) is the engine's or a library's, so it is shown
    + "  return ' libs=' + LIBS.size + (/^[$_]|__/.test(n) ? ' gen=' + n.replace(/[$]/g, 'S') : '') + (typeof code === 'string' && !code.includes(n.replace(/_+$/, '')) ? ' id=' + n : '');\n}\n"
+   // a pivot_var name: where his own name stands (his names become x, that one P, values 0) and whether a function of that name was found late
+   + "function varWhere(n, code) {\n  const b = /_var$/.test(n) ? n.slice(0, -4) : ''; if (!b || typeof code !== 'string') return '';\n  const late = globalThis.__pinLate, o = Array.isArray(late) ? ' late=' + late.length + (late.includes(b) ? '*' : '') : '';\n  const re = new RegExp('(^|[^\\\\w.])' + b + '\\\\b'), hs = [], L = code.split('\\n');\n  for (let i = 0; i < L.length && hs.length < 6; i++) {\n    const x = L[i].replace(/\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*'/g, '\"\"').replace(/\\/\\/.*$/, '');\n    if (!re.test(x)) continue;\n    hs.push((i + 1) + ':' + x.replace(/\\b\\d[\\d.]*(?:e[-+]?\\d+)?\\b/gi, '0').replace(/[A-Za-z_][\\w.]*/g, w => w === b ? 'P' : w.startsWith(b + '.') ? 'P.' + (/^(new|copy)$/.test(w.slice(b.length + 1)) ? w.slice(b.length + 1) : 'x') : (FEAT_NS.test(w) || FEAT_WORDS.has(w) || OLD_NAMES.has(w) || SHAPE_KW.has(w) ? w : 'x')).replace(/\\s+/g, ' ').trim().slice(0, 36));\n  }\n  return o + ' L=' + hs.join(' | ');\n}\n"
    // a runtime message: the engine's own names in it (never a name of the script's)
    + "function rtTokens(msg, code, LIBS) {\n"
    + "  const o = []; for (const m of String(msg).matchAll(/['\"`(]([A-Za-z_$][\\w$.]{0,40})['\"`)]|\\b([A-Za-z_$][\\w$.]{1,40}) is not/g)) { const t = m[1] || m[2]; if (o.length > 5) break;\n"
@@ -243,7 +245,7 @@ export const CORE_FIXES = [
    "  const LIBS = new Map();\n"
    + "  if (resolver && pt.setImportResolver) pt.setImportResolver(async (path, info) => { let c = libPatch(await resolver(path, info)); if (typeof c === 'string') { try { c = libFix(c); } catch { } LIBS.set(String(path || ''), c); } return c; });"],
   ["(new RegExp('\\\\.' + q[1] + '\\\\b').test(code) ? ' afterdot' : ''); } } } catch { } }",
-   "(new RegExp('\\\\.' + q[1] + '\\\\b').test(code) ? ' afterdot' : '') + libWhere(LIBS, q[1], code) + (/\"<(.+)$/.test(msg) ? ' p=' + /\"<(.+)$/.exec(msg)[1].slice(0, 190) : ''); } }\n"
+   "(new RegExp('\\\\.' + q[1] + '\\\\b').test(code) ? ' afterdot' : '') + varWhere(q[1], code) + libWhere(LIBS, q[1], code) + (/\"<(.+)$/.test(msg) ? ' p=' + /\"<(.+)$/.exec(msg)[1].slice(0, 60) : ''); } }\n"
    + "      else if (/dynamic computed member access/.test(msg)) e.shape = (msg.split('not allowed')[1] || '').trim().slice(0, 200) || undefined;\n"
    + "      else if (m) { const lm = /Failed to parse library \"([^\"]{1,160})\"/.exec(msg), src = (lm && LIBS.get(lm[1])) || code, c = / at \\d{1,5}:(\\d{1,4})/.exec(msg);\n"
    + "        e.shape = (lm ? 'lib=' + lm[1] + ' ' : '') + shapeCol(src, +m[1], c ? +c[1] : 0); if (lm) e.feat = featuresAt(src, +m[1]); }\n"
@@ -302,6 +304,7 @@ export const CORE_FIXES = [
 //   c. loop variables named like a function or type (below)
 //   d. a field of an older bar's object inside a call (nz(pivot[1].price)) (below)
 //   e. a name the engine never declared: the error says which kinds of code sit above it (his names become x) (below)
+//   f. a function the engine's first look missed: the script is read again with the full list of functions (below)
 export const PINETS_FIXES = [
   // c. a loop variable named like a function or type (for pivot in …, for [i, ob] in …): its uses are renamed to
   //    pivot_var by the engine but the loop variable itself was not, so the script stopped with "pivot_var" undeclared
@@ -324,7 +327,15 @@ export const PINETS_FIXES = [
     + 'let p=' + T + '.type.replace(/Expression$/,"E").replace(/Statement$/,"S")+"."+' + S + ';'
     + 'if(' + T + '.type==="MemberExpression")p+="("+(' + T + '.computed?"[]":"dot")+")";'
     + 'else if(' + T + '.type==="CallExpression")p+="("+D(' + T + '.callee).slice(0,30)+")";'
-    + 'Z.message+="<"+p.replace(/[^A-Za-z0-9._:()\\[\\]-]/g,"")}catch{}throw Z}}']
+    + 'Z.message+="<"+p.replace(/[^A-Za-z0-9._:()\\[\\]-]/g,"")}catch{}throw Z}}'],
+  // f. a function the engine's first look missed (a name it learns only when it reaches the function): names used
+  //    before that point were left as they were and later ones renamed, so a variable of that name went missing
+  //    (pivot_var). The script is read again once with the full list of functions; nothing changes for other scripts.
+  [/parse\(\)\{const (\w)=\[\];for\(this\.collectTopLevelFunctionNames\(\);/,
+   (m, e) => 'parse(){const R=this.__parse0(),L=[...this.functionNames].filter(n=>!this.__f0.has(n));globalThis.__pinLate=L;'
+     + 'if(L.length&&!this.__re){this.__re=1;this.pos=0;this.paramScopes=[];this.loopValueCounter=0;this.onceCounter=0;this.forLoopCount=0;'
+     + 'this.functionTupleArity=new Map;this.functionParamNames=new Map;this.tupleLiteralStart=new WeakMap;return this.__parse0()}return R}'
+     + '__parse0(){const ' + e + '=[];for(this.collectTopLevelFunctionNames(),this.__f0||(this.__f0=new Set(this.functionNames));'],
 ];
 export function patchPinets(body) {
   const missed = [];
