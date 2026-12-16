@@ -4647,7 +4647,7 @@
   /* ---- a drawing's settings: Style · Text · Coordinates · Visibility (TradingView's four tabs) */
   var LVKIND = { fib: 'FIB', fibext: 'FIBX', fibch: 1, fibtz: 1, fibfan: 1, fibtime: 1, fibcirc: 1, fibarc: 1, fibwedge: 1, pitchfan: 1, gannbox: 1, gannsqf: 1 };
   var EXTK = { trend: 1, arrow: 1, channel: 1, fib: 1, fibext: 1, info: 1, regress: 1, flat: 1, fibch: 1 };
-  var FILLK = { table: 1, rect: 1, circle: 1, channel: 1, rrect: 1, circ: 1, poly: 1, tri3: 1, arc: 1, regress: 1, flat: 1, disjoint: 1, pitch: 1, schiff: 1, mschiff: 1, inside: 1, fibch: 1, gannbox: 1, gannsqf: 1, gannsq: 1, xabcd: 1, cypher: 1, hs: 1, tri: 1, tcycle: 1, proj: 1, prange: 1, drange: 1, measure: 1 };
+  var FILLK = { curve: 1, dcurve: 1, table: 1, rect: 1, circle: 1, channel: 1, rrect: 1, circ: 1, poly: 1, tri3: 1, arc: 1, regress: 1, flat: 1, disjoint: 1, pitch: 1, schiff: 1, mschiff: 1, inside: 1, fibch: 1, gannbox: 1, gannsqf: 1, gannsq: 1, xabcd: 1, cypher: 1, hs: 1, tri: 1, tcycle: 1, proj: 1, prange: 1, drange: 1, measure: 1 };
   var MSK = { prange: 1, drange: 1, measure: 1 };   /* TradingView's three measurers */
   var TFCATS = [['S', 'vSec'], ['m', 'vMin'], ['h', 'vHour'], ['D', 'vDay'], ['W', 'vWeek'], ['M', 'vMonth']];
   function drawSettings(cell, dd, openTab) {
@@ -4746,7 +4746,7 @@
     }
     else if (FILLK[k] && !FIBK[k] && !(k in PFKK) && k !== 'gannbox' && k !== 'gannsqf' && k !== 'gannsq') {
       var bgr = h('<label class="pm-drow pm-tvck pm-tvbg"><input type="checkbox"><span></span><button type="button" class="pm-tvlb pm-tvbgb"><i class="pm-tvsw"><i></i></i></button></label>');
-      fl = $('input', bgr); fl.checked = s.f !== false; $('span', bgr).textContent = T('stFill');
+      fl = $('input', bgr); fl.checked = k === 'curve' || k === 'dcurve' ? s.f === true : s.f !== false; $('span', bgr).textContent = T('stFill');
       fcl = h('<input type="color" class="pm-in" hidden>'); fcl.value = /^#[0-9a-f]{6}$/i.test(s.fc || '') ? s.fc : col.value;
       fo = h('<input type="range" min="0" max="100" step="1" class="pm-rng" hidden>'); fo.value = Math.round((s.fo != null ? s.fo : 0.07) * 100);
       bgr.appendChild(fcl); bgr.appendChild(fo);
@@ -5488,7 +5488,7 @@
     var ca0 = s0.ca != null ? s0.ca : 1;
     var pc = btn(sbi('pen', 1), T('stColor'), 'pm-sbc', col0); if (ca0 < 1) $('.pm-sbu i', pc).style.opacity = ca0;
     pc.onclick = function (e) { e.stopPropagation(); colorPop(pc, col0, ca0, function (c, a) { upd(function (x) { if (c) x.s.c = c; if (a != null) { if (a >= 1) delete x.s.ca; else x.s.ca = a; } }, true); var u = $('.pm-sbu i', pc); if (c) { u.style.background = c; col0 = c; } if (a != null) { u.style.opacity = a; ca0 = a; } }); };
-    if (FILLK[k]) { var fc0 = s0.fc || col0, fa0 = s0.fo != null ? s0.fo : (k === 'channel' ? 0.2 : 0.1), fb = btn(sbi('fillc', 1), T('stFill'), 'pm-sbc', s0.f === false ? 'transparent' : fc0); $('.pm-sbu i', fb).style.opacity = Math.max(0.25, fa0);
+    if (FILLK[k]) { var fc0 = s0.fc || col0, fa0 = s0.fo != null ? s0.fo : (k === 'channel' ? 0.2 : 0.1), fb = btn(sbi('fillc', 1), T('stFill'), 'pm-sbc', s0.f === false || ((k === 'curve' || k === 'dcurve') && s0.f !== true) ? 'transparent' : fc0); $('.pm-sbu i', fb).style.opacity = Math.max(0.25, fa0);
       fb.onclick = function (e) { e.stopPropagation(); colorPop(fb, fc0, fa0, function (c, a) { upd(function (x) { if (c) { x.s.fc = c; x.s.f = true; } if (a != null) { x.s.fo = Math.max(0, Math.min(1, a)); x.s.f = true; } }, true); var u = $('.pm-sbu i', fb); if (c) { u.style.background = c; fc0 = c; } if (a != null) fa0 = a; }); }; }
     if (P.TEXTY[k] && k !== 'emoji') { var tc0 = s0.tc || col0, tcb = btn(sbi('textc', 1), T('stTextC'), 'pm-sbc', tc0); tcb.onclick = function (e) { e.stopPropagation(); colorPop(tcb, tc0, null, function (c) { if (c) upd(function (x) { x.s.tc = c; }); }); }; }
     var w0 = s0.w || 1, wb = btn('<span class="pm-sbwl"><i></i></span><span class="pm-sbwt" dir="ltr">' + w0 + 'px</span>', T('stWidth'), 'pm-sbwb'); $('.pm-sbwl i', wb).style.height = Math.min(4, w0) + 'px';
