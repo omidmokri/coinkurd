@@ -3586,6 +3586,23 @@
     var p0 = 0; try { var pz = this.chart.panes(); if (pz.length > 1 && pz[0].getHeight) p0 = pz[0].getHeight(); } catch (e) { }
     if (p0) { el.style.bottom = ''; el.style.top = Math.max(0, p0 - el.offsetHeight - 2) + 'px'; } else el.style.top = '';
   };
+  /* as on TradingView, the currency label steps aside while the last-price label (with its change and countdown) sits on it */
+  Cell.prototype.scOver = function () {
+    var el = this._scw, c = el && !el.hidden && $('.pm-scc', el); if (!c) return;
+    var hide = false, D = this.disp, b = D && D[D.length - 1];
+    if (b && this.main && st.look.lastLab && !this.blind) {
+      try {
+        var y = this.main.priceToCoordinate(b.c), fs = (this.chart.options().layout || {}).fontSize || 12;
+        if (y != null) {
+          var rows = (st.look.lpct && D.length > 1 && !this.replay ? 1 : 0) + (this._cd && this._cd.txt ? 1 : 0);
+          var top0 = this.chart.chartElement().getBoundingClientRect().top, r = c.getBoundingClientRect();
+          var lt = top0 + y - fs * 0.8, lb = top0 + y + fs * 1.6 * rows + fs * 0.8;
+          hide = r.height > 0 && lb > r.top && lt < r.bottom;
+        }
+      } catch (e) { }
+    }
+    if (c.style.visibility !== (hide ? 'hidden' : '')) c.style.visibility = hide ? 'hidden' : '';
+  };
   /* «Plus button»: a + on the price scale at the crosshair: an alert, a line or a position at that price */
   Cell.prototype.plusMove = function (p) {
     var L = st.look, el = this._plus, self = this;
@@ -4197,8 +4214,9 @@
     var c = $('#pm-clock'); if (c) c.textContent = fmtT(Math.floor(Date.now() / 1000), 'hms') + ' (' + tzLabel() + ')';
     cells.forEach(function (cell) {
       var e = $('.pm-cd', cell.el); if (e && e.textContent) e.textContent = '';   /* the countdown lives on the price scale now */
-      if (!cell._cd) return;
+      if (!cell._cd) { cell.scOver(); return; }
       var t = cdText(cell); if (t !== cell._cd.txt) { cell._cd.txt = t; if (cell._cd.req) cell._cd.req(); }
+      cell.scOver();
     });
   }
 
