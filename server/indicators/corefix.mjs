@@ -10,7 +10,7 @@
 //   6. error notes: names of old built-ins are shown (they say what is missing, never anything of his code)
 //   7. markets TradingView names outside the exchanges: CRYPTOCAP totals and dominance, US indices and ETFs, BTC
 //      network data, MVRV, XBT, 1000SHIB-style coins and A/B ratio tickers
-export const CORE_VER = '2026-12-16a';   // a new one makes the server check the vault's failing scripts again
+export const CORE_VER = '2026-12-16b';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 1 + 2: own functions only block a rename; v5 reserved names
   ["  const ren = (s, from, to) => own.has(from) ? s : s.replace(",
@@ -243,7 +243,7 @@ export const CORE_FIXES = [
    "  const LIBS = new Map();\n"
    + "  if (resolver && pt.setImportResolver) pt.setImportResolver(async (path, info) => { let c = libPatch(await resolver(path, info)); if (typeof c === 'string') { try { c = libFix(c); } catch { } LIBS.set(String(path || ''), c); } return c; });"],
   ["(new RegExp('\\\\.' + q[1] + '\\\\b').test(code) ? ' afterdot' : ''); } } } catch { } }",
-   "(new RegExp('\\\\.' + q[1] + '\\\\b').test(code) ? ' afterdot' : '') + libWhere(LIBS, q[1], code); } }\n"
+   "(new RegExp('\\\\.' + q[1] + '\\\\b').test(code) ? ' afterdot' : '') + libWhere(LIBS, q[1], code) + (/\"<(.+)$/.test(msg) ? ' p=' + /\"<(.+)$/.exec(msg)[1].slice(0, 190) : ''); } }\n"
    + "      else if (/dynamic computed member access/.test(msg)) e.shape = (msg.split('not allowed')[1] || '').trim().slice(0, 200) || undefined;\n"
    + "      else if (m) { const lm = /Failed to parse library \"([^\"]{1,160})\"/.exec(msg), src = (lm && LIBS.get(lm[1])) || code, c = / at \\d{1,5}:(\\d{1,4})/.exec(msg);\n"
    + "        e.shape = (lm ? 'lib=' + lm[1] + ' ' : '') + shapeCol(src, +m[1], c ? +c[1] : 0); if (lm) e.feat = featuresAt(src, +m[1]); }\n"
@@ -301,6 +301,7 @@ export const CORE_FIXES = [
 //   b. matrix.get outside the matrix: na instead of stopping the whole script
 //   c. loop variables named like a function or type (below)
 //   d. a field of an older bar's object inside a call (nz(pivot[1].price)) (below)
+//   e. a name the engine never declared: the error says which kinds of code sit above it (his names become x) (below)
 export const PINETS_FIXES = [
   // c. a loop variable named like a function or type (for pivot in …, for [i, ob] in …): its uses are renamed to
   //    pivot_var by the engine but the loop variable itself was not, so the script stopped with "pivot_var" undeclared
@@ -314,6 +315,16 @@ export const PINETS_FIXES = [
   //    object only for the hoisted copy and left its name in the code, so the script stopped with "pivot_var" undeclared
   [/(\b(\w+)\?\.type==="MemberExpression"&&\2\.computed&&[\w$]+\(\2\.object,(\w+)\)&&([\w$]+)\(\2,"",\3\);)([\s\S]{0,4000}?)else \2\.object\.type==="MemberExpression"\?([\w$]+)\(\2\.object,(\w+),\3\):\2\.object\.type==="CallExpression"/,
     (m, a, T, I, W, mid, NR, E) => a + mid + 'else ' + T + '.object.type==="MemberExpression"?(' + T + '.object.computed?' + W + '(' + T + '.object,"",' + I + '):' + NR + '(' + T + '.object,' + E + ',' + I + ')):' + T + '.object.type==="CallExpression"'],
+  // e. a name the engine never declared (pivot_var): its final check now adds the node kinds above that name to the
+  //    error (his names become x, values are left out), so the server's check of failing scripts says where it was
+  [/(for\(const (\w) of Object\.keys\((\w)\)\)\{)(if\(\w+\.has\(\2\)\)continue;const (\w)=\3\[\2\];if\(Array\.isArray\(\5\)\)for\(const (\w) of \5\)(\w+)\(\6,\3,\2,(\w),(\w)\);else \5&&typeof \5=="object"&&typeof \5\.type=="string"&&\7\(\5,\3,\2,\8,\9\))\}/,
+  (m, head, S, T, body) => head + 'try{' + body + '}catch(Z){if(Z&&/^Undeclared identifier/.test(Z.message)&&(Z._n=(Z._n||0)+1)<=9)try{'
+    + 'const K=w=>typeof w!="string"?"-":/^\\$|^(get|set|init|pine|core|let|const|var|params|ta|math|array|nz|na|str|request|matrix|map|color|label|line|box|table|plot|close|open|high|low|volume|time|bar_index|length|push|call|apply|value|__\\w+)$/.test(w)?w.replace(/\\$/g,"S"):/^(glb|fn|blk|_)\\d*_/.test(w)?w.replace(/_.*/,"_x"):"x",'
+    + 'D=n=>!n?"-":n.type==="Identifier"?"i:"+K(n.name):n.type==="Literal"?"lit":n.type==="MemberExpression"?D(n.object)+(n.computed?"["+(n.property&&n.property.type==="Literal"?String(n.property.value).slice(0,6):n.property&&n.property.type)+"]":"."+K(n.property&&n.property.name)):n.type.replace(/Expression$/,"E");'
+    + 'let p=' + T + '.type.replace(/Expression$/,"E").replace(/Statement$/,"S")+"."+' + S + ';'
+    + 'if(' + T + '.type==="MemberExpression")p+="("+(' + T + '.computed?"[]":"dot")+")";'
+    + 'else if(' + T + '.type==="CallExpression")p+="("+D(' + T + '.callee).slice(0,30)+")";'
+    + 'Z.message+="<"+p.replace(/[^A-Za-z0-9._:()\\[\\]-]/g,"")}catch{}throw Z}}']
 ];
 export function patchPinets(body) {
   const missed = [];
