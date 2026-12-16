@@ -114,6 +114,8 @@
     arrowmk: '<path d="M3 15h11v4l7-7-7-7v4H3z"/>',
     arrowup: '<path d="M12 3 5 11h4v9h6v-9h4z"/>',
     arrowdn: '<path d="M12 21 5 13h4V4h6v9h4z"/>',
+    arrowlt: '<path d="M3 12 11 5v4h9v6h-9v4z"/>',
+    arrowrt: '<path d="M21 12 13 5v4H4v6h9v4z"/>',
     rrect: '<path d="M6 3 21 9l-4 11L2 14z"/>',
     path: '<path d="M3 18l6-9 5 5 6-9"/><path d="M16 5h4v4"/>',
     circ: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
@@ -2151,7 +2153,7 @@
       case 'shot': pngShot(); break;
       case 'full': fullscreen(); break;
       case 'live': cells.forEach(function (c) { try { if (c.chart) c.chart.timeScale().scrollToRealTime(); } catch (er) { } }); break;
-      case 'trend': case 'hline': case 'vline': case 'fib': case 'rect': setTool(k); break;
+      case 'trend': case 'hline': case 'hray': case 'vline': case 'cross': case 'fib': case 'rect': setTool(k); break;
       case 'del': if (!a.drawer.sel) return false; removeDrawing(a, a.drawer.sel); break;
       case 'hideDraw': toolOpt('hide'); break;
       case 'hideInds': toolOpt('hideinds'); break;
@@ -4160,7 +4162,7 @@
     { id: 'fib', rows: [['fib', 'fibext', 'fibch', 'fibtz', 'fibfan', 'fibtime', 'fibcirc', 'fibspiral', 'fibarc', 'fibwedge', 'pitchfan'], ['gannbox', 'gannsqf', 'gannsq', 'gann']], heads: ['g_fib', 'g_gann'] },
     { id: 'pat', rows: [['xabcd', 'cypher', 'hs', 'abcd', 'tri', 'drives'], ['ewimp', 'ewcor', 'ewtri', 'ewdbl', 'ewtrp'], ['cyclic', 'tcycle', 'sine']], heads: ['g_pat', 'g_elliott', 'g_cycles'] },
     { id: 'fc', rows: [['long', 'short', 'forecast', 'barpat', 'ghost', 'proj'], ['avwap', 'vrp', 'avp'], ['prange', 'drange', 'measure']], heads: ['g_proj', 'g_vol', 'g_measurer'] },
-    { id: 'shape', rows: [['brush', 'hl'], ['arrowmk', 'arrow', 'arrowup', 'arrowdn'], ['rect', 'rrect', 'path', 'circ', 'circle', 'poly', 'tri3', 'arc', 'curve', 'dcurve']], heads: ['g_brush', 'g_arrows', 'g_shapes'] },
+    { id: 'shape', rows: [['brush', 'hl'], ['arrowmk', 'arrow', 'arrowup', 'arrowdn', 'arrowlt', 'arrowrt'], ['rect', 'rrect', 'path', 'circ', 'circle', 'poly', 'tri3', 'arc', 'curve', 'dcurve']], heads: ['g_brush', 'g_arrows', 'g_shapes'] },
     { id: 'ann', rows: [['text', 'atext', 'note', 'pnote', 'pin', 'table', 'callout', 'comment', 'plabel', 'signpost', 'flag']], heads: ['g_text'] },
     { id: 'emo', emoji: 1 }
   ];
@@ -4334,10 +4336,19 @@
     root.style.height = hgt + 'px';
   }
   var eraserOn = false;
+  /* like TradingView: picking a tool by shortcut or menu puts it on its group's rail button */
+  function grpShow(t) {
+    TGROUPS.forEach(function (G) {
+      if (!G.rows || !G.rows.some(function (r) { return r.indexOf(t) >= 0; })) return;
+      var tb = $('#pm-tools [data-g="' + G.id + '"] [data-tool]'); if (!tb) return;
+      st.tg = st.tg || {}; if (st.tg[G.id] !== t) { st.tg[G.id] = t; save(); }
+      if (tb.getAttribute('data-tool') !== t) { tb.setAttribute('data-tool', t); tb.innerHTML = ic(t); tb.title = T('t_' + t); tb.setAttribute('aria-label', T('t_' + t)); }
+    });
+  }
   function setTool(t) {
     closeFly();
     if (CMODES[t]) { eraserOn = t === 'eraser'; if (!eraserOn) { st.cm = t; save(); } curTool = null; }
-    else { curTool = t || null; eraserOn = false; }
+    else { curTool = t || null; eraserOn = false; if (t) grpShow(t); }
     cells.forEach(function (c) { c.drawer.setTool(c.i === st.active ? curTool : null); c.drawer.eraser = eraserOn; });
     applyCm(); paintTools(); toolBar();
   }
@@ -4513,7 +4524,8 @@
     closeFly(); closeMenu();
     var f = h('<div class="pm-fly" role="menu" dir="' + (RTL() ? 'rtl' : 'ltr') + '" lang="' + TAG() + '"></div>'); f._g = gid;
     function item(key, label, icon, onA, act, favable) {
-      var b = h('<button type="button" role="menuitem" class="pm-fi' + (onA ? ' on' : '') + '">' + icon + '<span></span></button>'); $('span', b).textContent = label;
+      var kb = favable && P.keys && P.keys.tool ? P.keys.tool(key) : '';
+      var b = h('<button type="button" role="menuitem" class="pm-fi' + (onA ? ' on' : '') + '">' + icon + '<span></span>' + (kb ? '<small class="pm-fkb" dir="ltr"></small>' : '') + '</button>'); $('span', b).textContent = label; if (kb) $('.pm-fkb', b).textContent = kb;
       b.onclick = function (e) { e.stopPropagation(); closeFly(); act(); }; f.appendChild(b);
       if (favable) {                                       /* the star: one click keeps the tool on the favourites bar */
         var isF = favTools().indexOf(key) >= 0, sb = h('<i class="pm-star' + (isF ? ' on' : '') + '" role="button" tabindex="0" aria-pressed="' + isF + '" title="' + esc(T(isF ? 'favDel' : 'favAdd')) + '">' + ic('star') + '</i>');
@@ -5009,7 +5021,7 @@
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) doRedo(); else doUndo(); return; }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); doRedo(); return; }
       if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!openModal) palette(); return; }
-      if (e.altKey && !e.ctrlKey) { var map = { t: 'trend', h: 'hline', v: 'vline', f: 'fib', r: 'rect' }, k = map[e.key.toLowerCase()]; if (k) { e.preventDefault(); setTool(k); return; } }
+      if (e.altKey && !e.ctrlKey) { var map = e.shiftKey ? { r: 'rect' } : { t: 'trend', h: 'hline', j: 'hray', v: 'vline', c: 'cross', f: 'fib' }, k = map[(/^Key([A-Z])$/.exec(e.code || '') || [0, e.key])[1].toLowerCase()]; if (k) { e.preventDefault(); setTool(k); return; } }
     }
     if (P.replayKey && P.replayKey(a, e)) return;
     /* a bare letter starts a symbol search; the key's place counts, so it also works with the Persian or Kurdish keyboard on */
