@@ -176,7 +176,9 @@
   }
   var CATN = { etf_institutional: 'نهادها', regulation: 'قانون و دولت', security: 'امنیت و هک', onchain: 'داده‌های زنجیره', technical: 'تکنیکال', news: 'کریپتو', w_macro: 'اقتصاد کلان', w_stocks: 'سهام', w_rates: 'نرخ بهره و تورم', w_commod: 'کالا و طلا', w_trade: 'تجارت جهانی' };
   function events() { return ((D.ecocal && D.ecocal.events) || []).filter(function (e) { return e && e.t && (e.c === 'USD' || e.i === 'H'); }); }
-  function evName(e) { return (e.tr && e.tr.fa) || e.n; }
+  var EVC = { USD: 'آمریکا', EUR: 'منطقهٔ یورو', GBP: 'بریتانیا', JPY: 'ژاپن', CAD: 'کانادا', AUD: 'استرالیا', NZD: 'نیوزیلند', CHF: 'سوئیس', CNY: 'چین' };
+  /* the country goes first, so a release of another country never reads as the US one already out (Omid, Dec 16) */
+  function evName(e) { var n = (e.tr && e.tr.fa) || e.n, c = EVC[e.c] || e.c; return c ? n + ' در ' + c : n; }
   function after() { strip(); ticker(); dash(); calChip(); }
 
   /* ---------- live prices from Binance (every 30 s): the strip, and the big-move rule ---------- */

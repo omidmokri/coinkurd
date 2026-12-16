@@ -248,7 +248,9 @@
   /* ---------- the next big releases, counted down ---------- */
   function events(D) { return ((D.ecocal && D.ecocal.events) || []).filter(function (e) { return e && e.t && e.i === 'H'; }); }
   function nextEvents(D) { var now = Date.now() / 1000; return events(D).filter(function (e) { return e.t > now; }).sort(function (a, b) { return a.t - b.t; }).slice(0, 4); }
-  function evName(e) { return (e.tr && e.tr.fa) || e.n; }
+  var EVC = { USD: 'آمریکا', EUR: 'منطقهٔ یورو', GBP: 'بریتانیا', JPY: 'ژاپن', CAD: 'کانادا', AUD: 'استرالیا', NZD: 'نیوزیلند', CHF: 'سوئیس', CNY: 'چین' };
+  /* the country goes first, so a release of another country never reads as the US one already out (Omid, Dec 16) */
+  function evName(e) { var n = (e.tr && e.tr.fa) || e.n, c = EVC[e.c] || e.c; return c ? n + ' در ' + c : n; }
   function hms(s) { s = Math.max(0, Math.floor(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, z = function (v) { return (v < 10 ? '0' : '') + v; }; return (h >= 24 ? Math.floor(h / 24) + ' روز  ' + z(h % 24) : z(h)) + ':' + z(m) + ':' + z(x); }
   function before(D, e) {   /* what Bitcoin did an hour after the same release last time */
     var p = events(D).filter(function (x) { return x.n === e.n && x.t < Date.now() / 1000 && x.b1 != null; }).sort(function (a, b) { return b.t - a.t; })[0];
