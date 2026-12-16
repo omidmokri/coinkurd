@@ -342,22 +342,90 @@
     var a = P[0], b = P[1], c = P[2]; if (!ok(a) || !ok(b)) return; L(g, a.x, a.y, b.x, b.y, { d: 1, ga: 0.6 }); if (!ok(c)) return; L(g, b.x, b.y, c.x, c.y, { d: 1, ga: 0.6 });
     lvOf('pitchfan', s).forEach(function (r, i) { var q = { x: b.x + (c.x - b.x) * r, y: b.y + (c.y - b.y) * r }, col = FIBC[i % FIBC.length]; RAY(g, a, q, 1, W, H, { c: col, w: 1 }); LAB_(g, iso(String(r)), q.x + 4, q.y, { align: 'left', bg: rgba(col, 0.85) }); });
   };
+  /* TradingView's Gann box (owner 2026-12-16): price levels and time levels, each with its tick, value and colour;
+     labels on the left, right, top and bottom in the level's colour; a background between neighbouring levels in
+     the outer level's colour, one for the price levels and one for the time levels; Angles from the four corners
+     to every level on the far sides; Reverse counts the levels from the other corner */
+  var GBTV = [[0, '#787b86'], [0.25, '#ff9800'], [0.382, '#00bcd4'], [0.5, '#4caf50'], [0.618, '#089981'], [0.75, '#2962ff'], [1, '#787b86']];
+  function gbLv(a) { return Array.isArray(a) && a.length ? a.map(function (L) { return { v: +L.v, on: !!L.on, c: L.c || '#787b86' }; }) : GBTV.map(function (z) { return { v: z[0], on: true, c: z[1] }; }); }
   GEO.gannbox = function (D, d, g, P, W, H, s) {
-    var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var lv = lvOf('gannbox', s);
-    lv.forEach(function (r, i) {
-      var c = FIBC[i % FIBC.length], x = a.x + (b.x - a.x) * r, y = a.y + (b.y - a.y) * r;
-      L(g, x, a.y, x, b.y, { c: c, w: 1 }); L(g, a.x, y, b.x, y, { c: c, w: 1 });
-      LAB_(g, iso(String(r)), x, Math.min(a.y, b.y) - 10, { align: 'center', bg: rgba(c, 0.85) }); LAB_(g, iso(String(r)), Math.min(a.x, b.x) - 4, y, { align: 'right', bg: rgba(c, 0.85) });
+    var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return;
+    var rv = !!s.rv, ox = rv ? b.x : a.x, oy = rv ? b.y : a.y, dx = (rv ? a.x : b.x) - ox, dy = (rv ? a.y : b.y) - oy;
+    var x0 = Math.min(a.x, b.x), x1 = Math.max(a.x, b.x), y0 = Math.min(a.y, b.y), y1 = Math.max(a.y, b.y), fs = s.fs || 12;
+    function on(A) { return gbLv(A).filter(function (L) { return L.on && isFinite(L.v); }).sort(function (u, v) { return u.v - v.v; }); }
+    var pl = on(s.gp), tl = on(s.gt), i;
+    if (s.f !== false) for (i = 1; i < pl.length; i++) { var ya = oy + dy * pl[i - 1].v, yb = oy + dy * pl[i].v; g.ops.push({ t: 'r', x: x0, y: Math.min(ya, yb), w: x1 - x0, h: Math.abs(yb - ya), a: s.fo != null ? +s.fo : 0.2, c: pl[i].c }); }
+    if (s.f2 !== false) for (i = 1; i < tl.length; i++) { var xa = ox + dx * tl[i - 1].v, xb = ox + dx * tl[i].v; g.ops.push({ t: 'r', x: Math.min(xa, xb), y: y0, w: Math.abs(xb - xa), h: y1 - y0, a: s.fo2 != null ? +s.fo2 : 0.2, c: tl[i].c }); }
+    if (s.gan) [[a.x, a.y], [b.x, a.y], [a.x, b.y], [b.x, b.y]].forEach(function (C) {
+      var fx = C[0] === a.x ? b.x : a.x, fy = C[1] === a.y ? b.y : a.y;
+      pl.forEach(function (Q) { L(g, C[0], C[1], fx, oy + dy * Q.v, { c: s.gac || '#787b86', w: 1, d: 0 }); });
+      tl.forEach(function (Q) { L(g, C[0], C[1], ox + dx * Q.v, fy, { c: s.gac || '#787b86', w: 1, d: 0 }); });
     });
-    L(g, a.x, a.y, b.x, b.y, { d: 1, ga: 0.7 }); L(g, a.x, b.y, b.x, a.y, { d: 1, ga: 0.7 });
-    g.ops.unshift({ t: 'pl', p: [[a.x, a.y], [b.x, a.y], [b.x, b.y], [a.x, b.y]], fill: 0.05, nostroke: 1 });
+    pl.forEach(function (Q) {
+      var y = oy + dy * Q.v, tx = iso(String(Q.v)); L(g, x0, y, x1, y, { c: Q.c, w: 1, d: 0 });
+      if (s.gll !== false) g.ops.push({ t: 'txt', s: tx, x: x0 - 6, y: y, c: Q.c, fs: fs, align: 'right', tv: 1 });
+      if (s.glr !== false) g.ops.push({ t: 'txt', s: tx, x: x1 + 6, y: y, c: Q.c, fs: fs, align: 'left', tv: 1 });
+    });
+    tl.forEach(function (Q) {
+      var x = ox + dx * Q.v, tx = iso(String(Q.v)); L(g, x, y0, x, y1, { c: Q.c, w: 1, d: 0 });
+      if (s.glt !== false) g.ops.push({ t: 'txt', s: tx, x: x, y: y0 - fs / 2 - 5, c: Q.c, fs: fs, align: 'center', tv: 1 });
+      if (s.glb !== false) g.ops.push({ t: 'txt', s: tx, x: x, y: y1 + fs / 2 + 5, c: Q.c, fs: fs, align: 'center', tv: 1 });
+    });
   };
+  P.GBTV = GBTV; P.gbLv = gbLv;
   /* Gann square fixed, as in TradingView: the second click sets only the time; the price side follows from a fixed
      price per bar (taken from the chart's scale when it is drawn, so it starts out square on screen, and kept as price
      per second so it stays the same square on any timeframe). Levels, nine fans and eleven arcs from the anchor corner;
      Reverse starts the fans and arcs from the other corner. */
-  var GFAN = [[1, 8], [1, 4], [1, 3], [1, 2], [1, 1], [2, 1], [3, 1], [4, 1], [8, 1]];
-  var GARC = [[1, 0], [1, 1], [1.5, 1], [2, 1], [2, 2], [3, 2], [3, 3], [4, 3], [4, 4], [5, 4], [5, 5]];
+  /* TradingView's Gann square and Gann square fixed (owner 2026-12-16): six levels (0 … 5) across the square, eleven
+     fans (8x1 … 1x8) and eleven arcs (1x0 … 5x1) from the anchor corner, each with its tick, colour, thickness and
+     style, the background between neighbouring arcs in the outer arc's colour, Reverse; the Gann square also shows
+     its price range, bar count and price/bar ratio */
+  var GQL = [['0', '#787b86'], ['1', '#ff9800'], ['2', '#00bcd4'], ['3', '#4caf50'], ['4', '#089981'], ['5', '#787b86']];
+  var GQF = [['8x1', 8, 1, '#9575cd', 0], ['5x1', 5, 1, '#f23645', 0], ['4x1', 4, 1, '#787b86', 0], ['3x1', 3, 1, '#ff9800', 0], ['2x1', 2, 1, '#00bcd4', 1], ['1x1', 1, 1, '#4caf50', 1],
+    ['1x2', 1, 2, '#089981', 1], ['1x3', 1, 3, '#089981', 0], ['1x4', 1, 4, '#2962ff', 0], ['1x5', 1, 5, '#9575cd', 0], ['1x8', 1, 8, '#9575cd', 0]];
+  var GQA = [['1x0', 1, 0, '#ff9800'], ['1x1', 1, 1, '#ff9800'], ['1.5x0', 1.5, 0, '#ff9800'], ['2x0', 2, 0, '#00bcd4'], ['2x1', 2, 1, '#00bcd4'], ['3x0', 3, 0, '#4caf50'],
+    ['3x1', 3, 1, '#4caf50'], ['4x0', 4, 0, '#089981'], ['4x1', 4, 1, '#089981'], ['5x0', 5, 0, '#2962ff'], ['5x1', 5, 1, '#2962ff']];
+  function gqOf(def, arr, onIdx) {
+    return def.map(function (z, i) { var u = Array.isArray(arr) && arr[i] ? arr[i] : null; return { n: z[0], c: u && u.c ? u.c : z[onIdx === 4 ? 3 : onIdx === 3 ? 3 : 1], on: u ? !!u.on : onIdx === 4 ? !!z[4] : true, w: u && u.w ? u.w : 1, d: u && u.d ? u.d : 0, z: z }; });
+  }
+  function gqLv(s) { return gqOf(GQL, s.gql, 1); }
+  function gqFan(s) { return gqOf(GQF, s.gqf, 4); }
+  function gqArc(s) { return gqOf(GQA, s.gqa, 3); }
+  function gsqDraw(D, d, g, a, b, s, fixed) {
+    var dx = b.x - a.x, dy = b.y - a.y, rv = !!(s.rv || s.rev), ox = a.x, oy = rv ? b.y : a.y, ey = rv ? -dy : dy, sx = dx < 0 ? -1 : 1, sy = ey < 0 ? -1 : 1, i;
+    var x0 = Math.min(a.x, b.x), x1 = Math.max(a.x, b.x), y0 = Math.min(a.y, b.y), y1 = Math.max(a.y, b.y), u = Math.abs(dx) / 5, v = Math.abs(ey) / 5;
+    var inBox = function (q) { return q[0] >= x0 - 0.5 && q[0] <= x1 + 0.5 && q[1] >= y0 - 0.5 && q[1] <= y1 + 0.5; };
+    var arcPts = function (r) { return sample(function (t) { t = t * Math.PI / 2; return [ox + sx * u * r * Math.cos(t), oy + sy * v * r * Math.sin(t)]; }, 48); };
+    var arcs = gqArc(s).filter(function (A) { return A.on; }).map(function (A) { A.r = Math.hypot(A.z[1], A.z[2]); return A; }).sort(function (p, q) { return p.r - q.r; });
+    if (s.f !== false) {
+      var fa = s.fo != null ? +s.fo : 0.2, prevR = 0;
+      arcs.forEach(function (A) {
+        var outer = arcPts(A.r).map(function (q) { return [Math.max(x0, Math.min(x1, q[0])), Math.max(y0, Math.min(y1, q[1]))]; });
+        var inner = prevR ? arcPts(prevR).reverse().map(function (q) { return [Math.max(x0, Math.min(x1, q[0])), Math.max(y0, Math.min(y1, q[1]))]; }) : [[ox, oy]];
+        g.ops.push({ t: 'pl', p: outer.concat(inner), fill: 0.9, c: A.c, nostroke: 1, close: 1, bga: fa }); prevR = A.r;
+      });
+    }
+    gqLv(s).forEach(function (Q, j) {
+      if (!Q.on) return; var k = +Q.n, x = ox + dx * k / 5, y = a.y + dy * k / 5;
+      L(g, x, y0, x, y1, { c: Q.c, w: Q.w, d: Q.d }); L(g, x0, y, x1, y, { c: Q.c, w: Q.w, d: Q.d });
+    });
+    gqFan(s).forEach(function (F) {
+      if (!F.on) return; var ex = ox + dx * Math.min(1, F.z[1] / F.z[2]), ez = oy + ey * Math.min(1, F.z[2] / F.z[1]);
+      L(g, ox, oy, ex, ez, { c: F.c, w: F.w, d: F.d });
+    });
+    arcs.forEach(function (A) {
+      var seg = []; arcPts(A.r).forEach(function (q) { if (inBox(q)) seg.push(q); else { if (seg.length > 1) PL(g, seg, { c: A.c, w: A.w, d: A.d }); seg = []; } });
+      if (seg.length > 1) PL(g, seg, { c: A.c, w: A.w, d: A.d });
+    });
+    if (!fixed && s.rr !== false && d.pts[1]) {
+      var A0 = d.pts[0], B0 = d.pts[1], sec = D.o.sec() || 60, bk = D.o.bars(), bars = Math.max(1, Math.abs(Math.round(t2l(bk, B0.t, sec) - t2l(bk, A0.t, sec)))), rng = Math.abs(B0.p - A0.p), fs = s.fs || 12;
+      var fmt = function (x) { return D.o.fmt ? D.o.fmt(x) : String(+x.toPrecision(6)); };
+      var st = { c: '#9598a1', fs: fs, tv: 1, b: s.bo ? 1 : 0, it: s.ti ? 1 : 0 };
+      var T3 = function (tx, x, y, al) { var o = { t: 'txt', s: iso(tx), x: x, y: y, align: al }; for (var q in st) o[q] = st[q]; g.ops.push(o); };
+      T3(fmt(rng), x0 - 6, y0 - fs / 2 - 4, 'right'); T3(String(bars), x1 + 6, y1 + fs / 2 + 4, 'left'); T3(String(+(rng / bars).toPrecision(7)), x1 + 6, y0 - fs / 2 - 4, 'left');
+    }
+  }
   GEO.gannsqf = function (D, d, g, P, W, H, s) {
     var A = d.pts[0], B = d.pts[1], a = P[0]; if (!ok(a) || !B) return;
     var o = D.o, ser = o.series, sec = o.sec() || 60;
@@ -368,33 +436,35 @@
     if (B.t === A.t) B.t = A.t + sec;
     B.p = A.p + (B.p >= A.p ? 1 : -1) * Math.abs(B.t - A.t) * s.pps;          /* the corner always sits on the square */
     var b = D.toPx(B); if (!ok(b)) return; P[1] = b;
-    var dx = b.x - a.x, dy = b.y - a.y, lv = lvOf('gannsqf', s), rv = !!s.rev, ox = a.x, oy = rv ? b.y : a.y, ey = rv ? -dy : dy, sx = dx < 0 ? -1 : 1, sy = ey < 0 ? -1 : 1, i;
-    g.ops.push({ t: 'pl', p: [[a.x, a.y], [b.x, a.y], [b.x, b.y], [a.x, b.y]], fill: 0.05, nostroke: 1 });
-    lv.forEach(function (r, i) {
-      var c = FIBC[i % FIBC.length], x = a.x + dx * r, y = a.y + dy * r;
-      L(g, x, a.y, x, b.y, { c: c, w: 1 }); L(g, a.x, y, b.x, y, { c: c, w: 1 });
-      LAB_(g, iso(String(r)), x, Math.min(a.y, b.y) - 10, { align: 'center', bg: rgba(c, 0.85) }); LAB_(g, iso(String(r)), Math.min(a.x, b.x) - 4, y, { align: 'right', bg: rgba(c, 0.85) });
-    });
-    var lastL = null;                                          /* a fan's label only where it does not sit on the one before */
-    if (s.fan !== false) GFAN.forEach(function (f, j) {
-      var ex = ox + dx * Math.min(1, f[0] / f[1]), ez = oy + ey * Math.min(1, f[1] / f[0]), c = FIBC[(j + 1) % FIBC.length], ly = ez + (f[1] >= f[0] ? -sy * 9 : 0);
-      L(g, ox, oy, ex, ez, { c: c, w: 1, ga: 0.85 });
-      if (!lastL || Math.abs(ex - lastL[0]) > 34 || Math.abs(ly - lastL[1]) > 16) { LAB_(g, iso(f[0] + '×' + f[1]), ex, ly, { align: 'center', bg: rgba(c, 0.85) }); lastL = [ex, ly]; }
-    });
-    if (s.arc !== false) for (i = 0; i < GARC.length; i++) {
-      var fr = Math.hypot(GARC[i][0], GARC[i][1]) / Math.hypot(5, 5), rx = Math.abs(dx) * fr, ry = Math.abs(ey) * fr;
-      PL(g, sample(function (u) { var t = u * Math.PI / 2; return [ox + sx * rx * Math.cos(t), oy + sy * ry * Math.sin(t)]; }, 40), { c: FIBC[(i + 3) % FIBC.length], w: 1, ga: 0.6 });
+    gsqDraw(D, d, g, a, b, s, true);
+  };
+  GEO.gannsq = function (D, d, g, P, W, H, s) {
+    var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; s = s || {};
+    if (s.pbr > 0 && d.pts[1]) {                                  /* a price/bar ratio typed in the settings moves the second anchor's price */
+      var A = d.pts[0], B = d.pts[1], sec = D.o.sec() || 60, bk = D.o.bars(), n = Math.max(1, Math.abs(Math.round(t2l(bk, B.t, sec) - t2l(bk, A.t, sec))));
+      B.p = A.p + (B.p >= A.p ? 1 : -1) * n * s.pbr; delete s.pbr; var b2 = D.toPx(B); if (ok(b2)) { b = b2; P[1] = b2; }
     }
-    PL(g, [[a.x, a.y], [b.x, a.y], [b.x, b.y], [a.x, b.y], [a.x, a.y]], { w: 1 });
+    gsqDraw(D, d, g, a, b, s, false);
   };
-  GEO.gannsq = function (D, d, g, P, W, H) {
-    var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var dx = b.x - a.x, dy = b.y - a.y, sx = dx < 0 ? -1 : 1, sy = dy < 0 ? -1 : 1, i;
-    for (i = 0; i <= 4; i++) { var c = FIBC[i % FIBC.length]; L(g, a.x + dx * i / 4, a.y, a.x + dx * i / 4, b.y, { c: c, w: 1, ga: 0.8 }); L(g, a.x, a.y + dy * i / 4, b.x, a.y + dy * i / 4, { c: c, w: 1, ga: 0.8 }); }
-    L(g, a.x, a.y, b.x, b.y); L(g, a.x, b.y, b.x, a.y);
-    for (i = 1; i <= 3; i++) { L(g, a.x, a.y, b.x, a.y + dy * i / 4, { w: 1, ga: 0.6, d: 2 }); L(g, a.x, a.y, a.x + dx * i / 4, b.y, { w: 1, ga: 0.6, d: 2 }); }
-    for (i = 1; i <= 4; i++) { var rx = Math.abs(dx) * i / 4, ry = Math.abs(dy) * i / 4; PL(g, sample(function (u) { var t = u * Math.PI / 2; return [a.x + sx * rx * Math.cos(t), a.y + sy * ry * Math.sin(t)]; }, 40), { w: 1, ga: 0.5 }); }
-    g.ops.unshift({ t: 'pl', p: [[a.x, a.y], [b.x, a.y], [b.x, b.y], [a.x, b.y]], fill: 0.05, nostroke: 1 });
+  /* TradingView's Gann fan (owner 2026-12-16): nine rays from the anchor, 1/8 … 1/1 … 8/1, where the second point
+     sets 1/1; each with its tick, colour, thickness and style, the background between neighbouring rays in the colour
+     of the ray farther from 1/1, and labels where each ray crosses the second point's price or time */
+  var GFF = [['1/8', 1 / 8, 1, '#ff9800', 1], ['1/4', 1 / 4, 1, '#089981', 1], ['1/3', 1 / 3, 1, '#4caf50', 1], ['1/2', 1 / 2, 1, '#089981', 1], ['1/1', 1, 1, '#00bcd4', 1],
+    ['2/1', 1, 1 / 2, '#2962ff', 1], ['3/1', 1, 1 / 3, '#9c27b0', 1], ['4/1', 1, 1 / 4, '#e91e63', 1], ['8/1', 1, 1 / 8, '#f23645', 1]];
+  function gfLv(s) { return gqOf(GFF, s.gfl, 4); }
+  GEO.gann = function (D, d, g, P, W, H, s) {
+    var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; s = s || {};
+    var dx = b.x - a.x, dy = b.y - a.y; if (!dx && !dy) return;
+    var R = gfLv(s).map(function (F, i) { F.i = i; F.x = a.x + dx * F.z[1]; F.y = a.y + dy * F.z[2]; var n = Math.hypot(F.x - a.x, F.y - a.y) || 1; F.far = [a.x + (F.x - a.x) / n * 1e4, a.y + (F.y - a.y) / n * 1e4]; F.E = toEdge(a.x, a.y, F.x, F.y, W, H); return F; }).filter(function (F) { return F.on; });
+    if (s.f !== false) {
+      var fa = s.fo != null ? +s.fo : 0.2;
+      for (var i = 0; i + 1 < R.length; i++) { var p = R[i], q = R[i + 1], cc = q.i <= 4 ? p.c : q.c; g.ops.push({ t: 'pl', p: [[a.x, a.y], p.far, q.far], fill: 0.9, c: cc, nostroke: 1, close: 1, bga: fa }); }
+    }
+    R.forEach(function (F) { L(g, a.x, a.y, F.E[0], F.E[1], { c: F.c, w: F.w, d: F.d }); });
+    if (s.gfb !== false) R.forEach(function (F) { g.ops.push({ t: 'txt', s: iso(F.n), x: F.x + 3, y: F.y - 7, align: 'left', c: F.c, fs: 12, tv: 1 }); });
   };
+  P.GFF = GFF; P.gfLv = gfLv;
+  P.GQL = GQL; P.GQF = GQF; P.GQA = GQA; P.gqLv = gqLv; P.gqFan = gqFan; P.gqArc = gqArc;
 
   /* ---- chart patterns and Elliott waves: a zigzag through the anchors, with letters and the ratios between legs */
   function zig(D, d, g, P, names, circled) {
@@ -725,7 +795,7 @@
       else if (op.t === 'pl') {
         if (op.cap) { ctx.lineCap = 'round'; ctx.lineJoin = 'round'; }
         ctx.beginPath(); op.p.forEach(function (q, i) { if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); if (op.close) ctx.closePath();
-        if (op.fill) { var fo = s.fo != null && op.fill < 0.5 ? s.fo : op.fill; if (s.f !== false || op.fill >= 0.5) { ctx.fillStyle = rgba(c, fo); ctx.fill(); } }
+        if (op.fill) { var fo = op.bga != null ? op.bga : s.fo != null && op.fill < 0.5 ? s.fo : op.fill; if (s.f !== false || op.fill >= 0.5) { ctx.fillStyle = rgba(c, fo); ctx.fill(); } }
         if (!op.nostroke) ctx.stroke();
       }
       else if (op.t === 'r') { ctx.fillStyle = rgba(c, op.a); ctx.fillRect(op.x, op.y, op.w, op.h); if (op.stroke) { ctx.setLineDash([]); ctx.lineWidth = 1; ctx.strokeRect(op.x, op.y, op.w, op.h); } }
@@ -742,7 +812,7 @@
         }
       }
       else if (op.t === 'txt') {
-        var f2 = op.fs || 12; ctx.font = (op.emo ? '' : '700 ') + f2 + 'px ' + (op.emo ? '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif' : 'Vazirmatn, Tahoma, sans-serif');
+        var f2 = op.fs || 12; ctx.font = op.tv ? (op.it ? 'italic ' : '') + (op.b ? '700 ' : '400 ') + f2 + 'px -apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, Ubuntu, Vazirmatn, sans-serif' : (op.emo ? '' : '700 ') + f2 + 'px ' + (op.emo ? '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif' : 'Vazirmatn, Tahoma, sans-serif');
         ctx.fillStyle = op.c || col; ctx.textAlign = op.align || 'left'; ctx.textBaseline = 'middle'; ctx.fillText(op.s, op.x, op.y);
         var tw = ctx.measureText(op.s).width; op.box = [op.align === 'center' ? op.x - tw / 2 : op.x, op.y - f2 / 2 - 2, tw, f2 + 4];
       }
@@ -1423,7 +1493,7 @@
     var st = (this.o.styleFor && this.o.styleFor(k)) || {};
     var s = { c: st.c || (k === 'measure' ? '#38bdf8' : k === 'fib' || k === 'fibext' ? '#787b86' : DEF.c), w: st.w || DEF.w, d: st.d != null ? st.d : (k === 'fib' || k === 'fibext' ? 1 : 0) };
     /* the rest of a tool's saved default — fill, extensions, levels, text size, TradingView's options — comes along with it */
-    ['f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'ml', 'mc', 'mw', 'md', 'fl', 'tl', 'lw', 'ld', 'rv', 'pr', 'lvs', 'lm', 'lh', 'lvv', 'bo', 'ti', 'tv', 'th', 'pfl', 'pex', 'ps'].forEach(function (x) { if (st[x] !== undefined) s[x] = st[x]; });
+    ['f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'ml', 'mc', 'mw', 'md', 'fl', 'tl', 'lw', 'ld', 'rv', 'pr', 'lvs', 'lm', 'lh', 'lvv', 'bo', 'ti', 'tv', 'th', 'pfl', 'pex', 'ps', 'gp', 'gt', 'gll', 'glr', 'glt', 'glb', 'f2', 'fo2', 'gan', 'gac', 'gql', 'gqf', 'gqa', 'rr', 'pbr', 'gfl', 'gfb'].forEach(function (x) { if (st[x] !== undefined) s[x] = st[x]; });
     if (k === 'text') s.x = '';
     if (k === 'emoji') { s.x = (this.o.emoji && this.o.emoji()) || '\u2B50'; s.fs = 26; }
     if (k === 'barpat') s.c = st.c || '#2962ff'; if (k === 'table') s.tb = [['', '', ''], ['', '', ''], ['', '', '']];
