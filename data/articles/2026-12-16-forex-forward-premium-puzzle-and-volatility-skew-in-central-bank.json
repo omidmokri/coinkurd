@@ -1,0 +1,817 @@
+{
+ "slug": "2026-12-16-forex-forward-premium-puzzle-and-volatility-skew-in-central-bank",
+ "date": "2026-12-16",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-16T17:47:28+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "EURUSD",
+  "GBPUSD",
+  "USDJPY",
+  "DXY",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-15",
+   "close": 105.72,
+   "chg_1d": -0.19,
+   "chg_1w": 0.94,
+   "chg_1m": 2.23,
+   "chg_1y": 7.44,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-15",
+   "close": 1.0733,
+   "chg_1d": -0.2,
+   "chg_1w": -1.04,
+   "chg_1m": -2.55,
+   "chg_1y": -8.41,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "GBPUSD",
+   "name": "GBP/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-15",
+   "close": 1.2825,
+   "chg_1d": -0.37,
+   "chg_1w": -1.28,
+   "chg_1m": -2.83,
+   "chg_1y": -4.28,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-15",
+   "close": 162.042,
+   "chg_1d": 0.11,
+   "chg_1w": 0.86,
+   "chg_1m": 1.53,
+   "chg_1y": 4.02,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-15",
+   "close": 4.839,
+   "chg_1d": -0.41,
+   "chg_1w": -3.3,
+   "chg_1m": -6.11,
+   "chg_1y": 15.38,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-14",
+   "close": 4.86,
+   "chg_1m": -0.24,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     6,
+     1,
+     7
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     14
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     6
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     1
+    ],
+    [
+     16
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    14
+   ],
+   [
+    15
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(4.0 + 4.25) ÷ 2",
+      "result": "4.125",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.839 - 4.125",
+      "result": "0.714",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account balance (USD)": 100000.0,
+       "risk tolerance percentage (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "100000 × (1 ÷ 100) ÷ (1.0733 × 1.2 ÷ 100)",
+      "result": "77642.16",
+      "given": {
+       "hypothetical account balance (USD)": 100000.0,
+       "risk tolerance percentage (%)": 1.0,
+       "stop loss distance percentage (%)": 1.2
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Forex Forward Premium Puzzle and Volatility Skew in Central Bank Divergence Regimes",
+   "dek": "Learn how to evaluate uncovered interest parity breakdowns, option implied volatility skew, and real yield differentials during major central bank policy decision weeks.",
+   "sections": [
+    {
+     "h": "The December Central Bank Super-Week: Macro Context and Policy Divergence",
+     "t": [
+      "Central bank decisions create significant market divergence when monetary policy trajectories separate. On December 9, 2026, the US Federal Reserve raised its benchmark interest rate to a target range between 4.0 percent and 4.25 percent, signaling expectations for at least two additional rate increases in the coming year. New York Fed President John Williams emphasized that further policy tightening will likely be necessary, projecting economic growth to remain stable, unemployment to reach as low as 3.75 percent, and inflation to return to the 2 percent target by 2029.",
+      "Pricing across global assets reflects this hawkish stance. As of December 15, 2026, the US dollar index closed at 105.72, while the US 10-year Treasury yield settled at 4.839 percent. On Kalshi prediction markets for the January 27, 2027 meeting, market-implied odds indicate a 78.1 percent probability of a 25-basis-point rate hike, a 19.4 percent chance of a hold, and a 1.5 percent chance of a larger hike.",
+      "In contrast, other major economies face distinct domestic conditions. UK annual inflation held steady at 3.6 percent in November 2026 as lower fuel prices offset gains in food and clothing, leading up to the Bank of England rate decision on Thursday. Meanwhile, EUR/USD closed at 1.0733 on December 15, 2026, and the Japanese yen sank below 162 per dollar on Wednesday ahead of the Bank of Japan policy meeting on Friday."
+     ]
+    },
+    {
+     "h": "The Theoretical Foundation: Uncovered Interest Parity and the Forward Rate Bias",
+     "t": [
+      "Interest rate parity represents a foundational no-arbitrage condition in international finance, assuming full capital mobility and asset substitutability across borders. Covered interest rate parity holds when foreign exchange risk is fully hedged using forward contracts, whereas uncovered interest rate parity assumes unhedged exposure to spot exchange rate fluctuations. Under uncovered interest parity, the expected return on domestic assets equals the exchange-rate-adjusted return on foreign assets.",
+      "Under interest rate parity, the expected return on domestic assets equals the exchange-rate-adjusted expected return on foreign currency assets. Investors cannot earn arbitrage profits by borrowing in a country with a lower interest rate, exchanging for foreign currency, and investing in a foreign country with a higher interest rate, due to gains or losses from exchanging back to their domestic currency at maturity.",
+      "Empirical observations contradict this prediction, a phenomenon known as the forward premium anomaly. The domestic currency appreciates when domestic nominal interest rates exceed foreign interest rates."
+     ]
+    },
+    {
+     "h": "Empirical Research: Volatility Regimes, Real Yield Spreads, and FX Premium Dynamics",
+     "t": [
+      "Research examines the hypothesis that the logarithm of the forward exchange rate is the market's conditional expectation of the logarithm of the future spot rate, rejecting the simple market efficiency hypothesis for exchange rates from the 1970s and the 1920s.",
+      "Research shows that parameters were not stable over the 1975–89 sample period, demonstrating that deviations from forward rate unbiasedness were more severe in the 1980s.",
+      "Beyond interest rate differentials, global demand for safe assets drives exchange rate valuation. Research links the U.S. dollar's valuation in FX markets to the convenience yield foreign investors derive from holding U.S. safe assets, which can be inferred from the Treasury basis—the yield gap between U.S. government and currency-hedged foreign government bonds.",
+      "Central bank communications shape yield curve factors. Data from the Euro Area Monetary Policy Event-Study Database shows that Policy Target, Forward Guidance, and Quantitative Easing factors capture about all the variation in the yield curve."
+     ]
+    },
+    {
+     "h": "Practical Execution: Combining Implied Volatility Skew with Interest Rate Differentials",
+     "t": [
+      "Implied volatility represents a forward-looking measure derived from inputting volatility into an option pricing model, and it is also used as a predictor in models that forecast future realized volatility.",
+      "Foreign exchange options give the right, but not the obligation, to exchange money denominated in one currency into another currency at a pre-agreed exchange rate on a specified date.",
+      "Implied volatility rank is used to understand an asset's implied volatility from a one-year high and low IV."
+     ]
+    },
+    {
+     "h": "Worked Example: Analyzing USD/JPY and EUR/USD Pricing on December 16 Data",
+     "t": [
+      "Consider a quantitative assessment using recorded market parameters from December 15, 2026. The US Federal Reserve target rate range stands between 4.0 percent and 4.25 percent, yielding a mid-point target rate of 4.125 percent.",
+      "Comparing this midpoint to the US 10-year Treasury yield of 4.839 percent reveals a term spread of 0.714 percentage points.",
+      "To structure a position on EUR/USD using the daily close price of 1.0733 on December 15, 2026, a trader establishes risk parameters on a hypothetical account of 100,000 USD. Risking 1 percent of account capital yields a maximum allowable loss of 1,000 USD.",
+      "Dividing the 1,000 USD risk allocation by this price distance yields a maximum position size of 77642.16 base units."
+     ]
+    },
+    {
+     "h": "Risk Management and Common Pitfalls: Execution Gaps, Volatility Crush, and Liquidity Risk",
+     "t": [
+      "After the yen sank below 163 per dollar in July, Japan and the US coordinated the purchase of more than 15 trillion yen (worth about $96bn) to prop up the currency.",
+      "Standard macroeconomic models can overestimate the impact of forward guidance. Research shows that accommodative forward guidance had effects on output and inflation expectations that were 28 and 8 times smaller, respectively, than implied by standard models."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate nominal and real yield spreads between the target currency pair using short-term benchmark rates.",
+    "Inspect foreign exchange options volatility skew to determine whether downside put protection is overpriced relative to upside calls.",
+    "Determine position size based on explicit account risk limits and stop-loss distance scaled to current spot exchange rates.",
+    "Identify official intervention thresholds and historical support levels where foreign central banks previously intervened.",
+    "Verify market-implied interest rate expectations using interest rate futures or prediction markets prior to entering positions."
+   ],
+   "mistakes": [
+    "Assuming high nominal interest rates guarantee currency appreciation without accounting for unexpected foreign exchange volatility or official intervention risk.",
+    "Purchasing options immediately prior to central bank press conferences without accounting for post-event implied volatility collapse.",
+    "Failing to adjust position sizes during policy super-weeks when spot exchange rate volatility increases significantly."
+   ],
+   "terms": [
+    [
+     "Uncovered Interest Rate Parity",
+     "A parity condition in which exposure to foreign exchange risk is uninhibited, where the expected return on domestic assets equals the exchange rate-adjusted expected return on foreign currency assets."
+    ],
+    [
+     "Forward Premium Anomaly",
+     "The empirical finding that the domestic currency appreciates when domestic nominal interest rates exceed foreign interest rates."
+    ],
+    [
+     "Implied Volatility",
+     "A forward-looking measure derived from an option pricing model that is used to forecast future realized volatility in an underlying instrument."
+    ],
+    [
+     "Foreign Exchange Option",
+     "A derivative financial instrument granting the right, but not the obligation, to exchange money denominated in one currency into another currency at a pre-agreed exchange rate on a specified date."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معمای پرمیوم آتی در فارکس و انحراف نوسان‌پذیری در رژیم‌های واگرایی بانک‌های مرکزی",
+   "dek": "بیاموزید چگونه فروپاشی برابری نرخ بهره پوشش‌نیافته، انحراف نوسان‌پذیری ضمنی اختیار معامله، و دیفرنسيل بازده واقعی را در هفته‌های تصمیم‌گیری کلیدی بانک‌های مرکزی ارزیابی کنید.",
+   "sections": [
+    {
+     "h": "ابر-هفته تصمیمات بانک‌های مرکزی در دسامبر: بافتار کلان و واگرایی سیاستی",
+     "t": [
+      "تصمیمات بانک‌های مرکزی زمانی که مسیرهای سیاست پولی از هم جدا می‌شوند، واگرایی شدیدی در بازار ایجاد می‌کنند. در 9 دسامبر 2026، فدرال رزرو آمریکا نرخ بهره پایه خود را به محدوده هدف بین 4.0 درصد تا 4.25 درصد افزایش داد که نشان‌دهنده انتظار حداقل دو افزایش نرخ دیگر در سال آینده است. John Williams، رئیس فدرال رزرو نیویورک، تاکید کرد که انقباض بیشتر سیاست پولی احتمالاً ضروری خواهد بود و پیش‌بینی کرد که رشد اقتصادی باثبات بماند، نرخ بیکاری به 3.75 درصد کاهش یابد و تورم تا سال 2029 به هدف 2 درصد بازگردد.",
+      "قیمت‌گذاری در دارایی‌های جهانی منعکس‌کننده این رویکرد انقباضی (hawkish) است. تا 15 دسامبر 2026، شاخص دلار آمریکا در 105.72 بسته شد، در حالی که بازده اوراق 10 ساله خزانه داری آمریکا در 4.839 درصد تثبیت شد. در بازارهای پیش‌بینی Kalshi برای نشست 27 ژانویه 2027، احتمالات ضمنی بازار نشان‌دهنده احتمال 78.1 درصدی برای افزایش 25 نقطه پایه‌ای نرخ بهره، احتمال 19.4 درصدی برای عدم تغییر و احتمال 1.5 درصدی برای افزایش بزرگتر است.",
+      "در مقابل، سایر اقتصادهای بزرگ با شرایط داخلی متفاوتی روبرو هستند. تورم سالانه بریتانیا در نوامبر 2026 روی 3.6 درصد ثابت ماند، زیرا کاهش قیمت سوخت افزایش قیمت مواد غذایی و پوشاک را جبران کرد، که به تصمیم نرخ بهره Bank of England در روز پنجشنبه ختم می‌شود. در همین حال، EUR/USD در 15 دسامبر 2026 در 1.0733 بسته شد و ین ژاپن روز چهارشنبه پیش از نشست سیاستی Bank of Japan در روز جمعه، به زیر 162 در برابر هر دلار سقوط کرد."
+     ]
+    },
+    {
+     "h": "مبانی نظری: برابری نرخ بهره پوشش‌نیافته و انحراف نرخ آتی",
+     "t": [
+      "برابری نرخ بهره نماینده یک شرط بنیادی عدم آربیتراژ در مالیه بین‌الملل است با فرض تحرک کامل سرمایه و جایگزینی دارایی‌ها در فراتر از مرزها. برابری نرخ بهره پوشش‌داده‌شده زمانی برقرار است که ریسک ارز خارجی به طور کامل با استفاده از قراردادهای آتی پوشش داده شود، در حالی که برابری نرخ بهره پوشش‌نیافته فرض می‌کند نوسانات نرخ ارز نقدی (spot) بدون پوشش ریسک است. تحت برابری نرخ بهره پوشش‌نیافته، بازده مورد انتظار دارایی‌های داخلی برابر با بازده تعدیل‌شده با نرخ ارز دارایی‌های خارجی است.",
+      "تحت برابری نرخ بهره، بازده مورد انتظار دارایی‌های داخلی برابر با بازده مورد انتظار تعدیل‌شده با نرخ ارز دارایی‌های ارزی است. سرمایه‌گذاران نمی‌توانند با استقراض در کشوری با نرخ بهره پایین‌تر، تبدیل آن به ارز خارجی و سرمایه‌گذاری در کشوری خارجی با نرخ بهره بالاتر سود آربیتراژی کسب کنند، زیرا این امر به دلیل سود یا زیان حاصل از تبدیل مجدد به ارز داخلی خود در زمان سررسید خنثی می‌شود.",
+      "مشاهدات تجربی این پیش‌بینی را نقض می‌کنند، پدیده‌ای که به عنوان معمای پرمیوم آتی (forward premium anomaly) شناخته می‌شود. زمانی که نرخ بهره اسمی داخلی از نرخ بهره خارجی فراتر می‌رود، ارزش ارز داخلی تقویت می‌شود."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی: رژیم‌های نوسان‌پذیری، اسپرد بازده واقعی و دینامیک پرمیوم فارکس",
+     "t": [
+      "تحقیقات این فرضیه را بررسی می‌کنند که لگاریتم نرخ ارز آتی، امید ریاضی شرطی بازار از لگاریتم نرخ نقدی آینده است، و فرضیه کارایی ساده بازار برای نرخ‌های ارز از دهه 1970 و 1920 را رد می‌کنند.",
+      "پژوهش‌ها نشان می‌دهند که پارامترها در دوره نمونه 1975–89 پایدار نبوده‌اند، که نشان می‌دهد انحراف از تورش‌نداشتن نرخ آتی در دهه 1980 شدیدتر بوده است.",
+      "فراتر از دیفرنسيل نرخ بهره، تقاضای جهانی برای دارایی‌های امن، ارزش‌گذاری نرخ ارز را هدایت می‌کند. تحقیقات ارزش‌گذاری دلار آمریکا در بازارهای فارکس را به بازده تسهیلات (convenience yield) سرمایه‌گذاران خارجی حاصل از نگهداری دارایی‌های امن آمریکا پیوند می‌دهد، که می‌توان آن را از مبنای خزانه داری (Treasury basis)—شکاف بازدهی بین اوراق قرضه دولتی آمریکا و اوراق قرضه دولتی خارجی پوشش‌ریسک‌شده ارزی—استنباط کرد.",
+      "ارتباطات بانک مرکزی فاکتورهای منحنی بازده را شکل می‌دهند. داده‌های پایگاه داده مطالعات رویداد سیاست پولی حوزه یورو نشان می‌دهد که فاکتورهای هدف سیاستی، راهنمایی پیشرو (Forward Guidance) و تسهیل مقداری بخش اعظم تغییرات منحنی بازده را پوشش می‌دهند."
+     ]
+    },
+    {
+     "h": "اجرای عملی: ترکیب انحراف نوسان‌پذیری ضمنی با دیفرنسيل نرخ بهره",
+     "t": [
+      "نوسان‌پذیری ضمنی (Implied volatility) یک معیار آینده‌نگر است که از وارد کردن نوسان‌پذیری به مدل قیمت‌گذاری اختیار معامله به دست می‌آید و همچنین به عنوان پیش‌بین در مدل‌هایی که نوسان‌پذیری محقق‌شده آینده را پیش‌بینی می‌کنند، استفاده می‌شود.",
+      "اختیار معامله ارزی حق، و نه الزام، مبادله پول با پایه یک ارز به ارز دیگر را با نرخ ارز از پیش توافق‌شده در یک تاریخ مشخص اعطا می‌کند.",
+      "رتبه نوسان‌پذیری ضمنی (IV Rank) برای درک نوسان‌پذیری ضمنی یک دارایی نسبت به بالاترین و پایین‌ترین IV یک‌ساله آن استفاده می‌شود."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: تحلیل قیمت‌گذاری USD/JPY و EUR/USD بر اساس داده‌های 16 دسامبر",
+     "t": [
+      "یک ارزیابی کمی را با استفاده از پارامترهای ضبط‌شده بازار در 15 دسامبر 2026 در نظر بگیرید. محدوده نرخ هدف فدرال رزرو آمریکا بین 4.0 درصد و 4.25 درصد قرار دارد که نرخ هدف میانگین 4.125 درصد را به دست می‌دهد.",
+      "مقایسه این نقطه میانگین با بازده 4.839 درصدی اوراق 10 ساله خزانه داری آمریکا، اسپرد زمانی 0.714 واحد درصدی را نشان می‌دهد.",
+      "برای ساختاردهی به یک پوزیشن روی EUR/USD با استفاده از قیمت بسته شدن روزانه 1.0733 در 15 دسامبر 2026، معامله‌گر پارامترهای ریسک را روی یک حساب فرض‌شده 100,000 USD تعیین می‌کند. ریسک 1 درصد از سرمایه حساب، حداکثر زیان مجاز 1,000 USD را به دست می‌دهد.",
+      "تقسیم 1,000 USD تخصیص‌یافته به ریسک بر این فاصله قیمتی، حداکثر حجم پوزیشن 77642.16 واحد پایه را به دست می‌دهد."
+     ]
+    },
+    {
+     "h": "مدیریت ریسک و اشتباهات رایج: شکاف‌های اجرایی، له شدن نوسان‌پذیری و ریسک نقدشوندگی",
+     "t": [
+      "پس از سقوط ین به زیر 163 در برابر هر دلار در ماه ژوئیه، ژاپن و آمریکا خرید بیش از 15 تریلیون ین (به ارزش حدود 96 میلیارد دلار) را برای تقویت این ارز هماهنگ کردند.",
+      "مدل‌های استاندارد اقتصاد کلان می‌توانند تأثیر راهنمایی پیشرو را بیش از حد برآورد کنند. تحقیقات نشان می‌دهد که راهنمایی پیشرو انبساطی تأثیراتی بر تولید و انتظارات تورمی داشت که به ترتیب 28 و 8 برابر کوچک‌تر از حد استنباط‌شده توسط مدل‌های استاندارد بود."
+     ]
+    }
+   ],
+   "checklist": [
+    "اسپرد بازده اسمی و واقعی را بین جفت ارز مورد نظر با استفاده از نرخ‌های پایه کوتاه‌مدت محاسبه کنید.",
+    "انحراف نوسان‌پذیری اختیارات معامله ارزی را بررسی کنید تا مشخص شود آیا اختیارات فروش (put) محافظتی در سمت پایین نسبت به اختیارات خرید (call) سمت بالا گران قیمت‌گذاری شده‌اند یا خیر.",
+    "حجم پوزیشن را بر اساس محدودیت‌های صریح ریسک حساب و فاصله حد زیان (stop-loss) مقیاس‌شده با نرخ‌های نقدی فعلی تعیین کنید.",
+    "آستانه‌های مداخله رسمی و سطوح حمایت تاریخی را که بانک‌های مرکزی خارجی قبلاً در آن‌ها مداخله کرده‌اند، شناسایی کنید.",
+    "پیش از ورود به پوزیشن‌ها، انتظارات نرخ بهره ضمنی بازار را با استفاده از معاملات آتی نرخ بهره یا بازارهای پیش‌بینی تأیید کنید."
+   ],
+   "mistakes": [
+    "فرض اینکه نرخ‌های بهره اسمی بالا افزایش ارزش ارز را بدون در نظر گرفتن نوسانات غیرمنتظره ارز یا ریسک مداخله رسمی تضمین می‌کنند.",
+    "خرید اختیار معامله بلافاصله قبل از کنفرانس‌های مطبوعاتی بانک مرکزی بدون در نظر گرفتن ریزش (crush) نوسان‌پذیری ضمنی پس از رویداد.",
+    "عدم تعدیل حجم پوزیشن‌ها در طول ابر-هفته‌های سیاستی، زمانی که نوسانات نرخ ارز نقدی به طور قابل توجهی افزایش می‌یابد."
+   ],
+   "terms": [
+    [
+     "Uncovered Interest Rate Parity",
+     "شرط برابری که در آن مواجهه با ریسک ارزی پوشش داده نمی‌شود و در آن بازده مورد انتظار دارایی‌های داخلی برابر با بازده مورد انتظار تعدیل‌شده با نرخ ارز دارایی‌های ارزی است."
+    ],
+    [
+     "Forward Premium Anomaly",
+     "یافته تجربی مبنی بر اینکه وقتی نرخ‌های بهره اسمی داخلی از نرخ‌های بهره خارجی فراتر می‌روند، ارزش ارز داخلی افزایش می‌یابد."
+    ],
+    [
+     "Implied Volatility",
+     "یک معیار آینده‌نگر مشتق‌شده از مدل قیمت‌گذاری اختیار معامله که برای پیش‌بینی نوسانات محقق‌شده آینده در دارایی پایه استفاده می‌شود."
+    ],
+    [
+     "Foreign Exchange Option",
+     "یک ابزار مالی مشتقه که حق، و نه الزام، مبادله پول با پایه یک ارز به ارز دیگر را با نرخ ارز از پیش توافق‌شده در یک تاریخ مشخص اعطا می‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مەتەڵی پاداشتی پێشوەختەی فورێکس و لاربوونەوەی نەوسانن لە ڕژێمەکانی جیاوازیی بانکی ناوەندیدا",
+   "dek": "فێر بە چۆن هەڵسەنگاندن بۆ تێکچوونی هاوسەنگیی ڕێژەی سووی داپۆشراو، لاربوونەوەی نەوسانی بەناوبانگی ئۆپشن، و جیاوازییەکانی بەرهەمی ڕاستەقینە بکەیت لە هەفتەکانی بڕیاردانی سیاسەتی بانکە ناوەندییە سەرەکییەکاندا.",
+   "sections": [
+    {
+     "h": "هەفتەی سوپەری بانکی ناوەندی لە کانوونی یەکەمدا: پێگهی ماکرۆ و جیاوازیی سیاسەتەکان",
+     "t": [
+      "بڕیارەکانی بانکی ناوەندی جیاوازیی بەرچاو لە بازاردا دروست دەکەن کاتێک ئاراستەی سیاسەتی نەقدی لە یەکتر جودا دەبنەوە. لە 9ی کانوونی یەکەمی 2026، یەدەگی فیدراڵیی ویلایەتە یەکگرتووەکان ڕێژەی سووی بنچینەیی خۆی بەرزکردەوە بۆ مەودای ئامانج لە نێوان 4.0 درصد و 4.25 درصد، کە ئاماژەیە بۆ چاوەڕوانیی لانی کەم دوو زیاتربوونی ڕێژەی سوو لە ساڵی داهاتوودا. سەرۆکی فیدراڵیی نیویۆڕک John Williams جەختی لەوە کردەوە کە توندکردنەوەی زیاتری سیاسەت ئەگەری هەیە پێویست بێت، بەپێشبینیکردنی ئەوەی گەشەی ئابووری جێگیر بمێنێتەوە، بێکاری بگاتە ئاستی نزمی 3.75 درصد، و هەڵئاوسانیش تا ساڵی 2029 بگەڕێتەوە بۆ ئامانجی 2 درصد.",
+      "نرخاندن لە سەرانسەری سەرمایە جیهانییەکاندا ڕەنگدانەوەی ئەم هەڵوێستە توندەیە (hawkish). لە 15ی کانوونی یەکەمی 2026، شاخصی دۆلاری ئەمریکی لە 105.72 داخرایەوە، لەکاتێکدا بەرهەمی 10 ساڵەی گەنجینەی ئەمریکا لە 4.839 درصد جێگیر بوو. لە بازاڕەکانی پێشبینیی Kalshi بۆ کۆبوونەوەی 27ی کانونی دووەمی 2027، ئەگەرە ناوەکییەکانی بازاڕ ئاماژە بە ئەگەری 78.1 درصد دەکەن بۆ بەرزکردنەوەی ڕێژەی سوو بە بڕی 25 خاڵی بنچینەیی، 19.4 درصد ئەگەری هێشتنەوەی وەک خۆی، و 1.5 درصد ئەگەری بەرزکردنەوەی گەورەتر.",
+      "لە بەرامبەردا، ئابوورییە سەرەکییەکانی تر ڕووبەڕووی بارودۆخی ناوخۆیی جیاواز دەبنەوە. هەڵئاوسانی ساڵانەی بەریتانیا لە مانگی تشرینی دووەمی 2026 لەسەر 3.6 درصد جێگیر بوو، چونکە نزمبوونەوەی نرخی سووتەمەنی بەرامبەر بەرزبوونەوەی نرخی خۆراک و پۆشاک وەستایەوە، لە ئامادەکاریدا بۆ بڕیاری ڕێژەی سووی Bank of England لە ڕۆژی پێنجشەممەدا. لە هەمان کاتدا، EUR/USD لە 15ی کانوونی یەکەمی 2026 لە 1.0733 داخرایەوە، و یەنی ژاپۆنیش لە ڕۆژی چوارشەممەدا بۆ خوار 162 بەرامبەر دۆلار دابەزی بەربل لە کۆبوونەوەی سیاسەتی Bank of Japan لە ڕۆژی هەینیدا."
+     ]
+    },
+    {
+     "h": "بنەمای تیۆری: هاوسەنگیی ڕێژەی سووی دانەپۆشراو و لایەنگریی ڕێژەی پێشوەختە",
+     "t": [
+      "هاوسەنگیی ڕێژەی سوو نوێنەرایەتی مەرجێکی بنچینەیی نەبوونی ئاربیتراژ (no-arbitrage) دەکات لە دارایی نێودەوڵەتیدا، بە فەرزی جووڵەی تەواوی سەرمایە و جێگرەوەیی سەرمایەکان لە سەرانسەری سنوورەکاندا. هاوسەنگیی ڕێژەی سووی داپۆشراو کاتێک جێبەجێ دەبێت کە مەترسیی ئاڵوگۆڕی دراوی بیانی بە تەواوی بە بەکارهێنانی گرێبەستەکانی پێشوەختە (forward contracts) هێج (hedged) کرابێت، لەکاتێکدا هاوسەنگیی ڕێژەی سووی دانەپۆشراو فەرزی ڕووبەڕووبوونەوەی کراوە دەکات بۆ نەوسانەکانی ڕێژەی ئاڵوگۆڕی نەقد (spot). لەژێر هاوسەنگیی ڕێژەی سووی دانەپۆشراودا، گەڕانەوەی چاوەڕوانکراو لەسەر سەرمایە ناوخۆییەکان یەکسانە بە گەڕانەوەی گونجێنراو بە ڕێژەی ئاڵوگۆڕ لەسەر سەرمایە بیانییەکان.",
+      "لەژێر هاوسەنگیی ڕێژەی سوودا، گەڕانەوەی چاوەڕوانکراو لەسەر سەرمایە ناوخۆییەکان یەکسانە بە گەڕانەوەی چاوەڕوانکراوی گونجێنراو بە ڕێژەی ئاڵوگۆڕ لەسەر سەرمایەکانی دراوی بیانی. وەبەرهێنەران ناتوانن قازانجی ئاربیتراژ بەدەستبهێنن بە قەرزکردن لە وڵاتێکدا کە ڕێژەی سووی نزمترە، ئاڵوگۆڕکردنی بۆ دراوی بیانی، و وەبەرهێنان لە وڵاتێکی بیانی کە ڕێژەی سووی بەرزترە، بەهۆی قازانج یان زیانەکانی ئاڵوگۆڕکردنەوەیان بۆ دراوی ناوخۆیی خۆیان لە کاتی گەیشتن بە وادەکەدا.",
+      "تێبینییە ئەزموونییەکان دژایەتی ئەم پێشبینییە دەکەن، کە دیاردەیەکە بە ناڕێکو پێکیی پاداشتی پێشوەختە (forward premium anomaly) ناسراوە. دراوی ناوخۆیی بەرزدەبێتەوە کاتێک ڕێژەی سووی نەمەویی ناوخۆیی لە ڕێژەی سووی بیانی زیاتر دەبێت."
+     ]
+    },
+    {
+     "h": "تەقەرێری ئەزموونی: ڕژێمەکانی نەوسان، سپڕێدی بەرهەمی ڕاستەقینە، و دینامیکی پاداشتی FX",
+     "t": [
+      "تۆژینەوەکان پشکنین بۆ ئەو فەرزەییە دەکەن کە لۆگاریتمی ڕێژەی ئاڵوگۆڕی پێشوەختە بریتییە لە چاوەڕوانیی مەرجداری بازاڕ بۆ لۆگاریتمی ڕێژەی نەقدی داهاتوو، کە فەرزەیی کارایی سادەی بازاڕ بۆ ڕێژەکانی ئاڵوگۆڕ لە ساڵانی 1970کان و 1920کاندا ڕەت دەکاتەوە.",
+      "تۆژینەوەکان نیشانی دەدەن کە پارامەتەرەکان لە ماوەی نموونەیی 1975–89 جێگیر نەبوون، کە نیشانی دەدات لادانەکان لە بێلایەنیی ڕێژەی پێشوەختە لە ساڵانی 1980کاندا توندتر بوون.",
+      "لە دەرەوەی جیاوازییەکانی ڕێژەی سوو، داواکاریی جیهانی بۆ سەرمایەی ئارام نرخاندنی ڕێژەی ئاڵوگۆڕ دیاری دەکات. تۆژینەوەکان نرخاندنی دۆلاری ئەمریکی لە بازاڕەکانی FXدا دەبەستنەوە بە بەرهەمی ئاسانکاری (convenience yield) کە وەبەرهێنەرە بیانییەکان بەدەستی دەهێنن لە ڕاگرتنی سەرمایە ئارامەکانی ئەمریکا، کە دەکرێت لە بنچینەی گەنجینەوە (Treasury basis) وەربگێرێت—جیاوازیی بەرهەم لە نێوان حکومەتی ئەمریکا و سەندەکانی حکومەتی بیانیی داپۆشراو بە دراو.",
+      "پەیوەندییەکانی بانکی ناوەندی هۆکارەکانی کەڤی بەرهەم دروست دەکەن. زانیارییەکان لە داتابەیسی لێکۆڵینەوەی ڕووداوەکانی سیاسەتی نەقدی ناوچەی یۆرۆوە نیشانی دەدەن کە هۆکارەکانی Target سیاسەت، ڕێنمایی بەرەو پێشەوە (Forward Guidance)، و ئاسانکاریی چەندایەتی (Quantitative Easing) نزیکەی هەموو گۆڕانکارییەکانی کەڤی بەرهەم دەگرنەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی کرداری: تێکەڵکردنی لاربوونەوەی نەوسانی بەناوبانگ لەگەڵ جیاوازییەکانی ڕێژەی سوودا",
+     "t": [
+      "نەوسانی بەناوبانگ (Implied volatility) پێوەرێکی ئاڕاستەکراو بەرەو داهاتووە کە لە داخڵکردنی نەوسان بۆ ناو مودێلی نرخاندنی ئۆپشنەوە بەدەست دەهێنرێت، و هەروەها وەک پێشبینیکەرێک لە مودێلەکاندا بەکاردێت کە پێشبینیی نەوسانی واقیعیی داهاتوو دەکەن.",
+      "ئۆپشنەکانی دراوی بیانی ماف دەدەن، بەڵام نەبوونی ناچارکردن، بۆ ئاڵوگۆڕکردنی پارەی دیاریکراو بە یەک دراو بۆ دراوێکی تر بە ڕێژەیەکی ئاڵوگۆڕی پێشوەخت ڕێککەوتوو لە بەروارێکی دیاریکراودا.",
+      "پلەی نەوسانی بەناوبانگ بەکاردێت بۆ تێگەیشتن لە نەوسانی بەناوبانگی داراییەک لە بەرزی و نزمیی IVی یەک ساڵەوە."
+     ]
+    },
+    {
+     "h": "نموونەی کارپێکراو: شیکردنەوەی نرخاندنی USD/JPY و EUR/USD لەسەر زانیارییەکانی 16ی کانوونی یەکەم",
+     "t": [
+      "هەڵسەنگاندنێکی چەندایەتی ڕەچاو بکە بە بەکارهێنانی پارامەتەرە تۆمارکراوەکانی بازاڕ لە 15ی کانوونی یەکەمی 2026. مەودای ڕێژەی ئامانجی یەدەگی فیدراڵیی ئەمریکا لە نێوان 4.0 درصد و 4.25 درصد وەستاوە، کە ڕێژەی ئامانجی خاڵی ناوەڕاستی 4.125 درصد دەبەخشێت.",
+      "بەراوردکردنی ئەم خاڵە ناوەڕاستە بە بەرهەمی 10 ساڵەی گەنجینەی ئەمریکا کە 4.839 درصدە، سپڕێدی وادەی 0.714 خاڵی سەدی ئاشکرا دەکات.",
+      "بۆ پێکهێنانی پۆزیشنێک لەسەر EUR/USD بە بەکارهێنانی نرخی داخستنی ڕۆژانەی 1.0733 لە 15ی کانوونی یەکەمی 2026، بازرگانێک پارامەتەرەکانی مەترسی لەسەر هەژمارێکی گریمانەیی 100,000 USD دیاری دەکات. خستنەمەترسیی 1 درصد لە سەرمایەی هەژمارەکە ئەنجامی زیانی زۆرترین ڕێگەپێدراوی 1,000 USDی دەبێت.",
+      "دابەشکردنی تەرخانکردنی مەترسیی 1,000 USD بەسەر ئەم دووریی نرخەدا ئەنجامی زۆرترین قەبارەی پۆزیشنی 77642.16 یەکەی بنچینەی دەبێت."
+     ]
+    },
+    {
+     "h": "بەڕێوەبردنی مەترسی و هەڵە باوەکان: کەلێنەکانی جێبەجێکردن، تێکشکانی نەوسان، و مەترسیی نەقدیینە",
+     "t": [
+      "دوای ئەوەی یەن لە مانگی تەمووزدا بۆ خوار 163 بەرامبەر دۆلار دابەزی، ژاپۆن و ئەمریکا کڕینی زیاتر لە 15 تریلیۆن یەن (کە بەهای نزیکەی $96bn بوو) هەماهەنگ کرد بۆ پشتگیریکردنی دراوەکە.",
+      "مودێلە ماکرۆئابوورییە ستانداردەکان دەکرێت کاریگەریی ڕێنمایی بەرەو پێشەوە زۆر بەرز بنرخێنن. تۆژینەوەکان نیشانی دەدەن کە ڕێنمایی بەرەو پێشەوەی ئاسانکار کاریگەری لەسەر دەرهات و چاوەڕوانییەکانی هەڵئاوسان هەبووە کە بە ڕێژەی 28 و 8 جار بچووکتر بوون، بەپێی ریزبەندی، لەوەی بە مودێلە ستانداردەکان دەگەڕێنرێتەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سپڕێدەکانی بەرهەمی نەمەیی و ڕاستەقینە لە نێوان جووتە دراوی ئامانجدا ئەیژمار بکە بە بەکارهێنانی ڕێژەکانی بنچینەی کورتخایەن.",
+    "پشکنین بۆ لاربوونەوەی نەوسانی ئۆپشنەکانی دراوی بیانی بکە بۆ دیاریکردنی ئەوەی ئایا پاراستنی ڕاخستنی (put) بەرەو خوارەوە گرران نراوە بەراورد بە داواکارییەکانی (calls) بەرەو سەرەوە.",
+    "قەبارەی پۆزیشن دیاری بکە بەپێی سنوورەکانی مەترسیی روونی هەژمار و دووریی ستۆپ-لۆس (stop-loss) گونجێنراو بۆ ڕێژەکانی ئاڵوگۆڕی نەقدیی ئێستا.",
+    "ئاستەکانی دەستوەردانی فەرمی و ئاستەکانی پشتیوانیی مێژوویی دیاری بکە کە بانکە ناوەندییە بیانییەکان پێشتر دەستوەردانیان تێدا کردووە.",
+    "چاوەڕوانییەکانی ڕێژەی سووی ناوەکیی بازاڕ ڕاستبکەرەوە بە بەکارهێنانی فیوچەرزەکانی ڕێژەی سوو یان بازاڕەکانی پێشبینی پێش چوونە ناو پۆزیشنەکانەوە."
+   ],
+   "mistakes": [
+    "فەرزی ئەوەی کە ڕێژەکانی سووی نەمەویی بەرز زامنی بەرزبوونەوەی دراو دەکەن بەبێ لەبەرچاوگرتنی نەوسانی چاوەڕواننەکراوی ئاڵوگۆڕی دراوی بیانی یان مەترسیی دەستوەردانی فەرمی.",
+    "کڕینی ئۆپشنەکان دەستبەجێ پێش کۆنگرە ڕۆژنامەوانییەکانی بانکی ناوەندی بەبێ لەبەرچاوگرتنی داڕمانی نەوسانی بەناوبانگی دوای ڕووداوەکە.",
+    "شکست لە گونجاندنی قەبارەی پۆزیشنەکان لە ماوەی هەفتەکانی سوپەری سیاسەتدا کاتێک نەوسانی ڕێژەی ئاڵوگۆڕی نەقد بە شێوەیەکی بەرچاو زیاد دەکات."
+   ],
+   "terms": [
+    [
+     "Uncovered Interest Rate Parity",
+     "مەرجێکی هاوسەنگی کە تێیدا ڕووبەڕووبوونەوەی مەترسیی ئاڵوگۆڕی دراوی بیانی ئازادە، کە تێیدا گەڕانەوەی چاوەڕوانکراو لەسەر سەرمایە ناوخۆییەکان یەکسانە بە گەڕانەوەی چاوەڕوانکراوی گونجێنراو بە ڕێژەی ئاڵوگۆڕ لەسەر سەرمایەکانی دراوی بیانی."
+    ],
+    [
+     "Forward Premium Anomaly",
+     "دۆزینەوەی ئەزموونی کە دراوی ناوخۆیی بەرزدەبێتەوە کاتێک ڕێژەکانی سووی نەمەویی ناوخۆیی لە ڕێژەکانی سووی بیانی زیاتر دەبن."
+    ],
+    [
+     "Implied Volatility",
+     "پێوەرێکی ئاڕاستەکراو بەرەو داهاتوو کە لە مودێلی نرخاندنی ئۆپشنەوە بەدەست دەهێنرێت کە بەکاردێت بۆ پێشبینیکردنی نەوسانی واقیعیی داهاتوو لە ئامرازێکی بنڕەتیدا."
+    ],
+    [
+     "Foreign Exchange Option",
+     "ئامرازێکی دارایی دەرگیراو (derivative) کە ماف دەدات، بەڵام نەبوونی ناچارکردن، بۆ ئاڵوگۆڕکردنی پارەی دیاریکراو بە یەک دراو بۆ دراوێکی تر بە ڕێژەیەکی ئاڵوگۆڕی پێشوەخت ڕێککەوتوو لە بەروارێکی دیاریکراودا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Japan’s yen continues slide, nearing low that triggered intervention",
+   "url": "https://www.aljazeera.com/economy/2026/12/16/japans-yen-continues-slide-nearing-low-that-triggered-intervention?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-16T09:44: Japan’s yen continues slide, nearing low that triggered intervention. The article's own text: Currency sinks below 162 per dollar, close to 40-year low that prompted joint US-Japanese response. x whatsapp-stroke copylink google Add Al Jazeera on Google info Japanese yen and US dollar banknotes [File: Florence Lo/Reuters] By John Power Published On 16 Dec 2026 16 Dec 2026 Japan’s yen has resumed its slump against the US dollar, closing in on the 40-year low that triggered a rare coordinated intervention in currency markets earlier this year. Extending its slide since the start of December, the yen fell to below 162 per dollar on Wednesday, as the gap between Japanese and US interest rates continued to exert downward pressure on the currency. After the yen sank below 163 per dollar in July, Japan and the US coordinated the purchase of more than 15 trillion yen (worth about $96bn) to prop up the currency. Japanese officials have said they are ready to support the currency again if necessary, though analysts say officials are much less well positioned to move the needle than before amid rising interest rates in the US. The US Federal Reserve hiked its benchmark rate to between 4 percent and 4.25 percent on December 9, and signalled that it expects at least two further increases in the coming year. The Bank of Japan (BOJ), which has been shifting away from a decades-long policy of ultralow interest rates since 2024, is set to announce its latest rate decision on Friday.…",
+   "checked": {
+    "at": "2026-12-16T17:40:37+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "New York Fed President Williams points to more rate hikes, cites AI's impact",
+   "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-15T18:22: New York Fed President Williams points to more rate hikes, cites AI's impact. The article's own text: Williams expressed confidence that inflation will continue to drift lower, but sees the central bank needing to continue to hike. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu New York Federal Reserve President John Williams expressed confidence Tuesday that inflation will continue to drift lower, but said he also sees the central bank needing to continue to raise interest rates. Williams said he foresees a scenario where economic growth is strong and stable, unemployment continues to fall to as low as 3.75% and inflation eventually gets back to the Fed's 2% target by 2029. Though he did not specify how many moves he thinks the Federal Open Market Committee will need to make, he did indicate additional monetary policy tightening is on the horizon. \"My outlook is based on an assumption that some further tightening of the stance of policy will likely be appropriate next year to support the achievement of our dual mandate goals,\" Williams said in prepared remarks for the Global Interdependence Center's College of Central Bankers Symposium. The comments come less than a week after the FOMC approved a quarter percentage point rate hike , taking the central bank's key overnight borrowing rate to a…",
+   "checked": {
+    "at": "2026-12-16T17:40:39+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-15",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 105.72 on 2026-12-15; change over 1 day: -0.19%; change over 1 week: 0.94%; change over 1 month: 2.23%; change over 1 year: 7.44%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T17:40:16+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-15",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.839 on 2026-12-15; change over 1 day: -0.41%; change over 1 week: -3.3%; change over 1 month: -6.11%; change over 1 year: 15.38%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T17:40:17+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-16",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 78.1, \"hold\": 19.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 56.2, \"hold\": 35.3, \"cut 25bp\": 4.5}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-16T17:40:37+00:00",
+    "status": 429
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-15",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.0733 on 2026-12-15; change over 1 day: -0.2%; change over 1 week: -1.04%; change over 1 month: -2.55%; change over 1 year: -8.41%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T17:40:16+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "UK inflation rate remains at 3.6%",
+   "url": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_medium=RSS&at_campaign=rss",
+   "publisher": "BBC Business",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by BBC Business on 2026-12-16T08:32: UK inflation rate remains at 3.6%. The article's own text: Lower prices for diesel and petrol have helped offset higher inflation in food and clothing, the Office for National Statistics said. BBC Homepage Skip to content Accessibility Help Your account Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds More menu More menu Search BBC Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds Close menu BBC News Menu Home Climate World US & Canada UK Business Tech Science Entertainment & Arts Health More In Pictures BBC Verify Newsbeat Business New Tech Economy Artificial Intelligence Technology of Business Africa Business Paths to Success UK inflation rate holds steady as cheaper fuel offsets higher food costs Image source, Getty Images By Lucy Hooker Business reporter Published 16 December 2026, 07:11 GMT Updated 8 hours ago Inflation stayed at 3.6% in the year to November, bringing to an end four months of back to back rises. Prices continued to rise at the same pace overall, despite sharp falls in petrol and diesel prices in November, the latest figure from the Office for National Statistics (ONS) showed. Cheaper fuel helped temper overall price rises, making up for steeper increases in the cost of food and clothing, the ONS said. The Bank of England will be looking closely at where prices were rising at it meets to decide whether to raise UK interest rates on Thursday. Many…",
+   "checked": {
+    "at": "2026-12-16T17:40:38+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Interest rate parity",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Interest_rate_parity",
+   "date": "2026-09-13",
+   "excerpt": "Interest rate parity is a no-arbitrage condition representing an equilibrium state under which investors compare interest rates available on bank deposits in two countries. The fact that this condition does not always hold allows for potential opportunities to earn riskless profits from covered interest arbitrage. Two assumptions central to interest rate parity are capital mobility and perfect substitutability of domestic and foreign assets. Given foreign exchange market equilibrium, the interest rate parity condition implies that the expected return on domestic assets will equal the exchange rate-adjusted expected return on foreign currency assets. Investors then cannot earn arbitrage profits by borrowing in a country with a lower interest rate, exchanging for foreign currency, and investing in a foreign country with a higher interest rate, due to gains or losses from exchanging back to their domestic currency at maturity. Interest rate parity takes on two distinctive forms: uncovered interest rate parity refers to the parity condition in which exposure to foreign exchange risk is uninhibited, whereas covered interest rate parity refers to the condition in which a forward contract has been used to cover exchange rate risk. Each form of the parity condition demonstrates a unique relationship with implications for the forecasting of future exchange rates: the forward exchange…",
+   "checked": {
+    "at": "2026-12-16T17:40:39+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Forward premium anomaly",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Forward_premium_anomaly",
+   "date": "2026-06-14",
+   "excerpt": "The forward premium anomaly in currency markets refers to the well documented empirical finding that the domestic currency appreciates when domestic nominal interest rates exceed foreign interest rates. This is perceived as puzzling in the context of the hypothesis that the expected future change in the exchange rate between two countries is equal to the interest-rate differential between these two countries; this hypothesis suggests that if all currencies are equally risky, investors would demand higher interest rates on currencies expected to fall in value. See Forward exchange rate § Unbiasedness hypothesis. Thus, appreciation of the domestic currency when domestic interest rates are greater than foreign interest rates is called an anomaly.",
+   "checked": {
+    "at": "2026-12-16T17:40:39+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Forward Exchange Rates as Optimal Predictors of Future Spot Rates: An Econometric Analysis",
+   "url": "https://doi.org/10.1086/260910",
+   "publisher": "Journal of Political Economy",
+   "authors": [
+    "Lars Peter Hansen",
+    "Robert J. Hodrick"
+   ],
+   "date": "1980",
+   "cited_by": 2343,
+   "excerpt": "This paper examines the hypothesis that the expected rate of return to speculation in the forward foreign exchange market is zero; that is, the logarithm of the forward exchange rate is the market's conditional expectation of the logarithm of the future spot rate. A new computationally tractable econometric methodology for examining restrictions on a k-step-ahead forecasting equation is employed. Using data sampled more finely than the forecast interval, we are able to reject the simple market efficiency hypothesis for exchange rates from the 1970s and the 1920s. For the modern experience, the tests are also inconsistent with several alternative hypotheses which typically characterize the relationship between spot and forward exchange rates.",
+   "checked": {
+    "at": "2026-12-16T17:40:39+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "On biases in the measurement of foreign exchange risk premiums",
+   "url": "https://doi.org/10.1016/0261-5606(93)90019-8",
+   "publisher": "Journal of International Money and Finance",
+   "authors": [
+    "Geert Bekaert",
+    "Robert J. Hodrick"
+   ],
+   "date": "1993",
+   "cited_by": 319,
+   "excerpt": "The hypothesis that the forward rate is an unbiased predictor of the future spot rate has been consistently rejected in recent empirical studies. This paper examines several sources of measurement error and misspecification that might induce biases in such studies. Although previous inferences are shown to be robust to a failure to construct true returns and to omitted variable bias arising from conditional heteroskedasticity in spot rates, we show that the parameters were not stable over the 1975–89 sample period. Estimation that allows for endogenous regime shifts in the parameters demonstrates that deviations from unbiasedness were more severe in the 1980s. (JEL F31).",
+   "checked": {
+    "at": "2026-12-16T17:40:39+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Foreign Safe Asset Demand and the Dollar Exchange Rate",
+   "url": "https://doi.org/10.1111/jofi.13003",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Zhengyang Jiang",
+    "Arvind Krishnamurthy",
+    "Hanno N. Lustig"
+   ],
+   "date": "2021",
+   "cited_by": 402,
+   "excerpt": "We develop a theory that links the U.S. dollar's valuation in FX markets to the convenience yield that foreign investors derive from holding U.S. safe assets. We show that this convenience yield can be inferred from the Treasury basis, the yield gap between U.S. government and currency‐hedged foreign government bonds. Consistent with the theory, a widening of the basis coincides with an immediate appreciation and a subsequent depreciation of the dollar. Our results lend empirical support to models that impute a special role to the United States as the world's provider of safe assets and the dollar as the world's reserve currency.",
+   "checked": {
+    "at": "2026-12-16T17:40:39+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Measuring euro area monetary policy",
+   "url": "https://doi.org/10.1016/j.jmoneco.2019.08.016",
+   "publisher": "Journal of Monetary Economics",
+   "authors": [
+    "Carlo Altavilla",
+    "Luca Brugnolini",
+    "Refet S. Gürkaynak"
+   ],
+   "date": "2019",
+   "cited_by": 777,
+   "excerpt": "We map ECB policy communication into yield curve changes and study the information flow on policy dates. A byproduct is the publicly available Euro Area Monetary Policy Event-Study Database (EA-MPD), containing intraday asset price changes. We find that Policy Target, Forward Guidance and Quantitative Easing factors capture about all the variation in the yield curve, with different factors appearing in the windows covering the policy decision announcement and the press conference, and having time-varying variance shares. We study sovereign yields, exchange rates, stock prices, persistence of effects and response asymmetry. Our methodology can be implemented for any policy-related event.",
+   "checked": {
+    "at": "2026-12-16T17:40:39+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "ref",
+   "title": "Implied volatility",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Implied_volatility",
+   "date": "2026-11-05",
+   "excerpt": "In financial mathematics, the implied volatility (IV) of an option contract is that value of the volatility of the underlying instrument which, when input in an option pricing model, will return a theoretical value equal to the price of the option. A non-option financial instrument that has embedded optionality, such as an interest rate cap, can also have an implied volatility. Implied volatility, a forward-looking and subjective measure, differs from historical volatility because the latter is calculated from known past returns of a security. Implied volatility is also used as a predictor in models that forecast future realized volatility. To understand where implied volatility stands in terms of the underlying, implied volatility rank is used to understand its implied volatility from a one-year high and low IV.",
+   "checked": {
+    "at": "2026-12-16T17:40:39+00:00",
+    "status": 200
+   },
+   "n": 14
+  },
+  {
+   "kind": "ref",
+   "title": "Foreign exchange option",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Foreign_exchange_option",
+   "date": "2025-11-25",
+   "excerpt": "In finance, a foreign exchange option is a derivative financial instrument that gives the right but not the obligation to exchange money denominated in one currency into another currency at a pre-agreed exchange rate on a specified date. See Foreign exchange derivative.",
+   "checked": {
+    "at": "2026-12-16T17:40:39+00:00",
+    "status": 200
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "The Forward Guidance Puzzle",
+   "url": "https://doi.org/10.1086/724214",
+   "publisher": "Journal of Political Economy Macroeconomics",
+   "authors": [
+    "Marco Del Negro",
+    "Marc Giannoni",
+    "Christina Patterson"
+   ],
+   "date": "2023",
+   "cited_by": 449,
+   "excerpt": "This paper argues that standard dynamic stochastic general equilibrium models grossly overestimate the impact of forward guidance on the macroeconomy, a phenomenon we call the “forward guidance puzzle.” Using data from a panel of Blue Chip survey expectations, we show that accommodative forward guidance had effects on output and inflation expectations that were positive and nontrivial, but still 28 and 8 times smaller, respectively, than implied by standard models. We show that incorporating a perpetual youth structure into the benchmark provides one possible resolution to the puzzle.",
+   "checked": {
+    "at": "2026-12-16T17:40:39+00:00",
+    "status": 302
+   },
+   "n": 16
+  }
+ ],
+ "words": 1033,
+ "read_min": 5,
+ "check": {
+  "supported": 15,
+  "partial": 16,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 12
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
