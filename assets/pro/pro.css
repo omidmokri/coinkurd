@@ -1574,3 +1574,16 @@ html.pm-mob #pro .pm-li>.pm-la{flex:0 1 auto}
 #pro .pm-tfly i{right:1px;bottom:auto;top:50%;width:5px;height:5px;margin-top:-3px;border:0;border-right:1.3px solid currentColor;border-bottom:1.3px solid currentColor;transform:rotate(-45deg)}
 #pro .pm-tg:hover .pm-tfly{opacity:1}#pro .pm-tfly:hover{background:#2e2e2e}
 }
+/* owner 2026-12-16: drawing settings footer and rows as TradingView's (Template ▾ · Cancel · Ok; level and background swatches) */
+#pro .pm-dset [hidden]{display:none!important}
+#pro .pm-dset .pm-dfoot{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid #2e2e2e;flex-wrap:nowrap}
+#pro .pm-dset .pm-dfoot .pm-dsp{flex:1 1 auto}
+#pro .pm-dset .pm-dtpl{min-width:0;width:auto;height:34px;padding:0 10px;flex:0 0 auto}
+#pro .pm-dset .pm-dname{display:flex;align-items:center;gap:6px;margin-top:12px}#pro .pm-dset .pm-dname input{flex:1 1 auto;min-width:0}
+#pro .pm-drow.pm-clv .pm-tvlb{height:32px;padding:0 6px}
+#pro .pm-drow.pm-clv.off input.pm-in,#pro .pm-drow.pm-clv.off .pm-tvlb{opacity:.4}
+#pro .pm-tvbg .pm-tvlb{height:32px;padding:0 5px;margin-inline-start:6px}#pro .pm-tvbg.off .pm-tvlb{opacity:.4;cursor:default}
+#pro .pm-tplit{display:flex;align-items:center;gap:8px}#pro .pm-tplit span{flex:1 1 auto;text-align:start}
+#pro .pm-tplx{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;opacity:.55}#pro .pm-tplx:hover{opacity:1;background:#3a3a3a}#pro .pm-tplx .pm-ic{width:14px;height:14px}
+#pro.pm-light .pm-dset .pm-dfoot{border-top-color:#e0e3eb}
+#pro .pm-mbox.pm-tvdlg{width:min(400px,100%)}#pro .pm-tvdlg .pm-dset{min-width:0}#pro .pm-tvdlg .pm-dset .pm-dpane>div>.pm-drow:not(.pm-clv):not(.pm-tvck)>span:first-child{flex:0 0 108px}
