@@ -3137,6 +3137,9 @@
     if (Array.isArray(s.fl)) o.fl = s.fl.slice(0, 24).map(function (L) { L = L || {}; return { v: isFinite(L.v) ? Math.max(-10, Math.min(100, +L.v)) : 0, on: !!L.on, c: /^#[0-9a-fA-F]{6}$/.test(L.c) ? L.c : '#787b86' }; });
     if (s.tl === false) o.tl = false; if (isFinite(s.lw)) o.lw = Math.max(1, Math.min(4, +s.lw)); if ([0, 1, 2].indexOf(s.ld) >= 0) o.ld = s.ld; if (s.rv) o.rv = true;
     if (s.pr === false) o.pr = false; if (s.lvs === false) o.lvs = false; if (s.lm === 'p') o.lm = 'p'; if (['l', 'c', 'r'].indexOf(s.lh) >= 0) o.lh = s.lh; if (['t', 'm', 'b'].indexOf(s.lvv) >= 0) o.lvv = s.lvv;
+    /* TradingView's Gann box: price and time levels, labels on each side, the two backgrounds, Angles */
+    ['gp', 'gt'].forEach(function (z) { if (Array.isArray(s[z])) o[z] = s[z].slice(0, 12).map(function (L) { L = L || {}; return { v: isFinite(L.v) ? Math.max(-10, Math.min(10, +L.v)) : 0, on: !!L.on, c: /^#[0-9a-fA-F]{6}$/.test(L.c) ? L.c : '#787b86' }; }); });
+    ['gll', 'glr', 'glt', 'glb', 'f2'].forEach(function (z) { if (s[z] === false) o[z] = false; }); if (isFinite(s.fo2)) o.fo2 = Math.max(0, Math.min(1, +s.fo2)); if (s.gan) o.gan = true; if (/^#[0-9a-fA-F]{6}$/.test(s.gac)) o.gac = s.gac;
     /* TradingView's pitchfork: its levels (tick, value, colour, thickness, style), Extend lines and Style */
     if (Array.isArray(s.pfl)) o.pfl = s.pfl.slice(0, 12).map(function (L) { L = L || {}; return { v: isFinite(L.v) ? Math.max(0, Math.min(20, +L.v)) : 0, on: !!L.on, c: /^#[0-9a-fA-F]{6}$/.test(L.c) ? L.c : '#2962ff', w: Math.max(1, Math.min(4, +L.w || 1)), d: [0, 1, 2].indexOf(L.d) >= 0 ? L.d : 0 }; });
     if (s.pex) o.pex = true; if ([0, 1, 2, 3].indexOf(s.ps) >= 0) o.ps = s.ps;
@@ -3146,6 +3149,9 @@
     if (isFinite(s.rows)) o.rows = Math.max(6, Math.min(80, Math.round(+s.rows)));
     if (/^#[0-9a-fA-F]{6}$/.test(s.tc)) o.tc = s.tc;
     if (['hl', 'o', 'h', 'l', 'c'].indexOf(s.bm) >= 0) o.bm = s.bm; if (s.mir) o.mir = true; if (s.flip) o.flip = true;
+    /* TradingView's Gann square: its levels, fans and arcs (tick, colour, thickness, style), Ranges and ratio, a typed price/bar ratio */
+    ['gql', 'gqf', 'gqa', 'gfl'].forEach(function (z) { if (Array.isArray(s[z])) o[z] = s[z].slice(0, 12).map(function (L) { L = L || {}; return { on: !!L.on, c: /^#[0-9a-fA-F]{6}$/.test(L.c) ? L.c : '#787b86', w: Math.max(1, Math.min(4, +L.w || 1)), d: [0, 1, 2].indexOf(L.d) >= 0 ? L.d : 0 }; }); });
+    if (s.rr === false) o.rr = false; if (s.gfb === false) o.gfb = false; if (isFinite(s.pbr) && +s.pbr > 0) o.pbr = +s.pbr;
     if (s.fan === false) o.fan = false; if (s.arc === false) o.arc = false; if (s.rev) o.rev = true; if (isFinite(s.pps) && +s.pps > 0) o.pps = +s.pps;     /* Gann square fixed */
     if (isFinite(s.fx) && isFinite(s.fy)) { o.fx = Math.max(0, Math.min(1, +s.fx)); o.fy = Math.max(0, Math.min(1, +s.fy)); }
     if (Array.isArray(s.tb)) o.tb = s.tb.slice(0, 20).map(function (r) { return (Array.isArray(r) ? r : []).slice(0, 10).map(function (v) { return String(v == null ? '' : v).slice(0, 60); }); }).filter(function (r) { return r.length; });
@@ -4605,7 +4611,7 @@
      style new drawings of that tool are born with. They live in the visitor's own store beside the workspace,
      so "Export everything" carries them to another device. */
   var PRE = S.get('ek_pro_dpre', {}); if (!PRE || typeof PRE !== 'object' || Array.isArray(PRE)) PRE = {};
-  var PREK = ['c', 'w', 'd', 'f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'bm', 'mir', 'flip', 'fan', 'arc', 'rev', 'ml', 'mc', 'mw', 'md', 'fl', 'tl', 'lw', 'ld', 'rv', 'pr', 'lvs', 'lm', 'lh', 'lvv', 'pfl', 'pex', 'ps'];
+  var PREK = ['c', 'w', 'd', 'f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'bm', 'mir', 'flip', 'fan', 'arc', 'rev', 'ml', 'mc', 'mw', 'md', 'fl', 'tl', 'lw', 'ld', 'rv', 'pr', 'lvs', 'lm', 'lh', 'lvv', 'pfl', 'pex', 'ps', 'gp', 'gt', 'gll', 'glr', 'glt', 'glb', 'f2', 'fo2', 'gan', 'gac', 'gql', 'gqf', 'gqa', 'rr', 'gfl', 'gfb'];
   function preOf(k) { var o = PRE[k]; if (!o || typeof o !== 'object') o = PRE[k] = { def: null, list: [] }; if (!Array.isArray(o.list)) o.list = []; return o; }
   function preStyle(k, ns) { var o = {}; PREK.forEach(function (x) { if (ns[x] !== undefined) o[x] = ns[x]; }); if (k === 'emoji' && ns.x) o.x = ns.x; return o; }
   function preSave() { S.set('ek_pro_dpre', PRE); }
@@ -4628,7 +4634,7 @@
     var wd = h('<select class="pm-in"></select>'); [1, 2, 3, 4, 5, 6].forEach(function (n) { var o = h('<option></option>'); o.value = n; o.textContent = n + 'px'; if ((s.w || 1) === n) o.selected = true; wd.appendChild(o); }); P1.appendChild(row('stWidth', wd));
     var dsh = h('<select class="pm-in"></select>'); [['stSolid', 0], ['stDashed', 1], ['stDotted', 2]].forEach(function (x) { var o = h('<option></option>'); o.value = x[1]; o.textContent = T(x[0]); if ((s.d || 0) === x[1]) o.selected = true; dsh.appendChild(o); }); P1.appendChild(row('stLine', dsh));
     var fl = null, fo = null, exl = null, exr = null, lvIn = null, dv = null, rows = null, clRows = null, fcl = null, exS = null;
-    var FIBK = { fib: 1, fibext: 1 }, fbo = null, PFKK = { pitch: 0, schiff: 1, mschiff: 2, inside: 3 }, pfo = null;
+    var FIBK = { fib: 1, fibext: 1 }, fbo = null, PFKK = { pitch: 0, schiff: 1, mschiff: 2, inside: 3 }, pfo = null, gbo = null;
     var mlC = null, mlV = { c: /^#[0-9a-f]{6}$/i.test(s.mc || '') ? s.mc : (/^#[0-9a-f]{6}$/i.test(s.c || '') ? s.c : '#f7931a'), w: s.mw || 1, d: s.md != null ? s.md : 1 };
     /* TradingView's «Line» row for every tool but the channel (owner 2026-12-15 23:07): one button with the colour and
        the line, opening the colour picker with opacity, thickness and line style; for the line tools also the two
@@ -4707,7 +4713,7 @@
       bgb.onclick = function (e) { e.preventDefault(); e.stopPropagation(); colorPop(bgb, fcl.value, (+fo.value || 0) / 100, function (c, a) { if (c) fcl.value = c; if (a != null) fo.value = Math.round(a * 100); paintBg(); }); };
       fl.onchange = paintBg; paintBg(); repaint.push(paintBg); P1.appendChild(bgr);
     }
-    else if (FILLK[k] && !(k in PFKK)) {
+    else if (FILLK[k] && !(k in PFKK) && k !== 'gannbox' && k !== 'gannsqf' && k !== 'gannsq') {
       var bgr = h('<label class="pm-drow pm-tvck pm-tvbg"><input type="checkbox"><span></span><button type="button" class="pm-tvlb pm-tvbgb"><i class="pm-tvsw"><i></i></i></button></label>');
       fl = $('input', bgr); fl.checked = s.f !== false; $('span', bgr).textContent = T('stFill');
       fcl = h('<input type="color" class="pm-in" hidden>'); fcl.value = /^#[0-9a-f]{6}$/i.test(s.fc || '') ? s.fc : col.value;
@@ -4742,6 +4748,44 @@
       pfo.set = function (o) {
         if (Array.isArray(o.pfl)) o.pfl.forEach(function (L, i) { var R = pfo.rows[i]; if (!R || !L) return; R.on.checked = !!L.on; R.v.value = String(L.v); if (L.c) R.c = L.c; if (L.w) R.w = L.w; if (L.d != null) R.d = L.d; R.paint(); });
         if (o.pex !== undefined) pfo.ex.checked = !!o.pex; if (o.ps != null) pfo.ps.value = o.ps;
+      };
+    }
+    if (k === 'gannbox') {
+      /* TradingView's Gann box dialog: PRICE LEVELS (tick, value, colour), Left labels, Right labels, Background,
+         TIME LEVELS, Top labels, Bottom labels, Background, Use one color, Angles, Reverse */
+      lr.style.display = 'none'; gbo = { gp: [], gt: [] };
+      var gbHead = function (key) { var e = h('<div class="pm-dsh"></div>'); e.textContent = T(key); P1.appendChild(e); };
+      var gbGrid = function (arr, out) {
+        var gg = h('<div class="pm-fibg"></div>');
+        P.gbLv(arr).forEach(function (L) {
+          var cl = h('<div class="pm-fibc"><input type="checkbox"><input class="pm-in" dir="ltr" inputmode="decimal"><button type="button" class="pm-tvlb"><i class="pm-tvsw"><i></i></i></button></div>'), ci = $$('input', cl), cb3 = $('button', cl);
+          var R = { on: ci[0], v: ci[1], c: L.c }; ci[0].checked = !!L.on; ci[1].value = String(L.v);
+          R.paint = function () { $('.pm-tvsw i', cb3).style.background = R.c; cl.classList.toggle('off', !ci[0].checked); ci[1].disabled = !ci[0].checked; };
+          cb3.onclick = function (e) { e.stopPropagation(); colorPop(cb3, R.c, null, function (cc) { if (cc) R.c = cc; R.paint(); }); };
+          ci[0].onchange = R.paint; R.paint(); out.push(R); gg.appendChild(cl);
+        });
+        P1.appendChild(gg);
+      };
+      var gbCk = function (lbl, on) { var r = h('<label class="pm-drow pm-tvck"><input type="checkbox"><span></span></label>'); $('span', r).textContent = T(lbl); $('input', r).checked = !!on; P1.appendChild(r); return $('input', r); };
+      var gbBg = function (on, a) { var r = h('<label class="pm-drow pm-tvck pm-fbbg"><input type="checkbox"><span></span><input type="range" min="0" max="100" step="1" class="pm-rng"></label>'), c0 = $('input', r), rg = $('.pm-rng', r); c0.checked = on; $('span', r).textContent = T('stFill'); rg.value = Math.round(a * 100); c0.onchange = function () { rg.disabled = !c0.checked; }; rg.disabled = !c0.checked; P1.appendChild(r); return [c0, rg]; };
+      gbHead('gbPrice'); gbGrid(s.gp, gbo.gp); gbo.ll = gbCk('stLeftLbl', s.gll !== false); gbo.lr = gbCk('stRightLbl', s.glr !== false);
+      var bg1 = gbBg(s.f !== false, s.fo != null ? s.fo : 0.2); fl = bg1[0]; fo = bg1[1];
+      gbHead('gbTime'); gbGrid(s.gt, gbo.gt); gbo.lt = gbCk('stTopLbl', s.glt !== false); gbo.lb = gbCk('stBotLbl', s.glb !== false);
+      var bg2 = gbBg(s.f2 !== false, s.fo2 != null ? s.fo2 : 0.2); gbo.f2 = bg2[0]; gbo.fo2 = bg2[1];
+      var ocr3 = h('<div class="pm-drow"><span></span><div class="pm-tvlr"><button type="button" class="pm-tvlb pm-fboc"><i class="pm-tvsw"><i></i></i></button></div></div>'), ocb3 = $('.pm-fboc', ocr3); $('span', ocr3).textContent = T('stOneCol');
+      ocb3.onclick = function (e) { e.stopPropagation(); colorPop(ocb3, gbo.gp[0] ? gbo.gp[0].c : '#787b86', null, function (cc) { if (!cc) return; gbo.gp.concat(gbo.gt).forEach(function (R) { R.c = cc; R.paint(); }); }); };
+      P1.appendChild(ocr3);
+      var anr = h('<label class="pm-drow pm-tvck"><input type="checkbox"><span></span><button type="button" class="pm-tvlb"><i class="pm-tvsw"><i></i></i></button></label>'), anb = $('button', anr);
+      gbo.an = $('input', anr); gbo.an.checked = !!s.gan; gbo.ac = /^#[0-9a-f]{6}$/i.test(s.gac || '') ? s.gac : '#787b86'; $('span', anr).textContent = T('stAngles');
+      var paintAn = function () { $('.pm-tvsw i', anb).style.background = gbo.ac; anb.disabled = !gbo.an.checked; anr.classList.toggle('off', !gbo.an.checked); };
+      anb.onclick = function (e) { e.preventDefault(); e.stopPropagation(); colorPop(anb, gbo.ac, null, function (cc) { if (cc) gbo.ac = cc; paintAn(); }); };
+      gbo.an.onchange = paintAn; paintAn(); P1.appendChild(anr);
+      gbo.rv = gbCk('stRev', s.rv);
+      gbo.set = function (o) {
+        [['gp', 'gp'], ['gt', 'gt']].forEach(function (z) { if (Array.isArray(o[z[0]])) o[z[0]].forEach(function (L, i) { var R = gbo[z[1]][i]; if (!R || !L) return; R.on.checked = !!L.on; R.v.value = String(L.v); if (L.c) R.c = L.c; R.paint(); }); });
+        if (o.gll !== undefined) gbo.ll.checked = o.gll !== false; if (o.glr !== undefined) gbo.lr.checked = o.glr !== false; if (o.glt !== undefined) gbo.lt.checked = o.glt !== false; if (o.glb !== undefined) gbo.lb.checked = o.glb !== false;
+        if (o.f2 !== undefined) { gbo.f2.checked = o.f2 !== false; gbo.fo2.disabled = !gbo.f2.checked; } if (o.fo2 != null) gbo.fo2.value = Math.round(o.fo2 * 100);
+        if (o.gan !== undefined) gbo.an.checked = !!o.gan; if (o.gac) gbo.ac = o.gac; paintAn(); if (o.rv !== undefined) gbo.rv.checked = !!o.rv;
       };
     }
     if (FIBK[k]) {
@@ -4817,14 +4861,76 @@
       P1.appendChild(row('stStatsPos', spS));
       saC = ckRow('stAlways', s.sa != null ? s.sa : k === 'info');
     }
-    if (LVKIND[k] && !FIBK[k]) { var def = LVKIND[k] === 'FIB' ? P.FIB : LVKIND[k] === 'FIBX' ? P.FIBX : P.LV[k]; lvIn = h('<input class="pm-in" dir="ltr" maxlength="200">'); lvIn.value = (s.lv && s.lv.length ? s.lv : def).join(', '); P1.appendChild(row('stLevels', lvIn)); var rs = h('<button type="button" class="pm-btn sm"></button>'); rs.textContent = T('stReset'); rs.onclick = function () { lvIn.value = def.join(', '); }; P1.appendChild(rs); }
+    if (LVKIND[k] && !FIBK[k] && k !== 'gannbox' && k !== 'gannsqf') { var def = LVKIND[k] === 'FIB' ? P.FIB : LVKIND[k] === 'FIBX' ? P.FIBX : P.LV[k]; lvIn = h('<input class="pm-in" dir="ltr" maxlength="200">'); lvIn.value = (s.lv && s.lv.length ? s.lv : def).join(', '); P1.appendChild(row('stLevels', lvIn)); var rs = h('<button type="button" class="pm-btn sm"></button>'); rs.textContent = T('stReset'); rs.onclick = function () { lvIn.value = def.join(', '); }; P1.appendChild(rs); }
     if (k === 'regress') { dv = h('<input type="number" class="pm-in" min="0.5" max="5" step="0.1" dir="ltr">'); dv.value = s.dv || 2; P1.appendChild(row('stDev', dv)); }
-    var bmS = null, mirC = null, flipC = null, gfC = null, gaC = null, grC = null, gpIn = null;
-    if (k === 'gannsqf') {
-      gfC = h('<input type="checkbox">'); gfC.checked = s.fan !== false; P1.appendChild(row('stFans', gfC));
-      gaC = h('<input type="checkbox">'); gaC.checked = s.arc !== false; P1.appendChild(row('stArcs', gaC));
-      grC = h('<input type="checkbox">'); grC.checked = !!s.rev; P1.appendChild(row('stRev', grC));
-      var gtf = P.parseTF(cell.cfg.tf), gsec = (gtf && gtf.sec) || 60; gpIn = h('<input class="pm-in" dir="ltr" type="number" step="any" min="0">'); gpIn.value = s.pps > 0 ? +(s.pps * gsec).toPrecision(6) : ''; gpIn._sec = gsec; P1.appendChild(row('stPbr', gpIn));
+    var bmS = null, mirC = null, flipC = null;
+    var gfo = null;
+    if (k === 'gann') {
+      /* TradingView's Gann fan dialog: its nine rays (tick, name, colour and line), Use one color, Background, Labels */
+      lr.style.display = 'none'; gfo = { rows: [] };
+      P.gfLv(s).forEach(function (Q) {
+        var r = h('<div class="pm-drow pm-clv pm-gfr"><input type="checkbox"><span class="pm-gqn" dir="ltr"></span><button type="button" class="pm-tvlb"><i class="pm-tvsw"><i></i></i><i class="pm-tvln"></i></button></div>'), cb = $('input', r), bt = $('button', r);
+        var R = { on: cb, c: Q.c, w: Q.w || 1, d: Q.d || 0 }; cb.checked = !!Q.on; $('.pm-gqn', r).textContent = Q.n;
+        R.paint = function () { $('.pm-tvsw i', bt).style.background = R.c; var ln = $('.pm-tvln', bt); ln.style.borderTopColor = R.c; ln.style.borderTopWidth = Math.min(4, R.w) + 'px'; ln.style.borderTopStyle = ['solid', 'dashed', 'dotted'][R.d] || 'solid'; r.classList.toggle('off', !cb.checked); };
+        bt.onclick = function (e) { e.stopPropagation(); colorPop(bt, R.c, null, function (cc) { if (cc) R.c = cc; R.paint(); }, { w: R.w, d: R.d, onW: function (n) { R.w = n; R.paint(); }, onD: function (n) { R.d = n; R.paint(); } }); };
+        cb.onchange = R.paint; R.paint(); gfo.rows.push(R); P1.appendChild(r);
+      });
+      var ocr5 = h('<div class="pm-drow"><span></span><div class="pm-tvlr"><button type="button" class="pm-tvlb pm-fboc"><i class="pm-tvsw"><i></i></i></button></div></div>'), ocb5 = $('.pm-fboc', ocr5); $('span', ocr5).textContent = T('stOneCol');
+      ocb5.onclick = function (e) { e.stopPropagation(); colorPop(ocb5, gfo.rows[0].c, null, function (cc) { if (!cc) return; gfo.rows.forEach(function (R) { R.c = cc; R.paint(); }); }); };
+      P1.appendChild(ocr5);
+      var gfb = h('<label class="pm-drow pm-tvck pm-fbbg"><input type="checkbox"><span></span><input type="range" min="0" max="100" step="1" class="pm-rng"></label>');
+      fl = $('input', gfb); fl.checked = s.f !== false; $('span', gfb).textContent = T('stFill'); fo = $('.pm-rng', gfb); fo.value = Math.round((s.fo != null ? s.fo : 0.2) * 100);
+      fl.onchange = function () { fo.disabled = !fl.checked; }; fo.disabled = !fl.checked; P1.appendChild(gfb);
+      var gfl2 = h('<label class="pm-drow pm-tvck"><input type="checkbox"><span></span></label>'); gfo.lb = $('input', gfl2); gfo.lb.checked = s.gfb !== false; $('span', gfl2).textContent = T('stLabels'); P1.appendChild(gfl2);
+      gfo.set = function (o) {
+        if (Array.isArray(o.gfl)) o.gfl.forEach(function (L2, i) { var R = gfo.rows[i]; if (!R || !L2) return; R.on.checked = !!L2.on; if (L2.c) R.c = L2.c; if (L2.w) R.w = L2.w; if (L2.d != null) R.d = L2.d; R.paint(); });
+        if (o.gfb !== undefined) gfo.lb.checked = o.gfb !== false;
+      };
+    }
+    var gqo = null;
+    if (k === 'gannsqf' || k === 'gannsq') {
+      /* TradingView's Gann square dialog: LEVELS, FANS and ARCS (tick, name, colour and line), Use one color, Background,
+         Reverse; the Gann square also has Price/bar ratio and Ranges and ratio (font size, bold, italic) */
+      lr.style.display = 'none'; gqo = { gql: [], gqf: [], gqa: [] };
+      var gqHead = function (key) { var e = h('<div class="pm-dsh"></div>'); e.textContent = T(key); P1.appendChild(e); };
+      var gqGrid = function (list, out) {
+        var gg = h('<div class="pm-fibg"></div>');
+        list.forEach(function (Q) {
+          var cl = h('<div class="pm-fibc"><input type="checkbox"><span class="pm-gqn" dir="ltr"></span><button type="button" class="pm-tvlb"><i class="pm-tvsw"><i></i></i><i class="pm-tvln"></i></button></div>'), cb = $('input', cl), bt = $('button', cl);
+          var R = { on: cb, c: Q.c, w: Q.w || 1, d: Q.d || 0 }; cb.checked = !!Q.on; $('.pm-gqn', cl).textContent = Q.n;
+          R.paint = function () { $('.pm-tvsw i', bt).style.background = R.c; var ln = $('.pm-tvln', bt); ln.style.borderTopColor = R.c; ln.style.borderTopWidth = Math.min(4, R.w) + 'px'; ln.style.borderTopStyle = ['solid', 'dashed', 'dotted'][R.d] || 'solid'; cl.classList.toggle('off', !cb.checked); };
+          bt.onclick = function (e) { e.stopPropagation(); colorPop(bt, R.c, null, function (cc) { if (cc) R.c = cc; R.paint(); }, { w: R.w, d: R.d, onW: function (n) { R.w = n; R.paint(); }, onD: function (n) { R.d = n; R.paint(); } }); };
+          cb.onchange = R.paint; R.paint(); out.push(R); gg.appendChild(cl);
+        });
+        P1.appendChild(gg);
+      };
+      gqHead('gqLevels'); gqGrid(P.gqLv(s), gqo.gql);
+      gqHead('stFans'); gqGrid(P.gqFan(s), gqo.gqf);
+      gqHead('stArcs'); gqGrid(P.gqArc(s), gqo.gqa);
+      var ocr4 = h('<div class="pm-drow"><span></span><div class="pm-tvlr"><button type="button" class="pm-tvlb pm-fboc"><i class="pm-tvsw"><i></i></i></button></div></div>'), ocb4 = $('.pm-fboc', ocr4); $('span', ocr4).textContent = T('stOneCol');
+      ocb4.onclick = function (e) { e.stopPropagation(); colorPop(ocb4, gqo.gql[0].c, null, function (cc) { if (!cc) return; gqo.gql.concat(gqo.gqf, gqo.gqa).forEach(function (R) { R.c = cc; R.paint(); }); }); };
+      P1.appendChild(ocr4);
+      var gqb = h('<label class="pm-drow pm-tvck pm-fbbg"><input type="checkbox"><span></span><input type="range" min="0" max="100" step="1" class="pm-rng"></label>');
+      fl = $('input', gqb); fl.checked = s.f !== false; $('span', gqb).textContent = T('stFill'); fo = $('.pm-rng', gqb); fo.value = Math.round((s.fo != null ? s.fo : 0.2) * 100);
+      fl.onchange = function () { fo.disabled = !fl.checked; }; fo.disabled = !fl.checked; P1.appendChild(gqb);
+      var gqr = h('<label class="pm-drow pm-tvck"><input type="checkbox"><span></span></label>'); gqo.rv = $('input', gqr); gqo.rv.checked = !!(s.rv || s.rev); $('span', gqr).textContent = T('stRev'); P1.appendChild(gqr);
+      if (k === 'gannsq') {
+        var A0 = dd.pts[0], B0 = dd.pts[1], gtf = P.parseTF(cell.cfg.tf), gsec = (gtf && gtf.sec) || 60, gbars = A0 && B0 ? Math.max(1, Math.round(Math.abs(B0.t - A0.t) / gsec)) : 1;
+        gqo.r0 = A0 && B0 ? +(Math.abs(B0.p - A0.p) / gbars).toPrecision(7) : 0;
+        gqo.pb = h('<input class="pm-in" dir="ltr" type="number" step="any" min="0">'); gqo.pb.value = gqo.r0 || ''; P1.appendChild(row('stPbr', gqo.pb));
+        var rrr = h('<div class="pm-drow pm-tvck pm-gqrr"><label class="pm-tvck"><input type="checkbox"><span></span></label><div class="pm-tvlr"><select class="pm-in pm-fsz"></select><button type="button" class="pm-tvtg" aria-pressed="false"><b>B</b></button><button type="button" class="pm-tvtg" aria-pressed="false"><i>I</i></button></div></div>');
+        gqo.rr = $('input', rrr); gqo.rr.checked = s.rr !== false; $('label span', rrr).textContent = T('stRngRatio');
+        gqo.fs = $('select', rrr); [10, 11, 12, 14, 16, 20, 24, 28, 32, 40].forEach(function (n) { var o = h('<option></option>'); o.value = n; o.textContent = n; gqo.fs.appendChild(o); }); gqo.fs.value = s.fs || 12;
+        var tg = $$('.pm-tvtg', rrr); gqo.bo = tg[0]; gqo.it = tg[1];
+        gqo.tg = function (bt, on) { bt.setAttribute('aria-pressed', on ? 'true' : 'false'); bt.classList.toggle('on', !!on); };
+        [[gqo.bo, s.bo], [gqo.it, s.ti]].forEach(function (z) { gqo.tg(z[0], z[1]); z[0].onclick = function (e) { e.preventDefault(); gqo.tg(z[0], z[0].getAttribute('aria-pressed') !== 'true'); }; });
+        var paintRr = function () { gqo.fs.disabled = gqo.bo.disabled = gqo.it.disabled = !gqo.rr.checked; }; gqo.rr.onchange = paintRr; paintRr(); P1.appendChild(rrr);
+      }
+      gqo.set = function (o) {
+        ['gql', 'gqf', 'gqa'].forEach(function (z) { if (Array.isArray(o[z])) o[z].forEach(function (L2, i) { var R = gqo[z][i]; if (!R || !L2) return; R.on.checked = !!L2.on; if (L2.c) R.c = L2.c; if (L2.w) R.w = L2.w; if (L2.d != null) R.d = L2.d; R.paint(); }); });
+        if (o.rv !== undefined) gqo.rv.checked = !!o.rv;
+        if (gqo.rr) { if (o.rr !== undefined) gqo.rr.checked = o.rr !== false; if (o.fs) gqo.fs.value = o.fs; if (o.bo !== undefined) gqo.tg(gqo.bo, o.bo); if (o.ti !== undefined) gqo.tg(gqo.it, o.ti); gqo.rr.onchange(); }
+      };
     }
     if (k === 'barpat') { bmS = h('<select class="pm-in"></select>'); [['hl', 'bmHL'], ['o', 'bmO'], ['h', 'bmH'], ['l', 'bmL'], ['c', 'bmC']].forEach(function (x) { var o = h('<option></option>'); o.value = x[0]; o.textContent = T(x[1]); if ((s.bm || 'hl') === x[0]) o.selected = true; bmS.appendChild(o); }); P1.appendChild(row('stMode', bmS)); mirC = h('<input type="checkbox">'); mirC.checked = !!s.mir; P1.appendChild(row('stMirror', mirC)); flipC = h('<input type="checkbox">'); flipC.checked = !!s.flip; P1.appendChild(row('stFlip', flipC)); }
     if (k === 'vrp' || k === 'avp') { rows = h('<input type="number" class="pm-in" min="6" max="80" step="1" dir="ltr">'); rows.value = s.rows || 24; P1.appendChild(row('stRows', rows)); }
@@ -4889,6 +4995,12 @@
       if (pbad) { toast(T('stBadLv')); return null; }
       ns.pex = pfo.ex.checked; ns.ps = +pfo.ps.value;
     }
+    if (gbo) {
+      var gbad = false, gnum = function (R) { var v = parseFloat(String(R.v.value).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; }).replace('٫', '.')); if (!isFinite(v) || v < -10 || v > 10) { if (R.on.checked) gbad = true; v = 0; } return { v: v, on: R.on.checked, c: R.c }; };
+      ns.gp = gbo.gp.map(gnum); ns.gt = gbo.gt.map(gnum); if (gbad) { toast(T('stBadLv')); return null; }
+      ns.gll = gbo.ll.checked; ns.glr = gbo.lr.checked; ns.glt = gbo.lt.checked; ns.glb = gbo.lb.checked; ns.f2 = gbo.f2.checked; ns.fo2 = Math.max(0, Math.min(1, +gbo.fo2.value / 100));
+      ns.gan = gbo.an.checked; ns.gac = gbo.ac; ns.rv = gbo.rv.checked;
+    }
     if (fbo) {
       var fbad = false; ns.fl = fbo.rows.map(function (R) { var v = parseFloat(String(R.v.value).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; }).replace('٫', '.')); if (!isFinite(v) || v < -10 || v > 100) { if (R.on.checked) fbad = true; v = 0; } return { v: v, on: R.on.checked, c: R.c }; });
       if (fbad) { toast(T('stBadLv')); return null; }
@@ -4899,7 +5011,12 @@
     if (lvIn) { var lv = lvIn.value.split(/[,\s،]+/).filter(Boolean).map(Number); if (!lv.length || lv.length > 24 || lv.some(function (v) { return !isFinite(v) || v < -10 || v > 100; })) { toast(T('stBadLv')); return null; } ns.lv = lv; }
     if (dv) ns.dv = Math.max(0.5, Math.min(5, +dv.value || 2)); if (rows) ns.rows = Math.max(6, Math.min(80, Math.round(+rows.value || 24)));
     if (bmS) { ns.bm = bmS.value; ns.mir = mirC.checked; ns.flip = flipC.checked; }
-    if (gfC) { ns.fan = gfC.checked; ns.arc = gaC.checked; ns.rev = grC.checked; var gp = +gpIn.value; if (gp > 0) ns.pps = gp / gpIn._sec; else if (s.pps > 0) ns.pps = s.pps; }
+    if (gfo) { ns.gfl = gfo.rows.map(function (R) { return { on: R.on.checked, c: R.c, w: R.w, d: R.d }; }); ns.gfb = gfo.lb.checked; }
+    if (gqo) {
+      ['gql', 'gqf', 'gqa'].forEach(function (z) { ns[z] = gqo[z].map(function (R) { return { on: R.on.checked, c: R.c, w: R.w, d: R.d }; }); });
+      ns.rv = gqo.rv.checked; delete ns.rev; if (s.pps > 0) ns.pps = s.pps;
+      if (gqo.pb) { var gpv = +gqo.pb.value; if (gpv > 0 && Math.abs(gpv - gqo.r0) > 1e-12 * Math.max(1, gpv)) ns.pbr = gpv; ns.rr = gqo.rr.checked; ns.fs = +gqo.fs.value || 12; ns.bo = gqo.bo.getAttribute('aria-pressed') === 'true'; ns.ti = gqo.it.getAttribute('aria-pressed') === 'true'; }
+    }
     if (tx) ns.x = String(tx.value).slice(0, 120); if (k === 'emoji' && !P.emoOk(ns.x)) ns.x = '⭐'; if (fs) ns.fs = Math.max(8, Math.min(48, +fs.value || 14)); if (tcol) ns.tc = tcol.value;
     if (k !== 'channel') ns.ca = caV < 1 ? Math.max(0, caV) : 1;
     if ((k === 'channel' || k === 'rect') && boB) { ns.bo = boB.classList.contains('on'); ns.ti = itB.classList.contains('on'); ns.tv = tvS.value; ns.th = thS.value; }
@@ -4917,6 +5034,9 @@
       if (exl && o.l !== undefined) exl.checked = !!o.l; if (exr && o.r !== undefined) exr.checked = !!o.r;
       if (exS && o.l !== undefined) exS.value = o.l && o.r ? 2 : o.r ? 1 : o.l ? 3 : 0;
       if (fbo) fbo.set(o);
+      if (gbo) gbo.set(o);
+      if (gqo) gqo.set(o);
+      if (gfo) gfo.set(o);
       if (pfo) pfo.set(o);
       if (mlC && o.ml !== undefined) { mlC.checked = !!o.ml; if (o.mc) mlV.c = o.mc; if (o.mw) mlV.w = o.mw; if (o.md != null) mlV.d = o.md; }
       if (lvIn && o.lv && o.lv.length) lvIn.value = o.lv.join(', ');
