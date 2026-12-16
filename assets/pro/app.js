@@ -2375,15 +2375,22 @@
   }
   /* names: fully searched (typos forgiven); more: words of a description, matched only from their start */
   function fsIndex(names, more) {
-    var w = [], j = [], d = [];
-    names.forEach(function (f) { if (!f) return; var ws = fsWords(f); if (!ws.length) return; ws.forEach(function (x) { if (w.indexOf(x) < 0) w.push(x); }); j.push(ws.join('')); });
+    var w = [], j = [], d = [], st = [];
+    names.forEach(function (f) { if (!f) return; var ws = fsWords(f); if (!ws.length) return; ws.forEach(function (x) { if (w.indexOf(x) < 0) w.push(x); }); j.push(ws.join(''));
+      var at = 0, s0 = []; ws.forEach(function (x) { s0.push(at); at += x.length; }); st.push(s0); });
     (more || []).forEach(function (f) { fsWords(f).forEach(function (x) { if (x.length > 2 && d.indexOf(x) < 0) d.push(x); }); });
-    return { w: w, j: j, d: d };
+    return { w: w, j: j, d: d, s: st };
+  }
+  /* a query found inside a joined name counts only where one of its words starts there: "xau" is not in FX:AUDUSD */
+  function fsAtWord(J, q, s0) {
+    if (!s0) return J.indexOf(q) >= 0;
+    for (var k = J.indexOf(q); k >= 0; k = J.indexOf(q, k + 1)) if (s0.indexOf(k) >= 0) return true;
+    return false;
   }
   function fsScore(q, ix) {
     var qw = fsWords(q); if (!qw.length) return 1;
     var qj = qw.join(''), top = 0, i, k;
-    for (i = 0; i < ix.j.length; i++) { var J = ix.j[i]; if (J === qj) return 1000; if (J.indexOf(qj) === 0) top = Math.max(top, 600); else if (qj.length > 1 && J.indexOf(qj) >= 0) top = Math.max(top, 300); }
+    for (i = 0; i < ix.j.length; i++) { var J = ix.j[i]; if (J === qj) return 1000; if (J.indexOf(qj) === 0) top = Math.max(top, 600); else if (qj.length > 1 && fsAtWord(J, qj, ix.s && ix.s[i])) top = Math.max(top, 300); }
     if (top) return top;
     var sum = 0;
     for (k = 0; k < qw.length; k++) {
@@ -2471,6 +2478,8 @@
         r.push([rank, i, x]);
       });
       r.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+      /* when a name or ticker matches outright, look-alikes found only by a typo (XAUUSD and XAIUSDT) are left out */
+      if (raw && r.length && -r[0][0] >= 300) r = r.filter(function (a) { return -a[0] >= 40; });
       r = r.slice(0, 150).map(function (a) { return a[2]; }); sel = 0;
       list.innerHTML = r.length ? r.map(function (x, i) {
         var f = symInfo(x);
