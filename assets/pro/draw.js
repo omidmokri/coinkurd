@@ -988,6 +988,8 @@
       ctx.setLineDash([]); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx - sz * Math.cos(ang - 0.4), hy - sz * Math.sin(ang - 0.4)); ctx.lineTo(hx - sz * Math.cos(ang + 0.4), hy - sz * Math.sin(ang + 0.4)); ctx.closePath(); ctx.fill();
     }
     if (LX[k]) lineX(this, ctx, d, g, s, col, lw, selected || hovered);
+    /* TradingView writes a parallel channel's text along its first line, top-left by default */
+    else if (k === 'channel' && s.x) lineX(this, ctx, d, g, { x: s.x, th: s.th || 'l', tv: s.tv, fs: s.fs, bo: s.bo, ti: s.ti, tc: s.tc, c: s.c, sts: [] }, col, lw, false);
     if (k === 'hline' || k === 'hray') {
       var y = g.px[0].y; if (y != null && s.x) { ctx.setLineDash([]); label(ctx, s.x, k === 'hray' ? g.px[0].x + 4 : 8, y - 12, rgba(col, 0.9), '#0b0b0c'); }
     }
