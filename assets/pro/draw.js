@@ -20,12 +20,12 @@
     xabcd: { n: 5 }, cypher: { n: 5 }, hs: { n: 7 }, abcd: { n: 4 }, tri: { n: 4 }, drives: { n: 6 },
     ewimp: { n: 6 }, ewcor: { n: 4 }, ewtri: { n: 6 }, ewdbl: { n: 4 }, ewtrp: { n: 6 }, cyclic: { n: 2 }, tcycle: { n: 2 }, sine: { n: 2 },
     forecast: { n: 2 }, barpat: { n: 2 }, ghost: { n: -2 }, proj: { n: 3 }, avwap: { n: 1 }, vrp: { n: 2 }, avp: { n: 1 }, prange: { n: 2 }, drange: { n: 2 },
-    hl: { n: -1 }, arrowmk: { n: 2 }, arrowup: { n: 1 }, arrowdn: { n: 1 }, rrect: { n: 3 }, path: { n: -2 }, circ: { n: 2 }, poly: { n: -2 }, tri3: { n: 3 }, arc: { n: 3 }, curve: { n: 2 }, dcurve: { n: 2 },
+    hl: { n: -1 }, arrowmk: { n: 2 }, arrowup: { n: 1 }, arrowdn: { n: 1 }, arrowlt: { n: 1 }, arrowrt: { n: 1 }, rrect: { n: 3 }, path: { n: -2 }, circ: { n: 2 }, poly: { n: -2 }, tri3: { n: 3 }, arc: { n: 3 }, curve: { n: 2 }, dcurve: { n: 2 },
     note: { n: 1 }, atext: { n: 1 }, pin: { n: 1 }, table: { n: 1 }, signpost: { n: 1 }, callout: { n: 2 }, comment: { n: 1 }, plabel: { n: 1 }, pnote: { n: 2 }, flag: { n: 1 }, emoji: { n: 1 },
     zoom: { n: 2, tmp: 1 }
   };
   /* tools whose words the visitor types (double click edits them) */
-  var TEXTY = { text: 1, atext: 1, pin: 1, rect: 1, hline: 1, hray: 1, note: 1, signpost: 1, callout: 1, comment: 1, plabel: 1, pnote: 1, flag: 1, arrowup: 1, arrowdn: 1 };
+  var TEXTY = { text: 1, atext: 1, pin: 1, rect: 1, hline: 1, hray: 1, note: 1, signpost: 1, callout: 1, comment: 1, plabel: 1, pnote: 1, flag: 1, arrowup: 1, arrowdn: 1, arrowlt: 1, arrowrt: 1 };
   var ASKTEXT = { text: 1, atext: 1, pin: 1, table: 1, note: 1, callout: 1, comment: 1, signpost: 1 };
   var FIB = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1, 1.272, 1.618, 2.618];
   var FIBX = [0, 0.382, 0.618, 1, 1.272, 1.618, 2, 2.618];
@@ -513,6 +513,14 @@
   }
   GEO.arrowup = function (D, d, g, P, W, H, s) { if (ok(P[0])) mark(g, P[0], true, s); };
   GEO.arrowdn = function (D, d, g, P, W, H, s) { if (ok(P[0])) mark(g, P[0], false, s); };
+  /* TradingView "Arrow mark left/right": the same mark turned on its side, tip on the clicked point */
+  function markH(g, a, left, s) {
+    var x = a.x, y = a.y, z = 7 + (s.w || 2) * 2, dir = left ? 1 : -1;
+    PL(g, [[x, y], [x + dir * z, y - z], [x + dir * z, y - z * 0.4], [x + dir * z * 2.2, y - z * 0.4], [x + dir * z * 2.2, y + z * 0.4], [x + dir * z, y + z * 0.4], [x + dir * z, y + z]], { close: 1, fill: 0.9, w: 1 });
+    if (s.x) LAB_(g, s.x, x + dir * (z * 2.2 + 6), y, { align: left ? 'left' : 'right', fg: s.tc || '#0b0b0c' });
+  }
+  GEO.arrowlt = function (D, d, g, P, W, H, s) { if (ok(P[0])) markH(g, P[0], true, s); };
+  GEO.arrowrt = function (D, d, g, P, W, H, s) { if (ok(P[0])) markH(g, P[0], false, s); };
   GEO.rrect = function (D, d, g, P) {
     var a = P[0], b = P[1], c = P[2]; if (!ok(a) || !ok(b)) return; if (!ok(c)) { L(g, a.x, a.y, b.x, b.y); return; }
     var dx = b.x - a.x, dy = b.y - a.y, Ln = Math.hypot(dx, dy) || 1, nx = -dy / Ln, ny = dx / Ln, h = (c.x - a.x) * nx + (c.y - a.y) * ny;
