@@ -3123,7 +3123,7 @@
     var pts = x.pts.slice(0, 400).filter(function (p) { return p && isFinite(p.t); }).map(function (p) { return { t: Math.round(+p.t), p: p.p == null ? null : +p.p }; });
     if (!pts.length) return null;
     var s = x.s || {}, col = /^#[0-9a-fA-F]{6}$/.test(s.c) ? s.c : '#f7931a';
-    var o = { c: col, w: Math.max(1, Math.min(6, +s.w || 1)), d: [0, 1, 2].indexOf(s.d) >= 0 ? s.d : 0, x: typeof s.x === 'string' ? s.x.slice(0, 120) : undefined, l: !!s.l, r: !!s.r, f: s.f !== false };
+    var o = { c: col, w: Math.max(1, Math.min(6, +s.w || 1)), d: [0, 1, 2].indexOf(s.d) >= 0 ? s.d : 0, x: typeof s.x === 'string' ? s.x.slice(0, 120) : undefined, l: !!s.l, r: !!s.r, f: s.f == null ? undefined : s.f !== false };
     if (isFinite(s.fs)) o.fs = Math.max(8, Math.min(48, +s.fs));
     if (isFinite(s.fo)) o.fo = Math.max(0, Math.min(1, +s.fo));
     if (isFinite(s.ca) && +s.ca < 1) o.ca = Math.max(0, +s.ca);
@@ -4665,7 +4665,7 @@
     var wd = h('<select class="pm-in"></select>'); [1, 2, 3, 4, 5, 6].forEach(function (n) { var o = h('<option></option>'); o.value = n; o.textContent = n + 'px'; if ((s.w || 1) === n) o.selected = true; wd.appendChild(o); }); P1.appendChild(row('stWidth', wd));
     var dsh = h('<select class="pm-in"></select>'); [['stSolid', 0], ['stDashed', 1], ['stDotted', 2]].forEach(function (x) { var o = h('<option></option>'); o.value = x[1]; o.textContent = T(x[0]); if ((s.d || 0) === x[1]) o.selected = true; dsh.appendChild(o); }); P1.appendChild(row('stLine', dsh));
     var fl = null, fo = null, exl = null, exr = null, lvIn = null, dv = null, rows = null, clRows = null, fcl = null, exS = null;
-    var FIBK = { fib: 1, fibext: 1 }, fbo = null, PFKK = { pitch: 0, schiff: 1, mschiff: 2, inside: 3 }, pfo = null, gbo = null;
+    var FIBK = { fib: 1, fibext: 1, fibch: 1, fibtz: 1, fibtime: 1, fibcirc: 1, fibarc: 1, fibwedge: 1, pitchfan: 1 }, fbo = null, PFKK = { pitch: 0, schiff: 1, mschiff: 2, inside: 3 }, pfo = null, gbo = null;
     var mlC = null, mlV = { c: /^#[0-9a-f]{6}$/i.test(s.mc || '') ? s.mc : (/^#[0-9a-f]{6}$/i.test(s.c || '') ? s.c : '#f7931a'), w: s.mw || 1, d: s.md != null ? s.md : 1 };
     /* TradingView's «Line» row for every tool but the channel (owner 2026-12-15 23:07): one button with the colour and
        the line, opening the colour picker with opacity, thickness and line style; for the line tools also the two
@@ -4744,7 +4744,7 @@
       bgb.onclick = function (e) { e.preventDefault(); e.stopPropagation(); colorPop(bgb, fcl.value, (+fo.value || 0) / 100, function (c, a) { if (c) fcl.value = c; if (a != null) fo.value = Math.round(a * 100); paintBg(); }); };
       fl.onchange = paintBg; paintBg(); repaint.push(paintBg); P1.appendChild(bgr);
     }
-    else if (FILLK[k] && !(k in PFKK) && k !== 'gannbox' && k !== 'gannsqf' && k !== 'gannsq') {
+    else if (FILLK[k] && !FIBK[k] && !(k in PFKK) && k !== 'gannbox' && k !== 'gannsqf' && k !== 'gannsq') {
       var bgr = h('<label class="pm-drow pm-tvck pm-tvbg"><input type="checkbox"><span></span><button type="button" class="pm-tvlb pm-tvbgb"><i class="pm-tvsw"><i></i></i></button></label>');
       fl = $('input', bgr); fl.checked = s.f !== false; $('span', bgr).textContent = T('stFill');
       fcl = h('<input type="color" class="pm-in" hidden>'); fcl.value = /^#[0-9a-f]{6}$/i.test(s.fc || '') ? s.fc : col.value;
@@ -4835,7 +4835,7 @@
         if (o.pex !== undefined) pfo.ex.checked = !!o.pex; if (o.ps != null) pfo.ps.value = o.ps;
       };
     }
-    if (k === 'gannbox') {
+    if (k === 'gannbox' || k === 'fibfan') {
       /* TradingView's Gann box dialog: PRICE LEVELS (tick, value, colour), Left labels, Right labels, Background,
          TIME LEVELS, Top labels, Bottom labels, Background, Use one color, Angles, Reverse */
       lr.style.display = 'none'; gbo = { gp: [], gt: [] };
@@ -4866,6 +4866,8 @@
       anb.onclick = function (e) { e.preventDefault(); e.stopPropagation(); colorPop(anb, gbo.ac, null, function (cc) { if (cc) gbo.ac = cc; paintAn(); }); };
       gbo.an.onchange = paintAn; paintAn(); P1.appendChild(anr);
       gbo.rv = gbCk('stRev', s.rv);
+      /* TradingView's Fib speed resistance fan: the same price and time levels and labels, one Background, a Grid */
+      if (k === 'fibfan') { bg2[0].closest('.pm-drow').style.display = 'none'; $('span', anr).textContent = T('stGrid'); gbo.an.checked = s.gan !== false; if (!/^#[0-9a-f]{6}$/i.test(s.gac || '')) gbo.ac = '#153899'; paintAn(); P1.insertBefore(anr, gbo.rv.closest('.pm-drow')); P1.insertBefore(ocr3, anr); }
       gbo.set = function (o) {
         [['gp', 'gp'], ['gt', 'gt']].forEach(function (z) { if (Array.isArray(o[z[0]])) o[z[0]].forEach(function (L, i) { var R = gbo[z[1]][i]; if (!R || !L) return; R.on.checked = !!L.on; R.v.value = String(L.v); if (L.c) R.c = L.c; R.paint(); }); });
         if (o.gll !== undefined) gbo.ll.checked = o.gll !== false; if (o.glr !== undefined) gbo.lr.checked = o.glr !== false; if (o.glt !== undefined) gbo.lt.checked = o.glt !== false; if (o.glb !== undefined) gbo.lb.checked = o.glb !== false;
@@ -4901,17 +4903,28 @@
       ocb.onclick = function (e) { e.stopPropagation(); colorPop(ocb, fbo.rows[0].c, null, function (cc) { if (!cc) return; fbo.rows.forEach(function (R) { R.c = cc; R.paint(); }); }); };
       P1.appendChild(ocr);
       var fbr = h('<label class="pm-drow pm-tvck pm-fbbg"><input type="checkbox"><span></span><input type="range" min="0" max="100" step="1" class="pm-rng"></label>');
-      fl = $('input', fbr); fl.checked = s.f !== false; $('span', fbr).textContent = T('stFill'); fo = $('.pm-rng', fbr); fo.value = Math.round((s.fo != null ? s.fo : 0.15) * 100);
+      fl = $('input', fbr); fl.checked = s.f !== false; $('span', fbr).textContent = T('stFill'); fo = $('.pm-rng', fbr); fo.value = Math.round((s.fo != null ? s.fo : k === 'fibch' ? 0.2 : 0.15) * 100);
       fl.onchange = function () { fo.disabled = !fl.checked; }; fo.disabled = !fl.checked; P1.appendChild(fbr);
       var fck = function (lbl, on) { var r = h('<label class="pm-drow pm-tvck"><input type="checkbox"><span></span></label>'); $('span', r).textContent = T(lbl); $('input', r).checked = !!on; P1.appendChild(r); return r; };
       fbo.rv = $('input', fck('stRev', s.rv)); fbo.pr = $('input', fck('stPrices', s.pr !== false));
       var lvr = fck('stLvls', s.lvs !== false); fbo.lvs = $('input', lvr);
       var fsel = function (opts, v) { var se = h('<select class="pm-in"></select>'); opts.forEach(function (z) { var o = h('<option></option>'); o.value = z[0]; o.textContent = z[2] ? z[1] : T(z[1]); se.appendChild(o); }); se.value = v; return se; };
       fbo.lm = fsel([['v', 'lmV'], ['p', 'lmP']], s.lm === 'p' ? 'p' : 'v'); lvr.appendChild(fbo.lm);
-      fbo.lh = fsel([['l', 'posL'], ['c', 'posC'], ['r', 'posR']], s.lh || 'l'); fbo.lv2 = fsel([['t', 'posT'], ['m', 'posM'], ['b', 'posB']], s.lvv || 'm');
+      var tzK = k === 'fibtz' || k === 'fibtime'; fbo.lh = fsel([['l', 'posL'], ['c', 'posC'], ['r', 'posR']], s.lh || (tzK ? 'r' : 'l')); fbo.lv2 = fsel([['t', 'posT'], ['m', 'posM'], ['b', 'posB']], s.lvv || (tzK ? 'b' : 'm'));
       var lbr = row('stLabels', fbo.lh); lbr.appendChild(fbo.lv2); P1.appendChild(lbr);
       fbo.fs = fsel([10, 11, 12, 14, 16, 20, 24, 28, 32, 40].map(function (n) { return [n, n, 1]; }), s.fs || 12); P1.appendChild(row('stSize', fbo.fs));
       var lgr = fck('stLogFib', false); $('input', lgr).disabled = true; lgr.classList.add('off');
+      /* TradingView's Fib channel has no Trend line, Reverse or Log scale rows */
+      if (k === 'fibch') { lr.style.display = 'none'; fbo.rv.closest('.pm-drow').style.display = 'none'; lgr.style.display = 'none'; }
+      /* TradingView's Fib time zone / Trend-based Fib time: Trend line, Levels line, the levels, Use one color, Background
+         (off at first), Labels; no Extend, Reverse, Prices or Log scale */
+      /* TradingView's Fib circles / arcs: Trend line, Levels line, the levels, Use one color, Background, Levels */
+      /* TradingView's Fib wedge: Trend line, Levels line, the levels, Use one color, Background, Levels; its Pitchfan:
+         Median, Levels line, the levels, Use one color, Background */
+      if (k === 'fibwedge') { [exS, fbo.rv, fbo.pr, fbo.lh].forEach(function (el) { var r0 = el.closest('.pm-drow'); if (r0) r0.style.display = 'none'; }); lgr.style.display = 'none'; }
+      if (k === 'pitchfan') { tlC.style.display = 'none'; $('span', lr).textContent = T('stMedian'); [exS, fbo.rv, fbo.pr, fbo.lh, fbo.fs].forEach(function (el) { var r0 = el.closest('.pm-drow'); if (r0) r0.style.display = 'none'; }); lvr.style.display = 'none'; lgr.style.display = 'none'; }
+      if (k === 'fibcirc' || k === 'fibarc') { [exS, fbo.rv, fbo.pr, fbo.lh].forEach(function (el) { var r0 = el.closest('.pm-drow'); if (r0) r0.style.display = 'none'; }); lgr.style.display = 'none'; }
+      if (tzK) { [exS, fbo.rv, fbo.pr].forEach(function (el) { var r0 = el.closest('.pm-drow'); if (r0) r0.style.display = 'none'; }); lgr.style.display = 'none'; fbo.lm.style.display = 'none'; $('span', lvr).textContent = T('stLabels'); lvr.appendChild(fbo.lh); lvr.appendChild(fbo.lv2); lbr.style.display = 'none'; if (k === 'fibtz' && s.f !== true) { fl.checked = false; fo.disabled = true; } }
       fbo.set = function (o) {
         if (Array.isArray(o.fl)) o.fl.forEach(function (L, i) { var R = fbo.rows[i]; if (!R || !L) return; R.on.checked = !!L.on; R.v.value = String(L.v); if (L.c) R.c = L.c; R.paint(); });
         if (o.tl !== undefined) tlC.checked = o.tl !== false; if (o.lw) fbo.lw = o.lw; if (o.ld != null) fbo.ld = o.ld; paintLL();
@@ -4946,7 +4959,7 @@
       P1.appendChild(row('stStatsPos', spS));
       saC = ckRow('stAlways', s.sa != null ? s.sa : k === 'info');
     }
-    if (LVKIND[k] && !FIBK[k] && k !== 'gannbox' && k !== 'gannsqf') { var def = LVKIND[k] === 'FIB' ? P.FIB : LVKIND[k] === 'FIBX' ? P.FIBX : P.LV[k]; lvIn = h('<input class="pm-in" dir="ltr" maxlength="200">'); lvIn.value = (s.lv && s.lv.length ? s.lv : def).join(', '); P1.appendChild(row('stLevels', lvIn)); var rs = h('<button type="button" class="pm-btn sm"></button>'); rs.textContent = T('stReset'); rs.onclick = function () { lvIn.value = def.join(', '); }; P1.appendChild(rs); }
+    if (LVKIND[k] && !FIBK[k] && k !== 'gannbox' && k !== 'gannsqf' && k !== 'fibfan') { var def = LVKIND[k] === 'FIB' ? P.FIB : LVKIND[k] === 'FIBX' ? P.FIBX : P.LV[k]; lvIn = h('<input class="pm-in" dir="ltr" maxlength="200">'); lvIn.value = (s.lv && s.lv.length ? s.lv : def).join(', '); P1.appendChild(row('stLevels', lvIn)); var rs = h('<button type="button" class="pm-btn sm"></button>'); rs.textContent = T('stReset'); rs.onclick = function () { lvIn.value = def.join(', '); }; P1.appendChild(rs); }
     if (k === 'regress') { dv = h('<input type="number" class="pm-in" min="0.5" max="5" step="0.1" dir="ltr">'); dv.value = s.dv || 2; P1.appendChild(row('stDev', dv)); }
     var bmS = null, mirC = null, flipC = null;
     var gfo = null;
