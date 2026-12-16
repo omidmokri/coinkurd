@@ -149,7 +149,11 @@ html.tv-stream,html.tv-stream body{cursor:none}
 .tv-px-in span em{font-style:normal;color:var(--mute);font-size:13px}
 .tv-px-in span i{font-style:normal;font-size:13px;font-weight:700}
 .tv-crawl{height:50px;display:flex;align-items:stretch}
-.tv-cal{display:flex;align-items:center;padding:0 14px;direction:rtl;unicode-bidi:isolate;background:linear-gradient(135deg,#f472b6,#8b5cf6);color:#fff;font-weight:900;font-size:14px;white-space:nowrap;max-width:440px;overflow:hidden}
+.tv-cal{display:flex;align-items:center;gap:7px;padding:0 12px;direction:rtl;unicode-bidi:isolate;background:linear-gradient(135deg,#f472b6,#8b5cf6);color:#fff;font-weight:800;font-size:12.5px;white-space:nowrap;max-width:330px;overflow:hidden}
+.tv-cal-f{width:20px;height:14px;border-radius:3px;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.tv-cal-c{font-style:normal;font-size:10px;opacity:.85;flex:none}
+.tv-cal-n{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tv-cal-t{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-weight:900;font-size:13.5px;flex:none;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.22)}
 .tv-cal:empty{display:none}
 .tv-tick{flex:1;overflow:hidden;position:relative}
 .tv-tick-in{position:absolute;top:0;height:100%;display:flex;align-items:center;white-space:nowrap;will-change:transform}

@@ -223,11 +223,26 @@
   function calChip() {
     var now = Date.now() / 1000, n = events().filter(function (e) { return e.i === 'H' && e.t > now - 60; }).sort(function (a, b) { return a.t - b.t; })[0];
     calNext = n || null; var el = $('tvCal');
-    if (!n || n.t - now > 6 * 3600) { el.textContent = ''; return; }
-    var m = Math.round((n.t - now) / 60);
-    el.textContent = '⏱ ' + evName(n) + ' • ' + (m <= 0 ? 'همین الان' : m < 90 ? fn(m, 0) + ' دقیقهٔ دیگر' : fn(Math.round(m / 60), 0) + ' ساعت دیگر');
+    if (!n || n.t - now > 6 * 3600) { el.textContent = ''; el.dataset.k = ''; return; }
+    /* short (Omid, Dec 16): the country's flag, the release's name and a live countdown */
+    var key = n.t + '|' + n.c + '|' + n.n;
+    if (el.dataset.k !== key) {
+      el.dataset.k = key;
+      var fl = EVF[n.c] ? '<img class="tv-cal-f" src="/assets/pro/flags/' + EVF[n.c] + '.svg" alt="' + esc(EVC[n.c] || n.c) + '">' : '<em class="tv-cal-c">' + esc(n.c) + '</em>';
+      el.innerHTML = fl + '<span class="tv-cal-n">' + esc((n.tr && n.tr.fa) || n.n) + '</span><b class="tv-cal-t" id="tvCalT"></b>';
+    }
+    calTick();
   }
-  setInterval(calChip, 30000);
+  var EVF = { USD: 'us', EUR: 'eu', GBP: 'gb', JPY: 'jp', CAD: 'ca', AUD: 'au', NZD: 'nz', CHF: 'ch', CNY: 'cn' };
+  function calTick() {
+    var t = $('tvCalT'); if (!t || !calNext) return;
+    var s = Math.round(calNext.t - Date.now() / 1000);
+    if (s <= 0) { t.textContent = 'همین الان'; return; }
+    var h = Math.floor(s / 3600), mi = Math.floor(s % 3600 / 60), se = s % 60;
+    var v = (h ? h + ':' : '') + (h && mi < 10 ? '0' : '') + mi + ':' + (se < 10 ? '0' : '') + se;
+    t.textContent = v.replace(/\d/g, function (c) { return '۰۱۲۳۴۵۶۷۸۹'[c]; });
+  }
+  setInterval(calChip, 30000); setInterval(calTick, 1000);
 
   /* ---------- small live dashboard tiles ---------- */
   var REG = { bull: 'صعودی', bear: 'نزولی', sideways: 'خنثی', high_vol: 'پرنوسان' };
