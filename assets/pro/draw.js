@@ -917,6 +917,8 @@
       g.nopx = { 2: 1 }; g.nofillhit = 1;   /* TradingView: a click inside the channel's background does not take it */
     }
     else if (k === 'rect' || k === 'measure' || k === 'circle') { g.box = [Math.min(a.x, b.x), Math.min(a.y, b.y), Math.abs(b.x - a.x), Math.abs(b.y - a.y)]; }
+    /* TradingView's rectangle has eight handles: the two other corners and the middle of each side move only that edge */
+    if (k === 'rect' && a && b && a.y != null && b.y != null) { var rmx = (a.x + b.x) / 2, rmy = (a.y + b.y) / 2; g.hx = [{ x: b.x, y: a.y, part: 'xa' }, { x: a.x, y: b.y, part: 'xb' }, { x: a.x, y: rmy, part: 'e0' }, { x: b.x, y: rmy, part: 'e1' }, { x: rmx, y: a.y, part: 'f0' }, { x: rmx, y: b.y, part: 'f1' }]; }
     else if (k === 'fib' || k === 'fibext') {
       var p0 = d.pts[0].p, p1 = d.pts[1].p, base = k === 'fib' || !d.pts[2] ? p1 : d.pts[2].p, rng = p1 - p0, lv = (s.lv && s.lv.length ? s.lv : (k === 'fib' ? FIB : FIBX));
       var x0 = k === 'fib' ? Math.min(a.x, b.x) : (c ? c.x : b.x), x1 = s.r ? W : (k === 'fib' ? Math.max(a.x, b.x) : (c ? c.x + Math.abs(b.x - a.x) : b.x));
@@ -999,9 +1001,28 @@
         ctx.beginPath(); ctx.ellipse(bx[0] + bx[2] / 2, bx[1] + bx[3] / 2, bx[2] / 2, bx[3] / 2, 0, 0, Math.PI * 2);
         if (s.f !== false) { ctx.fillStyle = rgba(col, 0.1); ctx.fill(); } ctx.stroke();
       } else if (k === 'rect') {
-        if (s.f !== false) { ctx.fillStyle = rgba(col, 0.12); ctx.fillRect(bx[0], bx[1], bx[2], bx[3]); }
-        ctx.strokeRect(bx[0], bx[1], bx[2], bx[3]);
-        if (s.x) { ctx.setLineDash([]); ctx.fillStyle = col; ctx.font = '600 12px Vazirmatn, Tahoma, sans-serif'; ctx.textBaseline = 'top'; ctx.textAlign = 'left'; ctx.fillText(s.x, bx[0] + 5, bx[1] + 4); }
+        /* TradingView's rectangle: Extend left/right to the pane's edge, Border, Middle line, Background,
+           and its text Top / Inside / Bottom with Left / Center / Right */
+        var rx0 = s.l ? 0 : bx[0], rx1 = s.r ? W : bx[0] + bx[2], ry0 = bx[1], ry1 = bx[1] + bx[3], rym = (ry0 + ry1) / 2;
+        if (s.f !== false) { ctx.fillStyle = rgba(fcol, fa); ctx.fillRect(rx0, ry0, rx1 - rx0, ry1 - ry0); }
+        ctx.beginPath(); ctx.moveTo(rx0, ry0); ctx.lineTo(rx1, ry0); ctx.moveTo(rx0, ry1); ctx.lineTo(rx1, ry1);
+        if (!s.l) { ctx.moveTo(rx0, ry0); ctx.lineTo(rx0, ry1); } if (!s.r) { ctx.moveTo(rx1, ry0); ctx.lineTo(rx1, ry1); } ctx.stroke();
+        var rtv = s.tv || 'm', rth = s.th || 'c', rfs = s.fs || 14, rtw = 0, rtx = 0;
+        if (s.x) {
+          ctx.font = (s.ti ? 'italic ' : '') + (s.bo ? '700 ' : '400 ') + rfs + 'px -apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, Ubuntu, Vazirmatn, sans-serif';
+          rtw = ctx.measureText(s.x).width; rtx = rth === 'l' ? rx0 + 6 : rth === 'r' ? rx1 - 6 - rtw : (rx0 + rx1 - rtw) / 2;
+        }
+        if (s.ml) {
+          ctx.save(); ctx.strokeStyle = s.mc || col; ctx.lineWidth = s.mw || 1; dash(ctx, s.md != null ? s.md : 1); ctx.beginPath();
+          if (s.x && rtv === 'm') { ctx.moveTo(rx0, rym); ctx.lineTo(Math.max(rx0, rtx - 6), rym); ctx.moveTo(Math.min(rx1, rtx + rtw + 6), rym); ctx.lineTo(rx1, rym); }
+          else { ctx.moveTo(rx0, rym); ctx.lineTo(rx1, rym); }
+          ctx.stroke(); ctx.restore();
+        }
+        if (s.x) {
+          ctx.save(); ctx.setLineDash([]); ctx.fillStyle = s.tc || col; ctx.textAlign = 'left';
+          ctx.textBaseline = rtv === 't' ? 'bottom' : rtv === 'b' ? 'top' : 'middle';
+          ctx.fillText(s.x, rtx, rtv === 't' ? ry0 - 4 : rtv === 'b' ? ry1 + 4 : rym); ctx.restore();
+        }
       } else {                                         /* measure: TradingView's «Date and price range» look (owner 2026-12-13) */
         var p0 = d.pts[0], p1 = d.pts[1], up = p1.p >= p0.p, mc = '#2962ff', bars = this.o.bars(), sec = this.o.sec();
         var nb = Math.round(t2l(bars, p1.t, sec) - t2l(bars, p0.t, sec)), dur = Math.abs(p1.t - p0.t), t0 = Math.min(p0.t, p1.t), t1 = Math.max(p0.t, p1.t), vol = 0;
@@ -1296,6 +1317,11 @@
         var dl = Math.round(t2l(bars, now.t, sec) - t2l(bars, D.from.t, sec)), dp = now.p - D.from.p;
         d.pts = D.orig.map(function (p) { return { t: Math.round(l2t(bars, t2l(bars, p.t, sec) + dl, sec)), p: p.p == null ? null : p.p + dp }; });
       } else if (d.k === 'channel' && d.pts.length === 3) { chanDrag(this, D, d, e, q, now); }
+      else if (d.k === 'rect' && /^(xa|xb|e0|e1|f0|f1)$/.test(D.part)) {
+        var rp = this.toData(q.x, q.y); if (!rp) return; var R0 = { t: D.orig[0].t, p: D.orig[0].p }, R1 = { t: D.orig[1].t, p: D.orig[1].p }, rq = D.part;
+        if (rq === 'xa') { R1.t = rp.t; R0.p = rp.p; } else if (rq === 'xb') { R0.t = rp.t; R1.p = rp.p; } else if (rq === 'e0') R0.t = rp.t; else if (rq === 'e1') R1.t = rp.t; else if (rq === 'f0') R0.p = rp.p; else R1.p = rp.p;
+        d.pts = [R0, R1];
+      }
       else if (D.part === 'tg') { d.pts[1].p = now.p; }
       else if (D.part === 'sl') { d.pts[2].p = now.p; }
       else if (D.part === 'end') { var te = this.toData(q.x, q.y); if (te && te.t > d.pts[0].t) { d.pts[1].t = te.t; d.pts[2].t = te.t; } }
