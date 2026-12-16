@@ -1,0 +1,802 @@
+{
+ "slug": "2026-12-16-decomposing-treasury-yields-term-premium-and-policy-expectations",
+ "date": "2026-12-16",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-16T08:34:56+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "SPX",
+  "VIX",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 6984.58,
+   "chg_1d": -1.15,
+   "chg_1w": -3.29,
+   "chg_1m": -8.01,
+   "chg_1y": 1.21,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 105.92,
+   "chg_1d": 0.39,
+   "chg_1w": 1.22,
+   "chg_1m": 2.67,
+   "chg_1y": 7.7,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 24.61,
+   "chg_1d": 5.85,
+   "chg_1w": 5.8,
+   "chg_1m": 27.51,
+   "chg_1y": 49.33,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-14",
+   "close": 4.859,
+   "chg_1d": -0.49,
+   "chg_1w": -2.9,
+   "chg_1m": -4.78,
+   "chg_1y": 17.34,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-14",
+   "close": 4.86,
+   "chg_1m": -0.24,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7,
+     8,
+     9
+    ]
+   ],
+   [
+    [],
+    [
+     10
+    ],
+    [
+     10,
+     11
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [
+     15,
+     16
+    ]
+   ],
+   [
+    [],
+    [
+     5
+    ],
+    [
+     17,
+     6
+    ]
+   ],
+   [
+    [
+     1
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    []
+   ],
+   [
+    [
+     8,
+     14
+    ],
+    [
+     14
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    5
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    6
+   ],
+   [
+    14
+   ]
+  ],
+  "mistakes": [
+   [
+    8,
+    14
+   ],
+   [
+    14
+   ],
+   [
+    15,
+    16
+   ]
+  ],
+  "terms": [
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "6984.58 ÷ (1 - 8.01 ÷ 100)",
+      "result": "7592.76",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.859 - 4.6894",
+      "result": "0.1696",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "5.2405 - 4.6894",
+      "result": "0.5511",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "78.1 - 19.4",
+      "result": "58.7",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1.5 ÷ 100",
+      "result": "1500",
+      "given": {
+       "hypothetical equity portfolio value (USD)": 100000.0,
+       "risk limit allocation (%)": 1.5
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Decomposing Treasury Yields: Term Premium and Policy Expectations in Market Corrections",
+   "dek": "A theoretical and practical guide for multi-asset traders to isolate interest rate expectations from term premia during stock market downturns.",
+   "sections": [
+    {
+     "h": "Macro Regime: Why the Standard Equity Sell-Off Safe-Haven Bid Failed",
+     "t": [
+      "Equity market downturns traditionally trigger flight-to-safety flows into sovereign Treasury securities, pushing yields lower and cushioning portfolio losses. On 2026-12-14, the S&P 500 closed at 6984.58 following an 8.01% decline over one month, while the Volatility Index rose to 24.61. Major financial publications noted that stocks entered a correction phase.",
+      "However, benchmark sovereign yields remained flat rather than falling. The 10-year Treasury yield closed at 4.859% on 2026-12-14 and remained virtually flat at 4.8432% on 2026-12-16.",
+      "The Bureau of Labor Statistics reported that November core producer prices, excluding food and energy, rose 0.4%, exceeding the 0.2% forecast, even as headline producer prices declined 0.1%. New York Federal Reserve President John Williams stated that further policy tightening will likely be appropriate to guide inflation back to 2%. Market-implied odds on Kalshi assigned a 78.1% probability to a 25 basis point rate hike on 2027-01-27, while analysts at JPMorgan and Jefferies reduced 2027 S&P 500 price targets."
+     ]
+    },
+    {
+     "h": "The Theoretical Framework: Expectations Hypothesis vs. The Term Premium",
+     "t": [
+      "To diagnose why bond prices fail to rise during an equity correction, traders must decompose long-term nominal yields into two distinct economic vectors: monetary policy expectations and the term premium.",
+      "Under the pure expectations hypothesis, long-term interest rates equal the average of expected future short-term policy rates over the life of the instrument. Under this assumption, a ten-year yield represents purely the expected path of central bank interest rate decisions over a decade.",
+      "In real-world bond markets, observed yields systematically deviate from expected policy paths due to the term premium. The term premium represents the extra compensation required by investors for holding long-duration nominal debt rather than continually rolling over short-dated instruments. Academic research by Cochrane and Piazzesi (2005) demonstrated that a single linear combination of forward rates predicts excess returns on bonds with an R-squared of up to 0.44, proving that risk premia fluctuate over time driven largely by inflation uncertainty."
+     ]
+    },
+    {
+     "h": "What the Research Says: Affine Term Structure Models and Regime-Dependent Betas",
+     "t": [
+      "Cross-asset relationships between equity returns and bond yields are non-stationary and depend on market volatility. Connolly, Stivers, and Sun (2005) documented that the correlation between stock and bond returns turns strongly negative during periods of high equity uncertainty, generating a standard safe-haven diversification effect.",
+      "However, macroeconomic fundamentals alone account for very little of the daily comovement between stocks and bonds. Baele et al. (2010) established that liquidity proxies play a primary role in stock-bond comovements, whereas macroeconomic factors primarily influence bond volatility.",
+      "Specific volatility shocks impact the yield curve in opposite directions. Research examining time-varying vector autoregressions reveals that a positive shock to equity volatility, measured by the VIX, depresses the term premium as investors reallocate capital into safe assets. Conversely, a positive shock to interest rate volatility, measured by the MOVE index, raises the term premium due to monetary policy uncertainty.",
+      "In macro factor research, Ludvigson and Ng (2009) proved that macroeconomic factors introduce strong countercyclical variations into bond risk premia. Furthermore, empirical tests reject unspanned macro restrictions, confirming that standard macro-finance term structure models retain strong statistical validity."
+     ]
+    },
+    {
+     "h": "A Trader's Cross-Asset Blueprint: Distinguishing Policy Shifts from Liquidity Shocks",
+     "t": [
+      "To determine whether bond yield movements reflect central bank policy repricing or liquidity stress, traders must inspect yield curve segments alongside foreign exchange performance.",
+      "The 2-year Treasury yield, which held firm at 4.6894%, typically moves in line with short-term Federal Reserve interest rate decisions. In contrast, the 30-year Treasury yield, which was steady at 5.2405%, tends to track geopolitical events.",
+      "The US Dollar Index reached 105.92 on 2026-12-14. Market-implied probabilities assign a 78.1% likelihood to a 25 basis point rate hike versus a 19.4% likelihood of a hold on 2027-01-27."
+     ]
+    },
+    {
+     "h": "Worked Example: Decomposing Yield Spreads and Equity Risk Metrics",
+     "t": [
+      "To calculate duration and curve metrics for risk management, a trader first establishes baseline index drawdowns. On 2026-12-14, the S&P 500 closed at 6984.58 after an 8.01% monthly decline. Reconstructing the index level before the decline involves dividing the current price by one minus the percentage drop.",
+      "Next, the trader isolates the intermediate slope of the yield curve. Taking the difference between the 10-year Treasury yield of 4.859% on 2026-12-14 and the 2-year Treasury yield of 4.6894% on 2026-12-16 gives the intermediate slope.",
+      "Similarly, subtracting the 2-year yield of 4.6894% from the 30-year yield of 5.2405% establishes the total term structure spread across long-dated debt.",
+      "In prediction markets, the trader computes the hawkish bias spread by subtracting the hold probability of 19.4% from the 25 basis point hike probability of 78.1% for the 2027-01-27 meeting.",
+      "Finally, assuming a hypothetical equity portfolio value of 100000 USD, allocating a 1.5% risk limit to downside option hedges yields the specific capital budget allocated to risk mitigation."
+     ]
+    },
+    {
+     "h": "Implementation Checklist and Costly Misconceptions in Multi-Asset Duration Hedges",
+     "t": [
+      "A common mistake among multi-asset traders is assuming that long-term Treasury bonds automatically function as a negative-correlation hedge during equity pullbacks. When equity declines are driven by elevated core inflation—such as core PPI rising 0.4%—increased rate hike expectations elevate policy rate targets, preventing bond prices from rising.",
+      "Another error is confusing interest rate uncertainty with general equity volatility. While elevated equity volatility (VIX) reduces term premia through safe-haven demand, high interest rate volatility expands term premia, causing stock and bond prices to decline simultaneously."
+     ]
+    }
+   ],
+   "checklist": [
+    "Decompose nominal yields into 2-year policy rate expectations and long-end term premium spreads.",
+    "Monitor core PPI and inflation metrics to detect central bank rate hike risks during equity corrections.",
+    "Check prediction market probability spreads between rate hikes and holds prior to setting duration hedges.",
+    "Separate equity market volatility indicators (VIX) from rate volatility factors to assess term premium shifts."
+   ],
+   "mistakes": [
+    "Assuming Treasury bonds always provide downside equity hedging without verifying whether inflation drives the sell-off.",
+    "Ignoring interest rate volatility, which can expand term premia.",
+    "Relying purely on yield curve cross-sections while ignoring unspanned macroeconomic factors in return forecasts."
+   ],
+   "terms": [
+    [
+     "Expectations Hypothesis",
+     "The economic theory stating that long-term interest rates are expectations of future average short-term rates."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "تجزیه بازده اوراق قرضه خزانه: صرف ریسک سررسید و انتظارات سیاستی در اصلاح‌های بازار",
+   "dek": "یک راهنمای نظری و عملی برای معامله‌گران چنددارایی جهت تفکیک انتظارات نرخ بهره از صرف ریسک سررسید (Term Premium) در جریان افت‌های بازار سهام.",
+   "sections": [
+    {
+     "h": "رژیم کلان: چرا تقاضای سنتی پناهگاه امن در ریزش بازار سهام عمل نکرد",
+     "t": [
+      "افت در بازارهای سهام به‌طور سنتی باعث جریان سرمایه‌ها به سمت اوراق بهادار خزانه به‌عنوان پناهگاه امن می‌شود، موضوعی که بازدهی را پایین کشیده و زیان‌های سبد دارایی را جبران می‌کند. در تاریخ 2026-12-14، شاخص S&P 500 پس از 8.01% کاهش طی یک ماه، در 6984.58 بسته شد، در حالی که شاخص نوسان (Volatility Index) به 24.61 افزایش یافت. نشریات اصلی مالی خاطرنشان کردند که سهام وارد فاز اصلاح شده است.",
+      "با این حال، بازده اوراق قرضه شاخص به جای کاهش، ثابت ماند. بازده اوراق 10 ساله خزانه در تاریخ 2026-12-14 در 4.859% بسته شد و در تاریخ 2026-12-16 عملاً بدون تغییر در 4.8432% باقی ماند.",
+      "اداره آمار نیروی کار گزارش داد که قیمت‌های تولیدکننده پایه (Core PPI) در ماه نوامبر، بدون احتساب مواد غذایی و انرژی، 0.4% افزایش یافته و از پیش‌بینی 0.2% فراتر رفته است، حتی با وجود اینکه قیمت‌های تولیدکننده اصلی 0.1% کاهش یافت. John Williams، رئیس فدرال رزرو نیویورک، اظهار داشت که سخت‌تر کردن بیشتر سیاست‌های پولی احتمالاً برای هدایت تورم به سمت 2% مناسب خواهد بود. احتمالات ضمنی بازار در Kalshi شانس 78.1% را برای افزایش 25 نقطه پایه‌ای نرخ بهره در تاریخ 2027-01-27 اختصاص دادند، در حالی که تحلیلگران در JPMorgan و Jefferies اهداف قیمتی S&P 500 را برای سال 2027 کاهش دادند."
+     ]
+    },
+    {
+     "h": "چارچوب نظری: فرضیه انتظارات در برابر صرف ریسک سررسید",
+     "t": [
+      "برای تشخيص اینکه چرا قیمت اوراق قرضه در طول اصلاح سهام افزایش نمی‌یابد، معامله‌گران باید بازده اسمی بلندمدت را به دو بردار اقتصادی مجزا تجزیه کنند: انتظارات سیاست پولی و صرف ریسک سررسید (Term Premium).",
+      "طبق فرضیه انتظارات محض، نرخ‌های بهره بلندمدت برابر است با میانگین نرخ‌های سیاستی کوتاه‌مدت مورد انتظار در طول عمر ابزار مالی. تحت این فرض، بازده ده ساله کاملاً نشان‌دهنده مسیر مورد انتظار تصمیمات نرخ بهره بانک مرکزی طی یک دهه است.",
+      "در بازارهای واقعی اوراق قرضه، بازده‌های مشاهده‌شده به‌طور سیستماتیک به دلیل صرف ریسک سررسید از مسیرهای سیاستی مورد انتظار منحرف می‌شوند. صرف ریسک سررسید نشان‌دهنده پاداش اضافی مورد نیاز سرمایه‌گذاران برای نگهداری بدهی‌های اسمی بلندمدت به جای تمدید مداوم ابزارهای کوتاه‌مدت است. تحقیقات آکادمیک توسط Cochrane و Piazzesi (2005) نشان داد که یک ترکیب خطی واحد از نرخ‌های آتی، بازده اضافی اوراق قرضه را با ضریب تعیین (R-squared) تا 0.44 پیش‌بینی می‌کند و اثبات می‌کند که صرف ریسک در طول زمان عمدتاً تحت تأثیر عدم قطعیت تورم نوسان می‌کند."
+     ]
+    },
+    {
+     "h": "نتایج تحقیقات: مدل‌های ساختار سررسید آفین و بتای وابسته به رژیم",
+     "t": [
+      "روابط بین‌دارایی میان بازده سهام و بازده اوراق قرضه غیرایستا هستند و به نوسانات بازار بستگی دارند. Connolly، Stivers و Sun (2005) مستند کردند که همبستگی بین بازده سهام و اوراق قرضه در دوره‌های عدم قطعیت بالای سهام به‌شدت منفی می‌شود و اثر تنوع‌بخشی پناهگاه امن استاندارد را ایجاد می‌کند.",
+      "با این حال، متغیرهای بنیادی اقتصادی-کلان به تنهایی بخش بسیار کمی از حرکت همزمان روزانه بین سهام و اوراق قرضه را توضیح می‌دهند. Baele و همکاران (2010) اثبات کردند که شاخص‌های نقدشوندگی نقش اصلی را در حرکات همزمان سهام و اوراق قرضه ایفا می‌کنند، در حالی که عوامل اقتصادی-کلان عمدتاً بر نوسانات اوراق قرضه تأثیر می‌گذارند.",
+      "شوک‌های نوسان خاص، منحنی بازده را در جهت‌های متضاد تحت تأثیر قرار می‌دهند. تحقیقاتی که خودرگرسیون‌های برداری متغیر با زمان را بررسی می‌کنند نشان می‌دهد که یک شوک مثبت به نوسانات سهام، که توسط VIX اندازه‌گیری می‌شود، صرف ریسک سررسید را کاهش می‌دهد زیرا سرمایه‌گذاران سرمایه خود را به دارایی‌های امن تغییر تخصیص می‌دهند. برعکس، یک شوک مثبت به نوسانات نرخ بهره، که توسط شاخص MOVE اندازه‌گیری می‌شود، صرف ریسک سررسید را به دلیل عدم قطعیت سیاست پولی افزایش می‌دهد.",
+      "در تحقیقات عوامل کلان، Ludvigson و Ng (2009) ثابت کردند که عوامل اقتصادی-کلان نوسانات پادچرخه‌ای قوی در صرف ریسک اوراق قرضه ایجاد می‌کنند. علاوه بر این، آزمون‌های تجربی محدودیت‌های کلان نپوشانده (unspanned macro) را رد می‌کنند و تأیید می‌کنند که مدل‌های استاندارد ساختار سررسید کلان-مالی اعتبار آماری قوی خود را حفظ می‌کنند."
+     ]
+    },
+    {
+     "h": "طرح جامع چنددارایی معامله‌گر: تفکیک تغییرات سیاستی از شوک‌های نقدشوندگی",
+     "t": [
+      "برای تعیین اینکه آیا حرکات بازده اوراق قرضه بازتابی از بازقیمت‌گذاری سیاست‌های بانک مرکزی است یا فشار نقدشوندگی، معامله‌گران باید بخش‌های منحنی بازده را در کنار عملکرد ارزهای خارجی بررسی کنند.",
+      "بازده اوراق 2 ساله خزانه که در 4.6894% ثابت ماند، معمولاً همسو با تصمیمات نرخ بهره کوتاه‌مدت فدرال رزرو حرکت می‌کند. در مقابل، بازده اوراق 30 ساله خزانه که در 5.2405% باثبات بود، رویدادهای ژئوپلیتیک را دنبال می‌کند.",
+      "شاخص دلار آمریکا در تاریخ 2026-12-14 به 105.92 رسید. احتمالات ضمنی بازار 78.1% احتمال برای افزایش 25 نقطه پایه‌ای نرخ بهره در برابر 19.4% احتمال عدم تغییر نرخ در تاریخ 2027-01-27 قائل هستند."
+     ]
+    },
+    {
+     "h": "نمونه عملی: تجزیه اسپرد بازده و معیارهای ریسک سهام",
+     "t": [
+      "برای محاسبه دوام (Duration) و معیارهای منحنی جهت مدیریت ریسک، معامله‌گر ابتدا افت‌های شاخص پایه را تعیین می‌کند. در تاریخ 2026-12-14، شاخص S&P 500 پس از 8.01% کاهش ماهانه، در 6984.58 بسته شد. بازسازی سطح شاخص قبل از کاهش شامل تقسیم قیمت فعلی بر عددِ یک منهای درصد افت است.",
+      "سپس، معامله‌گر شیب میان‌مدت منحنی بازده را تفکیک می‌کند. گرفتن تفاوت بین بازده 4.859% اوراق 10 ساله خزانه در تاریخ 2026-12-14 و بازده 4.6894% اوراق 2 ساله خزانه در تاریخ 2026-12-16، شیب میان‌مدت را به دست می‌دهد.",
+      "به همین ترتیب، کسر کردن بازده 2 ساله 4.6894% از بازده 30 ساله 5.2405%، اسپرد کل ساختار سررسید را در طول اوراق بدهی بلندمدت مشخص می‌کند.",
+      "در بازارهای پیش‌بینی، معامله‌گر اسپرد تمایل انقباضی (Hawkish Bias Spread) را با کسر کردن احتمال عدم تغییر 19.4% از احتمال افزایش 25 نقطه پایه‌ای نرخ بهره یعنی 78.1% برای نشست 2027-01-27 محاسبه می‌کند.",
+      "در نهایت، با فرض یک سبد سهام فرضی به ارزش 100000 USD، تخصیص حد ریسک 1.5% برای پوشش ریسک با اختیار معامله‌های نزولی، بودجه سرمایه خاص تخصیص‌یافته برای کاهش ریسک را به دست می‌دهد."
+     ]
+    },
+    {
+     "h": "چک‌لیست اجرا و تصورات غلط پرهزینه در پوشش‌های دوام چنددارایی",
+     "t": [
+      "یک اشتباه رایج در میان معامله‌گران چنددارایی این است که فرض می‌کنند اوراق قرضه بلندمدت خزانه به‌طور خودکار در طول عقب‌نشینی‌های سهام به‌عنوان یک پوشش ریسک با همبستگی منفی عمل می‌کنند. زمانی که افت سهام ناشی از تورم پایه بالا باشد—مانند افزایش 0.4% شاخص core PPI—افزایش انتظارات برای افزایش نرخ بهره، اهداف نرخ سیاستی را بالا می‌برد و مانع از افزایش قیمت اوراق قرضه می‌شود.",
+      "اشتباه دیگر، خلط عدم قطعیت نرخ بهره با نوسانات عمومی سهام است. در حالی که نوسانات بالای سهام (VIX) صرف ریسک سررسید را از طریق تقاضا برای دارایی‌های امن کاهش می‌دهد، نوسانات بالای نرخ بهره صرف ریسک سررسید را گسترش داده و باعث می‌شود قیمت سهام و اوراق قرضه به‌طور همزمان کاهش یابد."
+     ]
+    }
+   ],
+   "checklist": [
+    "تفکیک بازده اسمی به انتظارات نرخ سیاستی 2 ساله و اسپردهای صرف ریسک سررسید بخش بلندمدت منحنی.",
+    "پایش شاخص core PPI و معیارهای تورم برای شناسایی ریسک‌های افزایش نرخ بهره بانک مرکزی در جریان اصلاح‌های سهام.",
+    "بررسی اسپردهای احتمال بازار پیش‌بینی بین افزایش نرخ بهره و عدم تغییر آن قبل از تعیین پوشش‌های دوام (Duration).",
+    "تفکیک شاخص‌های نوسان بازار سهام (VIX) از عوامل نوسان نرخ بهره برای ارزیابی تغییرات صرف ریسک سررسید."
+   ],
+   "mistakes": [
+    "فرض اینکه اوراق قرضه خزانه همیشه پوشش ریسک نزولی برای سهام ایجاد می‌کنند، بدون تأیید اینکه آیا تورم عامل ریزش است یا خیر.",
+    "نادیده گرفتن نوسانات نرخ بهره که می‌تواند صرف ریسک سررسید را گسترش دهد.",
+    "اتکای محض به مقاطع عرضی منحنی بازده در حالی که عوامل اقتصادی-کلان نپوشانده (unspanned) در پیش‌بینی بازده نادیده گرفته می‌شوند."
+   ],
+   "terms": [
+    [
+     "Expectations Hypothesis",
+     "نظریه اقتصادی که بیان می‌کند نرخ‌های بهره بلندمدت، انتظارات از میانگین نرخ‌های کوتاه‌مدت آینده هستند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیكردنەوەی دەستكەوتی سنداتەكانی گەنجینە: پڕیمیۆمی ماوە و چاوەڕوانییەکانی سیاسەت لە ڕاستکردنەوەکانی بازاڕدا",
+   "dek": "ڕێنماییەکی تیۆری و کرداری بۆ بازرگانانی فرە-دارایی بۆ جیاکردنەوەی چاوەڕوانییەکانی ڕێژەی سوود لە پڕیمیۆمی ماوە لە کاتی دابەزینی بازاڕی پشکەکاندا.",
+   "sections": [
+    {
+     "h": "ڕژێمی ماکرۆ: بۆچی پێشنیاری پەناگەی ئارامیی دابەزینی ستاندارد لە پشکەکاندا شکستی هێنا",
+     "t": [
+      "دابەزینەکانی بازاڕی پشکەکان بە شێوەیەکی نەریتی دەبنە هۆی ڕاکردن بەرەو سەلامەتی بەرەو پەڕاوەکانی گەنجینەی سەروەری، ئەمەش دەستکەوتەکان کەم دەکاتەوە و زیانەکانی پۆرتفۆلیۆ کەم دەکاتەوە. لە 2026-12-14، شاخصی S&P 500 لە 6984.58 داخرایەوە دوای دابەزینی 8.01% لە ماوەی مانگێکدا، لە کاتێکدا شاخصی Volatility Index بۆ 24.61 بەرزبووەوە. بڵاوکراوە داراییە سەرەکییەکان ئاماژەیان بەوە کردووە کە پشکەکان چوونەتە قۆناغی ڕاستکردنەوە (correction).",
+      "بەڵام دەستکەوتی سنداتە سەروەرییە سەرەکییەکان لە شوێنی خۆیان ماندنەوە لەبری ئەوەی داببەزن. دەستکەوتی سنداتی 10-ساڵەی گەنجینە لە 4.859% داخرایەوە لە 2026-12-14 و بە نزیکەیی سەقامگیر بوو لە 4.8432% لە 2026-12-16.",
+      "نووسینگەی ئاماری کار ڕاپۆرتی دادا کە نرخی بەرهەمهێنەرانی بنەڕەتی مانگی نۆڤەمبەر، بێجگە لە خۆراک و پێداویستییەکانی وزە، بە ڕێژەی 0.4% بەرزبووەتەوە، کە لە پێشبینی 0.2% زیاتر بوو، تەنانەت لە کاتێکدا نرخی سەرەکی بەرهەمهێنەران بە ڕێژەی 0.1% دابەزیبوو. سەرۆکی یەدەگی فیدراڵی نیویۆرک John Williams ڕایگەیاند کە ئەگەری زۆرە توندکردنەوەی زیاتری سیاسەتی نەقدی گونجاو بێت بۆ گەڕاندنەوەی هەڵئاوسان بۆ 2%. ئەگەری دیاریکراوی بازاڕ لەسەر Kalshi ڕێژەی 78.1%ی بەخشی بە بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لە 2027-01-27، لە کاتێکدا شیکەرەوان لە JPMorgan و Jefferies ئامانجەکانی نرخی 2027ی S&P 500یان کەمکردەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی تیۆری: گریمانەی چاوەڕوانییەکان بەرامبەر پڕیمیۆمی ماوە",
+     "t": [
+      "بۆ دەستنیشانکردنی ئەوەی چرا نرخی سنداتەکان بەرز نابێتەوە لە کاتی ڕاستکردنەوەی پشکەکاندا، پێویستە بازرگانان دەستکەوتی ناوی درێژخایەن بۆ دوو وێکتۆری ئابووری جیاواز شیبکەنەوە: چاوەڕوانییەکانی سیاسەتی نەقدی و پڕیمیۆمی ماوە (term premium).",
+      "لە ژێر گریمانەی چاوەڕوانییە ڕووتەکاندا، ڕێژەکانی سوودی درێژخایەن یەکسانن بە تێکڕای ڕێژەکانی سیاسەتی کورتخایەنی چاوەڕوانکراوی داهاتوو لە ماوەی تەمەنی ئامرازەکەدا. لە ژێر ئەم بڕوایەدا، دەستکەوتێکی دە ساڵە بە تەواوی نوێنەرایەتی ڕێڕەوی چاوەڕوانکراوی بڕیارەکانی ڕێژەی سوودی بانکی ناوەندی دەکات لە ماوەی دەساڵدا.",
+      "لە بازاڕەکانی سنداتی جیهانی ڕاستەقینەدا، دەستکەوتە بینراوەکان بە شێوەیەکی سیستماتیک لە ڕێڕەوە چاوەڕوانکراوەکانی سیاسەت لادەدەن بەهۆی پڕیمیۆمی ماوەوە. پڕیمیۆمی ماوە نوێنەرایەتی ئەو قەرەبووە زیادەیە دەکات کە داوا دەکرێت لەلایەن وەبەرهێنەرانەوە بۆ ڕاگرتنی قەرزی ناوی درێژخایەن لەبری بەردەوام نوێکردنەوەی ئامرازە کورتخایەنەکان. توێژینەوەی ئەکادیمی لەلایەن Cochrane و Piazzesi (2005) سەلماندی کە تێکەڵەیەکی هێڵی تاك لە ڕێژەکانی داهاتوو دەستکەوتی زیادەی سنداتەکان پێشبینی دەکات بە R-squared تا 0.44، ئەمەش دەیسەلمێنێت کە پڕیمیۆمی مەترسی لەگەڵ کاتدا دەگۆڕێت کە زۆرتر بەهۆی ناڕوونی هەڵئاوسانەوە دەجوڵێت."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەڵێن: مۆدێلەکانی پێکهاتەی ماوەی ئافین و بێتاکانی پەیوەست بە ڕژێم",
+     "t": [
+      "پەیوەندییەکانی نێوان داراییەکان لە نێوان دەستکەوتی پشکەکان و دەستکەوتی سنداتەکاندا نەگۆڕ نین و بەستراونەتەوە بە جێگیرنەبوونی بازاڕەوە. Connolly, Stivers, و Sun (2005) تۆماریان کردووە کە هاوبەشی نێوان دەستکەوتی پشک و سنداتەکان بە توندی نەرێنی دەبێت لە سەردەمەکانی ناڕوونی بەرزی پشکەکاندا، کە کاریگەری هەمەجۆرکردنی پەناگەی ئارامی ستاندارد دروست دەکات.",
+      "بەڵام، بنەما ماکرۆئابوورییەکان بە تەنها بەشێکی زۆر کەم لە جوڵەی ڕۆژانەی هاوبەشی نێوان پشک و سنداتەکان ڕوون دەکەنەوە. Baele et al. (2010) سەلماندیان کە ئامرازەکانی نەقدیینە ڕۆڵی سەرەکی دەگێڕن لە جوڵە هاوبەشەکانی پشک و سنداتدا، لە کاتێکدا فاکتەرە ماکرۆئابوورییەکان زیاتر کاریگەرییان لەسەر جێگیرنەبوونی سنداتەکان هەیە.",
+      "شۆکە تایبەتەکانی جێگیرنەبوون بە ئاڕاستەی پێچەوانە کاریگەری لەسەر کێڤی دەستکەوت دادەنێن. توێژینەوەکانی پشکنینی خۆگۆڕاوەکانی ڤێکتۆری کاتی دەریانخستووە کە شۆکێکی ئەرێنی بۆ جێگیرنەبوونی پشکەکان، کە بە VIX دەپێورێت، پڕیمیۆمی ماوە کەم دەکاتەوە بەهۆی ئەوەی وەبەرهێنەران سەرمایە دابەش دەکەنەوە بۆ داراییە سەلامەتەکان. بە پێچەوانەوە، شۆکێکی ئەرێنی بۆ جێگیرنەبوونی ڕێژەی سوود، کە بە شاخصی MOVE دەپێورێت، پڕیمیۆمی ماوە بەرز دەکاتەوە بەهۆی ناڕوونی سیاسەتی نەقدی.",
+      "لە توێژینەوەی فاکتەری ماکرۆدا، Ludvigson و Ng (2009) سەلماندیان کە فاکتەرە ماکرۆئابوورییەکان گۆڕانکاری دژە-خولیی بەهێز دەهێننە ناو پڕیمیۆمی مەترسی سنداتەکانەوە. سەرەڕای دەستکەوتەکان، تاقیکردنەوە ئەزموونییەکان ڕەتیدەکەنەوە سنووردارکردنی ماکرۆیی نەپێوراو، کە پشتڕاستی دەکاتەوە مۆدێلەکانی پێکهاتەی ماوەی ماکرۆ-دارایی ستاندارد بەهێزیی ئامارییان دەپارێزن."
+     ]
+    },
+    {
+     "h": "نەخشەرێگای فرە-دارایی بازرگانێک: جیاکردنەوەی گۆڕانکارییەکانی سیاسەت لە شۆکەکانی نەقدیینە",
+     "t": [
+      "بۆ دیاریکردنی ئەوەی ئایا جوڵەی دەستکەوتی سنداتەکان ڕەنگدانەوەی سەرلەنوێ نرخاندنی سیاسەتی بانکی ناوەندییە یاخود پەستانی نەقدیینەیە، پێویستە بازرگانان بەشەکانی کێڤی دەستکەوت لەگەڵ ئەنجامدانی ئاڵوگۆڕی دراوە بیانییەکان بپشکنن.",
+      "دەستکەوتی سنداتی 2-ساڵەی گەنجینە، کە لە 4.6894% جێگیر بوو، بە شێوەیەکی ئاسایی لەگەڵ بڕیارەکانی ڕێژەی سوودی کورتخایەنی یەدەگی فیدراڵی دەجوڵێت. لە بەرامبەردا، دەستکەوتی سنداتی 30-ساڵەی گەنجینە، کە جێگیر بوو لە 5.2405%، بەزۆری چاودێری ڕووداوە جیۆپۆلیتیکییەکان دەکات.",
+      "شاخصی دۆلاری ئەمریکی گەیشتە 105.92 لە 2026-12-14. ئەگەرە دیاریکراوەکانی بازاڕ ڕێژەی 78.1% دابین دەکەن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی بەرامبەر بە 19.4% بۆ هێشتنەوەی وەک خۆی لە 2027-01-27."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەسەکراو: شیكردنەوەی جیاوازییەکانی دەستکەوت و پێوەرەکانی مەترسی پشکەکان",
+     "t": [
+      "بۆ ئەژمارکردنی دیورەیشن و پێوەرەکانی کێڤ بۆ بەڕێوەبردنی مەترسی، بازرگانێک یەکەمجار دابەزینی هێڵی بنەڕەتی شاخصەکە دیاری دەکات. لە 2026-12-14، شاخصی S&P 500 لە 6984.58 داخرایەوە دوای دابەزینی مانگانەی 8.01%. دووبارە بونیادنانەوەی ئاستی شاخصەکە پێش دابەزینەکە بریتییە لە دابەشکردنی نرخی ئێستا بەسەر یەک کۆمای کەمکردنەوەی ڕێژەی سەدی دابەزینەکە.",
+      "پاشان، بازرگانەکە لێژیی ناوەندی کێڤی دەستکەوت جیا دەکاتەوە. وەرگرتنی جیاوازی نێوان دەستکەوتی سنداتی 10-ساڵەی 4.859% لە 2026-12-14 و دەستکەوتی سنداتی 2-ساڵەی 4.6894% لە 2026-12-16 لێژیی ناوەند دەبەخشێت.",
+      "بە هەمان شێوە، دەرکردنی دەستکەوتی 2-ساڵەی 4.6894% لە دەستکەوتی 30-ساڵەی 5.2405% جیاوازی سەرجەم پێکهاتەی ماوە لە سەرجەم قەرزە درێژخایەنەکاندا دیاری دەکات.",
+      "لە بازاڕەکانی پێشبینیکردندا، بازرگانەکە جیاوازی لایەنگیری توندڕەوانە (hawkish) ئەژمار دەکات بە دەرکردنی ئەگەری هێشتنەوەی 19.4% لە ئەگەری بەرزکردنەوەی 25 خاڵی بنەڕەتی کە 78.1%ە بۆ کۆبوونەوەی 2027-01-27.",
+      "لە کۆتاییدا، بە فەرزکردنی بەهای پۆرتفۆلیۆی پشکی گریمانەیی بە بڕی 100000 USD، تەرخانکردنی سنووری مەترسی 1.5% بۆ هێجەکانی ئۆپشنی دابەزین دەبێتە هۆی دیاریکردنی بودجەی سەرمایەی تایبەت کە تەرخانکراوە بۆ کەمکردنەوەی مەترسی."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی جێبەجێکردن و تێگەیشتنە هەڵە تێچوو بەرزەکان لە هێجەکانی دیورەیشنی فرە-داراییدا",
+     "t": [
+      "هەڵەیەکی باو لە نێوان بازرگانانی فرە-داراییدا ئەوەیە کە فەرز دەکەن سنداتەکانی گەنجینەی درێژخایەن بە خۆکارانە وەک هێجێکی هاوبەشی نەرێنی کاردەکەن لە کاتی دابەزینی پشکەکاندا. کاتێک دابەزینی پشکەکان بەهۆی بەرزی هەڵئاوسانی بنەڕەتییەوە دەبێت—وەک بەرزبوونەوەی PPI بنەڕەتی بە ڕێژەی 0.4%—زیادبوونی چاوەڕوانییەکانی بەرزکردنەوەی ڕێژەی سوود ئامانجەکانی ڕێژەی سیاسەت بەرز دەکاتەوە، کە ڕێگری دەکات لە بەرزبوونەوەی نرخی سنداتەکان.",
+      "هەڵەیەکی تر بریتییە لە تێکەڵکردنی ناڕوونی ڕێژەی سوود لەگەڵ جێگیرنەبوونی گشتی پشکەکان. لە کاتێکدا بەرزی جێگیرنەبوونی پشکەکان (VIX) پڕیمیۆمی ماوە کەم دەکاتەوە لە ڕێگەی داواکاری بۆ پەناگەی ئارام، بەرزی جێگیرنەبوونی ڕێژەی سوود پڕیمیۆمی ماوە بەرفراوان دەکات، ئەمەش دەبێتە هۆی دابەزینی هاوبەشی نرخەکانی پشک و سنداتەکان بە یەکەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "شیکردنەوەی دەستکەوتە ناوییەکان بۆ چاوەڕوانییەکانی ڕێژەی سیاسەتی 2-ساڵە و جیاوازییەکانی پڕیمیۆمی ماوەی کۆتایی درێژخایەن.",
+    "چاودێریکردنی PPI بنەڕەتی و پێوەرەکانی هەڵئاوسان بۆ دەستنیشانکردنی مەترسییەکانی بەرزکردنەوەی ڕێژەی سوودی بانکی ناوەندی لە کاتی ڕاستکردنەوەی پشکەکاندا.",
+    "پشکنینی جیاوازی ئەگەرەکانی بازاڕی پێشبینیکردن لە نێوان بەرزکردنەوەی ڕێژەی سوود و هێشتنەوەی وەک خۆی پێش دانانی هێجەکانی دیورەیشن.",
+    "جیاکردنەوەی پێوەرەکانی جێگیرنەبوونی بازاڕی پشکەکان (VIX) لە فاکتەرەکانی جێگیرنەبوونی ڕێژەی سوود بۆ هەڵسەنگاندنی گۆڕانکارییەکانی پڕیمیۆمی ماوە."
+   ],
+   "mistakes": [
+    "فەرزکردنی ئەوەی کە سنداتەکانی گەنجینە هەمیشە هێجی بەرگری دابەزینی پشکەکان دابین دەکەن بێ پشکنینی ئەوەی کە ئایا هەڵئاوسان هۆکاری فرۆشتنەوەکەیە.",
+    "پشتگوێخستنی جێگیرنەبوونی ڕێژەی سوود، کە دەکرێت پڕیمیۆمی ماوە بەرفراوان بکات.",
+    "پشت بەستنی ڕووت بە بەشە بڕگەییەکانی کێڤی دەستکەوت لە کاتێکدا پشتگوێخستنی فاکتەرە ماکرۆئابوورییە نەپێوراوەکان لە پێشبینی دەستکەوتەکاندا."
+   ],
+   "terms": [
+    [
+     "Expectations Hypothesis",
+     "تیۆری ئابوورییە کە دەڵێت ڕێژەکانی سوودی درێژخایەن بریتیین لە چاوەڕوانییەکانی ڕێژە کورتخایەنەکانی تێکڕای داهاتوو."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 6984.58 on 2026-12-14; change over 1 day: -1.15%; change over 1 week: -3.29%; change over 1 month: -8.01%; change over 1 year: 1.21%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T08:30:29+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 24.61 on 2026-12-14; change over 1 day: 5.85%; change over 1 week: 5.8%; change over 1 month: 27.51%; change over 1 year: 49.33%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T08:30:29+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Stocks are in correction. A recession signal is close.",
+   "url": "https://www.marketwatch.com/story/stocks-are-in-correction-a-recession-signal-is-close-138362f9?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by MarketWatch on 2026-12-15T12:31: Stocks are in correction. A recession signal is close.",
+   "checked": {
+    "at": "2026-12-16T08:30:50+00:00",
+    "status": 401
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.859 on 2026-12-14; change over 1 day: -0.49%; change over 1 week: -2.9%; change over 1 month: -4.78%; change over 1 year: 17.34%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T08:30:29+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Treasury yields steady ahead of retail sales data as stock sell-off drives bond demand",
+   "url": "https://www.cnbc.com/2026/12/16/us-treasurys-bonds-yields.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-16T07:34: Treasury yields steady ahead of retail sales data as stock sell-off drives bond demand. The article's own text: Bond yields were flat Wednesday after yields fell for two straight sessions. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu U.S. Treasury yields held steady early Wednesday after yields fell for two straight sessions, as investors continued to seek safety in government bonds amid this week's equities sell-off. The 10-year Treasury note yield — the main benchmark for mortgages, auto loans and credit card debt — was last seen flat at 4.8432%. The yield on the 2-year Treasury note , which typically moves in line with short-term Federal Reserve interest rate decisions, also held firm at 4.6894%. The longer-dated 30-year Treasury yield , which tends to track geopolitical events, was steady at 5.2405%. One basis point equals 0.01%, or 1/100th of 1%, and yields and prices move inversely to one another. Bond yields ended lower for the second consecutive trading session Tuesday after investors turned to fixed income for safety amid the ongoing sell-off in U.S. equities this week. The benchmark 10-year Treasury note closed more than 2 basis points lower, while the 2-year fell more than 5 basis points, with the 30-year Treasury note dipping close to 1 basis point. The slide came as the latest producer price…",
+   "checked": {
+    "at": "2026-12-16T08:30:49+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-16",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 78.1, \"hold\": 19.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 56.2, \"hold\": 35.3, \"cut 25bp\": 4.5}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-16T08:30:49+00:00",
+    "status": 429
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "New York Fed President Williams points to more rate hikes, cites AI's impact",
+   "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-15T18:22: New York Fed President Williams points to more rate hikes, cites AI's impact. The article's own text: Williams expressed confidence that inflation will continue to drift lower, but sees the central bank needing to continue to hike. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu New York Federal Reserve President John Williams expressed confidence Tuesday that inflation will continue to drift lower, but said he also sees the central bank needing to continue to raise interest rates. Williams said he foresees a scenario where economic growth is strong and stable, unemployment continues to fall to as low as 3.75% and inflation eventually gets back to the Fed's 2% target by 2029. Though he did not specify how many moves he thinks the Federal Open Market Committee will need to make, he did indicate additional monetary policy tightening is on the horizon. \"My outlook is based on an assumption that some further tightening of the stance of policy will likely be appropriate next year to support the achievement of our dual mandate goals,\" Williams said in prepared remarks for the Global Interdependence Center's College of Central Bankers Symposium. The comments come less than a week after the FOMC approved a quarter percentage point rate hike , taking the central bank's key overnight borrowing rate to a…",
+   "checked": {
+    "at": "2026-12-16T08:30:49+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Wholesale prices fell 0.1% in November, but core excluding food and energy rose 0.4%",
+   "url": "https://www.cnbc.com/2026/12/15/wholesale-prices-fell-0point1percent-in-november-but-core-excluding-food-and-energy-rose-0point4percent.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-15T13:50: Wholesale prices fell 0.1% in November, but core excluding food and energy rose 0.4%. The article's own text: Wholesale inflation eased slightly in November, providing some potential relief for consumers, though underlying pressures remained. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu A sharp drop in gasoline prices pushed wholesale inflation lower in November, though underlying price pressures were stronger than expected, according to a Bureau of Labor Statistics report Tuesday. The producer price index declined a seasonally adjusted 0.1% for the month, putting the annual rate at 5.7%. Economists surveyed by Dow Jones had been looking for a drop of 0.1% and a year-over-year gain of 6%. The index rose 0.1% in October, revised down from an initially reported 0.3%. However, excluding food and energy, core PPI increased 0.4%, against the forecast for 0.2%. Another core measure that also excludes trade services also rose 0.4%. More than 80% of the easing in producer prices came from a 15.6% tumble in the gasoline index, according to the BLS. Some of that was offset, though, by an item that could be influenced by the artificial intelligence buildout: Prices for printed circuit assemblies, boards, modules, and modems soared 31.2%. Goods prices overall fell 1.4%, while services increased 0.5%, pushed higher…",
+   "checked": {
+    "at": "2026-12-16T08:30:50+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "JPMorgan and Jefferies slash 2027 S&P 500 targets as Kevin Warsh’s Fed clouds the outlook",
+   "url": "https://www.marketwatch.com/story/jpmorgan-and-jefferies-slash-2027-s-p-500-targets-as-kevin-warshs-fed-clouds-the-outlook-1c541160?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by MarketWatch on 2026-12-15T10:16: JPMorgan and Jefferies slash 2027 S&P 500 targets as Kevin Warsh’s Fed clouds the outlook",
+   "checked": {
+    "at": "2026-12-16T08:30:50+00:00",
+    "status": 401
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Macroeconomics and the Term Structure",
+   "url": "https://doi.org/10.1257/jel.50.2.331",
+   "publisher": "Journal of Economic Literature",
+   "authors": [
+    "Refet S. Gürkaynak",
+    "Jonathan H. Wright"
+   ],
+   "date": "2012",
+   "cited_by": 360,
+   "excerpt": "This paper provides an overview of the analysis of the term structure of interest rates with a special emphasis on recent developments at the intersection of macroeconomics and finance. The topic is important to investors and also to policymakers, who wish to extract macroeconomic expectations from longer-term interest rates, and take actions to influence those rates. The simplest model of the term structure is the expectations hypothesis, which posits that long-term interest rates are expectations of future average short-term rates. In this paper, we show that many features of the configuration of interest rates are puzzling from the perspective of the expectations hypothesis. We review models that explain these anomalies using time-varying risk premia. Although the quest for the fundamental macroeconomic explanations of these risk premia is ongoing, inflation uncertainty seems to play a large role. Finally, while modern finance theory prices bonds and other assets in a single unified framework, we also consider an earlier approach based on segmented markets. Market segmentation seems important to understand the term structure of interest rates during the recent financial crisis. (JEL E31, E43, E52, E58)",
+   "checked": {
+    "at": "2026-12-16T08:30:50+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Bond Risk Premia",
+   "url": "https://doi.org/10.1257/0002828053828581",
+   "publisher": "American Economic Review",
+   "authors": [
+    "John H. Cochrane",
+    "Monika Piazzesi"
+   ],
+   "date": "2005",
+   "cited_by": 1696,
+   "excerpt": "We study time variation in expected excess bond returns. We run regressions of one-year excess returns on initial forward rates. We find that a single factor, a single tent-shaped linear combination of forward rates, predicts excess returns on one-to five-year maturity bonds with R 2 up to 0.44. The return-forecasting factor is countercyclical and forecasts stock returns. An important component of the return-forecasting factor is unrelated to the level, slope, and curvature movements described by most term structure models. We document that measurement errors do not affect our central results.",
+   "checked": {
+    "at": "2026-12-16T08:30:50+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Stock Market Uncertainty and the Stock-Bond Return Relation",
+   "url": "https://doi.org/10.1017/s0022109000001782",
+   "publisher": "Journal of Financial and Quantitative Analysis",
+   "authors": [
+    "Robert A. Connolly",
+    "Chris T. Stivers",
+    "Licheng Sun"
+   ],
+   "date": "2005",
+   "cited_by": 778,
+   "excerpt": "We examine whether time variation in the comovements of daily stock and Treasury bond returns can be linked to measures of stock market uncertainty, specifically the implied volatility from equity index options and detrended stock turnover. From a forward-looking perspective, we find a negative relation between the uncertainty measures and the future correlation of stock and bond returns. Contemporaneously, we find that bond returns tend to be high (low) relative to stock returns during days when implied volatility increases (decreases) substantially and during days when stock turnover is unexpectedly high (low). Our findings suggest that stock market uncertainty has important cross-market pricing in-fluences and that stock-bond diversification benefits increase with stock market uncertainty.",
+   "checked": {
+    "at": "2026-12-16T08:30:50+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "The Determinants of Stock and Bond Return Comovements",
+   "url": "https://doi.org/10.1093/rfs/hhq014",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Lieven Baele",
+    "Geert Bekaert",
+    "Koen Inghelbrecht"
+   ],
+   "date": "2010",
+   "cited_by": 575,
+   "excerpt": "We study the economic sources of stock-bond return comovements and their time variation using a dynamic factor model. We identify the economic factors employing a semi structural regime-switching model for state variables such as interest rates, inflation, the output gap, and cash flow growth. We also view risk aversion, uncertainty about inflation and output, and liquidity proxies as additional potential factors. We find that macroeconomic fundamentals contribute little to explaining stock and bond return correlations but that other factors, especially liquidity proxies, play a more important role. The macro factors are still important in fitting bond return volatility, whereas the “variance premium” is critical in explaining stock return volatility. However, the factor model primarily fails in fitting covariances.",
+   "checked": {
+    "at": "2026-12-16T08:30:50+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Market Volatility, Monetary Policy and the Term Premium",
+   "url": "https://doi.org/10.1111/obes.12518",
+   "publisher": "Oxford Bulletin of Economics and Statistics",
+   "authors": [
+    "Abhishek Kumar",
+    "Sushanta Mallick",
+    "Madhusudan Mohanty"
+   ],
+   "date": "2022",
+   "cited_by": 86,
+   "excerpt": "In this article, we use time‐varying VAR models to study the effects of option‐implied measures of equity and bond market volatilities on the government bond term premium and key macroeconomic variables. We show that the high correlation between the two volatilities requires the shocks to these variables to be jointly identified. We find that a positive shock to the VIX reduces the term premium. We interpret this effect as the result of investors shifting their portfolios away from riskier assets. Also, a positive shock to the VIX has contractionary and disinflationary effects. By contrast, a positive shock to the Merrill Lynch Option Volatility Expectations (MOVE), which reflects heightened uncertainty about future changes in interest rates, raises the term premium. Similar to a VIX shock, an increase in bond market volatility also has a contractionary effect, although the negative effects on output and inflation are smaller. Both VIX and MOVE shocks resemble negative demand shocks, albeit of different intensity, to which the central bank responds by easing monetary policy. Depending on the type of volatility impacting the economy, a contraction in output can be associated either with a flattening or steepening of the yield curve.",
+   "checked": {
+    "at": "2026-12-16T08:30:50+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Resolving the Spanning Puzzle in Macro-Finance Term Structure Models",
+   "url": "https://doi.org/10.1093/rof/rfw044",
+   "publisher": "European Finance Review",
+   "authors": [
+    "Michael D. Bauer",
+    "Glenn D. Rudebusch"
+   ],
+   "date": "2016",
+   "cited_by": 116,
+   "excerpt": "Most existing macro-finance term structure models (MTSMs) appear incompatible with regression evidence of unspanned macro risk. This “spanning puzzle” appears to invalidate those models in favor of new unspanned MTSMs. However, our empirical analysis supports the previous spanned models. Using simulations to investigate the spanning implications of MTSMs, we show that a canonical spanned model is consistent with the regression evidence; thus, we resolve the spanning puzzle. In addition, direct likelihood-ratio tests find that the knife-edge restrictions of unspanned models are rejected with high statistical significance, though these restrictions have only small effects on cross-sectional fit and estimated term premia.",
+   "checked": {
+    "at": "2026-12-16T08:30:50+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Macro Factors in Bond Risk Premia",
+   "url": "https://doi.org/10.1093/rfs/hhp081",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Sydney C. Ludvigson",
+    "Serena Ng"
+   ],
+   "date": "2009",
+   "cited_by": 1180,
+   "excerpt": "Are there important cyclical fluctuations in bond market premiums and, if so, with what macroeconomic aggregates do these premiums vary? We use the methodology of dynamic factor analysis for large datasets to investigate possible empirical linkages between forecastable variation in excess bond returns and macroeconomic fundamentals. We find that “real” and “inflation” factors have important forecasting power for future excess returns on U.S. government bonds, above and beyond the predictive power contained in forward rates and yield spreads. This behavior is ruled out by commonly employed affine term structure models where the forecastability of bond returns and bond yields is completely summarized by the cross-section of yields or forward rates. An important implication of these findings is that the cyclical behavior of estimated risk premia in both returns and long-term yields depends importantly on whether the information in macroeconomic factors is included in forecasts of excess bond returns. Without the macro factors, risk premia appear virtually acyclical, whereas with the estimated factors risk premia have a marked countercyclical component, consistent with theories that imply investors must be compensated for risks associated with macroeconomic activity.",
+   "checked": {
+    "at": "2026-12-16T08:30:50+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 105.92 on 2026-12-14; change over 1 day: 0.39%; change over 1 week: 1.22%; change over 1 month: 2.67%; change over 1 year: 7.7%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T08:30:29+00:00",
+    "status": 200
+   },
+   "n": 17
+  }
+ ],
+ "words": 938,
+ "read_min": 4,
+ "check": {
+  "supported": 22,
+  "partial": 6,
+  "unsupported": 2,
+  "unchecked": 0,
+  "numbers": 0
+ },
+ "models": {
+  "gemini-3.8-flash": 1,
+  "gemini-3.6-flash": 5
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
