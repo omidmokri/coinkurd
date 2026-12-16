@@ -275,6 +275,8 @@ const DIAG_JS = `
     if (typeof err.sym === 'string') o.sym = err.sym.replace(/[^A-Z0-9:._!]/g, '').slice(0, 30);
     if (typeof err.tf === 'string') o.tf = err.tf.replace(/[^A-Za-z0-9]/g, '').slice(0, 6);
     if (typeof err.msg === 'string' && err.kind !== 'stopped') o.msg = err.msg.replace(/[^A-Za-z0-9 ."…:,()'\\[\\]=_-]/g, '').slice(0, 160);
+    // a script that stops itself keeps its own words private; only which of these plain words its message holds is noted
+    if (err.kind === 'stopped' && typeof err.msg === 'string') o.words = ['timeframe', 'interval', 'symbol', 'ticker', 'market', 'crypto', 'forex', 'futures', 'exchange', 'volume', 'bars', 'history', 'intraday', 'daily', 'weekly', 'minute', 'hour', 'higher', 'lower', 'chart', 'input', 'setting', 'license', 'access', 'expired', 'date', 'user', 'premium', 'request', 'security', 'strategy', 'session'].filter(w => err.msg.toLowerCase().includes(w));
     if (typeof err.line === 'number') o.line = err.line;
     r[tf] = o;
   };
@@ -296,7 +298,7 @@ async function diag() {
   if (!page || !ORIG || diagAt) return;
   const ids = Object.entries(ORIG.fit || {}).filter(([, f]) => f && f.k === 'fail').map(([id]) => id).filter(id => ID_RE.test(id));
   if (!ids.length) return;
-  try { const n = await page.evaluate(([a, b]) => window.__diag ? window.__diag(a, b) : 0, [ids, ['1h', '1d']]); if (n) { diagAt = Date.now(); log('checking why', n, 'scripts did not run (BTC 1h and 1d)'); } } catch { }
+  try { const n = await page.evaluate(([a, b]) => window.__diag ? window.__diag(a, b) : 0, [ids, ['5m', '1h', '4h', '1d']]); if (n) { diagAt = Date.now(); log('checking why', n, 'scripts did not run (BTC 5m, 1h, 4h and 1d)'); } } catch { }
 }
 
 // a site visitor opened a market and timeframe that has no result yet: run it now (at most a few at a time)
