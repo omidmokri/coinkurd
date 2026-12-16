@@ -250,7 +250,7 @@ const DIAG_JS = `
     if (!err) { const c = (m && m.counts) || {}; r[tf] = { k: c.lines || c.signals || c.segs || c.bars || c.tables ? 'ok' : 'empty' }; return; }
     const o = { k: String(err.kind || 'runtime').slice(0, 20) };
     if (err.fn) o.fn = err.kind === 'libfn' ? String(err.fn).replace(/[^\\w]/g, '').slice(0, 40) : nm(String(err.fn));
-    if (typeof err.shape === 'string') o.shape = err.shape.replace(/[^A-Za-z0-9 ."…:,()\\[\\]=_<>+*\\/?!&|%-]/g, '').slice(0, 260);
+    if (typeof err.shape === 'string') o.shape = err.shape.replace(/[^A-Za-z0-9 ."…:,()\\[\\]=_<>+*\\/?!&|%-]/g, '').slice(0, 1000);
     if (Array.isArray(err.feat)) o.feat = err.feat.map(nm).filter(Boolean).slice(0, 10);
     if (err.id) o.id = nm(String(err.id));
     if (err.v) o.v = +err.v || 0;
