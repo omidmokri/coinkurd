@@ -10,7 +10,7 @@
 #   4. gives the trade bot the EntekhabSignals strategy (paper money only; dry_run must stay true)
 # Indicator code stays in the vault; nothing here stores it. Real-money trading stays Omid's own decision.
 set -Eeuo pipefail
-COMMIT="f3e1628a3a45a53951959596981e4e27641b2309"
+COMMIT="91786cf07a9e492d245d36192d492a7a3a1287b2"
 VAULT_URL="https://entekhab-vault.omid-mokri.workers.dev"
 KEY=/etc/entekhab/runner-key.pem
 DIR=/opt/entekhab/indicators
@@ -49,9 +49,9 @@ ok "the vault let the server in (read-only runner sign-in)"
 say "2/5 runner files"
 mkdir -p "$DIR"; cd "$DIR"
 get() { curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/indicators/$1" -o "$1.new"; echo "$2  $1.new" | sha256sum -c --quiet || die "$1 did not match its checksum"; mv "$1.new" "$1"; }
-get runner.mjs 02d7f10f6efb8b5d9db18764eb03d8de41a4d4446cfce9353b1cf1c76fd21f8a
+get runner.mjs 50c8d145ba3423154c47c1348c9f9f72f27f5b1257f8878640dd620112c5aa06
 get markets.mjs e73c21c8bd0bb40d76f21b5d352d84776ba5cf61fec6da93ef65c627ebb5b87b
-get corefix.mjs aa32c06ba10987ee40f6325cc1ee32b9aa111e03a0a42c45009c62e2906a598b
+get corefix.mjs 343c528f5b1b57afa13f7930e797ae36674bf03940cd400b0577292e729bafe0
 get Dockerfile 1aa8853a5334451558f5b360777ad72f9cd4c868ccbf27c9c8a67e72acfac3ec
 get docker-compose.yml 22ca8625d1835be2ce4fef6f33b016e28c145950b373c940f2eff14c43f1f34d
 get Caddyfile 530bff4081875af1ff8e8e5fbe11c681249c1d4a01fbe7b1243d59429e4ab941
@@ -64,7 +64,7 @@ SITE_HOST="${IP//./-}.sslip.io"
 [ "$IP" = "77.216.236.152" ] || echo "[!!] this server's address is $IP, not 77.216.236.152: the site looks for 77-216-236-152.sslip.io, so tell Claude the new address"
 LIM=$(( MEM_MB * 70 / 100 )); [ "$LIM" -lt 1500 ] && LIM=1500
 SCN=$(( DISK_GB * 40 / 100 )); [ "$SCN" -lt 2 ] && SCN=2; [ "$SCN" -gt 200 ] && SCN=200
-printf 'VAULT_URL=%s\nRUNNER_MEM=%sm\nSITE_HOST=%s\nSCN_GB=%s\n' "$VAULT_URL" "$LIM" "$SITE_HOST" "$SCN" > .env; chmod 600 .env
+printf 'VAULT_URL=%s\nRUNNER_MEM=%sm\nSITE_HOST=%s\nSCN_GB=%s\nTFS=1m,5m,15m,1h,2h,4h,1d,1w\n' "$VAULT_URL" "$LIM" "$SITE_HOST" "$SCN" > .env; chmod 600 .env
 mkdir -p data; chown -R "$RUID:$RUID" data; chmod 700 data
 ok "files checked; browser may use ${LIM} MB, pictures up to ${SCN} GB; address https://${SITE_HOST}"
 
