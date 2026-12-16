@@ -3151,6 +3151,17 @@
     if (['hl', 'o', 'h', 'l', 'c'].indexOf(s.bm) >= 0) o.bm = s.bm; if (s.mir) o.mir = true; if (s.flip) o.flip = true;
     /* TradingView's Gann square: its levels, fans and arcs (tick, colour, thickness, style), Ranges and ratio, a typed price/bar ratio */
     ['gql', 'gqf', 'gqa', 'gfl'].forEach(function (z) { if (Array.isArray(s[z])) o[z] = s[z].slice(0, 12).map(function (L) { L = L || {}; return { on: !!L.on, c: /^#[0-9a-fA-F]{6}$/.test(L.c) ? L.c : '#787b86', w: Math.max(1, Math.min(4, +L.w || 1)), d: [0, 1, 2].indexOf(L.d) >= 0 ? L.d : 0 }; }); });
+    /* TradingView's long and short position settings */
+    if (s.po && typeof s.po === 'object') {
+      var q9 = s.po, po9 = {}, hx9 = /^#[0-9a-fA-F]{6}$/, cl9 = function (v, a, b) { return Math.max(a, Math.min(b, +v)); };
+      if (+q9.acc > 0) po9.acc = cl9(q9.acc, 0, 1e15); if (+q9.lot > 0) po9.lot = cl9(q9.lot, 0, 1e12); if (isFinite(q9.rk) && +q9.rk >= 0) po9.rk = cl9(q9.rk, 0, 1e15); if (q9.ru === 'usd' || q9.ru === '%') po9.ru = q9.ru;
+      if (+q9.lev > 0) po9.lev = cl9(q9.lev, 0, 1e6); if (isFinite(q9.qp)) po9.qp = Math.round(cl9(q9.qp, -1, 8));
+      ['lc', 'sc', 'tc', 'tx'].forEach(function (z) { if (hx9.test(q9[z])) po9[z] = q9[z]; }); if (isFinite(q9.lw)) po9.lw = Math.round(cl9(q9.lw, 1, 4)); if ([0, 1, 2].indexOf(q9.ld) >= 0) po9.ld = q9.ld;
+      ['sa', 'ta'].forEach(function (z) { if (isFinite(q9[z])) po9[z] = cl9(q9[z], 0, 1); }); if (isFinite(q9.fs)) po9.fs = Math.round(cl9(q9.fs, 8, 40));
+      ['prl', 'cmp', 'asw'].forEach(function (z) { if (typeof q9[z] === 'boolean') po9[z] = q9[z]; });
+      if (Array.isArray(q9.sts)) po9.sts = q9.sts.filter(function (v) { return (P.POST || []).indexOf(v) >= 0; });
+      o.po = po9;
+    }
     if (s.rr === false) o.rr = false; if (s.gfb === false) o.gfb = false; if (isFinite(s.pbr) && +s.pbr > 0) o.pbr = +s.pbr;
     if (s.fan === false) o.fan = false; if (s.arc === false) o.arc = false; if (s.rev) o.rev = true; if (isFinite(s.pps) && +s.pps > 0) o.pps = +s.pps;     /* Gann square fixed */
     if (isFinite(s.fx) && isFinite(s.fy)) { o.fx = Math.max(0, Math.min(1, +s.fx)); o.fy = Math.max(0, Math.min(1, +s.fy)); }
@@ -3455,7 +3466,7 @@
     var p = price != null ? price : cell.sidePrice(side), D = cell.disp; if (!(p > 0) || !D.length || !cell.drawer) return;
     var t = D[D.length - 1].t, k = side === 'buy' ? 'long' : 'short', sgn = k === 'long' ? 1 : -1, span = 24 * cell.tfSec(), dr = cell.drawer;
     setActive(cell.i);
-    dr.cur = { id: P.uid(), k: k, pts: [{ t: t, p: p }, { t: t + span, p: p * (1 + sgn * 0.02) }, { t: t + span, p: p * (1 - sgn * 0.01) }], s: dr.style(k) };
+    dr.cur = { id: P.uid(), k: k, pts: [{ t: t, p: p }, { t: t + span, p: p * (1 + sgn * 0.02) }, { t: t + span, p: p * (1 - sgn * 0.02) }], s: dr.style(k) };   /* risk/reward 1, as TradingView */
     dr.finish(); execAdd(cell.cfg.sym, side, p, t); cell.marks();
     if (st.look.tSnd) P.tone(st.look.tSound, st.look.tVol);
     if (!st.look.tRej) toast(T(side === 'buy' ? 'tdDoneB' : 'tdDoneS', { p: cell.fmt(p) }));
@@ -4611,7 +4622,7 @@
      style new drawings of that tool are born with. They live in the visitor's own store beside the workspace,
      so "Export everything" carries them to another device. */
   var PRE = S.get('ek_pro_dpre', {}); if (!PRE || typeof PRE !== 'object' || Array.isArray(PRE)) PRE = {};
-  var PREK = ['c', 'w', 'd', 'f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'bm', 'mir', 'flip', 'fan', 'arc', 'rev', 'ml', 'mc', 'mw', 'md', 'fl', 'tl', 'lw', 'ld', 'rv', 'pr', 'lvs', 'lm', 'lh', 'lvv', 'pfl', 'pex', 'ps', 'gp', 'gt', 'gll', 'glr', 'glt', 'glb', 'f2', 'fo2', 'gan', 'gac', 'gql', 'gqf', 'gqa', 'rr', 'gfl', 'gfb'];
+  var PREK = ['c', 'w', 'd', 'f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'bm', 'mir', 'flip', 'fan', 'arc', 'rev', 'ml', 'mc', 'mw', 'md', 'fl', 'tl', 'lw', 'ld', 'rv', 'pr', 'lvs', 'lm', 'lh', 'lvv', 'pfl', 'pex', 'ps', 'gp', 'gt', 'gll', 'glr', 'glt', 'glb', 'f2', 'fo2', 'gan', 'gac', 'gql', 'gqf', 'gqa', 'rr', 'gfl', 'gfb', 'po'];
   function preOf(k) { var o = PRE[k]; if (!o || typeof o !== 'object') o = PRE[k] = { def: null, list: [] }; if (!Array.isArray(o.list)) o.list = []; return o; }
   function preStyle(k, ns) { var o = {}; PREK.forEach(function (x) { if (ns[x] !== undefined) o[x] = ns[x]; }); if (k === 'emoji' && ns.x) o.x = ns.x; return o; }
   function preSave() { S.set('ek_pro_dpre', PRE); }
@@ -4625,6 +4636,7 @@
     var sym = cell.cfg.sym, s = dd.s || {}, k = dd.k, tabs = [['style', 'stStyle']];
     if (P.TEXTY[k] || k === 'emoji' || { trend: 1, ray: 1, ext: 1, info: 1, arrow: 1, channel: 1 }[k]) tabs.push(['text', 'stText']);
     tabs.push(['coord', 'stCoord'], ['vis', 'stVis']);
+    if (k === 'long' || k === 'short') tabs = [['inp', 'st_inputs'], ['style', 'stStyle'], ['vis', 'stVis']];   /* as TradingView: Inputs, Style, Visibility */
     var f = h('<form class="pm-dset"><div class="pm-dtabs" role="tablist"></div><div class="pm-dpane"></div><div class="pm-dname" hidden><input class="pm-in" maxlength="40"><button type="button" class="pm-btn pri pm-sm"></button><button type="button" class="pm-btn pm-sm"></button></div><div class="pm-row pm-dfoot"><button type="button" class="pm-in pm-tvdd pm-dtpl"><span></span><b class="pm-mar" aria-hidden="true" style="transform:rotate(90deg)"></b></button><i class="pm-dsp"></i><button class="pm-btn" type="button" data-x>' + esc(T('cancel')) + '</button><button class="pm-btn pri" type="submit">' + esc(T('ok')) + '</button></div></form>');
     var repaint = [];
     var panes = {}, tb = $('.pm-dtabs', f), pane = $('.pm-dpane', f);
@@ -4934,6 +4946,87 @@
     }
     if (k === 'barpat') { bmS = h('<select class="pm-in"></select>'); [['hl', 'bmHL'], ['o', 'bmO'], ['h', 'bmH'], ['l', 'bmL'], ['c', 'bmC']].forEach(function (x) { var o = h('<option></option>'); o.value = x[0]; o.textContent = T(x[1]); if ((s.bm || 'hl') === x[0]) o.selected = true; bmS.appendChild(o); }); P1.appendChild(row('stMode', bmS)); mirC = h('<input type="checkbox">'); mirC.checked = !!s.mir; P1.appendChild(row('stMirror', mirC)); flipC = h('<input type="checkbox">'); flipC.checked = !!s.flip; P1.appendChild(row('stFlip', flipC)); }
     if (k === 'vrp' || k === 'avp') { rows = h('<input type="number" class="pm-in" min="6" max="80" step="1" dir="ltr">'); rows.value = s.rows || 24; P1.appendChild(row('stRows', rows)); }
+    /* TradingView's long and short position: Inputs (account size, lot size, risk in % or money, entry price, leverage, the
+       profit and stop levels in ticks or price, qty precision) and Style (lines, stop colour, target colour, text, price
+       labels, INFO: stats, compact stats mode, always show stats) */
+    var poo = null;
+    if (k === 'long' || k === 'short') {
+      if (typeof lr !== 'undefined' && lr) lr.style.display = 'none';
+      var po = P.posOpt(s), PI = h('<div class="pm-poin"></div>'), sgp = k === 'long' ? 1 : -1, tk = (P.tickOf && P.tickOf(sym)) || Math.pow(10, -(cell.prec ? cell.prec() : 2));
+      var dec = Math.max(0, Math.round(-Math.log10(tk))), nfix = function (v) { return (+v).toFixed(dec); };
+      var numIn = function (v) { var i = h('<input type="number" class="pm-in pm-pon" dir="ltr" step="any">'); i.value = v; return i; };
+      var rowX = function (lbl, els) { var r = h('<div class="pm-drow pm-porow"><span></span><div class="pm-pofl"></div></div>'); $('span', r).textContent = T(lbl); els.forEach(function (e) { $('.pm-pofl', r).appendChild(e); }); PI.appendChild(r); return r; };
+      var sec2 = function (lbl) { var x = h('<div class="pm-tvsec"></div>'); x.textContent = T(lbl); PI.appendChild(x); };
+      poo = { acc: numIn(po.acc), lot: numIn(po.lot), rk: numIn((+po.rk).toFixed(2)), lev: numIn((+po.lev).toFixed(1)), en: numIn(nfix(dd.pts[0].p)) };
+      var usd = h('<span class="pm-pou">USD</span>'); rowX('lpAcc', [poo.acc, usd]); rowX('lpLot', [poo.lot]);
+      poo.ru = h('<select class="pm-in pm-pos"></select>'); [['%', '%'], ['usd', 'USD']].forEach(function (z) { var o = h('<option></option>'); o.value = z[0]; o.textContent = z[1]; poo.ru.appendChild(o); }); poo.ru.value = po.ru === 'usd' ? 'usd' : '%';
+      rowX('lpRisk', [poo.rk, poo.ru]);
+      /* risk in money and in percent are the same amount: switching the unit converts the number, as TradingView does */
+      poo.ru.onchange = function () { var a = +poo.acc.value || 0, v = +poo.rk.value || 0; poo.rk.value = (poo.ru.value === 'usd' ? a * v / 100 : (a ? v / a * 100 : 0)).toFixed(2); };
+      rowX('rcEntry', [poo.en]); rowX('lpLev', [poo.lev]);
+      var lvl = function (pi) { var off = Math.abs(dd.pts[pi].p - dd.pts[0].p); return { t: numIn(Math.round(off / tk)), p: numIn(nfix(dd.pts[pi].p)) }; };
+      sec2('lpProfit'); poo.tp = lvl(1); rowX('lpTicks', [poo.tp.t]); rowX('lpPrice', [poo.tp.p]);
+      sec2('lpStopLv'); poo.sl = lvl(2); rowX('lpTicks', [poo.sl.t]); rowX('lpPrice', [poo.sl.p]);
+      /* ticks and price are one value: typing either updates the other; a new entry keeps the ticks */
+      [[poo.tp, 1], [poo.sl, -1]].forEach(function (z) {
+        var L2 = z[0], dir = z[1] * sgp;
+        L2.t.oninput = function () { var e = +poo.en.value; if (isFinite(e)) L2.p.value = nfix(e + dir * Math.abs(+L2.t.value || 0) * tk); };
+        L2.p.oninput = function () { var e = +poo.en.value, v = +L2.p.value; if (isFinite(e) && isFinite(v)) L2.t.value = Math.round(Math.abs(v - e) / tk); };
+      });
+      poo.en.oninput = function () { poo.tp.t.oninput(); poo.sl.t.oninput(); };
+      poo.qp = h('<select class="pm-in pm-pos"></select>'); [-1, 0, 1, 2, 3, 4, 5, 6, 7, 8].forEach(function (n) { var o = h('<option></option>'); o.value = n; o.textContent = n < 0 ? T('lpDef') : String(n); poo.qp.appendChild(o); }); poo.qp.value = String(po.qp >= 0 ? po.qp : -1);
+      var qr = rowX('lpQtyP', [poo.qp]); qr.classList.add('pm-poqp');
+      panes.inp = PI;
+      /* style */
+      poo.v = { lc: po.lc, lw: po.lw, ld: po.ld, sc: po.sc, sa: po.sa, tc: po.tc, ta: po.ta, tx: po.tx };
+      var swb = function (line) { return h('<button type="button" class="pm-tvlb' + (line ? '' : ' pm-tvbgb') + '"><i class="pm-tvsw"><i></i></i>' + (line ? '<i class="pm-tvln"></i>' : '') + '</button>'); };
+      var lnB = swb(true), scB = swb(false), tcB = swb(false), txB = swb(false), V = poo.v;
+      var paintPo = function () {
+        var a = $('.pm-tvsw i', lnB); a.style.background = V.lc; var ln = $('.pm-tvln', lnB); ln.style.borderTopColor = '#dbdbdb'; ln.style.borderTopWidth = Math.min(4, V.lw) + 'px'; ln.style.borderTopStyle = ['solid', 'dashed', 'dotted'][V.ld] || 'solid';
+        $('.pm-tvsw i', scB).style.background = V.sc; $('.pm-tvsw i', scB).style.opacity = Math.max(0.15, V.sa);
+        $('.pm-tvsw i', tcB).style.background = V.tc; $('.pm-tvsw i', tcB).style.opacity = Math.max(0.15, V.ta);
+        $('.pm-tvsw i', txB).style.background = V.tx;
+      };
+      lnB.onclick = function (e) { e.preventDefault(); e.stopPropagation(); colorPop(lnB, V.lc, null, function (c) { if (c) V.lc = c; paintPo(); }, { w: V.lw, d: V.ld, onW: function (n) { V.lw = n; paintPo(); }, onD: function (n) { V.ld = n; paintPo(); } }); };
+      scB.onclick = function (e) { e.preventDefault(); e.stopPropagation(); colorPop(scB, V.sc, V.sa, function (c, a) { if (c) V.sc = c; if (a != null) V.sa = a; paintPo(); }); };
+      tcB.onclick = function (e) { e.preventDefault(); e.stopPropagation(); colorPop(tcB, V.tc, V.ta, function (c, a) { if (c) V.tc = c; if (a != null) V.ta = a; paintPo(); }); };
+      txB.onclick = function (e) { e.preventDefault(); e.stopPropagation(); colorPop(txB, V.tx, null, function (c) { if (c) V.tx = c; paintPo(); }); };
+      paintPo(); repaint.push(paintPo);
+      var srow = function (lbl, els) { var r = h('<div class="pm-drow pm-porow"><span></span><div class="pm-pofl"></div></div>'); $('span', r).textContent = T(lbl); els.forEach(function (e) { $('.pm-pofl', r).appendChild(e); }); P1.appendChild(r); return r; };
+      srow('lpLines', [lnB]); srow('lpStopC', [scB]); srow('lpTargetC', [tcB]);
+      poo.fs = h('<select class="pm-in pm-pos"></select>'); [10, 11, 12, 14, 16, 20, 24, 28, 32, 40].forEach(function (n) { var o = h('<option></option>'); o.value = n; o.textContent = n; poo.fs.appendChild(o); }); poo.fs.value = String(po.fs || 12);
+      srow('stText', [txB, poo.fs]);
+      var ck2 = function (lbl, on) { var r = h('<label class="pm-drow pm-tvck"><input type="checkbox"><span></span></label>'); $('span', r).textContent = T(lbl); $('input', r).checked = !!on; P1.appendChild(r); return $('input', r); };
+      poo.prl = ck2('stPriceL', po.prl);
+      var ih2 = h('<div class="pm-tvsec"></div>'); ih2.textContent = T('stInfo'); P1.appendChild(ih2);
+      var PSK = P.POST.map(function (z) { return [z, 'ls_' + z]; }); poo.sts = po.sts.slice();
+      var stB2 = h('<button type="button" class="pm-in pm-tvdd"><span></span><b class="pm-mar" aria-hidden="true" style="transform:rotate(90deg)"></b></button>');
+      var paintSt2 = function () { var names = PSK.filter(function (z) { return poo.sts.indexOf(z[0]) >= 0; }).map(function (z) { return T(z[1]); }); $('span', stB2).textContent = names.length ? names.join(', ') : T('stHidden'); };
+      paintSt2(); repaint.push(paintSt2);
+      stB2.onclick = function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var mm = menu(stB2, PSK.map(function (z) {
+          var ck = h('<span class="pm-mck' + (poo.sts.indexOf(z[0]) >= 0 ? ' on' : '') + '"></span>');
+          return { label: T(z[1]), pre: ck, stay: true, act: function () { var i = poo.sts.indexOf(z[0]); if (i >= 0) poo.sts.splice(i, 1); else poo.sts.push(z[0]); ck.classList.toggle('on', i < 0); paintSt2(); } };
+        }), { cls: 'pm-tvm' });
+        if (mm) mm.style.minWidth = stB2.offsetWidth + 'px';
+      };
+      srow('stStats', [stB2]).classList.add('pm-posts');
+      poo.cmp = ck2('lpCmp', po.cmp); poo.asw = ck2('stAlways', po.asw);
+      poo.get = function () {
+        var o = { acc: +poo.acc.value > 0 ? +poo.acc.value : 1000, lot: +poo.lot.value > 0 ? +poo.lot.value : 1, rk: Math.max(0, +poo.rk.value || 0), ru: poo.ru.value, lev: +poo.lev.value > 0 ? +poo.lev.value : 1, qp: +poo.qp.value,
+          lc: V.lc, lw: V.lw, ld: V.ld, sc: V.sc, sa: V.sa, tc: V.tc, ta: V.ta, tx: V.tx, fs: +poo.fs.value || 12, prl: poo.prl.checked, sts: poo.sts.slice(), cmp: poo.cmp.checked, asw: poo.asw.checked };
+        return o;
+      };
+      /* the three prices from the Inputs tab: entry, target, stop; null when they do not make a long (target over the entry,
+         stop under it) or a short */
+      poo.prices = function () { var e = +poo.en.value, t = +poo.tp.p.value, sl = +poo.sl.p.value; if (!(e > 0) || !(t > 0) || !(sl > 0)) return null; if (sgp > 0 ? !(t > e && sl < e) : !(t < e && sl > e)) return null; return [e, t, sl]; };
+      poo.set = function (o) {
+        if (!o) return; ['acc', 'lot'].forEach(function (z) { if (o[z] > 0) poo[z].value = o[z]; }); if (o.rk != null) poo.rk.value = (+o.rk).toFixed(2); if (o.ru) poo.ru.value = o.ru === 'usd' ? 'usd' : '%'; if (o.lev > 0) poo.lev.value = (+o.lev).toFixed(1); if (o.qp != null) poo.qp.value = String(o.qp);
+        ['lc', 'lw', 'ld', 'sc', 'sa', 'tc', 'ta', 'tx'].forEach(function (z) { if (o[z] != null) V[z] = o[z]; }); if (o.fs) poo.fs.value = String(o.fs);
+        if (o.prl != null) poo.prl.checked = !!o.prl; if (Array.isArray(o.sts)) poo.sts = o.sts.slice(); if (o.cmp != null) poo.cmp.checked = !!o.cmp; if (o.asw != null) poo.asw.checked = !!o.asw; paintPo(); paintSt2();
+      };
+    }
     panes.style = P1;
     /* text */
     var tx = null, fs = null, tcol = null, boB = null, itB = null, tvS = null, thS = null;
@@ -5011,6 +5104,7 @@
     if (lvIn) { var lv = lvIn.value.split(/[,\s،]+/).filter(Boolean).map(Number); if (!lv.length || lv.length > 24 || lv.some(function (v) { return !isFinite(v) || v < -10 || v > 100; })) { toast(T('stBadLv')); return null; } ns.lv = lv; }
     if (dv) ns.dv = Math.max(0.5, Math.min(5, +dv.value || 2)); if (rows) ns.rows = Math.max(6, Math.min(80, Math.round(+rows.value || 24)));
     if (bmS) { ns.bm = bmS.value; ns.mir = mirC.checked; ns.flip = flipC.checked; }
+    if (poo) ns.po = poo.get();
     if (gfo) { ns.gfl = gfo.rows.map(function (R) { return { on: R.on.checked, c: R.c, w: R.w, d: R.d }; }); ns.gfb = gfo.lb.checked; }
     if (gqo) {
       ['gql', 'gqf', 'gqa'].forEach(function (z) { ns[z] = gqo[z].map(function (R) { return { on: R.on.checked, c: R.c, w: R.w, d: R.d }; }); });
@@ -5037,6 +5131,7 @@
       if (gbo) gbo.set(o);
       if (gqo) gqo.set(o);
       if (gfo) gfo.set(o);
+      if (poo && o.po) poo.set(o.po);
       if (pfo) pfo.set(o);
       if (mlC && o.ml !== undefined) { mlC.checked = !!o.ml; if (o.mc) mlV.c = o.mc; if (o.mw) mlV.w = o.mw; if (o.md != null) mlV.d = o.md; }
       if (lvIn && o.lv && o.lv.length) lvIn.value = o.lv.join(', ');
@@ -5080,7 +5175,7 @@
       });
       var mm = menu(tplB, items, { cls: 'pm-tvm pm-tplm' }); if (mm) mm.style.minWidth = Math.max(200, tplB.offsetWidth) + 'px';
     };
-    pane.appendChild(panes.style);
+    pane.appendChild(panes[tabs[0][0]]);
     $('[data-x]', f).onclick = closeModal;
     f.onsubmit = function (e) {
       e.preventDefault();
@@ -5096,6 +5191,7 @@
         return { t: Math.round(keep), p: p.p == null ? null : pr };
       });
       if (coffIn && npts.length === 3) { var cv = parseFloat(String(coffIn.value).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; }).replace(/[,٬]/g, '')); if (!isFinite(cv)) bad = true; else npts[2] = { t: npts[0].t, p: npts[0].p + cv }; }
+      if (poo) { var pz = poo.prices(); if (!pz) bad = true; else npts = npts.map(function (p, i) { return i < 3 ? { t: p.t, p: pz[i] } : p; }); }
       if (bad) { toast(T('stBadPt')); return; }
       closeModal();
       mutate(sym, function (L) { L.forEach(function (x) { if (x.id === dd.id) { var keepS = x.s || {}; x.s = Object.assign({}, keepS, ns); if (!hv.length) delete x.s.hv; x.pts = npts; lastStyle = { c: x.s.c, w: x.s.w, d: x.s.d }; } }); });
