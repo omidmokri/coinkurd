@@ -1587,3 +1587,14 @@ html.pm-mob #pro .pm-li>.pm-la{flex:0 1 auto}
 #pro .pm-tplx{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;opacity:.55}#pro .pm-tplx:hover{opacity:1;background:#3a3a3a}#pro .pm-tplx .pm-ic{width:14px;height:14px}
 #pro.pm-light .pm-dset .pm-dfoot{border-top-color:#e0e3eb}
 #pro .pm-mbox.pm-tvdlg{width:min(400px,100%)}#pro .pm-tvdlg .pm-dset{min-width:0}#pro .pm-tvdlg .pm-dset .pm-dpane>div>.pm-drow:not(.pm-clv):not(.pm-tvck)>span:first-child{flex:0 0 108px}
+/* owner 2026-12-16: TradingView's Fib dialog — the 24 levels in two columns (tick, value, colour) and the Background slider */
+#pro .pm-dset .pm-fibg{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:6px 0 10px}
+#pro .pm-dset .pm-fibc{display:flex;align-items:center;gap:8px;min-width:0}
+#pro .pm-dset .pm-fibc input.pm-in{width:0;flex:1 1 auto;min-width:0;height:32px}
+#pro .pm-dset .pm-fibc .pm-tvlb{height:32px;padding:0 5px;flex:0 0 auto}
+#pro .pm-dset .pm-fibc.off input.pm-in,#pro .pm-dset .pm-fibc.off .pm-tvlb{opacity:.4}
+#pro .pm-dset .pm-fbbg .pm-rng{flex:0 1 130px;margin-inline-start:12px}
+#pro .pm-dset .pm-fboc .pm-tvsw i{background:linear-gradient(135deg,#f23645 50%,#089981 50%)!important}
+#pro .pm-dset .pm-fbln{height:32px;padding:0 8px;color:inherit}
+#pro .pm-dset .pm-drow.off{opacity:.45}
+#pro .pm-dset .pm-fibc input[type=checkbox],#pro .pm-dset .pm-fibtl>input[type=checkbox]{width:16px;height:16px;flex:0 0 16px;margin:0;accent-color:#2962ff}
