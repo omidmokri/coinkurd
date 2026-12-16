@@ -1,0 +1,902 @@
+{
+ "slug": "2026-12-16-measuring-volatility-spillovers-to-hedge-cross-asset-contagion",
+ "date": "2026-12-16",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-16T10:09:02+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX",
+  "NVDA",
+  "BTC",
+  "VIX",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 6984.58,
+   "chg_1d": -1.15,
+   "chg_1w": -3.29,
+   "chg_1m": -8.01,
+   "chg_1y": 1.21,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 25951.63,
+   "chg_1d": -1.37,
+   "chg_1w": -1.9,
+   "chg_1m": -8.26,
+   "chg_1y": 1.03,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-14",
+   "close": 123.62,
+   "chg_1d": -3.07,
+   "chg_1w": -5.54,
+   "chg_1m": -25.62,
+   "chg_1y": -31.68,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 24.61,
+   "chg_1d": 5.85,
+   "chg_1w": 5.8,
+   "chg_1m": 27.51,
+   "chg_1y": 49.33,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-14",
+   "close": 4.859,
+   "chg_1d": -0.49,
+   "chg_1w": -2.9,
+   "chg_1m": -4.78,
+   "chg_1y": 17.34,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-15",
+   "close": 44306.35,
+   "chg_1d": -3.13,
+   "chg_1w": -6.38,
+   "chg_1m": -32.2,
+   "chg_1y": -48.74,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7,
+     8
+    ],
+    [
+     9,
+     10,
+     8
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     12,
+     13
+    ],
+    [
+     14
+    ],
+    [
+     15
+    ]
+   ],
+   [
+    [
+     16
+    ],
+    [
+     17
+    ],
+    [
+     18,
+     19
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [
+     20,
+     21
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     2,
+     6,
+     9
+    ],
+    [
+     10
+    ],
+    [],
+    [
+     3
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "warn"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    12
+   ],
+   [
+    14
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "24.61 ÷ (1 + 27.51 ÷ 100)",
+      "result": "19.30",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "25951.63 ÷ (1 - 8.26 ÷ 100)",
+      "result": "28288.24",
+      "given": {}
+     },
+     {
+      "expr": "123.62 ÷ (1 - 25.62 ÷ 100)",
+      "result": "166.20",
+      "given": {}
+     },
+     {
+      "expr": "44306.35 ÷ (1 - 32.2 ÷ 100)",
+      "result": "65348.60",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "250.8 + 289.0",
+      "result": "539.8",
+      "given": {}
+     },
+     {
+      "expr": "298.2 + 135.9",
+      "result": "434.1",
+      "given": {}
+     },
+     {
+      "expr": "298.2 + 135.9 - 418.2",
+      "result": "15.9",
+      "given": {}
+     }
+    ],
+    [],
+    [
+     {
+      "expr": "24.61 ÷ 19.30",
+      "result": "1.28",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Measuring Volatility Spillovers to Hedge Cross Asset Contagion",
+   "dek": "Learn how to quantify systemic volatility transmission between technology equities and digital assets using variance decomposition matrices to protect multi-asset portfolios during market stress.",
+   "sections": [
+    {
+     "h": "The 2026 De-Risking Cascade: Unpacking the Concurrent Tech and Crypto Sell-Off",
+     "t": [
+      "On December 14, 2026, the S&P 500 closed at 6984.58 while the Nasdaq 100 fell to 25951.63. Concurrently, the Volatility Index rose to 24.61.",
+      "The Nasdaq 100 formed a technical death cross pattern, while both the Dow Jones Industrial Average and the Nasdaq turned negative for the year 2026.",
+      "Technology equities have suffered sharp valuation contractions. Nvidia closed at 123.62 on December 14, 2026. The stock has dropped 48% since October 6, shedding half of its market value in less than 50 trading days.",
+      "Crypto assets have exhibited parallel downward momentum. Bitcoin traded at 44306.35 on December 15, 2026, marking a 47% decline since October 6. Institutional capital outflows accelerated as investors pulled a net $777.8 million from US spot Bitcoin exchange-traded funds across four consecutive trading sessions. The broader crypto market capitalization adjusted to $1.683 trillion, with Bitcoin dominance standing at 53.30%.",
+      "Meanwhile, the US 10-year Treasury yield closed at 4.859% on December 14, 2026."
+     ]
+    },
+    {
+     "h": "The Science of Connectedness: Defining the Diebold-Yilmaz Volatility Spillover Index",
+     "t": [
+      "Vector Autoregression (VAR) systems capture dynamic interactions among multiple time series over time. Econometric research categorizes VAR methodology into reduced-form, recursive, and structural frameworks, proving their efficacy for data description and empirical forecasting.",
+      "Diebold and Yilmaz established measures of return and volatility spillovers. An empirical discovery of their work is that return spillovers display a gently increasing trend, whereas volatility spillovers display clear bursts.",
+      "The Diebold and Yilmaz directional spillover framework allows measuring directional volatility spillovers to determine whether a sector acts as a net transmitter or receiver of shocks."
+     ]
+    },
+    {
+     "h": "Empirical Research on Cross-Asset Contagion: Return vs Volatility Transmission",
+     "t": [
+      "Empirical research demonstrates that return and volatility spillovers escalate during periods of heightened economic turbulence. Crypto assets predominantly transmit spillovers to financial markets, though reversals occur during periods of financial stress.",
+      "Studies utilizing Time-Varying Parameter Vector Autoregression (TVP-VAR) models demonstrate that NFT markets act as volatility spillover receivers.",
+      "Research on pandemic-driven financial market spillovers identified pronounced directional spillovers transmitting to the Bitcoin market. Furthermore, research on multivariate GARCH-DCC models by Engle (2002) highlights how financial asset return volatility and comovement react asymmetrically to surprise fundamental announcements across stock and bond markets."
+     ]
+    },
+    {
+     "h": "Constructing a Rolling Variance Decomposition Matrix for Multi-Asset Portfolios",
+     "t": [
+      "Constructing an operational spillover index begins with fitting an N-asset Vector Autoregression model on log variance or realized volatility time series.",
+      "The core output of the model is the Generalized Forecast Error Variance Decomposition matrix. In this matrix, the diagonal elements represent the proportion of forecast error variance in an asset caused by its own historical shocks. The off-diagonal elements measure the percentage of variance in one asset attributable to shocks originating in another asset.",
+      "From the decomposition matrix, two directional metrics are calculated: Gross Volatility Transmitted (\"To Others\") and Gross Volatility Received (\"From Others\"). Subtracting received volatility from transmitted volatility yields Net Volatility Directionality. A positive net directional score identifies an asset as a systemic volatility transmitter, whereas a negative score identifies a volatility receiver.",
+      "Estimating high-dimensional VAR matrices introduces estimation instability. Statistical theory highlights the bias-variance tradeoff, where adding parameters increases model flexibility but raises parameter variance across sample sets. To address parameter distortion in high dimensions, researchers developed Bayesian VAR models with stochastic volatility and shrinkage priors."
+     ]
+    },
+    {
+     "h": "Worked Example: Calculating Net Volatility Directionality with Today's NVDA, BTC, and VIX Figures",
+     "t": [
+      "To quantify recent market stress, we first calculate the baseline levels of key financial variables prior to the recent one-month drawdowns. On December 14, 2026, the Volatility Index closed at 24.61 following a 27.51% monthly increase, establishing a baseline VIX level of 19.30 prior to the spike.",
+      "Similarly, benchmark equity and tech assets experienced sharp monthly adjustments. The Nasdaq 100 closed at 25951.63 after an 8.26% monthly decline, representing a prior level of 28288.24. Nvidia closed at 123.62 after a 25.62% monthly decline, reflecting a baseline level of 166.20. Bitcoin closed at 44306.35 on December 15, 2026, after a 32.20% monthly drop, corresponding to a prior level of 65348.60.",
+      "Institutional liquidity flows reflect this rapid de-risking. Over two sessions on December 14 and December 15, US spot Bitcoin ETFs experienced combined net withdrawals of $539.8 million, based on daily outflows of $289.0 million and $250.8 million respectively. By contrast, on December 8, aggregate net inflows reached $418.2 million, driven by $298.2 million into Fidelity's FBTC and $135.9 million into BlackRock's IBIT, which combined for $434.1 million before being offset by $15.9 million in outflows from other funds.",
+      "Suppose a portfolio manager evaluates a variance decomposition matrix for an equity and crypto portfolio.",
+      "To adjust position sizes dynamically during a volatility expansion, risk managers scale position sizes using the VIX surge ratio. Dividing the current VIX level of 24.61 by the baseline level of 19.30 produces a volatility expansion multiplier of 1.28."
+     ]
+    },
+    {
+     "h": "Practical Risk Management: Adjusting Tail Hedges and Avoiding Correlation Trap Errors",
+     "t": [
+      "Traders frequently fall into the correlation trap by relying on static Pearson correlation coefficients calculated during bull markets. In market sell-offs, linear correlation numbers degrade rapidly because cross-asset interactions become non-linear and asymmetrical.",
+      "Instead of hedging asset by asset based on nominal beta, tail hedges can target the net volatility transmitter identified in the variance decomposition matrix. If technology mega-caps transmit risk into digital assets, hedging the equity leg can address cross-asset contagion.",
+      "Re-estimate rolling Diebold-Yilmaz spillover matrices every 5 to 10 trading sessions during market drawdowns to detect directional regime shifts before rebalancing tail hedges."
+     ]
+    }
+   ],
+   "checklist": [
+    "Fit an N-variable Vector Autoregression model and extract the H-step generalized forecast error variance decomposition.",
+    "Compute gross transmitted volatility and gross received volatility for every constituent asset.",
+    "Derive Net Volatility Directionality to isolate systemic risk sources from asset-class receivers.",
+    "Scale target position sizes inversely against volatility expansion ratios during market stress events."
+   ],
+   "mistakes": [
+    "Relying on static linear correlation matrices during market sell-offs, which fails to capture non-linear volatility contagion.",
+    "Hedging volatility receiver assets instead of shorting or hedging the net volatility transmitter asset class.",
+    "Overfitting VAR models with too many variables without applying Bayesian shrinkage priors to control parameter variance."
+   ],
+   "terms": [
+    [
+     "Vector Autoregression (VAR)",
+     "A statistical model used to capture the relationship between multiple time series variables as they change over time."
+    ],
+    [
+     "Volatility Spillover Index",
+     "A measure of interdependence of asset volatilities."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "سنجش سرایت نوسان‌پذیری جهت پوشش ریسک سرایت سرتاسری دارایی‌ها",
+   "dek": "آموزش کمی‌سازی انتقال سیستماتیک نوسان‌پذیری بین سهام فناوری و دارایی‌های دیجیتال با استفاده از ماتریس‌های تجزیه واریانس، جهت محافظت از سبدهای دارایی چندگانه در شرایط فشار بازار.",
+   "sections": [
+    {
+     "h": "آبشار ریسک‌زدایی ۲۰۲۶: تحلیل فروش گسترده و هم‌زمان سهام فناوری و کریپتو",
+     "t": [
+      "در ۱۴ دسامبر ۲۰۲۶، شاخص S&P 500 در سطح 6984.58 بسته شد، در حالی که Nasdaq 100 به 25951.63 کاهش یافت. هم‌زمان، شاخص نوسان‌پذیری (VIX) به 24.61 افزایش یافت.",
+      "شاخص Nasdaq 100 الگوی تکنیکال تقاطع مرگ (death cross) را تشکیل داد، در حالی که هر دو شاخص Dow Jones Industrial Average و Nasdaq برای سال ۲۰۲۶ منفی شدند.",
+      "سهام بخش فناوری دچار انقباض شدید ارزش‌گذاری شده‌اند. ارزش سهام Nvidia در ۱۴ دسامبر ۲۰۲۶ در قیمت 123.62 بسته شد. این سهم از ۶ اکتبر تاکنون 48% افت کرده و نیمی از ارزش بازار خود را در کمتر از ۵۰ روز معاملاتی از دست داده است.",
+      "دارایی‌های کریپتو نیز شتاب نزولی موازی را نشان داده‌اند. Bitcoin در ۱۵ دسامبر ۲۰۲۶ در سطح 44306.35 معامله شد که نشان‌دهنده 47% کاهش از ۶ اکتبر است. خروج سرمایه نهادی شدت گرفت؛ زیرا سرمایه‌گذاران طی چهار جلسه معاملاتی متوالی، خالص $777.8 میلیون دلار از صندوق‌های قابل معامله پژوهشی (ETF) اسپات Bitcoin در آمریکا خارج کردند. ارزش کل بازار کریپتو به $1.683 تریلیون دلار تعدیل شد و دامیننس Bitcoin در سطح 53.30% قرار گرفت.",
+      "در همین حال، بازدهی اوراق ۱۰ ساله خزانه‌داری آمریکا در ۱۴ دسامبر ۲۰۲۶ در سطح 4.859% بسته شد."
+     ]
+    },
+    {
+     "h": "علم ارتباط‌پذیری: تعریف شاخص سرایت نوسان‌پذیری دیبولد-یلماز",
+     "t": [
+      "سیستم‌های خودرگرسیون برداری (VAR) تعاملات پویا میان چندین سری زمانی را در طول زمان ثبت می‌کنند. تحقیقات اقتصادسنجی روش‌شناسی VAR را به چارچوب‌های شکل-کاهش‌یافته، بازگشتی و ساختاری تقسیم می‌کنند که کارایی آن‌ها را در توصیف داده‌ها و پیش‌بینی تجربی به اثبات می‌رساند.",
+      "دیبولد و یلماز معیارهایی برای سرایت بازدهی و نوسان‌پذیری پایه‌گذاری کردند. یک یافته تجربی در کار آن‌ها این است که سرایت بازدهی روندی ملایم و صعودی دارد، در حالی که سرایت نوسان‌پذیری فوران‌های مشخصی را نشان می‌دهد.",
+      "چارچوب سرایت جهتی دیبولد و یلماز امکان سنجش سرایت‌های جهتی نوسان‌پذیری را فراهم می‌کند تا مشخص شود آیا یک بخش به عنوان فرستنده خالص یا گیرنده شوک عمل می‌کند."
+     ]
+    },
+    {
+     "h": "پژوهش‌های تجربی در مورد سرایت میان‌دارایی: انتقال بازدهی در برابر نوسان‌پذیری",
+     "t": [
+      "پژوهش‌های تجربی نشان می‌دهند که سرایت بازدهی و نوسان‌پذیری در دوره‌های تلاطم شدید اقتصادی تصاعدی می‌شود. دارایی‌های کریپتو عمدتاً سرایت را به بازارهای مالی منتقل می‌کنند، اگرچه در دوره‌های فشار مالی معکوس شدن اتفاق می‌افتد.",
+      "مطالعاتی که از مدل‌های خودرگرسیون برداری با پارامترهای متغیر در زمان (TVP-VAR) استفاده می‌کنند نشان می‌دهند که بازارهای NFT به عنوان گیرندگان سرایت نوسان‌پذیری عمل می‌کنند.",
+      "پژوهش‌ها روی سرایت بازارهای مالی ناشی از همه‌گیری، سرایت‌های جهتی شدیدی را شناسایی کردند که به بازار Bitcoin منتقل می‌شدند. علاوه بر این، پژوهش‌های انجام‌شده روی مدل‌های multivariate GARCH-DCC توسط Engle (2002) برجسته می‌سازد که چگونه نوسان‌پذیری بازدهی دارایی‌های مالی و حرکت هم‌زمان آن‌ها در بازارهای سهام و اوراق قرضه واکنش نامتقارنی به اخبار ناگهانی بنیادی نشان می‌دهند."
+     ]
+    },
+    {
+     "h": "ساخت ماتریس تجزیه واریانس غلتان برای سبدهای دارایی چندگانه",
+     "t": [
+      "ساخت یک شاخص سرایت عملیاتی با برازش مدل خودرگرسیون برداری N-دارایی روی سری‌های زمانی لگاریتم واریانس یا نوسان‌پذیری محقق‌شده آغاز می‌شود.",
+      "خروجی اصلی این مدل، ماتریس تجزیه واریانس خطای پیش‌بینی تعمیم‌یافته است. در این ماتریس، عناصر روی قطر اصلی نشان‌دهنده سهمی از واریانس خطای پیش‌بینی یک دارایی است که ناشی از شوک‌های تاریخی خود آن است. عناصر غیرقطری، درصد واریانسی از یک دارایی را می‌سنجند که قابل انتساب به شوک‌های منشأگرفته از دارایی دیگر است.",
+      "از ماتریس تجزیه، دو معیار جهتی محاسبه می‌شود: نوسان‌پذیری ناخالص منتقل‌شده (\"به دیگران\") و نوسان‌پذیری ناخالص دریافت‌شده (\"از دیگران\"). تفریق نوسان‌پذیری دریافت‌شده از نوسان‌پذیری منتقل‌شده، جهت‌داری خالص نوسان‌پذیری را به دست می‌دهد. امتیاز جهتی خالص مثبت، یک دارایی را به عنوان فرستنده نوسان‌پذیری سیستماتیک شناسایی می‌کند، در حالی که امتیاز منفی، گیرنده نوسان‌پذیری را مشخص می‌سازد.",
+      "برآورد ماتریس‌های VAR ابعاد بالا باعث ایجاد ناپایداری در برآورد می‌شود. تئوری آماری بر تبادل موازنه میان تورش و واریانس تأکید دارد، جایی که افزودن پارامترها انعطاف‌پذیری مدل را افزایش می‌دهد اما واریانس پارامترها را در مجموعه‌های نمونه بالا می‌برد. برای حل مشکل سوگیری پارامترها در ابعاد بالا، محققان مدل‌های VAR بیزی را با نوسان‌پذیری تصادفی و توزیع‌های پیشین انقباضی توسعه دادند."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: محاسبة جهت‌داری خالص نوسان‌پذیری با ارقام امروز NVDA، BTC و VIX",
+     "t": [
+      "برای کمی‌سازی فشار اخیر بازار، ابتدا سطوح پایه متغیرهای کلیدی مالی را پیش از افت‌های یک‌ماهه اخیر محاسبه می‌کنیم. در ۱۴ دسامبر ۲۰۲۶، شاخص نوسان‌پذیری در پی یک افزایش ماهانه 27.51 درصدی در سطح 24.61 بسته شد و سطح پایه VIX قبل از جهش را روی 19.30 تثبیت کرد.",
+      "به همین ترتیب، دارایی‌های شاخص سهام و فناوری تعدیل‌های شدید ماهانه‌ای را تجربه کردند. شاخص Nasdaq 100 پس از افت ماهانه 8.26 درصدی در سطح 25951.63 بسته شد که نشان‌دهنده سطح قبلی 28288.24 است. سهام Nvidia پس از افت ماهانه 25.62 درصدی در level 123.62 بسته شد که منعکس‌کننده سطح پایه 166.20 است. شاخص Bitcoin در ۱۵ دسامبر ۲۰۲۶ پس از ریزش ماهانه 32.20 درصدی در سطح 44306.35 بسته شد که معادل سطح قبلی 65348.60 است.",
+      "جریان‌های نقدینگی نهادی منعکس‌کننده این ریسک‌زدایی سریع هستند. طی دو جلسه در ۱۴ دسامبر و ۱۵ دسامبر، ETFهای اسپات Bitcoin در آمریکا خروج خالص مجموعاً $539.8 میلیون دلار را براساس خروج روزانه به ترتیب $289.0 میلیون دلار و $250.8 میلیون دلار تجربه کردند. در مقابل، در ۸ دسامبر، مجموع ورود خالص سرمایه به $418.2 میلیون دلار رسید که ناشی از ورود $298.2 میلیون دلار به FBTC متعلق به Fidelity و $135.9 میلیون دلار به IBIT متعلق به BlackRock بود، که در مجموع $434.1 میلیون دلار را تشکیل داد پیش از آنکه با $15.9 میلیون دلار خروج از سایر صندوق‌ها خنثی شود.",
+      "فرض کنید یک مدیر سبد، ماتریس تجزیه واریانس را برای سبدی از سهام و کریپتو ارزیابی می‌کند.",
+      "برای تعدیل پویا و پویای اندازه موقعیت‌ها در زمان گسترش نوسان‌پذیری، مدیران ریسک مقیاس اندازه موقعیت‌ها را با استفاده از نسبت جهش VIX تنظیم می‌کنند. تقسیم سطح فعلی VIX یعنی 24.61 بر سطح پایه 19.30 ضریب گسترش نوسان‌پذیری 1.28 را به دست می‌دهد."
+     ]
+    },
+    {
+     "h": "مدیریت ریسک کاربردی: تعدیل پوشش‌های ریسک دم‌دراز و اجتناب از خطاهای تله همبستگی",
+     "t": [
+      "معامله‌گران مکرراً با اتکا به ضریب همبستگی پیرسون ایستا که در بازارهای صعودی محاسبه شده است، در تله همبستگی می‌افتند. در ریزش‌های بازار، ارقام همبستگی خطی به سرعت ناکارآمد می‌شوند زیرا تعاملات میان‌دارایی غیرخطی و نامتقارن می‌شوند.",
+      "به جای پوشش دارایی به دارایی بر اساس بتا نامی، پوشش‌های ریسک دم‌دراز (tail hedges) می‌توانند فرستنده خالص نوسان‌پذیری را که در ماتریس تجزیه واریانس شناسایی شده است هدف قرار دهند. اگر سهام بزرگ فناوری ریسک را به دارایی‌های دیجیتال منتقل می‌کنند، پوشش ریسک ضلع سهام می‌تواند سرایت میان‌دارایی را مهار کند.",
+      "ماتریس‌های سرایت دیبولد-یلماز غلتان را هر ۵ تا ۱۰ جلسه معاملاتی در طول افت‌های بازار بازبرآورد کنید تا تغییرات رژیم جهتی را قبل از بازتوزین پوشش‌های ریسک دم‌دراز شناسایی نمایید."
+     ]
+    }
+   ],
+   "checklist": [
+    "برازش یک مدل خودرگرسیون برداری N-متغیره و استخراج تجزیه واریانس خطای پیش‌بینی تعمیم‌یافته H-گامی.",
+    "محاسبه نوسان‌پذیری ناخالص منتقل‌شده و نوسان‌پذیری ناخالص دریافت‌شده برای هر یک از دارایی‌های تشکیل‌دهنده.",
+    "استخراج جهت‌داری خالص نوسان‌پذیری برای جداسازی منابع ریسک سیستماتیک از دارایی‌های گیرنده.",
+    "مقیاس‌بندی معکوس اندازه موقعیت‌های هدف نسبت به نسبت‌های گسترش نوسان‌پذیری در طول رویدادهای فشار بازار."
+   ],
+   "mistakes": [
+    "اتکا به ماتریس‌های همبستگی خطی ایستا در طول ریزش‌های بازار، که در ثبت سرایت غیرخطی نوسان‌پذیری ناموفق هستند.",
+    "پوشش ریسک دارایی‌های گیرنده نوسان‌پذیری به جای شورت کردن یا پوشش ریسک کلاس دارایی فرستنده خالص نوسان‌پذیری.",
+    "بیش‌برازش (overfitting) مدل‌های VAR با متغیرهای بیش از حد بدون اعمال توزیع‌های پیشین انقباضی بیزی برای کنترل واریانس پارامتر."
+   ],
+   "terms": [
+    [
+     "Vector Autoregression (VAR)",
+     "یک مدل آماری که برای ثبت رابطه بین چندین متغیر سری زمانی در طول زمان استفاده می‌شود."
+    ],
+    [
+     "Volatility Spillover Index",
+     "معیاری برای سنجش وابستگی متقابل نوسان‌پذیری دارایی‌ها."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانی پەڕینەوەی جێگیریی دارایی بۆ بەپەرژینکردنی بڵاوبوونەوەی مەترسی لە نێوان سەرمایە جیاوازەکاندا",
+   "dek": "فێربە چۆن بڕی گواستنەوەی جێگیریی سیستەمی لە نێوان پشکەکانی تەکەنۆلۆژیا و سەرمایە دیجیتاڵییەکان دەستنیشان دەکەیت بەکارهێنانی ماتریسی شیکردنەوەی جیاوازی (variance decomposition matrices) بۆ پاراستنی پۆرتفۆلیۆی فرە-سەرمایە لە کاتی پەستانی بازاڕدا.",
+   "sections": [
+    {
+     "h": "کاسکەیدی کەمکردنەوەی مەترسیی ٢٠٢٦: شیکردنەوەی دابەزینی هاوکاتی تەکەنۆلۆژیا و کریپتۆ",
+     "t": [
+      "لە ١٤ی کانونی یەکەمی ٢٠٢٦، شاخصی S&P 500 لە 6984.58 داخرایەوە لە کاتێکدا Nasdaq 100 دابەزی بۆ 25951.63. لە هەمان کاتدا، شاخصی Volatility Index زیادی کرد بۆ 24.61.",
+      "شاخصی Nasdaq 100 شێوازی تەکنیکی death crossی پێکهێنا، لە کاتێکدا هەردوو Dow Jones Industrial Average و Nasdaq بۆ ساڵی ٢٠٢٦ بوونە نێگەتیڤ.",
+      "پشکەکانی تەکەنۆلۆژیا تووشی دابەزینی توندی نرخ بوونەتەوە. Nvidia لە ١٤ی کانونی یەکەمی ٢٠٢٦ لە 123.62 داخرایەوە. ئەم پشکە لە ٦ی تشرینی یەکەمەوە بە ڕێژەی 48% دابەزیوە، و نیوەی بەهای بازاڕیی خۆی لە کەمتر لە ٥٠ ڕۆژی مامەڵەکردندا لەدەستداوە.",
+      "سەرمایەکانی کریپتۆ شوێنکەوتەی هەمان ئاڕاستەی دابەزین بوون. Bitcoin لە ١٥ی کانونی یەکەمی ٢٠٢٦ لە 44306.35 مامەڵەی پێوەکرا، کە دابەزینی 47% نیشان دەدات لە ٦ی تشرینی یەکەمەوە. دەرهێنانی سەرمایەی دامەزراوەیی خێراتر بوو کاتێک وەبەرهێنەران بە تێکڕای $777.8 ملیۆن دۆلاریان لە صندوقەکانی ETFی بەپەلەی Bitcoin لە ئەمریکا لە چوار ڕۆژی یەکبەدوایەکی مامەڵەکردندا کشاندەوە. بەهای گشتیی بازاڕی کریپتۆ بۆ $1.683 تریلیۆن ڕێکخرا، بە ڕێژەی باڵادەستیی Bitcoin کە 53.30% بوو.",
+      "لە هەمان کاتدا، بەروبومی سەندەقی ١٠ ساڵەی گەنجینەی ئەمریکا لە ١٤ی کانونی یەکەمی ٢٠٢٦ لە 4.859% داخرایەوە."
+     ]
+    },
+    {
+     "h": "زانستی بەستراوەیی: پێناسەکردنی شاخصی پەڕینەوەی جێگیریی Diebold-Yilmaz",
+     "t": [
+      "سیستەمەکانی Vector Autoregression (VAR) کاتیگۆریی کارلێکە داینامیکییەکان لە نێوان چەندین زنجیرەی کاتیدا دەگرن. توێژینەوە ئابوورییەکان میتۆدۆلۆژیی VAR دابەش دەکەن بۆ چوارچێوەکانی reduced-form، recursive، و structural، کە کارایی خۆیان بۆ وەسفکردنی داتا و پێشبینیکردنی پراکتیکی سەلماندووە.",
+      "Diebold و Yilmaz پێوەرەکانی پەڕینەوەی گەڕانەوە (return spillovers) و جێگیرییان (volatility spillovers) دامەزراند. دۆزینەوەیەکی جێبەجێکراوی کارەکانیان ئەوەیە کە پەڕینەوەی گەڕانەوە ئاڕاستەیەکی بەرەبەرە زیادکەر نیشان دەدات، لە کاتێکدا پەڕینەوەی جێگیری تەقینەوەی ڕوون نیشان دەدات.",
+      "چوارچێوەی پەڕینەوەی ئاڕاستەییی Diebold و Yilmaz ڕێگە دەدات بە پێوانی پەڕینەوەی جێگیریی ئاڕاستەیی بۆ دیاریکردنی ئەوەی ئایا کەرتێک وەکو نێرەر یان وەرگری پاکی شوکەکان کار دەکات."
+     ]
+    },
+    {
+     "h": "توێژینەوەی جێبەجێکراو لەسەر بڵاوبوونەوەی مەترسی لە نێوان سەرمایەکاندا: گواستنەوەی گەڕانەوە بەرامبەر جێگیری",
+     "t": [
+      "توێژینەوە جێبەجێکراوەکان نیشانی دەدەن کە پەڕینەوەی گەڕانەوە و جێگیری زۆرتر دەبن لە کاتەکانی ئاڵۆزیی ئابووریدا. سەرمایەکانی کریپتۆ زیاتر پەڕینەوە بۆ بازاڕە داراییەکان دەگوێزنەوە، ئەگەرچی پێچەوانەبوونەوەش ڕوو دەدات لە کاتەکانی پەستانی داراییدا.",
+      "ئەو توێژینەوانەی مۆدێلەکانی Time-Varying Parameter Vector Autoregression (TVP-VAR) بەکاردێنن نیشانی دەدەن کە بازاڕەکانی NFT وەکو وەرگری پەڕینەوەی جێگیری کار دەکەن.",
+      "توێژینەوە لەسەر پەڕینەوەی بازاڕی دارایی بەهۆی پەتای جیهانییەوە پەڕینەوەی ئاڕاستەییی بەهێزی دەستنیشان کرد کە بۆ بازاڕی Bitcoin دەگوێزرایەوە. جگە لەوەش، توێژینەوە لەسەر مۆدێلەکانی multivariate GARCH-DCC لەلایەن Engle (2002) تیشک دەخاتە سەر ئەوەی چۆن جێگیریی گەڕانەوە و هاوڕێڕەویی سەرمایە داراییەکان بە شێوەیەکی ناهاوتەریب بەرامبەر ڕاگەیاندنە بنەڕەتییە نەپێکراوەکان کاردانەوە نیشان دەدەن لە نێوان بازاڕەکانی پشک و سەندەقدا."
+     ]
+    },
+    {
+     "h": "دروستکردنی ماتریسی شیکردنەوەی جیاوازیی جووڵاو بۆ پۆرتفۆلیۆی فرە-سەرمایە",
+     "t": [
+      "دروستکردنی شاخصێکی پەڕینەوەی کارا بە گونجاندنی مۆدێلی Vector Autoregression بۆ N-سەرمایە لەسەر زنجیرەی کاتیی log variance یان جێگیریی بەدیهاتوو دەست پێدەکات.",
+      "دەستکەوتی سەرەکیی مۆدێلەکە ماتریسی Generalized Forecast Error Variance Decompositionە. لەم ماتریسەدا، توخمە دیاگۆناڵەکان ڕێژەی جیاوازیی هەڵەی پێشبینیکردن لە سەرمایەیەکدا نیشان دەدەن کە بەهۆی شوکە مێژووییەکانی خۆیەوە ڕوویان داوە. توخمەکانی دەرەوەی دیاگۆناڵ ڕێژەی سەدیی جیاوازی لە سەرمایەیەکدا دەپێون کە بۆ شوکە سەرچاوەگرتووەکان لە سەرمایەیەکی ترەوە دەگەڕێنەوە.",
+      "لە ماتریسی شیکردنەوەکەوە، دوو پێوەری ئاڕاستەیی حیساب دەکرێن: تێکڕای جێگیریی گوازراوە (\"To Others\") و تێکڕای جێگیریی وەرگیراو (\"From Others\"). دەرکردنی جێگیریی وەرگیراو لە جێگیریی گوازراوە ئەنجامی ئاڕاستەییی جێگیریی پاک (Net Volatility Directionality) بەدەستەوە دەدات. نمرەی ئاڕاستەییی پاکی پۆزەتیڤ سەرمایەیەک وەکو نێرەری جێگیریی سیستەمی دیاری دەکات، لە کاتێکدا نمرەی نێگەتیڤ وەرگری جێگیری دیاری دەکات.",
+      "خەمڵاندنی ماتریسەکانی VARی بەرز-ڕەهەند دەبێتە هۆی نادڵنیایی لە خەمڵاندندا. تیۆریی ئاماری تیشک دەخاتە سەر هاوسەنگیی نێوان bias-variance، کە تێیدا زیادکردنی پارامەتەرەکان نەرمی مۆدێل زیاد دەکات بەڵام جیاوازیی پارامەتەر لە نێوان کۆمەڵە نموونەکاندا بەرز دەکاتەوە. بۆ چارەسەرکردنی تێکچوونی پارامەتەر لە ڕەهەندە بەرزەکاندا، توێژەران مۆدێلەکانی Bayesian VARیان گەشە پێداوە بە جێگیریی سستۆکاستیک و shrinkage priors."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسێسکراو: حیسابکردنی ئاڕاستەییی جێگیریی پاک بە ئامارەکانی ئیمرۆیی NVDA، BTC، و VIX",
+     "t": [
+      "بۆ ژمارەییکردنی پەستانی دوایی بازاڕ، سەرەتا ئاستە بنەڕەتییەکانی گۆڕاوە داراییە سەرەکییەکان پێش دابەزینەکانی مانگی ڕابردوو حیساب دەکەین. لە ١٤ی کانونی یەکەمی ٢٠٢٦، Volatility Index لە 24.61 داخرایەوە بەدوای زیابوونی مانگانەی 27.51%، کە ئاستی بنەڕەتیی VIXی لە 19.30 دامەزراند پێش بەرزبوونەوەکە.",
+      "بە هەمان شێوە، سەرمایەکانی پشک و تەکەنۆلۆژیا تووشی ڕێکخستنی توندی مانگانە بوونەوە. Nasdaq 100 لە 25951.63 داخرایەوە دوای دابەزینی مانگانەی 8.26%، کە ئاستی پێشتری 28288.24 بوو. Nvidia لە 123.62 داخرایەوە دوای دابەزینی مانگانەی 25.62%، کە ئاستی بنەڕەتیی 166.20 نیشان دەدات. Bitcoin لە 44306.35 لە ١٥ی کانونی یەکەمی ٢٠٢٦ داخرایەوە دوای دابەزینی مانگانەی 32.20%، کە ڕێک دەکەوێت لەگەڵ ئاستی پێشتری 65348.60.",
+      "ڕەوتی نەقدینەی دامەزراوەیی ڕەنگدانەوەی سەریع کەمکردنەوەی مەترسییە. لە ماوەی دوو دانیشتندا لە ١٤ و ١٥ی کانونی یەکەم، صندوقەکانی ETFی بەپەلەی Bitcoin لە ئەمریکا کشاندنەوەی تێکڕای پاکی $539.8 ملیۆن دۆلاریان بەخۆیەوە بینی، بەپێی دەرهێنانی ڕۆژانەی $289.0 ملیۆن و $250.8 ملیۆن بە دوای یەکدا. بە پێچەوانەوە، لە ٨ی کانونی یەکەم، کۆی هاتنەژوورەوەی پاک گەیشتە $418.2 ملیۆن، بە هۆی $298.2 ملیۆن بۆ FBTCی Fidelity و $135.9 ملیۆن بۆ IBITی BlackRock، کە پێکەوە بوونە $434.1 ملیۆن پێش ئەوەی هاوسەنگ بێتەوە بە کشاندنەوەی $15.9 ملیۆن لە صندوقەکانی تر.",
+      "فەرز بکە بەڕێوەبەری پۆرتفۆلیۆیەک ماتریسی شیکردنەوەی جیاوازی بۆ پۆرتفۆلیۆیەکی پشک و کریپتۆ هەڵدەسەنگێنێت.",
+      "بۆ ڕێکخستنی داینامیکیی قەبارەی پۆستەکان لە کاتی فراوانبوونی جێگیریدا، بەڕێوەبەرانی مەترسی قەبارەی پۆستەکان دەپێون بەکارهێنانی ڕێژەی بەرزبوونەوەی VIX. دابەشکردنی ئاستی ئێستای VIX کە 24.61ە بەسەر ئاستی بنەڕەتیی 19.30دا، جۆرپێکەری فراوانبوونی جێگیریی 1.28 بەدەستەوە دەدات."
+     ]
+    },
+    {
+     "h": "بەڕێوەبردنی مەترسیی پراکتیکی: ڕێکخستنی بەپەرژینکردنی مەترسیی کەکڵە و دوورکەوتنەوە لە هەڵەکانی تەڵەی پەیوەندی (Correlation Trap)",
+     "t": [
+      "مامەڵەکاران زۆرجار دەکەونە تەڵەی پەیوەندییەوە بە پشتبەستن بە هاوکۆڵکەی پەیوەندیی ستاتیکی Pearson کە لە بازاڕە سەردەکەوتووەکاندا (bull markets) حیساب کراون. لە دابەزینەکانی بازاڕدا، ژمارەکانی پەیوەندیی هێڵی بە خێرایی تێکدەچن چونکە کارلێکەکانی نێوان سەرمایەکان دەبنە نا-هێڵی و ناهاوتەریب.",
+      "لە بەجێی بەپەرژینکردنی سەرمایە بە سەرمایە لەسەر بنەمای بەتای نیشندراو، بەپەرژینکردنی مەترسیی کەکڵە (tail hedges) دەکرێت ئامانجیان نێرەری جێگیریی پاک بێت کە لە ماتریسی شیکردنەوەی جیاوازیدا دیاری کراوە. ئەگەر پشکە گەورەکانی تەکەنۆلۆژیا مەترسی بگوێزنەوە بۆ سەرمایە دیجیتاڵییەکان، بەپەرژینکردنی قاچی پشکەکان دەتوانێت ڕووبەڕووی بڵاوبوونەوەی مەترسی لە نێوان سەرمایەکاندا ببێتەوە.",
+      "دووبارە ماتریسەکانی پەڕینەوەی Diebold-Yilmazی جووڵاو لە هەر ٥ بۆ ١٠ دانیشتنی مامەڵەکردندا لە کاتی دابەزینەکانی بازاڕدا بخەمڵێنەرەوە بۆ ئاشکراکردنی گۆڕانکارییەکانی ئاڕاستەی ڕژێم پێش دووبارە هاوسەنگکردنەوەی بەپەرژینکردنی مەترسیی کەکڵە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گوانجاندنی مۆدێلی Vector Autoregressionی N-گۆڕاو و دەرهێنانی شیکردنەوەی جیاوازیی هەڵەی پێشبینیکردنی گشتێنراوی H-هەنگاو.",
+    "حیسابکردنی تێکڕای جێگیریی گوازراوە و تێکڕای جێگیریی وەرگیراو بۆ هەر سەرمایەیەکی پێکهێنەر.",
+    "بەدەستهێنانی ئاڕاستەییی جێگیریی پاک بۆ جیاکردنەوەی سەرچاوەکانی مەترسیی سیستەمی لە وەرگرەکانی جۆری سەرمایە.",
+    "پێوانەکردنی قەبارەی پۆستە ئامانجدارەکان بە شێوەیەکی پێچەوانە بەرامبەر ڕێژەکانی فراوانبوونی جێگیری لە کاتی ڕووداوەکانی پەستانی بازاڕدا."
+   ],
+   "mistakes": [
+    "پشتبەستن بە ماتریسەکانی پەیوەندیی هێڵیی ستاتیک لە کاتی دابەزینی بازاڕدا، کە ناتوانێت بڵاوبوونەوەی جێگیریی نا-هێڵی بگرێت.",
+    "بەپەرژینکردنی سەرمایەکانی وەرگری جێگیری لە بەجێی هەڵگرتنی پۆستە کورتەکان (shorting) یان بەپەرژینکردنی جۆری سەرمایەی نێرەری جێگیریی پاک.",
+    "زیادڕۆیی لە گونجاندنی مۆدێلەکانی VAR بە چەندین گۆڕاوەوە بێ بەکارهێنانی Bayesian shrinkage priors بۆ کۆنتڕۆڵکردنی جیاوازیی پارامەتەرەکان."
+   ],
+   "terms": [
+    [
+     "Vector Autoregression (VAR)",
+     "مۆدێلێکی ئامارییە بەکاردێت بۆ گرتنی پەیوەندیی نێوان چەندین گۆڕاوی زنجیرەی کاتی کاتێک لە ماوەی کاتدا گۆڕانکارییان بەسەردا دێت."
+    ],
+    [
+     "Volatility Spillover Index",
+     "پێوەرێکە بۆ پاشکۆیی و بەستراوەیی جێگیریی سەرمایەکان."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 6984.58 on 2026-12-14; change over 1 day: -1.15%; change over 1 week: -3.29%; change over 1 month: -8.01%; change over 1 year: 1.21%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T10:01:18+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 25951.63 on 2026-12-14; change over 1 day: -1.37%; change over 1 week: -1.9%; change over 1 month: -8.26%; change over 1 year: 1.03%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T10:01:18+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 24.61 on 2026-12-14; change over 1 day: 5.85%; change over 1 week: 5.8%; change over 1 month: 27.51%; change over 1 year: 49.33%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T10:01:19+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Dow and Nasdaq turn negative for 2026 as sellers seize control of the stock market",
+   "url": "https://www.marketwatch.com/story/dow-and-nasdaq-turn-negative-for-2026-as-sellers-seize-control-of-the-stock-market-841cfe05?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by MarketWatch on 2026-12-15T21:04: Dow and Nasdaq turn negative for 2026 as sellers seize control of the stock market",
+   "checked": {
+    "at": "2026-12-16T10:01:39+00:00",
+    "status": 401
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Nasdaq-100 forms ‘death cross’ in worrying sign for tech stocks",
+   "url": "https://www.marketwatch.com/story/nasdaq-100-forms-death-cross-in-worrying-sign-for-tech-stocks-7309ae68?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by MarketWatch on 2026-12-15T20:23: Nasdaq-100 forms ‘death cross’ in worrying sign for tech stocks",
+   "checked": {
+    "at": "2026-12-16T10:01:39+00:00",
+    "status": 401
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 123.62 on 2026-12-14; change over 1 day: -3.07%; change over 1 week: -5.54%; change over 1 month: -25.62%; change over 1 year: -31.68%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T10:01:18+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia’s stock has officially shed 50% in less than 50 trading days: ‘We think it will be hard for a while’",
+   "url": "https://www.marketwatch.com/story/nvidias-stock-has-officially-shed-50-in-less-than-50-trading-days-we-think-it-will-be-hard-for-a-while-781ee437?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by MarketWatch on 2026-12-15T22:20: Nvidia’s stock has officially shed 50% in less than 50 trading days: ‘We think it will be hard for a while’",
+   "checked": {
+    "at": "2026-12-16T10:01:39+00:00",
+    "status": 401
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin is down 47% while Nvidia is down 48% — Is this a coincidence?",
+   "url": "https://ambcrypto.com/bitcoin-is-down-47-while-nvidia-is-down-48-is-this-a-coincidence/",
+   "publisher": "AMBCrypto",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by AMBCrypto on 2026-12-16T09:00: Bitcoin is down 47% while Nvidia is down 48% — Is this a coincidence?. The article's own text: Bitcoin and Nvidia have both dropped by nearly 50% since October. A 20% U.S market fall and a hit to Tether's reserves is also possible... Market Cap: $1.683T Bitcoin Dominance: 53.30% 24h Market Cap Change: $-4.29 Bitcoin is down 47% while Nvidia is down 48% — Is this a coincidence? Both are down nearly 50% since 6th October. Written by Written by Samyukhtha L KM Reviewed by Reviewed by Jibin Mathew George Updated 04:00 EST December 16, 2026 Share Share https://ambcrypto.com/bitcoin-is-down-47-while-nvidia-is-down-48-is-this-a-coincidence/ Share https://ambcrypto.com/bitcoin-is-down-47-while-nvidia-is-down-48-is-this-a-coincidence/ show = window.scrollY > 200) \" class=\"col-span-full w-full\"> Back to Top Bitcoin [BTC] and Nvidia have been falling together for a while now, almost step for step. This is a potential warning for the stock market. Since 6th October, BTC’s value has dropped by 47%. Nvidia is down by 48%. The latter has led the way, falling through November in the wake of the Jensen Huang episode. BTC held up a bit better, until it got caught up with the cybersecurity-related drops in December. Many big Bitcoin miners have spent the past two years turning their sites into AI data centers. The power deals and the cooling was all built for mining and is now being rented out to GPUs. Bloomberg Intelligence’s Mike McGlone thinks Bitcoin might be the canary in the coal…",
+   "checked": {
+    "at": "2026-12-16T10:01:39+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-15",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 44306.35 on 2026-12-15; change over 1 day: -3.13%; change over 1 week: -6.38%; change over 1 month: -32.2%; change over 1 year: -48.74%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T10:01:19+00:00",
+    "status": 202
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "How four sessions erased 96% of Bitcoin’s $809M in ETF inflows",
+   "url": "https://crypto.news/how-four-sessions-erased-96-of-bitcoins-809m-in-etf-inflows/",
+   "publisher": "crypto.news",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by crypto.news on 2026-12-16T09:02: How four sessions erased 96% of Bitcoin’s $809M in ETF inflows. The article's own text: Bitcoin tested $45,000 as US spot ETFs shed $778 million in four sessions. Fund data shows how BlackRock and Fidelity drove most of the reversal in flows. Bitcoin traded near $45,000 on Dec. 16 after investors pulled a net $777.8 million from US spot Bitcoin exchange-traded funds over four trading sessions. The withdrawals erased most of the $809.3 million that flowed into the funds during the previous three sessions, as Bitcoin gave up its run above $50,000. Farside Investors’ flow table gives the dollar value of the reversal one fund at a time. Its Dec. 15 row showed $250.8 million in net withdrawals across reported funds, following $289 million on Dec. 14. One fund still had a dash in both rows when checked, so those totals describe the reported entries in the tracker’s snapshot. Bitcoin’s market snapshot put it near $45,000 on Wednesday, after the token traded near $44,500 during Tuesday’s selloff . Putting a US fund session next to a continuously traded price makes it possible to see when the two moved together and where their timelines come apart. The strongest day in the sequence was Dec. 8, when Farside recorded $418.2 million of net inflows. Fidelity’s FBTC supplied $298.2 million and BlackRock’s IBIT added $135.9 million. Other funds offset part of those two contributions, leaving the aggregate below their combined inflow. The recovery was already uneven. On Dec. 7,…",
+   "checked": {
+    "at": "2026-12-16T10:01:39+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.859 on 2026-12-14; change over 1 day: -0.49%; change over 1 week: -2.9%; change over 1 month: -4.78%; change over 1 year: 17.34%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T10:01:19+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Vector autoregression",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vector_autoregression",
+   "date": "2026-11-29",
+   "excerpt": "Vector autoregression (VAR) is a statistical model used to capture the relationship between multiple quantities as they change over time. VAR is a type of stochastic process model. VAR models generalize the single-variable (univariate) autoregressive model by allowing for multivariate time series. VAR models are often used in economics and the natural sciences.",
+   "checked": {
+    "at": "2026-12-16T10:01:39+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Vector Autoregressions",
+   "url": "https://doi.org/10.1257/jep.15.4.101",
+   "publisher": "The Journal of Economic Perspectives",
+   "authors": [
+    "James H. Stock",
+    "Mark W. Watson"
+   ],
+   "date": "2001",
+   "cited_by": 2030,
+   "excerpt": "This paper critically reviews the use of vector autoregressions (VARs) for four tasks: data description, forecasting, structural inference, and policy analysis. The paper begins with a review of VAR analysis, highlighting the differences between reduced-form VARs, recursive VARs and structural VARs. A three variable VAR that includes the unemployment rate, price inflation and the short term interest rate is used to show how VAR methods are used for the four tasks. The paper concludes that VARs have proven to be powerful and reliable tools for data description and forecasting, but have been less useful for structural inference and policy analysis.",
+   "checked": {
+    "at": "2026-12-16T10:01:40+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Measuring Financial Asset Return and Volatility Spillovers, with Application to Global Equity Markets",
+   "url": "https://doi.org/10.1111/j.1468-0297.2008.02208.x",
+   "publisher": "The Economic Journal",
+   "authors": [
+    "Francis X. Diebold",
+    "Kamil Yılmaz"
+   ],
+   "date": "2008",
+   "cited_by": 3815,
+   "excerpt": "We provide a simple and intuitive measure of interdependence of asset returns and/or volatilities. In particular, we formulate and examine precise and separate measures of return spillovers and volatility spillovers. Our framework facilitates study of both non‐crisis and crisis episodes, including trends and bursts in spillovers; both turn out to be empirically important. In particular, in an analysis of 19 global equity markets from the early 1990s to the present, we find striking evidence of divergent behaviour in the dynamics of return spillovers vs. volatility spillovers: return spillovers display a gently increasing trend but no bursts, whereas volatility spillovers display no trend but clear bursts.",
+   "checked": {
+    "at": "2026-12-16T10:01:40+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "The spillover effects of tourism receipts, political risk, real exchange rate, and trade indicators in Turkey",
+   "url": "https://doi.org/10.1002/jtr.2307",
+   "publisher": "International Journal of Tourism Research",
+   "authors": [
+    "Uju Violet Alola",
+    "Serdar Çöp",
+    "Andrew Adewale Alola"
+   ],
+   "date": "2019",
+   "cited_by": 74,
+   "excerpt": "In examining the spillover effects of tourism receipts and the uncertainty‐induced factors in Turkey, this study examines the spillover effects of tourism receipts and related sources of uncertainties from trade‐ and political‐related factors. Using the novelty of Diebold and Yilmaz “Better to give than to receive: Predictive directional measurement of volatility spillovers” approach, the study reveals that tourism receipts have a net spillover of 4.1%, thus indicating that the country's tourism industry received a significant shock. Spillover effects from other variables are observed, thus suggesting a hedging policy mechanism for the country's tourism sector.",
+   "checked": {
+    "at": "2026-12-16T10:01:40+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "New Evidence on Spillovers Between Crypto Assets and Financial Markets",
+   "url": "https://doi.org/10.5089/9798400256622.001",
+   "publisher": "IMF Working Paper",
+   "authors": [
+    "Roshan Iyer",
+    "Adina Popescu"
+   ],
+   "date": "2023",
+   "cited_by": 70,
+   "excerpt": "We analyze returns and volatility spillovers among a representative set of crypto and financial assets. The magnitude of spillovers increases during periods of heightened turbulence due to negative economic-financial news, crypto market events, or exogenous shocks. There is evidence of increasing spillovers over time, with a peak during the COVID-19 pandemic, implying growing interdependence. Crypto assets predominantly transmit spillovers to financial markets, though reversals occur during periods of financial stress. The increased correlation during risk-off episodes suggests that crypto assets could serve as important conduits for financial market shocks, generating financial stability risks.",
+   "checked": {
+    "at": "2026-12-16T10:01:40+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "Volatility spillovers across NFTs news attention and financial markets",
+   "url": "https://doi.org/10.1016/j.irfa.2022.102313",
+   "publisher": "International Review of Financial Analysis",
+   "authors": [
+    "Yizhi Wang"
+   ],
+   "date": "2022",
+   "cited_by": 193,
+   "excerpt": "The aim of this study is to investigate the volatility spillover connectedness between NFTs attention and financial markets. This paper firstly proposes a new direct proxy for the public’s attention in the NFT market: the non-fungible tokens attention index (NFTsAI), based on 590m news stories from the LexisNexis News & Business database and applies the historical decomposition to assess the historical variations of the NFTsAI. Then the empirical analysis is performed via a TVP-VAR volatility spillover connectedness model. The empirical results show that NFTsAI indicates NFT markets are dominated by cryptocurrency, DeFi, equity, bond, commodity, F.X. and gold markets. And NFT markets are volatility spillover receivers. In addition, NFT assets could impede financial contagion and have significant diversification benefits. Employing a panel pooled OLS regression model as a supplementary analysis and a GARCH-MIDAS model as a robustness test. This study reveals that NFTsAI has sufficient power to explain the return of NFT assets from a fixed effect perspective, and NFTsAI contains useful forecasting information for both short and long-term volatility of NFT markets, separately. The new NFTsAI and the empirical findings contain useful insights for risk-averse investors, portfolio managers, institutional investors, academics and financial policy regulators.",
+   "checked": {
+    "at": "2026-12-16T10:01:40+00:00",
+    "status": 302
+   },
+   "n": 17
+  },
+  {
+   "kind": "paper",
+   "title": "Pandemic-related financial market volatility spillovers: Evidence from the Chinese COVID-19 epicentre",
+   "url": "https://doi.org/10.1016/j.iref.2020.06.022",
+   "publisher": "International Review of Economics & Finance",
+   "authors": [
+    "Shaen Corbet",
+    "Yang Hou",
+    "Yang Hu"
+   ],
+   "date": "2020",
+   "cited_by": 283,
+   "excerpt": "Utilising Chinese-developed data based on long-standing influenza indices, and the more recently-developed coronavirus and face mask indices, we set out to test for the presence of volatility spillovers from Chinese financial markets upon a broad number of traditional financial assets during the outbreak of the COVID-19 pandemic. Such indices are used to specifically measure the performance of Chinese companies who are inherently involved in the R&D and production of materials and products used to mitigate and counteract the effects of influenza and coronavirus, therefore, such indices present a unique barometer of broad population-based sentiment relating to COVID-19 in comparison to traditional Chinese influenza. Within days of the formal announcement of the COVID-19 outbreak, results indicate exceptionally pronounced and persistent impacts of the coronavirus pandemic upon Chinese financial markets, compared to that of the traditional and long-standing influenza index. Further, in a novel finding to date, COVID-19 is found to have had a substantial effect on directional spillovers upon the Bitcoin market. Cryptocurrency-based confidence appears to have been instigated through government-developed education schemes, which are identified as one possible explanation for our results, which are found to remain robust across both data-frequency and methodological variation.",
+   "checked": {
+    "at": "2026-12-16T10:01:40+00:00",
+    "status": 302
+   },
+   "n": 18
+  },
+  {
+   "kind": "paper",
+   "title": "On the Volatility and Comovement of U.S. Financial Markets around Macroeconomic News Announcements",
+   "url": "https://doi.org/10.1017/s002210900999038x",
+   "publisher": "Journal of Financial and Quantitative Analysis",
+   "authors": [
+    "Menachem Brenner",
+    "Paolo Pasquariello",
+    "Marti G. Subrahmanyam"
+   ],
+   "date": "2009",
+   "cited_by": 202,
+   "excerpt": "The objective of this paper is to provide a deeper insight into the links between financial markets and the real economy. To that end, we study the short-term anticipation and response of U.S. stock, Treasury, and corporate bond markets to the first release of surprise U.S. macroeconomic information. Specifically, we focus on the impact of these announcements not only on the level, but also on the volatility and comovement of those assets’ returns. We do so by estimating several extensions of the parsimonious multivariate GARCH-DCC model of Engle (2002) for the excess holding-period returns on seven portfolios of these asset classes. We find that both the process of price formation in each of those financial markets and their interaction appear to be driven by fundamentals. Yet our analysis reveals a statistically and economically significant dichotomy between the reaction of the stock and bond markets to the arrival of unexpected fundamental information. We also show that the conditional mean, volatility, and comovement among stock, Treasury, and corporate bond returns react asymmetrically to the information content of these surprise announcements. Overall, the above results shed new light on the mechanisms by which new information is incorporated into prices within and across U.S. financial markets.",
+   "checked": {
+    "at": "2026-12-16T10:01:40+00:00",
+    "status": 302
+   },
+   "n": 19
+  },
+  {
+   "kind": "ref",
+   "title": "Bias–variance tradeoff",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff",
+   "date": "2026-06-18",
+   "excerpt": "In statistics and machine learning, the bias–variance tradeoff describes the relationship between a model's complexity, the accuracy of its predictions, and how well it can make predictions on previously unseen data that were not used to train the model. In general, as the number of tunable parameters in a model increases, it becomes more flexible, and can better fit a training data set. That is, the model has lower error or lower bias. However, for more flexible models, there will tend to be greater variance to the model fit each time we take a set of samples to create a new training data set. It is said that there is greater variance in the model's estimated parameters.",
+   "checked": {
+    "at": "2026-12-16T10:01:39+00:00",
+    "status": 200
+   },
+   "n": 20
+  },
+  {
+   "kind": "paper",
+   "title": "Sparse Bayesian vector autoregressions in huge dimensions",
+   "url": "https://doi.org/10.1002/for.2680",
+   "publisher": "Journal of Forecasting",
+   "authors": [
+    "Gregor Kastner",
+    "Florian Huber"
+   ],
+   "date": "2020",
+   "cited_by": 110,
+   "excerpt": "We develop a Bayesian vector autoregressive (VAR) model with multivariate stochastic volatility that is capable of handling vast dimensional information sets. Three features are introduced to permit reliable estimation of the model. First, we assume that the reduced‐form errors in the VAR feature a factor stochastic volatility structure, allowing for conditional equation‐by‐equation estimation. Second, we apply recently developed global–local shrinkage priors to the VAR coefficients to cure the curse of dimensionality. Third, we utilize recent innovations to sample efficiently from high‐dimensional multivariate Gaussian distributions. This makes simulation‐based fully Bayesian inference feasible when the dimensionality is large but the time series length is moderate. We demonstrate the merits of our approach in an extensive simulation study and apply the model to US macroeconomic data to evaluate its forecasting capabilities.",
+   "checked": {
+    "at": "2026-12-16T10:01:40+00:00",
+    "status": 302
+   },
+   "n": 21
+  }
+ ],
+ "words": 974,
+ "read_min": 5,
+ "check": {
+  "supported": 18,
+  "partial": 15,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 3
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
