@@ -1,0 +1,816 @@
+{
+ "slug": "2026-12-16-filtering-index-death-crosses-volatility-regimes-and-momentum-cr",
+ "date": "2026-12-16",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-16T04:07:46+00:00",
+ "cat": "indices",
+ "level": "advanced",
+ "markets": [
+  "NDX",
+  "SPX",
+  "VIX",
+  "NVDA"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 6984.58,
+   "chg_1d": -1.15,
+   "chg_1w": -3.29,
+   "chg_1m": -8.01,
+   "chg_1y": 1.21,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 25951.63,
+   "chg_1d": -1.37,
+   "chg_1w": -1.9,
+   "chg_1m": -8.26,
+   "chg_1y": 1.03,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-14",
+   "close": 123.62,
+   "chg_1d": -3.07,
+   "chg_1w": -5.54,
+   "chg_1m": -25.62,
+   "chg_1y": -31.68,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 24.61,
+   "chg_1d": 5.85,
+   "chg_1w": 5.8,
+   "chg_1m": 27.51,
+   "chg_1y": 49.33,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    []
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     14
+    ],
+    [
+     10
+    ],
+    [
+     10,
+     13
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     7
+    ],
+    [
+     7
+    ],
+    [
+     2
+    ],
+    []
+   ],
+   [
+    [
+     12
+    ],
+    [
+     15
+    ],
+    [
+     10
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    10
+   ],
+   [
+    11
+   ],
+   [
+    13
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [
+     {
+      "expr": "123.62 ÷ (1 - 50 ÷ 100)",
+      "result": "247.24",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "15.00 ÷ 24.61",
+      "result": "0.6095",
+      "given": {
+       "baseline volatility index (VIX)": 15.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "100000 × (1 ÷ 100) × (15.00 ÷ 24.61)",
+      "result": "609.51",
+      "given": {
+       "hypothetical portfolio balance (USD)": 100000.0,
+       "baseline risk percentage (%)": 1.0,
+       "baseline volatility index (VIX)": 15.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "25951.63 × 2 ÷ 100",
+      "result": "519.03",
+      "given": {
+       "hypothetical stop loss percentage (%)": 2.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "609.51 ÷ 519.03",
+      "result": "1.17",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Filtering Index Death Crosses: Volatility Regimes and Momentum Crash Risk",
+   "dek": "Learn how to filter technical moving average crossovers using volatility regimes to avoid momentum crashes and false breakdowns during severe index drawdowns.",
+   "sections": [
+    {
+     "h": "Context: The Nasdaq-100 Death Cross and Mega-Cap Breakdown",
+     "t": [
+      "Major equity benchmarks experienced significant technical breakdowns as selling pressure expanded across the stock market. On December 15, 2026, the Nasdaq-100 index formed a technical death cross, signaling potential structural weakness across technology equities. On December 14, 2026, the Nasdaq-100 closed at 25951.63 points, while the S&P 500 closed at 6984.58 points. Sellers seized control of equity trading, causing both the Dow Jones Industrial Average and the Nasdaq to turn negative for the 2026 calendar year.",
+      "Nvidia closed at 123.62 USD on December 14, 2026, having shed 50% of its market value in less than 50 trading days. Based on this 50% decline relative to its close of 123.62 USD, the implied peak valuation prior to the correction was 247.24 USD.",
+      "Concurrent with the technical breakdowns in major indexes, market-wide volatility expanded significantly. The Cboe Volatility Index closed at 24.61 points on December 14, 2026. Meanwhile, interest rate derivative markets monitored by Kalshi indicated a 77.3% probability of a 25 basis point rate hike at the January 27, 2027 Federal Open Market Committee meeting, within a target range of 4.0% to 4.25%. High background volatility combined with shifting macroeconomic expectations creates an environment where unadjusted technical signals carry severe risks of whipsaw."
+     ]
+    },
+    {
+     "h": "The Anatomy of Momentum Crashes and Moving Average Whipsaws",
+     "t": [
+      "Momentum in financial markets represents the empirical tendency of assets with strong recent performance to continue outperforming, while assets with weak past performance continue to underperform. Research shows that historically high-performing stocks outperform poor-performing stocks by approximately 1% per month on average.",
+      "Despite the long-term historical excess returns of momentum strategies, unadjusted strategies suffer from infrequent but severe drawdowns known as momentum crashes. A momentum crash occurs during market panic states following market declines when market volatility is high, coinciding with market rebounds.",
+      "Moving average crossover signals are particularly prone to generating false breakdown signals during volatile market regimes. Standard moving averages do not adjust for underlying price dispersion. Consequently, brief surges in daily price variance can force a technical crossover without establishing a true structural trend. Taking short positions on unadjusted moving average signals when volatility is high exposes traders to severe losses when market prices sharply mean-revert."
+     ]
+    },
+    {
+     "h": "Theoretical Framework: Volatility Filtering and Signal Noise Reduction",
+     "t": [
+      "To separate structural price trends from random market fluctuations, traders adapt engineering principles regarding the signal-to-noise ratio. The signal-to-noise ratio measures the level of a desired underlying signal relative to the level of background noise within a system. In financial market analysis, structural price trends constitute the primary signal, whereas transient price fluctuations and market volatility represent background noise. A low signal-to-noise ratio indicates that price action is dominated by volatility noise rather than directional trend persistence.",
+      "Financial markets shift dynamically between low-volatility and high-volatility states, altering patterns of return spillovers.",
+      "Dynamic volatility scaling enables trading models to scale trade positions based on market volatility."
+     ]
+    },
+    {
+     "h": "Research Evidence: Brock-Lakonishok-LeBaron and Daniel-Moskowitz Findings",
+     "t": [
+      "Analyzing Dow Jones Index data from 1897 to 1986, research tested moving average and trading range break strategies using bootstrap methodology. The results demonstrated that technical buy signals consistently generated higher returns than sell signals, that returns following buy signals were less volatile than returns following sell signals, and that returns following sell signals were negative.",
+      "While technical rules possess predictive capacity, momentum strategies face structural vulnerabilities during panic states. Momentum crashes occur predictably following extended market declines when market volatility is high, coinciding with sudden market rebounds. During market panic states, past underperforming assets exhibit option-like payoffs.",
+      "To mitigate this crash risk, a dynamic momentum strategy that forecasts the conditional mean and variance of momentum returns approximately doubles the alpha and Sharpe ratio of a static momentum strategy. Similarly, modern research demonstrates that incorporating volatility scaling into trading models enables strategies to scale down or hold through consolidation periods."
+     ]
+    },
+    {
+     "h": "Practical Strategy: Constructing a Volatility-Adjusted Trend Signal",
+     "t": [
+      "Building a volatility-filtered index strategy requires establishing a structured, sequence-based rule framework. This technical event acts as an initial trade setup but remains unexecuted until confirmed by the volatility filter.",
+      "The second step requires evaluating the background volatility regime using an implied volatility benchmark. Compare the current Volatility Index level against a long-term historical baseline. If the implied volatility level exceeds a designated panic threshold, new short positions are suspended or required to undergo position scaling. This gate prevents taking full position size when signal noise is elevated.",
+      "The third step applies dynamic volatility scaling to determine safe position sizing. Calculate a scaling factor equal to the baseline volatility divided by current market volatility. Multiply the standard trade allocation by this scaling factor to scale down position size proportionally during high-volatility environments. Finally, place stop loss orders outside the normal daily volatility range to avoid premature stop-outs during market swings."
+     ]
+    },
+    {
+     "h": "Worked Example: Evaluating NDX and SPX Signals with VIX at 24.61",
+     "t": [
+      "To illustrate the practical application of a volatility filter, evaluate a hypothetical systematic portfolio reviewing a death cross signal on major equity indexes.",
+      "On December 14, 2026, the Volatility Index closed at 24.61 points. Calculate the volatility adjustment factor by dividing the baseline volatility level of 15.00 points by the current level of 24.61 points.",
+      "This calculation yields an adjusted risk allocation of 609.51 USD for the execution.",
+      "On December 14, 2026, the Nasdaq-100 index closed at 25951.63 points. Assume the quantitative strategy defines a stop loss level at a hypothetical distance of 2% above the entry price. Calculating 2% of the closing level of 25951.63 points gives a stop loss buffer of 519.03 points.",
+      "Finally, determine the adjusted position size in index contract units by dividing the adjusted dollar risk of 609.51 USD by the stop loss distance of 519.03 points. The resulting calculation establishes a scaled trade position size of 1.17 index units. This dynamic reduction in position size allows participation in potential downward trends while protecting equity against momentum crash squeezes."
+     ]
+    },
+    {
+     "h": "Execution Risks and Common Implementation Pitfalls",
+     "t": [
+      "Traders executing volatility-filtered strategies must remain aware of critical operational risks. A major operational risk is regime misclassification, where temporary drops in short-term volatility indicators lead traders to increase position sizes prematurely during ongoing panic conditions. Empirical studies on asset correlations show that spillovers across markets increase dramatically during high-volatility regimes, reducing the diversification benefits of multi-asset trading.",
+      "Market liquidity risk represents another severe threat during sharp index drawdowns. Academic research demonstrated that higher stock liquidity can increase crash risk, as transient investors sell positions upon bad news disclosures. In high-volatility environments, sudden liquidity dry-ups lead to slippage when executing stop loss orders on equity breakdowns.",
+      "Behavioral failure to strictly adhere to risk controls during extended bear market phases frequently damages long-term returns. Over-allocating capital to unadjusted short breakdown signals when implied volatility is high leaves portfolios exposed to momentum crashes. Maintaining strict mathematical compliance with volatility filters and dynamic sizing rules is necessary to preserve capital across volatile market cycles."
+     ]
+    }
+   ],
+   "checklist": [
+    "Verify the formation of a primary technical crossover trigger on daily index timeframe charts.",
+    "Compare current implied volatility indexes against long-term historical baseline averages.",
+    "Calculate the volatility adjustment ratio to scale down position sizing during high-variance regimes.",
+    "Define maximum dollar risk tolerances prior to executing index breakdown transactions.",
+    "Set volatility-derived stop loss levels outside of standard intraday price noise ranges."
+   ],
+   "mistakes": [
+    "Executing moving average breakdown signals without evaluating background market volatility regimes.",
+    "Increasing short position sizes during severe index drawdowns to chase declining equity prices.",
+    "Ignoring momentum crash risk when shorting equity indexes during high implied volatility spikes.",
+    "Failing to scale down position sizes when market variance expands beyond normal baseline metrics."
+   ],
+   "terms": [
+    [
+     "Momentum Crash",
+     "Infrequent and persistent strings of negative returns for momentum strategies that occur in panic states."
+    ],
+    [
+     "Signal-to-Noise Ratio",
+     "A measure comparing the level of a desired signal to the level of background noise."
+    ],
+    [
+     "Volatility Scaling",
+     "A method used to scale trade positions based on market volatility."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "فیلتر کردن تقاطع‌های مرگ در شاخص‌ها: رژیم‌های نوسان و ریسک کرش مومنتوم",
+   "dek": "بیاموزید که چگونه تقاطع‌های میانگین متحرک تکنیکال را با استفاده از رژیم‌های نوسان فیلتر کنید تا از کرش‌های مومنتوم و شکست‌های کاذب در طول ریزش‌های شدید شاخص جلوگیری کنید.",
+   "sections": [
+    {
+     "h": "زمینه‌سازی: تقاطع مرگ Nasdaq-100 و شکست سهام بزرگ (Mega-Cap)",
+     "t": [
+      "شاخص‌های مرجع اصلی سهام با گسترش فشار فروش در سراسر بازار سهام، شکست‌های تکنیکال قابل‌توجهی را تجربه کردند. در 15 دسامبر 2026، شاخص Nasdaq-100 یک تقاطع مرگ (Death Cross) تکنیکال تشکیل داد که نشان‌دهنده ضعف ساختاری بالقوه در سهام فناوری بود. در 14 دسامبر 2026، شاخص Nasdaq-100 در 25951.63 واحد و شاخص S&P 500 در 6984.58 واحد بسته شدند. فروشندگان کنترل معاملات سهام را به دست گرفتند و باعث شدند هم شاخص Dow Jones Industrial Average و هم Nasdaq برای سال تقویمی 2026 منفی شوند.",
+      "سهام Nvidia در 14 دسامبر 2026 در قیمت 123.62 USD بسته شد، در حالی که کمتر از 50 روز معاملاتی 50% از ارزش بازار خود را از دست داده بود. بر اساس این کاهش 50 درصدی نسبت به قیمت پایانی 123.62 USD، ارزش اوج پیش‌بینی‌شده قبل از اصلاح 247.24 USD بوده است.",
+      "هم‌زمان با شکست‌های تکنیکال در شاخص‌های اصلی، نوسانات سراسری بازار به طور قابل‌توجهی افزایش یافت. شاخص نوسان Cboe (همان VIX) در 14 دسامبر 2026 در 24.61 واحد بسته شد. در همین حال، بازارهای مشتقه نرخ بهره که توسط Kalshi رصد می‌شوند، احتمال 77.3% را برای افزایش 25 نقطه پایه‌ای نرخ بهره در نشست 27 ژانویه 2027 کمیته بازار آزاد فدرال (FOMC)، در محدوده هدف 4.0% تا 4.25% نشان دادند. نوسانات پس‌زمینه بالا همراه با تغییر انتظارات کلان اقتصادی، محیطی را ایجاد می‌کند که سیگنال‌های تکنیکال تعدیل‌نشده ریسک شدید سیگنال‌های کاذب و نوسانات رفت‌وبرگشتی (Whipsaw) را به همراه دارند."
+     ]
+    },
+    {
+     "h": "آناتومی کرش‌های مومنتوم و رفت‌وبرگشت‌های میانگین متحرک",
+     "t": [
+      "مومنتوم در بازارهای مالی نشان‌دهنده تمایل تجربی دارایی‌هایی با عملکرد قوی اخیر به ادامه بازدهی برتر، و دارایی‌هایی با عملکرد ضعیف گذشته به ادامه بازدهی ضعیف‌تر است. تحقیقات نشان می‌دهد که سهامی که تاریخی عملکرد بالایی داشته‌اند، به طور متوسط حدود 1% در ماه از سهام با عملکرد ضعیف بهتر عمل می‌کنند.",
+      "با وجود بازدهی مازاد تاریخی و بلندمدت استراتژی‌های مومنتوم، استراتژی‌های تعدیل‌نشده از افت‌های نادر اما شدیدی رنج می‌برند که به عنوان کرش مومنتوم (Momentum Crash) شناخته می‌شوند. کرش مومنتوم در حالت‌های وحشت بازار به دنبال افت بازار، زمانی که نوسانات بازار بالا است و هم‌زمان با جهش‌های ناگهانی بازار رخ می‌دهد.",
+      "سیگنال‌های تقاطع میانگین متحرک به ویژه در رژیم‌های نوسانی بازار مستعد ایجاد سیگنال‌های شکست کاذب هستند. میانگین‌های متحرک استاندارد خود را با پراکندگی قیمت زیرین تعدیل نمی‌کنند. در نتیجه، جهش‌های کوتاه در واریانس روزانه قیمت می‌تواند باعث ایجاد یک تقاطع تکنیکال بدون تثبیت یک روند ساختاری واقعی شود. گرفتن موقعیت‌های فروش (Short) روی سیگنال‌های میانگین متحرک تعدیل‌نشده در هنگام بالا بودن نوسانات، معامله‌گران را در صورت بازگشت شدید قیمت‌ها به میانگین (Mean-Revert) در معرض زیان‌های شدید قرار می‌دهد."
+     ]
+    },
+    {
+     "h": "چارچوب نظری: فیلتر کردن نوسان و کاهش نویز سیگنال",
+     "t": [
+      "برای تفکیک روندهای ساختاری قیمت از نوسانات تصادفی بازار، معامله‌گران اصول مهندسی مربوط به نسبت سیگنال به نویز (Signal-to-Noise Ratio) را به کار می‌گیرند. نسبت سیگنال به نویز، سطح یک سیگنال اصلی مورد نظر را در مقایسه با سطح نویز پس‌زمینه در یک سیستم اندازه‌گیری می‌کند. در تحلیل بازارهای مالی، روندهای ساختاری قیمت، سیگنال اصلی را تشکیل می‌دهند، در حالی که نوسانات زودگذر قیمت و نوسانات بازار نشان‌دهنده نویز پس‌زمینه هستند. نسبت پایین سیگنال به نویز نشان می‌دهد که رفتار قیمت بیش از آنکه تحت تأثیر تداوم روند جهت‌دار باشد، تحت کنترل نویز نوسانات است.",
+      "بازارهای مالی به طور پویا بین حالت‌های نوسان کم و نوسان بالا جابه‌جا می‌شوند و الگوهای سرایت بازدهی را تغییر می‌دهند.",
+      "مقیاس‌بندی پویا بر اساس نوسان (Dynamic Volatility Scaling)، مدل‌های معاملاتی را قادر می‌سازد تا حجم موقعیت‌های معاملاتی را بر اساس نوسانات بازار تنظیم کنند."
+     ]
+    },
+    {
+     "h": "یافته‌های پژوهشی: نتایج تحقیقات Brock-Lakonishok-LeBaron و Daniel-Moskowitz",
+     "t": [
+      "با تحلیل داده‌های شاخص Dow Jones از سال 1897 تا 1986، پژوهش‌ها استراتژی‌های میانگین متحرک و شکست محدوده معاملاتی را با استفاده از روش‌شناسی بوت‌استرپ (Bootstrap) مورد آزمون قرار دادند. نتایج نشان داد که سیگنال‌های خرید تکنیکال به طور مداوم بازدهی بالاتری نسبت به سیگنال‌های فروش ایجاد کرده‌اند، بازدهی پس از سیگنال‌های خرید نوسان کمتری نسبت به بازدهی پس از سیگنال‌های فروش داشته است، و بازدهی پس از سیگنال‌های فروش منفی بوده است.",
+      "اگرچه قوانین تکنیکال دارای قدرت پیش‌بینی هستند، استراتژی‌های مومنتوم در طول شرایط وحشت بازار با آسیب‌پذیری‌های ساختاری مواجه می‌شوند. کرش‌های مومنتوم به طور قابل پیش‌بینی به دنبال افت‌های طولانی‌مدت بازار، زمانی که نوسانات بازار بالا است و هم‌زمان با جهش‌های ناگهانی بازار رخ می‌دهند. در طول حالت‌های وحشت بازار، دارایی‌هایی که در گذشته عملکرد ضعیفی داشته‌اند، بازدهی‌هایی شبیه به اختیارات معامله (Option-like payoffs) از خود نشان می‌دهند.",
+      "برای کاهش این ریسک کرش، یک استراتژی مومنتوم پویا که میانگین و واریانس مشروط بازدهی‌های مومنتوم را پیش‌بینی می‌کند، آلفا و نسبت شارپ یک استراتژی مومنتوم ایستا را تقریباً دو برابر می‌کند. به همین ترتیب، تحقیقات مدرن نشان می‌دهد که گنجاندن مقیاس‌بندی نوسان در مدل‌های معاملاتی به استراتژی‌ها اجازه می‌دهد در طول دوره‌های تثبیت قیمت (Consolidation)، حجم موقعیت را کاهش داده یا آن را حفظ کنند."
+     ]
+    },
+    {
+     "h": "استراتژی کاربردی: ساخت یک سیگنال روند تعدیل‌شده با نوسان",
+     "t": [
+      "ایجاد یک استراتژی شاخص فیلترشده با نوسان مستلزم ایجاد یک چارچوب قانونمند و مبتنی بر تسلسل است. این رویداد تکنیکال به عنوان یک آماده‌سازی اولیه معامله عمل می‌کند اما تا زمانی که توسط فیلتر نوسان تأیید نشود، اجرا نشده باقی می‌ماند.",
+      "گام دوم مستلزم ارزیابی رژیم نوسان پس‌زمینه با استفاده از یک معیار نوسان ضمنی (Implied Volatility) است. سطح فعلی شاخص نوسان را با خط پایه تاریخی بلندمدت مقایسه کنید. اگر سطح نوسان ضمنی از حد آستانه وحشت تعیین‌شده فراتر رود، موقعیت‌های فروش جدید معلق شده یا ملزم به اعمال مقیاس‌بندی موقعیت می‌شوند. این درگاه حمایتی از گرفتن حجم کامل موقعیت در زمانی که نویز سیگنال بالا است جلوگیری می‌کند.",
+      "گام سوم، مقیاس‌بندی پویای نوسان را برای تعیین حجم ایمن موقعیت اعمال می‌کند. ضریب مقیاس‌بندی را برابر با تقسیم نوسان خط پایه بر نوسان فعلی بازار محاسباتی کنید. تخصیص استاندارد معامله را در این ضریب ضرب کنید تا حجم موقعیت به تناسب در محیط‌های با نوسان بالا کاهش یابد. در نهایت، حد ضررها (Stop Loss) را خارج از محدوده نوسان روزانه نرمال قرار دهید تا از خروج زودنگام در طول نوسانات شدید بازار جلوگیری شود."
+     ]
+    },
+    {
+     "h": "مثال عددی: ارزیابی سیگنال‌های NDX و SPX با VIX در 24.61",
+     "t": [
+      "برای روشن شدن کاربرد عملی فیلتر نوسان، یک سبد معاملاتی سیستماتیک فرضی را ارزیابی کنید که در حال بررسی سیگنال تقاطع مرگ در شاخص‌های اصلی سهام است.",
+      "در 14 دسامبر 2026، شاخص نوسان در 24.61 واحد بسته شد. ضریب تعدیل نوسان را با تقسیم سطح نوسان خط پایه 15.00 واحد بر سطح فعلی 24.61 واحد محاسبه کنید.",
+      "این محاسبه منجر به تخصیص ریسک تعدیل‌شده 609.51 USD برای اجرای معامله می‌شود.",
+      "در 14 دسامبر 2026، شاخص Nasdaq-100 در 25951.63 واحد بسته شد. فرض کنید استراتژی کمی، سطح حد ضرر را در فاصله فرضی 2% بالاتر از قیمت ورود تعریف می‌کند. محاسبه 2% از سطح پایانی 25951.63 واحد، فاصله حد ضرر 519.03 واحدی را به دست می‌دهد.",
+      "در نهایت، حجم موقعیت تعدیل‌شده را بر حسب واحدهای قرارداد شاخص، با تقسیم ریسک دلاری تعدیل‌شده 609.51 USD بر فاصله حد ضرر 519.03 واحد تعیین کنید. محاسبه حاصل، حجم موقعیت مقیاس‌بندی‌شده 1.17 واحد شاخص را تثبیت می‌کند. این کاهش پویا در حجم موقعیت، امکان مشارکت در روندهای نزولی محتمل را فراهم می‌کند و در عین حال از دارایی در برابر فشار کرش‌های مومنتوم محافظت می‌نماید."
+     ]
+    },
+    {
+     "h": "ریسک‌های اجرا و تله‌های رایج در پیاده‌سازی",
+     "t": [
+      "معامله‌گرانی که استراتژی‌های فیلترشده با نوسان را اجرا می‌کنند باید از ریسک‌های عملیاتی حیاتی آگاه باشند. یک ریسک عملیاتی عمده، طبقه‌بندی نادرست رژیم (Regime Misclassification) است؛ جایی که افت‌های موقت در نشانگرهای نوسان کوتاه‌مدت باعث می‌شود معامله‌گران در طول شرایط ادامه دار وحشت، پیش از موعد حجم موقعیت‌های خود را افزایش دهند. مطالعات تجربی روی همبستگی دارایی‌ها نشان می‌دهد که سرایت نوسانات در بین بازارها در طول رژیم‌های با نوسان بالا به شدت افزایش می‌یابد و مزایای تنوع‌بخشی در معاملات چنددارایی را کاهش می‌دهد.",
+      "ریسک نقدشوندگی بازار یکی دیگر از تهدیدهای شدید در طول ریزش‌های تند شاخص است. تحقیقات دانشگاهی نشان داده است که نقدشوندگی بالاتر سهام می‌تواند ریسک کرش را افزایش دهد، زیرا سرمایه‌گذاران گذرا با انتشار اخبار بد موقعیت‌های خود را می‌فروشند. در محیط‌های با نوسان بالا، خشک شدن ناگهانی نقدشوندگی منجر به لغزش قیمت (Slippage) در هنگام اجرای دستورات حد ضرر در شکست‌های سهام می‌شود.",
+      "عدم پایبندی رفتاری به کنترل‌های ریسک به طور دقیق در طول فازهای طولانی بازار نزولی، مکرراً به بازدهی بلندمدت آسیب می‌زند. تخصیص بیش از حد سرمایه به سیگنال‌های شکست فروش تعدیل‌نشده در زمانی که نوسان ضمنی بالا است، سبدها را در معرض کرش‌های مومنتوم قرار می‌دهد. حفظ انضباط ریاضی دقیق با فیلترهای نوسان و قواعد حجم‌دهی پویا برای حفظ سرمایه در چرخه نوسانی بازار ضروری است."
+     ]
+    }
+   ],
+   "checklist": [
+    "تأیید تشکیل محرک اولیه تقاطع تکنیکال در نمودارهای بازه زمانی روزانه شاخص.",
+    "مقایسه شاخص‌های نوسان ضمنی فعلی با میانگین‌های خط پایه تاریخی بلندمدت.",
+    "محاسبه نسبت تعدیل نوسان جهت کاهش حجم موقعیت در رژیم‌های با واریانس بالا.",
+    "تعیین حداکثر حد تحمل ریسک دلاری قبل از اجرای معاملات شکست شاخص.",
+    "تنظیم سطوح حد ضرر مبتنی بر نوسان خارج از محدوده نویز نوسانات قیمتی درون‌روزی استاندارد."
+   ],
+   "mistakes": [
+    "اجرای سیگنال‌های شکست میانگین متحرک بدون ارزیابی رژیم‌های نوسان پس‌زمینه بازار.",
+    "افزایش حجم موقعیت‌های فروش (Short) در طول ریزش‌های شدید شاخص برای تعقیب قیمت‌های رو به کاهش سهام.",
+    "نادیده گرفتن ریسک کرش مومنتوم هنگام گرفتن موقعیت فروش روی شاخص‌های سهام در زمان جهش‌های شدید نوسان ضمنی.",
+    "عدم کاهش حجم موقعیت‌ها زمانی که واریانس بازار از معیارهای نرمال خط پایه فراتر می‌رود."
+   ],
+   "terms": [
+    [
+     "Momentum Crash",
+     "رشته‌های نادر و مداوم از بازدهی‌های منفی برای استراتژی‌های مومنتوم که در شرایط وحشت بازار رخ می‌دهند."
+    ],
+    [
+     "Signal-to-Noise Ratio",
+     "معیاری برای مقایسه سطح یک سیگنال مورد نظر با سطح نویز پس‌زمینه."
+    ],
+    [
+     "Volatility Scaling",
+     "روشی که برای تنظیم و مقیاس‌بندی حجم موقعیت‌های معاملاتی بر اساس نوسانات بازار استفاده می‌شود."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "فلتەرکردنی تێکپەڕاندنەکانی مەرگی ئیندێکس: ڕژێمەکانی سەرمایەداری (Volatility) و مەترسیی داڕمانی مۆمێنتۆم",
+   "dek": "فێربە چۆن تێکپەڕاندنەکانی مامناوەندی جووڵاو (moving average) فلتەر دەکەیت بەکارهێنانی ڕژێمەکانی سەرمایەداری، بۆ دوورکەوتنەوە لە داڕمانی مۆمێنتۆم و شکاندنی هەڵە لەکاتێکدا ئیندێکسەکان تووشی داڕمانی بەهێز دەبنەوە.",
+   "sections": [
+    {
+     "h": "سیاق: تێکپەڕاندنی مەرگی Nasdaq-100 و شکاندنی پشتیوانیی Mega-Cap",
+     "t": [
+      "ئیندێکسە سەرەکییەکانی پشکەکان تووشی شکاندنی تەکنیکیی بەرچاو بوونەوە لەگەڵ فراوانبوونی پەستانی فرۆشتن لە بازاڕی پشکەکاندا. لە 15ی کانوونی یەکەمی 2026، ئیندێکسی Nasdaq-100 تێکپەڕاندنێکی تەکنیکیی مەرگی (death cross) پێکهێنا، کە ئاماژەیە بۆ لاوازیی پێکهاتەیی لە پشکەکانی تەکنەلۆجیادا. لە 14ی کانوونی یەکەمی 2026، Nasdaq-100 لە ئاستی 25951.63 خاڵدا داخرایەوە، لەکاتێکدا S&P 500 لە ئاستی 6984.58 خاڵدا داخرایەوە. فرۆشیاران کۆنترۆڵی بازرگانیی پشکەکانیان گرتە دەست، کە بووە هۆی ئەوەی هەردوو Dow Jones Industrial Average و Nasdaq بۆ ساڵی ڕۆژژمێریی 2026 بچنە خانەی نەرێنییەوە.",
+      "پشکی Nvidia لە 14ی کانوونی یەکەمی 2026 لە ئاستی 123.62 USD داخرایەوە، دوای ئەوەی 50%ی بەهای بازاڕیی خۆی لە کەمتر لە 50 ڕۆژی بازرگانیدا لەدەستدا. بەپێی ئەم دابەزینە 50%ییە بەراورد بە نرخی داخرانی 123.62 USD، بەهای دەستپێکی پێشبینیکراو بەر لە راستکردنەوەکە 247.24 USD بووە.",
+      "هاوكات لەگەڵ شکاندنە تەکنیکییەکان لە ئیندێکسە سەرەکییەکاندا، سەرمایەداری (volatility) لەسەرانسەری بازاڕدا بە شێوەیەکی بەرچاو زیادی کرد. ئیندێکسی Cboe Volatility Index لە 14ی کانوونی یەکەمی 2026 لە ئاستی 24.61 خاڵدا داخرایەوە. لە هەمان کاتدا، بازاڕەکانی داڕێژراوی ڕێژەی سود کە لەلایەن Kalshi ڕووپێوی دەکرێن، ئاماژەیان بە ئەگەری 77.3% دا بۆ بەرزکردنەوەی ڕێژەی سود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027ی Federal Open Market Committee، لە نێوان مەودای ئامانجی 4.0% بۆ 4.25%. بەرزیی سەرمایەداری لە پاشخاندا لەگەڵ گۆڕانی چاوەڕوانییە ماکرۆئابوورییەکان ژینگەیەک دروست دەکات کە ئاماژە تەکنیکییە دەستکاری نەکراوەکان مەترسیی گەورەی زیانی خێرا (whipsaw) لەگەڵ خۆیاندا دەهێنن."
+     ]
+    },
+    {
+     "h": "ئاناتۆمیی داڕمانی مۆمێنتۆم و فێڵەکانی مامناوەندی جووڵاو",
+     "t": [
+      "مۆمێنتۆم لە بازاڕە داراییەکاندا بریتییە لە حەزی ئەزموونیی ئەو داراییانەی کە بەرهەمداریی بەهێزی نوێیان هەبووە بۆ بەردەوامبوون لە تێپەڕاندنی ئاستەکان، لەکاتێکدا ئەو داراییانەی بەرهەمداریی ڕابردوویان لاواز بووە بەردەوام دەبن لە پاشەکشە. توێژینەوەکان دەری دەخەن کە بە شێوەیەکی مێژوویی ئەو پشکانەی کارکردنی بەرزیان هەبووە بە ناوەندگیری نزیکەی 1% لە مانگێکدا سەرکەوتووتر بوون بەسەر پشکە کەم-کارکردنەکاندا.",
+      "سەرەڕای قازانجە زیادە مێژووییە درێژخایەنەکانی ستراتیژییەکانی مۆمێنتۆم، ستراتیژییە دەستکاری نەکراوەکان تووشی داڕمانی کەم بەڵام قورس دەبنەوە کە بە داڕمانی مۆمێنتۆم (momentum crashes) ناسراون. داڕمانی مۆمێنتۆم لە کاتی دۆخی ترسی بازاڕدا لە دوای دابەزینی بازاڕەکاندا ڕوو دەدات کاتێک سەرمایەداریی بازاڕ بەرزە، کە هاوکاتە لەگەڵ هەڵکشانەوەی خێرای بازاڕ.",
+      "ئاماژەکانی تێکپەڕاندنی مامناوەندی جووڵاو (Moving average crossover) بەتایبەتی مەترسیی دروستکردنی ئاماژەی هەڵەی شکاندنیان هەیە لە کاتی ڕژێمەکانی بازاڕی بەرز لە سەرمایەداریدا. مامناوەندە جووڵاوە ستانداردەکان خۆیان لەگەڵ بڵاوبوونەوەی بنەڕەتیی نرخدا ناگونجێنن. لە ئەنجامدا، بەرزبوونەوەی کاتی لە جیاوازیی نرخی ڕۆژانەدا دەتوانێت تێکپەڕاندنێکی تەکنیکی دروست بکات بێ ئەوەی ترێندێکی پێکهاتەیی ڕاستەقینە دابمەزرێنێت. وەرگرتنی پۆزیشنی کورت (short) لەسەر ئاماژەکانی مامناوەندی جووڵاوی دەستکاری نەکراو کاتێک سەرمایەداری بەرزە، بازرگانان ڕووبەڕووی زیانی گەورە دەکاتەوە کاتێک نرخەکانی بازاڕ بە خێرایی دەگەڕێنەوە ناوەند."
+     ]
+    },
+    {
+     "h": "چوارچێوەی تیۆری: فلتەرکردنی سەرمایەداری و کەمکردنەوەی ژاوەژاوی ئاماژەکان",
+     "t": [
+      "بۆ جیاکردنەوەی ترێندەکانی پێکهاتەیی نرخ لە گۆڕانکارییە هەڕەمەکییەکانی بازاڕ، بازرگانان ڕێساکانی ئەندازیاری سەبارەت بە ڕێژەی ئاماژە بۆ ژاوەژاو (signal-to-noise ratio) دەگونجێنن. ڕێژەی ئاماژە بۆ ژاوەژاو ئاستی ئاماژەیەکی بنەڕەتیی دروست بەراورد بە ئاستی ژاوەژاوی پاشخان لە سیستەمێکدا دەپێوێت. لە شیکاریی بازاڕی داراییدا، ترێندەکانی پێکهاتەیی نرخ ئاماژەی سەرەکین، لەکاتێکدا گۆڕانکارییە کاتییەکانی نرخ و سەرمایەداریی بازاڕ نوێنەرایەتیی ژاوەژاوی پاشخان دەکەن. ڕێژەیەکی نزمی ئاماژە بۆ ژاوەژاو ئاماژەیە بۆ ئەوەی جووڵەی نرخ زیاتر لەژێر کۆنترۆڵی ژاوەژاوی سەرمایەداریدایە نەک بەردەوامبوونی ترێندی ئاڕاستەیی.",
+      "بازاڕە داراییەکان بە شێوەیەکی داینامیکی لە نێوان دۆخی سەرمایەداریی نزم و سەرمایەداریی بەرزدا دەگۆڕێن، کە ئەمەش شێوازی کێشبوونی قازانجەکان دەگۆڕێت.",
+      "پێوەری داینامیکیی سەرمایەداری (Dynamic volatility scaling) بە مۆدێلەکانی بازرگانی دەبەخشێت کە پۆزیشنەکانی بازرگانی بەپێی سەرمایەداریی بازاڕ ڕێکبخەن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەکان: دۆزینەوەکانی Brock-Lakonishok-LeBaron و Daniel-Moskowitz",
+     "t": [
+      "لە شیکردنەوەی داتاکانی Dow Jones Index لە ساڵی 1897 تا 1986، توێژینەوەکان تاقیکردنەوەیان لەسەر ستراتیژییەکانی مامناوەندی جووڵاو و شکاندنی مەودای بازرگانی کردووە بەکارهێنانی میتۆدۆلۆژیی bootstrap. ئەنجامەکان دەریانخست کە ئاماژەکانی کڕینی تەکنیکی بەردەوام قازانجی بەرزتریان دروستکردووە بەراورد بە ئاماژەکانی فرۆشتن، و قازانجەکانی دوای ئاماژەکانی کڕین کەمتر سەرمایەدار (volatile) بوون بەرامبەر قازانجەکانی دوای ئاماژەکانی فرۆشتن، و قازانجەکانی دوای ئاماژەکانی فرۆشتن نەرێنی بوون.",
+      "لەکاتێکدا ڕێسا تەکنیکییەکان توانای پێشبینیکردنیان هەیە، ستراتیژییەکانی مۆمێنتۆم ڕووبەڕووی لاوازیی پێکهاتەیی دەبنەوە لە کاتی دۆخی ترسی بازاڕدا. داڕمانی مۆمێنتۆم بە شێوەیەکی پێشبینیکراو دوای دابەزینی درێژخایەنی بازاڕ ڕوو دەدات کاتێک سەرمایەداریی بازاڕ بەرزە، کە هاوکاتە لەگەڵ هەڵکشانەوەی لەناكاوی بازاڕ. لە کاتی دۆخی ترسی بازاڕدا، ئەو داراییانەی لە ڕابردوودا بەرهەمدارییان لاواز بووە بەهادارییەک هاوشێوەی ئۆپشنەکان (option-like payoffs) نیشان دەدەن.",
+      "بۆ کەمکردنەوەی ئەم مەترسییەی داڕمان، ستراتیژییەکی داینامیکیی مۆمێنتۆم کە ناوەندی مەرجدار و ڤاریانسی قازانجەکانی مۆمێنتۆم پێشبینی دەکات، تا دوو هێندە ئاڵفا (alpha) و ڕێژەی شارپ (Sharpe ratio)ی ستراتیژییەکی جێگیری مۆمێنتۆم زیاد دەکات. بە هەمان شێوە، توێژینەوە نوێیەکان دەریانخستووە کە گونجاندنی پێوەری سەرمایەداری لە مۆدێلەکانی بازرگانیدا ڕێگە بە ستراتیژییەکان دەدات پۆزیشنەکان کەم بکەنەوە یان لە قۆناغەکانی جێگیربووندا دەستگری بکەن."
+     ]
+    },
+    {
+     "h": "ستراتیژیی کرداری: دروستکردنی ئاماژەی ترێندی دەستکاریکراو بە سەرمایەداری",
+     "t": [
+      "دروستکردنی ستراتیژییەکی ئیندێکس کە بە سەرمایەداری فلتەر کرابێت پێویستی بە دامەزراندنی چوارچێوەیەکی ڕێسایی ڕێکخراو لەسەر بنەمای بەدواداچوون هەیە. ئەم ڕووداوە تەکنیکییە وەک ئامادەکاریی سەرەتایی بازرگانی کار دەکات بەڵام جێبەجێ ناکرێت تا کاتێک لەلایەن فلتەری سەرمایەدارییەوە پشتڕاست دەکرێتەوە.",
+      "هەنگاوی دووەم پێویستی بە هەڵسەنگاندنی ڕژێمی سەرمایەداریی پاشخان هەیە بەکارهێنانی پێوەری سەرمایەداریی پێشبینیکراو (implied volatility). ئاستی ئێستای Volatility Index بەراورد بکە لەگەڵ هێڵی بنەڕەتیی مێژوویی درێژخایەن. ئەگەر ئاستی سەرمایەداریی پێشبینیکراو لە ئاستی دیاریکراوی ترس تێپەڕی کرد، پۆزیشنە کورتییە (short) نوێیەکان ڕادەگیرێن یان پێویستە پرۆسەی فلتەرکردنی قەبارەی پۆزیشنیان بۆ بکڕێت. ئەم ئاستە ڕێگری دەکات لە وەرگرتنی قەبارەی تەواوی پۆزیشن کاتێک ژاوەژاوی ئاماژەکان بەرزە.",
+      "هەنگاوی سێیەم پێوەری داینامیکیی سەرمایەداری جێبەجێ دەکات بۆ دیاریکردنی قەبارەی ئارامی پۆزیشن. فاکتەری پێوەر هەژمار بکە کە یەکسانە بە سەرمایەداریی بنەڕەتی دابەش کراو بەسەر سەرمایەداریی ئێستای بازاڕدا. تەرخانکردنی ستاندارد بۆ بازرگانی لەم فاکتەرە بدە بۆ کەمکردنەوەی قەبارەی پۆزیشن بە شێوەیەکی ڕێژەیی لە ژینگەکانی سەرمایەداریی بەرزدا. لە کۆتاییدا، فەرمانی گرتنی زیان (stop loss) لە دەرەوەی مەودای ئاسایی سەرمایەداریی ڕۆژانە دابنێ بۆ دوورکەوتنەوە لە دەربوونی پێشوەختە لە کاتی گۆڕانکارییەکانی بازاڕدا."
+     ]
+    },
+    {
+     "h": "نموونەی ڕوونکردنەوەی کرداری: هەڵسەنگاندنی ئاماژەکانی NDX و SPX لەگەڵ VIX لە 24.61دا",
+     "t": [
+      "بۆ ڕوونکردنەوەی جێبەجێکردنی کرداریی فلتەری سەرمایەداری، هەڵسەنگاندن بۆ پۆرتفۆلیۆیەکی سیستەماتیکی پێشبینیکراو بکە کە پێداچوونەوە بۆ ئاماژەی تێکپەڕاندنی مەرگ لە ئیندێکسە سەرەکییەکانی پشکدا دەکات.",
+      "لە 14ی کانوونی یەکەمی 2026، ئیندێکسی Volatility Index لە ئاستی 24.61 خاڵدا داخرایەوە. فاکتەری دەستکاریکردنی سەرمایەداری هەژمار بکە بە دابەشکردنی ئاستی سەرمایەداریی بنەڕەتیی 15.00 خاڵ بەسەر ئاستی ئێستای 24.61 خاڵدا.",
+      "ئەم هەژمارکردنە تەرخانکردنی مەترسیی دەستکاریکراوی 609.51 USD بۆ جێبەجێکردنەکەر پێشکەش دەکات.",
+      "لە 14ی کانوونی یەکەمی 2026، ئیندێکسی Nasdaq-100 لە ئاستی 25951.63 خاڵدا داخرایەوە. وای دابنێ ستراتیژییە بڕییەکە ئاستی Stop loss دیاری دەکات لە دوورییەکی گریمانەیی 2% سەرووتر لە نرخ پێش دەستپێکردن. هەژمارکردنی 2% لە ئاستی داخرانی 25951.63 خاڵ مەودایپارێزراوی Stop loss ی 519.03 خاڵ دەبەخشێت.",
+      "لە کۆتاییدا، قەبارەی پۆزیشنی دەستکاریکراو لە یەکەکانی گرێبەستی ئیندێکسدا دیاری بکە بە دابەشکردنی مەترسیی دۆلاری دەستکاریکراوی 609.51 USD بەسەر دووریی stop loss کە 519.03 خاڵە. ئەنجامی هەژمارکردنەکە قەبارەی پۆزیشنی ڕێکخراو لە 1.17 یەکەی ئیندێکس دادەمەزرێنێت. ئەم کەمکردنەوە داینامیکییە لە قەبارەی پۆزیشندا ڕێگە بە بەشداری لە ترێندە دابەزیوەکاندا دەدات لە کاتێکدا سەرمایەکە دەپارێزێت لە داڕمانی مۆمێنتۆم."
+     ]
+    },
+    {
+     "h": "مەترسییەکانی جێبەجێکردن و هەڵە باوەکان لە ڕێکخستندا",
+     "t": [
+      "بازرگانان کاتێک ستراتیژییە فلتەرکراوەکانی سەرمایەداری جێبەجێ دەکەن پێویستە ئاگاداری مەترسییە کارگێڕییە گرنگەکان بن. مەترسییەکی کارگێڕیی سەرەکی بریتییە لە دەستنیشانکردنی هەڵەی ڕژێم، کاتێک دابەزینی کاتی لە نیشاندەرەکانی سەرمایەداریی کورتخایەندا دەبێتە هۆی ئەوەی بازرگانان بەر لە کاتی خۆی قەبارەی پۆزیشنەکان زیاد ببهێنن لە کاتی بەردەوامیی دۆخی ترسدا. توێژینەوە ئەزموونییەکان لەسەر هاوپەیوەندیی داراییەکان دەریانخستووە کە کێشبوون لە سەرانسەری بازاڕەکاندا بە شێوەیەکی زۆر بەرز دەبێتەوە لە کاتی ڕژێمەکانی سەرمایەداریی بەرزدا، کە ئەمەش قازانجەکانی هەمەجۆرکردنی بازرگانی لە نێوان چەندین داراییدا کەم دەکاتەوە.",
+      "مەترسیی نەقدیی بازاڕ نوێنەرایەتیی مەترسییەکی تری سەخت دەکات لە کاتی دابەزینی توندی ئیندێکسەکاندا. توێژینەوە ئەکادیمییەکان دەریانخستووە کە نەقدیی بەرزتری پشکەکان دەتوانێت مەترسیی داڕمان زیاد بکات، چونکە وەبەرهێنەرە کاتییەکان پۆزیشنەکانیان دەفرۆشن بە بیستنی هەواڵە خراپەکان. لە ژینگەکانی سەرمایەداریی بەرزدا، وشکبوونی لەناکاوی نەقدی دەبێتە هۆی خزانی نرخ (slippage) لە کاتی جێبەجێکردنی فەرمانەکانی Stop loss لە کاتی شکاندنی پشکەکاندا.",
+      "شکستی ڕەفتاری لە پابەندبوونی توند بە کۆنترۆڵکردنی مەترسییەکان لە کاتی قۆناغەکانی درێژخایەنی بازاڕی ورچدا (bear market) زۆر جار زیان بە قازانجە درێژخایەنەکان دەگەیەنێت. تەرخانکردنی زۆری سەرمایە بۆ ئاماژەکانی کورتخایەنی دەستکاری نەکراو کاتێک سەرمایەداریی پێشبینیکراو بەرزە، پۆرتفۆلیۆکان ڕووبەڕووی داڕمانی مۆمێنتۆم دەکاتەوە. پاراستنی پابەندبوونی ماتماتیکیی توند بە فلتەرەکانی سەرمایەداری و ڕێساکانی قەبارەدانانی داینامیکی پێویستە بۆ پاراستنی سەرمایە لە سەرانسەری خولەکانی بازاڕی پڕ لە گۆڕانکاری."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشتڕاستکردنەوەی پێکهێنانی داگیرسێنەری تێکپەڕاندنی تەکنیکیی سەرەکی لەسەر چارتی کاتیی ڕۆژانەی ئیندێکس.",
+    "بەراوردکردنی ئیندێکسەکانی سەرمایەداریی پێشبینیکراوی ئێستا لەگەڵ ناوەندەکانی هێڵی بنەڕەتیی مێژوویی درێژخایەن.",
+    "هەژمارکردنی ڕێژەی دەستکاریکردنی سەرمایەداری بۆ کەمکردنەوەی قەبارەی پۆزیشن لە کاتی ڕژێمەکانی ڤاریانسی بەرزدا.",
+    "دیاریکردنی زیباترینی بەرگەگرتنی مەترسیی دۆلاری بەر لە جێبەجێکردنی مامەڵەکانی شکاندنی ئیندێکس.",
+    "دیاریکردنی ئاستەکانی stop lossی وەرگیراو لە سەرمایەداری لە دەرەوەی مەودای ژاوەژاوی ئاسایی نرخی ناوخۆیی ڕۆژ."
+   ],
+   "mistakes": [
+    "جێبەجێکردنی ئاماژەکانی شکاندنی مامناوەندی جووڵاو بێ هەڵسەنگاندنی ڕژێمەکانی سەرمایەداریی پاشخانی بازاڕ.",
+    "زیادکردنی قەبارەی پۆزیشنی کورت (short) لە کاتی داڕمانی توندی ئیندێکسدا بۆ بەدواداچوونی نرخە دابەزیوەکانی پشک.",
+    "پشتگوێخستنی مەترسیی داڕمانی مۆمێنتۆم لە کاتی فرۆشتنی کورتی (shorting) ئیندێکسەکانی پشک لە کاتی بەرزبوونی بەرچاو لە سەرمایەداریی پێشبینیکراودا.",
+    "فەشەلهێنان لە کەمکردنەوەی قەبارەی پۆزیشنەکان کاتێک ڤاریانسی بازاڕ لە پێوەرە بنەڕەتییە ئاساییەکان زیاتر دەبێت."
+   ],
+   "terms": [
+    [
+     "Momentum Crash",
+     "ڕشتنی دەگمەن و بەردەوامی قازانجە نەرێنییەکان بۆ ستراتیژییەکانی مۆمێنتۆم کە لە دۆخی ترسی بازاڕدا ڕوو دەدەن."
+    ],
+    [
+     "Signal-to-Noise Ratio",
+     "پێوەرێکە بەراوردی ئاستی ئاماژەیەکی مەبەستدار دەکات لەگەڵ ئاستی ژاوەژاوی پاشخان."
+    ],
+    [
+     "Volatility Scaling",
+     "مێتۆدێکە بەکاردێت بۆ دەستکاریکردنی قەبارەی پۆزیشنەکانی بازرگانی بەپێی سەرمایەداریی بازاڕ."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 6984.58 on 2026-12-14; change over 1 day: -1.15%; change over 1 week: -3.29%; change over 1 month: -8.01%; change over 1 year: 1.21%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T03:57:35+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 25951.63 on 2026-12-14; change over 1 day: -1.37%; change over 1 week: -1.9%; change over 1 month: -8.26%; change over 1 year: 1.03%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T03:57:35+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Dow and Nasdaq turn negative for 2026 as sellers seize control of the stock market",
+   "url": "https://www.marketwatch.com/story/dow-and-nasdaq-turn-negative-for-2026-as-sellers-seize-control-of-the-stock-market-841cfe05?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by MarketWatch on 2026-12-15T21:04: Dow and Nasdaq turn negative for 2026 as sellers seize control of the stock market",
+   "checked": {
+    "at": "2026-12-16T03:57:36+00:00",
+    "status": 401
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Nasdaq-100 forms ‘death cross’ in worrying sign for tech stocks",
+   "url": "https://www.marketwatch.com/story/nasdaq-100-forms-death-cross-in-worrying-sign-for-tech-stocks-7309ae68?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by MarketWatch on 2026-12-15T20:23: Nasdaq-100 forms ‘death cross’ in worrying sign for tech stocks",
+   "checked": {
+    "at": "2026-12-16T03:57:36+00:00",
+    "status": 401
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 123.62 on 2026-12-14; change over 1 day: -3.07%; change over 1 week: -5.54%; change over 1 month: -25.62%; change over 1 year: -31.68%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T03:57:35+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia’s stock has officially shed 50% in less than 50 trading days: ‘We think it will be hard for a while’",
+   "url": "https://www.marketwatch.com/story/nvidias-stock-has-officially-shed-50-in-less-than-50-trading-days-we-think-it-will-be-hard-for-a-while-781ee437?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-15",
+   "excerpt": "Headline published by MarketWatch on 2026-12-15T22:20: Nvidia’s stock has officially shed 50% in less than 50 trading days: ‘We think it will be hard for a while’",
+   "checked": {
+    "at": "2026-12-16T03:57:36+00:00",
+    "status": 401
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 24.61 on 2026-12-14; change over 1 day: 5.85%; change over 1 week: 5.8%; change over 1 month: 27.51%; change over 1 year: 49.33%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T03:57:35+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-16",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 77.3, \"hold\": 20.2, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 55.7, \"hold\": 36.0, \"cut 25bp\": 4.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-16T03:57:36+00:00",
+    "status": 429
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Momentum (finance)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Momentum_(finance)",
+   "date": "2026-11-28",
+   "excerpt": "In finance, momentum is the empirically observed tendency for rising asset prices or securities return to rise further, and falling prices to keep falling. For instance, it was shown that stocks with strong past performance continue to outperform stocks with poor past performance in the next period with an average excess return of about 1% per month. Momentum signals have been used by financial analysts in their buy and sell recommendations.",
+   "checked": {
+    "at": "2026-12-16T03:57:36+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Momentum crashes",
+   "url": "https://doi.org/10.1016/j.jfineco.2015.12.002",
+   "publisher": "Journal of Financial Economics",
+   "authors": [
+    "Kent Daniel",
+    "Tobias J. Moskowitz"
+   ],
+   "date": "2016",
+   "cited_by": 1246,
+   "excerpt": "Despite their strong positive average returns across numerous asset classes, momentum strategies can experience infrequent and persistent strings of negative returns. These momentum crashes are partly forecastable. They occur in panic states, following market declines and when market volatility is high, and are contemporaneous with market rebounds. The low ex ante expected returns in panic states are consistent with a conditionally high premium attached to the option like payoffs of past losers. An implementable dynamic momentum strategy based on forecasts of momentum’s mean and variance approximately doubles the alpha and Sharpe ratio of a static momentum strategy and is not explained by other factors. These results are robust across multiple time periods, international equity markets, and other asset classes.",
+   "checked": {
+    "at": "2026-12-16T03:57:37+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Signal-to-noise ratio",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Signal-to-noise_ratio",
+   "date": "2026-11-03",
+   "excerpt": "Signal-to-noise ratio is a measure used in science and engineering that compares the level of a desired signal to the level of background noise. SNR is defined as the ratio of signal power to noise power, often expressed in decibels. A ratio higher than 1:1 indicates more signal than noise.",
+   "checked": {
+    "at": "2026-12-16T03:57:37+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Regime specific spillover across cryptocurrencies and the role of COVID-19",
+   "url": "https://doi.org/10.1186/s40854-020-00210-4",
+   "publisher": "Financial Innovation",
+   "authors": [
+    "Syed Jawad Hussain Shahzad",
+    "Elie I. Bouri",
+    "Sang Hoon Kang"
+   ],
+   "date": "2021",
+   "cited_by": 143,
+   "excerpt": "The aim of this study is to examine the daily return spillover among 18 cryptocurrencies under low and high volatility regimes, while considering three pricing factors and the effect of the COVID-19 outbreak. To do so, we apply a Markov regime-switching (MS) vector autoregressive with exogenous variables (VARX) model to a daily dataset from 25-July-2016 to 1-April-2020. The results indicate various patterns of spillover in high and low volatility regimes, especially during the COVID-19 outbreak. The total spillover index varies with time and abruptly intensifies following the outbreak of COVID-19, especially in the high volatility regime. Notably, the network analysis reveals further evidence of much higher spillovers in the high volatility regime during the COVID-19 outbreak, which is consistent with the notion of contagion during stress periods.",
+   "checked": {
+    "at": "2026-12-16T03:57:37+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Deep Reinforcement Learning for Trading",
+   "url": "https://doi.org/10.3905/jfds.2020.1.030",
+   "publisher": "The Journal of Financial Data Science",
+   "authors": [
+    "Zihao Zhang",
+    "Stefan Zohren",
+    "Stephen Roberts"
+   ],
+   "date": "2020",
+   "cited_by": 413,
+   "excerpt": "In this article, the authors adopt deep reinforcement learning algorithms to design trading strategies for continuous futures contracts. Both discrete and continuous action spaces are considered, and volatility scaling is incorporated to create reward functions that scale trade positions based on market volatility. They test their algorithms on 50 very liquid futures contracts from 2011 to 2019 and investigate how performance varies across different asset classes, including commodities, equity indexes, fixed income, and foreign exchange markets. They compare their algorithms against classical time-series momentum strategies and show that their method outperforms such baseline models, delivering positive profits despite heavy transaction costs. The experiments show that the proposed algorithms can follow large market trends without changing positions and can also scale down, or hold, through consolidation periods. TOPICS:Futures and forward contracts, exchanges/markets/clearinghouses, statistical methods, simulations Key Findings • In this article, the authors introduce reinforcement learning algorithms to design trading strategies for futures contracts. They investigate both discrete and continuous action spaces and improve reward functions by using volatility scaling to scale trade positions based on market volatility. • The authors discuss the connection between modern…",
+   "checked": {
+    "at": "2026-12-16T03:57:37+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Simple Technical Trading Rules and the Stochastic Properties of Stock Returns",
+   "url": "https://doi.org/10.1111/j.1540-6261.1992.tb04681.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "William Brock",
+    "Josef Lakonishok",
+    "Blake D. LeBaron"
+   ],
+   "date": "1992",
+   "cited_by": 2901,
+   "excerpt": "This paper tests two of the simplest and most popular trading rules—moving average and trading range break—by utilizing the Dow Jones Index from 1897 to 1986. Standard statistical analysis is extended through the use of bootstrap techniques. Overall, our results provide strong support for the technical strategies. The returns obtained from these strategies are not consistent with four popular null models: the random walk, the AR(1), the GARCH‐M, and the Exponential GARCH. Buy signals consistently generate higher returns than sell signals, and further, the returns following buy signals are less volatile than returns following sell signals, and further, the returns following buy signals are less volatile than returns following sell signals. Moreover, returns following sell signals are negative, which is not easily explained by any of the currently existing equilibrium models.",
+   "checked": {
+    "at": "2026-12-16T03:57:37+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Stock Liquidity and Stock Price Crash Risk",
+   "url": "https://doi.org/10.1017/s0022109017000473",
+   "publisher": "Journal of Financial and Quantitative Analysis",
+   "authors": [
+    "Xin Chang",
+    "Yangyang Chen",
+    "Leon Zolotoy"
+   ],
+   "date": "2017",
+   "cited_by": 541,
+   "excerpt": "We find that stock liquidity increases stock price crash risk. To identify the causal effect, we use the decimalization of stock trading as an exogenous shock to liquidity. This effect is increasing in a firm’s ownership by transient investors and nonblockholders. Liquid firms have a higher likelihood of future bad earnings news releases, which are accompanied by greater selling by transient investors, but not blockholders. Our results suggest that liquidity induces managers to withhold bad news, fearing that its disclosure will lead to selling by transient investors. Eventually, accumulated bad news is released all at once, causing a crash.",
+   "checked": {
+    "at": "2026-12-16T03:57:37+00:00",
+    "status": 302
+   },
+   "n": 15
+  }
+ ],
+ "words": 1249,
+ "read_min": 6,
+ "check": {
+  "supported": 22,
+  "partial": 13,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 4
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
