@@ -1546,3 +1546,31 @@ html.pm-mob #pro .pm-li>.pm-la{flex:0 1 auto}
 #pro.pm-light .pm-tvlb,#pro.pm-light .pm-tvtg{color:#131722;border-color:#d1d4dc}#pro.pm-light .pm-tvtg.on{background:#131722;color:#fff}
 #pro .pm-dset .pm-dpane>div>.pm-drow:not(.pm-clv){justify-content:flex-start}
 #pro .pm-dset .pm-dpane>div>.pm-drow:not(.pm-clv):not(.pm-tvck)>span:first-child{flex:0 0 132px}
+/* owner 2026-12-16: the tool menus off the left toolbar as TradingView's — #1f1f1f, 40-pixel rows, a 28-pixel icon,
+   14-pixel names, the key to the right in grey («Alt + T»), section names in small grey capitals */
+#pro .pm-fly:not(.pm-fly-emo){background:#1f1f1f;border:0;border-radius:6px;padding:6px 0;box-shadow:0 2px 4px rgba(0,0,0,.4);min-width:278px;max-width:min(320px,94%)}
+#pro .pm-fly:not(.pm-fly-emo) .pm-fh{color:#808080;font-size:11px;letter-spacing:.4px;text-transform:uppercase;line-height:24px;height:24px;padding:6px 12px 0;box-sizing:content-box;border-top:1px solid #4a4a4a;margin-top:6px}
+#pro .pm-fly:not(.pm-fly-emo) .pm-fh:first-child{border-top:0;margin-top:0;padding-top:0}
+#pro .pm-fly:not(.pm-fly-emo) .pm-fi{height:40px;padding:0 8px;gap:6px;border-radius:0;color:#dbdbdb;font-size:14px;font-family:-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif}
+#pro .pm-fly:not(.pm-fly-emo) .pm-fi .pm-ic{width:28px;height:28px}
+#pro .pm-fly:not(.pm-fly-emo) .pm-fi:hover{background:#2e2e2e}
+#pro .pm-fly:not(.pm-fly-emo) .pm-fi.on{background:#2e2e2e;color:#fff}
+#pro .pm-fkb{flex:0 0 auto;color:#8c8c8c;font-size:12px;white-space:nowrap;margin-inline-start:12px}
+#pro .pm-fly:not(.pm-fly-emo) .pm-star{width:28px;height:28px;border-radius:4px}
+#pro.pm-light .pm-fly:not(.pm-fly-emo){background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2)}#pro.pm-light .pm-fly:not(.pm-fly-emo) .pm-fi{color:#131722}#pro.pm-light .pm-fly:not(.pm-fly-emo) .pm-fi:hover,#pro.pm-light .pm-fly:not(.pm-fly-emo) .pm-fi.on{background:#f0f3fa;color:#131722}#pro.pm-light .pm-fly:not(.pm-fly-emo) .pm-fh{border-top-color:#e0e3eb}
+#pro .pm-fly:not(.pm-fly-emo) .pm-fi .pm-ic{stroke-width:1.15}
+/* owner 2026-12-16: left drawing rail sized like TradingView (desktop only) */
+@media (min-width:900px){
+#pro .pm-tools{flex:0 0 52px;padding:4px 0;gap:0;background:#0f0f0f}
+#pro .pm-tg{width:52px;justify-content:flex-start}
+#pro .pm-tool{width:44px;height:38px;border-radius:4px;color:#dbdbdb;margin-left:4px}
+#pro .pm-tg .pm-tool{margin-left:4px}
+#pro .pm-tools>.pm-tool{margin-left:0}
+#pro .pm-tool:hover{background:#2e2e2e}
+#pro .pm-tool .pm-ic{width:28px;height:28px;stroke-width:1.15}
+#pro .pm-tool .pm-icoi{width:28px;height:28px}
+#pro .pm-tsep{width:36px;background:#2e2e2e;margin:4px 0}
+#pro .pm-tfly{right:0;top:0;bottom:0;width:8px;height:auto;border-radius:0 4px 4px 0;opacity:0;color:#dbdbdb}
+#pro .pm-tfly i{right:1px;bottom:auto;top:50%;width:5px;height:5px;margin-top:-3px;border:0;border-right:1.3px solid currentColor;border-bottom:1.3px solid currentColor;transform:rotate(-45deg)}
+#pro .pm-tg:hover .pm-tfly{opacity:1}#pro .pm-tfly:hover{background:#2e2e2e}
+}
