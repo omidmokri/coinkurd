@@ -34,9 +34,16 @@
     [2.618, '#f23645', 1], [3.618, '#9c27b0', 1], [4.236, '#e91e63', 1], [1.272, '#ff9800', 0], [1.414, '#f23645', 0], [2.272, '#ff9800', 0], [2.414, '#4caf50', 0], [2, '#089981', 0],
     [3, '#00bcd4', 0], [3.272, '#787b86', 0], [3.414, '#2962ff', 0], [4, '#f23645', 0], [4.272, '#9c27b0', 0], [4.414, '#e91e63', 0], [4.618, '#ff9800', 0], [4.764, '#089981', 0]];
   /* a Fib drawing's levels: its own 24 (tick, value, colour), or TradingView's with the older comma list switched on */
+  /* TradingView's Fib time zone and Trend-based Fib time levels */
+  var TZTV = [[0, '#808080', 1], [1, '#2962ff', 1], [2, '#2962ff', 1], [3, '#2962ff', 1], [5, '#2962ff', 1], [8, '#2962ff', 1], [13, '#2962ff', 1], [21, '#2962ff', 1], [34, '#2962ff', 1], [55, '#2962ff', 1], [89, '#2962ff', 1]];
+  var FTTV = [[0, '#808080', 1], [0.382, '#f23645', 1], [0.5, '#81c784', 0], [0.618, '#4caf50', 1], [1, '#089981', 1], [1.382, '#00bcd4', 1], [1.618, '#808080', 1], [2, '#2962ff', 1], [2.382, '#e91e63', 1], [2.618, '#9c27b0', 1], [3, '#673ab7', 1]];
+  var FCTV = [[0.236, '#f23645', 1], [0.382, '#ff9800', 1], [0.5, '#089981', 1], [0.618, '#4caf50', 1], [0.786, '#00bcd4', 1], [1, '#808080', 1], [1.618, '#2962ff', 1], [2.618, '#e91e63', 1], [3.618, '#2962ff', 1], [4.236, '#e91e63', 1], [4.618, '#f23645', 1]];
+  /* TradingView's Fib wedge and Pitchfan levels */
+  var WDTV = [[0.236, '#f23645', 1], [0.382, '#ff9800', 1], [0.5, '#4caf50', 1], [0.618, '#089981', 1], [0.786, '#00bcd4', 1], [1, '#808080', 1], [1.618, '#2962ff', 0], [2.618, '#f23645', 0], [3.618, '#673ab7', 0], [4.236, '#e91e63', 0], [4.618, '#e91e63', 0]];
+  var PFTV = [[0.25, '#ffb74d', 0], [0.382, '#81c784', 0], [0.5, '#00bcd4', 1], [0.618, '#089981', 0], [0.75, '#00bcd4', 0], [1, '#2962ff', 1], [1.5, '#9c27b0', 0], [1.75, '#e91e63', 0], [2, '#f77c80', 0]];
   function fibLv(k, s) {
     if (Array.isArray(s.fl) && s.fl.length) return s.fl.map(function (L) { return { v: +L.v, on: !!L.on, c: L.c || '#787b86' }; });
-    var out = FIBTV.map(function (z) { return { v: z[0], c: z[1], on: !!z[2] }; });
+    var out = (k === 'fibtz' ? TZTV : k === 'fibtime' ? FTTV : k === 'fibcirc' || k === 'fibarc' ? FCTV : k === 'fibwedge' ? WDTV : k === 'pitchfan' ? PFTV : FIBTV).map(function (z) { return { v: z[0], c: z[1], on: !!z[2] }; });
     if (s.lv && s.lv.length) {
       out.forEach(function (L) { L.on = s.lv.indexOf(L.v) >= 0; });
       s.lv.forEach(function (v) { if (out.some(function (L) { return L.v === v; })) return; for (var i = out.length - 1; i >= 0; i--) if (!out[i].on && s.lv.indexOf(out[i].v) < 0) { out[i] = { v: v, c: out[i].c, on: true }; return; } });
@@ -289,48 +296,95 @@
   /* ---- Fibonacci and Gann */
   /* while the first two anchors are placed, the base line follows the pointer, as in TradingView, at any slope */
   function base2(g, P) { if (ok(P[0]) && ok(P[1])) L(g, P[0].x, P[0].y, P[1].x, P[1].y, {}); }
+  /* TradingView's Fib channel (owner 2026-12-15 23:07): its 24 levels (the ones switched on, each in its own colour) as
+     lines parallel to the base line, the band between neighbouring levels in the outer level's colour, Levels line width
+     and style, Extend, and the labels («0.236 (351.29)», Levels as values or percents, Prices) Left / Center / Right and
+     Top / Middle / Bottom in the Font size, in the level's colour */
   GEO.fibch = function (D, d, g, P, W, H, s) {
-    if (d.pts.length < 3) return base2(g, P); var A = d.pts[0], B = d.pts[1], C = d.pts[2], tB = B.t - A.t, at = tB ? A.p + (B.p - A.p) * (C.t - A.t) / tB : A.p, off = C.p - at, prev = null;
-    lvOf('fibch', s).forEach(function (r, i) {
-      var l = RAY(g, D.toPx({ t: A.t, p: A.p + off * r }), D.toPx({ t: B.t, p: B.p + off * r }), s.r ? 1 : 0, W, H, { c: FIBC[i % FIBC.length], w: 1 });
-      if (!l) return; LAB_(g, iso(String(r)), l.p[0] - 4, l.p[1], { align: 'right', bg: rgba(FIBC[i % FIBC.length], 0.85) });
-      if (prev) g.ops.unshift({ t: 'pl', p: [[prev.p[0], prev.p[1]], [prev.p[2], prev.p[3]], [l.p[2], l.p[3]], [l.p[0], l.p[1]]], fill: 0.05, c: FIBC[i % FIBC.length], nostroke: 1 });
-      prev = l;
+    if (d.pts.length < 3) return base2(g, P); var A = d.pts[0], B = d.pts[1], C = d.pts[2], tB = B.t - A.t, at = tB ? A.p + (B.p - A.p) * (C.t - A.t) / tB : A.p, off = C.p - at;
+    var lv = fibLv('fibch', s).filter(function (L) { return L.on && isFinite(L.v); }).sort(function (x, y) { return x.v - y.v; }), out = [];
+    var L0 = A.t <= B.t ? A : B, R0 = A.t <= B.t ? B : A, lw = s.lw || 1, ld = s.ld || 0, fa = s.fo != null ? +s.fo : 0.2;
+    lv.forEach(function (Lv) {
+      var a = D.toPx({ t: L0.t, p: L0.p + off * Lv.v }), b = D.toPx({ t: R0.t, p: R0.p + off * Lv.v }); if (!ok(a) || !ok(b)) return;
+      var S = s.l && (a.x !== b.x || a.y !== b.y) ? toEdge(b.x, b.y, a.x, a.y, W, H) : [a.x, a.y], E = s.r && (a.x !== b.x || a.y !== b.y) ? toEdge(a.x, a.y, b.x, b.y, W, H) : [b.x, b.y];
+      out.push({ L: Lv, a: a, b: b, op: L(g, S[0], S[1], E[0], E[1], { c: Lv.c, w: lw, d: ld }), p: L0.p + off * Lv.v });
+    });
+    if (s.f !== false) for (var i = 1; i < out.length; i++) { var q = out[i - 1].op.p, r = out[i].op.p; g.ops.unshift({ t: 'pl', p: [[q[0], q[1]], [q[2], q[3]], [r[2], r[3]], [r[0], r[1]]], fill: 0.2, bga: fa, c: out[i].L.c, nostroke: 1 }); }
+    var fbP = s.pr !== false, fbL = s.lvs !== false; if (!fbP && !fbL) return;
+    var fh = s.lh || 'l', fv = s.lvv || 'm', fs = s.fs || 12, dy = fv === 't' ? -(fs / 2 + 2) : fv === 'b' ? fs / 2 + 2 : 0;
+    out.forEach(function (o) {
+      var r = o.L.v, t = (fbL ? (s.lm === 'p' ? +(r * 100).toFixed(1) + '%' : String(r)) : '') + (fbP ? (fbL ? ' (' + D.o.fmt(o.p) + ')' : D.o.fmt(o.p)) : '');
+      var x = fh === 'c' ? (o.a.x + o.b.x) / 2 : fh === 'r' ? o.b.x + 4 : o.a.x - 4, y = fh === 'c' ? (o.a.y + o.b.y) / 2 : fh === 'r' ? o.b.y : o.a.y;
+      g.ops.push({ t: 'txt', s: iso(t), x: x, y: y + dy, c: o.L.c, fs: fs, tv: 1, align: fh === 'c' ? 'center' : fh === 'r' ? 'left' : 'right' });
     });
   };
   function vlines(D, g, H, t0, dt, lv, top) {
     lv.forEach(function (r, i) { var q = D.toPx({ t: Math.round(t0 + dt * r), p: null }); if (!q || q.x == null) return; var c = FIBC[i % FIBC.length]; L(g, q.x, 0, q.x, H, { c: c, w: 1 }); LAB_(g, iso(String(r)), q.x + 3, top, { align: 'left', bg: rgba(c, 0.85) }); });
   }
-  GEO.fibtz = function (D, d, g, P, W, H, s) { var dt = d.pts[1].t - d.pts[0].t || D.o.sec(); vlines(D, g, H, d.pts[0].t, dt, lvOf('fibtz', s), 14); };
+  /* TradingView's Fib time zone / Trend-based Fib time: full-height lines at its levels, each in its own colour, with the
+     Levels line width and style, an optional background between neighbours, the level numbers (Left / Center / Right,
+     Top / Middle / Bottom, bottom right by default) in the level's colour, and the dashed trend line */
+  function tvLines(D, g, H, k, s, t0, dt) {
+    var lv = fibLv(k, s).filter(function (L) { return L.on && isFinite(L.v); }).sort(function (x, y) { return x.v - y.v; }), out = [];
+    lv.forEach(function (Lv) { var q = D.toPx({ t: Math.round(t0 + dt * Lv.v), p: null }); if (!q || q.x == null) return; out.push({ L: Lv, x: q.x }); L(g, q.x, 0, q.x, H, { c: Lv.c, w: s.lw || 1, d: s.ld || 0 }); });
+    if (k === 'fibtz' ? s.f === true : s.f !== false) for (var i = 1; i < out.length; i++) g.ops.unshift({ t: 'r', x: Math.min(out[i - 1].x, out[i].x), y: 0, w: Math.abs(out[i].x - out[i - 1].x), h: H, a: s.fo != null ? +s.fo : 0.2, c: out[i].L.c });
+    if (s.lvs === false) return;
+    var fh = s.lh || 'r', fv = s.lvv || 'b', fs = s.fs || 12, y = fv === 't' ? fs / 2 + 6 : fv === 'm' ? H / 2 : H - fs / 2 - 6;
+    out.forEach(function (o) { var r = o.L.v; g.ops.push({ t: 'txt', s: iso(s.lm === 'p' ? +(r * 100).toFixed(1) + '%' : String(r)), x: fh === 'c' ? o.x : fh === 'l' ? o.x - 4 : o.x + 4, y: y, c: o.L.c, fs: fs, tv: 1, align: fh === 'c' ? 'center' : fh === 'l' ? 'right' : 'left' }); });
+  }
+  GEO.fibtz = function (D, d, g, P, W, H, s) {
+    var dt = d.pts[1] ? d.pts[1].t - d.pts[0].t || D.o.sec() : D.o.sec(); tvLines(D, g, H, 'fibtz', s, d.pts[0].t, dt);
+    if (s.tl !== false && ok(P[0]) && ok(P[1])) L(g, P[0].x, P[0].y, P[1].x, P[1].y, { d: 1 });
+  };
   GEO.fibtime = function (D, d, g, P, W, H, s) {
     if (d.pts.length < 3) { if (ok(P[0]) && ok(P[1])) L(g, P[0].x, P[0].y, P[1].x, P[1].y, { d: 1 }); return; }
-    var dt = d.pts[1].t - d.pts[0].t || D.o.sec(); vlines(D, g, H, d.pts[2].t, dt, lvOf('fibtime', s), 14);
-    if (ok(P[0]) && ok(P[1]) && ok(P[2])) PL(g, [[P[0].x, P[0].y], [P[1].x, P[1].y], [P[2].x, P[2].y]], { d: 1, ga: 0.7 });
+    var dt = d.pts[1].t - d.pts[0].t || D.o.sec(); tvLines(D, g, H, 'fibtime', s, d.pts[2].t, dt);
+    if (s.tl !== false && ok(P[0]) && ok(P[1]) && ok(P[2])) PL(g, [[P[0].x, P[0].y], [P[1].x, P[1].y], [P[2].x, P[2].y]], { d: 1 });
   };
+  /* TradingView's Fib speed resistance fan: rays from the first point through its price levels (on the second point's
+     time) and its time levels (on the second point's price), each in its level's colour, the background between
+     neighbouring rays in the colour of the level nearer 1, the grid at the levels inside the box, and the level numbers
+     on the left, right, top and bottom; Reverse measures the levels from the other end */
   GEO.fibfan = function (D, d, g, P, W, H, s) {
-    var a = P[0], A = d.pts[0], B = d.pts[1]; if (!ok(a) || !ok(P[1])) return; var b = P[1];
-    g.ops.push({ t: 'pl', p: [[a.x, a.y], [b.x, a.y], [b.x, b.y], [a.x, b.y]], close: 1, w: 1, ga: 0.35 });
-    lvOf('fibfan', s).forEach(function (r, i) {
-      var c = FIBC[(i + 1) % FIBC.length], q1 = D.toPx({ t: B.t, p: A.p + (B.p - A.p) * r }), q2 = D.toPx({ t: Math.round(A.t + (B.t - A.t) * r), p: B.p });
-      RAY(g, a, q1, 1, W, H, { c: c, w: 1 }); if (r !== 1) RAY(g, a, q2, 1, W, H, { c: c, w: 1, d: 2 });
-      if (ok(q1)) LAB_(g, iso(String(r)), b.x + 4, q1.y, { align: 'left', bg: rgba(c, 0.85) });
-    });
+    var a = P[0], A = d.pts[0], B = d.pts[1]; if (!ok(a) || !ok(P[1])) return; var b = P[1], w = s.w || 1, fa = s.fo != null ? +s.fo : 0.2, BIG = 4 * (W + H);
+    function on(X) { return gbLv(X).filter(function (L) { return L.on && isFinite(L.v); }).sort(function (u, v) { return u.v - v.v; }); }
+    var gp = on(s.gp), gt = on(s.gt), x0 = Math.min(a.x, b.x), x1 = Math.max(a.x, b.x), y0 = Math.min(a.y, b.y), y1 = Math.max(a.y, b.y);
+    function far(q) { var dx = q.x - a.x, dy = q.y - a.y, n = Math.hypot(dx, dy); return n ? [a.x + dx / n * BIG, a.y + dy / n * BIG] : null; }
+    function fan(lv, at) {
+      var R = []; lv.forEach(function (L) { var q = at(L.v); if (!ok(q)) return; var F = far(q); if (!F) return; R.push({ L: L, q: q, F: F }); RAY(g, a, q, 1, W, H, { c: L.c, w: w }); });
+      if (s.f !== false) for (var i = 1; i < R.length; i++) g.ops.unshift({ t: 'pl', p: [[a.x, a.y], R[i - 1].F, R[i].F], close: 1, fill: 0.2, bga: fa, c: R[i].L.c, nostroke: 1 });
+      return R;
+    }
+    var pr = function (v) { return D.toPx({ t: B.t, p: s.rv ? A.p + (B.p - A.p) * v : B.p + (A.p - B.p) * v }); }, tm = function (v) { return D.toPx({ t: Math.round(s.rv ? A.t + (B.t - A.t) * v : B.t - (B.t - A.t) * v), p: B.p }); };
+    var RP = fan(gp, pr), RT = fan(gt, tm), gc = /^#[0-9a-f]{6}$/i.test(s.gac || '') ? s.gac : '#153899';
+    if (s.gan !== false) { RP.forEach(function (R) { L(g, x0, R.q.y, x1, R.q.y, { c: gc, w: 1, ga: 0.8 }); }); RT.forEach(function (R) { L(g, R.q.x, y0, R.q.x, y1, { c: gc, w: 1, ga: 0.8 }); }); }
+    var fs = 11, lab = function (t, x, y, c, al) { g.ops.push({ t: 'txt', s: iso(t), x: x, y: y, c: c, fs: fs, tv: 1, align: al }); };
+    RP.forEach(function (R) { if (s.gll !== false) lab(String(R.L.v), x0 - 6, R.q.y, R.L.c, 'right'); if (s.glr !== false) lab(String(R.L.v), x1 + 6, R.q.y, R.L.c, 'left'); });
+    RT.forEach(function (R) { if (s.glt !== false) lab(String(R.L.v), R.q.x, y0 - fs / 2 - 5, R.L.c, 'center'); if (s.glb !== false) lab(String(R.L.v), R.q.x, y1 + fs / 2 + 5, R.L.c, 'center'); });
   };
+
+  /* TradingView's Fib circles (around the middle of the two points, the 1 circle through both in each direction) and Fib
+     speed resistance arcs (half circles around the first point, the 1 arc through the second): its levels each in its
+     own colour with the Levels line width and style, the band between neighbouring rings in the outer level's colour,
+     the level numbers (values or percents) at the bottom of each ring, and the dashed trend line */
+  function rings(g, s, k, cx, cy, rx, ry, a0, a1, dir) {
+    var lv = fibLv(k, s).filter(function (L) { return L.on && isFinite(L.v) && L.v > 0; }).sort(function (x, y) { return x.v - y.v; }), prev = null, fa = s.fo != null ? +s.fo : 0.2;
+    lv.forEach(function (L) {
+      var pts = ell(cx, cy, rx * L.v, ry * L.v, a0, a1); PL(g, pts, { c: L.c, w: s.lw || 1, d: s.ld || 0 });
+      if (s.f !== false) g.ops.unshift({ t: 'pl', p: prev ? pts.concat(prev.slice().reverse()) : (a1 - a0 < 6 ? pts.concat([[cx, cy]]) : pts), close: 1, fill: 0.2, bga: fa, c: L.c, nostroke: 1 });
+      if (s.lvs !== false) g.ops.push({ t: 'txt', s: iso(s.lm === 'p' ? +(L.v * 100).toFixed(1) + '%' : String(L.v)), x: cx, y: cy + dir * ry * L.v, c: L.c, fs: s.fs || 12, tv: 1, align: 'center' });
+      prev = pts;
+    });
+  }
   GEO.fibcirc = function (D, d, g, P, W, H, s) {
-    var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var R = Math.hypot(b.x - a.x, b.y - a.y); L(g, a.x, a.y, b.x, b.y, { d: 1, ga: 0.6 });
-    lvOf('fibcirc', s).forEach(function (r, i) { var c = FIBC[i % FIBC.length]; PL(g, ell(a.x, a.y, R * r, R * r, 0, Math.PI * 2), { c: c, w: 1 }); LAB_(g, iso(String(r)), a.x + R * r + 2, a.y, { align: 'left', bg: rgba(c, 0.85) }); });
+    var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return;
+    rings(g, s, 'fibcirc', (a.x + b.x) / 2, (a.y + b.y) / 2, Math.max(1, Math.abs(b.x - a.x) / 2), Math.max(1, Math.abs(b.y - a.y) / 2), 0, Math.PI * 2, 1);
+    if (s.tl !== false) L(g, a.x, a.y, b.x, b.y, { d: 1 });
   };
   GEO.fibarc = function (D, d, g, P, W, H, s) {
-    var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var R = Math.hypot(b.x - a.x, b.y - a.y), th = Math.atan2(a.y - b.y, a.x - b.x);
-    L(g, a.x, a.y, b.x, b.y, { d: 1, ga: 0.6 });
-    lvOf('fibarc', s).forEach(function (r, i) { var c = FIBC[i % FIBC.length]; PL(g, ell(b.x, b.y, R * r, R * r, th - Math.PI / 2, th + Math.PI / 2), { c: c, w: 1 }); LAB_(g, iso(String(r)), b.x + R * r * Math.cos(th), b.y + R * r * Math.sin(th), { align: 'center', bg: rgba(c, 0.85) }); });
-  };
-  GEO.fibwedge = function (D, d, g, P, W, H, s) {
-    var a = P[0], b = P[1], c = P[2]; if (!ok(a) || !ok(b)) return; L(g, a.x, a.y, b.x, b.y); if (!ok(c)) return;
-    var R = Math.hypot(b.x - a.x, b.y - a.y), t1 = Math.atan2(b.y - a.y, b.x - a.x), t2 = Math.atan2(c.y - a.y, c.x - a.x);
-    if (t2 - t1 > Math.PI) t2 -= 2 * Math.PI; if (t1 - t2 > Math.PI) t2 += 2 * Math.PI;
-    L(g, a.x, a.y, a.x + R * Math.cos(t2), a.y + R * Math.sin(t2));
-    lvOf('fibwedge', s).forEach(function (r, i) { var col = FIBC[i % FIBC.length]; PL(g, ell(a.x, a.y, R * r, R * r, t1, t2), { c: col, w: 1 }); LAB_(g, iso(String(r)), a.x + R * r * Math.cos(t1), a.y + R * r * Math.sin(t1), { align: 'center', bg: rgba(col, 0.85) }); });
+    var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var R = Math.max(1, Math.hypot(b.x - a.x, b.y - a.y)), dn = b.y >= a.y;
+    rings(g, s, 'fibarc', a.x, a.y, R, R, dn ? 0 : Math.PI, dn ? Math.PI : Math.PI * 2, dn ? 1 : -1);
+    if (s.tl !== false) L(g, a.x, a.y, b.x, b.y, { d: 1 });
   };
   GEO.fibspiral = function (D, d, g, P, W, H) {
     var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var R = Math.hypot(b.x - a.x, b.y - a.y); if (R < 1) return;
@@ -338,9 +392,40 @@
     for (var k = -720; k <= 720; k++) { var th = k * Math.PI / 90, r = R * Math.pow(phi, th / (Math.PI / 2)); if (r < 0.5) continue; if (r > lim) break; pts.push([a.x + r * Math.cos(th0 - th), a.y + r * Math.sin(th0 - th)]); }
     PL(g, pts); L(g, a.x, a.y, b.x, b.y, { d: 1, ga: 0.6 });
   };
+  /* TradingView's Pitchfan: the median from the first point through the middle of the other two, the line between
+     them, and for each level a pair of rays through the points that far from the middle toward each end, in the
+     level's colour; the band between neighbouring rays in the outer level's colour */
   GEO.pitchfan = function (D, d, g, P, W, H, s) {
-    var a = P[0], b = P[1], c = P[2]; if (!ok(a) || !ok(b)) return; L(g, a.x, a.y, b.x, b.y, { d: 1, ga: 0.6 }); if (!ok(c)) return; L(g, b.x, b.y, c.x, c.y, { d: 1, ga: 0.6 });
-    lvOf('pitchfan', s).forEach(function (r, i) { var q = { x: b.x + (c.x - b.x) * r, y: b.y + (c.y - b.y) * r }, col = FIBC[i % FIBC.length]; RAY(g, a, q, 1, W, H, { c: col, w: 1 }); LAB_(g, iso(String(r)), q.x + 4, q.y, { align: 'left', bg: rgba(col, 0.85) }); });
+    var a = P[0], b = P[1], c = P[2]; if (!ok(a) || !ok(b)) return; if (!ok(c)) { L(g, a.x, a.y, b.x, b.y); return; }
+    var m = { x: (b.x + c.x) / 2, y: (b.y + c.y) / 2 }, BIG = 4 * (W + H), fa = s.fo != null ? +s.fo : 0.2;
+    function far(q) { var dx = q.x - a.x, dy = q.y - a.y, n = Math.hypot(dx, dy) || 1; return [a.x + dx / n * BIG, a.y + dy / n * BIG]; }
+    var lv = fibLv('pitchfan', s).filter(function (L) { return L.on && isFinite(L.v) && L.v > 0; }).sort(function (x, y) { return x.v - y.v; });
+    [b, c].forEach(function (e) {
+      var prev = far(m);
+      lv.forEach(function (L) {
+        var q = { x: m.x + (e.x - m.x) * L.v, y: m.y + (e.y - m.y) * L.v }, f = far(q);
+        if (s.f !== false) g.ops.unshift({ t: 'pl', p: [[a.x, a.y], prev, f], close: 1, fill: 0.2, bga: fa, c: L.c, nostroke: 1 });
+        RAY(g, a, q, 1, W, H, { c: L.c, w: s.lw || 1, d: s.ld || 0 }); prev = f;
+      });
+    });
+    RAY(g, a, m, 1, W, H); L(g, b.x, b.y, c.x, c.y);
+  };
+  /* TradingView's Fib wedge: from the first point toward the second and the third, each side as long as the first to
+     the second; an arc for each level between the sides, in its colour, the band between arcs in the outer level's
+     colour, and the level numbers just inside each arc on the middle line */
+  GEO.fibwedge = function (D, d, g, P, W, H, s) {
+    var a = P[0], b = P[1], c = P[2]; if (!ok(a) || !ok(b)) return; if (!ok(c)) { L(g, a.x, a.y, b.x, b.y); return; }
+    var R = Math.max(1, Math.hypot(b.x - a.x, b.y - a.y)), a0 = Math.atan2(b.y - a.y, b.x - a.x), a1 = Math.atan2(c.y - a.y, c.x - a.x), dA = a1 - a0;
+    while (dA > Math.PI) dA -= 2 * Math.PI; while (dA <= -Math.PI) dA += 2 * Math.PI;
+    var am = a0 + dA / 2, rt = Math.cos(am) >= 0, fa = s.fo != null ? +s.fo : 0.2, prev = null;
+    var lv = fibLv('fibwedge', s).filter(function (L) { return L.on && isFinite(L.v) && L.v > 0; }).sort(function (x, y) { return x.v - y.v; });
+    lv.forEach(function (L) {
+      var r = R * L.v, pts = ell(a.x, a.y, r, r, a0, a0 + dA); PL(g, pts, { c: L.c, w: s.lw || 1, d: s.ld || 0 });
+      if (s.f !== false) g.ops.unshift({ t: 'pl', p: prev ? pts.concat(prev.slice().reverse()) : pts.concat([[a.x, a.y]]), close: 1, fill: 0.2, bga: fa, c: L.c, nostroke: 1 });
+      if (s.lvs !== false) g.ops.push({ t: 'txt', s: iso(s.lm === 'p' ? +(L.v * 100).toFixed(1) + '%' : String(L.v)), x: a.x + (r - 4) * Math.cos(am) * (rt ? 1 : 1), y: a.y + (r - 4) * Math.sin(am), c: L.c, fs: s.fs || 12, tv: 1, align: rt ? 'right' : 'left' });
+      prev = pts;
+    });
+    if (s.tl !== false) { L(g, a.x, a.y, a.x + R * Math.cos(a0), a.y + R * Math.sin(a0)); L(g, a.x, a.y, a.x + R * Math.cos(a1), a.y + R * Math.sin(a1)); }
   };
   /* TradingView's Gann box (owner 2026-12-16): price levels and time levels, each with its tick, value and colour;
      labels on the left, right, top and bottom in the level's colour; a background between neighbouring levels in
@@ -1435,7 +1520,10 @@
       var hra = hm === 'contrast' ? 1 : hm === 'normal' ? 1 : hm === 'minimal' ? 0.5 : Math.max(0.45, 1 - htr * 0.5), hr = hm === 'contrast' ? 6 : hm === 'minimal' ? 4 : 5;
       function knob(x, y, c, part) {
         var dragging = self2.drag && self2.drag.d === d && self2.drag.part === part;
-        ctx.beginPath(); ctx.arc(x, y, hr, 0, Math.PI * 2);
+        ctx.beginPath();
+        /* TradingView draws the handles that move a whole line (a channel's middles) as small rounded squares */
+        if (part === 'm1' || part === 'm2') { var hq = hr - 0.5; if (ctx.roundRect) ctx.roundRect(x - hq, y - hq, hq * 2, hq * 2, 2); else ctx.rect(x - hq, y - hq, hq * 2, hq * 2); }
+        else ctx.arc(x, y, hr, 0, Math.PI * 2);
         if (hfa > 0 && !dragging) { ctx.globalAlpha = hfa; ctx.fillStyle = hm === 'contrast' ? '#ffffff' : '#0b0b0c'; ctx.fill(); }
         ctx.globalAlpha = dragging ? 1 : hra; ctx.strokeStyle = c; ctx.lineWidth = hm === 'contrast' ? 2.5 : hm === 'normal' ? 2 : 1; ctx.stroke();
         if (hm !== 'normal') { ctx.globalAlpha = 1; ctx.fillStyle = hm === 'contrast' ? '#0b0b0c' : c; ctx.beginPath(); ctx.arc(x, y, 1.4, 0, Math.PI * 2); ctx.fill(); }
