@@ -76,7 +76,7 @@
     coinbase: 'https://api.exchange.coinbase.com/time', bybit: 'https://api.bybit.com/v5/market/time', kraken: 'https://api.kraken.com/0/public/Time' };
   try {
     var _r = JSON.parse(localStorage.getItem(RKEY) || '{}');
-    for (var _h in _r) if (_r[_h] && Date.now() - _r[_h].t < (_r[_h].up || _h === 'binance' || _h === 'okx' ? RTTL : RNEG)) REACH[_h] = _r[_h];
+    for (var _h in _r) if (_r[_h] && Date.now() - _r[_h].t < (_r[_h].up ? RTTL : RNEG)) REACH[_h] = _r[_h];
   } catch (e) { }
   function remember(host, up) {
     REACH[host] = { up: up, t: Date.now() };
@@ -84,7 +84,7 @@
   }
   function reach(host) {
     var r = REACH[host];
-    if (r && Date.now() - r.t < (r.up || host === 'binance' || host === 'okx' ? RTTL : RNEG)) return Promise.resolve(r.up);
+    if (r && Date.now() - r.t < (r.up ? RTTL : RNEG)) return Promise.resolve(r.up);
     if (RBUSY[host]) return RBUSY[host];
     RBUSY[host] = getJSON(RPROBE[host], host === 'binance' || host === 'okx' ? 3500 : 6000).then(function () { return true; }, function () { return false; })
       .then(function (up) { remember(host, up); delete RBUSY[host]; return up; });
@@ -270,7 +270,7 @@
   var feeds = {};
   function Feed(sym, tf, ex) {
     this.ex = EX[ex] && ex !== 'binance' ? ex : null;
-    this.key = sym + '|' + tf.id + (this.ex ? '|' + this.ex : ''); this.sym = sym; this.tf = tf; this.base = []; this.bars = [];
+    this.key = sym + '|' + tf.id + (this.ex ? '|' + this.ex : ''); this.sym = sym; this.tf = tf; this.tf0 = tf; this.base = []; this.bars = [];
     this.state = 'load'; this.src = null; this.at = null; this.err = null; this.full = false; this.busy = false;
     this.subs = []; this.refs = 0; this.poller = null; this.dead = false;
     var self = this;
@@ -352,7 +352,8 @@
   };
   Feed.prototype.start = function () {
     var self = this, tf = this.tf;
-    this.state = 'load'; this.tell('state'); this.exFresh = false;
+    this.state = 'load'; this.tell('state'); this.exFresh = false; this.alt = false;
+    if (!this.ex && this.tf0) { tf = this.tf = this.tf0; clearInterval(this.poller); }
     if (this.ex) return this.fromEx().catch(function (e) {
       /* a remembered "unreachable" may be stale: ask the exchange itself once more before giving up */
       if (!self.exFresh && /unreachable/.test(String(e && e.message))) { self.exFresh = true; forget(self.ex); return self.fromEx(); }
@@ -392,6 +393,28 @@
           self.rebuild(); self.tell('reset'); self.poll('okx');
         });
       }).catch(function () {
+        var sec0 = NATIVE[tf.base];
+        function alt(i) {
+          if (i >= ALT.length || XQ_RE.test(self.sym)) return Promise.reject(new Error('no alt'));
+          var id = ALT[i], E = EX[id];
+          if (!E || !E.get || (E.nat || []).indexOf(sec0) < 0) return alt(i + 1);
+          return ifUp(id, function () { return E.get(self.sym, sec0, E.max || 300); }).then(function (rows) {
+            rows = (rows || []).filter(function (b) { return b.t >= from; });
+            if (!rows.length) throw new Error('empty');
+            if (self.dead) return;
+            self.base = merge(self.base, rows); self.src = id; self.at = Date.now();
+            self.rebuild(); self.tell('reset');
+            clearInterval(self.poller); self.state = 'poll'; self.tell('state');
+            var n = 0;
+            self.poller = setInterval(function () {
+              if (self.dead || document.hidden) return;
+              if (++n % 12 === 0) { forget('binance'); reach('binance').then(function (up) { if (up && !self.dead && self.src === id) self.start(); }); return; }
+              E.get(self.sym, sec0, 3).then(function (r) { r.forEach(function (b) { self.tick(b, false); }); self.at = Date.now(); }, function () { });
+            }, P.saver ? 30000 : 10000);
+          }, function () { return alt(i + 1); });
+        }
+        return alt(0);
+      }).catch(function () {
         return getJSON('/data/candles/' + self.sym + '_' + tf.base + '.json?v=' + Math.floor(Date.now() / 3e5)).then(function (j) {
           var a = j && j.s && j.s[self.sym] && j.s[self.sym][tf.base]; return { a: Array.isArray(a) ? a : [], t: j && j.t };
         }, function () { return { a: [] }; }).then(function (x) {
@@ -420,8 +443,8 @@
       self.rebuild(); self.tell('reset'); self.stream();
     }).catch(function (e) {
       self.binanceErr = e;
-      return self.fromOkx().catch(function () { return self.fromSite(); }).catch(function () {
-        self.state = 'error'; self.err = 'nodata'; self.tell('state');
+      return self.fromOkx().catch(function () { return self.fromAlt(0); }).catch(function () { return self.fromSite(); }).catch(function () {
+        self.state = 'error'; self.err = 'nodata'; self.tell('state'); forget('binance'); forget('okx');
         clearTimeout(self.retryT); self.retryT = setTimeout(function () { if (!self.dead && self.refs) self.start(); }, 30000);
       });
     });
@@ -446,11 +469,37 @@
       self.src = 'site'; self.state = 'snap'; self.at = j.t ? Date.parse(j.t) : null; self.full = true; self.rebuild(); self.tell('reset'); self.tell('state');
     });
   };
+  /* when Binance and OKX both fail: Bybit, then Coinbase, then Kraken (owner 2026-12-16: the chart must always load).
+     The candles are polled like a picked exchange's, and every two minutes Binance is asked again; once it answers,
+     the chart goes back to it and its live stream. */
+  var ALT = ['bybit', 'coinbase', 'kraken'];
+  Feed.prototype.fromAlt = function (i) {
+    var self = this, tf = this.tf;
+    if (i >= ALT.length || XQ_RE.test(this.sym)) return Promise.reject(new Error('no alt'));
+    var id = ALT[i], E = EX[id], bsec = E && exBase(id, tf);
+    if (!E || !E.get || !bsec) return this.fromAlt(i + 1);
+    return ifUp(id, function () { return E.get(self.sym, bsec, E.max || 300); }).then(function (rows) {
+      if (!rows || !rows.length) throw new Error('empty');
+      return rows;
+    }).then(function (rows) {
+      if (self.dead) return;
+      self.tf = { id: tf.id, sec: tf.sec, base: 'x' + bsec, ratio: tf.sec / bsec, u: tf.u, n: tf.n };
+      self.exSec = bsec; self.alt = true; self.base = merge([], rows); self.src = id; self.err = null; self.at = Date.now();
+      self.full = E.back === false; self.rebuild(); self.tell('reset');
+      clearInterval(self.poller); self.state = 'poll'; self.tell('state');
+      var n = 0;
+      self.poller = setInterval(function () {
+        if (self.dead || document.hidden) return;
+        if (++n % 12 === 0) { forget('binance'); reach('binance').then(function (up) { if (up && !self.dead && self.alt) { clearInterval(self.poller); self.start(); } }); return; }
+        E.get(self.sym, bsec, 3).then(function (r) { r.forEach(function (b) { self.tick(b, false); }); self.at = Date.now(); }, function () { });
+      }, P.saver ? 30000 : 10000);
+    }, function () { return self.fromAlt(i + 1); });
+  };
   /* older history when the user scrolls back */
   Feed.prototype.more = function () {
     var self = this, tf = this.tf;
-    if (this.ex) {
-      var E = EX[this.ex];
+    if (this.ex || this.alt) {
+      var E = EX[this.ex || this.src];
       if (this.busy || this.full || !E.get || E.back === false || !this.base.length || this.base.length >= MAXBASE) return Promise.resolve(false);
       this.busy = true;
       return E.get(this.sym, this.exSec, E.max || 300, this.base[0].t * 1000 - 1).then(function (rows) {
