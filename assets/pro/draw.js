@@ -464,6 +464,39 @@
     if (s.gfb !== false) R.forEach(function (F) { g.ops.push({ t: 'txt', s: iso(F.n), x: F.x + 3, y: F.y - 7, align: 'left', c: F.c, fs: 12, tv: 1 }); });
   };
   P.GFF = GFF; P.gfLv = gfLv;
+  /* TradingView's long and short position: its Inputs (account size, lot size, risk in % or money, leverage, qty precision)
+     and Style (lines, stop colour, target colour, text, price labels, the INFO stats, compact stats mode, always show stats) */
+  var PODEF = { acc: 1000, lot: 1, rk: 25, ru: '%', lev: 10000, qp: -1, lc: '#787b86', lw: 1, ld: 0, sc: '#f23645', sa: 0.2, tc: '#089981', ta: 0.2, tx: '#ffffff', fs: 12, prl: true,
+    sts: ['tpp', 'tpc', 'tpt', 'tpa', 'pl', 'qty', 'rr', 'slp', 'slc', 'slt', 'sla'], cmp: false, asw: false };
+  var POST = ['tpp', 'tpc', 'tpt', 'tpa', 'tpl', 'pl', 'qty', 'rr', 'slp', 'slc', 'slt', 'sla', 'sll'];
+  function posOpt(s) { var o = {}, q = (s && s.po) || {}; Object.keys(PODEF).forEach(function (z) { o[z] = q[z] !== undefined && q[z] !== null ? q[z] : PODEF[z]; }); if (!Array.isArray(o.sts)) o.sts = PODEF.sts.slice(); return o; }
+  /* the size: the money at risk over the distance to the stop, in lots */
+  function posQty(o, en, sl) { var r = o.ru === 'usd' ? +o.rk : +o.acc * +o.rk / 100, dv = Math.abs(en - sl) * (+o.lot || 1); return dv > 0 && r > 0 ? r / dv : 0; }
+  function posQtyTxt(q, qp) { if (!(q > 0)) return '0'; var n = qp >= 0 ? qp : (q >= 1 ? 0 : 4), m = Math.pow(10, n); return String(Math.floor(q * m + 1e-9) / m); }
+  /* where the trade stands: it starts on the first bar (from the entry's time) that reaches the entry price, and ends on the
+     first bar that reaches the stop or the target, inside the box; otherwise it is still open at the last close */
+  function posTrade(bars, d, sgn) {
+    var e = d.pts[0].p, tg = d.pts[1].p, sl = d.pts[2].p, t0 = d.pts[0].t, t1 = d.pts[1].t, i0 = -1, last = -1, i;
+    for (i = 0; i < bars.length; i++) {
+      var b = bars[i]; if (b.t < t0) continue; if (b.t > t1) break;
+      if (i0 < 0) { if (b.l <= e && b.h >= e) i0 = i; else continue; }
+      if (sgn > 0 ? b.l <= sl : b.h >= sl) return { i0: i0, i1: i, px: sl, pnl: sgn * (sl - e), closed: true };
+      if (sgn > 0 ? b.h >= tg : b.l <= tg) return { i0: i0, i1: i, px: tg, pnl: sgn * (tg - e), closed: true };
+      last = i;
+    }
+    if (i0 < 0) return null;
+    return { i0: i0, i1: last, px: bars[last].c, pnl: sgn * (bars[last].c - e), closed: last < bars.length - 1 };
+  }
+  function posBox(ctx, lines, cx, y, at, bg, fg, fs, edge) {   /* a TradingView stats box: at 'b' sits on y, 't' hangs from y, 'c' is centred on y */
+    ctx.font = '400 ' + fs + 'px -apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, Ubuntu, Vazirmatn, sans-serif';
+    var w = 0; lines.forEach(function (t) { w = Math.max(w, ctx.measureText(t).width); }); w += 12;
+    var lh = fs + 1, h = lines.length * lh + 5, x0 = cx - w / 2, y0 = at === 'b' ? y - h - 1 : at === 't' ? y + 1 : y - h / 2;
+    ctx.fillStyle = bg; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x0, y0, w, h, 3); else ctx.rect(x0, y0, w, h); ctx.fill();
+    if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.stroke(); }
+    ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    lines.forEach(function (t, j) { ctx.fillText(iso(t), cx, y0 + 3 + lh * j + lh / 2); });
+  }
+  P.PODEF = PODEF; P.POST = POST; P.posOpt = posOpt; P.posQty = posQty;
   P.GQL = GQL; P.GQF = GQF; P.GQA = GQA; P.gqLv = gqLv; P.gqFan = gqFan; P.gqArc = gqArc;
 
   /* ---- chart patterns and Elliott waves: a zigzag through the anchors, with letters and the ratios between legs */
@@ -1205,35 +1238,57 @@
       });
     }
     if (g.pos) {
-      var q = g.pos, x0 = Math.min(q.x0, q.x1), w = Math.abs(q.x1 - q.x0) || 60, en = d.pts[0].p, tg = d.pts[1].p, sl = d.pts[2].p;
+      var q = g.pos, x0 = Math.min(q.x0, q.x1), w = Math.abs(q.x1 - q.x0) || 60, en = d.pts[0].p, tg = d.pts[1].p, sl = d.pts[2].p, po = posOpt(s), sgn = k === 'long' ? 1 : -1;
       ctx.setLineDash([]);
-      ctx.fillStyle = 'rgba(52,211,153,.18)'; ctx.fillRect(x0, Math.min(q.ye, q.yt), w, Math.abs(q.yt - q.ye));
-      ctx.fillStyle = 'rgba(255,90,77,.18)'; ctx.fillRect(x0, Math.min(q.ye, q.ys), w, Math.abs(q.ys - q.ye));
-      ctx.strokeStyle = '#9ca3af'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, q.ye); ctx.lineTo(x0 + w, q.ye); ctx.stroke();
-      var TL2 = P.tradeLook ? P.tradeLook() : {}, al = TL2.tAlign || 'center', lx = al === 'left' ? x0 + 2 : al === 'right' ? x0 + w - 2 : x0 + w / 2;
+      ctx.fillStyle = rgba(po.tc, po.ta); ctx.fillRect(x0, Math.min(q.ye, q.yt), w, Math.abs(q.yt - q.ye));
+      ctx.fillStyle = rgba(po.sc, po.sa); ctx.fillRect(x0, Math.min(q.ye, q.ys), w, Math.abs(q.ys - q.ye));
+      /* the trade itself, as TradingView: a darker area from the bar that reached the entry to the bar that closed it
+         (or the last bar while it is open), between the entry and the price, and a dotted line to the price while open */
+      var tr = null; try { tr = posTrade(this.o.bars(), d, sgn); } catch (e) { }
+      if (tr) {
+        var ts3 = this.o.chart.timeScale(), xa = ts3.logicalToCoordinate(tr.i0), xb = ts3.logicalToCoordinate(tr.i1), yx = this.o.series.priceToCoordinate(tr.px);
+        if (xa != null && xb != null && yx != null) {
+          xa = Math.max(x0, Math.min(x0 + w, xa)); xb = Math.max(x0, Math.min(x0 + w, xb));
+          if (xb > xa) { ctx.fillStyle = tr.pnl >= 0 ? rgba(po.tc, po.ta) : rgba(po.sc, po.sa); ctx.fillRect(xa, Math.min(q.ye, yx), xb - xa, Math.abs(yx - q.ye)); }
+          if (!tr.closed) { ctx.strokeStyle = po.lc; ctx.lineWidth = 1; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(xa, q.ye); ctx.lineTo(xb, yx); ctx.stroke(); ctx.setLineDash([]); }
+        }
+      }
+      ctx.strokeStyle = po.lc; ctx.lineWidth = po.lw; dash(ctx, po.ld); ctx.beginPath(); ctx.moveTo(x0, q.ye); ctx.lineTo(x0 + w, q.ye); ctx.stroke(); ctx.setLineDash([]);
+      var TL2 = P.tradeLook ? P.tradeLook() : {};
       if (TL2.tExt) {                                     /* «Extended price lines»: entry, target and stop run across the whole chart */
-        ctx.save(); ctx.setLineDash([2, 3]); ctx.lineWidth = 1; [[q.ye, '#9ca3af'], [q.yt, '#34d399'], [q.ys, '#ff5a4d']].forEach(function (z) { ctx.strokeStyle = z[1]; ctx.beginPath(); ctx.moveTo(0, z[0]); ctx.lineTo(W, z[0]); ctx.stroke(); }); ctx.restore();
+        ctx.save(); ctx.setLineDash([2, 3]); ctx.lineWidth = 1; [[q.ye, po.lc], [q.yt, po.tc], [q.ys, po.sc]].forEach(function (z) { ctx.strokeStyle = z[1]; ctx.beginPath(); ctx.moveTo(0, z[0]); ctx.lineTo(W, z[0]); ctx.stroke(); }); ctx.restore();
       }
-      var qty = 0; try { if (P.plan && P.planInputs) qty = +P.plan(P.planInputs(d)).qty || 0; } catch (e) { }
-      var sgn = k === 'long' ? 1 : -1, tick = P.tickOf ? P.tickOf(this.o.sym()) : 0;
-      function amt(px, mode) {                            /* a move from the entry, as money (the planned size), percent or ticks */
-        var dv = sgn * (px - en);
-        if (mode === 'money' && qty > 0) { var m = qty * dv; return (m >= 0 ? '+' : '−') + fmt(Math.abs(m)); }
-        if (mode === 'ticks' && tick > 0) return (dv >= 0 ? '+' : '−') + Math.round(Math.abs(dv) / tick) + 't';
-        var pc2 = en ? dv / en * 100 : 0; return (pc2 >= 0 ? '+' : '') + pc2.toFixed(2) + '%';
+      {
+        var tick = P.tickOf ? P.tickOf(this.o.sym()) : 0, qn = posQty(po, en, sl), lot = +po.lot || 1, ST = {}, cmp = po.cmp;
+        po.sts.forEach(function (z) { ST[z] = 1; }); if (TL2.tPnl === 0) ST.pl = 0;
+        var num = function (v) { return String(+(+v).toFixed(2)); };
+        var side = function (px, tp) {
+          var off = Math.abs(px - en), pre = tp ? 'tp' : 'sl', g1 = [], pr = [], am = +po.acc + (tp ? 1 : -1) * qn * lot * off;
+          if (ST[pre + 'p']) g1.push(fmt(off)); if (ST[pre + 'c']) g1.push('(' + (en ? (off / en * 100).toFixed(3) : '0') + '%)'); if (ST[pre + 't'] && tick > 0) g1.push(String(Math.round(off / tick)));
+          if (g1.length) pr.push(g1.join(' '));
+          if (ST[pre + 'a']) pr.push((cmp ? '' : T('lpAmt') + ': ') + num(am));
+          if (ST[pre + 'l']) pr.push((cmp ? '' : T('lpPL') + ': ') + num((tp ? 1 : -1) * qn * lot * off));
+          return pr.length ? (cmp ? pr.join(' ') : (tp ? T('lpTarget') : T('lpStop')) + ': ' + pr.join(', ')) : '';
+        };
+        var cx = x0 + w / 2, al = TL2.tAlign; if (al === 'left') cx = x0 + 2 + 0.01; if (al === 'right') cx = x0 + w - 2;
+        var tt = side(tg, true), stt = side(sl, false), fs3 = +po.fs || 12, top = function (y1, y2) { return Math.min(y1, y2); }, bot = function (y1, y2) { return Math.max(y1, y2); };
+        var lab = function (txt, yEdge, above, colr) { if (!txt) return; ctx.font = '400 ' + fs3 + 'px -apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, Ubuntu, Vazirmatn, sans-serif'; posBox(ctx, [txt], al === 'left' ? x0 + (ctx.measureText(txt).width + 12) / 2 : al === 'right' ? x0 + w - (ctx.measureText(txt).width + 12) / 2 : cx, yEdge, above ? 'b' : 't', colr, po.tx, fs3); };
+        lab(tt, q.yt < q.ye ? top(q.yt, q.ye) : bot(q.yt, q.ye), q.yt < q.ye, po.tc);
+        lab(stt, q.ys > q.ye ? bot(q.ys, q.ye) : top(q.ys, q.ye), q.ys < q.ye, po.sc);
+        var pnl = tr ? tr.pnl : 0, l1 = [], l2 = [], rr = Math.abs(en - sl) ? Math.abs(tg - en) / Math.abs(en - sl) : 0;
+        if (ST.pl) l1.push((cmp ? '' : T(tr && tr.closed ? 'lpClosed' : 'lpOpen') + ': ') + fmt(pnl));
+        if (ST.qty) l1.push((cmp ? '' : T('lpQty') + ': ') + posQtyTxt(qn, +po.qp));
+        if (ST.rr) l2.push((cmp ? '' : T('lpRR') + ': ') + num(rr));
+        var ml = []; if (l1.length) ml.push(l1.join(cmp ? ' ~ ' : ', ')); if (l2.length) ml.push(l2.join(''));
+        if (ml.length) { ctx.font = '400 ' + fs3 + 'px -apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, Ubuntu, Vazirmatn, sans-serif'; var mw = 0; ml.forEach(function (t) { mw = Math.max(mw, ctx.measureText(t).width); }); posBox(ctx, ml, al === 'left' ? x0 + (mw + 12) / 2 : al === 'right' ? x0 + w - (mw + 12) / 2 : cx, q.ye, 'c', pnl < 0 ? po.sc : po.tc, po.tx, fs3, 'rgba(255,255,255,.85)'); }
       }
-      var rr = Math.abs(en - sl) ? Math.abs(tg - en) / Math.abs(en - sl) : 0, pb = TL2.tPnlB || 'pct', pnlTxt = '';
-      if (TL2.tPnl !== 0 && P.lastOf) { var lp = P.lastOf(this.o.sym()); if (lp > 0) { pnlTxt = ' · ' + iso(amt(lp, TL2.tPnlP || 'pct')); } }
-      label(ctx, T('target') + ' ' + iso(fmt(tg) + ' (' + amt(tg, pb) + ')'), lx, q.yt + (q.yt < q.ye ? -12 : 12), '#34d399', '#06281b', al);
-      label(ctx, T('stop') + ' ' + iso(fmt(sl) + ' (' + amt(sl, pb) + ')'), lx, q.ys + (q.ys > q.ye ? 12 : -12), '#ff5a4d', '#2b0703', al);
-      label(ctx, (k === 'long' ? T('long') : T('short')) + ' · ' + iso('R:R ' + rr.toFixed(2)) + pnlTxt, lx, q.ye, '#e5e7eb', '#111', al);
       /* the trade planner's further targets (plan.js): kept as multiples of the risk, so they follow the entry and
          the stop when either is dragged. Drawn only on the side the trade profits on, and only when they are numbers. */
-      var Rr = Math.abs(en - sl), dirp = k === 'long' ? 1 : -1, sv = d.s || {}, se2 = this.o.series;
+      var Rr = Math.abs(en - sl), dirp = sgn, sv = d.s || {}, se2 = this.o.series;
       [[sv.r2, 'TP2'], [sv.r3, 'TP3']].forEach(function (z) {
         var r = +z[0]; if (!(r > 0) || r > 100 || !(Rr > 0)) return; var pp = en + dirp * r * Rr, yy = se2.priceToCoordinate(pp); if (yy == null) return;
-        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x0 + w, yy); ctx.stroke(); ctx.setLineDash([]);
-        label(ctx, z[1] + ' ' + iso(fmt(pp) + ' (' + r.toFixed(2) + 'R)'), x0 + w / 2, yy + (dirp > 0 ? -12 : 12), '#34d399', '#06281b', 'center');
+        ctx.strokeStyle = po.tc; ctx.lineWidth = 1; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x0 + w, yy); ctx.stroke(); ctx.setLineDash([]);
+        posBox(ctx, [z[1] + ' ' + fmt(pp) + ' (' + r.toFixed(2) + 'R)'], x0 + w / 2, yy, dirp > 0 ? 'b' : 't', po.tc, po.tx, +po.fs || 12);
       });
     }
     if (k === 'text' && g.px[0].y != null) {
@@ -1304,9 +1359,10 @@
     var self = this, out = [], L = this.list(), s = this.o.series;
     L.forEach(function (d) {
       if (d.hd) return;
-      var want = (d.k === 'hline' || d.k === 'hray') ? [d.pts[0].p] : self.sel !== d.id && !(d.s && d.s.pl) ? [] : d.k === 'channel' && d.pts.length === 3 ? (function (o) { return [d.pts[0].p, d.pts[1].p, d.pts[0].p + o, d.pts[1].p + o]; })(chanOff(d.pts)) : d.pts.map(function (p) { return p.p; });
+      var want = (d.k === 'hline' || d.k === 'hray') ? [d.pts[0].p] : self.sel !== d.id && !(d.s && d.s.pl) ? [] : (d.k === 'long' || d.k === 'short') && !posOpt(d.s).prl ? [] : d.k === 'channel' && d.pts.length === 3 ? (function (o) { return [d.pts[0].p, d.pts[1].p, d.pts[0].p + o, d.pts[1].p + o]; })(chanOff(d.pts)) : d.pts.map(function (p) { return p.p; });
       want.forEach(function (p) {
         if (p == null) return; var col = (d.s && d.s.c) || DEF.c;
+        if (d.k === 'long' || d.k === 'short') { var po2 = posOpt(d.s), ix = d.pts.map(function (z) { return z.p; }).indexOf(p); col = ix === 1 ? po2.tc : ix === 2 ? po2.sc : po2.lc; }
         out.push({ coordinate: function () { var y = s.priceToCoordinate(p); return y == null ? -100 : y; }, text: function () { return self.o.fmt(p); },
           textColor: function () { var m = /^#?([0-9a-f]{6})$/i.exec(col), v = m ? parseInt(m[1], 16) : 0xf7931a; return ((v >> 16) * 0.299 + ((v >> 8) & 255) * 0.587 + (v & 255) * 0.114) > 150 ? '#0b0b0c' : '#ffffff'; }, backColor: function () { return col; }, visible: function () { return true; }, tickVisible: function () { return true; } });
       });
@@ -1400,7 +1456,7 @@
           var span = Math.max(3, Math.min(nb, 200)) * this.o.sec(), ph = this.o.el ? this.o.el.clientHeight - 28 : 0, se = this.o.series;
           var pT = ph ? se.coordinateToPrice(ph * 0.1) : null, pB = ph ? se.coordinateToPrice(ph * 0.9) : null, dr = (pT != null && pB != null) ? Math.abs(pT - pB) * 0.12 : pt.p * 0.02;
           if (!(dr > 0)) dr = pt.p * 0.02;
-          this.cur.pts = [pt, { t: pt.t + span, p: pt.p + sgn * dr }, { t: pt.t + span, p: pt.p - sgn * dr / 2 }];
+          this.cur.pts = [pt, { t: pt.t + span, p: pt.p + sgn * dr }, { t: pt.t + span, p: pt.p - sgn * dr }];   /* risk/reward 1, as TradingView */
           return this.finish();
         }
         if (need === 1) return this.finish();
@@ -1493,7 +1549,7 @@
     var st = (this.o.styleFor && this.o.styleFor(k)) || {};
     var s = { c: st.c || (k === 'measure' ? '#38bdf8' : k === 'fib' || k === 'fibext' ? '#787b86' : DEF.c), w: st.w || DEF.w, d: st.d != null ? st.d : (k === 'fib' || k === 'fibext' ? 1 : 0) };
     /* the rest of a tool's saved default — fill, extensions, levels, text size, TradingView's options — comes along with it */
-    ['f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'ml', 'mc', 'mw', 'md', 'fl', 'tl', 'lw', 'ld', 'rv', 'pr', 'lvs', 'lm', 'lh', 'lvv', 'bo', 'ti', 'tv', 'th', 'pfl', 'pex', 'ps', 'gp', 'gt', 'gll', 'glr', 'glt', 'glb', 'f2', 'fo2', 'gan', 'gac', 'gql', 'gqf', 'gqa', 'rr', 'pbr', 'gfl', 'gfb'].forEach(function (x) { if (st[x] !== undefined) s[x] = st[x]; });
+    ['f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'ml', 'mc', 'mw', 'md', 'fl', 'tl', 'lw', 'ld', 'rv', 'pr', 'lvs', 'lm', 'lh', 'lvv', 'bo', 'ti', 'tv', 'th', 'pfl', 'pex', 'ps', 'gp', 'gt', 'gll', 'glr', 'glt', 'glb', 'f2', 'fo2', 'gan', 'gac', 'gql', 'gqf', 'gqa', 'rr', 'pbr', 'gfl', 'gfb', 'po'].forEach(function (x) { if (st[x] !== undefined) s[x] = st[x]; });
     if (k === 'text') s.x = '';
     if (k === 'emoji') { s.x = (this.o.emoji && this.o.emoji()) || '\u2B50'; s.fs = 26; }
     if (k === 'barpat') s.c = st.c || '#2962ff'; if (k === 'table') s.tb = [['', '', ''], ['', '', ''], ['', '', '']];
