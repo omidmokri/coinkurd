@@ -5216,7 +5216,7 @@
       var ptr = h('<div class="pm-drow"><span></span><div class="pm-tvtr"></div></div>'); $('span', ptr).textContent = T('stText'); [ptb, fs, boB, itB].forEach(function (el) { $('.pm-tvtr', ptr).appendChild(el); });
       var pln = $('.pm-tvline', P1); if (pln && pln.nextSibling) P1.insertBefore(ptr, pln.nextSibling); else P1.appendChild(ptr);
     }
-    else if (LXK[k] || k === 'channel' || k === 'rect' || MSK[k]) {
+    else if (LXK[k] || k === 'channel' || k === 'rect' || k === 'circle' || k === 'circ' || MSK[k]) {
       /* TradingView's Text tab for a line (and the parallel channel, written along its first line): colour, size, bold, italic, the text, and its alignment (vertical, horizontal) */
       var P2L = h('<div class="pm-tvtext"><div class="pm-tvtr"></div></div>'), tr0 = $('.pm-tvtr', P2L);
       tcol = h('<input type="color" class="pm-in pm-tvcol">'); tcol.value = /^#[0-9a-f]{6}$/i.test(s.tc || '') ? s.tc : (/^#[0-9a-f]{6}$/i.test(s.c || '') ? s.c : '#f7931a');
@@ -5229,7 +5229,7 @@
       tx = h('<textarea class="pm-in pm-tvta" rows="3" maxlength="120"></textarea>'); tx.placeholder = T('stAddText'); tx.value = s.x || ''; P2L.appendChild(tx);
       tvS = h('<select class="pm-in"></select>'); [['t', 'posT'], ['m', k === 'rect' ? 'posIn' : 'posM'], ['b', 'posB']].forEach(function (z) { var o = h('<option></option>'); o.value = z[0]; o.textContent = T(z[1]); tvS.appendChild(o); }); tvS.value = s.tv || (k === 'rect' ? 'm' : 't');
       thS = h('<select class="pm-in"></select>'); [['l', 'posL'], ['c', 'posC'], ['r', 'posR']].forEach(function (z) { var o = h('<option></option>'); o.value = z[0]; o.textContent = T(z[1]); thS.appendChild(o); }); thS.value = s.th || (k === 'channel' ? 'l' : 'c');
-      var al = row('stTextAlign', tvS); al.appendChild(thS); if (!MSK[k]) P2L.appendChild(al);
+      var al = row('stTextAlign', tvS); al.appendChild(thS); if (!MSK[k] && k !== 'circle' && k !== 'circ') P2L.appendChild(al);
       panes.text = P2L;
     }
     else if (P.TEXTY[k] || k === 'emoji') {
@@ -5303,7 +5303,7 @@
     }
     if (tx) ns.x = String(tx.value).slice(0, 120); if (k === 'emoji' && !P.emoOk(ns.x)) ns.x = '⭐'; if (fs) ns.fs = Math.max(8, Math.min(48, +fs.value || 14)); if (tcol) ns.tc = tcol.value;
     if (k !== 'channel') ns.ca = caV < 1 ? Math.max(0, caV) : 1;
-    if (PATK[k] && boB) { ns.bo = boB.classList.contains('on'); ns.ti = itB.classList.contains('on'); }
+    if ((PATK[k] || k === 'circle' || k === 'circ') && boB) { ns.bo = boB.classList.contains('on'); ns.ti = itB.classList.contains('on'); }
     if ((k === 'channel' || k === 'rect') && boB) { ns.bo = boB.classList.contains('on'); ns.ti = itB.classList.contains('on'); ns.tv = tvS.value; ns.th = thS.value; }
     if (mso) { mso.get(ns); if (boB) { ns.bo = boB.classList.contains('on'); ns.ti = itB.classList.contains('on'); } }
     if (LXK[k]) { ns.le = leV; ns.re = reV; ns.mp = mpC.checked; ns.pl = plC.checked; ns.sts = stsV.slice(); ns.sp = spS.value; ns.sa = saC.checked; if (boB) { ns.bo = boB.classList.contains('on'); ns.ti = itB.classList.contains('on'); ns.tv = tvS.value; ns.th = thS.value; } }
