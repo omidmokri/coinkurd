@@ -547,58 +547,110 @@
   };
 
   /* ---- forecasting, volume and measuring */
+  /* TradingView's position forecast: a curve that leaves the source flat and bends into the target, a box under the
+     source (price, date), a box over the target (change, percent, time to it; price, clock, date) and, once the target
+     time has a bar, SUCCESS when that bar reached the target price or FAILURE when it did not */
+  var FCDEF = { st: '#ffffff', sb: null, sba: 0.9, sbd: null, tt: '#ffffff', tb: null, tbd: null, okt: '#ffffff', okb: '#4caf50', ngt: '#ffffff', ngb: '#f23645' }, FCK = Object.keys(FCDEF);
+  function fcOpt(s) { var o = {}, f = (s && s.fcs) || {}, c = (s && s.c) || '#f7931a'; FCK.forEach(function (k) { o[k] = typeof f[k] === typeof (FCDEF[k] == null ? '' : FCDEF[k]) ? f[k] : (FCDEF[k] == null ? c : FCDEF[k]); }); return o; }
+  function fcDate(D, t) { var off = (P_.app && P_.app.tzOffset) ? P_.app.tzOffset(t) : 0, z = new Date((t + off) * 1000), q = function (n) { return (n < 10 ? '0' : '') + n; }; return [z.getUTCFullYear() + '-' + q(z.getUTCMonth() + 1) + '-' + q(z.getUTCDate()), q(z.getUTCHours()) + ':' + q(z.getUTCMinutes())]; }
   GEO.forecast = function (D, d, g, P) {
-    var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var p0 = d.pts[0], p1 = d.pts[1], up = p1.p >= p0.p, col = up ? '#34d399' : '#ff5a4d';
-    L(g, a.x, a.y, b.x, b.y, { d: 1, c: col }); PL(g, ell(b.x, b.y, 5, 5, 0, Math.PI * 2), { c: col, fill: 0.5 }); PL(g, ell(a.x, a.y, 4, 4, 0, Math.PI * 2), { c: col });
-    LAB_(g, D.o.T('t_forecast') + ' ' + iso((up ? '+' : '') + pct(p0.p, p1.p).toFixed(2) + '% · ' + D.o.fmt(p1.p) + ' · ' + P_.dur(p1.t - p0.t)), b.x + 8, b.y, { align: 'left', bg: col });
+    var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var p0 = d.pts[0], p1 = d.pts[1], up = p1.p >= p0.p, ch = p1.p - p0.p, pts = [];
+    for (var i = 0; i <= 40; i++) { var u = i / 40, v = 1 - u; pts.push([v * v * a.x + (1 - v * v) * b.x, (v * v + 2 * v * u) * a.y + u * u * b.y]); }
+    g.ops.push({ t: 'pl', p: pts });
+    var e1 = pts[40], e0 = pts[37], ex = e1[0] - e0[0], ey = e1[1] - e0[1], el = Math.hypot(ex, ey);   /* the arrow head at the target */
+    if (el > 0.5) { ex /= el; ey /= el; g.ops.push({ t: 'pl', p: [[e1[0], e1[1]], [e1[0] - ex * 8 - ey * 4, e1[1] - ey * 8 + ex * 4], [e1[0] - ex * 8 + ey * 4, e1[1] - ey * 8 - ex * 4]], close: true, fill: 1, w: 1, d: 0 }); }
+    var f = D.o.fmt ? D.o.fmt : function (x) { return String(+x.toPrecision(6)); }, d0 = fcDate(D, p0.t), d1 = fcDate(D, p1.t), st = null;
+    try {
+      var bars = D.o.bars && D.o.bars(); if (bars && bars.length && p1.t <= bars[bars.length - 1].t) {
+        for (var j = 0; j < bars.length; j++) if (bars[j].t >= p1.t) { st = up ? bars[j].h >= p1.p : bars[j].l <= p1.p; break; }
+      }
+    } catch (e) { st = null; }
+    g.fc = { a: a, b: b, src: [f(p0.p), d0[0] + ' ' + d0[1]], tgt: [(ch < 0 ? '-' : '') + f(Math.abs(ch)) + ' (' + (ch < 0 ? '-' : '') + Math.abs(pct(p0.p, p1.p)).toFixed(2) + '%) ' + D.o.T('fcIn') + ' ' + P_.dur(p1.t - p0.t), f(p1.p), d1[0] + '  ' + d1[1]], st: st, ok: D.o.T('fcOk'), ng: D.o.T('fcNg') };
   };
+  P_.FCDEF = FCDEF; P_.fcOpt = fcOpt;
+  /* TradingView's sector: the first point is the centre, the second sets the radius and where the arc starts, the third
+     only sets where it ends (its handle sits on the arc); filled from the centre out with two colours */
   GEO.proj = function (D, d, g, P) {
-    var a = P[0], b = P[1], c = P[2]; if (!ok(a) || !ok(b)) return; if (!ok(c)) { L(g, a.x, a.y, b.x, b.y); return; }
-    g.ops.push({ t: 'pl', p: [[a.x, a.y], [b.x, b.y], [c.x, c.y]], fill: 0.1 });
-    var r = ratio(d, 0, 1, 1, 2); if (r != null) LAB_(g, iso(r.toFixed(3) + ' · ' + (d.pts[2].p >= d.pts[1].p ? '+' : '') + pct(d.pts[1].p, d.pts[2].p).toFixed(2) + '%'), c.x + 8, c.y, { align: 'left' });
+    var a = P[0], b = P[1], c = P[2]; if (!ok(a) || !ok(b)) return; var r = Math.hypot(b.x - a.x, b.y - a.y);
+    if (!ok(c) || r < 1) { L(g, a.x, a.y, b.x, b.y); return; }
+    var a0 = Math.atan2(b.y - a.y, b.x - a.x), da = Math.atan2(c.y - a.y, c.x - a.x) - a0; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+    c.x = a.x + r * Math.cos(a0 + da); c.y = a.y + r * Math.sin(a0 + da);
+    var n = Math.max(8, Math.ceil(Math.abs(da) * r / 4)), pts = [[a.x, a.y]];
+    for (var i = 0; i <= n; i++) { var t = a0 + da * i / n; pts.push([a.x + r * Math.cos(t), a.y + r * Math.sin(t)]); }
+    pts.push([a.x, a.y]); g.ops.push({ t: 'pl', p: pts });
+    g.sec = { x: a.x, y: a.y, r: r, a0: a0, da: da };
   };
-  GEO.avwap = function (D, d, g, P, W) {
-    var bars = D.o.bars(), ts = D.o.chart.timeScale(), se = D.o.series, t0 = d.pts[0].t, i0 = -1, i;
+  /* TradingView's anchored VWAP: the VWAP of the chosen source from the anchor, with up to three bands (standard
+     deviations or percent) and the background between the first two bands; TradingView's colours */
+  var AVDEF = { src: 'hlc3', bm: 'sd', b1: true, m1: 1, b2: false, m2: 2, b3: false, m3: 3, vc: '#1e88e5', c1: '#4caf50', c2: '#808000', c3: '#00897b', bg: true, bgc: '#4caf50', bga: 0.05 };
+  function avOpt(s) { var o = {}, g0 = s.avw || {}; Object.keys(AVDEF).forEach(function (z) { o[z] = g0[z] != null ? g0[z] : AVDEF[z]; }); return o; }
+  P_.AVDEF = AVDEF; P_.avOpt = avOpt;
+  GEO.avwap = function (D, d, g, P, W, H, s) {
+    var bars = D.o.bars(), ts = D.o.chart.timeScale(), se = D.o.series, t0 = d.pts[0].t, i0 = -1, i, o = avOpt(s || {});
     for (i = 0; i < bars.length; i++) if (bars[i].t >= t0) { i0 = i; break; }
-    if (i0 < 0) return; var pv = 0, vv = 0, pts = [], last = null, any = false;
+    if (i0 < 0) return; var pv = 0, vv = 0, p2 = 0, line = [], B = [[], [], [], [], [], []], any = false;
+    var SRC = { hl2: function (b) { return (b.h + b.l) / 2; }, hlc3: function (b) { return (b.h + b.l + b.c) / 3; }, ohlc4: function (b) { return (b.o + b.h + b.l + b.c) / 4; }, close: function (b) { return b.c; }, open: function (b) { return b.o; }, high: function (b) { return b.h; }, low: function (b) { return b.l; } }, sf = SRC[o.src] || SRC.hlc3;
+    var M = [o.b1 ? +o.m1 : 0, o.b2 ? +o.m2 : 0, o.b3 ? +o.m3 : 0];
     for (i = i0; i < bars.length; i++) {
-      var b = bars[i], v = b.v || 0, tp = (b.h + b.l + b.c) / 3; pv += tp * (v || 1e-12); vv += (v || 1e-12); if (v) any = true;
-      var x = ts.logicalToCoordinate(i), y = se.priceToCoordinate(pv / vv); if (x == null || y == null) continue; if (x < -20) continue; pts.push([x, y]); last = pv / vv; if (x > W + 20) break;
+      var b = bars[i], v = b.v || 0, tp = sf(b); if (v) any = true; v = v || 1e-12; pv += tp * v; vv += v; p2 += tp * tp * v;
+      var vw = pv / vv, sd = Math.sqrt(Math.max(0, p2 / vv - vw * vw)), x = ts.logicalToCoordinate(i); if (x == null || x < -20) continue;
+      var y = se.priceToCoordinate(vw); if (y != null) line.push([x, y]);
+      for (var j = 0; j < 3; j++) if (M[j]) { var dv = o.bm === 'pct' ? vw * M[j] / 100 : sd * M[j], yu = se.priceToCoordinate(vw + dv), yl = se.priceToCoordinate(vw - dv); if (yu != null) B[j * 2].push([x, yu]); if (yl != null) B[j * 2 + 1].push([x, yl]); }
+      if (x > W + 20) break;
     }
-    if (pts.length) PL(g, pts); if (ok(P[0])) PL(g, ell(P[0].x, P[0].y, 4, 4, 0, Math.PI * 2), { fill: 0.8 });
-    if (last != null && pts.length) LAB_(g, 'AVWAP ' + iso(D.o.fmt(last)) + (any ? '' : ' · ' + D.o.T('noVol')), pts[pts.length - 1][0] + 6, pts[pts.length - 1][1], { align: 'left' });
+    if (o.bg && B[0].length > 1 && B[1].length > 1) PL(g, B[0].concat(B[1].slice().reverse()), { close: 1, fill: 1, bga: Math.max(0, Math.min(1, +o.bga)), c: o.bgc, nostroke: 1 });
+    [o.c1, o.c2, o.c3].forEach(function (c, j) { if (B[j * 2].length > 1) PL(g, B[j * 2], { c: c, d: 0 }); if (B[j * 2 + 1].length > 1) PL(g, B[j * 2 + 1], { c: c, d: 0 }); });
+    if (line.length > 1) PL(g, line, { c: o.vc });
+    if (!any && line.length) LAB_(g, D.o.T('noVol'), line[line.length - 1][0] + 6, line[line.length - 1][1], { align: 'left' });
   };
+  /* TradingView's fixed range volume profile: rows of up and down volume from the range's left edge (30% of its width),
+     brighter inside the value area, the point of control across the range, the range's own light background */
+  var VPDEF = { vol: 'ud', va: 70, cu: '#26c6da', cd: '#ec407a', ua: 0.3, vaa: 0.7, poc: true, pc: '#dbdbdb', vl: false, vlc: '#dbdbdb', bg: true, bgc: '#26c6da', bga: 0.05, pw: 30 };
+  function vpOpt(s) { var o = {}, g0 = s.vpo || {}; Object.keys(VPDEF).forEach(function (z) { o[z] = g0[z] != null ? g0[z] : VPDEF[z]; }); return o; }
+  P_.VPDEF = VPDEF; P_.vpOpt = vpOpt;
   GEO.vrp = function (D, d, g, P, W, H, s) {
-    var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var bars = D.o.bars(), t0 = Math.min(d.pts[0].t, d.pts[1].t), t1 = Math.max(d.pts[0].t, d.pts[1].t), sel = [], i;
+    var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var o = vpOpt(s || {}), bars = D.o.bars(), t0 = Math.min(d.pts[0].t, d.pts[1].t), t1 = Math.max(d.pts[0].t, d.pts[1].t), sel = [], i;
     for (i = 0; i < bars.length; i++) if (bars[i].t >= t0 && bars[i].t <= t1) sel.push(bars[i]);
     var x0 = Math.min(a.x, b.x), x1 = Math.max(a.x, b.x);
-    L(g, x0, 0, x0, H, { d: 2, w: 1, ga: 0.5, c: '#9ca3af' }); L(g, x1, 0, x1, H, { d: 2, w: 1, ga: 0.5, c: '#9ca3af' });
-    if (!sel.length) return; var hi = -Infinity, lo = Infinity, tot = 0; sel.forEach(function (q) { if (q.h > hi) hi = q.h; if (q.l < lo) lo = q.l; tot += q.v || 0; });
-    if (!(hi > lo)) return; var N = Math.max(6, Math.min(80, s.rows || 24)), up = new Array(N).fill(0), dn = new Array(N).fill(0), st = (hi - lo) / N;
+    if (!sel.length) { L(g, x0, a.y, x1, a.y, { d: 2, c: '#787b86' }); return; } var hi = -Infinity, lo = Infinity, tot = 0; sel.forEach(function (q) { if (q.h > hi) hi = q.h; if (q.l < lo) lo = q.l; tot += q.v || 0; });
+    if (!(hi > lo)) return; var N = Math.max(6, Math.min(200, s.rows || 24)), up = new Array(N).fill(0), dn = new Array(N).fill(0), st = (hi - lo) / N, se = D.o.series;
+    var yH = se.priceToCoordinate(hi), yL = se.priceToCoordinate(lo);
+    if (o.bg && yH != null && yL != null) g.ops.push({ t: 'r', x: x0, y: Math.min(yH, yL), w: x1 - x0, h: Math.abs(yL - yH), c: o.bgc, a: Math.max(0, Math.min(1, +o.bga)) });
     sel.forEach(function (q) {
       var v = q.v || 0; if (!v) return; var j0 = Math.max(0, Math.min(N - 1, Math.floor((q.l - lo) / st))), j1 = Math.max(0, Math.min(N - 1, Math.floor((q.h - lo) / st))), per = v / (j1 - j0 + 1);
       for (var j = j0; j <= j1; j++) { if (q.c >= q.o) up[j] += per; else dn[j] += per; }
     });
     if (!tot) { LAB_(g, D.o.T('noVol'), x0 + 4, a.y, { align: 'left' }); return; }
     var mx = 0, poc = 0; for (i = 0; i < N; i++) if (up[i] + dn[i] > mx) { mx = up[i] + dn[i]; poc = i; }
-    var va = up[poc] + dn[poc], lo_i = poc, hi_i = poc; while (va < tot * 0.7 && (lo_i > 0 || hi_i < N - 1)) { var u = hi_i < N - 1 ? up[hi_i + 1] + dn[hi_i + 1] : -1, dd = lo_i > 0 ? up[lo_i - 1] + dn[lo_i - 1] : -1; if (u >= dd) { hi_i++; va += u; } else { lo_i--; va += dd; } }
-    var maxW = Math.max(40, (x1 - x0) * 0.45), se = D.o.series;
+    var vaT = Math.max(0, Math.min(100, +o.va)) / 100, va = up[poc] + dn[poc], lo_i = poc, hi_i = poc; while (va < tot * vaT && (lo_i > 0 || hi_i < N - 1)) { var u = hi_i < N - 1 ? up[hi_i + 1] + dn[hi_i + 1] : -1, dd = lo_i > 0 ? up[lo_i - 1] + dn[lo_i - 1] : -1; if (u >= dd) { hi_i++; va += u; } else { lo_i--; va += dd; } }
+    var maxW = Math.max(10, (x1 - x0) * Math.max(5, Math.min(100, +o.pw)) / 100);
     for (i = 0; i < N; i++) {
       var yA = se.priceToCoordinate(lo + st * i), yB = se.priceToCoordinate(lo + st * (i + 1)); if (yA == null || yB == null) continue;
-      var y = Math.min(yA, yB) + 0.5, hgt = Math.max(1, Math.abs(yA - yB) - 1), wu = maxW * up[i] / mx, wd = maxW * dn[i] / mx, inVA = i >= lo_i && i <= hi_i;
-      g.ops.push({ t: 'r', x: x0, y: y, w: wu, h: hgt, c: '#34d399', a: inVA ? 0.45 : 0.22 }); g.ops.push({ t: 'r', x: x0 + wu, y: y, w: wd, h: hgt, c: '#ff5a4d', a: inVA ? 0.45 : 0.22 });
+      var y = Math.min(yA, yB) + 0.5, hgt = Math.max(1, Math.abs(yA - yB) - 1), inVA = i >= lo_i && i <= hi_i, al = inVA ? o.vaa : o.ua;
+      if (o.vol === 'tot') { g.ops.push({ t: 'r', x: x0, y: y, w: maxW * (up[i] + dn[i]) / mx, h: hgt, c: o.cu, a: al }); continue; }
+      var wu = maxW * up[i] / mx, wd = maxW * dn[i] / mx;
+      g.ops.push({ t: 'r', x: x0, y: y, w: wu, h: hgt, c: o.cu, a: al }); g.ops.push({ t: 'r', x: x0 + wu, y: y, w: wd, h: hgt, c: o.cd, a: al });
     }
     var yp = se.priceToCoordinate(lo + st * (poc + 0.5)), yh = se.priceToCoordinate(lo + st * (hi_i + 1)), yl = se.priceToCoordinate(lo + st * lo_i);
-    if (yp != null) { L(g, x0, yp, x1, yp, { c: '#facc15', w: 1.5, d: 0 }); LAB_(g, 'POC ' + iso(D.o.fmt(lo + st * (poc + 0.5))), x1 + 4, yp, { align: 'left', bg: '#facc15' }); }
-    if (yh != null) L(g, x0, yh, x1, yh, { c: '#60a5fa', w: 1, d: 1 }); if (yl != null) L(g, x0, yl, x1, yl, { c: '#60a5fa', w: 1, d: 1 });
+    if (o.poc && yp != null) L(g, x0, yp, x1, yp, { c: o.pc, w: 2, d: 0 });
+    if (o.vl) { if (yh != null) L(g, x0, yh, x1, yh, { c: o.vlc, w: 1, d: 0 }); if (yl != null) L(g, x0, yl, x1, yl, { c: o.vlc, w: 1, d: 0 }); }
   };
-  GEO.prange = function (D, d, g, P) {
+  /* the measurers' settings, TradingView's defaults where the drawing has none */
+  var MSST = { prange: ['pr', 'pc', 'pp'], drange: ['br', 'dr', 'vo'], measure: ['pr', 'pc', 'pp', 'br', 'dr', 'vo'] };
+  function msOpt(k, s) {
+    var c = /^#[0-9a-f]{6}$/i.test(s.c || '') ? s.c : '#2962ff', hx = function (v, d0) { return /^#[0-9a-f]{6}$/i.test(v || '') ? v : d0; }, st = {}, li = Array.isArray(s.sts) ? s.sts : MSST[k] || [];
+    li.forEach(function (z) { st[z] = 1; });
+    return { bg: s.f !== false, bgc: hx(s.fc, c), bga: s.fo != null ? +s.fo : 0.15, el: !!s.l, er: !!s.r, et: !!s.et, eb: !!s.eb, bd: !!s.bd, bdc: hx(s.bdc, c), bdw: Math.max(1, Math.min(4, +s.bdw || 1)),
+      st: st, lt: hx(s.lt, '#ffffff'), lfs: Math.max(8, Math.min(28, +s.lfs || 12)), lb: s.lb !== false, lbc: hx(s.lbc, '#2e2e2e') };
+  }
+  P_.msOpt = msOpt; P_.MSST = MSST;
+  GEO.prange0 = function (D, d, g, P) {
     var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var p0 = d.pts[0], p1 = d.pts[1], up = p1.p >= p0.p, c = up ? '#38bdf8' : '#ff5a4d', xm = (a.x + b.x) / 2;
     g.ops.push({ t: 'r', x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(b.x - a.x), h: Math.abs(b.y - a.y), c: c, a: 0.14 });
     L(g, Math.min(a.x, b.x), a.y, Math.max(a.x, b.x), a.y, { c: c, w: 1 }); L(g, Math.min(a.x, b.x), b.y, Math.max(a.x, b.x), b.y, { c: c, w: 1 }); L(g, xm, a.y, xm, b.y, { c: c, w: 1 });
     LAB_(g, iso((up ? '+' : '') + D.o.fmt(p1.p - p0.p) + ' (' + (up ? '+' : '') + pct(p0.p, p1.p).toFixed(2) + '%)'), xm, up ? Math.min(a.y, b.y) - 13 : Math.max(a.y, b.y) + 13, { align: 'center', bg: c });
   };
-  GEO.drange = function (D, d, g, P) {
+  GEO.drange0 = function (D, d, g, P) {
     var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var bars = D.o.bars(), sec = D.o.sec(), p0 = d.pts[0], p1 = d.pts[1], c = '#38bdf8', ym = (a.y + b.y) / 2;
     var nb = Math.round(t2l(bars, p1.t, sec) - t2l(bars, p0.t, sec)), vol = 0, t0 = Math.min(p0.t, p1.t), t1 = Math.max(p0.t, p1.t); bars.forEach(function (q) { if (q.t >= t0 && q.t <= t1) vol += q.v || 0; });
     g.ops.push({ t: 'r', x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(b.x - a.x), h: Math.abs(b.y - a.y), c: c, a: 0.14 });
@@ -610,34 +662,47 @@
   GEO.barpat = function (D, d, g, P, W, H, s) {
     var a = P[0], b = P[1]; if (!ok(a) || !ok(b)) return; var B = s.bp;
     if (!B || !B.length) { var bars = D.o.bars(), t0 = Math.min(d.pts[0].t, d.pts[1].t), t1 = Math.max(d.pts[0].t, d.pts[1].t); B = []; bars.forEach(function (q) { if (q.t >= t0 && q.t <= t1 && B.length < 400) B.push([q.o, q.h, q.l, q.c]); }); if (!B.length) { L(g, a.x, a.y, b.x, b.y, { d: 2 }); return; } }
-    var n = B.length, base = B[0][0], off = d.pts[0].p - base, se = D.o.series, mode = s.bm || 'hl', line = [];
+    var n = B.length, base = s.bpa === 'h' ? B[0][1] : B[0][0], off = d.pts[0].p - base, se = D.o.series, mode = s.bm || 'hl', line = [];
     var step = n > 1 ? (b.x - a.x) / (n - 1) : 0;
+    var bw = Math.max(1, Math.min(6, Math.round(Math.abs(step) * 0.4)));
     for (var i = 0; i < n; i++) {
       var q = B[s.mir ? n - 1 - i : i], x = a.x + step * i;
       var v = function (z) { return se.priceToCoordinate((s.flip ? base - (z - base) : z) + off); };
-      if (mode === 'hl') { var yh = v(q[1]), yl = v(q[2]); if (yh != null && yl != null) L(g, x, yh, x, yl, { d: 0 }); }
-      else { var y = v(q[{ o: 0, h: 1, l: 2, c: 3 }[mode] || 3]); if (y != null) line.push([x, y]); }
+      /* TradingView's modes: HL bars, OC bars (bars as thick as the chart's bars allow), or a line through the close, open, high, low or HL/2 */
+      if (mode === 'hl' || mode === 'oc') { var yh = v(q[mode === 'hl' ? 1 : 0]), yl = v(q[mode === 'hl' ? 2 : 3]); if (yh != null && yl != null) L(g, x, yh, x, Math.abs(yl - yh) < 1 ? yh + 1 : yl, { d: 0, w: bw }); }
+      else { var y = v(mode === 'hl2' ? (q[1] + q[2]) / 2 : q[{ o: 0, h: 1, l: 2, c: 3 }[mode] || 3]); if (y != null) line.push([x, y]); }
     }
     if (line.length > 1) PL(g, line, { d: 0 });
   };
-  /* Ghost feed (TradingView): click the path the price may take; candles are made along it, each opening at the last close */
+  /* Ghost feed (TradingView): click the path the price may take; a candle is made for every bar along it, each opening at
+     the last close. Inputs: the average high-low in min ticks and its variance (%); Style: candles, borders, wick and
+     transparency, with TradingView's colours. The path itself is a thin grey line. */
+  var GFDEF = { ahl: 238, vr: 50, cu: '#ace5dc', cd: '#faa1a4', bo: true, bu: '#089981', bd: '#f23645', wk: true, wc: '#808080', tr: 50 };
+  function gfOpt(s) { var o = {}, g0 = s.gfo || {}; Object.keys(GFDEF).forEach(function (z) { o[z] = g0[z] != null ? g0[z] : GFDEF[z]; }); return o; }
+  P_.GFDEF = GFDEF; P_.gfOpt = gfOpt;
   GEO.ghost = function (D, d, g, P, W, H, s) {
     var pts = d.pts, bars = D.o.bars(), sec = D.o.sec(), ts = D.o.chart.timeScale(), se = D.o.series; if (pts.length < 2) return;
+    var go = gfOpt(s), al = 1 - Math.max(0, Math.min(100, +go.tr)) / 100;
+    var path = P.filter(ok).map(function (q) { return [q.x, q.y]; }); if (path.length > 1) PL(g, path, { c: '#787b86', w: 1, d: 0 });
     var seed = 0, id = String(d.id || 'g'); for (var z = 0; z < id.length; z++) seed = (seed * 31 + id.charCodeAt(z)) >>> 0;
     var rnd = function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-    var sp = Math.abs((ts.logicalToCoordinate(1) || 0) - (ts.logicalToCoordinate(0) || 0)) || 6, bw = Math.max(1, sp * 0.7);
-    var upC = s.uc || '#26a69a', dnC = s.dc || '#ef5350', prev = pts[0].p;
+    var sym = D.o.sym ? D.o.sym() : '', dp = P_.precFor ? P_.precFor(sym, pts[0].p) : 2, tick = Math.pow(10, -dp);
+    /* as TradingView, the average high-low starts as the symbol's own (its last 50 bars), in min ticks */
+    if (!(s.gfo && s.gfo.ahl)) { var sm = 0, nn = 0; for (var bi = Math.max(0, bars.length - 50); bi < bars.length; bi++) { sm += bars[bi].h - bars[bi].l; nn++; } if (nn && sm > 0) go.ahl = Math.max(1, Math.round(sm / nn / tick)); d._ahl = go.ahl; }
+    var hl0 = Math.max(1, +go.ahl || 1) * tick, vr = Math.max(0, Math.min(100, +go.vr || 0)) / 100;
+    var sp = Math.abs((ts.logicalToCoordinate(1) || 0) - (ts.logicalToCoordinate(0) || 0)) || 6, bw = Math.max(1, Math.round(sp * 0.7)), prev = pts[0].p;
     for (var k = 1; k < pts.length; k++) {
       var l0 = Math.round(t2l(bars, pts[k - 1].t, sec)), l1 = Math.round(t2l(bars, pts[k].t, sec)), N = l1 - l0; if (!(N > 0)) continue;
-      var p0 = pts[k - 1].p, p1 = pts[k].p, avg = Math.abs(p1 - p0) / N || Math.abs(p0) * 0.002;
+      var p0 = pts[k - 1].p, p1 = pts[k].p;
       for (var j = 1; j <= N; j++) {
-        var lg = l0 + j, tgt = p0 + (p1 - p0) * j / N, c = j === N ? p1 : tgt + (rnd() - 0.5) * avg * 1.2, o = prev;
-        var hi = Math.max(o, c) + rnd() * avg * 0.8, lo = Math.min(o, c) - rnd() * avg * 0.8; prev = c;
+        var lg = l0 + j, hl = hl0 * (1 + (rnd() * 2 - 1) * vr), tgt = p0 + (p1 - p0) * j / N, c = j === N ? p1 : tgt + (rnd() - 0.5) * hl * 0.9, o = prev;
+        var room = Math.max(0, hl - Math.abs(c - o)), r1 = rnd(), hi = Math.max(o, c) + room * r1, lo = Math.min(o, c) - room * (1 - r1); prev = c;
         var x = ts.logicalToCoordinate(Math.floor(lg)); if (x == null) { var x0 = ts.logicalToCoordinate(0); x = x0 == null ? null : x0 + lg * sp; } if (x == null || x < -sp || x > W + sp) continue;
         var yo = se.priceToCoordinate(o), yc = se.priceToCoordinate(c), yh = se.priceToCoordinate(hi), yl = se.priceToCoordinate(lo); if (yo == null || yc == null || yh == null || yl == null) continue;
-        var col = c >= o ? upC : dnC;
-        L(g, x, yh, x, yl, { c: col, w: 1, d: 0, ga: 0.6 });
-        g.ops.push({ t: 'r', x: x - bw / 2, y: Math.min(yo, yc), w: bw, h: Math.max(1, Math.abs(yc - yo)), c: col, a: 0.5 });
+        var upb = c >= o, yt = Math.min(yo, yc), yb = Math.max(yo, yc);
+        if (go.wk) { L(g, x, yh, x, yt, { c: go.wc, w: 1, d: 0, ga: al }); L(g, x, yb, x, yl, { c: go.wc, w: 1, d: 0, ga: al }); }
+        g.ops.push({ t: 'r', x: x - bw / 2, y: yt, w: bw, h: Math.max(1, yb - yt), c: upb ? go.cu : go.cd, a: al });
+        if (go.bo && bw > 2) { var bc = upb ? go.bu : go.bd; L(g, x - bw / 2, yt, x + bw / 2, yt, { c: bc, w: 1, d: 0, ga: al }); L(g, x - bw / 2, yb, x + bw / 2, yb, { c: bc, w: 1, d: 0, ga: al }); L(g, x - bw / 2, yt, x - bw / 2, yb, { c: bc, w: 1, d: 0, ga: al }); L(g, x + bw / 2, yt, x + bw / 2, yb, { c: bc, w: 1, d: 0, ga: al }); }
       }
     }
   };
@@ -1066,7 +1131,7 @@
         g.hx = [{ x: A2.x, y: A2.y, part: 'a2' }, { x: B2.x, y: B2.y, part: 'b2' }, { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, part: 'm1' }, { x: (A2.x + B2.x) / 2, y: (A2.y + B2.y) / 2, part: 'm2' }];
       g.nopx = { 2: 1 }; g.nofillhit = 1;   /* TradingView: a click inside the channel's background does not take it */
     }
-    else if (k === 'rect' || k === 'measure' || k === 'circle') { g.box = [Math.min(a.x, b.x), Math.min(a.y, b.y), Math.abs(b.x - a.x), Math.abs(b.y - a.y)]; }
+    else if (k === 'rect' || k === 'measure' || k === 'prange' || k === 'drange' || k === 'circle') { g.box = [Math.min(a.x, b.x), Math.min(a.y, b.y), Math.abs(b.x - a.x), Math.abs(b.y - a.y)]; }
     /* TradingView's rectangle has eight handles: the two other corners and the middle of each side move only that edge */
     if (k === 'rect' && a && b && a.y != null && b.y != null) { var rmx = (a.x + b.x) / 2, rmy = (a.y + b.y) / 2; g.hx = [{ x: b.x, y: a.y, part: 'xa' }, { x: a.x, y: b.y, part: 'xb' }, { x: a.x, y: rmy, part: 'e0' }, { x: b.x, y: rmy, part: 'e1' }, { x: rmx, y: a.y, part: 'f0' }, { x: rmx, y: b.y, part: 'f1' }]; }
     else if (k === 'fib' || k === 'fibext') {
@@ -1129,6 +1194,11 @@
     var g = this.geo(d, W, H); if (!g) return;
     var s = d.s || DEF, col = s.ca != null && s.ca < 1 ? rgba(s.c || DEF.c, Math.max(0, +s.ca)) : (s.c || DEF.c), lw = (s.w || 1) + (hovered ? 0.6 : 0), fmt = this.o.fmt, T = this.o.T, k = d.k;
     ctx.lineWidth = lw; ctx.strokeStyle = col; dash(ctx, s.d);
+    if (g.sec && s.f !== false) {   /* the sector's two-colour background, from the centre to the arc */
+      var Sc = g.sec, gr = ctx.createRadialGradient(Sc.x, Sc.y, 0, Sc.x, Sc.y, Sc.r);
+      gr.addColorStop(0, rgba(/^#[0-9a-f]{6}$/i.test(s.fc || '') ? s.fc : '#2962ff', s.fo != null ? s.fo : 0.2)); gr.addColorStop(1, rgba(/^#[0-9a-f]{6}$/i.test(s.fx2 || '') ? s.fx2 : '#9c27b0', s.fxa != null ? s.fxa : 0.2));
+      ctx.save(); ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(Sc.x, Sc.y); ctx.arc(Sc.x, Sc.y, Sc.r, Sc.a0, Sc.a0 + Sc.da, Sc.da < 0); ctx.closePath(); ctx.fill(); ctx.restore();
+    }
     if (g.ops) runOps(ctx, g, col, lw, s.d, s);
     var fa = s.fo != null ? +s.fo : k === 'channel' ? 0.2 : 0.07, fcol = /^#[0-9a-f]{6}$/i.test(s.fc || '') ? s.fc : (s.c || DEF.c);
     g.polys.forEach(function (pl) { ctx.fillStyle = rgba(fcol, fa); ctx.beginPath(); pl.forEach(function (p, i) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.fill(); });
@@ -1174,34 +1244,56 @@
           ctx.textBaseline = rtv === 't' ? 'bottom' : rtv === 'b' ? 'top' : 'middle';
           ctx.fillText(s.x, rtx, rtv === 't' ? ry0 - 4 : rtv === 'b' ? ry1 + 4 : rym); ctx.restore();
         }
-      } else {                                         /* measure: TradingView's «Date and price range» look (owner 2026-12-13) */
-        var p0 = d.pts[0], p1 = d.pts[1], up = p1.p >= p0.p, mc = '#2962ff', bars = this.o.bars(), sec = this.o.sec();
+      } else {
+        /* TradingView's three measurers (Price range, Date range, Date and price range): Line, Border (date and price),
+           Background, Extend, the Stats it shows, the label's text colour and size and its background, and the Text tab */
+        var mo = msOpt(k, s), p0 = d.pts[0], p1 = d.pts[1], up = p1.p >= p0.p, mc = col, bars = this.o.bars(), sec = this.o.sec();
         var nb = Math.round(t2l(bars, p1.t, sec) - t2l(bars, p0.t, sec)), dur = Math.abs(p1.t - p0.t), t0 = Math.min(p0.t, p1.t), t1 = Math.max(p0.t, p1.t), vol = 0;
         (bars || []).forEach(function (q) { if (q.t >= t0 && q.t <= t1) vol += q.v || 0; });
         var sym = this.o.sym ? this.o.sym() : '', dp = P.precFor ? P.precFor(sym, p0.p) : 2, ch = p1.p - p0.p, tk = Math.round(ch * Math.pow(10, dp));
-        ctx.fillStyle = rgba(mc, 0.2); ctx.fillRect(bx[0], bx[1], bx[2], bx[3]);
-        ctx.setLineDash([]); ctx.strokeStyle = mc; ctx.lineWidth = 1;
         var xa = g.px[0].x, xb = g.px[1].x, ya = g.px[0].y, yb = g.px[1].y, xm = bx[0] + bx[2] / 2, ym = bx[1] + bx[3] / 2;
-        /* a line through the middle each way, with an open arrowhead where the measure ends */
+        var fx0 = bx[0], fx1 = bx[0] + bx[2], fy0 = bx[1], fy1 = bx[1] + bx[3];
+        if (k === 'prange') { if (mo.el) fx0 = 0; if (mo.er) fx1 = W; }
+        if (k === 'drange') { if (mo.et) fy0 = 0; if (mo.eb) fy1 = H; }
+        if (mo.bg) { ctx.fillStyle = rgba(mo.bgc, mo.bga); ctx.fillRect(fx0, fy0, fx1 - fx0, fy1 - fy0); }
+        ctx.strokeStyle = mc; ctx.lineWidth = lw; dash(ctx, s.d);
+        function seg(x0, y0, x1, y1) { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); }
+        /* a line through the middle, with an open arrowhead where the measure ends */
         function arw(x0, y0, x1, y1) {
-          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-          var L0 = Math.hypot(x1 - x0, y1 - y0); if (L0 < 4) return; var an = Math.atan2(y1 - y0, x1 - x0), z = Math.min(9, L0 / 2);
-          ctx.beginPath(); ctx.moveTo(x1 - z * Math.cos(an - 0.6), y1 - z * Math.sin(an - 0.6)); ctx.lineTo(x1, y1); ctx.lineTo(x1 - z * Math.cos(an + 0.6), y1 - z * Math.sin(an + 0.6)); ctx.stroke();
+          seg(x0, y0, x1, y1); var L0 = Math.hypot(x1 - x0, y1 - y0); if (L0 < 4) return; var an = Math.atan2(y1 - y0, x1 - x0), z = Math.min(9, L0 / 2);
+          ctx.save(); ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(x1 - z * Math.cos(an - 0.6), y1 - z * Math.sin(an - 0.6)); ctx.lineTo(x1, y1); ctx.lineTo(x1 - z * Math.cos(an + 0.6), y1 - z * Math.sin(an + 0.6)); ctx.stroke(); ctx.restore();
         }
-        arw(xa, ym, xb, ym); arw(xm, ya, xm, yb);
-        var rtl = document.documentElement.dir === 'rtl', sg = function (v) { return v > 0 ? '+' : v < 0 ? '\u2212' : ''; };
+        if (k === 'prange') { seg(fx0, ya, fx1, ya); seg(fx0, yb, fx1, yb); arw(xm, ya, xm, yb); }
+        else if (k === 'drange') { seg(xa, fy0, xa, fy1); seg(xb, fy0, xb, fy1); arw(xa, ym, xb, ym); }
+        else {
+          arw(xa, ym, xb, ym); arw(xm, ya, xm, yb);
+          if (mo.bd) { ctx.save(); ctx.setLineDash([]); ctx.strokeStyle = mo.bdc; ctx.lineWidth = mo.bdw; ctx.strokeRect(bx[0] + 0.5, bx[1] + 0.5, bx[2], bx[3]); ctx.restore(); }
+        }
+        var rtl = document.documentElement.dir === 'rtl', sg = function (v) { return v < 0 ? '-' : ''; }, st = mo.st;
         function dd(s0) { s0 = Math.abs(s0); var D0 = Math.floor(s0 / 86400), H0 = Math.floor(s0 % 86400 / 3600), M0 = Math.floor(s0 % 3600 / 60); return D0 ? D0 + 'd' + (H0 ? ' ' + H0 + 'h' : '') : H0 ? H0 + 'h' + (M0 ? ' ' + M0 + 'm' : '') : M0 ? M0 + 'm' : Math.round(s0) + 's'; }
-        var lines = [
-          iso(sg(ch) + fmt(Math.abs(ch)) + ' (' + sg(ch) + Math.abs(pct(p0.p, p1.p)).toFixed(2) + '%) ' + sg(tk) + Math.abs(tk).toLocaleString('en-US')),
-          iso(String(Math.abs(nb))) + ' ' + T('bars') + (rtl ? '\u060C ' : ', ') + iso(dd(dur))
-        ];
-        if (vol) lines.push(T('vol') + ' ' + iso(P.big(vol)));
-        ctx.font = '500 12px Vazirmatn, Tahoma, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        var lh = 18, bw = 0; lines.forEach(function (t) { bw = Math.max(bw, ctx.measureText(t).width); }); bw += 16;
-        var cw0 = ctx.canvas.clientWidth || ctx.canvas.width, bh = lines.length * lh + 8, ly = up ? bx[1] - 8 - bh : bx[1] + bx[3] + 8, lx = Math.max(4, Math.min(xm - bw / 2, cw0 - 70 - bw));   /* stays clear of the price scale */
-        var tx = lx + bw / 2;
-        ctx.fillStyle = 'rgba(42,46,57,.96)'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(lx, ly, bw, bh, 4); else ctx.rect(lx, ly, bw, bh); ctx.fill();
-        ctx.fillStyle = '#ffffff'; lines.forEach(function (t, i) { ctx.fillText(t, tx, ly + 4 + lh * i + lh / 2 + 0.5); });
+        var l1 = [], l2 = [], lines = [];
+        if (st.pr) l1.push(sg(ch) + fmt(Math.abs(ch)).replace(/,/g, ''));
+        if (st.pc) l1.push('(' + sg(ch) + Math.abs(pct(p0.p, p1.p)).toFixed(2) + '%)');
+        if (st.pp) l1.push(sg(tk) + Math.abs(tk).toLocaleString('en-US'));
+        if (st.br) l2.push(Math.abs(nb) + ' ' + T('bars'));
+        if (st.dr) l2.push(dd(dur));
+        if (l1.length) lines.push(iso(l1.join(' ')));
+        if (l2.length) lines.push(iso(l2.join(rtl ? '، ' : ', ')));
+        if (st.vo && vol && k !== 'prange') lines.push(T('vol') + ' ' + iso(P.big(vol)));
+        var FF = '-apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, Ubuntu, Vazirmatn, sans-serif';
+        if (s.x) {   /* the Text tab's own text, in the middle of the measure */
+          ctx.save(); ctx.setLineDash([]); ctx.font = (s.ti ? 'italic ' : '') + (s.bo ? '700 ' : '400 ') + (s.fs || 12) + 'px ' + FF; ctx.fillStyle = s.tc || mc; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(s.x, xm, ym); ctx.restore();
+        }
+        if (lines.length) {
+          ctx.save(); ctx.setLineDash([]); ctx.font = '400 ' + mo.lfs + 'px ' + FF; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          var lh = Math.round(mo.lfs * 1.42), bw = 0; lines.forEach(function (t) { bw = Math.max(bw, ctx.measureText(t).width); }); bw += 16;
+          var cw0 = ctx.canvas.clientWidth || ctx.canvas.width, bh = lines.length * lh + 8, ly = up ? bx[1] - 8 - bh : bx[1] + bx[3] + 8, lx = Math.max(4, Math.min(xm - bw / 2, cw0 - 70 - bw));   /* stays clear of the price scale */
+          var tx = lx + bw / 2;
+          if (mo.lb) { ctx.fillStyle = mo.lbc; ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 4; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(lx, ly, bw, bh, 4); else ctx.rect(lx, ly, bw, bh); ctx.fill(); ctx.shadowBlur = 0; ctx.shadowColor = 'transparent'; }
+          ctx.fillStyle = mo.lt; lines.forEach(function (t, i) { ctx.fillText(t, tx, ly + 4 + lh * i + lh / 2 + 0.5); });
+          ctx.restore();
+        }
       }
     }
     if (g.levels) {
@@ -1236,6 +1328,36 @@
         var c2 = FIBC[(i + 1) % FIBC.length]; ctx.strokeStyle = c2; ctx.beginPath(); ctx.moveTo(f.x0, f.y0); ctx.lineTo(f.x1, f.y1); ctx.stroke();
         ctx.fillStyle = c2; ctx.font = '600 10px Vazirmatn, Tahoma, sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(f.n, f.q.x + 4, f.q.y);
       });
+    }
+    if (g.fc) {
+      var F = g.fc, fo = fcOpt(s), FF = '-apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, Ubuntu, Vazirmatn, sans-serif';
+      var fbox = function (x, y, below, l1, p2, d2, bg, bd, fg) {
+        ctx.font = '400 12px ' + FF; var w1 = ctx.measureText(l1).width; ctx.font = '600 10px ' + FF;
+        var wp = ctx.measureText(p2).width, w2 = wp + (d2 ? 15 + ctx.measureText(d2).width : 0), w = Math.round(Math.max(w1, w2) + 12), h = 33, x0 = Math.round(x - 14) + 0.5, y0 = Math.round(below ? y + 9 : y - 9 - h) + 0.5;
+        ctx.setLineDash([]); ctx.fillStyle = bg; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x0, y0, w, h, 4); else ctx.rect(x0, y0, w, h); ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = bd; ctx.stroke();
+        ctx.fillStyle = fg; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = '400 12px ' + FF; ctx.fillText(iso(l1), x0 + 6, y0 + 10.5);
+        ctx.font = '600 10px ' + FF; ctx.fillText(iso(p2), x0 + 6, y0 + 24);
+        if (d2) {   /* the clock between the price and the date */
+          var cx = x0 + 6 + wp + 7.5, cy = y0 + 24; ctx.strokeStyle = fg; ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(cx, cy, 3.6, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = bg; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx, cy - 2.4); ctx.lineTo(cx, cy); ctx.lineTo(cx + 1.8, cy + 1); ctx.stroke();
+          ctx.fillStyle = fg; ctx.fillText(iso(d2), cx + 7.5, cy);
+        }
+        return [x0, y0, w, h];
+      };
+      F.bx = [];
+      var fdn = d.pts[1].p < d.pts[0].p;   /* a forecast down puts the source box over the source and the target box under the target */
+      F.bx.push(fbox(F.a.x, F.a.y, !fdn, F.src[0], F.src[1], '', rgba(fo.sb, fo.sba), fo.sbd, fo.st));
+      var TB = fbox(F.b.x, F.b.y, fdn, F.tgt[0], F.tgt[1], F.tgt[2], fo.tb, fo.tbd, fo.tt); F.bx.push(TB);
+      if (F.st != null) {
+        var sh = 18, sy = fdn ? TB[1] + TB[3] + 2 : TB[1] - 2 - sh, sbg = F.st ? fo.okb : fo.ngb, sfg = F.st ? fo.okt : fo.ngt, word = F.st ? F.ok : F.ng;
+        ctx.fillStyle = sbg; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(TB[0], sy, TB[2], sh, 4); else ctx.rect(TB[0], sy, TB[2], sh); ctx.fill();
+        ctx.font = '700 11px ' + FF; var ww = ctx.measureText(word).width, tx0 = TB[0] + TB[2] / 2 - (ww + 13) / 2, my = sy + sh / 2;
+        ctx.strokeStyle = sfg; ctx.lineWidth = 1.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath();
+        if (F.st) { ctx.moveTo(tx0, my); ctx.lineTo(tx0 + 3, my + 3); ctx.lineTo(tx0 + 8, my - 3.5); }
+        else { ctx.moveTo(tx0 + 0.5, my - 3.5); ctx.lineTo(tx0 + 0.5, my + 3.5); ctx.lineTo(tx0 + 7.5, my + 3.5); ctx.lineTo(tx0 + 7.5, my - 3.5); }
+        ctx.stroke(); ctx.fillStyle = sfg; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(word, tx0 + 13, my + 0.5);
+        F.bx.push([TB[0], sy, TB[2], sh]);
+      }
     }
     if (g.pos) {
       var q = g.pos, x0 = Math.min(q.x0, q.x1), w = Math.abs(q.x1 - q.x0) || 60, en = d.pts[0].p, tg = d.pts[1].p, sl = d.pts[2].p, po = posOpt(s), sgn = k === 'long' ? 1 : -1;
@@ -1389,6 +1511,7 @@
       if (!near && g.levels) g.levels.forEach(function (Lv) { if (x >= Lv.x0 - tol && x <= Lv.x1 + tol && Math.abs(y - Lv.y) <= tol) near = true; });
       if (!near && g.box) { var b = g.box; near = x >= b[0] - tol && x <= b[0] + b[2] + tol && y >= b[1] - tol && y <= b[1] + b[3] + tol; }
       if (!near && g.tbox) { var tb = g.tbox; near = x >= tb[0] && x <= tb[0] + tb[2] && y >= tb[1] && y <= tb[1] + tb[3]; }
+      if (!near && g.fc && g.fc.bx) g.fc.bx.forEach(function (r) { if (x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3]) near = true; });
       if (!near && g.pos) { var q = g.pos, x0 = Math.min(q.x0, q.x1), x1 = Math.max(q.x0, q.x1), y0 = Math.min(q.yt, q.ys), y1 = Math.max(q.yt, q.ys); near = x >= x0 && x <= x1 && y >= y0 && y <= y1; }
       if (!near && g.path) for (var m = 1; m < g.path.length; m++) { var a = g.path[m - 1], c = g.path[m]; if (a.y != null && c.y != null && dseg(x, y, a.x, a.y, c.x, c.y) <= tol) { near = true; break; } }
       if (!near && g.ops) near = hitOps(g, x, y, tol);
@@ -1547,9 +1670,9 @@
   };
   Drawer.prototype.style = function (k) {
     var st = (this.o.styleFor && this.o.styleFor(k)) || {};
-    var s = { c: st.c || (k === 'measure' ? '#38bdf8' : k === 'fib' || k === 'fibext' ? '#787b86' : DEF.c), w: st.w || DEF.w, d: st.d != null ? st.d : (k === 'fib' || k === 'fibext' ? 1 : 0) };
+    var s = { c: st.c || (k === 'measure' || k === 'prange' || k === 'drange' ? '#2962ff' : k === 'fib' || k === 'fibext' ? '#787b86' : DEF.c), w: st.w || DEF.w, d: st.d != null ? st.d : (k === 'fib' || k === 'fibext' ? 1 : 0) };
     /* the rest of a tool's saved default — fill, extensions, levels, text size, TradingView's options — comes along with it */
-    ['f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'ml', 'mc', 'mw', 'md', 'fl', 'tl', 'lw', 'ld', 'rv', 'pr', 'lvs', 'lm', 'lh', 'lvv', 'bo', 'ti', 'tv', 'th', 'pfl', 'pex', 'ps', 'gp', 'gt', 'gll', 'glr', 'glt', 'glb', 'f2', 'fo2', 'gan', 'gac', 'gql', 'gqf', 'gqa', 'rr', 'pbr', 'gfl', 'gfb', 'po'].forEach(function (x) { if (st[x] !== undefined) s[x] = st[x]; });
+    ['f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'ml', 'mc', 'mw', 'md', 'fl', 'tl', 'lw', 'ld', 'rv', 'pr', 'lvs', 'lm', 'lh', 'lvv', 'bo', 'ti', 'tv', 'th', 'pfl', 'pex', 'ps', 'gp', 'gt', 'gll', 'glr', 'glt', 'glb', 'f2', 'fo2', 'gan', 'gac', 'gql', 'gqf', 'gqa', 'rr', 'pbr', 'gfl', 'gfb', 'po', 'fcs', 'fx2', 'fxa', 'bpa', 'et', 'eb', 'bd', 'bdc', 'bdw', 'lt', 'lfs', 'lb', 'lbc', 'fc', 'sts', 'gfo', 'avw', 'vpo'].forEach(function (x) { if (st[x] !== undefined) s[x] = st[x]; });
     if (k === 'text') s.x = '';
     if (k === 'emoji') { s.x = (this.o.emoji && this.o.emoji()) || '\u2B50'; s.fs = 26; }
     if (k === 'barpat') s.c = st.c || '#2962ff'; if (k === 'table') s.tb = [['', '', ''], ['', '', ''], ['', '', '']];
@@ -1574,7 +1697,8 @@
       var bb = this.o.bars(), u0 = Math.min(d.pts[0].t, d.pts[1].t), u1 = Math.max(d.pts[0].t, d.pts[1].t), cp = [];
       bb.forEach(function (q) { if (q.t >= u0 && q.t <= u1 && cp.length < 400) cp.push([q.o, q.h, q.l, q.c].map(function (v) { return +(+v).toPrecision(10); })); });
       if (cp.length < 2) { this.req(); return; }
-      var tA = cp.length ? u0 : d.pts[0].t; d.pts = [{ t: u0, p: cp[0][0] }, { t: u1, p: cp[cp.length - 1][3] }]; d.s = Object.assign({}, d.s, { bp: cp }); void tA;
+      var p0c = d.pts[0].t <= d.pts[1].t ? d.pts[0].p : d.pts[1].p; if (!isFinite(p0c)) p0c = cp[0][1];
+      d.pts = [{ t: u0, p: p0c }, { t: u1, p: p0c + cp[cp.length - 1][1] - cp[0][1] }]; d.s = Object.assign({}, d.s, { bp: cp, bpa: 'h' });   /* as in TradingView, the copy's first high sits at the first click, so a click above the bars draws the copy above them */
     }
     if (d.k === 'atext') { var pn0 = this.pane(), q0 = this.toPx(d.pts[0]); if (q0 && q0.y != null && pn0.w && pn0.h) d.s = Object.assign({}, d.s, { fx: +(q0.x / pn0.w).toFixed(4), fy: +(q0.y / pn0.h).toFixed(4) }); }
     if (this.o.pn) d.pn = this.o.pn;
