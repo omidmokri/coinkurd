@@ -29,6 +29,20 @@
   var ASKTEXT = { text: 1, atext: 1, pin: 1, table: 1, note: 1, callout: 1, comment: 1, signpost: 1 };
   var FIB = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1, 1.272, 1.618, 2.618];
   var FIBX = [0, 0.382, 0.618, 1, 1.272, 1.618, 2, 2.618];
+  /* TradingView's 24 Fib levels in its dialog's order, each with its colour and whether it starts on */
+  var FIBTV = [[0, '#787b86', 1], [0.236, '#f23645', 1], [0.382, '#ff9800', 1], [0.5, '#4caf50', 1], [0.618, '#089981', 1], [0.786, '#00bcd4', 1], [1, '#787b86', 1], [1.618, '#2962ff', 1],
+    [2.618, '#f23645', 1], [3.618, '#9c27b0', 1], [4.236, '#e91e63', 1], [1.272, '#ff9800', 0], [1.414, '#f23645', 0], [2.272, '#ff9800', 0], [2.414, '#4caf50', 0], [2, '#089981', 0],
+    [3, '#00bcd4', 0], [3.272, '#787b86', 0], [3.414, '#2962ff', 0], [4, '#f23645', 0], [4.272, '#9c27b0', 0], [4.414, '#e91e63', 0], [4.618, '#ff9800', 0], [4.764, '#089981', 0]];
+  /* a Fib drawing's levels: its own 24 (tick, value, colour), or TradingView's with the older comma list switched on */
+  function fibLv(k, s) {
+    if (Array.isArray(s.fl) && s.fl.length) return s.fl.map(function (L) { return { v: +L.v, on: !!L.on, c: L.c || '#787b86' }; });
+    var out = FIBTV.map(function (z) { return { v: z[0], c: z[1], on: !!z[2] }; });
+    if (s.lv && s.lv.length) {
+      out.forEach(function (L) { L.on = s.lv.indexOf(L.v) >= 0; });
+      s.lv.forEach(function (v) { if (out.some(function (L) { return L.v === v; })) return; for (var i = out.length - 1; i >= 0; i--) if (!out[i].on && s.lv.indexOf(out[i].v) < 0) { out[i] = { v: v, c: out[i].c, on: true }; return; } });
+    }
+    return out;
+  }
   var FIBC = ['#9ca3af', '#f87171', '#fb923c', '#facc15', '#34d399', '#22d3ee', '#9ca3af', '#a78bfa', '#60a5fa', '#f472b6'];
   var GANN = [[8, '8/1'], [4, '4/1'], [3, '3/1'], [2, '2/1'], [1, '1/1'], [1 / 2, '1/2'], [1 / 3, '1/3'], [1 / 4, '1/4'], [1 / 8, '1/8']];
   var DEF = { c: '#f7931a', w: 1, d: 0 };   /* owner 2026-12-13: every drawing tool starts at 1px, as in TradingView */
@@ -920,12 +934,13 @@
     /* TradingView's rectangle has eight handles: the two other corners and the middle of each side move only that edge */
     if (k === 'rect' && a && b && a.y != null && b.y != null) { var rmx = (a.x + b.x) / 2, rmy = (a.y + b.y) / 2; g.hx = [{ x: b.x, y: a.y, part: 'xa' }, { x: a.x, y: b.y, part: 'xb' }, { x: a.x, y: rmy, part: 'e0' }, { x: b.x, y: rmy, part: 'e1' }, { x: rmx, y: a.y, part: 'f0' }, { x: rmx, y: b.y, part: 'f1' }]; }
     else if (k === 'fib' || k === 'fibext') {
-      var p0 = d.pts[0].p, p1 = d.pts[1].p, base = k === 'fib' || !d.pts[2] ? p1 : d.pts[2].p, rng = p1 - p0, lv = (s.lv && s.lv.length ? s.lv : (k === 'fib' ? FIB : FIBX));
-      var x0 = k === 'fib' ? Math.min(a.x, b.x) : (c ? c.x : b.x), x1 = s.r ? W : (k === 'fib' ? Math.max(a.x, b.x) : (c ? c.x + Math.abs(b.x - a.x) : b.x));
-      g.levels = lv.map(function (r, i) {
-        var price = k === 'fib' ? p1 - rng * r : base + rng * r, y = self.o.series.priceToCoordinate(price);
-        return { r: r, p: price, y: y, x0: x0, x1: x1, c: FIBC[i % FIBC.length] };
-      }).filter(function (L) { return L.y != null; });
+      /* TradingView: the levels it has switched on, each in its own colour; Extend left / right; Reverse swaps the ends */
+      var p0 = d.pts[0].p, p1 = d.pts[1].p, base = k === 'fib' || !d.pts[2] ? p1 : d.pts[2].p, rng = p1 - p0, lv = fibLv(k, s).filter(function (L) { return L.on && isFinite(L.v); });
+      var xs = k === 'fib' ? Math.min(a.x, b.x) : (c ? c.x : b.x), xe = k === 'fib' ? Math.max(a.x, b.x) : (c ? c.x + Math.abs(b.x - a.x) : b.x), x0 = s.l ? 0 : xs, x1 = s.r ? W : xe;
+      g.levels = lv.map(function (L) {
+        var r = L.v, price = k === 'fib' ? (s.rv ? p0 + rng * r : p1 - rng * r) : (s.rv ? base - rng * r : base + rng * r), y = self.o.series.priceToCoordinate(price);
+        return { r: r, p: price, y: y, x0: x0, x1: x1, c: L.c };
+      }).filter(function (L) { return L.y != null; }).sort(function (A, B) { return A.r - B.r; });
       if (k === 'fibext') { seg(a, b, 0); if (c) seg(b, c, 0); g.trend = true; }
       else seg(a, b, 0);
     }
@@ -1054,17 +1069,30 @@
       }
     }
     if (g.levels) {
+      /* TradingView's Fib: each band filled in the colour of its outer level, the level lines (Levels line width and
+         style), the labels (Levels as values or percents, Prices) placed Left / Center / Right and Top / Middle / Bottom
+         in the Font size, and the dashed trend line */
       var lv = g.levels; ctx.setLineDash([]);
-      for (var i = 0; i < lv.length - 1; i++) { var A = lv[i], B = lv[i + 1]; ctx.fillStyle = rgba(A.c, 0.06); ctx.fillRect(A.x0, Math.min(A.y, B.y), A.x1 - A.x0, Math.abs(B.y - A.y)); }
-      ctx.lineWidth = 1;
-      lv.forEach(function (L) {
-        ctx.strokeStyle = L.c; ctx.beginPath(); ctx.moveTo(L.x0, L.y); ctx.lineTo(L.x1, L.y); ctx.stroke();
-        ctx.font = '600 11px Vazirmatn, Tahoma, sans-serif'; ctx.fillStyle = L.c; ctx.textBaseline = 'bottom'; ctx.textAlign = 'left';
-        ctx.fillText(iso(L.r + ' (' + fmt(L.p) + ')'), L.x0 + 3, L.y - 2);
-      });
-      ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.setLineDash([4, 4]); ctx.globalAlpha = 0.6;
-      g.lines.forEach(function (l) { ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); ctx.stroke(); });
-      ctx.globalAlpha = 1;
+      if (s.f !== false) { var fa2 = s.fo != null ? +s.fo : 0.15; for (var i = 0; i < lv.length - 1; i++) { var A = lv[i], B = lv[i + 1]; ctx.fillStyle = rgba(B.c, fa2); ctx.fillRect(A.x0, Math.min(A.y, B.y), A.x1 - A.x0, Math.abs(B.y - A.y)); } }
+      ctx.lineWidth = s.lw || 1; dash(ctx, s.ld || 0);
+      lv.forEach(function (L) { ctx.strokeStyle = L.c; ctx.beginPath(); ctx.moveTo(L.x0, L.y); ctx.lineTo(L.x1, L.y); ctx.stroke(); });
+      ctx.setLineDash([]);
+      var fbP = s.pr !== false, fbL = s.lvs !== false;
+      if (fbP || fbL) {
+        var fbh = s.lh || 'l', fbv = s.lvv || 'm', inL = fbh === 'l' && s.l, inR = fbh === 'r' && s.r;
+        ctx.font = '400 ' + (s.fs || 12) + 'px -apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, Ubuntu, Vazirmatn, sans-serif';
+        ctx.textAlign = fbh === 'c' ? 'center' : fbh === 'l' ? (inL ? 'left' : 'right') : (inR ? 'right' : 'left'); ctx.textBaseline = fbv === 't' ? 'bottom' : fbv === 'b' ? 'top' : 'middle';
+        lv.forEach(function (L) {
+          var lt = (fbL ? (s.lm === 'p' ? +(L.r * 100).toFixed(1) + '%' : String(L.r)) : '') + (fbP ? (fbL ? ' (' + fmt(L.p) + ')' : fmt(L.p)) : '');
+          var lx = fbh === 'c' ? (L.x0 + L.x1) / 2 : fbh === 'l' ? (inL ? L.x0 + 4 : L.x0 - 4) : (inR ? L.x1 - 4 : L.x1 + 4);
+          ctx.fillStyle = L.c; ctx.fillText(iso(lt), lx, fbv === 't' ? L.y - 2 : fbv === 'b' ? L.y + 2 : L.y);
+        });
+      }
+      if (s.tl !== false) {
+        ctx.strokeStyle = col; ctx.lineWidth = lw; dash(ctx, s.fl || s.d ? s.d : 1);
+        g.lines.forEach(function (l) { ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); ctx.stroke(); });
+        ctx.setLineDash([]);
+      }
     }
     if (g.fan) {
       ctx.setLineDash([]); ctx.lineWidth = 1;
@@ -1360,9 +1388,9 @@
   };
   Drawer.prototype.style = function (k) {
     var st = (this.o.styleFor && this.o.styleFor(k)) || {};
-    var s = { c: st.c || (k === 'measure' ? '#38bdf8' : k === 'fib' || k === 'fibext' ? '#9ca3af' : DEF.c), w: st.w || DEF.w, d: st.d || 0 };
-    /* the rest of a tool's saved default — fill, extensions, levels, text size — comes along with it */
-    ['f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc'].forEach(function (x) { if (st[x] !== undefined) s[x] = st[x]; });
+    var s = { c: st.c || (k === 'measure' ? '#38bdf8' : k === 'fib' || k === 'fibext' ? '#787b86' : DEF.c), w: st.w || DEF.w, d: st.d != null ? st.d : (k === 'fib' || k === 'fibext' ? 1 : 0) };
+    /* the rest of a tool's saved default — fill, extensions, levels, text size, TradingView's options — comes along with it */
+    ['f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'ml', 'mc', 'mw', 'md', 'fl', 'tl', 'lw', 'ld', 'rv', 'pr', 'lvs', 'lm', 'lh', 'lvv', 'bo', 'ti', 'tv', 'th'].forEach(function (x) { if (st[x] !== undefined) s[x] = st[x]; });
     if (k === 'text') s.x = '';
     if (k === 'emoji') { s.x = (this.o.emoji && this.o.emoji()) || '\u2B50'; s.fs = 26; }
     if (k === 'barpat') s.c = st.c || '#2962ff'; if (k === 'table') s.tb = [['', '', ''], ['', '', ''], ['', '', '']];
@@ -1499,7 +1527,7 @@
     flush();
   };
 
-  P.Drawer = Drawer; P.TOOLS = TOOLS; P.TEXTY = TEXTY; P.LV = LV; P.FIB = FIB; P.FIBX = FIBX; P.t2l = t2l; P.l2t = l2t;
+  P.Drawer = Drawer; P.TOOLS = TOOLS; P.TEXTY = TEXTY; P.LV = LV; P.FIB = FIB; P.FIBX = FIBX; P.FIBTV = FIBTV; P.fibLv = fibLv; P.t2l = t2l; P.l2t = l2t;
   P.dur = function (s) { s = Math.abs(s); var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return d ? d + 'd ' + h + 'h' : h ? h + 'h ' + m + 'm' : m ? m + 'm' : Math.round(s) + 's'; };
   P.uid = uid;
 })();
