@@ -1,0 +1,719 @@
+{
+ "slug": "2026-12-16-trading-usd-jpy-central-bank-intervention-mechanics-and-liquidit",
+ "date": "2026-12-16",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-16T05:42:40+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "USDJPY",
+  "DXY",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-14",
+   "close": 105.92,
+   "chg_1d": 0.39,
+   "chg_1w": 1.22,
+   "chg_1m": 2.67,
+   "chg_1y": 7.7,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-15",
+   "close": 162.042,
+   "chg_1d": 0.11,
+   "chg_1w": 0.86,
+   "chg_1m": 1.53,
+   "chg_1y": 4.02,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-15",
+   "close": 4.839,
+   "chg_1d": -0.41,
+   "chg_1w": -3.3,
+   "chg_1m": -6.11,
+   "chg_1y": 15.38,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-14",
+   "close": 4.86,
+   "chg_1m": -0.24,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   [
+    [],
+    [
+     14
+    ],
+    []
+   ],
+   [
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "tip"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "concept",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    7
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "162.042 - 160.000",
+      "result": "2.042",
+      "given": {
+       "hypothetical stop level (JPY)": 160.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "(162.042 - 160.000) ÷ 162.042 × 100",
+      "result": "1.26",
+      "given": {
+       "hypothetical stop level (JPY)": 160.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account balance (USD)": 100000.0,
+       "hypothetical risk limit (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1000 ÷ (162.042 - 160.000) × 162.042",
+      "result": "79354.55",
+      "given": {
+       "hypothetical account balance (USD)": 100000.0,
+       "hypothetical stop level (JPY)": 160.0,
+       "hypothetical risk limit (%)": 1.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading USD/JPY: Central Bank Intervention Mechanics and Liquidity Dynamics",
+   "dek": "Learn how official currency intervention distorts foreign exchange order books, thins liquidity, and affects risk management before major monetary policy decisions.",
+   "sections": [
+    {
+     "h": "USD/JPY Market Dynamics Ahead of Policy Decisions",
+     "t": [
+      "On December 15, 2026, USD/JPY closed at 162.042. The US 10-year Treasury yield closed at 4.839% on December 15, 2026, while the US Dollar Index reached 105.92 on December 14, 2026.",
+      "In Japan, November export growth slowed to 11.5%, missing market expectations of 15.1%. Izumi Devalier, chief Japan economist at Bank of America Global Research, noted that export volumes actually decreased.",
+      "The Federal Reserve's benchmark interest rate target range is 4.00%–4.25%."
+     ]
+    },
+    {
+     "h": "Microstructure of FX Intervention and Liquidity Drains",
+     "t": [
+      "Foreign exchange market intervention occurs when a government or central bank buys or sells foreign currency in exchange for its domestic currency to influence the exchange rate.",
+      "When a central bank executes large sell orders in spot markets, liquidity providers experience severe adverse selection risk. Institutional market makers respond by pulling limit orders from electronic order books to avoid trading directly against central bank flows.",
+      "This sudden withdrawal of liquidity expands bid-ask spreads and thins depth across execution venues. As order book density declines, smaller spot transaction volumes trigger larger price swings, generating high intraday volatility."
+     ]
+    },
+    {
+     "h": "Empirical Evidence on Central Bank Interventions and Volatility",
+     "t": [
+      "Research confirms that official intervention can be effective, especially as a signal of policy intentions and when publicly announced and concerted, including by remedying a coordination failure in the foreign exchange market.",
+      "Research showed that foreign exchange intervention shocks significantly affect exchange rates and that this impact persists for months, with the signaling channel dominating the portfolio channel.",
+      "High-frequency analysis revealed that central bank interventions increase volatility in the short run as they are regarded as information.",
+      "An evaluation of official foreign exchange intervention during the 1970s using Friedman's profit criterion shows that central banks failed to stabilize exchange markets and lost billions of dollars.",
+      "Studies highlighted that low interest rate funding currencies act as hedges during unexpected high volatility, whereas market illiquidity and liquidity spirals may affect carry trade returns across foreign exchange markets."
+     ]
+    },
+    {
+     "h": "Analyzing Option Skew and Risk Reversals in Defense Zones",
+     "t": [
+      "Currency option markets offer key insights into market expectations near major intervention thresholds. Risk reversals measure the difference in implied volatility between out-of-the-money call options and put options with identical delta values.",
+      "Research established a positive correlation between skewness in option-implied probability density functions and the spot rate, producing distributions distinct from the lognormal benchmark and consistent with endogenous realignment risk.",
+      "As USD/JPY moves deeper above key psychological levels, demand for dollar put options increases as market participants buy tail-risk protection against sharp intervention-led drops. This demand drives downside risk reversals into negative territory, indicating that traders assign higher implied volatility to downside price moves."
+     ]
+    },
+    {
+     "h": "Worked Example: Position Sizing and Stop Placement at High Spot Levels",
+     "t": [
+      "Consider an institutional trader managing a position on USD/JPY at the close level of 162.042 with a hypothetical stop-loss placed at 160.000 to defend against an intervention shock. The price distance between the entry price and the stop loss is 2.042 JPY.",
+      "Expressed as a percentage of the spot entry level, this stop-loss distance represents a 1.26% downside margin before the position is closed.",
+      "For a trading portfolio with a hypothetical account balance of 100,000 USD and a maximum risk limit of 1.0% per trade, the maximum allowable dollar loss is 1,000 USD.",
+      "To ensure the trade does not exceed the 1,000 USD risk limit if price drops by 2.042 JPY to 160.000, the maximum position size is calculated at 79,354.55 USD. Sizing positions using calculated stop distances protects portfolio capital during sudden market drops."
+     ]
+    },
+    {
+     "h": "Execution Pitfalls and Slippage Management in Unscheduled Intervention Windows",
+     "t": [
+      "Standard stop-loss orders do not guarantee execution at the designated stop price when liquidity thins. When an intervention occurs, price gap risk increases, leading to severe negative execution slippage where stop orders fill significantly below expected levels.",
+      "Traders can manage slippage risks during high-intervention regimes by reducing overall position sizing, setting wider volatility-based stops, or deploying currency options structures like put spreads to define risk strictly without relying on market liquidity for execution."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the exact percentage distance between current spot rates and technical intervention levels before opening new positions.",
+    "Monitor risk reversal skews in over-the-counter options markets to evaluate tail-risk pricing across key expiries.",
+    "Scale position sizes based on downside volatility metrics rather than static lot sizes.",
+    "Account for severe bid-ask spread widening and slippage in execution algorithms during central bank event windows."
+   ],
+   "mistakes": [
+    "Relying on tight stop-loss orders in thinned electronic order books, which leads to large slippage losses during sudden central bank interventions.",
+    "Ignoring underlying macroeconomic yield gaps and trade balance data when evaluating central bank intervention sustainability.",
+    "Assuming that official market interventions create permanent macroeconomic trend reversals without shifts in monetary policy rates."
+   ],
+   "terms": [
+    [
+     "Foreign Exchange Intervention",
+     "A monetary policy operation where a central bank buys or sells foreign currency against its domestic currency to influence exchange rates."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معامله USD/JPY: مکانیسم‌های مداخله بانک مرکزی و دینامیک نقدینگی",
+   "dek": "بیاموزید که چگونه مداخله رسمی ارزی، دفتر سفارشات بازار ارز را دستخوش تغییر می‌کند، نقدینگی را کاهش می‌دهد و بر مدیریت ریسک پیش از تصمیم‌گیری‌های کلان سیاست پولی تأثیر می‌گذارد.",
+   "sections": [
+    {
+     "h": "دینامیک بازار USD/JPY پیش از تصمیم‌گیری‌های سیاسی",
+     "t": [
+      "در تاریخ December 15, 2026، جفت‌ارز USD/JPY در نرخ 162.042 بسته شد. بازدهی اوراق قرضه 10 ساله خزانه داری آمریکا در December 15, 2026 در سطح 4.839% بسته شد، در حالی که شاخص دلار آمریکا در December 14, 2026 به 105.92 رسید.",
+      "در ژاپن، رشد صادرات در ماه November به 11.5% کاهش یافت و کمتر از پیش‌بینی 15.1% بازار بود. Izumi Devalier، اقتصاددان ارشد ژاپن در Bank of America Global Research، اشاره کرد که حجم صادرات در واقع کاهش یافته است.",
+      "محدوده هدف نرخ بهره پایه فدرال رزرو 4.00%–4.25% است."
+     ]
+    },
+    {
+     "h": "میکروساختار مداخله ارزی و خروج نقدینگی",
+     "t": [
+      "مداخله در بازار ارز زمانی رخ می‌دهد که یک دولت یا بانک مرکزی برای تأثیرگذاری بر نرخ ارز، اقدام به خرید یا فروش ارز در ازای پول ملی خود می‌کند.",
+      "هنگامی که یک بانک مرکزی سفارش‌های فروش بزرگی را در بازار نقد (Spot) اجرا می‌کند، تأمین‌کنندگان نقدینگی با ریسک کژگزینی (Adverse Selection) شدیدی مواجه می‌شوند. بازارسازان نهادی با خارج کردن سفارش‌های محدود (Limit Orders) از دفتر سفارشات الکترونیکی واکنش نشان می‌دهند تا از معامله مستقیم در برابر جریان‌های مالی بانک مرکزی اجتناب کنند.",
+      "این خروج ناگهانی نقدینگی موجب افزایش اسپرد پیشنهادی خرید و فروش (Bid-Ask Spread) و کاهش عمق بازار در بسترهای معاملاتی می‌شود. با کاهش تراکم دفتر سفارشات، حجم‌های کوچک‌تر معاملات نقد نوسانات قیمتی بزرگ‌تری ایجاد کرده و موجب نوسان‌پذیری شدیدی در طول روز می‌شوند."
+     ]
+    },
+    {
+     "h": "شواهد تجربی درباره مداخلات بانک مرکزی و نوسان‌پذیری",
+     "t": [
+      "تحقیقات تأیید می‌کنند که مداخله رسمی می‌تواند مؤثر باشد، به‌ویژه زمانی که به عنوان سیگنالی از تصمیمات سیاسی عمل کند و به‌صورت عمومی و هماهنگ اعلام شود، از جمله از طریق جبران عدم هماهنگی در بازار ارز.",
+      "پژوهش‌ها نشان دادند که شوک‌های مداخله ارزی به‌طور قابل توجهی بر نرخ ارز تأثیر می‌گذارند و این تأثیر تا ماه‌ها باقی می‌ماند، به‌طوری که کانال سیگنال‌دهی بر کانال سبد دارایی غلبه دارد.",
+      "تحلیل‌های فرکانس بالا نشان داد که مداخلات بانک مرکزی در کوتاه‌مدت نوسان‌پذیری را افزایش می‌دهند، زیرا بازار آن‌ها را به عنوان اطلاعات جدید تلقی می‌کند.",
+      "ارزیابی مداخلات رسمی ارزی در دهه 1970 با استفاده از معیار سود Friedman نشان می‌دهد که بانک‌های مرکزی در تثبیت بازارهای ارز ناموفق بودند و میلیاردها دلار زیان دیدند.",
+      "مطالعات برجسته کرده‌اند که ارزهای تأمین مالی با نرخ بهره پایین به عنوان پوشش ریسک (Hedge) در طول نوسانات غیرمنتظره بالا عمل می‌کنند، در حالی که عدم نقدینگی بازار و مارپیچ‌های نقدینگی ممکن است بر بازدهی معاملات کری ترید (Carry Trade) در بازارهای ارز تأثیر بگذارند."
+     ]
+    },
+    {
+     "h": "تحلیل چولگی اختیارات معامله (Option Skew) و معکوس شدن ریسک در مناطق دفاعی",
+     "t": [
+      "بازارهای اختیار معامله ارز، بینش‌های کلیدی درباره انتظارات بازار در نزدیکی آستانه‌های مهم مداخله ارائه می‌دهند. معکوس شدن ریسک (Risk Reversals) تفاوت در نوسان‌پذیری ضمنی بین اختیارات خرید (Call Options) خارج از زیان و اختیارات فروش (Put Options) با مقادیر دلتای یکسان را اندازه‌گیری می‌کند.",
+      "تحقیقات یک همبستگی مثبت بین چولگی در توابع تراکم احتمال ضمنی اختیار معامله و نرخ نقد ثبت کرده‌اند که توزیع‌های متفاوتی از بنچمارک لوگ‌نرمال ایجاد می‌کند و با ریسک بازتراز درون‌زا سازگار است.",
+      "با حرکت بیشتر USD/JPY به بالای سطوح روانی کلیدی، تقاضا برای اختیارات فروش دلار افزایش می‌یابد زیرا فعالان بازار اقدام به خرید پوشش ریسک برای مقابله با افت‌های شدید ناشی از مداخله می‌کنند. این تقاضا موجب منفی شدن معکوس شدن ریسک نزولی می‌شود که نشان می‌دهد معامله‌گران نوسان‌پذیری ضمنی بالاتری را برای حرکات قیمتی نزولی در نظر می‌گیرند."
+     ]
+    },
+    {
+     "h": "نمونه عملی: تعیین حجم موقعیت و جانمایی حد ضرر در سطوح بالایی نرخ نقد",
+     "t": [
+      "یک معامله‌گر نهادی را در نظر بگیرید که موقعیتی روی USD/JPY در سطح پایانی 162.042 با یک حد ضرر (Stop-loss) فرضی در 160.000 برای دفاع در برابر شوک مداخله مدیریت می‌کند. فاصله قیمتی بین نقطه ورود و حد ضرر برابر با 2.042 JPY است.",
+      "این فاصله حد ضرر که به صورت درصدی از سطح ورود نقد بیان می‌شود، نشان‌دهنده حاشیه نزولی 1.26% قبل از بسته شدن موقعیت است.",
+      "برای یک سبد معاملاتی با موجودی حساب فرضی 100,000 USD و حداکثر حد ریسک 1.0% در هر معامله، حداکثر زیان دلاری مجاز 1,000 USD است.",
+      "برای اطمینان از اینکه در صورت افت قیمت به میزان 2.042 JPY تا سطح 160.000، معامله از حد ریسک 1,000 USD تجاوز نکند، حداکثر حجم موقعیت 79,354.55 USD محاسبه می‌شود. تعیین حجم موقعیت‌ها با استفاده از فواصل حد ضرر محاسباتی، از سرمایه سبد دارایی در طول افت‌های ناگهانی بازار محافظت می‌کند."
+     ]
+    },
+    {
+     "h": "چالش‌های اجرا و مدیریت لغزش قیمت (Slippage) در پنجره‌های مداخله پیش‌بینی‌نشده",
+     "t": [
+      "سفارش‌های حد ضرر استاندارد، اجرا در قیمت تعیین‌شده را هنگام کاهش نقدینگی تضمین نمی‌کنند. هنگامی که مداخله‌ای رخ می‌دهد، ریسک شکاف قیمتی (Gap) افزایش یافته و منجر به لغزش قیمتی منفی و شدیدی می‌شود که در آن سفارش‌های حد ضرر بسیار پایین‌تر از سطوح مورد انتظار اجرا می‌شوند.",
+      "معامله‌گران می‌توانند ریسک‌های لغزش قیمت را در رژیم‌های مداخله بالا با کاهش حجم کل موقعیت، تنظیم حد ضررهای فراخ‌تر بر اساس نوسان‌پذیری، یا به‌کارگیری ساختارهای اختیار معامله ارز مانند پوت اسپرد (Put Spreads) مدیریت کنند تا ریسک را به‌طور دقیق و بدون اتکا به نقدینگی بازار برای اجرا تعریف نمایند."
+     ]
+    }
+   ],
+   "checklist": [
+    "محاسبه دقیق فاصله درصدی بین نرخ‌های نقد فعلی و سطوح مداخله فنی پیش از باز کردن موقعیت‌های جدید.",
+    "پایش چولگی معکوس شدن ریسک در بازارهای اختیار معامله خارج از بورس (OTC) برای ارزیابی قیمت‌گذاری ریسک دم (Tail-risk) در سررسیدهای کلیدی.",
+    "مقیاس‌بندی حجم موقعیت‌ها بر اساس معیارهای نوسان‌پذیری نزولی به جای استفاده از حجم‌های ثابت لات.",
+    "لحاظ کردن تعریض شدید اسپرد خرید و فروش و لغزش قیمت در الگوریتم‌های اجرا طی پنجره‌های زمانی رویدادهای بانک مرکزی."
+   ],
+   "mistakes": [
+    "اتکا به سفارش‌های حد ضرر تنگ در دفاتر سفارشات الکترونیکی کم‌حجم، که منجر به زیان‌های بزرگ ناشی از لغزش قیمت در طول مداخلات ناگهانی بانک مرکزی می‌شود.",
+    "نادیده گرفتن شکاف‌های بازدهی کلان اقتصادی و داده‌های تراز تجاری هنگام ارزیابی پایداری مداخله بانک مرکزی.",
+    "فرض اینکه مداخلات رسمی بازار باعث تغییر جهت دائمی روند کلان اقتصادی بدون تغییر در نرخ‌های سیاست پولی می‌شود."
+   ],
+   "terms": [
+    [
+     "Foreign Exchange Intervention (مداخله ارزی)",
+     "یک عملیات سیاست پولی که در آن بانک مرکزی برای تأثیرگذاری بر نرخ ارز، اقدام به خرید یا فروش ارز در برابر پول ملی خود می‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مامەڵەکردن بە USD/JPY: میتۆدۆلۆژیای دەستێوەردانی بانکی ناوەندی و داینامیکی نەختینەیی",
+   "dek": "فێربە کە چۆن دەستێوەردانی فەرمیی دراو پەرتووکی داواکارییەکانی ئاڵوگۆڕی دراوی بیانی تووشی شێواندن دەکات، نەختینەیی کەم دەکاتەوە، و کاریگەری لەسەر بەڕێوەبردنی مەترسی دروست دەکات پێش بڕیارە سەرەکییەکانی سیاسەتی نەختینەیی.",
+   "sections": [
+    {
+     "h": "داینامیکی بازاڕی USD/JPY پێش بڕیارەکانی سیاسەت",
+     "t": [
+      "لە 15ی دیسەمبەری 2026، USD/JPY لە ئاستی 162.042 داخرایەوە. داھاتی سەنەداتی 10 ساڵەی گەنجینەی ئەمریکا لە 15ی دیسەمبەری 2026 لە ئاستی 4.839% داخرایەوە، لە کاتێکدا پێنوێنی دۆلاری ئەمریکی لە 14ی دیسەمبەری 2026 گەیشتە 105.92.",
+      "لە ژاپۆن، گەشەی ھەناردەکردن لە مانگی نۆڤەمبەردا خاوبووەوە بۆ 11.5%، کە نەگەیشتە پێشبینییەکانی بازاڕ بۆ 15.1%. Izumi Devalier، سەرۆکی ئابووریناسانی ژاپۆن لە Bank of America Global Research، ئاماژەی بەوە کرد کە قەبارەی ھەناردەکردن لە ڕاستیدا کەمی کردووە.",
+      "مەودای ئامانجی ڕێژەی سوودی پێوەر لەلایەن یەدەگی فیدراڵییەوە 4.00%–4.25%ە."
+     ]
+    },
+    {
+     "h": "پێكهاتەی وردی دەستێوەردانی FX و ڕاماڵینی نەختینەیی",
+     "t": [
+      "دەستێوەردانی بازاڕی ئاڵوگۆڕی دراوی بیانی ڕوودەدات کاتێک حکومەتێک یاخود بانکێکی ناوەندی دراوی بیانی دەکڕێت یان دەفۆشێت لە بەرامبەر دراوی ناوخۆییدا بۆ کاریگەریخستنە سەر ڕێژەی ئاڵوگۆڕ.",
+      "کاتێک بانکێکی ناوەندی داواکاریی گەورەی فرۆشتن لە بازاڕە دەستبەجێیەکاندا (spot markets) جێبەجێ دەکات، دابینکەرانی نەختینەیی ڕووبەڕووی مەترسیی ھەڵبژاردنی پێچەوانەی سەخت دەبنەوە. دروستکەرانی بازاڕی دامەزراوەیی لەڕێگەی کێشانەوەی داواکارییە دیاریکراوەکان (limit orders) لە پەرتووکی داواکارییە ئەلیکترۆنییەکان وەڵام دەدەنەوە بۆ خۆپاراستن لە مامەڵەکردنی ڕاستەوخۆ بەرامبەر تەوژمەکانی بانکی ناوەندی.",
+      "ئەم کێشانەوە لەپڕەی نەختینەیی دەبێتە هۆی فراوانبوونی جیاوازیی نرخی کڕین و فرۆشتن (bid-ask spreads) و کەمبوونەوەی قووڵایی لە شوێنەکانی جێبەجێکردندا. کاتێک چڕیی پەرتووکی داواکارییەکان کەمدەبێتەوە، قەبارەی بچووکتری مامەڵە دەستبەجێیەکان دەبێتە هۆی جووڵەی گەورەتری نرخ، کە نۆدەی بەرزی ڕۆژانە (intraday volatility) دروست دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەزموونی لەسەر دەستێوەردانەکانی بانکی ناوەندی و نۆدە",
+     "t": [
+      "تۆژینەوەکان پشتڕاستی دەکەنەوە کە دەستێوەردانی فەرمی دەکرێت کاریگەر بێت، بەتایبەتی وەک ئاماژەیەک بۆ مەبەستەکانی سیاسەت و کاتێک بە شێوەیەکی گشتی ڕادەگەیەنرێت و هاوئاهەنگ دەکرێت، بە چارەسەرکردنی فەشەلی هاوئاهەنگی لە بازاڕی ئاڵوگۆڕی دراوی بیانیشەوە.",
+      "توێژینەوەکان دەریانخستووە کە شوێنەوارەکانی دەستێوەردانی ئاڵوگۆڕی دراوی بیانی بە شێوەیەکی بەرچاو کاریگەری لەسەر ڕێژەی ئاڵوگۆڕ دادەنێن و ئەم کاریگەرییە بۆ چەندین مانگ دەمێنێتەوە، بەجۆرێک کە کەناڵی ئاماژەدان باڵادەستە بەسەر کەناڵی پۆرتفۆلیۆدا.",
+      "شیکاریی فرێکوێنسیا بەرز دەریخستووە کە دەستێوەردانەکانی بانکی ناوەندی لە مەودای کورتدا نۆدە زیاتر دەکەن لەبەر ئەوەی وەک زانیاری سەیر دەکرێن.",
+      "هەڵسەنگاندنێک بۆ دەستێوەردانی فەرمیی ئاڵوگۆڕی دراوی بیانی لە ساڵانی 1970دا بە بەکارھێنانی پێوەری قازانجی Friedman نیشانی دەدات کە بانکە ناوەندییەکان نەیانتوانیوە بازاڕەکانی ئاڵوگۆڕ سەقامگیر بکن و ملیارەها دۆلاریان دۆڕاندووە.",
+      "توێژینەوەکان جەختیان لەوە کردووەتەوە کە دراوەکانی دابینکردنی دارایی بە ڕێژەی سوودی نزم وەک پەرژین (hedge) کاردەکەن لە کاتی نۆدەی بەرزی چاوەڕواننەکراودا، لە کاتێکدا کەمیی نەختینەییی بازاڕ و خولگەکانی نەختینەیی دەکرێت کاریگەری لەسەر گەڕانەوەی مامەڵەی جیاوازی ڕێژەی سوود (carry trade) لە سەرانسەری بازاڕەکانی ئاڵوگۆڕی دراودا دابنێن."
+     ]
+    },
+    {
+     "h": "شیکردنەوەی لادانی ئۆپشن و پێچەوانەبوونەوەی مەترسی لە ناوچەکانی بەرگریدا",
+     "t": [
+      "بازاڕەکانی ئۆپشنی دراو تێگەیشتنی سەرەکی سەبارەت بە پێشبینییەکانی بازاڕ لە نزیک ئاستەکانی دەستێوەردانی سەرەکی پێشکەش دەکەن. پێچەوانەبوونەوەی مەترسی (Risk reversals) جیاوازی نێوان نۆدەی شاراوە (implied volatility) لە نێوان ئۆپشنەکانی کڕین (call options)ی دەرەوەی پارە و ئۆپشنەکانی فرۆشتن (put options) بە بەvaluesی دێڵتای هاوشێوە دەپێوێت.",
+      "توێژینەوەکان پەیوەندییەکی ئەرێنییان لە نێوان لادان (skewness) لە نەخشەی چڕیی ئەگەری شاراوەی ئۆپشن و ڕێژەی دەستبەجێ (spot rate) سەلماندووە، کە دابەشکارییەک دروست دەکات جیاواز لە پێوەری لۆگنۆڕماڵ و گونجاو لەگەڵ مەترسیی ڕێکخستنەوەی ناوەکی.",
+      "کاتێک USD/JPY زیاتر سەرەکەوێت بەسەر ئاستە دەروونییە سەرەکییەکاندا، داواکاری بۆ ئۆپشنەکانی فرۆشتنی دۆلار زیاتر دەبێت لەبەر ئەوەی بەشداربووانی بازاڕ پاراستنی مەترسیی دوورمەودا (tail-risk) بەرامبەر دابەزینی توند بەهۆی دەستێوەردانەوە دەکڕن. ئەم داواکارییە پێچەوانەبوونەوەی مەترسیی دابەزین دەباتە ناوچەی نەرێنییەوە، کە ئاماژەیە بۆ ئەوەی بازرگانان نۆدەی شاراوەی بەرزتر بۆ جووڵەکانی دابەزینی نرخ دادەنێن."
+     ]
+    },
+    {
+     "h": "نموونەی کرداری: دیاریکردنی قەبارەی پۆزیشن و دانانی ستۆپ لە ئاستە بەرزەکانی سپۆتدا",
+     "t": [
+      "بۆچوونی بازرگانێکی دامەزراوەیی بگرە کە پۆزیشنێک لەسەر USD/JPY بەڕێوەدەبات لە ئاستی داخرانی 162.042 بە ڕاگرتنی زیانی (stop-loss) گریمانەیی لە 160.000 بۆ بەرگری بەرامبەر شوکێکی دەستێوەردان. مەودای نرخ لە نێوان نرخی چوونه‌ژووره‌وه‌ و ڕاگرتنی زیان بریتییە لە 2.042 JPY.",
+      "کە بە ڕێژەی سەدی لە ئاستی چوونه‌ژووره‌وه‌ی سپۆت دەربڕدرێت، ئەم مەودای ڕاگرتنی زیانە نوێنەرایەتی 1.26%ی مەودای دابەزین دەکات پێش ئەوەی پۆزیشنەکە دابخرێت.",
+      "بۆ پۆرتفۆلیۆیەکی مامەڵەکردن بە هاوسەنگیی ئەژمێری گریمانەیی 100,000 USD و سنووری مەترسیی زۆرترین 1.0% بۆ هر مامەڵەیەک، زۆرترین زیانی ڕێگەپێدراو بە دۆلار بریتییە لە 1,000 USD.",
+      "بۆ دڵنیابوونەوە لەوەی مامەڵەکە لە سنووری مەترسیی 1,000 USD تێنەپەڕێت ئەگەر نرخ بە بڕی 2.042 JPY داببەزێت بۆ 160.000، زۆرترین قەبارەی پۆزیشن بە 79,354.55 USD ئەژمار دەکرێت. دیاریکردنی قەبارەی پۆزیشنەکان بە بەکارهێنانی مەودای ڕاگرتنی زیانی ئەژمارکراو سەرمایەی پۆرتفۆلیۆ لە کاتی دابەزینی لەپڕی بازاڕدا دەپارێزێت."
+     ]
+    },
+    {
+     "h": "ئاستەنگەکانی جێبەجێکردن و بەڕێوەبردنی خلیسکانی نرخ لە پەنجەرەکانی دەستێوەردانی دیارینەکراودا",
+     "t": [
+      "فەرمانەکانی ڕاگرتنی زیانی ئاسایی جێبەجێکردن لە نرخی دیاریکراوی ستۆپدا گەرەنتی ناکەن کاتێک نەختینەیی کەم دەبێتەوە. کاتێک دەستێوەردان ڕوودەدات، مەترسیی بۆشایی نرخ زیاتر دەبێت، کە دەبێتە هۆی خلیسکانی جێبەجێکردنی نەرێنیی سەخت بەجۆرێک فەرمانەکانی ستۆپ زۆر خوارتر لە ئاستە چاوەڕوانکراوەکان جێبەجێ دەبن.",
+      "بازرگانان دەتوانن مەترسییەکانی خلیسکانی نرخ لە کاتی ڕژێمەکانی دەستێوەردانی بەرزدا بەڕێوەببەن لەڕێگەی کەمکردنەوەی قەبارەی گشتیی پۆزیشن، دانانی ستۆپی بەربلاوتر بەپێی نۆدە، یان بەکارهێنانی پێكهاتەکانی ئۆپشنی دراو وەک (put spreads) بۆ دیاریکردنی وردی مەترسی بەبێ پشتپبەستن بە نەختینەییی بازاڕ بۆ جێبەجێکردن."
+     ]
+    }
+   ],
+   "checklist": [
+    "مەودای ڕێژەی سەدیی وردی نێوان ڕێژەکانی سپۆتی ئێستا و ئاستەکانی دەستێوەردانی تەکنیکی ئەژمار بکە پێش کردنەوەی پۆزیشنی نوێ.",
+    "لادانەکانی پێچەوانەبوونەوەی مەترسی لە بازاڕەکانی ئۆپشنی دەرەوەی بورسە (OTC) دڵنیا ببەرەوە بۆ هەڵسەنگاندنی بەهای مەترسیی دوورمەودا لە سەرانسەری بەسەرچوونە سەرەکییەکاندا.",
+    "قەبارەی پۆزیشنەکان بەپێی پێوەرەکانی نۆدەی دابەزین پلەبەند بکە نەک قەبارەی وەستاوی لۆت.",
+    "ڕەچاوی فراوانبوونی سەختی جیاوازیی نرخی کڕین و فرۆشتن و خلیسکانی نرخ لە ئەلگۆریتمەکانی جێبەجێکردندا بکە لە کاتی پەنجەرەی ڕووداوەکانی بانکی ناوەندیدا."
+   ],
+   "mistakes": [
+    "پشتپبەستن بە فەرمانی ڕاگرتنی زیانی بەرتەسک لە پەرتووکی داواکارییە ئەلیکترۆنییە کەم-نەختینەیییەکاندا، کە دەبێتە هۆی زیانی گەورەی خلیسکانی نرخ لە کاتی دەستێوەردانی لەپڕی بانکە ناوەندییەکاندا.",
+    "پشتگوێخستنی جیاوازیی داھاتی ماکرۆئابووریی بنەڕەتی و داتاکانی تەرازووی بازرگانی لە کاتی هەڵسەنگاندنی بەردەوامیی دەستێوەردانی بانکی ناوەندیدا.",
+    "داڕشتنی ئەو گریمانەیەی کە دەستێوەردانی فەرمیی بازاڕ دەبێتە هۆی پێچەوانەبوونەوەی بەردەوامی ڕەوتی ماکرۆئابووری بەبێ گۆڕانکاری لە ڕێژەکانی سیاسەتی نەختینەییدا."
+   ],
+   "terms": [
+    [
+     "Foreign Exchange Intervention",
+     "کردارییەکی سیاسەتی نەختینەیییە کە تێیدا بانکێکی ناوەندی دراوی بیانی بەرامبەر دراوی ناوخۆیی خۆی دەکڕێت یان دەفڕۆشێت بۆ کاریگەریخستنە سەر ڕێژەکانی ئاڵوگۆڕ."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-14",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 105.92 on 2026-12-14; change over 1 day: 0.39%; change over 1 week: 1.22%; change over 1 month: 2.67%; change over 1 year: 7.7%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T05:30:34+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "USD/JPY — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-15",
+   "excerpt": "USD/JPY (JPY), source ECB reference rate · Frankfurter (close only): daily close 162.042 on 2026-12-15; change over 1 day: 0.11%; change over 1 week: 0.86%; change over 1 month: 1.53%; change over 1 year: 4.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T05:30:35+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-15",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.839 on 2026-12-15; change over 1 day: -0.41%; change over 1 week: -3.3%; change over 1 month: -6.11%; change over 1 year: 15.38%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T05:30:35+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Japan exports growth in November sharply misses estimates, imports overshoot expectations",
+   "url": "https://www.cnbc.com/2026/12/16/japan-exports-april-trade.html",
+   "publisher": "CNBC Economy",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by CNBC Economy on 2026-12-16T00:06: Japan exports growth in November sharply misses estimates, imports overshoot expectations. The article's own text: Japan's exports in November grew at their slowest pace since February at 11.5%, missing market expectations. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Japan's exports in November grew at their slowest pace since February at 11.5%, missing market expectations, as shipments to North America and Western Europe slowed. The growth last month was sharply lower than Reuters-polled analysts' average estimate of 15.1%, and was down from the 20.5% jump seen in October. Exports growth to North America fell to 6.8% from 24% in the prior month, while shipments to Western Europe saw a 2.5% rise compared with the 21.9% growth in October, government data released Wednesday showed. Japan's export performance continues to be bolstered by semiconductor shipments on the back of the artificial intelligence boom. Chips posted a strong growth in November, jumping 47.2%. Exports to China, Japan's largest trading partner, rose 8.8%, while those to the U.S. climbed 6.6%. Speaking to CNBC's \" Squawk Box Asia ,\" Izumi Devalier, chief Japan economist at Bank of America Global Research, said that despite the headline number being higher, export volumes actually decreased, which meant that the export growth was due to…",
+   "checked": {
+    "at": "2026-12-16T05:30:55+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-16",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 78.1, \"hold\": 19.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 55.7, \"hold\": 36.0, \"cut 25bp\": 4.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-16T05:30:55+00:00",
+    "status": 429
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Gold steadies as traders weigh lower oil prices, potential Fed rate hikes",
+   "url": "https://cryptobriefing.com/gold-steadies-as-traders-weigh-lower-oil-prices-potential-fed-rate-hikes/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-16T03:36: Gold steadies as traders weigh lower oil prices, potential Fed rate hikes. The article's own text: Gold prices steady as traders assess lower oil prices and Fed rate hikes. Gold hitting $15,000 by December at 0.4% YES. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); Gold prices remained stable as market participants assessed the implications of declining oil prices against the backdrop of persistent inflation and the likelihood of further interest rate hikes by the Federal Reserve. The spot price of gold hovered near $3,700 per ounce, while oil prices saw a significant decline, with Brent crude around $83 and WTI at $76, marking four-month lows. Recent U.S. producer price data indicated ongoing inflationary pressures, particularly in services, despite a reduction in energy costs. The Federal Reserve’s recent 25-basis-point rate hike, which brought the benchmark rate to 4.00%–4.25%, has heightened…",
+   "checked": {
+    "at": "2026-12-16T05:30:55+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Currency intervention",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Currency_intervention",
+   "date": "2026-10-24",
+   "excerpt": "Currency intervention, also known as foreign exchange market intervention or currency manipulation, is a monetary policy operation. It occurs when a government or central bank buys or sells foreign currency in exchange for its own domestic currency, generally with the intention of influencing the exchange rate and trade policy.",
+   "checked": {
+    "at": "2026-12-16T05:30:55+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Official Intervention in the Foreign Exchange Market: Is It Effective and, If So, How Does It Work?",
+   "url": "https://doi.org/10.1257/jel.39.3.839",
+   "publisher": "Journal of Economic Literature",
+   "authors": [
+    "Lucio Sarno",
+    "Mark Taylor"
+   ],
+   "date": "2001",
+   "cited_by": 926,
+   "excerpt": "Our paper assesses progress made by the profession in understanding whether and how exchange rate intervention works. We review theory and evidence on official intervention, concentrating primarily on work published in the last decade or so. We conclude that, unlike the profession's consensus of the 1980s, official intervention can be effective, especially as a signal of policy intentions and when publicly announced and concerted. We note an apparent empirical puzzle concerning the secrecy of much intervention and suggest another way for intervention to be effective which has received little attention in the literature, namely by remedying a coordination failure in the foreign exchange market.",
+   "checked": {
+    "at": "2026-12-16T05:30:56+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Dynamic Impact of FX Interventions on Financial Markets",
+   "url": "https://doi.org/10.1162/rest_a_00928",
+   "publisher": "The Review of Economics and Statistics",
+   "authors": [
+    "Lukas Menkhoff",
+    "Malte Hendrik Rieth",
+    "Tobias Stöhr"
+   ],
+   "date": "2021",
+   "cited_by": 47,
+   "excerpt": "Evidence on the effectiveness of foreign exchange (FX) interventions is either limited to short horizons or hampered by debatable identification. We address these limitations by identifying a structural vector autoregressive model for the daily frequency with an external instrument. Generally we find, for freely floating currencies, that FX intervention shocks significantly affect exchange rates and that this impact persists for months. The signaling channel dominates the portfolio channel. Moreover, interest rates tend to fall in response to sales of the domestic currency, whereas stock prices of large (exporting) firms increase after devaluation of the domestic currency.",
+   "checked": {
+    "at": "2026-12-16T05:30:56+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "HIGH‐FREQUENCY ANALYSIS OF FOREIGN EXCHANGE INTERVENTIONS: WHAT DO WE LEARN?",
+   "url": "https://doi.org/10.1111/j.1467-6419.2009.00582.x",
+   "publisher": "Journal of Economic Surveys",
+   "authors": [
+    "Lukas Menkhoff"
+   ],
+   "date": "2010",
+   "cited_by": 135,
+   "excerpt": "The high‐frequency analysis of foreign exchange dynamics is helpful in order to better identify the impact of central bank interventions. Evidence robustly shows that interventions do indeed move the exchange rate level in the desired direction. Interventions increase volatility in the short run as they are regarded as information; but they can reduce volatility overall. Ways of transmission may reach beyond the signalling channel and also include the portfolio balance and a damping channel. Finally, interventions are more successful if they obey certain conditions, such as being coordinated among central banks and going with the market and fundamentals.",
+   "checked": {
+    "at": "2026-12-16T05:30:56+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Official Intervention in the Foreign Exchange Market, or, Bet Against the Central Bank",
+   "url": "https://doi.org/10.1086/261060",
+   "publisher": "Journal of Political Economy",
+   "authors": [
+    "Dean Taylor"
+   ],
+   "date": "1982",
+   "cited_by": 114,
+   "excerpt": "Evaluating official foreign exchange intervention during the 1970s using Friedman's profit criterion shows that central banks have failed to stabilize the exchange markets and have lost billions of dollars. The monetary authorities have resisted rate movements, which results in a misallocation of resources when there is a shift in the equilibrium exchange rate. Counterspeculation by exchange traders reduces the destabilizing effect of central-bank intervention and the consequent loss in economic welfare.",
+   "checked": {
+    "at": "2026-12-16T05:30:56+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Carry Trades and Global Foreign Exchange Volatility",
+   "url": "https://doi.org/10.1111/j.1540-6261.2012.01728.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Lukas Menkhoff",
+    "Lucio Sarno",
+    "Maik Schmeling"
+   ],
+   "date": "2012",
+   "cited_by": 1024,
+   "excerpt": "We investigate the relation between global foreign exchange (FX) volatility risk and the cross section of excess returns arising from popular strategies that borrow in low interest rate currencies and invest in high interest rate currencies, so‐called “carry trades.” We find that high interest rate currencies are negatively related to innovations in global FX volatility, and thus deliver low returns in times of unexpected high volatility, when low interest rate currencies provide a hedge by yielding positive returns. Furthermore, we show that volatility risk dominates liquidity risk and our volatility risk proxy also performs well for pricing returns of other portfolios.",
+   "checked": {
+    "at": "2026-12-16T05:30:56+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Liquidity in the Foreign Exchange Market: Measurement, Commonality, and Risk Premiums",
+   "url": "https://doi.org/10.1111/jofi.12053",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Loriano Mancini",
+    "Angelo Ranaldo",
+    "Jan Wrampelmeyer"
+   ],
+   "date": "2013",
+   "cited_by": 391,
+   "excerpt": "We provide the first systematic study of liquidity in the foreign exchange market. We find significant variation in liquidity across exchange rates, substantial illiquidity costs, and strong commonality in liquidity across currencies and with equity and bond markets. Analyzing the impact of liquidity risk on carry trades, we show that funding (investment) currencies offer insurance against (exposure to) liquidity risk. A liquidity risk factor has a strong impact on carry trade returns from 2007 to 2009, suggesting that liquidity risk is priced. We present evidence that liquidity spirals may trigger these findings.",
+   "checked": {
+    "at": "2026-12-16T05:30:56+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Implied exchange rate distributions: evidence from OTC option markets",
+   "url": "https://doi.org/10.1016/s0261-5606(97)00054-5",
+   "publisher": "Journal of International Money and Finance",
+   "authors": [
+    "José Manuel Campa",
+    "P. H. Kevin Chang",
+    "Robert L. Reider"
+   ],
+   "date": "1998",
+   "cited_by": 233,
+   "excerpt": "This paper uses a rich new dataset of option prices on the dollar-mark, dollar-yen, and key EMS cross-rates to extract the entire risk-neutral probability density function (pdf) over horizons of 1 and 3 months. We compare three alternative smoothing methods — cubic splines, an implied binomial tree (trimmed and untrimmed), and a mixture of lognormals — for transforming option data into the pdf. Despite their methodological differences, the three approaches lead to a similar pdf clearly distinct from the lognormal benchmark, and typically characterized by skewness and leptokurtosis. We then document a striking positive correlation between skewness in these pdfs and the spot rate. The stronger a currency the more expectations are skewed towards a further appreciation of that currency. We interpret this finding as a rejection that innovations in these exchange rates are independent of the level, or characteristic of a credible target zone, explicit or implicit. Instead, this positive correlation is consistent with target zones with endogenous realignment risk. We discuss two interpretations of our results on skewness: when a currency is stronger, the actual probability of further large appreciation is higher, or because of risk, such states are valued more highly.",
+   "checked": {
+    "at": "2026-12-16T05:30:56+00:00",
+    "status": 302
+   },
+   "n": 14
+  }
+ ],
+ "words": 752,
+ "read_min": 4,
+ "check": {
+  "supported": 18,
+  "partial": 10,
+  "unsupported": 3,
+  "unchecked": 0,
+  "numbers": 0
+ },
+ "models": {
+  "gemini-3.6-flash": 5,
+  "gemini-3.5-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
