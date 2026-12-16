@@ -3133,6 +3133,10 @@
     if (['l', 'c', 'r'].indexOf(s.sp) >= 0) o.sp = s.sp; if (['t', 'm', 'b'].indexOf(s.tv) >= 0) o.tv = s.tv; if (['l', 'c', 'r'].indexOf(s.th) >= 0) o.th = s.th;
     if (/^#[0-9a-fA-F]{6}$/.test(s.fc)) o.fc = s.fc;
     /* TradingView's rectangle middle line: on, colour, thickness, style */
+    /* TradingView's Fib options: its 24 levels, trend line, levels line, reverse, prices, levels as values or percents, labels */
+    if (Array.isArray(s.fl)) o.fl = s.fl.slice(0, 24).map(function (L) { L = L || {}; return { v: isFinite(L.v) ? Math.max(-10, Math.min(100, +L.v)) : 0, on: !!L.on, c: /^#[0-9a-fA-F]{6}$/.test(L.c) ? L.c : '#787b86' }; });
+    if (s.tl === false) o.tl = false; if (isFinite(s.lw)) o.lw = Math.max(1, Math.min(4, +s.lw)); if ([0, 1, 2].indexOf(s.ld) >= 0) o.ld = s.ld; if (s.rv) o.rv = true;
+    if (s.pr === false) o.pr = false; if (s.lvs === false) o.lvs = false; if (s.lm === 'p') o.lm = 'p'; if (['l', 'c', 'r'].indexOf(s.lh) >= 0) o.lh = s.lh; if (['t', 'm', 'b'].indexOf(s.lvv) >= 0) o.lvv = s.lvv;
     if (s.ml) o.ml = true; if (/^#[0-9a-fA-F]{6}$/.test(s.mc)) o.mc = s.mc; if (isFinite(s.mw)) o.mw = Math.max(1, Math.min(4, +s.mw)); if ([0, 1, 2].indexOf(s.md) >= 0) o.md = s.md;
     if (Array.isArray(s.cl)) o.cl = s.cl.slice(0, 7).map(function (L) { L = L || {}; var q = { v: isFinite(L.v) ? Math.max(-10, Math.min(10, +L.v)) : 0, on: !!L.on }; if (/^#[0-9a-fA-F]{6}$/.test(L.c)) q.c = L.c; if (isFinite(L.w)) q.w = Math.max(1, Math.min(6, +L.w)); if ([0, 1, 2].indexOf(L.d) >= 0) q.d = L.d; return q; });
     if (isFinite(s.dv)) o.dv = Math.max(0.5, Math.min(5, +s.dv));
@@ -4598,7 +4602,7 @@
      style new drawings of that tool are born with. They live in the visitor's own store beside the workspace,
      so "Export everything" carries them to another device. */
   var PRE = S.get('ek_pro_dpre', {}); if (!PRE || typeof PRE !== 'object' || Array.isArray(PRE)) PRE = {};
-  var PREK = ['c', 'w', 'd', 'f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'bm', 'mir', 'flip', 'fan', 'arc', 'rev', 'ml', 'mc', 'mw', 'md'];
+  var PREK = ['c', 'w', 'd', 'f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'bm', 'mir', 'flip', 'fan', 'arc', 'rev', 'ml', 'mc', 'mw', 'md', 'fl', 'tl', 'lw', 'ld', 'rv', 'pr', 'lvs', 'lm', 'lh', 'lvv'];
   function preOf(k) { var o = PRE[k]; if (!o || typeof o !== 'object') o = PRE[k] = { def: null, list: [] }; if (!Array.isArray(o.list)) o.list = []; return o; }
   function preStyle(k, ns) { var o = {}; PREK.forEach(function (x) { if (ns[x] !== undefined) o[x] = ns[x]; }); if (k === 'emoji' && ns.x) o.x = ns.x; return o; }
   function preSave() { S.set('ek_pro_dpre', PRE); }
@@ -4621,6 +4625,7 @@
     var wd = h('<select class="pm-in"></select>'); [1, 2, 3, 4, 5, 6].forEach(function (n) { var o = h('<option></option>'); o.value = n; o.textContent = n + 'px'; if ((s.w || 1) === n) o.selected = true; wd.appendChild(o); }); P1.appendChild(row('stWidth', wd));
     var dsh = h('<select class="pm-in"></select>'); [['stSolid', 0], ['stDashed', 1], ['stDotted', 2]].forEach(function (x) { var o = h('<option></option>'); o.value = x[1]; o.textContent = T(x[0]); if ((s.d || 0) === x[1]) o.selected = true; dsh.appendChild(o); }); P1.appendChild(row('stLine', dsh));
     var fl = null, fo = null, exl = null, exr = null, lvIn = null, dv = null, rows = null, clRows = null, fcl = null, exS = null;
+    var FIBK = { fib: 1, fibext: 1 }, fbo = null;
     var mlC = null, mlV = { c: /^#[0-9a-f]{6}$/i.test(s.mc || '') ? s.mc : (/^#[0-9a-f]{6}$/i.test(s.c || '') ? s.c : '#f7931a'), w: s.mw || 1, d: s.md != null ? s.md : 1 };
     /* TradingView's «Line» row for every tool but the channel (owner 2026-12-15 23:07): one button with the colour and
        the line, opening the colour picker with opacity, thickness and line style; for the line tools also the two
@@ -4709,7 +4714,54 @@
       bgb.onclick = function (e) { e.preventDefault(); e.stopPropagation(); colorPop(bgb, fcl.value, (+fo.value || 0) / 100, function (c, a) { if (c) fcl.value = c; if (a != null) fo.value = Math.round(a * 100); paintBg(); }); };
       fl.onchange = paintBg; paintBg(); repaint.push(paintBg); P1.appendChild(bgr);
     }
-    if (EXTK[k] && k !== 'channel' && !LXK[k]) { if (k === 'trend' || k === 'arrow' || k === 'info') { exl = h('<input type="checkbox">'); exl.checked = !!s.l; P1.appendChild(row('stExtL', exl)); } exr = h('<input type="checkbox">'); exr.checked = !!s.r; P1.appendChild(row('stExtR', exr)); }
+    if (FIBK[k]) {
+      /* TradingView's Fib retracement / Trend-based Fib extension: Trend line, Levels line, Extend, its 24 levels
+         (tick, value, colour), Use one color, Background, Reverse, Prices, Levels, Labels, Font size */
+      var tlC = h('<input type="checkbox">'); tlC.checked = s.tl !== false; lr.insertBefore(tlC, lr.firstChild); lr.classList.add('pm-fibtl'); $('span', lr).textContent = T('stTrendLn');
+      fbo = { tl: tlC, lw: s.lw || 1, ld: s.ld || 0, rows: [] };
+      var lnPrev = function (w, dd3) { return '<i style="display:block;width:28px;height:0;background:none;border-top:' + w + 'px ' + ['solid', 'dashed', 'dotted'][dd3] + ' currentColor"></i>'; };
+      var llr = h('<div class="pm-drow"><span></span><div class="pm-tvlr"><button type="button" class="pm-tvlb pm-fbln"></button><button type="button" class="pm-tvlb pm-fbln"></button></div></div>'), fbB = $$('.pm-fbln', llr);
+      $('span', llr).textContent = T('stLvLine');
+      var paintLL = function () { fbB[0].innerHTML = lnPrev(fbo.lw, 0); fbB[1].innerHTML = lnPrev(1, fbo.ld); };
+      fbB[0].onclick = function (e) { e.stopPropagation(); menu(fbB[0], [1, 2, 3, 4].map(function (n) { return { label: n + 'px', pre: h('<span class="pm-mwl">' + lnPrev(n, 0) + '</span>'), on: fbo.lw === n, act: function () { fbo.lw = n; paintLL(); } }; }), { cls: 'pm-tvm' }); };
+      fbB[1].onclick = function (e) { e.stopPropagation(); menu(fbB[1], [['stSolid', 0], ['stDashed', 1], ['stDotted', 2]].map(function (z) { return { label: T(z[0]), pre: h('<span class="pm-mwl">' + lnPrev(1, z[1]) + '</span>'), on: fbo.ld === z[1], act: function () { fbo.ld = z[1]; paintLL(); } }; }), { cls: 'pm-tvm' }); };
+      paintLL(); repaint.push(paintLL); P1.appendChild(llr);
+      exS = h('<select class="pm-in"></select>'); [['exNone', 0], ['exLeft', 3], ['exRight', 1], ['exBoth', 2]].forEach(function (z) { var o = h('<option></option>'); o.value = z[1]; o.textContent = T(z[0]); exS.appendChild(o); });
+      exS.value = s.l && s.r ? 2 : s.r ? 1 : s.l ? 3 : 0; P1.appendChild(row('stExtend', exS));
+      var grid = h('<div class="pm-fibg"></div>');
+      P.fibLv(k, s).forEach(function (L) {
+        var cl = h('<div class="pm-fibc"><input type="checkbox"><input class="pm-in" dir="ltr" inputmode="decimal"><button type="button" class="pm-tvlb"><i class="pm-tvsw"><i></i></i></button></div>'), ci = $$('input', cl), cb3 = $('button', cl);
+        var R = { on: ci[0], v: ci[1], c: L.c };
+        ci[0].checked = !!L.on; ci[1].value = String(L.v);
+        R.paint = function () { $('.pm-tvsw i', cb3).style.background = R.c; cl.classList.toggle('off', !ci[0].checked); ci[1].disabled = !ci[0].checked; };
+        cb3.onclick = function (e) { e.stopPropagation(); colorPop(cb3, R.c, null, function (cc) { if (cc) R.c = cc; R.paint(); }); };
+        ci[0].onchange = R.paint; R.paint(); fbo.rows.push(R); grid.appendChild(cl);
+      });
+      P1.appendChild(grid);
+      var ocr = h('<div class="pm-drow"><span></span><div class="pm-tvlr"><button type="button" class="pm-tvlb pm-fboc"><i class="pm-tvsw"><i></i></i></button></div></div>'), ocb = $('.pm-fboc', ocr); $('span', ocr).textContent = T('stOneCol');
+      ocb.onclick = function (e) { e.stopPropagation(); colorPop(ocb, fbo.rows[0].c, null, function (cc) { if (!cc) return; fbo.rows.forEach(function (R) { R.c = cc; R.paint(); }); }); };
+      P1.appendChild(ocr);
+      var fbr = h('<label class="pm-drow pm-tvck pm-fbbg"><input type="checkbox"><span></span><input type="range" min="0" max="100" step="1" class="pm-rng"></label>');
+      fl = $('input', fbr); fl.checked = s.f !== false; $('span', fbr).textContent = T('stFill'); fo = $('.pm-rng', fbr); fo.value = Math.round((s.fo != null ? s.fo : 0.15) * 100);
+      fl.onchange = function () { fo.disabled = !fl.checked; }; fo.disabled = !fl.checked; P1.appendChild(fbr);
+      var fck = function (lbl, on) { var r = h('<label class="pm-drow pm-tvck"><input type="checkbox"><span></span></label>'); $('span', r).textContent = T(lbl); $('input', r).checked = !!on; P1.appendChild(r); return r; };
+      fbo.rv = $('input', fck('stRev', s.rv)); fbo.pr = $('input', fck('stPrices', s.pr !== false));
+      var lvr = fck('stLvls', s.lvs !== false); fbo.lvs = $('input', lvr);
+      var fsel = function (opts, v) { var se = h('<select class="pm-in"></select>'); opts.forEach(function (z) { var o = h('<option></option>'); o.value = z[0]; o.textContent = z[2] ? z[1] : T(z[1]); se.appendChild(o); }); se.value = v; return se; };
+      fbo.lm = fsel([['v', 'lmV'], ['p', 'lmP']], s.lm === 'p' ? 'p' : 'v'); lvr.appendChild(fbo.lm);
+      fbo.lh = fsel([['l', 'posL'], ['c', 'posC'], ['r', 'posR']], s.lh || 'l'); fbo.lv2 = fsel([['t', 'posT'], ['m', 'posM'], ['b', 'posB']], s.lvv || 'm');
+      var lbr = row('stLabels', fbo.lh); lbr.appendChild(fbo.lv2); P1.appendChild(lbr);
+      fbo.fs = fsel([10, 11, 12, 14, 16, 20, 24, 28, 32, 40].map(function (n) { return [n, n, 1]; }), s.fs || 12); P1.appendChild(row('stSize', fbo.fs));
+      var lgr = fck('stLogFib', false); $('input', lgr).disabled = true; lgr.classList.add('off');
+      fbo.set = function (o) {
+        if (Array.isArray(o.fl)) o.fl.forEach(function (L, i) { var R = fbo.rows[i]; if (!R || !L) return; R.on.checked = !!L.on; R.v.value = String(L.v); if (L.c) R.c = L.c; R.paint(); });
+        if (o.tl !== undefined) tlC.checked = o.tl !== false; if (o.lw) fbo.lw = o.lw; if (o.ld != null) fbo.ld = o.ld; paintLL();
+        if (o.rv !== undefined) fbo.rv.checked = !!o.rv; if (o.pr !== undefined) fbo.pr.checked = o.pr !== false; if (o.lvs !== undefined) fbo.lvs.checked = o.lvs !== false;
+        if (o.lm) fbo.lm.value = o.lm; if (o.lh) fbo.lh.value = o.lh; if (o.lvv) fbo.lv2.value = o.lvv; if (o.fs) fbo.fs.value = o.fs;
+        if (exS && o.l !== undefined) exS.value = o.l && o.r ? 2 : o.r ? 1 : o.l ? 3 : 0;
+      };
+    }
+    if (EXTK[k] && k !== 'channel' && !LXK[k] && !FIBK[k]) { if (k === 'trend' || k === 'arrow' || k === 'info') { exl = h('<input type="checkbox">'); exl.checked = !!s.l; P1.appendChild(row('stExtL', exl)); } exr = h('<input type="checkbox">'); exr.checked = !!s.r; P1.appendChild(row('stExtR', exr)); }
     if (LXK[k]) {
       if (k === 'trend' || k === 'info' || k === 'arrow') {
         exS = h('<select class="pm-in"></select>'); [['exNone', 0], ['exLeft', 3], ['exRight', 1], ['exBoth', 2]].forEach(function (z) { var o = h('<option></option>'); o.value = z[1]; o.textContent = T(z[0]); exS.appendChild(o); });
@@ -4735,7 +4787,7 @@
       P1.appendChild(row('stStatsPos', spS));
       saC = ckRow('stAlways', s.sa != null ? s.sa : k === 'info');
     }
-    if (LVKIND[k]) { var def = LVKIND[k] === 'FIB' ? P.FIB : LVKIND[k] === 'FIBX' ? P.FIBX : P.LV[k]; lvIn = h('<input class="pm-in" dir="ltr" maxlength="200">'); lvIn.value = (s.lv && s.lv.length ? s.lv : def).join(', '); P1.appendChild(row('stLevels', lvIn)); var rs = h('<button type="button" class="pm-btn sm"></button>'); rs.textContent = T('stReset'); rs.onclick = function () { lvIn.value = def.join(', '); }; P1.appendChild(rs); }
+    if (LVKIND[k] && !FIBK[k]) { var def = LVKIND[k] === 'FIB' ? P.FIB : LVKIND[k] === 'FIBX' ? P.FIBX : P.LV[k]; lvIn = h('<input class="pm-in" dir="ltr" maxlength="200">'); lvIn.value = (s.lv && s.lv.length ? s.lv : def).join(', '); P1.appendChild(row('stLevels', lvIn)); var rs = h('<button type="button" class="pm-btn sm"></button>'); rs.textContent = T('stReset'); rs.onclick = function () { lvIn.value = def.join(', '); }; P1.appendChild(rs); }
     if (k === 'regress') { dv = h('<input type="number" class="pm-in" min="0.5" max="5" step="0.1" dir="ltr">'); dv.value = s.dv || 2; P1.appendChild(row('stDev', dv)); }
     var bmS = null, mirC = null, flipC = null, gfC = null, gaC = null, grC = null, gpIn = null;
     if (k === 'gannsqf') {
@@ -4802,6 +4854,12 @@
     if (exS) { var ev = +exS.value; ns.l = ev === 2 || ev === 3; ns.r = ev === 1 || ev === 2; }
     if (clRows) { var cbad = false; ns.cl = clRows.map(function (R) { var v = parseFloat(String(R.v.value).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; })); if (!isFinite(v) || v < -10 || v > 10) cbad = true; var z = R.l.value.split(':'); var o2 = R.base ? { v: v, on: true } : { v: v, on: R.on.checked, w: +z[0], d: +z[1] }; if (!R.base && R.c.value.toLowerCase() !== col.value.toLowerCase()) o2.c = R.c.value; return o2; }); if (cbad) { toast(T('stBadLv')); return null; } }
     if (exl) ns.l = exl.checked; if (exr) ns.r = exr.checked;
+    if (fbo) {
+      var fbad = false; ns.fl = fbo.rows.map(function (R) { var v = parseFloat(String(R.v.value).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; }).replace('٫', '.')); if (!isFinite(v) || v < -10 || v > 100) { if (R.on.checked) fbad = true; v = 0; } return { v: v, on: R.on.checked, c: R.c }; });
+      if (fbad) { toast(T('stBadLv')); return null; }
+      ns.lv = ns.fl.filter(function (L) { return L.on; }).map(function (L) { return L.v; }); ns.tl = fbo.tl.checked; ns.lw = fbo.lw; ns.ld = fbo.ld;
+      ns.rv = fbo.rv.checked; ns.pr = fbo.pr.checked; ns.lvs = fbo.lvs.checked; ns.lm = fbo.lm.value; ns.lh = fbo.lh.value; ns.lvv = fbo.lv2.value; ns.fs = +fbo.fs.value || 12;
+    }
     if (mlC) { ns.ml = mlC.checked; ns.mc = mlV.c; ns.mw = mlV.w; ns.md = mlV.d; }
     if (lvIn) { var lv = lvIn.value.split(/[,\s،]+/).filter(Boolean).map(Number); if (!lv.length || lv.length > 24 || lv.some(function (v) { return !isFinite(v) || v < -10 || v > 100; })) { toast(T('stBadLv')); return null; } ns.lv = lv; }
     if (dv) ns.dv = Math.max(0.5, Math.min(5, +dv.value || 2)); if (rows) ns.rows = Math.max(6, Math.min(80, Math.round(+rows.value || 24)));
@@ -4823,6 +4881,7 @@
       if (fo && o.fo != null) fo.value = Math.round(o.fo * 100);
       if (exl && o.l !== undefined) exl.checked = !!o.l; if (exr && o.r !== undefined) exr.checked = !!o.r;
       if (exS && o.l !== undefined) exS.value = o.l && o.r ? 2 : o.r ? 1 : o.l ? 3 : 0;
+      if (fbo) fbo.set(o);
       if (mlC && o.ml !== undefined) { mlC.checked = !!o.ml; if (o.mc) mlV.c = o.mc; if (o.mw) mlV.w = o.mw; if (o.md != null) mlV.d = o.md; }
       if (lvIn && o.lv && o.lv.length) lvIn.value = o.lv.join(', ');
       if (dv && o.dv != null) dv.value = o.dv; if (rows && o.rows != null) rows.value = o.rows;
@@ -4918,7 +4977,7 @@
     trash: '<path d="M7.5 9h13M11.5 9V6.5h5V9M9.5 9l.8 13h7.4l.8-13M12.5 12.5v6M15.5 12.5v6"/>'
   };
   function sbi(n, small) { return '<svg class="pm-ic' + (small ? ' pm-sbs' : '') + '" viewBox="0 0 ' + (small ? 18 : 28) + ' ' + (small ? 18 : 28) + '" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SBIC[n] + '</svg>'; }
-  var LINEK = { trend: 1, ray: 1, ext: 1, hline: 1, hray: 1, vline: 1, arrow: 1, info: 1, angle: 1, cross: 1, path: 1, poly: 1, curve: 1, dcurve: 1, arc: 1, channel: 1, regress: 1, flat: 1, disjoint: 1, pitch: 1, schiff: 1, mschiff: 1, inside: 1 };
+  var LINEK = { fib: 1, fibext: 1, trend: 1, ray: 1, ext: 1, hline: 1, hray: 1, vline: 1, arrow: 1, info: 1, angle: 1, cross: 1, path: 1, poly: 1, curve: 1, dcurve: 1, arc: 1, channel: 1, regress: 1, flat: 1, disjoint: 1, pitch: 1, schiff: 1, mschiff: 1, inside: 1 };
   /* TradingView's colour picker: its palette, a custom colour and the opacity; the settings window adds thickness and line style */
   function colorPop(anchor, cur, alpha, pick, extra) {
     var box = h('<div class="pm-cpk"></div>'), cur0 = String(cur || '').toLowerCase(), rg = null, inp = null, sw = [];
