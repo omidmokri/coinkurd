@@ -1,0 +1,788 @@
+{
+ "slug": "2026-12-16-trading-the-gold-to-silver-ratio-through-mean-reversion-strategi",
+ "date": "2026-12-16",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-16T16:20:00+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "GOLD",
+  "SILVER",
+  "COPPER",
+  "US10Y",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-15",
+   "close": 3738.1,
+   "chg_1d": 1.31,
+   "chg_1w": -1.55,
+   "chg_1m": -3.81,
+   "chg_1y": -13.64,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "SILVER",
+   "name": "Silver (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-15",
+   "close": 42.938,
+   "chg_1d": 2.89,
+   "chg_1w": -4.42,
+   "chg_1m": -12.43,
+   "chg_1y": -30.03,
+   "source": "COMEX silver futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SI%3DF/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-15",
+   "close": 105.72,
+   "chg_1d": -0.19,
+   "chg_1w": 0.94,
+   "chg_1m": 2.23,
+   "chg_1y": 7.44,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-15",
+   "close": 4.839,
+   "chg_1d": -0.41,
+   "chg_1w": -3.3,
+   "chg_1m": -6.11,
+   "chg_1y": 15.38,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "COPPER",
+   "name": "Copper",
+   "group": "commodity",
+   "unit": "USD/lb",
+   "date": "2026-12-15",
+   "close": 5.2435,
+   "chg_1d": 0.16,
+   "chg_1w": -4.71,
+   "chg_1m": -13.75,
+   "chg_1y": -0.76,
+   "source": "Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-14",
+   "close": 4.86,
+   "chg_1m": -0.24,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     6,
+     7,
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   [
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [
+     15,
+     16
+    ]
+   ],
+   [
+    [],
+    [
+     16
+    ],
+    [
+     14
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    [],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     6
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    14
+   ],
+   [
+    16
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  "mistakes": [
+   [
+    14
+   ]
+  ],
+  "terms": [
+   [
+    13
+   ],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [
+     {
+      "expr": "3738.1 ÷ 42.938",
+      "result": "87.06",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "3738.1 ÷ 42.938",
+      "result": "87.06",
+      "given": {}
+     },
+     {
+      "expr": "-12.43 - (-3.81)",
+      "result": "-8.62",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1000 ÷ (5 ÷ 100)",
+      "result": "20000",
+      "given": {
+       "hypothetical risk limit (USD)": 1000.0,
+       "stop loss ratio spread (%)": 5.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "10000 ÷ 42.938",
+      "result": "232.89",
+      "given": {
+       "silver leg allocation (USD)": 10000.0
+      }
+     },
+     {
+      "expr": "10000 ÷ 3738.1",
+      "result": "2.68",
+      "given": {
+       "gold leg allocation (USD)": 10000.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading the Gold to Silver Ratio Through Mean Reversion Strategies",
+   "dek": "Learn how to evaluate statistical relationships between precious metals using quantitative cointegration models and volatility-scaled position sizing during hawkish monetary cycles.",
+   "sections": [
+    {
+     "h": "Current Macro Context: The Great Precious Metals Spread Blowout",
+     "t": [
+      "Precious metals markets recorded pronounced spread divergence by mid-December 2026. Gold closed at $3,738.10 per ounce on December 15, 2026, following a 3.81% drop over the past month. Over the same period, Silver suffered a substantially larger decline of 12.43%, closing at $42.938 per ounce. Dividing the price of Gold by Silver generates a Gold-to-Silver price ratio of 87.06.",
+      "Copper dropped 13.75% over the past month to $5.2435 per pound. Simultaneously, the US Dollar Index climbed 2.23% over the past month to 105.72, while the US 10-year yield registered at 4.839%.",
+      "Market probabilities on Kalshi show a 78.1% market-implied likelihood of a 25 basis point rate hike at the January 27, 2027 Federal Reserve meeting, with the target range at 4.0–4.25%. The Reserve Bank of Australia announced it sold 36 metric tonnes of gold (half its reserves) for $7.2 billion Australian dollars at an average price of $4,140/oz to build foreign currency holdings. Two battered silver miners agreed to combine in a $2.6 billion merger."
+     ]
+    },
+    {
+     "h": "Conceptual Basis: Monetary Beta vs Industrial Beta in Gold and Silver",
+     "t": [
+      "Commodity markets operate in the primary economic sector, encompassing agricultural products, energy, and hard commodities such as mined metals. Standard price risk management relies heavily on derivatives, particularly futures contracts.",
+      "Gold is widely held for portfolio risk diversification and inflation hedging via derivative contracts.",
+      "Academic research distinguishes clearly between portfolio hedges and safe havens. A hedge is an asset negatively correlated with another asset on average, whereas a safe haven is negatively correlated during periods of market turmoil. Research confirms gold's role as a portfolio hedge and inflation hedge, while energy metals fail to act as hedges for clean energy stock markets."
+     ]
+    },
+    {
+     "h": "Academic Evidence: Cointegration, Threshold Autoregression, and Mean Reversion",
+     "t": [
+      "Pairs trading was pioneered in the 1980s by Gerry Bamberger and Nunzio Tartaglia's quantitative group at Morgan Stanley. As a market-neutral statistical arbitrage strategy, it aims to exploit relative price divergence and convergence regardless of broad market direction.",
+      "Evaluating commodity spreads relies on econometric analysis. While simple correlation can be misleading, cointegration tests evaluate stationary relationships. Research demonstrates that standard Augmented Dickey-Fuller and Johansen cointegration tests are oversized when time series contain observational noise, leading to false cointegration conclusions unless appropriate noise filtering is applied.",
+      "Research proves that departures from equilibrium can exhibit asymmetric threshold adjustment speeds rather than uniform linear reversion. Empirical research demonstrates that integrating cointegration tests with dynamic filters in commodity futures trading yields high out-of-sample risk-adjusted performance and maintains drawdowns below 1%, outperforming traditional buy-and-hold strategies."
+     ]
+    },
+    {
+     "h": "Structuring the Pairs Trade: Cointegration Tests and Z-Score Calibration",
+     "t": [
+      "Take log price transformations of Gold and Silver futures to stabilize time-series variance across price regimes.",
+      "Estimate the dynamic hedge ratio using linear regression or dynamic state-space models like the Kalman filter.",
+      "Apply filtering methods to remove observation noise from residual spreads before conducting Dickey-Fuller stationarity tests.",
+      "Calculate rolling Z-scores of the filtered spread to define standard deviation boundaries for entry and exit.",
+      "Scale contract quantities using dollar volatility parity rather than nominal asset values to maintain structural risk balance."
+     ]
+    },
+    {
+     "h": "Worked Example: Hedged Gold-Silver Ratio Position Sizing on Dec 16, 2026 Data",
+     "t": [
+      "On December 15, 2026, Gold settled at $3,738.10 per ounce while Silver settled at $42.938 per ounce, giving a Gold-to-Silver ratio of 87.06. Over the prior month, Gold fell 3.81% while Silver dropped 12.43%, creating a 1-month relative return divergence of -8.62 percentage points.",
+      "Setting a stop-loss for spread divergence at a 5% movement allows a maximum aggregate position exposure of $20,000 USD.",
+      "Allocating the $20,000 USD nominal exposure equally between long and short legs requires $10,000 USD committed to long Silver and $10,000 USD committed to short Gold. At $42.938 per ounce, $10,000 USD buys 232.89 ounces of Silver. At $3,738.10 per ounce, $10,000 USD shorts 2.68 ounces of Gold."
+     ]
+    },
+    {
+     "h": "Risk Control and Execution Mistakes: Beta Drift, Roll Yields, and Volatility Asymmetry",
+     "t": [
+      "A major operational risk in relative value trading is volatility asymmetry. Over the past year, Gold declined 13.64% while Silver plummeted 30.03%. Because silver is significantly more volatile, unadjusted long-silver positions experience rapid beta drift during sustained down leg movements.",
+      "Ignoring macro yield dynamics can be disastrous during aggressive rate cycles. With Kalshi probability markets pricing a 78.1% likelihood of a Fed rate hike in January 2027 and US 10-year yields at 4.839%, real yield pressure can push precious metal spreads past historical mean-reversion bounds."
+     ]
+    }
+   ],
+   "checklist": [
+    "Filter observational noise from price data before performing Dickey-Fuller stationarity tests.",
+    "Estimate dynamic hedge ratios using rolling regression or Kalman filters to prevent static beta drift.",
+    "Monitor Federal Reserve rate hike probabilities and bond yield trends to account for regime shifts."
+   ],
+   "mistakes": [
+    "Assuming simple asset price correlation implies cointegration without verifying error term stationarity."
+   ],
+   "terms": [
+    [
+     "Pairs Trade",
+     "A market-neutral statistical arbitrage strategy."
+    ],
+    [
+     "Safe Haven",
+     "An asset that exhibits negative correlation with other market assets specifically during periods of severe financial turmoil."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معامله نسبت طلا به نقره از طریق استراتژی‌های بازگشت به میانگین",
+   "dek": "بیاموزید که چگونه روابط آماری بین فلزات گرانبها را با استفاده از مدل‌های هم‌انباشتگی کمی و تعیین اندازه موقعیت بر اساس نوسانات در طول چرخه های انقباضی سیاست پولی ارزیابی کنید.",
+   "sections": [
+    {
+     "h": "بستر کلان فعلی: اتساع شدید اسپرد در بازار فلزات گرانبها",
+     "t": [
+      "بازارهای فلزات گرانبها تا اواسط دسامبر 2026 واگرایی اسپرد شدیدی را ثبت کردند. طلا در 15 دسامبر 2026، پس از افت 3.81% در طول ماه گذشته، در قیمت $3,738.10 به ازای هر اونس بسته شد. در همان دوره، نقره کاهش بسیار بزرگتر 12.43% را تجربه کرد و در $42.938 به ازای هر اونس بسته شد. تقسیم قیمت طلا بر نقره، نسبت قیمت طلا به نقره را به 87.06 می‌رساند.",
+      "مس در طول ماه گذشته 13.75% افت کرد و به $5.2435 به ازای هر پوند رسید. همزمان، شاخص دلار آمریکا (US Dollar Index) در ماه گذشته 2.23% صعود کرد و به 105.72 رسید، در حالی که بازدهی 10 ساله اوراق قرضه آمریکا در سطح 4.839% ثبت شد.",
+      "احتمالات بازار در Kalshi احتمال 78.1% را برای افزایش 25 نقطه پایه (basis point) نرخ بهره در جلسه 27 ژانویه 2027 فدرال رزرو نشان می‌دهد، به طوری که محدوده هدف در 4.0–4.25% قرار دارد. بانک مرکزی استرالیا (Reserve Bank of Australia) اعلام کرد که 36 تن طلا (نیمی از ذخایر خود) را به ارزش 7.2 میلیارد دلار استرالیا با میانگین قیمت $4,140/oz برای تقویت ذخایر ارزی خود فروخته است. دو شرکت معدنی آسیب‌دیده نقره نیز با ادغامی به ارزش 2.6 میلیارد دلار موافقت کردند."
+     ]
+    },
+    {
+     "h": "مبنای مفهومی: بتای پولی در برابر بتای صنعتی در طلا و نقره",
+     "t": [
+      "بازارهای کالا در بخش اول اقتصاد فعالیت می‌کنند و شامل محصولات کشاورزی، انرژی و کالاهای سخت مانند فلزات استخراج‌شده می‌شوند. مدیریت ریسک متداول قیمت اتکای شدیدی به ابزارهای مشتقه، به‌ویژه قراردادهای آتی (futures) دارد.",
+      "طلا به طور گسترده‌ای برای تنوع‌بخشی به ریسک سبد دارایی و پوشش ریسک تورم (inflation hedging) از طریق قراردادهای مشتقه نگهداری می‌شود.",
+      "پژوهش‌های دانشگاهی به روشنی میان پوشش ریسک (hedge) سبد دارایی و پناهگاه امن (safe haven) تمایز قائل می‌شوند. یک پوشش ریسک، دارایی‌ای است که به طور متوسط همبستگی منفی با دارایی دیگر دارد، در حالی که پناهگاه امن در دوره‌های آشفتگی بازار دارای همبستگی منفی است. تحقیقات، نقش طلا را به عنوان پوشش ریسک سبد و پوشش ریسک تورم تأیید می‌کند، در حالی که فلزات مرتبط با انرژی نمی‌توانند به عنوان پوشش ریسک برای بازارهای سهام انرژی پاک عمل کنند."
+     ]
+    },
+    {
+     "h": "شواهد دانشگاهی: هم‌انباشتگی، خودهمبستگی آستانه‌ای و بازگشت به میانگین",
+     "t": [
+      "استراتژی معاملاتی جفت‌ارزها/دارایی‌ها (Pairs trading) در دهه 1980 توسط گروه کمی Gerry Bamberger و Nunzio Tartaglia در Morgan Stanley پیشگام شد. این استراتژی آربیتراژ آماری خنثی از بازار (market-neutral)، هدفش بهره‌برداری از واگرایی و همگرایی قیمت‌های نسبی صرف‌نظر از جهت کلی بازار است.",
+      "ارزیابی اسپردهای کالا بر تحلیل سنجش‌ازدور/اقتصادسنجی (econometric) متکی است. در حالی که همبستگی ساده می‌تواند گمراه‌کننده باشد، آزمون‌های هم‌انباشتگی (cointegration) روابط ایستا را ارزیابی می‌کنند. تحقیقات نشان می‌دهد که آزمون‌های هم‌انباشتگی استاندارد دیکی-فولر تعمیم‌یافته (Augmented Dickey-Fuller) و جوهانسن (Johansen) هنگام وجود نویز مشاهداتی در سری‌های زمانی، دارای خطای نوع اول بالایی هستند که منجر به نتایج هم‌انباشتگی کاذب می‌شود مگر اینکه فیلتر نویز مناسب اعمال شود.",
+      "تحقیقات ثابت می‌کند که انحراف از تعادل می‌تواند سرعت تعدیل آستانه‌ای نابرابر (asymmetric) را به جای بازگشت خطی یکنواخت نشان دهد. پژوهش‌های تجربی نشان می‌دهند که تلفیق آزمون‌های هم‌انباشتگی با فیلترهای پویا در معاملات آتی کالا، بازدهی تعدیل‌شده با ریسک خارج از نمونه (out-of-sample) بالایی ایجاد کرده و افت سرمایه (drawdown) را زیر 1% نگه می‌دارد و از استراتژی‌های سنتی خرید و نگهداری (buy-and-hold) بهتر عمل می‌کند."
+     ]
+    },
+    {
+     "h": "ساختاردهی معامله جفتی: آزمون‌های هم‌انباشتگی و کالیبراسیون Z-Score",
+     "t": [
+      "از تبدیل لگاریتمی قیمت قراردادهای آتی طلا و نقره استفاده کنید تا واریانس سری زمانی در رژیم‌های قیمتی مختلف تثبیت شود.",
+      "نسبت پوشش ریسک پویا (dynamic hedge ratio) را با استفاده از رگرسیون خطی یا مدل‌های پویا فضای حالت مانند فیلتر کالمن (Kalman filter) برآورد کنید.",
+      "قبل از انجام آزمون‌های ایستایی دیکی-فولر، روش‌های فیلترینگ را برای حذف نویز مشاهداتی از اسپرد باقی‌مانده اعمال کنید.",
+      "Z-scoreهای متحرک اسپرد فیلترشده را محاسبه کنید تا مرزهای انحراف معیار را برای ورود و خروج مشخص نمایید.",
+      "حجم قراردادها را به جای ارزش نامی دارایی‌ها، با استفاده از برابری نوسانات دلاری مقیاس‌بندی کنید تا تعادل ریسک ساختاری حفظ شود."
+     ]
+    },
+    {
+     "h": "نمونه عملی: تعیین اندازه موقعیت نسبت پوشش‌داده‌شده طلا به نقره بر اساس داده‌های 16 دسامبر 2026",
+     "t": [
+      "در 15 دسامبر 2026، قیمت تسویه طلا $3,738.10 به ازای هر اونس و نقره $42.938 به ازای هر اونس بود که نسبت طلا به نقره 87.06 را به دست داد. طی ماه قبل، طلا 3.81% و نقره 12.43% افت کردند که واگرایی بازده نسبی 1 ماهه 8.62- درصد را ایجاد کرد.",
+      "تعیین حد ضرر (stop-loss) برای واگرایی اسپرد در حرکت 5%، حداکثر ریسک مواجهه کل موقعیت را $20,000 USD قرار می‌دهد.",
+      "تخصیص مساوی مواجهه نامی $20,000 USD بین موقعیت‌های خرید (long) و فروش (short)، نیازمند $10,000 USD متعهدشده برای موقعیت خرید نقره و $10,000 USD برای موقعیت فروش طلا است. در قیمت $42.938 به ازای هر اونس، $10,000 USD معادل 232.89 اونس نقره می‌خرد. در قیمت $3,738.10 به ازای هر اونس، $10,000 USD معادل 2.68 اونس طلا را به فروش کوتاه می‌رساند."
+     ]
+    },
+    {
+     "h": "کنترل ریسک و خطاهای اجرایی: انحراف بتا، بازده غلتان و نابرابری نوسانات",
+     "t": [
+      "یک ریسک عملیاتی مهم در معاملات ارزش نسبی، نابرابری نوسانات (volatility asymmetry) است. در طول سال گذشته، طلا 13.64% کاهش یافت در حالی که نقره 30.03% سقوط کرد. از آنجایی که نقره به مراتب نوسان بیشتری دارد، موقعیت‌های خرید نقره تعدیل‌نشده در طول حرکت‌های نزولی مداوم دچار انحراف بتا (beta drift) سریع می‌شوند.",
+      "نادیده گرفتن دینامیک بازدهی کلان در طول چرخه‌های شدید نرخ بهره می‌تواند فاجعه‌بار باشد. با توجه به اینکه بازارهای احتمال Kalshi شانس 78.1% را برای افزایش نرخ بهره فدرال رزرو در ژانویه 2027 قیمت‌گذاری می‌کنند و بازدهی 10 ساله اوراق قرضه آمریکا در 4.839% قرار دارد، فشار بازدهی واقعی می‌تواند اسپردهای فلزات گرانبها را فراتر از مرزهای تاریخی بازگشت به میانگین ببرد."
+     ]
+    }
+   ],
+   "checklist": [
+    "قبل از انجام آزمون‌های ایستایی دیکی-فولر، نویز مشاهداتی را از داده‌های قیمت فیلتر کنید.",
+    "نسبت‌های پوشش ریسک پویا را با استفاده از رگرسیون متحرک یا فیلترهای کالمن برآورد کنید تا از انحراف بتای ایستا جلوگیری شود.",
+    "احتمالات افزایش نرخ بهره فدرال رزرو و روند بازدهی اوراق قرضه را زیر نظر داشته باشید تا تغییرات رژیم بازار را لحاظ کنید."
+   ],
+   "mistakes": [
+    "فرض اینکه همبستگی ساده قیمت دارایی‌ها به معنای هم‌انباشتگی است، بدون اینکه ایستایی جملات خطا بررسی شود."
+   ],
+   "terms": [
+    [
+     "Pairs Trade",
+     "یک استراتژی آربیتراژ آماری خنثی از بازار (market-neutral)."
+    ],
+    [
+     "Safe Haven",
+     "دارایی‌ای که دقیقاً در دوره‌های آشفتگی شدید مالی، همبستگی منفی با سایر دارایی‌های بازار نشان می‌دهد."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مامەڵەکردن بە ڕێژەی زێڕ بۆ زیو لە ڕێگەی ستراتیژییەکانی گەڕانەوە بۆ ناوەند (Mean Reversion)",
+   "dek": "فێربە چۆن پەیوەندییە ئامارییەکانی نێوان فلزە بەنرخەکان هەڵدەسەنگێنیت بە بەکارهێنانی مۆدێلە چەندایەتییەکانی هەماهەنگی (cointegration) و قەبارەدانانی پۆزیشن لەسەر بنەمای گۆڕانکارییەکانی بەها (volatility-scaled) لە سەردەمی سووڕی سیاسەتی نەختیی تونددا.",
+   "sections": [
+    {
+     "h": "سیاقی گشتیی ئابووریی گەورە: تەقینەوەی گەورەی سپڕێدی فلزە بەنرخەکان",
+     "t": [
+      "بازاڕەکانی فلزە بەنرخەکان تا ناوەڕاستی مانگی دوانزەی 2026 جیابوونەوەیەکی بەرچاویان لە سپڕێددا تۆمار کرد. زێڕ لە 15ی دوانزەی 2026دا بە نرخی $3,738.10 بۆ هەر ئۆنسەیەک داخرایەوە، دوای دابەزینی 3.81% لە مانگی ڕابردوودا. لە هەمان ماوەدا، زیو دابەزینێکی زۆر گەورەتری بە ڕێژەی 12.43% بەخۆیەوە بینی و بە $42.938 بۆ هەر ئۆنسەیەک داخرایەوە. دابەشکردنی نرخی زێڕ بەسەر زیودا ڕێژەی نرخی زێڕ بۆ زیو دەکاتە 87.06.",
+      "مس لە مانگی ڕابردوودا بە ڕێژەی 13.75% دابەزی بۆ $5.2435 بۆ هەر پاوندێک. لە هەمان کاتدا، ئیندێکسی دۆلاری ئەمریکی لە مانگی ڕابردوودا بە ڕێژەی 2.23% بەرزبووەوە بۆ 105.72، لە کاتێکدا ڕەندەی 10 ساڵەی قەرزی ئەمریکا لەسەر 4.839% تۆمار کرا.",
+      "ئەگەرهاتەکانی بازاڕ لەسەر Kalshi ئەگەری 78.1%ی دەستنیشانکراوی بازاڕ بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027ی Federal Reserve نیشان دەدەن، بە مەودای ئامانج لە نێوان 4.0–4.25%. بانکی ناوەندی ئوسترالیا ڕایگەیاند کە 36 تۆنی مەتری زێڕی (نیوەی یەدەگەکەی) بە بڕی $7.2 ملیار دۆلاری ئوسترالی و بە تێکڕای نرخی $4,140/oz فڕۆشتووە بۆ دروستکردنی یەدەگی دراوی بیانی. دوو کۆمپانیای دەرهێنانی زیو کە زیانیان بەرکەوتبوو، ڕێککەوتن لەسەر یەکگرتن لە ڕێگەی ئاوێتەبوونێکی $2.6 ملیار دۆلارییەوە."
+     ]
+    },
+    {
+     "h": "بنەمای چەمکی: بێتای نەختی بەرامبەر بێتای پیشەسازی لە زێڕ و زیودا",
+     "t": [
+      "بازاڕەکانی کاڵا لە کەرتی ئابووریی سەرەکیدا کاردەکەن، کە بەرهەمە کشتوکاڵییەکان، وزە، و کاڵا ڕەقەکانی وەک فلزە دەرهێنراوەکان دەگرێتەوە. بەڕێوەبردنی مەترسیی نرخی ستاندارد تا ڕادەیەکی زۆر پشتی پێبەستراوە بە پێدراوە داراییەکان (derivatives)، بە تایبەتی گرێبەستەکانی داهاتوو (futures contracts).",
+      "زێڕ بە شێوەیەکی بەربڵاو بۆ هەمەجۆرکردنی مەترسیی پۆرتفۆلیۆ و پەناگەی دژە هەڵئاوسان (inflation hedging) لە ڕێگەی گرێبەستەکانی پێدراوە داراییەکانەوە ڕادەگیرێت.",
+      "توێژینەوە ئۆتۆماتیکییەکان ڕوونیاکان دەکەنەوە لە نێوان چەکەرەی پۆرتفۆلیۆ و پەناگەی ئارام (safe havens). چەکەرە (hedge) داراییەکە لە سەرانسەردا پەیوەندیی پێچەوانەی لەگەڵ داراییەکی تردا هەیە، لە کاتێکدا پەناگەی ئارام پەیوەندیی پێچەوانەی لە سەردەمی شڵەژانی بازاڕدا هەیە. توێژینەوەکان ڕۆڵی زێڕ وەک چەکەرەی پۆرتفۆلیۆ و چەکەرەی هەڵئاوسان پشتڕاست دەکەنەوە، لە کاتێکدا فلزەکانی وزە سەرکەوتوو نەبوون لە ڕۆڵگێڕان وەک چەکەرە بۆ بازاڕەکانی پشکی وزەی پاک."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەکادیمی: هەماهەنگی، خۆگەڕانەوەی بەربەست، و گەڕانەوە بۆ ناوەند",
+     "t": [
+      "بازرگانیی جووتەکان (Pairs trading) لە ساڵانی 1980دا لەلایەن ژێری بامبێرگەر و گرووپی چەندایەتیی نونزیۆ تارتالیا لە Morgan Stanley پێشەنگایەتی کرا. وەک ستراتیژییەکی ئاربیتراژی ئاماریی بێلایەن بەرامبەر بازاڕ، ئامانجی قۆستنەوەی لادان و لێک نزیکبوونەوەی ڕێژەیی نرخەکانە بەبێ گوێدانە ئاراستەی گشتیی بازاڕ.",
+      "هەڵسەنگاندنی سپڕێدی کاڵاکان پشتی بە شیکاریی ئابووریمەتری بەستووە. لە کاتێکدا هاوبەستەیی سادە دەکرێت هەڵخەڵەتێنەر بێت، تاقیکردنەوەکانی هەماهەنگی (cointegration) پەیوەندییە جێگیرەکان هەڵدەسەنگێنن. توێژینەوەکان نیشان دەدەن کە تاقیکردنەوە ستانداردەکانی Augmented Dickey-Fuller و Johansen ئاماژەی هەڵە دەدەن کاتێک زنجیرە کاتییەکان دەنگەدەنگی تێبینیپێکراویان تێدایە، کە دەبێتە هۆی دەرئەنجامی هەڵە بۆ هەماهەنگی مەگەر فلتەرکردنی گونجاو بۆ دەنگەدەنگەکە بکرێت.",
+      "توێژینەوەکان دەیسەلمێنن کە لادانەکان لە هاوسەنگی دەکرێت خێرایی ڕێکخستنی بەربەستی ناڕێکیان هەبێت لە شوێنی گەڕانەوەی هێڵکاریی یەکسان. توێژینەوە ئەزموونییەکان نیشان دەدەن کە تێکەڵکردنی تاقیکردنەوەکانی هەماهەنگی لەگەڵ فلتەرە داینامیکییەکان لە مامەڵەکردنی ئایندەی کاڵاکاندا ئەنجامی بەرز لە ڕێکخستنی مەترسیی دەرەوەی نموونەکە بەدەست دەهێنێت و داڕمانی سەرمایە لە خوار 1% دەهێڵێتەوە، کە سەرکەوتووترە لە ستراتیژییە نەریتییەکانی بڕیاربەستن و ڕاگرتن."
+     ]
+    },
+    {
+     "h": "دارشتنی بازرگانیی جووتەکان: تاقیکردنەوەکانی هەماهەنگی و پێوەری Z-Score",
+     "t": [
+      "بەکارهێنانی گۆڕانکاریی لۆگاریتمیی نرخ لە ئایندەی زێڕ و زیودا بۆ جێگیرکردنی لەرزۆکیی زنجیرەی کاتی لەنێوان ڕژێمەکانی نرخدا.",
+      "خەمڵاندنی ڕێژەی چەکەرەی داینامیکی بە بەکارهێنانی داڕمانی هێڵکاری یان مۆدێلە داینامیکییەکانی فەزای-دۆخ وەک فلتەری Kalman.",
+      "بەکارهێنانی ڕێگەکانی فلتەرکردن بۆ لادانی دەنگەدەنگی تێبینیپێکراو لە سپڕێدە پاشماوەکان بەرپێی ئەنجامدانی تاقیکردنەوەکانی جێگیریی Dickey-Fuller.",
+      "ئەژمارکردنی Z-scoresی خولاو لە سپڕێدە فلتەرکراوەکە بۆ دیاریکردنی سنوورەکانی لادانی ستاندارد بۆ چوونه‌ژووره‌وه‌ و دەرچوون.",
+      "قەبارەدانانی بڕی گرێبەستەکان بە بەکارهێنانی هاوتایی لەرزۆکی دۆلار لە شوێنی بەهای سەرمایەی ناوی بۆ ڕاگرتنی هاوسەنگیی مەترسیی پێکهاتەیی."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەسراو: قەبارەی پۆزیشنی ڕێژەی زێڕ-زیوی چەکەرەکراو لەسەر داتای 16ی دوانزەی 2026",
+     "t": [
+      "لە 15ی دوانزەی 2026دا، زێڕ بە $3,738.10 بۆ هەر ئۆنسەیەک و زیو بە $42.938 بۆ هەر ئۆنسەیەک جێگیر بوو، کە ڕێژەی زێڕ بۆ زیو دەکاتە 87.06. لە مانگی پێشوودا، زێڕ 3.81% دابەزی لە کاتێکدا زیو 12.43% دابەزی، کە دەکاتە لادانی گەڕانەوەی ڕێژەیی 1-مانگە بە بڕی -8.62 خاڵی سەدی.",
+      "دیاریکردنی stop-loss بۆ لادانی سپڕێد لە جوڵەی 5% ڕێگە دەدات بە زۆرترین بەرکەوتنی کۆی پۆزیشن بە بڕی $20,000 دۆلاری ئەمریکی.",
+      "دابەشکردنی بەرکەوتنی ناوی $20,000 دۆلاری ئەمریکی بە یەکسانی لە نێوان قاچەکانی long و short پێویستی بە $10,000 دۆلاری ئەمریکی تەرخانکراو بۆ long لە زیو و $10,000 دۆلاری ئەمریکی بۆ short لە زێڕ هەیە. لە نرخی $42.938 بۆ هەر ئۆنسەیەک، $10,000 دۆلار 232.89 ئۆنسە لە زیو دەکڕێت. لە نرخی $3,738.10 بۆ هەر ئۆنسەیەک، $10,000 دۆلار 2.68 ئۆنسە زێڕ short دەکات."
+     ]
+    },
+    {
+     "h": "کۆنتڕۆڵی مەترسی و هەڵەکانی جێبەجێکردن: ڕاپۆڕتانی بێتا، ڕەندەی ڕوڵ، و ناڕێکیی لەرزۆکی",
+     "t": [
+      "مەترسییەکی بەگەڕخستنی گەورە لە مامەڵەکردنی بەهای ڕێژەییدا ناڕێکیی لەرزۆکییە (volatility asymmetry). لە ساڵی ڕابردوودا، زێڕ 13.64% دابەزی لە کاتێکدا زیو 30.03% کەوتە خوارەوە. چونکە زیو بە شێوەیەکی بەرچاو لەرزۆکترە، پۆزیشنەکانی long-زیوی ڕێکنەخراو تووشی ڕاپۆڕتانی خێرای بێتا دەبن لە کاتی جوڵەکانی دابەزینی بەردەوامدا.",
+      "پشتگوێخستنی داینامیکی ڕەندەی ماکرۆ دەکرێت کارەساتبار بێت لە سەردەمی سووڕەکانی توندی ڕێژەی سووددا. لەگەڵ نرخاندنی ئەگەری 78.1%ی بەرزکردنەوەی ڕێژەی سوودی Fed لە کانوونی دووەمی 2027 لە بازاڕەکانی Kalshi و ڕەندەی 10 ساڵەی ئەمریکا لە 4.839%دا، پەستانی ڕەندەی ڕاستەقینە دەکرێت سپڕێدی فلزە بەنرخەکان بەربداتە دەرەوەی سنوورەکانی مێژوویی گەڕانەوە بۆ ناوەند."
+     ]
+    }
+   ],
+   "checklist": [
+    "فلتەرکردنی دەنگەدەنگی تێبینیپێکراو لە داتای نرخ پێش ئەنجامدانی تاقیکردنەوەکانی جێگیریی Dickey-Fuller.",
+    "خەمڵاندنی ڕێژەکانی چەکەرەی داینامیکی بە بەکارهێنانی داڕمانی خولاو یان فلتەرەکانی Kalman بۆ ڕێگریکردن لە ڕاپۆڕتانی بێتای جێگیر.",
+    "چاودێریکردنی ئەگەرهاتەکانی بەرزکردنەوەی ڕێژەی سوودی Federal Reserve و ڕەوتی ڕەندەی قەواڵەکان بۆ لەبەرچاوگرتنی گۆڕانکارییەکانی ڕژێم."
+   ],
+   "mistakes": [
+    "داڕشتنی گریمانەی ئەوەی کە هاوبەستەیی سادەی نرخی داراییەکان ئاماژەیە بۆ هەماهەنگی (cointegration) بەبێ پشتڕاستکردنەوەی جێگیریی دەستەواژەی هەڵە (error term stationarity)."
+   ],
+   "terms": [
+    [
+     "Pairs Trade",
+     "ستراتیژییەکی ئاربیتراژی ئاماریی بێلایەن بەرامبەر بازاڕ."
+    ],
+    [
+     "Safe Haven",
+     "داراییەک کە پەیوەندیی پێچەوانە نیشان دەدات لەگەڵ داراییەکانی تری بازاڕدا بە تایبەتی لە سەردەمی شڵەژانی سەختی دارایییدا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-15",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3738.1 on 2026-12-15; change over 1 day: 1.31%; change over 1 week: -1.55%; change over 1 month: -3.81%; change over 1 year: -13.64%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T16:07:02+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Silver (ounce) — COMEX silver futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SI%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-15",
+   "excerpt": "Silver (ounce) (USD/oz), source COMEX silver futures · Yahoo Finance: daily close 42.938 on 2026-12-15; change over 1 day: 2.89%; change over 1 week: -4.42%; change over 1 month: -12.43%; change over 1 year: -30.03%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T16:07:02+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-15",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 105.72 on 2026-12-15; change over 1 day: -0.19%; change over 1 week: 0.94%; change over 1 month: 2.23%; change over 1 year: 7.44%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T16:07:03+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-15",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.839 on 2026-12-15; change over 1 day: -0.41%; change over 1 week: -3.3%; change over 1 month: -6.11%; change over 1 year: 15.38%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T16:07:03+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Copper — Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-15",
+   "excerpt": "Copper (USD/lb), source Copper · Yahoo Finance: daily close 5.2435 on 2026-12-15; change over 1 day: 0.16%; change over 1 week: -4.71%; change over 1 month: -13.75%; change over 1 year: -0.76%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-16T16:07:03+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-16",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 78.1, \"hold\": 19.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 56.2, \"hold\": 35.3, \"cut 25bp\": 4.5}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-16T16:07:23+00:00",
+    "status": 429
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Two battered silver miners are joining forces in a $2.6 billion deal. Here’s what it means for the beaten-down metal.",
+   "url": "https://www.marketwatch.com/story/two-battered-silver-miners-are-joining-forces-in-a-2-6-billion-deal-heres-what-it-means-for-the-beaten-down-metal-ab6c102d?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by MarketWatch on 2026-12-16T14:59: Two battered silver miners are joining forces in a $2.6 billion deal. Here’s what it means for the beaten-down metal.",
+   "checked": {
+    "at": "2026-12-16T16:07:24+00:00",
+    "status": 401
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Why has Australia sold half of its gold reserves?",
+   "url": "https://www.aljazeera.com/news/2026/12/16/why-has-australia-sold-half-of-its-gold-reserves?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-16T14:34: Why has Australia sold half of its gold reserves?. The article's own text: Central bank reallocates $4.67bn from gold sales to strengthen currency reserves. x whatsapp-stroke copylink google Add Al Jazeera on Google info Gold bars are displayed at the ABC Refinery pavilion during the International Mining and Resources Conference (IMARC) in Sydney, Australia [File: Hollie Adams/Reuters] By Al Jazeera staff Published On 16 Dec 2026 16 Dec 2026 Australia’s central bank has sold 36 tonnes of gold in a move that contrasts with efforts by several other countries this year to increase their holdings of the precious metal. The Reserve Bank of Australia (RBA) has sold approximately half of its gold reserves, raising billions of dollars as it moves to increase its foreign currency holdings, it announced on Tuesday. Other central banks are doing the opposite to diversify their reserves, remaining net gold buyers in an effort to protect themselves against ongoing geopolitical and economic uncertainty. So, what prompted Australia’s sell-off and what does it mean for the economy? On Tuesday, the RBA said it had sold 36 metric tonnes, or about half, of its gold reserves. It used the money received to increase its holdings of foreign currency. In a speech , RBA Assistant Governor Christopher Kent said gold sales began in September, with deliveries occurring earlier this month at an average price of $4,140/oz. The sales generated $7.2 billion Australian dollars…",
+   "checked": {
+    "at": "2026-12-16T16:07:25+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Commodity market",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Commodity_market",
+   "date": "2026-11-09",
+   "excerpt": "A commodity market is a market that trades in the primary economic sector rather than manufactured products. The primary sector includes agricultural products, energy products, and metals. Soft commodities may be perishable and harvested, while hard commodities are usually mined, such as gold and oil. Futures contracts are the oldest way of investing in commodities. Commodity markets can include physical trading and derivatives trading using spot prices, forwards, futures, and options on futures. Farmers have used a simple form of derivative trading in the commodities market for centuries for price risk management.",
+   "checked": {
+    "at": "2026-12-16T16:07:26+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Gold as an investment",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gold_as_an_investment",
+   "date": "2026-12-16",
+   "excerpt": "Gold, alongside platinum and silver, is highly popular among precious metals as an investment. Investors generally buy gold as a way of diversifying risk, especially through the use of futures contracts and derivatives. The gold market is subject to speculation and volatility as are other markets.",
+   "checked": {
+    "at": "2026-12-16T16:07:25+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Is gold a hedge or a safe haven? An application of ARDL approach",
+   "url": "https://doi.org/10.1108/jefas-03-2017-0052",
+   "publisher": "Journal of Economics Finance and Administrative Science",
+   "authors": [
+    "Mohammad Hassan Shakil",
+    "Ishaq Mustapha Akinlaso",
+    "Mashiyat Tasnia"
+   ],
+   "date": "2018",
+   "cited_by": 83,
+   "excerpt": "Purpose The argument whether gold is a hedge or haven is a debatable issue. Mainly, hedge is a class of asset that is negatively correlated with another asset or portfolio on average. On the other hand, a safe haven is an asset or portfolio which is negatively correlated with another asset or portfolio at the time of market turmoil. Therefore, the purpose of this research is to take Saudi Arabia as an example to examine the relationship of gold price in Saudi Arabia with key determinants such as the stock market index, oil prices, exchange rate, interest rate and consumer price index (CPI) by application of the autoregressive distributed lag model (ARDL). Design/methodology/approach The ARDL analysis was employed by using six variables based on the application of monthly time series data that were collected from 2011 to 2015. Findings From the present analysis, it has been discovered that gold is useful as a portfolio hedge and as a hedge against inflation because it is not affected by the CPI. External factors, for example, financial crisis, may be harmful to the CPI, thus adding a certain percentage of gold in the investment portfolio may assist in decreasing the level of risk at the time of financial turmoil. Originality/value Because gold seems to be a useful portfolio hedge, as well as an inflation hedge, government policies to curb the import of gold may be futile. The…",
+   "checked": {
+    "at": "2026-12-16T16:07:26+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Are energy metals hedges or safe havens for clean energy stock returns?",
+   "url": "https://doi.org/10.1016/j.energy.2021.122708",
+   "publisher": "Energy",
+   "authors": [
+    "Robert Gustafsson",
+    "Anupam Dutta",
+    "Elie I. Bouri"
+   ],
+   "date": "2021",
+   "cited_by": 105,
+   "excerpt": "This paper examines the relationship between clean energy stock indices and energy metals that are sensitive to the growth in demand for clean energy solutions, and makes inferences about whether energy metals can act as hedges or safe havens for clean energy stock indices. The sample period is April 2011 to April 2021, a period which saw substantial investments into the clean energy industry as the capital deployed to clean energy generation during this period was about three times higher than the preceding decade. The main results indicate statistically significant non-linear relationships among the markets under study. All energy metals, except cobalt, have a significant positive linkage with clean energy stock indices and such associations do hold during episodes of high volatility. While none of the energy metals under study acts as a hedge for clean energy stock markets, the results support previous evidence on the hedging properties of precious metals, showing that gold and silver serve as hedges for certain clean energy stock indices. These results have important implications amid tremendous growth in clean energy stock investments and the repeating occurrence of periods of uncertainty.",
+   "checked": {
+    "at": "2026-12-16T16:07:26+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "ref",
+   "title": "Pairs trade",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pairs_trade",
+   "date": "2026-09-23",
+   "excerpt": "A pairs trade or pair trading is a market neutral trading strategy enabling traders to profit from virtually any market conditions: uptrend, downtrend, or sideways movement. This strategy is categorized as a statistical arbitrage and convergence trading strategy. Pair trading was pioneered by Gerry Bamberger and later led by Nunzio Tartaglia's quantitative group at Morgan Stanley in the 1980s.",
+   "checked": {
+    "at": "2026-12-16T16:07:26+00:00",
+    "status": 200
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Testing for integration and cointegration when time series are observed with noise",
+   "url": "https://doi.org/10.1016/j.econmod.2023.106352",
+   "publisher": "Economic Modelling",
+   "authors": [
+    "Angelica Gianfreda",
+    "Paolo Maranzano",
+    "Lucia Parisio"
+   ],
+   "date": "2023",
+   "cited_by": 43,
+   "excerpt": "When time series are observed with noise, the popular Augmented Dickey–Fuller (ADF) unit root test and Johansen’s cointegration test are oversized: the ADF tends to conclude for stationarity too often and Johansen’s test finds too many cointegrating relations. This fact is well-known but no simple solution has been proposed in the literature. In this work, we show why this happens and prove theoretically and by Monte Carlo simulations how three different filtering approaches can significantly improve the performance of the two tests applied to noisy data without harming their properties when observations are free from noise. We show how conclusions can change when using filtered time series in two real applications: one concerning wholesale electricity prices in European countries, and the second warning against pairs trading strategies based on spurious cointegrating relations among stock prices.",
+   "checked": {
+    "at": "2026-12-16T16:07:26+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Cointegration and Threshold Adjustment",
+   "url": "https://doi.org/10.1198/073500101316970395",
+   "publisher": "Journal of Business and Economic Statistics",
+   "authors": [
+    "Walter Enders",
+    "Pierre L. Siklos"
+   ],
+   "date": "2001",
+   "cited_by": 1431,
+   "excerpt": "This article proposes an extension to the Engle–Granger testing strategy by permitting asymmetry in the adjustment toward equilibrium in two different ways. We demonstrate that our test has good power and size properties over the Engle–Granger test when there are asymmetric departures from equilibrium. We consider an application—namely, whether there exists cointegration among interest rates for instruments with different maturities. This issue has been widely tested with mixed results. We argue that either cautious policy, or possibly opportunistic behavior on the part of the Federal Reserve implies that an equilibrium relationship between short- and long-term interest rates exists but that adjustments from disequilibrium are asymmetric in nature. Empirical tests using U.S. yields confirm the asymmetric nature of error correction among interest rates of different maturities.",
+   "checked": {
+    "at": "2026-12-16T16:07:26+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "An innovative high-frequency statistical arbitrage in Chinese futures market",
+   "url": "https://doi.org/10.1016/j.jik.2023.100429",
+   "publisher": "Journal of Innovation & Knowledge",
+   "authors": [
+    "Chengying He",
+    "Tianqi Wang",
+    "Xinwen Liu"
+   ],
+   "date": "2023",
+   "cited_by": 14,
+   "excerpt": "The primary use of futures is hedging risk. Traders in the spot market can hedge certain risks through the futures market. With the development of the futures market, the arbitrage transactions around futures have attracted increasingly attention. The aim of this paper is to establish an innovative and unique pairs trading framework, and use it to test the effectiveness of China's futures market. The framework for pairs trading is based on cointegration test, Kalman filter and Hurst index filtering. We use the data of 47 commodities with relatively good liquidity in the Chinese commodity futures market. We apply the representative index of China's commodity futures market, \"Wenhua Commodity Index\" as the benchmark, to evaluate the performance of the strategy and compare it with the benchmark model. This study found that, according to the pairs trading framework, after considering transaction costs, the cumulative return in the sample reached 81%, the cumulative return out of the sample was 21%. It is worth noting that the out-of-sample maximum drawdown achieved excellent results of no more than 1%. In the same period, trading the Wenhua Commodity Index with a \"buy and hold\" strategy achieved a gain of 31%, but with maximum drawdown reached 15%. The values of our paper are, first it proves that Chinese commodity futures market is not a weak-form efficient market, because…",
+   "checked": {
+    "at": "2026-12-16T16:07:27+00:00",
+    "status": 302
+   },
+   "n": 16
+  }
+ ],
+ "words": 752,
+ "read_min": 4,
+ "check": {
+  "supported": 18,
+  "partial": 7,
+  "unsupported": 5,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 7
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
