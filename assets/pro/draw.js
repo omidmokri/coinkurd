@@ -863,12 +863,12 @@
   GEO.poly = function (D, d, g, P) { var pts = P.filter(ok).map(function (p) { return [p.x, p.y]; }); if (pts.length < 2) return; PL(g, pts, { close: pts.length > 2 ? 1 : 0, fill: pts.length > 2 ? 0.2 : 0 }); };
   GEO.tri3 = GEO.poly;
   function quad(A, C, B) { return sample(function (u) { var v = 1 - u; return [v * v * A.x + 2 * v * u * C.x + u * u * B.x, v * v * A.y + 2 * v * u * C.y + u * u * B.y]; }, 60); }
-  GEO.curve = function (D, d, g, P) { var a = P[0], b = P[1], c = P[2]; if (!ok(a) || !ok(b)) return; if (!ok(c)) { L(g, a.x, a.y, b.x, b.y); return; } PL(g, quad(a, c, b)); L(g, a.x, a.y, c.x, c.y, { d: 2, ga: 0.35, w: 1 }); L(g, b.x, b.y, c.x, c.y, { d: 2, ga: 0.35, w: 1 }); };
+  GEO.curve = function (D, d, g, P) { var a = P[0], b = P[1], c = P[2]; if (!ok(a) || !ok(b)) return; if (!ok(c)) { L(g, a.x, a.y, b.x, b.y); return; } var qp = quad(a, c, b); if ((d.s || {}).f === true) PL(g, qp, { fill: 0.2, close: 1, nostroke: 1 }); PL(g, qp); };   /* TradingView's curve: no guide lines, Background off by default */
   GEO.arc = function (D, d, g, P) { var a = P[0], b = P[1], c = P[2]; if (!ok(a) || !ok(b)) return; if (!ok(c)) { L(g, a.x, a.y, b.x, b.y); return; } PL(g, quad(a, { x: 2 * c.x - (a.x + b.x) / 2, y: 2 * c.y - (a.y + b.y) / 2 }, b), { fill: 0.2 }); };
   GEO.dcurve = function (D, d, g, P) {
     var a = P[0], b = P[1], c = P[2]; if (!ok(a) || !ok(b)) return; if (!ok(c)) { L(g, a.x, a.y, b.x, b.y); return; }
     var c2 = { x: a.x + b.x - c.x, y: a.y + b.y - c.y };
-    PL(g, sample(function (u) { var v = 1 - u; return [v * v * v * a.x + 3 * v * v * u * c.x + 3 * v * u * u * c2.x + u * u * u * b.x, v * v * v * a.y + 3 * v * v * u * c.y + 3 * v * u * u * c2.y + u * u * u * b.y]; }, 80));
+    var dp = sample(function (u) { var v = 1 - u; return [v * v * v * a.x + 3 * v * v * u * c.x + 3 * v * u * u * c2.x + u * u * u * b.x, v * v * v * a.y + 3 * v * v * u * c.y + 3 * v * u * u * c2.y + u * u * u * b.y]; }, 80); if ((d.s || {}).f === true) PL(g, dp, { fill: 0.2, close: 1, nostroke: 1 }); PL(g, dp);
   };
 
   /* ---- notes, labels and marks */
