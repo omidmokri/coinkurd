@@ -10,7 +10,7 @@
 //   6. error notes: names of old built-ins are shown (they say what is missing, never anything of his code)
 //   7. markets TradingView names outside the exchanges: CRYPTOCAP totals and dominance, US indices and ETFs, BTC
 //      network data, MVRV, XBT, 1000SHIB-style coins and A/B ratio tickers
-export const CORE_VER = '2026-12-12g';   // a new one makes the server check the vault's failing scripts again
+export const CORE_VER = '2026-12-16a';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 1 + 2: own functions only block a rename; v5 reserved names
   ["  const ren = (s, from, to) => own.has(from) ? s : s.replace(",
@@ -300,6 +300,7 @@ export const CORE_FIXES = [
 //   a. a library function the saved library does not export (Trendoscope/ta/1 atr): the built-in ta function of that name
 //   b. matrix.get outside the matrix: na instead of stopping the whole script
 //   c. loop variables named like a function or type (below)
+//   d. a field of an older bar's object inside a call (nz(pivot[1].price)) (below)
 export const PINETS_FIXES = [
   // c. a loop variable named like a function or type (for pivot in …, for [i, ob] in …): its uses are renamed to
   //    pivot_var by the engine but the loop variable itself was not, so the script stopped with "pivot_var" undeclared
@@ -309,6 +310,10 @@ export const PINETS_FIXES = [
    (m, e, i, r, n, mid, E) => m.replace('if(' + E + '.has(' + i + '))return!1;', 'if(' + E + '.has(' + i + '))return!1;if(' + E + '.has("ta")&&' + e + '.callee&&' + e + '.callee.object&&' + e + '.callee.object.type==="Identifier"&&' + e + '.callee.object.name===' + i + '){' + e + '.callee.object.name="ta";return!1}')],
   [/if\((\w+)<0\|\|\1>=(\w+)\)throw new (\w+)\(`Row index \$\{\1\} is out of bounds, matrix has \$\{\2\} rows\.`,"matrix\.get"\);if\((\w+)<0\|\|\4>=(\w+)\)throw new \3\(`Column index \$\{\4\} is out of bounds, matrix has \$\{\5\} columns\.`,"matrix\.get"\);/,
    (m, i, n, E, r, c) => 'if(' + i + '<0||' + i + '>=' + n + '||' + r + '<0||' + r + '>=' + c + ')return NaN;'],
+  // d. a call argument that reads a field of an older bar's object (nz(pivot[1].price)): the engine changed the
+  //    object only for the hoisted copy and left its name in the code, so the script stopped with "pivot_var" undeclared
+  [/(\b(\w+)\?\.type==="MemberExpression"&&\2\.computed&&[\w$]+\(\2\.object,(\w+)\)&&([\w$]+)\(\2,"",\3\);)([\s\S]{0,4000}?)else \2\.object\.type==="MemberExpression"\?([\w$]+)\(\2\.object,(\w+),\3\):\2\.object\.type==="CallExpression"/,
+    (m, a, T, I, W, mid, NR, E) => a + mid + 'else ' + T + '.object.type==="MemberExpression"?(' + T + '.object.computed?' + W + '(' + T + '.object,"",' + I + '):' + NR + '(' + T + '.object,' + E + ',' + I + ')):' + T + '.object.type==="CallExpression"'],
 ];
 export function patchPinets(body) {
   const missed = [];
