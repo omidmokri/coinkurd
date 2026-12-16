@@ -7,7 +7,9 @@
    contract's public candles come from Bybit's USDT perpetuals, then OKX's USDT swaps (OKX lists 1000PEPE as PEPE:
    its prices are scaled to the contract's own unit). Only where none answers does a stored contract show its stored
    history (marked as the site's snapshot, with its time) and the others say that the source cannot be reached.
-   Nothing is computed or filled in. No order is ever sent: these are public price candles only. */
+   Where none of the exchanges answers on the visitor's network (Iran, mostly), the contract's latest candles come
+   from the site's own server (77-216-236-152.sslip.io, in Germany), which asks Binance futures itself: the same
+   candles, shown as coming through entekhab. Nothing is computed or filled in. No order is ever sent: these are public price candles only. */
 (function () {
   'use strict';
   var P = window.PRO; if (!P || !P.feed || !P.inst || !P.getJSON) return;
@@ -103,18 +105,34 @@
       }, 300, iv, limit, start, end);
     });
   }
+  /* the site's own server: the latest candles only (no paging back), asked of Binance futures from Germany */
+  var SRV = 'https://77-216-236-152.sslip.io/v1/';
+  function srvKl(base, iv, limit, start, end) {
+    if (end) return Promise.reject(new Error('srv'));
+    return P.getJSON(SRV + 'candles?s=' + base + '_PERP&tf=' + iv, 15000).then(function (j) {
+      if (!j || !Array.isArray(j.k)) throw new Error('srv');
+      var r = j.k.map(function (k) { return { t: Math.floor(+k[0]), o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] }; }).filter(ok);
+      if (start) {
+        var from = Math.floor(start / 1000);
+        if (r.length && r[0].t > from + IV[iv]) throw new Error('gap');
+        r = r.filter(function (b) { return b.t >= from; });
+      }
+      return r.slice(-Math.max(1, limit | 0 || 1000));
+    });
+  }
   function tag(src) { return function (r) { r.src = src; return r; }; }
   var ALT = null;   /* the source that answered last time Binance did not, tried first next time */
   function kl(base, iv, limit, start, end) {
     if (!/^[A-Z0-9]{1,12}$/.test(base) || !IV[iv]) return Promise.reject(new Error('sym'));
     var u = FAPI + 'klines?symbol=' + base + 'USDT&interval=' + iv + '&limit=' + Math.max(1, Math.min(1500, limit | 0 || 1000)) + (start ? '&startTime=' + Math.round(start) : '') + (end ? '&endTime=' + Math.round(end) : '');
     return P.ifUp(HOST, function () { return P.getJSON(u, 12000); }).then(function (a) { if (!Array.isArray(a)) throw new Error('bad'); return tag(HOST)(a.map(row).filter(ok)); }, function (e) {
-      if (!/unreachable/.test(String(e && e.message)) || TRAD[base]) throw e;
-      var alts = ALT === 'okx' ? ['okx', 'bybit'] : ['bybit', 'okx'];
+      if (!/unreachable/.test(String(e && e.message))) throw e;
+      /* gold, oil, shares …: only the site's server (Bybit and OKX name these contracts differently) */
+      var alts = TRAD[base] ? ['srv'] : ALT === 'srv' ? ['srv', 'bybit', 'okx'] : ALT === 'okx' ? ['okx', 'bybit', 'srv'] : ['bybit', 'okx', 'srv'];
       function go(i, last) {
         if (i >= alts.length) throw last && last.message === 'gap' ? last : e;
-        var f = alts[i] === 'bybit' ? byKl : okKl;
-        return f(base, iv, limit, start, end).then(function (r) { if (!r.length && !end) throw new Error('empty'); ALT = alts[i]; return tag(alts[i])(r); },
+        var f = alts[i] === 'bybit' ? byKl : alts[i] === 'okx' ? okKl : srvKl;
+        return f(base, iv, limit, start, end).then(function (r) { if (!r.length && !end && !start) throw new Error('empty'); ALT = alts[i]; return tag(alts[i])(r); },
           function (x) { if (x && x.message === 'gap') throw x; return go(i + 1, x); });
       }
       return go(0, null);
@@ -174,7 +192,7 @@
     var self = this, tf = this.tf;
     return kl(this.I.base, tf.base, 1500).then(function (rows) {
       if (self.dead) return; if (!rows.length) throw new Error('empty');
-      self.base = rows; self.src = rows.src || HOST; self.err = null; self.full = rows.length < (rows.src && rows.src !== HOST ? 900 : 1400); self.at = Date.now(); self.rebuild(); self.tell('reset'); self.poll();
+      self.base = rows; self.src = rows.src || HOST; self.err = null; self.full = rows.src === 'srv' || rows.length < (rows.src && rows.src !== HOST ? 900 : 1400); self.at = Date.now(); self.rebuild(); self.tell('reset'); self.poll();
     }).catch(function (e) { if (!self.dead) self.fail(/unreachable/.test(String(e && e.message)) ? 'exdown' : 'nodata'); });
   };
   Feed.prototype.tick = function (b) {
