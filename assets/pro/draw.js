@@ -628,9 +628,24 @@
   };
   /* TradingView's Elliott waves: the wave line and the wave names in brackets, «(1)» … «(5)», «(A)» …, in the line colour
      above a peak and below a trough; the starting point has none */
+  /* TradingView's wave degrees, 0 Supermillennium … 14 Miniscule: by threes the label is circled, in brackets or bare;
+     by fifteens' fifths the numbers are 1 2 3, I II III, 1 2 3, i ii iii, 1 2 3 (the last set smaller), and the letters
+     are capitals with the numbers and small with the roman ones */
+  var ROM = ['', 'I', 'II', 'III', 'IV', 'V'];
+  function ewLab(t, dg) {
+    var set = Math.floor(dg / 3), st = dg % 3, rom = set === 1 || set === 3;
+    if (/^[1-5]$/.test(t)) { if (rom) t = ROM[+t]; if (set === 3) t = t.toLowerCase(); }
+    else if (rom) t = t.toLowerCase();
+    return { t: st === 1 ? '(' + t + ')' : t, ring: st === 0, fs: set === 0 ? 18 : set === 4 ? 11 : 14 };
+  }
   ['ewimp', 'ewcor', 'ewtri', 'ewdbl', 'ewtrp'].forEach(function (k) { GEO[k] = function (D, d, g, P) {
-    var pts = P.filter(ok); if (pts.length < 2) return; PL(g, pts.map(function (p) { return [p.x, p.y]; }));
-    P.forEach(function (p, i) { if (!i || !ok(p)) return; var up = isTop(P, i); g.ops.push({ t: 'txt', s: '(' + LAB[k][i] + ')', x: p.x, y: p.y + (up ? -14 : 14), fs: 14, tv: 1, align: 'center' }); });
+    var s = d.s || {}, dg = isFinite(s.dg) ? Math.max(0, Math.min(14, +s.dg)) : 7;
+    var pts = P.filter(ok); if (pts.length < 2) return; if (s.sw !== false) PL(g, pts.map(function (p) { return [p.x, p.y]; }));
+    P.forEach(function (p, i) {
+      if (!i || !ok(p)) return; var up = isTop(P, i), e = ewLab(LAB[k][i], dg), off = e.fs + (e.ring ? 4 : 0), y = p.y + (up ? -off : off);
+      g.ops.push({ t: 'txt', s: e.t, x: p.x, y: y, fs: e.fs, tv: 1, align: 'center' });
+      if (e.ring) { var rr = Math.max(e.fs * 0.78, e.t.length * e.fs * 0.28 + 2); PL(g, ell(p.x, y, rr, rr, 0, Math.PI * 2), { w: 1 }); }
+    });
   }; });
   /* TradingView's Cyclic lines: full-height lines at every multiple of the first two points' distance, to both sides */
   GEO.cyclic = function (D, d, g, P, W, H) {
