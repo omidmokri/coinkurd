@@ -18,6 +18,14 @@ on:
         description: "fill the empty stretches in these videos' existing tracks first (ids, comma separated)"
         required: false
         default: ""
+      then_queue:
+        description: "after filling, go on with the queue (yes/no)"
+        required: false
+        default: "no"
+      start_at:
+        description: "wait until this UTC time today (HH:MM) before starting, e.g. after the daily quota resets"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -75,7 +83,7 @@ env:
 jobs:
   subs:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -84,9 +92,15 @@ jobs:
       - name: Make subtitles
         env: { PYTHONUNBUFFERED: "1" }
         run: |
-          if [ -n "${{ inputs.fill }}" ]; then python scripts/yt_subs.py --fill="${{ inputs.fill }}"; fi
-          if [ -n "${{ inputs.ids }}" ] || [ -z "${{ inputs.fill }}" ]; then
-            python scripts/yt_subs.py --ids="${{ inputs.ids }}" --limit "${{ inputs.limit }}"
+          s0=$(date +%s)
+          left() { echo $(( 19200 - ($(date +%s) - s0) )); }
+          if [ -n "${{ inputs.start_at }}" ]; then
+            t=$(date -u -d "${{ inputs.start_at }}" +%s)
+            if [ "$t" -gt "$s0" ]; then echo "waiting $(( t - s0 ))s"; sleep $(( t - s0 )); fi
+          fi
+          if [ -n "${{ inputs.fill }}" ]; then YT_SUB_BUDGET=$(left) python scripts/yt_subs.py --fill="${{ inputs.fill }}"; fi
+          if [ -n "${{ inputs.ids }}" ] || [ -z "${{ inputs.fill }}" ] || [ "${{ inputs.then_queue }}" = "yes" ]; then
+            YT_SUB_BUDGET=$(left) python scripts/yt_subs.py --ids="${{ inputs.ids }}" --limit "${{ inputs.limit }}"
           fi
       - name: Save
         if: always()
