@@ -1,0 +1,697 @@
+{
+ "slug": "2026-12-17-synchronized-rate-hikes-and-the-global-financial-cycle",
+ "date": "2026-12-17",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-17T08:44:43+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY",
+  "SPX",
+  "GOLD",
+  "BTC",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-16",
+   "close": 3638.8,
+   "chg_1d": -2.66,
+   "chg_1w": -4.29,
+   "chg_1m": -5.56,
+   "chg_1y": -16.06,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-16",
+   "close": 6974.08,
+   "chg_1d": 1.17,
+   "chg_1w": -3.91,
+   "chg_1m": -5.97,
+   "chg_1y": 2.31,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-16",
+   "close": 106.62,
+   "chg_1d": 0.85,
+   "chg_1w": 1.88,
+   "chg_1m": 2.96,
+   "chg_1y": 8.63,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-16",
+   "close": 23.77,
+   "chg_1d": -6.42,
+   "chg_1w": 14.66,
+   "chg_1m": -6.64,
+   "chg_1y": 40.9,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-16",
+   "close": 4.895,
+   "chg_1d": 1.16,
+   "chg_1w": -0.85,
+   "chg_1m": -4.41,
+   "chg_1y": 17.05,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-16",
+   "close": 44038.03,
+   "chg_1d": -0.61,
+   "chg_1w": -12.68,
+   "chg_1m": -32.13,
+   "chg_1y": -49.88,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11,
+     12
+    ]
+   ],
+   [
+    [],
+    [
+     9
+    ],
+    []
+   ],
+   [
+    [
+     3
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     11
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     8,
+     9
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    11
+   ]
+  ],
+  "mistakes": [
+   [
+    4,
+    5
+   ],
+   []
+  ],
+  "terms": [
+   [
+    5
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "100000 × 1 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical portfolio equity (USD)": 100000.0,
+       "risk per trade (%)": 1.0
+      }
+     },
+     {
+      "expr": "44038.03 × 5 ÷ 100",
+      "result": "2201.9015",
+      "given": {
+       "stop-loss distance (%)": 5.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1000 ÷ 2201.9015",
+      "result": "0.454",
+      "given": {
+       "risk capital (USD)": 1000.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Synchronized Rate Hikes and the Global Financial Cycle",
+   "dek": "Learn how simultaneous central bank tightening contracts international capital flows, drives asset co-movement, and alters volatility-based position sizing.",
+   "sections": [
+    {
+     "h": "The 2026 Year-End Central Bank Convergence",
+     "t": [
+      "On December 17, 2026, major global central banks aligned in a synchronized monetary policy tightening stance. The Bank of England and the European Central Bank are scheduled to deliver their final interest rate decisions of the year, with market expectations pointing to quarter-point rate increases that would bring their benchmark rates to 4.25% and 2.75%, respectively.",
+      "In the United Kingdom, annual inflation remained static at 3.6% in November, remaining well above the Bank of England's 2% target. Compounding this challenge, the UK composite Purchasing Managers' Index dropped to 50.5 in December, highlighting economic weakness alongside stubborn price pressures.",
+      "Kalshi prediction markets price a 78.5% probability that the Federal Reserve will raise its benchmark interest rate by 25 basis points at its January 27, 2027 meeting, moving beyond its current 4.0–4.25% target range."
+     ]
+    },
+    {
+     "h": "Theoretical Framework: Helene Rey’s Global Financial Cycle",
+     "t": [
+      "The Global Financial Cycle framework establishes that international capital flows, asset prices, and bank leverage move in tandem across countries, heavily influenced by the monetary policy stance of systemic central banks. When major central banks tighten monetary conditions simultaneously, international liquidity contracts regardless of domestic economic conditions in smaller or peripheral economies.",
+      "Traditional economic models assumed that flexible exchange rates provided complete insulation from foreign monetary policy shocks. However, synchronized interest rate increases raise cross-border borrowing costs globally, driving broad risk aversion and causing diverse asset classes to experience correlated price contractions.",
+      "Traders operating in regional markets must evaluate global capital mobility alongside local fundamentals. During periods of synchronized central bank tightening, systemic liquidity drains frequently override country-specific economic data."
+     ]
+    },
+    {
+     "h": "Empirical Research on International Policy Spillovers and Co-Movement",
+     "t": [
+      "Empirical studies confirm the international transmission mechanisms of central bank policy. Research highlights that international bank leverage cycles determine cross-border capital flows, showing across a 46-country panel that local currency appreciation is associated with elevated leverage in the banking sector.",
+      "Research confirms that global liquidity—defined as the ease of financing in international markets—is heavily driven by financial conditions in systemic regions including the United States, the United Kingdom, and the Euro Area.",
+      "Research shows that cross-border banking flows contract significantly when market volatility, as measured by the VIX, and term premia increase. Furthermore, recipient countries with stronger macroeconomic frameworks and robust bank regulations show lower cyclical sensitivity to global liquidity shocks."
+     ]
+    },
+    {
+     "h": "Mapping Cross-Asset Liquidity Drains: Rates, Equities, Gold, and Crypto",
+     "t": [
+      "The concurrent tightening across major central banks has contracted global financing conditions. On December 16, 2026, the US 10-year Treasury yield closed at 4.895%, while the US dollar index rose to 106.62 points, reflecting sustained demand for dollar liquidity.",
+      "Higher yields and dollar strength have reduced risk-bearing capacity across diverse liquid markets. COMEX gold futures fell to 3638.8 USD per ounce following a 1-day decline of 2.66%, while Bitcoin dropped to 44038.03 USDT, marking a 1-week loss of 12.68%.",
+      "Equity and volatility metrics further underscore regime shifts in systemic liquidity. The S&P 500 closed at 6974.08 points after declining 5.97% over one month, while the CBOE Volatility Index (VIX) registered at 23.77 points following a 1-week rise of 14.66%. At the same time, bond markets continue to issue warnings regarding economic deceleration."
+     ]
+    },
+    {
+     "h": "Practical Application: Hedging and Volatility-Adjusted Exposure Today",
+     "t": [
+      "During synchronized liquidity contraction phases, cross-asset correlations rise toward unity. Traders must adjust position sizing dynamically based on market volatility and explicit stop-loss distances rather than relying on standard nominal contract sizes.",
+      "Consider a hypothetical portfolio with an equity value of 100000 USD and a strict risk limit of 1% per trade, yielding a maximum risk capital of 1000 USD. If entering a trade on Bitcoin at its closing price of 44038.03 USDT with a 5% stop-loss distance, the price distance to the stop equals 2201.9015 USDT.",
+      "Dividing the 1000 USD risk allowance by the calculated stop distance of 2201.9015 USDT yields a maximum position size of 0.454 BTC. Scaling exposure dynamically using volatility-based parameters protects account capital during periods of heightened market volatility."
+     ]
+    },
+    {
+     "h": "Execution Checklist and Critical Portfolio Mistakes to Avoid",
+     "t": [
+      "Track prediction market probabilities on policy decisions, such as Kalshi Fed funds pricing, prior to trading central bank announcement days.",
+      "Monitor sovereign yield benchmarks and the US dollar index daily to identify cross-border dollar liquidity squeezes.",
+      "Recalculate trade position sizes whenever equity volatility indices expand rapidly across weekly timeframes.",
+      "Assuming regional assets are insulated from policy shifts in core reserve-currency central banks without auditing cross-border credit conditions.",
+      "Treating alternative risk assets or metals as non-correlated hedges during acute dollar liquidity shortages when cross-asset correlations increase."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate market-implied rate hike probabilities from Kalshi before central bank meetings.",
+    "Track the US 10-year yield and US dollar index daily as early indicators of international liquidity drains.",
+    "Scale down trade sizes dynamically whenever the VIX index spikes significantly."
+   ],
+   "mistakes": [
+    "Assuming local equity or crypto markets move independently of major central bank rate cycles.",
+    "Maintaining fixed trade position sizes during expanding market volatility regimes."
+   ],
+   "terms": [
+    [
+     "Global Liquidity",
+     "The ease of financing in international financial markets."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "افزایش هم‌زمان نرخ‌های بهره و چرخه مالی جهانی",
+   "dek": "بیاموزید که چگونه انقباض پولی هم‌زمان بانک‌های مرکزی منجر به کاهش جریان‌های سرمایه بین‌المللی، هم‌حرکتی دارایی‌ها و تغییر در حجم‌دهی به پوزیشن‌ها بر اساس نوسانات می‌شود.",
+   "sections": [
+    {
+     "h": "همگرایی بانک‌های مرکزی در پایان سال 2026",
+     "t": [
+      "در 17 دسامبر 2026، بانک‌های مرکزی بزرگ جهان در یک رویکرد هم‌زمان برای تشدید سیاست‌های پولی قرار گرفتند. طبق برنامه، بانک مرکزی انگلستان (Bank of England) و بانک مرکزی اروپا (European Central Bank) آخرین تصمیمات خود را در مورد نرخ بهره سالانه اعلام می‌کنند؛ انتظارات بازار نشان‌دهنده افزایش 0.25 واحد درصدی نرخ‌ها است که نرخ‌های بهره پایه آن‌ها را به ترتیب به 4.25% و 2.75% می‌رساند.",
+      "در بریتانیا، تورم سالانه در ماه نوامبر در سطح 3.6% ثابت ماند و همچنان بسیار بالاتر از هدف 2% بانک مرکزی انگلستان قرار دارد. علاوه بر این چالش، شاخص مدیران خرید (PMI) ترکیبی بریتانیا در ماه دسامبر به 50.5 کاهش یافت که نشان‌دهنده ضعف اقتصادی در کنار فشارهای تورمی پایدار است.",
+      "بازارهای پیش‌بینی Kalshi احتمال 78.5% را قیمت‌گذاری می‌کنند که فدرال رزرو در جلسه 27 ژانویه 2027 خود، نرخ بهره پایه را 25 نقطه پایه افزایش داده و از محدوده هدف فعلی 4.0–4.25% فراتر رود."
+     ]
+    },
+    {
+     "h": "چارچوب نظری: چرخه مالی جهانی هلن ری",
+     "t": [
+      "چارچوب چرخه مالی جهانی (Global Financial Cycle) بیان می‌کند که جریان‌های سرمایه بین‌المللی، قیمت دارایی‌ها و اهرم‌های بانکی در سراسر کشورها به هم‌زمان حرکت می‌کنند و به شدت تحت تأثیر رویکرد سیاست پولی بانک‌های مرکزی سیستماتیک هستند. هنگامی که بانک‌های مرکزی بزرگ شرایط پولی را به طور هم‌زمان انقباضی می‌کنند، نقدینگی بین‌المللی بدون توجه به شرایط اقتصادی داخلی در اقتصادهای کوچک‌تر یا پیرامونی کاهش می‌یابد.",
+      "مدل‌های اقتصادی سنتی فرض می‌کردند که نرخ‌های ارز شناور، ایمنی کامل در برابر شوک‌های سیاست پولی خارجی ایجاد می‌کنند. با این حال، افزایش هم‌زمان نرخ‌های بهره، هزینه‌های استقراض فرامرزی را در سطح جهانی افزایش می‌دهد، ریسک‌گریزی گسترده‌ای ایجاد می‌کند و باعث می‌شود کلاس‌های مختلف دارایی افت قیمت هم‌بسته‌ای را تجربه کنند.",
+      "معامله‌گرانی که در بازارهای منطقه‌ای فعالیت می‌کنند باید تحرک سرمایه جهانی را در کنار بنیادهای اقتصادی local ارزیابی کنند. در دوره‌های انقباض هم‌زمان بانک‌های مرکزی، خروج نقدینگی سیستماتیک غالباً داده‌های اقتصادی اختصاصی کشورها را تحت‌الشعاع قرار می‌دهد."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی در مورد سرایت سیاست‌های بین‌المللی و هم‌حرکتی دارایی‌ها",
+     "t": [
+      "مطالعات تجربی، کانال‌های انتقال بین‌المللی سیاست‌های بانک مرکزی را تأیید می‌کنند. تحقیقات نشان می‌دهد که چرخه‌های اهرم بانکی بین‌المللی، جریان‌های سرمایه فرامرزی را تعیین می‌کنند و در میان یک پانل 46 کشوری نشان می‌دهند که تقویت ارز ملی با افزایش اهرم در بخش بانکی همراه است.",
+      "تحقیقات تأیید می‌کنند که نقدینگی جهانی—که به عنوان سهولت تأمین مالی در بازارهای بین‌المللی تعریف می‌شود—به شدت تحت تأثیر شرایط مالی در مناطق سیستماتیک از جمله ایالات متحده، بریتانیا و حوزه یورو قرار دارد.",
+      "پژوهش‌ها نشان می‌دهند که جریان‌های بانکی فرامرزی هنگام افزایش نوسانات بازار (بر اساس شاخص VIX) و صرف مدت (term premia)، به میزان قابل توجهی کاهش می‌یابند. علاوه بر این، کشورهای پذیرنده با چارچوب‌های کلان اقتصادی قوی‌تر و مقررات بانکی مستحکم، حساسیت دوره‌ای کمتری نسبت به شوک‌های نقدینگی جهانی نشان می‌دهند."
+     ]
+    },
+    {
+     "h": "ترسیم خروج نقدینگی در میان‌دارایی‌ها: نرخ‌ها، سهام، طلا و کریپتو",
+     "t": [
+      "انقباض هم‌زمان در بانک‌های مرکزی بزرگ، شرایط تأمین مالی جهانی را محدود کرده است. در 16 دسامبر 2026، بازدهی اوراق 10 ساله خزانه داری آمریکا در 4.895% بسته شد، در حالی که شاخص دلار آمریکا به 106.62 واحد رسید که نشان‌دهنده تقاضای مداوم برای نقدینگی دلاری است.",
+      "بازدهی بالاتر و تقویت دلار، ظرفیت ریسک‌پذیری را در بازارهای مختلف نقدشونده کاهش داده است. معاملات آتی طلای COMEX پس از کاهش 1 روزه 2.66% به 3638.8 USD در هر اونس رسید، در حالی که Bitcoin به 44038.03 USDT سقوط کرد که افت 1 هفته‌ای 12.68% را ثبت می‌کند.",
+      "معیارهای سهام و نوسانات، تغییرات رژیم در نقدینگی سیستماتیک را بیشتر برجسته می‌کنند. شاخص S&P 500 پس از کاهش 5.97% طی یک ماه، در 6974.08 واحد بسته شد، در حالی که شاخص نوسان CBOE (VIX) پس از رشد 1 هفته‌ای 14.66% در سطح 23.77 واحد ثبت شد. در همان حال، بازارهای اوراق قرضه همچنان سیگنال‌هایی مبنی بر کند شدن رشد اقتصادی صادر می‌کنند."
+     ]
+    },
+    {
+     "h": "کاربرد عملی: پوشش ریسک و حجم‌دهی تعدیل‌شده با نوسان در شرایط فعلی",
+     "t": [
+      "در فازهای انقباض هم‌زمان نقدینگی، هم‌بستگی میان‌دارایی‌ها به سمت 1 حرکت می‌کند. معامله‌گران باید حجم پوزیشن‌های خود را به صورت پویا بر اساس نوسانات بازار و فاصله حد زیان (stop-loss) صریح تعدیل کنند، نه اینکه به حجم‌های اسمی استاندارد قراردادها متکی باشند.",
+      "یک سبد دارایی فرضی با ارزش سهام 100000 USD و حد ریسک سخت‌گیرانه 1% در هر معامله را در نظر بگیرید که حداکثر سرمایه در معرض ریسک آن 1000 USD است. اگر معامله‌ای روی Bitcoin در قیمت پایانی 44038.03 USDT با فاصله حد زیان 5% وارد شود، فاصله قیمتی تا حد زیان برابر با 2201.9015 USDT خواهد بود.",
+      "تقسیم ریسک مجاز 1000 USD بر فاصله حد زیان محاسبه‌شده 2201.9015 USDT، حداکثر حجم پوزیشن را 0.454 BTC به دست می‌دهد. مقیاس‌پذیری پویا exposure با استفاده از پارامترهای بر پایه نوسان، از سرمایه حساب در دوره‌های افزایش نوسانات بازار محافظت می‌کند."
+     ]
+    },
+    {
+     "h": "چک‌لیست اجرایی و اشتباهات بحرانی سبد دارایی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "پیش از معامله در روزهای اعلام تصمیمات بانک مرکزی، احتمالات بازارهای پیش‌بینی مانند قیمت‌گذاری نرخ فدرال رزرو در Kalshi را دنبال کنید.",
+      "بازدهی اوراق قرضه دولتی و شاخص دلار آمریکا را روزانه بررسی کنید تا کمبود نقدینگی دلاری فرامرزی را شناسایی کنید.",
+      "هر زمان که شاخص‌های نوسانات سهام در تایم‌فریم‌های هفتگی به سرعت گسترش یافتند، حجم پوزیشن‌های معاملاتی را مجدداً محاسبه کنید.",
+      "فرض بر اینکه دارایی‌های منطقه‌ای از تغییرات سیاست‌های بانک‌های مرکزی اصلی صاحب ارز ذخیره مصون هستند، بدون بررسی شرایط اعتباری فرامرزی.",
+      "نگاه کردن به دارایی‌های پرریسک جایگزین یا فلزات به عنوان ابزارهای پوشش ریسک بدون هم‌بستگی در هنگام کمبود شدید نقدینگی دلاری، یعنی زمانی که هم‌بستگی میان‌دارایی‌ها افزایش می‌یابد."
+     ]
+    }
+   ],
+   "checklist": [
+    "احتمالات نرخ بهره ضمنی بازار را پیش از جلسات بانک مرکزی از Kalshi محاسبه کنید.",
+    "بازدهی 10 ساله آمریکا و شاخص دلار آمریکا را به عنوان نشانگرهای اولیه خروج نقدینگی بین‌المللی روزانه دنبال کنید.",
+    "هر زمان که شاخص VIX جهش شدیدی داشت، حجم معاملات را به صورت پویا کاهش دهید."
+   ],
+   "mistakes": [
+    "فرض بر اینکه بازارهای سهام local یا کریپتو مستقل از چرخه‌های نرخ بهره بانک‌های مرکزی بزرگ حرکت می‌کنند.",
+    "حفظ حجم‌های ثابت پوزیشن‌های معاملاتی در دوره‌هایی که رژیم نوسانات بازار در حال گسترش است."
+   ],
+   "terms": [
+    [
+     "نقدینگی جهانی (Global Liquidity)",
+     "سهولت تأمین مالی در بازارهای مالی بین‌المللی."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بەرزکردنەوەی هاوکاتی ڕێژەی سوود و خولی دارایی جیهانی",
+   "dek": "فێر ببە چۆن توندکردنەوەی هاوکاتی سیاسەتی دارایی لەلایەن بانکە ناوەندییەکانەوە دەبێتە هۆی کەمبوونەوەی جووڵەی سەرمایەی نێودەوڵەتی، هاوجووڵەیی لە بەهای داراییەکان و گۆڕانکاری لە قەبارەی پۆزشنەکان بەپێی نەوسانن.",
+   "sections": [
+    {
+     "h": "یەکگرتنەوەی بانکە ناوەندییەکان لە کۆتایی ساڵی 2026",
+     "t": [
+      "لە 17ی کانونی یەکەمی 2026، بانکە ناوەندییە سەرەکییەکانی جیهان لە هەڵوێستێکی هاوبەشدا بەرەو توندکردنەوەی سیاسەتی نەقدی چوون. بڕیارە بانکی ئینگلتەرا و بانکی ناوەندی ئەوروپا دوایین بڕیاری ساڵی خۆیان لەسەر ڕێژەی سوود بدەن، و پێشبینییەکانی بازاڕ ئاماژە بە بەرزکردنەوەی ڕێژەی سوود بە بڕی چارەکە خاڵ دەکەن، کە ڕێژەی پێوەرەکانیان دەگەیەنێتە 4.25% و 2.75% بەپێی ڕیزبەندی.",
+      "لە شانشینی یەکگرتوو، هەڵاوسانی ساڵانە لە مانگی تشرینی دووەمدا لە 3.6% بە نەگۆڕی مایەوە، کە زۆر لە سەرووی ئامانجی 2%ی بانکی ئینگلتەرایە. بۆ قورستردنی ئەم ئاڵۆزییە، ئیندێکسی بەڕێوەبەرانی کڕین (PMI)ی تێکەڵاوی شانشینی یەکگرتوو لە مانگی کانونی یەکەمدا بۆ 50.5 دابەزی، کە لاوازی ئابووری لەگەڵ بەردەوامی پەستانی نرخەکان دەردەخات.",
+      "بازاڕەکانی پێشبینی Kalshi ئەگەری 78.5% دەستنیشان دەکەن کە یەدەگی فیدراڵی لە کۆبوونەوەی 27ی کانونی دووەمی 2027دا ڕێژەی سوودی پێوەر بە بڕی 25 خاڵی بنەڕەتی بەرز بکاتەوە، و لە مەودای ئامانجی ئێستای 4.0–4.25% تێپەڕێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی تیۆری: خولی دارایی جیهانیی هێلین ڕەی",
+     "t": [
+      "چوارچێوەی خولی دارایی جیهانی ئاماژە بەوە دەکات کە جووڵەی سەرمایەی نێودەوڵەتی، بەهای داراییەکان، و لیڤریجی بانکی بە شێوەیەکی هاوتەریب لە نێوان وڵاتاندا دەجووڵێن، کە بە توندی ژێر کاریگەری هەڵوێستی سیاسەتی نەقدیی بانکە ناوەندییە سیستەمییەکانداین. کاتێک بانکە ناوەندییە سەرەکییەکان بە هاوکاتی مەرجەکانی نەقدی توند دەکەنەوە، نەقدینەی نێودەوڵەتی کەمدەبێتەوە بێ گوێدانە مەرجە ئابوورییە ناوخۆییەکانی ئابوورییە بچووکەکان یان دەوروبەرەکان.",
+      "مۆدێلە ئابوورییە نەریتییەکان وایان دادەنا کە ڕێژەی ئاڵوگۆڕی نەرم بەرگرییەکی تەواو لە بەرامبەر شۆکەکانی سیاسەتی نەقدی دەرەکی دابین دەکات. بەڵام، بەرزبوونەوەی هاوکاتی ڕێژەی سوود تێچووی قەرزکردنی سنووربەزێن لە سەرانسەری جیهاندا بەرز دەکاتەوە، کە دەبێتە هۆی ترسی گشتی لە مەترسی (risk aversion) و وا دەکات پۆلە جیاوازەکانی دارایی تووشی دابەزینی بەهای پەیوەندیدار ببنەوە.",
+      "مامەڵەکاران لە بازاڕە هەرێمییەکاندا دەبێت جووڵەی سەرمایەی جیهانی لەگەڵ بنەما ناوخۆییەکان هەڵبەسەنگێنن. لە سەردەمی توندکردنەوەی هاوکاتی بانکە ناوەندییەکاندا، کەمبوونەوەی نەقدینەی سیستەمی زۆرجار بەسەر داتاکانی ئابووری تایبەت بە وڵاتاندا زاڵ دەبێت."
+     ]
+    },
+    {
+     "h": "توێژینەوەی ئەزموونی لەسەر کاریگەرییە ناڕاستەوخۆکان و هاوجووڵەیی سیاسەتی نێودەوڵەتی",
+     "t": [
+      "توێژینەوە ئەزموونییەکان میواندارییە نێودەوڵەتییەکانی سیاسەتی بانکی ناوەندی پشتڕاست دەکەنەوە. توێژینەوەکان ئاماژە بەوە دەکەن کە خولەکانی لیڤریجی بانکی نێودەوڵەتی جووڵەی سەرمایەی سنووربەزێن دیاری دەکەن، کە لەسەر پانێڵێکی 46 وڵاتی دەریخستووە بەرزبوونەوەی بەهای دراوی ناوخۆیی پەیوەستە بە لیڤریجی بەرز لە کەرتی بانکیدا.",
+      "توێژینەوەکان پشتڕاستی دەکەنەوە کە نەقدینەی جیهانی—کە وەک ئاسانی دابینکردنی دارایی لە بازاڕە نێودەوڵەتییەکاندا پێناسە دەکرێت—بە توندی لەژێر کاریگەری مەرجە داراییەکانی ناوچە سیستەمیەکاندایە، لەوانە ویلایەتە یەکگرتووەکان، شانشینی یەکگرتوو، و ناوچەی یۆرۆ.",
+      "توێژینەوەکان نیشانی دەدەن کە جووڵەی بانکی سنووربەزێن بە شێوەیەکی بەرفراوان کەمدەبێتەوە کاتێک نەوسانی بازاڕ، وەک چۆن بە VIX دەپێورێت، و فەرقی مەودا (term premia) بەرز دەبنەوە. سەرەڕای ئەوەش، وڵاتانی وەگرگر کە چوارچێوەی ئابووری گەورەتر و ڕێکخستنی بانکی بەهێزتریان هەیە، هەستیاریی خولی کەمتریان بەرامبەر شۆکەکانی نەقدینەی جیهانی نیشان دەدەن."
+     ]
+    },
+    {
+     "h": "نەخشەی کەمبوونەوەی نەقدینەی داراییەکان: ڕێژەکان، پشکەکان، زێڕ، و کرپتۆ",
+     "t": [
+      "توندکردنەوەی هاوکات لە نێوان بانکە ناوەندییە سەرەکییەکاندا مەرجەکانی دابینکردنی دارایی جیهانی کەمتەر کردووەتەوە. لە 16ی کانونی یەکەمی 2026، ڕێژەی داڕشتنی گەشەی دارایی 10 ساڵەی گەنجینەی ئەمریکا لە 4.895%دا داخرا، لە کاتێکدا ئیندێکسی دۆلاری ئەمریکی بۆ 106.62 خاڵ بەرزبووەوە، کە ڕەنگدانەوەی داواکاری بەردەوامە بۆ نەقدینەی دۆلار.",
+      "سوودی بەرزتر و بەهێزی دۆلار توانای هەڵگرتنی مەترسی لە بازاڕە جیاوازە نەقدەکاندا کەمکردووەتەوە. گرێبەستەکانی داهاتووی زێڕی COMEX بۆ 3638.8 USD بۆ هەر ئۆنسەیەک دابەزی دوای دابەزینی 1 ڕۆژەی 2.66%، لە کاتێکدا Bitcoin بۆ 44038.03 USDT دابەزی، کە زەرەری 1 هەفتەی 12.68%ی تۆمارکرد.",
+      "پێوەرەکانی پشک و نەوسان زیاتر گۆڕانکارییەکانی ڕژێمی نەقدینەی سیستەمی دەردەخەن. ئیندێکسی S&P 500 لە 6974.08 خاڵدا داخرا دوای دابەزینی 5.97% لە ماوەی یەک مانگدا، لە کاتێکدا ئیندێکسی نەوسانی CBOE (VIX) لە 23.77 خاڵدا تۆمارکرا دوای بەرزبوونەوەی 1 هەفتەی 14.66%. لە هەمان کاتدا، بازاڕەکانی قەواڵە بەردەوامن لە دەرکردنی هۆشداری دەربارەی خاوبوونەوەی ئابووری."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی کرداری: هەڵسەنگاندنی مەترسی و گونجاندنی پۆزشنەکان بەپێی نەوسان",
+     "t": [
+      "لە کاتی قۆناغەکانی کەمبوونەوەی هاوکاتی نەقدینەدا، پەیوەندی نێوان داراییەکان بەرەو یەکبوون بەرز دەبێتەوە. مامەڵەکاران دەبێت قەبارەی پۆزشنەکان بە شێوەیەکی داینامیکی بەپێی نەوسانی بازاڕ و دووریی روونی Stop-Loss بگونجێنن، نەک پشت بە قەبارەی ستانداری گرێبەستەکان ببەستن.",
+      "پۆرتفۆلیۆیەکی گریمانەیی لەبەرچاو بگرە کە بەهای پشکەکانی 100000 USD بێت و سنووری مەترسیی توندی 1% بۆ هەر مامەڵەیەک بێت، کە سەرمایەی مەترسیی زۆرترینی 1000 USD بەدەست دەهێنێت. ئەگەر مامەڵەیەک لەسەر Bitcoin بە نرخی داخرانی 44038.03 USDT بڕوات لەگەڵ دووری Stop-Lossی 5%، دووری نرخ بۆ Stop یەکسانە بە 2201.9015 USDT.",
+      "دابەشکردنی ڕێژەی مەترسیی 1000 USD بەسەر دووریی هەژمارکراوی Stopی 2201.9015 USDT قەبارەی زۆرترینی پۆزشنی 0.454 BTC دەبەخشێت. گۆڕینی دیارییکراوی پۆزشن بە شێوەیەکی داینامیکی بە بەکارهێنانی پێوەرەکانی سەربە نەوسان سەرمایەی هەژمارەکە دەپارێزێت لە ماوەی نەوسانی بەرزی بازاڕدا."
+     ]
+    },
+    {
+     "h": "لیستی جێبەجێکردن و هەڵە کوشندەکانی پۆرتفۆلیۆ کە دەبێت لێیان بەدوور بایت",
+     "t": [
+      "بەدواداچوون بۆ ئەگەری بازاڕەکانی پێشبینی لەسەر بڕیارەکانی سیاسەت بکە، وەک نرخەکانی Fed funds لە Kalshi، پێش مامەڵەکردن لە ڕۆژانی ڕاگەیاندنی بانکی ناوەندیدا.",
+      "ڕۆژانە چاودێری پێوەرەکانی سوودی سەروەری و ئیندێکسی دۆلاری ئەمریکی بکە بۆ دەستنیشانکردنی گوشارەکانی نەقدینەی دۆلاری سنووربەزێن.",
+      "قەبارەی پۆزشنەکانی مامەڵە دووبارە هەژمار بکەرەوە کاتێک ئیندێکسەکانی نەوسانی پشک بە خێرایی لە ماوەی کاتی هەفتانەدا بەرفراوان دەبن.",
+      "داهاتنی ئەوەی کە داراییە هەرێمییەکان لە گۆڕانکارییەکانی سیاسەت لە بانکە ناوەندییە سەرەکییەکانی دراوی یەدەگ پارێزراون بەبێ پشکنینی مەرجەکانی ئئعتیباری سنووربەزێن.",
+      "مامەڵەکردن لەگەڵ داراییە مەترسیدارە جێگرەوەکان یان فلزاتەکان وەک بەرگریی بێ پەیوەندی لە کاتی کەمیی توندی نەقدینەی دۆلاردا کاتێک پەیوەندی نێوان داراییەکان بەرز دەبێتەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەگەری بەرزکردنەوەی ڕێژەی سوودی بازاڕ لە Kalshi هەژمار بکە پێش کۆبوونەوەکانی بانکی ناوەندی.",
+    "ڕۆژانە چاودێری سوودی 10 ساڵەی ئەمریکا و ئیندێکسی دۆلاری ئەمریکی بکە وەک نیشاندەری پێشوەختەی کەمبوونەوەی نەقدینەی نێودەوڵەتی.",
+    "قەبارەی مامەڵەکان بە شێوەیەکی داینامیکی کەم بکەرەوە کاتێک ئیندێکسی VIX بە شێوەیەکی بەرچاو بەرز دەبێتەوە."
+   ],
+   "mistakes": [
+    "داهاتنی ئەوەی بازاڕە ناوخۆییەکانی پشک یان کرپتۆ بە سەربەخۆیی لە خولەکانی ڕێژەی سوودی بانکە ناوەندییە سەرەکییەکان دەجووڵێنەوە.",
+    "پاراستنی قەبارەی جێگیری پۆزشنەکانی مامەڵە لە کاتی ڕژێمەکانی بەرفراوانبوونی نەوسانی بازاڕدا."
+   ],
+   "terms": [
+    [
+     "Global Liquidity (نەقدینەی جیهانی)",
+     "ئاسانی دابینکردنی دارایی لە بازاڕە داراییە نێودەوڵەتییەکاندا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Europe’s major central banks poised to follow the Fed with year-end rate hikes",
+   "url": "https://www.cnbc.com/2026/12/16/bank-of-england-ecb-interest-rate-decisions-december-2026.html",
+   "publisher": "CNBC Economy",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by CNBC Economy on 2026-12-17T00:01: Europe’s major central banks poised to follow the Fed with year-end rate hikes. The article's own text: Markets expect quarter-point hikes from the Bank of England and ECB on Thursday, taking their key rates to 4.25% and 2.75%, respectively. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Two major central banks are expected to follow the Federal Reserve with interest rate hikes on Thursday, as energy costs keep inflation elevated. Policymakers at the Bank of England and the European Central Bank, or ECB, are set to reveal their final monetary policy decisions of the year at 7 a.m. ET and 8.15 a.m. ET respectively. On Wednesday, markets were pricing in close to an 80% chance that the Bank of England will raise its key interest rate by 25 basis points at its December meeting, which would be its second hike of the year. A quarter-point hike would take the Bank of England's Bank Rate to 4.25%. It lifted rates in November for the first time since 2023, as it warned that U.K. inflation was expected to reach near 5% by mid-2027. The U.K.'s annual inflation rate remained static at 3.6% in November, lower than expected but well above the Bank of England's 2% target. Britain, a net energy importer, is vulnerable to external shocks like those seen in the wake of Russia's full-scale invasion of Ukraine and the…",
+   "checked": {
+    "at": "2026-12-17T08:35:03+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Bank of England considers rate hike above 4% amid weak economic data",
+   "url": "https://cryptobriefing.com/bank-of-england-considers-rate-hike-above-4-amid-weak-economic-data/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-17T06:11: Bank of England considers rate hike above 4% amid weak economic data. The article's own text: Bank of England considers raising rates above 4% amid weak data. Rate cut by December 2026 at 0.1% YES. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); The Bank of England is currently deliberating on whether to increase the interest rate above 4%, following weak economic data and a narrowly divided vote among its Monetary Policy Committee (MPC). The committee is considering a 25-basis-point hike, which would raise the Bank Rate from 4% to 4.25%. This decision comes in the context of November’s inflation rate holding steady at 3.6%, slightly below the central bank’s forecasts, while the composite Purchasing Managers’ Index (PMI) for December dropped to 50.5, and unemployment figures showed a slight increase. These factors contribute to a complex decision-making process for the MPC, where an immediate…",
+   "checked": {
+    "at": "2026-12-17T08:35:03+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-17",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 78.5, \"hold\": 18.0, \"cut 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 55.7, \"hold\": 36.0, \"cut 25bp\": 4.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-17T08:35:02+00:00",
+    "status": 429
+   },
+   "n": 3
+  },
+  {
+   "kind": "paper",
+   "title": "Cross-Border Banking and Global Liquidity",
+   "url": "https://doi.org/10.1093/restud/rdu042",
+   "publisher": "The Review of Economic Studies",
+   "authors": [
+    "Valentina Giulia Bruno",
+    "Hyun Song Shin"
+   ],
+   "date": "2014",
+   "cited_by": 1120,
+   "excerpt": "We investigate global factors associated with bank capital flows. We formulate a model of the international banking system where global banks interact with local banks. The solution highlights the bank leverage cycle as the determinant of the transmission of financial conditions across borders through banking sector capital flows. A distinctive prediction of the model is that local currency appreciation is associated with higher leverage of the banking sector, thereby providing a conceptual bridge between exchange rates and financial stability. In a panel study of 46 countries, we find support for the key predictions of our model.",
+   "checked": {
+    "at": "2026-12-17T08:35:04+00:00",
+    "status": 302
+   },
+   "n": 4
+  },
+  {
+   "kind": "paper",
+   "title": "Global Liquidity and Drivers of Cross-Border Bank Flows",
+   "url": "https://doi.org/10.5089/9781475517729.001",
+   "publisher": "IMF Working Paper",
+   "authors": [
+    "Eugenio Cerutti",
+    "Stijn Claessens",
+    "Lev Ratnovski"
+   ],
+   "date": "2014",
+   "cited_by": 123,
+   "excerpt": "This paper provides a definition of global liquidity consistent with its meaning as the “ease of financing” in international financial markets. Using a longer time series and broader sample of countries than in previous studies, it identifies global factors driving cross-border bank flows, alongside country-specific factors. It confirms the explanatory power of US financial conditions, with flows decreasing in market volatility (VIX) and term premia, and increasing in bank leverage, growth in domestic credit and M2. A new finding is that similar variables for other systemic countries – the UK and the Euro Area – are also important, sometimes even more so, consistent with the dominant role of European banks in cross-border banking. Furthermore, recipient country characteristics are found to affect not only the level of country-specific flows, but also the cyclical impact of global liquidity, with sensitivities of flows to banks decreasing with stronger macroeconomic frameworks and better bank regulation, but less so for flows to non-financial firms.",
+   "checked": {
+    "at": "2026-12-17T08:35:04+00:00",
+    "status": 302
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.62 on 2026-12-16; change over 1 day: 0.85%; change over 1 week: 1.88%; change over 1 month: 2.96%; change over 1 year: 8.63%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T08:34:41+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.895 on 2026-12-16; change over 1 day: 1.16%; change over 1 week: -0.85%; change over 1 month: -4.41%; change over 1 year: 17.05%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T08:34:42+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3638.8 on 2026-12-16; change over 1 day: -2.66%; change over 1 week: -4.29%; change over 1 month: -5.56%; change over 1 year: -16.06%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T08:34:40+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-16",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 44038.03 on 2026-12-16; change over 1 day: -0.61%; change over 1 week: -12.68%; change over 1 month: -32.13%; change over 1 year: -49.88%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T08:34:42+00:00",
+    "status": 202
+   },
+   "n": 9
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 6974.08 on 2026-12-16; change over 1 day: 1.17%; change over 1 week: -3.91%; change over 1 month: -5.97%; change over 1 year: 2.31%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T08:34:41+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 23.77 on 2026-12-16; change over 1 day: -6.42%; change over 1 week: 14.66%; change over 1 month: -6.64%; change over 1 year: 40.9%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T08:34:42+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "news",
+   "title": "Bond-market warnings about an economic slowdown are growing louder by the day",
+   "url": "https://www.marketwatch.com/story/bond-market-warnings-about-an-economic-slowdown-are-growing-louder-by-the-day-ab5b6959?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by MarketWatch on 2026-12-16T18:49: Bond-market warnings about an economic slowdown are growing louder by the day",
+   "checked": {
+    "at": "2026-12-17T08:35:03+00:00",
+    "status": 401
+   },
+   "n": 12
+  }
+ ],
+ "words": 777,
+ "read_min": 4,
+ "check": {
+  "supported": 20,
+  "partial": 6,
+  "unsupported": 2,
+  "unchecked": 0,
+  "numbers": 0
+ },
+ "models": {
+  "gemini-3.6-flash": 7
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
