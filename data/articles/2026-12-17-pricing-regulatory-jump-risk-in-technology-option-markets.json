@@ -1,0 +1,688 @@
+{
+ "slug": "2026-12-17-pricing-regulatory-jump-risk-in-technology-option-markets",
+ "date": "2026-12-17",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-17T20:36:17+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "NVDA",
+  "SPX",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-16",
+   "close": 6974.08,
+   "chg_1d": 1.17,
+   "chg_1w": -3.91,
+   "chg_1m": -5.97,
+   "chg_1y": 2.31,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-16",
+   "close": 123.28,
+   "chg_1d": 3.41,
+   "chg_1w": -7.18,
+   "chg_1m": -21.05,
+   "chg_1y": -30.07,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-16",
+   "close": 23.77,
+   "chg_1d": -6.42,
+   "chg_1w": 14.66,
+   "chg_1m": -6.64,
+   "chg_1y": 40.9,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     2,
+     4
+    ],
+    [
+     5,
+     6,
+     7
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    []
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     6
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     2
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [
+     {
+      "expr": "123.28 × 3.41 ÷ 100",
+      "result": "4.20",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "100000 × 2 ÷ 100",
+      "result": "2000",
+      "given": {
+       "hypothetical account balance (USD)": 100000.0,
+       "maximum risk per trade (%)": 2.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "8.00 × 100",
+      "result": "800",
+      "given": {
+       "hypothetical straddle premium (USD)": 8.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "2000 ÷ 800",
+      "result": "2.5",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Pricing Regulatory Jump Risk in Technology Option Markets",
+   "dek": "Learn how political testimony drives option term structures and how traders quantify post-event implied volatility crush using empirical quantitative methods.",
+   "sections": [
+    {
+     "h": "Context Now: Senate Scrutiny, Lutnick's Testimony, and the Nvidia Options Surge",
+     "t": [
+      "On December 17, 2026, Commerce Secretary Howard Lutnick testified publicly before the Senate Banking Committee, chaired by Senator Tim Scott. The hearing focused on Commerce Department oversight regarding export controls and investigations into whether advanced chips reached China through intermediaries such as Singapore-based Megaspeed. This public appearance followed a committee vote on Dec. 3 authorizing a subpoena after Lutnick backed out of a Dec. 10 hearing.",
+      "Options market activity accelerated dramatically during the proceeding. Approximately 5 million Nvidia option contracts changed hands while Lutnick spoke, representing a 50% increase over the 30-day average. In contrast, only 2 million options traded during Nvidia Chief Executive Officer Jensen Huang's testimony two weeks prior. Investors purchased call options heavily as Lutnick indicated that Huang should not face indictment, leading Nvidia to gain nearly 200 billion dollars in market value.",
+      "Prior to the hearing, on December 16, 2026, Nvidia stock closed at 123.28 USD, reflecting a 1-day gain of 3.41%. On the same day, the S&P 500 index closed at 6974.08 pts with a 1-day rise of 1.17%, while the CBOE Volatility Index (VIX) fell -6.42% to 23.77 pts."
+     ]
+    },
+    {
+     "h": "The Core Concept: Event Jump Risk and the Implied Volatility Term Structure Hump",
+     "t": [
+      "Implied volatility represents the forward-looking parameter derived from option pricing models that yields a theoretical contract value equal to market price. Unlike historical volatility, which measures observed past asset price returns, implied volatility reflects forward market expectations of future price dispersion over the life of an option contract.",
+      "Financial markets account for strike-specific expectations through the volatility smile. This pattern demonstrates that options whose strike price differs substantially from the underlying asset's forward price tend to have prices that deviate from their expected prices using a constant-volatility model based on the at-the-money.",
+      "When a scheduled regulatory hearing or political probe occurs on a known date, option markets incorporate jump risk into the volatility term structure. Because uncertainty is concentrated into a specific time window, short-dated options experience a temporary volatility spike. As soon as the hearing concludes and regulatory clarity is established, this temporary volatility premium rapidly collapses, creating a phenomenon known as implied volatility crush."
+     ]
+    },
+    {
+     "h": "What the Research Says: Empirical Evidence on Political Uncertainty in Option Prices",
+     "t": [
+      "Academic research confirms that political and regulatory uncertainty is systematically priced in equity option markets. Research analyzing option pricing around major political events established that options spanning political events command higher prices. These contracts offer valuable protection against price, variance, and tail risks, with their protection being more valuable in a weaker economy.",
+      "The broader pricing effects of political uncertainty extend across financial asset classes. Global political uncertainty increases aggregate risk aversion among investors. This leads to a fall in equity returns, higher market volatility, local currency depreciation, and increased sovereign bond returns as capital shifts toward safety.",
+      "The relationship between political uncertainty and market implied volatility is also influenced by signal clarity. Analysis shows that low-quality political signals, higher opinion divergence among investors, and exceptional equity market performance consistently weaken the positive relationship between implied market volatility and policy uncertainty."
+     ]
+    },
+    {
+     "h": "How to Apply It: Structuring Pre-Hearing Straddles and Exploiting Post-Event IV Crush",
+     "t": [
+      "Traders evaluating regulatory event risks must separate single-event variance from baseline market noise. By calculating the implied volatility differential between option contracts expiring immediately after an event and those expiring later, traders can isolate the precise move implied by the regulatory testimony.",
+      "To structure positions around scheduled testimonies, market participants often evaluate delta-neutral strategies, such as at-the-money straddles. Buying straddles before an event allows traders to capture potential volatility expansion if market uncertainty rises faster than time decay. Conversely, selling option premium immediately after political statements resolve uncertainty enables traders to harvest post-event implied volatility collapse.",
+      "Execution requires strict risk limits based on contract jump expectations rather than historical price channels. Traders must evaluate position sizes relative to defined account risk parameters before entering trades ahead of congressional hearings."
+     ]
+    },
+    {
+     "h": "Worked Example: Decomposing NVDA At-the-Money Implied Volatility and Straddle Pricing",
+     "t": [
+      "Consider a hypothetical portfolio with an account balance of 100000 USD. If a risk manager establishes a strict maximum risk allocation of 2% of total account balance per regulatory event trade, the absolute capital allocated to the trade is limited to 2000 USD.",
+      "Using Nvidia's closing price of 123.28 USD from December 16, 2026, assume an at-the-money straddle (one call and one put contract) expiring post-testimony is priced at a hypothetical premium of 8.00 USD per share.",
+      "Dividing the allocated risk budget of 2000 USD by the single-contract cost of 800 USD yields a position size limit of 2.5 contracts. A disciplined trader rounds down to 2 contracts, ensuring that maximum risk exposure remains strictly within defined risk parameters."
+     ]
+    },
+    {
+     "h": "Risks and Execution Checklist: Unscheduled Jump Risk, Gamma Traps, and Bid-Ask Friction",
+     "t": [
+      "Trading around high-profile regulatory probes carries distinct risks. Bid-ask spreads frequently expand ahead of political testimony, increasing execution slippage for market orders and eroding potential strategy edge.",
+      "Short option positions face severe gamma risk near expiration. If political testimony reveals unexpectedly harsh regulatory measures or enforcement actions, stock price movements can far exceed the expected implied move, generating losses that surpass the collected volatility premium.",
+      "Traders must also account for sudden sentiment shifts. As seen during Lutnick's testimony, where public remarks contradicted market fears of criminal indictments, positive news can generate violent upward stock price gaps."
+     ]
+    }
+   ],
+   "checklist": [
+    "Identify exact dates and times for regulatory testimonies or congressional hearings relative to option expiration cycles.",
+    "Calculate market-implied price moves using pre-event at-the-money straddle prices.",
+    "Inspect option market order books to ensure bid-ask spreads do not create excessive slippage costs.",
+    "Enforce strict position sizing limits based on total capital risk budgets rather than historical volatility models.",
+    "Close or adjust short volatility positions immediately after public testimony resolves event uncertainty."
+   ],
+   "mistakes": [
+    "Selling unhedged short options prior to political hearings without defining capped risk limits.",
+    "Failing to separate temporary event volatility jump risk from long-term baseline implied volatility.",
+    "Assuming historical stock volatility will predict market behavior during unprecedented legal investigations.",
+    "Entering option positions immediately before scheduled testimony when bid-ask liquidity spreads are widest."
+   ],
+   "terms": [
+    [
+     "Implied Volatility",
+     "The forward-looking value of underlying asset volatility that, when applied to an option pricing model, matches theoretical value with market price."
+    ],
+    [
+     "Volatility Smile",
+     "An implied volatility pattern in option markets where options whose strike price differs from the forward price tend to have prices that deviate from expected prices based on at-the-money options."
+    ],
+    [
+     "Implied Volatility Crush",
+     "The rapid drop in an option's implied volatility that occurs immediately after a scheduled uncertainty event takes place."
+    ],
+    [
+     "Jump Risk",
+     "The risk of abrupt, non-continuous price movements in an asset resulting from sudden regulatory or political announcements."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "قیمت‌گذاری ریسک پرش رگولاتوری در بازار اختیار معامله سهام فناوری",
+   "dek": "بیاموزید که چگونه شهادت‌های سیاسی منحنی ساختار سررسید اختیار معامله را هدایت می‌کنند و معامله‌گران چگونه افت نوسان پذیری ضمنی (IV Crush) پس از رویداد را با استفاده از روش‌های کمی تجربی اندازه‌گیری می‌کنند.",
+   "sections": [
+    {
+     "h": "بستر کنونی: بررسی دقیق سنا، شهادت Lutnick و جهش اختیار معامله‌های Nvidia",
+     "t": [
+      "در 17 دسامبر 2026، Howard Lutnick، وزیر بازرگانی، به صورت عمومی در برابر کمیته بانکداری سنا به ریاست سناتور Tim Scott شهادت داد. این جلسه بر نظارت وزارت بازرگانی در رابطه با کنترل‌های صادراتی و تحقیقات در این باره که آیا تراشه‌های پیشرفته از طریق واسطه‌هایی مانند Megaspeed مستقر در سنگاپور به چین رسیده‌اند یا خیر، متمرکز بود. این حضور عمومی پس از رای‌گیری کمیته در 3 دسامبر برای صدور احضاریه صورت گرفت، پس از آنکه Lutnick از حضور در جلسه 10 دسامبر عقب‌نشینی کرده بود.",
+      "فعالیت بازار اختیار معامله در طول این اقدام به طور چشمگیری شتاب گرفت. در حالی که Lutnick صحبت می‌کرد، حدود 5 میلیون قرارداد اختیار معامله Nvidia دست به دست شد که نشان‌دهنده افزایش 50 درصدی نسبت به میانگین 30 روزه بود. در مقابل، تنها 2 میلیون اختیار معامله در طول شهادت Jensen Huang، مدیرعامل Nvidia در دو هفته قبل معامله شده بود. سرمایه‌گذاران به شدت اقدام به خرید اختیار خرید (Call Option) کردند زیرا Lutnick اشاره کرد که Huang نباید با اعلام جرم مواجه شود، امر موجب شد Nvidia نزدیک به 200 میلیارد دلار به ارزش بازار خود اضافه کند.",
+      "پیش از این جلسه، در 16 دسامبر 2026، سهام Nvidia در قیمت 123.28 USD بسته شد که نشان‌دهنده رشد 1 روزه 3.41% بود. در همان روز، شاخص S&P 500 با رشد 1 روزه 1.17% در 6974.08 pts بسته شد، در حالی که شاخص نوسان‌پذیری CBOE (VIX) با -6.42% کاهش به 23.77 pts رسید."
+     ]
+    },
+    {
+     "h": "مفهوم اصلی: ریسک پرش رویداد و کوهان ساختار سررسید نوسان پذیری ضمنی",
+     "t": [
+      "نوسان پذیری ضمنی (Implied Volatility) پارامتر آینده‌نگری است که از مدل‌های قیمت‌گذاری اختیار معامله به دست می‌آید و ارزش نظری قرارداد را برابر با قیمت بازار قرار می‌دهد. برخلاف نوسان پذیری تاریخی که بازدهی‌های گذشته قیمت دارایی را اندازه‌گیری می‌کند، نوسان پذیری ضمنی منعکس‌کننده انتظارات آینده بازار از پراکندگی قیمت‌ها در طول دوره اعتبار قرارداد اختیار معامله است.",
+      "بازارهای مالی انتظارات مربوط به قیمت‌های اعمال (Strike Price) مختلف را از طریق لبخند نوسان پذیری (Volatility Smile) لحاظ می‌کنند. این الگو نشان می‌دهد اختیار معامله‌هایی که قیمت اعمال آنها تفاوت فاحشی با قیمت آتی دارایی پایه دارد، قیمت‌هایی انحرافی نسبت به قیمت‌های متناسب با مدل نوسان پذیری ثابت بر اساس اختیار معامله‌های بی‌تفاوت (At-the-Money) دارند.",
+      "هنگامی که یک جلسه رگولاتوری برنامه ریزی شده یا بررسی سیاسی در یک تاریخ مشخص رخ می‌دهد، بازارهای اختیار معامله ریسک پرش (Jump Risk) را در ساختار سررسید نوسان پذیری وارد می‌کنند. از آنجا که عدم قطعیت در یک بازه زمانی خاص متمرکز است، اختیار معامله‌های کوتاه‌مدت دچار جهش موقت نوسان پذیری می‌شوند. به محض پایان یافتن جلسه و شفاف شدن وضعیت رگولاتوری، این صرف نوسان پذیری موقت به سرعت فرو می‌ریزد و پدیده‌ای را ایجاد می‌کند که به عنوان افت نوسان پذیری ضمنی (IV Crush) شناخته می‌شود."
+     ]
+    },
+    {
+     "h": "نتایج تحقیقات: شواهد تجربی درباره عدم قطعیت سیاسی در قیمت‌های اختیار معامله",
+     "t": [
+      "تحقیقات دانشگاهی تایید می‌کند که عدم قطعیت سیاسی و رگولاتوری به طور سیستماتیک در بازارهای اختیار معامله سهام قیمت‌گذاری می‌شود. پژوهش‌های بررسی‌کننده قیمت‌گذاری اختیار معامله در اطراف رویدادهای بزرگ سیاسی نشان داد که اختیار معامله‌های پوشش‌دهنده رویدادهای سیاسی قیمت‌های بالاتری دارند. این قراردادها پوشش ارزشمندی در برابر ریسک‌های قیمت، واریانس و ریسک دم (Tail Risk) ارائه می‌دهند که ارزش این پوشش در یک اقتصاد ضعیف‌تر بیشتر است.",
+      "تأثیرات قیمت‌گذاری گسترده‌تر عدم قطعیت سیاسی در میان همه دسته‌های دارایی‌های مالی امتداد می‌یابد. عدم قطعیت سیاسی جهانی باعث افزایش ریسک‌گریزی کل در میان سرمایه‌گذاران می‌شود. این امر منجر به افت بازده سهام، نوسان پذیری بالاتر بازار، کاهش ارزش ارز محلی و افزایش بازده اوراق قرضه دولتی همزمان با انتقال سرمایه‌ها به سمت پناهگاه‌های امن می‌شود.",
+      "رابطه بین عدم قطعیت سیاسی و نوسان پذیری ضمنی بازار تحت تأثیر شفافیت سیگنال‌ها نیز قرار دارد. تحلیل‌ها نشان می‌دهد که سیگنال‌های سیاسی با کیفیت پایین، واگرایی بالای عقاید در میان سرمایه‌گذاران و عملکرد استثنایی بازار سهام، به طور مداوم رابطه مثبت بین نوسان پذیری ضمنی بازار و عدم قطعیت سیاست‌گذاری را تضعیف می‌کند."
+     ]
+    },
+    {
+     "h": "روش اجرا: ساختاربندی استردل قبل از جلسه و بهره‌برداری از IV Crush پس از رویداد",
+     "t": [
+      "معامله‌گرانی که ریسک‌های رویداد رگولاتوری را ارزیابی می‌کنند باید واریانس تک‌رویداد را از نویز پایه بازار تفکیک کنند. با محاسبه مابه‌التفاوت نوسان پذیری ضمنی بین قراردادهای اختیار معامله‌ای که بلافاصله پس از رویداد منقضی می‌شوند و قراردادهایی که دیرتر منقضی می‌شوند، معامله‌گران می‌توانند حرکت دقیق استخراج‌شده از شهادت رگولاتوری را جداسازی کنند.",
+      "برای ساختاربندی موقعیت‌ها حول شهادت‌های برنامه‌ریزی‌شده، فعالان بازار اغلب استراتژی‌های دلتا خنثی (Delta-Neutral) مانند استردل‌های بی‌تفاوت (At-the-Money Straddles) را ارزیابی می‌کنند. خرید استردل قبل از رویداد به معامله‌گران اجازه می‌دهد تا در صورت رشد عدم قطعیت بازار با سرعتی فراتر از زوال زمانی (Time Decay)، انبساط نوسان پذیری را شکار کنند. برعکس، فروش پرمیوم اختیار معامله بلافاصله پس از بیانیه‌های سیاسی که عدم قطعیت را برطرف می‌کنند، معامله‌گران را قادر می‌سازد تا فروپاشی نوسان پذیری ضمنی پس از رویداد را درو کنند.",
+      "اجرا نیازمند حدود ریسک سخت‌گیرانه بر اساس انتظارات پرش قرارداد به جای کانال‌های قیمت تاریخی است. معامله‌گران باید قبل از ورود به معاملات در آستانه جلسات استماع کنگره، حجم موقعیت‌ها را نسبت به پارامترهای ریسک تعریف‌شده حساب ارزیابی کنند."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: تجزیه نوسان پذیری ضمنی و قیمت‌گذاری استردل بی‌تفاوت NVDA",
+     "t": [
+      "یک سبد دارایی فرضی با موجودی حساب 100000 USD را در نظر بگیرید. اگر یک مدیر ریسک تخصیص ریسک حداکثری سخت‌گیرانه‌ای معادل 2% از کل موجودی حساب برای هر معامله رویداد رگولاتوری تعیین کند، سرمایه مطلق تخصیص یافته به معامله به 2000 USD محدود می‌شود.",
+      "با استفاده از قیمت پایانی 123.28 USD سهام Nvidia در 16 دسامبر 2026، فرض کنید یک استردل بی‌تفاوت (یک قرارداد اختیار خرید و یک قرارداد اختیار فروش) که سررسید آن پس از شهادت است، با پرمیوم فرضی 8.00 USD به ازای هر سهم قیمت‌گذاری شده است.",
+      "تقسیم بودجه ریسک تخصیص‌یافته 2000 USD بر هزینه تک‌قرارداد 800 USD، حد حجم موقعیت 2.5 قرارداد را به دست می‌دهد. یک معامله‌گر با انضباط رقم را به سمت پایین گرد کرده و 2 قرارداد را انتخاب می‌کند تا اطمینان حاصل کند که ریسک کل دقیقاً در قالب پارامترهای ریسک تعریف‌شده باقی می‌ماند."
+     ]
+    },
+    {
+     "h": "ریسک‌ها و چک‌لیست اجرا: ریسک پرش ناگهانی، تله‌های گاما و اصطکاک Bid-Ask",
+     "t": [
+      "معامله حول بررسی‌های رگولاتوری مهم، ریسک‌های خاصی به همراه دارد. اسپرد پیشنهاد خرید و فروش (Bid-Ask Spreads) اغلب پیش از شهادت‌های سیاسی عریض‌تر می‌شود که این امر لغزش قیمتی (Slippage) اجرا را برای سفارش‌های بازار افزایش داده و لبه تئوریک استراتژی را از بین می‌برد.",
+      "موقعیت‌های فروش اختیار معامله (Short Option) با ریسک شدید گاما در نزدیکی سررسید مواجه هستند. اگر شهادت‌های سیاسی اقدامات شدید رگولاتوری یا احکام تعزیری غیرمنتظره‌ای را افشا کند، حرکات قیمت سهام می‌تواند بسیار فراتر از حرکت ضمنی مورد انتظار رفته و زیان‌هایی ایجاد کند که از پرمیوم نوسان پذیری جمع‌آوری‌شده فراتر رود.",
+      "معامله‌گران همچنین باید تغییرات ناگهانی احساسات بازار را در نظر بگیرند. همانطور که در طول شهادت Lutnick دیده شد، جایی که اظهارات عمومی با ترس‌های بازار مبنی بر اعلام جرم جنایی تناقض داشت، اخبار مثبت می‌تواند شکاف‌های (Gap) صعودی شدیدی در قیمت سهام ایجاد کند."
+     ]
+    }
+   ],
+   "checklist": [
+    "تاریخ‌ها و ساعات دقیق شهادت‌های رگولاتوری یا جلسات استماع کنگره را نسبت به چرخه سررسید اختیار معامله مشخص کنید.",
+    "حرکت‌های قیمتی ضمنی بازار را با استفاده از قیمت‌های استردل بی‌تفاوت قبل از رویداد محاسبه کنید.",
+    "دفتر سفارشات (Order Book) بازار اختیار معامله را بررسی کنید تا اطمینان حاصل شود که اسپردهای Bid-Ask باعث ایجاد هزینه‌های اسلیپیج بیش از حد نمی‌شوند.",
+    "محدودیت‌های سخت‌گیرانه تعیین حجم موقعیت را بر اساس بودجه کل ریسک سرمایه، و نه مدل‌های نوسان پذیری تاریخی، اعمال کنید.",
+    "موقعیت‌های فروش نوسان پذیری (Short Volatility) را بلافاصله پس از اینکه شهادت عمومی عدم قطعیت رویداد را برطرف کرد، ببندید یا تعدیل کنید."
+   ],
+   "mistakes": [
+    "فروش اختیار معامله‌های بدون پوشش (Unhedged Short Options) قبل از جلسات استماع سیاسی بدون تعیین حدود ریسک سقف‌دار.",
+    "عدم موفقیت در تفکیک ریسک پرش نوسان پذیری موقت رویداد از نوسان پذیری ضمنی پایه و بلندمدت.",
+    "فرض بر اینکه نوسان پذیری تاریخی سهام رفتار بازار را در طول تحقیقات حقوقی بی‌سابقه پیش‌بینی خواهد کرد.",
+    "ورود به موقعیت‌های اختیار معامله بلافاصله قبل از شهادت برنامه‌ریزی‌شده، زمانی که اسپردهای نقدینگی Bid-Ask در عریض‌ترین حالت خود هستند."
+   ],
+   "terms": [
+    [
+     "Implied Volatility (نوسان پذیری ضمنی)",
+     "مقدار آینده‌نگر نوسان پذیری دارایی پایه که هنگام استفاده در مدل قیمت‌گذاری اختیار معامله، ارزش نظری را با قیمت بازار تطبیق می‌دهد."
+    ],
+    [
+     "Volatility Smile (لبخند نوسان پذیری)",
+     "الگوی نوسان پذیری ضمنی در بازارهای اختیار معامله که در آن اختیار معامله‌هایی که قیمت اعمال آنها با قیمت آتی متفاوت است، قیمت‌هایی انحرافی نسبت به قیمت‌های متناسب با اختیار معامله‌های بی‌تفاوت دارند."
+    ],
+    [
+     "Implied Volatility Crush (افت نوسان پذیری ضمنی)",
+     "افت سریع در نوسان پذیری ضمنی یک اختیار معامله که بلافاصله پس از وقوع یک رویداد دارای عدم قطعیت برنامه‌ریزی‌شده رخ می‌دهد."
+    ],
+    [
+     "Jump Risk (ریسک پرش)",
+     "ریسک حرکات ناگهانی و غیرپیوسته قیمت در یک دارایی که ناشی از اطلاعیه‌های ناگهانی رگولاتوری یا سیاسی است."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دیاریکردنی نرخی مەترسیی بازدانی ڕێكخستن لە بازاڕەکانی ئۆپشنی تەکنەلۆجیادا",
+   "dek": "فێربە چۆن ئیفادەی سیاسیی دەبێتە هۆی دروستبوونی پەیکەری دەستەواژەی ئۆپشنەکان و چۆن بازرگانان داڕمانی ڤۆلاتلیتی شاراوەی دوای ڕووداوەکان بەکارهێنانی ڕێگە ئەزموونییە چەندەییەکان دەپێون.",
+   "sections": [
+    {
+     "h": "دەق لە ئێستادا: وردبینیی سێنێت، ئیفادەکەی Lutnick، و بەرزبوونەوەی ئۆپشنەکانی Nvidia",
+     "t": [
+      "لە ١٧ی کانوونی یەکەمی ٢٠٢٦، وەزیری بازرگانی Howard Lutnick بە شێوەیەکی گشتی لە بەردەم لیژنەی بانکداری سێنێت بە سەرۆکایەتی سیناتۆر Tim Scott ئیفادەی دا. دانیشتنەکە سەرنجی لەسەر چاودێریی وەزارەتی بازرگانی بوو سەبارەت بە کۆنتڕۆڵکردنی هەناردەکردن و لێکۆڵینەوە لەوەی ئایا چیپە پێشکەوتووەکان لە ڕێگەی نێوەندگیرەکانەوە وەک Megaspeedی بنکە لە سینگاپوور گەیشتوونەتە چین. ئەم دەرکەوتنە گشتییە دوای دەنگدانی لیژنەکە لە ٣ی کانوونی یەکەم هات کە ڕێگەی بە فەرمانی ئامادەبوون دا دوای ئەوەی Lutnick لە دانیشتنێکی ١٠ی کانوونی یەکەم پاشەکشەی کردبوو.",
+      "چالاکیی بازاڕی ئۆپشنەکان بە شێوەیەکی دراماتیکی لە کاتی پڕۆسەکەدا خێرا بوو. نزیکەی 5 ملیۆن گرێبەستی ئۆپشنی Nvidia دەستاودەستی کرد لە کاتێکدا Lutnick قسەی دەکرد، کە نوێنەرایەتی زیادبوونی 50% دەکات بەراورد بە ناوەندە 30 ڕۆژییەکە. لە بەرامبەردا، تەنها 2 ملیۆن ئۆپشن بازرگانییان پێوەکرا لە کاتی ئیفادەدانی بەڕێوەبەری جێبەجێکاری Nvidia Jensen Huang لە دوو هەفتە پێشتردا. ویستگۆڕان ئۆپشنی كڕین (call options)یان بە شێوەیەکی زۆر کڕی کاتێک Lutnick ئاماژەی بەوەدا کە نابێت Huang ڕووبەڕووی تۆمەتبارکردن ببێتەوە، کە بووە هۆی ئەوەی Nvidia نزیکەی 200 ملیار دۆلار لە بەهای بازاڕدا بباتەوە.",
+      "پێش دانیشتنەکە، لە ١٦ی کانوونی یەکەمی ٢٠٢٦، پشکی Nvidia بە نرخی 123.28 USD داخرا، کە ڕەنگدانەوەی دەستکەوتی 1-ڕۆژەی 3.41% بوو. لە هەمان ڕۆژدا، پێنوێنی S&P 500 بە 6974.08 pts داخرا بە بەرزبوونەوەی 1-ڕۆژەی 1.17%، لە کاتێکدا پێنوێنی CBOE Volatility Index (VIX) بەڕێژەی -6.42% دابەزی بۆ 23.77 pts."
+     ]
+    },
+    {
+     "h": "چەمکی سەرەکی: مەترسیی بازدانی ڕووداو و کوپەی پەیکەری دەستەواژەی ڤۆلاتلیتی شاراوە",
+     "t": [
+      "ڤۆلاتلیتی شاراوە (Implied Volatility) نوێنەرایەتی پارامەتری ڕوانین بۆ داهاتوو دەکات کە لە مۆدێلەکانی نرخدانی ئۆپشنەوە وەردەگیرێت کە بەهایەکی تیۆریی گرێبەستەکە هاوتا بە نرخی بازاڕ بەدەست دەهێنێت. بە پێچەوانەی ڤۆلاتلیتی مێژوویی، کە گەڕانەوەی بەهای دارایی بینراوی ڕابردوو دەپێوێت، ڤۆلاتلیتی شاراوە ڕەنگدانەوەی چاوەڕوانییەکانی داهاتووی بازاڕە بۆ بڵاوبوونەوەی نرخی داهاتوو لە ماوەی تەمەنی گرێبەستێکی ئۆپشندا.",
+      "بازاڕە داراییەکان لە ڕێگەی بزەی ڤۆلاتلیتییەوە (volatility smile) چاوەڕوانییە تایبەتەکانی strike ناژمێرن. ئەم شێوازە نیشانی دەدات کە ئەو ئۆپشنانەی نرخی strikeیان بە شێوەیەکی بەرچاو جیاوازە لە نرخی داهاتووی دارایی بنەڕەتی، مەیلیان هەیە نرخەکانیان لە نرخە چاوەڕوانکراوەکانیان لابدات بە بەکارهێنانی مۆدێلێکی ڤۆلاتلیتی جێگەیی لەسەر بنەمای at-the-money.",
+      "کاتێک دانیشتنێکی ڕێكخستنی دیاریکراو یاخود لێکۆڵینەوەیەکی سیاسی لە بەروارێکی زانراودا ڕوودەدات، بازاڕەکانی ئۆپشن مەترسیی بازدان (jump risk) دەخەنە ناو پەیکەری دەستەواژەی ڤۆلاتلیتییەوە. لەبەر ئەوەی نادیاری لە ماوەیەکی کاتیی دیاریککراودا چڕ دەبێتەوە، ئۆپشنە کورتخایەنەکان تووشی هەڵکشانی کاتیی ڤۆلاتلیتی دەبن. هەر کە دانیشتنەکە کۆتایی هات و ڕوونیی ڕێكخستن دروست بوو، ئەم پڕیمیۆمی ڤۆلاتلیتییە کاتییە بە خێرایی دەڕوخێت، کە دیاردەیەک دروست دەکات بە داڕمانی ڤۆلاتلیتی شاراوە (implied volatility crush) ناسراوە."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەڵێن: بەڵگەی ئەزموونی لەسەر نادیاریی سیاسی لە نرخەکانی ئۆپشندا",
+     "t": [
+      "توێژینەوە ئەکادیمییەکان پشتڕاستی دەکەنەوە کە نادیاریی سیاسی و ڕێكخستن بە شێوەیەکی سیستەماتیک لە بازاڕەکانی ئۆپشنی پشکدا نرخی بۆ دادەنرێت. توێژینەوەی شیکردنەوەی نرخدانی ئۆپشن لە دەوری ڕووداوە سیاسییە گەورەکان سەلماندی کە ئەو ئۆپشنانەی بەسەر ڕووداوە سیاسییەکاندا درێژ دەبنەوە نرخێکی بەرزتریان هەیە. ئەم گرێبەستانە پاراستنی بەنرخ لە دژی مەترسییەکانی نرخ، ڤاریانس، و کڵک (tail risks) پێشکەش دەکەن، کە پاراستنەکەیان لە ئابوورییەکی لاوازتردا بەنرخترە.",
+      "کاریگەرییە فراوانەکانی نرخدانی نادیاریی سیاسی لە سەرجەم پۆلەکانی دارایی داراییدا درێژ دەبنەوە. نادیاریی سیاسیی جیهانی بێزاربوونی بەکۆمەڵ لە مەترسی لای ویستگۆڕان زیاد دەکات. ئەمەش دەبێتە هۆی دابەزینی گەڕانەوەی پشکەکان، بەرزبوونەوەی ڤۆلاتلیتی بازاڕ، دابەزینی بەهای دراوی ناوخۆیی، و زیادبوونی گەڕانەوەی سەندەکانی دەوڵەتی لەگەڵ ڕاگواستنی سەرمایە بەرەو سەلامەتی.",
+      "پەیوەندی نێوان نادیاری سیاسی و ڤۆلاتلیتی شاراوەی بازاڕ لەژێر کاریگەری ڕوونی سیگناڵیشدایە. شیکارییەکان نیشانی دەدەن کە سیگناڵە سیاسییە کوالێتی نزمەکان، جیاوازیی ڕای بەرزتر لە نێوان ویستگۆڕاندا، و ئەنجامدانی نایابی بازاڕی پشکەکان بەردەوام پەیوەندی ئەرێنی نێوان ڤۆلاتلیتی شاراوەی بازاڕ و نادیاریی سیاستەکان لاواز دەکەن."
+     ]
+    },
+    {
+     "h": "چۆن جێبەجێی بکەیت: داڕشتنی Straddlesی پێش دانیشتنەکە و قۆستنەوەی IV Crushی دوای ڕووداوەکە",
+     "t": [
+      "بازرگانان کاتێک هەڵسەنگاندن بۆ مەترسییەکانی ڕووداوی ڕێكخستن دەکەن دەبێت ڤاریانسی تاکی-ڕووداو لە ژاوەژاوی بنەڕەتی بازاڕ جیا بکەنەوە. بە هەژمارکردنی جیاوازیی ڤۆلاتلیتی شاراوە لە نێوان گرێبەستەکانی ئۆپشن کە ڕاستەوخۆ دوای ڕووداوەکە بەسەر دەچن و ئەوانەی دواتر بەسەر دەچن، بازرگانان دەتوانن جوڵەی وردی ئاماژەپێکراو لەلایەن ئیفادەی ڕێكخستنەوە دابڕێنن.",
+      "بۆ داڕشتنی پۆزیشنەکان لە دەوری ئیفادە دیاریکراوەکان، بەشداربووانی بازاڕ زۆرجار ستراتیجییە دێلتا-بێلایەنەکان هەڵدەسەنگێنن، وەک at-the-money straddles. کڕینی straddles پێش ڕووداوێک ڕێگە بە بازرگانان دەدات فراوانبوونی ڤۆلاتلیتی پۆتێنشیال وەربگرن ئەگەر نادیاریی بازاڕ بەرزبێتەوە خێراتر لە تێپەڕبوونی کات (time decay). بە پێچەوانەوە، فڕۆشتنی ئۆپشن پڕیمیۆم ڕاستەوخۆ دوای ئەوەی لێدوانە سیاسییەکان نادیاری یەکلایی دەکەنەوە ڕێگە بە بازرگانان دەدات داڕمانی ڤۆلاتلیتی شاراوەی دوای ڕووداوەکە دەستبێنن.",
+      "جێبەجێکردن پێویستی بە سنووری مەترسیی توند هەیە لەسەر بنەمای چاوەڕوانییەکانی بازدانی گرێبەست نەک کەناڵەکانی نرخی مێژوویی. دەبێت بازرگانان قەبارەی پۆزیشنەکان بەراورد بە پارامەتەرەکانی مەترسی دیاریکراوی هەژمارەکە هەڵبڵسەنگێنن پێش چوونە ناو بازرگانییەکان پێش دانیشتنەکانی کۆنگرێس."
+     ]
+    },
+    {
+     "h": "نموونەی کارپێکراو: هەڵوەشاندنەوەی NVDA At-the-Money Implied Volatility و نرخدانی Straddle",
+     "t": [
+      "پۆرتفۆلیۆیەکی گریمانەیی لەبەرچاو بگرە کە هاوسەنگی هەژمارەکەی 100000 USD بێت. ئەگەر بەڕێوەبەری مەترسی تەرخانکردنی مەترسی زۆرینەی توند بە ڕێژەی 2%ی کۆی هاوسەنگی هەژمارەکە لەسەر هەر بازرگانییەکی ڕووداوی ڕێكخستن دابنێت، سەرمایەی ڕەها کە بۆ بازرگانییەکە تەرخان دەکرێت سنووردار دەکرێت بۆ 2000 USD.",
+      "بە بەکارهێنانی نرخی داخرانی Nvidia بە 123.28 USD لە ١٦ی کانوونی یەکەمی ٢٠٢٦، فەرز بکە at-the-money straddleێک (یەک گرێبەستی call و یەک گرێبەستی put) کە دوای ئیفادەکە بەسەر دەچێت، نرخەکەی بە پڕیمیۆمێکی گریمانەیی 8.00 USD بۆ هەر پشکێک دیاریکراوە.",
+      "دابەشکردنی بودجەی مەترسی تەرخانکراوی 2000 USD بەسەر تێچووی گرێبەستێکی تاک کە 800 USDـە، سنووری قەبارەی پۆزیشنەکە بە 2.5 گرێبەست بەدەست دەهێنێت. بازرگانێکی ڕێکخراو گڕدەکاتەوە بۆ خوارەوە بۆ 2 گرێبەست، بەمەش دڵنیا دەبێتەوە کە زۆرترین مەترسی بەکارهاتوو بە توندی لەناو پارامەتەرەکانی مەترسی دیاریکراودا دەمێنێتەوە."
+     ]
+    },
+    {
+     "h": "مەترسییەکان و لیستی پشکنینی جێبەجێکردن: مەترسی بازدانی نەخشەنەکێشراو، تەڵەکانی Gamma، و لێكخشتنی Bid-Ask",
+     "t": [
+      "بازرگانیکردن لە دەوری لێکۆڵینەوە ڕێكخستنییە دیارەکاندا مەترسی دیاری هەیە. ئاستەکانی bid-ask جیاوازی (spreads) زۆرجار پێش ئیفادەی سیاسی فراوان دەبن، کە ڕێژەی خلیسکانی جێبەجێکردن (execution slippage) بۆ فەرمانەکانی بازاڕ زیاد دەکات و باڵادەستیی ستراتیجیی پۆتێنشیال دەڕووشێنێت.",
+      "پۆزیشنەکانی ئۆپشنی کورت ڕووبەڕووی مەترسییەکی سەختی gamma دەبنەوە لە نزیک کاتی بەسەرچووندا. ئەگەر ئیفادەی سیاسی ڕێکارە ڕێكخستنییە زۆر توندەکان یان کردەوەکانی سەپاندن ئاشکرا بکات کە چاوەڕوان نەکراوبن، جوڵەی نرخی پشکەکان دەتوانێت زۆر تێپەڕێنێت لە جوڵەی شاراوەی چاوەڕوانکراو، کە زیانێک دروست دەکات کە تێپەڕێت لە پڕیمیۆمی ڤۆلاتلیتی کۆکراوە.",
+      "دەبێت بازرگانان هەروەها ڕەچاوی گۆڕانکارییە لەناکاوەکانی هەست و سۆز بکەن. وەک لە کاتی ئیفادەکەی Lutnickدا بینرا، کە تێبینییە گشتییەکان دژایەتی ترسی بازاڕیان کرد بۆ تۆمەتبارکردنی تاوانکاری، هەواڵە ئەرێنییەکان دەتوانن قڵشتی سەختی بەرەو سەرەوە لە نرخی پشکەکاندا دروست بکەن."
+     ]
+    }
+   ],
+   "checklist": [
+    "دیاریکردنی بەروار و کاتی ورد بۆ ئیفادە ڕێكخستنییەکان یان دانیشتنەکانی کۆنگرێس بەراورد بە سووڕەکانی بەسەرچوونی ئۆپشن.",
+    "هەژمارکردنی جوڵەی نرخی ئاماژەپێکراوی بازاڕ بە بەکارهێنانی نرخەکانی at-the-money straddlesی پێش ڕووداوەکە.",
+    "پشکنینی کتێبی فەرمانەکانی بازاڕی ئۆپشن بۆ دڵنیابوونەوە لەوەی bid-ask spreads تێچووی زۆری خلیسکانی جێبەجێکردن دروست ناکەن.",
+    "سەپاندنی سنووری توندی قەبارەی پۆزیشن لەسەر بنەمای بودجەی مەترسی کۆی سەرمایە نەک مۆدێلەکانی ڤۆلاتلیتی مێژوویی.",
+    "داخستن یان ڕێکخستنی پۆزیشنەکانی ڤۆلاتلیتی کورت ڕاستەوخۆ دوای ئەوەی ئیفادەی گشتی نادیاریی ڕووداوەکە یەکلا دەکاتەوە."
+   ],
+   "mistakes": [
+    "فڕۆشتنی ئۆپشنی کورتی بێ پەرژین پێش دانیشتنە سیاسییەکان بەبێ دیاریکردنی سنووری مەترسیی سەقفدار.",
+    "شکستهێنان لە جیاکردنەوەی مەترسیی بازدانی ڤۆلاتلیتی کاتیی ڕووداوەکە لە ڤۆلاتلیتی شاراوەی بنەڕەتی درێژخایەن.",
+    "فەرزکردنی ئەوەی ڤۆلاتلیتی مێژوویی پشکەکان پێشبینی ڕەفتاری بازاڕ دەکات لە کاتی لێکۆڵینەوە یاساییە بێپێشینەکاندا.",
+    "چوونە ناو پۆزیشنەکانی ئۆپشن ڕاستەوخۆ پێش ئیفادەی دیاریکراو کاتێک bid-ask liquidity spreads لە فراوانترین ئاستدان."
+   ],
+   "terms": [
+    [
+     "Implied Volatility",
+     "بەهای ڕوانین بۆ داهاتووی ڤۆلاتلیتی دارایی بنەڕەتی کە کاتێک لەسەر مۆدێلی نرخدانی ئۆپشن جێبەجێ دەکرێت، بەهای تیۆری لەگەڵ نرخی بازاڕدا دەگونجێنێت."
+    ],
+    [
+     "Volatility Smile",
+     "شێوازێکی ڤۆلاتلیتی شاراوەیە لە بازاڕەکانی ئۆپشندا کە تێیدا ئەو ئۆپشنانەی نرخی strikeیان جیاوازە لە نرخی داهاتوو، مەیلیان هەیە نرخەکانیان لە نرخە چاوەڕوانکراوەکان لابدات بە پێی ئۆپشنەکانی at-the-money."
+    ],
+    [
+     "Implied Volatility Crush",
+     "دابەزینی خێرای ڤۆلاتلیتی شاراوەی ئۆپشنێک کە ڕاستەوخۆ دوای ڕوودانی ڕووداوێکی نادیاری دیاریکراو ڕوودەدات."
+    ],
+    [
+     "Jump Risk",
+     "مەترسی جوڵەی لەناواخن، ناپچڕاوی نرخ لە داراییەکدا کە دەبێتە هۆی ڕاگەیاندنی لەناکاوی ڕێكخستن یان سیاسی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Senate Banking chair Tim Scott to ask Lutnick if U.S. was too slow to stop advanced Nvidia chips from reaching China",
+   "url": "https://www.cnbc.com/2026/12/17/tim-scott-lutnick-chip-exports-china.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-17T10:57: Senate Banking chair Tim Scott to ask Lutnick if U.S. was too slow to stop advanced Nvidia chips from reaching China. The article's own text: Sen. Tim Scott is set to ask Commerce Secretary Howard Lutnick if the U.S. acted fast enough to stop advanced Nvidia chips from reaching China. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Follow CNBC's live updates on Commerce Secretary Howard Lutnick's testimony Senate Banking Committee Chair Tim Scott , R-S.C., is set to press Commerce Secretary Howard Lutnick on Thursday over whether his department acted quickly enough to stop advanced Nvidia chips from reaching China through intermediaries. Lutnick backed out of a Dec. 10 hearing, a reversal Scott called \"troubling and potentially telling.\" Scott demanded that the Commerce Department preserve records related to Nvidia and Megaspeed , a Singapore-based company at the center of suspected chip diversion. Lutnick later agreed to a closed-door, transcribed interview on Dec. 17 before saying on X that he would testify publicly that day. The committee voted on Dec. 3 to authorize a subpoena if he did not appear voluntarily. \"Support for a nomination does not diminish our responsibility to exercise oversight,\" Scott said in prepared remarks released Thursday. \"Nor should legitimate oversight be interpreted as opposition to an administration or an…",
+   "checked": {
+    "at": "2026-12-17T20:13:40+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia adds nearly $200 billion in market value after Lutnick testimony",
+   "url": "https://cryptobriefing.com/nvidia-market-value-lutnick-testimony/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-17T19:35: Nvidia adds nearly $200 billion in market value after Lutnick testimony. The article's own text: Nvidia gained nearly $200 billion in market value after Commerce Secretary Lutnick said CEO Jensen Huang should not face indictment. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); Nvidia ’s market value rose by nearly $200 billion after Commerce Secretary Howard Lutnick’s testimony, Kalshi said in a post on X. Investors had expected bad news about the chipmaker. Instead, Lutnick’s remarks sounded closer to a character reference. Get this story, and everything we publish, as JSON tagged by asset. Built for apps, bots and AI agents. Lutnick testified before the Senate Banking Committee on December 17, 2026. The hearing covered how export controls have been handled and investigations into Nvidia’s ties to Megaspeed, a customer accused of diverting chips to China. Lutnick said indictments related to…",
+   "checked": {
+    "at": "2026-12-17T20:13:40+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia options did something interesting during Lutnick's testimony",
+   "url": "https://www.cnbc.com/2026/12/17/nvidia-options-did-something-interesting-during-lutnicks-testimony-.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-17T19:19: Nvidia options did something interesting during Lutnick's testimony. The article's own text: Traders' response to Commerce Secretary Howard Lutnick's testimony to congress could not be more different than during Nvidia CEO Jensen Huang's two weeks ago, judging by options flows around Nvidia",
+   "checked": {
+    "at": "2026-12-17T20:13:39+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia options volume ran 50% above average during Lutnick’s testimony",
+   "url": "https://cryptobriefing.com/nvidia-options-surge-lutnick-testimony/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-17T19:25: Nvidia options volume ran 50% above average during Lutnick’s testimony. The article's own text: Nvidia options volume surged 50% above average during Lutnick's testimony, dwarfing activity seen when CEO Jensen Huang faced Congress. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); Two congressional hearings, two weeks apart, drew two very different reactions from Nvidia options traders. During Commerce Secretary Howard Lutnick’s testimony to Congress, trading in Nvidia options ran 50% above its 30-day average, CNBC reported, citing Cboe data. About 5 million Nvidia options changed hands while Lutnick spoke. During CEO Jensen Huang’s own testimony, the number was just 2 million. Building an AI agent or a trading bot? Feed it Crypto Briefing: crypto and stock news as JSON, tagged by asset. Traders also bought more Nvidia call options during Lutnick’s appearance than during Huang’s. A call option is a…",
+   "checked": {
+    "at": "2026-12-17T20:13:40+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 6974.08 on 2026-12-16; change over 1 day: 1.17%; change over 1 week: -3.91%; change over 1 month: -5.97%; change over 1 year: 2.31%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T20:13:37+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 123.28 on 2026-12-16; change over 1 day: 3.41%; change over 1 week: -7.18%; change over 1 month: -21.05%; change over 1 year: -30.07%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T20:13:38+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 23.77 on 2026-12-16; change over 1 day: -6.42%; change over 1 week: 14.66%; change over 1 month: -6.64%; change over 1 year: 40.9%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T20:13:38+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Implied volatility",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Implied_volatility",
+   "date": "2026-11-05",
+   "excerpt": "In financial mathematics, the implied volatility (IV) of an option contract is that value of the volatility of the underlying instrument which, when input in an option pricing model, will return a theoretical value equal to the price of the option. A non-option financial instrument that has embedded optionality, such as an interest rate cap, can also have an implied volatility. Implied volatility, a forward-looking and subjective measure, differs from historical volatility because the latter is calculated from known past returns of a security. Implied volatility is also used as a predictor in models that forecast future realized volatility. To understand where implied volatility stands in terms of the underlying, implied volatility rank is used to understand its implied volatility from a one-year high and low IV.",
+   "checked": {
+    "at": "2026-12-17T20:13:40+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Volatility smile",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Volatility_smile",
+   "date": "2026-10-24",
+   "excerpt": "Volatility smiles are implied volatility patterns that arise in pricing financial options. It is a parameter that needs to be modified for the Black–Scholes formula to fit market prices. Generally, for a given expiration, options whose strike price differs substantially from the underlying asset's forward price tend to have prices that deviate from their expected prices using a constant-volatility model based on the at-the-money.",
+   "checked": {
+    "at": "2026-12-17T20:13:40+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The Price of Political Uncertainty: Theory and Evidence from the Option Market",
+   "url": "https://doi.org/10.1111/jofi.12406",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Bryan Kelly",
+    "Ľuboš Pástor",
+    "Pietro Veronesi"
+   ],
+   "date": "2016",
+   "cited_by": 929,
+   "excerpt": "We empirically analyze the pricing of political uncertainty, guided by a theoretical model of government policy choice. To isolate political uncertainty, we exploit its variation around national elections and global summits. We find that political uncertainty is priced in the equity option market as predicted by theory. Options whose lives span political events tend to be more expensive. Such options provide valuable protection against the price, variance, and tail risks associated with political events. This protection is more valuable in a weaker economy and amid higher political uncertainty. The effects of political uncertainty spill over across countries.",
+   "checked": {
+    "at": "2026-12-17T20:13:40+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Global Political Uncertainty and Asset Prices",
+   "url": "https://doi.org/10.1093/rfs/hhz087",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Jonathan Brogaard",
+    "Lili Dai",
+    "Phong T. H. Ngo"
+   ],
+   "date": "2019",
+   "cited_by": 245,
+   "excerpt": "We show that global political uncertainty, measured by the U.S. election cycle, on average, leads to a fall in equity returns in fifty non-U.S. countries. At the same time, market volatilities rise, local currencies depreciate, and sovereign bond returns increase. The effect of global political uncertainty on equity prices increases with the level of uncertainty in U.S. election outcomes and a country’s equity market exposure to foreign investors, but does not vary with the country’s international trade exposure. These findings suggest that global political uncertainty increases investors’ aggregate risk aversion, leading to a flight to safety.(JEL F30, F36, G12, G15, G18) Authors have furnished an Internet Appendix, which is available on the Oxford University Press Web site next to the link to the final published paper online.",
+   "checked": {
+    "at": "2026-12-17T20:13:40+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "High policy uncertainty and low implied market volatility: An academic puzzle?",
+   "url": "https://doi.org/10.1016/j.jfineco.2021.05.011",
+   "publisher": "Journal of Financial Economics",
+   "authors": [
+    "Jedrzej Pawel Bialkowski",
+    "Huong Dieu Dang",
+    "Xiaopeng Wei"
+   ],
+   "date": "2021",
+   "cited_by": 103,
+   "excerpt": "Motivated by the extremely low level of the CBOE VIX accompanied by the high level of U.S. economic policy uncertainty in the period of late 2016 to the end of 2017, we examine the factors affecting the relationship between market volatility and economic policy uncertainty in the United States and the United Kingdom. Our analysis shows that low-quality political signals, higher opinion divergence among investors, and exceptional equity market performance consistently weaken the positive relationship between implied market volatility and policy uncertainty. Our findings help to explain the divergence between the market volatility index and economic policy uncertainty post the 2016 U.S. presidential election and the UK Brexit referendum.",
+   "checked": {
+    "at": "2026-12-17T20:13:41+00:00",
+    "status": 302
+   },
+   "n": 12
+  }
+ ],
+ "words": 1041,
+ "read_min": 5,
+ "check": {
+  "supported": 26,
+  "partial": 5,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.8-flash": 1,
+  "gemini-3.5-flash": 2,
+  "gemini-3.6-flash": 3
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
