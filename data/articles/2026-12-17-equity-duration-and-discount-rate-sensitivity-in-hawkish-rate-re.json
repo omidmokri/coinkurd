@@ -1,0 +1,836 @@
+{
+ "slug": "2026-12-17-equity-duration-and-discount-rate-sensitivity-in-hawkish-rate-re",
+ "date": "2026-12-17",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-17T14:47:58+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX",
+  "MSFT",
+  "NVDA",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-16",
+   "close": 6974.08,
+   "chg_1d": 1.17,
+   "chg_1w": -3.91,
+   "chg_1m": -5.97,
+   "chg_1y": 2.31,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-16",
+   "close": 26252.68,
+   "chg_1d": 2.04,
+   "chg_1w": -2.23,
+   "chg_1m": -3.47,
+   "chg_1y": 4.73,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "MSFT",
+   "name": "Microsoft",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-16",
+   "close": 422.29,
+   "chg_1d": 0.0,
+   "chg_1w": -7.77,
+   "chg_1m": -18.48,
+   "chg_1y": -11.06,
+   "source": "Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-16",
+   "close": 123.28,
+   "chg_1d": 3.41,
+   "chg_1w": -7.18,
+   "chg_1m": -21.05,
+   "chg_1y": -30.07,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-16",
+   "close": 4.895,
+   "chg_1d": 1.16,
+   "chg_1w": -0.85,
+   "chg_1m": -4.41,
+   "chg_1y": 17.05,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-15",
+   "close": 4.84,
+   "chg_1m": -0.31,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9,
+     10
+    ],
+    []
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     15
+    ],
+    [
+     15
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     16
+    ],
+    [
+     17,
+     18
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [
+    3
+   ],
+   [
+    1
+   ]
+  ],
+  "mistakes": [
+   [
+    8
+   ],
+   [
+    4
+   ]
+  ],
+  "terms": [
+   [
+    7
+   ],
+   [
+    8
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "6974.08 × (12.0 × 0.25 ÷ 100)",
+      "result": "209.22",
+      "given": {
+       "hypothetical index duration (years)": 12.0,
+       "yield change (percentage points)": 0.25
+      }
+     }
+    ],
+    [
+     {
+      "expr": "6974.08 - (6974.08 × 12.0 × 0.25 ÷ 100)",
+      "result": "6764.86",
+      "given": {
+       "hypothetical index duration (years)": 12.0,
+       "yield change (percentage points)": 0.25
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Equity Duration and Discount Rate Sensitivity in Hawkish Rate Regimes",
+   "dek": "Learn how cash-flow timing determines equity vulnerability as benchmark interest rates rise and how traders measure equity portfolio duration across growth and value sectors.",
+   "sections": [
+    {
+     "h": "1. Current Market Context: Yield Pressures and Equity Downside",
+     "t": [
+      "The US 10-year Treasury yield closed at 4.895%.",
+      "Equity markets are reflecting this monetary pressure, with the S&P 500 tracking toward booking monthly losses in each of the final four months of the year for the first time since 1941.",
+      "Market expectations indicate sustained rate pressure. Fed funds futures traded on Kalshi reflect a 78.1% probability of a 25 basis point rate hike at the January 27, 2027 Federal Reserve meeting, pushing above the current target range of 4.0–4.25%.",
+      "Central banks outside the United States are taking parallel hawkish steps. Markets price close to an 80% chance of a quarter-point rate hike from the Bank of England to 4.25%, while the European Central Bank is expected to raise its key interest rate to 2.75%.",
+      "Over the past month, Microsoft declined -18.48% to 422.29, while Nvidia fell -21.05% to 123.28."
+     ]
+    },
+    {
+     "h": "2. The Theoretical Framework: Defining Equity Duration",
+     "t": [
+      "Duration measures the weighted average time until an asset's expected cash flows are received, serving as a primary metric for price sensitivity relative to shifts in interest rate yields.",
+      "In discounted cash flow valuation models, enterprise value is calculated by discounting projected future free cash flows to their present value. Terminal value frequently accounts for a substantial proportion of total valuation and exhibits extreme sensitivity to discount rate changes.",
+      "The cost of capital establishes the required return threshold that investors demand for holding financial assets. Under the capital asset pricing model, this required return scales directly with the baseline risk-free rate.",
+      "When discount rates rise, the present value of cash flows scheduled for distant years collapses more rapidly than cash flows expected in near periods. Consequently, growth companies whose cash flows are concentrated in distant horizons possess long equity duration, making them disproportionately vulnerable to interest rate increases."
+     ]
+    },
+    {
+     "h": "3. Academic Evidence: How Cash-Flow Timing Drives Discount Rate Sensitivity",
+     "t": [
+      "An empirical study published in the Journal of Economics Finance and Administrative Science analyzed non-financial firms listed in the DJIA30 and NASDAQ100 from 1999 to 2016 using a stock duration model. The authors documented cointegration between stock prices, real interest rates, and inflation rates.",
+      "A study in the Review of Financial Studies demonstrated how managerial equity incentives and stock vesting schedules affect real corporate investment. Scheduled equity vesting was found to coincide with a decline in the growth of research and development and capital expenditure.",
+      "A paper in The Accounting Review examined corporate equity incentives using data over the 1993–2000 time period, demonstrating that managers with high equity incentives are more likely to report earnings that meet or just beat analysts' forecasts.",
+      "Empirical research into private equity returns from 1994 to 2015, published in The Journal of Finance, decomposed returns into a component due to traded factors and a time-varying private equity premium not spanned by publicly traded factors."
+     ]
+    },
+    {
+     "h": "4. Practical Application: Measuring Implied Portfolio Duration Today",
+     "t": [
+      "Traders can evaluate equity risk in a rising yield environment by applying duration sensitivity models to individual positions and broad indices.",
+      "Categorize assets into short-duration cash generators with high current dividend yields and long-duration growth assets that rely heavily on terminal value assumptions.",
+      "Calculate the implied modified duration of equity positions using cash-flow weighting or dividend discount sensitivity estimates.",
+      "Compute portfolio price sensitivity to potential shifts in benchmark bond yields using the duration multiplier formula.",
+      "Monitoring the percentage shift in benchmark yields alongside broad market index levels allows portfolio managers to hedge long-duration equity positions before interest rate decisions occur."
+     ]
+    },
+    {
+     "h": "5. Worked Example: Calculating Equity Duration and Price Impact on Today's Yield Shift",
+     "t": [
+      "To evaluate how higher benchmark yields impact equity portfolio values, consider a trader holding a hypothetical equity portfolio focused on high-growth technology securities.",
+      "Applying this duration calculation to the S&P 500 index, which closed at 6974.08, an assumed index duration of 12.0 years subjected to a 0.25 percentage point yield hike results in an estimated benchmark decline of 209.22 points.",
+      "Subtracting this point loss from the closing price of 6974.08 yields an adjusted theoretical S&P 500 index level of 6764.86."
+     ]
+    },
+    {
+     "h": "6. Risk Management and Common Valuation Pitfalls",
+     "t": [
+      "Managing equity exposure during central bank rate hike cycles requires recognizing valuation risks that standard price metrics often obscure.",
+      "Treating equities as zero-duration instruments during rate hike regimes creates severe downside exposure, as long-duration technology equities suffer significant valuation contraction when yields rise.",
+      "Software equities are highlighted by some market analysts as potential comeback candidates.",
+      "Market warnings note that bond investors face uncompensated deficit risks and the AI debt market is shaky."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the average cash-flow horizon for each equity holding in your portfolio.",
+    "Estimate modified duration metrics to quantify sensitivity to shifts in benchmark interest rates.",
+    "Monitor central bank target rate probabilities and futures market pricing prior to key policy dates.",
+    "Stress-test portfolio equity valuations against incremental increases in 10-year Treasury yields."
+   ],
+   "mistakes": [
+    "Ignoring the impact of terminal value discount rates when evaluating long-term corporate cash flows.",
+    "Failing to account for global central bank rate alignment across major economic regions."
+   ],
+   "terms": [
+    [
+     "Equity Duration",
+     "A measure of the weighted average timing of a financial asset's fixed cash flows and its price sensitivity to yield changes."
+    ],
+    [
+     "Discounted Cash Flow",
+     "A valuation methodology that calculates the present value of expected future cash flows using a required discount rate."
+    ],
+    [
+     "Capital Asset Pricing Model",
+     "A financial model used to determine the required rate of return for an asset based on its sensitivity to systematic risk and the risk-free rate."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "دیوریشن سهام و حساسیت نرخ تنزیل در رژیم‌های انقباضی نرخ بهره",
+   "dek": "بیاموزید که چگونه زمان‌بندی جریان نقدی، آسیب‌پذیری سهام را با افزایش نرخ‌های بهره پایه تعیین می‌کند و معامله‌گران چگونه دیوریشن پرتفوی سهام را در بخش‌های رشدی و ارزشی اندازه‌گیری می‌کنند.",
+   "sections": [
+    {
+     "h": "۱. بافتار کنونی بازار: فشارهای بازدهی و افت بازار سهام",
+     "t": [
+      "بازدهی اوراق ۱۰ ساله خزانه داری آمریکا در 4.895% بسته شد.",
+      "بازارهای سهام در حال انعکاس این فشار پولی هستند؛ به‌طوری‌که شاخص S&P 500 در مسیر ثبت زیان‌های ماهانه در هر چهار ماه پایانی سال برای اولین بار از سال ۱۹۴۱ قرار دارد.",
+      "انتظارات بازار نشان‌دهنده فشار مداوم نرخ بهره است. معاملات آتی نرخ بهره فدرال رزرو در Kalshi احتمال 78.1% را برای افزایش ۲۵ نقطه پایه‌ای نرخ بهره در جلسه ۲۷ ژانویه ۲۰۲۷ فدرال رزرو منعکس می‌کند که نرخ را به بالاتر از محدوده هدف کنونی 4.0–4.25% می‌رساند.",
+      "بانک‌های مرکزی خارج از ایالات متحده نیز اقدامات انقباضی موازی انجام می‌دهند. بازارها احتمال نزدیک به ۸۰ درصدی را برای افزایش ربع واحدی نرخ بهره توسط بانک مرکزی انگلستان تا 4.25% قیمت‌گذاری می‌کنند، در حالی که انتظار می‌رود بانک مرکزی اروپا نرخ بهره کلیدی خود را به 2.75% افزایش دهد.",
+      "طی ماه گذشته، Microsoft با افت -18.48% به 422.29 رسید، در حالی که Nvidia با کاهش -21.05% به 123.28 افت کرد."
+     ]
+    },
+    {
+     "h": "۲. چارچوب نظری: تعریف دیوریشن سهام",
+     "t": [
+      "دیوریشن، میانگین موزون زمان تا دریافت جریان‌های نقدی متوقع یک دارایی را می‌سنجد و به عنوان معیاری اصلی برای حساسیت قیمت نسبت به تغییرات بازدهی نرخ بهره عمل می‌کند.",
+      "در مدل‌های ارزشیابی جریان نقدی تنزیل‌شده، ارزش شرکت از طریق تنزیل جریان‌های نقدی آزاد آینده به ارزش کنونی آن‌ها محاسبه می‌شود. ارزش دفتری نهایی (ارزش پایانی) غالباً بخش عمده‌ای از ارزش‌گذاری کل را تشکیل می‌دهد و حساسیت شدیدی نسبت به تغییرات نرخ تنزیل نشان می‌دهد.",
+      "هزینه سرمایه، آستانه بازده مورد انتظار را تعیین می‌کند که سرمایه‌گذاران برای نگهداری دارایی‌های مالی مطالبه می‌کنند. طبق مدل قیمت‌گذاری دارایی‌های سرمایه‌ای، این بازده مورد انتظار مستقیماً با نرخ بدون ریسک پایه تغییر می‌کند.",
+      "هنگامی که نرخ‌های تنزیل افزایش می‌یابند، ارزش کنونی جریان‌های نقدی برنامه‌ریزی‌شده برای سال‌های دور، سریع‌تر از جریان‌های نقدی مورد انتظار در دوره‌های نزدیک سقوط می‌کند. در نتیجه، شرکت‌های رشدی که جریان‌های نقدی آن‌ها در افق‌های زمانی دور متمرکز است، دارای دیوریشن سهام طولانی (long) هستند که آن‌ها را به طرز نامتناسبی در برابر افزایش نرخ بهره آسیب‌پذیر می‌سازد."
+     ]
+    },
+    {
+     "h": "۳. شواهد آکادمیک: چگونه زمان‌بندی جریان نقدی حساسیت نرخ تنزیل را هدایت می‌کند",
+     "t": [
+      "یک مطالعه تجربی منتشر شده در Journal of Economics Finance and Administrative Science، شرکت‌های غیرمالی فهرست‌شده در DJIA30 و NASDAQ100 را از سال ۱۹۹۹ تا ۲۰۱۶ با استفاده از مدل دیوریشن سهام تحلیل کرد. نویسندگان هم‌انباشتگی میان قیمت سهام، نرخ‌های بهره واقعی و نرخ‌های تورم را مستند کردند.",
+      "مطالعه‌ای در Review of Financial Studies نشان داد که چگونه مشوق‌های سهام مدیریتی و جدول‌های زمان‌بندی تعلق سهام بر سرمایه‌گذاری واقعی شرکتی تاثیر می‌گذارند. مشخص شد که تعلق برنامه‌ریزی‌شده سهام با کاهش رشد تحقیق و توسعه و هزینه‌های سرمایه‌ای هم‌زمان است.",
+      "مقاله دیگری در The Accounting Review به بررسی مشوق‌های سهام شرکتی با استفاده از داده‌های دوره زمانی ۱۹۹۳ تا ۲۰۰۰ پرداخت و نشان داد مدیرانی که دارای مشوق‌های سهام بالا هستند، احتمال بیشتری دارد سودهایی را گزارش کنند که پیش‌بینی‌های تحلیل‌گران را برآورده کرده یا به سختی از آن عبور می‌کند.",
+      "تحقیقات تجربی بر روی بازدهی صندوق‌های سهام اختصاصی (Private Equity) از سال ۱۹۹۴ تا ۲۰۱۵، منتشر شده در The Journal of Finance، بازدهی‌ها را به مولفه‌ای ناشی از فاکتورهای معامله‌شده و یک پریمیوم سهام اختصاصی متغیر با زمان که توسط فاکتورهای معامله‌شده عمومی پوشش داده نمی‌شود، تفکیک کرد."
+     ]
+    },
+    {
+     "h": "۴. کاربرد عملی: اندازه‌گیری دیوریشن ضمنی پرتفوی در شرایط کنونی",
+     "t": [
+      "معامله‌گران می‌توانند ریسک سهام را در محیط بازدهی‌های رو به رشد، با اعمال مدل‌های حساسیت دیوریشن بر موقعیت‌های فردی و شاخص‌های کلان ارزیابی کنند.",
+      "دارایی‌ها را به مولدهای نقدینگی با دیوریشن کوتاه (short) و بازده نقدی بالا، و دارایی‌های رشدی با دیوریشن بلند (long) که اتکای شدیدی به فرضیات ارزش پایانی دارند، دسته‌بندی کنید.",
+      "دیوریشن تعدیل‌شده ضمنی موقعیت‌های سهام را با استفاده از وزن‌دهی جریان نقدی یا تخمین‌های حساسیت تنزیل سود نقدی محاسبه کنید.",
+      "حساسیت قیمتی پرتفوی را نسبت به تغییرات احتمالی در بازدهی اوراق قرضه پایه با استفاده از فرمول ضریب دیوریشن محاسبه کنید.",
+      "پایش تغییرات درصدی در بازدهی اوراق پایه در کنار سطوح شاخص‌های کلان بازار به مدیران پرتفوی اجازه می‌دهد تا موقعیت‌های سهام با دیوریشن بلند را قبل از اتخاذ تصمیمات نرخ بهره پوشش ریسک (Hedge) دهند."
+     ]
+    },
+    {
+     "h": "۵. مثال عملی: محاسبه دیوریشن سهام و تاثیر قیمتی آن بر تغییرات بازدهی امروز",
+     "t": [
+      "برای ارزیابی نحوه تاثیر بازدهی‌های پایه بالاتر بر ارزش پرتفوی سهام، معامله‌گری را در نظر بگیرید که یک پرتفوی سهام فرضی با تمرکز بر اوراق بهادار فناوری پررشد دارد.",
+      "با اعمال این محاسبه دیوریشن بر شاخص S&P 500 که در 6974.08 بسته شد، دیوریشن مفروض 12.0 ساله شاخص تحت تاثیر افزایش 0.25 percentage point بازدهی، منجر به افت تخمینی 209.22 نقطه‌ای شاخص پایه می‌شود.",
+      "با کسر این افت نقطه‌ای از قیمت پایانی 6974.08، سطح تئوریک تعدیل‌شده شاخص S&P 500 به میزان 6764.86 به دست می‌آید."
+     ]
+    },
+    {
+     "h": "۶. مدیریت ریسک و دام‌های رایج ارزشیابی",
+     "t": [
+      "مدیریت ریسک سهام در طول دوره‌های افزایش نرخ بهره توسط بانک مرکزی نیازمند شناخت ریسک‌های ارزشیابی است که معیارهای قیمتی استاندارد اغلب آن‌ها را پنهان می‌کنند.",
+      "فرض کردن سهام به عنوان ابزارهای با دیوریشن صفر در رژیم‌های افزایش نرخ بهره، ریسک افت شدیدی ایجاد می‌کند، زیرا سهام فناوری با دیوریشن بلند با افزایش بازدهی‌ها دچار انقباض شدید ارزش‌گذاری می‌شوند.",
+      "سهام نرم‌افزاری توسط برخی از تحلیل‌گران بازار به عنوان کاندیداهای احتمالی بازگشت (Comeback) مطرح می‌شوند.",
+      "هشدارهای بازار خاطرنشان می‌کنند که سرمایه‌گذاران اوراق قرضه با ریسک‌های کسری جبران‌نشده مواجه هستند و بازار بدهی حوزه هوش مصنوعی متزلزل است."
+     ]
+    }
+   ],
+   "checklist": [
+    "افق زمانی میانگین جریان نقدی را برای هر دارایی سهامی در پرتفوی خود محاسبه کنید.",
+    "معیارهای دیوریشن تعدیل‌شده را برای کمی‌سازی حساسیت نسبت به تغییرات نرخ بهره پایه برآورد کنید.",
+    "احتمالات نرخ هدف بانک مرکزی و قیمت‌گذاری بازار آتی را قبل از تاریخ‌های کلیدی سیاست‌گذاری پایش کنید.",
+    "ارزش‌گذاری سهام پرتفوی را در برابر افزایش‌های تدریجی بازدهی اوراق ۱۰ ساله خزانه داری آزمون بحران (Stress-test) کنید."
+   ],
+   "mistakes": [
+    "نادیده گرفتن تاثیر نرخ‌های تنزیل ارزش پایانی هنگام ارزیابی جریان‌های نقدی بلندمدت شرکتی.",
+    "عدم در نظر گرفتن هم‌راستایی نرخ بهره بانک‌های مرکزی جهانی در مناطق عمده اقتصادی."
+   ],
+   "terms": [
+    [
+     "Equity Duration",
+     "معیاری از میانگین موزون زمان‌بندی جریان‌های نقدی ثابت یک دارایی مالی و حساسیت قیمتی آن نسبت به تغییرات بازدهی."
+    ],
+    [
+     "Discounted Cash Flow",
+     "روش‌شناسی ارزش‌گذاری که ارزش کنونی جریان‌های نقدی متوقع آینده را با استفاده از نرخ تنزیل مورد نیاز محاسبه می‌کند."
+    ],
+    [
+     "Capital Asset Pricing Model",
+     "مدل مالی مورد استفاده برای تعیین نرخ بازده مورد نیاز برای یک دارایی بر اساس حساسیت آن به ریسک سیستماتیک و نرخ بدون ریسک."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دیورەیشنی پشکەکان و هەستیاریی ڕێژەی داشکاندن لە ڕژێمە توندەکانی ڕێژەی سووددا",
+   "dek": "فێربە چۆن کاتی ڕەوتی نەقدی زیانپێگەیشتنی پشکەکان دیاری دەکات لەگەڵ بەرزبوونەوەی ڕێژەی سوودی پێوەر، و چۆن بازرگانان دیورەیشنی پۆرتفۆلیۆی پشکەکان لە کەرتەکانی گەشە و بەهادا دەپێون.",
+   "sections": [
+    {
+     "h": "١. ساتی ئێستای بازار: پەستانەکانی داھات و دابەزینی پشکەکان",
+     "t": [
+      "داهاتی سەنەدی ١٠ ساڵەی گەنجینەی ئەمریکا لە 4.895% داخرا.",
+      "بازاڕەکانی پشک ئەم پەستانە نەقدییە ڕەنگ دەدەنەوە، بە شێوەیەک S&P 500 بەرەو ئەوە دەچێت زیانی مانگانە لە هەر چوار مانگی کۆتایی ساڵدا تۆمار بکات بۆ یەکەم جار لە دوای ساڵی 1941ـەوە.",
+      "چاوەڕوانییەکانی بازاڕ ئاماژە بە بەردەوامیی پەستانی ڕێژەی سوود دەکەن. گرێبەستەکانی داهاتووی Fed funds کە لە Kalshi بازرگانییان پێوە دەکرێت، ئەگەری 78.1% نیشان دەدەن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027ی ئەنجومەنی یەدەگی فیدراڵی، کە تێپەڕاندنی مەودای ئامانجی ئێستای 4.0–4.25%ـە.",
+      "بانکە ناوەندییەکانی دەرەوەی ویلایەتە یەکگرتووەکان هەنگاوی توندی هاوشێوە دەنێن. بازاڕەکان ئەگەری نزیکەی 80% دادەنێن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی چارەکە خاڵێک لەلایەن Bank of England بۆ 4.25%، لە کاتێکدا چاوەڕوان دەکرێت European Central Bank ڕێژەی سوودی سەرەکیی خۆی بۆ 2.75% بەرز بکاتەوە.",
+      "لە مانگی ڕابردوودا، Microsoft بە ڕێژەی -18.48% دابەزی بۆ 422.29، لە کاتێکدا Nvidia بە ڕێژەی -21.05% دابەزی بۆ 123.28."
+     ]
+    },
+    {
+     "h": "٢. چوارچێوەی تیۆری: پێناسەکردنی دیورەیشنی پشکەکان",
+     "t": [
+      "دیورەیشن تێکڕای کاتی کێشدار تا وەرگرتنی ڕەوتە نەقدییە چاوەڕوانکراوەکانی سەرمایەیەک دەپێوێت، و وەک پێوەرێکی سەرەکی بۆ هەستیاریی نرخ بەرامبەر بە گۆڕانکارییەکانی داهاتی ڕێژەی سوود خزمەت دەکات.",
+      "لە مودێلەکانی هەڵسەنگاندنی ڕەوتی نەقدی داشکێندراودا (DCF)، بەهای کۆمپانیاکان لە ڕێگەی داشکاندنی ڕەوتە نەقدییە ئازادەکانی داهاتووەوە بۆ بەهای ئێستایان حیساب دەکرێت. بەهای کۆتایی (Terminal value) زۆرجار ڕێژەیەکی بەرچاو لە کۆی هەڵسەنگاندن پێکدەهێنێت و هەستیارییەکی توند بۆ گۆڕانکارییەکانی ڕێژەی داشکاندن نیشان دەدات.",
+      "تێچووی سەرمایە، ئاستی داواکراوی گەڕانەوە دیاری دەکات کە وەبەرهێنەران داوای دەکەن بۆ ڕاگرتنی داراییەکان. لە ژێر مودێلی تسعیرکردنی سەرمایەی داراییدا (CAPM)، ئەم گەڕانەوە داواکراوە بە شێوەیەکی ڕاستەوخۆ لەگەڵ ڕێژەی بنەڕەتیی بێ‌مەترسیدا دەگۆڕێت.",
+      "کاتێک ڕێژەی داشکاندن بەرز دەبێتەوە، بەهای ئێستای ڕەوتە نەقدییەکانی ساڵانی دوور بە خێراییەکی زۆرتر لەوانەی ساڵانی نزیک دادەبەزێت. لە ئەنجامدا، کۆمپانیاکانی گەشە کە ڕەوتە نەقدییەکانیان لە ئاسۆ دوورەکاندا چڕ بووەتەوە، دیورەیشنی پشکی درێژیان هەیە، کە ئەمەش بە شێوەیەکی ناگونجاو لە بەرامبەر بەرزبوونەوەی ڕێژەی سووددا لاوازیان دەکات."
+     ]
+    },
+    {
+     "h": "٣. بەڵگەی ئەکادیمی: چۆن کاتی ڕەوتی نەقدی دەبێتە هۆی هەستیاریی ڕێژەی داشکاندن",
+     "t": [
+      "تۆژینەوەیەکی پراکتیکی کە لە Journal of Economics Finance and Administrative Science بڵاوکراوەتەوە، شیکاری بۆ کۆمپانیا نا-داراییەکانی لێستکراو لە DJIA30 و NASDAQ100 لە ساڵی 1999 تا 2016 کردووە بە بەکارهێنانی مودێلی دیورەیشنی پشک. توێژەران هاو-تێکەڵبوونیان (cointegration) لە نێوان نرخی پشکەکان، ڕێژەی سوودی ڕاستەقینە، و ڕێژەی هەڵئاوساندا بەڵگەدار کردووە.",
+      "توێژینەوەیەک لە Review of Financial Studies نیشانی دا چۆن هاندەرە پشکییەکانی بەڕێوەبردن و خشتەی مافی بەدەستهێنانی پشکەکان (vesting) کاریگەری لەسەر وەبەرهێنانی ڕاستەقینەی کۆمپانیاکان دادەنێن. دەرکەوتووە کە بەدەستهێنانی دیاریکراوی پشکەکان هاوكاتە لەگەڵ دابەزین لە گەشەی توێژینەوە و پەرەپێدان (R&D) و خەرجییە سەرمایەیییەکاندا.",
+      "توێژینەوەیەک لە The Accounting Review پشکنینی بۆ هاندەرە پشکییەکانی کۆمپانیاکان کردووە بە بەکارهێنانی داتاکانی سەردەمی 1993–2000، و سەلماندوویەتی کە ئەو بەڕێوەبەرانەی هاندەری پشکی بەرزیان هەیە، زیاتر ئەگەری ئەوەیان هەیە قازانجێک ڕابگەیەنن کە بگاتە پێشبینییەکانی شیکەرەوان یاخود کەمێک تێیان پەڕێنێت.",
+      "توێژینەوەی پراکتیکی لەسەر گەڕانەوەی سەرمایەی تایبەت (Private Equity) لە ساڵی 1994 تا 2015، کە لە The Journal of Finance بڵاوکراوەتەوە، گەڕانەوەکانی دابەش کردووە بۆ پێکهاتەیەک بەهۆی فاکتەرە بازرگانیپێکراوەکان و پاداشتی سەرمایەی تایبەتی متغیر لە کاتدا کە بە فاکتەرە گشتییە بازرگانیپێکراوەکان داپۆشراو نییە."
+     ]
+    },
+    {
+     "h": "٤. جێبەجێکردنی پراکتیکی: پێوانی دیورەیشنی شاراوەی پۆرتفۆلیۆ لە ئێستادا",
+     "t": [
+      "بازرگانان دەتوانن مەترسیی پشکەکان لە ژینگەی بەرزبوونەوەی داهاتدا هەڵسەنگێنن بە جێبەجێکردنی مودێلەکانی هەستیاریی دیورەیشن بۆ پۆزیشنە تاکەکەسییەکان و پێوەرە گشتییەکان.",
+      "پۆلێنکردنی سەرمایەکان بۆ دروستکەرانی نەقدی کورت-دیورەیشن بە داهاتی بەرزی ئێستای قازانجی دابەشکراو، و سەرمایەکانی گەشەی درێژ-دیورەیشن کە بە توندی پشتیان بە سەلماندنەکانی بەهای کۆتایی بەستووە.",
+      "حیسابکردنی دیورەیشنی دەستکاریکراوی (modified duration) شاراوەی پۆزیشنەکانی پشک بە بەکارهێنانی کێشکردنی ڕەوتی نەقدی یان خەمڵاندنەکانی هەستیاریی داشکاندنی قازانجی دابەشکراو.",
+      "دەرهێنانی هەستیاریی نرخی پۆرتفۆلیۆ بۆ گۆڕانکارییە ئەگەرییەکان لە داهاتی سەنەدە پێوەرەکاندا بە بەکارهێنانی هاوکێشەی جارانکراوی دیورەیشن.",
+      "چاودێریکردنی گۆڕانکاریی ڕێژەی سەدی لە داهاتە پێوەرەکاندا لەگەڵ ئاستی پێوەرە گشتییەکانی بازاڕ، ڕێگە بە بەڕێوەبەرانی پۆرتفۆلیۆ دەدات پۆزیشنە پشکییە درێژ-دیورەیشنەکان بەرگری بپۆشن (hedge) پێش ئەوەی بڕیارەکانی ڕێژەی سوود دەربچن."
+     ]
+    },
+    {
+     "h": "٥. نموونەی ڕوونکردنەوەی کردارەکان: حیسابکردنی دیورەیشنی پشک و کاریگەریی نرخ لەسەر گۆڕانکاریی داهاتی ئەمڕۆ",
+     "t": [
+      "بۆ هەڵسەنگاندنی چۆنیەتی کاریگەریی داهاتە پێوەرە بەرزەکان لەسەر بەهای پۆرتفۆلیۆی پشکەکان، بەراوردی بازرگانێک بکە کە پۆرتفۆلیۆیەکی فەرزیی پشکی ڕاگرتووە کە سەرنجی لەسەر پەڕەکانی تەکنۆلۆژیای گەشەی بەرزە.",
+      "جێبەجێکردنی ئەم حیسابکردنەی دیورەیشن لەسەر پێوەری S&P 500 کە لە 6974.08 داخرا، بە گریمانەکردنی دیورەیشنی پێوەرەکە بە 12.0 ساڵ و لەژێر بەرزبوونەوەی داهات بە بڕی 0.25 خاڵی سەدی، دەبێتە هۆی دابەزینی پێشبینیکراوی پێوەرەکە بە بڕی 209.22 خاڵ.",
+      "دەرکردنی ئەم لەدەستدانی خاڵە لە نرخی داخستنی 6974.08 ئاستی تیۆریی دەستکاریکراوی پێوەری S&P 500 دەدات بە 6764.86."
+     ]
+    },
+    {
+     "h": "٦. بەڕێوەبردنی مەترسی و هەڵە باوەکانی هەڵسەنگاندن",
+     "t": [
+      "بەڕێوەبردنی ڕووبەڕووبوونەوەی پشکەکان لە کاتی خولەکانی بەرزکردنەوەی ڕێژەی سوودی بانکە ناوەندییەکاندا پێویستی بە ناسینی مەترسییەکانی هەڵسەنگاندن هەیە کە پێوەرە ئاساییەکانی نرخ زۆرجار شاراوەی دەکەن.",
+      "مامەڵەکردن لەگەڵ پشکەکان وەک ئامرازی دیورەیشن-سفر لە کاتی ڕژێمەکانی بەرزکردنەوەی ڕێژەی سووددا، زیانپێگەیشتنێکی توندی دابەزین دروست دەکات، چونکە پشکە تەکنۆلۆژییە درێژ-دیورەیشنەکان بەدەست گرژبوونی بەرچاوی هەڵسەنگاندنەوە دەناڵێنن کاتێک داهاتەکان بەرز دەبنەوە.",
+      "پشکەکانی سۆفتوێر لەلایەن هەندێک شیکەرەوەی بازاڕەوە وەک کاندیدی گەڕانەوەی ئەگەری ئاماژەیان پێ دەکرێت.",
+      "ئاگادارییەکانی بازاڕ ئاماژە بەوە دەکەن کە وەبەرهێنەرانی سەنەد ڕووبەڕووی مەترسیی کورتهێنانی بێ‌قەرەبوو دەبنەوە و بازاڕی قەرزی زیرەکیی دەستکرد ناڕەقە."
+     ]
+    }
+   ],
+   "checklist": [
+    "حیسابکردنی تێکڕای ئاسۆی ڕەوتی نەقدی بۆ هەر داراییەکی پشک لە پۆرتفۆلیۆکەتدا.",
+    "خەمڵاندنی پێوەرەکانی دیورەیشنی دەستکاریکراو بۆ دیاریکردنی بڕی هەستیاری بەرامبەر گۆڕانکاری لە ڕێژەی سوودی پێوەردا.",
+    "چاودێریکردنی ئەگەری ڕێژەی ئامانجی بانکە ناوەندییەکان و تسعیرکردنی بازاڕی گرێبەستەکانی داهاتوو پێش بەروارە سەرەکییەکانی سیاستەکان.",
+    "تەقەببوڵکردنی فشار (Stress-test) بۆ هەڵسەنگاندنی پشکەکانی پۆرتفۆلیۆ بەرامبەر بەرزبوونەوە پلەبەپلەکانی داهاتی سەنەدی ١٠ ساڵەی گەنجینە."
+   ],
+   "mistakes": [
+    "پشتگوێخستنی کاریگەریی ڕێژەی داشکاندنی بەهای کۆتایی لە کاتی هەڵسەنگاندنی ڕەوتە نەقدییە درێژخایەنەکانی کۆمپانیاکاندا.",
+    "فەشەلهێنان لە لەبەرچاوگرتنی هاوڕێکخستنی ڕێژەی سوودی بانکە ناوەندییە جیهانییەکان لە سەرانسەری ناوچە ئابوورییە سەرەکییەکاندا."
+   ],
+   "terms": [
+    [
+     "Equity Duration",
+     "پێوەرێکە بۆ تێکڕای کێشداربووی کاتی ڕەوتە نەقدییە جێگیرەکانی سەرمایەیەکی دارایی و هەستیاریی نرخەکەی بەرامبەر بە گۆڕانکارییەکانی داهات."
+    ],
+    [
+     "Discounted Cash Flow",
+     "میتۆدۆلۆجییەکی هەڵسەنگاندنە کە بەهای ئێستای ڕەوتە نەقدییە چاوەڕوانکراوەکانی داهاتوو حیساب دەکات بە بەکارهێنانی ڕێژەیەکی داواکراوی داشکاندن."
+    ],
+    [
+     "Capital Asset Pricing Model",
+     "مودێلێکی داراییە بەکاردێت بۆ دیاریکردنی ڕێژەی داواکراوی گەڕانەوە بۆ سەرمایەیەک بەپێی هەستیارییەکەی بۆ مەترسیی سیستەمی و ڕێژەی بێ‌مەترسی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.895 on 2026-12-16; change over 1 day: 1.16%; change over 1 week: -0.85%; change over 1 month: -4.41%; change over 1 year: 17.05%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T14:39:30+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "For the first time since 1941, the S&P 500 is on pace to book losses in each of the final four months of a year",
+   "url": "https://www.marketwatch.com/story/for-the-first-time-since-1941-the-s-p-500-is-on-pace-to-book-losses-in-each-of-the-final-four-months-of-a-year-55e93c38?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by MarketWatch on 2026-12-16T21:41: For the first time since 1941, the S&P 500 is on pace to book losses in each of the final four months of a year",
+   "checked": {
+    "at": "2026-12-17T14:39:51+00:00",
+    "status": 401
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-17",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 78.1, \"hold\": 19.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 56.2, \"hold\": 36.3, \"cut 25bp\": 3.5}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-17T14:39:50+00:00",
+    "status": 429
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Europe’s major central banks poised to follow the Fed with year-end rate hikes",
+   "url": "https://www.cnbc.com/2026/12/16/bank-of-england-ecb-interest-rate-decisions-december-2026.html",
+   "publisher": "CNBC Economy",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by CNBC Economy on 2026-12-17T00:01: Europe’s major central banks poised to follow the Fed with year-end rate hikes. The article's own text: Markets expect quarter-point hikes from the Bank of England and ECB on Thursday, taking their key rates to 4.25% and 2.75%, respectively. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Two major central banks are expected to follow the Federal Reserve with interest rate hikes on Thursday, as energy costs keep inflation elevated. Policymakers at the Bank of England and the European Central Bank, or ECB, are set to reveal their final monetary policy decisions of the year at 7 a.m. ET and 8.15 a.m. ET respectively. On Wednesday, markets were pricing in close to an 80% chance that the Bank of England will raise its key interest rate by 25 basis points at its December meeting, which would be its second hike of the year. A quarter-point hike would take the Bank of England's Bank Rate to 4.25%. It lifted rates in November for the first time since 2023, as it warned that U.K. inflation was expected to reach near 5% by mid-2027. The U.K.'s annual inflation rate remained static at 3.6% in November, lower than expected but well above the Bank of England's 2% target. Britain, a net energy importer, is vulnerable to external shocks like those seen in the wake of Russia's full-scale invasion of Ukraine and the…",
+   "checked": {
+    "at": "2026-12-17T14:39:51+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Microsoft — Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "Microsoft (USD), source Microsoft · Yahoo Finance: daily close 422.29 on 2026-12-16; change over 1 day: 0.0%; change over 1 week: -7.77%; change over 1 month: -18.48%; change over 1 year: -11.06%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T14:39:29+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 123.28 on 2026-12-16; change over 1 day: 3.41%; change over 1 week: -7.18%; change over 1 month: -21.05%; change over 1 year: -30.07%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T14:39:30+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Duration (finance)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Duration_(finance)",
+   "date": "2026-12-08",
+   "excerpt": "In finance, the duration of a financial asset that consists of fixed cash flows, such as a bond, is the weighted average of the times until those fixed cash flows are received. When the price of an asset is considered as a function of yield, duration also measures the price sensitivity to yield, the rate of change of price with respect to yield, or the percentage change in price for a parallel shift in yields.",
+   "checked": {
+    "at": "2026-12-17T14:39:52+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Discounted cash flow",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Discounted_cash_flow",
+   "date": "2026-12-04",
+   "excerpt": "The discounted cash flow (DCF) analysis, in financial analysis, is a method used to value a security, project, company, or asset, that incorporates the time value of money. Discounted cash flow analysis is widely used in investment finance, real estate development, corporate financial management, actuarial science, and patent valuation. Terminal value often represents a large share of total value and is highly sensitive to growth and discount rate assumptions. Enterprise DCF commonly uses free cash flow to the firm and a continuing value beyond the explicit forecast horizon. Used in industry as early as the 1800s, it was widely discussed in financial economics in the 1960s, and U.S. courts began employing the concept in the 1980s and 1990s.",
+   "checked": {
+    "at": "2026-12-17T14:39:53+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Cost of capital",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cost_of_capital",
+   "date": "2026-12-02",
+   "excerpt": "In economics and accounting, the cost of capital is the cost of a company's funds, or from an investor's point of view is \"the required rate of return on a portfolio company's existing securities\". It is used to evaluate new projects of a company. It is the minimum return that investors expect for providing capital to the company, thus setting a benchmark that a new project has to meet.",
+   "checked": {
+    "at": "2026-12-17T14:39:53+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Capital asset pricing model",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Capital_asset_pricing_model",
+   "date": "2026-11-26",
+   "excerpt": "In finance, the capital asset pricing model (CAPM) is a model used to determine a theoretically appropriate required rate of return of an asset, to make decisions about adding assets to a well-diversified portfolio. The model takes into account the asset's sensitivity to non-diversifiable risk, often represented by the quantity beta (β) in the financial industry, as well as the expected return of the market and the expected return of a theoretical risk-free asset.",
+   "checked": {
+    "at": "2026-12-17T14:39:53+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The associations between stock prices, inflation rates, interest rates are still persistent: Empirical evidence from stock duration model",
+   "url": "https://doi.org/10.1108/jefas-10-2018-0105",
+   "publisher": "Journal of Economics Finance and Administrative Science",
+   "authors": [
+    "Tarek Ibrahim Eldomiaty",
+    "Yasmeen Saeed",
+    "Rasha Hammam"
+   ],
+   "date": "2019",
+   "cited_by": 213,
+   "excerpt": "Purpose This paper aims to examine the effect of both inflation rate and interest rate on stock prices using quarterly data on non-financial firms listed in DJIA30 and NASDAQ100 for the period 1999-2016. The stock duration model is used to measure the sensitivity in variations in inflation rates and interest rates on stock prices. Design/methodology/approach The authors use standard statistical tools that include Johansen cointegration test, linearity, normality tests, cointegration regression, Granger causality and vector error correction model. Findings The results of panel Johansen cointegration analysis show that cointegration exists between the stock prices, the changes in stock prices due to inflation rates and the changes in stock prices due to real interest rates. The results of cointegration regression show that inflation rates are negatively associated with stock prices, the real interest rates and stock prices are positively associated, changes in real interest rates and inflation rates Granger cause significant changes in stock prices, significant speed of adjustment to long run equilibrium between observed stock prices and real interest rates and significant speed of adjustment to long run equilibrium between changes in stock prices due to real interest rates and changes in inflation rates. Originality/value This paper contributes to the empirical literature in…",
+   "checked": {
+    "at": "2026-12-17T14:39:54+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Equity Vesting and Investment",
+   "url": "https://doi.org/10.1093/rfs/hhx018",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Alex Edmans",
+    "Vivian W. Fang",
+    "Katharina Lewellen"
+   ],
+   "date": "2017",
+   "cited_by": 425,
+   "excerpt": "This paper links the CEO’s concerns for the current stock price to reductions in real investment. We identify short-term concerns using the amount of stock and options scheduled to vest in a given quarter. Vesting equity is associated with a decline in the growth of research and development and capital expenditure, positive analyst forecast revisions, and positive earnings guidance, within the same quarter. More broadly, by introducing a measure of incentives that is determined by equity grants made several years prior, and thus unlikely driven by current investment opportunities, we provide evidence that CEO contracts affect real decisions. Received May 12, 2015; editorial decision December 15, 2016 by Editor Andrew Karolyi.",
+   "checked": {
+    "at": "2026-12-17T14:39:53+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Equity Incentives and Earnings Management",
+   "url": "https://doi.org/10.2308/accr.2005.80.2.441",
+   "publisher": "The Accounting Review",
+   "authors": [
+    "Qiang Cheng",
+    "Terry D. Warfield"
+   ],
+   "date": "2005",
+   "cited_by": 1726,
+   "excerpt": "This paper examines the link between managers' equity incentives—arising from stock-based compensation and stock ownership—and earnings management. We hypothesize that managers with high equity incentives are more likely to sell shares in the future and this motivates these managers to engage in earnings management to increase the value of the shares to be sold. Using stock-based compensation and stock ownership data over the 1993–2000 time period, we document that managers with high equity incentives sell more shares in subsequent periods. As expected, we find that managers with high equity incentives are more likely to report earnings that meet or just beat analysts' forecasts. We also find that managers with consistently high equity incentives are less likely to report large positive earnings surprises. This finding is consistent with the wealth of these managers being more sensitive to future stock performance, which leads to increased reserving of current earnings to avoid future earnings disappointments. Collectively, our results indicate that equity incentives lead to incentives for earnings management.",
+   "checked": {
+    "at": "2026-12-17T14:39:53+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Estimating Private Equity Returns from Limited Partner Cash Flows",
+   "url": "https://doi.org/10.1111/jofi.12688",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Andrew Ang",
+    "Bingxu Chen",
+    "William Nelson Goetzmann"
+   ],
+   "date": "2018",
+   "cited_by": 215,
+   "excerpt": "We introduce a methodology to estimate the historical time series of returns to investment in private equity funds. The approach requires only an unbalanced panel of cash contributions and distributions accruing to limited partners and is robust to sparse data. We decompose private equity returns from 1994 to 2015 into a component due to traded factors and a time‐varying private equity premium not spanned by publicly traded factors. We find cyclicality in private equity returns that differs according to fund type and is consistent with the conjecture that capital market segmentation contributes to private equity returns.",
+   "checked": {
+    "at": "2026-12-17T14:39:53+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 6974.08 on 2026-12-16; change over 1 day: 1.17%; change over 1 week: -3.91%; change over 1 month: -5.97%; change over 1 year: 2.31%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T14:39:29+00:00",
+    "status": 200
+   },
+   "n": 15
+  },
+  {
+   "kind": "news",
+   "title": "Software stocks could stage a comeback next year — and these 6 were just named top picks",
+   "url": "https://www.marketwatch.com/story/software-stocks-could-stage-a-comeback-next-year-and-these-6-were-just-named-top-picks-6aa632b5?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by MarketWatch on 2026-12-16T17:35: Software stocks could stage a comeback next year — and these 6 were just named top picks",
+   "checked": {
+    "at": "2026-12-17T14:39:52+00:00",
+    "status": 401
+   },
+   "n": 16
+  },
+  {
+   "kind": "news",
+   "title": "Bond investors aren’t getting paid enough for deficit risks and the AI debt market is ‘shaky,’ warns the founder of a $21 billion hedge fund",
+   "url": "https://www.marketwatch.com/story/bond-investors-arent-getting-paid-enough-for-deficit-risks-and-the-ai-debt-market-is-shaky-warns-the-founder-of-a-21-billion-hedge-fund-4b7120b9?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by MarketWatch on 2026-12-17T11:26: Bond investors aren’t getting paid enough for deficit risks and the AI debt market is ‘shaky,’ warns the founder of a $21 billion hedge fund",
+   "checked": {
+    "at": "2026-12-17T14:39:51+00:00",
+    "status": 401
+   },
+   "n": 17
+  },
+  {
+   "kind": "news",
+   "title": "Bond-market warnings about an economic slowdown are growing louder by the day",
+   "url": "https://www.marketwatch.com/story/bond-market-warnings-about-an-economic-slowdown-are-growing-louder-by-the-day-ab5b6959?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by MarketWatch on 2026-12-16T18:49: Bond-market warnings about an economic slowdown are growing louder by the day",
+   "checked": {
+    "at": "2026-12-17T14:39:52+00:00",
+    "status": 401
+   },
+   "n": 18
+  }
+ ],
+ "words": 849,
+ "read_min": 4,
+ "check": {
+  "supported": 27,
+  "partial": 9,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
