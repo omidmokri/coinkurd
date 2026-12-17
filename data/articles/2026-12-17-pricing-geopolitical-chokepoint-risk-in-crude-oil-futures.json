@@ -1,0 +1,729 @@
+{
+ "slug": "2026-12-17-pricing-geopolitical-chokepoint-risk-in-crude-oil-futures",
+ "date": "2026-12-17",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-17T18:53:12+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "OIL",
+  "BRENT",
+  "NATGAS",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-16",
+   "close": 106.62,
+   "chg_1d": 0.85,
+   "chg_1w": 1.88,
+   "chg_1m": 2.96,
+   "chg_1y": 8.63,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-16",
+   "close": 78.34,
+   "chg_1d": 2.97,
+   "chg_1w": -4.48,
+   "chg_1m": -8.61,
+   "chg_1y": 37.87,
+   "source": "WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/"
+  },
+  {
+   "id": "BRENT",
+   "name": "Brent crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-16",
+   "close": 86.18,
+   "chg_1d": 3.62,
+   "chg_1w": -3.92,
+   "chg_1m": -6.77,
+   "chg_1y": 42.31,
+   "source": "Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+  },
+  {
+   "id": "NATGAS",
+   "name": "Natural gas",
+   "group": "commodity",
+   "unit": "USD/MMBtu",
+   "date": "2026-12-16",
+   "close": 3.897,
+   "chg_1d": 1.17,
+   "chg_1w": 6.83,
+   "chg_1m": 24.82,
+   "chg_1y": -2.87,
+   "source": "Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI oil",
+   "group": "energy",
+   "unit": "USD/bbl",
+   "date": "2026-12-15",
+   "close": 77.73,
+   "chg_1m": -15.47,
+   "source": "FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     13
+    ],
+    [
+     14
+    ],
+    []
+   ],
+   [
+    [
+     1
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [],
+    [
+     13
+    ],
+    [
+     15
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    8
+   ],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    [
+     {
+      "expr": "86.18 - 78.34",
+      "result": "7.84",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "78.34 × 2.97 ÷ 100",
+      "result": "2.33",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Pricing Geopolitical Chokepoint Risk in Crude Oil Futures",
+   "dek": "Learn how maritime supply disruptions alter crude oil convenience yields and call option skew, and how to structure risk-defined energy trades during geopolitical escalations.",
+   "sections": [
+    {
+     "h": "Chokepoint Escalation and Today's Energy Volatility Reversal",
+     "t": [
+      "On December 16, 2026, Brent crude oil closed at $86.18 per barrel after a 3.62% single-day increase, while WTI crude oil closed at $78.34 per barrel following a 2.97% gain.",
+      "Intraday trading on December 17 saw further momentum, with WTI futures rising 3.4% to $81.02 and Brent crude reaching $88.69 a barrel as news emerged of at least five tankers coming under attack in the Persian Gulf and Strait of Hormuz. Iran's Islamic Revolutionary Guard Corps declared a new phase of management over the strait, while claiming four tankers caught fire in the passage.",
+      "A tanker sank 33 nautical miles off the coast of Djibouti after being struck by an unknown projectile, with an analyst stating the target was likely the Dominica-flagged oil products tanker Lilac, owned by the Bakri Group. Satellite imagery shows new tracks carved across southwestern Yemen as Houthis entrench control near the Bab al-Mandeb strait.",
+      "Calculating the price differential between the two major benchmark contracts provides insight into regional disruption risk. On December 16, 2026, the spread between Brent crude at $86.18 and WTI crude at $78.34 stood at $7.84 per barrel."
+     ]
+    },
+    {
+     "h": "The Theory of Storage, Convenience Yield, and Supply Vulnerability",
+     "t": [
+      "The theory of storage provides the fundamental framework for pricing commodity futures curves under supply distress. The theory of storage explains the commodity basis—the difference between contemporaneous futures and spot prices—in terms of interest changes, warehousing costs, and convenience yields.",
+      "Convenience yield represents the non-monetary benefit or premium accrued by holding physical inventory rather than a futures contract. When maritime chokepoints like the Strait of Hormuz or Bab al-Mandeb are threatened, immediate physical delivery becomes scarce, causing the convenience yield to surge dramatically.",
+      "Backwardation is a market condition where the price of a commodity's forward or futures contract price is trading below the spot price."
+     ]
+    },
+    {
+     "h": "Academic Evidence: Geopolitical Risk Premia and Asymmetric Call Skew in Oil",
+     "t": [
+      "Academic research confirms that geopolitical shocks create risk premia. Spikes in the Geopolitical Risk index lower investment and employment while increasing disaster probability and downside risks.",
+      "Focusing on derivatives markets, research showed that commodity futures contracts exposed to low geopolitical risk betas require extra compensation by risk-averse investors due to hedging demand, generating 9.05% higher annual risk-adjusted returns than those with high-risk betas. The authors found that geopolitical threats better explain the variation of the geopolitical risk premium than geopolitical acts.",
+      "Structural market analysis highlights that shocks to speculative demand for oil play an important role during oil price shock episodes, identified with the help of data on oil inventories.",
+      "Furthermore, research using an ADCC-GARCH model revealed that Qatar, Kingdom of Saudi Arabia, and the United Arab Emirates are identified as the main transmitters of return spillovers to the rest of the MENA markets."
+     ]
+    },
+    {
+     "h": "Quantifying Curve Shifts: Backwardation Spikes vs. Macro Demand Drag",
+     "t": [
+      "Traders evaluating geopolitical commodity spikes must weigh supply disruption risks against broader macroeconomic headwinds. On December 16, 2026, the US Dollar Index closed at 106.62, representing a 0.85% daily increase and establishing a strong currency drag on dollar-denominated commodities.",
+      "Concurrently, monetary policy expectations present a complex demand backdrop. Data from Kalshi indicates an 81.3% market-implied probability of a 25 basis point rate hike at the January 27, 2027 Federal Reserve meeting, with the current target range sitting at 4.0% to 4.25%.",
+      "Monitor option call skew alongside prompt futures spreads. When chokepoints are threatened, out-of-the-money call option implied volatility expands relative to put option volatility. This positive call skew reflects high market willingness to pay a premium for tail-risk upside protection."
+     ]
+    },
+    {
+     "h": "Worked Example: Structuring Asymmetric Energy Trades with Today's WTI and Brent Prices",
+     "t": [
+      "On December 16, 2026, WTI crude oil closed at $78.34 following a 2.97% daily surge. The absolute dollar gain for WTI on that session equaled $2.33 per barrel.",
+      "To hedge against macro dollar strength (US Dollar Index at 106.62) while retaining upside exposure, options traders construct bull call spreads or buy call calendar spreads. Purchasing a prompt call option while selling a longer-dated call option monetizes the elevated short-term convenience yield while managing volatility collapse risk."
+     ]
+    },
+    {
+     "h": "Risk Checklist and Execution Pitfalls in Geopolitical Commodity Spikes",
+     "t": [
+      "Avoid buying unhedged out-of-the-money call options after an initial volatility surge. Implied volatility spikes rapidly during naval incidents, making options expensive. Any sudden diplomatic headline can trigger severe option volatility crush.",
+      "Do not trade futures contracts without accounting for the underlying currency environment. A rising US Dollar Index exerts downward structural pressure on global energy consumption, creating sharp pullbacks once immediate supply concerns ease.",
+      "Remember that portfolio vulnerability increases significantly during Middle Eastern export blockades. Research demonstrated that the impact of an Iranian oil export embargo would increase the oil import portfolio risk of focus Asian economies within a 3–15% range."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate prompt calendar spreads to verify whether the market is shifting into backwardation due to rising convenience yield.",
+    "Check the US Dollar Index level to assess whether macroeconomic currency trends support or oppose the commodity rally.",
+    "Evaluate call option skew by comparing out-of-the-money call implied volatility against put implied volatility.",
+    "Size position risk strictly based on stop-loss distance rather than static contract counts during high-volatility regimes."
+   ],
+   "mistakes": [
+    "Chasing naked call options after a single-session price spike, exposing capital to rapid implied volatility collapse.",
+    "Ignoring term structure shifts and entering long positions when longer-dated contracts remain in deep contango.",
+    "Overleveraging futures positions during military escalations without accounting for overnight margin expansion."
+   ],
+   "terms": [
+    [
+     "Backwardation",
+     "A market condition where the price of a commodity's forward or futures contract price is trading below the spot price."
+    ],
+    [
+     "Call Skew",
+     "The imbalance in implied volatility between out-of-the-money call options and put options, reflecting market pricing of upside tail risk."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "قیمت‌گذاری ریسک نقاط گلوگاهی ژئوپلیتیک در معاملات آتی نفت خام",
+   "dek": "بیاموزید که چگونه اختلالات عرضه دریایی بازده تحویل فوری (Convenience Yield) نفت خام و اسکیو اختیار معامله خرید (Call Option Skew) را تغییر می‌دهند، و چگونه در طول تنش‌های ژئوپلیتیک معاملات انرژی با ریسک مشخص را ساختاردهی کنید.",
+   "sections": [
+    {
+     "h": "تشدید تنش در نقاط گلوگاهی و بازگشت نوسانات انرژی امروز",
+     "t": [
+      "در ۱۶ دسامبر ۲۰۲۶، نفت خام Brent پس از ۳.۶۲% افزایش روزانه در قیمت ۸۶.۱۸ دلار به ازای هر بشکه بسته شد، در حالی که نفت خام WTI پس از ۲.۹۷% سود در قیمت ۷۸.۳۴ دلار به ازای هر بشکه به کار خود پایان داد.",
+      "معاملات روزانه در ۱۷ دسامبر شاهد مومنتوم بیشتری بود؛ با انتشار اخباری مبنی بر حمله به حداقل پنج نفتکش در خلیج فارس و تنگه هرمز، قیمت آتی WTI با ۳.۴% افزایش به ۸ logic.02 دلار و نفت خام Brent به ۸۸.۶۹ دلار در هر بشکه رسید. سپاه پاسداران انقلاب اسلامی ایران مرحله جدیدی از مدیریت بر تنگه را اعلام کرد و در عین حال ادعا نمود که چهار نفتکش در این آبراه دچار آتش‌سوزی شده‌اند.",
+      "یک نفتکش در ۳۳ مایل دریایی از سواحل جیبوتی پس از اصابت مقذوفه‌ای ناشناخته غرق شد؛ به گفته یک تحلیلگر، هدف احتمالاً نفتکش فرآورده‌های نفتی Lilac با پرچم دومینیکا و متعلق به Bakri Group بوده است. تصاویر ماهواره‌ای مسیرهای جدیدی را نشان می‌دهد که در سراسر جنوب غربی یمن با تثبیت کنترل حوثی‌ها در نزدیکی تنگه باب‌المندب ایجاد شده‌اند.",
+      "محاسبه دیفرنساریل قیمت بین دو قرارداد شاخص اصلی، دیدگاهی درباره ریسک اختلال منطقه‌ای ارائه می‌دهد. در ۱۶ دسامبر ۲۰۲۶، اسپرد بین نفت خام Brent در قیمت ۸۶.۱۸ دلار و نفت خام WTI در قیمت ۷۸.۳۴ دلار، برابر با ۷.۸۴ دلار در هر بشکه بود."
+     ]
+    },
+    {
+     "h": "نظریه ذخیره‌سازی، بازده تحویل فوری و آسیب‌پذیری عرضه",
+     "t": [
+      "نظریه ذخیره‌سازی (Theory of Storage) چارچوب بنیادی را برای قیمت‌گذاری منحنی‌های آتی کالا در شرایط اختلال عرضه فراهم می‌کند. این نظریه، بیسیس (Basis) کالا—تفاوت بین قیمت‌های آتی همزمان و قیمت‌های نقدی—را بر اساس تغییرات نرخ بهره، هزینه‌های انبارداری و بازده تحویل فوری (Convenience Yield) توضیح می‌دهد.",
+      "بازده تحویل فوری نشان‌دهنده مزیت غیرمالی یا پریمیومی است که از نگهداری فیزیکی موجودی به جای داشتن قرارداد آتی حاصل می‌شود. هنگامی که نقاط گلوگاهی دریایی مانند تنگه هرمز یا باب‌المندب تهدید می‌شوند، تحویل فیزیکی فوری کمیاب شده و باعث جهش شدید بازده تحویل فوری می‌گردد.",
+      "بکواردیپشن (Backwardation) وضعیت بازار است که در آن قیمت قرارداد آتی یا آتی رو به جلوی یک کالا، پایین‌تر از قیمت نقدی (Spot) معامله می‌شود."
+     ]
+    },
+    {
+     "h": "شواهد آکادمیک: پریمیوم ریسک ژئوپلیتیک و اسکیو نامتقارن اختیارات خرید در نفت",
+     "t": [
+      "تحقیقات آکادمیک تایید می‌کند که شوک‌های ژئوپلیتیک پریمیوم ریسک ایجاد می‌کنند. جهش در شاخص ریسک ژئوپلیتیک، سرمایه‌گذاری و اشتغال را کاهش داده و در عین حال احتمال بحران و ریسک‌های نزولی را افزایش می‌دهد.",
+      "با تمرکز بر بازار مشتقه، تحقیقات نشان داد که قراردادهای آتی کالا که در معرض بتاهای ریسک ژئوپلیتیک پایین قرار دارند، به دلیل تقاضای پوشش ریسک (Hedging)، نیازمند جبران خسارت اضافی توسط سرمایه‌گذاران ریسک‌گریز هستند و بازده تعدیل‌شده با ریسک سالانه ۹.۰۵% بالاتری نسبت به قراردادهای با بتای ریسک بالا ایجاد می‌کنند. نویسندگان دریافتند که تهدیدات ژئوپلیتیک نسبت به اقدامات ژئوپلیتیک، واریانس پریمیوم ریسک ژئوپلیتیک را بهتر توضیح می‌دهند.",
+      "تحلیل ساختاری بازار نشان می‌دهد که شوک‌های وارد بر تقاضای گمانه‌زنی (Speculative Demand) برای نفت، نقش مهمی در دوره‌های شوک قیمت نفت ایفا می‌کنند که با کمک داده‌های موجودی نفت شناسایی می‌شوند.",
+      "علاوه بر این، تحقیقات با استفاده از مدل ADCC-GARCH نشان داد که قطر، عربستان سعودی و امارات متحده عربی به عنوان انتقال‌دهندگان اصلی سرریز بازده به سایر بازارهای MENA شناسایی شده‌اند."
+     ]
+    },
+    {
+     "h": "کمی‌سازی تغییرات منحنی: جهش‌های بکواردیپشن در برابر فشار کاهشی تقاضای کلان",
+     "t": [
+      "معامله‌گرانی که جهش‌های ژئوپلیتیکی کالاها را ارزیابی می‌کنند، باید ریسک‌های اختلال عرضه را در برابر فشارهای کاهشی اقتصاد کلان بسنجند. در ۱۶ دسامبر ۲۰۲۶، شاخص دلار آمریکا (US Dollar Index) در ۱۰۶.۶۲ بسته شد که نشان‌دهنده افزایش روزانه ۰.۸۵ درصدی است و یک فشار کاهشی قوی ارز بر کالاهای قیمت‌گذاری‌شده با دلار ایجاد کرد.",
+      "هم‌زمان، انتظارات سیاست پولی فضای تقاضای پیچیده‌ای را ایجاد می‌کند. داده‌های Kalshi نشان‌دهنده احتمال ۸۱.۳ درصدی بازار برای افزایش ۲۵ نقطه پایه‌ای نرخ بهره در جلسه ۲۷ ژانویه ۲۰۲۷ فدرال رزرو است، در حالی که محدوده هدف فعلی بین ۴.۰% تا ۴.۲۵% قرار دارد.",
+      "اسکیو اختیار معامله خرید (Call Skew) را در کنار اسپرد قراردادهای آتی تحویل فوری زیر نظر بگیرید. هنگام تهدید نقاط گلوگاهی، نوسان ضمنی (Implied Volatility) اختیارات خرید خارج از سود (OTM) نسبت به نوسان اختیارات فروش گسترش می‌یابد. این اسکیو مثبت اختیار خرید نشان‌دهنده تمایل بالای بازار برای پرداخت پریمیوم جهت حفاظت در برابر ریسک‌های دم‌دراز (Tail-Risk) صعودی است."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: ساختاردهی معاملات نامتقارن انرژی با قیمت‌های امروز WTI و Brent",
+     "t": [
+      "در ۱۶ دسامبر ۲۰۲۶، نفت خام WTI پس از جهش روزانه ۲.۹۷ درصدی در قیمت ۷۸.۳۴ دلار بسته شد. سود دلاری مطلق WTI در آن جلسه برابر با ۲.۳۳ دلار در هر بشکه بود.",
+      "برای پوشش ریسک در برابر تقویت دلار (شاخص دلار آمریکا در ۱۰۶.۶۲) و در عین حال حفظ پتانسیل صعودی، معامله‌گران اختیارات اقدام به ساخت Bull Call Spread یا خرید Call Calendar Spread می‌کنند. خرید یک اختیار خرید تحویل فوری هم‌زمان با فروش یک اختیار خرید با تاریخ دورتر، از بازده تحویل فوری کوتاه‌مدت بالا سودگیری کرده و هم‌زمان ریسک افت ناگهانی نوسان (Volatility Crush) را مدیریت می‌کند."
+     ]
+    },
+    {
+     "h": "چک‌لیست ریسک و دام‌های اجرایی در جهش‌های ژئوپلیتیکی کالاها",
+     "t": [
+      "از خرید اختیارات خرید خارج از سود (OTM) بدون پوشش ریسک پس از جهش اولیه نوسانات خودداری کنید. نوسان ضمنی در طول حوادث دریایی به سرعت جهش می‌کند و اختیارات معامله را گران می‌سازد. هرگونه خبر دیپلماتیک ناگهانی می‌تواند باعث افت شدید و ناگهانی نوسان اختیار معامله شود.",
+      "بدون در نظر گرفتن محیط ارزی پایه‌ای، اقدام به معامله قراردادهای آتی نکنید. رشد شاخص دلار آمریکا فشار ساختاری نزولی بر مصرف جهانی انرژی وارد می‌کند و پس از فروکش کردن نگرانی‌های فوری عرضه، عقب‌نشینی‌های شدیدی ایجاد می‌کند.",
+      "به یاد داشته باشید که آسیب‌پذیری سبد سرمایه‌گذاری در طول محاصره‌های صادراتی خاورمیانه به میزان قابل توجهی افزایش می‌یابد. تحقیقات نشان داده است که تاثیر تحریم صادرات نفت ایران، ریسک سبد واردات نفت اقتصادهای کلیدی آسیا را در محدوده ۳ تا ۱۵ درصد افزایش می‌دهد."
+     ]
+    }
+   ],
+   "checklist": [
+    "محاسبه اسپردهای تقویمی تحویل فوری برای راستی‌آزمایی اینکه آیا بازار به دلیل افزایش بازده تحویل فوری در حال انتقال به وضعیت بکواردیپشن است یا خیر.",
+    "بررسی سطح شاخص دلار آمریکا برای ارزیابی اینکه آیا روندهای ارزی اقتصاد کلان از رالی کالا حمایت می‌کنند یا با آن مغایرت دارند.",
+    "ارزیابی اسکیو اختیار خرید از طریق مقایسه نوسان ضمنی اختیارات خرید خارج از سود در برابر نوسان ضمنی اختیارات فروش.",
+    "تعیین حجم ریسک پوزیشن دقیقاً بر اساس فاصله حد ضرر (Stop-Loss) به جای تعداد ثابت قراردادها در رژیم‌های نوسان بالا."
+   ],
+   "mistakes": [
+    "دنبال کردن اختیارات خرید بدون پوشش (Naked Calls) پس از جهش قیمتی در یک جلسه، که سرمایه را در معرض افت سریع نوسان ضمنی قرار می‌دهد.",
+    "نادیده گرفتن تغییرات ساختار زمانی و ورود به پوزیشن‌های خرید (Long) زمانی که قراردادهای دورتر در کانتانگوی (Contango) عمیق باقی مانده‌اند.",
+    "اهرم بیش از حد (Overleveraging) در پوزیشن‌های آتی هنگام تنش‌های نظامی بدون در نظر گرفتن افزایش حد نگهداری شبانه (Overnight Margin)."
+   ],
+   "terms": [
+    [
+     "Backwardation",
+     "وضعیت بازاری که در آن قیمت قرارداد آتی یا آتی رو به جلوی یک کالا، پایین‌تر از قیمت نقدی (Spot) معامله می‌شود."
+    ],
+    [
+     "Call Skew",
+     "عدم توازن در نوسان ضمنی بین اختیارات معامله خرید خارج از سود و اختیارات فروش، که منعکس‌کننده قیمت‌گذاری بازار برای ریسک دم‌دراز صعودی است."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دیاریکردنی نرخی مەترسیی شوێنە تەنگەکان لە گرێبەستە ئایندەیییەکانی نەوتی خاودا",
+   "dek": "فێربە چۆن تێکچوونی دابینکردنی دەریایی کاردەکاتە سەر سوودی ئاسانکاریی نەوتی خام و لاسەنگیی ئۆپشنی کڕین (call option skew)، و چۆن لە کاتی ئاڵۆزییە جیوپۆلیتیکییەکاندا بازرگانیی وزەی بەربەستکراو لە ڕووی مەترسییەوە دادەڕێژیت.",
+   "sections": [
+    {
+     "h": "کەوتنی شوێنە تەنگەکان و پێچەوانەبوونەوەی توندیی وزەی ئەمڕۆ",
+     "t": [
+      "لە 16ی کانوونی یەکەمی 2026دا، نەوتی خاوی Brent لە نرخەکەی $86.18 بۆ هەر بەرمیلێک داخرا دوای زیادبوونێکی 3.62% لە یەک ڕۆژدا، لەکاتێکدا نەوتی خاوی WTI لە نرخەکەی $78.34 بۆ هەر بەرمیلێک داخرا دوای دەستکەوتێکی 2.97%.",
+      "بازرگانیی ناوخۆیی ڕۆژ لە 17ی کانوونی یەکەمدا هەڵکشانێکی زیاتری بەخۆیەوە بینی، بەجۆرێک گرێبەستە ئایندەیییەکانی WTI بە ڕێژەی 3.4% بەرزبوونەوە بۆ $81.02 و نەوتی خاوی Brent گەیشتە $88.69 بۆ بەرمیلێک، ئەمەش دوای بڵاوبوونەوەی هەواڵی هێرشکردنە سەر لانی کەم پێنج کەشتیی نەوتکێش لە کەنداوی فارس و گەرووی هورمز. سوپای پاسدارانی شۆڕشی ئیسلامیی ئێرانی ڕایگەیاند کە قۆناغێکی نوێی بەڕێوەبردنی بەسەر گەرووەکەدا دەستپێکردووە، لە هەمان کاتدا ئاماژەی بە ئاگرکەوتنەوە لە چوار کەشتیی نەوتکێش کرد لە کەناڵەکەدا.",
+      "کەشتییەکی نەوتکێش 33 میلی دەریایی لە دوورگەی کەناراوەکانی جیبۆتی نوقم بوو دوای ئەوەی لەلایەن هاوێژراوێکی نەناسراوەوە لێی درا، و شرۆڤەکارێک ڕایگەیاند کە پێدەچێت ئامانجەکە کەشتیی نەوتکێشی بەروبوومە نەوتییەکانی Lilac بێت کە ئاڵای دۆمینیکای لەسەر بوو و خاوەندارێتیی بۆ Bakri Group دەگەڕێتەوە. وێنە مانگە دەستکردەکان ڕێڕەوی نوێ لە باشووری ڕۆژئاوای یەمەن دەردەخەن لەکاتێکدا حوسییەکان کۆنتڕۆڵی خۆیان لە نزیک گەرووی باب ئەلمەندەب قووڵتر دەکەنەوە.",
+      "ئەژمارکردنی جیاوازیی نرخ لە نێوان دوو گرێبەستە سەرەکییەکەدا، تێگەیشتن لە مەترسیی تێکچوونی ناوچەیی دەبەخشێت. لە 16ی کانوونی یەکەمی 2026دا، جیاوازیی (spread) نێوان نەوتی خاوی Brent لە $86.18 و نەوتی خاوی WTI لە $78.34 گەیشتە $7.84 بۆ هەر بەرمیلێک."
+     ]
+    },
+    {
+     "h": "تیۆریی کۆگا، سوودی ئاسانکاری، و لاوازیی دابینکردن",
+     "t": [
+      "تیۆریی کۆگا چارەچێوەیەکی سەرەکی دابین دەکات بۆ دیاریکردنی نرخی کەڤری گرێبەستە ئایندەیییەکانی کەلوپەل لە کاتی تەنگژەی دابینکردندا. تیۆریی کۆگا بنەمای کەلوپەل (commodity basis)—جیاوازیی نێوان نرخەکانی ئایندەی هەمان کات و نرخی کاش (spot)—لە ڕووی گۆڕانکارییەکانی سوود، تێچووی کۆگا کردن، و سوودی ئاسانکارییەوە ڕوون دەکاتەوە.",
+      "سوودی ئاسانکاری (convenience yield) بریتییە لە کەڵکی غیرە نەقدی یان پاداشتێک کە لە ڕێگەی ڕاگرتنی مەخزەنی فیزییەوە بەدەست دێت لەبری گرێبەستێکی ئایندەیی. کاتێک شوێنە تەنگە دەریاییەکانی وەک گەرووی هورمز یان باب ئەلمەندەب دەکەونە بەر مەترسی، گەیاندنی فیزییی دەستبەجێ کەم دەبێتەوە، ئەمەش دەبێتە هۆی بەرزبوونەوەی توندی سوودی ئاسانکاری.",
+      "باکوارکەوتن (Backwardation) بارودۆخێکی بازارە کە تێیدا نرخی گرێبەستی ئایندەیی یان بەرەوپێشچوونی کەلوپەلێک لە ژێر نرخی کاشدا (spot price) بازرگانیی پێوە دەکرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەکادیمی: پاداشتی مەترسیی جیوپۆلیتیکی و لاسەنگیی ناهاوجووتی Call لە نەوتدا",
+     "t": [
+      "تۆژینەوە ئەکادیمییەکان پشتڕاستی دەکەنەوە کە شۆکە جیوپۆلیتیکییەکان پاداشتی مەترسی دروست دەکەن. هەڵکشان لە پێوەری مەترسیی جیوپۆلیتیکیدا وەبەرهێنان و دامەزراندن کەم دەکاتەوە و لە هەمان کاتدا ئەگەری ک کارەسات و مەترسییە داکەوتووەکان زیاتر دەکات.",
+      "بە تەرکەزکردن لەسەر بازاڕی بەرهەمە داڕێژراوەکان (derivatives)، توێژینەوەکان دەریانخستووە کە ئەو گرێبەستە ئایندەیییانەی کەلوپەل کە بەر شەپۆلی کەمترین بێتای مەترسیی جیوپۆلیتیکی دەکەون، پێویستیان بە قەرەبووی زیاتر هەیە لەلایەن وەبەرهێنەرانی مەترسی-پاشەکشەکارەوە بەهۆی داواکاریی هێجکردن (پشتبەستن)، کە ڕێژەی 9.05% گەڕانەوەی سالانەی ڕێکخراو بەرامبەر مەترسی دروست دەکات بە بەراورد بەوانەی بەرزترین بێتای مەترسییان هەیە. توێژەران بۆیان دەرکەوت کە هەڕەشە جیوپۆلیتیکییەکان باشتر ڕوونی دەکەنەوە جیاوازیی پاداشتی مەترسیی جیوپۆلیتیکی وەک لە کردەوە جیوپۆلیتیکییەکان.",
+      "شیکاریی پێکهاتەییی بازاڕ ئاماژە بەوە دەکات کە شۆکەکانی سەر داواکاریی حەواڵەکاری (speculative demand) بۆ نەوت ڕۆڵێکی گرنگ دەگێڕن لە کاتی ڕوودانی شۆکی نرخی نەوتدا، کە بە یارمەتیی داتاکانی مەخزەنی نەوت دەستنیشان کراون.",
+      "علاوە لەوەش، توێژینەوەیەک بە بەکارهێنانی مۆدێلی ADCC-GARCH دەریخست کە قەتەر، شانشینی عەرەبستانی سعودیە، و ئیماراتی یەکگرتووی عەرەبی وەک ڕەوانەکاری سەرەکیی کاریگەرییەکانی گەڕانەوەی نرخ بۆ بەشەکانی تری بازاڕەکانی MENA دەستنیشان کراون."
+     ]
+    },
+    {
+     "h": "ژمارەییکردنی گۆڕانکارییەکانی کەڤر: بەرزبوونەوەی توندی باکوارکەوتن لە بەرامبەر سستبوونی داواکاریی گشتیدا",
+     "t": [
+      "بازرگانان لە کاتی هەڵسەنگاندنی بەرزبوونەوەی جیوپۆلیتیکیی کەلوپەلەکاندا دەبێت مەترسییەکانی تێکچوونی دابینکردن لە بەرامبەر ئاستەنگە گەورەکانی ئابووریی گشتیدا لەفەرمان بدەن. لە 16ی کانوونی یەکەمی 2026دا، پێوەری دۆلاری ئەمریکی (US Dollar Index) لە 106.62 داخرا، کە نوێنەرایەتیی زیادیبوونێکی ڕۆژانەی 0.85% دەکات و کێشکردنێکی بەهێزی دراو لەسەر کەلوپەلە بە-دۆلار-کراوەکان دروست دەکات.",
+      "لە هەمان کاتدا، چاوەڕوانییەکانی سیاسەتی نەقدی پاشخانێکی ئاڵۆزی داواکاری دەخەنە ڕوو. داتاکانی Kalshi ئاماژە بە ئەگەری 81.3%ی سەپێنراوی بازاڕ دەکەن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027ی فیدراڵ ڕیزەرڤدا، لەکاتێکدا مەودای ئامانجی ئێستا لە نێوان 4.0% بۆ 4.25% دایە.",
+      "چاودێریی لاسەنگیی ئۆپشنی کڕین (call option skew) بکە لەگەڵ جیاوازیی گرێبەستە ئایندەیییە دەستبەجێکاندا. کاتێک شوێنە تەنگەکان دەکەونە بەر هەڕەشە، توندیی شاراوەی (implied volatility) ئۆپشنی کڕینی دەرەوەی پاره‌ (out-of-the-money) بەراورد بە توندیی ئۆپشنی فروشتن (put option) فراوان دەبێت. ئەم لاسەنگییە ئەرێنییەی call ئامادەییی بەرزی بازاڕ دەردەخات بۆ دانانی پاداشتێک لەپێناو پاراستنی هەڵکشان لە مەترسیی دوورمەودا (tail-risk)."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەکراو: دارشتنی بازرگانیی ناهاوجووتی وزە بە نرخەکانی ئەمڕۆی WTI و Brent",
+     "t": [
+      "لە 16ی کانوونی یەکەمی 2026دا، نەوتی خاوی WTI لە $78.34 داخرا دوای بەرزبوونەوەیەکی ڕۆژانەی 2.97%. دەستکەوتی ڕەهای دۆلار بۆ WTI لەو دانیشتنەدا یەکسان بوو بە $2.33 بۆ هەر بەرمیلێک.",
+      "بۆ هێجکردن (پشتبەستن) لە بەرامبەر بەهێزبوونی گشتیی دۆلاردا (پێوەری دۆلاری ئەمریکی لە 106.62) لەکاتێکدا پارێزگاری لە کەوتنەبەر هەڵکشان دەکرێت، بازرگانانی ئۆپشنەکان دروستکردنی bull call spreads یان کڕینی call calendar spreads بەکاردێنن. کڕینی ئۆپشنی کڕینی دەستبەجێ لەکاتێکدا ئۆپشنی کڕینی درێژخایەن دەفۆشرێت، سوودی ئاسانکاریی کورتمەودای بەرزبووەوە دەکاتە نەقد لەکاتێکدا مەترسیی داڕمانی توندی (volatility collapse) بەڕێوەدەبات."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی مەترسی و هەڵەکانی جێبەجێکردن لە بەرزبوونەوەی جیوپۆلیتیکیی کەلوپەلەکاندا",
+     "t": [
+      "دووربکەوەرەوە لە کڕینی ئۆپشنی کڕینی نا-هێجکراوی دەرەوەی پارە (out-of-the-money) دوای بەرزبوونەوەی بەرایی توندی. توندیی شاراوە بە خێرایی لە کاتی ڕووداوە دەریاییەکاندا بەرز دەبێتەوە، کە ئۆپشنەکان گران دەکات. هەر هەواڵێکی لەناکاوی دیپلۆماسی دەکرێت ببێتە هۆی داڕمانی توندیی زۆر توندی ئۆپشنەکان.",
+      "بازرگانی بە گرێبەستە ئایندەیییەکان مەکە بەبێ لەبەرچاوگرتنی ژینگەی دراوی بنەڕەتی. بەرزبوونەوەی پێوەری دۆلاری ئەمریکی پەستانێکی پێکهاتەییی دابەزێنەر دەخاتە سەر بەکارهێنانی جیهانیی وزە، کە پاشەکشەی توند دروست دەکات کاتێک نیگەرانییە دەستبەجێکانی دابینکردن کەمدەبنەوە.",
+      "لەبیرت بێت کە لاوازیی پۆرتفۆلیۆ بە شێوەیەکی بەرچاو زیاتر دەبێت لە کاتی گەمارۆدانی هەناردەکردنی ڕۆژهەڵاتی ناوەڕاستدا. توێژینەوەکان دەریانخستووە کە کاریگەریی گەمارۆدانی هەناردەی نەوتی ئێرانی مەترسیی پۆرتفۆلیۆی هاوردەکردنی نەوتی ئابوورییە ئاسیاییە دیاریکراوەکان لە مەودای 3–15% زیاتر دەکات."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازیی ڕۆژژمێریی دەستبەجێ ئەژمار بکە بۆ دڵنیابوونەوە لەوەی ئایا بازاڕەکە بەرەو باکوارکەوتن دەڕوات بەهۆی بەرزبوونەوەی سوودی ئاسانکاری.",
+    "پشکنین بۆ ئاستی پێوەری دۆلاری ئەمریکی بکە بۆ هەڵسەنگاندنی ئەوەی ئایا ئاڕاستەکانی دراوی ئابووریی گشتی پشتگیری یان دژایەتیی ڕالی کەلوپەلەکە دەکەن.",
+    "لاسەنگیی ئۆپشنی کڕین (call option skew) هەڵسەنگێنە بە بەراوردکردنی توندیی شاراوەی کڕینی دەرەوەی پارە بەرامبەر توندیی شاراوەی فروشتن.",
+    "قەبارەی مەترسیی پۆزشنەکە بە تەواوی لەسەر بنەمای دووریی ستۆپ-لۆس دیاری بکە لەبری ژمارەی جێگیری گرێبەستەکان لە کاتی ڕژێمەکانی توندیی بەرزدا."
+   ],
+   "mistakes": [
+    "دوواکەوتنی ئۆپشنی کڕینی ڕووت (naked call options) دوای بەرزبوونەوەی نرخ لە یەک دانیشتندا، کە سەرمایەکە دەخاتە بەر داڕمانی خێرای توندیی شاراوە.",
+    "پشتگوێخستنی گۆڕانکارییەکانی پێکهاتەی ماوە وە چوونە ناو پۆزشنەکانی درێژخایەن (long) کاتێک گرێبەستە درێژخایەنەکان لە کونتانگۆی قووڵدا دەمێننەوە.",
+    "زیادەڕۆیی لە لێڤرێجی پۆزشنەکانی ئایندەیی لە کاتی ئاڵۆزییە سەربازییەکاندا بەبێ لەبەرچاوگرتنی فراوانبوونی مارجینی شەوانە."
+   ],
+   "terms": [
+    [
+     "باکوارکەوتن (Backwardation)",
+     "بارودۆخێکی بازارە کە تێیدا نرخی گرێبەستی بەرەوپێشچوون یان ئایندەییی کەلوپەلێک لە ژێر نرخی کاشدا (spot price) بازرگانیی پێوە دەکرێت."
+    ],
+    [
+     "لاسەنگیی کڕین (Call Skew)",
+     "ناداوسەنگیی توندیی شاراوە لە نێوان ئۆپشنەکانی کڕین (call) و ئۆپشنەکانی فروشتنی (put) دەرەوەی پارەدا، کە ڕەنگدانەوەی دیاریکردنی نرخی بازاڕە بۆ مەترسیی هەڵکشانی دوورمەودا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "WTI crude oil — WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "WTI crude oil (USD/bbl), source WTI crude oil · Yahoo Finance: daily close 78.34 on 2026-12-16; change over 1 day: 2.97%; change over 1 week: -4.48%; change over 1 month: -8.61%; change over 1 year: 37.87%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T18:42:32+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 86.18 on 2026-12-16; change over 1 day: 3.62%; change over 1 week: -3.92%; change over 1 month: -6.77%; change over 1 year: 42.31%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T18:42:32+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Oil prices surge 3% as Iran escalates attacks on Middle East tankers",
+   "url": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-17T16:04: Oil prices surge 3% as Iran escalates attacks on Middle East tankers. The article's own text: At least five tankers have come under attack in the Persian Gulf and Strait of Hormuz over the past day, according to maritime security agencies. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Crude oil prices jumped Thursday as Iran escalated attacks on tankers in the Middle East over the past 24 hours. U.S. West Texas Intermediate futures rose 3.4% to $81.02 at midmorning, while Brent crude futures, the international benchmark, were up 2.9% to $88.69 a barrel. At least five tankers have come under attack in the Persian Gulf and Strait of Hormuz over the past day, according to incident reports from the United Kingdom Maritime Trade Operations Centre. Security analysts have warned that Iran is likely to escalate its attacks on shipping in the region as the regime runs out of oil revenue due to the U.S. naval blockade. Tehran has three choices as the blockade hits its cash flow, said Homayoun Falakshahi, head of crude oil analysis at Kpler. \"They can endure; they can negotiate; or they can escalate.\" The regime seems determined to endure the last two years of the Trump administration, the analyst said. But surviving that long economically could prove difficult. \"It means more and more it's going…",
+   "checked": {
+    "at": "2026-12-17T18:42:53+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "What could Iran’s ‘new phase’ for the Strait of Hormuz look like?",
+   "url": "https://www.aljazeera.com/news-analysis/2026/12/17/what-could-irans-new-phase-for-the-strait-of-hormuz-look-like?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-17T15:43: What could Iran’s ‘new phase’ for the Strait of Hormuz look like?. The article's own text: Iran’s ‘new phase’ hints at a strategic shift in managing maritime tensions in the oil-rich Gulf region. x whatsapp-stroke copylink google Add Al Jazeera on Google info Vessels in the Strait of Hormuz near the beach of Bandar Abbas, Iran, December 14, 2026 [Razieh Poudat/ISNA] By Rached El-Moctar Published On 17 Dec 2026 17 Dec 2026 Iran has declared a “new phase of management” of the Strait of Hormuz as Tehran seeks to break a military and economic stalemate with the United States, as the two sides remain locked in a battle for control of one of the world’s most important oil shipping routes. Iran’s Islamic Revolutionary Guard Corps (IRGC) Navy announced the new phase on Wednesday while claiming that four oil tankers had caught fire in the strait, two struck by mines and two “struck by explosives” while conducting a ship-to-ship transfer under US protection. A day prior, Mohsen Rezaei, secretary of Iran’s Supreme National Security Council, announced that Tehran had begun taking steps to break the US naval blockade. “The armed forces have received their orders,” Rezaei said, adding that the operation would proceed in stages according to a predetermined timetable. Days after the US and Israel launched their war on Iran on February 28, Tehran declared the Strait of Hormuz closed and threatened to attack oil tankers and pipelines across the region. “We will not allow a single…",
+   "checked": {
+    "at": "2026-12-17T18:42:53+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Oil tanker sunk, four crew missing after attack off Djibouti",
+   "url": "https://www.aljazeera.com/news/2026/12/16/oil-tanker-sunk-four-crew-missing-after-attack-off-djibouti?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-16T23:57: Oil tanker sunk, four crew missing after attack off Djibouti. The article's own text: UK maritime agency reports ‘multiple casualties’ but does not say who was behind the attack in the key waterway. x whatsapp-stroke copylink google Add Al Jazeera on Google info Merchant vessels lie off Djibouti, about 40 nautical miles (74km) from the Bab al-Mandeb Strait, on November 5, 2026 [File: Sam McNeil/AP Photo] By AFP and Reuters Published On 16 Dec 2026 16 Dec 2026 A tanker has sunk off the coast of Djibouti after an attack that caused multiple casualties, the United Kingdom Maritime Trade Operations (UKMTO) has reported. The vessel sustained major damage and sank after being struck by an unknown projectile on Wednesday, the UKMTO said, citing a verified source. The incident happened 33 nautical miles (61km) northeast of the East African country in the Gulf of Aden, not far from the Bab al-Mandeb Strait linking it with the Red Sea. The maritime agency did not name the ship, its flag, cargo, the precise number of casualties or who was responsible for the strike. It advised vessels to transit with caution and said authorities were investigating. Martin Kelly, CEO of UK-based Orbital Risk Intelligence, said the target was likely the Dominica-flagged oil and oil products tanker Lilac, owned by the Bakri Group, a Saudi family-run energy, marine and investment conglomerate. “The vessel is small which explains why she sunk so quickly,” he said on X, adding that “this is in…",
+   "checked": {
+    "at": "2026-12-17T18:42:53+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Satellite images show Houthis digging ‘trenches’ around Bab al-Mandeb",
+   "url": "https://www.aljazeera.com/news/2026/12/16/satellite-images-show-houthis-digging-trenches-around-bab-al-mandeb?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-16T14:25: Satellite images show Houthis digging ‘trenches’ around Bab al-Mandeb. The article's own text: Southwest Yemen’s new fortifications suggest a strategy to dominate a key sea route and threaten vessels deep at sea. x whatsapp-stroke copylink google Add Al Jazeera on Google info By Amr Alkazaz and Mohamed Hassan Published On 16 Dec 2026 16 Dec 2026 Yemen’s Houthis are digging tracks in areas surrounding the Bab al-Mandeb strait as the group consolidates a rapid advance against government forces that could tighten its hold over one of the world’s most important shipping lanes. Facing superior modern military capabilities, the armed group has resorted to tactics also deployed by Ukrainian forces against Russia, Hamas in Gaza and Hezbollah in southern Lebanon. Satellite imagery obtained by Al Jazeera shows new tracks carved across the coastal plains and into the hills of southwestern Yemen, in areas the Houthis, also known as Ansar Allah, have taken from forces loyal to the country’s internationally recognised government. Analysts say the pattern points to more than routine battlefield manoeuvres. It suggests a strategy to entrench Houthi control over the strait that links the Red Sea to the Gulf of Aden, putting commercial shipping and the foreign military bases across the water in Djibouti within reach. Mohammed al-Basha, a Yemeni-American security analyst and founder of Basha Report, says this mirrors a wartime tactic the Houthis have used since 2004, when they were…",
+   "checked": {
+    "at": "2026-12-17T18:42:53+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Commodity Futures Prices: Some Evidence on Forecast Power, Premiums, and the Theory of Storage",
+   "url": "https://doi.org/10.1086/296385",
+   "publisher": "The Journal of Business",
+   "authors": [
+    "Eugene F. Fama",
+    "Kenneth R. French"
+   ],
+   "date": "1987",
+   "cited_by": 1307,
+   "excerpt": "We examine two models of commodity futures prices. The theory of storage explains the difference between contemporaneous futures and spot prices (the basis) in terms of interest changes, warehousing costs, and convenience yields. We find evidence of variation in the basis in response to both interest rates and seasonals in convenience yields. The second model splits a futures price into an expected premium and a forecast of the maturity spot price. We find evidence of forecast power for 10 of 21 commodities and time-varying expected premiums for five commodities.",
+   "checked": {
+    "at": "2026-12-17T18:42:54+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Backwardation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Backwardation",
+   "date": "2026-10-20",
+   "excerpt": "Backwardation is a market condition where the price of a commodity's forward or futures contract price is trading below the spot price.",
+   "checked": {
+    "at": "2026-12-17T18:42:53+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Measuring Geopolitical Risk",
+   "url": "https://doi.org/10.1257/aer.20191823",
+   "publisher": "American Economic Review",
+   "authors": [
+    "Dario Caldara",
+    "Matteo Iacoviello"
+   ],
+   "date": "2022",
+   "cited_by": 5234,
+   "excerpt": "We present a news-based measure of adverse geopolitical events and associated risks. The geopolitical risk (GPR) index spikes around the two world wars, at the beginning of the Korean War, during the Cuban Missile Crisis, and after 9/11. Higher geopolitical risk foreshadows lower investment and employment and is associated with higher disaster probability and larger downside risks. The adverse consequences of the GPR index are driven by both the threat and the realization of adverse geopolitical events. We complement our aggregate measures with industry- and firm-level indicators of geopolitical risk. Investment drops more in industries that are exposed to aggregate geopolitical risk. Higher firm-level geopolitical risk is associated with lower firm-level investment. (JEL C43, E32, F51, F52, G31, H56, N40)",
+   "checked": {
+    "at": "2026-12-17T18:42:53+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The geopolitical risk premium in the commodity futures market",
+   "url": "https://doi.org/10.1002/fut.22398",
+   "publisher": "Journal of Futures Markets",
+   "authors": [
+    "Daxuan Cheng",
+    "Yin Liao",
+    "Zheyao Pan"
+   ],
+   "date": "2023",
+   "cited_by": 76,
+   "excerpt": "In this study, we investigate the geopolitical risk premium in the commodity futures market. By estimating the exposure of cross‐sectional commodity futures excess returns on a historical geopolitical risk index, we find that commodities with low‐risk betas generate 9.05% higher annual risk‐adjusted returns than those with high‐risk betas. The results indicate that low‐geopolitical‐risk‐related commodity futures contracts require extra compensation by risk‐averse investors due to hedging demand. We also explore the time‐varying characteristics of the geopolitical risk premium: It appears more pronounced during high‐geopolitical‐risk periods and before the year 2000. Finally, we exploit the subcategories of geopolitical risk and find that geopolitical threats better explain the variation of the geopolitical risk premium than do geopolitical acts, making it a main source of the geopolitical risk premium.",
+   "checked": {
+    "at": "2026-12-17T18:42:54+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "THE ROLE OF INVENTORIES AND SPECULATIVE TRADING IN THE GLOBAL MARKET FOR CRUDE OIL",
+   "url": "https://doi.org/10.1002/jae.2322",
+   "publisher": "Journal of Applied Econometrics",
+   "authors": [
+    "Lutz Kilian",
+    "Daniel Murphy"
+   ],
+   "date": "2013",
+   "cited_by": 1652,
+   "excerpt": "SUMMARY We develop a structural model of the global market for crude oil that for the first time explicitly allows for shocks to the speculative demand for oil as well as shocks to flow demand and flow supply. The speculative component of the real price of oil is identified with the help of data on oil inventories. Our estimates rule out explanations of the 2003–2008 oil price surge based on unexpectedly diminishing oil supplies and based on speculative trading. Instead, this surge was caused by unexpected increases in world oil consumption driven by the global business cycle. There is evidence, however, that speculative demand shifts played an important role during earlier oil price shock episodes including 1979, 1986 and 1990. Our analysis implies that additional regulation of oil markets would not have prevented the 2003–2008 oil price surge. We also show that, even after accounting for the role of inventories in smoothing oil consumption, our estimate of the short‐run price elasticity of oil demand is much higher than traditional estimates from dynamic models that do not account for for the endogeneity of the price of oil. Copyright © 2013 John Wiley & Sons, Ltd.",
+   "checked": {
+    "at": "2026-12-17T18:42:54+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Volatility transmission and spillover dynamics across financial markets: the role of geopolitical risk",
+   "url": "https://doi.org/10.1007/s10479-021-04081-5",
+   "publisher": "Annals of Operations Research",
+   "authors": [
+    "Ahmed H. Elsayed",
+    "Mohamad Husam Helmi"
+   ],
+   "date": "2021",
+   "cited_by": 179,
+   "excerpt": "This paper examines the effect of geopolitical risk (GPR) on return and volatility dynamics in Middle East and North African (MENA) countries by using an ADCC-GARCH model and a spillover approach. Unlike previous studies, we include the GPR index to capture risk associated with wars, terrorist acts, and political tensions. Moreover, we test for both static and dynamic analysis using a rolling window. In brief, the findings highlight that GPR does not contribute to the return spillovers among MENA financial markets. However, the dynamic analysis provides evidence of the high level of responsiveness of the total spillover index to major political events (e.g., the Arab Spring uprising and political tension between Qatar and other Gulf Cooperation Council countries). More interestingly, Qatar, Kingdom of Saudi Arabia, and the United Arab Emirates are identified as the main transmitters of return spillovers to the rest of the MENA markets. Overall, our results are essential in understanding the impact of the GPR on return spillover among MENA countries, and are of particular importance to policymakers, market regulators, portfolio managers and investors.",
+   "checked": {
+    "at": "2026-12-17T18:42:54+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.62 on 2026-12-16; change over 1 day: 0.85%; change over 1 week: 1.88%; change over 1 month: 2.96%; change over 1 year: 8.63%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T18:42:31+00:00",
+    "status": 200
+   },
+   "n": 13
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-17",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 81.3, \"hold\": 16.3, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 59.0, \"hold\": 35.6, \"cut 25bp\": 3.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-17T18:42:53+00:00",
+    "status": 429
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Balancing energy security priorities: portfolio optimization approach to oil imports",
+   "url": "https://doi.org/10.1080/00036846.2020.1808573",
+   "publisher": "Applied Economics",
+   "authors": [
+    "Simona Bigerna",
+    "Carlo Andrea Bollino",
+    "Philipp Galkin"
+   ],
+   "date": "2020",
+   "cited_by": 20,
+   "excerpt": "The notion of energy security in most interpretations includes the physical supply and price affordability components, making financial risks a crucial part of energy security strategies. Mainstream analysis has focussed on the notion of the physical supply. This paper introduces a novel approach, considering simultaneously the quantity of oil imports and the risk associated with this quantity. This approach applies the financial portfolio theory to explore these issues from the perspective of four major Asian energy importers: China, Japan, Korea and Taiwan, by estimating efficient frontiers for corresponding oil import portfolios. Results show that the composition of oil import portfolios determines varying risk levels for given oil import growth rates and average import prices. Scenario analysis suggests that increasing the Saudi Arabia share of oil imports improves the portfolio performance of China and that the impact of the Iranian oil export embargo would increase portfolio risk of the economies in focus within a 3–15% range.",
+   "checked": {
+    "at": "2026-12-17T18:42:54+00:00",
+    "status": 302
+   },
+   "n": 15
+  }
+ ],
+ "words": 883,
+ "read_min": 4,
+ "check": {
+  "supported": 18,
+  "partial": 12,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 3
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
