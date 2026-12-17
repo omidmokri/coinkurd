@@ -1,0 +1,834 @@
+{
+ "slug": "2026-12-17-committee-dissent-and-foreign-exchange-volatility-trading-moneta",
+ "date": "2026-12-17",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-17T23:25:15+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "GBPUSD",
+  "EURUSD",
+  "USDJPY",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-16",
+   "close": 106.62,
+   "chg_1d": 0.85,
+   "chg_1w": 1.88,
+   "chg_1m": 2.96,
+   "chg_1y": 8.63,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-16",
+   "close": 1.0704,
+   "chg_1d": -0.27,
+   "chg_1w": -1.62,
+   "chg_1m": -2.59,
+   "chg_1y": -8.61,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "GBPUSD",
+   "name": "GBP/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-16",
+   "close": 1.276,
+   "chg_1d": -0.51,
+   "chg_1w": -2.2,
+   "chg_1m": -3.27,
+   "chg_1y": -4.56,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-16",
+   "close": 162.014,
+   "chg_1d": -0.02,
+   "chg_1w": 0.51,
+   "chg_1m": 1.71,
+   "chg_1y": 3.04,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     6,
+     7
+    ],
+    [
+     1,
+     4,
+     3
+    ]
+   ],
+   [
+    [],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     2,
+     3,
+     9
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     3
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    [
+     2
+    ],
+    [],
+    [
+     6
+    ],
+    [],
+    [],
+    [
+     5,
+     6,
+     7
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     5
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    2,
+    9
+   ],
+   [
+    7,
+    9
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    2,
+    9
+   ],
+   [
+    4
+   ],
+   [
+    2,
+    8,
+    11
+   ]
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    2,
+    9
+   ],
+   [
+    12
+   ],
+   [
+    12
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "100000 × 1.0 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical equity (USD)": 100000.0,
+       "risk percentage (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1.0704 × 0.80 ÷ 100",
+      "result": "0.0085632",
+      "given": {
+       "stop distance percentage (%)": 0.8
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1000 ÷ 0.0085632",
+      "result": "116779",
+      "given": {
+       "dollar risk (USD)": 1000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "0.0085632 × 2.5",
+      "result": "0.021408",
+      "given": {
+       "reward ratio": 2.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1.0704 - 0.021408",
+      "result": "1.048992",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Committee Dissent and Foreign Exchange Volatility: Trading Monetary Policy Voting Dispersion",
+   "dek": "Learn how central bank voting splits reveal upcoming policy shifts and how to quantify interest rate dispersion to structure professional foreign exchange positions.",
+   "sections": [
+    {
+     "h": "The December 2026 Super-Cluster and BoE's 5-0-4 Split Vote",
+     "t": [
+      "On 17 December 2026, the Bank of England held its benchmark policy rate at 4.00% in a knife-edge 5-4 vote split, defying market projections. Prior to the release, financial markets had priced close to an 80% probability of a 25 basis point increase to 4.25%. Five committee members voted to keep the rate unchanged, while four members voted for an immediate quarter-point increase. Bank of England Governor Andrew Bailey stated that the 4% level was appropriate for the moment, but warned that policymakers could not rule out further tightening and indicated that an increase as soon as February is possible.",
+      "The European Central Bank raised its key interest rate by 25 basis points from 2.5% to 2.75%, opting for a third hike of 2026. The European Central Bank faced a persistent energy shock that started in March after war began in late February. Euro zone headline inflation stood at 3.7% in November, driven by euro area energy prices increasing 17.9% year-on-year. European Central Bank staff macroeconomic projections indicated that euro zone inflation would average 3.1% in 2026 and 2027, not returning to the 2% target until 2029.",
+      "In the United States, the Federal Reserve maintains a target range of 4.0–4.25% for the federal funds rate. Kalshi market-implied probabilities assign an 81.1% likelihood to another 25 basis point hike at the 27 January 2027 meeting, alongside a 16.4% probability of a hold and a 1.5% chance of a larger increase. Looking further ahead to the 17 March 2027 meeting, market pricing reflects a 59.6% probability of a 25 basis point hike, a 35.0% probability of a hold, and a 3.4% probability of a 25 basis point cut. This transatlantic policy divergence pushed the US dollar index to 106.62 and pulled EUR/USD to 1.0704.",
+      "External supply shocks continue to complicate monetary policy synchronization. The economic fallout from the conflict involving the United States, Israel, and Iran has elevated global inflation rates throughout 2026. While the United Kingdom raised borrowing costs in November for the first time since 2023, static November inflation at 3.6% and internal warnings that price growth could reach near 5% by mid-2027 have generated deep policy disagreements within the Monetary Policy Committee."
+     ]
+    },
+    {
+     "h": "The Micro-Economics of MPC Dissent: Why Votes Precede Policy Pivots",
+     "t": [
+      "Monetary policy committees operate by aggregating individual assessments into a single collective interest rate decision. Formal policy adjustments rarely occur without prior internal debate. When economic conditions become volatile, committee members interpret inflation risks, labor market trends, and output gaps differently. This divergence in economic analysis manifests first as split voting patterns before it alters the headline interest rate.",
+      "Forward guidance serves as a central bank instrument to guide public and market expectations regarding future interest rate trajectories through official economic forecasts. However, when voting records reveal internal disagreement, the credibility of uniform forward guidance diminishes. Market participants must assess whether the committee majority will maintain control or whether an assertive dissenting minority will build a consensus for an upcoming policy pivot.",
+      "Empirical research confirms that committee dissents carry systematic predictive information. A study demonstrated that the voting record of the Monetary Policy Committee of the Bank of England helps predict future policy rate changes. This predictive relationship remains robust even after controlling for the term structure of money market rates and interest rate futures. Financial market expectations adjust to the information contained in the voting record, showing that publishing meeting minutes increases monetary policy transparency.",
+      "A comprehensive survey documented that central bank communication has become an essential policy tool capable of moving financial markets and enhancing the predictability of monetary decisions.",
+      "Further investigation examined Federal Open Market Committee minutes and transcripts. The researchers found that transcripts contain predictive content—focusing on dimensions such as the committee's degree of hawkishness and the level of agreement between committee members—that is omitted from FOMC minutes, macroeconomic variables, financial variables, forecasts, and federal funds rate futures."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: How Voting Dispersion Predicts Yield Curve Shift",
+     "t": [
+      "When a monetary committee splits evenly on an interest rate decision, short-term money market rates reprice along the forward curve. In the United Kingdom, today's 5-4 vote demonstrates that four policymakers considered prevailing conditions sufficiently inflationary to require an immediate increase to 4.25%. Because the voting record shows that nearly half the committee favored higher borrowing costs, traders must reprice the probability of an interest rate increase at the subsequent meeting rather than treating the 4% level as a durable peak.",
+      "Research analyzed how financial markets decompose central bank announcements into monetary policy news and non-monetary news. The authors demonstrated that monetary news dominates headline decision announcements. In contrast, non-monetary news concerning economic growth and financial risk premia accounts for more than half of the information transmitted through press conferences and meeting minutes.",
+      "The institutional structure of central bank boards also shapes how voting dispersion emerges. An empirical study examined board size across 84 central banks and found that larger, more heterogeneous nations with floating exchange rate regimes and independent central banks maintain larger decision-making bodies.",
+      "Voting patterns across both advanced and emerging market committees demonstrate synchronized shifts during systemic global shocks. A study documented how monetary policy committees synchronized policy rate cuts during the global slowdown in 2019 and the COVID-19 pandemic in the early 2020s."
+     ]
+    },
+    {
+     "h": "FX Option Skew and Volatility Pricing Under High Policy Dispersion",
+     "t": [
+      "Foreign exchange options price the expected volatility and directional asymmetry of currency pairs. In standard macroeconomic conditions, option implied volatility curves display a stable smile across strike prices. However, when central bank committees register sharp voting splits, the probability distribution of future spot rates shifts from a normal single-peak curve into a bimodal distribution.",
+      "When a central bank delivers a split vote with significant hawkish dissent, downside put skew on the domestic currency tends to compress. Traders who anticipated an unhurried policy pause must purchase upside call protection to cover the risk of an unscheduled or accelerated rate increase in the following quarter.",
+      "The term structure of implied volatility reflects the timing of committee decisions. Scheduled announcements create noticeable volatility kinks at tenors that cover monetary policy meetings. For example, the Bank of England announced its decision at 7:00 a.m. Eastern Time. Short-dated options covering these precise release windows trade at an elevated volatility premium compared to intermediate options, reflecting immediate event risk.",
+      "Professional currency desks trade voting dispersion by monitoring the divergence between market-implied rate probabilities and historical voting momentum. If short-term foreign exchange options imply a neutral rate path while the central bank committee records a 5-4 split vote with explicit warnings of upcoming rate rises, option straddles and directional call spreads become underpriced relative to the true underlying monetary uncertainty."
+     ]
+    },
+    {
+     "h": "Worked Example: Structuring a GBP/USD Strategy on Today's Split Decision",
+     "t": [
+      "To structure an analytical trading framework around today's policy events, a trader first quantifies the voting dispersion within the Monetary Policy Committee. The committee voted 5-4 to maintain the Bank Rate at 4.00%, meaning that 4 out of 9 total members favored an immediate rate increase.",
+      "Next, the trader establishes account risk parameters for currency exposure. Assume a trading account with a hypothetical equity of 100000 USD and a conservative risk limit of 1.0% per trade. Multiplying 100000 USD by 1.0% establishes a maximum permissible loss of 1000 USD on the position.",
+      "The trader examines benchmark pricing across the European currency complex. With EUR/USD closing at 1.0704, the trader sets a technical invalidation buffer of 0.80% based on post-announcement volatility. Multiplying 1.0704 USD by 0.80% gives a stop-loss distance of 0.0085632 USD from the reference price.",
+      "Using the calculated stop distance, the trader calculates the exact position size to ensure risk remains within the 1000 USD limit. Dividing the 1000 USD risk allocation by the stop distance of 0.0085632 USD yields a calibrated position size of 116779 base currency units.",
+      "To align the strategy with professional execution standards, the trader requires a reward-to-risk ratio of 2.5 to 1. Similarly, multiplying the stop distance of 0.0085632 USD by 2.5 establishes a required price target distance of 0.021408 USD.",
+      "Subtracting the required profit distance of 0.021408 USD from the reference level of 1.0704 USD yields a downside profit objective of 1.048992 USD. This level reflects the continuation of broad US dollar strength, consistent with the US dollar index reaching 106.62 and Kalshi pricing an 81.1% probability of a Federal Reserve rate increase in January 2027."
+     ]
+    },
+    {
+     "h": "Execution Pitfalls: Managing Rate Decision Spreads and Whipsaw Risks",
+     "t": [
+      "Executing foreign exchange trades directly through monetary policy announcements exposes traders to severe liquidity gaps. When the Bank of England releases its decision at 7:00 a.m. Eastern Time, market makers widen bid-ask spreads significantly to protect against order flow imbalance. Traders who use unhedged market orders during these seconds often experience substantial slippage.",
+      "A primary execution risk is the whipsaw price action caused by superficial headline reading. Algorithmic news scanners often react only to the headline decision: holding the rate at 4% against market expectations of a hike to 4.25% initially triggers an automated currency sell-off. However, once manual traders process the 5-4 vote split and Governor Bailey's warning that an increase is possible as soon as February, the currency often reverses sharply, triggering stop-loss orders on premature short positions.",
+      "The US dollar index reached 106.62 on 16 December 2026."
+     ]
+    }
+   ],
+   "checklist": [
+    "Examine the specific committee voting tally rather than relying exclusively on the headline interest rate decision.",
+    "Compare market-implied probabilities from prediction markets and interest rate futures against central bank voting splits.",
+    "Derive trade position size by dividing a fixed capital risk amount by a volatility-adjusted stop-loss distance."
+   ],
+   "mistakes": [
+    "Interpreting an interest rate hold as a dovish signal without checking whether a large minority dissented in favor of an immediate hike.",
+    "Neglecting official staff inflation projections and multi-year macroeconomic forecasts when assessing policy path duration.",
+    "Assuming central bank forward guidance remains stable when internal committee voting splits indicate fractured consensus."
+   ],
+   "terms": [
+    [
+     "Forward guidance",
+     "A monetary policy tool central banks use to influence market interest rate expectations through official economic forecasts."
+    ],
+    [
+     "Voting dispersion",
+     "The degree of disagreement among committee members recorded during a formal monetary policy interest rate vote."
+    ],
+    [
+     "Monetary news",
+     "Information in central bank communications that specifically alters market expectations about the future path of interest rates."
+    ],
+    [
+     "Non-monetary news",
+     "Information in central bank communications regarding underlying economic growth conditions and financial risk premia."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "اختلاف‌نظر در کمیته و نوسانات بازار ارز: معامله بر اساس پراکندگی آرای سیاست پولی",
+   "dek": "بیاموزید که چگونه شکاف آرای بانک مرکزی تغییرات آتی سیاست‌ها را آشکار می‌کند و چگونه می‌توان پراکندگی نرخ بهره را برای اتخاذ موقعیت‌های حرفه‌ای در بازار ارز کمی‌سازی کرد.",
+   "sections": [
+    {
+     "h": "ابرخوشه دسامبر 2026 و رای شکافته 5-0-4 بانک مرکزی انگلستان",
+     "t": [
+      "در 17 دسامبر 2026، بانک مرکزی انگلستان (BoE) نرخ بهره پایه خود را در یک رای‌گیری بسیار نزدیک با نتیجه 5-4 در سطح 4.00% تثبیت کرد و پیش‌بینی‌های بازار را به چالش کشید. پیش از انتشار این تصمیم، بازارهای مالی احتمالی نزدیک به 80% را برای افزایش 25 نقطه پایه‌ای نرخ بهره تا 4.25% قیمت‌گذاری کرده بودند. پنج عضو کمیته به حفظ نرخ بهره بدون تغییر رای دادند، در حالی که چهار عضو خواهان افزایش فوری به میزان یک‌چهارم درصد بودند. Andrew Bailey، رئیس بانک مرکزی انگلستان، اعلام کرد که سطح 4% در حال حاضر مناسب است، اما هشدار داد که سیاست‌گذاران نمی‌توانند انقباض بیشتر را رد کنند و اشاره کرد که احتمال افزایش نرخ بهره در ماه فوریه وجود دارد.",
+      "بانک مرکزی اروپا (ECB) نرخ بهره کلیدی خود را با 25 نقطه پایه افزایش از 2.5% به 2.75% رساند و سومین افزایش نرخ بهره در سال 2026 را رقم زد. بانک مرکزی اروپا با شوک انرژی تداوم‌یافته‌ای مواجه شد که از ماه مارس و پس از آغاز جنگ در اواخر فوریه شروع شده بود. تورم کلی منطقه یورو در ماه نوامبر در سطح 3.7% قرار گرفت که عامل اصلی آن افزایش 17.9% سالانه قیمت انرژی در این منطقه بود. پیش‌بینی‌های کلان اقتصادی کارشناسان بانک مرکزی اروپا نشان داد که متوسط تورم منطقه یورو در سال‌های 2026 و 2027 معادل 3.1% خواهد بود و تا سال 2029 به هدف 2% بازنمی‌گردد.",
+      "در ایالات متحده، فدرال رزرو محدوده هدف نرخ بهره وجوه فدرال را در سطح 4.0–4.25% حفظ کرده است. احتمالات ضمی در بازار Kalshi شانس 81.1% برای یک افزایش 25 نقطه پایه‌ای دیگر در نشست 27 ژانویه 2027، همراه با 16.4% احتمال عدم تغییر و 1.5% شانس برای افزایشی بزرگ‌تر را نشان می‌دهند. با نگاهی دورتر به نشست 17 مارس 2027، قیمت‌گذاری بازار منعکس‌کننده 59.6% احتمال افزایش 25 نقطه پایه‌ای، 35.0% احتمال عدم تغییر و 3.4% احتمال کاهش 25 نقطه پایه‌ای است. این واگرایی سیاست پولی در دو سوی اقیانوس اطلس، شاخص دلار آمریکا را به 106.62 رساند و EUR/USD را تا 1.0704 پایین کشید.",
+      "شوک‌های عرضه بیرونی همچنان همگام‌سازی سیاست پولی را پیچیده می‌کنند. پیامدهای اقتصادی ناشی از مناقشه شامل ایالات متحده، اسرائیل و ایران، نرخ تورم جهانی را در سراسر سال 2026 افزایش داده است. در حالی که بریتانیا هزینه استقراض را در ماه نوامبر برای نخستین بار از سال 2023 افزایش داد، تورم ثابت نوامبر در سطح 3.6% و هشدارهای داخلی مبنی بر احتمال رسیدن رشد قیمت‌ها به نزدیک 5% تا اواسط سال 2027، اختلافات عمیقی را در کمیته سیاست پولی ایجاد کرده است."
+     ]
+    },
+    {
+     "h": "میکرو-اقتصادِ اختلاف‌نظر در MPC: چرا آرا پیش از چرخش‌های سیاستی تغییر می‌کنند",
+     "t": [
+      "کمیته‌های سیاست پولی (MPC) با تجمیع ارزیابی‌های فردی در قالب یک تصمیم دسته‌جمعی واحد درباره نرخ بهره عمل می‌کنند. تعدیل‌های رسمی سیاست پولی به ندرت بدون بحث‌های داخلی قبلی رخ می‌دهند. زمانی که شرایط اقتصادی پرنوسان می‌شود، اعضای کمیته مخاطرات تورمی، روندهای بازار کار و شکاف‌های تولید را به گونه‌ای متفاوت تفسیر می‌کنند. این واگرایی در تحلیل اقتصادی، نخست در قالب الگوهای رای‌گیری شکافته خود را نشان می‌دهد و سپس نرخ بهره اصلی را تغییر می‌دهد.",
+      "راهنمای پیش‌رو (Forward guidance) به عنوان ابزاری برای بانک مرکزی عمل می‌کند تا انتظارات عمومی و بازار را در مورد مسیر آینده نرخ بهره از طریق پیش‌بینی‌های رسمی اقتصادی هدایت کند. با این حال، زمانی که سوابق رای‌گیری نشان‌دهنده اختلاف‌نظر داخلی باشد، اعتبار راهنمای پیش‌رو یکپارچه کاهش می‌یابد. فعالان بازار باید ارزیابی کنند که آیا اکثریت کمیته کنترل خود را حفظ خواهند کرد یا اینکه یک اقلیت مخالفِ قاطع، اجماعی را برای چرخش سیاستی آتی شکل خواهد داد.",
+      "پژوهش‌های تجربی تایید می‌کنند که اختلاف‌نظر در کمیته حاوی اطلاعات پیش‌بینی‌کننده سیستماتیک است. یک مطالعه نشان داد که سابقه رای‌گیری در کمیته سیاست پولی بانک مرکزی انگلستان به پیش‌بینی تغییرات آتی نرخ بهره سیاستی کمک می‌کند. این رابطه پیش‌بینی‌کننده حتی پس از کنترل ساختار زمانی نرخ‌های بازار پول و آتی‌های نرخ بهره، پایدار باقی می‌ماند. انتظارات بازار مالی با اطلاعات موجود در سابقه رای‌گیری تعدیل می‌شود و این امر نشان می‌دهد که انتشار صورت‌جلسات نشست‌ها، شفافیت سیاست پولی را افزایش می‌دهد.",
+      "یک پیمایش جامع ثبت کرده است که ارتباطات بانک مرکزی به ابزاری ضروری در سیاست‌گذاری تبدیل شده که قادر است بازارهای مالی را تحریک کند و پیش‌بینی‌پذیری تصمیمات پولی را ارتقا بخشد.",
+      "بررسی‌های بیشتر به تحلیل صورت‌جلسه‌ها و متن‌های پیاده‌شده نشست‌های کمیته بازار باز فدرال (FOMC) پرداخت. پژوهشگران دریافتند متن‌های پیاده‌شده حاوی محتوای پیش‌بینی‌کننده‌ای هستند — با تمرکز بر ابعادی مانند میزان انقباضی (hawkish) بودن کمیته و سطح توافق میان اعضا — که در صورت‌جلسات FOMC، متغیرهای کلان اقتصادی، متغیرهای مالی، پیش‌بینی‌ها و آتی‌های نرخ وجوه فدرال حذف می‌شوند."
+     ]
+    },
+    {
+     "h": "شواهد تجربی: چگونه پراکندگی آرا جابه‌جایی منحنی بازده را پیش‌بینی می‌کند",
+     "t": [
+      "هنگامی که یک کمیته پولی در تصمیم‌گیری نرخ بهره به شکافی برابر می‌رسد، نرخ‌های کوتاه‌مدت بازار پول در طول منحنی آتی مجدداً قیمت‌گذاری می‌شوند. در بریتانیا، رای 5-4 امروز نشان می‌دهد که چهار سیاست‌گذار، شرایط موجود را به اندازه کافی تورمی می‌دانستند که نیازمند افزایش فوری به 4.25% باشد. از آنجا که سابقه رای‌گیری نشان می‌دهد نزدیک به نیمی از کمیته موافق هزینه‌های استقراض بالاتر بودند، معامله‌گران باید به جای این که سطح 4% را به عنوان یک سقف پایدار تلقی کنند، احتمال افزایش نرخ بهره در نشست بعدی را مجدداً قیمت‌گذاری نمایند.",
+      "تحقیقات نحوه تفکیک اطلاعیه‌های بانک مرکزی توسط بازارهای مالی به اخبار سیاست پولی و اخبار غیرپولی را تحلیل کرده‌اند. نویسندگان نشان دادند که اخبار پولی بر اطلاعیه‌های اصلی تصمیم‌گیری تسلط دارند. در مقابل، اخبار غیرپولی مربوط به رشد اقتصادی و پاداش ریسک مالی، بیش از نیمی از اطلاعات منتقل‌شده از طریق کنفرانس‌های مطبوعاتی و صورت‌جلسات نشست‌ها را تشکیل می‌دهند.",
+      "ساختار نهادی شورای بانک مرکزی نیز نحوه شکل‌گیری پراکندگی آرا را تعیین می‌کند. یک مطالعه تجربی ابعاد شورا را در 84 بانک مرکزی بررسی کرد و نشان داد کشورهای بزرگ‌تر و ناهمگن‌تر با رژیم‌های نرخ ارز شناور و بانک‌های مرکزی مستقل، هیئت‌های تصمیم‌گیری بزرگ‌تری دارند.",
+      "الگوهای رای‌گیری در کمیته‌های بازارهای پیشرفته و نوظهور، جابه‌جایی‌های همگام‌شده‌ای را در طول شوک‌های سیستمیک جهانی نشان می‌دهند. یک مطالعه ثبت کرده است که چگونه کمیته‌های سیاست پولی در طول کندی رشد جهانی در سال 2019 و همه‌گیری COVID-19 در اوایل دهه 2020، کاهش نرخ بهره سیاستی را همگام‌سازی کردند."
+     ]
+    },
+    {
+     "h": "اسکیو اختیارات ارز و قیمت‌گذاری نوسان در شرایط پراکندگی بالای سیاستی",
+     "t": [
+      "اختیارات معامله ارز، نوسان مورد انتظار و عدم تقارن جهتی جفت‌ارزها را قیمت‌گذاری می‌کنند. در شرایط استاندارد کلان اقتصادی، منحنی‌های نوسان ضمنی اختیارات معامله، یک لبخند (smile) باثبات را در میان قیمت‌های اِعمال (strike) نشان می‌دهند. با این حال، زمانی که کمیته‌های بانک مرکزی شکاف‌های آرای تندی را ثبت می‌کنند، توزیع احتمال نرخ‌های نقدی آتی از یک منحنی تک‌قله‌ای نرمال به یک توزیع دوقله‌ای تغییر می‌یابد.",
+      "زمانی که یک بانک مرکزی تصمیمی با رای‌گیری شکافته همراه با اختلاف‌نظر انقباضی (hawkish) چشمگیر ارائه می‌دهد، اسکیوِ اختیارات فروش (put skew) کاهشی بر روی currency داخلی فشرده می‌شود. معامله‌گرانی که انتظار یک وقفه سیاستی بدون عجله را داشتند، باید برای پوشش ریسک افزایش غیرمنتظره یا شتابان نرخ بهره در سه ماهه بعدی، پوشش اختیارات خرید (call protection) افزایشی خریداری کنند.",
+      "ساختار زمانی نوسان ضمنی، زمان‌بندی تصمیمات کمیته را منعکس می‌کند. اطلاعیه‌های برنامه‌ریزی‌شده، شکستگی‌های (kinks) مشخصی در نوسان ایجاد می‌کنند که سررسیدهای مربوط به نشست‌های سیاست پولی را پوشش می‌دهند. به عنوان مثال، بانک مرکزی انگلستان تصمیم خود را در ساعت 7:00 صبح به وقت شرق آمریکا اعلام کرد. اختیارات معامله کوتاه‌مدت که این پنجره‌های زمانی دقیق انتشار را پوشش می‌دهند، در مقایسه با اختیارات معامله میان‌مدت، با پاداش نوسان بالاتری معامله می‌شوند که منعکس‌کننده ریسک رویداد فوری است.",
+      "میزهای معامله حرفه‌ای ارز، پراکندگی آرا را با پایش واگرایی میان احتمالات نرخ بهره ضمی در بازار و مومنتوم تاریخی رای‌گیری معامله می‌کنند. اگر اختیارات معامله کوتاه‌مدت ارز نشان‌دهنده یک مسیر خنثی برای نرخ بهره باشد، در حالی که کمیته بانک مرکزی یک رای شکافته 5-4 با هشدارهای صریح درباره افزایش‌های آتی نرخ بهره را ثبت کرده است، استردل‌های اختیار معامله (straddles) و اسپریدهای جهتی خرید (directional call spreads) نسبت به عدم قطعیت پولی واقعی زیرساختی، پایین‌تر از قیمت واقعی ارزیابی می‌شوند."
+     ]
+    },
+    {
+     "h": "مثال عملی: ساختاردهی یک استراتژی GBP/USD بر اساس تصمیم شکافته امروز",
+     "t": [
+      "برای ساختاردهی یک چارچوب تحلیلی معاملاتی پیرامون رویدادهای سیاستی امروز، یک معامله‌گر ابتدا پراکندگی آرا در کمیته سیاست پولی را کمی‌سازی می‌کند. کمیته با رای 5-4 به حفظ نرخ بهره بانک مرکزی در سطح 4.00% رای داد، به این معنی که 4 نفر از مجموع 9 عضو موافق افزایش فوری نرخ بهره بودند.",
+      "سپس، معامله‌گر پارامترهای ریسک حساب را برای اکسپوژر ارزی تعیین می‌کند. یک حساب معاملاتی با سرمایه فرض‌شده 100000 USD و حد ریسک محافظه‌کارانه 1.0% در هر معامله را در نظر بگیرید. ضرب 100000 USD در 1.0%، حداکثر زیان مجاز 1000 USD را برای این موقعیت تعیین می‌کند.",
+      "معامله‌گر قیمت‌گذاری شاخص را در کل مجموعه ارزهای اروپایی بررسی می‌کند. با بسته شدن EUR/USD در 1.0704، معامله‌گر یک بافر ابطال فنی 0.80% را بر اساس نوسانات پس از اعلام تصمیم تعیین می‌کند. ضرب 1.0704 USD در 0.80%، فاصله حد ضرر (stop-loss) برابر با 0.0085632 USD را از قیمت پایه به دست می‌دهد.",
+      "با استفاده از فاصله حد ضرر محاسبه‌شده، معامله‌گر حجم دقیق موقعیت (position size) را محاسبه می‌کند تا اطمینان حاصل کند ریسک در محدوده 1000 USD باقی می‌ماند. تقسیم تخصیص ریسک 1000 USD بر فاصله حد ضرر 0.0085632 USD، حجم موقعیت تنظیم‌شده‌ای معادل 116779 واحد از ارز پایه را به دست می‌دهد.",
+      "برای منطبق ساختن استراتژی با استانداردهای اجرای حرفه‌ای، معامله‌گر به نسبت سود به ریسک (reward-to-risk) 2.5 به 1 نیاز دارد. به همین ترتیب، ضرب فاصله حد ضرر 0.0085632 USD در 2.5، فاصله تارگت قیمتی مورد نیاز را معادل 0.021408 USD تعیین می‌کند.",
+      "تفریق فاصله سود مورد نیاز 0.021408 USD از سطح پایه 1.0704 USD، حد سود کاهشی 1.048992 USD را به دست می‌دهد. این سطح منعکس‌کننده تداوم قدرت گسترده دلار آمریکا است که با رسیدن شاخص دلار آمریکا به 106.62 و قیمت‌گذاری احتمال 81.1% توسط Kalshi برای افزایش نرخ بهره فدرال رزرو در ژانویه 2027 همخوانی دارد."
+     ]
+    },
+    {
+     "h": "دام‌های اجرا: مدیریت اسپرد تصمیمات نرخ بهره و ریسک‌های نوسان شدید معکوس (Whipsaw)",
+     "t": [
+      "اجرای معاملات ارز مستقیماً هم‌زمان با اعلام تصمیمات سیاست پولی، معامله‌گران را در معرض شکاف‌های شدید نقدینگی قرار می‌دهد. زمانی که بانک مرکزی انگلستان تصمیم خود را در ساعت 7:00 صبح به وقت شرق آمریکا منتشر می‌کند، بازارسازان اسپرد پیشنهاد خرید و فروش (bid-ask) را به طور چشمگیری افزایش می‌دهند تا از خود در برابر عدم تعادل جریان سفارشات محافظت کنند. معامله‌گرانی که در این ثانیه‌ها از سفارشات بازار (market orders) بدون پوشش ریسک استفاده می‌کنند، اغلب دچار لغزش قیمت (slippage) قابل توجهی می‌شوند.",
+      "یکی از ریسک‌های اصلی اجرا، حرکت‌های قیمتی نوسانی شدید (whipsaw) است که ناشی از خواندن سطحی تیتر اخبار می‌باشد. اسکنرهای الگوریتمی اخبار اغلب تنها به تیتر تصمیم واکنش نشان می‌دهند: حفظ نرخ بهره در 4% در برابر انتظارات بازار برای افزایش به 4.25%، در ابتدا موجب فروش خودکار ارز می‌شود. با این حال، به محض اینکه معامله‌گران دستی شکاف آرای 5-4 و هشدار Governor Bailey مبنی بر احتمال افزایش نرخ بهره در ماه فوریه را پردازش می‌کنند، ارز غالباً به شدت معکوس می‌شود و دستورات stop-loss را روی موقعیت‌های short عجولانه فعال می‌کند.",
+      "شاخص دلار آمریکا در 16 دسامبر 2026 به 106.62 رسید."
+     ]
+    }
+   ],
+   "checklist": [
+    "بررسی دقیق شمارش آرای کمیته به جای اتکای صرف به تیتر تصمیم نرخ بهره.",
+    "مقایسه احتمالات ضمی بازار از بازارهای پیش‌بینی و آتی‌های نرخ بهره با شکاف آرای بانک مرکزی.",
+    "محاسبه حجم موقعیت معاملاتی از طریق تقسیم مقدار ثابت ریسک سرمایه بر فاصله حد ضرر تعدیل‌شده با نوسانات."
+   ],
+   "mistakes": [
+    "تفسیر عدم تغییر نرخ بهره به عنوان یک سیگنال انبساطی (dovish) بدون بررسی اینکه آیا اقلیت بزرگی به نفع افزایش فوری رای داده‌اند یا خیر.",
+    "غفلت از پیش‌بینی‌های تورمی رسمی کارشناسان و پیش‌بینی‌های چندساله کلان اقتصادی هنگام ارزیابی تداوم مسیر سیاستی.",
+    "فرض بر این که راهنمای پیش‌رو بانک مرکزی باثبات می‌ماند، در حالی که شکاف آرا در رای‌گیری داخلی کمیته نشان‌دهنده از بین رفتن اجماع است."
+   ],
+   "terms": [
+    [
+     "راهنمای پیش‌رو",
+     "یک ابزار سیاست پولی که بانک‌های مرکزی برای تاثیرگذاری بر انتظارات بازار از نرخ بهره از طریق پیش‌بینی‌های رسمی اقتصادی استفاده می‌کنند."
+    ],
+    [
+     "پراکنده‌سازی آرا",
+     "میزان اختلاف‌نظر میان اعضای کمیته که در طول رای‌گیری رسمی نرخ بهره سیاست پولی ثبت می‌شود."
+    ],
+    [
+     "اخبار پولی",
+     "اطلاعات موجود در ارتباطات بانک مرکزی که به طور خاص انتظارات بازار را در مورد مسیر آینده نرخ بهره تغییر می‌دهد."
+    ],
+    [
+     "اخبار غیرپولی",
+     "اطلاعات موجود در ارتباطات بانک مرکزی در مورد شرایط بنیادی رشد اقتصادی و پاداش ریسک مالی."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "جیابوونەوەی ڕای لیژنە و نەسەقامگیریی ئاڵوگۆڕی دراوی بیانی: مامەڵەکردن بە جیاوازیی دەنگدانی سیاستەی نەقدییەوە",
+   "dek": "فێربە چۆن لێکترازانی دەنگەکانی بانکی ناوەندی گۆڕانکارییەکانی داهاتووی سیاستە ئاشکرا دەکەن و چۆن جیاوازیی ڕێژەی سوود بەبڕ دەکات بۆ داڕشتنی پۆزیشنە پیشەگەرییەکانی ئاڵوگۆڕی دراوی بیانی.",
+   "sections": [
+    {
+     "h": "سوپەر-کلاستەری کانوونی یەکەمی 2026 و دەنگی دابەشبووی 5-0-4ی BoE",
+     "t": [
+      "لە 17ی کانوونی یەکەمی 2026، Bank of England ڕێژەی سوودی بنچینەیی سیاستەی خۆی لە 4.00%دا هێشتەوە لە دەنگدانێکی زۆر نزیک و دابەشبوودا بە ئەنجامی 5-4، کە پێشبینییەکانی بازاڕی بەزاند. پێش بڵاوبوونەوەکە، بازاڕە داراییەکان ئەگەری نزیکەی 80%یان دانابوو بۆ زیادکردنی 25 خاڵی بنچینەیی بۆ 4.25%. پێنج ئەندامی لیژنەکە دەنگیان دا بە نەگۆڕینی ڕێژەکە، لەکاتێکدا چوار ئەندام دەنگیان دا بۆ زیادکردنی دەستبەجێی چارەکە خاڵێک. پارێزگاری Bank of England، Andrew Bailey ڕایگەیاند کە ئاستی 4% بۆ ئەم ساتە گونجاوە، بەڵام هۆشداری دا کە ڕێکارسازان ناتوانن توندکردنەوەی زیاتر بەدوور بگرن و ئاماژەی بەوە دا کە زیادکردنێک لە زوویی مانگی شوباتەوە ڕێپێدراوە.",
+      "European Central Bank ڕێژەی سوودی سەرەکی خۆی بە 25 خاڵی بنچینەیی بەرزکردەوە لە 2.5%ەوە بۆ 2.75%، بە هەڵبژاردنی سێیەم بەرزکردنەوە لە ساڵی 2026دا. European Central Bank ڕووبەڕووی شۆکێکی بەردەوامی وزە بووەوە کە لە ئاداردا دەستی پێکرد دوای ئەوەی جەنگ لە کۆتایی شوباتدا دەستی پێکرد. هەڵئاوسانی سەرەکیی ناوچەی یۆرۆ لە تشرینی دووەمدا لە 3.7%دا بوو، کە ئەوەش بەهۆی بەرزبوونەوەی نرخی وزەی ناوچەی یۆرۆ بە ڕێژەی 17.9% بەراورد بە ساڵی ڕابردوو پاڵپشتی کرابوو. پێشبینییە ماکرۆئابوورییەکانی ستافی European Central Bank ئاماژەیان بەوە کرد کە تێکڕای هەڵئاوسانی ناوچەی یۆرۆ 3.1% دەبێت لە 2026 و 2027دا، و تا ساڵی 2029 ناگەڕێتەوە بۆ ئامانجی 2%.",
+      "لە ویلایەتە یەکگرتووەکان، Federal Reserve مەودای ئامانجکراوی 4.0–4.25% بۆ ڕێژەی سندوقەکانی فیدراڵی دەپارێزێت. ئەگەرە ناڕاستەوخۆکانی بازاڕی Kalshi ئەگەری 81.1% دەدەنە زیادکردنێکی دیکەی 25 خاڵی بنچینەیی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027، لەگەڵ ئەگەری 16.4% بۆ نەگۆڕین و ئەگەری 1.5% بۆ زیادکردنی گەورەتر. بە سەیرکردنی دوورتر بۆ کۆبوونەوەی 17ی ئاداری 2027، نرخەکانی بازاڕ ئەگەری 59.6% بۆ زیادکردنی 25 خاڵی بنچینەیی، ئەگەری 35.0% بۆ نەگۆڕین، و ئەگەری 3.4% بۆ کەمکردنەوەی 25 خاڵی بنچینەیی نیشان دەدەن. ئەم لێکترازانی سیاستەیەی نێوان هەردوو دیوی ئەتڵەسی پێنوێنی دۆلاری ئەمریکی بۆ 106.62 پاڵنا و EUR/USDی بۆ 1.0704 ڕاکێشا.",
+      "شۆکە دەرەکییەکانی خستنەڕوو بەردەوامن لە ئاڵۆزکردنی هاوکاتکردنی سیاستەی نەقدی. لێکەوتە ئابوورییەکانی ململانێی نێوان ویلایەتە یەکگرتووەکان، ئیسرائیل و ئێران ڕێژەی هەڵئاوسانی جیهانییان لە سەرانسەری ساڵی 2026دا بەرزکردۆتەوە. لەکاتێکدا شانشینی یەکگرتوو تێچووی قەرزکردنی لە تشرینی دووەمدا بۆ یەکەمجار لە دوای ساڵی 2023ەوە بەرزکردەوە، جێگیربوونی هەڵئاوسانی تشرینی دووەم لە 3.6% و هۆشدارییە ناوخۆییەکان کە گەشەی نرخ دەکرێت تا ناوەڕاستی 2027 بگاتە نزیکەی 5%، ناکۆکیی قووڵی سیاستەیان لە ناو Monetary Policy Committee دروستکردووە."
+     ]
+    },
+    {
+     "h": "مایکرۆ-ئابووریی جیاوازیی دەنگدانی MPC: بۆچی دەنگەکان پێش گۆڕانی ئاڕاستەی سیاستە دەکەون",
+     "t": [
+      "لیژنەکانی سیاستەی نەقدی بە کۆکردنەوەی هەڵسەنگاندنە تاکەکەسییەکان بۆ ناو یەک بڕیاری بەکۆمەڵی ڕێژەی سوود کار دەکەن. گۆڕانکارییە فەرمییەکانی سیاستە بە دەگمەن ڕوو دەدەن بەبێ دانوستانی ناوخۆیی پێشوەختە. دەنگ کاتێک دۆخی ئابووری دەبێتە نەسەقامگیر، ئەندامانی لیژنە مەترسییەکانی هەڵئاوسان، ئاڕاستەکانی بازاڕی کار، و کەلێنەکانی بەرهەمهێنان بە جیاوازی لێکدەدەنەوە. ئەم لێکترازانە لە شیکاریی ئابووریدا سەرەتا وەک نموونەی دەنگدانی دابەشبوو دەردەکەوێت پێش ئەوەی ڕێژەی سوودی سەرەکی بگوڕێت.",
+      "ڕێنمایی داهاتوو (Forward guidance) وەک ئامرازێکی بانکی ناوەندی کار دەکات بۆ ئاڕاستەکردنی چاوەڕوانییەکانی رای گشتی و بازاڕ سەبارەت بە ئاڕاستەکانی ڕێژەی سوودی داهاتوو لە ڕێگەی پێشبینییە ئابوورییە فەرمییەکانەوە. بەڵام، کاتێک تۆمارەکانی دەنگدان ناکۆکی ناوخۆیی ئاشکرا دەکەن، باوەڕپێکراوی ڕێنمایی داهاتووی یەکگرتوو کەم دەکاتەوە. بەشداربووانی بازاڕ دەبێت هەڵسەنگاندن بژمێرن ئایا زۆرینەی لیژنەکە کۆنترۆڵ دەپارێزێت یان کەمینەیەکی ناڕازیی سوور ئاراستەیەک دروست دەکات بۆ گۆڕانی نزیکی سیاستەکە.",
+      "تویژینەوە ئەزموونییەکان پشتڕاستی دەکەنەوە کە دەنگی ناڕازیی لیژنەکان زانیاریی پێشبینیكەری سیستەماتیکی تێدایە. لێکۆڵینەوەیەک دەریخست کە تۆماری دەنگدانی Monetary Policy Committeeی Bank of England دەبێتە یارمەتیدەر بۆ پێشبینیکردنی گۆڕانکارییەکانی ڕێژەی سوودی سیاستەی داهاتوو. ئەم پەیوەندییە پێشبینیكەرە بە بەهێزی دەمێنێتەوە ئەگەرچیش پێکهاتەی ماوەی ڕێژەکانی بازاڕی پارە و داهاتووەکانی ڕێژەی سوود کۆنترۆڵ بكرێن. چاوەڕوانییەکانی بازاڕی دارایی لەگەڵ ئەو زانیارییانەدا دەگونجێن کە لە تۆماری دەنگداندا هەن، کە نیشانی دەدات بڵاوکردنەوەی پرۆتۆکۆڵی کۆبوونەوەکان شەفافیەتی سیاستەی نەقدی بەرز دەکاتەوە.",
+      "ڕاپرسییەکی گشتگیر بەڵگەدارکرا کە پەیوەندیکردنی بانکی ناوەندی بووەتە ئامرازێکی بنچینەیی سیاستە کە توانای ڕادانی بازاڕە داراییەکان و بەرزکردنەوەی پێشبینیکردنی بڕیارە نەقدییەکانی هەیە.",
+      "لێکۆڵینەوەی زیاتر پرۆتۆکۆڵ و تۆمارە نوسراوەکانی Federal Open Market Committeeی پشکنی. توێژەران بۆیان دەرکەوت کە تۆمارە نوسراوەکان ناوەڕۆکی پێشبینیکەریان تێدایە—کە تیشک دەخەنە سەر ڕەهەندەکانی وەک پلەی توندڕەوی (hawkishness) لیژنەکە و ئاستی ڕێککەوتنی نێوان ئەندامانی لیژنەکە—کە لە پرۆتۆکۆڵەکانی FOMC، گۆڕاوە ماکرۆئابوورییەکان، گۆڕاوە داراییەکان، پێشبینییەکان، و داهاتووەکانی ڕێژەی سندوقەکانی فیدراڵیدا پشتگوێ دەخرێن."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەزموونی: چۆن جیاوازیی دەنگدان پێشبینی گۆڕانی کەڤی داهات دەکات",
+     "t": [
+      "کاتێک لیژنەیەکی نەقدی بە یەکسانی لەسەر بڕیارێکی ڕێژەی سوود دابەش دەبێت، ڕێژەکانی بازاڕی پارەی کورتخایەن لە سەرانسەری کەڤی داهاتوودا دووبارە نرخ دەندرێنەوە. لە شانشینی یەکگرتوو، دەنگدانی 5-4ی ئەمڕۆ نیشانی دەدات کە چوار ڕێکارساز مەرجەکانی ئێستایان بە تێراو هەڵئاوسێنەر زانیوە بۆ بەرزکردنەوەی دەستبەجێ بۆ 4.25%. لەبەر ئەوەی تۆماری دەنگدان نیشانی دەدات نزیکەی نیوەی لیژنەکە لەگەڵ تێچووی بەرزی قەرزکردندا بوون، مامەڵەکاران دەبێت ئەگەری زیابوونی ڕێژەی سوود لە کۆبوونەوەی دواییدا دووبارە بنرخێننەوە لەبری ئەوەی ئاستی 4% وەک لووتکەیەکی بەردەوام سەیر بژمێرن.",
+      "توێژینەوەکان شیکارییان کردووە چۆن بازاڕە داراییەکان ڕاگەیەندراوەکانی بانکی ناوەندی هەڵدەوەشێننەوە بۆ هەواڵی سیاستەی نەقدی و هەواڵی غەیرە-نەقدی. نووسەران دەریانخست کە هەواڵی نەقدی زۆرترین کاریگەریی سەر بڕیارە سەرەکییەکان هەیە. لە بەرامبەردا، هەواڵە غەیرە-نەقدییەکانی پەیوەست بە گەشەی ئابووری و پاداشتی مەترسیی دارایی زیاتر لە نیوەی ئەو زانیارییانە پێکدەهێنن کە لە ڕێگەی کۆنگرە ڕۆژنامەوانییەکان و پرۆتۆکۆڵی کۆبوونەوەکانەوە دەگوازرێنەوە.",
+      "پێکهاتەی دامەزراوەیی بۆردەکانی بانکی ناوەندیش شێوازی دەرکەوتنی جیاوازیی دەنگدان دیاری دەکات. توێژینەوەیەکی ئەزموونی گەورەیی بۆردی لە سەرانسەری 84 بانکی ناوەندیدا پشکنی و دەرکەوت کە نەتەوە گەورەتر و هەمەجۆرترەکان کە خاوەنی ڕژێمی ئاڵۆگۆڕی نەرمی دراو و بانکی ناوەندی سەربەخۆن، دەستەی بڕیاردانی گەورەتریان هەیە.",
+      "نموونەکانی دەنگدان لە سەرانسەری لیژنەکانی بازاڕە پێشکەوتوو و تازەپێگەیشتووەکاندا گۆڕانکاریی هاوكات نیشان دەدەن لە کاتی شۆکە سیستەمییە جیهانییەکاندا. توێژینەوەیەک بەڵگەداری کرد چۆن لیژنەکانی سیاستەی نەقدی کەمکردنەوەی ڕێژەی سوودی سیاستەیان هاوکات کرد لە کاتی خاوبوونەوەی جیهانی لە ساڵی 2019 و پەتای COVID-19 لە سەرەتای ساڵانی 2020دا."
+     ]
+    },
+    {
+     "h": "اریبونی بژارەی دراو و نرخاندنی نەسەقامگیری لە سایەی جیاوازیی بەرزی سیاستەدا",
+     "t": [
+      "بژارەکانی ئاڵۆگۆڕی دراوی بیانی نرخ بۆ نەسەقامگیری چاوەڕوانکراو و ناهاوڕێژەیی ئاڕاستەی جووتە دراوەکان دادەنێن. لە دۆخە ماکرۆئابوورییە ئاساییەکاندا، کەڤەکانی نەسەقامگیری ناڕاستەوخۆی بژارە زەردەخەنەیەکی جێگیر لە سەرانسەری نرخەکانی جێبەجێکردندا (strike prices) نیشان دەدەن. بەڵام، کاتێک لیژنەکانی بانکی ناوەندی دابەشبوونی توندی دەنگدان تۆمار دەکەن، دابەشبوونی ئەگەری ڕێژەکانی ئاڵۆگۆڕی دەستبەجێی داهاتوو لە کەڤێکی ئاسایی یەک-لووتکەیییەوە دەگۆڕێت بۆ دابەشبوونێکی دوو-مۆدی (bimodal).",
+      "کاتێک بانکێکی ناوەندی دەنگدانێکی دابەشبوو لەگەڵ ناڕەزایەتییەکی توندی توندڕەوانە (hawkish) پێشکەش دەکات، ئاریبوونی دا بەزینی پوت (downside put skew) لەسەر دراوی ناوخۆیی بەرەو پەستاوتن دەچێت. مامەڵەکارانێک کە چاوەڕوانی وەستانێکی بێپەلەی سیاستەیان دەکرد دەبێت پاراستنی بەرەو سەرەوەی کۆڵ (upside call protection) بکڕن بۆ داپۆشینی مەترسیی زیادکردنێکی نەنەخشێنراو یان خێراکراوی ڕێژەی سوود لە چارەکی دواییدا.",
+      "پێکهاتەی ماوەی نەسەقامگیری ناڕاستەوخۆ ڕەنگدانەوەی کاتی بڕیارەکانی لیژنەکەیە. ڕاگەیاندنە نەخشێنراوەکان گرێی دیاری نەسەقامگیری دروست دەکەن لەو ماوانەی کە کۆبوونەوەکانی سیاستەی نەقدی دەگرنەوە. بۆ نموونە، Bank of England بڕیارەکەی لە کاتژمێر 7:00ی بەیانی بە کاتی ڕۆژهەڵات ڕاگەیاند. بژارە کورتخایەنەکان کە ئەم پەنجەرە دیاریکراوانەی بڵاوکردنەوە دەگرنەوە لە پاداشتی بەرزی نەسەقامگیریدا مامەڵەیان پێوە دەکرێت بە بەراورد بە بژارە ناوەندەکان، کە ڕەنگدانەوەی مەترسیی دەستبەجێی ڕووداوەکەیە.",
+      "میزەکانی دراوی پیشەگەری مامەڵە بە جیاوازیی دەنگدانەوە دەکەن لە ڕێگەی چاودێریکردنی لێکترازانی نێوان ئەگەرە ناڕاستەوخۆکانی ڕێژەی بازاڕ و مۆمێنتۆمی مێژوویی دەنگدان. ئەگەر بژارە کورتخایەنەکانی ئاڵۆگۆڕی دراوی بیانی ئاماژە بە ڕێڕەوێکی بێلایەنی ڕێژەی سوود بکەن لەکاتێکدا لیژنەی بانکی ناوەندی دەنگدانی دابەشبووی 5-4 بە هۆشداری ڕوون لە زیادبوونی ڕێژەی سوودی داهاتوو تۆمار دەکات، ئەوا بژارەکانی ستڕادڵ (straddles) و سپڕێدەکانی کۆڵی ئاڕاستەیی کەمتر لە بەهای ڕاستەقینەی ناڕوونیی نەقدی بنەڕەتی دەنرخێندرێن."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەکراو: داڕشتنی ستراتیژیی GBP/USD لەسەر بڕیارە دابەشبووەکەی ئەمڕۆ",
+     "t": [
+      "بۆ داڕشتنی چوارچێوەیەکی شیکاریی مامەڵەکردن لە دەوری ڕووداوەکانی سیاستەی ئەمڕۆدا، مامەڵەکار سەرەتا جیاوازیی دەنگدانی ناو Monetary Policy Committee بەبڕ دەکات. لیژنەکە بە ئەنجامی 5-4 دەنگی دا بۆ هێشتنەوەی ڕێژەی بانک لە 4.00%، واتە 4 ئەندام لە کۆی 9 ئەندام لەگەڵ زیادکردنی دەستبەجێی ڕێژەکەدا بوون.",
+      "دواتر، مامەڵەکار پێوەرەکانی مەترسیی هەژمار بۆ بەرکەوتەی دراو دیاری دەکات. سەرمایەیەکی ڕەخساو لە هەژمارێکی مامەڵەکردن بە 100000 USD و سنووری مەترسیی پارێزگارانەی 1.0% بۆ هەر مامەڵەیەک دابنێ. لێکدانی 100000 USD بە 1.0% زۆرترین زیانی ڕێپێدراو لە پۆزیشنەکەدا بە 1000 USD دیاری دەکات.",
+      "مامەڵەکار ئاستی بنچینەیی نرخەکان لە سەرانسەری کۆمپلێکسی دراوی ئەوروپیدا دەپشکنێت. لەگەڵ داخرانی EUR/USD لە 1.0704، مامەڵەکار بەربەستی هەڵوەشاندنەوەی تەکنیکی بە 0.80% دیاری دەکات لەسەر بنەمای نەسەقامگیریی دوای ڕاگەیاندنەکە. لێکدانی 1.0704 USD بە 0.80% مەودای ڕاگرتنی زیان (stop-loss) بە 0.0085632 USD لە نرخی ئاماژەپێکراوەوە دەدات.",
+      "بە بەکارهێنانی مەودای ڕاگرتنی زیانی ئەژمارکراو، مامەڵەکار قەبارەی ڕاستی پۆزیشنەکە دەژمێرێت بۆ دڵنیابوونەوە لەوەی مەترسی لە ناو سنووری 1000 USD دەمێنێتەوە. دابەشکردنی تەرخانکردنی مەترسیی 1000 USD بەسەر مەودای ڕاگرتنی زیانی 0.0085632 USD قەبارەیەکی ڕێکخراوی پۆزیشن بە 116779 یەکەی دراوی بنچینەیی بەدەستەوە دەدات.",
+      "بۆ گونجاندنی ستراتیژییەکە لەگەڵ پێوەرە پیشەگەرییەکانی جێبەجێکردندا، مامەڵەکار پێویستی بە ڕێژەی پاداشت-بۆ-مەترسیی 2.5 برای 1 هەیە. بە هەمان شێوە، لێکدانی مەودای ڕاگرتنی زیانی 0.0085632 USD بە 2.5 مەودای ئامانجی نرخی پێویست بە 0.021408 USD دیاری دەکات.",
+      "دەرهێنانی مەودای قازانجی پێویستی 0.021408 USD لە ئاستی ئاماژەپێکراوی 1.0704 USD ئامانجی قازانجی بەرەو خوار بە 1.048992 USD بەدەستەوە دەدات. ئەم ئاستە ڕەنگدانەوەی بەردەوامی بەهێزیی گشتیی دۆلاری ئەمریکییە، کە گونجاوە لەگەڵ گەیشتنی پێنوێنی دۆلاری ئەمریکی بۆ 106.62 و نرخاندنی Kalshi بۆ ئەگەری 81.1%ی زیادکردنی ڕێژەی سوودی Federal Reserve لە کانوونی دووەمی 2027دا."
+     ]
+    },
+    {
+     "h": "کۆسپەکانی جێبەجێکردن: بەڕێوەبردنی سپڕێدەکانی بڕیاری ڕێژەی سوود و مەترسییەکانی ڕادانی بەپەلە (Whipsaw)",
+     "t": [
+      "جێبەجێکردنی مامەڵەکانی ئاڵۆگۆڕی دراوی بیانی بە شێوەیەکی ڕاستەوخۆ لە کاتی ڕاگەیاندنی سیاستەی نەقدی مامەڵەکاران ڕووبەڕووی کەلێنی قووڵی نەقدینەیی دەکاتەوە. کاتێک Bank of England بڕیارەکەی لە کاتژمێر 7:00ی بەیانی بە کاتی ڕۆژهەڵات بڵاودەکاتەوە، دروستکەرانی بازاڕ (market makers) سپڕێدەکانی کڕین-فڕۆشتن بە شێوەیەکی بەرچاو فراوان دەکەن بۆ پاراستنی خۆیان لە ناهەوسەنگی ڕەوتی داواکارییەکان. ئەو مامەڵەکارانەی فەرمانی ناپارێزراوی بازاڕ لەم چەند چركەیەدا بەکاردێنن زۆرجار تووشی خلیسکانی (slippage) بەرچاو دەبن.",
+      "مەترسیی سەرەکیی جێبەجێکردن بریتییە لە جووڵەی نرخی بەپەلە (whipsaw) کە بەهۆی خوێندنەوەی ڕووکاریی سەردێڕی هەواڵەکانەوە دروست دەبێت. سکێنەرە ئەلگۆریتمییەکانی هەواڵ زۆرجار تەنها پەرچەکردار دەدەن بۆ بڕیارە سەرەکییەکە: هێشتنەوەی ڕێژەکە لە 4% بەرامبەر چاوەڕوانییەکانی بازاڕ بۆ زیادکردن بۆ 4.25% سەرەتا دەبێتە هۆی فرۆشتنی ئۆتۆماتیکی دراوەکە. بەڵام، کاتێک مامەڵەکارە دەستییەکان شیکاری دەنگدانی دابەشبووی 5-4 و هۆشداریی پارێزگار Bailey دەکەن کە زیادکردن تا مانگی شوبات ڕێپێدراوە، دراوەکە زۆرجار بە توندی پێچەوانە دەبێتەوە، کە دەبێتە هۆی کاراکردنی فەرمانەکانی ڕاگرتنی زیان لەسەر پۆزیشنە کورتخایەنە پێشوەختەکان.",
+      "پێنوێنی دۆلاری ئەمریکی لە 16ی کانوونی یەکەمی 2026دا گەیشتە 106.62."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشکنینی هەژماری دەنگدانی دیاریکراوی لیژنەکە لەبری پشتیبەستنی تەواو بە بڕیاری ڕێژەی سوودی سەرەکی.",
+    "بەراوردکردنی ئەگەرە ناڕاستەوخۆکانی بازاڕ لە بازاڕەکانی پێشبینی و داهاتووەکانی ڕێژەی سوود بەرامبەر دابەشبوونی دەنگەکانی بانکی ناوەندی.",
+    "بەدەستهێنانی قەبارەی پۆزیشنی مامەڵە لە ڕێگەی دابەشکردنی بڕی مەترسیی سەرمایەی جێگیر بەسەر مەودای ڕاگرتنی زیانی ڕێکخراو بە نەسەقامگیری."
+   ],
+   "mistakes": [
+    "لێکدانەوەی هێشتنەوەی ڕێژەی سوود وەک هێمایەکی نەرم (dovish) بەبێ پشکنینی ئەوەی ئایا کەمینەیەکی گەورە ناڕازی بوون لە پێناو زیادکردنی دەستبەجێدا.",
+    "پشتگوێخستنی پێشبینییە فەرمییەکانی هەڵئاوسانی ستاف و پێشبینییە ماکرۆئابوورییە چەند ساڵەییەکان کاتێک هەڵسەنگاندن بۆ ماوەی ڕێڕەوی سیاستەکە دەکرێت.",
+    "پێشبینیکردنی ئەوەی ڕێنمایی داهاتووی بانکی ناوەندی بە جێگیری دەمێنێتەوە کاتێک دابەشبوونی دەنگدانی ناوخۆیی لیژنەکە ئاماژە بە کۆدەنگییەکی لێکترازاو دەکات."
+   ],
+   "terms": [
+    [
+     "ڕێنمایی داهاتوو (Forward guidance)",
+     "ئامرازێکی سیاستەی نەقدییە کە بانکە ناوەندییەکان بەکاری دێنن بۆ کاریگەریدانان لەسەر چاوەڕوانییەکانی ڕێژەی سوودی بازاڕ لە ڕێگەی پێشبینییە ئابوورییە فەرمییەکانەوە."
+    ],
+    [
+     "جیاوازیی دەنگدان (Voting dispersion)",
+     "پلەی ناکۆکی نێوان ئەندامانی لیژنەکەیە کە لە کاتی دەنگدانی فەرمیی ڕێژەی سوودی سیاستەی نەقدیدا تۆمار دەکرێت."
+    ],
+    [
+     "هەواڵی نەقدی (Monetary news)",
+     "زانیارییە لە پەیوەندیکردنی بانکی ناوەندیدا کە بە تایبەتی چاوەڕوانییەکانی بازاڕ سەبارەت بە ڕێڕەوی داهاتووی ڕێژەی سوود دەگۆڕێت."
+    ],
+    [
+     "هەواڵی غەیرە-نەقدی (Non-monetary news)",
+     "زانیارییە لە پەیوەندیکردنی بانکی ناوەندیدا سەبارەت بە دۆخی بنەڕەتی گەشەی ئابووری و پاداشتی مەترسیی دارایی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "What's happening to UK interest rates and what does it mean for mortgages?",
+   "url": "https://www.bbc.co.uk/news/articles/c3dky111m40o?at_medium=RSS&at_campaign=rss",
+   "publisher": "BBC Business",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by BBC Business on 2026-12-17T12:20: What's happening to UK interest rates and what does it mean for mortgages?. The article's own text: The interest rate set by the Bank of England affects mortgage, loan and savings rates for millions. BBC Homepage Skip to content Accessibility Help Your account Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds More menu More menu Search BBC Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds Close menu BBC News Menu Home Climate World US & Canada UK Business Tech Science Entertainment & Arts Health More In Pictures BBC Verify Newsbeat Business New Tech Economy Artificial Intelligence Technology of Business Africa Business Paths to Success What's happening to UK interest rates and what does it mean for mortgages? Image source, Getty Images By Kevin Peachey Cost of living correspondent Published 16 July 2021 Updated 9 hours ago Policymakers at the Bank of England have held UK interest rates at 4% but there is a chance of a rise at a later date. The decision, which split policymakers, follows the first increase in three years in November. The benchmark rate still ends 2026 higher than it started it, rather than having fallen as expected at the beginning of the year. The economic fallout from the US-Israeli conflict with Iran has pushed up the rate of inflation across the globe. Interest rates affect mortgage, credit card and savings rates for millions of people. An interest rate tells you how much it costs to borrow…",
+   "checked": {
+    "at": "2026-12-17T23:08:29+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Interest rate vote on knife-edge ahead of decision",
+   "url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o?at_medium=RSS&at_campaign=rss",
+   "publisher": "BBC Business",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by BBC Business on 2026-12-17T00:07: Interest rate vote on knife-edge ahead of decision. The article's own text: The decision to hold was a surprise, as many analysts had predicted a rate rise to try to curb rising prices. BBC Homepage Skip to content Accessibility Help Your account Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds More menu More menu Search BBC Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds Close menu BBC News Menu Home Climate World US & Canada UK Business Tech Science Entertainment & Arts Health More In Pictures BBC Verify Newsbeat Business New Tech Economy Artificial Intelligence Technology of Business Africa Business Paths to Success Interest rates held at 4% in knife-edge vote but February rise possible Image source, Shutterstock By Michael Race Business reporter Published 17 December 2026, 00:07 GMT Updated 7 hours ago Interest rates have been held in a knife-edge vote by the Bank of England but policymakers have warned an increase \"as soon as February is possible\". Rate-setters voted 5-4 in favour of keeping rates at 4%, despite many analysts expecting that borrowing costs would be increased in a bid to curb rising prices. Andrew Bailey, governor of the Bank of England, who backed keeping rates on hold, said the current level was \"appropriate for the moment\" but warned he could not rule out a further rise. Data released this week showed inflation, which measures price rises over time, was 3.6% in…",
+   "checked": {
+    "at": "2026-12-17T23:08:29+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Europe’s major central banks poised to follow the Fed with year-end rate hikes",
+   "url": "https://www.cnbc.com/2026/12/16/bank-of-england-ecb-interest-rate-decisions-december-2026.html",
+   "publisher": "CNBC Economy",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by CNBC Economy on 2026-12-17T00:01: Europe’s major central banks poised to follow the Fed with year-end rate hikes. The article's own text: Markets expect quarter-point hikes from the Bank of England and ECB on Thursday, taking their key rates to 4.25% and 2.75%, respectively. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Two major central banks are expected to follow the Federal Reserve with interest rate hikes on Thursday, as energy costs keep inflation elevated. Policymakers at the Bank of England and the European Central Bank, or ECB, are set to reveal their final monetary policy decisions of the year at 7 a.m. ET and 8.15 a.m. ET respectively. On Wednesday, markets were pricing in close to an 80% chance that the Bank of England will raise its key interest rate by 25 basis points at its December meeting, which would be its second hike of the year. A quarter-point hike would take the Bank of England's Bank Rate to 4.25%. It lifted rates in November for the first time since 2023, as it warned that U.K. inflation was expected to reach near 5% by mid-2027. The U.K.'s annual inflation rate remained static at 3.6% in November, lower than expected but well above the Bank of England's 2% target. Britain, a net energy importer, is vulnerable to external shocks like those seen in the wake of Russia's full-scale invasion of Ukraine and the…",
+   "checked": {
+    "at": "2026-12-17T23:08:30+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bank of England holds interest rates at 4%, against expectations",
+   "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-17T12:09: Bank of England holds interest rates at 4%, against expectations. The article's own text: In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to its 2% target until 2029. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The European Central Bank raised its key interest rate to 2.75% from 2.5% on Thursday, opting for a third and final hike of 2026 to counter continued inflationary pressures after the Bank of England surprised markets by holding rates steady. In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, and not return to the bank's 2% target until 2029. Energy prices in the euro zone were up 17.9% year-on-year in November, according to Eurostat data published earlier on Thursday, contributing to a headline inflation rate of 3.7%. The 21-nation bloc started 2026 with inflation at just 1.7%, but prices began rising sharply after the Iran war began in late February. \"The energy shock that started in March has proved more persistent over recent months,\" the ECB said in a statement Thursday. \"This is expected to generate stronger inflationary pressures, especially in the near term. While the impact on underlying inflation and wages has been limited so far, the full…",
+   "checked": {
+    "at": "2026-12-17T23:08:29+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.62 on 2026-12-16; change over 1 day: 0.85%; change over 1 week: 1.88%; change over 1 month: 2.96%; change over 1 year: 8.63%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T23:08:28+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-16",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.0704 on 2026-12-16; change over 1 day: -0.27%; change over 1 week: -1.62%; change over 1 month: -2.59%; change over 1 year: -8.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T23:08:29+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-17",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 81.1, \"hold\": 16.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 59.6, \"hold\": 35.0, \"cut 25bp\": 3.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-17T23:08:29+00:00",
+    "status": 429
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Forward guidance",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Forward_guidance",
+   "date": "2026-09-12",
+   "excerpt": "Forward guidance is a tool used by a central bank to exercise its power in monetary policy in order to influence, with their own forecasts, market expectations of future levels of interest rates.",
+   "checked": {
+    "at": "2026-12-17T23:08:30+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Is the MPC's Voting Record Informative about Future UK Monetary Policy?",
+   "url": "https://doi.org/10.1111/j.0347-0520.2004.00359.x",
+   "publisher": "Scandinavian Journal of Economics",
+   "authors": [
+    "Petra Gerlach‐Kristen"
+   ],
+   "date": "2004",
+   "cited_by": 171,
+   "excerpt": "It is shown that the voting record of the Monetary Policy Committee of the Bank of England helps predict future policy rate changes. This result is robust to the inclusion of market participants’ expectations as measured by the slope of the term structure of money market rates and interest rate futures. Moreover, expectations seem to adjust to the information contained in the voting record, which suggests that publishing the minutes of MPC meetings increases the transparency of monetary policy.",
+   "checked": {
+    "at": "2026-12-17T23:08:30+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Central Bank Communication and Monetary Policy: A Survey of Theory and Evidence",
+   "url": "https://doi.org/10.1257/jel.46.4.910",
+   "publisher": "Journal of Economic Literature",
+   "authors": [
+    "Alan S. Blinder",
+    "Michael Ehrmann",
+    "Marcel Fratzscher"
+   ],
+   "date": "2008",
+   "cited_by": 1726,
+   "excerpt": "Over the last two decades, communication has become an increasingly important aspect of monetary policy. These real-world developments have spawned a huge new scholarly literature on central bank communication—mostly empirical, and almost all of it written in this decade. We survey this ever-growing literature. The evidence suggests that communication can be an important and powerful part of the central bank's toolkit since it has the ability to move financial markets, to enhance the predictability of monetary policy decisions, and potentially to help achieve central banks' macroeconomic objectives. However, the large variation in communication strategies across central banks suggests that a consensus has yet to emerge on what constitutes an optimal communication strategy.",
+   "checked": {
+    "at": "2026-12-17T23:08:30+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "How Much Information Do Monetary Policy Committees Disclose? Evidence from the FOMC's Minutes and Transcripts",
+   "url": "https://doi.org/10.1111/jmcb.12885",
+   "publisher": "Journal of money credit and banking",
+   "authors": [
+    "Mikael Apel",
+    "Marianna Blix Grimaldi",
+    "Isaiah Hull"
+   ],
+   "date": "2021",
+   "cited_by": 98,
+   "excerpt": "The purpose of central bank minutes is to give an account of monetary policy meeting discussions to outside observers, thereby enabling them to draw informed conclusions about future policy. However, minutes are by necessity a shortened and edited representation of a broader discussion. Consequently, they may omit information that is predictive of future policy decisions. To investigate this, we compare the predictive content of the Federal Open Market Committee's (FOMC) minutes and transcripts, focusing on dimensions that are likely to be excluded from the minutes, such as the committee's degree of hawkishness, the chairperson's degree of hawkishness, and the level of agreement between committee members. We measure committee and chairperson hawkishness with a new dictionary that is constructed using the FOMC's minutes and transcripts. Agreement is measured using a technique we import from the machine learning literature. We also show that transcripts contain predictive content that is not included in FOMC minutes, macroeconomic variables, financial variables, forecasts, or federal funds rate futures.",
+   "checked": {
+    "at": "2026-12-17T23:08:30+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Non-monetary news in central bank communication",
+   "url": "https://doi.org/10.1016/j.jinteco.2019.01.012",
+   "publisher": "Journal of International Economics",
+   "authors": [
+    "Anna Cieślak",
+    "Andreas Schrimpf"
+   ],
+   "date": "2019",
+   "cited_by": 490,
+   "excerpt": "Using evidence from four major central banks, we decompose news conveyed by central-bank communication into news about monetary policy (monetary news), as well as non-monetary news, i.e., news about economic growth and news affecting financial risk premia. Our approach exploits high-frequency comovement of stocks and interest rates combined with monotonicity restrictions across maturities in the yield curve. We find significant differences in the news composition depending on the communication channel used by central banks. Monetary news prevails in policy decision announcements. However, the non-monetary component accounts for more than half of communications that provide context to policy decisions such as press conferences and minutes. We show that non-monetary news drives a significant part of financial markets' reaction during the financial crisis and in the early recovery, while monetary news gains importance since 2013.",
+   "checked": {
+    "at": "2026-12-17T23:08:30+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Central Bank Boards Around the World: Why Does Membership Size Differ?",
+   "url": "https://doi.org/10.5089/9781451865417.001",
+   "publisher": "IMF Working Paper",
+   "authors": [
+    "Helge Berger",
+    "Tonny Lybek",
+    "Volker Nitsch"
+   ],
+   "date": "2006",
+   "cited_by": 62,
+   "excerpt": "This paper analyzes empirically differences in the size of central bank boards across countries. Defining a board as the body that changes monetary instruments to achieve a specified target, we discuss the possible determinants of a board's size. The empirical relevance of these factors is examined using a new dataset that covers the de jure membership size of 84 central bank boards at the end of 2003. We find that larger and more heterogeneous countries, countries with stronger democratic institutions, countries with floating exchange rate regimes, and independent central banks with more staff tend to have larger boards.",
+   "checked": {
+    "at": "2026-12-17T23:08:31+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Monetary policy framework in India",
+   "url": "https://doi.org/10.1007/s41775-020-00085-3",
+   "publisher": "Indian Economic Review",
+   "authors": [
+    "Pami Dua"
+   ],
+   "date": "2020",
+   "cited_by": 64,
+   "excerpt": "In 2016, the monetary policy framework moved towards flexible inflation targeting and a six member Monetary Policy Committee (MPC) was constituted for setting the policy rate. With this step towards modernization of the monetary policy process, India joined the set of countries that have adopted inflation targeting as their monetary policy framework. The Consumer Price Index (CPI combined) inflation target was set by the Government of India at 4% with ± 2% tolerance band for the period from August 5, 2016 to March 31, 2021. In this backdrop, the paper reviews the evolution of monetary policy frameworks in India since the mid-1980s. It also describes the monetary policy transmission process and its limitations in terms of lags and rigidities. It highlights the importance of unconventional monetary policy measures in supplementing conventional tools especially during the easing cycle. Further, it examines the voting pattern of the MPC in India and compares this with that of various developed and emerging economies. The synchronization of cuts in the policy rate by MPCs of various countries during the global slowdown in 2019 and the COVID-19 pandemic in the early 2020s is also analysed.",
+   "checked": {
+    "at": "2026-12-17T23:08:30+00:00",
+    "status": 302
+   },
+   "n": 14
+  }
+ ],
+ "words": 1658,
+ "read_min": 8,
+ "check": {
+  "supported": 28,
+  "partial": 8,
+  "unsupported": 4,
+  "unchecked": 0,
+  "numbers": 5
+ },
+ "models": {
+  "gemini-3.6-flash": 5,
+  "gemini-3.8-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
