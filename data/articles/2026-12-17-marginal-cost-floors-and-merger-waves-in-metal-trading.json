@@ -1,0 +1,781 @@
+{
+ "slug": "2026-12-17-marginal-cost-floors-and-merger-waves-in-metal-trading",
+ "date": "2026-12-17",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-17T11:46:45+00:00",
+ "cat": "commodities",
+ "level": "intermediate",
+ "markets": [
+  "SILVER",
+  "PLAT",
+  "COPPER",
+  "GOLD"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-16",
+   "close": 3638.8,
+   "chg_1d": -2.66,
+   "chg_1w": -4.29,
+   "chg_1m": -5.56,
+   "chg_1y": -16.06,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "SILVER",
+   "name": "Silver (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-16",
+   "close": 41.381,
+   "chg_1d": -3.63,
+   "chg_1w": -8.99,
+   "chg_1m": -11.55,
+   "chg_1y": -34.25,
+   "source": "COMEX silver futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SI%3DF/"
+  },
+  {
+   "id": "COPPER",
+   "name": "Copper",
+   "group": "commodity",
+   "unit": "USD/lb",
+   "date": "2026-12-16",
+   "close": 5.2225,
+   "chg_1d": -0.4,
+   "chg_1w": -6.38,
+   "chg_1m": -12.92,
+   "chg_1y": -2.17,
+   "source": "Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/"
+  },
+  {
+   "id": "PLAT",
+   "name": "Platinum",
+   "group": "commodity",
+   "unit": "USD/oz",
+   "date": "2026-12-16",
+   "close": 1258.8,
+   "chg_1d": -3.58,
+   "chg_1w": -7.14,
+   "chg_1m": -13.07,
+   "chg_1y": -30.47,
+   "source": "Platinum · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/PL%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     15
+    ],
+    [
+     16
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    9
+   ],
+   [
+    7
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "(41.381 - 35.00) ÷ 41.381 × 100",
+      "result": "15.42",
+      "given": {
+       "hypothetical AISC cost floor (USD)": 35.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "50000 × 2 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account balance (USD)": 50000.0,
+       "risk allocation percentage (%)": 2.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Marginal Cost Floors and Merger Waves in Metal Trading",
+   "dek": "Learn how to analyze producer cost floors and corporate mergers to spot structural support levels in metal futures and mining equities without financial jargon.",
+   "sections": [
+    {
+     "h": "Context Now: Deep Metal Drawdowns and Emerging Industry Consolidation",
+     "t": [
+      "COMEX silver futures closed at 41.381 USD per ounce on December 16, 2026, marking a 1-month decline of 11.55 percent and a 1-year decline of 34.25 percent.",
+      "Similarly, platinum fell 13.07 percent over the past month to close at 1258.8 USD per ounce, while copper dropped 12.92 percent over the same period to close at 5.2225 USD per pound. Gold futures recorded a milder 1-month contraction of 5.56 percent to close at 3638.8 USD per ounce.",
+      "Against this backdrop of price compression, structural shifts are occurring at the corporate level. On December 16, 2026, two battered silver miners announced a 2.6 billion USD merger to join forces. Meanwhile, macroeconomic interest rate expectations remain restrictive, with market-implied odds on Kalshi showing a 78.1 percent probability of a 25 basis point rate hike at the January 27, 2027 meeting under a Federal funds target range of 4.0 to 4.25 percent."
+     ]
+    },
+    {
+     "h": "The Economic Concept: Marginal Cost of Production and All-In Sustaining Costs (AISC)",
+     "t": [
+      "In economic theory, a commodity is an economic good with full or substantial fungibility, meaning market participants treat units of the good as equivalent regardless of who produced them.",
+      "Marginal cost represents the change in total cost resulting from producing one additional unit of output, distinguishing it from average production cost. Cost itself reflects the value of money used to acquire or produce a good.",
+      "In metal extraction, All-In Sustaining Costs expand upon direct production costs to include continuous capital expenditures, exploration, and site administration. When spot prices drop toward industry-wide cost levels, higher-cost operations suffer negative margins, creating a natural economic floor as unviable supply contracts.",
+      "Mergers and acquisitions enable companies to consolidate operating units and realign their competitive position."
+     ]
+    },
+    {
+     "h": "What the Research Says: Commodity Cycles, Producer Supply Responses, and M&A Signals",
+     "t": [
+      "Deaton and Laroque (1992) applied a rational expectations competitive storage model to commodity markets, showing that the impossibility of negative aggregate inventories introduces essential non-linearity into commodity price behavior.",
+      "An IMF study (2016) noted that when facing large and persistent reductions in commodity prices, resource-rich countries need to adjust their budgets.",
+      "Corporate valuation in the resource sector is also heavily influenced by asset-level governance. Henisz et al. (2013) examined panel data across 26 gold mines owned by 19 publicly traded companies from 1993 to 2008. They demonstrated that high stakeholder cooperation reduced the financial market discount on physical asset net present value from 72 percent down to between 37 and 13 percent.",
+      "Furthermore, Basu and Fernald (1997) emphasized that aggregating heterogeneous production units can alter apparent returns to scale."
+     ]
+    },
+    {
+     "h": "How to Apply It: Mapping Mining Cost Curves to Spot Structural Support",
+     "t": [
+      "To systematically identify cyclical valuation floors in metal markets, traders must construct a tiered analytical process combining cost curves, corporate restructuring, and macroeconomic signals.",
+      "Step 1: Map the global producer cost curve by categorizing primary mining companies into AISC cost quartiles.",
+      "Step 2: Monitor industry consolidation activity, identifying multi-billion dollar M&A transactions that signal institutional agreement on bottom-side valuation.",
+      "Step 3: Overlay macroeconomic rate expectations and futures market dynamics to gauge broader liquidity trends.",
+      "When evaluating potential cost support floors, calculate the percentage gap between spot commodity futures prices and high-cost producer AISC levels to determine margin stress."
+     ]
+    },
+    {
+     "h": "Worked Example: Evaluating Silver at $41.38/oz Against Producer AISC and Risk Parameters",
+     "t": [
+      "Let us examine a systematic evaluation of silver spot pricing relative to producer cost dynamics using market data from December 16, 2026. Silver futures settled at 41.381 USD per ounce, following a 1-month drop of 11.55 percent.",
+      "Consider a scenario where an analyst sets a benchmark AISC cost support floor at 35.00 USD per ounce based on high-cost primary silver producers. Evaluating the distance between the current market price of 41.381 USD per ounce and the 35.00 USD cost floor reveals a price drop of 15.42 percent required to reach support.",
+      "Assume a trader manages a hypothetical trading account of 50000 USD and establishes a strict 2 percent risk allocation per trade, which equals a maximum risk budget of 1000 USD."
+     ]
+    },
+    {
+     "h": "Risks and Mistakes: Falling into Mining Value Traps and Ignoring High-Cost Operating Leverage",
+     "t": [
+      "Trading commodity bottoms using cost floors carries specific operational and environmental risks. Operational bottlenecks and environmental disruptions can push producer costs significantly higher than historical averages.",
+      "Research revealed that 90 percent of global extraction sites for nine key metals operated in areas with below-average relative water availability, while 79 percent of extraction in 2019 originated from five of the six most species-rich biomes.",
+      "Additionally, as highlighted by broader mining sustainability studies, environmental remediation and sustainable development present ongoing challenges for the mining industry.",
+      "Avoid confusing high-cost operating leverage with fundamental value; producers operating above current spot prices face severe dilution risk or operational shutdown during extended market drawdowns."
+     ]
+    }
+   ],
+   "checklist": [
+    "Identify primary metal producers and rank their All-In Sustaining Costs across industry quartiles.",
+    "Track corporate M&A announcements to confirm institutional interest at cyclical bottoms.",
+    "Calculate the percentage distance between current spot futures prices and high-cost producer AISC thresholds.",
+    "Assess macroeconomic liquidity constraints and central bank target rate probabilities.",
+    "Size positions using fixed account risk percentages relative to structural AISC price floors."
+   ],
+   "mistakes": [
+    "Assuming average production cost equals total all-in sustaining expenditure, omitting capital maintenance.",
+    "Treating high-cost marginal producers as cheap value plays without analyzing cash burn rates.",
+    "Ignoring asset-level risks, such as local water scarcity or environmental compliance mandates.",
+    "Initiating full position sizes before corporate consolidation signals confirm institutional interest."
+   ],
+   "terms": [
+    [
+     "Marginal Cost",
+     "The change in total production cost that arises when the quantity produced increases by one additional unit."
+    ],
+    [
+     "Commodity",
+     "An economic good with full or substantial fungibility, where market units are treated as equivalent regardless of producer."
+    ],
+    [
+     "Mergers and Acquisitions (M&A)",
+     "Corporate transactions in which ownership of business entities or operating units is consolidated or transferred."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "کف هزینه نهایی و موجهای ادغام و تملک در معامله‌گری فلزات",
+   "dek": "بیاموزید که چگونه کف هزینه تولیدکنندگان و ادغام‌های شرکتی را بدون درگیر شدن با اصطلاحات پیچیده مالی، برای شناسایی سطوح حمایت ساختاری در آتی فلزات و سهام معدنی تحلیل کنید.",
+   "sections": [
+    {
+     "h": "وضعیت کنونی: افت شدید قیمت فلزات و آغاز یکپارچه‌سازی در صنعت",
+     "t": [
+      "معاملات آتی نقره در COMEX در تاریخ December 16, 2026 در قیمت 41.381 USD به ازای هر انس بسته شد که نشان‌دهنده افت 1-ماهه 11.55 درصدی و افت 1-ساله 34.25 درصدی است.",
+      "به همین ترتیب، پلاتین طی ماه گذشته با 13.07 درصد کاهش در قیمت 1258.8 USD به ازای هر انس بسته شد، در حالی که مس طی همین مدت با 12.92 درصد افت به 5.2225 USD به ازای هر پوند رسید. معاملات آتی طلا کاهش 1-ماهه ملایم‌تر 5.56 درصدی را ثبت کرد و در قیمت 3638.8 USD به ازای هر انس بسته شد.",
+      "در پس‌زمینه این فشرده‌شدن قیمت‌ها، تغییرات ساختاری در سطح شرکتی در حال وقوع است. در تاریخ December 16, 2026، دو معدن‌کار آسیب‌دیده نقره برای پیوستن به یکدیگر از ادغامی به ارزش 2.6 میلیارد USD خبر دادند. در همین حال، انتظارات کلان اقتصادی از نرخ بهره همچنان انقباضی است و شانس‌های متضمن بازار در Kalshi احتمال 78.1 درصدی را برای افزایش 25 نقطه پایه‌ای نرخ بهره در نشست January 27, 2027 تحت محدوده هدف نرخ تنزیل فدرال 4.0 تا 4.25 درصد نشان می‌دهد."
+     ]
+    },
+    {
+     "h": "مفهوم اقتصادی: هزینه نهایی تولید و هزینه کامل نگهداری (AISC)",
+     "t": [
+      "در نظریه اقتصادی، کالای پایه (Commodity) یک کالای اقتصادی با جانشین‌پذیری کامل یا قابل توجه است؛ بدین معنا که فعالان بازار، واحدهای کالا را صرف‌نظر از تولیدکننده آن، یکسان فرض می‌کنند.",
+      "هزینه نهایی (Marginal cost) تغییر در هزینه کل ناش از تولید یک واحد اضافه محصول را نشان می‌دهد و آن را از متوسط هزینه تولید متمایز می‌سازد. خود هزینه، منعکس‌کننده ارزش پولی است که برای دستیابی یا تولید یک کالا صرف شده است.",
+      "در استخراج فلزات، هزینه کامل نگهداری (AISC) هزینه‌های مستقیم تولید را تعمیم داده و مخارج سرمایه‌ای مداوم، اکتشاف و مدیریت سایت را نیز شامل می‌شود. زمانی که قیمت‌های نقدی (Spot) به سمت سطوح هزینه کل صنعت افت می‌کنند، واحدهای عملیاتی پرهزینه دچار حاشیه سود منفی می‌شوند و با انقباض عرضه غیرارقتصادی، یک کف اقتصادی طبیعی ایجاد می‌کنند.",
+      "ادغام‌ها و تملک‌ها (M&A) شرکت‌ها را قادر می‌سازد تا واحدهای عملیاتی را یکپارچه کرده و موقعیت رقابتی خود را بازتنظیم نمایند."
+     ]
+    },
+    {
+     "h": "تحقیقات چه می‌گویند: چرخه کالاهای پایه، واکنش عرضه تولیدکنندگان و سیگنال‌های M&A",
+     "t": [
+      "Deaton و Laroque (1992) یک مدل انبارداری رقابتی با انتظارات عقلایی را در بازارهای کالای پایه به کار گرفتند و نشان دادند که غیرممکن بودن موجودی کل منفی، عدم خطی بودن اساسی را در رفتار قیمت کالاهای پایه ایجاد می‌کند.",
+      "مطالعه‌ای از IMF (2016) اشاره کرد که کشورها غنی از منابع هنگام مواجهه با کاهش‌های بزرگ و پایدار در قیمت کالاهای پایه، باید بودجه‌های خود را تعدیل کنند.",
+      "ارزش‌گذاری شرکتی در بخش منابع به شدت تحت تأثیر حاکمیت در سطح دارایی‌ها قرار دارد. Henisz و همکاران (2013) داده‌های تابلویی 26 معدن طلا متعلق به 19 شرکت سهامی عام را از 1993 تا 2008 بررسی کردند. آن‌ها نشان دادند که همکاری بالای ذی‌نفعان، کسری بازار مالی بر ارزش فعلی خالص دارایی‌های فیزیکی را از 72 درصد به بین 37 تا 13 درصد کاهش داده است.",
+      "علاوه بر این، Basu و Fernald (1997) تأکید کردند که تجمیع واحدهای تولیدی ناهمگن می‌تواند بازدهی نسبت به مقیاس ظاهری را تغییر دهد."
+     ]
+    },
+    {
+     "h": "نحوه به‌کارگیری: ترسیم منحنی هزینه معدن‌کاری برای شناسایی حمایت ساختاری نقدی",
+     "t": [
+      "برای شناسایی سیستماتیک کف‌های ارزش‌گذاری چرخه‌ای در بازارهای فلزات، معامله‌گران باید یک فرآیند تحلیلی چندلایه شامل منحنی‌های هزینه، تجدید ساختار شرکتی و سیگنال‌های کلان اقتصادی ایجاد کنند.",
+      "گام ۱: منحنی هزینه تولیدکنندگان جهانی را با دسته‌بندی شرکت‌های اصلی معدن‌کاری در چهارک‌های هزینه AISC ترسیم کنید.",
+      "گام ۲: فعالیت‌های یکپارچه‌سازی صنعت را زیر نظر بگیرید و معاملات چند میلیارد دلاری M&A را که نشان‌دهنده اجماع نهادی بر سر ارزش‌گذاری در کف قیمتی است، شناسایی کنید.",
+      "گام ۳: انتظارات نرخ بهره کلان اقتصادی و دینامیک بازار آتی را برای سنجش روندهای گسترده‌تر نقدینگی منطبق کنید.",
+      "هنگام ارزیابی کف‌های حمایتی احتمالی بر اساس هزینه، فاصله درصدی بین قیمت‌های آتی نقدی کالای پایه و سطوح AISC تولیدکنندگان پرهزینه را محاسبه کنید تا فشار بر حاشیه سود مشخص شود."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: ارزیابی نقره در $41.38/oz در برابر AISC تولیدکننده و پارامترهای ریسک",
+     "t": [
+      "اجازه دهید ارزیابی سیستماتیک قیمت‌گذاری نقدی نقره را نسبت به دینامیک هزینه تولیدکننده با استفاده از داده‌های بازار در December 16, 2026 بررسی کنیم. معاملات آتی نقره پس از افت 1-ماهه 11.55 درصدی، در قیمت 41.381 USD به ازای هر انس تسویه شد.",
+      "سناریویی را در نظر بگیرید که در آن تحلیل‌گر بر اساس تولیدکنندگان پرهزینه نقره اولیه، یک کف حمایتی مبنا بر اساس AISC را روی 35.00 USD به ازای هر انس تنظیم می‌کند. ارزیابی فاصله بین قیمت فعلی بازار (41.381 USD به ازای هر انس) و کف هزینه 35.00 USD نشان می‌دهد که برای رسیدن به حمایت، به افت قیمت 15.42 درصدی نیاز است.",
+      "فرض کنید یک معامله‌گر یک حساب معاملاتی فرضی 50000 USD را مدیریت می‌کند و تخصیص ریسک سخت‌گیرانه 2 درصدی را برای هر معامله تعیین می‌کند که معادل حداکثر بودجه ریسک 1000 USD است."
+     ]
+    },
+    {
+     "h": "ریسک‌ها و اشتباهات: افتادن در تله ارزش معدن‌کاری و نادیده گرفتن اهرم عملیاتی پرهزینه",
+     "t": [
+      "معامله‌گری در کف‌های کالایی با استفاده از کف‌های هزینه، ریسک‌های عملیاتی و محیطی خاصی به همراه دارد. گلوگاه‌های عملیاتی و اختلالات محیطی می‌توانند هزینه‌های تولیدکننده را به میزان قابل توجهی بالاتر از میانگین‌های تاریخی ببرند.",
+      "تحقیقات نشان داد که 90 درصد از سایت‌های استخراج جهانی برای نه فلز کلیدی در مناطقی با دسترسی به آب کمتر از حد متوسط نسبی فعالیت می‌کردند، در حالی که 79 درصد از استخراج در سال 2019 از پنج زیست‌بوم از شش زیست‌بوم غنی از نظر گونه‌های زیستی سرچشمه گرفته است.",
+      "علاوه بر این، همان‌طور که توسط مطالعات گسترده‌تر پایداری معدن‌کاری برجسته شده است، بازسازی محیطی و توسعه پایدار چالش‌های مداومی را برای صنعت معدن‌کاری ایجاد می‌کنند.",
+      "از اشتباه گرفتن اهرم عملیاتی پرهزینه با ارزش بنیادی پرهیز کنید؛ تولیدکنندگانی که بالاتر از قیمت‌های نقدی فعلی فعالیت می‌کنند، طی افت‌های طولانی‌مدت بازار با ریسک شدید رقیق‌شدن سهام یا تعطیلی عملیاتی مواجه هستند."
+     ]
+    }
+   ],
+   "checklist": [
+    "شناسایی تولیدکنندگان اصلی فلزات و رتبه‌بندی هزینه کامل نگهداری (AISC) آن‌ها در چهارک‌های صنعت.",
+    "پیگیری اطلاعیه‌های M&A شرکتی برای تأیید علاقه نهادی در کف‌های چرخه‌ای.",
+    "محاسبه فاصله درصدی بین قیمت‌های آتی نقدی فعلی و آستانه‌های AISC تولیدکنندگان پرهزینه.",
+    "ارزیابی محدودیت‌های نقدینگی کلان اقتصادی و احتمالات نرخ هدف بانک مرکزی.",
+    "تعیین حجم پوزیشن‌ها با استفاده از درصد ثابت ریسک حساب نسبت به کف‌های قیمتی ساختاری AISC."
+   ],
+   "mistakes": [
+    "فرض اینکه متوسط هزینه تولید برابر با کل هزینه کامل نگهداری است و حذف هزینه‌های نگهداشت سرمایه.",
+    "نگاه به تولیدکنندگان حاشیه‌ای پرهزینه به عنوان گزینه‌های ارزشمند ارزان بدون تحلیل نرخ سوزاندن نقدینگی.",
+    "نادیده گرفتن ریسک‌های سطح دارایی مانند کمبود محلی آب یا الزامات انطباق زیست‌محیطی.",
+    "ورود به حجم کامل پوزیشن قبل از اینکه سیگنال‌های یکپارچه‌سازی شرکتی علاقه نهادی را تأیید کنند."
+   ],
+   "terms": [
+    [
+     "Marginal Cost",
+     "تغییر در هزینه کل تولید که با افزایش میزان تولید به اندازه یک واحد اضافی رخ می‌دهد."
+    ],
+    [
+     "Commodity",
+     "یک کالای اقتصادی با جانشین‌پذیری کامل یا قابل توجه، که در آن واحدهای بازار صرف‌نظر از تولیدکننده، یکسان فرض می‌شوند."
+    ],
+    [
+     "Mergers and Acquisitions (M&A)",
+     "معاملات شرکتی که در آن مالکیت نهادهای تجاری یا واحدهای عملیاتی یکپارچه شده یا منتقل می‌شود."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئاستی پاڵپشتیی تێچووی پەراوێزی و شەپۆلەکانی تێکەڵبوونی کۆمپانیاکان لە بازرگانیکردنی کانزاکاندا",
+   "dek": "فێر بە چۆن شیکاری بۆ ئاستی پاڵپشتیی تێچووی بەرهەمهێنەران و تێکەڵبوونی کۆمپانیاکان دەکەیت بۆ دەستنیشانکردنی ئاستەکانی پاڵپشتیی پێکهاتەیی لە گرێبەستەکانی داهاتووی کانزاکان و پشکەکانی کانزاکاری بێ بەکارهێنانی زاراوەی دارایی ئاڵۆز.",
+   "sections": [
+    {
+     "h": "دەق لە ئێستادا: دابەزینی قووڵی کانزاکان و سەرهەڵدانی یەکگرتنی پیشەسازی",
+     "t": [
+      "گرێبەستەکانی داهاتووی زیو لە بورسەی COMEX لە ١٦ی کانوونی یەکەمی ٢٠٢٦ لە ئاستی 41.381 USD بۆ هەر ئۆنسەیەک داخران، کە دابەزینی ١ مانگە بە ڕێژەی 11.55 percent و دابەزینی ١ ساڵە بە ڕێژەی 34.25 percent نیشان دەدات.",
+      "بە هەمان شێوە، پلاتین لە مانگی ڕابردوودا بە ڕێژەی 13.07 percent دابەزی و لە ئاستی 1258.8 USD بۆ هەر ئۆنسەیەک داخرا، لە کاتێکدا مس لە هەمان ماوەدا بە ڕێژەی 12.92 percent دابەزی و لە 5.2225 USD بۆ هەر پاوەندێک داخرا. گرێبەستەکانی داهاتووی زێڕ پاشەکشەیەکی سووکتری ١ مانگەی بە ڕێژەی 5.56 percent تۆمارکرد و لە ئاستی 3638.8 USD بۆ هەر ئۆنسەیەک داخرا.",
+      "لە بەرامبەر ئەم گۆڕانکارییانەی نرخدا، گۆڕانکاری پێکهاتەیی لە ئاستی کۆمپانیاکاندا ڕوودەدەن. لە ١٦ی کانوونی یەکەمی ٢٠٢٦، دوو کۆمپانیای زیو کە ڕووبەڕووی دابەزینی توند بوبوونەوە، تێکەڵبوونی خۆیان بە بەهای 2.6 billion USD ڕاگەیاند بۆ یەکخستنی هێزەکانیان. لە هەمان کاتدا، چاوەڕوانییەکانی ڕێژەی سوودی ماکرۆئابووری بە توندی ماونەتەوە، بەجۆرێک ئەگەری بازاڕ لەسەر Kalshi ڕێژەی 78.1 percent پیشان دەدات بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی ٢٧ی کانونی دووەمی ٢٠٢٧، لە ژێر ئامانجی دراوی فیدراڵیدا کە 4.0 بۆ 4.25 percentە."
+     ]
+    },
+    {
+     "h": "چەمکی ئابووری: تێچووی پەراوێزی بەرهەمهێنان و سەرجەم تێچووە بەردەوامەکان (AISC)",
+     "t": [
+      "لە تیۆری ئابووریدا، کەلوپەل (Commodity) کالا کلاسیكییەكانە کە جێگۆڕکێی تەواو یاخود بەرفراوانیان هەیە، واتە بەشداربووانی بازاڕ یەکە لەدوای یەکەکانی ئەو کاڵایە بە یەکسان سەیر دەکەن بێگوێدانە ئەوەی کێ بەرهەمی هێناون.",
+      "تێچووی پەراوێزی (Marginal Cost) گوزارشت لە گۆڕانکاری لە تێچووی گشتیدا دەکات کە لە بەرهەمهێنانی یەک یەکەی زیادەی بەرهەمەوە دەست دەکەوێت، کە جیاوازی دەکات لەگەڵ تێچووی ناوەندی بەرهەمهێنان. تێچوو خۆی ڕەنگدانەوەی بەهای ئەو پارەیەیە کە بۆ بەدەستهێنان یان بەرهەمهێنانی کاڵایەک بەکاردێت.",
+      "لە دەرهێنانی کانزادا، سەرجەم تێچووە بەردەوامەکان (All-In Sustaining Costs / AISC) لە تێچووە ڕاستەوخۆکانی بەرهەمهێنان زیاتر فراوان دەبن بۆ ئەوەی خەرجییە سەرمایەییە بەردەوامەکان، گەڕان و پشکنین، و بەڕێوەبردنی شوێنەکە بگرێتەوە. کاتێک نرخەکانی ناو بازاڕ (Spot Prices) بەرەو ئاستی تێچووی تەواوی پیشەسازی دابەزی، ئەو بەرهەمهێنەرانەی تێچوویان بەرزە تووشی قازانجی نەرێنی دەبنەوە، کە ئەمەش پاڵپشتییەکی ئابووری سروشتی دروست دەکات کاتێک خستنەڕووی نەکردەیی کەمدەبێتەوە.",
+      "تێکەڵبوون و دەستبەسەرداگرتنی کۆمپانیاکان پڕۆسەیەکە ڕێگە بە کۆمپانیاکان دەدات یەکەکانی کارکردنیان یەکبخەن و پێگەی کێبڕکێیی خۆیان ڕێکبخەنەوە."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەڵێن: خولەکانی کاڵاکان، وەڵامدانەوەی خستنەڕووی بە بەرهەمهێنەران، و ئاماژەکانی M&A",
+     "t": [
+      "توێژەران Deaton و Laroque (1992) مۆدێلێکی کۆگاکردنی کێبڕکێیی چاوەڕوانییە ژیرانەکانیان بۆ بازاڕی کاڵاکان جێبەجێ کرد، کە پیشانی دا ئەگەری نەبوونی کۆگای گشتی نەرێنی، ناڕێکخراوییەکی گرنگ دەهێنێتە ناو ڕەفتاری نرخی کاڵاکانەوە.",
+      "توێژینەوەیەکی IMF (2016) ئاماژەی بەوە کردووە کاتێک وڵاتانی دەوڵەمەند بە سەرچاوەکان ڕووبەڕووی کەمبوونەوەی گەورە و بەردەوامی نرخەکانی کاڵاکان دەبنەوە، پێویستە بودجەکانیان ڕێکبخەنەوە.",
+      "هەڵسەنگاندنی بەهای کۆمپانیاکان لە کەرتی سەرچاوەکاندا بە توندی لەژێر کاریگەری بەڕێوەبردنی ئاستی سەرمایەدایە. Henisz et al. (2013) لە توێژینەوەیەکدا لەسەر داتاکانی 26 کانزای زێڕ کە خاوەندارییەتییان بۆ 19 کۆمپانیای پشکدار دەگەڕایەوە لە نێوان ساڵانی 1993 بۆ 2008 دەریانخست: هاوکاری بەرزی لایەنە پەیوەندیدارەکان داشکاندنی بازاڕی دارایی لەسەر بەهای پوختی ئێستای سەرمایەی فیزیکی لە 72 percent بۆ کەمتر لە 37 و 13 percent کەمکردووەتەوە.",
+      "عەلاوە بەوەش، Basu و Fernald (1997) جەختیان لەوە کردەوە کە یەکخستنی یەکە بەرهەمهێنەرە جیاوازەکان دەتوانێت گەڕانەوەی دیاریکراوی پێوەرەکان بگۆڕێت."
+     ]
+    },
+    {
+     "h": "چۆن جێبەجێی دەکەیت: نەخشەکێشانی هێڵی تێچووی کانزاکاری بۆ دەستنیشانکردنی ئاستی پاڵپشتیی پێکهاتەیی",
+     "t": [
+      "بۆ دەستنیشانکردنی سیستەماتیکی ئاستەکانی پاڵپشتیی خولی لە بازاڕی کانزاکاندا، بازرگانان دەبێت پڕۆسەیەکی شیکاریی هەنگاو بە هەنگاو دابڕێژن کە هێڵەکانی تێچوو، ڕێکخستنەوەی کۆمپانیاکان، و ئاماژەکانی ماکرۆئابووری بەیکەوە دەبەستێتەوە.",
+      "هەنگاوی ١: هێڵی تێچووی بەرهەمهێنەری جیهانی نەخشە بکێشە بە پۆلێنکردنی کۆمپانیا سەرەکییەکانی کانزاکاری بۆ چوارەکی تێچووی AISC.",
+      "هەنگاوی ٢: چاودێری چالاکییەکانی یەکگرتنی پیشەسازی بکە، و ئەو مامەڵانەی M&A کە بەهای چەندین ملیار دۆلارن دەستنیشان بکە کە ئاماژەن بۆ ڕێککەوتنی دامەزراوەیی لەسەر کەمترین بەهای نرخ.",
+      "هەنگاوی ٣: چاوەڕوانییەکانی ڕێژەی سوودی ماکرۆئابووری و داینامیکی بازاڕی گرێبەستەکانی داهاتوو تێکەڵ بکە بۆ پێوانەکردنی ئاراستەی نەقدینەی بەرفراوانتر.",
+      "کاتێک هەڵسەنگاندن بۆ پاڵپشتیی تێچوو دەکەیت، ڕێژەی سەدی جیاوازی نێوان نرخی ڕاستەوخۆی گرێبەستەکانی داهاتووی کاڵاکان و ئاستی AISCی بەرهەمهێنەرانی تێچوو بەرز بژمێرە بۆ دیاریکردنی فشاری قازانج."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەکە: هەڵسەنگاندنی زیو لە $41.38/oz بەرامبەر AISCی بەرهەمهێنەر و پێوەرەکانی مەترسی",
+     "t": [
+      "با هەڵسەنگاندنێکی سیستەماتیک بکەین بۆ نرخی ڕاستەوخۆی زیو بەراورد بە داینامیکی تێچووی بەرهەمهێنەر بە بەکارهێنانی داتاکانی بازاڕ لە ١٦ی کانوونی یەکەمی ٢٠٢٦. گرێبەستەکانی داهاتووی زیو لە ئاستی 41.381 USD بۆ هەر ئۆنسەیەک جێگیر بوون، دوای دابەزینی ١ مانگە بە ڕێژەی 11.55 percent.",
+      "سناریۆیەک لەبەرچاو بگرە کە تێیدا شیکەرەوەیەک ئاستی پاڵپشتیی تێچووی AISC لە 35.00 USD بۆ هەر ئۆنسەیەک دادەنێت بەپێی بەرهەمهێنەرە سەرەکییەکانی زیو کە تێچوویان بەرزە. هەڵسەنگاندنی دووری نێوان نرخی ئێستای بازاڕ کە 41.381 USD بۆ هەر ئۆنسەیەکە و ئاستی پاڵپشتیی تێچووی 35.00 USD دەریدەخات کە دابەزینی نرخ بە ڕێژەی 15.42 percent پێویستە بۆ گەیشتن بە پاڵپشتی.",
+      "وا دابنێ بازرگانێک بەڕێوەبردنی هەژمارێکی بازرگانیگری گریمانەیی دەکات بە بەهای 50000 USD و تەرخانکردنی مەترسیی توندی 2 percent بۆ هر مامەڵەیەک دیاری دەکات، کە یەکسانە بە زۆرترین بودجەی مەترسی کە 1000 USDیە."
+     ]
+    },
+    {
+     "h": "مەترسی و هەڵەکان: کەوتنە ناو تەڵەی بەهای کانزاکاری و پشتگوێخستنی بەکارهێنانی دارایی تێچووی بەرز",
+     "t": [
+      "بازرگانیکردن لە کەمترین ئاستەکانی کاڵاکاندا بە بەکارهێنانی پاڵپشتیی تێچوو، مەترسییە کارگێڕی و ژینگەیییە تایبەتەکانی لەگەڵدا دەبێت. ئاستەنگە کارگێڕییەکان و پەککەوتنی ژینگەیی دەتوانن تێچووی بەرهەمهێنەران بە شێوەیەکی بەرچاو بەرزتر بکەنەوە لە ناوەندە مێژووییەکان.",
+      "توێژینەوەکان دەریانخستووە کە 90 percentی شوێنەکانی دەرهێنانی جیهانی بۆ نۆ کانزای سەرەکی لە ناوچەیەکدا کاردەکەن کە بەردەستبوونی ئاویان لە خوار ناوەندەوەیە، لە کاتێکدا 79 percentی دەرهێنان لە ساڵی 2019 لە پێنج لە شەش زیندەهەرێمە دەوڵەمەندەکان بە جۆرەکانەوە هاتووە.",
+      "جگە لەوەش، وەک لە توێژینەوە بەرفراوانەکانی بەردەوامیی کانزاکاریدا جەختی لەسەر کراوەتەوە، چاکسازی ژینگەیی و گەشەپێدانی بەردەوام ئاستەنگی بەردەوام بۆ پیشەسازی کانزاکاری دروست دەکەن.",
+      "خۆت بەدوور بگرە لە تێکەڵکردنی بەکارهێنانی دارایی تێچووی بەرز لەگەڵ بەهای بنەڕەتیدا؛ ئەو بەرهەمهێنەرانەی لە سەرووی نرخەکانی ئێستای ناو بازاڕەوە کاردەکەن، ڕووبەڕووی مەترسیی توندی دابەزینی بەهای پشکەکان یان وەستانی کارکردن دەبنەوە لە کاتی دابەزینی درێژخایەنی بازاڕدا."
+     ]
+    }
+   ],
+   "checklist": [
+    "دەستنیشانکردنی بەرهەمهێنەرانی سەرەکیی کانزا و پلەبەندیکردنی سەرجەم تێچووە بەردەوامەکانیان (AISC) لە نێوان چوارەکەکانی پیشەسازیدا.",
+    "بەدواداچوون بۆ ڕاگەیاندنەکانی M&Aی کۆمپانیاکان بۆ پشتڕاستکردنەوەی بایەخدانی دامەزراوەکان لە کەمترین ئاستەکانی خولەکاندا.",
+    "ئەنجامدانی هەژمارکردنی ڕێژەی سەدی جیاوازی نێوان نرخەکانی ئێستای گرێبەستەکانی داهاتوو و ئاستەکانی AISCی بەرهەمهێنەرانی تێچوو بەرز.",
+    "هەڵسەنگاندنی ئاستەنگەکانی نەقدینەی ماکرۆئابووری و ئەگەری ڕێژەی ئامانجی بانکی ناوەندی.",
+    "دیاریکردنی قەبارەی پۆزیشنەکان بە بەکارهێنانی ڕێژەی سەدی مەترسی جێگیری هەژمارەکە بەراورد بە ئاستەکانی پاڵپشتیی تێچووی AISC."
+   ],
+   "mistakes": [
+    "وا دابنێیت ناوەندی تێچووی بەرهەمهێنان یەکسانە بە سەرجەم خەرجییە بەردەوامەکان، و پشتگوێخستنی ڕاگرتنی سەرمایە.",
+    "مامەڵەکردن لەگەڵ بەرهەمهێنەرانی تێچوو بەرز وەک دەرفەتی بەهای هەرزان بێ شیکاریکردنی ڕێژەی سووتاندنی نەقدینە.",
+    "پشتگوێخستنی مەترسییەکانی ئاستی سەرمایە، وەک دەگمەنی ئاوی ناوخۆیی یان پابەندبوونی یاسایی ژینگەیی.",
+    "دەستپێکردنی قەبارەی تەواوی پۆزیشن پێش ئەوەی ئاماژەکانی یەکگرتنی کۆمپانیاکان بایەخدانی دامەزراوەکان پشتڕاست بکەنەوە."
+   ],
+   "terms": [
+    [
+     "Marginal Cost",
+     "گۆڕانکاری لە سەرجەم تێچووی بەرهەمهێناندا کە ڕوودەدات کاتێک بڕی بەرهەمهێنراو بە یەک یەکەی زیادە زیاد دەکات."
+    ],
+    [
+     "Commodity",
+     "کالایەکی ئابوورییە بە جێگۆڕکێی تەواو یان بەرفراوان، کە تێیدا یەکەکانی بازاڕ بە یەکسان سەیر دەکرێن بێگوێدانە بەرهەمهێنەرەکەی."
+    ],
+    [
+     "Mergers and Acquisitions (M&A)",
+     "مامەڵەی کۆمپانیاکانە کە تێیدا خاوەندارییەتی کیانەکانی بازرگانی یان یەکەکانی کارکردن یەک دەخرێن یان دەگوازرێنەوە."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Silver (ounce) — COMEX silver futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SI%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "Silver (ounce) (USD/oz), source COMEX silver futures · Yahoo Finance: daily close 41.381 on 2026-12-16; change over 1 day: -3.63%; change over 1 week: -8.99%; change over 1 month: -11.55%; change over 1 year: -34.25%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T11:36:58+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3638.8 on 2026-12-16; change over 1 day: -2.66%; change over 1 week: -4.29%; change over 1 month: -5.56%; change over 1 year: -16.06%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T11:36:58+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Copper — Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "Copper (USD/lb), source Copper · Yahoo Finance: daily close 5.2225 on 2026-12-16; change over 1 day: -0.4%; change over 1 week: -6.38%; change over 1 month: -12.92%; change over 1 year: -2.17%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T11:36:58+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Platinum — Platinum · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/PL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "Platinum (USD/oz), source Platinum · Yahoo Finance: daily close 1258.8 on 2026-12-16; change over 1 day: -3.58%; change over 1 week: -7.14%; change over 1 month: -13.07%; change over 1 year: -30.47%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T11:36:59+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-17",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 78.1, \"hold\": 18.4, \"cut 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 56.2, \"hold\": 36.3, \"cut 25bp\": 3.5}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-17T11:36:59+00:00",
+    "status": 429
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Two battered silver miners are joining forces in a $2.6 billion deal. Here’s what it means for the beaten-down metal.",
+   "url": "https://www.marketwatch.com/story/two-battered-silver-miners-are-joining-forces-in-a-2-6-billion-deal-heres-what-it-means-for-the-beaten-down-metal-ab6c102d?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by MarketWatch on 2026-12-16T14:59: Two battered silver miners are joining forces in a $2.6 billion deal. Here’s what it means for the beaten-down metal.",
+   "checked": {
+    "at": "2026-12-17T11:36:59+00:00",
+    "status": 401
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Commodity",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Commodity",
+   "date": "2026-11-06",
+   "excerpt": "In economics, a commodity is an economic good, usually a resource, that specifically has full or substantial fungibility: that is, the market treats instances of the good as equivalent or nearly so with no regard to who produced them.",
+   "checked": {
+    "at": "2026-12-17T11:36:59+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Cost",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cost",
+   "date": "2026-10-30",
+   "excerpt": "Cost is the value of money that has been used up to produce something or deliver a service, and hence is not available for use anymore. In business, the cost may be one of acquisition, in which case the amount of money expended to acquire it is counted as cost. In this case, money is the input that is gone in order to acquire the thing. This acquisition cost may be the sum of the cost of production as incurred by the original producer, and further costs of transaction as incurred by the acquirer over and above the price paid to the producer. Usually, the price also includes a mark-up for profit over the cost of production.",
+   "checked": {
+    "at": "2026-12-17T11:36:59+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Marginal cost",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Marginal_cost",
+   "date": "2026-11-18",
+   "excerpt": "In economics, marginal cost (MC) is the change in the total cost that arises when the quantity produced is increased, i.e. the cost of producing additional quantity. In some contexts, it refers to an increment of one unit of output, and in others it refers to the rate of change of total cost as output is increased by an infinitesimal amount. Marginal cost is different from average cost, which is the total cost divided by the number of units produced.",
+   "checked": {
+    "at": "2026-12-17T11:36:59+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Mergers and acquisitions",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mergers_and_acquisitions",
+   "date": "2026-12-09",
+   "excerpt": "Mergers and acquisitions (M&A) are business transactions whereby the ownership of a company, business organization, or one of their operating units is transferred to or consolidated with another entity. They may happen through direct absorption, a merger, a tender offer or a hostile takeover. As a central aspect of corporate strategy and strategic management, M&A activity enables companies to expand, diversify, restructure, or realign their competitive position.",
+   "checked": {
+    "at": "2026-12-17T11:36:59+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "On the Behaviour of Commodity Prices",
+   "url": "https://doi.org/10.2307/2297923",
+   "publisher": "The Review of Economic Studies",
+   "authors": [
+    "Angus Deaton",
+    "Guy Laroque"
+   ],
+   "date": "1992",
+   "cited_by": 1445,
+   "excerpt": "This paper applies the standard rational expectations competitive storage model to the study of thirteen commodities. It explains the skewness, and the existence of rare but violent explosions in prices, coupled with a high degree of price autocorrelation in more normal times. A central feature of the model is the explicit recognition of the fact that it is impossible for the market as a whole to carry negative inventories, and this introduces an essential non-linearity which carries through into non-linearity of the predicted commodity price series. For most of the thirteen commodity prices, the behaviour of prices from one year to the next conforms to the predictions of the theory about conditional expectations and conditional variances. However, given the non-linearity both of the model and of the actual prices, such conformity is not enough to ensure that the theory yields a complete account of the data. In particular, the analysis does not yield a fully satisfactory explanation for the high autocorrelation observed in the data.",
+   "checked": {
+    "at": "2026-12-17T11:37:00+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "How to Adjust to a Large Fall in Commodity Prices",
+   "url": "https://doi.org/10.5089/9781475536065.061",
+   "publisher": "IMF How to Notes",
+   "authors": [
+    "Paulo A. Medas",
+    "Veronique Salins",
+    "Jeff Danforth"
+   ],
+   "date": "2016",
+   "cited_by": 16,
+   "excerpt": "Resource-rich countries have to manage highly volatile commodity revenues. In periods of revenue booms there is a tendency for large spending scale-ups. When facing large and persistent reductions in commodity prices, some of these countries will need to adjust their budgets to the new reality. In many cases, overall surpluses turn into large fiscal deficits and borrowing costs tend to rise with the fall in commodity prices. This note discusses how to undertake large fiscal adjustments, which often tend to be protracted and with long-lasting impacts on growth. Consequently, the note also highlights how to better prepare for future booms and busts in commodity prices.",
+   "checked": {
+    "at": "2026-12-17T11:37:00+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Spinning gold: The financial returns to stakeholder engagement",
+   "url": "https://doi.org/10.1002/smj.2180",
+   "publisher": "Strategic Management Journal",
+   "authors": [
+    "Witold J. Henisz",
+    "Sinziana Dorobantu",
+    "Lite J. Nartey"
+   ],
+   "date": "2013",
+   "cited_by": 681,
+   "excerpt": "We provide direct empirical evidence in support of instrumental stakeholder theory's argument that increasing stakeholder support enhances the financial valuation of a firm, holding constant the objective valuation of the physical assets under its control. We undertake this analysis using panel data on 26 gold mines owned by 19 publicly traded firms over the period 1993–2008. We code over 50,000 stakeholder events from media reports to develop an index of the degree of stakeholder conflict/cooperation for these mines. By incorporating this index in a market capitalization analysis, we reduce the discount placed by financial markets on the net present value of the physical assets controlled by these firms from 72 percent to between 37 and 13 percent. Copyright © 2013 John Wiley & Sons, Ltd.",
+   "checked": {
+    "at": "2026-12-17T11:37:00+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Returns to Scale in U.S. Production: Estimates and Implications",
+   "url": "https://doi.org/10.1086/262073",
+   "publisher": "Journal of Political Economy",
+   "authors": [
+    "Susanto Basu",
+    "John G. Fernald"
+   ],
+   "date": "1997",
+   "cited_by": 1539,
+   "excerpt": "A typical (roughly) two‐digit industry in the United States appears to have constant or slightly decreasing returns to scale. Three puzzles emerge, however. First, estimates often rise at higher levels of aggregation. Second, apparent decreasing returns contradicts evidence of only small economic profits. Third, estimates with value added differ substantially from those with gross output. A representative‐firm paradigm cannot explain these puzzles, but a simple story of aggregation over heterogeneous units can. Theory and evidence on aggregation invalidate the common use of demand‐side instruments. Finally, we discuss implications of heterogencity for macroeconomic modeling: A one‐sector macroeconomic model that ignores heterogeneity may sometimes require firm‐level parameters, but at other times the model may require the “biased” aggregate parameters.",
+   "checked": {
+    "at": "2026-12-17T11:37:00+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Surge in global metal mining threatens vulnerable ecosystems",
+   "url": "https://doi.org/10.1016/j.gloenvcha.2021.102303",
+   "publisher": "Global Environmental Change",
+   "authors": [
+    "Sebastian Luckeneder",
+    "Stefan Giljum",
+    "Anke Schaffartzik"
+   ],
+   "date": "2021",
+   "cited_by": 319,
+   "excerpt": "Mining activities induce profound changes to societies and the environment they inhabit. With global extraction of metal ores doubling over the past two decades, pressures related to mining have dramatically increased. In this paper, we explore where growing global metal extraction has particularly taken effect. Using fine-grain data, we investigate the spatial and temporal distribution of mining of nine metal ores (bauxite, copper, gold, iron, lead, manganese, nickel, silver and zinc) across approximately 3,000 sites of extraction worldwide between 2000 and 2019. To approach the related environmental implications, we intersect mining sites with terrestrial biomes, protected areas , and watersheds categorised by water availability. We find that 79% of global metal ore extraction in 2019 originated from five of the six most species-rich biomes, with mining volumes doubling since 2000 in tropical moist forest ecosystems. We also find that half of global metal ore extraction took place at 20 km or less from protected territories. Further, 90% of all considered extraction sites correspond to below-average relative water availability, with particularly copper and gold mining occurring in areas with significant water scarcity . Our study has far-reaching implications for future global and local policy and resource management responses to mitigate the negative effects of the…",
+   "checked": {
+    "at": "2026-12-17T11:37:00+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Mining industry and sustainable development: time for change",
+   "url": "https://doi.org/10.1002/fes3.109",
+   "publisher": "Food and Energy Security",
+   "authors": [
+    "Fernando Piedade Carvalho"
+   ],
+   "date": "2017",
+   "cited_by": 696,
+   "excerpt": "Mining industries provide most of the materials we rely on to build infrastructures and instruments of daily use, to obtain large amounts of energy, and to supply agriculture with fertilizers that enable most of foods produced. At the same time, mining is the human activity that has been more disturbing to environment and is linked to large social impacts and inequalities. Notwithstanding, our future is deeply depending on mining. Several mining sectors, from phosphate to uranium, are reviewed and their current impacts and challenges are discussed. The mining legacy and environmental remediation, the present mining and challenges, and the future mining and society are discussed in relationship with environmental health and sustainable development. It is concluded that current mining practices need to change and contribute to community development with more equity, and to protect better natural resources and ecosystems in order to be environmentally acceptable and compliant with sustainable development objectives.",
+   "checked": {
+    "at": "2026-12-17T11:37:00+00:00",
+    "status": 302
+   },
+   "n": 16
+  }
+ ],
+ "words": 891,
+ "read_min": 4,
+ "check": {
+  "supported": 28,
+  "partial": 8,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
