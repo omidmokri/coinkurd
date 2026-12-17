@@ -1,0 +1,766 @@
+{
+ "slug": "2026-12-17-crypto-option-skew-and-tail-risk-dynamics",
+ "date": "2026-12-17",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-17T21:43:07+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH",
+  "SOL"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-16",
+   "close": 44038.03,
+   "chg_1d": -0.61,
+   "chg_1w": -12.68,
+   "chg_1m": -32.13,
+   "chg_1y": -49.88,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-16",
+   "close": 1360.46,
+   "chg_1d": -1.5,
+   "chg_1w": -9.91,
+   "chg_1m": -25.28,
+   "chg_1y": -54.07,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  },
+  {
+   "id": "SOL",
+   "name": "Solana",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-16",
+   "close": 54.21,
+   "chg_1d": -1.24,
+   "chg_1w": -13.07,
+   "chg_1m": -24.27,
+   "chg_1y": -58.03,
+   "source": "Binance SOLUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/SOL_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   [
+    [],
+    [
+     6
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     14,
+     15,
+     16
+    ]
+   ],
+   [
+    [],
+    [
+     7
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     1,
+     5
+    ],
+    [],
+    [
+     3,
+     6
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     15
+    ],
+    [
+     12,
+     9
+    ],
+    [
+     5,
+     13
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "tip"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    15
+   ],
+   [],
+   [
+    7
+   ]
+  ],
+  "mistakes": [
+   [
+    9
+   ]
+  ],
+  "terms": [
+   [],
+   [
+    15
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(44038.03 - 40907) ÷ 40907 × 100",
+      "result": "7.65",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 2 ÷ 100",
+      "result": "2000",
+      "given": {
+       "hypothetical portfolio size (USD)": 100000.0,
+       "maximum risk per trade (%)": 2.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "54.21 × (1 - 10 ÷ 100)",
+      "result": "48.79",
+      "given": {
+       "hypothetical stop loss (%)": 10.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "54.21 - 48.79",
+      "result": "5.42",
+      "given": {}
+     },
+     {
+      "expr": "2000 ÷ 5.42",
+      "result": "369.00",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Crypto Option Skew and Tail Risk Dynamics",
+   "dek": "Learn how implied volatility disparities, downside option skew, and structural tail risk metrics reflect institutional positioning during cryptocurrency market drawdowns.",
+   "sections": [
+    {
+     "h": "Market Context: Structural Drawdowns and Extreme Downside Option Skew",
+     "t": [
+      "Bitcoin closed at 44038.03 on December 16, 2026, marking a 32.13% decline over the past month. During the same period, Ethereum dropped to 1360.46 and Solana fell to 54.21. Institutional analysis from JPMorgan on December 17, 2026, reported that market positioning turned extremely bearish as security concerns regarding quantum computing advancement escalated.",
+      "These systemic concerns intensified after the United States National Security Agency issued a warning on December 2 to upgrade encryption infrastructure as artificial intelligence models improve at solving complex mathematical problems. Following this announcement, Bitcoin slipped to 40907 on December 5, leading probability markets on Kalshi, verified by CF Benchmarks, to reflect 46% odds that Bitcoin will drop to $25,000 before reaching $100,000.",
+      "As forced liquidations accelerated across decentralized finance protocols, Aave recorded a monthly revenue record driven by liquidation fees. Concurrently, data from Coinbase Markets on December 17, 2026, revealed that one-month 25-delta Solana puts traded 11.2 volatility points above corresponding calls, demonstrating severe demand for downside tail-risk protection."
+     ]
+    },
+    {
+     "h": "Understanding Volatility Skew, Delta Risk Reversals, and Volatility Smiles",
+     "t": [
+      "Volatility skew represents the difference in implied volatility across option contracts with identical expiration dates but different strike prices. Standard pricing models assume uniform volatility across all strike prices, but real option markets display a volatility skew driven by supply and demand for tail protection.",
+      "A 25-delta risk reversal measures the difference in implied volatility between a 25-delta call option and a 25-delta put option. When out-of-the-money put options command higher implied volatility than equivalent call options, the option curve exhibits downside convexity. This pricing structure indicates that traders are paying a substantial premium to hedge against severe downward spot market moves.",
+      "In foundational option pricing literature, a stochastic volatility model demonstrates that correlation between asset returns and volatility generates return skewness and strike-price biases. This model explains why sharp asset drawdowns induce structural shifts in put option pricing relative to call options during periods of market stress."
+     ]
+    },
+    {
+     "h": "Academic Evidence: What Research Reveals About Crypto Volatility Risk Premia",
+     "t": [
+      "Research demonstrates that time variation in the variance risk premium is primarily driven by investor demand for compensation against jump tail risk. Sudden market shifts induce asymmetric surges in put option implied volatility as market participants bid up downside protection.",
+      "An empirical study showed that changes in call and put implied volatilities predict future asset returns, with past put volatility increases signaling lower future returns. Additionally, a study established that non-market maker net volatility demand directly elevates option prices, with price impact increasing by 40% as informational asymmetry intensifies.",
+      "Regarding cryptocurrency market dynamics, a study established that Bitcoin log-volatility exhibits rough volatility characteristics with a generalized Hurst exponent below 1/2 and multifractal properties. Furthermore, a study found that Bitcoin volatility responds strongly to exchange security breaches and regulatory news, with exchange hacks impacting the upper conditional distribution of volatility.",
+      "In broader market analysis, a paper confirmed using GARCH and EGARCH models that Bitcoin volatility becomes especially unstable during speculative periods. Research highlighted severe market distortions, documenting that wash trading averaged over 70% of reported volume across unregulated platforms. Finally, a survey analyzing 146 research papers emphasized that digital assets require distinct risk management frameworks during extreme market conditions."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring 25-Delta Skew to Identify Market Capitulation",
+     "t": [
+      "To measure market sentiment using option skew, traders calculate the spread between out-of-the-money put options and call options.",
+      "Monitoring decentralized protocol liquidations alongside options pricing provides physical confirmation of leverage washouts. When protocol liquidation revenues reach record levels during spot declines, elevated option put purchasing reflects active balance sheet hedging rather than speculative positioning.",
+      "Comparing option skew metrics across different digital assets helps traders distinguish market-wide sell-offs from asset-specific distress. When an asset displays a double-digit volatility point premium for puts over calls while experiencing severe monthly price drops, it highlights acute localized capitulation."
+     ]
+    },
+    {
+     "h": "Worked Example: Evaluating SOL and BTC Implied Volatility Curves on Today's Figures",
+     "t": [
+      "Consider Bitcoin's daily close of 44038.03 on December 16, 2026, relative to its December 5 low of 40907.",
+      "For risk management implementation, assume a hypothetical portfolio size of 100000 USD with a maximum risk allowance of 2% per trade.",
+      "Evaluating Solana at its daily close of 54.21 where one-month 25-delta puts trade 11.2 volatility points above calls, a trader establishes a defensive stop loss at a hypothetical 10% spot price drop.",
+      "Subtracting the stop loss level of 48.79 USD from the spot price of 54.21 USD yields a unit risk of 5.42 USD per token. Dividing the total risk allowance of 2000 USD by the unit risk of 5.42 USD determines a maximum position size of 369.00 SOL tokens."
+     ]
+    },
+    {
+     "h": "Execution Pitfalls and Defensive Risk Management Guidelines",
+     "t": [
+      "A major execution pitfall is evaluating option and spot liquidity on unregulated exchanges without adjusting for wash trading. Research showed that over 70% of reported volume on unregulated exchanges is fabricated, which distorts order book liquidity estimates.",
+      "Selling out-of-the-money puts to capture elevated volatility premiums without tail risk protection exposes accounts to severe drawdowns. Cryptocurrency volatility exhibits rough, multifractal properties with downside jump clustering, making unhedged short options positions highly dangerous during panic selling.",
+      "Ignoring structural news events, such as regulatory warnings or security infrastructure upgrades, can lead to mispriced volatility positions. Exchange security concerns and regulatory changes directly influence upper conditional volatility distributions."
+     ]
+    }
+   ],
+   "checklist": [
+    "Adjust volume measurements across exchanges to account for reported wash trading distortions.",
+    "Define the maximum dollar risk threshold based on exact account percentage parameters before entering positions.",
+    "Cross-reference options market skew metrics with decentralized protocol liquidation data."
+   ],
+   "mistakes": [
+    "Selling naked put options during elevated skew regimes without underlying tail-risk hedges."
+   ],
+   "terms": [
+    [
+     "Volatility Skew",
+     "The pattern of varying implied volatilities across option contracts with different strike prices on the same underlying asset."
+    ],
+    [
+     "Wash Trading",
+     "A market manipulation practice where artificial trades are executed to fake authentic trading volume."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "اسکوی اختیار معامله کریپتو و دینامیک‌های ریسک دم",
+   "dek": "بیاموزید که چگونه نابرابری‌های نوسان ضمنی، اسکوی اختیار معامله نزولی و معیارهای ریسک دم ساختاری، موقعیت‌یابی نهادی را در طول ریزش‌های بازار رمزارز منعکس می‌کنند.",
+   "sections": [
+    {
+     "h": "بستر بازار: ریزش‌های ساختاری و اسکوی شدیداً نزولی اختیار معامله",
+     "t": [
+      "بیت‌کوین در ۱۶ دسامبر ۲۰۲۶ در قیمت 44038.03 بسته شد که نشان‌دهنده کاهش ۳۲.۱۳ درصدی طی ماه گذشته است. در همان دوره، اتریوم به 1360.46 و سولانا به 54.21 سقوط کردند. تحلیل نهادی JPMorgan در ۱۷ دسامبر ۲۰۲۶ گزارش داد که با تصاعدی شدن نگرانی‌های امنیتی مربوط به پیشرفت محاسبات کوانتومی، موقعیت‌یابی بازار شدیداً خرس (bearish) شد.",
+      "این نگرانی‌های سیستمی پس از آن شدت گرفت که آژانس امنیت ملی ایالات متحده در ۲ دسامبر هشدار داد که با بهبود مدل‌های هوش مصنوعی در حل مسائل پیچیده ریاضی، زیرساخت‌های رمزنگاری ارتقا یابند. پس از این اعلامیه، بیت‌کوین در ۵ دسامبر به 40907 افت کرد و باعث شد بازارهای پیش‌بینی در Kalshi که توسط CF Benchmarks تایید شده‌اند، شانس ۴۶ درصدی برای سقوط بیت‌کوین به ۲۵,۰۰۰ دلار قبل از رسیدن به ۱۰۰,۰۰۰ دلار را منعکس کنند.",
+      "با شتاب گرفتن لیکوئیدیشن‌های اجباری در پروتکل‌های امور مالی غیرمتمرکز (DeFi)، پروتکل Aave رکورد درآمد ماهانه جدیدی ثبت کرد که ناشی از کارمزدهای لیکوئیدیشن بود. هم‌زمان، داده‌های Coinbase Markets در ۱۷ دسامبر ۲۰۲۶ نشان داد که اختیار فروش‌های یک‌ماهه با دلتای ۲۵ (25-delta puts) سولانا، ۱۱.۲ واحد نوسان بالاتر از اختیار خرید‌های معادل معامله شدند که نشان‌دهنده تقاضای شدید برای پوشش ریسک دم نزولی است."
+     ]
+    },
+    {
+     "h": "درک اسکوی نوسان، ریورسال‌های ریسک دلتا و لبخند نوسان",
+     "t": [
+      "اسکوی نوسان (Volatility skew) نشان‌دهنده تفاوت در نوسان ضمنی در میان قراردادهای اختیار معامله با تاریخ انقضای یکسان اما قیمت‌های اعمال (strike prices) متفاوت است. مدل‌های قیمت‌گذاری استاندارد فرض را بر نوسان یکنواخت در تمام قیمت‌های اعمال می‌گذارند، اما بازارهای واقعی اختیار معامله، اسکوی نوسانی را نمایش می‌دهند که ناشی از عرضه و تقاضا برای پوشش ریسک دم است.",
+      "ریورسال ریسک با دلتای ۲۵ (25-delta risk reversal)، تفاوت نوسان ضمنی بین یک اختیار خرید با دلتای ۲۵ و یک اختیار فروش با دلتای ۲۵ را اندازه‌گیری می‌کند. زمانی که قراردادهای اختیار فروشِ خارج از زیان (out-of-the-money puts) نوسان ضمنی بالاتری نسبت به قراردادهای اختیار خرید معادل طلب می‌کنند، منحنی اختیار معامله کوژگی (convexity) نزولی نشان می‌دهد. این ساختار قیمت‌گذاری بیانگر آن است که معامله‌گران پریمیوم قابل توجهی برای پوشش ریسک در برابر حرکات شدید نزولی بازار اسپات پرداخت می‌کنند.",
+      "در ادبیات پایه قیمت‌گذاری اختیار معامله، یک مدل نوسان تصادفی نشان می‌دهد که همبستگی بین بازده دارایی و نوسان، باعث ایجاد چولگی بازده و انحراف در قیمت اعمال می‌شود. این مدل توضیح می‌دهد که چرا ریزش‌های شدید دارایی باعث تغییرات ساختاری در قیمت‌گذاری اختیار فروش نسبت به اختیار خرید در دوره‌های فشار بازار می‌شود."
+     ]
+    },
+    {
+     "h": "شواهد آکادمیک: پژوهش‌ها درباره پریمیوم ریسک نوسان کریپتو چه می‌گویند",
+     "t": [
+      "پژوهش‌ها نشان می‌دهند که تغییرات زمانی در پریمیوم ریسک واریانس عمدتاً ناشی از تقاضای سرمایه‌گذاران برای جبران ریسک دم جهشی است. تغییرات ناگهانی بازار باعث جهش‌های ناهمسان در نوسان ضمنی اختیار فروش می‌شود زیرا فعالان بازار قیمت پوشش ریسک نزولی را بالا می‌برند.",
+      "یک مطالعه تجربی نشان داد که تغییرات در نوسانات ضمنی اختیار خرید و فروش، بازده آینده دارایی را پیش‌بینی می‌کند و افزایش‌های گذشته در نوسان اختیار فروش سیگنالی برای بازده‌های آتی پایین‌تر است. علاوه بر این، مطالعه‌ای ثابت کرد که تقاضای خالص نوسان از سوی غیر بازارسازان مستقیماً قیمت اختیار معامله را افزایش می‌دهد و با شدت گرفتن عدم تقارن اطلاعاتی، تاثیر قیمت تا ۴۰ درصد افزایش می‌یابد.",
+      "در رابطه با دینامیک‌های بازار رمزارز، مطالعه‌ای نشان داد که لگاریتم نوسان بیت‌کوین ویژگی‌های نوسان ناهموار (rough volatility) با نماینده تعمیم‌یافته هرست زیر ۱/۲ و خواص چندفرکتالی را نمایش می‌دهد. بعلاوه، مطالعه‌ای دریافت که نوسان بیت‌کوین واکنش شدیدی به رخنه امنیتی صرافی‌ها و اخبار رگولاتوری نشان می‌دهد و هک صرافی‌ها بر توزیع شرطی بالایی نوسان تاثیر می‌گذارد.",
+      "در تحلیل گسترده‌تر بازار، مقاله دیگری با استفاده از مدل‌های GARCH و EGARCH تایید کرد که نوسان بیت‌کوین به‌ویژه در دوره‌های گمانه‌زنی (اسپکولاتیو) بی‌پثبات می‌شود. تحقیقات اختلالات شدید بازار را برجسته کرده و ثبت نمودند که معاملات صورتی (wash trading) به‌طور متوسط بیش از ۷۰ درصد از حجم گزارش‌شده در پلتفرم‌های بدون رگولاتوری را تشکیل می‌دهد. در نهایت، بررسی ۱۴۶ مقاله پژوهشی تاکید کرد که دارایی‌های دیجیتال در شرایط حاد بازار به چارچوب‌های مدیریت ریسک متمایزی نیاز دارند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: اندازه‌گیری اسکوی دلتا ۲۵ برای شناسایی تسلیم بازار",
+     "t": [
+      "برای اندازه‌گیری سنتیمنت بازار با استفاده از اسکوی اختیار معامله، معامله‌گران اسپرد بین اختیار فروش‌های خارج از زیان و اختیار خریدها را محاسبه می‌کنند.",
+      "پایش لیکوئیدیشن پروتکل‌های غیرمتمرکز در کنار قیمت‌گذاری اختیار معامله، تایید عینی از تخلیه اهرم (leverage washout) فراهم می‌کند. زمانی که در طول افت قیمت اسپات، درآمدهای حاصل از لیکوئیدیشن پروتکل به سطوح بی‌سابقه‌ای می‌رسد، خرید بالای اختیار فروش منعکس‌کننده پوشش ریسک فعال ترازنامه است و نه موقعیت‌گیری بر اساس گمانه‌زنی.",
+      "مقایسه معیارهای اسکوی اختیار معامله در دارایی‌های دیجیتال مختلف به معامله‌گران کمک می‌کند فروش‌های سراسری بازار را از بحران‌های مختص یک دارایی متمایز کنند. وقتی یک دارایی در هنگام تجربه افت شدید قیمت ماهانه، پریمیوم دو رقمی در نقاط نوسانی برای اختیار فروش نسبت به اختیار خرید نشان می‌دهد، این امر تسلیم حاد و موضعی را برجسته می‌کند."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: ارزیابی منحنی‌های نوسان ضمنی SOL و BTC بر اساس آمار امروز",
+     "t": [
+      "بسته شدن روزانه بیت‌کوین در 44038.03 در ۱۶ دسامبر ۲۰۲۶ را نسبت به کف ۵ دسامبر آن در 40907 در نظر بگیرید.",
+      "برای اجرای مدیریت ریسک، یک سبد دارایی فرضی به ارزش 100000 USD با حداکثر حد مجاز ریسک ۲ درصد در هر معامله را در نظر بگیرید.",
+      "با ارزیابی سولانا در قیمت بسته شدن روزانه 54.21 که در آن اختیار فروش‌های یک‌ماهه ۲۵ دلتا با ۱۱.۲ واحد نوسان بالاتر از اختیار خرید معامله می‌شوند، معامله‌گر حد زیان دفاعی را در افت فرضی ۱۰ درصدی قیمت اسپات تعیین می‌کند.",
+      "کاهش سطح حد زیان 48.79 USD از قیمت اسپات 54.21 USD منجر به ریسک تک واحدی 5.42 USD به ازای هر توکن می‌شود. تقسیم کل حد مجاز ریسک 2000 USD بر ریسک تک واحدی 5.42 USD حداکثر حجم موقعیت را 369.00 توکن SOL تعیین می‌کند."
+     ]
+    },
+    {
+     "h": "دام‌های اجرایی و دستورالعمل‌های مدیریت ریسک دفاعی",
+     "t": [
+      "یک دام اجرایی بزرگ، ارزیابی نقدشوندگی اختیار معامله و اسپات در صرافی‌های بدون رگولاتوری بدون تعدیل برای معاملات صورتی است. تحقیقات نشان داده است که بیش از ۷۰ درصد از حجم گزارش‌شده در صرافی‌های بدون رگولاتوری ساختگی است که تخمین‌های نقدشوندگی دفاتر سفارش (order book) را منحرف می‌کند.",
+      "فروش اختیار فروش‌های خارج از زیان برای دریافت پریمیوم نوسان بالا بدون داشتن پوشش ریسک دم، حساب‌ها را در معرض ریزش‌های شدید قرار می‌دهد. نوسان رمزارزها دارای ویژگی‌های ناهموار و چندفرکتالی با خوشه‌ای شدن جهش‌های نزولی است که موقعیت‌های شورت اختیار معامله پوشش‌نداده شده را در هنگام فروش‌های هیجانی فوق‌العاده خطرناک می‌سازد.",
+      "نادیده گرفتن رویدادهای خبری ساختاری، مانند هشدارهای رگولاتوری یا ارزیابی‌های زیرساخت‌های امنیتی، می‌تواند منجر به قیمت‌گذاری اشتباه موقعیت‌های نوسان شود. نگرانی‌های امنیتی صرافی‌ها و تغییرات قانونی مستقیماً بر توزیع‌های شرطی بالایی نوسان تاثیر می‌گذارند."
+     ]
+    }
+   ],
+   "checklist": [
+    "تعدیل اندازه‌گیری حجم در صرافی‌ها برای لحاظ کردن انحرافات ناشی از معاملات صورتی گزارش‌شده.",
+    "تعیین حداکثر آستانه ریسک دلاری بر اساس پارامترهای دقیق درصدی حساب قبل از ورود به موقعیت‌ها.",
+    "تطبیق معیارهای اسکوی بازار اختیار معامله با داده‌های لیکوئیدیشن پروتکل‌های غیرمتمرکز."
+   ],
+   "mistakes": [
+    "فروش اختیار فروش‌های بدون پوشش (naked puts) در رژیم‌های اسکوی بالا بدون پوشش‌های ریسک دمِ زمینه‌ای."
+   ],
+   "terms": [
+    [
+     "Volatility Skew",
+     "الگوی نوسانات ضمنی متفاوت در میان قراردادهای اختیار معامله با قیمت‌های اعمال مختلف برای یک دارایی پایه یکسان."
+    ],
+    [
+     "Wash Trading",
+     "یک روش دستکاری بازار که در آن معاملات ساختگی برای جعل حجم واقعی معاملات انجام می‌شود."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "لاربوونی ئۆپشنی کریپتۆ و داینامیکی مەترسیی دوورەدەست (Tail Risk)",
+   "dek": "فێربە کە چۆن جیاوازییەکانی فۆلاتلیتیی شاراوە، لاربوونی ئۆپشنی دابەزین، و پێوەرەکانی مەترسیی دوورەدەستی پێکهاتەیی، پۆزیشنگیریی دامەزراوەیی لە کاتی دابەزینەکانی بازاڕی دراوە دیجیتاڵییەکاندا ڕەنگ دەدەنەوە.",
+   "sections": [
+    {
+     "h": "کۆنتێکستی بازاڕ: دابەزینی پێکهاتەیی و لاربوونی زۆری ئۆپشنی دابەزین",
+     "t": [
+      "بیتکۆین لە 16ی دیسەمبەری 2026دا بە نرخی 44038.03 داخرایەوە، کە دابەزینی 32.13% لە ماوەی مانگی ڕابردوودا نیشان دەدات. لە هەمان ماوەدا، ئیتریۆم دابەزی بۆ 1360.46 و سۆلانا دابەزی بۆ 54.21. شیکاریی دامەزراوەیی لە JPMorgan لە 17ی دیسەمبەری 2026 ئاماژەی بەوە کرد کە پۆزیشنگیریی بازاڕ بە توندی بووەتە خواربوو (bearish) لەگەڵ پەرەسەندنی نیگەرانییە ئەمنییەکان سەبارەت بە پێشکەوتنی کۆمپیوتەری کوانتەم.",
+      "ئەم نیگەرانییە سیستماتییانە قووڵتر بوونەوە دوای ئەوەی ئاژانسی ئاسایشی نیشتمانیی ایالات متحده لە 2ی دیسەمبەر هۆشیاریی دا بۆ بەرزکردنەوەی ژێرخانی ڕەمزاندن (encryption) بەهۆی باشتربوونی مۆدێلەکانی ژیریی دەستکرد لە چارەسەرکردنی کێشە ماتماتیکییە ئاڵۆزەکاندا. دوای ئەم ڕاگەیەندراوە، بیتکۆین لە 5ی دیسەمبەر دابەزی بۆ 40907، کە وایکرد بازاڕەکانی ئەگەری لەسەر Kalshi، کە لەلایەن CF Benchmarks ەوە پشتڕاستکراوەتەوە، ئەگەری 46% نیشان بدەن بۆ ئەوەی بیتکۆین دابەزێت بۆ $25,000 پێش ئەوەی بگاتە $100,000.",
+      "لەگەڵ تاودانی شلکردنەوەی زۆرەملێ (forced liquidations) لە سەرانسەری پڕۆتۆکۆڵەکانی دارایی ناوبژیکراو (DeFi)، ئاڤێ (Aave) ریکۆردێکی داهاتی مانگانەی تۆمارکرد کە بەهۆی ڕسوماتی شلکردنەوەوە دروست ببوو. لە هەمان کاتدا، داتاکانی Coinbase Markets لە 17ی دیسەمبەری 2026 دەریانخست کە ئۆپشنەکانی پوت (put)ی یەک مانگەی 25-deltaی سۆلانا بە 11.2 خاڵی فۆلاتلیتی بەرزتر لە ئۆپشنەکانی کۆڵ (call)ی هاوتا مامەڵەیان پێوە کراوە، کە داواکارییەکی توند بۆ پاراستن لە مەترسیی دوورەدەستی دابەزین نیشان دەدات."
+     ]
+    },
+    {
+     "h": "تێگەیشتن لە لاربوونی فۆلاتلیتی، ڕیڤێرساڵی مەترسیی دێلتا، و زەردەخەنەی فۆلاتلیتی (Volatility Smiles)",
+     "t": [
+      "لاربوونی فۆلاتلیتی (Volatility skew) بریتییە لە جیاوازیی فۆلاتلیتیی شاراوە لە نێوان گرێبەستەکانی ئۆپشن بە بەرواری بەسەرچوونی یەکسان بەڵام نرخی جێبەجێکردنی (strike price) جیاواز. مۆدێلە ستانداردەکانی نرخاندن گریمانەی فۆلاتلیتیی یەکسان لە سەرانسەری هەموو نرخەکانی جێبەجێکردندا دەکەن، بەڵام بازاڕەکانی ئۆپشنی ڕاستەقینە لاربوونی فۆلاتلیتی نیشان دەدەن کە بەهۆی خستنەڕوو و داواکاری بۆ پاراستنی دوورەدەست دروست دەبێت.",
+      "ڕیڤێرساڵی مەترسیی 25-delta جیاوازیی فۆلاتلیتیی شاراوە لە نێوان ئۆپشنی کۆڵی 25-delta و ئۆپشنی پوتی 25-delta دەپێوێت. کاتێک ئۆپشنەکانی پوتی دەرەوەی پول (out-of-the-money) فۆلاتلیتیی شاراوەی بەرزتر لە ئۆپشنەکانی کۆڵی هاوتا بەدەستدەهێنن، کەڤری ئۆپشنەکە سەرەوژووریی (downside convexity) دابەزین نیشان دەدات. ئەم پێکهاتەی نرخاندنە ئاماژەیە بۆ ئەوەی کە مامەڵەکاران پڕیمیۆمێکی بەرچاو دەدەن بۆ خۆپاراستن لە جووڵە توندەکانی دابەزینی بازاڕی نەقد (spot).",
+      "لە ئەدەبیاتی بنەڕەتیی نرخاندنی ئۆپشندا، مۆدێلێکی فۆلاتلیتیی ستۆکاستیک دەریدەخات کە پەیوەندیی نێوان گەڕانەوەی داراییەکان و فۆلاتلیتی دەبێتە هۆی لاربونی گەڕانەوە و لایەنگیریی نرخی جێبەجێکردن. ئەم مۆدێلە ڕوونکردنەوە دەدات لەسەر ئەوەی چرا دابەزینی توندی داراییەکان دەبێتە هۆی گۆڕانکاری پێکهاتەیی لە نرخاندنی ئۆپشنی پوت بەراورد بە ئۆپشنی کۆڵ لە سەردەمی گوشاری بازاڕدا."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەکادیمی: توێژینەوەکان چی لەسەر پڕیمیۆمی مەترسیی فۆلاتلیتیی کریپتۆ ئاشکرا دەکەن",
+     "t": [
+      "توێژینەوەکان دەریانخستووە کە گۆڕانی کات لە پڕیمیۆمی مەترسیی فاریانسدا بە پلەی یەکەم بەهۆی داواکاریی وەبەرهێنەرانەوەیە بۆ قەرەبووکردنەوە لە بەرامبەر مەترسیی دوورەدەستی بازدان (jump tail risk). گۆڕانکارییە لەناکاوەکانی بازاڕ دەبنە هۆی بەرزبوونەوەی ناهاوتای فۆلاتلیتیی شاراوەی ئۆپشنی پوت، چونکە بەشداربووانی بازاڕ داواکاری لەسەر پاراستنی دابەزین بەرز دەکەنەوە.",
+      "توێژینەوەیەکی ئەزموونی نیشانی دا کە گۆڕانکاری لە فۆلاتلیتیی شاراوەی کۆڵ و پوت پێشبینیی گەڕانەوەی داراییەکانی داهاتوو دەکات، و بەرزبوونەوەی فۆلاتلیتیی پوتی ڕابردوو ئاماژەیە بۆ گەڕانەوەی کەمتری داهاتوو. جگە لەوەش، توێژینەوەیەک سەلماندی کە داواکاریی پاکی فۆلاتلیتی لەلایەن نا-دروستکەرانی بازاڕەوە (non-market makers) ڕاستەوخۆ نرخەکانی ئۆپشن بەرز دەکاتەوە، و کاتێک ناهاوتایی زانیاری قووڵتر دەبێتەوە، کاریگەریی نرخەکە بە ڕێژەی 40% زیاد دەکات.",
+      "سەبارەت بە داینامیکی بازاڕی دراوە دیجیتاڵییەکان، توێژینەوەیەک ئاشکرای کرد کە لۆگ-فۆلاتلیتیی بیتکۆین تایبەتمەندیی فۆلاتلیتیی زبر (rough volatility)ی هەیە بە فاکتەری گشتێنراوی Hurst کە لەخوار 1/2ەوەیە لەگەڵ تایبەتمەندیی فرە-فراکتال. سەرەڕای ئەوەش، توێژینەوەیەک دۆزییەوە کە فۆلاتلیتیی بیتکۆین کاردانەوەی بەهێزی بۆ پێشێلكارییە ئەمنییەکانی بۆرسە و هەواڵە ڕێکخستنییەکان هەیە، بە جۆرێک کە هاککردنی بۆرسەکان کاریگەری لەسەر دابەشبوونی مەرجداری بەرزتری فۆلاتلیتی دادەنێت.",
+      "لە شیکاریی فراوانتری بازاڕدا، توێژینەوەیەک بە بەکارهێنانی مۆدێلەکانی GARCH و EGARCH پشکنینی کرد و پشتڕاستی کردەوە کە فۆلاتلیتیی بیتکۆین لە سەردەمەکانی سەوداگریکردندا بە تایبەتی ناسەقامگیر دەبێت. توێژینەوەیەک ئاماژەی بە شێواندنی توندی بازاڕ کرد و بەڵگەدار کرد کە مامەڵەی دروستکراو (wash trading) بە ناوەندگیری زیاتر لە 70%ی قەبارەی ڕاگەیەندراو بووە لە پلاتفۆرمە ڕێنەکێشراوەکاندا. لە کۆتاییدا، ڕاپرسییەک کە شیکاریی بۆ 146 وتاری توێژینەوە کردبوو جەختی لەوە کردەوە کە داراییە دیجیتاڵییەکان پێویستیان بە چوارچێوەی بەڕێوەبردنی مەترسیی جیاواز هەیە لە کاتی بارودۆخی توندی بازاڕدا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانی لاربوونی 25-Delta بۆ دەستنیشانکردنی تەسلیمبوونی بازاڕ (Capitulation)",
+     "t": [
+      "بۆ پێوانی هەستی بازاڕ بە بەکارهێنانی لاربوونی ئۆپشن، مامەڵەکاران جیاوازیی نێوان ئۆپشنەکانی پوتی دەرەوەی پول و ئۆپشنەکانی کۆڵ ئەژمار دەکەن.",
+      "چاودێریکردنی شلکردنەوەی پڕۆتۆکۆڵە ناوبژیکراوەکان (دیفای) لەگەڵ نرخاندنی ئۆپشنەکاندا سەلماندنی فیزیکی بۆ پاکبوونەوەی ڕافعەی دارایی (leverage) دابین دەکات. کاتێک داهاتی شلکردنەوەی پڕۆتۆکۆڵەکان لە کاتی دابەزینی نرخدا دەگاتە ئاستی ریکۆرد، بەرزبوونەوەی کڕینی ئۆپشنی پوت ڕەنگدانەوەی هەڵوێستی چالاکی هێجینگ لەسەر مەئزانییەیە نەک پۆزیشنگیریی سەوداگرانە.",
+      "بەراوردکردنی پێوەرەکانی لاربوونی ئۆپشن لە سەرانسەری داراییە دیجیتاڵییە جیاوازەکاندا یارمەتی مامەڵەکاران دەدات جیاوازی بکەن لە نێوان فڕۆشتنی گشتیی سەرانسەری بازاڕ و قەیرانی تایبەت بە داراییەک. کاتێک داراییەک پڕیمیۆمێکی بەرز بە ژمارەی دوانەیی خاڵەکانی فۆلاتلیتی بۆ ئۆپشنی پوت بەراورد بە کۆڵ نیشان دەدات لە کاتی ئه‌زموونکردنی دابەزینی توندی مانگانەدا، ئەوە ئاماژەیە بۆ تەسلیمبوونی توندی ناوچەیی."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسێسکراو: هەڵسەنگاندنی کەڤری فۆلاتلیتیی شاراوەی SOL و BTC لەسەر ئامارەکانی ئۆمڕۆ",
+     "t": [
+      "داخستنی ڕۆژانەی بیتکۆین کە 44038.03 بوو لە 16ی دیسەمبەری 2026 لە بەرچاو بگرە، بە بەراورد بە نزمترین ئاستی لە 5ی دیسەمبەردا کە 40907 بوو.",
+      "بۆ جێبەجێکردنی بەڕێوەبردنی مەترسی، فۆرمێک لە پۆرتفۆلیۆی ڕاهێنانی بە قەبارەی 100000 USD دابنێ بە ڕێگەپێدانی مەترسیی بەرزترینی 2% بۆ هەر مامەڵەیەک.",
+      "له‌ هەڵسەنگاندنی سۆلانا لە ئاستی داخستنی ڕۆژانەی 54.21 کاتێک ئۆپشنی پوتی یەک مانگەی 25-delta بە 11.2 خاڵی فۆلاتلیتی بەرزتر لە کۆڵ مامەڵەی پێوە دەکرێت، مامەڵەکارێک ستۆپ لۆسێکی (stop loss) بەرگری لە ڕێژەی 10%ی دابەزینی نرخی نەقد داده‌نێت.",
+      "دەرکردنی ئاستی ستۆپ لۆسی 48.79 USD لە نرخی نەقدی 54.21 USD مەترسیی یەکە لەسەر 5.42 USD بۆ هەر تۆکنێک بەدەستەوە دەدات. دابەشکردنی سەرجەمی ڕێگەپێدانی مەترسی کە 2000 USDە بەسەر مەترسیی یەکەی 5.42 USDدا مەزنترین قەبارەی پۆزیشنی 369.00 تۆکنی SOL دیاری دەکات."
+     ]
+    },
+    {
+     "h": "سەرپێچییەکانی جێبەجێکردن و ڕێنماییەکانی بەڕێوەبردنی مەترسیی بەرگری کارانە",
+     "t": [
+      "سەرپێچییەکی سەرەکی لە جێبەجێکردندا بریتییە لە هەڵسەنگاندنی نەقدینەی ئۆپشن و نەقدینەی ئاسایی لە بۆرسە ڕێنەکێشراوەکاندا بێ ڕاستکردنەوە بۆ مامەڵەی دروستکراو (wash trading). توێژینەوەکان دەریانخستووە کە زیاتر لە 70%ی قەبارەی ڕاگەیەندراو لە بۆرسە ڕێنەکێشراوەکاندا ساختەیە، کە خەمڵاندنەکانی نەقدینەی دەفتەری داواکاری (order book) دەشێوێنێت.",
+      "فڕۆشتنی ئۆپشنی پوتی دەرەوەی پول بۆ بەدەستهێنانی پڕیمیۆمی فۆلاتلیتیی بەرز بێ پاراستنی مەترسیی دوورەدەست، هەژمارەکان ڕووبەڕووی دابەزینی توند دەکاتەوە. فۆلاتلیتیی دراوە دیجیتاڵییەکان تایبەتمەندیی زبر و فرە-فراکتالی بە کۆبوونەوەی بازدانی دابەزین نیشان دەدات، کە پۆزیشنە کورتەکانی (short) بەرگری نەکراوی ئۆپشن زۆر مەترسیدار دەکات لە کاتی فڕۆشتنی شڵەژاوانەدا (panic selling).",
+      "پشتگوێخستنی ڕووداوە هەواڵییە پێکهاتەیییەکان، وەکو هۆشیارییە ڕێکخستنییەکان یان باشترکردنی ژێرخانی ئەمنی، دەکرێت بێتە هۆی نادروستی لە نرخاندنی پۆزیشنەکانی فۆلاتلیتیدا. نیگەرانییە ئەمنییەکانی بۆرسە و گۆڕانکارییە ڕێکخستنییەکان ڕاستەوخۆ کاریگەری لەسەر دابەشبوونی مەرجداری بەرزتری فۆلاتلیتی دادەنێن."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێوەرەکانی قەبارە لە سەرانسەری بۆرسەکاندا ڕاست بکەرەوە بۆ لەبەرچاوگرتنی شێواندنەکانی مامەڵەی دروستکراوی (wash trading) ڕاگەیەندراو.",
+    "ئاستی مەترسیی بەرزترینی دۆلار لەسەر بنەمای ڕێژەی سەدی تەواوی هەژمارەکە دیاری بکە پێش چوونە ناو پۆزیشنەکانەوە.",
+    "پێوەرەکانی لاربوونی بازاڕی ئۆپشن لەگەڵ داتای شلکردنەوەی پڕۆتۆکۆڵە ناوبژیکراوەکان بەراورد بکەرەوە."
+   ],
+   "mistakes": [
+    "فڕۆشتنی ئۆپشنی پوتی ڕووت (naked put) لە کاتی رژێمەکانی لاربوونی بەرزدا بێ هەبوونی هێجی بنەڕەتیی مەترسیی دوورەدەست."
+   ],
+   "terms": [
+    [
+     "Volatility Skew",
+     "شێوازی فۆلاتلیتیی شاراوەی جیاواز لە سەرانسەری گرێبەستەکانی ئۆپشندا بە نرخەکانی جێبەجێکردنی جیاواز لەسەر هەمان دارایی بنەڕەتی."
+    ],
+    [
+     "Wash Trading",
+     "کردارێکی دەستکاریی بازاڕە کە تێیدا مامەڵەی دەستکرد جێبەجێ دەکرێت بۆ دروستکردنی قەبارەی مامەڵەی ساختەی ڕاستەقینە."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-16",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 44038.03 on 2026-12-16; change over 1 day: -0.61%; change over 1 week: -12.68%; change over 1 month: -32.13%; change over 1 year: -49.88%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T21:36:18+00:00",
+    "status": 202
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-16",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1360.46 on 2026-12-16; change over 1 day: -1.5%; change over 1 week: -9.91%; change over 1 month: -25.28%; change over 1 year: -54.07%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T21:36:19+00:00",
+    "status": 202
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Solana — Binance SOLUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/SOL_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-16",
+   "excerpt": "Solana (USDT), source Binance SOLUSDT daily candles: daily close 54.21 on 2026-12-16; change over 1 day: -1.24%; change over 1 week: -13.07%; change over 1 month: -24.27%; change over 1 year: -58.03%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T21:36:19+00:00",
+    "status": 202
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "JPMorgan says bitcoin positioning turns ‘extremely bearish’ amid quantum fears",
+   "url": "https://www.theblock.co/news/markets/2026-12-17-jpmorgan-says-bitcoin-positioning-turns-extremely-bearish-amid-quantum-fears-456018",
+   "publisher": "The Block",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by The Block on 2026-12-17T20:22: JPMorgan says bitcoin positioning turns ‘extremely bearish’ amid quantum fears",
+   "checked": {
+    "at": "2026-12-17T21:36:19+00:00",
+    "status": 403
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Kalshi traders give nearly 50% odds that bitcoin hits $25,000 before $100,000",
+   "url": "https://www.cnbc.com/2026/12/16/nearly-50percent-odds-that-bitcoin-hits-25000-before-100000-per-kalshi-.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-16T21:18: Kalshi traders give nearly 50% odds that bitcoin hits $25,000 before $100,000. The article's own text: After a federal agency's early December warning to upgrade security infrastructure, traders gave 60% odds bitcoin will fall to $25,000 before hitting $100,000. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Kalshi traders give a 46% chance bitcoin will hit $25,000 before it climbs to $100,000 following several volatile months for the cryptocurrency. This comes after bitcoin slipped to $40,907 on Dec. 5 , according to Coin Metrics, the lowest since January 2024. That day, Kalshi traders gave 60% odds bitcoin would drop to $25,000 first. The swoon in bitcoin came after the U.S. National Security Agency on Dec. 2 warned businesses to upgrade their encryption amid a growing threat that artificial intelligence models are able to solve \"complex and previously unsolved problems in the field of mathematics.\" The NSA warning led to a steep slide in bitcoin. The Kalshi contract asks 'Will BTC hit $25,000 before $100,000?' and will be verified by CF Benchmarks, which calculates bitcoin prices in real time. The contract's timeline stretches from early December until the last day of 2027. For now, Kalshi traders do not expect bitcoin will push much higher this year. In a separate Kalshi contract, traders give…",
+   "checked": {
+    "at": "2026-12-17T21:36:20+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "SOL puts trade 11.2 volatility points above calls, Coinbase Markets data shows",
+   "url": "https://cryptobriefing.com/sol-puts-trade-above-calls-options-skew/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-17T20:33: SOL puts trade 11.2 volatility points above calls, Coinbase Markets data shows. The article's own text: One-month 25-delta SOL puts trade 11.2 volatility points above calls, per Coinbase Markets, signaling demand for downside protection. One-month Solana options are pricing downside protection at a steep premium to upside bets. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); Solana traders are paying up for protection. One-month 25-delta SOL puts are trading 11.2 volatility points above comparable calls. Coinbase Markets shared the figure on December 17, 2026, at approximately 20:29 UTC. Options desks call this pattern downside convexity: the market values bets that pay off if SOL falls more highly than bets that pay off if it rises. Get stories like this one into your own app as soon as we publish them. Crypto and stock news as JSON, free to start. A 25-delta contract is moderately out of the money.…",
+   "checked": {
+    "at": "2026-12-17T21:36:19+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Liquidations Drive Aave to a Monthly Revenue Record",
+   "url": "https://thedefiant.io/news/defi/liquidations-drive-aave-to-a-monthly-revenue-record",
+   "publisher": "The Defiant",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by The Defiant on 2026-12-17T20:08: Liquidations Drive Aave to a Monthly Revenue Record",
+   "checked": {
+    "at": "2026-12-17T21:36:20+00:00",
+    "status": 403
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "A Closed-Form Solution for Options with Stochastic Volatility with Applications to Bond and Currency Options",
+   "url": "https://doi.org/10.1093/rfs/6.2.327",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Steven L. Heston"
+   ],
+   "date": "1993",
+   "cited_by": 10303,
+   "excerpt": "I use a new technique to derive a closed-form solution for the price of a European call option on an asset with stochastic volatility. The model allows arbitrary correlation between volatility and spot-asset returns. I introduce stochastic interest rates and show how to apply the model to bond options and foreign currency options. Simulations show that correlation between volatility and the spot asset's price is important for explaining return skewness and strike-price biases in the Black-Scholes (1973) model. The solution technique is based on characteristic functions and can be applied to other problems",
+   "checked": {
+    "at": "2026-12-17T21:36:20+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Tail risk premia and return predictability",
+   "url": "https://doi.org/10.1016/j.jfineco.2015.02.010",
+   "publisher": "Journal of Financial Economics",
+   "authors": [
+    "Tim Bollerslev",
+    "Viktor Todorov",
+    "Lai Xu"
+   ],
+   "date": "2015",
+   "cited_by": 445,
+   "excerpt": "The variance risk premium, defined as the difference between the actual and risk-neutral expectations of the forward aggregate market variation, helps predict future market returns. Relying on a new essentially model-free estimation procedure, we show that much of this predictability may be attributed to time variation in the part of the variance risk premium associated with the special compensation demanded by investors for bearing jump tail risk, consistent with the idea that market fears play an important role in understanding the return predictability.",
+   "checked": {
+    "at": "2026-12-17T21:36:20+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Volatility Information Trading in the Option Market",
+   "url": "https://doi.org/10.1111/j.1540-6261.2008.01352.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Sophie Xiaoyan Ni",
+    "Jun Pan",
+    "Allen M. Poteshman"
+   ],
+   "date": "2008",
+   "cited_by": 300,
+   "excerpt": "This paper investigates informed trading on stock volatility in the option market. We construct non‐market maker net demand for volatility from the trading volume of individual equity options and find that this demand is informative about the future realized volatility of underlying stocks. We also find that the impact of volatility demand on option prices is positive. More importantly, the price impact increases by 40% as informational asymmetry about stock volatility intensifies in the days leading up to earnings announcements and diminishes to its normal level soon after the volatility uncertainty is resolved.",
+   "checked": {
+    "at": "2026-12-17T21:36:20+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Joint Cross Section of Stocks and Options",
+   "url": "https://doi.org/10.1111/jofi.12181",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Byeong-Je An",
+    "Andrew Ang",
+    "Turan G. Bali"
+   ],
+   "date": "2014",
+   "cited_by": 350,
+   "excerpt": "Stocks with large increases in call (put) implied volatilities over the previous month tend to have high (low) future returns. Sorting stocks ranked into decile portfolios by past call implied volatilities produces spreads in average returns of approximately 1% per month, and the return differences persist up to six months. The cross section of stock returns also predicts option implied volatilities, with stocks with high past returns tending to have call and put option contracts that exhibit increases in implied volatility over the next month, but with decreasing realized volatility. These predictability patterns are consistent with rational models of informed trading.",
+   "checked": {
+    "at": "2026-12-17T21:36:20+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Rough volatility of Bitcoin",
+   "url": "https://doi.org/10.1016/j.frl.2019.101379",
+   "publisher": "Finance research letters",
+   "authors": [
+    "Tetsuya Takaishi"
+   ],
+   "date": "2019",
+   "cited_by": 67,
+   "excerpt": "Recent studies have found that the log-volatility of asset returns exhibits roughness. This study investigates roughness or the anti-persistence of Bitcoin volatility. Using multifractal detrended fluctuation analysis, we obtain the generalized Hurst exponent of the log-volatility increments and find that the generalized Hurst exponent is less than 1/2, which indicates rough log-volatility increments. Furthermore, we find that the generalized Hurst exponent is not constant. This observation indicates that the log-volatility has a multifractal property. Using shuffled time series of the log-volatility increments, we infer that the source of multifractality partly derives from the distributional property.",
+   "checked": {
+    "at": "2026-12-17T21:36:20+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Impact of macroeconomic news, regulation and hacking exchange markets on the volatility of bitcoin",
+   "url": "https://doi.org/10.1016/j.jedc.2020.103980",
+   "publisher": "Journal of Economic Dynamics and Control",
+   "authors": [
+    "Štefan Lyócsa",
+    "Péter Molnár",
+    "Tomáš Plíhal"
+   ],
+   "date": "2020",
+   "cited_by": 173,
+   "excerpt": "We study whether news and sentiment about bitcoin regulation, the hacking of bitcoin exchanges and scheduled macroeconomic news announcements affect the volatility of bitcoin, measured as realized variance and its jump component. Our results show that realized variance and its jump component exhibit similar dynamics and react similarly to various types of news. Volatility of bitcoin reacts most strongly to news on bitcoin regulation, positive investor sentiment regarding bitcoin regulation extracted using Google searches, and most notably, hacking attacks on cryptocurrency exchanges. Quantile regression reveals that hacking attacks have particularly strong impact on the upper conditional distribution of bitcoin volatility. We also find that the volatility of bitcoin is not influenced by most scheduled US macroeconomic news announcements, such as government budget deficits, inflation, or even monetary policy announcements. On the other hand, bitcoin responds with increased volatility to announcements of forward-looking indicators, such as the consumer confidence index.",
+   "checked": {
+    "at": "2026-12-17T21:36:20+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Bitcoin volatility, stock market and investor sentiment. Are they connected?",
+   "url": "https://doi.org/10.1016/j.frl.2019.101399",
+   "publisher": "Finance research letters",
+   "authors": [
+    "Ángeles López Cabarcos",
+    "Ada María Pérez-Pico",
+    "Juan Piñeiro Chousa"
+   ],
+   "date": "2019",
+   "cited_by": 294,
+   "excerpt": "Bitcoin is the cryptocurrency with the largest market capitalization, and many studies have examined its role in financial markets. In this manuscript, we contribute to the extant body of knowledge by analyzing the Bitcoin behavior and the effect that investor sentiment, S&P 500 returns, and VIX returns have on Bitcoin volatility using GARCH and EGARCH models. The results suggest that Bitcoin volatility is more unstable in speculative periods. In stable periods, S&P 500 returns, VIX returns, and sentiment influence Bitcoin volatility.",
+   "checked": {
+    "at": "2026-12-17T21:36:20+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Crypto Wash Trading",
+   "url": "https://doi.org/10.1287/mnsc.2021.02709",
+   "publisher": "Management Science",
+   "authors": [
+    "Lin William Cong",
+    "Xi Li",
+    "Ke Tang"
+   ],
+   "date": "2023",
+   "cited_by": 291,
+   "excerpt": "We introduce systematic tests exploiting robust statistical and behavioral patterns in trading to detect fake transactions on 29 cryptocurrency exchanges. Regulated exchanges feature patterns consistently observed in financial markets and nature; abnormal first-significant-digit distributions, size rounding, and transaction tail distributions on unregulated exchanges reveal rampant manipulations unlikely driven by strategy or exchange heterogeneity. We quantify the wash trading on each unregulated exchange, which averaged over 70% of the reported volume. We further document how these fabricated volumes (trillions of dollars annually) improve exchange ranking, temporarily distort prices, and relate to exchange characteristics (e.g., age and userbase), market conditions, and regulation.",
+   "checked": {
+    "at": "2026-12-17T21:36:20+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Cryptocurrency trading: a comprehensive survey",
+   "url": "https://doi.org/10.1186/s40854-021-00321-6",
+   "publisher": "Financial Innovation",
+   "authors": [
+    "Fan Fang",
+    "Carmine Ventre",
+    "Michail Basios"
+   ],
+   "date": "2022",
+   "cited_by": 664,
+   "excerpt": "In recent years, the tendency of the number of financial institutions to include cryptocurrencies in their portfolios has accelerated. Cryptocurrencies are the first pure digital assets to be included by asset managers. Although they have some commonalities with more traditional assets, they have their own separate nature and their behaviour as an asset is still in the process of being understood. It is therefore important to summarise existing research papers and results on cryptocurrency trading, including available trading platforms, trading signals, trading strategy research and risk management. This paper provides a comprehensive survey of cryptocurrency trading research, by covering 146 research papers on various aspects of cryptocurrency trading (e. g., cryptocurrency trading systems, bubble and extreme condition, prediction of volatility and return, crypto-assets portfolio construction and crypto-assets, technical trading and others). This paper also analyses datasets, research trends and distribution among research objects (contents/properties) and technologies, concluding with some promising opportunities that remain open in cryptocurrency trading.",
+   "checked": {
+    "at": "2026-12-17T21:36:20+00:00",
+    "status": 302
+   },
+   "n": 16
+  }
+ ],
+ "words": 910,
+ "read_min": 4,
+ "check": {
+  "supported": 21,
+  "partial": 6,
+  "unsupported": 4,
+  "unchecked": 0,
+  "numbers": 5
+ },
+ "models": {
+  "gemini-3.6-flash": 7
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
