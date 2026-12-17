@@ -1,0 +1,826 @@
+{
+ "slug": "2026-12-17-decomposing-central-bank-surprises-target-rates-versus-forward-g",
+ "date": "2026-12-17",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-17T13:20:58+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "GBPUSD",
+  "EURUSD",
+  "DXY",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-16",
+   "close": 106.62,
+   "chg_1d": 0.85,
+   "chg_1w": 1.88,
+   "chg_1m": 2.96,
+   "chg_1y": 8.63,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-16",
+   "close": 1.0704,
+   "chg_1d": -0.27,
+   "chg_1w": -1.62,
+   "chg_1m": -2.59,
+   "chg_1y": -8.61,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "GBPUSD",
+   "name": "GBP/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-16",
+   "close": 1.276,
+   "chg_1d": -0.51,
+   "chg_1w": -2.2,
+   "chg_1m": -3.27,
+   "chg_1y": -4.56,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-16",
+   "close": 4.895,
+   "chg_1d": 1.16,
+   "chg_1w": -0.85,
+   "chg_1m": -4.41,
+   "chg_1y": 17.05,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-15",
+   "close": 4.84,
+   "chg_1m": -0.31,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     1,
+     3,
+     10
+    ]
+   ],
+   [
+    [
+     11,
+     12
+    ],
+    [
+     13
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     14
+    ],
+    [
+     14
+    ],
+    [
+     15,
+     16,
+     17,
+     18
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     1,
+     3
+    ],
+    [
+     7,
+     1
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     12
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     14
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn",
+    "tip"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [
+     {
+      "expr": "4.00 - 4.25",
+      "result": "-0.25",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "4.00 - 4.25",
+      "result": "-0.25",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.895 - 4.00",
+      "result": "0.895",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "50000 × 1.0 ÷ 100",
+      "result": "500",
+      "given": {
+       "hypothetical account balance (USD)": 50000.0,
+       "risk tolerance percentage (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "(50000 × 1.0 ÷ 100) ÷ (40 × 10)",
+      "result": "1.25",
+      "given": {
+       "hypothetical account balance (USD)": 50000.0,
+       "pip value per lot (USD)": 10.0,
+       "risk tolerance percentage (%)": 1.0,
+       "stop loss distance (pips)": 40.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Decomposing Central Bank Surprises Target Rates Versus Forward Guidance in Foreign Exchange",
+   "dek": "A framework for foreign exchange traders to separate immediate policy rate decisions from forward guidance path shocks to measure asset re-pricing accurately.",
+   "sections": [
+    {
+     "h": "Context: The BoE 5-4 Surprise Split and Divergent Global Policy Windows",
+     "t": [
+      "On December 17, 2026, the Bank of England surprised foreign exchange markets by keeping its benchmark interest rate unchanged at 4.00%. Prior to the announcement, financial markets had priced in over an 80% probability of a 25 basis point rate increase to 4.25%. The decision was decided by a narrow 5-4 vote within the Monetary Policy Committee, with five members voting to hold and four members voting for a 25 basis point hike. Governor Andrew Bailey supported maintaining the rate at 4.00%, stating that current levels are appropriate because inflation has eased, though policymakers warned that a rate increase in February remains possible.",
+      "Subtracting the pre-meeting expected rate of 4.25% from the actual 4.00% rate decision yields an immediate target rate surprise of -0.25 percentage points.",
+      "The macroeconomic background complicates central bank decision-making. Global energy costs remain elevated due to the ongoing economic fallout from the US-Israeli conflict with Iran, creating persistent pipeline inflation pressures despite UK annual inflation remaining static at 3.6% in November. Concurrently, global monetary policy trajectories are diverging. In the United States, Federal Reserve Bank of Cleveland President Beth M. Hammack stated that the Federal Reserve will likely need to raise interest rates several times in 2027, projecting additional tightening of approximately 50 basis points following the Fed's December rate increase to a range of 4.00%–4.25%. Market data from Kalshi shows a 77.3% probability of a 25 basis point rate hike at the Fed's January 27, 2027 meeting. On December 16, 2026, the US dollar index closed at 106.62, EUR/USD closed at 1.0704, and the US 10-year yield closed at 4.895%."
+     ]
+    },
+    {
+     "h": "The Concept: Target Shocks vs. Path Shocks in Monetary Policy",
+     "t": [
+      "Monetary policy refers to the actions undertaken by a monetary authority to affect monetary and financial conditions to accomplish objectives such as price stability and high employment. Foreign exchange markets operate as global decentralized over-the-counter venues for trading currencies.",
+      "When a central bank publishes a monetary policy decision, financial asset prices react to two distinct dimensions of information. Asset price movements during central bank announcements cannot be adequately captured by a single factor such as the change in the target policy rate. Instead, two independent structural factors are required: a current target rate factor and a future policy path factor.",
+      "Monetary policy actions and statements have differing effects on asset prices, with statements having a much greater impact on longer-term Treasury yields than changes in the federal funds rate target."
+     ]
+    },
+    {
+     "h": "Theoretical Evidence: The Jarociński-Karadi Information Shock Framework",
+     "t": [
+      "Central bank announcements simultaneously convey information about monetary policy and the central bank's assessment of the economic outlook.",
+      "By analyzing high-frequency co-movements between interest rates and stock prices around policy announcements, research demonstrates that a surprise policy tightening raises interest rates and reduces stock prices, while a positive central bank information shock raises both. Ignoring central bank information shocks biases the inference on monetary policy nonneutrality.",
+      "This identification framework is supported by high-frequency studies examining 30-minute windows surrounding scheduled policy announcements, which show that unexpected rate hikes can increase private output growth forecasts by revealing private central bank economic information. Furthermore, central bank communication tone directly drives asset prices, where a positive tone surprise increases interest rates and stock prices while reducing credit spreads. Non-monetary economic news accounts for over half of the market reaction during press conferences and minutes disclosures. Cross-border monetary policy tightenings propagate internationally across asset markets through trade and risk-taking channels."
+     ]
+    },
+    {
+     "h": "Application: Filtering Policy Announcements with Two-Factor Yield Curves",
+     "t": [
+      "To apply these research insights to foreign exchange trading, market participants must implement a systematic filtering protocol during central bank decision releases.",
+      "First, calculate the immediate Target Rate Shock by taking the numerical difference between the announced policy rate and the market consensus rate derived from interest rate futures prior to the release.",
+      "Second, calculate the Policy Path Shock by measuring the yield change in 1-year or 2-year government bond yields across a tight post-announcement window, isolating forward guidance changes from the immediate target rate shift.",
+      "Third, classify the announcement using cross-asset co-movement. If short-term yields drop while equities rally and the domestic currency depreciates, the release represents a dovish target shock with neutral path guidance. If short-term yields fall but medium-term yields and domestic stock indices rise together, the event conveys a positive central bank information shock regarding broader economic growth."
+     ]
+    },
+    {
+     "h": "Worked Example: Decomposing Today's BoE Rate Hold on GBP/USD and US10Y",
+     "t": [
+      "Consider a foreign exchange trader analyzing the rate differential between the British Pound and the US Dollar following today's Bank of England decision.",
+      "Step 1: Calculate the immediate Target Rate Shock. The market consensus expected a 4.25% target rate, but the Bank of England held the rate at 4.00%. The target surprise equals 4.00% minus 4.25%, resulting in -0.25 percentage points (-25 basis points).",
+      "Step 2: Calculate the fixed income rate differential. Taking the US 10-year yield of 4.895% and subtracting the UK benchmark rate of 4.00% yields a yield spread of 0.895 percentage points favoring US sovereign debt.",
+      "Step 3: Calculate the account risk allocation in currency units. Multiplying the hypothetical account balance of $50,000 USD by the 1.0% risk allowance yields a maximum position risk of $500 USD.",
+      "Step 4: Calculate the volatility-adjusted position size."
+     ]
+    },
+    {
+     "h": "Execution Rules, Risk Management, and Post-Announcement Traps",
+     "t": [
+      "When trading central bank announcements in foreign exchange markets, traders must guard against execution risks. Foreign exchange is the largest market in the world by trading volume.",
+      "A major operational trap is assuming that a dovish target hold automatically initiates a sustained currency markdown. Although the Bank of England held rates at 4.00% in a 5-4 vote, policymakers explicitly warned that energy prices remain elevated and noted that a rate increase in February is possible. Traders who initiate short positions based solely on the headline target hold risk exposure if subsequent path commentary turns hawkish.",
+      "If bond yields and equity indices move in the same direction following an announcement, the movement reflects a central bank information shock rather than a pure monetary policy shock."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate pre-announcement market expectations from interest rate futures to establish the baseline target rate.",
+    "Check co-movement between equity indices and benchmark yields to distinguish pure monetary shocks from central bank information shocks.",
+    "Determine cross-border yield differentials between target currencies prior to order entry.",
+    "Calculate position size using fixed risk percentage allowances and stop-loss distances scaled to market volatility."
+   ],
+   "mistakes": [
+    "Treating the immediate policy rate decision as the sole factor driving currency valuations while ignoring forward guidance path shocks.",
+    "Misinterpreting rate holds or cuts as pure monetary easing without checking whether central bank statements convey positive economic information shocks.",
+    "Placing market orders during the initial 5-minute announcement window when liquidity gaps increase execution slippage."
+   ],
+   "terms": [
+    [
+     "Target Shock",
+     "The numerical difference between a central bank's newly announced benchmark interest rate and prior market expectations."
+    ],
+    [
+     "Policy Path Shock",
+     "The shift in market expectations regarding future interest rate adjustments over intermediate horizons, driven by central bank forward guidance and policy statements."
+    ],
+    [
+     "Central Bank Information Shock",
+     "A policy announcement component where central bank actions or statements reveal non-public economic outlook assessments, causing interest rates and equity prices to move in the same direction."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "تجزیه شوک‌های بانک مرکزی: سنجش نرخ‌های هدف در برابر راهنمایی پیش‌رو در بازار ارز",
+   "dek": "چارچوبی برای معامله‌گران بازار ارز جهت تفکیک تصمیمات آنی نرخ بهره از شوک‌های مسیر راهنمایی پیش‌رو به منظور ارزیابی دقیق قیمت‌گذاری مجدد دارایی‌ها.",
+   "sections": [
+    {
+     "h": "زمینه‌سازی: شکاف ۵-۴ غیرمنتظره بانک مرکزی انگلستان و چشم‌اندازهای متفاوت سیاست‌های جهانی",
+     "t": [
+      "در تاریخ 17 دسامبر 2026، بانک مرکزی انگلستان با حفظ نرخ بهره پایه خود در سطح 4.00%، بازارهای ارز را غافلگیر کرد. پیش از این اعلامیه، بازارهای مالی احتمال بیش از 80% را برای افزایش 25 واحد پایه‌ای نرخ بهره به 4.25% پیش‌بینی کرده بودند. این تصمیم با رأی‌گیری فشرده ۵-۴ در کمیته سیاست پولی اتخاذ شد، به‌طوری که پنج عضو به تثبیت نرخ و چهار عضو به افزایش 25 واحد پایه‌ای رأی دادند. Andrew Bailey، رئیس بانک مرکزی، از حفظ نرخ در 4.00% حمایت کرد و اظهار داشت که سطوح فعلی مناسب است زیرا تورم کاهش یافته است، اگرچه سیاست‌گذاران هشدار دادند که احتمال افزایش نرخ بهره در ماه فوریه همچنان وجود دارد.",
+      "کسر کردن نرخ مورد انتظار پیش از جلسه (4.25%) از تصمیم واقعی نرخ بهره (4.00%)، شوک آنی نرخ هدف به میزان -0.25 واحد درصد را نشان می‌دهد.",
+      "پیش‌زمینه کلان اقتصادی، تصمیم‌گیری بانک مرکزی را پیچیده می‌کند. هزینه‌های جهانی انرژی به دلیل پیامدهای اقتصادی مداوم ناشی از مناقشه آمریکا و اسرائیل با ایران همچنان بالا است و با وجود ثابت ماندن تورم سالانه بریتانیا در سطح 3.6% در ماه نوامبر، فشار تورم خط لوله مستمری را ایجاد کرده است. هم‌زمان، مسیرهای سیاست پولی جهانی در حال واگرایی هستند. در ایالات متحده، Beth M. Hammack، رئیس بانک فدرال رزرو کلیولند، اظهار داشت که فدرال رزرو احتمالاً نیاز خواهد داشت تا نرخ بهره را در سال 2027 چندین بار افزایش دهد و انقباض بیشتری در حدود 50 واحد پایه را پس از افزایش نرخ دسامبر فدرال رزرو به محدوده 4.00%–4.25% پیش‌بینی کرد. داده‌های بازار از Kalshi احتمال 77.3% را برای افزایش 25 واحد پایه‌ای نرخ بهره در جلسه 27 ژانویه 2027 فدرال رزرو نشان می‌دهد. در 16 دسامبر 2026، شاخص دلار آمریکا در 106.62، جفت‌ارز EUR/USD در 1.0704 و بازدهی سند ۱۰ ساله خزانه داری آمریکا در 4.895% بسته شد."
+     ]
+    },
+    {
+     "h": "مفهوم: شوک‌های هدف در برابر شوک‌های مسیر در سیاست پولی",
+     "t": [
+      "سویه‌های سیاست پولی به اقداماتی اشاره دارد که توسط نهاد پولی برای تأثیرگذاری بر شرایط پولی و مالی جهت دستیابی به اهدافی مانند ثبات قیمت‌ها و اشتغال بالا انجام می‌شود. بازارهای ارز به عنوان بازارهای غیرمتمرکز خارج از بورس (OTC) در سطح جهانی برای معامله ارزها فعالیت می‌کنند.",
+      "هنگامی که یک بانک مرکزی تصمیم سیاست پولی خود را منتشر می‌کند، قیمت دارایی‌های مالی به دو بعد متمایز از اطلاعات واکنش نشان می‌دهد. حرکات قیمت دارایی‌ها در طول اعلامیه‌های بانک مرکزی را نمی‌توان به‌طور کافی تنها با یک فاکتور مانند تغییر در نرخ بهره هدف رهگیری کرد. در عوض، به دو فاکتور ساختاری مستقل نیاز است: فاکتور نرخ هدف فعلی و فاکتور مسیر سیاست آتی.",
+      "اقدامات و بیانیه‌های سیاست پولی تأثیرات متفاوتی بر قیمت دارایی‌ها دارند، به طوری که بیانیه‌ها تأثیر بسیار بیشتری بر بازدهی اوراق قرضه بلندمدت خزانه نسبت به تغییرات نرخ هدف فدرال رزرو دارند."
+     ]
+    },
+    {
+     "h": "شواهد نظری: چارچوب شوک اطلاعاتی یاروسینسکی-کارادی",
+     "t": [
+      "اعلامیه‌های بانک مرکزی به‌طور هم‌زمان اطلاعاتی درباره سیاست پولی و ارزیابی بانک مرکزی از چشم‌انداز اقتصادی ارائه می‌دهند.",
+      "با تحلیل هم‌حرکتی‌های فرکانس‌بالا بین نرخ‌های بهره و قیمت سهام در اطراف اعلامیه‌های سیاستی، تحقیقات نشان می‌دهد که یک انقباض غیرمنتظره سیاستی باعث افزایش نرخ بهره و کاهش قیمت سهام می‌شود، در حالی که یک شوک اطلاعاتی مثبت از سوی بانک مرکزی هر دو را افزایش می‌دهد. نادیده گرفتن شوک‌های اطلاعاتی بانک مرکزی، استنباط درباره عدم بی‌طرفی سیاست پولی را دچار انحراف می‌کند.",
+      "این چارچوب شناسایی توسط مطالعات فرکانس‌بالایی حمایت می‌شود که بازه‌های زمانی ۳۰ دقیقه‌ای پیرامون اعلامیه‌های برنامه‌ریزی‌شده را بررسی می‌کنند؛ این مطالعات نشان می‌دهند که افزایش غیرمنتظره نرخ بهره می‌تواند با آشکار ساختن اطلاعات اقتصادی محرمانه بانک مرکزی، پیش‌بینی‌های رشد تولید بخش خصوصی را افزایش دهد. علاوه بر این، لحن ارتباطی بانک مرکزی مستقیماً قیمت دارایی‌ها را هدایت می‌کند، به‌طوری که یک شوک لحن مثبت باعث افزایش نرخ بهره و قیمت سهام و در عین حال کاهش اسپرد اعتباری می‌شود. اخبار اقتصادی غیرپولی بیش از نصف واکنش بازار را در طول کنفرانس‌های خبری و انتشار خلاصه‌مذاکرات (Minutes) تشکیل می‌دهند. انقباضات بین‌المللی سیاست پولی از طریق کانال‌های تجاری و ریسک‌پذیری در بازارهای دارایی انتشار می‌یابند."
+     ]
+    },
+    {
+     "h": "کاربرد: فیلتر کردن اعلامیه‌های سیاستی با منحنی‌های بازدهی دو فاکتوری",
+     "t": [
+      "برای به‌کارگیری این یافته‌های پژوهشی در معاملات ارز، فعالان بازار باید یک پروتکل فیلترسازی سیستماتیک را در زمان انتشار تصمیمات بانک مرکزی اجرا کنند.",
+      "نخست، شوک آنی نرخ هدف را با محاسبه تفاوت عددی بین نرخ بهره اعلام‌شده و نرخ اجماع بازار (که قبل از انتشار از قراردادهای آتی نرخ بهره به دست آمده) محاسبه کنید.",
+      "دوم، شوک مسیر سیاست را با اندازه‌گیری تغییر بازدهی در اوراق قرضه دولتی ۱ ساله یا ۲ ساله در یک بازه زمانی فشرده پس از اعلامیه محاسبه کنید تا تغییرات راهنمایی پیش‌رو از تغییر آنی نرخ هدف تفکیک شود.",
+      "سوم، اعلامیه را با استفاده از هم‌حرکتی دارایی‌های مختلف دسته‌بندی کنید. اگر بازدهی‌های کوتاه‌مدت افت کند اما سهام رشد نماید و ارزش ارز داخلی کاهش یابد، این انتشار نشان‌دهنده یک شوک هدف انبساطی (Dovish) با راهنمایی مسیر خنثی است. اگر بازدهی‌های کوتاه‌مدت کاهش یابند اما بازدهی‌های میان‌مدت و شاخص‌های سهام داخلی با هم صعود کنند، این رویداد حامل یک شوک اطلاعاتی مثبت از سوی بانک مرکزی درباره رشد اقتصادی گسترده‌تر است."
+     ]
+    },
+    {
+     "h": "نمونه عملی: تجزیه تثبیت امروز نرخ بهره BoE بر GBP/USD و US10Y",
+     "t": [
+      "معامله‌گر ارزی را در نظر بگیرید که تفاوت نرخ بهره بین پوند بریتانیا و دلار آمریکا را پس از تصمیم امروز بانک مرکزی انگلستان تحلیل می‌کند.",
+      "گام ۱: شوک آنی نرخ هدف را محاسبه کنید. اجماع بازار انتظار نرخ هدف 4.25% را داشت، اما بانک مرکزی انگلستان نرخ را در 4.00% تثبیت کرد. سوپرایز هدف برابر است با 4.00% منهای 4.25% که منجر به -0.25 واحد درصد (-25 واحد پایه) می‌شود.",
+      "گام ۲: تفاوت نرخ درآمد ثابت را محاسبه کنید. کسر کردن نرخ پایه 4.00% بریتانیا از بازدهی 4.895% اوراق ۱۰ ساله آمریکا، اسپرد بازدهی 0.895 واحد درصد را به نفع اوراق قرضه دولتی آمریکا نشان می‌دهد.",
+      "گام ۳: تخصیص ریسک حساب را به واحدهای ارز محاسبه کنید. ضرب کردن موجودی حساب فرضی 50,000$ دلار در حد ریسک 1.0%، حداکثر ریسک پوزیشن 500$ دلار را به دست می‌دهد.",
+      "گام ۴: حجم پوزیشن تعدیل‌شده با نوسانات را محاسبه کنید."
+     ]
+    },
+    {
+     "h": "قواعد اجرا، مدیریت ریسک و تله‌های پس از اعلامیه",
+     "t": [
+      "هنگام معامله بر اساس اعلامیه‌های بانک مرکزی در بازارهای ارز، معامله‌گران باید در برابر ریسک‌های اجرا هوشیار باشند. بازار ارز بزرگ‌ترین بازار جهان از نظر حجم معاملات است.",
+      "یک تله عملیاتی بزرگ این است که فرض شود تثبیت نرخ به صورت انبساطی (Dovish) به‌طور خودکار باعث افت مداوم ارزش ارز می‌شود. اگرچه بانک مرکزی انگلستان نرخ‌ها را در سطح 4.00% با رأی ۵-۴ تثبیت کرد، سیاست‌گذاران صراحتاً هشدار دادند که قیمت‌های انرژی همچنان بالا است و اشاره کردند که احتمال افزایش نرخ در ماه فوریه وجود دارد. معامله‌گرانی که صرفاً بر اساس تیتر تثبیت نرخ هدف اقدام به اخذ پوزیشن فروش (Short) می‌کنند، در صورت انقباضی (Hawkish) شدن توضیحات بعدی درباره مسیر نرخ، در معرض ریسک قرار می‌گیرند.",
+      "اگر بازدهی اوراق قرضه و شاخص‌های سهام پس از یک اعلامیه در یک جهت حرکت کنند، این حرکت بازتاب‌دهنده یک شوک اطلاعاتی بانک مرکزی است تا یک شوک خالص سیاست پولی."
+     ]
+    }
+   ],
+   "checklist": [
+    "انتظارات بازار پیش از اعلامیه را از عقود آتی نرخ بهره محاسبه کنید تا نرخ هدف پایه مشخص شود.",
+    "هم‌حرکتی بین شاخص‌های سهام و بازدهی اوراق قرضه شاخص را بررسی کنید تا شوک‌های خالص پولی از شوک‌های اطلاعاتی بانک مرکزی تفکیک شوند.",
+    "پیش از ورود به سفارش، تفاوت بازدهی بین‌المللی میان ارزهای مورد نظر را تعیین کنید.",
+    "حجم پوزیشن را با استفاده از درصد ریسک ثابت و فاصله حد ضرر (Stop-loss) متناسب با نوسانات بازار محاسبه کنید."
+   ],
+   "mistakes": [
+    "تصمیم آنی نرخ بهره به عنوان تنها فاکتور محرک ارزش‌گذاری ارز در نظر گرفته شود و شوک‌های مسیر راهنمایی پیش‌رو نادیده گرفته شوند.",
+    "تثبیت یا کاهش نرخ بهره بدون بررسی اینکه آیا بیانیه‌های بانک مرکزی حامل شوک‌های اطلاعاتی مثبت اقتصادی هستند یا خیر، به عنوان تسهیل خالص پولی تفسیر به رای شود.",
+    "ثبت سفارش‌های بازاری (Market Orders) در پنجره زمانی ۵ دقیقه اول اعلامیه که شکاف‌های نقدینگی باعث افزایش لغزش قیمت (Slippage) در اجرا می‌شوند."
+   ],
+   "terms": [
+    [
+     "Target Shock",
+     "تفاوت عددی بین نرخ بهره پایه جدیداً اعلام‌شده توسط بانک مرکزی و انتظارات قبلی بازار."
+    ],
+    [
+     "Policy Path Shock",
+     "تغییر در انتظارات بازار در خصوص تعدیلات آتی نرخ بهره در افق‌های میان‌مدت، که توسط راهنمایی پیش‌رو و بیانیه‌های سیاستی بانک مرکزی هدایت می‌شود."
+    ],
+    [
+     "Central Bank Information Shock",
+     "مولفه‌ای از اعلامیه سیاستی که در آن اقدامات یا بیانیه‌های بانک مرکزی، ارزیابی‌های غیرعمومی از چشم‌انداز اقتصادی را آشکار می‌سازد و باعث می‌شود نرخ‌های بهره و قیمت سهام در یک جهت حرکت کنند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی سوپرایزەکانی بانکی ناوەندی: ڕێژەی ئامانج بەرامبەر ڕێنمایی پێشوەختە لە بازاڕی دراوە بیانییەکاندا",
+   "dek": "چوارچێوەیەک بۆ بازرگانانی دراوە بیانییەکان بۆ جیاکردنەوەی بڕیارە دەستبەجێیەکانی ڕێژەی فایدەی سیاسی لە شۆکەکانی ڕێڕەوی ڕێنمایی پێشوەختە بە مەبەستی پێوەرکردنی وردی دووبارە نرخاندنی سەرمایەکان.",
+   "sections": [
+    {
+     "h": "سیاق: دابەشبوونی دەنگەکانی BoE بە 5-4 و دەرفەتە جیاوازەکانی سیاست گۆڕانکاری جیهانی",
+     "t": [
+      "لە 17ی کانوونی یەکەمی 2026، بانکی ئینگلتەرا (BoE) بازاڕەکانی دراوی بیانی تووشی سوپرایز کرد بە نەگۆڕینی ڕێژەی فایدەی سەرەکی خۆی لە 4.00%. پێش ڕاگەیەندراوەکە، بازاڕە داراییەکان ئەگەری زیاتر لە 80%یان دانابوو بۆ زیادکردنی ڕێژەی فایدە بەبڕی 25 خاڵی بنەڕەتی بۆ 4.25%. بڕیارەکە بە دەنگدانی تەنگاتەنگی 5-4 لەناو کۆمیتەی سیاسەتی نەقدیدا درا، کە پێنج ئەندام دەنگیان دا بە هێشتنەوەی و چوار ئەندام دەنگیان دا بۆ زیادکردنی بە بڕی 25 خاڵی بنەڕەتی. پارێزگار ئەندرۆ بایلی پشتگیری لە هێشتنەوەی ڕێژەکە لە 4.00% کرد، و ڕایگەیاند کە ئاستەکانی ئێستا گونجاون چونکە هەڵئاوسان هێواش بووەتەوە، هەروەها داڕێژەرانی سیاست هۆشدارییان دا کە زیادکردنی ڕێژەکە لە مانگی شوباتدا وەک ئەگەرێک دەمێنێتەوە.",
+      "داشکاندنی ڕێژەی پێشبینیکراوی پێش کۆبوونەوە کە 4.25% بوو لە بڕیاری ڕێژەی ڕاستەقینەی 4.00%، سوپرایزێکی دەستبەجێی ڕێژەی ئامانج بە ڕێژەی -0.25 percentage points بەدەستەوە دەدات.",
+      "پاشخانی ئابووری کللی بڕیاردانی بانکی ناوەندی ئاڵۆز دەکات. تێچووی وزەی جیهانی بە بەرزی دەمێنێتەوە بەهۆی لێکەوتە ئابوورییە بەردەوامەکانی ململانێی ئەمریکی-ئیسرائیلی لەگەڵ ئێرانی، کە پەستانی بەردەوامی هەڵئاوسانی بۆرییەکان دروست دەکات بەپێچەوانەی جێگیربوونی هەڵئاوسانی ساڵانەی بەریتانیا لە 3.6% لە مانگی تشرینی دووەمدا. لە هەمان کاتدا، ڕێڕەوەکانی سیاسەتی نەقدی جیهانی لە یەکتر جیا دەبنەوە. لە ویلایەتە یەکگرتووەکان، سەرۆکی بانکی یەدەگی فیدراڵی کلیڤلاند بێس ئێم هاماک ڕایگەیاند کە ڕەنگە فیدراڵ یەدەگ پێویستی بەوە بێت چەندین جار ڕێژەی فایدە بەرز بکاتەوە لە ساڵی 2027، و پێشبینی توندکردنەوەی زیاتری بە بڕی نزیکەی 50 خاڵی بنەڕەتی کرد بەدوای زیادکردنی مانگی کانوونی یەکەمی فیدراڵ بۆ مەودای 4.00%–4.25%. داتاکانی بازاڕ لە Kalshi ئەگەری 77.3% نیشان دەدەن بۆ زیادکردنی ڕێژەی فایدە بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027ی فیدراڵیدا. لە 16ی کانوونی یەکەمی 2026، شاخصی دۆلاری ئەمریکی لە 106.62، EUR/USD لە 1.0704، و دەستکەوتی 10 ساڵەی ئەمریکا لە 4.895% داخران."
+     ]
+    },
+    {
+     "h": "تێگەیشتنەکە: شۆکەکانی ئامانج بەرامبەر شۆکەکانی ڕێڕەو لە سیاسەتی نەقدیدا",
+     "t": [
+      "سیاسەتی نەقدی ئاماژەیە بۆ ئەو کردارانەی کە لەلایەن دەسەڵاتێکی نەقدییەوە ئەنجام دەدرێن بۆ کاریگەریخستنە سەر بارودۆخی نەقدی و دارایی بە مەبەستی بەدیهێنانی ئامانجەکانی وەک سەقامگیری نرخ و دامەزراندنی بەرز. بازاڕەکانی دراوی بیانی وەک شوێنی ناومەرکەزی جیهانی لە دەرەوەی بۆرسە (OTC) بۆ بازرگانیکردنی دراوەکان کاردەکەن.",
+      "کاتێک بانکێکی ناوەندی بڕیارێکی سیاسەتی نەقدی بڵاودەکاتەوە، نرخی داراییە داراییەکان کاردانەوەیان دەبێت بۆ دوو ڕەهەندی جیاوازی زانیاری. جوڵەی نرخی داراییەکان لە کاتی ڕاگەیاندنەکانی بانکی ناوەندیدا ناتوانرێت بە شێوەیەکی گونجاو بە یەک فاکتەر وەربگیرێت وەک گۆڕانکاری لە ڕێژەی ئامانجی سیاسەتدا. لەبری ئەوە، دوو فاکتەری پێکهاتەیی سەربەخۆ پێویستن: فاکتەری ڕێژەی ئامانجی ئێستا و فاکتەری ڕێڕەوی سیاسەتی داهاتوو.",
+      "کردارەکان و بەیاننامەکانی سیاسەتی نەقدی کاریگەری جیاوازیان لەسەر نرخی داراییەکان هەیە، بە جۆرێک کە بەیاننامەکان کاریگەرییەکی زۆر گەورەتریان هەیە لەسەر دەستکەوتەکانی سنداتی گەنجینەی درێژخایەن بەبەراورد بە گۆڕانکاری لە ڕێژەی ئامانجی فایدەی فیدراڵیدا."
+     ]
+    },
+    {
+     "h": "بەڵگەی تیۆری: چوارچێوەی شۆکی زانیاری Jarociński-Karadi",
+     "t": [
+      "ڕاگەیاندنەکانی بانکی ناوەندی بە هەمان کات زانیاری لەسەر سیاسەتی نەقدی و هەڵسەنگاندنی بانکی ناوەندی بۆ دۆخی ئابووری دەگوێزنەوە.",
+      "بە شیکردنەوەی جوڵەی بەرز-فریکوێنسی هاوبەشی نێوان ڕێژەکانی فایدە و نرخی پشکەکان لە دەوروبەری ڕاگەیاندنەکانی سیاسەتدا، توێژینەوەکان نیشانی دەدەن کە توندکردنەوەی ناوەختی سیاسەت ڕێژەی فایدە بەرز دەکاتەوە و نرخی پشکەکان کەمدەکاتەوە، لەکاتێکدا شۆکێکی ئەرێنی زانیاری بانکی ناوەندی هەردووکیان بەرز دەکاتەوە. پشتگوێخستنی شۆکەکانی زانیاری بانکی ناوەندی دەبێتە هۆی بەلاڕێدا بردنی هێنانەدەست لەسەر بێلایەننەبوونی سیاسەتی نەقدی.",
+      "ئەم چوارچێوەی دیاریکردنە پشتگیری دەکرێت بە توێژینەوە بەرز-فریکوێنسییەکان کە پشکنین بۆ پەنجەرەی 30 خولەکی دەوروبەری ڕاگەیاندنە دیاریکراوەکانی سیاسەت دەکەن، کە نیشانی دەدەن زیادکردنی چاوەڕواننەکراوی ڕێژەی فایدە دەتوانێت پێشبینییەکانی گەشەی بەرهەمی تایبەت بەرز بکاتەوە بە دەرخستنی زانیاری ئابووری تایبەتی بانکی ناوەندی. سەرباری ئەمەش، تۆنی پەیوەندیکردنی بانکی ناوەندی ڕاستەوخۆ دەبێتە هۆی جوڵاندنی نرخی داراییەکان، شوێنێک کە سوپرایزێکی تۆنی ئەرێنی ڕێژەی فایدە و نرخی پشکەکان بەرز دەکاتەوە لە کاتێکدا جیاوازییەکانی ئینتمان (credit spreads) کەمدەکاتەوە. هەواڵە ئابوورییە غیرە-نەقدییەکان زیاتر لە نیوەی کاردانەوەی بازاڕ پێکدەهێنن لە کاتی کۆنفرانسە ڕۆژنامەوانییەکان و بڵاوکردنەوەی پرۆتۆکۆلەکاندا. توندکردنەوەی فرەسنووری سیاسەتی نەقدی بە شێوەیەکی نێودەوڵەتی لە نێوان بازاڕەکانی داراییدا بڵاودەبێتەوە لە ڕێگەی کەناڵەکانی بازرگانی و سەرکێشی کردندا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردن: فلتەرکردنی ڕاگەیاندنەکانی سیاسەت بە چەمکی کەڤی دەستکەوتی دوو-فاکتەری",
+     "t": [
+      "بۆ جێبەجێکردنی ئەم تێگەیشتنانەی توێژینەوە لە بازرگانیکردنی دراوە بیانییەکاندا، بەشداربووانی بازاڕ دەبێت پرۆتۆکۆلێکی فلتەرکردنی سیستەماتیک جێبەجێ بێنن لە کاتی بڵاوکردنەوەی بڕیارەکانی بانکی ناوەندیدا.",
+      "یەکەم، ئەنجامدانی ژمارەکردنی شۆکی دەستبەجێی ڕێژەی ئامانج (Target Rate Shock) بە وەرگرتنی جیاوازی ژمارەیی نێوان ڕێژەی سیاسەتی ڕاگەیەندراو و ڕێژەی کۆدەنگی بازاڕ کە لە گرێبەستەکانی داهاتووی ڕێژەی فایدەوە پێش بڵاوکردنەوەکە بەدەستهاتووە.",
+      "دووەم، ئەنجامدانی ژمارەکردنی شۆکی ڕێڕەوی سیاسەت (Policy Path Shock) بە پێوانی گۆڕانکاری دەستکەوت لە دەستکەوتی سنداتەکانی حکومەت بۆ ماوەی 1 ساڵ یان 2 ساڵ لە سەرانسەری پەنجەرەیەکی تەنگاتەنگی پاش ڕاگەیاندنەکە، بۆ جیاکردنەوەی گۆڕانکارییەکانی ڕێنمایی پێشوەختە لە جێبەجێبوونی دەستبەجێی ڕێژەی ئامانج.",
+      "سێیەم، پۆلێنکردنی ڕاگەیاندنەکە بە بەکارهێنانی جوڵەی هاوبەشی نێوان داراییەکان. ئەگەر دەستکەوتەکانی ماوەکورت دابەزی لە کاتێکدا پشکەکان بەرزبوونەوە و دراوی ناوخۆیی دابەزی، بڵاوکراوەکە وێنەی شۆکێکی ئامانجی نەرم (dovish) نیشان دەدات لەگەڵ ڕێنمایی ڕێڕەوی بێلایەن. ئەگەر دەستکەوتەکانی ماوەکورت دابەزین بەڵام دەستکەوتەکانی ماوەناوەند و شاخصەکانی پشکی ناوخۆیی پێکەوە بەرزبوونەوە، ڕووداوەکە شۆکێکی زانیاری ئەرێنی بانکی ناوەندی سەبارەت بە گەشەی ئابووری بەرفراوانتر دەگوێزێتەوە."
+     ]
+    },
+    {
+     "h": "نموونەی جێبەجێکراو: شیکردنەوەی هێشتنەوەی ڕێژەی ئەمڕۆی BoE لەسەر GBP/USD و US10Y",
+     "t": [
+      "سەیرکردنی بازرگانێکی دراوە بیانییەکان بکه کە شیکردنەوە بۆ جیاوازی ڕێژەی فایدەی نێوان پاوەندی بەریتانی و دۆلاری ئەمریکی دەکات بەدوای بڕیاری ئەمڕۆی بانکی ئینگلتەرا.",
+      "هەنگاوی 1: ئەنجامدانی ژمارەکردنی شۆکی دەستبەجێی ڕێژەی ئامانج. کۆدەنگی بازاڕ چاوەڕوانی ڕێژەی ئامانجی 4.25%ی دەکرد، بەڵام بانکی ئینگلتەرا ڕێژەکەی لە 4.00% هێشتەوە. سوپرایزی ئامانج یەکسانە بە 4.00% منهای 4.25%، کە دەبێتە هۆی -0.25 percentage points (-25 خاڵی بنەڕەتی).",
+      "هەنگاوی 2: ئەنجامدانی ژمارەکردنی جیاوازی ڕێژەی داهاتی جێگیر. وەرگرتنی دەستکەوتی 10 ساڵەی ئەمریکا کە 4.895%ە و دەرکردنی ڕێژەی سەرەکی بەریتانیا کە 4.00%ە جیاوازی دەستکەوتی 0.895 percentage points بەدەستەوە دەدات کە لە بەرژەوەندی قەرزی سەروەری ئەمریکایە.",
+      "هەنگاوی 3: ئەنجامدانی ژمارەکردنی تەرخانکردنی مەترسی هەژمار بە یەکەکانی دراو. لێکدانی سەرمایەی هەژماری گریمانەیی $50,000 USD لەگەڵ ڕێژەی ڕێگەپێدراوی مەترسی 1.0% مەترسیی ئەوپەڕی پۆزسیۆن بە بڕی $500 USD بەدەستەوە دەدات.",
+      "هەنگاوی 4: ئەنجامدانی ژمارەکردنی قەبارەی پۆزسیۆنی گونجێنراو لەگەڵ بەرزوونزمی (volatility)."
+     ]
+    },
+    {
+     "h": "ڕێساکانی جێبەجێکردن، بەڕێوەبردنی مەترسی، و تەڵەکانی پاش ڕاگەیاندن",
+     "t": [
+      "کاتێک بازرگانی بە ڕاگەیاندنەکانی بانکی ناوەندی دەکرێت لە بازاڕەکانی دراوی بیانی، بازرگانان دەبێت خۆیان لە مەترسییەکانی جێبەجێکردن بپارێزن. دراوی بیانی گەورەترین بازاڕی جیهانە لە ڕووی قەبارەی بازرگانیکردنەوە.",
+      "تەڵەیەکی کاری سەرەکی بریتییە لە چاوەڕوانکردنی ئەوەی کە هێشتنەوەی ئامانجێکی نەرم (dovish) بە شێوەیەکی ئۆتۆماتیکی دەستپێکی دابەزینی بەردەوامی دراوەکەیە. هەرچەندە بانکی ئینگلتەرا ڕێژەکانی لە 4.00% هێشتەوە لە دەنگدانی 5-4، داڕێژەرانی سیاست بە ڕوونی هۆشدارییان دا کە نرخەکانی وزە بە بەرزی دەمێننەوە و ئاماژەیان بەوەدا کە زیادکردنی ڕێژەکە لە مانگی شوباتدا ئەگەرێکی کراوەیە. ئەو بازرگانانەی پۆزسیۆنی کورت (short) دەکەنەوە تەنها لەسەر بنەمای دەقە سەرەکییەکەی هێشتنەوەی ئامانجەکە، ڕووبەڕووی مەترسی دەبنەوە ئەگەر لێدوانەکانی ڕێڕەوی دواتر بگۆڕێت بۆ توند (hawkish).",
+      "ئەگەر دەستکەوتی سنداتەکان و شاخصەکانی پشک لە هەمان ئاڕاستەدا جوڵان بەدوای ڕاگەیاندنێکدا، جوڵەکە ڕەنگدانەوەی شۆکی زانیاری بانکی ناوەندییە نەک شۆکێکی خاوێنی سیاسەتی نەقدی."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەنجامدانی ژمارەکردنی چاوەڕوانییەکانی بازاڕی پێش ڕاگەیاندن لە گرێبەستەکانی داهاتووی ڕێژەی فایدە بۆ دیاریکردنی ڕێژەی ئامانجی بنەڕەتی.",
+    "پشکنینی جوڵەی هاوبەشی نێوان شاخصەکانی پشک و دەستکەوتە سەرەکییەکان بۆ جیاکردنەوەی شۆکە نەقدییە خاوێنەکان لە شۆکەکانی زانیاری بانکی ناوەندی.",
+    "دیاریکردنی جیاوازییەکانی دەستکەوتی فرەسنووری نێوان دراوە ئامانجەکان پێش چوونە ناو فەرمانی بازرگانی.",
+    "ئەنجامدانی ژمارەکردنی قەبارەی پۆزسیۆن بە بەکارهێنانی ڕێژەی سەدی ڕێگەپێدراوی مەترسی جێگیر و دوورییەکانی وەستانی زیان (stop-loss) کە بەپێی بەرزوونزمی بازاڕ پێوەرکراون."
+   ],
+   "mistakes": [
+    "مامەڵەکردن لەگەڵ بڕیاری دەستبەجێی ڕێژەی سیاسەت وەک تاقە فاکتەری ئاڕاستەکردنی نرخاندنی دراو لە کاتێکدا شۆکەکانی ڕێڕەوی ڕێنمایی پێشوەختە پشتگوێ دەخرێن.",
+    "بە هەڵە تێگەیشتن لە هێشتنەوە یان کەمکردنەوەی ڕێژەی فایدە وەک ئاسانکاری نەقدی خاوێن بەبێ پشکنینی ئەوەی ئایا بەیاننامەکانی بانکی ناوەندی شۆکی زانیاری ئابووری ئەرێنی دەگوێزنەوە یان نا.",
+    "داخستنی فەرمانەکانی بازاڕ (market orders) لە پەنجەرەی 5 خولەکی سەرەتای ڕاگەیاندنەکەدا کاتێک کەلێنەکانی نەقدینەیی دەبنە هۆی زیابوونی خلیسقانی جێبەجێکردن (execution slippage)."
+   ],
+   "terms": [
+    [
+     "Target Shock",
+     "جیاوازی ژمارەیی نێوان ڕێژەی فایدەی سەرەکی تازە ڕاگەیەندراوی بانکی ناوەندی و چاوەڕوانییەکانی پێشووی بازاڕ."
+    ],
+    [
+     "Policy Path Shock",
+     "گۆڕانکاری لە چاوەڕوانییەکانی بازاڕدا سەبارەت بۆ گۆڕانکارییەکانی داهاتووی ڕێژەی فایدە لە مەودا ناوەندەکاندا، کە بەهۆی ڕێنمایی پێشوەختە و بەیاننامەکانی سیاسەتی بانکی ناوەندییەوە ئاڕاستە دەکرێت."
+    ],
+    [
+     "Central Bank Information Shock",
+     "پێکهاتەیەکی ڕاگەیاندنی سیاسەت کە تێیدا کردارەکان یان بەیاننامەکانی بانکی ناوەندی هەڵسەنگاندنی گشتی نەکراوی دۆخی ئابووری دەردەخەن، کە دەبێتە هۆی ئەوەی ڕێژەکانی فایدە و نرخی پشکەکان لە هەمان ئاڕاستەدا بجوڵێن."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Bank of England holds interest rates at 4%, against expectations",
+   "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-17T12:09: Bank of England holds interest rates at 4%, against expectations. The article's own text: The Bank of England surprised markets on Thursday by holding interest rates steady, defying expectations it would follow the Fed with its second hike of 2026. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The Bank of England surprised markets on Thursday by holding interest rates steady, defying expectations it would follow the Federal Reserve with its second hike of 2026. The central bank's Monetary Policy Committee narrowly voted to keep its key interest rate at 4%, with five members voting in favor of a hold and four voting for a 25-basis-point hike. Markets had been pricing in over an 80% chance of a hike ahead of the decision being announced. Policymakers said Thursday that global energy prices had fallen since their previous meeting in November, but noted that they remain elevated in the wake of the Iran war. However, they added that there was \"limited evidence of knock-on effects from the energy shock.\" \"Inflationary pressure in the pipeline will continue to build the longer energy prices remain elevated,\" they said. \"And recent resilience in activity could make knock-on effects more likely, although it remains unclear how much this resilience reflects stronger supply as well as demand.\"…",
+   "checked": {
+    "at": "2026-12-17T13:08:33+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Interest rate vote on knife-edge ahead of decision",
+   "url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o?at_medium=RSS&at_campaign=rss",
+   "publisher": "BBC Business",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by BBC Business on 2026-12-17T00:07: Interest rate vote on knife-edge ahead of decision. The article's own text: The decision to hold was against the expectations of most analysts, who had predicted a rate rise to try to curb rising prices. BBC Homepage Skip to content Accessibility Help Your account Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds More menu More menu Search BBC Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds Close menu BBC News Menu Home Climate World US & Canada UK Business Tech Science Entertainment & Arts Health More In Pictures BBC Verify Newsbeat Business New Tech Economy Artificial Intelligence Technology of Business Africa Business Paths to Success Interest rates held at 4% in knife-edge vote but February rise 'possible' Image source, Shutterstock By Michael Race Business reporter Published 17 December 2026, 00:07 GMT Updated 49 minutes ago Interest rates have been held in a knife-edge vote by the Bank of England but policymakers has warned an increase \"as soon as February is possible\". Rate-setters voted 5-4 in favour of keeping rates at 4%, despite many analysts expecting that borrowing costs would be increased in a bid to curb rising prices. Andrew Bailey, governor of the Bank of England, who backed keeping rates on hold, said the current level was \"appropriate for the moment\" and that he deemed inflation had eased. Data released this week showed inflation, which measures price rises over…",
+   "checked": {
+    "at": "2026-12-17T13:08:34+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Europe’s major central banks poised to follow the Fed with year-end rate hikes",
+   "url": "https://www.cnbc.com/2026/12/16/bank-of-england-ecb-interest-rate-decisions-december-2026.html",
+   "publisher": "CNBC Economy",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by CNBC Economy on 2026-12-17T00:01: Europe’s major central banks poised to follow the Fed with year-end rate hikes. The article's own text: Markets expect quarter-point hikes from the Bank of England and ECB on Thursday, taking their key rates to 4.25% and 2.75%, respectively. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Two major central banks are expected to follow the Federal Reserve with interest rate hikes on Thursday, as energy costs keep inflation elevated. Policymakers at the Bank of England and the European Central Bank, or ECB, are set to reveal their final monetary policy decisions of the year at 7 a.m. ET and 8.15 a.m. ET respectively. On Wednesday, markets were pricing in close to an 80% chance that the Bank of England will raise its key interest rate by 25 basis points at its December meeting, which would be its second hike of the year. A quarter-point hike would take the Bank of England's Bank Rate to 4.25%. It lifted rates in November for the first time since 2023, as it warned that U.K. inflation was expected to reach near 5% by mid-2027. The U.K.'s annual inflation rate remained static at 3.6% in November, lower than expected but well above the Bank of England's 2% target. Britain, a net energy importer, is vulnerable to external shocks like those seen in the wake of Russia's full-scale invasion of Ukraine and the…",
+   "checked": {
+    "at": "2026-12-17T13:08:34+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bank of England unexpectedly holds rates in 5-4 vote",
+   "url": "https://cryptobriefing.com/bank-of-england-unexpectedly-holds-rates-in-5-4-vote/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-17T12:03: Bank of England unexpectedly holds rates in 5-4 vote. The article's own text: Bank of England holds rates at 4% in a 5-4 vote. Rate cut by December 2026 at 0.1% YES. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); The Bank of England has decided to hold its interest rates steady at 4%, contrary to widespread expectations of a hike to 4.25%. This decision, made in a narrow 5-4 vote, comes as a surprise to many market participants and economists who had anticipated further tightening in response to persistent inflation pressures. The move suggests a potential shift in the central bank’s monetary policy approach, as it grapples with balancing inflation control against economic growth. The decision reflects internal divisions within the Monetary Policy Committee, as a nearly evenly split vote suggests ongoing debates about the necessity of additional rate hikes. Despite inflation…",
+   "checked": {
+    "at": "2026-12-17T13:08:34+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.62 on 2026-12-16; change over 1 day: 0.85%; change over 1 week: 1.88%; change over 1 month: 2.96%; change over 1 year: 8.63%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T13:08:12+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-16",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.0704 on 2026-12-16; change over 1 day: -0.27%; change over 1 week: -1.62%; change over 1 month: -2.59%; change over 1 year: -8.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T13:08:13+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.895 on 2026-12-16; change over 1 day: 1.16%; change over 1 week: -0.85%; change over 1 month: -4.41%; change over 1 year: 17.05%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T13:08:13+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-17",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 77.3, \"hold\": 20.2, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 56.2, \"hold\": 36.3, \"cut 25bp\": 3.5}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-17T13:08:33+00:00",
+    "status": 429
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "What's happening to UK interest rates and what does it mean for mortgages?",
+   "url": "https://www.bbc.co.uk/news/articles/c3dky111m40o?at_medium=RSS&at_campaign=rss",
+   "publisher": "BBC Business",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by BBC Business on 2026-12-17T12:20: What's happening to UK interest rates and what does it mean for mortgages?. The article's own text: The interest rate set by the Bank of England affects mortgage, loan and savings rates for millions. BBC Homepage Skip to content Accessibility Help Your account Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds More menu More menu Search BBC Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds Close menu BBC News Menu Home Climate World US & Canada UK Business Tech Science Entertainment & Arts Health More In Pictures BBC Verify Newsbeat Business New Tech Economy Artificial Intelligence Technology of Business Africa Business Paths to Success What's happening to UK interest rates and what does it mean for mortgages? Image source, Getty Images By Kevin Peachey Cost of living correspondent Published 16 July 2021 Updated 48 minutes ago Policymakers at the Bank of England have held UK interest rates at 4% but there is a chance of a rise at a later date. The decision, which split policymakers, follows the first increase in three years in November. The benchmark rate still ends 2026 higher than it started it, rather than having fallen as expected at the beginning of the year. The economic fallout from the US-Israeli conflict with Iran has pushed up the rate of inflation across the globe. Interest rates affect mortgage, credit card and savings rates for millions of people. An interest rate tells you how much it costs to…",
+   "checked": {
+    "at": "2026-12-17T13:08:33+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "Fed’s Hammack: Fed to raise rates ‘a few more times’ in 2027",
+   "url": "https://cryptobriefing.com/feds-hammack-fed-to-raise-rates-a-few-more-times-in-2027/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-17T12:34: Fed’s Hammack: Fed to raise rates ‘a few more times’ in 2027. The article's own text: Hammack indicates Fed will raise rates 'a few more times' in 2027. Rate cut by 50 bps after March 2027 at 1.8% YES. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); Beth M. Hammack, President and CEO of the Federal Reserve Bank of Cleveland, has stated that the Federal Reserve will likely need to raise interest rates several times in 2027. This remark aligns with the Federal Reserve’s ongoing strategy of monetary tightening to address inflation. The federal funds rate, which was recently increased by 25 basis points to a range of 4.00%–4.25% in December, is projected to see additional hikes totaling roughly 50 basis points in 2027. Markets appear to interpret Hammack’s statement as supportive of further rate increases, which may decrease the likelihood of rate cuts following the March 2027 meeting. The…",
+   "checked": {
+    "at": "2026-12-17T13:08:34+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Monetary policy",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Monetary_policy",
+   "date": "2026-12-07",
+   "excerpt": "Monetary policy is the policy adopted by the monetary authority of a nation to affect monetary and other financial conditions to accomplish broader objectives like high employment and price stability. Further purposes of a monetary policy may be to contribute to economic stability or to maintain predictable exchange rates with other currencies. Today most central banks in developed countries conduct their monetary policy within an inflation targeting framework, whereas the monetary policies of most developing countries' central banks target some kind of a fixed exchange rate system. A third monetary policy strategy, targeting the money supply, was widely followed during the 1980s, but has diminished in popularity since then, though it is still the official strategy in a number of emerging economies.",
+   "checked": {
+    "at": "2026-12-17T13:08:34+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Foreign exchange market",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Foreign_exchange_market",
+   "date": "2026-12-03",
+   "excerpt": "The foreign exchange market is a global decentralized or over-the-counter (OTC) market for the trading of currencies. This market determines foreign exchange rates for every currency. By trading volume, it is by far the largest market in the world, followed by the credit market.",
+   "checked": {
+    "at": "2026-12-17T13:08:34+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Do Actions Speak Louder Than Words? The Response of Asset Prices to Monetary Policy Actions and Statements",
+   "url": "https://doi.org/10.17016/feds.2004.66",
+   "publisher": "Finance and Economics Discussion Series",
+   "authors": [
+    "Refet S. Gürkaynak",
+    "Brian Sack",
+    "Eric T. Swanson"
+   ],
+   "date": "2004",
+   "cited_by": 1246,
+   "excerpt": "We investigate the effects of U.S. monetary policy on asset prices using a high-frequency event-study analysis. We test whether these effects are adequately captured by a single factor--changes in the federal funds rate target-and find that they are not. Instead, we find that two factors are required. These factors have a structural interpretation as a \"current federal funds rate target\" factor and a \"future path of policy\" factor, with the latter closely associated with FOMC statements. We measure the effects of these two factors on bond yields and stock prices using a new intraday dataset going back to 1990. According to our estimates, both monetary policy actions and statements have important but differing effects on asset prices, with statements having a much greater impact on longer-term Treasury yields.",
+   "checked": {
+    "at": "2026-12-17T13:08:34+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Deconstructing Monetary Policy Surprises— The Role of Information Shocks",
+   "url": "https://doi.org/10.1257/mac.20180090",
+   "publisher": "American Economic Journal: Macroeconomics",
+   "authors": [
+    "Marek Jarociński",
+    "Péter Karádi"
+   ],
+   "date": "2020",
+   "cited_by": 1421,
+   "excerpt": "Central bank announcements simultaneously convey information about monetary policy and the central bank's assessment of the economic outlook. This paper disentangles these two components and studies their effect on the economy using a structural vector autoregression. It relies on the information inherent in high-frequency co-movement of interest rates and stock prices around policy announcements: a surprise policy tightening raises interest rates and reduces stock prices, while the complementary positive central bank information shock raises both. These two shocks have intuitive and very different effects on the economy. Ignoring the central bank information shocks biases the inference on monetary policy nonneutrality. (JEL D83, E43, E44, E52, E58, G14)",
+   "checked": {
+    "at": "2026-12-17T13:08:34+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Does Central Bank Tone Move Asset Prices?",
+   "url": "https://doi.org/10.1017/s0022109024000073",
+   "publisher": "Journal of Financial and Quantitative Analysis",
+   "authors": [
+    "Maik Schmeling",
+    "Christian Wagner"
+   ],
+   "date": "2024",
+   "cited_by": 95,
+   "excerpt": "This article shows that changes in the tone of central bank communication have a significant effect on asset prices. Tone captures how the central bank frames economic fundamentals and its monetary policy. A positive tone surprise is associated with increases in stock prices and interest rates, whereas credit spreads and volatility risk premia decrease. These tone effects are robust to controlling for policy actions as well as for conventional measures of monetary policy shocks. Our results suggest that communication tone is a powerful instrument of monetary policy, which affects risk premia embedded in asset prices.",
+   "checked": {
+    "at": "2026-12-17T13:08:35+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Non-monetary news in central bank communication",
+   "url": "https://doi.org/10.1016/j.jinteco.2019.01.012",
+   "publisher": "Journal of International Economics",
+   "authors": [
+    "Anna Cieślak",
+    "Andreas Schrimpf"
+   ],
+   "date": "2019",
+   "cited_by": 490,
+   "excerpt": "Using evidence from four major central banks, we decompose news conveyed by central-bank communication into news about monetary policy (monetary news), as well as non-monetary news, i.e., news about economic growth and news affecting financial risk premia. Our approach exploits high-frequency comovement of stocks and interest rates combined with monotonicity restrictions across maturities in the yield curve. We find significant differences in the news composition depending on the communication channel used by central banks. Monetary news prevails in policy decision announcements. However, the non-monetary component accounts for more than half of communications that provide context to policy decisions such as press conferences and minutes. We show that non-monetary news drives a significant part of financial markets' reaction during the financial crisis and in the early recovery, while monetary news gains importance since 2013.",
+   "checked": {
+    "at": "2026-12-17T13:08:35+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "A tale of two global monetary policies",
+   "url": "https://doi.org/10.1016/j.jinteco.2022.103606",
+   "publisher": "Journal of International Economics",
+   "authors": [
+    "Silvia Miranda‐Agrippino",
+    "Tsvetelina Nenova"
+   ],
+   "date": "2022",
+   "cited_by": 114,
+   "excerpt": "We compare the macroeconomic and financial spillovers of the unconventional monetary policies of the Fed and the ECB. Monetary policy tightenings in the two areas are followed by a contraction in global activity and trade, a retrenchment in global capital flows, a fall in global stock markets, and a rise in risk aversion. Bilateral spillovers in both directions are also powerful. We find that Fed and ECB monetary policies propagate internationally through the same channels – trade and risk-taking. While the magnitude of ECB spillovers to global aggregates is smaller, proxies for global risk aversion respond in the same way and to the same degree to ECB and Fed unconventional monetary policy shocks, pointing to an equally powerful risk-taking channel for their international transmission that operates through global financial markets. Spillovers of the unconventional policies of the two central banks to international asset prices are equivalent to a very large extent.",
+   "checked": {
+    "at": "2026-12-17T13:08:35+00:00",
+    "status": 302
+   },
+   "n": 17
+  },
+  {
+   "kind": "paper",
+   "title": "High Frequency Identification of Monetary Non-Neutrality: The Information Effect",
+   "url": "https://doi.org/10.1093/qje/qjy004",
+   "publisher": "The Quarterly Journal of Economics",
+   "authors": [
+    "Emi Nakamura",
+    "Jón Steinsson"
+   ],
+   "date": "2018",
+   "cited_by": 1828,
+   "excerpt": "We present estimates of monetary non-neutrality based on evidence from high-frequency responses of real interest rates, expected inflation, and expected output growth. Our identifying assumption is that unexpected changes in interest rates in a 30-minute window surrounding scheduled Federal Reserve announcements arise from news about monetary policy. In response to an interest rate hike, nominal and real interest rates increase roughly one-for-one, several years out into the term structure, while the response of expected inflation is small. At the same time, forecasts about output growth also increase-the opposite of what standard models imply about a monetary tightening. To explain these facts, we build a model in which Fed announcements affect beliefs not only about monetary policy but also about other economic fundamentals. Our model implies that these information effects play an important role in the overall causal effect of monetary policy shocks on output.",
+   "checked": {
+    "at": "2026-12-17T13:08:35+00:00",
+    "status": 302
+   },
+   "n": 18
+  }
+ ],
+ "words": 1139,
+ "read_min": 5,
+ "check": {
+  "supported": 26,
+  "partial": 6,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 3
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
