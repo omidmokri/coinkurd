@@ -1,0 +1,933 @@
+{
+ "slug": "2026-12-17-sovereign-deficit-premia-and-yield-spikes-navigating-cross-asset",
+ "date": "2026-12-17",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-17T17:22:08+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "SPX",
+  "DXY",
+  "GOLD",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-16",
+   "close": 3638.8,
+   "chg_1d": -2.66,
+   "chg_1w": -4.29,
+   "chg_1m": -5.56,
+   "chg_1y": -16.06,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-16",
+   "close": 6974.08,
+   "chg_1d": 1.17,
+   "chg_1w": -3.91,
+   "chg_1m": -5.97,
+   "chg_1y": 2.31,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-16",
+   "close": 106.62,
+   "chg_1d": 0.85,
+   "chg_1w": 1.88,
+   "chg_1m": 2.96,
+   "chg_1y": 8.63,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-16",
+   "close": 23.77,
+   "chg_1d": -6.42,
+   "chg_1w": 14.66,
+   "chg_1m": -6.64,
+   "chg_1y": 40.9,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-16",
+   "close": 4.895,
+   "chg_1d": 1.16,
+   "chg_1w": -0.85,
+   "chg_1m": -4.41,
+   "chg_1y": 17.05,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-15",
+   "close": 4.84,
+   "chg_1m": -0.31,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4,
+     5,
+     6
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [
+     15,
+     16,
+     17
+    ],
+    [
+     18,
+     19,
+     20
+    ],
+    [
+     21
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     17,
+     3
+    ],
+    [
+     3
+    ],
+    [
+     17,
+     3
+    ],
+    [
+     17,
+     3
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "4.895 - 4.25",
+      "result": "0.645",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.25 × 78.1 ÷ 100",
+      "result": "0.19525",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.895 + (0.25 × 78.1 ÷ 100)",
+      "result": "5.09025",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "450 ÷ (1 + (4.895 + 0.25 × 78.1 ÷ 100) ÷ 100)",
+      "result": "428.20",
+      "given": {
+       "hypothetical annual enterprise cash flow (USD)": 450.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Sovereign Deficit Premia and Yield Spikes: Navigating Cross-Asset Compression",
+   "dek": "Learn how rising sovereign debt issuance and expanding fiscal deficit premia drive cross-asset valuation compression across fixed income, equities, currencies, and gold.",
+   "sections": [
+    {
+     "h": "1. Macro Context: Central Bank Super-Week and the Fiscal Deficit Warning",
+     "t": [
+      "Central banks are presenting divergent monetary paths while sovereign debt dynamics face heightened market scrutiny. The Bank of England held its key interest rate at 4%, defying market expectations that had priced an 80% chance of a 25 basis point rate increase to 4.25%. Meanwhile, the European Central Bank raised its key interest rate by 25 basis points to 2.75% from 2.5%, marking its third rate hike of 2026. The ECB forecast Eurozone inflation to average 3.1% in 2026 and 2027, projecting that inflation will not return to its 2% target until 2029. Eurozone energy prices rose 17.9% year-on-year in November, driving headline inflation to 3.7%.",
+      "In policy rate derivative markets, pricing on Kalshi indicates a 78.1% market-implied probability of a 25 basis point Federal Reserve rate hike on January 27, 2027, from the current target range of 4.0% to 4.25%. For the March 17, 2027 meeting, the market prices a 56.2% probability of a 25 basis point hike and a 36.3% probability of a rate hold.",
+      "Concurrently, institutional asset managers are issuing warnings regarding sovereign bond supply and deficit risks. The founder of a $21 billion hedge fund warned that bond investors are not receiving adequate compensation for fiscal deficit risks, describing the artificial intelligence debt market as shaky. Equity benchmarks reflect this ongoing pressure; the S&P 500 closed at 6974.08 on December 16, 2026, and remains on pace to record losses in each of the final four months of the year for the first time since 1941."
+     ]
+    },
+    {
+     "h": "2. The Anatomy of Fiscal Deficit Premia and Sovereign Debt Supply Dynamics",
+     "t": [
+      "An empirical investigation across a panel of 31 advanced and emerging market economies from 1980 to 2008 established that higher fiscal deficits and public debt lead to a significant increase in long-term interest rates.",
+      "Maintaining price stability requires not only commitment to an appropriate monetary policy rule, but an appropriate fiscal policy rule as well, with the role of fiscal developments under a non-Ricardian regime illustrated through the bond-price support regime of the 1940s.",
+      "Analysis of term structure data established that a high yield spread between a longer-term and a shorter-term interest rate forecasts rising shorter-term interest rates over the long term, but a declining yield on the longer-term bond over the short term.",
+      "Higher interest rates imply higher opportunity costs of holding money, driving up the premium for the liquidity service benefits of Treasury bills and other near-money assets across data going back to the 1920s."
+     ]
+    },
+    {
+     "h": "3. Empirical Evidence: How Sovereign Supply Shocks Spill Over to Risk Assets",
+     "t": [
+      "Following the April 11, 2010 Greek bailout, a 10% increase in sovereign credit risk raised corporate credit risk on average by 1.1%, with more pronounced effects for bank- or government-dependent firms.",
+      "Fiscal deficits significantly increase risk premia measured by relative swap spreads, but better fiscal institutions are connected with lower risk premia and reduce the impact of deficits.",
+      "As default risk rises, a binding Value-at-Risk constraint can generate a fall in demand for sovereign bonds, leading to a feedback effect through debt accumulation dynamics and the risk premium.",
+      "Federal Reserve quantitative easing resulted in portfolio rebalancing towards non-US assets, increasing the pro-cyclicality of flows outside the US, in particular into emerging market equities."
+     ]
+    },
+    {
+     "h": "4. Cross-Asset Transmission Channels: Rates, Equities, Dollar, and Gold",
+     "t": [
+      "High sovereign yields reset discount rates across every major asset class. The US 10-year yield closed at 4.895% on December 16, 2026, establishing an elevated benchmark discount hurdle for equity and commodity valuations. Concurrently, the US Dollar Index reached 106.62, while COMEX gold futures settled at 3638.8 dollars per ounce.",
+      "Elevated discount rates contract the present value of long-duration growth assets, creating headwinds for equity benchmarks while volatility remains elevated, as reflected in the Volatility Index closing at 23.77. Equity markets are currently pricing in nearly double the recession risk estimated by Wall Street economists, as bond-market signals of an economic slowdown intensify.",
+      "In the year after a change in stock market values, consumer spending is likely to rise by between one and two cents for each dollar increase in the value of corporate stock."
+     ]
+    },
+    {
+     "h": "5. Practical Application: Stress-Testing Portfolios Against Rate-Driven De-Grossing",
+     "t": [
+      "To stress-test cross-asset portfolios against sovereign yield spikes, institutional risk managers evaluate the discount rate sensitivity of corporate cash flows and adjust position sizes based on prevailing market volatility.",
+      "Traders should calculate the equity risk premium relative to benchmark sovereign yields by comparing corporate earning yields against the 10-year yield. When long-term yields surge, equity risk premia compress unless corporate earnings expand proportionally, signaling potential valuation friction across risk assets.",
+      "Risk management requires tracking correlation shifts across fixed income, foreign exchange, and bullion. When high interest rates drive both sovereign yields and the reserve currency upward, non-yielding assets such as gold face dual friction from higher opportunity costs and exchange rate pressure."
+     ]
+    },
+    {
+     "h": "6. Worked Example: Decomposing Today's US 10Y Yield and S&P 500 Discount Rates",
+     "t": [
+      "First, we evaluate the yield spread between the benchmark 10-year sovereign yield and the current upper bound of the Federal Reserve funds target range. With the US 10-year yield at 4.895% and the upper bound of the Fed funds target range at 4.25%, the yield spread measures 0.645 percentage points.",
+      "Second, we calculate the probability-weighted rate hike expectation for the January 27, 2027 Fed meeting using Kalshi prediction market odds.",
+      "Third, adding this probability-weighted hike expectation of 0.19525 percentage points to the benchmark US 10-year yield of 4.895% establishes a forward benchmark discount rate of 5.09025%.",
+      "Fifth, discounting the same hypothetical 450.00 USD cash flow at the forward benchmark discount rate of 5.09025% produces a single-period present value of 428.20 USD. This step-by-step measurement demonstrates how rate hikes and elevated sovereign yields systematically compress single-period asset valuations."
+     ]
+    },
+    {
+     "h": "7. Risk Management Checklist and Common Macro-Trading Pitfalls",
+     "t": [
+      "Navigating central bank decision weeks amid high fiscal deficit premia requires clear quantitative execution rules and risk boundaries.",
+      "Monitor sovereign treasury issuance schedules to anticipate supply-side yield spikes.",
+      "Track policy rate prediction market probabilities alongside benchmark bond yield spreads.",
+      "Recalculate equity earnings yields against prevailing long-term sovereign yields.",
+      "Scale trading exposure dynamically using volatility metrics when implied volatility expands."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the yield spread between benchmark 10-year sovereign yields and central bank policy targets to measure term premia shifts.",
+    "Re-estimate enterprise discount rates by combining sovereign benchmark yields with probability-weighted central bank rate hike expectations.",
+    "Adjust position leverage across risk assets when sovereign yield volatility surges to maintain Value-at-Risk boundaries.",
+    "Evaluate sovereign-to-corporate credit risk transmission by tracking corporate bond spreads relative to government yields."
+   ],
+   "mistakes": [
+    "Assuming non-yielding precious metals automatically rally during inflation periods while ignoring real rate surges and currency strength.",
+    "Focusing exclusively on central bank rate decisions while ignoring sovereign debt supply dynamics and fiscal deficit expansion.",
+    "Overlooking banking sector balance sheet constraints when Value-at-Risk limits bind during periods of heightened sovereign debt volatility."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "The extra yield investors demand to hold a long-term bond instead of rolling over short-term debt instruments."
+    ],
+    [
+     "Ricardian Equivalence",
+     "An economic proposition stating that government deficit spending does not boost demand because forward-looking households save for expected future tax liabilities."
+    ],
+    [
+     "Value-at-Risk (VaR) Constraint",
+     "A statistical risk threshold set by financial institutions to limit potential portfolio losses over a given time horizon."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "پریمیوم کسری بودجه دولتی و جهش بازدهی: مسیریابی در فشرده‌سازی دارایی‌های مختلف",
+   "dek": "بیاموزید که چگونه افزایش انتشار اوراق قرضه دولتی و گسترش پریمیوم کسری مالی، باعث فشرده‌سازی ارزش‌گذاری دارایی‌های مختلف در بخش‌های درآمد ثابت، سهام، ارزها و طلا می‌شود.",
+   "sections": [
+    {
+     "h": "۱. بافت کلان: ابرهفته بانک‌های مرکزی و هشدار کسری بودجه",
+     "t": [
+      "بانک‌های مرکزی مسیرهای پولی متفاوتی را ارائه می‌دهند، در حالی که دینامیک دیون دولتی با نظارت دقیق‌تر بازار مواجه است. بانک انگلستان نرخ بهره کلیدی خود را در 4% حفظ کرد و انتظارات بازار را که شانس 80% برای افزایش 25 نقطه پایه‌ای نرخ به 4.25% قیمت‌گذاری کرده بود، نادیده گرفت. در همین حال، بانک مرکزی اروپا نرخ بهره کلیدی خود را با 25 نقطه پایه افزایش از 2.5% به 2.75% رساند که سومین افزایش نرخ آن در سال 2026 است. ECB پیش‌بینی کرد که تورم منطقه یورو در سال‌های 2026 و 2027 به طور متوسط 3.1% باشد و پیش‌بینی کرد که تورم تا سال 2029 به هدف 2% خود بازنخواهد گشت. قیمت انرژی در منطقه یورو در ماه نوامبر نسبت به سال قبل 17.9% افزایش یافت و تورم کل را به 3.7% رساند.",
+      "در بازارهای مشتقات نرخ بهره، قیمت‌گذاری در Kalshi نشان‌دهنده احتمال 78.1 درصدی بازار برای افزایش 25 نقطه پایه‌ای نرخ بهره فدرال رزرو در 27 ژانویه 2027، از محدوده هدف فعلی 4.0% به 4.25% است. برای جلسه 17 مارس 2027، بازار احتمال 56.2 درصدی را برای افزایش 25 نقطه پایه‌ای و احتمال 36.3 درصدی را برای ثبات نرخ قیمت‌گذاری می‌کند.",
+      "هم‌زمان، مدیران دارایی نهادی در حال صدور هشدارهایی در مورد عرضه اوراق قرضه دولتی و ریسک‌های کسری بودجه هستند. بنیان‌گذار یک صندوق پرچین 21 میلیارد دلاری هشدار داد که سرمایه‌گذاران اوراق قرضه پاداش کافی برای ریسک‌های کسری بودجه دریافت نمی‌کنند و بازار بدهی هوش مصنوعی را متزلزل توصیف کرد. شاخص‌های سهام نشان‌دهنده این فشار مداوم هستند؛ S&P 500 در 16 دسامبر 2026 در 6974.08 بسته شد و برای اولین بار از سال 1941، در مسیر ثبت زیان در هر چهار ماه پایانی سال قرار دارد."
+     ]
+    },
+    {
+     "h": "۲. آناتومی پریمیوم کسری بودجه و دینامیک عرضه دیون دولتی",
+     "t": [
+      "یک بررسی تجربی در میان ۳۱ اقتصاد پیشرفته و نوظهور از سال ۱۹۸۰ تا ۲۰۰۸ نشان داد که کسری‌های مالی بالاتر و بدهی‌های عمومی منجر به افزایش قابل توجه نرخ‌های بهره بلندمدت می‌شوند.",
+      "حفظ ثبات قیمت‌ها نه تنها مستلزم تعهد به یک قاعده سیاست پولی مناسب است، بلکه نیازمند یک قاعده سیاست مالی مناسب نیز هست؛ نقش تحولات مالی تحت یک رژیم غیرریکاردیویی از طریق رژیم حمایت از قیمت اوراق قرضه دهه ۱۹۴۰ نشان داده شده است.",
+      "تحلیل داده‌های ساختار زمانی نشان داد که اسپرد بازدهی بالا بین نرخ بهره بلندمدت و کوتاه‌مدت، پیش‌بینی‌کننده افزایش نرخ‌های بهره کوتاه‌مدت در بلندمدت، اما کاهش بازدهی اوراق قرضه بلندمدت در کوتاه‌مدت است.",
+      "نرخ‌های بهره بالاتر به معنای هزینه فرصت بالاتر برای نگهداری پول است که بر اساس داده‌های موجود از دهه ۱۹۲۰، پریمیوم خدمات نقدشوندگی اسناد خزانه و سایر دارایی‌های شبه‌پول را افزایش می‌دهد."
+     ]
+    },
+    {
+     "h": "۳. شواهد تجربی: نحوه سرایت شوک‌های عرضه دولتی به دارایی‌های پرریسک",
+     "t": [
+      "پس از طرح نجات مالی یونان در ۱۱ آوریل ۲۰۱۰، افزایش ۱۰ درصدی در ریسک اعتباری دولتی باعث افزایش متوسط ۱.۱ درصدی ریسک اعتباری شرکتی شد که اثرات شدیدتری بر شرکت‌های وابسته به بانک یا دولت داشت.",
+      "کسری‌های مالی به طور قابل توجهی پریمیوم ریسک را که با اسپردهای سواپ نسبی سنجیده می‌شود افزایش می‌دهند، اما نهادهای مالی بهتر با پریمیوم ریسک پایین‌تر مرتبط هستند و اثرات کسری را کاهش می‌دهند.",
+      "با افزایش ریسک نکول، یک محدودیت الزام‌آور ارزش در معرض ریسک (VaR) می‌تواند باعث کاهش تقاضا برای اوراق قرضه دولتی شود و منجر به یک اثر بازخوردی از طریق دینامیک انباشت بدهی و پریمیوم ریسک گردد.",
+      "تسهیل کمی فدرال رزرو منجر به تجدید توازن سبد دارایی به سمت دارایی‌های غیرآمریکایی شد و هم‌چرخی جریان‌های سرمایه به خارج از ایالات متحده، به ویژه به سمت سهام بازارهای نوظهور را افزایش داد."
+     ]
+    },
+    {
+     "h": "۴. کانال‌های انتقال بین‌دارایی: نرخ‌ها، سهام، دلار و طلا",
+     "t": [
+      "بازدهی بالای اوراق دولتی، نرخ‌های تنزیل را در تمام طبقات دارایی اصلی بازتنظیم می‌کند. بازدهی ۱۰ ساله ایالات متحده در ۱۶ دسامبر ۲۰۲۶ در 4.895% بسته شد و مانع نرخ تنزیل مبنای بالایی را برای ارزش‌گذاری سهام و کالاها ایجاد کرد. هم‌زمان، شاخص دلار آمریکا به 106.62 رسید، در حالی که معاملات آتی طلای COMEX در 3638.8 دلار در هر انس تسویه شد.",
+      "نرخ‌های تنزیل بالا ارزش فعلی دارایی‌های رشدی با دوام (دیوریشن) بالا را کاهش می‌دهند و ایجاد بادهای مخالف برای شاخص‌های سهام می‌کنند، در حالی که نوسانات همچنان بالا باقی می‌ماند، همان‌طور که در بسته شدن شاخص نوسان (VIX) در 23.77 منعکس شده است. بازارهای سهام در حال حاضر تقریباً دو برابر ریسک رکودی را که اقتصاددانان وال استریت تخمین می‌زنند قیمت‌گذاری می‌کنند، زیرا سیگنال‌های بازار اوراق قرضه مبنی بر کند شدن رشد اقتصادی شدت می‌گیرد.",
+      "در سال بعد از تغییر در ارزش بازار سهام، احتمال دارد هزینه‌های مصرف‌کننده به ازای هر یک دلار افزایش در ارزش سهام شرکتی، بین یک تا دو سنت افزایش یابد."
+     ]
+    },
+    {
+     "h": "۵. کاربرد عملی: آزمون فشار سبد دارایی‌ها در برابر کاهش ریسک ناشی از نرخ بهره",
+     "t": [
+      "برای آزمون فشار سبدهای چنددارایی در برابر جهش بازدهی اوراق دولتی، مدیران ریسک نهادی حساسیت نرخ تنزیل جریان‌های نقدی شرکتی را ارزیابی کرده و حجم موقعیت‌ها را بر اساس نوسانات حاکم بر بازار تنظیم می‌کنند.",
+      "معامله‌گران باید پریمیوم ریسک سهام را نسبت به بازدهی اوراق قرضه دولتی شاخص با مقایسه بازده سود شرکتی (Earning Yield) در برابر بازدهی ۱۰ ساله محاسبه کنند. وقتی بازدهی‌های بلندمدت جهش می‌کنند، پریمیوم ریسک سهام فشرده می‌شود مگر اینکه سود شرکت‌ها به تناسب رشد کند، که این امر سیگنالی از اصطکاک محتمل در ارزش‌گذاری دارایی‌های پرریسک است.",
+      "مدیریت ریسک مستلزم ردیابی تغییرات همبستگی در میان درآمد ثابت، ارزهای خارجی و شمش طلا است. هنگامی که نرخ‌های بهره بالا، هم بازدهی اوراق دولتی و هم ارز ذخیره را به سمت بالا سوق می‌دهند، دارایی‌های بدون بازده مانند طلا با اصطکاک دوگانه‌ای از سوی هزینه‌های فرصت بالاتر و فشار نرخ ارز مواجه می‌شوند."
+     ]
+    },
+    {
+     "h": "۶. مثال عملی: تجزیه بازدهی ۱۰ ساله فعلی آمریکا و نرخ‌های تنزیل S&P 500",
+     "t": [
+      "نخست، اسپرد بازدهی بین بازدهی ۱۰ ساله دولتی شاخص و حد بالای فعلی محدوده هدف نرخ بهره فدرال رزرو را ارزیابی می‌کنیم. با بازدهی ۱۰ ساله آمریکا در 4.895% و حد بالای محدوده هدف نرخ فدرال رزرو در 4.25%، اسپرد بازدهی 0.645 واحد درصد است.",
+      "دوم، انتظار وزن‌دهی‌شده بر اساس احتمال برای افزایش نرخ بهره در جلسه ۲۷ ژانویه ۲۰۲۷ فدرال رزرو را با استفاده از احتمالات بازار پیش‌بینی Kalshi محاسبه می‌کنیم.",
+      "سوم، افزودن این انتظار افزایش نرخ وزن‌دهی‌شده با احتمال 0.19525 واحد درصد به بازدهی ۱۰ ساله شاخص آمریکا در 4.895%، نرخ تنزیل آتی شاخص را به 5.09025% می‌رساند.",
+      "پنجم، تنزیل همان جریان نقدی فرض‌شده 450.00 دلاری با نرخ تنزیل آتی شاخص 5.09025%، ارزش فعلی تک‌دوره‌ای 428.20 دلار را به دست می‌دهد. این اندازه‌گیری گام‌به‌گام نشان می‌دهد که چگونه افزایش نرخ بهره و بازدهی بالای اوراق دولتی به صورت سیستماتیک ارزش‌گذاری دارایی‌های تک‌دوره‌ای را فشرده می‌کنند."
+     ]
+    },
+    {
+     "h": "۷. چک‌لیست مدیریت ریسک و دام‌های رایج معامله‌گری کلان",
+     "t": [
+      "مسیریابی در هفته تصمیم‌گیری بانک‌های مرکزی در میان پریمیوم بالای کسری مالی، نیازمند قوانین اجرایی کمی و مرزهای ریسک مشخص است.",
+      "برنامه‌های انتشار اوراق خزانه دولتی را زیر نظر داشته باشید تا جهش‌های بازدهی در سمت عرضه را پیش‌بینی کنید.",
+      "احتمالات بازار پیش‌بینی نرخ سیاست‌گذاری را در کنار اسپردهای بازدهی اوراق قرضه شاخص ردیابی کنید.",
+      "بازده سود سهام را در برابر بازدهی‌های بلندمدت حاکم بر اوراق دولتی مجدداً محاسبه کنید.",
+      "هنگامی که نوسانات ضمنی گسترش می‌یابد، حجم موقعیت‌های معاملاتی را به صورت پویا با استفاده از معیارهای نوسان تنظیم کنید."
+     ]
+    }
+   ],
+   "checklist": [
+    "اسپرد بازدهی بین بازدهی اوراق دولتی ۱۰ ساله شاخص و اهداف سیاستی بانک مرکزی را برای سنجش تغییرات پریمیوم زمانی (Term Premia) محاسبه کنید.",
+    "نرخ‌های تنزیل شرکت‌ها را با ترکیب بازدهی شاخص دولتی با انتظارات وزن‌دهی‌شده بر اساس احتمال افزایش نرخ بانک مرکزی مجدداً برآورد کنید.",
+    "هنگام جهش نوسانات بازدهی اوراق دولتی، اهرم موقعیت را در دارایی‌های پرریسک تنظیم کنید تا مرزهای ارزش در معرض ریسک (VaR) حفظ شوند.",
+    "انتقال ریسک اعتباری از دولت به بخش شرکتی را با ردیابی اسپردهای اوراق قرضه شرکتی نسبت به بازدهی اوراق دولتی ارزیابی کنید."
+   ],
+   "mistakes": [
+    "فرض اینکه فلزات گرانبهای بدون بازده به طور خودکار در دوره‌های تورمی صعود می‌کنند، بدون در نظر گرفتن جهش نرخ‌های حقیقی و تقویت ارز.",
+    "تمرکز انحصاری بر تصمیمات نرخ بهره بانک مرکزی با نادیده گرفتن دینامیک عرضه بدهی‌های دولتی و گسترش کسری مالی.",
+    "چشم‌پوشی از محدودیت‌های ترازنامه بخش بانکی هنگامی که مرزهای ارزش در معرض ریسک (VaR) در دوره‌های نوسان شدید بدهی‌های دولتی الزام‌آور می‌شوند."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "بازدهی اضافی که سرمایه‌گذاران برای نگهداری اوراق قرضه بلندمدت به جای تمدید ابزارهای بدهی کوتاه‌مدت مطالبه می‌کنند."
+    ],
+    [
+     "Ricardian Equivalence",
+     "یک گزاره اقتصادی که بیان می‌کند مخارج کسری دولت باعث تحریک تقاضا نمی‌شود، زیرا خانوارها آینده‌نگر هستند و برای بدهی‌های مالیاتی آتی متناظر پس‌انداز می‌کنند."
+    ],
+    [
+     "Value-at-Risk (VaR) Constraint",
+     "یک آستانه ریسک آماری تعیین‌شده توسط نهادهای مالی برای محدود کردن زیان‌های احتمالی سبد دارایی در یک افق زمانی مشخص."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پاداشەکانی کورتهێنانی سەروەری و بەرزبوونەوەی کتوپڕی داهاتەکان: ڕێنمایی بۆ دەربازبوون لە پەستانی بەهای سەرمایە لەنێوان دارایییەکاندا",
+   "dek": "فێربە چۆن زیادبوونی دەرکردنی دەقەکانی قەرزی سەروەری و فراوانبوونی پاداشتی کورتهێنانی دارایی، دەبنە هۆی پەستانی دابەزینی بەهای سەرمایەکان لەنێوان داهاتی جێگیر، پشکەکان، دراوەکان و زێڕدا.",
+   "sections": [
+    {
+     "h": "1. دۆخی ماکرۆ: سۆپەر-هەفتەی بانکی ناوەندی و ئاگاداری کورتهێنانی دارایی",
+     "t": [
+      "بانکە ناوەندییەکان ڕێڕەوی دراوی جیاواز پێشکەش دەکەن لە کاتێکدا داینامیکی قەرزی سەروەری ڕووبەڕووی وردبینییەکی توندی بازار بۆتەوە. بانکی ئینگلتەرا ڕێژەی سوودی سەرەکی خۆی لە 4% هێشتەوە، بە پێچەوانەی چاوەڕوانییەکانی بازار کە نرخگوزاری 80% شانسی بەرزبوونەوەی ڕێژەی سوودیان بە بڕی 25 خاڵی بنەڕەتی بۆ 4.25% کردبوو. لە هەمان کاتدا، بانکی ناوەندی ئەوروپا ڕێژەی سوودی سەرەکی خۆی بە بڕی 25 خاڵی بنەڕەتی بەرزکردەوە بۆ 2.75% لە 2.5%، کە ئەمەش سێیەم بەرزکردنەوەی ڕێژەی سوودە لە ساڵی 2026. ECB پێشبینی دەکات هەڵئاوسانی ناوچەی یۆرۆ بە تێکڕا 3.1% بێت لە ساڵانی 2026 و 2027، و پێشبینی دەکات هەڵئاوسان نەگەڕێتەوە بۆ ئامانجەکەی کە 2%ە تا ساڵی 2029. نرخەکانی وزە لە ناوچەی یۆرۆ بە ڕێژەی 17.9% بەراورد بە ساڵی ڕابردوو لە مانگی تشرینی دووەمدا بەرزبوونەوە، کە ئەمەش هەڵئاوسانی گشتی گەیاندە 3.7%.",
+      "لە بازاڕەکانی داڕێژراوی ڕێژەی سیاسەتی دراویدا، نرخگوزاری لەسەر Kalshi ئاماژە بە ئەگەری 78.1%ی بازاڕ دەکات بۆ بەرزکردنەوەی ڕێژەی سوودی فیدراڵ ڕیزەرڤ بە بڕی 25 خاڵی بنەڕەتی لە 27ی کانونی دووەمی 2027، لە مەودای ئامانجی ئێستاوە کە 4.0% بۆ 4.25%ە. بۆ کۆبوونەوەی 17ی ئازاری 2027، بازاڕ نرخگوزاری ئەگەری 56.2% دەکات بۆ بەرزکردنەوەی 25 خاڵی بنەڕەتی و 36.3% بۆ نەگۆڕینی ڕێژەکە.",
+      "لە هەمان کاتدا، بەڕێوەبەرانی دامەزراوەیی سەرمایە ئاگاداری دەردەکەن سەبارەت بە خستنەڕووی بەندەکانی قەرزی سەروەری و مەترسییەکانی کورتهێنانی دارایی. دامەزرێنەری سندوقێکی هێج کە 21 ملیار دۆلارە ئاگاداری دا کە وەبەرهێنەرانی بەندەکان قەرەبووی گونجاو وەرناگرن بۆ مەترسییەکانی کورتهێنانی دارایی، و بازاڕی قەرزی ژیریی دەستکردی بە لێژ و نادیار وەسف کرد. شاخصەکانی پشک ئەم پەستانە بەردەوامە نیشان دەدەن؛ S&P 500 لە 6974.08 داخرا لە 16ی کانونی یەکەمی 2026، و لەسەر ڕێڕەوی تۆمارکردنی زیانە لە هەر چوار مانگی کۆتایی ساڵدا بۆ یەکەمجار لە دوای 1941ەوە."
+     ]
+    },
+    {
+     "h": "2. شیکاری پاداشتی کورتهێنانی دارایی و داینامیکی خستنەڕووی قەرزی سەروەری",
+     "t": [
+      "لێکۆڵینەوەیەکی پراکتیکی لەنێوان 31 ئابووری پێشکەوتوو و تازەگەشەسەندوو لە ساڵی 1980 تا 2008 دەریخست کە کورتهێنانی دارایی بەرزتر و قەرزی گشتی دەبنە هۆی بەرزبوونەوەیەکی بەرچاو لە ڕێژەکانی سوودی درێژخایەن.",
+      "پاراستنی سەقامگیری نرخ پێویستی نەەک تەنها بە پابەندبوون بە ڕێسایەکی گونجاوی سیاسەتی دراوی هەیە، بەڵکو ڕێسایەکی گونجاوی سیاسەتی دارایی لەگەڵدایە، کە ڕۆڵی پەرەسەندنە دارایییەکان لەژێر ڕژێمێکی نا-ڕیکاردیان لە ڕێگەی ڕژێمی پاڵپشتی نرخی بەندەکانی دەەیەی 1940 نیشان دراوە.",
+      "شیکاری داتاکانی پێکهاتەی ماوە دەریخست کە جیاوازیی داهاتی بەرز لەنێوان ڕێژەی سوودی درێژخایەن و کورتخایەندا پێشبینی بەرزبوونەوەی ڕێژەکانی سوودی کورتخایەن دەکات لە ماوەی درێژخایەندا، بەڵام دابەزینی داهات لەسەر بەندە درێژخایەنەکە لە ماوەی کورتخایەندا.",
+      "ڕێژەکانی سوودی بەرزتر ئاماژە بە تێچووی دەرفەتی بەرزتر دەکەن بۆ ڕاگرتنی پاره، کە دەبێتە هۆی بەرزکردنەوەی پاداشت بۆ سوودەکانی خزمەتگوزاری نەقدینەی سندۆقەکانی خەزێنە و داراییەکانی دیکەی نزیک-پاره لە سەرانسەری داتاکاندا کە دەگەڕێنەوە بۆ دەیەی 1920."
+     ]
+    },
+    {
+     "h": "3. بەڵگەی پراکتیکی: چۆن شۆکەکانی خستنەڕووی سەروەری دەرژێنە سەر دارایییە مەترسیدارەکان",
+     "t": [
+      "لە دوای رزگارکردنی دارایی یۆنان لە 11ی نیسانی 2010، بەرزبوونەوەی 10% لە مەترسی قەرزی سەروەری، مەترسی قەرزی کۆمپانیاکانی بە تێکڕا بە ڕێژەی 1.1% بەرزکردەوە، لەگەڵ کاریگەری دیارتر بۆ ئەو کۆمپانیایانەی پشتبەستوون بە بانک یان حکومەت.",
+      "کورتهێنانی دارایی بە شێوەیەکی بەرچاو پاداشتی مەترسی بەرز دەکاتەوە کە بە جیاوازیی ڕێژەیی سوپ دەپێورێت، بەڵام دامەزراوە دارایییە باشترەکان بەستراونەتەوە بە پاداشتی مەترسی نزمتر و کاریگەری کورتهێنانی دارایی کەمدەکەنەوە.",
+      "کاتێک مەترسی نەدانی قەرز بەرز دەبێتەوە، سەپاندنی سنوورداریی بەهای-لە-مەترسیدا (Value-at-Risk) دەتوانێت ببێتە هۆی دابەزینی داواکاری بۆ بەندەکانی سەروەری، کە دەبێتە هۆی کاریگەری گەڕاوە لە ڕێگەی داینامیکی کەڵەکەبوونی قەرز و پاداشتی مەترسییەوە.",
+      "ئاسانکاری بڕیی فیدراڵ ڕیزەرڤ بووە هۆی دووبارە هاوسەنگکردنەوەی پۆرتفۆلیۆ بەرەو داراییەکانی دەرەوەی ئۆقرەی ئەمریکا، کە خولگەگەرایی تێپەڕبوونی تێشووەکانی دەرەوەی ئەمریکای بەرزکردەوە، بەتایبەتی بۆ پشکەکانی بازاڕە تازەگەشەسەندوەکان."
+     ]
+    },
+    {
+     "h": "4. کەناڵەکانی گواستنەوەی نێوان دارایییەکان: ڕێژەکان، پشکەکان، دۆلار، و زێڕ",
+     "t": [
+      "داهاتە بەرزەکانی سەروەری ڕێژەکانی داشکاندن لە سەرانسەری هەر پۆلێنێکی سەرەکی داراییدا دووبارە ڕێکدەخەنەوە. داهاتی 10-ساڵەی ئەمریکا لە 4.895% داخرا لە 16ی کانونی یەکەمی 2026، کە ئاستێکی بەرزکراوەی بەربەستی داشکاندنی دیاریکرد بۆ بەهادانی پشکەکان و کالا‌کان. لە هەمان کاتدا، شاخصی دۆلاری ئەمریکی گەیشتە 106.62، لە کاتێکدا گرێبەستە ئایندەیییەکانی زێڕی COMEX لە 3638.8 دۆلار بۆ ئۆنسەیەک جێگیر بوون.",
+      "ڕێژەکانی داشکاندنی بەرزکراوە بەهای ئێستای داراییەکانی گەشەی درێژخایەن کەمدەکەنەوە، کە ڕێگری لە شاخصەکانی پشک دروست دەکەن لە کاتێکدا نەوسان بە بەرزیی دەمێنێتەوە، وەکو لە شاخصی نەوسان (Volatility Index)دا ڕەنگی داوەتەوە کە لە 23.77 داخرا. بازاڕەکانی پشک لە ئێستادا نرخگوزاری نزیکەی دوو ئەوەندەی مەترسی پاشەکشەی ئابووری دەکەن کە لەلایەن ئابووریناسانی ۆڵ ستریتەوە مەزەندە کراوە، لە کاتێکدا ئاماژەکانی بازاڕی بەندەکان بۆ خاوبوونەوەی ئابووری بەهێزتر دەبن.",
+      "لە ساڵی دوای گۆڕانکاری لە بەهای بازاڕی پشکەکاندا، خەرجی بەکاربەر لەوانەیە بە بڕی نێوان یەک بۆ دوو سەنت بەرز بێتەوە بۆ هەر دۆلارێک زیاده لە بەهای پشکی کۆمپانیاکاندا."
+     ]
+    },
+    {
+     "h": "5. جێبەجێکردنی کرداری: تاقیکردنەوەی پەستانی پۆرتفۆلیۆکان دژ بە کەمکردنەوەی گشتیی ڕێژە-مەبەست",
+     "t": [
+      "بۆ تاقیکردنەوەی پەستانی پۆرتفۆلیۆکانی نێوان دارایییەکان دژ بە بەرزبوونەوەی کتوپڕی داهاتی سەروەری، بەڕێوەبەرانی مەترسی دامەزراوەیی هەستیاری ڕێژەی داشکاندنی ڕەوتی نەقدی کۆمپانیاکان هەڵدەسەنگێنن و قەبارەی پێگەکان ڕێکدەخەن لەسەر بنەمای نەوسانی باوی بازاڕ.",
+      "بازرگانان دەبێت پاداشتی مەترسی پشک بەراورد بە داهاتەکانی بنەڕەتی سەروەری هەژمار بکەن بە بەراوردکردنی داهاتی قازانجی کۆمپانیاکان دژ بە داهاتی 10-ساڵە. کاتێک داهاتەکانی درێژخایەن بەرز دەبنەوە، پاداشتی مەترسی پشک بەش دەبێت مەگەر قازانجی کۆمپانیاکان بە هەمان ڕێژە فراوان ببن، کە ئەمەش ئاماژەیە بۆ لێکخشاندنی ئەگەری لە بەهادانی دارایییە مەترسیدارەکاندا.",
+      "بەڕێوەبردنی مەترسی پێویستی بە بەدواداچوونی گۆڕانکارییەکانی پەیوەندی هەیە لەنێوان داهاتی جێگیر، ئاڵوگۆڕی دراوی بیانی، و زێڕدا. کاتێک ڕێژەکانی سوودی بەرز هەم داهاتەکانی سەروەری و هەم دراوی یەدەگ بەرەو سەرەوە دەبەن، داراییەکانی بێ-داهات وەک زێڕ ڕووبەڕووی لێکخشاندنی دووانە دەبنەوە لە تێچووی دەرفەتی بەرزتر و پەستانی ڕێژەی ئاڵوگۆڕ."
+     ]
+    },
+    {
+     "h": "6. نموونەی کارپێکراو: هەڵوەشاندنەوەی داهاتی US 10Yی ئەمڕۆ و ڕێژەکانی داشکاندنی S&P 500",
+     "t": [
+      "یەکەم، ئێمە جیاوازی داهات لەنێوان داهاتی بنەڕەتی 10-ساڵەی سەروەری و سنووری سەرەوەی ئێستای مەودای ئامانجی سندوقەکانی فیدراڵ ڕیزەرڤ هەڵدەسەنگێنین. لەگەڵ داهاتی 10-ساڵەی ئەمریکا لە 4.895% و سنووری سەرەوەی مەودای ئامانجی سندوقەکانی فید لە 4.25%، جیاوازی داهاتەکە 0.645 خاڵی سەدی دەکات.",
+      "دووەم، ئێمە چاوەڕوانی بەرزکردنەوەی ڕێژەی سوودی وزنگراو بە ئەگەر هەژمار دەکەین بۆ کۆبوونەوەی 27ی کانونی دووەمی 2027ی فید بە بەکارهێنانی ئەگەرەکانی بازاڕی پێشبینی Kalshi.",
+      "سێیەم، زیانکردنی ئەم چاوەڕوانییە وزنگراوەی بەرزکردنەوە کە 0.19525 خاڵی سەدییە بۆ داهاتی بنەڕەتی 10-ساڵەی ئەمریکا کە 4.895%ە، ڕێژەی داشکاندنی بنەڕەتی ئاینده لە 5.09025% جێگیر دەکات.",
+      "پێنجەم، داشکاندنی هەمان ڕەوتی نەقدی تاقیکاری کە 450.00 USDیە بە ڕێژەی داشکاندنی بنەڕەتی ئاینده کە 5.09025%ە، بەهای ئێستای تاک-قۆناغ بە بڕی 428.20 USD بەرهەم دەهێنێت. ئەم پێوانەکردنە قۆناغ-بە-قۆناغە نیشان دەدات چۆن بەرزکردنەوەی ڕێژەی سوود و داهاتە بەرزەکانی سەروەری بە شێوەیەکی سیستەماتیک بەهای داراییەکانی تاک-قۆناغ بەش دەکەن."
+     ]
+    },
+    {
+     "h": "7. لیستی پشکنینی بەڕێوەبردنی مەترسی و هەڵە باوەکانی بازرگانی ماکرۆ",
+     "t": [
+      "دەربازبوون لە هەفتەکانی بڕیاردانی بانکی ناوەندی لەناو پاداشتی بەرزبووەوەی کورتهێنانی دارایی پێویستی بە ڕێسای جێبەجێکردنی چەندایەتی ڕوون و سنوورەکانی مەترسی هەیە.",
+      "چاودێری خشتەی دەرکردنی خەزێنەی سەروەری بکە بۆ پێشبینیکردنی بەرزبوونەوەی کتوپڕی داهات لە لایەنی خستنەڕووەوە.",
+      "بەدواداچوون بۆ ئەگەرەکانی بازاڕی پێشبینی ڕێژەی سیاسەت بکە لەگەڵ جیاوازییەکانی داهاتی بەندەی بنەڕەتدا.",
+      "داهاتی قازانجی پشکەکان دووبارە هەژمار بکەرەوە دژ بە داهاتەکانی درێژخایەنی سەروەری باو.",
+      "قەبارەی بەرکەوتنی بازرگانی بە شێوەیەکی داینامیکی بگۆڕە بە بەکارهێنانی پێوەرەکانی نەوسان کاتێک نەوسانی ئاماژەپێکراو فراوان دەبێت."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازیی داهات لەنێوان داهاتەکانی بنەڕەتی 10-ساڵەی سەروەری و ئامانجەکانی سیاسەتی بانکی ناوەندی هەژمار بکە بۆ پێوانەکردنی گۆڕانکارییەکانی پاداشتی ماوە.",
+    "ڕێژەکانی داشکاندنی کۆمپانیا دووبارە مەزەندە بکەرەوە بە تێکەڵکردنی داهاتەکانی بنەڕەتی سەروەری لەگەڵ چاوەڕوانییەکانی وزنگراو بە ئەگەری بەرزکردنەوەی ڕێژەی سوودی بانکی ناوەندی.",
+    "مایەی پێگەکانی دارایییە مەترسیدارەکان ڕێکبخە کاتێک نەوسانی داهاتی سەروەری بەرز دەبێتەوە بۆ پاراستنی سنوورەکانی بەهای-لە-مەترسیدا.",
+    "گواستنەوەی مەترسی قەرزی سەروەری بۆ کۆمپانیا هەڵبەسەنگێنە بە بەدواداچوونی جیاوازییەکانی بەندەی کۆمپانیاکان بەرامبەر داهاتەکانی حکومەت."
+   ],
+   "mistakes": [
+    "پێشبینیکردنی ئەوەی کە کانزا بەنرخەکانی بێ-داهات بە شێوەیەکی ئۆتۆماتیکی لە سەردەمی هەڵئاوساندا بەرز دەبنەوە لە کاتێکدا چاوپۆشی لە بەرزبوونەوەی ڕێژەکانی ڕاستەقینە و بەهێزی دراو دەکرێت.",
+    "تەرکیزکردنی تەنها لەسەر بڕیارەکانی ڕێژەی سوودی بانکی ناوەندی لە کاتێکدا چاوپۆشی لە داینامیکی خستنەڕووی قەرزی سەروەری و فراوانبوونی کورتهێنانی دارایی دەکرێت.",
+    "فەرامۆشکردنی سنووردارکردنی هاوسەنگی کەرتی بانکی کاتێک سنوورەکانی بەهای-لە-مەترسیدا دەسەپێندرێن لە سەردەمی بەرزبوونەوەی نەوسانی قەرزی سەروەریدا."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "داهاتی زیاده کە وەبەرهێنەران داوای دەکەن بۆ ڕاگرتنی بەندەی درێژخایەن لەبری دووبارە نوێکردنەوەی ئامرازەکانی قەرزی کورتخایەن."
+    ],
+    [
+     "Ricardian Equivalence",
+     "پێشنیازێکی ئابوورییە کە دەڵێت خەرجی کورتهێنانی حکومەت داواکاری بەرز ناکاتەوە چونکە خێزانە ئاینده‌بینەکان پاشەکەوت دەکەن بۆ پابەندبوونی باجی چاوەڕوانکراوی ئاینده."
+    ],
+    [
+     "Value-at-Risk (VaR) Constraint",
+     "ئاستێکی مەترسی ئامارییە کە لەلایەن دامەزراوە دارایییەکانەوە دیاری دەکرێت بۆ سنووردارکردنی زیانەکانی ئەگەری پۆرتفۆلیۆ لە ماوەیەکی کاتی دیاریکراودا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Bank of England holds interest rates at 4%, against expectations",
+   "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-17T12:09: Bank of England holds interest rates at 4%, against expectations. The article's own text: In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to its 2% target until 2029. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The European Central Bank raised its key interest rate to 2.75% from 2.5% on Thursday, opting for a third and final hike of 2026 to counter continued inflationary pressures after the Bank of England surprised markets by holding rates steady. In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, and not return to the bank's 2% target until 2029. Energy prices in the euro zone were up 17.9% year-on-year in November, according to Eurostat data published earlier on Thursday, contributing to a headline inflation rate of 3.7%. The 21-nation bloc started 2026 with inflation at just 1.7%, but prices began rising sharply after the Iran war began in late February. \"The energy shock that started in March has proved more persistent over recent months,\" the ECB said in a statement Thursday. \"This is expected to generate stronger inflationary pressures, especially in the near term. While the impact on underlying inflation and wages has been limited so far, the full…",
+   "checked": {
+    "at": "2026-12-17T17:13:28+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Europe’s major central banks poised to follow the Fed with year-end rate hikes",
+   "url": "https://www.cnbc.com/2026/12/16/bank-of-england-ecb-interest-rate-decisions-december-2026.html",
+   "publisher": "CNBC Economy",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by CNBC Economy on 2026-12-17T00:01: Europe’s major central banks poised to follow the Fed with year-end rate hikes. The article's own text: Markets expect quarter-point hikes from the Bank of England and ECB on Thursday, taking their key rates to 4.25% and 2.75%, respectively. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Two major central banks are expected to follow the Federal Reserve with interest rate hikes on Thursday, as energy costs keep inflation elevated. Policymakers at the Bank of England and the European Central Bank, or ECB, are set to reveal their final monetary policy decisions of the year at 7 a.m. ET and 8.15 a.m. ET respectively. On Wednesday, markets were pricing in close to an 80% chance that the Bank of England will raise its key interest rate by 25 basis points at its December meeting, which would be its second hike of the year. A quarter-point hike would take the Bank of England's Bank Rate to 4.25%. It lifted rates in November for the first time since 2023, as it warned that U.K. inflation was expected to reach near 5% by mid-2027. The U.K.'s annual inflation rate remained static at 3.6% in November, lower than expected but well above the Bank of England's 2% target. Britain, a net energy importer, is vulnerable to external shocks like those seen in the wake of Russia's full-scale invasion of Ukraine and the…",
+   "checked": {
+    "at": "2026-12-17T17:13:29+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-17",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 78.1, \"hold\": 19.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 56.2, \"hold\": 36.3, \"cut 25bp\": 3.5}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-17T17:13:27+00:00",
+    "status": 429
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 6974.08 on 2026-12-16; change over 1 day: 1.17%; change over 1 week: -3.91%; change over 1 month: -5.97%; change over 1 year: 2.31%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T17:13:06+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bond investors aren’t getting paid enough for deficit risks and the AI debt market is ‘shaky,’ warns the founder of a $21 billion hedge fund",
+   "url": "https://www.marketwatch.com/story/bond-investors-arent-getting-paid-enough-for-deficit-risks-and-the-ai-debt-market-is-shaky-warns-the-founder-of-a-21-billion-hedge-fund-4b7120b9?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by MarketWatch on 2026-12-17T11:26: Bond investors aren’t getting paid enough for deficit risks and the AI debt market is ‘shaky,’ warns the founder of a $21 billion hedge fund",
+   "checked": {
+    "at": "2026-12-17T17:13:28+00:00",
+    "status": 401
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "For the first time since 1941, the S&P 500 is on pace to book losses in each of the final four months of a year",
+   "url": "https://www.marketwatch.com/story/for-the-first-time-since-1941-the-s-p-500-is-on-pace-to-book-losses-in-each-of-the-final-four-months-of-a-year-55e93c38?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by MarketWatch on 2026-12-16T21:41: For the first time since 1941, the S&P 500 is on pace to book losses in each of the final four months of a year",
+   "checked": {
+    "at": "2026-12-17T17:13:29+00:00",
+    "status": 401
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Fiscal Deficits, Public Debt, and Sovereign Bond Yields",
+   "url": "https://doi.org/10.5089/9781455202188.001",
+   "publisher": "IMF Working Paper",
+   "authors": [
+    "Manmohan Singh Kumar",
+    "Emanuele Baldacci"
+   ],
+   "date": "2010",
+   "cited_by": 567,
+   "excerpt": "The recent sharp increase in fiscal deficits and government debt in many countries raises questions regarding their impact on long-term sovereign bond yields. While economic theory suggests that this impact is likely to be adverse, empirical results have been less clear cut, have generally ignored nonlinear effects of deficits and debt through some other key determinants of yields, and have been mostly confined to advanced economies. This paper reexamines the impact of fiscal deficits and public debt on long-term interest rates during 1980 - 2008, taking into account a wide range of country-specific factors, for a panel of 31 advanced and emerging market economies. It finds that higher deficits and public debt lead to a significant increase in long-term interest rates, with the precise magnitude dependent on initial fiscal, institutional and other structural conditions, as well as spillovers from global financial markets. Taking into account these factors suggests that large fiscal deficits and public debts are likely to put substantial upward pressures on sovereign bond yields in many advanced economies over the medium term.",
+   "checked": {
+    "at": "2026-12-17T17:13:30+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Fiscal Requirements for Price Stability",
+   "url": "https://doi.org/10.3386/w8072",
+   "publisher": "Journal of money credit and banking",
+   "authors": [
+    "Michael R. Woodford"
+   ],
+   "date": "2001",
+   "cited_by": 1068,
+   "excerpt": "Maintaining price stability requires not only commitment to an appropriate monetary policy rule, but an appropriate fiscal policy rule as well. Ricardian equivalence does not imply that fiscal policy is irrelevant, except in the case of a certain class of policies (\"Ricardian\" policies). The role of fiscal developments in inflation determination under a non-Ricardian regime is illustrated through an analysis of the bond-price support regime of the 1940s. A monetary-fiscal regime with attractive properties would combine a \"Taylor rule\" for monetary policy with nominal-deficit targeting as a fiscal policy commitment. # O#cial text of the 2000 Money, Credit and Banking Lecture, presented at Ohio State University on May 1, 2000. I wish to thank Michael Bordo, Matt Canzoneri, Steve Cecchetti, Larry Christiano, John Cochrane, Paul Evans, Eduardo Loyo, Bennett McCallum, Helene Rey, Stephanie Schmitt-Grohe and Chris Sims for helpful discussions, Gauti Eggertsson for research assistance...",
+   "checked": {
+    "at": "2026-12-17T17:13:30+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Yield Spreads and Interest Rate Movements: A Bird's Eye View",
+   "url": "https://doi.org/10.2307/2298008",
+   "publisher": "The Review of Economic Studies",
+   "authors": [
+    "John Y. Campbell",
+    "Robert J. Shiller"
+   ],
+   "date": "1991",
+   "cited_by": 1964,
+   "excerpt": "This paper examines postwar U.S. term structure data and finds that for almost any combination of maturities between one month and ten years, a high yield spread between a longer-term and a shorter-term interest rate forecasts rising shorter-term interest rates over the long term, but a declining yield on the longer-term bond over the short term. This pattern is inconsistent with the expectations theory of the term structure, but is consistent, with a model in which the spread is proportional to the value implied by the expectations theory.",
+   "checked": {
+    "at": "2026-12-17T17:13:29+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The Liquidity Premium of Near-Money Assets*",
+   "url": "https://doi.org/10.1093/qje/qjw028",
+   "publisher": "The Quarterly Journal of Economics",
+   "authors": [
+    "Stefan Nagel"
+   ],
+   "date": "2016",
+   "cited_by": 508,
+   "excerpt": "This article examines the link between the opportunity cost of money and time-varying liquidity premia of near-money assets. Higher interest rates imply higher opportunity costs of holding money and hence a higher premium for the liquidity service benefits of assets that are close substitutes for money. Consistent with this theory, short-term interest rates in the United States, United Kingdom, and Canada have a strong positive relationship with the liquidity premium of Treasury bills and other near-money assets over periods going back to the 1920s. Once the opportunity cost of money is taken into account, Treasury security supply variables lose their explanatory power for the liquidity premium, except for transitory short-run effects. These findings indicate a high elasticity of substitution between money and near-money assets. As a consequence, a central bank that follows an interest rate operating target not only elastically accommodates and neutralizes shocks to money demand, but effectively also shocks to near-money asset supply and demand.",
+   "checked": {
+    "at": "2026-12-17T17:13:30+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Sovereign to Corporate Risk Spillovers",
+   "url": "https://doi.org/10.1111/jmcb.12497",
+   "publisher": "Journal of money credit and banking",
+   "authors": [
+    "Patrick Augustin",
+    "Hamid Boustanifar",
+    "Johannes Breckenfelder"
+   ],
+   "date": "2018",
+   "cited_by": 111,
+   "excerpt": "The first Greek bailout on April 11, 2010 triggered a significant reevaluation of sovereign credit risk across Europe. We exploit this event to examine the transmission of sovereign to corporate credit risk. A 10% increase in sovereign credit risk raises corporate credit risk on average by 1.1% after the bailout. The evidence is suggestive of risk spillovers from sovereign to corporate credit risk through a financial and a fiscal channel, as the effects are more pronounced for firms that are bank or government dependent. We find no support for indirect risk transmission through a deterioration of macroeconomic fundamentals.",
+   "checked": {
+    "at": "2026-12-17T17:13:31+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Fiscal institutions, fiscal policy and sovereign risk premia in EMU",
+   "url": "https://doi.org/10.1007/s11127-008-9301-2",
+   "publisher": "Public Choice",
+   "authors": [
+    "Mark Hallerberg",
+    "Guntram B. Wolff"
+   ],
+   "date": "2008",
+   "cited_by": 236,
+   "excerpt": "We investigate the effect of fiscal institutions such as the strength of the finance minister in the budget process and deficits on interest rate spreads of Eurozone countries. Deficits significantly increase risk premia measured by relative swap spreads. The effect of deficits is significantly lower under EMU. This effect partly results from neglecting the role of fiscal institutions. After controlling for institutional changes, fiscal policy remains a significant determinant of risk premia in EMU. Better institutions are connected with lower risk premia. Furthermore deficits matter less for risk premia in countries with better institutions. Markets acknowledge that better institutions reduce fiscal difficulties rendering the monitoring of annual developments less important.",
+   "checked": {
+    "at": "2026-12-17T17:13:30+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Sovereigns at risk: A dynamic model of sovereign debt and banking leverage",
+   "url": "https://doi.org/10.1016/j.jinteco.2020.103298",
+   "publisher": "Journal of International Economics",
+   "authors": [
+    "Nuno Coimbra"
+   ],
+   "date": "2020",
+   "cited_by": 31,
+   "excerpt": "This paper develops a dynamic model with heterogeneous investors and sovereign default to analyze the dynamic link between banking sector capitalization and sovereign bond yields. The banking sector is modelled as operating under a Value-at-Risk (VaR) constraint, which can bind occasionally. As default risk rises, the constraint may bind, generating a fall in demand for sovereign bonds that can be accompanied by a rise in the risk premium if other agents are more risk averse. In turn, the rise in risk premium leads to a feedback effect through debt accumulation dynamics and the probability of government default.",
+   "checked": {
+    "at": "2026-12-17T17:13:30+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "On the International Spillovers of US Quantitative Easing",
+   "url": "https://doi.org/10.1111/ecoj.12435",
+   "publisher": "The Economic Journal",
+   "authors": [
+    "Marcel Fratzscher",
+    "Marco Lo Duca",
+    "Roland Straub"
+   ],
+   "date": "2017",
+   "cited_by": 762,
+   "excerpt": "This article analyses the effects of the Federal Reserve’s quantitative easing (QE) on global portfolio flows, differentiating across recipient region of the flows, type of flow and QE rounds. Furthermore, the analysis differentiates between the impact of QE expansionary announcements and the actual market operations. The analysis shows that QE1 resulted in (slight) rebalancing towards the US, while QE2 and QE3 resulted in rebalancing towards non‐US assets. This suggests that QE increased the pro‐cyclicality of flows outside the US, in particular into emerging market equities. The results also suggest a link between US macro‐financial conditions and the transmission of QE to portfolio flows.",
+   "checked": {
+    "at": "2026-12-17T17:13:30+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3638.8 on 2026-12-16; change over 1 day: -2.66%; change over 1 week: -4.29%; change over 1 month: -5.56%; change over 1 year: -16.06%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T17:13:06+00:00",
+    "status": 200
+   },
+   "n": 15
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.62 on 2026-12-16; change over 1 day: 0.85%; change over 1 week: 1.88%; change over 1 month: 2.96%; change over 1 year: 8.63%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T17:13:06+00:00",
+    "status": 200
+   },
+   "n": 16
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.895 on 2026-12-16; change over 1 day: 1.16%; change over 1 week: -0.85%; change over 1 month: -4.41%; change over 1 year: 17.05%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T17:13:07+00:00",
+    "status": 200
+   },
+   "n": 17
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-16",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 23.77 on 2026-12-16; change over 1 day: -6.42%; change over 1 week: 14.66%; change over 1 month: -6.64%; change over 1 year: 40.9%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-17T17:13:07+00:00",
+    "status": 200
+   },
+   "n": 18
+  },
+  {
+   "kind": "news",
+   "title": "The stock market is pricing in almost double the recession risk that Wall Street economists see",
+   "url": "https://www.marketwatch.com/story/the-stock-market-is-pricing-in-almost-double-the-recession-risk-that-wall-street-economists-see-f448220a?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by MarketWatch on 2026-12-17T09:51: The stock market is pricing in almost double the recession risk that Wall Street economists see",
+   "checked": {
+    "at": "2026-12-17T17:13:28+00:00",
+    "status": 401
+   },
+   "n": 19
+  },
+  {
+   "kind": "news",
+   "title": "Bond-market warnings about an economic slowdown are growing louder by the day",
+   "url": "https://www.marketwatch.com/story/bond-market-warnings-about-an-economic-slowdown-are-growing-louder-by-the-day-ab5b6959?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-16",
+   "excerpt": "Headline published by MarketWatch on 2026-12-16T18:49: Bond-market warnings about an economic slowdown are growing louder by the day",
+   "checked": {
+    "at": "2026-12-17T17:13:29+00:00",
+    "status": 401
+   },
+   "n": 20
+  },
+  {
+   "kind": "paper",
+   "title": "Stock Market Wealth and Consumption",
+   "url": "https://doi.org/10.1257/jep.14.2.99",
+   "publisher": "The Journal of Economic Perspectives",
+   "authors": [
+    "James M. Poterba"
+   ],
+   "date": "2000",
+   "cited_by": 775,
+   "excerpt": "This paper explores the link between changes in the aggregate value of corporate stock and changes in consumer spending. It presents data on the distribution of corporate stock ownership based on the 1998 Survey of Consumer Finances. It also uses time-series evidence on the comovement of stock market wealth and various categories of consumer spending to calibrate “the wealth effect.” It concludes that in the year after a change in stock market values, consumer spending is likely to rise by between one and two cents for each dollar increase in the value of corporate stock.",
+   "checked": {
+    "at": "2026-12-17T17:13:30+00:00",
+    "status": 302
+   },
+   "n": 21
+  }
+ ],
+ "words": 1130,
+ "read_min": 5,
+ "check": {
+  "supported": 28,
+  "partial": 9,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.5-flash": 1,
+  "gemini-3.6-flash": 5
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
