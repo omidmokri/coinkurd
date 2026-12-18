@@ -392,9 +392,36 @@
     if (!t) { e.innerHTML = ''; want('sum', [s]); return; }
     var pos = t.h > t.l ? (t.c - t.l) / (t.h - t.l) * 100 : 50;
     var In = P.inst ? P.inst(s) : {}, qv = In && In.kind === 'usdt' ? '$' + P.fmtV(t.q) : In && In.kind === 'irt' ? P.fmtV(t.q) + ' ' + T('toman') : In && (In.kind === 'fiat' || In.kind === 'xq') ? P.fmtV(t.q) + ' ' + In.quote : '';
-    e.innerHTML = '<div class="pm-sumh"><img src="' + esc(P.logo(s)) + '" alt="" width="22" height="22"><b>' + esc(P.pair(s)) + '</b><span class="pm-num ' + (t.chg >= 0 ? 'up' : 'dn') + '">' + fmtP(s, t.c) + '</span></div>' +
+    e.innerHTML = '<div class="pm-sumh"><img src="' + esc(P.logo(s)) + '" alt="" width="22" height="22"><b>' + esc(P.pair(s)) + '</b><span class="pm-num ' + (t.chg >= 0 ? 'up' : 'dn') + '">' + fmtP(s, t.c) + '</span></div>' + det(s) +
       '<div class="pm-range"><span class="pm-num">' + fmtP(s, t.l) + '</span><i><b style="inset-inline-start:' + pos.toFixed(1) + '%"></b></i><span class="pm-num">' + fmtP(s, t.h) + '</span></div>' +
-      '<div class="pm-sumf">' + (qv ? '<span>' + esc(T('vol24')) + ' <b class="pm-num">' + qv + '</b></span>' : '<span></span>') + '<span>' + esc(T('chg24')) + ' <b class="pm-num ' + (t.chg >= 0 ? 'up' : 'dn') + '">' + (t.chg >= 0 ? '+' : '') + (t.chg || 0).toFixed(2) + '%</b></span></div>';
+      '<div class="pm-sumf">' + (qv ? '<span>' + esc(T('vol24')) + ' <b class="pm-num">' + qv + '</b></span>' : '<span></span>') + '<span>' + esc(T('chg24')) + ' <b class="pm-num ' + (t.chg >= 0 ? 'up' : 'dn') + '">' + (t.chg >= 0 ? '+' : '') + (t.chg || 0).toFixed(2) + '%</b></span></div>' + perf(s, t.c);
+  }
+  /* as in TradingView's symbol details: the market's full name, its kind and where its price comes from */
+  function det(s) {
+    var f = A.symInfo ? A.symInfo(s) : null; if (!f) return '';
+    return '<div class="pm-sumd"><span>' + esc(f.d || '') + '</span><small>' + esc([f.ty, f.ex].filter(Boolean).join(' · ')) + '</small></div>';
+  }
+  /* and its performance: 1W, 1M, 3M, 6M, YTD and 1Y from the daily closes (markets with daily history only) */
+  var PERF = {};
+  function perf(s, last) {
+    var p = PERF[s];
+    if (!p) {
+      p = PERF[s] = { c: null };
+      var now = Date.now();
+      var K = (P.inst && P.inst(s) || {}).kind;
+      if (P.history && (K === 'usdt' || K === 'xq')) P.history(s, '1d', now - 380 * 864e5, now).then(function (bars) {
+        p.c = (bars || []).filter(function (b) { return b && isFinite(b.c) && b.c > 0; }).map(function (b) { return [b.t > 1e11 ? b.t : b.t * 1000, b.c]; });
+        if (curBox && curBox.isConnected) summary(curBox);
+      }, function () { p.c = []; });
+    }
+    if (!p.c || p.c.length < 8 || !(last > 0)) return '';
+    var y0 = Date.UTC(new Date().getUTCFullYear(), 0, 1), now = Date.now();
+    function at(ms) { var r = null; for (var i = 0; i < p.c.length; i++) { if (p.c[i][0] <= ms) r = p.c[i][1]; else break; } return r; }
+    var L = [['1W', now - 7 * 864e5], ['1M', now - 30 * 864e5], ['3M', now - 91 * 864e5], ['6M', now - 182 * 864e5], ['YTD', y0 - 1], ['1Y', now - 365 * 864e5]];
+    return '<div class="pm-perfh">' + esc(T('st_perf')) + '</div><div class="pm-perf">' + L.map(function (x) {
+      var b = x[1] >= p.c[0][0] ? at(x[1]) : null, v = b ? (last / b - 1) * 100 : null;
+      return '<span class="' + (v == null ? '' : v >= 0 ? 'up' : 'dn') + '"><b class="pm-num">' + (v == null ? '—' : (v >= 0 ? '+' : '') + v.toFixed(2) + '%') + '</b><small dir="ltr">' + x[0] + '</small></span>';
+    }).join('') + '</div>';
   }
   P.tickers.on(function (s) {
     if (curBox && curBox.isConnected) { var r = curBox.querySelector('.pm-wr[data-s="' + s + '"]'); if (r) paintRow(r, s, true); var a = A.active(); if (a && a.cfg.sym === s) summary(curBox); }
