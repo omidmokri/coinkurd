@@ -1013,7 +1013,7 @@
       var b = x.bar, n = this.bars.length;
       if (n && this.bars[n - 1].t === b.t) this.bars[n - 1] = b; else if (!n || b.t > this.bars[n - 1].t) this.bars.push(b); else return;
       this.tick(x.isNew); emit('tick', this, b, x.closed);
-    } else if (what === 'state') { this.legend(); if (F.state === 'error') this.msg(F.err === 'rate' ? T('noRate', { c: P.quoteOf ? P.quoteOf(this.cfg.sym) : '' }) : F.err === 'tf' ? (P.isPerp && P.isPerp(this.cfg.sym) ? T('perpTf') : (P.inst(this.cfg.sym) || {}).dom ? T('domTf') : T('gmDaily')) : F.err === 'exdown' && P.isPerp && P.isPerp(this.cfg.sym) ? T('perpDown') : F.err === 'exdown' ? T('exNoData', { s: this.cfg.sym, x: P.exName ? P.exName(F.ex) : F.ex }) : T('noData', { s: this.cfg.sym })); }
+    } else if (what === 'state') { this.legend(); if (F.state === 'error') this.msg(F.err === 'rate' ? T('noRate', { c: P.quoteOf ? P.quoteOf(this.cfg.sym) : '' }) : F.err === 'tf' ? (P.isPerp && P.isPerp(this.cfg.sym) ? T('perpTf') : (P.inst(this.cfg.sym) || {}).dom ? T('domTf') : T('gmDaily')) : F.err === 'exdown' && P.isPerp && P.isPerp(this.cfg.sym) ? T('perpDown') : F.err === 'exdown' ? T('exNoData', { s: P.pair ? P.pair(this.cfg.sym) : this.cfg.sym, x: P.isBitstamp && P.isBitstamp(this.cfg.sym) ? 'Bitstamp' : P.exName ? P.exName(F.ex) : F.ex }) : T('noData', { s: this.cfg.sym })); }
   };
   Cell.prototype.fit = function () {
     var n = this.disp.length; if (!n) return;
@@ -1572,7 +1572,7 @@
     var c = this.cfg, F = this.feed, self = this;
     var stc = this.replay ? 'rep' : !F ? 'load' : F.state === 'live' ? 'live' : F.state === 'poll' ? 'poll' : F.state === 'snap' ? 'snap' : F.state === 'error' ? 'err' : 'load';
     var rs = F && F.R && F.R.source ? F.R.source() : '', rsn = rs === 'own' ? T('yourRate') : rs, ref = F && F.R ? ({ ecb: 'ECB', xapi: 'exchange-api' })[F.R.src] || '' : '';
-    var src = F && F.src === 'fx2' ? (P.fx2Source ? P.fx2Source(c.sym) : 'fx') : F && F.src === 'coinbase' ? 'Coinbase' : F && F.src === 'kraken' ? 'Kraken' : F && F.src === 'okx' ? 'OKX' : F && F.src === 'site' ? 'entekhab' + (F.meta && F.meta.src && F.meta.src.label ? ' · ' + esc(F.meta.src.label) : '') : F && F.src === 'tgju' ? 'tgju' : F && (F.src === 'irt' || F.src === 'fiat') ? 'Binance × ' + (rsn || '…') : F && F.src === 'fxr' ? ref : F && F.src === 'bybit' ? 'Bybit' : F && F.src === 'srv' ? 'Binance Futures · entekhab' : F && F.src === 'binancef' ? 'Binance Futures' : F && F.src === 'ratio' ? esc(T('xt_rSrc')) : 'Binance';
+    var src = P.isBitstamp && P.isBitstamp(c.sym) ? 'Bitstamp' : F && F.src === 'fx2' ? (P.fx2Source ? P.fx2Source(c.sym) : 'fx') : F && F.src === 'coinbase' ? 'Coinbase' : F && F.src === 'kraken' ? 'Kraken' : F && F.src === 'okx' ? 'OKX' : F && F.src === 'site' ? 'entekhab' + (F.meta && F.meta.src && F.meta.src.label ? ' · ' + esc(F.meta.src.label) : '') : F && F.src === 'tgju' ? 'tgju' : F && (F.src === 'irt' || F.src === 'fiat') ? 'Binance × ' + (rsn || '…') : F && F.src === 'fxr' ? ref : F && F.src === 'bybit' ? 'Bybit' : F && F.src === 'srv' ? 'Binance Futures · entekhab' : F && F.src === 'binancef' ? 'Binance Futures' : F && F.src === 'ratio' ? esc(T('xt_rSrc')) : 'Binance';
     var I0 = P.inst(c.sym) || {}, isFut = I0.kind === 'fut', adj = isFut && P.futAdj && P.futAdj(c.sym);
     var stTitle = (F && F.src === 'fxr' && F.state === 'snap' ? T('refDaily') : T('st_' + stc)) + (F && F.state === 'snap' && F.at && F.src !== 'fxr' ? ' · ' + fmtT(Math.floor(F.at / 1000)) : '');
     var leg = $('.pm-leg', this.el), bl = this.blind, LS = st.look;
@@ -2360,7 +2360,7 @@
   function symInfo(x) {
     var I = P.inst(x) || {}, k = I.kind, nm = I.name ? (typeof I.name === 'string' ? I.name : I.name[LANG] || I.name.en) : '', g = I.grp || '';
     var d = k === 'usdt' ? coinName(I.base) + ' / Tether' : k === 'xq' ? coinName(I.base) + ' / ' + coinName(I.quote) : k === 'irt' ? coinName(I.base) + ' / ' + T('toman') :
-      k === 'fiat' ? coinName(I.base) + ' / ' + curName(I.quote) : k === 'bs' ? coinName(I.base) + ' / ' + curName('USD') : k === 'fx2' || k === 'fxr' ? curName(I.base) + ' / ' + curName(I.quote) :
+      k === 'fiat' ? coinName(I.base) + ' / ' + curName(I.quote) : k === 'bs' ? coinName(I.base) + ' / ' + (P.fx && P.fx.name ? P.fx.name('USD') : 'USD') : k === 'fx2' || k === 'fxr' ? curName(I.base) + ' / ' + curName(I.quote) :
       k === 'perp' ? (nm || coinName(I.base)) + ' · ' + T('sk_perp') : k === 'fut' ? (nm || coinName(I.base)) + ' · ' + T('sk_fut') :
       k === 'ir' ? (I.quote === 'USD' ? curName('USD') : T('toman')) + ' · ' + T(/fund$/.test(g) ? 'sk_ifund' : 'irFree') : nm || I.base || x;
     var ty = k === 'perp' ? 'sk_perp' : k === 'fut' ? 'sk_fut' : k === 'fx2' || k === 'fxr' ? 'sk_fx' : k === 'ir' ? (g === 'goldfund' || g === 'silverfund' ? 'sk_ifund' : g === 'silver' ? 'sk_silver' : g === 'gold' || g === 'coin' ? 'sk_metal' : g === 'fx' ? 'sk_cur' : 'sk_spot') :
