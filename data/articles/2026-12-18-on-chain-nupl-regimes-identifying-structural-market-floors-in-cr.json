@@ -1,0 +1,658 @@
+{
+ "slug": "2026-12-18-on-chain-nupl-regimes-identifying-structural-market-floors-in-cr",
+ "date": "2026-12-18",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-18T17:04:31+00:00",
+ "cat": "crypto",
+ "level": "intermediate",
+ "markets": [
+  "BTC",
+  "ETH",
+  "SOL"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-17",
+   "close": 44843.37,
+   "chg_1d": 1.83,
+   "chg_1w": -4.43,
+   "chg_1m": -30.95,
+   "chg_1y": -48.0,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-17",
+   "close": 1437.69,
+   "chg_1d": 5.68,
+   "chg_1w": -0.81,
+   "chg_1m": -21.22,
+   "chg_1y": -49.26,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  },
+  {
+   "id": "SOL",
+   "name": "Solana",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-17",
+   "close": 56.11,
+   "chg_1d": 3.5,
+   "chg_1w": -3.24,
+   "chg_1m": -25.38,
+   "chg_1y": -54.48,
+   "source": "Binance SOLUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/SOL_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     1
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     5,
+     4
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "concept",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    7
+   ],
+   [
+    7
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    5
+   ],
+   []
+  ],
+  "terms": [
+   [
+    7
+   ]
+  ],
+  "calcs": [
+   [
+    [
+     {
+      "expr": "44843.37 ÷ (1 - 30.95 ÷ 100)",
+      "result": "64943.33",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "44843.37 - 42000.00",
+      "result": "2843.37",
+      "given": {
+       "stop loss price (USD)": 42000.0
+      }
+     },
+     {
+      "expr": "(44843.37 - 42000.00) ÷ 44843.37 × 100",
+      "result": "6.34",
+      "given": {
+       "stop loss price (USD)": 42000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "50000 × 1.5 ÷ 100",
+      "result": "750",
+      "given": {
+       "hypothetical account size (USD)": 50000.0,
+       "risk per trade (%)": 1.5
+      }
+     },
+     {
+      "expr": "750 ÷ 2843.37",
+      "result": "0.2638",
+      "given": {
+       "risk amount (USD)": 750.0
+      }
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "On-Chain NUPL Regimes: Identifying Structural Market Floors in Crypto Drawdowns",
+   "dek": "Learn how net unrealized profit and loss metrics help professional traders distinguish structural market capitulation from trap rallies during severe cryptocurrency drawdowns.",
+   "sections": [
+    {
+     "h": "Market Context: The 2026 Crypto Drawdown and On-Chain Profit Compression",
+     "t": [
+      "The digital asset market has experienced major price compression, marked by Bitcoin falling over a one-month period by -30.95% to a daily close of 44843.37 on December 17, 2026. Altcoins have endured similar structural drawdowns, with Ethereum posting a one-month decline of -21.22% to reach 1437.69, while Solana dropped -25.38% over the same monthly interval to close at 56.11.",
+      "This severe price decline is compounded by macroeconomic tightening across major global central banks. The Bank of Japan voted 7-2 on Friday to raise its benchmark rate from 1.25 percent to 1.5 percent, following two 0.25 percentage-point hikes in September and June. This decision raised Japanese borrowing costs to their highest level since April 1995, when the central bank lowered its key rate from 1.75 percent to 1 percent, placing further structural pressure on global risk asset liquidity.",
+      "Additionally, elevated short-term volatility is being driven by financial derivative events, including a record $8T equity options expiration and record short interest on BlackRock's ETF. Traders must evaluate whether recent price bounces represent sustainable structural bottoms or fragile technical rebounds within an ongoing macro trend."
+     ]
+    },
+    {
+     "h": "Understanding NUPL: Realized Capitalization vs. Market Capitalization",
+     "t": [
+      "To evaluate structural market floors objectively, quantitative traders rely on analytics, defined as the systematic computational analysis of data or statistics to discover meaningful market patterns.",
+      "Net Unrealized Profit/Loss (NUPL) compares what holders paid for their coins with what those coins are worth today.",
+      "When NUPL generates a positive value, the average market participant is holding an unrealized gain. Conversely, a negative NUPL reading indicates that average market participants are sitting on unrealized losses, serving as an objective boundary between aggregate network profitability and capitulation."
+     ]
+    },
+    {
+     "h": "The Quantitative Research: On-Chain Valuation Metrics and Cycle Phase Detection",
+     "t": [
+      "Empirical studies confirm the predictive utility of on-chain accounting metrics for forecasting market direction. A study demonstrated that combining Boruta feature selection with a CNN-LSTM deep learning model on on-chain metrics achieved an 82.44% accuracy in predicting Bitcoin price direction, with a long-short strategy yielding an annual return of 6654% in backtesting.",
+      "Further research validated these findings, showing that feature selection methods such as Boruta, L1 regression, and Principal Component Analysis combined with neural network models effectively extract directional signals from on-chain data ledgers.",
+      "Academic research in economic theory also highlights the dual nature of digital asset pricing. A study established that while cryptocurrency valuations reflect fundamental net transactional benefits, a significant portion of price variation stems from extrinsic volatility and multiple equilibria.",
+      "Market sentiment is usually considered as a contrarian indicator during extreme bearish drawdowns."
+     ]
+    },
+    {
+     "h": "Mapping the Five NUPL Regimes: From Capitulation to Euphoria",
+     "t": [
+      "On December 5, Bitcoin's NUPL dropped to about -0.20, marking its lowest reading in nearly four years, as 30-day realized losses reached $67 billion.",
+      "Structural market bottoms typically form when prolonged negative NUPL readings coincide with seller exhaustion. Under these conditions, weak-handed holders sell assets at a loss to stronger capital, shifting network ownership to entities willing to hold through macro drawdowns."
+     ]
+    },
+    {
+     "h": "Practical Application: Evaluating Today's BTC On-Chain Figures at $44,843",
+     "t": [
+      "To translate on-chain capitulation signals into a disciplined trading strategy, risk parameters must be calculated carefully before opening position exposure.",
+      "Evaluating Bitcoin at a current market entry price of 44843.37, a trader sets a technical stop loss at 42000.00, positioned below recent market support. The absolute distance to the stop loss is 2843.37, which represents a percentage risk distance of 6.34%.",
+      "The total maximum dollar risk allocated for this trade is $750. Dividing this dollar risk by the absolute price distance of 2843.37 yields a maximum position size of 0.2638 BTC.",
+      "This position sizing methodology ensures that even if price breaks below the capitulation level, total portfolio drawdown remains strictly controlled regardless of market volatility."
+     ]
+    },
+    {
+     "h": "Checklist & Execution Risks: Combining NUPL with SOPR and Volume Confirmation",
+     "t": [
+      "While negative NUPL signals structural undervaluation, relying solely on single on-chain indicators presents execution risks. Traders must confirm on-chain regime shifts alongside volume trends and macro liquidity constraints.",
+      "Macroeconomic policy shifts, such as interest rate hikes by central banks like the Bank of Japan, create ongoing liquidity headwinds that can extend capitulation regimes for months. Furthermore, major derivative events like options expirations can trigger short-term squeeze rallies that fail to establish long-term structural floors."
+     ]
+    }
+   ],
+   "checklist": [
+    "Verify that NUPL has fallen below zero to confirm the market is in aggregate loss state.",
+    "Monitor 30-day realized losses to confirm whether seller capitulation has reached historic levels.",
+    "Assess central bank interest rate decisions to evaluate global macro liquidity headwinds.",
+    "Evaluate derivative market positioning including options expiration volume and ETF short interest.",
+    "Calculate precise position size based on dollar risk parameters before entering market orders."
+   ],
+   "mistakes": [
+    "Mistaking short-term technical bounces during options expiration for permanent structural market bottoms.",
+    "Entering max-size leverage positions upon NUPL crossing into capitulation without defining strict stop-loss levels."
+   ],
+   "terms": [
+    [
+     "Net Unrealized Profit/Loss (NUPL)",
+     "A metric that compares what holders paid for their coins with what those coins are worth today to measure whether holders are in profit or loss."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "رژیم‌های آن‌چین NUPL: شناسایی کف‌های ساختاری بازار در ریزش‌های کریپتو",
+   "dek": "بیاموزید که چگونه مترییک‌های سود و زیان تحقق‌نیافته خالص به معامله‌گران حرفه‌ای کمک می‌کنند تا تسلیم ساختاری بازار را از رالی‌های تله‌ای در طول افت‌های شدید ارزهای دیجیتال تشخیص دهند.",
+   "sections": [
+    {
+     "h": "بافتار بازار: افت کریپتو در سال 2026 و فشرده‌سازی سود آن‌چین",
+     "t": [
+      "بازار دارایی‌های دیجیتال فشرده‌سازی قیمت عمده‌ای را تجربه کرده است، که با افت Bitcoin در یک دوره یک‌ماهه به میزان -30.95% و رسیدن به قیمت پایانی روزانه 44843.37 در 17 دسامبر 2026 مشخص می‌شود. آلت‌کوین‌ها نیز افت‌های ساختاری مشابهی را متحمل شده‌اند؛ به طوری که Ethereum کاهش یک‌ماهه -21.22% را ثبت کرده و به 1437.69 رسیده، در حالی که Solana در همین بازه زمانی ماهانه -25.38% افت کرده و در 56.11 بسته شده است.",
+      "این کاهش شدید قیمت با انقباض کلان اقتصادی در میان بانک‌های مرکزی بزرگ جهان تشدید می‌شود. Bank of Japan روز جمعه با رای 7 به 2 به افزایش نرخ بهره پایه خود از 1.25 درصد به 1.5 درصد رای داد، که پس از دو افزایش 0.25 واحد درصدی در سپتامبر و ژوئن رخ می‌دهد. این تصمیم هزینه‌های استقراض ژاپن را به بالاترین سطح خود از آوریل 1995 رساند، زمانی که بانک مرکزی نرخ کلیدی خود را از 1.75 درصد به 1 درصد کاهش داد و فشار ساختاری بیشتری را بر نقدینگی دارایی‌های ریسکی جهانی وارد کرد.",
+      "علاوه بر این، نوسانات کوتاه‌مدت بالا تحت تاثیر رویدادهای مشتقه مالی، از جمله سررسید اختیارات سهام به ارزش رکورد 8T دلار و رکورد موقعیت‌های short روی ETF شرکت BlackRock است. معامله‌گران باید ارزیابی کنند که آیا جهش‌های قیمتی اخیر نشان‌دهنده کف‌های ساختاری پایدار هستند یا بازگشت‌های فنی شکننده در درون یک روند کلان مداوم."
+     ]
+    },
+    {
+     "h": "درک NUPL: ارزش بازاری تحقق‌یافته در برابر ارزش بازاری",
+     "t": [
+      "برای ارزیابی عینی کف‌های ساختاری بازار، معامله‌گران کمی به آنالیتیکس متکی هستند؛ آنالیتیکس به عنوان تحلیل محاسباتی سیستماتیک داده‌ها یا آمار برای کشف الگوهای باکلام بازار تعریف می‌شود.",
+      "سود/زیان تحقق‌نیافته خالص (NUPL) آنچه را که دارندگان برای کوین‌های خود پرداخت کرده‌اند با ارزش امروز آن کوین‌ها مقایسه می‌کند.",
+      "هنگامی که NUPL یک مقدار مثبت ایجاد می‌کند، میانگین شرکت‌کنندگان بازار دارای سود تحقق‌نیافته هستند. برعکس، خوانش منفی NUPL نشان می‌دهد که میانگین شرکت‌کنندگان بازار بر روی زیان‌های تحقق‌نیافته نشسته‌اند، که به عنوان مرزی عینی بین سودآوری کل شبکه و تسلیم (capitulation) عمل می‌کند."
+     ]
+    },
+    {
+     "h": "تحقیق کمی: مترییک‌های ارزش‌گذاری آن‌چین و تشخیص فاز چرخه",
+     "t": [
+      "مطالعات تجربی کاربرد پیش‌بینی‌کننده مترییک‌های حسابداری آن‌چین را برای پیش‌بینی جهت بازار تایید می‌کنند. یک مطالعه نشان داد که ترکیب انتخاب ویژگی Boruta با مدل یادگیری عمیق CNN-LSTM روی مترییک‌های آن‌چین به دقت 82.44% در پیش‌بینی جهت قیمت Bitcoin دست یافته است، به طوری که یک استراتژی long-short بازده سالانه 6654% را در بک‌تستینگ به دست آورده است.",
+      "تحقیقات بیشتر این یافته‌ها را تایید کرد و نشان داد که روش‌های انتخاب ویژگی مانند Boruta، رگرسیون L1 و تحلیل مولفه‌های اصلی (PCA) همراه با مدل‌های شبکه عصبی به طور موثری سیگنال‌های جهتی را از دفتر کل داده‌های آن‌چین استخراج می‌کنند.",
+      "تحقیقات دانشگاهی در تئوری اقتصادی نیز بر ماهیت دوگانه قیمت‌گذاری دارایی‌های دیجیتال تاکید می‌کند. یک مطالعه اثبات کرد که اگرچه ارزش‌گذاری‌های ارزهای دیجیتال منعکس‌کننده منافع تراکنشی خالص بنیادی است، اما بخش عمده‌ای از تغییرات قیمت از نوسانات بیرونی و تعادل‌های چندگانه ناشی می‌شود.",
+      "سنتیمنت بازار معمولا به عنوان یک اندیکاتور معکوس در طول افت‌های شدید نزولی در نظر گرفته می‌شود."
+     ]
+    },
+    {
+     "h": "ترسیم رژیم‌های پنج‌گانه NUPL: از تسلیم تا سرخوشی",
+     "t": [
+      "در 5 دسامبر، NUPL مربوط به Bitcoin به حدود -0.20 کاهش یافت که پایین‌ترین خوانش آن در تقریباً چهار سال گذشته است، زیرا زیان‌های تحقق‌یافته 30 روزه به 67 میلیارد دلار رسید.",
+      "کف‌های ساختاری بازار معمولا زمانی شکل می‌گیرند که خوانش‌های منفی و طولانی‌مدت NUPL با خستگی فروشندگان همزمان شود. تحت این شرایط، دارندگان کم‌تحمل دارایی‌ها را با زیان به سرمایه‌های قوی‌تر می‌فروشند و مالکیت شبکه را به نهادهایی منتقل می‌کنند که تمایل دارند در طول افت‌های کلان دارایی را نگه دارند."
+     ]
+    },
+    {
+     "h": "کاربرد عملی: ارزیابی ارقام امروز آن‌چین BTC در قیمت $44,843",
+     "t": [
+      "برای ترجمه سیگنال‌های تسلیم آن‌چین به یک استراتژی معاملاتی منضبط، پارامترهای ریسک باید قبل از باز کردن موقعیت معاملاتی به دقت محاسبه شوند.",
+      "با ارزیابی Bitcoin در قیمت ورود فعلی بازار 44843.37، معامله‌گر یک حد زیان (stop loss) فنی را در 42000.00 تنظیم می‌کند که پایین‌تر از حمایت اخیر بازار قرار دارد. فاصله مطلق تا حد زیان 2843.37 است که نشان‌دهنده فاصله ریسک درصدی 6.34% است.",
+      "کل ریسک دلاری تخصیص‌یافته برای این معامله $750 است. تقسیم این ریسک دلاری بر فاصله قیمتی مطلق 2843.37 منجر به حداکثر حجم موقعیت 0.2638 BTC می‌شود.",
+      "این متدولوژی تعیین حجم موقعیت تضمین می‌کند که حتی اگر قیمت به زیر سطح تسلیم بشکند، کل افت سبد سهام صرف نظر از نوسانات بازار کاملاً تحت کنترل باقی می‌ماند."
+     ]
+    },
+    {
+     "h": "چک‌لیست و ریسک‌های اجرا: ترکیب NUPL با SOPR و تایید حجم",
+     "t": [
+      "اگرچه NUPL منفی نشان‌دهنده ارزیابی کمتر از حد ساختاری است، اتکای صرف به اندیکاتورهای منفرد آن‌چین ریسک‌های اجرا را به همراه دارد. معامله‌گران باید تغییرات رژیم آن‌چین را در کنار روندهای حجم و محدودیت‌های نقدینگی کلان تایید کنند.",
+      "تغییرات سیاست‌های کلان اقتصادی، مانند افزایش نرخ بهره توسط بانک‌های مرکزی مانند Bank of Japan، بادهای مخالف نقدینگی مداومی ایجاد می‌کند که می‌تواند رژیم‌های تسلیم را برای ماه‌ها طولانی کند. علاوه بر این، رویدادهای عمده مشتقه مانند سررسید اختیارات می‌توانند باعث رالی‌های فشاری کوتاه‌مدت شوند که در ایجاد کف‌های ساختاری بلندمدت ناموفق هستند."
+     ]
+    }
+   ],
+   "checklist": [
+    "تایید کنید که NUPL به زیر صفر سقوط کرده است تا تایید شود که بازار در وضعیت زیان کلی قرار دارد.",
+    "زیان‌های تحقق‌یافته 30 روزه را زیر نظر بگیرید تا تایید کنید که آیا تسلیم فروشندگان به سطوح تاریخی رسیده است یا خیر.",
+    "تصمیمات نرخ بهره بانک مرکزی را ارزیابی کنید تا بادهای مخالف نقدینگی کلان جهانی را ارزیابی کنید.",
+    "موقعیت‌یابی بازار مشتقات از جمله حجم سررسید اختیارات و موقعیت‌های short در ETF را ارزیابی کنید.",
+    "قبل از ورود به سفارشات بازار، حجم دقیق موقعیت را بر اساس پارامترهای ریسک دلاری محاسبه کنید."
+   ],
+   "mistakes": [
+    "اشتباه گرفتن جهش‌های فنی کوتاه‌مدت در طول سررسید اختیارات با کف‌های دائمی و ساختاری بازار.",
+    "ورود به موقعیت‌های اهرمی با حداکثر حجم به محض عبور NUPL به منطقه تسلیم، بدون تعیین سطوح دقیق حد زیان (stop-loss)."
+   ],
+   "terms": [
+    [
+     "Net Unrealized Profit/Loss (NUPL)",
+     "مترییکی که آنچه را دارندگان برای کوین‌های خود پرداخت کرده‌اند با ارزش امروز آن کوین‌ها مقایسه می‌کند تا سنجش کند که آیا دارندگان در سود هستند یا زیان."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕژێمەکانی NUPL لەسەر زنجیرە (On-Chain): دەستنیشانکردنی زەمینە پێکهاتەیییەکانی بازاڕ لە کاتی دابەزینە بەهێزەکانی کرپتۆدا",
+   "dek": "فێر ببە چۆن پێوەرەکانی قازانج و زیانی پاکی نەهاتوو لەدەست یارمەتی بازرگانانی پیشەگەر دەدەن بۆ جیاکردنەوەی خۆبەدەستەوەدانی پێکهاتەییی بازاڕ لە بەرزبوونەوە تەڵەکان لە کاتی دابەزینە سەختەکانی دراوە دیجیتاڵییەکاندا.",
+   "sections": [
+    {
+     "h": "کۆنتێکستی بازاڕ: دابەزینی کرپتۆ لە ساڵی 2026 و پەستانی قازانج لەسەر زنجیرە",
+     "t": [
+      "بازاڕی داراییە دیجیتاڵییەکان تووشی دابەزینی بەهێزی نرخ بووەتەوە، کە تێیدا Bitcoin لە ماوەی یەک مانگدا بە ڕێژەی -30.95% دابەزیوە بۆ داخرانی ڕۆژانەی 44843.37 لە 17ی کانونی یەکەمی 2026. ئاڵتکۆینەکانیش تووشی دابەزینی پێکهاتەییی هاوشێوە بوونەتەوە، بەجۆرێک Ethereum دابەزینی یەک مانگی بە ڕێژەی -21.22% تۆمارکردووە و گەیشتووەتە 1437.69، لەکاتێکدا Solana لە هەمان ماوەی مانگانەدا بە ڕێژەی -25.38% دابەزیوە و لە 56.11دا داخراوە.",
+      "ئەم دابەزینە سەختەی نرخ هاوکاتە لەگەڵ توندکردنەوەی سیاسەتی نەقدیی ماکرۆئابووری لەلایەن بانکە ناوەندییە سەرەکییەکانی جیهانەوە. بانکی ژاپۆن (Bank of Japan) ڕۆژی هەینی بە دەنگی 7-2 بڕیاریدا ڕێژەی سوودی بنچینەیی لە 1.25 سەددا بۆ 1.5 سەد بەرز بکاتەوە، دوای دوو بەرزکردنەوەی 0.25 خاڵی سەدی لە مانگەکانی ئەیلوول و حوزەیراندا. ئەم بڕیارە تێچووی قەرزکردنی ژاپۆنی بۆ بەرزترین ئاست لە دوای نیسانی 1995ەوە بەرزکردەوە، کاتێک بانکە ناوەندییەکە ڕێژەی سوودی سەرەکی خۆی لە 1.75 سەددا بۆ 1 سەد کەمکردەوە، ئەمەش پەستانی پێکهاتەییی زیاتری خستە سەر نەقدیینەی سەرمایە مەترسیدارەکانی جیهان.",
+      "جگە لەوەش، بەرزبوونەوەی نەوسانی کورتخایەن بەهۆی ڕووداوەکانی وەبەرهێنانی داڕێژراوەوە (derivatives) پەرەی سەندووە، لەوانە بەسەرچوونی گۆڕینەوەی هەڵبژاردەی پشکەکان (equity options) بە بڕی پێوانەیی $8T و ڕێژەی پێوانەیی فۆڕمی شۆرت لەسەر ETFەکەی BlackRock. پێویستە بازرگانان هەڵسەنگاندن بکەن ئایا بەرزبوونەوەکانی دوایی نرخ نوێنەرایەتی بنکەی پێکهاتەییی بەردەوام دەکەن یان ڕاچڵەکینی تەکنیکی لەرزۆکن لە ناو ڕەوتی ماکرۆیی بەردەوامدا."
+     ]
+    },
+    {
+     "h": "تێگەیشتن لە NUPL: سەرمایەدارکردنی بەدیهاتوو لە بەرامبەر سەرمایەدارکردنی بازاڕدا",
+     "t": [
+      "بۆ هەڵسەنگاندنی زەمینە پێکهاتەیییەکانی بازاڕ بە شێوەیەکی بابەتییانە، بازرگانە چەندایەتییەکان (quantitative traders) پشتبەستن بە شیکارییەکان دەبەستن، کە بە شیکاریی کۆمپیوتەریی سیستماتیکیی داتا یان ئامارەکان پێناسە دەکرێت بۆ دۆزینەوەی نموونە بەواتاکانی بازاڕ.",
+      "پێوەری قازانج/زیانی پاکی نەهاتوو لەدەست (NUPL) بەراوردی ئەوە دەکات کە هەڵگران چەندیان داوە بە کۆینەکانیان لەگەڵ ئەوەی ئەو کۆینانە ئۆفەری ئەمڕۆیان چەندە.",
+      "کاتێک NUPL بەهایەکی ئەرێنی دروست دەکات، ناوەندە بەشداربوویەکی بازاڕ خاوەنی قازانجێکی نەهاتوو لەدەستە. بە پێچەوانەوە، خوێندنەوەی نەرێنیی NUPL ئاماژەیە بۆ ئەوەی کە بەشداربووانی ناوەندی بازاڕ زیانی نەهاتوو لەدەستیان هەیە، کە وەک سنوورێکی بابەتیی لە نێوان قازانجدارێتیی گشتیی تۆڕەکە و خۆبەدەستەوەدان (capitulation) خزمەت دەکات."
+     ]
+    },
+    {
+     "h": "تۆژینەوەی چەندایەتی: پێوەرەکانی بەهاداریی سەر زنجیرە و دۆزینەوەی قۆناغەکانی خول",
+     "t": [
+      "تۆژینەوە ئەزموونییەکان بەکارهێنانی پێشبینییکردنی پێوەرەکانی ژمێریاریی سەر زنجیرە (on-chain) بۆ پێشبینیکردنی ئاڕاستەی بازاڕ پشتڕاست دەکەنەوە. توێژینەوەیەک دەریخستووە کە تێکەڵکردنی دیاریکردنی تایبەتمەندیی Boruta لەگەڵ مۆدێلی فێربوونی قووڵی CNN-LSTM لەسەر پێوەرەکانی سەر زنجیرە، دەستکەوتی 82.44%ی ڕاستیی لە پێشبینیکردنی ئاڕاستەی نرخی Bitcoin هەبووە، بە ستراتیژییەکی long-short کە داڕشتنی گەڕانەوەی ساڵانەی 6654%ی لە تاقیکردنەوەی پێشوودا (backtesting) هەبووە.",
+      "توێژینەوەی زیاتر ئەم دۆزراوانەی پشتڕاستکردەوە، کە دەریخست ڕێگەکان لەپێناو هەڵبژاردنی تایبەتمەندی وەک Boruta و پاشەکشەی L1 و شیکاریی پێكهاتەی سەرەکی (PCA) بە تێکەڵکردن لەگەڵ مۆدێلەکانی تۆڕی دەماریدا بە شێوەیەکی کاریگەر سیگناڵە ئاڕاستەیییەکان لە دەفتەری داتاکانی سەر زنجیرە دەردەهێنن.",
+      "توێژینەوە ئەکادیمییەکان لە تیۆریی ئابووریدا سەرنج دەخەنە سەر سروشتی دووفاقیی دیاریکردنی نرخی داراییە دیجیتاڵییەکان. توێژینەوەیەک سەلماندی کە لەکاتێکدا بەهادارییەکانی دراوی دیجیتاڵی ڕەنگدانەوەی دەستکەوتە مامەڵەیییە پاکە بنەڕەتییەکانن، بەشێکی بەرچاو لە گۆڕانی نرخ لە نەوسانی دەرەکی و هاوسەنگییە فرەیییەکانەوە سەرچاوە دەگرێت.",
+      "سۆزی بازاڕ (Market sentiment) بە ئاسایی وەک پێوەرێکی پێچەوانە (contrarian indicator) لە کاتی دابەزینە بەهێزە هیواکەرەکاندا سەیر دەکرێت."
+     ]
+    },
+    {
+     "h": "نەخشەکێشانی پێنج ڕژێمەکەی NUPL: لە خۆبەدەستەوەدانەوە تا خۆشحاڵی",
+     "t": [
+      "لە 5ی کانونی یەکەمدا، NUPLی Bitcoin دابەزی بۆ ننزیکەی -0.20، کە نزمترین خوێندنەوەی خۆی لە ماوەی ننزیکەی چوار ساڵدا تۆمارکرد، کاتێک زیانە بەدیهاتووەکانی 30 ڕۆژە گەیشتنە $67 ملیار.",
+      "زەمینە پێکهاتەیییەکانی بازاڕ بە شێوەیەکی ئاسایی کاتێک دروست دەبن کە خوێندنەوە نەرێنییە درێژخایەنەکانی NUPL هاوكات دەبن لەگەڵ ماندووبوونی فروشیاڕان. لەژێر ئەم مەرجانەدا، هەڵگرە لاوازەکان داراییەکان بە زیان بە سەرمایەی بەهێزتر دەفروشن، کە خاوەندارێتی تۆڕەکە دەگوێزێتەوە بۆ ئەو لایەنانەی وا ئامادەن لە کاتی دابەزینە ماکرۆییەکاندا داراییەکانیان بهێڵنەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی کرداریی: هەڵسەنگاندنی ژمارەکانی ئەمڕۆی BTC لەسەر زنجیرە لە $44,843دا",
+     "t": [
+      "بۆ وەرگێڕانی سیگناڵەکانی خۆبەدەستەوەدانی سەر زنجیرە بۆ ستراتیژییەکی بازرگانیی بەدیسیپلین، پێویستە پارامیتەرەکانی مەترسی بە وردی ئەژمار بکرێن پێش کردنی شوێنی مامەڵەکە.",
+      "لە هەڵسەنگاندنی Bitcoin لە نرخی چوونەژوورەوەی ئێستای بازاڕ کە 44843.37ە، بازرگانێک ستۆپ لۆسێکی (stop loss) تەکنیکی لە 42000.00 دادەنێت، کە لە خوار پشتیوانیی دوایی بازاڕەوە جێگیرکراوە. دووری ڕەها بۆ ستۆپ لۆس بریتییە لە 2843.37، کە ڕێنیشاندەری دووری مەترسیی ڕێژەی سەدیی 6.34%ە.",
+      "تەواوی مەترسیی بەرزترینی دۆلار کە بۆ ئەم مامەڵەیە تەرخانکراوە بریتییە لە $750. دابەشکردنی ئەم مەترسییەی دۆلار بەسەر دووریی نرخی ڕەهای 2843.37دا قەبارەی زۆرترینی پۆزیشنەکە دەدات بە بڕی 0.2638 BTC.",
+      "ئەم میتۆدۆلۆژییەی قەبارەدارکردنی پۆزیشن دڵنیایی دەدات کە لە کاتێکدا نرخ لە خوار ئاستی خۆبەدەستەوەدان بشکێت، دابەزینی گشتیی پۆرتفۆلیۆ بە توندی لەژێر کۆنترۆڵدا دەمێنێتەوە بەبێ گوێدانە نەوسانی بازاڕ."
+     ]
+    },
+    {
+     "h": "لیستی پشکنین و مەترسییەکانی جێبەجێکردن: تێکەڵکردنی NUPL لەگەڵ SOPR و پشتڕاستکردنەوەی قەبارە",
+     "t": [
+      "لە کاتێکدا NUPLی نەرێنی سیگناڵی کەمتەرخەمیی بەهای پێکهاتەیی دەدات، پشتبەستن تەنها بە پێوەرە تاکەکانی سەر زنجیرە مەترسیی جێبەجێکردن دروست دەکات. پێویستە بازرگانان گۆڕانکارییەکانی ڕژێمی سەر زنجیرە لەگەڵ ڕەوتەکانی قەبارە (volume) و سنووردارکردنی نەقدیینەی ماکرۆدا پشتڕاست ببنەوە.",
+      "گۆڕانکاری لە سیاسەتی ماکرۆئابووریدا، وەک بەرزکردنەوەی ڕێژەی سوود لەلایەن بانکە ناوەندییەکانەوە وەک Bank of Japan، پەستانی نەقدیینەی بەردەوام دروست دەکات کە دەتوانێت ڕژێمەکانی خۆبەدەستەوەدان بۆ چەندین مانگ درێژ بکاتەوە. سەرەڕای ئەوەش، ڕووداوە سەرەکییەکانی وەبەرهێنانی داڕێژراو وەک بەسەرچوونی هەڵبژاردەکان (options) دەتوانن ببنە هۆی بەرزبوونەوەی کورتخایەن بەهۆی شۆرت سکیویز کە ناتوانن زەمینەی پێکهاتەییی درێژخایەن دابمەزرێنن."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشتڕاستکردنەوەی ئەوەی NUPL لە خوار سفرەوە دابەزیوە بۆ پشتڕاستکردنەوەی ئەوەی بازاڕ لە دۆخی زیانی گشتیدایە.",
+    "چاودێریکردنی زیانە بەدیهاتووەکانی 30 ڕۆژە بۆ پشتڕاستکردنەوەی ئەوەی ئایا خۆبەدەستەوەدانی فروشیاڕان گەیشتووەتە ئاستی مێژوویی.",
+    "هەڵسەنگاندنی بڕیارەکانی ڕێژەی سوودی بانکی ناوەندی بۆ هەڵسەنگاندنی پەستانەکانی نەقدیینەی ماکرۆیی جیهانی.",
+    "هەڵسەنگاندنی پۆزیشنەکانی بازاڕی داڕێژراو لەوانە قەبارەی بەسەرچوونی هەڵبژاردەکان و ئارەزووی شۆرت لە ETF.",
+    "ئەژمارکردنی قەبارەی وردی پۆزیشن بەپێی پارامیتەرەکانی مەترسیی دۆلار پێش داخڵکردنی فەرمانەکانی بازاڕ."
+   ],
+   "mistakes": [
+    "تێگەیشتنی هەڵە لە ڕاچڵەکینە تەکنیکییە کورتخایەنەکان لە کاتی بەسەرچوونی هەڵبژاردەکاندا وەک زەمینەی هەمیشەییی پێکهاتەییی بازاڕ.",
+    "چوونە ناو پۆزیشنەکانی لیڤریجی بەرزترین قەبارە لە کاتی پەڕینەوەی NUPL بۆ ناو خۆبەدەستەوەدان بەبێ دیاریکردنی ئاستی توندی ستۆپ لۆس."
+   ],
+   "terms": [
+    [
+     "Net Unrealized Profit/Loss (NUPL)",
+     "پێوەرێکە کە بەراوردی ئەوە دەکات کە هەڵگران چەندیان داوە بە کۆینەکانیان لەگەڵ ئەوەی ئەو کۆینانە ئەمڕۆ چەند دەهێنن بۆ پێوانی ئەوەی ئایا هەڵگران لە قازانجدا یان لە زیاندا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-17",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 44843.37 on 2026-12-17; change over 1 day: 1.83%; change over 1 week: -4.43%; change over 1 month: -30.95%; change over 1 year: -48.0%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-18T16:59:49+00:00",
+    "status": 202
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-17",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1437.69 on 2026-12-17; change over 1 day: 5.68%; change over 1 week: -0.81%; change over 1 month: -21.22%; change over 1 year: -49.26%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-18T16:59:50+00:00",
+    "status": 202
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Solana — Binance SOLUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/SOL_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-17",
+   "excerpt": "Solana (USDT), source Binance SOLUSDT daily candles: daily close 56.11 on 2026-12-17; change over 1 day: 3.5%; change over 1 week: -3.24%; change over 1 month: -25.38%; change over 1 year: -54.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-18T16:59:50+00:00",
+    "status": 202
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Japan hikes interest rates to highest level since 1995",
+   "url": "https://www.aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-18T08:44: Japan hikes interest rates to highest level since 1995. The article's own text: Bank of Japan lifts key rate to 1.5 percent amid AI boom and higher energy costs. x whatsapp-stroke copylink google Add Al Jazeera on Google info A Japanese flag flutters at the Bank of Japan headquarters in Tokyo, Japan [File: Shuji Kajiyama/AP Photo] By John Power Published On 18 Dec 2026 18 Dec 2026 Japan’s central bank has raised interest rates to their highest level in three decades as policymakers seek to keep a lid on inflation amid booming AI-related investment, a weak yen and elevated oil prices. The Bank of Japan (BOJ) raised its benchmark rate to 1.5 percent on Friday, its latest step to regularise monetary policy after decades of ultra-low borrowing costs. The BOJ voted 7-2 in favour of lifting the rate from 1.25 percent, following two 0.25 percentage-point hikes in September and June. The decision took Japan’s borrowing costs to their highest since April 1995, when the BOJ lowered its key rate from 1.75 percent to 1 percent. “Japan’s economy has recovered moderately, although some weakness has been seen in part, partly due to the impact of the situation in the Middle East,” the BOJ said in a statement explaining its decision. “Regarding the outlook, Japan’s economy is expected to continue growing moderately. This is because, although the impact of the situation in the Middle East is expected to push down economic activity, the economy is likely to be underpinned…",
+   "checked": {
+    "at": "2026-12-18T16:59:51+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin bounces off morning lows ahead of a record $8T options expiration",
+   "url": "https://cryptobriefing.com/bitcoin-bounces-record-options-expiration/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-18T16:17: Bitcoin bounces off morning lows ahead of a record $8T options expiration. The article's own text: Bitcoin rose over 2% off morning lows near $45K as a record $8T options expiration and record short interest on BlackRock's ETF loom. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); Bitcoin climbed more than 2% off its weakest levels of the morning, recovering as US equities edged higher at the open. The bounce looks fragile. A record $8T equity options expiration is adding volatility risk heading into the weekend, and price data from CoinGecko shows Bitcoin still slightly red on both the day and the week. Building an AI agent or a trading bot? Feed it Crypto Briefing: crypto and stock news as JSON, tagged by asset. Bitcoin traded near $45K, down 0.8% over 24 hours and 1.1% over seven days, according to CoinGecko. That is a recovery from the morning lows. It is not yet a trend change. Ethereum did…",
+   "checked": {
+    "at": "2026-12-18T16:59:50+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "Analytics",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Analytics",
+   "date": "2026-12-13",
+   "excerpt": "Analytics is the systematic computational analysis of data or statistics. It is used for the discovery, interpretation, and communication of meaningful patterns in data, which also falls under and directly relates to the umbrella term, data science. Analytics also entails applying data patterns toward effective decision-making. It can be valuable in areas rich with recorded information; analytics relies on the simultaneous application of statistics, computer programming, and operations research to quantify performance.",
+   "checked": {
+    "at": "2026-12-18T16:59:51+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin’s NUPL falls to its lowest level in nearly four years",
+   "url": "https://cryptobriefing.com/bitcoin-nupl-lowest-level-nearly-four-years/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-18T16:02: Bitcoin’s NUPL falls to its lowest level in nearly four years. The article's own text: Bitcoin's NUPL fell to about -0.20, its lowest in nearly four years, as 30-day realized losses hit $67 billion and holders sit underwater. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); Bitcoin ’s Net Unrealized Profit/Loss metric, or NUPL, has fallen to its lowest reading in nearly four years. The drop means Bitcoin holders, taken as a group, are now sitting on losses. Get stories like this one into your own app as soon as we publish them. Crypto and stock news as JSON, free to start. NUPL works like a mood ring for the whole market. It compares what holders paid for their coins with what those coins are worth today. A positive reading means the average holder is in profit. A negative reading means the average holder is at a loss. The metric hit about -0.20 on December 5, its weakest level since late…",
+   "checked": {
+    "at": "2026-12-18T16:59:50+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Market capitalization",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Market_capitalization",
+   "date": "2026-12-16",
+   "excerpt": "Market capitalization, sometimes referred to as market cap, is the total value of a publicly traded company's outstanding common shares owned by stockholders.",
+   "checked": {
+    "at": "2026-12-18T16:59:51+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Deep learning for Bitcoin price direction prediction: models and trading strategies empirically compared",
+   "url": "https://doi.org/10.1186/s40854-024-00643-1",
+   "publisher": "Financial Innovation",
+   "authors": [
+    "Oluwadamilare Omole",
+    "David L. Enke"
+   ],
+   "date": "2024",
+   "cited_by": 99,
+   "excerpt": "This paper applies deep learning models to predict Bitcoin price directions and the subsequent profitability of trading strategies based on these predictions. The study compares the performance of the convolutional neural network–long short-term memory (CNN–LSTM), long- and short-term time-series network, temporal convolutional network, and ARIMA (benchmark) models for predicting Bitcoin prices using on-chain data. Feature-selection methods—i.e., Boruta, genetic algorithm, and light gradient boosting machine—are applied to address the curse of dimensionality that could result from a large feature set. Results indicate that combining Boruta feature selection with the CNN–LSTM model consistently outperforms other combinations, achieving an accuracy of 82.44%. Three trading strategies and three investment positions are examined through backtesting. The long-and-short buy-and-sell investment approach generated an extraordinary annual return of 6654% when informed by higher-accuracy price-direction predictions. This study provides evidence of the potential profitability of predictive models in Bitcoin trading.",
+   "checked": {
+    "at": "2026-12-18T16:59:51+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Bitcoin price direction prediction using on-chain data and feature selection",
+   "url": "https://doi.org/10.1016/j.mlwa.2025.100674",
+   "publisher": "Machine Learning with Applications",
+   "authors": [
+    "Ritwik Dubey",
+    "David L. Enke"
+   ],
+   "date": "2025",
+   "cited_by": 30,
+   "excerpt": "Bitcoin is the most traded cryptocurrency by volume and market cap. A number of scholars have directed their research towards characterizing Bitcoin’s speculative behavior using a myriad of techniques such as technical analysis, price regression, and direction classification. For this work, research is conducted using the relatively nascent technique of on-chain data analysis. The goal of this research is to evaluate Bitcoin’s on-chain data in predicting future price direction. First, a classification process of on-chain data features that helps the reader understand their relevance is proposed. To address the curse of dimensionality, feature selection algorithms such as L1 regression, Boruta, and the dimensionality reduction algorithm Principal Component Analysis (PCA) are utilized. The research then explores advanced neural networks for next day price direction prediction, including the Convolutional Neural Network-Long-Short Term Memory (CNN-LSTM) and the Temporal Convolutional Network (TCN). Neural network models and trading strategies are then compared based on their return statistics. A comparative analysis of feature selection, learning model performance, and trading strategy performance is also conducted. Results from the research show that the Boruta feature selection algorithm combined with the CNN-LSTM model performs best compared to other combinations with a…",
+   "checked": {
+    "at": "2026-12-18T16:59:51+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Equilibrium Bitcoin Pricing",
+   "url": "https://doi.org/10.1111/jofi.13206",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Bruno Biais",
+    "Christophe Bisière",
+    "Matthieu Bouvard"
+   ],
+   "date": "2023",
+   "cited_by": 324,
+   "excerpt": "We offer a general equilibrium analysis of cryptocurrency pricing. The fundamental value of the cryptocurrency is its stream of net transactional benefits, which depend on its future prices. This implies that, in addition to fundamentals, equilibrium prices reflect sunspots. This in turn implies multiple equilibria and extrinsic volatility, that is, cryptocurrency prices fluctuate even when fundamentals are constant. To match our model to the data, we construct indices measuring the net transactional benefits of Bitcoin. In our calibration, part of the variations in Bitcoin returns reflects changes in net transactional benefits, but a larger share reflects extrinsic volatility.",
+   "checked": {
+    "at": "2026-12-18T16:59:51+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Market sentiment",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Market_sentiment",
+   "date": "2026-11-28",
+   "excerpt": "Market sentiment, also known as investor attention, is the general prevailing attitude of investors as to anticipated price development in a market. This attitude is the accumulation of a variety of fundamental and technical factors, including price history, economic reports, seasonal factors, and national and world events. If investors expect upward price movement in the stock market, the sentiment is said to be bullish. On the contrary, if the market sentiment is bearish, most investors expect downward price movement. Market participants who maintain a static sentiment, regardless of market conditions, are described as permabulls and permabears respectively. Market sentiment is usually considered as a contrarian indicator: what most people expect is a good thing to bet against. Market sentiment is used because it is believed to be a good predictor of market moves, especially when it is more extreme. Very bearish sentiment is usually followed by the market going up more than normal, and vice versa. A bull market refers to a sustained period of either realized or expected price rises, whereas a bear market is used to describe when an index or stock has fallen 20% or more from a recent high for a sustained length of time.",
+   "checked": {
+    "at": "2026-12-18T16:59:51+00:00",
+    "status": 200
+   },
+   "n": 12
+  }
+ ],
+ "words": 776,
+ "read_min": 4,
+ "check": {
+  "supported": 18,
+  "partial": 8,
+  "unsupported": 4,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
