@@ -1,4 +1,5 @@
-/* entekhab.net — /market/ workspace. Dark, orange accent (#f7931a), the site's line/card colours. */
+/* entekhab.net — /market/ workspace. Dark, orange accent (#f7931a), the site's line/card colours.
+   Author: Omid Dabbaghchi Mokri */
 .pm-page{max-width:none!important;padding:6px 8px 24px!important;font-family:Vazirmatn,system-ui,sans-serif;color:#f2f2ee}
 .pm-head{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .pm-head h1{font-size:1.25rem;margin:0;font-weight:900;letter-spacing:-.01em}
@@ -1642,3 +1643,5 @@ html.pm-mob #pro .pm-li>.pm-la{flex:0 1 auto}
 .pm-spanel:has(>.pm-sin>.pm-wl){overflow:hidden}.pm-sin:has(>.pm-wl){flex:1 1 auto;min-height:0;display:flex;flex-direction:column}.pm-sin:has(>.pm-wl)>*{flex:0 0 auto}.pm-sin>.pm-wl{flex:1 1 auto;min-height:60px;overflow-y:auto;overscroll-behavior:contain}.pm-sin>.pm-wsum{max-height:55%;overflow-y:auto}
 /* symbol search: the sources picker wraps instead of being clipped */
 @media (min-width:640px){.pm-ss .pm-sscat{flex-wrap:wrap;overflow:visible;row-gap:6px}}
+/* TradingView's drawing settings: Template, Cancel and Ok stay at the bottom while a long Style tab scrolls */
+#pro .pm-tvdlg .pm-dset>.pm-row:last-child{position:sticky;bottom:-10px;z-index:2;margin:12px -12px -10px;padding:10px 12px 12px;background:#131315;border-top:1px solid rgba(255,255,255,.08)}#pro.pm-light .pm-tvdlg .pm-dset>.pm-row:last-child{background:#fff;border-top-color:rgba(0,0,0,.1)}
