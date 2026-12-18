@@ -1602,7 +1602,7 @@
   var LEGF = (function () { try { return localStorage.getItem('ek_legfold') === '1'; } catch (e) { return false; } })();
   Cell.prototype.legendInds = function (idx) {
     var box = this.legInds; if (!box) return;
-    var self = this, html = '', VALS = [], SIG = [], VU = {}, PG = {}, nM = 0;
+    var self = this, html = '', VALS = [], SIG = [], VU = {}, PG = {}, nM = 0, DW = this.dwVals = {};
     this.cfg.inds.forEach(function (x, j) {
       var D = I.DEF[x.id], rec = self.series[x.u], v = self.lastVals && self.lastVals[x.u];
       var slOn = function (k, g) { var v = x.st && x.st[k]; return v === 1 || (v !== 0 && !!g); }, name = statusName(x, slOn('si', st.look.iInp)), vals = '';
@@ -1613,6 +1613,7 @@
         if (D.leg) vals = D.leg.map(function (k) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val)) return ''; var col = k === 'v' ? I.kvolRgba(v.base[i], 1) : (v.col[k] && v.col[k][i]) || '#9ca3af'; return '<b style="color:' + col + '">' + P.fmtV(val) + '</b>'; }).join(' ');
         else vals = rec.keys.map(function (k, q) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val) || (D.sparse && D.sparse[k])) return ''; var PQ = D.tvb ? plotSt(x, D, q) : null; if (PQ && PQ.h) return ''; var col = PQ && D.plots[q][1] !== 'hist' ? PQ.c : D.plots[q][2] || '#9ca3af'; return '<b style="color:' + col + '">' + (x.id === 'vol' && k === 'vol' ? P.fmtV(val) : Math.abs(val) >= 1000 || D.pane !== true ? self.fmt(val) : val.toFixed(2)) + '</b>'; }).join(' ');
       }
+      DW[x.u] = vals;   /* the Data window shows every value, as TradingView's, even when the legend hides them */
       if (!slOn('sv', st.look.iVals) && !(rec && rec.pend && !rec.pine && !x.off)) vals = ''; if (!st.look.iTitle) name = ''; if (rec && rec.pine && rec.spot && !x.off) vals += ' <span class="pm-mute" title="' + esc(T('oursSpotH', { s: rec.spot })) + '">' + esc(T('oursSpot')) + '</span>';   /* the «spot» tag stays even with values off */   /* «not ready yet» shows even with values off */
       /* an indicator drawn in its own pane (RSI, MACD, «our» oscillators): its row sits at the top of that pane, as in TradingView */
       var pk = rec && !x.off && rec.pane > 0 ? rec.pane : 0;
