@@ -13,7 +13,7 @@
     channel: { n: 3 }, rect: { n: 2 }, circle: { n: 2 }, fib: { n: 2 }, fibext: { n: 3 }, gann: { n: 2 }, pitch: { n: 3 },
     text: { n: 1 }, measure: { n: 2 }, long: { n: 1 }, short: { n: 1 }, brush: { n: -1 },
     /* n: anchors to click; -1 a free-hand stroke; -2 click point after point, click the last point again to finish */
-    info: { n: 2 }, angle: { n: 2 }, cross: { n: 1 }, regress: { n: 2 }, flat: { n: 3 }, disjoint: { n: 4 },
+    info: { n: 2 }, angle: { n: 2 }, cross: { n: 1 }, regress: { n: 2 }, flat: { n: 3 }, disjoint: { n: 3 },
     schiff: { n: 3 }, mschiff: { n: 3 }, inside: { n: 3 },
     fibch: { n: 3 }, fibtz: { n: 2 }, fibfan: { n: 2 }, fibtime: { n: 3 }, fibcirc: { n: 2 }, fibspiral: { n: 2 }, fibarc: { n: 2 }, fibwedge: { n: 3 }, pitchfan: { n: 3 },
     gannbox: { n: 2 }, gannsqf: { n: 2 }, gannsq: { n: 2 },
@@ -255,15 +255,42 @@
     if (u && lo) g.ops.unshift({ t: 'pl', p: [[u.p[0], u.p[1]], [u.p[2], u.p[3]], [lo.p[2], lo.p[3]], [lo.p[0], lo.p[1]]], fill: 0.07, nostroke: 1 });
     LAB_(g, iso('σ ' + D.o.fmt(sd) + ' · ×' + dv), x1 + 6, U[1].y, { align: 'left' });
   };
+  /* TradingView's Flat top/bottom and Disjoint channel: Extend none, left, right or both (the two lines share the
+     same ends, so the background stays a true band), the line ends, Prices at the corners, text along line #1 */
+  function ext2(A, B, md, W) {
+    var dx = B.x - A.x, sl = dx ? (B.y - A.y) / dx : 0, dir = dx >= 0 ? 1 : -1, xs = A.x, xe = B.x;
+    if (dx && (md === 2 || md === 3)) xs = dir > 0 ? -W : 2 * W;
+    if (dx && (md === 1 || md === 2)) xe = dir > 0 ? 2 * W : -W;
+    return [xs, A.y + sl * (xs - A.x), xe, A.y + sl * (xe - A.x)];
+  }
+  function chan2(D, d, g, s, A, B, C, E, prc, W) {
+    var md = s.l && s.r ? 2 : s.r ? 1 : s.l ? 3 : 0, t1 = ext2(A, B, md, W); L(g, t1[0], t1[1], t1[2], t1[3]); g.ends = [t1];
+    if (!ok(C) || !ok(E)) return;
+    var t2 = ext2(C, E, md, W); L(g, t2[0], t2[1], t2[2], t2[3]); g.ends.push(t2);
+    g.ops.unshift({ t: 'pl', p: [[t1[0], t1[1]], [t1[2], t1[3]], [t2[2], t2[3]], [t2[0], t2[1]]], fill: 0.08, nostroke: 1 });
+    if (!s.pv) return;
+    /* each price sits beside its own point, outside the channel's ends, so it never covers the text along line #1 */
+    var fs = s.pvf || 12, pc = /^#[0-9a-f]{6}$/i.test(s.pvc || '') ? s.pvc : (s.c || DEF.c);
+    [[A, prc[0], B], [B, prc[1], A], [C, prc[2], E], [E, prc[3], C]].forEach(function (z) {
+      if (z[1] == null || !isFinite(z[1])) return; var lf = z[0].x <= z[2].x;
+      g.ops.push({ t: 'txt', s: iso(D.o.fmt(z[1])), x: z[0].x + (lf ? -8 : 8), y: z[0].y, c: pc, fs: fs, tv: 1, b: !!s.pvb, it: !!s.pvi, align: lf ? 'right' : 'left' });
+    });
+  }
   GEO.flat = function (D, d, g, P, W, H, s) {
-    var a = P[0], b = P[1], c = P[2]; if (!ok(a) || !ok(b)) return; var m = s.r ? 1 : 0; RAY(g, a, b, m, W, H); if (!ok(c)) return;
-    var xe = m ? W : b.x; L(g, a.x, c.y, xe, c.y);
-    var top = RAY({ ops: [] }, a, b, m, W, H) || { p: [a.x, a.y, b.x, b.y] };
-    g.ops.unshift({ t: 'pl', p: [[top.p[0], top.p[1]], [top.p[2], top.p[3]], [xe, c.y], [a.x, c.y]], fill: 0.08, nostroke: 1 });
+    var a = P[0], b = P[1], c = P[2]; if (!ok(a) || !ok(b)) return;
+    var C = ok(c) ? { x: a.x, y: c.y } : null, E = ok(c) ? { x: b.x, y: c.y } : null, q = d.pts;
+    chan2(D, d, g, s, a, b, C, E, [q[0].p, q[1].p, q[2] && q[2].p, q[2] && q[2].p], W);
   };
-  GEO.disjoint = function (D, d, g, P, W, H) {
-    var a = P[0], b = P[1], c = P[2], e = P[3]; if (!ok(a) || !ok(b)) return; L(g, a.x, a.y, b.x, b.y); if (!ok(c)) return;
-    if (ok(e)) { L(g, c.x, c.y, e.x, e.y); g.ops.unshift({ t: 'pl', p: [[a.x, a.y], [b.x, b.y], [e.x, e.y], [c.x, c.y]], fill: 0.08, nostroke: 1 }); }
+  GEO.disjoint = function (D, d, g, P, W, H, s) {
+    /* the second line is the first one's mirror: it starts at point #3 and runs as long, its price moving the other way
+       (a drawing made earlier with a free fourth point keeps it) */
+    var a = P[0], b = P[1], c = P[2], q = d.pts; if (!ok(a) || !ok(b)) return;
+    var e = P[3], pe = q[3] ? q[3].p : null;
+    if (ok(c) && !q[3]) {
+      pe = q[2].p - (q[1].p - q[0].p); e = D.toPx({ t: q[2].t + (q[1].t - q[0].t), p: pe });
+      if (!ok(e)) e = { x: c.x + (b.x - a.x), y: c.y - (b.y - a.y) };
+    }
+    chan2(D, d, g, s, a, b, c, e, [q[0].p, q[1].p, q[2] && q[2].p, pe], W);
   };
 
   /* ---- pitchforks: Andrews (in pitch above), Schiff, modified Schiff, inside */
@@ -1284,7 +1311,7 @@
   var CHLV = [[-0.25, 0], [0, 1], [0.25, 0], [0.5, 1], [0.75, 0], [1, 1], [1.25, 0]];
   function chanLv(s) {
     var L = Array.isArray(s.cl) && s.cl.length === CHLV.length ? s.cl : null;
-    return CHLV.map(function (z, i) { var o = L ? L[i] || {} : {}; return { v: o.v != null && isFinite(o.v) ? +o.v : z[0], on: o.on != null ? !!o.on : !!z[1], c: o.c || null, w: o.w || null, d: o.d != null ? o.d : (z[0] === 0.5 ? 1 : null) }; });
+    return CHLV.map(function (z, i) { var o = L ? L[i] || {} : {}; return { v: o.v != null && isFinite(o.v) ? +o.v : z[0], on: o.on != null ? !!o.on : !!z[1], c: o.c || null, a: o.a != null && isFinite(o.a) && +o.a < 1 ? Math.max(0, +o.a) : null, w: o.w || null, d: o.d != null ? o.d : (z[0] === 0.5 ? 1 : null) }; });
   }
   P.CHLV = CHLV; P.chanLv = chanLv;
   /* ---------------------------------------------------------------- derived geometry of a drawing (data space → pixels) */
@@ -1319,7 +1346,7 @@
         return [xs, P0.y + sl * (xs - P0.x), xe, P0.y + sl * (xe - P0.x)];
       }
       g.mid = []; g.clv = [];
-      CL.forEach(function (L) { if (!L.on) return; var l = cseg(L.v); if (l) { g.clv.push({ l: l, v: L.v, c: L.c, w: L.w, d: L.d }); g.hitl.push(l); } });
+      CL.forEach(function (L) { if (!L.on) return; var l = cseg(L.v); if (l) { g.clv.push({ l: l, v: L.v, c: L.c, a: L.a, w: L.w, d: L.d }); g.hitl.push(l); } });
       var l0 = cseg(0), l1 = cseg(1);
       if (l0 && l1 && s.f !== false) g.polys.push([[l0[0], l0[1]], [l0[2], l0[3]], [l1[2], l1[3]], [l1[0], l1[1]]]);
       if (l0) g.hitl.push(l0); if (l1) g.hitl.push(l1);
@@ -1401,10 +1428,11 @@
       ctx.save(); ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(Sc.x, Sc.y); ctx.arc(Sc.x, Sc.y, Sc.r, Sc.a0, Sc.a0 + Sc.da, Sc.da < 0); ctx.closePath(); ctx.fill(); ctx.restore();
     }
     if (g.ops) runOps(ctx, g, col, lw, s.d, s);
+    if (g.ends) g.ends.forEach(function (l) { if (s.le === 1) endArrow(ctx, l[0], l[1], l[2], l[3], lw, col); if (s.re === 1) endArrow(ctx, l[2], l[3], l[0], l[1], lw, col); });
     var fa = s.fo != null ? +s.fo : k === 'channel' ? 0.2 : 0.07, fcol = /^#[0-9a-f]{6}$/i.test(s.fc || '') ? s.fc : (s.c || DEF.c);
     g.polys.forEach(function (pl) { ctx.fillStyle = rgba(fcol, fa); ctx.beginPath(); pl.forEach(function (p, i) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.fill(); });
     g.lines.forEach(function (l) { ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); ctx.stroke(); });
-    if (g.clv) g.clv.forEach(function (L) { var l = L.l; ctx.save(); ctx.strokeStyle = L.c || col; ctx.lineWidth = L.w || lw; dash(ctx, L.d != null ? L.d : s.d); ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); ctx.stroke(); ctx.restore(); });
+    if (g.clv) g.clv.forEach(function (L) { var l = L.l; ctx.save(); ctx.strokeStyle = L.a != null ? rgba(L.c || s.c || DEF.c, L.a) : (L.c || col); ctx.lineWidth = L.w || lw; dash(ctx, L.d != null ? L.d : s.d); ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); ctx.stroke(); ctx.restore(); });
     if (g.half) { ctx.save(); ctx.globalAlpha = 0.75; g.half.forEach(function (l) { ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); ctx.stroke(); }); ctx.restore(); }
     if (g.mid) { ctx.save(); ctx.setLineDash([4, 4]); ctx.globalAlpha = 0.7; g.mid.forEach(function (l) { ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); ctx.stroke(); }); ctx.restore(); }
     if (k === 'arrow' && g.lines.length) {
@@ -1413,7 +1441,7 @@
     }
     if (LX[k]) lineX(this, ctx, d, g, s, col, lw, selected || hovered);
     /* TradingView writes a parallel channel's text along its first line, top-left by default */
-    else if (k === 'channel' && s.x) lineX(this, ctx, d, g, { x: s.x, th: s.th || 'l', tv: s.tv, fs: s.fs, bo: s.bo, ti: s.ti, tc: s.tc, c: s.c, sts: [] }, col, lw, false);
+    else if ((k === 'channel' || k === 'flat' || k === 'disjoint') && s.x) lineX(this, ctx, d, g, { x: s.x, th: s.th || 'l', tv: s.tv, fs: s.fs, bo: s.bo, ti: s.ti, tc: s.tc, c: s.c, sts: [] }, col, lw, false);
     if (k === 'hline' || k === 'hray') {
       var y = g.px[0].y; if (y != null && s.x) { ctx.setLineDash([]); label(ctx, s.x, k === 'hray' ? g.px[0].x + 4 : 8, y - 12, rgba(col, 0.9), '#0b0b0c'); }
     }
@@ -1883,7 +1911,7 @@
     var st = (this.o.styleFor && this.o.styleFor(k)) || {};
     var s = { c: st.c || (k === 'measure' || k === 'prange' || k === 'drange' ? '#2962ff' : k === 'fib' || k === 'fibext' ? '#787b86' : DEF.c), w: st.w || DEF.w, d: st.d != null ? st.d : (k === 'fib' || k === 'fibext' ? 1 : 0) };
     /* the rest of a tool's saved default — fill, extensions, levels, text size, TradingView's options — comes along with it */
-    ['f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'ml', 'mc', 'mw', 'md', 'fl', 'tl', 'lw', 'ld', 'rv', 'pr', 'lvs', 'lm', 'lh', 'lvv', 'bo', 'ti', 'tv', 'th', 'pfl', 'pex', 'ps', 'gp', 'gt', 'gll', 'glr', 'glt', 'glb', 'f2', 'fo2', 'gan', 'gac', 'gql', 'gqf', 'gqa', 'rr', 'pbr', 'gfl', 'gfb', 'po', 'fcs', 'fx2', 'fxa', 'bpa', 'et', 'eb', 'bd', 'bdc', 'bdw', 'lt', 'lfs', 'lb', 'lbc', 'fc', 'sts', 'gfo', 'avw', 'vpo'].forEach(function (x) { if (st[x] !== undefined) s[x] = st[x]; });
+    ['f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'ml', 'mc', 'mw', 'md', 'fl', 'tl', 'lw', 'ld', 'rv', 'pr', 'lvs', 'lm', 'lh', 'lvv', 'bo', 'ti', 'tv', 'th', 'pfl', 'pex', 'ps', 'gp', 'gt', 'gll', 'glr', 'glt', 'glb', 'f2', 'fo2', 'gan', 'gac', 'gql', 'gqf', 'gqa', 'rr', 'pbr', 'gfl', 'gfb', 'po', 'fcs', 'fx2', 'fxa', 'bpa', 'et', 'eb', 'bd', 'bdc', 'bdw', 'lt', 'lfs', 'lb', 'lbc', 'fc', 'sts', 'gfo', 'avw', 'vpo', 'le', 're', 'pv', 'pvc', 'pvf', 'pvb', 'pvi'].forEach(function (x) { if (st[x] !== undefined) s[x] = st[x]; });
     if (k === 'text') s.x = '';
     if (k === 'emoji') { s.x = (this.o.emoji && this.o.emoji()) || '\u2B50'; s.fs = 26; }
     if (k === 'barpat') s.c = st.c || '#2962ff'; if (k === 'table') s.tb = [['', '', ''], ['', '', ''], ['', '', '']];
