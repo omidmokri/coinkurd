@@ -4328,7 +4328,7 @@
       '<div class="pm-bot"><div class="pm-ranges" id="pm-ranges"></div><button type="button" class="pm-ib" id="pm-go" title="' + esc(T('goTo')) + '">' + ic('cal') + '</button>' +
         '<button type="button" class="pm-ib pm-penb" id="pm-pen" title="' + esc(T('drawing')) + '">' + ic('pen') + '</button><button type="button" class="pm-ib pm-thb" id="pm-theme"></button>' +
         /* TradingView's bottom tabs: the screener, the script editor and the strategy tester open from the same row */
-        '<span class="pm-btabs" role="tablist"><button type="button" class="pm-tb" id="pm-bt-scr">' + ic('tpl') + '<span class="pm-hide-s">' + esc(T('screener')) + '</span></button>' +
+        '<span class="pm-btabs" role="tablist"><button type="button" class="pm-tb" id="pm-bt-scr">' + ic('tpl') + '<span class="pm-hide-s">' + esc(T('screenerBtn')) + '</span></button>' +
         (P.pedit ? '<button type="button" class="pm-tb" id="pm-bt-ed">' + ic('code') + '<span class="pm-hide-s">' + esc(T('scriptEd')) + '</span></button>' : '') +
         '<button type="button" class="pm-tb" id="pm-bt-st">' + ic('long') + '<span class="pm-hide-s">' + esc(T('tester')) + '</span></button></span><span class="pm-grow"></span>' +
         /* language and currency sit with the clock (the visitor's own settings); first in the row on phones */
