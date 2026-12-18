@@ -11,7 +11,7 @@
 //   7. markets TradingView names outside the exchanges: CRYPTOCAP totals and dominance, US indices and ETFs, BTC
 //      network data, MVRV, XBT, 1000SHIB-style coins and A/B ratio tickers
 //   8. a script's own function named like its own type or a library alias: the function gets a new name (__f)
-export const CORE_VER = '2026-12-16g';   // a new one makes the server check the vault's failing scripts again
+export const CORE_VER = '2026-12-18a';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 1 + 2: own functions only block a rename; v5 reserved names
   ["  const ren = (s, from, to) => own.has(from) ? s : s.replace(",
@@ -237,9 +237,14 @@ export const CORE_FIXES = [
    // a pivot_var name: where his own name stands (his names become x, that one P, values 0) and whether a function of that name was found late
    + "function varWhere(n, code) {\n  const b = /_var$/.test(n) ? n.slice(0, -4) : ''; if (!b || typeof code !== 'string') return '';\n  const late = globalThis.__pinLate, o = Array.isArray(late) ? ' late=' + late.length + (late.includes(b) ? '*' : '') : '';\n  const re = new RegExp('(^|[^\\\\w.])' + b + '\\\\b'), hs = [], L = code.split('\\n');\n  for (let i = 0; i < L.length && hs.length < 14; i++) {\n    const x = L[i].replace(/\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*'/g, '\"\"').replace(/\\/\\/.*$/, '');\n    if (!re.test(x)) continue;\n    hs.push((i + 1) + 'i' + (L[i].length - L[i].trimStart().length) + ':' + x.replace(/\\b\\d[\\d.]*(?:e[-+]?\\d+)?\\b/gi, '0').replace(/[A-Za-z_][\\w.]*/g, w => w === b ? 'P' : w.startsWith(b + '.') ? 'P.' + (/^(new|copy)$/.test(w.slice(b.length + 1)) ? w.slice(b.length + 1) : 'x') : (FEAT_NS.test(w) || FEAT_WORDS.has(w) || OLD_NAMES.has(w) || SHAPE_KW.has(w) ? w : 'x')).replace(/\\s+/g, ' ').trim().slice(0, 36));\n  }\n  return o + ' L=' + hs.join(' | ');\n}\n"
    // a runtime message: the engine's own names in it (never a name of the script's)
-   + "function rtTokens(msg, code, LIBS) {\n"
+   + "function rtTokens(msg, code, LIBS, st) {\n"
    + "  const o = []; for (const m of String(msg).matchAll(/['\"`(]([A-Za-z_$][\\w$.]{0,40})['\"`)]|\\b([A-Za-z_$][\\w$.]{1,40}) is not/g)) { const t = m[1] || m[2]; if (o.length > 5) break;\n"
    + "    const re = new RegExp('(^|[^\\\\w.$])' + t.replace(/[.$]/g, '\\\\$&') + '\\\\b'); o.push(re.test(code) ? 'own' : [...LIBS.values()].some(c => re.test(c)) ? 'libname' : 'eng:' + t.replace(/[$]/g, 'S')); }\n"
+   + "  { const rd = /reading '(\\d{1,5})'/.exec(String(msg)); if (rd) o.push('idx=' + rd[1]); }\n"
+   + "  // where it stopped: the engine's own function names on the stack; a name of his own shows only as own\n"
+   + "  for (const f of String(st || '').split('\\n').slice(1, 8)) { const fm = /^\\s*at (?:new |async )?([A-Za-z_$][\\w$.<>]{0,60}) \\(/.exec(f); if (!fm || o.length > 12) continue;\n"
+   + "    const b = fm[1].split('.').pop().replace(/[<>]/g, ''); if (!b || b === 'eval') continue;\n"
+   + "    o.push(new RegExp('(^|[^\\\\w.$])' + b.replace(/[$]/g, '\\\\$&') + '\\\\b').test(code) ? 'f:own' : 'f:' + fm[1].replace(/[$<>]/g, 'S')); }\n"
    + "  return o.length ? 'rt ' + o.join(' ') : undefined;\n}\n"
    + "export function libPatch(src) {"],
   ["  if (resolver && pt.setImportResolver) pt.setImportResolver(async (path, info) => libPatch(await resolver(path, info)));",
@@ -253,7 +258,7 @@ export const CORE_FIXES = [
    + "      else if (e.method && /^(array|matrix|map)\\.\\w+$/.test(String(e.method))) { const f = String(e.method).split('.')[1], hits = [];\n"
    + "        code.split('\\n').forEach((x, i) => { if (new RegExp('[.]' + f + '\\\\s*\\\\(').test(x.replace(/\\/\\/.*$/, ''))) hits.push(i + 1); });\n"
    + "        e.shape = 'calls=' + hits.length + ' ' + hits.slice(0, 4).map(i => i + ':' + shapeAt(code, i).slice(0, 55)).join(' | '); }\n"
-   + "      else e.shape = rtTokens(msg, code, LIBS); } catch { } }"],
+   + "      else e.shape = rtTokens(msg, code, LIBS, e.stack); } catch { } }"],
   // 8. request.security on a timeframe the site has no candles for (3M, 6M, 12M, 2W, 2D, 90): made from the nearest
   //    one it has, on TradingView's calendar (quarters start in January, April, July, October); a bar still forming
   //    keeps its real close time, so it counts as not yet closed
