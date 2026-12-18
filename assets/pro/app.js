@@ -190,7 +190,7 @@
       /* owner 2026-12-05: the site opens on the Retro Trading look, and the events under the chart are the dollar's
          own red ones. Both stay the visitor's to change (settings → appearance, and the chips in the calendar panel);
          this is only where a chart starts for someone who has not set anything yet. */
-      ev: { on: 1, imp: ['H'], cur: ['USD'] }, keep: 0, magnet: 0, sound: 1, saver: null, name: '', look: look0() };
+      ev: { on: 1, imp: ['H'], cur: ['USD'] }, keep: 0, magnet: 0, mg0: 1, sound: 1, saver: null, name: '', look: look0() };
   }
   function tpSane(t) {                              /* box size (0 = automatic ATR 14), reversal boxes, lines */
     var o = {}, b = +t.box, r = t.rev | 0, l = t.lines | 0;
@@ -229,7 +229,8 @@
     if (Array.isArray(s.fav) && (s.fv === 2 || s.fav.join() !== '1s,5s,15s,1m,5m,15m,1h,4h,1d,1w')) { var f = s.fav.filter(function (x) { return typeof x === 'string' && P.parseTF(x); }).slice(0, 40); o.fav = f; }
     if (s.ev && typeof s.ev === 'object') { o.ev.on = s.ev.on ? 1 : 0; if (Array.isArray(s.ev.imp)) o.ev.imp = s.ev.imp.filter(function (x) { return /^[HMLX]$/.test(x); }); if (Array.isArray(s.ev.cur)) o.ev.cur = s.ev.cur.filter(function (x) { return /^[A-Z]{3}$/.test(x); }); }
     ['keep', 'sound'].forEach(function (k) { if (k in s) o[k] = s[k] ? 1 : 0; });
-    if ('magnet' in s) o.magnet = s.magnet === 2 ? 2 : s.magnet ? 1 : 0;
+    /* owner 2026-12-18: the magnet starts off, as in TradingView. A magnet saved before this (mg0) is switched off once; one turned on after it stays on */
+    if ('magnet' in s && s.mg0 === 1) o.magnet = s.magnet === 2 ? 2 : s.magnet ? 1 : 0;
     if (['cursor', 'dot', 'arrowc'].indexOf(s.cm) >= 0) o.cm = s.cm;
     if (s.tg && typeof s.tg === 'object') { o.tg = {}; ['cur', 'lines', 'fib', 'pat', 'fc', 'shape', 'ann'].forEach(function (g) { if (typeof s.tg[g] === 'string' && /^[a-z0-9]{2,10}$/.test(s.tg[g])) o.tg[g] = s.tg[g]; }); }
     if (P.emoOk && P.emoOk(s.emoji)) o.emoji = s.emoji;
@@ -916,7 +917,7 @@
     this.main = s; this.applyPrec(); setWatermark(this);
     try { s.attachPrimitive(this.cdPrim()); } catch (e) { this._cd = null; }
     var self = this;
-    this.drawer = new P.Drawer({ chart: ch, series: s, el: this.box, bars: function () { return self.disp; }, sec: function () { return self.tfSec(); }, sym: function () { return self.cfg.sym; },
+    this.drawer = new P.Drawer({ chart: ch, series: s, el: this.box, bars: function () { return self.disp; }, sec: function () { return self.tfSec(); }, sym: function () { return self.cfg.sym; }, flat: function () { return !!self._flat || ['line', 'area', 'baseline', 'linemk', 'step', 'columns'].indexOf(self.dType()) >= 0; },
       list: function (sym) { return DRAW[sym]; }, changed: drawChanged, fmt: function (p) { return self.fmt(p); }, T: T, touch: function () { return matchMedia('(pointer: coarse)').matches; },
       selected: function (dd) { emit('drawsel', self, dd); }, editText: editText, styleFor: function (k) { var dflt = k && PRE[k] && PRE[k].def; return dflt ? Object.assign({}, lastStyle, dflt) : lastStyle; }, blocked: function () { return !!self.picking; },
       settings: function (dd) { drawSettings(self, dd); }, erase: function (id) { removeDrawing(self, id); }, zoom: function (dd) { zoomTo(self, dd); },
@@ -1377,7 +1378,7 @@
         var BG = bgOf(x, D); if (BG && BG.on) { try { list[0].attachPrimitive(new LevelBg(rec).prim); } catch (e) { } }
         if (D.grad) { try { list[0].attachPrimitive(new RsiFx(self, rec).prim); } catch (e) { } }
         var dp = ST.prec != null ? ST.prec : D.fmt === 'price' ? self.prec() : 2;
-        panes.push({ pn: x.id, series: list[0], pi: (function (k) { return function () { return k; }; })(pi), fmt: D.fmt === 'vol' ? function (v) { return P.fmtVol ? P.fmtVol(v) : String(Math.round(v)); } : (function (n) { return function (v) { return (+v).toFixed(n); }; })(dp) });
+        panes.push({ pn: x.id, series: list[0], list: list.slice(), pi: (function (k) { return function () { return k; }; })(pi), fmt: D.fmt === 'vol' ? function (v) { return P.fmtVol ? P.fmtVol(v) : String(Math.round(v)); } : (function (n) { return function (v) { return (+v).toFixed(n); }; })(dp) });
       }
       if (D.kv && list[1]) { rec.kv = new KVol(self, rec); list[1].attachPrimitive(rec.kv.prim); }
       self.series[x.u] = rec;
@@ -3241,6 +3242,8 @@
     if (s.vr && typeof s.vr === 'object') { var vr0 = {}; [['S', 59], ['m', 59], ['h', 24], ['D', 366], ['W', 52], ['M', 12]].forEach(function (u) { var z = s.vr[u[0]]; if (Array.isArray(z) && isFinite(z[0]) && isFinite(z[1])) { var a = Math.max(1, Math.min(u[1], Math.round(+z[0]))), b = Math.max(a, Math.min(u[1], Math.round(+z[1]))); if (a !== 1 || b !== u[1]) vr0[u[0]] = [a, b]; } }); if (Object.keys(vr0).length) o.vr = vr0; }
     if (Array.isArray(s.hv)) { var hv = s.hv.filter(function (v) { return ['S', 'm', 'h', 'D', 'W', 'M'].indexOf(v) >= 0; }); if (hv.length) o.hv = hv; }
     var r = { id: String(x.id || P.uid()).slice(0, 20), k: x.k, pts: pts, s: o, lk: !!x.lk, hd: !!x.hd };
+    /* the indicator pane a drawing belongs to (RSI, volume...): without it a line drawn on the RSI was moved onto the price pane at the next save and seemed erased */
+    if (typeof x.pn === 'string' && /^[A-Za-z0-9_.-]{1,40}$/.test(x.pn)) r.pn = x.pn;
     if (isFinite(x.u) && +x.u > 0) r.u = +x.u;
     return r;
   }
@@ -4096,7 +4099,7 @@
     f.onsubmit = function (e) { e.preventDefault(); done = true; save(); closeModal(); };
     if (CS_ORIG && Date.now() - CS_ORIG.t < 300000) orig = CS_ORIG.s; CS_ORIG = null;
     var m = modal(T('c2Title'), f, { nofocus: true, onclose: cancel });
-    if (m) m.classList.add('pm-cs2m');
+    if (m) m.classList.add('pm-cs2m', 'pm-nodim');
   }
   var CS_ORIG = null, CS_IC = { sym: 'candle', status: 'eye', scales: 'scale', canvas: 'brush', trading: 'long', alerts: 'bell', events: 'cal', cross: 'cross', draw: 'trend' };
   function LOOK0_COL() { var o = {}; ['bg', 'bg2', 'text', 'up', 'dn', 'grid', 'ga', 'gs', 'ccol', 'cdash', 'wmcol', 'line', 'font', 'fsize', 'pls', 'hlc'].forEach(function (k) { o[k] = LOOK0[k]; }); return o; }
@@ -5615,6 +5618,7 @@
       var nd = cell.drawer.find(dd.id); if (nd) { cell.drawer.select(nd.id); selBar(cell, nd); }
     };
     modal(s.nm || T('t_' + k), f, { nofocus: true });
+    if (openModal) openModal.classList.add('pm-nodim');   /* owner 2026-12-18: the chart stays clear behind a settings window, as in TradingView */
     var mbx = openModal && $('.pm-mbox', openModal); if (mbx) mbx.classList.add('pm-tvdlg');
     /* TradingView's pencil beside the title: renames this drawing (Enter keeps it, Esc goes back, empty brings the tool's name back) */
     if (mbx) (function () {
