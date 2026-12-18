@@ -232,6 +232,8 @@
     if (['cursor', 'dot', 'arrowc'].indexOf(s.cm) >= 0) o.cm = s.cm;
     if (s.tg && typeof s.tg === 'object') { o.tg = {}; ['cur', 'lines', 'fib', 'pat', 'fc', 'shape', 'ann'].forEach(function (g) { if (typeof s.tg[g] === 'string' && /^[a-z0-9]{2,10}$/.test(s.tg[g])) o.tg[g] = s.tg[g]; }); }
     if (P.emoOk && P.emoOk(s.emoji)) o.emoji = s.emoji;
+    /* the markets opened last, newest first, as TradingView lists them when its search is empty */
+    if (Array.isArray(s.rsym)) o.rsym = s.rsym.filter(function (x, i, a) { return typeof x === 'string' && /^[A-Za-z0-9_.:-]{1,40}$/.test(x) && a.indexOf(x) === i; }).slice(0, 12);
     if (Array.isArray(s.emoR)) o.emoR = s.emoR.filter(function (x) { return P.emoOk && P.emoOk(x); }).slice(0, 24);
     /* favourite tools: only names of real tools, and where the visitor left the floating bar */
     if (Array.isArray(s.ftools)) o.ftools = s.ftools.filter(function (x, i, a) { return typeof x === 'string' && (P.TOOLS[x] || /^(cursor|dot|arrowc|eraser)$/.test(x)) && a.indexOf(x) === i; }).slice(0, 24);
@@ -2259,7 +2261,7 @@
     var nm = $('#pm-name'); if (nm) nm.textContent = st.name || T('draft');
     paintUndo();
   }
-  function applySym(sym) { if (st.sync.sym) cells.forEach(function (c) { if (!c.blind) c.setSym(sym); }); else active().setSym(sym); paintTop(); }
+  function applySym(sym) { st.rsym = [sym].concat((st.rsym || []).filter(function (x) { return x !== sym; })).slice(0, 12); if (st.sync.sym) cells.forEach(function (c) { if (!c.blind) c.setSym(sym); }); else active().setSym(sym); paintTop(); }
   function applyTF(tf) { if (!P.parseTF(tf)) { toast(T('badTf')); return; } if (st.sync.tf) cells.forEach(function (c) { if (!c.blind) c.setTF(tf); }); else if (!active().blind) active().setTF(tf); paintTop(); }
   function favToggle(tf) {
     var k = st.fav.indexOf(tf); if (k >= 0) st.fav.splice(k, 1); else if (P.parseTF(tf)) st.fav.push(tf);
@@ -2423,6 +2425,10 @@
     var pick = typeof onPick === 'function' ? onPick : applySym;
     var box = h('<div class="pm-ss"><div class="pm-sshead"><input class="pm-in" type="search" autocomplete="off" spellcheck="false"><div class="pm-sscat" role="tablist"></div><div class="pm-sssub"></div></div><div class="pm-ssl" role="listbox"></div><p class="pm-note pm-ssn"></p></div>');
     var inp = $('input', box), list = $('.pm-ssl', box), cats = $('.pm-sscat', box), subs = $('.pm-sssub', box), note = $('.pm-ssn', box), cat = 'all', sub = 'all', M = null, sel = 0;
+    /* like TradingView's «All sources»: the exchanges and price sources of the open tab, one of them or all */
+    var srcSel = h('<select class="pm-in pm-sssrc"></select>'), src = 'all', srcSig = '', EXC = {};
+    srcSel.setAttribute('aria-label', T('allSrc')); srcSel.onchange = function () { src = srcSel.value; draw(); };
+    function exOf(x) { return EXC[x] || (EXC[x] = symInfo(x).ex || ''); }
     inp.placeholder = T('searchSym'); inp.value = q || '';
     /* markets: every Binance coin against USDT, BTC, ETH and BNB and in the visitor's currency; Iran's toman markets
        (currencies, gold, coins, silver, every coin in toman) where the toman is the currency or the reader is Persian or Kurdish */
@@ -2432,9 +2438,10 @@
     var TNAME = { all: T('cat_all'), crypto: T('sk_crypto'), fut: T('cat_fut'), fxc: T('sk_fxc'), gold: T('cat_gold'), idx: T('sk_idxs'), watch: T('cat_watch') };
     Object.keys(TABS).forEach(function (k) {
       var b = h('<button type="button" role="tab" class="pm-chip pm-sstab' + (k === 'all' ? ' on' : '') + '" data-t="' + k + '"></button>'); b.textContent = TNAME[k];
-      b.onclick = function () { cat = k; sub = 'all'; $$('.pm-sstab', cats).forEach(function (x) { x.classList.toggle('on', x === b); }); paintSubs(); draw(); };
+      b.onclick = function () { cat = k; sub = 'all'; src = 'all'; $$('.pm-sstab', cats).forEach(function (x) { x.classList.toggle('on', x === b); }); paintSubs(); draw(); };
       cats.appendChild(b);
     });
+    cats.appendChild(srcSel);
     /* once the lists are in, a category or a sub-tab with no market in it is not offered (no empty tab) */
     function prune() {
       if (!M) return;
@@ -2449,7 +2456,7 @@
       subs.hidden = !L;
       (L || []).forEach(function (o) {
         var b = h('<button type="button" class="pm-chip pm-sschip' + (o[0] === sub ? ' on' : '') + '"></button>'); b.textContent = o[1];
-        b.onclick = function () { sub = o[0]; $$('.pm-sschip', subs).forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); };
+        b.onclick = function () { sub = o[0]; src = 'all'; $$('.pm-sschip', subs).forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); };
         subs.appendChild(b);
       });
     }
@@ -2474,11 +2481,23 @@
       if (cat === 'idx') return sub === 'gm' ? (M.gm || []) : sub === 'dom' ? (M.dom || []) : (M.gm || []).concat(M.dom || []);
       return (IRC ? M.ir : []).concat(M.usdt, xq, M.dom || [], M.fx2 || [], M.gm || [], metal, loc, IRC ? M.irt : [], M.fut || [], M.bs || []);
     }
+    function paintSrc(all) {
+      var ex = [], sig; all.forEach(function (x) { var e = exOf(x); if (e && ex.indexOf(e) < 0) ex.push(e); }); ex.sort();
+      if (src !== 'all' && ex.indexOf(src) < 0) src = 'all';
+      sig = ex.join('|') + '#' + src; if (sig === srcSig) return; srcSig = sig;
+      srcSel.innerHTML = ''; srcSel.hidden = ex.length < 2;
+      [['all', T('allSrc')]].concat(ex.map(function (e) { return [e, e]; })).forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; srcSel.appendChild(op); });
+      srcSel.value = src;
+    }
     function draw() {
       var raw = inp.value.trim();
-      var seen = {}, r = [];
-      source().forEach(function (x, i) {
+      var seen = {}, r = [], all = source();
+      paintSrc(all);
+      /* with nothing typed, the «all» tab opens on the markets the trader looked at last */
+      if (!raw && cat === 'all' && M) { var have = {}; all.forEach(function (x) { have[x] = 1; }); all = (st.rsym || []).filter(function (x) { return have[x]; }).concat(all); }
+      all.forEach(function (x, i) {
         if (seen[x]) return; seen[x] = 1;
+        if (src !== 'all' && exOf(x) !== src) return;
         var rank = 0;
         if (raw) {
           var ix = SIX[x]; if (!ix) { var I = P.inst(x) || {}, base = I.base || x, f = symInfo(x); ix = SIX[x] = fsIndex([x, base, P.pair(x), coinName(base), names(x), I.quote], [f.d, f.ty, f.ex]); }
@@ -3125,7 +3144,7 @@
       confirmBox(T('sharedTitle'), T('sharedQ'), function () {
         var L = S.get('ek_pro_layouts', []); if (!Array.isArray(L)) L = [];
         L.unshift({ n: T('beforeShare') + ' ' + fmtD(Math.floor(Date.now() / 1000), 'date'), at: Date.now(), s: JSON.parse(JSON.stringify(st)) }); S.set('ek_pro_layouts', L);
-        var ns = sane({ layout: o.l, sync: o.y, charts: o.c }); ns.tz = st.tz; ns.side = st.side; ns.fav = st.fav; st = ns;
+        var ns = sane({ layout: o.l, sync: o.y, charts: o.c }); ns.tz = st.tz; ns.side = st.side; ns.fav = st.fav; ns.rsym = st.rsym; st = ns;
         Object.keys(o.d || {}).forEach(function (s) {
           if (!SYM_RE.test(s) || !Array.isArray(o.d[s])) return;
           var mine = DRAW[s] = DRAW[s] || [], have = {}; mine.forEach(function (x) { have[x.id] = 1; });
@@ -3270,7 +3289,20 @@
     if (d.fullscreenElement) { d.exitFullscreen(); return; }
     if (r.requestFullscreen) r.requestFullscreen().catch(function () { r.classList.toggle('pm-fs'); fit(); }); else { r.classList.toggle('pm-fs'); fit(); }
   }
-  var TZS = ['local', 'UTC', 'Asia/Tehran', 'Asia/Baghdad', 'Europe/Istanbul', 'Asia/Dubai', 'Europe/London', 'Europe/Berlin', 'America/New_York', 'Asia/Tokyo'];
+  /* TradingView's time-zone list (its own zones and Baghdad), each shown as «(UTC+3:30) Tehran» and ordered by its offset today */
+  var TZS = ['local', 'UTC'].concat((function () {
+    var L = 'Pacific/Honolulu America/Juneau America/Anchorage America/Los_Angeles America/Vancouver America/Phoenix America/Denver America/Chicago America/Mexico_City America/El_Salvador America/Bogota America/Lima America/New_York America/Toronto America/Caracas America/Halifax America/Santiago America/Argentina/Buenos_Aires America/Sao_Paulo Atlantic/Reykjavik Africa/Casablanca Europe/London Europe/Dublin Europe/Lisbon Africa/Lagos Africa/Tunis Europe/Amsterdam Europe/Belgrade Europe/Berlin Europe/Bratislava Europe/Brussels Europe/Budapest Europe/Copenhagen Europe/Luxembourg Europe/Madrid Europe/Malta Europe/Oslo Europe/Paris Europe/Prague Europe/Rome Europe/Stockholm Europe/Vienna Europe/Warsaw Europe/Zurich Africa/Cairo Africa/Johannesburg Asia/Jerusalem Asia/Nicosia Europe/Athens Europe/Bucharest Europe/Helsinki Europe/Riga Europe/Tallinn Europe/Vilnius Africa/Nairobi Asia/Baghdad Asia/Bahrain Asia/Kuwait Asia/Qatar Asia/Riyadh Europe/Istanbul Europe/Moscow Asia/Tehran Asia/Dubai Asia/Muscat Asia/Kabul Asia/Ashkhabad Asia/Karachi Asia/Almaty Asia/Colombo Asia/Kolkata Asia/Kathmandu Asia/Dhaka Asia/Yangon Asia/Bangkok Asia/Ho_Chi_Minh Asia/Jakarta Asia/Chongqing Asia/Hong_Kong Asia/Manila Asia/Shanghai Asia/Singapore Asia/Taipei Australia/Perth Asia/Seoul Asia/Tokyo Australia/Adelaide Australia/Brisbane Australia/Sydney Pacific/Norfolk Pacific/Auckland Pacific/Chatham Pacific/Fakaofo'.split(' ').filter(function (z) { try { new Intl.DateTimeFormat('en-US', { timeZone: z }); return true; } catch (e) { return false; } });
+    return L.map(function (z, i) { return [tzOff(z), i, z]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (a) { return a[2]; });
+  })());
+  function tzOff(z) {
+    try { var p = new Intl.DateTimeFormat('en-US', { timeZone: z, timeZoneName: 'shortOffset' }).formatToParts(new Date()).filter(function (x) { return x.type === 'timeZoneName'; })[0].value.match(/GMT([+-])(\d+)(?::(\d+))?/); return p ? (p[1] === '-' ? -1 : 1) * (+p[2] * 60 + (+p[3] || 0)) : 0; } catch (e) { return 0; }
+  }
+  function tzLab(z) {
+    if (z === 'local') return T('tzLocal'); if (z === 'UTC') return 'UTC';
+    var m = tzOff(z), a = Math.abs(m), o = 'UTC' + (m < 0 ? '-' : '+') + Math.floor(a / 60) + (a % 60 ? ':' + ('0' + a % 60).slice(-2) : '');
+    return '(' + o + ') ' + z.split('/').pop().replace(/_/g, ' ');
+  }
+  function tzItems() { return TZS.map(function (z) { return { label: tzLab(z), on: st.tz === z, act: function () { setTZ(z); } }; }); }
   /* ---- the right-click menu, as on TradingView: what it offers depends on what is under the cursor */
   function cellMenu(cell, ev) {
     var r = cell.box.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
@@ -3816,7 +3848,7 @@
       P1.appendChild(sec('c2hData'));
       var pr = [[-1, T('c2Default')]]; for (var q = 0; q <= 10; q++) pr.push([q, q ? '0.' + new Array(q).join('0') + '1' : '1']);
       P1.appendChild(row(null, 'c2Prec', sel('prec', pr, 'n')));
-      var tz = h('<select class="pm-in pm-cs2s"></select>'); TZS.forEach(function (z) { var x = new Option(z === 'local' ? T('tzLocal') : z.replace(/_/g, ' '), z); if (st.tz === z) x.selected = true; tz.appendChild(x); });
+      var tz = h('<select class="pm-in pm-cs2s"></select>'); TZS.forEach(function (z) { var x = new Option(tzLab(z), z); if (st.tz === z) x.selected = true; tz.appendChild(x); });
       tz.onchange = function () { setTZ(tz.value); }; P1.appendChild(row(null, 'timezone', tz));
       var cl = h('<select class="pm-in pm-cs2s"></select>'); [['greg', T('greg')], ['jalali', T('jalali')]].forEach(function (o) { var x = new Option(o[1], o[0]); if (st.cal === o[0]) x.selected = true; cl.appendChild(x); });
       cl.onchange = function () { st.cal = cl.value; FMT = {}; relocalize(); save(); }; P1.appendChild(row(null, 'calendar', cl));
@@ -4030,8 +4062,8 @@
   function settingsMenu(anchor) {
     var items = [{ label: T('csTitle'), icon: 'gear', act: function () { chartSettings('sym'); } }, { sep: 1 },
       { label: T('langTitle'), hint: LROW[LANG] ? LROW[LANG][1] : '', icon: 'globe', act: langDialog },
-      { label: T('curTitle'), hint: P.fx ? curLabel(P.fx.cur()) : '', act: curDialog }, { head: T('timezone') }];
-    TZS.forEach(function (z) { items.push({ label: z === 'local' ? T('tzLocal') : z.replace('_', ' '), on: st.tz === z, act: function () { setTZ(z); } }); });
+      { label: T('curTitle'), hint: P.fx ? curLabel(P.fx.cur()) : '', act: curDialog },
+      { label: T('timezone'), hint: tzLab(st.tz), icon: 'time', sub: tzItems() }];
     items.push({ head: T('calendar') },
       { label: T('greg'), on: st.cal === 'greg', act: function () { st.cal = 'greg'; FMT = {}; relocalize(); save(); } },
       { label: T('jalali'), on: st.cal === 'jalali', act: function () { st.cal = 'jalali'; FMT = {}; relocalize(); save(); } },
@@ -4255,6 +4287,8 @@
     '🌙', '☀️', '🎉', '🔔', '⏰', '📈', '📉', '⬆️', '⬇️', '➡️', '⬅️', '🔴', '🟢', '🟡', '🔵', '₿'];
   var CMODES = { cursor: 1, dot: 1, arrowc: 1, eraser: 1 };
   function groupOf(t) { for (var i = 0; i < TGROUPS.length; i++) { var G = TGROUPS[i]; if (G.rows && G.rows.some(function (r) { return r.indexOf(t) >= 0; })) return G; } return null; }
+  /* a tool's tooltip: its name and, like TradingView, its key («Trend line (Alt + T)») */
+  function tipT(t) { var kb = P.keys && P.keys.tool ? P.keys.tool(t) : ''; return T('t_' + t) + (kb ? ' (' + kb + ')' : ''); }
   function grpTool(G) { var t = st.tg && st.tg[G.id]; return t && G.rows.some(function (r) { return r.indexOf(t) >= 0; }) ? t : G.rows[0][0]; }
   function build() {
     root = $('#pro'); if (!root) return;
@@ -4292,7 +4326,11 @@
       '<div class="pm-body"><div class="pm-tools" id="pm-tools" role="toolbar" aria-label="' + esc(T('drawing')) + '"></div><div class="pm-grid" id="pm-grid"></div>' +
         '<aside class="pm-side" id="pm-side"><div class="pm-stabs" role="tablist"></div><div class="pm-spanel"></div></aside></div>' +
       '<div class="pm-bot"><div class="pm-ranges" id="pm-ranges"></div><button type="button" class="pm-ib" id="pm-go" title="' + esc(T('goTo')) + '">' + ic('cal') + '</button>' +
-        '<button type="button" class="pm-ib pm-penb" id="pm-pen" title="' + esc(T('drawing')) + '">' + ic('pen') + '</button><button type="button" class="pm-ib pm-thb" id="pm-theme"></button><span class="pm-grow"></span>' +
+        '<button type="button" class="pm-ib pm-penb" id="pm-pen" title="' + esc(T('drawing')) + '">' + ic('pen') + '</button><button type="button" class="pm-ib pm-thb" id="pm-theme"></button>' +
+        /* TradingView's bottom tabs: the screener, the script editor and the strategy tester open from the same row */
+        '<span class="pm-btabs" role="tablist"><button type="button" class="pm-tb" id="pm-bt-scr">' + ic('tpl') + '<span class="pm-hide-s">' + esc(T('screener')) + '</span></button>' +
+        (P.pedit ? '<button type="button" class="pm-tb" id="pm-bt-ed">' + ic('code') + '<span class="pm-hide-s">' + esc(T('scriptEd')) + '</span></button>' : '') +
+        '<button type="button" class="pm-tb" id="pm-bt-st">' + ic('long') + '<span class="pm-hide-s">' + esc(T('tester')) + '</span></button></span><span class="pm-grow"></span>' +
         /* language and currency sit with the clock (the visitor's own settings); first in the row on phones */
         '<button type="button" class="pm-tb pm-lgb" id="pm-lang" title="' + esc(T('langTitle')) + '" aria-label="' + esc(T('langTitle')) + '">' + ic('globe') + '<span class="pm-hide-s"></span></button>' +
         '<button type="button" class="pm-tb pm-curb" id="pm-cur" title="' + esc(T('curTitle')) + '" aria-label="' + esc(T('curTitle')) + '"></button>' +
@@ -4374,7 +4412,10 @@
     $('#pm-theme').onclick = toggleTheme; themeBtn();
     paintCur();
     $('#pm-go').onclick = goDialog;
-    $('#pm-clock').onclick = function (e) { settingsMenu(e.currentTarget); };
+    $('#pm-bt-scr').onclick = function () { if (P.screener) P.screener(); };
+    if ($('#pm-bt-ed')) $('#pm-bt-ed').onclick = function () { setSide(st.side === 'pine' ? null : 'pine'); };
+    $('#pm-bt-st').onclick = function () { if (P.stester) P.stester.toggle(active()); };
+    $('#pm-clock').onclick = function (e) { menu(e.currentTarget, tzItems(), { cls: 'pm-tzm' }); var on = document.querySelector('.pm-tzm .pm-mi.on'); if (on) on.scrollIntoView({ block: 'center' }); };
     $('#pm-pen').onclick = function () { root.classList.toggle('pm-pens'); fit(); };
     $('#pm-sidebtn').onclick = function () { setSide(st.side ? null : 'watch'); };
     $$('#pm-scale button').forEach(function (b) {
@@ -4427,7 +4468,7 @@
       if (!G.rows || !G.rows.some(function (r) { return r.indexOf(t) >= 0; })) return;
       var tb = $('#pm-tools [data-g="' + G.id + '"] [data-tool]'); if (!tb) return;
       st.tg = st.tg || {}; if (st.tg[G.id] !== t) { st.tg[G.id] = t; save(); }
-      if (tb.getAttribute('data-tool') !== t) { tb.setAttribute('data-tool', t); tb.innerHTML = ic(t); tb.title = T('t_' + t); tb.setAttribute('aria-label', T('t_' + t)); }
+      if (tb.getAttribute('data-tool') !== t) { tb.setAttribute('data-tool', t); tb.innerHTML = ic(t); tb.title = tipT(t); tb.setAttribute('aria-label', T('t_' + t)); }
     });
   }
   function setTool(t) {
@@ -4458,12 +4499,12 @@
     var tools = $('#pm-tools'), th = '';
     TGROUPS.forEach(function (G) {
       var t = G.emoji ? 'emoji' : grpTool(G), icon = G.emoji ? emoBtnHtml(st.emoji || EMOJI[0]) : ic(t);
-      th += '<div class="pm-tg" data-g="' + G.id + '"><button type="button" class="pm-tool" data-tool="' + t + '" title="' + esc(T(G.emoji ? 't_emoji' : 't_' + t)) + '" aria-label="' + esc(T(G.emoji ? 't_emoji' : 't_' + t)) + '">' + icon + '</button>' +
+      th += '<div class="pm-tg" data-g="' + G.id + '"><button type="button" class="pm-tool" data-tool="' + t + '" title="' + esc(G.emoji ? T('t_emoji') : tipT(t)) + '" aria-label="' + esc(T(G.emoji ? 't_emoji' : 't_' + t)) + '">' + icon + '</button>' +
         '<button type="button" class="pm-tfly" data-fly="' + G.id + '" aria-label="' + esc(T('moreTools')) + '" aria-haspopup="menu"><i></i></button></div>';
     });
     th += '<i class="pm-tsep"></i>' +
-      '<button type="button" class="pm-tool" data-tool="measure" title="' + esc(T('t_measure')) + '">' + ic('measure') + '</button>' +
-      '<button type="button" class="pm-tool" data-tool="zoom" title="' + esc(T('t_zoom')) + '">' + ic('zoomin') + '</button>' +
+      '<button type="button" class="pm-tool" data-tool="measure" title="' + esc(tipT('measure')) + '">' + ic('measure') + '</button>' +
+      '<button type="button" class="pm-tool" data-tool="zoom" title="' + esc(tipT('zoom')) + '">' + ic('zoomin') + '</button>' +
       '<button type="button" class="pm-tool" data-opt="zoomout" title="' + esc(T('zoomOut')) + '">' + ic('zoomout') + '</button>' +
       '<i class="pm-tsep"></i>' +
       '<div class="pm-tg"><button type="button" class="pm-tool' + (st.magnet ? ' on' : '') + '" data-opt="magnet" title="' + esc(T(st.magnet === 2 ? 'magnetS' : 'magnetW')) + '">' + ic(st.magnet === 2 ? 'magnet2' : 'magnet') + '</button><button type="button" class="pm-tfly" data-fly="magnet" aria-label="' + esc(T('magnet')) + '"><i></i></button></div>' +
@@ -4499,7 +4540,7 @@
     var bar = h('<div id="pm-favbar" class="pm-favbar" role="toolbar" aria-label="' + esc(T('favTools')) + '"><i class="pm-fgrip" title="' + esc(T('favMove')) + '"></i></div>');
     var on = curTool || (eraserOn ? 'eraser' : null), dragT = null;
     a.forEach(function (t) {
-      var b = h('<button type="button" class="pm-tool pm-ftool' + (t === on ? ' on' : '') + '" draggable="true" data-ft="' + t + '" title="' + esc(T('t_' + t)) + '" aria-label="' + esc(T('t_' + t)) + '">' + ic(t) + '</button>');
+      var b = h('<button type="button" class="pm-tool pm-ftool' + (t === on ? ' on' : '') + '" draggable="true" data-ft="' + t + '" title="' + esc(tipT(t)) + '" aria-label="' + esc(T('t_' + t)) + '">' + ic(t) + '</button>');
       b.onclick = function () { setTool(curTool === t ? null : t); };
       b.oncontextmenu = function (e) { e.preventDefault(); e.stopPropagation(); menu(b, [{ label: T('favDel'), icon: 'star', act: function () { toggleFav(t); } }]); };
       b.ondragstart = function (e) { dragT = t; b.classList.add('drag'); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', t); } catch (x) { } };
@@ -4626,7 +4667,7 @@
     } else if (G) {
       G.rows.forEach(function (row, i) {
         if (G.heads && G.heads[i]) head(G.heads[i]);
-        row.forEach(function (t) { item(t, T('t_' + t), ic(t), t === (curTool || (eraserOn ? 'eraser' : st.cm || 'cursor')), function () { st.tg = st.tg || {}; st.tg[G.id] = t; save(); var tb = $('#pm-tools [data-g="' + G.id + '"] [data-tool]'); if (tb) { tb.setAttribute('data-tool', t); tb.innerHTML = ic(t); tb.title = T('t_' + t); tb.setAttribute('aria-label', T('t_' + t)); } setTool(t); }, true); });
+        row.forEach(function (t) { item(t, T('t_' + t), ic(t), t === (curTool || (eraserOn ? 'eraser' : st.cm || 'cursor')), function () { st.tg = st.tg || {}; st.tg[G.id] = t; save(); var tb = $('#pm-tools [data-g="' + G.id + '"] [data-tool]'); if (tb) { tb.setAttribute('data-tool', t); tb.innerHTML = ic(t); tb.title = tipT(t); tb.setAttribute('aria-label', T('t_' + t)); } setTool(t); }, true); });
       });
     } else if (gid === 'magnet') {
       item('m0', T('magnetOff'), ic('magnet'), !st.magnet, function () { setMagnet(0); });
@@ -5718,7 +5759,7 @@
   P.app = {
     T: T, LANG: function () { return LANG; }, RTL: RTL, loc: loc, esc: esc, h: h, $: $, $$: $$, ic: ic, toast: toast, modal: modal, closeModal: closeModal, ask: ask, confirm: confirmBox,
     menu: menu, closeMenu: closeMenu, wm: function (c) { setWatermark(c); }, paintTop: function () { paintTop(); }, on: on, emit: emit, st: function () { return st; }, save: save, cells: function () { return cells; }, active: active, setActive: setActive,
-    applySym: applySym, fmtT: fmtT, fmtD: fmtD, tzLabel: tzLabel, panels: PANELS, setSide: setSide, DRAW: function () { return DRAW; }, mutate: mutate, removeDrawing: removeDrawing,
+    applySym: applySym, symInfo: symInfo, fmtT: fmtT, fmtD: fmtD, tzLabel: tzLabel, panels: PANELS, setSide: setSide, DRAW: function () { return DRAW; }, mutate: mutate, removeDrawing: removeDrawing,
     goDate: goDate, tzOffset: tzOffset, indName: indName, tfLabel: tfLabel, download: download, SYM_RE: SYM_RE, debounce: debounce, symbolSearch: function (q, cb) { symbolSearch(q, cb); },
     indDialog: function (m) { indDialog(m); }, applyScript: function (id) { return applyScript(id); }, dropScript: function (id) { dropScript(id); }, floatBox: function (m) { floatBox(m); }, indSettings: function (c, x) { indSettings(c, x); }, chartSettings: function (t) { chartSettings(t); }, look: function () { return st.look; },
 
