@@ -1125,8 +1125,8 @@
       row(T('dwChg'), esc((ch >= 0 ? '+' : '') + a.fmt(ch) + ' (' + (cp >= 0 ? '+' : '') + cp.toFixed(2) + '%)'), cc) + (b.v != null && isFinite(b.v) ? row(T('dwV'), esc(P.fmtV ? P.fmtV(b.v) : String(b.v))) : '');
     (a.cfg.inds || []).forEach(function (x) {
       if (x.off) return;
-      var r = a.el && a.el.querySelector('.pm-li[data-u="' + (window.CSS && CSS.escape ? CSS.escape(x.u) : x.u) + '"] .pm-lvv');
-      html += '<div class="pm-dwh">' + esc(A.indName(x)) + '</div><div class="pm-dwv">' + (r ? r.innerHTML : '') + '</div>';
+      var v = a.dwVals && a.dwVals[x.u];
+      html += '<div class="pm-dwh">' + esc(A.indName(x)) + '</div><div class="pm-dwv">' + (v || '<span class="pm-mute">—</span>') + '</div>';
     });
     box.innerHTML = html;
   }
