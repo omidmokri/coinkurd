@@ -59,6 +59,12 @@ LANG = {
 FRAMES = ["hqdefault", "hq1", "hq2", "hq3"]
 
 
+def plain(t):
+    """a title without emoji and pictographs, which Word's fonts draw as empty boxes"""
+    t = re.sub("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]+", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
 def out_of_time():
     return time.time() - T0 > BUDGET
 
@@ -96,6 +102,23 @@ def transcript(lines, span=30):
     return "\n".join(out)
 
 
+def unbar(path):
+    """cut the black letterbox bars YouTube adds to 4:3 copies of 16:9 videos"""
+    try:
+        from PIL import Image, ImageStat
+        im = Image.open(path).convert("RGB")
+        w, h = im.size
+        bar = round((h - w * 9 / 16) / 2)
+        if bar < 8:
+            return
+        top = ImageStat.Stat(im.crop((0, 0, w, bar)).convert("L")).mean[0]
+        bot = ImageStat.Stat(im.crop((0, h - bar, w, h)).convert("L")).mean[0]
+        if top < 14 and bot < 14:
+            im.crop((0, bar, w, h - bar)).save(path, quality=92)
+    except Exception as e:
+        print(f"  {os.path.basename(path)}: {e}")
+
+
 def frames(vid):
     """the four pictures YouTube serves for every video, fetched once per run"""
     got = []
@@ -103,12 +126,18 @@ def frames(vid):
     for n, name in enumerate(FRAMES):
         p = os.path.join(IMG, vid, name + ".jpg")
         if not os.path.exists(p):
-            try:
-                r = requests.get(f"https://i.ytimg.com/vi/{vid}/{name}.jpg", timeout=30)
+            # the thumbnail in full size where the video has one; the 480x360 copies carry black bars on 16:9
+            # videos, which are cut off
+            for src in (["maxresdefault", name] if n == 0 else [name]):
+                try:
+                    r = requests.get(f"https://i.ytimg.com/vi/{vid}/{src}.jpg", timeout=30)
+                except requests.RequestException as e:
+                    print(f"  {vid} {src}: {e}")
+                    continue
                 if r.ok and r.content[:2] == b"\xff\xd8" and len(r.content) > 3000:
                     open(p, "wb").write(r.content)
-            except requests.RequestException as e:
-                print(f"  {vid} {name}: {e}")
+                    unbar(p)
+                    break
         if os.path.exists(p):
             got.append((n, p))
     return got
@@ -349,7 +378,7 @@ def build(lang, chapters, plan, titles):
             c = by[vid]
             heading(f"{L['chapter']} {N(n_of[vid])}: {c['title']}", 2, TEAL)
             p = para(after=8)
-            link(p, f"https://www.youtube.com/watch?v={vid}", f"▶ {L['watch']}: {titles.get(vid, c['title'])}")
+            link(p, f"https://www.youtube.com/watch?v={vid}", f"▶ {L['watch']}: {plain(titles.get(vid, c['title']))}")
             if c.get("summary"):
                 para(c["summary"], 11.5, color=GREY, after=10)
             pics = {}

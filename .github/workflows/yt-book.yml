@@ -81,7 +81,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q requests python-docx
+      - run: pip install -q requests python-docx pillow
       - name: Write the booklet
         env: { PYTHONUNBUFFERED: "1" }
         run: |
