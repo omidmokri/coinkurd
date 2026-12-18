@@ -1,15 +1,20 @@
 {
- "updated_at": "2026-12-18T18:06:57.944876+00:00",
+ "updated_at": "2026-12-18T18:22:08.732569+00:00",
  "min": {
   "BTC": 500,
   "ETH": 1000,
   "stable": 10000000
  },
  "totals24": {
+  "USDC": {
+   "n": 118,
+   "amount": 3800111512,
+   "usd": 3800111512
+  },
   "ETH": {
-   "n": 120,
-   "amount": 1031047.2100000003,
-   "usd": 1498102113
+   "n": 118,
+   "amount": 1023426.8800000002,
+   "usd": 1487276394
   },
   "BTC": {
    "n": 83,
@@ -20,17 +25,12 @@
    "n": 81,
    "amount": 2535314345,
    "usd": 2535314345
-  },
-  "USDC": {
-   "n": 116,
-   "amount": 3719475934,
-   "usd": 3719475934
   }
  },
  "hourly": [
   {
    "h": "2026-12-18T08",
-   "usd": 63718786
+   "usd": 50814856
   },
   {
    "h": "2026-12-18T09",
@@ -70,10 +70,39 @@
   },
   {
    "h": "2026-12-18T18",
-   "usd": 377936670
+   "usd": 460650459
   }
  ],
  "events": [
+  {
+   "asset": "USDC",
+   "amount": 40317789,
+   "usd": 40317789,
+   "tx": "0xf5cf1e23e1adc203108ba92fd242de6e4dbc8586aa3be1b7309069a69bf68de6",
+   "from": "0xea6df897fc8ea83d2b81391abec672ae1cfbae1c",
+   "to": "0x2744dfd9898f0babbc570cc594bbbc84b487a22b",
+   "at": "2026-12-18T18:20:48.713468+00:00"
+  },
+  {
+   "asset": "ETH",
+   "amount": 1379.67,
+   "usd": 2078211,
+   "tx": "0xcf7fbafc77a1d2f7bfddd347dca26195a97e05f9c3470e85956cd3bef8a8dea8",
+   "from": "0x4e327fe5896060814e02e1237698a63cd3b3de70",
+   "to": "0x1a720ce7dea32e0074d2e4599cbf0739397677a4",
+   "at": "2026-12-18T18:17:23+00:00"
+  },
+  {
+   "asset": "USDC",
+   "amount": 40317789,
+   "usd": 40317789,
+   "tx": "0xeea526320201fd6b6114b6c3c4fc251ade26a878a099d968a2ce6f52d40dfd6a",
+   "from": "0x55fe002aeff02f77364de339a1292923a15844b8",
+   "to": "0xea6df897fc8ea83d2b81391abec672ae1cfbae1c",
+   "at": "2026-12-18T18:17:14.346323+00:00",
+   "from_name": "Circle",
+   "from_kind": "entity"
+  },
   {
    "asset": "ETH",
    "amount": 2810.57,
@@ -798,37 +827,6 @@
    "from": "0xe21a8c472ceba602c8ac91cb112845e044b5d332",
    "to": "0xc210b483b886f417be8034e615ab99ae07e0bae1",
    "at": "2026-12-18T17:08:33.114289+00:00"
-  },
-  {
-   "asset": "ETH",
-   "amount": 1009.06,
-   "usd": 1510696,
-   "tx": "0xffd793f340b847a0d82a76d5b4adf8be943ab0f3fdac0884e43b87a7dfffc256",
-   "from": "0x75ba31aca3a3fc6c595337a306453a31a888147b",
-   "to": "0x7d39d2cc857255fbbefc58a3d5c97b8c17585591",
-   "at": "2026-12-18T17:07:11+00:00"
-  },
-  {
-   "asset": "USDC",
-   "amount": 11665849,
-   "usd": 11665849,
-   "tx": "0x4ee2c4a1654d79f83746c4a9b7fc38ed0b8b5f759d1bff009c44b8dc7c92c144",
-   "from": "0x0000000000000000000000000000000000000000",
-   "to": "0x55fe002aeff02f77364de339a1292923a15844b8",
-   "at": "2026-12-18T17:06:46.763687+00:00",
-   "from_name": "Null Address",
-   "from_kind": "blocked",
-   "to_name": "Circle",
-   "to_kind": "entity"
-  },
-  {
-   "asset": "USDT",
-   "amount": 10000000,
-   "usd": 10000000,
-   "tx": "0xd0b0340088926e8483fe4f7585078647b0803232ea472c82c63497db1c1aa059",
-   "from": "0xd178a90c41ff3dcffbfdef7de0baf76cbfe6a121",
-   "to": "0x0890d93b153b81e07cabd22a93939a2f323d82c5",
-   "at": "2026-12-18T17:05:00.106343+00:00"
   }
  ]
 }
