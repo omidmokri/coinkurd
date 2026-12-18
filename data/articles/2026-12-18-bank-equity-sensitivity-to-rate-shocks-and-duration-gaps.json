@@ -1,0 +1,796 @@
+{
+ "slug": "2026-12-18-bank-equity-sensitivity-to-rate-shocks-and-duration-gaps",
+ "date": "2026-12-18",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-18T23:33:47+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "US10Y",
+  "DJI",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-17",
+   "close": 7196.6,
+   "chg_1d": 3.19,
+   "chg_1w": 2.13,
+   "chg_1m": -1.96,
+   "chg_1y": 5.83,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "DJI",
+   "name": "Dow Jones",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-17",
+   "close": 48973.79,
+   "chg_1d": 2.21,
+   "chg_1w": -0.36,
+   "chg_1m": -3.52,
+   "chg_1y": 1.79,
+   "source": "Dow Jones · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EDJI/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-17",
+   "close": 20.38,
+   "chg_1d": -14.26,
+   "chg_1w": -22.3,
+   "chg_1m": -17.02,
+   "chg_1y": 36.69,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-17",
+   "close": 4.971,
+   "chg_1d": 1.55,
+   "chg_1w": 0.85,
+   "chg_1m": -2.59,
+   "chg_1y": 19.81,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-17",
+   "close": 4.99,
+   "chg_1m": -0.11,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    [
+     6,
+     7,
+     8
+    ],
+    [
+     9,
+     8,
+     10,
+     11
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     17,
+     18
+    ]
+   ],
+   [
+    [
+     19
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     6,
+     16
+    ]
+   ],
+   [
+    [
+     6,
+     9
+    ],
+    [],
+    [
+     9
+    ],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example"
+  ],
+  "checklist": [
+   [],
+   [
+    12
+   ],
+   [
+    9
+   ]
+  ],
+  "mistakes": [
+   [
+    14
+   ],
+   [
+    15,
+    16
+   ]
+  ],
+  "terms": [
+   [
+    12
+   ],
+   [],
+   [
+    12
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     {
+      "expr": "(4.25 - 4.00) × 0.40",
+      "result": "0.10",
+      "given": {
+       "deposit beta": 0.4
+      }
+     }
+    ],
+    [
+     {
+      "expr": "0.18 - 0.10",
+      "result": "0.08",
+      "given": {
+       "asset yield increase (%)": 0.18,
+       "funding cost increase (%)": 0.1
+      }
+     }
+    ],
+    [
+     {
+      "expr": "7500 ÷ 2.50",
+      "result": "3000",
+      "given": {
+       "total risk capital (USD)": 7500.0,
+       "stop-loss distance (USD)": 2.5
+      }
+     }
+    ]
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Bank Equity Sensitivity to Rate Shocks and Duration Gaps",
+   "dek": "A quantitative framework for evaluating balance sheet duration mismatches, deposit beta dynamics, and bank equity pricing during extended monetary tightening cycles.",
+   "sections": [
+    {
+     "h": "Market Context: Bank Equity Divergence and Rate Backdrop",
+     "t": [
+      "Bank stocks have exhibited renewed market activity following a period of range-bound trading where equity prices discounted elevated recession risks. On December 17, 2026, major indexes advanced as the S&P 500 rose 3.19% to close at 7196.6 points and the Dow Jones Industrial Average gained 2.21% to 48973.79 points, while market volatility declined with the Volatility Index dropping 14.26% to 20.38.",
+      "Monetary policy expectations remain hawkish as benchmark yields stay elevated. The US 10-year yield reached 4.971% on December 17, 2026. Federal Reserve officials, including New York Fed President John Williams and Chicago Fed President Austan Goolsbee, noted that artificial intelligence investments are creating demand shocks that push up consumer and business prices, signaling higher interest rates ahead.",
+      "Following the Fed rate increase of 25 basis points to a target range of 4%-4.25% eight days prior, Kalshi market odds indicate an 80.3% probability of another 25 basis point hike at the January 27, 2027 meeting. Meanwhile, European central banks demonstrate contrasting actions: the European Central Bank raised its key interest rate to 2.75% on December 17, 2026, whereas the Bank of England held its benchmark rate at 4% in a 5-4 vote while warning of potential future rate increases."
+     ]
+    },
+    {
+     "h": "The Core Concept: Duration Gaps and Deposit Betas",
+     "t": [
+      "Asset and liability management represents the structural framework used by commercial banks to mitigate market risk and liquidity risk arising from timing mismatches on balance sheets. The duration gap quantifies the net sensitivity of a bank's total assets relative to its liabilities when benchmark interest rates shift.",
+      "When market rates increase, fixed-rate loans and long-term bonds decline in present value. If assets carry longer maturities than liabilities, rising interest rates reduce bank equity value unless funding costs remain constrained. The deposit beta measures the percentage change in a bank's deposit interest rates relative to a change in the central bank policy rate.",
+      "A bank with a low deposit beta pays deposit rates that are insensitive to policy rate increases, preserving low funding costs and expanding net interest income. Conversely, if depositors transfer funds to higher-yielding instruments, deposit betas rise, squeezing net interest margins and forcing the institution to replace low-cost funding with wholesale borrowing."
+     ]
+    },
+    {
+     "h": "Academic Evidence: Rate Regimes and Equity Dynamics",
+     "t": [
+      "Financial research confirms that maturity structure dictates bank equity volatility during interest rate shocks. A study demonstrated that the co-movement between bank stock returns and rate shifts is positively related to the size of the maturity gap between nominal assets and nominal liabilities.",
+      "The transmission of monetary policy through bank balance sheets depends heavily on market power in deposit markets. A study introduced the deposits channel, establishing that when policy rates rise, banks with market power expand deposit spreads, driving deposit outflows and contracting total lending.",
+      "The deposit franchise serves as a key structural hedge for banks. Research showed that maturity transformation does not inherently expose banks to rate risk because low-beta deposit franchises insulate equity by matching income and expense sensitivities. However, research warned that elevated rate regimes increase deposit franchise value while simultaneously raising run risks for uninsured deposits if asset duration is extended.",
+      "Yield curve dynamics also directly affect bank profitability metrics. Research found that higher short-term rates and steeper yield curves enhance return on assets by boosting net interest income. Additionally, research applied wavelet analysis to demonstrate that bank equity sensitivity to rate movements is strongest over long-term investment horizons."
+     ]
+    },
+    {
+     "h": "Practical Application: Assessing Net Interest Margin Trajectories",
+     "t": [
+      "Academic framework categorizes commercial bank asset and liability management into strategies focused on balancing profit, liquidity, and risk.",
+      "First, track the bank's cumulative deposit beta across rate hiking cycles. If central bank policy rates rise—such as the recent hike to a range of 4%-4.25%—a bank with an accelerating deposit beta will experience faster funding cost repricing, narrowing its interest spread.",
+      "Second, analyze the maturity schedule of fixed-income securities and fixed-rate loans relative to uninsured deposit exposure. If benchmark yields like the US 10-year remain near 4.971%, institutions with unhedged long-duration assets accumulate unrealized mark-to-market losses that impair capital adequacy during deposit outflows."
+     ]
+    },
+    {
+     "h": "Worked Example: Repricing Analysis on Benchmark Yields",
+     "t": [
+      "Consider an equity position sizing model for a commercial bank operating under a US 10-year benchmark yield of 4.971% and a Fed funds target upper limit of 4.25%.",
+      "First, calculate the maximum dollar risk permitted for the trade position.",
+      "The expected increase in funding cost equals the policy rate change multiplied by the deposit beta: (4.25 - 4.00) * 0.40 = 0.10 percentage points.",
+      "Net margin change is the asset yield increase minus the funding cost increase: 0.18 - 0.10 = 0.08 percentage points.",
+      "Position size is total risk capital divided by risk per share: 7500 / 2.50 = 3000 shares."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate cumulative deposit beta across the last four quarterly rate adjustments.",
+    "Compare total duration of fixed-rate security portfolios against short-term funding obligations.",
+    "Monitor Kalshi rate hike probability odds prior to central bank policy decisions."
+   ],
+   "mistakes": [
+    "Overlooking deposit outflows triggered by market power.",
+    "Treating long-term asset maturity transformation as risk-free without verifying deposit franchise stability."
+   ],
+   "terms": [
+    [
+     "Asset-Liability Management",
+     "Practice of holding the optimum combination of assets and liabilities to minimize exposure to market risk and liquidity risk."
+    ],
+    [
+     "Deposit Beta",
+     "The responsiveness of a bank's deposit interest rates relative to changes in the central bank policy interest rate."
+    ],
+    [
+     "Duration Gap",
+     "Mismatches between assets and liabilities on a firm's balance sheet."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "حساسیت ارزش ویژه بانک‌ها به شوک‌های نرخ بهره و شکاف دوره‌ماندگاری (Duration Gaps)",
+   "dek": "یک چارچوب کمی برای ارزیابی عدم تطابق دوره‌ماندگاری ترازنامه، دینامیک بتا در سپرده‌ها و قیمت‌گذاری ارزش ویژه بانک‌ها در طول دوره‌های طولانی انقباض پولی.",
+   "sections": [
+    {
+     "h": "بستر بازار: واگرایی ارزش ویژه بانک‌ها و دورنمای نرخ بهره",
+     "t": [
+      "سهام بانکی پس از یک دوره معامله در یک محدوده مشخص (range-bound) که در آن قیمت سهام ریسک‌های بالای رکود را پیش‌خور کرده بود، فعالیت مجددی را در بازار نشان داده‌اند. در تاریخ December 17, 2026، شاخص‌های اصلی صعود کردند؛ به‌طوری‌که شاخص S&P 500 با 3.19% افزایش در سطح 7196.6 واحد بسته شد و شاخص Dow Jones Industrial Average با 2.21% رشد به 48973.79 واحد رسید، در حالی که نوسانات بازار کاهش یافت و شاخص Volatility Index با 14.26% افت به 20.38 رسید.",
+      "انتظارات سیاست پولی همچنان هاوکیش (انقباضی) باقی مانده است زیرا بازدهی‌های شاخص در سطوح بالا قرار دارند. بازدهی اوراق 10-ساله US در تاریخ December 17, 2026 به 4.971% رسید. مقامات Federal Reserve، از جمله John Williams رئیس Fed نیویورک و Austan Goolsbee رئیس Fed شیکاگو، خاطرنشان کردند که سرمایه‌گذاری‌ها در حوزه هوش مصنوعی در حال ایجاد شوک‌های تقاضا هستند که قیمت‌های مصرف‌کننده و کسب‌وکار را بالا می‌برد و این امر نشان‌دهنده نرخ‌های بهره بالاتر در آینده است.",
+      "در پی افزایش 25 نقطه پایه‌ای نرخ بهره توسط Fed به محدوده هدف 4%-4.25% در هشت روز قبل، احتمالات بازار Kalshi نشان‌دهنده شانس 80.3% برای یک افزایش 25 نقطه پایه‌ای دیگر در نشست January 27, 2027 است. در همین حال، بانک‌های مرکزی اروپا اقدامات متفاوتی را نشان می‌دهند: European Central Bank نرخ بهره کلیدی خود را در December 17, 2026 به 2.75% افزایش داد، در حالی که Bank of England نرخ شاخص خود را با رای 5 به 4 در سطح 4% حفظ کرد و در عین حال نسبت به افزایش احتمالی نرخ‌ها در آینده هشدار داد."
+     ]
+    },
+    {
+     "h": "مفهوم اصلی: شکاف‌های دوره‌ماندگاری و بتای سپرده‌ها",
+     "t": [
+      "مدیریت دارایی و بدهی (ALM) چارچوب ساختاری مورد استفاده بانک‌های تجاری برای کاهش ریسک بازار و ریسک نقدینگی ناشی از عدم تطابق زمانی در ترازنامه‌ها است. شکاف دوره‌ماندگاری (duration gap)، حساسیت خالص کل دارایی‌های یک بانک را نسبت به بدهی‌های آن هنگام تغییر نرخ‌های بهره شاخص اندازه‌گیری می‌کند.",
+      "هنگامی که نرخ‌های بازار افزایش می‌یابند، ارزش فعلی وام‌های با نرخ ثابت و اوراق قرضه بلندمدت کاهش می‌یابد. اگر دارایی‌ها سررسیدهای طولانی‌تری نسبت به بدهی‌ها داشته باشند، افزایش نرخ بهره ارزش ویژه بانک را کاهش می‌دهد مگر اینکه هزینه‌های تامین مالی محدود بماند. بتای سپرده (deposit beta) درصد تغییرات نرخ بهره سپرده‌های یک بانک را نسبت به تغییر نرخ بهره سیاستی بانک مرکزی اندازه‌گیری می‌کند.",
+      "بانکی با بتای سپرده پایین، نرخ‌های سپرده‌ای را پرداخت می‌کند که نسبت به افزایش نرخ سیاستی حساس نیستند؛ امر فوق هزینه‌های تامین مالی پایین را حفظ کرده و درآمد خالص بهره (NII) را گسترش می‌دهد. برعکس، اگر سپرده‌گذاران وجوه خود را به ابزارهایی با بازدهی بالاتر منتقل کنند، بتای سپرده افزایش یافته، حاشیه خالص بهره (NIM) را فشرده می‌کند و موسسه را مجبور می‌سازد تامین مالی ارزان‌قیمت را با استقراض عمده‌فروشی جایگزین کند."
+     ]
+    },
+    {
+     "h": "شواهد آکادمیک: رژیم‌های نرخ بهره و دینامیک ارزش ویژه",
+     "t": [
+      "تحقیقات مالی تایید می‌کند که ساختار سررسید، نوسانات ارزش ویژه بانک‌ها را در طول شوک‌های نرخ بهره تعیین می‌کند. یک مطالعه نشان داد که هم‌حرکتی بین بازده سهام بانک‌ها و تغییرات نرخ بهره رابطه مثبتی با اندازه شکاف سررسید بین دارایی‌های اسمی و بدهی‌های اسمی دارد.",
+      "انتقال سیاست پولی از طریق ترازنامه بانک‌ها به شدت به قدرت بازاری در بازارهای سپرده بستگی دارد. پژوهشی با معرفی «کانال سپرده‌ها» اثبات کرد که وقتی نرخ‌های سیاستی افزایش می‌یابند، بانک‌های دارای قدرت بازار اسپرد سپرده را گسترش می‌دهند که این امر موجب خروج سپرده‌ها و انقباض کل تسهیلات‌دهی می‌شود.",
+      "امتیاز فرانچایز سپرده به عنوان یک پوشش ساختاری کلیدی برای بانک‌ها عمل می‌کند. تحقیقات نشان داد که تغییر شکل سررسید (maturity transformation) به خودی خود بانک‌ها را در معرض ریسک نرخ بهره قرار نمی‌دهد، زیرا فرانچایزهای سپرده با بتای پایین با همگام‌سازی حساسیت‌های درآمد و هزینه، از ارزش ویژه محافظت می‌کنند. با این حال، تحقیقات هشدار داد که رژیم‌های نرخ بهره بالا ارزش فرانچایز سپرده را افزایش می‌دهند و هم‌زمان ریسک خروج (run risk) را برای سپرده‌های بیمه‌نشده در صورت طولانی بودن دوره‌ماندگاری دارایی‌ها بالا می‌برند.",
+      "دینامیک منحنی بازده نیز مستقیماً بر سنجه‌های سودآوری بانک تأثیر می‌گذارد. پژوهش‌ها نشان دادند که نرخ‌های کوتاه‌مدت بالاتر و منحنی‌های بازده با شیب تندتر، از طریق تقویت درآمد خالص بهره، بازده دارایی‌ها (ROA) را بهبود می‌بخشند. علاوه بر این، پژوهشی با به‌کارگیری تحلیل موجک (wavelet analysis) نشان داد که حساسیت ارزش ویژه بانک به تحرکات نرخ بهره در افق‌های سرمایه‌گذاری بلندمدت در قوی‌ترین حالت خود قرار دارد."
+     ]
+    },
+    {
+     "h": "کاربرد عملی: ارزیابی مسیر حاشیه خالص بهره",
+     "t": [
+      "چارچوب‌های آکادمیک، مدیریت دارایی و بدهی بانک‌های تجاری را به استراتژی‌هایی تقسیم می‌کنند که بر ایجاد تعادل بین سود، نقدینگی و ریسک تمرکز دارند.",
+      "نخست، بتای تجمعی سپرده‌های بانک را در طول دوره‌های افزایش نرخ بهره ردیابی کنید. اگر نرخ‌های سیاستی بانک مرکزی افزایش یابد — مانند افزایش اخیر به محدوده 4%-4.25% — بانکی با بتای سپرده شتابان، ارزش‌گذاری مجدد سریع‌تر هزینه تامین مالی را تجربه کرده و اسپرد بهره آن باریک‌تر می‌شود.",
+      "دوم، جدول سررسید اوراق بهادار با درآمد ثابت و وام‌های با نرخ ثابت را نسبت به میزان مواجهه با سپرده‌های بیمه‌نشده تحلیل کنید. اگر بازدهی‌های شاخص مانند اوراق 10-ساله US نزدیک به 4.971% باقی بمانند، موسساتی با دارایی‌های بلندمدت و پوشش‌نداده‌شده، زیان‌های محقق‌نشده ارزش روز (mark-to-market) را انباشت می‌کنند که کفایت سرمایه را هنگام خروج سپرده‌ها تضعیف می‌کند."
+     ]
+    },
+    {
+     "h": "نمونه عملی: تحلیل ارزش‌گذاری مجدد بر اساس بازدهی‌های شاخص",
+     "t": [
+      "مدل حجم‌دهی به پوزیشن (position sizing) ارزش ویژه را برای یک بانک تجاری که تحت بازده شاخص 4.971% اوراق 10-ساله US و حد بالای هدف نرخ وجوه فدرال 4.25% فعالیت می‌کند در نظر بگیرید.",
+      "ابتدا، حداکثر ریسک دلاری مجاز برای پوزیشن معاملاتی را محاسبه کنید.",
+      "افزایش مورد انتظار در هزینه تامین مالی برابر است با تغییر نرخ سیاستی ضرب در بتای سپرده: (4.25 - 4.00) * 0.40 = 0.10 درصد.",
+      "تغییر حاشیه خالص برابر است با افزایش بازده دارایی منهای افزایش هزینه تامین مالی: 0.18 - 0.10 = 0.08 درصد.",
+      "حجم پوزیشن برابر است با کل سرمایه در معرض ریسک تقسیم بر ریسک به ازای هر سهم: 7500 / 2.50 = 3000 سهم."
+     ]
+    }
+   ],
+   "checklist": [
+    "محاسبه بتای تجمعی سپرده در چهار تعدیل دوره‌ای اخیر نرخ بهره.",
+    "مقایسه کل دوره‌ماندگاری سبدهای اوراق بهادار با نرخ ثابت در برابر تعهدات تامین مالی کوتاه‌مدت.",
+    "مراقبت و رصد احتمالات افزایش نرخ بهره در بازار Kalshi پیش از تصمیم‌گیری‌های سیاستی بانک مرکزی."
+   ],
+   "mistakes": [
+    "نادیده گرفتن خروج سپرده‌ها که توسط قدرت بازار تحریک می‌شود.",
+    "ریسک‌free تلقی کردن تغییر شکل سررسید دارایی‌های بلندمدت بدون راستی‌آزمایی ثبات فرانچایز سپرده."
+   ],
+   "terms": [
+    [
+     "Asset-Liability Management",
+     "رویه نگهداری ترکیب بهینه‌ای از دارایی‌ها و بدهی‌ها برای حداقل‌سازی مواجهه با ریسک بازار و ریسک نقدینگی."
+    ],
+    [
+     "Deposit Beta",
+     "میزان پاسخگویی نرخ‌های بهره سپرده یک بانک نسبت به تغییرات نرخ بهره سیاستی بانک مرکزی."
+    ],
+    [
+     "Duration Gap",
+     "عدم تطابق بین دارایی‌ها و بدهی‌ها در ترازنامه یک شرکت."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "هەستیاریی سەرمایەی بانکەکان بۆ شۆکەکانی ڕێژەی سوود و کەلەبەرەکانی دەوام (Duration Gaps)",
+   "dek": "چوارچێوەیەکی چەندایەتی بۆ هەڵسەنگاندنی ناهاوسەنگییەکانی دەوامی تەرازوی گشتی، دینامیکی بێتای داهات و نرخاندنی سەرمایەی بانک لە سەردەمی خولە درێژخایەنەکانی توندکردنەوەی سیاسەتی نەقدی.",
+   "sections": [
+    {
+     "h": "کۆنتێکستی بازاڕ: جیاوازی سەرمایەی بانکەکان و پاشخانی ڕێژەی سوود",
+     "t": [
+      "پشکەکانی بانک چالاکییەکی نوێکراوەیان لە بازاڕدا نیشانداوە دوای قۆناغێک لە مامەڵەکردن لە مەودایەکی دیاریکراودا کە تێیدا نرخەکانی پشک مەترسییەکانی ڕکودبوونی ئابوورییان دابەزاندبوو. لە 17ی دیسەمبەری 2026، شاخصە سەرەکییەکان بەرەوپێشچوون بەو پێیەی S&P 500 بە ڕێژەی 3.19% بەرزبووەوە و لە 7196.6 خاڵدا داخرایەوە و Dow Jones Industrial Average بە ڕێژەی 2.21% چوو بۆ 48973.79 خاڵ، لە کاتێکدا نادڵنیایی بازاڕ کەمبووەوە و Volatility Index بە ڕێژەی 14.26% دابەزی بۆ 20.38.",
+      "چاوەڕوانییەکانی سیاسەتی نەقدی بە شێوازی توند (Hawkish) دەمێننەوە چونکە ڕەندەمە بنچینەییەکان لە بەرزیدا دەمێننەوە. ڕەندەمی 10 ساڵەی ئاماریکا لە 17ی دیسەمبەری 2026 گەیشتە 4.971%. بەرپرسانی ئەنجومەنی یەدەگی فیدراڵی، لەوانە John Williams سەرۆکی فیدراڵی نیویۆرک و Austan Goolsbee سەرۆکی فیدراڵی شیکاگۆ، ئاماژەیان بەوەدا کە وەبەرهێنان لە ژیریی دەستکرددا شۆکی داواکاری دروست دەکات کە نرخەکانی بەکاربەر و مشاغڵ بەرز دەکاتەوە، کە ئەمەش ئاماژەیە بۆ ڕێژەی سوودی بەرزتر لە داهاتوودا.",
+      "دوای بەرزکردنەوەی ڕێژەی سوودی فیدراڵی بە بڕی 25 خاڵی بنچینەیی بۆ مەودای ئامانجی 4%-4.25% هەشت ڕۆژ بەرلەئێستا، ئەگەرەکانی بازاڕی Kalshi ئاماژە بە ئەگەری 80.3% دەکەن بۆ بەرزکردنەوەیەکی تری 25 خاڵی بنچینەیی لە کۆبوونەوەی 27ی کانونی دووەمی 2027. لە هەمان کاتدا، بانکە ناوەندییەکانی ئەوروپا کاردانەوەی پێچەوانە نیشان دەدەن: Bank Central European ڕێژەی سوودی سەرەکی خۆی بۆ 2.75% لە 17ی دیسەمبەری 2026 بەرزکردەوە، لە کاتێکدا Bank of England ڕێژەی سوودی بنچینەیی خۆی لە 4% هێشتەوە لە دەنگدانی 5-4دا و هاوکات هۆشداریی دا لە بەرزبوونەوەی ئەگەریی ڕێژەی سوود لە داهاتوودا."
+     ]
+    },
+    {
+     "h": "مەفهومی سەرەکی: کەلەبەرەکانی دەوام (Duration Gaps) و بێتای داهات",
+     "t": [
+      "بەڕێوەبردنی دارایی و پابەندییەکان چوارچێوەیەکی پێکهاتەییە کە لەلایەن بانکە بازرگانییەکانەوە بەکاردێت بۆ کەمکردنەوەی مەترسییەکانی بازاڕ و مەترسییەکانی نەقدی کە لە ناهاوسەنگی کات لە تەرازووی گشتیدا دروست دەبن. کەلەبەری دەوام (Duration gap) هەستیاریی صافی کۆی سەرمایەی بانکێک بەراورد بە پابەندییەکانی دەپێوێت کاتێک ڕێژەی سوودی بنچینەیی دەگۆڕێت.",
+      "کاتێک ڕێژەی سوودی بازاڕ بەرز دەبێتەوە، بەهای ئێستای قەرزە ڕێژە-جێگیرەکان و سەندە درێژخایەنەکان دابەزین بەخۆیەوە دەبینێت. ئەگەر داراییەکان ماوەی پێگەیشتنی درێژتر لە پابەندییەکان هەڵبگرن، بەرزبوونەوەی ڕێژەی سوود بەهای سەرمایەی بانک کەم دەکاتەوە مەگەر تێچووی دابینکردنی دارایی سنووردار بێت. بێتای داهات ڕێژەی سەدیی گۆڕانکاری لە ڕێژەی سوودی داهاتی بانکێکدا دەپێوێت بەراورد بە گۆڕانکاری لە ڕێژەی سیاسەتی بانکی ناوەندیدا.",
+      "بانکێک کە بێتای داهاتی نزم بێت، ڕێژەی داهاتێک دەدات کە بەرامبەر بە بەرزبوونەوەی ڕێژەی سیاسەت نا هەستیارە، بەمەش تێچووی نزم بۆ دابینکردنی دارایی دەپارێزێت و داهاتی صافی سوود زیاد دەکات. بە پێچەوانەوە، ئەگەر داهێنەران سەرمایەکانیان بۆ ئامرازی بە ڕەندەمی بەرزتر بگوێزنەوە، بێتای داهات بەرز دەبێتەوە، کە پەستان دەخاتە سەر پەڕاوی صافی سوود و دامەزراوەکە ناچار دەکات بەدیلی تێچووی نزمی دابینکردنی دارایی بە قەرزی تەواو (Wholesale borrowing) بگۆڕێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەکادیمی: ڕژێمەکانی ڕێژەی سوود و دینامیکی سەرمایە",
+     "t": [
+      "توێژینەوە داراییەکان پشتڕاستی دەکەنەوە کە پێکهاتەی پێگەیشتن دروستکەری نادڵنیایی سەرمایەی بانکە لە کاتی شۆکەکانی ڕێژەی سووددا. توێژینەوەیەک نیشانی دا کە هاوڕەوتی لە نێوان داهاتی پشکی بانک و گۆڕانکارییەکانی ڕێژەی سوود بە شێوەیەکی ئیجابی پەیوەستە بە قەبارەی کەلەبەری پێگەیشتنی نێوان داراییە ناوی و پابەندییە ناوییەکان.",
+      "گواستنەوەی سیاسەتی نەقدی لە ڕێگەی تەرازووی گشتی بانکەکانەوە بە شێوەیەکی بەرز پشتی بە هێزی بازاڕ لە بازاڕەکانی داهاتدا بەستووە. توێژینەوەیەک کەناڵی داهاتەکانی ناساند، کە تێیدا دەلمێنێت کاتێک ڕێژەی سیاسەت بەرز دەبێتەوە، ئەو بانکەی هێزی بازاڕی هەیە مەودای داهات فراوان دەکات، کە دەبێتە هۆی دەرچوونی داهاتەکان و کەمبوونەوەی کۆی قەرزدان.",
+      "فرەنچایزی داهات وەک پاراستنێکی پێکهاتەیی سەرەکی بۆ بانکەکان کار دەکات. توێژینەوەکان نیشانیان داوە کە گۆڕینی پێگەیشتن (Maturity transformation) بە شێوەیەکی بنەڕەتی بانک تووشی مەترسی ڕێژەی سوود ناکات چونکە فرەنچایزەکانی داهاتی بێتا-نزم سەرمایە دەپارێزن بە هاوتاکردنی هەستیارییەکانی داهات و خەرجی. بەڵام، توێژینەوەکان هۆشدارییان دا کە ڕژێمەکانی ڕێژەی سوودی بەرز بەهای فرەنچایزی داهات بەرز دەکەنەوە و هاوکات مەترسییەکانی دەرچوونی داهاتە بێ-دەستەبەرەکان زیاد دەکەن ئەگەر دەوامی داراییەکان درێژبکرێتەوە.",
+      "دینامیکی چەماوەی ڕەندەم (Yield curve) ڕاستەوخۆ کار دەکاتە سەر پێوەرەکانی قازانجویستی بانک. توێژینەوەکان دەرەیانخستووە کە ڕێژە کورتخایەنە بەرزەکان و چەماوەی ڕەندەمی تۆختر، داهاتی سەر داراییەکان (ROA) بەرز دەکەنەوە بە بەهێزکردنی داهاتی صافی سوود. سەرەڕای ئەوەش، توێژینەوەکان شیکاریی وەیلێتیان (Wavelet analysis) بەکارهێناوە بۆ نیشاندانی ئەوەی کە هەستیاریی سەرمایەی بانک بۆ جوڵەکانی ڕێژەی سوود لە ئاسۆی وەبەرهێنانی درێژخایەندا لە هەموو بەهێزترە."
+     ]
+    },
+    {
+     "h": "پڕاکتیکی بەکارهێنان: هەڵسەنگاندنی ئاڕاستەی پەڕاوی صافی سوود (NIM)",
+     "t": [
+      "چوارچێوەی ئەکادیمی بەڕێوەبردنی دارایی و پابەندییەکانی بانکە بازرگانییەکان پۆڵێن دەکات بۆ ئەو ستراتیژییانەی تەرکیز دەکەنە سەر هاوسەنگکردنی قازانج، نەقدی و مەترسی.",
+      "یەکەم، بەدواداچوون بۆ بێتای کۆکراوەی داهاتی بانک بکە لە ڕێگەی خولەکانی بەرزکردنەوەی ڕێژەی سوودەوە. ئەگەر ڕێژەی سیاسەتی بانکی ناوەندی بەرز ببێتەوە—وەک بەرزبوونی دوایین جار بۆ مەودای 4%-4.25%—بانکێک کە بێتای داهاتی خێرا دەبێتەوە، سەرلەنوێ نرخاندنی خێراتر لە تێچووی دابینکردنی داراییدا ئەزموون دەکات، کە ئەمەش مەودای سوودی کەم دەکاتەوە.",
+      "دووەم، شیکاری خشتەی پێگەیشتنی سەندەکانی داهات-جێگیر و قەرزە ڕێژە-جێگیرەکان بکە بەراورد بە بەرکەوتەی داهاتە بێ-دەستەبەرەکان. ئەگەر ڕەندەمە بنچینەیییەکانی وەک 10 ساڵەی ئاماریکا لە نزیک 4.971% بمێننەوە، ئەو دامەزراوانەی دارایی درێژخایەنی بێ-پارێزراویان (Unhedged) هەیە زەرەری بەدیهاتوو لەسەر بازاڕ کەڵەکە دەکەن کە لە کاتی دەرچوونی داهاتەکاندا کار لە شیاویی سەرمایەکەیان دەکات."
+     ]
+    },
+    {
+     "h": "نموونەی ئەنجامدراو: شیکاری سەرلەنوێ نرخاندن لەسەر ڕەندەمە بنچینەیییەکان",
+     "t": [
+      "مودێلێکی دیاریکردنی قەبارەی پۆزیشنی سەرمایە لە بەرچاو بگرە بۆ بانکێکی بازرگانی کە لە ژێر ڕەندەمی بنچینەیی 10 ساڵەی ئاماریکای 4.971% و سنوری سەرەوەی ئامانجی فیدراڵی 4.25% کار دەکات.",
+      "یەکەم، ئەوپەڕی مەترسی دۆلار ئاهەنگدار بۆ پۆزیشنی مامەڵەکە هەژمار بکە.",
+      "زیادبوونی چاوەڕوانکراو لە تێچووی دابینکردنی دارایی یەکسانە بە گۆڕانکاری ڕێژەی سیاسەت کە جاربکرێت لە بێتای داهات: (4.25 - 4.00) * 0.40 = 0.10 خاڵی سەدی.",
+      "گۆڕانکاری صافی پەڕاو یەکسانە بە زیادبوونی ڕەندەمی دارایی منهای زیادبوونی تێچووی دابینکردنی دارایی: 0.18 - 0.10 = 0.08 خاڵی سەدی.",
+      "قەبارەی پۆزیشن یەکسانە بە کۆی سەرمایەی مەترسی دابەشکراو بەسەر مەترسی بۆ هەر پشکێک: 7500 / 2.50 = 3000 پشک."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەژمارکردنی بێتای کۆکراوەی داهات لە چوار ڕێکخستنی چوارەکی ڕێژەی سوودی ڕابردوودا.",
+    "بەراوردکردنی کۆی دەوامی پۆرتفۆلیۆکانی سەندە ڕێژە-جێگیرەکان بەرامبەر پابەندییە داراییە کورتخایەنەکان.",
+    "چودێریکردنی ئەگەری بەرزبوونەوەی ڕێژەی سوود لە Kalshi بەر لە بڕیارەکانی سیاسەتی بانکی ناوەندی."
+   ],
+   "mistakes": [
+    "فەرامۆشکردنی دەرچوونی داهاتەکان کە بەهۆی هێزی بازاڕەوە دروست دەبن.",
+    "مامەڵەکردن لەگەڵ گۆڕینی پێگەیشتنی دارایی درێژخایەن وەک شتێکی بێ-مەترسی بەبێ پشتڕاستکردنەوەی سەقامگیری فرەنچایزی داهات."
+   ],
+   "terms": [
+    [
+     "Asset-Liability Management",
+     "پڕاکتیزەکردنی ڕاگرتنی تێکەڵەی گونجاو لە دارایی و پابەندییەکان بۆ کەمکردنەوەی بەرکەوتە لە بەرامبەر مەترسی بازاڕ و مەترسی نەقدی."
+    ],
+    [
+     "Deposit Beta",
+     "وەڵامدانەوەی ڕێژەی سوودی داهاتی بانکێک بەراورد بە گۆڕانکارییەکان لە ڕێژەی سوودی سیاسەتی بانکی ناوەندیدا."
+    ],
+    [
+     "Duration Gap",
+     "ناهاوسەنگی نێوان دارایی و پابەندییەکان لە تەرازووی گشتی کۆمپانیایەکدا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-17",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7196.6 on 2026-12-17; change over 1 day: 3.19%; change over 1 week: 2.13%; change over 1 month: -1.96%; change over 1 year: 5.83%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-18T23:15:02+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Dow Jones — Dow Jones · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EDJI/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-17",
+   "excerpt": "Dow Jones (pts), source Dow Jones · Yahoo Finance: daily close 48973.79 on 2026-12-17; change over 1 day: 2.21%; change over 1 week: -0.36%; change over 1 month: -3.52%; change over 1 year: 1.79%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-18T23:15:02+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-17",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 20.38 on 2026-12-17; change over 1 day: -14.26%; change over 1 week: -22.3%; change over 1 month: -17.02%; change over 1 year: 36.69%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-18T23:15:02+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bank stocks show signs of life after a bruising sell-off. What happened — and what's next",
+   "url": "https://www.cnbc.com/investingclub/2026/12/18/bank-stocks-show-signs-of-life-after-a-bruising-sell-off-what-happened-and-whats-next.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T19:01: Bank stocks show signs of life after a bruising sell-off. What happened — and what's next. The article's own text: Is the bottom in for bank stocks? One can only hope.",
+   "checked": {
+    "at": "2026-12-18T23:15:23+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bank stocks appear to be pricing in a recession, setting up a potentially lucrative trade",
+   "url": "https://www.cnbc.com/2026/12/18/bank-stocks-appear-to-be-pricing-in-a-recession-setting-up-a-potentially-lucrative-trade.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T18:15: Bank stocks appear to be pricing in a recession, setting up a potentially lucrative trade. The article's own text: Financials have gone nowhere for a year. Pollyanna would see that glass as half full.",
+   "checked": {
+    "at": "2026-12-18T23:15:23+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-17",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.971 on 2026-12-17; change over 1 day: 1.55%; change over 1 week: 0.85%; change over 1 month: -2.59%; change over 1 year: 19.81%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-18T23:15:02+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
+   "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T14:48: New York Fed President Williams says AI-driven inflation likely will require higher interest rates. The article's own text: Williams told CNBC in a live interview that AI is creating demand in the economy that is driving up prices. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu New York Federal Reserve President John Williams said Friday that artificial intelligence is creating demand in the economy that is driving up prices and likely will require higher interest rates . \"We're seeing a pretty significant and more persistent demand shock through the AI-related investments and spending, which is pushing up consumer and business prices quite a bit,\" he said during an appearance on CNBC's \" Squawk Box .\" \"I think that's going to lead to more inflationary pressures over the next couple of years.\" That sentiment puts Williams' views in line with some of his fellow policymakers such as Chicago Fed President Austan Goolsbee , who expressed similar sentiments in a CNBC interview Thursday. However, it puts him at odds with the White House, which believes that supply shocks such as those from the Iran war and tariffs are waning and should allow the Fed to relax its monetary policy stance. National Economic Council Director Kevin Hassett, preceding Williams on CNBC, suggested that Federal Open Market Committee members \"might be…",
+   "checked": {
+    "at": "2026-12-18T23:15:23+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
+   "url": "https://www.cnbc.com/2026/12/17/ai-inflation-goolsbee-fed.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-17T16:27: Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat. The article's own text: The policymaker noted there are growing signs that price increases from energy and tariffs are beginning to wane. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Chicago Federal Reserve President Austan Goolsbee warned Thursday that inflationary pressures from artificial intelligence are becoming embedded in the U.S. economy. In a CNBC interview, the policymaker noted there are growing signs that while price increases from energy and tariffs are beginning to wane, the inflation picture is \"transitioning into something like overheating, demand-driven inflation coming from AI data center buildout.\" \"That's much more dangerous historically because once you get overheated demand going, that tends to be far more persistent,\" he said on \" Squawk Box .\" \"It's harder to see that going away quickly.\" The comments come eight days after Goolsbee's colleagues voted to raise the Fed's benchmark interest rate a quarter percentage point to a range of 4%-4.25%. While he is not a voting member this year on the rate-setting Federal Open Market Committee, he will be in 2027. Markets widely expect the committee to hike again in January, though Goolsbee wouldn't commit to which way he's leaning. \"I don't think we…",
+   "checked": {
+    "at": "2026-12-18T23:15:24+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-18",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 80.3, \"hold\": 16.3, \"cut 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 58.7, \"hold\": 34.5, \"cut 25bp\": 4.9}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-18T23:15:22+00:00",
+    "status": 429
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "Interest rates held at 4% in knife-edge vote but February rise possible",
+   "url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o?at_medium=RSS&at_campaign=rss",
+   "publisher": "BBC Business",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by BBC Business on 2026-12-17T15:34: Interest rates held at 4% in knife-edge vote but February rise possible. The article's own text: The decision to hold was a surprise, as many analysts had predicted a rate rise to try to curb rising prices. BBC Homepage Skip to content Accessibility Help Your account Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds More menu More menu Search BBC Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds Close menu BBC News Menu Home Climate World US & Canada UK Business Tech Science Entertainment & Arts Health More In Pictures BBC Verify Newsbeat Business New Tech Economy Artificial Intelligence Technology of Business Africa Business Paths to Success Interest rates held at 4% in knife-edge vote but February rise possible Image source, Shutterstock By Michael Race Business reporter Published 17 December 2026 Interest rates have been held in a knife-edge vote by the Bank of England but policymakers have warned an increase \"as soon as February is possible\". Rate-setters voted 5-4 in favour of keeping rates at 4%, despite many analysts expecting that borrowing costs would be increased in a bid to curb rising prices. Andrew Bailey, governor of the Bank of England, who backed keeping rates on hold, said the current level was \"appropriate for the moment\" but warned he could not rule out a further rise. Data released this week showed inflation, which measures price rises over time, was 3.6% in the year to November,…",
+   "checked": {
+    "at": "2026-12-18T23:15:24+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "news",
+   "title": "European Central Bank follows Fed with rate hike after surprise UK hold",
+   "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+   "publisher": "CNBC Economy",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by CNBC Economy on 2026-12-17T15:09: European Central Bank follows Fed with rate hike after surprise UK hold. The article's own text: In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to its 2% target until 2029. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The European Central Bank raised its key interest rate to 2.75% from 2.5% on Thursday, opting for a third and final hike of 2026 to counter continued inflationary pressures after the Bank of England surprised markets by holding rates steady. In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, and not return to the bank's 2% target until 2029. Energy prices in the euro zone were up 17.9% year-on-year in November, according to Eurostat data published earlier on Thursday, contributing to a headline inflation rate of 3.7%. The 21-nation bloc started 2026 with inflation at just 1.7%, but prices began rising sharply after the Iran war began in late February. \"The energy shock that started in March has proved more persistent over recent months,\" the ECB said in a statement Thursday. \"This is expected to generate stronger inflationary pressures, especially in the near term. While the impact on underlying inflation and wages has been limited so far, the full…",
+   "checked": {
+    "at": "2026-12-18T23:15:24+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Asset and liability management",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Asset_and_liability_management",
+   "date": "2026-10-09",
+   "excerpt": "Asset and liability management (ALM) is the term covering tools and techniques used by a bank or other corporate to minimise exposure to market risk and liquidity risk through holding the optimum combination of assets and liabilities. It sometimes refers more specifically to the practice of managing financial risks that arise due to mismatches - \"duration gaps\" - between the assets and liabilities, on the firm's balance sheet or as part of an investment strategy.",
+   "checked": {
+    "at": "2026-12-18T23:15:24+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "The Effect of Interest Rate Changes on the Common Stock Returns of Financial Institutions",
+   "url": "https://doi.org/10.1111/j.1540-6261.1984.tb03898.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Mark Jeffrey Flannery",
+    "Christopher M. James"
+   ],
+   "date": "1984",
+   "cited_by": 953,
+   "excerpt": "This paper examines the relation between the interest rate sensitivity of common stock returns and the maturity composition of the firm's nominal contracts. Using a sample of actively traded commerical banks and stock savings and loan associations, common stock returns are found to be correlated with interest rate changes. The co-movement of stock returns and interest rate changes is positively related to the size of the maturity difference between the firm's nominal assets and liabilities.",
+   "checked": {
+    "at": "2026-12-18T23:15:25+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "The Deposits Channel of Monetary Policy",
+   "url": "https://doi.org/10.1093/qje/qjx019",
+   "publisher": "The Quarterly Journal of Economics",
+   "authors": [
+    "Itamar Drechsler",
+    "Alexi Savov",
+    "Philipp Schnabl"
+   ],
+   "date": "2017",
+   "cited_by": 1289,
+   "excerpt": "We present a new channel for the transmission of monetary policy, the deposits channel. We show that when the Fed funds rate rises, banks widen the spreads they charge on deposits, and deposits flow out of the banking system. We present a model where this is due to market power in deposit markets. Consistent with the market power mechanism, deposit spreads increase more and deposits flow out more in concentrated markets. This is true even when we control for lending opportunities by only comparing different branches of the same bank. Since deposits are the main source of liquid assets for households, the deposits channel can explain the observed strong relationship between the liquidity premium and the Fed funds rate. Since deposits are also a uniquely stable funding source for banks, the deposits channel impacts bank lending. When the Fed funds rate rises, banks that raise deposits in concentrated markets contract their lending by more than other banks. Our estimates imply that the deposits channel can account for the entire transmission of monetary policy through bank balance sheets.",
+   "checked": {
+    "at": "2026-12-18T23:15:25+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Banking on Deposits: Maturity Transformation without Interest Rate Risk",
+   "url": "https://doi.org/10.1111/jofi.13013",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Itamar Drechsler",
+    "Alexi Savov",
+    "Philipp Schnabl"
+   ],
+   "date": "2021",
+   "cited_by": 534,
+   "excerpt": "We show that maturity transformation does not expose banks to interest rate risk—it hedges it. The reason is the deposit franchise, which allows banks to pay deposit rates that are low and insensitive to market interest rates. Hedging the deposit franchise requires banks to earn income that is also insensitive, that is, to lend long term at fixed rates. As predicted by this theory, we show that banks closely match the interest rate sensitivities of their interest income and expense, and that this insulates their equity from interest rate shocks. Our results explain why banks supply long‐term credit.",
+   "checked": {
+    "at": "2026-12-18T23:15:25+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Deposit Franchise Runs",
+   "url": "https://doi.org/10.1111/jofi.70034",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Itamar Drechsler",
+    "Alexi Savov",
+    "Philipp Schnabl"
+   ],
+   "date": "2026",
+   "cited_by": 110,
+   "excerpt": "The deposit franchise is valuable because banks pay below‐market deposit rates. However, if depositors leave, its value vanishes. This can trigger runs by uninsured depositors, even if banks hold fully liquid assets. Because the franchise value increases with interest rates, runs are more harmful, and hence likelier, when rates are high. Banks can deter runs by shortening asset duration, but this risks insolvency if rates fall. Avoiding both runs and insolvency requires capital covering the potential loss of the uninsured deposit franchise. We estimate deposit franchise values and use them to identify vulnerable banks during the 2023 regional bank crisis.",
+   "checked": {
+    "at": "2026-12-18T23:15:25+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "Interest rate changes and stock returns in Spain: A wavelet analysis",
+   "url": "https://doi.org/10.1016/j.brq.2014.07.004",
+   "publisher": "BRQ Business Research Quarterly",
+   "authors": [
+    "Pablo Moya Martínez",
+    "Román Ferrer",
+    "Francisco Escribano Sotos"
+   ],
+   "date": "2014",
+   "cited_by": 115,
+   "excerpt": "This paper investigates the relationship between changes in interest rates and the Spanish stock market at the industry level over the period from January 1993 to December 2012 using a wavelet-based approach. The empirical results indicate that Spanish industries exhibit, in general, a significant interest rate sensitivity, although the degree of interest rate exposure differs considerably across industries and depending on the time horizon under consideration. In particular, regulated industries such as Utilities, highly indebted industries such as Real Estate, Utilities or Technology and Telecommunications, and the Banking industry emerge as the most vulnerable to interest rates. Further, the link between movements in interest rates and industry equity returns is stronger at the coarsest scales. This finding is consistent with the idea that investors with long-term horizons are more likely to follow macroeconomic fundamentals, such as interest rates, in their investment decisions.",
+   "checked": {
+    "at": "2026-12-18T23:15:25+00:00",
+    "status": 302
+   },
+   "n": 17
+  },
+  {
+   "kind": "paper",
+   "title": "The influence of monetary policy on bank profitability",
+   "url": "https://doi.org/10.1111/infi.12104",
+   "publisher": "International Finance",
+   "authors": [
+    "Claudio E. V. Borio",
+    "Leonardo Gambacorta",
+    "Boris Hofmann"
+   ],
+   "date": "2017",
+   "cited_by": 650,
+   "excerpt": "This paper investigates how monetary policy affects bank profitability. We use data for 109 large international banks headquartered in 14 major advanced economies for the period 1995–2012. Overall, we find a positive relationship between the level of short‐term rates and the slope of the yield curve (the ‘interest rate structure’, for short), on the one hand, and bank profitability – return on assets – on the other. This suggests that the positive impact of the interest rate structure on net interest income dominates the negative one on loan loss provisions and on non‐interest income. We also find that the effect is stronger when the interest rate level is lower and the slope less steep, that is, when non‐linearities are present. All this suggests that, over time, unusually low interest rates and an unusually flat term structure erode bank profitability.",
+   "checked": {
+    "at": "2026-12-18T23:15:25+00:00",
+    "status": 302
+   },
+   "n": 18
+  },
+  {
+   "kind": "paper",
+   "title": "Analysis of Chosen Strategies of Asset and Liability Management in Commercial Banks",
+   "url": "https://doi.org/10.5755/j01.ee.57.2.11527",
+   "publisher": "Engineering Economics",
+   "authors": [
+    "Angelė Lileikienė"
+   ],
+   "date": "2008",
+   "cited_by": 18,
+   "excerpt": "The article presents methods and strategies of asset and liability management in commercial banks as well as their comparative analysis. It is very important for commercial banks to choose such performance strategy that would reduce the credit-, liquidity-, interest-raterelated risk and would balance the risk, profitability, liquidity and security. Recommendations for further improvement of asset and liability management system in functioning commercial banks are provided. This article discusses strategy and methods of asset and liability management in commercial banks, choosing the strategy aimed at reducing the credit risk, liquidity risk and interest rate risk. The aim is to choose the strategy oriented to balancing the returns and stability of commercial bank activities, to prepare recommendations for possible performance improvement in commercial banks. The chosen strategy of the bank asset and liability management allows to achieve banking harmony in the bank’s performance, i.e. the balance in combining its striving for maximalisation of the profit at the same time ensuring its liquidity with the least risk. Research works describe three asset and liability management strategies: zero, positive, negative Net interest income strategies in asset and liability management. Whatever strategy commercial bank applies in its performance, it shows that it is able to follow…",
+   "checked": {
+    "at": "2026-12-18T23:15:25+00:00",
+    "status": 302
+   },
+   "n": 19
+  }
+ ],
+ "words": 856,
+ "read_min": 4,
+ "check": {
+  "supported": 21,
+  "partial": 9,
+  "unsupported": 4,
+  "unchecked": 0,
+  "numbers": 5
+ },
+ "models": {
+  "gemini-3.8-flash": 1,
+  "gemini-3.5-flash": 1,
+  "gemini-3.6-flash": 4
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
