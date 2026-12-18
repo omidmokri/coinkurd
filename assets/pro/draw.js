@@ -1,4 +1,5 @@
 /* entekhab.net — /market/ drawing tools.
+   Author: Omid Dabbaghchi Mokri
    A drawing is { id, k: tool, pts: [{ t: unix seconds, p: price }], s: style, lk: locked, hd: hidden }.
    Anchors are stored by TIME and PRICE (not by bar index), so a line drawn on 1h shows in the same place on 4h or 5m,
    and points to the right of the last candle (the future) keep their place as new candles arrive.
@@ -327,16 +328,16 @@
     var A = d.pts[0], B = d.pts[1], C = d.pts[2], st = s.ps != null && PFK[s.ps] ? PFK[s.ps] : k, M = { t: (B.t + C.t) / 2, p: (B.p + C.p) / 2 };
     var O = st === 'schiff' ? { t: A.t, p: (A.p + B.p) / 2 } : st === 'mschiff' ? { t: (A.t + B.t) / 2, p: (A.p + B.p) / 2 } : A;
     var Q1 = st === 'inside' ? { t: (A.t + B.t) / 2, p: (A.p + B.p) / 2 } : B, Q2 = st === 'inside' ? { t: (A.t + C.t) / 2, p: (A.p + C.p) / 2 } : C;
-    var dT = M.t - O.t, dP = M.p - O.p, mode = s.pex ? 2 : 1, fa = s.fo != null ? +s.fo : 0.2;
+    var dT = M.t - O.t, dP = M.p - O.p, mode = s.pex ? 1 : 0, fa = s.fo != null ? +s.fo : 0.2;   /* TradingView: the lines end one median-length ahead; Extend lines runs them on to the right */
     function ln(S, o) { var a = D.toPx(S), b = D.toPx({ t: S.t + dT, p: S.p + dP }); if (!ok(a) || !ok(b)) return null; return RAY(g, a, b, mode, W, H, o); }
     var med = ln(M, null), o = D.toPx(O), m = D.toPx(M);
-    if (ok(o) && ok(m)) { var Sx = s.pex ? toEdge(m.x, m.y, o.x, o.y, W, H) : [o.x, o.y]; if (med) { med.p[0] = Sx[0]; med.p[1] = Sx[1]; } }
+    if (ok(o) && ok(m) && med) { med.p[0] = o.x; med.p[1] = o.y; }
     var pb = D.toPx(B), pc = D.toPx(C); if (ok(pb) && ok(pc)) L(g, pb.x, pb.y, pc.x, pc.y);
     if (st !== 'pitch' && st !== 'inside') { var p0 = D.toPx(A); if (ok(p0) && ok(o)) L(g, p0.x, p0.y, o.x, o.y, { d: 1, ga: 0.6 }); }
     if (st === 'inside') { var pa = D.toPx(A); if (ok(pa) && ok(pb) && ok(pc)) { L(g, pa.x, pa.y, pb.x, pb.y, { d: 1, ga: 0.6 }); L(g, pa.x, pa.y, pc.x, pc.y, { d: 1, ga: 0.6 }); } }
     var lv = pfLv(s).filter(function (L) { return L.on && isFinite(L.v) && L.v > 0; }).sort(function (x, y) { return x.v - y.v; });
     [Q1, Q2].forEach(function (Q) {
-      var prev = med && !s.pex && ok(m) ? { p: [m.x, m.y, med.p[2], med.p[3]] } : med;
+      var prev = med && ok(m) ? { p: [m.x, m.y, med.p[2], med.p[3]] } : med;
       lv.forEach(function (L) {
         var op = ln({ t: M.t + (Q.t - M.t) * L.v, p: M.p + (Q.p - M.p) * L.v }, { c: L.c, w: L.w, d: L.d }); if (!op) return;
         if (prev && s.f !== false) g.ops.unshift({ t: 'pl', p: [[prev.p[0], prev.p[1]], [prev.p[2], prev.p[3]], [op.p[2], op.p[3]], [op.p[0], op.p[1]]], fill: fa, c: L.c, nostroke: 1 });
