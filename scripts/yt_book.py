@@ -161,7 +161,7 @@ Return JSON only:
  "terms": [{{"term": "...", "meaning": "one-sentence meaning as the video uses it"}}],
  "pictures": [{{"n": 0, "use": true, "after_section": 0, "caption": "what the picture shows, tied to the lesson, in {L['name']}"}}]
 }}
-Give every picture 0-3 an entry. Set "use" false for a picture that is blank, blurred, only a face, or repeats another. "after_section" is the index of the section the picture belongs after.
+Give every picture 0-3 an entry. The booklet is illustrated, so keep every picture that shows anything of the lesson (a chart, a slide, a screen, the thumbnail); set "use" false only for a picture that is blank, unreadable, or the same as another. "after_section" is the index of the section the picture belongs after.
 Sections: as many as the lesson needs (a short video may have 2, a two-hour class 10-20), each with 1-5 paragraphs.
 
 Video title: {title}
