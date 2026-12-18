@@ -288,10 +288,14 @@
      Bitcoin-only long-cycle models and screeners stay out of a live chart */
   var POOL = [], SKIP = /screener|spiral|s2f|power-law|rainbow|hodl|btc-log|bitcoin-atl|bitcoin-etf|onchain|on-chain|mvrv|cycle|institutional|performance|sector|movement|backtesting|btc-strategy|btc-quant|jackpot-v6/;
   function mkPool(L) {
-    var lead = ['kurdistan-eagle-v2', 'kurdistan-roj', 'kurdistan-eagle-pro', 'kurdistan-omid-d-mokri', 'kurdistan-scalp-eagle', 'kurdistani-mokri'];
+    /* Kurdistani RSI Helper goes first and comes back every other turn as soon as Omid's server lists it (Omid, Dec 16 05:40),
+       whatever pane it draws in: the chart page draws it exactly as on /market */
+    var rh = L.list.filter(function (x) { return x && x.id && /rsi-?helper/.test(x.id); }).map(function (x) { return x.id; });
+    var lead = rh.concat(['kurdistan-eagle-v2', 'kurdistan-roj', 'kurdistan-eagle-pro', 'kurdistan-omid-d-mokri', 'kurdistan-scalp-eagle', 'kurdistani-mokri']);
     var rest = L.list.filter(function (x) { return x && x.id && x.style && x.style.pane === 'price' && !SKIP.test(x.id) && lead.indexOf(x.id) < 0 && !/-md3po$/.test(x.id); }).map(function (x) { return x.id; });
     var P = [], j = 0; lead.filter(function (id) { return L.list.some(function (x) { return x.id === id; }); }).forEach(function (id) { P.push(id); for (var k = 0; k < 3 && j < rest.length; k++) P.push(rest[j++]); });
     POOL = P.concat(rest.slice(j));
+    if (rh.length) { var Q = []; POOL.forEach(function (id) { if (rh.indexOf(id) < 0) { Q.push(id); Q.push(rh[0]); } }); POOL = Q.length ? Q : rh; }
   }
   function tfsOf(id) { var x = OURS && OURS.list.filter(function (y) { return y.id === id; })[0]; return (x && x.tfs) || TFS; }
   function poolNext(tf) {   /* the next indicator in turn that runs on this timeframe */
