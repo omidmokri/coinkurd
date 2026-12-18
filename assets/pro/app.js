@@ -2104,7 +2104,8 @@
   }
   function afterDraw(sym) {
     if (DRAW[sym] && !DRAW[sym].length) delete DRAW[sym];
-    cells.forEach(function (c) { if (c.cfg.sym === sym) c.drawer.update(); });
+    /* an undo or redo that takes away the selected drawing also takes away its toolbar and plan card, as in TradingView (Omid Dabbaghchi Mokri) */
+    cells.forEach(function (c) { if (c.cfg.sym === sym) { if (c.drawer.sel && !c.drawer.find(c.drawer.sel)) c.drawer.select(null); c.drawer.update(); } });
     save(); emit('draws', sym); paintUndo();
   }
   function mutate(sym, f) { undo.push(drawSnap(sym)); redo = []; f(DRAW[sym] = DRAW[sym] || []); afterDraw(sym); }
