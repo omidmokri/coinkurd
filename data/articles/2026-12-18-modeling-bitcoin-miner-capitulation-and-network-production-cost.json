@@ -1,0 +1,707 @@
+{
+ "slug": "2026-12-18-modeling-bitcoin-miner-capitulation-and-network-production-cost",
+ "date": "2026-12-18",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-18T10:40:37+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-17",
+   "close": 44843.37,
+   "chg_1d": 1.83,
+   "chg_1w": -4.43,
+   "chg_1m": -30.95,
+   "chg_1y": -48.0,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-17",
+   "close": 1437.69,
+   "chg_1d": 5.68,
+   "chg_1w": -0.81,
+   "chg_1m": -21.22,
+   "chg_1y": -49.26,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [],
+    [
+     3
+    ],
+    [
+     7
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     2
+    ],
+    [
+     4
+    ],
+    [],
+    [
+     1,
+     4
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     4
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [],
+   [
+    6,
+    8
+   ]
+  ],
+  "mistakes": [
+   [
+    3
+   ],
+   [
+    8
+   ],
+   [
+    7
+   ]
+  ],
+  "terms": [
+   [
+    3
+   ],
+   [
+    6
+   ],
+   [
+    5
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [
+     {
+      "expr": "(43948 - 87498) ÷ 87498 × 100",
+      "result": "-49.77",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1000 ÷ 100",
+      "result": "10",
+      "given": {}
+     }
+    ],
+    [],
+    [
+     {
+      "expr": "(44719.74 - 42516) ÷ 42516 × 100",
+      "result": "5.18",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "(43948 - 87498) ÷ 87498 × 100",
+      "result": "-49.77",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(44719.74 - 42516) ÷ 42516 × 100",
+      "result": "5.18",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "50000 × 1.5 ÷ 100",
+      "result": "750",
+      "given": {
+       "hypothetical trading balance (USD)": 50000.0,
+       "hypothetical risk per trade (%)": 1.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "750 ÷ (44843.37 - 42516)",
+      "result": "0.322",
+      "given": {
+       "hypothetical risk amount (USD)": 750.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Modeling Bitcoin Miner Capitulation and Network Production Cost Floor Dynamics",
+   "dek": "Learn how electricity expenses and network computing difficulty establish structural floor valuations for digital assets during severe operational squeezes.",
+   "sections": [
+    {
+     "h": "The 1,000 EH/s Hashrate Paradox: Plummeting Prices Meet Peak Network Difficulty",
+     "t": [
+      "On December 17, 2026, Bitcoin closed at 44843.37 on Binance, marking a 30.95% drop over the prior month.",
+      "Broader crypto market capitalization fell below $2 trillion as Bitcoin closed at 43948 on December 16, 2026, dropping significantly from its 2025 end-of-year close of 87498.",
+      "Despite this price contraction, Bitcoin network computing power remains holding near 1,000 EH/s as of December 17, 2026. This represents a 10-fold expansion from levels below 100 EH/s observed during the 2021 mining disruption.",
+      "However, high computing power hides severe cash flow contraction. Average hashprice declined 27% in December compared to November, with mining revenue per unit of computing power dropping below $20.",
+      "Macroeconomic headwinds have compounded market stress. The Bank of Japan voted 7–2 to raise its policy benchmark rate to 1.5% from 1.25% starting December 21. Following the announcement, Bitcoin dropped to 42516 before recovering to 44719.74 on Coinbase, while U.S. spot Bitcoin ETFs recorded net outflows of 825.6 million over three days."
+     ]
+    },
+    {
+     "h": "The Microeconomics of Proof-of-Work: Electricity, Hardware Efficiency, and Marginal Cost",
+     "t": [
+      "Proof of work is a cryptographic mechanism where one party proves to verifiers that a specific computational effort has been expended. First proposed by Moni Naor and Cynthia Dwork in 1993, the concept was later formalized by Markus Jakobsson and Ari Juels in 1999.",
+      "In economic theory, marginal cost represents the change in total cost resulting from producing one additional unit of output. It is distinct from average total cost, which divides total expenses by overall production volume.",
+      "Miners alter their operation by migrating between pools based on external events and competition between pools."
+     ]
+    },
+    {
+     "h": "What the Academic Research Says: Production Cost Models and Miner Reserve Reflexivity",
+     "t": [
+      "Research established that the marginal cost of production plays an important role in explaining Bitcoin prices. A study demonstrated that price bubbles resolve by converging downward toward the marginal cost bound rather than collapsing to zero.",
+      "An equilibrium study demonstrated that free market entry places an upper bound on mining revenues. The authors showed that a significant share of mining rewards was invested in mining equipment, limiting miner seigniorage income.",
+      "Empirical analysis utilizing the Barro (1979) model framework showed that market forces of supply and demand and Bitcoin attractiveness for investors and users have a significant impact on Bitcoin price over time."
+     ]
+    },
+    {
+     "h": "The Miner Capitulation Framework: Identifying Difficulty Ribbons and Hashprice Bottoms",
+     "t": [
+      "Miner capitulation occurs when asset prices fall below the operational cost of inefficient mining equipment, forcing operators to disconnect hardware and sell accumulated Bitcoin reserves to pay fixed debts.",
+      "Average hashprice declines make keeping older machines competitive harder.",
+      "Competition between pools involving reward schemes and pool fees motivates miners to migrate between pools.",
+      "Identifying the exhaustion phase of miner capitulation requires confirming that hashprice has stabilized alongside a downward difficulty adjustment, signaling that uncompetitive hash power has successfully exited the network."
+     ]
+    },
+    {
+     "h": "Worked Example: Calculating BTC All-In Sustaining Cost and Breakeven at Today's Figures",
+     "t": [
+      "To model current network stress, a trader evaluates monthly revenue changes and current price distances to quantify capitulation thresholds.",
+      "First, calculate the percentage drawdown from the 2025 closing price of 87498 to the December 16 close of 43948.",
+      "Second, measure the current rebound percentage from the post-Bank of Japan policy low of 42516 to the Coinbase price of 44719.74.",
+      "Fourth, establish risk allocation on a hypothetical 50000 USD account risking 1.5% on a mean-reversion setup.",
+      "Fifth, divide the 750 USD dollar risk by the stop-loss distance between the Binance daily close of 44843.37 and the recent low of 42516 to derive the maximum position size."
+     ]
+    },
+    {
+     "h": "Execution Pitfalls and Common Traps: Why Inefficient Mining Distress Can Overshoot Floors",
+     "t": [
+      "Assuming that a high network hashrate prevents market price declines is a primary risk. Network hashrate near 1,000 EH/s can coexist with selling pressure while businesses securing the network struggle to make money.",
+      "Traders must avoid treating production cost as an unbreachable floor, as institutional fund redemptions recently led to $825.6 million in ETF net outflows.",
+      "Neglecting macro policy shifts, such as central bank interest rate increases, can lead traders to misinterpret market movements."
+     ]
+    }
+   ],
+   "checklist": [
+    "Track network hashprice changes to identify when unit revenues fall and make it harder for older machines to remain competitive.",
+    "Monitor institutional exchange-traded fund daily net flows alongside central bank policy rate announcements.",
+    "Calculate trade position sizes strictly based on dollar risk limits divided by structural swing low distances.",
+    "Differentiate between marginal cost and average cost when evaluating price floors."
+   ],
+   "mistakes": [
+    "Interpreting high network hashrate as a positive market signal rather than an indicator of severe miner margin compression.",
+    "Assuming marginal production cost establishes a rigid lower bound rather than a level prices tend to converge toward over time.",
+    "Ignoring pool migration patterns when analyzing miner behavior."
+   ],
+   "terms": [
+    [
+     "Hashprice",
+     "The average mining revenue generated per unit of network computing power over a specific timeframe."
+    ],
+    [
+     "Marginal Cost of Production",
+     "The change in total cost that arises when the quantity produced is increased by one unit of output."
+    ],
+    [
+     "Proof of Work",
+     "A form of cryptographic proof in which one party proves to others that a certain amount of a specific computational effort has been expended."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "مدل‌سازی تسلیم ماینرهای بیت‌کوین و دینامیک کف هزینه تولید شبکه",
+   "dek": "بیاموزید که چگونه هزینه‌های برق و سختی محاسباتی شبکه، ارزش‌گذاری‌های کف ساختاری را برای دارایی‌های دیجیتال در طول فشار شدید عملیاتی تعیین می‌کنند.",
+   "sections": [
+    {
+     "h": "پارادوکس هش‌ریت ۱,۰۰۰ EH/s: سقوط قیمت‌ها هم‌زمان با اوج سختی شبکه",
+     "t": [
+      "در ۱۷ دسامبر ۲۰۲۶، قیمت بسته شدن بیت‌کوین در Binance روی ۴۴۸۴۳.۳۷ قرار گرفت که نشان‌دهنده ۳۰.۹۵% افت نسبت به ماه قبل است.",
+      "ارزش کل بازار کریپتو به زیر ۲ تریلیون دلار سقوط کرد، زیرا بیت‌کوین در ۱۶ دسامبر ۲۰۲۶ در قیمت ۴۳۹۴۸ بسته شد که افت قابل‌توجهی نسبت به قیمت بسته شدن پایان سال ۲۰۲۵ در ۸۷۴۹۸ داشت.",
+      "با وجود این انقباض قیمتی، قدرت محاسباتی شبکه بیت‌کوین تا ۱۷ دسامبر ۲۰۲۶ همچنان نزدیک به ۱,۰۰۰ EH/s باقی مانده است. این رقم نشان‌دهنده رشد ۱۰ برابری نسبت به سطوح زیر ۱۰۰ EH/s است که در جریان اختلال ماینینگ سال ۲۰۲۱ مشاهده شده بود.",
+      "با این حال، قدرت محاسباتی بالا پنهان‌کننده انقباض شدید جریان نقدی است. میانگین hashprice در دسامبر در مقایسه با نوامبر ۲۷% کاهش یافت و درآمد ماینینگ به ازای هر واحد قدرت محاسباتی به زیر ۲۰ دلار رسید.",
+      "بادهای مخالف کلان اقتصادی فشار بازار را تشدید کرده‌اند. Bank of Japan با رای ۷ به ۲ تصمیم گرفت نرخ بهره پایه خود را از ۲۱ دسامبر از ۱.۲۵% به ۱.۵% افزایش دهد. پس از این اعلامیه، بیت‌کوین قبل از بازگشت به ۴۴۷۱۹.۷۴ در Coinbase، تا ۴۲۵۱۶ سقوط کرد، در حالی که ETFهای اسپات بیت‌کوین آمریکا خروج خالص سرمایه ۸۲۵.۶ میلیون دلاری را طی سه روز ثبت کردند."
+     ]
+    },
+    {
+     "h": "میکرواقتصاد اثبات کار: برق، بازدهی سخت‌افزار و هزینه نهایی",
+     "t": [
+      "اثبات کار (Proof of Work) یک مکانیسم رمزشناختی است که در آن یک طرف به تاییدکنندگان اثبات می‌کند که تلاش محاسباتی مشخصی انجام شده است. این مفهوم اولین بار توسط Moni Naor و Cynthia Dwork در سال ۱۹۹۳ پیشنهاد شد و بعداً توسط Markus Jakobsson و Ari Juels در سال ۱۹۹۹ به صورت رسمی شکل گرفت.",
+      "در نظریه اقتصادی، هزینه نهایی (marginal cost) نشان‌دهنده تغییر در هزینه کل ناشی از تولید یک واحد اضافی از محصول است. این مفهوم با هزینه کل میانگین که هزینه‌های کل را بر حجم کل تولید تقسیم می‌کند، متفاوت است.",
+      "ماینرها با مهاجرت بین استخرها بر اساس رویدادهای خارجی و رقابت بین استخرها، عملیات خود را تغییر می‌دهند."
+     ]
+    },
+    {
+     "h": "پژوهش‌های دانشگاهی چه می‌گویند: مدل‌های هزینه تولید و بازتاب‌پذیری ذخایر ماینرها",
+     "t": [
+      "پژوهش‌ها نشان دادند که هزینه نهایی تولید نقش مهمی در توضیح قیمت بیت‌کوین ایفا می‌کند. یک مطالعه نشان داد که حباب‌های قیمتی نه با سقوط به صفر، بلکه با همگرایی نزولی به سمت محدوده هزینه نهایی تخلیه می‌شوند.",
+      "یک مطالعه تعادلی نشان داد که ورود آزاد به بازار سقف مشخصی برای درآمدهای ماینینگ ایجاد می‌کند. نویسندگان نشان دادند که سهم قابل‌توجهی از پاداش‌های ماینینگ در تجهیزات استخراج سرمایه‌گذاری شده و درآمد حق‌الضرب (seigniorage) ماینرها را محدود کرده است.",
+      "تحلیل تجربی با استفاده از چارچوب مدل Barro (1979) نشان داد که نیروهای بازار عرضه و تقاضا و جذابیت بیت‌کوین برای سرمایه‌گذاران و کاربران، تأثیر قابل‌توجهی بر قیمت بیت‌کوین در طول زمان دارد."
+     ]
+    },
+    {
+     "h": "چارچوب تسلیم ماینرها: شناسایی روبان‌های سختی و کف‌های Hashprice",
+     "t": [
+      "تسلیم ماینرها (Miner capitulation) زمانی رخ می‌دهد که قیمت دارایی به زیر هزینه عملیاتی تجهیزات ناکارآمد ماینینگ سقوط کند و اپراتورها را مجبور سازد سخت‌افزارها را خاموش کرده و ذخایر بیت‌کوین انباشته‌شده را برای پرداخت بدهی‌های ثابت بفروشند.",
+      "کاهش میانگین hashprice، رقابتی ماندن دستگاه‌های قدیمی‌تر را سخت‌تر می‌کند.",
+      "رقابت بین استخرها شامل طرح‌های پاداش و کارمزدهای استخر، ماینرها را به مهاجرت بین استخرها ترغیب می‌کند.",
+      "شناسایی فاز فرسودگی و پایان تسلیم ماینرها مستلزم تایید این نکته است که hashprice هم‌زمان با تعدیل نزولی سختی شبکه تثبیت شده باشد، که نشان‌دهنده خروج موفقیت‌آمیز هش‌ریت غیررقابتی از شبکه است."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: محاسبه هزینه کل پایداری (AISC) و نقطه سربرسری بیت‌کوین با ارقام امروز",
+     "t": [
+      "برای مدل‌سازی فشار فعلی شبکه، یک معامله‌گر تغییرات درآمد ماهانه و فاصله‌های قیمتی فعلی را ارزیابی می‌کند تا آستانه‌های تسلیم را کمّی‌سازی کند.",
+      "ابتدا، درصد افت قیمت را از قیمت بسته شدن سال ۲۰۲۵ در ۸۷۴۹۸ تا قیمت بسته شدن ۱۶ دسامبر در ۴۳۹۴۸ محاسبه کنید.",
+      "دوم، درصد بازگشت فعلی را از کف قیمتی پس از سیاست Bank of Japan در ۴۲۵۱۶ تا قیمت Coinbase در ۴۴۷۱۹.۷۴ اندازه‌گیری کنید.",
+      "چهارم، تخصیص ریسک را روی یک حساب فرضاً ۵۰۰۰۰ USD با ریسک ۱.۵% روی یک موقعیت بازگشت به میانگین مشخص کنید.",
+      "پنجم، ریسک ۷۵۰ USD دلاری را بر فاصله حد ضرر (stop-loss) بین قیمت بسته شدن روزانه Binance در ۴۴۸۴۳.۳۷ و کف اخیر در ۴۲۵۱۶ تقسیم کنید تا حداکثر حجم موقعیت به دست آید."
+     ]
+    },
+    {
+     "h": "خطاهای اجرایی و تله‌های رایج: چرا فشار بر ماینرهای ناکارآمد می‌تواند قیمت را به زیر کف‌ها ببرد",
+     "t": [
+      "فرض اینکه هش‌ریت بالای شبکه مانع افت قیمت بازار می‌شود، یک ریسک اصلی است. هش‌ریت شبکه نزدیک به ۱,۰۰۰ EH/s می‌تواند هم‌زمان با فشار فروش وجود داشته باشد، در حالی که کسب‌وکارهای تامین‌کننده امنیت شبکه برای سودآوری مبارزه می‌کنند.",
+      "معامله‌گران باید از در نظر گرفتن هزینه تولید به عنوان یک کف غیرقابل نفوذ خودداری کنند، همان‌طور که بازخرید صندوق‌های نهادی اخیراً منجر به خروج خالص ۸۲۵.۶ میلیون دلار از ETFها شد.",
+      "نادیده گرفتن تغییرات سیاست‌های کلان، مانند افزایش نرخ بهره بانک مرکزی، می‌تواند باعث شود معامله‌گران حرکات بازار را به اشتباه تفسیر کنند."
+     ]
+    }
+   ],
+   "checklist": [
+    "تغییرات hashprice شبکه را دنبال کنید تا زمان افت درآمدهای واحد و سخت‌تر شدن رقابت برای دستگاه‌های قدیمی‌تر را شناسایی کنید.",
+    "جریان‌های خالص روزانه صندوق‌های قابل معامله (ETF) نهادی را در کنار اعلامیه‌های نرخ بهره بانک مرکزی رصد کنید.",
+    "حجم موقعیت معامله را دقیقاً بر اساس محدودیت‌های ریسک دلاری تقسیم‌شده بر فاصله‌های کف ساختاری نوسان (swing low) محاسبه کنید.",
+    "هنگام ارزیابی کف‌های قیمتی، بین هزینه نهایی و هزینه میانگین تمایز قائل شوید."
+   ],
+   "mistakes": [
+    "تفسیر هش‌ریت بالای شبکه به عنوان یک سیگنال مثبت بازار، به جای نشانه‌ای از فشرده‌شدن شدید حاشیه سود ماینرها.",
+    "فرض اینکه هزینه نهایی تولید یک حد پایین صلب ایجاد می‌کند، به جای سطحی که قیمت‌ها در طول زمان تمایل دارند به سمت آن همگرا شوند.",
+    "نادیده گرفتن الگوهای مهاجرت بین استخرها هنگام تحلیل رفتار ماینرها."
+   ],
+   "terms": [
+    [
+     "Hashprice",
+     "میانگین درآمد ماینینگ تولیدشده به ازای هر واحد از قدرت محاسباتی شبکه در یک بازه زمانی مشخص."
+    ],
+    [
+     "Marginal Cost of Production",
+     "تغییر در هزینه کل که با افزایش میزان تولید به اندازه یک واحد محصول رخ می‌دهد."
+    ],
+    [
+     "Proof of Work",
+     "شکلی از اثبات رمزشناختی که در آن یک طرف به دیگران اثبات می‌کند میزان مشخصی از یک تلاش محاسباتی خاص انجام شده است."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی تەسلیمبوونی ماینەرانی بیتکۆین و دینامیکی زەمینەی تێچووی بەرهەمهێنانی تۆڕەکە",
+   "dek": "فێر ببە کە چۆن خەرجییەکانی کارەبا و قورسیی هەژمارکاریی تۆڕەکە زەمینەی نرخاندنی پێکهاتەیی بۆ داراییە دیجیتاڵییەکان لەکاتێکدا گوشاری کارگێڕیی دژواردا دیاری دەکەن.",
+   "sections": [
+    {
+     "h": "پارادۆکسی هاشتێژەی 1,000 EH/s: دابەزینی توندی نرخەکان هاوكات لەگەڵ لوتکەی قورسیی تۆڕدا",
+     "t": [
+      "لە 17ی کانونی یەکەمی 2026، بیتکۆین بە نرخی 44843.37 لە باینانس داخرایەوە، کە دابەزینی 30.95% لە ماوەی مانگی ڕابردوودا نیشان دەدات.",
+      "سەرمایەی گشتیی بازاڕی کریپتۆ کەوتە ژێر $2 تریلیۆن کاتێک بیتکۆین لە 16ی کانونی یەکەمی 2026 بە 43948 داخرایەوە، کە دابەزینێکی بەرچاوە لە نرخی کۆتایی ساڵی 2025ی کە 87498 بوو.",
+      "بەپێچەوانەی ئەم گرژبوونەوەی نرخە، هێزی هەژمارکاریی تۆڕی بیتکۆین لە نزیک 1,000 EH/s لە 17ی کانونی یەکەمی 2026دا ماوەتەوە. ئەمەش فراوانبوونێکی 10 بەرامبەر نیشان دەدات لە ئاستەکانی ژێر 100 EH/s کە لە کاتی پەککەوتنی ماینینگ لە 2021دا بینرا.",
+      "بەهەرحال، هێزی هەژمارکاریی بەرز کەمیی توندی ڕەوتی نەقدینەی شاردۆتەوە. ناوبڕی hashprice بە ڕێژەی 27% لە کانونی یەکەمدا بەراورد بە تشرینی دووەم کەمی کردووە، و داهاتی ماینینگ بۆ هەر یەکەیەکی هێزی هەژمارکاری کەوتۆتە ژێر $20.",
+      "ئاستەنگە ماکرۆئابوورییەکان گوشارەکانی بازاڕیان زیاتر کردووە. بانکی ناوەندیی ژاپۆن بە دەنگی 7–2 بڕیاری دا نرخی سوودی بنچینەیی سیاسەتی خۆی بەرز بکاتەوە بۆ 1.5% لە 1.25%ەوە دەستپێبکات لە 21ی کانونی یەکەم. دوای ڕاگەیەندراوەکە، بیتکۆین دابەزی بۆ 42516 پێش ئەوەی چاک ببێتەوە بۆ 44719.74 لە کۆینبەیس، لە کاتێکدا ETFەکانی سپۆتی بیتکۆین لە ئەمریکا دەرهێنانی نێتی 825.6 ملیۆنیان لە ماوەی سێ ڕۆژدا تۆمار کرد."
+     ]
+    },
+    {
+     "h": "مایکرۆئابووریی Proof-of-Work: کارەبا، کارایی هاوێژەکان، و تێچووی پەراوێزی",
+     "t": [
+      "سەلماندنی کار (Proof of Work) میکانیزمێکی کریپتۆگرافییە کە تێیدا لایەنێک بۆ سەلمێنەرەکان دەیسەلمێنێت کە هەوڵێکی هەژمارکاریی تایبەت ئەنجام دراوە. یەکەم جار لەلایەن Moni Naor و Cynthia Dwork لە ساڵی 1993 پێشنیاز کرا، پاشان چەمکەکە لەلایەن Markus Jakobsson و Ari Juels لە ساڵی 1999 بە فەرمی کرا.",
+      "لە تیۆریی ئابووریدا، تێچووی پەراوێزی (marginal cost) گۆڕانکاری لە تێچووی گشتیدا دەنوێنێت کە لە بەرهەمهێنانی یەک یەکەی زیادەی بەرهەمەوە پەیدا دەبێت. جیاوازە لە تێچووی گشتیی ناوەند، کە خەرجییە گشتییەکان دابەشی قەبارەی بەرهەمهێنانی گشتی دەکات.",
+      "ماینەرەکان کارەکانیان دەگۆڕن بە گوێزەرەوەی لە نێوان پۆڵەکاندا (pools) بەپێی ڕووداوە دەرەکییەکان و کێبڕکێی نێوان پۆڵەکان."
+     ]
+    },
+    {
+     "h": "توێژینەوە ئەکادیمییەکان چی دەڵێن: مۆدێلەکانی تێچووی بەرهەمهێنان و پەچەککردنەوەی یەدەگی ماینەران",
+     "t": [
+      "توێژینەوەکان سەلماویانە کە تێچووی پەراوێزیی بەرهەمهێنان ڕۆڵێکی گرنگ لە ڕوونکردنەوەی نرخەکانی بیتکۆیندا دەگێڕێت. توێژینەوەیەک دەریخست کە بڵقی نرخەکان بە لێکنزیکبوونەوە بەرهو خوار بۆ سەر سنووری تێچووی پەراوێزی چارەسەر دەبن نەک بە هەرەسهێنان بۆ سفر.",
+      "توێژینەوەیەکی هاوسەنگی دەریخست کە چوونه‌ژووره‌وه‌ی ئازادی بازاڕ سنوورێک بۆ داهاتەکانی ماینینگ دادەنێت. نووسەران نیشانیان دا کە پشکێکی بەرچاو لە پاداشتەکانی ماینینگ لە ئامێرەکانی ماینینگدا وەبەرهێنانی تێدا کراوە، کە داهاتی سەینۆریجی ماینەران سنووردار دەکات.",
+      "شیکاریی ئەزموونی بە بەکارهێنانی چوارچێوەی مۆدێلی (Barro (1979 دەریخست کە هێزەکانی بازاڕی خستنەڕوو و داواکاری و سەرنجڕاکێشیی بیتکۆین بۆ وەبەرهێنەران و بەکارهێنەران کاریگەریی بەرچاویان لەسەر نرخی بیتکۆین هەیە لە ماوەی کاتدا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی تەسلیمبوونی ماینەران: دەستنیشانکردنی زوڕنەکانی قورسی و بنکەکانی Hashprice",
+     "t": [
+      "تەسلیمبوونی ماینەران کاتێک ڕوودەدات کە نرخی داراییەکە دەکەوێتە ژێر تێچووی کارگێڕیی ئامێرە ناکارامەکانی ماینینگ، کە بەڕێوەبەران ناچار دەکات ئامێرەکان بکوژێننەوە و یەدەگی بیتکۆینی کۆکراوە بپڕۆشن بۆ دانی قەرزە جێگیرەکان.",
+      "دابەزینی ناوبڕی hashprice هێشتنەوەی ئامێرە کۆنەکان لە ئاستی کێبڕکێدا قورستر دەکات.",
+      "کێبڕکێی نێوان پۆڵەکان کە پلانەکانی پاداشت و تێچووی پۆڵەکان لەخۆدەگرێت، ماینەران هان دەدات لە نێوان پۆڵەکاندا کۆچ بکەن.",
+      "دەستنیشانکردنی قۆناغی ماندووبوونی تەسلیمبوونی ماینەران پێویستی بە پشتڕاستکردنەوەی ئەوە هەیە کە hashprice جێگیر بووە هاوشانی ڕێکخستنی بەرەو خوارەوەی قورسی، کە ئاماژەیە بۆ ئەوەی هێزی هاشی ناکێبڕکێکار بە سەرکەوتوویی لە تۆڕەکە چووەتە دەرەوە."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەکراو: ئەژمارکردنی تێچووی گشتیی بەردەوامی بیتکۆین و خاڵی سەربەسەر لە ژمارەکانی ئەمڕۆدا",
+     "t": [
+      "بۆ مۆدێلکردنی گرژیی ئێستای تۆڕەکە، بازرگانێک گۆڕانکارییەکانی داهاتی مانگانه و دووریی نرخەکانی ئێستا دەپێوێت بۆ دیاریکردنی ئاستەکانی تەسلیمبوون.",
+      "یەکەم، ڕێژەی سەدیی دابەزین لە نرخی داخرانی ساڵی 2025 کە 87498 بوو بۆ داخرانی 16ی کانونی یەکەم کە 43948 بوو ئەژمار بکە.",
+      "دووەم، ڕێژەی سەدیی هەڵکشانەوەی ئێستا لە نزمترین ئاستی دوای سیاسەتی بانکی ناوەندیی ژاپۆن کە 42516 بوو بۆ نرخی کۆینبەیس کە 44719.74 بوو بپێوە.",
+      "چوارەم، دابەشکردنی مەترسی دیاری بکە لەسەر ئەژمارێکی فەرزکراوی 50000 USD بە خستنەمەترسیی 1.5% لەسەر ڕێکخستنی گەڕانەوە بۆ ناوبڕ (mean-reversion).",
+      "پێنجەم، مەترسیی 750 USD بەکارهاتوو دابەشی دووریی stop-loss لە نێوان داخرانی ڕۆژانەی باینانس کە 44843.37 بوو و نزمترین ئاستی دوایی کە 42516 بوو بکە بۆ بەدەستهێنانی زۆرترین قەبارەی پۆزیشن."
+     ]
+    },
+    {
+     "h": "کەوتنەخوارەوەی جێبەجێکردن و تەڵە باوەکان: چرا تەنگژەی ماینینگی ناکارامە دەتوانێت لە زەمینەکان تێپەڕێنێت",
+     "t": [
+      "فەرزکردنی ئەوەی کە هاشتێژەی بەرزی تۆڕ ڕێگری لە دابەزینی نرخی بازاڕ دەکات مەترسییەکی سەرەکییە. هاشتێژەی تۆڕ لە نزیک 1,000 EH/s دەتوانێت هاوشانی گوشاری فروشکردن بێت لە کاتێکدا ئەو بازرگانییانەی تۆڕەکە دەپارێزن دەناڵێنن بۆ بەدەستهێنانی قازانج.",
+      "بازرگانان دەبێت خۆیان بەدوور بگرن لەوەی تێچووی بەرهەمهێنان وەک زەمینەیەکی نەشکێنراو تەماشا بکەن، چونکە گەڕاندنەوەی سندوقە دامەزراوەییەکان لەم دواییانەدا بووە هۆی 825.6 ملیۆن دۆلار دەرهێنانی نێت لە ETFەکاندا.",
+      "فەرامۆشکردنی گۆڕانکارییە سیاسەتییە ماکرۆییەکان، وەک زیاتربوونی نرخی سوودی بانکی ناوەندی، دەکرێت بێتە هۆی ئەوەی بازرگانان جووڵەکانی بازاڕ بە هەڵە لێکبده‌نەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "چاودێریی گۆڕانکارییەکانی hashpriceی تۆڕ بکە بۆ دەستنیشانکردنی کاتێک کە داهاتی یەکەکان کەمدەکات و هێشتنەوەی ئامێرە کۆنەکان لە ئاستی کێبڕکێدا قورستر دەکات.",
+    "مۆنیتەری ڕەوتی ڕۆژانەی نێتی سندوقەکانی ئاڵوگۆڕکراوی دامەزراوەیی (ETF) بکە هاوشانی ڕاگەیەندراوەکانی نرخی سوودی سیاسەتی بانکی ناوەندی.",
+    "قەبارەی پۆزیشنی بازرگانی بە توندی لەسەر بنەمای سنوورەکانی مەترسیی دۆلار دابەشکراو بەسەر دوورییەکانی نزمترین ئاستی پێکهاتەییدا ئەژمار بکە.",
+    "جیاوازی لە نێوان تێچووی پەراوێزی و تێچووی ناوەند بکە کاتێک هەڵسەنگاندن بۆ زەمینەکانی نرخ دەکەیت."
+   ],
+   "mistakes": [
+    "لێکدانەوەی هاشتێژەی بەرزی تۆڕ وەک ئاماژەیەکی ئەرێنیی بازاڕ نەک وەک نیشاندەرێکی پێکوشترانی توندی مارجینی ماینەران.",
+    "فەرزکردنی ئەوەی کە تێچووی بەرهەمهێنانی پەراوێزی سنوورێکی نزمەوەی ڕەق دادەنێت نەک ئاستێک کە نرخەکان بە تێپەڕبوونی کات مەیلیان بەرەو لێکنزیکبوونەوە هەبێت.",
+    "پشتگوێخستنی شێوازەکانی کۆچی پۆڵەکان کاتێک شیکاری بۆ ڕەفتاری ماینەران دەکرێت."
+   ],
+   "terms": [
+    [
+     "Hashprice",
+     "تێکڕای داهاتی ماینینگ کە بۆ هەر یەکەیەکی هێزی هەژمارکاریی تۆڕەکە لە ماوەیەکی کاتی دیاریککراودا دروست دەبێت."
+    ],
+    [
+     "Marginal Cost of Production",
+     "ئەو گۆڕانکارییەیە لە تێچووی گشتیدا کە دروست دەبێت کاتێک بڕی بەرهەمهێنراو بە قەبارەی یەک یەکەی بەرهەم زیاد دەکرێت."
+    ],
+    [
+     "Proof of Work",
+     "شێوازێکە لە سەلماندنی کریپتۆگرافی کە تێیدا لایەنێک بۆ لایەنەکانی تر دەیسەلمێنێت کە بڕێکی دیاریکراو لە هەوڵێکی هەژمارکاریی تایبەت ئەنجام دراوە."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-17",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 44843.37 on 2026-12-17; change over 1 day: 1.83%; change over 1 week: -4.43%; change over 1 month: -30.95%; change over 1 year: -48.0%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-18T10:15:49+00:00",
+    "status": 202
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin slumps over 20% in December, loses half its value in 2026",
+   "url": "https://cryptobriefing.com/bitcoin-slumps-over-20-in-december-loses-half-its-value-in-2026/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-18T07:55: Bitcoin slumps over 20% in December, loses half its value in 2026. The article's own text: Bitcoin slumps over 20% in December, losing half its value in 2026. Price below $38,000 on December 18, 2026 at 0.2% YES. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); Bitcoin has experienced a significant downturn, losing over 20% of its value in December 2026 alone, and approximately half its value over the course of the year. As of December 16, Bitcoin closed at around $43,948, which represents a substantial decline from its previous end-of-year close in 2025 of $87,498. This downturn in Bitcoin’s value is one of the most significant annual declines in its history, coinciding with the broader cryptocurrency market’s capitalization falling below $2 trillion. Market participants are closely observing these developments, as the price movements suggest increased uncertainty and potential downside…",
+   "checked": {
+    "at": "2026-12-18T10:15:49+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin Hashrate Near 1,000 EH/s Is Hiding a Mining Revenue Squeeze",
+   "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-hashrate-mining-revenue-pressure/",
+   "publisher": "NewsBTC",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by NewsBTC on 2026-12-18T08:25: Bitcoin Hashrate Near 1,000 EH/s Is Hiding a Mining Revenue Squeeze. The article's own text: Bitcoin's computing power is still near 1,000 EH/s, but average hashprice has fallen 27% so far in December compared with November. Two miners' recent reports reveal why a strong network can coexist with selling pressure. Published Dec 18, 2026 · 08:25 UTC Updated Dec 18, 2026 · 08:27 UTC 6 min read Bitcoin hashrate is holding near 1,000 exahashes per second (EH/s) despite the sharp decline in BTC prices. A December 17 analysis puts the network’s estimated computing power around that level, showing how far Bitcoin mining has come since the collapse in activity following China’s mining restrictions in 2021. After Bitcoin mining revenue per unit of computing power fell below $20 earlier this month, keeping older machines competitive has become harder. BTC finished December 17 at roughly $44,772, around 25% below its November close. That is the less obvious side of a high hashrate. Bitcoin’s network can be in relatively good shape while the businesses securing it struggle to make money. And some of the investment needed to keep that computing power high can put more Bitcoin back on the market. The long term chart gives a sense of the scale of the expansion. Around the time of the 2021 mining disruption, estimated hashrate briefly fell below 100 EH/s. The December 17 reading near 1,000 EH/s is more than ten times that level. But the chart also shows repeated declines, including a…",
+   "checked": {
+    "at": "2026-12-18T10:15:49+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bank of Japan raises rates to 1.5% as Bitcoin slips below $45,000",
+   "url": "https://crypto.news/bank-of-japan-raises-rates-to-1-5-as-bitcoin-slips-below-45000/",
+   "publisher": "crypto.news",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by crypto.news on 2026-12-18T07:15: Bank of Japan raises rates to 1.5% as Bitcoin slips below $45,000. The article's own text: The Bank of Japan voted 7–2 to raise its policy rate to 1.5% starting Dec. 21. Bitcoin slipped below $45,000 after briefly recovering above it on Thursday. The Bank of Japan has voted 7–2 to raise its benchmark interest rate to around 1.5% as Bitcoin slipped back below $45,000 on Friday. The Bank of Japan said in its Dec. 18 decision that it would guide the rate banks charge each other for unsecured overnight loans to around 1.5%, up from 1.25%. Starting Monday, the BOJ will also pay 1.5% on eligible deposits that financial institutions keep at the central bank. Banks borrowing directly from the BOJ through its complementary lending facility will pay 1.75%. The move matched the quarter-point rate increase TD Economics expected going into Friday’s meeting, as crypto.news reported earlier this week. Bitcoin (BTC) fell as low as $42,516 before it recovered above $45,000 on Thursday. By Friday afternoon in Tokyo, much of that rebound was still intact. At 6:01 a.m. UTC on Dec. 18, Coinbase quoted Bitcoin at $44,719.74. That put it about $280 below the $45,000 mark and roughly 5.2% above the low it hit before the Bank of Japan announced its decision. Selling had also picked up in U.S. spot Bitcoin exchange-traded funds earlier in the week. Investors pulled a net $825.6 million from the funds between Monday and Wednesday, according to Farside Investors data cited in Thursday’s…",
+   "checked": {
+    "at": "2026-12-18T10:15:49+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "ref",
+   "title": "Proof of work",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Proof_of_work",
+   "date": "2026-12-17",
+   "excerpt": "Proof of work is a form of cryptographic proof in which one party proves to others that a certain amount of a specific computational effort has been expended. Verifiers can subsequently confirm this expenditure with minimal effort on their part. The concept was first proposed by Moni Naor and Cynthia Dwork in 1993 as a way to deter denial-of-service attacks and other service abuses such as spam on a network by requiring some work from a service requester, usually meaning processing time by a computer. Extending the work of Cynthia Dwork and Moni Naor, Adam Back formally described a proof of work system called Hashcash as a protection against email spam in 1997. The term \"proof of work\" was coined and formalized in a 1999 paper by Markus Jakobsson and Ari Juels. The concept was adapted to digital tokens by Hal Finney in 2004 through the idea of \"reusable proof of work\" using the 160-bit secure hash algorithm 1 (SHA-1).",
+   "checked": {
+    "at": "2026-12-18T10:15:50+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "Marginal cost",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Marginal_cost",
+   "date": "2026-11-18",
+   "excerpt": "In economics, marginal cost (MC) is the change in the total cost that arises when the quantity produced is increased, i.e. the cost of producing additional quantity. In some contexts, it refers to an increment of one unit of output, and in others it refers to the rate of change of total cost as output is increased by an infinitesimal amount. Marginal cost is different from average cost, which is the total cost divided by the number of units produced.",
+   "checked": {
+    "at": "2026-12-18T10:15:50+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "The Evolution of Mining Pools and Miners’ Behaviors in the Bitcoin Blockchain",
+   "url": "https://doi.org/10.1109/tnsm.2022.3159004",
+   "publisher": "IEEE Transactions on Network and Service Management",
+   "authors": [
+    "Natkamon Tovanich",
+    "Nicolas Soulié",
+    "Nicolas Heulot"
+   ],
+   "date": "2022",
+   "cited_by": 34,
+   "excerpt": "We analyzed 23 mining pools and explore the mobility of miners throughout Bitcoin’s history. Mining pools have emerged as major players to ensure that the Bitcoin system stays secure, valid, and stable. Many questions remain open regarding how mining pools have evolved throughout Bitcoin’s history and when and why miners join or leave the pools. We investigated the reward payout flow of mining pools and characterized them based on payout irregularity and structural complexity. Based on our proposed algorithm, we identified miners and studied their mobility in the pools over time. Our analysis shows that Bitcoin mining is an industry that is sensitive to external events (e.g., market price and government policy). Over time, competition between pools involving reward schemes and pool fees motivated miners to migrate between pools (i.e., pool hopping and cross pooling). These factors converged toward optimal scheme and values, which made mining activities more stable.",
+   "checked": {
+    "at": "2026-12-18T10:15:50+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Bitcoin price and its marginal cost of production: support for a fundamental value",
+   "url": "https://doi.org/10.1080/13504851.2018.1488040",
+   "publisher": "Applied Economics Letters",
+   "authors": [
+    "Adam S. Hayes"
+   ],
+   "date": "2018",
+   "cited_by": 210,
+   "excerpt": "This study back-tests a marginal cost of production model proposed to value the digital currency Bitcoin. Results from both conventional regression and vector autoregression (VAR) models show that the marginal cost of production plays an important role in explaining Bitcoin prices, challenging recent allegations that Bitcoins are essentially worthless. Even with markets pricing Bitcoin in the thousands of dollars each, the valuation model seems robust. The data show that a price bubble that began in the Fall of 2017 resolved itself in early 2018, converging with the marginal cost model. This suggests that while bubbles may appear in the Bitcoin market, prices will tend to this bound and not collapse to zero.",
+   "checked": {
+    "at": "2026-12-18T10:15:50+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "An Equilibrium Model of the Market for Bitcoin Mining",
+   "url": "https://doi.org/10.1086/714445",
+   "publisher": "Journal of Political Economy",
+   "authors": [
+    "Julien Prat",
+    "Benjamin Walter"
+   ],
+   "date": "2021",
+   "cited_by": 171,
+   "excerpt": "We propose a model that uses the exchange rate of Bitcoin against the US dollar to predict the computing power of Bitcoin’s network. We show that free entry places an upper bound on mining revenues and explain how it can be identified. Calibrating the model’s parameters allows us to accurately forecast the evolution of the network computing power over time. We find that a significant share of mining rewards was invested in mining equipment and that the seigniorage income of miners was limited.",
+   "checked": {
+    "at": "2026-12-18T10:15:50+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The economics of BitCoin price formation",
+   "url": "https://doi.org/10.1080/00036846.2015.1109038",
+   "publisher": "Applied Economics",
+   "authors": [
+    "Pavel Ciaian",
+    "Miroslava Rajčániová",
+    "d’Artis Kancs"
+   ],
+   "date": "2015",
+   "cited_by": 1338,
+   "excerpt": "This is the first article that studies BitCoin price formation by considering both the traditional determinants of currency price, e.g., market forces of supply and demand, and digital currencies specific factors, e.g., BitCoin attractiveness for investors and users. The conceptual framework is based on the Barro (1979) model, from which we derive testable hypotheses. Using daily data for five years (2009–2015) and applying time-series analytical mechanisms, we find that market forces and BitCoin attractiveness for investors and users have a significant impact on BitCoin price but with variation over time. Our estimates do not support previous findings that macro-financial developments are driving BitCoin price in the long run.",
+   "checked": {
+    "at": "2026-12-18T10:15:50+00:00",
+    "status": 302
+   },
+   "n": 10
+  }
+ ],
+ "words": 786,
+ "read_min": 4,
+ "check": {
+  "supported": 16,
+  "partial": 18,
+  "unsupported": 3,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.8-flash": 1,
+  "gemini-3.6-flash": 4,
+  "gemini-3.5-flash": 2
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
