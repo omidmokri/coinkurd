@@ -1,0 +1,98 @@
+# The Coin_Kurd study booklet (جزوه): Gemini (the free key pool) writes one illustrated chapter per subtitled video,
+# orders them into a course, and a Word booklet is built from them (scripts/yt_book.py). Chapters are kept in
+# data/yt-book/<lang>/ch/ so a run that runs out of quota goes on the next day; the booklet is
+# data/yt-book/CoinKurd-booklet-<lang>.docx.
+name: YouTube study booklet
+
+on:
+  workflow_dispatch:
+    inputs:
+      lang:
+        description: "fa, ckb or en"
+        required: false
+        default: "fa"
+      limit:
+        description: "at most this many new chapters (0: as far as the quota goes)"
+        required: false
+        default: "0"
+      force:
+        description: "build the booklet even if some videos have no chapter yet (yes/no)"
+        required: false
+        default: "no"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yt-book
+  cancel-in-progress: false
+
+env:
+  COIN_KURD_API_KEY: ${{ secrets.COIN_KURD_API_KEY }}
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  ALI_API_KEY: ${{ secrets.ALI_API_KEY }}
+  AZARI_API_KEY: ${{ secrets.AZARI_API_KEY }}
+  HAMA_ADI_KEY: ${{ secrets.HAMA_ADI_KEY }}
+  HANA_ADI_KEY: ${{ secrets.HANA_ADI_KEY }}
+  HANA2_ADI_KEY: ${{ secrets.HANA2_ADI_KEY }}
+  KURD_ADI_KEY: ${{ secrets.KURD_ADI_KEY }}
+  MOKRI_API_KEY: ${{ secrets.MOKRI_API_KEY }}
+  OMID_API_KEY: ${{ secrets.OMID_API_KEY }}
+  SALAH_API_KEY: ${{ secrets.SALAH_API_KEY }}
+  SARA_API_KEY: ${{ secrets.SARA_API_KEY }}
+  ALI_PRO_KEY: ${{ secrets.ALI_PRO_KEY }}   # Gemini Pro account key, added 2026-12-13
+  # The owner's own numbered keys (he names them OMID01_ADI_KEY, OMID02_ADI_KEY …). Fifteen are listed so he
+  # can keep adding them in his own naming without this file changing again.
+  OMID01_ADI_KEY: ${{ secrets.OMID01_ADI_KEY }}
+  OMID02_ADI_KEY: ${{ secrets.OMID02_ADI_KEY }}
+  OMID03_ADI_KEY: ${{ secrets.OMID03_ADI_KEY }}
+  OMID04_ADI_KEY: ${{ secrets.OMID04_ADI_KEY }}
+  OMID05_ADI_KEY: ${{ secrets.OMID05_ADI_KEY }}
+  OMID06_ADI_KEY: ${{ secrets.OMID06_ADI_KEY }}
+  OMID07_ADI_KEY: ${{ secrets.OMID07_ADI_KEY }}
+  OMID08_ADI_KEY: ${{ secrets.OMID08_ADI_KEY }}
+  OMID09_ADI_KEY: ${{ secrets.OMID09_ADI_KEY }}
+  OMID10_ADI_KEY: ${{ secrets.OMID10_ADI_KEY }}
+  OMID11_ADI_KEY: ${{ secrets.OMID11_ADI_KEY }}
+  OMID12_ADI_KEY: ${{ secrets.OMID12_ADI_KEY }}
+  OMID13_ADI_KEY: ${{ secrets.OMID13_ADI_KEY }}
+  OMID14_ADI_KEY: ${{ secrets.OMID14_ADI_KEY }}
+  OMID15_ADI_KEY: ${{ secrets.OMID15_ADI_KEY }}
+  # Ten spare slots for keys added later: make a secret named KEY01_API_KEY … KEY10_API_KEY in
+  # Settings -> Secrets and variables -> Actions and it joins the pool by itself. A slot with no secret behind
+  # it arrives empty, and scripts/ai.py passes over anything not shaped like a Gemini key, so the unused ones
+  # cost nothing and nothing here has to change again.
+  KEY01_API_KEY: ${{ secrets.KEY01_API_KEY }}
+  KEY02_API_KEY: ${{ secrets.KEY02_API_KEY }}
+  KEY03_API_KEY: ${{ secrets.KEY03_API_KEY }}
+  KEY04_API_KEY: ${{ secrets.KEY04_API_KEY }}
+  KEY05_API_KEY: ${{ secrets.KEY05_API_KEY }}
+  KEY06_API_KEY: ${{ secrets.KEY06_API_KEY }}
+  KEY07_API_KEY: ${{ secrets.KEY07_API_KEY }}
+  KEY08_API_KEY: ${{ secrets.KEY08_API_KEY }}
+  KEY09_API_KEY: ${{ secrets.KEY09_API_KEY }}
+  KEY10_API_KEY: ${{ secrets.KEY10_API_KEY }}
+
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests python-docx
+      - name: Write the booklet
+        env: { PYTHONUNBUFFERED: "1" }
+        run: |
+          f=""; [ "${{ inputs.force }}" = "yes" ] && f="--force"
+          python scripts/yt_book.py --lang "${{ inputs.lang }}" --limit "${{ inputs.limit }}" $f
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "Omid Dabbaghchi Mokri (via Coin_Kurd Autopilot)"
+          git config user.email "omidmokri@users.noreply.github.com"
+          git add data/yt-book
+          git diff --cached --quiet && exit 0
+          git commit -qm "YouTube study booklet (${{ inputs.lang }}): $(date -u +%F)"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q && break; sleep 10; done
