@@ -1,4 +1,4 @@
-/* entekhab.net — /market/ data layer.
+/* entekhab.net — /market/ data layer. Author: Omid Dabbaghchi Mokri
    Where every number comes from, in this order (the chart says which one it is using):
      1. Binance public market data — REST klines for history, ONE shared WebSocket for everything live      -> "live"
      2. OKX public REST, asked again every 10 seconds (no seconds timeframes there)                          -> "polled"
@@ -73,7 +73,8 @@
      way: Coinbase and Kraken answer nothing at all on some networks, and without this a visitor who picks one waits
      out the whole timeout on every chart before seeing an error. */
   var RPROBE = { binance: API + 'ping', binancef: 'https://fapi.binance.com/fapi/v1/ping', okx: 'https://www.okx.com/api/v5/public/time',
-    coinbase: 'https://api.exchange.coinbase.com/time', bybit: 'https://api.bybit.com/v5/market/time', kraken: 'https://api.kraken.com/0/public/Time' };
+    coinbase: 'https://api.exchange.coinbase.com/time', bybit: 'https://api.bybit.com/v5/market/time', kraken: 'https://api.kraken.com/0/public/Time',
+    bitstamp: 'https://www.bitstamp.net/api/v2/ticker/btcusd/' };
   try {
     var _r = JSON.parse(localStorage.getItem(RKEY) || '{}');
     for (var _h in _r) if (_r[_h] && Date.now() - _r[_h].t < (_r[_h].up ? RTTL : RNEG)) REACH[_h] = _r[_h];
