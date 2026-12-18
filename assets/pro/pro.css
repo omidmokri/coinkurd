@@ -1638,3 +1638,7 @@ html.pm-mob #pro .pm-li>.pm-la{flex:0 1 auto}
 /* bottom tabs (screener, script editor, strategy tester), as on TradingView */
 .pm-btabs{display:flex;align-items:center;gap:2px;margin-inline-start:6px;padding-inline-start:6px;border-inline-start:1px solid var(--line)}
 .pm-btabs .pm-tb{font-size:12px;gap:5px}
+/* watchlist like TV: header and filters stay, only the list scrolls, details pinned below */
+.pm-spanel:has(>.pm-wl){overflow:hidden}.pm-spanel:has(>.pm-wl)>*{flex:0 0 auto}.pm-spanel>.pm-wl{flex:1 1 auto;min-height:60px;overflow-y:auto;overscroll-behavior:contain}.pm-spanel>.pm-wsum{max-height:55%;overflow-y:auto}
+/* symbol search: the sources picker wraps instead of being clipped */
+@media (min-width:640px){.pm-ss .pm-sscat{flex-wrap:wrap;overflow:visible;row-gap:6px}}
