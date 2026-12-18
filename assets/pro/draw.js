@@ -147,8 +147,12 @@
       ctx.save(); ctx.translate(ax, ay); ctx.rotate(flip ? ang + Math.PI : ang); ctx.setLineDash([]);
       ctx.font = (s.ti ? 'italic ' : '') + (s.bo ? '700 ' : '400 ') + fs + 'px -apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, Ubuntu, Vazirmatn, sans-serif';
       ctx.fillStyle = /^#[0-9a-f]{6}$/i.test(s.tc || '') ? s.tc : (s.c || DEF.c); ctx.textAlign = th === 'c' ? 'center' : th === 'l' ? 'left' : 'right';
-      ctx.textBaseline = tv === 't' ? 'bottom' : tv === 'b' ? 'top' : 'middle';
-      var lines = String(s.x).split('\n'), lh = fs * 1.25, oy = tv === 't' ? -4 - (lines.length - 1) * lh : tv === 'b' ? 4 : -(lines.length - 1) * lh / 2, ox = th === 'l' ? 4 : th === 'r' ? -4 : 0;
+      /* owner 2026-12-18: the text sat far from its line, because the font's whole box (with the room Persian and Kurdish
+         letters keep below the line) was measured. It is now placed by the letters' own ink, a few pixels off the line, as in TradingView. */
+      ctx.textBaseline = 'alphabetic';
+      var lines = String(s.x).split('\n'), lh = fs * 1.25, ox = th === 'l' ? 4 : th === 'r' ? -4 : 0, mt = lines.map(function (t) { return ctx.measureText(t || ' '); });
+      var asc = function (m) { return m.actualBoundingBoxAscent > 0 ? m.actualBoundingBoxAscent : fs * 0.72; }, dsc = function (m) { return m.actualBoundingBoxDescent >= 0 ? m.actualBoundingBoxDescent : fs * 0.2; };
+      var nL = lines.length, oy = tv === 't' ? -3 - dsc(mt[nL - 1]) - (nL - 1) * lh : tv === 'b' ? 3 + asc(mt[0]) : (asc(mt[0]) - dsc(mt[nL - 1])) / 2 - (nL - 1) * lh / 2;
       if (L0 > 4) lines.forEach(function (t, i) { ctx.fillText(t, ox, oy + i * lh); });
       ctx.restore();
     }
@@ -1186,6 +1190,23 @@
     }
     return false;
   }
+  /* the same test, as a score: how far the nearest stroke of a drawing lies from the pointer (Infinity when none is within
+     reach), and whether the pointer is inside one of its filled areas. The click then goes to the line nearest the pointer. */
+  function opsScore(g, x, y, tol) {
+    var best = Infinity, area = false, f = function (v) { if (v < best) best = v; };
+    for (var i = g.ops.length - 1; i >= 0; i--) {
+      var op = g.ops[i];
+      if (op.t === 'l') f(dseg(x, y, op.p[0], op.p[1], op.p[2], op.p[3]));
+      else if (op.t === 'pl') {
+        if (!op.nostroke) { for (var j = 1; j < op.p.length; j++) f(Math.max(0, dseg(x, y, op.p[j - 1][0], op.p[j - 1][1], op.p[j][0], op.p[j][1]) - (op.cap ? op.w / 2 || 0 : 0)));
+          if (op.close && op.p.length > 1) f(dseg(x, y, op.p[op.p.length - 1][0], op.p[op.p.length - 1][1], op.p[0][0], op.p[0][1])); }
+        if (op.fill && op.p.length > 2 && inPoly(x, y, op.p)) area = true;
+      }
+      else if (op.t === 'r') { if (x >= op.x - tol && x <= op.x + op.w + tol && y >= op.y && y <= op.y + op.h) area = true; }
+      else if (op.box) { var b = op.box; if (x >= b[0] - 2 && x <= b[0] + b[2] + 2 && y >= b[1] - 2 && y <= b[1] + b[3] + 2) area = true; }
+    }
+    return { d: best, area: area };
+  }
 
   /* ---------------------------------------------------------------- the controller of one chart */
   function Drawer(o) {
@@ -1243,11 +1264,26 @@
     this.kids.forEach(function (c) { c.setTool(k); });
   };
   Drawer.prototype.busy = function () { return !!this.cur || this.kids.some(function (k) { return !!k.cur; }); };
+  /* a pane drawer converts prices through a plot of the indicator that holds data: some keep their first plot empty and
+     paint on another one (Kurdistani Volume), and a line drawn there came back as no point at all and was never made */
+  function paneSer(pn) {
+    var S = pn.series, L = pn.list && pn.list.length ? pn.list : [S], hit = null;
+    function pick() {
+      if (hit) { try { if (hit.data().length) return hit; } catch (e) { } hit = null; }
+      for (var i = 0; i < L.length; i++) { try { if (L[i].data().length) { hit = L[i]; return hit; } } catch (e) { } }
+      return S;
+    }
+    return {
+      attachPrimitive: function (p) { return S.attachPrimitive(p); }, detachPrimitive: function (p) { return S.detachPrimitive(p); },
+      priceToCoordinate: function (v) { return pick().priceToCoordinate(v); }, coordinateToPrice: function (y) { return pick().coordinateToPrice(y); },
+      options: function () { return pick().options(); }, priceScale: function () { return pick().priceScale(); }, real: pick
+    };
+  }
   Drawer.prototype.setPanes = function (panes) {
     var self = this; this.kids.forEach(function (k) { k.destroy(); }); this.kids = [];
     (panes || []).forEach(function (pn) {
       var o = Object.create(self.o);
-      o.root = self; o.pn = pn.pn; o.series = pn.series; o.pi = pn.pi; o.fmt = pn.fmt || function (v) { return (+v).toFixed(2); };
+      o.root = self; o.pn = pn.pn; o.series = paneSer(pn); o.pi = pn.pi; o.fmt = pn.fmt || function (v) { return (+v).toFixed(2); };
       o.macro = o.smc = function () { return null; }; o.foot = function () { return false; }; o.profiles = function () { return []; }; o.zoom = null;
       var k = new Drawer(o);
       Object.defineProperty(k, 'keep', { get: function () { return self.keep; }, set: function () { } });
@@ -1271,11 +1307,13 @@
     var o = this.o, bars = o.bars(), sec = o.sec(), lg = o.chart.timeScale().coordinateToLogical(x); if (lg == null || !bars.length) return null;
     if (snap !== false) lg = Math.round(lg);
     var p = o.series.coordinateToPrice(y); if (p == null) return null;
-    if (this.magnet && snap !== false) {
+    /* the magnet snaps to the bar's open, high, low or close; on a line, area or other close-only chart only the close is drawn,
+       so only the close is taken (as in TradingView), and an indicator pane below the chart is never pulled to the price bars */
+    if (this.magnet && snap !== false && !o.pn) {
       var i = Math.max(0, Math.min(bars.length - 1, lg)), b = bars[i];
       if (b && lg >= 0 && lg <= bars.length - 1) {
         var best = null, bd = 1e9;
-        [b.o, b.h, b.l, b.c].forEach(function (v) { var yy = o.series.priceToCoordinate(v); if (yy != null && Math.abs(yy - y) < bd) { bd = Math.abs(yy - y); best = v; } });
+        (o.flat && o.flat() ? [b.c] : [b.o, b.h, b.l, b.c]).forEach(function (v) { var yy = o.series.priceToCoordinate(v); if (yy != null && Math.abs(yy - y) < bd) { bd = Math.abs(yy - y); best = v; } });
         if (best != null && bd < (this.magnet === 2 ? 1e9 : 60)) p = best;
       }
     }
@@ -1474,8 +1512,10 @@
         }
         if (s.x) {
           ctx.save(); ctx.setLineDash([]); ctx.fillStyle = s.tc || col; ctx.textAlign = 'left';
-          ctx.textBaseline = rtv === 't' ? 'bottom' : rtv === 'b' ? 'top' : 'middle';
-          ctx.fillText(s.x, rtx, rtv === 't' ? ry0 - 4 : rtv === 'b' ? ry1 + 4 : rym); ctx.restore();
+          /* placed by the letters' own ink, a few pixels off the edge (owner 2026-12-18) */
+          var rm = ctx.measureText(s.x), ra = rm.actualBoundingBoxAscent > 0 ? rm.actualBoundingBoxAscent : rfs * 0.72, rd = rm.actualBoundingBoxDescent >= 0 ? rm.actualBoundingBoxDescent : rfs * 0.2;
+          ctx.textBaseline = 'alphabetic';
+          ctx.fillText(s.x, rtx, rtv === 't' ? ry0 - 3 - rd : rtv === 'b' ? ry1 + 3 + ra : rym + (ra - rd) / 2); ctx.restore();
         }
       } else {
         /* TradingView's three measurers (Price range, Date range, Date and price range): Line, Border (date and price),
@@ -1677,7 +1717,7 @@
       }
       g.px.forEach(function (p, pi) { if (pi && g.pos) return; if (g.nopx && g.nopx[pi]) return; if (p.y == null && k !== 'vline') return; knob(p.x, p.y == null ? H / 2 : p.y, col, pi); });
       if (g.hx) g.hx.forEach(function (p) { knob(p.x, p.y, col, p.part); });
-      if (g.pos) { var Q = g.pos, xr = Q.xr != null ? Q.xr : Math.max(Q.x0, Q.x1); [[xr, Q.yt], [xr, Q.ys], [xr, Q.ye]].forEach(function (p) { knob(p[0], p[1], '#e5e7eb', -9); }); }
+      if (g.pos) { var Q = g.pos, xr = Q.xr != null ? Q.xr : Math.max(Q.x0, Q.x1); var xl = Math.min(Q.x0, Q.x1); [[xr, Q.yt], [xr, Q.ys], [xr, Q.ye], [xl, Q.yt], [xl, Q.ys]].forEach(function (p) { knob(p[0], p[1], '#e5e7eb', -9); }); }   /* owner 2026-12-18: a handle on every corner, so the box grows or shrinks from either side */
     }
     d._g = g;
   };
@@ -1721,6 +1761,10 @@
       var line = d.k === 'hline' || d.k === 'hray', pos = d.k === 'long' || d.k === 'short';
       var all = line ? [d.pts[0].p] : d.k === 'channel' && d.pts.length === 3 ? (function (o) { return [d.pts[0].p, d.pts[1].p, d.pts[0].p + o, d.pts[1].p + o]; })(chanOff(d.pts)) : d.pts.map(function (p) { return p.p; });
       var on = line || ((self.sel === d.id || (d.s && d.s.pl)) && !(pos && !posOpt(d.s).prl));
+      /* owner 2026-12-18: the price scale was filling up with a label for every point of every line. This chart library
+         draws an axis label even when it is told to hide it, so, as in TradingView, a drawing that is not selected puts
+         no label on the scale at all (a horizontal line and a horizontal ray keep theirs, as TradingView does). */
+      if (!on) return;
       all.forEach(function (p) {
         if (p == null) return; var col = (d.s && d.s.c) || DEF.c;
         if (d.k === 'long' || d.k === 'short') { var po2 = posOpt(d.s), ix = d.pts.map(function (z) { return z.p; }).indexOf(p); col = ix === 1 ? po2.tc : ix === 2 ? po2.sc : po2.lc; }
@@ -1736,6 +1780,9 @@
   /* ---------------------------------------------------------------- hit testing */
   Drawer.prototype.hit = function (x, y, own) {
     var L = this.list(), tol = this.o.touch() ? 12 : 6;
+    /* owner 2026-12-18: with several lines of one colour close together, a click took the top-most line within reach,
+       often not the one under the pointer. Now the handles of the selected drawing come first, then the drawing whose
+       stroke is nearest the pointer wins; a click inside a filled area counts only when no stroke is closer. */
     for (var i = L.length - 1; i >= 0; i--) {
       var d = L[i], g = d._g; if (d.hd || !g) continue;
       if (this.sel === d.id) {
@@ -1743,22 +1790,28 @@
            moved the whole position, so its target and its stop could never be dragged on their own. Only the entry is an anchor here. */
         if (g.hx) for (var jx = 0; jx < g.hx.length; jx++) { var hq = g.hx[jx]; if (Math.hypot(x - hq.x, y - hq.y) <= tol + 3) return { d: d, part: hq.part }; }
         for (var j = 0; j < g.px.length; j++) { if (j && g.pos) break; if (g.nopx && g.nopx[j]) continue; var p = g.px[j]; if (p && Math.hypot(x - p.x, y - (p.y == null ? y : p.y)) <= tol + 3) return { d: d, part: j }; }
-        if (g.pos) { var Q = g.pos, xr = Q.xr != null ? Q.xr : Math.max(Q.x0, Q.x1); if (Math.hypot(x - xr, y - Q.yt) <= tol + 3) return { d: d, part: 'tg' }; if (Math.hypot(x - xr, y - Q.ys) <= tol + 3) return { d: d, part: 'sl' }; if (Math.hypot(x - xr, y - Q.ye) <= tol + 3) return { d: d, part: 'end' }; }
+        if (g.pos) { var Q = g.pos, xr = Q.xr != null ? Q.xr : Math.max(Q.x0, Q.x1); var xl = Math.min(Q.x0, Q.x1); if (Math.hypot(x - xl, y - Q.yt) <= tol + 3) return { d: d, part: 'tgl' }; if (Math.hypot(x - xl, y - Q.ys) <= tol + 3) return { d: d, part: 'sll' }; if (Math.hypot(x - xr, y - Q.yt) <= tol + 3) return { d: d, part: 'tg' }; if (Math.hypot(x - xr, y - Q.ys) <= tol + 3) return { d: d, part: 'sl' }; if (Math.hypot(x - xr, y - Q.ye) <= tol + 3) return { d: d, part: 'end' }; }
       }
-      var near = false;
-      g.lines.forEach(function (l) { if (dseg(x, y, l[0], l[1], l[2], l[3]) <= tol) near = true; });
-      if (!near && g.hitl) g.hitl.forEach(function (l) { if (dseg(x, y, l[0], l[1], l[2], l[3]) <= tol) near = true; });
-      if (!near && g.fan) g.fan.forEach(function (f) { if (dseg(x, y, f.x0, f.y0, f.x1, f.y1) <= tol) near = true; });
-      if (!near && g.levels) g.levels.forEach(function (Lv) { if (x >= Lv.x0 - tol && x <= Lv.x1 + tol && Math.abs(y - Lv.y) <= tol) near = true; });
-      if (!near && g.box) { var b = g.box; near = x >= b[0] - tol && x <= b[0] + b[2] + tol && y >= b[1] - tol && y <= b[1] + b[3] + tol; }
-      if (!near && g.tbox) { var tb = g.tbox; near = x >= tb[0] && x <= tb[0] + tb[2] && y >= tb[1] && y <= tb[1] + tb[3]; }
-      if (!near && g.fc && g.fc.bx) g.fc.bx.forEach(function (r) { if (x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3]) near = true; });
-      if (!near && g.pos) { var q = g.pos, x0 = Math.min(q.x0, q.x1), x1 = Math.max(q.x0, q.x1), y0 = Math.min(q.yt, q.ys), y1 = Math.max(q.yt, q.ys); near = x >= x0 && x <= x1 && y >= y0 && y <= y1; }
-      if (!near && g.path) for (var m = 1; m < g.path.length; m++) { var a = g.path[m - 1], c = g.path[m]; if (a.y != null && c.y != null && dseg(x, y, a.x, a.y, c.x, c.y) <= tol) { near = true; break; } }
-      if (!near && g.ops) near = hitOps(g, x, y, tol);
-      if (!near && g.polys.length && !g.nofillhit) g.polys.forEach(function (pl) { if (inPoly(x, y, pl)) near = true; });
-      if (near) return { d: d, part: 'body' };
     }
+    var bestH = null, bestS = Infinity;
+    for (var i2 = L.length - 1; i2 >= 0; i2--) {
+      var d = L[i2], g = d._g; if (d.hd || !g) continue;
+      var dm = Infinity, area = false, mn = function (v) { if (v < dm) dm = v; };
+      g.lines.forEach(function (l) { mn(dseg(x, y, l[0], l[1], l[2], l[3])); });
+      if (g.hitl) g.hitl.forEach(function (l) { mn(dseg(x, y, l[0], l[1], l[2], l[3])); });
+      if (g.fan) g.fan.forEach(function (f) { mn(dseg(x, y, f.x0, f.y0, f.x1, f.y1)); });
+      if (g.levels) g.levels.forEach(function (Lv) { if (x >= Lv.x0 - tol && x <= Lv.x1 + tol) mn(Math.abs(y - Lv.y)); });
+      if (g.box) { var b = g.box; if (x >= b[0] - tol && x <= b[0] + b[2] + tol && y >= b[1] - tol && y <= b[1] + b[3] + tol) area = true; }
+      if (g.tbox) { var tb = g.tbox; if (x >= tb[0] && x <= tb[0] + tb[2] && y >= tb[1] && y <= tb[1] + tb[3]) area = true; }
+      if (g.fc && g.fc.bx) g.fc.bx.forEach(function (r) { if (x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3]) area = true; });
+      if (g.pos) { var q = g.pos, x0 = Math.min(q.x0, q.x1), x1 = Math.max(q.x0, q.x1), y0 = Math.min(q.yt, q.ys), y1 = Math.max(q.yt, q.ys); if (x >= x0 && x <= x1 && y >= y0 && y <= y1) area = true; }
+      if (g.path) for (var m = 1; m < g.path.length; m++) { var a = g.path[m - 1], c = g.path[m]; if (a.y != null && c.y != null) mn(dseg(x, y, a.x, a.y, c.x, c.y)); }
+      if (g.ops) { var os = opsScore(g, x, y, tol); mn(os.d); if (os.area) area = true; }
+      if (g.polys.length && !g.nofillhit) g.polys.forEach(function (pl) { if (inPoly(x, y, pl)) area = true; });
+      var sc = dm <= tol ? dm : area ? tol + 1 : Infinity;
+      if (sc < bestS) { bestS = sc; bestH = d; }
+    }
+    if (bestH) return { d: bestH, part: 'body' };
     /* asked from the chart with a point below the price pane: the pane it falls in answers, in its own coordinates */
     if (!own) for (var q = 0; q < this.kids.length; q++) { var K = this.kids[q], pn = K.pane(), ly = y + this.pane().top - pn.top; if (ly >= 0 && ly <= pn.h) { var hk = K.hit(x, ly); if (hk) return hk; } }
     return null;
@@ -1845,9 +1898,22 @@
     if (h.d.k === 'atext') { var s0 = h.d.s || {}; this.drag.s0 = { fx: s0.fx != null ? s0.fx : 0.1, fy: s0.fy != null ? s0.fy : 0.1 }; }
     this.o.el.style.cursor = 'grabbing';
   };
+  /* owner 2026-12-18: while a button is held to draw or to drag, the chart never hears the mouse, so its crosshair stayed
+     where the press began and was still there after the line was finished. The crosshair is now moved with the pointer,
+     as in TradingView, and the chart takes it over again at the next ordinary mouse move. */
+  Drawer.prototype.xhair = function (q, e) {
+    if (!e || !e.buttons || e.pointerType === 'touch') return;
+    try {
+      var o = this.o, bars = o.bars(), lg = o.chart.timeScale().coordinateToLogical(q.x), pr = o.series.coordinateToPrice(q.y);
+      if (lg == null || pr == null || !bars.length) return;
+      var i = Math.max(0, Math.min(bars.length - 1, Math.round(lg)));
+      o.chart.setCrosshairPosition(pr, bars[i].t, o.series.real ? o.series.real() : o.series);
+    } catch (er) { }
+  };
   Drawer.prototype.move = function (e, n) {
     if (n !== 'pointermove') { if (this._eat) stop(e); return; }
     var q = this.local(e);
+    if ((this.cur && this.tool) || this.drag) this.xhair(q, e);
     if (this.cur && this.tool) {
       stop(e);
       if (this._brush) { var bp = this.toData(q.x, q.y, false); if (bp) { var lp = this.cur.pts[this.cur.pts.length - 1], lpx = this.toPx(lp); if (!lpx || Math.hypot(lpx.x - q.x, lpx.y - q.y) > 3) this.cur.pts.push(bp); } this.req(); return; }
@@ -1873,8 +1939,13 @@
         if (rq === 'xa') { R1.t = rp.t; R0.p = rp.p; } else if (rq === 'xb') { R0.t = rp.t; R1.p = rp.p; } else if (rq === 'e0') R0.t = rp.t; else if (rq === 'e1') R1.t = rp.t; else if (rq === 'f0') R0.p = rp.p; else R1.p = rp.p;
         d.pts = [R0, R1];
       }
-      else if (D.part === 'tg') { d.pts[1].p = now.p; }
-      else if (D.part === 'sl') { d.pts[2].p = now.p; }
+      else if (/^(tg|sl)l?$/.test(D.part)) {
+        /* a corner of a position, as in TradingView: up and down move its target (or its stop), left and right move that
+           side of the box, so the box grows or shrinks from either side */
+        var ki = D.part.charAt(0) === 't' ? 1 : 2, te2 = Math.abs(q.x - D.q.x) > 3 ? this.toData(q.x, q.y) : null;
+        d.pts = D.orig.map(function (z) { return { t: z.t, p: z.p }; }); d.pts[ki].p = now.p;
+        if (te2) { if (D.part.length === 3) { if (te2.t < D.orig[1].t - sec) d.pts[0].t = te2.t; } else if (te2.t > D.orig[0].t) { d.pts[1].t = te2.t; d.pts[2].t = te2.t; } }
+      }
       else if (D.part === 'end') { var te = this.toData(q.x, q.y); if (te && te.t > d.pts[0].t) { d.pts[1].t = te.t; d.pts[2].t = te.t; } }
       else {
         var np = (d.pts.length === 2 && (D.part === 0 || D.part === 1) && this.shift(e, q, d.pts[1 - D.part])) || this.toData(q.x, q.y); if (!np) return;
@@ -1944,10 +2015,12 @@
     if (d.k === 'atext') { var pn0 = this.pane(), q0 = this.toPx(d.pts[0]); if (q0 && q0.y != null && pn0.w && pn0.h) d.s = Object.assign({}, d.s, { fx: +(q0.x / pn0.w).toFixed(4), fy: +(q0.y / pn0.h).toFixed(4) }); }
     if (this.o.pn) d.pn = this.o.pn;
     this.o.changed(this.o.sym(), 'add', null, d);
-    if (!this.keep) this.setTool(null); else this.req();
-    this.select(d.id);
+    /* owner 2026-12-18: the brush and the highlighter stay in hand stroke after stroke until another tool is picked, as in TradingView */
+    var stay = this.keep || TOOLS[d.k].n === -1;
+    if (!stay) this.setTool(null); else this.req();
+    if (TOOLS[d.k].n !== -1) this.select(d.id);
     if (ASKTEXT[d.k]) this.o.editText && this.o.editText(d);
-    if (!this.keep) this.o.toolDone && this.o.toolDone();
+    if (!stay) this.o.toolDone && this.o.toolDone();
   };
   /* the arrow keys move the selected drawing, as in TradingView: a bar left or right, a few pixels up or down (with Shift, ten bars or
      thirty pixels). If one of its points was the last thing pressed, only that point moves, so a line grows or shrinks. */
