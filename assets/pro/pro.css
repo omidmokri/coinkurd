@@ -1297,6 +1297,8 @@ html.pm-mob .pm-cell .pm-tcb.pm-v-hover,html.pm-mob .pm-cell .pm-pbx.pm-v-hover,
 #pro.pm-light .pm-emb{border-color:rgba(0,0,0,.16)}
 
 .pm-plg{position:absolute;inset:0;pointer-events:none;z-index:3;font-size:12px}
+/* the trade-plan card has its own .pm-plg input grid: keep it in the card's flow, not over the pane (Omid Dabbaghchi Mokri) */
+.pm-plan .pm-plg{position:static;inset:auto;pointer-events:auto;z-index:auto;font-size:inherit}
 .pm-plk{position:absolute;margin:0;max-width:calc(100% - 150px);overflow:hidden}
 /* the docked Strategy Tester (stester.js), under the chart as on TradingView */
 .pm-st{flex:0 0 auto;display:flex;flex-direction:column;min-height:0;border-top:1px solid var(--line);background:#0e0e10;position:relative}
