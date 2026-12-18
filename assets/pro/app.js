@@ -514,6 +514,7 @@
     if (kind === 'y') o.year = 'numeric';
     if (kind === 'm') o.month = 'short';
     if (kind === 'd') { o.day = 'numeric'; o.month = 'short'; }
+    if (kind === 'dn') o.day = 'numeric';
     if (kind === 'hm') { o.hour = '2-digit'; o.minute = '2-digit'; }
     if (kind === 'hms') { o.hour = '2-digit'; o.minute = '2-digit'; o.second = '2-digit'; }
     if (kind === 'wd') o.weekday = 'short';
@@ -522,7 +523,7 @@
     try { FMT[key] = new Intl.DateTimeFormat(base, o); } catch (e) { o.timeZone = undefined; FMT[key] = new Intl.DateTimeFormat(base, o); }
     return FMT[key];
   }
-  function fmtT(t, kind) { try { return dtf(kind || 'full').format(new Date(t * 1000)); } catch (e) { return ''; } }
+  function fmtT(t, kind) { try { return dtf(kind || 'full').format(new Date(t * 1000)).replace('Sept', 'Sep'); } catch (e) { return ''; } }
   var LOCS = { fa: 'fa-IR', ckb: 'ckb-IQ', ar: 'ar', en: 'en-GB' }, FMTD = {};
   Object.keys(LROW).forEach(function (k) { if (!LOCS[k]) LOCS[k] = LROW[k][3]; });
   /* dates written in the reader's language (lists, tooltips, logs) */
@@ -614,16 +615,23 @@
     de.style.setProperty('--pm-bg', st.look.bg);
     root && root.classList.toggle('pm-light', isLight()); themeBtn();
     cells.forEach(function (c) {
-      c.chart.applyOptions(Object.assign(lookOpts(), locOpts()));
+      c.chart.applyOptions(allOpts(c));
       seriesLook(c);
       if (full) c.render(c.replay ? c.replay.i : null);        /* the colour of each candle is decided per bar (hollow, columns, Heikin-Ashi) */
       c.applyPrec(); setWatermark(c); c.legend(); c.chromeUpd();
     });
     save();
   }
-  function locOpts() {
-    return { localization: { timeFormatter: function (t) { var L = st.look; return L.dfmt === 'auto' && !L.dow ? fmtT(t, 'fulls') : dateStr(t) + ' ' + fmtT(t, L.sec ? 'hms' : 'hm'); }, priceFormatter: null },
-      timeScale: { tickMarkFormatter: function (t, type) { return type === 2 && st.look.dow ? fmtT(t, 'wd') + ' ' + fmtT(t, 'd') : fmtT(t, type === 0 ? 'y' : type === 1 ? 'm' : type === 2 ? 'd' : type === 4 ? 'hms' : 'hm'); } } };
+  function allOpts(c) { var a = lookOpts(), b = locOpts(c); a.localization = b.localization; a.timeScale = Object.assign({}, a.timeScale, b.timeScale); return a; }
+  /* the crosshair's time label, written the way TradingView writes it: Thu 18 Dec '26  01:50 */
+  function tvStamp(t, sec) {
+    var q = {}; try { dtf('pS').formatToParts(new Date(t * 1000)).forEach(function (p) { q[p.type] = p.value; }); } catch (e) { return fmtT(t, 'full'); }
+    var d = (q.weekday ? q.weekday + ' ' : '') + (q.day || '') + ' ' + (q.month || '').replace('Sept', 'Sep') + " '" + String(q.year || '').slice(-2);
+    return sec >= 86400 ? d : d + '  ' + fmtT(t, st.look.sec || sec < 60 ? 'hms' : 'hm');
+  }
+  function locOpts(c) {
+    return { localization: { timeFormatter: function (t) { var L = st.look, sec = c && c.tfSec ? c.tfSec() : 60; return L.dfmt === 'auto' ? tvStamp(t, sec) : dateStr(t) + (sec >= 86400 ? '' : ' ' + fmtT(t, L.sec || sec < 60 ? 'hms' : 'hm')); }, priceFormatter: null },
+      timeScale: { tickMarkFormatter: function (t, type) { return type === 2 && st.look.dow ? fmtT(t, 'wd') + ' ' + fmtT(t, 'dn') : fmtT(t, type === 0 ? 'y' : type === 1 ? 'm' : type === 2 ? 'dn' : type === 4 ? 'hms' : 'hm'); } } };
   }
 
   /* ---------------------------------------------------------------- overlays: toast, modal, popover menu */
@@ -750,7 +758,7 @@
       e.preventDefault(); if (st.active !== self0.i) setActive(self0.i); cellMenu(self0, e);
     });
     this.el.addEventListener('pointerdown', function () { setActive(self.i); }, true);
-    this.chart = LW.createChart(this.box, Object.assign({ autoSize: true }, lookOpts(), locOpts()));
+    this.chart = LW.createChart(this.box, Object.assign({ autoSize: true }, allOpts(this)));
     this.ovl = new Overlay(this); this.chart.panes()[0].attachPrimitive(this.ovl.prim);
     /* the wheel over a price scale stretches or squeezes that pane's prices, as in TradingView; over the chart it still zooms time */
     this.box.addEventListener('wheel', function (e) {
@@ -1687,10 +1695,10 @@
   Cell.prototype.onCross = function (p) {
     this.plusMove(p);
     var prog = this._prog && Date.now() - this._prog < 80;
-    if (!p || p.time == null || !p.point) { this.legendLast(); if (this.legInds) this.legendInds(); this.tip(null); if (!prog) syncCross(this, null); return; }
+    if (!p || p.time == null || !p.point) { this.legendLast(); if (this.legInds) this.legendInds(); emit('xbar', { cell: this, i: -1 }); this.tip(null); if (!prog) syncCross(this, null); return; }
     var D = this.disp, t = p.time, i = -1, lo = 0, hi = D.length - 1;
     while (lo <= hi) { var m = (lo + hi) >> 1; if (D[m].t === t) { i = m; break; } if (D[m].t < t) lo = m + 1; else hi = m - 1; }
-    if (i >= 0) { this.legendLast(D[i], D[i - 1]); this.legendInds(i); }
+    if (i >= 0) { this.legendLast(D[i], D[i - 1]); this.legendInds(i); emit('xbar', { cell: this, i: i }); }
     if (prog) return;
     syncCross(this, t);
     var hit = this.ovl.hitEvent(p.point.x, p.point.y), mk = p.hoveredObjectId && this.markInfo && this.markInfo[p.hoveredObjectId];
@@ -4032,7 +4040,7 @@
     menu(anchor, items);
   }
   function setTZ(z) { st.tz = z; FMT = {}; relocalize(); save(); }
-  function relocalize() { cells.forEach(function (c) { c.chart.applyOptions(locOpts()); c.legend(); }); clockTick(); emit('tz'); }
+  function relocalize() { cells.forEach(function (c) { c.chart.applyOptions(locOpts(c)); c.legend(); }); clockTick(); emit('tz'); }
 
   /* ---- the language menu: every language of the workspace (the site's own first: Kurdish first, English last) */
   /* the header's language group on market pages: a globe first (all 50), then the site's own four (owner, 2026-11-15) */
@@ -4261,13 +4269,14 @@
         /* owner 2026-12-13: ODM sits right after the indicators, in Bitcoin orange */
         '<button type="button" class="pm-tb pm-odtb" id="pm-odm" title="' + esc(T('odTitle')) + '">' + ic('layers') + '<span>' + esc(T('odBtn')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-tpl" title="' + esc(T('templates')) + '">' + ic('tpl') + '<span class="pm-hide-s">' + esc(T('templates')) + '</span></button>' +
+        /* TradingView keeps Alert on the top bar, right before Replay */
+        '<button type="button" class="pm-tb" id="pm-alert" title="' + esc(T('alert')) + ' (Alt+A)">' + ic('bell') + '<span>' + esc(T('alert')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-rep">' + ic('replay') + '<span>' + esc(T('replay')) + '</span></button>' +
         '<button type="button" class="pm-tb pm-tbx" id="pm-code" title="' + esc(T('scriptEd')) + '">' + ic('code') + '<span class="pm-hide-s">' + esc(T('scriptShort')) + '</span></button>' +
         '<button type="button" class="pm-tb pm-tbx" id="pm-scr" title="' + esc(T('screenerBtn')) + '">' + ic('scan') + '<span class="pm-hide-s">' + esc(T('screenerBtn')) + '</span></button>' +
         '<button type="button" class="pm-tb pm-tbx" id="pm-pf" title="' + esc(T('pfTitle')) + '">' + ic('wallet') + '<span class="pm-hide-s">' + esc(T('pfShort')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-xt" title="' + esc(T('xt_title')) + '" aria-haspopup="menu">' + ic('plus') + '<span class="pm-hide-s">' + esc(T('xt_btn')) + '</span></button>' +
         '<button type="button" class="pm-tb pm-tbx" id="pm-bt" title="' + esc(T('tester')) + '">' + ic('bt') + '<span class="pm-hide-s">' + esc(T('testerShort')) + '</span></button>' +
-        '<button type="button" class="pm-tb pm-tbx" id="pm-alert">' + ic('bell') + '<span>' + esc(T('alert')) + '</span></button>' +
         '<button type="button" class="pm-ib" id="pm-lay" title="' + esc(T('layout')) + '">' + ic('grid') + '</button>' +
         '<button type="button" class="pm-ib" id="pm-undo" title="' + esc(T('undo')) + '">' + ic('undo') + '</button>' +
         '<button type="button" class="pm-ib" id="pm-redo" title="' + esc(T('redo')) + '">' + ic('redo') + '</button>' +
@@ -5653,7 +5662,7 @@
   var PANELS = {};
   function buildSide() {
     var tabs = $('.pm-stabs', root);
-    tabs.innerHTML = [['watch', 'star', 'watchlist'], ['alerts', 'bell', 'alerts'], ['cal', 'cal', 'ecoCal'], ['obj', 'layers', 'objects']].concat(P.pedit ? [['pine', 'code', 'scriptEd']] : [], [['help', 'help', 'helpTab']]).map(function (t) {
+    tabs.innerHTML = [['watch', 'star', 'watchlist'], ['alerts', 'bell', 'alerts'], ['cal', 'cal', 'ecoCal'], ['obj', 'layers', 'objTreeDw']].concat(P.pedit ? [['pine', 'code', 'scriptEd']] : [], [['help', 'help', 'helpTab']]).map(function (t) {
       return '<button type="button" role="tab" class="pm-stab" data-p="' + t[0] + '" title="' + esc(T(t[2])) + '">' + ic(t[1]) + '<span>' + esc(T(t[2])) + '</span></button>';
     }).join('') + '<button type="button" class="pm-ib pm-sclose" title="' + esc(T('close')) + '" aria-label="' + esc(T('close')) + '">' + ic('x') + '</button>' +
       '<button type="button" class="pm-ib pm-sfold" title="' + esc(T('close')) + '" aria-label="' + esc(T('close')) + '">' + ic('fold') + '</button>';
