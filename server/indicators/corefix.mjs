@@ -11,7 +11,7 @@
 //   7. markets TradingView names outside the exchanges: CRYPTOCAP totals and dominance, US indices and ETFs, BTC
 //      network data, MVRV, XBT, 1000SHIB-style coins and A/B ratio tickers
 //   8. a script's own function named like its own type or a library alias: the function gets a new name (__f)
-export const CORE_VER = '2026-12-18a';   // a new one makes the server check the vault's failing scripts again
+export const CORE_VER = '2026-12-18b';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 1 + 2: own functions only block a rename; v5 reserved names
   ["  const ren = (s, from, to) => own.has(from) ? s : s.replace(",
@@ -357,6 +357,21 @@ export const PINETS_FIXES = [
      + 'if(L.length&&!this.__re){this.__re=1;this.pos=0;this.paramScopes=[];this.loopValueCounter=0;this.onceCounter=0;this.forLoopCount=0;'
      + 'this.functionTupleArity=new Map;this.functionParamNames=new Map;this.tupleLiteralStart=new WeakMap;return this.__parse0()}return R}'
      + '__parse0(){const ' + e + '=[];for(this.collectTopLevelFunctionNames(),this.__f0||(this.__f0=new Set(this.functionNames));'],
+  // h. request.security inside the script's own functions: the engine ran the secondary series from a cut-down copy of
+  //    the script that, with two levels of functions, a loop or an if around the call, never reached the call, so the
+  //    script stopped with "Cannot read properties of undefined". As on TradingView the requested value is now always
+  //    computed: the whole script is run on the requested series, and if the call still sits behind a condition on the
+  //    chart's timeframe, that run sees the chart's timeframe as the caller does on TradingView.
+  [/async function ([\w$]+)\(([\w$]+),([\w$]+),([\w$]+)\)\{const ([\w$]+)=typeof \4=="string"\?\4:"",([\w$]+)=\5\.match\(\/p\\d\+\$\/\)\?\.\[0\]\?\?\5,([\w$]+)=\2\._ltfTruncatedBodies\?\.\[\6\];return \3\.runPretranspiled\(\7\?\?\2\.transpiledFn,\2\.inputs\)\}/,
+   (m, F, c, pt, nm, r, n, sl) => {
+     const ok = '(R&&R.params&&R.params[' + r + '])';
+     return 'async function ' + F + '(' + c + ',' + pt + ',' + nm + '){const ' + r + '=typeof ' + nm + '=="string"?' + nm + ':"",' + n + '=' + r + '.match(/p\\d+$/)?.[0]??' + r + ',' + sl + '=' + c + '._ltfTruncatedBodies?.[' + n + '];'
+       + 'let R=await ' + pt + '.runPretranspiled(' + sl + '??' + c + '.transpiledFn,' + c + '.inputs);'
+       + 'if(' + sl + '&&!' + ok + ')R=await ' + pt + '.runPretranspiled(' + c + '.transpiledFn,' + c + '.inputs);'
+       + 'if(!' + ok + '&&' + pt + '.timeframe!==' + c + '.timeframe){const T0=' + pt + '.timeframe;' + pt + '.timeframe=' + c + '.timeframe;try{R=await ' + pt + '.runPretranspiled(' + c + '.transpiledFn,' + c + '.inputs)}finally{' + pt + '.timeframe=T0}}'
+       + 'if(!' + ok + ')throw new Error("security value not reached in the requested series (slice "+(' + sl + '?1:0)+", nested "+(' + r + '.length>' + n + '.length?1:0)+", keys "+Object.keys(R&&R.params||{}).length+")");'
+       + 'return R}';
+   }],
 ];
 export function patchPinets(body) {
   const missed = [];
