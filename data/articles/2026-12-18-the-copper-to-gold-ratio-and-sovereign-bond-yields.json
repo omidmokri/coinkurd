@@ -1,0 +1,721 @@
+{
+ "slug": "2026-12-18-the-copper-to-gold-ratio-and-sovereign-bond-yields",
+ "date": "2026-12-18",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-18T13:15:44+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "COPPER",
+  "GOLD",
+  "US10Y",
+  "OIL"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-17",
+   "close": 3734.6,
+   "chg_1d": 2.63,
+   "chg_1w": -0.3,
+   "chg_1m": -3.35,
+   "chg_1y": -13.8,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-17",
+   "close": 4.971,
+   "chg_1d": 1.55,
+   "chg_1w": 0.85,
+   "chg_1m": -2.59,
+   "chg_1y": 19.81,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-17",
+   "close": 81.51,
+   "chg_1d": 4.05,
+   "chg_1w": -0.49,
+   "chg_1m": -5.23,
+   "chg_1y": 47.48,
+   "source": "WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/"
+  },
+  {
+   "id": "COPPER",
+   "name": "Copper",
+   "group": "commodity",
+   "unit": "USD/lb",
+   "date": "2026-12-17",
+   "close": 5.4115,
+   "chg_1d": 3.62,
+   "chg_1w": -1.16,
+   "chg_1m": -9.45,
+   "chg_1y": 2.35,
+   "source": "Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-16",
+   "close": 4.9,
+   "chg_1m": -0.22,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI oil",
+   "group": "energy",
+   "unit": "USD/bbl",
+   "date": "2026-12-15",
+   "close": 77.73,
+   "chg_1m": -15.47,
+   "source": "FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     9,
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    []
+   ],
+   [
+    [
+     5,
+     13
+    ],
+    [
+     6,
+     12
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "5.4115 ÷ 3734.6",
+      "result": "0.001449",
+      "given": {}
+     },
+     {
+      "expr": "5.4115 × 1000 ÷ 3734.6",
+      "result": "1.4490",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "3.62 - 2.63",
+      "result": "0.99",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1 ÷ 100",
+      "result": "1000",
+      "given": {
+       "account_size_usd": 100000.0,
+       "risk_percentage": 1.0
+      }
+     },
+     {
+      "expr": "1000 ÷ (2.5 ÷ 100)",
+      "result": "40000",
+      "given": {
+       "risk_amount_usd": 1000.0,
+       "stop_loss_percentage": 2.5
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "The Copper to Gold Ratio and Sovereign Bond Yields",
+   "dek": "Understanding how the copper to gold ratio distinguishes structural economic expansion from debt and inflation stress can refine cross asset risk management.",
+   "sections": [
+    {
+     "h": "Current Context: Copper Surge, 5% Treasury Yields, and Geopolitical Noise",
+     "t": [
+      "Market movements on December 17, 2026, highlighted conflicting macroeconomic forces across global asset classes. The US 10-year Treasury yield rose to 4.971 percent alongside a single-day surge in COMEX copper futures to 5.4115 dollars per pound. At the same time, gold futures settled at 3734.6 dollars per ounce.",
+      "Energy markets added inflationary pressure as WTI crude oil reached 81.51 dollars per barrel following reports that Iran hit eight oil tankers in the Middle East over a 24-hour period. Morgan Stanley estimates that credit markets will finance more than half of approximately 3.8 trillion dollars in projected hyperscaler spending from 2026 through 2028.",
+      "Market expectations for central bank policy reflect these persistent cost pressures. According to pricing data on Kalshi for the Federal Reserve meeting on January 27, 2027, the market-implied probability of a 25 basis point rate hike stands at 80.3 percent, compared to a 17.2 percent probability of a rate hold."
+     ]
+    },
+    {
+     "h": "The Theoretical Framework: Dr. Copper vs. Safe-Haven Gold as a Macro Barometer",
+     "t": [
+      "Investors frequently buy gold futures and derivatives to diversify portfolio risk.",
+      "To calculate the raw ratio, the market price of copper per pound is divided by the market price of gold per ounce. Copper demand expands during periods of industrial production, real estate construction, and infrastructure build-outs, making its price highly sensitive to broad economic growth.",
+      "Conversely, gold demand increases during periods of systemic financial risk, currency debasement, or sovereign debt stress. Dividing copper by gold constructs a relative indicator: a rising ratio signals real economic expansion, while a falling ratio indicates economic slowdown or elevated macro risk."
+     ]
+    },
+    {
+     "h": "What Academic Research Reveals: Term Premia, Inflation Expectations, and Ratio Reversion",
+     "t": [
+      "Empirical research established that gold acts as a hedge against stocks on average and functions as a safe haven in extreme stock market conditions, though its safe-haven property is short-lived. Research evaluated the real price dynamics of gold, demonstrating that while the real price of gold shows historical mean-reversion tendencies, if prominent emerging markets increase their gold holdings, the real price of gold may rise even further.",
+      "A macroeconomic study on bond premia demonstrated that incorporating long-run nominal and real economic risks into dynamic stochastic general equilibrium models accounts for variable term premium variations.",
+      "Furthermore, research on option-implied volatility revealed that interest rate uncertainty, measured by the MOVE index, raises the government bond term premium. In contrast, equity market volatility shocks measured by the VIX reduce the term premium as investors shift their portfolios away from riskier assets."
+     ]
+    },
+    {
+     "h": "Constructing the Copper-to-Gold Ratio Regime Indicator for Cross-Asset Positioning",
+     "t": [
+      "Constructing an actionable regime filter requires standardizing raw commodity prices into a continuous baseline metric. Traders calculate the baseline ratio by dividing copper per pound by gold per ounce and scaling the result to track directional shifts.",
+      "Step 1: Compute the daily raw ratio by dividing copper per pound by gold per ounce.",
+      "Step 3: Overlay the moving average of the ratio against the 10-year Treasury yield trajectory.",
+      "Step 4: Classify the market regime. A simultaneous increase in both the ratio and yields confirms real economic growth. If yields rise while the ratio falls or stagnates, the yield increase is driven by sovereign deficit risks or term premium expansion rather than output growth."
+     ]
+    },
+    {
+     "h": "Worked Numerical Example: Decomposing Today's $5.41 Copper and $3,734 Gold Data",
+     "t": [
+      "Using market data from December 17, 2026, copper closed at 5.4115 dollars per pound while gold closed at 3734.6 dollars per ounce.",
+      "On the same day, copper advanced by 3.62 percent while gold gained 2.63 percent, yielding a net outperformance of 0.99 percentage points for copper. Concurrently, the US 10-year Treasury yield surged by 1.55 percent to reach 4.971 percent. Because copper outperformed gold on the session while yields rose, the short-term signal points toward real growth momentum rather than pure debt-distress steepening.",
+      "To execute a risk-managed allocation based on this signal, assume a hypothetical portfolio value of 100000 USD with a strict risk parameter of 1 percent per trade (1000 USD)."
+     ]
+    },
+    {
+     "h": "Risk Management, Pitfalls, and Execution Checklist for Volatile Commodity Markets",
+     "t": [
+      "Cross-asset ratio analysis introduces specific execution risks when external supply disruptions distort individual commodity legs. For instance, severe Middle East geopolitical friction and tanker strikes near the Strait of Hormuz can drive energy prices independent of broader industrial demand trends.",
+      "Similarly, corporate sector build-outs can involve debt-heavy financing for artificial intelligence infrastructure. As demonstrated by bond volatility research, elevated interest rate uncertainty raises the government bond term premium.",
+      "Never treat a temporary rise in copper prices as a confirmation of real growth if energy shocks or geopolitical conflict are driving headline inflation across all commodity sectors simultaneously."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the daily raw ratio of copper to gold and scale by one thousand for baseline charting.",
+    "Verify whether 10-year Treasury yield moves are supported by copper relative strength or driven by term premium expansion.",
+    "Audit geopolitical headline risks in energy markets to filter out supply-side inflation noise.",
+    "Calculate position sizes using fixed percentage account risk parameters before entering cross-asset trades."
+   ],
+   "mistakes": [
+    "Confusing a supply-driven copper rally with broad economic expansion, which leads to overestimating future industrial growth.",
+    "Ignoring interest rate volatility metrics like the MOVE index, resulting in misinterpreting term premium spikes as growth signals.",
+    "Trading raw ratio shifts without smoothing noise through moving averages, causing over-trading during volatile conditions."
+   ],
+   "terms": [
+    [
+     "Copper-to-Gold Ratio",
+     "The relative price metric calculated by dividing copper per pound by gold per ounce to evaluate economic growth relative to safe-haven demand."
+    ],
+    [
+     "Safe-Haven Asset",
+     "A security that is uncorrelated with stocks and bonds in a market crash."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "نسبت مس به طلا و بازده اوراق قرضه دولتی",
+   "dek": "درک چگونگی تمایز نسبت مس به طلا میان رشد ساختاری اقتصادی و فشار ناشی از بدهی و تورم، می‌تواند مدیریت ریسک میان‌دارایی را بهبود بخشد.",
+   "sections": [
+    {
+     "h": "بستر کنونی: جهش مس، بازده ۵ درصدی اوراق خزانه، و جنجال‌های ژئوپلیتیک",
+     "t": [
+      "حرکات بازار در ۱۷ دسامبر ۲۰۲۶، نیروهای اقتصاد کلان متضاد را در میان کلاس‌های مختلف دارایی جهانی برجسته کرد. بازده اوراق ۱۰ ساله خزانه داری آمریکا همزمان با جهش یک‌روزه آتی مس COMEX به ۵.۴۱۱۵ دلار در هر پوند، به ۴.۹۷۱ درصد افزایش یافت. در همان زمان، قیمت آتی طلا روی ۳۷۳۴.۶ دلار در هر انس بسته شد.",
+      "بازارهای انرژی فشار تورمی بیشتری وارد کردند؛ چرا که نفت خام WTI پس از گزارش‌هایی مبنی بر حمله ایران به هشت نفتکش در خلیج فارس طی ۲۴ ساعت، به ۸۱.۵۱ دلار در هر بشکه رسید. Morgan Stanley برآورد می‌کند که بازارهای اعتبار بیش از نیمی از هزینه متمرکز حدود ۳.۸ تریلیون دلاری پیش‌بینی‌شده برای توسعه‌دهندگان بزرگ مقیاس (hyperscalers) را از ۲۰۲۶ تا ۲۰۲۸ تأمین مالی خواهند کرد.",
+      "انتظارات بازار از سیاست‌های بانک مرکزی منعکس‌کننده این فشارهای هزینه‌ای مداوم است. طبق داده‌های قیمت‌گذاری در Kalshi برای نشست فدرال رزرو در ۲۷ ژانویه ۲۰۲۷، احتمال ضمنی بازار برای افزایش ۲۵ نقطه پایه‌ای نرخ بهره در سطح ۸۰.۳ درصد قرار دارد، در حالی که احتمال عدم تغییر نرخ بهره ۱۷.۲ درصد است."
+     ]
+    },
+    {
+     "h": "چارچوب نظری: دکتر مس در برابر طلای امن به عنوان بارومتر اقتصاد کلان",
+     "t": [
+      "سرمایه‌گذاران مکرراً اقدام به خرید قراردادهای آتی و مشتقات طلا می‌کنند تا ریسک سبد دارایی خود را متنوع سازند.",
+      "برای محاسبه نسبت خام، قیمت روز مس در هر پوند بر قیمت روز طلا در هر انس تقسیم می‌شود. تقاضای مس در دوره‌های تولید صنعتی، ساخت‌وساز املاک و مستغلات و توسعه زیرساخت‌ها افزایش می‌یابد و قیمت آن را نسبت به رشد کلی اقتصادی بسیار حساس می‌کند.",
+      "برعکس، تقاضای طلا در دوره‌های ریسک سیستماتیک مالی، کاهش ارزش پول ملی یا فشار بدهی‌های دولتی افزایش می‌یابد. تقسیم مس بر طلا یک شاخص نسبی می‌سازد: رشد نسبت نشان‌دهنده رونق واقعی اقتصادی است، در حالی که افت نسبت نشان‌دهنده کند شدن اقتصاد یا افزایش ریسک‌های کلان است."
+     ]
+    },
+    {
+     "h": "یافته‌های پژوهش‌های آکادمیک: صرف ترم، انتظارات تورمی، و بازگشت نسبت به میانگین",
+     "t": [
+      "تحقیقات تجربی نشان داده است که طلا به‌طور متوسط به عنوان یک پوشش ریسک (hedge) در برابر سهام عمل می‌کند و در شرایط حاد بازار سهام به عنوان یک دارایی امن (safe haven) کاربرد دارد، اگرچه خاصیت دارایی امن بودن آن کوتاه‌مدت است. تحقیقات صورت گرفته روی دینامیک قیمت واقعی طلا نشان می‌دهد که اگرچه قیمت واقعی طلا تمایلات تاریخی بازگشت به میانگین را نشان می‌دهد، اما اگر بازارهای نوظهور برجسته دارایی‌های طلای خود را افزایش دهند، قیمت واقعی طلا ممکن است بیش از این افزایش یابد.",
+      "یک مطالعه اقتصاد کلان در مورد صرف اوراق قرضه نشان داد که گنجاندن ریسک‌های بلندمدت اسمی و واقعی اقتصادی در مدل‌های تعادل عمومی پویای تصادفی (DSGE)، تغییرات متغیر صرف ترم (term premium) را توضیح می‌دهد.",
+      "علاوه بر این، تحقیقات در مورد نوسانات ضمنی اختیار معامله نشان داد که عدم قطعیت نرخ بهره، که با شاخص MOVE اندازه‌گیری می‌شود، صرف ترم اوراق قرضه دولتی را افزایش می‌دهد. در مقابل، شوک‌های نوسانی بازار سهام که با شاخص VIX اندازه‌گیری می‌شوند، صرف ترم را کاهش می‌دهند، زیرا سرمایه‌گذاران سبد سهام خود را از دارایی‌های پرریسک‌تر دور می‌کنند."
+     ]
+    },
+    {
+     "h": "ساخت شاخص رژیم نسبت مس به طلا برای موقعیت‌گیری میان‌دارایی",
+     "t": [
+      "ساخت یک فیلتر رژیم کاربردی نیازمند استانداردسازی قیمت‌های خام کالا به یک معیار پایه پیوسته است. معامله‌گران نسبت پایه را با تقسیم قیمت مس در هر پوند بر طلا در هر انس و مقیاس‌بندی نتیجه برای پیگیری تغییرات جهتی محاسبه می‌کنند.",
+      "گام ۱: محاسبه نسبت خام روزانه از طریق تقسیم قیمت مس در هر پوند بر طلا در هر انس.",
+      "گام ۳: همپوشانی میانگین متحرک نسبت در برابر مسیر بازده اوراق ۱۰ ساله خزانه داری.",
+      "گام ۴: طبقه‌بندی رژیم بازار. افزایش همزمان در هر دو شاخص نسبت و بازده، رشد واقعی اقتصادی را تأیید می‌کند. اگر بازده افزایش یابد در حالی که نسبت افت کند یا متوقف شود، افزایش بازده ناشی از ریسک‌های کسر بودجه دولتی یا گسترش صرف ترم است نه رشد تولید."
+     ]
+    },
+    {
+     "h": "مثال عددی کاربردی: تجزیه داده‌های مس ۵.۴۱ دلاری و طلای ۳۷۳۴ دلاری امروز",
+     "t": [
+      "با استفاده از داده‌های بازار در ۱۷ دسامبر ۲۰۲۶، مس در ۵.۴۱۱۵ دلار در هر پوند و طلا در ۳۷۳۴.۶ دلار در هر انس بسته شد.",
+      "در همان روز، مس ۳.۶۲ درصد پیشروی کرد در حالی که طلا ۲.۶۳ درصد افزایش یافت که منجر به بازدهی برتر خالص ۰.۹۹ واحد درصدی برای مس شد. همزمان، بازده اوراق ۱۰ ساله خزانه داری آمریکا با ۱.۵۵ درصد جهش به ۴.۹۷۱ درصد رسید. از آنجا که عملکرد مس در این جلسه بهتر از طلا بود و بازدهی اوراق نیز افزایش یافت، سیگنال کوتاه‌مدت به جای شیب‌دار شدن منحنی ناشی از استرس بدهی، به سمت شتاب رشد واقعی اشاره دارد.",
+      "برای اجرای یک تخصیص سرمایه با مدیریت ریسک بر اساس این سیگنال، یک سبد سرمایه‌گذاری فرض به ارزش ۱۰۰۰۰۰ دلار با پارامتر ریسک سخت‌گیرانه ۱ درصد در هر معامله (۱۰۰۰ دلار) را در نظر بگیرید."
+     ]
+    },
+    {
+     "h": "مدیریت ریسک، دام‌ها و چک‌لیست اجرایی برای بازارهای نوسانی کالا",
+     "t": [
+      "تحلیل نسبت میان‌دارایی، زمانی که اختلالات عرضه خارجی ضلع‌های فردی کالاها را تحریف می‌کند، ریسک‌های اجرایی خاصی را به همراه دارد. به عنوان مثال، تنش‌های شدید ژئوپلیتیک در خاورمیانه و حملات به نفتکش‌ها در نزدیکی تنگه هرمز می‌تواند قیمت انرژی را مستقل از روندهای عمومی تقاضای صنعتی افزایش دهد.",
+      "به همین ترتیب، توسعه بخش شرکتی می‌تواند شامل تامین مالی سنگین مبتنی بر بدهی برای زیرساخت‌های هوش مصنوعی باشد. همانطور که پژوهش‌های نوسانات اوراق قرضه نشان می‌دهد، افزایش عدم قطعیت نرخ بهره، صرف ترم اوراق قرضه دولتی را افزایش می‌دهد.",
+      "هرگز رشد موقت قیمت مس را به عنوان تأیید رشد واقعی تلقی نکنید اگر شوک‌های انرژی یا مناقشات ژئوپلیتیک به‌طور همزمان تورم عمومی را در تمامی بخش‌های کالایی بالا می‌برند."
+     ]
+    }
+   ],
+   "checklist": [
+    "نسبت خام روزانه مس به طلا را محاسبه کرده و برای نمودار پایه آن را در هزار ضرب کنید.",
+    "بررسی کنید که آیا تحرکات بازده اوراق ۱۰ ساله خزانه داری توسط قدرت نسبی مس حمایت می‌شود یا ناشی از گسترش صرف ترم است.",
+    "ریسک‌های اخبار ژئوپلیتیک در بازارهای انرژی را ممیزی کنید تا نویز تورمی سمت عرضه حذف شود.",
+    "حجم موقعیت‌ها را با استفاده از پارامترهای ثابت درصد ریسک حساب قبل از ورود به معاملات میان‌دارایی محاسبه کنید."
+   ],
+   "mistakes": [
+    "اشتباه گرفتن رالی قیمت مس ناشی از عرضه با توسعه گسترده اقتصادی، که منجر به برآورد بیش از حد رشد صنعتی آتی می‌شود.",
+    "نادیفه‌گرفتن معیارهای نوسان نرخ بهره مانند شاخص MOVE، که منجر به تفسیر نادرست جهش‌های صرف ترم به عنوان سیگنال‌های رشد می‌شود.",
+    "معامله بر اساس تغییرات نسبت خام بدون هموارسازی نویز از طریق میانگین‌های متحرک، که باعث معامله بیش از حد در شرایط نوسانی می‌شود."
+   ],
+   "terms": [
+    [
+     "Copper-to-Gold Ratio",
+     "معیار قیمت نسبی که از تقسیم قیمت هر پوند مس بر هر انس طلا برای ارزیابی رشد اقتصادی نسبت به تقاضای دارایی امن محاسبه می‌شود."
+    ],
+    [
+     "Safe-Haven Asset",
+     "اوراق بهاداری که در زمان سقوط بازار، همبستگی با سهام و اوراق قرضه ندارد."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێژەی مس بۆ زێڕ و سوودی پۆندەکانی دەوڵەت",
+   "dek": "تێگەیشتن لەوەی چۆن ڕێژەی مس بۆ زێڕ پەرەسەندنی پێکهاتەییی ئابووری لە پەستانی قەرز و هەڵئاوسان جیا دەکاتەوە، دەتوانێت بەڕێوەبردنی مەترسیی نێوان داراییەکان ڕێک ببات.",
+   "sections": [
+    {
+     "h": "دەقی ئێستا: بەرزبوونەوەی مس، سوودی 5%ی تریژری، و ژاوەژاوی جیۆپۆلیتیکی",
+     "t": [
+      "جووڵەکانی بازاڕ لە 17ی کانونی یەکەمی 2026دا تیشکیان خستە سەر هێزە ماکرۆئابوورییە دژبەیەکەکان لە سەرانسەری پۆلێنەکانی دارایی جیهانیدا. سوودی 10-ساڵەی تریژریی ئەمریکا بەرزبووەوە بۆ 4.971 percent لەگەڵ بەرزبوونەوەی یەک ڕۆژەی گرێبەستەکانی داهاتووی مس لە COMEX بۆ 5.4115 dollars بۆ هر پاوەند. لە هەمان کاتدا، گرێبەستەکانی داهاتووی زێڕ لە 3734.6 dollars بۆ هەر ئۆنس جێگیر بوون.",
+      "بازاڕەکانی ئێنەرجی پەستانی هەڵئاوسانیان زیاد کرد دوای ئەوەی نەوتی خاوی WTI گەیشتە 81.51 dollars بۆ هەر بەرمیلێک بەپێی ڕاپۆرتەکان کە ئێران هەشت کەشتیی نەوتی لە ڕۆژهەڵاتی ناوەڕاست لە ماوەی 24 کاتژمێردا پێکاوە. Morgan Stanley مەزەندە دەکات کە بازاڕەکانی کرێدیت زیاتر لە نیوەی تەخمینکراوی 3.8 trillion dollars خەرجییەکانی hyperscaler لە 2026 تا 2028 دابین دەکەن.",
+      "چاوەڕوانییەکانی بازاڕ بۆ سیاسەتی بانکی ناوەندی ڕەنگدانەوەی ئەم پەستانە بەردەوامانەی تێچوونە. بەپێی داتاکانی نرخ لە Kalshi بۆ کۆبوونەوەی Federal Reserve لە 27ی کانونی دووەمی 2027، ئەگەری ڕێژەی بەرزکردنەوەی 25 basis pointی ڕێژەی سوود لەلایەن بازاڕەوە لە 80.3 percent دایە، لە بەرامبەر ئەگەری 17.2 percent بۆ هێشتنەوەی نرخەکە وەک خۆی."
+     ]
+    },
+    {
+     "h": "چوارچێوەی تیۆری: دکتۆر مس لە بەرامبەر زێڕی پەناگەی ئارام وەک بارۆمەترێکی ماکرۆ",
+     "t": [
+      "وەبەرهێنەران زۆر جار گرێبەستەکانی داهاتوو و داتاشراوەکانی (derivatives) زێڕ دەکڕن بۆ هەمەجۆرکردنی مەترسیی پۆرتفۆلیۆ.",
+      "بۆ هەژمارکردنی ڕێژە خاوەکە، نرخی بازاڕیی مس بۆ هر پاوەند دابەشی نرخی بازاڕیی زێڕ بۆ هەر ئۆنس دەکرێت. داواکاریی مس لە سەردەمەکانی بەرهەمهێنانی صنعتی، دروستکردنی خانوبەرە، و ژێرخاندا فراوان دەبێت، کە ئەوەش نرخی مس زۆر هەستیار دەکات بەرامبەر بە گەشەی گشتیی ئابووری.",
+      "بە پێچەوانەوە، داواکاریی زێڕ لە سەردەمەکانی مەترسیی سیستەمیی دارایی، دابەزینی بەهای دراو، یاخود پەستانی قەرزی دەوڵەتدا زیاد دەکات. دابەشکردنی مس بەسەر زێڕدا نیشاندەرێکی ڕێژەیی دروست دەکات: بەرزبوونەوەی ڕێژەکە ئاماژەیە بۆ پەرەسەندنی ڕاستەقینەی ئابووری، لە کاتێکدا دابەزینی ڕێژەکە ئاماژەیە بۆ خاوبوونەوەی ئابووری یاخود بەرزبوونەوەی مەترسیی ماکرۆ."
+     ]
+    },
+    {
+     "h": "توێژینەوە ئەکادیمییەکان چی ئاشکرا دەکەن: فەرقی ماوە، چاوەڕوانییەکانی هەڵئاوسان، و گەڕانەوەی ڕێژە",
+     "t": [
+      "توێژینەوە ئەزموونییەکان سەلماندوویانە کە زێڕ بە شێوەیەکی گشتی وەک پەرژینێک (hedge) لە بەرامبەر پشکەکان کار دەکات و لە بارودۆخە زۆر توندەکانی بازاڕی پشکدا وەک پەناگەیەکی ئارام خزمەت دەکات، ئەگەرچی تایبەتمەندیی پەناگەی ئارامییەکەی کورتخایەنە. توێژینەوەکان داینامیکی نرخە ڕاستەقینەکانی زێڕیان هەڵسەنگاندووە، و دەریانخستووە کە ڕەنگە نرخی ڕاستەقینەی زێڕ زیاتریش بەرز بێتەوە ئەگەر بازاڕە تازەپێگەیشتووە بەرچاوەکان یەدەگی زێڕیان زیاد بکەن، سەرڕاڕای ئەوەی نرخی ڕاستەقینەی زێڕ مەیلی مێژوویی بۆ گەڕانەوە بۆ ناوەند (mean-reversion) نیشان دەدات.",
+      "توێژینەوەیەکی ماکرۆئابووری لەسەر فەرقی پۆندەکان سەلماندی کە گونجاندنی مەترسییە ئابوورییە درێژخایەنە ئاسایی و ڕاستەقینەکان لە مودێلە داینامیکییە ستۆکاستیکییە گشتییە هاوسەنگەکاندا (DSGE) هۆکاری گۆڕانکارییەکانی فەرقی ماوە (term premium) ڕوون دەکاتەوە.",
+      "سەرەڕای ئەمەش، توێژینەوە لەسەر بەرز و نزمبوونی جێگیرکراو لە ئۆپشنەکاندا ئاشکرای کرد کە نادیاریی ڕێژەی سوود، کە بە پێوەری MOVE دەپێورێت، فەرقی ماوەی پۆندەکانی حکومەت بەرز دەکاتەوە. لە بەرامبەردا، شوکەکانی جێگیرنەبوونی بازاڕی پشک کە بە VIX دەپێورێن فەرقی ماوە کەم دەکەنەوە چونکە وەبەرهێنەران پۆرتفۆلیۆکانیان لە داراییە پرمەترسییەکانەوە دوور دەخەنەوە."
+     ]
+    },
+    {
+     "h": "دروستکردنی نیشاندەری ڕژێمی ڕێژەی مس-بۆ-زێڕ بۆ پۆزێنەرگرتن لە نێوان داراییەکاندا",
+     "t": [
+      "دروستکردنی فلتەرێکی ڕژێمیی بەکارپێکراو پێویستی بە بەستانداردکردنی نرخە خاوەکانی کەلوپەلەکان هەیە بۆ پێوەرێکی بنەڕەتیی بەردەوام. ترەیدەرەکان ڕێژەی بنەڕەتی هەژمار دەکەن بە دابەشکردنی مس بۆ هەر پاوەند بەسەر زێڕ بۆ هەر ئۆنس و پێوەرکردنی ئەنجامەکە بۆ بەدواداچوونی گۆڕانکارییە ئاڕاستەیییەکان.",
+      "هەنگاوی 1: هەژمارکردنی ڕێژەی خاوی ڕۆژانە بە دابەشکردنی مس بۆ هەر پاوەند بەسەر زێڕ بۆ هەر ئۆنس.",
+      "هەنگاوی 3: بەراوردکردنی تێکڕای جووڵاوی ڕێژەکە لە بەرامبەر ئاڕاستەی سوودی 10-ساڵەی تریژری.",
+      "هەنگاوی 4: پۆلێنکردنی ڕژێمی بازاڕ. زیadbوونی هاوكاتی ڕێژەکە و سوودەکان گەشەی ڕاستەقینەی ئابووری پشتڕاست دەکاتەوە. ئەگەر سوودەکان بەرز ببنەوە لە کاتێکدا ڕێژەکە دابەزێت یاخود سست بێت، بەرزبوونەوەی سوودەکە لەلایەن مەترسییەکانی کورتهێنانی دەوڵەت یاخود فراوانبوونی فەرقی ماوەوە دەجووڵێندرێت نەک گەشەی بەرهەمهێنان."
+     ]
+    },
+    {
+     "h": "نموونەی ژمارەییی کارپێکراو: هەڵوەشاندنەوەی داتاکانی ئەمرۆی 5.41$ی مس و 3,734$ی زێڕ",
+     "t": [
+      "بە بەکارهێنانی داتاکانی بازاڕ لە 17ی کانونی یەکەمی 2026دا، مس بە 5.4115 dollars بۆ هر پاوەند داخرایەوە لە کاتێکدا زێڕ بە 3734.6 dollars بۆ هەر ئۆنس داخرایەوە.",
+      "لە هەمان ڕۆژدا، مس بە ڕێژەی 3.62 percent پێشکەوتنی بەدەستهێنا لە کاتێکدا زێڕ 2.63 percentی دەستکەوت، کە ئەوەش سەرکەوتنی پاکی 0.99 percentage points بۆ مس تۆمار دەکات. لە هەمان کاتدا، سوودی 10-ساڵەی تریژریی ئەمریکا بە ڕێژەی 1.55 percent بەرزبووەوە بۆ ئەوەی بگاتە 4.971 percent. چونکە مس لەم دانیشتنەدا ئەنجامی باشتری هەبوو لە زێڕ لە کاتێکدا سوودەکان بەرزبوونەوە، ئاماژە کورتخایەنەکە ئاڕاستەی گوڕی گەشەی ڕاستەقینە دەکات نەک تەنها توندبوونەوەی پەیوەندیدار بە پەستانی قەرز.",
+      "بۆ جێبەجێکردنی دابەشکارییەکی بەڕێوەبراو لە ڕووی مەترسییەوە بەپێی ئەم ئاماژەیە، گریمانەی بەهای پۆرتفۆلیۆیەکی گریمانەیی 100000 USD بکە بە پارامەتری مەترسیی توندی 1 percent بۆ هەر ترەیدێک (1000 USD)."
+     ]
+    },
+    {
+     "h": "بەڕێوەبردنی مەترسی، ئاستەنگەکان، و لیستی پشکنینی جێبەجێکردن بۆ بازاڕە جێگیرنەبووەکانی کەلوپەل",
+     "t": [
+      "شیکاریی ڕێژەی نێوان داراییەکان مەترسیی تایبەتی جێبەجێکردن دروست دەکات کاتێک تێکچوونی دەرەکی لە خستنەڕوودا لایەنە تاکەکانی کەلوپەل بشێوێنێت. بۆ نموونە، گرژیی توندی جیۆپۆلیتیکی ڕۆژهەڵاتی ناوەڕاست و لێدانی کەشتییە نەوتییەکان لە نزیک تەنگەی هورمز دەتوانن نرخەکانی ئێنەرجی بەرز بڵێنەوە سەربەخۆ لە ئاڕاستەکانی داواکاریی گشتیی صنعتی.",
+      "بە هەمان شێوە، پەرەپێدانەکانی کەرتی کۆمپانیاکان دەکرێت خەرجیی پڕ لە قەرز لەخۆبگرێت بۆ ژێرخانی ژیریی دەستکرد. وەک لە توێژینەوەکانی بەرز و نزمبوونی پۆندەکاندا نیشان دراوە، نادیاریی بەرز لە ڕێژەی سووددا فەرقی ماوەی پۆندەکانی حکومەت بەرز دەکاتەوە.",
+      "هەرگیزاوهەرگیز بەرزبوونەوەی کاتیی نرخەکانی مس وەک پشتڕاستکردنەوەی گەشەی ڕاستەقینە سەیر مەکە ئەگەر شوکەکانی ئێنەرجی یاخود ململانێی جیۆپۆلیتیکی بە شێوەیەکی هاوکات هەڵئاوسانی سەرەکی لە سەرانسەری هەموو کەرتەکانی کەلوپەلدا بجوولێنن."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەژمارکردنی ڕێژەی خاوی ڕۆژانەی مس بۆ زێڕ و پێوەرکردنی بە هەزار بۆ هێڵکاریی بنەڕەتی.",
+    "پشکنین بۆ ئەوەی ئایا جووڵەکانی سوودی 10-ساڵەی تریژری لەلایەن هێزی ڕێژەییی مسەوە پشتیوانی دەکرێن یاخود بەهۆی فراوانبوونی فەرقی ماوەوە دەجووڵێندرێن.",
+    "وردبینی لە مەترسییەکانی سەر دێڕی هەواڵە جیۆپۆلیتیکییەکان لە بازاڕەکانی ئێنەرجی بۆ فلتەرکردنی ژاوەژاوی هەڵئاوسانی لایەنی خستنەڕوو.",
+    "هەژمارکردنی قەبارەی پۆزیشنەکان بە بەکارهێنانی پارامەتری دیاریکراوی ڕێژەی سەدیی مەترسیی ئەژمارەکە پێش چوونه‌ناو ترەیدەکانی نێوان داراییەکان."
+   ],
+   "mistakes": [
+    "تێکەڵکردنی هەڵکشانی مس بەهۆی کەمیی خستنەڕووەوە لەگەڵ پەرەسەندنی گشتیی ئابووری، کە دەبێتە هۆی زێدەڕۆیی لە مەزەندەکردنی گەشەی پیشەسازیی داهاتوو.",
+    "پشتگوێخستنی پێوەرەکانی جێگیرنەبوونی ڕێژەی سوود وەک پێوەری MOVE، کە دەبێتە هۆی هەڵە تێگەیشتن لە هەڵکشانەکانی فەرقی ماوە وەک ئاماژەی گەشە.",
+    "ترەیدکردن لەسەر گۆڕانکارییەکانی ڕێژەی خاو بەبێ خاوکردنەوەی ژاوەژاو لە ڕێگەی تێکڕا جووڵاوەکانەوە، کە دەبێتە هۆی ترەیدکردنی زێدەڕۆ لە کاتی بارودۆخە جێگیرنەبووەکاندا."
+   ],
+   "terms": [
+    [
+     "Copper-to-Gold Ratio",
+     "پێوەری نرخی ڕێژەیییە کە بە دابەشکردنی مس بۆ هەر پاوەند بەسەر زێڕ بۆ هەر ئۆنس هەژمار دەکرێت بۆ هەڵسەنگاندنی گەشەی ئابووری بەرامبەر داواکاریی پەناگەی ئارام."
+    ],
+    [
+     "Safe-Haven Asset",
+     "مایەیەکی داراییە کە پەیوەندیی (correlation) لەگەڵ پشک و پۆندەکاندا نییە لە کاتی داڕمانی بازاڕدا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-17",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3734.6 on 2026-12-17; change over 1 day: 2.63%; change over 1 week: -0.3%; change over 1 month: -3.35%; change over 1 year: -13.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-18T13:07:49+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-17",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.971 on 2026-12-17; change over 1 day: 1.55%; change over 1 week: 0.85%; change over 1 month: -2.59%; change over 1 year: 19.81%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-18T13:07:49+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Copper — Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-17",
+   "excerpt": "Copper (USD/lb), source Copper · Yahoo Finance: daily close 5.4115 on 2026-12-17; change over 1 day: 3.62%; change over 1 week: -1.16%; change over 1 month: -9.45%; change over 1 year: 2.35%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-18T13:07:49+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "WTI crude oil — WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-17",
+   "excerpt": "WTI crude oil (USD/bbl), source WTI crude oil · Yahoo Finance: daily close 81.51 on 2026-12-17; change over 1 day: 4.05%; change over 1 week: -0.49%; change over 1 month: -5.23%; change over 1 year: 47.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-18T13:07:49+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz",
+   "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T11:36: Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz. The article's own text: Oil prices dipped on Friday but remained on track for weekly gains of more than 5% as a surge in tanker attacks renewed concerns about oil supply disruptions. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Oil prices were slightly lower on Friday but remained on course to notch weekly gains of more than 5%, after several attacks on tankers renewed concerns about supply disruptions in the Persian Gulf. Iran hit at least eight oil tankers in incidents across the Middle East over a 24-hour period, Reuters reported Thursday, citing maritime security sources, reflecting the largest number of strikes in a single day since the U.S.-Israeli war with Tehran began on Feb. 28. International benchmark Brent crude futures with February delivery dipped 0.6% to $89.17 per barrel at 7:55 a.m. ET, while U.S. West Texas Intermediate crude futures with January delivery fell 0.8% to $80.87. Both contracts settled more than 4% higher in the previous session and up around 3% on Wednesday, recovering from four-month lows. Brent crude futures and WTI futures over the last six months. Some of Thursday's attacks included strikes on two oil tankers loading fuel near Iraq's port of Basra, while two other vessels were…",
+   "checked": {
+    "at": "2026-12-18T13:08:29+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Wall Street is growing wary of AI debt. Here’s what it will still finance",
+   "url": "https://www.cnbc.com/2026/12/17/ai-data-center-debt-financing-banks.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-17T06:00: Wall Street is growing wary of AI debt. Here’s what it will still finance. The article's own text: With AI demand showing no signs of slowing, customers are assessing how to ensure data centers get built amid the changing financing environment. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Lenders are increasingly wary of financing the costly global data center build-out and its mounting debt load, raising the bar for projects they will fund — and at what cost. Morgan Stanley estimates that more than half of financing needs for data centers from 2026 to 2028 could be funded via debt. The investment bank expects credit markets will finance more than half of roughly $3.8 trillion in projected hyperscaler spending from 2026 through 2028. Wall Street is not necessarily questioning the growth of artificial intelligence demand, but companies' ability to generate enough cash to sufficiently support the \"massive\" scale of capital deployment and justify the investment, S&P Global Ratings analysts said in a Dec. 1 note led by David Tsui and Naveen Sarma. This is making investors more selective. \"There was a time when all AI was treated as a positive, now there is going to be more differentiation in terms of what people invest in and what they demand for that investment,\" said Anthony Willis, senior…",
+   "checked": {
+    "at": "2026-12-18T13:08:30+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-18",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 80.3, \"hold\": 17.2, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 59.3, \"hold\": 34.8, \"cut 25bp\": 3.9}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-18T13:08:29+00:00",
+    "status": 429
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Gold as an investment",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gold_as_an_investment",
+   "date": "2026-12-16",
+   "excerpt": "Gold, alongside platinum and silver, is highly popular among precious metals as an investment. Investors generally buy gold as a way of diversifying risk, especially through the use of futures contracts and derivatives. The gold market is subject to speculation and volatility as are other markets.",
+   "checked": {
+    "at": "2026-12-18T13:08:30+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Is Gold a Hedge or a Safe Haven? An Analysis of Stocks, Bonds and Gold",
+   "url": "https://doi.org/10.1111/j.1540-6288.2010.00244.x",
+   "publisher": "Financial Review",
+   "authors": [
+    "Dirk G. Baur",
+    "Brian M. Lucey"
+   ],
+   "date": "2010",
+   "cited_by": 3253,
+   "excerpt": "Is gold a hedge, defined as a security that is uncorrelated with stocks or bonds on average, or is it a safe haven, defined as a security that is uncorrelated with stocks and bonds in a market crash? We study constant and time‐varying relations between U.S., U.K. and German stock and bond returns and gold returns to investigate gold as a hedge and a safe haven. We find that gold is a hedge against stocks on average and a safe haven in extreme stock market conditions. A portfolio analysis further shows that the safe haven property is short‐lived.",
+   "checked": {
+    "at": "2026-12-18T13:08:30+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The Golden Dilemma",
+   "url": "https://doi.org/10.2469/faj.v69.n4.1",
+   "publisher": "Financial Analysts Journal",
+   "authors": [
+    "Claude B. Erb",
+    "Campbell R. Harvey"
+   ],
+   "date": "2013",
+   "cited_by": 213,
+   "excerpt": "Although gold has been around for thousands of years, its role in diversified portfolios is not well understood. The authors critically examined such popular stories as “gold is an inflation hedge.” Investors face the following dilemma: The real price of gold is historically very high and may revert to the mean, but if prominent emerging markets increase their gold holdings, the real price of gold may rise even further from today’s elevated levels.",
+   "checked": {
+    "at": "2026-12-18T13:08:30+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Bond Premium in a DSGE Model with Long-Run Real and Nominal Risks",
+   "url": "https://doi.org/10.1257/mac.4.1.105",
+   "publisher": "American Economic Journal: Macroeconomics",
+   "authors": [
+    "Glenn D. Rudebusch",
+    "Eric T. Swanson"
+   ],
+   "date": "2012",
+   "cited_by": 531,
+   "excerpt": "The term premium in standard macroeconomic DSGE models is far too small and stable relative to the data—an example of the “bond premium puzzle.” However, in endowment economy models, researchers have generated reasonable term premiums by assuming investors have recursive Epstein-Zin preferences and face long-run economic risks. We show that introducing Epstein-Zin preferences into a canonical DSGE model can also produce a large and variable term premium without compromising the model's ability to fit key macroeconomic variables. Long-run nominal risks further improve the model's empirical fit, but do not substantially reduce the need for high risk aversion. (JEL E13, E31, E43, E44)",
+   "checked": {
+    "at": "2026-12-18T13:08:31+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Market Volatility, Monetary Policy and the Term Premium",
+   "url": "https://doi.org/10.1111/obes.12518",
+   "publisher": "Oxford Bulletin of Economics and Statistics",
+   "authors": [
+    "Abhishek Kumar",
+    "Sushanta Mallick",
+    "Madhusudan Mohanty"
+   ],
+   "date": "2022",
+   "cited_by": 86,
+   "excerpt": "In this article, we use time‐varying VAR models to study the effects of option‐implied measures of equity and bond market volatilities on the government bond term premium and key macroeconomic variables. We show that the high correlation between the two volatilities requires the shocks to these variables to be jointly identified. We find that a positive shock to the VIX reduces the term premium. We interpret this effect as the result of investors shifting their portfolios away from riskier assets. Also, a positive shock to the VIX has contractionary and disinflationary effects. By contrast, a positive shock to the Merrill Lynch Option Volatility Expectations (MOVE), which reflects heightened uncertainty about future changes in interest rates, raises the term premium. Similar to a VIX shock, an increase in bond market volatility also has a contractionary effect, although the negative effects on output and inflation are smaller. Both VIX and MOVE shocks resemble negative demand shocks, albeit of different intensity, to which the central bank responds by easing monetary policy. Depending on the type of volatility impacting the economy, a contraction in output can be associated either with a flattening or steepening of the yield curve.",
+   "checked": {
+    "at": "2026-12-18T13:08:31+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "news",
+   "title": "Oil prices surge 3% as Iran escalates attacks on Middle East tankers",
+   "url": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-17T16:04: Oil prices surge 3% as Iran escalates attacks on Middle East tankers. The article's own text: At least five tankers have come under attack in the Persian Gulf and Strait of Hormuz over the past day, according to maritime security agencies. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Crude oil prices jumped Thursday as Iran escalated attacks on tankers in the Middle East over the past 24 hours. U.S. West Texas Intermediate futures rose 4% to close at $81.51, while Brent crude futures, the international benchmark, gained 4% to settle at $89.66 a barrel. At least five tankers have come under attack in the Persian Gulf and Strait of Hormuz over the past day, according to incident reports from the United Kingdom Maritime Trade Operations Centre. Security analysts have warned that Iran is likely to escalate its attacks on shipping in the region as the regime runs out of oil revenue due to the U.S. naval blockade. Iran's Foreign Ministry spokesperson Esmaeil Baqaei on Wednesday condemned the U.S. blockade as a form of \"military aggression,\" according to the state news agency Tasnim . Tehran has three choices as the blockade hits its cash flow, said Homayoun Falakshahi, head of crude oil analysis at Kpler. \"They can endure; they can negotiate; or they can escalate.\" The regime seems determined…",
+   "checked": {
+    "at": "2026-12-18T13:08:30+00:00",
+    "status": 200
+   },
+   "n": 13
+  }
+ ],
+ "words": 859,
+ "read_min": 4,
+ "check": {
+  "supported": 21,
+  "partial": 8,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 3
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
