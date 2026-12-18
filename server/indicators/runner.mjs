@@ -494,7 +494,7 @@ async function open() {
     page.on('crash', () => { log('page crashed; opening it again'); page = null; });
   }
   await page.goto(VAULT + '/runner', { waitUntil: 'domcontentloaded', timeout: 60e3 });
-  await signIn(); signedAt = Date.now();
+  await signIn(); signedAt = Date.now(); diagAt = 0;   // a fresh page holds no notes yet, so the check of failing scripts runs again
   await page.goto(VAULT + '/runner', { waitUntil: 'domcontentloaded', timeout: 60e3 });
   await page.waitForSelector('#state', { timeout: 60e3 });
   log('runner page open; automatic mode:', await page.$eval('#auto', e => e.checked ? 'on' : 'off'), '· helpers', HELPERS, 'of', CORES, 'cores ·', SYMS.length, 'markets ·', TFS.length, 'timeframes');
