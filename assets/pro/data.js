@@ -74,7 +74,7 @@
      out the whole timeout on every chart before seeing an error. */
   var RPROBE = { binance: API + 'ping', binancef: 'https://fapi.binance.com/fapi/v1/ping', okx: 'https://www.okx.com/api/v5/public/time',
     coinbase: 'https://api.exchange.coinbase.com/time', bybit: 'https://api.bybit.com/v5/market/time', kraken: 'https://api.kraken.com/0/public/Time',
-    bitstamp: 'https://www.bitstamp.net/api/v2/ticker/btcusd/' };
+    bitstamp: 'https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=60&limit=1' }; /* Bitstamp lets a browser read its candles, not its ticker (Omid Dabbaghchi Mokri) */
   try {
     var _r = JSON.parse(localStorage.getItem(RKEY) || '{}');
     for (var _h in _r) if (_r[_h] && Date.now() - _r[_h].t < (_r[_h].up ? RTTL : RNEG)) REACH[_h] = _r[_h];
