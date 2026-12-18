@@ -3400,7 +3400,7 @@
     if (t > D[n].t) return n + (t - D[n].t) / sec; if (t < D[0].t) return (t - D[0].t) / sec;
     var lo = 0, hi = n; while (lo < hi) { var m = (lo + hi + 1) >> 1; if (D[m].t <= t) lo = m; else hi = m - 1; } return lo;
   }
-  function vlockSet(cell, t) { cell._vlock = t; try { cell.chart.applyOptions(allOpts(cell)); } catch (e) { } cell.ovl.update(); }
+  function vlockSet(cell, t) { cell._vlock = t; try { cell.chart.applyOptions({ crosshair: allOpts(cell).crosshair }); } catch (e) { } cell.ovl.update(); }   /* only the crosshair: the view must not move */
   /* «Table view»: the chart's bars as a table, newest first, as TradingView lists them */
   function tableView(cell) {
     var D = cell.disp || [], rows = D.slice(-500).reverse(), sym = cell.cfg.sym;
