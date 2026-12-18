@@ -444,11 +444,11 @@
   function pnInit() {
     if (!DUAL || PN) return;
     var el = d.createElement('div'); el.id = 'tvPn'; el.className = 'pn'; el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<div class="pn-top"><img src="/assets/logo-h.webp" alt=""><div class="pn-brand"><b>تلویزیون انتخاب</b><span class="pn-live"><i></i>زنده</span></div><span class="pn-clk" id="pnClk"></span></div>' +
+    el.innerHTML = '<i class="pn-au a1"></i><i class="pn-au a2"></i><div class="pn-top"><img src="/assets/logo-h.webp" alt=""><div class="pn-brand"><b>تلویزیون انتخاب</b><span class="pn-live"><i></i>زنده</span></div><span class="pn-clk" id="pnClk"></span></div>' +
       '<div class="pn-hd" id="pnHd"><span class="pn-k" id="pnK"></span><h1 class="pn-t" id="pnT"></h1></div>' +
       '<div class="pn-body i" id="pnBody"><iframe id="pnFrame" title="entekhab.net" scrolling="no" tabindex="-1"></iframe><div class="pn-cd tv-type on" id="pnCard"></div>' +
       '<div class="pn-id" id="pnId"><img src="/assets/logo-h.webp" alt=""><small id="pnIdK"></small><b id="pnIdT">بازار، خبر و اندیکاتورهای کانال</b><p id="pnIdD">۲۴ ساعته، از entekhab.net</p></div></div>' +
-      '<div class="pn-px" id="pnPx"></div><div class="pn-nw" id="pnNw"><span class="pn-tag" id="pnNwK"></span><p id="pnNwT"></p></div><div class="pn-pg"><i id="pnPg"></i></div>';
+      '<div class="pn-px" id="pnPx"></div><div class="pn-nw" id="pnNw"><span class="pn-tag" id="pnNwK"></span><p id="pnNwT"></p></div><div class="pn-pg"><i id="pnPg"></i></div><div class="pn-wm"><img src="/assets/logo-h.webp" alt=""><b>تلویزیون انتخاب</b><span>entekhab.net</span></div>';
     if (!/[?&]safe=0/.test(location.search)) el.classList.add('safe');   /* Instagram safe area, on air (Omid approved, Dec 15); ?safe=0 shows the old edges */
     d.body.appendChild(el); de.classList.add('tv-dual'); PN = el;
     $('pnFrame').addEventListener('load', pnLoaded);
@@ -462,7 +462,7 @@
     if (g && g.p) T.push(['طلا', g.p, g.pc ? (g.p / g.pc - 1) * 100 : null]);
     var S = pnSeen(); T = T.filter(function (x) { return !S.n[pnNum(px(x[1]))] && S.h.indexOf(pnNorm(x[0])) < 0 && S.c.indexOf(pnNorm(x[0])) < 0; });
     $('tvPn').classList.toggle('nopx', !T.length);
-    var h = T.map(function (x) { return '<div><small>' + esc(x[0]) + '</small><b>' + px(x[1]) + '</b><em class="' + cls(x[2]) + '">' + pct(x[2]) + '</em></div>'; }).join('');
+    var h = T.map(function (x) { return '<div class="' + cls(x[2]) + '"><small>' + esc(x[0]) + '</small><b>' + px(x[1]) + '</b><em class="' + cls(x[2]) + '">' + pct(x[2]) + '</em></div>'; }).join('');
     if ($('pnPx').innerHTML !== h) $('pnPx').innerHTML = h;
   }
   /* what the panel already shows (header + body), so the strips below never repeat it (Omid: nothing twice on one screen) */
@@ -510,7 +510,7 @@
       w.scrollBy({ top: Math.round(w.innerHeight * 0.6), behavior: 'smooth' });
     }, Math.max(5000, Math.min(8000, dur * 1000 / 9)));
   }
-  function pnShow(m) { var b = $('pnBody'); b.className = 'pn-body ' + m; setTimeout(pnStrips, 400); }
+  function pnShow(m) { var b = $('pnBody'), was = b.className; b.className = 'pn-body ' + m; if (was !== b.className) { void b.offsetWidth; b.classList.add('sw'); } setTimeout(pnStrips, 400); }
   function pnNoHead(on) { $('pnHd').classList.toggle('off', on); $('tvPn').classList.toggle('nohd', on); }
   function pnFrameHead(sc) {   /* a page that names itself in its own heading needs no second name above it */
     var f = $('pnFrame'), t = sc.title || ''; if (!t) return;
@@ -522,6 +522,8 @@
     var k = sc && sc.kicker && !twice(sc.kicker, sc.title) && pnNorm(sc.kicker) !== pnNorm('تلویزیون انتخاب') ? sc.kicker : '';
     $('pnK').textContent = k; $('pnK').style.display = k ? '' : 'none'; $('pnT').textContent = (sc && (sc.title || sc.sting)) || '';
     var e = $('pnHd'), t = $('pnT').textContent + '|' + k; if (e.dataset.t !== t) { e.dataset.t = t; e.classList.remove('mv'); void e.offsetWidth; e.classList.add('mv'); }
+    /* a long title steps down in size instead of being cut with «…» */
+    var tt = $('pnT'); tt.style.fontSize = ''; for (var fs = parseFloat(getComputedStyle(tt).fontSize); tt.scrollHeight > tt.clientHeight + 2 && fs > 14; ) { fs -= 1; tt.style.fontSize = fs + 'px'; }
   }
   function pnIdent(sc) {
     if (!PN) return; clearInterval(pnCopy); clearInterval(pnScr);
@@ -576,9 +578,12 @@
       for (k = 0; k < all.length; k++) { var q = all[k].getBoundingClientRect(); if (!q.width && !q.height) continue; if (q.bottom > r.bottom + 1) { why = all[k].className || all[k].tagName; return true; } }
       return false;
     }
-    while (over() && z > 0.56) { z -= 0.04; w.style.zoom = z.toFixed(2); }
+    var SAFE = PN && PN.classList.contains('safe'), zmin = SAFE ? 0.8 : 0.56, zmax = SAFE ? 1.2 : 1.6;
+    while (over() && z > zmin) { z -= 0.04; w.style.zoom = z.toFixed(2); }
+    /* on the phone frame text never gets smaller than readable: the last rows go instead (as on the big screen) */
+    if (SAFE) { var rows = w.querySelectorAll('.lst>div,.an>div,.wl-row:not(.big),.net-tx,.sc2 li:nth-child(n+2)'), rk = rows.length - 1; while (over() && rk > 0) rows[rk--].style.display = 'none'; }
     /* and grows to fill the panel, so no empty band is left under it */
-    if (z === 1) { while (!over() && z < 1.6) { z += 0.04; w.style.zoom = z.toFixed(2); } if (over()) { z -= 0.04; w.style.zoom = z.toFixed(2); } }
+    if (z === 1) { while (!over() && z < zmax) { z += 0.04; w.style.zoom = z.toFixed(2); } if (over()) { z -= 0.04; w.style.zoom = z.toFixed(2); } }
     pnZ = z;
     if (/[?&]dbg=1/.test(location.search)) {   /* test only: the size the card got */
       var d = $('pnDbg') || document.body.appendChild(Object.assign(document.createElement('pre'), { id: 'pnDbg' }));
@@ -1337,6 +1342,6 @@
   }
   verCheck(); setInterval(verCheck, 10 * 60e3);
   window.TVDBG = { next: next, queue: function () { return QUEUE; }, digest: digest, cur: function () { return cur; }, push: function (k) {
-    var M = { chart: function () { return [chartScene(SYMS[0], '4h')] }, obs: obsScenes, net: function () { return [netScene()]; }, world: worldScenes, onchain: onchainScenes, whale: function () { return [whaleScene()]; }, flow: flowScenes, etf: etfScenes, count: function () { return [countScene()]; }, head: function () { return [{ title: 'سرخط', dur: 34, set: setGlobe, card: cardHead }]; } };
+    var M = { chart: function () { return [chartScene(SYMS[0], '4h')] }, obs: obsScenes, net: function () { return [netScene()]; }, world: worldScenes, onchain: onchainScenes, whale: function () { return [whaleScene()]; }, flow: flowScenes, etf: etfScenes, count: function () { return [countScene()]; }, head: function () { return [{ title: 'سرخط', dur: 34, set: setGlobe, card: cardHead }]; }, lesson: lessonScenes, talk: function () { return [talkScene()]; }, quote: function () { return [quoteScene()]; } };
     QUEUE = (M[k] ? M[k]() : []).filter(Boolean).concat(QUEUE); next(); }, bulletin: function () { lastHour = -1; bulletin(); } };
 })();

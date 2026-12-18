@@ -451,18 +451,81 @@ html.tv-dual,html.tv-dual body{background:#05040f}
 .pn-nw p{font-size:14px;font-weight:700;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pn-pg{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.06)}
 .pn-pg i{display:block;height:100%;width:0;background:var(--halo)}
-/* ---- Instagram safe area (Omid, Dec 15): on phones taller than 9:16 the Instagram app fills the screen and cuts about a tenth
-   off each side, and its own name/LIVE bar (top) and comment bar (bottom) cover the panel's edges. With .safe every text and
-   number sits in the middle column that every phone shows; the edges keep only the background. ---- */
-.pn.safe{--sx:48px}
+/* ---- Instagram vertical frame (Omid, Dec 16: «حرفه‌ای‌تر»). Measured on his phone: Instagram fills the screen, cuts about
+   40px off each side of this 450px panel, puts its name/LIVE bar over the top 80px and its joins, share card and comment box
+   over everything below about 580px. So everything that matters lives in one column, 46..404 wide and 84..578 tall: the
+   prices on top (always readable), then one stage. Below it only light and the channel's name, which may be covered.
+   Motion is transform/opacity only: the background drifts slowly, each scene gets one light sweep. ---- */
+.pn.safe{--sx:46px;--st:146px;--sb:222px;
+  background:radial-gradient(120% 60% at 100% 0%,rgba(139,92,246,.30),transparent 60%),radial-gradient(90% 50% at 0% 100%,rgba(34,211,238,.16),transparent 62%),linear-gradient(180deg,#0f0a30 0%,#090720 52%,#05040f 100%)}
+.pn-au{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55;will-change:transform;pointer-events:none}
+.pn-au.a1{width:300px;height:300px;top:120px;right:-120px;background:radial-gradient(circle,#7c3aed,transparent 68%);animation:pnau1 26s ease-in-out infinite alternate}
+.pn-au.a2{width:280px;height:280px;top:430px;left:-130px;background:radial-gradient(circle,#0891b2,transparent 68%);animation:pnau2 31s ease-in-out infinite alternate}
+@keyframes pnau1{to{transform:translate3d(-90px,120px,0) scale(1.15)}}
+@keyframes pnau2{to{transform:translate3d(110px,-90px,0) scale(.9)}}
+.pn:not(.safe) .pn-au,.pn:not(.safe) .pn-wm{display:none}
 .pn.safe .pn-top,.pn.safe .pn-nw{display:none}
-.pn.safe .pn-hd{top:80px;left:var(--sx);right:var(--sx);height:92px}
-.pn.safe .pn-body,.pn.safe.nonw .pn-body{top:178px;left:var(--sx);right:var(--sx);bottom:184px}
-.pn.safe.nohd .pn-body{top:82px}
-.pn.safe.nopx .pn-body,.pn.safe.nopx.nonw .pn-body{bottom:118px}
-.pn.safe .pn-px,.pn.safe.nonw .pn-px{top:624px;left:var(--sx);right:var(--sx);height:60px}
-.pn.safe .pn-pg{top:74px;bottom:auto;left:var(--sx);right:var(--sx);height:3px;border-radius:3px}
-.pn.safe .pn-id b{font-size:30px}
+/* prices: one row of glass chips, under Instagram's bar */
+.pn.safe .pn-px,.pn.safe.nonw .pn-px{top:84px;left:var(--sx);right:var(--sx);height:48px;gap:6px}
+.pn.safe .pn-px>div{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-content:center;column-gap:6px;row-gap:1px;padding:5px 10px 5px 9px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.03));border:1px solid rgba(196,181,253,.20);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 22px rgba(0,0,0,.35)}
+.pn.safe .pn-px>div::before{content:'';position:absolute;top:0;left:14%;right:14%;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--pc,#8b5cf6),transparent)}
+.pn.safe .pn-px>div.up{--pc:#34d399}.pn.safe .pn-px>div.dn{--pc:#fb7185}
+.pn.safe .pn-px small{grid-column:1;grid-row:1;font-size:10.5px;font-weight:700;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:clip}
+.pn.safe .pn-px em{grid-column:2;grid-row:1;font-size:10px;font-weight:900;direction:ltr;unicode-bidi:isolate;padding:0 5px;border-radius:5px;background:rgba(255,255,255,.07);line-height:1.6}
+.pn.safe .pn-px em.up{background:rgba(52,211,153,.14)}.pn.safe .pn-px em.dn{background:rgba(251,113,133,.14)}
+.pn.safe .pn-px b{grid-column:1/3;grid-row:2;font-size:16px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+.pn.safe .pn-pg{top:138px;bottom:auto;left:var(--sx);right:var(--sx);height:2px;border-radius:2px;background:rgba(255,255,255,.07)}
+.pn.safe .pn-pg i{border-radius:2px;box-shadow:0 0 10px rgba(139,92,246,.7)}
+.pn.safe.nopx{--st:96px}.pn.safe.nopx .pn-pg{top:86px}
+/* the stage */
+.pn.safe .pn-hd{top:var(--st);left:calc(var(--sx) + 2px);right:calc(var(--sx) + 2px);height:72px;gap:5px;justify-content:center;overflow:hidden}
+.pn.safe .pn-k{font-size:10.5px;padding:2px 10px;box-shadow:0 4px 14px rgba(139,92,246,.4)}
+.pn.safe .pn-t{font-size:18px;line-height:1.45;-webkit-line-clamp:2}
+.pn.safe .pn-body,.pn.safe.nonw .pn-body,.pn.safe.nopx .pn-body,.pn.safe.nopx.nonw .pn-body{top:calc(var(--st) + 78px);left:var(--sx);right:var(--sx);bottom:var(--sb);border-radius:22px;
+  background:linear-gradient(180deg,rgba(28,20,74,.92),rgba(12,9,36,.96));
+  box-shadow:0 0 0 1px rgba(196,181,253,.26),inset 0 1px 0 rgba(255,255,255,.12),0 0 40px rgba(139,92,246,.22),0 24px 60px rgba(0,0,0,.6)}
+.pn.safe.nohd .pn-body{top:var(--st)}
+.pn.safe .pn-body::after{content:'';position:absolute;top:-20%;bottom:-20%;width:38%;left:-45%;z-index:3;pointer-events:none;transform:skewX(-18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);opacity:0}
+.pn.safe .pn-body.sw::after{animation:pnsw 1.6s .35s cubic-bezier(.4,0,.2,1)}
+@keyframes pnsw{0%{opacity:1;transform:translate3d(0,0,0) skewX(-18deg)}100%{opacity:1;transform:translate3d(420px,0,0) skewX(-18deg)}}
+.pn.safe .pn-body>.pn-cd.tv-type{background:radial-gradient(120% 60% at 50% 0%,rgba(139,92,246,.20),transparent 70%)}
+.pn.safe .pn-id{background:radial-gradient(90% 60% at 50% 40%,rgba(139,92,246,.30),transparent 70%)}
+.pn.safe .pn-id small{font-size:11.5px;padding:3px 12px}
+.pn.safe .pn-id b{font-size:24px;line-height:1.5}
+.pn.safe .pn-id p{font-size:14.5px;line-height:1.85}
+/* the channel's name under the stage: Instagram's joins and comments may cover it, nothing there is needed */
+.pn-wm{position:absolute;left:var(--sx);right:var(--sx);top:600px;display:flex;align-items:center;justify-content:center;gap:8px;opacity:.55;font-size:11px;font-weight:700;color:var(--mute)}
+.pn-wm img{height:18px;width:auto}
+.pn-wm b{font-weight:900;color:#fff}
+/* a card from the big screen, set for a phone: smaller type, nothing cut with «…», fitted by zoom, then by its last rows */
+.pn.safe .pn-cd .cd,.pn.safe .pn-cd .cd.wide,.pn.safe .pn-cd .cd.tall{inset:16px;gap:10px;padding-top:2px}
+.pn.safe .pn-cd *{-webkit-line-clamp:none!important}
+.pn.safe .pn-cd .cd-k{font-size:11px;padding:3px 11px;gap:6px}
+.pn.safe .pn-cd .cd h2{font-size:21px;line-height:1.45;max-height:none;overflow:visible}
+.pn.safe .pn-cd .cd p{font-size:15px;line-height:1.8}
+.pn.safe .pn-cd .gl{border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.pn.safe .pn-cd .big{gap:8px}
+.pn.safe .pn-cd .big>div{padding:9px 11px}
+.pn.safe .pn-cd .big small{font-size:11px}
+.pn.safe .pn-cd .big b{font-size:19px;line-height:1.35}
+.pn.safe .pn-cd .big em{font-size:11px}
+.pn.safe .pn-cd .lst{gap:7px}
+.pn.safe .pn-cd .lst>div{font-size:14px;line-height:1.65;padding:8px 11px;gap:8px}
+.pn.safe .pn-cd .lst small{font-size:11px}
+.pn.safe .pn-cd .tag{font-size:10px;padding:2px 7px}
+.pn.safe .pn-cd .sl,.pn.safe .pn-cd .sl.th{gap:10px}
+.pn.safe .pn-cd .sl-img,.pn.safe .pn-cd .sl.th .sl-img{height:124px;padding:0;background:#0b0824}
+.pn.safe .pn-cd .sl.th .sl-img img{object-fit:cover}
+.pn.safe .pn-cd .sl-st,.pn.safe .pn-cd .sl.th .sl-st{display:grid;min-height:0}
+.pn.safe .pn-cd .sl .s{position:relative;inset:auto;grid-area:1/1;align-items:flex-start;padding:13px 14px;gap:11px}
+.pn.safe .pn-cd .sl .s span{font-size:16px;line-height:1.75;display:block;overflow:visible}
+.pn.safe .pn-cd .sl .s em{font-size:12px;margin-bottom:2px}
+.pn.safe .pn-cd .sl .sn,.pn.safe .pn-cd .sl.th .sn{width:30px;height:30px;font-size:14px;margin-top:2px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.pn.safe .pn-cd .sl .s.mk{border-color:rgba(251,191,36,.35);background:linear-gradient(180deg,rgba(251,191,36,.08),rgba(24,16,64,.74))}
+.pn.safe .pn-cd .sl-dots{gap:5px}.pn.safe .pn-cd .sl-dots i{width:20px;height:3px}
+.pn.safe .pn-cd .quote .qm{font-size:90px}
 /* ---- motion (Omid, Dec 15): each new card enters with the big screen's own choreography (words, tiles and rows in turn), and
    the headline and the opening title enter the same way. Once per scene, transform and opacity only, so the server draws extra
    for about two seconds a scene; live numbers then change in place without playing it again. ---- */
@@ -472,3 +535,8 @@ html.tv-dual,html.tv-dual body{background:#05040f}
 .pn-body.i>.pn-id>small{animation:kin .7s .1s cubic-bezier(.2,.9,.2,1) both}
 .pn-body.i>.pn-id>b{animation:pnin .9s .2s cubic-bezier(.2,.9,.2,1) both}
 .pn-body.i>.pn-id>p{animation:pnin .9s .45s cubic-bezier(.2,.9,.2,1) both}
+.pn.safe .pn-px b{color:#fff}
+.pn.safe .pn-cd .cd,.pn.safe .pn-cd .cd.wide,.pn.safe .pn-cd .cd.tall{justify-content:safe center}
+.pn.safe .pn-cd .sl .s span{font-size:17px}
+.pn.safe .pn-cd .sl .s{align-self:center}
+.pn.safe .pn-cd .note{font-size:12px}
