@@ -1053,24 +1053,56 @@
   A.on('ready', function () { if (A.st().ev.on) loadCal(); });
   setInterval(function () { if (calBox && calBox.isConnected) { var ne = $('.pm-next', calBox); if (ne && CAL) calList(calBox); } }, 30000);
 
-  /* ================================================================ OBJECTS: drawings of the symbol, other symbols */
-  var objBox = null;
+  /* ================================================================ OBJECT TREE and DATA WINDOW (one panel, two tabs, as TradingView)
+     Object tree: every pane of the active chart with what sits on it (the symbol, indicators, drawings), each with eye,
+     lock and delete. Data window: the bar under the crosshair (or the last bar) and every indicator's values on it.
+     Drawings on other coins stay listed under the tree (Entekhab keeps drawings per coin) */
+  var objBox = null, OTAB = S.get('ek_objtab', 'tree') === 'data' ? 'data' : 'tree', XB = null;
   function drawObj(box) {
     objBox = box;
-    var a = A.active(), sym = a.cfg.sym, D = A.DRAW(), L = D[sym] || [];
-    box.innerHTML = '<div class="pm-ph"><b>' + esc(T('drawingsOf', { s: sym })) + '</b><span class="pm-grow"></span>' + (L.length ? '<button type="button" class="pm-ib" data-a="clr" title="' + esc(T('clearAll')) + '">' + ic('trash') + '</button>' : '') + '</div><div class="pm-ol"></div><h4 class="pm-h4">' + esc(T('otherSyms')) + '</h4><div class="pm-oo"></div><p class="pm-note">' + esc(T('autosaveNote')) + '</p>';
-    var ol = $('.pm-ol', box);
-    ol.innerHTML = L.length ? L.map(function (x) {
-      var p0 = x.pts[0];
-      return '<div class="pm-or' + (a.drawer.sel === x.id ? ' on' : '') + '" data-id="' + esc(x.id) + '">' + ic(x.k) + '<button type="button" class="pm-on">' + esc(T('t_' + x.k)) + '<small>' + esc(p0 && p0.p != null ? a.fmt(p0.p) : '') + ' · ' + esc(p0 ? A.fmtD(p0.t, 'date') : '') + '</small></button>' +
-        '<button type="button" class="pm-ib" data-a="hd">' + ic(x.hd ? 'eyeoff' : 'eye') + '</button><button type="button" class="pm-ib" data-a="lk">' + ic(x.lk ? 'lock' : 'unlock') + '</button><button type="button" class="pm-ib" data-a="rm">' + ic('trash') + '</button></div>';
-    }).join('') : '<p class="pm-empty">' + esc(T('noDrawings')) + '</p>';
-    $$('.pm-or', ol).forEach(function (r) {
+    box.innerHTML = '<div class="pm-seg pm-otab"><button type="button" data-t="tree"' + (OTAB === 'tree' ? ' class="on"' : '') + '>' + esc(T('objTree')) + '</button><button type="button" data-t="data"' + (OTAB === 'data' ? ' class="on"' : '') + '>' + esc(T('dataWin')) + '</button></div><div class="pm-obody"></div>';
+    $$('.pm-otab button', box).forEach(function (b) { b.onclick = function () { OTAB = b.getAttribute('data-t'); S.set('ek_objtab', OTAB); drawObj(box); }; });
+    var body = $('.pm-obody', box);
+    if (OTAB === 'data') dataWin(body); else objTree(body);
+  }
+  function objTree(box) {
+    var a = A.active(), sym = a.cfg.sym, D = A.DRAW(), L = D[sym] || [], panes = {}, order = [0];
+    panes[0] = [];
+    (a.cfg.inds || []).forEach(function (x) { var rec = a.series && a.series[x.u], pk = rec && !x.off && rec.pane > 0 ? rec.pane : 0; if (!panes[pk]) { panes[pk] = []; order.push(pk); } panes[pk].push(x); });
+    order.sort(function (p, q) { return p - q; });
+    var btn = function (k, icn, tt) { return '<button type="button" class="pm-ib" data-a="' + k + '" title="' + esc(tt) + '" aria-label="' + esc(tt) + '">' + ic(icn) + '</button>'; };
+    var indRow = function (x) { return '<div class="pm-or pm-oi' + (x.off ? ' off' : '') + '" data-u="' + esc(x.u) + '">' + ic('fx') + '<button type="button" class="pm-on" data-a="set">' + esc(A.indName(x)) + '</button>' + btn('eye', x.off ? 'eyeoff' : 'eye', T(x.off ? 'show' : 'hide')) + btn('del', 'trash', T('remove')) + '</div>'; };
+    var html = '';
+    order.forEach(function (pk, n) {
+      html += '<h4 class="pm-h4">' + esc(pk ? T('paneN', { n: A.loc(n + 1) }) : T('mainPane')) + '</h4><div class="pm-ol">';
+      if (!pk) html += '<div class="pm-or pm-osym"><img src="' + esc(P.logo(sym)) + '" alt="" width="16" height="16"><button type="button" class="pm-on" data-a="sym">' + esc(P.pair(sym)) + '<small>' + esc(A.tfLabel(a.cfg.tf)) + '</small></button>' + btn('cset', 'gear', T('settings')) + '</div>';
+      panes[pk].forEach(function (x) { html += indRow(x); });
+      if (!pk) L.forEach(function (x) {
+        var p0 = x.pts[0];
+        html += '<div class="pm-or' + (a.drawer.sel === x.id ? ' on' : '') + (x.hd ? ' off' : '') + '" data-id="' + esc(x.id) + '">' + ic(x.k) + '<button type="button" class="pm-on" data-a="go">' + esc(T('t_' + x.k)) + '<small>' + esc(p0 && p0.p != null ? a.fmt(p0.p) : '') + ' · ' + esc(p0 ? A.fmtD(p0.t, 'date') : '') + '</small></button>' +
+          btn('hd', x.hd ? 'eyeoff' : 'eye', T(x.hd ? 'show' : 'hide')) + btn('lk', x.lk ? 'lock' : 'unlock', T(x.lk ? 'unlock' : 'lock')) + btn('rm', 'trash', T('remove')) + '</div>';
+      });
+      html += '</div>';
+    });
+    box.innerHTML = '<div class="pm-ph"><b>' + esc(T('drawingsOf', { s: sym })) + '</b><span class="pm-grow"></span>' + (L.length ? '<button type="button" class="pm-ib" data-a="clr" title="' + esc(T('clearAll')) + '">' + ic('trash') + '</button>' : '') + '</div>' + html +
+      (L.length ? '' : '<p class="pm-empty">' + esc(T('noDrawings')) + '</p>') + '<h4 class="pm-h4">' + esc(T('otherSyms')) + '</h4><div class="pm-oo"></div><p class="pm-note">' + esc(T('autosaveNote')) + '</p>';
+    var ss = $('.pm-osym', box);
+    if (ss) { $('[data-a="sym"]', ss).onclick = function () { A.symbolSearch(''); }; $('[data-a="cset"]', ss).onclick = function () { A.chartSettings(); }; }
+    $$('.pm-oi', box).forEach(function (r) {
+      var u = r.getAttribute('data-u'), x = a.cfg.inds.filter(function (z) { return z.u === u; })[0]; if (!x) return;
+      $$('[data-a]', r).forEach(function (b) { b.onclick = function () {
+        var k = b.getAttribute('data-a');
+        if (k === 'eye') { x.off = !x.off; a.indsChanged(); drawObj(objBox); }
+        else if (k === 'del') { a.cfg.inds = a.cfg.inds.filter(function (z) { return z.u !== u; }); a.indsChanged(); drawObj(objBox); }
+        else A.indSettings(a, x);
+      }; });
+    });
+    $$('.pm-or[data-id]', box).forEach(function (r) {
       var id = r.getAttribute('data-id');
-      $('.pm-on', r).onclick = function () { var x = L.filter(function (z) { return z.id === id; })[0]; if (!x) return; a.drawer.select(id); A.goDate(a, x.pts[0].t); };
       $$('[data-a]', r).forEach(function (b) {
         b.onclick = function () {
           var k = b.getAttribute('data-a');
+          if (k === 'go') { var x = L.filter(function (z) { return z.id === id; })[0]; if (!x) return; a.drawer.select(id); A.goDate(a, x.pts[0].t); return; }
           if (k === 'rm') { A.removeDrawing(a, id); return; }
           A.mutate(sym, function (LL) { LL.forEach(function (z) { if (z.id === id) { if (k === 'hd') z.hd = !z.hd; if (k === 'lk') z.lk = !z.lk; } }); });
         };
@@ -1081,8 +1113,26 @@
     $('.pm-oo', box).innerHTML = others.length ? others.map(function (s) { return '<button type="button" class="pm-chip" data-s="' + s + '"><img src="' + esc(P.logo(s)) + '" alt="" width="16" height="16">' + esc(P.pair(s)) + ' · ' + A.loc(D[s].length) + '</button>'; }).join('') : '<p class="pm-empty">—</p>';
     $$('[data-s]', $('.pm-oo', box)).forEach(function (b) { b.onclick = function () { A.applySym(b.getAttribute('data-s')); }; });
   }
+  /* the Data window reads the same numbers the status line shows for that bar, so the two never disagree */
+  function dataWin(box) {
+    var a = A.active(), B = a.disp || [], i = XB && XB.cell === a && XB.i >= 0 && XB.i < B.length ? XB.i : B.length - 1, b = B[i], pv = B[i - 1];
+    if (!b) { box.innerHTML = '<p class="pm-empty">—</p>'; return; }
+    var row = function (k, v, col) { return '<div class="pm-dwr"><span>' + esc(k) + '</span><b' + (col ? ' style="color:' + col + '"' : '') + '>' + v + '</b></div>'; };
+    var cc = b.c >= b.o ? A.look().up : A.look().dn, ch = pv ? b.c - pv.c : 0, cp = pv ? (b.c / pv.c - 1) * 100 : 0, daily = a.tfSec && a.tfSec() >= 86400;
+    var html = '<div class="pm-dwh">' + esc(P.pair(a.cfg.sym)) + ' · ' + esc(A.tfLabel(a.cfg.tf)) + '</div>' +
+      row(T('date'), esc(A.fmtT(b.t, 'date'))) + (daily ? '' : row(T('time'), esc(A.fmtT(b.t, 'hm')))) +
+      row(T('dwO'), esc(a.fmt(b.o)), cc) + row(T('dwH'), esc(a.fmt(b.h)), cc) + row(T('dwL'), esc(a.fmt(b.l)), cc) + row(T('dwC'), esc(a.fmt(b.c)), cc) +
+      row(T('dwChg'), esc((ch >= 0 ? '+' : '') + a.fmt(ch) + ' (' + (cp >= 0 ? '+' : '') + cp.toFixed(2) + '%)'), cc) + (b.v != null && isFinite(b.v) ? row(T('dwV'), esc(P.fmtV ? P.fmtV(b.v) : String(b.v))) : '');
+    (a.cfg.inds || []).forEach(function (x) {
+      if (x.off) return;
+      var r = a.el && a.el.querySelector('.pm-li[data-u="' + (window.CSS && CSS.escape ? CSS.escape(x.u) : x.u) + '"] .pm-lvv');
+      html += '<div class="pm-dwh">' + esc(A.indName(x)) + '</div><div class="pm-dwv">' + (r ? r.innerHTML : '') + '</div>';
+    });
+    box.innerHTML = html;
+  }
+  A.on('xbar', function (e) { XB = e; if (objBox && objBox.isConnected && OTAB === 'data') dataWin($('.pm-obody', objBox)); });
   A.panels.obj = drawObj;
-  ['draws', 'active', 'sym', 'drawsel'].forEach(function (n) { A.on(n, function () { if (objBox && objBox.isConnected) drawObj(objBox); }); });
+  ['draws', 'active', 'sym', 'drawsel', 'inds'].forEach(function (n) { A.on(n, function () { if (objBox && objBox.isConnected) drawObj(objBox); }); });
   /* if the workspace somehow started before this file ran, catch up: open the side panel and start what 'ready' starts */
   if (A.cells().length) { syncIndSubs(); if (A.st().ev.on) loadCal(); if (A.st().side) A.setSide(A.st().side, true); }
 })();
