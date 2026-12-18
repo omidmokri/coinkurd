@@ -1332,6 +1332,7 @@
     else if (k === 'hline') { if (a.y != null) g.lines.push([0, a.y, W, a.y]); }
     else if (k === 'hray') { if (a.y != null) g.lines.push([a.x, a.y, W, a.y]); }
     else if (k === 'vline') g.lines.push([a.x, 0, a.x, H]);
+    else if (k === 'channel' && !c) { if (b && a.y != null && b.y != null) g.lines.push([a.x, a.y, b.x, b.y]); }   /* TradingView: after the first click its first line already follows the mouse */
     else if (k === 'channel' && c) {
       /* TradingView's parallel channel: line #1-#2, the same line moved by the price offset, and the 0.5 line between,
          dashed. Six handles when selected: the four corners and the middle of each line (owner 2026-12-15 23:07) */
