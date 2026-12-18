@@ -158,7 +158,7 @@
     x: '<path d="M6 6l12 12M18 6 6 18"/>', fold: '<path d="m9 6 6 6-6 6"/><path d="M4 4v16"/>', plus: '<path d="M12 5v14M5 12h14"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/>',
     fx: '<path d="M8 20c2 0 2-2 2.5-6S12 4 15 4"/><path d="M7 11h7"/><path d="m14 14 6 6M20 14l-6 6"/>', replay: '<path d="M11 7 5 12l6 5z"/><path d="M19 7l-6 5 6 5z"/>',
     bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>', grid: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
-    undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>', redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/>',
+    rst: '<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/>', undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>', redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/>',
     camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
     star: '<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>', cal: '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/>',
     layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>', down: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>', share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>',
@@ -625,7 +625,9 @@
     });
     save();
   }
-  function allOpts(c) { var a = lookOpts(), b = locOpts(c); a.localization = b.localization; a.timeScale = Object.assign({}, a.timeScale, b.timeScale); return a; }
+  function allOpts(c) { var a = lookOpts(), b = locOpts(c); a.localization = b.localization; a.timeScale = Object.assign({}, a.timeScale, b.timeScale);
+    if (c && c._vlock != null && a.crosshair) a.crosshair = Object.assign({}, a.crosshair, { vertLine: Object.assign({}, a.crosshair.vertLine, { visible: false, labelVisible: false }) });   /* «Lock vertical cursor line by time» */
+    return a; }
   /* the crosshair's time label, written the way TradingView writes it: Thu 18 Dec '26  01:50 */
   function tvStamp(t, sec) {
     var q = {}; try { dtf('pS').formatToParts(new Date(t * 1000)).forEach(function (p) { q[p.type] = p.value; }); } catch (e) { return fmtT(t, 'full'); }
@@ -2010,6 +2012,12 @@
     }
     if (cell.tcSched) cell.tcSched();
     /* replay cut line while choosing the start */
+    /* TradingView's «Lock vertical cursor line by time»: the cursor's vertical line stays on that time, drawn in the crosshair's own style */
+    if (cell._vlock != null && D && D.length) {
+      var vi = vlockIdx(cell, cell._vlock), vx = vi == null ? null : ts.logicalToCoordinate(vi), LK3 = st.look;
+      if (vx != null && vx >= 0 && vx <= W) { ctx.save(); ctx.strokeStyle = rgba(LK3.ccol || '#9598a1', 0.7); ctx.lineWidth = LK3.cw || 1; ctx.setLineDash([[], [1, 2], [4, 4], [8, 6], [1, 6]][LK3.cdash | 0] || [4, 4]);
+        ctx.beginPath(); ctx.moveTo(Math.round(vx) + 0.5, 0); ctx.lineTo(Math.round(vx) + 0.5, H); ctx.stroke(); ctx.restore(); }
+    }
     if (cell.cutX != null) { ctx.save(); ctx.strokeStyle = '#38bdf8'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(cell.cutX, 0); ctx.lineTo(cell.cutX, H); ctx.stroke(); ctx.restore(); }
     /* economic events */
     if (!st.ev.on || !P.calEvents || !D.length) return;
@@ -2164,6 +2172,7 @@
       case 'alert': if (P.alertDialog) P.alertDialog(a); else { var ab = $('#pm-alert'); if (ab) ab.click(); } break;
       case 'shot': pngShot(); break;
       case 'full': fullscreen(); break;
+      case 'reset': resetView(a); break;
       case 'live': cells.forEach(function (c) { try { if (c.chart) c.chart.timeScale().scrollToRealTime(); } catch (er) { } }); break;
       case 'trend': case 'hline': case 'hray': case 'vline': case 'cross': case 'fib': case 'rect': setTool(k); break;
       case 'del': if (!a.drawer.sel) return false; removeDrawing(a, a.drawer.sel); break;
@@ -2993,7 +3002,8 @@
     });
     modal(T('wsTitle'), box, { wide: true });
   }
-  function tplMenu(anchor) {
+  function tplMenu(anchor) { menu(anchor, tplItems(anchor)); }
+  function tplItems(anchor) {
     var a = active(), mine = S.get('ek_pro_tpl', []); if (!Array.isArray(mine)) mine = [];
     function apply(list) { a.cfg.inds = list.filter(function (z) { return I.DEF[z[0]] || LAYERS[z[0]]; }).map(function (z) { return { id: z[0], p: I.DEF[z[0]] ? I.params(z[0], z[1]) : {}, u: P.uid() }; }); a.indsChanged(); }
     var items = [{ label: T('wsTitle') + '…', icon: 'tpl', act: presetDialog }, { sep: true }, { head: T('tplBuilt') }];
@@ -3007,7 +3017,7 @@
     if (mine.length) items.push({ label: T('tplDel'), icon: 'trash', act: function () {
       menu(anchor, mine.map(function (t, k) { return { label: t.n, icon: 'trash', act: function () { mine.splice(k, 1); S.set('ek_pro_tpl', mine); toast(T('removed')); } }; }));
     } });
-    menu(anchor, items);
+    return items;
   }
 
   /* ---- Reset the page: every alert (all coins), the alert history, every drawing and the ODM plan go at once, and the
@@ -3348,31 +3358,61 @@
       items.push({ label: T('ctxOdmHide'), icon: 'trash', act: function () { P.odmClear(cell, true); } });
       items.push({ sep: 1 });
     }
+    /* owner 2026-12-18: the chart's own part of the menu is TradingView's, row for row: Reset chart view · Copy price · Paste ·
+       Lock vertical cursor line by time · Table view · Object tree · Chart template · Remove drawings · Remove indicators · Settings…
+       (rows with no icon keep the icon's room, as on TradingView, so the words line up) */
+    items.push({ label: T('ctxReset'), icon: 'rst', hint: 'Alt + R', act: function () { resetView(cell); } });
+    items.push({ sep: 1 });
     if (price != null && isFinite(price)) {
-      var pt = fmtP(sym, price);
-      items.push({ head: pt });
-      items.push({ label: T('ctxAlert'), icon: 'bell', act: function () { if (P.alertDialog) P.alertDialog(cell, { price: price }); } });
-      items.push({ label: T('ctxHline'), icon: 'hline', act: function () {
-        var t = cell.disp.length ? cell.disp[Math.max(0, cell.disp.length - 20)].t : Math.floor(Date.now() / 1000);
-        mutate(sym, function (A) { A.push({ id: P.uid(), k: 'hline', pts: [{ t: t, p: price }], s: Object.assign({ c: '#f7931a', w: 1, d: 0, x: '' }, lastStyle || {}) }); });
-      } });
-      items.push({ label: T('ctxCopyPrice'), icon: 'copy', act: function () { copyText(String(+price.toPrecision(10))); } });
-      if (P.journal && !cell.blind) items.push({ label: T('ctxJournal'), icon: 'note', act: function () { setActive(cell.i); P.journal({ price: price, sym: sym, tf: cell.cfg.tf }); } });
-      items.push({ sep: 1 });
+      var pt = fmtP(sym, price), cp = pt.replace(/[^0-9.\-]/g, '');
+      if (!cp || !isFinite(+cp)) cp = String(+price.toPrecision(10));
+      items.push({ label: T('ctxCopyP', { p: pt }), icon: '-', act: function () { copyText(cp); } });
     }
-    items.push({ label: T('csTitle'), icon: 'gear', act: function () { chartSettings('sym'); } });
-    items.push({ label: T('indicators'), icon: 'fx', act: indDialog });
-    items.push({ label: T('scMode'), icon: 'scale', hint: T(['scNormal', 'scLog', 'scPct'][cell.cfg.scale.mode] || 'scNormal'), act: function () {
-      cell.cfg.scale.mode = (cell.cfg.scale.mode + 1) % 3; cell.applyPrec(); paintTop(); save(); toast(T(['scNormal', 'scLog', 'scPct'][cell.cfg.scale.mode]));
-    } });
-    items.push({ label: T('ctxFit'), icon: 'fit', act: function () { try { cell.chart.timeScale().fitContent(); } catch (e) { } cell.cfg.scale.auto = 1; cell.applyPrec(); paintTop(); save(); } });
-    items.push({ label: T('ctxReset'), icon: 'undo', act: function () { cell.resetView ? cell.resetView() : cell.chart.timeScale().resetTimeScale(); cell.cfg.scale.auto = 1; cell.applyPrec(); paintTop(); save(); } });
+    items.push({ label: T('ctxPaste'), icon: '-', hint: 'Ctrl + V', disabled: !dClip, act: function () { pasteDrawing(cell); } });
     items.push({ sep: 1 });
-    items = items.concat(removeItems(cell, ev));
+    var lx = x; try { lx = x - (cell.chart.priceScale('left').width() || 0); } catch (e) { }
+    items.push({ label: T(cell._vlock != null ? 'ctxVUnlock' : 'ctxVLock'), icon: '-', act: function () { vlockSet(cell, cell._vlock != null ? null : vlockTime(cell, lx)); } });
     items.push({ sep: 1 });
-    items.push({ label: T('snapshot'), icon: 'camera', act: pngShot });
-    items.push({ label: T(root.classList.contains('pm-fs') ? 'exitFull' : 'fullscreen'), icon: 'expand', act: fullscreen });
+    items.push({ label: T('ctxTable'), icon: '-', act: function () { tableView(cell); } });
+    items.push({ label: T('objTree'), icon: '-', act: function () { setSide('obj'); } });
+    items.push({ label: T('ctxTpl'), icon: '-', sub: tplItems(cell.box) });
+    var nD = L.length, nI = cell.cfg.inds.length, nOdm = P.odmLinesShown ? P.odmLinesShown(cell) : 0, nOal = P.odmAlertCount ? P.odmAlertCount(sym) : 0, nAl = P.alertLines ? P.alertLines(sym).length : 0;
+    if (nD || nI || nOdm || nOal || nAl) items.push({ sep: 1 });
+    if (nD) items.push({ label: T(nD === 1 ? 'ctxRmDraw1' : 'ctxRmDraw', { n: nD }), icon: '-', act: function () { var n = (DRAW[sym] || []).length; mutate(sym, function (L2) { L2.length = 0; }); if (cell.drawer) cell.drawer.select(null); toast(T('ctxDrawGone', { n: n }), '', { label: T('undo'), act: doUndo }); } });
+    if (nI) items.push({ label: T(nI === 1 ? 'ctxRmInd1' : 'ctxRmInd', { n: nI }), icon: '-', act: function () { removeInd(cell, cell.cfg.inds.slice()); } });
+    /* Entekhab's own lines (ODM levels, price alerts) go the same way, under TradingView's two rows */
+    if (nOdm || nOal) items.push({ label: T('ctxOdmLv'), icon: '-', act: function () { P.odmClear(cell, true); } });
+    if (nAl) items.push({ label: T('ctxAlAll'), icon: '-', hint: String(nAl), act: function () { delAlertsUndo(function (a) { return a.on && a.k === 'price' && a.sym === sym; }); } });
+    items.push({ sep: 1 });
+    items.push({ label: T('settings') + '…', icon: 'gear', act: function () { chartSettings('sym'); } });
     menu(cell.box, items, { at: { x: ev.clientX, y: ev.clientY }, touch: ev.pointerType === 'touch' || !!(ev.sourceCapabilities && ev.sourceCapabilities.firesTouchEvents) });
+  }
+  /* «Reset chart view» (Alt+R): the time scale back to its start and the prices back to auto */
+  function resetView(cell) { try { cell.chart.timeScale().resetTimeScale(); } catch (e) { } cell.cfg.scale.auto = 1; cell.applyPrec(); paintTop(); save(); }
+  /* «Lock vertical cursor line by time»: the bar time under the cursor (past the last bar it counts on in whole bars) */
+  function vlockTime(cell, px) {
+    var D = cell.disp, ts = cell.chart.timeScale(), lg = ts.coordinateToLogical(px); if (lg == null || !D.length) return null;
+    lg = Math.round(lg); var sec = cell.tfSec() || 60, n = D.length - 1;
+    return lg < 0 ? D[0].t + lg * sec : lg > n ? D[n].t + (lg - n) * sec : D[lg].t;
+  }
+  function vlockIdx(cell, t) {
+    var D = cell.disp, n = D.length - 1, sec = cell.tfSec() || 60; if (n < 0) return null;
+    if (t > D[n].t) return n + (t - D[n].t) / sec; if (t < D[0].t) return (t - D[0].t) / sec;
+    var lo = 0, hi = n; while (lo < hi) { var m = (lo + hi + 1) >> 1; if (D[m].t <= t) lo = m; else hi = m - 1; } return lo;
+  }
+  function vlockSet(cell, t) { cell._vlock = t; try { cell.chart.applyOptions(allOpts(cell)); } catch (e) { } cell.ovl.update(); }
+  /* «Table view»: the chart's bars as a table, newest first, as TradingView lists them */
+  function tableView(cell) {
+    var D = cell.disp || [], rows = D.slice(-500).reverse(), sym = cell.cfg.sym;
+    var box = h('<div class="pm-tview" dir="ltr" style="max-height:62vh;overflow:auto;font-size:12px;font-variant-numeric:tabular-nums"><table style="width:100%;border-collapse:collapse"><thead></thead><tbody></tbody></table></div>');
+    var th = '<tr>' + ['tvDate', 'tvOpen', 'tvHigh', 'tvLow', 'tvClose', 'tvChg', 'tvVol'].map(function (k, j) { return '<th style="position:sticky;top:0;background:var(--pm-bg,#131315);padding:6px 8px;text-align:' + (j ? 'right' : 'left') + ';font-weight:600;border-bottom:1px solid rgba(128,128,128,.3)">' + esc(T(k)) + '</th>'; }).join('') + '</tr>';
+    $('thead', box).innerHTML = th;
+    var td = 'padding:4px 8px;text-align:right;border-bottom:1px solid rgba(128,128,128,.12)';
+    $('tbody', box).innerHTML = rows.map(function (b, i) {
+      var pv = rows[i + 1], ch = pv && pv.c ? (b.c - pv.c) / pv.c * 100 : null, col = ch == null ? '' : ch >= 0 ? 'color:' + (st.look.up || '#26a69a') : 'color:' + (st.look.dn || '#ef5350');
+      return '<tr><td style="' + td + ';text-align:left;white-space:nowrap">' + esc(fmtT(b.t)) + '</td><td style="' + td + '">' + esc(fmtP(sym, b.o)) + '</td><td style="' + td + '">' + esc(fmtP(sym, b.h)) + '</td><td style="' + td + '">' + esc(fmtP(sym, b.l)) + '</td><td style="' + td + '">' + esc(fmtP(sym, b.c)) + '</td><td style="' + td + ';' + col + '">' + (ch == null ? '' : (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%') + '</td><td style="' + td + '">' + (b.v != null && isFinite(b.v) ? Number(b.v).toLocaleString('en-US', { maximumFractionDigits: 2 }) : '') + '</td></tr>';
+    }).join('');
+    modal(T('ctxTable') + ' · ' + (P.pair ? P.pair(sym) : sym) + ' · ' + tfLabel(cell.cfg.tf), box, { wide: true });
   }
   /* the "Remove from chart" part of the right-click menu: each thing on this chart can go one by one or all together,
      and each removal can be undone from the note that follows it */
