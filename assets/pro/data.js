@@ -232,6 +232,22 @@
     wsFlush();
   }
   P.wsState = function () { return W.up; };
+  /* the header price chip on this page: its coins come from this page's own Binance socket, so they move with the chart
+     (they were held at the site's snapshot, behind the market; Omid Dabbaghchi Mokri) */
+  (function chipLive() {
+    var done = {}, n = 0, t = setInterval(function () {
+      var probes = document.querySelectorAll('.nx-tick b[data-live]');
+      [].forEach.call(probes, function (b) {
+        var s = b.getAttribute('data-live'); if (done[s] || !/^[A-Z0-9]{2,12}$/.test(s) || P.saver) return; done[s] = 1;
+        wsSub(s.toLowerCase() + 'usdt@miniTicker', function (d) {
+          var p = +d.c, o = +d.o; if (!(p > 0)) return;
+          if (o > 0) [].forEach.call(document.querySelectorAll('.nx-tick s[data-livechg="' + s + '"]'), function (g) { var ch = (p / o - 1) * 100; g.textContent = (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%'; });
+          [].forEach.call(document.querySelectorAll('.nx-tick b[data-live="' + s + '"]'), function (e) { e.dataset.v = p; });
+        });
+      });
+      if ((probes.length && Object.keys(done).length) || ++n > 60) clearInterval(t);
+    }, 500);
+  })();
   P.onWs = function (f) { W.on.push(f); };
 
   /* ---------------------------------------------------------------- the site's own store of closed candles
@@ -377,6 +393,9 @@
     var self = this, tf = this.tf, sec = NATIVE[tf.base];
     return storeRows(this.sym, tf.base, tf.ratio === 1 ? 1000 : Math.min(6000, 600 * tf.ratio), null).then(function (S) {
       if (!S.rows.length || self.dead) throw new Error('empty');
+      /* the newest stored candle may have been saved while it was still open: drop it, the exchange sends it whole
+         (it showed a stale price for a moment, Omid Dabbaghchi Mokri) */
+      if (S.rows.length > 1) S.rows = S.rows.slice(0, -1);
       self.base = S.rows; self.stored = true; self.full = S.done; self.err = null; self.src = 'store';
       self.rebuild(); self.tell('reset');
       var from = S.rows[S.rows.length - 1].t + sec;
