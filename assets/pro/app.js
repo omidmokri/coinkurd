@@ -2780,6 +2780,12 @@
     modal(T('scriptEd'), f, { wide: true, nofocus: true });
   }
   var CKTV = [['ksc', 'DRuCJ6Bk-Kurdistani-Style-Cycle'], ['kspiral', 'tECCygHQ-Kurdistani-Bitcoin-Spiral-Historical-Logarithmic-Visualization'], ['kmacro', 'IUgkPeGI-Kurdistani-Macro-Regime']];
+  /* the full names TradingView lists these under, so «Relative Strength Index» finds RSI first (Omid Dabbaghchi Mokri) */
+  var IND_FULL = { sma: 'Simple Moving Average', ema: 'Exponential Moving Average', wma: 'Weighted Moving Average', vwma: 'Volume Weighted Moving Average',
+    dema: 'Double EMA', tema: 'Triple EMA', smma: 'Smoothed Moving Average', lsma: 'Least Squares Moving Average', alma: 'Arnaud Legoux Moving Average',
+    hma: 'Hull Moving Average', vwap: 'Volume Weighted Average Price', rsi: 'Relative Strength Index', macd: 'Moving Average Convergence Divergence',
+    atr: 'Average True Range', adx: 'Average Directional Index', cci: 'Commodity Channel Index', obv: 'On Balance Volume', ppo: 'Price Oscillator',
+    trix: 'Triple Exponential Average', kst: 'Know Sure Thing', mom: 'Momentum', zz: 'Zig Zag', macross: 'Moving Average Cross' };
   function indDialog(start) {
     var IIX = {}, CKS = {}; (I.ORDER_CK || []).concat(I.ORDER_OURS || []).forEach(function (id) { CKS[id] = 1; });
     function indIx(id) {                          /* every name the indicator has, in every language, its short name, its id and its author */
@@ -2787,6 +2793,7 @@
       var D = I.DEF[id] || {}, k = LAYERS[id] ? 'ly_' : 'in_', nm = ['en', 'fa', 'ckb', 'ar'].map(function (l) { return P.tr(l, k + id); });
       nm.push(T(k + id), id.replace(/_/g, ' '), typeof D.short === 'string' ? D.short : '', typeof D.name === 'string' ? D.name : '');
       if (CKS[id]) nm.push('Coin_Kurd', 'Kurdistani');
+      if (IND_FULL[id]) nm.push(IND_FULL[id]);
       return (IIX[id] = fsIndex(nm, [T('ind_' + id), P.tr('en', 'ind_' + id)]));
     }
     var a = active(), box = h('<div class="pm-id"><div class="pm-idhead"><input class="pm-in" type="search" autocomplete="off"><div class="pm-idm" role="tablist"></div><div class="pm-idt"></div><div class="pm-idt pm-idt2"></div></div><div class="pm-idl"></div><h4 class="pm-h4"></h4><div class="pm-ida"></div><div class="pm-tplrow"></div></div>');
@@ -2819,9 +2826,9 @@
         $$('[data-sub]', subs).forEach(function (b) { b.onclick = function () { sub = b.getAttribute('data-sub'); draw(); list.scrollTop = 0; }; });
         if (sub !== 'all') ids = ids.filter(function (id) { return I.COMCAT[id] === sub; });
       }
-      /* on the price first, then the oscillators (their own pane), each under its own heading whenever a list holds both */
+      /* browsing: on the price first, then the oscillators (their own pane), each under its own heading whenever a list holds both */
       var isOsc = function (id) { var D = I.DEF[id]; return !!(D && D.pane); }, ovr = ids.filter(function (id) { return !isOsc(id); }), osc = ids.filter(isOsc);
-      var split = main === 'ind' && ovr.length && osc.length; if (split) ids = ovr.concat(osc);
+      var split = !q && main === 'ind' && ovr.length && osc.length; if (split) ids = ovr.concat(osc);   /* a search is one list, best match first, as on TradingView */
       var sids = main === 'mine' && !q ? MYST : (q || main === 'strat') ? SIDS.filter(function (id) { return !q || fsScore(q, fsIndex(['en', 'fa', 'ckb', 'ar'].map(function (l) { return P.tr(l, 'sg_' + id); }).concat([T('sg_' + id), id]))) > 0; }) : [];
       list.innerHTML = ids.map(function (id, j) { return (split && (j === 0 || j === ovr.length) ? '<h5 class="pm-idh">' + esc(T(j ? 'cat_pane' : 'cat_over')) + ' <small>' + (j ? osc.length : ovr.length) + '</small></h5>' : '') + '<button type="button" class="pm-idi' + (I.DEF[id] && I.DEF[id].user ? ' pm-usr' : '') + '" data-id="' + id + '"><b>' + esc(LAYERS[id] ? T('ly_' + id) : T('in_' + id)) + '</b><small>' + esc(T('ind_' + id)) + '</small>' + ic('plus') + '</button>'; }).join('') +
         sids.map(function (id) { return '<button type="button" class="pm-idi" data-st="' + id + '"><b>' + esc(T('sg_' + id)) + '</b><small>' + esc(T('stratRun')) + '</small>' + ic('bt') + '</button>'; }).join('');
