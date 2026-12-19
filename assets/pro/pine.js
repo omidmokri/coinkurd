@@ -696,6 +696,14 @@
     render: function (rec, bars) { return render(rec.pine, bars); },
     legend: function (rec, i) { return legend(rec.pine, i); },
     title: function (rec, bare) { return title(rec.pine, bare); },
-    update: function (rec) { var g = rec.pine; Object.keys(g.panes).forEach(function (k) { var q = g.panes[k]; if (q.prim) q.prim.req(); }); }
+    update: function (rec) { var g = rec.pine; Object.keys(g.panes).forEach(function (k) { var q = g.panes[k]; if (q.prim) q.prim.req(); }); },
+    /* a newer picture of the same script (pubpine.js runs it again on each tick): the same outputs, new values and drawings
+       (Omid Dabbaghchi Mokri) */
+    swap: function (rec, sc) {
+      var g = rec.pine; if (!g || g.dead || !sc) return;
+      g.sc = sc; g.ts = times(sc.x); g.sig = null; g.vals = null;
+      (sc.p || []).forEach(function (p, j) { if (g.out[j]) g.out[j].p = p; });
+      Object.keys(g.tbl).forEach(function (k) { if (g.tbl[k]) g.tbl[k].remove(); delete g.tbl[k]; });
+    }
   };
 })();
