@@ -1,4 +1,5 @@
 /* entekhab.net — site chrome runtime (no dependencies).
+   Author: Omid Dabbaghchi Mokri.
    Language labels for header/footer, mega menus, mobile "all sections" sheet, search, active links, app prompts. */
 /* In-app notifications and the app's own alarm sound (owner 2026-12-05).
    "When someone in the app turns alerts on, the app itself has to show the notification, and the alarm has to be
@@ -244,7 +245,7 @@
   d.addEventListener('click', function (e) { if (!e.target.closest('.ek-mi')) shut(); });
   d.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { var o = H.querySelector('.ek-mi.open'); shut(); if (o) o.querySelector('.ek-mt').focus(); closeSheet(); closeSearch(); }
-    if (e.key === '/' && !/input|textarea|select/i.test((e.target.tagName || '')) && !e.target.isContentEditable) { e.preventDefault(); openSearch(); }
+    if (e.key === '/' && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.altKey && !/input|textarea|select/i.test((e.target.tagName || '')) && !e.target.isContentEditable) { e.preventDefault(); openSearch(); }
   });
   addEventListener('scroll', function () { H.classList.toggle('ek-sc', scrollY > 4); }, { passive: true });
 
