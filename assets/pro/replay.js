@@ -1,4 +1,5 @@
-/* entekhab.net — /market/ bar replay: pick a bar in the past, hide everything after it, then play the market forward
+/* Author: Omid Dabbaghchi Mokri
+   entekhab.net — /market/ bar replay: pick a bar in the past, hide everything after it, then play the market forward
    bar by bar at one of nine speeds (or step by hand), with practice trades and their result. The chart's indicators
    and drawings keep working; the live feed of that chart waits until the replay ends. */
 (function () {
@@ -286,7 +287,7 @@
   }
   P.replayKey = function (cell, e) {
     var R = cell.replay; if (!R) return false;
-    if (e.key === ' ') { e.preventDefault(); if (R.play) pause(cell); else play(cell); return true; }
+    if (e.key === ' ' || (e.key === 'ArrowDown' && e.shiftKey)) { e.preventDefault(); if (R.play) pause(cell); else play(cell); return true; }   /* Shift+↓ plays and pauses, as on TradingView */
     if (e.key === 'ArrowRight') { e.preventDefault(); pause(cell); step(cell, 1); return true; }
     if (e.key === 'ArrowLeft') { e.preventDefault(); pause(cell); step(cell, -1); return true; }
     if (e.key.toLowerCase() === 'b' && e.shiftKey) { open(cell, 1); return true; }
