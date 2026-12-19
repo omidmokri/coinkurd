@@ -62,6 +62,7 @@
   var IC = {
     scale: '<path d="M4 20V4"/><path d="M4 8h5M4 12h8M4 16h5"/><path d="M20 4v16"/>', fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
     wallet: '<path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><path d="M3 7V6a2 2 0 0 1 2-2h11"/><path d="M16 13.5h2"/>',
+    more: '<circle cx="5.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor" stroke="none"/>',
     code: '<path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 5-3 14"/>', scan: '<path d="M3 5h18"/><path d="M6 10h12"/><path d="M9 15h6"/><path d="M11 20h2"/>', edit: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>',
     dot: '<circle cx="12" cy="12" r="2.6" fill="currentColor"/>',
     extr: '<path d="M3 12h14"/><path d="m13 8 4 4-4 4"/><path d="M21 5v14"/>',
@@ -1629,7 +1630,8 @@
       var row = '<div class="pm-li' + (x.off ? ' off' : '') + '" data-u="' + esc(x.u) + '"><span class="pm-ln">' + esc(nmA) + '</span>' + (nmB ? ' <span class="pm-la">' + esc(nmB) + '</span>' : '') + ' <span class="pm-lvv">' + vals + '</span>' +
         '<span class="pm-lact"><button type="button" class="pm-ib" data-a="eye" title="' + esc(T(x.off ? 'show' : 'hide')) + '" aria-label="' + esc(T(x.off ? 'show' : 'hide') + ' · ' + name) + '">' + ic(x.off ? 'eyeoff' : 'eye') + '</button>' +
         (D ? '<button type="button" class="pm-ib" data-a="set" title="' + esc(T('settings')) + '" aria-label="' + esc(T('settings') + ' · ' + name) + '">' + ic('gear') + '</button>' : '') +
-        '<button type="button" class="pm-ib" data-a="del" title="' + esc(T('remove')) + '" aria-label="' + esc(T('remove') + ' · ' + name) + '">' + ic('x') + '</button></span></div>';
+        '<button type="button" class="pm-ib" data-a="del" title="' + esc(T('remove')) + '" aria-label="' + esc(T('remove') + ' · ' + name) + '">' + ic('x') + '</button>' +
+        (D ? '<button type="button" class="pm-ib" data-a="more" title="' + esc(T('more')) + '" aria-label="' + esc(T('more') + ' · ' + name) + '" aria-haspopup="menu">' + ic('more') + '</button>' : '') + '</span></div>';
       if (pk) (PG[pk] = PG[pk] || []).push(row); else { html += row; nM++; }
     });
     /* on a phone there is no hover to reveal these buttons, so they always show (mshell.css); the rows can fold away
@@ -1660,10 +1662,69 @@
           if (a === 'eye') { x.off = !x.off; self.indsChanged(); }
           if (a === 'del') { self.cfg.inds = self.cfg.inds.filter(function (z) { return z.u !== u; }); self.indsChanged(); }
           if (a === 'set') { if (I.DEF[x.id] && I.DEF[x.id].ours && self.series[x.u] && self.series[x.u].pine && P.Pine.settings) P.Pine.settings(self, x, self.series[x.u]); else indSettings(self, x); }
+          if (a === 'more') indMore(self, x, b);
         };
       });
     });
   };
+  /* TradingView's «More» (…) menu on an indicator's legend row: alert, visual order, visibility on intervals, move to
+     another pane, copy, hide, settings, remove (Omid Dabbaghchi Mokri) */
+  var ALIND = { rsi: 'rsi', sma: 'ma', ema: 'ma', bb: 'bb', st: 'st', stoch: 'stoch', macd: 'macd', vol: 'vol' };
+  function indMore(cell, x, anchor) {
+    var rec = cell.series[x.u], pk = rec && !x.off ? rec.pane || 0 : 0, nm = indShort(x), D = I.DEF[x.id] || {};
+    function same() { return cell.cfg.inds.filter(function (z) { var r = cell.series[z.u]; return !z.off && r && (r.pane || 0) === pk; }); }
+    var grp = same(), gi = grp.indexOf(x);
+    function order(dir) {
+      var L = cell.cfg.inds, i = L.indexOf(x); if (i < 0) return;
+      if (dir === 'top' || dir === 'bottom') { L.splice(i, 1); if (dir === 'top') L.push(x); else L.unshift(x); }
+      else { var nb = grp[gi + (dir === 'up' ? 1 : -1)], j = L.indexOf(nb); if (!nb || j < 0) return; L[i] = nb; L[j] = x; }
+      cell.indsChanged();
+    }
+    function vis(mode) {
+      var u = tfUnit(cell.cfg.tf); if (!u) return; var ci = VIS.findIndex(function (v) { return v[0] === u[0]; }); if (ci < 0) return;
+      var S2 = Object.assign({}, x.st || {}), V = {};
+      if (mode !== 'all') VIS.forEach(function (v, k) {
+        var r = k === ci ? (mode === 'above' ? [1, u[1], v[1]] : mode === 'below' ? [1, 1, u[1]] : [1, u[1], u[1]])
+          : (mode === 'above' ? k < ci : mode === 'below' ? k > ci : true) ? [0, 1, v[1]] : null;
+        if (r && !(r[0] && r[1] === 1 && r[2] === v[1])) V[v[0]] = r;
+      });
+      if (Object.keys(V).length) S2.vis = V; else delete S2.vis;
+      x.st = saneSt(x.id, S2); if (!x.st) delete x.st; cell.indsChanged();
+    }
+    function mvPane(dir) {
+      var m2 = cell.paneMap(), G = [], a = pk - 1, b2 = a + dir; for (var q = 1; q < m2.length; q++) G.push(m2[q] || []);
+      if (a < 0 || b2 < 0 || b2 >= G.length) return; var t = G[a]; G[a] = G[b2]; G[b2] = t;
+      var inP = {}; G.forEach(function (g) { g.forEach(function (z) { inP[z.u] = 1; }); });
+      cell.cfg.inds = cell.cfg.inds.filter(function (z) { return !inP[z.u]; }).concat([].concat.apply([], G)); cell._pmax = null; cell.indsChanged();
+    }
+    function alert() {
+      var id = ALIND[x.id], pr = { kind: 'ind' }, p = x.p || {};
+      if (id) { pr.ind = { id: id }; var ln = x.id === 'vol' ? p.ma : p.len; if (ln) pr.ind.len = ln; if (id === 'ma') pr.ind.ma = x.id; }
+      if (P.alertDialog) P.alertDialog(cell, pr);
+    }
+    var np = cell.paneMap().length - 1, hasU = !!tfUnit(cell.cfg.tf), items = [
+      { label: T('indAlertOn', { n: nm }), icon: 'bell', act: alert },
+      { sep: 1 },
+      { label: T('vOrder'), icon: '-', sub: [
+        { label: T('toFront'), disabled: gi < 0 || gi === grp.length - 1, act: function () { order('top'); } },
+        { label: T('toBack'), disabled: gi <= 0, act: function () { order('bottom'); } },
+        { label: T('fwdOne'), disabled: gi < 0 || gi === grp.length - 1, act: function () { order('up'); } },
+        { label: T('bwdOne'), disabled: gi <= 0, act: function () { order('down'); } }] },
+      hasU ? { label: T('visIntervals'), icon: '-', sub: [
+        { label: T('viAbove'), act: function () { vis('above'); } }, { label: T('viBelow'), act: function () { vis('below'); } },
+        { label: T('viOnly'), act: function () { vis('only'); } }, { label: T('viAll'), act: function () { vis('all'); } }] } : null,
+      pk > 0 ? { label: T('mvTo'), icon: '-', sub: [
+        { label: T('mvUp'), disabled: pk <= 1, act: function () { mvPane(-1); } },
+        { label: T('mvDn'), disabled: pk >= np, act: function () { mvPane(1); } }] } : null,
+      { sep: 1 },
+      { label: T('copy'), icon: 'copy', hint: 'Ctrl + C', act: function () { dClip = { ind: cloneInds([x])[0] }; toast(T('copied')); } },
+      { label: T(x.off ? 'show' : 'hide'), icon: x.off ? 'eye' : 'eyeoff', act: function () { x.off = !x.off; cell.indsChanged(); } },
+      { sep: 1 },
+      D.p || D.ours ? { label: T('settings') + '…', icon: 'gear', act: function () { if (D.ours && rec && rec.pine && P.Pine.settings) P.Pine.settings(cell, x, rec); else indSettings(cell, x); } } : null,
+      { label: T('remove'), icon: 'trash', act: function () { cell.cfg.inds = cell.cfg.inds.filter(function (z) { return z.u !== x.u; }); cell.indsChanged(); } }
+    ];
+    menu(anchor, items, { cls: 'pm-tvm' });
+  }
   /* place each pane's indicator rows at the top-left of that pane; called after a rebuild and whenever the panes move */
   Cell.prototype.plgPos = function () {
     var plg = this._plg; if (!plg || !this.chart) return;
@@ -5727,7 +5788,9 @@
   var dClip = null;
   function copyDrawing(dd) { dClip = JSON.parse(JSON.stringify(dd)); toast(T('copied')); }
   function pasteDrawing(cell) {
-    if (!dClip) return false; var nd = JSON.parse(JSON.stringify(dClip)); nd.id = P.uid(); delete nd.lk; delete nd.hd;
+    if (!dClip) return false;
+    if (dClip.ind) { var ni = cloneInds([dClip.ind])[0]; cell.cfg.inds.push(ni); cell.indsChanged(); return true; }   /* an indicator copied from its legend row */
+    var nd = JSON.parse(JSON.stringify(dClip)); nd.id = P.uid(); delete nd.lk; delete nd.hd;
     var sec = cell.tfSec() * 5; nd.pts.forEach(function (p) { p.t += sec; }); dClip.pts.forEach(function (p) { p.t += sec; });
     mutate(cell.cfg.sym, function (L) { L.push(nd); }); cell.drawer.select(nd.id); return true;
   }
