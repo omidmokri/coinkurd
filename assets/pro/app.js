@@ -217,7 +217,7 @@
       if (c && P.parseTF(c.tf)) n.tf = c.tf;
       if (c && TYPES.indexOf(c.type) >= 0) n.type = c.type;
       if (c && c.tp && typeof c.tp === 'object') n.tp = tpSane(c.tp);
-      if (c && Array.isArray(c.inds)) n.inds = c.inds.filter(function (x) { return x && (I.DEF[x.id] || LAYERS[x.id]); }).map(function (x) { var o = { id: x.id, p: I.DEF[x.id] ? I.params(x.id, x.p) : {}, u: typeof x.u === 'string' ? x.u.slice(0, 16) : P.uid(), off: !!x.off, st: saneSt(x.id, x.st) }, pn = P.Pine && x.pn ? P.Pine.sane(x.pn) : undefined; if (pn) o.pn = pn; return o; });
+      if (c && Array.isArray(c.inds)) n.inds = c.inds.filter(function (x) { return x && (I.DEF[x.id] || LAYERS[x.id]); }).map(function (x) { var o = { id: x.id, p: I.DEF[x.id] ? I.params(x.id, x.p) : {}, u: typeof x.u === 'string' ? x.u.slice(0, 16) : P.uid(), off: !!x.off, st: saneSt(x.id, x.st) }, pn = P.Pine && x.pn ? P.Pine.sane(x.pn) : undefined; if (pn) o.pn = pn; if (x.pin === 'l' || x.pin === 'r' || x.pin === 'n') o.pin = x.pin; return o; });
       if (typeof c.ex === 'string' && ['coinbase', 'bybit', 'okx', 'kraken'].indexOf(c.ex) >= 0) n.ex = c.ex;
       var sg = stratSane(c && c.strat); if (sg) n.strat = sg;
       if (c && c.scale) n.scale = { mode: [0, 1, 2, 3].indexOf(c.scale.mode) >= 0 ? c.scale.mode : 0, auto: 1, inv: c.scale.inv ? 1 : 0 };  /* a manual price range is never stored, so a restored auto:0 would pin the series to the pane edge and the chart would look empty */
@@ -273,10 +273,10 @@
     gvc: '', ghc: '', sepc: '', slc: '', navb: 'hidden', paneb: 'hidden',
     tPos: 1, t1c: 0, tSnd: 1, tVol: 50, tSound: 'thin', tRej: 0, tRev: 1, tCtl: 'hover', tProj: 1, tPnl: 1, tPnlP: 'pct', tPnlB: 'pct', tExe: 1, tExeL: 0, tExt: 0, tAlign: 'center', tSnap: 1,
     aLines: 1, aCol: '#f7931a', aAct: 1, aVol: 100, aHide: 1,
-    evFut: 0, evBrk: 0, evBc: '#787b86', newsN: 1, ideasOf: 'posts'
+    evFut: 0, evBrk: 0, evBc: '#787b86', newsN: 1, ideasOf: 'posts', sBrk: 0, sBc: '#4a6fd8'
   };
   var BOOL2 = ['lpct', 'pc', 'sLogo', 'sTitle', 'sMkt', 'sVals', 'sChg', 'sVol', 'sDay', 'sBuy', 'iTitle', 'iInp', 'iVals', 'iBg', 'lock', 'noOv', 'plus', 'cd', 'sName', 'dow', 'h12',
-    'tPos', 't1c', 'tSnd', 'tRej', 'tRev', 'tProj', 'tPnl', 'tExe', 'tExeL', 'tExt', 'tSnap', 'aLines', 'aAct', 'aHide', 'evFut', 'evBrk', 'newsN'];
+    'tPos', 't1c', 'tSnd', 'tRej', 'tRev', 'tProj', 'tPnl', 'tExe', 'tExeL', 'tExt', 'tSnap', 'aLines', 'aAct', 'aHide', 'evFut', 'evBrk', 'newsN', 'sBrk'];
   var VIS3 = ['always', 'hover', 'hidden'], DFMTS = ['auto', 'dMy', 'Mdy', 'dmy', 'mdy', 'ymd'], PNLM = ['money', 'pct', 'ticks'], SOUNDS = ['thin', 'bell', 'pop', 'chime', 'ding'];
   var THEMES = {
     /* TradingView's own dark chart: black pane, its two candle colours, dotted grid, dashed grey crosshair, its font */
@@ -334,7 +334,7 @@
     L.wmt = typeof o.wmt === 'string' ? o.wmt.replace(/[<>]/g, '').slice(0, 40) : '';
     /* the TradingView Settings dialog */
     ['bu', 'bd', 'wu', 'wd', 'gvc', 'ghc', 'sepc', 'slc', 'plc', 'hlc'].forEach(function (k) { L[k] = o[k] === '' || o[k] == null ? '' : hex(o[k], ''); });
-    ['bidc', 'askc', 'aCol', 'evBc'].forEach(function (k) { L[k] = hex(o[k], L[k]); });
+    ['bidc', 'askc', 'aCol', 'evBc', 'sBc'].forEach(function (k) { L[k] = hex(o[k], L[k]); });
     if (L.bcol && !L.bu && !L.bd) L.bu = L.bd = L.bcol; if (L.wcol && !L.wu && !L.wd) L.wu = L.wd = L.wcol; L.bcol = L.wcol = '';   /* one border or wick colour (before 2026-12-12) becomes the up and down pair */
     BOOL2.forEach(function (k) { if (k in o) L[k] = o[k] ? 1 : 0; });
     /* 2026-12-12: indicator Inputs and Values in the status line start off (owner's choice); looks saved before keep nothing of them */
@@ -629,6 +629,7 @@
     save();
   }
   function allOpts(c) { var a = lookOpts(), b = locOpts(c); a.localization = b.localization; a.timeScale = Object.assign({}, a.timeScale, b.timeScale);
+    if (c && c.cfg && st.look.pscale !== 'none') (c.cfg.inds || []).forEach(function (x) { if (x.off || !x.pin || x.pin === 'n') return; var k = x.pin === 'l' ? 'leftPriceScale' : 'rightPriceScale'; a[k] = Object.assign({}, a[k], { visible: true }); });   /* a pinned side shows (Omid Dabbaghchi Mokri) */
     if (c && c._vlock != null && a.crosshair) a.crosshair = Object.assign({}, a.crosshair, { vertLine: Object.assign({}, a.crosshair.vertLine, { visible: false, labelVisible: false }) });   /* «Lock vertical cursor line by time» */
     return a; }
   /* the crosshair's time label, written the way TradingView writes it: Thu 18 Dec '26  01:50 */
@@ -1350,6 +1351,7 @@
         var key = pl[0], Q = plotSt(x, D, j), kind = pl[1] === 'hist' ? 'hist' : Q.t === 'mark' ? 'line' : Q.t, col = rgba(Q.c, Q.a / 100), s;
         var base = { priceLineVisible: false, lastValueVisible: st.look.indL === 'h' ? false : Q.lv != null ? !!Q.lv : pi > 0 && kind !== 'dots' && (!D.lastv || D.lastv.indexOf(key) >= 0), crosshairMarkerVisible: false, title: st.look.indL === 'nv' && !j ? indShort(x) : '', visible: !Q.h };
         if (D.pane === 'vol') { base.priceScaleId = 'v_' + x.u; base.lastValueVisible = false; }
+        else if (pi === 0 && x.pin) base.priceScaleId = x.pin === 'n' ? 'pin_' + x.u : x.pin === 'l' ? 'left' : 'right';   /* «Pin to scale», as on TradingView */
         if (kind === 'hist') s = ch.addSeries(LW.HistogramSeries, Object.assign(base, { color: 'rgba(148,163,184,.5)', priceFormat: x.id === 'vol' ? { type: 'volume' } : { type: 'price', precision: 2, minMove: 0.01 } }), pi);
         else s = ch.addSeries(LW.LineSeries, Object.assign(base, { color: col, lineWidth: Q.w, lineStyle: Q.d, lineVisible: kind !== 'dots' && !SHP[kind], lineType: kind === 'step' ? 1 : 0, pointMarkersVisible: (kind === 'dots' || Q.t === 'mark') && !SHP[kind], pointMarkersRadius: kind === 'dots' && x.id === 'fract' ? 2.6 : Math.max(1.6, Q.w + 0.4) }), pi);
         if (D.pane === 'vol') s.priceScale().applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
@@ -1393,7 +1395,7 @@
     if (keep && this._pmax == null) { try { var ps1 = ch.panes(), m1 = this.paneMap(), col1 = this._pcol || {}; if (keep.sf.main) ps1[0].setStretchFactor(keep.sf.main);
       m1.forEach(function (xs, k) { var f = xs && xs[0] && !col1[xs[0].u] && keep.sf[xs[0].u]; if (f && ps1[k]) ps1[k].setStretchFactor(f); }); } catch (e) { } }
     this._keepV = keep;
-    this.indSig = this.cfg.inds.map(function (x) { return x.id + JSON.stringify(x.p) + (x.off ? 0 : 1) + (x.st ? JSON.stringify(x.st) : '') + (x.pn ? JSON.stringify(x.pn) : ''); }).join('|') + this.cfg.type;
+    this.indSig = this.cfg.inds.map(function (x) { return x.id + JSON.stringify(x.p) + (x.off ? 0 : 1) + (x.st ? JSON.stringify(x.st) : '') + (x.pn ? JSON.stringify(x.pn) : '') + (x.pin || ''); }).join('|') + this.cfg.type;
   };
   Cell.prototype.indValues = function (x, bars) {
     if (!bars.length) return {};
@@ -1451,7 +1453,7 @@
   }
   Cell.prototype.renderInds = function (full, isNew) {
     ensureExt(this);
-    var sig = this.cfg.inds.map(function (x) { return x.id + JSON.stringify(x.p) + (x.off ? 0 : 1) + (x.st ? JSON.stringify(x.st) : '') + (x.pn ? JSON.stringify(x.pn) : ''); }).join('|') + this.cfg.type;
+    var sig = this.cfg.inds.map(function (x) { return x.id + JSON.stringify(x.p) + (x.off ? 0 : 1) + (x.st ? JSON.stringify(x.st) : '') + (x.pn ? JSON.stringify(x.pn) : '') + (x.pin || ''); }).join('|') + this.cfg.type;
     if (sig !== this.indSig) { this.buildInds(); full = true; }
     var self = this, bars = this.xform() ? this.disp : this.replay ? this.bars.slice(0, this.replay.i + 1) : this.bars, D = this.disp, n = bars.length, sec = this.tfSec();
     if (!n) return;
@@ -1718,6 +1720,10 @@
       hasU ? { label: T('visIntervals'), icon: '-', sub: [
         { label: T('viAbove'), act: function () { vis('above'); } }, { label: T('viBelow'), act: function () { vis('below'); } },
         { label: T('viOnly'), act: function () { vis('only'); } }, { label: T('viAll'), act: function () { vis('all'); } }] } : null,
+      pk === 0 && !D.ours && D.pane !== 'vol' ? { label: T('pinTo'), icon: '-', sub: ['r', 'l', 'n'].map(function (k) {   /* «Pin to scale» (Omid Dabbaghchi Mokri) */
+        var main = st.look.pscale === 'left' ? 'l' : 'r', cur = x.pin || main;
+        return { label: T({ r: 'pinR', l: 'pinL', n: 'pinN' }[k]), on: cur === k, act: function () { x.pin = k === main ? undefined : k; if (!x.pin) delete x.pin; cell.indsChanged(); cell.chart.applyOptions(allOpts(cell)); setTimeout(function () { cell.plgPos(); }, 120); } };
+      }) } : null,
       pk > 0 ? { label: T('mvTo'), icon: '-', sub: [
         { label: T('mvUp'), disabled: pk <= 1, act: function () { mvPane(-1); } },
         { label: T('mvDn'), disabled: pk >= np, act: function () { mvPane(1); } }] } : null,
@@ -1733,6 +1739,8 @@
   /* place each pane's indicator rows at the top-left of that pane; called after a rebuild and whenever the panes move */
   Cell.prototype.plgPos = function () {
     var plg = this._plg; if (!plg || !this.chart) return;
+    var lw0 = 0, leg0 = $('.pm-leg', this.el); try { lw0 = this.chart.priceScale('left').width(); } catch (e) { }
+    if (leg0) { var lft = (lw0 > 0 ? lw0 + 6 : 6) + 'px'; if (leg0.style.left !== lft) leg0.style.left = lft; }   /* as on TradingView, the legend starts right of a left price scale (Omid Dabbaghchi Mokri) */
     var ps = this.chart.panes(), cr = this.el.getBoundingClientRect(), leg = $('.pm-leg', this.el), lx = leg ? leg.offsetLeft : 6;
     if (leg) { plg.classList.toggle('pm-lbg', leg.classList.contains('pm-lbg')); plg.style.setProperty('--pm-lbga', leg.style.getPropertyValue('--pm-lbga') || '.5'); }
     $$('.pm-plk', plg).forEach(function (d) {
@@ -1759,7 +1767,7 @@
   Cell.prototype.indsChanged = function () { this.renderInds(true); this.layers(); this.legend(); macroBox(this); if (this.drawer) this.drawer.update(); if (st.sync.ind) syncInds(this); save(); emit('inds', this); };
   /* «sync indicators»: every chart gets the same indicators, with the same settings, as the one just changed */
   var syncingInds = false;
-  function cloneInds(a) { return a.map(function (x) { return { id: x.id, p: JSON.parse(JSON.stringify(x.p || {})), off: x.off ? 1 : undefined, u: P.uid(), st: x.st ? saneSt(x.id, JSON.parse(JSON.stringify(x.st))) : undefined, pn: x.pn && P.Pine ? P.Pine.sane(x.pn) : undefined }; }).map(function (x) { if (!x.off) delete x.off; if (!x.st) delete x.st; return x; }); }
+  function cloneInds(a) { return a.map(function (x) { return { id: x.id, p: JSON.parse(JSON.stringify(x.p || {})), off: x.off ? 1 : undefined, u: P.uid(), st: x.st ? saneSt(x.id, JSON.parse(JSON.stringify(x.st))) : undefined, pn: x.pn && P.Pine ? P.Pine.sane(x.pn) : undefined, pin: x.pin }; }).map(function (x) { if (!x.off) delete x.off; if (!x.st) delete x.st; if (!x.pin) delete x.pin; return x; }); }
   function syncInds(src) {
     if (syncingInds || !src || cells.length < 2) return;
     syncingInds = true;
@@ -2084,6 +2092,22 @@
       var vi = vlockIdx(cell, cell._vlock), vx = vi == null ? null : ts.logicalToCoordinate(vi), LK3 = st.look;
       if (vx != null && vx >= 0 && vx <= W) { ctx.save(); ctx.strokeStyle = rgba(LK3.ccol || '#9598a1', 0.7); ctx.lineWidth = LK3.cw || 1; ctx.setLineDash([[], [1, 2], [4, 4], [8, 6], [1, 6]][LK3.cdash | 0] || [4, 4]);
         ctx.beginPath(); ctx.moveTo(Math.round(vx) + 0.5, 0); ctx.lineTo(Math.round(vx) + 0.5, H); ctx.stroke(); ctx.restore(); }
+    }
+    /* «Session breaks», as on TradingView: a dashed line where each trading day starts, on intraday timeframes; the exchange's day,
+       so UTC for the crypto and world markets and Tehran (UTC+3:30) for Iran's market (Omid Dabbaghchi Mokri) */
+    if (st.look.sBrk && D && D.length > 1 && sec < 86400) {
+      var sr = ts.getVisibleLogicalRange();
+      if (sr) {
+        var soff = /^IR_/.test(cell.cfg.sym) ? 12600 : 0, si0 = Math.max(1, Math.floor(sr.from)), si1 = Math.min(D.length - 1, Math.ceil(sr.to)), hw = 0;
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = rgba(st.look.sBc, 0.85); ctx.lineWidth = 1; ctx.beginPath();
+        for (var si = si0; si <= si1; si++) {
+          if (Math.floor((D[si].t + soff) / 86400) === Math.floor((D[si - 1].t + soff) / 86400)) continue;
+          var sx1 = ts.logicalToCoordinate(si), sx0 = ts.logicalToCoordinate(si - 1); if (sx1 == null) continue;
+          var sx = Math.round(sx0 != null ? (sx0 + sx1) / 2 : sx1 - hw) + 0.5; if (sx0 != null) hw = (sx1 - sx0) / 2;
+          if (sx < 0 || sx > W) continue; ctx.moveTo(sx, 0); ctx.lineTo(sx, H);
+        }
+        ctx.stroke(); ctx.restore();
+      }
     }
     if (cell.cutX != null) { ctx.save(); ctx.strokeStyle = '#38bdf8'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(cell.cutX, 0); ctx.lineTo(cell.cutX, H); ctx.stroke(); ctx.restore(); }
     /* economic events */
@@ -4208,6 +4232,7 @@
       var io = h('<select class="pm-in pm-cs2s"></select>'); [['posts', T('c2IdPosts')], ['sigs', T('c2IdSigs')]].forEach(function (o) { var x = new Option(o[1], o[0]); if (o[0] === ideaId) x.selected = true; io.appendChild(x); });
       io.onchange = function () { var was = lyOn(ideaId); if (was) lySet(ideaId, false); st.look.ideasOf = io.value; save(); if (was) lySet(io.value, true); paint(); };
       P7.appendChild(row(ion, 'c2Ideas', io, { hint: 'c2IdeasH' }));
+      P7.appendChild(row(cb('sBrk'), 'c2SBrk', col('sBc')));
       var EV = st.ev, eo = h('<input type="checkbox" class="pm-cs2c">'); eo.checked = !!EV.on;
       eo.onchange = function () { EV.on = eo.checked ? 1 : 0; save(); cells.forEach(function (c) { c.ovl.update(); }); paint(); };
       P7.appendChild(row(eo, 'c2Econ'));
