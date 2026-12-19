@@ -67,6 +67,7 @@
     dot: '<circle cx="12" cy="12" r="2.6" fill="currentColor"/>',
     extr: '<path d="M3 12h14"/><path d="m13 8 4 4-4 4"/><path d="M21 5v14"/>',
     arrowc: '<path d="M6 3v15l4-4 3 6 2-1-3-6h6z"/>',
+    demo: '<circle cx="12" cy="12" r="7" fill="currentColor" fill-opacity=".25"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/>',
     eraser: '<path d="M15 4l5 5-9 9H6l-3-3z"/><path d="M10 9l5 5"/><path d="M11 20h9"/>',
     info: '<path d="M4 19 20 5"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="5" r="1.6"/><rect x="12" y="14" width="9" height="6" rx="1"/>',
     angle: '<path d="M4 19 19 6"/><path d="M4 19h16"/><path d="M11 19a7 7 0 0 0-2-5"/>',
@@ -181,12 +182,12 @@
   var LAYOUTS = { '1': 1, '2v': 2, '2h': 2, '3': 3, '3v': 3, '4': 4, '6': 6, '8': 8, '9': 9, '12': 12, '16': 16 };
   var TYPES = ['candle', 'hollow', 'volcandle', 'heikin', 'bars', 'highlow', 'line', 'linemk', 'step', 'area', 'hlcarea', 'baseline', 'columns', 'renko', 'lbreak', 'kagi', 'pnf', 'range'];
   var XFORM = { renko: 1, lbreak: 1, kagi: 1, pnf: 1, range: 1 };          /* rebuilt from price alone (time only orders them) */
-  var TFS = { s: ['1s', '5s', '10s', '15s', '20s', '30s', '45s'], m: ['1m', '3m', '5m', '15m', '30m', '45m'], h: ['1h', '2h', '3h', '4h', '6h', '8h', '12h'], d: ['1d', '3d', '1w', '1M'] };
+  var TFS = { s: ['1s', '5s', '10s', '15s', '20s', '30s', '45s'], m: ['1m', '2m', '3m', '5m', '10m', '15m', '30m', '45m'], h: ['1h', '2h', '3h', '4h', '6h', '8h', '12h'], d: ['1d', '3d', '1w', '1M', '3M', '6M', '12M'] };   /* TradingView's list, plus the site's own extra ones */
   function hasLogo(s) { return P.hasLogo ? P.hasLogo(s) : (!P._logoSet || P._logoSet.has(s)); }      /* site rule: no coin without its own logo */
   function newChart(sym) { return { sym: sym || 'BTC', tf: '1d', type: 'candle', inds: [{ id: 'kvol', p: I.params('kvol', {}), u: P.uid() }], scale: { mode: 0, auto: 1 } }; }
   function homeSym() { var q = P.fx ? P.fx.cur() : 'IRT'; return q === 'IRT' || q === 'USD' ? 'BTC' : 'BTC_' + P.fx.sq(q); }
   function defaults() {
-    return { v: 1, layout: '1', active: 0, sync: { sym: false, tf: false, cross: true, time: false, ind: false }, charts: [newChart(homeSym())],
+    return { v: 1, layout: '1', active: 0, sync: { sym: false, tf: false, cross: true, time: false, range: false, ind: false }, charts: [newChart(homeSym())],
       tz: 'local', cal: 'greg', side: null, fav: ['1d'], fv: 2,      /* owner 2026-12-13: like TradingView, the toolbar starts with the daily only; the trader stars the rest */
       /* owner 2026-12-05: the site opens on the Retro Trading look, and the events under the chart are the dollar's
          own red ones. Both stay the visitor's to change (settings → appearance, and the chips in the calendar panel);
@@ -210,7 +211,7 @@
     var D = defaults(); if (!s || typeof s !== 'object') return D;
     var o = D;
     if (LAYOUTS[s.layout]) o.layout = s.layout;
-    if (s.sync && typeof s.sync === 'object') ['sym', 'tf', 'cross', 'time', 'ind'].forEach(function (k) { o.sync[k] = !!s.sync[k]; });
+    if (s.sync && typeof s.sync === 'object') ['sym', 'tf', 'cross', 'time', 'range', 'ind'].forEach(function (k) { o.sync[k] = !!s.sync[k]; });
     if (Array.isArray(s.charts) && s.charts.length) o.charts = s.charts.slice(0, 16).map(function (c) {
       var n = newChart(c && SYM_RE.test(c.sym) && hasLogo(c.sym) ? c.sym : 'BTC');
       if (c && P.parseTF(c.tf)) n.tf = c.tf;
@@ -219,7 +220,7 @@
       if (c && Array.isArray(c.inds)) n.inds = c.inds.filter(function (x) { return x && (I.DEF[x.id] || LAYERS[x.id]); }).map(function (x) { var o = { id: x.id, p: I.DEF[x.id] ? I.params(x.id, x.p) : {}, u: typeof x.u === 'string' ? x.u.slice(0, 16) : P.uid(), off: !!x.off, st: saneSt(x.id, x.st) }, pn = P.Pine && x.pn ? P.Pine.sane(x.pn) : undefined; if (pn) o.pn = pn; return o; });
       if (typeof c.ex === 'string' && ['coinbase', 'bybit', 'okx', 'kraken'].indexOf(c.ex) >= 0) n.ex = c.ex;
       var sg = stratSane(c && c.strat); if (sg) n.strat = sg;
-      if (c && c.scale) n.scale = { mode: [0, 1, 2].indexOf(c.scale.mode) >= 0 ? c.scale.mode : 0, auto: 1, inv: c.scale.inv ? 1 : 0 };  /* a manual price range is never stored, so a restored auto:0 would pin the series to the pane edge and the chart would look empty */
+      if (c && c.scale) n.scale = { mode: [0, 1, 2, 3].indexOf(c.scale.mode) >= 0 ? c.scale.mode : 0, auto: 1, inv: c.scale.inv ? 1 : 0 };  /* a manual price range is never stored, so a restored auto:0 would pin the series to the pane edge and the chart would look empty */
       return n;
     });
     o.active = Math.max(0, Math.min(o.charts.length - 1, s.active | 0));
@@ -232,14 +233,14 @@
     ['keep', 'sound'].forEach(function (k) { if (k in s) o[k] = s[k] ? 1 : 0; });
     /* owner 2026-12-18: the magnet starts off, as in TradingView. A magnet saved before this (mg0) is switched off once; one turned on after it stays on */
     if ('magnet' in s && s.mg0 === 1) o.magnet = s.magnet === 2 ? 2 : s.magnet ? 1 : 0;
-    if (['cursor', 'dot', 'arrowc'].indexOf(s.cm) >= 0) o.cm = s.cm;
+    if (['cursor', 'dot', 'arrowc', 'demo'].indexOf(s.cm) >= 0) o.cm = s.cm;
     if (s.tg && typeof s.tg === 'object') { o.tg = {}; ['cur', 'lines', 'fib', 'pat', 'fc', 'shape', 'ann'].forEach(function (g) { if (typeof s.tg[g] === 'string' && /^[a-z0-9]{2,10}$/.test(s.tg[g])) o.tg[g] = s.tg[g]; }); }
     if (P.emoOk && P.emoOk(s.emoji)) o.emoji = s.emoji;
     /* the markets opened last, newest first, as TradingView lists them when its search is empty */
     if (Array.isArray(s.rsym)) o.rsym = s.rsym.filter(function (x, i, a) { return typeof x === 'string' && /^[A-Za-z0-9_.:-]{1,40}$/.test(x) && a.indexOf(x) === i; }).slice(0, 12);
     if (Array.isArray(s.emoR)) o.emoR = s.emoR.filter(function (x) { return P.emoOk && P.emoOk(x); }).slice(0, 24);
     /* favourite tools: only names of real tools, and where the visitor left the floating bar */
-    if (Array.isArray(s.ftools)) o.ftools = s.ftools.filter(function (x, i, a) { return typeof x === 'string' && (P.TOOLS[x] || /^(cursor|dot|arrowc|eraser)$/.test(x)) && a.indexOf(x) === i; }).slice(0, 24);
+    if (Array.isArray(s.ftools)) o.ftools = s.ftools.filter(function (x, i, a) { return typeof x === 'string' && (P.TOOLS[x] || /^(cursor|dot|arrowc|demo|eraser)$/.test(x)) && a.indexOf(x) === i; }).slice(0, 24);
     if (s.fbar && isFinite(s.fbar.x) && isFinite(s.fbar.y)) o.fbar = { x: Math.max(0, Math.min(1, +s.fbar.x)), y: Math.max(0, Math.min(1, +s.fbar.y)) };
     if (s.hnd && typeof s.hnd === 'object') o.hnd = { mode: ['minimal', 'transparent', 'normal', 'contrast'].indexOf(s.hnd.mode) >= 0 ? s.hnd.mode : 'transparent', tr: isFinite(s.hnd.tr) ? Math.max(0, Math.min(1, +s.hnd.tr)) : 0.9 };
     if (s.saver === true || s.saver === false) o.saver = s.saver;
@@ -1667,7 +1668,7 @@
         };
       });
       /* as on TradingView: a double-click on the row opens its settings, a right-click opens the «More» menu */
-      row.ondblclick = function (e) { if (e.target.closest && e.target.closest('button')) return; e.stopPropagation(); e.preventDefault(); if (I.DEF[x.id] && I.DEF[x.id].ours && self.series[x.u] && self.series[x.u].pine && P.Pine.settings) P.Pine.settings(self, x, self.series[x.u]); else if (I.DEF[x.id]) indSettings(self, x); };
+      row.ondblclick = function (e) { if (e.target.closest && e.target.closest('button')) return; e.stopPropagation(); e.preventDefault(); try { getSelection().removeAllRanges(); } catch (er) { } if (I.DEF[x.id] && I.DEF[x.id].ours && self.series[x.u] && self.series[x.u].pine && P.Pine.settings) P.Pine.settings(self, x, self.series[x.u]); else if (I.DEF[x.id]) indSettings(self, x); };
       row.oncontextmenu = function (e) { if (!I.DEF[x.id]) return; e.preventDefault(); e.stopPropagation(); indMore(self, x, row, { x: e.clientX, y: e.clientY }); };
     });
   };
@@ -2232,7 +2233,7 @@
     switch (k) {
       case 'undo': doUndo(); break;
       case 'redo': doRedo(); break;
-      case 'save': writeNow(); toast(T('kbSaved')); break;
+      case 'save': writeNow(); if (st.name) { var LL = S.get('ek_pro_layouts', []); if (!Array.isArray(LL)) LL = []; LL = LL.filter(function (x) { return x.n !== st.name; }); LL.unshift({ n: st.name, at: Date.now(), s: JSON.parse(JSON.stringify(st)) }); S.set('ek_pro_layouts', LL); } toast(T(st.name ? 'layoutSaved' : 'kbSaved')); break;   /* as on TradingView, Ctrl+S also saves the named layout */
       case 'palette': if (!openModal) palette(); break;
       case 'symbol': if (!openModal) symbolSearch(''); break;
       case 'inds': if (!openModal) indDialog(); break;
@@ -2245,6 +2246,14 @@
       case 'del': if (!a.drawer.sel) return false; removeDrawing(a, a.drawer.sel); break;
       case 'hideDraw': toolOpt('hide'); break;
       case 'hideInds': toolOpt('hideinds'); break;
+      case 'scInv': scaleKey(a, 'inv'); break;
+      case 'scLog': scaleKey(a, 'log'); break;
+      case 'scPct': scaleKey(a, 'pct'); break;
+      /* TradingView's own keys (Omid Dabbaghchi Mokri): Alt+G go to date, Alt+W add to the watchlist, Ctrl+↑/↓ zoom, ←/→ one bar */
+      case 'goto': if (!openModal) goDialog(); break;
+      case 'watch': if (P.watchAddCur) P.watchAddCur(a.cfg.sym); break;
+      case 'zoomIn': case 'zoomOut': { var tso = a.chart.timeScale(), bs = tso.options().barSpacing || 6; tso.applyOptions({ barSpacing: Math.max(0.5, Math.min(50, k === 'zoomIn' ? bs * 1.25 : bs / 1.25)) }); break; }
+      case 'barL': case 'barR': { if (a.replay || openModal || a.drawer.sel) return false; var tsb = a.chart.timeScale(), lr = tsb.getVisibleLogicalRange(); if (!lr) return false; var dv = k === 'barL' ? -1 : 1; tsb.setVisibleLogicalRange({ from: lr.from + dv, to: lr.to + dv }); break; }
       case 'keys': if (P.keysDialog) P.keysDialog(); break;
       default: return false;
     }
@@ -2367,30 +2376,42 @@
     var k = st.fav.indexOf(tf); if (k >= 0) st.fav.splice(k, 1); else if (P.parseTF(tf)) st.fav.push(tf);
     st.fav.sort(function (x, y) { return P.parseTF(x).sec - P.parseTF(y).sec; }); paintTop(); save();
   }
+  /* TradingView's interval list (Omid Dabbaghchi Mokri): «custom interval» on top, then one foldable group per unit,
+     one row per interval written out in full («5 minutes»), the star on the right puts it on the toolbar */
+  function tfLong(tf) {
+    var m = /^(\d+)([smhdwM])$/.exec(tf); if (!m) return tf;
+    var n = +m[1], u = m[2] === 'M' ? 'mo' : m[2], L = (P.STR && P.STR[LANG]) || {};
+    var k = n === 1 ? 'ul1_' : n >= 11 && L['ul11_' + u] ? 'ul11_' : 'uln_';
+    return n + ' ' + T(k + u);
+  }
   function tfMenu(anchor) {
-    var a = active(), items = [], std = [].concat(TFS.s, TFS.m, TFS.h, TFS.d);
-    /* the trader's own timeframes (typed below) get their own row, so their star can be taken off again */
+    var a = active(), items = [], std = [].concat(TFS.s, TFS.m, TFS.h, TFS.d), COL = S.get('ek_tfcol', {}) || {};
+    /* the trader's own timeframes (typed above) get their own group, so their star can be taken off again */
     var own = st.fav.concat([a.cfg.tf]).filter(function (tf, i, L) { return std.indexOf(tf) < 0 && L.indexOf(tf) === i && P.parseTF(tf); })
       .sort(function (x, y) { return P.parseTF(x).sec - P.parseTF(y).sec; });
-    (own.length ? ['s', 'm', 'h', 'd', 'c'] : ['s', 'm', 'h', 'd']).forEach(function (g) {
-      items.push({ head: g === 'c' ? T('customTf').replace(/\s*[(（].*$/, '') : T('tfg_' + g) });
-      var row = h('<div class="pm-tfrow"></div>');
-      (g === 'c' ? own : TFS[g]).forEach(function (tf) {
-        var b = h('<button type="button" class="pm-tf' + (tf === a.cfg.tf ? ' on' : '') + '"></button>'); b.textContent = tfLabel(tf);
-        var fav = st.fav.indexOf(tf) >= 0, star = h('<i class="pm-fav' + (fav ? ' on' : '') + '" title="' + esc(T('favTf')) + '">★</i>');
-        star.onclick = function (e) { e.stopPropagation(); favToggle(tf); star.classList.toggle('on', st.fav.indexOf(tf) >= 0); };
-        b.appendChild(star); b.onclick = function () { closeMenu(); applyTF(tf); }; row.appendChild(b);
-      });
-      items.push({ html: row });
-    });
     var f = h('<form class="pm-tfc"><input class="pm-in" maxlength="4" placeholder="7s · 45m · 3h · 2d" aria-label=""><button class="pm-btn pm-tfpin" type="button">★</button><button class="pm-btn pri" type="submit">' + esc(T('ok')) + '</button></form>');
     $('input', f).setAttribute('aria-label', T('customTf'));
     function tfIn() { var v = $('input', f).value.trim().replace(/\s+/g, ''); if (/^\d+[SHDW]$/.test(v)) v = v.toLowerCase(); if (!P.parseTF(v)) { toast(T('badTf')); return null; } return v; }
     var pin = $('.pm-tfpin', f); pin.title = T('favTf'); pin.setAttribute('aria-label', T('favTf'));
     pin.onclick = function () { var v = tfIn(); if (!v) return; if (st.fav.indexOf(v) < 0) favToggle(v); closeMenu(); applyTF(v); };
     f.onsubmit = function (e) { e.preventDefault(); var v = tfIn(); if (!v) return; closeMenu(); applyTF(v); };
-    items.push({ head: T('customTf') }, { html: f });
-    var m = menu(anchor, items); m.classList.add('pm-tfmenu');
+    items.push({ head: T('customTf') }, { html: f }, { sep: 1 });
+    (own.length ? ['s', 'm', 'h', 'd', 'c'] : ['s', 'm', 'h', 'd']).forEach(function (g) {
+      var hd = h('<button type="button" class="pm-tfh"><span></span><b class="pm-tfch" aria-hidden="true"></b></button>'), box = h('<div class="pm-tflist" role="group"></div>');
+      $('span', hd).textContent = g === 'c' ? T('customTf').replace(/\s*[(（].*$/, '') : T('tfg_' + g);
+      function fold(c) { box.hidden = c; hd.classList.toggle('fold', c); hd.setAttribute('aria-expanded', String(!c)); }
+      fold(!!COL[g] && (g === 'c' ? own : TFS[g]).indexOf(a.cfg.tf) < 0);
+      hd.onclick = function (e) { e.stopPropagation(); COL[g] = !box.hidden; fold(COL[g]); S.set('ek_tfcol', COL); };
+      (g === 'c' ? own : TFS[g]).forEach(function (tf) {
+        var on = tf === a.cfg.tf, fav = st.fav.indexOf(tf) >= 0, b = h('<button type="button" role="menuitemradio" class="pm-tfi' + (on ? ' on' : '') + '" aria-checked="' + on + '"><span></span><i class="pm-fav' + (fav ? ' on' : '') + '" role="button"></i></button>');
+        $('span', b).textContent = tfLong(tf); var star = $('i', b); star.textContent = '★'; star.title = T('favTf'); star.setAttribute('aria-label', T('favTf') + ' · ' + tfLong(tf));
+        star.onclick = function (e) { e.stopPropagation(); favToggle(tf); star.classList.toggle('on', st.fav.indexOf(tf) >= 0); };
+        b.onclick = function () { closeMenu(); applyTF(tf); }; box.appendChild(b);
+      });
+      items.push({ html: hd }, { html: box });
+    });
+    var m = menu(anchor, items, { cls: 'pm-tvm' }); m.classList.add('pm-tfmenu');
+    var cur = $('.pm-tfi.on', m); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });   /* the chart's own interval in view */
   }
   function typeMenu(anchor) {
     var a = active(), items = [];
@@ -2398,7 +2419,7 @@
       if (t === 'renko') items.push({ head: T('ty_price') });
       items.push({ label: typeLabel(t), on: a.cfg.type === t, act: function () { if (st.sync.tf) cells.forEach(function (c) { c.setType(t); }); else a.setType(t); paintTop(); } });
     });
-    if (a.xform()) items.push({ sep: 1 }, { label: T('tyOpts'), icon: 'gear', act: function () { typeSettings(a); } });
+    if (a.xform()) items.push({ sep: 1 }, { label: a.cfg.type === 'range' ? T('tp_range') + '…' : T('tyOpts'), icon: 'gear', act: function () { typeSettings(a); } });
     var m = menu(anchor, items); m.classList.add('pm-tymenu');
   }
   function typeSettings(cell) {
@@ -2426,7 +2447,7 @@
       b.onclick = function () { closeMenu(); setLayout(l); }; row.appendChild(b);
     });
     var items = [{ head: T('layout') }, { html: row }, { head: T('sync') }];
-    ['sym', 'tf', 'cross', 'time', 'ind'].forEach(function (k) { items.push({ label: T('sync_' + k), on: st.sync[k], stay: true, act: function (b) { st.sync[k] = !st.sync[k]; b.classList.toggle('on', st.sync[k]); if (k === 'ind' && st.sync.ind) syncInds(active()); if (k === 'sym' && st.sync.sym) { var s = active().cfg.sym; cells.forEach(function (c) { c.setSym(s); }); } if (k === 'tf' && st.sync.tf) { var t = active().cfg.tf; cells.forEach(function (c) { c.setTF(t); }); } save(); } }); });
+    ['sym', 'tf', 'cross', 'time', 'range', 'ind'].forEach(function (k) { items.push({ label: T('sync_' + k), on: st.sync[k], stay: true, act: function (b) { st.sync[k] = !st.sync[k]; b.classList.toggle('on', st.sync[k]); if (k === 'ind' && st.sync.ind) syncInds(active()); if (k === 'sym' && st.sync.sym) { var s = active().cfg.sym; cells.forEach(function (c) { c.setSym(s); }); } if (k === 'tf' && st.sync.tf) { var t = active().cfg.tf; cells.forEach(function (c) { c.setTF(t); }); } save(); } }); });
     menu(anchor, items);
   }
 
@@ -3189,7 +3210,13 @@
   /* ---- workspace menu: named layouts, export/import, share link, CSV */
   function wsMenu(anchor) {
     var L = S.get('ek_pro_layouts', []); if (!Array.isArray(L)) L = [];
-    var items = [{ label: T('saveAs'), icon: 'save', act: function () { ask(T('saveAs'), st.name || '', function (n) { if (!n) return; st.name = n.slice(0, 40); L = L.filter(function (x) { return x.n !== st.name; }); L.unshift({ n: st.name, at: Date.now(), s: JSON.parse(JSON.stringify(st)) }); S.set('ek_pro_layouts', L); paintTop(); save(); toast(T('layoutSaved')); }, T('layoutName')); } },
+    /* TradingView's layout menu (Omid Dabbaghchi Mokri): Save layout, Rename…, Make a copy…, Save as…, New layout */
+    function put(n) { st.name = n.slice(0, 40); L = L.filter(function (x) { return x.n !== st.name; }); L.unshift({ n: st.name, at: Date.now(), s: JSON.parse(JSON.stringify(st)) }); S.set('ek_pro_layouts', L); paintTop(); save(); toast(T('layoutSaved')); }
+    function saveAsDlg(def) { ask(T('saveAs'), def, function (n) { if (n) put(n); }, T('layoutName')); }
+    var items = [{ label: T('saveLay'), icon: 'save', hint: 'Ctrl + S', act: function () { if (st.name) put(st.name); else saveAsDlg(''); } },
+      { label: T('renameLay'), icon: '-', disabled: !st.name, act: function () { var old = st.name; ask(T('renameLay'), old, function (n) { if (!n || n === old) return; L = L.filter(function (x) { return x.n !== old; }); S.set('ek_pro_layouts', L); put(n); }, T('layoutName')); } },
+      { label: T('copyLay'), icon: 'copy', act: function () { saveAsDlg((st.name || T('draft')) + ' ' + T('copySfx')); } },
+      { label: T('saveAs'), icon: '-', act: function () { saveAsDlg(st.name || ''); } },
       { label: T('newLayout'), icon: 'plus', act: function () { confirmBox(T('newLayout'), T('newLayoutQ'), function () { var keep = st.name; st = defaults(); st.name = ''; buildGrid(); save(); }); } },
       { head: T('myLayouts') }];
     if (!L.length) items.push({ label: T('noLayouts'), disabled: true });
@@ -3416,9 +3443,56 @@
     return '(' + o + ') ' + z.split('/').pop().replace(/_/g, ' ');
   }
   function tzItems() { return TZS.map(function (z) { return { label: tzLab(z), on: st.tz === z, act: function () { setTZ(z); } }; }); }
+  /* TradingView's price scale menu (Omid Dabbaghchi Mokri): reset, auto, lock to bar ratio, invert, the four scale
+     modes, which side the scale sits on, and the full settings */
+  function scaleMode(cell, m) { cells.forEach(function (c) { if (st.sync.tf || c === cell) c.cfg.scale.mode = m; }); cells.forEach(function (c) { c.applyPrec(); }); paintTop(); save(); }
+  function scaleKey(cell, k) {
+    var sc = cell.cfg.scale;
+    if (k === 'inv') { sc.inv = sc.inv ? 0 : 1; cell.applyPrec(); save(); }
+    else if (k === 'log') scaleMode(cell, sc.mode === 1 ? 0 : 1);
+    else if (k === 'pct') scaleMode(cell, sc.mode === 2 ? 0 : 2);
+    else if (k === 'auto') { sc.auto = sc.auto ? 0 : 1; cell.applyPrec(); paintTop(); save(); }
+  }
+  function scaleMenu(cell, ev) {
+    var sc = cell.cfg.scale, L = st.look, left = L.pscale === 'left';
+    function lock() { var on = !L.lock; if (on) { var lr = cell.lockCalc(); if (lr > 0) L.lockR = lr; } L.lock = on ? 1 : 0; applyLook(true); save(); }
+    var items = [
+      { label: T('scReset'), icon: 'rst', hint: 'Alt + R', act: function () { sc.auto = 1; cell.applyPrec(); try { cell.chart.priceScale(left ? 'left' : 'right').applyOptions({ autoScale: true }); } catch (e) { } paintTop(); save(); } },
+      { sep: 1 },
+      { label: T('scAutoFit'), on: !!sc.auto, act: function () { scaleKey(cell, 'auto'); } },
+      { label: T('c2Lock'), on: !!L.lock, disabled: sc.mode !== 0, act: lock },
+      { label: T('scInvert'), on: !!sc.inv, hint: 'Alt + I', act: function () { scaleKey(cell, 'inv'); } },
+      { sep: 1 },
+      { label: T('scNormal'), on: sc.mode === 0, act: function () { scaleMode(cell, 0); } },
+      { label: T('scPct'), on: sc.mode === 2, hint: 'Alt + P', act: function () { scaleMode(cell, 2); } },
+      { label: T('scIdx'), on: sc.mode === 3, act: function () { scaleMode(cell, 3); } },
+      { label: T('scLog'), on: sc.mode === 1, hint: 'Alt + L', act: function () { scaleMode(cell, 1); } },
+      { sep: 1 },
+      { label: T(left ? 'scToRight' : 'scToLeft'), act: function () { L.pscale = left ? 'right' : 'left'; applyLook(true); save(); } },
+      { sep: 1 },
+      { label: T('scMore'), icon: 'gear', act: function () { if (st.active !== cell.i) setActive(cell.i); chartSettings('scales'); } }
+    ];
+    menu(cell.box, items, { cls: 'pm-tvm', at: { x: ev.clientX, y: ev.clientY } });
+  }
+  /* TradingView's time scale menu (Omid Dabbaghchi Mokri): reset the chart view, the time zone, the full settings */
+  function timeMenu(cell, ev) {
+    var items = [
+      { label: T('ctxReset'), icon: 'rst', hint: 'Alt + R', act: function () { resetView(cell); } },
+      { sep: 1 },
+      { label: T('timezone'), hint: tzLab(st.tz), icon: 'time', sub: tzItems() },
+      { sep: 1 },
+      { label: T('scMore'), icon: 'gear', act: function () { if (st.active !== cell.i) setActive(cell.i); chartSettings('scales'); } }
+    ];
+    menu(cell.box, items, { cls: 'pm-tvm', at: { x: ev.clientX, y: ev.clientY } });
+  }
   /* ---- the right-click menu, as on TradingView: what it offers depends on what is under the cursor */
   function cellMenu(cell, ev) {
     var r = cell.box.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+    /* a right-click on a price scale opens that scale's own menu, as on TradingView */
+    var rw0 = 0, lw0 = 0; try { rw0 = cell.chart.priceScale('right').width(); } catch (e) { } try { lw0 = cell.chart.priceScale('left').width(); } catch (e) { }
+    if ((rw0 && ev.clientX >= r.right - rw0) || (lw0 && ev.clientX <= r.left + lw0)) { scaleMenu(cell, ev); return; }
+    var th0 = 0; try { th0 = cell.chart.timeScale().height(); } catch (e) { }
+    if (th0 && ev.clientY >= r.bottom - th0) { timeMenu(cell, ev); return; }
     var hit = null, price = null, items = [], sym = cell.cfg.sym, L = DRAW[sym] || [];
     try { hit = cell.drawer && cell.drawer.hit(x, y); } catch (e) { }
     try { price = cell.main ? cell.main.coordinateToPrice(y) : null; } catch (e) { }
@@ -4029,7 +4103,7 @@
       lk.onchange = function () { var on = lk.checked; if (on) { var r = a.lockCalc(); if (r > 0) st.look.lockR = r; } put('lock', on ? 1 : 0, true); };
       P3.appendChild(row(lk, 'c2Lock', lr, { off: !V('lock') }));
       P3.appendChild(row(null, 'c2Place', sel('pscale', [['auto', T('c2Auto')], ['left', T('scLeft')], ['right', T('scRight')], ['both', T('scBoth')], ['none', T('scNone')]])));
-      var sm = h('<select class="pm-in pm-cs2s"></select>'); [['0', 'scNormal'], ['1', 'scLog'], ['2', 'scPct']].forEach(function (o) { var x = new Option(T(o[1]), o[0]); if (String(a.cfg.scale.mode) === o[0]) x.selected = true; sm.appendChild(x); });
+      var sm = h('<select class="pm-in pm-cs2s"></select>'); [['0', 'scNormal'], ['1', 'scLog'], ['2', 'scPct'], ['3', 'scIdx']].forEach(function (o) { var x = new Option(T(o[1]), o[0]); if (String(a.cfg.scale.mode) === o[0]) x.selected = true; sm.appendChild(x); });
       sm.onchange = function () { var v = +sm.value; cells.forEach(function (c) { if (st.sync.tf || c === a) c.cfg.scale.mode = v; }); cells.forEach(function (c) { c.applyPrec(); }); paintTop(); save(); };
       P3.appendChild(row(null, 'scMode', sm, { hint: 'scModeH' }));
       var ai = h('<input type="checkbox" class="pm-cs2c">'); ai.checked = !!a.cfg.scale.auto; ai.onchange = function () { a.cfg.scale.auto = ai.checked ? 1 : 0; a.applyPrec(); paintTop(); save(); }; P3.appendChild(row(ai, 'scAuto'));
@@ -4373,9 +4447,11 @@
 
   /* ---- bottom bar */
   var RANGES = [['1D', 86400, '1m'], ['5D', 432000, '5m'], ['1M', 2592000, '30m'], ['3M', 7776000, '1h'], ['6M', 15552000, '2h'], ['YTD', 'ytd', '1d'], ['1Y', 31536000, '1d'], ['5Y', 157680000, '1w'], ['All', 'all', '1w']];
+  /* TradingView's «Sync date range» (Omid Dabbaghchi Mokri): a date range picked on one chart is picked on every chart */
   function setRange(r) {
-    var a = active(), want = r[2];
-    if (a.cfg.tf !== want) { a.pendingRange = r[1]; applyTF(want); } else a.showRange(r[1]);
+    var want = r[2], L = st.sync.range ? cells.filter(function (c) { return !c.blind; }) : [active()];
+    L.forEach(function (a) { if (a.cfg.tf !== want) { a.pendingRange = r[1]; a.setTF(want); } else a.showRange(r[1]); });
+    paintTop();
   }
   function goDate(cell, ts) {
     var D = cell.disp; if (!D.length) { cell.pendingGo = ts; return; }
@@ -4416,7 +4492,7 @@
   /* ================================================================ build the page */
   /* TradingView's left toolbar: each button keeps the tool last picked from its group; the small arrow opens the group */
   var TGROUPS = [
-    { id: 'cur', rows: [['cursor', 'dot', 'arrowc', 'eraser']], heads: ['g_cursors'] },
+    { id: 'cur', rows: [['cursor', 'dot', 'arrowc', 'demo', 'eraser']], heads: ['g_cursors'] },
     { id: 'lines', rows: [['trend', 'ray', 'info', 'ext', 'angle', 'hline', 'hray', 'vline', 'cross'], ['channel', 'regress', 'flat', 'disjoint'], ['pitch', 'schiff', 'mschiff', 'inside']], heads: ['g_lines', 'g_channels', 'g_pitch'] },
     { id: 'fib', rows: [['fib', 'fibext', 'fibch', 'fibtz', 'fibfan', 'fibtime', 'fibcirc', 'fibspiral', 'fibarc', 'fibwedge', 'pitchfan'], ['gannbox', 'gannsqf', 'gannsq', 'gann']], heads: ['g_fib', 'g_gann'] },
     { id: 'pat', rows: [['xabcd', 'cypher', 'hs', 'abcd', 'tri', 'drives'], ['ewimp', 'ewcor', 'ewtri', 'ewdbl', 'ewtrp'], ['cyclic', 'tcycle', 'sine']], heads: ['g_pat', 'g_elliott', 'g_cycles'] },
@@ -4428,7 +4504,7 @@
   var EMOJI = ['⭐', '🚀', '🔥', '💥', '⚡', '💰', '💸', '💎', '🎯', '📌', '🚩', '⚠️', '✅', '❌', '❓', '❗',
     '🐂', '🐻', '🐳', '🦄', '👀', '😎', '😱', '🤔', '😂', '😭', '👍', '👎', '🙏', '💪',
     '🌙', '☀️', '🎉', '🔔', '⏰', '📈', '📉', '⬆️', '⬇️', '➡️', '⬅️', '🔴', '🟢', '🟡', '🔵', '₿'];
-  var CMODES = { cursor: 1, dot: 1, arrowc: 1, eraser: 1 };
+  var CMODES = { cursor: 1, dot: 1, arrowc: 1, demo: 1, eraser: 1 };
   function groupOf(t) { for (var i = 0; i < TGROUPS.length; i++) { var G = TGROUPS[i]; if (G.rows && G.rows.some(function (r) { return r.indexOf(t) >= 0; })) return G; } return null; }
   /* a tool's tooltip: its name and, like TradingView, its key («Trend line (Alt + T)») */
   function tipT(t) { var kb = P.keys && P.keys.tool ? P.keys.tool(t) : ''; return T('t_' + t) + (kb ? ' (' + kb + ')' : ''); }
@@ -4634,8 +4710,18 @@
     var hint = h('<small class="pm-tbh"></small>'); hint.textContent = T('toolHint'); bar.appendChild(hint);
     cell.el.appendChild(bar);
   }
+  /* TradingView's «Demonstration» cursor (Omid Dabbaghchi Mokri): a soft round spot follows the pointer over the chart,
+     and a ring spreads out of it on every press, so a viewer of a stream or a screen share can follow the pointer */
+  var demoEl = null;
+  function demoCursor() {
+    if (!root || demoEl) return;
+    demoEl = h('<i class="pm-demo" aria-hidden="true"></i>'); document.body.appendChild(demoEl);
+    function on(e) { return root.classList.contains('pm-cm-demo') && e.target && e.target.closest && e.target.closest('#pro .pm-grid'); }
+    addEventListener('pointermove', function (e) { if (!on(e)) { demoEl.style.opacity = '0'; return; } demoEl.style.opacity = '1'; demoEl.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; }, { passive: true });
+    addEventListener('pointerdown', function (e) { if (!on(e)) return; var r = h('<i class="pm-demor" aria-hidden="true"></i>'); r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px'; document.body.appendChild(r); setTimeout(function () { r.remove(); }, 700); }, true);
+  }
   function applyCm() {
-    var hide = !curTool && !eraserOn && (st.cm === 'dot' || st.cm === 'arrowc');
+    var hide = !curTool && !eraserOn && (st.cm === 'dot' || st.cm === 'arrowc' || st.cm === 'demo');
     cells.forEach(function (c) { try { c.chart.applyOptions({ crosshair: { vertLine: { visible: !hide }, horzLine: { visible: !hide } } }); } catch (e) { } });
   }
   function buildTools() {
@@ -4666,7 +4752,7 @@
     $$('#pm-favbar [data-ft]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-ft') === (curTool || (eraserOn ? 'eraser' : null))); });
     $$('#pm-tools [data-tool]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tool') === on); });
     $$('#pm-tools [data-opt="magnet"]').forEach(function (b) { b.classList.toggle('on', !!st.magnet); b.innerHTML = ic(st.magnet === 2 ? 'magnet2' : 'magnet'); b.title = T(st.magnet === 2 ? 'magnetS' : st.magnet ? 'magnetW' : 'magnet'); });
-    if (root) { root.classList.toggle('pm-cm-dot', st.cm === 'dot' && !curTool && !eraserOn); root.classList.toggle('pm-cm-arrow', st.cm === 'arrowc' && !curTool && !eraserOn); root.classList.toggle('pm-cm-erase', eraserOn && !curTool); }
+    if (root) { root.classList.toggle('pm-cm-dot', st.cm === 'dot' && !curTool && !eraserOn); root.classList.toggle('pm-cm-arrow', st.cm === 'arrowc' && !curTool && !eraserOn); root.classList.toggle('pm-cm-erase', eraserOn && !curTool); root.classList.toggle('pm-cm-demo', st.cm === 'demo' && !curTool && !eraserOn); demoCursor(); }
   }
   /* ---- favourite tools: a star in every tool list, and a small bar floating over the chart that holds them.
      The bar can be dragged anywhere inside the workspace (its place is kept as a fraction of the workspace, so it
