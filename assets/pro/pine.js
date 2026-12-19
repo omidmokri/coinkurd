@@ -469,8 +469,13 @@
       wrap._sig = sig0;
     }
     wrap.hidden = false;
-    var hr = host.getBoundingClientRect(), r = pe.getBoundingClientRect(), cv = pe.querySelector('canvas'), cw = cv ? cv.getBoundingClientRect() : r;
+    var hr = host.getBoundingClientRect(), cw = plotRect(pe);
     wrap.style.left = (cw.left - hr.left) + 'px'; wrap.style.top = (cw.top - hr.top) + 'px'; wrap.style.width = cw.width + 'px'; wrap.style.height = cw.height + 'px';
+  }
+  /* the pane's plotting area: its widest canvas, not a left price scale beside it (Omid Dabbaghchi Mokri) */
+  function plotRect(pe) {
+    var best = null, bw = -1; Array.prototype.forEach.call(pe.querySelectorAll('canvas'), function (c) { var q = c.getBoundingClientRect(); if (q.width > bw) { bw = q.width; best = q; } });
+    return best || pe.getBoundingClientRect();
   }
   function tableEl(t) {
     var p = POS[String(t.pos || 'top_right').replace(/^position_/, '')] || POS.top_right;
@@ -510,7 +515,7 @@
     if (pt0) for (var i = g.hits.length - 1; i >= 0; i--) { var h = g.hits[i]; if (h.k === k && pt0.x >= h.r[0] && pt0.x <= h.r[2] && pt0.y >= h.r[1] && pt0.y <= h.r[3]) { hit = h; break; } }
     if (!hit) { if (g.tip) g.tip.hidden = true; return; }
     if (!g.tip) { g.tip = document.createElement('div'); g.tip.className = 'pm-ptip'; g.cell.box.appendChild(g.tip); }
-    var pn = g.cell.chart.panes()[k], pe = pn && pn.getHTMLElement && pn.getHTMLElement(), hr = g.cell.box.getBoundingClientRect(), r = pe ? pe.getBoundingClientRect() : hr;
+    var pn = g.cell.chart.panes()[k], pe = pn && pn.getHTMLElement && pn.getHTMLElement(), hr = g.cell.box.getBoundingClientRect(), r = pe ? plotRect(pe) : hr;
     g.tip.textContent = hit.tt; g.tip.hidden = false;
     g.tip.style.left = Math.round(r.left - hr.left + hit.r[2] + 6) + 'px'; g.tip.style.top = Math.round(r.top - hr.top + hit.r[1]) + 'px';
   }
