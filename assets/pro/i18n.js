@@ -8,6 +8,8 @@
   var P = window.PRO = window.PRO || {};
   var S = {};
   S.en = {
+    tpRangeNote: 'Empty or 0 = automatic: ATR(14) of the last bars, rounded. Every finished bar spans this range from its low to its high.',
+    ty_range: 'Range', tp_range: 'Range',
     indAlertOn: 'Add alert on {n}…', mvTo: 'Move to', mvUp: 'Pane above', mvDn: 'Pane below',
     exNoData: '{x} is not answering right now, so there is no {s} chart from it. It is asked again every 30 seconds; Binance is one tap away in the exchange menu.', loading: 'Loading…', badTf: 'This timeframe is not available', dur_d: '{n} d', dur_h: '{n} h', dur_m: '{n} min', dur_sep: ', ', noLogo: 'That coin is not available here, so the chart shows BTC.', noData: 'No data for {s} right now — Binance, OKX and the site snapshot all failed; trying again shortly.',
     st_live: 'Live (Binance WebSocket)', st_poll: 'Refreshed every few seconds', st_snap: 'Site snapshot (delayed)', st_err: 'No data', st_load: 'Connecting…', st_rep: 'Replay',
@@ -195,6 +197,8 @@
     exTitle: 'Exchange', exAuto: 'live, with OKX as the fallback', exNote: 'Binance streams live; the others are read from their own public endpoint every ten seconds, with their own history.'
   };
   S.fa = {
+    tpRangeNote: 'خالی یا ۰ = خودکار: ATR(14) آخرین کندل‌ها، گرد شده. هر کندلِ بسته‌شده از کف تا سقف همین اندازه است.',
+    ty_range: 'رنج', tp_range: 'اندازهٔ رنج',
     indAlertOn: 'افزودن هشدار روی {n}…', mvTo: 'انتقال به', mvUp: 'پنل بالایی', mvDn: 'پنل پایینی',
     exNoData: '{x} الان جواب نمی‌دهد، برای همین چارت {s} از آن نیامد. هر ۳۰ ثانیه دوباره پرسیده می‌شود؛ بایننس با یک ضربه از منوی صرافی در دسترس است.', loading: 'در حال بارگذاری…', badTf: 'این تایم‌فریم در دسترس نیست', dur_d: '{n} روز', dur_h: '{n} ساعت', dur_m: '{n} دقیقه', dur_sep: ' و ', noLogo: 'آن ارز اینجا در دسترس نیست؛ نمودار BTC را نشان می‌دهد.', noData: 'فعلاً داده‌ای برای {s} نیست — بایننس، OKX و نسخهٔ پشتیبان سایت هر سه جواب ندادند؛ کمی بعد دوباره تلاش می‌شود.',
     st_live: 'زنده (وب‌سوکت بایننس)', st_poll: 'هر چند ثانیه به‌روز می‌شود', st_snap: 'نسخهٔ پشتیبان سایت (با تأخیر)', st_err: 'بدون داده', st_load: 'در حال اتصال…', st_rep: 'بازپخش',
@@ -378,6 +382,8 @@
     exTitle: 'صرافی', exAuto: 'زنده، با OKX به‌عنوان پشتیبان', exNote: 'بایننس زنده است؛ بقیه هر ده ثانیه از نشانی عمومی خودشان خوانده می‌شوند، با تاریخچهٔ خودشان.'
   };
   S.ckb = {
+    tpRangeNote: 'بەتاڵ یان ٠ = خۆکار: ATR(14)ی دوایین مۆمەکان، خڕکراوە. هەر مۆمێکی تەواوبوو لە نزمەوە تا بەرزی ئەم مەودایەیە.',
+    ty_range: 'مەودا', tp_range: 'قەبارەی مەودا',
     indAlertOn: 'زیادکردنی ئاگاداری لەسەر {n}…', mvTo: 'گواستنەوە بۆ', mvUp: 'پانێڵی سەرەوە', mvDn: 'پانێڵی خوارەوە',
     exNoData: '{x} ئێستا وەڵام ناداتەوە، بۆیە چارتی {s} لێیەوە نەهات. هەر ٣٠ چرکە جارێکی تر داوا دەکرێت؛ بایننس بە یەک لێدان لە مێنیوی ئاڵوگۆڕخانەدایە.', loading: 'باردەکرێت…', badTf: 'ئەم تایمفرەیمە بەردەست نییە', dur_d: '{n} ڕۆژ', dur_h: '{n} کاتژمێر', dur_m: '{n} خولەک', dur_sep: ' و ', noLogo: 'ئەو دراوە لێرە بەردەست نییە، بۆیە چارتەکە BTC پیشان دەدات.', noData: 'ئێستا داتا بۆ {s} نییە — بایننس، OKX و پاشەکەوتی ماڵپەڕ هیچیان وەڵامیان نەدایەوە؛ کەمێکی تر دووبارە هەوڵ دەدرێتەوە.',
     st_live: 'زیندوو (وێب‌سۆکێتی بایننس)', st_poll: 'هەر چەند چرکەیەک نوێ دەبێتەوە', st_snap: 'پاشەکەوتی ماڵپەڕ (بە دواکەوتن)', st_err: 'داتا نییە', st_load: 'پەیوەندی دەگرێت…', st_rep: 'دووبارە پەخش',
@@ -571,6 +577,8 @@
     exTitle: 'ئاڵوگۆڕ', exAuto: 'زیندوو، لەگەڵ OKX وەک پشتیوان', exNote: 'بایننس زیندووە؛ ئەوانی تر هەر دە چرکە لە ناونیشانی گشتیی خۆیانەوە دەخوێنرێنەوە.'
   };
   S.ar = {
+    tpRangeNote: 'فارغ أو 0 = تلقائي: ATR(14) لآخر الشموع، مقرَّب. كل شمعة مكتملة تمتد بهذا النطاق من قاعها إلى قمتها.',
+    ty_range: 'النطاق', tp_range: 'حجم النطاق',
     indAlertOn: 'إضافة تنبيه على {n}…', mvTo: 'نقل إلى', mvUp: 'اللوحة الأعلى', mvDn: 'اللوحة الأسفل',
     exNoData: 'لا يستجيب {x} الآن، لذلك لم يصل رسم {s} منه. يُعاد الطلب كل ٣٠ ثانية؛ وBinance على بُعد نقرة في قائمة المنصة.', loading: 'جارٍ التحميل…', badTf: 'هذا الإطار الزمني غير متاح', dur_d: '{n} يوم', dur_h: '{n} ساعة', dur_m: '{n} دقيقة', dur_sep: ' و', noLogo: 'هذه العملة غير متاحة هنا، لذا يعرض الرسم BTC.', noData: 'لا توجد بيانات لـ {s} الآن — لم تستجب Binance ولا OKX ولا النسخة الاحتياطية للموقع؛ سنحاول مجددًا بعد قليل.',
     st_live: 'مباشر (WebSocket من Binance)', st_poll: 'يتحدّث كل بضع ثوانٍ', st_snap: 'نسخة الموقع الاحتياطية (متأخرة)', st_err: 'لا بيانات', st_load: 'جارٍ الاتصال…', st_rep: 'إعادة التشغيل',
