@@ -1346,6 +1346,10 @@
     this.cfg.inds.forEach(function (x) {
       var D = I.DEF[x.id]; if (!D || x.off) return;
       if (!visOn(x, self.cfg.tf)) { self.series[x.u] = { list: [], keys: [], def: D, x: x, pane: 0, hid: 1 }; return; }   /* Visibility: not drawn on this timeframe */
+      if (D.pub && P.Pine && I.PUB) {          /* scripts that run in the visitor's browser (pubpine.js), drawn by pine.js as «our» ones are (Omid Dabbaghchi Mokri) */
+        var bp = self.xform() ? self.disp : self.bars || [], scp = I.PUB.scene(x.id, self, bp, x.pn && x.pn.ov);
+        if (scp) { var prp = P.Pine.build(self, x, scp.d.ov === 0 ? newPane(x) : 0, scp); prp.pub = 1; if (prp.paneInfo) panes.push(prp.paneInfo); self.series[x.u] = prp; return; }
+      }
       if (D.ours && P.Pine && I.OURS && I.OURS.sceneOf) {          /* «our» indicators: everything the script's code drew, as TradingView draws it (pine.js) */
         var r = I.OURS.sceneOf(x.id, self.cfg.sym, self.cfg.tf, x.pn && x.pn.ov);
         if (r && r.sc) {
@@ -1471,7 +1475,8 @@
     Object.keys(this.series).forEach(function (u) {
       var rec = self.series[u], x = rec.x;
       if (rec.pine || rec.pend) {                               /* «our» indicators: the picture is redrawn by pine.js; a newer one is asked for when due */
-        if (I.OURS && I.OURS.sceneOf) I.OURS.sceneOf(x.id, self.cfg.sym, self.cfg.tf, x.pn && x.pn.ov);
+        if (rec.pub && I.PUB) I.PUB.sync(rec, self, bars);
+        else if (I.OURS && I.OURS.sceneOf) I.OURS.sceneOf(x.id, self.cfg.sym, self.cfg.tf, x.pn && x.pn.ov);
         self.lastVals[u] = rec.pine ? P.Pine.render(rec, bars) : {};
         if (rec.pine) P.Pine.update(rec);
         return;
@@ -1675,12 +1680,12 @@
           e.stopPropagation(); var a = b.getAttribute('data-a');
           if (a === 'eye') { x.off = !x.off; self.indsChanged(); }
           if (a === 'del') { self.cfg.inds = self.cfg.inds.filter(function (z) { return z.u !== u; }); self.indsChanged(); }
-          if (a === 'set') { if (I.DEF[x.id] && I.DEF[x.id].ours && self.series[x.u] && self.series[x.u].pine && P.Pine.settings) P.Pine.settings(self, x, self.series[x.u]); else indSettings(self, x); }
+          if (a === 'set') { if (I.DEF[x.id] && (I.DEF[x.id].ours || I.DEF[x.id].pub) && self.series[x.u] && self.series[x.u].pine && P.Pine.settings) P.Pine.settings(self, x, self.series[x.u]); else indSettings(self, x); }
           if (a === 'more') indMore(self, x, b);
         };
       });
       /* as on TradingView: a double-click on the row opens its settings, a right-click opens the «More» menu */
-      row.ondblclick = function (e) { if (e.target.closest && e.target.closest('button')) return; e.stopPropagation(); e.preventDefault(); try { getSelection().removeAllRanges(); } catch (er) { } if (I.DEF[x.id] && I.DEF[x.id].ours && self.series[x.u] && self.series[x.u].pine && P.Pine.settings) P.Pine.settings(self, x, self.series[x.u]); else if (I.DEF[x.id]) indSettings(self, x); };
+      row.ondblclick = function (e) { if (e.target.closest && e.target.closest('button')) return; e.stopPropagation(); e.preventDefault(); try { getSelection().removeAllRanges(); } catch (er) { } if (I.DEF[x.id] && (I.DEF[x.id].ours || I.DEF[x.id].pub) && self.series[x.u] && self.series[x.u].pine && P.Pine.settings) P.Pine.settings(self, x, self.series[x.u]); else if (I.DEF[x.id]) indSettings(self, x); };
       row.oncontextmenu = function (e) { if (!I.DEF[x.id]) return; e.preventDefault(); e.stopPropagation(); indMore(self, x, row, { x: e.clientX, y: e.clientY }); };
     });
   };
@@ -1726,7 +1731,7 @@
     function alert() {
       var id = ALIND[x.id], pr = { kind: 'ind' }, p = x.p || {};
       if (id) { pr.ind = { id: id }; var ln = x.id === 'vol' ? p.ma : p.len; if (ln) pr.ind.len = ln; if (id === 'ma') pr.ind.ma = x.id; }
-      else if (!D.ours && D.plots && D.plots.length) pr.gen = x.u;      /* any other built-in indicator: its own plots (Omid Dabbaghchi Mokri) */
+      else if (!D.ours && (D.pub || D.plots && D.plots.length)) pr.gen = x.u;      /* any other built-in indicator: its own plots (Omid Dabbaghchi Mokri) */
       if (P.alertDialog) P.alertDialog(cell, pr);
     }
     var np = cell.paneMap().length - 1, hasU = !!tfUnit(cell.cfg.tf), items = [
@@ -1740,7 +1745,7 @@
       hasU ? { label: T('visIntervals'), icon: '-', sub: [
         { label: T('viAbove'), act: function () { vis('above'); } }, { label: T('viBelow'), act: function () { vis('below'); } },
         { label: T('viOnly'), act: function () { vis('only'); } }, { label: T('viAll'), act: function () { vis('all'); } }] } : null,
-      pk === 0 && !D.ours && D.pane !== 'vol' ? { label: T('pinTo'), icon: '-', sub: ['r', 'l', 'n'].map(function (k) {   /* «Pin to scale» (Omid Dabbaghchi Mokri) */
+      pk === 0 && !D.ours && !D.pub && D.pane !== 'vol' ? { label: T('pinTo'), icon: '-', sub: ['r', 'l', 'n'].map(function (k) {   /* «Pin to scale» (Omid Dabbaghchi Mokri) */
         var main = st.look.pscale === 'left' ? 'l' : 'r', cur = x.pin || main;
         return { label: T({ r: 'pinR', l: 'pinL', n: 'pinN' }[k]), on: cur === k, act: function () { x.pin = k === main ? undefined : k; if (!x.pin) delete x.pin; cell.indsChanged(); cell.chart.applyOptions(allOpts(cell)); setTimeout(function () { cell.plgPos(); }, 120); } };
       }) } : null,
@@ -1753,7 +1758,7 @@
       { label: T('copy'), icon: 'copy', hint: 'Ctrl + C', act: function () { dClip = { ind: cloneInds([x])[0] }; toast(T('copied')); } },
       { label: T(x.off ? 'show' : 'hide'), icon: x.off ? 'eye' : 'eyeoff', act: function () { x.off = !x.off; cell.indsChanged(); } },
       { sep: 1 },
-      D.p || D.ours ? { label: T('settings') + '…', icon: 'gear', act: function () { if (D.ours && rec && rec.pine && P.Pine.settings) P.Pine.settings(cell, x, rec); else indSettings(cell, x); } } : null,
+      D.p || D.ours ? { label: T('settings') + '…', icon: 'gear', act: function () { if ((D.ours || D.pub) && rec && rec.pine && P.Pine.settings) P.Pine.settings(cell, x, rec); else indSettings(cell, x); } } : null,
       { label: T('remove'), icon: 'trash', act: function () { cell.cfg.inds = cell.cfg.inds.filter(function (z) { return z.u !== x.u; }); cell.indsChanged(); } }
     ];
     menu(anchor, items, at ? { cls: 'pm-tvm', at: at } : { cls: 'pm-tvm' });
@@ -2069,7 +2074,7 @@
     if (t === 'candle' || t === 'heikin' || t === 'bars' || t === 'hollow') cell.cfg.inds.forEach(function (x) {
       if (x.off || !cell.series[x.u] || !cell.lastVals[x.u]) return;
       if (x.id === 'kvol' && x.p && x.p.bars) on = cell.lastVals[x.u];
-      else if (I.DEF[x.id] && (I.DEF[x.id].barcol || I.DEF[x.id].ours) && cell.lastVals[x.u]._bc) oc = cell.lastVals[x.u]._bc;      /* candle colours from our indicators (ours.js) */
+      else if (I.DEF[x.id] && (I.DEF[x.id].barcol || I.DEF[x.id].ours || I.DEF[x.id].pub) && cell.lastVals[x.u]._bc) oc = cell.lastVals[x.u]._bc;      /* candle colours from our indicators (ours.js) */
     });
     var was = !!cell._kvc;
     cell._kvc = cell.xform() ? null : on ? on.base.map(function (c) { return c ? I.kvolRgba(c, 1) : null; }) : oc;
@@ -2856,7 +2861,7 @@
   function indSettings(cell, x, tab) {
     var D = I.DEF[x.id]; if (!D) return;
     /* «our» indicators open the script's own settings (its Inputs and its outputs), from every gear: legend, indicators list, phone menu */
-    if (D.ours && P.Pine && P.Pine.settings && cell.series && cell.series[x.u] && cell.series[x.u].pine) { P.Pine.settings(cell, x, cell.series[x.u]); return; }
+    if ((D.ours || D.pub) && P.Pine && P.Pine.settings && cell.series && cell.series[x.u] && cell.series[x.u].pine) { P.Pine.settings(cell, x, cell.series[x.u]); return; }
     /* TradingView's built-ins keep their source among their inputs, as TradingView does */
     if (D.tvb && x.st && x.st.src && 'src' in D.p) { var si = SRCS.indexOf(x.st.src); x.p = I.params(x.id, Object.assign({}, x.p, { src: si < 0 ? 0 : si })); delete x.st.src; if (!Object.keys(x.st).length) delete x.st; cell.indsChanged(); }
     /* TradingView's dialog: Inputs, Style and Visibility. Every change shows on the chart at once; Cancel (or ×) puts
