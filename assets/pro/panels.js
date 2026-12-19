@@ -108,7 +108,7 @@
   }
   P.watchSyms = function () { return siteList(); };
   /* Alt+W, as on TradingView (Omid Dabbaghchi Mokri): the chart's symbol goes into the watchlist that is open */
-  P.watchAddCur = function (s) { if (!A.SYM_RE.test(s)) return; if (!editable()) { toastTop(); return; } if (layout().indexOf(s) < 0) { addTo(s); W.ff = null; saveW(); if (curBox) drawWatch(curBox); } A.toast(T('added', { n: P.pair(s) })); };
+  P.watchAddCur = function (s) { if (!A.SYM_RE.test(s)) return; if (!editable()) { var mine = siteList(); if (mine.indexOf(s) < 0) { mine.push(s); setSiteList(mine); } A.toast(T('added', { n: P.pair(s) }) + ' · ' + T('myList')); return; }   /* an automatic list takes no coin: it goes into My watchlist */ if (layout().indexOf(s) < 0) { addTo(s); W.ff = null; saveW(); if (curBox) drawWatch(curBox); } A.toast(T('added', { n: P.pair(s) })); };
   var curBox = null;
   function drawWatch(box) {
     curBox = box; normCur();
@@ -564,7 +564,7 @@
   }
   function fire(a, msg) {
     var now = Date.now(); a.last = now; a.n = (a.n || 0) + 1;
-    if (a.mode !== 'every') a.on = false;
+    if (!a.mode || a.mode === 'once') a.on = false;                 /* «Only once»; the other modes stay on, as on TradingView */
     LOG.unshift({ t: now, id: a.id, sym: a.sym, msg: msg });
     saveAL();
     A.toast('🔔 ' + msg, 'long');
@@ -579,28 +579,35 @@
     } catch (e) { }
   }
   /* price alerts: checked on every live price of the coin */
+  /* TradingView's trigger modes (Omid Dabbaghchi Mokri): once = Only once, bar = Once per bar, close = Once per bar close,
+     every = Once per minute. A price or drawing alert keeps the chart's timeframe in a.btf for the two bar modes. */
+  var MODES = ['once', 'bar', 'close', 'every'], MODE_T = { once: 'once', bar: 'onceBar', close: 'onceClose', every: 'every' };
+  function modeText(a) { return T(MODE_T[a.mode] || 'once'); }
+  function barTF(a) { var tf = a.btf || a.tf || '1h'; return P.parseTF(tf).sec >= 60 ? tf : '1m'; }
+  function priceHit(a, prev, p, tSec) {
+    var sym = a.sym, at = function (v, c) { return c === 'cross' ? ((prev < v && p >= v) || (prev > v && p <= v)) : c === 'up' ? (prev < v && p >= v) : c === 'down' ? (prev > v && p <= v) : c === 'gt' ? p > v : c === 'lt' ? p < v : false; };
+    if (a.k === 'draw') {
+      var L = levelsAt(a, tSec); if (!L) return null;
+      var hd = a.c === 'cross' ? at(L[0], 'cross') : a.c === 'up' || a.c === 'cup' ? at(L[1], 'up') : a.c === 'down' || a.c === 'cdown' ? at(L[0], 'down') : a.c === 'out' ? at(L[1], 'up') || at(L[0], 'down') : false;
+      return hd ? P.pair(sym) + ' · ' + condText(a) + ' (' + fmtP(sym, p >= L[1] ? L[1] : L[0]) + ') — ' + T('nowAt') + ' ' + fmtP(sym, p) : null;
+    }
+    var tg = targets(a); if (!tg.length) return null;
+    var hp = a.c === 'pup' ? at(tg[0], 'up') : a.c === 'pdn' ? at(tg[0], 'down') : a.c === 'pmv' ? at(tg[0], 'up') || at(tg[1], 'down') : at(a.v, a.c);
+    return hp ? P.pair(sym) + ' ' + condText(a) + ' — ' + T('nowAt') + ' ' + fmtP(sym, p) : null;
+  }
+  /* price alerts: checked on every live price of the coin («Once per bar close» waits for the bar to close) */
   function checkPrice(sym) {
     var t = P.tickers.d[sym]; if (!t) return;
     var p = t.c, q = lastPx[sym], now = Date.now(); lastPx[sym] = p;
     AL.forEach(function (a) {
-      if (!a.on || a.sym !== sym || (a.k !== 'price' && a.k !== 'draw')) return;
+      if (!a.on || a.sym !== sym || (a.k !== 'price' && a.k !== 'draw') || a.mode === 'close') return;
       if (a.exp && now > a.exp) return;
       var prev = a.px != null ? a.px : q; a.px = p;
       if (prev == null) return;
-      var at = function (v, c) { return c === 'cross' ? ((prev < v && p >= v) || (prev > v && p <= v)) : c === 'up' ? (prev < v && p >= v) : c === 'down' ? (prev > v && p <= v) : c === 'gt' ? p > v : c === 'lt' ? p < v : false; };
-      var hit = false, msg;
-      if (a.k === 'draw') {
-        var L = levelsAt(a, now / 1000); if (!L) return;
-        hit = a.c === 'cross' ? at(L[0], 'cross') : a.c === 'up' || a.c === 'cup' ? at(L[1], 'up') : a.c === 'down' || a.c === 'cdown' ? at(L[0], 'down') : a.c === 'out' ? at(L[1], 'up') || at(L[0], 'down') : false;
-        msg = P.pair(sym) + ' · ' + condText(a) + ' (' + fmtP(sym, p >= L[1] ? L[1] : L[0]) + ') — ' + T('nowAt') + ' ' + fmtP(sym, p);
-      } else {
-        var tg = targets(a); if (!tg.length) return;
-        hit = a.c === 'pup' ? at(tg[0], 'up') : a.c === 'pdn' ? at(tg[0], 'down') : a.c === 'pmv' ? at(tg[0], 'up') || at(tg[1], 'down') : at(a.v, a.c);
-        msg = P.pair(sym) + ' ' + condText(a) + ' — ' + T('nowAt') + ' ' + fmtP(sym, p);
-      }
-      if (!hit) return;
+      var msg = priceHit(a, prev, p, now / 1000); if (!msg) return;
       if (a.mode === 'every' && a.last && now - a.last < 60000) return;
-      if (PCT[a.c] && a.mode === 'every') a.base = p;              /* every n%: the next move counts from here */
+      if (a.mode === 'bar') { var sec = P.parseTF(barTF(a)).sec, bs = Math.floor(now / 1000 / sec) * sec; if (a.bar === bs) return; a.bar = bs; }
+      if (PCT[a.c] && a.mode !== 'once') a.base = p;              /* every n%: the next move counts from here */
       fire(a, msg + (a.msg ? ' · ' + a.msg : ''));
     });
   }
@@ -612,11 +619,12 @@
   }
   setInterval(sweep, 30000);
   P._alerts = function () { return AL; }; P._alertSweep = sweep;      /* for the tests */
+  P._alertTick = function (sym) { checkPrice(sym); }; P._alertBarClose = function (sym, tf, bars) { checkInd(sym, tf, bars); };   /* for the tests */
   /* indicator alerts: checked when a bar of the alert's timeframe closes */
   var indSubs = {};
   function syncIndSubs() {
     var need = {};
-    AL.forEach(function (a) { if (a.on && (a.k === 'ind' || a.k === 'multi')) need[a.sym + '|' + a.tf] = 1; });
+    AL.forEach(function (a) { if (a.on && (a.k === 'ind' || a.k === 'multi')) need[a.sym + '|' + a.tf] = 1; else if (a.on && a.mode === 'close' && (a.k === 'price' || a.k === 'draw')) need[a.sym + '|' + barTF(a)] = 1; });
     Object.keys(indSubs).forEach(function (k) { if (!need[k]) { indSubs[k].off(); delete indSubs[k]; } });
     Object.keys(need).forEach(function (k) {
       if (indSubs[k]) return; var sp = k.split('|');
@@ -657,6 +665,11 @@
   }
   function checkInd(sym, tf, bars) {
     AL.forEach(function (a) {
+      if (a.on && a.mode === 'close' && (a.k === 'price' || a.k === 'draw') && a.sym === sym && barTF(a) === tf && !(a.exp && Date.now() > a.exp)) {
+        var n = bars.length, bt = n ? bars[n - 1].t : null; if (n < 2 || a.bar === bt) return;     /* «Once per bar close»: the closed bar against the one before it */
+        var cm = priceHit(a, bars[n - 2].c, bars[n - 1].c, bt + P.parseTF(tf).sec); if (!cm) return;
+        a.bar = bt; if (PCT[a.c]) a.base = bars[n - 1].c; fire(a, cm + (a.msg ? ' · ' + a.msg : '')); return;
+      }
       if (a.on && a.k === 'multi' && a.sym === sym && a.tf === tf && !(a.exp && Date.now() > a.exp)) {
         var lt = bars[bars.length - 1].t; if (a.bar === lt) return;
         if (evalMulti(a, bars)) { a.bar = lt; fire(a, P.pair(sym) + ' · ' + condText(a) + (a.msg ? ' · ' + a.msg : '')); }
@@ -671,19 +684,19 @@
   function addAlert(a) { AL.unshift(a); if (AL.length > MAXAL) AL.length = MAXAL; saveAL(); syncIndSubs(); A.cells().forEach(function (c) { c.ovl.update(); }); }
   P.multiAlert = function (cell) {
     var sym = cell.cfg.sym, f = h('<form class="pm-iset"><p class="pm-note"></p><textarea class="pm-in pm-sct pm-mexp" dir="ltr" rows="3" maxlength="600" spellcheck="false"></textarea><p class="pm-scerr" dir="ltr"></p>' +
-      '<label class="pm-field"><span></span><select class="pm-in" name="tf"></select></label><label class="pm-field"><span></span><select class="pm-in" name="mode"><option value="once"></option><option value="every"></option></select></label>' +
+      '<label class="pm-field"><span></span><select class="pm-in" name="tf"></select></label><label class="pm-field"><span></span><select class="pm-in" name="mode"></select></label>' +
       '<label class="pm-field"><span></span><input class="pm-in" name="msg" maxlength="80"></label><div class="pm-row"><button class="pm-btn pri" type="submit"></button><button class="pm-btn" type="button" data-x></button></div></form>');
     $('.pm-note', f).textContent = T('multiNote'); var ex = $('.pm-mexp', f), er = $('.pm-scerr', f), tf = $('[name=tf]', f);
     ex.value = 'ta.rsi(close, 14) < 30 and close > ta.ema(close, 200) and volume > 1.5 * ta.sma(volume, 20)';
     var L = $$('.pm-field span', f); L[0].textContent = T('mTf'); L[1].textContent = T('mMode'); L[2].textContent = T('mMsg');
     ['1m', '5m', '15m', '1h', '4h', '1d'].concat([cell.cfg.tf]).filter(function (x, i, a) { return a.indexOf(x) === i && P.parseTF(x); }).forEach(function (x) { var o = new Option(A.tfLabel(x), x); if (x === cell.cfg.tf) o.selected = true; tf.appendChild(o); });
-    $$('[name=mode] option', f)[0].textContent = T('once'); $$('[name=mode] option', f)[1].textContent = T('every');
+    MODES.forEach(function (m) { $('[name=mode]', f).appendChild(new Option(T(MODE_T[m]), m)); });
     $('[type=submit]', f).textContent = T('ok'); $('[data-x]', f).textContent = T('cancel'); $('[data-x]', f).onclick = A.closeModal;
     ex.addEventListener('keydown', function (e) { e.stopPropagation(); });
     f.onsubmit = function (e) {
       e.preventDefault(); var txt = ex.value.replace(/\s+/g, ' ').trim(), c = P.script ? P.script.cond(txt) : { ok: false, err: '' };
       if (!c.ok) { er.className = 'pm-scerr bad'; er.textContent = c.err; return; }
-      addAlert({ id: P.uid(), sym: sym, k: 'multi', expr: txt, tf: tf.value, mode: $('[name=mode]', f).value === 'every' ? 'every' : 'once', on: true, at: Date.now(), msg: $('[name=msg]', f).value.trim().slice(0, 80) });
+      addAlert({ id: P.uid(), sym: sym, k: 'multi', expr: txt, tf: tf.value, mode: MODES.indexOf($('[name=mode]', f).value) >= 0 ? $('[name=mode]', f).value : 'once', on: true, at: Date.now(), msg: $('[name=msg]', f).value.trim().slice(0, 80) });
       A.closeModal(); A.toast(T('alertSet', { c: P.pair(sym) + ' · ' + txt }));
     };
     A.modal(T('multiAl') + ' · ' + P.pair(sym), f, { nofocus: true });
@@ -704,7 +717,7 @@
       '<label class="pm-field pm-mat"><span data-t="maType"></span><select class="pm-in" name="ma"><option value="ema">EMA</option><option value="sma">SMA</option></select></label>' +
       '<label class="pm-field"><span data-t="cond"></span><select class="pm-in" name="ic"></select></label><label class="pm-field pm-lvl"><span class="pm-lvt"></span><input class="pm-in" name="lv" type="number" step="any" value="70"></label>' +
       '<label class="pm-field"><span data-t="tf"></span><select class="pm-in" name="tf"></select></label></div>' +
-      '<div class="pm-af2"><label class="pm-field"><span data-t="trigger"></span><select class="pm-in" name="mode"><option value="once"></option><option value="every"></option></select></label>' +
+      '<div class="pm-af2"><label class="pm-field"><span data-t="trigger"></span><select class="pm-in" name="mode"></select></label>' +
       '<label class="pm-field"><span data-t="expires"></span><select class="pm-in" name="exp"></select></label></div>' +
       '<label class="pm-field"><span data-t="message"></span><input class="pm-in" name="msg" maxlength="80"></label>' +
       '<div class="pm-checks"><label><input type="checkbox" name="nt" checked> <span data-t="notif"></span></label><label class="pm-tgl"><input type="checkbox" name="tg"> <span data-t="tgAlso"></span></label></div>' +
@@ -729,7 +742,7 @@
     }
     var IN = $('[name=ind]', f); ['rsi', 'ma', 'xma', 'macd', 'bb', 'st', 'stoch', 'vol'].forEach(function (x) { IN.appendChild(new Option(T('ai_' + x), x)); });
     var TF = $('[name=tf]', f); A.st().fav.concat([cell.cfg.tf]).filter(function (x, i, a) { return a.indexOf(x) === i && P.parseTF(x).sec >= 60; }).forEach(function (x) { TF.appendChild(new Option(A.tfLabel(x), x)); }); TF.value = P.parseTF(cell.cfg.tf).sec >= 60 ? cell.cfg.tf : '1h';
-    var M = $('[name=mode]', f); M.options[0].textContent = T('once'); M.options[1].textContent = T('every');
+    var M = $('[name=mode]', f); MODES.forEach(function (m) { M.appendChild(new Option(T(MODE_T[m]), m)); });
     var EX = $('[name=exp]', f); [['0', 0], ['h', 3600e3], ['d', 86400e3], ['w', 7 * 86400e3], ['m', 30 * 86400e3]].forEach(function (x) { var o = new Option(T('exp_' + x[0]), String(x[1])); EX.appendChild(o); });
     var LEN = { rsi: 14, bb: 20, ma: 50, xma: 9, st: 10, stoch: 14, vol: 20 }, LV = { rsi: 70, stoch: 80, vol: 2 };
     function indUI() {
@@ -751,7 +764,8 @@
     if (sb) { sb.textContent = T('saTab'); sb.onclick = function () { A.closeModal(); P.smartAlert(cell); }; }
     f.onsubmit = function (e) {
       e.preventDefault();
-      var a = { id: P.uid(), sym: sym, k: kind, mode: M.value, on: true, at: Date.now(), msg: $('[name=msg]', f).value.trim().slice(0, 80) };
+      var a = { id: P.uid(), sym: sym, k: kind, mode: MODES.indexOf(M.value) >= 0 ? M.value : 'once', on: true, at: Date.now(), msg: $('[name=msg]', f).value.trim().slice(0, 80) };
+      if (kind !== 'ind') a.btf = P.parseTF(cell.cfg.tf).sec >= 60 ? cell.cfg.tf : '1m';      /* the bar the two bar modes count */
       var ex = +EX.value; if (ex > 0) a.exp = Date.now() + ex;
       if (kind === 'price') {
         a.c = C.value; a.v = +V.value; if (!(a.v > 0) || (PCT[a.c] && a.v >= 100 && a.c !== 'pup')) { A.toast(T('badValue')); return; }
@@ -847,7 +861,7 @@
     var al = $('.pm-al', box);
     al.innerHTML = AL.length ? AL.map(function (a) {
       return '<div class="pm-ar' + (a.on ? '' : ' off') + '" data-id="' + esc(a.id) + '"><img src="' + esc(P.logo(a.sym)) + '" alt="" width="20" height="20"><div class="pm-arb"><b>' + esc(P.pair(a.sym)) + '</b> <span>' + esc(condText(a)) + '</span><small>' +
-        esc(T(a.mode === 'every' ? 'every' : 'once')) + (a.n ? ' · ' + esc(T('fired', { n: A.loc(a.n) })) : '') + (a.exp ? ' · ' + esc(a.expd || Date.now() > a.exp ? T('expired') : T('expUntil', { t: A.fmtD(Math.floor(a.exp / 1000)) })) : '') + (a.msg ? ' · ' + esc(a.msg) : '') + '</small></div>' +
+        esc(modeText(a)) + (a.n ? ' · ' + esc(T('fired', { n: A.loc(a.n) })) : '') + (a.exp ? ' · ' + esc(a.expd || Date.now() > a.exp ? T('expired') : T('expUntil', { t: A.fmtD(Math.floor(a.exp / 1000)) })) : '') + (a.msg ? ' · ' + esc(a.msg) : '') + '</small></div>' +
         (a.k === 'price' && !PCT[a.c] && botArg(a) ? '<button type="button" class="pm-ib" data-a="tg" title="' + esc(T('tgAlso')) + '">✈</button>' : '') +
         '<button type="button" class="pm-ib" data-a="tog" title="' + esc(T(a.on ? 'pause' : 'resume')) + '">' + ic(a.on ? 'pause' : 'play') + '</button><button type="button" class="pm-ib" data-a="del" title="' + esc(T('remove')) + '">' + ic('trash') + '</button></div>';
     }).join('') + (AL.length > 1 ? '<button type="button" class="pm-link pm-aldel" data-a="delall">' + ic('trash') + ' ' + esc(T('alDelAll', { n: A.loc(AL.length) })) + '</button>' : '') : '<p class="pm-empty">' + esc(T('noAlerts')) + '</p>';
