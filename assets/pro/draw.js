@@ -1236,6 +1236,8 @@
     ['pointermove', 'mousemove', 'touchmove'].forEach(function (n) { self._ev[n] = function (e) { self.move(e, n); }; o.el.addEventListener(n, self._ev[n], { capture: true, passive: false }); });
     ['pointerup', 'mouseup', 'touchend', 'pointercancel', 'touchcancel'].forEach(function (n) { self._ev[n] = function (e) { self.up(e, n); }; window.addEventListener(n, self._ev[n], { capture: true, passive: false }); });
     this._ev.dbl = function (e) { self.dbl(e); }; o.el.addEventListener('dblclick', this._ev.dbl, true);
+    /* owner 2026-12-19: where the pointer is, so Alt+H / Ctrl+H and the other one-click lines are drawn right there at once, as in TradingView */
+    if (!o.root) { this._ev.leave = function () { self._lastQ = null; }; o.el.addEventListener('pointerleave', this._ev.leave, true); }
     o.series.attachPrimitive(this.prim);
   }
   Drawer.prototype.destroy = function () {
@@ -1243,6 +1245,7 @@
     ['pointerdown', 'mousedown', 'touchstart', 'pointermove', 'mousemove', 'touchmove'].forEach(function (n) { o.el.removeEventListener(n, self._ev[n], true); });
     ['pointerup', 'mouseup', 'touchend', 'pointercancel', 'touchcancel'].forEach(function (n) { window.removeEventListener(n, self._ev[n], true); });
     o.el.removeEventListener('dblclick', this._ev.dbl, true);
+    if (this._ev.leave) o.el.removeEventListener('pointerleave', this._ev.leave, true);
     try { o.series.detachPrimitive(this.prim); } catch (e) { }
   };
   /* Drawing on indicator panes (owner 2026-12-05: "we must be able to draw lines, channels and the rest on the indicator
@@ -1752,7 +1755,9 @@
     } };
   };
   Drawer.prototype.axisViews = function () {
-    var self = this, out = [], L = this.list(), s = this.o.series;
+    var self = this, out = [], L = this.list(), s = this.o.series, band = this.o.lastBand;
+    /* owner 2026-12-19: the live price label stays on top; a drawing's label that would sit over it is left out */
+    function under(y) { var b = band && band(); return !!b && y > b.y0 && y < b.y1; }
     L.forEach(function (d) {
       if (d.hd) return;
       /* every point of every drawing gets a label view, and only the ones meant to show are visible. The price scale sizes
@@ -1770,7 +1775,7 @@
         if (d.k === 'long' || d.k === 'short') { var po2 = posOpt(d.s), ix = d.pts.map(function (z) { return z.p; }).indexOf(p); col = ix === 1 ? po2.tc : ix === 2 ? po2.sc : po2.lc; }
         /* written as the price scale writes its own prices (no thousands commas), so a label is never wider than the scale's
            own text and adding, selecting or finishing a drawing leaves the chart where it is, as in TradingView */
-        out.push({ coordinate: function () { var y = s.priceToCoordinate(p); return y == null ? -100 : y; }, text: function () { var pf = s.priceFormatter && s.priceFormatter(); return pf ? pf.format(p) : self.o.fmt(p); },
+        out.push({ coordinate: function () { var y = s.priceToCoordinate(p); return y == null || under(y) ? -100 : y; }, text: function () { var pf = s.priceFormatter && s.priceFormatter(); return pf ? pf.format(p) : self.o.fmt(p); },
           textColor: function () { var m = /^#?([0-9a-f]{6})$/i.exec(col), v = m ? parseInt(m[1], 16) : 0xf7931a; return ((v >> 16) * 0.299 + ((v >> 8) & 255) * 0.587 + (v & 255) * 0.114) > 150 ? '#0b0b0c' : '#ffffff'; }, backColor: function () { return col; }, visible: function () { return on; }, tickVisible: function () { return on; } });
       });
     });
@@ -1832,6 +1837,16 @@
 
   /* ---------------------------------------------------------------- pointer handling */
   function stop(e) { e.stopPropagation(); if (e.cancelable) e.preventDefault(); }
+  function logSc(dr) { try { return dr.o.series.priceScale().options().mode === 1; } catch (e) { return false; } }
+  /* one-click lines (horizontal line or ray, vertical line, cross line) drawn at once where the pointer is, as TradingView's Alt+H does */
+  Drawer.prototype.placeAt = function (k) {
+    var R = this.root || this, q = R._lastQ; if (!q || !TOOLS[k] || TOOLS[k].n !== 1 || R.busy()) return false;
+    var dr = null, ly = 0, pn = R.pane(); if (q.y - pn.top >= 0 && q.y - pn.top <= pn.h) { dr = R; ly = q.y - pn.top; }
+    else R.kids.forEach(function (K) { var p2 = K.pane(); if (!dr && q.y - p2.top >= 0 && q.y - p2.top <= p2.h) { dr = K; ly = q.y - p2.top; } });
+    if (!dr || q.x < 0 || q.x > pn.w) return false;
+    var pt = dr.toData(q.x, ly); if (!pt) return false;
+    dr.cur = { id: uid(), k: k, pts: [pt], s: dr.style(k) }; dr.finish(); return true;
+  };
   Drawer.prototype.inPane = function (q) { var pn = this.pane(); return q.x >= 0 && q.y >= 0 && q.x <= pn.w && q.y <= pn.h; };
   /* one selection for the whole chart: every pane holds the same id and paints it only if the drawing is its own */
   Drawer.prototype.select = function (id) {
@@ -1913,6 +1928,7 @@
   Drawer.prototype.move = function (e, n) {
     if (n !== 'pointermove') { if (this._eat) stop(e); return; }
     var q = this.local(e);
+    if (!this.root && e.pointerType !== 'touch') { var rr = this.o.el.getBoundingClientRect(); this._lastQ = { x: e.clientX - rr.left, y: e.clientY - rr.top }; }
     if ((this.cur && this.tool) || this.drag) this.xhair(q, e);
     if (this.cur && this.tool) {
       stop(e);
@@ -1931,8 +1947,10 @@
       if (D.s0) { var pnA = this.pane(); if (pnA.w && pnA.h) { d.s = Object.assign({}, d.s, { fx: +Math.max(0, Math.min(0.98, D.s0.fx + (q.x - D.q.x) / pnA.w)).toFixed(4), fy: +Math.max(0, Math.min(0.98, D.s0.fy + (q.y - D.q.y) / pnA.h)).toFixed(4) }); } this.req(); return; }
       var bars = this.o.bars(), sec = this.o.sec();
       if (D.part === 'body' || D.part === 'mid') {
-        var dl = Math.round(t2l(bars, now.t, sec) - t2l(bars, D.from.t, sec)), dp = now.p - D.from.p;
-        d.pts = D.orig.map(function (p) { return { t: Math.round(l2t(bars, t2l(bars, p.t, sec) + dl, sec)), p: p.p == null ? null : p.p + dp }; });
+        var dl = Math.round(t2l(bars, now.t, sec) - t2l(bars, D.from.t, sec)), dp = now.p - D.from.p, rt = logSc(this) && D.from.p > 0 && now.p > 0 ? now.p / D.from.p : 0;
+        /* owner 2026-12-19: a moved line kept its price difference but on a log scale it looked longer or shorter; there it now moves
+           by the same ratio, as in TradingView, so it keeps its exact look (on a normal scale its exact price difference) */
+        d.pts = D.orig.map(function (p) { return { t: Math.round(l2t(bars, t2l(bars, p.t, sec) + dl, sec)), p: p.p == null ? null : rt ? p.p * rt : p.p + dp }; });
       } else if (d.k === 'channel' && d.pts.length === 3) { chanDrag(this, D, d, e, q, now); }
       else if (d.k === 'rect' && /^(xa|xb|e0|e1|f0|f1)$/.test(D.part)) {
         var rp = this.toData(q.x, q.y); if (!rp) return; var R0 = { t: D.orig[0].t, p: D.orig[0].p }, R1 = { t: D.orig[1].t, p: D.orig[1].p }, rq = D.part;
@@ -2023,17 +2041,18 @@
     if (!stay) this.o.toolDone && this.o.toolDone();
   };
   /* the arrow keys move the selected drawing, as in TradingView: a bar left or right, a few pixels up or down (with Shift, ten bars or
-     thirty pixels). If one of its points was the last thing pressed, only that point moves, so a line grows or shrinks. */
+     thirty pixels). The whole drawing moves, so it keeps its size (owner 2026-12-19). */
   Drawer.prototype.nudge = function (key, big) {
     var r = this.root || this, d = r.sel && r.find(r.sel); if (!d || d.lk || !d.pts || !d.pts.length || d.k === 'atext') return false;
     var H = key === 'ArrowLeft' ? -1 : key === 'ArrowRight' ? 1 : 0, V = key === 'ArrowUp' ? -1 : key === 'ArrowDown' ? 1 : 0; if (!H && !V) return false;
     var dr = r; if (d.pn) r.kids.forEach(function (k) { if (k.o.pn === d.pn) dr = k; });
-    var bars = dr.o.bars(), sec = dr.o.sec(), se = dr.o.series, pi = r._pt && r._pt.id === d.id && d.pts[r._pt.i] ? r._pt.i : -1;
-    var ref = d.pts[pi >= 0 ? pi : 0], dp = 0;
+    /* owner 2026-12-19: the whole drawing always moves, so a line never gets longer or shorter by being moved */
+    var bars = dr.o.bars(), sec = dr.o.sec(), se = dr.o.series, pi = -1, lg = logSc(dr), rt = 0;
+    var ref = d.pts[0], dp = 0;
     if (V) { var ok = false; for (var i = 0; i < d.pts.length && !ok; i++) if (d.pts[i].p != null) { ref = pi >= 0 ? ref : d.pts[i]; ok = true; } if (!ok || ref.p == null) return false;
-      var y0 = se.priceToCoordinate(ref.p), p1 = y0 == null ? null : se.coordinateToPrice(y0 + V * (big ? 30 : 3)); if (p1 == null || !isFinite(p1)) return false; dp = p1 - ref.p; }
+      var y0 = se.priceToCoordinate(ref.p), p1 = y0 == null ? null : se.coordinateToPrice(y0 + V * (big ? 30 : 3)); if (p1 == null || !isFinite(p1)) return false; dp = p1 - ref.p; if (lg && ref.p > 0 && p1 > 0) rt = p1 / ref.p; }
     var dl = H * (big ? 10 : 1), orig = JSON.parse(JSON.stringify(d.pts));
-    function mv(p) { return { t: dl ? Math.round(l2t(bars, t2l(bars, p.t, sec) + dl, sec)) : p.t, p: p.p == null ? null : p.p + dp }; }
+    function mv(p) { return { t: dl ? Math.round(l2t(bars, t2l(bars, p.t, sec) + dl, sec)) : p.t, p: p.p == null ? null : rt ? p.p * rt : p.p + dp }; }
     if (pi >= 0) { d.pts = d.pts.slice(); d.pts[pi] = mv(d.pts[pi]); if ((d.k === 'long' || d.k === 'short') && pi === 0 && d.pts[0].t >= orig[1].t) d.pts[0].t = orig[1].t - sec; }
     else d.pts = d.pts.map(mv);
     r.o.changed(r.o.sym(), 'move', orig, d); r.req(); r.kids.forEach(function (k) { k.req(); });
