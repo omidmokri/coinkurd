@@ -43,10 +43,12 @@
     var u = null; try { u = store() && store().get('ek_keys', null); } catch (e) { }
     if (!u || typeof u !== 'object') u = null;
     map = {};
+    var mine = {};                                    /* keys the visitor set: a new default key never takes one of them (Omid Dabbaghchi Mokri) */
     ACTS.forEach(function (a) {
       var v = u && Array.isArray(u[a[0]]) ? u[a[0]].filter(function (c, i, l) { return typeof c === 'string' && OK.test(c) && l.indexOf(c) === i; }).slice(0, 4) : null;
-      map[a[0]] = v || a[1].slice();
+      map[a[0]] = v; if (v) v.forEach(function (c) { mine[c] = 1; });
     });
+    ACTS.forEach(function (a) { if (!map[a[0]]) map[a[0]] = a[1].filter(function (c) { return !mine[c]; }); });
     index();
   }
   function keep() {
