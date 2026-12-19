@@ -107,6 +107,8 @@
     else if (editable()) { var L = W.lists[W.cur | 0]; if (L) L.s = L.s.filter(function (x) { return x !== sym; }); saveW(); }
   }
   P.watchSyms = function () { return siteList(); };
+  /* Alt+W, as on TradingView (Omid Dabbaghchi Mokri): the chart's symbol goes into the watchlist that is open */
+  P.watchAddCur = function (s) { if (!A.SYM_RE.test(s)) return; if (!editable()) { toastTop(); return; } if (layout().indexOf(s) < 0) { addTo(s); W.ff = null; saveW(); if (curBox) drawWatch(curBox); } A.toast(T('added', { n: P.pair(s) })); };
   var curBox = null;
   function drawWatch(box) {
     curBox = box; normCur();
