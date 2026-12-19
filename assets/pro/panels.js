@@ -1,3 +1,4 @@
+/* Author: Omid Dabbaghchi Mokri */
 /* entekhab.net — /market/ side panels: watchlist · alerts · economic calendar (+ its flags on the chart) · objects.
    All personal data (lists, flags, alerts, log) lives only in this browser. */
 (function () {
@@ -736,7 +737,9 @@
       $('.pm-lvt', f).textContent = T({ vol: 'volTimes' }[id] || 'level');
       $('[name=len]', f).value = LEN[id] || 14; if (LV[id]) $('[name=lv]', f).value = LV[id];
     }
-    IN.onchange = indUI; indUI();
+    IN.onchange = indUI;
+    var PI = preset.ind; if (PI && (LEN[PI.id] != null || PI.id === 'macd')) IN.value = PI.id; indUI();   /* «Add alert on …» from an indicator's legend row (Omid Dabbaghchi Mokri) */
+    if (PI && IN.value === PI.id) { if (PI.len && PI.id !== 'macd') $('[name=len]', f).value = PI.len; if (PI.ma) $('[name=ma]', f).value = PI.ma; }
     function setKind(k) {
       kind = k; $$('.pm-seg button', f).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-k') === k); });
       $('.pm-afp', f).hidden = k !== 'price'; $('.pm-afi', f).hidden = k !== 'ind'; $('.pm-afd', f).hidden = k !== 'draw'; V.required = k === 'price'; priceUI();
