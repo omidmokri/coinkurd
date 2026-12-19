@@ -2702,8 +2702,17 @@
     [['ind', 'indicators'], ['strat', 'mt_strat'], ['prof', 'mt_prof'], ['pat', 'mt_pat'], ['smc', 'mt_smc'], ['opt', 'mt_opt'], ['mine', 'mt_mine']].forEach(function (p) { var b = h('<button type="button" role="tab" class="pm-mtab' + (p[0] === main ? ' on' : '') + '"></button>'); b.textContent = T(p[1]); b.onclick = function () { main = p[0]; $$('.pm-mtab', mains).forEach(function (x) { x.classList.toggle('on', x === b); }); tabs.style.display = main === 'ind' ? '' : 'none'; draw(); }; mains.appendChild(b); });
     [['ours', 'cat_ours'], ['over', 'cat_over'], ['pane', 'cat_pane'], ['com', 'cat_com'], ['ck', 'cat_ck'], ['ek', 'cat_ek']].forEach(function (p) { if (p[0] === 'ours' && !I.OURS) return; var b = h('<button type="button" class="pm-chip' + (p[0] === tab ? ' on' : '') + (p[0] === 'ours' ? ' pm-ours' : '') + '"></button>'); b.textContent = T(p[1]); b.onclick = function () { tab = p[0]; $$('.pm-chip', tabs).forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); }; tabs.appendChild(b); });
     if (main !== 'ind') tabs.style.display = 'none';
+    /* TradingView's dialog: the search on top, the kinds and their groups down the left side, the list on the right;
+       on a phone the same parts stay in rows (Omid Dabbaghchi Mokri) */
+    (function () {
+      var side = h('<nav class="pm-idside"></nav>'), rt = h('<div class="pm-idr"></div>'), bd = h('<div class="pm-idb"></div>');
+      side.appendChild(mains); side.appendChild(tabs);
+      [subs, list, $('.pm-h4', box), act, $('.pm-tplrow', box)].forEach(function (e) { if (e) rt.appendChild(e); });
+      bd.appendChild(side); bd.appendChild(rt); box.appendChild(bd); box.classList.add('pm-idtv');
+    })();
     var MYST = P.script && P.script.strats ? P.script.strats() : [], SIDS = Object.keys(P.btStrats || {}).filter(function (k) { return !P.btStrats[k].btc || a.cfg.sym === 'BTC'; }).concat(MYST);
     function draw() {
+      var mb0 = box.closest && box.closest('.pm-mbody'); if (mb0) mb0.scrollTop = 0;   /* a new search or group starts at the top of its list, as on TradingView */
       var q = inp.value.trim().toLowerCase(), all = I.ORDER_OVER.concat(I.ORDER_PANE, I.ORDER_COM, I.ORDER_CK, I.ORDER_PROF, I.ORDER_PAT, I.ORDER_SMC, Object.keys(LAYERS), I.ORDER_OURS || []);
       var mine = P.script ? P.script.list().map(function (x) { return x.id; }).filter(function (id) { return MYST.indexOf(id) < 0; }) : []; all = all.concat(mine);
       var ids = q ? all : main === 'opt' ? [] : main === 'smc' ? I.ORDER_SMC : main === 'mine' ? mine : main === 'prof' ? I.ORDER_PROF : main === 'pat' ? I.ORDER_PAT : main === 'strat' ? [] : tab === 'over' ? I.ORDER_OVER : tab === 'pane' ? I.ORDER_PANE : tab === 'com' ? I.ORDER_COM : tab === 'ck' ? I.ORDER_CK : tab === 'ours' ? (I.ORDER_OURS || []) : Object.keys(LAYERS);
