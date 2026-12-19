@@ -260,7 +260,7 @@
     grid: '#ffffff', ga: 3.5, gv: 1, gh: 1, gs: 0,
     cross: 0, ccol: '#f7931a', cw: 1, cdash: 1, clab: 1,
     wm: 0, wmt: '', wmsize: 44, wmcol: '#ffffff', wma: 6,
-    last: 1, lastLab: 1, hilo: 1, lpct: 1, pscale: 'right', border2: 1, cmode: 'std',
+    last: 1, lastLab: 1, hilo: 0, lpct: 1, pscale: 'right', border2: 1, cmode: 'std',
     mtop: 8, mbot: 8, space: 7, roff: 8, sec: 0, tsBorder: 1,
     scroll: 1, zoom: 1, kinetic: 1, pinch: 1,
     /* TradingView's own Settings dialog (2026-12-12). Every new option starts where the chart already was, so nothing
@@ -348,7 +348,9 @@
     /* owner 2026-12-15, as on TradingView: every chart shows the High and Low of the screen on the price scale, and under the last price its change in percent and the countdown; looks saved before get them once */
     if (!(o.lkv >= 3)) { L.hilo = L.hilo || 1; L.cd = 1; L.lpct = 1; }
     /* owner 2026-12-15: the currency and unit under the price scale shows for everyone, as on TradingView; looks saved before get it once */
-    if (!(o.lkv >= 4)) L.sCur = 'always'; L.lkv = 4;
+    if (!(o.lkv >= 4)) L.sCur = 'always';
+    /* owner 2026-12-19: the H and L labels of the screen's high and low are off by default (they stay in Settings); looks saved before turn them off once */
+    if (!(o.lkv >= 5)) L.hilo = 0; L.lkv = 5;
     return L;
   }
   function rgba(hx, a) { var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hx || ''); return m ? 'rgba(' + parseInt(m[1], 16) + ',' + parseInt(m[2], 16) + ',' + parseInt(m[3], 16) + ',' + a + ')' : hx; }
@@ -921,6 +923,12 @@
     try { s.attachPrimitive(this.cdPrim()); } catch (e) { this._cd = null; }
     var self = this;
     this.drawer = new P.Drawer({ chart: ch, series: s, el: this.box, bars: function () { return self.disp; }, sec: function () { return self.tfSec(); }, sym: function () { return self.cfg.sym; }, flat: function () { return !!self._flat || ['line', 'area', 'baseline', 'linemk', 'step', 'columns'].indexOf(self.dType()) >= 0; },
+      lastBand: function () {      /* where the live price label and the rows under it sit on the price scale (owner 2026-12-19) */
+        var L0 = st.look, D0 = self.disp, b0 = D0 && D0[D0.length - 1]; if (!L0.lastLab || !b0 || !self.main || self.blind) return null;
+        var y0 = self.main.priceToCoordinate(b0.c); if (y0 == null) return null;
+        var fs0 = (self.chart.options().layout || {}).fontSize || 12, hh = fs0 * 1.45, rows = (L0.lpct && D0.length > 1 ? 1 : 0) + (self._cd && self._cd.txt ? 1 : 0);
+        return { y0: y0 - hh, y1: y0 + fs0 * 1.6 * rows + hh };
+      },
       list: function (sym) { return DRAW[sym]; }, changed: drawChanged, fmt: function (p) { return self.fmt(p); }, T: T, touch: function () { return matchMedia('(pointer: coarse)').matches; },
       selected: function (dd) { emit('drawsel', self, dd); }, editText: editText, styleFor: function (k) { var dflt = k && PRE[k] && PRE[k].def; return dflt ? Object.assign({}, lastStyle, dflt) : lastStyle; }, blocked: function () { return !!self.picking; },
       settings: function (dd) { drawSettings(self, dd); }, erase: function (id) { removeDrawing(self, id); }, zoom: function (dd) { zoomTo(self, dd); },
@@ -2280,7 +2288,13 @@
       case 'full': fullscreen(); break;
       case 'reset': resetView(a); break;
       case 'live': cells.forEach(function (c) { try { if (c.chart) c.chart.timeScale().scrollToRealTime(); } catch (er) { } }); break;
-      case 'trend': case 'hline': case 'hray': case 'vline': case 'cross': case 'fib': case 'rect': setTool(k); break;
+      case 'hline': case 'hray': case 'vline': case 'cross': {
+        /* owner 2026-12-19, as in TradingView: with the pointer over a chart the line is drawn there at once, no click needed */
+        var hc = null; cells.forEach(function (c) { if (!hc && c.drawer && c.drawer._lastQ) hc = c; });
+        if (hc && !hc.replay && hc.drawer.placeAt(k)) { if (curTool) setTool(null); break; }
+        setTool(k); break;
+      }
+      case 'trend': case 'fib': case 'rect': setTool(k); break;
       case 'del': if (!a.drawer.sel) return false; removeDrawing(a, a.drawer.sel); break;
       case 'hideDraw': toolOpt('hide'); break;
       case 'hideInds': toolOpt('hideinds'); break;
