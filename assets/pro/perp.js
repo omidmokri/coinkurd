@@ -1,4 +1,4 @@
-/* entekhab.net — /market/: perpetual futures. <BASE>_PERP is Binance's USDⓈ-M perpetual BASEUSDT: every coin there,
+/* entekhab.net — /market/: perpetual futures. Author: Omid Dabbaghchi Mokri. <BASE>_PERP is Binance's USDⓈ-M perpetual BASEUSDT: every coin there,
    and the gold, silver, oil, index and share contracts Binance lists the same way.
      past    the site's own store (data/ohlc/<BASE>_PERP, scripts/ohlc_store.py: Binance's public archive) for the
              contracts kept there, on 1h, 4h, 1d and 1w, back to each contract's first day
@@ -276,10 +276,27 @@
 
   /* ---------------------------------------------------------------- prices for lists */
   var WATCH = [], WP = null, watch0 = P.tickers.watch;
+  /* change in lists from the open of the current UTC day, as TradingView shows it for Binance perpetuals; the
+     ticker only gives 24-hour figures, so each contract's daily candle supplies the day's open (Omid Dabbaghchi Mokri) */
+  var PDAY = {};
+  function dayOf(s, base) {
+    var D = PDAY[s] = PDAY[s] || {}, t0 = Date.now() - Date.now() % 864e5;
+    if (D.t === t0) return D;
+    if (!D.ask || Date.now() - D.ask > 6e4) {
+      D.ask = Date.now();
+      P.ifUp(HOST, function () { return P.getJSON(FAPI + 'klines?symbol=' + base + 'USDT&interval=1d&limit=1', 10000); }).then(function (a) {
+        var k = Array.isArray(a) && a[a.length - 1]; if (!k || !(+k[1] > 0)) return;
+        D.t = +k[0]; D.o = +k[1]; D.h = +k[2]; D.l = +k[3];
+      }, function () { });
+    }
+    return null;
+  }
   function put(x) {
     var m = /^([A-Z0-9]{1,12})USDT$/.exec(x && x.symbol || ''); if (!m) return;
     var s = m[1] + '_PERP'; if (WATCH.indexOf(s) < 0) return;
-    P._tkPut(s, { c: +x.lastPrice, o: +x.openPrice, h: +x.highPrice, l: +x.lowPrice, q: +x.quoteVolume || 0, src: HOST });
+    var c = +x.lastPrice, D = dayOf(s, m[1]);
+    if (D && c > 0) { D.h = Math.max(D.h, c); D.l = Math.min(D.l, c); return void P._tkPut(s, { c: c, o: D.o, h: D.h, l: D.l, q: +x.quoteVolume || 0, src: HOST }); }
+    P._tkPut(s, { c: c, o: +x.openPrice, h: +x.highPrice, l: +x.lowPrice, q: +x.quoteVolume || 0, src: HOST });
   }
   function prices() {
     if (!WATCH.length || document.hidden) return;
