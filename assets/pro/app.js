@@ -2204,10 +2204,33 @@
     f.onsubmit = function (e) { e.preventDefault(); read(); closeModal(); var out = tb.map(function (r) { return r.map(function (v) { return String(v || '').slice(0, 60); }); }); mutate(sym, function (L) { L.forEach(function (x) { if (x.id === dd.id) { x.s = Object.assign({}, x.s || {}, { tb: out }); } }); }); };
     $('[data-x]', f).onclick = closeModal; modal(T('t_table'), f);
   }
+  /* TradingView writes a text drawing's words right on the chart: a box opens where the words stand, with the old words
+     selected, and the chart behind it stays as it is. Enter or a click elsewhere keeps the words, Shift+Enter starts
+     a new line, Esc leaves them as they were (Omid Dabbaghchi Mokri) */
   function editText(dd) {
     if (dd.k === 'table') return editTable(dd);
-    var sym = active().cfg.sym;
-    ask(T('editText'), (dd.s && dd.s.x) || '', function (v) { mutate(sym, function (L) { L.forEach(function (x) { if (x.id === dd.id) { x.s = x.s || {}; x.s.x = v.slice(0, 120); } }); }); }, T('textPh'));
+    var cell = active(), sym = cell.cfg.sym, D = cell.drawer, s = dd.s || {};
+    function save(v) { mutate(sym, function (L) { L.forEach(function (x) { if (x.id === dd.id) { x.s = x.s || {}; x.s.x = v.slice(0, 120); } }); }); }
+    if (dd.pn) D = D.kids.filter(function (k) { return k.o.pn === dd.pn; })[0] || D;
+    var pn = D.pane(), q = dd.pts && dd.pts[0] ? D.toPx(dd.pts[0]) : null, q2 = dd.pts && dd.pts[1] ? D.toPx(dd.pts[1]) : null, at = null;
+    if (dd.k === 'atext') at = { x: (s.fx != null ? s.fx : 0.1) * pn.w, y: (s.fy != null ? s.fy : 0.1) * pn.h, ax: 'l', ay: 't' };
+    else if (q && q.x != null && q.y != null) at = dd.k === 'note' ? { x: q.x + 12, y: q.y - 10, ax: 'l', ay: 'm' } : dd.k === 'pin' ? { x: q.x + 12, y: q.y - 20, ax: 'l', ay: 'm' }
+      : dd.k === 'signpost' ? { x: q.x, y: q.y - 37, ax: 'c', ay: 'b' } : dd.k === 'comment' ? { x: q.x, y: q.y - 12, ax: 'l', ay: 'b' }
+      : dd.k === 'callout' ? (q2 && q2.x != null && q2.y != null ? { x: q2.x, y: q2.y, ax: 'c', ay: 'm' } : null) : { x: q.x, y: q.y, ax: 'l', ay: 'm' };
+    if (!at || !cell.box) return ask(T('editText'), s.x || '', save, T('textPh'));
+    var lw = 0; try { var lp = D.o.chart.priceScale('left'); lw = lp && lp.width ? lp.width() : 0; } catch (e) { }
+    var fs = Math.max(10, Math.min(40, +s.fs || 14)), ta = h('<textarea class="pm-inedit" rows="1" maxlength="120" spellcheck="false" dir="auto"></textarea>');
+    ta.value = s.x || ''; ta.placeholder = T('textPh');
+    ta.style.left = (lw + at.x) + 'px'; ta.style.top = (pn.top + at.y) + 'px'; ta.style.fontSize = fs + 'px';
+    ta.style.color = s.tc || s.c || '#f7931a'; ta.style.fontWeight = s.bo ? '700' : ''; ta.style.fontStyle = s.ti ? 'italic' : '';
+    ta.style.transform = 'translate(' + (at.ax === 'c' ? '-50%' : '0') + ',' + (at.ay === 'm' ? '-50%' : at.ay === 'b' ? '-100%' : '0') + ')';
+    function fit() { ta.style.height = 'auto'; ta.style.width = 'auto'; var lines = ta.value.split('\n'), lg = Math.max.apply(null, lines.map(function (x) { return x.length; }).concat([(ta.placeholder || '').length, String(s.x || T('t_' + dd.k) || '').length])); ta.style.width = Math.min(420, Math.max(40, lg * fs * 0.62 + 12)) + 'px'; ta.style.height = ta.scrollHeight + 'px'; }
+    var done = false;
+    function fin(keep) { if (done) return; done = true; var v = ta.value.replace(/\s+$/, ''); ta.remove(); if (keep && v !== (s.x || '')) save(v); }
+    ta.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); fin(true); } else if (e.key === 'Escape') { e.preventDefault(); fin(false); } });
+    ta.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    ta.addEventListener('input', fit); ta.addEventListener('blur', function () { fin(true); });
+    cell.box.appendChild(ta); fit(); setTimeout(function () { if (!done) { ta.focus(); ta.select(); } }, 0);
   }
 
   /* ================================================================ the workspace */
