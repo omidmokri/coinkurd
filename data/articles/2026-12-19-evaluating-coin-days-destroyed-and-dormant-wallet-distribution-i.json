@@ -1,0 +1,697 @@
+{
+ "slug": "2026-12-19-evaluating-coin-days-destroyed-and-dormant-wallet-distribution-i",
+ "date": "2026-12-19",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-19T18:02:20+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-18",
+   "close": 45741.63,
+   "chg_1d": 2.0,
+   "chg_1w": -2.6,
+   "chg_1m": -27.47,
+   "chg_1y": -46.51,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-18",
+   "close": 1515.79,
+   "chg_1d": 5.43,
+   "chg_1w": 4.56,
+   "chg_1m": -14.71,
+   "chg_1y": -46.41,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     1
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10,
+     11
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     12,
+     13,
+     14
+    ],
+    [
+     12,
+     1
+    ],
+    [
+     12,
+     1
+    ],
+    [
+     12,
+     1
+    ]
+   ],
+   [
+    [],
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    1
+   ],
+   [],
+   [
+    1
+   ]
+  ],
+  "mistakes": [
+   [],
+   [
+    4
+   ]
+  ],
+  "terms": [
+   [],
+   []
+  ],
+  "calcs": [
+   [
+    [
+     {
+      "expr": "(47437.54 - 42450) ÷ 42450 × 100",
+      "result": "11.75",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "45741.63 × 2.0 ÷ 100",
+      "result": "914.83",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(45741.63 - 42450) ÷ 45741.63 × 100",
+      "result": "7.20",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1.5 ÷ 100",
+      "result": "1500",
+      "given": {
+       "hypothetical account (USD)": 100000.0,
+       "risk per trade (%)": 1.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1500 ÷ (45741.63 - 42450)",
+      "result": "0.4557",
+      "given": {
+       "hypothetical account (USD)": 100000.0,
+       "risk per trade (%)": 1.5
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Evaluating Coin Days Destroyed and Dormant Wallet Distribution in Market Drawdowns",
+   "dek": "A technical guide for professional traders on measuring dormant supply movement and identifying structural market dynamics during volatility.",
+   "sections": [
+    {
+     "h": "1. The $47K Relief Rally vs. Dormant Wallet Reactivation",
+     "t": [
+      "Bitcoin experienced a price recovery reaching $47,437.54 on Coinbase after bouncing from a weekly low of $42,450 recorded on December 16. Institutional spot exchange-traded funds registered $12.55 million in daily net inflows, breaking a preceding period of $1.15 billion in outflows.",
+      "Further caution stems from the reactivation of long-dormant addresses. Six lawsuit-tagged wallets created in 2016 blocks suddenly emptied their entire holdings. Concurrently, community debates led by Cobra—followed by 46,700 users on X—focused on the future of Satoshi Nakamoto's 1.1 million Bitcoin stash, while institutional entities like BlackRock hold over 3.8 million Bitcoin. Macro headwinds also persisted as the Bank of Japan raised its interest rate by 25 basis points to 1.50%."
+     ]
+    },
+    {
+     "h": "2. Understanding Coin Days Destroyed (CDD) and Age-Weighted Supply",
+     "t": [
+      "Traditional network metrics assess blockchain activity using raw transaction volume. This approach treats every coin equally regardless of how long it remained idle. A coin transferred ten minutes after creation creates the same volume footprint as a coin transferred after remaining stationary for five years, obscuring market conviction.",
+      "Coin Days Destroyed (CDD) addresses this limitation by incorporating holding time into volume calculations. One coin day accumulates whenever one unit of cryptocurrency remains unmoved in an address for twenty-four hours. When that coin is spent in a transaction, its accumulated coin days are destroyed.",
+      "High aggregate CDD values indicate that long-term holders and early network participants are moving supply. Satoshi Nakamoto introduced Bitcoin in a 2008 white paper before releasing its open-source code in 2009. Tracking age-weighted volume metrics enables traders to determine whether price recoveries are supported by patient capital or diluted by old supply entering circulation."
+     ]
+    },
+    {
+     "h": "3. Peer-Reviewed Evidence on On-Chain Velocity and Asset Returns",
+     "t": [
+      "Academic literature demonstrates that network transactional activity and user demand play a fundamental role in cryptocurrency valuation. An analysis of time-series data from 2009 to 2015 demonstrated that market forces and user attractiveness dictate long-term price formation rather than traditional macro-financial variables.",
+      "An empirical study confirmed that Bitcoin returns are driven primarily by popularity, media sentiment, and total number of transactions. Furthermore, research highlighted how price-security feedback loops create boom and bust cycles unconnected to fundamentals.",
+      "Analyzing dormant supply distribution requires understanding structural shifts in network participants. Research showed that the illegal share of bitcoin activity declines with mainstream interest in bitcoin. An analysis of 1469 cryptocurrencies revealed that key statistical properties follow stable neutral evolutionary models. Finally, a comprehensive review covering 146 research papers noted that the tendency of financial institutions to include cryptocurrencies in their portfolios has accelerated."
+     ]
+    },
+    {
+     "h": "4. Constructing Spent Volume Age Bands (SVAB) to Detect Overhang",
+     "t": [
+      "To translate raw CDD into trade execution filters, technical analysts construct Spent Volume Age Bands (SVAB). SVAB separates daily spent volume into distinct temporal cohorts, such as 1 to 3 months, 6 to 12 months, 2 to 3 years, and over 5 years.",
+      "Monitoring cohort breakdown allows traders to distinguish between internal wallet rebalancing by active funds and structural selling by dormant entities. When relief rallies coincide with expanding volume in cohorts older than 3 years, sell-side supply overhead typically caps price upside.",
+      "For example, identifying address groups—such as the six 2016 lawsuit-tagged wallets that emptied—allows risk managers to isolate specific event-driven supply transfers from broader retail accumulation trends."
+     ]
+    },
+    {
+     "h": "5. Worked Example: Analyzing Today's BTC On-Chain Metrics at $45.7K",
+     "t": [
+      "The daily close price for BTCUSDT on Binance on December 18, 2026, was $45,741.63, reflecting a 2.0% daily gain. On the same day, ETHUSDT closed at $1,515.79 with a 5.43% gain, backed by $47.83 million in weekly spot ETF inflows.",
+      "The daily gain of 2.0% at the $45,741.63 close represents an absolute price shift of $914.83 USD. To establish a protective risk barrier, the trader measures the distance from the $45,741.63 close to the December 16 weekly low of $42,450.",
+      "Calculating the allowed risk budget based on 1.5% of the hypothetical account yields $1,500 USD.",
+      "This sizing ensures total portfolio loss remains strictly within pre-defined boundaries if market prices break down past key support levels."
+     ]
+    },
+    {
+     "h": "6. Risk Management Checklist and Misinterpretation Pitfalls",
+     "t": [
+      "Traders must evaluate dormant wallet movements alongside broader market structure metrics to avoid false positional bias during market drawdowns.",
+      "Derivatives positioning provides vital context: market rebounds occurring alongside massive open interest contractions—such as the $23 billion decline across CME and Binance—indicate short-covering rallies rather than fresh spot buying.",
+      "High annualized realized volatility, which reached 62.7% over the seven-day period, requires wider stop-loss margins and lower leverage to avoid premature liquidation during intraday swings."
+     ]
+    }
+   ],
+   "checklist": [
+    "Cross-reference aggregate Coin Days Destroyed spikes with Spent Volume Age Bands to identify the age cohort of moving coins.",
+    "Verify whether price rebounds are accompanied by expanding futures open interest or derivatives leverage contraction.",
+    "Calculate volatility-scaled position sizing using historical swing lows to cap maximum trade risk.",
+    "Monitor spot exchange turnover and ETF net flows to confirm institutional participation levels."
+   ],
+   "mistakes": [
+    "Treating raw transaction volume spikes as buying pressure without checking age-weighted distribution metrics like CDD.",
+    "Assuming dormant wallet transfers immediately lead to exchange dumping without verifying destination script types."
+   ],
+   "terms": [
+    [
+     "Coin Days Destroyed",
+     "A metric calculated by multiplying a transaction's coin volume by the number of days those coins remained unspent."
+    ],
+    [
+     "Spent Volume Age Bands",
+     "An on-chain classification framework that groups spent transaction output volumes by the age of the coins."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "ارزیابی «روزهای کوین نابودشده» و توزیع کیف‌پول‌های غیرفعال در افت‌های بازار",
+   "dek": "یک راهنمای فنی برای معامله‌گران حرفه‌ای در زمینه سنجش حرکت عرضه غیرفعال و شناسایی دینامیک‌های ساختاری بازار در هنگام نوسانات.",
+   "sections": [
+    {
+     "h": "۱. رالی احیای ۴۷ هزار دلاری در برابر فعال‌سازی مجدد کیف‌پول‌های غیرفعال",
+     "t": [
+      "پادکوین (Bitcoin) پس از بازگشت از کف هفتگی ۴۲,۴۵۰ دلار در ۱۶ دسامبر، به بازابی قیمتی دست یافت و در Coinbase به ۴۷,۴۳۷.۵۴ دلار رسید. صندوق‌های قابل معامله در بورس (ETF) اسپات نهادی، ۱۲.۵۵ میلیون دلار ورود خالص روزانه ثبت کردند که دوره قبلی خروج ۱.۱۵ میلیارد دلاری سرمایه را شکست.",
+      "احتیاط بیشتر ناش از فعال‌سازی مجدد آدرس‌های طویل‌المدت غیرفعال است. شش کیف‌پول علامت‌گذاری‌شده پرونده قضایی که در بلوک‌های ۲۰۱۶ ساخته شده بودند، ناگهان کل موجودی خود را خالی کردند. هم‌زمان، بحث‌های جامعه کاربران به رهبری Cobra — که ۴۶,۷۰۰ دنبال‌کننده در X دارد — بر آینده ذخیره ۱.۱ میلیون بیت‌کوینی Satoshi Nakamoto متمرکز بود، در حالی که نهادهای سازمانی مانند BlackRock بیش از ۳.۸ میلیون بیت‌کوین در اختیار دارند. بادهای مخالف کلان اقتصادی نیز ادامه داشت زیرا بانک مرکزی ژاپن نرخ بهره خود را با ۲۵ نقطه پایه افزایش داد و به ۱.۵۰٪ رساند."
+     ]
+    },
+    {
+     "h": "۲. درک «روزهای کوین نابودشده» (CDD) و عرضه‌ی وزن‌داده‌شده با سن",
+     "t": [
+      "معیارهای سنتی شبکه، فعالیت بلاک‌چین را با استفاده از حجم خام تراکنش‌ها ارزیابی می‌کنند. این رویکرد با هر کوین بدون توجه به مدت زمان راکد ماندن آن یکسان رفتار می‌کند. کوینی که ده دقیقه پس از ایجاد منتقل می‌شود، ردپای حجمی یکسانی با کوینی ایجاد می‌کند که پس از پنج سال راکد بودن منتقل شده است، که این امر باور واقعی بازار را پنهان می‌سازد.",
+      "شاخص «روزهای کوین نابودشده» (CDD) با افزودن مدت زمان نگهداری به محاسبات حجم، این محدودیت را برطرف می‌کند. هرگاه یک واحد ارز دیجیتال به مدت بیست و چهار ساعت در یک آدرس بدون حرکت بماند، یک روز-کوین انباشته می‌شود. زمانی که آن کوین در یک تراکنش خرج می‌شود، روزهای کوین انباشته‌شده آن «نابود» یا سوزانده می‌شوند.",
+      "مقادیر بالای CDD کل نشان می‌دهد که دارندگان بلندمدت و مشارکتی‌کنندگان اولیه شبکه در حال جابه‌جایی عرضه هستند. Satoshi Nakamoto بیت‌کوین را در یک مقاله سفید (Whitepaper) در سال ۲۰۰۸ معرفی کرد و سپس کد متن‌باز آن را در سال ۲۰۰۹ منتشر نمود. ردگیری معیارهای حجم وزن‌داده‌شده با سن به معامله‌گران اجازه می‌دهد تعیین کنند آیا بازیابی‌های قیمت توسط سرمایه صبور پشتیبانی می‌شوند یا با ورود عرضه‌های قدیمی به گردش، تضعیف می‌گردند."
+     ]
+    },
+    {
+     "h": "۳. شواهد علمی داوری‌شده در مورد سرعت درون‌زنجیره‌ای و بازده دارایی‌ها",
+     "t": [
+      "ادبیات آکادمیک نشان می‌دهد که فعالیت تراکنشی شبکه و تقاضای کاربران نقشی بنیادی در ارزش‌گذاری ارزهای دیجیتال ایفا می‌کنند. تحلیل داده‌های سری زمانی از ۲۰۰۹ تا ۲۰۱۵ نشان داد که نیروهای بازار و جذابیت برای کاربران، به جای متغیرهای کلان مالی سنتی، شکل‌گیری قیمت در بلندمدت را تعیین می‌کنند.",
+      "یک مطالعه تجربی تایید کرد که بازده بیت‌کوین عمدتاً تحت تاثیر محبوبیت، سنتیمنت رسانه‌ای و تعداد کل تراکنش‌ها قرار دارد. علاوه بر این، تحقیقات نشان دادند چگونه بازخوردهای قیمت-امنیت دوره‌های رونق و رکودی ایجاد می‌کنند که به مولفه‌های بنیادی وابسته نیستند.",
+      "تحلیل توزیع عرضه‌های غیرفعال مستلزم درک تغییرات ساختاری در مشارکتی‌کنندگان شبکه است. تحقیقات نشان داد سهم غیرقانونی فعالیت‌های بیت‌کوین با افزایش توجه عموم به بیت‌کوین کاهش می‌یابد. تحلیلی بر ۱۴۶۹ ارز دیجیتال نشان داد که ویژگی‌های آماری کلیدی از مدل‌های تکاملی خنثی و باثبات پیروی می‌کنند. در نهایت، یک مرور جامع شامل ۱۴۶ مقاله پژوهشی اشاره کرد که تمایل نهادهای مالی به گنجاندن ارزهای دیجیتال در سبد دارایی‌هایشان شتاب گرفته است."
+     ]
+    },
+    {
+     "h": "۴. ساخت باندهای سنی حجم خرج‌شده (SVAB) برای تشخیص مازاد عرضه",
+     "t": [
+      "برای تبدیل CDD خام به فیلترهای اجرای معامله، تحلیل‌گران تکنیکال «باندهای سنی حجم خرج‌شده» (SVAB) را می‌سازند. SVAB حجم خرج‌شده روزانه را به گروه‌های زمانی مجزا تفکیک می‌کند، مانند ۱ تا ۳ ماه، ۶ تا ۱۲ ماه، ۲ تا ۳ سال، و بالای ۵ سال.",
+      "پایش تفکیک گروه‌ها به معامله‌گران اجازه می‌دهد بین متعادل‌سازی داخلی کیف‌پول‌ها توسط صندوق‌های فعال و فروش ساختاری توسط نهادهای غیرفعال تمایز قائل شوند. زمانی که رالی‌های احیا با افزایش حجم در گروه‌های سنی قدیمی‌تر از ۳ سال هم‌زمان می‌شود، مازاد عرضه در سمت فروش معمولاً سقف رشد قیمت را می‌بندد.",
+      "به عنوان مثال، شناسایی گروه‌های آدرس — مانند شش کیف‌پول علامت‌گذاری‌شده پرونده قضایی ۲۰۱۶ که خالی شدند — به مدیران ریسک اجازه می‌دهد انتقال‌های عرضه ناشی از رویدادهای خاص را از روندهای گسترده‌تر انباشت توسط معامله‌گران خرد تفکیک کنند."
+     ]
+    },
+    {
+     "h": "۵. نمونه عملی: تحلیل معیارهای درون‌زنجیره‌ای امروز BTC در قیمت ۴۵.۷ هزار دلار",
+     "t": [
+      "قیمت بسته شدن روزانه برای BTCUSDT در Binance در ۱۸ دسامبر ۲۰۲۶ برابر با ۴۵,۷۴۱.۶۳ دلار بود که نشان‌دهنده ۲.۰٪ سود روزانه است. در همان روز، ETHUSDT در قیمت ۱,۵۱۵.۷۹ دلار با ۵.۴۳٪ سود بسته شد که با ۴۷.۸۳ میلیون دلار ورود هفتگی سرمایه به ETFهای اسپات پشتیبانی می‌شد.",
+      "سود روزانه ۲.۰٪ در قیمت پایانی ۴۵,۷۴۱.۶۳ دلار، تغییر قیمت مطلقی معادل ۹۱۴.۸۳ دلار آمریکا را نشان می‌دهد. برای ایجاد یک سد ریسک محافظتی، معامله‌گر فاصله قیمت پایانی ۴۵,۷۴۱.۶۳ دلار تا کف هفتگی ۴۲,۴۵۰ دلاری ۱۶ دسامبر را اندازه می‌گیرد.",
+      "محاسبه بودجه ریسک مجاز بر اساس ۱.۵٪ از یک حساب فرضی، رقم ۱,۵۰۰ دلار آمریکا را به دست می‌دهد.",
+      "این حجم‌سنجی تضمین می‌کند که در صورت شکستن سطوح حمایتی کلیدی توسط قیمت‌های بازار، زیان کل سبد دارایی دقیقاً در محدوده مرزهای از پیش تعیین‌شده باقی می‌ماند."
+     ]
+    },
+    {
+     "h": "۶. چک‌لیست مدیریت ریسک و تله‌های تفسیر نادرست",
+     "t": [
+      "معامله‌گران باید حرکات کیف‌پول‌های غیرفعال را در کنار معیارهای ساختاری گسترده‌تر بازار ارزیابی کنند تا از سوگیری موقعیتی نادرست در هنگام افت‌های بازار جلوگیری نمایند.",
+      "موقعیت‌یابی در بازار مشتقات بافت حیاتی فراهم می‌کند: بازگشت‌های بازار که هم‌زمان با انقباض شدید موقعیت‌های باز (Open Interest) رخ می‌دهند — مانند کاهش ۲۳ میلیارد دلاری در CME و Binance — نشان‌دهنده رالی‌های ناشی از پوشش موقعیت‌های شورت (Short-covering) هستند تا خرید جدید در بازار اسپات.",
+      "نوسان‌پذیری محقق‌شده سالانه بالا، که در دوره هفت روزه به ۶۲.۷٪ رسید، مستلزم حاشیه‌های حد ضرر (Stop-Loss) فراخ‌تر و اهرم (Leverage) پایین‌تر است تا از نقد شدن (Liquidation) زودرس در طول نوسانات میان‌روزی جلوگیری شود."
+     ]
+    }
+   ],
+   "checklist": [
+    "تطبیق جهش‌های شاخص کل «روزهای کوین نابودشده» با «باندهای سنی حجم خرج‌شده» برای شناسایی گروه سنی کوین‌های در حال حرکت.",
+    "تایید اینکه آیا بازگشت‌های قیمتی با افزایش موقعیت‌های باز فیوچرز همراه هستند یا انقباض اهرم مشتقات.",
+    "محاسبه حجم موقعیت مقیاس‌شده با نوسانات با استفاده از کف‌های قیمتی تاریخی برای محدود کردن حداکثر ریسک معامله.",
+    "پایش گردش معاملات صرافی‌های اسپات و جریان خالص ETFها برای تایید سطح مشارکت نهادهای مالی."
+   ],
+   "mistakes": [
+    "برخورد با جهش‌های حجم خام تراکنش‌ها به عنوان فشار خرید، بدون بررسی معیارهای توزیع وزن‌داده‌شده با سن مانند CDD.",
+    "فرض اینکه انتقال از کیف‌پول‌های غیرفعال بلافاصله منجر به فروش در صرافی‌ها می‌شود، بدون تایید انواع اسکریپت مقصد."
+   ],
+   "terms": [
+    [
+     "Coin Days Destroyed",
+     "معیاری که از ضرب حجم کوین‌های یک تراکنش در تعداد روزهایی که آن کوین‌ها خرج‌نشده باقی مانده‌اند، محاسبه می‌شود."
+    ],
+    [
+     "Spent Volume Age Bands",
+     "یک چارچوب طبقه‌بندی درون‌زنجیره‌ای که خروجی‌های حجم تراکنش‌های خرج‌شده را بر اساس سن کوین‌ها گروه‌بندی می‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "هەڵسەنگاندنی ڕۆژە تێکشکێندراوەکانی کۆین (CDD) و دابەشبوونی وڵاتە مۆڵدراوەکان لە کاتی دابەزینی بازاڕدا",
+   "dek": "ڕێنمایییەکی تەکنیکی بۆ بازرگانانی پیشەگەر لەسەر پێوانی جووڵەی خستنەڕووی مۆڵدراو و دەستنیشانکردنی دینامیکی پێکهاتەییی بازاڕ لە کاتی بەرزوبەزمیی نرخدا.",
+   "sections": [
+    {
+     "h": "١. بەرزبوونەوەی قەرەبووکردنەوە لە $47K لە بەرامبەر چالاکبوونەوەی وڵاتە مۆڵدراوەکان",
+     "t": [
+      "پاش هەڵبەزینەوە لە نزمترین ئاستی هەفتانەی $42,450 کە لە ١٦ی کانوونی یەکەمدا تۆمار کرابوو، Bitcoin بەرزبوونەوەی لە نرخدا بەخۆیەوە بینی و گەیشتە $47,437.54 لە Coinbase. سندوقەکانی ئاڵوگۆڕی ڕاستەوخۆ (spot ETF)ی دامەزراوەیی $12.55 million ڕژانی پاکی ڕۆژانەیان تۆمار کرد، کە قۆناغی پێشووتری سەرمایەچوونەدەروەی $1.15 billionی بڕی.",
+      "وریاکاریی زیاتر لە چالاکبوونەوەی ئەو ناونیشانانەوە سەرچاوە دەگرێت کە بۆ ماوەیەکی درێژ مۆڵدرابوون. شەش وڵاتی دەستنیشانکراو بە سکاڵای یاسایی کە لە بلۆکەکانی 2016 دروست کرابوون، بە شێوەیەکی لەناکاوی تەواوی داراییەکانیان بەتاڵ کردەوە. لە هەمان کاتدا، وتووێژەکانی کۆمەڵگە بە ڕابەرایەتی Cobra—کە 46,700 بەکارهێنەر لە X شوێنی کەوتوون—سەرنجیان خستە سەر داهاتووی کۆگای 1.1 millionی Bitcoinی Satoshi Nakamoto، لە کاتێکدا دامەزراوەکانی وەک BlackRock زیاتر لە 3.8 millionی Bitcoinیان بەدەستەوەیە. ئاستەنگە ماکرۆییەکانیش بەردەوام بوون بەهۆی ئەوەی Bank of Japan ڕێژەی سوودی بە بڕی 25 خاڵی بنەڕەتی بەرزکردەوە بۆ 1.50%."
+     ]
+    },
+    {
+     "h": "٢. تێگەیشتن لە ڕۆژە تێکشکێندراوەکانی کۆین (CDD) و خستنەڕووی گرانکراو بە تەمەن",
+     "t": [
+      "پێوەرە نەریتییەکانی تۆڕ بەکارهێنانی قەبارەی خاوی مامەڵەکان دەکەنە بنەما بۆ هەڵسەنگاندنی چالاکیی بڵۆکچەین. ئەم ڕێبازە مامەڵە لەگەڵ هەر کۆینێکدا بە هەمان شێوە دەکات بێ گوێدانە ئەوەی چی بڕە کاتێک بێچالاک ماوەتەوە. کۆینێک کە دە خولەک دوای دروستبوونی دەگوازرێتەوە، هەمان شوێنپێی قەبارە دروست دەکات کە کۆینێک دوای پێنج ساڵ بێجۆڵە مانەوە دەیکات، کە ئەمەش دەربڕی متمانەی بازاڕ لێڵ دەکات.",
+      "پێوەری Coin Days Destroyed (CDD) ڕووبەڕووی ئەم سنووردارییە دەبێتەوە بە ڕەچاوکردنی کاتی هێشتنەوە لە هەژمارکردنی قەبارەدا. یەک ڕۆژی کۆین (coin day) کاتێک کۆدەبێتەوە کە یەک یەکەی دراوی دیجیتاڵی بۆ ماوەی بیست و چوار کاتژمێر لە ناونیشانێکدا بە بێجۆڵەیی بمێنێتەوە. کاتێک ئەو کۆینە لە مامەڵەیەکدا خەرج دەکرێت، ڕۆژە کۆکراوەکانی ئەو کۆینە تێکدەشکێندرێن.",
+      "بەها بەرزە کۆکراوەکانی CDD ئاماژەن بۆ ئەوەی کە هێڵەرەوە درێژخایەنەکان و بەشداربووە سەرەتاییەکانی تۆڕەکە سەرمایە دەجووڵێنن. Satoshi Nakamoto لە پەڕەی سپیی 2008دا Bitcoinی ناساند پێش ئەوەی کۆدی سەرچاوەکراوەی لە 2009دا بڵاوبکاتەوە. بەدواداچوونی پێوەرەکانی قەبارەی گرانکراو بە تەمەن ڕێگە بە بازرگانان دەدات دیاری بکەن ئایا بەرزبوونەوەی نرخ بە سەرمایەی بەئارام پاڵپشتی دەکرێت یان بە دراوی کۆن کە دێتە سووڕانەوەوە کاڵ دەبێتەوە."
+     ]
+    },
+    {
+     "h": "٣. بەڵگەی هەڵسەنگێندراو لەلایەن هاوڕێیان لەسەر خێرایی ئۆن-چەین و گەڕانەوەی داراییەکان",
+     "t": [
+      "ئەدەبیاتی ئەکادیمی دەریخستووە کە چالاکیی مامەڵەی تۆڕ و داواکاری بەکارهێنەران ڕۆڵێکی سەرەکی دەگێڕن لە بەهادانی دراوە دیجیتاڵییەکاندا. شیکارییەک بۆ داتاکانی زنجیرەی کات لە 2009 تا 2015 دەریخست کە هێزەکانی بازاڕ و ڕاکێشانی بەکارهێنەران شێوازی دروستبوونی نرخی درێژخایەن دیاری دەکەن، نەەک گۆڕاوە ماکرۆ-داراییە نەریتییەکان.",
+      "توێژینەوەیەکی ئەزموونی پشتڕاستی کردەوە کە گەڕانەوەکانی Bitcoin بە پلەی یەکەم لەلایەن ناوبانگ، هەستی میدیایی و ژمارەی گشتیی مامەڵەکانەوە ئاڕاستە دەکرێن. سەرەڕای ئەوەش، توێژینەوەکە تیشکی خستە سەر ئەوەی چۆن ئەڵقەکانی وەڵامدانەوەی نرخ-ئاسایش خولی پەرەسەندن و داڕمان دروست دەکەن کە پەیوەندییان بە بنەماکانەوە نییە.",
+      "شیکردنەوەی دابەشبوونی خستنەڕووی مۆڵدراو پێویستی بە تێگەیشتن لە گۆڕانکارییە پێکهاتەیییەکانی بەشداربووانی تۆڕ هەیە. توێژینەوەکان دەریانخستووە کە بەشی نەگونجاو لەگەڵ یاسای چالاکییەکانی بیتکۆین لەگەڵ زیادبوونی سەرنجی گشتی بۆ بیتکۆین کەمدەبێتەوە. شیکارییەک بۆ 1469 دراوی دیجیتاڵی ئاشکرای کرد کە تایبەتمەندییە ئامارییە سەرەکییەکان شوێن مۆدێلە گەشەسەندوو بەئاگاکانی جێگیر دەکەون. لە کۆتاییدا، پێداچوونەوەیەکی گشتگیر کە 146 پەڕەی توێژینەوەی دەگرتەوە، ئاماژەی بەوە کرد کە ئارەزووی دامەزراوە داراییەکان بۆ تێکەڵکردنی دراوە دیجیتاڵییەکان لە پۆرتفۆلیۆکانیاندا خێراتر بووە."
+     ]
+    },
+    {
+     "h": "٤. دروستکردنی کەرتی تەمەنی قەبارەی خەرجکراو (SVAB) بۆ دەستنیشانکردنی زۆری خستنەڕوو",
+     "t": [
+      "بۆ وەرگێڕانی CDDی خاو بۆ فلتەرەکانی جێبەجێکردنی بازرگانی، شیکەرەوە تەکنیکییەکان کەرتی تەمەنی قەبارەی خەرجکراو (SVAB) دروست دەکەن. SVAB قەبارەی خەرجکراوی ڕۆژانە دەکاتە گرووپی کاتیی جیاوازەوە، وەک ١ تا ٣ مانگ، ٦ تا ١٢ مانگ، ٢ تا ٣ ساڵ، و زیاتر لە ٥ ساڵ.",
+      "چودێریکردنی دابەشبوونی گرووپەکان ڕێگە بە بازرگانان دەدات جیاوازی بکەن لە نێوان هاوسەنگکردنەوەی ناوخۆیی وڵاتەکان لەلایەن سندوقە چالاکەکانەوە و فڕۆشتنی پێکهاتەیی لەلایەن لایەنە مۆڵدراوەکانەوە. کاتێک بەرزبوونەوەی قەرەبووکردنەوە هاوکات دەبێت لەگەڵ فراوانبوونی قەبارە لە گرووپەکانی کۆنتر لە ٣ ساڵ، بەربەستی خستنەڕووی لایەنی فڕۆشتن بە شێوەیەکی ئاسایی ئاستی بەرزبوونی نرخ دەبەستێتەوە.",
+      "بۆ نموونە، دەستنیشانکردنی گرووپی ناونیشانەکان—وەک ئەو شەش وڵاتەی ساڵی 2016 کە بە سکاڵای یاسایی دەستنیشان کرابوون و بەتاڵ کران—ڕێگە بە بەڕێوەبەرانی مەترسی دەدات گواستنەوەی خستنەڕووی تایبەت بە ڕووداوەکان جیا بکەنەوە لە ڕەوتی گشتیی کۆکردنەوەی وردە-بازرگانان."
+     ]
+    },
+    {
+     "h": "٥. نموونەی کارپێکراو: شیکردنەوەی پێوەرەکانی ئۆن-چەینی BTCی ئەمڕۆ لە $45.7Kدا",
+     "t": [
+      "نرخی داخرانی ڕۆژانە بۆ BTCUSDT لە Binance لە ١٨ی کانوونی یەکەم، 2026، بریتی بوو لە $45,741.63، کە ڕەنگدانەوەی قازانجی ڕۆژانەی 2.0% بوو. لە هەمان ڕۆژدا، ETHUSDT بە $1,515.79 داخرا بە قازانجی 5.43%، کە پاڵپشتی کرابوو بە $47.83 million لە ڕژانی هەفتانەی spot ETF.",
+      "قازانجی ڕۆژانەی 2.0% لە داخرانی $45,741.63دا نوێنەرایەتی گۆڕانکاریی ڕەهای نرخ دەکات بە بڕی $914.83 USD. بۆ دامەزراندنی بەربەستێکی پاراستنی مەترسی، بازرگانەکە دووری لە داخرانی $45,741.63 تا نزمترین ئاستی هەفتانەی ١٦ی کانوونی یەکەم کە $42,450 بوو دەپێوێت.",
+      "هەژمارکردنی بودجەی مەترسیی ڕێگەپێدراو لەسەر بنەمای 1.5%ی هەژماری گریمانەیی، بڕی $1,500 USD دەبەخشێت.",
+      "ئەم قەبارەبەندییە دڵنیایی دەدات کە زیانی گشتیی پۆرتفۆلیۆ بە تەواوی لە ناو سنوورە پێشوەختە دیاریکراوەکاندا دەمێنێتەوە ئەگەر نرخەکانی بازاڕ بەربەستە سەرەکییەکانی پاڵپشتی بشکێنن."
+     ]
+    },
+    {
+     "h": "٦. لیستی پشکنینی بەڕێوەبردنی مەترسی و هەڵەکانی هەڵتێگەیشتن",
+     "t": [
+      "بازرگانان دەبێت جووڵەی وڵاتە مۆڵدراوەکان لەگەڵ پێوەرە گشتییەکانی پێکهاتەی بازاڕدا هەڵبەسەنگێنن بۆ ئەوەی دوور بن لە هەڵوێستی هەڵەی پێگەکان لە کاتی دابەزینی بازاڕدا.",
+      "پێگەیشتنی داڕێژراوەکان (derivatives) زانیاریی سەرەکی دابین دەکات: هەڵبەزینەوەکانی بازاڕ کە هاوکات لەگەڵ دابەزینی بەرچاوی بەرژەوەندیی کراوە (open interest) ڕوودەدەن—وەک دابەزینی $23 billion لە سەرانسەری CME و Binance—ئاماژەن بۆ بەرزبوونەوەی بەهۆی داپۆشینی پێگەی کورت (short-covering) نەک کڕینی ڕاستەوخۆی نوێ.",
+      "بەرزبوونی سەراپای جێگیریی بەدیهاتوو، کە گەیشتە 62.7% لە ماوەی حەوت ڕۆژدا، پێویستی بە مەودای فراوانتری stop-loss و لێڤرێجی نزمتر هەیە بۆ ئەوەی دوور بێت لە سڕینەوەی پێشوەختە لە کاتی گۆڕانکارییەکانی ناو ڕۆژدا."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەراوردکردنی بڕی بەرزبوونی کۆکراوەی Coin Days Destroyed لەگەڵ Spent Volume Age Bands بۆ دەستنیشانکردنی گرووپی تەمەنی کۆینە جووڵێندراوەکان.",
+    "پشتڕاستکردنەوەی ئەوەی کە ئایا هەڵبەزینەوەی نرخ لەگەڵ فراوانبوونی بەرژەوەندیی کراوەی گرێبەستەکانی داهاتوو دێت یان لەگەڵ کەمبوونەوەی لێڤرێجی داڕێژراوەکان.",
+    "هەژمارکردنی قەبارەی پێگە بەپێی بەرزوبەزمیی نرخ بە بەکارهێنانی نزمترین ئاستەکانی پێشووی هەڵبەزینەوە بۆ بەستنەوەی بەرزترین مەترسیی بازرگانی.",
+    "چودێریکردنی سووڕانەوە لە ئاڵوگۆڕی ڕاستەوخۆ و ڕژانی پاکی ETF بۆ پشتڕاستکردنەوەی ئاستی بەشداریی دامەزراوەکان."
+   ],
+   "mistakes": [
+    "مامەڵەکردن لەگەڵ بەرزبوونی قەبارەی خاوی مامەڵەکان وەک پەستانی کڕین بێ پشکنینی پێوەرەکانی دابەشبوونی گرانکراو بە تەمەن وەک CDD.",
+    "پێشبینیکردنی ئەوەی کە گواستنەوەی وڵاتە مۆڵدراوەکان دەستبەجێ دەبێتە هۆی فڕێدانیان لە ئاڵوگۆڕەکاندا بێ پشتڕاستکردنەوەی جۆری سکریپتی مەبەست."
+   ],
+   "terms": [
+    [
+     "Coin Days Destroyed",
+     "پێوەرێکە هەژمار دەکرێت بە لێکدانی قەبارەی کۆینی مامەڵەیەک لە ژمارەی ئەو ڕۆژانەی کە ئەو کۆینانە بە خەرجنەکراوی ماونەتەوە."
+    ],
+    [
+     "Spent Volume Age Bands",
+     "چوارچێوەیەکی پۆڵێنکردنی ئۆن-چەینە کە قەبارەی دەرئەنجامی مامەڵە خەرجکراوەکان بەپێی تەمەنی کۆینەکان گرووپبەند دەکات."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Bitcoin’s Weekend Price Rally Above $47K Masks Mounting Christmas Selling Pressure",
+   "url": "https://news.bitcoin.com/market-updates/bitcoins-weekend-price-rally-above-47k-masks-mounting-christmas-selling-pressure/",
+   "publisher": "Bitcoin.com News",
+   "date": "2026-12-19",
+   "excerpt": "Headline published by Bitcoin.com News on 2026-12-19T14:30: Bitcoin’s Weekend Price Rally Above $47K Masks Mounting Christmas Selling Pressure. The article's own text: Bitcoin climbs 7.4% as ETF outflows reverse and short sellers face liquidations, but analysts remain skeptical of a lasting market recovery. Key Takeaways Bitcoin recovered nearly 12% from its Dec. 16 weekly low of $42,450. U.S. spot bitcoin exchange-traded funds (ETFs) attracted $12.55 million on Friday after roughly $1.15 billion in outflows. CME and Binance bitcoin futures open interest have contracted by a combined $23 billion. Bitcoin’s Weekend Rebound Erases Most of the Week’s Losses At 8:45 a.m. Eastern time Saturday, bitcoin's price traded at $47,266 on Coinbase, having reached $47,437.54 earlier in the morning. Despite recovering nearly $5,000 from Wednesday’s low, the cryptocurrency remained down 0.97% over seven days and approximately 46% year to date. Global 24-hour trading volume reached $28.15 billion, while bitcoin’s market capitalization stood at roughly $952 billion to start the weekend. The modest weekly decline disguises considerable turbulence. Bitcoin touched $48,720 on Dec. 13 before retreating 12.87% to Wednesday’s trough amid substantial ETF redemptions. Spot turnover on Coinbase exceeded 20,000 BTC on both Tuesday and Wednesday, and annualized realized volatility over the seven-day period reached 62.7%. Friday’s reversal followed the Bank of Japan’s decision to raise its benchmark interest rate by 25 basis points to 1.50%, its highest level in 31…",
+   "checked": {
+    "at": "2026-12-19T17:35:59+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Crypto Market Cap Adds $100B as BTC Soars Past $47K and ETH Gains 9%: Weekend Watch",
+   "url": "https://cryptopotato.com/crypto-market-cap-adds-100b-as-btc-soars-past-47k-and-eth-gains-9-weekend-watch/",
+   "publisher": "CryptoPotato",
+   "date": "2026-12-19",
+   "excerpt": "Headline published by CryptoPotato on 2026-12-19T12:18: Crypto Market Cap Adds $100B as BTC Soars Past $47K and ETH Gains 9%: Weekend Watch. The article's own text: Alts like SOL and DOGE have marked also massive gains today. Your browser looks automated, so this page was paused. If you are a person, sorry for the trouble: click below to keep reading. Make us preferred on Google Share Copy Link Copy Link Twitter / X Twitter Link Telegram Telegram Link WhatsApp WhatsApp Link Facebook Facebook Link LinkedIn LinkedIn Link document.addEventListener('click', function(e) { // Check if the clicked element is inside our share dropdown var shareBtn = e.target.closest('.cp-sdrop-item a, .cp-sdrop-item button'); if (!shareBtn) return; // Determine which network was clicked based on the link or class var networkName = ''; if (shareBtn.classList.contains('cp-copy-link')) networkName = 'Copy Link'; else if (shareBtn.href && shareBtn.href.indexOf('twitter.com') !== -1) networkName = 'Twitter'; else if (shareBtn.href && shareBtn.href.indexOf('t.me') !== -1) networkName = 'Telegram'; else if (shareBtn.href && shareBtn.href.indexOf('whatsapp.com') !== -1) networkName = 'WhatsApp'; else if (shareBtn.href && shareBtn.href.indexOf('facebook.com') !== -1) networkName = 'Facebook'; else if (shareBtn.href && shareBtn.href.indexOf('linkedin.com') !== -1) networkName = 'LinkedIn'; // Fire the custom GA4 event if (networkName && typeof gtag === 'function') { gtag('event', 'network_share_click', { 'method': networkName, 'page_path': window.location.pathname }); //…",
+   "checked": {
+    "at": "2026-12-19T17:35:59+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Cobra Sparks Debate Over Fate of Satoshi’s 1.1M Bitcoin",
+   "url": "https://news.bitcoin.com/crypto-news/cobra-sparks-debate-over-fate-of-satoshis-1-1m-bitcoin/",
+   "publisher": "Bitcoin.com News",
+   "date": "2026-12-19",
+   "excerpt": "Headline published by Bitcoin.com News on 2026-12-19T15:30: Cobra Sparks Debate Over Fate of Satoshi’s 1.1M Bitcoin. The article's own text: Bitcoin community debates freezing Satoshi's 1.1M BTC amid rising cryptography security fears. Key Takeaways Bitcoin.org's Cobra urged Satoshi to move his 1.1M BTC amid ECC risks, though a move could jolt markets. Users debate freezing the coins, which alters supply and property rights, or risking nation-state hacks. Some propose mining lost coins, while institutions holding 3.8M+ BTC like BlackRock may shape the outcome. Cobra Asks Community About The Future Of Satoshi Nakamoto BTC Stash At a time when concerns about the weakening of elliptic curve cryptography have risen, the issue of the BTC held by Bitcoin's founder, Satoshi Nakamoto, is back in the spotlight as the community debates what (if anything) should be done. Cobra, a prominent member of the Bitcoin community who took over the bitcoin.org domain after Satoshi Nakamoto's disappearance, asked the community how they think this stash of nearly 1.1 million BTC distributed across thousands of wallets could end. Cobra himself stated to his 46,700 X followers that he believes the best outcome would be for Satoshi himself to move the coins very soon. \"He needs to take responsibility if he still has access and is alive. Satoshi moving them is something nobody expects but makes a lot of sense if he’s still alive.\" A hypothetical movement of these coins would confirm that Nakamoto is still alive, or that he has passed cowmn…",
+   "checked": {
+    "at": "2026-12-19T17:35:58+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Why Are Lawsuit-Tagged Bitcoin Wallets From 2016 Suddenly Moving? 6 Have Now Emptied",
+   "url": "https://cryptopotato.com/why-are-lawsuit-tagged-bitcoin-wallets-from-2016-suddenly-moving-6-have-now-emptied/",
+   "publisher": "CryptoPotato",
+   "date": "2026-12-19",
+   "excerpt": "Headline published by CryptoPotato on 2026-12-19T14:38: Why Are Lawsuit-Tagged Bitcoin Wallets From 2016 Suddenly Moving? 6 Have Now Emptied. The article's own text: One of the new wallets was funded in the same 2016 blocks as addresses that moved hours earlier. Your browser looks automated, so this page was paused. If you are a person, sorry for the trouble: click below to keep reading. Make us preferred on Google Share Copy Link Copy Link Twitter / X Twitter Link Telegram Telegram Link WhatsApp WhatsApp Link Facebook Facebook Link LinkedIn LinkedIn Link document.addEventListener('click', function(e) { // Check if the clicked element is inside our share dropdown var shareBtn = e.target.closest('.cp-sdrop-item a, .cp-sdrop-item button'); if (!shareBtn) return; // Determine which network was clicked based on the link or class var networkName = ''; if (shareBtn.classList.contains('cp-copy-link')) networkName = 'Copy Link'; else if (shareBtn.href && shareBtn.href.indexOf('twitter.com') !== -1) networkName = 'Twitter'; else if (shareBtn.href && shareBtn.href.indexOf('t.me') !== -1) networkName = 'Telegram'; else if (shareBtn.href && shareBtn.href.indexOf('whatsapp.com') !== -1) networkName = 'WhatsApp'; else if (shareBtn.href && shareBtn.href.indexOf('facebook.com') !== -1) networkName = 'Facebook'; else if (shareBtn.href && shareBtn.href.indexOf('linkedin.com') !== -1) networkName = 'LinkedIn'; // Fire the custom GA4 event if (networkName && typeof gtag === 'function') { gtag('event', 'network_share_click', { 'method': networkName,…",
+   "checked": {
+    "at": "2026-12-19T17:35:59+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "ref",
+   "title": "Bitcoin",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bitcoin",
+   "date": "2026-12-13",
+   "excerpt": "Bitcoin is the first decentralized cryptocurrency. Based on a free-market ideology, bitcoin was invented in 2008 when an unknown person published a white paper under the pseudonym of Satoshi Nakamoto. Use of bitcoin as a currency began in 2009, with the release of its open-source implementation. From 2021 to 2025, El Salvador adopted it as legal tender currency before revoking it. As bitcoin is pseudonymous, its use by criminals has attracted the attention of regulators, leading to its ban by several countries.",
+   "checked": {
+    "at": "2026-12-19T17:36:00+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "The economics of BitCoin price formation",
+   "url": "https://doi.org/10.1080/00036846.2015.1109038",
+   "publisher": "Applied Economics",
+   "authors": [
+    "Pavel Ciaian",
+    "Miroslava Rajčániová",
+    "d’Artis Kancs"
+   ],
+   "date": "2015",
+   "cited_by": 1347,
+   "excerpt": "This is the first article that studies BitCoin price formation by considering both the traditional determinants of currency price, e.g., market forces of supply and demand, and digital currencies specific factors, e.g., BitCoin attractiveness for investors and users. The conceptual framework is based on the Barro (1979) model, from which we derive testable hypotheses. Using daily data for five years (2009–2015) and applying time-series analytical mechanisms, we find that market forces and BitCoin attractiveness for investors and users have a significant impact on BitCoin price but with variation over time. Our estimates do not support previous findings that macro-financial developments are driving BitCoin price in the long run.",
+   "checked": {
+    "at": "2026-12-19T17:36:00+00:00",
+    "status": 302
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Decentralizing Money: Bitcoin Prices and Blockchain Security",
+   "url": "https://doi.org/10.1093/rfs/hhaa149",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Emiliano Pagnotta"
+   ],
+   "date": "2021",
+   "cited_by": 267,
+   "excerpt": "We address the determination of bitcoin prices and decentralized security. Users forecast the transactional and resale values of holdings, pricing the risk of systemic attacks. Miners contribute resources to protect against attackers and compete for block rewards. Bitcoin’s design leads to multiple equilibria: the same blockchain technology is consistent with sharply different price and security levels. Bitcoin’s monetary policy can lead to welfare losses and deviations from quantity theory. Price-security feedback amplifies fundamental shocks’ volatility impact and leads to boom and busts unconnected to fundamentals. We characterize how viability versus fiat currency depends on bitcoin’s relative acceptability and inflation protection.",
+   "checked": {
+    "at": "2026-12-19T17:36:00+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Price Fluctuations and the Use of Bitcoin: An Empirical Inquiry",
+   "url": "https://doi.org/10.1080/10864415.2016.1061413",
+   "publisher": "International Journal of Electronic Commerce",
+   "authors": [
+    "Michał Polasik",
+    "Anna Iwona Piotrowska",
+    "Tomasz Piotr Wisniewski"
+   ],
+   "date": "2015",
+   "cited_by": 557,
+   "excerpt": "Over recent years, interest has been growing in Bitcoin, an innovation that has the potential to play an important role in e-commerce and beyond. The aim of our paper is to provide a comprehensive empirical study of the payment and investment features of Bitcoin, and their implications for the conduct of e-commerce. Since network externality theory suggests that the value of a network and its take-up are interlinked, we investigate both adoption and price formation. We discover that its returns are driven primarily by Bitcoin’s popularity, the sentiment expressed in newspaper reports on cryptocurrency, and total number of transactions. The paper also reports on the first global survey of merchants who have adopted this technology, and we model the share of sales paid for with this alternative currency, using both ordinary and Tobit regressions. Our analysis examines how country-, customer-, and company-specific characteristics interact with the proportion of sales attributed to Bitcoin. We find that company features, use of other payment methods, customers’ knowledge about Bitcoin, and the size of both the official and unofficial economy are significant determinants. The results will be of interest to traders who seek to understand factors driving prices and will help to inform vendors as to the most favorable circumstances for adopting the currency for online transactions.",
+   "checked": {
+    "at": "2026-12-19T17:36:01+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Sex, Drugs, and Bitcoin: How Much Illegal Activity Is Financed through Cryptocurrencies?",
+   "url": "https://doi.org/10.1093/rfs/hhz015",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Sean Foley",
+    "Jonathan R. Karlsen",
+    "Tālis J. Putniņš"
+   ],
+   "date": "2019",
+   "cited_by": 1515,
+   "excerpt": "Cryptocurrencies are among the largest unregulated markets in the world. We find that approximately one-quarter of bitcoin users are involved in illegal activity. We estimate that around $76 billion of illegal activity per year involve bitcoin (46% of bitcoin transactions), which is close to the scale of the U.S. and European markets for illegal drugs. The illegal share of bitcoin activity declines with mainstream interest in bitcoin and with the emergence of more opaque cryptocurrencies. The techniques developed in this paper have applications in cryptocurrency surveillance. Our findings suggest that cryptocurrencies are transforming the black markets by enabling “black e-commerce.” Received June 1, 2017; editorial decision December 8, 2018 by Editor Andrew Karolyi. Authors have furnished an Internet Appendix, which is available on the Oxford University Press Web site next to the link to the final published paper online.",
+   "checked": {
+    "at": "2026-12-19T17:36:00+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Evolutionary dynamics of the cryptocurrency market",
+   "url": "https://doi.org/10.1098/rsos.170623",
+   "publisher": "Royal Society Open Science",
+   "authors": [
+    "Abeer ElBahrawy",
+    "Laura Alessandretti",
+    "Anne Kandler"
+   ],
+   "date": "2017",
+   "cited_by": 304,
+   "excerpt": "The cryptocurrency market surpassed the barrier of $100 billion market capitalization in June 2017, after months of steady growth. Despite its increasing relevance in the financial world, a comprehensive analysis of the whole system is still lacking, as most studies have focused exclusively on the behaviour of one (Bitcoin) or few cryptocurrencies. Here, we consider the history of the entire market and analyse the behaviour of 1469 cryptocurrencies introduced between April 2013 and May 2017. We reveal that, while new cryptocurrencies appear and disappear continuously and their market capitalization is increasing (super-)exponentially, several statistical properties of the market have been stable for years. These include the number of active cryptocurrencies, market share distribution and the turnover of cryptocurrencies. Adopting an ecological perspective, we show that the so-called neutral model of evolution is able to reproduce a number of key empirical observations, despite its simplicity and the assumption of no selective advantage of one cryptocurrency over another. Our results shed light on the properties of the cryptocurrency market and establish a first formal link between ecological modelling and the study of this growing system. We anticipate they will spark further research in this direction.",
+   "checked": {
+    "at": "2026-12-19T17:36:00+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Cryptocurrency trading: a comprehensive survey",
+   "url": "https://doi.org/10.1186/s40854-021-00321-6",
+   "publisher": "Financial Innovation",
+   "authors": [
+    "Fan Fang",
+    "Carmine Ventre",
+    "Michail Basios"
+   ],
+   "date": "2022",
+   "cited_by": 677,
+   "excerpt": "In recent years, the tendency of the number of financial institutions to include cryptocurrencies in their portfolios has accelerated. Cryptocurrencies are the first pure digital assets to be included by asset managers. Although they have some commonalities with more traditional assets, they have their own separate nature and their behaviour as an asset is still in the process of being understood. It is therefore important to summarise existing research papers and results on cryptocurrency trading, including available trading platforms, trading signals, trading strategy research and risk management. This paper provides a comprehensive survey of cryptocurrency trading research, by covering 146 research papers on various aspects of cryptocurrency trading (e. g., cryptocurrency trading systems, bubble and extreme condition, prediction of volatility and return, crypto-assets portfolio construction and crypto-assets, technical trading and others). This paper also analyses datasets, research trends and distribution among research objects (contents/properties) and technologies, concluding with some promising opportunities that remain open in cryptocurrency trading.",
+   "checked": {
+    "at": "2026-12-19T17:36:01+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-18",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 45741.63 on 2026-12-18; change over 1 day: 2.0%; change over 1 week: -2.6%; change over 1 month: -27.47%; change over 1 year: -46.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T17:35:58+00:00",
+    "status": 202
+   },
+   "n": 12
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-18",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1515.79 on 2026-12-18; change over 1 day: 5.43%; change over 1 week: 4.56%; change over 1 month: -14.71%; change over 1 year: -46.41%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T17:35:58+00:00",
+    "status": 202
+   },
+   "n": 13
+  },
+  {
+   "kind": "news",
+   "title": "Ethereum Price Eyes Recovery to $2K as Weekly Inflows Return After Nearly 3 Months",
+   "url": "https://coingape.com/markets/ethereum-price-eyes-recovery-to-2k-as-weekly-inflows-return-after-nearly-3-months/",
+   "publisher": "CoinGape",
+   "date": "2026-12-19",
+   "excerpt": "Headline published by CoinGape on 2026-12-19T10:54: Ethereum Price Eyes Recovery to $2K as Weekly Inflows Return After Nearly 3 Months. The article's own text: Ethereum price rises above $1,565 as spot ETFs record $47.83 million in weekly inflows. Can ETH reclaim $2,000 by year-end? --> (function () { // Target: 16 Sept 2026, 11:59 PM IST (UTC+5:30) var targetTime = new Date(\"2026-09-16T23:59:00+05:30\").getTime(); var timerEl = document.getElementById(\"awardCountdownTimer\"); var wrapperEl = document.getElementById(\"awardCountdownText\"); if (!timerEl) return; function pad(num) { return String(num).padStart(2, \"0\"); } function updateCountdown() { var now = new Date().getTime(); var distance = targetTime - now; if (distance --> .a { fill: #fff; } ✕ News Bitcoin Stocks Prediction Markets News Trending AI and Tech US Iran War Crypto Market Live Updates LIVE TradFi Blockchain Regulation Stablecoin DeFi Ethereum --> DATs Loading... More News → Markets Price Analysis Price Prediction Crypto Prices Calculator Crypto Stocks Prediction Markets --> Loading... More News → Top Picks Best Crypto Exchanges Best Crypto Cards Prediction Markets Wallets Mining --> DeFi AI For Businesses Tokenization Platforms Institutional Investors Stablecoin Infrastructure Best Crypto Presales Best Crypto ICOs Best Crypto Airdrops Best Cryptos To Buy Best Altcoins To Buy --> Best DEXs Low Fees Exchanges Best Perp DEXs Best Futures Platforms Best No-KYC Exchanges Crypto Cards Compare No KYC Crypto Cards Travel Crypto Cards Crypto Card Offers Stablecoin Cards UK…",
+   "checked": {
+    "at": "2026-12-19T17:36:00+00:00",
+    "status": 200
+   },
+   "n": 14
+  }
+ ],
+ "words": 826,
+ "read_min": 4,
+ "check": {
+  "supported": 23,
+  "partial": 4,
+  "unsupported": 2,
+  "unchecked": 0,
+  "numbers": 5
+ },
+ "models": {
+  "gemini-3.6-flash": 5,
+  "gemini-3.5-flash": 3
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
