@@ -1,3 +1,4 @@
+/* Author: Omid Dabbaghchi Mokri */
 /* entekhab.net — /market/ indicator maths. Pure functions over arrays; NaN where a value is not defined yet.
    Definitions follow TradingView's built-ins so the numbers match what traders see there:
    RMA (Wilder) and EMA are seeded with the SMA of their first `n` values; stdev is the population one (ta.stdev);
@@ -447,6 +448,28 @@
     }
     return out;
   }
+  /* Range bars (TradingView's «Range» chart): every finished bar spans exactly one range from its low to its high, and a
+     new bar opens where the last one closed once price leaves that range. Each candle's path is read as open, the nearer
+     extreme, the farther extreme, close; the last bar is the one still forming (Omid Dabbaghchi Mokri) */
+  function rangeBars(bars, r) {
+    var out = [], cur = null, vol = 0; if (!bars.length || !(r > 0)) return out;
+    function feed(p, t) {
+      if (!cur) { cur = { t: stamp(out, t), o: p, h: p, l: p, c: p, v: 0 }; return; }
+      for (var k = 0; k < 5000; k++) {
+        var up = p > cur.l + r, dn = p < cur.h - r;
+        if (!up && !dn) { if (p > cur.h) cur.h = p; if (p < cur.l) cur.l = p; cur.c = p; return; }
+        if (up) { cur.h = cur.l + r; cur.c = cur.h; } else { cur.l = cur.h - r; cur.c = cur.l; }
+        cur.v = vol; vol = 0; out.push(cur); var o = cur.c; cur = { t: stamp(out, t), o: o, h: o, l: o, c: o, v: 0 };
+      }
+    }
+    for (var i = 0; i < bars.length; i++) {
+      var b = bars[i]; vol += b.v || 0;
+      var path = b.c >= b.o ? [b.o, b.l, b.h, b.c] : [b.o, b.h, b.l, b.c];
+      for (var j = 0; j < 4; j++) feed(path[j], b.t);
+    }
+    if (cur) { cur.v = vol; out.push(cur); }
+    return out;
+  }
   /* Line break (n lines, close): a new line when the close passes the last line; a reversal must pass the last n lines */
   function lbreak(bars, n) {
     n = Math.max(1, n | 0 || 3); var out = [], vol = 0;
@@ -517,7 +540,7 @@
   var M = { sma: sma, ema: ema, rma: rma, wma: wma, stdev: stdev, highest: highest, lowest: lowest, tr: tr, atr: atr, rsi: rsi, macd: macd, bb: bb,
     stoch: stoch, stochRsi: stochRsi, cci: cci, mfi: mfi, willr: willr, obv: obv, roc: roc, adx: adx, psar: psar, supertrend: supertrend,
     donchian: donchian, keltner: keltner, ichimoku: ichimoku, vwap: vwap, heikin: heikin,
-    nice: nice, autoBox: autoBox, renko: renko, lbreak: lbreak, kagi: kagi, pnf: pnf };
+    nice: nice, autoBox: autoBox, renko: renko, rangeBars: rangeBars, lbreak: lbreak, kagi: kagi, pnf: pnf };
 
   /* ---- indicator catalogue: what each one draws. `pane: true` = own pane below the price.
      plots: [key, kind, colour] ; kind: line | hist | dots | step ; levels: dashed guide lines; band: [upper key, lower key] filled */
