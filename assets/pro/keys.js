@@ -9,7 +9,7 @@
   var ACTS = [
     ['undo', ['Ctrl+Z']], ['redo', ['Ctrl+Y', 'Ctrl+Shift+Z']], ['save', ['Ctrl+S']], ['palette', ['Ctrl+K']], ['symbol', []],
     ['inds', ['/']], ['alert', ['Alt+A']], ['shot', ['Alt+S']], ['full', ['Shift+F']], ['live', ['Alt+Shift+ArrowLeft']], ['reset', ['Alt+R']],
-    ['trend', ['Alt+T']], ['hline', ['Alt+H']], ['hray', ['Alt+J']], ['vline', ['Alt+V']], ['cross', ['Alt+C']], ['fib', ['Alt+F']], ['rect', ['Alt+Shift+R']],
+    ['trend', ['Alt+T']], ['hline', ['Alt+H', 'Ctrl+H']], ['hray', ['Alt+J']], ['vline', ['Alt+V', 'Ctrl+V']], ['cross', ['Alt+C']], ['fib', ['Alt+F']], ['rect', ['Alt+Shift+R']],
     ['del', ['Delete', 'Backspace']], ['hideDraw', ['Ctrl+Alt+H']], ['hideInds', ['Ctrl+Alt+I']], ['keys', ['Ctrl+/']],
     ['scInv', ['Alt+I']], ['scLog', ['Alt+L']], ['scPct', ['Alt+P']],
     ['goto', ['Alt+G']], ['watch', ['Alt+W']], ['zoomIn', ['Ctrl+ArrowUp']], ['zoomOut', ['Ctrl+ArrowDown']], ['barL', ['ArrowLeft']], ['barR', ['ArrowRight']]
