@@ -560,6 +560,7 @@
     if (a.k === 'multi') return (a.spec && P.saText ? P.saText(a.spec) : T('multiAl') + ': ' + a.expr) + ' · ' + A.tfLabel(a.tf);
     if (a.k === 'draw') return T('dc_' + a.c) + ' · ' + T('t_' + a.dk) + (drawingOf(a) ? '' : ' (' + T('lineGone') + ')');
     var x = a.ind;
+    if (x.id === 'pubc') return (x.nm || x.def) + ' · ' + (x.kn || '') + ' · ' + A.tfLabel(a.tf);
     if (x.id === 'gen') return (x.nm || x.def) + (x.kn && x.kn !== x.nm ? ' · ' + x.kn : '') + ' ' + T('c_' + a.c) + ' ' + (x.k2 ? x.k2n || x.k2 : A.loc ? A.loc(a.v) : a.v) + ' · ' + A.tfLabel(a.tf);
     var nm = T('ai_' + x.id) + (x.len ? ' (' + x.len + (x.len2 ? '/' + x.len2 : '') + ')' : '');
     return nm + ' · ' + T('ac_' + x.id + '_' + a.c, { v: a.v }) + ' · ' + A.tfLabel(a.tf);
@@ -636,6 +637,7 @@
   }
   function indSeries(a, bars) {
     var x = a.ind, I = P.ind;
+    if (x.id === 'pubc') { if (!I.PUB) return null; var sr = I.PUB.alertSeries(x.def, a.sym, a.tf, bars, x.ov); return sr && sr[x.k] ? { v: sr[x.k] } : null; }
     if (x.id === 'gen') { if (!I.DEF[x.def]) return null; var gr = I.compute(x.def, bars, x.p || {}) || {}; return gr[x.k] ? { v: gr[x.k], ref: x.k2 ? gr[x.k2] : null } : null; }
     if (x.id === 'rsi') return { v: I.compute('rsi', bars, { len: x.len }).v };
     if (x.id === 'ma') { var m = I.compute(x.ma === 'sma' ? 'sma' : 'ema', bars, { len: x.len }).v; return { v: bars.map(function (b) { return b.c; }), ref: m }; }
@@ -652,6 +654,7 @@
     var s = indSeries(a, bars); if (!s) return false;
     var i = n - 1, j = n - 2, v1 = s.v[i], v0 = s.v[j], ok = P.ind.ok;
     if (!ok(v1) || !ok(v0)) return false;
+    if (a.ind.id === 'pubc') return v1 === 1;
     if (a.ind.id === 'gen') {                       /* any built-in indicator: crossing, crossing up or down, greater or less than, a value or another plot */
       var g1 = s.ref ? s.ref[i] : a.v, g0 = s.ref ? s.ref[j] : a.v; if (!ok(g1) || !ok(g0)) return false;
       return a.c === 'up' ? v0 < g0 && v1 >= g1 : a.c === 'down' ? v0 > g0 && v1 <= g1 : a.c === 'cross' ? (v0 < g0 && v1 >= g1) || (v0 > g0 && v1 <= g1) : a.c === 'gt' ? v1 > g1 : v1 < g1;
@@ -751,13 +754,16 @@
     }
     var IN = $('[name=ind]', f); ['rsi', 'ma', 'xma', 'macd', 'bb', 'st', 'stoch', 'vol'].forEach(function (x) { IN.appendChild(new Option(T('ai_' + x), x)); });
     /* the chart's own built-in indicators, each with its own plots, as TradingView's alert dialog lists them (Omid Dabbaghchi Mokri) */
-    var GEN = {}; (cell.cfg.inds || []).forEach(function (x) { var D = P.ind.DEF[x.id]; if (!D || D.ours || !D.plots || !D.plots.length || x.off) return; GEN['g:' + x.u] = x; IN.appendChild(new Option(A.indName ? A.indName(x) : x.id, 'g:' + x.u)); });
+    var GEN = {}; (cell.cfg.inds || []).forEach(function (x) { var D = P.ind.DEF[x.id]; if (!D || D.ours || x.off) return; if (D.pub ? !(P.ind.PUB && P.ind.PUB.alerts(x.id).length) : !D.plots || !D.plots.length) return; GEN['g:' + x.u] = x; IN.appendChild(new Option(A.indName ? A.indName(x) : x.id, 'g:' + x.u)); });
     function genUI() {
       var x = GEN[IN.value], g = !!x; $('.pm-afg', f).hidden = !g;
       ['.pm-len', '.pm-len2', '.pm-mat', '.pm-lvl'].forEach(function (s) { if (g) $(s, f).hidden = true; }); $('[name=ic]', f).parentNode.hidden = g;
       if (!g) return;
       var D = P.ind.DEF[x.id], GK = $('[name=gk]', f), GT = $('[name=gt]', f), GC = $('[name=gc]', f);
       GK.innerHTML = ''; GT.innerHTML = ''; GC.innerHTML = '';
+      /* a script that runs in the browser (pubpine.js): its own alertcondition()s, as TradingView lists them */
+      GK.parentNode.hidden = GT.parentNode.hidden = !!D.pub; $('.pm-gv', f).hidden = !!D.pub;
+      if (D.pub) { P.ind.PUB.alerts(x.id).forEach(function (t, i) { GC.appendChild(new Option(t, String(i))); }); return; }
       D.plots.forEach(function (pl) { GK.appendChild(new Option(A.plotName ? A.plotName(x, pl[0]) : pl[0], pl[0])); });
       ['cross', 'up', 'down', 'gt', 'lt'].forEach(function (c) { GC.appendChild(new Option(T('c_' + c), c)); });
       function tgt() { GT.innerHTML = ''; GT.appendChild(new Option(T('value'), '')); D.plots.forEach(function (pl) { if (pl[0] !== GK.value) GT.appendChild(new Option(A.plotName ? A.plotName(x, pl[0]) : pl[0], pl[0])); }); $('.pm-gv', f).hidden = !!GT.value; }
@@ -799,7 +805,12 @@
         a.c = $('[name=dc]', f).value; a.did = dd.id; a.dk = dd.k; a.px = last || null;
       } else {
         var gx = GEN[IN.value];
-        if (gx) {                                         /* a built-in indicator of the chart: its plot against a value or another plot */
+        if (gx && P.ind.DEF[gx.id] && P.ind.DEF[gx.id].pub) {      /* one of the script's own alertcondition()s, read on closed candles */
+          var ci = +$('[name=gc]', f).value || 0;
+          a.ind = { id: 'pubc', def: gx.id, k: ci, nm: String(A.indName ? A.indName(gx) : gx.id).slice(0, 60), kn: String(P.ind.PUB.alerts(gx.id)[ci] || '').slice(0, 60) };
+          if (gx.pn && gx.pn.ov) a.ind.ov = JSON.parse(JSON.stringify(gx.pn.ov));
+          a.c = 'pub'; a.tf = TF.value;
+        } else if (gx) {                                         /* a built-in indicator of the chart: its plot against a value or another plot */
           a.ind = { id: 'gen', def: gx.id, p: JSON.parse(JSON.stringify(gx.p || {})), k: $('[name=gk]', f).value, nm: String(A.indName ? A.indName(gx) : gx.id).slice(0, 60) };
           var k2 = $('[name=gt]', f).value; if (k2) a.ind.k2 = k2; else { a.v = +$('[name=gv]', f).value; if (!isFinite(a.v)) { A.toast(T('badValue')); return; } }
           a.ind.kn = String(A.plotName ? A.plotName(gx, a.ind.k) : a.ind.k).slice(0, 40); if (k2) a.ind.k2n = String(A.plotName ? A.plotName(gx, k2) : k2).slice(0, 40);
