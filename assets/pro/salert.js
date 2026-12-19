@@ -1,4 +1,4 @@
-/* entekhab.net — /market/ Smart alerts: several conditions joined with AND / OR / NOT, built from menus.
+/* Author: Omid Dabbaghchi Mokri. entekhab.net — /market/ Smart alerts: several conditions joined with AND / OR / NOT, built from menus.
    The builder writes one line of Entekhab Script (script.js), so the alert is checked by the same tested code as a
    written multi-condition alert, on the alert's timeframe, when a bar closes. Nothing here can run page code: every
    piece of the line comes from the fixed lists below and from numbers checked to be finite.
@@ -161,7 +161,7 @@
       '<div class="pm-sag"></div><div class="pm-row"><button type="button" class="pm-btn sm pm-saaddg"></button><label class="pm-field pm-satop"><span></span><select class="pm-in"><option value="and"></option><option value="or"></option></select></label></div>' +
       '<section class="pm-odsec pm-sanow"><h4></h4><div class="pm-sast"></div><p class="pm-odhint pm-sahist"></p><ul class="pm-safires"></ul></section>' +
       '<details class="pm-saexp"><summary></summary><code dir="ltr"></code><div class="pm-row"><button type="button" class="pm-btn sm pm-sacopy"></button><button type="button" class="pm-btn sm pm-sascript"></button></div></details>' +
-      '<div class="pm-sarow"><label class="pm-field"><span></span><select class="pm-in pm-samode"><option value="once"></option><option value="every"></option></select></label>' +
+      '<div class="pm-sarow"><label class="pm-field"><span></span><select class="pm-in pm-samode"></select></label>' +
       '<label class="pm-field pm-samsg"><span></span><input class="pm-in" maxlength="80"></label></div>' +
       '<p class="pm-odhint pm-sanote"></p><p class="pm-scerr bad pm-saerr" hidden></p><div class="pm-row"><button type="button" class="pm-btn pri pm-sasave"></button></div></div>');
     var why = $$('.pm-odwhy p', box); $('.pm-odwhy summary', box).textContent = T('saWhyT'); why[0].textContent = T('saWhy1'); why[1].textContent = T('saWhy2'); why[2].textContent = T('saWhy3');
@@ -170,7 +170,7 @@
     var TOP = $('.pm-satop select', box); TOP.options[0].textContent = T('saJT_and'); TOP.options[1].textContent = T('saJT_or');
     $('.pm-saaddg', box).textContent = '+ ' + T('saAddG'); $('.pm-sanow h4', box).textContent = T('saNowT');
     $('.pm-saexp summary', box).textContent = T('saExpT'); $('.pm-sacopy', box).textContent = T('saCopy'); $('.pm-sascript', box).textContent = T('saScript');
-    var MODE = $('.pm-samode', box); MODE.options[0].textContent = T('once'); MODE.options[1].textContent = T('every');
+    var MODE = $('.pm-samode', box); [['once', 'once'], ['bar', 'onceBar'], ['close', 'onceClose'], ['every', 'every']].forEach(function (m) { MODE.appendChild(new Option(T(m[1]), m[0])); });   /* TradingView's four trigger modes (Omid Dabbaghchi Mokri) */
     $('.pm-sanote', box).textContent = T('saNote'); $('.pm-sasave', box).textContent = T('saSave');
     var pre = $('.pm-sapre', box);
     Object.keys(PRESETS).forEach(function (k) {
@@ -298,7 +298,7 @@
     $('.pm-sasave', box).onclick = function () {
       var r = expr(sp); if (r.err) { run0(); return; }
       var c = P.script && P.script.cond(r.expr); if (!c || !c.ok) { ERR.hidden = false; ERR.textContent = T('saE_script'); return; }
-      P.addAlert({ id: P.uid(), sym: sym, k: 'multi', expr: r.expr, spec: r.spec, tf: tf, mode: MODE.value === 'every' ? 'every' : 'once', on: true, at: Date.now(), msg: $('.pm-samsg input', box).value.trim().slice(0, 80) });
+      P.addAlert({ id: P.uid(), sym: sym, k: 'multi', expr: r.expr, spec: r.spec, tf: tf, mode: ['once', 'bar', 'close', 'every'].indexOf(MODE.value) >= 0 ? MODE.value : 'once', on: true, at: Date.now(), msg: $('.pm-samsg input', box).value.trim().slice(0, 80) });
       A.closeModal(); A.toast(T('alertSet', { c: (P.pair ? P.pair(sym) : sym) + ' · ' + P.saText(r.spec) }));
       if (window.Notification && Notification.permission === 'default') { try { Notification.requestPermission(); } catch (e) { } }
     };
