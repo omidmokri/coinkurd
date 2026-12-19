@@ -1652,3 +1652,25 @@ html.pm-mob #pro .pm-li>.pm-la{flex:0 1 auto}
 /* TradingView's on-chart text box for a text drawing's words (Omid Dabbaghchi Mokri) */
 .pm-inedit{position:absolute;z-index:6;margin:0;padding:1px 3px;border:1px solid #f7931a;border-radius:2px;outline:0;resize:none;overflow:hidden;white-space:pre;background:#0b0b0c;font-family:inherit;line-height:1.25;box-sizing:content-box;min-width:24px}
 #pro.pm-light .pm-inedit{background:var(--pm-bg,#fff)}
+
+/* Author: Omid Dabbaghchi Mokri — the indicators dialog laid out as TradingView's: search on top, the kinds and their
+   groups in a side list (the groups right under «Indicators»), the scripts on the right; a fixed size, so it does not
+   jump when a group is picked. On a phone the same parts stay in rows */
+.pm-idtv .pm-idside{display:flex;flex-direction:column;gap:8px}
+@media (min-width:760px){
+  html:not(.pm-mob) .pm-mbox.wide:has(.pm-idtv){width:min(1000px,100%);height:min(720px,84%)}
+  html:not(.pm-mob) .pm-idtv .pm-idb{display:flex;align-items:flex-start}
+  html:not(.pm-mob) .pm-idtv .pm-idside{flex:0 0 212px;gap:1px;position:sticky;top:56px;padding:8px 10px 8px 0;margin-inline-end:14px}
+  html:not(.pm-mob) .pm-idtv .pm-idm{display:contents}
+  html:not(.pm-mob) .pm-idtv .pm-mtab{order:2}html:not(.pm-mob) .pm-idtv .pm-mtab:first-child{order:0}
+  #pro .pm-idtv .pm-mtab{background:none;border-radius:6px;text-align:start;padding:8px 10px;font-size:14px;color:#d6d6d0}
+  #pro .pm-idtv .pm-mtab:hover{background:#26262a}
+  #pro .pm-idtv .pm-mtab.on{background:#2e2e33;color:#fff}
+  html:not(.pm-mob) .pm-idtv .pm-idside>.pm-idt{order:1;flex-direction:column;flex-wrap:nowrap;gap:1px;padding:2px 0 6px;margin-inline-start:12px}
+  html:not(.pm-mob) .pm-idtv .pm-idside>.pm-idt .pm-chip{border:0;border-radius:6px;padding:7px 10px;font-size:13px;background:none;justify-content:flex-start;color:#bdbdb7}
+  html:not(.pm-mob) .pm-idtv .pm-idside>.pm-idt .pm-chip:hover{background:#26262a}
+  html:not(.pm-mob) .pm-idtv .pm-idside>.pm-idt .pm-chip.on{background:rgba(247,147,26,.12);color:var(--acc)}
+  html:not(.pm-mob) .pm-idtv .pm-idr{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;padding-top:8px;padding-inline-start:14px;border-inline-start:1px solid var(--line);min-height:calc(100% - 8px)}
+  #pro.pm-light .pm-idtv .pm-mtab{color:#3a3a36}#pro.pm-light .pm-idtv .pm-mtab.on,#pro.pm-light .pm-idtv .pm-mtab:hover{background:#ececea;color:#131315}
+  #pro.pm-light .pm-idtv .pm-idside>.pm-idt .pm-chip{color:#55554f}#pro.pm-light .pm-idtv .pm-idside>.pm-idt .pm-chip:hover{background:#ececea}
+}
