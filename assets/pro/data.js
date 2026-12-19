@@ -580,10 +580,24 @@
 
   /* ---------------------------------------------------------------- 24 h tickers for the watchlist and alerts */
   var TK = { d: {}, subs: [], fns: {}, poller: null, want: {} };
+  /* The change shown in lists is measured from the open of the current UTC day, as TradingView measures it for
+     Binance, not over the last 24 hours. DAY holds each symbol's day open, high and low; the live stream only
+     carries 24-hour figures, so its ticks are folded into the day's numbers (Omid Dabbaghchi Mokri). */
+  var DAY = {}, DAYQ = {}, DAYT = null;
+  function dayStart() { var n = Date.now(); return n - n % 864e5; }
+  function dayAsk(sym) {
+    DAYQ[sym] = 1; if (DAYT) return;
+    DAYT = setTimeout(function () { var l = Object.keys(DAYQ); DAYQ = {}; DAYT = null; tkRest(l.slice(0, 100)); }, 1500);
+  }
   function tkTell(sym) { TK.subs.slice().forEach(function (f) { try { f(sym, TK.d[sym]); } catch (e) { } }); }
   function tkPut(sym, o) {
     var c = +o.c, op = +o.o;
     if (!(c > 0)) return;
+    if (!o.src) {
+      var D = DAY[sym];
+      if (D && D.t === dayStart()) { op = D.o; D.h = Math.max(D.h, c); D.l = Math.min(D.l, c); o = { c: c, o: op, h: D.h, l: D.l, q: o.q }; }
+      else if (!D || !D.ask || Date.now() - D.ask > 6e4) { DAY[sym] = D = D || {}; D.ask = Date.now(); dayAsk(sym); }
+    }
     var prev = TK.d[sym];
     TK.d[sym] = { c: c, o: op, h: +o.h, l: +o.l, q: +o.q, chg: op > 0 ? (c / op - 1) * 100 : null, at: Date.now(), prev: prev ? prev.c : null, src: o.src || 'binance' };
     tkTell(sym);
@@ -591,8 +605,13 @@
   function tkRest(syms) {
     if (!syms.length) return Promise.resolve();
     var back = {}; syms.forEach(function (s) { back[bsym(s)] = s; });
-    var u = API + 'ticker/24hr?type=MINI&symbols=' + encodeURIComponent(JSON.stringify(syms.map(bsym)));
-    return ifUp('binance', function () { return getJSON(u); }).then(function (a) {
+    var q = encodeURIComponent(JSON.stringify(syms.map(bsym))), u = API + 'ticker/tradingDay?type=MINI&timeZone=0&symbols=' + q;
+    return ifUp('binance', function () {
+      return getJSON(u).then(function (a) {
+        (a || []).forEach(function (x) { var s = back[x.symbol] || x.symbol.replace(/USDT$/, ''); if (+x.openPrice > 0) DAY[s] = { t: +x.openTime, o: +x.openPrice, h: +x.highPrice, l: +x.lowPrice }; });
+        return a;
+      }, function () { return getJSON(API + 'ticker/24hr?type=MINI&symbols=' + q); });
+    }).then(function (a) {
       (a || []).forEach(function (x) { tkPut(back[x.symbol] || x.symbol.replace(/USDT$/, ''), { c: x.lastPrice, o: x.openPrice, h: x.highPrice, l: x.lowPrice, q: x.quoteVolume }); });
     }, function () {
       return getJSON('/data/market.json?v=' + Math.floor(Date.now() / 3e5)).then(function (m) {
