@@ -1,0 +1,754 @@
+{
+ "slug": "2026-12-19-trading-transatlantic-crude-oil-spreads-amid-maritime-war-risk",
+ "date": "2026-12-19",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-19T09:17:14+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "BRENT",
+  "OIL"
+ ],
+ "snapshot": [
+  {
+   "id": "OIL",
+   "name": "WTI crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-18",
+   "close": 81.25,
+   "chg_1d": -0.32,
+   "chg_1w": 5.25,
+   "chg_1m": -2.41,
+   "chg_1y": 45.24,
+   "source": "WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/"
+  },
+  {
+   "id": "BRENT",
+   "name": "Brent crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-18",
+   "close": 90.02,
+   "chg_1d": 0.4,
+   "chg_1w": 6.19,
+   "chg_1m": -2.1,
+   "chg_1y": 50.84,
+   "source": "Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [
+     15
+    ],
+    []
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [],
+    [
+     7,
+     8
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     9,
+     11
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    1,
+    2
+   ],
+   []
+  ],
+  "mistakes": [
+   [],
+   [
+    9
+   ],
+   []
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    7
+   ],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [
+     {
+      "expr": "90.02 - 81.25",
+      "result": "8.77",
+      "given": {}
+     }
+    ],
+    [],
+    [
+     {
+      "expr": "(90.02 - 81.25) ÷ 81.25 × 100",
+      "result": "10.79",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "90.02 - 81.25",
+      "result": "8.77",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1.5 ÷ 100",
+      "result": "1500",
+      "given": {
+       "account capital (USD)": 100000.0,
+       "risk allocation (%)": 1.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "8.77 × 1000",
+      "result": "8770",
+      "given": {
+       "contract size (barrels)": 1000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1.50 × 1000",
+      "result": "1500",
+      "given": {
+       "stop distance (USD)": 1.5,
+       "contract size (barrels)": 1000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "(100000 × 1.5 ÷ 100) ÷ (1.50 × 1000)",
+      "result": "1",
+      "given": {
+       "account capital (USD)": 100000.0,
+       "risk allocation (%)": 1.5,
+       "stop distance (USD)": 1.5,
+       "contract size (barrels)": 1000.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading Transatlantic Crude Oil Spreads Amid Maritime War Risk",
+   "dek": "Learn how energy traders evaluate spatial price arbitrage, shipping friction regimes, and spread position sizing during acute chokepoint disruptions.",
+   "sections": [
+    {
+     "h": "The $8.77 Divergence: How Maritime Chokepoint Strikes Split Brent and WTI",
+     "t": [
+      "On December 18, 2026, international benchmark Brent crude futures settled at $90.02 per barrel while West Texas Intermediate crude settled at $81.25 per barrel. This price divergence created an active transatlantic basis differential of $8.77 per barrel between the two major benchmarks.",
+      "The widening spread follows an escalation in maritime conflict since the U.S.-Israeli war with Tehran began on February 28. Over a single 24-hour period, Iran hit at least eight oil tankers in the Middle East, reflecting a record single-day strike count since the conflict started. Six of these eight vessels were carrying crude oil, with attacks documented near Iraq's Basra port and off the coast of the United Arab Emirates in the Gulf of Oman.",
+      "Relative to WTI, Brent crude commands a premium of 10.79%."
+     ]
+    },
+    {
+     "h": "Spatial Price Arbitrage: Physical Economics of Transatlantic Crude Spreads",
+     "t": [
+      "Arbitrage represents the financial practice of taking advantage of price differences in two or more markets to capitalize on the difference, causing prices of the same or very similar assets to converge.",
+      "Brent crude serves as a benchmark for light sweet crude oil from the North Sea and traded on the Intercontinental Exchange. West Texas Intermediate is a light sweet crude grade traded on the New York Mercantile Exchange that serves as a benchmark in oil pricing."
+     ]
+    },
+    {
+     "h": "What the Academic Evidence Shows: Shipping Frictions, Export Capacity, and Basis Regimes",
+     "t": [
+      "Historically, the price of WTI crude oil futures was higher than Brent by $2 per barrel, but between 2011 and 2015 the spread reversed and expanded to $24 per barrel due to surging U.S. shale oil production and domestic pipeline capacity restrictions, until the U.S. crude oil export ban was lifted in December 2015.",
+      "Major oil price differentials underwent a structural break in or around 2008, after which differentials became smaller, bringing the oil market closer to one pool due in part to a growing ability of the refining sector to process lower-quality crude oil.",
+      "Oil price uncertainty and the future correlation of oil and Baltic Dirty Tanker returns are negatively associated, a relationship that is more pronounced in highly volatile periods.",
+      "Wavelet analysis combined with Rényi entropy can differentiate high-frequency from low-frequency movements to evaluate rare events and predictability in energy commodity prices. Additionally, well-to-refinery crude trade pathways exhibit carbon intensities spanning 4.2 to 214.1 kg-CO2-equivalent per barrel, with a volume-weighted average of 50.5 kg-CO2-equivalent per barrel.",
+      "Examining daily data from March 30, 2012, to April 1, 2022, established dynamic conditional correlations between renewable energy sub-sectors and geopolitical risk and economic uncertainty indices."
+     ]
+    },
+    {
+     "h": "Structuring the Trade: Inter-Commodity Spread Execution and Margin Offsets",
+     "t": [
+      "With the Fed funds target range at 4.0–4.25%, Kalshi market-implied odds indicate an 81.1% probability of a 25 basis point rate hike at the January 27, 2027 Federal Reserve meeting.",
+      "When executing inter-commodity spreads, always execute both legs simultaneously using exchange spread order functionality to avoid leg risk and execution slippage during volatile trading sessions."
+     ]
+    },
+    {
+     "h": "Worked Example: Arbitrage Pricing and Position Sizing on Today's Figures",
+     "t": [
+      "Consider a quantitative trade model based on market data from December 18, 2026, where Brent settled at $90.02 per barrel and WTI settled at $81.25 per barrel, establishing an active spread of $8.77 per barrel.",
+      "Assume a hypothetical institutional trading account with a capital base of $100,000 and a strict risk management policy allocating a maximum risk of 1.5% per spread trade. The total dollar risk budget for this setup is exactly $1,500.",
+      "Assuming a baseline futures contract size of 1,000 barrels per contract for WTI on NYMEX and Brent on ICE, a nominal spread position of 1,000 barrels generates a baseline spread value of $8,770.",
+      "If the quantitative risk parameters specify a maximum adverse spread widening (stop-loss distance) of $1.50 per barrel above entry, the dollar risk per single contract pair equals $1,500.",
+      "Dividing the allocated account risk budget of $1,500 by the single-contract stop-loss risk of $1,500 yields an optimal position size of exactly 1 contract pair (1 long WTI contract against 1 short Brent contract)."
+     ]
+    },
+    {
+     "h": "Risk Management Checklist: War-Risk Surcharges, Pipeline Bottlenecks, and Basis Blowouts",
+     "t": [
+      "Ongoing military conflict in chokepoints like the Strait of Hormuz can disrupt maritime tanker shipping.",
+      "Historical crude oil price spreads have reversed and expanded significantly during volatile periods and supply constraints."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the real-time price differential between ICE Brent and NYMEX WTI futures contracts.",
+    "Determine maximum account risk per trade and size contract pairs using exact stop-loss distance in dollars per barrel."
+   ],
+   "mistakes": [
+    "Failing to execute both legs of the inter-commodity spread simultaneously, exposing the position to directional benchmark slippage.",
+    "Ignoring domestic pipeline transportation capacity restrictions that cause downward pressure on the WTI price.",
+    "Over-leveraging spread positions due to reduced margin requirements without placing strict volatility-based stop-loss levels."
+   ],
+   "terms": [
+    [
+     "Arbitrage",
+     "The practice of taking advantage of a price difference between two or more markets to capture profit as prices converge."
+    ],
+    [
+     "Brent Crude",
+     "A light, sweet crude oil benchmark named after British North Sea oilfields and traded on the Intercontinental Exchange."
+    ],
+    [
+     "West Texas Intermediate",
+     "A light, sweet crude oil grade traded on NYMEX and used as a benchmark in oil pricing."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معامله اسپرد نفت خام آن سوی اقیانوس اطلس در میان ریسک جنگ دریایی",
+   "dek": "بیاموزید که معامله‌گران انرژی چگونه آربیتراژ مکانی قیمت، رژیم‌های اصطکاک کشتیرانی و حجم‌دهی به پوزیشن‌های اسپرد را در زمان اختلالات حاد در نقاط گلوگاهی ارزیابی می‌کنند.",
+   "sections": [
+    {
+     "h": "واگرایی ۸.۷۷ دلاری: چگونه حملات به نقاط گلوگاهی دریایی Brent و WTI را از هم جدا کرد",
+     "t": [
+      "در ۱۸ دسامبر ۲۰۲۶، قیمت تسویه معاملات آتی نفت خام شاخص بین‌المللی Brent در سطح ۹۰.۰۲ دلار به ازای هر بشکه قرار گرفت، در حالی که نفت خام West Texas Intermediate در سطح ۸۱.۲۵ دلار به ازای هر بشکه تسویه شد. این واگرایی قیمت، یک دیفرنسایل بئسیس فعال فراملیتی (تنگه اطلس) به میزان ۸.۷۷ دلار به ازای هر بشکه میان این دو شاخص اصلی ایجاد کرد.",
+      "عریض‌تر شدن این اسپرد پس از تشدید منازعات دریایی از زمان آغاز جنگ آمریکا و اسرائیل با تهران در ۲۸ فوریه رخ می‌دهد. تنها در یک بازه ۲۴ ساعته، ایران حداقل هشت نفتکش را در خاورمیانه مورد هدف قرار داد که نشان‌دهنده رکورد بیشترین تعداد حمله در یک روز از زمان آغاز منازعه است. شش فروند از این هشت شناور حامل نفت خام بودند و گزارش‌هایی از این حملات در نزدیکی بندر بصره عراق و در سواحل امارات متحده عربی در دریای عمان ثبت شد.",
+      "نفت خام Brent در مقایسه با WTI، دارای پرمیوم ۱۰.۷۹ درصدی است."
+     ]
+    },
+    {
+     "h": "آربیتراژ مکانی قیمت: اقتصاد فیزیکی اسپردهای فراملیتی نفت خام",
+     "t": [
+      "آربیتراژ به معنای رویه مالی بهره‌برداری از تفاوت‌های قیمت در دو یا چند بازار برای کسب سود از این اختلاف است که در نهایت موجب همگرایی قیمت دارایی‌های یکسان یا بسیار مشابه می‌شود.",
+      "نفت خام Brent به عنوان شاخصی برای نفت خام سبک و شیرین دریای شمال عمل می‌کند و در Intercontinental Exchange معامله می‌شود. West Texas Intermediate یک درجه نفت خام سبک و شیرین است که در New York Mercantile Exchange معامله می‌شود و به عنوان شاخصی در قیمت‌گذاری نفت کاربرد دارد."
+     ]
+    },
+    {
+     "h": "شواهد آکادمیک چه نشان می‌دهند: اصطکاک‌های کشتیرانی، ظرفیت صادرات و رژیم‌های بئسیس",
+     "t": [
+      "از نظر تاریخی، قیمت معاملات آتی نفت خام WTI به میزان ۲ دلار در هر بشکه بالاتر از Brent بود، اما بین سال‌های ۲۰۱۱ تا ۲۰۱۵ این اسپرد معکوس شد و به دلیل جهش تولید نفت شیل آمریکا و محدودیت‌های ظرفیت خطوط لوله داخلی، تا ۲۴ دلار در هر بشکه گسترش یافت؛ تا زمانی که لغو ممنوعیت صادرات نفت خام آمریکا در دسامبر ۲۰۱۵ رخ داد.",
+      "دیفرنسایل‌های اصلی قیمت نفت در حدود سال ۲۰۰۸ دچار شکست ساختاری شدند و پس از آن اختلاف‌ها کوچک‌تر شد؛ موضوعی که بخشی از آن به دلیل افزایش توانایی بخش پالایشگاهی در فرآوری نفت خام با کیفیت پایین‌تر، بازار نفت را به یک استخر واحد نزدیک‌تر کرد.",
+      "عدم قطعیت قیمت نفت و همبستگی آتی بازدهی نفت و Baltic Dirty Tanker رابطه معکوسی دارند؛ رابطه‌ای که در دوره‌های بسیار پرنوسان برجسته‌تر است.",
+      "تحلیل موجک همراه با آنتروپی رنی می‌تواند حرکات با فرکانس بالا را از فرکانس پایین تفکیک کند تا رویدادهای نادر و پیش‌بینی‌پذیری در قیمت کمودیتی‌های انرژی را ارزیابی نماید. علاوه بر این، مسیرهای تجاری نفت خام از چاه تا پالایشگاه، شدت کربنی بین ۴.۲ تا ۲۱۴.۱ کیلوگرم معادل دی‌اکسید کربن به ازای هر بشکه نشان می‌دهند که میانگین وزنی حجمی آن ۵۰.۵ کیلوگرم معادل دی‌اکسید کربن به ازای هر بشکه است.",
+      "بررسی داده‌های روزانه از ۳۰ مارس ۲۰۱۲ تا ۱ آوریل ۲۰۲۲، همبستگی‌های شرطی پویا را میان زیربخش‌های انرژی تجدیدپذیر و شاخص‌های ریسک ژئوپلیتیک و عدم قطعیت اقتصادی تثبیت کرد."
+     ]
+    },
+    {
+     "h": "ساختاردهی به معامله: اجرای اسپرد بین-کمودیتی و آفست‌های مارجین",
+     "t": [
+      "با قرار داشتن نرخ هدف فدرال رزرو در محدوده ۴.۰۰–۴.۲۵ درصد، شانس‌های ضمنی بازار Kalshi نشان‌دهنده احتمال ۸۱.۱ درصدی برای افزایش ۲۵ نقطه پایه‌ای نرخ بهره در نشست ۲۷ ژانویه ۲۰۲۷ فدرال رزرو است.",
+      "هنگام اجرای اسپردهای بین-کمودیتی، همواره هر دو لگ را به صورت هم‌زمان با استفاده از قابلیت سفارش‌دهی اسپرد در صرافی اجرا کنید تا از ریسک تک-لگ شدن (leg risk) و اسلیپیج اجرا در طول جلسات معاملاتی پرنوسان جلوگیری شود."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: قیمت‌گذاری آربیتراژ و تعیین حجم پوزیشن بر اساس آمار امروز",
+     "t": [
+      "یک مدل معاملاتی کمی را بر اساس داده‌های بازار در ۱۸ دسامبر ۲۰۲۶ در نظر بگیرید، جایی که Brent در ۹۰.۰۲ دلار در هر بشکه و WTI در ۸۱.۲۵ دلار در هر بشکه تسویه شد و یک اسپرد فعال ۸.۷۷ دلاری در هر بشکه را شکل داد.",
+      "یک حساب معاملاتی نهادی فرض کنید که پایه سرمایه آن ۱۰۰,۰۰۰ دلار است و سیاست مدیریت ریسک سخت‌گیرانه‌ای دارد که حداکثر ریسک ۱.۵ درصد در هر معامله اسپرد را اختصاص می‌دهد. کل بودجه ریسک دلاری برای این موقعیت دقیقاً ۱,۵۰۰ دلار است.",
+      "با فرض اندازه قرارداد آتی پایه ۱,۰۰۰ بشکه به ازای هر قرارداد برای WTI در NYMEX و Brent در ICE، یک پوزیشن اسپرد اسمی ۱,۰۰۰ بشکه‌ای، ارزش اسپرد پایه‌ای معادل ۸,۷۷۰ دلار ایجاد می‌کند.",
+      "اگر پارامترهای ریسک کمی، حداکثر عریض شدن نامطلوب اسپرد (فاصله حد ضرر) را ۱.۵۰ دلار در هر بشکه بالاتر از نقطه ورود تعیین کنند، ریسک دلاری به ازای هر جفت‌قرارداد برابر با ۱,۵۰۰ دلار خواهد بود.",
+      "تقسیم بودجه ریسک اختصاص‌یافته حساب (۱,۵۰۰ دلار) بر ریسک حد ضرر تک‌قرارداد (۱,۵۰۰ دلار)، اندازه پوزیشن بهینه دقیقاً ۱ جفت‌قرارداد را به دست می‌دهد (۱ قرارداد long برای WTI در برابر ۱ قرارداد short برای Brent)."
+     ]
+    },
+    {
+     "h": "چک‌لیست مدیریت ریسک: هزینه‌های اضافی ریسک جنگ، گلوگاه‌های خطوط لوله و جهش‌های غیرمنتظره بئسیس",
+     "t": [
+      "منازعات نظامی مداوم در نقاط گلوگاهی مانند تنگه هرمز می‌تواند حمل‌ونقل نفتکش‌های دریایی را مختل کند.",
+      "اسپردهای تاریخی قیمت نفت خام در دوره‌های پرنوسان و محدودیت‌های عرضه، معکوس شده و به شدت گسترش یافته‌اند."
+     ]
+    }
+   ],
+   "checklist": [
+    "دیفرنسایل قیمت لحظه‌ای بین قراردادهای آتی ICE Brent و NYMEX WTI را محاسبه کنید.",
+    "حداکثر ریسک حساب به ازای هر معامله را تعیین کرده و جفت‌قراردادها را با استفاده از فاصله دقیق حد ضرر به دلار بر بشکه حجم‌دهی کنید."
+   ],
+   "mistakes": [
+    "عدم اجرای هم‌زمان هر دو لگ اسپرد بین-کمودیتی، که پوزیشن را در معرض اسلیپیج شاخص‌های جهتی قرار می‌دهد.",
+    "نادیده گرفتن محدودیت‌های ظرفیت حمل‌ونقل خطوط لوله داخلی که موجب فشار نزولی بر قیمت WTI می‌شود.",
+    "اهرم‌دهی بیش از حد به پوزیشن‌های اسپرد به دلیل کاهش الزامات مارجین، بدون قرار دادن سطوح حد ضرر سخت‌گیرانه بر اساس نوسانات."
+   ],
+   "terms": [
+    [
+     "Arbitrage",
+     "رویه بهره‌برداری از تفاوت قیمت بین دو یا چند بازار برای کسب سود هم‌زمان با همگرایی قیمت‌ها."
+    ],
+    [
+     "Brent Crude",
+     "یک شاخص نفت خام سبک و شیرین که نام آن از میدان‌های نفتی دریای شمال بریتانیا گرفته شده و در Intercontinental Exchange معامله می‌شود."
+    ],
+    [
+     "West Texas Intermediate",
+     "یک درجه نفت خام سبک و شیرین که در NYMEX معامله می‌شود و به عنوان شاخصی در قیمت‌گذاری نفت به کار می‌رود."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بازرگانیکردن لەسەر سپڕێدی نەوتی خاوی ئەتڵەسی لە کاتی مەترسییەکانی جەنگی دەریاییدا",
+   "dek": "فێر ببە چۆن بازرگانانی وزە هەڵسەنگاندن بۆ ئەربیتراژی نرخ لە شوێنە جیاوازەکاندا، ڕژێمەکانی لێکسێنانی کەشتیوانی، و قەبارەی پۆزیشنی سپڕێد دەکەن لە کاتی پەککەوتنی توندی کەناڵە ئاوییە ستراتیژییەکاندا.",
+   "sections": [
+    {
+     "h": "پچڕانی $8.77: چۆن هێرشەکانی سەر کەناڵە دەریاییەکان Brent و WTIیان لە یەک جیا کردەوە",
+     "t": [
+      "لە 18ی دیسەمبەری 2026دا، گرێبەستەکانی داهاتووی نەوتی خاوی پێوەری نێودەوڵەتی Brent لەسەر $90.02 بۆ هەر بەرمیلێک جێگیر بوون، لە کاتێکدا نەوتی خاوی West Texas Intermediate لەسەر $81.25 بۆ هەر بەرمیلێک جێگیر بوو. ئەم جیاوازییە لە نرخدا جیاوازییەکی بنەڕەتی دیاری (basis differential) لە نێوان ئەتڵەسیدا بە بڕی $8.77 بۆ هەر بەرمیلێک لە نێوان دوو پێوەرە سەرەکییەکەدا دروست کرد.",
+      "فراوانبوونی ئەم سپڕێدە بەدوای پەرەسەندنی ململانێ دەریاییەکاندا هات لە دوای دەستپێکردنی جەنگی ئەمریکا-ئیسرائیل لەگەڵ تاران لە 24ی فێبریوەریدا. لە ماوەی تەنها 24 کاتژمێردا، ئێران پشتی لە لانی کەم هەشت کەشتیی نەوتکێشدا لە ڕۆژهەڵاتی ناوەڕاست، کە ڕیکۆردێکی پێوانەیی هێرشی ڕۆژانەیە لە سەرەتای ململانێکەوە. شەش لەو هەشت کەشتییە نەوتی خاویان هەڵگرتبوو، و هێرشەکان لە نزیک بەندەری بەسرەی عێراق و لە کەناراوەکانی ئیماراتی یەکگرتووی عەرەبی لە دەریای عومان تۆمار کرابوون.",
+      "بە بەراورد بە WTI، نەوتی خاوی Brent بە ڕێژەی 10.79% پریمیۆمی زیاتری هەیە."
+     ]
+    },
+    {
+     "h": "ئەربیتراژی نرخی شوێنکاتی: ئابووریی فیزیكیی سپڕێدەکانی نەوتی خاوی ئەتڵەسی",
+     "t": [
+      "ئەربیتراژ بریتییە لە پرۆسەی دارایی بۆ قۆستنەوەی جیاوازی نرخ لە دوو بازاڕ یان زیاتردا بۆ دەستکەوتنی قازانج لە جیاوازییەکە، کە دەبێتە هۆی لێک نزیکبوونەوەی نرخی هەمان سەرمایە یان سەرمایەی زۆر هاوشێوە.",
+      "نەوتی خاوی Brent وەک پێوەرێک بۆ نەوتی خاوی سووکی شیرین لە دەریای باکوورەوە بەکاردێت و لە بورسەی Intercontinental Exchange مامەڵەی پێوە دەکرێت. West Texas Intermediate جۆرێکی نەوتی خاوی سووکی شیرینە کە لە بورسەی New York Mercantile Exchange مامەڵەی پێوە دەکرێت و وەک پێوەرێک لە دیاریکردنی نرخی نەوتدا خزمەت دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگە ئەکادیمییەکان چی نیشان دەدەن: لێکخشاندنی کەشتیوانی، توانای هەناردەکردن، و ڕژێمەکانی بەیسس",
+     "t": [
+      "لە ڕووی مێژووییەوە، نرخی گرێبەستەکانی داهاتووی نەوتی خاوی WTI بە بڕی $2 بۆ هەر بەرمیلێک لە Brent بەرزتر بوو، بەڵام لە نێوان ساڵانی 2011 و 2015دا سپڕێدەکە پێچەوانە بووەوە و فراوان بوو بۆ $24 بۆ هەر بەرمیلێک بەهۆی بەرزبوونەوەی بەرچاوی بەرهەمهێنانی نەوتی بەردینی ئەمریکا و سنوورداربوونی توانای بۆرییە ناوخۆییەکان، تا ئەو کاتەی قەدەغەی هەناردەکردنی نەوتی خاوی ئەمریکا لە دیسەمبەری 2015دا هەڵگیرا.",
+      "جیاوازییە سەرەکییەکانی نرخی نەوت ڕووبەڕووی گۆڕانکاریی پێکهاتەیی بوونەوە لە ساڵی 2008 یان لە دەوروبەریدا، کە لە دوای ئەوە جیاوازییەکان بچووکتر بوونەوە، ئەمەش بازاڕی نەوتی نزیکتر کردەوە لە یەک حەوز بەهۆی زیادبوونی توانای کەرتی پاڵاوتن لە پرۆسێسکردنی نەوتی خاوی ئاست نزمتردا.",
+      "ناڕوونیی نرخی نەوت و هاوپەیوەندیی داهاتووی داهاتەکانی نەوت و Baltic Dirty Tanker پەیوەندییەکی نەرێنییان هەیە، پەیوەندییەک کە لە سەردەمە زۆر هەڵبەز و دابەزینەکاندا (volatility) بەرچاوترە.",
+      "شیکاریی وەیڤلێت (Wavelet analysis) بە هەماهەنگی لەگەڵ ئینترۆپیی Rényi دەتوانێت جووڵە فرێکوێنسیا-بەرزەکان لە فرێکوێنسیا-نزمەکان جیا بکاتەوە بۆ هەڵسەنگاندنی ڕووداوە دەگمەنەکان و توانای پێشبینیکردن لە نرخەکانی کاڵاکانی وزەدا. سەرباری ئەمەش، ڕێڕەوەکانی بازرگانیی نەوتی خاو لە بیرەوە بۆ پاڵاوگە ئاستی دەرپەڕاندنی کاربۆنیان لە 4.2 تا 214.1 kg-CO2-equivalent بۆ هەر بەرمیلێکە، بە ناوەندە ژمارە-قورسکراوەکەی 50.5 kg-CO2-equivalent بۆ هەر بەرمیلێک.",
+      "پشکنینی داتاکانی ڕۆژانە لە 30ی مارسی 2012 تا 1ی ئەپریلی 2022، هاوپەیوەندییە مەرجییە داینامیکییەکانی لە نێوان ژێر-کەرتەکانی وزەی نوێبووەوە و ئیندێکسەکانی مەترسیی جیۆپۆلیتیکی و ناڕوونیی ئابووریدا جێگیر کرد."
+     ]
+    },
+    {
+     "h": "پێکهێنانی بازرگانییەکە: جێبەجێکردنی سپڕێدی نێوان کاڵاکان و ئۆفسێتکردنی مارجین",
+     "t": [
+      "لەگەڵ ئاستی ئامانجی ڕێژەی سوودی فیدراڵی لە 4.0–4.25%، ئەگەرە ئاماژەپێکراوەکانی بازاڕی Kalshi ئەگەری 81.1% نیشان دەدەن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 باسیز پۆینت لە کۆبوونەوەی 27ی جێنیوەری 2027ی ئەنجومەنی یەدەگی فیدراڵیدا.",
+      "لە کاتی جێبەجێکردنی سپڕێدەکانی نێوان کاڵاکاندا، هەمیشە هەردوو قاچەکە (both legs) بە شێوەیەکی هاوکات جێبەجێ بکە بە بەکارهێنانی تایبەتمەندیی فەرمانی سپڕێدی بورسە بۆ دوورکەوتنەوە لە مەترسیی قاچ (leg risk) و خلیسکانی جێبەجێکردن (execution slippage) لە ماوەی سێشنە ئاڵۆزەکانی بازرگانیکردندا."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسێسکراو: نرخاندنی ئەربیتراژ و دیاریکردنی قەبارەی پۆزیشن لەسەر ژمارەکانی ئۆڕۆژ",
+     "t": [
+      "مۆدێلێکی بازرگانیی چەندێتی (quantitative) لەسەر بنەمای داتاکانی بازاڕ لە 18ی دیسەمبەری 2026 لەبەرچاو بگرە، کە تێیدا Brent لەسەر $90.02 بۆ هەر بەرمیلێک و WTI لەسەر $81.25 بۆ هەر بەرمیلێک جێگیر بوو، کە سپڕێدێکی چالاکی $8.77ی بۆ هەر بەرمیلێک دروست کرد.",
+      "وا دابنێ هەژمارێکی بازرگانیی دامەزراوەیی گریمانەیی بە سەرمایەی $100,000 و سیاسەتێکی توندی بەڕێوەبردنی مەترسی کە زۆرترین مەترسیی 1.5% بۆ هەر بازرگانییەکی سپڕێد تەرخان دەکات هەیە. گشت بودجەی مەترسیی دۆلاری بۆ ئەم ڕێکخستنە ڕێک $1,500ە.",
+      "با بە گریمانەی قەبارەی بنەڕەتیی گرێبەستی داهاتوو بڕی 1,000 بەرمیل بۆ هەر گرێبەستێک بۆ WTI لە NYMEX و Brent لە ICE وەربگرین، پۆزیشنێکی سپڕێدی ناوی (nominal) بڕی 1,000 بەرمیل بەهایەکی بنەڕەتیی سپڕێد بە بڕی $8,770 دروست دەکات.",
+      "ئەگەر پارامەترە چەندێتییەکانی مەترسی زۆرترین فراوانبوونی پێچەوانەی سپڕێد (دووریی stop-loss) بە بڕی $1.50 بۆ هەر بەرمیلێک لە سەرووی خاڵی چوونه ژوورەوە دیاری بکەن، مەترسیی دۆلاری بۆ هەر جووتە گرێبەستێک یەکسانە بە $1,500.",
+      "دابەشکردنی بودجەی مەترسیی تەرخانکراوی هەژمارەکە کە $1,500ە بەسەر مەترسیی stop-lossی تەک-گرێبەست کە $1,500ە، قەبارەی پۆزیشنی گونجاو ڕێک یەکسان دەکات بە 1 جووتە گرێبەست (1 گرێبەستی longی WTI بەرامبەر 1 گرێبەستی shortی Brent)."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی بەڕێوەبردنی مەترسی: تێچووە زیادەکانی مەترسیی جەنگ، بەربەستەکانی بۆری، و تەقینەوەی بەیسس",
+     "t": [
+      "ململانێ سەربازییە بەردەوامەکان لە کەناڵە ئاوییە ستراتیژییەکانی وەک تەنگەی هورمز دەتوانن گواستنەوەی کەشتییە نەوتکێشە دەریاییەکان پەک بخەن.",
+      "سپڕێدەکانی مێژوویی نرخی نەوتی خاو لە ماوەی قۆناغە سەختەکان و سنوورداربوونی خستنەڕوودا بە شێوەیەکی بەرچاو پێچەوانە بوونەتەوە و فراوان بوون."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازیی نرخی کاتی ڕاستەقینە لە نێوان گرێبەستەکانی داهاتووی ICE Brent و NYMEX WTI ئەژمار بکە.",
+    "زۆرترین مەترسیی هەژمار بۆ هەر بازرگانییەک دیاری بکە و قەبارەی جووتە گرێبەستەکان دیاری بکە بە بەکارهێنانی دووریی وردی stop-loss بە دۆلار بۆ هەر بەرمیلێک."
+   ],
+   "mistakes": [
+    "شکستهێنان لە جێبەجێکردنی هەردوو قاچی سپڕێدی نێوان کاڵاکان بە شێوەیەکی هاوکات، کە پۆزیشنەکە ڕووبەڕووی خلیسکانی پێوەری ئاڕاستەیی (directional benchmark slippage) دەکاتەوە.",
+    "پشتگوێخستنی سنوورداربوونی توانای گواستنەوەی بۆرییە ناوخۆییەکان کە دەبێتە هۆی گوشاری دابەزین لەسەر نرخی WTI.",
+    "بەکارهێنانی لێڤریجی زۆر لە پۆزیشنەکانی سپڕێدا بەهۆی کەمبوونەوەی پێداویستییەکانی مارجین بەبێ دانانی ئاستی توندی stop-loss لەسەر بنەمای هەڵبەز و دابەزین (volatility)."
+   ],
+   "terms": [
+    [
+     "Arbitrage",
+     "کرداری قۆستنەوەی جیاوازیی نرخ لە نێوان دوو بازاڕ یان زیاتردا بۆ دەستکەوتنی قازانج کاتێک نرخەکان لێک نزیک دەبنەوە."
+    ],
+    [
+     "Brent Crude",
+     "پێوەرێکی نەوتی خاوی سووکی شیرین کە بە ناوی کێڵگە نەوتییەکانی دەریای باکووری بەریتانیاوە ناونراوە و لە بورسەی Intercontinental Exchange مامەڵەی پێوە دەکرێت."
+    ],
+    [
+     "West Texas Intermediate",
+     "جۆرێک لە نەوتی خاوی سووکی شیرین کە لە NYMEX مامەڵەی پێوە دەکرێت و وەک پێوەرێک لە نرخاندنی نەوتدا بەکاردێت."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "WTI crude oil — WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "WTI crude oil (USD/bbl), source WTI crude oil · Yahoo Finance: daily close 81.25 on 2026-12-18; change over 1 day: -0.32%; change over 1 week: 5.25%; change over 1 month: -2.41%; change over 1 year: 45.24%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T09:02:24+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 90.02 on 2026-12-18; change over 1 day: 0.4%; change over 1 week: 6.19%; change over 1 month: -2.1%; change over 1 year: 50.84%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T09:02:24+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz",
+   "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T11:36: Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz. The article's own text: Iran's Revolutionary Guards Navy on Wednesday declared a \"new phase\" of management of the strategically vital Strait of Hormuz. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Oil prices were mixed on Friday but notched weekly gains of more than 5%, after several attacks on tankers renewed concerns about supply disruptions in the Persian Gulf. Iran hit at least eight oil tankers in incidents across the Middle East over a 24-hour period, Reuters reported Thursday, citing maritime security sources, reflecting the largest number of strikes in a single day since the U.S.-Israeli war with Tehran began on Feb. 28. International benchmark Brent crude futures rose 36 cents to close at $90.02 per barrel. U.S. West Texas Intermediate crude futures fell 26 cents to settle at $81.25. Both contracts settled more than 4% higher in the previous session and up around 3% on Wednesday, recovering from four-month lows. Brent crude futures and WTI futures over the last six months. Some of Thursday's attacks included strikes on two oil tankers loading fuel near Iraq's port of Basra, while two other vessels were damaged off the coast of the United Arab Emirates in the Gulf of Oman. The U.K.'s Maritime Trade Operations…",
+   "checked": {
+    "at": "2026-12-19T09:02:25+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Iran war live: Eight oil tankers hit in Hormuz in record single-day toll",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/18/iran-war-live-eight-oil-tankers-hit-in-hormuz-in-record-single-day-toll?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-18T00:00: Iran war live: Eight oil tankers hit in Hormuz in record single-day toll. The article's own text: These were the updates on the US-Israel war on Iran from Friday, December 18, 2026. x whatsapp-stroke copylink google Add Al Jazeera on Google info This live page is now closed. You can continue to follow our coverage here .",
+   "checked": {
+    "at": "2026-12-19T09:02:25+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Iran attacks most tankers in single day since start of war",
+   "url": "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-17T19:44: Iran attacks most tankers in single day since start of war. The article's own text: Six of the eight tankers struck across the Gulf were carrying crude oil. x whatsapp-stroke copylink google Add Al Jazeera on Google info Smoke billows from an oil tanker at sea after officials said two vessels were hit by drones near Iraq's Basra port on December 16, 2026 [Video screengrab/Reuters] By Al Jazeera Staff and Reuters Published On 17 Dec 2026 17 Dec 2026 ⁠Iran has hit at least eight ⁠⁠oil tankers over a 24-hour period in a record number of single-day strikes since the start of the US-Israel war on Iran nearly a year ago. Iran has increasingly targeted vessels carrying oil produced by Gulf countries through the Omani side of the Strait of Hormuz in response to the continued US blockade on Iranian oil, the news agency Reuters reported on Thursday, citing maritime security sources. An analysis of the attack incidents showed that six of the eight tankers were carrying crude oil, the agency said. Al Jazeera documented nine incidents ranging from sunken to damaged ships stretching across the Gulf region. Maritime security sources told Reuters that at least eight of the tankers were hit by Iran, which did not immediately respond to a request for comment. Two oil tankers were hit by drone strikes near Iraq’s Basra Port, situated on the Gulf in Iraqi territorial ⁠⁠waters, the Iraqi army said on Wednesday. The Iraqi army did not link the attack to Iranian forces, saying the…",
+   "checked": {
+    "at": "2026-12-19T09:02:25+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "Arbitrage",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Arbitrage",
+   "date": "2026-11-23",
+   "excerpt": "Arbitrage is the practice of taking advantage of a difference in prices in two or more markets – striking a combination of matching deals to capitalize on the difference, the profit being the difference between the market prices at which the unit is traded. Arbitrage has the effect of causing prices of the same or very similar assets in different markets to converge.",
+   "checked": {
+    "at": "2026-12-19T09:02:25+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Brent Crude",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brent_Crude",
+   "date": "2026-11-22",
+   "excerpt": "Brent Crude is the world's most widely used benchmark for the price of crude oil. The term can be used in three ways. First, to refer to a trading classification—a specific quality or type of crude oil. Brent Crude is light—it has low density, yielding high volumes of petrol and diesel after refinement; and sweet—it contains low levels of sulphur, which makes it easy to refine. Secondly, the term 'Brent Crude' can be used to refer to a geographical source—the Brent oilfield and oilfields in the British North Sea, where the benchmark and trading classification take their names from. Lastly, in finance, the term 'Brent Crude' colloquially refers to a standardised futures contract for Brent Crude Oil bought and sold in the Intercontinental Exchange (ICE).",
+   "checked": {
+    "at": "2026-12-19T09:02:25+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "West Texas Intermediate",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/West_Texas_Intermediate",
+   "date": "2026-11-12",
+   "excerpt": "West Texas Intermediate (WTI) is a grade or mix of crude oil; the term is also used to refer to the spot price, the futures price, or assessed price for that oil. In colloquial usage, WTI usually refers to the WTI Crude Oil futures contract traded on the New York Mercantile Exchange (NYMEX). The WTI oil grade is also known as Texas light sweet. Oil produced from any location can be considered WTI if the oil meets the required qualifications. Spot and futures prices of WTI are used as a benchmark in oil pricing. This grade is described as light crude oil because of its low density and sweet because of its low sulfur content.",
+   "checked": {
+    "at": "2026-12-19T09:02:25+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The causes of stage expansion of WTI/Brent spread",
+   "url": "https://doi.org/10.1007/s12182-019-00379-z",
+   "publisher": "Petroleum Science",
+   "authors": [
+    "Hongzhi Tian",
+    "Wei-Di Lai"
+   ],
+   "date": "2019",
+   "cited_by": 15,
+   "excerpt": "Historically, the price of WTI crude oil futures has long been higher than that of Brent by $2/barrel, but the spread between 2011 and 2015 was reversed and expanded to $24/barrel. In order to analyze the difference between two crude oil price variables with the same trend and phase separation using one method of analysis, this paper constructs a dynamic comparative analysis framework using the method of time-point decomposition of fluctuation factors to determine the different reasons and amplitudes for monthly fluctuations in the two price systems in the sample interval. The study found that the sensitive response of Brent futures price indicators to the world’s crude oil supply resulting from the depletion of oil in the North Sea oil field prompted it to rise in 2011–2015. For the WTI price system, due to the increase in the US shale oil production after 2008 and the restrictions in domestic pipeline transportation capacity, the increase in the Cushing crude oil inventory caused downward pressure on the WTI price. With the lifting of the US crude oil export ban in December 2015, arbitrage space disappeared, and the spread between the two gradually narrowed.",
+   "checked": {
+    "at": "2026-12-19T09:02:25+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Closer to One Great Pool? Evidence from Structural Breaks inOil Price Differentials",
+   "url": "https://doi.org/10.5547/01956574.42.2.mpla",
+   "publisher": "The Energy Journal",
+   "authors": [
+    "Michael D. Plante",
+    "Grant Strickler"
+   ],
+   "date": "2021",
+   "cited_by": 28,
+   "excerpt": "We show that the oil market has become closer to “one great pool,” in the sense that price differentials between crude oils of different qualities have generally become smaller over time. We document, in particular, that many of these price differentials experienced a major structural break in or around 2008, after which there was a marked reduction in their means and volatilities. Differentials between residual fuel oil, a low-quality fuel, and higher-valued products, such as gasoline and diesel, experienced similar breaks during the same time period. A growing ability of the global refinery sector to process lower-quality crude oil and the U.S. shale boom, which has unexpectedly boosted the supply of high-quality crude oil, are two factors consistent with these changes. Differentials between crude oils of similar quality in general did not experience breaks in or around 2008, although we do find evidence of breaks at other times. Crude oil price differentials, Oil, Structural breaks, Refining",
+   "checked": {
+    "at": "2026-12-19T09:02:26+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Oil price uncertainty and the relation to tanker shipping",
+   "url": "https://doi.org/10.1002/ijfe.2792",
+   "publisher": "International Journal of Finance & Economics",
+   "authors": [
+    "Panos K. Pouliasis",
+    "Christos Bentsos"
+   ],
+   "date": "2023",
+   "cited_by": 32,
+   "excerpt": "This article investigates whether time variation in the returns' co‐movement of oil and Baltic Dirty Tanker Index can be linked to oil market uncertainty. We measure uncertainty using a battery of different proxies considering both parametric and non‐parametric methods and study its role from both statistical and economic perspectives. Using a regression framework combined with regime switching analysis, we show that oil price uncertainty and the future correlation of oil and dirty‐tanker returns are negatively associated. This negative association is more pronounced in highly volatile periods. The identified regimes are directly linked to high‐low crude oil volatility periods with implications on the level of correlation they exhibit to oil returns. Results are robust across crudes and volatility measures. Additional robustness checks corroborate that results hold for individual dirty‐tanker routes and clean‐tanker cargoes.",
+   "checked": {
+    "at": "2026-12-19T09:02:26+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Wavelet entropy and complexity–entropy curves approach for energy commodity price predictability amid the transition to alternative energy sources",
+   "url": "https://doi.org/10.1016/j.chaos.2024.115005",
+   "publisher": "Chaos Solitons & Fractals",
+   "authors": [
+    "Loretta Mastroeni",
+    "Alessandro Mazzoccoli",
+    "Pierluigi Vellucci"
+   ],
+   "date": "2024",
+   "cited_by": 18,
+   "excerpt": "In recent years, energy commodities have emerged as pivotal and widely debated subjects, driven by their profound influence on the global economy and their intricate interconnections. Moreover, the challenges stemming from the predictability of energy commodity prices have become a prominent and intensifying focus of discussion. To this aim, in this paper, we employ wavelet analysis with an entropy approach to investigate and evaluate fluctuations, low-frequency events, and rare events in energy commodity prices and the consequent predictability of such time series. In particular, wavelet analysis can differentiate high-frequency from low-frequency movements in a time series, and entropy is a valuable mathematical tool used to evaluate the state of disorder, randomness, or uncertainty in a time series. Specifically, we employ Rényi Entropy instead of the Shannon entropy because it allows for enhanced consideration of low-frequency events and spikes in a time series. Therefore, to analyze the predictability of a series, we use Wavelet Rényi Entropy (WRE) and the Rényi complexity–entropy curves by combining the wavelet transform with Rényi entropy. Finally, we apply our analysis to real financial data, including energy commodities and indices that can describe the transition to alternative energy resources.",
+   "checked": {
+    "at": "2026-12-19T09:02:25+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Carbon intensity of global crude oil trading and market policy implications",
+   "url": "https://doi.org/10.1038/s41467-023-41701-z",
+   "publisher": "Nature Communications",
+   "authors": [
+    "Yash Dixit",
+    "Hassan M. El-Houjeiri",
+    "Jean‐Christophe Monfort"
+   ],
+   "date": "2023",
+   "cited_by": 43,
+   "excerpt": "The energy mix transition has accelerated the need for more accurate emissions reporting throughout the petroleum supply chain. Despite increasing environmental regulations and pressure for emissions disclosure, the low resolution of existing carbon footprint assessment does not account for the complexity of crude oil trading. The lack of source crude traceability has led to poor visibility into the \"well-to-refinery-entrance\" carbon intensities at the level of granular pathways between producers and destination markets. Using high-fidelity datasets, optimization algorithms to facilitate supply chain traceability and bottom-up, physics-based emission estimators, we show that the variability in global \"well-to-refinery-entrance\" carbon intensities at the level of crude trade pathways is significant: 4.2-214.1 kg-CO2-equivalent/barrel with a volume-weighted average of 50.5 kg-CO2-equivalent/barrel. Coupled with oil supply forecasts under 1.5 °C scenarios up to 2050, this variability translates to additional CO2-equivalent savings of 1.5-6.1 Gigatons that could be realized solely by prioritizing low-carbon supply chain pathways without other capital-intensive mitigation measures.",
+   "checked": {
+    "at": "2026-12-19T09:02:26+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Effect of geopolitical risk and economic uncertainty indices on renewable energy",
+   "url": "https://doi.org/10.1016/j.gsf.2023.101655",
+   "publisher": "Geoscience Frontiers",
+   "authors": [
+    "Xin Zhao",
+    "Kamel Si Mohammed",
+    "Yaohui Wang"
+   ],
+   "date": "2023",
+   "cited_by": 74,
+   "excerpt": "In this study, the relationships between five renewable energy sub-sectors markets and the geopolitical risk (GPR) and economic uncertainty indices (EUI) were examined using daily data from March 30, 2012, to April 1, 2022. Convergent cross mapping results show that the renewable energy indices have definite relationships with the GPR and EUI. The renewable energy indices show differences in response directions, speed and trends for a standard information difference impulse from the GPR and the EUI. A positive dynamic conditional correlation between renewable energies and EUI was observed in the first and second waves of the COVID-19 outbreak. In contrast, there was a relatively decreased effect for two risk indices during the Russia–Ukraine conflict of February–March 2022. Our results show that renewable energy may act as a time-varying hedge against economic uncertainty and GPR owing to its safe-haven properties at various scales. Moreover, building more secure and reliable renewable energy systems can help countries to increase their energy independence, which protects them against the risks of political and economic uncertainty.",
+   "checked": {
+    "at": "2026-12-19T09:02:26+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-19",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 81.1, \"hold\": 16.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 59.0, \"hold\": 34.6, \"cut 25bp\": 4.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-19T09:02:24+00:00",
+    "status": 429
+   },
+   "n": 15
+  }
+ ],
+ "words": 789,
+ "read_min": 4,
+ "check": {
+  "supported": 11,
+  "partial": 16,
+  "unsupported": 7,
+  "unchecked": 0,
+  "numbers": 0
+ },
+ "models": {
+  "gemini-3.8-flash": 2,
+  "gemini-3.6-flash": 4
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
