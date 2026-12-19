@@ -1,0 +1,719 @@
+{
+ "slug": "2026-12-19-index-reconstitution-dynamics-and-inelastic-demand-effects",
+ "date": "2026-12-19",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-19T16:32:28+00:00",
+ "cat": "indices",
+ "level": "advanced",
+ "markets": [
+  "NDX",
+  "SPX",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 7301.33,
+   "chg_1d": 1.46,
+   "chg_1w": 3.33,
+   "chg_1m": -0.3,
+   "chg_1y": 8.63,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 27826.76,
+   "chg_1d": 1.53,
+   "chg_1w": 5.75,
+   "chg_1m": 2.62,
+   "chg_1y": 12.9,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 17.39,
+   "chg_1d": -14.67,
+   "chg_1w": -25.2,
+   "chg_1m": -38.85,
+   "chg_1y": 23.51,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     5,
+     6,
+     7
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     3,
+     7
+    ],
+    [
+     11
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     14
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   []
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    11
+   ],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "500000 × 1 ÷ 100",
+      "result": "5000",
+      "given": {
+       "hypothetical portfolio (USD)": 500000.0,
+       "risk limit (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "5000 ÷ (1.5 ÷ 100)",
+      "result": "333333.33",
+      "given": {
+       "risk limit (USD)": 5000.0,
+       "stop loss (%)": 1.5
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Index Reconstitution Dynamics and Inelastic Demand Effects",
+   "dek": "Learn how benchmark rebalancing and downward-sloping stock demand curves drive price drift around major index additions and how to measure post-effective date mean reversion risks.",
+   "sections": [
+    {
+     "h": "Context Now: Mega-Cap Fast-Tracking and the December Rebalance Squeeze",
+     "t": [
+      "Financial market reports highlighted a record 9 trillion dollar triple witching event.",
+      "Equity benchmarks displayed strong upward momentum during this rebalance period. Over the week ending December 18, 2026, the Nasdaq 100 index rose by 5.75% to close at 27826.76 points, while the S&P 500 index gained 3.33% over 1 week to reach 7301.33 points. Concurrently, broader market volatility plummeted, with the VIX dropping 25.2% over the week to settle at 17.39 points.",
+      "A major catalyst of localized buying pressure was the fast-tracked inclusion of frontier artificial intelligence developer Anthropic into the Nasdaq 100 index before the market open on Monday. Founded in 2021 by Dario Amodei and Daniela Amodei, Anthropic surged 12% on Friday to close above a market capitalization of 2 trillion dollars for the first time. The stock gained 13% over the week and 29% during December leading up to its index entry.",
+      "This index addition creates structural buying mandates for index-tracking instruments such as the Invesco QQQ Trust. Quantitative projections by JPMorgan indicate that joining the benchmark will trigger approximately 18.7 billion dollars in forced inflows from passive ETF investors, based on Anthropic attaining an estimated index weight of about 2.4%."
+     ]
+    },
+    {
+     "h": "The Mechanism: Downward-Sloping Demand Curves and Inelastic Passive Flows",
+     "t": [
+      "Standard neoclassical asset pricing theories assume that demand curves for individual stocks are perfectly horizontal because perfect substitute securities exist. Under this assumption, large buying or selling volumes should not alter an asset's price unless the transaction conveys new fundamental information.",
+      "In real market micro-structures, demand curves for stocks slope downward. When an index provider adds a security to a major benchmark, passively managed funds must buy the asset to track the index accurately, regardless of valuation or price movements.",
+      "Benchmarking Intensity (BMI) measures a stock's cumulative weight in all benchmarks, weighted by assets following each benchmark. Because benchmarking incentivizes fund managers to invest in their benchmark indexes, asset demand is inelastic. An increase in BMI lowers future stock returns.",
+      "Arbitrageurs attempt to profit from these structural mandates by buying anticipated additions prior to official implementation. Arbitrage is defined as taking advantage of price differences across markets or related instruments to capture convergence profits. However, when passive demand flows are large relative to available float, arbitrage capital capacity becomes constrained, causing elevated price drift to persist until forced index buying concludes."
+     ]
+    },
+    {
+     "h": "Empirical Research: Price Pressure, Permanent Repricing, and Post-Inclusion Decay",
+     "t": [
+      "Newly included stocks in the Standard and Poor's 500 Index have earned a significant positive abnormal return at the announcement of the inclusion, and these returns do not disappear for at least ten days. The returns are positively related to measures of buying by index funds, consistent with the hypothesis that demand curves for stocks slope down, and are not related to S & P's bond ratings.",
+      "Examining changes in the composition of the S&P 500 shows that immediately after an addition is announced, prices increase by more than 3 percent. This increase is nearly fully reversed after 2 weeks, consistent with the price-pressure hypothesis.",
+      "Examining index capitalizations shows that additions to the Russell 2000 result in price increases and deletions result in price declines. Additionally, shorting demand is an important predictor of future stock returns: an increase in shorting demand leads to negative abnormal returns of 2.98% in the following month, suggesting the shorting market is an important mechanism for private information revelation."
+     ]
+    },
+    {
+     "h": "Application: Trading the Pre-Announcement Drift Versus Post-Effective Mean Reversion",
+     "t": [
+      "Active traders categorize index reconstitution dynamics into two operational phases: the pre-effective momentum phase and the post-effective mean-reversion phase. During the pre-effective window, speculative buying and institutional front-running create strong upward momentum as market participants anticipate forced passive inflows.",
+      "The post-effective phase begins immediately after the benchmark adjustment takes effect. The largest concentration of passive order flow occurs during the closing auction of the final trading session preceding the effective date. Once passive benchmark managers complete their forced rebalancing, the localized structural buying pressure terminates instantly.",
+      "If fundamental value has not increased to justify the higher stock price, short-sellers and algorithmic mean-reversion funds enter the market. Over the subsequent ten to fourteen trading sessions, excess price drift gradually decays toward pre-announcement baseline levels.",
+      "Analyze closing auction volume on the final pre-effective session. A massive volume spike accompanied by minimal further price gain indicates that passive buying has met sufficient sell-side liquidity, signaling a potential exhaustion point for post-effective mean reversion."
+     ]
+    },
+    {
+     "h": "Worked Example: Decomposing Order Flow and Tracking Arbitrage on Today's NDX Figures",
+     "t": [
+      "To analyze the structural flow for the Nasdaq 100 reconstitution, examine the market parameters recorded on December 18, 2026. The Nasdaq 100 index closed at 27826.76 points. Anthropic enters the index with an estimated weight of 2.4%, generating an estimated 18.7 billion dollars in ETF inflows.",
+      "To design a risk-managed short position for the post-effective mean-reversion phase, assume a hypothetical trading account size of 500,000 dollars with a standard risk allocation limit of 1.0% per trade (5,000 dollars).",
+      "Calculate position sizing by dividing the 5,000 dollar risk limit by the 1.5% stop-loss distance. This volatility-scaled structure caps total account exposure while targeting the post-inclusion decay window."
+     ]
+    },
+    {
+     "h": "Execution Checklist and Pitfalls: Front-Running Crowds, Liquidity Holes, and Tail Risk",
+     "t": [
+      "Trading index reconstitution requires strict execution management to avoid micro-structure traps. Speculative front-running often bids stock prices up well before official inclusion, creating overcrowded long positions. If real passive inflows fall short of market expectations, rapid unwinding can trigger sharp price declines prior to the effective date.",
+      "Macroeconomic monetary policy expectations present significant external risk to single-stock mean-reversion trades. According to Kalshi probability metrics, market odds point to an 81.1% probability of a 25 basis point rate hike at the January 27, 2027 Fed meeting, alongside a 16.4% probability of a rate hold. Broad monetary tightening can induce market-wide volatility, overriding localized supply and demand imbalances.",
+      "Holding unhedged mean-reversion short positions through corporate earnings releases or major interest rate announcements following inclusion carries risk. Structural demand decay requires two weeks to execute, leaving positions vulnerable to major fundamental shocks."
+     ]
+    }
+   ],
+   "checklist": [
+    "Confirm official index addition notices, effective dates, and published index weighting parameters.",
+    "Estimate total forced passive demand by multiplying target weight percentage by total benchmark tracking assets.",
+    "Measure pre-effective price drift relative to historical standard deviations to determine if price pressure is exhausted.",
+    "Evaluate closing auction volume on the final session before inclusion to verify completion of passive fund rebalancing.",
+    "Calculate volatility-scaled short position limits based on a strict percentage risk of total account equity.",
+    "Track central bank interest rate futures and macroeconomic calendar events to avoid holding short positions into broad market policy shocks."
+   ],
+   "mistakes": [
+    "Failing to separate stock-specific price pressure from broad market momentum: Benchmark index rallies can disguise structural supply and demand shifts in individual assets.",
+    "Omitting stop-loss discipline on mean-reversion short positions: Permanent changes in company earnings or business outlook can prevent price decay, producing severe losses on short positions."
+   ],
+   "terms": [
+    [
+     "Benchmarking Intensity",
+     "The aggregate weight of a security across all tracked index benchmarks weighted by total fund assets following each benchmark."
+    ],
+    [
+     "Price Pressure Hypothesis",
+     "The theory that large transactions cause temporary price increases that reverse."
+    ],
+    [
+     "Arbitrage",
+     "The practice of taking advantage of price differences across related financial instruments or markets to capture convergence profits."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "پویایی‌های بازنگری شاخص و اثرات تقاضای کم‌کشش",
+   "dek": "بیاموزید که چگونه بازتنظیم شاخص‌های مرجع و منحنی‌های نزولی تقاضای سهام باعث انحراف قیمت حول ورود شرکت‌های بزرگ به شاخص می‌شوند و چگونه ریسک‌های بازگشت به میانگین پس از تاریخ اجرا را اندازه‌گیری کنید.",
+   "sections": [
+    {
+     "h": "وضعیت کنونی: ورود سریع ابرشرکت‌ها و فشار بازتنظیم ماه دسامبر",
+     "t": [
+      "گزارش‌های بازار مالی از یک رویداد بی‌سابقه 9 تریلیون دلاری جادوگری سه‌گانه (triple witching) خبر دادند.",
+      "شاخص‌های مرجع سهام طی این دوره بازتنظیم، مومنتوم صعودی قوی از خود نشان دادند. در هفته منتهی به 18 دسامبر 2026، شاخص Nasdaq 100 با 5.75% افزایش در 27826.76 واحد بسته شد، در حالی که شاخص S&P 500 طی 1 هفته 3.33% رشد کرد و به 7301.33 واحد رسید. هم‌زمان، نوسانات کلی بازار کاهش چشمگیری داشت و شاخص VIX با سقوط 25.2% در طول هفته به 17.39 واحد رسید.",
+      "محرک اصلی فشار خرید منطقه‌ای، ورود سریع شرکت پیشرو توسعه هوش مصنوعی Anthropic به شاخص Nasdaq 100 قبل از گشایش بازار در روز دوشنبه بود. این شرکت که در سال 2021 توسط Dario Amodei و Daniela Amodei تأسیس شد، در روز جمعه 12% جهش کرد تا برای اولین بار بالای ارزش بازار 2 تریلیون دلار بسته شود. این سهم طی هفته 13% و در طول ماه دسامبر تا زمان ورود به شاخص 29% سود ثبت کرد.",
+      "این اضافه شدن به شاخص، الزامات ساختاری خرید برای ابزارهای دنبال‌کننده شاخص مانند Invesco QQQ Trust ایجاد می‌کند. پیش‌بینی‌های کمی JPMorgan نشان می‌دهد که پیوستن به این شاخص مرجع، بر اساس دستیابی Anthropic به وزن تخمینی حدود 2.4% در شاخص، باعث ورود اجباری سرمایه به میزان تقریبی 18.7 میلیارد دلار از سوی سرمایه‌گذاران صندوق‌های غیرفعال (ETF) خواهد شد."
+     ]
+    },
+    {
+     "h": "مکانیسم: منحنی‌های تقاضای نزولی و جریان‌های غیرفعال کم‌کشش",
+     "t": [
+      "نظریه‌های استاندارد نئوکلاسیک قیمت‌گذاری دارایی‌ها فرض می‌کنند که منحنی‌های تقاضا برای سهام فردی کاملاً افقی هستند زیرا اوراق بهادار جایگزین کامل وجود دارند. تحت این فرض، حجم‌های بزرگ خرید یا فروش نباید قیمت دارایی را تغییر دهند مگر اینکه معامله اطلاعات بنیادی جدیدی را منتقل کند.",
+      "در ریزساختارهای واقعی بازار، منحنی‌های تقاضا برای سهام دارای شیب نزولی هستند. هنگامی که ارائه دهنده شاخص، سهمی را به یک شاخص مرجع بزرگ اضافه می‌کند، صندوق‌هایی با مدیریت غیرفعال باید آن دارایی را برای ردیابی دقیق شاخص خریداری کنند، صرف‌نظر از ارزش‌گذاری یا تحرکات قیمت.",
+      "شدت شاخص‌سازی (BMI) وزن تراکمی یک سهم را در همه شاخص‌های مرجع اندازه‌گیری می‌کند که بر اساس دارایی‌های پیرو هر شاخص وزن‌دهی شده است. از آنجا که شاخص‌سازی مدیران صندوق را به سرمایه‌گذاری در شاخص‌های مرجع خود ترغیب می‌کند، تقاضای دارایی کم‌کشش (inelastic) است. افزایش BMI بازدهی آینده سهام را کاهش می‌دهد.",
+      "آربیتراژژورها تلاش می‌کنند تا با خرید گزینه‌های پیش‌بینی‌شده قبل از اجرای رسمی، از این الزامات ساختاری سود ببرند. آربیتراژ به عنوان بهره‌برداری از تفاوت قیمت‌ها در بازارها یا ابزارهای مرتبط برای کسب سودهای همگرایی تعریف می‌شود. با این حال، زمانی که جریان‌های تقاضای غیرفعال نسبت به سهام شناور آزاد موجود بزرگ باشند، ظرفیت سرمایه آربیتراژ محدود شده و باعث می‌شود انحراف قیمت تا پایان خرید اجباری شاخص ادامه یابد."
+     ]
+    },
+    {
+     "h": "پژوهش‌های تجربی: فشار قیمت، قیمت‌گذاری مجدد دائمی و افت پس از ورود",
+     "t": [
+      "سهامی که تازه به شاخص Standard and Poor's 500 اضافه شده‌اند، در زمان اعلام ورود، بازده غیرعادی مثبت قابل توجهی به دست آورده‌اند و این بازده‌ها حداقل تا ده روز از بین نمی‌روند. این بازده‌ها با معیارهای خرید توسط صندوق‌های شاخصی رابطه مثبت دارند که با فرضیه نزولی بودن منحنی تقاضای سهام همخوانی دارد و ربطی به رتبه‌بندی اوراق قرضه S & P ندارد.",
+      "بررسی تغییرات در ترکیب S&P 500 نشان می‌دهد که بلافاصله پس از اعلام اضافه شدن، قیمت‌ها بیش از 3 درصد افزایش می‌یابند. این افزایش پس از 2 هفته تقریباً به طور کامل معکوس می‌شود که با فرضیه فشار قیمت (price-pressure hypothesis) سازگار است.",
+      "بررسی ارزش بازار شاخص‌ها نشان می‌دهد که اضافه شدن به Russell 2000 منجر به افزایش قیمت و حذف شدن‌ها منجر به کاهش قیمت می‌شود. علاوه بر این، تقاضای فروش استقراضی (shorting) پیش‌بین مهمی برای بازدهی آینده سهام است: افزایش تقاضای فروش استقراضی منجر به بازدهی غیرعادی منفی 2.98% در ماه بعد می‌شود که نشان می‌دهد بازار فروش استقراضی مکانیسم مهمی برای افشای اطلاعات خصوصی است."
+     ]
+    },
+    {
+     "h": "کاربرد: معامله انحراف پیش از اعلام در مقابل بازگشت به میانگین پس از اجرا",
+     "t": [
+      "معامله‌گران فعال، پویایی‌های بازنگری شاخص را به دو فاز عملیاتی تقسیم می‌کنند: فاز مومنتوم پیش از اجرا و فاز بازگشت به میانگین پس از اجرا. در پنجره پیش از اجرا، خرید‌های گمانه‌زنانه و خریدهای پیش‌دستانه نهادی (front-running)، مومنتوم صعودی قوی ایجاد می‌کنند زیرا فعالان بازار انتظار ورود اجباری سرمایه‌های غیرفعال را دارند.",
+      "فاز پس از اجرا بلافاصله پس از اعمال تغییرات شاخص آغاز می‌شود. بیشترین تمرکز جریان سفارشات غیرفعال در طول حراج پایانی آخرین جلسه معاملاتی قبل از تاریخ اجرا رخ می‌دهد. به محض اینکه مدیران شاخص‌های غیرفعال بازتنظیم اجباری خود را تکمیل کنند، فشار خرید ساختاری منطقه‌ای بلافاصله خاتمه می‌یابد.",
+      "اگر ارزش بنیادی برای توجیه قیمت بالاتر سهام افزایش نیافته باشد، فروشندگان استقراضی و صندوق‌های الگوریتمی بازگشت به میانگین وارد بازار می‌شوند. طی ده تا چهارده جلسه معاملاتی بعدی، انحراف قیمتی مازاد تدریجاً به سمت سطوح پایه پیش از اعلام فروکش می‌کند.",
+      "حجم حراج پایانی را در آخرین جلسه پیش از اجرا تحلیل کنید. جهش حجمی عظیم همراه با حداقل افزایش قیمت بیشتر، نشان می‌دهد که خرید غیرفعال با نقدینگی کافی در سمت فروش مواجه شده است که سیگنالی از نقطه اشباع پتانسیل برای بازگشت به میانگین پس از اجراست."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: تجزیه جریان سفارشات و ردیابی آربیتراژ بر روی آمار امروز NDX",
+     "t": [
+      "برای تحلیل جریان ساختاری بازنگری Nasdaq 100، پارامترهای بازار ثبت‌شده در 18 دسامبر 2026 را بررسی کنید. شاخص Nasdaq 100 در 27826.76 واحد بسته شد. Anthropic با وزن تخمینی 2.4% وارد شاخص می‌شود و تخمین زده می‌شود که 18.7 میلیارد دلار ورود سرمایه به ETFها ایجاد کند.",
+      "برای طراحی یک موقعیت فروش استقراضی با مدیریت ریسک برای فاز بازگشت به میانگین پس از اجرا، یک حساب معاملاتی فرضی به ارزش 500,000 دلار با حد تخصیص ریسک استاندارد 1.0% در هر معامله (5,000 دلار) را در نظر بگیرید.",
+      "حجم موقعیت معاملاتی را با تقسیم حد ریسک 5,000 دلاری بر فاصله حد ضرر 1.5% محاسبه کنید. این ساختار منطبق با نوسانات، ریسک کلی حساب را محدود می‌کند در حالی که پنجره افت قیمت پس از ورود را هدف قرار می‌دهد."
+     ]
+    },
+    {
+     "h": "چک‌لیست اجرا و تله‌ها: ازدحام خریداران پیش‌دستانه، شکاف‌های نقدینگی و ریسک دم",
+     "t": [
+      "معامله بر اساس بازنگری شاخص نیازمند مدیریت دقیق اجرا برای اجتناب از تله‌های ریزساختاری است. خریدهای پیش‌دستانه گمانه‌زنانه اغلب قیمت سهام را مدت‌ها قبل از ورود رسمی بالا می‌برند و موقعیت‌های خرید بیش از حد شلوغی ایجاد می‌کنند. اگر ورود واقعی سرمایه‌های غیرفعال کمتر از انتظارات بازار باشد، نقد شدن سریع موقعیت‌ها می‌تواند باعث افت شدید قیمت قبل از تاریخ اجرا شود.",
+      "انتظارات سیاست پولی کلان اقتصادی ریسک بیرونی قابل توجهی برای معاملات بازگشت به میانگین تک‌سهم ایجاد می‌کند. طبق معیارهای احتمالی Kalshi، شانس‌های بازار به احتمال 81.1% برای افزایش 25 نقطه پایه‌ای نرخ بهره در جلسه 27 ژانویه 2027 فدرال رزرو، همراه با احتمال 16.4% برای عدم تغییر نرخ اشاره دارد. انقباض پولی گسترده می‌تواند نوسانات سراسری در بازار ایجاد کند و عدم تعادل‌های منطقه‌ای عرضه و تقاضا را تحت‌الشعاع قرار دهد.",
+      "نگه داشتن موقعیت‌های فروش استقراضیِ بدون پوشش ریسک (unhedged) برای بازگشت به میانگین در زمان انتشار گزارش‌های سودآوری شرکت‌ها یا اعلامیه‌های مهم نرخ بهره پس از ورود به شاخص، دارای ریسک است. افت تقاضای ساختاری نیازمند دو هفته زمان برای اجراست و این امر موقعیت‌ها را در برابر شوک‌های بنیادی بزرگ آسیب‌پذیر می‌کند."
+     ]
+    }
+   ],
+   "checklist": [
+    "تأیید اطلاعیه‌های رسمی اضافه شدن به شاخص، تاریخ‌های اجرا و پارامترهای وزنی منتشرشده شاخص.",
+    "تخمین کل تقاضای اجباری غیرفعال با ضرب درصد وزن هدف در کل دارایی‌های ردیابی‌کننده شاخص مرجع.",
+    "اندازه‌گیری انحراف قیمت پیش از اجرا نسبت به انحراف معیارهای تاریخی برای تعیین اینکه آیا فشار قیمت تخلیه شده است یا خیر.",
+    "ارزیابی حجم حراج پایانی در آخرین جلسه قبل از ورود برای تأیید تکمیل بازتنظیم صندوق‌های غیرفعال.",
+    "محاسبه حدود موقعیت فروش استقراضی منطبق با نوسانات بر اساس درصد ریسک دقیق از کل سرمایه حساب.",
+    "ردیابی عقود آتی نرخ بهره بانک مرکزی و رویدادهای تقویم اقتصاد کلان برای اجتناب از نگه داشتن موقعیت‌های فروش در هنگام شوک‌های سیاستی کلی بازار."
+   ],
+   "mistakes": [
+    "عدم تفکیک فشار قیمتی خاصِ سهم از مومنتوم کلی بازار: رالی شاخص‌های مرجع می‌تواند تغییرات ساختاری عرضه و تقاضا را در دارایی‌های فردی پنهان کند.",
+    "حذف انضباط حد ضرر در موقعیت‌های فروش استقراضی بازگشت به میانگین: تغییرات دائمی در درآمد شرکت یا چشم‌انداز کسب‌وکار می‌تواند مانع از افت قیمت شده و زیان‌های سنگینی در موقعیت‌های فروش استقراضی ایجاد کند."
+   ],
+   "terms": [
+    [
+     "Benchmarking Intensity",
+     "وزن تجمعی یک اوراق بهادار در تمامی شاخص‌های مرجع ردیابی‌شده که بر اساس کل دارایی‌های صندوق‌های پیرو هر شاخص وزن‌دهی شده است."
+    ],
+    [
+     "Price Pressure Hypothesis",
+     "نظریه‌ای که می‌گوید معاملات بزرگ باعث افزایش‌های قیمتی موقتی می‌شوند که سپس معکوس می‌گردند."
+    ],
+    [
+     "Arbitrage",
+     "اقدام به بهره‌برداری از تفاوت قیمت‌ها در ابزارهای مالی یا بازارهای مرتبط برای کسب سود حاصل از همگرایی."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دیینامیکی ڕێکخستنەوەی پێوەرەکان و کاریگەرییەکانی داواکاریی ناخاو (Inelastic)",
+   "dek": "فێربە کە چۆن هاوسەنگکردنەوەی پێوەرەکان و کەوانەی داواکاریی لێژبووەوەی پشکەکان دەبنە هۆی جوڵەی نرخ لە دەوروبەری زیادکردنی پشکە سەرەکییەکان بۆ پێوەرەکان، و چۆن مەترسییەکانی گەڕانەوە بۆ ناوەند (mean reversion) دوای بەرواری جێبەجێکردن دەپێورێن.",
+   "sections": [
+    {
+     "h": "دەقی ئێستا: پێشخستنی خێرا بۆ کۆمپانیا زۆر گەورەکان و گوشاری هاوسەنگکردنەوەی مانگی کانوونی یەکەم",
+     "t": [
+      "ڕاپۆرتەکانی بازاڕی دارایی ئاماژەیان بە ڕووداوێکی پێوانەیی (triple witching) کرد بە بەهای 9 تریلیۆن دۆلار.",
+      "پێوەرەکانی پشک زەبرێکی بەهێزی بەرزبوونەوەیان لەم ماوەی هاوسەنگکردنەوەیەدا نیشان دا. لە هەفتەی کۆتایی هاتوو لە 18ی کانوونی یەکەمی 2026، پێوەری Nasdaq 100 بە ڕێژەی 5.75% بەرزبووەوە و لە 27826.76 خاڵدا داخرایەوە، لە کاتێکدا پێوەری S&P 500 لە ماوەی 1 هەفتەدا 3.33% قازانجی کرد و گەیشتە 7301.33 خاڵ. لە هەمان کاتدا، نادڵنیایی بازاڕ بە شێوەیەکی بەرچاو دابەزی، و پێوەری VIX بە ڕێژەی 25.2% لە ماوەی هەفتەکەدا دابەزی و لە 17.39 خاڵدا جێگیر بوو.",
+      "هاندەرێکی سەرەکیی گوشاری کڕینی ناوخۆیی، پێشخستنی خێرای ڕاهێنەری ژیریی دەستکردی پێشەنگ Anthropic بوو بۆ ناو پێوەری Nasdaq 100 پێش کردنەوەی بازاڕ لە ڕۆژی دووشەممەدا. کۆمپانیای Anthropic کە لە ساڵی 2021 لەلایەن Dario Amodei و Daniela Amodei دامەزراوە، لە ڕۆژی هەینیدا 12% بەرزبووەوە و بۆ یەکەمجار سەرمایەی بازاڕەکەی لە 2 تریلیۆن دۆلار زیاتر داخرایەوە. پشکەکە لە ماوەی هەفتەکەدا 13% و لە ماوەی مانگی کانوونی یەکەمدا 29% قازانجی کرد تا گەیشتن بە وادەی چوونە ناو پێوەرەکەی.",
+      "ئەم زیادکردنە بۆ پێوەرەکە ئەرکی کڕینی پێکهاتەیی بۆ ئامرازەکانی بەدواداچوونی پێوەر دروست دەکات، وەک Invesco QQQ Trust. پێشبینییە چەندایەتییەکان لەلایەن JPMorgan ئاماژە بەوە دەکەن کە چوونە ناو پێوەرەکە دەبێتە هۆی ڕژانی ناچارەکی نزیکەی 18.7 بیلیۆن دۆلار لەلایەن وەبەرهێنەرانی ناچالاکی ETF، برێتی لەسەر ئەوەی Anthropic وەزنێکی خەمڵێندراوی نزیکەی 2.4% لە پێوەرەکەدا بەدەستبهێنێت."
+     ]
+    },
+    {
+     "h": "میکانیزمەکە: کەوانەی داواکاریی لێژبووەوە و ڕژانی ناچالاکی ناخاو",
+     "t": [
+      "تیۆرییە ستانداردەکانی دارایی نیۆکلاسیک وای دادەنێن کە کەوانەکانی داواکاری بۆ پشکی تاکەکەسی بە تەواوی ئاسۆیین چونکە ئەوراق بەادارە بەدیلە تەواوەکان بوونیان هەیە. لەژێر ئەم گریمانەیەدا، قەبارەی گەورەی کڕین یان فڕۆشتن نابێت نرخی سەرمایەیەک بگۆڕێت مەگەر مامەڵەکە زانیاریی بنەڕەتی نوێ بگوازێتەوە.",
+      "لە ڕێکخستنە وردەکانی بازاڕی ڕاستەقینەدا، کەوانەکانی داواکاری بۆ پشکەکان بەرەو خوارەوە لێژ دەبنەوە. کاتێک دابینکەرێکی پێوەر ئامرازێک بۆ پێوەرێکی سەرەکی زیاد دەکات، سندوقە ناچالاکەکان دەبێت سەرمایەکە بکڕن بۆ ئەوەی بە وردی بەدواداچوون بۆ پێوەرەکە بکان، بێ گوێدانە نرخاندن یان جوڵەی نرخ.",
+      "چڕیی بەراوردکاری (BMI) کێشی کۆکراوەی پشکێک لە هەموو پێوەرەکاندا دەپێوێت، کە کێش کراوە بەپێی ئەو سەرمایەی بەدوای هەر پێوەرێکدا دەڕوات. چونکە بەراوردکاری هانی بەڕێوەبەرانی سندوق دەدات وەبەرهێنان لە پێوەرەکانیاندا بکان، داواکاری سەرمایە ناخاوە (inelastic). زیابوونی BMI بەروبوومی داهاتووی پشک کەمدەکاتەوە.",
+      "ئاربیتراژکاران هەوڵدەدەن لەم ئەرکە پێکهاتەییانە قازانج بکەن بە کڕینی ئەو پشکانەی پێشبینی دەکرێن پاشکۆ ببن پێش جێبەجێکردنی فەرمی. ئاربیتراژ پێناسە دەکرێت بە وەرگرتنی سوود لە جیاوازی نرخ لە نێوان بازاڕەکان یان ئامرازە پەیوەندیدارەکان بۆ بەدەستهێنانی قازانجی لێک نزیکبوونەوە. بەڵام، کاتێک ڕژانی داواکاری ناچالاک گەورە بێت بەبەراورد لەگەڵ پشکی بەردەست (float)، توانای سەرمایەی ئاربیتراژ تووشی بەربەست دەبێت، کە دەبێتە هۆی بەردەوامبوونی لاڕێبوونی بەرزی نرخ تا کۆتایی هاتنی کڕینی ناچارەکی پێوەر."
+     ]
+    },
+    {
+     "h": "توێژینەوەی ئەزموونی: گوشاری نرخ، نرخاندنەوەی هەمیشەیی، و داڕزینی دوای گرتنەبەری پێوەر",
+     "t": [
+      "پشکە نوێیە زیاکراوەکان بۆ پێوەری Standard and Poor's 500 گەڕانەوەی نائاسایی ئەرێنی بەرچاویان لە کاتی ڕاگەیاندنی زیادکردنەکەدا بەدەستهێناوە، و ئەم گەڕانەوانە لانیکەم بۆ ماوەی دە ڕۆژ ون نابن. گەڕانەوەکان پەیوەندییەکی ئەرێنییان هەیە لەگەڵ پێوەرەکانی کڕین لەلایەن سندوقەکانی پێوەرەوە، کە گونجاوە لەگەڵ ئەو گریمانەیەی کە کەوانەکانی داواکاری بۆ پشکەکان بەرەو خوارەوە لێژ دەبنەوە، و پەیوەندییان بە پلەبەندییەکانی بوندی S & P ەوە نییە.",
+      "پشکنینی گۆڕانکارییەکان لە پێكهاتەی S&P 500 نیشانی دەدات کە ڕاستەوخۆ دوای ڕاگەیاندنی زیادکردنێک، نرخەکان زیاتر لە 3 سەدا بەرز دەبنەوە. ئەم بەرزبوونەوەیە نزیکەی بە تەواوی دوای 2 هەفتە پێچەوانە دەبێتەوە، کە گونجاوە لەگەڵ گریمانەی گوشاری نرخدا.",
+      "پشکنینی سەرمایەدارکردنی پێوەرەکان نیشانی دەدات کە زیادکردنەکان بۆ Russell 2000 دەبنە هۆی بەرزبوونەوەی نرخ و سڕینەوەکانیش دەبنە هۆی دابەزینی نرخ. جگە لەوەش، داواکاری کورتکردنەوە (shorting demand) پێشبینیکەرێکی گرنگی گەڕانەوەی داهاتووی پشکەکانە: زیابوونی داواکاری کورتکردنەوە دەبێتە هۆی گەڕانەوەی نائاسایی نەرێنی بە ڕێژەی 2.98% لە مانگی دوایدا، کە ئاماژەیە بۆ ئەوەی بازاڕی کورتکردنەوە میکانیزمێکی گرنگە بۆ دەرخستنی زانیاریی تایبەت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردن: مامەڵەکردن لەسەر لاڕێبوونی پێش ڕاگەیاندن لە بەرامبەر گەڕانەوە بۆ ناوەندی دوای جێبەجێکردن",
+     "t": [
+      "مامەڵەکارە چالاکەکان دینامیکی ڕێکخستنەوەی پێوەرەکان دابەش دەکەن بۆ دوو قۆناغی کارکردن: قۆناغی زەبری پێش جێبەجێکردن و قۆناغی گەڕانەوە بۆ ناوەندی دوای جێبەجێکردن. لە ماوەی پێش جێبەجێکردندا، کڕینی گەمانەکارانە و پێشینەی دامەزراوەیی زەبرێکی بەهێزی بەرزبوونەوە دروست دەکەن کاتێک بەشداربووانی بازاڕ پێشبینی ڕژانی ناچارەکی ناچالاک دەکەن.",
+      "قۆناغی دوای جێبەجێکردن ڕاستەوخۆ دوای ئەوە دەست پێ دەکات کە دەستکاری پێوەرەکە دەچێتە بواری جێبەجێکردنەوە. گەورەترین چڕبوونەوەی ڕژانی داواکاری ناچالاک لە کاتی مەزادکردنی داخرانی کۆتا دانیشتنی مامەڵەکردنی پێش بەرواری جێبەجێکردن ڕوودەدات. کاتێک بەڕێوەبەرانی پێوەری ناچالاک هاوسەنگکردنەوەی ناچارەکی خۆیان تەواو دەکەن، گوشاری کڕینی پێکهاتەیی ناوخۆیی دەستبەجێ کۆتایی دێت.",
+      "ئەگەر بەهای بنەڕەتی زیادی نەکردبێت بۆ پاساودانی نرخی بەرزتری پشکەکە، فرۆشیارانی کورت (short-sellers) و سندوقەکانی گەڕانەوە بۆ ناوەندی ئەلگۆریزمی دێنە ناو بازاڕەوە. لە ماوەی دە تا چواردە دانیشتنی مامەڵەکردنی دوایدا، لاڕێبوونی زیادەی نرخ هێدیش هێواش بەرەو ئاستەکانی بنەڕەتی پێش ڕاگەیاندن دادەڕزێت.",
+      "قەبارەی مەزادی داخران لە کۆتا دانیشتنی پێش جێبەجێکردن شیکاربکەوە. بازدانی قەبارەی زۆر گەورە کە لەگەڵ لانی کەمی قازانجی زیاتری نرخدا بێت ئاماژەیە بۆ ئەوەی کڕینی ناچالاک گەیشتووەتە نەقدییەی پێویستی لایەنی فرۆشتن، کە ئاماژەیە بۆ خاڵی ئەگەری ماندووبوون بۆ گەڕانەوە بۆ ناوەندی دوای جێبەجێکردن."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەکراو: شیکردنەوەی ڕژانی داواکاری و بەدواداچوونی ئاربیتراژ لەسەر ژمارەکانی ئەمڕۆی NDX",
+     "t": [
+      "بۆ شیکردنەوەی ڕژانی پێکهاتەیی بۆ ڕێکخستنەوەی Nasdaq 100، پارامەترەکانی بازاڕ بپشکنە کە لە 18ی کانوونی یەکەمی 2026 تۆمارکراون. پێوەری Nasdaq 100 لە 27826.76 خاڵدا داخرایەوە. کۆمپانیای Anthropic دەچێتە ناو پێوەرەکەوە بە کێشی خەمڵێندراوی 2.4%، کە ڕژانی خەمڵێندراوی 18.7 بیلیۆن دۆلار لە ETFکاندا دروست دەکات.",
+      "بۆ دیزاینکردنی پۆزیشنی کورتی بەڕێوەبراو لە ڕووی مەترسییەوە بۆ قۆناغی گەڕانەوە بۆ ناوەندی دوای جێبەجێکردن، گریمانەی قەبارەی هەژماری مامەڵەکردنی گریمانەیی 500,000 دۆلار بکە بە سنووری تەرخانکردنی مەترسی ستانداری 1.0% بۆ هەر مامەڵەیەک (5,000 دۆلار).",
+      "قەبارەی پۆزیشنەکە هەژمار بکه بە دابەشکردنی سنووری مەترسی 5,000 دۆلاری بەسەر دووری 1.5%ی ڕاگرتنی زیان (stop-loss). ئەم پێکهاتە پێوراوە بەپێی نادڵنیایی بەرگری لە کۆی بەركەوتەی هەژمارەکە دەکات لە کاتێکدا ماوەی داڕزینی دوای گرتنەبەری پێوەرەکە دەکاتە ئامانج."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی جێبەجێکردن و داوەکان: قەرەباڵغیی پێشینەیی، کونەکانی نەقدییە، و مەترسیی کەکڵکی",
+     "t": [
+      "مامەڵەکردن لەسەر دینامیکی ڕێکخستنەوەی پێوەرەکان پێویستی بە بەڕێوەبردنی توندی جێبەجێکردن هەیە بۆ دوورکەوتنەوە لە داوەکانی ڕێکخستنی ورد. پێشینەی گەمانەکارانە زۆر جار نرخی پشکەکان زۆر پێش گرتنەبەری فەرمی بەرز دەکاتەوە، کە پۆزیشنی درێژی زۆر قەرەباڵغ دروست دەکات. ئەگەر ڕژانی ناچالاکی ڕاستەقینە کەمتر بێت لە چاوەڕوانییەکانی بازاڕ، هەڵوەشاندنەوەی خێرا دەتوانێت ببێتە هۆی دابەزینی توندی نرخ پێش بەرواری جێبەجێکردن.",
+      "چاوەڕوانییەکانی سیاسەتی نەقدیی ئابووریی گەورە مەترسیی دەرەکیی بەرچاو دەخەنە سەر مامەڵەکانی گەڕانەوە بۆ ناوەندی یەک پشک. بەپێی پێوەرەکانی ئەگەری Kalshi، دەرفەتەکانی بازاڕ ئاماژە بە ئەگەری 81.1% دەکەن بۆ بەرزکردنەوەی ڕێژەی سود بەبڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانونی دووەمی 2027ی Fed، لەگەڵ ئەگەری 16.4% بۆ هێشتنەوەی ڕێژەی سود. توندکردنەوەی نەقدیی بەرفراوان دەتوانێت ببێتە هۆی نادڵنیایی لە سەرانسەری بازاڕدا، کە هاوسەنگییە ناوخۆییەکانی خستنەڕوو و داواکاری لەکار دەخات.",
+      "هێشتنەوەی پۆزیشنی کورتی بێ پەرژینکراو (unhedged)ی گەڕانەوە بۆ ناوەند لە ڕێگەی بڵاوکردنەوەی دەستکەوتی کۆمپانیاکان یان ڕاگەیاندنە سەرەکییەکانی ڕێژەی سود دوای گرتنەبەری پێوەر مەترسی هەڵدەگرێت. داڕزینی داواکاری پێکهاتەیی پێویستی بە دوو هەفتە هەیە بۆ جێبەجێکردن، کە پۆزیشنەکان لاواز دەکات لە بەرامبەر شۆکە بنەڕەتییە گەورەکاندا."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئاگادارییەکانی زیادکردنی فەرمی پێوەر، بەروارەکانی جێبەجێکردن، و پارامەترەکانی کێشی پێوەری بڵاوکراوە پشتڕاست بکارەوە.",
+    "کۆی داواکاری ناچالاکی ناچارەکی بخەمڵێنە بە لێکدانی ڕێژەی سەدی کێشی ئامانج لەگەڵ کۆی سەرمایەی بەدواداچوونی پێوەرەکە.",
+    "لاڕێبوونی نرخی پێش جێبەجێکردن بپێوە بە بەراورد لەگەڵ لادانی ستانداردی مێژوویی بۆ دیاریکردنی ئەوەی ئایا گوشاری نرخ ماندوو بووە یان نا.",
+    "قەبارەی مەزادی داخران لە کۆتا دانیشتنی پێش گرتنەبەری پێوەرەکە هەڵسەنگێنە بۆ پشتڕاستکردنەوەی تەواوبوونی هاوسەنگکردنەوەی سندوقی ناچالاک.",
+    "سنوورەکانی پۆزیشنی کورتی پێوراو بەپێی نادڵنیایی هەژمار بکه بەپێی ڕێژەی سەدی توندی مەترسی لە کۆی سەرمایەی هەژمارەکە.",
+    "بەدواداچوون بۆ داهاتووی ڕێژەی سودی بانکی ناوەندی و ڕووداوەکانی ڕۆژژمێری ئابووری گەورە بکە بۆ دوورکەوتنەوە لە هێشتنەوەی پۆزیشنی کورت بۆ ناو شۆکەکانی سیاسەتی بازاڕی بەرفراوان."
+   ],
+   "mistakes": [
+    "شکست لە جیاکردنەوەی گوشاری نرخی تایبەت بە پشک لە زەبری بازاڕی بەرفراوان: بەرزبوونەوەی پێوەری بنەڕەتی دەتوانێت گۆڕانکارییەکانی خستنەڕوو و داواکاری پێکهاتەیی لە سەرمایە تاکەکەسییەکاندا بشارێتەوە.",
+    "پشتگوێخستنی دیسپلینی ڕاگرتنی زیان (stop-loss) لەسەر پۆزیشنە کورتییەکانی گەڕانەوە بۆ ناوەند: گۆڕانکارییە هەمیشەییەکان لە دەستکەوتی کۆمپانیا یان ڕوانگەی کار دەتوانن ڕێگری لە داڕزینی نرخ بکان، کە دەبێتە هۆی زیانی توند لە پۆزیشنە کورتەکاندا."
+   ],
+   "terms": [
+    [
+     "Benchmarking Intensity",
+     "کۆی کێشی کۆکراوەی سەرمایەیەک لە هەموو پێوەرە بەدواداچووکراوەکاندا کە کێش کراوە بەپێی کۆی سەرمایەی سندوقەکان کە بەدوای هەر پێوەرێکدا دەڕوان."
+    ],
+    [
+     "Price Pressure Hypothesis",
+     "ئەو تیۆرییەی کە مامەڵە گەورەکان دەبنە هۆی بەرزبوونەوەی کاتیی نرخ کە پاشان پێچەوانە دەبنەوە."
+    ],
+    [
+     "Arbitrage",
+     "کرداری قۆستنەوەی جیاوازی نرخ لە نێوان ئامرازە داراییە پەیوەندیدارەکان یان بازاڕەکاندا بۆ بەدەستهێنانی قازانجی لێک نزیکبوونەوە."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "How Friday’s record $9 trillion ‘triple witching’ could clear a path for a monster year-end rally",
+   "url": "https://www.marketwatch.com/story/how-fridays-record-9-trillion-triple-witching-could-clear-a-path-for-a-monster-year-end-rally-f0c316ae?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by MarketWatch on 2026-12-17T20:43: How Friday’s record $9 trillion ‘triple witching’ could clear a path for a monster year-end rally",
+   "checked": {
+    "at": "2026-12-19T16:06:20+00:00",
+    "status": 401
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7301.33 on 2026-12-18; change over 1 day: 1.46%; change over 1 week: 3.33%; change over 1 month: -0.3%; change over 1 year: 8.63%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T16:06:19+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27826.76 on 2026-12-18; change over 1 day: 1.53%; change over 1 week: 5.75%; change over 1 month: 2.62%; change over 1 year: 12.9%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T16:06:19+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.39 on 2026-12-18; change over 1 day: -14.67%; change over 1 week: -25.2%; change over 1 month: -38.85%; change over 1 year: 23.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T16:06:19+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
+   "url": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T22:13: Anthropic soars 12% to close above $2 trillion market cap for the first time. The article's own text: Anthropic carried out a record IPO in November, but trading got off to a rocky start following its Nasdaq debut. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Shares of Anthropic closed up 12% on Friday, lifting the artificial intelligence company's market capitalization above $2 trillion for the first time. Anthropic carried out a record IPO in November, but trading got off to a rocky start following its Nasdaq debut as Wall Street grew weary about the feasibility of the industry's multitrillion-dollar infrastructure buildout. But confidence in the AI trade has rebounded, and Anthropic has only posted two down days since Nov. 25. The nearly six-year-old AI company is expected to join the Nasdaq-100 when the market opens on Monday, which likely helped give shares a boost this week. Investors are also bullish on Anthropic's position in the enterprise market, as well as its ability to help companies harden their systems against a growing wave of AI-enabled cyberattacks. Anthropic CEO Dario Amodei co-founded the company in 2021 alongside a handful of researchers, including his sister, Daniela Amodei, who defected from OpenAI. Daniela Amodei is now the richest self-made woman in America , worth…",
+   "checked": {
+    "at": "2026-12-19T16:06:19+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain",
+   "url": "https://www.cnbc.com/investingclub/2026/12/18/another-hot-ipo-fast-tracked-into-the-ndx-micron-moves-up-ai-food-chain.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T19:31: Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain. The article's own text: Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
+   "checked": {
+    "at": "2026-12-19T16:06:19+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Anthropic is set to join the Nasdaq-100. The shares should be in demand",
+   "url": "https://www.cnbc.com/2026/12/18/anthropic-is-set-to-join-the-nasdaq-100-the-shares-should-be-in-demand-next-week.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T13:39: Anthropic is set to join the Nasdaq-100. The shares should be in demand. The article's own text: Shares could pop despite expiring lock-ups and hedge fund dumping. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Frontier algorithm company Anthropic is slated to get the nod to join the Nasdaq-100 after the bell on Friday, marking the latest fast-tracked index inclusion for the new wave of AI mega-cap stocks. The shares have likely gotten a boost lately as investors anticipate the entry into the widely popular Invesco QQQ Trust tracking the index, but that demand may continue when it sees an estimated $18.7 billion of inflows from ETF investors, according to JPMorgan. Anthropic will make up about 2.4% of the index weight, according to quantitative analyst Min Moon. Anthropic has bucked the recent tech sell-off, gaining 29% in December as investors increasingly believe it will be the winner in the frontier model space over OpenAI because of its enterprise business, as CNBC PRO noted in its recent tech 2027 outlook . Also helping the stock is a string of cyberattacks that investors believe has made working with the AI innovation pace-setter crucial in order to stay ahead of the next cryptography breakthrough. The shares are up 13% this week and were gaining in early trading Friday. The…",
+   "checked": {
+    "at": "2026-12-19T16:06:20+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Benchmarking Intensity",
+   "url": "https://doi.org/10.1093/rfs/hhac055",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Anna Pavlova",
+    "Taisiya Sikorskaya"
+   ],
+   "date": "2022",
+   "cited_by": 207,
+   "excerpt": "Benchmarking incentivizes fund managers to invest a fraction of their funds’ assets in their benchmark indexes, and such demand is inelastic. We construct a measure of inelastic demand a stock attracts, benchmarking intensity (BMI), computed as its cumulative weight in all benchmarks, weighted by assets following each benchmark. Exploiting the Russell 1000/2000 cutoff, we show that changes in stocks’ BMIs instrument for changes in ownership of benchmarked investors. The resultant demand elasticities are low. We document that both active and passive fund managers buy additions to their benchmarks and sell deletions. Finally, an increase in BMI lowers future stock returns. Authors have furnished an Internet Appendix, which is available on the Oxford University Press Web site next to the link to the final published paper online.",
+   "checked": {
+    "at": "2026-12-19T16:06:23+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Arbitrage",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Arbitrage",
+   "date": "2026-11-23",
+   "excerpt": "Arbitrage is the practice of taking advantage of a difference in prices in two or more markets – striking a combination of matching deals to capitalize on the difference, the profit being the difference between the market prices at which the unit is traded. Arbitrage has the effect of causing prices of the same or very similar assets in different markets to converge.",
+   "checked": {
+    "at": "2026-12-19T16:06:21+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Do Demand Curves for Stocks Slope Down?",
+   "url": "https://doi.org/10.1111/j.1540-6261.1986.tb04518.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Andrei Shleifer"
+   ],
+   "date": "1986",
+   "cited_by": 1763,
+   "excerpt": "Since September, 1976, stocks newly included into the Standard and Poor's 500 Index have earned a significant positive abnormal return at the announcement of the inclusion. This return does not disappear for at least ten days after the inclusion. The returns are positively related to measures of buying by index funds, consistent with the hypothesis that demand curves for stocks slope down. The returns are not related to S & P's bond ratings, which is inconsistent with a plausible version of the hypothesis that inclusion is a certification of the quality of the stock.",
+   "checked": {
+    "at": "2026-12-19T16:06:21+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Price and Volume Effects Associated with Changes in the S&P 500 List: New Evidence for the Existence of Price Pressures",
+   "url": "https://doi.org/10.1111/j.1540-6261.1986.tb04550.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Lawrence E. Harris",
+    "Eitan Gurel"
+   ],
+   "date": "1986",
+   "cited_by": 1393,
+   "excerpt": "Attempts to identify price pressures caused by large transactions may be inconclusive if the transactions convey new information to the market. This problem is addressed in an examination of prices and volume surrounding changes in the composition of the S&P 500. Since these changes cause some investors to adjust their holdings of the affected securities and since it is unlikely that the changes convey information about the future prospects of these securities, they provide an excellent opportunity to study price pressures. The results are consistent with the price-pressure hypothesis: immediately after an addition is announced, prices increase by more than 3 percent. This increase is nearly fully reversed after 2 weeks.",
+   "checked": {
+    "at": "2026-12-19T16:06:23+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Regression Discontinuity and the Price Effects of Stock Market Indexing",
+   "url": "https://doi.org/10.1093/rfs/hhu041",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Yen‐Cheng Chang",
+    "Harrison G. Hong",
+    "Inessa Liskovich"
+   ],
+   "date": "2014",
+   "cited_by": 403,
+   "excerpt": "The Russell 1000 and 2000 stock indexes comprise the first 1000 and next 2000 largest firms ranked by market capitalization. Small changes in the capitalizations of firms ranked near 1000 move them between these indexes. Because the indexes are value-weighted, more money tracks the largest stocks in the Russell 2000 than the smallest in the Russell 1000. Using this discontinuity, we find that additions to the Russell 2000 result in price increases and deletions result in price declines. We then identify time trends in indexing effects and the types of funds that provide liquidity to indexers.",
+   "checked": {
+    "at": "2026-12-19T16:06:23+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Supply and Demand Shifts in the Shorting Market",
+   "url": "https://doi.org/10.1111/j.1540-6261.2007.01269.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Lauren H. Cohen",
+    "Karl B. Diether",
+    "Christopher J. Malloy"
+   ],
+   "date": "2007",
+   "cited_by": 502,
+   "excerpt": "Using proprietary data on stock loan fees and quantities from a large institutional investor, we examine the link between the shorting market and stock prices. Employing a unique identification strategy, we isolate shifts in the supply and demand for shorting. We find that shorting demand is an important predictor of future stock returns: An increase in shorting demand leads to negative abnormal returns of 2.98% in the following month. Second, we show that our results are stronger in environments with less public information flow, suggesting that the shorting market is an important mechanism for private information revelation.",
+   "checked": {
+    "at": "2026-12-19T16:06:23+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-19",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 81.1, \"hold\": 16.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 58.5, \"hold\": 35.3, \"cut 25bp\": 4.3}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-19T16:06:19+00:00",
+    "status": 429
+   },
+   "n": 14
+  }
+ ],
+ "words": 1142,
+ "read_min": 5,
+ "check": {
+  "supported": 23,
+  "partial": 10,
+  "unsupported": 3,
+  "unchecked": 0,
+  "numbers": 3
+ },
+ "models": {
+  "gemini-3.8-flash": 1,
+  "gemini-3.5-flash": 2,
+  "gemini-3.6-flash": 3
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
