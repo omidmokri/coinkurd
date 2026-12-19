@@ -60,6 +60,12 @@
 .pm-emob{border:0;background:none;border-radius:8px;font-size:20px;line-height:1;padding:5px 0;cursor:pointer;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}.pm-emob:hover{background:#26262b}
 #pro.pm-cm-dot .pm-grid{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='6' cy='6' r='3' fill='%23f7931a' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 6 6,crosshair}
 #pro.pm-cm-arrow .pm-grid{cursor:default}
+/* TradingView's Demonstration cursor (Omid Dabbaghchi Mokri) */
+#pro.pm-cm-demo .pm-grid{cursor:none}
+.pm-demo{position:fixed;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;background:rgba(247,147,26,.28);box-shadow:0 0 0 1px rgba(247,147,26,.55);pointer-events:none;z-index:99999;opacity:0;transition:opacity .15s}
+.pm-demo::after{content:'';position:absolute;left:15px;top:15px;width:6px;height:6px;border-radius:50%;background:#f7931a}
+.pm-demor{position:fixed;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid #f7931a;pointer-events:none;z-index:99999;animation:pmDemoR .65s ease-out forwards}
+@keyframes pmDemoR{to{transform:scale(6);opacity:0}}
 #pro.pm-cm-erase .pm-grid{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M11 2l5 5-8 8H4l-2-2z' fill='%23ff5a4d' stroke='%23000'/%3E%3C/svg%3E") 3 15,not-allowed}
 .pm-dset{min-width:min(420px,86vw)}
 /* the saved-settings row at the top of a drawing's Style tab */
@@ -115,7 +121,7 @@
 .pm-cd{color:#d6d6d0;font:11px "Space Grotesk",sans-serif;background:rgba(247,147,26,.14);border-radius:6px;padding:0 5px}
 .pm-cd:empty{display:none}
 .pm-linds{margin-top:2px;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
-.pm-li{display:flex;align-items:center;gap:5px;background:rgba(11,11,12,.55);border-radius:6px;padding:0 4px;color:#cfcfca;font-size:11.5px;pointer-events:auto;direction:ltr}
+.pm-li{display:flex;align-items:center;gap:5px;background:rgba(11,11,12,.55);border-radius:6px;padding:0 4px;color:#cfcfca;font-size:11.5px;pointer-events:auto;direction:ltr;-webkit-user-select:none;user-select:none}
 .pm-li b{font-family:"Space Grotesk",sans-serif;font-weight:500}
 .pm-li.off{opacity:.45}
 .pm-lact{display:none;gap:0}
@@ -1674,3 +1680,21 @@ html.pm-mob #pro .pm-li>.pm-la{flex:0 1 auto}
   #pro.pm-light .pm-idtv .pm-mtab{color:#3a3a36}#pro.pm-light .pm-idtv .pm-mtab.on,#pro.pm-light .pm-idtv .pm-mtab:hover{background:#ececea;color:#131315}
   #pro.pm-light .pm-idtv .pm-idside>.pm-idt .pm-chip{color:#55554f}#pro.pm-light .pm-idtv .pm-idside>.pm-idt .pm-chip:hover{background:#ececea}
 }
+
+/* Author: Omid Dabbaghchi Mokri — TradingView's interval list: foldable unit groups, one full-width row per interval,
+   the star on the right shows on hover and stays lit for the toolbar's favourites */
+#pro .pm-tfmenu{min-width:240px;max-height:min(78vh,640px);overflow-y:auto}
+#pro .pm-tfmenu .pm-mh{padding:6px 12px 2px}
+#pro .pm-tfh{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;cursor:pointer;padding:8px 12px 4px;color:#8b8b86;font:600 11px/1.2 inherit;letter-spacing:.06em;text-transform:uppercase}
+#pro .pm-tfh:hover{color:#dbdbdb}
+#pro .pm-tfch{width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 3px 3px}
+#pro .pm-tfh.fold .pm-tfch{transform:rotate(-45deg);margin-bottom:0}
+html[dir=rtl] #pro .pm-tfh.fold .pm-tfch,#pro [dir=rtl] .pm-tfh.fold .pm-tfch{transform:rotate(135deg)}
+#pro .pm-tflist{display:flex;flex-direction:column}
+#pro .pm-tflist[hidden]{display:none}
+#pro .pm-tfi{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:32px;padding:0 12px;border:0;background:none;cursor:pointer;color:#dbdbdb;font-size:14px;text-align:start;white-space:nowrap}
+#pro .pm-tfi:hover{background:#2e2e2e}
+#pro .pm-tfi.on{background:rgba(247,147,26,.16);color:#fff}
+#pro .pm-tfi .pm-fav{font-size:13px;opacity:0;margin:0;padding:4px;cursor:pointer}
+#pro .pm-tfi:hover .pm-fav,#pro .pm-tfi .pm-fav:focus{opacity:.45}#pro .pm-tfi .pm-fav.on{opacity:1;color:var(--acc)}
+#pro.pm-light .pm-tfi{color:#131315}#pro.pm-light .pm-tfi:hover{background:#ececea}#pro.pm-light .pm-tfh{color:#6a6a66}
