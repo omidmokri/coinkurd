@@ -15,7 +15,7 @@
   var BASES = ['1d', '12h', '8h', '6h', '4h', '2h', '1h', '30m', '15m', '5m', '3m', '1m', '1s'];
   var OKXBAR = { '1m': '1m', '3m': '3m', '5m': '5m', '15m': '15m', '30m': '30m', '1h': '1H', '2h': '2H', '4h': '4H', '6h': '6Hutc', '12h': '12Hutc',
     '1d': '1Dutc', '3d': '3Dutc', '1w': '1Wutc', '1M': '1Mutc' };
-  var LIMIT = { s: 59, m: 720, h: 24, d: 7, w: 1, M: 1 };
+  var LIMIT = { s: 59, m: 720, h: 24, d: 7, w: 1, M: 12 };
   var MAXBARS = 20000, MAXBASE = 60000;
   /* localStorage as JSON; quietly does nothing where storage is blocked */
   /* x of a logical position: Lightweight Charts answers only whole bars (a fraction gives 0, the chart's left edge) */
@@ -32,7 +32,10 @@
     var n = +m[1], u = m[2]; if (n < 1 || n > LIMIT[u]) return null;
     var sec = n * { s: 1, m: 60, h: 3600, d: 86400, w: 604800, M: 2592000 }[u];
     if (NATIVE[id] === sec) return { id: id, n: n, u: u, sec: sec, base: id, ratio: 1 };
-    if (u === 'w' || u === 'M') return null;
+    /* TradingView's 3, 6 and 12 months: built from monthly bars, each starting in January, April, July or October as there
+       (Omid Dabbaghchi Mokri) */
+    if (u === 'M') return { id: id, n: n, u: u, sec: sec, base: '1M', ratio: n, mon: n };
+    if (u === 'w') return null;
     for (var i = 0; i < BASES.length; i++) {
       var b = BASES[i]; if (NATIVE[b] <= sec && sec % NATIVE[b] === 0) return { id: id, n: n, u: u, sec: sec, base: b, ratio: sec / NATIVE[b] };
     }
@@ -40,6 +43,7 @@
   }
   function bucket(t, tf) {
     if (tf.ratio === 1) return t;
+    if (tf.mon) { var dt = new Date(t * 1000), mi = dt.getUTCFullYear() * 12 + dt.getUTCMonth(); mi -= mi % tf.mon; return Date.UTC(Math.floor(mi / 12), mi % 12, 1) / 1000; }
     if (tf.sec < 86400) { var d0 = t - ((t % 86400) + 86400) % 86400; return d0 + Math.floor((t - d0) / tf.sec) * tf.sec; }
     return t - ((t % tf.sec) + tf.sec) % tf.sec;
   }
@@ -336,7 +340,7 @@
   Feed.prototype.fromEx = function () {
     var self = this, tf = this.tf, id = this.ex, E = EX[id], bsec = exBase(id, tf);
     if (!E || !bsec) return Promise.reject(new Error(id + ': no such bar length'));
-    var btf = { id: tf.id, sec: tf.sec, base: 'x' + bsec, ratio: tf.sec / bsec, u: tf.u, n: tf.n };
+    var btf = { id: tf.id, sec: tf.sec, base: 'x' + bsec, ratio: tf.sec / bsec, u: tf.u, n: tf.n, mon: tf.u === 'M' ? tf.n : undefined };
     return ifUp(id, function () { return E.get(self.sym, bsec, E.max || 300); }).then(function (rows) {
       if (!rows || !rows.length) throw new Error('empty');
       self.tf = btf; self.exSec = bsec; self.base = merge([], rows); self.src = id; self.err = null; self.at = Date.now();
@@ -456,7 +460,7 @@
     var ob = null; for (var b in OKXBAR) if (NATIVE[b] <= tf.sec && tf.sec % NATIVE[b] === 0 && (!ob || NATIVE[b] > NATIVE[ob])) ob = b;
     if (!ob) return Promise.reject(new Error('no okx bar'));
     this.obase = ob;
-    var otf = { id: tf.id, sec: tf.sec, base: ob, ratio: tf.sec / NATIVE[ob], u: tf.u, n: tf.n };
+    var otf = { id: tf.id, sec: tf.sec, base: ob, ratio: tf.sec / NATIVE[ob], u: tf.u, n: tf.n, mon: tf.u === 'M' ? tf.n : undefined };
     return ifUp('okx', function () { return okxCandles(self.sym, OKXBAR[ob], 300); }).then(function (rows) {
       if (!rows.length) throw new Error('empty');
       self.tf = otf; self.base = rows; self.src = 'okx'; self.rebuild(); self.tell('reset'); self.poll('okx');
@@ -484,7 +488,7 @@
       return rows;
     }).then(function (rows) {
       if (self.dead) return;
-      self.tf = { id: tf.id, sec: tf.sec, base: 'x' + bsec, ratio: tf.sec / bsec, u: tf.u, n: tf.n };
+      self.tf = { id: tf.id, sec: tf.sec, base: 'x' + bsec, ratio: tf.sec / bsec, u: tf.u, n: tf.n, mon: tf.u === 'M' ? tf.n : undefined };
       self.exSec = bsec; self.alt = true; self.base = merge([], rows); self.src = id; self.err = null; self.at = Date.now();
       self.full = E.back === false; self.rebuild(); self.tell('reset');
       clearInterval(self.poller); self.state = 'poll'; self.tell('state');
