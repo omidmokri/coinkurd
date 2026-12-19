@@ -739,15 +739,23 @@
     return futChain(I.base, r, Math.floor(startMs / 1000), Math.floor(endMs / 1000), !!BADJ[I.sym]).then(function (nat) { return aggTo(nat, tf, r); });
   }
   /* list prices for futures in watchlists and market watch: Bybit's ticker of the front contract */
-  var FUTW = [], FUTP = null;
+  var FUTW = [], FUTP = null, FUTD = {};
   function futPrices() {
     if (!FUTW.length || document.hidden) return;
     var now = Math.floor(Date.now() / 1000);
     FUTW.forEach(function (s) {
       var I = P.inst(s), f = expiries(now, now)[0]; if (!I || !f) return;
-      P.getJSON(BYB + 'tickers?category=inverse&symbol=' + I.base + 'USD' + f.code, 10000).then(function (j) {
+      var sym = I.base + 'USD' + f.code, d0 = Math.floor(now / 86400) * 86400, D = FUTD[sym];
+      /* the change counts from the start of the UTC day, as TradingView's list does: the open of today's daily bar
+         (it was the 24-hour change; Omid Dabbaghchi Mokri) */
+      if (!D || D.t !== d0) { FUTD[sym] = D = { t: d0 };
+        P.getJSON(BYB + 'kline?category=inverse&symbol=' + sym + '&interval=D&start=' + d0 * 1000 + '&limit=1', 10000).then(function (j) {
+          var k = j && j.result && j.result.list && j.result.list[0]; if (k && +k[0] === d0 * 1000 && +k[1] > 0) D.o = +k[1]; else delete FUTD[sym];
+        }, function () { delete FUTD[sym]; }); }
+      P.getJSON(BYB + 'tickers?category=inverse&symbol=' + sym, 10000).then(function (j) {
         var x = j && j.result && j.result.list && j.result.list[0]; if (!x || !(+x.lastPrice > 0)) return;
-        P._tkPut(s, { c: +x.lastPrice, o: +x.prevPrice24h || +x.lastPrice, h: +x.highPrice24h || +x.lastPrice, l: +x.lowPrice24h || +x.lastPrice, q: +x.volume24h || 0, src: 'bybit' });
+        var c = +x.lastPrice, o = D.o > 0 ? D.o : +x.prevPrice24h || c;
+        P._tkPut(s, { c: c, o: o, h: +x.highPrice24h || c, l: +x.lowPrice24h || c, q: +x.volume24h || 0, src: 'bybit' });
       }, function () { });
     });
   }
