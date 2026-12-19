@@ -1,0 +1,872 @@
+{
+ "slug": "2026-12-19-the-chipdollar-paradox-ai-capital-expenditure-and-structural-int",
+ "date": "2026-12-19",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-19T20:46:23+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "DXY",
+  "US10Y",
+  "EURUSD",
+  "USDJPY",
+  "SPX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 7301.33,
+   "chg_1d": 1.46,
+   "chg_1w": 3.33,
+   "chg_1m": -0.3,
+   "chg_1y": 8.63,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 106.29,
+   "chg_1d": 0.23,
+   "chg_1w": 0.74,
+   "chg_1m": 2.34,
+   "chg_1y": 8.05,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-18",
+   "close": 1.0704,
+   "chg_1d": -0.07,
+   "chg_1w": -1.07,
+   "chg_1m": -2.62,
+   "chg_1y": -9.18,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-18",
+   "close": 161.5,
+   "chg_1d": 0.19,
+   "chg_1w": 0.19,
+   "chg_1m": 0.96,
+   "chg_1y": 3.51,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-18",
+   "close": 4.979,
+   "chg_1d": 0.16,
+   "chg_1w": 1.97,
+   "chg_1m": -1.72,
+   "chg_1y": 19.95,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-17",
+   "close": 4.99,
+   "chg_1m": -0.11,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [
+     15
+    ],
+    [
+     16
+    ],
+    [
+     17
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     3,
+     16
+    ],
+    [
+     3
+    ],
+    [
+     16
+    ],
+    [
+     15
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "4.979 - 1.5",
+      "result": "3.479",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.979 - 2.3",
+      "result": "2.679",
+      "given": {
+       "hypothetical US inflation expectation (%)": 2.3
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1.5 - 1.8",
+      "result": "-0.3",
+      "given": {
+       "hypothetical Japan inflation expectation (%)": 1.8
+      }
+     }
+    ],
+    [
+     {
+      "expr": "(100000 × (1.0 ÷ 100)) ÷ (1.0704 × (1.2 ÷ 100))",
+      "result": "77852.52",
+      "given": {
+       "account risk percent (%)": 1.0,
+       "hypothetical account size (USD)": 100000.0,
+       "stop loss percentage (%)": 1.2
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "The Chipdollar Paradox: AI Capital Expenditure and Structural Interest Rate Realignment",
+   "dek": "Learn how artificial intelligence spending and shifting neutral rates alter currency valuations and real yield differentials for macroeconomic trading.",
+   "sections": [
+    {
+     "h": "1. The Macro Picture: Yield Spikes, AI Capex, and DXY Persistence at 106.29",
+     "t": [
+      "On December 18, 2026, the US dollar index closed at 106.29, with the US 10-year yield closing at 4.979 percent. During the same period, the S&P 500 closed at 7301.33.",
+      "Financial markets are actively repricing monetary policy trajectories. Probabilities derived from Kalshi prediction markets indicate an 81.1 percent likelihood that the Federal Reserve will raise its target interest rate by 25 basis points from its 4.0–4.25 percent range at the January 27, 2027 meeting, alongside a 16.4 percent probability of maintaining rates and a 1.5 percent probability of a larger hike. Looking further to the March 17, 2027 meeting, odds reflect a 57.9 percent chance of a 25 basis point hike, a 35.9 percent chance of no change, and a 4.3 percent chance of a 25 basis point cut.",
+      "New York Fed President John Williams observed that capital expenditures and spending related to artificial intelligence represent a persistent demand shock that pushes up prices, likely requiring higher policy interest rates. This view is shared by Chicago Fed President Austan Goolsbee, while National Economic Council Director Kevin Hassett suggested that supply shocks are waning. Wall Street has discussed the chipdollar theory that AI is fueling the dollar.",
+      "Structural policy signaling is also undergoing change. Federal Reserve Chairman Kevin Warsh, who assumed office in May 2026, has declined to submit individual rate projections for the Summary of Economic Projections and has questioned whether the traditional dot plot ties the hands of policymakers during rapidly evolving economic conditions."
+     ]
+    },
+    {
+     "h": "2. Theoretical Framework: The Balassa-Samuelson Effect vs. Capital Deepening Shocks",
+     "t": [
+      "Standard international economic theory uses the Balassa-Samuelson effect to explain how productivity differentials in traded goods sectors affect wages and prices in non-tradable goods sectors.",
+      "General-purpose technologies like artificial intelligence generate a Productivity J-Curve, wherein initial unmeasured intangible capital investments can lead to underestimation of productivity growth before benefits are harvested. Adjusting for computer hardware and software intangibles yielded a total factor productivity level 15.9 percent higher than official measures by the end of 2017.",
+      "The natural rate of interest—the real rate consistent with output equaling its natural rate and stable inflation—has a close link with the trend growth rate."
+     ]
+    },
+    {
+     "h": "3. Econometric Evidence: Real Interest Rate Differentials and Structural r* Shift",
+     "t": [
+      "Present-value asset pricing models show that an asset price manifests near-random walk behavior if fundamentals are I(1) and the discount factor is near one, while exchange rates help predict future fundamentals.",
+      "The Meese and Rogoff exchange rate disconnect puzzle shows that exchange rate fluctuations are difficult to predict using economic models, but predictability is most apparent when predictors are Taylor rule parameters or net foreign assets.",
+      "A dynamic general equilibrium model of exchange rate determination accounts for exchange rate puzzles by combining financial market shocks with productivity and monetary shocks to reproduce exchange rate disconnect properties.",
+      "Multilateral cointegration analysis of real effective exchange rates for the dollar, mark, and yen over 1974–1993 produces dynamic equations that outperform a random walk."
+     ]
+    },
+    {
+     "h": "4. FX Mechanics: Decomposing DXY Strength Against the Yen and Euro",
+     "t": [
+      "On December 18, 2026, the EUR/USD pair closed at 1.0704.",
+      "The Bank of Japan lifted its benchmark policy rate to 1.5 percent in a 7-2 vote, rising from 1.25 percent following previous increases in September and June. This policy decision marked the highest interest rate in Japan since April 1995, when the central bank lowered rates from 1.75 percent to 1 percent, amid AI-related investment and elevated energy costs.",
+      "Structural demand for the dollar also remains supported by international institutional reliance. US Treasury Secretary Scott Bessent highlighted that the dollar retains structural dominance in global finance, even as its share of global central bank foreign exchange reserves has moderated from 71 percent in 1999."
+     ]
+    },
+    {
+     "h": "5. Practical Application: Constructing a Real-Rate-Adjusted Currency Matrix",
+     "t": [
+      "Traders can construct a real-rate-adjusted currency matrix to evaluate structural value misalignments across currency pairs without relying on unadjusted nominal yield differentials.",
+      "First, record the nominal benchmark 10-year sovereign bond yield for each currency area.",
+      "Second, subtract market-implied medium-term inflation expectations to derive the expected 10-year real yield.",
+      "Third, compute the real interest rate differential by subtracting the foreign real yield from the domestic real yield.",
+      "Fourth, compare the multi-month trajectory of the real rate differential against spot exchange rate movements to identify divergent momentum or risk premium anomalies."
+     ]
+    },
+    {
+     "h": "6. Worked Example: Evaluating EUR/USD and USD/JPY Risk Premia at Current Yields",
+     "t": [
+      "To illustrate the step-by-step measurement of real interest rate differentials and risk-adjusted position sizing, consider current sovereign yield data and spot exchange rate quotes.",
+      "Step 1: Calculate the nominal interest rate spread between the United States 10-year sovereign yield of 4.979 percent and the Bank of Japan policy rate of 1.5 percent.",
+      "Step 2: Determine the US real rate assuming a hypothetical 10-year inflation expectation of 2.3 percent. Subtracting inflation from the 4.979 percent yield gives a real US yield of 2.679 percent.",
+      "Step 3: Determine the Japanese real rate assuming a hypothetical 10-year inflation expectation of 1.8 percent. Subtracting inflation from the 1.5 percent benchmark rate yields a Japanese real rate of -0.3 percent.",
+      "Step 4: Calculate volatility-scaled position sizing for a EUR/USD position trading at a spot exchange rate of 1.0704."
+     ]
+    },
+    {
+     "h": "7. Risk Management & Execution Pitfalls: Avoiding Macro Carry Traps",
+     "t": [
+      "Macroeconomic carry trading based on real interest rate differentials carries specific risks during periods of global monetary regime shifts.",
+      "Macro Carry Trap: High nominal yield differentials can mask sudden sharp capital reversals during risk-off liquidity shocks. Traders who ignore shifts in natural real rates (r*) risk holding short positions against currencies experiencing fundamental structural repricing."
+     ]
+    }
+   ],
+   "checklist": [
+    "Track changes in prediction market odds for central bank interest rate decisions.",
+    "Calculate real interest rate differentials by subtracting medium-term inflation expectations from nominal benchmark yields.",
+    "Compare spot exchange rate movements against long-term real rate differential trends to detect structural divergence.",
+    "Calculate risk-adjusted position sizes using explicit stop-loss percentages relative to account risk limits before entering trades."
+   ],
+   "mistakes": [
+    "Relying solely on nominal yield spreads without adjusting for country-specific inflation differentials.",
+    "Treating central bank dot plots as fixed forward guidance during periods when policy communication frameworks are being overhauled.",
+    "Over-leveraging carry trades during periods of elevated volatility when capital flow sudden stops can occur."
+   ],
+   "terms": [
+    [
+     "Balassa-Samuelson Effect",
+     "A theoretical model explaining systematically higher consumer price levels in economically advanced countries due to productivity gains in traded goods sectors."
+    ],
+    [
+     "Productivity J-Curve",
+     "A model proposed to show how general purpose technologies can lead to early underestimation of productivity growth due to unmeasured intangible investments, followed by later overestimation when benefits are harvested."
+    ],
+    [
+     "Natural Rate of Interest (r*)",
+     "The real interest rate consistent with an economy operating at full potential output while maintaining stable inflation."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "پارادوکس چيپ‌دلار: هزينه‌کردهای سرمایه‌ای هوش مصنوعی و بازتنظیم ساختاری نرخ بهره",
+   "dek": "بیاموزید که چگونه هزینه‌کردهای هوش مصنوعی و تغییر نرخ‌های خنثی، ارزش‌گذاری ارزها و مابه‌التفاوت بازده حقیقی را برای معامله‌گری کلان اقتصادی تغییر می‌دهند.",
+   "sections": [
+    {
+     "h": "۱. تصویر کلان: جهش بازدهی، هزینه‌های سرمایه‌ای هوش مصنوعی و تداوم DXY در 106.29",
+     "t": [
+      "در ۱۸ دسامبر ۲۰۲۶، شاخص دلار آمریکا در 106.29 بسته‌شد و بازدهی اوراق ۱۰ ساله آمریکا در 4.979 درصد بسته شد. در همان دوره، S&P 500 در 7301.33 بسته شد.",
+      "بازارهای مالی به‌طور فعال در حال قیمت‌گذاری مجدد مسیرهای سیاست پولی هستند. احتمالات به‌دست‌آمده از بازارهای پیش‌بینی Kalshi نشان‌دهنده احتمال 81.1 درصدی افزایش ۲۵ نقطه پایه‌ای نرخ بهره هدف توسط فدرال رزرو از محدوده 4.0–4.25 درصد در جلسه ۲۷ ژانویه ۲۰۲۷ است، همراه با احتمال 16.4 درصدی حفظ نرخ‌ها و احتمال 1.5 درصدی افزایش بزرگ‌تر. با نگاهی فراتر به جلسه ۱۷ مارس ۲۰۲۷، احتمالات منعکس‌کننده شانس 57.9 درصدی برای افزایش ۲۵ نقطه پایه‌ای، شانس 35.9 درصدی برای عدم تغییر و شانس 4.3 درصدی برای کاهش ۲۵ نقطه پایه‌ای است.",
+      "رئیس فدرال رزرو نیویورک، John Williams، اشاره کرد که هزینه‌های سرمایه‌ای و مخارج مربوط به هوش مصنوعی نشان‌دهنده یک شوک تقاضای مداوم است که قیمت‌ها را بالا می‌برد و احتمالاً نیازمند نرخ‌های بهره سیاستی بالاتر است. این دیدگاه توسط Austan Goolsbee، رئیس فدرال رزرو شیکاگو نیز به اشتراک گذاشته شده است، در حالی که Kevin Hassett، مدیر شورای ملی اقتصادی پیشنهاد کرد که شوک‌های عرضه در حال فروکش کردن هستند. وال استریت درباره نظریه «چیپ‌دلار» (chipdollar) بحث کرده است که بر اساس آن، هوش مصنوعی در حال سوخت‌رسانی به دلار است.",
+      "سیگنال‌دهی سیاست‌های ساختاری نیز در حال تغییر است. رئیس فدرال رزرو، Kevin Warsh، که در مه ۲۰۲۶ این سمت را بر عهده گرفت، از ارائه پیش‌بینی‌های فردی نرخ بهره برای خلاصه پیش‌بینی‌های اقتصادی خودداری کرده و این سوال را مطرح کرده است که آیا «دات پلات» (dot plot) سنتی، دست سیاست‌گذاران را در طول شرایط اقتصادی سریعاً در حال تحول می‌بندد یا خیر."
+     ]
+    },
+    {
+     "h": "۲. چارچوب نظری: اثر بالاسا-ساموئلسون در برابر شوک‌های تعمیق سرمایه",
+     "t": [
+      "نظریه استاندارد اقتصاد بین‌الملل از اثر بالاسا-ساموئلسون برای توضیح چگونگی تاثیر مابه‌التفاوت بهره‌وری در بخش‌های کالاهای قابل مبادله بر دستمزدها و قیمت‌ها در بخش‌های کالاهای غیرقابل مبادله استفاده می‌کند.",
+      "فناوری‌های با کاربرد عمومی مانند هوش مصنوعی، یک «منحنی J بهره‌وری» ایجاد می‌کنند که در آن، سرمایه‌گذاری‌های اولیه در سرمایه‌های نامشهود اندازه‌گیری‌نشده می‌تواند منجر به دست‌کم گرفتن رشد بهره‌وری قبل از برداشت منافع شود. تعدیل سرمایه‌های نامشهود سخت‌افزار و نرم‌افزار کامپیوتر تا پایان سال ۲۰۱۷، سطح بهره‌وری کل عوامل را 15.9 درصد بالاتر از معیارهای رسمی نشان داد.",
+      "نرخ بهره طبیعی—نرخ حقیقی منطبق با برابری تولید با نرخ طبیعی خود و تورم باثبات—ارتباط نزدیکی با نرخ رشد روند دارد."
+     ]
+    },
+    {
+     "h": "۳. شواهد اقتصادسنجی: مابه‌التفاوت نرخ بهره حقیقی و تغییر ساختاری *r",
+     "t": [
+      "مدل‌های قیمت‌گذاری دارایی ارزش فعلی نشان می‌دهند که اگر متغیرهای بنیادی (۱)I باشند و فاکتور تنزیل نزدیک به یک باشد، قیمت دارایی رفتاری نزدیک به گام تصادفی از خود نشان می‌دهد، در حالی که نرخ‌های ارز به پیش‌بینی متغیرهای بنیادی آینده کمک می‌کنند.",
+      "معمای گسست نرخ ارز میس و روگوف (Meese and Rogoff) نشان می‌دهد که پیش‌بینی نوسانات نرخ ارز با استفاده از مدل‌های اقتصادی دشوار است، اما پیش‌بینی‌پذیری زمانی بیشتر مشهود است که پیش‌بینی‌کننده‌ها پارامترهای قاعده تیلور یا خالص دارایی‌های خارجی باشند.",
+      "یک مدل تعادل عمومی پویا برای تعیین نرخ ارز، با ترکیب شوک‌های بازار مالی با شوک‌های بهره‌وری و پولی برای بازتولید ویژگی‌های گسست نرخ ارز، معمای نرخ ارز را توضیح می‌دهد.",
+      "تحلیل هم‌انباشتگی چندجانبه نرخ‌های واقعی موثر ارز برای دلار، مارک و ین در طول سال‌های ۱۹۷۴–۱۹۹۳، معادلات پویایی ایجاد می‌کند که از مدل گام تصادفی بهتر عمل می‌کنند."
+     ]
+    },
+    {
+     "h": "۴. مکانیسم‌های ارزهای خارجی: تجزیه قدرت DXY در برابر ین و یورو",
+     "t": [
+      "در ۱۸ دسامبر ۲۰۲۶، جفت ارز EUR/USD در 1.0704 بسته شد.",
+      "بانک مرکزی ژاپن نرخ بهره سیاستی شاخص خود را با رای ۷ به ۲ به 1.5 درصد افزایش داد که از 1.25 درصد پس از افزایش‌های قبلی در سپتامبر و ژوئن فراتر رفت. این تصمیم سیاستی، بالاترین نرخ بهره در ژاپن از آوریل ۱۹۹۵ را رقم زد، زمانی که بانک مرکزی نرخ‌ها را از 1.75 درصد به 1 درصد کاهش داد، آن هم در میان سرمایه‌گذاری‌های مرتبط با هوش مصنوعی و افزایش هزینه‌های انرژی.",
+      "تقاضای ساختاری برای دلار نیز به دلیل اتکای نهادهای بین‌المللی همچنان پشتیبانی می‌شود. Scott Bessent، وزیر خزانه‌داری آمریکا، برجسته کرد که دلار تسلط ساختاری خود را در امور مالی جهانی حفظ می‌کند، حتی با وجود اینکه سهم آن از ذخایر ارزی بانک‌های مرکزی جهان از 71 درصد در سال ۱۹۹۹ کاهش یافته است."
+     ]
+    },
+    {
+     "h": "۵. کاربرد عملی: ساخت ماتریس ارزی تعدیل‌شده با نرخ بهره حقیقی",
+     "t": [
+      "معامله‌گران می‌توانند یک ماتریس ارزی تعدیل‌شده با نرخ بهره حقیقی بسازند تا عدم توازن‌های ارزش ساختاری را در جفت‌ارزها بدون اتکا به مابه‌التفاوت‌های بازده اسمی تعدیل‌نشده ارزیابی کنند.",
+      "اول، بازده اسمی شاخص اوراق قرضه دولتی ۱۰ ساله را برای هر حوزه ارزی ثبت کنید.",
+      "دوم، انتظارات تورمی میان‌مدت ضمنی بازار را کسر کنید تا بازده حقیقی ۱۰ ساله مورد انتظار به دست آید.",
+      "سوم، مابه‌التفاوت نرخ بهره حقیقی را با کسر بازده حقیقی خارجی از بازده حقیقی داخلی محاسبه کنید.",
+      "چهارم، مسیر چندماهه مابه‌التفاوت نرخ حقیقی را با حرکات نرخ ارز نقدی (spot) مقایسه کنید تا مومنتوم واگرا یا ناهنجاری‌های پرمیوم ریسک را شناسایی کنید."
+     ]
+    },
+    {
+     "h": "۶. مثال کاربردی: ارزیابی پرمیوم ریسک EUR/USD و USD/JPY در بازدهی‌های فعلی",
+     "t": [
+      "برای نشان دادن اندازه‌گیری گام‌به‌گام مابه‌التفاوت نرخ بهره حقیقی و تعیین اندازه پوزیشن تعدیل‌شده با ریسک، داده‌های فعلی بازدهی دولتی و نرخ‌های ارز نقدی را در نظر بگیرید.",
+      "گام ۱: اسپرد نرخ بهره اسمی بین بازدهی ۱۰ ساله دولتی 4.979 درصدی ایالات متحده و نرخ بهره سیاستی 1.5 درصدی بانک مرکزی ژاپن را محاسبه کنید.",
+      "گام ۲: نرخ حقیقی ایالات متحده را با فرض انتظارات تورمی ۱۰ ساله فرضی 2.3 درصد تعیین کنید. کسر تورم از بازدهی 4.979 درصدی، بازده حقیقی 2.679 درصدی را برای ایالات متحده به دست می‌دهد.",
+      "گام ۳: نرخ حقیقی ژاپن را با فرض انتظارات تورمی ۱۰ ساله فرضی 1.8 درصد تعیین کنید. کسر تورم از نرخ شاخص 1.5 درصدی، نرخ حقیقی ژاپن را -0.3 درصد به دست می‌دهد.",
+      "گام ۴: تعیین اندازه پوزیشن سنجیده‌شده با نوسانات را برای پوزیشن EUR/USD که در نرخ ارز نقدی 1.0704 معامله می‌شود، محاسبه کنید."
+     ]
+    },
+    {
+     "h": "۷. مدیریت ریسک و تله‌های اجرا: اجتناب از تله‌های کری معامله‌گری کلان",
+     "t": [
+      "معامله‌گری کری کلان اقتصادی (Macro Carry Trading) بر اساس مابه‌التفاوت نرخ بهره حقیقی، دارای ریسک‌های خاصی در طول دوره‌های تغییر رژیم پولی جهانی است.",
+      "تله کری کلان: مابه‌التفاوت‌های بازده اسمی بالا می‌توانند خروج ناگهانی و شدید سرمایه را در طول شوک‌های نقدینگی ناشی از ریسک‌گریزی پنهان کنند. معامله‌گرانی که تغییرات در نرخ‌های حقیقی طبیعی (*r) را نادیده می‌گیرند، با ریسک نگهداری پوزیشن‌های شورت (Short) در برابر ارزهایی مواجه می‌شوند که در حال تجربه قیمت‌گذاری مجدد ساختاری و بنیادی هستند."
+     ]
+    }
+   ],
+   "checklist": [
+    "تغییرات احتمالات در بازارهای پیش‌بینی را برای تصمیمات نرخ بهره بانک مرکزی پیگیری کنید.",
+    "مابه‌التفاوت نرخ بهره حقیقی را با کسر انتظارات تورمی میان‌مدت از بازدهی‌های اسمی شاخص محاسبه کنید.",
+    "حرکات نرخ ارز نقدی را با روندهای مابه‌التفاوت نرخ حقیقی بلندمدت مقایسه کنید تا واگرایی ساختاری را کشف کنید.",
+    "قبل از ورود به معاملات، اندازه پوزیشن تعدیل‌شده با ریسک را با استفاده از درصدهای حد ضرر (Stop-loss) صریح نسبت به محدودیت‌های ریسک حساب محاسبه کنید."
+   ],
+   "mistakes": [
+    "اتکای صرف به اسپردهای بازده اسمی بدون تعدیل برای مابه‌التفاوت‌های تورم اختصاصی هر کشور.",
+    "برخورد با دات پلات‌های بانک مرکزی به عنوان راهنمای آینده‌نگر ثابت در دوره‌هایی که چارچوب‌های ارتباطات سیاستی در حال بازسازی هستند.",
+    "اهرم‌گیری بیش از حد در معاملات کری در دوره‌های افزایش نوسانات، زمانی که توقف‌های ناگهانی جریان سرمایه می‌تواند رخ دهد."
+   ],
+   "terms": [
+    [
+     "Balassa-Samuelson Effect",
+     "یک مدل نظری که سطوح به طور سیستماتیک بالاتر قیمت مصرف‌کننده را در کشورهای از نظر اقتصادی پیشرفته، به دلیل افزایش بهره‌وری در بخش‌های کالاهای قابل مبادله توضیح می‌دهد."
+    ],
+    [
+     "Productivity J-Curve",
+     "مدلی که برای نشان دادن این موضوع ارائه شده است که چگونه فناوری‌های با کاربرد عمومی می‌توانند به دلیل سرمایه‌گذاری‌های نامشهود اندازه‌گیری‌نشده، منجر به دست‌کم گرفتن اولیه رشد بهره‌وری و سپس بیش‌از‌حد برآورد کردن آن در زمان برداشت منافع شوند."
+    ],
+    [
+     "Natural Rate of Interest (r*)",
+     "نرخ بهره حقیقی منطبق با اقتصادی که در حداکثر ظرفیت تولید پتانسیل خود کار می‌کند و در عین حال تورم باثبات را حفظ می‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پارادۆکسی چێپدۆلار: تێچووی سەرمایەیی ژیریی دەستکرد و ڕێکخستنەوەی پێکهاتەییی ڕێژەی سوود",
+   "dek": "فێر ببە کە چۆن خەرجکردنی ژیریی دەستکرد و گۆڕانی ڕێژە بێلایەنەکان نرخاندنی دراوەکان و جیاوازیی بەروبوومی ڕاستەقینە بۆ بازرگانیی ماکرۆئابووری دەگۆڕن.",
+   "sections": [
+    {
+     "h": "١. دیمەنی گشتیی ماکرۆ: بەرزبوونەوەی بەروبووم، Capexی ژیریی دەستکرد، و مانەوەی DXY لە 106.29",
+     "t": [
+      "لە ١٨ی دیسەمبەری ٢٠٢٦، پێنوێنی دۆلاری ئەمریکی (DXY) لە 106.29 داخرا، و بەروبوومی ١٠ ساڵەی ئەمریکا لە 4.979 سەددا داخرا. لە هەمان ماوەدا، پێنوێنی S&P 500 لە 7301.33 داخرا.",
+      "بازاڕە داراییەکان چالاکانە لە حالەتی سەرلەنوێ نرخاندنەوەی ئاڕاستەکانی سیاستەکانی نەقدین. ئەگەرەکانی وەرگیراو لە بازاڕەکانی پێشبینیی Kalshi ئاماژە بە ئەگەری 81.1 سەد دەکەن کە فیدراڵ ڕیزەرڤ ڕێژەی سوودی ئامانجی خۆی بە بڕی 25 خاڵی بنەڕەتی لە مەودای 4.0–4.25 سەددا بەرز بکاتەوە لە کۆبوونەوەی ٢٧ی کانوونی دووەمی ٢٠٢٧، لەگەڵ ئەگەری 16.4 سەد بۆ هێشتنەوەی ڕێژەکان و ئەگەری 1.5 سەد بۆ بەرزکردنەوەی گەورەتر. سەیری دوورتر بکەین بۆ کۆبوونەوەی ١٧ی ئاداری ٢٠٢٧، شانسەکان ئەگەری 57.9 سەد بەرزکردنەوە بە بڕی 25 خاڵی بنەڕەتی، 35.9 سەد بێ گۆڕانکاری، و 4.3 سەد کەمکردنەوە بە بڕی 25 خاڵی بنەڕەتی نیشان دەدەن.",
+      "سەرۆکی فیدراڵ ڕیزەرڤی نیویۆرک John Williams ئاماژەی بەوە دا کە تێچووە سەرمایەیییەکان و خەرجییەکانی پەیوەست بە ژیریی دەستکرد نوێنەرایەتیی شۆکێکی داواکاریی بەردەوام دەکەن کە نرخەکان بەرز دەکاتەوە، و بە ئەگەری زۆرەوە پێویستی بە ڕێژەی سوودی سیاسەتی بەرزتر دەبێت. ئەم تێڕوانینە لەلایەن سەرۆکی فیدراڵ ڕیزەرڤی شیکاگۆ Austan Goolsbee هاوبەشیی پێکراوە، لە کاتێکدا بەڕێوەبەری ئه‌نجومه‌نی ئابووریی نیشتمانی Kevin Hassett پێشنیاری کرد کە شۆکەکانی خستنەڕوو لە کەمبوونەوەدان. وۆڵ ستریت گفتوگۆی لەسەر تیۆری چێپدۆلار کردووە کە دەڵێت ژیریی دەستکرد سووتەمەنی بە دۆلار دەدات.",
+      "نیشانەکانی سیاسەتی پێکهاتەییش تووشی گۆڕانکاری دەبنەوە. سەرۆکی فیدراڵ ڕیزەرڤ Kevin Warsh، کە لە مایسی ٢٠٢٦ دەستبەکار بوو، ڕەتی کردووەتەوە پێشبینییەکانی ڕێژەی تاکەکەسی بۆ کورتەی پێشبینییە ئابوورییەکان پێشکەش بکات و پرسیاری ئەوەی کردووە کە ئایا dot plotی نەریتی دەستی داڕێژەرانی سیاسەت دەبەستێتەوە لە کاتی هاتوچۆی خێرای بارودۆخە ئابوورییەکاندا."
+     ]
+    },
+    {
+     "h": "٢. چوارچێوەی تیۆری: کاریگەریی Balassa-Samuelson بەرامبەر شۆکەکانی قووڵبوونەوەی سەرمایە",
+     "t": [
+      "تیۆریی ئابووریی نێودەوڵەتیی ستاندارد کاریگەریی Balassa-Samuelson بەکاردێنێت بۆ ڕوونکردنەوەی ئەوەی چۆن جیاوازییەکانی بەرهەمداری لە کەرتەکانی کەلوپەلی بازرگانیپێکراودا کاریگەری لەسەر مووچە و نرخەکان لە کەرتەکانی کەلوپەلی بازرگانیپێنەکراودا دادەنێن.",
+      "تەکنەلۆژیا گشتییەکان وەک ژیریی دەستکرد شەپۆلێکی J-Curveی بەرهەمداری دروست دەکەن، کە تێیدا وەبەرهێنانی سەرمایەی نەبینراوی سەرەتایی پێوانەنەکراو دەکرێت ببێتە هۆی کەمخەمڵاندنی گەشەی بەرهەمداری بەرلەوەی دەستکەوتەکان بچێنرێن. ڕێکخستن بۆ ئامێرەکانی کۆمپیوتەر و نەرمەکاڵا نەبینراوەکان ئاستی بەرهەمداریی گشتیی هۆکارەکانی 15.9 سەد بەرزتر لە پێوەرە فەرمییەکان بەدەستهێنا تا کۆتایی ساڵی ٢٠١٧.",
+      "ڕێژەی سوودی سروشتی—ڕێژەی ڕاستەقینەی بگونجێت لەگەڵ ئەوەی بەرهەم یەکسان بێت بە ڕێژەی سروشتیی خۆی و هەڵاوسانی جێگیر—پەیوەندییەکی نزیکی لەگەڵ ڕێژەی گەشەی ئاڕاستەدا هەیە."
+     ]
+    },
+    {
+     "h": "٣. بەڵگەی ئابووریناسیی پێوانەیی: جیاوازییەکانی ڕێژەی سوودی ڕاستەقینە و گۆڕانی پێکهاتەییی *r",
+     "t": [
+      "مۆدێلەکانی نرخاندنی داراییی بەهای ئێستا نیشان دەدەن کە نرخی داراییەک ڕەفتاری شێوە-ڕێڕەوی بەڕەمەکی (near-random walk) ڕادەگەیەنێت ئەگەر بنەماکان ( fundamentals ) بنەمای I(1) بن و فاکتەری دابەزاندن لە یەک نزیک بێت، لە کاتێکدا ڕێژەی ئاڵوگۆڕ هاوکارە بۆ پێشبینیکردنی بنەماکانی داهاتوو.",
+      "مەتەڵی دابڕانی ڕێژەی ئاڵوگۆڕی Meese and Rogoff نیشان دەدات کە پاشەکشە و بەرزبوونەوەی ڕێژەی ئاڵوگۆڕ بە بەکارهێنانی مۆدێلە ئابوورییەکان قورسە بۆ پێشبینیکردن، بەڵام پێشبینیکردن زۆرترین بەرچاوی هەیە کاتێک پێشبینیکەرەکان پارامێتەرەکانی یاسای تایلۆر یان داراییە خالصەکانی دەرەکین.",
+      "مۆدێلێکی هاوسەنگیی گشتیی دینامیکی بۆ دیاریکردنی ڕێژەی ئاڵوگۆڕ حساب بۆ مەتەڵەکانی ڕێژەی ئاڵوگۆڕ دەکات بە تێکەڵکردنی شۆکەکانی بازاڕی دارایی لەگەڵ بەرهەمداری و شۆکەکانی نەقدی بۆ دووبارە بەرهەمهێنانەوەی تایبەتمەندییەکانی دابڕانی ڕێژەی ئاڵوگۆڕ.",
+      "شیکاریی هاوبەشی فرەجۆر بۆ ڕێژەی ئاڵوگۆڕی کاریگەری ڕاستەقینە بۆ دۆلار، مارک، و یەن لە نێوان ساڵانی ١٩٧٤–١٩٩٣ هاوکێشەی دینامیکی دروست دەکات کە لە ڕێڕەوی بەڕەمەکی باشتر ئەنجام دەدات."
+     ]
+    },
+    {
+     "h": "٤. میکانیکی FX: شیکردنەوەی هێزی DXY بەرامبەر یەن و یۆرۆ",
+     "t": [
+      "لە ١٨ی دیسەمبەری ٢٠٢٦، جووتەی EUR/USD لە 1.0704 داخرا.",
+      "بانکی ناوەندیی ژاپۆن ڕێژەی سیاسەتی بنچینەیی خۆی بەرزکردەوە بۆ 1.5 سەد لە دەنگدانی 7-2، کە بەرزبووەوە لە 1.25 سەد لە دوای بەرزکردنەوەکانی پێشوو لە سێپتەمبەر و حوزەیراندا. ئەم بڕیارەی سیاسەت بەرزترین ڕێژەی سوودی لە ژاپۆن تۆمارکرد لە نیسانی ١٩٩٥ەوە، کاتێک بانکی ناوەندی ڕێژەکەی کەمکردەوە لە 1.75 سەد بۆ 1 سەد، لە ناوەڕاستی وەبەرهێنانی پەیوەندیدار بە ژیریی دەستکرد و تێچووی بەرزی وزەدا.",
+      "داواکاریی پێکهاتەیی بۆ دۆلار هەروەها بە بەردەوامی پاڵپشتی دەکرێت لەلایەن پشتبەستنی دامەزراوەیی نێودەوڵەتییەوە. وەزیری گەنجینەی ئەمریکا Scott Bessent تیشکی خستە سەر ئەوەی کە دۆلار باڵادەستیی پێکهاتەیی خۆی لە دارایی جیهانیدا دەپارێزێت، سەرەڕای ئەوەی پشکەکەی لە یەدەگی دراوی بیانیی بانکە ناوەندییە جیهانییەکان لە 71 سەد لە ساڵی ١٩٩٩دا مامناوەند بووەتەوە."
+     ]
+    },
+    {
+     "h": "٥. جێبەجێکردنی کرداری: دروستکردنی ماتریسی دراوی ڕێکخراو بە ڕێژەی ڕاستەقینە",
+     "t": [
+      "بازرگانان دەتوانن ماتریسێکی دراوی ڕێکخراو بە ڕێژەی ڕاستەقینە دروست بڕێژێن بۆ هەڵسەنگاندنی نادروستیی بەهای پێکهاتەیی لە نێوان جووتە دراوەکاندا بێ ئەوەی پشت بە جیاوازیی بەروبوومی ناوی ڕێکنەخراو ببەستن.",
+      "یەکەم، بەروبوومی ناوی بنچینەیی سەنەدی دەوڵەتیی ١٠ ساڵە بۆ هەر ناوچەیەکی دراو تۆمار بکە.",
+      "دووەم، چاوەڕوانییەکانی هەڵاوسانی مامناوەندمەودای ئاماژەپێکراوی بازاڕ کەم بکەرەوە بۆ بەدەستهێنانی بەروبوومی ڕاستەقینەی چاوەڕوانکراوی ١٠ ساڵە.",
+      "سێیەم، جیاوازیی ڕێژەی سوودی ڕاستەقینە بژمێرە بە کەمکردنەوەی بەروبوومی ڕاستەقینەی بیانی لە بەروبوومی ڕاستەقینەی ناوخۆیی.",
+      "چوارەم، ئاڕاستەی فرەمانگی جیاوازیی ڕێژەی ڕاستەقینە بەراورد بکە بەرامبەر جووڵەکانی ڕێژەی ئاڵوگۆڕی سپۆت بۆ دەستنیشانکردنی زەقبوونەوەی مۆمێنتۆم یان نائاساییەکانی پاداشتی مەترسی."
+     ]
+    },
+    {
+     "h": "٦. نموونەی ڕوونکردنەوەیی: هەڵسەنگاندنی پاداشتی مەترسیی EUR/USD و USD/JPY لە بەروبوومەکانی ئێستادا",
+     "t": [
+      "بۆ ڕوونکردنەوەی پێوانەکردنی هەنگاو بە هەنگاوی جیاوازیی ڕێژەی سوودی ڕاستەقینە و قەبارەی پۆزیشن بە گوێرەی مەترسی، زانیارییەکانی بەروبوومی سەنەدی دەوڵەتیی ئێستا و نرخەکانی ڕێژەی ئاڵوگۆڕی سپۆت لەبەرچاو بگرە.",
+      "هەنگاوی ١: جیاوازیی ڕێژەی سوودی ناوی بژمێرە لە نێوان بەروبوومی سەنەدی دەوڵەتیی ١٠ ساڵەی ئەمریکا بە 4.979 سەد و ڕێژەی سیاسەتی بانکی ناوەندیی ژاپۆن بە 1.5 سەد.",
+      "هەنگاوی ٢: ڕێژەی ڕاستەقینەی ئەمریکا دیاری بکە بە گریمانەکردنی چاوەڕوانیی هەڵاوسانی ١٠ ساڵەی گریمانەیی 2.3 سەد. کەمکردنەوەی هەڵاوسان لە بەروبوومی 4.979 سەد، بەروبوومێکی ڕاستەقینەی ئەمریکیمان دەداتێ بە 2.679 سەد.",
+      "هەنگاوی ٣: ڕێژەی ڕاستەقینەی ژاپۆن دیاری بکە بە گریمانەکردنی چاوەڕوانیی هەڵاوسانی ١٠ ساڵەی گریمانەیی 1.8 سەد. کەمکردنەوەی هەڵاوسان لە ڕێژەی بنچینەیی 1.5 سەد، ڕێژەیەکی ڕاستەقینەی ژاپۆنیمان دەداتێ بە -0.3 سەد.",
+      "هەنگاوی ٤: قەبارەی پۆزیشنی پێوەرکراو بە نائارامی (volatility) بژمێرە بۆ پۆزیشنی EUR/USD کە لە ڕێژەی ئاڵوگۆڕی سپۆتی 1.0704دا مامەڵەی پێوە دەکرێت."
+     ]
+    },
+    {
+     "h": "٧. بەڕێوەبردنی مەترسی و هەڵەکانی جێبەجێکردن: خۆبەدوورگرتن لە تەڵەکانی کەریی ماکرۆ (Macro Carry Traps)",
+     "t": [
+      "بازرگانیی کەریی ماکرۆئابووری (Macroeconomic carry trading) لەسەر بنەمای جیاوازییەکانی ڕێژەی سوودی ڕاستەقینە مەترسیی تایبەتی هەیە لە ماوەی گۆڕانی ڕژێمی نەقدیی جیهانیدا.",
+      "تەڵەی کەریی ماکرۆ: جیاوازیی بەرزی بەروبوومی ناوی دەتوانێت پێچەوانەبوونەوەی لەناکاوی و تیژی سەرمایە بشارێتەوە لە کاتی شۆکەکانی نەقدینەی دوورکەوتنەوە لە مەترسی (risk-off). ئەو بازرگانانەی چاوپۆشی لە گۆڕانکارییەکانی ڕێژە ڕاستەقینە سروشتییەکان (*r) دەکەن، دەکەونە مەترسیی ڕاگرتنی پۆزیشنی شۆرت (short) بەرامبەر دراوێک کە تووشی سەرلەنوێ نرخاندنەوەی پێکهاتەییی بنەڕەتی دەبێتەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەدواداچوون بۆ گۆڕانکارییەکانی شانسی بازاڕی پێشبینی بگەڕێنەوە بۆ بڕیارەکانی ڕێژەی سوودی بانکی ناوەندی.",
+    "جیاوازیی ڕێژەی سوودی ڕاستەقینە بژمێرە بە کەمکردنەوەی چاوەڕوانییەکانی هەڵاوسانی مامناوەندمەودا لە بەروبوومە بنچینەیییە ناوییەکان.",
+    "جووڵەکانی ڕێژەی ئاڵوگۆڕی سپۆت بەراورد بکە بەرامبەر ئاڕاستەکانی جیاوازیی ڕێژەی ڕاستەقینەی درێژخایەن بۆ دۆزینەوەی لادانی پێکهاتەیی.",
+    "قەبارەی پۆزیشنی ڕێکخراو بە مەترسی بژمێرە بە بەکارهێنانی ڕێژەی سەدی دیاریکراوی ستۆپ-لۆس (stop-loss) بەراورد بە سنووری مەترسیی هەژمارەکە پێش چوونە ناو مامەڵەکان."
+   ],
+   "mistakes": [
+    "پشتبەستن تەنیا لەسەر جیاوازیی بەروبوومی ناوی بێ ڕێکخستن بۆ جیاوازییەکانی هەڵاوسانی تایبەت بە وڵاتان.",
+    "مامەڵەکردن لەگەڵ dot plotی بانکە ناوەندییەکان وەک ڕێنماییی پێشوەختەی جێگیر لە ماوەیەکدا کە چوارچێوەکانی پەیوەندیی سیاسەت تووشی چاکسازی دەبنەوە.",
+    "بەکارهێنانی لێڤرێجی زۆر لە مامەڵەکانی کەریدا لە ماوەی نائارامیی بەرزدا کە تێیدا وەستانی لەناکاوی ته‌وژمی سەرمایە دەکرێت ڕووبدات."
+   ],
+   "terms": [
+    [
+     "Balassa-Samuelson Effect",
+     "مۆدێلێکی تیۆرییە کە ئاستی نرخەکانی بەکاربهێنەری بە شێوەیەکی سیستماتیک بەرزتر لە وڵاتە ئابوورییە پێشکەوتووەکاندا ڕوون دەکاتەوە بەهۆی دەستکەوتەکانی بەرهەمداری لە کەرتەکانی کەلوپەلی بازرگانیپێکراودا."
+    ],
+    [
+     "Productivity J-Curve",
+     "مۆدێلێکە پێشنیار کراوە بۆ نیشاندانی ئەوەی چۆن تەکنەلۆژیا گشتییەکان دەکرێت ببنە هۆی کەمخەمڵاندنی سەرەتایی گەشەی بەرهەمداری بەهۆی وەبەرهێنانی نەبینراوی پێوانەنەکراوەوە، کە دواتر زیاترخەمڵاندنی بەدوادادێت کاتێک دەستکەوتەکان بچێنرێن."
+    ],
+    [
+     "Natural Rate of Interest (r*)",
+     "ڕێژەی سوودی ڕاستەقینەیە کە بگونجێت لەگەڵ ئابوورییەک کە لە تەواوی توانای بەرهەمهێنانی خۆیدا کار دەکات لە کاتی پاراستنی هەڵاوسانی جێگیردا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7301.33 on 2026-12-18; change over 1 day: 1.46%; change over 1 week: 3.33%; change over 1 month: -0.3%; change over 1 year: 8.63%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T20:33:54+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.29 on 2026-12-18; change over 1 day: 0.23%; change over 1 week: 0.74%; change over 1 month: 2.34%; change over 1 year: 8.05%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T20:33:54+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.979 on 2026-12-18; change over 1 day: 0.16%; change over 1 week: 1.97%; change over 1 month: -1.72%; change over 1 year: 19.95%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T20:33:54+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-19",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 81.1, \"hold\": 16.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 57.9, \"hold\": 35.9, \"cut 25bp\": 4.3}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-19T20:34:14+00:00",
+    "status": 429
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Wall Street’s new ‘chipdollar’ theory — that AI is fueling the dollar — has one fatal flaw",
+   "url": "https://www.marketwatch.com/story/wall-streets-new-chipdollar-theory-that-ai-is-fueling-the-dollar-has-one-fatal-flaw-c0def744?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-19",
+   "excerpt": "Headline published by MarketWatch on 2026-12-19T13:20: Wall Street’s new ‘chipdollar’ theory — that AI is fueling the dollar — has one fatal flaw",
+   "checked": {
+    "at": "2026-12-19T20:34:14+00:00",
+    "status": 401
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
+   "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T14:48: New York Fed President Williams says AI-driven inflation likely will require higher interest rates. The article's own text: Williams told CNBC in a live interview that AI is creating demand in the economy that is driving up prices. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu New York Federal Reserve President John Williams said Friday that artificial intelligence is creating demand in the economy that is driving up prices and likely will require higher interest rates . \"We're seeing a pretty significant and more persistent demand shock through the AI-related investments and spending, which is pushing up consumer and business prices quite a bit,\" he said during an appearance on CNBC's \" Squawk Box .\" \"I think that's going to lead to more inflationary pressures over the next couple of years.\" That sentiment puts Williams' views in line with some of his fellow policymakers such as Chicago Fed President Austan Goolsbee , who expressed similar sentiments in a CNBC interview Thursday. However, it puts him at odds with the White House, which believes that supply shocks such as those from the Iran war and tariffs are waning and should allow the Fed to relax its monetary policy stance. National Economic Council Director Kevin Hassett, preceding Williams on CNBC, suggested that Federal Open Market Committee members \"might be…",
+   "checked": {
+    "at": "2026-12-19T20:34:15+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
+   "url": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T15:02: The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?. The article's own text: The central bank's famous \"dot plot\" faces an uncertain future. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu One of the Federal Reserve's key guides for where it sees interest rates heading could be in for a major overhaul next year — if it manages to survive at all. The central bank's \"dot plot,\" a grid of individual officials' expectations for the future path of rates, routinely draws microscopic examination on Wall Street and beyond. But under new Fed Chairman Kevin Warsh , the projections face an uncertain future. Warsh is pursuing a broad rethinking of how the Fed communicates with the public, and he has argued that the plot can tie the hands of policymakers, locking them into long-term forecasts even when the reality on the ground is changing quickly. Since taking office in May, Warsh has declined to submit forecasts for the Summary of Economic Projections, the Fed's collection of predictions that includes the interest rate dots as well as outlooks for gross domestic product, inflation and the unemployment rate. The dot plot and the broader SEP face everything from subtle tweaks to moderate remakes to abolishment, depending on whose perspective is heard. \"I've been on the record for a…",
+   "checked": {
+    "at": "2026-12-19T20:34:14+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Balassa–Samuelson effect",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Balassa%E2%80%93Samuelson_effect",
+   "date": "2026-11-26",
+   "excerpt": "The Balassa–Samuelson effect, also known as Harrod–Balassa–Samuelson effect, the Ricardo–Viner–Harrod–Balassa–Samuelson–Penn–Bhagwati effect, or productivity biased purchasing power parity (PPP) is the tendency for consumer prices to be systematically higher in more developed countries than in less developed countries. This observation about the systematic differences in consumer prices is called the \"Penn effect\". The Balassa–Samuelson hypothesis is the proposition that this can be explained by the greater variation in productivity between developed and less developed countries in the traded goods' sectors which in turn affects wages and prices in the non-tradable goods sectors.",
+   "checked": {
+    "at": "2026-12-19T20:34:15+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Productivity J-Curve: How Intangibles Complement General Purpose Technologies",
+   "url": "https://doi.org/10.1257/mac.20180386",
+   "publisher": "American Economic Journal: Macroeconomics",
+   "authors": [
+    "Erik Brynjolfsson",
+    "Daniel Joseph Rock",
+    "Chad Syverson"
+   ],
+   "date": "2020",
+   "cited_by": 2160,
+   "excerpt": "General purpose technologies (GPTs) like AI enable and require significant complementary investments. These investments are often intangible and poorly measured in national accounts. We develop a model that shows how this can lead to underestimation of productivity growth in a new GPTs early years and, later, when the benefits of intangible investments are harvested, productivity growth overestimation. We call this phenomenon the Productivity J-curve. We apply our method to US data and find that adjusting for intangibles related to computer hardware and software yields a TFP level that is 15.9 percent higher than official measures by the end of 2017. (JEL E22, E23, G31, L63, L86)",
+   "checked": {
+    "at": "2026-12-19T20:34:16+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Measuring the Natural Rate of Interest",
+   "url": "https://doi.org/10.1162/003465303772815934",
+   "publisher": "The Review of Economics and Statistics",
+   "authors": [
+    "Thomas Laubach",
+    "John C. Williams"
+   ],
+   "date": "2003",
+   "cited_by": 1456,
+   "excerpt": "The natural rate of interest—the real interest rate consistent with output equaling its natural rate and stable inflation—plays a central role in macroeconomic theory and monetary policy. Estimation of the natural rate of interest, however, has received little attention. We apply the Kalman filter to estimate jointly time-varying natural rates of interest and output and trend growth. We find a close link between the natural rate of interest and the trend growth rate, as predicted by theory. Estimates of the natural rate of interest, however, are very imprecise and subject to considerable real-time measurement error.",
+   "checked": {
+    "at": "2026-12-19T20:34:15+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Exchange Rates and Fundamentals",
+   "url": "https://doi.org/10.1086/429137",
+   "publisher": "Journal of Political Economy",
+   "authors": [
+    "Charles Engel",
+    "Kenneth D. West"
+   ],
+   "date": "2005",
+   "cited_by": 1175,
+   "excerpt": "We show analytically that in a rational expectations present‐value model, an asset price manifests near–random walk behavior if fundamentals are I(1) and the factor for discounting future fundamentals is near one. We argue that this result helps explain the well‐known puzzle that fundamental variables such as relative money supplies, outputs, inflation, and interest rates provide little help in predicting changes in floating exchange rates. As well, we show that the data do exhibit a related link suggested by standard models—that the exchange rate helps predict these fundamentals. The implication is that exchange rates and fundamentals are linked in a way that is broadly consistent with asset‐pricing models of the exchange rate.",
+   "checked": {
+    "at": "2026-12-19T20:34:15+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Exchange Rate Predictability",
+   "url": "https://doi.org/10.1257/jel.51.4.1063",
+   "publisher": "Journal of Economic Literature",
+   "authors": [
+    "Barbara Rossi"
+   ],
+   "date": "2013",
+   "cited_by": 807,
+   "excerpt": "The main goal of this article is to provide an answer to the question: does anything forecast exchange rates, and if so, which variables? It is well known that exchange rate fluctuations are very difficult to predict using economic models, and that a random walk forecasts exchange rates better than any economic model (the Meese and Rogoff puzzle). However, the recent literature has identified a series of fundamentals/methodologies that claim to have resolved the puzzle. This article provides a critical review of the recent literature on exchange rate forecasting and illustrates the new methodologies and fundamentals that have been recently proposed in an up-to-date, thorough empirical analysis. Overall, our analysis of the literature and the data suggests that the answer to the question: “Are exchange rates predictable?” is, “It depends”—on the choice of predictor, forecast horizon, sample period, model, and forecast evaluation method. Predictability is most apparent when one or more of the following hold: the predictors are Taylor rule or net foreign assets, the model is linear, and a small number of parameters are estimated. The toughest benchmark is the random walk without drift. (JEL C53, F31, F37, E43, E52)",
+   "checked": {
+    "at": "2026-12-19T20:34:15+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Exchange Rate Disconnect in General Equilibrium",
+   "url": "https://doi.org/10.1086/714447",
+   "publisher": "Journal of Political Economy",
+   "authors": [
+    "Oleg Itskhoki",
+    "Dmitry Mukhin"
+   ],
+   "date": "2021",
+   "cited_by": 398,
+   "excerpt": "We propose a dynamic general equilibrium model of exchange rate determination that accounts for all major exchange rate puzzles, including Meese-Rogoff, Backus-Smith, purchasing power parity, and uncovered interest rate parity puzzles. We build on a standard international real business cycle model with home bias in consumption, augmented with shocks in the financial market that result in a volatile near-martingale behavior of exchange rates and ensure their empirically relevant comovement with macroeconomic variables, both nominal and real. Combining financial shocks with conventional productivity and monetary shocks allows the model to reproduce the exchange rate disconnect properties without compromising the fit of the business cycle moments.",
+   "checked": {
+    "at": "2026-12-19T20:34:15+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "What Determines Real Exchange Rates? The Long and Short of it",
+   "url": "https://doi.org/10.5089/9781451921670.001",
+   "publisher": "IMF Working Paper",
+   "authors": [
+    "Ronald R. MacDonald"
+   ],
+   "date": "1997",
+   "cited_by": 160,
+   "excerpt": "This paper presents a reduced-form model of the real exchange rate. Using multilateral cointegration methods, the model is implemented for the real effective exchange rates of the dollar, the mark, and the yen, over the period 1974-1993. In contrast to much other research using real exchange rates, there is evidence of significant and sensible long-run relationships for a simplified version as well as for the full version of the model. The estimated long-run relationships are used to produce dynamic equations, which outperform a random walk and produce sensible dynamic patterns in the context of an impulse response analysis.",
+   "checked": {
+    "at": "2026-12-19T20:34:16+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-18",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.0704 on 2026-12-18; change over 1 day: -0.07%; change over 1 week: -1.07%; change over 1 month: -2.62%; change over 1 year: -9.18%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T20:33:54+00:00",
+    "status": 200
+   },
+   "n": 15
+  },
+  {
+   "kind": "news",
+   "title": "Japan hikes interest rates to highest level since 1995",
+   "url": "https://www.aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-18T08:44: Japan hikes interest rates to highest level since 1995. The article's own text: Bank of Japan lifts key rate to 1.5 percent amid AI boom and higher energy costs. x whatsapp-stroke copylink google Add Al Jazeera on Google info A Japanese flag flutters at the Bank of Japan headquarters in Tokyo, Japan [File: Shuji Kajiyama/AP Photo] By John Power Published On 18 Dec 2026 18 Dec 2026 Japan’s central bank has raised interest rates to their highest level in three decades as policymakers seek to keep a lid on inflation amid booming AI-related investment, a weak yen and elevated oil prices. The Bank of Japan (BOJ) raised its benchmark rate to 1.5 percent on Friday, its latest step to regularise monetary policy after decades of ultra-low borrowing costs. The BOJ voted 7-2 in favour of lifting the rate from 1.25 percent, following two 0.25 percentage-point hikes in September and June. The decision took Japan’s borrowing costs to their highest since April 1995, when the BOJ lowered its key rate from 1.75 percent to 1 percent. “Japan’s economy has recovered moderately, although some weakness has been seen in part, partly due to the impact of the situation in the Middle East,” the BOJ said in a statement explaining its decision. “Regarding the outlook, Japan’s economy is expected to continue growing moderately. This is because, although the impact of the situation in the Middle East is expected to push down economic activity, the economy is likely to be underpinned…",
+   "checked": {
+    "at": "2026-12-19T20:34:15+00:00",
+    "status": 200
+   },
+   "n": 16
+  },
+  {
+   "kind": "news",
+   "title": "US’s Bessent says the dollar’s reign will endure. Why he’s probably right",
+   "url": "https://www.aljazeera.com/economy/2026/12/18/uss-bessent-says-the-dollars-reign-will-endure-why-hes-probably-right?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-18T07:41: US’s Bessent says the dollar’s reign will endure. Why he’s probably right. The article's own text: The greenback still has no serious challenger, despite the efforts of Washington’s rivals. x whatsapp-stroke copylink google Add Al Jazeera on Google info US dollar banknotes are displayed on March 24, 2026 [File: Dado Ruvic/Reuters] By John Power Published On 18 Dec 2026 18 Dec 2026 While speaking on the sidelines of the G20 summit earlier this week, United States Treasury Secretary Scott Bessent expressed confidence that the dollar will still be the world’s dominant currency in 25 years. Even China’s AI models charge their customers in dollars, Bessent noted, arguing that “no one can keep up” with the US in global finance. As much as it might irk the US’s rivals, Bessent is almost certainly right. Despite the ambitions of rival power centres such as BRICS, the dollar’s position in global commerce and trade is unmatched – and deeply entrenched. It is true that the dollar’s dominance has declined in recent decades, a trend encouraged by the efforts of emerging economies to boost trade and payments in local currencies and alternatives such as the Chinese yuan. Much of the push has come from countries with difficult relations with Washington, such as China, Russia and Iran, each of which has been hit by US sanctions that exploit the centrality of the dollar to the global financial system. Between 1999 and 2026, the dollar’s share of central bank reserves dropped from 71 percent…",
+   "checked": {
+    "at": "2026-12-19T20:34:15+00:00",
+    "status": 200
+   },
+   "n": 17
+  }
+ ],
+ "words": 1035,
+ "read_min": 5,
+ "check": {
+  "supported": 25,
+  "partial": 12,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
