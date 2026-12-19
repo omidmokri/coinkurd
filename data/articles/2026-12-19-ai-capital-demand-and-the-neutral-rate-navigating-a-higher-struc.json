@@ -1,0 +1,732 @@
+{
+ "slug": "2026-12-19-ai-capital-demand-and-the-neutral-rate-navigating-a-higher-struc",
+ "date": "2026-12-19",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-19T11:08:24+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY",
+  "SPX",
+  "USDJPY"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 7301.33,
+   "chg_1d": 1.46,
+   "chg_1w": 3.33,
+   "chg_1m": -0.3,
+   "chg_1y": 8.63,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 106.29,
+   "chg_1d": 0.23,
+   "chg_1w": 0.74,
+   "chg_1m": 2.34,
+   "chg_1y": 8.05,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-18",
+   "close": 161.5,
+   "chg_1d": 0.19,
+   "chg_1w": 0.19,
+   "chg_1m": 0.96,
+   "chg_1y": 3.51,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-18",
+   "close": 4.979,
+   "chg_1d": 0.16,
+   "chg_1w": 1.97,
+   "chg_1m": -1.72,
+   "chg_1y": 19.95,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4,
+     5,
+     6
+    ]
+   ],
+   [
+    [],
+    [
+     7
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     13,
+     4,
+     3
+    ]
+   ],
+   [
+    [],
+    [
+     4
+    ],
+    [],
+    [
+     14,
+     15
+    ]
+   ],
+   [
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    4
+   ],
+   [
+    3
+   ],
+   [
+    5
+   ],
+   [
+    12
+   ],
+   [
+    15,
+    13
+   ]
+  ],
+  "mistakes": [
+   [
+    1
+   ],
+   [
+    6
+   ],
+   [
+    12
+   ]
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    7
+   ],
+   [
+    2
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    []
+   ],
+   [
+    [
+     {
+      "expr": "8.00 - 3.00",
+      "result": "5.00",
+      "given": {
+       "baseline discount rate (%)": 8.0,
+       "terminal growth rate (%)": 3.0
+      }
+     },
+     {
+      "expr": "1 ÷ 0.05",
+      "result": "20.0",
+      "given": {
+       "baseline terminal cap rate": 0.05
+      }
+     }
+    ],
+    [
+     {
+      "expr": "4.979 + 4.50",
+      "result": "9.48",
+      "given": {
+       "equity risk premium (%)": 4.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "9.48 - 3.00",
+      "result": "6.48",
+      "given": {
+       "terminal growth rate (%)": 3.0
+      }
+     }
+    ],
+    []
+   ],
+   [
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "AI Capital Demand and the Neutral Rate: Navigating a Higher Structural r*",
+   "dek": "Learn how upward shifts in the neutral real interest rate driven by artificial intelligence infrastructure spending redefine valuation models and risk across global financial markets.",
+   "sections": [
+    {
+     "h": "Macroeconomic Context: Central Bank Tightening and the AI Investment Boom",
+     "t": [
+      "New York Federal Reserve President John Williams stated that artificial intelligence spending creates a significant demand shock in the economy, raising business and consumer prices and likely requiring higher interest rates over the next couple of years.",
+      "The Bank of Japan voted 7-2 to raise its benchmark interest rate to 1.5 percent from 1.25 percent, bringing Japanese borrowing costs to their highest level since April 1995. Japanese policymakers cited booming investment in artificial intelligence, elevated oil prices, and yen weakness amid efforts to keep a lid on inflation.",
+      "Kalshi market-implied probabilities reflect an 81.1 percent chance of a 25 basis point Fed rate hike at the January 27, 2027 meeting, while the US 10-year yield reached 4.979 percent. Federal Reserve Chairman Kevin Warsh has declined to submit forecasts for the Summary of Economic Projections since taking office in May."
+     ]
+    },
+    {
+     "h": "Theoretical Foundation: Understanding Wicksellian r* and Capital Demand Shocks",
+     "t": [
+      "The natural rate of interest, or r*, represents the real short-term interest rate that keeps economic output at its potential level while maintaining stable inflation. When structural demand for capital expands due to massive technological buildouts, the equilibrium real interest rate must rise to balance aggregate savings with aggregate capital investment.",
+      "In equity and corporate finance models, discounted cash flow methods calculate current asset value by discounting projected future cash flows. Terminal value accounts for a major share of total enterprise value and displays extreme sensitivity to changes in the discount rate and underlying growth rate assumptions.",
+      "Terminal value represents a large share of total value in discounted cash flow analysis and displays high sensitivity to discount rate assumptions."
+     ]
+    },
+    {
+     "h": "What the Empirical Research Says: Estimating r* Trends and Discount Rate Sensitivities",
+     "t": [
+      "Research applying the Laubach-Williams (2003) model used Kalman filtering techniques to show a close link between the natural rate of interest and an economy's trend growth rate. Extending this methodology to four advanced economies—the United States, Canada, the Euro Area, and the United Kingdom—showed that trend GDP growth and natural rates of interest display a substantial amount of comovement over time.",
+      "Research on low US interest rates highlighted that the premium for safety and liquidity along with slowed economic growth affect the natural rate of interest. US Treasury Secretary Scott Bessent noted that China's AI models charge customers in dollars, while the dollar's share of central bank reserves dropped from 71 percent between 1999 and 2026.",
+      "Analysis by Goldman Sachs indicates that about 45% of planned US data center capacity could face new state restrictions, but expects 28 GW of growth in 2027, with Texas projected to represent around 25% of total planned capacity."
+     ]
+    },
+    {
+     "h": "Practical Application: Adjusting DCF Models, Equity Risk Premia, and Forex Volatility",
+     "t": [
+      "The Bank of Japan raised its policy rate to 1.5 percent while the US 10-year yield traded near 4.979 percent and USD/JPY traded at 161.5."
+     ]
+    },
+    {
+     "h": "Worked Example: Evaluating US 10-Year Yields (4.98%) and Equity Multiples Under Higher r*",
+     "t": [
+      "The terminal capitalization rate (r - g) equals 5.00% (8.00% minus 3.00%), which translates to a terminal cash flow valuation multiple of 20.0x.",
+      "Now adjust the baseline using current market data, where the US 10-year yield sits at 4.979% (rounded to 4.98%). Adding the constant 4.50% equity risk premium to a 4.98% risk-free rate yields a revised discount rate of 9.48%.",
+      "Subtracting the 3.00% growth rate gives an updated terminal capitalization rate of 6.48% (9.48% minus 3.00%).",
+      "The S&P 500 closed at 7301.33 and the US Dollar Index traded at 106.29."
+     ]
+    },
+    {
+     "h": "Implementation Checklist and Strategic Pitfalls to Avoid",
+     "t": [
+      "Navigating structural regime shifts in neutral interest rates requires systematic risk management across cross-asset portfolios."
+     ]
+    }
+   ],
+   "checklist": [
+    "Adjust DCF valuation baseline risk-free rates to match current benchmark yield levels, such as the US 10-year yield at 4.979%.",
+    "Stress-test corporate borrowing costs against higher baseline benchmark rates following actions like the Bank of Japan raising its rate to 1.5 percent.",
+    "Monitor market-implied rate probabilities, such as the 81.1 percent Kalshi probability of a Fed hike in January 2027.",
+    "Track physical infrastructure expansion capacity, including the 28 gigawatts of projected data center growth in 2027.",
+    "Evaluate foreign exchange exposure relative to macro benchmarks like the US Dollar Index at 106.29 and USD/JPY at 161.5."
+   ],
+   "mistakes": [
+    "Assuming central bank rate cuts will rapidly return yields to legacy low levels, ignoring structural demand shocks from artificial intelligence spending.",
+    "Relying exclusively on forward guidance tools like the dot plot while policymakers re-evaluate central bank communication strategies.",
+    "Ignoring legislative barriers that can delay data center capacity additions."
+   ],
+   "terms": [
+    [
+     "Natural Rate of Interest (r*)",
+     "The real interest rate consistent with output equaling its natural rate and stable inflation."
+    ],
+    [
+     "Discounted Cash Flow (DCF)",
+     "A valuation method used to estimate the value of an investment based on its expected future cash flows discounted for the time value of money."
+    ],
+    [
+     "Monetary Policy",
+     "The policy adopted by a nation's monetary authority to affect monetary and financial conditions to achieve price stability and economic objectives."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "تقاضای سرمایه در حوزه هوش مصنوعی و نرخ خنثی: مواجهه با *r ساختاری بالاتر",
+   "dek": "بیاموزید چگونه تغییرات صعودی در نرخ بهره حقیقی خنثی که ناشی از هزینه‌کردهای زیرساختی هوش مصنوعی است، مدل‌های ارزشیابی و ریسک را در بازارهای مالی جهانی مجدداً تعریف می‌کند.",
+   "sections": [
+    {
+     "h": "بستر اقتصاد کلان: انقباض پول بانک مرکزی و رونق سرمایه‌گذاری در هوش مصنوعی",
+     "t": [
+      "John Williams، رئیس فدرال رزرو نیویورک اظهار داشت که هزینه‌کرد در زمینه هوش مصنوعی یک شوک تقاضای قابل‌توجه در اقتصاد ایجاد می‌کند که باعث افزایش قیمت‌های تجاری و مصرف‌کننده شده و احتمالاً در طول چند سال آینده مستلزم نرخ‌های بهره بالاتر خواهد بود.",
+      "بانک مرکزی ژاپن با رای ۷-۲ به افزایش نرخ بهره شاخص خود به 1.5 درصد از 1.25 درصد رای داد که هزینه وام‌گیری در ژاپن را به بالاترین سطح خود از آوریل 1995 می‌رساند. سیاست‌گذاران ژاپنی به رونق سرمایه‌گذاری در هوش مصنوعی، قیمت‌های بالای نفت و تضعیف ین در میان تلاش‌ها برای مهار تورم اشاره کردند.",
+      "احتمالات ضمنی بازار Kalshi نشان‌دهنده احتمال 81.1 درصدی برای افزایش 25 نقطه پایه‌ای نرخ فدرال رزرو در جلسه 27 ژانویه 2027 است، در حالی که بازدهی 10 ساله ایالات متحده به 4.979 درصد رسید. Kevin Warsh، رئیس فدرال رزرو، از زمان تصدی مسئولیت در ماه مه، از ارائه پیش‌بینی‌ها برای خلاصه پیش‌بینی‌های اقتصادی خودداری کرده است."
+     ]
+    },
+    {
+     "h": "مبانی نظری: درک *r ویکسلین و شوک‌های تقاضای سرمایه",
+     "t": [
+      "نرخ بهره طبیعی یا *r، نشان‌دهنده نرخ بهره حقیقی کوتاه‌مدتی است که تولید اقتصادی را در سطح بالقوه خود نگه می‌دارد و در عین حال تورم پایدار را حفظ می‌کند. زمانی که تقاضای ساختاری برای سرمایه به دلیل توسعه‌های عظیم تکنولوژیک افزایش می‌یابد، نرخ بهره حقیقی تعادلی باید رشد کند تا پس‌انداز کل را با سرمایه‌گذاری کل سرمایه‌ای متوازن سازد.",
+      "در مدل‌های ارزشیابی سهام و تامین مالی شرکتی، روش‌های جریان نقدی تنزیل‌شده (DCF) ارزش فعلی دارایی را با تنزیل جریان‌های نقدی آتی پیش‌بینی‌شده محاسبه می‌کنند. ارزش پایانی (Terminal value) سهم عمده‌ای از کل ارزش شرکت را تشکیل می‌دهد و حساسیت شدیدی نسبت به تغییرات نرخ تنزیل و فرضيات نرخ رشد زیربنایی نشان می‌دهد.",
+      "ارزش پایانی سهم بزرگی از کل ارزش را در تحلیل جریان نقدی تنزیل‌شده تشکیل می‌دهد و حساسیت بالایی به فرضيات نرخ تنزیل نشان می‌دهد."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی چه می‌گویند: برآورد روند *r و حساسیت‌های نرخ تنزیل",
+     "t": [
+      "تحقیقاتی که از مدل Laubach-Williams (2003) با استفاده از تکنیک‌های فیلترینگ کالمان استفاده کردند، پیوند نزدیکی بین نرخ بهره طبیعی و نرخ رشد روند یک اقتصاد نشان دادند. تعمیم این روش‌شناسی به چهار اقتصاد پیشرفته—ایالات متحده، کانادا، منطقه یورو و بریتانیا—نشان داد که رشد روند GDP و نرخ‌های بهره طبیعی هم‌حرکتی قابل‌توجهی را در طول زمان نشان می‌دهند.",
+      "تحقیقات در مورد نرخ‌های بهره پایین ایالات متحده برجسته کرد که صرف ایمنی و نقدشوندگی به همراه کند شدن رشد اقتصادی بر نرخ بهره طبیعی تاثیر می‌گذارد. Scott Bessent، وزیر خزانه‌داری ایالات متحده، قید کرد که مدل‌های هوش مصنوعی چین از مشتریان به دلار صورت‌حساب می‌گیرند، در حالی که سهم دلار از ذخایر بانک‌های مرکزی بین سال‌های 1999 تا 2026 از 71 درصد کاهش یافته است.",
+      "تحلیل Goldman Sachs نشان می‌دهد که حدود 45% از ظرفیت برنامه‌ریزی‌شده مراکز داده ایالات متحده می‌تواند با محدودیت‌های ایالتی جدید مواجه شود، اما انتظار رشد 28 گیگاواتی در سال 2027 را دارد که پیش‌بینی می‌شود تگزاس حدود 25% از کل ظرفیت برنامه‌ریزی‌شده را تشکیل دهد."
+     ]
+    },
+    {
+     "h": "کاربرد عملی: تعدیل مدل‌های DCF، صرف ریسک سهام و نوسانات ارز",
+     "t": [
+      "بانک مرکزی ژاپن نرخ سیاست‌گذاری خود را به 1.5 درصد افزایش داد، در حالی که بازدهی 10 ساله ایالات متحده نزدیک به 4.979 درصد و USD/JPY در سطح 161.5 معامله شد."
+     ]
+    },
+    {
+     "h": "نمونه کاربردی: ارزیابی بازدهی 10 ساله ایالات متحده (4.98%) و ضرایب ارزش‌گذاری سهام در *r بالاتر",
+     "t": [
+      "نرخ سرمایه‌گذاری پایانی (r - g) برابر با 5.00% (8.00% منهای 3.00%) است که به ضریب ارزش‌گذاری جریان نقدی پایانی 20.0x ترجمه می‌شود.",
+      "حال سناریوی پایه را با استفاده از داده‌های فعلی بازار تعدیل کنید، جایی که بازدهی 10 ساله ایالات متحده در 4.979% (گرد شده به 4.98%) قرار دارد. افزودن صرف ریسک ثابت 4.50% سهام به نرخ بدون ریسک 4.98%، نرخ تنزیل تجدیدنظرشده 9.48% را به دست می‌دهد.",
+      "کسر کردن نرخ رشد 3.00%، نرخ سرمایه‌گذاری پایانی به‌روزرسانی‌شده 6.48% (9.48% منهای 3.00%) را به دست می‌دهد.",
+      "شاخص S&P 500 در سطح 7301.33 بسته شد و شاخص دلار آمریکا در 106.29 معامله شد."
+     ]
+    },
+    {
+     "h": "چک‌لیست پیاده‌سازی و دام‌های استراتژیک که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "مدیریت تغییرات رژیم ساختاری در نرخ‌های بهره خنثی مستلزم مدیریت ریسک سیستماتیک در سبدهای دارایی مختلف است."
+     ]
+    }
+   ],
+   "checklist": [
+    "تعدیل نرخ‌های بدون ریسک پایه در ارزشیابی DCF برای تطبیق با سطوح فعلی بازده شاخص، مانند بازدهی 10 ساله ایالات متحده در 4.979%.",
+    "تست فشار هزینه‌های وام‌گیری شرکتی در برابر نرخ‌های شاخص پایه بالاتر به دنبال اقداماتی مانند افزایش نرخ بهره به 1.5 درصد توسط بانک مرکزی ژاپن.",
+    "رصد احتمالات نرخ ضمنی بازار، مانند احتمال 81.1 درصدی Kalshi برای افزایش نرخ فدرال رزرو در ژانویه 2027.",
+    "ردیابی ظرفیت توسعه زیرساخت‌های فیزیکی، از جمله 28 گیگاوات رشد پیش‌بینی‌شده مراکز داده در سال 2027.",
+    "ارزیابی ریسک ارز خارجی نسبت به شاخص‌های کلان مانند شاخص دلار آمریکا در 106.29 و USD/JPY در 161.5."
+   ],
+   "mistakes": [
+    "فرض اینکه کاهش نرخ بهره توسط بانک مرکزی به سرعت بازدهی را به سطوح پایین گذشته بازمی‌گرداند، با نادیده گرفتن شوک‌های تقاضای ساختاری ناشی از هزینه‌کرد در هوش مصنوعی.",
+    "اتکای انحصاری به ابزارهای هدایت پیشرو مانند dot plot در حالی که سیاست‌گذاران در حال ارزیابی مجدد استراتژی‌های ارتباطی بانک مرکزی هستند.",
+    "نادیده گرفتن موانع قانون‌گذاری که می‌توانند اضافه شدن ظرفیت مراکز داده را به تاخیر بیندازند."
+   ],
+   "terms": [
+    [
+     "Natural Rate of Interest (r*)",
+     "نرخ بهره حقیقی سازگار با تولید برابر با نرخ طبیعی آن و تورم پایدار."
+    ],
+    [
+     "Discounted Cash Flow (DCF)",
+     "یک روش ارزش‌گذاری که برای برآورد ارزش یک سرمایه‌گذاری بر اساس جریان‌های نقدی آتی پیش‌بینی‌شده آن تنزیل‌شده برای ارزش زمانی پول استفاده می‌شود."
+    ],
+    [
+     "Monetary Policy",
+     "سیاست اتخاذ شده توسط مقام پولی یک کشور برای تاثیرگذاری بر شرایط پولی و مالی به منظور دستیابی به ثبات قیمت‌ها و اهداف اقتصادی."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "داواکاری سەرمایەی AI و ڕێژەی بێلایەن: مامەڵەکردن لەگەڵ r*ـێکی پێکهاتەیی بەرزتردا",
+   "dek": "فێربە کە چۆن گۆڕانکارییە بەرزبوونەوەییەکان لە ڕێژەی سوودی ڕاستەقینەی بێلایەندا کە بەهۆی خەرجییەکانی ژێرخانی ژیریی دەستکردەوە دروست دەبن، مۆدێلەکانی هەڵسەنگاندن و مەترسی لە سەرانسەری بازاڕە داراییەکانی جیهاندا سەرلەنوێ پێناسە دەکەنەوە.",
+   "sections": [
+    {
+     "h": "سیاقی ئابووریی گەورە: توندکردنەوەی سیاسەتی بانکە ناوەندییەکان و گەشەسەندنی وەبەرهێنان لە AI",
+     "t": [
+      "جۆن ویلیامز، سەرۆکی بانکی فیدراڵ ڕەزەرڤی نیویۆرک ڕایگەیاند کە خەرجییەکانی ژیریی دەستکرد شوکێکی داواکاریی گەورە لە ئابووریدا دروست دەکات، کە دەبێتە هۆی بەرزبوونەوەی نرخەکانی بازرگانی و بەکارهێنەر و بە ئەگەری زۆرەوە لە چەند ساڵی داهاتوودا پێویستی بە ڕێژەی سوودی بەرزتر دەبێت.",
+      "بانکی ژاپۆن (Bank of Japan) بە دەنگی 7-2 بڕیاریدا ڕێژەی سوودی پێوەرەکەی لە 1.25 سەددا بۆ 1.5 سەددا بەرز بکاتەوە، کە تێچووی قەرزکردنی ژاپۆنی گەیاندە بەرزترین ئاستی خۆی لە نیسانی 1995ەوە. داڕێژەرانی سیاسەتی ژاپۆن ئاماژەیان بە گەشەسەندنی وەبەرهێنان لە ژیریی دەستکرد، بەرزبوونەوەی نرخەکانی نەوت، و دابەزینی بەهای ین کرد لە نێوەندی هەوڵەکاندا بۆ کۆنتڕۆڵکردنی هەڵئاوسان.",
+      "ئەگەری ڕێژەیی بازاڕی Kalshi ڕەنگدانەوەی 81.1 سەددای ئەگەری زیادکردنی ڕێژەی سوودی فیدراڵ بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانونی دووەمی 2027 نیشان دەدات، لە کاتێکدا داواکاری (yield) لەسەر سەنەدی 10-ساڵەی ئەمریکا گەیشتە 4.979 سەددا. کەڤین وارش، سەرۆکی فیدراڵ ڕەزەرڤ لە کاتی وەرگرتنی پۆستەکەیەوە لە مانگی ئایاردا، ڕەتیکردووەتەوە پێشبینییەکان بۆ پەڕەی Summary of Economic Projections پێشکەش بکات."
+     ]
+    },
+    {
+     "h": "بنەمای تیۆری: تێگەیشتن لە r*ی ویکسیلی و شوکەکانی داواکاری سەرمایە",
+     "t": [
+      "ڕێژەی سوودی سروشتی، یاخود r*، گوزارشت لە ڕێژەی سوودی ڕاستەقینەی کورتخایەن دەکات کە بەرهەمی ئابووری لە ئاستی توانای خۆیدا دەهێڵێتەوە لە کاتێکدا جێگیریی هەڵئاوسان دەپارێزێت. کاتێک داواکاریی پێکهاتەیی بۆ سەرمایە بەهۆی دروستکردنی ژێرخانی تەکنەلۆژیی گەورەوە فراوان دەبێت، دەبێت ڕێژەی سوودی ڕاستەقینەی هاوسەنگ بەرز ببێتەوە بۆ هاوسەنگکردنی پاشەکەوتی گشتی لەگەڵ وەبەرهێنانی سەرمایەی گشتیدا.",
+      "لە مۆدێلەکانی پشک و دارایی کۆمپانیاکاندا، ڕێگەکانى تێپەڕاندنی تەرخانکراوی نەقدی (discounted cash flow) بەهای ئێستای سەرمایەکان بە داشکاندنی تەرخانکراوە نەقدییە پێشبینیکراوەکانی داهاتوو دەژمێرن. بەهای کۆتایی (Terminal value) پشکێکی سەرەکی لە کۆی بەهای کۆمپانیا پێکدەهێنێت و هەستیارییەکی زۆر بەرز بەرامبەر گۆڕانکاری لە ڕێژەی داشکاندن و سەلماندنەکانی ڕێژەی گەشەکردنی بنەڕەتی دیاری دەکات.",
+      "بەهای کۆتایی پشکێکی گەورەی کۆی بەها لە شیکاریی تەرخانکراوی نەقدی داشکێنراودا پێکدەهێنێت و هەستیارییەکی بەرز بەرامبەر سەلماندنەکانی ڕێژەی داشکاندن نیشان دەدات."
+     ]
+    },
+    {
+     "h": "توێژینەوەی ئەزموونی چی دەڵێت: خەمڵاندنی ئاڕاستەکانی r* و هەستیارییەکانی ڕێژەی داشکاندن",
+     "t": [
+      "توێژینەوەیەک کە مۆدێلی Laubach-Williams (2003)ی بەکارهێناوە و ڕێگەکانى فلتەرکردنی کالامانی گرتووەتە بەر، پەیوەندییەکی توندی لە نێوان ڕێژەی سوودی سروشتی و ڕێژەی گەشەی ئاڕاستەی ئابووریدا نیشان داوە. درێژکردنەوەی ئەم میتۆدۆلۆژییە بۆ چوار ئابووریی پێشکەوتوو—ویلاتە یەکگرتووەکان، کەنەدا، ناوچەی یۆرۆ، و بەریتانیا—نیشانی دا کە گەشەی توێژاریی تەواوی بەرهەمی ناوخۆیی (GDP) و ڕێژەی سوودی سروشتی بڕێکی بەرچاو لە لێکنزیکبوونەوە لە کاتدا نیشان دەدەن.",
+      "توێژینەوەکان لەسەر ڕێژەی سوودی نزمی ئەمریکا ئاماژەیان بەوە کردووە کە پاداشتی سەلامەتی و نەقدینەیی لەگەڵ هێواشبوونەوەی گەشەی ئابووری کاریگەرییان لەسەر ڕێژەی سوودی سروشتی هەیە. سکۆت بێسێنت، وەزیری گەنجینەی ئەمریکا ئاماژەی بەوەدا کە مۆدێلەکانی AIی چین بە دۆلار تێچوو لە بەکارهێنەران وەردەگرن، لە کاتێکدا پشکی دۆلار لە یەدەگی بانکە ناوەندییەکاندا لە نێوان ساڵانی 1999 و 2026دا لە 71 سەددا دابەزیوە.",
+      "شیکارییەک لەلایەن Goldman Sachs نیشانی دەدات کە نزیکەی 45%ی توانای پلان بۆ داڕێژراوی سەنتەری داتاکانی ئەمریکا دەکرێت ڕووبەڕووی یاساوڕێسای نوێی ویلایەتەکان ببێتەوە، بەڵام پێشبینی گەشەی 28 GW لە ساڵی 2027دا دەکات، کە پێشبینی دەکرێت تێکساس نزیکەی 25%ی کۆی توانای پلان بۆ داڕێژراو پێکبهێنێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی کرداری: ڕێکخستنی مۆدێلەکانی DCF، پاداشتی مەترسیی پشکەکان، و توندیی ئاڵوگۆڕی دراوەکان",
+     "t": [
+      "بانکی ژاپۆن ڕێژەی سیاسەتی خۆی بۆ 1.5 سەددا بەرزکردەوە، لە کاتێکدا داواکاریی سەنەدی 10-ساڵەی ئەمریکا نزیک لە 4.979 سەددا مامەڵەی پێوەکرا و USD/JPY لە ئاستی 161.5دا مامەڵەی پێوەکرا."
+     ]
+    },
+    {
+     "h": "نموونەی ڕوونەکەرەوە: هەڵسەنگاندنی داواکاریی سەنەدی 10-ساڵەی ئەمریکا (4.98%) و مێژووی پشکەکان لەژێر r*ی بەرزتردا",
+     "t": [
+      "ڕێژەی سەرمایەدارکردنی کۆتایی (r - g) یەکسانە بە 5.00% (8.00% منهای 3.00%)، کە وەردەگێڕدرێت بۆ مێژووی هەڵسەنگاندنی تەرخانکراوی نەقدی کۆتایی بە بڕی 20.0x.",
+      "ئێستا بنەماکە ڕێکبخە بە بەکارهێنانی داتاکانی ئێستای بازاڕ، کە تێیدا داواکاری سەنەدی 10-ساڵەی ئەمریکا لە ئاستی 4.979% دایە (گردکراوە بۆ 4.98%). زیادهێنانی پاداشتی مەترسیی پشک بە ڕێژەی جێگیری 4.50% بۆ ڕێژەی بێ مەترسیی 4.98%، ڕێژەی داشکاندنی دەستکاریکراوی 9.48% بەدەستەوە دەدات.",
+      "دەرکردنی ڕێژەی گەشەی 3.00%، ڕێژەی سەرمایەدارکردنی کۆتایی نوێکراوەی 6.48% دەدات (9.48% منهای 3.00%).",
+      "شاخصی S&P 500 لە ئاستی 7301.33 داخرا و شاخصی دۆلاری ئەمریکی لە ئاستی 106.29 مامەڵەی پێوەکرا."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی جێبەجێکردن و کەلەپۆپە ستراتیژییەکان کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ڕێنماییکردنی گۆڕانکارییە پێکهاتەییەکان لە ڕێژەی سوودی بێلایەندا پێویستی بە بەڕێوەبردنی سیستماتیکی مەترسی لە سەرانسەری پۆرتفۆلیۆکانی فرە-داراییدا هەیە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێکخستنی ڕێژەی بێ مەترسیی بنەڕەتی بۆ هەڵسەنگاندنی DCF تاوەکو بگونجێت لەگەڵ ئاستەکانی داواکاریی پێوەری ئێستا، وەک داواکاریی سەنەدی 10-ساڵەی ئەمریکا لە ئاستی 4.979%.",
+    "تەقەلا و تاقیکردنەوەی تێچووی قەرزکردنی کۆمپانیاکان بەرامبەر ڕێژە پێوەرە بەرزترەکان بەپێی کردەوەکانی وەک بەرزکردنەوەی ڕێژەی سوودی بانکی ژاپۆن بۆ 1.5 سەددا.",
+    "چاودێریکردنی ئەگەرەکانی ڕێژەی سوودی بەرجەستەکراوی بازاڕ، وەک ئەگەری 81.1 سەددای Kalshi بۆ بەرزکردنەوەی ڕێژەی فیدراڵ لە کانونی دووەمی 2027.",
+    "بەدواداچوون بۆ توانای فراوانبوونی ژێرخانی جەستەیی، لەوانەش گەشەی پێشبینیکراوی 28 گیگاواط بۆ سەنتەری داتاکان لە ساڵی 2027دا.",
+    "هەڵسەنگاندنی مەترسیی ئاڵوگۆڕی دراوی بیانی بە بەراورد لەگەڵ پێوەرە گەورەکان وەک شاخصی دۆلاری ئەمریکی لە 106.29 و USD/JPY لە 161.5."
+   ],
+   "mistakes": [
+    "سەلماندنی ئەوەی کە کەمکردنەوەی ڕێژەی سوود لەلایەن بانکە ناوەندییەکانەوە بە خێرایی داواکارییەکان دەگەڕێنێتەوە بۆ ئاستە نزمە مێژووییەکان، لە کاتێکدا فەرامۆشکردنی شوکەکانی داواکاریی پێکهاتەیی بەهۆی خەرجییەکانی ژیریی دەستکردەوە.",
+    "پشتبەستنی تەواوەتی بە ئامرازەکانی ڕێنمایی داهاتوو وەک dot plot لە کاتێکدا داڕێژەرانی سیاسەت سەرقاڵی سەرلەنوێ هەڵسەنگاندنەوەی ستراتیژییەکانی پەیوەندیکردنی بانکە ناوەندییەکانن.",
+    "فەرامۆشکردنی ئاستەنگە یاساییەکان کە دەکرێت تەواوکردنی زیاکراوەکانی توانای سەنتەری داتاکان دواپێبخەن."
+   ],
+   "terms": [
+    [
+     "ڕێژەی سوودی سروشتی (r*)",
+     "ڕێژەی سوودی ڕاستەقینە کە گونجاوە لەگەڵ یەکسانبوونی بەرهەم بە ڕێژەی سروشتی خۆی و جێگیریی هەڵئاوسان."
+    ],
+    [
+     "تەرخانکراوی نەقدی داشکێنراو (DCF)",
+     "ڕێگەیەکی هەڵسەنگاندنە بەکاردێت بۆ خەمڵاندنی بەهای وەبەرهێنانێک بەپێی تەرخانکراوە نەقدییە پێشبینیکراوەکانی داهاتووی کە داشکێندراون بۆ بەهای کاتیی پاره."
+    ],
+    [
+     "سیاسەتی نەقدی",
+     "ئەو سیاسەتەی لەلایەن دەسەڵاتی نەقدیی وڵاتێکەوە دەگیرێتە بەر بۆ کاریگەریخستنە سەر بارودۆخی نەقدی و دارایی بە مەبەستی بەدەستهێنانی جێگیریی نرخ و ئامانجە ئابوورییەکان."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
+   "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T14:48: New York Fed President Williams says AI-driven inflation likely will require higher interest rates. The article's own text: Williams told CNBC in a live interview that AI is creating demand in the economy that is driving up prices. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu New York Federal Reserve President John Williams said Friday that artificial intelligence is creating demand in the economy that is driving up prices and likely will require higher interest rates . \"We're seeing a pretty significant and more persistent demand shock through the AI-related investments and spending, which is pushing up consumer and business prices quite a bit,\" he said during an appearance on CNBC's \" Squawk Box .\" \"I think that's going to lead to more inflationary pressures over the next couple of years.\" That sentiment puts Williams' views in line with some of his fellow policymakers such as Chicago Fed President Austan Goolsbee , who expressed similar sentiments in a CNBC interview Thursday. However, it puts him at odds with the White House, which believes that supply shocks such as those from the Iran war and tariffs are waning and should allow the Fed to relax its monetary policy stance. National Economic Council Director Kevin Hassett, preceding Williams on CNBC, suggested that Federal Open Market Committee members \"might be…",
+   "checked": {
+    "at": "2026-12-19T11:00:00+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "ref",
+   "title": "Monetary policy",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Monetary_policy",
+   "date": "2026-12-07",
+   "excerpt": "Monetary policy is the policy adopted by the monetary authority of a nation to affect monetary and other financial conditions to accomplish broader objectives like high employment and price stability. Further purposes of a monetary policy may be to contribute to economic stability or to maintain predictable exchange rates with other currencies. Today most central banks in developed countries conduct their monetary policy within an inflation targeting framework, whereas the monetary policies of most developing countries' central banks target some kind of a fixed exchange rate system. A third monetary policy strategy, targeting the money supply, was widely followed during the 1980s, but has diminished in popularity since then, though it is still the official strategy in a number of emerging economies.",
+   "checked": {
+    "at": "2026-12-19T11:00:01+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Japan hikes interest rates to highest level since 1995",
+   "url": "https://www.aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-18T08:44: Japan hikes interest rates to highest level since 1995. The article's own text: Bank of Japan lifts key rate to 1.5 percent amid AI boom and higher energy costs. x whatsapp-stroke copylink google Add Al Jazeera on Google info A Japanese flag flutters at the Bank of Japan headquarters in Tokyo, Japan [File: Shuji Kajiyama/AP Photo] By John Power Published On 18 Dec 2026 18 Dec 2026 Japan’s central bank has raised interest rates to their highest level in three decades as policymakers seek to keep a lid on inflation amid booming AI-related investment, a weak yen and elevated oil prices. The Bank of Japan (BOJ) raised its benchmark rate to 1.5 percent on Friday, its latest step to regularise monetary policy after decades of ultra-low borrowing costs. The BOJ voted 7-2 in favour of lifting the rate from 1.25 percent, following two 0.25 percentage-point hikes in September and June. The decision took Japan’s borrowing costs to their highest since April 1995, when the BOJ lowered its key rate from 1.75 percent to 1 percent. “Japan’s economy has recovered moderately, although some weakness has been seen in part, partly due to the impact of the situation in the Middle East,” the BOJ said in a statement explaining its decision. “Regarding the outlook, Japan’s economy is expected to continue growing moderately. This is because, although the impact of the situation in the Middle East is expected to push down economic activity, the economy is likely to be underpinned…",
+   "checked": {
+    "at": "2026-12-19T11:00:01+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.979 on 2026-12-18; change over 1 day: 0.16%; change over 1 week: 1.97%; change over 1 month: -1.72%; change over 1 year: 19.95%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T11:00:00+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-19",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 81.1, \"hold\": 16.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 59.0, \"hold\": 34.6, \"cut 25bp\": 4.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-19T11:00:00+00:00",
+    "status": 429
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
+   "url": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T15:02: The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?. The article's own text: The central bank's famous \"dot plot\" faces an uncertain future. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu One of the Federal Reserve's key guides for where it sees interest rates heading could be in for a major overhaul next year — if it manages to survive at all. The central bank's \"dot plot,\" a grid of individual officials' expectations for the future path of rates, routinely draws microscopic examination on Wall Street and beyond. But under new Fed Chairman Kevin Warsh , the projections face an uncertain future. Warsh is pursuing a broad rethinking of how the Fed communicates with the public, and he has argued that the plot can tie the hands of policymakers, locking them into long-term forecasts even when the reality on the ground is changing quickly. Since taking office in May, Warsh has declined to submit forecasts for the Summary of Economic Projections, the Fed's collection of predictions that includes the interest rate dots as well as outlooks for gross domestic product, inflation and the unemployment rate. The dot plot and the broader SEP face everything from subtle tweaks to moderate remakes to abolishment, depending on whose perspective is heard. \"I've been on the record for a…",
+   "checked": {
+    "at": "2026-12-19T11:00:01+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Discounted cash flow",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Discounted_cash_flow",
+   "date": "2026-12-04",
+   "excerpt": "The discounted cash flow (DCF) analysis, in financial analysis, is a method used to value a security, project, company, or asset, that incorporates the time value of money. Discounted cash flow analysis is widely used in investment finance, real estate development, corporate financial management, actuarial science, and patent valuation. Terminal value often represents a large share of total value and is highly sensitive to growth and discount rate assumptions. Enterprise DCF commonly uses free cash flow to the firm and a continuing value beyond the explicit forecast horizon. Used in industry as early as the 1800s, it was widely discussed in financial economics in the 1960s, and U.S. courts began employing the concept in the 1980s and 1990s.",
+   "checked": {
+    "at": "2026-12-19T11:00:02+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Measuring the Natural Rate of Interest",
+   "url": "https://doi.org/10.1162/003465303772815934",
+   "publisher": "The Review of Economics and Statistics",
+   "authors": [
+    "Thomas Laubach",
+    "John C. Williams"
+   ],
+   "date": "2003",
+   "cited_by": 1456,
+   "excerpt": "The natural rate of interest—the real interest rate consistent with output equaling its natural rate and stable inflation—plays a central role in macroeconomic theory and monetary policy. Estimation of the natural rate of interest, however, has received little attention. We apply the Kalman filter to estimate jointly time-varying natural rates of interest and output and trend growth. We find a close link between the natural rate of interest and the trend growth rate, as predicted by theory. Estimates of the natural rate of interest, however, are very imprecise and subject to considerable real-time measurement error.",
+   "checked": {
+    "at": "2026-12-19T11:00:02+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Measuring the natural rate of interest: International trends and determinants",
+   "url": "https://doi.org/10.1016/j.jinteco.2017.01.004",
+   "publisher": "Journal of International Economics",
+   "authors": [
+    "Kathryn Holston",
+    "Thomas Laubach",
+    "John C. Williams"
+   ],
+   "date": "2017",
+   "cited_by": 957,
+   "excerpt": "U.S. estimates of the natural rate of interest – the real short-term interest rate that would prevail absent transitory disturbances – have declined dramatically since the start of the global financial crisis. For example, estimates using the Laubach–Williams (2003) model indicate the natural rate in the United States fell to close to zero during the crisis and has remained there into 2016. Explanations for this decline include shifts in demographics, a slowdown in trend productivity growth, and global factors affecting real interest rates. This paper applies the Laubach–Williams methodology to the United States and three other advanced economies – Canada, the Euro Area, and the United Kingdom. We find that large declines in trend GDP growth and natural rates of interest have occurred over the past 25 years in all four economies. These country-by-country estimates are found to display a substantial amount of comovement over time, suggesting an important role for global factors in shaping trend growth and natural rates of interest.",
+   "checked": {
+    "at": "2026-12-19T11:00:02+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "US’s Bessent says the dollar’s reign will endure. Why he’s probably right",
+   "url": "https://www.aljazeera.com/economy/2026/12/18/uss-bessent-says-the-dollars-reign-will-endure-why-hes-probably-right?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-18T07:41: US’s Bessent says the dollar’s reign will endure. Why he’s probably right. The article's own text: The greenback still has no serious challenger, despite the efforts of Washington’s rivals. x whatsapp-stroke copylink google Add Al Jazeera on Google info US dollar banknotes are displayed on March 24, 2026 [File: Dado Ruvic/Reuters] By John Power Published On 18 Dec 2026 18 Dec 2026 While speaking on the sidelines of the G20 summit earlier this week, United States Treasury Secretary Scott Bessent expressed confidence that the dollar will still be the world’s dominant currency in 25 years. Even China’s AI models charge their customers in dollars, Bessent noted, arguing that “no one can keep up” with the US in global finance. As much as it might irk the US’s rivals, Bessent is almost certainly right. Despite the ambitions of rival power centres such as BRICS, the dollar’s position in global commerce and trade is unmatched – and deeply entrenched. It is true that the dollar’s dominance has declined in recent decades, a trend encouraged by the efforts of emerging economies to boost trade and payments in local currencies and alternatives such as the Chinese yuan. Much of the push has come from countries with difficult relations with Washington, such as China, Russia and Iran, each of which has been hit by US sanctions that exploit the centrality of the dollar to the global financial system. Between 1999 and 2026, the dollar’s share of central bank reserves dropped from 71 percent…",
+   "checked": {
+    "at": "2026-12-19T11:00:01+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Safety, Liquidity, and the Natural Rate of Interest",
+   "url": "https://doi.org/10.1353/eca.2017.0003",
+   "publisher": "Brookings Papers on Economic Activity",
+   "authors": [
+    "Marco Del Negro",
+    "Domenico Giannone",
+    "Marc Giannoni"
+   ],
+   "date": "2017",
+   "cited_by": 461,
+   "excerpt": "Why are interest rates so low in the Unites States? We find that they are low primarily because the premium for safety and liquidity has increased since the late 1990s, and to a lesser extent because economic growth has slowed. We reach this conclusion using two complementary perspectives: a flexible time series model of trends in Treasury and corporate yields, inflation, and long-term survey expectations; and a medium-scale dynamic stochastic general equilibrium model. We discuss the implications of this finding for the natural rate of interest.",
+   "checked": {
+    "at": "2026-12-19T11:00:02+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "news",
+   "title": "Goldman Sachs maps the state legislative calendars that could slow the data center boom",
+   "url": "https://cryptobriefing.com/goldman-sachs-state-legislation-data-centers/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-19",
+   "excerpt": "Headline published by Crypto Briefing on 2026-12-19T01:05: Goldman Sachs maps the state legislative calendars that could slow the data center boom. The article's own text: Goldman Sachs says about 45% of planned US data center capacity could face new state restrictions, but expects 28 GW of growth in 2027. The bank estimates about 45% of planned US data center capacity could face new restrictions but views the risk as a matter of timing. this.removeAttribute('data-copied'), 2000);\" class=\"w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors\" aria-label=\"Copy link\" > Follow on Google window.sevioads = window.sevioads || []; var sevioads_preferences = []; sevioads_preferences[0] = {}; sevioads_preferences[0].zone = \"01f21ccf-2092-46b1-9ac7-8c44cc782e0f\"; sevioads_preferences[0].adType = \"native\"; sevioads_preferences[0].inventoryId = \"c5700508-581b-472c-8fdd-a931cdbfc8e1\"; sevioads_preferences[0].accountId = \"1e47efc1-ec2d-4fca-a8b9-354e249e5095\"; sevioads.push(sevioads_preferences); Goldman Sachs has mapped the state legislative deadlines that could shape the US data center buildout. The bank’s conclusion: lawmakers may slow the boom, but they probably won’t stop it. By Goldman’s estimate, approximately 45% of planned US data center capacity could face new restrictions after recent elections. Texas is projected to represent around 25% of total planned capacity, so one state’s calendar carries a lot of weight. Get this story, and everything we publish, as JSON tagged by…",
+   "checked": {
+    "at": "2026-12-19T11:00:01+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "data",
+   "title": "USD/JPY — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-18",
+   "excerpt": "USD/JPY (JPY), source ECB reference rate · Frankfurter (close only): daily close 161.5 on 2026-12-18; change over 1 day: 0.19%; change over 1 week: 0.19%; change over 1 month: 0.96%; change over 1 year: 3.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T10:59:59+00:00",
+    "status": 200
+   },
+   "n": 13
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7301.33 on 2026-12-18; change over 1 day: 1.46%; change over 1 week: 3.33%; change over 1 month: -0.3%; change over 1 year: 8.63%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T10:59:59+00:00",
+    "status": 200
+   },
+   "n": 14
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.29 on 2026-12-18; change over 1 day: 0.23%; change over 1 week: 0.74%; change over 1 month: 2.34%; change over 1 year: 8.05%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T10:59:59+00:00",
+    "status": 200
+   },
+   "n": 15
+  }
+ ],
+ "words": 757,
+ "read_min": 4,
+ "check": {
+  "supported": 17,
+  "partial": 11,
+  "unsupported": 2,
+  "unchecked": 0,
+  "numbers": 4
+ },
+ "models": {
+  "gemini-3.5-flash": 1,
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
