@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Author: Omid Dabbaghchi Mokri
 """
 The Coin_Kurd study booklet (جزوه): Gemini turns the channel's subtitled videos into one coherent, illustrated
 Word booklet, one per language.

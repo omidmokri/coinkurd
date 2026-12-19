@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Author: Omid Dabbaghchi Mokri
 """
 Subtitles for the Coin_Kurd YouTube channel, made by Gemini from the free key pool (scripts/ai.py).
 

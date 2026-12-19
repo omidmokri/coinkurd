@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Author: Omid Dabbaghchi Mokri
 """Word files of the Coin_Kurd YouTube subtitles: one .docx per video, named by the video's published title.
 
 Reads the .srt tracks in data/yt-subs/<video id>/ (fa, ckb, en) for every video in data/yt-subs/done.json, looks
