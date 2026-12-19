@@ -217,7 +217,7 @@
       if (c && P.parseTF(c.tf)) n.tf = c.tf;
       if (c && TYPES.indexOf(c.type) >= 0) n.type = c.type;
       if (c && c.tp && typeof c.tp === 'object') n.tp = tpSane(c.tp);
-      if (c && Array.isArray(c.inds)) n.inds = c.inds.filter(function (x) { return x && (I.DEF[x.id] || LAYERS[x.id]); }).map(function (x) { var o = { id: x.id, p: I.DEF[x.id] ? I.params(x.id, x.p) : {}, u: typeof x.u === 'string' ? x.u.slice(0, 16) : P.uid(), off: !!x.off, st: saneSt(x.id, x.st) }, pn = P.Pine && x.pn ? P.Pine.sane(x.pn) : undefined; if (pn) o.pn = pn; if (x.pin === 'l' || x.pin === 'r' || x.pin === 'n') o.pin = x.pin; return o; });
+      if (c && Array.isArray(c.inds)) n.inds = c.inds.filter(function (x) { return x && (I.DEF[x.id] || LAYERS[x.id]); }).map(function (x) { var o = { id: x.id, p: I.DEF[x.id] ? I.params(x.id, x.p) : {}, u: typeof x.u === 'string' ? x.u.slice(0, 16) : P.uid(), off: !!x.off, st: saneSt(x.id, x.st) }, pn = P.Pine && x.pn ? P.Pine.sane(x.pn) : undefined; if (pn) o.pn = pn; if (x.pin === 'l' || x.pin === 'r' || x.pin === 'n') o.pin = x.pin; if (typeof x.pj === 'string' && x.pj) o.pj = x.pj.slice(0, 16); return o; });
       if (typeof c.ex === 'string' && ['coinbase', 'bybit', 'okx', 'kraken'].indexOf(c.ex) >= 0) n.ex = c.ex;
       var sg = stratSane(c && c.strat); if (sg) n.strat = sg;
       if (c && c.scale) n.scale = { mode: [0, 1, 2, 3].indexOf(c.scale.mode) >= 0 ? c.scale.mode : 0, auto: 1, inv: c.scale.inv ? 1 : 0 };  /* a manual price range is never stored, so a restored auto:0 would pin the series to the pane edge and the chart would look empty */
@@ -1333,25 +1333,27 @@
       m0.forEach(function (xs, k) { if (xs && xs[0] && ps0[k]) keep.sf[xs[0].u] = ps0[k].getStretchFactor(); });
     } catch (e) { keep = null; }
     this.clearInds();
-    var ch = this.chart, self = this, pane = 0, panes = [];
+    var ch = this.chart, self = this, pane = 0, panes = [], paneOf = {};
+    function newPane(x) { var k = x.pj && paneOf[x.pj] ? paneOf[x.pj] : ++pane; paneOf[x.u] = k; return k; }   /* «Move to → existing pane» (Omid Dabbaghchi Mokri) */
     this.cfg.inds.forEach(function (x) {
       var D = I.DEF[x.id]; if (!D || x.off) return;
       if (!visOn(x, self.cfg.tf)) { self.series[x.u] = { list: [], keys: [], def: D, x: x, pane: 0, hid: 1 }; return; }   /* Visibility: not drawn on this timeframe */
       if (D.ours && P.Pine && I.OURS && I.OURS.sceneOf) {          /* «our» indicators: everything the script's code drew, as TradingView draws it (pine.js) */
         var r = I.OURS.sceneOf(x.id, self.cfg.sym, self.cfg.tf, x.pn && x.pn.ov);
         if (r && r.sc) {
-          var pr = P.Pine.build(self, x, r.sc.d.ov === 0 || D.osc ? ++pane : 0, r.sc); pr.st = r.st; pr.spot = I.OURS.spot ? I.OURS.spot(self.cfg.sym) : '';
+          var pr = P.Pine.build(self, x, r.sc.d.ov === 0 || D.osc ? newPane(x) : 0, r.sc); pr.st = r.st; pr.spot = I.OURS.spot ? I.OURS.spot(self.cfg.sym) : '';
           if (pr.paneInfo) panes.push(pr.paneInfo);
           self.series[x.u] = pr; return;
         }
         self.series[x.u] = { list: [], keys: [], def: D, x: x, pane: 0, pend: r ? r.st : 'none' }; return;
       }
-      var pi = D.pane === true ? ++pane : 0, list = [], keys = [], ST = x.st || {};
+      var pi = D.pane === true ? newPane(x) : 0, list = [], keys = [], ST = x.st || {};
       D.plots.forEach(function (pl, j) {
         var key = pl[0], Q = plotSt(x, D, j), kind = pl[1] === 'hist' ? 'hist' : Q.t === 'mark' ? 'line' : Q.t, col = rgba(Q.c, Q.a / 100), s;
         var base = { priceLineVisible: false, lastValueVisible: st.look.indL === 'h' ? false : Q.lv != null ? !!Q.lv : pi > 0 && kind !== 'dots' && (!D.lastv || D.lastv.indexOf(key) >= 0), crosshairMarkerVisible: false, title: st.look.indL === 'nv' && !j ? indShort(x) : '', visible: !Q.h };
         if (D.pane === 'vol') { base.priceScaleId = 'v_' + x.u; base.lastValueVisible = false; }
         else if (pi === 0 && x.pin) base.priceScaleId = x.pin === 'n' ? 'pin_' + x.u : x.pin === 'l' ? 'left' : 'right';   /* «Pin to scale», as on TradingView */
+        else if (pi > 0 && x.pj && paneOf[x.pj] === pi && x.pin !== 'r') base.priceScaleId = x.pin === 'l' ? 'left' : 'pj_' + x.u;   /* joined another pane: its own scale, so neither squashes the other */
         if (kind === 'hist') s = ch.addSeries(LW.HistogramSeries, Object.assign(base, { color: 'rgba(148,163,184,.5)', priceFormat: x.id === 'vol' ? { type: 'volume' } : { type: 'price', precision: 2, minMove: 0.01 } }), pi);
         else s = ch.addSeries(LW.LineSeries, Object.assign(base, { color: col, lineWidth: Q.w, lineStyle: Q.d, lineVisible: kind !== 'dots' && !SHP[kind], lineType: kind === 'step' ? 1 : 0, pointMarkersVisible: (kind === 'dots' || Q.t === 'mark') && !SHP[kind], pointMarkersRadius: kind === 'dots' && x.id === 'fract' ? 2.6 : Math.max(1.6, Q.w + 0.4) }), pi);
         if (D.pane === 'vol') s.priceScale().applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
@@ -1395,7 +1397,7 @@
     if (keep && this._pmax == null) { try { var ps1 = ch.panes(), m1 = this.paneMap(), col1 = this._pcol || {}; if (keep.sf.main) ps1[0].setStretchFactor(keep.sf.main);
       m1.forEach(function (xs, k) { var f = xs && xs[0] && !col1[xs[0].u] && keep.sf[xs[0].u]; if (f && ps1[k]) ps1[k].setStretchFactor(f); }); } catch (e) { } }
     this._keepV = keep;
-    this.indSig = this.cfg.inds.map(function (x) { return x.id + JSON.stringify(x.p) + (x.off ? 0 : 1) + (x.st ? JSON.stringify(x.st) : '') + (x.pn ? JSON.stringify(x.pn) : '') + (x.pin || ''); }).join('|') + this.cfg.type;
+    this.indSig = this.cfg.inds.map(function (x) { return x.id + JSON.stringify(x.p) + (x.off ? 0 : 1) + (x.st ? JSON.stringify(x.st) : '') + (x.pn ? JSON.stringify(x.pn) : '') + (x.pin || '') + (x.pj ? '>' + x.pj : ''); }).join('|') + this.cfg.type;
   };
   Cell.prototype.indValues = function (x, bars) {
     if (!bars.length) return {};
@@ -1453,7 +1455,7 @@
   }
   Cell.prototype.renderInds = function (full, isNew) {
     ensureExt(this);
-    var sig = this.cfg.inds.map(function (x) { return x.id + JSON.stringify(x.p) + (x.off ? 0 : 1) + (x.st ? JSON.stringify(x.st) : '') + (x.pn ? JSON.stringify(x.pn) : '') + (x.pin || ''); }).join('|') + this.cfg.type;
+    var sig = this.cfg.inds.map(function (x) { return x.id + JSON.stringify(x.p) + (x.off ? 0 : 1) + (x.st ? JSON.stringify(x.st) : '') + (x.pn ? JSON.stringify(x.pn) : '') + (x.pin || '') + (x.pj ? '>' + x.pj : ''); }).join('|') + this.cfg.type;
     if (sig !== this.indSig) { this.buildInds(); full = true; }
     var self = this, bars = this.xform() ? this.disp : this.replay ? this.bars.slice(0, this.replay.i + 1) : this.bars, D = this.disp, n = bars.length, sec = this.tfSec();
     if (!n) return;
@@ -1698,11 +1700,20 @@
       if (Object.keys(V).length) S2.vis = V; else delete S2.vis;
       x.st = saneSt(x.id, S2); if (!x.st) delete x.st; cell.indsChanged();
     }
-    function mvPane(dir) {
-      var m2 = cell.paneMap(), G = [], a = pk - 1, b2 = a + dir; for (var q = 1; q < m2.length; q++) G.push(m2[q] || []);
-      if (a < 0 || b2 < 0 || b2 >= G.length) return; var t = G[a]; G[a] = G[b2]; G[b2] = t;
-      var inP = {}; G.forEach(function (g) { g.forEach(function (z) { inP[z.u] = 1; }); });
+    function regroup(G) {                               /* panes from top to bottom; the first indicator of each owns it, the rest join it */
+      G = G.filter(function (g) { return g.length; });
+      var inP = {}; G.forEach(function (g) { g.forEach(function (z, i) { inP[z.u] = 1; if (i) z.pj = g[0].u; else delete z.pj; }); });
       cell.cfg.inds = cell.cfg.inds.filter(function (z) { return !inP[z.u]; }).concat([].concat.apply([], G)); cell._pmax = null; cell.indsChanged();
+    }
+    function panes() { var m2 = cell.paneMap(), G = []; for (var q = 1; q < m2.length; q++) G.push((m2[q] || []).slice()); return G; }
+    function mvPane(dir) {                              /* «New pane above / below»: alone in a pane of its own */
+      var G = panes(), a = pk - 1; if (a < 0 || !G[a]) return;
+      if (G[a].length === 1) { var b2 = a + dir; if (b2 < 0 || b2 >= G.length) return; var t = G[a]; G[a] = G[b2]; G[b2] = t; return regroup(G); }
+      G[a] = G[a].filter(function (z) { return z !== x; }); G.splice(dir < 0 ? a : a + 1, 0, [x]); regroup(G);
+    }
+    function joinPane(dir) {                            /* «Existing pane above / below»: into that pane, beside what is there */
+      var G = panes(), a = pk - 1, b2 = a + dir; if (a < 0 || b2 < 0 || b2 >= G.length) return;
+      G[a] = G[a].filter(function (z) { return z !== x; }); G[b2].push(x); regroup(G);
     }
     function alert() {
       var id = ALIND[x.id], pr = { kind: 'ind' }, p = x.p || {};
@@ -1725,8 +1736,10 @@
         return { label: T({ r: 'pinR', l: 'pinL', n: 'pinN' }[k]), on: cur === k, act: function () { x.pin = k === main ? undefined : k; if (!x.pin) delete x.pin; cell.indsChanged(); cell.chart.applyOptions(allOpts(cell)); setTimeout(function () { cell.plgPos(); }, 120); } };
       }) } : null,
       pk > 0 ? { label: T('mvTo'), icon: '-', sub: [
-        { label: T('mvUp'), disabled: pk <= 1, act: function () { mvPane(-1); } },
-        { label: T('mvDn'), disabled: pk >= np, act: function () { mvPane(1); } }] } : null,
+        { label: T('mvExUp'), disabled: pk <= 1, act: function () { joinPane(-1); } },
+        { label: T('mvExDn'), disabled: pk >= np, act: function () { joinPane(1); } },
+        { label: T('mvUp'), disabled: pk <= 1 && grp.length < 2, act: function () { mvPane(-1); } },
+        { label: T('mvDn'), disabled: pk >= np && grp.length < 2, act: function () { mvPane(1); } }] } : null,
       { sep: 1 },
       { label: T('copy'), icon: 'copy', hint: 'Ctrl + C', act: function () { dClip = { ind: cloneInds([x])[0] }; toast(T('copied')); } },
       { label: T(x.off ? 'show' : 'hide'), icon: x.off ? 'eye' : 'eyeoff', act: function () { x.off = !x.off; cell.indsChanged(); } },
