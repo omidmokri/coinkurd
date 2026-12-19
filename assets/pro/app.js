@@ -1718,6 +1718,7 @@
     function alert() {
       var id = ALIND[x.id], pr = { kind: 'ind' }, p = x.p || {};
       if (id) { pr.ind = { id: id }; var ln = x.id === 'vol' ? p.ma : p.len; if (ln) pr.ind.len = ln; if (id === 'ma') pr.ind.ma = x.id; }
+      else if (!D.ours && D.plots && D.plots.length) pr.gen = x.u;      /* any other built-in indicator: its own plots (Omid Dabbaghchi Mokri) */
       if (P.alertDialog) P.alertDialog(cell, pr);
     }
     var np = cell.paneMap().length - 1, hasU = !!tfUnit(cell.cfg.tf), items = [
@@ -6043,6 +6044,7 @@
     T: T, LANG: function () { return LANG; }, RTL: RTL, loc: loc, esc: esc, h: h, $: $, $$: $$, ic: ic, toast: toast, modal: modal, closeModal: closeModal, ask: ask, confirm: confirmBox,
     menu: menu, closeMenu: closeMenu, wm: function (c) { setWatermark(c); }, paintTop: function () { paintTop(); }, on: on, emit: emit, st: function () { return st; }, save: save, cells: function () { return cells; }, active: active, setActive: setActive,
     applySym: applySym, symInfo: symInfo, fmtT: fmtT, fmtD: fmtD, tzLabel: tzLabel, panels: PANELS, setSide: setSide, DRAW: function () { return DRAW; }, mutate: mutate, removeDrawing: removeDrawing,
+    plotName: function (x, key) { var D = I.DEF[x.id] || { plots: [] }; return D.tvb ? TL(TVPN[x.id + '.' + key] || TVPN[key] || key) : D.plots.length === 1 ? T('in_' + x.id) : key; },   /* for the alert dialog (Omid Dabbaghchi Mokri) */
     goDate: goDate, tzOffset: tzOffset, indName: indName, tfLabel: tfLabel, download: download, SYM_RE: SYM_RE, debounce: debounce, symbolSearch: function (q, cb) { symbolSearch(q, cb); },
     indDialog: function (m) { indDialog(m); }, applyScript: function (id) { return applyScript(id); }, dropScript: function (id) { dropScript(id); }, floatBox: function (m) { floatBox(m); }, indSettings: function (c, x) { indSettings(c, x); }, chartSettings: function (t) { chartSettings(t); }, look: function () { return st.look; },
 
