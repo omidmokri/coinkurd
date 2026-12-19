@@ -1365,6 +1365,7 @@
         var base = { priceLineVisible: false, lastValueVisible: st.look.indL === 'h' ? false : Q.lv != null ? !!Q.lv : pi > 0 && kind !== 'dots' && (!D.lastv || D.lastv.indexOf(key) >= 0), crosshairMarkerVisible: false, title: st.look.indL === 'nv' && !j ? indShort(x) : '', visible: !Q.h };
         if (D.pane === 'vol') { base.priceScaleId = 'v_' + x.u; base.lastValueVisible = false; }
         else if (pi === 0 && (x.pin || x.pm === 'main')) base.priceScaleId = !x.pin || x.pin === 'n' ? 'pin_' + x.u : x.pin === 'l' ? 'left' : 'right';   /* «Pin to scale», as on TradingView */
+        else if (pi > 0 && x.pin && !(x.pj && paneOf[x.pj] === pi)) base.priceScaleId = x.pin === 'l' ? 'left' : x.pin === 'n' ? 'pin_' + x.u : 'right';   /* «Pin to scale» in a pane of its own (Omid Dabbaghchi Mokri) */
         else if (pi > 0 && x.pj && paneOf[x.pj] === pi && x.pin !== 'r') base.priceScaleId = x.pin === 'l' ? 'left' : 'pj_' + x.u;   /* joined another pane: its own scale, so neither squashes the other */
         if (kind === 'hist') s = ch.addSeries(LW.HistogramSeries, Object.assign(base, { color: 'rgba(148,163,184,.5)', priceFormat: x.id === 'vol' ? { type: 'volume' } : { type: 'price', precision: 2, minMove: 0.01 } }), pi);
         else s = ch.addSeries(LW.LineSeries, Object.assign(base, { color: col, lineWidth: Q.w, lineStyle: Q.d, lineVisible: kind !== 'dots' && !SHP[kind], lineType: kind === 'step' ? 1 : 0, pointMarkersVisible: (kind === 'dots' || Q.t === 'mark') && !SHP[kind], pointMarkersRadius: kind === 'dots' && x.id === 'fract' ? 2.6 : Math.max(1.6, Q.w + 0.4) }), pi);
@@ -1761,6 +1762,10 @@
         { label: T('mvExDn'), disabled: np < 1, act: function () { fromMain(true); } },
         { label: T('mvUp'), disabled: true },
         { label: T('mvDn'), act: function () { fromMain(false); } }] } : null,
+      pk > 0 && !D.ours && !D.pub && D.pane !== 'vol' ? { label: T('pinTo'), icon: '-', sub: ['r', 'l', 'n'].map(function (k) {   /* «Pin to scale» for an indicator in its pane, as on TradingView (Omid Dabbaghchi Mokri) */
+        var main = x.pj ? 'n' : st.look.pscale === 'left' ? 'l' : 'r', cur = x.pin || main;
+        return { label: T({ r: 'pinR', l: 'pinL', n: 'pinN' }[k]), on: cur === k, act: function () { x.pin = k === main ? undefined : k; if (!x.pin) delete x.pin; cell.indsChanged(); cell.chart.applyOptions(allOpts(cell)); setTimeout(function () { cell.plgPos(); }, 120); } };
+      }) } : null,
       pk > 0 ? { label: T('mvTo'), icon: '-', sub: [
         { label: T('mvExUp'), disabled: pk <= 1 && (D.ours || D.pub || D.pane === 'vol'), act: function () { joinPane(-1); } },
         { label: T('mvExDn'), disabled: pk >= np, act: function () { joinPane(1); } },
