@@ -559,7 +559,9 @@
     if (a.k === 'price') return PCT[a.c] ? T('c_' + a.c) + ' ' + a.v + '% (' + targets(a).map(function (v) { return fmtP(a.sym, v); }).join(' / ') + ')' : T('c_' + a.c) + ' ' + fmtP(a.sym, a.v);
     if (a.k === 'multi') return (a.spec && P.saText ? P.saText(a.spec) : T('multiAl') + ': ' + a.expr) + ' · ' + A.tfLabel(a.tf);
     if (a.k === 'draw') return T('dc_' + a.c) + ' · ' + T('t_' + a.dk) + (drawingOf(a) ? '' : ' (' + T('lineGone') + ')');
-    var x = a.ind, nm = T('ai_' + x.id) + (x.len ? ' (' + x.len + (x.len2 ? '/' + x.len2 : '') + ')' : '');
+    var x = a.ind;
+    if (x.id === 'gen') return (x.nm || x.def) + (x.kn && x.kn !== x.nm ? ' · ' + x.kn : '') + ' ' + T('c_' + a.c) + ' ' + (x.k2 ? x.k2n || x.k2 : A.loc ? A.loc(a.v) : a.v) + ' · ' + A.tfLabel(a.tf);
+    var nm = T('ai_' + x.id) + (x.len ? ' (' + x.len + (x.len2 ? '/' + x.len2 : '') + ')' : '');
     return nm + ' · ' + T('ac_' + x.id + '_' + a.c, { v: a.v }) + ' · ' + A.tfLabel(a.tf);
   }
   function fire(a, msg) {
@@ -634,6 +636,7 @@
   }
   function indSeries(a, bars) {
     var x = a.ind, I = P.ind;
+    if (x.id === 'gen') { if (!I.DEF[x.def]) return null; var gr = I.compute(x.def, bars, x.p || {}) || {}; return gr[x.k] ? { v: gr[x.k], ref: x.k2 ? gr[x.k2] : null } : null; }
     if (x.id === 'rsi') return { v: I.compute('rsi', bars, { len: x.len }).v };
     if (x.id === 'ma') { var m = I.compute(x.ma === 'sma' ? 'sma' : 'ema', bars, { len: x.len }).v; return { v: bars.map(function (b) { return b.c; }), ref: m }; }
     if (x.id === 'macd') { var r = I.compute('macd', bars, {}); return { v: r.macd, ref: r.signal }; }
@@ -649,6 +652,10 @@
     var s = indSeries(a, bars); if (!s) return false;
     var i = n - 1, j = n - 2, v1 = s.v[i], v0 = s.v[j], ok = P.ind.ok;
     if (!ok(v1) || !ok(v0)) return false;
+    if (a.ind.id === 'gen') {                       /* any built-in indicator: crossing, crossing up or down, greater or less than, a value or another plot */
+      var g1 = s.ref ? s.ref[i] : a.v, g0 = s.ref ? s.ref[j] : a.v; if (!ok(g1) || !ok(g0)) return false;
+      return a.c === 'up' ? v0 < g0 && v1 >= g1 : a.c === 'down' ? v0 > g0 && v1 <= g1 : a.c === 'cross' ? (v0 < g0 && v1 >= g1) || (v0 > g0 && v1 <= g1) : a.c === 'gt' ? v1 > g1 : v1 < g1;
+    }
     if (a.ind.id === 'rsi' || a.ind.id === 'stoch') { var L = a.v; return a.c === 'up' ? v0 < L && v1 >= L : a.c === 'down' ? v0 > L && v1 <= L : a.c === 'gt' ? v1 > L : v1 < L; }
     if (a.ind.id === 'st') return a.c === 'up' ? v0 > 0 && v1 < 0 : v0 < 0 && v1 > 0;          /* dir < 0: the line is under the price */
     if (a.ind.id === 'vol') return ok(s.ref[j]) && s.ref[j] > 0 && v1 >= a.v * s.ref[j] && !(v0 >= a.v * (s.ref[j - 1] || Infinity));
@@ -716,6 +723,8 @@
       '<label class="pm-field pm-len2"><span data-t="slowLen"></span><input class="pm-in" name="len2" type="number" min="3" max="400" value="21"></label>' +
       '<label class="pm-field pm-mat"><span data-t="maType"></span><select class="pm-in" name="ma"><option value="ema">EMA</option><option value="sma">SMA</option></select></label>' +
       '<label class="pm-field"><span data-t="cond"></span><select class="pm-in" name="ic"></select></label><label class="pm-field pm-lvl"><span class="pm-lvt"></span><input class="pm-in" name="lv" type="number" step="any" value="70"></label>' +
+      '<div class="pm-afg" hidden><label class="pm-field"><span data-t="gPlot"></span><select class="pm-in" name="gk"></select></label><label class="pm-field"><span data-t="cond"></span><select class="pm-in" name="gc"></select></label>' +
+      '<label class="pm-field"><span data-t="gTo"></span><select class="pm-in" name="gt"></select></label><label class="pm-field pm-gv"><span data-t="value"></span><input class="pm-in" name="gv" type="number" step="any" value="0"></label></div>' +
       '<label class="pm-field"><span data-t="tf"></span><select class="pm-in" name="tf"></select></label></div>' +
       '<div class="pm-af2"><label class="pm-field"><span data-t="trigger"></span><select class="pm-in" name="mode"></select></label>' +
       '<label class="pm-field"><span data-t="expires"></span><select class="pm-in" name="exp"></select></label></div>' +
@@ -741,6 +750,20 @@
       $('.pm-dnow', f).textContent = L0 ? T('lineNow', { p: L0[0] === L0[1] ? fmtP(sym, L0[0]) : fmtP(sym, L0[0]) + ' – ' + fmtP(sym, L0[1]) }) : T('lineEnded');
     }
     var IN = $('[name=ind]', f); ['rsi', 'ma', 'xma', 'macd', 'bb', 'st', 'stoch', 'vol'].forEach(function (x) { IN.appendChild(new Option(T('ai_' + x), x)); });
+    /* the chart's own built-in indicators, each with its own plots, as TradingView's alert dialog lists them (Omid Dabbaghchi Mokri) */
+    var GEN = {}; (cell.cfg.inds || []).forEach(function (x) { var D = P.ind.DEF[x.id]; if (!D || D.ours || !D.plots || !D.plots.length || x.off) return; GEN['g:' + x.u] = x; IN.appendChild(new Option(A.indName ? A.indName(x) : x.id, 'g:' + x.u)); });
+    function genUI() {
+      var x = GEN[IN.value], g = !!x; $('.pm-afg', f).hidden = !g;
+      ['.pm-len', '.pm-len2', '.pm-mat', '.pm-lvl'].forEach(function (s) { if (g) $(s, f).hidden = true; }); $('[name=ic]', f).parentNode.hidden = g;
+      if (!g) return;
+      var D = P.ind.DEF[x.id], GK = $('[name=gk]', f), GT = $('[name=gt]', f), GC = $('[name=gc]', f);
+      GK.innerHTML = ''; GT.innerHTML = ''; GC.innerHTML = '';
+      D.plots.forEach(function (pl) { GK.appendChild(new Option(A.plotName ? A.plotName(x, pl[0]) : pl[0], pl[0])); });
+      ['cross', 'up', 'down', 'gt', 'lt'].forEach(function (c) { GC.appendChild(new Option(T('c_' + c), c)); });
+      function tgt() { GT.innerHTML = ''; GT.appendChild(new Option(T('value'), '')); D.plots.forEach(function (pl) { if (pl[0] !== GK.value) GT.appendChild(new Option(A.plotName ? A.plotName(x, pl[0]) : pl[0], pl[0])); }); $('.pm-gv', f).hidden = !!GT.value; }
+      GK.onchange = tgt; GT.onchange = function () { $('.pm-gv', f).hidden = !!GT.value; }; tgt();
+      var lv = (D.levels || [])[0]; $('[name=gv]', f).value = lv != null ? lv : 0;
+    }
     var TF = $('[name=tf]', f); A.st().fav.concat([cell.cfg.tf]).filter(function (x, i, a) { return a.indexOf(x) === i && P.parseTF(x).sec >= 60; }).forEach(function (x) { TF.appendChild(new Option(A.tfLabel(x), x)); }); TF.value = P.parseTF(cell.cfg.tf).sec >= 60 ? cell.cfg.tf : '1h';
     var M = $('[name=mode]', f); MODES.forEach(function (m) { M.appendChild(new Option(T(MODE_T[m]), m)); });
     var EX = $('[name=exp]', f); [['0', 0], ['h', 3600e3], ['d', 86400e3], ['w', 7 * 86400e3], ['m', 30 * 86400e3]].forEach(function (x) { var o = new Option(T('exp_' + x[0]), String(x[1])); EX.appendChild(o); });
@@ -752,9 +775,10 @@
       $('.pm-lvt', f).textContent = T({ vol: 'volTimes' }[id] || 'level');
       $('[name=len]', f).value = LEN[id] || 14; if (LV[id]) $('[name=lv]', f).value = LV[id];
     }
-    IN.onchange = indUI;
+    IN.onchange = function () { indUI(); genUI(); };
     var PI = preset.ind; if (PI && (LEN[PI.id] != null || PI.id === 'macd')) IN.value = PI.id; indUI();   /* «Add alert on …» from an indicator's legend row (Omid Dabbaghchi Mokri) */
     if (PI && IN.value === PI.id) { if (PI.len && PI.id !== 'macd') $('[name=len]', f).value = PI.len; if (PI.ma) $('[name=ma]', f).value = PI.ma; }
+    if (preset.gen && GEN['g:' + preset.gen]) IN.value = 'g:' + preset.gen; genUI();
     function setKind(k) {
       kind = k; $$('.pm-seg button', f).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-k') === k); });
       $('.pm-afp', f).hidden = k !== 'price'; $('.pm-afi', f).hidden = k !== 'ind'; $('.pm-afd', f).hidden = k !== 'draw'; V.required = k === 'price'; priceUI();
@@ -774,11 +798,19 @@
         if (!dd || !levelsAt({ sym: sym, did: dd.id }, Date.now() / 1000)) { A.toast(T('lineEnded')); return; }
         a.c = $('[name=dc]', f).value; a.did = dd.id; a.dk = dd.k; a.px = last || null;
       } else {
+        var gx = GEN[IN.value];
+        if (gx) {                                         /* a built-in indicator of the chart: its plot against a value or another plot */
+          a.ind = { id: 'gen', def: gx.id, p: JSON.parse(JSON.stringify(gx.p || {})), k: $('[name=gk]', f).value, nm: String(A.indName ? A.indName(gx) : gx.id).slice(0, 60) };
+          var k2 = $('[name=gt]', f).value; if (k2) a.ind.k2 = k2; else { a.v = +$('[name=gv]', f).value; if (!isFinite(a.v)) { A.toast(T('badValue')); return; } }
+          a.ind.kn = String(A.plotName ? A.plotName(gx, a.ind.k) : a.ind.k).slice(0, 40); if (k2) a.ind.k2n = String(A.plotName ? A.plotName(gx, k2) : k2).slice(0, 40);
+          a.c = $('[name=gc]', f).value; a.tf = TF.value;
+        } else {
         var id = IN.value, len = Math.max(2, Math.min(400, Math.round(+$('[name=len]', f).value || 14)));
         a.ind = { id: id }; if (id !== 'macd') a.ind.len = len; if (id === 'ma') a.ind.ma = $('[name=ma]', f).value;
         if (id === 'xma') { a.ind.len2 = Math.max(3, Math.min(400, Math.round(+$('[name=len2]', f).value || 21))); if (a.ind.len2 <= len) { A.toast(T('fastSlowAl')); return; } }
         a.c = $('[name=ic]', f).value; a.tf = TF.value;
         if (LV[id]) { a.v = +$('[name=lv]', f).value; if (!(id === 'vol' ? a.v > 1 && a.v <= 50 : a.v >= 0 && a.v <= 100)) { A.toast(T('badValue')); return; } }
+        }
       }
       var wantNt = $('[name=nt]', f).checked, tg = kind === 'price' && !PCT[a.c] && $('[name=tg]', f).checked;
       A.closeModal(); addAlert(a); A.toast(T('alertSet', { c: P.pair(sym) + ' · ' + condText(a) }));
