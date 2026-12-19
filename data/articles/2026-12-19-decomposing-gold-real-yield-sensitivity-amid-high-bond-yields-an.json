@@ -1,0 +1,787 @@
+{
+ "slug": "2026-12-19-decomposing-gold-real-yield-sensitivity-amid-high-bond-yields-an",
+ "date": "2026-12-19",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-19T19:24:14+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "GOLD",
+  "US10Y",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-18",
+   "close": 3677.9,
+   "chg_1d": -1.52,
+   "chg_1w": -1.76,
+   "chg_1m": -1.71,
+   "chg_1y": -15.91,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 106.29,
+   "chg_1d": 0.23,
+   "chg_1w": 0.74,
+   "chg_1m": 2.34,
+   "chg_1y": 8.05,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-18",
+   "close": 4.979,
+   "chg_1d": 0.16,
+   "chg_1w": 1.97,
+   "chg_1m": -1.72,
+   "chg_1y": 19.95,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-17",
+   "close": 4.99,
+   "chg_1m": -0.11,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     6,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2
+    ],
+    [],
+    [
+     6
+    ],
+    [
+     6
+    ],
+    [],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     1,
+     3
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    1,
+    2
+   ],
+   [
+    2
+   ],
+   [
+    7
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    9
+   ],
+   [
+    13
+   ],
+   [
+    12
+   ]
+  ],
+  "terms": [
+   [
+    9
+   ],
+   [
+    8
+   ],
+   [
+    11,
+    12
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "4.979 - 4.25",
+      "result": "0.729",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "81.1 - 16.4",
+      "result": "64.7",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account size (USD)": 100000.0,
+       "hypothetical risk limit (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "3677.9 × 3 ÷ 100",
+      "result": "110.337",
+      "given": {
+       "hypothetical stop loss percentage (%)": 3.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "3677.9 - 110.337",
+      "result": "3567.563",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1000 ÷ 110.337",
+      "result": "9.063",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "9.063 × 3677.9",
+      "result": "33332.8077",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Decomposing Gold Real Yield Sensitivity Amid High Bond Yields and Physical Demand",
+   "dek": "Learn how institutional traders evaluate real yield elasticity, manage macroeconomic opportunity costs, and structure position sizes using volatility filters.",
+   "sections": [
+    {
+     "h": "Current Market Context: Five Percent Treasury Yields Versus Record Physical Gold Demand",
+     "t": [
+      "Macroeconomic pressures on non-yielding assets have intensified as the United States 10-year Treasury yield rose to 4.979 percent, reinforcing tight monetary conditions across sovereign debt markets.",
+      "This yield expansion reflects aggressive policy expectations. In the prediction markets on Kalshi, market participants assign an 81.1 percent probability to a 25-basis-point interest rate increase at the January 27, 2027 Federal Open Market Committee meeting, which would lift the policy rate above the current 4.0 to 4.25 percent target range. Implied odds also assign a 57.9 percent probability to another 25-basis-point increase on March 17, 2027.",
+      "Hawkish commentary from monetary authorities has catalyzed these shifts. New York Federal Reserve President John Williams stated that artificial intelligence investments represent a significant and persistent demand shock that increases consumer and business prices, likely requiring higher interest rates over the next couple of years. Williams' perspective aligns with Chicago Federal Reserve President Austan Goolsbee, conflicting with White House National Economic Council Director Kevin Hassett, who argued that supply shocks from tariffs and the Iran war are fading.",
+      "Sustained nominal yields have bolstered the US dollar index to 106.29. United States Treasury Secretary Scott Bessent noted that dollar primacy will endure over the next 25 years, pointing out that even China's AI models charge their customers in dollars. The dollar's share of central bank reserves dropped from 71 percent between 1999 and 2026 amid sanctions targeting China, Russia, and Iran.",
+      "Under these conditions, COMEX gold futures settled at $3,677.9 per ounce. Chinese gold demand reached a multi-year high, while Bitcoin tanked amid quantum security concerns."
+     ]
+    },
+    {
+     "h": "The Core Concept: Real Yield Elasticity and the Opportunity Cost of Capital",
+     "t": [
+      "In financial theory, the opportunity cost of an allocation represents the value of the most profitable alternative forgone when a mutually exclusive capital commitment is executed. Because opportunity cost incorporates both explicit expenses and implicit forgone yields, an investor who allocates capital to an asset with zero nominal yield forfeits the risk-free cash flows provided by sovereign debt instruments.",
+      "To determine the true carry drag of gold, market participants evaluate the real interest rate. Formally described by the Fisher equation, the real interest rate approximates the nominal interest rate minus the expected rate of inflation. When real interest rates are positive and high, sovereign bonds preserve purchasing power while paying coupon income, which increases the implicit penalty of holding physical bullion.",
+      "Real yield elasticity measures the proportional change in the price of gold relative to an absolute change in real bond yields. In textbook macroeconomics, this relationship is assumed to be linear: as real yields rise, gold prices decline symmetrically. However, institutional market microstructure demonstrates that real yield elasticity is dynamic and regime-dependent.",
+      "When physical demand accelerates due to systemic de-dollarization or banking instability, the price elasticity of gold relative to sovereign yields compresses. In this state, sovereign paper yields must expand significantly further to induce liquidation among physical bullion allocators, decoupling the metal from short-term interest rate shifts."
+     ]
+    },
+    {
+     "h": "What Research Says: Gibson Breakdown and Structural Regime Shifts",
+     "t": [
+      "Academic literature has examined popular narratives surrounding bullion and established that while the real price of gold is historically high and may revert to the mean, if prominent emerging markets increase their gold holdings, the real price of gold may rise even further from elevated levels.",
+      "Empirical modeling via Autoregressive Distributed Lag (ARDL) methods evaluated gold price determinants in Saudi Arabia, including interest rates, exchange rates, and consumer price indexes. The analysis discovered that gold is useful as a portfolio hedge and inflation hedge because it is not affected by the CPI, helping decrease risk during financial turmoil.",
+      "Econometric studies applying ARDL approaches with structural breaks evaluate short-run impacts on economic growth, finding that economic growth in Romania is negatively influenced by interest rates and positively influenced by exchange rates.",
+      "Research shows that Central Bank Digital Currency (CBDC) uncertainty and attention indices correlate positively with volatilities in foreign exchange markets, bond markets, VIX, and gold."
+     ]
+    },
+    {
+     "h": "Practical Application: Calculating Real Yield Beta and Entry Triggers",
+     "t": [
+      "A structural trading signal emerges when a divergence occurs between model-implied gold prices and spot market prices. If benchmark sovereign yields rise sharply while gold prices trade flat or advance, the real yield beta approaches zero. This divergence signifies that non-yield drivers, such as sovereign physical buying or foreign exchange reserve reallocation, are absorbing selling pressure.",
+      "To manage risk in a high-yield environment, a volatility-adjusted momentum filter can be applied before entering mean-reversion or breakout positions, confirming that nominal price momentum aligns with physical spot premiums offsetting futures market selling."
+     ]
+    },
+    {
+     "h": "Worked Example: Position Sizing Gold at $3,677.9 with a 4.979% 10-Year Yield",
+     "t": [
+      "To structure an institutional position, a trader evaluates the current market environment where the COMEX gold close is $3,677.9 per ounce and the US 10-year yield sits at 4.979 percent.",
+      "First, the trader measures the nominal spread between the 10-year Treasury yield and the upper bound of the Federal Reserve policy target range of 4.25 percent. The spread is calculated as 4.979 minus 4.25, which yields 0.729 percentage points.",
+      "Next, the trader evaluates the sentiment skew within Kalshi prediction markets for the January 27, 2027 meeting, where the probability of a 25-basis-point rate hike is 81.1 percent and the probability of an unchanged rate hold is 16.4 percent. The probability spread is 81.1 minus 16.4, resulting in a net hawkish bias of 64.7 percentage points.",
+      "The trader establishes risk parameters on a hypothetical account size of $100,000, limiting trade exposure to a hypothetical 1 percent total risk budget.",
+      "To account for market volatility around the $3,677.9 close, an invalidation stop distance is set at a hypothetical 3 percent below the entry price.",
+      "Subtracting this stop distance of $110.337 from the market close of $3,677.9 places the stop-loss order at exactly $3,567.563 per ounce.",
+      "Dividing the allocated risk capital of $1,000 by the risk distance of $110.337 per ounce dictates a maximum position size of 9.063 ounces of gold.",
+      "Multiplying the calculated volume of 9.063 ounces by the unit price of $3,677.9 establishes a total nominal exposure value of $33,332.8077."
+     ]
+    },
+    {
+     "h": "Risk Management Checklist and Common Model Breakdown Errors",
+     "t": [
+      "Operating in macro environments where yields reach 4.979 percent requires strict risk protocols. Monetary authorities like the Federal Reserve have signaled persistent demand shocks driven by artificial intelligence investments that likely will require higher interest rates.",
+      "Traders must constantly verify whether price deviations reflect structural physical buying or temporary derivative liquidity imbalances. Model failures occur primarily when analysts treat real yield beta as a constant coefficient rather than a regime-dependent parameter."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the current spread between the 10-year Treasury yield and central bank target rate bounds to determine policy carry pressure.",
+    "Evaluate prediction market implied probabilities for upcoming interest rate decisions to verify market hawkishness.",
+    "Monitor physical demand flows to observe market activity.",
+    "Define position sizing strictly using stop-loss distance in dollars divided into a predetermined risk budget before entering trades."
+   ],
+   "mistakes": [
+    "Using nominal Treasury yields without adjusting for inflation via the Fisher equation, leading to miscalculated opportunity costs.",
+    "Over-leveraging futures positions during periods of high policy uncertainty, ignoring that news shocks generate sharp volatility expansions.",
+    "Failing to account for structural breaks in macroeconomic data distributions following unexpected monetary shocks."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate",
+     "The rate of interest an investor receives after allowing for inflation, formally approximated by subtracting inflation from the nominal interest rate."
+    ],
+    [
+     "Opportunity Cost",
+     "The potential gain forgone from alternative options when capital is committed to a specific mutually exclusive choice."
+    ],
+    [
+     "Autoregressive Distributed Lag Model",
+     "An econometric model used to analyze short-run impacts between dependent and explanatory variables."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "تحلیل حساسیت بازده واقعی طلا در سایه بازده بالای اوراق قرضه و تقاضای فیزیکی",
+   "dek": "بیاموزید که معامله‌گران نهادی چگونه کشسانی بازده واقعی را ارزیابی می‌کنند، هزینه فرصت اقتصاد کلان را مدیریت می‌نمایند و اندازه موقعیت‌ها را با استفاده از فیلترهای نوسان ساختاردهی می‌کنند.",
+   "sections": [
+    {
+     "h": "بستر کنونی بازار: بازده پنج درصدی اوراق خزانه در برابر تقاضای بی‌سابقه برای طلای فیزیکی",
+     "t": [
+      "فشارهای اقتصاد کلان بر دارایی‌های بدون بازده (non-yielding) با رسیدن بازده اوراق ۱۰ ساله خزانه داری ایالات متحده به 4.979 درصد تشدید شده است؛ امری که موجب تقویت شرایط سخت‌گیرانه پولی در سراسر بازارهای بدهی حاکمیتی می‌شود.",
+      "این رشد بازدهی منعکس‌کننده انتظارات تهاجمی سیاست‌گذاری است. در بازارهای پیش‌بینی Kalshi، فعالان بازار احتمال 81.1 درصدی برای افزایش 25 نقطه پایه‌ای نرخ بهره در نشست ۲۷ ژانویه ۲۰۲۷ کمیته بازار آزاد فدرال قائل هستند که نرخ سیاست‌گذاری را به بالاتر از محدوده هدف فعلی یعنی 4.0 تا 4.25 درصد می‌رساند. احتمالات ضامنی نیز 57.9 درصد شانس برای یک افزایش 25 نقطه پایه‌ای دیگر در ۱۷ مارس ۲۰۲۷ در نظر گرفته‌اند.",
+      "اظهارات انقباضی (Hawkish) مقامات پولی شتاب‌دهنده این تغییرات بوده است. John Williams، رئیس فدرال رزرو نیویورک، اظهار داشت که سرمایه‌گذاری در حوزه هوش مصنوعی نشان‌دهنده یک شوک تقاضای پایدار و قابل‌توجه است که قیمت‌های مصرف‌کننده و کسب‌وکارها را افزایش می‌دهد و احتمالاً طی چند سال آینده مستلزم نرخ‌های بهره بالاتر خواهد بود. دیدگاه Williams با Austan Goolsbee، رئیس فدرال رزرو شیکاگو، همسو بوده اما با دیدگاه Kevin Hassett، مدیر شورای ملی اقتصادی کاخ سفید، که معتقد بود شوک‌های عرضه ناشی از تعرفه‌ها و جنگ ایران در حال فروکش است، مغایرت دارد.",
+      "تداوم بازدهی‌های اسمی، شاخص دلار آمریکا را به 106.29 تقویت کرده است. Scott Bessent، وزیر خزانه داری ایالات متحده، خاطرنشان کرد که برتری دلار طی ۲۵ سال آینده پایدار خواهد بود و اشاره کرد که حتی مدل‌های هوش مصنوعی چین نیز هزینه‌ها را بر حسب دلار از مشتریان خود دریافت می‌کنند. سهم دلار از ذخایر بانک‌های مرکزی میان سال‌های ۱۹۹۹ تا ۲۰۲۶ در میان تحریم‌های هدفمند علیه چین، روسیه و ایران از 71 درصد کاهش یافت.",
+      "در این شرایط، معاملات آتی طلای COMEX در قیمت $3,677.9 به ازای هر اونس بسته شد. تقاضای طلا در چین به بالاترین حد خود طی چند سال اخیر رسید، در حالی که Bitcoin در میان نگرانی‌های مربوط به امنیت کوانتومی سقوط کرد."
+     ]
+    },
+    {
+     "h": "مفهوم اصلی: کشسانی بازده واقعی و هزینه فرصت سرمایه",
+     "t": [
+      "در نظریه مالی، هزینه فرصت یک تخصیص، نشان‌دهنده ارزش سودآورترین جایگزینی است که هنگام اجرای یک تعهد سرمایه‌ای انحصاری از آن صرف‌نظر شده است. از آنجا که هزینه فرصت شامل هر دو هزینه‌های صریح و بازدهی‌های ضمنیِ ازدست‌رفته است، سرمایه‌گذاری که سرمایه خود را به دارایی با بازده اسمی صفر تخصیص می‌دهد، جریان‌های نقدی بدون ریسک ارائه شده توسط اوراق بدهی حاکمیتی را از دست می‌دهد.",
+      "برای تعیین کسر carry واقعی طلا، فعالان بازار نرخ بهره واقعی را ارزیابی می‌کنند. نرخ بهره واقعی که رسماً توسط معادله فیشر (Fisher) توصیف می‌شود، تقریبی از نرخ بهره اسمی منهای نرخ تورم انتظاری است. هنگامی که نرخ‌های بهره واقعی مثبت و بالا هستند، اوراق قرضه حاکمیتی ضمن پرداخت سود کوپن، قدرت خرید را حفظ می‌کنند که این امر جریمه ضمنی نگهداری شمش فیزیکی طلا را افزایش می‌دهد.",
+      "کشسانی بازده واقعی، تغییر نسبی قیمت طلا را نسبت به تغییر مطلق در بازده واقعی اوراق قرضه اندازه‌گیری می‌کند. در اقتصاد کلان کتاب‌های درسی، فرض بر این است که این رابطه خطی است: با افزایش بازده واقعی، قیمت طلا به صورت متقارن کاهش می‌یابد. با این حال، ریزساختار بازار نهادی نشان می‌دهد که کشسانی بازده واقعی، پویا و وابسته به رژیم بازار است.",
+      "هنگامی که تقاضای فیزیکی به دلیل دلارزدایی سیستماتیک یا بی‌ثباتی بانکی شتاب می‌گیرد، کشسانی قیمتی طلا نسبت به بازده اوراق حاکمیتی فشرده می‌شود. در این حالت، بازده اوراق کاغذی حاکمیتی باید به میزان بسیار بیشتری رشد کند تا تخصیص‌دهندگان شمش فیزیکی را وادار به نقد کردن دارایی‌هایشان کند، که این امر فلز گرانبها را از تغییرات کوتاه‌مدت نرخ بهره جدا (decouple) می‌سازد."
+     ]
+    },
+    {
+     "h": "یافته‌های پژوهش‌ها: فروپاشی گیبسون و تغییرات ساختاری رژیم بازار",
+     "t": [
+      "ادبیات دانشگاهی روایت‌های رایج پیرامون شمش طلا را مورد بررسی قرار داده و نشان داده است که اگرچه قیمت واقعی طلا از نظر تاریخی بالا است و ممکن است به میانگین خود بازگردد، اما اگر بازارهای نوظهور برجسته دارایی‌های طلای خود را افزایش دهند، قیمت واقعی طلا ممکن است از سطوح بالادست فعلی نیز فراتر رود.",
+      "مدل‌سازی تجربی از طریق روش‌های وقفه توزیعی خودرگرسیون (ARDL)، عوامل تعیین‌کننده قیمت طلا در عربستان سعودی از جمله نرخ بهره، نرخ ارز و شاخص قیمت مصرف‌کننده را ارزیابی کرد. این تحلیل نشان داد که طلا به عنوان یک ابزار پوشش ریسک (hedge) سبد دارایی و پوشش تورمی مفید است زیرا تحت تأثیر CPI قرار نمی‌گیرد و به کاهش ریسک در طول آشفتگی‌های مالی کمک می‌کند.",
+      "مطالعات اقتصادسنجی با به کارگیری رویکردهای ARDL همراه با شکست‌های ساختاری، تأثیرات کوتاه‌مدت بر رشد اقتصادی را ارزیابی کرده و دریافتند که رشد اقتصادی در رومانی به شدت تحت تأثیر منفی نرخ بهره و تأثیر مثبت نرخ ارز قرار دارد.",
+      "پژوهش‌ها نشان می‌دهد که شاخص‌های عدم قطعیت و توجه به ارز دیجیتال بانک مرکزی (CBDC) همبستگی مثبتی با نوسانات در بازارهای ارز، بازارهای اوراق قرضه، شاخص VIX و طلا دارند."
+     ]
+    },
+    {
+     "h": "کاربرد عملی: محاسبه بتای بازده واقعی و تریگرهای ورود",
+     "t": [
+      "یک سیگنال معاملاتی ساختاری زمانی ظاهر می‌شود که واگرایی میان قیمت‌های طلای استخراج‌شده از مدل و قیمت‌های بازار نقدی (spot) رخ دهد. اگر بازده اوراق قرضه شاخص حاکمیتی به شدت افزایش یابد در حالی که قیمت طلا بدون تغییر معامله شود یا رشد کند، بتای بازده واقعی به سمت صفر حرکت می‌کند. این واگرایی نشان می‌دهد که محرک‌های غیر بازدهی، مانند خریدهای فیزیکی حاکمیتی یا بازتخصیص ذخایر ارزی، در حال جذب فشار فروش هستند.",
+      "برای مدیریت ریسک در یک محیط با بازدهی بالا، می‌توان یک فیلتر مومنتوم تعدیل‌شده با نوسان را قبل از ورود به موقعیت‌های بازگشت به میانگین (mean-reversion) یا شکست (breakout) اعمال کرد، تا تایید شود مومنتوم قیمت اسمی با پرمیوم‌های نقدی فیزیکی که فشار فروش بازار آتی را خنثی می‌کنند، همسو است."
+     ]
+    },
+    {
+     "h": "نمونه کاربردی: اندازه‌گیری موقعیت طلا در $3,677.9 با بازده ۱۰ ساله 4.979%",
+     "t": [
+      "برای ساختاردهی به یک موقعیت نهادی، معامله‌گر محیط فعلی بازار را که در آن قیمت پایانی طلای COMEX برابر با $3,677.9 به ازای هر اونس و بازده ۱۰ ساله ایالات متحده در 4.979 درصد قرار دارد، ارزیابی می‌کند.",
+      "نخست، معامله‌گر اسپرد اسمی بین بازده اوراق ۱۰ ساله خزانه و حد بالای محدوده هدف سیاست‌گذاری فدرال رزرو یعنی 4.25 درصد را اندازه‌گیری می‌کند. اسپرد از کسر 4.25 از 4.979 محاسبه می‌شود که 0.729 درصد را به دست می‌دهد.",
+      "سپس، معامله‌گر تورش سوگیری (skew) احساسات را در بازارهای پیش‌بینی Kalshi برای نشست ۲۷ ژانویه ۲۰۲۷ ارزیابی می‌کند، جایی که احتمال افزایش 25 نقطه پایه‌ای نرخ بهره 81.1 درصد و احتمال عدم تغییر نرخ بهره 16.4 درصد است. اسپرد احتمالات برابر با 81.1 منهای 16.4 است که منجر به تورش خالص انقباضی (hawkish) به میزان 64.7 درصد می‌شود.",
+      "معامله‌گر پارامترهای ریسک را بر روی یک حساب فرضی به ارزش $100,000 تعیین می‌کند و ریسک معامله را به یک بودجه ریسک کل فرضی 1 درصدی محدود می‌سازد.",
+      "برای در نظر گرفتن نوسانات بازار حول قیمت پایانی $3,677.9، فاصله حد زیان بی‌اعتبارکننده (invalidation stop) بر روی یک مقدار فرضی 3 درصد پایین‌تر از قیمت ورود تنظیم می‌شود.",
+      "کم کردن این فاصله حد زیان $110.337 از قیمت پایانی بازار یعنی $3,677.9، سفارش stop-loss را دقیقاً در $3,567.563 به ازای هر اونس قرار می‌دهد.",
+      "تقسیم سرمایه ریسک تخصیص‌یافته $1,000 بر فاصله ریسک $110.337 به ازای هر اونس، حداکثر حجم موقعیت را 9.063 اونس طلا تعیین می‌کند.",
+      "ضرب حجم محاسبه‌شده 9.063 اونس در قیمت واحد $3,677.9، ارزش کل مواجهه اسمی (nominal exposure) را $33,332.8077 تعیین می‌کند."
+     ]
+    },
+    {
+     "h": "چک‌لیست مدیریت ریسک و خطاهای رایج در ناکارآمدی مدل",
+     "t": [
+      "فعالیت در محیط‌های کلان که در آن بازدهی‌ها به 4.979 درصد می‌رسند، مستلزم پروتکل‌های ریسک سخت‌گیرانه است. مقامات پولی مانند فدرال رزرو سیگنال‌هایی مبنی بر شوک‌های تقاضای پایدار ناشی از سرمایه‌گذاری در هوش مصنوعی ارسال کرده‌اند که احتمالاً مستلزم نرخ‌های بهره بالاتر خواهد بود.",
+      "معامله‌گران باید به طور مداوم بررسی کنند که آیا انحرافات قیمت منعکس‌کننده خرید فیزیکی ساختاری است یا عدم تعادل موقت نقدینگی در بازار مشتقه. شکست‌های مدلی عمدتاً زمانی رخ می‌دهند که تحلیل‌گران با بتای بازده واقعی به عنوان یک ضریب ثابت رفتار می‌کنند نه یک پارامتر وابسته به رژیم بازار."
+     ]
+    }
+   ],
+   "checklist": [
+    "اسپرد فعلی بین بازده اوراق ۱۰ ساله خزانه و کران‌های نرخ هدف بانک مرکزی را محاسبه کنید تا فشار carry سیاست‌گذاری را تعیین نمایید.",
+    "احتمالات ضمنی بازار پیش‌بینی را برای تصمیمات آتی نرخ بهره ارزیابی کنید تا میزان سخت‌گیری (hawkishness) بازار تایید شود.",
+    "جریان‌های تقاضای فیزیکی را برای مشاهده فعالیت‌های بازار زیر نظر بگیرید.",
+    "اندازه موقعیت را قبل از ورود به معاملات، دقیقاً با استفاده از فاصله حد زیان (stop-loss) به دلار تقسیم بر بودجه ریسک از پیش تعیین‌شده تعریف کنید."
+   ],
+   "mistakes": [
+    "استفاده از بازده اسمی اوراق خزانه بدون تعدیل تورم از طریق معادله فیشر، که منجر به محاسبه نادرست هزینه‌های فرصت می‌شود.",
+    "اهرم‌گیری بیش از حد در موقعیت‌های آتی (futures) در دوره‌های عدم قطعیت شدید سیاست‌گذاری، با نادیده گرفتن این که شوک‌های خبری باعث گسترش شدید نوسانات می‌شوند.",
+    "عدم در نظر گرفتن شکست‌های ساختاری در توزیع داده‌های اقتصاد کلان پس از شوک‌های غیرمنتظره پولی."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate",
+     "نرخ بهره‌ای که سرمایه‌گذار پس از کسر تورم دریافت می‌کند و رسماً با کسر تورم از نرخ بهره اسمی تقریب زده می‌شود."
+    ],
+    [
+     "Opportunity Cost",
+     "سود بالقوه از‌دست‌رفته از گزینه‌های جایگزین، زمانی که سرمایه به یک انتخاب انحصاری خاص تخصیص می‌یابد."
+    ],
+    [
+     "Autoregressive Distributed Lag Model",
+     "یک مدل اقتصادسنجی که برای تحلیل تأثیرات کوتاه‌مدت بین متغیرهای وابسته و توضیحی استفاده می‌شود."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیكردنەوەی هەستیاریی داڕمانی گەشەی ڕاستەقینەی زێڕ لە نێوان سوودی بەرزی قەواڵەکان و داواکاریی فیزیكیدا",
+   "dek": "فێربە چۆن بازرگانانی دامەزراوەیی نەرمیی گەشەی ڕاستەقینە هەڵدەسەنگێنن، تێچووی دەرفەتی ئابووریی گەورە بەڕێوەدەبەن، و قەبارەی پۆزسیۆنەکان بەبەکارهێنانی فلتەرەکانی جێگیریی نرخ (volatility) ڕێکدەخەن.",
+   "sections": [
+    {
+     "h": "دەقێ وەرزی بازاڕی ئێستا: ٥ لەسەدی سوودی قەواڵەکانی گەنجینە لە بەرامبەر ڕیکۆردی داواکاریی فیزیکیی زێڕدا",
+     "t": [
+      "فشارە ئابوورییە گەورەکان لەسەر ئەو سەرمایانەی داهاتیان نییە زیاتر بوون، لە کاتێکدا سوودی قەواڵەکانی ۱۰ ساڵەی گەنجینەی ویلایەتە یەکگرتووەکان بۆ 4.979 لەسەد بەرزبووەتەوە، ئەمەش مەرجە داراییە توندەکانی لە سەرجەم بازاڕەکانی قەرزی سەروەریدا بەهێزتر کردووە.",
+      "ئەم فراوانبوونەی سوود ڕەنگدانەوەی پێشبینییە توندەکانی سیاسەتی داراییە. لە بازاڕەکانی پێشبینی لەسەر Kalshi، بەشداربووانی بازاڕ ئەگەری 81.1 لەسەد دیاری دەکەن بۆ زیادکردنی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانونی دووەمی 2027ی کۆمیتەی بازاڕی کراوەی فیدراڵی، کە ئەوەش ڕێژەی سیاسەتی دارایی بەرز دەکاتەوە بۆ سەرووی مەودای ئامانجی ئێستای 4.0 بۆ 4.25 لەسەد. هەروەها ئەگەرە ناڕاستەوخۆکان 57.9 لەسەد ئەگەر دیاری دەکەن بۆ زیادکردنێکی تری 25 خاڵی بنەڕەتی لە 17ی ئاداری 2027.",
+      "لێدوانە توندەکانی دەسەڵاتدارانی دارایی ئەم گۆڕانکارییانەی خێراتر کردووە. سەرۆکی بانکی فیدراڵی نیویۆرک John Williams ڕایگەیاند کە وەبەرهێنان لە ژیریی دەستکرددا نوێنەرایەتی شۆکێکی داواکاریی گەورە و بەردەوام دەکات کە نرخەکانی بەکاربەر و بازرگانی بەرز دەکاتەوە، کە ڕەنگە پێویستی بە ڕێژەی سوودی بەرزتر بێت لە یەک دوو ساڵی داهاتوودا. تێڕوانینەکەی Williams لەگەڵ سەرۆکی بانکی فیدراڵی شیکاگۆ Austan Goolsbee یەکدەگرێتەوە، بەڵام دژبەری بۆچوونی بەڕێوەبەری ئەنجومەنی ئابووریی نیشتمانیی کۆشکی سپی Kevin Hassettە، کە بانگەشەی ئەوەی دەکرد شۆکەکانی خستنەڕوو لە باجە گومرگییەکان و جەنگی ئێرانەوە ڕوو لە کەمبوونەوەن.",
+      "بەردەوامیی سوودە ناویەکان پاشکۆی دۆلاری ئەمریکی بۆ 106.29 بەهێز کردووە. وەزیری گەنجینەی ویلایەتە یەکگرتووەکان Scott Bessent ئاماژەی بەوەدا کە سەردەستەیی دۆلار لە 25 ساڵی داهاتوودا بەردەوام دەبێت، و باسی لەوە کرد کە تەنانەت مۆدێلەکانی AIی چینیش تێچوو لە بەکاربەرەکانیان بە دۆلار وەردەگرن. پشکی دۆلار لە یەدەگی بانکە ناوەندییەکان لە نێوان ساڵانی 1999 و 2026 لە 71 لەسەد کەمی کردووە لە نێوەندی سزاکاندا کە چین، ڕووسیا، و ئێرانیان کردووەتە ئامانج.",
+      "لە ژێر ئەم مەرجانەدا، گرێبەستەکانی داهاتووی زێڕی COMEX لەسەر $3,677.9 بۆ هەر ئۆنسەیەک جێگیر بوون. داواکاریی زێڕی چینی گەیشتە بەرزترین ئاستی چەندین ساڵەی خۆی، لە کاتێکدا Bitcoin بەهۆی نیگەرانییەکانی ئاسایشی کوانتۆمەوە بەشێوەیەکی بەرچاو دابەزی."
+     ]
+    },
+    {
+     "h": "چەمکی سەرەکی: نەرمیی گەشەی ڕاستەقینە و تێچووی دەرفەتی سەرمایە",
+     "t": [
+      "لە تیۆریی داراییدا، تێچووی دەرفەت بۆ تەرخانکردنێک بریتییە لە بەهای بەسوودترین بەدیل کە لەدەست دراوە کاتێک پابەندبوونی سەرمایەی تایبەت جێبەجێ دەکرێت. چونکە تێچووی دەرفەت هەردوو خەرجییە ئاشکراکان و سوودە لەدەستچووە ناڕاستەوخۆکان دەگرێتەوە، ئەو وەبەرهێنەرەی سەرمایە تەرخان دەکات بۆ داراییەک بە سوودی ناویی سفر، دەستبەرداری تێپەڕبوونی نەقدی بێ مەترسی دەبێت کە لەلایەن ئامرازەکانی قەرزی سەروەرییەوە دابین دەکرێن.",
+      "بۆ دیاریکردنی بارگرانیی ڕاستەقینەی ڕاگرتنی زێڕ، بەشداربووانی بازاڕ هەڵسەنگاندن بۆ ڕێژەی سوودی ڕاستەقینە دەکەن. کە بە شێوەیەکی فەرمی بە هاوکێشەی Fisher پێناسە دەکرێت، ڕێژەی سوودی ڕاستەقینە نزیکەی یەکسانە بە ڕێژەی سوودی ناوی منهای ڕێژەی پێشبینیکراوی هەڵئاوسان. کاتێک ڕێژەی سوودی ڕاستەقینە ئەرێنی و بەرز دەبێت، قەواڵە سەروەرییەکان توانای کڕین دەپارێزن لە کاتێکدا داهاتی کۆپۆن دەدەن، کە ئەمەش سزای ناڕاستەوخۆی ڕاگرتنی زێڕی فیزیکی زیاتر دەکات.",
+      "نەرمیی گەشەی ڕاستەقینە پێوەری گۆڕانکاریی ڕێژەیییە لە نرخی زێڕدا بە بەراورد بە گۆڕانکاریی ڕەها لە سوودی ڕاستەقینەی قەواڵەکاندا. لە ئابووریی گەورەی پڕۆگرامەکانی خوێندندا، وەها دابەنرێت کە ئەم پەیوەندییە هێڵییە: بە بەرزبوونەوەی سوودی ڕاستەقینە، نرخەکانی زێڕ بە شێوەیەکی هاوتەریب کەمدەبنەوە. بەڵام میکانیزمی پێکهاتەی بازاڕی دامەزراوەیی دەریدەخات کە نەرمیی گەشەی ڕاستەقینە داینامیکییە و بەپێی ڕژێمی بازاڕ دەگۆڕێت.",
+      "کاتێک داواکاریی فیزیکی خێراتر دەبێت بەهۆی نەهێشتنی سیستەمیی دۆلار یان ناڕەحەتیی سیستەمی بانکی، نەرمیی نرخی زێڕ بە بەراورد بە سوودی سەروەری دەپەستێورێت. لەم دۆخەدا، دەبێت سوودی کاغەزە سەروەرییەکان زۆر زیاتر فراوان ببێت بۆ ئەوەی وەبەرهێنەرانی زێڕی فیزیکی هان بدات بەرەو لەناوکردنی پۆزسیۆنەکانیان، ئەمەش فڵزەکە لە گۆڕانکارییەکانی ڕێژەی سوودی کورتخایەن دادەبڕێت."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەڵێن: تێکچوونی Gibson و گۆڕانکارییە پێکهاتەیییەکانی ڕژێم",
+     "t": [
+      "ئەدەبیاتی ئەکادیمی پێداچوونەوەیان بۆ چیرۆکە باوەکانی دەوروبەری زێڕ کردووە و سەلماندوویانە کە ئەگەرچی نرخی ڕاستەقینەی زێڕ لە ئاستێکی مێژوویی بەرزدایە و ڕەنگە بگەڕێتەوە بۆ تێکڕاکەی، بەڵام ئەگەر بازاڕە تازەپێگەیشتووە دیارەکان پشکەکانی زێڕیان زیاتر بکەن، ڕەنگە نرخی ڕاستەقینەی زێڕ زیاتریش بەرز بێتەوە لە ئاستە بەرزەکانی ئێستایەوە.",
+      "مۆدێلکردنی ئەزموونی لە ڕێگەی ڕێگەەکانی Autoregressive Distributed Lag (ARDL) هەڵسەنگاندنی بۆ دیاریکەرەکانی نرخی زێڕ لە عەرەبستانی سعودی کردووە، لەوانە ڕێژەی سوود، ڕێژەی ئاڵوگۆڕی دراو، و پاشکۆکانی نرخی بەکاربەر. شیکارییەکە دەرخەری ئەوە بوو کە زێڕ وەک پەرژینی پۆرتفۆلیۆ و پەرژینی هەڵئاوسان بەسوودە چونکە لەژێر کاریگەری CPIدا نییە، کە یارمەتیدەرە بۆ کەمتکردنەوەی مەترسی لە کاتی تێکچوونی داراییدا.",
+      "توێژینەوە ئابوورییە پێوەرەکان کە ڕێگەکانی ARDL لەگەڵ شکانە پێکهاتەیییەکان بەکاردێنن، هەڵسەنگاندن بۆ کاریگەرییە کورتخایەنەکان لەسەر گەشەی ئابووری دەکەن، و دەردەکەوێت کە گەشەی ئابووری لە ڕۆمانیا بە شێوەیەکی نەرێنی لەژێر کاریگەری ڕێژەی سووددایە و بە شێوەیەکی ئەرێنی لەژێر کاریگەری ڕێژەی ئاڵوگۆڕی دراودایە.",
+      "توێژینەوەکان دەری دەخەن کە نادڵنیایی و پاشکۆکانی سەرنجی دراوی دیجیتاڵیی بانکی ناوەندی (CBDC) پەیوەندیی ئەرێنییان لەگەڵ جێگیریی نرخەکان لە بازاڕەکانی ئاڵوگۆڕی دراوی بیانی، بازاڕەکانی قەواڵە، VIX، و زێڕدا هەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی کرداری: هەژمارکردنی بێتا لە گەشەی ڕاستەقینە و هاندەرەکانی چوونه‌ژووره‌وه‌",
+     "t": [
+      "سیگناڵێکی بازرگانیی پێکهاتەیی دەردەکەوێت کاتێک جیاوازی لە نێوان نرخەکانی زێڕی مۆدێلکراو و نرخەکانی بازاڕی نەقد (spot) دروست دەبێت. ئەگەر سوودی قەواڵە سەروەرییە پێوەرەکان بە شێوەیەکی توند بەرز ببنەوە لە کاتێکدا نرخەکانی زێڕ بە جێگیری بمێننەوە یان بچنە پێشەوە، بێتای گەشەی ڕاستەقینە لە صفر نزیک دەبێتەوە. ئەم جیاوازییە ئاماژەیە بۆ ئەوەی کە هۆکارەکانی دەرەوەی سوود، وەک کڕینی فیزیکیی سەروەری یان دووبارە تەرخانکردنەوەی یەدەگی دراوی بیانی، فشاری فروش دەمژن.",
+      "بۆ بەڕێوەبردنی مەترسی لە ژینگەیەکی سوودی بەرزدا، فلتەرێکی مۆمێنتۆمی ڕێکخراو بە جێگیریی نرخ دەکرێت جێبەجێ بکرێت پێش چوونه‌ژووره‌وه‌ بۆ پۆزسیۆنەکانی گەڕانەوە بۆ تێکڕا یان شکان، بۆ پشتڕاستکردنەوەی ئەوەی کە مۆمێنتۆمی نرخی ناوی لەگەڵ پاداشتەکانی spotی فیزیکی یەکدەگرێتەوە کە فشاری فرۆشتنی بازاڕی گرێبەستەکانی داهاتوو هاوسەنگ دەکەنەوە."
+     ]
+    },
+    {
+     "h": "نموونەی ئەنجامدراو: دیاریکردنی قەبارەی پۆزسیۆنی زێڕ لە $3,677.9 لەگەڵ سوودی 4.979%ی ۱۰ ساڵە",
+     "t": [
+      "بۆ ڕێکخستنی پۆزسیۆنێکی دامەزراوەیی، بازرگانێک هەڵسەنگاندن بۆ ژینگەی بازاڕی ئێستا دەکات کە تێیدا داخستنی زێڕی COMEX بریتییە لە $3,677.9 بۆ هر ئۆنسەیەک و سوودی ۱۰ ساڵەی ئەمریکا لە 4.979 لەسەددایە.",
+      "یەکەم، بازرگانەکە جیاوازیی ناوی لە نێوان سوودی ۱۰ ساڵەی گەنجینە و ئاستی سەرووی مەودای ئامانجی سیاسەتی بانکی فیدراڵی کە 4.25 لەسەدە دەپێوێت. جیاوازییەکە بە دەرکردنی 4.25 لە 4.979 هەژمار دەکرێت، کە 0.729 خاڵی سەدی بەدەستەوە دەدات.",
+      "دواتر، بازرگانەکە هەڵسەنگاندن بۆ لادانی هەست لە بازاڕەکانی پێشبینیی Kalshi دەکات بۆ کۆبوونەوەی 27ی کانونی دووەمی 2027، کە تێیدا ئەگەری بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی 81.1 لەسەدە و ئەگەری نەگۆڕینی ڕێژەکە 16.4 لەسەدە. جیاوازیی ئەگەرەکان بریتییە لە 81.1 منهای 16.4، کە لادانێکی توندی پاک لە 64.7 خاڵی سەدی لێکەوتەوە.",
+      "بازرگانەکە پارامەترەکانی مەترسی لەسەر قەبارەی هەژمارێکی گریمانەیی $100,000 دادەمەزرێنێت، و مەترسیی بازرگانییەکە سنووردار دەکات بۆ بوجەی مەترسیی گشتیی گریمانەیی 1 لەسەد.",
+      "بۆ لەبەرچاوگرتنی جێگیریی نرخ لە دەوروبەری داخستنی $3,677.9، دووریی وەستاندنی هەڵوەشاندنەوە دەستنیشان دەکرێت لە گریمانەی 3 لەسەد لە خوار نرخی چوونه‌ژووره‌وه‌.",
+      "دەرکردنی ئەم دووریی وەستاندنە کە $110.337ە لە داخستنی بازاڕی $3,677.9، فەرمانی ڕاگرتنی زەرەر (stop-loss) بە تەواوی لەسەر $3,567.563 بۆ هەر ئۆنسەیەک دادەنێت.",
+      "دابەشکردنی سەرمایەی مەترسیی تەرخانکراوی $1,000 بەسەر دووریی مەترسیی $110.337 بۆ هەر ئۆنسەیەک، زیاترین قەبارەی پۆزسیۆنی 9.063 ئۆنسە زێڕ دیاری دەکات.",
+      "دانیشتنی قەبارەی هەژمارکراوی 9.063 ئۆنسە لە نرخی یەکە کە $3,677.9ە، بەهای گشتیی مەترسیی ناوی بە $33,332.8077 دادەمەزرێنێت."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی بەڕێوەبردنی مەترسی و هەڵە باوەکانی تێکچوونی مۆدێل",
+     "t": [
+      "کارکردن لە ژینگە ئابوورییە گەورەکاندا کە سوودیان دەگاتە 4.979 لەسەد پێویستی بە پرۆتۆکۆلی توندی مەترسی هەیە. دەسەڵاتدارانی دارایی وەک بانکی فیدراڵی ئاماژەیان بە شۆکی داواکاریی بەردەوام کردووە کە لەلایەن وەبەرهێنان لە ژیریی دەستکردەوە بەڕێوەدەبرێت کە ڕەنگە پێویستی بە ڕێژەی سوودی بەرزتر بێت.",
+      "دەبێت بازرگانان بە بەردەوامی پشتڕاستی بکەنەوە کە ئایا لادانی نرخەکان ڕەنگدانەوەی کڕینی فیزیکیی پێکهاتەیییە یان ناهاوسەنگیی کاتیی نەقدینەی ئامرازە داڕێژراوەکانە. شکستی مۆدێلەکان بە شێوەیەکی سەرەکی ڕوودەدات کاتێک شیکارکاران مامەڵە لەگەڵ بێتای گەشەی ڕاستەقینە دەکەن وەک هاوکۆلکەیەکی نەگۆڕ نەک پارامەترێکی بەستراوە بە ڕژێمەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازیی ئێستای نێوان سوودی ۱۰ ساڵەی گەنجینە و ئاستەکانی ئامانجی بانکی ناوەندی هەژمار بکە بۆ دیاریکردنی فشاری هەڵگرتنی سیاسەت.",
+    "ئەگەرە ناڕاستەوخۆکانی بازاڕی پێشبینی بۆ بڕیارەکانی داهاتووی ڕێژەی سوود هەڵسەنگێنە بۆ پشتڕاستکردنەوەی توندیی بازاڕ.",
+    "چاودێریی ڕەوتی داواکاریی فیزیکی بکه بۆ تێبینی کردنی چالاکیی بازاڕ.",
+    "قەبارەی پۆزسیۆنەکان بە دەقیقی دیاری بکە بە بەکارهێنانی دووریی stop-loss بە دۆلار دابەشکراو بەسەر بوجەی مەترسیی پێشوەختە دیاریکراو پێش چوونه‌ژووره‌وه‌ بۆ بازرگانییەکان."
+   ],
+   "mistakes": [
+    "بەکارهێنانی سوودی ناویی گەنجینە بەبێ ڕێکخستن بۆ هەڵئاوسان لە ڕێگەی هاوکێشەی Fisher، کە دەبێتە هۆی هەژمارکردنی هەڵەی تێچووی دەرفەت.",
+    "زیادەڕۆیی لە بەکارهێنانی بەرزی دارایی (leverage) لە پۆزسیۆنەکانی گرێبەستەکانی داهاتوودا لە کاتی سەردەمەکانی نادڵنیایی بەرزی سیاسەتدا، بە پشتگوێخستنی ئەوەی شۆکەکانی دەنگوباس دەبنە هۆی فراوانبوونی توندی جێگیریی نرخ.",
+    "نەبوونی توانای لەبەرچاوگرتنی شکانە پێکهاتەیییەکان لە دابەشبوونی داتاکانی ئابووریی گەورەدا دوای شۆکە نەبووەکانی سیاسەتی دارایی."
+   ],
+   "terms": [
+    [
+     "ڕێژەی سوودی ڕاستەقینە",
+     "ئەو ڕێژەی سوودەی وەبەرهێنەر وەریگرێت دوای ڕێکخستنی هەڵئاوسان، کە بە شێوەیەکی فەرمی بە دەرکردنی هەڵئاوسان لە ڕێژەی سوودی ناوی دەست دەکەوێت."
+    ],
+    [
+     "تێچووی دەرفەت",
+     "سودە ئەگەرییە لەدەستچووەکان لە هەڵبژاردنە بەدیلەکان کاتێک سەرمایە بۆ هەڵبژاردنێکی دیاریکراوی تایبەت تەرخان دەکرێت."
+    ],
+    [
+     "مۆدێلی Autoregressive Distributed Lag",
+     "مۆدێلێکی ئابووریی پێوەرییە کە بۆ شیکردنەوەی کاریگەرییە کورتخایەنەکانی نێوان گۆڕاوە سەر بەخۆ و ڕوون کەرەوەکان بەکاردێت."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.979 on 2026-12-18; change over 1 day: 0.16%; change over 1 week: 1.97%; change over 1 month: -1.72%; change over 1 year: 19.95%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T19:02:05+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-19",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 81.1, \"hold\": 16.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 57.9, \"hold\": 35.9, \"cut 25bp\": 4.3}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-19T19:02:26+00:00",
+    "status": 429
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
+   "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T14:48: New York Fed President Williams says AI-driven inflation likely will require higher interest rates. The article's own text: Williams told CNBC in a live interview that AI is creating demand in the economy that is driving up prices. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu New York Federal Reserve President John Williams said Friday that artificial intelligence is creating demand in the economy that is driving up prices and likely will require higher interest rates . \"We're seeing a pretty significant and more persistent demand shock through the AI-related investments and spending, which is pushing up consumer and business prices quite a bit,\" he said during an appearance on CNBC's \" Squawk Box .\" \"I think that's going to lead to more inflationary pressures over the next couple of years.\" That sentiment puts Williams' views in line with some of his fellow policymakers such as Chicago Fed President Austan Goolsbee , who expressed similar sentiments in a CNBC interview Thursday. However, it puts him at odds with the White House, which believes that supply shocks such as those from the Iran war and tariffs are waning and should allow the Fed to relax its monetary policy stance. National Economic Council Director Kevin Hassett, preceding Williams on CNBC, suggested that Federal Open Market Committee members \"might be…",
+   "checked": {
+    "at": "2026-12-19T19:02:26+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.29 on 2026-12-18; change over 1 day: 0.23%; change over 1 week: 0.74%; change over 1 month: 2.34%; change over 1 year: 8.05%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T19:02:05+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "US’s Bessent says the dollar’s reign will endure. Why he’s probably right",
+   "url": "https://www.aljazeera.com/economy/2026/12/18/uss-bessent-says-the-dollars-reign-will-endure-why-hes-probably-right?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-18T07:41: US’s Bessent says the dollar’s reign will endure. Why he’s probably right. The article's own text: The greenback still has no serious challenger, despite the efforts of Washington’s rivals. x whatsapp-stroke copylink google Add Al Jazeera on Google info US dollar banknotes are displayed on March 24, 2026 [File: Dado Ruvic/Reuters] By John Power Published On 18 Dec 2026 18 Dec 2026 While speaking on the sidelines of the G20 summit earlier this week, United States Treasury Secretary Scott Bessent expressed confidence that the dollar will still be the world’s dominant currency in 25 years. Even China’s AI models charge their customers in dollars, Bessent noted, arguing that “no one can keep up” with the US in global finance. As much as it might irk the US’s rivals, Bessent is almost certainly right. Despite the ambitions of rival power centres such as BRICS, the dollar’s position in global commerce and trade is unmatched – and deeply entrenched. It is true that the dollar’s dominance has declined in recent decades, a trend encouraged by the efforts of emerging economies to boost trade and payments in local currencies and alternatives such as the Chinese yuan. Much of the push has come from countries with difficult relations with Washington, such as China, Russia and Iran, each of which has been hit by US sanctions that exploit the centrality of the dollar to the global financial system. Between 1999 and 2026, the dollar’s share of central bank reserves dropped from 71 percent…",
+   "checked": {
+    "at": "2026-12-19T19:02:26+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3677.9 on 2026-12-18; change over 1 day: -1.52%; change over 1 week: -1.76%; change over 1 month: -1.71%; change over 1 year: -15.91%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T19:02:05+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin Loses Ground to Gold as Chinese Demand Hits a Multi-Year High",
+   "url": "https://cryptopotato.com/bitcoin-loses-ground-to-gold-as-chinese-demand-hits-a-multi-year-high/",
+   "publisher": "CryptoPotato",
+   "date": "2026-12-19",
+   "excerpt": "Headline published by CryptoPotato on 2026-12-19T15:06: Bitcoin Loses Ground to Gold as Chinese Demand Hits a Multi-Year High. The article's own text: BTC tanked by $20,000 in days amid quantum security concerns, while gold posted some gains. However, Citi questioned the precious metal's capabilities. Your browser looks automated, so this page was paused. If you are a person, sorry for the trouble: click below to keep reading. Make us preferred on Google Share Copy Link Copy Link Twitter / X Twitter Link Telegram Telegram Link WhatsApp WhatsApp Link Facebook Facebook Link LinkedIn LinkedIn Link document.addEventListener('click', function(e) { // Check if the clicked element is inside our share dropdown var shareBtn = e.target.closest('.cp-sdrop-item a, .cp-sdrop-item button'); if (!shareBtn) return; // Determine which network was clicked based on the link or class var networkName = ''; if (shareBtn.classList.contains('cp-copy-link')) networkName = 'Copy Link'; else if (shareBtn.href && shareBtn.href.indexOf('twitter.com') !== -1) networkName = 'Twitter'; else if (shareBtn.href && shareBtn.href.indexOf('t.me') !== -1) networkName = 'Telegram'; else if (shareBtn.href && shareBtn.href.indexOf('whatsapp.com') !== -1) networkName = 'WhatsApp'; else if (shareBtn.href && shareBtn.href.indexOf('facebook.com') !== -1) networkName = 'Facebook'; else if (shareBtn.href && shareBtn.href.indexOf('linkedin.com') !== -1) networkName = 'LinkedIn'; // Fire the custom GA4 event if (networkName && typeof gtag === 'function') { gtag('event',…",
+   "checked": {
+    "at": "2026-12-19T19:02:26+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Opportunity cost",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Opportunity_cost",
+   "date": "2026-11-18",
+   "excerpt": "In microeconomic theory, the opportunity cost of a choice is the value of the best alternative forgone where, given limited resources, a choice needs to be made between several mutually exclusive alternatives. Assuming the best choice is made, it is the \"cost\" incurred by not enjoying the benefit that would have been had if the second best available choice had been taken instead. The New Oxford American Dictionary defines it as \"the loss of potential gain from other alternatives when one alternative is chosen\". As a representation of the relationship between scarcity and choice, the objective of opportunity cost is to ensure efficient use of scarce resources. It incorporates all associated costs of a decision, both explicit and implicit. Thus, opportunity costs are not restricted to monetary or financial costs: the real cost of output forgone, lost time, pleasure, or any other benefit that provides utility should also be considered an opportunity cost.",
+   "checked": {
+    "at": "2026-12-19T19:02:26+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Real interest rate",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Real_interest_rate",
+   "date": "2026-11-29",
+   "excerpt": "The real interest rate is the rate of interest an investor, saver or lender receives after allowing for inflation. It can be described more formally by the Fisher equation, which states that the real interest rate is approximately the nominal interest rate minus the inflation rate.",
+   "checked": {
+    "at": "2026-12-19T19:02:26+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The Golden Dilemma",
+   "url": "https://doi.org/10.2469/faj.v69.n4.1",
+   "publisher": "Financial Analysts Journal",
+   "authors": [
+    "Claude B. Erb",
+    "Campbell R. Harvey"
+   ],
+   "date": "2013",
+   "cited_by": 224,
+   "excerpt": "Although gold has been around for thousands of years, its role in diversified portfolios is not well understood. The authors critically examined such popular stories as “gold is an inflation hedge.” Investors face the following dilemma: The real price of gold is historically very high and may revert to the mean, but if prominent emerging markets increase their gold holdings, the real price of gold may rise even further from today’s elevated levels.",
+   "checked": {
+    "at": "2026-12-19T19:02:27+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Is gold a hedge or a safe haven? An application of ARDL approach",
+   "url": "https://doi.org/10.1108/jefas-03-2017-0052",
+   "publisher": "Journal of Economics Finance and Administrative Science",
+   "authors": [
+    "Mohammad Hassan Shakil",
+    "Ishaq Mustapha Akinlaso",
+    "Mashiyat Tasnia"
+   ],
+   "date": "2018",
+   "cited_by": 83,
+   "excerpt": "Purpose The argument whether gold is a hedge or haven is a debatable issue. Mainly, hedge is a class of asset that is negatively correlated with another asset or portfolio on average. On the other hand, a safe haven is an asset or portfolio which is negatively correlated with another asset or portfolio at the time of market turmoil. Therefore, the purpose of this research is to take Saudi Arabia as an example to examine the relationship of gold price in Saudi Arabia with key determinants such as the stock market index, oil prices, exchange rate, interest rate and consumer price index (CPI) by application of the autoregressive distributed lag model (ARDL). Design/methodology/approach The ARDL analysis was employed by using six variables based on the application of monthly time series data that were collected from 2011 to 2015. Findings From the present analysis, it has been discovered that gold is useful as a portfolio hedge and as a hedge against inflation because it is not affected by the CPI. External factors, for example, financial crisis, may be harmful to the CPI, thus adding a certain percentage of gold in the investment portfolio may assist in decreasing the level of risk at the time of financial turmoil. Originality/value Because gold seems to be a useful portfolio hedge, as well as an inflation hedge, government policies to curb the import of gold may be futile. The…",
+   "checked": {
+    "at": "2026-12-19T19:02:27+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "The Impact of Interest Rate, Exchange Rate and European Business Climate on Economic Growth in Romania: An ARDL Approach with Structural Breaks",
+   "url": "https://doi.org/10.3390/su12072798",
+   "publisher": "Sustainability",
+   "authors": [
+    "Mariana Hatmanu",
+    "Cristina Căutişanu",
+    "Mihaela Ifrim"
+   ],
+   "date": "2020",
+   "cited_by": 104,
+   "excerpt": "The role of the interest and exchange rates in sustaining economic growth has been a highly researched subject. Therefore, this study examines the influence of the monetary policy interest rate, the real exchange rate and the business climate in the Euro area on the economic growth in Romania. For this purpose, we have applied a pre-test for structural breaks to identify the existence of structural breaks, followed by the traditional unit root tests and the unit root tests with structural breaks to verify the stationarity of the variables. The results of the Bound cointegration test led to the autoregressive distributed lag (ARDL) short-run model that measures the short-run impact of the interest rate, exchange rate and the business climate in the Euro area on the economic growth of Romania. Our findings show that in the short run, the economic growth is negatively influenced by the interest rate, and positively by the exchange rate. We also indicate that the business climate in the Euro area has mixed effects on the economic growth. Finally, considering the growing interdependence between the internal and external (European) business environment, the results are highly significant for handling the interest and exchange rates in sustaining economic growth.",
+   "checked": {
+    "at": "2026-12-19T19:02:27+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "The Effects of Central Bank Digital Currencies News on Financial Markets",
+   "url": "https://doi.org/10.1016/j.techfore.2022.121715",
+   "publisher": "Technological Forecasting and Social Change",
+   "authors": [
+    "Yizhi Wang",
+    "Brian M. Lucey",
+    "Samuel Alexandre Vigne"
+   ],
+   "date": "2022",
+   "cited_by": 244,
+   "excerpt": "Based on coverage of over 660m news stories from LexisNexis News & Business between 2015–2021, we provide two new indices around the growing area of Central Bank Digital Currency (CBDC): the CBDC Uncertainty Index (CBDCUI) and CBDC Attention Index (CBDCAI). We show that both indices spiked during news related to new developments in CBDC and in relation to digital currency news items. We demonstrate that CBDC indices have a significant negative relationship with the volatilities of the MSCI World Banks Index, USEPU, and the FTSE All-World Index, and positive with the volatilities of cryptocurrency markets, foreign exchange markets, bond markets, VIX, and gold. Our results suggest that financial markets are more sensitive to CBDC Uncertainty than CBDC Attention as proxy by these indices. These findings contain useful insights to individual and institutional investors, and can guide policymakers, regulators, and the media on how CBDC evolved as a barometer in the new digital-currency era.",
+   "checked": {
+    "at": "2026-12-19T19:02:27+00:00",
+    "status": 302
+   },
+   "n": 13
+  }
+ ],
+ "words": 1200,
+ "read_min": 6,
+ "check": {
+  "supported": 27,
+  "partial": 11,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 5
+ },
+ "models": {
+  "gemini-3.6-flash": 6,
+  "gemini-3.8-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
