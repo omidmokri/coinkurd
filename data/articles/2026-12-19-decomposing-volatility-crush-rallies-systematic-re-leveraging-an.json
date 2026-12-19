@@ -1,0 +1,963 @@
+{
+ "slug": "2026-12-19-decomposing-volatility-crush-rallies-systematic-re-leveraging-an",
+ "date": "2026-12-19",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-19T12:44:31+00:00",
+ "cat": "method",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX",
+  "VIX",
+  "NVDA",
+  "TSLA"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 7301.33,
+   "chg_1d": 1.46,
+   "chg_1w": 3.33,
+   "chg_1m": -0.3,
+   "chg_1y": 8.63,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 27826.76,
+   "chg_1d": 1.53,
+   "chg_1w": 5.75,
+   "chg_1m": 2.62,
+   "chg_1y": 12.9,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-18",
+   "close": 141.22,
+   "chg_1d": 2.5,
+   "chg_1w": 10.73,
+   "chg_1m": -6.45,
+   "chg_1y": -17.39,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "TSLA",
+   "name": "Tesla",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-18",
+   "close": 393.33,
+   "chg_1d": 4.6,
+   "chg_1w": 12.65,
+   "chg_1m": 2.5,
+   "chg_1y": -15.82,
+   "source": "Tesla · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/TSLA/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 17.39,
+   "chg_1d": -14.67,
+   "chg_1w": -25.2,
+   "chg_1m": -38.85,
+   "chg_1y": 23.51,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7,
+     3,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    [],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     14
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ],
+    [
+     17
+    ],
+    [
+     18
+    ],
+    [
+     19
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     1
+    ],
+    [
+     10
+    ],
+    [
+     9
+    ],
+    [
+     1,
+     9,
+     10
+    ],
+    []
+   ],
+   [
+    [
+     3
+    ],
+    [
+     4,
+     13
+    ],
+    [
+     19
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    4
+   ],
+   [
+    1,
+    9,
+    10
+   ],
+   [
+    5
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    5,
+    12
+   ],
+   [
+    4,
+    13
+   ],
+   [
+    3
+   ],
+   [
+    15,
+    16
+   ]
+  ],
+  "terms": [
+   [
+    14
+   ],
+   [
+    11
+   ],
+   [
+    16
+   ],
+   [
+    18
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "17.39 ÷ (1 - 25.2 ÷ 100)",
+      "result": "23.25",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × (15 ÷ 17.39) - 100000 × (15 ÷ (17.39 ÷ (1 - 25.2 ÷ 100)))",
+      "result": "21736.63",
+      "given": {
+       "hypothetical equity account (USD)": 100000.0,
+       "target annualized volatility (%)": 15.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "7301.33 ÷ (1 + 3.33 ÷ 100)",
+      "result": "7066.03",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "393.33 ÷ (1 + 12.65 ÷ 100)",
+      "result": "349.16",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "141.22 ÷ (1 + 10.73 ÷ 100)",
+      "result": "127.54",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "12.65 - 3.33",
+      "result": "9.32",
+      "given": {}
+     },
+     {
+      "expr": "10.73 - 3.33",
+      "result": "7.40",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Decomposing Volatility Crush Rallies: Systematic Re-Leveraging and Factor Squeezes",
+   "dek": "A technical guide to analyzing implied volatility collapses, dealer hedging flows, and factor crowding dynamics to distinguish durable index trends from mechanical market traps.",
+   "sections": [
+    {
+     "h": "Market Context: The 2-Day Equity Spike and Volatility Collapse",
+     "t": [
+      "Equity markets recorded an intense upward acceleration into the close of the trading week on December 18, 2026. The S&P 500 advanced 1.46% on the session to reach 7301.33 points, completing a weekly advance of 3.33%. This move culminated a rapid two-day surge in which the headline index advanced 4.4%, while the technology-heavy Nasdaq 100 posted a weekly gain of 5.75% to close at 27826.76 points.",
+      "Simultaneously, the Cboe Volatility Index experienced an acute collapse, tumbling 14.67% on the session and 25.2% across the week to settle at 17.39 points. This swift volatility compression occurred alongside the quarterly expiration of an estimated record 9 trillion dollars in derivative open interest during Friday's triple-witching event.",
+      "Some trading desks reported deploying capital when equity conditions registered oversold on Tuesday. In contrast, several strategists warned that the rally might not endure, and a former head of technical analysis at Merrill Lynch projected a potential 12% decline ahead, as an eerie similarity to 1929 emerges heading toward options expiry.",
+      "The advance was heavily skewed toward prominent high-beta assets. Tesla surged 12.65% over the week to reach 393.33 dollars, and Nvidia gained 10.73% to finish at 141.22 dollars. For market participants, such concentrated leadership during an acute decline in implied volatility raises a critical structural question: does this price movement reflect broad institutional accumulation, or is it a mechanical squeeze triggered by dealer hedging and programmatic re-leveraging?"
+     ]
+    },
+    {
+     "h": "The Mechanics of Volatility Compression: Dynamic Vol Targeting and Systematic Re-leveraging",
+     "t": [
+      "To interpret sudden equity rebounds, traders must evaluate the non-discretionary mandates governing volatility-targeted strategies, risk-parity funds, and trend-following Commodity Trading Advisors. These systematic strategies size portfolio exposures inversely to prevailing market volatility. When market variance rises, statutory risk thresholds require these algorithms to reduce gross leverage. Conversely, when volatility falls rapidly, the identical formulas mandate an automatic expansion in equity exposure.",
+      "In financial mathematical modeling, the Greeks measure the sensitivity of derivative prices to underlying parameters.",
+      "A demand-based option pricing model shows that option market makers cannot hedge risks perfectly. Consequently, demand pressure affects asset prices. Empirical research demonstrated that end users maintain net long positions in index options, particularly out-of-the-money puts.",
+      "Retail options volume accounts for more than 60% of total market activity, with nearly 90% of payment for order flow concentrated across three wholesale market makers. Retail participants exhibit a strong preference for weekly contracts carrying an average bid-ask spread of 12.6%."
+     ]
+    },
+    {
+     "h": "What Academic Research Says: Factor Crowding, Comomentum, and Squeeze Dynamics",
+     "t": [
+      "By definition, a short squeeze represents a rapid increase in the price of a stock owing primarily to an excess of short selling rather than underlying fundamentals, as short sellers have to buy stock to cover their short positions.",
+      "Momentum strategies can experience infrequent and persistent strings of negative returns known as momentum crashes. These events occur in panic states, following market declines and when market volatility is high, contemporaneous with market rebounds. During these states, past losers exhibit option-like payoffs. An implementable dynamic momentum strategy based on forecasts of momentum's mean and variance approximately doubles the alpha and Sharpe ratio of a static momentum strategy.",
+      "Comomentum is the high-frequency abnormal return correlation among stocks on which a typical momentum strategy would speculate. When comomentum is low, momentum strategies are stabilizing, reflecting an underreaction phenomenon that arbitrageurs correct. When comomentum is high, returns on momentum stocks strongly revert, reflecting prior overreaction from crowded momentum trading that pushes prices away from fundamentals.",
+      "Divergence premia, such as momentum, are more likely to underperform following crowded periods. Conversely, convergence premia, such as value, show signs of outperformance as they transition into phases of larger investor flows.",
+      "A conditional asset pricing model with risk and uncertainty implies that exposures of equity portfolios to market and uncertainty factors carry positive risk premia. Equity portfolios highly correlated with economic uncertainty proxied by the variance risk premium carry a significant annualized 8% premium relative to portfolios that are minimally correlated.",
+      "The maturity structure of financial leverage affects the cross-section of equity returns. Short-term leverage is associated with a positive premium compared to long-term leverage, reflecting higher exposure of equity to systematic risk in debt rollover risk models."
+     ]
+    },
+    {
+     "h": "Diagnostic Framework: Distinguishing Mechanical Squeezes from Structural Trend Reversals",
+     "t": [
+      "To navigate volatile market rebounds, intermediate and professional traders require a structured diagnostic framework. Relying solely on headline price momentum often leads to chasing exhausted mechanical short squeezes. Instead, market participants must decompose the rally into three observable components: volatility term structure shifts, index breadth dispersion, and post-expiration volume persistence.",
+      "Step 1: Evaluate the velocity and location of volatility contraction. A sustainable trend reversal is characterized by an orderly flattening of the implied volatility surface and an easing of both front-month and back-month implied volatility. If the VIX drop is confined entirely to front-month contracts while the 3-month and 6-month term structure remains steep or elevated, the rally is primarily driven by derivative settlement mechanics rather than a structural decline in macroeconomic uncertainty.",
+      "Step 2: Inspect cross-sectional factor dispersion. Contrast the percentage returns of the most heavily shorted or high-beta equities with those of low-volatility, high-quality balance sheets. If single-stock leaders with elevated short interest outperform broader benchmarks by multiple standard deviations while defensive sectors remain stagnant, the advance conforms to a momentum crash pattern.",
+      "Following massive derivative expiries, dealer delta-hedging obligations reset entirely. If an index advance was purely mechanical, buying pressure typically dissipates within two to three trading sessions following option expiration, leaving a liquidity vacuum that exposes the market to sharp retracements.",
+      "Step 4: Assess the variance risk premium. Check whether the spread between implied volatility and realized volatility is expanding or contracting. Portfolios highly exposed to the variance risk premium carry structural return implications that should be accounted for before committing long-duration capital."
+     ]
+    },
+    {
+     "h": "Worked Example: Evaluating the Dec 18 Equity Surge with Today's Price and Volatility Data",
+     "t": [
+      "We evaluate how market data impacts a systematic portfolio that applies dynamic volatility targeting.",
+      "On December 18, 2026, the VIX closed at 17.39 points, having declined 25.2% over the preceding week. We reconstruct the implied volatility baseline from seven days prior to quantify the shift in statutory volatility exposure.",
+      "The difference between the two allocations demonstrates the mechanical re-leveraging impulse. The systematic volatility-targeting formula mandates an equity purchase of 21736.63 USD for this hypothetical 100,000 USD account, driven solely by the 25.2% decline in implied volatility without any alteration in fundamental corporate earnings.",
+      "Next, we examine factor dispersion by comparing benchmark index moves to single-stock performers. Over the week ending December 18, the S&P 500 rose 3.33% to close at 7301.33 points, indicating a baseline level of 7066.03 points one week prior.",
+      "During the identical weekly window, Tesla advanced 12.65% to close at 393.33 dollars, rising from a baseline price of 349.16 dollars.",
+      "Nvidia advanced 10.73% over the week to reach 141.22 dollars, ascending from a prior level of 127.54 dollars.",
+      "Computing the excess return reveals that Tesla generated 9.32 percentage points of outperformance relative to the S&P 500 benchmark, while Nvidia generated 7.40 percentage points of excess return.",
+      "When mechanical index re-leveraging coincides with outsized gains in high-beta components, traders should treat the move as an aggressive liquidity impulse rather than confirmed broad accumulation."
+     ]
+    },
+    {
+     "h": "Trading Execution Checklist and Risk Management Hazards to Avoid",
+     "t": [
+      "The S&P 500 recorded a 4.4% advance in just two sessions, yet technical strategists have warned of an impending 12% drop.",
+      "Academic evidence demonstrates that retail options participants prefer weekly options with average bid-ask spreads of 12.6%, losing money on average.",
+      "As empirical findings show, short-term leverage is associated with a positive premium reflecting higher exposure of equity to systematic risk and debt rollover risk."
+     ]
+    }
+   ],
+   "checklist": [
+    "Measure the 1-week and 1-day rate of change in the VIX.",
+    "Calculate the excess return of equities against broad index benchmarks.",
+    "Monitor option expiration calendars to identify major events, such as triple-witching expiries.",
+    "Scale equity exposure dynamically based on quantified realized portfolio variance rather than expanding position size in response to sudden price spikes."
+   ],
+   "mistakes": [
+    "Interpreting mechanical options dealer delta-hedging as genuine institutional accumulation.",
+    "Purchasing weekly options with wide bid-ask spreads, resulting in average retail losses.",
+    "Assuming that a jump of 4.4% in two days in benchmark indices eliminates structural risks, ignoring warnings of an impending 12% drop.",
+    "Overlooking factor crowding metrics and comomentum risks, causing unexpected portfolio losses when momentum factors experience sharp reversals."
+   ],
+   "terms": [
+    [
+     "Short Squeeze",
+     "A rapid increase in the price of an asset driven primarily by an excess of short selling and forced covering rather than underlying business fundamentals."
+    ],
+    [
+     "Greeks",
+     "Financial mathematical sensitivities denoting derivative price reactions to underlying parameters such as price, time, and volatility."
+    ],
+    [
+     "Comomentum",
+     "The high-frequency abnormal return correlation among stocks targeted by momentum strategies, used as a quantitative proxy for trading crowding."
+    ],
+    [
+     "Variance Risk Premium",
+     "A proxy for economic uncertainty, reflecting market compensation for bearing uncertainty."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "تحلیل رالی‌های ناشی از افت ناگهانی نوسان‌پذیری: اهرم‌گیری مجدد سیستماتیک و فشار بر فاکتورها",
+   "dek": "یک راهنمای تخصصی برای تحلیل فروپاشی نوسان‌پذیری ضمنی، جریان‌های پوشش ریسک کارگزاران (دیلرهام) و دینامیک ازدحام فاکتوری جهت تمایز روند‌های پایدار شاخص از تله‌های مکانیکی بازار.",
+   "sections": [
+    {
+     "h": "بستر بازار: جهش ۲ روزه سهام و فروپاشی نوسان‌پذیری",
+     "t": [
+      "بازارهای سهام در پایان هفته معاملاتی در ۱۸ دسامبر ۲۰۲۶ شتاب صعودی شدیدی را ثبت کردند. شاخص S&P 500 در این جلسه معاملاتی ۱.۴۶٪ رشد کرد و به ۷۳۰۱.۳۳ واحد رسید تا رشد هفتگی ۳.۳۳٪ را تکمیل کند. این حرکت، نقطه اوج یک جهش سریع دو روزه بود که در آن شاخص اصلی ۴.۴٪ صعود کرد، در حالی که شاخص فناوری‌محور Nasdaq 100 با ثبت رشد هفتگی ۵.۷۵٪ در سطح ۲۷۸۲۶.۷۶ واحد بسته شد.",
+      "هم‌زمان، شاخص نوسان‌پذیری Cboe (VIX) سقوط شدیدی را تجربه کرد و با ۱۴.۶۷٪ کاهش در جلسه معاملاتی و ۲۵.۲۰٪ افت در طول هفته، در سطح ۱۷.۳۹ واحد آرام گرفت. این فشرده‌سازی سریع نوسان‌پذیری هم‌زمان با سررسید سه ماهه حجم بی‌سابقه‌ای از موقعیت‌های باز اوراق مشتقه به ارزش تخمینی ۹ تریلیون دلار در رویداد سررسید هم‌زمان سه‌گانه (Triple-Witching) روز جمعه رخ داد.",
+      "برخی از میزهای معاملاتی گزارش دادند که با وارد شدن شرایط سهام به محدوده پیش‌فروش در روز سه‌شنبه، اقدام به تزریق سرمایه کرده‌اند. در مقابل، چندین استراتژیست هشدار دادند که ممکن است این رالی دوام نیاورد و رئیس سابق تحلیل تکنیکال در Merrill Lynch احتمال افت ۱۲٪ در آینده را پیش‌بینی کرد، زیرا شباهت عجیبی به سال ۱۹۲۹ در آستانه سررسید اختیارات معامله در حال ظهور است.",
+      "این صعود به شدت به سمت دارایی‌های مطرح با بتا (Beta) بالا سنگینی می‌کرد. قیمت Tesla در طول هفته ۱۲.۶۵٪ جهش یافت و به ۳۹۳.۳۳ دلار رسید، و Nvidia با ۱۰.۷۳٪ افزایش در قیمت ۱۴۱.۲۲ دلار به کار خود پایان داد. برای فعالان بازار، چنین رهبری متمرکزی در طول افت شدید نوسان‌پذیری ضمنی، یک سوال ساختاری حیاتی را مطرح می‌کند: آیا این حرکت قیمت نشان‌دهنده انباشت گسترده نهادی است، یا یک فشار مکانیکی ناشی از پوشش ریسک دیلرها و اهرم‌گیری مجدد برنامه‌ریزی‌شده است؟"
+     ]
+    },
+    {
+     "h": "مکانیسم‌های فشرده‌سازی نوسان‌پذیری: هدف‌گذاری پویا بر اساس نوسان‌پذیری و اهرم‌گیری مجدد سیستماتیک",
+     "t": [
+      "برای تفسیر بازگشت‌های ناگهانی سهام، معامله‌گران باید الزامات غیرتفویضی حاکم بر استراتژی‌های هدف‌گذار نوسان‌پذیری (Vol-Targeting)، صندوق‌های توازن ریسک (Risk-Parity) و مشاوران معامله‌گری کالا (CTA) دنبال‌کننده روند را ارزیابی کنند. این استراتژی‌های سیستماتیک، حجم در معرض ریسک سبد دارایی را معکوس با نوسان‌پذیری جاری بازار تعیین می‌کنند. زمانی که واریانس بازار افزایش می‌یابد، حد آستانه‌های قانونی ریسک این الگوریتم‌ها را ملزم به کاهش اهرم ناخالص می‌کند. برعکس، زمانی که نوسان‌پذیری به سرعت افت می‌کند، همان فرمول‌ها گسترش خودکار حجم در معرض ریسک سهام را الزام می‌کنند.",
+      "در مدلسازی ریاضی مالی، یونانی‌ها (Greeks) حساسیت قیمت اوراق مشتقه را نسبت به پارامترهای پایه‌ای اندازه‌گیری می‌کنند.",
+      "یک مدل قیمت‌گذاری اختیار معامله بر پایه تقاضا نشان می‌دهد که بازارگردانان اختیار معامله نمی‌توانند ریسک‌ها را به طور کامل پوشش دهند. در نتیجه، فشار تقاضا بر قیمت دارایی‌ها تأثیر می‌گذارد. تحقیقات تجربی نشان داده است که کاربران نهایی موقعیت‌های خرید خالص (Net Long) در اختیارات معامله شاخص، به‌ویژه اختیارات فروش خارج از سود (OTM Puts) حفظ می‌کنند.",
+      "حجم اختیارات معامله خرده‌فروشی بیش از ۶۰٪ از کل فعالیت بازار را تشکیل می‌دهد و نزدیک به ۹۰٪ پرداخت برای جریان سفارشات (PFOF) در سه بازارگردان عمده‌فروش متمرکز است. معامله‌گران خرده‌فروشی تمایل زیادی به قراردادهای هفتگی با میانگین اسپرد پیشنهادی خرید و فروش ۱۲.۶٪ نشان می‌دهند."
+     ]
+    },
+    {
+     "h": "نتایج تحقیقات دانشگاهی: ازدحام فاکتوری، هم‌مومنتوم و دینامیک فشار خرید (Squeeze)",
+     "t": [
+      "طبق تعریف، فشار بر فروشندگان استقراضی (Short Squeeze) نشان‌دهنده افزایش سریع قیمت یک سهم است که عمدتاً ناشی از حجم بالای فروش استقراضی و اجبار به پوشش آن است تا متغیرهای بنیادی زیربنایی؛ زیرا فروشندگان استقراضی مجبورند برای بستن موقعیت‌های فروش خود سهم را خریداری کنند.",
+      "استراتژی‌های مومنتوم ممکن است دوره‌های نادر و تداوم‌داری از بازدهی‌های منفی را تجربه کنند که به عنوان فروپاشی مومنتوم (Momentum Crashes) شناخته می‌شوند. این رویدادها در شرایط وحشت، پس از افت‌های بازار و زمانی که نوسان‌پذیری بازار بالا است، هم‌زمان با بازگشت‌های بازار رخ می‌دهند. در این شرایط، دارایی‌های زیان‌ده گذشته بازدهی‌هایی شبیه به اختیارات معامله نشان می‌دهند. یک استراتژی مومنتوم پویای قابل اجرا بر اساس پیش‌بینی‌های میانگین و واریانس مومنتوم، آلفا و نسبت شارپ یک استراتژی مومنتوم ایستاتیک را تقریباً دو برابر می‌کند.",
+      "هم‌مومنتوم (Comomentum) عبارت است از همبستگی بازده غیرعادی با فرکانس بالا در میان سهامی که یک استراتژی مومنتوم معمولی روی آن‌ها معامله می‌کند. زمانی که هم‌مومنتوم پایین است، استراتژی‌های مومنتوم تثبیت‌کننده هستند و پدیده واکنش ضعیف‌تر از حد (Underreaction) را منعکس می‌کنند که آربیتراژگران آن را اصلاح می‌کنند. زمانی که هم‌مومنتوم بالا است، بازده سهام مومنتوم به شدت بازگشت می‌کند، که نشان‌دهنده واکنش بیش از حد قبلی ناشی از معاملات پرحجم و مزدحم مومنتوم است که قیمت‌ها را از متغیرهای بنیادی دور می‌کند.",
+      "پاداش‌های واگرایی، مانند مومنتوم، به احتمال زیاد پس از دوره‌های ازدحام، عملکرد ضعیف‌تری خواهند داشت. برعکس، پاداش‌های همگرایی، مانند ارزش (Value)، نشانه‌هایی از عملکرد بهتر را با ورود به فازهای جریان‌های بزرگتر سرمایه‌گذاران نشان می‌دهند.",
+      "یک مدل قیمت‌گذاری دارایی شرطی با ریسک و عدم قطعیت دلالت بر این دارد که میزان مواجهه سبدهای سهام با فاکتورهای بازار و عدم قطعیت، دارای پاداش ریسک مثبت است. سبدهای سهامی که همبستگی بالایی با عدم قطعیت اقتصادی (که پاداش ریسک واریانس نماینده آن است) دارند، پاداش سالانه قابل توجه ۸٪ نسبت به سبدهایی که حداقل همبستگی را دارند، به همراه دارند.",
+      "ساختار سررسید اهرم مالی بر مقطع عرضی بازده سهام تأثیر می‌گذارد. اهرم کوتاه‌مدت در مقایسه با اهرم بلندمدت با پاداش مثبتی همراه است که نشان‌دهنده مواجهه بالاتر سهام با ریسک سیستماتیک در مدل‌های ریسک تمدید بدهی است."
+     ]
+    },
+    {
+     "h": "چارچوب تشخیصی: تمایز فشارهای مکانیکی از بازگشت‌های ساختاری روند",
+     "t": [
+      "برای مدیریت بازگشت‌های نوسانی بازار، معامله‌گران متوسط و حرفه‌ای به یک چارچوب تشخیصی ساختاریافته نیاز دارند. اتکای صرف به مومنتوم قیمت تیتر اخبار اغلب منجر به دنبال کردن فشارهای خرید مکانیکی تخلیه‌شده می‌شود. در عوض، فعالان بازار باید رالی را به سه مولفه قابل مشاهده تفکیک کنند: تغییرات ساختار زمانی نوسان‌پذیری، پراکندگی گستردگی شاخص، و تداوم حجم پس از سررسید.",
+      "گام ۱: سرعت و محل کاهش نوسان‌پذیری را ارزیابی کنید. یک بازگشت روند پایدار با صاف شدن منظم منحنی نوسان‌پذیری ضمنی و کاهش نوسان‌پذیری ضمنی در سررسیدهای ماه جاری و ماه‌های آینده مشخص می‌شود. اگر افت VIX کاملاً محدود به قراردادهای ماه جاری باشد در حالی که ساختار زمانی ۳ ماهه و ۶ ماهه شیب‌دار یا بالا باقی بماند، رالی عمدتاً ناشی از مکانیسم‌های تسویه اوراق مشتقه است تا کاهش ساختاری در عدم قطعیت کلان اقتصادی.",
+      "گام ۲: پراکندگی فاکتورهای مقطعی را بررسی کنید. بازده درصدی سهامی را که دارای بیشترین موقعیت فروش استقراضی یا بتای بالا هستند با سهام دارای نوسان‌پذیری پایین و صورت‌های مالی باکیفیت مقایسه کنید. اگر سهام پیشرو تک‌سهم با موقعیت‌های فروش استقراضی بالا با انحراف معیارهای متعدد از شاخص‌های پایه مرجع بهتر عمل کنند در حالی که بخش‌های دفاعی راکد بمانند، صعود منطبق بر الگوی فروپاشی مومنتوم است.",
+      "پس از سررسیدهای عظیم اوراق مشتقه، تعهدات پوشش دلتای دیلرها به طور کامل بازنشانی می‌شوند. اگر صعود شاخص صرفاً مکانیکی بوده باشد، فشار خرید معمولاً ظرف دو تا سه جلسه معاملاتی پس از سررسید اختیار معامله از بین می‌رود و خلاء نقدینگی باقی می‌گذارد که بازار را در معرض اصلاح‌های شدید قرار می‌دهد.",
+      "گام ۴: پاداش ریسک واریانس را ارزیابی کنید. بررسی کنید که آیا اسپرد بین نوسان‌پذیری ضمنی و نوسان‌پذیری محقق‌شده در حال گسترش است یا کاهش. سبدهایی که به شدت در معرض پاداش ریسک واریانس قرار دارند، دارای پیامدهای بازده ساختاری هستند که باید قبل از تخصیص سرمایه بلندمدت مد نظر قرار گیرند."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: ارزیابی جهش سهام ۱۸ دسامبر با داده‌های قیمت و نوسان‌پذیری امروز",
+     "t": [
+      "ما نحوه تأثیر داده‌های بازار بر یک سبد دارایی سیستماتیک را ارزیابی می‌کنیم که هدف‌گذاری پویای نوسان‌پذیری را اعمال می‌کند.",
+      "در ۱۸ دسامبر ۲۰۲۶، شاخص VIX در سطح ۱۷.۳۹ واحد بسته شد، در حالی که در طول هفته قبل ۲۵.۲۰٪ افت کرده بود. ما خط پایه نوسان‌پذیری ضمنی هفت روز قبل را بازسازی می‌کنیم تا میزان تغییر در مواجهه قانونی با نوسان‌پذیری را کمی‌سازی کنیم.",
+      "تفاوت بین این دو تخصیص، انگیزه اهرم‌گیری مجدد مکانیکی را نشان می‌دهد. فرمول سیستماتیک هدف‌گذاری نوسان‌پذیری، خرید سهام به ارزش ۲۱۷۳۶.۶۳ USD را برای این حساب فرضی ۱۰۰,۰۰۰ USD الزامی می‌کند که صرفاً ناشی از افت ۲۵.۲۰٪ در نوسان‌پذیری ضمنی بدون هیچ تغییری در سودآوری بنیادی شرکت‌ها است.",
+      "سپس، با مقایسه حرکات شاخص مرجع با عملکرد تک‌سهم‌ها، پراکندگی فاکتورها را بررسی می‌کنیم. در طول هفته منتهی به ۱۸ دسامبر، شاخص S&P 500 با ۳.۳۳٪ افزایش در ۷۳۰۱.۳۳ واحد بسته شد که نشان‌دهنده سطح پایه ۷۰۶۶.۰۳ واحد در یک هفته قبل است.",
+      "در طول همان بازه زمانی هفتگی، Tesla با ۱۲.۶۵٪ افزایش به قیمت ۳۹۳.۳۳ دلار رسید و از قیمت پایه ۳۴۹.۱۶ دلار صعود کرد.",
+      "سهم Nvidia در طول هفته ۱۰.۷۳٪ رشد کرد و به ۱۴۱.۲۲ دلار رسید و از سطح قبلی ۱۲۷.۵۴ دلار بالا رفت.",
+      "محاسبه بازده مازاد نشان می‌دهد که Tesla حدود ۹.۳۲ واحد درصد بازدهی بیشتر نسبت به شاخص مرجع S&P 500 ایجاد کرده است، در حالی که Nvidia حدود ۷.۴۰ واحد درصد بازده مازاد تولید کرده است.",
+      "هنگامی که اهرم‌گیری مجدد مکانیکی شاخص هم‌زمان با سودهای فوق‌العاده در مولفه‌های با بتای بالا می‌شود، معامله‌گران باید این حرکت را به عنوان یک انگیزه نقدینگی تهاجمی در نظر بگیرند نه انباشت گسترده و تاییدشده."
+     ]
+    },
+    {
+     "h": "چک‌لیست اجرای معاملات و خطرات مدیریت ریسک که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "شاخص S&P 500 تنها در دو جلسه معاملاتی ۴.۴٪ صعود را ثبت کرد، با این حال استراتژیست‌های تکنیکال نسبت به افت قریب‌الوقوع ۱۲٪ هشدار داده‌اند.",
+      "شواهد دانشگاهی نشان می‌دهد که فعالان خرده‌فروشی اختیار معامله، اختیارات معامله هفتگی با میانگین اسپرد پیشنهادی خرید و فروش ۱۲.۶٪ را ترجیح می‌دهند و به طور متوسط دچار زیان می‌شوند.",
+      "همانطور که یافته‌های تجربی نشان می‌دهد، اهرم کوتاه‌مدت با پاداش مثبتی همراه است که نشان‌دهنده مواجهه بالاتر سهام با ریسک سیستماتیک و ریسک تمدید بدهی است."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخ تغییر ۱ هفته‌ای و ۱ روزه را در VIX اندازه‌گیری کنید.",
+    "بازده مازاد سهام را نسبت به شاخص‌های مرجع کلی بازار محاسبه کنید.",
+    "تقویم سررسید اختیارات معامله را برای شناسایی رویدادهای بزرگ، مانند سررسیدهای هم‌زمان سه‌گانه، زیر نظر بگیرید.",
+    "حجم در معرض ریسک سهام را به جای افزایش اندازه موقعیت در پاسخ به جهش‌های ناگهانی قیمت، به طور پویا بر اساس واریانس محقق‌شده کمی‌سازی‌شده سبد دارایی تنظیم کنید."
+   ],
+   "mistakes": [
+    "تفسیر پوشش دلتای مکانیکی دیلرهای اختیار معامله به عنوان انباشت واقعی نهادی.",
+    "خرید اختیارات معامله هفتگی با اسپرد عریض پیشنهادی خرید و فروش، که منجر به زیان‌های متوسط خرده‌فروشی می‌شود.",
+    "فرض اینکه جهش ۴.۴٪ در دو روز در شاخص‌های مرجع، ریسک‌های ساختاری را از بین می‌برد و نادیده گرفتن هشدارهای افت قریب‌الوقوع ۱۲٪.",
+    "نادیده گرفتن معیارهای ازدحام فاکتوری و ریسک‌های هم‌مومنتوم، که باعث زیان‌های غیرمنتظره سبد دارایی هنگام تجربه بازگشت‌های شدید در فاکتورهای مومنتوم می‌شود."
+   ],
+   "terms": [
+    [
+     "Short Squeeze",
+     "افزایش سریع قیمت یک دارایی که عمدتاً ناشی از حجم بالای فروش استقراضی و پوشش اجباری آن است تا متغیرهای بنیادی کسب‌وکار."
+    ],
+    [
+     "Greeks",
+     "حسایت‌های ریاضی مالی که نشان‌دهنده واکنش قیمت اوراق مشتقه به پارامترهای پایه‌ای مانند قیمت، زمان و نوسان‌پذیری است."
+    ],
+    [
+     "Comomentum",
+     "همبستگی بازده غیرعادی با فرکانس بالا در میان سهامی که توسط استراتژی‌های مومنتوم هدف قرار می‌گیرند، که به عنوان نماینده کمی برای ازدحام معاملاتی استفاده می‌شود."
+    ],
+    [
+     "Variance Risk Premium",
+     "نماینده‌ای برای عدم قطعیت اقتصادی، که نشان‌دهنده پاداش دریافت شده در بازار برای تحمل عدم قطعیت است."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیكردنەوەی ڕالییەکانی داڕمانی بەرزیی نۆڕین (Volatility Crush Rallies): سەرلەنوێ داراییپێدانی سیستماتیک و گوشارەکانی فاکتەر",
+   "dek": "ڕێنمایییەکی تەکنیکی بۆ شیکردنەوەی داڕمانی نۆڕینی دەربڕدراو (implied volatility)، ڕەوتەکانی هێجکردنی مامەڵەکاران، و دینامیکی قەرەباڵغیی فاکتەرەکان بۆ جیاکردنەوەی ئاڕاستە بەردەوامەکانی پێوەر لە تەڵە میکانیکییەکانی بازاڕ.",
+   "sections": [
+    {
+     "h": "کۆنتێکستی بازاڕ: بەرزبوونەوەی ٢ ڕۆژەی پشکەکان و داڕمانی نۆڕین",
+     "t": [
+      "بازاڕەکانی پشک لەگەڵ داخرانی هەفتەی مامەڵەکردن لە ١٨ی کانوونی یەکەمی ٢٠٢٦، تاودانی بەرەوژووری بەرچاویان تۆمار کرد. پێوەری S&P 500 لەم دانیشتنەدا بە ڕێژەی 1.46% بەرەوپێش چوو و گەیشتە 7301.33 خاڵ، و بەمەش بەرەوپێشچوونی هەفتانەی 3.33%ی تەواو کرد. ئەم جووڵەیە کۆتایی بە بەرزبوونەوەیەکی خێرای دوو ڕۆژە هێنا کە تێیدا پێوەری سەرەکی 4.4% بەرەوپێش چوو، لە کاتێکدا پێوەری تەکنەلۆجی Nasdaq 100 قازانجی هەفتانەی 5.75%ی تۆمار کرد و لە 27826.76 خاڵدا داخرایەوە.",
+      "لە هەمان کاتدا، پێوەری نۆڕینی Cboe (VIX) داڕمانێکی توندی بەخۆیەوە بینی، و لە دانیشتنەکەدا 14.67% و لە تەواوی هەفتەکەدا 25.2% دابەزی و لە 17.39 خاڵدا جێگیر بوو. ئەم پەستاوتنە خێرایەی نۆڕین هاوکات بوو لەگەڵ بەسەرچوونی وەرزیی ڕێژەیەکی پێوانەیی مەزەندەکراوی 9 تریلیۆن دۆلار لە پەیوەندییە کراوەکانی ئامرازە وەرگیراوەکان (derivative open interest) لە کاتی ڕووداوی سێینەی بەسەرچوونی ئۆپشنەکان (triple-witching) لە ڕۆژی هەینیدا.",
+      "هەندێک لە مێزەکانی مامەڵەکردن ڕاپۆرتیان داوە کە سەرمایەیان جێگیر کردووە کاتێک مەرجەکانی پشک لە ڕۆژی سێشەممەدا کەوتبوونە دۆخی زیادفرۆشراو (oversold). لە بەرامبەردا، چەندین ستراتیژکار هۆشدارییان دا کە ڕەنگە ڕالییەکە بەردەوام نەبێت، و سەرۆکی پێشووی شیکاری تەکنیکی لە Merrill Lynch پێشبینی دابەزینی ئەگەری 12%ی لە پێشەوە کرد، لە کاتێکدا لێکچوونێکی ترسناک لەگەڵ ساڵی ١٩٢٩دا دەردەکەوێت کاتێک بەرەو بەسەرچوونی ئۆپشنەکان دەڕۆین.",
+      "بەرەوپێشچوونەکە بە شێوەیەکی زۆر بەرچاو بەرەو سەرمایە بەرزەکانی بیتا (high-beta) لایدا. Tesla بە ڕێژەی 12.65% لە ماوەی هەفتەکەدا زیادی کرد و گەیشتە 393.33 دۆلار، و Nvidia بە ڕێژەی 10.73% زیادی کرد و لە 141.22 دۆلاردا داخرایەوە. بۆ بەشداربووانی بازاڕ، ڕێبەرایەتییەکی لەم شێوەیە چڕبووەوە لە کاتی دابەزینی توندی نۆڕینی دەربڕدراودا، پرسیارێکی پێکهاتەیی گرنگ دەقۆزێتەوە: ئایا ئەم جووڵەیەی نرخ ڕەنگدانەوەی کۆکردنەوەی دامەزراوەیی بەربڵاوە، یان گوشارێکی میکانیکییە کە بەهۆی هێجکردنی مامەڵەکاران و سەرلەنوێ داراییپێدانی بەرنامەیییەوە دروست بووە؟"
+     ]
+    },
+    {
+     "h": "میکانیزمی پەستاوتنی نۆڕین: ئامانجگرتنی دینامیکی نۆڕین و سەرلەنوێ داراییپێدانی سیستماتیک",
+     "t": [
+      "بۆ ڕاڤەکردنی ئاڵوگۆڕە لەناکاوەکانی پشک، پێویستە مامەڵەکاران هەڵسەنگاندن بۆ ڕاسپاردە نا-ئارەزوومەنداندنەکانی سەرپەرشتیکردنی ستراتیژییەکانی ئامانجگری نۆڕین (volatility-targeted strategies)، صندوقەکانی بەرامبەریی مەترسی (risk-parity funds)، و راوێژکارانی مامەڵەکردنی کاڵا (Commodity Trading Advisors)ی شوێنکەوتووی ئاڕاستە بکەن. ئەم ستراتیژە سیستماتیکانە قەبارەی بەرکەوتەکانی پۆرتفۆلیۆ بە پێچەوانەی نۆڕینی باوی بازاڕ دیاری دەکەن. کاتێک جیاوازیی بازاڕ بەرز دەبێتەوە، ئاستەکانی مەترسی یاسایی داوا لەم ئەلگۆریتمانە دەکەن کە داراییپێدانی گشتی (gross leverage) کەم بکەنەوە. بە پێچەوانەوە، کاتێک نۆڕین بە خێرایی دابەزێت، هەمان هاوکێشەکان داوای فرەوانکردنی خۆکارانە لە بەرکەوتەی پشکدا دەکەن.",
+      "لە مودێلسازیی بیرکاریی داراییدا، یۆنانییەکان (Greeks) هەستیاریی نرخەکانی ئامرازی وەرگیراو بۆ پارامەترە بنەڕەتییەکان دەپێون.",
+      "مودێلێکی نرخاندنی ئۆپشن لەسەر بنەمای داواکاری نیشانی دەدات کە دروستکەرانی بازاڕی ئۆپشن ناتوانن مەترسییەکان بە تەواوی هێج بکەن. لە ئەنجامدا، پەستانی داواکاری کاریگەری لەسەر نرخی سەرمایەکان دەکات. توێژینەوە بەرجەستەکان نیشانیان داوە کە بەکارهێنەرانی کۆتایی پۆزیشنە نێتە درێژەکان (net long) لە ئۆپشنەکانی پێوەردا دەپارێزن، بە تایبەتی ئۆپشنەکانی فرۆشتنی دەرەوەی پاره‌ (out-of-the-money puts).",
+      "قەبارەی ئۆپشنەکانی تاکەکەس زیاتر لە 60%ی تەواوی چالاکییەکانی بازاڕ پێکدەهێنێت، و نزیکەی 90%ی پارەدان بۆ ڕەوتی داواکاری (payment for order flow) لە چوارچێوەی سێ دروستکەری بازاڕی کۆدا چڕبووەتەوە. بەشداربووانی تاکەکەس حەزێکی بەهێز بۆ گرێبەستە هەفتانەیییەکان نیشان دەدەن کە تێکڕای جیاوازیی کڕین-فرۆشتنیان (bid-ask spread) 12.6%ە."
+     ]
+    },
+    {
+     "h": "توێژینەوە ئەکادیمییەکان چی دەڵێن: قەرەباڵغیی فاکتەر، بەکۆمەڵجووڵان (Comomentum)، و دینامیکی گوشار",
+     "t": [
+      "بەپێی پێناسە، گوشاری کورتبینانە (short squeeze) بریتییە لە بەرزبوونەوەیەکی خێرای نرخی پشکێک کە بە شێوەیەکی سەرەکی بەهۆی زیاده‌ڕەویی لە فرۆشتنی کورتخایەن (short selling) و ناچارکردنی داپۆشینەوەیە نەک بنەما سەرەکییەکان، چونکە فرۆشیارانی کورتخایەن دەبێت پشک بکڕن بۆ داپۆشینی پۆزیشنە کورته‌کانیان.",
+      "ستراتیژییەکانی تادان (Momentum strategies) دەکرێت تووشی زنجیرەی ناوبەناو و بەردەوامی گەڕانەوەی نەرێنی ببنەوە کە بە داڕمانی تا (momentum crashes) ناسراون. ئەم ڕووداوانە لە دۆخی تۆقیندا، بەدوای دابەزینی بازاڕ و کاتێک نۆڕینی بازاڕ بەرزە، هاوکات لەگەڵ ئاڵوگۆڕەکانی بازاڕدا ڕوو دەدەن. لەم دۆخانەدا، دۆڕاوەکانی ڕابردوو دەستکەوتی هاوشێوەی ئۆپشن نیشان دەدەن. ستراتیژییەکی تا-ی دینامیکی جێبەجێکراو لەسەر بنەمای پێشبینییەکانی تێکڕا و جیاوازیی تا، ئەلفا و ڕێژەی شارپ (Sharpe ratio)ی ستراتیژییەکی تا-ی جێگیر بە نزیکەیی دوو بەرامبەر دەکاتەوە.",
+      "بەکۆمەڵجووڵان (Comomentum) بریتییە لە هاوپەیوەندیی گەڕانەوەی نا ئاسایی بەرزبوونەوەی فرێکوێنسی لە نێوان ئەو پشکانەی کە ستراتیژییەکی ئاسایی تا ململانێیان لەسەر دەکات. کاتێک بەکۆمەڵجووڵان نزم دەبێت، ستراتیژییەکانی تا جێگیرکەرن، کە ڕەنگدانەوەی دیاردەی وەڵامنەدانەوەی کەمە کە سەوداکاران (arbitrageurs) ڕاستی دەکەنەوە. کاتێک بەکۆمەڵجووڵان بەرز دەبێت، گەڕانەوەی پشکەکانی تا بە توندی پێچەوانە دەبێتەوە، کە ڕەنگدانەوەی پەرەکردنی پێشووە لە مامەڵەکردنی تا-ی قەرەباڵغ کە نرخەکان لە بنەماکان دوور دەخاتەوە.",
+      "پاداشتەکانی لادان، وەک تا، ئەگەری زیاتریان هەیە کە بەدوای سەردەمە قەرەباڵغەکاندا ئەنجامی خراپیان هەبێت. بە پێچەوانەوە، پاداشتەکانی بەیەکگەیشتن، وەک بەها (value)، نیشانەکانی سەرکەوتوویی نیشان دەدەن کاتێک دەپەڕنەوە بۆ قۆناغەکانی ڕەوتی گەورەتری وەبەرهێنەران.",
+      "مودێلێکی نرخاندنی سەرمایەی مەرجدار بە مەترسی و نادڵنیایییەوە ئاماژە بەوە دەکات کە بەرکەوتەکانی پۆرتفۆلیۆکانی پشک بۆ فاکتەرەکانی بازاڕ و نادڵنیایی پاداشتی مەترسیی ئەرێنی هەڵدەگرن. پۆرتفۆلیۆکانی پشک کە هاوپەیوەندییەکی بەرزیان لەگەڵ نادڵنیایی ئابووریدا هەیە کە بە پاداشتی مەترسی جیاوازی (variance risk premium) نوێنەرایەتی دەکرێت، پاداشتێکی ساڵانەی گرنگی 8% هەڵدەگرن بە بەراورد لەگەڵ ئەو پۆرتفۆلیۆیانەی کە هاوپەیوەندییەکی کەمتر لەگەڵ ئەواندا هەیە.",
+      "پێکهاتەی گەیشتن بە وادەی داراییپێدان کاریگەری لەسەر بەشی بەراوردکاری گەڕانەوەی پشکەکان دەکات. داراییپێدانی کورتخایەن بە پاداشتێکی ئەرێنی بەستراوەتەوە بە بەراورد لەگەڵ داراییپێدانی درێژخایەن، کە ڕەنگدانەوەی بەرکەوتەی بەرزتری پشکە بۆ مەترسی سیستماتیک لە مودێلەکانی مەترسی دەستاودەستکردنی قەرزدا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی دەستنیشانکردن: جیاکردنەوەی گوشارە میکانیکییەکان لە پێچەوانەبوونەوە پێکهاتەیییەکانی ئاڕاستە",
+     "t": [
+      "بۆ ڕێنماییکردنی ئاڵوگۆڕە نۆڕینەکانی بازاڕ، مامەڵەکارانی ناوەند و پیشەیی پێویستیان بە چوارچێوەیەکی دەستنیشانکردنی ڕێکخراو هەیە. پشتبەستن تەنها لەسەر تای نرخەکانی سەر دێڕەکان زۆر جار دەبێتە هۆی شوێنکەوتنی گوشارە میکانیکییە کورتخایەنە ماندووەکان. لەبری ئەوە، دەبێت بەشداربووانی بازاڕ ڕالییەکە دابەش بکەن بۆ سێ پێكهاتەی دیار: گۆڕانکاری لە پێکهاتەی وادەی نۆڕین، بڵاوبوونەوەی فرەوانیی پێوەر، و بەردەوامی قەبارەی دوای بەسەرچوون.",
+      "هەنگاوی ١: هەڵسەنگاندن بۆ خێرایی و شوێنی گرژبوونی نۆڕین بکە. پێچەوانەبوونەوەی ئاڕاستەی بەردەوام بە تەختبوونی ڕێکخراوی ئاستی نۆڕینی دەربڕدراو و خاووبوونەوەی نۆڕینی دەربڕدراوی مانگی پێشەوە و مانگی دواوە دەناسریتەوە. ئەگەر دابەزینی VIX تەنها لە گرێبەستەکانی مانگی پێشەوەدا بێت لە کاتێکدا پێکهاتەی وادەی ٣ مانگی و ٦ مانگی بە بەرزی یان ڕاست دەمێنێتەوە، ڕالییەکە بە پلەی یەکەم بەهۆی میکانیزمی جێگیرکردنی ئامرازە وەرگیراوەکانەوە دەجووڵێت نەک دابەزینی پێکهاتەیی لە نادڵنیایی ماکرۆئابووریدا.",
+      "هەنگاوی ٢: پشکنین بۆ بڵاوبوونەوەی فاکتەری بەشی بەراوردکاری بکە. گەڕانەوەی سەدیی ئەو پشکانەی کە زۆرترین فرۆشتنی کورتخایەنیان لەسەرە یان بیتا-ی بەرزیان هەیە لەگەڵ هاوسەنگییە نۆڕین-نزم، کوالیتی-بەرزەکان بەراورد بکە. ئەگەر ڕێبەرەکانی تاکی-پشک بە بەرژەوەندی کورتخایەنی بەرزەوە لە پێوەرە فرەوانەکان بە چەندین لاڕێبوونی ستاندارد باڵاتر بن لە کاتێکدا کەرتە بەرگرییکارەکان جێگیر دەمێننەوە، بەرەوپێشچوونەکە لەگەڵ نموونەی داڕمانی تاداندا دەگونجێت.",
+      "هەنگاوی ٣: پشکنین بۆ بەردەوامی قەبارەی دوای بەسەرچوونی ئۆپشنەکان بکە. بەدوای بەسەرچوونی گەورەی ئامرازە وەرگیراوەکاندا، پابەندبوونەکانی هێجکردنی دێلتای مامەڵەکاران بە تەواوی سەردەپەڕێنرێنەوە. ئەگەر بەرەوپێشچوونی پێوەرێک بە تەواوی میکانیکی بووبێت، پەستانی کڕین بە ئاسایی لە ماوەی دوو تا سێ دانیشتنی مامەڵەکردندا دوای بەسەرچوونی ئۆپشنەکان نەمێنێت، و بۆشایییەکی نەقدینەیی بەجێدەهێڵێت کە بازاڕ بۆ گەڕانەوەی توند تووشی مەترسی دەکات.",
+      "هەنگاوی ٤: هەڵسەنگاندن بۆ پاداشتی مەترسی جیاوازی بکه. پشکنین بکە کە ئایا جیاوازی نێوان نۆڕینی دەربڕدراو و نۆڕینی بەدیهاتوو فرەوان دەبێت یان تەسک دەبێتەوە. پۆرتفۆلیۆکان کە بە توندی بەرکەوتەی پاداشتی مەترسی جیاوازییان هەیە، دەرئەنجامی گەڕانەوەی پێکهاتەیییان هەڵگرتووە کە دەبێت پێش تەرخانکردنی سەرمایەی درێژخایەن ڕەچاو بکرێن."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەسەکراو: هەڵسەنگاندنی بەرزبوونەوەی پشکەکان لە ١٨ی کانوونی یەکەم لەگەڵ داتاکانی ئەمڕۆی نرخ و نۆڕین",
+     "t": [
+      "ئێمە هەڵسەنگاندن دەکەین بۆ ئەوەی چۆن داتای بازاڕ کاریگەری لەسەر پۆرتفۆلیۆیەکی سیستماتیک دادەنێت کە ئامانجگری نۆڕینی دینامیکی بەکاردێنێت.",
+      "لە ١٨ی کانوونی یەکەمی ٢٠٢٦، پێوەری VIX لە 17.39 خاڵدا داخرایەوە، دوای ئەوەی لە ماوەی هەفتەی پێشووتردا بە ڕێژەی 25.2% دابەزیبوو. ئێمە هێڵی بنەڕەتی نۆڕینی دەربڕدراو لە حەوت ڕۆژ پێشترەوە سەرلەنوێ دروست دەکەینەوە بۆ دیاریکردنی بڕی گۆڕانکاری لە بەرکەوتەی نۆڕینی یاساییدا.",
+      "جیاوازی نێوان دوو تەرخانکردنەکە هەڵکشانی سەرلەنوێ داراییپێدانی میکانیکی نیشان دەدات. هاوکێشەی سیستماتیکی ئامانجگری نۆڕین داوای کڕینی پشکی 21736.63 USD بۆ ئەم هەژمارە گریمانەیییەی 100,000 USD دەکات، کە تەنها بەهۆی دابەزینی 25.2% لە نۆڕینی دەربڕدراودا دروست بووە بێ ئەوەی هیچ گۆڕانکارییەک لە قازانجی بنەڕەتی کۆمپانیاکاندا ڕووبدات.",
+      "دواتر، ئێمە بڵاوبوونەوەی فاکتەر بە بەراوردکردنی جووڵەکانی پێوەری بنەڕەتی لەگەڵ ئەنجامدەرانی تاکی-پشک دەپشکنین. لە ماوەی هەفتەی کۆتایی هاتوو لە ١٨ی کانوونی یەکەم، S&P 500 بە ڕێژەی 3.33% زیادی کرد و لە 7301.33 خاڵدا داخرایەوە، کە ئاماژە بە ئاستی بنەڕەتی 7066.03 خاڵ لە هەفتەیەک پێشتردا دەکات.",
+      "لە هەمان پەنجەرەی هەفتانەدا، Tesla بە ڕێژەی 12.65% بەرەوپێش چوو و لە 393.33 دۆلاردا داخرایەوە، کە لە نرخی بنەڕەتی 349.16 دۆلارەوە بەرز بووەتەوە.",
+      "Nvidia بە ڕێژەی 10.73% لە ماوەی هەفتەکەدا بەرەوپێش چوو و گەیشتە 141.22 دۆلار، کە لە ئاستی پێشووی 127.54 دۆلارەوە سەرکەوتووە.",
+      "ژمێرەکردنی گەڕانەوەی زیادە دەریخست کە Tesla بڕی 9.32 خاڵی سەدیی سەرکەوتنی بەسەر پێوەری S&P 500دا بەدەستهێناوە، لە کاتێکدا Nvidia بڕی 7.40 خاڵی سەدیی گەڕانەوەی زیادی دروست کردووە.",
+      "کاتێک سەرلەنوێ داراییپێدانی میکانیکی پێوەر هاوکات دەبێت لەگەڵ دەستکەوتە زۆر گەورەکان لە پێکهاتەکانی بیتا-بەرزدا، دەبێت مامەڵەکاران وەک هەڵکشانێکی نەقدینەیی توند مامەڵە لەگەڵ ئەم جووڵەیەدا بکەن نەک کۆکردنەوەی بەربڵاوی پشتڕاستکراوە."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی جێبەجێکردنی مامەڵەکردن و مەترسییەکانی سەرپەرشتیکردنی مەترسی کە دەبێت لێیان بەدوور بێت",
+     "t": [
+      "پێوەری S&P 500 بەرزبوونەوەی 4.4%ی تەنها لە دوو دانیشتندا تۆمار کرد، بەڵام ستراتیژکارە تەکنیکییەکان هۆشدارییان لە دابەزینی 12%ی نزیک داوە.",
+      "بەڵگە ئەکادیمییەکان نیشانی دەدەن کە بەشداربووانی ئۆپشنی تاکەکەس حەز لە ئۆپشنە هەفتانەیییەکان دەکەن کە تێکڕای جیاوازیی کڕین-فرۆشتنیان 12.6%ە، و بە تێکڕا پارە دەدۆڕێنن.",
+      "وەک دۆزراوە بەرجەستەکان نیشانی دەدەن، داراییپێدانی کورتخایەن بە پاداشتێکی ئەرێنی بەستراوەتەوە کە ڕەنگدانەوەی بەرکەوتەی بەرزتری پشکە بۆ مەترسی سیستماتیک و مەترسی دەستاودەستکردنی قەرز."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی گۆڕانکاری 1-هەفتەیی و 1-ڕۆژەی VIX بپێوە.",
+    "گەڕانەوەی زیادی پشکەکان بەراورد بە پێوەرە گشتییەکان ژمێڕە بکە.",
+    "چاودێری ڕۆژژمێری بەسەرچوونی ئۆپشنەکان بکە بۆ دەستنیشانکردنی ڕووداوە سەرەکییەکان، وەک بەسەرچوونی سێینە.",
+    "بەرکەوتەی پشکەکان بە شێوەیەکی دینامیکی بگۆڕە لەسەر بنەمای جیاوازی بەدیهاتووی پۆرتفۆلیۆ نەک فرەوانکردنی قەبارەی پۆزیشن لە وەڵامی بەرزبوونەوەی لەناکاوی نرخدا."
+   ],
+   "mistakes": [
+    "تێگەیشتن لە هێجکردنی دێلتای مامەڵەکارانی ئۆپشنی میکانیکی وەک کۆکردنەوەی دامەزراوەیی ڕاستەقینە.",
+    "کڕینی ئۆپشنە هەفتانەیییەکان بە جیاوازیی فرەوانی کڕین-فرۆشتن، کە دەبێتە هۆی زەرەری تێکڕای تاکەکەس.",
+    "پێشبینیکردنی ئەوەی کە بازدانی 4.4% لە دوو ڕۆژدا لە پێوەرە بنەڕەتییەکاندا مەترسییە پێکهاتەیییەکان لادەبات، و پشتگوێخستنی هۆشدارییەکانی دابەزینی 12%ی نزیک.",
+    "پشتگوێخستنی پێوەرەکانی قەرەباڵغیی فاکتەر و مەترسییەکانی بەکۆمەڵجووڵان، کە دەبێتە هۆی زەرەری چاوەڕواننەکراوی پۆرتفۆلیۆ کاتێک فاکتەرەکانی تا تووشی پێچەوانەبوونەوەی توند دەبنەوە."
+   ],
+   "terms": [
+    [
+     "Short Squeeze",
+     "بەرزبوونەوەیەکی خێرای نرخی سەرمایەیەک کە بە پلەی یەکەم بەهۆی زیاده‌ڕەویی لە فرۆشتنی کورتخایەن و داپۆشینی ناچارییەوە دەجووڵێت نەک بنەما سەرەکییەکانی کارکردن."
+    ],
+    [
+     "Greeks",
+     "هەستیارییەکانی بیرکاریی دارایی کە ئاماژەن بۆ پەرچەکردنی نرخی ئامرازی وەرگیراو بۆ پارامەترە بنەڕەتییەکان وەک نرخ، کات، و نۆڕین."
+    ],
+    [
+     "Comomentum",
+     "هاوپەیوەندیی گەڕانەوەی نا ئاسایی بەرزبوونەوەی فرێکوێنسی لە نێوان ئەو پشکانەی کە ستراتیژییەکانی تا ئامانجیان دەگرن، کە وەک ئامرازێکی چەندایەتی بۆ قەرەباڵغیی مامەڵەکردن بەکاردێت."
+    ],
+    [
+     "Variance Risk Premium",
+     "نوێنەرێک بۆ نادڵنیایی ئابووری، کە ڕەنگدانەوەی قەرەبووکردنەوەی بازاڕە بۆ هەڵگرتنی نادڵنیایی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7301.33 on 2026-12-18; change over 1 day: 1.46%; change over 1 week: 3.33%; change over 1 month: -0.3%; change over 1 year: 8.63%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T12:23:21+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27826.76 on 2026-12-18; change over 1 day: 1.53%; change over 1 week: 5.75%; change over 1 month: 2.62%; change over 1 year: 12.9%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T12:23:21+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "The S&P 500 just jumped 4.4% in two days. Merrill Lynch’s former head of technical analysis sees a 12% drop ahead.",
+   "url": "https://www.marketwatch.com/story/the-s-p-500-just-jumped-4-4-in-two-days-merrill-lynchs-former-head-of-technical-analysis-sees-a-12-drop-ahead-7ae3ee10?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by MarketWatch on 2026-12-18T12:13: The S&P 500 just jumped 4.4% in two days. Merrill Lynch’s former head of technical analysis sees a 12% drop ahead.",
+   "checked": {
+    "at": "2026-12-19T12:23:23+00:00",
+    "status": 401
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.39 on 2026-12-18; change over 1 day: -14.67%; change over 1 week: -25.2%; change over 1 month: -38.85%; change over 1 year: 23.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T12:23:22+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "How Friday’s record $9 trillion ‘triple witching’ could clear a path for a monster year-end rally",
+   "url": "https://www.marketwatch.com/story/how-fridays-record-9-trillion-triple-witching-could-clear-a-path-for-a-monster-year-end-rally-f0c316ae?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by MarketWatch on 2026-12-17T20:43: How Friday’s record $9 trillion ‘triple witching’ could clear a path for a monster year-end rally",
+   "checked": {
+    "at": "2026-12-19T12:23:23+00:00",
+    "status": 401
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "We're buying again in a market still oversold even after Thursday's incredible rally",
+   "url": "https://www.cnbc.com/investingclub/2026/12/18/were-buying-again-in-a-market-still-oversold-after-thursdays-big-rally.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T16:59: We're buying again in a market still oversold even after Thursday's incredible rally. The article's own text: We first started putting money to work when the market tipped into oversold on Tuesday.",
+   "checked": {
+    "at": "2026-12-19T12:23:23+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "An eerie similarity to 1929 emerges as markets head toward record-breaking options expiry",
+   "url": "https://www.cnbc.com/2026/12/18/an-eerie-similarity-to-1929-emerges-as-markets-head-toward-record-breaking-options-expiry.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T15:11: An eerie similarity to 1929 emerges as markets head toward record-breaking options expiry",
+   "checked": {
+    "at": "2026-12-19T12:23:23+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "This week’s sharp stock-market rally was right on schedule. Here’s why it might not last, according to these strategists.",
+   "url": "https://www.marketwatch.com/story/this-weeks-sharp-stock-market-rally-was-right-on-schedule-heres-why-it-might-not-last-according-to-these-strategists-c696e147?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by MarketWatch on 2026-12-18T12:00: This week’s sharp stock-market rally was right on schedule. Here’s why it might not last, according to these strategists.",
+   "checked": {
+    "at": "2026-12-19T12:23:23+00:00",
+    "status": 401
+   },
+   "n": 8
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 141.22 on 2026-12-18; change over 1 day: 2.5%; change over 1 week: 10.73%; change over 1 month: -6.45%; change over 1 year: -17.39%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T12:23:22+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "data",
+   "title": "Tesla — Tesla · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/TSLA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Tesla (USD), source Tesla · Yahoo Finance: daily close 393.33 on 2026-12-18; change over 1 day: 4.6%; change over 1 week: 12.65%; change over 1 month: 2.5%; change over 1 year: -15.82%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T12:23:22+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Greeks (finance)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Greeks_(finance)",
+   "date": "2026-12-09",
+   "excerpt": "In mathematical finance, the Greeks are the quantities representing the sensitivity of the price of a derivative instrument, such as an option or future, to changes in one or more underlying parameters on which the value of an instrument or portfolio of financial instruments is dependent. The name is used because the most common of these sensitivities are denoted by Greek letters. Collectively these have also been called the risk sensitivities, risk measures or hedge parameters.",
+   "checked": {
+    "at": "2026-12-19T12:23:23+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Demand-Based Option Pricing",
+   "url": "https://doi.org/10.1093/rfs/hhp005",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Nicolae Bogdan Garleanu",
+    "Lasse Heje Pedersen",
+    "Allen M. Poteshman"
+   ],
+   "date": "2009",
+   "cited_by": 911,
+   "excerpt": "We model the demand-pressure effect on prices when options cannot be perfectly hedged. The model shows that demand pressure in one option contract increases its price by an amount proportional to the variance of the unhedgeable part of the option. Similarly, the demand pressure increases the price of any other option by an amount proportional to the covariance of their unhedgeable parts. Empirically, we identify aggregate positions of dealers and end users using a unique dataset, and show that demand-pressure effects help explain well-known option-pricing puzzles. First, end users are net long index options, especially out-of-money puts, which helps explain their apparent expensiveness and the smirk. Second, demand patterns help explain the prices of single-stock options.",
+   "checked": {
+    "at": "2026-12-19T12:23:24+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Retail Trading in Options and the Rise of the Big Three Wholesalers",
+   "url": "https://doi.org/10.1111/jofi.13285",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Svetlana Bryzgalova",
+    "Anna Pavlova",
+    "Taisiya Sikorskaya"
+   ],
+   "date": "2023",
+   "cited_by": 209,
+   "excerpt": "We document a rapid increase in retail trading in options in the United States. Facilitated by payment for order flow (PFOF) from wholesalers executing retail orders, retail trading recently reached over 60% of total market volume. Nearly 90% of PFOF comes from three wholesalers. Exploiting new flags in transaction‐level data, we isolate wholesaler trades and build a novel measure of retail options trading. Our measure comoves with equity‐based retail activity proxies and drops significantly during U.S. brokerage platform outages and trading restrictions. Retail investors prefer cheaper, weekly options with average bid‐ask spread of 12.6%, and lose money on average.",
+   "checked": {
+    "at": "2026-12-19T12:23:24+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "ref",
+   "title": "Short squeeze",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Short_squeeze",
+   "date": "2026-11-19",
+   "excerpt": "In the stock market, a short squeeze is a rapid increase in the price of a stock owing primarily to an excess of short selling of a stock rather than underlying fundamentals. A short squeeze occurs when demand has increased relative to supply because short sellers have to buy stock to cover their short positions.",
+   "checked": {
+    "at": "2026-12-19T12:23:23+00:00",
+    "status": 200
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Momentum crashes",
+   "url": "https://doi.org/10.1016/j.jfineco.2015.12.002",
+   "publisher": "Journal of Financial Economics",
+   "authors": [
+    "Kent Daniel",
+    "Tobias J. Moskowitz"
+   ],
+   "date": "2016",
+   "cited_by": 1281,
+   "excerpt": "Despite their strong positive average returns across numerous asset classes, momentum strategies can experience infrequent and persistent strings of negative returns. These momentum crashes are partly forecastable. They occur in panic states, following market declines and when market volatility is high, and are contemporaneous with market rebounds. The low ex ante expected returns in panic states are consistent with a conditionally high premium attached to the option like payoffs of past losers. An implementable dynamic momentum strategy based on forecasts of momentum’s mean and variance approximately doubles the alpha and Sharpe ratio of a static momentum strategy and is not explained by other factors. These results are robust across multiple time periods, international equity markets, and other asset classes.",
+   "checked": {
+    "at": "2026-12-19T12:23:23+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Comomentum: Inferring Arbitrage Activity from Return Correlations",
+   "url": "https://doi.org/10.1093/rfs/hhab117",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Dong Lou",
+    "Christopher Polk"
+   ],
+   "date": "2021",
+   "cited_by": 124,
+   "excerpt": "We propose a novel measure of arbitrage activity to examine whether arbitrageurs can have a destabilizing effect on the stock market. We focus on stock price momentum, a classic example of a positive-feedback strategy that our theory predicts can be destabilizing. Our measure, dubbed comomentum, is the high-frequency abnormal return correlation among stocks on which a typical momentum strategy would speculate. When comomentum is low, momentum strategies are stabilizing, reflecting an underreaction phenomenon that arbitrageurs correct. When comomentum is high, the returns on momentum stocks strongly revert, reflecting prior overreaction from crowded momentum trading that pushes prices away from fundamentals. Authors have furnished an Internet Appendix, which is available on the Oxford University Press Web site next to the link to the final published paper online.",
+   "checked": {
+    "at": "2026-12-19T12:23:23+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "The Impact of Crowding in Alternative Risk Premia Investing",
+   "url": "https://doi.org/10.1080/0015198x.2019.1600955",
+   "publisher": "Financial Analysts Journal",
+   "authors": [
+    "Nick Baltas"
+   ],
+   "date": "2019",
+   "cited_by": 35,
+   "excerpt": "Crowding is a major concern for investors in alternative risk premia. By focusing on the distinct mechanics of various systematic strategies, this study introduces a framework that provides insights into the implications of crowding for subsequent strategy performance. Understanding such implications is key for strategy design, portfolio construction, and performance assessment. The analysis shows that divergence premia, such as momentum, are more likely to underperform following crowded periods. Conversely, convergence premia, such as value, show signs of outperformance as they transition into phases of larger investor flows.",
+   "checked": {
+    "at": "2026-12-19T12:23:23+00:00",
+    "status": 302
+   },
+   "n": 17
+  },
+  {
+   "kind": "paper",
+   "title": "Risk, Uncertainty, and Expected Returns",
+   "url": "https://doi.org/10.1017/s0022109016000417",
+   "publisher": "Journal of Financial and Quantitative Analysis",
+   "authors": [
+    "Turan G. Bali",
+    "Hao Zhou"
+   ],
+   "date": "2016",
+   "cited_by": 199,
+   "excerpt": "A conditional asset pricing model with risk and uncertainty implies that the time-varying exposures of equity portfolios to the market and uncertainty factors carry positive risk premia. The empirical results from the size, book-to-market, momentum, and industry portfolios indicate that the conditional covariances of equity portfolios with market and uncertainty predict the time-series and cross-sectional variation in stock returns. We find that equity portfolios that are highly correlated with economic uncertainty proxied by the variance risk premium (VRP) carry a significant annualized 8% premium relative to portfolios that are minimally correlated with VRP.",
+   "checked": {
+    "at": "2026-12-19T12:23:23+00:00",
+    "status": 302
+   },
+   "n": 18
+  },
+  {
+   "kind": "paper",
+   "title": "Debt Refinancing and Equity Returns",
+   "url": "https://doi.org/10.1111/jofi.13162",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Nils Friewald",
+    "Florian Nagler",
+    "Christian Wagner"
+   ],
+   "date": "2022",
+   "cited_by": 78,
+   "excerpt": "This paper presents empirical evidence that the maturity structure of financial leverage affects the cross‐section of equity returns. We find that short‐term leverage is associated with a positive premium, whereas long‐term leverage is not. The premium for short‐term compared to long‐term leverage reflects higher exposure of equity to systematic risk. To rationalize our findings, we show that the same patterns emerge in a model of debt rollover risk with endogenous leverage and debt maturity choice. Our results suggest that analyses of leverage effects in asset prices and corporate financial applications should account for the maturity structure of debt.",
+   "checked": {
+    "at": "2026-12-19T12:23:23+00:00",
+    "status": 302
+   },
+   "n": 19
+  }
+ ],
+ "words": 1405,
+ "read_min": 7,
+ "check": {
+  "supported": 21,
+  "partial": 25,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 6
+ },
+ "models": {
+  "gemini-3.6-flash": 4,
+  "gemini-3.8-flash": 1,
+  "gemini-3.5-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
