@@ -1581,8 +1581,8 @@ html.pm-mob #pro .pm-li>.pm-la{flex:0 1 auto}
 #pro .pm-tg .pm-tool{margin-left:4px}
 #pro .pm-tools>.pm-tool{margin-left:0}
 #pro .pm-tool:hover{background:#2e2e2e}
-#pro .pm-tool .pm-ic{width:28px;height:28px;stroke-width:1.15}
-#pro .pm-tool .pm-icoi{width:28px;height:28px}
+#pro .pm-tool .pm-ic{width:24px;height:24px;stroke-width:1.15}
+#pro .pm-tool .pm-icoi{width:24px;height:24px}
 #pro .pm-tsep{width:36px;background:#2e2e2e;margin:4px 0}
 #pro .pm-tfly{right:0;top:0;bottom:0;width:8px;height:auto;border-radius:0 4px 4px 0;opacity:0;color:#dbdbdb}
 #pro .pm-tfly i{right:1px;bottom:auto;top:50%;width:5px;height:5px;margin-top:-3px;border:0;border-right:1.3px solid currentColor;border-bottom:1.3px solid currentColor;transform:rotate(-45deg)}
@@ -1698,3 +1698,9 @@ html[dir=rtl] #pro .pm-tfh.fold .pm-tfch,#pro [dir=rtl] .pm-tfh.fold .pm-tfch{tr
 #pro .pm-tfi .pm-fav{font-size:13px;opacity:0;margin:0;padding:4px;cursor:pointer}
 #pro .pm-tfi:hover .pm-fav,#pro .pm-tfi .pm-fav:focus{opacity:.45}#pro .pm-tfi .pm-fav.on{opacity:1;color:var(--acc)}
 #pro.pm-light .pm-tfi{color:#131315}#pro.pm-light .pm-tfi:hover{background:#ececea}#pro.pm-light .pm-tfh{color:#6a6a66}
+/* owner 2026-12-19 (Omid Dabbaghchi Mokri): favourites toolbar sized as TradingView's, a thin bar that keeps the time axis readable;
+   icons drawn at their own 24px size on the drawing rail */
+#pro .pm-favbar{padding:2px 3px;gap:0;border-radius:6px;border-color:rgba(255,255,255,.1);box-shadow:0 2px 8px rgba(0,0,0,.45)}
+#pro .pm-favbar .pm-ftool{width:32px;height:30px;margin:0;border-radius:4px}
+#pro .pm-favbar .pm-ftool .pm-ic,#pro .pm-favbar .pm-ftool .pm-icoi{width:22px;height:22px;stroke-width:1.2}
+#pro .pm-favbar .pm-fgrip{width:10px;height:22px}
