@@ -179,8 +179,8 @@
   /* ---------------------------------------------------------------- state (saved automatically) */
   var ROT = ['BTC', 'ETH', 'SOL', 'BNB', 'XRP', 'DOGE', 'XAUT', 'ADA', 'LINK', 'AVAX', 'TRX', 'LTC', 'DOT', 'NEAR', 'SUI', 'UNI'];
   var LAYOUTS = { '1': 1, '2v': 2, '2h': 2, '3': 3, '3v': 3, '4': 4, '6': 6, '8': 8, '9': 9, '12': 12, '16': 16 };
-  var TYPES = ['candle', 'hollow', 'volcandle', 'heikin', 'bars', 'highlow', 'line', 'linemk', 'step', 'area', 'hlcarea', 'baseline', 'columns', 'renko', 'lbreak', 'kagi', 'pnf'];
-  var XFORM = { renko: 1, lbreak: 1, kagi: 1, pnf: 1 };          /* rebuilt from price alone (time only orders them) */
+  var TYPES = ['candle', 'hollow', 'volcandle', 'heikin', 'bars', 'highlow', 'line', 'linemk', 'step', 'area', 'hlcarea', 'baseline', 'columns', 'renko', 'lbreak', 'kagi', 'pnf', 'range'];
+  var XFORM = { renko: 1, lbreak: 1, kagi: 1, pnf: 1, range: 1 };          /* rebuilt from price alone (time only orders them) */
   var TFS = { s: ['1s', '5s', '10s', '15s', '20s', '30s', '45s'], m: ['1m', '3m', '5m', '15m', '30m', '45m'], h: ['1h', '2h', '3h', '4h', '6h', '8h', '12h'], d: ['1d', '3d', '1w', '1M'] };
   function hasLogo(s) { return P.hasLogo ? P.hasLogo(s) : (!P._logoSet || P._logoSet.has(s)); }      /* site rule: no coin without its own logo */
   function newChart(sym) { return { sym: sym || 'BTC', tf: '1d', type: 'candle', inds: [{ id: 'kvol', p: I.params('kvol', {}), u: P.uid() }], scale: { mode: 0, auto: 1 } }; }
@@ -892,7 +892,7 @@
   Cell.prototype.fmt = function (p) { return P.fmt(p, this.prec()); };
   /* a series that carries only closing prices (the rebuilt dominance history, an index kept as daily closes) has no
      body and no wick to draw: it is shown as a line whatever candle type is chosen, and the choice itself is kept */
-  var SOLID = { candle: 1, bars: 1, heikin: 1, volcandle: 1, highlow: 1, renko: 1, kagi: 1, pnf: 1, lbreak: 1, hlcarea: 1 };
+  var SOLID = { candle: 1, bars: 1, heikin: 1, volcandle: 1, highlow: 1, renko: 1, kagi: 1, pnf: 1, lbreak: 1, hlcarea: 1, range: 1 };
   Cell.prototype.closeOnly = function () {
     var b = this.bars, n = b.length; if (n < 6) return false;
     for (var i = Math.max(0, n - 60); i < n; i++) { var x = b[i]; if (x.o !== x.c || x.h !== x.c || x.l !== x.c) return false; }
@@ -1048,6 +1048,7 @@
     if (t === 'kagi') return I.kagi(bars, this.boxSize(bars));
     if (t === 'pnf') return I.pnf(bars, this.boxSize(bars), tp.rev || 3);
     if (t === 'lbreak') return I.lbreak(bars, tp.lines || 3);
+    if (t === 'range') return I.rangeBars(bars, this.boxSize(bars));   /* TradingView's «Range» bars (Omid Dabbaghchi Mokri) */
     return bars;
   };
   /* ---- the candle colour engine. Besides "green up, red down" a candle can be coloured by a rule read from the bars
@@ -1644,9 +1645,9 @@
     /* the rows are rebuilt only when the list itself changes. A price tick or a move of the crosshair changes the
        numbers alone, so the eye, gear and × stay under the pointer and a click on them always lands */
     var sig = LANG + '#' + (de.classList.contains('pm-mob') ? 'm' : 'd') + (LEGF ? 'f' : '') + '#' + SIG.join('~');
-    if (box._sig === sig && !LEGF) {
-      var rows = $$('.pm-li', box).concat(this._plg ? $$('.pm-li', this._plg) : []);
-      if (rows.length === VALS.length) { rows.forEach(function (r) { var e = r.querySelector('.pm-lvv'), q = VU[r.getAttribute('data-u')]; if (e && q != null && e._v !== q) { e._v = q; e.innerHTML = q; } }); this.plgPos(); return; }
+    if (box._sig === sig) {   /* folded too: the one arrow stays put, so it can be hovered and clicked while prices tick */
+      var rows = (LEGF ? [] : $$('.pm-li', box)).concat(this._plg ? $$('.pm-li', this._plg) : []);
+      if (LEGF || rows.length === VALS.length) { rows.forEach(function (r) { var e = r.querySelector('.pm-lvv'), q = VU[r.getAttribute('data-u')]; if (e && q != null && e._v !== q) { e._v = q; e.innerHTML = q; } }); this.plgPos(); return; }
     }
     box._sig = sig;
     box.innerHTML = html;
@@ -1665,12 +1666,15 @@
           if (a === 'more') indMore(self, x, b);
         };
       });
+      /* as on TradingView: a double-click on the row opens its settings, a right-click opens the «More» menu */
+      row.ondblclick = function (e) { if (e.target.closest && e.target.closest('button')) return; e.stopPropagation(); e.preventDefault(); if (I.DEF[x.id] && I.DEF[x.id].ours && self.series[x.u] && self.series[x.u].pine && P.Pine.settings) P.Pine.settings(self, x, self.series[x.u]); else if (I.DEF[x.id]) indSettings(self, x); };
+      row.oncontextmenu = function (e) { if (!I.DEF[x.id]) return; e.preventDefault(); e.stopPropagation(); indMore(self, x, row, { x: e.clientX, y: e.clientY }); };
     });
   };
   /* TradingView's «More» (…) menu on an indicator's legend row: alert, visual order, visibility on intervals, move to
      another pane, copy, hide, settings, remove (Omid Dabbaghchi Mokri) */
   var ALIND = { rsi: 'rsi', sma: 'ma', ema: 'ma', bb: 'bb', st: 'st', stoch: 'stoch', macd: 'macd', vol: 'vol' };
-  function indMore(cell, x, anchor) {
+  function indMore(cell, x, anchor, at) {
     var rec = cell.series[x.u], pk = rec && !x.off ? rec.pane || 0 : 0, nm = indShort(x), D = I.DEF[x.id] || {};
     function same() { return cell.cfg.inds.filter(function (z) { var r = cell.series[z.u]; return !z.off && r && (r.pane || 0) === pk; }); }
     var grp = same(), gi = grp.indexOf(x);
@@ -1723,7 +1727,7 @@
       D.p || D.ours ? { label: T('settings') + '…', icon: 'gear', act: function () { if (D.ours && rec && rec.pine && P.Pine.settings) P.Pine.settings(cell, x, rec); else indSettings(cell, x); } } : null,
       { label: T('remove'), icon: 'trash', act: function () { cell.cfg.inds = cell.cfg.inds.filter(function (z) { return z.u !== x.u; }); cell.indsChanged(); } }
     ];
-    menu(anchor, items, { cls: 'pm-tvm' });
+    menu(anchor, items, at ? { cls: 'pm-tvm', at: at } : { cls: 'pm-tvm' });
   }
   /* place each pane's indicator rows at the top-left of that pane; called after a rebuild and whenever the panes move */
   Cell.prototype.plgPos = function () {
@@ -2401,8 +2405,8 @@
     var t = cell.cfg.type, tp = cell.cfg.tp || {}, f = h('<form class="pm-iset"></form>');
     function row(k, val, ph) { var r = h('<label class="pm-field"><span></span><input class="pm-in" type="number" step="any" min="0" inputmode="decimal"></label>'); $('span', r).textContent = T('tp_' + k); var i = $('input', r); i.name = k; i.value = val || ''; if (ph) i.placeholder = ph; f.appendChild(r); }
     if (t === 'lbreak') row('lines', tp.lines || 3);
-    else { row(t === 'kagi' ? 'rev' : 'box', tp.box || '', T('tpAuto', { v: cell.fmt(cell.boxAuto || I.autoBox(cell.bars)) })); if (t === 'pnf') row('boxes', tp.rev || 3); }
-    var note = { lbreak: 'tpLinesNote' }[t] || 'tpBoxNote';
+    else { row(t === 'kagi' ? 'rev' : t === 'range' ? 'range' : 'box', tp.box || '', T('tpAuto', { v: cell.fmt(cell.boxAuto || I.autoBox(cell.bars)) })); if (t === 'pnf') row('boxes', tp.rev || 3); }
+    var note = { lbreak: 'tpLinesNote', range: 'tpRangeNote' }[t] || 'tpBoxNote';
     f.appendChild(h('<p class="pm-note"></p>')); $('.pm-note', f).textContent = T(note);
     f.appendChild(h('<div class="pm-row"><button class="pm-btn pri" type="submit">' + esc(T('apply')) + '</button><button class="pm-btn" type="button" data-r>' + esc(T('reset')) + '</button></div>'));
     f.onsubmit = function (e) {
