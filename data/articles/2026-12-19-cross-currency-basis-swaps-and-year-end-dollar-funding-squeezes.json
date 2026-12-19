@@ -1,0 +1,794 @@
+{
+ "slug": "2026-12-19-cross-currency-basis-swaps-and-year-end-dollar-funding-squeezes",
+ "date": "2026-12-19",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-19T22:39:38+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "DXY",
+  "EURUSD",
+  "USDJPY",
+  "GBPUSD",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 106.29,
+   "chg_1d": 0.23,
+   "chg_1w": 0.74,
+   "chg_1m": 2.34,
+   "chg_1y": 8.05,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-18",
+   "close": 1.0704,
+   "chg_1d": -0.07,
+   "chg_1w": -1.07,
+   "chg_1m": -2.62,
+   "chg_1y": -9.18,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "GBPUSD",
+   "name": "GBP/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-18",
+   "close": 1.2796,
+   "chg_1d": 0.17,
+   "chg_1w": -1.24,
+   "chg_1m": -2.7,
+   "chg_1y": -5.23,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-18",
+   "close": 161.5,
+   "chg_1d": 0.19,
+   "chg_1w": 0.19,
+   "chg_1m": 0.96,
+   "chg_1y": 3.51,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-18",
+   "close": 4.979,
+   "chg_1d": 0.16,
+   "chg_1w": 1.97,
+   "chg_1m": -1.72,
+   "chg_1y": 19.95,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    []
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     15,
+     16
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [],
+    [
+     5
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     17
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    7
+   ],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    10
+   ],
+   [
+    14
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "4.979 - 1.5",
+      "result": "3.479",
+      "given": {}
+     }
+    ],
+    [],
+    [
+     {
+      "expr": "100000 × 1 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account size (USD)": 100000.0,
+       "risk allocation percentage (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "0.0080 ÷ 1.0704 × 100",
+      "result": "0.75",
+      "given": {
+       "hypothetical stop-loss distance": 0.008
+      }
+     },
+     {
+      "expr": "1000 ÷ 0.0080",
+      "result": "125000",
+      "given": {
+       "hypothetical stop-loss distance": 0.008
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Cross-Currency Basis Swaps and Year-End Dollar Funding Squeezes in Global Forex",
+   "dek": "Learn how regulatory balance sheet constraints disrupt covered interest parity, generate dollar funding squeezes during year-end turns, and offer quantifiable trading opportunities.",
+   "sections": [
+    {
+     "h": "Context: Why Central Bank Hikes Failed to Halt the Dollar's Year-End Rally",
+     "t": [
+      "On December 18, 2026, the Bank of Japan raised its benchmark interest rate by 25 basis points to 1.5 percent in a 7-2 vote, marking its third rate increase of the year. This decision took Japan's borrowing costs to their highest level since April 1995.",
+      "On December 18, 2026, the US Dollar Index reached a daily close of 106.29, while the EUR/USD spot rate declined to a close of 1.0704. Simultaneously, the US 10-year Treasury yield rose to a daily close of 4.979 percent. Meanwhile, prediction markets on Kalshi indicated an 81.5 percent probability of a 25 basis point Federal Reserve rate hike at the January 27, 2027 meeting.",
+      "US Treasury Secretary Scott Bessent noted during the G20 summit that the dollar maintains unmatched dominance in global commerce, even as the dollar's share of central bank reserves dropped from 71 percent between 1999 and 2026."
+     ]
+    },
+    {
+     "h": "The Mechanism: Covered Interest Parity Breakdown and the Cross-Currency Basis",
+     "t": [
+      "Covered interest arbitrage is an arbitrage trading strategy whereby an investor capitalizes on the interest rate differential between two countries by using a forward contract to cover exchange rate risk. Discrepancies between interest rates and the forward premium allow arbitrageurs to earn a riskless profit when the interest rate parity condition does not hold.",
+      "A currency swap is a linear interest rate derivative spanning multiple currencies simultaneously.",
+      "When demand for dollar funding exceeds available bank balance sheet capacity, the synthetic cost of borrowing dollars through foreign exchange swaps rises above the direct dollar interest rate. This deviation between the synthetic borrowing cost and the direct cash market rate is defined as the cross-currency basis. A negative cross-currency basis indicates that non-US institutions are paying a premium to borrow dollars against their domestic currency collateral."
+     ]
+    },
+    {
+     "h": "What the Research Proves: Regulatory Balance Sheet Scarcity and the Dollar Premium",
+     "t": [
+      "Deviations from covered interest rate parity imply persistent arbitrage opportunities that are not explained away by credit risk or transaction costs. These deviations are particularly strong for forward contracts that appear on banks' balance sheets at the end of the quarter, pointing to a causal effect of banking regulation on asset prices.",
+      "The year-end dynamics of the three-month dollar basis depend on financial regulations targeting global systemically important financial institutions. Furthermore, foreign exchange market liquidity is strongly correlated with the cross-currency basis, and the relationship between broad US dollar strength and the basis is driven mainly by a common factor depending on other safe-haven currencies' comovements.",
+      "Non-US banks rely on wholesale dollar funding while raising more euro funding through insured retail deposits; when facing credit quality shocks, synthetic dollar borrowing becomes expensive, causing cuts in dollar lending. When the cost of obtaining swap-based funds in a foreign currency increases, banks reduce the supply of cross-border credit in that currency unless they have access to internal capital markets.",
+      "The growth in European banks' US dollar assets produced structural US dollar funding needs, setting the stage for a dollar shortage when interbank and swap markets became impaired, leading to the international provision of US dollars via central bank swap lines. While high-rated banks enjoy covered interest parity arbitrage opportunities, these trades are difficult to scale because funding costs increase as positions grow."
+     ]
+    },
+    {
+     "h": "How to Apply It: Monitoring Synthetic Dollar Spreads and Spot-Forward Disconnects",
+     "t": [
+      "Professional foreign exchange traders monitor the cross-currency basis to anticipate year-end liquidity squeezes and identify mispricings between spot and forward markets. When the cross-currency basis expands negatively into late December, synthetic dollar demand creates artificial downward pressure on foreign currency spot prices such as EUR/USD and USD/JPY forward points.",
+      "To execute basis normalization strategies, traders track the spread between local short-term benchmark rates and the synthetic yield implied by foreign exchange forward contracts.",
+      "Track the daily divergence between spot FX movements and short-term interest rate differentials during the final two weeks of December. A widening disconnect signals balance sheet constraints rather than macroeconomic repricing, indicating a potential mean-reversion opportunity once turn liquidity restores in January."
+     ]
+    },
+    {
+     "h": "Worked Example: Pricing the EUR/USD and USD/JPY 3-Month Cross-Currency Basis with Today's Yields",
+     "t": [
+      "Consider an institutional trader analyzing the yield differential between the US 10-year Treasury yield of 4.979 percent recorded on December 18, 2026, and the Bank of Japan policy rate of 1.5 percent established on the same date. The raw interest rate spread between these two benchmark instruments measures 3.479 percentage points.",
+      "On December 18, 2026, the US 10-year Treasury yield was 4.979 percent, while the Bank of Japan benchmark interest rate stood at 1.5 percent.",
+      "Now assume a trader evaluates a risk-managed position using a hypothetical account size of 100000 USD with a maximum risk allocation of 1 percent per trade. The maximum dollar amount risked on the trade equals 1000 USD.",
+      "To align with the 1000 USD risk limit, the total position size must be capped at 125000 EUR."
+     ]
+    },
+    {
+     "h": "Risks and Mistakes: Fighting Year-End Liquidity Drains and Misinterpreting Spot Reversals",
+     "t": [
+      "Trading forex during the year-end turn carries severe market microstructural risks due to thin liquidity and balance sheet window-dressing. A frequent mistake among intermediate traders is treating year-end spot currency sell-offs as fundamental trend shifts rather than temporary funding distortions.",
+      "Never take unhedged spot positions against year-end dollar funding squeezes before the turn date passes. Balance sheet constraints can force synthetic dollar rates to extreme levels, triggering stop-loss orders regardless of long-term economic fundamentals.",
+      "High interest rate currencies load more on a slope factor linked to global equity market volatility than low interest rate currencies. By investing in high interest rate currencies and borrowing in low interest rate currencies, investors load up on global risk."
+     ]
+    }
+   ],
+   "checklist": [
+    "Compare 3-month foreign exchange swap yields against benchmark cash market rates to identify covered interest parity deviations.",
+    "Verify central bank meeting calendar probabilities, such as the 81.5 percent Kalshi odds for a Fed rate hike on January 27, 2027.",
+    "Calculate volatility-scaled position limits prior to entering swap basis normalization trades in early January."
+   ],
+   "mistakes": [
+    "Assuming policy rate hikes by central banks will automatically strengthen local currencies during year-end dollar squeezes.",
+    "Entering position trades without adjusting for wider bid-ask spreads and reduced market liquidity during holiday turns.",
+    "Confusing structural dollar funding demand with permanent shifts in macroeconomic fundamental valuations."
+   ],
+   "terms": [
+    [
+     "Cross-Currency Swap",
+     "An interest rate derivative spanning multiple currencies simultaneously."
+    ],
+    [
+     "Synthetic Dollar Borrowing",
+     "The process where banks borrow in euros and swap into US dollars to make up for a dollar shortfall."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "سواپ‌های برابری ارزی و تنگنای تأمین مالی دلاری پایان سال در بازار جهانی فارکس",
+   "dek": "بیاموزید که چگونه محدودیت‌های مقرراتی ترازنامه، برابری پوشش‌داده‌شده نرخ بهره را مختل می‌کنند، باعث ایجاد تنگناهای تأمین مالی دلاری در عبور از پایان سال می‌شوند و فرصت‌های معاملاتی قابل اندازه‌گیری ارائه می‌دهند.",
+   "sections": [
+    {
+     "h": "زمینه: چرا افزایش نرخ بهره بانک‌های مرکزی نتوانست رالی پایان سال دلار را متوقف کند؟",
+     "t": [
+      "در 18 دسامبر 2026، بانک مرکزی ژاپن (Bank of Japan) نرخ بهره شاخص خود را با 25 نقطه پایه افزایش به 1.5 درصد رساند (با رای 7 به 2) که سومین افزایش نرخ بهره در آن سال بود. این تصمیم هزینه‌های استقراض ژاپن را به بالاترین سطح خود از آوریل 1995 رساند.",
+      "در 18 دسامبر 2026، شاخص دلار آمریکا (US Dollar Index) به قیمت بسته شدن روزانه 106.29 رسید، در حالی که نرخ نقدی EUR/USD تا قیمت 1.0704 کاهش یافت. هم‌زمان، بازدهی اوراق 10 ساله خزانه داری آمریکا به قیمت بسته شدن روزانه 4.979 درصد افزایش یافت. در همین حال، بازارهای پیش‌بینی در Kalshi احتمال 81.5 درصدی را برای افزایش 25 نقطه پایه‌ای نرخ بهره توسط فدرال رزرو در نشست 27 ژانویه 2027 نشان می‌دادند.",
+      "وزیر خزانه‌داری آمریکا، Scott Bessent، در طول نشست G20 اشاره کرد که دلار تسلط بی‌رقیب خود را در تجارت جهانی حفظ کرده است، حتی با وجود اینکه سهم دلار از ذخایر بانک‌های مرکزی بین سال‌های 1999 و 2026 از 71 درصد کاهش یافته است."
+     ]
+    },
+    {
+     "h": "مکانیسم: گسست در برابری پوشش‌داده‌شده نرخ بهره و پایه برابری ارزی",
+     "t": [
+      "آربیتراژ پوشش‌داده‌شده نرخ بهره (Covered interest arbitrage) یک استراتژی معاملاتی آربیتراژی است که در آن سرمایه‌گذار از تفاوت نرخ بهره بین دو کشور با استفاده از یک قرارداد آتی (forward) برای پوشش ریسک نرخ ارز استفاده می‌کند. تناقضات بین نرخ‌های بهره و پرمیوم آتی به آربیتراژگران اجازه می‌دهد تا در صورت عدم برقراری شرط برابری نرخ بهره، سود بدون ریسکی کسب کنند.",
+      "سواپ ارز (currency swap) یک مشتقه خطی نرخ بهره است که هم‌زمان چندین ارز را پوشش می‌دهد.",
+      "هنگامی که تقاضا برای تأمین مالی دلاری از ظرفیت موجود ترازنامه بانک‌ها فراتر می‌رود، هزینه سنتتیک (synthetic) استقراض دلار از طریق سواپ‌های ارزی به بالاتر از نرخ بهره مستقیم دلار افزایش می‌یابد. این انحراف بین هزینه استقراض سنتتیک و نرخ مستقیم بازار نقد، به عنوان پایه برابری ارزی (cross-currency basis) تعریف می‌شود. یک basis منفی نشان می‌دهد که مؤسسات غیرآمریکایی در حال پرداخت پرمیوم برای استقراض دلار در برابر وثیقه ارزی داخلی خود هستند."
+     ]
+    },
+    {
+     "h": "تحقیقات چه چیزی را اثبات می‌کنند: کمیابی مقرراتی ترازنامه و پرمیوم دلار",
+     "t": [
+      "انحرافات از برابری پوشش‌داده‌شده نرخ بهره به معنای وجود فرصت‌های آربیتراژ پایدار است که با ریسک اعتباری یا هزینه‌های معاملاتی قابل توضیح نیستند. این انحرافات به ویژه برای قراردادهای آتی که در پایان سه ماهه در ترازنامه بانک‌ها ظاهر می‌شوند قوی هستند، که نشان‌دهنده یک اثر علی مقررات بانکی بر قیمت دارایی‌ها است.",
+      "دینامیک پایان سالِ پایه سه ماهه دلار به مقررات مالی متمرکز بر مؤسسات مالی با اهمیت سیستمیک جهانی بستگی دارد. علاوه بر این، نقدشوندگی بازار ارز همبستگی قوی با basis دارد و رابطه بین تقویت گسترده دلار آمریکا و basis عمدتاً توسط یک فاکتور مشترک وابسته به هم‌حرکتی سایر ارزهای امن هدایت می‌شود.",
+      "بانک‌های غیرآمریکایی به تأمین مالی عمده‌فروشی دلاری متکی هستند و در عین حال تمایل دارند از طریق سپرده‌های خرده‌فروشی بیمه‌شده، تأمین مالی یورویی بیشتری انجام دهند؛ هنگام مواجهه با شوک‌های کیفیت اعتبار، استقراض سنتتیک دلار گران می‌شود و باعث کاهش در وام‌دهی دلاری می‌گردد. زمانی که هزینه به دست آوردن منابع بر پایه سواپ در یک ارز خارجی افزایش می‌یابد، بانک‌ها عرضه اعتبارات فرامرزی در آن ارز را کاهش می‌دهند مگر اینکه به بازارهای سرمایه داخلی دسترسی داشته باشند.",
+      "رشد دارایی‌های دلاری بانک‌های اروپایی نیازهای ساختاری به تأمین مالی دلاری ایجاد کرد و زمینه را برای کمبود دلار در زمان اختلال در بازارهای بین‌بانکی و سواپ فراهم ساخت، که منجر به ارائه بین‌المللی دلار آمریکا از طریق خطوط سواپ بانک مرکزی شد. در حالی که بانک‌های با رتبه اعتباری بالا از فرصت‌های آربیتراژ برابری پوشش‌داده‌شده بهره‌مند می‌شوند، مقیاس‌پذیری این معاملات دشوار است زیرا هزینه‌های تأمین مالی با رشد موقعیت‌ها افزایش می‌یابد."
+     ]
+    },
+    {
+     "h": "نحوه به‌کارگیری: پایش اسپرد سنتتیک دلار و گسست نقدی-آتی",
+     "t": [
+      "معامله‌گران حرفه‌ای ارز، پایه برابری ارزی را زیر نظر می‌گیرند تا تنگناهای نقدینگی پایان سال را پیش‌بینی کرده و قیمت‌گذاری‌های نادرست بین بازارهای نقدی (spot) و آتی (forward) را شناسایی کنند. زمانی که basis به سمت اعداد منفیِ بیشتری در اواخر دسامبر گسترش می‌یابد، تقاضای سنتتیک دلار فشار نزولی مصنوعی بر قیمت‌های نقدی ارزهای خارجی مانند EUR/USD و نقاط آتی USD/JPY وارد می‌کند.",
+      "برای اجرای استراتژی‌های نرمال‌سازی basis، معامله‌گران اسپرد بین نرخ‌های شاخص کوتاه‌مدت محلی و بازدهی سنتتیک ضمنی حاصل از قراردادهای آتی ارز را دنبال می‌کنند.",
+      "واگرایی روزانه بین تحرکات FX نقدی و تفاوت‌های نرخ بهره کوتاه‌مدت را در طول دو هفته پایانی دسامبر دنبال کنید. یک گسست رو به گسترش، نشان‌دهنده محدودیت‌های ترازنامه‌ای است تا بازقیمت‌گذاری کلان اقتصادی، که نشان‌دهنده یک فرصت پتانسیل بازگشت به میانگین (mean-reversion) پس از بازیابی نقدینگی در ژانویه است."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: قیمت‌گذاری پایه برابری ارزی 3 ماهه EUR/USD و USD/JPY با بازدهی‌های امروز",
+     "t": [
+      "یک معامله‌گر سازمانی را در نظر بگیرید که تفاوت بازدهی بین بازدهی اوراق 10 ساله خزانه‌داری آمریکا با نرخ 4.979 درصد ثبت‌شده در 18 دسامبر 2026 و نرخ سیاست‌گذاری بانک مرکزی ژاپن با نرخ 1.5 درصد تعیین‌شده در همان تاریخ را تحلیل می‌کند. اسپرد خام نرخ بهره بین این دو ابزار شاخص برابر با 3.479 درصد است.",
+      "در 18 دسامبر 2026، بازدهی اوراق 10 ساله خزانه‌داری آمریکا 4.979 درصد بود، در حالی که نرخ بهره شاخص بانک مرکزی ژاپن در 1.5 درصد قرار داشت.",
+      "حال فرض کنید معامله‌گر یک موقعیت با ریسک مدیریت‌شده را با استفاده از حجم حساب فرضی 100000 USD و حداکثر تخصیص ریسک 1 درصد در هر معامله ارزیابی می‌کند. حداکثر مقدار دلاری ریسک‌شده در معامله برابر با 1000 USD است.",
+      "برای هماهنگی با حد ریسک 1000 USD، حجم کل موقعیت باید در سقف 125000 EUR محدود شود."
+     ]
+    },
+    {
+     "h": "ریسک‌ها و اشتباهات: مبارزه با خروج نقدینگی پایان سال و تفسیر نادرست بازگشت‌های نقدی",
+     "t": [
+      "معامله فارکس در طول عبور از پایان سال، به دلیل نقدینگی کم و آرایش ترازنامه‌ای، ریسک‌های ساختاری شدیدی در ریزساختار بازار دارد. یک اشتباه رایج در میان معامله‌گران سطح متوسط، برخورد با فروش‌های پایان سال ارز نقدی به عنوان تغییرات روند بنیادی است تا انحرافات موقت تأمین مالی.",
+      "هرگز موقعیت‌های نقدی پوشش‌نداده‌شده (unhedged) در برابر تنگناهای تأمین مالی دلاری پایان سال، قبل از گذشتن تاریخ عبور (turn date) اتخاذ نکنید. محدودیت‌های ترازنامه‌ای می‌توانند نرخ‌های سنتتیک دلار را به سطح شدید برسانند و باعث فعال شدن حد ضررها (stop-loss) بدون توجه به بنیادهای اقتصادی بلندمدت شوند.",
+      "ارزهای با نرخ بهره بالا بیشتر تحت تأثیر فاکتور شیبی قرار می‌گیرند که به نوسانات بازار جهانی سهام مرتبط است تا ارزهای با نرخ بهره پایین. سرمایه‌گذاران با سرمایه‌گذاری در ارزهای با نرخ بهره بالا و استقراض در ارزهای با نرخ بهره پایین، در واقع ریسک جهانی را به دوش می‌کشند."
+     ]
+    }
+   ],
+   "checklist": [
+    "بازدهی سواپ‌های ارزی 3 ماهه را با نرخ‌های شاخص بازار نقد مقایسه کنید تا انحرافات برابری پوشش‌داده‌شده نرخ بهره را شناسایی کنید.",
+    "احتمالات تقویم نشست‌های بانک مرکزی را بررسی کنید، مانند شانس 81.5 درصدی Kalshi برای افزایش نرخ فدرال رزرو در 27 ژانویه 2027.",
+    "حدود موقعیت‌های تعدیل‌شده با نوسان (volatility-scaled) را قبل از ورود به معاملات نرمال‌سازی basis در اوایل ژانویه محاسبه کنید."
+   ],
+   "mistakes": [
+    "فرض اینکه افزایش نرخ بهره توسط بانک‌های مرکزی به طور خودکار باعث تقویت ارزهای محلی در طول تنگناهای دلاری پایان سال می‌شود.",
+    "ورود به معاملات موقعیتی بدون تعدیل برای اسپردهای پیشنهادی-درخواستی (bid-ask) عریض‌تر و کاهش نقدینگی بازار در طول تعطیلات.",
+    "اشتباه گرفتن تقاضای ساختاری تأمین مالی دلاری با تغییرات دائمی در ارزشیابی‌های بنیادی کلان اقتصادی."
+   ],
+   "terms": [
+    [
+     "Cross-Currency Swap",
+     "یک مشتقه نرخ بهره که هم‌زمان چندین ارز را پوشش می‌دهد."
+    ],
+    [
+     "Synthetic Dollar Borrowing",
+     "فرآیندی که در آن بانک‌ها به یورو استقراض کرده و آن را به دلار آمریکا سواپ می‌کنند تا کمبود دلار را جبران کنند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سواپەکانی Cross-Currency Basis و گوشارەکانی دابینکردنی دۆلار لە کۆتایی ساڵدا لە بازاڕی جیهانیی فۆرێکسدا",
+   "dek": "فێربە چۆن بەربەستە ڕێککارییەکانی سەر تەرازوی گشتی (balance sheet) هاوسەنگیی سوودی داپۆشراو تێکدەدەن، لە گۆڕانکارییەکانی کۆتایی ساڵدا دەبنە هۆی دروستبوونی تەنگژەی دابینکردنی دۆلار، و دەرفەتی بازرگانیی پێوانەکراو دەڕەخسێنن.",
+   "sections": [
+    {
+     "h": "پێشینە: بۆچی بەرزکردنەوەی ڕێژەی سوود لەلایەن بانکە ناوەندییەکانەوە نەیتوانی ڕێگری لە بەهێزبوونی کۆتایی ساڵی دۆلار بکات",
+     "t": [
+      "لە 18ی کانوونی یەکەمی 2026، Bank of Japan بە دەنگی 7-2 ڕێژەی سوودی بنەڕەتیی خۆی بە بڕی 25 خاڵی بنەڕەتی بەرزکردەوە بۆ 1.5 لەسەد، کە ئەمە سێیەمین بەرزکردنەوەی ڕێژەی سوود بوو لەو ساڵەدا. ئەم بڕیارە تێچووی قەرزکردنی لە ژاپۆن گەیاندە بەرزترین ئاست لە دوای نیسانی 1995ەوە.",
+      "لە 18ی کانوونی یەکەمی 2026، پێوەرەکەی دۆلاری ئەمریکی گەیشتە داخستنی ڕۆژانەی 106.29، لە کاتێکدا نرخی نەختی (spot rate)ی EUR/USD دابەزی بۆ داخستنی 1.0704. هاوکات، yieldی 10 ساڵەی گەنجینەی ئەمریکا بۆ داخستنی ڕۆژانەی 4.979 لەسەد بەرزبووەوە. لە هەمان کاتدا، بازاڕەکانی پێشبینیکردن لەسەر Kalshi ئەگەری 81.5 لەسەدیان بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لەلایەن Federal Reserve لە کۆبوونەوەی 27ی کانوونی دووەمی 2027 نیشاندا.",
+      "وەزیری گەنجینەی ئەمریکا Scott Bessent لە میانەی لووتکەی G20 ئاماژەی بەوە کرد کە دۆلار باڵادەستییەکی بێوێنە لە بازرگانیی جیهانیدا دەپارێزێت، تەنانەت لە کاتێکدا پشکی دۆلار لە یەدەگی بانکە ناوەندییەکان لە نێوان ساڵانی 1999 و 2026 لە 71 لەسەد دابەزیوە."
+     ]
+    },
+    {
+     "h": "میکانیزمەکە: تێکچوونی هاوسەنگیی سوودی داپۆشراو و Cross-Currency Basis",
+     "t": [
+      "ئاڕبیترBodyی سوودی داپۆشراو (Covered interest arbitrage) ستراتیژێکی بازرگانیی ئاڕبیترBodyە کە تێیدا وەبەرهێنەر سوود لە جیاوازیی ڕێژەی سوودی نێوان دوو وڵات وەردەگرێت بە بەکارهێنانی گرێبەستی داهاتوو (forward contract) بۆ داپۆشینی مەترسیی نرخی ئاڵوگۆڕ. ناتەبایی نێوان ڕێژەکانی سوود و forward premium ڕێگە بە ئاڕبیترBodyکاران دەدات قازانجێکی بێ مەترسی بەدەستبهێنن کاتێک مەرجی هاوسەنگیی ڕێژەی سوود جێبەجێ نابێت.",
+      "سواپی دراو (currency swap) داتاشراوێکی (derivative) هێڵیی ڕێژەی سوودە کە هاوکات چەندین دراو لەخۆدەگرێت.",
+      "کاتێک خواستی دابینکردنی دارایی دۆلار لە توانستی بەردەستی balance sheetی بانکەکان زیاتر دەبێت، تێچووی دەستکردی (synthetic cost) قەرزکردنی دۆلار لە ڕێگەی سواپەکانی ئاڵوگۆڕی دراوەوە لە ڕێژەی سوودی ڕاستەوخۆی دۆلار بەرزتر دەبێتەوە. ئەم لادانەی نێوان تێچووی قەرزکردنی دەستکرد و ڕێژەی ڕاستەوخۆی بازاڕی نەخت بە cross-currency basis پێناسە دەکرێت. نەرێنیبوونی cross-currency basis ئاماژەیە بۆ ئەوەی دامەزراوە نائەمریکییەکان بڕەپارەیەکی زیاتر (premium) دەدەن بۆ قەرزکردنی دۆلار لە بەرامبەر بارمتەی دراوی ناوخۆیی خۆیان."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەسەلمێنن: دەگمەنیی balance sheetی ڕێککاری و داشکاندنی دۆلار",
+     "t": [
+      "لادانەکان لە هاوسەنگیی داپۆشراوی ڕێژەی سوود گوزارشت لە دەرفەتی بەردەوامی ئاڕبیترBody دەکەن کە بە مەترسیی ئیعتیبار یان تێچووی مامەڵەکردن ڕوون ناکرێنەوە. ئەم لادانانە بەتایبەتی لەو گرێبەستە forwardانەدا بەهێزن کە لە کۆتایی چارەکە ساڵدا لە balance sheetی بانکەکاندا دەردەکەون، کە ئەمەش ئاماژەیە بۆ کاریگەرییەکی هۆکاریی (causal effect) ڕێککارییە بانکییەکان لەسەر نرخی داراییەکان.",
+      "داینامیکی کۆتایی ساڵی basisی سێ مانگەی دۆلار بەندە بەو ڕێککارییە داراییانەی کە دامەزراوە داراییە گرنگە سیستەمییە جیهانییەکان دەکەنە ئامانج. سەرەڕای ئەوەش، نەختینەیی بازاڕی ئاڵوگۆڕی دراو بە توندی پەیوەستە بە cross-currency basis، و پەیوەندیی نێوان بەهێزبوونی گشتیی دۆلاری ئەمریکی و basisەکە زیاتر لەلایەن هۆکارێکی هاوبەشەوە ئاراستە دەکرێت کە بەندە بە جووڵەی هاوبەشی دراوە پەناگە ئارامەکانی ترەوە.",
+      "بانکە نائەمریکییەکان پشت بە دابینکردنی دارایی کۆفرۆشی دۆلار دەبەستن لە کاتێکدا لە ڕێگەی سپاردەی پارێزراوی تاکەکەسییەوە پارەی زیاتری یۆرۆ کۆدەکەنەوە؛ کاتێک تووشی شۆکی کوالیتیی ئیعتیبار دەبن، قەرزکردنی دەستکردی دۆلار گران دەبێت، کە دەبێتە هۆی کەمکردنەوەی پێدانی قەرزی دۆلار. کاتێک تێچووی دەستکەوتنی سەرمایەی بنەمادراو لەسەر سواپ لە دراوێکی بییانیدا بەرز دەبێتەوە، بانکەکان خستنەڕووی ئیعتیباری سنووربەزێن بەو دراوە کەم دەکەنەوە مەگەر دەستیان بە بازاڕە ناوخۆییەکانی سەرمایە ڕابگات.",
+      "گەشەکردنی سەرمایە دۆلارییەکانی بانکە ئەوروپییەکان پێداویستیی پێکهاتەیی بۆ دابینکردنی دۆلار دروستکرد، ئەمەش زەمینەی بۆ کەمبوونی دۆلار ڕەخساند کاتێک بازاڕەکانی نێوان بانکەکان و سواپ دووچاری ئاستەنگ بوون، کە بووە هۆی دابینکردنی نێودەوڵەتیی دۆلاری ئەمریکی لە ڕێگەی هێڵەکانی سواپی بانکی ناوەندییەوە. لە کاتێکدا ئەو بانکانەی ڕیزبەندیی ئیعتیباریی بەرزیان هەیە سوود لە دەرفەتەکانی ئاڕبیترBodyی هاوسەنگیی سوودی داپۆشراو وەردەگرن، بەڵام فراوانکردنی ئەم مامەلانە سەختە چونکە تێچووی دابینکردنی دارایی لەگەڵ گەورەبوونی قەبارەی پۆزیشنەکان زیاد دەکات."
+     ]
+    },
+    {
+     "h": "چۆنیەتی جێبەجێکردنی: چاودێریکردنی جیاوازییەکانی دۆلاری دەستکرد و دابڕانی نێوان بازاڕی Spot و Forward",
+     "t": [
+      "مامەڵەکارە پیشەگەرەکانی فۆرێکس چاودێریی cross-currency basis دەکەن بۆ پێشبینیکردنی تەنگژەی نەختینەیی کۆتایی ساڵ و دیاریکردنی هەڵەی نرخاندن لە نێوان بازاڕەکانی spot و forward. کاتێک لە کۆتایی کانوونی یەکەمدا cross-currency basis بە شێوەیەکی نەرێنی فراوان دەبێت، خواستی دۆلاری دەستکرد گوشارێکی دابەزینی دەستکرد لەسەر نرخە نەختییەکانی (spot) دراوە بیانییەکان وەک خاڵەکانی forwardی EUR/USD و USD/JPY دروست دەکات.",
+      "بۆ جێبەجێکردنی ستراتیژەکانی ئاساییکردنەوەی basis، مامەڵەکاران چاودێریی spreadی نێوان ڕێژە بنەڕەتییە کورتخایەنە ناوخۆییەکان و yieldی دەستکردی پێشبینیکراو لە گرێبەستەکانی forwardی ئاڵوگۆڕی دراودا دەکەن.",
+      "چاودێریی جیاوازیی ڕۆژانەی نێوان جووڵەکانی spot FX و جیاوازیی ڕێژەی سوودی کورتخایەن بکە لە دوو هەفتەی کۆتایی کانوونی یەکەمدا. فراوانبوونی ئەم دابڕانە ئاماژەیە بۆ بەربەستەکانی balance sheet نەک دووبارە نرخاندنەوەی ئابووریی گەورە، کە ئەمەش دەرفەتێکی ئەگەریی گەڕانەوە بۆ ناوەند (mean-reversion) دەردەخات کاتێک نەختینەیی لە کانوونی دووەمدا دەگەڕێتەوە ئاستی ئاسایی."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسێسکراو: نرخاندنی Basisی 3 مانگەی Cross-Currency بۆ EUR/USD و USD/JPY بە Yieldەکانی ئەمڕۆ",
+     "t": [
+      "مامەڵەکارێکی دامەزراوەیی لەبەرچاو بگرە کە شیکاری بۆ جیاوازیی yield لە نێوان 10-year Treasury yieldی ئەمریکا بە ڕێژەی 4.979 لەسەد کە لە 18ی کانوونی یەکەمی 2026 تۆمارکراوە، و ڕێژەی سوودی سیاسەتی Bank of Japan بە 1.5 لەسەد کە لە هەمان بەرواردا دیاریکراوە، دەکات. جیاوازیی ڕێژەی سوودی خاو لە نێوان ئەم دوو ئامرازە بنەڕەتییەدا 3.479 خاڵی سەدییە.",
+      "لە 18ی کانوونی یەکەمی 2026، yieldی 10 ساڵەی گەنجینەی ئەمریکا 4.979 لەسەد بوو، لە کاتێکدا ڕێژەی سوودی بنەڕەتیی Bank of Japan لە 1.5 لەسەددا جێگیر بوو.",
+      "ئێستا وای دابنێ مامەڵەکارێک پۆزیشنێکی بەڕێوەبراو بەپێی مەترسی هەڵدەسەنگێنێت بە بەکارهێنانی قەبارەی ئەژمێری گریمانەیی بە بڕی 100000 USD بە زۆرترین تەرخانکردنی مەترسیی 1 لەسەد بۆ هەر مامەڵەیەک. زۆرترین بڕی دۆلار کە لە مامەڵەکەدا دەخرێتە مەترسییەوە یەکسانە بە 1000 USD.",
+      "بۆ هاوتاکردن لەگەڵ سنووری مەترسیی 1000 USD، پێویستە کۆی قەبارەی پۆزیشن لە 125000 EUR سنووردار بکرێت."
+     ]
+    },
+    {
+     "h": "مەترسی و هەڵەکان: ململانێ لەگەڵ وشکبوونی نەختینەیی کۆتایی ساڵ و هەڵە تێگەیشتن لە پێچەوانەبوونەوەکانی Spot",
+     "t": [
+      "مامەڵەکردن لە فۆرێکسدا لە کاتی گۆڕانکاریی کۆتایی ساڵدا مەترسیی توندی پێکهاتەی وردی بازاڕی (microstructural) لەگەڵدایە بەهۆی کەمبوونەوەی نەختینەیی و خۆڕازاندنەوەی تەرازوی گشتی (balance sheet window-dressing). هەڵەیەکی باو لە نێوان مامەڵەکارانی ئاستی ناوەند ئەوەیە کە فرۆشتنەوەی نەختیی (spot) کۆتایی ساڵی دراوەکان وەک گۆڕانکاریی ڕەوتی بنەڕەتی سەیر دەکەن لەبری شێواندنی کاتیی دابینکردنی دارایی.",
+      "هەرگیز پێش تێپەڕبوونی بەرواری گۆڕانکارییەکە (turn date) پۆزیشنی نەختیی دانەپۆشراو (unhedged spot) لە دژی تەنگژەکانی دابینکردنی دارایی دۆلاری کۆتایی ساڵ مەگرە. بەربەستەکانی balance sheet دەتوانن ڕێژەکانی دۆلاری دەستکرد بگەیەننە ئاستی توند، و فەرمانەکانی stop-loss چالاک بکەن بەبێ گوێدانە بنەما ئابوورییە درێژخایەنەکان.",
+      "دراوە خاوەن ڕێژەی سوودی بەرز زیاتر پشت بە فاکتەری لێژی (slope factor) دەبەستن کە پەیوەستە بە volatilityی بازاڕی پشکە جیهانییەکان بەراورد بە دراوە خاوەن ڕێژەی سوودی نزم. بە وەبەرهێنان لە دراوە خاوەن ڕێژەی سوودی بەرز و قەرزکردن بە دراوە خاوەن ڕێژەی سوودی نزم، وەبەرهێنەران مەترسیی جیهانیی زیاتر لە ئەستۆ دەگرن."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەراوردکردنی yieldی سواپەکانی ئاڵوگۆڕی دراوی 3 مانگە بەرامبەر بە ڕێژە بنەڕەتییەکانی بازاڕی نەخت بۆ دیاریکردنی لادانەکانی هاوسەنگیی سوودی داپۆشراو.",
+    "پشکنینی ئەگەرەکانی ڕۆژژمێری کۆبوونەوەکانی بانکی ناوەندی، وەک ئەگەری 81.5 لەسەدی Kalshi بۆ بەرزکردنەوەی ڕێژەی سوود لەلایەن Fed لە 27ی کانوونی دووەمی 2027.",
+    "هەژمارکردنی سنوورەکانی پۆزیشنی پێوانەکراو بەپێی volatility پێش چوونە ناو مامەڵەکانی ئاساییکردنەوەی swap basis لە سەرەتای کانوونی دووەمدا."
+   ],
+   "mistakes": [
+    "وا دانانی ئەوەی کە بەرزکردنەوەی ڕێژەی سوودی سیاسەتی نەختینەیی لەلایەن بانکە ناوەندییەکانەوە بە شێوەیەکی ئۆتۆماتیکی دراوە ناوخۆییەکان لە کاتی تەنگژەی دۆلاری کۆتایی ساڵدا بەهێز دەکات.",
+    "چوونە ناو پۆزیشنی مامەڵە بەبێ ڕێکخستن لەگەڵ فراوانبوونی bid-ask spread و کەمبوونەوەی نەختینەیی بازاڕ لە کاتی گۆڕانکاریی پشووەکاندا.",
+    "تێکەڵکردنی خواستی پێکهاتەیی بۆ دابینکردنی دارایی دۆلار لەگەڵ گۆڕانکارییە هەمیشەییەکان لە نرخاندنە بنەڕەتییە ئابوورییە گەورەکاندا."
+   ],
+   "terms": [
+    [
+     "Cross-Currency Swap",
+     "داتاشراوێکی (derivative) ڕێژەی سوودە کە هاوکات چەندین دراو لەخۆدەگرێت."
+    ],
+    [
+     "Synthetic Dollar Borrowing",
+     "ئەو پرۆسەیەیە کە تێیدا بانکەکان بە یۆرۆ قەرز دەکەن و دەیگۆڕنەوە بۆ دۆلاری ئەمریکی بۆ قەرەبووکردنەوەی کورتهێنانی دۆلار."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Japan hikes interest rates to highest level since 1995",
+   "url": "https://www.aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-18T08:44: Japan hikes interest rates to highest level since 1995. The article's own text: Bank of Japan lifts key rate to 1.5 percent amid AI boom and higher energy costs. x whatsapp-stroke copylink google Add Al Jazeera on Google info A Japanese flag flutters at the Bank of Japan headquarters in Tokyo, Japan [File: Shuji Kajiyama/AP Photo] By John Power Published On 18 Dec 2026 18 Dec 2026 Japan’s central bank has raised interest rates to their highest level in three decades as policymakers seek to keep a lid on inflation amid booming AI-related investment, a weak yen and elevated oil prices. The Bank of Japan (BOJ) raised its benchmark rate to 1.5 percent on Friday, its latest step to regularise monetary policy after decades of ultra-low borrowing costs. The BOJ voted 7-2 in favour of lifting the rate from 1.25 percent, following two 0.25 percentage-point hikes in September and June. The decision took Japan’s borrowing costs to their highest since April 1995, when the BOJ lowered its key rate from 1.75 percent to 1 percent. “Japan’s economy has recovered moderately, although some weakness has been seen in part, partly due to the impact of the situation in the Middle East,” the BOJ said in a statement explaining its decision. “Regarding the outlook, Japan’s economy is expected to continue growing moderately. This is because, although the impact of the situation in the Middle East is expected to push down economic activity, the economy is likely to be underpinned…",
+   "checked": {
+    "at": "2026-12-19T22:06:11+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Japan lifts interest rate again, ending the year with most hikes since 1989",
+   "url": "https://www.bbc.co.uk/news/articles/c5y4jj91yrlyo?at_medium=RSS&at_campaign=rss",
+   "publisher": "BBC Business",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by BBC Business on 2026-12-18T08:12: Japan lifts interest rate again, ending the year with most hikes since 1989. The article's own text: The move is the third time the BoJ has lifted borrowing costs this year as it grapples with controlling inflation. BBC Homepage Skip to content Accessibility Help Your account Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds More menu More menu Search BBC Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds Close menu BBC News Menu Home Climate World US & Canada UK Business Tech Science Entertainment & Arts Health More In Pictures BBC Verify Newsbeat Business New Tech Economy Artificial Intelligence Technology of Business Africa Business Paths to Success Japan lifts interest rate again, ending the year with most hikes since 1989 Image source, AFP via Getty Images By Kurumi Mori ,Â Japan correspondent , Tokyo Â and Â Osmond Chia ,Â Business reporter Published 18 December 2026 The Bank of Japan (BoJ) has raised its interest rate for the third time this year as the nation grapples with controlling inflation. The widely-expected decision marks the first time in 37 years that Japan's central bank has increased borrowing costs three times in a single year following hikes in June and September . The BoJ, which raised its policy rate to 1.5% from 1.25%, is in the midst of moving away from a decades-long strategy of holding ultra low interest rates so it can ease the economic pressure facing the nation. Japan has maintained…",
+   "checked": {
+    "at": "2026-12-19T22:06:11+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Japan core inflation surges to highest in a year as markets brace for BOJ decision",
+   "url": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-17",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-17T23:38: Japan core inflation surges to highest in a year as markets brace for BOJ decision. The article's own text: Headline inflation climbed to 2.5% from 2.3%, while the so called \"core-core\" inflation metric — which excludes fresh food and energy — held steady at 2.2%. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The Bank of Japan raised its policy rate by 25 basis points to a 31-year high of 1.5%, as core inflation hit its highest level in a year. The vote to hike was 7-2 in favor, with board members Torichiro Asada and Ayano Sato dissenting. The widely expected rate hike came as Japan's core inflation rose to 2.6% in November and high oil prices continued to feed through to durable goods in the country. The inflation figure was in line with forecasts, while headline inflation climbed to 2.5% from 2.3%. The so called \"core-core\" inflation metric — which excludes fresh food and energy — held steady at 2.2%. The BOJ said that CPI has been rising as upward pressure on business transactions spread to consumer prices and companies continue to pass on wage increases to selling prices. Energy prices jumped 7.7% year on year, appearing to be the largest inflation driver. Durable goods prices climbed 4.3% year on year, their fastest increase since June 2023. The high energy inflation also fed through to fuel and…",
+   "checked": {
+    "at": "2026-12-19T22:06:12+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.29 on 2026-12-18; change over 1 day: 0.23%; change over 1 week: 0.74%; change over 1 month: 2.34%; change over 1 year: 8.05%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T22:06:10+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-18",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.0704 on 2026-12-18; change over 1 day: -0.07%; change over 1 week: -1.07%; change over 1 month: -2.62%; change over 1 year: -9.18%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T22:06:10+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.979 on 2026-12-18; change over 1 day: 0.16%; change over 1 week: 1.97%; change over 1 month: -1.72%; change over 1 year: 19.95%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-19T22:06:10+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-19",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 81.5, \"hold\": 16.1, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 57.9, \"hold\": 35.9, \"cut 25bp\": 4.3}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-19T22:06:10+00:00",
+    "status": 429
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "US’s Bessent says the dollar’s reign will endure. Why he’s probably right",
+   "url": "https://www.aljazeera.com/economy/2026/12/18/uss-bessent-says-the-dollars-reign-will-endure-why-hes-probably-right?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-18T07:41: US’s Bessent says the dollar’s reign will endure. Why he’s probably right. The article's own text: The greenback still has no serious challenger, despite the efforts of Washington’s rivals. x whatsapp-stroke copylink google Add Al Jazeera on Google info US dollar banknotes are displayed on March 24, 2026 [File: Dado Ruvic/Reuters] By John Power Published On 18 Dec 2026 18 Dec 2026 While speaking on the sidelines of the G20 summit earlier this week, United States Treasury Secretary Scott Bessent expressed confidence that the dollar will still be the world’s dominant currency in 25 years. Even China’s AI models charge their customers in dollars, Bessent noted, arguing that “no one can keep up” with the US in global finance. As much as it might irk the US’s rivals, Bessent is almost certainly right. Despite the ambitions of rival power centres such as BRICS, the dollar’s position in global commerce and trade is unmatched – and deeply entrenched. It is true that the dollar’s dominance has declined in recent decades, a trend encouraged by the efforts of emerging economies to boost trade and payments in local currencies and alternatives such as the Chinese yuan. Much of the push has come from countries with difficult relations with Washington, such as China, Russia and Iran, each of which has been hit by US sanctions that exploit the centrality of the dollar to the global financial system. Between 1999 and 2026, the dollar’s share of central bank reserves dropped from 71 percent…",
+   "checked": {
+    "at": "2026-12-19T22:06:11+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Covered interest arbitrage",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Covered_interest_arbitrage",
+   "date": "2026-10-11",
+   "excerpt": "Covered interest arbitrage is an arbitrage trading strategy whereby an investor capitalizes on the interest rate differential between two countries by using a forward contract to cover exchange rate risk. Using forward contracts enables arbitrageurs such as individual investors or banks to make use of the forward premium to earn a riskless profit from discrepancies between two countries' interest rates. The opportunity to earn riskless profits arises from the reality that the interest rate parity condition does not constantly hold. When spot and forward exchange rate markets are not in a state of equilibrium, investors will no longer be indifferent among the available interest rates in two countries and will invest in whichever currency offers a higher rate of return. Economists have discovered various factors which affect the occurrence of deviations from covered interest rate parity and the fleeting nature of covered interest arbitrage opportunities, such as differing characteristics of assets, varying frequencies of time series data, and the transaction costs associated with arbitrage trading strategies.",
+   "checked": {
+    "at": "2026-12-19T22:06:12+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Cross-currency swap",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cross-currency_swap",
+   "date": "2026-12-13",
+   "excerpt": "In finance, a currency swap is an interest rate derivative (IRD). In particular it is a linear IRD, and one of the most liquid benchmark products spanning multiple currencies simultaneously. It has pricing associations with interest rate swaps (IRSs), foreign exchange (FX) rates, and FX swaps (FXSs).",
+   "checked": {
+    "at": "2026-12-19T22:06:12+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Deviations from Covered Interest Rate Parity",
+   "url": "https://doi.org/10.1111/jofi.12620",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Wenxin Du",
+    "ALEXANDER TEPPER",
+    "Adrien Verdelhan"
+   ],
+   "date": "2018",
+   "cited_by": 871,
+   "excerpt": "We find that deviations from the covered interest rate parity (CIP) condition imply large, persistent, and systematic arbitrage opportunities in one of the largest asset markets in the world. Contrary to the common view, these deviations for major currencies are not explained away by credit risk or transaction costs. They are particularly strong for forward contracts that appear on banks' balance sheets at the end of the quarter, pointing to a causal effect of banking regulation on asset prices. The CIP deviations also appear significantly correlated with other fixed income spreads and with nominal interest rates.",
+   "checked": {
+    "at": "2026-12-19T22:06:12+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Covered interest parity deviations: Macrofinancial determinants",
+   "url": "https://doi.org/10.1016/j.jinteco.2021.103447",
+   "publisher": "Journal of International Economics",
+   "authors": [
+    "Eugenio Cerutti",
+    "Maurice Obstfeld",
+    "Haonan Zhou"
+   ],
+   "date": "2021",
+   "cited_by": 100,
+   "excerpt": "This paper studies how several macrofinancial factors are associated over time with the evolution of covered interest parity (CIP) deviations in the decade after the Global Financial Crisis. Changes in a number of risk- and policy-related factors have a significant association with the evolution of CIP deviations. Key measures of FX market liquidity and intermediaries' risk-taking capacity are strongly correlated with the cross-currency basis (the deviation from CIP), and the close relationship between broad U.S. dollar strength and the basis is driven mainly by a common factor depending on other safe-haven currencies' comovements. Post-crisis monetary policies also play a role, as demonstrated by the relationship between CIP deviations, central bank balance sheets, and term premia. Risk-related factors have more explanatory power than monetary policy-related factors over the entire 2010–2018 period, but they are approximately equally influential over the period's second half. Further highlighting the role of bank regulation, we offer evidence that the year-end dynamics of the three-month dollar basis depend on financial regulations targeting global systemically important financial institutions.",
+   "checked": {
+    "at": "2026-12-19T22:06:12+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Global Banks and Synthetic Funding: The Benefits of Foreign Relatives",
+   "url": "https://doi.org/10.1111/jmcb.13037",
+   "publisher": "Journal of money credit and banking",
+   "authors": [
+    "Fernando Eguren Martin",
+    "Matias Ossandon Busch",
+    "Dennis B. S. Reinhardt"
+   ],
+   "date": "2023",
+   "cited_by": 30,
+   "excerpt": "This paper examines the effect of dislocations in foreign currency (FX) swap markets (“CIP deviations”) on bank lending. Using data from UK banks we show that when the cost of obtaining swap‐based funds in a particular foreign currency increases, banks reduce the supply of cross‐border credit in that currency. This effect is increasing in the degree of banks' reliance on swap‐based FX funding. Access to foreign relatives matters as banks employ internal capital markets to shield their cross‐border FX lending supply from the described channel. Partial substitution occurs from banks outside the UK not affected by changes in synthetic funding costs.",
+   "checked": {
+    "at": "2026-12-19T22:06:12+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Dollar Funding and the Lending Behavior of Global Banks",
+   "url": "https://doi.org/10.1093/qje/qjv017",
+   "publisher": "The Quarterly Journal of Economics",
+   "authors": [
+    "Victoria Ivashina",
+    "David S. Scharfstein",
+    "Jeremy C. Stein"
+   ],
+   "date": "2015",
+   "cited_by": 421,
+   "excerpt": "A large share of dollar-denominated lending is done by non-U.S. banks, particularly European banks. We present a model in which such banks cut dollar lending more than euro lending in response to a shock to their credit quality. Because these banks rely on wholesale dollar funding, while raising more of their euro funding through insured retail deposits, the shock leads to a greater withdrawal of dollar funding. Banks can borrow in euros and swap into dollars to make up for the dollar shortfall, but this may lead to violations of covered interest parity when there is limited capital to take the other side of the swap trade. In this case, synthetic dollar borrowing also becomes expensive, which causes cuts in dollar lending. We test the model in the context of the Eurozone sovereign crisis, which escalated in the second half of 2011 and resulted in U.S. money market funds sharply reducing their exposure to European banks in the year that followed. During this period dollar lending by Eurozone banks fell relative to their euro lending, and firms who were more reliant on Eurozone banks before the Eurozone crisis had a more difficult time borrowing.",
+   "checked": {
+    "at": "2026-12-19T22:06:13+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Covered Interest Parity Arbitrage",
+   "url": "https://doi.org/10.1093/rfs/hhac026",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Dagfinn Rime",
+    "Andreas Schrimpf",
+    "Olav Syrstad"
+   ],
+   "date": "2022",
+   "cited_by": 186,
+   "excerpt": "To understand deviations from covered interest parity (CIP), it is crucial to account for heterogeneity in funding costs across both banks and currency areas. For most market participants, the no-arbitrage relation holds fairly well when implemented using marginal funding costs and risk-free investment instruments. However, a few high-rated banks do enjoy CIP-arbitrage opportunities. Dealers avert inventory imbalances stemming from lower-rated banks’ usage of FX swaps to obtain dollar funding by inducing opposite (arbitrage) flows from high-rated banks. Arbitrage trades are difficult to scale, however, because funding costs increase as soon as arbitrageurs increase positions. Authors have furnished an Internet Appendix, which is available on the Oxford University Press Web site next to the link to the final published paper online.",
+   "checked": {
+    "at": "2026-12-19T22:06:12+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "The Dollar Shortage in Global Banking and the International Policy Response",
+   "url": "https://doi.org/10.1111/j.1468-2362.2012.01300.x",
+   "publisher": "International Finance",
+   "authors": [
+    "Patrick M. McGuire",
+    "Goetz von Peter"
+   ],
+   "date": "2012",
+   "cited_by": 302,
+   "excerpt": "Among the policy responses to the global financial crisis, the international provision of US dollars via central bank swap lines stands out. This paper studies the build‐up of stresses on banks’ balance sheets that led to this coordinated policy response. We reconstruct the worldwide consolidated balance sheets of the major national banking systems to investigate the structure of their global operations across offices worldwide, shedding light on how their international asset positions were funded across currencies and counterparties. The analysis shows how the growth in European banks’ US dollar assets produced structural US dollar funding needs, setting the stage for the global dollar shortage when interbank and swap markets became impaired. We demonstrate that such vulnerabilities are best measured along the contours of banks’ consolidated balance sheets, rather than along national borders.",
+   "checked": {
+    "at": "2026-12-19T22:06:13+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "Common Risk Factors in Currency Markets",
+   "url": "https://doi.org/10.1093/rfs/hhr068",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Hanno N. Lustig",
+    "Nikolai L. Roussanov",
+    "Adrien Verdelhan"
+   ],
+   "date": "2011",
+   "cited_by": 1303,
+   "excerpt": "We identify a “slope” factor in exchange rates. High interest rate currencies load more on this slope factor than low interest rate currencies. This factor accounts for most of the cross-sectional variation in average excess returns between high and low interest rate currencies. A standard, no-arbitrage model of interest rates with two factors—a country-specific factor and a global factor—can replicate these findings, provided there is sufficient heterogeneity in exposure to global or common innovations. We show that our slope factor identifies these common shocks, and we provide empirical evidence that it is related to changes in global equity market volatility. By investing in high interest rate currencies and borrowing in low interest rate currencies, U.S. investors load up on global risk.",
+   "checked": {
+    "at": "2026-12-19T22:06:12+00:00",
+    "status": 302
+   },
+   "n": 17
+  }
+ ],
+ "words": 998,
+ "read_min": 5,
+ "check": {
+  "supported": 17,
+  "partial": 12,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 3
+ },
+ "models": {
+  "gemini-3.8-flash": 2,
+  "gemini-3.6-flash": 2,
+  "gemini-3.7-flash": 1,
+  "gemini-3.5-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
