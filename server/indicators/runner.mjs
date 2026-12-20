@@ -282,6 +282,16 @@ const DIAG_JS = `
     if (typeof err.line === 'number') o.line = err.line;
     r[tf] = o;
   };
+  // why the last run of a script on a market and timeframe did not run, in the same plain words as a check run (Omid Dabbaghchi Mokri)
+  window.__lerr = new Map();
+  window.__enote = function (s, tf, id, err) {
+    const keep = window.__dres, tmp = {}; window.__dres = tmp;
+    try { window.__dnote(id, tf, err); } finally { window.__dres = keep; }
+    const o = (tmp[id] || {})[tf]; if (!o) return; o.at = Math.floor(Date.now() / 1000);
+    const k = s + '|' + tf + '|' + id; window.__lerr.delete(k); window.__lerr.set(k, o);
+    if (window.__lerr.size > 5000) window.__lerr.delete(window.__lerr.keys().next().value);
+  };
+  window.__lerrOf = function (s, tf) { const out = {}, pre = s + '|' + tf + '|'; for (const [k, v] of window.__lerr) if (k.startsWith(pre)) out[k.slice(pre.length)] = v; return out; };
   window.__diag = function (ids, tfs) {
     ids = ids.filter(id => items.some(x => x.id === id)); if (!ids.length || stopped) return 0;
     for (const tf of tfs) if (TFS[tf]) startUnit({ key: 'diag|' + tf, s: 'BTC', tf, send: false, diag: true, ids, left: 0, res: null, scn: null, styles: null, prio: 1 });
@@ -414,7 +424,7 @@ function patchRunner(js) {
     // a market and timeframe someone opened on the site jumps the queue: its runs go first
     // a check run (see DIAG_JS) notes why a script did not run: the kind of error and Pine's own names, never the code
     ['  const u = j.unit, ms = performance.now() - j.t0;\n',
-      '  const u = j.unit, ms = performance.now() - j.t0;\n  if (u.diag) window.__dnote(j.id, u.tf, err, m);\n'
+      '  const u = j.unit, ms = performance.now() - j.t0;\n  if (u.diag) window.__dnote(j.id, u.tf, err, m); else if (err && err.kind !== \'empty\' && window.__enote) window.__enote(u.s, u.tf, j.id, err);\n'
       + '  { const W = window.__ms || (window.__ms = { n: 0, sum: 0, tf: {} }), q = W.tf[u.tf] || (W.tf[u.tf] = [0, 0]); W.n++; W.sum += ms; q[0]++; q[1] += ms; }\n'],
     // a market split by __want (asked scripts first, the rest still queued) keeps its place in the queue's list of markets
     ['u.ended = true; inQ.delete(u.key);', 'u.ended = true; if (!units.some(x => x.key === u.key)) inQ.delete(u.key);'],
@@ -591,7 +601,7 @@ const api = http.createServer(async (req, res) => {
     if (limited(ip)) return send(res, req, 429, { error: 'slow_down' });
     // the list of Omid's indicators (names, timeframes, styles) and the check of failing scripts are read only by
     // entekhab.net's own pages (the site's /market and the TV stream open entekhab.net): other callers get 403
-    if ((p[1] === 'list' || p[1] === 'diag') && !ORIGINS.includes(req.headers.origin)) return send(res, req, 403, { error: 'forbidden' });
+    if ((p[1] === 'list' || p[1] === 'diag' || p[1] === 'why') && !ORIGINS.includes(req.headers.origin)) return send(res, req, 403, { error: 'forbidden' });
     if (p[1] === 'health') return send(res, req, 200, { ok: true, cores: CORES, memMB: MEM_MB, helpers: HELPERS, markets: SYMS.length, tfs: TFS, preTfs: PRE_TFS, load: loadavg().map(x => +x.toFixed(2)), perMin10: perMin(10), perMin60: perMin(60), results: stat.runs, units: stat.units, cloudflareRowsToday: stat.rowsToday, picturesGB: +(scnBytes / 1073741824).toFixed(2), state: lastState }, { 'cache-control': 'no-store' });
     if (p[1] === 'state' && p.length === 2) {
       let pg = null; try { pg = page ? await page.evaluate(() => window.__wstate ? window.__wstate() : null) : null; } catch { pg = 'error'; }
@@ -605,6 +615,12 @@ const api = http.createServer(async (req, res) => {
       const fit = {}; for (const id of Object.keys(SFIT)) fit[id] = SFIT[id].k;
       let names = []; try { names = page ? await page.evaluate(() => window.__names ? window.__names() : []) : []; } catch { }
       return send(res, req, 200, { at: diagAt, res: r, libs, fit, names }, { 'cache-control': 'no-store' });
+    }
+    if (p[1] === 'why' && p.length === 2) {                         // why each script did not run on one market and timeframe, at its last try
+      const s = u.searchParams.get('s') || '', tf = u.searchParams.get('tf') || '';
+      if (!MK.SYM_RE.test(s) || !ALL_TFS.includes(tf)) return send(res, req, 400, { error: 'bad_request' });
+      let e = {}; try { e = page ? await page.evaluate(([a, b]) => (window.__lerrOf ? window.__lerrOf(a, b) : {}), [s, tf]) : {}; } catch { }
+      return send(res, req, 200, { s, tf, errs: e }, { 'cache-control': 'no-store' });
     }
     if (p[1] === 'candles' && p.length === 2) {
       if (!ORIGINS.includes(req.headers.origin)) return send(res, req, 403, { error: 'forbidden' });
