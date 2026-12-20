@@ -28,7 +28,7 @@ from bot_videos import SIG, SIG_LEN
 log = logging.getLogger("clips")
 SOURCES = [x.strip().lstrip("@") for x in os.environ.get("CLIP_SOURCES", "bitcoin").split(",") if x.strip()]
 CHECK_EVERY = 180
-MAX_BYTES = 49 * 1024 * 1024            # Bot API upload limit is 50 MB
+MAX_BYTES = 45_000_000                  # Bot API upload limit is 50 MB; files close to it stall and time out
 BACKFILL_HOURS = 24
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
 TOKEN = os.environ.get("REF_BOT_TOKEN") or os.environ.get("TG_BOT_TOKEN") or ""
