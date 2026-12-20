@@ -12,7 +12,7 @@
 //   7. markets TradingView names outside the exchanges: CRYPTOCAP totals and dominance, US indices and ETFs, BTC
 //      network data, MVRV, XBT, 1000SHIB-style coins and A/B ratio tickers
 //   8. a script's own function named like its own type or a library alias: the function gets a new name (__f)
-export const CORE_VER = '2026-12-20a';   // a new one makes the server check the vault's failing scripts again
+export const CORE_VER = '2026-12-20b';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 1 + 2: own functions only block a rename; v5 reserved names
   ["  const ren = (s, from, to) => own.has(from) ? s : s.replace(",
@@ -158,6 +158,7 @@ export const CORE_FIXES = [
    + "  ETHE: 'E_ETHE', FETH: 'E_FETH', ETHW: 'E_ETHW', CETH: 'E_CETH', EZET: 'E_EZET', QETH: 'E_QETH', ETHV: 'E_ETHV' };\n"
    + "export function toSite(t) {\n  let s = String(t || '').toUpperCase().trim().replace(/^[A-Z0-9_]+:/, '');\n"
    + "  if (EXT_TV[s]) return EXT_TV[s];\n"
+   + "  { const pp = /^([A-Z0-9]{1,12}?)USDT\\.P$/.exec(s); if (pp) return pp[1] + '_PERP'; }\n"
    + "  const oi = /^([A-Z0-9]{2,8})USDT\\.P_OI$/.exec(s); if (oi) return 'E_OI' + oi[1];\n"
    + "  if (/^XBT/.test(s)) s = 'BTC' + s.slice(3);\n"],
   // ratio tickers (BTCUSDT/XAUUSD): each part fetched as usual, divided bar by bar where both have the bar
@@ -173,7 +174,12 @@ export const CORE_FIXES = [
    + "        return o; }));\n      return this.cache.get(rk);\n    }\n"
    + "    const ha = isHA(t), s = toSite(plainTicker(t));\n"],
   ["const SITE_RE = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1|_IRT)|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6}|X_[A-Z0-9]{5,20}|CH_[A-Z]{4,6})$/;",
-   "const SITE_RE = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1|_IRT)|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6}|X_[A-Z0-9]{5,20}|CH_[A-Z]{4,6}|E_[A-Z0-9]{2,10})$/;"],
+   "const SITE_RE = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1|_IRT|_PERP)|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6}|X_[A-Z0-9]{5,20}|CH_[A-Z]{4,6}|E_[A-Z0-9]{2,10})$/;"],
+  // a perpetual (XAU_PERP) is the chart's own market: PineTS is told TradingView's name for it (XAUUSDT.P), and that name,
+  // in request.security or syminfo.tickerid, reads the same perpetual again; it was taken for BTC before (Omid, Dec 20;
+  // Omid Dabbaghchi Mokri)
+  ["export const pineTicker = s => (/^[A-Z0-9]{1,12}$/.test(s) ? s + 'USDT' : s);",
+   "export const pineTicker = s => (/^[A-Z0-9]{1,12}$/.test(s) ? s + 'USDT' : /^[A-Z0-9]{1,12}_PERP$/.test(s) ? s.slice(0, -5) + 'USDT.P' : s);"],
   // v4 built-in variables that became namespaced in v5 (tickerid, period, isintraday …), when the script has no own name for them
   ["  for (const n of V4_TA_VAR) if (!own.has(n))",
    "  for (const [n, to] of Object.entries({ tickerid: 'syminfo.tickerid', period: 'timeframe.period', interval: 'timeframe.multiplier', isintraday: 'timeframe.isintraday', isdaily: 'timeframe.isdaily', isweekly: 'timeframe.isweekly', ismonthly: 'timeframe.ismonthly', isdwm: 'timeframe.isdwm' }))\n"
