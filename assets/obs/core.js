@@ -309,6 +309,7 @@
     { k: 'network', path: '/charts/network/', ic: 'pulse' },
     { k: 'cycle', path: '/charts/bitcoin-cycle/', ic: 'cycle' },
     { k: 'wave', path: '/charts/block-cycle/', ic: 'pulse' },
+    { k: 'epochs', path: '/charts/halving-cycles/', ic: 'bars' },
     { k: 'treasury', path: '/charts/treasuries/', ic: 'bank' },
     { k: 'thermo', path: '/charts/thermocap/', ic: 'flame' },
     { k: 'models', path: '/charts/price-models/', ic: 'layers' },

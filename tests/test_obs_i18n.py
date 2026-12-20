@@ -101,6 +101,8 @@ FAMILIES = {
     "x_q_": ["acc", "heat", "dist", "cap"],
     # stage 7 (dormant.js): the four age bands, asked for as T('dm_' + band key)
     "dm_b": ["7_10", "10_12", "12_15", "15"],
+    # /charts/halving-cycles/ (epochs.js): the layers of the settings sheet, asked for as T('ep_s_' + key)
+    "ep_s_": ["days", "big", "dots", "halv", "years", "today", "next", "rp", "ma"],
 }
 for q, f in sorted(used):
     if q not in EN:

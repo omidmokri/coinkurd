@@ -1,0 +1,62 @@
+/* entekhab.net — /charts/halving-cycles/ (assets/obs/epochs.js). Author: Omid Dabbaghchi Mokri */
+.ep{position:relative;display:flex;flex-direction:column;background:#0b0f17}
+.ep-rows{position:relative;min-height:560px;touch-action:pan-y}
+.ep-rows canvas{display:block;width:100%}
+.ep-rows.sk{background:linear-gradient(90deg,rgba(233,233,228,.03),rgba(233,233,228,.08),rgba(233,233,228,.03));background-size:220% 100%;animation:ep-sk 1.5s ease-in-out infinite}
+@keyframes ep-sk{0%{background-position:100% 0}100%{background-position:-120% 0}}
+.ep-status{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;color:#a3aed8;text-align:center;padding:20px}
+.ep-cross{position:absolute;width:1px;background:rgba(255,255,255,.55);pointer-events:none}
+.ep-tip{position:absolute;z-index:4;pointer-events:none;min-width:150px;max-width:240px;padding:8px 10px;border-radius:12px;background:rgba(9,13,21,.96);
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:.78rem;line-height:1.55;color:#e8edf5}
+.ep-tip b{display:block;font-size:.8rem;margin-bottom:3px}
+.ep-tip span{display:flex;justify-content:space-between;gap:12px}
+.ep-tip i{font-style:normal;color:#8f9bb0}
+.ep-tip .ep-mut{color:#8f9bb0;font-size:.72rem}
+
+/* the bar under the rows: scale, the three cuts, the price, the settings */
+.ep-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid rgba(255,255,255,.07);background:#0b0f17}
+.ep-log{height:34px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#121826;color:#8f9bb0;font-weight:800;font-size:.76rem;letter-spacing:.04em;cursor:pointer}
+.ep-log[aria-pressed=true]{color:#f7931a;border-color:rgba(247,147,26,.5);background:rgba(247,147,26,.1)}
+.ep-modes-w{flex:1 1 auto;display:flex;justify-content:center;min-width:0}
+#ob .ep-modes{height:38px;background:#121826;border-color:rgba(255,255,255,.1);border-radius:13px}
+#ob .ep-modes button{padding:0 16px;color:#aab4c4;font-size:.86rem}
+#ob .ep-modes button.on{background:#1c2536;color:#fff;box-shadow:inset 0 0 0 1px rgba(247,147,26,.55),0 0 14px rgba(247,147,26,.18)}
+.ep-chip{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 11px;border-radius:11px;border:1px solid rgba(255,255,255,.12);background:#121826;color:#e8edf5;cursor:pointer;white-space:nowrap}
+.ep-chip b{font-size:.86rem}
+.ep-chip small{color:#8f9bb0;font-size:.74rem}
+.ep-chip .ob-ic{width:14px;height:14px;color:#8f9bb0}
+.ep-chip.spin .ob-ic{animation:ep-spin .9s linear}
+@keyframes ep-spin{to{transform:rotate(360deg)}}
+.ep-led{width:7px;height:7px;border-radius:50%;background:#55606f}
+.ep-chip.live .ep-led{background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+#ob .ep-gear{background:#121826;border-color:rgba(255,255,255,.12)}
+
+/* the sheet of settings */
+.ep-sheet{position:absolute;z-index:6;inset-block-end:58px;inset-inline-end:10px;width:min(360px,calc(100% - 20px));max-height:calc(100% - 70px);overflow:auto;
+  padding:14px;border-radius:16px;background:#0f1522;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.ep-sh-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ep-sh-top h2{margin:0;font-size:1rem;flex:1 1 auto}
+.ep-txt{background:none;border:0;color:#aab4c4;cursor:pointer;font-weight:700;font-size:.8rem}
+.ep-sh-sec{margin:12px 0}
+.ep-sh-sec>span{display:block;color:#8f9bb0;font-size:.72rem;font-weight:800;letter-spacing:.04em;margin-bottom:6px}
+.ep-sw{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ep-sw button{display:flex;align-items:center;gap:8px;min-height:38px;padding:6px 10px;border-radius:11px;border:1px solid rgba(255,255,255,.08);background:#0b101a;color:#8f9bb0;cursor:pointer;font-weight:700;font-size:.8rem;text-align:start}
+.ep-sw button::before{content:'';flex:0 0 auto;width:8px;height:8px;border-radius:50%;border:1.5px solid #55606f}
+.ep-sw button[aria-checked=true]{background:#18213a;border-color:rgba(247,147,26,.4);color:#e8edf5}
+.ep-sw button[aria-checked=true]::before{background:#f7931a;border-color:#f7931a}
+.ep-sh-act{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.ep-pill{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.12);background:#121826;color:#e8edf5;cursor:pointer;font-weight:700;font-size:.8rem}
+.ep-pill .ob-ic{width:15px;height:15px}
+#ob .ep button:focus-visible{outline:2px solid #f7931a;outline-offset:2px}
+
+/* a phone: the bar goes over the rows, so the three cuts are in reach before scrolling */
+@media (max-width:700px){
+  .ep-bar{order:-1;flex-wrap:wrap;gap:8px;padding:8px;border-top:0;border-bottom:1px solid rgba(255,255,255,.07)}
+  .ep-modes-w{order:-1;flex:1 1 100%}
+  #ob .ep-modes{width:100%}
+  #ob .ep-modes button{flex:1 1 0;padding:0 6px;font-size:.8rem}
+  .ep-chip{margin-inline-start:auto}
+  .ep-sheet{inset-block-end:auto;inset-block-start:102px;max-height:none}
+  .ep-rows{min-height:520px}
+}
+@media (prefers-reduced-motion:reduce){.ep-rows.sk,.ep-chip.spin .ob-ic{animation:none}}
