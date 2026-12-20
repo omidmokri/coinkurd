@@ -3402,8 +3402,8 @@
 "Előrehozás"
 ],
 "fx2Note": [
-"15ebd3b4a9",
-"Egy valuta egy másikkal szemben, a webhely saját napi referenciaárfolyamai alapján (Európai Központi Bank, és az exchange-api adatkészlet, ahol az ECB nem jegyez valutát). Napi egy érték, így a napi gyertya egyetlen pont, a heti és havi gyertyák pedig a bennük lévő napokból épülnek fel. A referenciaárfolyamok naponta egyszer jelennek meg, nem bróker tick adatok: itt nincs napon belüli forex. A dollár párok 2024. március 2-án kezdődnek, a két ECB valuta közötti párok 2017-ben."
+"a52c2f7934",
+"Egyik valuta a másik ellen. A 25 fő pár (EUR/USD, USD/JPY, GBP/USD …) valódi gyertyákkal rendelkezik nyitó, legmagasabb, legalacsonyabb, záró árakkal és volumennel a Dukascopy Bank ingyenes adatszolgáltatásából (vételi árak), ezen az oldalon tárolva és óránként frissítve: 1 órás gyertyák 2019 januárja óta, és minden időkeret 1 órától felfelé ezekből épül fel; a devizanap New York-i idő szerint 17:00-tól 17:00-ig tart. A volumen a Dukascopy saját kereskedése, az első valuta millióiban kifejezve, és egy bróker árai kis mértékben eltérhetnek. A jüan, rúpia, reál, won vagy rubel pároknak nincsenek ingyenes gyertyáik: az oldal napi referenciakamataiból származnak (Európai Központi Bank és exchange-api adathalmaz), napi egy érték, így ott a napi oszlop egyetlen pont."
 ],
 "gPlot": [
 "36d4b77351",
@@ -16463,10 +16463,6 @@
 ]
 },
 "f": {
-"fx2Note": [
-"a52c2f7934",
-1
-],
 "in_vixfix": [
 "f6152b3b33",
 3
