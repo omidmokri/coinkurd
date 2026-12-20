@@ -400,6 +400,7 @@
     ctx.strokeStyle = rgba(pl.c || BLUE) || CLEAR; ctx.lineWidth = w; ctx.setLineDash(dash(pl.st, w)); ctx.stroke(); ctx.setLineDash([]);
   }
   function roundRect(ctx, x, y, w, h, r) { ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r); ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); }
+  var NOBG = /^Price \| Volume \| Volume Distribution %$/;
   function label(C, z) {
     var g = C.g, ctx = C.ctx, l = lOf(g, z.x); if (l == null) return;
     var ax = C.X(l); if (ax == null || ax < -400 || ax > C.W + 400) return;
@@ -413,6 +414,9 @@
     ctx.font = font;
     var tw = lines.length ? Math.max.apply(null, lines.map(function (s) { return ctx.measureText(s).width; })) : 0, th = lines.length * lh;
     var bg = rgba(z.c || BLUE) || CLEAR, fg = rgba(z.tc || '#ffffffff') || CLEAR, padX = 6, padY = 3, pw = 6;
+    /* Omid's own rule for /market (2026-12-20, «بک گراند رو بردار»): Kurdistan Eagle's level labels
+       («Price | Volume | Volume Distribution %») are drawn as text alone, with no box behind them (Omid Dabbaghchi Mokri) */
+    if (NOBG.test(z.tt || '') && (I.DEF[C.g.x.id] || {}).ours) bg = CLEAR;
     var bw = tw + padX * 2, bh = Math.max(th + padY * 2, lh + padY * 2), ta = /left/.test(z.ta || '') ? 'left' : /right/.test(z.ta || '') ? 'right' : 'center';
     var rx, ry, hit;
     function body(x0, y0) {
