@@ -3402,8 +3402,8 @@
 "Trazer para frente"
 ],
 "fx2Note": [
-"15ebd3b4a9",
-"Uma moeda contra outra, a partir das taxas de referência diárias do próprio site (Banco Central Europeu e o conjunto de dados exchange-api onde o ECB não cota uma moeda). Um valor por dia, portanto, uma barra diária é um único ponto e as barras semanais e mensais são construídas a partir dos dias dentro delas. Taxas de referência publicadas uma vez por dia, não dados de tick de corretora: não há forex intradiário aqui. Pares em dólar começam em 2 de março de 2024, pares entre duas moedas do ECB em 2017."
+"a52c2f7934",
+"Uma moeda contra outra. Os 25 pares principais (EUR/USD, USD/JPY, GBP/USD …) possuem velas reais com abertura, máxima, mínima, fechamento e volume, obtidos do feed de dados gratuito do Dukascopy Bank (preços bid), mantidos neste site e atualizados a cada hora: velas de 1 hora desde janeiro de 2019, e qualquer timeframe a partir de 1 hora é construído a partir delas; o dia do forex vai das 17:00 às 17:00 no horário de Nova York. O volume é a negociação própria do Dukascopy, em milhões da primeira moeda, e os preços de uma corretora podem diferir ligeiramente. Pares com o yuan, rupia, real, won ou rublo não possuem velas gratuitas: eles vêm das taxas de referência diárias do site (Banco Central Europeu e o conjunto de dados exchange-api), um valor por dia, portanto, ali uma barra diária é um único ponto."
 ],
 "gPlot": [
 "36d4b77351",

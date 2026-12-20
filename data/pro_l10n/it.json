@@ -3402,8 +3402,8 @@
 "Porta avanti"
 ],
 "fx2Note": [
-"15ebd3b4a9",
-"Una valuta contro un'altra, dai tassi di riferimento giornalieri del sito (Banca Centrale Europea e il dataset exchange-api dove la ECB non quota una valuta). Un valore al giorno, quindi una barra giornaliera è un singolo punto e le barre settimanali e mensili sono costruite dai giorni al loro interno. Tassi di riferimento pubblicati una volta al giorno, non dati tick di un broker: non c'è forex intraday qui. Le coppie in Dollari iniziano il 2 marzo 2024, le coppie tra due valute ECB nel 2017."
+"a52c2f7934",
+"Una valuta rispetto a un'altra. Le 25 coppie principali (EUR/USD, USD/JPY, GBP/USD …) dispongono di vere candele con apertura, massimo, minimo, chiusura e volume, provenienti dal feed di dati gratuiti di Dukascopy Bank (prezzi bid), conservati su questo sito e aggiornati ogni ora: candele a 1 ora da gennaio 2019, e ogni timeframe da 1 ora in su è costruito a partire da queste; la sessione forex va dalle 17:00 alle 17:00 ora di New York. Il volume è l'attività di trading di Dukascopy, in milioni della prima valuta, e i prezzi di un broker possono variare leggermente. Le coppie con yuan, rupia, real, won o rublo non hanno candele gratuite: provengono dai tassi di riferimento giornalieri del sito (Banca Centrale Europea e dataset exchange-api), un valore al giorno, quindi in questo caso una barra giornaliera è un singolo punto."
 ],
 "gPlot": [
 "36d4b77351",
