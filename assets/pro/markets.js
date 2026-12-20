@@ -170,7 +170,7 @@
     var xq = /^([A-Z0-9]{1,12})_(BTC|ETH|BNB)$/.exec(sym);       /* a coin against bitcoin, ether or BNB, straight from Binance */
     if (xq && xq[1] !== xq[2]) return { sym: sym, kind: 'xq', base: xq[1], quote: xq[2], logo: '/data/logos/' + xq[1] + '.png', coin: xq[1], src: 'Binance', minSec: 1 };
     var xm = /^FX_([A-Z]{3})([A-Z]{3})$/.exec(sym);
-    if (xm && xm[1] !== xm[2]) return { sym: sym, kind: 'fx2', base: xm[1], quote: xm[2], logo: P.fx ? P.fx.flag(xm[1]) : '', coin: null, src: 'fx', minSec: 86400 };
+    if (xm && xm[1] !== xm[2]) return { sym: sym, kind: 'fx2', base: xm[1], quote: xm[2], logo: P.fx ? P.fx.flag(xm[1]) : '', coin: null, src: 'fx', minSec: FXR && FXR.indexOf(xm[1] + xm[2]) >= 0 ? 3600 : 86400 };
     var fm = /^([A-Z0-9]{1,12})_([A-Z]{3})$/.exec(sym);
     if (fm) {
       /* BTC_USD: the real dollar (USDT × the dollar value of one tether); plain USDT pairs are BTC, ETH … */
@@ -577,13 +577,106 @@
     if (tf.u === 'w' || tf.u === 'M') return roll(out, tf);
     return P.aggregate(out, { id: tf.id, u: tf.u, sec: tf.sec, ratio: 2 });   /* ratio 2: aggregate by the plain grid, not "already native" */
   }
+  /* ---------------------------------------------------------------- real forex candles (owner 2026-12-20: «کندل ها رو درست
+     کن در کل بازار فارکس»). The pairs in FXR have their own open, high, low and close in the site's store, data/fxo
+     (scripts/fx_ohlc.py, Dukascopy Bank's free bid-price feed, read every hour): 1-hour candles since 2019 and daily
+     candles built from them with the forex day (17:00 to 17:00 New York). Every timeframe from 1 hour up is built from
+     them (weeks start on Monday, as on TradingView). The yuan, rupee, real, won and rouble have no free candles, so those
+     pairs keep the daily reference rates below, as does any pair the store has not got yet. */
+  var FXR = ['EURUSD', 'USDJPY', 'GBPUSD', 'AUDUSD', 'USDCAD', 'USDCHF', 'NZDUSD', 'EURJPY', 'EURGBP', 'GBPJPY', 'EURCHF', 'AUDJPY',
+    'CADJPY', 'CHFJPY', 'EURAUD', 'EURCAD', 'AUDNZD', 'GBPAUD', 'GBPCAD', 'USDTRY', 'USDMXN', 'USDZAR', 'USDSEK', 'USDNOK', 'USDPLN'];
+  var FXO = null, FXO_AT = 0, FXW0 = 345600;                           /* 1970-01-05, a Monday */
+  function fxoIndex() {
+    if (FXO && Date.now() - FXO_AT > 6e5) FXO = null;
+    if (!FXO) { FXO_AT = Date.now(); FXO = P.getJSON('/data/fxo/index.json?v=' + Math.floor(Date.now() / 6e5), 8000).then(function (j) { return j && j.s ? j : null; }, function () { FXO = null; return null; }); }
+    return FXO;
+  }
+  function fxoChunks(base, a, b) {
+    var d = new Date(a * 1000), e = new Date(b * 1000), y = d.getUTCFullYear(), m = d.getUTCMonth(), ey = e.getUTCFullYear(), em = e.getUTCMonth(), out = [];
+    if (base === '1h') { while (y < ey || (y === ey && m <= em)) { out.push(y + '-' + (m < 9 ? '0' : '') + (m + 1)); if (++m > 11) { m = 0; y++; } } }
+    else for (; y <= ey; y++) out.push(String(y));
+    return out;
+  }
+  /* at least `need` stored candles before `before` (null: the newest), whole chunks, newest first */
+  function fxoRows(pair, base, need, before) {
+    return fxoIndex().then(function (ix) {
+      var e = ix && ix.s[pair] && ix.s[pair][base]; if (!e) throw new Error('not stored');
+      if (!before && e[1] < Date.now() / 1000 - 5 * 86400) throw new Error('not filled yet');   /* its history is still being read in */
+      var hi = before ? Math.min(e[1], before - 1) : e[1]; if (hi < e[0]) return { rows: [], done: true };
+      var keys = fxoChunks(base, e[0], hi), i = keys.length, got = [], newest = fxoChunks(base, e[1], e[1])[0];
+      function next() {
+        if (i <= 0 || got.length >= need) return { rows: got, done: i <= 0 };
+        var k = keys[--i];
+        return P.getJSON('/data/fxo/' + pair + '/' + base + '/' + k + '.json' + (k === newest ? '?v=' + encodeURIComponent(ix.t || e[1]) : ''), 15000).then(function (a) {
+          var r = (Array.isArray(a) ? a : []).filter(function (x) { return x && x[0] <= hi && x[4] > 0; }).map(function (x) { return { t: x[0], o: x[1], h: x[2], l: x[3], c: x[4], v: 0 }; });
+          got = r.concat(got); return next();
+        });
+      }
+      return next();
+    });
+  }
+  function fxoBars(rows, tf, bsec) {
+    if (tf.sec === bsec && !tf.mon) return rows.slice();
+    if (tf.u === 'w') {
+      var out = [], cur = null;
+      for (var i = 0; i < rows.length; i++) {
+        var b = rows[i], k = b.t - (((b.t - FXW0) % tf.sec) + tf.sec) % tf.sec;
+        if (!cur || cur.t !== k) { cur = { t: k, o: b.o, h: b.h, l: b.l, c: b.c, v: 0 }; out.push(cur); }
+        else { if (b.h > cur.h) cur.h = b.h; if (b.l < cur.l) cur.l = b.l; cur.c = b.c; }
+      }
+      return out;
+    }
+    return P.aggregate(rows, { id: tf.id, u: tf.u, sec: tf.sec, ratio: 2, mon: tf.u === 'M' ? (tf.mon || tf.n) : 0 });
+  }
+  P.fxoIndex = fxoIndex;
+
   function Fx2Feed(sym, tf) {
     Base.call(this, sym, tf); this.inst = P.inst(sym);
     this.RB = xrate(this.inst.base); this.RQ = xrate(this.inst.quote); this.src = 'fx2';
+    this.pair = this.inst.base + this.inst.quote; this.real = FXR.indexOf(this.pair) >= 0;
   }
   Fx2Feed.prototype = Object.create(Base.prototype);
   Fx2Feed.prototype.start = function () {
-    var self = this, RB = this.RB, RQ = this.RQ; this.state = 'load'; this.tell('state');
+    var self = this, tf = this.tf;
+    if (!this.real) return this.startRef();
+    if (tf.sec < 3600 || (tf.sec < 86400 && tf.sec % 3600 && !tf.dec)) { this.state = 'error'; this.err = 'tf'; this.tell('state'); return; }
+    this.state = 'load'; this.tell('state');
+    var base = tf.sec >= 86400 ? '1d' : '1h', bsec = base === '1d' ? 86400 : 3600, need = Math.min(60000, 1500 * Math.ceil(tf.sec / bsec));
+    this.fbase = base; this.fbsec = bsec; this.fneed = need;
+    fxoRows(this.pair, base, need, null).then(function (S) {
+      if (self.dead) return;
+      if (!S.rows.length) throw new Error('empty');
+      self.rows = S.rows; self.full = S.done; self.fxo = true;
+      self.state = 'snap'; self.setBars(fxoBars(S.rows, tf, bsec)); self.tell('state'); self.poll();
+    }).catch(function () { if (self.dead) return; self.real = false; self.startRef(); });
+  };
+  /* the store is read again every 10 minutes (it changes once an hour): the newest candles replace the ones shown */
+  Fx2Feed.prototype.poll = function () {
+    var self = this; clearTimeout(this.pt);
+    this.pt = setTimeout(function () {
+      if (self.dead) return; FXO = null;
+      fxoRows(self.pair, self.fbase, 1, null).then(function (S) {
+        if (self.dead || !S.rows.length || !self.rows) return;
+        var cut = S.rows[0].t, keep = self.rows.filter(function (b) { return b.t < cut; }), all = keep.concat(S.rows);
+        var a = self.rows[self.rows.length - 1], z = all[all.length - 1];
+        if (all.length !== self.rows.length || a.t !== z.t || a.c !== z.c || a.h !== z.h || a.l !== z.l) { self.rows = all; self.setBars(fxoBars(all, self.tf, self.fbsec)); }
+      }).catch(function () { }).then(function () { self.poll(); });
+    }, 6e5);
+  };
+  Fx2Feed.prototype.more = function () {
+    var self = this;
+    if (!this.fxo || this.busy || this.full || !this.rows || !this.rows.length) return Promise.resolve(false);
+    this.busy = true;
+    return fxoRows(this.pair, this.fbase, this.fneed, this.rows[0].t).then(function (S) {
+      self.busy = false;
+      if (!S.rows.length) { self.full = true; return false; }
+      var before = self.bars.length;
+      self.rows = S.rows.concat(self.rows); if (S.done) self.full = true;
+      self.bars = fxoBars(self.rows, self.tf, self.fbsec); self.tell('more', self.bars.length - before); return true;
+    }, function () { self.busy = false; return false; });
+  };
+  Fx2Feed.prototype.startRef = function () {
+    var self = this, RB = this.RB, RQ = this.RQ; this.state = 'load'; this.tell('state'); this.src = 'fx2';
     if (this.tf.sec < 86400) { this.state = 'error'; this.err = 'tf'; this.tell('state'); return; }
     RB.use(true); RQ.use(true); this.rated = true;
     this.onRate = function () { if (RB.pts && RB.pts.length && RQ.pts && RQ.pts.length) self.setBars(crossBars(RB, RQ, self.tf)); };
@@ -597,7 +690,7 @@
     }).catch(function () { if (self.dead) return; self.state = 'error'; self.err = 'rate'; self.tell('state'); });
   };
   Fx2Feed.prototype.stop = function () {
-    this.dead = true;
+    this.dead = true; clearTimeout(this.pt);
     if (this.onRate) [this.RB, this.RQ].forEach(function (R) { var i = R.subs.indexOf(this.onRate); if (i >= 0) R.subs.splice(i, 1); }, this);
     if (this.rated) { this.RB.use(false); this.RQ.use(false); }
     delete FEEDS[this.key];
@@ -605,6 +698,7 @@
   /* where a cross rate's two sides come from, in the words the page shows */
   P.fx2Source = function (sym) {
     var I = P.inst(sym); if (!I || I.kind !== 'fx2') return '';
+    if (FXR.indexOf(I.base + I.quote) >= 0 && !Object.keys(FEEDS).some(function (k) { return k.indexOf(sym + '|') === 0 && FEEDS[k].real === false; })) return 'Dukascopy';
     var a = xrate(I.base).source(), b = xrate(I.quote).source();
     return a && b ? (a === b ? a : a + ' × ' + b) : (a || b || '');
   };
