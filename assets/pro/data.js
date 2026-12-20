@@ -27,7 +27,19 @@
     set: function (k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } } };
 
   /* ---------------------------------------------------------------- timeframes */
+  /* owner 2026-12-20 («تایم فریم کندل رو میخوام برای 9.1266 دقیق و ساعتی تنظیم کنم»): a custom interval may have
+     decimals, in seconds, minutes, hours or days. Its candles are built from the finest candles the exchange gives that
+     still fill a chart quickly: 1-second candles for seconds, 1-minute candles for minutes, 5-minute candles for hours
+     and 1-hour candles for days. A candle starts at its exact moment (counted from 00:00 UTC, as every custom intraday
+     interval here) and takes the smaller candles that start inside it, so its edges are true to that finer candle. */
+  var DECB = { s: '1s', m: '1m', h: '5m', d: '1h' };
   function parseTF(id) {
+    var md = /^(\d{1,3})\.(\d{1,6})(s|m|h|d)$/.exec(String(id || ''));
+    if (md) {
+      var nd = +(md[1] + '.' + md[2]), ud = md[3]; if (nd < 1 || nd > LIMIT[ud] || nd % 1 === 0) return null;
+      var sd = Math.round(nd * { s: 1, m: 60, h: 3600, d: 86400 }[ud] * 1000) / 1000, bd = DECB[ud];
+      return { id: id, n: nd, u: ud, sec: sd, base: bd, ratio: sd / NATIVE[bd], dec: true };
+    }
     var m = /^(\d{1,3})(s|m|h|d|w|M)$/.exec(String(id || '')); if (!m) return null;
     var n = +m[1], u = m[2]; if (n < 1 || n > LIMIT[u]) return null;
     var sec = n * { s: 1, m: 60, h: 3600, d: 86400, w: 604800, M: 2592000 }[u];
@@ -44,7 +56,8 @@
   function bucket(t, tf) {
     if (tf.ratio === 1) return t;
     if (tf.mon) { var dt = new Date(t * 1000), mi = dt.getUTCFullYear() * 12 + dt.getUTCMonth(); mi -= mi % tf.mon; return Date.UTC(Math.floor(mi / 12), mi % 12, 1) / 1000; }
-    if (tf.sec < 86400) { var d0 = t - ((t % 86400) + 86400) % 86400; return d0 + Math.floor((t - d0) / tf.sec) * tf.sec; }
+    if (tf.sec < 86400) { var d0 = t - ((t % 86400) + 86400) % 86400; return d0 + Math.floor(Math.floor((t - d0) / tf.sec) * tf.sec); }
+    if (tf.dec) { var e0 = Math.floor(t / tf.sec) * tf.sec; return Math.floor(e0); }        /* a decimal number of days: whole seconds */
     return t - ((t % tf.sec) + tf.sec) % tf.sec;
   }
   /* aggregate sorted base bars into timeframe bars */
@@ -453,7 +466,7 @@
   };
   Feed.prototype.fromLive = function () {
     var self = this, tf = this.tf;
-    var bm = NATIVE[tf.base] * 1000, pages = tf.ratio === 1 ? 1 : Math.min(6, Math.ceil(600 * tf.ratio / 1000));
+    var bm = NATIVE[tf.base] * 1000, pages = tf.ratio === 1 ? 1 : tf.dec ? Math.min(24, Math.ceil(300 * tf.ratio / 1000)) : Math.min(6, Math.ceil(600 * tf.ratio / 1000));
     var end = Math.floor(Date.now() / bm) * bm + bm;
     return ifUp('binance', function () {
       var reqs = [];
