@@ -15,7 +15,7 @@
 //   9. drawings made with force_overlay = true (labels, lines, boxes, …): the engine keeps them apart (__labels_overlay__
 //      and the like) and the runner read only the usual ones, so on a price-chart script they were lost; TradingView
 //      draws them on the price chart, so they are now read with the others
-export const CORE_VER = '2026-12-20f';   // a new one makes the server check the vault's failing scripts again
+export const CORE_VER = '2026-12-20g';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 9: drawings made with force_overlay = true are read too when the script itself sits on the price chart
   ["  const live = (k, max) => { const row = ctx.plots && ctx.plots[k] && ctx.plots[k].data; const all = []; for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) if (z && !z._deleted) all.push(z); return all.slice(-Math.max(1, Math.min(500, max | 0 || 50))); };",
@@ -32,7 +32,7 @@ export const CORE_FIXES = [
    + "  for (const z of live('__labels__', ind.max_labels_count)) {\n"
    + "    const t = tOf(z.xloc, z.x); if (t === null || (z.yloc === 'pr' && !fin(z.y))) { if (t === null) LD.nx++; else LD.ny++; if (LD.s.length < 12) LD.s.push([String(TX(z.text) || '').slice(0, 40), String(z.xloc), ldv(z.x), String(z.yloc), ldv(z.y)]); continue; }"],
   ["  if (L.length) scene.L = L; if (G.length) scene.G = G;",
-   "  if (ctx.__lst) { LD.cr = ctx.__lst.cr; LD.lim = ctx.__lst.lim; LD.rb = ctx.__lst.rb; LD.dd = ctx.__lst.dd | 0; LD.dt = ctx.__lst.dt; LD.ct = ctx.__lst.ct; LD.ev = ctx.__lst.ev; LD.lt = ctx.__lst.lt; LD.mx = ind.max_labels_count | 0 || 50; }\n  if (L.length) scene.L = L; if (LD.all || ctx.__lst) scene.LD = LD; if (G.length) scene.G = G;"],
+   "  if (ctx.__lst) { LD.cr = ctx.__lst.cr; LD.lim = ctx.__lst.lim; LD.rb = ctx.__lst.rb; LD.dd = ctx.__lst.dd | 0; LD.dt = ctx.__lst.dt; LD.ct = ctx.__lst.ct; LD.ev = ctx.__lst.ev; LD.bs = ctx.__lst.bs; LD.lt = ctx.__lst.lt; LD.mx = ind.max_labels_count | 0 || 50; }\n  if (L.length) scene.L = L; if (LD.all || ctx.__lst) scene.LD = LD; if (G.length) scene.G = G;"],
   // 1 + 2: own functions only block a rename; v5 reserved names
   ["  const ren = (s, from, to) => own.has(from) ? s : s.replace(",
    "  const ownFn = new Set(); for (const m of s.matchAll(/^\\s*([A-Za-z_]\\w*)\\s*\\([^\\n]*?\\)\\s*=>/gm)) ownFn.add(m[1]);\n"
@@ -429,6 +429,20 @@ export const PINETS_FIXES = [
   [/get all\(\)\{return this\._labels\.filter\((\w+)=>!\1\._deleted\)\}/,
    (m, x) => 'get all(){const __a=this._labels.filter(' + x + '=>!' + x + '._deleted);if(this.context.idx===this.context.length-1){'
      + 'const L=(this.context.__lst=this.context.__lst||{cr:0,lim:0,rb:0,lt:[]});L.ev=L.ev||[];L.ev.length<80&&L.ev.push("A"+__a.length);for(const z of __a)z._va=1}return __a}'],
+  // k. barstate.isnew on the last bar: TradingView draws the last bar from its latest realtime update, and every update
+  //    after the bar's first has barstate.isnew false (the first update's drawings and var changes are rolled back). The
+  //    engine runs the last bar once, as that first update, so a script that keeps a drawing only when isnew is false
+  //    lost it here (Kurdistani RSI Helper's pivot labels, Omid, Dec 20). The last bar now reads isnew false, as on
+  //    TradingView; earlier bars are unchanged. Reads of isnew and isconfirmed on the last bar are counted in LD.bs.
+  //    Omid Dabbaghchi Mokri
+  [/get isnew\(\)\{return!this\._live\}/,
+   () => 'get isnew(){const __l=this.context.idx===this.context.length-1;if(__l){const L=(this.context.__lst=this.context.__lst||{cr:0,lim:0,rb:0,lt:[]});L.bs=L.bs||{};L.bs.isnew=(L.bs.isnew|0)+1}return!this._live&&!__l}'],
+  [/get isconfirmed\(\)\{return this\.context\.data\.closeTime\.data\[this\.context\.idx\]<=Date\.now\(\)\}/,
+   () => 'get isconfirmed(){if(this.context.idx===this.context.length-1){const L=(this.context.__lst=this.context.__lst||{cr:0,lim:0,rb:0,lt:[]});L.bs=L.bs||{};L.bs.isconfirmed=(L.bs.isconfirmed|0)+1}return this.context.data.closeTime.data[this.context.idx]<=Date.now()}'],
+  [/get islast\(\)\{return this\.context\.idx===this\.context\.length-1\}get isfirst\(\)\{return this\.context\.idx===0\}get ishistory\(\)\{return this\.context\.idx<this\.context\.length-1\}get isrealtime\(\)\{return this\.context\.idx===this\.context\.length-1\}/,
+   () => '__bsn(k){if(this.context.idx===this.context.length-1){const L=(this.context.__lst=this.context.__lst||{cr:0,lim:0,rb:0,lt:[]});L.bs=L.bs||{};L.bs[k]=(L.bs[k]|0)+1}}'
+     + 'get islast(){this.__bsn("islast");return this.context.idx===this.context.length-1}get isfirst(){return this.context.idx===0}'
+     + 'get ishistory(){this.__bsn("ishistory");return this.context.idx<this.context.length-1}get isrealtime(){this.__bsn("isrealtime");return this.context.idx===this.context.length-1}'],
 ];
 export function patchPinets(body) {
   const missed = [];
