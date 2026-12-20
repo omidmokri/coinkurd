@@ -1,0 +1,805 @@
+{
+ "slug": "2026-12-20-evaluating-central-bank-policy-reaction-functions-beyond-dot-plo",
+ "date": "2026-12-20",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-20T23:00:06+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY",
+  "SPX",
+  "EURUSD"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 7301.33,
+   "chg_1d": 1.46,
+   "chg_1w": 3.33,
+   "chg_1m": -0.3,
+   "chg_1y": 8.63,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 106.29,
+   "chg_1d": 0.23,
+   "chg_1w": 0.74,
+   "chg_1m": 2.34,
+   "chg_1y": 8.05,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-18",
+   "close": 1.0704,
+   "chg_1d": -0.07,
+   "chg_1w": -1.07,
+   "chg_1m": -2.62,
+   "chg_1y": -9.18,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-18",
+   "close": 4.979,
+   "chg_1d": 0.16,
+   "chg_1w": 1.97,
+   "chg_1m": -1.72,
+   "chg_1y": 19.95,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-17",
+   "close": 4.99,
+   "chg_1m": -0.11,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6,
+     7
+    ]
+   ],
+   [
+    [],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10,
+     11
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     1
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     10
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn",
+    "li",
+    "li",
+    "li"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    13
+   ],
+   [
+    4
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    12
+   ],
+   [
+    14
+   ]
+  ],
+  "terms": [
+   [],
+   [
+    12
+   ],
+   [
+    12
+   ],
+   [
+    14
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "83.3 + 1.5",
+      "result": "84.8",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "83.3 ÷ 14.3",
+      "result": "5.83",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "5.00 - 4.979",
+      "result": "0.021",
+      "given": {
+       "target yield benchmark (%)": 5.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1.5 ÷ 100",
+      "result": "1500",
+      "given": {
+       "account equity (USD)": 100000.0,
+       "risk limit (%)": 1.5
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Evaluating Central Bank Policy Reaction Functions Beyond Dot Plot Guidance",
+   "dek": "Learn how macro traders construct systematic frameworks to model structural monetary policy shifts and rate expectations when central bank forward guidance breaks down.",
+   "sections": [
+    {
+     "h": "The Macro Shift: High Yields and the Breakdown of Dot Plot Signaling",
+     "t": [
+      "Fixed income and currency markets are undergoing a significant repricing as benchmark yields approach major psychological thresholds. The US 10-year yield reached 4.979%, reflecting an abrupt recalibration of long-term rate expectations. At the same time, prediction market pricing on Kalshi indicates an 83.3% probability of a 25 basis point rate hike at the January 27, 2027 meeting, alongside a 14.3% chance of holding rates steady within the target range of 4.0–4.25%. For the March 17, 2027 meeting, market odds price a 59.3% chance of another 25 basis point hike.",
+      "This market hawkishness coincides with structural uncertainty regarding central bank communication. Under Federal Reserve Chairman Kevin Warsh, who has declined to submit projections for the Summary of Economic Projections since taking office in May, the central bank is actively reviewing alternatives to overhaul or abolish the dot plot guidance framework. Simultaneously, New York Fed President John Williams indicated that artificial intelligence spending represents a persistent demand shock that is pushing up consumer and business prices, likely requiring higher interest rates.",
+      "The transmission of these monetary expectations is visible across major macro assets. The US dollar index stood at 106.29, while EUR/USD traded at 1.0704 and the S&P 500 closed at 7301.33. When forward guidance loses predictive clarity, macro traders can no longer rely on official projections and must directly evaluate policy reaction functions."
+     ]
+    },
+    {
+     "h": "Defining Policy Reaction Functions: Taylor Rules vs. Discretionary Pivots",
+     "t": [
+      "A central bank policy reaction function is a mathematical or structural representation of how a monetary authority adjusts its policy rate in response to economic developments, such as deviations of inflation from target and output from potential.",
+      "Clarida, Galí, and Gertler (2000) concluded that monetary policy was inactive before 1979. Standard policy rules derive nominal interest rate targets by adding the equilibrium real interest rate to expected inflation, adjusted by weighted gaps for inflation and output.",
+      "Traders distinguish between contemporaneous reaction functions, which react strictly to realized economic data, and forward-looking reaction functions, which incorporate inflation expectations derived from surveys or market instruments. Empirical research on central bank rules, such as studies on European monetary policy, demonstrates that forward-looking reaction functions correctly capture stabilizing central bank behavior where static rules fail.",
+      "Furthermore, research by monetary economists shows that regime shifts in central bank policy parameters account for two-thirds of the decline in the real interest rate since the early 1980s. Shifts in policy parameters generate persistent changes in asset valuations and influence real exchange rate deviations."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Delphic vs. Odyssean Forward Guidance Efficacy",
+     "t": [
+      "To analyze central bank communication without dot plots, traders rely on academic frameworks that classify official statements into distinct informational categories. Campbell et al. (2012) establish the distinction between Odyssean forward guidance—which publicly commits a central bank to future policy actions—and Delphic forward guidance, which merely provides a forecast of economic performance and likely policy paths.",
+      "High-frequency financial market evidence from Jarociński and Karadi (2019) decomposes central bank communications into pure monetary policy news and non-monetary economic news. Their empirical findings reveal that non-monetary news regarding economic growth accounts for more than half of market reactions during explanatory communications like press conferences and minutes.",
+      "Moreover, Del Negro et al. (2023) document what is known as the forward guidance puzzle, showing that standard macroeconomic theoretical models overestimate the actual empirical impact of forward guidance on output expectations by 28 times and on inflation expectations by 8 times. Macro traders who over-index on official communications often miscalculate rate paths relative to market reality."
+     ]
+    },
+    {
+     "h": "Framework: Estimating Neutral Rates and Inflation Target Gaps in Real Time",
+     "t": [
+      "When dot plots are absent or uninformative, professional traders replace official projections with a three-step quantitative modeling framework to estimate the central bank reaction function.",
+      "Step 1: Extract market-implied rate probabilities across upcoming policy meetings using transparent pricing from decision markets and short-term interest rate futures, isolating hawkish hike odds from baseline hold scenarios.",
+      "Step 2: Calculate real rate expectations by decomposing long-dated government bond yields into breakeven inflation rates and the underlying real neutral rate (r*), adjusting for demand shocks such as technology investments or fiscal expansions.",
+      "Step 3: Measure exchange rate misalignment by feeding interest rate differentials and expected inflation gaps into forward-looking exchange rate Taylor rules.",
+      "Always cross-reference central bank press conference transcript tone with money market pricing to verify whether communication represents Odyssean policy commitments or Delphic growth forecasts."
+     ]
+    },
+    {
+     "h": "Worked Example: Re-evaluating US10Y and DXY Pricing Across Hike Scenarios",
+     "t": [
+      "Consider a macro trading desk evaluating risk exposure across bond yields and exchange rates following recent central bank announcements.",
+      "First, the desk quantifies the total implied probability of monetary tightening for the January 27, 2027 meeting. Kalshi decision markets price an 83.3% odds for a 25 basis point hike and a 1.5% odds for a hike greater than 25 basis points. Summing these probabilities yields an 84.8% aggregate tightening likelihood.",
+      "Next, the trader measures the relative probability strength by dividing the 83.3% chance of a 25 basis point hike by the 14.3% probability of maintaining rates at the 4.0–4.25% target range, producing a hike-to-hold odds ratio of 5.83.",
+      "To assess long-end yield sensitivity, the trader measures the gap between the US 10-year yield of 4.979% and a benchmark ceiling level of 5.00%. The yield sits exactly 0.021 percentage points below this reference level.",
+      "Finally, the desk calculates the maximum dollar risk for the trade setup based on the portfolio parameters. Multiplying 100,000 USD account equity by the 1.5% risk limit establishes a dollar risk allocation of 1,500 USD."
+     ]
+    },
+    {
+     "h": "Risk Controls: Common Pitfalls in Trading Policy Regime Transitions",
+     "t": [
+      "Macro regime shifts create significant risk for traders relying on static baseline assumptions or single-indicator models.",
+      "Failing to account for structural changes in the policy reaction function can lead to severe mispricing of fixed income and FX instruments during central bank transitions.",
+      "Common mistake 1: Treating central bank forward guidance as a binding Odyssean commitment rather than state-dependent Delphic information, resulting in surprise losses when economic conditions shift.",
+      "Common mistake 2: Misinterpreting central bank speeches by ignoring the non-monetary growth news component, which accounts for over half of market variance during context communications.",
+      "Common mistake 3: Using standard theoretical models that overestimate the actual real-world output and inflation impact of forward guidance statements by 28 times and 8 times, respectively."
+     ]
+    }
+   ],
+   "checklist": [
+    "In research, news conveyed by central-bank communication can be decomposed into monetary policy news and non-monetary news about economic growth.",
+    "Monitor demand shocks from AI-related investments and spending, which may push up prices and require higher interest rates.",
+    "Scale risk per trade systematically relative to total account equity before taking positions around central bank events."
+   ],
+   "mistakes": [
+    "Confusing Delphic guidance, which forecasts macroeconomic performance, with Odyssean guidance, which commits to a future action.",
+    "Relying on standard theoretical models that overestimate the real economic transmission of central bank guidance by up to 28 times."
+   ],
+   "terms": [
+    [
+     "Policy Reaction Function",
+     "A structural model describing how a central bank systematically adjusts its key interest rate in response to economic variables such as inflation and output gaps."
+    ],
+    [
+     "Odyssean Forward Guidance",
+     "Central bank communication that publicly commits the central bank to a future action."
+    ],
+    [
+     "Delphic Forward Guidance",
+     "Central bank communication that merely forecasts macroeconomic performance and likely monetary policy actions."
+    ],
+    [
+     "Forward Guidance Puzzle",
+     "The empirical finding that theoretical macro models dramatically overstate the actual real-world impact of forward guidance on economic output and inflation expectations."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "ارزیابی توابع واکنش سیاست پولی بانک مرکزی فراتر از راهنمایی‌های Dot Plot",
+   "dek": "بیاموزید که معامله‌گران کلان چگونه چارچوب‌های سیستماتیکی را برای مدل‌سازی تغییرات ساختاری سیاست پولی و انتظارات نرخی در زمان از کار افتادن راهنمایی‌های پیشرو (Forward Guidance) بانک مرکزی طراحی می‌کنند.",
+   "sections": [
+    {
+     "h": "تغییرات کلان: بازدهی‌های بالا و فروپاشی سیگنال‌دهی Dot Plot",
+     "t": [
+      "بازارهای درآمد ثابت و ارز هم‌زمان با نزدیک شدن بازدهی‌های شاخص به آستانه‌های روانی کلیدی، در حال قیمت‌گذاری مجدد و قابل‌توجهی هستند. بازدهی اوراق ۱۰ ساله آمریکا به 4.979% رسید که نشان‌دهنده بازتنظیم ناگهانی انتظارات نرخی بلندمدت است. در همین حال، قیمت‌گذاری بازار پیش‌بینی Kalshi احتمال 83.3% برای افزایش ۲۵ نقطه پایه‌ای (basis point) نرخ بهره در نشست ۲۷ ژانویه ۲۰۲۷ و همچنین احتمال 14.3% برای حفظ نرخ‌ها در محدوده هدف 4.0–4.25% را نشان می‌دهد. برای نشست ۱۷ مارس ۲۰۲۷، شانس‌های بازار احتمال 59.3% را برای یک افزایش ۲۵ نقطه پایه‌ای دیگر قیمت‌گذاری می‌کنند.",
+      "این رویکرد هاوکیش (شاهینی/انقباضی) بازار هم‌زمان با عدم قطعیت ساختاری در خصوص ارتباطات بانک مرکزی رخ می‌دهد. تحت ریاست Kevin Warsh بر فدرال رزرو—که از زمان تصدی این سمت در ماه مه از ارائه پیش‌بینی‌ها برای خلاصه پیش‌بینی‌های اقتصادی (SEP) خودداری کرده است—بانک مرکزی فعالانه در حال بررسی گزینه‌های جایگزین برای بازنگری یا لغو چارچوب راهنمایی dot plot است. هم‌زمان، John Williams، رئیس فدرال رزرو نیویورک، اشاره کرد که هزینه‌کردهای حوزه هوش مصنوعی نشان‌دهنده یک شوک تقاضای پایدار است که قیمت‌های مصرف‌کننده و کسب‌وکار را بالا می‌برد و احتمالاً نیاز به نرخ‌های بهره بالاتر دارد.",
+      "انتقال این انتظارات پولی در سراسر دارایی‌های کلان اصلی مشهود است. شاخص دلار آمریکا در سطح 106.29 قرار داشت، در حالی که EUR/USD در 1.0704 معامله می‌شد و S&P 500 در 7301.33 بسته شد. زمانی که راهنمایی‌های پیشرو شفافیت پیش‌بینی‌کنندگی خود را از دست می‌دهند، معامله‌گران کلان دیگر نمی‌توانند به پیش‌بینی‌های رسمی تکیه کنند و باید مستقیماً توابع واکنش سیاست پولی را ارزیابی کنند."
+     ]
+    },
+    {
+     "h": "تعریف توابع واکنش سیاست پولی: قوانین تیلور در برابر چرخه‌های تعهدی/تطبیقی",
+     "t": [
+      "تابع واکنش سیاست پولی بانک مرکزی یک بازنمایی ریاضی یا ساختاری از نحوه تعدیل نرخ سیاست‌گذاری توسط مقام پولی در پاسخ به تحولات اقتصادی، مانند انحراف تورم از هدف و انحراف تولید از ظرفیت بالقوه است.",
+      "مطالعه Clarida, Galí, and Gertler (2000) به این نتیجه رسید که سیاست پولی قبل از سال ۱۹۷۹ غیرفعال بوده است. قوانین استاندارد سیاستی، اهداف نرخ بهره اسمی را با افزودن نرخ بهره واقعی تعادلی به تورم مورد انتظار، تعدیل‌شده با شکاف‌های وزنی تورم و تولید، به دست می‌آورند.",
+      "معامله‌گران بین توابع واکنش هم‌زمان (که صرفاً به داده‌های اقتصادی محقق‌شده پاسخ می‌دهند) و توابع واکنش آینده‌نگر (که انتظارات تورمی استخراج‌شده از نظرسنجی‌ها یا ابزارهای بازار را شامل می‌شوند) تفکیک قائل می‌شوند. تحقیقات تجربی روی قوانین بانک مرکزی، مانند مطالعات مربوط به سیاست پولی اروپا، نشان می‌دهد که توابع واکنش آینده‌نگر به‌درستی رفتار تثبیت‌کننده بانک مرکزی را در جایی که قوانین ایستا شکست می‌خورند، ثبت می‌کنند.",
+      "علاوه بر این، تحقیقات اقتصاددانان پولی نشان می‌دهد که تغییرات رژیم در پارامترهای سیاست پولی بانک مرکزی، مسئول دو سوم کاهش نرخ بهره واقعی از اوایل دهه ۱۹۸۰ تاکنون است. تغییر در پارامترهای سیاستی باعث ایجاد تغییرات پایدار در ارزش‌گذاری دارایی‌ها شده و بر انحرافات نرخ ارز واقعی تاثیر می‌گذارد."
+     ]
+    },
+    {
+     "h": "شواهد تجربی: کارایی راهنمایی پیشرو دلفی (Delphic) در برابر ادیسه‌ای (Odyssean)",
+     "t": [
+      "برای تحلیل ارتباطات بانک مرکزی بدون dot plot، معامله‌گران به چارچوب‌های آکادمیک متکی هستند که بیانیه‌های رسمی را به دسته‌های اطلاعاتی متمایزی تقسیم می‌کنند. مطالعه Campbell et al. (2012) تمایز بین راهنمایی پیشرو ادیسه‌ای (Odyssean)—که بانک مرکزی را علناً متعهد به اقدامات سیاستی آینده می‌کند—و راهنمایی پیشرو دلفی (Delphic)—که صرفاً پیش‌بینی از عملکرد اقتصادی و مسیرهای احتمالی سیاستی ارائه می‌دهد—را پایه‌گذاری می‌کند.",
+      "شواهد فرکانس‌بالای بازار مالی از Jarociński and Karadi (2019) ارتباطات بانک مرکزی را به اخبار محض سیاست پولی و اخبار اقتصادی غیرپولی تجزیه می‌کند. یافته‌های تجربی آن‌ها نشان می‌دهد که اخبار غیرپولی مربوط به رشد اقتصادی، بیش از نیمی از واکنش‌های بازار در طول ارتباطات توضیحی مانند کنفرانس‌های مطبوعاتی و صورت‌جلسه‌ها را تشکیل می‌دهد.",
+      "علاوه بر این، Del Negro et al. (2023) پدیده‌ای موسوم به «معمای راهنمایی پیشرو» (forward guidance puzzle) را مستند می‌کنند که نشان می‌دهد مدل‌های نظری استاندارد اقتصاد کلان، تاثیر تجربی واقعی راهنمایی پیشرو بر انتظارات تولید را ۲۸ برابر و بر انتظارات تورمی را ۸ برابر بزرگ‌نمایی می‌کنند. معامله‌گران کلانی که بیش از حد به ارتباطات رسمی اتکا می‌کنند، اغلب مسیرهای نرخ را نسبت به واقعیت بازار اشتباه محاسباتی می‌کنند."
+     ]
+    },
+    {
+     "h": "چارچوب: برآورد نرخ‌های خنثی و شکاف‌های هدف تورمی در زمان واقعی",
+     "t": [
+      "در غیاب یا عدم کارایی dot plotها، معامله‌گران حرفه‌ای پیش‌بینی‌های رسمی را با یک چارچوب مدل‌سازی کمی سه مرحله‌ای برای برآورد تابع واکنش بانک مرکزی جایگزین می‌کنند.",
+      "مرحله ۱: استخراج احتمالات نرخ ضمنی بازار در طول نشست‌های سیاستی آتی با استفاده از قیمت‌گذاری شفاف در بازارهای تصمیم‌گیری و آتی‌های نرخ بهره کوتاه‌مدت، و جداسازی شانس‌های افزایش هاوکیش از سناریوهای پایه حفظ نرخ.",
+      "مرحله ۲: محاسبه انتظارات نرخ واقعی با تجزیه بازده اوراق قرضه دولتی بلندمدت به نرخ‌های تورم سررسید (breakeven) و نرخ خنثی واقعی زیربنایی (*r)، با تعدیل برای شوک‌های تقاضا مانند سرمایه‌گذاری‌های فناوری یا انبساط‌های مالی.",
+      "مرحله ۳: سنجش عدم توازن نرخ ارز با وارد کردن مابه‌التفاوت نرخ بهره و شکاف‌های تورمی مورد انتظار در قوانین آینده‌نگر تیلور برای نرخ ارز.",
+      "همواره لحن متن کنفرانس مطبوعاتی بانک مرکزی را با قیمت‌گذاری بازار پول تطبیق دهید تا تایید کنید که آیا ارتباطات نشان‌دهنده تعهدات سیاستی ادیسه‌ای است یا پیش‌بینی‌های رشد دلفی."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: ارزیابی مجدد قیمت‌گذاری US10Y و DXY در سناریوهای افزایش نرخ",
+     "t": [
+      "یک میز معامله‌گری کلان را در نظر بگیرید که ریسک پذیری را در طول بازده اوراق قرضه و نرخ ارز پس از بیانیه‌های اخیر بانک مرکزی ارزیابی می‌کند.",
+      "ابتدا، میز معامله‌گری کل احتمال ضمنی انقباض پولی را برای نشست ۲۷ ژانویه ۲۰۲۷ کمی‌سازی می‌کند. بازارهای تصمیم‌گیری Kalshi شانس 83.3% برای افزایش ۲۵ نقطه پایه‌ای و شانس 1.5% برای افزایش بیش از ۲۵ نقطه پایه‌ای را قیمت‌گذاری می‌کنند. مجموع این احتمالات، احتمال کل انقباض پولی را به 84.8% می‌رساند.",
+      "سپس، معامله‌گر قدرت احتمال نسبی را با تقسیم شانس 83.3% برای افزایش ۲۵ نقطه پایه‌ای بر احتمال 14.3% برای حفظ نرخ‌ها در محدوده هدف 4.0–4.25% می‌سنجد که نسبت شانس افزایش به حفظ نرخ 5.83 را به دست می‌دهد.",
+      "برای ارزیابی حساسیت بازدهی انتهای منحنی (بلندمدت)، معامله‌گر شکاف بین بازده اوراق ۱۰ ساله آمریکا یعنی 4.979% و سطح سقف شاخص یعنی 5.00% را اندازه می‌گیرد. بازدهی دقیقاً 0.021 واحد درصد پایین‌تر از این سطح مرجع قرار دارد.",
+      "در نهایت، میز معامله‌گری حداکثر ریسک دلاری را برای موقعیت معاملاتی بر اساس پارامترهای سبد سرمایه‌گذاری محاسبه می‌کند. ضرب کردن ارزش کل حساب به میزان 100,000 USD در حد ریسک 1.5%، تخصیص ریسک دلاری 1,500 USD را تعیین می‌کند."
+     ]
+    },
+    {
+     "h": "کنترل ریسک: اشتباهات رایج در معامله‌گری گذارهای رژیم سیاستی",
+     "t": [
+      "تغییرات رژیم کلان، ریسک قابل‌توجهی برای معامله‌گرانی ایجاد می‌کند که به فرضیات پایه ایستا یا مدل‌های تک‌شاخصی متکی هستند.",
+      "عدم لحاظ کردن تغییرات ساختاری در تابع واکنش سیاست پولی می‌تواند منجر به قیمت‌گذاری کاملاً اشتباه ابزارهای درآمد ثابت و ارز (FX) در طول دوره‌های گذار بانک مرکزی شود.",
+      "اشتباه رایج ۱: در نظر گرفتن راهنمایی پیشرو بانک مرکزی به عنوان یک تعهد الزام‌آور ادیسه‌ای به جای اطلاعات وابسته به شرایط دلفی، که هنگام تغییر شرایط اقتصادی منجر به زیان‌های غیرمنتظره می‌شود.",
+      "اشتباه رایج ۲: تفسیر نادرست سخنرانی‌های بانک مرکزی با نادیده گرفتن مولفه اخبار رشد غیرپولی، که بیش از نصف واریانس بازار را در طول ارتباطات زمینه‌ای تشکیل می‌دهد.",
+      "اشتباه رایج ۳: استفاده از مدل‌های نظری استاندارد که تاثیر واقعی تولید و تورم ناشی از بیانیه‌های راهنمایی پیشرو را به ترتیب ۲۸ برابر و ۸ برابر بزرگ‌نمایی می‌کنند."
+     ]
+    }
+   ],
+   "checklist": [
+    "در تحقیقات، اخبار منتقل‌شده توسط ارتباطات بانک مرکزی را می‌توان به اخبار سیاست پولی و اخبار غیرپولی در مورد رشد اقتصادی تجزیه کرد.",
+    "شوک‌های تقاضا ناشی از سرمایه‌گذاری‌ها و هزینه‌کردهای مرتبط با هوش مصنوعی را زیر نظر داشته باشید، چرا که ممکن است قیمت‌ها را بالا برده و نیاز به نرخ‌های بهره بالاتر داشته باشند.",
+    "قبل از اتخاذ موقعیت حول رویدادهای بانک مرکزی، ریسک هر معامله را به صورت سیستماتیک نسبت به کل سرمایه حساب بسنجید."
+   ],
+   "mistakes": [
+    "اشتباه گرفتن راهنمایی دلفی (که عملکرد اقتصاد کلان را پیش‌بینی می‌کند) با راهنمایی ادیسه‌ای (که متعهد به یک اقدام در آینده است).",
+    "تکیه بر مدل‌های نظری استاندارد که انتقال اقتصادی واقعی راهنمایی‌های بانک مرکزی را تا ۲۸ برابر بزرگ‌نمایی می‌کنند."
+   ],
+   "terms": [
+    [
+     "Policy Reaction Function",
+     "یک مدل ساختاری که توصیف می‌کند یک بانک مرکزی چگونه نرخ بهره کلیدی خود را به طور سیستماتیک در پاسخ به متغیرهای اقتصادی مانند تورم و شکاف تولید تعدیل می‌کند."
+    ],
+    [
+     "Odyssean Forward Guidance",
+     "ارتباطات بانک مرکزی که آن را علناً متعهد به یک اقدام مشخص در آینده می‌کند."
+    ],
+    [
+     "Delphic Forward Guidance",
+     "ارتباطات بانک مرکزی که صرفاً عملکرد اقتصاد کلان و اقدامات احتمالی سیاست پولی را پیش‌بینی می‌کند."
+    ],
+    [
+     "Forward Guidance Puzzle",
+     "یافته‌ای تجربی که نشان می‌دهد مدل‌های کلان نظری، تاثیر واقعی راهنمایی پیشرو بر تولید اقتصادی و انتظارات تورمی را به شدت بزرگ‌نمایی می‌کنند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "هەڵسەنگاندنی فەرمانەکانی پەرچەکرداری سیاسەتی بانکی ناوەندی لە دەرەوەی ڕێنمایییەکانی Dot Plot",
+   "dek": "فێربە چۆن مامەڵەکارانی ماکرۆ چوارچێوەی سیستماتیک دروست دەکەن بۆ مۆدێلکردنی گۆڕانکارییە پێکهاتەیییەکانی سیاسەتی دراو و چاوەڕوانییەکانی ڕێژەی سوود کاتێک ڕێنمایییەکانی پێشوەختەی بانکی ناوەندی پەکیان دەکەوێت.",
+   "sections": [
+    {
+     "h": "گۆڕانکاری ماکرۆ: سوودی بەرز و پەککەوتنی ئاماژەکانی Dot Plot",
+     "t": [
+      "بازاڕەکانی داهاتی جێگیر و دراو تووشی بەهادانانەوەیەکی بەرچاو دەبنەوە لەکاتێکدا سوودی بنچینەیی لە سنوورە دەروونییە سەرەکییەکان نزیک دەبێتەوە. سوودی 10 ساڵەی ئه‌مریكا گەیشتە 4.979%، کە ڕەنگدانەوەی ڕێکخستنەوەیەکی لەناكاوی چاوەڕوانییەکانی ڕێژەی سوودی درێژخایەنە. لە هەمان کاتدا، بەهادانانی بازاڕی پێشبینی لە Kalshi ئاماژە بە ئەگەری 83.3% دەکات بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنچینەیی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027، لەگەڵ ئەگەری 14.3% بۆ نەگۆڕهێشتنەوەی ڕێژەی سوود لە مەودای ئامانجکراوی 4.0–4.25%. بۆ کۆبوونەوەی 17ی ئاداری 2027، ئەگەرەکانی بازاڕ نرخ بۆ 59.3% ئەگەری بەرزکردنەوەیەکی دیکەی 25 خاڵی بنچینەیی دادەنێن.",
+      "ئەم توندڕەوییەی بازاڕ هاوکاتە لەگەڵ نادڵنیایی پێکهاتەیی سەبارەت بە پەیوەندییەکانی بانکی ناوەندی. لەژێر سەرۆکایەتی Kevin Warsh لە فیدراڵ ڕیزەرف، کە لە کاتی وەرگرتنی پێگەکەی لە مانگی ئایارەوە ڕەتیکردووەتەوە پێشبینییەکان بۆ Summary of Economic Projections پێشکەش بکات، بانکی ناوەندی بە شێوەیەکی چالاکانە خەریکی پێداچوونەوەی ئەڵتەرناتیڤەکانە بۆ چاکسازی یان هەڵوەشاندنەوەی چوارچێوەی ڕێنمایییەکانی dot plot. هاوکات، John Williams سەرۆکی فیدراڵی نیویۆرک ئاماژەی بەوەدا کە خەرجکردنی ژیریی دەستکرد نوێنەرایەتی شۆکێکی بەردەوامی داواکاری دەکات کە نرخەکانی بەکاربەر و بازرگانی بەرز دەکاتەوە، کە ڕەنگە پێویستی بە ڕێژەی سوودی بەرزتر بێت.",
+      "گواستنەوەی ئەم چاوەڕوانییە دراویییانە لە سەرجەم سەرمایە ماکرۆ سەرەکییەکاندا دیارە. پێنوێنی دۆلاری ئەمریکی لە 106.29 وەستا بوو، لەکاتێکدا EUR/USD لە 1.0704 مامەڵەی پێوەدەکرا و S&P 500 لە 7301.33 داخرابوو. کاتێک ڕێنمایییەکانی پێشوەختە ڕوونی پێشبینی لەدەستدەدەن، مامەڵەکارانی ماکرۆ ئیتر ناتوانن پشت بە پێشبینییە فەرمییەکان ببەستن و دەبێت ڕاستەوخۆ فەرمانەکانی پەرچەکرداری سیاسەت هەڵبەسەنگێنن."
+     ]
+    },
+    {
+     "h": "پێناسەکردنی فەرمانەکانی پەرچەکرداری سیاسەت: یاساکانی Taylor لە بەرامبەر وەرچەرخانە ئارەزوومەندانەکان",
+     "t": [
+      "فەرمانی پەرچەکرداری سیاسەتی بانکی ناوەندی نوێنەرایەتییەکی بیرکارییانە یان پێکهاتەیییە بۆ ئەوەی چۆن دەسەڵاتێکی دراوی ڕێژەی سیاسەتی خۆی دەگونجێنێت لە پەرچەکرداردا بۆ گەشەسەندنی ئابووری، وەک لادانی هەڵئاوسان لە ئامانج و بەرهەمهێنان لە توانای شاراوە.",
+      "Clarida و Galí و Gertler (2000) گەیشتنە ئەو دەرئەنجامەی کە سیاسەتی دراو پێش ساڵی 1979 ناچالاک بوو. یاسا ستانداردەکانی سیاسەت ئامانجەکانی ڕێژەی سوودی ناوی بەدەستدەهێنن بە زیادکردنی ڕێژەی سوودی ڕاستەقینەی هاوسەنگ بۆ هەڵئاوسانی چاوەڕوانکراو، کە ڕێکخراوە بەپێی کەلێنە کێشراوەکان بۆ هەڵئاوسان و بەرهەمهێنان.",
+      "مامەڵەکاران جیاوازی دەکەن لە نێوان فەرمانەکانی پەرچەکرداری هاوکات، کە تەنها پەرچەکردار دەنوێنن بۆ داتا ئابوورییە بەدەستهاتووەکان، و فەرمانەکانی پەرچەکرداری پێشبینیکار، کە چاوەڕوانییەکانی هەڵئاوسانی وەرگیراو لە ڕاپرسسییەکان یان ئامرازەکانی بازاڕ دەگرنە خۆ. توێژینەوە ئەزموونییەکان لەسەر یاساکانی بانکی ناوەندی، وەک توێژینەوەکان لەسەر سیاسەتی دراوی ئەوروپی، دەریانخستووە کە فەرمانەکانی پەرچەکرداری پێشبینیکار بە دروستی ڕەفتاری جێگیرکەری بانکی ناوەندی دەگرنە خۆ لەو شوێنانەی کە یاسا جێگیرەکان تێیدا سەرکەوتوو نین.",
+      "جگە لەوەش، توێژینەوەکانی ئابووریناسانی دراو دەریانخستووە کە گۆڕانکارییەکانی ڕژێم لە پارامێتەرەکانی سیاسەتی بانکی ناوەندیدا بەرپرسن لە دوو لەسەر سێی دابەزینی ڕێژەی سوودی ڕاستەقینە لە سەرەتای ساڵانی 1980ەوە. گۆڕانکاری لە پارامێتەرەکانی سیاسەتدا دەبێتە هۆی گۆڕانکاری بەردەوام لە بەهادانانی سەرمایەکان و کاریگەری دەبێت لەسەر لادانی ڕێژەی ئاڵوگۆڕی ڕاستەقینە."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەزموونی: کاریگەری ڕێنمایی پێشوەختەی Delphic لە بەرامبەر Odyssean",
+     "t": [
+      "بۆ شیکردنەوەی پەیوەندییەکانی بانکی ناوەندی بەبێ dot plots، مامەڵەکاران پشت بە چوارچێوە ئەکادیمییەکان دەبەستن کە بەیاننامە فەرمییەکان بۆ پۆلی زانیاری جیاواز دابەش دەکەن. Campbell و ئەوانی تر (2012) جیاوازی دەستنیشان دەکەن لە نێوان ڕێنمایی پێشوەختەی Odyssean—کە بە شێوەیەکی گشتی بانکی ناوەندی پابەند دەکات بە کردەوە سیاسەتییەکانی داهاتوو—و ڕێنمایی پێشوەختەی Delphic، کە تەنها پێشبینییەک بۆ ئەدا ئابوورییەکە و ڕێڕەوە ئەگەرییەکانی سیاسەت دابین دەکات.",
+      "بەڵگەکانی بازاڕی دارایی فریکوێنسی بەرز لە Jarociński و Karadi (2019) پەیوەندییەکانی بانکی ناوەندی شی دەکەنەوە بۆ هەواڵی سیاسەتی دراوی پاک و هەواڵی ئابووری نا-دراوی. دۆزینەوە ئەزموونییەکانیان دەریخستووە کە هەواڵە نا-دراوییەکان سەبارەت بە گەشەی ئابووری بەرپرسن لە زیاتر لە نیوەی پەرچەکردارەکانی بازاڕ لە کاتی پەیوەندییە ڕوونکەرەوەکاندا وەک کۆنگرە ڕۆژنامەوانییەکان و پرۆتۆکۆلەکان (minutes).",
+      "سەرەڕای ئەوەش، Del Negro و ئەوانی تر (2023) ئەوە تۆمار دەکەن کە بە مەتەڵی ڕێنمایی پێشوەختە (forward guidance puzzle) ناسراوە، کە نیشانی دەدات مۆدێلە تیۆرییە ماکرۆئابوورییە ستانداردەکان زێدەڕۆیی دەکەن لە کاریگەری ئەزموونی ڕاستەقینەی ڕێنمایی پێشوەختە لەسەر چاوەڕوانییەکانی بەرهەمهێنان بە 28 جار و لەسەر چاوەڕوانییەکانی هەڵئاوسان بە 8 جار. ئەو مامەڵەکارانەی ماکرۆ کە زێدەڕۆیی دەکەن لە پشتبەستن بە پەیوەندییە فەرمییەکان زۆرجار ڕێڕەوی ڕێژەی سوود بە هەڵە ئەژمار دەکەن بەبەراورد لەگەڵ واقیعی بازاڕدا."
+     ]
+    },
+    {
+     "h": "چوارچێوە: خەمڵاندنی ڕێژەی بێلایەن و کەلێنەکانی ئامانجی هەڵئاوسان لە کاتی ڕاستەقینەدا",
+     "t": [
+      "کاتێک dot plots بوونیان نییە یان زانیاریدەر نین، مامەڵەکارە پیشەگەرەکان پێشبینییە فەرمییەکان بە چوارچێوەیەکی مۆدێلکردنی چەندایەتی سێ هەنگاوی دەگۆڕنەوە بۆ خەمڵاندنی فەرمانی پەرچەکرداری بانکی ناوەندی.",
+      "هەنگاوی 1: دەرهێنانی ئەگەرەکانی ڕێژەی سوودی ئاماژەپێکراوی بازاڕ لە سەرجەم کۆبوونەوەکانی سیاسەتی داهاتوودا بە بەکارهێنانی بەهادانانی ڕوون لە بازاڕەکانی بڕیاردان و گرێبەستە داهاتووەکانی ڕێژەی سوودی کورتمەودا، بە جیاکردنەوەی ئەگەرەکانی بەرزکردنەوەی توندڕەوانە لە سیناریۆکانی جێگیرهێشتنی بنەڕەتی.",
+      "هەنگاوی 2: ئەژمارکردنی چاوەڕوانییەکانی ڕێژەی سوودی ڕاستەقینە بە شیکردنەوەی سوودی قەباڵەکانی حکومەت بۆ ماوەی درێژخایەن بۆ ڕێژەکانی هەڵئاوسانی هاوسەنگ (breakeven) و ڕێژەی بێلایەنی ڕاستەقینەی بنەڕەتی (r*)، لەگەڵ ڕێکخستن بۆ شۆکەکانی داواکاری وەک وەبەرهێنان لە تەنکۆلۆژیا یان فراوانبوونی دارایی.",
+      "هەنگاوی 3: پێوانی لادانی ڕێژەی ئاڵوگۆڕ بە داخڵکردنی جیاوازییەکانی ڕێژەی سوود و کەلێنەکانی هەڵئاوسانی چاوەڕوانکراو بۆ ناو یاساکانی Taylorی پێشبینیکار بۆ ڕێژەی ئاڵوگۆڕ.",
+      "هەمیشە تۆنی نووسراوی کۆنگرەی ڕۆژنامەوانی بانکی ناوەندی بەراورد بکە لەگەڵ بەهادانانی بازاڕی پارە بۆ پشتڕاستکردنەوەی ئەوەی کە ئایا پەیوەندییەکە نوێنەرایەتی پابەندبوونی سیاسەتی Odyssean دەکات یان پێشبینییەکانی گەشەی Delphic."
+     ]
+    },
+    {
+     "h": "نموونەی کارپێکراو: دووبارە هەڵسەنگاندنەوەی بەهادانانی US10Y و DXY لە سەرجەم سیناریۆکانی بەرزکردنەوەدا",
+     "t": [
+      "میزێکی مامەڵەکردنی ماکرۆ لەبەرچاو بگرە کە هەڵسەنگاندن بۆ مەترسییەکان دەکات لە سەرجەم سوودی قەباڵەکان و ڕێژەی ئاڵوگۆڕدا لە دوای ڕاگەیەندراوە کۆتایییەکانی بانکی ناوەندی.",
+      "یەکەم، میزەکە ئەگەری گشتی ئاماژەپێکراوی توندکردنەوەی سیاسەتی دراو دەپێوێت بۆ کۆبوونەوەی 27ی کانوونی دووەمی 2027. بازاڕەکانی بڕیاردانی Kalshi ئەگەری 83.3% بۆ بەرزکردنەوەی 25 خاڵی بنچینەیی و 1.5% بۆ بەرزکردنەوەی زیاتر لە 25 خاڵی بنچینەیی نرخ دادەنێن. کۆکردنەوەی ئەم ئەگەرانە ئەگەری گشتی توندکردنەوەی 84.8% بەدەستەوە دەدات.",
+      "دواتر، مامەڵەکارەکە هێزی ئەگەری ڕێژەیی دەپێوێت بە دابەشکردنی ئەگەری 83.3%ی بەرزکردنەوەی 25 خاڵی بنچینەیی بەسەر ئەگەری 14.3%ی هێشتنەوەی ڕێژەی سوود لە مەودای ئامانجکراوی 4.0–4.25%، کە ڕێژەی ئەگەری بەرزکردنەوە-بۆ-هێشتنەوەی 5.83 بەدەستەوە دەدات.",
+      "بۆ هەڵسەنگاندنی هەستیاری سوودی کۆتایی درێژخایەن، مامەڵەکارەکە کەلێنی نێوان سوودی 10 ساڵەی ئه‌مریكای 4.979% و ئاستی سەقفی بنچینەیی 5.00% دەپێوێت. سوودەکە ڕێک 0.021 خاڵی سەدی لە پێش ئەم ئاستە ئاماژەپێکراوەیە.",
+      "لە کۆتاییدا، میزەکە زۆرترین مەترسی دۆلار بۆ ڕێکخستنی مامەڵەکە ئەژمار دەکات بەپێی پارامێتەرەکانی پۆرتفۆلیۆکە. لێکدانی سەرمایەی هەژماری 100,000 USD بە سنووری مەترسی 1.5% تەرخانکردنی مەترسی دۆلاری 1,500 USD دیاری دەکات."
+     ]
+    },
+    {
+     "h": "کۆنتڕۆڵەکانی مەترسی: هەڵە باوەکان لە مامەڵەکردنی گواستنەوەی ڕژێمی سیاسەتدا",
+     "t": [
+      "گۆڕانکارییەکانی ڕژێمی ماکرۆ مەترسی بەرچاو بۆ ئەو مامەڵەکارانە دروست دەکەن کە پشت بە گریمانە جێگیرە بنەڕەتییەکان یان مۆدێلەکانی تاقە-نیشاندەر دەبەستن.",
+      "شکستخواردن لە لەبەرچاوگرتنی گۆڕانکارییە پێکهاتەیییەکان لە فەرمانی پەرچەکرداری سیاسەتدا دەشێت ببێتە هۆی بەهادانانی بە هەڵەی توندی ئامرازەکانی داهاتی جێگیر و FX لە کاتی گواستنەوەکانی بانکی ناوەندیدا.",
+      "هەڵەی باوی 1: مامەڵەکردن لەگەڵ ڕێنمایی پێشوەختەی بانکی ناوەندی وەک پابەندبوونێکی بەستراوەی Odyssean لە شوێنی زانیاری بەستراوە بە دەوڵەتی Delphic، کە دەبێتە هۆی زیانی چاوەڕواننەکراو کاتێک بارودۆخی ئابووری دەگۆڕێت.",
+      "هەڵەی باوی 2: تێگەیشتنی بەهەڵە لە وتارەکانی بانکی ناوەندی بە پشتگوێخستنی پێکهاتەی هەواڵی گەشەی نا-دراوی، کە بەرپرسە لە زیاتر لە نیوەی جیاوازی بازاڕ لە کاتی پەیوەندییە سیاقییەکاندا.",
+      "هەڵەی باوی 3: بەکارهێنانی مۆدێلە تیۆرییە ستانداردەکان کە زێدەڕۆیی دەکەن لە کاریگەری واقعی ڕاستەقینەی ڕێنمایی پێشوەختە لەسەر بەرهەمهێنان و هەڵئاوسان بە ڕێژەی 28 جار و 8 جار، بەپێی ڕیزبەند."
+     ]
+    }
+   ],
+   "checklist": [
+    "لە توێژینەوەدا، ئەو هەواڵانەی لە ڕێگەی پەیوەندییەکانی بانکی ناوەندییەوە دەگوازرێنەوە دەکرێت شیبکرێنەوە بۆ هەواڵی سیاسەتی دراوی و هەواڵی نا-دراوی سەبارەت بە گەشەی ئابووری.",
+    "چاوێری شۆکەکانی داواکاری بکە لە وەبەرهێنان و خەرجییە پەیوەندیدارەکان بە ژیری دەستکرد، کە ڕەنگە نرخەکان بەرز بکەنەوە و پێویستیان بە ڕێژەی سوودی بەرزتر بێت.",
+    "مەترسی بەپێی هەر مامەڵەیەک بە شێوەیەکی سیستماتیک بەپێی گشتی سەرمایەی هەژمارەکە بپێوە پێش وەرگرتنی پێگەکان لە دەوروبەری ڕووداوەکانی بانکی ناوەندیدا."
+   ],
+   "mistakes": [
+    "تێکەڵکردنی ڕێنمایی Delphic، کە پێشبینی ئەدا ئابوورییە ماکرۆیییەکان دەکات، لەگەڵ ڕێنمایی Odyssean، کە پابەند دەبێت بە کردەوەیەکی داهاتوو.",
+    "پشتبەستن بە مۆدێلە تیۆرییە ستانداردەکان کە زێدەڕۆیی دەکەن لە گواستنەوەی ئابووری ڕاستەقینەی ڕێنمایی بانکی ناوەندی تا 28 جار."
+   ],
+   "terms": [
+    [
+     "Policy Reaction Function",
+     "مۆدێلێکی پێکهاتەیییە وەسیفی ئەوە دەکات چۆن بانکێکی ناوەندی بە شێوەیەکی سیستماتیک ڕێژەی سوودی کلیدی خۆی دەگونجێنێت لە پەرچەکرداردا بۆ گۆڕاوە ئابوورییەکان وەک هەڵئاوسان و کەلێنەکانی بەرهەمهێنان."
+    ],
+    [
+     "Odyssean Forward Guidance",
+     "پەیوەندی بانکی ناوەندییە کە بە شێوەیەکی گشتی بانکی ناوەندی پابەند دەکات بە کردەوەیەکی داهاتوو."
+    ],
+    [
+     "Delphic Forward Guidance",
+     "پەیوەندی بانکی ناوەندییە کە تەنها پێشبینی ئەدا ئابوورییە ماکرۆیییەکان و کردەوە ئەگەرییەکانی سیاسەتی دراوی دەکات."
+    ],
+    [
+     "Forward Guidance Puzzle",
+     "دۆزینەوە ئەزموونییەکەیە کە مۆدێلە ماکرۆ تیۆرییەکان بە توندی زێدەڕۆیی دەکەن لە کاریگەری واقعی ڕاستەقینەی ڕێنمایی پێشوەختە لەسەر بەرهەمهێنانی ئابووری و چاوەڕوانییەکانی هەڵئاوسان."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.979 on 2026-12-18; change over 1 day: 0.16%; change over 1 week: 1.97%; change over 1 month: -1.72%; change over 1 year: 19.95%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T22:53:17+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-20",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 83.3, \"hold\": 14.3, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 59.3, \"hold\": 34.8, \"cut 25bp\": 3.9}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-20T22:53:37+00:00",
+    "status": 429
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
+   "url": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T15:02: The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?. The article's own text: The central bank's famous \"dot plot\" faces an uncertain future. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu One of the Federal Reserve's key guides for where it sees interest rates heading could be in for a major overhaul next year — if it manages to survive at all. The central bank's \"dot plot,\" a grid of individual officials' expectations for the future path of rates, routinely draws microscopic examination on Wall Street and beyond. But under new Fed Chairman Kevin Warsh , the projections face an uncertain future. Warsh is pursuing a broad rethinking of how the Fed communicates with the public, and he has argued that the plot can tie the hands of policymakers, locking them into long-term forecasts even when the reality on the ground is changing quickly. Since taking office in May, Warsh has declined to submit forecasts for the Summary of Economic Projections, the Fed's collection of predictions that includes the interest rate dots as well as outlooks for gross domestic product, inflation and the unemployment rate. The dot plot and the broader SEP face everything from subtle tweaks to moderate remakes to abolishment, depending on whose perspective is heard. \"I've been on the record for a…",
+   "checked": {
+    "at": "2026-12-20T22:53:37+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
+   "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T14:48: New York Fed President Williams says AI-driven inflation likely will require higher interest rates. The article's own text: Williams told CNBC in a live interview that AI is creating demand in the economy that is driving up prices. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu New York Federal Reserve President John Williams said Friday that artificial intelligence is creating demand in the economy that is driving up prices and likely will require higher interest rates . \"We're seeing a pretty significant and more persistent demand shock through the AI-related investments and spending, which is pushing up consumer and business prices quite a bit,\" he said during an appearance on CNBC's \" Squawk Box .\" \"I think that's going to lead to more inflationary pressures over the next couple of years.\" That sentiment puts Williams' views in line with some of his fellow policymakers such as Chicago Fed President Austan Goolsbee , who expressed similar sentiments in a CNBC interview Thursday. However, it puts him at odds with the White House, which believes that supply shocks such as those from the Iran war and tariffs are waning and should allow the Fed to relax its monetary policy stance. National Economic Council Director Kevin Hassett, preceding Williams on CNBC, suggested that Federal Open Market Committee members \"might be…",
+   "checked": {
+    "at": "2026-12-20T22:53:38+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7301.33 on 2026-12-18; change over 1 day: 1.46%; change over 1 week: 3.33%; change over 1 month: -0.3%; change over 1 year: 8.63%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T22:53:16+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.29 on 2026-12-18; change over 1 day: 0.23%; change over 1 week: 0.74%; change over 1 month: 2.34%; change over 1 year: 8.05%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T22:53:16+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-18",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.0704 on 2026-12-18; change over 1 day: -0.07%; change over 1 week: -1.07%; change over 1 month: -2.62%; change over 1 year: -9.18%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T22:53:17+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Monetary Policy Rules and Macroeconomic Stability: Some New Evidence",
+   "url": "https://doi.org/10.1257/aer.100.1.491",
+   "publisher": "American Economic Review",
+   "authors": [
+    "Sophocles Mavroeidis"
+   ],
+   "date": "2010",
+   "cited_by": 139,
+   "excerpt": "I revisit the question of indeterminacy in US monetary policy using limited-information identification-robust methods. I find that the conclusions of Clarida, Galí, and Gernter (2000) that policy was inactive before 1979 are robust, but the evidence over the Volcker-Greenspan periods is inconclusive. I show that this is in fact consistent with policy being active over that period. Problems of identification also arise because policy reaction has been more gradual recently. At a methodological level, the paper demonstrates that identification issues should be taken seriously, and that identification-robust methods can be informative even when they produce wide confidence sets. (E31, E32, E52, E65,)",
+   "checked": {
+    "at": "2026-12-20T22:53:39+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Using Taylor Rules to Understand European Central Bank Monetary Policy",
+   "url": "https://doi.org/10.1111/j.1468-0475.2007.00413.x",
+   "publisher": "German Economic Review",
+   "authors": [
+    "Stephan Sauer",
+    "Jan‐Egbert Sturm"
+   ],
+   "date": "2007",
+   "cited_by": 241,
+   "excerpt": "Over the last decade, the simple instrument policy rule developed by Taylor has become a popular tool for evaluating the monetary policy of central banks. As an extensive empirical analysis of the European Central Bank’s (ECB) past behaviour still seems to be in its infancy, we estimate several instrument policy reaction functions for the ECB to shed some light on actual monetary policy in the euro area under the presidency of Wim Duisenberg and answer questions like whether the ECB has actually followed a stabilizing or a destabilizing rule so far. Looking at contemporaneous Taylor rules, the evidence presented suggests that the ECB is accommodating changes in inflation and hence follows a destabilizing policy. However, this impression seems to be largely due to the lack of a forward-looking perspective in such specifications. Either assuming rational expectations and using a forward-looking specification, or using expectations as derived from surveys result in Taylor rules that do imply a stabilizing role of the ECB. The use of real-time industrial production data does not seem to play such a significant role as in the case of the United States.",
+   "checked": {
+    "at": "2026-12-20T22:53:39+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Monetary Policy and Asset Valuation",
+   "url": "https://doi.org/10.1111/jofi.13107",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Francesco Bianchi",
+    "Martin Lettau",
+    "Sydney C. Ludvigson"
+   ],
+   "date": "2022",
+   "cited_by": 181,
+   "excerpt": "We document large, longer term, joint regime shifts in asset valuations and the real federal funds rate‐ spread. To interpret these findings, we estimate a novel macrofinance model of monetary transmission and find that the documented regimes coincide with shifts in the parameters of a policy rule, with long‐term consequences for the real interest rate. Estimates imply that two‐thirds of the decline in the real interest rate since the early 1980s is attributable to regime changes in monetary policy. The model explains how infrequent changes in the stance of monetary policy can generate persistent changes in asset valuations and the equity premium.",
+   "checked": {
+    "at": "2026-12-20T22:53:39+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Taylor Rules and the Deutschmark-Dollar Real Exchange Rate",
+   "url": "https://doi.org/10.1353/mcb.2006.0070",
+   "publisher": "Journal of money credit and banking",
+   "authors": [
+    "Charles Engel",
+    "Kenneth D. West"
+   ],
+   "date": "2006",
+   "cited_by": 241,
+   "excerpt": "We explore the link between an interest rate rule for monetary policy and the behavior of the real exchange rate. The interest rate rule, in conjunction with some standard assumptions, implies that the deviation of the real exchange rate from its steady state depends on the present value of a weighted sum of inflation and output gap differentials. The weights are functions of the parameters of the interest rate rule. An initial look at German data yields some support for the model.",
+   "checked": {
+    "at": "2026-12-20T22:53:39+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Macroeconomic Effects of Federal Reserve Forward Guidance",
+   "url": "https://doi.org/10.1353/eca.2012.0004",
+   "publisher": "Brookings Papers on Economic Activity",
+   "authors": [
+    "Jeffrey R. Campbell",
+    "Charles L. Evans",
+    "Jonas D. M. Fisher"
+   ],
+   "date": "2012",
+   "cited_by": 962,
+   "excerpt": "A large output gap accompanied by stable inflation close to its target calls for further monetary accommodation, but the zero lower bound on interest rates has robbed the Federal Open Market Committee (FOMC) of the usual tool for its provision. We examine how public statements of FOMC intentions—forward guidance—can substitute for lower rates at the zero bound. We distinguish between Odyssean forward guidance, which publicly commits the FOMC to a future action, and Delphic forward guidance, which merely forecasts macroeconomic performance and likely monetary policy actions. Others have shown how forward guidance that commits the central bank to keeping rates at zero for longer than conditions would otherwise warrant can provide monetary easing, if the public trusts it. We empirically characterize the responses of asset prices and private macroeconomic forecasts to FOMC forward guidance, both before and since the recent financial crisis. Our results show that the FOMC has extensive experience successfully telegraphing its intended adjustments to evolving conditions, so communication difficulties do not present an insurmountable barrier to Odyssean forward guidance. Using an estimated dynamic stochastic general equilibrium model, we investigate how pairing such guidance with bright-line rules for launching rate increases can mitigate risks to the Federal Reserve’s price…",
+   "checked": {
+    "at": "2026-12-20T22:53:39+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Non-monetary news in central bank communication",
+   "url": "https://doi.org/10.1016/j.jinteco.2019.01.012",
+   "publisher": "Journal of International Economics",
+   "authors": [
+    "Anna Cieślak",
+    "Andreas Schrimpf"
+   ],
+   "date": "2019",
+   "cited_by": 502,
+   "excerpt": "Using evidence from four major central banks, we decompose news conveyed by central-bank communication into news about monetary policy (monetary news), as well as non-monetary news, i.e., news about economic growth and news affecting financial risk premia. Our approach exploits high-frequency comovement of stocks and interest rates combined with monotonicity restrictions across maturities in the yield curve. We find significant differences in the news composition depending on the communication channel used by central banks. Monetary news prevails in policy decision announcements. However, the non-monetary component accounts for more than half of communications that provide context to policy decisions such as press conferences and minutes. We show that non-monetary news drives a significant part of financial markets' reaction during the financial crisis and in the early recovery, while monetary news gains importance since 2013.",
+   "checked": {
+    "at": "2026-12-20T22:53:39+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "The Forward Guidance Puzzle",
+   "url": "https://doi.org/10.1086/724214",
+   "publisher": "Journal of Political Economy Macroeconomics",
+   "authors": [
+    "Marco Del Negro",
+    "Marc Giannoni",
+    "Christina Patterson"
+   ],
+   "date": "2023",
+   "cited_by": 452,
+   "excerpt": "This paper argues that standard dynamic stochastic general equilibrium models grossly overestimate the impact of forward guidance on the macroeconomy, a phenomenon we call the “forward guidance puzzle.” Using data from a panel of Blue Chip survey expectations, we show that accommodative forward guidance had effects on output and inflation expectations that were positive and nontrivial, but still 28 and 8 times smaller, respectively, than implied by standard models. We show that incorporating a perpetual youth structure into the benchmark provides one possible resolution to the puzzle.",
+   "checked": {
+    "at": "2026-12-20T22:53:39+00:00",
+    "status": 302
+   },
+   "n": 14
+  }
+ ],
+ "words": 1166,
+ "read_min": 6,
+ "check": {
+  "supported": 27,
+  "partial": 7,
+  "unsupported": 3,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
