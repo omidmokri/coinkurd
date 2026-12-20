@@ -1,6 +1,8 @@
 /* entekhab.net — /market/: Bitstamp. <BASE>_BS is Bitstamp's own BASE/USD market, the exchange TradingView's
    BITSTAMP:BTCUSD comes from, so a chart drawn there lands on the same prices here.
-     candles  Bitstamp's public OHLC endpoint (no key, no account), 1m up to 3d; 1w and 1M are built from 1d
+     candles  Bitstamp's public OHLC endpoint (no key, no account), 1m up to 3d; 1w and 1M are built from 1d.
+              Seconds (1s to 59s, as on TradingView) are built from Bitstamp's own trades of the last day and then
+              each trade as it happens; a second with no trade has no candle, as on TradingView
      prices   the same endpoint, one small request per symbol on screen
    Bitstamp answers from most networks; where it does not, the chart says the source cannot be reached rather than
    showing a price from somewhere else. Nothing is computed or filled in, and no order is ever sent.
@@ -21,7 +23,7 @@
   P.inst = function (sym) {
     var m = RE.exec(String(sym || '')); if (!m) return inst0(sym);
     var b = m[1];
-    return { sym: sym, kind: 'bs', base: b, quote: 'USD', logo: '/data/logos/' + b + '.png', coin: b, src: 'Bitstamp', minSec: 60 };
+    return { sym: sym, kind: 'bs', base: b, quote: 'USD', logo: '/data/logos/' + b + '.png', coin: b, src: 'Bitstamp', minSec: 1 };
   };
   var pair0 = P.pair;
   P.pair = function (sym, short) {
@@ -107,6 +109,16 @@
     for (; i < L.length && L[i][0] < end; i++) { var r = L[i]; tr.push([r[1], r[2], r[3], r[0]]); tot += r[2]; if (!r[3]) buy += r[2]; }
     b.tr = tr; if (tot > 0) b.tb = b.v > 0 ? b.v * buy / tot : buy; else delete b.tb;
   }
+  /* one-second candles from a list of trades (a second with no trade has none) */
+  function secBars(L) {
+    var out = [], cur = null;
+    for (var i = 0; i < L.length; i++) {
+      var r = L[i], k = Math.floor(r[0]);
+      if (!cur || k > cur.t) { cur = { t: k, o: r[1], h: r[1], l: r[1], c: r[1], v: r[2] }; out.push(cur); }
+      else { if (r[1] > cur.h) cur.h = r[1]; if (r[1] < cur.l) cur.l = r[1]; cur.c = r[1]; cur.v += r[2]; }
+    }
+    return out;
+  }
   P.bsTrades = function (sym) { var m = RE.exec(String(sym || '')), T = m && TR[m[1]]; return T && T.ready ? { from: T.from, list: T.list } : null; };
 
   /* ---------------------------------------------------------------- the feed: one market + timeframe */
@@ -131,7 +143,8 @@
   Feed.prototype.trade = function (r) {
     if (this.dead || !this.base.length) return;
     if (!r) { this.rebuild(); this.tell('reset'); return; }
-    var step = IV[this.tf.base], k = Math.floor(r[0] / step) * step, P0 = this.pend || (this.pend = {}), L = P0[k] || this.base[this.base.length - 1];
+    var step = IV[this.tf.base] || (this.tf.base === '1s' ? 1 : 0); if (!step) return;
+    var k = Math.floor(r[0] / step) * step, P0 = this.pend || (this.pend = {}), L = P0[k] || this.base[this.base.length - 1];
     if (L && k < L.t) return;
     P0[k] = L && L.t === k ? { t: k, o: L.o, h: Math.max(L.h, r[1]), l: Math.min(L.l, r[1]), c: r[1], v: L.v + r[2] } : { t: k, o: r[1], h: r[1], l: r[1], c: r[1], v: r[2] };
     var self = this; if (this.pendT) return;
@@ -144,6 +157,7 @@
   Feed.prototype.start = function () {
     var self = this, tf = this.tf;
     clearInterval(this.poller); this.poller = null;
+    if (tf.base === '1s') return this.startSec();
     if (!IV[tf.base] || tf.sec < 60) return this.fail('tf');
     this.state = 'load'; this.tell('state');
     /* one page of the longest step the chart needs; deeper history is asked for only when the visitor scrolls back */
@@ -153,6 +167,20 @@
       if (!self.trs) self.trs = trades(self.I.base, function (r) { self.trade(r); });
       self.rebuild(); self.tell('reset'); self.poll();
     }).catch(function (e) { if (!self.dead) self.fail(/unreachable/.test(String(e && e.message)) ? 'exdown' : 'nodata'); });
+  };
+  /* seconds: the candles come from the trades alone (Bitstamp serves no candles shorter than a minute), so the chart
+     holds the last day; each trade moves the candle at once (Omid Dabbaghchi Mokri) */
+  Feed.prototype.startSec = function () {
+    var self = this; this.state = 'load'; this.full = true; this.tell('state');
+    if (!this.trs) this.trs = trades(this.I.base, function (r) { if (r) self.trade(r); else self.fromTrades(); });
+    this.fromTrades();
+    clearTimeout(this.secT); this.secT = setTimeout(function () { if (!self.dead && !self.base.length) self.fail('nodata'); }, 45000);
+  };
+  Feed.prototype.fromTrades = function () {
+    var T = TR[this.I.base]; if (this.dead || !T || !T.ready) return;
+    var b = secBars(T.list); if (!b.length) return;
+    this.base = b; this.src = HOST; this.err = null; this.at = Date.now();
+    this.rebuild(); this.state = 'poll'; this.tell('reset'); this.tell('state');
   };
   Feed.prototype.tick = function (b) {
     if (this.dead || !ok(b)) return;
@@ -195,8 +223,8 @@
       self.base = merge(self.base, r); self.rebuild(); self.tell('more', self.bars.length - before); return true;
     }, function () { self.busy = false; return false; });
   };
-  Feed.prototype.catchup = function () { if (!this.dead && Date.now() - (this.at || 0) > 60000) this.start(); };
-  Feed.prototype.stop = function () { this.dead = true; clearInterval(this.poller); clearTimeout(this.retryT); clearTimeout(this.pendT); if (this.trs) { this.trs(); this.trs = null; } delete FEEDS[this.key]; };
+  Feed.prototype.catchup = function () { if (!this.dead && Date.now() - (this.at || 0) > 60000) { if (this.tf.base === '1s') this.fromTrades(); else this.start(); } };
+  Feed.prototype.stop = function () { this.dead = true; clearInterval(this.poller); clearTimeout(this.retryT); clearTimeout(this.secT); clearTimeout(this.pendT); if (this.trs) { this.trs(); this.trs = null; } delete FEEDS[this.key]; };
 
   var feed0 = P.feed;
   P.feed = function (sym, tfId, fn, ex) {
