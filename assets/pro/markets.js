@@ -816,22 +816,26 @@
     function next() { if (i >= TGA.length) return Promise.reject(new Error('tgju')); return P.getJSON(TGA[i++] + '?v=' + Math.floor(Date.now() / 30000), 15000).catch(next); }
     return next().then(function (j) { if (!j || !j.current) throw new Error('bad'); ALL = j.current; return ALL; });
   }
+  /* price and change from the last two real daily closes (tgju's fill-in number left out) */
+  function histPx(s, I) {
+    tgHist(I.grade, '1D').then(function (j) {
+      var K = BOGUS[I.grade], by = {};                     /* one close per day, tgju's fill-in number left out */
+      j.t.forEach(function (t, i) { if (j.c[i] > 0 && +j.c[i] !== +K) by[Math.floor(t / 86400)] = j.c[i]; });
+      var ds = Object.keys(by).map(Number).sort(function (a, b) { return a - b; }), m = ds.length; if (m < 2) return;
+      var c1 = by[ds[m - 1]] / I.div, c0 = by[ds[m - 2]] / I.div;
+      P._tkPut(s, { c: c1, o: c0, h: Math.max(c0, c1), l: Math.min(c0, c1), q: 0, src: 'tgju' });
+    }, function () { });
+  }
   function irPrices() {
     if (!IRW.length || document.hidden) return;
     allTable().then(function (cur) {
       IRW.forEach(function (s) {
-        var I = P.inst(s), x = I && cur[I.grade]; if (!x) return;
+        var I = P.inst(s), x = I && cur[I.grade]; if (!x) { if (I) histPx(s, I); return; }   /* a market (a fund, a silver price) tgju's table leaves out: its last two daily closes (Omid Dabbaghchi Mokri) */
         var c = num(x.p) / I.div, ch = (+x.dp || 0) * (x.dt === 'low' ? -1 : 1);
         /* an IME fund whose table shows tgju's fill-in number (or a jump no fund makes in a day): its price and change
            come from the last two real daily closes instead */
         if (I.daily && (I.grp === 'goldfund' || I.grp === 'silverfund') && (Math.abs(ch) > 15 || BOGUS[I.grade] === num(x.p))) {
-          tgHist(I.grade, '1D').then(function (j) {
-            var K = BOGUS[I.grade], by = {};                     /* one close per day, tgju's fill-in number left out */
-            j.t.forEach(function (t, i) { if (j.c[i] > 0 && +j.c[i] !== +K) by[Math.floor(t / 86400)] = j.c[i]; });
-            var ds = Object.keys(by).map(Number).sort(function (a, b) { return a - b; }), m = ds.length; if (m < 2) return;
-            var c1 = by[ds[m - 1]] / I.div, c0 = by[ds[m - 2]] / I.div;
-            P._tkPut(s, { c: c1, o: c0, h: Math.max(c0, c1), l: Math.min(c0, c1), q: 0, src: 'tgju' });
-          }, function () { });
+          histPx(s, I);
           return;
         }
         /* the day's high and low from the table only where they hold the open and the price (the bubble's never do) */
