@@ -3,37 +3,133 @@
 Author: Omid Dabbaghchi Mokri
 
 The site's reference rates (data/fx, scripts/fx_rates.py) are one value a day, so a pair drawn from them has no candle
-body and no wick. This store keeps real candles for the pairs /market lists under Forex (assets/pro/markets.js, FXP),
-from Yahoo Finance's public chart data, read once an hour by the "Price store" workflow:
+body and no wick. This store keeps real candles for the pairs /market lists under Forex (assets/pro/markets.js, FXR),
+from Dukascopy Bank's free historical data feed (datafeed.dukascopy.com, bid prices), read once an hour by the
+"Price store" workflow:
 
-  data/fxo/index.json                  {"t": iso, "src": "Yahoo Finance", "s": {PAIR: {tf: [first_t, last_t, rows]}}}
+  data/fxo/index.json                  {"t": iso, "src": "Dukascopy", "s": {PAIR: {tf: [first_t, last_t, rows]}},
+                                        "f": {PAIR: {"m": last whole month read, "d": last whole day read}}}
   data/fxo/<PAIR>/<tf>/<chunk>.json    [[t, o, h, l, c], ...]  oldest first, t in seconds (UTC)
                                        chunk: "YYYY-MM" for 1h, "YYYY" for 1d
 
-1h covers the last two years (all Yahoo keeps at that size), 1d goes back as far as Yahoo has the pair. A daily candle
-is dated by its day (00:00 UTC). The newest row of each timeframe is the candle still forming when the run read it, as
-on any chart. Each run asks only for the last days and merges them in, so only the newest chunk of a pair changes."""
+1h is read from Dukascopy's monthly hour candles since January 2019, the days of the running month from its daily
+minute candles, and today from its hourly tick files, so the newest candle is at most about an hour old. 1d is built
+here from the 1-hour candles with the forex day of TradingView and the brokers: it starts at 17:00 New York time and
+carries the date of the day it ends on. Nothing is estimated: an hour with no trading simply has no candle.
+Each run reads only what is new; the first runs fill the history a fixed number of requests at a time."""
 import datetime
 import json
+import lzma
+import math
 import os
+import struct
 import sys
 import time
+from zoneinfo import ZoneInfo
 
 import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "fxo")
+REF = os.path.join(ROOT, "data", "fx")
 PAIRS = ["EURUSD", "USDJPY", "GBPUSD", "AUDUSD", "USDCAD", "USDCHF", "NZDUSD", "EURJPY", "EURGBP", "GBPJPY",
-         "EURCHF", "AUDJPY", "CADJPY", "CHFJPY", "EURAUD", "EURCAD", "AUDNZD", "GBPAUD", "GBPCAD", "USDCNY",
-         "USDTRY", "USDINR", "USDBRL", "USDMXN", "USDZAR", "USDSEK", "USDNOK", "USDPLN", "USDKRW", "USDRUB"]
-TFS = {"1h": ("60m", "730d", "5d", 3600), "1d": ("1d", "max", "1mo", 86400)}
-HOSTS = ["https://query1.finance.yahoo.com", "https://query2.finance.yahoo.com"]
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
-      "Accept": "application/json"}
+         "EURCHF", "AUDJPY", "CADJPY", "CHFJPY", "EURAUD", "EURCAD", "AUDNZD", "GBPAUD", "GBPCAD",
+         "USDTRY", "USDMXN", "USDZAR", "USDSEK", "USDNOK", "USDPLN"]
+FEED = "https://datafeed.dukascopy.com/datafeed/"
+START = (2019, 1)
+BUDGET = int(os.environ.get("FXO_BUDGET", "1200"))      # requests per run; the first fill takes about 3,300
+WALL = time.time() + 25 * 60                            # never longer than this inside the hourly job
+NY = ZoneInfo("America/New_York")
+UTC = datetime.timezone.utc
+S = requests.Session()
+S.headers.update({"User-Agent": "entekhab.net price store"})
+used = 0
+
+
+class Spent(Exception):
+    pass
+
+
+def get(url):
+    """the file's records (decompressed bytes), b"" for an empty file, None when it is not published"""
+    global used
+    if used >= BUDGET or time.time() > WALL:
+        raise Spent()
+    used += 1
+    for attempt in range(2):
+        try:
+            r = S.get(url, timeout=20)
+            if r.status_code == 404:
+                return None
+            if r.status_code == 200:
+                return lzma.decompress(r.content) if r.content else b""
+        except Exception:  # noqa: BLE001
+            pass
+        time.sleep(1 + attempt * 2)
+    return None
+
+
+def candles(raw, t0, step):
+    out = []
+    for i in range(0, len(raw) - len(raw) % 24, 24):
+        t, o, c, l, h, _v = struct.unpack(">5if", raw[i:i + 24])
+        if o > 0 and c > 0 and l > 0 and h > 0:
+            out.append((t0 + t - (t % step if step else 0), o, h, l, c))
+    return out
+
+
+def ticks_hour(raw, t0):
+    """one hour of ticks → its bid candle"""
+    o = h = l = c = None
+    for i in range(0, len(raw) - len(raw) % 20, 20):
+        _ms, _ask, bid, _av, _bv = struct.unpack(">3i2f", raw[i:i + 20])
+        if bid <= 0:
+            continue
+        if o is None:
+            o = h = l = bid
+        h, l, c = max(h, bid), min(l, bid), bid
+    return [(t0, o, h, l, c)] if o is not None else []
+
+
+def to_hours(mins):
+    by = {}
+    for t, o, h, l, c in mins:
+        k = t - t % 3600
+        b = by.get(k)
+        if b is None:
+            by[k] = [k, o, h, l, c]
+        else:
+            b[2], b[3], b[4] = max(b[2], h), min(b[3], l), c
+    return [tuple(by[k]) for k in sorted(by)]
+
+
+def ref_rate(pair):
+    """the site's own daily reference rate for the pair, to find where Dukascopy's integer prices put the point"""
+    def last(code):
+        try:
+            j = json.load(open(os.path.join(REF, ("USDT" if code == "USD" else code) + ".json"), encoding="utf-8"))
+            v = [x for x in j.get("v") or [] if x]
+            return float(v[-1]) if v else None
+        except Exception:  # noqa: BLE001
+            return None
+    b, q = last(pair[:3]), last(pair[3:])
+    return q / b if b and q else None
+
+
+def scale(pair, sample):
+    """Dukascopy's prices are integers in points: 1e-3 for yen pairs, 1e-5 for the rest; checked against the
+    reference rate, so a pair quoted with other decimals is still read right"""
+    d = 1e3 if pair.endswith("JPY") else 1e5
+    r = ref_rate(pair)
+    if r and sample:
+        k = round(math.log10(sample / d / r))
+        if k:
+            d *= 10 ** k
+    return d
 
 
 def chunk(tf, t):
-    d = datetime.datetime.fromtimestamp(t, datetime.timezone.utc)
+    d = datetime.datetime.fromtimestamp(t, UTC)
     return f"{d.year:04d}-{d.month:02d}" if tf == "1h" else f"{d.year:04d}"
 
 
@@ -49,46 +145,7 @@ def load(p, dflt):
 
 
 def num(x):
-    """Yahoo sends single-precision values (1.0823999643325806): six significant digits are the quoted price"""
     return float(f"{x:.6g}")
-
-
-def fetch(pair, interval, rng):
-    last = None
-    for attempt in range(3):
-        for host in HOSTS:
-            try:
-                r = requests.get(f"{host}/v8/finance/chart/{pair}=X",
-                                 params={"interval": interval, "range": rng, "includePrePost": "false"}, headers=UA, timeout=30)
-                if r.status_code == 200:
-                    res = (r.json().get("chart") or {}).get("result") or []
-                    if res:
-                        return res[0]
-                last = f"http {r.status_code}"
-            except Exception as e:  # noqa: BLE001
-                last = str(e)[:120]
-        time.sleep(3 + attempt * 4)
-    print(f"[fxo] {pair} {interval} {rng}: {last}", file=sys.stderr)
-    return None
-
-
-def rows_of(res, sec):
-    ts = res.get("timestamp") or []
-    q = ((res.get("indicators") or {}).get("quote") or [{}])[0]
-    O, H, L, C = q.get("open") or [], q.get("high") or [], q.get("low") or [], q.get("close") or []
-    out = {}
-    for i, t in enumerate(ts):
-        try:
-            o, h, l, c = O[i], H[i], L[i], C[i]
-        except IndexError:
-            continue
-        if None in (o, h, l, c) or not (o > 0 and h > 0 and l > 0 and c > 0):
-            continue
-        # a day is dated by its UTC midnight (Yahoo dates it at midnight London time); an hour by its start
-        t = int(round(t / 86400.0)) * 86400 if sec == 86400 else int(t) - int(t) % 3600
-        o, h, l, c = num(o), num(h), num(l), num(c)
-        out[t] = [t, o, max(h, o, c), min(l, o, c), c]
-    return [out[k] for k in sorted(out)]
 
 
 def save(pair, tf, rows):
@@ -109,45 +166,150 @@ def save(pair, tf, rows):
             json.dump(new, f, separators=(",", ":"))
 
 
-def span(pair, tf):
+def rows_all(pair, tf):
     d = os.path.join(OUT, pair, tf)
-    if not os.path.isdir(d):
-        return None
-    first, last, n = None, None, 0
-    for fn in sorted(os.listdir(d)):
-        if not fn.endswith(".json"):
-            continue
-        a = load(os.path.join(d, fn), [])
-        if not a:
-            continue
-        first = a[0][0] if first is None else min(first, a[0][0])
-        last = a[-1][0] if last is None else max(last, a[-1][0])
-        n += len(a)
-    return [first, last, n] if n else None
+    out = []
+    if os.path.isdir(d):
+        for fn in sorted(os.listdir(d)):
+            if fn.endswith(".json"):
+                out += load(os.path.join(d, fn), [])
+    return out
+
+
+def span(pair, tf):
+    a = rows_all(pair, tf)
+    return [a[0][0], a[-1][0], len(a)] if a else None
+
+
+def fx_day(t):
+    """the forex day an hour belongs to: from 17:00 New York to 17:00 New York, dated by the day it ends on"""
+    d = (datetime.datetime.fromtimestamp(t, UTC).astimezone(NY) + datetime.timedelta(hours=7)).date()
+    return int(datetime.datetime(d.year, d.month, d.day, tzinfo=UTC).timestamp())
+
+
+def build_daily(pair):
+    by = {}
+    for t, o, h, l, c in rows_all(pair, "1h"):
+        k = fx_day(t)
+        b = by.get(k)
+        if b is None:
+            by[k] = [k, o, h, l, c]
+        else:
+            b[2], b[3], b[4] = max(b[2], h), min(b[3], l), c
+    save(pair, "1d", [by[k] for k in sorted(by)])
+
+
+def store(pair, rows, d):
+    save(pair, "1h", [[t, num(o / d), num(h / d), num(l / d), num(c / d)] for t, o, h, l, c in rows])
+
+
+def month_iter(y, m):
+    while True:
+        yield y, m
+        m += 1
+        if m > 12:
+            y, m = y + 1, 1
+
+
+def run_pair(pair, F):
+    now = datetime.datetime.now(UTC)
+    f = F.setdefault(pair, {})
+    d = f.get("pt")
+    changed = False
+    # 1. whole months, from January 2019 to the month before this one
+    ym = f.get("m")
+    y, m = (int(ym[:4]), int(ym[5:])) if ym else START
+    it = month_iter(y, m)
+    if ym:
+        next(it)
+    for y, m in it:
+        if (y, m) >= (now.year, now.month):
+            break
+        raw = get(f"{FEED}{pair}/{y:04d}/{m - 1:02d}/BID_candles_hour_1.bi5")
+        if raw is None:
+            break                                        # not published yet: the days below cover it
+        t0 = int(datetime.datetime(y, m, 1, tzinfo=UTC).timestamp())
+        rows = candles(raw, t0, 0)
+        if rows and d is None:
+            d = f["pt"] = scale(pair, rows[-1][4])
+        if rows:
+            store(pair, rows, d)
+            changed = True
+        f["m"] = f"{y:04d}-{m:02d}"
+    # 2. whole days after the last whole month, up to yesterday, from minute candles
+    ym = f.get("m")
+    if ym:
+        y, m = int(ym[:4]), int(ym[5:])
+        first = (datetime.date(y + (m == 12), m % 12 + 1, 1))
+    else:
+        first = datetime.date(*START, 1)
+    dd = f.get("d")
+    day = max(first, datetime.date.fromisoformat(dd) + datetime.timedelta(days=1)) if dd else first
+    today = now.date()
+    while day < today:
+        raw = get(f"{FEED}{pair}/{day.year:04d}/{day.month - 1:02d}/{day.day:02d}/BID_candles_min_1.bi5")
+        if raw is None:
+            break                                        # not published yet: today's ticks below cover the rest
+        t0 = int(datetime.datetime(day.year, day.month, day.day, tzinfo=UTC).timestamp())
+        rows = to_hours(candles(raw, t0, 0))
+        if rows and d is None:
+            d = f["pt"] = scale(pair, rows[-1][4])
+        if rows:
+            store(pair, rows, d)
+            changed = True
+        f["d"] = day.isoformat()
+        day += datetime.timedelta(days=1)
+    # 3. the hours after the last whole day, up to the last hour that has ended, from tick files
+    sp = span(pair, "1h")
+    have = set()
+    t_from = int(datetime.datetime(day.year, day.month, day.day, tzinfo=UTC).timestamp())
+    if sp and sp[1] >= t_from:
+        have = {r[0] for r in rows_all(pair, "1h") if r[0] >= t_from}
+    t_end = int(now.timestamp()) // 3600 * 3600
+    t = max(t_from, int(f.get("tk") or 0) - 7200)         # an hour asked before and still empty had no trading
+    while t < t_end:
+        if t not in have and datetime.datetime.fromtimestamp(t, UTC).weekday() != 5:   # Saturday: the market is shut
+            h = datetime.datetime.fromtimestamp(t, UTC)
+            raw = get(f"{FEED}{pair}/{h.year:04d}/{h.month - 1:02d}/{h.day:02d}/{h.hour:02d}h_ticks.bi5")
+            if raw:
+                rows = ticks_hour(raw, t)
+                if rows and d is None:
+                    d = f["pt"] = scale(pair, rows[-1][4])
+                if rows:
+                    store(pair, rows, d)
+                    changed = True
+        t += 3600
+    f["tk"] = t_end
+    return changed
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
     ix = load(os.path.join(OUT, "index.json"), {})
-    S = ix.get("s") or {}
-    ok = 0
-    for pair in PAIRS:
-        for tf, (iv, full, recent, sec) in TFS.items():
-            have = (S.get(pair) or {}).get(tf)
-            res = fetch(pair, iv, recent if have else full)
-            if res:
-                rows = rows_of(res, sec)
-                if rows:
-                    save(pair, tf, rows)
-                    ok += 1
-            sp = span(pair, tf)
-            if sp:
-                S.setdefault(pair, {})[tf] = sp
-            time.sleep(0.4)
-    ix = {"t": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "src": "Yahoo Finance", "s": S}
+    F = ix.get("f") or {}
+    Sx = ix.get("s") or {}
+    done = 0
+    try:
+        for pair in PAIRS:
+            if run_pair(pair, F):
+                build_daily(pair)
+            for tf in ("1h", "1d"):
+                sp = span(pair, tf)
+                if sp:
+                    Sx.setdefault(pair, {})[tf] = sp
+            done += 1
+    except Spent:
+        # the pair that was cut short keeps what it stored; its daily candles follow on the next run
+        print(f"[fxo] request budget reached after {done} pairs; the next run carries on", file=sys.stderr)
+        for pair in PAIRS:
+            for tf in ("1h", "1d"):
+                sp = span(pair, tf)
+                if sp:
+                    Sx.setdefault(pair, {})[tf] = sp
+    ix = {"t": datetime.datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"), "src": "Dukascopy", "s": Sx, "f": F}
     with open(os.path.join(OUT, "index.json"), "w", encoding="utf-8") as f:
         json.dump(ix, f, separators=(",", ":"))
-    print(f"[fxo] {ok} of {len(PAIRS) * len(TFS)} series updated; {len(S)} pairs stored")
+    print(f"[fxo] {used} requests; {len(Sx)} pairs stored")
 
 
 if __name__ == "__main__":
