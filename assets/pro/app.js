@@ -1888,7 +1888,7 @@
     if (this.sub) this.sub.off(); if (this.replay && P.replayStop) P.replayStop(this, true);
     if (this.ro) this.ro.disconnect(); if (this.drawer) this.drawer.destroy(); try { this.chart.remove(); } catch (e) { } this.el.remove();
   };
-  Cell.prototype.setSym = function (sym) { if (!SYM_RE.test(sym) || !hasLogo(sym) || sym === this.cfg.sym) return; this.cfg.sym = sym; if (this.replay && P.replayStop) P.replayStop(this, true); this.load(); this.drawer.select(null); save(); emit('sym', this); };
+  Cell.prototype.setSym = function (sym) { if (!SYM_RE.test(sym) || !hasLogo(sym) || sym === this.cfg.sym) return; this.cfg.sym = sym; if (this.replay && P.replayStop) P.replayStop(this, true); this.load(); this.drawer.select(null); try { this.scw(); } catch (e) { } save(); emit('sym', this); };
   Cell.prototype.setEx = function (ex) {
     var self = this;
     ex = P.EX && P.EX[ex] && ex !== 'binance' ? ex : null;
@@ -3939,7 +3939,7 @@
     var side = L.pscale === 'left' ? 'left' : 'right', w = 0, th = 0; try { w = this.chart.priceScale(side).width(); th = this.chart.timeScale().height(); } catch (e) { }
     el.style.width = Math.max(30, w) + 'px'; el.style.bottom = (th + 2) + 'px'; el.style.left = side === 'left' ? '0px' : ''; el.style.right = side === 'left' ? '' : '0px';
     var c = $('.pm-scc', el), al = $('.pm-scal', el), sc = this.cfg.scale;
-    c.className = 'pm-scc pm-v-' + L.sCur; c.textContent = this.blind ? '' : P.fx ? curLabel(P.fx.cur()) : 'USDT';
+    c.className = 'pm-scc pm-v-' + L.sCur; c.textContent = this.blind ? '' : symCur(this.cfg.sym); c.hidden = !c.textContent;
     al.className = 'pm-scal pm-v-' + L.sAL; $('[data-m=a]', el).classList.toggle('on', !!sc.auto); $('[data-m=l]', el).classList.toggle('on', sc.mode === 1);
     /* as on TradingView, with indicator panes under the price the label sits at the foot of the price pane, not under the last pane */
     var p0 = 0; try { var pz = this.chart.panes(); if (pz.length > 1 && pz[0].getHeight) p0 = pz[0].getHeight(); } catch (e) { }
@@ -4459,6 +4459,13 @@
   /* ---- the currency prices are shown in, and the visitor's own rate for it (fx.js keeps both) */
   var UNITS = ['USDT', 'USD'], TGJU = 'tgju', XAPI = 'exchange-api';                               /* (kept out of T(…): the strings test reads literals there as keys) */
   function curLabel(c) { return c === 'USD' ? 'USDT' : c === 'USN' ? 'USD' : c === 'IRT' ? T('toman') : c; }
+  /* as on TradingView, the corner of the price scale names the currency the symbol itself is priced in (BTC/USDT reads
+     USDT, a fund reads toman, an index in points reads nothing), not the site's currency choice (Omid Dabbaghchi Mokri) */
+  function symCur(sym) {
+    var I = P.inst ? P.inst(sym) : null; if (!I) return P.fx ? curLabel(P.fx.cur()) : 'USDT';
+    if (I.unit) return I.unit === 'B$' ? 'USD' : '';
+    var q = I.quote || 'USDT'; return q === 'IRT' ? T('toman') : q;
+  }
   /* the plain USDT pairs read as tether, so that they are never taken for the US dollar (USN) */
   function curName(c) { return c === 'USD' && P.fx.pv() ? T('curTether') : P.fx.name(c); }
   function refName(src) { return src === 'ecb' ? 'ECB' : src === 'xapi' ? 'exchange-api' : src || ''; }
