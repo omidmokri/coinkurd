@@ -2554,11 +2554,11 @@
     CAKE: 'PancakeSwap', RUNE: 'THORChain', KAVA: 'Kava', QNT: 'Quant', CHZ: 'Chiliz', GALA: 'Gala', APE: 'ApeCoin', DYDX: 'dYdX', SNX: 'Synthetix',
     COMP: 'Compound', ZRO: 'LayerZero', STRK: 'Starknet', JTO: 'Jito', PYTH: 'Pyth Network', ORDI: 'ORDI', NOT: 'Notcoin', W: 'Wormhole', ENS: 'ENS', ICX: 'ICON', IOTA: 'IOTA' };
   function coinName(b) { return COINN[b] || b; }
-  function curName(c) { try { return new Intl.DisplayNames([LANG === 'ckb' ? 'ckb' : LANG], { type: 'currency' }).of(c) || c; } catch (e) { return c; } }
+  function fxNm(c) { return P.fx && P.fx.name ? P.fx.name(c) : c; }   /* a currency's own name, the dollar as the dollar (Omid Dabbaghchi Mokri) */
   function symInfo(x) {
     var I = P.inst(x) || {}, k = I.kind, nm = I.name ? (typeof I.name === 'string' ? I.name : I.name[LANG] || I.name.en) : '', g = I.grp || '';
     var d = k === 'usdt' ? coinName(I.base) + ' / Tether' : k === 'xq' ? coinName(I.base) + ' / ' + coinName(I.quote) : k === 'irt' ? coinName(I.base) + ' / ' + T('toman') :
-      k === 'fiat' ? coinName(I.base) + ' / ' + curName(I.quote) : k === 'bs' ? coinName(I.base) + ' / ' + (P.fx && P.fx.name ? P.fx.name('USD') : 'USD') : k === 'fx2' || k === 'fxr' ? curName(I.base) + ' / ' + curName(I.quote) :
+      k === 'fiat' ? coinName(I.base) + ' / ' + fxNm(I.quote) : k === 'bs' ? coinName(I.base) + ' / ' + (P.fx && P.fx.name ? P.fx.name('USD') : 'USD') : k === 'fx2' || k === 'fxr' ? fxNm(I.base) + ' / ' + fxNm(I.quote) :
       k === 'perp' ? (nm || coinName(I.base)) + ' · ' + T('sk_perp') : k === 'fut' ? (nm || coinName(I.base)) + ' · ' + T('sk_fut') :
       k === 'ir' ? (I.quote === 'USD' ? (P.fx && P.fx.name ? P.fx.name('USD') : 'USD') : T('toman')) + ' · ' + T(/fund$/.test(g) ? 'sk_ifund' : 'irFree') : nm || I.base || x;
     var ty = k === 'perp' ? 'sk_perp' : k === 'fut' ? 'sk_fut' : k === 'fx2' || k === 'fxr' ? 'sk_fx' : k === 'ir' ? (g === 'goldfund' || g === 'silverfund' ? 'sk_ifund' : g === 'silver' ? 'sk_silver' : g === 'gold' || g === 'coin' ? 'sk_metal' : g === 'fx' ? 'sk_cur' : 'sk_spot') :
