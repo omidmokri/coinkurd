@@ -1131,7 +1131,7 @@
     var r = cell.box.getBoundingClientRect(), e = doc.createElement('div'); e.className = 'tvvd ' + V.v;
     e.innerHTML = '<small>جمع‌بندی ' + nm + '</small><strong>' + V.w + '</strong>' + V.why.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '<em>برداشت از خروجی خود اندیکاتور؛ توصیهٔ مالی نیست.</em>';
     if (phone) { e.style.left = (r.left + 8) + 'px'; e.style.right = (doc.documentElement.clientWidth - r.right + 8) + 'px'; e.style.bottom = (doc.documentElement.clientHeight - r.bottom + 34) + 'px'; }
-    else { e.style.left = (r.left + 16) + 'px'; e.style.top = (r.top + 84) + 'px'; e.style.maxWidth = '400px'; }   /* under the chart's legend rows
+    else { e.style.left = (r.left + 16) + 'px'; e.style.top = (r.top + 84) + 'px'; e.style.maxWidth = '400px'; }   /* under the chart's legend rows */
     doc.body.appendChild(e);
   }
   function verdictBoth(sc, c, dt) {
