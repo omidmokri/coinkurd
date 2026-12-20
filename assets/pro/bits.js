@@ -3,7 +3,10 @@
      candles  Bitstamp's public OHLC endpoint (no key, no account), 1m up to 3d; 1w and 1M are built from 1d
      prices   the same endpoint, one small request per symbol on screen
    Bitstamp answers from most networks; where it does not, the chart says the source cannot be reached rather than
-   showing a price from somewhere else. Nothing is computed or filled in, and no order is ever sent. */
+   showing a price from somewhere else. Nothing is computed or filled in, and no order is ever sent.
+     trades   Bitstamp's own trades: the last day's list (public, no key) and then each trade as it happens over its
+              public websocket. Every candle the list covers carries its trades, so the footprint, volume delta, CVD,
+              the volume profiles and Range bars read who really bought and sold at each price (Omid Dabbaghchi Mokri) */
 (function () {
   'use strict';
   var P = window.PRO; if (!P || !P.feed || !P.inst || !P.getJSON) return;
@@ -50,6 +53,62 @@
     return Object.keys(m).map(Number).sort(function (a, b) { return a - b; }).map(function (k) { return m[k]; });
   }
 
+  /* ---------------------------------------------------------------- Bitstamp's own trades
+     One list per market, shared by every chart of it: [time (s, with its fraction), price, amount, side (0 buy, 1 sell), id].
+     The day's list comes first; the websocket adds each trade after it. A broken websocket fetches the day again, so the
+     list never has a hole in it. Only trades from `from` on are complete, and only candles that start there carry them. */
+  var TR = {}, WSU = 'wss://ws.bitstamp.net', KEEP = 93600;
+  function Trades(base) { this.base = base; this.list = []; this.from = 0; this.ready = false; this.subs = []; this.refs = 0; this.ws = null; this.gen = 0; this.dead = false; }
+  Trades.prototype.tell = function (r) { this.subs.slice().forEach(function (f) { try { f(r); } catch (e) { if (window.console) console.error(e); } }); };
+  Trades.prototype.lastId = function () { var L = this.list; return L.length ? L[L.length - 1][4] : 0; };
+  Trades.prototype.load = function () {
+    var self = this, g = ++this.gen;
+    P.ifUp(HOST, function () { return P.getJSON(API + 'transactions/' + pairOf(self.base) + '/?time=day', 25000); }).then(function (a) {
+      if (g !== self.gen || self.dead || !Array.isArray(a)) return;
+      var L = [];
+      for (var i = a.length - 1; i >= 0; i--) { var x = a[i], t = +x.date, p = +x.price, q = +x.amount, id = +x.tid; if (t > 0 && p > 0 && q > 0 && id > 0) L.push([t, p, q, +x.type === 1 ? 1 : 0, id]); }
+      if (!L.length) return;
+      L.sort(function (u, v) { return u[4] - v[4]; });
+      var last = L[L.length - 1][4]; self.list.forEach(function (r) { if (r[4] > last) L.push(r); });
+      self.list = L; self.from = Math.floor(L[0][0]) + 1; self.ready = true; self.tell(null);
+    }, function () { if (g === self.gen && !self.dead) setTimeout(function () { if (g === self.gen && !self.dead && self.refs) self.load(); }, 60000); });
+  };
+  Trades.prototype.open = function () {
+    var self = this; if (this.dead || this.ws || !window.WebSocket) return;
+    var w; try { w = this.ws = new WebSocket(WSU); } catch (e) { this.ws = null; return; }
+    w.onopen = function () { try { w.send(JSON.stringify({ event: 'bts:subscribe', data: { channel: 'live_trades_' + pairOf(self.base) } })); } catch (e) { } };
+    w.onmessage = function (e) {
+      var m; try { m = JSON.parse(e.data); } catch (x) { return; }
+      if (m && m.event === 'bts:request_reconnect') { try { w.close(); } catch (x) { } return; }
+      if (!m || m.event !== 'trade' || !m.data) return;
+      var d = m.data, t = d.microtimestamp ? +d.microtimestamp / 1e6 : +d.timestamp, r = [t, +d.price, +d.amount, +d.type === 1 ? 1 : 0, +d.id];
+      if (!(r[0] > 0 && r[1] > 0 && r[2] > 0 && r[4] > 0) || r[4] <= self.lastId()) return;
+      self.list.push(r);
+      if (self.list.length > 5000 && self.list[0][0] < r[0] - KEEP) { var cut = r[0] - 86400, k = 0; while (k < self.list.length && self.list[k][0] < cut) k++; self.list = self.list.slice(k); self.from = Math.max(self.from, Math.floor(cut) + 1); }
+      self.tell(r);
+    };
+    w.onclose = function () {
+      if (self.ws === w) self.ws = null; if (self.dead || !self.refs) return;
+      /* trades sent while it was down are not in the list: start it again from the day's list */
+      setTimeout(function () { if (!self.dead && self.refs) { self.open(); self.load(); } }, 5000);
+    };
+    w.onerror = function () { try { w.close(); } catch (x) { } };
+  };
+  Trades.prototype.stop = function () { this.dead = true; this.gen++; var w = this.ws; this.ws = null; if (w) try { w.close(); } catch (e) { } delete TR[this.base]; };
+  function trades(base, fn) {
+    var T = TR[base]; if (!T) { T = TR[base] = new Trades(base); T.open(); T.load(); }
+    clearTimeout(T.killT); T.subs.push(fn); T.refs++;
+    return function () { var i = T.subs.indexOf(fn); if (i < 0) return; T.subs.splice(i, 1); if (--T.refs <= 0) T.killT = setTimeout(function () { if (T.refs <= 0) T.stop(); }, 20000); };
+  }
+  /* the trades of one candle: from its start to the next candle's (the last one: to now) */
+  function first(L, t) { var a = 0, b = L.length; while (a < b) { var m = (a + b) >> 1; if (L[m][0] < t) a = m + 1; else b = m; } return a; }
+  function carry(b, L, end) {
+    var i = first(L, b.t), tr = [], buy = 0, tot = 0;
+    for (; i < L.length && L[i][0] < end; i++) { var r = L[i]; tr.push([r[1], r[2], r[3], r[0]]); tot += r[2]; if (!r[3]) buy += r[2]; }
+    b.tr = tr; if (tot > 0) b.tb = b.v > 0 ? b.v * buy / tot : buy; else delete b.tb;
+  }
+  P.bsTrades = function (sym) { var m = RE.exec(String(sym || '')), T = m && TR[m[1]]; return T && T.ready ? { from: T.from, list: T.list } : null; };
+
   /* ---------------------------------------------------------------- the feed: one market + timeframe */
   var FEEDS = {};
   function Feed(sym, tf) {
@@ -61,7 +120,22 @@
     if (this.base.length > MAXBASE) this.base = this.base.slice(-MAXBASE);
     var bars = P.aggregate(this.base, this.tf);
     if (this.tf.ratio > 1 && bars.length && this.base[0].t !== bars[0].t && !this.full) bars.shift();
-    this.bars = bars;
+    this.bars = bars; this.mark();
+  };
+  /* every candle the day's trades cover carries them (the ones before it keep their own volume only) */
+  Feed.prototype.mark = function () {
+    var T = this.trs && TR[this.I.base], B = this.bars; if (!T || !T.ready || !B.length) return;
+    for (var i = B.length - 1; i >= 0 && B[i].t >= T.from; i--) carry(B[i], T.list, i + 1 < B.length ? B[i + 1].t : Infinity);
+  };
+  /* a trade as it happens: the candle moves at once, as on TradingView (several trades in a quarter second, one redraw) */
+  Feed.prototype.trade = function (r) {
+    if (this.dead || !this.base.length) return;
+    if (!r) { this.rebuild(); this.tell('reset'); return; }
+    var step = IV[this.tf.base], k = Math.floor(r[0] / step) * step, P0 = this.pend || (this.pend = {}), L = P0[k] || this.base[this.base.length - 1];
+    if (L && k < L.t) return;
+    P0[k] = L && L.t === k ? { t: k, o: L.o, h: Math.max(L.h, r[1]), l: Math.min(L.l, r[1]), c: r[1], v: L.v + r[2] } : { t: k, o: r[1], h: r[1], l: r[1], c: r[1], v: r[2] };
+    var self = this; if (this.pendT) return;
+    this.pendT = setTimeout(function () { self.pendT = null; var p = self.pend; self.pend = null; Object.keys(p || {}).map(Number).sort(function (a, b) { return a - b; }).forEach(function (t) { self.tick(p[t]); }); }, 250);
   };
   Feed.prototype.fail = function (err) {
     var self = this; this.state = 'error'; this.err = err; this.tell('state');
@@ -76,6 +150,7 @@
     ohlc(this.I.base, tf.base, LIM).then(function (rows) {
       if (self.dead) return; if (!rows.length) throw new Error('empty');
       self.base = rows; self.src = HOST; self.err = null; self.full = rows.length < LIM - 20; self.at = Date.now();
+      if (!self.trs) self.trs = trades(self.I.base, function (r) { self.trade(r); });
       self.rebuild(); self.tell('reset'); self.poll();
     }).catch(function (e) { if (!self.dead) self.fail(/unreachable/.test(String(e && e.message)) ? 'exdown' : 'nodata'); });
   };
@@ -94,6 +169,7 @@
     if (!nb || (lb && nb.t < lb.t)) return;
     var isNew = !lb || nb.t > lb.t;
     if (isNew) bars.push(nb); else bars[bars.length - 1] = nb;
+    var T = this.trs && TR[this.I.base]; if (T && T.ready && nb.t >= T.from) { carry(nb, T.list, Infinity); if (isNew && lb && lb.t >= T.from) carry(lb, T.list, nb.t); }
     this.at = Date.now(); this.tell('tick', { bar: nb, isNew: isNew, closed: false });
   };
   Feed.prototype.poll = function () {
@@ -120,7 +196,7 @@
     }, function () { self.busy = false; return false; });
   };
   Feed.prototype.catchup = function () { if (!this.dead && Date.now() - (this.at || 0) > 60000) this.start(); };
-  Feed.prototype.stop = function () { this.dead = true; clearInterval(this.poller); clearTimeout(this.retryT); delete FEEDS[this.key]; };
+  Feed.prototype.stop = function () { this.dead = true; clearInterval(this.poller); clearTimeout(this.retryT); clearTimeout(this.pendT); if (this.trs) { this.trs(); this.trs = null; } delete FEEDS[this.key]; };
 
   var feed0 = P.feed;
   P.feed = function (sym, tfId, fn, ex) {
