@@ -1,0 +1,787 @@
+{
+ "slug": "2026-12-20-spot-cumulative-volume-delta-and-open-interest-analysis-in-crypt",
+ "date": "2026-12-20",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-20T11:12:57+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH",
+  "SOL"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-19",
+   "close": 47076.66,
+   "chg_1d": 2.92,
+   "chg_1w": -1.15,
+   "chg_1m": -24.05,
+   "chg_1y": -46.59,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-19",
+   "close": 1564.01,
+   "chg_1d": 3.18,
+   "chg_1w": 7.25,
+   "chg_1m": -11.0,
+   "chg_1y": -47.51,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  },
+  {
+   "id": "SOL",
+   "name": "Solana",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-19",
+   "close": 60.3,
+   "chg_1d": 4.45,
+   "chg_1w": 5.59,
+   "chg_1m": -17.57,
+   "chg_1y": -52.25,
+   "source": "Binance SOLUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/SOL_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [],
+    [],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     1,
+     4
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   [
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "tip"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "concept",
+   "example",
+   "practice"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [],
+   [
+    4
+   ],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [
+     {
+      "expr": "-7.69 ÷ 2.07",
+      "result": "-3.71",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(1.84 ÷ 20.12) × 100",
+      "result": "9.15",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "-7.69 ÷ 2.07",
+      "result": "-3.71",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(1.84 ÷ 20.12) × 100",
+      "result": "9.15",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "47076.66 - 45000",
+      "result": "2076.66",
+      "given": {}
+     },
+     {
+      "expr": "((47076.66 - 45000) ÷ 47076.66) × 100",
+      "result": "4.41",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "50000 × 1.5 ÷ 100",
+      "result": "750",
+      "given": {
+       "hypothetical account balance (USD)": 50000.0,
+       "maximum account risk (%)": 1.5
+      }
+     }
+    ]
+   ],
+   [
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Spot Cumulative Volume Delta and Open Interest Analysis in Crypto Markets",
+   "dek": "Learn how to evaluate derivatives open interest and spot cumulative volume delta to identify fragile short covering rallies and improve trade positioning during low liquidity periods.",
+   "sections": [
+    {
+     "h": "The Weekend Rebound Illusion: Decoupling Price from Derivative Conviction",
+     "t": [
+      "Recent daily close figures on Binance recorded Bitcoin at 47076.66, Ethereum at 1564.01, and Solana at 60.3.",
+      "Data from Binance shows that spot Bitcoin price gained 2.07% while futures trading volume declined by 7.69%, generating a Futures Power Ratio of approximately -3.71. This reduction in derivative turnover while spot price moves higher highlights a retreat in leveraged positioning rather than aggressive expansion.",
+      "On-chain metrics reveal that long-term holders moved over 1.84 million BTC in 30 days, representing the highest volume of dormant coin activity since 2020. Across a circulating supply of 20.12 million BTC, this movement represents roughly 9.15% of total supply, averaging over 61,300 BTC daily. While wallet migrations for security do not automatically represent immediate sell orders, such massive token movements complicate the supply outlook while Bitcoin trades below $50,000.",
+      "Similarly, the correlation between BNB price and Binance exchange flows reached 0.81 on December 18, 2026, marking its highest reading since 2019. With BNB trading at $452.21, which sits around 67% below its October 2025 peak of $1,370 after bouncing from $443, negative exchange flows continue to weigh heavily on ecosystem tokens."
+     ]
+    },
+    {
+     "h": "Microstructure Mechanics: Spot Cumulative Volume Delta vs. Perpetual Open Interest",
+     "t": [
+      "Market microstructure is concerned with the details of how exchange occurs in markets and how working processes affect determinants of transaction costs, prices, quotes, volume, and trading behavior.",
+      "Spot Cumulative Volume Delta measures the net difference between aggressive buy volume and aggressive sell volume executed at market prices on spot exchanges. When market participants aggressively hit the ask, spot Cumulative Volume Delta trends upward, indicating genuine spot demand and organic capital inflow into the base asset.",
+      "Perpetual Open Interest measures the total number of outstanding, unsettled derivative contracts active on futures exchanges. Changes in open interest reveal whether new capital is entering the market to create new long or short positions, or whether existing market participants are closing out established leverage.",
+      "A short squeeze occurs when an asset price rises rapidly primarily because short sellers are forced to buy back contracts to cover their underwater positions, rather than due to fundamental buying interest. In low-liquidity environments, short-covering rallies can create sharp price increases while total open interest contracts rapidly."
+     ]
+    },
+    {
+     "h": "Empirical Price Discovery: What Academic Research Teaches Us About Crypto Order Flow",
+     "t": [
+      "The foundational methodology for measuring price discovery across fragmented trading venues was developed by Hasbrouck (1995), who demonstrated how implicit unobservable efficient prices are formed through information share contributions. Hasbrouck (1995) found that primary traditional venues like the New York Stock Exchange historically accounted for a median 92.7% of price discovery.",
+      "Applying this framework to digital assets, Alexander and Heck (2019) evaluated whether Bitcoin price discovery originates in spot or futures markets. Using information share methodologies, Alexander and Heck (2019) demonstrated that spot markets lead futures prices in Bitcoin due to continuous global trading hours and broader trading volume distribution across spot venues.",
+      "The market structural impact of derivatives was further documented by Augustin et al. (2023), who analyzed the introduction of Bitcoin futures contracts in December 2017. Augustin et al. (2023) showed that futures contracts significantly increased cross-exchange price synchronicity, reduced arbitrage frictions, and improved overall spot market liquidity and price efficiency.",
+      "Estimating liquidity requires reliable low-frequency metrics. Research by Corwin and Schultz (2012), Abdi and Ranaldo (2017), Amihud (2002), and Kyle and Obizhaeva (2016), as reviewed in literature on cryptocurrency microstructure, establishes that low-frequency transactions-based measures can describe actual high-frequency liquidity and estimate liquidity levels across return regimes.",
+      "Leveraged futures positions carry substantial liquidation risk when collateral management fails during volatile movements. A study on Bitcoin futures hedging noted that data from CryptoQuant showed nearly $80 billion of positions were automatically liquidated on centralized exchanges during 2021, representing an average of over $200 million per day."
+     ]
+    },
+    {
+     "h": "The Four-Regime Framework: Mapping Price and Open Interest Divergences",
+     "t": [
+      "To evaluate whether a price rebound is sustained by real spot demand or driven by short liquidation dynamics, traders can map price movements against open interest and spot Cumulative Volume Delta across four distinct regimes.",
+      "Regime One represents Genuine Spot Accumulation. Price increases alongside rising open interest and rising spot Cumulative Volume Delta. This pattern confirms that buyer-initiated market orders are absorbing ask liquidity on spot exchanges while fresh capital establishes derivative longs.",
+      "Regime Two represents a Liquidation Squeeze or Short Covering Rally. Price increases while open interest declines and spot Cumulative Volume Delta remains flat or negative. In this regime, price rises because underwater short sellers buy market orders to exit positions, driving up prices in thin order books without real spot accumulation.",
+      "Regime Three represents Aggressive Short Building. Price declines while open interest increases and spot Cumulative Volume Delta falls. Here, market participants enter new short futures contracts and hit bid prices, building downside pressure.",
+      "Regime Four represents De-leveraging and Long Liquidations. Price declines alongside falling open interest. This regime reflects long positions being forcibly liquidated or closed out, draining leverage from the system until equilibrium is restored."
+     ]
+    },
+    {
+     "h": "Worked Example on Today's Tape: Dissecting the Bitcoin Rebound",
+     "t": [
+      "Let us analyze today's Bitcoin tape using current market figures. Bitcoin recorded a daily close of 47076.66 on Binance after rising from recent lows between $45,000 and $46,000. During the rebound, spot Bitcoin price increased by 2.07% while Binance futures volume dropped by 7.69%.",
+      "To measure derivative conviction relative to spot performance, we compute the Futures Power Ratio by dividing the percentage change in futures volume by the percentage change in spot return: -7.69 / 2.07 = -3.71. The negative ratio confirms that futures market turnover shrank significantly despite the upward price movement, indicating a clear Regime Two short-covering structure.",
+      "Next, we quantify long-term holder supply pressure. Over the past 30 days, long-term holders moved 1.84 million BTC out of a circulating supply of 20.12 million BTC. This confirms that long-term supply mobility remains at multi-year highs.",
+      "We place a stop-loss order below the key support range of $45,000. The distance between the current close of 47076.66 and $45,000 support is calculated as: 47076.66 - 45000 = 2076.66 USD.",
+      "This calculation ensures the trader maintains precise risk parameters while trading a low-conviction rebound."
+     ]
+    },
+    {
+     "h": "Execution Checklist and Common Pitfalls: Trading Thin Holiday Liquidity",
+     "t": [
+      "Follow this checklist to evaluate microstructure indicators before opening positions during periods of low market liquidity."
+     ]
+    }
+   ],
+   "checklist": [
+    "Verify Spot Cumulative Volume Delta alignment: Check that upward price movement is confirmed by net positive aggressive spot market orders.",
+    "Check Open Interest direction: Confirm whether rising prices are accompanied by expanding futures open interest rather than declining derivative contract counts.",
+    "Measure futures volume ratio: Calculate the ratio of futures volume change relative to spot price returns to detect declining derivative participation.",
+    "Track on-chain coin mobility: Monitor long-term holder wallet movements to anticipate structural supply overhead entering exchange order books.",
+    "Position size to volatility: Calculate absolute dollar risk limits and scale position sizes based on percentage distance to structural support levels."
+   ],
+   "mistakes": [
+    "Mistaking short covering for organic trend reversals: Buying price breakouts accompanied by falling open interest exposes traders to sharp reversals once liquidations conclude.",
+    "Ignoring order book depth in thin liquidity: Trading large position sizes during holiday weekends causes high slippage and adverse price execution.",
+    "Excessive leverage usage without automatic risk buffers: Maintaining low collateral ratios on perpetual futures increases vulnerability to automatic liquidation during sudden volatility spikes."
+   ],
+   "terms": [
+    [
+     "Spot Cumulative Volume Delta",
+     "The running sum of the difference between buyer-initiated and seller-initiated aggressive trade volumes on spot exchanges."
+    ],
+    [
+     "Perpetual Open Interest",
+     "The total number of outstanding perpetual futures contracts that have not been settled or closed."
+    ],
+    [
+     "Futures Power Ratio",
+     "A metric comparing percentage changes in futures trading volume to percentage changes in spot asset returns."
+    ],
+    [
+     "Information Share",
+     "An econometric measure that quantifies a specific market venue's proportional contribution to price discovery."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "تحلیل دلتای حجم تراکمی اسپات و سود باز در بازارهای کریپتو",
+   "dek": "بیاموزید که چگونه سود باز اوراق مشتقات و دلتای حجم تراکمی اسپات را ارزیابی کنید تا رالی‌های شکننده پوشش شورت را شناسایی کرده و موقعیت‌یابی معاملاتی خود را در دوره‌های نقدینگی پایین بهبود بخشید.",
+   "sections": [
+    {
+     "h": "توهم بازگشت آخر هفته: جدایی قیمت از اتکای بازار مشتقات",
+     "t": [
+      "ارقام اخیر بسته شدن روزانه در Binance قیمت Bitcoin را 47076.66، Ethereum را 1564.01 و Solana را 60.3 ثبت کردند.",
+      "داده‌های Binance نشان می‌دهد که قیمت اسپات Bitcoin به میزان 2.07% افزایش یافته در حالی که حجم معاملات فیوچرز 7.69% کاهش یافته و نسبت قدرت فیوچرز (Futures Power Ratio) تقریبی -3.71 را ایجاد کرده است. این کاهش در گردش معاملات مشتقات هم‌زمان با رشد قیمت اسپات، نشان‌دهنده عقب‌نشینی موقعیت‌های اهرمی به جای گسترش تهاجمی است.",
+      "معیارهای آن-چین افشا می‌کنند که دارندگان بلندمدت بیش از 1.84 میلیون BTC را در 30 روز جابه‌جا کرده‌اند که بالاترین حجم فعالیت سکه‌های راکد از سال 2020 است. در میان عرضه در گردش 20.12 میلیون BTC، این جابه‌جایی تقریباً 9.15% از کل عرضه را تشکیل می‌دهد که به طور میانگین بیش از 61,300 BTC در روز است. اگرچه انتقال کیف پول‌ها برای امنیت به طور خودکار به معنای سفارش‌های فروش فوری نیست، اما چنین جابه‌جایی‌های عظیم توکن، چشم‌انداز عرضه را در حالی که Bitcoin زیر $50,000 معامله می‌شود، پیچیده می‌کند.",
+      "به همین ترتیب، همبستگی بین قیمت BNB و جریان‌های صرافی Binance در 18 دسامبر 2026 به 0.81 رسید که بالاترین میزان ثبت شده از سال 2019 است. با معامله BNB در $452.21، که پس از بازگشت از $443 حدود 67% زیر سقف اکتبر 2025 خود در $1,370 قرار دارد، جریان‌های منفی صرافی همچنان سنگینی خود را بر توکن‌های زیست‌بوم اعمال می‌کنند."
+     ]
+    },
+    {
+     "h": "مکانیک ریزساختار بازار: دلتای حجم تراکمی اسپات در برابر سود باز پرپچوال",
+     "t": [
+      "ریزساختار بازار به جزئیات نحوه انجام مبادلات در بازارها و چگونگی تأثیر فرآیندهای کاری بر تعیین‌کننده‌های هزینه‌های معاملاتی، قیمت‌ها، مظنه‌ها، حجم و رفتار معاملاتی می‌پردازد.",
+      "دلتای حجم تراکمی اسپات (Spot Cumulative Volume Delta) تفاوت خالص بین حجم خرید تهاجمی و حجم فروش تهاجمی اجرا شده با قیمت بازار در صرافی‌های اسپات را اندازه‌گیری می‌کند. هنگامی که فعالان بازار به طور تهاجمی سفارش‌های Ask را پر می‌کنند، Spot Cumulative Volume Delta روند صعودی به خود می‌گیرد که نشان‌دهنده تقاضای واقعی اسپات و ورود سرمایه ارگانیک به دارایی پایه است.",
+      "سود باز پرپچوال (Perpetual Open Interest) کل تعداد قراردادهای مشتقات تسویه نشده و فعال در صرافی‌های فیوچرز را اندازه‌گیری می‌کند. تغییرات در سود باز افشا می‌کند که آیا سرمایه جدیدی برای ایجاد موقعیت‌های long یا short جدید وارد بازار می‌شود، یا اینکه فعالان فعلی بازار در حال بستن اهرم‌های ایجاد شده هستند.",
+      "یک شورت اسکویز (Short Squeeze) زمانی رخ می‌دهد که قیمت یک دارایی به طور سریع رشد می‌کند، عمدتاً به این دلیل که فروشندگان short مجبور به بازخرید قراردادها برای پوشش موقعیت‌های زیان‌ده خود هستند، نه به دلیل علاقه خریداران بنیادی. در محیط‌های با نقدینگی پایین، رالی‌های پوشش شورت می‌توانند افزایش‌های قیمتی شدیدی ایجاد کنند در حالی که کل سود باز به سرعت منقبض می‌شود."
+     ]
+    },
+    {
+     "h": "کشف قیمت تجربی: تحقیقات دانشگاهی درباره جریان سفارشات کریپتو چه می‌آموزند",
+     "t": [
+      "روش‌شناسی بنیادی برای اندازه‌گیری کشف قیمت در بستر‌های معاملاتی پراکنده توسط Hasbrouck (1995) توسعه یافت، کسی که نشان داد قیمت‌های کارآمد غیرقابل مشاهده ضمنی چگونه از طریق سهم اطلاعاتی تشکیل می‌شوند. Hasbrouck (1995) دریافت که بسترهای سنتی اصلی مانند بورس اوراق بهادار نیویورک به طور تاریخی میانه 92.7% از کشف قیمت را به خود اختصاص داده‌اند.",
+      "با اعمال این چارچوب بر دارایی‌های دیجیتال، Alexander و Heck (2019) ارزیابی کردند که آیا کشف قیمت Bitcoin از بازارهای اسپات سرچشمه می‌گیرد یا فیوچرز. با استفاده از روش‌شناسی‌های سهم اطلاعاتی، Alexander و Heck (2019) نشان دادند که بازارهای اسپات به دلیل ساعات معاملاتی جهانی مداوم و توزیع گسترده‌تر حجم معاملات در بسترهای اسپات، قیمت‌های فیوچرز Bitcoin را هدایت می‌کنند.",
+      "تأثیر ساختار بازار مشتقات بیشتر توسط Augustin و همکاران (2023) مستند شد، که معرفی قراردادهای فیوچرز Bitcoin در دسامبر 2017 را تحلیل کردند. Augustin و همکاران (2023) نشان دادند که قراردادهای فیوچرز هم‌زمانی قیمت بین صرافی‌ها را به طور قابل توجهی افزایش داده، اصطکاک‌های آربیتراژ را کاهش داده و نقدینگی و کارایی قیمت کل بازار اسپات را بهبود بخشیده‌اند.",
+      "برآورد نقدینگی نیازمند معیارهای کم‌تکرار قابل اعتماد است. تحقیقات انجام شده توسط Corwin و Schultz (2012)، Abdi و Ranaldo (2017)، Amihud (2002)، و Kyle و Obizhaeva (2016)، همان‌طور که در ادبیات ریزساختار ارزهای دیجیتال بررسی شده است، ثابت می‌کند که معیارهای مبتنی بر معاملات کم‌تکرار می‌توانند نقدینگی پرتکرار واقعی را توصیف کرده و سطوح نقدینگی را در رژیم‌های بازدهی مختلف برآورد کنند.",
+      "موقعیت‌های اهرمی فیوچرز هنگامی که مدیریت وثیقه طی حرکات نوسانی با شکست مواجه می‌شود، ریسک لیکویید شدن قابل توجهی دارند. یک مطالعه روی پوشش ریسک فیوچرز Bitcoin اشاره کرد که داده‌های CryptoQuant نشان می‌دهد نزدیک به 80 میلیارد دلار از موقعیت‌ها در صرافی‌های متمرکز طی سال 2021 به طور خودکار لیکویید شدند، که به طور میانگین بیش از 200 میلیون دلار در روز است."
+     ]
+    },
+    {
+     "h": "چارچوب رژیم‌های چهارگانه: ترسیم واگرایی‌های قیمت و سود باز",
+     "t": [
+      "برای ارزیابی اینکه آیا بازگشت قیمت توسط تقاضای واقعی اسپات پشتیبانی می‌شود یا توسط دینامیک لیکوییدیشن short هدایت می‌شود، معامله‌گران می‌توانند حرکات قیمت را در برابر سود باز و Spot Cumulative Volume Delta در چهار رژیم متمایز ترسیم کنند.",
+      "رژیم اول نشان‌دهنده انباشت واقعی اسپات است. قیمت هم‌زمان با افزایش سود باز و افزایش Spot Cumulative Volume Delta رشد می‌کند. این الگو تایید می‌کند که سفارشات مارکت خریداران در حال جذب نقدینگی Ask در صرافی‌های اسپات هستند در حالی که سرمایه جدید موقعیت‌های مشتقات long ایجاد می‌کند.",
+      "رژیم دوم نشان‌دهنده رالی لیکوییدیشن یا پوشش شورت است. قیمت افزایش می‌یابد در حالی که سود باز کاهش یافته و Spot Cumulative Volume Delta خنثی یا منفی باقی می‌ماند. در این رژیم، قیمت به این دلیل رشد می‌کند که فروشندگان short زیان‌ده برای خروج از موقعیت‌ها سفارشات مارکت خرید ثبت می‌کنند، که باعث افزایش قیمت در دفاتر سفارش خلوت بدون انباشت واقعی اسپات می‌شود.",
+      "رژیم سوم نشان‌دهنده ایجاد تهاجمی موقعیت‌های Short است. قیمت کاهش می‌یابد در حالی که سود باز افزایش یافته و Spot Cumulative Volume Delta افت می‌کند. در اینجا، فعالان بازار وارد قراردادهای جدید فیوچرز short می‌شوند و به قیمت‌های Bid ضربه می‌زنند، که فشار نزولی ایجاد می‌کند.",
+      "رژیم چهارم نشان‌دهنده اهرم‌زدایی و لیکوییدیشن موقعیت‌های Long است. قیمت هم‌زمان با کاهش سود باز افت می‌کند. این رژیم منعکس‌کننده اجبار به لیکویید شدن یا بسته شدن موقعیت‌های long است، که اهرم را از سیستم خارج می‌کند تا زمانی که تعادل برقرار شود."
+     ]
+    },
+    {
+     "h": "مثال کاربردی روی تابلوی امروز: کالبدشکافی بازگشت قیمت بیت‌کوین",
+     "t": [
+      "بیاورید تابلوی امروز Bitcoin را با استفاده از ارقام فعلی بازار تحلیل کنیم. Bitcoin پس از رشد از کف‌های اخیر بین $45,000 و $46,000، قیمت بسته شدن روزانه 47076.66 را در Binance ثبت کرد. طی این بازگشت، قیمت اسپات Bitcoin به میزان 2.07% افزایش یافت در حالی که حجم فیوچرز Binance به میزان 7.69% افت کرد.",
+      "برای اندازه‌گیری اتکای بازار مشتقات نسبت به عملکرد اسپات، نسبت قدرت فیوچرز را با تقسیم درصد تغییر حجم فیوچرز بر درصد تغییر بازدهی اسپات محاسبه می‌کنیم: -7.69 / 2.07 = -3.71. نسبت منفی تایید می‌کند که گردش بازار فیوچرز با وجود حرکت صعودی قیمت به طور قابل توجهی منقبض شده است، که نشان‌دهنده یک ساختار واضح پوشش شورت در رژیم دوم است.",
+      "سپس، فشار عرضه دارندگان بلندمدت را کمی‌سازی می‌کنیم. طی 30 روز گذشته، دارندگان بلندمدت 1.84 میلیون BTC را از عرضه در گردش 20.12 میلیون BTC جابه‌جا کرده‌اند. این امر تایید می‌کند که تحرک عرضه بلندمدت در سقف‌های چندساله باقی مانده است.",
+      "ما یک سفارش stop-loss زیر محدوده حمایتی کلیدی $45,000 قرار می‌دهیم. فاصله بین قیمت بسته شدن فعلی 47076.66 و حمایت $45,000 به این صورت محاسبه می‌شود: 47076.66 - 45000 = 2076.66 USD.",
+      "این محاسبه تضمین می‌کند که معامله‌گر پارامترهای دقیق ریسک را هنگام معامله در یک بازگشت با اتکای پایین حفظ می‌کند."
+     ]
+    },
+    {
+     "h": "چک‌لیست اجرا و اشتباهات رایج: معامله در نقدینگی کم تعطیلات",
+     "t": [
+      "این چک‌لیست را دنبال کنید تا اندیکاتورهای ریزساختار را قبل از باز کردن موقعیت‌ها در دوره‌های نقدینگی پایین بازار ارزیابی کنید."
+     ]
+    }
+   ],
+   "checklist": [
+    "همراستایی Spot Cumulative Volume Delta را بررسی کنید: تایید کنید که حرکت صعودی قیمت توسط سفارشات مارکت تهاجمی خرید خالص در بازار اسپات تایید می‌شود.",
+    "جهت سود باز (Open Interest) را کنترل کنید: تایید کنید که آیا افزایش قیمت‌ها با گسترش سود باز فیوچرز همراه است یا کاهش تعداد قراردادهای مشتقات.",
+    "نسبت حجم فیوچرز را اندازه‌گیری کنید: نسبت تغییر حجم فیوچرز را نسبت به بازدهی قیمت اسپات محاسبه کنید تا کاهش مشارکت بازار مشتقات را شناسایی کنید.",
+    "تحرک آن-چین سکه‌ها را ردیابی کنید: جابه‌جایی کیف پول دارندگان بلندمدت را زیر نظر بگیرید تا عرضه ساختاری پیش‌رو در دفاتر سفارش صرافی را پیش‌بینی کنید.",
+    "حجم موقعیت را متناسب با نوسانات تنظیم کنید: محدودیت‌های ریسک دلاری مطلق را محاسبه کرده و حجم موقعیت را بر اساس درصد فاصله تا سطوح حمایتی ساختاری مقیاس‌بندی کنید."
+   ],
+   "mistakes": [
+    "اشتباه گرفتن پوشش شورت با چرخش‌های ارگانیک روند: خرید شکست‌های قیمتی هم‌زمان با کاهش سود باز، معامله‌گران را پس از پایان لیکوییدیشن‌ها در معرض چرخش‌های شدید قیمت قرار می‌دهد.",
+    "جاهل بودن به عمق دفتر سفارشات در نقدینگی کم: معامله با حجم‌های بزرگ در آخر هفته‌های تعطیل باعث لغزش قیمت (slippage) بالا و اجرای نامطلوب معامله می‌شود.",
+    "استفاده بیش از حد از اهرم بدون سپرهای ریسک خودکار: حفظ نسبت‌های پایین وثیقه در فیوچرز پرپچوال، آسیب‌پذیری در برابر لیکویید شدن خودکار را طی جهش‌های ناگهانی نوسان افزایش می‌دهد."
+   ],
+   "terms": [
+    [
+     "Spot Cumulative Volume Delta",
+     "مجموع متوالی تفاوت بین حجم معاملات تهاجمی خریداران و فروشندگان در صرافی‌های اسپات."
+    ],
+    [
+     "Perpetual Open Interest",
+     "کل تعداد قراردادهای فیوچرز پرپچوال فعال که تسویه یا بسته نشده‌اند."
+    ],
+    [
+     "Futures Power Ratio",
+     "معیاری برای مقایسه درصد تغییرات حجم معاملات فیوچرز با درصد تغییرات بازدهی دارایی اسپات."
+    ],
+    [
+     "Information Share",
+     "یک معیار اقتصادسنجی که سهم تناسبی یک بستر معاملاتی خاص را در کشف قیمت کمی‌سازی می‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکاریی Spot Cumulative Volume Delta و Open Interest لە بازاڕەکانی کرپتۆدا",
+   "dek": "فێرببە چۆن شیکاری بۆ open interestی داڕێژراوەکان و spot cumulative volume delta بکەیت بۆ دەستنیشانکردنی بەرزبوونەوە لاوازەکانی ناشی لە short covering و باشترکردنی پێگەی مامەڵەکان لە سەردەمەکانی کەمیی نەقدینەییدا.",
+   "sections": [
+    {
+     "h": "وەهمی گەڕانەوەی کۆتایی هەفتە: لێکدابڕانی نرخ لە بڕوای داڕێژراوەکان (Derivative Conviction)",
+     "t": [
+      "ئامارەکانی داخرانی ڕۆژانەی ئەم دواییەی Binance تۆماری کردووە کە Bitcoin لە 47076.66، Ethereum لە 1564.01، و Solana لە 60.3 بووە.",
+      "داتاکانی Binance نیشانی دەدەن کە نرخی سپۆتی Bitcoin بە ڕێژەی 2.07% زیادی کردووە لە کاتێکدا قەبارەی مامەڵەی فیوچەرز بە ڕێژەی 7.69% دابەزیوە، کە Futures Power Ratio بە نزیکەیی -3.71 بەرهەم دەهێنێت. ئەم کەمبوونەوەیە لە سووڕانەوەی داڕێژراوەکان (derivative turnover) لە کاتێکدا نرخی سپۆت بەرەو سەرەوە دەڕوات، ئاماژەیە بۆ پاشەکشەی پێگە لیڤرێجکراوەکان نەک گەشەکردنی هێرشبەرانە.",
+      "میتریکەکانی سەر زنجیرە (On-chain) ئاشکرای دەکەن کە هەڵگرانی درێژخایەن زیاتر لە 1.84 ملیۆن BTCیان لە 30 ڕۆژدا جوڵاندووە، کە بەرزترین قەبارەی چالاکی کۆینە خەوتووەکانە لە ساڵی 2020ەوە. لە کۆی خستنەڕووی سووڕاوەی 20.12 ملیۆن BTC، ئەم جوڵەیە نزیکەی 9.15%ی کۆی خستنەڕوو پێکدەهێنێت، کە بە تێکڕا ڕۆژانە زیاتر لە 61,300 BTCیە. ئەگەرچی گواستنەوەی جزدانەکان بۆ مەبەستی ئاسایش بە شێوەیەکی ئۆتۆماتیکی بە مانای فەرمانی فرۆشتنی دەستبەجێ نێت، بەڵام ئەم جۆرە جوڵە گەورانەی تۆکن دیمەنی خستنەڕوو ئاڵۆز دەسەلمێنن لە کاتێکدا Bitcoin لە خوار $50,000 مامەڵەی پێوە دەکرێت.",
+      "بە هەمان شێوە، هاوپەیوەندی نێوان نرخی BNB و لێشاوەکانی بۆرسەی Binance لە 18ی دیسەمبەری 2026دا گەیشتە 0.81، کە بەرزترین ئاستی تۆمارکراوە لە ساڵی 2019ەوە. لەگەڵ مامەڵەکردنی BNB لە $452.21، کە نزیکەی 67% لە خوار لوتکەی ئۆکتۆبەری 2025یە کە $1,370 بوو دوای هەڵبەزینەوە لە $443، لێشاوە نەرێنییەکانی بۆرسە بە بەردەوامی قورسایی دەخەنە سەر تۆکنەکانی ئیكۆسیستمەکە."
+     ]
+    },
+    {
+     "h": "میکانیزمی مایکرۆستڕەکچەر: Spot Cumulative Volume Delta لە بەرامبەر Perpetual Open Interest",
+     "t": [
+      "مایکرۆستڕەکچەری بازاڕ گرنگی دەدات بە وردەکارییەکانی چۆنیەتی ڕوودانی ئاڵوگۆڕ لە بازاڕەکاندا و چۆن پرۆسە کاراکان کاریگەری دەکەنە سەر دیاریکەرەکانی تێچووی مامەڵە، نرخەکان، کوۆتەکان، قەبارە، و ڕەفتاری مامەڵەکردن.",
+      "میتریکی Spot Cumulative Volume Delta پێوەری جیاوازیی پوختەی نێوان قەبارەی کڕینی هێرشبەرانە (aggressive buy volume) و قەبارەی فرۆشتنی هێرشبەرانەیە کە لە سەر نرخەکانی بازاڕ لە بۆرسە سپۆتەکاندا ئەنجام دەدرێن. کاتێک بەشداربووانی بازاڕ بە هێرشبەرانە لە ask دەدەن، Spot Cumulative Volume Delta بەرەو سەرەوە دەچێت، کە ئاماژەیە بۆ داواکاریی ڕاستەقینەی سپۆت و لێشاوی سەرمایەی ئۆڕگانی بۆ ناو دارایی بنەڕەتی.",
+      "میتریکی Perpetual Open Interest پێوەری کۆی ژمارەی گرێبەستە داڕێژراوە فەراهامکراوە و یەکلاکردنەوەنەکراوەکانە کە لە بۆرسەکانی فیوچەرزدا چالاکن. گۆڕانکارییەکان لە open interest ئاشکرای دەکەن کە ئایا سەرمایەی نوێ دێتە ناو بازاڕەوە بۆ دروستکردنی پێگەی نوێی long یاخود short، یان بەشداربووانی ئێستای بازاڕ پێگە لیڤرێجکراوە دامەزراوەکانیان دادەخەن.",
+      "دیاردەی short squeeze کاتێک ڕوودەدات کە نرخی داراییەک بە خێرایی بەرز دەبێتەوە لەبەر ئەوەی بە پلەی یەکەم فرۆشیارانی short ناچار دەبن گرێبەستەکان بکڕنەوە بۆ داپۆشینی پێگە زیاندیدەکانیان (underwater positions)، نەک بەهۆی ئارەزووی کڕینی بنەڕەتییەوە. لە ژینگەکانی نەقدینەیی کەمدا، بەرزبوونەوەکانی ناشی لە short-covering دەتوانن زیابوونی توندی نرخ دروست بکەن لە کاتێکدا کۆی open interest بە خێرایی کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "دۆزینەوەی ئیمپێریكی بۆ نرخ: تویژینەوە ئەکادیمییەکان چی دەربارەی Order Flowی کرپتۆ فێرمان دەکەن",
+     "t": [
+      "میتۆدۆلۆژیی بنەڕەتی بۆ پێوانی دۆزینەوەی نرخ (price discovery) لە سەرجەم شوێنە پەرتەوازەکانی مامەڵەکردندا لەلایەن Hasbrouck (1995) پەرەی پێدرا، کە ڕوونی کردەوە چۆن نرخە کارامە نادیارە شاراوەکان لە ڕێگەی بەشداریی پشکی زانیارییەوە (information share) پێکدەهێنرێن. Hasbrouck (1995) بۆی دەرکەوت کە شوێنە نەریتییە سەرەکییەکانی وەکو بۆرسەی نیویۆرک (NYSE) مێژووانە نیوەی (median) 92.7%ی دۆزینەوەی نرخیان پێک هێناوە.",
+      "بۆ جێبەجێکردنی ئەم چوارچێوەیە لەسەر داراییە دیجیتاڵییەکان، Alexander و Heck (2019) هەڵسەنگاندنیان کرد بۆ ئەوەی ئایا دۆزینەوەی نرخی Bitcoin لە بازاڕەکانی سپۆت یان فیوچەرزەوە سەرچاوە دەگرێت. بە بەکارهێنانی میتۆدۆلۆژییەکانی پشکی زانیاری، Alexander و Heck (2019) سەلماندیان کە بازاڕەکانی سپۆت پێش نرخەکانی فیوچەرز دەکەون لە Bitcoinدا بەهۆی کاتژمێرەکانی مامەڵەکردنی بەردەوامی جیهانی و دابەشبوونی بەرفراوانتری قەبارەی مامەڵەکردن لە سەرجەم شوێنەکانی سپۆتدا.",
+      "کاریگەریی پێکهاتەیی بازاڕی داڕێژراوەکان زیاتر بە بەڵگەکرا لەلایەن Augustin et al. (2023)، کە شیکارییان بۆ ناساندنی گرێبەستەکانی فیوچەرزی Bitcoin لە دیسەمبەری 2017دا کرد. Augustin et al. (2023) نیشانیاندا کە گرێبەستەکانی فیوچەرز بە شێوەیەکی بەرچاو هاوساتیی نرخی نێوان بۆرسەکانیان زیاتركرد، لێکخشاندنی ئاربیترەیجیان کەمکردەوە، و نەقدینەیی گشتیی بازاڕی سپۆت و کارامەیی نرخیان باشتر کرد.",
+      "خەمڵاندنی نەقدینەیی پێویستی بە میتریکی متمانەپێکراوی کەم-دووبارەبووەوە (low-frequency) هەیە. توێژینەوەکانی Corwin و Schultz (2012)، Abdi و Ranaldo (2017)، Amihud (2002)، و Kyle و Obizhaeva (2016)، وەک لە ئەدەبیاتی مایکرۆستڕەکچەری کریپتۆکرەنسیدا پێداچوونەوەیان بۆ کراوە، دەیسەلمێنن کە پێوەرە کەم-دووبارەبووەکانی لەسەر بنەمای مامەڵەکان دەتوانن نەقدینەیی ڕاستەقینەی بەرز-دووبارەبووەوە تێبینی بکەن و ئاستەکانی نەقدینەیی لە سەرجەم ڕژێمەکانی گەڕانەوەدا بخەمڵێنن.",
+      "پێگە لیڤرێجکراوەکانی فیوچەرز مەترسیی شیکارکردنی (liquidation) بەرچاویان هەڵگرتووە کاتێک بەڕێوەبردنی بارمتە فەشەل دەهێنێت لە کاتی جوڵە ناپێویست و خێراکاندا. توێژینەوەیەک لەسەر هەدجکردنی فیوچەرزی Bitcoin ئاماژەی بەوەدا کە داتاکانی CryptoQuant نیشانیاندا نزیکەی $80 ملیار لە پێگەکان بە ئۆتۆماتیکی لە بۆرسە ناوەندییەکاندا لە ساڵی 2021دا شیکارکران، کە بە تێکڕا زیاتر لە $200 ملیۆن بوو لە ڕۆژێکدا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی چوار ڕژێمەکە: نەخشەکێشانی جیاوازییەکانی نرخ و Open Interest",
+     "t": [
+      "بۆ هەڵسەنگاندنی ئەوەی ئایا هەڵبەزینەوەی نرخ بە داواکاریی ڕاستەقینەی سپۆت پاڵپشتی دەکرێت یان بەهۆی دینامیکی شیکارکردنی shortەوە بەڕێوەدەبرێت، مامەڵەکاران دەتوانن جوڵەکانی نرخ لە بەرامبەر open interest و Spot Cumulative Volume Delta لە سەرجەم چوار ڕژێمی جیاوازدا بنەخشێنن.",
+      "ڕژێمی یەکەم بریتییە لە كەڵەکەبوونی ڕاستەقینەی سپۆت (Genuine Spot Accumulation). نرخ بەرزدەبێتەوە لەگەڵ بەرزبوونەوەی open interest و بەرزبوونەوەی Spot Cumulative Volume Delta. ئەم سەربڕە پشتڕاستی دەکاتەوە کە فەرمانەکانی بازاڕی دەستپێکراو لەلایەن کڕیارەوە نەقدینەیی ask لە بۆرسە سپۆتەکاندا دەمژن لە کاتێکدا سەرمایەی نوێ پێگەی long لە داڕێژراوەکاندا دەمەزرێنێت.",
+      "ڕژێمی دووەم بریتییە لە Liquidation Squeeze یان Short Covering Rally. نرخ بەرزدەبێتەوە لە کاتێکدا open interest دابەزێت و Spot Cumulative Volume Delta بە تەختی یان نەرێنی دەمێنێتەوە. لەم ڕژێمەدا، نرخ بەرز دەبێتەوە چونکە فرۆشیارانی shortی زیاندیدە فەرمانی بازاڕ دەكڕن بۆ چوونەدەرەوە لە پێگەکان، کە نرخەکان لە فەرمانبەرهێنە تەنکەکاندا (thin order books) بەرەو سەرەوە دەبات بەبێ کەڵەکەبوونی ڕاستەقینەی سپۆت.",
+      "ڕژێمی سێیەم بریتییە لە دروستکردنی هێرشبەرانەی Short. نرخ دادەبەزێت لە کاتێکدا open interest زیاتر دەکات و Spot Cumulative Volume Delta دادەبەزێت. لەێرەدا، بەشداربووانی بازاڕ دەچنە ناو گرێبەستی نوێی فیوچەرزی short و لە نرخەکانی bid دەدەن، کە پەستانی دابەزین دروست دەكات.",
+      "ڕژێمی چوارەم بریتییە لە نەهێشتنی لیڤرێج (De-leveraging) و شیکارکردنی Long. نرخ دادەبەزێت لەگەڵ دابەزینی open interest. ئەم ڕژێمە ڕەنگدانەوەی ئەوەیە کە پێگەكانی long بە زۆر شیکار دەكرێن یان دادەخرێن، نەقدینەیی لیڤرێج لە سیستمەکە دەردەهێنێت تاوەکو هاوسەنگی دەگەڕێتەوە."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەکراو لەسەر شریتی ئاماری ئەمڕۆ: شیكردنەوەی گەڕانەوەی Bitcoin",
+     "t": [
+      "با شیکاری بۆ شریتی ئاماری Bitcoinی ئەمڕۆ بکەین بە بەکارهێنانی ئامارەکانی ئێستای بازاڕ. Bitcoin داخرانی ڕۆژانەی 47076.66 لە Binance تۆمارکرد دوای بەرزبوونەوە لە نزمترین ئاستەکانی دوایی لە نێوان $45,000 و $46,000. لە کاتی گەڕانەوەکەدا، نرخی سپۆتی Bitcoin بە ڕێژەی 2.07% زیادی کرد لە کاتێکدا قەبارەی فیوچەرزی Binance بە ڕێژەی 7.69% دابەزی.",
+      "بۆ پێوانی بڕوای داڕێژراوەکان بەراورد بە ئەنجامدانی سپۆت، ئێمە Futures Power Ratio دەژمێرین بە دابەشکردنی ڕێژەی سەدیی گۆڕانکاری لە قەبارەی فیوچەرز بەسەر ڕێژەی سەدیی گەڕانەوەی سپۆتدا: -7.69 / 2.07 = -3.71. ڕێژە نەرێنییەکە پشتڕاستی دەکاتەوە کە سووڕانەوەی بازاڕی فیوچەرز بە شێوەیەکی بەرچاو کەمی کردووە بەپێچەوانەی جوڵەی سەرکەوتووی نرخ، کە ئاماژەیە بۆ پێکهاتەیەکی ڕوونی ڕژێمی دووەمی short-covering.",
+      "دواتر، ئێمە پەستانی خستنەڕووی هەڵگرانی درێژخایەن دیاری دەکەین. لە 30 ڕۆژی ڕابردوودا، هەڵگرانی درێژخایەن 1.84 ملیۆن BTCیان لە کۆی خستنەڕووی سووڕاوەی 20.12 ملیۆن BTC گواستۆتەوە. ئەمە پشتڕاست دەکاتەوە کە جوڵەی خستنەڕووی درێژخایەن لە بەرزترین ئاستەکانی چەندین ساڵەدا دەمێنێتەوە.",
+      "ئێمە فەرمانێکی stop-loss لە خوار مەودای پاڵپشتیی سەرەکیی $45,000 دادەنێین. مەودای نێوان داخرانی ئێستای 47076.66 و پاڵپشتیی $45,000 بەم شێوەیە دەژمێردرێت: 47076.66 - 45000 = 2076.66 USD.",
+      "ئەم ئەیژمارە دڵنیایی دەدات کە مامەڵەکار پارامەترەکانی مەترسیی دقیق دەپارێزێت لە کاتی مامەڵەکردن لە گەڕانەوەیەکی کەمتوانا (low-conviction)."
+     ]
+    },
+    {
+     "h": "لیستی پێداچوونەوەی جێبەجێکردن و هەڵە باوەکان: مامەڵەکردن لە نەقدینەیی تەنکی پشووەکاندا",
+     "t": [
+      "سەردانی ئەم لیستەی پێداچوونەوەیە بکە بۆ هەڵسەنگاندنی ئاندیکاتۆرەکانی مایکرۆستڕەکچەر پێش کردنی پێگەکان لە سەردەمەکانی کەمیی نەقدینەیی بازاڕدا."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشتڕاستکردنەوەی هاوتەریببوونی Spot Cumulative Volume Delta: پشکنین بکە کە جوڵەی سەربەرەوژووری نرخ بە فەرمانی نێگەتیڤی کڕینی هێرشبەرانەی بازاڕی سپۆت پشتڕاست دەکرێتەوە.",
+    "پشکنینی ئاڕاستەی Open Interest: پشتڕاست بکەرەوە کە ئایا بەرزبوونەوەی نرخەکان هاوڕێی فراوانبوونی open interestی فیوچەرزە نەک کەمبوونەوەی ژمارەی گرێبەستە داڕێژراوەکان.",
+    "پێوانی ڕێژەی قەبارەی فیوچەرز: ڕێژەی گۆڕانکاریی قەبارەی فیوچەرز بەراورد بە گەڕانەوەی نرخی سپۆت بژمێرە بۆ ئاشکراکردنی دابەزینی بەشداریی داڕێژراوەکان.",
+    "بەدواداچوون بۆ جوڵەی کۆین لە سەر زنجیرە: چاودێریی جوڵەی جزدانی هەڵگرانی درێژخایەن بکە بۆ پێشبینیکردنی سەرباری خستنەڕووی پێکهاتەیی کە دێتە ناو فەرمانبەرهێنەکانی بۆرسەوە.",
+    "قەبارەی پێگە بەرامبەر بە ناپێویستی (volatility): سنوورەکانی مەترسیی دۆلاری ڕەها بژمێرە و قەبارەی پێگەکان لەسەر بنەمای ڕێژەی سەدیی مەودا بۆ ئاستەکانی پاڵپشتیی پێکهاتەیی دابەش بکە."
+   ],
+   "mistakes": [
+    "بە هەڵە تێگەیشتن لە short covering وەک هەڵگەڕانەوەی ڕەوتی ئۆڕگانی: کڕینی شکاندنی نرخ کە هاوڕێی دابەزینی open interestە، مامەڵەکاران ڕووبەڕووی هەڵگەڕانەوەی توند دەکاتەوە کاتێک شیکارکردنەکان کۆتاییان دێت.",
+    "پشتگوێخستنی قووڵیی فەرمانبەرهێن لە نەقدینەیی تەنکدا: مامەڵەکردن بە قەبارەی پێگەی گەورە لە کاتی کۆتایی هەفتەی پشووەکاندا دەبێتە هۆی slippageی بەرز و جێبەجێکردنی نرخی خراپ.",
+    "بەکارهێنانی لیڤرێجی زۆر بەبێ بەربەستی مەترسیی ئۆتۆماتیکی: پاراستنی ڕێژەی بارمتەی کەم لەسەر داهاتووە بەردەوامەکان (perpetual futures) ئامادەیی بۆ شیکارکردنی ئۆتۆماتیکی لە کاتی بەرزبوونەوەی لەناکاوی ناپێویستیدا زیاتر دەکات."
+   ],
+   "terms": [
+    [
+     "Spot Cumulative Volume Delta",
+     "کۆی گشتیی جیاوازی نێوان قەبارەی مامەڵە هێرشبەرەکانی دەستپێکراو لەلایەن کڕیار و فرۆشیارەوە لە بۆرسە سپۆتەکاندا."
+    ],
+    [
+     "Perpetual Open Interest",
+     "کۆی ژمارەی گرێبەستە بەردەوامەکانی فیوچەرز کە یەکلا نەکراونەتەوە یان دادەنەخراون."
+    ],
+    [
+     "Futures Power Ratio",
+     "میتریکێک کە بەراوردی ڕێژەی سەدیی گۆڕانکارییەکان لە قەبارەی مامەڵەی فیوچەرزدا دەکات بەسەر ڕێژەی سەدیی گەڕانەوەی دارایی سپۆتدا."
+    ],
+    [
+     "Information Share",
+     "پێوەرێکی ئێکۆنۆمێتریکە کە بەشداریی ڕێژەییی شوێنێکی دیاریکراوی بازاڕ لە دۆزینەوەی نرخدا ڕوون دەکاتەوە."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-19",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 47076.66 on 2026-12-19; change over 1 day: 2.92%; change over 1 week: -1.15%; change over 1 month: -24.05%; change over 1 year: -46.59%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T11:07:30+00:00",
+    "status": 202
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-19",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1564.01 on 2026-12-19; change over 1 day: 3.18%; change over 1 week: 7.25%; change over 1 month: -11.0%; change over 1 year: -47.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T11:07:30+00:00",
+    "status": 202
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Solana — Binance SOLUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/SOL_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-19",
+   "excerpt": "Solana (USDT), source Binance SOLUSDT daily candles: daily close 60.3 on 2026-12-19; change over 1 day: 4.45%; change over 1 week: 5.59%; change over 1 month: -17.57%; change over 1 year: -52.25%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T11:07:30+00:00",
+    "status": 202
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin’s 7% Rebound Has a Problem: Binance Futures Are Going Quiet",
+   "url": "https://bitcoinist.com/bitcoin-futures-binance-momentum/",
+   "publisher": "Bitcoinist",
+   "date": "2026-12-20",
+   "excerpt": "Headline published by Bitcoinist on 2026-12-20T06:53: Bitcoin’s 7% Rebound Has a Problem: Binance Futures Are Going Quiet. The article's own text: Binance Bitcoin futures volume fell 7.69% as BTC gained 2.07% on the spot market. Open interest and falling turnover show why $50,000 still matters. The figures follow a sharp drop in Bitcoin’s leverage ratio on Binance earlier this month. Less activity in the futures market could help reduce the pressure from leveraged trades, but it is not enough to make this recovery convincing. The problem is that Bitcoin’s rise over the past few days has also come with a decline in overall trading volume. Bitcoin had fallen from above $70,000 to the $45,000–$46,000 range in the period covered by the futures chart. The latest market snapshot put BTC near $46,500 on December 20, still some distance from the $50,000 mark it managed to recover earlier in the month. The Futures Power Ratio compares activity in the derivatives market with Bitcoin’s spot price performance. The chart tracks changes in futures volume, spot returns and the ratio itself alongside the price of Bitcoin. The latest negative reading came from a period when futures activity fell even though BTC had managed to move higher. The two reported percentage changes give us a useful clue to the reading: dividing -7.69 by 2.07 gives approximately -3.71. The figures line up, although the report does not publish a full formula or specify the exact measurement window. Without those details, it would be a mistake to treat the ratio…",
+   "checked": {
+    "at": "2026-12-20T11:07:30+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin Long Term Holders Move 1.84 Million BTC, the Most Since 2020",
+   "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-long-term-holders-1-84-million-btc/",
+   "publisher": "NewsBTC",
+   "date": "2026-12-20",
+   "excerpt": "Headline published by NewsBTC on 2026-12-20T09:17: Bitcoin Long Term Holders Move 1.84 Million BTC, the Most Since 2020. The article's own text: Bitcoin long term holders moved over 1.84 million BTC in 30 days, the most since 2020. See how wallet migrations complicate the picture of selling pressure. Bitcoin coins untouched for more than six months moved in record volume since 2020. Wallet migration and exchange flows complicate the selling story. Published Dec 20, 2026 · 09:17 UTC Updated Dec 20, 2026 · 09:17 UTC 6 min read Bitcoin long term holders moved more than 1.84 million BTC over the past 30 days, the largest amount recorded since 2020. The figure covers coins that had remained untouched for more than six months before being spent on the blockchain. Bitcoin was still below $50,000 when the report surfaced, less than three weeks after its early December crash. Earlier Bitcoin wallet migrations suggest that part of the latest activity may have more to do with security than selling. Some investors appear to be exiting. Others are moving their holdings without leaving the market. An investor who sells puts pressure on the price. An investor moving Bitcoin to a new wallet does not necessarily create a single new sell order. Both transactions can appear in the same on-chain data. Using 1.84 million BTC as a conservative baseline, the figure works out to more than 61,300 BTC a day. With about 20.12 million BTC in circulation, the 30 day activity equals roughly 9.1% of Bitcoin’s circulating supply. At the December 20…",
+   "checked": {
+    "at": "2026-12-20T11:07:30+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "BNB Price Is More Tied to Binance Flows Than at Any Point Since 2019",
+   "url": "https://www.newsbtc.com/altcoin-news/bnb-price-binance-flows/",
+   "publisher": "NewsBTC",
+   "date": "2026-12-20",
+   "excerpt": "Headline published by NewsBTC on 2026-12-20T07:00: BNB Price Is More Tied to Binance Flows Than at Any Point Since 2019. The article's own text: BNB price correlation with Binance flows reached 0.81, the highest since 2019. See why negative exchange flows and Bitcoin reserves tell different stories. BNB’s link with Binance flows reached a record 0.81 on December 18. Exchange flows remain negative even though Binance’s tracked Bitcoin holdings are close to their peak. Published Dec 20, 2026 · 07:00 UTC Updated Dec 20, 2026 · 07:00 UTC 6 min read BNB price is moving more closely with Binance’s exchange flows than at any point since 2019. The relationship between BNB’s 30-day price return and changes in the flow indicator reached a record 0.81 on December 18. The exchange flow measure remains negative. BNB’s relative strength against other altcoins has been a rare bright spot for the token over the past year. The new data give traders another way to assess a price recovery: whether the movement of funds between Binance and rival exchanges is improving at the same time. A December 20 BNB price snapshot at 05:00 UTC put the token at $452.21, around 67% below its October 2025 peak of $1,370. BNB has bounced from the roughly $443 shown in the flow study, but the longer term damage is still substantial. The study compares the change in the exchange flow measure over 30 days with the percentage change in BNB’s price over the same length of time. The correlation is calculated across a rolling 180-day period. A value close to 1…",
+   "checked": {
+    "at": "2026-12-20T11:07:31+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Market microstructure",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Market_microstructure",
+   "date": "2026-09-19",
+   "excerpt": "Market microstructure is a branch of finance concerned with the details of how exchange occurs in markets. While the theory of market microstructure applies to the exchange of real or financial assets, more evidence is available on the microstructure in the financial field due to the availability of transactions data from them. The major thrust of market microstructure research examines the ways in which the working processes of a market affect determinants of transaction costs, prices, quotes, volume, and trading behavior. In the twenty-first century, innovations have allowed an expansion into the study of the impact of market microstructure on the incidence of market abuse, such as insider trading, market manipulation and broker-client conflict.",
+   "checked": {
+    "at": "2026-12-20T11:07:31+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Short squeeze",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Short_squeeze",
+   "date": "2026-11-19",
+   "excerpt": "In the stock market, a short squeeze is a rapid increase in the price of a stock owing primarily to an excess of short selling of a stock rather than underlying fundamentals. A short squeeze occurs when demand has increased relative to supply because short sellers have to buy stock to cover their short positions.",
+   "checked": {
+    "at": "2026-12-20T11:07:31+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "One Security, Many Markets: Determining the Contributions to Price Discovery",
+   "url": "https://doi.org/10.1111/j.1540-6261.1995.tb04054.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Joel Hasbrouck"
+   ],
+   "date": "1995",
+   "cited_by": 1810,
+   "excerpt": "When homogeneous or closely-linked securities trade in multiple markets, it is often of interest to determine where price discovery (the incorporation of new information) occurs. This article suggests an econometric approach based on an implicit unobservable efficient price common to all markets. The information share associated with a particular market is defined as the proportional contribution of that market's innovations to the innovation in the common efficient price. Applied to quotes for the thirty Dow stocks, the technique suggests that the preponderance of the price discovery takes place at the New York Stock Exchange (NYSE) (a median 92.7 percent information share).",
+   "checked": {
+    "at": "2026-12-20T11:07:31+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Price discovery in bitcoin spot or futures?",
+   "url": "https://doi.org/10.1002/fut.22004",
+   "publisher": "Journal of Futures Markets",
+   "authors": [
+    "Dirk G. Baur",
+    "Thomas Dimpfl"
+   ],
+   "date": "2019",
+   "cited_by": 150,
+   "excerpt": "In December 2017, both the Chicago Board Options Exchange and the Chicago Mercantile Exchange introduced futures contracts on bitcoin. We investigate to what extent they provide useful information for the price discovery of bitcoin. We rely on the information share methodology of Hasbrouck (1995, J Finance, 50, pp. 1175–1199) and Gonzalo and Granger (1995, J Bus Econ Stat, 13, pp. 27–35) and find that the spot price leads the futures price. We attribute this result to the higher trading volume and the longer trading hours of the globally distributed bitcoin spot market, compared to the relatively restricted access to the US‐based futures markets.",
+   "checked": {
+    "at": "2026-12-20T11:07:31+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Impact of Derivatives on Spot Markets: Evidence from the Introduction of Bitcoin Futures Contracts",
+   "url": "https://doi.org/10.1287/mnsc.2023.4900",
+   "publisher": "Management Science",
+   "authors": [
+    "Patrick Augustin",
+    "Alexey Rubtsov",
+    "Donghwa Shin"
+   ],
+   "date": "2023",
+   "cited_by": 68,
+   "excerpt": "Cryptocurrencies provide a unique opportunity to identify how derivatives impact spot markets. They are fully fungible and trade across multiple spot exchanges at different prices, and futures contracts were selectively introduced on Bitcoin (BTC) exchange rates against the U.S. dollar (USD) in December 2017. Following the futures introduction, we find a significantly greater increase in cross-exchange price synchronicity for BTC–USD relative to other exchange rate pairs as demonstrated by an increase in price correlations and a reduction in arbitrage opportunities and volatility. We also find support for an increase in price efficiency, market quality, and liquidity. The evidence suggests that futures contracts allowed investors to circumvent arbitrage frictions associated with short-sale constraints, arbitrage risk associated with block confirmation time, and market segmentation. Overall, our analysis supports the view that the introduction of BTC–USD futures was beneficial to the Bitcoin spot market by making the underlying prices more informative. This paper was accepted by Will Cong, Special Section of Management Science: Blockchains and Crypto Economics. Funding: The authors acknowledge financial support from the Global Risk Institute. P. Augustin acknowledges financial support from the Canadian Derivatives Institute and from the Canada Research Chair Program of the…",
+   "checked": {
+    "at": "2026-12-20T11:07:32+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "How to measure the liquidity of cryptocurrency markets?",
+   "url": "https://doi.org/10.1016/j.jbankfin.2020.106041",
+   "publisher": "Journal of Banking & Finance",
+   "authors": [
+    "Alexander Brauneis",
+    "Roland Mestel",
+    "Ryan Riordan"
+   ],
+   "date": "2021",
+   "cited_by": 180,
+   "excerpt": "This paper investigates the efficacy of low-frequency transactions-based liquidity measures to describe actual (high-frequency) liquidity. We show that the Corwin and Schultz (2012) and Abdi and Ranaldo (2017) estimators outperform other measures in describing time-series variations, irrespective of the observation frequency, trading venue, high-frequency liquidity benchmark, and cryptocurrency. Both measures perform well during high and low return, volatility and volume periods. The Kyle and Obizhaeva (2016) estimator and the Amihud (2002) illiquidity ratio outperform when estimating liquidity levels. These two estimators also reliably identify liquidity differences between trading venues. Overall, the results suggest that there is not yet a universally bestmeasure but there are reasonably good low-frequency measures.",
+   "checked": {
+    "at": "2026-12-20T11:07:32+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Cryptocurrency market microstructure: a systematic literature review",
+   "url": "https://doi.org/10.1007/s10479-023-05627-5",
+   "publisher": "Annals of Operations Research",
+   "authors": [
+    "J M de Almeida",
+    "Tiago Cruz Gonçalves"
+   ],
+   "date": "2023",
+   "cited_by": 77,
+   "excerpt": "This study contributes to the unconsolidated cryptocurrency literature, with a systematic literature review focused on cryptocurrency market microstructure. We searched Web of Science database and focused only on journals listed on 2021 ABS list. Our final sample comprises 138 research papers. We employed a quantitative and an integrative analysis, and revealed complex network associations, and a detailed research trending analysis. Our study provides a robust and systematic contribution to cryptocurrency literature by making use of a powerful and accurate methodology—the bibliographic coupling, also by only considering ABS academic journals, using a wider keyword scope, and not enforcing any restrictions regarding areas of knowledge, thus enhancing the contribution of extant literature by allowing the insights of more high-quality peripheral studies on the subject. The conclusions of this study are of extreme importance for researchers, investors, regulators, and the academic community in general. Our study provides high structured networking and clear information for research outlets and literature strands, for future studies on cryptocurrency investment, it also presents valuable insights to better understand the cryptocurrency market microstructure and deliver helpful information for regulators to effectively regulate cryptocurrencies.",
+   "checked": {
+    "at": "2026-12-20T11:07:32+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Hedging with automatic liquidation and leverage selection on bitcoin futures",
+   "url": "https://doi.org/10.1016/j.ejor.2022.07.037",
+   "publisher": "European Journal of Operational Research",
+   "authors": [
+    "Carol Alexander",
+    "Jun Deng",
+    "Bin Zou"
+   ],
+   "date": "2022",
+   "cited_by": 31,
+   "excerpt": "Bitcoin derivatives positions are maintained with a self-selected margin, which is often too low to avoid automatic liquidation by the exchange, without notice, especially during periods of excessive volatility. Indeed, according to CryptoQuant, almost $80 billion of positions on centralised exchanges were liquidated during 2021, that is an average of over $200 million per day. So hedgers of bitcoin price risk should account for the possibility of automatic liquidation when taking positions on bitcoin futures. We derive a semi-closed form for an optimal hedging strategy with dual objectives – to minimize both the variance of the hedged portfolio and the probability of liquidation due to insufficient collateral. The solution depends on the statistical characteristics of the spot and futures extreme returns, and other parameters that characterize the hedger by choice of leverage, loss aversion and collateral management. An empirical analysis based on minute-level data compares the performance of the major direct and inverse bitcoin hedging instruments traded on five major exchanges.",
+   "checked": {
+    "at": "2026-12-20T11:07:32+00:00",
+    "status": 302
+   },
+   "n": 14
+  }
+ ],
+ "words": 1231,
+ "read_min": 6,
+ "check": {
+  "supported": 27,
+  "partial": 9,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 3
+ },
+ "models": {
+  "gemini-3.8-flash": 1,
+  "gemini-3.6-flash": 5
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
