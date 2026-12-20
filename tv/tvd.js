@@ -1039,7 +1039,7 @@
         later(function () {
           var B = c.bars, N = B.length, s0 = (dt.sig || [])[dt.sig.length - 1], i = s0 ? barAt(B, s0.t) : -1;
           if (s0 && i >= 0 && N - i <= 400) {
-            var b = B[i], entry = isFinite(s0.entry) && s0.entry > 0 ? s0.entry : b.c, now = B[N - 1].c, ch = (now / entry - 1) * 100, buy = s0.side === 'buy', k = N - 1 - i;
+            var b = B[i], entry = okEntry(s0.entry, b), now = B[N - 1].c, ch = (now / entry - 1) * 100, buy = s0.side === 'buy', k = N - 1 - i;
             zoomTo(c, Math.max(0, i - 30), Math.min(N + 4, i + 12), 4500).then(function () {
               if (cur !== sc) return;
               mark(c, i, buy ? b.l : b.h, '<b>سیگنال ' + (buy ? 'خرید' : 'فروش') + ' ' + esc(iname(sc.id)) + '</b>' +
@@ -1057,12 +1057,15 @@
   /* a trend line the indicator drew: where it starts, which way it runs, what it means (Omid, Dec 15:
      «وقتی یه ترند لاین داری نشون میدی نباید بگی از اینجا شروع شده ترند لاینه؟») */
   function lineAt(c) {
-    var r = c.series && c.series.tv0, G = r && r.pine && r.pine.sc && r.pine.sc.G, B = c.bars, N = B.length, best = null;
+    var r = c.series && c.series.tv0, G = r && r.pine && r.pine.sc && r.pine.sc.G, B = c.bars, N = B.length, best = null, lo = Infinity, hi = -Infinity;
+    for (var q = Math.max(0, N - 300); q < N; q++) { lo = Math.min(lo, B[q].l); hi = Math.max(hi, B[q].h); }
+    var sp = hi - lo;   /* a line drawn in the indicator's own pane (an RSI, an oscillator) is not on the price: skip it */
     (G || []).forEach(function (l) {
       if (!l || !isFinite(l.x1) || !isFinite(l.x2) || !isFinite(l.y1) || !isFinite(l.y2) || l.x2 === l.x1) return;
       var a = l.x1 < l.x2 ? l : { x1: l.x2, y1: l.y2, x2: l.x1, y2: l.y1 }, i1 = barAt(B, a.x1), i2 = barAt(B, a.x2);
       if (i1 < 0 || N - i1 > 260 || i2 - i1 < 6) return;
       if (Math.abs(a.y2 - a.y1) / a.y1 < 0.002) return;   /* a flat level is not a trend line */
+      if (a.y1 < lo - sp || a.y1 > hi + sp || a.y2 < lo - sp || a.y2 > hi + sp) return;
       var sc2 = i2 - i1 + (i2 > N - 40 ? 200 : 0);   /* long lines that still reach the recent candles first */
       if (!best || sc2 > best.s) best = { s: sc2, i1: i1, i2: i2, y1: a.y1, y2: a.y2 };
     });
@@ -1092,11 +1095,13 @@
   /* the viewer's conclusion (Omid, Dec 20: «باید طوری باشه نتیجه گیری کنه مخاطب»): one box that stays on the chart and
      sums up what this indicator's own output says right now: its last signal and how it has done since, where price
      sits against the trend line it drew, and the recent move. A reading of the code's output, not advice */
+  /* the entry an indicator reports is a price only when it sits near its candle; an oscillator's value (an RSI of 33) is not */
+  function okEntry(e, b) { return isFinite(e) && e > 0 && e > b.l * 0.8 && e < b.h * 1.25 ? +e : b.c; }
   function verdict(sc, c, dt) {
     var B = c.bars, N = B.length, now = B[N - 1].c, s = 0, why = [];
     var s0 = (dt.sig || [])[dt.sig.length - 1], i = s0 ? barAt(B, s0.t) : -1, SG = null, LN = null;
     if (s0 && i >= 0 && N - i <= 400) {
-      var e = isFinite(s0.entry) && s0.entry > 0 ? s0.entry : B[i].c, ch = (now / e - 1) * 100, buy = s0.side === 'buy', k = N - 1 - i;
+      var e = okEntry(s0.entry, B[i]), ch = (now / e - 1) * 100, buy = s0.side === 'buy', k = N - 1 - i;
       s += buy ? 1 : -1; if (Math.abs(ch) > 0.5) s += ch > 0 ? 0.5 : -0.5;
       why.push('آخرین سیگنال: <b class="' + (buy ? 'g' : 'r') + '">' + (buy ? 'خرید' : 'فروش') + '</b>، ' + (k ? fn(k, 0) + ' کندل پیش' : 'همین کندل') + '؛ از ورود تا الان <i>' + pct(ch) + '</i>');
       SG = { buy: buy, k: k, e: e, ch: ch, i: i };
@@ -1126,7 +1131,7 @@
     var r = cell.box.getBoundingClientRect(), e = doc.createElement('div'); e.className = 'tvvd ' + V.v;
     e.innerHTML = '<small>جمع‌بندی ' + nm + '</small><strong>' + V.w + '</strong>' + V.why.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '<em>برداشت از خروجی خود اندیکاتور؛ توصیهٔ مالی نیست.</em>';
     if (phone) { e.style.left = (r.left + 8) + 'px'; e.style.right = (doc.documentElement.clientWidth - r.right + 8) + 'px'; e.style.bottom = (doc.documentElement.clientHeight - r.bottom + 34) + 'px'; }
-    else { e.style.left = (r.left + 16) + 'px'; e.style.top = (r.top + 16) + 'px'; e.style.maxWidth = '420px'; }
+    else { e.style.left = (r.left + 16) + 'px'; e.style.top = (r.top + 84) + 'px'; e.style.maxWidth = '400px'; }   /* under the chart's legend rows
     doc.body.appendChild(e);
   }
   function verdictBoth(sc, c, dt) {
@@ -1140,12 +1145,11 @@
   function pnVerdict(sc, c, V) {
     if (!PN || cur !== sc) return;
     var B = c.bars, N = B.length, n0 = Math.max(0, N - 90), sg = V.sg, ln = V.ln, R = [];
-    R.push(['قیمت الان', '<i>' + px(V.now) + '</i>']);
-    if (sg) { R.push(['آخرین سیگنال', '<b class="' + (sg.buy ? 'g' : 'r') + '">' + (sg.buy ? 'خرید' : 'فروش') + '</b> · ' + (sg.k ? fn(sg.k, 0) + ' کندل پیش' : 'همین کندل')]); R.push(['از ورود (' + '<i>' + px(sg.e) + '</i>) تا الان', '<b class="' + (sg.ch >= 0 ? 'g' : 'r') + '"><i>' + pct(sg.ch) + '</i></b>']); }
-    if (ln) R.push(['خط روند ' + (ln.up ? 'صعودی' : 'نزولی'), 'قیمت ' + (ln.above ? '<b class="g">بالای</b>' : '<b class="r">زیر</b>') + ' خط · <i>' + px(ln.lv) + '</i>']);
+    if (sg) { R.push(['آخرین سیگنال', '<b class="' + (sg.buy ? 'g' : 'r') + '">' + (sg.buy ? 'خرید' : 'فروش') + '</b>، ' + (sg.k ? fn(sg.k, 0) + ' کندل پیش' : 'همین کندل')]); R.push(['از ورود تا الان', '<b class="' + (sg.ch >= 0 ? 'g' : 'r') + '"><i>' + pct(sg.ch) + '</i></b>']); }
+    if (ln) R.push(['خط روند ' + (ln.up ? 'صعودی' : 'نزولی'), 'قیمت ' + (ln.above ? '<b class="g">بالای خط</b>' : '<b class="r">زیر خط</b>')]);
     if (V.m != null) R.push(['۲۰ کندل اخیر', '<b class="' + (V.m >= 0 ? 'g' : 'r') + '"><i>' + pct(V.m) + '</i></b>']);
-    var h = '<div class="cd pvd ' + V.v + '"><span class="cd-k">اندیکاتور کانال · ' + esc(iname(sc.id)) + '</span><h2>' + esc(sc.sym.n) + ' · ' + esc(TFN[sc.tf]) + '</h2>' +
-      '<div class="pvd-v">' + V.w + '</div><canvas class="pvd-c" width="720" height="300"></canvas>' +
+    var h = '<div class="cd pvd ' + V.v + '"><span class="cd-k">اندیکاتور کانال: ' + esc(iname(sc.id)) + '</span><h2>' + esc(sc.sym.n) + '، ' + esc(TFN[sc.tf]) + '</h2>' +
+      '<div class="pvd-v">' + V.w + '</div><canvas class="pvd-c" width="720" height="260"></canvas>' +
       '<div class="pvd-r">' + R.map(function (r) { return '<div><small>' + r[0] + '</small><span>' + r[1] + '</span></div>'; }).join('') + '</div>' +
       '<p class="pvd-n">برداشت از خروجی خود اندیکاتور؛ توصیهٔ مالی نیست.</p></div>';
     var box = $('pnCard'); box.classList.remove('mv'); box.innerHTML = h; pnSig = ''; pnShape = '';
