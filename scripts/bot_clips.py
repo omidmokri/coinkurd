@@ -135,6 +135,36 @@ def from_source(url):
     return None
 
 
+def prepare(vid):
+    """-> (video bytes, {duration, width, height}). X serves fragmented mp4, whose length Telegram cannot read
+    (the post then shows 0:00 and no picture); a lossless remux with the index up front fixes that."""
+    import shutil
+    import subprocess
+    import tempfile
+    if not (shutil.which("ffmpeg") and shutil.which("ffprobe")):
+        return vid, {}
+    with tempfile.TemporaryDirectory() as d:
+        a, b = os.path.join(d, "in.mp4"), os.path.join(d, "out.mp4")
+        open(a, "wb").write(vid)
+        try:
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", a, "-c", "copy", "-movflags", "+faststart", b],
+                           check=True, timeout=180)
+            out = open(b, "rb").read()
+            pr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                 "stream=width,height:format=duration", "-of", "json", b],
+                                capture_output=True, text=True, timeout=60)
+            import json
+            j = json.loads(pr.stdout or "{}")
+            st = (j.get("streams") or [{}])[0]
+            meta = {"duration": int(float((j.get("format") or {}).get("duration") or 0)) or None,
+                    "width": st.get("width"), "height": st.get("height")}
+            if len(out) > 10_000 and len(out) <= MAX_BYTES:
+                return out, {k: v for k, v in meta.items() if v}
+        except Exception as ex:
+            log.info("video remux failed: %s", ex)
+    return vid, {}
+
+
 def post_one(p, src, send_fn, channel):
     """-> "posted", "retry" (try again later) or "skip" (never)"""
     if len(p["text"]) < 25:
@@ -153,7 +183,8 @@ def post_one(p, src, send_fn, channel):
         if not vid:
             log.info("clip %s/%s: video not downloadable", src, p["id"])
             return "retry"
-        r = send_fn(channel, body, video=vid)
+        vid, meta = prepare(vid)
+        r = send_fn(channel, body, video=vid, **meta)
         how = "uploaded"
     log.info("clip %s/%s -> %s", src, p["id"], how if r.get("ok") else r.get("description"))
     return "posted" if r.get("ok") else "retry"
