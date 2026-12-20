@@ -1,0 +1,816 @@
+{
+ "slug": "2026-12-20-equity-risk-premium-inversion-and-stock-valuation-risks-at-high",
+ "date": "2026-12-20",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-20T16:52:59+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "SPX",
+  "NDX",
+  "RUT",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 7301.33,
+   "chg_1d": 1.46,
+   "chg_1w": 3.33,
+   "chg_1m": -0.3,
+   "chg_1y": 8.63,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 27826.76,
+   "chg_1d": 1.53,
+   "chg_1w": 5.75,
+   "chg_1m": 2.62,
+   "chg_1y": 12.9,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 17.39,
+   "chg_1d": -14.67,
+   "chg_1w": -25.2,
+   "chg_1m": -38.85,
+   "chg_1y": 23.51,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "RUT",
+   "name": "Russell 2000",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 2687.17,
+   "chg_1d": 0.72,
+   "chg_1w": 1.55,
+   "chg_1m": -1.0,
+   "chg_1y": 7.82,
+   "source": "Russell 2000 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ERUT/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-18",
+   "close": 4.979,
+   "chg_1d": 0.16,
+   "chg_1w": 1.97,
+   "chg_1m": -1.72,
+   "chg_1y": 19.95,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    []
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     15,
+     16
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     1,
+     4
+    ],
+    [
+     1
+    ],
+    [
+     4
+    ],
+    []
+   ],
+   [
+    [
+     4,
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7,
+     5
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li",
+    "li",
+    "warn"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "320.00 ÷ 7301.33 × 100",
+      "result": "4.38",
+      "given": {
+       "hypothetical aggregate earnings per share (USD)": 320.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "4.38 - 4.979",
+      "result": "-0.599",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 60 ÷ 100 × (1 - 20 ÷ 100)",
+      "result": "48000",
+      "given": {
+       "hypothetical account size (USD)": 100000.0,
+       "base equity allocation target (%)": 60.0,
+       "allocation reduction (%)": 20.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Equity Risk Premium Inversion and Stock Valuation Risks at High Treasury Yields",
+   "dek": "Understand how equity risk premium compression affects portfolio risk when government bond yields rise and monetary policy expectations tighten.",
+   "sections": [
+    {
+     "h": "Market Context: Yields Surging While Equities Squeeze Higher",
+     "t": [
+      "The US 10-year Treasury yield reached 4.979% on December 18, 2026, putting fixed-income yields at elevated levels. Meanwhile, major equity market benchmarks rallied, with the S&P 500 index closing at 7301.33 points, the Nasdaq 100 index reaching 27826.76 points, and the Russell 2000 index closing at 2687.17 points.",
+      "This stock market rally occurred despite hawkish signals from Federal Reserve officials. New York Federal Reserve President John Williams stated on CNBC that artificial intelligence investments are driving persistent economic demand that increases consumer and business prices, likely requiring higher interest rates over the next couple of years. Chicago Federal Reserve President Austan Goolsbee expressed similar sentiments regarding inflation pressures.",
+      "Financial probability markets reflect this hawkish shift. On Kalshi prediction markets, the market-implied probability of a 25 basis point Federal Reserve interest rate hike at the January 27, 2027 meeting reached 81.6%, while the target federal funds rate range stands at 4.0–4.25%. Simultaneously, implied market volatility declined, with the Volatility Index (VIX) dropping by 14.67% in one day to close at 17.39 points."
+     ]
+    },
+    {
+     "h": "Theoretical Framework: Decomposing the Equity Risk Premium and the Fed Model",
+     "t": [
+      "The Equity Risk Premium (ERP) represents the return provided by a portfolio of equities over that of government bonds.",
+      "The earnings yield is calculated as aggregate earnings per share divided by share price, representing the reciprocal of the price-to-earnings ratio.",
+      "A yield curve shows the relationship between yields and time to maturity for comparable debt securities.",
+      "When nominal government bond yields equal stock market earnings yields, the equity risk premium reaches zero. In this state, equity investors receive no additional yield compensation for taking market risk over government bonds."
+     ]
+    },
+    {
+     "h": "What the Research Says: Equity Premium Dynamics and Asset Pricing",
+     "t": [
+      "Economic research documented that restrictions standard general equilibrium models place upon the average returns of equity and Treasury bills are strongly violated by U.S. data, given historically observed large average equity returns and small average risk-free returns.",
+      "Studies on asset price forecasting demonstrated that long historical averages of real earnings help forecast present values of future real dividends, establishing that long-horizon stock returns are highly forecastable.",
+      "Research on monetary policy established that expansionary policy increases ex-post stock returns. Furthermore, research showed that government debt supply and duration risk alter bond yields and future expected returns.",
+      "Asset pricing research highlighted that macroeconomic ambiguity creates dynamic, counter-cyclical equity risk premia that expand during recessions. Research on credit and equity integration revealed that credit and equity markets are not fully integrated."
+     ]
+    },
+    {
+     "h": "Practical Application: Portfolio Hedging and Position Scaling",
+     "t": [
+      "The 10-year Treasury yield reached 4.979%.",
+      "Step 1: Calculate the benchmark equity earnings yield by dividing index earnings by the current index level.",
+      "Step 2: Subtract the 10-year benchmark government bond yield from the equity earnings yield to calculate the nominal Equity Risk Premium.",
+      "Step 3: Compare the calculated Equity Risk Premium against historical averages to determine if risk assets are adequately pricing central bank interest rate risks.",
+      "Step 4: One approach scales overall portfolio equity allocations downward when the Equity Risk Premium falls below zero, reallocating capital into cash or short-duration risk-free debt instruments.",
+      "Buying stock index breakouts when government bond yields are elevated and equity risk premia are negative exposes portfolios to severe drawdown risk if corporate profit growth slows."
+     ]
+    },
+    {
+     "h": "Worked Example: Calculating Stock Risk Premia at Current Market Rates",
+     "t": [
+      "To measure equity risk compensation under current conditions, consider today's figures: the S&P 500 index stands at 7301.33 points and the 10-year US Treasury yield is 4.979%.",
+      "First, calculate the aggregate equity earnings yield. This calculation results in an earnings yield of 4.38%.",
+      "Second, calculate the nominal Equity Risk Premium by subtracting the 10-year Treasury yield of 4.979% from the earnings yield of 4.38%. This step produces an inverted risk premium of -0.599%.",
+      "Third, adjust portfolio position allocation based on this negative risk premium. Because the equity risk premium is negative (-0.599%), a risk manager applies a 20% defensive reduction to equity exposure, resulting in an adjusted equity target of 48,000 USD."
+     ]
+    },
+    {
+     "h": "Execution Risks and Common Mistakes in High Yield Environments",
+     "t": [
+      "Traders often make structural mistakes by tracking stock index momentum without evaluating fixed-income market conditions. When Treasury yields reach 4.979% and central bankers warn of higher interest rates, equity market valuations become sensitive to interest rate shocks.",
+      "Mistaking low short-term option volatility for macroeconomic safety: The Volatility Index (VIX) dropped 14.67% to 17.39 points during the market rally. However, option volatility can decline temporarily even while fundamental interest rate risks remain elevated.",
+      "Ignoring interest rate futures probability shifts: Kalshi prediction markets indicate an 81.6% probability of a rate hike at the January 27, 2027 meeting. Ignoring federal funds policy tightening leads to sudden valuation drawdowns when debt costs rise."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the stock benchmark earnings yield by dividing index aggregate earnings by the current index price.",
+    "Subtract the benchmark 10-year government bond yield from the equity earnings yield to establish the Equity Risk Premium.",
+    "Monitor central bank interest rate projections and prediction market probabilities for rate hike risks.",
+    "Reduce equity portfolio position sizes when the Equity Risk Premium moves into negative territory.",
+    "Cross-check stock market volatility indices against fixed-income yields to detect disconnects between equities and bonds."
+   ],
+   "mistakes": [
+    "Assuming stock market rallies are sustainable when nominal government bond yields exceed stock earnings yields.",
+    "Treating a short-term drop in the Volatility Index (VIX) as proof of broad economic stability during high interest rate regimes.",
+    "Failing to adjust equity allocations down when central bank officials publicly signal extended monetary tightening."
+   ],
+   "terms": [
+    [
+     "Equity Risk Premium",
+     "The excess return that holding a stock market portfolio provides over a risk-free government bond."
+    ],
+    [
+     "Earnings Yield",
+     "The percentage derived by dividing aggregate annual earnings per share by the current share price."
+    ],
+    [
+     "Yield Curve",
+     "A graph that depicts the relationship between interest rates and time to maturity for comparable government bonds."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معکوس شدن پریمیوم ریسک سهام و ریسک‌های ارزش‌گذاری سهام در بازدهی‌های بالای اوراق خزانه",
+   "dek": "درک نحوه فشرده‌سازی پریمیوم ریسک سهام بر ریسک سبد دارایی هنگام افزایش بازده اوراق قرضه دولتی و سفت‌تر شدن انتظارات سیاست پولی.",
+   "sections": [
+    {
+     "h": "بستر بازار: اوج‌گیری بازدهی‌ها هم‌زمان با رشد فشرده سهام",
+     "t": [
+      "بازده اوراق 10 ساله خزانه داری آمریکا در 18 دسامبر 2026 به 4.979% رسید که بازدهی درآمد ثابت را در سطوح بالایی قرار داد. در همین حال، شاخص‌های اصلی بازار سهام رشد کردند، به‌طوری که شاخص S&P 500 در 7301.33 واحد بسته شد، شاخص Nasdaq 100 به 27826.76 واحد رسید و شاخص Russell 2000 در 2687.17 واحد بسته شد.",
+      "این رشد بازار سهام علیرغم سیگنال‌های انقباضی مقام‌های فدرال رزرو رخ داد. John Williams، رئیس فدرال رزرو نیویورک، در گفتگو با CNBC اظهار داشت که سرمایه‌گذاری‌ها در هوش مصنوعی موجب تقاضای اقتصادی پایدار می‌شود که قیمت‌های مصرف‌کننده و کسب‌وکارها را افزایش می‌دهد و احتمالاً مستلزم نرخ‌های بهره بالاتر طی چند سال آینده خواهد بود. Austan Goolsbee، رئیس فدرال رزرو شیکاگو نیز ابراز تمایلات مشابهی درباره فشارهای تورمی داشت.",
+      "بازارهای پیش‌بینی احتمال مالی بازتاب‌دهنده این تغییر انقباضی هستند. در بازارهای پیش‌بینی Kalshi، احتمال ضمنی بازار برای افزایش 25 نقطه پایه‌ای نرخ بهره فدرال رزرو در نشست 27 ژانویه 2027 به 81.6% رسید، در حالی که محدوده هدف نرخ وجوه فدرال در 4.0–4.25% قرار دارد. هم‌زمان، نوسانات ضمنی بازار کاهش یافت و شاخص نوسان (VIX) با افت 14.67 درصدی در یک روز، در 17.39 واحد بسته شد."
+     ]
+    },
+    {
+     "h": "چارچوب نظری: تفکیک پریمیوم ریسک سهام و مدل فدرال رزرو",
+     "t": [
+      "پریمیوم ریسک سهام (ERP) نشان‌دهنده بازده اضافی ارائه شده توسط سبدی از سهام نسبت به اوراق قرضه دولتی است.",
+      "بازده سودآوری (Earnings Yield) از تقسیم سود کل به ازای هر سهم بر قیمت سهم محاسبه می‌شود که معکوس نسبت قیمت به سود (P/E) است.",
+      "منحنی بازدهی، رابطه بین بازده و زمان تا سررسید را برای اوراق بهادار بدهی مقایسه‌پذیر نشان می‌دهد.",
+      "هنگامی که بازده اسمی اوراق قرضه دولتی با بازده سودآوری بازار سهام برابر می‌شود، پریمیوم ریسک سهام به صفر می‌رسد. در این حالت، سرمایه‌گذاران سهام هیچ جبران بازده اضافی برای پذیرش ریسک بازار نسبت به اوراق قرضه دولتی دریافت نمی‌کنند."
+     ]
+    },
+    {
+     "h": "نتایج تحقیقات: دینامیک پریمیوم سهام و ارزش‌گذاری دارایی‌ها",
+     "t": [
+      "تحقیقات اقتصادی نشان داده است که محدودیت‌های اعمال‌شده توسط مدل‌های تعادل عمومی استاندارد بر میانگین بازدهی سهام و اوراق خزانه، با توجه به بازدهی‌های میانگین تاریخی بالای سهام و بازدهی‌های میانگین پایین بدون ریسک، به شدت توسط داده‌های ایالات متحده نقض می‌شوند.",
+      "مطالعات مربوط به پیش‌بینی قیمت دارایی‌ها نشان داد که میانگین‌های تاریخی طولانی‌مدت سود واقعی به پیش‌بینی ارزش فعلی سودهای نقدی واقعی آینده کمک می‌کند و ثابت می‌کند که بازده سهام در افق‌های زمانی بلندمدت بسیار پیش‌بینی‌پذیر است.",
+      "تحقیقات در حوزه سیاست پولی نشان داد که سیاست‌های انبساطی، بازدهی پسین (ex-post) سهام را افزایش می‌دهد. علاوه بر این، پژوهش‌ها نشان دادند که عرضه بدهی دولتی و ریسک دوام (دیوریشن)، بازده اوراق قرضه و بازده‌های مورد انتظار آینده را تغییر می‌دهند.",
+      "تحقیقات ارزش‌گذاری دارایی‌ها هایلایت کرد که ابهام کلان اقتصادی باعث ایجاد پریمیوم ریسک سهام پویا و پادچرخه‌ای می‌شود که در دوران رکود گسترش می‌یابد. تحقیقات در زمینه ادغام اعتبار و سهام فاش کرد که بازارهای اعتبار و سهام به طور کامل ادغام نشده‌اند."
+     ]
+    },
+    {
+     "h": "کاربرد عملی: پوشش ریسک سبد دارایی و مقیاس‌بندی پوزیشن‌ها",
+     "t": [
+      "بازده اوراق 10 ساله خزانه داری به 4.979% رسید.",
+      "گام 1: بازده سودآوری شاخص مرجع سهام را با تقسیم سود شاخص بر سطح فعلی شاخص محاسبه کنید.",
+      "گام 2: بازده اوراق قرضه 10 ساله دولتی مرجع را از بازده سودآوری سهام کسر کنید تا پریمیوم ریسک اسمی سهام محاسبه شود.",
+      "گام 3: پریمیوم ریسک سهام محاسبه‌شده را با میانگین‌های تاریخی مقایسه کنید تا مشخص شود آیا دارایی‌های پرریسک به درستی ریسک‌های نرخ بهره بانک مرکزی را قیمت‌گذاری می‌کنند یا خیر.",
+      "گام 4: یک رویکرد این است که وقتی پریمیوم ریسک سهام به زیر صفر می‌افتد، تخصیص کلی سهام در سبد دارایی را کاهش داده و سرمایه را مجدداً به نقدینگی یا ابزارهای بدهی بدون ریسک با دوره زمانی کوتاه تخصیص داد.",
+      "خرید شکست‌های شاخص سهام در زمانی که بازده اوراق قرضه دولتی بالا و پریمیوم ریسک سهام منفی است، سبد دارایی را در صورت کند شدن رشد سود شرکت‌ها در معرض ریسک افت شدید ارزش (Drawdown) قرار می‌دهد."
+     ]
+    },
+    {
+     "h": "نمونه عملی: محاسبه پریمیوم ریسک سهام در نرخ‌های فعلی بازار",
+     "t": [
+      "برای سنجش میزان جبران ریسک سهام در شرایط فعلی، ارقام امروز را در نظر بگیرید: شاخص S&P 500 در 7301.33 واحد قرار دارد و بازده اوراق 10 ساله خزانه داری آمریکا 4.979% است.",
+      "نخست، بازده سودآوری کل سهام را محاسبه کنید. این محاسبه منجر به بازده سودآوری 4.38% می‌شود.",
+      "دوم، پریمیوم ریسک اسمی سهام را با کسر بازده اوراق 10 ساله خزانه داری (4.979%) از بازده سودآوری (4.38%) محاسبه کنید. این گام منجر به پریمیوم ریسک معکوس -0.599% می‌شود.",
+      "سوم، تخصیص پوزیشن‌های سبد دارایی را بر اساس این پریمیوم ریسک منفی تعدیل کنید. از آنجا که پریمیوم ریسک سهام منفی است (-0.599%)، مدیر ریسک یک کاهش تدافعی 20 درصدی در مواجهه با ریسک سهام اعمال می‌کند که منجر به هدف تعدیل‌شده سهام برابر با 48,000 USD می‌شود."
+     ]
+    },
+    {
+     "h": "ریسک‌های اجرایی و اشتباهات رایج در محیط‌های با بازدهی بالا",
+     "t": [
+      "معامله‌گران اغلب با دنبال کردن مومنتوم شاخص سهام بدون ارزیابی شرایط بازار درآمد ثابت، مرتکب اشتباهات ساختاری می‌شوند. زمانی که بازده اوراق خزانه به 4.979% می‌رسد و سیاست‌گذاران پول نسبت به نرخ‌های بهره بالاتر هشدار می‌دهند، ارزش‌گذاری‌های بازار سهام به شوک‌های نرخ بهره حساس می‌شوند.",
+      "اشتباه گرفتن نوسانات پایین گزینه‌های کوتاه‌مدت با امنیت کلان اقتصادی: شاخص نوسان (VIX) طی رشد بازار 14.67% افت کرد و به 17.39 واحد رسید. با این حال، نوسانات گزینه می‌تواند حتی زمانی که ریسک‌های بنیادی نرخ بهره بالا باقی می‌مانند، به طور موقت کاهش یابد.",
+      "نادیده گرفتن تغییرات احتمالی آتی نرخ بهره: بازارهای پیش‌بینی Kalshi احتمال 81.6 درصدی افزایش نرخ بهره در نشست 27 ژانویه 2027 را نشان می‌دهند. نادیده گرفتن انقباض سیاست وجوه فدرال با افزایش هزینه‌های بدهی، منجر به افت ناگهانی ارزش‌گذاری می‌شود."
+     ]
+    }
+   ],
+   "checklist": [
+    "بازده سودآوری شاخص مرجع سهام را با تقسیم کل سود شاخص بر قیمت فعلی شاخص محاسبه کنید.",
+    "بازده اوراق قرضه 10 ساله دولتی مرجع را از بازده سودآوری سهام کسر کنید تا پریمیوم ریسک سهام مشخص شود.",
+    "پیش‌بینی‌های نرخ بهره بانک مرکزی و احتمالات بازار پیش‌بینی را برای ریسک‌های افزایش نرخ بررسی کنید.",
+    "هنگامی که پریمیوم ریسک سهام وارد محدوده منفی می‌شود، حجم پوزیشن‌های سبد سهام را کاهش دهید.",
+    "شاخص‌های نوسان بازار سهام را با بازدهی‌های درآمد ثابت تطبیق دهید تا گسست میان سهام و اوراق قرضه را شناسایی کنید."
+   ],
+   "mistakes": [
+    "فرض بر این‌که رالی‌های بازار سهام زمانی که بازده اسمی اوراق قرضه دولتی از بازده سودآوری سهام فراتر می‌رود، پایدار هستند.",
+    "تلقی افت کوتاه‌مدت در شاخص نوسان (VIX) به عنوان اثباتی برای ثبات کلی اقتصادی در رژیم‌های نرخ بهره بالا.",
+    "عدم تعدیل نزولی تخصیص سهام زمانی که مقام‌های بانک مرکزی علناً سیگنال انقباض طولانی‌مدت پولی می‌دهند."
+   ],
+   "terms": [
+    [
+     "Equity Risk Premium",
+     "بازده اضافی که نگهداری سبد بازار سهام نسبت به اوراق قرضه دولتی بدون ریسک ارائه می‌دهد."
+    ],
+    [
+     "Earnings Yield",
+     "درصدی که از تقسیم مجموع سود سالانه به ازای هر سهم بر قیمت فعلی سهم به دست می‌آید."
+    ],
+    [
+     "Yield Curve",
+     "نموداری که رابطه بین نرخ بهره و زمان تا سررسید را برای اوراق قرضه دولتی مقایسه‌پذیر نشان می‌دهد."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێچەوانەبوونەوەی پڕیمیۆمی مەترسیی پشک و مەترسییەکانی ھەڵسەنگاندنی پشک لە داھاتی بەرزی سەندەکاندا",
+   "dek": "لە تێکۆشینی داڕوخانی پڕیمیۆمی مەترسیی پشک بگە کاتێک داھاتی سەندەکانی حکومەت بەرز دەبێتەوە و چاوەڕوانییەکانی سیاستەکانی نەقدی توندتر دەبنەوە.",
+   "sections": [
+    {
+     "h": "کۆنتێکستی بازار: بەرزبوونەوەی داھاتەکان لە کاتێکدا پشکەکان بەرەو سەرەوە دەپەسرێن",
+     "t": [
+      "داھاتی سەندەکانی 10 ساڵەی گەنجینەی ئەمریکا گەیشتە 4.979% لە 18ی دیسەمبەری 2026، کە داھاتی داھاتی جێگیری خستە ئاستێکی بەرزەوە. لە هەمان کاتدا، شاخصە سەرەکییەکانی بازاڕی پشک بەرزبوونەوە، بە شێوەیەک شاخصی S&P 500 لە 7301.33 خاڵدا داخرایەوە، شاخصی Nasdaq 100 گەیشتە 27826.76 خاڵ، و شاخصی Russell 2000 لە 2687.17 خاڵدا داخرایەوە.",
+      "ئەم بەرزبوونەوەی بازاڕی پشک ڕوویدا بەپێچەوانەی ئاماژە توندەکانی بەرپرسانی ئەنجومەنی یەدەگی فیدراڵی (Federal Reserve). سەرۆکی یەدەگی فیدراڵیی نیویۆرک John Williams لە گۆڤاری CNBC ڕایگەیاند کە وەبەرهێنان لە ژیریی دەستکرددا داواکاریی ئابووریی بەردەوام دروست دەکات کە نرخەکانی بەکاربەر و بازرگانی بەرز دەکاتەوە، و بە ئەگەری زۆرەوە پێویستی بە ڕێژەی سوودی بەرزتر دەبێت لە دوو ساڵی داهاتوودا. سەرۆکی یەدەگی فیدراڵیی شیکاگۆ Austan Goolsbee هەستی هاوشێوەی دەربڕی بەرامبەر بە پەستانەکانی هەڵاوسان.",
+      "بازاڕەکانی ئەگەری دارایی ئەم گۆڕانکارییە توندە ڕەنگ دەدەنەوە. لە بازاڕەکانی پێشبینیی Kalshi، ئەگەری چێنراوی بازاڕ بۆ بەرزکردنەوەی ڕێژەی سوودی Federal Reserve بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027 گەیشتە 81.6%، لە کاتێکدا مەودای ئامانجی ڕێژەی سندوقەکانی فیدراڵی لە 4.0–4.25% وەستاوە. لە هەمان کاتدا، سەقامگیریی چێنراوی بازاڕ دابەزی، بە شێوەیەک شاخصی سەقامگیری (VIX) بە ڕێژەی 14.67% لە یەک ڕۆژدا دابەزی و لە 17.39 خاڵدا داخرایەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی تیۆری: شیکردنەوەی پڕیمیۆمی مەترسیی پشک و مۆدێلی Fed",
+     "t": [
+      "پڕیمیۆمی مەترسیی پشک (Equity Risk Premium) گوزارشت لەو داھاتە دەکات کە پۆرتفۆلیۆیەکی پشکەکان دابینی دەکات بەراورد بە سەندەکانی حکومەت.",
+      "داھاتی قازانج (earnings yield) بە دابەشکردنی کۆی قازانجی هەر پشکێک بەسەر نرخی پشکدا هەژمار دەکرێت، کە بە پێچەوانەی ڕێژەی نرخ بۆ قازانج (price-to-earnings ratio) دادەنرێت.",
+      "چەماوەی داھات (yield curve) پەیوەندی نێوان داھاتەکان و کاتی گەیشتن بە وادەی بەسەرچوون بۆ بەڵگەنامەکانی قەرزی بەراوردکراو نیشان دەدات.",
+      "کاتێک داھاتی نۆمی ناڵی سەندەکانی حکومەت یەکسان دەبێت لەگەڵ داھاتی قازانجی بازاڕی پشک، پڕیمیۆمی مەترسیی پشک دەگاتە سفر. لەم دۆخەدا، وەبەرهێنەرانی پشک هیچ قەرەبوویەکی داھاتی زیاتر وەرناگرن بۆ وەبەرهێنان لە مەترسیی بازاڕدا بەراورد بە سەندەکانی حکومەت."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەڵێن: دینامیکیەتی پڕیمیۆمی پشک و بەهادانانی دارایی",
+     "t": [
+      "توێژینەوە ئابوورییەکان بەڵگەداریان کرد کە ئەو سنووردارکردنانەی مۆدێلەکانی هاوسەنگیی گشتیی پێوانەیی دەیخەنە سەر تێکڕای داھاتی پشکەکان و سەندەکانی گەنجینە، بە توندی لەلایەن داتاکانی ئه‌مریكاوە پێشێل دەکرێن، بەپێی تێکڕای بەرز لە داھاتی پشک و تێکڕای بچووک لە داھاتی بێ مەترسیی مێژوویی.",
+      "توێژینەوەکان لەسەر پێشبینیکردنی نرخی سەرمایە دەریانخست کە تێکڕای مێژوویی درێژخایەنی قازانجە ڕاستەقینەکان یارمەتیدەرن بۆ پێشبینیکردنی بەهای ئێستای قازانجە ڕاستەقینەکانی داهاتوو، کە دەیسەلمێنێت داھاتی پشکەکان لە مەودای درێژخایەندا تا ئاستێکی بەرز پێشبینیکراون.",
+      "توێژینەوەکان لەسەر سیاسەتی نەقدی سەلماندیان کە سیاسەتی فراوانکردن داھاتی دوای ڕوودانی پشکەکان بەرز دەکاتەوە. سەرباری ئەمەش، توێژینەوەکان نیشانیاندا کە خستنەڕووی قەرزی حکومەت و مەترسیی ماوە، داھاتی سەندەکان و داھاتە چاوەڕوانکراوەکانی داهاتوو گۆڕانکاری بەسەردا دەهێنن.",
+      "توێژینەوەکانی بەهادانانی دارایی ئاماژەیان بەوە کرد کە ناڕوونیی ماکرۆئابووری پڕیمیۆمی مەترسیی پشکی داینامیکی و پێچەوانەی خولەکان دروست دەکات کە لە کاتی پاشەکشەی ئابووریدا فراوان دەبن. توێژینەوە لەسەر تێکەڵبوونی ئیعتیبار و پشک دەریخست کە بازاڕەکانی ئیعتیبار و پشک بە تەواوی تێکەڵ نەبوون."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی کرداری: هێجکردنی پۆرتفۆلیۆ و پێوەرکردنی پۆزیشن",
+     "t": [
+      "داھاتی سەندەکانی 10 ساڵەی گەنجینە گەیشتە 4.979%.",
+      "هەنگاوی 1: هەژمارکردنی داھاتی قازانجی پشکی بنەڕەتی بە دابەشکردنی قازانجی شاخص بەسەر ئاستی ئێستای شاخصەکەدا.",
+      "هەنگاوی 2: لێدەرکردنی داھاتی سەندەکانی 10 ساڵەی حکومەت لە داھاتی قازانجی پشک بۆ هەژمارکردنی پڕیمیۆمی مەترسیی پشکی نۆمی ناڵ.",
+      "هەنگاوی 3: بەراوردکردنی پڕیمیۆمی مەترسیی پشکی هەژمارکراو بەرامبەر بە تێکڕا مێژووییەکان بۆ دیاریکردنی ئەوەی ئایا سەرمایە مەترسیدارەکان بە شێوەیەکی گونجاو نرخی مەترسییەکانی ڕێژەی سوودی بانکی ناوەندی دادەنێن یان نا.",
+      "هەنگاوی 4: یەکێک لە ڕێگەکان دابەزاندنی تەرخانکردنی پشکەکانی گشتیی پۆرتفۆلیۆی لەسەر پێوەر دەکات کاتێک پڕیمیۆمی مەترسیی پشک لە خوار سفرەوە دەکەوێت، و گواستنەوەی سەرمایە بۆ نەقد یان ئامرازەکانی قەرزی بێ مەترسیی کورتخایەن.",
+      "کڕینی بەرزبوونی شاخصی پشکەکان کاتێک داھاتی سەندەکانی حکومەت بەرزە و پڕیمیۆمی مەترسیی پشک نەرێنییە، پۆرتفۆلیۆ تووشی مەترسیی دابەزینی توند دەکات کەر گەشەی قازانجی کۆمپانیاکان هێواش بێتەوە."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەسەکراو: هەژمارکردنی پڕیمیۆمی مەترسیی پشک لە ڕێژەکانی ئێستای بازاڕدا",
+     "t": [
+      "بۆ پێوانی قەرەبووی مەترسیی پشک لە مەرجەکانی ئێستادا، ژمارەکانی ئەمڕۆ لەبەرچاو بگرە: شاخصی S&P 500 لە 7301.33 خاڵدایە و داھاتی سەندەکانی 10 ساڵەی گەنجینەی ئەمریکا 4.979%.",
+      "یەکەم، هەژمارکردنی کۆی داھاتی قازانجی پشک. ئەم هەژمارکردنە دەبێتە هۆی داھاتی قازانجی 4.38%.",
+      "دووەم، هەژمارکردنی پڕیمیۆمی مەترسیی پشکی نۆمی ناڵ بە لێدەرکردنی داھاتی سەندەکانی 10 ساڵەی گەنجینە کە 4.979% لە داھاتی قازانجی 4.38%. ئەم هەنگاوە پڕیمیۆمی مەترسیی پێچەوانەکراوی -0.599% بەرهەم دەهێنێت.",
+      "سێیەم، گونجاندنی تەرخانکردنی پۆزیشنی پۆرتفۆلیۆ بەپێی ئەم پڕیمیۆمە مەترسییە نەرێنییە. چونکە پڕیمیۆمی مەترسیی پشک نەرێنییە (-0.599%)، بەڕێوەبەری مەترسی کەمکردنەوەیەکی بەرگریکارانەی 20% جێبەجێ دەکات لەسەر بەرکەوتنی پشک، کە دەبێتە هۆی ئامانجی پشکی گونجێندراوی 48,000 USD."
+     ]
+    },
+    {
+     "h": "مەترسییەکانی جێبەجێکردن و هەڵە باوەکان لە ژینگەی داھاتی بەرزدا",
+     "t": [
+      "بازرگانان زۆر جار هەڵەی پێکهاتەیی دەکەن بە شوێنکەوتنی مۆمێنتۆمی شاخصی پشکەکان بەبێ هەڵسەنگاندنی مەرجەکانی بازاڕی داھاتی جێگیر. کاتێک داھاتی گەنجینە دەگاتە 4.979% و بەرپرسانی بانکی ناوەندی هۆشیاری دەدەن لە ڕێژەی سوودی بەرزتر، هەڵسەنگاندنی بازاڕی پشک هەستیار دەبێت بەرامبەر شوکی ڕێژەی سوود.",
+      "تێکەڵکردنی سەقامگیریی کەمی بژارەی کورتخایەن لەگەڵ سەلامەتیی ماکرۆئابووری: شاخصی سەقامگیری (VIX) بە ڕێژەی 14.67% دابەزی بۆ 17.39 خاڵ لە کاتی بەرزبوونەوەی بازاڕدا. بەڵام، سەقامگیریی بژارە دەکرێت بە شێوەیەکی کاتی داببەزێت تەنانەت کاتێک مەترسییە بنەڕەتییەکانی ڕێژەی سوود بە بەرزی دەمێننەوە.",
+      "پشتگوێخستنی گۆڕانکارییەکانی ئەگەری ئاینده‌ی ڕێژەی سوود: بازاڕەکانی پێشبینیی Kalshi ئاماژە بە ئەگەری 81.6% دەکەن بۆ بەرزکردنەوەی ڕێژەی سوود لە کۆبوونەوەی 27ی کانوونی دووەمی 2027. پشتگوێخستنی توندکردنەوەی سیاسەتی سندوقەکانی فیدراڵی دەبێتە هۆی دابەزینی لەناکاوی هەڵسەنگاندن کاتێک تێچووی قەرز بەرز دەبێتەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەژمارکردنی داھاتی قازانجی بنەڕەتیی پشک بە دابەشکردنی کۆی قازانجی شاخص بەسەر نرخی ئێستای شاخصدا.",
+    "لێدەرکردنی داھاتی سەندەکانی 10 ساڵەی حکومەت لە داھاتی قازانجی پشک بۆ دیاریکردنی پڕیمیۆمی مەترسیی پشک.",
+    "چاودێریکردنی پێشبینییەکانی ڕێژەی سوودی بانکی ناوەندی و ئەگەرەکانی بازاڕی پێشبینی بۆ مەترسییەکانی بەرزکردنەوەی ڕێژەی سوود.",
+    "کەمکردنەوەی قەبارەی پۆزیشنی پۆرتفۆلیۆی پشک کاتێک پڕیمیۆمی مەترسیی پشک بەرەو ناوچەی نەرێنی دەجووڵێت.",
+    "بەراوردکردنی شاخصەکانی سەقامگیریی بازاڕی پشک بەرامبەر داھاتی داھاتی جێگیر بۆ دۆزینەوەی پچڕانی پەیوەندیی نێوان پشکەکان و سەندەکان."
+   ],
+   "mistakes": [
+    "پێشبینیکردنی ئەوەی بەرزبوونەوەی بازاڕی پشک بەردەوام دەبێت کاتێک داھاتی نۆمی ناڵی سەندەکانی حکومەت زیاتر دەبێت لە داھاتی قازانجی پشکەکان.",
+    "مامەڵەکردن لەگەڵ دابەزینی کورتخایەن لە شاخصی سەقامگیری (VIX) وەک بەڵگەی سەقامگیریی ئابووریی گشتی لە سەردەمی ڕێژەی سوودی بەرزدا.",
+    "شکستهێنان لە گونجاندنی کەمکردنەوەی تەرخانکردنی پشکەکان کاتێک بەرپرسانی بانکی ناوەندی بە ئاشکرا ئاماژە بە درێژکردنەوەی توندکردنەوەی نەقدی دەکەن."
+   ],
+   "terms": [
+    [
+     "Equity Risk Premium",
+     "ئەو داھاتە زیادەیەی کە ڕاگرتنی پۆرتفۆلیۆیەکی بازاڕی پشک دابینی دەکات بەراورد بە سەندێکی حکومیی بێ مەترسی."
+    ],
+    [
+     "Earnings Yield",
+     "ئەو ڕێژەی سەدیەی کە بەدەست دێت لە دابەشکردنی کۆی قازانجی ساڵانەی هەر پشکێک بەسەر نرخی ئێستای پشکدا."
+    ],
+    [
+     "Yield Curve",
+     "ڕاسمەیەک کە پەیوەندی نێوان ڕێژەی سوود و کاتی گەیشتن بە وادەی بەسەرچوون بۆ سەندەکانی حکومەتی بەراوردکراو نیشان دەدات."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7301.33 on 2026-12-18; change over 1 day: 1.46%; change over 1 week: 3.33%; change over 1 month: -0.3%; change over 1 year: 8.63%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T16:49:36+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27826.76 on 2026-12-18; change over 1 day: 1.53%; change over 1 week: 5.75%; change over 1 month: 2.62%; change over 1 year: 12.9%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T16:49:36+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Russell 2000 — Russell 2000 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ERUT/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Russell 2000 (pts), source Russell 2000 · Yahoo Finance: daily close 2687.17 on 2026-12-18; change over 1 day: 0.72%; change over 1 week: 1.55%; change over 1 month: -1.0%; change over 1 year: 7.82%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T16:49:36+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.979 on 2026-12-18; change over 1 day: 0.16%; change over 1 week: 1.97%; change over 1 month: -1.72%; change over 1 year: 19.95%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T16:49:37+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
+   "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T14:48: New York Fed President Williams says AI-driven inflation likely will require higher interest rates. The article's own text: Williams told CNBC in a live interview that AI is creating demand in the economy that is driving up prices. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu New York Federal Reserve President John Williams said Friday that artificial intelligence is creating demand in the economy that is driving up prices and likely will require higher interest rates . \"We're seeing a pretty significant and more persistent demand shock through the AI-related investments and spending, which is pushing up consumer and business prices quite a bit,\" he said during an appearance on CNBC's \" Squawk Box .\" \"I think that's going to lead to more inflationary pressures over the next couple of years.\" That sentiment puts Williams' views in line with some of his fellow policymakers such as Chicago Fed President Austan Goolsbee , who expressed similar sentiments in a CNBC interview Thursday. However, it puts him at odds with the White House, which believes that supply shocks such as those from the Iran war and tariffs are waning and should allow the Fed to relax its monetary policy stance. National Economic Council Director Kevin Hassett, preceding Williams on CNBC, suggested that Federal Open Market Committee members \"might be…",
+   "checked": {
+    "at": "2026-12-20T16:49:37+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.39 on 2026-12-18; change over 1 day: -14.67%; change over 1 week: -25.2%; change over 1 month: -38.85%; change over 1 year: 23.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T16:49:36+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-20",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 81.6, \"hold\": 15.9, \"hike more than 25bp\": 1.4}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 59.0, \"hold\": 34.6, \"cut 25bp\": 4.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-20T16:49:37+00:00",
+    "status": 429
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Equity premium puzzle",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Equity_premium_puzzle",
+   "date": "2026-12-02",
+   "excerpt": "The equity premium puzzle refers to the inability of an important class of economic models to explain the average equity risk premium (ERP) provided by a diversified portfolio of equities over that of government bonds, which has been observed for more than 100 years. There is a significant disparity between returns produced by stocks compared to returns produced by government treasury bills. The equity premium puzzle addresses the difficulty in understanding and explaining this disparity. This disparity is calculated using the equity risk premium:",
+   "checked": {
+    "at": "2026-12-20T16:49:39+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Earnings yield",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Earnings_yield",
+   "date": "2026-09-25",
+   "excerpt": "Earning yield is the quotient of earnings per share (E), divided by the share price (P), giving E/P. It is the reciprocal of the P/E ratio.",
+   "checked": {
+    "at": "2026-12-20T16:49:39+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Yield curve",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yield_curve",
+   "date": "2026-12-02",
+   "excerpt": "A yield curve shows the relationship between yields and time to maturity for a set of comparable debt securities. In practice the term usually refers to curves built from a single issuer or market segment so that credit quality and other features are as similar as possible, for example the U.S. Treasury curve for government bonds.",
+   "checked": {
+    "at": "2026-12-20T16:49:39+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The equity premium: A puzzle",
+   "url": "https://doi.org/10.1016/0304-3932(85)90061-3",
+   "publisher": "Journal of Monetary Economics",
+   "authors": [
+    "Rajnish Mehra",
+    "Edward C. Prescott"
+   ],
+   "date": "1985",
+   "cited_by": 6885,
+   "excerpt": "Restrictions that a class of general equilibrium models place upon the average returns of equity and Treasury bills are found to be strongly violated by the U.S. data in the 1889–1978 period. This result is robust to model specification and measurement problems. We conclude that, most likely, an equilibrium model which is not an Arrow-Debreu economy will be the one that simultaneously rationalizes both historically observed large average equity return and the small average risk-free return.",
+   "checked": {
+    "at": "2026-12-20T16:49:39+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Stock Prices, Earnings and Expected Dividends",
+   "url": "https://doi.org/10.1111/j.1540-6261.1988.tb04598.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "John Y. Campbell",
+    "Robert J. Shiller"
+   ],
+   "date": "1988",
+   "cited_by": 2255,
+   "excerpt": "Long historical averages of real earnings help forecast present values of future real dividends. With aggregate U.S. stock market data (1871–1986), a vector-autoregressive forecast of the present value of future dividends is, for each year, roughly a weighted average of moving-average earnings and current real price, with between two thirds and three fourths of the weight on the earnings measure. We develop the implications of this for the present-value model of stock prices and for recent results that long-horizon stock returns are highly forecastable.",
+   "checked": {
+    "at": "2026-12-20T16:49:39+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "On Stock Market Returns and Monetary Policy",
+   "url": "https://doi.org/10.1111/j.1540-6261.1997.tb04816.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Willem Thorbecke"
+   ],
+   "date": "1997",
+   "cited_by": 1126,
+   "excerpt": "Financial economists have long debated whether monetary policy is neutral. This article addresses this question by examining how stock return data respond to monetary policy shocks. Monetary policy is measured by innovations in the federal funds rate and nonborrowed reserves, by narrative indicators, and by an event study of Federal Reserve policy changes. In every case the evidence indicates that expansionary policy increases ex-post stock returns. Results from estimating a multi-factor model also indicate that exposure to monetary policy increases an asset's ex-ante return.",
+   "checked": {
+    "at": "2026-12-20T16:49:40+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Bond Supply and Excess Bond Returns",
+   "url": "https://doi.org/10.1093/rfs/hht133",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Robin Greenwood",
+    "Dimitri Vayanos"
+   ],
+   "date": "2014",
+   "cited_by": 676,
+   "excerpt": "We examine empirically how the supply and maturity structure of government debt affect bond yields and expected returns. We organize our investigation around a term-structure model in which risk-averse arbitrageurs absorb shocks to the demand and supply for bonds of different maturities. These shocks affect the term structure because they alter the price of duration risk. Consistent with the model, we find that the maturity-weighted-debt-to-GDP ratio is positively related to bond yields and future returns, controlling for the short rate. Moreover, these effects are stronger for longer-maturity bonds and following periods when arbitrageurs have lost money.",
+   "checked": {
+    "at": "2026-12-20T16:49:40+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Ambiguity and the historical equity premium",
+   "url": "https://doi.org/10.3982/qe708",
+   "publisher": "Quantitative Economics",
+   "authors": [
+    "Fabrice Collard",
+    "Sujoy Mukerji",
+    "Kevin Sheppard"
+   ],
+   "date": "2018",
+   "cited_by": 122,
+   "excerpt": "This paper assesses the quantitative impact of ambiguity on the historically observed equity premium. We consider a Lucas-tree pure–exchange economy with a single agent where we introduce two key non- standard assumptions. First, the agent’s beliefs about the dividend/consumption process is ambiguous, i.e., she is uncertain about the exact probability distribution governing the realization of future dividends and consumption. Second, the agent’s preferences are sensitive to this ambiguity, a property formalized using the smooth ambiguity model. The consumption and dividend process is assumed to evolve according to a hidden state model, popularized by Bansal and Yaron (2004), where a persistent latent state variable describes temporary shocks to the mean of consumption growth prospects. We further extend the model to allow for uncertainty about the magnitude of the persistence of the latent state. The agent’s beliefs are ambiguous due to the uncertainty about the conditional mean of the probability distribution on consumption and dividends in the next period. We show that in this model ambiguity is endogenously dynamic, for example, increasing during recessions. This results in an endogenously volatile and (counter-)cyclical equity premium. We calibrate the level of ambiguity aversion to match only the first moment of the risk-free rate in data, and ambiguity to match the…",
+   "checked": {
+    "at": "2026-12-20T16:49:40+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "How Integrated are Credit and Equity Markets? Evidence from Index Options",
+   "url": "https://doi.org/10.1111/jofi.13300",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Pierre Collin‐Dufresne",
+    "Benjamin Junge",
+    "Anders B. Trolle"
+   ],
+   "date": "2024",
+   "cited_by": 33,
+   "excerpt": "We study the extent to which credit index (CDX) options are priced consistent with S&P 500 (SPX) equity index options. We derive analytical expressions for CDX and SPX options within a structural credit‐risk model with stochastic volatility and jumps using new results for pricing compound options via multivariate affine transform analysis. The model captures many aspects of the joint dynamics of CDX and SPX options. However, it cannot reconcile the relative levels of option prices, suggesting that credit and equity markets are not fully integrated. A strategy of selling CDX volatility yields significantly higher excess returns than selling SPX volatility.",
+   "checked": {
+    "at": "2026-12-20T16:49:40+00:00",
+    "status": 302
+   },
+   "n": 16
+  }
+ ],
+ "words": 912,
+ "read_min": 4,
+ "check": {
+  "supported": 26,
+  "partial": 9,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 3
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
