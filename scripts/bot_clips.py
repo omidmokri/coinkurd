@@ -1,10 +1,15 @@
 """
+Author: Omid Dabbaghchi Mokri.
 Video clips from a source Telegram channel (default @bitcoin) → @Coin_Kurd, as soon as they are published.
 
-Each new post that carries a video: the video file is downloaded from the channel's public web preview and
-uploaded again (downloadable in Telegram), with a caption written by the house prompt (Persian, ≤1024 chars
-with the signature, no source/link/English) and the exact channel signature.
-Owner's decision: re-upload the video itself.
+Each new post that carries a video gets a caption written by the house prompt (Persian, ≤1024 chars with the
+signature, no source/link/English) and the exact channel signature, and the video itself (owner's decision):
+1. copied by the bot straight from the source post (copyMessage): any size, original quality, no download
+2. else downloaded from the channel's public web preview and uploaded again (only small videos are there:
+   Telegram's preview says «Media is too big» for most videos over about a minute)
+3. else fetched from the post's own source link (X) with yt-dlp, at a size the Bot API accepts
+Owner, 2026-12-20: every daily video of @bitcoin must reach @Coin_Kurd. Before this, only videos with a preview
+file were taken (most were «too big»), and a post whose caption failed once was never tried again.
 """
 import html
 import logging
@@ -26,6 +31,10 @@ CHECK_EVERY = 180
 MAX_BYTES = 49 * 1024 * 1024            # Bot API upload limit is 50 MB
 BACKFILL_HOURS = 24
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
+TOKEN = os.environ.get("REF_BOT_TOKEN") or os.environ.get("TG_BOT_TOKEN") or ""
+TRIES = 6                               # a post whose caption or video failed is tried again on later checks
+GIVE_UP_HOURS = 12
+SRC_LINK = re.compile(r"https?://(?:x|twitter)\.com/\w+/status/\d+", re.I)
 
 
 def read(channel):
@@ -41,14 +50,18 @@ def read(channel):
         except Exception:
             continue
         v = m.select_one("video[src]")
-        if not v:
+        player = m.select_one(".tgme_widget_message_video_player, .tgme_widget_message_video_wrap")
+        if not (v or player or "Media is too big" in m.get_text(" ")):
             continue
         t = m.select_one(".tgme_widget_message_text")
+        links = [a.get("href", "") for a in (t.select("a[href]") if t else [])]
         for br in (t.find_all("br") if t else []):
             br.replace_with("\n")
         tm = m.select_one(".tgme_widget_message_date time[datetime]")
-        out.append({"id": pid, "iso": tm["datetime"] if tm else "", "text": t.get_text().strip() if t else "",
-                    "video": v["src"]})
+        text = t.get_text().strip() if t else ""
+        src = next((u for u in links if SRC_LINK.match(u)), "") or next(iter(SRC_LINK.findall(text)), "")
+        out.append({"id": pid, "iso": tm["datetime"] if tm else "", "text": text,
+                    "video": v["src"] if v else "", "source": src})
     return sorted(out, key=lambda x: x["id"])
 
 
@@ -67,12 +80,73 @@ def download(url):
         return None
 
 
+def copy(src, pid, channel, caption):
+    """the bot copies the source post's video itself, with our caption in place of theirs"""
+    if not TOKEN:
+        return {"ok": False, "description": "no token"}
+    try:
+        r = requests.post(f"https://api.telegram.org/bot{TOKEN}/copyMessage", timeout=120, json={
+            "chat_id": channel, "from_chat_id": "@" + src, "message_id": pid,
+            "caption": caption, "parse_mode": "HTML"})
+        return r.json()
+    except Exception as ex:
+        return {"ok": False, "description": str(ex)}
+
+
+def from_source(url):
+    """the video from the post's own source link (X), small enough for the Bot API, or None"""
+    if not url:
+        return None
+    try:
+        import bot_dl as DL
+        res = DL.fetch(url)
+    except Exception as ex:
+        log.info("source video %s: %s", url, ex)
+        return None
+    try:
+        if res.get("ok") and res.get("path") and os.path.getsize(res["path"]) <= MAX_BYTES:
+            return open(res["path"], "rb").read()
+        log.info("source video %s: %s", url, res.get("err") or "too big")
+        return None
+    finally:
+        try:
+            DL.cleanup(res)
+        except Exception:
+            pass
+
+
+def post_one(p, src, send_fn, channel):
+    """-> "posted", "retry" (try again later) or "skip" (never)"""
+    if len(p["text"]) < 25:
+        log.info("clip %s/%s skipped: no text to summarise", src, p["id"])
+        return "skip"
+    cap = F.summarize(p["text"], "fa", limit=1024 - SIG_LEN - 2)
+    if not cap:
+        log.info("clip %s/%s: no valid summary yet", src, p["id"])
+        return "retry"
+    body = html.escape(cap, quote=False) + "\n\n" + SIG
+    r = copy(src, p["id"], channel, body)
+    how = "copied"
+    if not r.get("ok"):
+        log.info("clip %s/%s: copy refused (%s); downloading", src, p["id"], r.get("description"))
+        vid = (download(p["video"]) if p.get("video") else None) or from_source(p.get("source"))
+        if not vid:
+            log.info("clip %s/%s: video not downloadable", src, p["id"])
+            return "retry"
+        r = send_fn(channel, body, video=vid)
+        how = "uploaded"
+    log.info("clip %s/%s -> %s", src, p["id"], how if r.get("ok") else r.get("description"))
+    return "posted" if r.get("ok") else "retry"
+
+
 def tick(s, send_fn, channel):
     st = s.setdefault("clips", {})
     if time.time() - st.get("checked", 0) < CHECK_EVERY:
         return False
     st["checked"] = time.time()
     last = st.setdefault("last", {})
+    pending = st.setdefault("pending", {})      # "src/id" -> tries so far
+    done = st.setdefault("done", [])            # "src/id" posted, so a retry never posts twice
     changed = False
     for src in SOURCES:
         try:
@@ -86,24 +160,29 @@ def tick(s, send_fn, channel):
             last[src] = max(older) if older else (posts[0]["id"] - 1 if posts else 0)
             changed = True
         for p in posts:
-            if p["id"] <= last[src]:
+            key = f"{src}/{p['id']}"
+            fresh = p["id"] > last[src]
+            if not fresh and key not in pending:
                 continue
-            last[src] = p["id"]                   # never retry a post forever
+            if key in done:
+                pending.pop(key, None)
+                continue
+            if fresh:
+                last[src] = p["id"]
             changed = True
-            if len(p["text"]) < 25:
-                log.info("clip %s/%s skipped: no text to summarise", src, p["id"])
-                continue
-            cap = F.summarize(p["text"], "fa", limit=1024 - SIG_LEN - 2)
-            if not cap:
-                log.info("clip %s/%s skipped: no valid summary", src, p["id"])
-                continue
-            vid = download(p["video"])
-            if not vid:
-                log.info("clip %s/%s skipped: video not downloadable", src, p["id"])
-                continue
-            r = send_fn(channel, html.escape(cap, quote=False) + "\n\n" + SIG, video=vid)
-            log.info("clip %s/%s -> %s", src, p["id"], "posted" if r.get("ok") else r.get("description"))
-            time.sleep(20)
+            age = time.time() - datetime.fromisoformat(p["iso"]).timestamp() if p["iso"] else 0
+            out = post_one(p, src, send_fn, channel)
+            if out == "posted":
+                done.append(key)
+                del done[:-300]
+                pending.pop(key, None)
+                time.sleep(20)
+            elif out == "retry" and pending.get(key, 0) + 1 < TRIES and age < GIVE_UP_HOURS * 3600:
+                pending[key] = pending.get(key, 0) + 1
+            else:
+                if out == "retry":
+                    log.warning("clip %s given up after %d tries", key, pending.get(key, 0) + 1)
+                pending.pop(key, None)
     return changed
 
 

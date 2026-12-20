@@ -1,6 +1,6 @@
 name: Channel AI posts
 
-# The dossiers (7 a day) and the market analysis (3 a day) for @Coin_Kurd. The bot itself runs on the owner's
+# The dossiers (7 a day), the market analysis (3 a day) and the @bitcoin video clips for @Coin_Kurd. The bot itself runs on the owner's
 # server since 2026-12-11 and has no Gemini key there, so these two kinds of post are made here, where the keys
 # are (owner, 2026-12-14: Telegram work must never wait behind other work). The job only sends posts and never
 # reads the bot's updates, so it does not disturb the bot on the server. The bot's own key (COIN_KURD_API_KEY)
@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: |
-          pip install requests beautifulsoup4 pillow arabic-reshaper python-bidi fonttools playwright
+          pip install requests beautifulsoup4 pillow arabic-reshaper python-bidi fonttools playwright yt-dlp
           python scripts/infocard.py --check || echo "::error::Persian text shaping is broken; posts go out without pictures"
 
       - name: Load state branch

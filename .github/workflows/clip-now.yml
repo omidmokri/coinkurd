@@ -1,0 +1,71 @@
+name: Clip now
+
+# By hand only: sends one video post of a source channel (default @bitcoin) to @Coin_Kurd now.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "post number in the source channel"
+        required: true
+      src:
+        description: "source channel"
+        default: "bitcoin"
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests beautifulsoup4 pillow arabic-reshaper python-bidi fonttools yt-dlp
+      - name: Send
+        env:
+          PYTHONUNBUFFERED: "1"
+          CLIP_ID: ${{ inputs.id }}
+          CLIP_SRC: ${{ inputs.src }}
+          REF_BOT_TOKEN: ${{ secrets.REF_BOT_TOKEN }}
+          CHANNEL: "@Coin_Kurd"
+          MAIN_WORKTREE: ${{ github.workspace }}
+          STATE_PATH: /tmp/unused/referrals.json
+          PUBLIC_PATH: /tmp/unused/leaderboard.json
+          COIN_KURD_API_KEY: ${{ secrets.COIN_KURD_API_KEY }}
+          ALI_API_KEY: ${{ secrets.ALI_API_KEY }}
+          AZARI_API_KEY: ${{ secrets.AZARI_API_KEY }}
+          HAMA_ADI_KEY: ${{ secrets.HAMA_ADI_KEY }}
+          HANA_ADI_KEY: ${{ secrets.HANA_ADI_KEY }}
+          HANA2_ADI_KEY: ${{ secrets.HANA2_ADI_KEY }}
+          KURD_ADI_KEY: ${{ secrets.KURD_ADI_KEY }}
+          MOKRI_API_KEY: ${{ secrets.MOKRI_API_KEY }}
+          OMID_API_KEY: ${{ secrets.OMID_API_KEY }}
+          SALAH_API_KEY: ${{ secrets.SALAH_API_KEY }}
+          SARA_API_KEY: ${{ secrets.SARA_API_KEY }}
+          ALI_PRO_KEY: ${{ secrets.ALI_PRO_KEY }}   
+          OMID01_ADI_KEY: ${{ secrets.OMID01_ADI_KEY }}
+          OMID02_ADI_KEY: ${{ secrets.OMID02_ADI_KEY }}
+          OMID03_ADI_KEY: ${{ secrets.OMID03_ADI_KEY }}
+          OMID04_ADI_KEY: ${{ secrets.OMID04_ADI_KEY }}
+          OMID05_ADI_KEY: ${{ secrets.OMID05_ADI_KEY }}
+          OMID06_ADI_KEY: ${{ secrets.OMID06_ADI_KEY }}
+          OMID07_ADI_KEY: ${{ secrets.OMID07_ADI_KEY }}
+          OMID08_ADI_KEY: ${{ secrets.OMID08_ADI_KEY }}
+          OMID09_ADI_KEY: ${{ secrets.OMID09_ADI_KEY }}
+          OMID10_ADI_KEY: ${{ secrets.OMID10_ADI_KEY }}
+          OMID11_ADI_KEY: ${{ secrets.OMID11_ADI_KEY }}
+          OMID12_ADI_KEY: ${{ secrets.OMID12_ADI_KEY }}
+          OMID13_ADI_KEY: ${{ secrets.OMID13_ADI_KEY }}
+          OMID14_ADI_KEY: ${{ secrets.OMID14_ADI_KEY }}
+          OMID15_ADI_KEY: ${{ secrets.OMID15_ADI_KEY }}
+          KEY01_API_KEY: ${{ secrets.KEY01_API_KEY }}
+          KEY02_API_KEY: ${{ secrets.KEY02_API_KEY }}
+          KEY03_API_KEY: ${{ secrets.KEY03_API_KEY }}
+          KEY04_API_KEY: ${{ secrets.KEY04_API_KEY }}
+          KEY05_API_KEY: ${{ secrets.KEY05_API_KEY }}
+          KEY06_API_KEY: ${{ secrets.KEY06_API_KEY }}
+          KEY07_API_KEY: ${{ secrets.KEY07_API_KEY }}
+          KEY08_API_KEY: ${{ secrets.KEY08_API_KEY }}
+        run: python scripts/clip_send_now.py

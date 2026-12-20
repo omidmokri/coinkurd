@@ -1,4 +1,5 @@
 """The channel's AI posts, made on GitHub Actions while the bot itself runs on the server.
+Author: Omid Dabbaghchi Mokri.
 
 Since 2026-12-11 the Telegram bot (@Kurd_kurdistan_bot) runs on the owner's server, which has no Gemini key,
 so the dossiers (bot_deep, 7 a day) and the market analysis (bot_onchain, 3 a day) stopped reaching @Coin_Kurd.
@@ -21,7 +22,7 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import refbot as R  # noqa: E402  (group_send: the same sending, custom emoji and retries as the bot)
 
-DP, OA, V = R.DP, R.OA, R.V
+DP, OA, V, CL = R.DP, R.OA, R.V, R.CL
 log = logging.getLogger("channel_ai")
 
 STATE = os.environ.get("CH_STATE", "state/channel_ai.json")
@@ -96,11 +97,13 @@ def main():
     admins = sorted(R.ADMIN_IDS)
     DP.start(s, R.group_send, R.CHANNEL, admins, MAIN_WT)
     OA.start(s, R.group_send, R.CHANNEL, admins, MAIN_WT, DP.push_files, V.SIG)
+    CL.start(s, R.group_send, R.CHANNEL)        # @bitcoin video clips (2026-12-20)
     deadline = time.time() + RUN_SECONDS
     last = time.time()
     while time.time() < deadline:
         time.sleep(20)
-        if time.time() - last >= PUSH_EVERY:
+        if time.time() - last >= PUSH_EVERY or DP.F.DIRTY.is_set():   # a posted clip is saved at once
+            DP.F.DIRTY.clear()
             save(s)
             last = time.time()
     # a dossier still being written gets a little longer, so its slot is not marked "busy" for good

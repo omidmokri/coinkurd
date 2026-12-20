@@ -2194,7 +2194,10 @@ def main():
         DP.start(s, group_send, CHANNEL, sorted(ADMIN_IDS), MAIN_WT)
         OA.start(s, group_send, CHANNEL, sorted(ADMIN_IDS), MAIN_WT, DP.push_files, V.SIG)
     HB.start(s, group_send, edit_in_place, CHANNEL, MAIN_WT, DP.push_files, group=GROUP)
-    CL.start(s, group_send, CHANNEL)
+    # the @bitcoin video clips need Gemini for their captions too, so since 2026-12-20 they go with the channel-ai
+    # workflow as well (it also copies the "too big" videos the server never saw); here only with AI_CHANNEL_POSTS=bot
+    if os.environ.get("AI_CHANNEL_POSTS", "actions") == "bot":
+        CL.start(s, group_send, CHANNEL)
     DG.start(s, group_send, CHANNEL, D.load,
              lambda p: DP.ai.generate(p, temperature=0.2, max_tokens=3500))   # 07:00 news list, 08:00 calendar (Tehran)
     AL.start(s, API, CHANNEL, sorted(ADMIN_IDS), V.SIG, lambda: (save_state(s), push_state()),
