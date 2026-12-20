@@ -477,7 +477,7 @@
     if (!wrap) {
       wrap = g.tbl[k] = document.createElement('div'); wrap.className = 'pm-ptbl'; host.appendChild(wrap);
       var sig0 = '';
-      sc.T.forEach(function (t) { wrap.appendChild(tableEl(t)); });
+      sc.T.forEach(function (t) { wrap.appendChild(tableEl(t, g.cell.cfg && g.cell.cfg.sym)); });
       wrap._sig = sig0;
       brandSync(g.cell);
     }
@@ -507,7 +507,14 @@
     var best = null, bw = -1; Array.prototype.forEach.call(pe.querySelectorAll('canvas'), function (c) { var q = c.getBoundingClientRect(); if (q.width > bw) { bw = q.width; best = q; } });
     return best || pe.getBoundingClientRect();
   }
-  function tableEl(t) {
+  /* the signature «symbol | Coin_Kurd | timeframe» names the market as TradingView's syminfo.ticker does: the engine
+     calls a Bitstamp pair by its Binance name and keeps its own keys (GM_FNG, IR_…) (Omid Dabbaghchi Mokri) */
+  function tvTick(tx, sym) {
+    if (!sym || !/\|\s*Coin_Kurd/.test(tx)) return tx;
+    var m = /^([A-Z0-9]{1,12})_BS$/.exec(sym), t = m ? m[1] + 'USD' : /^(GM|IR)_./.test(sym) ? sym.slice(3) : '';
+    return t ? tx.replace(/^(\s*)[A-Za-z0-9_.:!]+(?=\s*\|\s*Coin_Kurd)/, function (x, sp) { return sp + t; }) : tx;
+  }
+  function tableEl(t, sym) {
     var p = POS[String(t.pos || 'top_right').replace(/^position_/, '')] || POS.top_right;
     var el = document.createElement('table'); el.className = 'pm-ptb'; el.setAttribute('dir', 'ltr');
     el.style.cssText = 'position:absolute;border-collapse:separate;border-spacing:' + (t.bw ? t.bw : 0) + 'px;' + (t.bg ? 'background:' + rgba(t.bg) + ';' : '') + (t.fw ? 'outline:' + t.fw + 'px solid ' + (rgba(t.fc || '#00000000') || 'transparent') + ';outline-offset:-' + t.fw + 'px;' : '') +
@@ -528,7 +535,7 @@
         if (!colsOn[c] || cover[r + ',' + c]) continue;
         var z = by[r + ',' + c], td = document.createElement('td');
         if (z) {
-          td.textContent = z.tx || '';
+          td.textContent = tvTick(z.tx || '', sym);
           if (z.mc != null && z.mc > c) td.colSpan = z.mc - c + 1;
           if (z.mr != null && z.mr > r) td.rowSpan = z.mr - r + 1;
           var bg = z.bg ? rgba(z.bg) : t.bg ? rgba(t.bg) : 'transparent';
