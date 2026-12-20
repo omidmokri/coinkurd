@@ -1119,13 +1119,15 @@
           var ya = se.priceToCoordinate(b.l + st * z), yb = se.priceToCoordinate(b.l + st * (z + 1)); if (ya == null || yb == null || !(sb[z] + bb[z] > 0)) continue;
           var y0 = Math.min(ya, yb), hh = Math.max(1, Math.abs(ya - yb) - 1), d0 = bb[z] - sb[z], w0 = sp * 0.86;
           ctx.fillStyle = 'rgba(' + (d0 >= 0 ? '52,211,153' : '255,90,77') + ',' + (0.12 + 0.38 * (sb[z] + bb[z]) / mx) + ')'; ctx.fillRect(x - w0 / 2, y0 + 0.5, w0, hh);
-          ctx.fillStyle = '#e5e7eb'; ctx.textAlign = 'center'; ctx.fillText(vq(sb[z]) + ' \u00D7 ' + vq(bb[z]), x, y0 + hh / 2 + 0.5);
+          var lt = vq(sb[z]) + ' \u00D7 ' + vq(bb[z]); if (hh >= 9 && ctx.measureText(lt).width <= w0 - 2) { ctx.fillStyle = '#e5e7eb'; ctx.textAlign = 'center'; ctx.fillText(lt, x, y0 + hh / 2 + 0.5); }
         }
         ctx.restore(); ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.font = '600 ' + (wide ? 10 : 9) + 'px Vazirmatn, Tahoma, sans-serif';
       }
       if (sp < 26) continue;
-      ctx.fillStyle = dl >= 0 ? '#34d399' : '#ff5a4d'; ctx.fillText((dl >= 0 ? '+' : '') + vq(dl), x, y + 11);
-      if (wide) { ctx.fillStyle = 'rgba(201,209,217,.8)'; ctx.fillText(vq(buy) + ' \u00D7 ' + vq(sell), x, y + 23); }
+      /* a number is written only where it fits its own candle's width, so neighbours never run into each other */
+      var dt = (dl >= 0 ? '+' : '') + vq(dl), bt = vq(buy) + ' \u00D7 ' + vq(sell);
+      if (ctx.measureText(dt).width <= sp - 2) { ctx.fillStyle = dl >= 0 ? '#34d399' : '#ff5a4d'; ctx.fillText(dt, x, y + 11); }
+      if (wide && ctx.measureText(bt).width <= sp - 2) { ctx.fillStyle = 'rgba(201,209,217,.8)'; ctx.fillText(bt, x, y + 23); }
     }
   };
 
