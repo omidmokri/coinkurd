@@ -109,13 +109,16 @@ const bars = new Map(), BARS_MAX = 6000, NODATA = new Map(), NOWHY = new Map();
 async function candles(s, tf) {
   const k = MK.kindOf(s);
   if (!k || !Object.prototype.hasOwnProperty.call(MK.TFX, tf)) return [400, { error: 'bad' }];
-  if (!MK.tfOk(k, tf)) return [422, { error: 'tf' }];
+  // a timeframe under a day on a market that has days only (gold funds, the daily rates): only a script's request.security
+  // asks it, and it gets the days laid over those bars (markets.mjs spreadRows; Omid Dabbaghchi Mokri)
+  const spread = !MK.tfOk(k, tf);
+  if (spread && !(MK.TFX[tf] < 86400 && MK.tfOk(k, '1d') && MK.spreadRows)) return [422, { error: 'tf' }];
   // the bar still open changes all the time: the candles are read again at most once a minute (Omid Dabbaghchi Mokri)
   const now = Math.floor(Date.now() / 1000), sec = secOf(tf), key = s + '|' + tf + '|' + Math.floor(now / Math.min(sec, 60));
   if ((NODATA.get(s + '|' + tf) || 0) > Date.now()) return [502, { error: 'no data' }];
   let e = bars.get(key);
   if (!e) {
-    e = MK.marketRows(s, tf, now, []).then(r => { if (!r || !r.length) throw new Error('empty'); return r; });
+    e = (spread ? MK.spreadRows(s, tf, now, []) : MK.marketRows(s, tf, now, [])).then(r => { if (!r || !r.length) throw new Error('empty'); return r; });
     bars.set(key, e);
     e.catch(er => { bars.delete(key); NODATA.set(s + '|' + tf, Date.now() + 600e3); NOWHY.set(s + '|' + tf, String(er && er.message || er).replace(/https?:\/\/\S+/g, '(url)').slice(0, 80)); if (NOWHY.size > 3000) NOWHY.delete(NOWHY.keys().next().value); });
     while (bars.size > BARS_MAX) bars.delete(bars.keys().next().value);
