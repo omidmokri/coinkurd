@@ -1,3 +1,4 @@
+// Author: Omid Dabbaghchi Mokri
 // Changes the runner page's engine code (runner-core.js) in memory, on this server only, before the page runs it.
 // None of them changes what Omid's code means: they only let the engine (PineTS 0.13.1) run code that TradingView
 // already runs. His code is never read, kept or sent by this file; it only rewrites the runner's own functions.
@@ -11,7 +12,7 @@
 //   7. markets TradingView names outside the exchanges: CRYPTOCAP totals and dominance, US indices and ETFs, BTC
 //      network data, MVRV, XBT, 1000SHIB-style coins and A/B ratio tickers
 //   8. a script's own function named like its own type or a library alias: the function gets a new name (__f)
-export const CORE_VER = '2026-12-18b';   // a new one makes the server check the vault's failing scripts again
+export const CORE_VER = '2026-12-20a';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 1 + 2: own functions only block a rename; v5 reserved names
   ["  const ren = (s, from, to) => own.has(from) ? s : s.replace(",
@@ -372,6 +373,14 @@ export const PINETS_FIXES = [
        + 'if(!' + ok + ')throw new Error("security value not reached in the requested series (slice "+(' + sl + '?1:0)+", nested "+(' + r + '.length>' + n + '.length?1:0)+", keys "+Object.keys(R&&R.params||{}).length+")");'
        + 'return R}';
    }],
+  // i. text joined with an empty (na) text: on TradingView the empty part adds nothing ("1W" + na is "1W"); the engine
+  //    wrote "NaN" there, so a label built from timeframe.period read "1DNaN" on the daily chart (Omid, Dec 20). Every
+  //    + in the script now goes through a small join, which leaves numbers as they were and drops only an na beside a text
+  //    (str.tostring(na) is already the text "NaN" and stays so, as on TradingView). Omid Dabbaghchi Mokri
+  [/BinaryExpression:([\w$]+)=function\(([\w$]+),([\w$]+)\)\{const ([\w$]+)=\2\.operator==="in";/,
+   (m, V, t, e, i) => 'BinaryExpression:' + V + '=function(' + t + ',' + e + '){if(' + t + '.type==="BinaryExpression"&&' + t + '.operator==="+"){'
+     + e + '.write("((__pa,__pb)=>typeof __pa===\\"string\\"?__pa+(typeof __pb===\\"number\\"&&__pb!==__pb?\\"\\":__pb):typeof __pb===\\"string\\"&&typeof __pa===\\"number\\"&&__pa!==__pa?__pb:__pa+__pb)(");this[' + t + '.left.type](' + t + '.left,' + e + ');' + e + '.write(", ");this[' + t + '.right.type](' + t + '.right,' + e + ');' + e + '.write(")");return}'
+     + 'const ' + i + '=' + t + '.operator==="in";'],
 ];
 export function patchPinets(body) {
   const missed = [];
