@@ -1024,7 +1024,12 @@
       var b = x.bar, n = this.bars.length;
       if (n && this.bars[n - 1].t === b.t) this.bars[n - 1] = b; else if (!n || b.t > this.bars[n - 1].t) this.bars.push(b); else return;
       this.tick(x.isNew); emit('tick', this, b, x.closed);
-    } else if (what === 'state') { this.legend(); if (F.state === 'error') this.msg(F.err === 'rate' ? T('noRate', { c: P.quoteOf ? P.quoteOf(this.cfg.sym) : '' }) : F.err === 'tf' ? (P.isPerp && P.isPerp(this.cfg.sym) ? T('perpTf') : (P.inst(this.cfg.sym) || {}).dom ? T('domTf') : T('gmDaily')) : F.err === 'exdown' && P.isPerp && P.isPerp(this.cfg.sym) ? T('perpDown') : F.err === 'exdown' ? T('exNoData', { s: P.pair ? P.pair(this.cfg.sym) : this.cfg.sym, x: P.isBitstamp && P.isBitstamp(this.cfg.sym) ? 'Bitstamp' : P.exName ? P.exName(F.ex) : F.ex }) : T('noData', { s: this.cfg.sym })); }
+    } else if (what === 'state') { this.legend();
+      /* a market with daily (or hourly) candles only, opened on a shorter timeframe: the chart moves to its shortest one, as
+         TradingView does for such a symbol, instead of an empty chart (Omid Dabbaghchi Mokri) */
+      if (F.state === 'error' && F.err === 'tf') { var In = P.inst(this.cfg.sym) || {}, cur = P.parseTF(this.cfg.tf), to = In.minSec >= 86400 ? '1d' : In.minSec >= 3600 ? '1h' : null;
+        if (to && In.kind !== 'fut' && !(P.isPerp && P.isPerp(this.cfg.sym)) && cur && cur.sec < In.minSec && this._tfAuto !== this.cfg.sym) { var me = this; this._tfAuto = this.cfg.sym; setTimeout(function () { me.setTF(to); }, 0); return; } }
+      if (F.state === 'error') this.msg(F.err === 'rate' ? T('noRate', { c: P.quoteOf ? P.quoteOf(this.cfg.sym) : '' }) : F.err === 'tf' ? (P.isPerp && P.isPerp(this.cfg.sym) ? T('perpTf') : (P.inst(this.cfg.sym) || {}).dom ? T('domTf') : T('gmDaily')) : F.err === 'exdown' && P.isPerp && P.isPerp(this.cfg.sym) ? T('perpDown') : F.err === 'exdown' ? T('exNoData', { s: P.pair ? P.pair(this.cfg.sym) : this.cfg.sym, x: P.isBitstamp && P.isBitstamp(this.cfg.sym) ? 'Bitstamp' : P.exName ? P.exName(F.ex) : F.ex }) : T('noData', { s: this.cfg.sym })); }
   };
   Cell.prototype.fit = function () {
     var n = this.disp.length; if (!n) return;
