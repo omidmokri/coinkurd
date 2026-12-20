@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- Preview of the next look of «تلویزیون انتخاب» (themes, motion, sound, whole-site tour). Author: Omid Dabbaghchi Mokri -->
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://77-216-236-152.sslip.io https://sig.entekhab.net https://api.binance.com https://data-api.binance.vision https://fapi.binance.com https://mempool.space; frame-src 'self'; media-src 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تلویزیون انتخاب — سینمای ۲۴ ساعتهٔ بازار</title>
+<meta name="description" content="تلویزیون ۲۴ ساعتهٔ انتخاب: سینمای سه‌بعدی بازار با اندیکاتورهای اختصاصی کانال، خبر و واکنش بازار، آنچین، مشتقات، آکادمی و همهٔ ابزارهای entekhab.net.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" href="/assets/fonts/Vazirmatn-Black.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/tv/tvd-next.css?v=1">
+</head>
+<body>
+<div id="tv" aria-live="off">
+  <canvas id="tvGL"></canvas>
+  <div class="tv-vig"></div>
+  <div class="tv-scr-wrap"><div class="tv-scr" id="tvFrameBox"><iframe id="tvFrame" title="entekhab.net" scrolling="no" tabindex="-1"></iframe><i class="tv-scr-glare"></i></div></div>
+  <div class="tv-type" id="tvCard"></div>
+  <div class="tv-flash" id="tvFlash"></div>
+
+  <div class="tv-bug">
+    <img src="/assets/logo-h.webp" alt="انتخاب">
+    <div><b>تلویزیون انتخاب</b><span class="tv-bug2"><span class="tv-live"><i></i>زنده</span><small id="tvNowS"></small></span></div>
+  </div>
+  <div class="tv-clock"><span id="tvDate"></span> <span id="tvTime">--:--</span></div>
+  <div class="tv-now"><b id="tvNowT"></b><span>بعدی: <em id="tvNext"></em></span></div>
+
+  <aside class="tv-ctx" id="tvCtx"></aside>
+  <div class="tv-dash" id="tvDash"></div>
+  <div class="tv-qr" id="tvQrBox"><div id="tvQr"></div><div><small>روی گوشی ببینید</small><b id="tvQrU">entekhab.net</b></div></div>
+  <div class="tv-alert" id="tvAlert"></div>
+  <div class="tv-tgq" id="tvTgq"><div id="tvTgQr"></div><b>@Coin_Kurd</b></div>
+
+  <div class="tv-l3" id="tvL3"><div class="tv-l3-k" id="tvL3K"></div><div class="tv-l3-b"><b id="tvL3T"></b><p id="tvL3D"></p></div></div>
+  <div class="tv-prog"><i id="tvProg"></i></div>
+
+  <footer class="tv-bot">
+    <div class="tv-px"><div class="tv-px-in" id="tvPxIn"></div></div>
+    <div class="tv-crawl">
+      <div class="tv-cal" id="tvCal"></div>
+      <div class="tv-tick" id="tvTick"></div>
+    </div>
+  </footer>
+  <div class="tv-tc on" id="tvTC"><div class="tv-tc-in"><span id="tvTCK">زنده</span><b id="tvTCT">تلویزیون انتخاب</b><p id="tvTCD">بازار، خبر و اندیکاتورهای کانال؛ ۲۴ ساعته</p></div></div>
+  <div class="tv-sting" id="tvSting"><i></i><i></i><i></i><div><img src="/assets/logo-h.webp" alt=""><b id="tvStingT"></b></div></div>
+  <span id="tv-btc" hidden></span>
+</div>
+<script src="/assets/vendor/three/three.min.js"></script>
+<script src="/assets/vendor/qrcode.js?v=1"></script>
+<script src="/assets/land.js"></script>
+<script src="/assets/world/math.js"></script>
+<script src="/tv/tv3d-next.js?v=1"></script>
+<script src="/tv/seg.js?v=5"></script>
+<script src="/tv/sound-next.js?v=1"></script>
+<script src="/tv/tvd-next.js?v=1"></script>
+</body>
+</html>
