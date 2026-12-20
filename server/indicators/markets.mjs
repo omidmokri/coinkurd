@@ -9,7 +9,8 @@
 //   BTC_IRT      the Binance candle × tether's toman rate (tgju's daily closes joined by straight lines, then today's price)
 //   BTC_EUR      the Binance candle × that currency's rate for one tether (the site's data/fx/<CUR>.json)
 //   USDT_EUR     that rate itself, one value a day
-//   FX_EURUSD    one currency against another from the same daily rates
+//   FX_EURUSD    one currency against another: the 25 main pairs from the site's own candle store (data/fxo, Dukascopy's
+//                bid candles with their volume, 1 hour and up, the candles the chart draws); the rest from the daily rates
 //   IR_USD       Iran's free market from tgju, in toman (÷10); the world ounce of gold and silver stay in dollars
 //   IR_GFATASH   the IME gold and silver funds, from tgju, daily, in toman, repaired as the site repairs them
 //   BTC_BS       Bitstamp's own USD market
@@ -63,6 +64,9 @@ const IRCAT = {
 };
 const FXP = ['EURUSD', 'USDJPY', 'GBPUSD', 'AUDUSD', 'USDCAD', 'USDCHF', 'NZDUSD', 'EURJPY', 'EURGBP', 'GBPJPY', 'EURCHF', 'AUDJPY', 'CADJPY', 'CHFJPY',
   'EURAUD', 'EURCAD', 'AUDNZD', 'GBPAUD', 'GBPCAD', 'USDCNY', 'USDTRY', 'USDINR', 'USDBRL', 'USDMXN', 'USDZAR', 'USDSEK', 'USDNOK', 'USDPLN', 'USDKRW', 'USDRUB'];
+// the pairs the site keeps real candles for (coinkurd scripts/fx_ohlc.py and assets/pro/markets.js FXR, Omid Dabbaghchi Mokri)
+const FXR = new Set(['EURUSD', 'USDJPY', 'GBPUSD', 'AUDUSD', 'USDCAD', 'USDCHF', 'NZDUSD', 'EURJPY', 'EURGBP', 'GBPJPY', 'EURCHF', 'AUDJPY',
+  'CADJPY', 'CHFJPY', 'EURAUD', 'EURCAD', 'AUDNZD', 'GBPAUD', 'GBPCAD', 'USDTRY', 'USDMXN', 'USDZAR', 'USDSEK', 'USDNOK', 'USDPLN']);
 const FUTC = ['BTC', 'ETH'];
 const SITE = 'https://entekhab.net';
 // E_ keys: [source, what]
@@ -98,6 +102,7 @@ function tfOk(k, tf) {
   if (!k || !TFX[tf]) return false;
   if (k.kind === 'ir') return TFX[tf] >= (IRCAT[k.key][3] ? DAY : 300);
   if (k.kind === 'gm') return TFX[tf] >= DAY || (TFX[tf] >= 3600 && TFX[tf] % 3600 === 0);   // days; hours where the site's file carries them
+  if (k.kind === 'fx2' && FXR.has(k.a + k.b)) return TFX[tf] >= DAY || (TFX[tf] >= 3600 && TFX[tf] % 3600 === 0);   // the store's hours
   if (k.kind === 'fx2' || k.kind === 'fxr') return TFX[tf] >= DAY;
   if (k.kind === 'ext' && k.src === 'cmc') return TFX[tf] >= 3600;
   if (k.kind === 'ext' && k.src === 'oi') return TFX[tf] >= 300;
@@ -456,6 +461,33 @@ function dailyRows(pts, tf) {
   const base = pts.map(([t, v]) => [t - DAY, v, v, v, v, 0]);
   return tf === '1d' ? base : rollUp(base, tf, true);
 }
+// ---- real forex candles: the site's store, data/fxo/<PAIR>/1h/<YYYY-MM>.json and 1d/<YYYY>.json, rows [t, o, h, l, c, v]
+// (the forex day runs 17:00 to 17:00 New York; weeks start on Monday as on TradingView). null: the store has not got the pair
+const fxoIndex = () => cached('fxo', 600e3, () => getJ(SITE + '/data/fxo/index.json', 10000));
+function fxoChunks(base, a, b) {
+  const d = new Date(a * 1000), e = new Date(b * 1000), out = [];
+  let y = d.getUTCFullYear(), m = d.getUTCMonth();
+  const ey = e.getUTCFullYear(), em = e.getUTCMonth();
+  if (base === '1h') { while (y < ey || (y === ey && m <= em)) { out.push(y + '-' + String(m + 1).padStart(2, '0')); if (++m > 11) { m = 0; y++; } } }
+  else for (; y <= ey; y++) out.push(String(y));
+  return out;
+}
+async function fxoRows(pair, tf, now, T) {
+  const ix = await fxoIndex().catch(() => null), base = TFX[tf] >= DAY ? '1d' : '1h';
+  const e = ix && ix.s && ix.s[pair] && ix.s[pair][base];
+  if (!Array.isArray(e) || !(e[0] > 0) || !(e[1] >= e[0]) || e[1] < now - 5 * DAY) return null;      // not filled in yet
+  const bsec = base === '1d' ? DAY : 3600, need = Math.min(60000, 1100 * Math.ceil(TFX[tf] / bsec));
+  const keys = fxoChunks(base, e[0], e[1]), newest = keys[keys.length - 1];
+  let got = [];
+  for (let i = keys.length - 1; i >= 0 && got.length < need; i--) {
+    const k = keys[i], u = `${SITE}/data/fxo/${pair}/${base}/${k}.json`;
+    const a = await cached(u, k === newest ? 600e3 : 6 * 3600e3, () => getJ(u, 15000, 0, T)).catch(() => null);
+    if (!Array.isArray(a)) { if (k === newest) return null; break; }
+    got = a.filter(x => Array.isArray(x) && x[0] > 0 && x[4] > 0).map(x => [+x[0], +x[1], +x[2], +x[3], +x[4], +x[5] || 0]).concat(got);
+  }
+  got.sort((p, q) => p[0] - q[0]);
+  return tf === base ? got : rollUp(got, tf, false);
+}
 function crossRows(pa, pb, tf) {
   const Q = new Map(pb), base = [];
   for (const [t, va] of pa) { const vb = Q.get(t); if (va > 0 && vb > 0) { const v = vb / va; base.push([t - DAY, v, v, v, v, 0]); } }
@@ -594,6 +626,8 @@ async function marketRows(sym, tf, now, T = null) {
   else if (k.kind === 'fiat') { const [r, pts] = await Promise.all([cryptoRows(k.base + 'USDT', tf), fxRate(k.cur)]); rows = conv(r, tf, pts, true); }
   else if (k.kind === 'fxr') rows = dailyRows(await fxRate(k.cur), tf);
   else if (k.kind === 'chain') rows = dailyRows(await chainPts(k.key, T), tf);
+  else if (k.kind === 'fx2' && FXR.has(k.a + k.b) && (rows = await fxoRows(k.a + k.b, tf, now, T))) { }
+  else if (k.kind === 'fx2' && TFX[tf] < DAY) rows = [];
   else if (k.kind === 'fx2') { const [a, b] = await Promise.all([fxRate(k.a === 'USD' ? 'USDT' : k.a), fxRate(k.b === 'USD' ? 'USDT' : k.b)]); rows = crossRows(a, b, tf); }
   const out = [];
   for (const [t, o, h, l, c, v] of rows) {
