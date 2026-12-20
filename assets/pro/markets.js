@@ -579,7 +579,8 @@
   }
   /* ---------------------------------------------------------------- real forex candles (owner 2026-12-20: «کندل ها رو درست
      کن در کل بازار فارکس»). The pairs in FXR have their own open, high, low and close in the site's store, data/fxo
-     (scripts/fx_ohlc.py, Dukascopy Bank's free bid-price feed, read every hour): 1-hour candles since 2019 and daily
+     (scripts/fx_ohlc.py, Dukascopy Bank's free bid-price feed, read every hour, with Dukascopy's own traded volume):
+     1-hour candles since 2019 and daily
      candles built from them with the forex day (17:00 to 17:00 New York). Every timeframe from 1 hour up is built from
      them (weeks start on Monday, as on TradingView). The yuan, rupee, real, won and rouble have no free candles, so those
      pairs keep the daily reference rates below, as does any pair the store has not got yet. */
@@ -608,7 +609,7 @@
         if (i <= 0 || got.length >= need) return { rows: got, done: i <= 0 };
         var k = keys[--i];
         return P.getJSON('/data/fxo/' + pair + '/' + base + '/' + k + '.json' + (k === newest ? '?v=' + encodeURIComponent(ix.t || e[1]) : ''), 15000).then(function (a) {
-          var r = (Array.isArray(a) ? a : []).filter(function (x) { return x && x[0] <= hi && x[4] > 0; }).map(function (x) { return { t: x[0], o: x[1], h: x[2], l: x[3], c: x[4], v: 0 }; });
+          var r = (Array.isArray(a) ? a : []).filter(function (x) { return x && x[0] <= hi && x[4] > 0; }).map(function (x) { return { t: x[0], o: x[1], h: x[2], l: x[3], c: x[4], v: +x[5] || 0 }; });
           got = r.concat(got); return next();
         });
       }
@@ -621,8 +622,8 @@
       var out = [], cur = null;
       for (var i = 0; i < rows.length; i++) {
         var b = rows[i], k = b.t - (((b.t - FXW0) % tf.sec) + tf.sec) % tf.sec;
-        if (!cur || cur.t !== k) { cur = { t: k, o: b.o, h: b.h, l: b.l, c: b.c, v: 0 }; out.push(cur); }
-        else { if (b.h > cur.h) cur.h = b.h; if (b.l < cur.l) cur.l = b.l; cur.c = b.c; }
+        if (!cur || cur.t !== k) { cur = { t: k, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v }; out.push(cur); }
+        else { if (b.h > cur.h) cur.h = b.h; if (b.l < cur.l) cur.l = b.l; cur.c = b.c; cur.v += b.v; }
       }
       return out;
     }
