@@ -1257,7 +1257,8 @@ html.pm-mob .pm-cell .pm-v-hover{opacity:1;pointer-events:auto}
 /* the two layers that cover the whole chart stay see-through to the finger: only their own buttons take a touch */
 html.pm-mob .pm-cell .pm-tcb.pm-v-hover,html.pm-mob .pm-cell .pm-pbx.pm-v-hover,html.pm-mob .pm-cell .pm-scc.pm-v-hover{pointer-events:none}
 .pm-scw{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;pointer-events:none}
-.pm-scc{color:#b8b8b2;font-weight:600;padding:1px 3px;border-radius:4px;background:rgba(0,0,0,.35)}
+/* as on TradingView, the currency sits in a strip across the foot of the price scale, on the chart's own background, so the lowest price never shows through it (Omid Dabbaghchi Mokri) */
+.pm-scc{color:#b8b8b2;font-weight:600;padding:3px 0;align-self:stretch;text-align:center;background:var(--pm-bg,#000)}
 .pm-scal{display:flex;gap:2px;pointer-events:auto}
 .pm-scal button{border:1px solid rgba(255,255,255,.14);background:rgba(20,20,24,.85);color:#9a9a94;font:600 11px/1 inherit;width:20px;height:18px;border-radius:4px;cursor:pointer;padding:0}
 .pm-scal button.on{color:#fff;background:#2962ff;border-color:#2962ff}
