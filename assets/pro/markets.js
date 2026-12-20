@@ -169,8 +169,8 @@
     if (/_IRT$/.test(sym)) { var b = sym.slice(0, -4); return { sym: sym, kind: 'irt', base: b, quote: 'IRT', logo: '/data/logos/' + b + '.png', coin: b, src: 'Binance × tgju', minSec: 1 }; }
     var xq = /^([A-Z0-9]{1,12})_(BTC|ETH|BNB)$/.exec(sym);       /* a coin against bitcoin, ether or BNB, straight from Binance */
     if (xq && xq[1] !== xq[2]) return { sym: sym, kind: 'xq', base: xq[1], quote: xq[2], logo: '/data/logos/' + xq[1] + '.png', coin: xq[1], src: 'Binance', minSec: 1 };
-    var xm = /^FX_([A-Z]{3})([A-Z]{3})$/.exec(sym);
-    if (xm && xm[1] !== xm[2]) return { sym: sym, kind: 'fx2', base: xm[1], quote: xm[2], logo: P.fx ? P.fx.flag(xm[1]) : '', coin: null, src: 'fx', minSec: FXR && FXR.indexOf(xm[1] + xm[2]) >= 0 ? 3600 : 86400 };
+    var xm = /^FX_([A-Z]{3})([A-Z]{3})$/.exec(sym);   /* a world pair: USD here is the real dollar, so the US flag (Omid Dabbaghchi Mokri) */
+    if (xm && xm[1] !== xm[2]) return { sym: sym, kind: 'fx2', base: xm[1], quote: xm[2], logo: P.fx ? P.fx.flag(xm[1] === 'USD' ? 'USN' : xm[1]) : '', coin: null, src: 'fx', minSec: FXR && FXR.indexOf(xm[1] + xm[2]) >= 0 ? 3600 : 86400 };
     var fm = /^([A-Z0-9]{1,12})_([A-Z]{3})$/.exec(sym);
     if (fm) {
       /* BTC_USD: the real dollar (USDT × the dollar value of one tether); plain USDT pairs are BTC, ETH … */
