@@ -1,0 +1,771 @@
+{
+ "slug": "2026-12-20-quantifying-equity-dispersion-in-post-expiry-tech-rallies",
+ "date": "2026-12-20",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-20T09:24:22+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX",
+  "NVDA",
+  "MSFT",
+  "META",
+  "AAPL"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 7301.33,
+   "chg_1d": 1.46,
+   "chg_1w": 3.33,
+   "chg_1m": -0.3,
+   "chg_1y": 8.63,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 27826.76,
+   "chg_1d": 1.53,
+   "chg_1w": 5.75,
+   "chg_1m": 2.62,
+   "chg_1y": 12.9,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "AAPL",
+   "name": "Apple",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-18",
+   "close": 337.76,
+   "chg_1d": 2.75,
+   "chg_1w": -0.26,
+   "chg_1m": -4.17,
+   "chg_1y": 24.25,
+   "source": "Apple · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/AAPL/"
+  },
+  {
+   "id": "MSFT",
+   "name": "Microsoft",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-18",
+   "close": 452.15,
+   "chg_1d": 2.95,
+   "chg_1w": 2.78,
+   "chg_1m": -11.04,
+   "chg_1y": -5.03,
+   "source": "Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-18",
+   "close": 141.22,
+   "chg_1d": 2.5,
+   "chg_1w": 10.73,
+   "chg_1m": -6.45,
+   "chg_1y": -17.39,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "META",
+   "name": "Meta",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-18",
+   "close": 712.46,
+   "chg_1d": 1.23,
+   "chg_1w": 3.65,
+   "chg_1m": 15.59,
+   "chg_1y": 9.69,
+   "source": "Meta · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/META/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6,
+     7
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    []
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [],
+    [
+     13
+    ],
+    [
+     14,
+     1
+    ]
+   ],
+   [
+    [
+     3,
+     4
+    ],
+    [],
+    [
+     4
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [],
+    [
+     15
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn",
+    "tip"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   []
+  ],
+  "mistakes": [
+   [
+    15
+   ],
+   []
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    15
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     {
+      "expr": "8.6 - 0.9",
+      "result": "7.7",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     {
+      "expr": "27826.76 ÷ 7301.33",
+      "result": "3.81",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "expr": "15.59 + 11.04",
+      "result": "26.63",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 50 ÷ 100",
+      "result": "50000",
+      "given": {
+       "hypothetical account allocation (USD)": 100000.0,
+       "leg weight percentage (%)": 50.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "50000 ÷ 712.46",
+      "result": "70.18",
+      "given": {
+       "long leg capital allocation (USD)": 50000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "50000 ÷ 452.15",
+      "result": "110.58",
+      "given": {
+       "short leg capital allocation (USD)": 50000.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Quantifying Equity Dispersion in Post-Expiry Tech Rallies",
+   "dek": "Learn how to measure single-stock return dispersion, analyze implied market correlation, and size beta-neutral equity pairs during periods of index decoupling.",
+   "sections": [
+    {
+     "h": "The Index Illusion: Low Volatility Masking Single-Stock Dispersion",
+     "t": [
+      "The Nasdaq 100 index rose 5.75% over 1 week to close at 27826.76.",
+      "Meta registered a 15.59% change over 1 month to close at 712.46, whereas Microsoft declined by 11.04% over 1 month to close at 452.15.",
+      "Nvidia fell 6.45% over 1 month with a 10.73% 1-week change to close at 141.22, and Micron sank about 6% on Friday despite projecting that year-over-year revenue will almost triple in the current quarter. Concurrently, Anthropic closed up 12% on Friday, lifting its market capitalization above $2 trillion."
+     ]
+    },
+    {
+     "h": "Understanding Cross-Sectional Return Dispersion and Implied Correlation",
+     "t": [
+      "In medical research, epidemiology, social science, and biology, a cross-sectional study is a type of research design that analyzes data from a population, or a representative subset, at a specific point in time.",
+      "In finance, correlation trading is a strategy in which the investor gets exposure to the average correlation of an index or an FX cross-currency pair.",
+      "Mathematically, cross-sectional return dispersion is measured as the weighted standard deviation of component returns relative to the index mean return. A drop in pairwise asset correlation expands this dispersion metric, creating relative-value trading opportunities across component pairs."
+     ]
+    },
+    {
+     "h": "What the Academic Research Says on Dispersion Regimes and Alpha Generation",
+     "t": [
+      "Stocks with higher dispersion in analysts' earnings forecasts earn lower future returns than otherwise similar stocks, with this effect most pronounced in small stocks and stocks that have performed poorly over the past year.",
+      "An asset pricing model with flexible heterogeneity in asset demand across investors, designed to match institutional and household holdings, illustrates how characteristics-based demand can be used to understand the role of institutions in asset market movements, volatility, and predictability.",
+      "A long-short portfolio sorted on firm-level hiring rate earns an average annual return of 8.6% in high-skill industries, and only 0.9% in low-skill industries, generating a 7.7 percentage point return differential that is not explained by the standard CAPM."
+     ]
+    },
+    {
+     "h": "Measuring Dispersion Indices vs Implied Correlation in Rate Expectations",
+     "t": [
+      "Quantitative equity traders evaluate cross-sectional return dispersion alongside implied correlation indexes to evaluate market decoupling. When stock-level volatility rises while index volatility remains subdued, implied correlation drops, signaling ideal conditions for dispersion trading.",
+      "In Kalshi prediction markets, the probability of a 25-basis-point Fed funds rate hike at the January 27, 2027 meeting stands at 81.6%, while the probability of a 25-basis-point hike at the March 17, 2027 meeting is 59.0%.",
+      "When evaluating broad tech indexes against benchmark markets, calculating relative price ratios helps establish underlying strength. The Nasdaq 100 close of 27826.76 relative to the S&P 500 close of 7301.33 yields an index benchmark ratio of 3.81."
+     ]
+    },
+    {
+     "h": "Practical Worked Example: Structuring Beta-Neutral Tech Pairs on Today's Prices",
+     "t": [
+      "To apply dispersion principles practically, consider constructing a long/short equity pair between Meta and Microsoft using recent closing prices. First, quantify the 1-month return spread between Meta (+15.59%) and Microsoft (-11.04%), which equals 26.63 percentage points.",
+      "Next, allocate capital evenly across both legs. For a hypothetical account allocation of 100000 USD with a 50% leg weight, the capital assigned to each position leg equals 50000 USD.",
+      "Using Meta's closing price of 712.46 USD, dividing the 50000 USD allocation yields 70.18 shares for the long leg.",
+      "Similarly, using Microsoft's closing price of 452.15 USD, dividing the 50000 USD allocation yields 110.58 shares for the short leg."
+     ]
+    },
+    {
+     "h": "Risk Management Framework and Common Pitfalls in High-Dispersion Regimes",
+     "t": [
+      "Trading high-dispersion environments requires strict risk controls to manage idiosyncratic stock exposure. Because single-stock swings can occur independently of index trends, position sizing must reflect stock volatility rather than index volatility.",
+      "Correlation does not imply causation, which refers to the inability to legitimately deduce a cause-and-effect relationship between two events or variables solely on the basis of an observed association or correlation between them.",
+      "Unhedged position drift can convert a neutral relative-value spread into an unintended directional market bet when underlying share prices diverge significantly."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate individual stock standard deviation relative to market index returns across identical time windows.",
+    "Verify beta weights across long and short position legs to prevent net directional market exposure."
+   ],
+   "mistakes": [
+    "Deducing a cause-and-effect relationship between two events or variables solely on the basis of an observed association or correlation between them is an example of a questionable-cause logical fallacy.",
+    "Failing to rebalance pair position weights after sharp single-day movements in volatile mega-cap stocks."
+   ],
+   "terms": [
+    [
+     "Cross-Sectional Study",
+     "A research design that analyzes data from a population or representative subset at a specific point in time."
+    ],
+    [
+     "Correlation Trading",
+     "A strategy in which the investor gets exposure to the average correlation of an index or an FX cross-currency pair."
+    ],
+    [
+     "Spurious Correlation",
+     "An observed association between two variables does not establish a cause-and-effect relationship."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "کمّی‌سازی پراکندگی بازده سهام در رالی‌های تکنولوژی پس از سررسید اختیارات",
+   "dek": "آموزش نحوه اندازه‌گیری پراکندگی بازده تک‌سهم، تحلیل همبستگی ضمنی بازار، و تعیین حجم جفت‌سهام‌های با بتا بی‌طرف در دوره‌های واگرایی شاخص.",
+   "sections": [
+    {
+     "h": "توهم شاخص: پنهان شدن پراکندگی تک‌سهم‌ها پشت نوسان‌پذیری پایین",
+     "t": [
+      "شاخص Nasdaq 100 طی 1 هفته 5.75% رشد کرد و در سطح 27826.76 بسته شد.",
+      "سهم Meta تغییر 15.59% را طی 1 ماه ثبت کرد و در 712.46 بسته شد، در حالی که Microsoft طی 1 ماه 11.04% افت کرد و در 452.15 بسته شد.",
+      "سهم Nvidia طی 1 ماه 6.45% افت داشت همراه با تغییر 10.73% در 1 هفته تا در 141.22 بسته شود، و Micron در روز جمعه حدود 6% سقوط کرد، با وجود اینکه پیش‌بینی کرده بود درآمد سالانه آن در فصل جاری تقریباً سه برابر می‌شود. هم‌زمان، Anthropic در روز جمعه 12% بالاتر بسته شد و ارزش بازار خود را به بالای $2 تریلیون رساند."
+     ]
+    },
+    {
+     "h": "درک پراکندگی بازده مقطعی (Cross-Sectional) و همبستگی ضمنی",
+     "t": [
+      "در تحقیقات پزشکی، همه‌گیرشناسی، علوم اجتماعی و زیست‌شناسی، مطالعه مقطعی نوعی طرح پژوهشی است که داده‌های یک جمعیت، یا نمونه‌ای نماینده از آن را در یک نقطه زمانی مشخص تحلیل می‌کند.",
+      "در مالی، معاملات همبستگی (Correlation Trading) استراتژی است که در آن سرمایه‌گذار در معرض میانگین همبستگی یک شاخص یا جفت‌ارز FX قرار می‌گیرد.",
+      "از نظر ریاضی، پراکندگی بازده مقطعی به عنوان انحراف معیار موزون بازده اجزا نسبت به میانگین بازده شاخص اندازه‌گیری می‌شود. افت در همبستگی جفت‌دارایی‌ها، این انحراف پراکندگی را گسترش می‌دهد و فرصت‌های معاملاتی ارزش نسبی (Relative-Value) را در میان جفت‌اجزا ایجاد می‌کند."
+     ]
+    },
+    {
+     "h": "پژوهش‌های آکادمیک درباره رژیم‌های پراکندگی و تولید آلفا چه می‌گویند",
+     "t": [
+      "سهامی که پراکندگی بالاتری در پیش‌بینی سود تحلیل‌گران دارند، بازده آتی کمتری نسبت به سهام مشابه کسب می‌کنند؛ این اثر در سهام کوچک و سهامی که طی یک سال گذشته عملکرد ضعیفی داشته‌اند، مشهودتر است.",
+      "یک مدل قیمت‌گذاری دارایی با ناهمگونی منعطف در تقاضای دارایی میان سرمایه‌گذاران، که برای انطباق با دارایی‌های نهادی و خانوار طراحی شده، نشان می‌دهد چگونه تقاضای مبتنی بر ویژگی‌ها می‌تواند برای درک نقش نهادها در تحرکات، نوسان‌پذیری و پیش‌بینی‌پذیری بازار دارایی استفاده شود.",
+      "یک پرتفوی long-short رتبه‌بندی‌شده بر اساس نرخ استخدام در سطح شرکت، متوسط بازده سالانه 8.6% در صنایع با مهارت بالا و تنها 0.9% در صنایع با مهارت پایین کسب می‌کند، که اختلاف بازده 7.7 واحد درصدی ایجاد می‌کند که توسط مدل CAPM استاندارد قابل توضیح نیست."
+     ]
+    },
+    {
+     "h": "اندازه‌گیری شاخص‌های پراکندگی در برابر همبستگی ضمنی در انتظارات نرخ بهره",
+     "t": [
+      "معامله‌گران کمی (Quant) سهام، پراکندگی بازده مقطعی را در کنار شاخص‌های همبستگی ضمنی ارزیابی می‌کنند تا واگرایی بازار را سنجش نمایند. زمانی که نوسان‌پذیری تک‌سهم افزایش می‌یابد در حالی که نوسان‌پذیری شاخص محدود می‌ماند، همبستگی ضمنی کاهش یافته و شرایط ایده آل برای معاملات پراکندگی (Dispersion Trading) را سیگنال می‌دهد.",
+      "در بازارهای پیش‌بینی Kalshi، احتمال افزایش 25 نقطه پایه‌ای نرخ بهره فدرال رزرو در نشست 27 ژانویه 2027 برابر 81.6% است، در حالی که احتمال افزایش 25 نقطه پایه‌ای در نشست 17 مارس 2027 برابر 59.0% است.",
+      "هنگام ارزیابی شاخص‌های جامع تکنولوژی در برابر بازارهای بنچمارک، محاسبه نسبت‌های قیمت نسبی به تعیین قدرت بنیادی کمک می‌کند. قیمت پایانی Nasdaq 100 در 27826.76 نسبت به قیمت پایانی S&P 500 در 7301.33 نسبت بنچمارک شاخص 3.81 را به‌دست می‌دهد."
+     ]
+    },
+    {
+     "h": "نمونه کاربردی عملی: ساختاردهی جفت‌های تکنولوژی با بتا بی‌طرف بر اساس قیمت‌های امروز",
+     "t": [
+      "برای به کارگیری عملی اصول پراکندگی، ساخت یک جفت‌سهام long/short بین Meta و Microsoft را با استفاده از قیمت‌های پایانی اخیر در نظر بگیرید. ابتدا، اسپرد بازده 1 ماهه بین Meta (+15.59%) و Microsoft (-11.04%) را کمّی کنید که برابر با 26.63 واحد درصد است.",
+      "سپس، سرمایه را به طور مساوی بین هر دو بخش (Leg) تخصیص دهید. برای یک تخصیص حساب فرض 100000 USD با وزن 50% برای هر بخش، سرمایه تخصیص‌یافته به هر موقعیت برابر 50000 USD است.",
+      "با استفاده از قیمت پایانی Meta برابر 712.46 USD، تقسیم 50000 USD تخصیص‌یافته منجر به 70.18 سهم برای بخش long می‌شود.",
+      "به همین ترتیب، با استفاده از قیمت پایانی Microsoft برابر 452.15 USD، تقسیم 50000 USD تخصیص‌یافته منجر به 110.58 سهم برای بخش short می‌شود."
+     ]
+    },
+    {
+     "h": "چارچوب مدیریت ریسک و دام‌های رایج در رژیم‌های پراکندگی بالا",
+     "t": [
+      "معامله در محیط‌های با پراکندگی بالا نیازمند کنترل‌های سخت‌گیرانه ریسک برای مدیریت ریسک‌های خاص (Idiosyncratic) تک‌سهم است. از آنجا که نوسانات تک‌سهم می‌تواند مستقل از روند شاخص رخ دهد، تعیین حجم موقعیت باید بازتاب‌دهنده نوسان‌پذیری سهم باشد نه نوسان‌پذیری شاخص.",
+      "همبستگی به معنای علیت نیست؛ این امر به عدم امکان استنتاج منطقی یک رابطه علت و معلولی بین دو رویداد یا متغیر صرفاً بر اساس یک وابستگی یا همبستگی مشاهده‌شده بین آن‌ها اشاره دارد.",
+      "انحراف پوشش‌داده‌نشده موقعیت (Unhedged position drift) می‌تواند یک اسپرد ارزش نسبی خنثی را زمانی که قیمت‌های سهام پایه به شدت واگرا می‌شوند، به یک شرط‌بندی جهتی ناخواسته در بازار تبدیل کند."
+     ]
+    }
+   ],
+   "checklist": [
+    "انحراف معیار تک‌سهم را نسبت به بازده شاخص بازار در بازه‌های زمانی یکسان محاسبه کنید.",
+    "وزن‌های بتا را در بخش‌های موقعیت short و long تایید کنید تا از قرار گرفتن در معرض ریسک جهتی خالص بازار جلوگیری شود."
+   ],
+   "mistakes": [
+    "استنتاج رابطه علت و معلولی بین دو رویداد یا متغیر صرفاً بر اساس یک وابستگی یا همبستگی مشاهده‌شده بین آن‌ها، نمونه‌ای از مغالطه منطقی علت نادرست است.",
+    "عدم تعدیل مجدد (Rebalance) وزن‌های موقعیت جفت‌سهام پس از تحرکات شدید تک‌روزه در سهام ارزشمند و با نوسان بالا (Mega-cap)."
+   ],
+   "terms": [
+    [
+     "Cross-Sectional Study",
+     "یک طرح پژوهشی که داده‌های یک جمعیت یا نمونه‌ای نماینده از آن را در یک نقطه زمانی مشخص تحلیل می‌کند."
+    ],
+    [
+     "Correlation Trading",
+     "استراتژی که در آن سرمایه‌گذار در معرض میانگین همبستگی یک شاخص یا جفت‌ارز FX قرار می‌گیرد."
+    ],
+    [
+     "Spurious Correlation",
+     "وابستگی مشاهده‌شده بین دو متغیر که رابطه علت و معلولی را اثبات نمی‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دیاریکردنی بڕی پەشێویی پشکەکان لە پاشەکشێی دوای بەسەرچوونی بەهای تەکنەلۆژیا",
+   "dek": "فێربە چۆن جیاوازی گەڕانەوەی تاکە-پشکەکان دەپێویت، شیکاری بۆ هاوپەیوەندی شاراوەی بازار دەکەیت، و جووتە پشکەکانی بێلایەن لە بیتا قەبارەبەند دەکەیت لە سەردەمی لێکجیابوونەوەی پێوەرەکاندا.",
+   "sections": [
+    {
+     "h": "وەهمی پێوەر: کەمی نەسەقامگیری کە پەشێویی تاکە-پشکەکان دەشارێتەوە",
+     "t": [
+      "پێوەری Nasdaq 100 بە ڕێژەی 5.75% لە ماوەی 1 هەفتەدا بەرزبووەوە و لە 27826.76 داخرا.",
+      "پشکی Meta گۆڕانکاری 15.59%ی لە ماوەی 1 مانگدا تۆمارکرد و لە 712.46 داخرا، لە کاتێکدا Microsoft بە ڕێژەی 11.04% لە ماوەی 1 مانگدا دابەزی و لە 452.15 داخرا.",
+      "پشکی Nvidia بە ڕێژەی 6.45% لە ماوەی 1 مانگدا دابەزی لەگەڵ گۆڕانکاری 10.73%ی 1 هەفتەییدا و لە 141.22 داخرا، و Micron نزیکەی 6% لە ڕۆژی هەینیدا دابەزی لەگەڵ ئەوەی پێشبینی دەکرد دااهاتی ساڵانەی نزیکەی سێ بەراشبێتەوە لە چارەکی ئێستادا. لە هەمان کاتدا، Anthropic لە ڕۆژی هەینیدا 12% بەرزبووەوە و داخرانی تۆمارکرد، کە بەهای بازاڕییەکەی بەرزکردەوە بۆ سەرووی $2 تریلیۆن."
+     ]
+    },
+    {
+     "h": "تێگەیشتن لە پەشێویی گەڕانەوەی ئاڕاستەیی و هاوپەیوەندی شاراوە",
+     "t": [
+      "لە توێژینەوە پزیشکییەکان، پەتاناسی، زانستە کۆمەڵایەتییەکان و بیۆلۆژیا، توێژینەوەی ئاڕاستەیی (cross-sectional) جۆرێکە لە دیزاینی توێژینەوە کە داتا لە دانیشتوانێک، یان ژێرکۆمەڵەیەکی نوێنەر، لە خاڵێکی دیاریکراوی کاتدا شیکار دەکات.",
+      "لە داراییدا، بازرگانیی هاوپەیوەندی (correlation trading) ستراتیژییەکی بازرگانییە کە تێیدا وەبەرهێنەر بەرکەوتنی دەبێت بۆ تێکڕای هاوپەیوەندی پێوەرێک یان جووتە دراوێکی FX.",
+      "لە ڕووی ماتماتیکییەوە، پەشێویی گەڕانەوەی ئاڕاستەیی وەک لادانی ستانداردی کێشراوی گەڕانەوەی پێکهاتەکان بەراورد بە تێکڕای گەڕانەوەی پێوەرەکە دەپێورێت. دابەزینی هاوپەیوەندی نێوان جووتە داراییەکان ئەم پێوەرەی پەشێوییە فراوانتر دەکات، کە دەرفەتی بازرگانیی بەهای بەراوردکاری لە نێوان جووتە پێکهاتەکاندا دروست دەکات."
+     ]
+    },
+    {
+     "h": "توێژینەوە ئەکادیمییەکان چی دەڵێن لەسەر ڕژێمەکانی پەشێوی و دروستکردنی ئاڵفا",
+     "t": [
+      "ئەو پشکانەی کە پەشێویی باڵاتریان هەیە لە پێشبینی دااهاتی شیکەرەواندا، گەڕانەوەی دواڕۆژی کەمتریان دەستدەکەوێت بەراورد بە پشکە هاوشێوەکان، و ئەم کاریگەرییە زیاتر لە پشکە بچووکەکان و ئەو پشکانەی لە ساڵی ڕابردوودا ئاستیان خراپ بووە دەردەکەوێت.",
+      "مۆدێلی بەهاپێدانی سەرمایە لەگەڵ جیاوازیی نەرم لە داواکاری سەرمایە لە نێوان وەبەرهێنەراندا، کە دیزاین کراوە بۆ هاوتاکردنی خاوەندارێتی دامەزراوەیی و ماڵان، نیشانی دەدات چۆن داواکاری لەسەر بنەمای تایبەتمەندییەکان دەکرێت بەکاربهێنرێت بۆ تێگەیشتن لە ڕۆڵی دامەزراوەکان لە جوڵەکانی بازاڕی دارایی، نەسەقامگیری، و پێشبینیکردن.",
+      "پۆرتفۆلیۆیەکی long-short کە لەسەر بنەمای ڕێژەی دامەزراندنی کۆمپانیاکان ڕێکخراوە، تێکڕای گەڕانەوەی ساڵانەی 8.6% بەدەستدەهێنێت لە پیشەسازییە بەرز-مەشقەکاندا، و تەنها 0.9% لە پیشەسازییە نزم-مەشقەکاندا، کە جیاوازی گەڕانەوەی 7.7 خاڵی سەدی دروست دەکات کە بە CAPMی ستاندارد ڕوون ناکرێتەوە."
+     ]
+    },
+    {
+     "h": "پێوانی پێوەرەکانی پەشێوی بەرامبەر هاوپەیوەندی شاراوە لە پێشبینی ڕێژەی سووددا",
+     "t": [
+      "بازرگانانی چەندایەتیی پشکەکان شیکاری بۆ پەشێویی گەڕانەوەی ئاڕاستەیی دەكەن لەگەڵ پێوەرەکانی هاوپەیوەندی شاراوە بۆ هەڵسەنگاندنی لێکجیابوونەوەی بازاڕ. کاتێک نەسەقامگیری لەسەر ئاستی پشک بەرز دەبێتەوە لە کاتێکدا نەسەقامگیری پێوەر بە کەمی دەمێنێتەوە، هاوپەیوەندی شاراوە دادەبەزێت، کە نیشانەیە بۆ بارودۆخی گونجاو بۆ بازرگانیی پەشێوی.",
+      "لە بازاڕەکانی پێشبینی Kalshi، ئەگەری زیادکردنی ڕێژەی سوودی فیدراڵی بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027 لەسەر 81.6% وەستاوە، لە کاتێکدا ئەگەری زیادکردنی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 17ی ئاداری 2027 بریتییە لە 59.0%.",
+      "کاتێک پێوەرە گشتییەکانی تەکنەلۆژیا بەراورد دەکرێن بە بازاڕە بنچینەیییەکان، هەژمارکردنی ڕێژەی بەهای بەراوردکاری یارمه‌تیده‌ره‌ بۆ دیاریکردنی هێزی بنەڕەتی. داخرانی Nasdaq 100 لە 27826.76 بەراورد بە داخرانی S&P 500 لە 7301.33 ڕێژەی بنچینەیی پێوەرەکە دەدات بە بڕی 3.81."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەی کرداری: پێکهێنانی جووتە تەکنەلۆژییەکانی بێلایەن لە بیتا لەسەر بەهاکانی ئەمڕۆ",
+     "t": [
+      "بۆ جێبەجێکردنی پرەنسیپەکانی پەشێوی بە شێوەیەکی کرداری، بیر لە دروستکردنی جووتە پشکێکی long/short بکەرەوە لە نێوان Meta و Microsoft بە بەکارهێنانی بەهاکانی داخرانی دوایی. یەکەم، جیاوازی گەڕانەوەی 1 مانگی دیاریبکە لە نێوان Meta (+15.59%) و Microsoft (-11.04%)، کە یەکسانە بە 26.63 خاڵی سەدی.",
+      "دوپات، سەرمایەکە بە یەکسانی بەسەر هەردوو لایەنەکەدا دابەش بکە. بۆ هەژمارێکی گریمانەیی بە سەرمایەی 100000 USD و کێشی 50% بۆ هەر لایەک، سەرمایەی دیاریکراو بۆ هەر شوێنێک یەکسانە بە 50000 USD.",
+      "بۆ پشکی Meta لە بەهای داخرانی 712.46 USD، دابەشکردنی سەرمایەی 50000 USD بڕی 70.18 پشک دەدات بۆ لایەنی long.",
+      "بە هەمان شێوە، بۆ پشکی Microsoft لە بەهای داخرانی 452.15 USD، دابەشکردنی سەرمایەی 50000 USD بڕی 110.58 پشک دەدات بۆ لایەنی short."
+     ]
+    },
+    {
+     "h": "چوارچێوەی بەڕێوەبردنی مەترسی و هەڵە باوەکان لە ڕژێمەکانی بەرزی پەشێویدا",
+     "t": [
+      "بازرگانیکردن لە ژینگەکانی بەرزی پەشێویدا پێویستی بە کۆنترۆڵی توندی مەترسی هەیە بۆ بەڕێوەبردنی بەرکەوتنی تایبەتی پشکەکان. چونکە جوڵەی تاکە-پشکەکان دەکرێت بە سەربەخۆ لە ئاڕاستەی پێوەر ڕووبدات، قەبارەی شوێن دەبێت ڕەنگدانەوەی نەسەقامگیری پشک بێت نەک نەسەقامگیری پێوەر.",
+      "هاوپەیوەندی بە مانای هۆکارێتی نەیەت، کە ئاماژەیە بۆ نەبوونی توانای یاسایی بۆ دەرهێنانی پەیوەندی هۆکار و کاریگەری لە نێوان دوو ڕووداو یان گۆڕاو تەنها لەسەر بنەمای پەیوەندی یان هاوپەیوەندی بینراوی نێوانیان.",
+      "بێلاڕێدانی شوێنی بێ-پەرژینکراو (unhedged) دەکرێت جیاوازی بەهای بەراوردکاری بێلایەن بگۆڕێت بۆ گرەوێکی ئاڕاستەیی نەویستراوی بازاڕ کاتێک بەهای پشکە بنەڕەتییەکان بە شێوەیەکی بەرچاو لێکجیادەبنەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "لادانی ستاندارد بۆ پشکی تاکەکەس هەژمار بکه بەراورد بە گەڕانەوەی پێوەری بازاڕ لە ماوەی کاتیی هاوشێوەدا.",
+    "کێشەکانی بیتا لە نێوان لایەنەکانی پۆزسیۆنی long و short پشتڕاست بکەرەوە بۆ ڕێگریکردن لە بەرکەوتنی ئاڕاستەیی نەتیجەیی بازاڕ."
+   ],
+   "mistakes": [
+    "دەرهێنانی پەیوەندی هۆکار و کاریگەری لە نێوان دوو ڕووداو یان گۆڕاو تەنها لەسەر بنەمای پەیوەندی یان هاوپەیوەندی بینراوی نێوانیان هەڵەیەکی مەنتقیی هۆکاری گوماناوییە.",
+    "فەرامۆشکردنی هاوسەنگکردنەوەی کێشی شوێنەکانی جووتە پشکەکان دوای جوڵەی بەهێزی یەک-ڕۆژەی پشکە گەورەکانی بازاڕ."
+   ],
+   "terms": [
+    [
+     "Cross-Sectional Study",
+     "دیزاینێکی توێژینەوەیە کە داتا لە دانیشتوانێک یان ژێرکۆمەڵەیەکی نوێنەر لە خاڵێکی دیاریکراوی کاتدا شیکار دەکات."
+    ],
+    [
+     "Correlation Trading",
+     "ستراتیژییەکە کە تێیدا وەبەرهێنەر بەرکەوتنی دەبێت بۆ تێکڕای هاوپەیوەندی پێوەرێک یان جووتە دراوێکی FX."
+    ],
+    [
+     "Spurious Correlation",
+     "پەیوەندییەکی بینراوی نێوان دوو گۆڕاو پەیوەندیی هۆکار و کاریگەری سەلمێنراو دروست ناکات."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27826.76 on 2026-12-18; change over 1 day: 1.53%; change over 1 week: 5.75%; change over 1 month: 2.62%; change over 1 year: 12.9%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T09:01:59+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "An eerie similarity to 1929 emerges as markets head toward record-breaking options expiry",
+   "url": "https://www.cnbc.com/2026/12/18/an-eerie-similarity-to-1929-emerges-as-markets-head-toward-record-breaking-options-expiry.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T15:11: An eerie similarity to 1929 emerges as markets head toward record-breaking options expiry",
+   "checked": {
+    "at": "2026-12-20T09:02:01+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Microsoft — Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Microsoft (USD), source Microsoft · Yahoo Finance: daily close 452.15 on 2026-12-18; change over 1 day: 2.95%; change over 1 week: 2.78%; change over 1 month: -11.04%; change over 1 year: -5.03%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T09:02:00+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Meta — Meta · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/META/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Meta (USD), source Meta · Yahoo Finance: daily close 712.46 on 2026-12-18; change over 1 day: 1.23%; change over 1 week: 3.65%; change over 1 month: 15.59%; change over 1 year: 9.69%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T09:02:00+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 141.22 on 2026-12-18; change over 1 day: 2.5%; change over 1 week: 10.73%; change over 1 month: -6.45%; change over 1 year: -17.39%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T09:02:00+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
+   "url": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T22:13: Anthropic soars 12% to close above $2 trillion market cap for the first time. The article's own text: Anthropic carried out a record IPO in November, but trading got off to a rocky start following its Nasdaq debut. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Shares of Anthropic closed up 12% on Friday, lifting the artificial intelligence company's market capitalization above $2 trillion for the first time. Anthropic carried out a record IPO in November, but trading got off to a rocky start following its Nasdaq debut as Wall Street grew weary about the feasibility of the industry's multitrillion-dollar infrastructure buildout. But confidence in the AI trade has rebounded, and Anthropic has only posted two down days since Nov. 25. The nearly six-year-old AI company is expected to join the Nasdaq-100 when the market opens on Monday, which likely helped give shares a boost this week. Investors are also bullish on Anthropic's position in the enterprise market, as well as its ability to help companies harden their systems against a growing wave of AI-enabled cyberattacks. Anthropic CEO Dario Amodei co-founded the company in 2021 alongside a handful of researchers, including his sister, Daniela Amodei, who defected from OpenAI. Daniela Amodei is now the richest self-made woman in America , worth…",
+   "checked": {
+    "at": "2026-12-20T09:02:00+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+   "url": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T12:10: Micron offers year-end reassurance on AI buildout. But skepticism remains. The article's own text: Micron predicted that year-over-year revenue will almost triple in the current quarter and suggested that there's no slowdown in sight. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Despite Wall Street's growing skepticism of the artificial intelligence buildout, Micron is closing out 2026 with a clear message for investors: There's no slowdown. \"Frankly, we do not see when supply catches up with demand,\" CEO Sanjay Mehrotra told CNBC's \"Squawk on the Street\" on Friday. As the last major infrastructure player to report earnings in 2026, Micron topped expectations and narrowly beat estimates for guidance, projecting that year-over-year revenue will almost triple in the current quarter. None of that was enough to impress Wall Street, as the stock sank about 6% on Friday. Micron shares are down 24% for the quarter but still up over 180% for the year, as the AI trade whipsaws. Micron's report landed days after software vendor Oracle beat estimates and a week after chipmaker Broadcom topped expectations with 97% year-over-year revenue growth. Investors, however, are looking to 2027 and beyond. That's where they see uncertainty, which helps explain the Nasdaq's lackluster performance of late. The…",
+   "checked": {
+    "at": "2026-12-20T09:02:01+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Cross-sectional study",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cross-sectional_study",
+   "date": "2026-04-18",
+   "excerpt": "In medical research, epidemiology, social science, and biology, a cross-sectional study is a type of research design that analyzes data from a population, or a representative subset, at a specific point in time—that is, cross-sectional data.",
+   "checked": {
+    "at": "2026-12-20T09:02:01+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Correlation trading",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Correlation_trading",
+   "date": "2026-09-21",
+   "excerpt": "In finance, correlation trading is a strategy in which the investor gets exposure to the average correlation of an index or an FX cross-currency pair.",
+   "checked": {
+    "at": "2026-12-20T09:02:02+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Differences of Opinion and the Cross Section of Stock Returns",
+   "url": "https://doi.org/10.1111/0022-1082.00490",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Karl B. Diether",
+    "Christopher J. Malloy",
+    "Anna D. Scherbina"
+   ],
+   "date": "2002",
+   "cited_by": 2256,
+   "excerpt": "We provide evidence that stocks with higher dispersion in analysts' earnings forecasts earn lower future returns than otherwise similar stocks. This effect is most pronounced in small stocks and stocks that have performed poorly over the past year. Interpreting dispersion in analysts forecasts as a proxy for differences in opinion about a stock, we show that this evidence is consistent with the hypothesis that prices will reflect the optimistic view whenever investors with the lowest valuations do not trade. By contrast, our evidence is inconsistent with a view that dispersion in analysts' forecasts proxies for risk.",
+   "checked": {
+    "at": "2026-12-20T09:02:02+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "A Demand System Approach to Asset Pricing",
+   "url": "https://doi.org/10.1086/701683",
+   "publisher": "Journal of Political Economy",
+   "authors": [
+    "Ralph S. J. Koijen",
+    "Motohiro Yogo"
+   ],
+   "date": "2018",
+   "cited_by": 826,
+   "excerpt": "We develop an asset pricing model with flexible heterogeneity in asset demand across investors, designed to match institutional and household holdings. A portfolio choice model implies characteristics-based demand when returns have a factor structure and expected returns and factor loadings depend on the assets’ own characteristics. We propose an instrumental variables estimator for the characteristics-based demand system to address the endogeneity of demand and asset prices. Using US stock market data, we illustrate how the model could be used to understand the role of institutions in asset market movements, volatility, and predictability.",
+   "checked": {
+    "at": "2026-12-20T09:02:02+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Labor-Force Heterogeneity and Asset Prices: The Importance of Skilled Labor",
+   "url": "https://doi.org/10.1093/rfs/hhx070",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Frederico Belo",
+    "Jun Li",
+    "Xiaoji Lin"
+   ],
+   "date": "2017",
+   "cited_by": 283,
+   "excerpt": "Previous studies have identified a negative relation between firms’ hiring rates and future stock returns in the cross-section. We document that this relation is significantly steeper in industries that rely relatively more on high-skill workers than low-skill workers. A long-short portfolio sorted on firm-level hiring rate earns an average annual return of 8.6% in high-skill industries, and only 0.9% in low-skill industries. Moreover, this pattern is not explained by the standard CAPM. These findings are consistent with a neoclassical model with labor force heterogeneity and labor market frictions if it is more costly to replace high-skill than low-skill workers. Received August 14, 2015; editorial decision December 31, 2016 by Editor Leonid Kogan.",
+   "checked": {
+    "at": "2026-12-20T09:02:02+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-20",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 81.6, \"hold\": 15.9, \"hike more than 25bp\": 1.4}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 59.0, \"hold\": 34.6, \"cut 25bp\": 4.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-20T09:02:00+00:00",
+    "status": 429
+   },
+   "n": 13
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7301.33 on 2026-12-18; change over 1 day: 1.46%; change over 1 week: 3.33%; change over 1 month: -0.3%; change over 1 year: 8.63%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T09:01:59+00:00",
+    "status": 200
+   },
+   "n": 14
+  },
+  {
+   "kind": "ref",
+   "title": "Correlation does not imply causation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation",
+   "date": "2026-12-05",
+   "excerpt": "The phrase \"correlation does not imply causation\" refers to the inability to legitimately deduce a cause-and-effect relationship between two events or variables solely on the basis of an observed association or correlation between them. The idea that \"correlation implies causation\" is an example of a questionable-cause logical fallacy, in which two events occurring together are taken to have established a cause-and-effect relationship.",
+   "checked": {
+    "at": "2026-12-20T09:02:01+00:00",
+    "status": 200
+   },
+   "n": 15
+  }
+ ],
+ "words": 717,
+ "read_min": 3,
+ "check": {
+  "supported": 11,
+  "partial": 15,
+  "unsupported": 3,
+  "unchecked": 0,
+  "numbers": 0
+ },
+ "models": {
+  "gemini-3.6-flash": 4,
+  "gemini-3.8-flash": 4,
+  "gemini-3.5-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
