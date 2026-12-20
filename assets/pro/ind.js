@@ -463,7 +463,10 @@
       }
     }
     for (var i = 0; i < bars.length; i++) {
-      var b = bars[i]; vol += b.v || 0;
+      var b = bars[i];
+      /* a candle that carries its trades (Bitstamp): the bars are built trade by trade, as TradingView builds them from ticks (Omid Dabbaghchi Mokri) */
+      if (b.tr && b.tr.length) { var k = (b.v || 0) / b.tr.reduce(function (a, r) { return a + r[1]; }, 0) || 1; for (var u = 0; u < b.tr.length; u++) { vol += b.tr[u][1] * k; feed(b.tr[u][0], Math.max(b.t, Math.floor(b.tr[u][3]))); } continue; }
+      vol += b.v || 0;
       var path = b.c >= b.o ? [b.o, b.l, b.h, b.c] : [b.o, b.h, b.l, b.c];
       for (var j = 0; j < 4; j++) feed(path[j], b.t);
     }
