@@ -37,9 +37,9 @@ GIVE_UP_HOURS = 12
 SRC_LINK = re.compile(r"https?://(?:x|twitter)\.com/\w+/status/\d+", re.I)
 
 
-def read(channel):
-    """-> [{id, iso, text, video}] for posts with a downloadable video, oldest first"""
-    r = requests.get(f"https://t.me/s/{channel}", headers=UA, timeout=30)
+def read(channel, before=None):
+    """-> [{id, iso, text, video, source}] for video posts, oldest first (before: an older page of the channel)"""
+    r = requests.get(f"https://t.me/s/{channel}" + (f"?before={before}" if before else ""), headers=UA, timeout=30)
     r.raise_for_status()
     soup = BeautifulSoup(r.text, "html.parser")
     out = []

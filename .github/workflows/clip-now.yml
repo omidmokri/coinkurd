@@ -5,8 +5,11 @@ on:
   workflow_dispatch:
     inputs:
       id:
-        description: "post number in the source channel"
+        description: "post number(s) in the source channel, comma separated"
         required: true
+      gap:
+        description: "seconds between posts"
+        default: "0"
       src:
         description: "source channel"
         default: "bitcoin"
@@ -17,7 +20,7 @@ permissions:
 jobs:
   send:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,6 +33,7 @@ jobs:
           PYTHONUNBUFFERED: "1"
           CLIP_ID: ${{ inputs.id }}
           CLIP_SRC: ${{ inputs.src }}
+          CLIP_GAP: ${{ inputs.gap }}
           REF_BOT_TOKEN: ${{ secrets.REF_BOT_TOKEN }}
           CHANNEL: "@Coin_Kurd"
           MAIN_WORKTREE: ${{ github.workspace }}
