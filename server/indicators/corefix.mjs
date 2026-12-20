@@ -15,7 +15,7 @@
 //   9. drawings made with force_overlay = true (labels, lines, boxes, …): the engine keeps them apart (__labels_overlay__
 //      and the like) and the runner read only the usual ones, so on a price-chart script they were lost; TradingView
 //      draws them on the price chart, so they are now read with the others
-export const CORE_VER = '2026-12-20h';   // a new one makes the server check the vault's failing scripts again
+export const CORE_VER = '2026-12-20i';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 9: drawings made with force_overlay = true are read too when the script itself sits on the price chart
   ["  const live = (k, max) => { const row = ctx.plots && ctx.plots[k] && ctx.plots[k].data; const all = []; for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) if (z && !z._deleted) all.push(z); return all.slice(-Math.max(1, Math.min(500, max | 0 || 50))); };",
@@ -344,6 +344,7 @@ export const CORE_FIXES = [
 //   e. a name the engine never declared: the error says which kinds of code sit above it (his names become x) (below)
 //   f. a function the engine's first look missed: the script is read again with the full list of functions (below)
 //   g. a drawing method called on an na object (set_…, get_…, delete): nothing happens and get_… gives na, as in Pine (below)
+//   m. x[n] of a value that is not a series (a function's result, array.get(…)[1]) (below)
 export const PINETS_FIXES = [
   // c. a loop variable named like a function or type (for pivot in …, for [i, ob] in …): its uses are renamed to
   //    pivot_var by the engine but the loop variable itself was not, so the script stopped with "pivot_var" undeclared
@@ -445,6 +446,13 @@ export const PINETS_FIXES = [
      + 'if(k==="isrealtime"||k==="islast"){L.ev=L.ev||[];const c=k==="isrealtime"?"R":"S",t=L.ev[L.ev.length-1];if(t&&t.replace(/ x\\d+$/,"")===c){const m=/ x(\\d+)$/.exec(t);L.ev[L.ev.length-1]=c+" x"+((m?+m[1]:1)+1)}else L.ev.length<160&&L.ev.push(c)}}}'
      + 'get islast(){this.__bsn("islast");return this.context.idx===this.context.length-1}get isfirst(){return this.context.idx===0}'
      + 'get ishistory(){this.__bsn("ishistory");return this.context.idx<this.context.length-1}get isrealtime(){this.__bsn("isrealtime");return this.context.idx===this.context.length-1}'],
+  // m. x[n] of a value the engine keeps no history for (a function's result f()[1], array.get(a, 0)[1]): the engine gave
+  //    the value of this bar, so label.delete(f()[1]) deleted the label the script had just made on the last bar and
+  //    Kurdistani RSI Helper's pivot labels (240, D, W, 1M) were lost (Omid, Dec 20). On TradingView x[n] is the value n
+  //    bars back, which can never be a drawing made after that bar: such a drawing now reads as na. Everything else is
+  //    as before. Omid Dabbaghchi Mokri
+  [/get\((\w+),(\w+)\)\{if\(\(\2==null\|\|Number\.isNaN\(\2\)\)&&\(\2=0\),typeof \2=="number"&&!Number\.isInteger\(\2\)&&\(\2=Math\.trunc\(\2\)\),\1 instanceof (\w+)\)return \1\.get\(\2\);if\(Array\.isArray\(\1\)\)\{const (\w+)=\1\.length-1-\2;return \4<0\|\|\4>=\1\.length\?NaN:\1\[\4\]\}return \1\}/,
+   (m, e, i, Y, r) => m.slice(0, -('return ' + e + '}').length) + 'return ' + i + '>0&&' + e + '&&typeof ' + e + '=="object"&&typeof ' + e + '._createdAtBar=="number"&&' + e + '._createdAtBar>this.idx-' + i + '?NaN:' + e + '}'],
 ];
 export function patchPinets(body) {
   const missed = [];
