@@ -64,9 +64,10 @@
   Trades.prototype.tell = function (r) { this.subs.slice().forEach(function (f) { try { f(r); } catch (e) { if (window.console) console.error(e); } }); };
   Trades.prototype.lastId = function () { var L = this.list; return L.length ? L[L.length - 1][4] : 0; };
   Trades.prototype.load = function () {
-    var self = this, g = ++this.gen;
+    var self = this, g = ++this.gen, t0 = Date.now();
     P.ifUp(HOST, function () { return P.getJSON(API + 'transactions/' + pairOf(self.base) + '/?time=day', 25000); }).then(function (a) {
       if (g !== self.gen || self.dead || !Array.isArray(a)) return;
+      self.syncAt = t0;
       var L = [];
       for (var i = a.length - 1; i >= 0; i--) { var x = a[i], t = +x.date, p = +x.price, q = +x.amount, id = +x.tid; if (t > 0 && p > 0 && q > 0 && id > 0) L.push([t, p, q, +x.type === 1 ? 1 : 0, id]); }
       if (!L.length) return;
@@ -78,27 +79,49 @@
   Trades.prototype.open = function () {
     var self = this; if (this.dead || this.ws || !window.WebSocket) return;
     var w; try { w = this.ws = new WebSocket(WSU); } catch (e) { this.ws = null; return; }
-    w.onopen = function () { try { w.send(JSON.stringify({ event: 'bts:subscribe', data: { channel: 'live_trades_' + pairOf(self.base) } })); } catch (e) { } };
+    w.onopen = function () { self.fails = 0; self.live = true; try { w.send(JSON.stringify({ event: 'bts:subscribe', data: { channel: 'live_trades_' + pairOf(self.base) } })); } catch (e) { } };
     w.onmessage = function (e) {
-      var m; try { m = JSON.parse(e.data); } catch (x) { return; }
+      self.syncAt = Date.now(); var m; try { m = JSON.parse(e.data); } catch (x) { return; }
       if (m && m.event === 'bts:request_reconnect') { try { w.close(); } catch (x) { } return; }
       if (!m || m.event !== 'trade' || !m.data) return;
       var d = m.data, t = d.microtimestamp ? +d.microtimestamp / 1e6 : +d.timestamp, r = [t, +d.price, +d.amount, +d.type === 1 ? 1 : 0, +d.id];
-      if (!(r[0] > 0 && r[1] > 0 && r[2] > 0 && r[4] > 0) || r[4] <= self.lastId()) return;
-      self.list.push(r);
-      if (self.list.length > 5000 && self.list[0][0] < r[0] - KEEP) { var cut = r[0] - 86400, k = 0; while (k < self.list.length && self.list[k][0] < cut) k++; self.list = self.list.slice(k); self.from = Math.max(self.from, Math.floor(cut) + 1); }
-      self.tell(r);
+      self.add(r);
     };
     w.onclose = function () {
-      if (self.ws === w) self.ws = null; if (self.dead || !self.refs) return;
-      /* trades sent while it was down are not in the list: start it again from the day's list */
-      setTimeout(function () { if (!self.dead && self.refs) { self.open(); self.load(); } }, 5000);
+      if (self.ws === w) self.ws = null; if (self.live) { self.live = false; self.syncAt = Date.now(); } if (self.dead || !self.refs) return;
+      /* trades sent while it was down are read from the last minute's list (or the day's, after a longer gap); a
+         websocket that cannot be reached at all is tried again less and less often, and the minute's list keeps the
+         candles moving meanwhile */
+      self.fails = (self.fails || 0) + 1;
+      setTimeout(function () { if (!self.dead && self.refs) { self.open(); self.catchUp(); } }, Math.min(60000, 5000 * Math.pow(2, Math.min(4, self.fails - 1))));
     };
     w.onerror = function () { try { w.close(); } catch (x) { } };
   };
-  Trades.prototype.stop = function () { this.dead = true; this.gen++; var w = this.ws; this.ws = null; if (w) try { w.close(); } catch (e) { } delete TR[this.base]; };
+  Trades.prototype.add = function (r) {
+    if (!(r[0] > 0 && r[1] > 0 && r[2] > 0 && r[4] > 0) || r[4] <= this.lastId()) return;
+    this.list.push(r);
+    if (this.list.length > 5000 && this.list[0][0] < r[0] - KEEP) { var cut = r[0] - 86400, k = 0; while (k < this.list.length && this.list[k][0] < cut) k++; this.list = this.list.slice(k); this.from = Math.max(this.from, Math.floor(cut) + 1); }
+    this.tell(r);
+  };
+  /* the last minute's trades (Bitstamp lets a browser read this list); after a longer gap, the day's list again */
+  Trades.prototype.catchUp = function () {
+    var self = this, t0 = Date.now(); if (this.dead || !this.ready || this.cbusy) return;
+    if (!this.list.length || t0 - (this.syncAt || 0) > 50000) { this.load(); return; }
+    this.cbusy = true;
+    P.getJSON(API + 'transactions/' + pairOf(this.base) + '/?time=minute', 10000).then(function (a) {
+      self.cbusy = false; if (self.dead || !Array.isArray(a)) return;
+      self.syncAt = t0; var R = [];
+      for (var i = 0; i < a.length; i++) { var x = a[i], tt = +x.date, p = +x.price, q = +x.amount, id = +x.tid; if (tt > 0 && p > 0 && q > 0 && id > 0) R.push([tt, p, q, +x.type === 1 ? 1 : 0, id]); }
+      R.sort(function (u, v) { return u[4] - v[4]; }); R.forEach(function (r) { self.add(r); });
+    }, function () { self.cbusy = false; });
+  };
+  Trades.prototype.stop = function () { this.dead = true; this.gen++; clearInterval(this.pt); var w = this.ws; this.ws = null; if (w) try { w.close(); } catch (e) { } delete TR[this.base]; };
   function trades(base, fn) {
-    var T = TR[base]; if (!T) { T = TR[base] = new Trades(base); T.open(); T.load(); }
+    var T = TR[base]; if (!T) {
+      T = TR[base] = new Trades(base); T.open(); T.load();
+      /* every 10 seconds while the websocket is not open: the last minute's trades */
+      T.pt = setInterval(function () { if (!T.dead && T.refs && !document.hidden && !(T.ws && T.ws.readyState === 1)) T.catchUp(); }, 10000);
+    }
     clearTimeout(T.killT); T.subs.push(fn); T.refs++;
     return function () { var i = T.subs.indexOf(fn); if (i < 0) return; T.subs.splice(i, 1); if (--T.refs <= 0) T.killT = setTimeout(function () { if (T.refs <= 0) T.stop(); }, 20000); };
   }
