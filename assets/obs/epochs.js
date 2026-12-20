@@ -292,7 +292,7 @@
         var tx = x + dx;
         if (al === 'left' && tx + tw > G.x1 - 2) { al = 'right'; tx = x - 6; }
         if (al === 'right' && tx - tw < G.x0 + 2) { al = 'left'; tx = x + 6; }
-        var tyy = OB.clamp(y + dy, top + band + 12, bot - 4);
+        var tyy = OB.clamp(y + dy, top + band + 12, S.big ? floor - 3 : bot - 4);   /* never inside the big numbers */
         halo(ctx, lab, tx, tyy, al, '#fff', pf);
       });
     }
