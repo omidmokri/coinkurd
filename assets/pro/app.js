@@ -2471,9 +2471,15 @@
     /* the trader's own timeframes (typed above) get their own group, so their star can be taken off again */
     var own = st.fav.concat([a.cfg.tf]).filter(function (tf, i, L) { return std.indexOf(tf) < 0 && L.indexOf(tf) === i && P.parseTF(tf); })
       .sort(function (x, y) { return P.parseTF(x).sec - P.parseTF(y).sec; });
-    var f = h('<form class="pm-tfc"><input class="pm-in" maxlength="4" placeholder="7s · 45m · 3h · 2d" aria-label=""><button class="pm-btn pm-tfpin" type="button">★</button><button class="pm-btn pri" type="submit">' + esc(T('ok')) + '</button></form>');
+    var f = h('<form class="pm-tfc"><input class="pm-in" maxlength="12" placeholder="7s · 45m · 9.1266h" aria-label="" dir="ltr"><button class="pm-btn pm-tfpin" type="button">★</button><button class="pm-btn pri" type="submit">' + esc(T('ok')) + '</button></form>');
     $('input', f).setAttribute('aria-label', T('customTf'));
-    function tfIn() { var v = $('input', f).value.trim().replace(/\s+/g, ''); if (/^\d+[SHDW]$/.test(v)) v = v.toLowerCase(); if (!P.parseTF(v)) { toast(T('badTf')); return null; } return v; }
+    function tfIn() {
+      /* Persian and Arabic digits and decimal signs are read too (owner 2026-12-20: 9.1266 minutes or hours) */
+      var v = $('input', f).value.trim().replace(/\s+/g, '').replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; }).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/[٫,،]/g, '.');
+      if (/^\d+(\.\d+)?[SHDW]$/.test(v)) v = v.toLowerCase();
+      var dm = /^(\d+)\.(\d*?)0*([smhd])$/.exec(v); if (dm) v = dm[2] ? dm[1] + '.' + dm[2] + dm[3] : dm[1] + dm[3];     /* 9.50m is 9.5m, 9.0m is 9m */
+      if (!P.parseTF(v)) { toast(T('badTf')); return null; } return v;
+    }
     var pin = $('.pm-tfpin', f); pin.title = T('favTf'); pin.setAttribute('aria-label', T('favTf'));
     pin.onclick = function () { var v = tfIn(); if (!v) return; if (st.fav.indexOf(v) < 0) favToggle(v); closeMenu(); applyTF(v); };
     f.onsubmit = function (e) { e.preventDefault(); var v = tfIn(); if (!v) return; closeMenu(); applyTF(v); };
