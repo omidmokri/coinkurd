@@ -3939,7 +3939,7 @@
     var side = L.pscale === 'left' ? 'left' : 'right', w = 0, th = 0; try { w = this.chart.priceScale(side).width(); th = this.chart.timeScale().height(); } catch (e) { }
     el.style.width = Math.max(30, w) + 'px'; el.style.bottom = (th + 2) + 'px'; el.style.left = side === 'left' ? '0px' : ''; el.style.right = side === 'left' ? '' : '0px';
     var c = $('.pm-scc', el), al = $('.pm-scal', el), sc = this.cfg.scale;
-    c.className = 'pm-scc pm-v-' + L.sCur; c.textContent = this.blind ? '' : symCur(this.cfg.sym); c.hidden = !c.textContent;
+    c.className = 'pm-scc pm-v-' + L.sCur; c.textContent = this.blind ? '' : symCur(this.cfg.sym); c.hidden = !c.textContent; c.style.background = L.bg2 || L.bg || '';
     al.className = 'pm-scal pm-v-' + L.sAL; $('[data-m=a]', el).classList.toggle('on', !!sc.auto); $('[data-m=l]', el).classList.toggle('on', sc.mode === 1);
     /* as on TradingView, with indicator panes under the price the label sits at the foot of the price pane, not under the last pane */
     var p0 = 0; try { var pz = this.chart.panes(); if (pz.length > 1 && pz[0].getHeight) p0 = pz[0].getHeight(); } catch (e) { }
