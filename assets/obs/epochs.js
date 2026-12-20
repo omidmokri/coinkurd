@@ -258,9 +258,9 @@
     function big(s, val, xa, xb, align) {
       if (val == null || !isFinite(val)) return;
       var t = L(EP.pct(val)), f = '900 ' + bigF + 'px ' + fam(2).slice(4), fz = bigF;
-      ctx.font = f; var tw = ctx.measureText(t).width, room = xb - xa - 10;
+      ctx.font = f; var tw = ctx.measureText(t).width, room = xb - xa - 16;
       if (tw > room) { fz = Math.floor(bigF * room / tw); if (fz < 11) return; f = '900 ' + fz + 'px ' + fam(2).slice(4); }
-      var x = align === 'left' ? xa + 6 : xb - 6;
+      var x = align === 'left' ? xa + 9 : xb - 9;
       halo(ctx, t, x, bot - Math.max(6, fz * .2), align, COL.big[s.kind], f);
     }
     if (S.big) {
@@ -284,9 +284,10 @@
         var x = X(p.x), y = Y(p.p), lab = L(EP.px(p.p)), dx, al, dy;
         dot(ctx, x, y, G.phone ? 3 : 3.6);
         ctx.font = pf; var tw = ctx.measureText(lab).width;
-        if (p.kind === 'low') { al = 'right'; dx = -6; dy = 14; }
+        var floor = bot - (S.big ? bigF * 1.05 : 4);              /* a label under the dot must clear the big numbers at the foot */
+        if (p.kind === 'low') { al = 'right'; dx = -6; dy = y + 14 > floor ? -7 : 14; }
         else if (p.kind === 'start') { al = 'left'; dx = 4; dy = -8; }
-        else if (p.kind === 'end') { al = 'right'; dx = -4; dy = 15; }
+        else if (p.kind === 'end') { al = 'right'; dx = -4; dy = y + 15 > floor ? -8 : 15; }
         else { al = x - tw - 8 < G.x0 ? 'left' : 'right'; dx = al === 'left' ? 6 : -6; dy = x - tw - 8 < G.x0 ? 15 : -6; }
         var tx = x + dx;
         if (al === 'left' && tx + tw > G.x1 - 2) { al = 'right'; tx = x - 6; }
