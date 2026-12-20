@@ -1151,8 +1151,9 @@ def group_send(chat_id, text, kb=None, plain=False, photo=None, video=None, phot
         data.update({k: v for k, v in kw.items() if v is not None})
         if kb:
             data["reply_markup"] = json.dumps(kb)
+        # a video of up to 49 MB needs more than the usual 90 s to upload (5 of 16 clips timed out on 2026-12-20)
         return _with_emoji(chat_id, "caption", data, lambda d: _post_with_retry(
-            "sendVideo", d, files={"video": ("coin_kurd.mp4", video, "video/mp4")}))
+            "sendVideo", d, files={"video": ("coin_kurd.mp4", video, "video/mp4")}, timeout=360))
     if photos:                                   # a carousel: one album, in order, so the set stays together
         imgs = [p for p in photos if isinstance(p, bytes)][:10]
         if imgs:
