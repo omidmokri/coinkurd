@@ -11,6 +11,8 @@
 //   USDT_EUR     that rate itself, one value a day
 //   FX_EURUSD    one currency against another from the same daily rates
 //   IR_USD       Iran's free market from tgju, in toman (÷10); the world ounce of gold and silver stay in dollars
+//   IR_GFATASH   the IME gold and silver funds, from tgju, daily, in toman, repaired as the site repairs them
+//   GM_FNG       the site's own market files (fear and greed, hash rate, longs and shorts …)
 //   X_ETHBTC     any other Binance spot pair (only for request.security inside an indicator)
 //   E_TOTAL …    TradingView names outside the exchanges, only for request.security: the whole crypto market's value and
 //                dominance (CoinMarketCap's free chart data, hourly and daily), MVRV (Coin Metrics' free community data,
@@ -19,7 +21,7 @@ const DAY = 86400;
 const TFX = { '1m': 60, '3m': 180, '5m': 300, '15m': 900, '30m': 1800, '45m': 2700, '1h': 3600, '2h': 7200, '3h': 10800, '4h': 14400,
   '6h': 21600, '8h': 28800, '12h': 43200, '1d': 86400, '3d': 259200, '1w': 604800, '1M': 2592000 };
 const TF_IDS = Object.keys(TFX);
-const SYM_RE = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1|_IRT|_PERP)?|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6}|X_[A-Z0-9]{5,20}|CH_[A-Z]{4,6}|E_[A-Z0-9]{2,10})$/;
+const SYM_RE = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1|_IRT|_PERP)?|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6}|X_[A-Z0-9]{5,20}|CH_[A-Z]{4,6}|E_[A-Z0-9]{2,10}|GM_[A-Z0-9]{2,16})$/;
 // Bitcoin network data that TradingView has as QUANDL:BCHAIN/… (daily), from blockchain.info's free charts
 const CHAIN = { HRATE: 'hash-rate', DIFF: 'difficulty', MKPRU: 'market-price', MKTCP: 'market-cap', NTRAN: 'n-transactions', MIREV: 'miners-revenue', TRFEE: 'transaction-fees', TOTBC: 'total-bitcoins', NADDU: 'n-unique-addresses', ETRVU: 'estimated-transaction-volume-usd' };
 // Iran's market as the site lists it: key -> [tgju grade, group, ÷, daily only, Persian name]
@@ -37,6 +39,26 @@ const IRCAT = {
   ROB: ['rob', 'coin', 10, 0, 'ربع سکه'], GERAMI: ['gerami', 'coin', 10, 0, 'سکه گرمی'], BUBBLE: ['coin_blubber', 'coin', 10, 0, 'حباب سکه امامی'],
   SILVER: ['silver', 'silver', 1, 0, 'انس نقره (دلار)'], SILVER999: ['silver_999', 'silver', 10, 0, 'نقره ۹۹۹'],
   USDT: ['crypto-tether-irr', 'crypto', 10, 1, 'تتر (تومان)'],
+  // the rest of what the site lists from tgju, so his indicators run on every one of them (Omid Dabbaghchi Mokri)
+  ABSHODE2: ['gold_melted_transfer', 'gold', 10, 0, 'آبشده نقدی ۲ (شنبه‌ای)'], GOLD17: ['gold_17', 'gold', 10, 0, 'آبشده جهانی (مثقال به عیار جهانی)'],
+  SILVER925: ['silver_925', 'silver', 10, 0, 'نقره ۹۲۵ (گرم)'], SILVERG: ['silver', 'silver', 31.1035, 0, 'گرم نقره جهانی (دلار)'],
+  // the gold and silver funds of Iran's commodity exchange (IME): daily, in toman
+  GFATASH: ['ime_fund_atash', 'fund', 10, 1, 'صندوق طلای آتش'], GFALTON: ['ime_fund_alton', 'fund', 10, 1, 'صندوق طلای آلتون'],
+  GFEMERALD: ['ime_fund_emerald', 'fund', 10, 1, 'صندوق طلای امرالد'], GFTABESH: ['ime_fund_tabesh', 'fund', 10, 1, 'صندوق طلای تابش'],
+  GFJAAMTALA: ['ime_fund_jaam_tala', 'fund', 10, 1, 'صندوق طلای جام طلا'], GFJAVAHER: ['ime_fund_javaher', 'fund', 10, 1, 'صندوق طلای جواهر'],
+  GFDERAKHSHAN: ['ime_fund_derakhshan', 'fund', 10, 1, 'صندوق طلای درخشان'], GFDORNA: ['ime_fund_dorna', 'fund', 10, 1, 'صندوق طلای درنا'],
+  GFROZTORANJ: ['ime_fund_roz_toranj', 'fund', 10, 1, 'صندوق طلای رز ترنج'], GFROSGOLD: ['ime_fund_rosgold', 'fund', 10, 1, 'صندوق طلای رزگلد'],
+  GFRITON: ['ime_fund_riton', 'fund', 10, 1, 'صندوق طلای ریتون'], GFZAR: ['ime_fund_zar', 'fund', 10, 1, 'صندوق طلای زر'],
+  GFZARFAM: ['ime_fund_zarfam', 'fund', 10, 1, 'صندوق طلای زرفام'], GFZARGAR: ['ime_fund_zargar', 'fund', 10, 1, 'صندوق طلای زرگر'],
+  GFZARVAN: ['ime_fund_zarvan', 'fund', 10, 1, 'صندوق طلای زروان'], GFZOMOROD: ['ime_fund_zomorod', 'fund', 10, 1, 'صندوق طلای زمرد'],
+  GFAYAR: ['ime_fund_ayar', 'fund', 10, 1, 'صندوق طلای عیار'], GFGHYRAT: ['ime_fund_ghyrat', 'fund', 10, 1, 'صندوق طلای قیراط'],
+  GFKAHROBA: ['ime_fund_kahroba', 'fund', 10, 1, 'صندوق طلای کهربا'], GFGOLDA: ['ime_fund_golda', 'fund', 10, 1, 'صندوق طلای گلدا'],
+  GFGOLDIS: ['ime_fund_goldis', 'fund', 10, 1, 'صندوق طلای گلدیس'], GFGANJ: ['ime_fund_ganj', 'fund', 10, 1, 'صندوق طلای گنج'],
+  GFGOHAR: ['ime_fund_gohar', 'fund', 10, 1, 'صندوق طلای گوهر'], GFLIYAN: ['ime_fund_liyan', 'fund', 10, 1, 'صندوق طلای لیان'],
+  GFMESGHAL: ['ime_fund_mesghal', 'fund', 10, 1, 'صندوق طلای مثقال'], GFNAAB: ['ime_fund_naab', 'fund', 10, 1, 'صندوق طلای ناب'],
+  GFNAFIS: ['ime_fund_nafis', 'fund', 10, 1, 'صندوق طلای نفیس'], GFNEGINFARS: ['ime_fund_negin_fars', 'fund', 10, 1, 'صندوق طلای نگین فارس'],
+  GFHAMIYAN: ['ime_fund_hamiyan', 'fund', 10, 1, 'صندوق طلای همیان'], GFMIRAS: ['ime_fund_miras', 'fund', 10, 1, 'صندوق طلای میراث'],
+  GFSAFRON: ['ime_fund_safron', 'fund', 10, 1, 'صندوق طلای سافرون'],
 };
 const FXP = ['EURUSD', 'USDJPY', 'GBPUSD', 'AUDUSD', 'USDCAD', 'USDCHF', 'NZDUSD', 'EURJPY', 'EURGBP', 'GBPJPY', 'EURCHF', 'AUDJPY', 'CADJPY', 'CHFJPY',
   'EURAUD', 'EURCAD', 'AUDNZD', 'GBPAUD', 'GBPCAD', 'USDCNY', 'USDTRY', 'USDINR', 'USDBRL', 'USDMXN', 'USDZAR', 'USDSEK', 'USDNOK', 'USDPLN', 'USDKRW', 'USDRUB'];
@@ -59,6 +81,7 @@ function kindOf(s) {
   if (/^E_OI[A-Z0-9]{2,8}$/.test(s)) return { kind: 'ext', key: s.slice(2), src: 'oi', what: s.slice(4) };
   if (s.startsWith('E_')) return EXT[s.slice(2)] ? { kind: 'ext', key: s.slice(2), src: EXT[s.slice(2)][0], what: EXT[s.slice(2)][1] } : null;
   if (s.startsWith('IR_')) { const k = s.slice(3); return IRCAT[k] ? { kind: 'ir', key: k } : null; }
+  if (s.startsWith('GM_')) return { kind: 'gm', key: s.slice(3) };
   if (s.startsWith('FX_')) { const a = s.slice(3, 6), b = s.slice(6); return a !== b && /^[A-Z]{3}$/.test(a) ? { kind: 'fx2', a, b } : null; }
   if (s.startsWith('X_')) return { kind: 'pair', pair: s.slice(2) };
   if (s.endsWith('_PERP')) { const b = s.slice(0, -5); return /^[A-Z0-9]{1,12}$/.test(b) ? { kind: 'perp', base: b } : null; }
@@ -72,6 +95,7 @@ function kindOf(s) {
 function tfOk(k, tf) {
   if (!k || !TFX[tf]) return false;
   if (k.kind === 'ir') return TFX[tf] >= (IRCAT[k.key][3] ? DAY : 300);
+  if (k.kind === 'gm') return TFX[tf] >= DAY || (TFX[tf] >= 3600 && TFX[tf] % 3600 === 0);   // days; hours where the site's file carries them
   if (k.kind === 'fx2' || k.kind === 'fxr') return TFX[tf] >= DAY;
   if (k.kind === 'ext' && k.src === 'cmc') return TFX[tf] >= 3600;
   if (k.kind === 'ext' && k.src === 'oi') return TFX[tf] >= 300;
@@ -269,6 +293,48 @@ async function tgHist(grade, res, from, now) {
   if (!j || j.s !== 'ok' || !Array.isArray(j.t) || !j.t.length) throw new Error('src');
   return j;
 }
+// the site's own repairs of tgju's series (markets.js fixOpens and saneWicks), so a candle here is the one drawn there:
+// a series that carries one fixed number as most days' open (the IME funds) opens each day at the close before it and
+// leaves out the days that only carry that number; a candle's high and low always hold its open and close (Omid Dabbaghchi Mokri)
+function fixOpens(j) {
+  let n = j.t.length; if (n < 20 || !j.o || !j.c) return j;
+  const cnt = new Map(); let best = 0, K = null;
+  for (let i = 0; i < n; i++) { const k = j.o[i], c = (cnt.get(k) || 0) + 1; cnt.set(k, c); if (c > best) { best = c; K = k; } }
+  if (best < n * 0.5) return j;
+  const keep = []; for (let i = 0; i < n; i++) if (+j.c[i] !== +K) keep.push(i);
+  if (keep.length >= 20 && keep.length < n) { for (const f of ['t', 'o', 'h', 'l', 'c', 'v']) if (j[f]) j[f] = keep.map(i => j[f][i]); n = j.t.length; }
+  const ix = []; for (let i = 0; i < n; i++) ix.push(i);
+  ix.sort((a, b) => j.t[a] - j.t[b]);
+  const o = j.o.slice(), h = j.h.slice(), l = j.l.slice(); let prev = 0;
+  for (const i of ix) {
+    const c = +j.c[i]; if (!(c > 0)) continue;
+    const op = prev > 0 ? prev : c, hi = Math.max(op, c), lo = Math.min(op, c);
+    o[i] = op; h[i] = +j.h[i] !== +K && +j.h[i] >= hi && +j.h[i] <= hi * 1.15 ? +j.h[i] : hi; l[i] = +j.l[i] !== +K && +j.l[i] > 0 && +j.l[i] <= lo && +j.l[i] >= lo * 0.85 ? +j.l[i] : lo;
+    prev = c;
+  }
+  j.o = o; j.h = h; j.l = l; return j;
+}
+const BODY_ONLY = { coin_blubber: 1 };
+function saneWicks(j, grade) {
+  if (!j || !j.c || !j.o) return j;
+  const only = BODY_ONLY[grade], h = (j.h || j.c).slice(), l = (j.l || j.c).slice();
+  for (let i = 0; i < j.c.length; i++) {
+    let op = +j.o[i]; const c = +j.c[i]; if (!(c > 0)) continue; if (!(op > 0)) op = c;
+    const hi = Math.max(op, c), lo = Math.min(op, c);
+    h[i] = only || !(+h[i] >= hi) ? hi : +h[i]; l[i] = only || !(+l[i] > 0 && +l[i] <= lo) ? lo : +l[i];
+  }
+  j.h = h; j.l = l; return j;
+}
+// ---- GM_<ID>: the site's own market files (fear and greed, hash rate, longs and shorts …): days, and hours where a file has them
+async function gmRows(key, tf) {
+  if (!/^[A-Z0-9]{2,16}$/.test(key)) return [];
+  const j = await getJ(`${SITE}/data/markets/${key}.json`, 15000);
+  const mp = a => (Array.isArray(a) ? a : []).map(r => [+r[0], +r[1], +r[2], +r[3], +r[4], +r[5] || 0]).filter(r => r[0] > 0 && r[4] > 0);
+  const sec = TFX[tf];
+  if (sec < DAY) { const hb = dedupRows(mp(j && j.hbars)); return sec === 3600 ? hb : rollUp(hb, tf); }
+  const d = dedupRows(mp(j && j.bars));
+  return tf === '1d' ? d : rollUp(d, tf, true);
+}
 async function irRows(key, tf, now) {
   const [grade, , div] = IRCAT[key], sec = TFX[tf];
   let res, nat;
@@ -276,6 +342,7 @@ async function irRows(key, tf, now) {
   else { const r = TG_NAT.find(([s]) => s <= sec && sec % s === 0); if (!r) return []; [nat, res] = r; }
   const from = nat >= DAY ? 0 : Math.floor(now - 1200 * Math.max(nat, sec) * 1.7);
   const j = await tgHist(grade, res, from, now).catch(e => (from ? tgHist(grade, res, 0, now) : Promise.reject(e)));
+  fixOpens(j); saneWicks(j, grade);
   let rows = [];
   for (let i = 0; i < j.t.length; i++) if (+j.c[i] > 0) rows.push([+j.t[i], j.o[i] / div, j.h[i] / div, j.l[i] / div, j.c[i] / div, 0]);
   rows = dedupRows(rows);
@@ -477,6 +544,7 @@ async function marketRows(sym, tf, now, T = null) {
   }
   else if (k.kind === 'fut') rows = await futRows(k.base, tf, now);
   else if (k.kind === 'ir') rows = await irRows(k.key, tf, now);
+  else if (k.kind === 'gm') rows = await gmRows(k.key, tf);
   else if (k.kind === 'irt') { const [r, pts] = await Promise.all([cryptoRows(k.base + 'USDT', tf), tomanRate(now)]); rows = conv(r, tf, pts, false); }
   else if (k.kind === 'fiat') { const [r, pts] = await Promise.all([cryptoRows(k.base + 'USDT', tf), fxRate(k.cur)]); rows = conv(r, tf, pts, true); }
   else if (k.kind === 'fxr') rows = dailyRows(await fxRate(k.cur), tf);
