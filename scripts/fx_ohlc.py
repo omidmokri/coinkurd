@@ -54,13 +54,18 @@ class Spent(Exception):
     pass
 
 
+class Failed(Exception):
+    """a file that answered with an error or broken data three times"""
+
+
 def get(url):
     """the file's records (decompressed bytes), b"" for an empty file, None when it is not published.
-    Any other answer, after three tries, ends the run (Spent) without marking anything as read, so the next run asks again."""
+    Any other answer, after three tries, raises Failed; the caller reads that stretch another way or later."""
     global used
     if used >= BUDGET or time.time() > WALL:
         raise Spent()
     used += 1
+    why = ""
     for attempt in range(3):
         try:
             r = S.get(url, timeout=30)
@@ -68,11 +73,12 @@ def get(url):
                 return None
             if r.status_code == 200:
                 return lzma.decompress(r.content) if r.content else b""
-        except Exception:  # noqa: BLE001
-            pass
+            why = f"HTTP {r.status_code}"
+        except Exception as e:  # noqa: BLE001
+            why = type(e).__name__
         time.sleep(2 * 2 ** attempt)
-    print(f"[fxo] no answer: {url}", file=sys.stderr)
-    raise Spent()
+    print(f"[fxo] {why}: {url}", file=sys.stderr)
+    raise Failed(why)
 
 
 def candles(raw, t0, step):
@@ -209,6 +215,24 @@ def store(pair, rows, d):
     save(pair, "1h", [[t, num(o / d), num(h / d), num(l / d), num(c / d)] for t, o, h, l, c in rows])
 
 
+def read_day(pair, day, f):
+    """one whole past day as 1-hour candles from its minute candles; a day that fails is kept in f["miss"]
+    and asked again on the next runs, five times at most"""
+    miss = f.setdefault("miss", {})
+    iso = day.isoformat()
+    try:
+        raw = get(f"{FEED}{pair}/{day.year:04d}/{day.month - 1:02d}/{day.day:02d}/BID_candles_min_1.bi5")
+    except Failed:
+        miss[iso] = miss.get(iso, 0) + 1
+        if miss[iso] >= 5:
+            print(f"[fxo] {pair} {iso}: given up after 5 runs", file=sys.stderr)
+            del miss[iso]
+        return []
+    miss.pop(iso, None)
+    t0 = int(datetime.datetime(day.year, day.month, day.day, tzinfo=UTC).timestamp())
+    return to_hours(candles(raw or b"", t0, 0))
+
+
 def month_iter(y, m):
     while True:
         yield y, m
@@ -222,6 +246,13 @@ def run_pair(pair, F):
     f = F.setdefault(pair, {})
     d = f.get("pt")
     changed = False
+    for iso in sorted(f.get("miss") or {}):
+        rows = read_day(pair, datetime.date.fromisoformat(iso), f)
+        if rows and d is None:
+            d = f["pt"] = scale(pair, rows[-1][4])
+        if rows:
+            store(pair, rows, d)
+            changed = True
     # 1. whole months, from January 2019 to the month before this one
     ym = f.get("m")
     y, m = (int(ym[:4]), int(ym[5:])) if ym else START
@@ -231,13 +262,23 @@ def run_pair(pair, F):
     for y, m in it:
         if (y, m) >= (now.year, now.month):
             break
-        raw = get(f"{FEED}{pair}/{y:04d}/{m - 1:02d}/BID_candles_hour_1.bi5")
+        try:
+            raw = get(f"{FEED}{pair}/{y:04d}/{m - 1:02d}/BID_candles_hour_1.bi5")
+        except Failed:
+            raw = False
         if raw is None:
             if (now - datetime.datetime(y, m, 1, tzinfo=UTC)).days < 45:
                 break                                    # the month just ended is not published yet: the days below cover it
             raw = b""
-        t0 = int(datetime.datetime(y, m, 1, tzinfo=UTC).timestamp())
-        rows = candles(raw, t0, 0)
+        if raw is False:                                 # the month file is broken: read its days one by one
+            day = datetime.date(y, m, 1)
+            rows = []
+            while day.month == m:
+                rows += read_day(pair, day, f)
+                day += datetime.timedelta(days=1)
+        else:
+            t0 = int(datetime.datetime(y, m, 1, tzinfo=UTC).timestamp())
+            rows = candles(raw, t0, 0)
         if rows and d is None:
             d = f["pt"] = scale(pair, rows[-1][4])
         if rows:
@@ -255,13 +296,17 @@ def run_pair(pair, F):
     day = max(first, datetime.date.fromisoformat(dd) + datetime.timedelta(days=1)) if dd else first
     today = now.date()
     while day < today:
-        raw = get(f"{FEED}{pair}/{day.year:04d}/{day.month - 1:02d}/{day.day:02d}/BID_candles_min_1.bi5")
-        if raw is None:
-            if (today - day).days < 4:
+        if (today - day).days < 4:
+            try:
+                raw = get(f"{FEED}{pair}/{day.year:04d}/{day.month - 1:02d}/{day.day:02d}/BID_candles_min_1.bi5")
+            except Failed:
+                break                                    # a recent day: the ticks below cover it
+            if raw is None:
                 break                                    # not published yet: the ticks below cover the last days
-            raw = b""
-        t0 = int(datetime.datetime(day.year, day.month, day.day, tzinfo=UTC).timestamp())
-        rows = to_hours(candles(raw, t0, 0))
+            t0 = int(datetime.datetime(day.year, day.month, day.day, tzinfo=UTC).timestamp())
+            rows = to_hours(candles(raw, t0, 0))
+        else:
+            rows = read_day(pair, day, f)
         if rows and d is None:
             d = f["pt"] = scale(pair, rows[-1][4])
         if rows:
@@ -282,7 +327,11 @@ def run_pair(pair, F):
     while t < t_end:
         if t not in have and datetime.datetime.fromtimestamp(t, UTC).weekday() != 5:   # Saturday: the market is shut
             h = datetime.datetime.fromtimestamp(t, UTC)
-            raw = get(f"{FEED}{pair}/{h.year:04d}/{h.month - 1:02d}/{h.day:02d}/{h.hour:02d}h_ticks.bi5")
+            try:
+                raw = get(f"{FEED}{pair}/{h.year:04d}/{h.month - 1:02d}/{h.day:02d}/{h.hour:02d}h_ticks.bi5")
+            except Failed:
+                f["tk"] = t + 7200                               # ask this hour again on the next run
+                return changed
             if raw:
                 rows = ticks_hour(raw, t)
                 if rows and d is None:
