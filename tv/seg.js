@@ -1,4 +1,5 @@
-/* entekhab.net/tv — the segments made of the site's own data (v2, Omid's notes of Dec 14):
+/* Author: Omid Dabbaghchi Mokri
+   entekhab.net/tv — the segments made of the site's own data (v2, Omid's notes of Dec 14):
    the observatory's views in a fixed, logical order; the site's on-chain posts and on-chain analysis; a glance at the
    Bitcoin network (blocks and live transfers, like the site's mempool copy); the whales, from where to where (the site's
    own labels only); money flow; ETFs, companies and gold; the world's live counters (as on /world/); and a countdown to
@@ -65,12 +66,12 @@
   function worldRowHtml(r) {
     var nf = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: r.dg, minimumFractionDigits: r.dg });
     var nf0 = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 0 }), SN = { births: 'تولد', deaths: 'مرگ', growth: 'رشد خالص' };
-    return '<span class="wl-v' + (r.big ? ' big' : '') + '">' + (r.u === 'usd' ? '$' : '') + nf.format(r.v) + '</span><span class="wl-u">' + esc(r.u === 'usd' ? '' : WU[r.u] || '') + (r.today ? ' • امروز' : r.year ? ' • امسال' : '') + '</span>' +
-      (r.sub && r.sub.length ? '<span class="wl-sub">امروز: ' + r.sub.map(function (x) { return SN[x[0]] + ' <i>' + nf0.format(x[1]) + '</i>'; }).join(' • ') + '</span>' : '');
+    return '<span class="wl-v' + (r.big ? ' big' : '') + '">' + (r.u === 'usd' ? '$' : '') + nf.format(r.v) + '</span><span class="wl-u">' + esc(r.u === 'usd' ? '' : WU[r.u] || '') + (r.today ? '، امروز' : r.year ? '، امسال' : '') + '</span>' +
+      (r.sub && r.sub.length ? '<span class="wl-sub">امروز: ' + r.sub.map(function (x) { return SN[x[0]] + ' <i>' + nf0.format(x[1]) + '</i>'; }).join('، ') + '</span>' : '');
   }
   function world() {
     var R = worldRows();
-    return '<div class="cd tall wl">' + K('جهان زنده • همین لحظه') + '<h2>' + kin('شمارنده‌های زندهٔ جهان') + '</h2><div class="wl-list">' +
+    return '<div class="cd tall wl">' + K('جهان زنده، همین لحظه') + '<h2>' + kin('شمارنده‌های زندهٔ جهان') + '</h2><div class="wl-list">' +
       R.map(function (r, i) { return '<div class="wl-row gl' + (r.big ? ' big' : '') + '" data-k="' + r.k + '" style="animation-delay:' + (.5 + i * .08) + 's"><small>' + esc(WN[r.k] || r.k) + '</small><b>' + worldRowHtml(r) + '</b></div>'; }).join('') +
       '</div><p class="note">منبع: سازمان ملل، صندوق بین‌المللی پول، سیپری و خزانه‌داری آمریکا</p></div>';
   }
@@ -89,25 +90,25 @@
   var OBS = [
     { p: '/charts/mvrv/', t: 'MVRV و قیمت تحقق‌یافته', f: function () { var c = C(); return { big: fn(c.mvrv, 2), sub: 'قیمت تحقق‌یافته: $' + px(c.rprice), pct: c.mvrv_pct, lo: 'ارزان', hi: 'گران',
       say: 'MVRV یعنی قیمت امروز تقسیم بر میانگین قیمتی که همهٔ بیت‌کوین‌ها آخرین بار با آن جابه‌جا شده‌اند. ' + (c.mvrv < 1 ? 'زیر ۱ است: دارندهٔ میانگین الان در ضرر است؛ در تاریخ، این ناحیه کم پیش آمده.' : 'بالای ۱ است: دارندهٔ میانگین در سود است.') }; } },
-    { p: '/charts/price-models/', t: 'قیمت‌های مدل زنجیره', f: function () { var c = C(); return { big: '$' + px(c.rprice), sub: 'میانگین ۲۰۰ هفته: $' + px(c.ma1400) + ' • میانگین ۲۰۰ روز: $' + px(c.ma200), pct: c.w200_pct, lo: 'زیر کف‌ها', hi: 'بالای سقف‌ها',
+    { p: '/charts/price-models/', t: 'قیمت‌های مدل زنجیره', f: function () { var c = C(); return { big: '$' + px(c.rprice), sub: 'میانگین ۲۰۰ هفته: $' + px(c.ma1400) + '، میانگین ۲۰۰ روز: $' + px(c.ma200), pct: c.w200_pct, lo: 'زیر کف‌ها', hi: 'بالای سقف‌ها',
       say: 'قیمت تحقق‌یافته بهای تمام‌شدهٔ میانگین کل بازار است و میانگین ۲۰۰ هفته کف تاریخی چرخه‌ها. فاصلهٔ قیمت از این خط‌ها نشان می‌دهد بازار کجای چرخه است.' }; } },
-    { p: '/charts/sopr/', t: 'SOPR: سود یا زیان کوین‌های خرج‌شده', f: function () { var a = A(); return { big: fn(a.sopr, 3), sub: 'میانگین ۷ روز: ' + fn(a.sopr7, 3) + ' • ' + (a.side === 'loss' ? fn(a.side_days, 0) + ' روز پشت سر هم در ضرر' : fn(a.side_days, 0) + ' روز در سود'), pct: a.sopr7_pct, lo: 'فروش در ضرر', hi: 'فروش در سود',
+    { p: '/charts/sopr/', t: 'SOPR: سود یا زیان کوین‌های خرج‌شده', f: function () { var a = A(); return { big: fn(a.sopr, 3), sub: 'میانگین ۷ روز: ' + fn(a.sopr7, 3) + '، ' + (a.side === 'loss' ? fn(a.side_days, 0) + ' روز پشت سر هم در ضرر' : fn(a.side_days, 0) + ' روز در سود'), pct: a.sopr7_pct, lo: 'فروش در ضرر', hi: 'فروش در سود',
       say: 'زیر ۱ یعنی کسانی که امروز بیت‌کوین جابه‌جا کردند، به‌طور میانگین زیر قیمت خریدشان فروخته‌اند؛ تسلیم شدن فروشنده‌ها معمولاً همین‌جا دیده می‌شود.' }; } },
-    { p: '/charts/hodl-waves/', t: 'موج‌های HODL: سن کوین‌ها', f: function () { var a = A(); return { big: fn(a.old1y, 1) + '٪', sub: 'سهم کوین‌هایی که بیش از یک سال تکان نخورده‌اند • تغییر ۳۰ روز: ' + pct(a.old1y_chg30), pct: a.old1y_pct, lo: 'کم', hi: 'زیاد',
+    { p: '/charts/hodl-waves/', t: 'موج‌های HODL: سن کوین‌ها', f: function () { var a = A(); return { big: fn(a.old1y, 1) + '٪', sub: 'سهم کوین‌هایی که بیش از یک سال تکان نخورده‌اند، تغییر ۳۰ روز: ' + pct(a.old1y_chg30), pct: a.old1y_pct, lo: 'کم', hi: 'زیاد',
       say: 'وقتی سهم کوین‌های قدیمی بالا می‌رود، دارندگان بلندمدت نمی‌فروشند و عرضه در بازار کم می‌شود؛ وقتی پایین می‌آید، قدیمی‌ها دارند سود یا ضرر می‌گیرند.' }; } },
-    { p: '/charts/exchange-flows/', t: 'بیت‌کوین صرافی‌ها', f: function () { var c = C(); return { big: fn(c.sex, 0) + ' BTC', sub: 'موجودی صرافی‌ها • خالص ۷ روز: ' + (c.net7 > 0 ? '+' : '') + fn(c.net7, 0) + ' BTC', pct: null,
+    { p: '/charts/exchange-flows/', t: 'بیت‌کوین صرافی‌ها', f: function () { var c = C(); return { big: fn(c.sex, 0) + ' BTC', sub: 'موجودی صرافی‌ها، خالص ۷ روز: ' + (c.net7 > 0 ? '+' : '') + fn(c.net7, 0) + ' BTC', pct: null,
       say: (c.net7 < 0 ? 'در هفتهٔ گذشته بیت‌کوین بیشتری از صرافی‌ها بیرون رفته تا وارد شده؛ یعنی کوین به کیف‌پول‌های شخصی می‌رود و فشار فروش آماده کمتر است.' : 'در هفتهٔ گذشته بیت‌کوین بیشتری وارد صرافی‌ها شده؛ کوین روی صرافی یعنی آمادهٔ فروش.') }; } },
-    { p: '/charts/stablecoins/', t: 'استیبل‌کوین‌ها: پول آماده', f: function () { var s = St(); return { big: '$' + big(s.usd), sub: 'تغییر ۳۰ روز: ' + pct(s.chg30_pct) + ' • سهم تتر: ' + fn(s.usdt_share, 0) + '٪', pct: s.ssr_pct, lo: 'قدرت خرید زیاد', hi: 'قدرت خرید کم',
+    { p: '/charts/stablecoins/', t: 'استیبل‌کوین‌ها: پول آماده', f: function () { var s = St(); return { big: '$' + big(s.usd), sub: 'تغییر ۳۰ روز: ' + pct(s.chg30_pct) + '، سهم تتر: ' + fn(s.usdt_share, 0) + '٪', pct: s.ssr_pct, lo: 'قدرت خرید زیاد', hi: 'قدرت خرید کم',
       say: 'استیبل‌کوین‌ها پولی‌اند که آمادهٔ خرید است. نسبت SSR (ارزش بیت‌کوین به استیبل‌کوین‌ها) ' + fn(s.ssr, 2) + ' است؛ هرچه پایین‌تر، قدرت خرید استیبل‌ها نسبت به بیت‌کوین بیشتر.' }; } },
-    { p: '/charts/hashprice/', t: 'ماینرها: پوئل و درآمد', f: function () { var c = C(); return { big: fn(c.puell, 2), sub: 'درآمد روزانهٔ ماینرها: $' + big(c.rev_usd) + ' • نرخ هش: ' + fn(c.hash, 0) + ' EH/s', pct: c.puell_pct, lo: 'ماینرها در فشار', hi: 'ماینرها پرسود',
+    { p: '/charts/hashprice/', t: 'ماینرها: پوئل و درآمد', f: function () { var c = C(); return { big: fn(c.puell, 2), sub: 'درآمد روزانهٔ ماینرها: $' + big(c.rev_usd) + '، نرخ هش: ' + fn(c.hash, 0) + ' EH/s', pct: c.puell_pct, lo: 'ماینرها در فشار', hi: 'ماینرها پرسود',
       say: 'ضریب پوئل درآمد امروز ماینرها را با میانگین یک سالش می‌سنجد. پایین یعنی ماینرها زیر فشارند؛ در گذشته کف‌های چرخه اغلب با پوئل پایین همراه بوده.' }; } },
-    { p: '/charts/bitcoin-cycle/', t: 'شاخص‌های چرخه: مایر و پای سایکل', f: function () { var c = C(); return { big: fn(c.mayer, 2), sub: 'ضریب مایر (قیمت ÷ میانگین ۲۰۰ روز) • افت از سقف: ' + fn(c.dd, 1) + '٪', pct: c.mayer_pct, lo: 'ارزان', hi: 'داغ',
+    { p: '/charts/bitcoin-cycle/', t: 'شاخص‌های چرخه: مایر و پای سایکل', f: function () { var c = C(); return { big: fn(c.mayer, 2), sub: 'ضریب مایر (قیمت ÷ میانگین ۲۰۰ روز)، افت از سقف: ' + fn(c.dd, 1) + '٪', pct: c.mayer_pct, lo: 'ارزان', hi: 'داغ',
       say: 'ضریب مایر زیر ۱ یعنی قیمت زیر میانگین ۲۰۰ روزه است. بالای ۲٫۴ در گذشته نشانهٔ داغ شدن بازار بوده.' }; } },
-    { p: '/charts/dormant/', t: 'کوین‌های خفته بیدار می‌شوند؟', f: function () { var o = X.dormant_now || {}, r = o.running || o.closed || {}; return { big: fn(r.total, 0) + ' BTC', sub: 'کوین‌های ۷ ساله و قدیمی‌تر که امروز جابه‌جا شدند • میانهٔ تاریخ: ' + fn(o.median_all, 0), pct: null,
+    { p: '/charts/dormant/', t: 'کوین‌های خفته بیدار می‌شوند؟', f: function () { var o = X.dormant_now || {}, r = o.running || o.closed || {}; return { big: fn(r.total, 0) + ' BTC', sub: 'کوین‌های ۷ ساله و قدیمی‌تر که امروز جابه‌جا شدند، میانهٔ تاریخ: ' + fn(o.median_all, 0), pct: null,
       say: 'وقتی کوین‌هایی که سال‌ها خوابیده بودند تکان می‌خورند، معمولاً یعنی دارنده‌های خیلی قدیمی تصمیمی گرفته‌اند؛ اوج اخیر ' + fn(o.peak && o.peak.total, 0) + ' بیت‌کوین در یک روز بود.' }; } },
-    { p: '/charts/treasuries/', t: 'خزانهٔ بیت‌کوین شرکت‌ها', f: function (E) { var t = E && E.tre && E.tre.btc; return { big: t ? fn(t.total, 0) + ' BTC' : '—', sub: t ? 'ارزش: $' + big(t.value) + ' • ' + fn(t.n, 0) + ' شرکت' : '', pct: null,
+    { p: '/charts/treasuries/', t: 'خزانهٔ بیت‌کوین شرکت‌ها', f: function (E) { var t = E && E.tre && E.tre.btc; return { big: t ? fn(t.total, 0) + ' BTC' : '—', sub: t ? 'ارزش: $' + big(t.value) + '، ' + fn(t.n, 0) + ' شرکت' : '', pct: null,
       say: t && t.top && t.top[0] ? esc(t.top[0].n) + ' به‌تنهایی ' + fn(t.top[0].h, 0) + ' بیت‌کوین دارد؛ شرکت‌ها حالا یکی از بزرگ‌ترین خریدارهای بازارند.' : '' }; } },
-    { p: '/charts/onchain-score/', t: 'امتیاز آنچین: دماسنج چرخه', f: function () { var c = C(); return { big: fn(c.pi_pct, 0), sub: 'پای سایکل نسبت به تاریخ • MVRV-Z: ' + fn(c.mvrvz, 2), pct: c.mvrvz_pct, lo: 'سرد', hi: 'داغ',
+    { p: '/charts/onchain-score/', t: 'امتیاز آنچین: دماسنج چرخه', f: function () { var c = C(); return { big: fn(c.pi_pct, 0), sub: 'پای سایکل نسبت به تاریخ، MVRV-Z: ' + fn(c.mvrvz, 2), pct: c.mvrvz_pct, lo: 'سرد', hi: 'داغ',
       say: 'شش شاخص چرخه در یک عدد: هرچه به صفر نزدیک‌تر، بازار سردتر و هرچه به صد نزدیک‌تر، داغ‌تر. این دماسنج بیشتر برای دید بلندمدت است تا معاملهٔ امروز.' }; } },
     { p: '/charts/funding-rate/', t: 'فاندینگ: نبض اهرم', f: function (E, D) { var dv = D.derivatives || {}; return { big: fn((dv.avg_funding || 0) * 100, 4) + '٪', sub: 'اوپن اینترست کل: $' + big(dv.total_oi_usd), pct: null,
       say: (dv.avg_funding < 0 ? 'فاندینگ منفی است: شورت‌ها به لانگ‌ها پول می‌دهند؛ بازار بیشتر روی ریزش شرط بسته.' : 'فاندینگ مثبت است: لانگ‌ها به شورت‌ها پول می‌دهند؛ هرچه بالاتر، لانگ‌ها شلوغ‌تر.') + ' جمعیت یک‌طرفه معمولاً سوخت حرکت مخالف است.' }; } },
@@ -116,7 +117,7 @@
   ];
   function obsCard(i, E, D) {
     var o = OBS[i % OBS.length], v = {}; try { v = o.f(E, D) || {}; } catch (e) { }
-    return '<div class="cd side-only ob">' + K('رصدخانهٔ انتخاب • ' + fn(i % OBS.length + 1, 0) + ' از ' + fn(OBS.length, 0)) + '<h2>' + kin(esc(o.t)) + '</h2>' +
+    return '<div class="cd side-only ob">' + K('رصدخانهٔ انتخاب، ' + fn(i % OBS.length + 1, 0) + ' از ' + fn(OBS.length, 0)) + '<h2>' + kin(esc(o.t)) + '</h2>' +
       '<div class="ob-big gl"><b>' + esc(v.big || '—') + '</b><small>' + esc(v.sub || '') + '</small>' + (v.pct != null ? bar(v.pct, v.lo, v.hi) : '') + '</div>' +
       '<p class="gl ob-say">' + esc(v.say || '') + '</p></div>';
   }
@@ -155,8 +156,8 @@
       var f = nextOne ? b.medianFee : b.fee, hue = Math.max(150, 280 - Math.min(130, (f || 1) * 12));
       return '<div class="nb' + (nextOne ? ' nx' : '') + '" style="--h:' + hue + ';animation-delay:' + (.6 + j * .12) + 's"><b>' + (nextOne ? 'در صف' : '#' + fn(b.h, 0).replace(/٬/g, '')) + '</b><span>~' + fn(f, 1) + ' sat/vB</span><span>' + fn(nextOne ? b.nTx : b.n, 0) + ' تراکنش</span><em>' + (nextOne ? 'بلاک بعدی ' + fn(j + 1, 0) : esc(b.pool || '') + '<br><i data-t="' + b.t + '">' + ago(b.t) + '</i>') + '</em></div>';
     }
-    return '<div class="cd wide net">' + K('نگاهی به شبکهٔ بیت‌کوین • زنده') + '<h2>' + kin('آخرین بلاک #' + fn(b0.h, 0).replace(/٬/g, '') + ' •') + ' <span class="ago" data-t="' + b0.t + '">' + ago(b0.t) + '</span>' + '</h2>' +
-      '<div class="net-st"><div class="gl"><small>در ۱۰ دقیقهٔ اخیر</small><b>' + fn(ten.length, 0) + ' بلاک • ' + fn(ten.reduce(function (s, b) { return s + (b.n || 0); }, 0), 0) + ' تراکنش</b></div>' +
+    return '<div class="cd wide net">' + K('نگاهی به شبکهٔ بیت‌کوین، زنده') + '<h2>' + kin('آخرین بلاک #' + fn(b0.h, 0).replace(/٬/g, '') + '') + ' <span class="ago" data-t="' + b0.t + '">' + ago(b0.t) + '</span>' + '</h2>' +
+      '<div class="net-st"><div class="gl"><small>در ۱۰ دقیقهٔ اخیر</small><b>' + fn(ten.length, 0) + ' بلاک، ' + fn(ten.reduce(function (s, b) { return s + (b.n || 0); }, 0), 0) + ' تراکنش</b></div>' +
       '<div class="gl"><small>جابه‌جا شده در ۲۴ ساعت</small><b>' + (bc.vol_24h ? fn(bc.vol_24h / 1e8, 0) + ' BTC' : '—') + '</b><em>' + (bc.vol_24h && p ? '≈ $' + big(bc.vol_24h / 1e8 * p) : '') + '</em></div>' +
       '<div class="gl"><small>در صف انتظار (مم‌پول)</small><b>' + fn(mp.count, 0) + ' تراکنش</b></div>' +
       '<div class="gl"><small>کارمزد سریع</small><b>' + fn(X.btcinfo && X.btcinfo.fees && X.btcinfo.fees.fastestFee, 0) + ' sat/vB</b></div></div>' +
@@ -195,11 +196,11 @@
     var a = side(e.from_name, e.from_kind, e.from), b = side(e.to_name, e.to_kind, e.to), T = (X.whales && X.whales.totals24) || {};
     var t = Date.parse(e.at) / 1000;
     var what = b.k === 'صرافی' ? 'رفتن به صرافی معمولاً یعنی آمادهٔ فروش.' : a.k === 'صرافی' ? 'بیرون آمدن از صرافی معمولاً یعنی نگه‌داری، نه فروش.' : a.n.indexOf('آدرس صفر') === 0 ? 'از آدرس صفر یعنی توکن تازه ساخته شده (چاپ استیبل‌کوین).' : b.n.indexOf('آدرس صفر') === 0 ? 'به آدرس صفر یعنی توکن سوزانده شده.' : 'جابه‌جایی بزرگ میان کیف‌پول‌ها؛ مقصدش را زیر نظر داریم.';
-    return '<div class="cd wide wh">' + K('رادار نهنگ‌ها • ' + ago(t)) + '<h2>' + kin(fn(e.amount, e.amount >= 1000 ? 0 : 2) + ' ' + esc(AS[e.asset] || e.asset) + ' • $' + big(e.usd)) + '</h2>' +
+    return '<div class="cd wide wh">' + K('رادار نهنگ‌ها، ' + ago(t)) + '<h2>' + kin(fn(e.amount, e.amount >= 1000 ? 0 : 2) + ' ' + esc(AS[e.asset] || e.asset) + '، $' + big(e.usd)) + '</h2>' +
       '<div class="wh-path"><div class="wh-end gl ' + (a.known ? 'kn' : '') + '"><small>از</small><b>' + esc(a.n) + '</b><em class="ltr">' + esc(a.k) + '</em></div>' +
       '<svg viewBox="0 0 400 120" preserveAspectRatio="none"><defs><linearGradient id="whg" x1="1" x2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><path id="whp" d="M392 90 C 300 -10, 100 -10, 8 90" fill="none" stroke="url(#whg)" stroke-width="5" stroke-dasharray="10 10"><animate attributeName="stroke-dashoffset" from="0" to="40" dur="1s" repeatCount="indefinite"/></path><circle r="13" fill="#fbbf24"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#whp"/></animateMotion></circle></svg>' +
       '<div class="wh-end gl ' + (b.known ? 'kn' : '') + '"><small>به</small><b>' + esc(b.n) + '</b><em class="ltr">' + esc(b.k) + '</em></div></div>' +
-      '<p class="wh-say">' + esc(what) + '</p><div class="wh-tot">' + ['BTC', 'ETH', 'USDT', 'USDC'].filter(function (k) { return T[k]; }).map(function (k) { return '<div class="gl"><small>' + esc(AS[k]) + ' • ۲۴ ساعت</small><b>' + fn(T[k].n, 0) + ' جابه‌جایی</b><em>$' + big(T[k].usd) + '</em></div>'; }).join('') + '</div></div>';
+      '<p class="wh-say">' + esc(what) + '</p><div class="wh-tot">' + ['BTC', 'ETH', 'USDT', 'USDC'].filter(function (k) { return T[k]; }).map(function (k) { return '<div class="gl"><small>' + esc(AS[k]) + '، ۲۴ ساعت</small><b>' + fn(T[k].n, 0) + ' جابه‌جایی</b><em>$' + big(T[k].usd) + '</em></div>'; }).join('') + '</div></div>';
   }
   var whSeen = null;
   function newWhale() {   /* a fresh labelled move of $50M or more since the last look */
@@ -230,19 +231,19 @@
     if (!e || !e.last) return '';
     var by = e.last.by || {}, top = Object.keys(by).filter(function (k) { return by[k]; }).sort(function (a, b) { return Math.abs(by[b]) - Math.abs(by[a]); }).slice(0, 2);
     return '<div class="gl et"><h4>' + esc(nm) + '</h4><div class="et-n"><div><small>آخرین روز</small><b class="' + cls(e.last.t) + '">' + (e.last.t > 0 ? '+' : '') + '$' + fn(e.last.t, 1) + 'M</b></div><div><small>۵ روز</small><b class="' + cls(e.w5 && e.w5.t) + '">' + (e.w5 && e.w5.t > 0 ? '+' : '') + '$' + fn(e.w5 && e.w5.t, 0) + 'M</b></div><div><small>جمع از آغاز</small><b>$' + big((e.cum_total || 0) * 1e6) + '</b></div></div>' +
-      bars10(e.days) + '<p>' + top.map(function (k) { var inf = (e.info || {})[k] || []; return esc(inf[0] || k) + ' (' + esc(k) + '): <b class="' + cls(by[k]) + '">' + (by[k] > 0 ? '+' : '') + fn(by[k], 1) + 'M$</b>'; }).join(' • ') + '</p></div>';
+      bars10(e.days) + '<p>' + top.map(function (k) { var inf = (e.info || {})[k] || []; return esc(inf[0] || k) + ' (' + esc(k) + '): <b class="' + cls(by[k]) + '">' + (by[k] > 0 ? '+' : '') + fn(by[k], 1) + 'M$</b>'; }).join('، ') + '</p></div>';
   }
   function etfCard(E) {
     E = E || {};
-    return '<div class="cd wide">' + K('ETFها • پول نهادها') + '<h2>' + kin('صندوق‌های ETF بیت‌کوین و اتریوم') + '</h2><div class="two">' + etfSide(E.btc, 'بیت‌کوین') + etfSide(E.eth, 'اتریوم') + '</div><p class="note">ارقام به میلیون دلار؛ ورود و خروج روزانهٔ صندوق‌ها</p></div>';
+    return '<div class="cd wide">' + K('ETFها، پول نهادها') + '<h2>' + kin('صندوق‌های ETF بیت‌کوین و اتریوم') + '</h2><div class="two">' + etfSide(E.btc, 'بیت‌کوین') + etfSide(E.eth, 'اتریوم') + '</div><p class="note">ارقام به میلیون دلار؛ ورود و خروج روزانهٔ صندوق‌ها</p></div>';
   }
   function instCard(E) {
     var t = (E && E.tre) || {}, b = t.btc || {}, e = t.eth || {}, gold = ((E && E.world && E.world.top) || []).filter(function (x) { return x.s === 'GOLD'; })[0];
     function row(x, u, j) { return '<div class="gl" style="animation-delay:' + (.6 + j * .12) + 's"><b>' + esc(x.n) + '</b><span>' + fn(x.h, 0) + ' ' + u + '</span><em>$' + big(x.v) + '</em></div>'; }
     return '<div class="cd wide">' + K('شرکت‌ها، صندوق‌ها و طلا') + '<h2>' + kin('چه کسی بیت‌کوین، اتریوم و طلا نگه می‌دارد؟') + '</h2><div class="ins">' +
-      '<div><h4>خزانهٔ بیت‌کوین شرکت‌ها • ' + fn(b.total, 0) + ' BTC</h4><div class="ins-l">' + (b.top || []).slice(0, 4).map(function (x, j) { return row(x, 'BTC', j); }).join('') + '</div></div>' +
-      '<div><h4>خزانهٔ اتریوم • ' + fn(e.total, 0) + ' ETH</h4><div class="ins-l">' + (e.top || []).slice(0, 3).map(function (x, j) { return row(x, 'ETH', j + 4); }).join('') + '</div>' +
-      (gold ? '<div class="gl gold"><small>طلا • بزرگ‌ترین دارایی جهان</small><b>$' + big(gold.mc) + '</b><em>انس $' + px(gold.p) + ' • <span class="' + cls(gold.d1) + '">' + pct(gold.d1) + '</span> امروز</em></div>' : '') + '</div></div></div>';
+      '<div><h4>خزانهٔ بیت‌کوین شرکت‌ها، ' + fn(b.total, 0) + ' BTC</h4><div class="ins-l">' + (b.top || []).slice(0, 4).map(function (x, j) { return row(x, 'BTC', j); }).join('') + '</div></div>' +
+      '<div><h4>خزانهٔ اتریوم، ' + fn(e.total, 0) + ' ETH</h4><div class="ins-l">' + (e.top || []).slice(0, 3).map(function (x, j) { return row(x, 'ETH', j + 4); }).join('') + '</div>' +
+      (gold ? '<div class="gl gold"><small>طلا، بزرگ‌ترین دارایی جهان</small><b>$' + big(gold.mc) + '</b><em>انس $' + px(gold.p) + '، <span class="' + cls(gold.d1) + '">' + pct(gold.d1) + '</span> امروز</em></div>' : '') + '</div></div></div>';
   }
 
   /* ---------- the next big releases, counted down ---------- */
@@ -260,7 +261,7 @@
     var L = nextEvents(D); if (!L.length) return '';
     var e = L[0], fmt = new Intl.DateTimeFormat('fa-IR', { timeZone: 'Asia/Tehran', weekday: 'long', hour: '2-digit', minute: '2-digit', hour12: false });
     return '<div class="cd wide cnt">' + K('شمارش معکوس خبرهای مهم اقتصادی') + '<h2>' + kin(esc(evName(e))) + '</h2><div class="cnt-big ltr" data-t="' + e.t + '">' + hms(e.t - Date.now() / 1000) + '</div>' +
-      '<p class="cnt-s">' + esc(fmt.format(new Date(e.t * 1000))) + ' به وقت تهران • پیش‌بینی: <span class="ltr">' + esc(e.f || '—') + '</span> • قبلی: <span class="ltr">' + esc(e.p || '—') + '</span>' + (before(D, e) ? '<br>' + esc(before(D, e)) : '') + '</p>' +
+      '<p class="cnt-s">' + esc(fmt.format(new Date(e.t * 1000))) + ' به وقت تهران، پیش‌بینی: <span class="ltr">' + esc(e.f || '—') + '</span>، قبلی: <span class="ltr">' + esc(e.p || '—') + '</span>' + (before(D, e) ? '<br>' + esc(before(D, e)) : '') + '</p>' +
       '<div class="cnt-l">' + L.slice(1).map(function (x, j) { return '<div class="gl" style="animation-delay:' + (1 + j * .2) + 's"><b>' + esc(evName(x)) + '</b><span class="ltr" data-t="' + x.t + '">' + hms(x.t - Date.now() / 1000) + '</span></div>'; }).join('') + '</div></div>';
   }
   function countLive(el) { return setInterval(function () { el.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = hms(+e.getAttribute('data-t') - Date.now() / 1000); }); }, 250); }
