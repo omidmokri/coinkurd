@@ -1,0 +1,798 @@
+{
+ "slug": "2026-12-20-quantifying-foreign-exchange-carry-trade-crash-risk",
+ "date": "2026-12-20",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-20T12:44:11+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "USDJPY",
+  "US10Y",
+  "DXY",
+  "EURUSD"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 106.29,
+   "chg_1d": 0.23,
+   "chg_1w": 0.74,
+   "chg_1m": 2.34,
+   "chg_1y": 8.05,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-18",
+   "close": 1.0704,
+   "chg_1d": -0.07,
+   "chg_1w": -1.07,
+   "chg_1m": -2.62,
+   "chg_1y": -9.18,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-18",
+   "close": 161.5,
+   "chg_1d": 0.19,
+   "chg_1w": 0.19,
+   "chg_1m": 0.96,
+   "chg_1y": 3.51,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-18",
+   "close": 4.979,
+   "chg_1d": 0.16,
+   "chg_1w": 1.97,
+   "chg_1m": -1.72,
+   "chg_1y": 19.95,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-17",
+   "close": 4.99,
+   "chg_1m": -0.11,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [],
+    [
+     10
+    ],
+    []
+   ],
+   [
+    [
+     11
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    9
+   ],
+   [
+    10
+   ],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    [
+     {
+      "expr": "4.979 - 1.5",
+      "result": "3.479",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "81.6 - 15.9",
+      "result": "65.7",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "4.979 - 1.5",
+      "result": "3.479",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "3.479 ÷ 10.0",
+      "result": "0.3479",
+      "given": {
+       "hypothetical 1-year implied volatility (%)": 10.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 2.0 ÷ 100",
+      "result": "2000",
+      "given": {
+       "hypothetical account size (USD)": 100000.0,
+       "risk allocation (%)": 2.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Quantifying Foreign Exchange Carry Trade Crash Risk",
+   "dek": "Learn how to evaluate asymmetric downside risk in currency carry trades by combining implied volatility skew with real interest rate differentials.",
+   "sections": [
+    {
+     "h": "Context: Historic BOJ Hikes vs Resilient US Yields at Year-End 2026",
+     "t": [
+      "On December 18, 2026, the Bank of Japan raised its benchmark interest rate by 0.25 percentage points to 1.5 percent from 1.25 percent in a 7-2 vote, marking its third rate increase of the year following hikes in June and September.",
+      "This monetary tightening represented the first time in 37 years, since 1989, that the Japanese central bank increased borrowing costs three times in a single year, elevating rates to their highest level since April 1995.",
+      "Concurrently, US fixed income yields remained high, with the US 10-year yield reaching a daily close of 4.979 percent on December 18, 2026, while the US dollar index closed at 106.29 and EUR/USD closed at 1.0704.",
+      "Subtracting the 1.5 percent Japanese policy rate from the 4.979 percent US 10-year yield leaves a substantial nominal yield differential of 3.479 percent.",
+      "Market expectations reflect persistent hawkish policy expectations in the United States. Kalshi prediction market odds price an 81.6 percent chance of a 25 basis point Federal Reserve rate hike at the January 27, 2027 meeting, compared to a 15.9 percent chance of a rate hold, creating a 65.7 percentage point gap in market probabilities.",
+      "Hawkish market sentiment is reinforced by statements from Federal Reserve officials. New York Fed President John Williams stated that artificial intelligence investment generates a persistent demand shock that increases consumer and business prices, likely requiring higher interest rates alongside similar views expressed by Chicago Fed President Austan Goolsbee.",
+      "At the same time, Fed Chairman Kevin Warsh, who took office in May, has pursued a communication overhaul by declining to submit forecasts for the Summary of Economic Projections, introducing institutional uncertainty into forward rate guidance."
+     ]
+    },
+    {
+     "h": "The Theoretical Mechanics: UIP Violations, Skewness, and Sudden Unwinds",
+     "t": [
+      "In foreign exchange markets, carry refers to the net return or holding income obtained from maintaining a financial position over time.",
+      "Uncovered Interest Rate Parity theory suggests that exchange rate movements should offset interest rate differentials between countries, preventing traders from earning persistent excess returns from interest rate spreads.",
+      "Skewness measures the asymmetry of a meassured probability distribution around its mean value.",
+      "Because high yield spreads attract leveraged institutional capital, any sudden drop in global risk appetite forces market participants to liquidate positions simultaneously. This dynamic leads to severe, non-linear market unwinds where months of accumulated yield evaporate in days."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: What Brunnermeier and Menkhoff Teach Us About Carry Crashes",
+     "t": [
+      "A paper documented that carry traders are subject to crash risk: i.e. exchange rate movements between high-interest-rate and low-interest-rate currencies are negatively skewed.",
+      "A study argued that negative skewness in carry trades is due to sudden unwinding during periods when risk appetite and funding liquidity decrease, establishing that controlling for liquidity helps explain the uncovered interest-rate puzzle.",
+      "A study found that high interest rate currencies are negatively related to innovations in global FX volatility, delivering low returns in times of unexpected high volatility, when low interest rate currencies provide a hedge by yielding positive returns.",
+      "Analyzing safe-haven assets, a study documented that the Japanese yen appreciates against the US dollar when US stock prices decrease and US bond prices and FX volatility increase, with safe haven properties materializing non-linearly during crises.",
+      "Furthermore, a study showed that carry trade performance is explained by time-varying systematic risk, with a typical carry trade strategy having much higher exposure to the stock market and being mean reverting in regimes of high foreign exchange volatility."
+     ]
+    },
+    {
+     "h": "Practical Framework: Building a Volatility-Adjusted Carry Filtering System",
+     "t": [
+      "To build a robust carry filtering framework, traders must look beyond basic nominal yield spreads and evaluate volatility-adjusted return metrics.",
+      "First, measure the nominal rate differential between the high-yielding currency asset and the low-yielding funding currency. Second, divide this differential by the annualized option-implied volatility of the currency pair to calculate the Carry-to-Volatility ratio.",
+      "Third, monitor the implied volatility skew by evaluating risk reversals. A widening price premium for put options on the target currency indicates that institutional participants are actively hedging downside tail risk.",
+      "Always filter potential carry positions by requiring a positive real rate differential alongside a stable or rising Carry-to-Volatility ratio before committing capital."
+     ]
+    },
+    {
+     "h": "Worked Example: Stress-Testing USD/JPY Positions at 161.50 with 4.98% US 10Y Yields",
+     "t": [
+      "Subtracting the 1.5 percent Bank of Japan policy rate from the 4.979 percent US 10-year yield produces a gross nominal carry differential of 3.479 percent.",
+      "Dividing the 3.479 percent yield spread by a hypothetical 10.0 percent annual implied volatility gives a Carry-to-Volatility ratio of 0.3479.",
+      "For a trading account with a hypothetical balance of 100000 USD enforcing a strict 2.0 percent maximum risk limit per position, the dollar risk budget equals 2000 USD."
+     ]
+    },
+    {
+     "h": "Risk Management and Execution: Hedging Skew and Avoiding Liquidity Traps",
+     "t": [
+      "Managing foreign exchange carry trades during dual hawkish central bank cycles demands disciplined execution and continuous risk evaluation.",
+      "Holding unhedged carry trade positions into central bank policy decisions or during thin liquidity periods creates severe exposure to market gaps and execution slippage.",
+      "To mitigate tail risk, traders can purchase out-of-the-money put options on the target high-yield currency or implement volatility-adjusted stops that scale down position size automatically when foreign exchange volatility rises."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the nominal yield differential between target long assets and funding currency short positions.",
+    "Divide the nominal yield spread by annualized implied volatility to determine the Carry-to-Volatility ratio.",
+    "Track option risk reversals to monitor changes in implied volatility skew toward funding currency calls.",
+    "Size position leverage based on a stress-tested downside move percentage rather than a simple stop distance.",
+    "Reduce leverage exposure prior to major central bank announcements and low-liquidity calendar periods."
+   ],
+   "mistakes": [
+    "Treating nominal interest rate spreads as guaranteed profits without adjusting for foreign exchange market volatility.",
+    "Ignoring option skewness metrics that reveal institutional demand for asymmetric downside protection.",
+    "Maintaining static position sizing during regimes of rising global market volatility and liquidity contraction.",
+    "Relying strictly on linear stop-loss orders in markets subject to sudden non-linear price gaps."
+   ],
+   "terms": [
+    [
+     "Carry",
+     "The return obtained from holding an asset, or the cost of holding it."
+    ],
+    [
+     "Skewness",
+     "A statistical measure of the asymmetry of a probability distribution of a random variable around its mean value."
+    ],
+    [
+     "Uncovered Interest Rate Parity",
+     "An economic theory stating that interest rate differentials between two nations equal the expected change in exchange rates between their currencies."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "کمّی‌سازی ریسک سقوط در استراتژی معامله کری (Carry Trade)",
+   "dek": "بیاموزید که چگونه با ترکیب نوسان‌پذیری ضمنی اسکیو (skew) و مابه‌التفاوت نرخ‌های بهره واقعی، ریسک نزولی نامتقارن را در معاملات کری ارزی ارزیابی کنید.",
+   "sections": [
+    {
+     "h": "زمینه: افزایش نرخ‌های تاریخی BOJ در برابر بازدهی مقاوم ایالات متحده در پایان سال 2026",
+     "t": [
+      "در 18 دسامبر 2026، بانک مرکزی ژاپن (BOJ) در یک رای‌گیری 7 به 2، نرخ بهره پایه خود را با 0.25 واحد درصد افزایش از 1.25 درصد به 1.5 درصد رساند که این سومین افزایش نرخ بهره در این سال پس از افزایش‌های ماه‌های ژوئن و سپتامبر بود.",
+      "این انقباض پولی اولین بار در 37 سال گذشته، یعنی از سال 1989، بود که بانک مرکزی ژاپن هزینه‌های استقراض را سه بار در یک سال افزایش داد و نرخ‌ها را به بالاترین سطح خود از آوریل 1995 تا کنون رساند.",
+      "هم‌زمان، بازدهی اوراق درآمد ثابت ایالات متحده بالا باقی ماند؛ به‌طوری که بازدهی اوراق 10 ساله ایالات متحده در 18 دسامبر 2026 در بسته‌شدن روزانه به 4.979 درصد رسید، در حالی که شاخص دلار آمریکا در 106.29 و EUR/USD در 1.0704 بسته شد.",
+      "با کسر نرخ سیاست‌گذاری 1.5 درصدی ژاپن از بازدهی 4.979 درصدی اوراق 10 ساله ایالات متحده، مابه‌التفاوت بازده اسمی قابل توجهی معادل 3.479 درصد باقی می‌ماند.",
+      "انتظارات بازار منعکس‌کننده تداوم سیاست‌های هاویکش (تنش‌زا/انقباضی) در ایالات متحده است. احتمال بازار پیش‌بینی Kalshi شانس 81.6 درصدی را برای افزایش 25 نقطه پایه‌ای نرخ بهره توسط فدرال رزرو در نشست 27 ژانویه 2027 قیمت‌گذاری می‌کند، در مقایسه با احتمال 15.9 درصدی برای حفظ نرخ بهره، که شکاف 65.7 واحد درصدی در احتمال‌های بازار ایجاد می‌کند.",
+      "سنتیمنت هاویکش بازار با اظهارات مقامات فدرال رزرو تقویت می‌شود. John Williams، رئیس فدرال رزرو نیویورک، اظهار داشت که سرمایه‌گذاری در هوش مصنوعی یک شوک تقاضای مداوم ایجاد می‌کند که قیمت‌های مصرف‌کننده و کسب‌وکار را افزایش می‌دهد و احتمالاً همراه با دیدگاه‌های مشابه مطرح شده توسط Austan Goolsbee، رئیس فدرال رزرو شیکاگو، نیازمند نرخ‌های بهره بالاتر است.",
+      "در همان حال، Kevin Warsh، رئیس فدرال رزرو که در ماه مه به قدرت رسید، با امتناع از ارائه پیش‌بینی‌ها برای خلاصه پیش‌بینی‌های اقتصادی (SEP)، دست به بازنگری در ارتباطات زده است که این امر عدم قطعیت نهادی را وارد راهنمایی‌های آتی نرخ (forward rate guidance) می‌کند."
+     ]
+    },
+    {
+     "h": "مکانیسم‌های نظری: نقض UIP، چولگی (Skewness)، و لیکویید شدن‌های ناگهانی",
+     "t": [
+      "در بازارهای ارز، کری (Carry) به بازده خالص یا درآمد حاصل از نگهداری یک پوزیشن مالی در طول زمان اشاره دارد.",
+      "نظریه برابری نرخ بهره پوشش‌نیافته (UIP) نوسانات نرخ ارز را جبران‌کننده مابه‌التفاوت نرخ بهره بین کشورها می‌داند که مانع از کسب بازده اضافی مداوم معامله‌گران از اسپرد نرخ بهره می‌شود.",
+      "چولگی (Skewness) میزان عدم تقارن یک توزیع احتمال اندازه‌گیری‌شده را حول مقدار میانگین آن می‌سنجد.",
+      "از آنجا که اسپرد بازدهی بالا، سرمایه‌های نهادی اهرم‌دار را جذب می‌کند، هرگونه افت ناگهانی در ریسک‌پذیری جهانی، مشارکتی‌کنندگان بازار را مجبور به نقد کردن هم‌زمان پوزیشن‌ها می‌کند. این دینامیک منجر به لیکویید شدن شدید و غیرخطی بازار می‌شود جایی که بازدهی انباشته‌شده طی چند ماه، در چند روز از بین می‌رود."
+     ]
+    },
+    {
+     "h": "شواهد تجربی: آنچه Brunnermeier و Menkhoff درباره سقوط‌های کری به ما می‌آموزند",
+     "t": [
+      "یک مقاله پژوهشی نشان داد که معامله‌گران کری در معرض ریسک سقوط قرار دارند: یعنی حرکات نرخ ارز بین ارزهای با نرخ بهره بالا و ارزهای با نرخ بهره پایین دارای چولگی منفی است.",
+      "یک مطالعه استدلال کرد که چولگی منفی در معاملات کری به دلیل لیکویید شدن ناگهانی در دوره‌های کاهش ریسک‌پذیری و نقدینگی تامین مالی است، و اثبات کرد که کنترل نقدینگی به توضیح معمای نرخ بهره پوشش‌نیافته کمک می‌کند.",
+      "مطالعه‌ای نشان داد که ارزهای با نرخ بهره بالا رابطه منفی با نوآوری‌ها در نوسانات جهانی FX دارند و در زمان‌های نوسانات بالای غیرمنتظره بازدهی پایینی ارائه می‌دهند، در حالی که ارزهای با نرخ بهره پایین با ارائه بازدهی مثبت نقش پوشش ریسک (Hedge) را ایفا می‌کنند.",
+      "با بررسی دارایی‌های امن (Safe-haven)، مطالعه‌ای ثبت کرد که ین ژاپن در برابر دلار آمریکا زمانی تقویت می‌شود که قیمت سهام ایالات متحده کاهش و قیمت اوراق قرضه ایالات متحده و نوسانات FX افزایش می‌یابند، که ویژگی‌های دارایی امن به‌صورت غیرخطی طی بحران‌ها بروز می‌کنند.",
+      "علاوه بر این، مطالعه‌ای نشان داد که عملکرد معامله کری توسط ریسک سیستماتیک متغیر با زمان توضیح داده می‌شود، به‌طوری که یک استراتژی معامله کری معمول در رژیم‌های نوسان بالای ارز، مواجهه بسیار بالاتری با بازار سهام داشته و دارای بازگشت به میانگین است."
+     ]
+    },
+    {
+     "h": "چارچوب کاربردی: ساخت سیستم فیلترینگ کری تعدیل‌شده با نوسان (Volatility-Adjusted)",
+     "t": [
+      "برای ساخت یک چارچوب فیلترینگ کری مستحکم، معامله‌گران باید فراتر از اسپردهای بازده اسمی پایه نگاه کنند و معیارهای بازده تعدیل‌شده با نوسان را ارزیابی کنند.",
+      "نخست، مابه‌التفاوت نرخ اسمی بین دارایی ارزی با بازدهی بالا و ارز تامین مالی با بازدهی پایین را اندازه‌گیری کنید. دوم، این مابه‌التفاوت را بر نوسان‌پذیری ضمنی سالانه آپشن جفت‌ارز تقسیم کنید تا نسبت Carry-to-Volatility محاسبه شود.",
+      "سوم، نوسان‌پذیری ضمنی skew را با ارزیابی ریسک ریورسال‌ها (Risk Reversals) زیر نظر بگیرید. افزایش پرمیوم قیمت برای آپشن‌های پوت (Put Options) روی ارز هدف نشان می‌دهد که مشارکتی‌کنندگان نهادی فعالانه در حال پوشش ریسک دم (Tail Risk) نزولی هستند.",
+      "همواره پوزیشن‌های بالقوه کری را با الزام به مابه‌التفاوت نرخ واقعی مثبت در کنار نسبت Carry-to-Volatility پایدار یا صعودی، پیش از تخصیص سرمایه فیلتر کنید."
+     ]
+    },
+    {
+     "h": "مثال عملی: استرس‌تست پوزیشن‌های USD/JPY در 161.50 با بازدهی 4.98 درصدی اوراق 10 ساله آمریکا",
+     "t": [
+      "کسر نرخ سیاست‌گذاری 1.5 درصدی بانک مرکزی ژاپن از بازدهی 4.979 درصدی اوراق 10 ساله ایالات متحده، مابه‌التفاوت کری اسمی ناخالص 3.479 درصد را به دست می‌دهد.",
+      "تقسیم اسپرد بازده 3.479 درصدی بر نوسان ضمنی سالانه فرضی 10.0 درصد، نسبت Carry-to-Volatility معادل 0.3479 را به دست می‌دهد.",
+      "برای یک حساب معاملاتی با موجودی فرضی 100000 USD که حد ریسک حداکثری سخت‌گیرانه 2.0 درصد برای هر پوزیشن را اعمال می‌کند، بودجه ریسک دلاری برابر با 2000 USD است."
+     ]
+    },
+    {
+     "h": "مدیریت ریسک و اجرا: پوشش ریسک Skew و اجتناب از تله‌های نقدینگی",
+     "t": [
+      "مدیریت معاملات کری ارز در طول چرخه دوگانه هاویکش بانک‌های مرکزی نیازمند اجرای با دیسیپلین و ارزیابی مداوم ریسک است.",
+      "نگه داشتن پوزیشن‌های کری بدون پوشش ریسک (Unhedged) تا زمان تصمیم‌گیری‌های سیاست پولی بانک‌های مرکزی یا در دوره‌های نقدینگی کم، در معرض خطر شدید شکاف‌های بازار (Gaps) و لغزش اجرا (Slippage) قرار می‌گیرد.",
+      "برای کاهش ریسک دم، معامله‌گران می‌توانند آپشن‌های پوت out-of-the-money را روی ارز هدف با بازدهی بالا خریداری کنند یا حد زیان‌های (Stop-loss) تعدیل‌شده با نوسان را اعمال نمایند که با افزایش نوسانات ارز، حجم پوزیشن را به‌طور خودکار کاهش می‌دهند."
+     ]
+    }
+   ],
+   "checklist": [
+    "مابه‌التفاوت بازده اسمی بین دارایی‌های لانگ هدف و پوزیشن‌های شورت ارز تامین مالی را محاسبه کنید.",
+    "اسپرد بازده اسمی را بر نوسان ضمنی سالانه تقسیم کنید تا نسبت Carry-to-Volatility تعیین شود.",
+    "ریسک ریورسال‌های آپشن را پیگیری کنید تا تغییرات نوسان ضمنی skew به سمت کال آپشن‌های ارز تامین مالی را زیر نظر داشته باشید.",
+    "حجم اهرم پوزیشن را بر اساس درصد حرکت نزولی استرس‌تست‌شده تعیین کنید، نه صرفاً بر اساس فاصله استاپ‌لاس ساده.",
+    "مواجهه اهرمی را پیش از اعلامیه‌های مهم بانک‌های مرکزی و دوره‌های تقویمی با نقدینگی پایین کاهش دهید."
+   ],
+   "mistakes": [
+    "برخورد با اسپردهای نرخ بهره اسمی به عنوان سود تضمین‌شده بدون تعدیل برای نوسانات بازار ارز.",
+    "نادیده گرفتن معیارهای چولگی (Skewness) آپشن که تقاضای نهادی برای حمایت نزولی نامتقارن را آشکار می‌کند.",
+    "حفظ حجم پوزیشن استاتیک در رژیم‌های افزایش نوسانات بازار جهانی و انقباض نقدینگی.",
+    "اتکای صرف به اوردرهای حد زیان (Stop-loss) خطی در بازارهایی که در معرض شکاف‌های قیمتی غیرخطی ناگهانی هستند."
+   ],
+   "terms": [
+    [
+     "Carry",
+     "بازده حاصل از نگهداری یک دارایی، یا هزینه نگهداری آن."
+    ],
+    [
+     "Skewness",
+     "معیاری آماری از عدم تقارن توزیع احتمال یک متغیر تصادفی حول مقدار میانگین آن."
+    ],
+    [
+     "Uncovered Interest Rate Parity",
+     "یک نظریه اقتصادی که بیان می‌کند مابه‌التفاوت نرخ بهره بین دو کشور برابر با تغییرات متوقع در نرخ ارز بین ارزهای آن‌ها است."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دیاریکردنی مەترسیی داڕمانی مامەڵەی کاری (Carry Trade) لە بازاڕی ئاڵوگۆڕی دراودا",
+   "dek": "فێر بە چۆن هەڵسەنگاندن بۆ مەترسیی لادانی ناهاوتای دابەزین بکەیت لە مامەڵەکانی کاریی دراودا لەڕێگەی تێکەڵکردنی کەوانەی بەرچاوکراوی بەرزبوونەوە و دابەزین (implied volatility skew) لەگەڵ جیاوازییەکانی ڕێژەی سوودی ڕاستەقینە.",
+   "sections": [
+    {
+     "h": "پاشخان: بەرزکردنەوەی مێژوویی ڕێژەی سوود لەلایەن BOJ بەرامبەر خۆڕاگریی داهاتەکانی ئەمریکا لە کۆتایی ساڵی 2026",
+     "t": [
+      "لە 18ی دیسەمبەری 2026، بانکی ناوەندیی ژاپۆن (Bank of Japan) ڕێژەی سوودی بنچینەیی بەبڕی 0.25 خاڵی سەدی بەرزکردەوە بۆ 1.5 سەد لە 1.25 سەد بە دەنگی 7-2، کە ئەمەش سێیەم بەرزکردنەوەی ڕێژەی سوود بوو لە ساڵەکەدا دوای بەرزکردنەوەکانی مانگی حوزەیران و ئەیلوول.",
+      "ئەم توندکردنەوەی سیاسەتی نەقدییە یەکەمجار بوو لە ماوەی 37 ساڵدا، لە ساڵی 1989ەوە، کە بانکی ناوەندیی ژاپۆن لە یەک ساڵدا سێ جار تێچووی قەرزکردن بەرز بکاتەوە، کە ڕێژەی سوودی گەیاندە بەرزترین ئاست لە دوای نیسانی 1995ەوە.",
+      "هاوکات، داهاتی ئامرازەکانی داهاتی جێگیری ئەمریکا بە بەرزی مانەوە، بەجۆرێک داهاتی 10 ساڵەی ئەمریکا لە داخرانی ڕۆژانەی 18ی دیسەمبەری 2026 گەیشتە 4.979 سەد، لەکاتێکدا پێنوێنی دۆلاری ئەمریکی لە 106.29 و EUR/USD لە 1.0704 داخران.",
+      "دەرکردنی ڕێژەی سوودی 1.5 سەدی سیاسەتی ژاپۆنی لە داهاتی 4.979 سەدی 10 ساڵەی ئەمریکا جیاوازییەکی داهاتی ناویی بەرچاو بەبڕی 3.479 سەد دەهێڵێتەوە.",
+      "چاوەڕوانییەکانی بازاڕ ڕەنگدانەوەی بەردەوامی سیاسەتی توندی نەقدیین لە ویلایەتە یەکگرتووەکان. ئەگەری بازاڕی پێشبینیی Kalshi بەڕێژەی 81.6 سەد پێشبینی بەرزکردنەوەی 25 خاڵی بنەڕەتی ڕێژەی سوود لەلایەن Federal Reserve لە کۆبوونەوەی 27ی کانوونی دووەمی 2027 دەکات، بەرامبەر 15.9 سەد ئەگەری نەگۆڕینی ڕێژەکە، کە جیاوازییەکی 65.7 خاڵی سەدی لە ئەگەرەکانی بازاڕدا دروست دەکات.",
+      "مەیلی توندی بازاڕ بە لێدوانی بەرپرسانی Federal Reserve بەهێزتر دەکرێت. John Williams سەرۆکی Fedی نیویۆرک ڕایگەیاند کە وەبەرهێنان لە ژیریی دەستکرددا شۆکێکی بەردەوام لە داواکاریدا دروست دەکات کە نرخەکانی بەکاربەر و مشاڵتەکان بەرز دەکاتەوە، کە ڕەنگە پێویستی بە ڕێژەی سوودی بەرزتر بێت، هاوشێوەی تێڕوانینەکانی Austan Goolsbee سەرۆکی Fedی شیکاگۆ.",
+      "لە هەمان کاتدا، Kevin Warsh سەرۆکی Fed کە لە مانگی ئایاردا دەستبەکار بوو، گۆڕانکاریی لە پەیوەندییەکاندا ئەنجامداوە بە ڕەتکردنەوەی پێشکەشکردنی پێشبینییەکان بۆ Summary of Economic Projections، کە ئەمەش ناڕوونیی دامەزراوەیی خستۆتە ناو ڕێنماییەکانی ڕێژەی سوودی داهاتوو."
+     ]
+    },
+    {
+     "h": "میکانیزمە تیۆرییەکان: پێشێلکارییەکانی UIP، لاربوونەوە، و هەڵوەشاندنەوەی کتوپڕ",
+     "t": [
+      "لە بازاڕەکانی ئاڵوگۆڕی دراودا، carry ئاماژەیە بۆ داهاتی پاکژ یان داهاتی ڕاگرتن کە لە هێشتنەوەی پۆزسیۆنێکی دارایی بە تێپەڕبوونی کات بەدەست دێت.",
+      "تیۆری Uncovered Interest Rate Parity پێشنیازی ئەوە دەکات کە جووڵەی ڕێژەی ئاڵوگۆڕ دەبێت جیاوازییەکانی ڕێژەی سوودی نێوان وڵاتان هاوڕێک بکاتەوە، تا ڕێگری بکات لەوەی مامەڵەکاران داهاتی زیادەی بەردەوام لە جیاوازیی ڕێژەی سوودەوە بەدەستبهێنن.",
+      "Skewness پیوانەی ناهاوتایی دابەشبوونی ئەگەری پێوراو دەکات لە دەوری بەهای ناوەندەکەی.",
+      "چونکە جیاوازیی داهاتی بەرز سەرمایەی دامەزراوەیی بەکاربهێنەری بەرزڕاکێشان (leveraged) ڕادەکێشێت، هەر دابەزینێکی کتوپڕ لە حەزی مەترسیی جیهانیدا بەشداربووانی بازاڕ ناچار دەکات کە بەپەلە پۆزسیۆنەکانیان دابخەن. ئەم داینامیکە دەبێتە هۆی هەڵوەشاندنەوەی توند و ناڕاستەقینەی بازاڕ کە تێیدا داهاتی کۆکراوەی مانگەکان لە ماوەی چەند ڕۆژێکدا بەبا دەچێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی بەڵگەنامەیی: ئەوەی Brunnermeier و Menkhoff سەبارەت بە داڕمانی Carry فێرمان دەکەن",
+     "t": [
+      "توێژینەوەیەک بەڵگەنامەی کردووە کە مامەڵەکارانی carry ڕووبەڕووی مەترسیی داڕمان دەبنەوە: واتە جووڵەی ڕێژەی ئاڵوگۆڕ لە نێوان دراوەکانی ڕێژەی سوودی بەرز و ڕێژەی سوودی نزمدا خاوەنی لادانی نەرێیست (negatively skewed).",
+      "توێژینەوەیەک ئاماژەی بەوە کردووە کە skewnessی نەرێی لە مامەڵەکانی carry بەهۆی هەڵوەشاندنەوەی کتوپڕ لە سەردەمی کەمبوونەوەی حەزی مەترسی و نەقدینەی دابینکردنی دارایی ڕوودەدات، کە دەیسەلمێنێت کۆنتڕۆڵکردنی نەقدینە یاریدەدەرە بۆ ڕوونکردنەوەی مەتەڵی uncovered interest-rate.",
+      "توێژینەوەیەک بۆی دەرکەوتووە کە دراوەکانی ڕێژەی سوودی بەرز پەیوەندیی نەرێییان لەگەڵ نوێگەرییەکان لە بەرزبوونەوە و دابەزینی جیهانیی FXدا هەیە، کە داهاتی نزم لە کاتەکانی بەرزبوونەوە و دابەزینی چاوەڕواننەکراودا پێشکەش دەکەن، لەکاتێکدا دراوەکانی ڕێژەی سوودی نزم پەناگەیەک دابین دەکەن بە پێدانی داهاتی ئەرێیی.",
+      "لە شیکردنەوەی سەرمایەی پەناگەی ئارامدا، توێژینەوەیەک بەڵگەنامەی کردووە کە یەنی ژاپۆنی بەرامبەر دۆلاری ئەمریکی بەرز دەبێتەوە کاتێک نرخەکانی پشکی ئەمریکا دابەزێت و نرخەکانی سەنەدی ئەمریکا و بەرزبوونەوە و دابەزینی FX بەرز ببنەوە، کە تایبەتمەندییەکانی پەناگەی ئارام بەشێوەیەکی ناڕاستەقینە لە کاتی قەیرانەکاندا دەردەکەون.",
+      "عەلاوە بەمەش، توێژینەوەیەک نیشانی دا کە ئەنجامی مامەڵەی carry لەڕێگەی مەترسیی سیستماتیکی گۆڕاو بەپێی کات ڕوون دەکرێتەوە، بەجۆرێک کە ستراتیژییەکی ئاسایی carry بەرکەوتنی زۆر زیاتری بۆ بازاڕی پشکەکان هەیە و گەڕانەوە بۆ ناوەند پیشان دەدات لە ڕژێمەکانی بەرزبوونەوە و دابەزینی بەرزی ئاڵوگۆڕی دراودا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی پرۆسەیی: دروستکردنی سیستەمێکی فلتەرکردنی Carry کە گونجێندرابێت لەگەڵ بەرزبوونەوە و دابەزیندا",
+     "t": [
+      "بۆ دروستکردنی چوارچێوەیەکی بەهێزی فلتەرکردنی carry، دەبێت مامەڵەکاران لە جیاوازیی داهاتی ناویی سەرەتایی تێپەڕێن و پێوەرەکانی داهاتی گونجێندراو لەگەڵ بەرزبوونەوە و دابەزیندا هەڵسەنگێنن.",
+      "یەکەم، جیاوازیی ڕێژەی ناویی نێوان سەرمایەی دراوی داهات-بەرز و دراوی دابینکەری ڕێژەی نزم بپێوە. دووەم، ئەم جیاوازییە دابەشی بەرزبوونەوە و دابەزینی بەرچاوکراوی بژاردەی (option-implied volatility) ساڵانەی جووتە دراوەکە بکە بۆ هەژمارکردنی ڕێژەی Carry-to-Volatility.",
+      "سێیەم، چاودێریی implied volatility skew بکە لەڕێگەی هەڵسەنگاندنی پێچەوانەبوونەوەی مەترسییەکان (risk reversals). بەرزبوونەوەی بەهای پڕیمیۆم بۆ بژاردەی put لەسەر دراوی ئامانج ئاماژەیە بۆ ئەوەی بەشداربووە دامەزراوەییەکان بە چالاکی بەرگری لە مەترسیی دابەزینی توند دەکەن.",
+      "هەمیشە پۆزسیۆنەکانی carryی شیاو فلتەر بکە بە داواکردنی جیاوازیی ڕێژەی ڕاستەقینەی ئەرێیی لەگەڵ ڕێژەیەکی جێگیر یان ڕوولەبەرزبوونی Carry-to-Volatility پێش تەرخانکردنی سەرمایە."
+     ]
+    },
+    {
+     "h": "نموونەی کارپێکراو: تاقیکردنەوەی پەستانی پۆزسیۆنەکانی USD/JPY لە 161.50 لەگەڵ داهاتی 4.98%ی 10 ساڵەی ئەمریکا",
+     "t": [
+      "دەرکردنی ڕێژەی سوودی 1.5 سەدی سیاسەتی بانکی ژاپۆن لە داهاتی 4.979 سەدی 10 ساڵەی ئەمریکا جیاوازییەکی ناویی گشتیی carry بەبڕی 3.479 سەد بەرهەم دەهێنێت.",
+      "دابەشکردنی جیاوازیی داهاتی 3.479 سەد بەسەر بەرزبوونەوە و دابەزینی گریمانەیی ساڵانەی 10.0 سەد، ڕێژەی Carry-to-Volatility بەبڕی 0.3479 دەدات.",
+      "بۆ هەژمارێکی مامەڵەکردن بە باڵانسی گریمانەیی 100000 USD کە سنووری مەترسیی توندی 2.0 سەد بۆ هەر پۆزسیۆنێک پەیڕەو دەکات، بودجەی مەترسیی دۆلار یەکسانە بە 2000 USD."
+     ]
+    },
+    {
+     "h": "بەڕێوەبردنی مەترسی و جێبەجێکردن: پەرژینکردنی Skew و دوورکەوتنەوە لە تەڵەکانی نەقدینە",
+     "t": [
+      "بەڕێوەبردنی مامەڵەکانی carry لە بازاڕی ئاڵوگۆڕی دراودا لە کاتی خولەکانی سیاسەتی توندی هەردوو بانکی ناوەندیدا پێویستی بە جێبەجێکردنی بەدیسپلین و هەڵسەنگاندنی بەردەوامی مەترسی هەیە.",
+      "ڕاگرتنی پۆزسیۆنەکانی carryی پەرژیننەکراو لە کاتی بڕیارەکانی سیاسەتی بانکی ناوەندی یان لە سەردەمەکانی نەقدینەی کەمدا، بەرکەوتنی توند بۆ کەلەبەری بازاڕ و خلیسقانی جێبەجێکردن دروست دەکات.",
+      "بۆ کەمکردنەوەی مەترسیی داڕمان، مامەڵەکاران دەتوانن بژاردەی out-of-the-money put لەرسیار دراوی داهات-بەرزی ئامانج بکڕن یان وەستاندنی گونجێندراو لەگەڵ بەرزبوونەوە و دابەزیندا پەیڕەو بکەن کە قەبارەی پۆزسیۆنەکە بەشێوەیەکی ئۆتۆماتیکی کەم دەکاتەوە کاتێک بەرزبوونەوە و دابەزینی FX بەرز دەبێتەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازیی داهاتی ناویی نێوان سەرمایەی درێژخایەنی (long) ئامانج و پۆزسیۆنە کورتمەوداکانی (short) دراوی دابینکەر هەژمار بکە.",
+    "جیاوازیی داهاتی ناویی دابەشی بەرزبوونەوە و دابەزینی بەرچاوکراوی ساڵانە بکە بۆ دیاریکردنی ڕێژەی Carry-to-Volatility.",
+    "بەدواداچوون بۆ پێچەوانەبوونەوەی مەترسیی بژاردەکان بکە بۆ چاودێریکردنی گۆڕانکارییەکان لە implied volatility skew بەرەو بژاردەکانی خرید (calls)ی دراوی دابینکەر.",
+    "دیاریکردنی قەبارەی بەکارهێنانی سەرمایەی بەکاربهێنەری بەرزڕاکێشان (leverage) بەپێی دەرسەدی جووڵەی دابەزینی تاقیکراوە لەژێر پەستاندا نەک تەنها فاصلەی وەستاندن.",
+    "کەمکردنەوەی بەرکەوتنی leverage پێش ڕاگەیاندنە سەرەکییەکانی بانکی ناوەندی و سەردەمەکانی ڕۆژژمێریی نەقدینە-نزم."
+   ],
+   "mistakes": [
+    "مامەڵەکردن لەگەڵ جیاوازیی ڕێژەی سوودی ناویی وەک قازانجی مسۆگەرکراو بەبێ گونجاندن بۆ بەرزبوونەوە و دابەزینی بازاڕی ئاڵوگۆڕی دراو.",
+    "پشتگوێخستنی پێوەرەکانی option skewness کە داواکاریی دامەزراوەیی بۆ بەرگریی ناهاوتا لە دابەزین ئاشکرا دەکەن.",
+    "پاراستنی قەبارەی پۆزسیۆنی جێگیر لە سەردەمی بەرزبوونەوەی بەرزبوونەوە و دابەزینی بازاڕی جیهانی و گرژبوونی نەقدینەدا.",
+    "پشتبەستنی تەنها بە فەرمانەکانی وەستاندنی زیانی ڕاستەقینە لە بازاڕێکدا کە ڕووبەڕووی کەلەبەری ناڕاستەقینەی کتوپڕی نرخ دەبێتەوە."
+   ],
+   "terms": [
+    [
+     "Carry",
+     "ئەو داهاتەی لە ڕاگرتنی سەرمایەیەکەوە بەدەست دێت، یان تێچووی ڕاگرتنی."
+    ],
+    [
+     "Skewness",
+     "پێوەرێکی ئامارییە بۆ ناهاوتایی دابەشبوونی ئەگەری گۆڕاوێکی هەڕەمەکی لە دەوری بەهای ناوەندەکەی."
+    ],
+    [
+     "Uncovered Interest Rate Parity",
+     "تیۆرییەکی ئابوورییە کە دەڵێت جیاوازیی ڕێژەی سوود لە نێوان دوو وڵاتدا یەکسانە بە گۆڕانکاریی چاوەڕوانکراو لە ڕێژەی ئاڵوگۆڕی نێوان دراوەکانیاندا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Japan hikes interest rates to highest level since 1995",
+   "url": "https://www.aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-18T08:44: Japan hikes interest rates to highest level since 1995. The article's own text: Bank of Japan lifts key rate to 1.5 percent amid AI boom and higher energy costs. x whatsapp-stroke copylink google Add Al Jazeera on Google info A Japanese flag flutters at the Bank of Japan headquarters in Tokyo, Japan [File: Shuji Kajiyama/AP Photo] By John Power Published On 18 Dec 2026 18 Dec 2026 Japan’s central bank has raised interest rates to their highest level in three decades as policymakers seek to keep a lid on inflation amid booming AI-related investment, a weak yen and elevated oil prices. The Bank of Japan (BOJ) raised its benchmark rate to 1.5 percent on Friday, its latest step to regularise monetary policy after decades of ultra-low borrowing costs. The BOJ voted 7-2 in favour of lifting the rate from 1.25 percent, following two 0.25 percentage-point hikes in September and June. The decision took Japan’s borrowing costs to their highest since April 1995, when the BOJ lowered its key rate from 1.75 percent to 1 percent. “Japan’s economy has recovered moderately, although some weakness has been seen in part, partly due to the impact of the situation in the Middle East,” the BOJ said in a statement explaining its decision. “Regarding the outlook, Japan’s economy is expected to continue growing moderately. This is because, although the impact of the situation in the Middle East is expected to push down economic activity, the economy is likely to be underpinned…",
+   "checked": {
+    "at": "2026-12-20T12:34:49+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Japan lifts interest rate again, ending the year with most hikes since 1989",
+   "url": "https://www.bbc.co.uk/news/articles/c5y4jj91yrlyo?at_medium=RSS&at_campaign=rss",
+   "publisher": "BBC Business",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by BBC Business on 2026-12-18T08:12: Japan lifts interest rate again, ending the year with most hikes since 1989. The article's own text: The move is the third time the BoJ has lifted borrowing costs this year as it grapples with controlling inflation. BBC Homepage Skip to content Accessibility Help Your account Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds More menu More menu Search BBC Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds Close menu BBC News Menu Home Climate World US & Canada UK Business Tech Science Entertainment & Arts Health More In Pictures BBC Verify Newsbeat Business New Tech Economy Artificial Intelligence Technology of Business Africa Business Paths to Success Japan lifts interest rate again, ending the year with most hikes since 1989 Image source, AFP via Getty Images By Kurumi Mori ,Â Japan correspondent , Tokyo Â and Â Osmond Chia ,Â Business reporter Published 18 December 2026 The Bank of Japan (BoJ) has raised its interest rate for the third time this year as the nation grapples with controlling inflation. The widely-expected decision marks the first time in 37 years that Japan's central bank has increased borrowing costs three times in a single year following hikes in June and September . The BoJ, which raised its policy rate to 1.5% from 1.25%, is in the midst of moving away from a decades-long strategy of holding ultra low interest rates so it can ease the economic pressure facing the nation. Japan has maintained…",
+   "checked": {
+    "at": "2026-12-20T12:34:50+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.29 on 2026-12-18; change over 1 day: 0.23%; change over 1 week: 0.74%; change over 1 month: 2.34%; change over 1 year: 8.05%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T12:34:28+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-18",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.0704 on 2026-12-18; change over 1 day: -0.07%; change over 1 week: -1.07%; change over 1 month: -2.62%; change over 1 year: -9.18%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T12:34:28+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.979 on 2026-12-18; change over 1 day: 0.16%; change over 1 week: 1.97%; change over 1 month: -1.72%; change over 1 year: 19.95%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T12:34:28+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-20",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 81.6, \"hold\": 15.9, \"hike more than 25bp\": 1.4}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 59.0, \"hold\": 34.6, \"cut 25bp\": 4.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-20T12:34:49+00:00",
+    "status": 429
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
+   "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T14:48: New York Fed President Williams says AI-driven inflation likely will require higher interest rates. The article's own text: Williams told CNBC in a live interview that AI is creating demand in the economy that is driving up prices. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu New York Federal Reserve President John Williams said Friday that artificial intelligence is creating demand in the economy that is driving up prices and likely will require higher interest rates . \"We're seeing a pretty significant and more persistent demand shock through the AI-related investments and spending, which is pushing up consumer and business prices quite a bit,\" he said during an appearance on CNBC's \" Squawk Box .\" \"I think that's going to lead to more inflationary pressures over the next couple of years.\" That sentiment puts Williams' views in line with some of his fellow policymakers such as Chicago Fed President Austan Goolsbee , who expressed similar sentiments in a CNBC interview Thursday. However, it puts him at odds with the White House, which believes that supply shocks such as those from the Iran war and tariffs are waning and should allow the Fed to relax its monetary policy stance. National Economic Council Director Kevin Hassett, preceding Williams on CNBC, suggested that Federal Open Market Committee members \"might be…",
+   "checked": {
+    "at": "2026-12-20T12:34:49+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
+   "url": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T15:02: The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?. The article's own text: The central bank's famous \"dot plot\" faces an uncertain future. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu One of the Federal Reserve's key guides for where it sees interest rates heading could be in for a major overhaul next year — if it manages to survive at all. The central bank's \"dot plot,\" a grid of individual officials' expectations for the future path of rates, routinely draws microscopic examination on Wall Street and beyond. But under new Fed Chairman Kevin Warsh , the projections face an uncertain future. Warsh is pursuing a broad rethinking of how the Fed communicates with the public, and he has argued that the plot can tie the hands of policymakers, locking them into long-term forecasts even when the reality on the ground is changing quickly. Since taking office in May, Warsh has declined to submit forecasts for the Summary of Economic Projections, the Fed's collection of predictions that includes the interest rate dots as well as outlooks for gross domestic product, inflation and the unemployment rate. The dot plot and the broader SEP face everything from subtle tweaks to moderate remakes to abolishment, depending on whose perspective is heard. \"I've been on the record for a…",
+   "checked": {
+    "at": "2026-12-20T12:34:49+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Carry (investment)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Carry_(investment)",
+   "date": "2026-08-19",
+   "excerpt": "The carry of an asset is the return obtained from holding it, or the cost of holding it. For instance, commodities are usually negative carry assets, as they incur storage costs or may suffer from depreciation. But in some circumstances, appropriately hedged commodities can be positive carry assets if the forward/futures market is willing to pay sufficient premium for future delivery. An example of high carry asset is gold during a financial crisis, due to its safe haven quality.",
+   "checked": {
+    "at": "2026-12-20T12:34:50+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Skewness",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Skewness",
+   "date": "2026-11-16",
+   "excerpt": "Skewness in probability theory and statistics is a measure of the asymmetry of the probability distribution of a real-valued random variable about its mean. Similarly to kurtosis, it provides insights into shape-related characteristics of a distribution. The skewness value can be positive, zero, negative, or undefined.",
+   "checked": {
+    "at": "2026-12-20T12:34:50+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Carry Trades and Currency Crashes",
+   "url": "https://doi.org/10.1086/593088",
+   "publisher": "NBER Macroeconomics Annual",
+   "authors": [
+    "Markus Konrad Brunnermeier",
+    "Stefan Nagel",
+    "Lasse Heje Pedersen"
+   ],
+   "date": "2008",
+   "cited_by": 1204,
+   "excerpt": "This paper documents that carry traders are subject to crash risk: i.e. exchange rate movements between high-interest-rate and low-interest-rate currencies are negatively skewed. We argue that this negative skewness is due to sudden unwinding of carry trades, which tend to occur in periods in which risk appetite and funding liquidity decrease. Funding liquidity measures predict exchange rate movements, and controlling for liquidity helps explain the uncovered interest-rate puzzle. Carry-trade losses reduce future crash risk, but increase the price of crash risk. We also document excess co-movement among currencies with similar interest rate. Our findings are consistent with a model in which carry traders are subject to funding liquidity constraints.",
+   "checked": {
+    "at": "2026-12-20T12:34:50+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Carry Trades and Global Foreign Exchange Volatility",
+   "url": "https://doi.org/10.1111/j.1540-6261.2012.01728.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Lukas Menkhoff",
+    "Lucio Sarno",
+    "Maik Schmeling"
+   ],
+   "date": "2012",
+   "cited_by": 1031,
+   "excerpt": "We investigate the relation between global foreign exchange (FX) volatility risk and the cross section of excess returns arising from popular strategies that borrow in low interest rate currencies and invest in high interest rate currencies, so‐called “carry trades.” We find that high interest rate currencies are negatively related to innovations in global FX volatility, and thus deliver low returns in times of unexpected high volatility, when low interest rate currencies provide a hedge by yielding positive returns. Furthermore, we show that volatility risk dominates liquidity risk and our volatility risk proxy also performs well for pricing returns of other portfolios.",
+   "checked": {
+    "at": "2026-12-20T12:34:50+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Safe Haven Currencies",
+   "url": "https://doi.org/10.1093/rof/rfq007",
+   "publisher": "European Finance Review",
+   "authors": [
+    "Angelo Ranaldo",
+    "Paul Söderlind"
+   ],
+   "date": "2010",
+   "cited_by": 611,
+   "excerpt": "We study high-frequency exchange rates over the period 1993–2008. Based on the recent literature on volatility and liquidity risk premia, we use a factor model to capture linear and non-linear linkages between currencies, stock and bond markets as well as proxies for market volatility and liquidity. We document that the Swiss franc and Japanese yen appreciate against the US dollar when US stock prices decrease and US bond prices and FX volatility increase. These safe haven properties materialise over different time granularities (from a few hours to several days) and non-linearly with the volatility factor and during crises. The latter effects were particularly discernible for the yen during the recent financial crisis.",
+   "checked": {
+    "at": "2026-12-20T12:34:50+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "The Time-Varying Systematic Risk of Carry Trade Strategies",
+   "url": "https://doi.org/10.1017/s0022109011000263",
+   "publisher": "Journal of Financial and Quantitative Analysis",
+   "authors": [
+    "Charlotte Christiansen",
+    "Angelo Ranaldo",
+    "Paul Söderlind"
+   ],
+   "date": "2011",
+   "cited_by": 237,
+   "excerpt": "We explain the currency carry trade (CT) performance using an asset pricing model in which factor loadings are regime dependent rather than constant. Empirical results show that a typical CT strategy has much higher exposure to the stock market and is mean reverting in regimes of high foreign exchange volatility. The findings are robust to various extensions. Our regime-dependent pricing model provides significantly smaller pricing errors than a traditional model. Thus, the CT performance is better explained by a time-varying systematic risk that increases in volatile markets, suggesting a partial resolution of the uncovered interest parity puzzle.",
+   "checked": {
+    "at": "2026-12-20T12:34:50+00:00",
+    "status": 302
+   },
+   "n": 14
+  }
+ ],
+ "words": 980,
+ "read_min": 5,
+ "check": {
+  "supported": 32,
+  "partial": 9,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 3
+ },
+ "models": {
+  "gemini-3.6-flash": 7
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
