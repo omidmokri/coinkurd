@@ -9,7 +9,8 @@ from Dukascopy Bank's free historical data feed (datafeed.dukascopy.com, bid pri
 
   data/fxo/index.json                  {"t": iso, "src": "Dukascopy", "s": {PAIR: {tf: [first_t, last_t, rows]}},
                                         "f": {PAIR: {"m": last whole month read, "d": last whole day read}}}
-  data/fxo/<PAIR>/<tf>/<chunk>.json    [[t, o, h, l, c], ...]  oldest first, t in seconds (UTC)
+  data/fxo/<PAIR>/<tf>/<chunk>.json    [[t, o, h, l, c, v], ...]  oldest first, t in seconds (UTC), v: the volume
+                                       Dukascopy traded on the bid side in the candle, in millions of the first currency
                                        chunk: "YYYY-MM" for 1h, "YYYY" for 1d
 
 1h is read from Dukascopy's monthly hour candles since January 2019, the days of the running month from its daily
@@ -47,7 +48,7 @@ S.headers.update({"User-Agent": "entekhab.net price store"})
 used = 0
 
 
-VERSION = 2
+VERSION = 3                                             # 3: candles carry their volume
 
 
 class Spent(Exception):
@@ -86,32 +87,35 @@ def candles(raw, t0, step):
     for i in range(0, len(raw) - len(raw) % 24, 24):
         t, o, c, l, h, v = struct.unpack(">5if", raw[i:i + 24])
         if o > 0 and c > 0 and l > 0 and h > 0 and v > 0:          # no volume: the market was shut (weekends, holidays)
-            out.append((t0 + t - (t % step if step else 0), o, h, l, c))
+            out.append((t0 + t - (t % step if step else 0), o, h, l, c, v))
     return out
 
 
 def ticks_hour(raw, t0):
     """one hour of ticks → its bid candle"""
     o = h = l = c = None
+    v = 0.0
     for i in range(0, len(raw) - len(raw) % 20, 20):
-        _ms, _ask, bid, _av, _bv = struct.unpack(">3i2f", raw[i:i + 20])
+        _ms, _ask, bid, _av, bv = struct.unpack(">3i2f", raw[i:i + 20])
         if bid <= 0:
             continue
         if o is None:
             o = h = l = bid
         h, l, c = max(h, bid), min(l, bid), bid
-    return [(t0, o, h, l, c)] if o is not None else []
+        v += max(bv, 0.0)
+    return [(t0, o, h, l, c, v)] if o is not None else []
 
 
 def to_hours(mins):
     by = {}
-    for t, o, h, l, c in mins:
+    for t, o, h, l, c, v in mins:
         k = t - t % 3600
         b = by.get(k)
         if b is None:
-            by[k] = [k, o, h, l, c]
+            by[k] = [k, o, h, l, c, v]
         else:
             b[2], b[3], b[4] = max(b[2], h), min(b[3], l), c
+            b[5] += v
     return [tuple(by[k]) for k in sorted(by)]
 
 
@@ -201,18 +205,21 @@ def fx_day(t):
 
 def build_daily(pair):
     by = {}
-    for t, o, h, l, c in rows_all(pair, "1h"):
+    for r in rows_all(pair, "1h"):
+        t, o, h, l, c = r[:5]
+        v = r[5] if len(r) > 5 else 0
         k = fx_day(t)
         b = by.get(k)
         if b is None:
-            by[k] = [k, o, h, l, c]
+            by[k] = [k, o, h, l, c, v]
         else:
             b[2], b[3], b[4] = max(b[2], h), min(b[3], l), c
-    save(pair, "1d", [by[k] for k in sorted(by)])
+            b[5] += v
+    save(pair, "1d", [b[:5] + [num(b[5])] for b in (by[k] for k in sorted(by))])
 
 
 def store(pair, rows, d):
-    save(pair, "1h", [[t, num(o / d), num(h / d), num(l / d), num(c / d)] for t, o, h, l, c in rows])
+    save(pair, "1h", [[t, num(o / d), num(h / d), num(l / d), num(c / d), num(v)] for t, o, h, l, c, v in rows])
 
 
 def read_day(pair, day, f):
