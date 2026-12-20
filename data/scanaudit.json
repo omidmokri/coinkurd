@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T01:13:08.794222+00:00",
+ "updated_at": "2026-12-20T01:46:29.278479+00:00",
  "window": [
   "2026-09-27T20:00:00+00:00",
   "2026-12-19T01:00:00+00:00"
@@ -7,29 +7,29 @@
  "hold_h": 24,
  "alpha": 0.05,
  "min_n": 30,
- "coins": 260,
+ "coins": 258,
  "coins_failed": 0,
  "method": "signed 24h move after findings vs the same coins/directions shifted together by every k hours (exact circular-shift test)",
  "patterns": {
   "rsi_overbought": {
-   "n": 641,
+   "n": 640,
    "obs": 0.6,
-   "win": 55.7,
+   "win": 55.8,
    "mid": 0.56,
    "lo": -1.02,
-   "hi": 2.08,
-   "p": 0.9533,
+   "hi": 2.07,
+   "p": 0.9507,
    "shifts": 1926,
    "verdict": "no_edge"
   },
   "_all": {
-   "n": 6407,
+   "n": 6402,
    "obs": -0.18,
    "win": 49.1,
    "mid": 0.01,
    "lo": -0.33,
    "hi": 0.24,
-   "p": 0.1677,
+   "p": 0.1693,
    "shifts": 1926,
    "verdict": "no_edge"
   },
@@ -45,13 +45,13 @@
    "verdict": "no_edge"
   },
   "ema_golden_cross": {
-   "n": 615,
-   "obs": -0.43,
-   "win": 45.0,
+   "n": 614,
+   "obs": -0.42,
+   "win": 45.1,
    "mid": -0.65,
    "lo": -1.64,
    "hi": 0.63,
-   "p": 0.6682,
+   "p": 0.661,
    "shifts": 1926,
    "verdict": "no_edge"
   },
@@ -100,24 +100,24 @@
    "verdict": "no_edge"
   },
   "volume_spike": {
-   "n": 1562,
-   "obs": -0.54,
+   "n": 1561,
+   "obs": -0.53,
    "win": 45.8,
    "mid": 0.04,
    "lo": -0.5,
    "hi": 0.54,
-   "p": 0.0332,
+   "p": 0.0353,
    "shifts": 1926,
    "verdict": "worse"
   },
   "bull_divergence": {
-   "n": 519,
-   "obs": -0.29,
-   "win": 48.6,
-   "mid": -0.63,
+   "n": 517,
+   "obs": -0.28,
+   "win": 48.7,
+   "mid": -0.64,
    "lo": -1.7,
-   "hi": 0.58,
-   "p": 0.5587,
+   "hi": 0.6,
+   "p": 0.5426,
    "shifts": 1926,
    "verdict": "no_edge"
   }
