@@ -2551,7 +2551,7 @@
     var d = k === 'usdt' ? coinName(I.base) + ' / Tether' : k === 'xq' ? coinName(I.base) + ' / ' + coinName(I.quote) : k === 'irt' ? coinName(I.base) + ' / ' + T('toman') :
       k === 'fiat' ? coinName(I.base) + ' / ' + curName(I.quote) : k === 'bs' ? coinName(I.base) + ' / ' + (P.fx && P.fx.name ? P.fx.name('USD') : 'USD') : k === 'fx2' || k === 'fxr' ? curName(I.base) + ' / ' + curName(I.quote) :
       k === 'perp' ? (nm || coinName(I.base)) + ' · ' + T('sk_perp') : k === 'fut' ? (nm || coinName(I.base)) + ' · ' + T('sk_fut') :
-      k === 'ir' ? (I.quote === 'USD' ? curName('USD') : T('toman')) + ' · ' + T(/fund$/.test(g) ? 'sk_ifund' : 'irFree') : nm || I.base || x;
+      k === 'ir' ? (I.quote === 'USD' ? (P.fx && P.fx.name ? P.fx.name('USD') : 'USD') : T('toman')) + ' · ' + T(/fund$/.test(g) ? 'sk_ifund' : 'irFree') : nm || I.base || x;
     var ty = k === 'perp' ? 'sk_perp' : k === 'fut' ? 'sk_fut' : k === 'fx2' || k === 'fxr' ? 'sk_fx' : k === 'ir' ? (g === 'goldfund' || g === 'silverfund' ? 'sk_ifund' : g === 'silver' ? 'sk_silver' : g === 'gold' || g === 'coin' ? 'sk_metal' : g === 'fx' ? 'sk_cur' : 'sk_spot') :
       k === 'gm' ? (g === 'stock' ? 'sk_stock' : g === 'commodity' ? 'sk_cmd' : I.dom ? 'sk_dom' : 'sk_idx') : 'sk_spot';
     var ex = k === 'usdt' || k === 'xq' ? 'Binance' : k === 'bs' ? 'Bitstamp' : k === 'perp' ? 'Binance Futures' : k === 'fut' ? 'Bybit' : k === 'irt' ? 'Binance × tgju' :
@@ -2621,6 +2621,9 @@
     return sum / qw.length;
   }
   P.fsearch = { norm: fsNorm, index: fsIndex, score: fsScore };
+  /* names traders type for a market listed under another name: the world gold and silver ounce in dollars are XAUUSD and
+     XAGUSD on TradingView (Omid Dabbaghchi Mokri) */
+  var SYMALIAS = { IR_ONS: ['XAUUSD', 'XAU', 'GOLD'], IR_SILVER: ['XAGUSD', 'XAG', 'SILVER'] };
   function symbolSearch(q, onPick) {             /* onPick: the watchlist's «add» uses the same search, every market */
     var pick = typeof onPick === 'function' ? onPick : applySym;
     var box = h('<div class="pm-ss"><div class="pm-sshead"><input class="pm-in" type="search" autocomplete="off" spellcheck="false"><div class="pm-sscat" role="tablist"></div><div class="pm-sssub"></div></div><div class="pm-ssl" role="listbox"></div><p class="pm-note pm-ssn"></p></div>');
@@ -2700,7 +2703,7 @@
         if (src !== 'all' && exOf(x) !== src) return;
         var rank = 0;
         if (raw) {
-          var ix = SIX[x]; if (!ix) { var I = P.inst(x) || {}, base = I.base || x, f = symInfo(x); ix = SIX[x] = fsIndex([x, base, P.pair(x), coinName(base), names(x), I.quote], [f.d, f.ty, f.ex]); }
+          var ix = SIX[x]; if (!ix) { var I = P.inst(x) || {}, base = I.base || x, f = symInfo(x); ix = SIX[x] = fsIndex([x, base, P.pair(x), coinName(base), names(x), I.quote].concat(SYMALIAS[x] || []), [f.d, f.ty, f.ex]); }
           var sc = fsScore(raw, ix); if (!sc) return; rank = -sc;
         }
         r.push([rank, i, x]);
