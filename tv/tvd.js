@@ -391,20 +391,38 @@
     { n: 'غروب طلایی', h: ['#f97316', '#fbbf24', '#f43f5e', '#fde68a', '#fb7185'], h1l: '#fdba74', lr: '254,215,170', bg: '33,12,10', gr: '52,20,14', sky: 0x210c0a, grid: [0x9a3412, 0x3a1410], core: 0x2a0f0a, sea: 0x5a1e12, land: 0xfde68a, sg: 'c', mv: 'c' },
     { n: 'اقیانوس آرام', h: ['#3b82f6', '#06b6d4', '#818cf8', '#67e8f9', '#60a5fa'], h1l: '#93c5fd', lr: '191,219,254', bg: '5,14,38', gr: '10,24,58', sky: 0x050e26, grid: [0x1d4ed8, 0x0b1a44], core: 0x071338, sea: 0x0e2a66, land: 0x67e8f9, sg: 'd', mv: 'd' },
     { n: 'نئون شب', h: ['#ec4899', '#a855f7', '#22d3ee', '#f0abfc', '#f472b6'], h1l: '#f9a8d4', lr: '251,207,232', bg: '24,6,34', gr: '40,10,52', sky: 0x180622, grid: [0xbe185d, 0x3b0a3f], core: 0x1f0730, sea: 0x4a1366, land: 0xf0abfc, sg: 'a', mv: 'e' },
-    { n: 'زمرد و طلا', h: ['#eab308', '#34d399', '#2dd4bf', '#fde047', '#a3e635'], h1l: '#fde68a', lr: '254,240,138', bg: '6,24,18', gr: '10,38,28', sky: 0x061812, grid: [0xa16207, 0x0b3022], core: 0x08201a, sea: 0x0f3f2e, land: 0xfde68a, sg: 'c', mv: 'b' }
+    { n: 'زمرد و طلا', h: ['#eab308', '#34d399', '#2dd4bf', '#fde047', '#a3e635'], h1l: '#fde68a', lr: '254,240,138', bg: '6,24,18', gr: '10,38,28', sky: 0x061812, grid: [0xa16207, 0x0b3022], core: 0x08201a, sea: 0x0f3f2e, land: 0xfde68a, sg: 'c', mv: 'b' },
+    /* Omid's navy and neon (Dec 20, from his reference picture): only the background and the candles change.
+       Background #050D18 / #071522, grid #102638, glow #00C9B7; candles up #00D6A0, down #FF4568, wicks #00A982 / #D93658.
+       The glows and light lines move and drift through turquoise, mint and electric blue (.tv-neon in tvd.css) */
+    { n: 'سرمه و نئون', h: ['#00C9B7', '#00D6A0', '#3BA8FF', '#7AF5E6', '#FF4568'], h1l: '#7AF5E6', lr: '170,246,236', bg: '5,13,24', gr: '7,21,34', sky: 0x050d18, grid: [0x1a3a52, 0x102638], core: 0x071522, sea: 0x0b2a3a, land: 0x00c9b7, sg: 'e', mv: 'e', fx: 'neon',
+      cdl: { up: '#00D6A0', dn: '#FF4568', wu: '#00A982', wd: '#D93658', bg: '#050D18', bg2: '#071522', grid: '#102638' } }
   ];
+  var NEON = '<i class="nx tx"></i><i class="nx g1"></i><i class="nx g2"></i><i class="nx g3"></i>' +
+    '<svg class="ns" viewBox="0 0 1280 720" preserveAspectRatio="none"><defs>' +
+    '<linearGradient id="nzA" x1="0" x2="1"><stop offset="0" stop-color="#00C9B7" stop-opacity="0"/><stop offset=".5" stop-color="#00C9B7"/><stop offset="1" stop-color="#3BA8FF" stop-opacity="0"/></linearGradient>' +
+    '<linearGradient id="nzB" x1="0" x2="1"><stop offset="0" stop-color="#3BA8FF" stop-opacity="0"/><stop offset=".55" stop-color="#7AF5E6"/><stop offset="1" stop-color="#00D6A0" stop-opacity="0"/></linearGradient></defs>' +
+    '<path class="nl a" d="M-40 150C140 120 230 30 330 -20"/><path class="nl b" d="M-40 560C260 420 620 250 1320 40"/>' +
+    '<path class="nl c" d="M380 760C700 610 980 600 1320 500"/><path class="nl d" d="M760 760C930 700 1120 690 1320 640"/>' +
+    '<path class="np a" d="M-40 150C140 120 230 30 330 -20"/><path class="np b" d="M-40 560C260 420 620 250 1320 40"/>' +
+    '<path class="np c" d="M380 760C700 610 980 600 1320 500"/><path class="np d" d="M760 760C930 700 1120 690 1320 640"/></svg>';
+  var ROT = 6;   /* themes in the hourly rotation; the newest one is seen only with ?theme= until Omid approves it */
   function hexRgb(h) { var n = parseInt(h.slice(1), 16); return (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255); }
   var THI = -1, THF = Q.get('theme') != null ? +Q.get('theme') : null;
-  function themeNow() { if (THF != null && isFinite(THF)) return ((THF % 6) + 6) % 6; var t = Date.now() / 36e5; return (Math.floor(t / 4) + Math.floor(t / 24)) % 6; }
+  function themeNow() { if (THF != null && isFinite(THF)) return ((THF % THEMES.length) + THEMES.length) % THEMES.length; var t = Date.now() / 36e5; return (Math.floor(t / 4) + Math.floor(t / 24)) % ROT; }
   function theme(force) {
     var i = themeNow(); if (i === THI && !force) return; THI = i; var t = THEMES[i], r = de.style;
     r.setProperty('--h1', t.h[0]); r.setProperty('--h2', t.h[1]); r.setProperty('--h3', t.h[2]); r.setProperty('--h4', t.h[3]); r.setProperty('--h5', t.h[4]);
     r.setProperty('--acc', t.h[0]); r.setProperty('--acc2', t.h[1]); r.setProperty('--h1l', t.h1l); r.setProperty('--h1r', hexRgb(t.h[0])); r.setProperty('--h2r', hexRgb(t.h[1]));
     r.setProperty('--lr', t.lr); r.setProperty('--bgr', t.bg); r.setProperty('--gr', t.gr);
-    ['tv', 'tvPn'].forEach(function (id) { var e = d.getElementById(id); if (e) e.className = e.className.replace(/\b(sg|mv)-[a-e]\b/g, '').replace(/\s+/g, ' ').trim() + ' sg-' + t.sg + ' mv-' + t.mv; });   /* the phone panel gets the same look (Omid, Dec 20) */
-    try { G.theme && G.theme({ sky: t.sky, grid: t.grid, core: t.core, sea: t.sea, land: t.land, halo: t.h.map(function (c) { return parseInt(c.slice(1), 16); }) }); } catch (e) { }
+    ['tv', 'tvPn'].forEach(function (id) { var e = d.getElementById(id); if (e) e.className = e.className.replace(/\b(sg|mv)-[a-e]\b|\bfx-\w+/g, '').replace(/\s+/g, ' ').trim() + ' sg-' + t.sg + ' mv-' + t.mv + (t.fx ? ' fx-' + t.fx : ''); });   /* the phone panel gets the same look (Omid, Dec 20) */
+    try { G.theme && G.theme({ sky: t.sky, grid: t.grid, core: t.core, sea: t.sea, land: t.land, halo: t.h.map(function (c) { return parseInt(c.slice(1), 16); }), cdl: t.cdl || null }); } catch (e) { }
     try { SND.room && SND.room(i); } catch (e) { }
   }
+  (function () {   /* the moving neon background of themes with fx (behind the screen, so pages stay as they are) */
+    var n = d.createElement('div'); n.className = 'tv-neon'; n.setAttribute('aria-hidden', 'true'); n.innerHTML = NEON;
+    var v = d.querySelector('#tv .tv-vig'); if (v) v.parentNode.insertBefore(n, v.nextSibling);
+  })();
   theme(true);
   var ENT = ['', 'eb', 'ec', 'ed', 'ee', 'ef'], ENI = Math.floor(Math.random() * 6);   /* each scene's screen comes in from another side */
 
@@ -472,7 +490,7 @@
   /* the next page loads hidden, behind the title card; it goes on air only once it has drawn (Omid, Dec 15: never a blank screen) */
   function preload(url) {
     return new Promise(function (res) {
-      var n0 = FL, t0 = Date.now(); clearInterval(scrollT); lastUrl = url; frame.src = url; if (DUAL && !(cur && cur.audit)) pnLoad(url);
+      var n0 = FL, t0 = Date.now(); clearInterval(scrollT); lastUrl = url; frame.src = url; if (DUAL && !(cur && cur.audit)) pnLoad(cur && cur.chart ? '' : url);
       (function poll() { if (FL > n0) return setTimeout(res, 1500); if (Date.now() - t0 > 15000) return res(); setTimeout(poll, 200); })();
     });
   }
@@ -496,8 +514,8 @@
   var PN = null;
   function pnInit() {
     if (!DUAL || PN) return;
-    var el = d.createElement('div'); el.id = 'tvPn'; el.className = 'pn' + (THI >= 0 ? ' sg-' + THEMES[THI].sg + ' mv-' + THEMES[THI].mv : ''); el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<i class="pn-au a1"></i><i class="pn-au a2"></i><div class="pn-top"><img src="/assets/logo-h.webp" alt=""><div class="pn-brand"><b>تلویزیون انتخاب</b><span class="pn-live"><i></i>زنده</span></div><span class="pn-clk" id="pnClk"></span></div>' +
+    var el = d.createElement('div'); el.id = 'tvPn'; el.className = 'pn' + (THI >= 0 ? ' sg-' + THEMES[THI].sg + ' mv-' + THEMES[THI].mv + (THEMES[THI].fx ? ' fx-' + THEMES[THI].fx : '') : ''); el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<div class="tv-neon pn-neon">' + NEON + '</div><i class="pn-au a1"></i><i class="pn-au a2"></i><div class="pn-top"><img src="/assets/logo-h.webp" alt=""><div class="pn-brand"><b>تلویزیون انتخاب</b><span class="pn-live"><i></i>زنده</span></div><span class="pn-clk" id="pnClk"></span></div>' +
       '<div class="pn-hd" id="pnHd"><span class="pn-k" id="pnK"></span><h1 class="pn-t" id="pnT"></h1></div>' +
       '<div class="pn-body i" id="pnBody"><iframe id="pnFrame" title="entekhab.net" scrolling="no" tabindex="-1"></iframe><div class="pn-cd tv-type on" id="pnCard"></div>' +
       '<div class="pn-id" id="pnId"><img src="/assets/logo-h.webp" alt=""><small id="pnIdK"></small><b id="pnIdT">بازار، خبر و اندیکاتورهای کانال</b><p id="pnIdD">۲۴ ساعته، از entekhab.net</p></div></div>' +
@@ -565,11 +583,13 @@
   }
   var PNE = ['ia', 'ib', 'ic', 'id'], PNI = 0;   /* the phone's content arrives a different way each scene, like the big screen's */
   function pnShow(m) { var b = $('pnBody'), was = b.className.replace(/\s*\b(sw|i[a-d])\b/g, ''); b.className = 'pn-body ' + m; if (was !== b.className) { void b.offsetWidth; b.classList.add('sw', PNE[PNI++ % PNE.length]); } setTimeout(pnStrips, 400); }
-  function pnNoHead(on) { $('pnHd').classList.toggle('off', on); $('tvPn').classList.toggle('nohd', on); }
+  function pnNoHead(on) { $('pnHd').classList.toggle('off', on); $('tvPn').classList.toggle('nohd', on); pnFit(); }
+  /* only the small tag and no title: the header shrinks to the tag and the page takes the room (Omid, Dec 20) */
+  function pnFit() { var p = $('tvPn'); if (p) p.classList.toggle('hdk', !p.classList.contains('nohd') && !$('pnT').textContent.trim()); }
   function pnFrameHead(sc) {   /* a page that names itself in its own heading needs no second name above it */
     var f = $('pnFrame'), t = sc.title || ''; if (!t) return;
     try { var H = f.contentDocument.querySelectorAll('h1,h2'), fw = f.contentWindow;
-      for (var i = 0; i < H.length && i < 6; i++) if (vis(H[i], fw) && twice(t, H[i].textContent)) { $('pnT').textContent = ''; if (!$('pnK').textContent) pnNoHead(true); return; }
+      for (var i = 0; i < H.length && i < 6; i++) if (vis(H[i], fw) && twice(t, H[i].textContent)) { $('pnT').textContent = ''; if (!$('pnK').textContent) pnNoHead(true); pnFit(); return; }
     } catch (e) { }
   }
   function pnHead(sc) {
@@ -578,6 +598,7 @@
     var e = $('pnHd'), t = $('pnT').textContent + '|' + k; if (e.dataset.t !== t) { e.dataset.t = t; e.classList.remove('mv'); void e.offsetWidth; e.classList.add('mv'); }
     /* a long title steps down in size instead of being cut with «…» */
     var tt = $('pnT'); tt.style.fontSize = ''; for (var fs = parseFloat(getComputedStyle(tt).fontSize); tt.scrollHeight > tt.clientHeight + 2 && fs > 14; ) { fs -= 1; tt.style.fontSize = fs + 'px'; }
+    pnFit();
   }
   function pnIdent(sc) {
     if (!PN) return; clearInterval(pnCopy); clearInterval(pnScr);
@@ -607,7 +628,13 @@
   var pnShape = '', pnZ = 1, pnRefit = 0;
   function pnText(a, b) {   /* same layout: copy only the words across, node by node */
     var x = d.createTreeWalker(a, 4), y = d.createTreeWalker(b, 4), p, q;
-    while ((p = x.nextNode()) && (q = y.nextNode())) if (q.nodeValue !== p.nodeValue) q.nodeValue = p.nodeValue;
+    while ((p = x.nextNode()) && (q = y.nextNode())) if (q.nodeValue !== p.nodeValue) {
+      /* a ticking number never shrinks its box: Persian digits are not all one width, so a box that followed its number
+         made the row beside it shake on every tick (Omid, Dec 20: «فریم به فریمش لرزش داره») */
+      var e = q.parentNode, w0 = e && e.nodeType === 1 ? e.offsetWidth : 0;
+      q.nodeValue = p.nodeValue;
+      if (w0 && /[0-9۰-۹]/.test(p.nodeValue)) { var w1 = e.offsetWidth; if (w1 < w0) e.style.minWidth = w0 + 'px'; if (getComputedStyle(e).display === 'inline') e.style.display = 'inline-block'; }
+    }
   }
   /* a row laid out for the wide screen (blocks, chips) wraps onto more lines here instead of shrinking the whole card */
   function pnWrap(w) {
@@ -649,6 +676,7 @@
     if (!PN) return; pnHead(sc); pnNoHead(false);
     var pg = $('pnPg'); pg.style.transition = 'none'; pg.style.width = '0'; void pg.offsetWidth; pg.style.transition = 'width ' + sc.dur + 's linear'; pg.style.width = '100%';
     clearInterval(pnCopy);
+    if (sc.chart) { pnIdent(sc); pnNoHead(false); return; }   /* the indicator's readout comes in once its data is read (pnVerdict) */
     if (sc.url && pnPage(sc.url)) {
       pnIdent(sc); pnNoHead(false);
       var f = $('pnFrame'), t0 = Date.now();
@@ -899,7 +927,14 @@
   var VIEW = 0;
   function chartState(sym, tf, id) {
     return { layout: '1', sync: { sym: false, tf: false, cross: true, time: false, ind: false }, active: 0,
-      charts: [{ sym: sym.s, tf: tf, type: 'candle', inds: [{ id: pid(id), p: {}, u: 'tv0' }], scale: { mode: 0, auto: 1 } }] };
+      charts: [{ sym: sym.s, tf: tf, type: 'candle', inds: [{ id: pid(id), p: {}, u: 'tv0' }], scale: { mode: 0, auto: 1 } }], look: chartLook() };
+  }
+  /* a theme with its own candles (cdl) paints the chart's background, grid and candles; the indicator itself is untouched.
+     The rest is the chart's TradingView look (/market THEMES.tv), so nothing else on the chart changes */
+  function chartLook() {
+    var c = THI >= 0 && THEMES[THI].cdl; if (!c) return undefined;
+    return { theme: 'tv', text: '#d1d4dc', ccol: '#9598a1', cdash: 3, wmcol: '#d1d4dc', line: '#2962ff', font: 3, fsize: 12, gs: 0, ga: 40,
+      bg: c.bg, bg2: c.bg2, grid: c.grid, up: c.up, dn: c.dn, bu: c.up, bd: c.dn, wu: c.wu, wd: c.wd };
   }
   function shareUrl(sym, tf, id) {
     var st = chartState(sym, tf, id), o = { v: 1, l: '1', y: st.sync, c: st.charts, d: {} };
@@ -1000,6 +1035,7 @@
       mkcss(); try { c.chart.applyOptions({ layout: { fontSize: 15 } }); } catch (e) { }
       var n = c.bars.length; try { c.chart.timeScale().setVisibleLogicalRange({ from: n - 95, to: n + 6 }); } catch (e) { }
       indData(sc.sym.s, sc.tf, sc.id).then(function (dt) {
+        later(function () { verdictBoth(sc, c, dt); }, 4000);
         later(function () {
           var B = c.bars, N = B.length, s0 = (dt.sig || [])[dt.sig.length - 1], i = s0 ? barAt(B, s0.t) : -1;
           if (s0 && i >= 0 && N - i <= 400) {
@@ -1053,9 +1089,85 @@
       });
     }
   }
+  /* the viewer's conclusion (Omid, Dec 20: «باید طوری باشه نتیجه گیری کنه مخاطب»): one box that stays on the chart and
+     sums up what this indicator's own output says right now: its last signal and how it has done since, where price
+     sits against the trend line it drew, and the recent move. A reading of the code's output, not advice */
+  function verdict(sc, c, dt) {
+    var B = c.bars, N = B.length, now = B[N - 1].c, s = 0, why = [];
+    var s0 = (dt.sig || [])[dt.sig.length - 1], i = s0 ? barAt(B, s0.t) : -1, SG = null, LN = null;
+    if (s0 && i >= 0 && N - i <= 400) {
+      var e = isFinite(s0.entry) && s0.entry > 0 ? s0.entry : B[i].c, ch = (now / e - 1) * 100, buy = s0.side === 'buy', k = N - 1 - i;
+      s += buy ? 1 : -1; if (Math.abs(ch) > 0.5) s += ch > 0 ? 0.5 : -0.5;
+      why.push('آخرین سیگنال: <b class="' + (buy ? 'g' : 'r') + '">' + (buy ? 'خرید' : 'فروش') + '</b>، ' + (k ? fn(k, 0) + ' کندل پیش' : 'همین کندل') + '؛ از ورود تا الان <i>' + pct(ch) + '</i>');
+      SG = { buy: buy, k: k, e: e, ch: ch, i: i };
+    }
+    var L = lineAt(c);
+    if (L) {
+      var up = L.y2 > L.y1, lv = L.y1 + (L.y2 - L.y1) / Math.max(1, L.i2 - L.i1) * (N - 1 - L.i1), above = now >= lv;
+      s += above ? 1 : -1;
+      why.push('قیمت ' + (above ? 'بالای' : 'زیر') + ' خط روند ' + (up ? 'صعودی' : 'نزولی') + ' اندیکاتور (حدود <i>' + px(lv) + '</i>)');
+      LN = { up: up, above: above, lv: lv };
+    }
+    var m = N > 21 ? (now / B[N - 21].c - 1) * 100 : 0;
+    if (N > 21) { if (Math.abs(m) > 1) s += m > 0 ? 0.5 : -0.5; why.push('۲۰ کندل اخیر: <i>' + pct(m) + '</i>'); }
+    var v = s >= 1 ? 'up' : s <= -1 ? 'dn' : 'flat';
+    return { v: v, w: v === 'up' ? '▲ تصویر صعودی' : v === 'dn' ? '▼ تصویر نزولی' : '◆ بلاتکلیف؛ منتظر تأیید', why: why.slice(0, 3), sg: SG, ln: LN, m: N > 21 ? m : null, now: now };
+  }
+  var VDCSS = '.tvvd{position:fixed;z-index:99998;direction:rtl;text-align:right;color:#fff;border-radius:16px;padding:12px 16px 10px;pointer-events:none;' +
+    'font:700 16px/1.7 Vazirmatn,Tahoma,sans-serif;background:rgba(8,12,22,.9);box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 0 2px var(--vc);animation:tvvdi .8s cubic-bezier(.2,.9,.2,1) both}' +
+    '.tvvd.up{--vc:#10b981}.tvvd.dn{--vc:#f43f5e}.tvvd.flat{--vc:#94a3b8}' +
+    '.tvvd small{display:block;font-size:13px;opacity:.75}.tvvd strong{display:block;font-size:26px;font-weight:900;line-height:1.3;color:var(--vc);margin:2px 0 4px}' +
+    '.tvvd p{margin:0;font-size:15px;line-height:1.65}.tvvd i{font-style:normal;direction:ltr;unicode-bidi:isolate}.tvvd .g{color:#34d399}.tvvd .r{color:#fb7185}' +
+    '.tvvd em{display:block;font-style:normal;font-size:12px;opacity:.6;margin-top:4px}@keyframes tvvdi{from{opacity:0;transform:translateY(-16px)}}';
+  function showVerdict(w, cell, V, nm, phone) {
+    var doc; try { doc = w.document; } catch (e) { return; } if (!doc || !doc.body || !cell || !cell.box) return;
+    if (!doc.getElementById('tvvd-st')) { var st = doc.createElement('style'); st.id = 'tvvd-st'; st.textContent = VDCSS; doc.head.appendChild(st); }
+    var o = doc.querySelector('.tvvd'); if (o) o.remove();
+    var r = cell.box.getBoundingClientRect(), e = doc.createElement('div'); e.className = 'tvvd ' + V.v;
+    e.innerHTML = '<small>جمع‌بندی ' + nm + '</small><strong>' + V.w + '</strong>' + V.why.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '<em>برداشت از خروجی خود اندیکاتور؛ توصیهٔ مالی نیست.</em>';
+    if (phone) { e.style.left = (r.left + 8) + 'px'; e.style.right = (doc.documentElement.clientWidth - r.right + 8) + 'px'; e.style.bottom = (doc.documentElement.clientHeight - r.bottom + 34) + 'px'; }
+    else { e.style.left = (r.left + 16) + 'px'; e.style.top = (r.top + 16) + 'px'; e.style.maxWidth = '420px'; }
+    doc.body.appendChild(e);
+  }
+  function verdictBoth(sc, c, dt) {
+    if (cur !== sc) return; var V = verdict(sc, c, dt), nm = esc(iname(sc.id));
+    if (!V.why.length) return;
+    showVerdict(tvWin(), c, V, nm, false);
+    pnVerdict(sc, c, V);
+  }
+  /* the phone frame is too narrow for the chart page (its toolbar and the indicator's table cover the candles: Omid, Dec 20
+     «این چیزی مفهم نیست»), so there the indicator is told in big words: the verdict, its reasons and a clean price line */
+  function pnVerdict(sc, c, V) {
+    if (!PN || cur !== sc) return;
+    var B = c.bars, N = B.length, n0 = Math.max(0, N - 90), sg = V.sg, ln = V.ln, R = [];
+    R.push(['قیمت الان', '<i>' + px(V.now) + '</i>']);
+    if (sg) { R.push(['آخرین سیگنال', '<b class="' + (sg.buy ? 'g' : 'r') + '">' + (sg.buy ? 'خرید' : 'فروش') + '</b> · ' + (sg.k ? fn(sg.k, 0) + ' کندل پیش' : 'همین کندل')]); R.push(['از ورود (' + '<i>' + px(sg.e) + '</i>) تا الان', '<b class="' + (sg.ch >= 0 ? 'g' : 'r') + '"><i>' + pct(sg.ch) + '</i></b>']); }
+    if (ln) R.push(['خط روند ' + (ln.up ? 'صعودی' : 'نزولی'), 'قیمت ' + (ln.above ? '<b class="g">بالای</b>' : '<b class="r">زیر</b>') + ' خط · <i>' + px(ln.lv) + '</i>']);
+    if (V.m != null) R.push(['۲۰ کندل اخیر', '<b class="' + (V.m >= 0 ? 'g' : 'r') + '"><i>' + pct(V.m) + '</i></b>']);
+    var h = '<div class="cd pvd ' + V.v + '"><span class="cd-k">اندیکاتور کانال · ' + esc(iname(sc.id)) + '</span><h2>' + esc(sc.sym.n) + ' · ' + esc(TFN[sc.tf]) + '</h2>' +
+      '<div class="pvd-v">' + V.w + '</div><canvas class="pvd-c" width="720" height="300"></canvas>' +
+      '<div class="pvd-r">' + R.map(function (r) { return '<div><small>' + r[0] + '</small><span>' + r[1] + '</span></div>'; }).join('') + '</div>' +
+      '<p class="pvd-n">برداشت از خروجی خود اندیکاتور؛ توصیهٔ مالی نیست.</p></div>';
+    var box = $('pnCard'); box.classList.remove('mv'); box.innerHTML = h; pnSig = ''; pnShape = '';
+    var cv = box.querySelector('canvas'), g = cv.getContext('2d'), W = cv.width, H = cv.height, lo = Infinity, hi = -Infinity;
+    for (var k = n0; k < N; k++) { lo = Math.min(lo, B[k].l); hi = Math.max(hi, B[k].h); }
+    if (ln) { lo = Math.min(lo, ln.lv); hi = Math.max(hi, ln.lv); }
+    var pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+    var X = function (k) { return 10 + (k - n0) / Math.max(1, N - 1 - n0) * (W - 130); }, Y = function (p) { return H - 12 - (p - lo) / (hi - lo) * (H - 24); };
+    var cu = V.v === 'up' ? '#10b981' : V.v === 'dn' ? '#f43f5e' : '#94a3b8', TC = THI >= 0 && THEMES[THI].cdl;
+    g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 1; for (var q = 1; q < 4; q++) { g.beginPath(); g.moveTo(0, H * q / 4); g.lineTo(W, H * q / 4); g.stroke(); }
+    var bw = Math.max(2, (W - 130) / Math.max(1, N - n0) * 0.62);
+    for (k = n0; k < N; k++) { var b = B[k], up = b.c >= b.o, col = up ? (TC ? TC.up : '#22c55e') : (TC ? TC.dn : '#ef4444');
+      g.strokeStyle = up ? (TC ? TC.wu : col) : (TC ? TC.wd : col); g.beginPath(); g.moveTo(X(k), Y(b.h)); g.lineTo(X(k), Y(b.l)); g.stroke();
+      g.fillStyle = col; var y0 = Y(Math.max(b.o, b.c)), y1 = Y(Math.min(b.o, b.c)); g.fillRect(X(k) - bw / 2, y0, bw, Math.max(1.5, y1 - y0)); }
+    if (ln) { g.setLineDash([10, 8]); g.strokeStyle = '#fbbf24'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, Y(ln.lv)); g.lineTo(W - 120, Y(ln.lv)); g.stroke(); g.setLineDash([]); }
+    if (sg && sg.i >= n0) { var sx = X(sg.i), sy = Y(sg.e); g.fillStyle = sg.buy ? '#22c55e' : '#f43f5e'; g.beginPath(); g.arc(sx, sy, 11, 0, 7); g.fill(); g.lineWidth = 4; g.strokeStyle = '#fff'; g.stroke(); }
+    var ly = Y(V.now); g.fillStyle = cu; g.fillRect(W - 116, ly - 20, 116, 40); g.fillStyle = '#fff'; g.font = '900 24px Vazirmatn,Tahoma'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(px(V.now), W - 58, ly + 1);
+    pnNoHead(true); pnFitCard(); void box.offsetWidth; box.classList.add('mv'); pnShow('c');
+  }
   function chartScene(sym, tf, extra) {
     var ids = TFMAP[tf] || [IDS[0]], id = poolNext(tf) || ids[(CH + VIEW) % ids.length]; VIEW++;
-    return Object.assign({ sym: sym, tf: tf, id: id, title: sym.n + ' • ' + TFN[tf] + ' • ' + iname(id), kicker: 'بازار زنده • اندیکاتور کانال', sting: 'بازار زنده', hold: 1,
+    return Object.assign({ chart: 1, sym: sym, tf: tf, id: id, title: sym.n + ' • ' + TFN[tf] + ' • ' + iname(id), kicker: 'بازار زنده • اندیکاتور کانال', sting: 'بازار زنده', hold: 1,
       desc: 'دقیقاً همان‌طور که کد اندیکاتور رسم می‌کند', dur: 58, mode: 'front', qr: shareUrl(sym, tf, id), qrl: SITE + '/market',
       url: '/market/?mshell=0&lang=fa&tv=1&k=' + (VIEW % 9),
       set: function () { warp(0x8b5cf6, 10); },

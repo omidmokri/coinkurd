@@ -590,3 +590,61 @@ html.tv-dual,html.tv-dual body{background:#05040f}
 @keyframes pnIb{from{transform:translate3d(60px,0,0)}}
 @keyframes pnIc{from{transform:scale(.92)}}
 @keyframes pnId{from{transform:translate3d(0,40px,0)}}
+/* ---- theme «سرمه و نئون» (Omid Dabbaghchi Mokri, Dec 20, from his reference picture) ----
+   Deep navy with a fine dotted texture, a very faint grid, turquoise glows that drift and breathe through
+   mint and electric blue, and thin neon light lines with a light running along them. Only transform, opacity and
+   a dash offset move, and the layer sits behind the screen, so pages and charts read exactly as before. */
+.tv-neon{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:none}
+#tv.fx-neon .tv-neon,.pn.fx-neon .pn-neon{display:block}
+.tv-neon .nx{position:absolute;display:block}
+.tv-neon .tx{inset:0;opacity:.9;background:
+  radial-gradient(circle,rgba(0,201,183,.09) 1px,transparent 1.4px) 0 0/7px 7px,
+  repeating-linear-gradient(90deg,rgba(16,38,56,.55) 0 1px,transparent 1px 80px),
+  repeating-linear-gradient(0deg,rgba(16,38,56,.55) 0 1px,transparent 1px 80px)}
+.tv-neon .g1,.tv-neon .g2,.tv-neon .g3{border-radius:50%;will-change:transform,opacity}
+.tv-neon .g1{width:900px;height:620px;left:-330px;top:-300px;background:radial-gradient(closest-side,rgba(0,201,183,.42),rgba(0,201,183,.12) 55%,transparent);animation:nxG1 19s ease-in-out infinite alternate}
+.tv-neon .g2{width:1100px;height:700px;right:-380px;bottom:-360px;background:radial-gradient(closest-side,rgba(59,168,255,.34),rgba(0,201,183,.1) 55%,transparent);animation:nxG2 23s ease-in-out infinite alternate}
+.tv-neon .g3{width:1000px;height:640px;right:-300px;bottom:-330px;background:radial-gradient(closest-side,rgba(0,214,160,.32),rgba(122,245,230,.08) 55%,transparent);animation:nxG3 31s ease-in-out infinite}
+@keyframes nxG1{0%{transform:translate3d(0,0,0) scale(1);opacity:.75}100%{transform:translate3d(120px,70px,0) scale(1.18);opacity:1}}
+@keyframes nxG2{0%{transform:translate3d(0,0,0) scale(1.1);opacity:.9}100%{transform:translate3d(-160px,-60px,0) scale(.95);opacity:.45}}
+@keyframes nxG3{0%,100%{opacity:0;transform:translate3d(-90px,0,0)}50%{opacity:.95;transform:translate3d(40px,-50px,0) scale(1.15)}}
+.tv-neon .ns{position:absolute;inset:0;width:100%;height:100%}
+.tv-neon .nl{fill:none;stroke-width:1.4;opacity:.38}
+.tv-neon .nl.a,.tv-neon .nl.c{stroke:url(#nzA)}.tv-neon .nl.b,.tv-neon .nl.d{stroke:url(#nzB)}
+.tv-neon .np{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:70 2200;stroke-dashoffset:2270;opacity:.95}
+.tv-neon .np.a,.tv-neon .np.d{display:none}
+.tv-neon .np.b{stroke:#00C9B7;animation:nxRun 13s linear 2s infinite}
+.tv-neon .np.c{stroke:#3BA8FF;animation:nxRun 11s linear 5s infinite}
+@keyframes nxRun{0%{stroke-dashoffset:2270;opacity:0}6%{opacity:.95}70%{opacity:.95}100%{stroke-dashoffset:0;opacity:0}}
+/* the screen and the phone frame take a thin neon rim in this theme */
+#tv.fx-neon .tv-scr{box-shadow:0 0 0 1px rgba(0,201,183,.35),0 0 34px rgba(0,201,183,.22),0 30px 80px rgba(0,0,0,.55)}
+.pn.fx-neon{background:linear-gradient(160deg,#071522,#050D18 60%)}
+.pn.fx-neon .pn-au{display:none}
+.pn.fx-neon .pn-body{box-shadow:0 0 0 1px rgba(0,201,183,.4),0 0 26px rgba(0,201,183,.25)}
+.pn-neon .g1{width:520px;height:420px;left:-200px;top:-160px}
+.pn-neon .g2{width:600px;height:520px;right:-260px;bottom:-200px}
+.pn-neon .g3{width:560px;height:480px;right:-220px;bottom:-180px}
+.pn-neon .tx{background-size:7px 7px,60px 100%,100% 60px}
+/* its scene change: three neon-edged bars sweep across */
+#tv.sg-e .tv-sting>i{left:-10%;width:120%;top:auto;height:36%;transform:translateX(110%);background:linear-gradient(90deg,#050D18,#071522 70%,#0b2433);border-top:2px solid #00C9B7;box-shadow:0 -6px 26px rgba(0,201,183,.55)}
+#tv.sg-e .tv-sting>i:nth-child(1){top:-2%}#tv.sg-e .tv-sting>i:nth-child(2){top:32%;border-top-color:#3BA8FF;box-shadow:0 -6px 26px rgba(59,168,255,.5)}#tv.sg-e .tv-sting>i:nth-child(3){top:66%;border-top-color:#00D6A0;box-shadow:0 -6px 26px rgba(0,214,160,.5)}
+#tv.sg-e .tv-sting.go>i{animation-name:bladeH}
+.pn.safe.sg-e .pn-body::after{left:auto;right:-45%;transform:skewX(18deg);background:linear-gradient(90deg,transparent,rgba(0,201,183,.22),transparent)}
+.pn.safe.sg-e .pn-body.sw::after{animation-name:pnswR}
+/* a header with only its tag: the tag sits in a slim line and the page below grows into the freed room (Omid, Dec 20) */
+.pn.safe.hdk .pn-hd{height:26px}
+#tvPn.pn.safe.hdk .pn-body{top:calc(var(--st) + 32px)}
+/* the phone's indicator readout (Omid, Dec 20): verdict first in big letters, a clean price line, then the reasons */
+.pn-cd .cd.pvd{gap:10px}
+.pvd .cd-k{font-size:15px}
+.pvd h2{font-size:26px!important;line-height:1.3}
+.pvd-v{font-size:34px;font-weight:900;line-height:1.25;color:var(--vc)}
+.pvd.up{--vc:#34d399}.pvd.dn{--vc:#fb7185}.pvd.flat{--vc:#cbd5e1}
+.pvd-c{display:block;width:100%;height:auto;border-radius:14px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pvd-r{display:flex;flex-direction:column;gap:6px}
+.pvd-r>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.05)}
+.pvd-r small{font-size:15px;color:var(--mute);white-space:nowrap}
+.pvd-r span{font-size:19px;font-weight:800;text-align:left}
+.pvd i{font-style:normal;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.pvd .g{color:#34d399}.pvd .r{color:#fb7185}
+.pvd-n{margin:0;font-size:13px;opacity:.65}

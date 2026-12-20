@@ -75,24 +75,24 @@
   }
   function clear() { if (SET) { S.remove(SET); dispose(SET); } SET = new T.Group(); S.add(SET); ANIM = []; HL.forEach(function (h) { h.e.remove(); }); HL = []; }
   var BOX = new T.BoxGeometry(1, 1, 1);
-  var UP = new T.Color(0x22c55e), DN_ = new T.Color(0xef4444);
+  var UP = new T.Color(0x22c55e), DN_ = new T.Color(0xef4444), WU = UP, WD = DN_, CW = 0.9;   /* a theme may bring its own candles (TV3D.theme) */
 
   /* candle canyons: same market in up to four lanes, one per indicator, its lines as glowing tubes, signals as beams */
   function candles(o) {
     clear(); SETNAME = 'candles';
     var B = o.bars || [], n = B.length; if (!n) return shots('void');
     var lo = Infinity, hi = -Infinity; B.forEach(function (b) { lo = Math.min(lo, b.l); hi = Math.max(hi, b.h); });
-    var span = (hi - lo) || 1, H = 26, W = 0.9, X = function (k) { return (k - n / 2) * 1.15; }, Y = function (p) { return 1 + (p - lo) / span * H; };
+    var span = (hi - lo) || 1, H = 26, W = CW, X = function (k) { return (k - n / 2) * 1.15; }, Y = function (p) { return 1 + (p - lo) / span * H; };
     var lanes = (o.lanes && o.lanes.length ? o.lanes : [{ name: o.name || '', lines: [], sig: [] }]).slice(0, 4);
     var idx = {}; B.forEach(function (b, k) { idx[b.t] = k; });
     function at(t) { if (idx[t] != null) return idx[t]; if (t < B[0].t || t > B[n - 1].t) return -1; var a = 0, z = n - 1; while (a < z) { var m = (a + z + 1) >> 1; if (B[m].t <= t) a = m; else z = m - 1; } return a; }
-    var mBody = new T.MeshLambertMaterial({ color: 0xffffff }), mWick = new T.MeshBasicMaterial({ color: 0xffffff });
+    var mBody = CW < .8 ? new T.MeshBasicMaterial({ color: 0xffffff }) : new T.MeshLambertMaterial({ color: 0xffffff }), mWick = new T.MeshBasicMaterial({ color: 0xffffff });
     lanes.forEach(function (L, li) {
       var z = -li * 9, body = new T.InstancedMesh(BOX, mBody, n), wick = new T.InstancedMesh(BOX, mWick, n), M = new T.Matrix4();
       B.forEach(function (b, k) {
         var y0 = Y(Math.min(b.o, b.c)), y1 = Y(Math.max(b.o, b.c)), up = b.c >= b.o;
         M.makeScale(W, Math.max(.08, y1 - y0), W); M.setPosition(X(k), (y0 + y1) / 2, z); body.setMatrixAt(k, M); body.setColorAt(k, up ? UP : DN_);
-        M.makeScale(.12, Math.max(.05, Y(b.h) - Y(b.l)), .12); M.setPosition(X(k), (Y(b.h) + Y(b.l)) / 2, z); wick.setMatrixAt(k, M); wick.setColorAt(k, up ? UP : DN_);
+        M.makeScale(CW < .8 ? .08 : .12, Math.max(.05, Y(b.h) - Y(b.l)), CW < .8 ? .08 : .12); M.setPosition(X(k), (Y(b.h) + Y(b.l)) / 2, z); wick.setMatrixAt(k, M); wick.setColorAt(k, up ? WU : WD);
       });
       body.instanceMatrix.needsUpdate = wick.instanceMatrix.needsUpdate = true; SET.add(body, wick);
       /* the indicator's own lines, exactly as its code produced them on Omid's server */
@@ -360,6 +360,7 @@
       for (var i = 0; i < DN; i++) { hc.set(HALO[i % 5]); dc[i * 3] = hc.r; dc[i * 3 + 1] = hc.g; dc[i * 3 + 2] = hc.b; } dg.attributes.color.needsUpdate = true;
       S.remove(grid); grid.geometry.dispose(); grid.material.dispose(); grid = new T.GridHelper(600, 120, t.grid[0], t.grid[1]); grid.position.y = -0.01; S.add(grid);
       TH.core = t.core; TH.sea = t.sea; TH.land = t.land;
+      var c = t.cdl; UP = new T.Color(c ? c.up : 0x22c55e); DN_ = new T.Color(c ? c.dn : 0xef4444); WU = c ? new T.Color(c.wu) : UP; WD = c ? new T.Color(c.wd) : DN_; CW = c ? 0.62 : 0.9;   /* slim modern candles in their own colours */
     },
     set: function () { return SETNAME; }, fps: 0
   };
