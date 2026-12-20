@@ -2334,7 +2334,7 @@
       /* TradingView's own keys (Omid Dabbaghchi Mokri): Alt+G go to date, Alt+W add to the watchlist, Ctrl+↑/↓ zoom, ←/→ one bar */
       case 'goto': if (!openModal) goDialog(); break;
       case 'watch': if (P.watchAddCur) P.watchAddCur(a.cfg.sym); break;
-      case 'zoomIn': case 'zoomOut': { var tso = a.chart.timeScale(), bs = tso.options().barSpacing || 6; tso.applyOptions({ barSpacing: Math.max(0.5, Math.min(50, k === 'zoomIn' ? bs * 1.25 : bs / 1.25)) }); break; }
+      case 'zoomIn': case 'zoomOut': { var tso = a.chart.timeScale(), bs = tso.options().barSpacing || 6; tso.applyOptions({ barSpacing: Math.max(0.5, Math.min(300, k === 'zoomIn' ? bs * 1.25 : bs / 1.25)) }); break; }   // as wide as TradingView lets candles grow, so a footprint can be read (Omid Dabbaghchi Mokri)
       case 'barL': case 'barR': { if (a.replay || openModal || a.drawer.sel) return false; var tsb = a.chart.timeScale(), lr = tsb.getVisibleLogicalRange(); if (!lr) return false; var dv = k === 'barL' ? -1 : 1; tsb.setVisibleLogicalRange({ from: lr.from + dv, to: lr.to + dv }); break; }
       case 'keys': if (P.keysDialog) P.keysDialog(); break;
       default: return false;
@@ -3999,7 +3999,7 @@
         b.onpointerdown = function (e) { e.stopPropagation(); };
         b.onclick = function (e) {
           e.stopPropagation(); var ts = self.chart.timeScale(), k = b.getAttribute('data-n'), o = ts.options();
-          if (k === 'zi' || k === 'zo') ts.applyOptions({ barSpacing: Math.max(0.5, Math.min(60, o.barSpacing * (k === 'zi' ? 1.25 : 0.8))) });
+          if (k === 'zi' || k === 'zo') ts.applyOptions({ barSpacing: Math.max(0.5, Math.min(300, o.barSpacing * (k === 'zi' ? 1.25 : 0.8))) });
           else if (k === 'l' || k === 'r') ts.scrollToPosition(ts.scrollPosition() + (k === 'l' ? -10 : 10), true);
           else { ts.applyOptions({ barSpacing: st.look.space, rightOffset: st.look.roff }); ts.scrollToRealTime(); self.cfg.scale.auto = 1; self.applyPrec(); paintTop(); save(); }
         };
