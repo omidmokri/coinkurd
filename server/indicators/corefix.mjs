@@ -14,6 +14,19 @@
 //   8. a script's own function named like its own type or a library alias: the function gets a new name (__f)
 export const CORE_VER = '2026-12-20b';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
+  // labels the chart does not show: how many the script made, deleted, or left without a place (a time or a price),
+  // with a few of their texts, kept in the scene as LD so the reason can be read from the result alone
+  ["  for (const z of live('__labels__', ind.max_labels_count)) {\n    const t = tOf(z.xloc, z.x); if (t === null || (z.yloc === 'pr' && !fin(z.y))) continue;",
+   "  const LD = { all: 0, del: 0, cut: 0, nx: 0, ny: 0, s: [], ds: [] };\n"
+   + "  { const row = ctx.plots && ctx.plots.__labels__ && ctx.plots.__labels__.data, seen = new Set(); let on = 0;\n"
+   + "    for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) { if (!z) continue; LD.all++;\n"
+   + "      if (z._deleted) { LD.del++; const k = String(TX(z.text) || '').slice(0, 40); if (LD.ds.length < 12 && !seen.has(k)) { seen.add(k); LD.ds.push(k); } } else on++; }\n"
+   + "    LD.cut = Math.max(0, on - Math.max(1, Math.min(500, ind.max_labels_count | 0 || 50))); }\n"
+   + "  const ldv = v => (typeof v === 'number' && Number.isFinite(v) ? v : String(v).slice(0, 20));\n"
+   + "  for (const z of live('__labels__', ind.max_labels_count)) {\n"
+   + "    const t = tOf(z.xloc, z.x); if (t === null || (z.yloc === 'pr' && !fin(z.y))) { if (t === null) LD.nx++; else LD.ny++; if (LD.s.length < 12) LD.s.push([String(TX(z.text) || '').slice(0, 40), String(z.xloc), ldv(z.x), String(z.yloc), ldv(z.y)]); continue; }"],
+  ["  if (L.length) scene.L = L; if (G.length) scene.G = G;",
+   "  if (L.length) scene.L = L; if (LD.all) scene.LD = LD; if (G.length) scene.G = G;"],
   // 1 + 2: own functions only block a rename; v5 reserved names
   ["  const ren = (s, from, to) => own.has(from) ? s : s.replace(",
    "  const ownFn = new Set(); for (const m of s.matchAll(/^\\s*([A-Za-z_]\\w*)\\s*\\([^\\n]*?\\)\\s*=>/gm)) ownFn.add(m[1]);\n"
