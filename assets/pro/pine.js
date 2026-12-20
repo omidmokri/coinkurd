@@ -99,7 +99,7 @@
     g.tip = null;
     g.onMove = function (prm) { hover(g, prm); };
     try { ch.subscribeCrosshairMove(g.onMove); } catch (e) { }
-    rec.destroy = function () { try { ch.unsubscribeCrosshairMove(g.onMove); } catch (e) { } Object.keys(g.tbl).forEach(function (k) { if (g.tbl[k]) g.tbl[k].remove(); }); if (g.tip) g.tip.remove(); g.dead = 1; };
+    rec.destroy = function () { try { ch.unsubscribeCrosshairMove(g.onMove); } catch (e) { } Object.keys(g.tbl).forEach(function (k) { if (g.tbl[k]) g.tbl[k].remove(); }); if (g.tip) g.tip.remove(); g.dead = 1; brandSync(cell); };
     return rec;
   }
 
@@ -470,10 +470,28 @@
       var sig0 = '';
       sc.T.forEach(function (t) { wrap.appendChild(tableEl(t)); });
       wrap._sig = sig0;
+      brandSync(g.cell);
     }
     wrap.hidden = false;
     var hr = host.getBoundingClientRect(), cw = plotRect(pe);
     wrap.style.left = (cw.left - hr.left) + 'px'; wrap.style.top = (cw.top - hr.top) + 'px'; wrap.style.width = cw.width + 'px'; wrap.style.height = cw.height + 'px';
+  }
+  /* Omid's rule (2026-12-20): with several of his scripts on one chart, their signature (Digital Gold ❤ ₿itcoin ❤,
+     In Crypto We Trust, «symbol | Coin_Kurd | timeframe») shows once, from the first of them on the chart; every other
+     cell each script draws stays as it is (Omid Dabbaghchi Mokri) */
+  var BRAND = /Coin_Kurd|Digital Gold|In Crypto We Trust/i;
+  function hasBrand(g) {
+    if (g.brand == null) g.brand = !!(g.sc.T || []).some(function (t) { return (t.cells || []).some(function (c) { return BRAND.test(c.tx || ''); }); });
+    return g.brand;
+  }
+  function brandSync(cell) {
+    var all = cell && cell.series ? Object.keys(cell.series).map(function (u) { return cell.series[u] && cell.series[u].pine; }) : [], owner = null;
+    all.forEach(function (g) { if (!owner && g && !g.dead && !(g.ps.dr || {}).t && hasBrand(g)) owner = g; });
+    var seen = {};                                       /* the same words twice from the one shown are shown once too */
+    all.forEach(function (g) {
+      if (!g || g.dead) return;
+      Object.keys(g.tbl).forEach(function (k) { var w = g.tbl[k]; if (w) Array.prototype.forEach.call(w.querySelectorAll('[data-brand]'), function (e) { var tx = e.textContent.replace(/\s+/g, ' ').trim(), on = g === owner && !seen[tx]; if (on) seen[tx] = 1; e.style.display = on ? '' : 'none'; }); });
+    });
   }
   /* the pane's plotting area: its widest canvas, not a left price scale beside it (Omid Dabbaghchi Mokri) */
   function plotRect(pe) {
@@ -491,9 +509,12 @@
     /* rows and columns with no cell at all take no room, as on TradingView */
     var rowsOn = {}, colsOn = {}; t.cells.forEach(function (c) { rowsOn[c.r] = 1; colsOn[c.c] = 1; });
     var tb = document.createElement('tbody'); el.appendChild(tb);
+    /* a row (or a whole table) that holds only the signature is marked, so it can show once on the chart */
+    var rowB = {}, rowO = {}; t.cells.forEach(function (c) { if (!c.tx) return; if (BRAND.test(c.tx)) rowB[c.r] = 1; else rowO[c.r] = 1; });
+    var allB = Object.keys(rowB).length && !Object.keys(rowO).length; if (allB) el.setAttribute('data-brand', '1');
     for (var r = 0; r < mx.r; r++) {
       if (!rowsOn[r]) continue;
-      var tr = document.createElement('tr'); tb.appendChild(tr);
+      var tr = document.createElement('tr'); tb.appendChild(tr); if (!allB && rowB[r] && !rowO[r]) tr.setAttribute('data-brand', '1');
       for (var c = 0; c < mx.c; c++) {
         if (!colsOn[c] || cover[r + ',' + c]) continue;
         var z = by[r + ',' + c], td = document.createElement('td');
@@ -709,7 +730,7 @@
        (Omid Dabbaghchi Mokri) */
     swap: function (rec, sc) {
       var g = rec.pine; if (!g || g.dead || !sc) return;
-      g.sc = sc; g.ts = times(sc.x); g.sig = null; g.vals = null;
+      g.sc = sc; g.ts = times(sc.x); g.sig = null; g.vals = null; g.brand = null;
       (sc.p || []).forEach(function (p, j) { if (g.out[j]) g.out[j].p = p; });
       Object.keys(g.tbl).forEach(function (k) { if (g.tbl[k]) g.tbl[k].remove(); delete g.tbl[k]; });
     }
