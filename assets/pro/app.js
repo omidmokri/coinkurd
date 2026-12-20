@@ -930,7 +930,7 @@
         return { y0: y0 - hh, y1: y0 + fs0 * 1.6 * rows + hh };
       },
       list: function (sym) { return DRAW[sym]; }, changed: drawChanged, fmt: function (p) { return self.fmt(p); }, T: T, touch: function () { return matchMedia('(pointer: coarse)').matches; },
-      selected: function (dd) { emit('drawsel', self, dd); }, editText: editText, styleFor: function (k) { var dflt = k && PRE[k] && PRE[k].def; return dflt ? Object.assign({}, lastStyle, dflt) : lastStyle; }, blocked: function () { return !!self.picking; },
+      selected: function (dd) { emit('drawsel', self, dd); }, editText: editText, styleFor: function (k) { var o = k && PRE[k], src = o && (o.def || o.last); return src ? Object.assign({}, src) : null; }, blocked: function () { return !!self.picking; },
       settings: function (dd) { drawSettings(self, dd); }, erase: function (id) { removeDrawing(self, id); }, zoom: function (dd) { zoomTo(self, dd); },
       toolDone: function () { if (curTool) setTool(null); }, macro: function () { return I.EXT.macro && self.cfg.inds.some(function (x) { return x.id === 'kmacro' && !x.off; }) ? I.EXT.macro : null; }, smc: function () {
         var want = self.cfg.inds.filter(function (x) { return I.DEF[x.id] && I.DEF[x.id].smc && !x.off; }); if (!want.length) return null;
@@ -5053,7 +5053,12 @@
   var PRE = S.get('ek_pro_dpre', {}); if (!PRE || typeof PRE !== 'object' || Array.isArray(PRE)) PRE = {};
   var PREK = ['c', 'w', 'd', 'f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'bm', 'mir', 'flip', 'fan', 'arc', 'rev', 'ml', 'mc', 'mw', 'md', 'fl', 'tl', 'lw', 'ld', 'rv', 'pr', 'lvs', 'lm', 'lh', 'lvv', 'pfl', 'pex', 'ps', 'gp', 'gt', 'gll', 'glr', 'glt', 'glb', 'f2', 'fo2', 'gan', 'gac', 'gql', 'gqf', 'gqa', 'rr', 'gfl', 'gfb', 'po', 'fcs', 'fx2', 'fxa', 'bpa', 'sts', 'et', 'eb', 'bd', 'bdc', 'bdw', 'lt', 'lfs', 'lb', 'lbc', 'fc', 'gfo', 'avw', 'vpo'];
   function preOf(k) { var o = PRE[k]; if (!o || typeof o !== 'object') o = PRE[k] = { def: null, list: [] }; if (!Array.isArray(o.list)) o.list = []; return o; }
-  function preStyle(k, ns) { var o = {}; PREK.forEach(function (x) { if (ns[x] !== undefined) o[x] = ns[x]; }); if (k === 'emoji' && ns.x) o.x = ns.x; return o; }
+  /* owner 2026-12-20: every setting the visitor makes is kept, for every tool, so a style takes all of a drawing's
+     settings except what belongs to that one drawing (its name, its text, its table, where it shows) */
+  var PRESKIP = { nm: 1, x: 1, tb: 1, hv: 1, vr: 1, pps: 1 };
+  function preStyle(k, ns) { var o = {}; Object.keys(ns || {}).forEach(function (x) { if (!PRESKIP[x] && x.charAt(0) !== '_' && ns[x] !== undefined) o[x] = JSON.parse(JSON.stringify(ns[x])); }); if (k === 'emoji' && ns && ns.x) o.x = ns.x; return o; }
+  /* as TradingView: a tool's next drawing is born with the settings its last edited drawing was given */
+  function preLast(k, s) { if (!k || !s || !P.TOOLS[k]) return; preOf(k).last = preStyle(k, s); preSave(); }
   function preSave() { S.set('ek_pro_dpre', PRE); }
 
   /* ---- a drawing's settings: Style · Text · Coordinates · Visibility (TradingView's four tabs) */
@@ -5845,6 +5850,14 @@
     var pr = preOf(k), nrow = $('.pm-dname', f), pname = $('input', nrow), nbs = $$('button', nrow), tplB = $('.pm-dtpl', f);
     $('span', tplB).textContent = T('tplBtn'); pname.placeholder = T('stPreName'); nbs[0].textContent = T('ok'); nbs[1].textContent = T('cancel');
     function useStyle(o) { applyStyle(o); repaint.forEach(function (fn) { fn(); }); if (typeof paintLb === 'function') paintLb(); }
+    /* a template or the tool's defaults reach every part of the window: it opens again on the same tab with that style;
+       the drawing changes only on OK, as in TradingView */
+    function reopen(sty) {
+      var on = $('.pm-dtab.on', tb), ti2 = on ? $$('.pm-dtab', tb).indexOf(on) : 0, keep = {};
+      ['x', 'tb', 'hv', 'vr'].forEach(function (z) { if (s[z] !== undefined) keep[z] = s[z]; }); if (nmV.trim()) keep.nm = nmV.trim();
+      closeMenu(); closeModal(); drawSettings(cell, { id: dd.id, k: k, pts: dd.pts, s: Object.assign({}, sty, keep) }, tabs[ti2] && tabs[ti2][0]);
+    }
+    function factory() { var o = P.Drawer.prototype.style.call({ o: {} }, k); o.x = undefined; return o; }
     function naming(on) { nrow.hidden = !on; if (on) { pname.value = ''; pname.focus(); } }
     function storePre() {
       var ns = collect(); if (!ns) return;
@@ -5863,8 +5876,7 @@
        ours adds «Use for new drawings of this tool» */
     tplB.onclick = function (e) {
       e.stopPropagation();
-      var FACT = { c: '#f7931a', w: 1, d: 0, f: true, fo: k === 'channel' ? 0.2 : 0.07, l: false, r: false };
-      var items = [{ label: T('tplSaveAs'), act: function () { naming(true); } }, { label: T('tplDefaults'), act: function () { useStyle(FACT); } },
+      var items = [{ label: T('tplSaveAs'), act: function () { naming(true); } }, { label: T('tplDefaults'), act: function () { reopen(factory()); } },
         { label: T('stPreDef'), pre: h('<span class="pm-mck' + (pr.def ? ' on' : '') + '"></span>'), act: function () { var ns = collect(); if (!ns) return; pr.def = pr.def ? null : preStyle(k, ns); preSave(); } }];
       if (pr.list.length) items.push({ sep: 1 });
       pr.list.forEach(function (it) {
@@ -5872,7 +5884,7 @@
         $('span', b2).textContent = it.n; $('.pm-tplx', b2).innerHTML = ic('x'); $('.pm-tplx', b2).title = T('stPreDel');
         b2.onclick = function (ev) {
           if (ev.target.closest('.pm-tplx')) { ev.stopPropagation(); var i = pr.list.indexOf(it); if (i >= 0) { pr.list.splice(i, 1); preSave(); } b2.parentNode.removeChild(b2); return; }
-          useStyle(it.s); closeMenu();
+          reopen(Object.assign({}, collect() || s, JSON.parse(JSON.stringify(it.s))));
         };
         items.push({ html: b2 });
       });
@@ -5898,7 +5910,7 @@
       if (poo) { var pz = poo.prices(); if (!pz) bad = true; else npts = npts.map(function (p, i) { return i < 3 ? { t: p.t, p: pz[i] } : p; }); }
       if (bad) { toast(T('stBadPt')); return; }
       closeModal();
-      mutate(sym, function (L) { L.forEach(function (x) { if (x.id === dd.id) { var keepS = x.s || {}; x.s = Object.assign({}, keepS, ns); if (nmV.trim()) x.s.nm = nmV.trim().slice(0, 60); else delete x.s.nm; if (!hv.length) delete x.s.hv; if (!ns.vr) delete x.s.vr; x.pts = npts; lastStyle = { c: x.s.c, w: x.s.w, d: x.s.d }; } }); });
+      mutate(sym, function (L) { L.forEach(function (x) { if (x.id === dd.id) { var keepS = x.s || {}; x.s = Object.assign({}, keepS, ns); if (nmV.trim()) x.s.nm = nmV.trim().slice(0, 60); else delete x.s.nm; if (!hv.length) delete x.s.hv; if (!ns.vr) delete x.s.vr; x.pts = npts; lastStyle = { c: x.s.c, w: x.s.w, d: x.s.d }; preLast(x.k, x.s); } }); });
       var nd = cell.drawer.find(dd.id); if (nd) { cell.drawer.select(nd.id); selBar(cell, nd); }
     };
     modal(s.nm || T('t_' + k), f, { nofocus: true });
@@ -5998,7 +6010,7 @@
     $$('.pm-selbar').forEach(function (x) { x.parentNode.removeChild(x); });
     if (!dd) return;
     var sym = cell.cfg.sym, bar = h('<div class="pm-selbar" role="toolbar"></div>'), s0 = dd.s || {}, k = dd.k, col0 = s0.c || '#f7931a';
-    function upd(f, keep) { mutate(sym, function (L) { L.forEach(function (x) { if (x.id === dd.id) { x.s = x.s || {}; f(x); lastStyle = { c: x.s.c, w: x.s.w, d: x.s.d }; } }); }); var nd = cell.drawer.find(dd.id); if (nd && !keep) selBar(cell, nd); else if (nd) { dd = nd; s0 = nd.s || {}; } }
+    function upd(f, keep) { mutate(sym, function (L) { L.forEach(function (x) { if (x.id === dd.id) { x.s = x.s || {}; f(x); lastStyle = { c: x.s.c, w: x.s.w, d: x.s.d }; preLast(x.k, x.s); } }); }); var nd = cell.drawer.find(dd.id); if (nd && !keep) selBar(cell, nd); else if (nd) { dd = nd; s0 = nd.s || {}; } }
     function btn(icon, title, cls, under) { var b = h('<button type="button" class="pm-ib pm-sbb' + (cls ? ' ' + cls : '') + '" title="' + esc(title) + '" aria-label="' + esc(title) + '">' + icon + (under ? '<i class="pm-sbu"><i></i></i>' : '') + '</button>'); if (under) $('.pm-sbu i', b).style.background = under; bar.appendChild(b); return b; }
     var grip = h('<span class="pm-sbgrip" aria-hidden="true"><svg viewBox="0 0 8 12" width="8" height="12" fill="currentColor"><circle cx="1.5" cy="1.5" r="1.5"/><circle cx="6.5" cy="1.5" r="1.5"/><circle cx="1.5" cy="6" r="1.5"/><circle cx="6.5" cy="6" r="1.5"/><circle cx="1.5" cy="10.5" r="1.5"/><circle cx="6.5" cy="10.5" r="1.5"/></svg></span>');
     bar.appendChild(grip);
