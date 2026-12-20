@@ -142,6 +142,7 @@ def prepare(vid):
     import subprocess
     import tempfile
     if not (shutil.which("ffmpeg") and shutil.which("ffprobe")):
+        log.warning("ffmpeg missing: the video goes up as it came (Telegram may show it as 0:00)")
         return vid, {}
     with tempfile.TemporaryDirectory() as d:
         a, b = os.path.join(d, "in.mp4"), os.path.join(d, "out.mp4")
