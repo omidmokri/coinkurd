@@ -22,6 +22,7 @@ import json
 import lzma
 import math
 import os
+import shutil
 import struct
 import sys
 import time
@@ -46,34 +47,39 @@ S.headers.update({"User-Agent": "entekhab.net price store"})
 used = 0
 
 
+VERSION = 2
+
+
 class Spent(Exception):
     pass
 
 
 def get(url):
-    """the file's records (decompressed bytes), b"" for an empty file, None when it is not published"""
+    """the file's records (decompressed bytes), b"" for an empty file, None when it is not published.
+    Any other answer, after three tries, ends the run (Spent) without marking anything as read, so the next run asks again."""
     global used
     if used >= BUDGET or time.time() > WALL:
         raise Spent()
     used += 1
-    for attempt in range(2):
+    for attempt in range(3):
         try:
-            r = S.get(url, timeout=20)
+            r = S.get(url, timeout=30)
             if r.status_code == 404:
                 return None
             if r.status_code == 200:
                 return lzma.decompress(r.content) if r.content else b""
         except Exception:  # noqa: BLE001
             pass
-        time.sleep(1 + attempt * 2)
-    return None
+        time.sleep(2 * 2 ** attempt)
+    print(f"[fxo] no answer: {url}", file=sys.stderr)
+    raise Spent()
 
 
 def candles(raw, t0, step):
     out = []
     for i in range(0, len(raw) - len(raw) % 24, 24):
-        t, o, c, l, h, _v = struct.unpack(">5if", raw[i:i + 24])
-        if o > 0 and c > 0 and l > 0 and h > 0:
+        t, o, c, l, h, v = struct.unpack(">5if", raw[i:i + 24])
+        if o > 0 and c > 0 and l > 0 and h > 0 and v > 0:          # no volume: the market was shut (weekends, holidays)
             out.append((t0 + t - (t % step if step else 0), o, h, l, c))
     return out
 
@@ -227,7 +233,9 @@ def run_pair(pair, F):
             break
         raw = get(f"{FEED}{pair}/{y:04d}/{m - 1:02d}/BID_candles_hour_1.bi5")
         if raw is None:
-            break                                        # not published yet: the days below cover it
+            if (now - datetime.datetime(y, m, 1, tzinfo=UTC)).days < 45:
+                break                                    # the month just ended is not published yet: the days below cover it
+            raw = b""
         t0 = int(datetime.datetime(y, m, 1, tzinfo=UTC).timestamp())
         rows = candles(raw, t0, 0)
         if rows and d is None:
@@ -249,7 +257,9 @@ def run_pair(pair, F):
     while day < today:
         raw = get(f"{FEED}{pair}/{day.year:04d}/{day.month - 1:02d}/{day.day:02d}/BID_candles_min_1.bi5")
         if raw is None:
-            break                                        # not published yet: today's ticks below cover the rest
+            if (today - day).days < 4:
+                break                                    # not published yet: the ticks below cover the last days
+            raw = b""
         t0 = int(datetime.datetime(day.year, day.month, day.day, tzinfo=UTC).timestamp())
         rows = to_hours(candles(raw, t0, 0))
         if rows and d is None:
@@ -263,6 +273,8 @@ def run_pair(pair, F):
     sp = span(pair, "1h")
     have = set()
     t_from = int(datetime.datetime(day.year, day.month, day.day, tzinfo=UTC).timestamp())
+    if day < today - datetime.timedelta(days=4):
+        return changed                                   # whole days are still being read in: ticks only for the last days
     if sp and sp[1] >= t_from:
         have = {r[0] for r in rows_all(pair, "1h") if r[0] >= t_from}
     t_end = int(now.timestamp()) // 3600 * 3600
@@ -286,6 +298,10 @@ def run_pair(pair, F):
 def main():
     os.makedirs(OUT, exist_ok=True)
     ix = load(os.path.join(OUT, "index.json"), {})
+    if ix.get("v") != VERSION:                          # an earlier way of reading: start the store again
+        for pair in PAIRS:
+            shutil.rmtree(os.path.join(OUT, pair), ignore_errors=True)
+        ix = {}
     F = ix.get("f") or {}
     Sx = ix.get("s") or {}
     done = 0
@@ -306,7 +322,7 @@ def main():
                 sp = span(pair, tf)
                 if sp:
                     Sx.setdefault(pair, {})[tf] = sp
-    ix = {"t": datetime.datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"), "src": "Dukascopy", "s": Sx, "f": F}
+    ix = {"v": VERSION, "t": datetime.datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"), "src": "Dukascopy", "s": Sx, "f": F}
     with open(os.path.join(OUT, "index.json"), "w", encoding="utf-8") as f:
         json.dump(ix, f, separators=(",", ":"))
     print(f"[fxo] {used} requests; {len(Sx)} pairs stored")
