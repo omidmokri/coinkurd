@@ -1037,7 +1037,12 @@
   function profOf(sel, N, tpo) {
     var hi = -Infinity, lo = Infinity, tot = 0, i; sel.forEach(function (q) { if (q.h > hi) hi = q.h; if (q.l < lo) lo = q.l; tot += q.v || 0; });
     if (!(hi > lo) || !tot) return null; var up = new Array(N).fill(0), dn = new Array(N).fill(0), st = (hi - lo) / N;
-    sel.forEach(function (q) { var v = q.v || 0; if (!v) return; var j0 = Math.max(0, Math.min(N - 1, Math.floor((q.l - lo) / st))), j1 = Math.max(0, Math.min(N - 1, Math.floor((q.h - lo) / st))), per = tpo ? 1 : v / (j1 - j0 + 1); for (var j = j0; j <= j1; j++) { if (tpo) up[j] += 1; else if (q.c >= q.o) up[j] += per; else dn[j] += per; } });
+    sel.forEach(function (q) {
+      var v = q.v || 0; if (!v) return;
+      /* a candle that carries its trades (Bitstamp): each trade's amount at its own price, bought or sold as it really was (Omid Dabbaghchi Mokri) */
+      if (!tpo && q.tr && q.tr.length) { var k = v / q.tr.reduce(function (a, r) { return a + r[1]; }, 0); q.tr.forEach(function (r) { var j = Math.max(0, Math.min(N - 1, Math.floor((r[0] - lo) / st))); if (r[2]) dn[j] += r[1] * k; else up[j] += r[1] * k; }); return; }
+      var j0 = Math.max(0, Math.min(N - 1, Math.floor((q.l - lo) / st))), j1 = Math.max(0, Math.min(N - 1, Math.floor((q.h - lo) / st))), per = tpo ? 1 : v / (j1 - j0 + 1); for (var j = j0; j <= j1; j++) { if (tpo) up[j] += 1; else if (q.c >= q.o) up[j] += per; else dn[j] += per; }
+    });
     if (tpo) { tot = 0; for (var z = 0; z < N; z++) tot += up[z]; }
     var mx = 0, poc = 0; for (i = 0; i < N; i++) if (up[i] + dn[i] > mx) { mx = up[i] + dn[i]; poc = i; }
     var va = mx, a = poc, b = poc; while (va < tot * 0.7 && (a > 0 || b < N - 1)) { var u = b < N - 1 ? up[b + 1] + dn[b + 1] : -1, d = a > 0 ? up[a - 1] + dn[a - 1] : -1; if (u >= d) { b++; va += u; } else { a--; va += d; } }
@@ -1091,6 +1096,8 @@
     });
   };
   /* what the buyers and the sellers took in each candle, written under it once the candles are wide enough */
+  /* an amount small enough to need its decimals (0.348 BTC is not «0»), large ones shortened as P.big does */
+  function vq(v) { var a = Math.abs(v); return a >= 1e3 ? P.big(v) : a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : a >= 1 ? v.toFixed(2) : a >= 0.001 ? v.toFixed(3) : a > 0 ? v.toPrecision(2) : '0'; }
   Drawer.prototype.paintFoot = function (ctx, W, H) {
     if (!this.o.foot || !this.o.foot()) return;
     var bars = this.o.bars(), ts = this.o.chart.timeScale(), se = this.o.series, r = ts.getVisibleLogicalRange(); if (!r || !bars.length) return;
@@ -1100,9 +1107,25 @@
       var b = bars[i], x = ts.logicalToCoordinate(i), y = se.priceToCoordinate(b.l); if (x == null || y == null || !(b.v > 0)) continue;
       var buy = b.tb != null ? b.tb : (b.h > b.l ? b.v * (b.c - b.l) / (b.h - b.l) : b.v / 2), sell = b.v - buy, dl = buy - sell, fr = Math.max(-1, Math.min(1, dl / b.v));
       ctx.fillStyle = 'rgba(' + (dl >= 0 ? '52,211,153' : '255,90,77') + ',' + (0.25 + 0.6 * Math.abs(fr)) + ')'; ctx.fillRect(x - Math.max(2, sp * 0.35), y + 4, Math.max(4, sp * 0.7), 4);
+      /* a candle that carries its trades (Bitstamp) and is wide enough: TradingView's footprint ladder, sold × bought at each
+         price row, the row tinted by which side took more (Omid Dabbaghchi Mokri) */
+      var yt = se.priceToCoordinate(b.h);
+      if (b.tr && b.tr.length && sp >= 64 && yt != null && y - yt >= 14) {
+        var rows = Math.max(1, Math.min(40, Math.floor((y - yt) / 13))), st = (b.h - b.l) / rows || 1, sb = new Array(rows).fill(0), bb = new Array(rows).fill(0), k = b.v / b.tr.reduce(function (a, r) { return a + r[1]; }, 0) || 1, mx = 0, z;
+        b.tr.forEach(function (r) { var j = Math.max(0, Math.min(rows - 1, Math.floor((r[0] - b.l) / st))); if (r[2]) sb[j] += r[1] * k; else bb[j] += r[1] * k; });
+        for (z = 0; z < rows; z++) mx = Math.max(mx, sb[z] + bb[z]);
+        ctx.save(); ctx.font = '600 9px Vazirmatn, Tahoma, sans-serif'; ctx.textBaseline = 'middle';
+        for (z = 0; z < rows; z++) {
+          var ya = se.priceToCoordinate(b.l + st * z), yb = se.priceToCoordinate(b.l + st * (z + 1)); if (ya == null || yb == null || !(sb[z] + bb[z] > 0)) continue;
+          var y0 = Math.min(ya, yb), hh = Math.max(1, Math.abs(ya - yb) - 1), d0 = bb[z] - sb[z], w0 = sp * 0.86;
+          ctx.fillStyle = 'rgba(' + (d0 >= 0 ? '52,211,153' : '255,90,77') + ',' + (0.12 + 0.38 * (sb[z] + bb[z]) / mx) + ')'; ctx.fillRect(x - w0 / 2, y0 + 0.5, w0, hh);
+          ctx.fillStyle = '#e5e7eb'; ctx.textAlign = 'center'; ctx.fillText(vq(sb[z]) + ' \u00D7 ' + vq(bb[z]), x, y0 + hh / 2 + 0.5);
+        }
+        ctx.restore(); ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.font = '600 ' + (wide ? 10 : 9) + 'px Vazirmatn, Tahoma, sans-serif';
+      }
       if (sp < 26) continue;
-      ctx.fillStyle = dl >= 0 ? '#34d399' : '#ff5a4d'; ctx.fillText((dl >= 0 ? '+' : '') + P.big(dl), x, y + 11);
-      if (wide) { ctx.fillStyle = 'rgba(201,209,217,.8)'; ctx.fillText(P.big(buy) + ' \u00D7 ' + P.big(sell), x, y + 23); }
+      ctx.fillStyle = dl >= 0 ? '#34d399' : '#ff5a4d'; ctx.fillText((dl >= 0 ? '+' : '') + vq(dl), x, y + 11);
+      if (wide) { ctx.fillStyle = 'rgba(201,209,217,.8)'; ctx.fillText(vq(buy) + ' \u00D7 ' + vq(sell), x, y + 23); }
     }
   };
 
