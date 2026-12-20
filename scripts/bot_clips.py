@@ -93,26 +93,46 @@ def copy(src, pid, channel, caption):
         return {"ok": False, "description": str(ex)}
 
 
-def from_source(url):
-    """the video from the post's own source link (X), small enough for the Bot API, or None"""
-    if not url:
-        return None
-    try:
-        import bot_dl as DL
-        res = DL.fetch(url)
+def _tweet_videos(url):
+    """-> [(mp4 url, bitrate)] of the post's video, from free public readers of X (no login, no key)"""
+    m = re.search(r"/(\w+)/status/(\d+)", url or "")
+    if not m:
+        return []
+    user, tid = m.groups()
+    out = []
+    try:                                         # fxtwitter's open API: the video and its quality steps
+        d = requests.get(f"https://api.fxtwitter.com/{user}/status/{tid}", headers=UA, timeout=30).json()
+        for v in ((d.get("tweet") or {}).get("media") or {}).get("videos") or []:
+            for f in v.get("formats") or v.get("variants") or []:
+                if "mp4" in (f.get("container") or f.get("content_type") or "") and f.get("url"):
+                    out.append((f["url"], int(f.get("bitrate") or 0)))
+            if v.get("url") and not out:
+                out.append((v["url"], 0))
     except Exception as ex:
-        log.info("source video %s: %s", url, ex)
-        return None
-    try:
-        if res.get("ok") and res.get("path") and os.path.getsize(res["path"]) <= MAX_BYTES:
-            return open(res["path"], "rb").read()
-        log.info("source video %s: %s", url, res.get("err") or "too big")
-        return None
-    finally:
-        try:
-            DL.cleanup(res)
-        except Exception:
-            pass
+        log.info("fxtwitter %s: %s", tid, ex)
+    if out:
+        return out
+    try:                                         # X's own embed reader
+        d = requests.get("https://cdn.syndication.twimg.com/tweet-result", headers=UA, timeout=30,
+                         params={"id": tid, "token": "x", "lang": "en"}).json()
+        for md in d.get("mediaDetails") or []:
+            for v in ((md.get("video_info") or {}).get("variants")) or []:
+                if v.get("content_type") == "video/mp4" and v.get("url"):
+                    out.append((v["url"], int(v.get("bitrate") or 0)))
+    except Exception as ex:
+        log.info("syndication %s: %s", tid, ex)
+    return out
+
+
+def from_source(url):
+    """the video from the post's own source link (X): the best quality that fits the Bot API, or None"""
+    for vurl, _ in sorted(_tweet_videos(url), key=lambda x: -x[1]):
+        vid = download(vurl)
+        if vid:
+            return vid
+    if url:
+        log.info("source video %s: none that fits", url)
+    return None
 
 
 def post_one(p, src, send_fn, channel):
