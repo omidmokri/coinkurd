@@ -526,9 +526,25 @@ async function yahooRows(ysym, tf, T) {
 }
 
 // every bar a symbol has at a timeframe, the one still open now last, oldest first, as [openMs, o, h, l, c, v, closeMs]; [] when there is none
+// a market whose source has days only, asked by a script's request.security at a timeframe under a day (Kurdistani RSI
+// Helper asks 4H on gold funds and on fear and greed): each day is laid over that day's bars, so the last of them, the one
+// a daily chart reads, carries the day itself, as TradingView gives a daily-only symbol (Omid Dabbaghchi Mokri)
+async function spreadRows(sym, tf, now, T = null) {
+  const k = kindOf(sym), sec = TFX[tf];
+  if (!k || !(sec > 0 && sec < DAY) || DAY % sec || !tfOk(k, '1d')) return null;
+  const d = await marketRows(sym, '1d', now, T); if (!d || !d.length) return d;
+  const n = DAY / sec, out = [];
+  for (const r of d.slice(-Math.ceil(1100 / n) - 1)) {
+    const t0 = Math.floor(r[0] / 1000);
+    for (let i = 0; i < n; i++) { const t = t0 + i * sec; if (t > now) break; out.push([t * 1000, r[1], r[2], r[3], r[4], r[5] / n, (t + sec) * 1000]); }
+  }
+  return out.slice(-1000);
+}
 async function marketRows(sym, tf, now, T = null) {
   const k = kindOf(sym);
   if (!tfOk(k, tf)) return null;
+  // a site file that has no hours: its days, laid over the hours
+  if (k.kind === 'gm' && TFX[tf] < DAY) { const g = await gmRows(k.key, tf); if (!g.length) return spreadRows(sym, tf, now, T); }
   let rows = [];
   if (k.kind === 'usdt') {
     rows = await cryptoRows(k.base + 'USDT', tf, false, T);
@@ -597,4 +613,4 @@ async function universe() {
   return { coins, ranked: rank.size > 0, fut: FUTC, ir: Object.entries(IRCAT).map(([k, v]) => [k, v[1], v[4]]), fx2: FXP, cur, tfs: TF_IDS };
 }
 
-export { marketRows, universe, kindOf, tfOk, TFX, TF_IDS, SYM_RE };
+export { marketRows, spreadRows, universe, kindOf, tfOk, TFX, TF_IDS, SYM_RE };
