@@ -1,0 +1,778 @@
+{
+ "slug": "2026-12-20-liquidity-adjusted-var-in-low-volatility-holiday-trading-markets",
+ "date": "2026-12-20",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-20T20:00:35+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX",
+  "BTC",
+  "OIL",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 7301.33,
+   "chg_1d": 1.46,
+   "chg_1w": 3.33,
+   "chg_1m": -0.3,
+   "chg_1y": 8.63,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 27826.76,
+   "chg_1d": 1.53,
+   "chg_1w": 5.75,
+   "chg_1m": 2.62,
+   "chg_1y": 12.9,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 17.39,
+   "chg_1d": -14.67,
+   "chg_1w": -25.2,
+   "chg_1m": -38.85,
+   "chg_1y": 23.51,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-18",
+   "close": 80.69,
+   "chg_1d": -1.01,
+   "chg_1w": 4.52,
+   "chg_1m": -3.09,
+   "chg_1y": 44.24,
+   "source": "WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/"
+  },
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-19",
+   "close": 47076.66,
+   "chg_1d": 2.92,
+   "chg_1w": -1.15,
+   "chg_1m": -24.05,
+   "chg_1y": -46.59,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     7
+    ],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     7
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     13
+    ],
+    [
+     5
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "concept",
+   "evidence",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    8
+   ],
+   [
+    7
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "10 × 47076.66",
+      "result": "470766.60",
+      "given": {
+       "hypothetical position size (BTC)": 10.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "10 × 47076.66 × ((0.5 ÷ 100) ÷ 2)",
+      "result": "1176.92",
+      "given": {
+       "hypothetical position size (BTC)": 10.0,
+       "hypothetical bid-ask spread percentage": 0.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "10 × 47076.66 × (10 × (0.1 ÷ 100))",
+      "result": "4707.67",
+      "given": {
+       "hypothetical position size (BTC)": 10.0,
+       "hypothetical market impact coefficient per BTC": 0.1
+      }
+     }
+    ],
+    [
+     {
+      "expr": "(10 × 47076.66 × (3 ÷ 100)) + (10 × 47076.66 × ((0.5 ÷ 100) ÷ 2)) + (10 × 47076.66 × (10 × (0.1 ÷ 100)))",
+      "result": "20007.58",
+      "given": {
+       "hypothetical position size (BTC)": 10.0,
+       "hypothetical standard VaR percentage": 3.0,
+       "hypothetical bid-ask spread percentage": 0.5,
+       "hypothetical market impact coefficient per BTC": 0.1
+      }
+     }
+    ],
+    [
+     {
+      "expr": "(((10 × 47076.66 × (3 ÷ 100)) + (10 × 47076.66 × ((0.5 ÷ 100) ÷ 2)) + (10 × 47076.66 × (10 × (0.1 ÷ 100)))) - (10 × 47076.66 × (3 ÷ 100))) ÷ (10 × 47076.66 × (3 ÷ 100)) × 100",
+      "result": "41.67",
+      "given": {
+       "hypothetical position size (BTC)": 10.0,
+       "hypothetical standard VaR percentage": 3.0,
+       "hypothetical bid-ask spread percentage": 0.5,
+       "hypothetical market impact coefficient per BTC": 0.1
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Liquidity-Adjusted VaR in Low Volatility Holiday Trading Markets",
+   "dek": "Learn how liquidity-adjusted risk models prevent unexpected liquidation costs and leverage traps during year-end trading sessions.",
+   "sections": [
+    {
+     "h": "1. The Illusion of Low Volatility in Holiday Trading",
+     "t": [
+      "As financial markets enter a holiday-shortened trading week, surface-level risk indicators can generate a false sense of security for market participants. The CBOE Volatility Index (VIX) closed at 17.39, recording a weekly drop of 25.2%. However, macro catalysts remain active, with the Federal Reserve's preferred inflation gauge set for release alongside housing and labor market updates.",
+      "Equity benchmarks such as the S&P 500 closed at 7301.33. In digital asset markets, Bitcoin finished at 47076.66 on Binance.",
+      "Aggregate Bitcoin futures open interest stands at 35.53 billion dollars, equivalent to 764,370 BTC, placing open interest in the 93.4th percentile of its trailing one-year range. Roughly 12 billion dollars in options approach Christmas Day expiration across Deribit, Binance, and OKX."
+     ]
+    },
+    {
+     "h": "2. Decomposing Standard VaR vs. Liquidity-Adjusted VaR (L-VaR)",
+     "t": [
+      "Value at Risk (VaR) is a measure of the risk of loss of investment capital that estimates how much a set of investments might lose, given normal market conditions, in a set time period.",
+      "Liquidity-Adjusted VaR (L-VaR) considers the tradeoff between volatility risk and liquidation costs arising from permanent and temporary market impact.",
+      "L-VaR decomposes total exit risk into parametric price volatility risk and dynamic liquidity risk. The liquidity adjustment consists of exogenous components (the bid-ask spread width) and endogenous components (the price movement caused by the trader's own order size relative to available depth)."
+     ]
+    },
+    {
+     "h": "3. Microstructure Models: Bid-Ask Spreads and Market Impact Functions",
+     "t": [
+      "Market impact is defined as the effect that a market participant has on an asset price when buying or selling, moving the execution price upward when buying and downward when selling.",
+      "Microstructure models categorize execution friction into temporary impact and permanent impact. Temporary impact reflects the immediate premium paid to consume order book liquidity, which dissipates over time, whereas permanent impact reflects the fundamental information content conveyed to market makers by aggressive orders.",
+      "To protect capital in low-volume sessions, traders must model bid-ask spreads as stochastic variables rather than constants. As market makers widen spreads to compensate for inventory holding risk over holiday breaks, execution costs scale non-linearly with position size."
+     ]
+    },
+    {
+     "h": "4. Empirical Research on Illiquidity Premium and Execution Drag",
+     "t": [
+      "In foundational research on portfolio execution, authors established that optimizing liquidation strategies requires balancing price volatility risk against temporary and permanent market impact costs, forming the theoretical framework for L-VaR.",
+      "Brunnermeier and Pedersen (2008) demonstrated that market liquidity and funding liquidity are mutually reinforcing. When market-maker capital contracts, margin requirements rise, triggering liquidity spirals where market liquidity suddenly dries up across multiple asset classes simultaneously.",
+      "Empirical analysis of the August 2007 quant dislocation suggested that the dislocation was due to market-wide deleveraging and a sudden withdrawal of marketmaking risk capital.",
+      "Empirical evidence showed that market illiquidity accounted for 36% of trough-to-peak spread widening during the Financial Crisis after controlling for credit. Additionally, research demonstrated that cooperation breaks down when the stakes are high, leading to predatory trading and episodic illiquidity."
+     ]
+    },
+    {
+     "h": "5. Step-by-Step L-VaR Calculation using Today's SPX and BTC Data",
+     "t": [
+      "Consider a trader holding a spot Bitcoin position of 10 BTC on Binance, where the daily close reached 47076.66. To determine the true tail risk over a 1-day liquidation horizon during holiday trading, the trader must calculate both standard VaR and the liquidity surcharge.",
+      "Assuming a hypothetical position size of 10 BTC and a daily close of 47076.66, the total nominal portfolio value equals 470766.60 USDT.",
+      "Assuming a hypothetical bid-ask spread of 0.5% during thin holiday hours, the exogenous liquidation cost (half-spread) contributes 1176.92 USDT to execution drag.",
+      "Incorporating a hypothetical market impact coefficient of 0.1% per BTC liquidated, the endogenous market impact cost for a 10 BTC order totals 4707.67 USDT.",
+      "Combining standard volatility VaR, spread costs, and market impact costs yields a total Liquidity-Adjusted VaR of 20007.58 USDT.",
+      "Comparing L-VaR against standard VaR reveals an illiquidity risk adjustment of 41.67%. Ignoring liquidity friction underestimates true downside potential by more than forty percent in quiet holiday order books."
+     ]
+    },
+    {
+     "h": "6. Position Sizing Checklist and Execution Pitfalls in Thin Markets",
+     "t": [
+      "Execution in holiday markets carries severe tail risks. Weekend spot trading in Bitcoin illustrated this vulnerability when price dropped to 46300 after spot takers turned net sellers by 531 BTC on Sunday morning following a Saturday high of 47438.",
+      "Binance commands 21.51% of aggregate Bitcoin futures open interest, representing 7.65 billion dollars across outstanding positions."
+     ]
+    }
+   ],
+   "checklist": [
+    "Measure real-time order book depth at 1% and 2% market depth levels before placing orders.",
+    "Scale position sizing down by the expected liquidity haircut during holiday trading windows.",
+    "Replace market stop-loss orders with algorithmic TWAP or limit orders to prevent slippage cascades.",
+    "Monitor derivatives open interest and options expiration schedules to anticipate sudden volatility shocks.",
+    "Factor both bid-ask spread width and quadratic market impact into daily risk limits."
+   ],
+   "mistakes": [
+    "Relying solely on VIX or historical volatility to gauge risk during low-volume holiday periods.",
+    "Assuming execution at mid-market prices when placing stop-loss orders in thin order books.",
+    "Holding maximum leverage through major options expiration windows like the Christmas expiry.",
+    "Treating market liquidity as independent from funding liquidity during market stress events."
+   ],
+   "terms": [
+    [
+     "Value at Risk (VaR)",
+     "A metric that estimates how much a set of investments might lose over a set time period under normal market conditions."
+    ],
+    [
+     "Market Impact",
+     "The extent to which buying or selling an asset moves its price upward when buying and downward when selling."
+    ],
+    [
+     "Liquidity-Adjusted VaR (L-VaR)",
+     "A concept proposed in a study that considers the tradeoff between volatility risk and liquidation costs when minimizing Value at Risk."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "ارزش در معرض ریسک تعدیل‌شده با نقدشوندگی (L-VaR) در بازارهای کم‌حجم تعطیلات",
+   "dek": "بیاموزید که چگونه مدل‌های ریسک تعدیل‌شده با نقدشوندگی از هزینه‌های لیکوئیدیشن غیرمنتظره و تله‌های اهرم در معاملات پایانی سال جلوگیری می‌کنند.",
+   "sections": [
+    {
+     "h": "۱. توهم نوسان پایین در معاملات روزهای تعطیل",
+     "t": [
+      "با ورود بازارهای مالی به هفته معاملاتی کوتاه شده به دلیل تعطیلات، نشانگرهای ریسک سطح بازار می‌توانند حس امنیت کاذبی برای فعالان بازار ایجاد کنند. شاخص نوسان (VIX) در سطح 17.39 بسته شد و افت هفتگی 25.2% را ثبت کرد. با این حال، محرک‌های کلان اقتصادی همچنان فعال هستند و شاخص تورمی مورد علاقه فدرال رزرو قرار است همراه با به‌روزرسانی‌های بازار مسکن و کار منتشر شود.",
+      "شاخص‌های مرجع سهام مانند S&P 500 در سطح 7301.33 بسته شدند. در بازارهای دارایی دیجیتال، Bitcoin در صرافی Binance در قیمت 47076.66 به کار خود پایان داد.",
+      "مجموع سود باز (Open Interest) معاملات آتی Bitcoin در سطح 35.53 میلیارد دلار، معادل 764,370 BTC قرار دارد که سود باز را در صدک 93.4 بازه یک‌ساله اخیر خود قرار می‌دهد. حدود 12 میلیارد دلار اختیار معامله (Options) در صرافی‌های Deribit، Binance و OKX به تاریخ انقضای روز کریسمس نزدیک می‌شوند."
+     ]
+    },
+    {
+     "h": "۲. تفکیک VaR استاندارد در برابر VaR تعدیل‌شده با نقدشوندگی (L-VaR)",
+     "t": [
+      "ارزش در معرض ریسک (VaR) معیاری برای سنجش ریسک زیان سرمایه گذاری است که برآورد می‌کند یک مجموعه از سرمایه‌گذاری‌ها در شرایط عادی بازار و در یک بازه زمانی مشخص چقدر ممکن است زیان ببیند.",
+      "ارزش در معرض ریسک تعدیل‌شده با نقدشوندگی (L-VaR) موازنه بین ریسک نوسان و هزینه‌های ناشی از اثرات دائمی و موقت بازار بر لیکوئیدیشن را در نظر می‌گیرد.",
+      "مدل L-VaR ریسک خروج کل را به ریسک نوسان پارامتریک قیمت و ریسک نقدشوندگی پویا تجزیه می‌کند. تعدیل نقدشوندگی شامل مولفه‌های برون‌زا (پهنای اسپرد پیشنهاد خرید/فروش) و مولفه‌های درون‌زا (تغییرات قیمت ناشی از حجم سفارش خود معامله‌گر نسبت به عمق موجود بازار) است."
+     ]
+    },
+    {
+     "h": "۳. مدل‌های ساختار ریزبازار: اسپرد پیشنهاد خرید/فروش و توابع اثرگذاری بر بازار",
+     "t": [
+      "اثرگذاری بر بازار (Market Impact) به عنوان تاثیری تعریف می‌شود که یک فعال بازار هنگام خرید یا فروش بر قیمت دارایی می‌گذارد؛ به‌طوری‌که قیمت اجرا هنگام خرید به سمت بالا و هنگام فروش به سمت پایین حرکت می‌کند.",
+      "مدل‌های ساختار ریزبازار اصطکاک اجرا را به اثرات موقت و دائمی تقسیم می‌کنند. اثر موقت نشان‌دهنده پریمیوم فوری پرداخت‌شده برای مصرف نقدشوندگی دفتر سفارشات (Order Book) است که با مرور زمان از بین می‌رود، در حالی که اثر دائمی نشان‌دهنده محتوای اطلاعاتی بنیادی است که توسط سفارش‌های تهاجمی به بازارگردان‌ها منتقل می‌شود.",
+      "برای حفظ سرمایه در جلسات کم‌حجم، معامله‌گران باید اسپردهای پیشنهاد خرید/فروش را به جای متغیرهای ثابت، به عنوان متغیرهای تصادفی مدل‌سازی کنند. از آنجایی که بازارگردان‌ها برای جبران ریسک نگهداری موجودی در تعطیلات، اسپردها را تعریض می‌کنند، هزینه‌های اجرا به صورت غیرخطی با حجم پوزیشن افزایش می‌یابد."
+     ]
+    },
+    {
+     "h": "۴. تحقیقات تجربی در مورد پریمیوم عدم نقدشوندگی و افت کارایی اجرا",
+     "t": [
+      "در تحقیقات بنیادی پیرامون اجرای سبد دارایی، نویسندگان اثبات کردند که بهینه‌سازی استراتژی‌های لیکوئیدیشن مستلزم ایجاد توازن میان ریسک نوسان قیمت و هزینه‌های موقت و دائمی اثرگذاری بر بازار است که چارچوب نظری L-VaR را تشکیل می‌دهد.",
+      "برونرمایر و پدرسن (2008) نشان دادند که نقدشوندگی بازار و نقدشوندگی تامین مالی یکدیگر را تقویت می‌کنند. هنگامی که سرمایه بازارگردان کاهش می‌یابد، الزامات مارجین افزایش یافته و مارپیچ‌های نقدشوندگی ایجاد می‌شوند که در آن نقدشوندگی بازار به ناگهان در چندین کلاس دارایی به طور هم‌زمان خشک می‌شود.",
+      "تحلیل‌های تجربی اختلال کمی (Quant Dislocation) در اوت 2007 نشان داد که این نابرابری ناشی از اهرم‌زدایی (Deleveraging) در سطح بازار و خروج ناگهانی سرمایه در معرض ریسک بازارگردانی بوده است.",
+      "شواهد تجربی نشان داد که پس از کنترل اعتبار، عدم نقدشوندگی بازار مسئول 36% از تعریض اسپرد از کف تا سقف در طول بحران مالی بوده است. علاوه بر این، تحقیقات نشان داد که وقتی ریسک بالا می‌رود، همکاری از بین می‌رود و منجر به معاملات غارتگرانه (Predatory Trading) و عدم نقدشوندگی مقطعی می‌شود."
+     ]
+    },
+    {
+     "h": "۵. محاسبه گام‌به‌گام L-VaR با استفاده از داده‌های امروز SPX و BTC",
+     "t": [
+      "معامله‌گری را در نظر بگیرید که دارای پوزیشن اسپات به میزان 10 BTC در صرافی Binance است، جایی که قیمت پایانی روزانه به 47076.66 رسیده است. برای تعیین ریسک دم دستی (Tail Risk) واقعی در یک افق لیکوئیدیشن 1 روزه در طول معاملات تعطیلات، معامله‌گر باید هم VaR استاندارد و هم جریمه عدم نقدشوندگی را محاسبه کند.",
+      "با فرض یک پوزیشن فرضی به حجم 10 BTC و قیمت پایانی روزانه 47076.66، ارزش اسمی کل سبد دارایی برابر با 470766.60 USDT خواهد بود.",
+      "با فرض اسپرد پیشنهاد خرید/فروش فرضی 0.5% در ساعات کم‌حجم تعطیلات، هزینه لیکوئیدیشن برون‌زا (نیم-اسپرد) مقدار 1176.92 USDT به افت کارایی اجرا اضافه می‌کند.",
+      "با اعمال ضریب اثرگذاری فرضی بازار به میزان 0.1% به ازای هر BTC لیکوئید شده، هزینه اثرگذاری درون‌زای بازار برای یک سفارش 10 BTC در مجموع به 4707.67 USDT می‌رسد.",
+      "ترکیب VaR نوسان استاندارد، هزینه‌های اسپرد و هزینه‌های اثرگذاری بر بازار، مجموع ارزش در معرض ریسک تعدیل‌شده با نقدشوندگی (L-VaR) را به 20007.58 USDT می‌رساند.",
+      "مقایسه L-VaR در برابر VaR استاندارد، تعدیل ریسک عدم نقدشوندگی 41.67% را نشان می‌دهد. نادیده گرفتن اصطکاک نقدشوندگی، پتانسیل واقعی زیان را در دفاتر سفارشات کم‌حجم تعطیلات بیش از چهل درصد کمتر از حد واقعی برآورد می‌کند."
+     ]
+    },
+    {
+     "h": "۶. چک‌لیست تعیین حجم پوزیشن و خطرات اجرا در بازارهای کم‌حجم",
+     "t": [
+      "اجرای سفارشات در بازارهای تعطیل حاوی ریسک‌های شدید دم دستی (Tail Risks) است. معاملات اسپات آخر هفته در Bitcoin این آسیب‌پذیری را زمانی نشان داد که قیمت پس از ثبت سقف 47438 در روز شنبه، با خالص فروش 531 BTC توسط خریداران اسپات در صبح یکشنبه، به 46300 کاهش یافت.",
+      "صرافی Binance سهم 21.51% از کل سود باز معاملات آتی Bitcoin را در اختیار دارد که نماینده 7.65 میلیارد دلار در پوزیشن‌های باز است."
+     ]
+    }
+   ],
+   "checklist": [
+    "عمق لحظه‌ای دفتر سفارشات را در سطوح 1% و 2% عمق بازار قبل از ثبت سفارش اندازه‌گیری کنید.",
+    "حجم پوزیشن را متناسب با کسر نقدشوندگی مورد انتظار در پنجره‌های معاملاتی تعطیلات کاهش دهید.",
+    "سفارشات استاپ‌لاس بازار (Market) را با سفارشات الگوریتمی TWAP یا لیمیت جایگزین کنید تا از لغزش قیمت (Slippage) آبشاری جلوگیری شود.",
+    "سود باز مشتقات و جدول انقضای اختیارات معامله را برای پیش‌بینی شوک‌های ناگهانی نوسان زیر نظر بگیرید.",
+    "پهنای اسپرد پیشنهاد خرید/فروش و اثرگذاری درجه دوم بازار را در حد ریسک روزانه لحاظ کنید."
+   ],
+   "mistakes": [
+    "اتکای صرف به VIX یا نوسانات تاریخی برای سنجش ریسک در دوره‌های کم‌حجم تعطیلات.",
+    "فرض اجرای سفارشات در قیمت میانگین بازار (Mid-Market) هنگام ثبت سفارشات استاپ‌لاس در دفاتر سفارش کم‌حجم.",
+    "نگهداری حداکثر اهرم در پنجره‌های زمانی انقضای اختیارات معامله اصلی مانند انقضای کریسمس.",
+    "مستقل در نظر گرفتن نقدشوندگی بازار از نقدشوندگی تامین مالی در طول رویدادهای فشار بازار."
+   ],
+   "terms": [
+    [
+     "ارزش در معرض ریسک (VaR)",
+     "معیاری که برآورد می‌کند یک مجموعه از سرمایه‌گذاری‌ها ممکن است در یک بازه زمانی مشخص و در شرایط عادی بازار چقدر زیان ببیند."
+    ],
+    [
+     "اثرگذاری بر بازار (Market Impact)",
+     "میزانی که خرید یا فروش یک دارایی، قیمت آن را هنگام خرید به سمت بالا و هنگام فروش به سمت پایین حرکت می‌دهد."
+    ],
+    [
+     "ارزش در معرض ریسک تعدیل‌شده با نقدشوندگی (L-VaR)",
+     "مفهومی پیشنهادی در یک مطالعه که موازنه بین ریسک نوسان و هزینه‌های لیکوئیدیشن را هنگام حداقل‌سازی ارزش در معرض ریسک در نظر می‌گیرد."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مەترسیی شیاوی گونجێندراو بەپێی نەقدینەیی (L-VaR) لە بازاڕەکانی مامەڵەکردنی پشووەکاندا کە هەڵبەزودابەزینیان کەمە",
+   "dek": "فێربە چۆن مۆدێلەکانی مەترسیی گونجێندراو بەپێی نەقدینەیی ڕێگری لە تێچووی چاوەڕواننەکراوی داماڵینی دارایی و تەڵەکانی لیڤریج دەکەن لە کاتی دانیشتنەکانی مامەڵەکردنی کۆتایی ساڵدا.",
+   "sections": [
+    {
+     "h": "1. وەهمی هەڵبەزودابەزینی کەم لە مامەڵەکردنی پشووەکاندا",
+     "t": [
+      "کاتێک بازاڕە داراییەکان دەچنە ناو هەفتەیەکی کورتکراوەی مامەڵەکردن بەهۆی پشووەکانەوە، نیشاندەرەکانی مەترسی لە سەر ئاستی ڕووکەش دەکرێت هەستێکی چەواشەکارانە لە ئاسایش لای بەشداربووانی بازاڕ دروست بکەن. پێنوێنی هەڵبەزودابەزینی CBOE (VIX) لەسەر 17.39 داخرا، کە دابەزینی هەفتانەی 25.2%ی تۆمار کرد. بەڵام پاڵنەرە ماکرۆکان بە چالاکی دەمێننەوە، بەوپێیەی پێوەری هەڵاوسانی پەسەندکراوی فیدراڵ ڕیزەرڤ ئامادەیە بۆ بڵاوکردنەوە لەگەڵ نوێکارییەکانی بازاڕی نیشتەجێبوون و کار.",
+      "پێوەری پشکەکان وەک S&P 500 لەسەر 7301.33 داخرا. لە بازاڕەکانی دارایی دیجیتاڵیدا، Bitcoin لەسەر Binance لەسەر 47076.66 کۆتایی هات.",
+      "سەرجەمی گرێبەستە کراوەکانی داهاتووی (Futures Open Interest) Bitcoin گەیشتووەتە 35.53 ملیار دۆلار، کە یەکسانە بە 764,370 BTC، و ئەمەش گرێبەستە کراوەکان دەخاتە سەدا 93.4ی مەودای یەک ساڵی ڕابردووی. نزیکەی 12 ملیار دۆلار لە ئۆپشنەکان لە ڕۆژی کریسمسدا لەسەر Deribit، Binance، و OKX بەسەرژوو دەبن."
+     ]
+    },
+    {
+     "h": "2. شیکردنەوەی مەترسیی شیاوی پێوانەیی (VaR) بەراورد بە مەترسیی شیاوی گونجێندراو بەپێی نەقدینەیی (L-VaR)",
+     "t": [
+      "مەترسیی شیاو (Value at Risk - VaR) پێوەرێکە بۆ مەترسیی لەدەستدانی سەرمایەی وەبەرهێنان کە خەمڵاندن دەکات بۆ ئەوەی کۆمەڵێک وەبەرهێنان چەندە لەدەست دەدەن، لە بارودۆخی ئاسایی بازاڕدا، لە ماوەیەکی دیاریکراودا.",
+      "مەترسیی شیاوی گونجێندراو بەپێی نەقدینەیی (L-VaR) ڕەچاوی هاوسەنگیی نێوان مەترسیی هەڵبەزودابەزین و تێچووی داماڵینی دارایی دەکات کە لە کاریگەریی هەمیشەیی و کاتیی بازاڕەوە دروست دەبن.",
+      "مەترسیی L-VaR سەرجەم مەترسیی دەرچوون شی دەکاتەوە بۆ مەترسیی هەڵبەزودابەزینی نرخی پارامیتری و مەترسیی نەقدینەیی دینامیکی. گونجاندنی نەقدینەیی پێکهاتووە لە پێکهاتە دەرەکییەکان (پانیی جیاوازیی نرخی کڕین و فروش - Bid-Ask Spread) و پێکهاتە ناوەکییەکان (جوڵەی نرخ کە بەهۆی قەبارەی داواکارییەکەی خودی مامەڵەکارەکەوە دروست دەبێت بەراورد بە قووڵیی بەردەست)."
+     ]
+    },
+    {
+     "h": "3. مۆدێلەکانی پێکهاتەی ورد (Microstructure): جیاوازیی نرخی کڕین-فڕۆشتن و نەخشەکانی کاریگەریی بازاڕ",
+     "t": [
+      "کاریگەریی بازاڕ (Market Impact) پێناسە دەکرێت بەو کاریگەرییەی کە بەشداربووێکی بازاڕ لەسەر نرخی داراییەک هەیەتی لە کاتی کڕین یاخود فروشدا، کە نرخی جێبەجێکردن بەرەو سەرەوە دەجوڵێنێت لە کاتی کڕین و بەرەو خوارەوە لە کاتی فروشدا.",
+      "مۆدێلەکانی پێکهاتەی ورد لێکخشاندنی جێبەجێکردن پۆلێن دەکەن بۆ کاریگەریی کاتی و کاریگەریی هەمیشەیی. کاریگەریی کاتی ڕەنگدانەوەی ئەو بڕە زیادەیەیە کە دەستبەجێ دەدرێت بۆ بەکارهێنانی نەقدینەی پەرتووکی داواکارییەکان (Order Book)، کە بە تێپەڕبوونی کات دەڕەوێتەوە، لە کاتێکدا کاریگەریی هەمیشەیی ڕەنگدانەوەی ناوەڕۆکی زانیارییە بنەڕەتییەکانە کە لە ڕێگەی داواکارییە توندەکانەوە دەگەیەنرێتە دروستکەرانی بازاڕ (Market Makers).",
+      "بۆ پاراستنی سەرمایە لە دانیشتنەکانی قەبارە کەمی مامەڵەکردندا، دەبێت مامەڵەکاران جیاوازیی نرخی کڕین و فروش وەک گۆڕاوی ئەگەریی (Stochastic) مۆدێل بڕێژن نەک وەک نەگۆڕ. بەهۆی ئەوەی دروستکەرانی بازاڕ جیاوازیی نرخەکان پەخشانتر دەکەن بۆ قەرەبووکردنەوەی مەترسیی ڕاگرتنی کەلوپەل لە کاتی پشووەکاندا، تێچووی جێبەجێکردن بە شێوەیەکی نا-هێڵی (Non-linearly) لەگەڵ قەبارەی پۆزیشن زیاد دەکات."
+     ]
+    },
+    {
+     "h": "4. توێژینەوەی ئەزموونی لەسەر پاداشتی بێ‌نەقدینەیی و دواکەوتنی جێبەجێکردن",
+     "t": [
+      "لە توێژینەوە بنەڕەتییەکاندا لەسەر جێبەجێکردنی پۆرتفۆلیۆ، توێژەران سەلماندیان کە گونجاندنی ستراتیژییەکانی داماڵینی دارایی پێویستی بە هاوسەنگکردنی مەترسیی هەڵبەزودابەزینی نرخ هەیە لە بەرامبەر تێچووی کاریگەریی کاتی و هەمیشەیی بازاڕدا، کە ئەمەش چوارچێوەی تیۆریی بۆ L-VaR پێکدەهێنێت.",
+      "برونێرمایەر و پیدەرسن (2008) نیشانیاندا کە نەقدینەیی بازاڕ و نەقدینەیی دابینکردنی دارایی (Funding Liquidity) پشتیوانی لە یەکتری دەکەن. کاتێک سەرمایەی دروستکەرانی بازاڕ کەمدەبێتەوە، پێداویستییەکانی مارجن بەرز دەبنەوە، کە ئەمەش دەبێتە هۆی دروستبوونی خولی خێرای نەقدینەیی (Liquidity Spirals) کە تێیدا نەقدینەیی بازاڕ بە شێوەیەکی لەناکاوی لە سەرانسەری چەندین پۆلی داراییدا بە یەکجار وشک دەکات.",
+      "شیکاریی ئەزموونی بۆ تێکچوونی چەندایەتیی (Quant Dislocation) ئابی 2007 ئاماژەی بەوەدا کە تێکچوونەکە بەهۆی داماڵینی لیڤریج لە سەرانسەری بازاڕدا و کشانەوەی لەناکاوی سەرمایەی مەترسیی دروستکردنی بازاڕ بووە.",
+      "بەڵگە ئەزموونییەکان نیشانیاندا کە بێ‌نەقدینەیی بازاڕ بەرپرس بووە لە 36%ی فراوانبوونی جیاوازیی نرخ لە نزمترین ئاستەوە بۆ بەرزترین ئاست لە کاتی قەیرانی داراییدا دوای کۆنتڕۆڵکردنی ئاگادارییەکانی کرێدیت. جگە لەوەش، توێژینەوەکان نیشانیاندا کە هاوکاری تێکدەچێت کاتێک مەترسییەکان بەرز دەبنەوە، کە ئەمەش دەبێتە هۆی مامەڵەکردنی تاڵانکارانە (Predatory Trading) و بێ‌نەقدینەیی خولگەری."
+     ]
+    },
+    {
+     "h": "5. هەنگاو بە هەنگاو ئەژمارکردنی L-VaR بە بەکارهێنانی داتای ئەمرۆی SPX و BTC",
+     "t": [
+      "داوا لە مامەڵەکارێک دەکرێت کە پۆزیشنێکی سپۆتی Bitcoinی 10 BTC لەسەر Binance ڕاگرتووە، کە تێیدا داخستنی ڕۆژانە گەیشتە 47076.66. بۆ دیاریکردنی مەترسیی ڕاستەقینەی کلک (Tail Risk) لە ماوەی 1 ڕۆژی داماڵینی داراییدا لە کاتی مامەڵەی پشووەکاندا، دەبێت مامەڵەکارەکە هەم VaRی پێوانەیی و هەم تێچووی زیادیی نەقدینەیی ئەژمار بکات.",
+      "بە فەرزکردنی قەبارەیەکی فەرزیی پۆزیشن کە 10 BTCیە و داخستنی ڕۆژانەی 47076.66، کۆی بەهای نەمەیی (Nominal) پۆرتفۆلیۆکە یەکسانە بە 470766.60 USDT.",
+      "بە فەرزکردنی جیاوازیی فەرزیی کڕین-فڕۆشتنی 0.5% لە کاتی کاتژمێرە کەم-قەبارەکانی پشوودا، تێچووی دەرەکیی داماڵینی دارایی (نیوەی جیاوازیی نرخەکە) بڕی 1176.92 USDT دەخاتە سەر دواکەوتنی جێبەجێکردن.",
+      "لەگەڵ لەبەرچاوگرتنی هاوئاسۆیی فەرزیی کاریگەریی بازاڕ بە بڕی 0.1% بۆ هەر BTCیەکی داماڵراو، تێچووی ناوەکیی کاریگەریی بازاڕ بۆ داواکارییەکی 10 BTC دەگاتە 4707.67 USDT.",
+      "کۆکردنەوەی VaRی هەڵبەزودابەزینی پێوانەیی، تێچووی جیاوازیی نرخ، و تێچووی کاریگەریی بازاڕ، کۆی مەترسیی شیاوی گونجێندراو بەپێی نەقدینەیی (L-VaR)ی 20007.58 USDT بەدەستەوە دەدات.",
+      "بەراوردکردنی L-VaR بەرامبەر بە VaRی پێوانەیی ڕوونی دەکاتەوە کە گونجاندنی مەترسیی بێ‌نەقدینەیی 41.67%یە. پشتگوێخستنی لێکخشاندنی نەقدینەیی کەمتر لە بەهای ڕاستەقینەی دادەنێت بۆ توانای دابەزین بە زیاتر لە چل سەدا لە پەرتووکی داواکارییە هێمنەکانی پشوودا."
+     ]
+    },
+    {
+     "h": "6. پێڕستی پشکنینی قەبارەی پۆزیشن و ئاستەنگەکانی جێبەجێکردن لە بازاڕە کەم-نەقدینەیییەکاندا",
+     "t": [
+      "جێبەجێکردن لە بازاڕەکانی پشوودا مەترسیی سەختی کلکی لەگەڵدایە. مامەڵەکردنی سپۆتی کۆتایی هەفتە لە Bitcoin ئەم لاوازییەی نیشاندا کاتێک نرخ دابەزی بۆ 46300 دوای ئەوەی وەگرانی سپۆت (Spot Takers) بوونە فڕۆشیاری پەتی بە بڕی 531 BTC لە بەیانی ڕۆژی یەکشەممەدا دوای بەرزترین ئاستی ڕۆژی شەممە کە 47438 بوو.",
+      "کۆمپانیای Binance کۆنترۆڵی 21.51%ی کۆی گرێبەستە کراوەکانی داهاتووی Bitcoin دەکات، کە نوێنەرایەتی 7.65 ملیار دۆلار دەکات لە سەرانسەری پۆزیشنە تێپەڕنەبووەکاندا."
+     ]
+    }
+   ],
+   "checklist": [
+    "قووڵیی ڕاستەوخۆی پەرتووکی داواکارییەکان لە ئاستەکانی 1% و 2%ی قووڵیی بازاڕ بپێوە پێش تۆمارکردنی داواکارییەکان.",
+    "قەبارەی پۆزیشنەکان کەمدەکەرەوە بەپێی ئەو بڕینەی نەقدینەیی (Liquidity Haircut) کە چاوەڕوان دەکرێت لە کاتی ماوەکانی مامەڵەکردنی پشوودا.",
+    "داواکارییەکانی ڕاگرتنی زیان (Stop-Loss)ی بازاڕ بگۆڕە بۆ TWAPی ئەلگۆریزمی یان داواکاریی سنووردار (Limit Orders) بۆ ڕێگری لە لێشاوی خلیسکانی نرخ (Slippage Cascades).",
+    "چاودێریی گرێبەستە کراوەکانی داڕێژراوەکان (Derivatives Open Interest) و خشتەی بەسەرچوونی ئۆپشنەکان بکە بۆ پێشبینیکردنی شوکە لەناکاوەکانی هەڵبەزودابەزین.",
+    "هەم پانی جیاوازیی نرخی کڕین-فڕۆشتن و هەم کاریگەریی دووجای بازاڕ بگەڕێنەوە ناو سنوورەکانی مەترسیی ڕۆژانە."
+   ],
+   "mistakes": [
+    "پشتبەستن تەنها بە VIX یان هەڵبەزودابەزینی مێژوویی بۆ پێوانەکردنی مەترسی لە کاتی ماوەکانی پشووی قەبارە-کەمدا.",
+    "فەرزکردنی جێبەجێکردن لە نرخەکانی ناوەڕاستی بازاڕدا کاتێک داواکارییەکانی ڕاگرتنی زیان (Stop-Loss) دەخرێنە پەرتووکی داواکارییە کەم-نەقدینەیییەکانەوە.",
+    "ڕاگرتنی بەرزترین ئاستی لیڤریج لە ڕێگەی ماوە سەرەکییەکانی بەسەرچوونی ئۆپشنەکانەوە وەک بەسەرچوونی کریسمس.",
+    "مامەڵەکردن لەگەڵ نەقدینەیی بازاڕ وەک بابەتێکی سەربەخۆ لە نەقدینەیی دابینکردنی دارایی (Funding Liquidity) لە کاتی ڕووداوە سەختەکانی بازاڕدا."
+   ],
+   "terms": [
+    [
+     "مەترسیی شیاو (VaR)",
+     "پێوەرێکە کە خەمڵاندن دەکات بۆ ئەوەی کۆمەڵێک وەبەرهێنان چەندە لەدەست دەدەن لە ماوەیەکی دیاریکراودا لە بارودۆخی ئاسایی بازاڕدا."
+    ],
+    [
+     "کاریگەریی بازاڕ (Market Impact)",
+     "ئەو ئاستەی کە کڕین یان فڕۆشتنی داراییەک نرخەکەی بەرەو سەرەوە دەجوڵێنێت لە کاتی کڕین و بەرەو خوارەوە لە کاتی فروشدا."
+    ],
+    [
+     "مەترسیی شیاوی گونجێندراو بەپێی نەقدینەیی (L-VaR)",
+     "چەمکێکە کە لە توێژینەوەیەکدا پێشنیار کراوە کە ڕەچاوی هاوسەنگیی نێوان مەترسیی هەڵبەزودابەزین و تێچووی داماڵینی دارایی دەکات لە کاتی کەمکردنەوەی مەترسیی شیاودا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.39 on 2026-12-18; change over 1 day: -14.67%; change over 1 week: -25.2%; change over 1 month: -38.85%; change over 1 year: 23.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T19:50:59+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "3 big things we're watching in the holiday-shortened trading week ahead",
+   "url": "https://www.cnbc.com/investingclub/2026/12/20/3-big-things-were-watching-in-the-holiday-shortened-trading-week-ahead.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-20",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-20T18:18: 3 big things we're watching in the holiday-shortened trading week ahead. The article's own text: The Fed's preferred inflation gauge is due out. Plus, we'll get updates on the housing and labor markets.",
+   "checked": {
+    "at": "2026-12-20T19:50:59+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7301.33 on 2026-12-18; change over 1 day: 1.46%; change over 1 week: 3.33%; change over 1 month: -0.3%; change over 1 year: 8.63%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T19:50:58+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-19",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 47076.66 on 2026-12-19; change over 1 day: 2.92%; change over 1 week: -1.15%; change over 1 month: -24.05%; change over 1 year: -46.59%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T19:50:59+00:00",
+    "status": 202
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin Derivatives Traders Face a $12 Billion Christmas Reckoning",
+   "url": "https://news.bitcoin.com/market-updates/bitcoin-derivatives-traders-face-a-12-billion-christmas-reckoning/",
+   "publisher": "Bitcoin.com News",
+   "date": "2026-12-20",
+   "excerpt": "Headline published by Bitcoin.com News on 2026-12-20T15:30: Bitcoin Derivatives Traders Face a $12 Billion Christmas Reckoning. The article's own text: Bitcoin derivatives markets remain crowded as futures exposure contracts and roughly $12 billion in options approach Christmas Day expiration. Key Takeaways Bitcoin futures OI remains in the 93.4th percentile despite a 15,680 BTC reduction on Dec. 20. CME futures exposure grows 3.54% as options positioning reflects renewed downside caution. Deribit, Binance and OKX face roughly $12 billion in Christmas Day options expirations. Bitcoin Futures Remain Historically Crowded Despite Selling According to Coinglass futures data , aggregate bitcoin futures open interest (OI) stands at $35.53 billion, equivalent to approximately 764,370 BTC. Outstanding positions contracted by 2.01% over the preceding 24 hours, representing a reduction of 15,680 BTC, while bitcoin's price declined by roughly 1.53% during the same timeframe. Despite the contraction, bitcoin futures open interest remains in the 93.4th percentile of its trailing one-year range when denominated in BTC. The ratio of open interest to market capitalization stands at 3.80%, placing it in the 92.33rd percentile over the same period. In other words, bitcoin's price has taken a beating, but speculative exposure remains exceptionally crowded. The centralized exchange (CEX) platform Binance commands the largest share of bitcoin futures open interest at 21.51%, representing $7.65 billion across outstanding positions. The Chicago…",
+   "checked": {
+    "at": "2026-12-20T19:51:01+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "Value at risk",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Value_at_risk",
+   "date": "2026-12-05",
+   "excerpt": "Value at risk (VaR) is a measure of the risk of loss of investment/capital. It estimates how much a set of investments might lose, given normal market conditions, in a set time period such as a day. VaR is typically used by firms and regulators in the financial industry to gauge the amount of assets needed to cover possible losses.",
+   "checked": {
+    "at": "2026-12-20T19:51:01+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Optimal execution of portfolio transactions",
+   "url": "https://doi.org/10.21314/jor.2001.041",
+   "publisher": "The Journal of Risk",
+   "authors": [
+    "Robert F. Almgren",
+    "Neil A. Chriss"
+   ],
+   "date": "2001",
+   "cited_by": 1986,
+   "excerpt": "The authors consider the execution of portfolio transactions with the aim of minimizing a combination of volatility risk and transaction costs arising from permanent and temporary market impact. In the space of time-dependent liquidation strategies, the efficient frontier consists of strategies having the lowest expected execution cost for a given level of uncertainty; with a linear cost model this frontier can be explicitly constructed. It is then possible to select particular optimal strategies either by minimizing a quadratic utility function or by minimizing value-at-risk (VaR). The latter choice leads to the concept of liquidity-adjusted VaR, or L-VAR, which explicitly considers the best tradeoff between volatility risk and liquidation costs.",
+   "checked": {
+    "at": "2026-12-20T19:51:01+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Market impact",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Market_impact",
+   "date": "2026-10-17",
+   "excerpt": "In financial markets, market impact is the effect that a market participant has when it buys or sells an asset. It is the extent to which the buying or selling moves the price against the buyer or seller, i.e., upward when buying and downward when selling. It is closely related to market liquidity; in many cases the terms are synonymous.",
+   "checked": {
+    "at": "2026-12-20T19:51:01+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Market Liquidity and Funding Liquidity",
+   "url": "https://doi.org/10.1093/rfs/hhn098",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Markus Konrad Brunnermeier",
+    "Lasse Heje Pedersen"
+   ],
+   "date": "2008",
+   "cited_by": 6211,
+   "excerpt": "We provide a model that links an asset's market liquidity (i.e., the ease with which it is traded) and traders' funding liquidity (i.e., the ease with which they can obtain funding). Traders provide market liquidity, and their ability to do so depends on their availability of funding. Conversely, traders' funding, i.e., their capital and margin requirements, depends on the assets' market liquidity. We show that, under certain conditions, margins are destabilizing and market liquidity and funding liquidity are mutually reinforcing, leading to liquidity spirals. The model explains the empirically documented features that market liquidity (i) can suddenly dry up, (ii) has commonality across securities, (iii) is related to volatility, (iv) is subject to “flight to quality,” and (v) co-moves with the market. The model provides new testable predictions, including that speculators' capital is a driver of market liquidity and risk premiums.",
+   "checked": {
+    "at": "2026-12-20T19:51:01+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "What happened to the quants in August 2007? Evidence from factors and transactions data",
+   "url": "https://doi.org/10.1016/j.finmar.2010.07.005",
+   "publisher": "Journal of Financial Markets",
+   "authors": [
+    "Amir E. Khandani",
+    "Andrew W. Lo"
+   ],
+   "date": "2010",
+   "cited_by": 432,
+   "excerpt": "Using the simulated returns of long/short equity portfolios based on five valuation factors, we find evidence that the “Quant Meltdown” of August 2007 began in July and continued until the end of 2007. We simulate a high-frequency marketmaking strategy, which exhibited significant losses during the week of August 6, 2007, but was profitable before and after, suggesting that the dislocation was due to market-wide deleveraging and a sudden withdrawal of marketmaking risk capital starting August 8. We identify two unwinds – one on August 1 starting at 10:45am and ending at 11:30am, and a second at the open on August 6, ending at 1:00pm – that began with stocks in the financial sector, long book-to-market, and short earnings momentum.",
+   "checked": {
+    "at": "2026-12-20T19:51:02+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Mind the Gap: Disentangling Credit and Liquidity in Risk Spreads",
+   "url": "https://doi.org/10.1093/rof/rfy034",
+   "publisher": "European Finance Review",
+   "authors": [
+    "Krista B. Schwarz"
+   ],
+   "date": "2018",
+   "cited_by": 211,
+   "excerpt": "Euro-area sovereign bond and interbank interest rate spreads spiked in the 2007–2009 Global Financial Crisis and the subsequent European Debt Crisis, substantially elevating financing costs. I use a model-free measure of market liquidity to precisely identify the relative contribution of credit versus liquidity to spreads in these episodes. In the Financial Crisis, liquidity is paramount, accounting for 36% of trough-to-peak widening, after controlling for credit. However, default risk becomes relatively more important to sovereign spreads in the Debt Crisis. Aggregate bond liquidity explains a substantial portion of interbank spreads throughout the sample.",
+   "checked": {
+    "at": "2026-12-20T19:51:01+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Episodic Liquidity Crises: Cooperative and Predatory Trading",
+   "url": "https://doi.org/10.1111/j.1540-6261.2007.01274.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Bruce Ian Carlin",
+    "Miguel Sousa Lobo",
+    "S. VISWANATHAN"
+   ],
+   "date": "2007",
+   "cited_by": 282,
+   "excerpt": "We describe how episodic illiquidity arises from a breakdown in cooperation between market participants. We first solve a one‐period trading game in continuous‐time, using an asset pricing equation that accounts for the price impact of trading. Then, in a multi‐period framework, we describe an equilibrium in which traders cooperate most of the time through repeated interaction, providing apparent liquidity to one another. Cooperation breaks down when the stakes are high, leading to predatory trading and episodic illiquidity. Equilibrium strategies that involve cooperation across markets lead to less frequent episodic illiquidity, but cause contagion when cooperation breaks down.",
+   "checked": {
+    "at": "2026-12-20T19:51:02+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin slips below $47,000 as weekend spot buying fades",
+   "url": "https://cryptoslate.com/bitcoin-slips-below-47000-as-weekend-spot-buying-fades/",
+   "publisher": "CryptoSlate",
+   "date": "2026-12-20",
+   "excerpt": "Headline published by CryptoSlate on 2026-12-20T15:00: Bitcoin slips below $47,000 as weekend spot buying fades. The article's own text: Bitcoin spot sellers led through 10:30 UTC on Sunday as the price fell back to $46,300. The 24-hour balance was nearly flat. Image by CryptoSlate Trading Bearish BTC 0.25% · 24h Bitcoin slips below $47,000 as weekend spot buying fades Selling elsewhere nearly offset Binance’s spot buying ahead of Monday’s U.S. stock market open. Bitcoin fell back to about $46,300 on Sunday after clearing $47,000 on Saturday. Sellers had the edge on tracked spot exchanges in Sunday’s session through 10:30 UTC, though the separate 24-hour balance was almost even. When U.S. stock markets reopen on Monday, the question is whether buyers on several exchanges can sustain another push above $47,000. Bitcoin reached $47,438 on Saturday and finished the UTC day at $47,039. Over the full day, spot takers bought about 2,293 BTC more than they sold. The rebound barely extended into Sunday. The composite reached $47,041, just above Saturday’s close, before falling to $46,335 at 10:30 UTC. From midnight to that point, spot takers had sold about 531 BTC more than they bought. The 24 hours ending at 10:30 UTC on Sunday still included part of Saturday. Across that window, takers bought and sold about 31,600 BTC on each side, leaving buyers ahead by roughly half a bitcoin. Binance stood out within that window. It recorded about 496 BTC in net taker buying, almost all of which was offset by the rest of the…",
+   "checked": {
+    "at": "2026-12-20T19:51:01+00:00",
+    "status": 200
+   },
+   "n": 13
+  }
+ ],
+ "words": 856,
+ "read_min": 4,
+ "check": {
+  "supported": 23,
+  "partial": 11,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 4,
+  "gemini-3.5-flash": 2
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
