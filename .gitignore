@@ -68,7 +68,9 @@ _world_post/
 /ckb/
 /kmr/
 # Kurdish (both dialects) is published at /krd/ (scripts/krd_paths.py moves /ckb/ and /kmr/ there in CI)
-/krd/
+/krd/*
+# …except the Observatory's own Kurdish pages, which scripts/build_obs.py writes and commits
+!/krd/charts/
 /ar/
 /bn/
 /bg/
