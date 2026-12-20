@@ -414,9 +414,17 @@ const conv = (rows, tf, pts, strict) => {
 };
 // [day's close time, value], as the daily rates are
 async function chainPts(key, T) {
-  const j = await getJ('https://api.blockchain.info/charts/' + CHAIN[key] + '?timespan=all&format=json&sampled=false', 20000, 3600, T);
-  return (j && Array.isArray(j.values) ? j.values : []).filter(v => v && v.x > 0 && Number.isFinite(v.y) && v.y > 0).map(v => [Math.floor(v.x / DAY) * DAY + DAY, +v.y]);
+  let j = null, e0 = null;
+  try { j = await getJ('https://api.blockchain.info/charts/' + CHAIN[key] + '?timespan=all&format=json&sampled=false', 20000, 3600, T); } catch (e) { e0 = e; }
+  const pts = (j && Array.isArray(j.values) ? j.values : []).filter(v => v && v.x > 0 && Number.isFinite(v.y) && v.y > 0).map(v => [Math.floor(v.x / DAY) * DAY + DAY, +v.y]);
+  if (pts.length) return pts;
+  if (!CH_SITE[key]) { if (e0) throw e0; return pts; }
+  // blockchain.info did not answer: the site keeps the same blockchain.com series in its own files, in larger units
+  // (EH/s, T, M$), so they are taken back to the units QUANDL:BCHAIN has (Omid Dabbaghchi Mokri)
+  const f = await getJ(`${SITE}/data/markets/${key}.json`, 15000, 3600, T), m = CH_SITE[key];
+  return (f && Array.isArray(f.bars) ? f.bars : []).filter(r => r && r[0] > 0 && +r[4] > 0).map(r => [Math.floor(r[0] / DAY) * DAY + DAY, +r[4] * m]);
 }
+const CH_SITE = { HRATE: 1e6, DIFF: 1e12, MIREV: 1e6 };
 function dailyRows(pts, tf) {
   // a daily-only series asked for at a shorter timeframe: each bar carries the last day's value, as on TradingView
   if (TFX[tf] < DAY && pts.length) {
