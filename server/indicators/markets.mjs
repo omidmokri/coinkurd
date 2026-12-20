@@ -12,6 +12,7 @@
 //   FX_EURUSD    one currency against another from the same daily rates
 //   IR_USD       Iran's free market from tgju, in toman (÷10); the world ounce of gold and silver stay in dollars
 //   IR_GFATASH   the IME gold and silver funds, from tgju, daily, in toman, repaired as the site repairs them
+//   BTC_BS       Bitstamp's own USD market
 //   GM_FNG       the site's own market files (fear and greed, hash rate, longs and shorts …)
 //   X_ETHBTC     any other Binance spot pair (only for request.security inside an indicator)
 //   E_TOTAL …    TradingView names outside the exchanges, only for request.security: the whole crypto market's value and
@@ -21,7 +22,7 @@ const DAY = 86400;
 const TFX = { '1m': 60, '3m': 180, '5m': 300, '15m': 900, '30m': 1800, '45m': 2700, '1h': 3600, '2h': 7200, '3h': 10800, '4h': 14400,
   '6h': 21600, '8h': 28800, '12h': 43200, '1d': 86400, '3d': 259200, '1w': 604800, '1M': 2592000 };
 const TF_IDS = Object.keys(TFX);
-const SYM_RE = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1|_IRT|_PERP)?|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6}|X_[A-Z0-9]{5,20}|CH_[A-Z]{4,6}|E_[A-Z0-9]{2,10}|GM_[A-Z0-9]{2,16})$/;
+const SYM_RE = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1|_IRT|_PERP)?|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6}|X_[A-Z0-9]{5,20}|CH_[A-Z]{4,6}|E_[A-Z0-9]{2,10}|GM_[A-Z0-9]{2,16}|[A-Z0-9]{1,12}_BS)$/;
 // Bitcoin network data that TradingView has as QUANDL:BCHAIN/… (daily), from blockchain.info's free charts
 const CHAIN = { HRATE: 'hash-rate', DIFF: 'difficulty', MKPRU: 'market-price', MKTCP: 'market-cap', NTRAN: 'n-transactions', MIREV: 'miners-revenue', TRFEE: 'transaction-fees', TOTBC: 'total-bitcoins', NADDU: 'n-unique-addresses', ETRVU: 'estimated-transaction-volume-usd' };
 // Iran's market as the site lists it: key -> [tgju grade, group, ÷, daily only, Persian name]
@@ -84,6 +85,7 @@ function kindOf(s) {
   if (s.startsWith('GM_')) return { kind: 'gm', key: s.slice(3) };
   if (s.startsWith('FX_')) { const a = s.slice(3, 6), b = s.slice(6); return a !== b && /^[A-Z]{3}$/.test(a) ? { kind: 'fx2', a, b } : null; }
   if (s.startsWith('X_')) return { kind: 'pair', pair: s.slice(2) };
+  if (s.endsWith('_BS')) { const b = s.slice(0, -3); return /^[A-Z0-9]{1,12}$/.test(b) ? { kind: 'bs', base: b } : null; }   // Bitstamp's own USD market
   if (s.endsWith('_PERP')) { const b = s.slice(0, -5); return /^[A-Z0-9]{1,12}$/.test(b) ? { kind: 'perp', base: b } : null; }
   if (s.endsWith('_F1')) { const b = s.slice(0, -3); return FUTC.includes(b) ? { kind: 'fut', base: b } : null; }
   if (s.endsWith('_IRT')) return { kind: 'irt', base: RENAMED[s.slice(0, -4)] || s.slice(0, -4) };
@@ -229,6 +231,24 @@ async function cryptoRows(pair, tf, onlyBinance, T) {
   return [];
 }
 const LONG_TF = new Set(['1d', '3d', '1w', '1M']);
+
+// ---- <BASE>_BS: Bitstamp's USD market (BITSTAMP:BTCUSD on TradingView), so his indicators run on the market the
+// chart shows: Bitstamp's own candles, weeks and months made from its days (Omid Dabbaghchi Mokri)
+const BS_NAT = { '1m': 60, '3m': 180, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '6h': 21600, '12h': 43200, '1d': 86400, '3d': 259200 };
+async function bsRows(base, tf, T) {
+  const p = planTf(tf, Object.keys(BS_NAT)) || (tf === '1w' || tf === '1M' ? { base: '1d', n: 31 } : null); if (!p) return [];
+  const pair = base.toLowerCase() + 'usd', step = BS_NAT[p.base], want = Math.min(4000, 1000 * p.n + p.n);
+  let rows = [], end = 0;
+  for (let k = 0; k < 4 && rows.length < want; k++) {
+    const j = await getJ(`https://www.bitstamp.net/api/v2/ohlc/${pair}/?step=${step}&limit=1000${end ? '&end=' + end : ''}`, 8000, 0, T);
+    const d = j && j.data && Array.isArray(j.data.ohlc) ? j.data.ohlc : []; if (!d.length) break;
+    rows = d.map(o => [+o.timestamp, +o.open, +o.high, +o.low, +o.close, +o.volume]).concat(rows);
+    if (d.length < 1000) break;
+    end = +d[0].timestamp - step;
+  }
+  rows = dedupRows(rows);
+  return BS_NAT[tf] === step ? rows : rollUp(rows, tf);
+}
 
 // ---- <BASE>_PERP: USDT perpetual futures (gold, silver, oil, index and share contracts too): Binance futures, then Bybit's
 // linear perpetuals, then OKX's USDT swaps (OKX lists 1000PEPE as PEPE: its prices are scaled to the contract's unit)
@@ -553,6 +573,7 @@ async function marketRows(sym, tf, now, T = null) {
     if (m) { const x = m[1] === '1M' ? 1e6 : +m[1]; rows = (await cryptoRows(m[2] + 'USDT', tf, false, T)).map(r => [r[0], r[1] * x, r[2] * x, r[3] * x, r[4] * x, r[5] / x]); }
   }
   else if (k.kind === 'perp') rows = await perpRows(k.base, tf, T);
+  else if (k.kind === 'bs') rows = await bsRows(k.base, tf, T);
   else if (k.kind === 'ext') rows = k.src === 'cmc' ? await cmcRows(k.what, tf, now) : k.src === 'oi' ? await oiRows(k.what, tf, T)
     : k.src === 'cm' ? dailyRows((k.what === 'RCAP' ? await rcapPts(now) : await cmPts(k.what, now)).map(([t, v]) => [t + DAY, v]), tf) : await yahooRows(k.what, tf, T);
   else if (k.kind === 'pair') {
