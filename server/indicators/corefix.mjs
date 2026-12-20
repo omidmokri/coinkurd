@@ -12,13 +12,19 @@
 //   7. markets TradingView names outside the exchanges: CRYPTOCAP totals and dominance, US indices and ETFs, BTC
 //      network data, MVRV, XBT, 1000SHIB-style coins and A/B ratio tickers
 //   8. a script's own function named like its own type or a library alias: the function gets a new name (__f)
-export const CORE_VER = '2026-12-20b';   // a new one makes the server check the vault's failing scripts again
+//   9. drawings made with force_overlay = true (labels, lines, boxes, …): the engine keeps them apart (__labels_overlay__
+//      and the like) and the runner read only the usual ones, so on a price-chart script they were lost; TradingView
+//      draws them on the price chart, so they are now read with the others
+export const CORE_VER = '2026-12-20c';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
+  // 9: drawings made with force_overlay = true are read too when the script itself sits on the price chart
+  ["  const live = (k, max) => { const row = ctx.plots && ctx.plots[k] && ctx.plots[k].data; const all = []; for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) if (z && !z._deleted) all.push(z); return all.slice(-Math.max(1, Math.min(500, max | 0 || 50))); };",
+   "  const live = (k, max) => { const all = []; for (const kk of ind.overlay === false ? [k] : [k, k.replace(/__$/, '_overlay__')]) { const row = ctx.plots && ctx.plots[kk] && ctx.plots[kk].data; for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) if (z && !z._deleted) all.push(z); } return all.slice(-Math.max(1, Math.min(500, max | 0 || 50))); };"],
   // labels the chart does not show: how many the script made, deleted, or left without a place (a time or a price),
   // with a few of their texts, kept in the scene as LD so the reason can be read from the result alone
   ["  for (const z of live('__labels__', ind.max_labels_count)) {\n    const t = tOf(z.xloc, z.x); if (t === null || (z.yloc === 'pr' && !fin(z.y))) continue;",
    "  const LD = { all: 0, del: 0, cut: 0, nx: 0, ny: 0, s: [], ds: [] };\n"
-   + "  { const row = ctx.plots && ctx.plots.__labels__ && ctx.plots.__labels__.data, seen = new Set(); let on = 0;\n"
+   + "  { const row = ctx.plots && [].concat(ctx.plots.__labels__ && ctx.plots.__labels__.data || [], ind.overlay !== false && ctx.plots.__labels_overlay__ && ctx.plots.__labels_overlay__.data || []), seen = new Set(); let on = 0;\n"
    + "    for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) { if (!z) continue; LD.all++;\n"
    + "      if (z._deleted) { LD.del++; const k = String(TX(z.text) || '').slice(0, 40); if (LD.ds.length < 12 && !seen.has(k)) { seen.add(k); LD.ds.push(k); } } else on++; }\n"
    + "    LD.cut = Math.max(0, on - Math.max(1, Math.min(500, ind.max_labels_count | 0 || 50))); }\n"
