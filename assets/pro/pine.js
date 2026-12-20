@@ -255,11 +255,14 @@
   function perBar(C, o) {                       /* plot.style_histogram, _cross, _circles and the diamonds of _stepline_diamond */
     var s = o.e.s; if (s !== 'histogram' && s !== 'cross' && s !== 'circles' && s !== 'stepline_diamond') return;
     var g = C.g, p = o.p, ctx = C.ctx, w = Math.max(1, o.e.w), y0 = C.Y(num(p.hb) ? p.hb : 0);
+    /* circles stay small beside their neighbours, as on TradingView: at the usual zoom a row of them reads as a fine
+       dotted level, not a string of beads (Omid, Dec 20; Omid Dabbaghchi Mokri) */
+    var cr = Math.max(1, Math.min(w * 0.75 + 0.5, (C.bs || 6) * 0.22));
     each(C, o, function (i, li, x) {
       var v = p.v[i]; if (!num(v)) return; var y = C.Y(v); if (y == null) return;
       var c = colAt(g, o, p.cc, i, p.c || BLUE); if (!c) return; c = rgba(c);
       if (s === 'histogram') { if (y0 == null) return; ctx.fillStyle = c; ctx.fillRect(Math.round(x - w / 2), Math.min(y, y0), w, Math.max(1, Math.abs(y0 - y))); }
-      else if (s === 'circles') { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, w + 1.5, 0, 6.2832); ctx.fill(); }
+      else if (s === 'circles') { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, cr, 0, 6.2832); ctx.fill(); }
       else if (s === 'cross') { var r = w * 2 + 2; ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x - r, y); ctx.lineTo(x + r, y); ctx.moveTo(x, y - r); ctx.lineTo(x, y + r); ctx.stroke(); }
       else { var d = w + 2; ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x, y - d); ctx.lineTo(x + d, y); ctx.lineTo(x, y + d); ctx.lineTo(x - d, y); ctx.closePath(); ctx.fill(); }
     });
