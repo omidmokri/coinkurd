@@ -406,10 +406,10 @@
     '<path class="nl c" d="M380 760C700 610 980 600 1320 500"/><path class="nl d" d="M760 760C930 700 1120 690 1320 640"/>' +
     '<path class="np a" d="M-40 150C140 120 230 30 330 -20"/><path class="np b" d="M-40 560C260 420 620 250 1320 40"/>' +
     '<path class="np c" d="M380 760C700 610 980 600 1320 500"/><path class="np d" d="M760 760C930 700 1120 690 1320 640"/></svg>';
-  var ROT = 6;   /* themes in the hourly rotation; the newest one is seen only with ?theme= until Omid approves it */
+  var ROT = 7;   /* themes in the hourly rotation (navy and neon joined it with Omid's yes, Dec 20) */
   function hexRgb(h) { var n = parseInt(h.slice(1), 16); return (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255); }
   var THI = -1, THF = Q.get('theme') != null ? +Q.get('theme') : null;
-  function themeNow() { if (THF != null && isFinite(THF)) return ((THF % THEMES.length) + THEMES.length) % THEMES.length; var t = Date.now() / 36e5; return (Math.floor(t / 4) + Math.floor(t / 24)) % ROT; }
+  function themeNow() { if (THF != null && isFinite(THF)) return ((THF % THEMES.length) + THEMES.length) % THEMES.length; var t = Date.now() / 36e5; return Math.floor(t / 4) % ROT; }   /* 6 four-hour slots a day and 7 themes: each day starts one theme on, so every theme gets every hour of the day in turn */
   function theme(force) {
     var i = themeNow(); if (i === THI && !force) return; THI = i; var t = THEMES[i], r = de.style;
     r.setProperty('--h1', t.h[0]); r.setProperty('--h2', t.h[1]); r.setProperty('--h3', t.h[2]); r.setProperty('--h4', t.h[3]); r.setProperty('--h5', t.h[4]);
