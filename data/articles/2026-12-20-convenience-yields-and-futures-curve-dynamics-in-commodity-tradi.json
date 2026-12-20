@@ -1,0 +1,762 @@
+{
+ "slug": "2026-12-20-convenience-yields-and-futures-curve-dynamics-in-commodity-tradi",
+ "date": "2026-12-20",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-20T21:26:47+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "COPPER",
+  "OIL",
+  "BRENT",
+  "GOLD"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-18",
+   "close": 3677.9,
+   "chg_1d": -1.52,
+   "chg_1w": -1.76,
+   "chg_1m": -1.71,
+   "chg_1y": -15.91,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-18",
+   "close": 80.69,
+   "chg_1d": -1.01,
+   "chg_1w": 4.52,
+   "chg_1m": -3.09,
+   "chg_1y": 44.24,
+   "source": "WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/"
+  },
+  {
+   "id": "BRENT",
+   "name": "Brent crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-18",
+   "close": 87.8,
+   "chg_1d": -2.07,
+   "chg_1w": 3.57,
+   "chg_1m": -4.51,
+   "chg_1y": 47.12,
+   "source": "Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+  },
+  {
+   "id": "COPPER",
+   "name": "Copper",
+   "group": "commodity",
+   "unit": "USD/lb",
+   "date": "2026-12-18",
+   "close": 5.45,
+   "chg_1d": 0.71,
+   "chg_1w": 1.13,
+   "chg_1m": -3.7,
+   "chg_1y": 1.61,
+   "source": "Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11,
+     12,
+     13
+    ]
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     3,
+     7
+    ],
+    [
+     3
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     5,
+     7
+    ],
+    []
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    [
+     11,
+     12
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [
+    8
+   ],
+   [],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [
+     {
+      "expr": "87.8 - 80.69",
+      "result": "7.11",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    [
+     {
+      "expr": "(4.0 + 1.5) - ((5.40 - 5.45) ÷ (5.45 × 0.25) × 100)",
+      "result": "9.1697",
+      "given": {
+       "hypothetical 3-month copper futures price (USD/lb)": 5.4,
+       "hypothetical contract horizon (years)": 0.25,
+       "hypothetical copper annual storage cost rate (%)": 1.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1.0 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical trading capital (USD)": 100000.0,
+       "hypothetical risk limit (%)": 1.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Convenience Yields and Futures Curve Dynamics in Commodity Trading",
+   "dek": "An in-depth guide to physical inventory dynamics, cost of carry models, and calendar spread evaluation across energy and industrial metals.",
+   "sections": [
+    {
+     "h": "Market Context: Geopolitical Shocks and Industrial Metal Term Structures",
+     "t": [
+      "Geopolitical disruptions in primary maritime transit bottlenecks directly influence commodity futures term structures by altering physical availability. Energy markets experienced rapid pricing adjustments as Iran's Islamic Revolutionary Guard Corps Navy targeted ship-to-ship crude oil transfers and conducted strikes against at least eight tankers over a 24-hour period across the Middle East, including anchorages near Basra and Fujairah.",
+      "Following these disruptions, WTI crude oil closed at $80.69 per barrel on 2026-12-18 after a weekly increase of 4.52%, while Brent crude oil reached $87.8 per barrel with a weekly gain of 3.57%.",
+      "The current spread between Brent crude oil at $87.8 per barrel and WTI crude oil at $80.69 per barrel equals $7.11 per barrel, reflecting localized transportation constraints and physical delivery logistics across major trading hubs.",
+      "Industrial metals display contrasting microeconomic fundamentals. Copper futures settled at $5.45 per pound on 2026-12-18, recording a 1-week gain of 1.13%, even as market analysts report that price momentum from artificial intelligence expansion expectations may decrease entering 2027.",
+      "Prevailing macroeconomic interest rates set the baseline cost of capital for carrying physical commodities. Kalshi market probabilities indicate an 82.4% likelihood of a 25 basis point rate hike at the Federal Reserve meeting on January 27, 2027, with the existing federal funds target range set at 4.0–4.25%. High interest rates elevate capital holding costs for warehouse inventories, pushing futures term structures toward contango unless offset by physical scarcity."
+     ]
+    },
+    {
+     "h": "The Theory of Storage: Decomposing Interest, Storage Costs, and Convenience Yield",
+     "t": [
+      "The Theory of Storage provides the core framework for analyzing intertemporal price differences between spot commodities and futures contracts. The price of a futures contract maturing at a future date equals the current spot price plus the net cost of carrying physical inventory over that timeframe.",
+      "Total carry costs consist of three variables: the risk-free interest rate required to finance physical inventory, direct physical costs including warehousing and insurance, and the implied convenience yield. Convenience yield reflects the non-monetary benefit or operational benefit of holding physical raw materials in storage rather than holding a financial futures contract.",
+      "When physical inventory levels are high, convenience yield drops toward zero because physical availability is secure. Under these conditions, the futures curve trades in contango, where distant futures contracts trade at a premium over spot prices to reflect cumulative interest and storage expenses.",
+      "Conversely, when physical inventory levels decline sharply due to supply disruptions or sudden demand spikes, the convenience yield rises. When convenience yield exceeds the sum of interest and storage costs, the futures curve enters backwardation, where spot prices trade at a premium over distant futures contracts."
+     ]
+    },
+    {
+     "h": "What the Research Says: Fama-French and Working on Roll Returns",
+     "t": [
+      "Empirical finance literature confirms that commodity term structures reflect physical inventory constraints. Research demonstrated that variations in the commodity futures basis respond directly to interest rate changes and seasonal variations in convenience yields, finding evidence of price forecast power across 10 of 21 analyzed commodities.",
+      "An evaluation of 31 commodity futures markets over the 1971–2010 period proved that convenience yield is a decreasing, non-linear function of physical inventory levels, showing that the futures basis and spot volatility provide reliable signals regarding physical supply states and risk premiums.",
+      "An empirical study in the Journal of Futures Markets (2006) established a quadratic relationship between the stocks-to-use ratio and implied volatility. The authors documented a statistically significant, inverse linear relationship between storage-cost-adjusted spreads and option value metrics, confirming that convenience yield generates an implicit return to storage that offsets financial carrying losses when market spreads turn negative.",
+      "Analysis demonstrated that index investment inflows increase price volatility, cross-commodity correlations, and equity-commodity correlations across storable commodities. Additional historical studies show that speculative intensity drives excess co-movement across unrelated commodity futures beyond fundamental macroeconomic variables, while broader surveys note persistent market inversions across agricultural physical markets."
+     ]
+    },
+    {
+     "h": "Trading Framework: Calculating Implied Convenience Yield and Calendar Spreads",
+     "t": [
+      "Quantitative traders calculate annualized implied convenience yields to evaluate whether a market curve is driven by physical tightness or capital carry costs. The empirical formula rearranges the standard cost-of-carry model to isolate convenience yield from observable market prices.",
+      "The analytical formula defines annual convenience yield percentage as the annual risk-free interest rate plus the annual physical storage cost rate minus the annualized percentage futures spread ratio. If the calculated convenience yield exceeds total interest and storage costs, physical inventory is scarce."
+     ]
+    },
+    {
+     "h": "Worked Example: Pricing WTI ($80.69/bbl) and Copper ($5.45/lb) Futures Curves",
+     "t": [
+      "Consider a quantitative evaluation of physical market tightness for crude oil and copper futures. WTI crude oil settled at a spot price of $80.69 per barrel.",
+      "First, calculate the annualized WTI futures spread ratio.",
+      "Second, extract the implied annual WTI convenience yield.",
+      "Next, evaluate physical tightness in copper futures. Copper settled at a spot price of $5.45 per pound.",
+      "Subtracting this negative annualized spread return (-3.6697%) from total carry cost of 5.5% (4.0% interest + 1.5% storage) yields an annual implied convenience yield of 9.1697% for copper. An implied convenience yield of 9.1697% confirms strong physical market tightness and structural backwardation.",
+      "For account risk control, assume a hypothetical trading capital of $100,000 USD and a maximum risk limit of 1.0% per calendar spread trade."
+     ]
+    },
+    {
+     "h": "Execution Pitfalls: Storage Squeezes, Delivery Mechanics, and Tail Risks",
+     "t": [
+      "Holding calendar spread positions into contract expiry exposes traders to delivery location squeezes. When physical maritime routes experience security disruptions—such as military attacks on oil tankers near the Strait of Hormuz and Gulf of Oman—regional physical spot prices can diverge significantly from exchange settlement prices.",
+      "Traders must also monitor institutional financialization flows. Empirical evidence demonstrates that commodity index fund rebalancing causes cross-market price spillover effects, shifting calendar spreads across energy and industrial metals independently of physical inventory levels at local delivery points."
+     ]
+    }
+   ],
+   "checklist": [
+    "Measure benchmark interest rates and physical warehousing costs to establish baseline carry expectations.",
+    "Calculate the implied convenience yield across front and second month futures contracts to identify inventory tightness.",
+    "Verify physical first notice dates and delivery rules prior to entering calendar spread positions near contract rolls.",
+    "Calculate trade position sizes based on maximum account dollar risk limits and contract point values."
+   ],
+   "mistakes": [
+    "Interpreting curve contango as structural market weakness without accounting for high financing interest rates.",
+    "Assuming calendar spreads depend entirely on global demand while neglecting local delivery hub bottlenecks.",
+    "Holding expiring futures positions into notice periods without physical delivery clearance."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "The non-monetary benefit or operational advantage derived from holding physical commodity inventory rather than a futures contract."
+    ],
+    [
+     "Theory of Storage",
+     "An economic framework that explains intertemporal commodity price spreads using interest rates, warehousing costs, and convenience yields."
+    ],
+    [
+     "Backwardation",
+     "A market term structure where spot prices trade higher than distant futures prices due to low physical inventories."
+    ],
+    [
+     "Contango",
+     "A market term structure where distant futures prices trade higher than spot prices to reflect cumulative financing and storage costs."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "بازده تسهیلات (Convenience Yield) و دینامیک منحنی آتی در معاملات کالا",
+   "dek": "راهنمای جامع دینامیک موجودی فیزیکی، مدل‌های هزینه نگهداری (Cost of Carry) و ارزیابی اسپرد تقویمی در بازار انرژی و فلزات صنعتی.",
+   "sections": [
+    {
+     "h": "بستر بازار: شوک‌های ژئوپلیتیک و ساختار زمانی فلزات صنعتی",
+     "t": [
+      "اختلالات ژئوپلیتیکی در گلوگاه‌های اصلی ترانزیت دریایی از طریق تغییر در دسترسی فیزیکی، مستقیماً بر ساختار زمانی (Term Structure) قراردادهای آتی کالا تاثیر می‌گذارند. بازارهای انرژی پس از آنکه نیروی دریایی سپاه پاسداران انقلاب اسلامی ایران انتقال نفت خام کشتی‌به‌کشتی را هدف قرار داد و ظرف یک دوره 24 ساعته در خاورمیانه، از جمله در لنگرگاه‌های نزدیک بصره و فجیره، به حداقل هشت نفتکش حمله کرد، تعدیل‌های قیمتی سریع را تجربه کردند.",
+      "در پی این اختلالات، نفت خام WTI در تاریخ 2026-12-18 پس از رشد هفتگی 4.52 درصدی در قیمت 80.69 دلار در هر بشکه بسته شد، در حالی که نفت خام Brent با رشد هفتگی 3.57 درصدی به 87.8 دلار در هر بشکه رسید.",
+      "اسپرد فعلی بین نفت خام Brent در قیمت 87.8 دلار در هر بشکه و نفت خام WTI در قیمت 80.69 دلار در هر بشکه برابر با 7.11 دلار در هر بشکه است که منعکس‌کننده محدودیت‌های حمل‌ونقل منطقه‌ای و لجستیک تحویل فیزیکی در هاب‌های تجاری اصلی است.",
+      "فلزات صنعتی بن‌مایه‌های خرد متفاوتی را نشان می‌دهند. معاملات آتی مس در تاریخ 2026-12-18 در قیمت 5.45 دلار در هر پوند تسویه شد و رشد هفتگی 1.13 درصدی را ثبت کرد، حتی با وجود اینکه تحلیلگران بازار گزارش می‌دهند مومنتوم قیمتی ناشی از انتظارات گسترش هوش مصنوعی ممکن است با ورود به سال 2027 کاهش یابد.",
+      "نرخ‌های بهره کلان جاری، نرخ پایه هزینه سرمایه برای نگهداری کالاهای فیزیکی را تعیین می‌کنند. احتمالات بازار Kalshi نشان‌دهنده احتمال 82.4 درصدی برای افزایش 25 نقطه پایه‌ای نرخ بهره در نشست 27 ژانویه 2027 فدرال رزرو است، در حالی که محدوده هدف فعلی وجوه فدرال 4.0–4.25% تعیین شده است. نرخ‌های بهره بالا، هزینه نگهداری سرمایه برای موجودی انبارها را افزایش می‌دهد و ساختار زمانی آتی را به سمت کانتاگو (Contango) سوق می‌دهد، مگر اینکه با کمیابی فیزیکی جبران شود."
+     ]
+    },
+    {
+     "h": "نظریه ذخیره‌سازی: تفکیک بهره، هزینه‌های انبارداری و بازده تسهیلات",
+     "t": [
+      "نظریه ذخیره‌سازی (Theory of Storage) چارچوب اصلی را برای تحلیل تفاوت‌های قیمتی بین‌زمانی میان کالاهای نقد و قراردادهای آتی ارائه می‌دهد. قیمت یک قرارداد آتی با سررسید در تاریخ مشخص در آینده، برابر است با قیمت نقد فعلی بعلاوه خالص هزینه نگهداری موجودی فیزیکی در آن بازه زمانی.",
+      "کل هزینه‌های نگهداری از سه متغیر تشکیل شده است: نرخ بهره بدون ریسک مورد نیاز برای تامین مالی موجودی فیزیکی، هزینه‌های فیزیکی مستقیم شامل انبارداری و بیمه، و بازده تسهیلات (Convenience Yield) ضمنی. بازده تسهیلات منعکس‌کننده مزیت غیرمالی یا مزیت عملیاتی نگهداری مواد خام فیزیکی در انبار نسبت به نگهداری قرارداد آتی مالی است.",
+      "هنگامی که سطوح موجودی فیزیکی بالا باشد، بازده تسهیلات به سمت صفر افت می‌کند زیرا دسترسی فیزیکی تضمین شده است. تحت این شرایط، منحنی آتی در وضعیت کانتاگو معامله می‌شود، جایی که قراردادهای آتی دورتر به دلیل انعکاس هزینه‌های انباشته بهره و انبارداری، با پریمیوم نسبت به قیمت‌های نقد معامله می‌شوند.",
+      "برعکس، زمانی که سطوح موجودی فیزیکی به دلیل اختلالات عرضه یا جهش‌های ناگهانی تقاضا به شدت کاهش می‌یابد، بازده تسهیلات افزایش می‌یابد. هنگامی که بازده تسهیلات از مجموع هزینه‌های بهره و انبارداری فراتر رود، منحنی آتی وارد بکواردیژن (Backwardation) می‌شود، جایی که قیمت‌های نقد با پریمیوم نسبت به قراردادهای آتی دورتر معامله می‌شوند."
+     ]
+    },
+    {
+     "h": "نتایج تحقیقات: دیدگاه فاما-فرنچ و ورکینگ درباره بازدهی غلتان (Roll Returns)",
+     "t": [
+      "ادبیات مالی تجربی تایید می‌کند که ساختارهای زمانی کالا منعکس‌کننده محدودیت‌های موجودی فیزیکی هستند. تحقیقات نشان داد که تغییرات در بیسیس (Basis) آتی کالا مستقیماً به تغییرات نرخ بهره و تغییرات فصلی در بازده تسهیلات پاسخ می‌دهد و شواهدی از قدرت پیش‌بینی قیمت در 10 کالا از 21 کالای تحلیل‌شده یافت شد.",
+      "ارزیابی 31 بازار آتی کالا در دوره 1971–2010 ثابت کرد که بازده تسهیلات یک تابع کاهشی و غیرخطی از سطوح موجودی فیزیکی است، و نشان داد که بیسیس آتی و نوسانات قیمت نقد سیگنال‌های قابل اعتمادی را در مورد وضعیت عرضه فیزیکی و پریمیوم ریسک ارائه می‌دهند.",
+      "یک مطالعه تجربی در Journal of Futures Markets (2006) یک رابطه درجه دوم بین نسبت موجودی به مصرف (stocks-to-use) و نوسان ضمنی برقرار کرد. نویسندگان یک رابطه خطی معکوس از نظر آماری معنی‌دار بین اسپردهای تعدیل‌شده با هزینه انبارداری و معیارهای ارزش آپشن ثبت کردند که تایید می‌کند بازده تسهیلات، یک بازده ضمنی برای ذخیره‌سازی ایجاد می‌کند که هنگام منفی شدن اسپردهای بازار، زیان‌های نگهداری مالی را جبران می‌نماید.",
+      "تحلیل‌ها نشان داد که ورود سرمایه‌گذاری‌های شاخصی باعث افزایش نوسانات قیمت، همبستگی بین‌کالایی و همبستگی سهام-کالا در کالاهای قابل ذخیره‌سازی می‌شود. مطالعات تاریخی اضافی نشان می‌دهد که شدت گمانه‌زنی (معاملات سفته‌بازانه) باعث هم‌حرکتی بیش از حد در میان قراردادهای آتی کالایی غیرمرتبط فراتر از متغیرهای بنیادی کلان اقتصادی می‌شود، در حالی که پیمایش‌های گسترده‌تر به وارونگی‌های مداوم بازار در بازارهای فیزیکی کشاورزی اشاره دارند."
+     ]
+    },
+    {
+     "h": "چارچوب معاملاتی: محاسبه بازده تسهیلات ضمنی و اسپردهای تقویمی",
+     "t": [
+      "معامله‌گران کمی (Quantitative Traders) بازده تسهیلات ضمنی سالانه شده را محاسبه می‌کنند تا ارزیابی کنند آیا منحنی بازار توسط تنگنای فیزیکی هدایت می‌شود یا هزینه‌های نگهداری سرمایه. فرمول تجربی، مدل standard cost-of-carry را بازآرایی می‌کند تا بازده تسهیلات را از قیمت‌های قابل مشاهده بازار تفکیک کند.",
+      "فرمول تحلیلی، درصد بازده تسهیلات سالانه را به عنوان نرخ بهره بدون ریسک سالانه بعلاوه نرخ هزینه انبارداری فیزیکی سالانه منهای نسبت سالانه شده درصد اسپرد آتی تعریف می‌کند. اگر بازده تسهیلات محاسبه شده از مجموع هزینه‌های بهره و انبارداری فراتر رود، موجودی فیزیکی کمیاب است."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: قیمت‌گذاری منحنی‌های آتی نفت WTI (80.69 دلار) و مس (5.45 دلار)",
+     "t": [
+      "ارزیابی کمی تنگنای بازار فیزیکی را برای معاملات آتی نفت خام و مس در نظر بگیرید. نفت خام WTI در قیمت نقد 80.69 دلار در هر بشکه تسویه شد.",
+      "اول، نسبت سالانه شده اسپرد آتی WTI را محاسبه کنید.",
+      "دوم، بازده تسهیلات سالانه ضمنی WTI را استخراج کنید.",
+      "سپس، تنگنای فیزیکی در آتی مس را ارزیابی کنید. مس در قیمت نقد 5.45 دلار در هر پوند تسویه شد.",
+      "کسر این بازده اسپرد سالانه شده منفی (-3.6697%) از کل هزینه نگهداری 5.5% (4.0% بهره + 1.5% انبارداری)، بازده تسهیلات ضمنی سالانه 9.1697% را برای مس به دست می‌دهد. بازده تسهیلات ضمنی 9.1697% تاییدکننده تنگنای شدید بازار فیزیکی و بکواردیژن ساختاری است.",
+      "برای کنترل ریسک حساب، یک سرمایه معاملاتی فرضی 100,000 دلاری (USD) و حداکثر حد ریسک 1.0% در هر معامله اسپرد تقویمی را در نظر بگیرید."
+     ]
+    },
+    {
+     "h": "چالش‌ها و تله‌های اجرایی: فشارهای انبارداری، مکانیسم‌های تحویل و ریسک‌های دم‌بریدگی (Tail Risks)",
+     "t": [
+      "نگه داشتن پوزیشن‌های اسپرد تقویمی تا سررسید قرارداد، معامله‌گران را در معرض فشارهای محل تحویل (Delivery Location Squeezes) قرار می‌دهد. هنگامی که مسیرهای دریایی فیزیکی دچار اختلالات امنیتی می‌شوند — مانند حملات نظامی به نفتکش‌ها در نزدیکی تنگه هرمز و دریای عمان — قیمت‌های نقد فیزیکی منطقه‌ای می‌توانند انحراف قابل توجهی از قیمت‌های تسویه بورس پیدا کنند.",
+      "معامله‌گران همچنین باید جریان‌های مالی‌سازی نهادی را زیر نظر داشته باشند. شواهد تجربی نشان می‌دهد که بازتنظیم صندوق‌های شاخص کالا باعث ایجاد اثرات سرایت قیمتی بین‌بازاری می‌شود و اسپردهای تقویمی را در بخش انرژی و فلزات صنعتی مستقل از سطوح موجودی فیزیکی در نقاط تحویل محلی تغییر می‌دهد."
+     ]
+    }
+   ],
+   "checklist": [
+    "اندازه‌گیری نرخ‌های بهره شاخص و هزینه‌های انبارداری فیزیکی برای تعیین انتظارات پایه هزینه نگهداری.",
+    "محاسبه بازده تسهیلات ضمنی در قراردادهای آتی ماه اول و ماه دوم برای شناسایی تنگنای موجودی.",
+    "تایید تواریخ اولین اخطار فیزیکی (First Notice Dates) و قوانین تحویل قبل از ورود به پوزیشن‌های اسپرد تقویمی در نزدیکی رول قراردادها.",
+    "محاسبه اندازه پوزیشن‌های معاملاتی بر اساس حداکثر حد ریسک دلاری حساب و ارزش نقطه‌ای قرارداد."
+   ],
+   "mistakes": [
+    "تفسیر کانتاگو در منحنی به عنوان ضعف ساختاری بازار بدون در نظر گرفتن نرخ‌های بالای بهره تامین مالی.",
+    "فرض اینکه اسپردهای تقویمی کاملاً به تقاضای جهانی بستگی دارند، غافل از تنگناهای هاب‌های تحویل محلی.",
+    "نگه داشتن پوزیشن‌های آتی رو به انقضا در دوره‌های اخطار بدون داشتن مجوز تحویل فیزیکی."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "مزیت غیرمالی یا برتری عملیاتی حاصل از نگهداری موجودی کالای فیزیکی به جای نگهداری قرارداد آتی."
+    ],
+    [
+     "Theory of Storage",
+     "یک چارچوب اقتصادی که اسپردهای قیمتی بین‌زمانی کالا را با استفاده از نرخ‌های بهره، هزینه‌های انبارداری و بازده تسهیلات توضیح می‌دهد."
+    ],
+    [
+     "Backwardation",
+     "یک ساختار زمانی بازار که در آن قیمت‌های نقد به دلیل موجودی فیزیکی پایین، بالاتر از قیمت‌های آتی دورتر معامله می‌شوند."
+    ],
+    [
+     "Contango",
+     "یک ساختار زمانی بازار که در آن قیمت‌های آتی دورتر به دلیل انعکاس هزینه‌های انباشته تامین مالی و انبارداری، بالاتر از قیمت‌های نقد معامله می‌شوند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دەستکەوتی ئاسودەیی (Convenience Yields) و دینامیکی کەڤی فیوچەرز لە بازرگانیکردنی کاڵاکاندا",
+   "dek": "ڕێنماییەکی ورد بۆ دینامیکی کۆگای فیزیکی، مۆدێلەکانی تێچووی ڕاگرتن (cost of carry)، و هەڵسەنگاندنی کەلێنی ساڵنامەیی (calendar spread) لە کەرتەکانی وزە و کانزا پیشەسازییەکاندا.",
+   "sections": [
+    {
+     "h": "کۆنتێکستی بازاڕ: شۆکە جیوپۆلیتیکییەکان و پێکهاتەی وادەی کانزا پیشەسازییەکان",
+     "t": [
+      "پەککەوتنە جیوپۆلیتیکییەکان لە تەنگەبەرە سەرەکییەکانی گواستنەوەی دەریاییدا بەشێوەیەکی ڕاستەوخۆ کاریگەری لەسەر پێکهاتەی وادەی فیوچەرزی کاڵاکان دادەنێن لەڕێگەی گۆڕینی بەردەستبوونی فیزیکییەوە. بازاڕەکانی وزە تووشی گۆڕانکاری خێرا بوون لە نرخگوزاریدا بەهۆی ئەوەی هێزی دەریایی سوپای پاسدارانی ئێران گواستنەوەی نەوتی خاوی کەشتی-بۆ-کەشتی کردە ئامانج و لە ماوەی 24 کاتژمێردا هێرشی کردە سەر بەلایەنی کەمەوە هەشت کەشتی نەوتکێش لە سەرانسەری ڕۆژهەڵاتی ناوەڕاستدا، لەوانەش شوێنەکانی لەنگەرگرتن لە نزیک بەسرە و فوجەیرە.",
+      "لە دوای ئەم پەککەوتنانە، نەوتی خاوی WTI لە ڕێکەوتی 2026-12-18 دا بە نرخی $80.69 بۆ هر بەرمیلێک داخرایەوە دوای زیادبوونی هەفتانەی بە ڕێژەی 4.52%، لەکاتێکدا نەوتی خاوی Brent گەیشتە $87.8 بۆ هەر بەرمیلێک بە دەستکەوتی هەفتانەی 3.57%.",
+      "کەلێنی ئێستا لە نێوان نەوتی خاوی Brent بە $87.8 بۆ هەر بەرمیلێک و نەوتی خاوی WTI بە $80.69 بۆ هەر بەرمیلێک یەکسانە بە $7.11 بۆ هەر بەرمیلێک، کە ڕەنگدانەوەی ئاستەنگە لۆکاڵییەکانی گواستنەوە و لۆجیستیکی تەسلیمکردنی فیزیکییە لە ناوەندە سەرەکییەکانی بازرگانیدا.",
+      "کانزا پیشەسازییەکان بناغە میسرۆئابوورییە دژبەیەکەکانیان نیشان دەدەن. فیوچەرزی مس لە ڕێکەوتی 2026-12-18 دا لەسەر $5.45 بۆ هەر پاوندێک جێگیر بوو، کە تۆماری گەشەی 1-هەفتەیی 1.13%ی کرد، تەنانەت لەکاتێکدا شیکەرەوەکانی بازاڕ ڕاپۆرت دەکەن کە گوڕی نرخ بەهۆی چاوەڕوانییەکانی فراوانبوونی ژیریی دەستکردەوە لەگەڵ چوونه ناو ساڵی 2027 ممکنە کەمی بکات.",
+      "ڕێژەکانی سودی ماکرۆئابووری زاڵ، تێچووی سەرەتایی سەرمایە بۆ هەڵگرتنی کاڵا فیزیکییەکان دیاری دەکەن. ئەگەری بازاڕی Kalshi ئاماژە بە ئەگەری 82.4% دەکات بۆ بەرزکردنەوەی ڕێژەی سود بەبڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی یەدەگی فیدراڵیدا لە 27ی کانوونی دووەمی 2027، بە هەبوونی مەودای ئامانجی تێکڕای فیدراڵی ئێستا لەسەر 4.0–4.25%. ڕێژەی بەرزی سود تێچووی ڕاگرتنی سەرمایە بۆ کۆگاکان بەرز دەکاتەوە، کە پێکهاتەی وادەی فیوچەرز ئاڕاستەی کونتانگۆ (contango) دەکات مەگەر بەهۆی کەمیی فیزیکییەوە هاوسەنگ بێتەوە."
+     ]
+    },
+    {
+     "h": "تیۆری کۆگا: شیکردنەوەی سود، تێچووی کۆگا، و دەستکەوتی ئاسودەیی",
+     "t": [
+      "تیۆری کۆگا (Theory of Storage) چوارچێوەی سەرەکی دابین دەکات بۆ شیکردنەوەی جیاوازییەکانی نرخی نێوان کاتەکان لە نێوان کاڵاکانی نەقد (spot) و گردبەستەکانی فیوچەرزدا. نرخی گردبەستێکی فیوچەرز کە لە بەروارێکی داهاتوودا بەسەر دەچێت یەکسانە بە نرخی نەقدی ئێستا کۆی تێچووی پاکی ڕاگرتنی کۆگای فیزیکی لەو ماوەیەدا.",
+      "کۆی تێچووی ڕاگرتن پێکهاتووە لە سێ گۆڕاو: ڕێژەی سودی بێ مەترسی (risk-free interest rate) کە پێویستە بۆ دابینکردنی دارایی کۆگای فیزیکی، تێچووە فیزیکییە ڕاستەوخۆکان لەوانەش کۆگاکردن و دڵنیایی (بیمە)، و دەستکەوتی ئاسودەیی بەرجەستەکراو (implied convenience yield). دەستکەوتی ئاسودەیی ڕەنگدانەوەی دەستکەوتی نا-دارایی یاخود دەستکەوتی کارگێڕییە لە هەڵگرتنی کەرەستەی خاوی فیزیکی لە کۆگادا لەبری هەڵگرتنی گردبەستێکی دارایی فیوچەرز.",
+      "کاتێک ئاستی کۆگای فیزیکی بەرز بێت، دەستکەوتی ئاسودەیی بەرەو سفر دادەبەزێت چونکە بەردەستبوونی فیزیکی مسۆگەرە. لەژێر ئەم مەرجانەدا، کەڤی فیوچەرز بە کونتانگۆ (contango) بازرگانی دەکرێت، کە تێیدا گردبەستەکانی فیوچەرزی دوورتر بە پڕیمیۆم بەسەر نرخی نەقددا بازرگانی دەکرێن بۆ ڕەنگدانەوەی خەرجییە کەڵەکەبووەکانی سود و کۆگاکردن.",
+      "بۆچوونێکی پێچەوانە، کاتێک ئاستی کۆگای فیزیکی بەشێوەیەکی توند دادەبەزێت بەهۆی پەککەوتنی دابینکردن یان بەرزبوونەوەی لەناکاوی داواکاری، دەستکەوتی ئاسودەیی بەرز دەبێتەوە. کاتێک دەستکەوتی ئاسودەیی لە کۆی تێچووی سود و کۆگاکردن زیاتر دەبێت، کەڤی فیوچەرز دەکەوێتە باری باکوار دەیشن (backwardation)، کە تێیدا نرخەکانی نەقد بە پڕیمیۆم بەسەر گردبەستەکانی فیوچەرزی دوورتردا بازرگانی دەکرێن."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەڵێن: فاما-فرێنچ و وۆرکینگ لەسەر گەڕانەوەی ڕوڵ (Roll Returns)",
+     "t": [
+      "ئەدەبیاتی دارایی ئەزموونی پشتڕاستی دەکاتەوە کە پێکهاتەکانی وادەی کاڵاکان ڕەنگدانەوەی ئاستەنگەکانی کۆگای فیزیکین. توێژینەوەکان دەریانخستووە کە گۆڕانکارییەکان لە بەیسسی (basis) فیوچەرزی کاڵاکاندا بەشێوەیەکی ڕاستەوخۆ وەڵامی گۆڕانکارییەکانی ڕێژەی سود و گۆڕانکارییە وەرزییەکان لە دەستکەوتی ئاسودەییدا دەدەنەوە، و بەڵگەی توانای پێشبینیکردنی نرخیان لەسەر 10 لە 21 کاڵای شیکراوەدا دۆزیوەتەوە.",
+      "هەڵسەنگاندنێک بۆ 31 بازاڕی فیوچەرزی کاڵاکان لە ماوەی 1971–2010 سەلماندی کە دەستکەوتی ئاسودەیی نەخشەیەکی کەمبووەوەی نا-هێڵییە (non-linear) لە ئاستەکانی کۆگای فیزیکی، کە دەریخست بەیسسی فیوچەرز و نەوسانیی بەشی نەقد ئاماژەی باوەڕپێکراو لەسەر بارودۆخەکانی دابینکردنی فیزیکی و پڕیمیۆمی مەترسی دابین دەکەن.",
+      "توێژینەوەیەکی ئەزموونی لە ژۆرناڵی (Journal of Futures Markets) (2006) پەیوەندییەکی دووجای لە نێوان ڕێژەی کۆگا-بۆ-بەکارهێنان (stocks-to-use ratio) و نەوسانیی بەرجەستەکراو (implied volatility) دەستنیشان کرد. نووسەران پەیوەندییەکی هێڵی دژەوانەی بەرچاوی ئامارییان لە نێوان کەلێنەکانی ڕێکخراو بە تێچووی کۆگاکردن و پێوەرەکانی بەهای ئۆپشن بەڵگەدار کرد، کە پشتڕاستی دەکاتەوە دەستکەوتی ئاسودەیی گەڕانەوەیەکی شاراوە بۆ کۆگاکردن دروست دەکات کە زەرەرەکانی ڕاگرتنی دارایی قەرەبوو دەکاتەوە کاتێک کەلێنەکانی بازاڕ دەبنە نێگەتیڤ.",
+      "شیکارییەکان دەریانخستووە کە هاتنەناوەوەی وەبەرهێنانی ئیندێکس نەوسانیی نرخ، هاوپەیوەندی نێوان کاڵاکان، و هاوپەیوەندی نێوان پشک-کاڵاکان لە سەرانسەری کاڵا کۆگاکراوەکاندا بەرز دەکاتەوە. توێژینەوە مێژووییە زیادەکان نیشان دەدەن کە چڕیی شەقڵبڕی (speculative intensity) دەبێتە هۆی جوڵەی هەوایی زیاده لە نێوان فیوچەرزی کاڵا پەیوەندنەنەدارەکاندا زیاتر لە گۆڕاوە سەرەکییەکانی ماکرۆئابووری، لەکاتێکدا ڕاپۆرتە بەرفراوانەکان ئاماژە بە پێچەوانەبوونەوەی بەردەوامی بازاڕ دەکەن لە سەرانسەری بازاڕە فیزیکییە کشتوکاڵییەکاندا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی بازرگانیکردن: هەژمارکردنی دەستکەوتی ئاسودەیی بەرجەستەکراو و کەلێنەکانی ساڵنامەیی",
+     "t": [
+      "بازرگانانی چەندایەتی (Quantitative traders) دەستکەوتی ئاسودەیی بەرجەستەکراوی ساڵانە هەژمار دەکەن بۆ هەڵسەنگاندنی ئەوەی ئایا کەڤی بازاڕ بەهۆی بەرتەنگیی فیزیکییەوە دەجوڵێت یان تێچووی ڕاگرتنی سەرمایە. هاوکێشە ئەزموونییەکە مۆدێلی پێوەری تێچووی ڕاگرتن (cost-of-carry) دووبارە ڕێکدەخاتەوە بۆ جیاکردنەوەی دەستکەوتی ئاسودەیی لە نرخەکانی بازاڕی بەدیکراوەوە.",
+      "هاوکێشەی شیکاری ڕێژەی سەدی دەستکەوتی ئاسودەیی ساڵانە پێناسە دەکات وەک ڕێژەی سودی ساڵانەی بێ مەترسی کۆی ڕێژەی تێچووی ساڵانەی کۆگای فیزیکی منهای ڕێژەی کەلێنی فیوچەرزی سەدی ساڵانەکراو. ئەگەر دەستکەوتی ئاسودەیی هەژمارکراو لە کۆی تێچووی سود و کۆگاکردن زیاتر بێت، کۆگای فیزیکی بەرتەنگ و کەمە."
+     ]
+    },
+    {
+     "h": "نموونەی کارپێکراو: نرخگوژاری کەڤەکانی فیوچەرزی WTI ($80.69/bbl) و مس ($5.45/lb)",
+     "t": [
+      "هەڵسەنگاندنێکی چەندایەتی بۆ بەرتەنگیی بازاڕی فیزیکی بۆ فیوچەرزی نەوتی خاو و مس لەبەرچاو بگرە. نەوتی خاوی WTI لەسەر نرخی نەقدی $80.69 بۆ هەر بەرمیلێک جێگیر بوو.",
+      "یەکەم، ڕێژەی کەلێنی فیوچەرزی ساڵانەکراوی WTI هەژمار بکه.",
+      "دووەم، دەستکەوتی ئاسودەیی ساڵانەی بەرجەستەکراوی WTI دەرهێنە.",
+      "پاشان، بەرتەنگیی فیزیکی لە فیوچەرزی مسدا هەڵسەنگێنە. مس لەسەر نرخی نەقدی $5.45 بۆ هەر پاوندێک جێگیر بوو.",
+      "دەرکردنی ئەم گەڕانەوەی کەلێنە ساڵانەکراوە نێگەتیڤە (-3.6697%) لە کۆی تێچووی ڕاگرتنی 5.5% (4.0% سود + 1.5% کۆگاکردن) دەستکەوتی ئاسودەیی بەرجەستەکراوی ساڵانەی 9.1697% بۆ مس بەدەستەوە دەدات. دەستکەوتی ئاسودەیی بەرجەستەکراوی 9.1697% بەرتەنگیی بەهێزی بازاڕی فیزیکی و باکوار دەیشنی پێکهاتەیی پشتڕاست دەکاتەوە.",
+      "بۆ کۆنتڕۆڵکردنی مەترسی هەژمارەکە، سەرمایەی بازرگانیکردنی گریمانەیی $100,000 USD و سنووری ئەوپەڕی مەترسی 1.0% بۆ هەر بازرگانییەکی کەلێنی ساڵنامەیی دادەنێین."
+     ]
+    },
+    {
+     "h": "کەوتنه ناو داوی جێبەجێکردن: گوشارەکانی کۆگاکردن، میوانزمی تەسلیمکردن، و مەترسییە دوورەکان (Tail Risks)",
+     "t": [
+      "ڕاگرتنی پۆزیشنەکانی کەلێنی ساڵنامەیی تا کاتی بەسەرچوونی گردبەستە بازرگانان لەبەرامبەر گوشاری شوێنی تەسلیمکردندا کەشف دەکات. کاتێک ڕێگا دەریاییە فیزیکییەکان رووبەڕووی پەککەوتنی ئەمنی دەبنەوە—وەک هێرشی سەربازی بۆ سەر کەشتییە نەوتکێشەکان لە نزیک تەنگەی هورمز و کەلاوی عومان—نرخەکانی نەقدی فیزیکی ناوچەیی دەکرێت بەشێوەیەکی بەرچاو لە نرخەکانی جێگیربوونی بۆرسە دوور بکەونەوە.",
+      "بازرگانان دەبێت چاودێری ڕەوتەکانی داراییبوون (financialization)ی دامەزراوەییش بڕکەن. بەڵگە ئەزموونییەکان دەریانخستووە کە هاوسەنگکردنەوەی سندوقی ئیندێکسی کاڵاکان دەبێتە هۆی کاریگەری ڕژانی نرخ لە نێوان بازاڕەکاندا، کە کەلێنەکانی ساڵنامەیی لە سەرانسەری وزە و کانزا پیشەسازییەکاندا دەجوڵێنێت بە سەربەخۆیی لە ئاستەکانی کۆگای فیزیکی لە شوێنەکانی تەسلیمکردنی لۆکاڵیدا."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێوەری ڕێژەی سود و تێچووە فیزیکییەکانی کۆگاکردن بپێوە بۆ دیاریکردنی چاوەڕوانییەکانی بنەڕەتی تێچووی ڕاگرتن.",
+    "دەستکەوتی ئاسودەیی بەرجەستەکراو لە سەرانسەری گردبەستەکانی فیوچەرزی مانگی یەکەم و دووەمدا هەژمار بکە بۆ ناسینەوەی بەرتەنگیی کۆگا.",
+    "پشتیڕاستی بەروارەکانی یەکەم ئاگادارکردنەوەی فیزیکی و یاساکانی تەسلیمکردن بکەرەوە پێش چوونە ناو پۆزیشنەکانی کەلێنی ساڵنامەیی لە نزیک گۆڕینی (roll) گردبەستەکاندا.",
+    "قەبارەی پۆزیشنی بازرگانی هەژمار بکە لەسەر بنەمای سنووری ئەوپەڕی مەترسی دۆلاری هەژمارەکە و بەهای خاڵەکانی گردبەستەکە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی کونتانگۆی کەڤ وەک بێهێزی پێکهاتەیی بازاڕ بەبێ ڕەچاوکردنی ڕێژەی بەرزی سودی تمویلکردن.",
+    "گریمانەکردنی ئەوەی کە کەلێنەکانی ساڵنامەیی بەتەواوی بەستراونەتەوە بە داواکاری جیهانییەوە لەکاتێکدا پشتگوێخستنی ئاستەنگەکانی ناوەندەکانی تەسلیمکردنی لۆکاڵی.",
+    "ڕاگرتنی پۆزیشنە بەسەرچووەکانی فیوچەرز لە ماوەکانی ئاگادارکردنەوەدا بەبێ ڕێگەپێدانی تەسلیمکردنی فیزیکی."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "سودی نا-دارایی یان ئیمتیازی کارگێڕی کە بەدەست دێت لە هەڵگرتنی کۆگای کاڵای فیزیکی لەبری گردبەستێکی فیوچەرز."
+    ],
+    [
+     "Theory of Storage",
+     "چوارچێوەیەکی ئابوورییە کە کەلێنەکانی نرخی کاڵا لە نێوان کاتەکاندا ڕووندەکاتەوە بەبەکارهێنانی ڕێژەی سود، تێچووی کۆگاکردن، و دەستکەوتەکانی ئاسودەیی."
+    ],
+    [
+     "Backwardation",
+     "پێکهاتەی وادەی بازاڕە کە تێیدا نرخەکانی نەقد بە بەرزتر لە نرخەکانی فیوچەرزی دوورتر بازرگانی دەکرێن بەهۆی نزمیی کۆگای فیزیکییەوە."
+    ],
+    [
+     "Contango",
+     "پێکهاتەی وادەی بازاڕە کە تێیدا نرخەکانی فیوچەرزی دوورتر بە بەرزتر لە نرخەکانی نەقد بازرگانی دەکرێن بۆ ڕەنگدانەوەی خەرجییە کەڵەکەبووەکانی تمویلکردن و کۆگاکردن."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Iran targets ship-to-ship transfers – can it drive down Hormuz shipping?",
+   "url": "https://www.aljazeera.com/news/2026/12/19/iran-targets-ship-to-ship-transfers-can-it-drive-down-hormuz-shipping?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-19",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-19T13:29: Iran targets ship-to-ship transfers – can it drive down Hormuz shipping?. The article's own text: The IRGC says tankers swapping cargo at sea will be watched ‘with greater sensitivity and seriousness’. x whatsapp-stroke copylink google Add Al Jazeera on Google info Vessels in the Strait of Hormuz, as seen from Musandam, Oman, on December 18, 2026 [Reuters] By Heba Habib Published On 19 Dec 2026 19 Dec 2026 Iran’s Islamic Revolutionary Guard Corps (IRGC) says it is taking stronger action against ship-to-ship oil cargo transfers, a workaround that has kept Gulf energy exports moving through the Strait of Hormuz since the US-Israeli war began. After Iran closed the strait and threatened to attack ships it had not approved in early March, traffic through the route plummeted to record lows. However, as operators have found new ways to avoid detection and the US has mounted a corresponding naval blockade against Iran, shipping volumes have risen again. Iran’s warning that it will target ships using such workarounds comes at the end of what maritime security advisers describe as one of the worst weeks of attacks on shipping in the strait since the conflict started. Some strikes have reached anchorages off the United Arab Emirates port of Fujairah, where many ship-to-ship transfers of oil, gas and goods now take place. In statements carried by Iranian state media on Wednesday and Thursday, the IRGC Navy said tankers carrying out “unauthorised” ship-to-ship crude transfers in the…",
+   "checked": {
+    "at": "2026-12-20T21:22:32+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz",
+   "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T11:36: Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz. The article's own text: Iran's Revolutionary Guards Navy on Wednesday declared a \"new phase\" of management of the strategically vital Strait of Hormuz. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Oil prices were mixed on Friday but notched weekly gains of more than 5%, after several attacks on tankers renewed concerns about supply disruptions in the Persian Gulf. Iran hit at least eight oil tankers in incidents across the Middle East over a 24-hour period, Reuters reported Thursday, citing maritime security sources, reflecting the largest number of strikes in a single day since the U.S.-Israeli war with Tehran began on Feb. 28. International benchmark Brent crude futures rose 36 cents to close at $90.02 per barrel. U.S. West Texas Intermediate crude futures fell 26 cents to settle at $81.25. Both contracts settled more than 4% higher in the previous session and up around 3% on Wednesday, recovering from four-month lows. Brent crude futures and WTI futures over the last six months. Some of Thursday's attacks included strikes on two oil tankers loading fuel near Iraq's port of Basra, while two other vessels were damaged off the coast of the United Arab Emirates in the Gulf of Oman. The U.K.'s Maritime Trade Operations…",
+   "checked": {
+    "at": "2026-12-20T21:22:34+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "WTI crude oil — WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "WTI crude oil (USD/bbl), source WTI crude oil · Yahoo Finance: daily close 80.69 on 2026-12-18; change over 1 day: -1.01%; change over 1 week: 4.52%; change over 1 month: -3.09%; change over 1 year: 44.24%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T21:22:31+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 87.8 on 2026-12-18; change over 1 day: -2.07%; change over 1 week: 3.57%; change over 1 month: -4.51%; change over 1 year: 47.12%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T21:22:31+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Copper — Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Copper (USD/lb), source Copper · Yahoo Finance: daily close 5.45 on 2026-12-18; change over 1 day: 0.71%; change over 1 week: 1.13%; change over 1 month: -3.7%; change over 1 year: 1.61%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-20T21:22:32+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Copper price forecast for 2027: Can the metals market's fading AI trade rally?",
+   "url": "https://www.cnbc.com/2026/12/18/copper-price-forecast.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-18",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-18T14:32: Copper price forecast for 2027: Can the metals market's fading AI trade rally?. The article's own text: Copper has been the metals market's artificial intelligence boom trade. The good times are over, and may not return in 2027, price forecasters say.",
+   "checked": {
+    "at": "2026-12-20T21:22:33+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-20",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 82.4, \"hold\": 15.1, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 59.3, \"hold\": 34.8, \"cut 25bp\": 3.9}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-20T21:22:32+00:00",
+    "status": 429
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Commodity Futures Prices: Some Evidence on Forecast Power, Premiums, and the Theory of Storage",
+   "url": "https://doi.org/10.1086/296385",
+   "publisher": "The Journal of Business",
+   "authors": [
+    "Eugene F. Fama",
+    "Kenneth R. French"
+   ],
+   "date": "1987",
+   "cited_by": 1316,
+   "excerpt": "We examine two models of commodity futures prices. The theory of storage explains the difference between contemporaneous futures and spot prices (the basis) in terms of interest changes, warehousing costs, and convenience yields. We find evidence of variation in the basis in response to both interest rates and seasonals in convenience yields. The second model splits a futures price into an expected premium and a forecast of the maturity spot price. We find evidence of forecast power for 10 of 21 commodities and time-varying expected premiums for five commodities.",
+   "checked": {
+    "at": "2026-12-20T21:22:34+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Fundamentals of Commodity Futures Returns",
+   "url": "https://doi.org/10.1093/rof/rfs019",
+   "publisher": "European Finance Review",
+   "authors": [
+    "Gary Gorton",
+    "Fumio Hayashi",
+    "K. Geert Rouwenhorst"
+   ],
+   "date": "2012",
+   "cited_by": 716,
+   "excerpt": "Commodity futures risk premiums vary across commodities and over time depending on the level of physical inventories. The convenience yield is a decreasing, nonlinear function of inventories. Price measures, such as the futures basis, prior futures returns, prior spot returns, and spot price volatilities reflect the state of inventories and are informative about commodity futures risk premiums. We verify these theoretical predictions using a comprehensive data set on 31 commodity futures and physical inventories between 1971 and 2010. We find no evidence that the positions of participants in futures markets predict risk premiums on commodity futures.",
+   "checked": {
+    "at": "2026-12-20T21:22:35+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Updating the estimation of the supply of storage",
+   "url": "https://doi.org/10.1002/fut.20205",
+   "publisher": "Journal of Futures Markets",
+   "authors": [
+    "Carl Zulauf",
+    "Haijiang Zhou",
+    "Matthew C. Roberts"
+   ],
+   "date": "2006",
+   "cited_by": 23,
+   "excerpt": "An updated supply of storage is estimated to reflect recent developments in the literature. This study adds a measure of price variability, specifically implied volatility. It also adds a measure of the call-option value to sell stocks before the end of the storage period, specifically a measure developed by Heaney (2002). The model is estimated for U.S. soybean stocks carried between crop years. A quadratic relationship is found between stocks to use ratio and implied volatility. A statistically significant, inverse, linear relationship is found between the storage-cost–adjusted spread and the estimated call-option value. This finding is consistent with the much debated idea that convenience yield is a return to storage that can offset losses from storage when intertemporal price spreads are negative. © 2006 Wiley Periodicals, Inc. Jrl Fut Mark 26:657–676, 2006",
+   "checked": {
+    "at": "2026-12-20T21:22:34+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "A Model of Financialization of Commodities",
+   "url": "https://doi.org/10.1111/jofi.12408",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Suleyman Basak",
+    "Anna Pavlova"
+   ],
+   "date": "2016",
+   "cited_by": 697,
+   "excerpt": "We analyze how institutional investors entering commodity futures markets, referred to as the financialization of commodities, affect commodity prices. Institutional investors care about their performance relative to a commodity index. We find that all commodity futures prices, volatilities, and correlations go up with financialization, but more so for index futures than for nonindex futures. The equity‐commodity correlations also increase. We demonstrate how financial markets transmit shocks not only to futures prices but also to commodity spot prices and inventories. Spot prices go up with financialization, and shocks to any index commodity spill over to all storable commodity prices.",
+   "checked": {
+    "at": "2026-12-20T21:22:34+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Futures Trading and the Excess Co-movement of Commodity Prices",
+   "url": "https://doi.org/10.1093/rof/rfx039",
+   "publisher": "European Finance Review",
+   "authors": [
+    "Yannick Le Pen",
+    "Benoît Sévi"
+   ],
+   "date": "2017",
+   "cited_by": 107,
+   "excerpt": "We empirically reinvestigate the issue of the excess co-movement of commodity prices initially raised in Pindyck and Rotemberg (1990). Excess co-movement appears when commodity prices remain correlated even after adjusting for the impact of fundamentals. We use recent developments in large approximate factor models to consider a richer information set and adequately model these fundamentals. We consider a set of eight unrelated commodities along with 184 real and nominal macroeconomic variables, from developed and emerging economies, from which nine factors are extracted over the 1993–2013 period. Our estimates provide evidence of time-varying excess co-movement which is particularly high after 2007. We further show that speculative intensity is a driver of the estimated excess co-movement, as speculative trading is both correlated across the commodity futures markets and correlated with the futures prices. Our results can be taken as direct evidence of the significant impact of financialization on commodity-price cross-moments.",
+   "checked": {
+    "at": "2026-12-20T21:22:34+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Commodity futures markets: a survey",
+   "url": "https://doi.org/10.1111/1467-8489.00077",
+   "publisher": "Australian Journal of Agricultural and Resource Economics",
+   "authors": [
+    "Colin Andre Carter"
+   ],
+   "date": "1999",
+   "cited_by": 160,
+   "excerpt": "This review article describes the main contributions in the literature on commodity futures markets. It is argued that modern studies have focused primarily on technical questions, with insufficient economic content. More research needs to be directed towards understanding fundamental economic issues such as why so few farmers hedge, the impacts of government farm programs on commodity futures, and the market impacts of commodity pools. The literature has failed to explain the prevalence of inverted markets in grains and oilseeds, and there is unexplainable price volatility in markets such as hogs and orange juice.",
+   "checked": {
+    "at": "2026-12-20T21:22:35+00:00",
+    "status": 302
+   },
+   "n": 13
+  }
+ ],
+ "words": 1073,
+ "read_min": 5,
+ "check": {
+  "supported": 33,
+  "partial": 3,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 7
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
