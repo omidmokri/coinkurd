@@ -49,12 +49,16 @@
     var ch = cell.chart, D = I.DEF[x.id], pn = x.pn || {};
     var g = { cell: cell, x: x, sc: sc, pi: pi0, ts: times(sc.x), out: [], panes: {}, ps: pn.ps || {}, prec: num(pn.pr) ? pn.pr : null, nolab: !!pn.nl, hits: [], tbl: {} };
     var rec = { list: [], keys: [], def: D, x: x, pane: pi0, pine: g };
-    var overlay = sc.d.ov !== 0 && !(D && D.osc && pi0 > 0);
-    g.dk = overlay ? 0 : pi0; g.osc = !overlay && sc.d.ov !== 0;      /* owner 2026-12-15: an oscillator drawn on the price chart by its code sits in its own pane, its dashboard table stays on the price chart */
+    /* «Move to», as on TradingView: the pane the chart gave it decides; an oscillator moved into the chart's pane keeps a
+       scale of its own there, so the price scale stays the price's (Omid Dabbaghchi Mokri) */
+    var oscSc = sc.d.ov === 0 || !!(D && D.osc), overlay = pi0 === 0, own = overlay && oscSc ? (x.pin === 'l' ? 'left' : x.pin === 'r' ? 'right' : 'pin_' + x.u) : null;
+    g.dk = overlay ? 0 : pi0; g.osc = !overlay && sc.d.ov !== 0 && !!(D && D.osc);      /* owner 2026-12-15: an oscillator drawn on the price chart by its code sits in its own pane, its dashboard table stays on the price chart */
     function paneOf(k) {
       if (g.panes[k]) return g.panes[k];
-      var a = ch.addSeries(LW.LineSeries, { color: CLEAR, lineVisible: false, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, pointMarkersVisible: false, title: '',
-        autoscaleInfoProvider: function () { var r = g.panes[k] && g.panes[k].range; return r ? { priceRange: { minValue: r[0], maxValue: r[1] } } : null; } }, k);
+      var ao = { color: CLEAR, lineVisible: false, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, pointMarkersVisible: false, title: '',
+        autoscaleInfoProvider: function () { var r = g.panes[k] && g.panes[k].range; return r ? { priceRange: { minValue: r[0], maxValue: r[1] } } : null; } };
+      if (k === 0 && own) ao.priceScaleId = own;                      /* the drawings of an oscillator moved into the chart's pane sit on its own scale */
+      var a = ch.addSeries(LW.LineSeries, ao, k);
       rec.list.push(a); rec.keys.push('');
       var q = { k: k, a: a, range: null }; g.panes[k] = q;
       q.prim = new Prim(g, k); a.attachPrimitive(q.prim);
@@ -69,6 +73,7 @@
       if (o.e.h) return;
       var pr = num(p.pr) ? p.pr : prec, fmt = p.fm || sc.d.fm, pf = fmt === 'volume' ? { type: 'volume' } : fmt === 'percent' ? { type: 'percent', precision: pr, minMove: Math.pow(10, -pr) } : { type: 'price', precision: pr, minMove: Math.pow(10, -pr) };
       var lab = !g.nolab && onScale(p.d), base = { priceLineVisible: !!p.tp, lastValueVisible: lab, crosshairMarkerVisible: false, title: '', priceFormat: pf };
+      if (o.pane === 0 && own && !p.ov) base.priceScaleId = own;
       if (p.k === 'p' && (onPane(p.d) || o.e.f)) {
         var s = o.e.s, col = rgba(o.e.mc(p.c || BLUE)) || CLEAR, w = Math.max(1, Math.min(4, Math.round(o.e.w)));
         if (s === 'columns') o.s = ch.addSeries(LW.HistogramSeries, Object.assign(base, { color: col, base: num(p.hb) ? p.hb : 0 }), o.pane);
