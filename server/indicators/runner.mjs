@@ -1,3 +1,4 @@
+// Author: Omid Dabbaghchi Mokri
 // Entekhab indicator runner for Omid's own server (server mode).
 // Signs in to his vault with the server key (read-only runner sign-in), opens the vault's /runner page in a headless
 // Chromium and leaves its automatic mode running day and night. The indicators run inside that page, exactly as on his
@@ -109,7 +110,8 @@ async function candles(s, tf) {
   const k = MK.kindOf(s);
   if (!k || !Object.prototype.hasOwnProperty.call(MK.TFX, tf)) return [400, { error: 'bad' }];
   if (!MK.tfOk(k, tf)) return [422, { error: 'tf' }];
-  const now = Math.floor(Date.now() / 1000), sec = secOf(tf), key = s + '|' + tf + '|' + Math.floor(now / sec);
+  // the bar still open changes all the time: the candles are read again at most once a minute (Omid Dabbaghchi Mokri)
+  const now = Math.floor(Date.now() / 1000), sec = secOf(tf), key = s + '|' + tf + '|' + Math.floor(now / Math.min(sec, 60));
   if ((NODATA.get(s + '|' + tf) || 0) > Date.now()) return [502, { error: 'no data' }];
   let e = bars.get(key);
   if (!e) {
@@ -191,7 +193,7 @@ function forwardPart(b) {
   const on = new Set((ORIG.ids || []).filter(id => tfsOf(ORIG, id).includes(b.tf)));
   if (!on.size) return null;
   const res = {}, scn = {};
-  for (const [id, v] of Object.entries(b.res || {})) if (on.has(id)) res[id] = v;
+  for (const [id, v] of Object.entries(b.res || {})) if (on.has(id)) res[id] = typeof v === 'string' ? closedOnly(v, b.tf) : v;   // marks on closed bars only
   for (const [id, v] of Object.entries(b.scn || {})) if (on.has(id)) scn[id] = v;
   const rows = (Object.keys(res).length ? 1 : 0) + Object.keys(scn).length;
   if (!rows || stat.rowsToday + rows > D1_ROWS) return null;
@@ -380,7 +382,13 @@ function lastBar(j) {
   let t = j.x[0]; for (let i = 2; i < j.x.length; i++) t += (j.x[i] | 0) * j.x[1];
   return t;
 }
-const isOld = (t, tf) => !t || t + 2 * secOf(tf) <= Math.floor(Date.now() / 1000);
+// a result's last bar is the one that was open when it ran: once a newer bar has opened, the result is old
+const isOld = (t, tf) => !t || t + secOf(tf) <= Math.floor(Date.now() / 1000);
+// the bar still open now (its time), for a timeframe; the trade bot and Cloudflare see closed bars only (Omid Dabbaghchi Mokri)
+const openBar = tf => { const s = secOf(tf), n = Math.floor(Date.now() / 1000); return tf === '1M' ? Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1) / 1000 : tf === '1w' ? n - (((n - 345600) % 604800) + 604800) % 604800 : n - n % s; };
+function closedOnly(v, tf) {
+  try { const j = JSON.parse(v), ob = openBar(tf); if (Array.isArray(j.s)) j.s = j.s.filter(q => !(Array.isArray(q) && isT(q[0]) && q[0] >= ob)); if (isT(j.a) && j.a >= ob) j.a = ob - secOf(tf); return JSON.stringify(j); } catch { return v; }
+}
 const maxAge = tf => Math.max(5, Math.min(30, Math.floor(secOf(tf) / 6)));
 function patchRunner(js) {
   const P = [
@@ -388,6 +396,9 @@ function patchRunner(js) {
     ['BUDGET = 60000', 'BUDGET = 1e15'],
     // on the server many markets run at once, so one script may take longer than the vault's own 3 minutes
     ['RUN_MS = 180e3', 'RUN_MS = 600e3'],
+    // the page keeps candles a minute, not a whole bar: the bar still open is drawn as it stands (Omid Dabbaghchi Mokri)
+    ['function slotOf(tf, now) { return tf === \'1M\' ? new Date(now).toISOString().slice(0, 7) : Math.floor(now / 1000 / TFS[tf][1]); }',
+      'function slotOf(tf, now) { return Math.floor(now / 60e3); }'],
     ['active.push(u); u.running = true;', 'active.push(u); u.running = true; u.t0 = Date.now();'],
     // a library saved with its version in the name (enhanced_ta_14) is taken first for that version
     ['  const it = items.find(x => want.includes(norm(x.name)));',
@@ -606,7 +617,7 @@ const api = http.createServer(async (req, res) => {
       if (!MK.SYM_RE.test(s) || !ALL_TFS.includes(tf)) return send(res, req, 400, { error: 'bad_request' });
       const all = await readRes(s, tf); if (!all) return send(res, req, 404, { error: 'not_ready' });
       const out = {};
-      for (const [id, v] of Object.entries(all)) { try { const j = JSON.parse(v); out[id] = { r: isT(j.r) ? j.r : 0, a: isT(j.a) ? j.a : 0, s: (Array.isArray(j.s) ? j.s : []).filter(q => Array.isArray(q) && isT(q[0]) && SIDE[q[1]]).slice(-50).map(q => [q[0], q[1], lv(q[2]) || 0]) }; } catch { } }
+      for (const [id, v] of Object.entries(all)) { try { const j = JSON.parse(closedOnly(v, tf)); out[id] = { r: isT(j.r) ? j.r : 0, a: isT(j.a) ? j.a : 0, s: (Array.isArray(j.s) ? j.s : []).filter(q => Array.isArray(q) && isT(q[0]) && SIDE[q[1]]).slice(-50).map(q => [q[0], q[1], lv(q[2]) || 0]) }; } catch { } }
       return send(res, req, 200, { s, tf, ind: out });
     }
     const id = p[2] || '';
@@ -615,7 +626,8 @@ const api = http.createServer(async (req, res) => {
       if (!other && MK.SYM_RE.test(s) && ALL_TFS.includes(tf)) {
         const all = await readRes(s, tf);
         let rec = null; try { rec = all && all[id] ? JSON.parse(all[id]) : null; } catch { }
-        if (rec && isOld(lastBar(rec), tf)) want(s, tf, id);            // a newer candle has closed: run it again for this chart
+        // a newer bar has opened, or the open bar's values are older than the timeframe's cool-down: run it again for this chart
+        if (rec && (isOld(lastBar(rec), tf) || Date.now() - (rec.r | 0) * 1000 > coolOf(tf))) want(s, tf, id);
         const cc = { 'cache-control': 'public, max-age=' + maxAge(tf) };
         if (p[1] === 'ind') {
           const L = await baseList(), def = (L && L.list && L.list.find(x => x.id === id)) || (STY[id] && { id, style: STY[id] });
