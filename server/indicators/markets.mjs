@@ -1,7 +1,9 @@
+// Author: Omid Dabbaghchi Mokri
 // The runner's market data, the same code the vault uses (vault worker markets.js), run on the server itself so candles come
 // straight from the exchanges and tgju and no request goes through Cloudflare. Nothing about Omid goes to any source.
 // ---- market data for the runner: every market on entekhab.net/market, worked out the way the site works it out
-// (coinkurd assets/pro/markets.js, data.js and fx.js), closed bars only. Nothing about Omid goes to any of these sources.
+// (coinkurd assets/pro/markets.js, data.js and fx.js), every closed bar and the bar still open now, as TradingView draws it
+// (Omid, Dec 20). Nothing about Omid goes to any of these sources.
 //   BTC          Binance USDT pair (Bybit, then OKX if Binance is out of reach)
 //   BTC_F1       Bybit's coin-margined quarterly future as one continuous chart (not back-adjusted, as the site shows it)
 //   BTC_IRT      the Binance candle × tether's toman rate (tgju's daily closes joined by straight lines, then today's price)
@@ -448,7 +450,7 @@ async function yahooRows(ysym, tf, T) {
   return p.n === 1 ? out : rollUp(out, tf);
 }
 
-// every closed bar a symbol has at a timeframe, oldest first, as [openMs, o, h, l, c, v, closeMs]; [] when there is none
+// every bar a symbol has at a timeframe, the one still open now last, oldest first, as [openMs, o, h, l, c, v, closeMs]; [] when there is none
 async function marketRows(sym, tf, now, T = null) {
   const k = kindOf(sym);
   if (!tfOk(k, tf)) return null;
@@ -484,7 +486,7 @@ async function marketRows(sym, tf, now, T = null) {
   for (const [t, o, h, l, c, v] of rows) {
     if (!(t > 0) || ![o, h, l, c].every(x => Number.isFinite(x) && x > 0)) continue;
     const ct = closeT(t, tf);
-    if (ct > now || (out.length && t * 1000 <= out[out.length - 1][0])) continue;
+    if (t > now || (out.length && t * 1000 <= out[out.length - 1][0])) continue;        // a bar not opened yet; today's open bar is kept
     out.push([t * 1000, o, Math.max(h, o, c), Math.min(l, o, c), c, Number.isFinite(v) ? v : 0, ct * 1000]);
   }
   return out.slice(-1000);
