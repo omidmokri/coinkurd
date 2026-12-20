@@ -16,7 +16,7 @@ import chrome   # the shared @font-face block (fonts served from this domain)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://entekhab.net"
-V = "50"           # asset version (bump with any change to assets/obs/*)
+V = "51"           # asset version (bump with any change to assets/obs/*)
 LANGS = ("fa", "ckb", "ar", "en")
 HUB_PATH = "charts"
 
@@ -747,6 +747,9 @@ T.update({
         "title": "چرخه‌های هاوینگ بیت‌کوین، روی هم | entekhab.net",
         "desc": "هر پنج چرخهٔ هاوینگ بیت‌کوین زیر هم: روزها و درصد صعود، ریزش و بازگشت هر چرخه، قیمت تحقق‌یافته و جای امروز؛ سه برش و تصویر آمادهٔ انتشار.",
         "og": "چرخه‌های هاوینگ بیت‌کوین — پنج چرخه زیر هم",
+        "krd": {"title": "خولەکانی هاڤینگی بیتکۆین، لە ژێر یەکتر | entekhab.net",
+                "desc": "هەر پێنج خولی هاڤینگی بیتکۆین لە ژێر یەکتر: ڕۆژ و ڕێژەی هەستان، دابەزین و گەڕانەوەی هەر خولێک، نرخی بەدیهاتوو و شوێنی ئەمڕۆ؛ سێ بڕین و وێنەی ئامادە.",
+                "og": "خولەکانی هاڤینگی بیتکۆین — پێنج خول لە ژێر یەکتر"},
         "ld": "Entekhab Bitcoin halving cycles",
         "kw": ["چرخه هاوینگ", "چرخه های بیت کوین", "halving cycles", "bitcoin cycle pattern", "bitcoin epochs", "bear to bull", "خولی هاڤینگ", "دورات التنصيف", "سقف بعدی بیت کوین", "کف بیت کوین"],
         "h1": {"fa": "چرخه‌های هاوینگ بیت‌کوین", "ckb": "خولەکانی هاڤینگی بیتکۆین", "ar": "دورات تنصيف البيتكوين", "en": "Bitcoin halving cycles"},
@@ -2322,8 +2325,11 @@ def rtl_list(text, lg):
     return text if lg == "en" else re.sub(r"([A-Za-z0-9)])، (?=[A-Za-z(])", "\\1،\u200f ", text)
 
 
+SHOWN = "fa"        # the language a page is written out in before its script runs (the /krd/ copies: ckb)
+
+
 def spans(dct, tag="span"):
-    return "".join(f'<{tag} data-lang="{lg}"{"" if lg == "fa" else " hidden"}>{e(rtl_list(dct[lg], lg))}</{tag}>' for lg in LANGS)
+    return "".join(f'<{tag} data-lang="{lg}"{"" if lg == SHOWN else " hidden"}>{e(rtl_list(dct[lg], lg))}</{tag}>' for lg in LANGS)
 
 
 def about(view):
@@ -2331,7 +2337,7 @@ def about(view):
     for lg in LANGS:
         secs = T[view]["about"][lg]
         body = "".join(f'<div class="ob-ac"><h2>{e(h)}</h2><ul>' + "".join(f"<li>{rtl_list(x, lg)}</li>" for x in items) + "</ul></div>" for h, items in secs)
-        hid = "" if lg == "fa" else " hidden"
+        hid = "" if lg == SHOWN else " hidden"
         out.append(f'  <section class="ob-about" data-lang="{lg}" lang="{lg}" dir="{"ltr" if lg == "en" else "rtl"}"{hid}>{body}</section>')
     return "\n".join(out)
 
@@ -2385,7 +2391,7 @@ def door(view):
     style, col, names = DOOR[view]
     nm = dict(zip(("fa", "ckb", "ar", "en"), names))
     js = ('(function(){var d=document,h=d.documentElement,L="fa";try{var q=/[?&]lang=(fa|ckb|en|ar)\\b/.exec(location.search),c=localStorage.getItem("ck_lang");'
-          'L=q?q[1]:localStorage.getItem("ek_ar")==="1"?"ar":["fa","ckb","en"].indexOf(c)>=0?c:"fa";if(localStorage.getItem("ek_motion")==="off")h.classList.add("ek-still")}catch(e){}'
+          'L=q?q[1]:/^\\/krd\\//.test(location.pathname)?"ckb":localStorage.getItem("ek_ar")==="1"?"ar":["fa","ckb","en"].indexOf(c)>=0?c:"fa";if(localStorage.getItem("ek_motion")==="off")h.classList.add("ek-still")}catch(e){}'
           'var s=d.querySelectorAll(".ob-door [data-lang]");for(var i=0;i<s.length;i++)s[i].hidden=s[i].getAttribute("data-lang")!==L})();')
     return (f'<div class="ob-door" data-d="{style}" style="--dc:{col}" aria-hidden="true"><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="p4"></i>'
             f'<b class="dl"><small>{spans(DOOR_TO)}</small><strong>{spans(nm)}</strong></b></div><script>{js}</script>\n')
@@ -2398,18 +2404,23 @@ def stage(view):
     return f'  <div class="ob-stage" aria-hidden="true"><span class="ob-where" style="--dc:{col}">{spans(nm)}</span></div>\n'
 
 
+# pages that also get their own Sorani Kurdish address under /krd/ (owner 2026-12-13: "دامین کوردستان krd است");
+# the copy opens in Kurdish, and the four languages point at each other with hreflang so the site's switch moves between them
+KRD = {"epochs"}
+
+
 CSS = {"sopr": ["cosmos.css"], "hodl": ["cosmos.css"], "dormant": ["dormant.css"], "epochs": ["epochs.css"]}   # a page's own stylesheets after obs.css and space.css
 
 
-def head(title, desc, og, url, ld, css=()):
+def head(title, desc, og, url, ld, css=(), lang="fa", alts=""):
     return f"""<!DOCTYPE html>
-<html lang="fa" dir="rtl" class="ob-space">
+<html lang="{lang}" dir="rtl" class="ob-space">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{alts}
 <meta name="theme-color" content="#f7931a">
 <meta property="og:title" content="{e(og)}">
 <meta property="og:description" content="{e(desc)}">
@@ -2423,15 +2434,26 @@ def head(title, desc, og, url, ld, css=()):
 """
 
 
-def page(view, folder, scripts):
+def alternates(folder):
+    """hreflang for a page that has a /krd/ copy: the site's language switch follows these links (assets/chrome.js)"""
+    fa, krd = f"{SITE}/{HUB_PATH}/{folder}/", f"{SITE}/krd/{HUB_PATH}/{folder}/"
+    return "".join(f'\n<link rel="alternate" hreflang="{h}" href="{u}">' for h, u in
+                   (("fa", fa), ("ckb", krd), ("ar", fa + "?lang=ar"), ("en", fa + "?lang=en"), ("x-default", fa)))
+
+
+def page(view, folder, scripts, lang="fa"):
     t = T[view]
-    url = f"{SITE}/{HUB_PATH}/{folder}/"
+    krd = lang == "ckb"
+    url = f"{SITE}/{'krd/' if krd else ''}{HUB_PATH}/{folder}/"
     ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": t["ld"], "alternateName": t["h1"]["fa"], "url": url,
           "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["ckb", "fa", "ar", "en"],
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
           "publisher": {"@type": "Organization", "name": "Entekhab (entekhab.net)", "url": SITE}, "description": t["p"]["en"]}
     tags = "".join(f'<script src="/assets/obs/{s}?v={V}" defer></script>\n' for s in ["i18n.js", "core.js", "space.js", "worlds.js"] + scripts)
-    return head(t["title"], t["desc"], t["og"], url, ld, CSS.get(view, ())) + f"""<body>
+    title, desc, og = (t["krd"]["title"], t["krd"]["desc"], t["krd"]["og"]) if krd else (t["title"], t["desc"], t["og"])
+    if krd:
+        ld = dict(ld, name=t["h1"]["ckb"], alternateName=t["ld"], url=url, description=t["p"]["ckb"])
+    return head(title, desc, og, url, ld, CSS.get(view, ()), lang=lang, alts=alternates(folder) if view in KRD else "") + f"""<body>
 {door(view)}<!--ek:header--><!--/ek:header-->
 <main class="ob-page" id="ob-main" data-view="{view}" translate="no">
   <nav class="ob-crumb"><a href="/{HUB_PATH}/">{spans(HUB["h1"])}</a></nav>
@@ -2508,7 +2530,7 @@ def write(rel, doc):
 
 def folders():
     """every folder this script writes, for chrome.STATIC and the sitemap"""
-    return [HUB_PATH] + [f"{HUB_PATH}/{folder}" for _, folder, _ in PAGES]
+    return [HUB_PATH] + [f"{HUB_PATH}/{folder}" for _, folder, _ in PAGES] + [f"krd/{HUB_PATH}/{folder}" for v, folder, _ in PAGES if v in KRD]
 
 
 def catalog():
@@ -2525,6 +2547,15 @@ def main():
             assert t["h1"].get(lg) and t["p"].get(lg) and t["about"].get(lg), (view, lg)
         write(f"{HUB_PATH}/{folder}", page(view, folder, scripts))
         print(f"/{HUB_PATH}/{folder}/ written (title {len(t['title'])}, description {len(t['desc'])} characters)")
+        if view in KRD:
+            global SHOWN
+            assert len(t["krd"]["title"]) <= 60 and len(t["krd"]["desc"]) <= 160, (view, "krd title/description")
+            SHOWN = "ckb"
+            try:
+                write(f"krd/{HUB_PATH}/{folder}", page(view, folder, scripts, lang="ckb"))
+            finally:
+                SHOWN = "fa"
+            print(f"/krd/{HUB_PATH}/{folder}/ written")
     assert len(HUB["title"]) <= 60, ("hub title", len(HUB["title"]))
     assert len(HUB["desc"]) <= 160, ("hub description", len(HUB["desc"]))
     write(HUB_PATH, hub())

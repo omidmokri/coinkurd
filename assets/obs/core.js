@@ -15,6 +15,7 @@
     var q = /[?&]lang=(fa|ckb|krd|en|ar)\b/.exec(location.search);
     if (q && q[1] === 'krd') q[1] = 'ckb';
     if (q) { try { if (q[1] === 'ar') { localStorage.setItem('ek_ar', '1'); localStorage.setItem('ck_lang', 'en'); } else { localStorage.removeItem('ek_ar'); localStorage.setItem('ck_lang', q[1]); } } catch (e) { } return q[1]; }
+    if (/^\/krd\//.test(location.pathname)) return 'ckb';             /* the Kurdish copy (/krd/charts/…) opens in Kurdish */
     if (ls('ek_ar') === '1') return 'ar';
     var l = ls('ck_lang'); return ['fa', 'ckb', 'en'].indexOf(l) >= 0 ? l : 'fa';
   }
@@ -362,6 +363,9 @@
       var b = e.target.closest('button[data-l]'); if (!b) return;
       var l = b.getAttribute('data-l'); if (l === 'ar' || LANG === 'ar') return;      /* Arabic is switched by ar.js (it reloads the page) */
       if (['fa', 'ckb', 'en'].indexOf(l) < 0 || l === LANG) return;
+      /* a page with its own address in that language (the /krd/ copies): go there */
+      var alt = d.querySelector('link[rel="alternate"][hreflang="' + l + '"]');
+      if (alt) { try { var u = new URL(alt.href, location.href); if (u.pathname !== location.pathname) { try { localStorage.setItem('ck_lang', l); } catch (er2) { } location.href = u.pathname + u.search; return; } } catch (er) { } }
       try { localStorage.setItem('ck_lang', l); } catch (er) { }
       LANG = l; FMT = {}; docLang(); headText();
       if (app) { var k = curKey; if (cur && cur.unmount) cur.unmount(); build(k); }
