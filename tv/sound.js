@@ -1,4 +1,6 @@
-/* entekhab.net/tv — sound. Everything is made here, in the viewer's own browser, so nothing is licensed from anyone:
+/* entekhab.net/tv — sound. Author: Omid Dabbaghchi Mokri
+   Everything is made here, in the viewer's own browser, so nothing is licensed from anyone (and nothing can be
+   claimed by YouTube's Content ID: there is no recording, only code that plays live):
    - music: a slow generative ambient piece written in code (original, copyright-free); its mood follows the market —
      brighter major chords when Bitcoin is up on the day, softer minor ones when it is down;
    - cues: a bell for a new Bitcoin block, a low whoosh for a whale, a rising chime for an indicator signal;
@@ -32,30 +34,88 @@
   }
   function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
 
-  /* ---------- music ---------- */
-  /* chord roots and colours: up = Lydian/major warmth, down = Dorian/minor, flat = suspended */
-  var UP = [[60, 64, 67, 71, 74], [57, 64, 67, 72, 76], [65, 69, 72, 76, 79], [62, 66, 69, 74, 78]],
-      DN = [[57, 60, 64, 67, 71], [53, 57, 60, 64, 69], [55, 58, 62, 65, 70], [50, 57, 60, 65, 69]],
-      FL = [[60, 62, 67, 72, 74], [57, 62, 64, 69, 71], [53, 55, 60, 65, 67], [55, 60, 62, 67, 69]];
-  var ci = 0, cur = UP[0], pad = [];
-  function chord() {
-    var set = mood > 0.6 ? UP : mood < -0.6 ? DN : FL; ci = (ci + 1 + (Math.random() < 0.3 ? 1 : 0)) % set.length; cur = set[ci];
-    var t = ctx.currentTime, old = pad; pad = [];
-    old.forEach(function (o) { o.g.gain.cancelScheduledValues(t); o.g.gain.setTargetAtTime(0, t, 1.6); o.o.stop(t + 7); });
-    cur.slice(0, 4).forEach(function (m, k) {
+  /* ---------- music: calm, generative, never the same twice (Omid, Dec 20: «صداهای آرامش‌بخش ... متنوع و متفاوت ... تکرار ثابتی نداشته باشند») ----------
+     Each colour theme of the channel has its own «room»: a scale, a key, a tempo, its instruments and a nature bed
+     (ocean, rain, wind, a brook, a night garden or plain air). Inside a room the melody is written note by note by a
+     slow random walk with phrases and rests, so nothing loops; every few minutes the room moves to a new key and a new
+     pairing of instruments, crossfaded. The market still colours it: a brighter scale when Bitcoin is up on the day. */
+  var SC = {   /* scale steps above the root */
+    majP: [0, 2, 4, 7, 9], minP: [0, 3, 5, 7, 10], lyd: [0, 2, 4, 6, 7, 9, 11], dor: [0, 2, 3, 5, 7, 9, 10],
+    sus: [0, 2, 5, 7, 10], mix: [0, 2, 4, 5, 7, 9, 10], aeo: [0, 2, 3, 5, 7, 8, 10]
+  };
+  var ROOMS = [   /* one per colour theme; voices: bell, kal (kalimba), flute, glass, harp */
+    { name: 'شب بنفش', up: 'lyd', dn: 'dor', roots: [60, 62, 57], gap: [1600, 3600], v: ['bell', 'harp'], bed: 'night', pad: 0.9 },
+    { name: 'شفق قطبی', up: 'majP', dn: 'sus', roots: [62, 64, 59], gap: [1900, 4200], v: ['glass', 'flute'], bed: 'wind', pad: 1 },
+    { name: 'غروب طلایی', up: 'mix', dn: 'aeo', roots: [57, 55, 60], gap: [1500, 3200], v: ['harp', 'kal'], bed: 'stream', pad: 0.8 },
+    { name: 'اقیانوس آرام', up: 'majP', dn: 'minP', roots: [55, 57, 53], gap: [2200, 4800], v: ['bell', 'flute'], bed: 'ocean', pad: 1 },
+    { name: 'نئون شب', up: 'lyd', dn: 'aeo', roots: [61, 58, 63], gap: [1400, 3000], v: ['glass', 'kal'], bed: 'rain', pad: 0.85 },
+    { name: 'زمرد و طلا', up: 'majP', dn: 'dor', roots: [59, 62, 64], gap: [1800, 3900], v: ['harp', 'flute'], bed: 'brook', pad: 0.9 }
+  ];
+  var room = ROOMS[0], root = 60, vi = 0, cur = [60, 64, 67, 71], pad = [], step = 2, phrase = 0, mvT = null, bed = null;
+  function scale() { return SC[mood > 0.6 ? room.up : mood < -0.6 ? room.dn : (Math.random() < 0.5 ? room.up : room.dn)]; }
+  function note(k) { var s = scale(), o = Math.floor(k / s.length), i = ((k % s.length) + s.length) % s.length; return root + o * 12 + s[i]; }
+  function chord() {   /* a slow pad on degrees of the room's scale */
+    var deg = [0, 3, 4, 2, 5][Math.floor(Math.random() * 5)], t = ctx.currentTime, old = pad; pad = [];
+    cur = [note(deg), note(deg + 2), note(deg + 4), note(deg + 6)];
+    old.forEach(function (o) { o.g.gain.cancelScheduledValues(t); o.g.gain.setTargetAtTime(0, t, 2.4); o.o.stop(t + 10); });
+    cur.forEach(function (m, k) {
       var o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
-      o.type = k ? 'triangle' : 'sine'; o.frequency.value = hz(m - (k ? 12 : 24)); o.detune.value = (Math.random() - 0.5) * 9;
-      f.type = 'lowpass'; f.frequency.value = 700 + k * 260; f.Q.value = 0.4;
-      g.gain.value = 0; g.gain.setTargetAtTime(k ? 0.07 : 0.11, t, 2.2);
+      o.type = k ? 'triangle' : 'sine'; o.frequency.value = hz(m - (k ? 12 : 24)); o.detune.value = (Math.random() - 0.5) * 10;
+      f.type = 'lowpass'; f.frequency.value = 520 + k * 220; f.Q.value = 0.3;
+      g.gain.value = 0; g.gain.setTargetAtTime((k ? 0.055 : 0.09) * room.pad, t, 3.2);
       o.connect(f); f.connect(g); g.connect(music); o.start(t); pad.push({ o: o, g: g });
     });
   }
-  function pluck() {   /* a soft bell arpeggio over the pad */
-    if (!on) return; var t = ctx.currentTime, m = cur[Math.floor(Math.random() * cur.length)] + (Math.random() < 0.4 ? 12 : 0);
-    var o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = hz(m);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.06, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0008, t + 2.6);
-    o.connect(g); g.connect(music); o.start(t); o.stop(t + 2.8);
-    plT = setTimeout(pluck, (mood > 0.6 ? 700 : 1100) + Math.random() * 1400);
+  function voiceNote(kind, m, t, vol) {   /* soft instruments, each a few oscillators with its own envelope */
+    var g = ctx.createGain(), o = ctx.createOscillator(), f = ctx.createBiquadFilter(); f.type = 'lowpass'; o.frequency.value = hz(m);
+    var len = 2.8, att = 0.02, peak = vol;
+    if (kind === 'flute') { o.type = 'sine'; att = 0.35; len = 2.4; f.frequency.value = 2400; var lf = ctx.createOscillator(), lg = ctx.createGain(); lf.frequency.value = 4.6; lg.gain.value = 3; lf.connect(lg); lg.connect(o.detune); lf.start(t); lf.stop(t + len + 0.1); peak = vol * 0.8; }
+    else if (kind === 'kal') { o.type = 'triangle'; len = 1.4; f.frequency.value = 1800; }
+    else if (kind === 'glass') { o.type = 'sine'; len = 4.2; f.frequency.value = 5000; var o2 = ctx.createOscillator(), g2 = ctx.createGain(); o2.frequency.value = hz(m) * 2.76; g2.gain.value = 0.25; o2.connect(g2); g2.connect(g); o2.start(t); o2.stop(t + len); }
+    else if (kind === 'harp') { o.type = 'triangle'; len = 3.2; f.frequency.value = 2600; }
+    else { o.type = 'sine'; len = 3.4; f.frequency.value = 4000; var o3 = ctx.createOscillator(), g3 = ctx.createGain(); o3.frequency.value = hz(m) * 2; g3.gain.value = 0.18; o3.connect(g3); g3.connect(g); o3.start(t); o3.stop(t + len); }
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + att); g.gain.exponentialRampToValueAtTime(0.0006, t + len);
+    o.connect(g); g.connect(f); f.connect(music); o.start(t); o.stop(t + len + 0.1);
+  }
+  function pluck() {   /* the melody: a random walk on the scale, in phrases of 3 to 7 notes with breaths between */
+    if (!on) return; var t = ctx.currentTime;
+    step = Math.max(-2, Math.min(12, step + [-2, -1, -1, 0, 1, 1, 2][Math.floor(Math.random() * 7)]));
+    voiceNote(room.v[vi % room.v.length], note(step) + 12, t, 0.05);
+    if (Math.random() < 0.18) voiceNote(room.v[(vi + 1) % room.v.length], note(step + 2) + 12, t + 0.05, 0.03);   /* a soft third now and then */
+    var g = room.gap, wait = g[0] + Math.random() * (g[1] - g[0]);
+    if (--phrase <= 0) { phrase = 3 + Math.floor(Math.random() * 5); wait += 2500 + Math.random() * 4000; vi++; }   /* a breath */
+    plT = setTimeout(pluck, mood > 0.6 ? wait * 0.85 : wait);
+  }
+  /* nature beds, all made from filtered noise: no recording anywhere */
+  var NB = null;
+  function noise() { if (NB) return NB; var n = ctx.sampleRate * 9; NB = ctx.createBuffer(1, n, ctx.sampleRate); var ch = NB.getChannelData(0), last = 0; for (var i = 0; i < n; i++) { var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; ch[i] = w * 0.6 + last * 3; } return NB; }
+  function lfo(param, rate, depth, base) { var o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = rate; g.gain.value = depth; o.connect(g); g.connect(param); param.value = base; o.start(); return o; }
+  function makeBed(kind) {
+    if (kind === 'air') return null;
+    var src = ctx.createBufferSource(); src.buffer = noise(); src.loop = true; src.playbackRate.value = 0.9 + Math.random() * 0.2;
+    var f = ctx.createBiquadFilter(), g = ctx.createGain(), L = [];
+    g.gain.value = 0;
+    if (kind === 'ocean') { f.type = 'lowpass'; f.Q.value = 0.5; L.push(lfo(f.frequency, 0.07, 420, 620)); L.push(lfo(g.gain, 0.07, 0.035, 0.05)); }
+    else if (kind === 'rain') { f.type = 'highpass'; f.frequency.value = 1400; L.push(lfo(g.gain, 0.03, 0.006, 0.03)); }
+    else if (kind === 'wind') { f.type = 'bandpass'; f.Q.value = 1.4; L.push(lfo(f.frequency, 0.045, 380, 700)); L.push(lfo(g.gain, 0.05, 0.02, 0.035)); }
+    else if (kind === 'stream' || kind === 'brook') { f.type = 'bandpass'; f.Q.value = 0.9; L.push(lfo(f.frequency, 0.6, 500, kind === 'brook' ? 1900 : 1300)); L.push(lfo(g.gain, 0.21, 0.008, 0.028)); }
+    else { f.type = 'lowpass'; f.frequency.value = 380; L.push(lfo(g.gain, 0.02, 0.006, 0.02)); }   /* night: a low hush, with crickets below */
+    src.connect(f); f.connect(g); g.connect(master); src.start();
+    var b = { src: src, g: g, L: L, k: kind, t: null };
+    if (kind === 'night') b.t = setInterval(function () { if (on && Math.random() < 0.5) { var t = ctx.currentTime; for (var c = 0; c < 3; c++) tone(4200 + Math.random() * 300, t + c * 0.09, 0.05, 0.004, 'sine', master); } }, 2600);
+    if (kind === 'rain') b.t = setInterval(function () { if (on) { var t = ctx.currentTime; for (var c = 0; c < 4; c++) tone(2200 + Math.random() * 2600, t + Math.random() * 0.9, 0.04, 0.003, 'sine', master); } }, 900);
+    return b;
+  }
+  function dropBed(b) { if (!b) return; var t = ctx.currentTime; clearInterval(b.t); b.g.gain.cancelScheduledValues(t); b.L.forEach(function (o) { try { o.stop(); } catch (e) { } }); b.g.gain.setTargetAtTime(0, t, 2.5); b.src.stop(t + 9); }
+  function movement() {   /* every few minutes: a new key and a new pairing of voices inside the room */
+    root = room.roots[Math.floor(Math.random() * room.roots.length)] + (Math.random() < 0.3 ? 12 : 0) - 12 * (Math.random() < 0.3 ? 1 : 0);
+    vi = Math.floor(Math.random() * 4); step = 2 + Math.floor(Math.random() * 4);
+    clearTimeout(mvT); mvT = setTimeout(movement, (240 + Math.random() * 300) * 1000);
+  }
+  function setRoom(i) {   /* called when the channel's colour theme changes */
+    room = ROOMS[((i % ROOMS.length) + ROOMS.length) % ROOMS.length];
+    if (!on || !ctx) return; movement(); chord();
+    var old = bed; bed = makeBed(room.bed); dropBed(old);
   }
 
   /* ---------- cues ---------- */
@@ -130,12 +190,12 @@
   function start() {
     if (on) return; if (!ac()) return; on = true;
     if (ctx.state === 'suspended') ctx.resume();
-    chord(); chordT = setInterval(chord, 9000); plT = setTimeout(pluck, 1500);
+    movement(); chord(); chordT = setInterval(chord, 14000); plT = setTimeout(pluck, 1500); bed = makeBed(room.bed);
     music.gain.setTargetAtTime(MV, ctx.currentTime, 2.5);
     btn && btn.classList.add('on'); try { localStorage.setItem('ek_tv_snd', '1'); } catch (e) { }
   }
   function stop() {
-    if (!on) return; on = false; clearInterval(chordT); clearTimeout(plT);
+    if (!on) return; on = false; clearInterval(chordT); clearTimeout(plT); clearTimeout(mvT); dropBed(bed); bed = null;
     music.gain.setTargetAtTime(0, ctx.currentTime, 0.4); btn && btn.classList.remove('on');
     try { localStorage.setItem('ek_tv_snd', '0'); } catch (e) { }
   }
@@ -156,6 +216,6 @@
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
 
-  window.TVSND = { cue: cue, speak: speak, start: start, stop: stop, setMood: setMood, get on() { return on; },
+  window.TVSND = { room: setRoom, rooms: ROOMS, cue: cue, speak: speak, start: start, stop: stop, setMood: setMood, get on() { return on; },
     credit: 'موسیقی: ساختهٔ خود انتخاب، بی‌کپی‌رایت • صدای فارسی: Piper (amir)' };
 })();

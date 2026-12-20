@@ -1,4 +1,5 @@
 /* entekhab.net/tv — «تلویزیون انتخاب»: a 24-hour channel made of the site itself.
+   Author: Omid Dabbaghchi Mokri
    A rule-based director picks what to show next from the site's own data (news, calendar, fear & greed, regime,
    derivatives, ETF flows, the price, the observatory, the Bitcoin network, the whales) and walks through the site:
    Coin_Kurd's own indicators, one at a time on the real flat /market chart, market pages, the academy, films, quotes.
@@ -106,6 +107,27 @@
     ['/app/', 'اپلیکیشن‌ها', 'انتخاب روی اندروید، ویندوز و آیفون.', 'more'],
     ['/methodology/', 'روش کار و منابع داده', 'هر عدد سایت از کجا می‌آید و چطور حساب می‌شود.', 'more'],
     ['/status/', 'شفافیت و وضعیت', 'وضعیت زندهٔ سرویس‌ها و منابع داده.', 'more'],
+    ['/charts/open-interest/', 'اوپن اینترست به تفکیک صرافی', 'چقدر پول در قراردادهای آتی باز مانده و سهم هر صرافی از آن؛ بیت‌کوین، اتریوم و صدها ارز.', 'ana'],
+    ['/charts/long-short/', 'نسبت لانگ به شورت', 'سهم حساب‌های لانگ در بایننس و بای‌بیت، زنده؛ جمعیت به کدام سمت خم شده است.', 'ana'],
+    ['/charts/liquidations/', 'لیکوییدیشن‌های واقعی', 'دلار لانگ‌ها و شورت‌های لیکوییدشده، ساعت به ساعت و روز به روز.', 'ana'],
+    ['/charts/liquidation-map/', 'نقشهٔ لیکوییدیشن به تفکیک اهرم', 'در هر محدودهٔ قیمت چند دلار لانگ و شورت با چه اهرمی در خطر است.', 'ana'],
+    ['/charts/hyperliquid/', 'لیکوییدیشن واقعی هایپرلیکویید', 'قیمت لیکوییدیشن پوزیشن‌های واقعی هایپرلیکویید برای ارزهای بزرگ.', 'ana'],
+    ['/charts/cvd/', 'CVD؛ خرید تهاجمی اسپات و فیوچرز', 'خالص خرید و فروش تهاجمی؛ کدام بازار قیمت را هل می‌دهد، اسپات یا فیوچرز.', 'ana'],
+    ['/charts/basis/', 'پریمیوم کوین‌بیس و بیسیس فیوچرز', 'خریدار آمریکایی چقدر گران‌تر می‌خرد و قرارداد آتی چه فاصله‌ای با اسپات دارد.', 'ana'],
+    ['/charts/options/', 'آپشن‌ها: مکس پین و نوسان ضمنی', 'آپشن‌های بیت‌کوین و اتریوم در دریبیت: سررسیدها، مکس پین و نوسان مورد انتظار.', 'ana'],
+    ['/charts/volume-profile/', 'پروفایل حجم', 'معامله‌ها در کدام قیمت‌ها انجام شده‌اند؛ پرکارترین قیمت‌ها و ناحیهٔ ارزش.', 'ana'],
+    ['/charts/scanner/', 'اسکنر ارزها', 'همهٔ ارزهای سایت با شرط دلخواه: RSI، تغییر روزانه، حجم و روند.', 'tool'],
+    ['/charts/risk/', 'ریسک و حجم پوزیشن', 'یک پوزیشن چقدر می‌تواند ببازد و چه حجمی درست است؛ VaR و حد ضرر.', 'tool'],
+    ['/charts/network/', 'شبکهٔ بیت‌کوین و اتریوم', 'آدرس‌های فعال، تراکنش‌ها، نرخ هش و درآمد ماینرها.', 'fact'],
+    ['/charts/network-value/', 'ارزش شبکه و قانون متکالف', 'ارزش بازار در برابر کاربران فعال؛ شبکه گران است یا ارزان.', 'fact'],
+    ['/charts/thermocap/', 'ترموکپ بیت‌کوین', 'جمع همهٔ درآمد ماینرها از نخستین بلاک و فاصلهٔ قیمت از آن.', 'fact'],
+    ['/charts/capital-flow/', 'جریان سرمایهٔ واقعی', 'چند دلار سرمایهٔ واقعی در ۳۰ و ۹۰ روز گذشته وارد یا خارج شده است.', 'fact'],
+    ['/charts/capital-rotation/', 'چرخش سرمایه میان بیت‌کوین و آلت‌کوین‌ها', 'پول از بیت‌کوین به آلت‌ها می‌رود یا برعکس؛ سهم هر زنجیره.', 'fact'],
+    ['/charts/block-cycle/', 'موج بلاکی و چرخهٔ هاوینگ', 'جایگاه امروز در چرخهٔ چهارساله، فقط از روی ارتفاع بلاک.', 'fact'],
+    ['/charts/decentralization/', 'تمرکز استخراج بیت‌کوین', 'کدام استخرها بلاک‌ها را پیدا کردند و ضریب ناکاموتو.', 'fact'],
+    ['/charts/eth-supply/', 'عرضهٔ اتریوم پس از مرج', 'صدور، سوزاندن و تورم خالص اتریوم.', 'fact'],
+    ['/charts/defi/', 'دیفای: ارزش قفل‌شده', 'ارزش قفل‌شده در دیفای به تفکیک زنجیره و پروتکل.', 'fact'],
+    ['/charts/rare/', 'شاخص‌های کمیاب آنچین', '۲۲ شاخص آنچین و بازار که کمتر جایی پیدا می‌شوند.', 'fact'],
     ['/battle/', 'نبرد من', 'خریدارها و فروشنده‌ها در یک نبرد زنده؛ بازار مثل میدان جنگ.', 'more']
   ];
   var PG = {}; PAGES.forEach(function (p) { PG[p[0]] = p; });
@@ -359,6 +381,33 @@
   /* ---------- the stage ---------- */
   var G = window.TV3D || { flow: function () { }, globe: function () { }, warp: function () { }, busy: function () { }, shake: function () { }, tint: function () { }, flash: function () { } };
   var S = window.TVSEG || null, SND = window.TVSND || { cue: function () { }, speak: function () { return Promise.resolve(false); }, setMood: function () { }, on: false, credit: '' };
+  /* ---------- the colour theme of the hour (Omid, Dec 20: «رنگ‌بندی رو برای هر چند ساعت متفاوت کن ... تا تنها یک طرح و رنگ
+     باقی نمونه»). Six looks, each four hours, and the order moves on by one every day so a given hour never looks the same two
+     days running. A theme changes the whole picture: the panels and type (CSS variables), the 3D sky, floor, dust and globe,
+     the sting between scenes, how a headline arrives and the music's «room». It takes over under a sting, never mid-scene. */
+  var THEMES = [
+    { n: 'شب بنفش', h: ['#8b5cf6', '#22d3ee', '#34d399', '#fbbf24', '#f472b6'], h1l: '#a78bfa', lr: '196,181,253', bg: '13,10,42', gr: '24,16,64', sky: 0x0d0a2a, grid: [0x5b3fd6, 0x1e1a4a], core: 0x0f1240, sea: 0x2b2f7a, land: 0x7dd3fc, sg: 'a', mv: 'a' },
+    { n: 'شفق قطبی', h: ['#10b981', '#38bdf8', '#a3e635', '#facc15', '#2dd4bf'], h1l: '#6ee7b7', lr: '167,243,208', bg: '4,26,30', gr: '8,40,44', sky: 0x041a1e, grid: [0x0f766e, 0x08302f], core: 0x06262a, sea: 0x0b4a4a, land: 0xa7f3d0, sg: 'b', mv: 'b' },
+    { n: 'غروب طلایی', h: ['#f97316', '#fbbf24', '#f43f5e', '#fde68a', '#fb7185'], h1l: '#fdba74', lr: '254,215,170', bg: '33,12,10', gr: '52,20,14', sky: 0x210c0a, grid: [0x9a3412, 0x3a1410], core: 0x2a0f0a, sea: 0x5a1e12, land: 0xfde68a, sg: 'c', mv: 'c' },
+    { n: 'اقیانوس آرام', h: ['#3b82f6', '#06b6d4', '#818cf8', '#67e8f9', '#60a5fa'], h1l: '#93c5fd', lr: '191,219,254', bg: '5,14,38', gr: '10,24,58', sky: 0x050e26, grid: [0x1d4ed8, 0x0b1a44], core: 0x071338, sea: 0x0e2a66, land: 0x67e8f9, sg: 'd', mv: 'd' },
+    { n: 'نئون شب', h: ['#ec4899', '#a855f7', '#22d3ee', '#f0abfc', '#f472b6'], h1l: '#f9a8d4', lr: '251,207,232', bg: '24,6,34', gr: '40,10,52', sky: 0x180622, grid: [0xbe185d, 0x3b0a3f], core: 0x1f0730, sea: 0x4a1366, land: 0xf0abfc, sg: 'a', mv: 'e' },
+    { n: 'زمرد و طلا', h: ['#eab308', '#34d399', '#2dd4bf', '#fde047', '#a3e635'], h1l: '#fde68a', lr: '254,240,138', bg: '6,24,18', gr: '10,38,28', sky: 0x061812, grid: [0xa16207, 0x0b3022], core: 0x08201a, sea: 0x0f3f2e, land: 0xfde68a, sg: 'c', mv: 'b' }
+  ];
+  function hexRgb(h) { var n = parseInt(h.slice(1), 16); return (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255); }
+  var THI = -1, THF = Q.get('theme') != null ? +Q.get('theme') : null;
+  function themeNow() { if (THF != null && isFinite(THF)) return ((THF % 6) + 6) % 6; var t = Date.now() / 36e5; return (Math.floor(t / 4) + Math.floor(t / 24)) % 6; }
+  function theme(force) {
+    var i = themeNow(); if (i === THI && !force) return; THI = i; var t = THEMES[i], r = de.style;
+    r.setProperty('--h1', t.h[0]); r.setProperty('--h2', t.h[1]); r.setProperty('--h3', t.h[2]); r.setProperty('--h4', t.h[3]); r.setProperty('--h5', t.h[4]);
+    r.setProperty('--acc', t.h[0]); r.setProperty('--acc2', t.h[1]); r.setProperty('--h1l', t.h1l); r.setProperty('--h1r', hexRgb(t.h[0])); r.setProperty('--h2r', hexRgb(t.h[1]));
+    r.setProperty('--lr', t.lr); r.setProperty('--bgr', t.bg); r.setProperty('--gr', t.gr);
+    var tv = d.getElementById('tv'); if (tv) tv.className = tv.className.replace(/\b(sg|mv)-[a-e]\b/g, '').trim() + ' sg-' + t.sg + ' mv-' + t.mv;
+    try { G.theme && G.theme({ sky: t.sky, grid: t.grid, core: t.core, sea: t.sea, land: t.land, halo: t.h.map(function (c) { return parseInt(c.slice(1), 16); }) }); } catch (e) { }
+    try { SND.room && SND.room(i); } catch (e) { }
+  }
+  theme(true);
+  var ENT = ['', 'eb', 'ec', 'ed', 'ee', 'ef'], ENI = Math.floor(Math.random() * 6);   /* each scene's screen comes in from another side */
+
   var frame = $('tvFrame'), scr = $('tvFrameBox'), card = $('tvCard'), cur = null, l3T = 0, scrollT = 0;
   function sting(text, then) {
     var s = $('tvSting'); $('tvStingT').textContent = text || '';
@@ -431,8 +480,8 @@
   function showFrame(url, mode) {
     clearInterval(scrollT);
     if (url !== lastUrl) { lastUrl = url; frame.src = url; }
-    scr.className = 'tv-scr'; void scr.offsetWidth;
-    setTimeout(function () { scr.className = 'tv-scr on ' + (mode || 'front'); }, 60);
+    var en = ENT[ENI++ % ENT.length]; scr.className = 'tv-scr ' + en; void scr.offsetWidth;
+    setTimeout(function () { scr.className = 'tv-scr ' + en + ' on ' + (mode || 'front'); }, 60);
     G.busy(mode === 'front');                               /* the 3D world behind a full screen needs few frames */
   }
   function hideFrame() {
@@ -702,7 +751,7 @@
   }
   function play(sc) {
     SCI.forEach(function (t) { clearInterval(t); clearTimeout(t); }); SCI = []; clearMark();
-    cur = sc; lastChange = Date.now();
+    cur = sc; lastChange = Date.now(); theme();
     var tc = $('tvTC');
     hideFrame(); showCard(''); $('tvL3').classList.remove('on', 'mini'); $('tvNowT').textContent = ''; $('tvNowS').textContent = '';
     ident(); pnIdent(null);
@@ -1136,7 +1185,7 @@
   function talkScene() { var t = TALK[TK++ % TALK.length]; return { title: t[0], kicker: 'درک بازار', desc: '', dur: 32, set: function () { G.warp({ color: 0xa78bfa, speed: 12 }); }, card: function () { return cardTalk(t); } }; }
 
   /* ---------- the director: one chapter per market; rules choose the story ---------- */
-  var CH = 0, TOUR = 0, PROMOI = 0, SEEN = {}, OBSI = +ls.get('tv_obs') || 0, OCI = 0, EI = 0, FI = 0, WI = 0;
+  var CH = +ls.get('tv_ch') || 0, TOUR = +ls.get('tv_tour') || 0, PROMOI = +ls.get('tv_promo') || 0, SEEN = {}, OBSI = +ls.get('tv_obs') || 0, OCI = 0, EI = 0, FI = 0, WI = 0;
   var TOURL = PAGES.filter(function (p) { return !/^\/(market|battle|fear-greed)\/$/.test(p[0]); }).map(function (p) { return p[0]; });
   function fresh(path) { var t = SEEN[path]; return !t || Date.now() - t > 40 * 60e3; }
   function seen(path) { SEEN[path] = Date.now(); }
@@ -1211,14 +1260,15 @@
     var w = want[0]; if (!w) return null; seen(w[0]);
     return pageScene(w[0], 'تحلیل لحظه‌ای', { desc: w[1] });
   }
-  function tour() {
-    for (var k = 0; k < TOURL.length; k++) { var p = TOURL[TOUR++ % TOURL.length]; if (fresh(p)) { seen(p); return pageScene(p); } }
+  function tour() {   /* the whole site in turn; where it got to survives a reload (Omid, Dec 20: «خیلی چیزها رو از قلم انداخته») */
+    for (var k = 0; k < TOURL.length; k++) { var p = TOURL[TOUR++ % TOURL.length]; ls.set('tv_tour', String(TOUR)); if (fresh(p)) { seen(p); return pageScene(p); } }
     return pageScene(TOURL[TOUR++ % TOURL.length]);
   }
-  function promo() { var p = PROMO[PROMOI++ % PROMO.length]; seen(p[0]); return [{ title: p[1], kicker: 'در انتخاب', desc: p[2], dur: 14, set: function () { warp(0x34d399, 30); }, card: function () { return cardPromo(p); }, qr: 'https://' + SITE + p[0].replace(/#.*$/, '/') }, pageScene(p[0], 'در انتخاب')]; }
+  function tours(n) { var a = []; for (var k = 0; k < n; k++) a.push(tour()); return a; }
+  function promo() { var p = PROMO[PROMOI++ % PROMO.length]; ls.set('tv_promo', String(PROMOI)); seen(p[0]); return [{ title: p[1], kicker: 'در انتخاب', desc: p[2], dur: 14, set: function () { warp(0x34d399, 30); }, card: function () { return cardPromo(p); }, qr: 'https://' + SITE + p[0].replace(/#.*$/, '/') }, pageScene(p[0], 'در انتخاب')]; }
   var DIG = [['نهادها', 'قانون و دولت', 'داده‌های زنجیره', 'امنیت و هک'], ['اقتصاد کلان', 'نرخ بهره و تورم', 'سهام', 'کالا و طلا', 'تجارت جهانی'], ['کریپتو', 'تکنیکال', 'نهادها', 'قانون و دولت']];
   function chapter() {
-    var sym = SYMS[CH % SYMS.length], n = CH++, T = SLOTS[n % 2], A = [];
+    var sym = SYMS[CH % SYMS.length], n = CH++, T = SLOTS[n % 2], A = []; ls.set('tv_ch', String(CH));
     A.push({ title: 'سرخط بازار', kicker: 'تلویزیون انتخاب', sting: 'سرخط بازار', desc: 'مهم‌ترین خبرها و عددهای این ساعت', dur: 34, set: setGlobe, card: cardHead, qr: 'https://' + SITE + '/crypto-news/', qrl: SITE + '/crypto-news' });
     A.push(chartScene(sym, T[0]));
     A = A.concat(obsScenes());
@@ -1228,17 +1278,19 @@
     A.push(whaleScene()); if (n % 2 === 0) A.push(pageScene('/whales/', 'نهنگ‌ها', { dur: 40 }));
     A.push(chartScene(sym, T[2]));
     A.push(countScene());
+    A = A.concat(tours(1));
     A = A.concat(n % 2 ? etfScenes() : flowScenes());
     A.push(talkScene());
     A = A.concat(n % 2 ? [filmScene()] : lessonScenes());
     A.push(chartScene(sym, T[3]));
     A.push({ title: '۲۴ ساعت گذشته', kicker: 'خبرها به تفکیک موضوع', sting: '۲۴ ساعت در یک نگاه', desc: 'منابع خبری بین‌المللی، دسته‌بندی‌شده', dur: 34, set: function () { warp(0xf472b6, 12); }, card: function () { return cardDigest(DIG[n % DIG.length]); }, qr: 'https://' + SITE + '/crypto-news/', qrl: SITE + '/crypto-news' });
-    A = A.concat(obsScenes());
+    A = A.concat(n % 3 === 0 ? obsScenes() : tours(2));
     A.push(pageScene(n % 2 ? '/bubbles/' : '/heatmap/', 'نمای کل بازار'));
     A = A.concat(n % 2 ? worldScenes() : onchainScenes());
     A.push(chartScene(sym, T[4]));
     A.push({ title: 'سناریوهای ' + sym.n, kicker: 'اگر این شود، آن می‌شود', sting: 'سناریوها', desc: 'تصویر صعودی و نزولی بر پایهٔ داده‌های همین لحظه', dur: 40, set: function () { warp(0x8b5cf6, 10); }, card: function () { return cardScenario(sym); } });
     A.push(quoteScene());
+    A = A.concat(tours(1));
     A = A.concat(n % 3 === 2 ? [pageScene('/battle/', 'میدان نبرد', { desc: 'خریدارها در برابر فروشنده‌ها، زنده' })] : promo());
     A = A.concat(n % 2 ? flowScenes() : etfScenes());
     A.push({ title: 'جمع‌بندی ' + sym.n, kicker: 'هم‌نظری اندیکاتورها', sting: 'جمع‌بندی', desc: 'سیگنال‌های همهٔ تایم‌فریم‌ها کنار هم', dur: 30, set: function () { warp(0xfbbf24, 22); }, card: function () { return cardConsensus(sym); }, qr: 'https://' + SITE + '/indicators/', qrl: SITE + '/indicators',

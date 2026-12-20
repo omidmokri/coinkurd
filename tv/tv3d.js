@@ -1,4 +1,5 @@
 /* entekhab.net/tv — the 3D stage of «تلویزیون انتخاب».
+   Author: Omid Dabbaghchi Mokri
    One WebGL world with several sets built from live data, and a camera that moves and cuts between shots on its own:
    candle canyons (one lane per indicator, with its lines and buy/sell beams), the market city, the fear & greed reactor,
    the money river, the dominance orbit and a warp tunnel behind floating screens.
@@ -22,6 +23,7 @@
   var rim = new T.DirectionalLight(0x6d7cff, 0.45); rim.position.set(-40, 20, -50); S.add(rim);
 
   /* ---------- the world that is always there: floor grid, dust, horizon glow ---------- */
+  var TH = { core: 0x0f1240, sea: 0x2b2f7a, land: 0x7dd3fc };            /* the colour theme of the hour (set by theme()) */
   var grid = new T.GridHelper(600, 120, 0x5b3fd6, 0x1e1a4a); grid.position.y = -0.01; S.add(grid);
   var DN = 700, dg = new T.BufferGeometry(), dp = new Float32Array(DN * 3);
   for (var i = 0; i < DN; i++) { dp[i * 3] = (Math.random() - .5) * 260; dp[i * 3 + 1] = Math.random() * 80; dp[i * 3 + 2] = (Math.random() - .5) * 260; }
@@ -208,16 +210,16 @@
     clear(); SETNAME = 'globe'; o = o || {};
     var GR = 10, G = new T.Group(); G.position.set(0, 12, 0); G.rotation.x = .32; SET.add(G);
     var spin = new T.Group(); G.add(spin);
-    spin.add(new T.Mesh(new T.SphereGeometry(GR * .99, 48, 32), new T.MeshBasicMaterial({ color: 0x0f1240 })));
-    var atmU = { uT: { value: 0 } };
+    spin.add(new T.Mesh(new T.SphereGeometry(GR * .99, 48, 32), new T.MeshBasicMaterial({ color: TH.core })));
+    var atmU = { uT: { value: 0 }, uA: { value: new T.Color(HALO[0]) }, uB: { value: new T.Color(HALO[1]) }, uC: { value: new T.Color(HALO[4]) } };
     G.add(new T.Mesh(new T.SphereGeometry(GR * 1.16, 48, 32), new T.ShaderMaterial({
       uniforms: atmU, side: T.BackSide, blending: T.AdditiveBlending, transparent: true, depthWrite: false,
       vertexShader: 'varying vec3 vN;varying vec3 vV;void main(){vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
-      fragmentShader: 'uniform float uT;varying vec3 vN;varying vec3 vV;void main(){float f=pow(1.-abs(dot(vN,vV)),3.);vec3 a=vec3(.55,.36,.96),b=vec3(.13,.83,.93),c=vec3(.96,.45,.71);float k=.5+.5*sin(uT*.7+vN.y*2.5);vec3 col=mix(mix(a,b,k),c,.5+.5*sin(uT*.4+vN.x*3.));gl_FragColor=vec4(col*f*1.1,1.);}'
+      fragmentShader: 'uniform float uT;uniform vec3 uA;uniform vec3 uB;uniform vec3 uC;varying vec3 vN;varying vec3 vV;void main(){float f=pow(1.-abs(dot(vN,vV)),3.);vec3 a=uA,b=uB,c=uC;float k=.5+.5*sin(uT*.7+vN.y*2.5);vec3 col=mix(mix(a,b,k),c,.5+.5*sin(uT*.4+vN.x*3.));gl_FragColor=vec4(col*f*1.1,1.);}'
     })));
     var dots = window.EK_LAND ? EK_LAND.dots(1.5, GR * 1.003, ll) : null;
     function pts(arr, col, sz, op) { var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(arr, 3)); var p = new T.Points(g, new T.PointsMaterial({ color: col, size: sz, transparent: true, opacity: op, depthWrite: false })); spin.add(p); return p; }
-    if (dots) { pts(dots.sea, 0x2b2f7a, .1, .55); pts(dots.land, 0x7dd3fc, .2, .95); }
+    if (dots) { pts(dots.sea, TH.sea, .1, .55); pts(dots.land, TH.land, .2, .95); }
     /* Bitcoin's nodes: the site's own map of reachable nodes (chain.json) */
     var cells = (o.nodes && o.nodes.cells) || [], hubs = [];
     if (cells.length) {
@@ -262,7 +264,7 @@
     var N = 420, g = new T.BufferGeometry(), p = new Float32Array(N * 6), v = [];
     for (var i = 0; i < N; i++) { var a = Math.random() * 6.28, r = 6 + Math.random() * 40, z = -Math.random() * 300; v.push({ x: Math.cos(a) * r, y: 12 + Math.sin(a) * r * .6, z: z }); }
     g.setAttribute('position', new T.BufferAttribute(p, 3));
-    var col = new T.Color(o && o.color || HALO[Math.floor(Math.random() * 5)]);
+    var col = new T.Color(o && o.color === 0xe11d2e ? o.color : HALO[Math.floor(Math.random() * 5)]);   /* the theme's own colours; red stays for breaking news */
     var lines = new T.LineSegments(g, new T.LineBasicMaterial({ color: col, transparent: true, opacity: .55, blending: T.AdditiveBlending, depthWrite: false })); SET.add(lines);
     var sp = o && o.speed || 40;
     ANIM.push(function (t, dt) {
@@ -351,6 +353,14 @@
     candles: candles, city: city, gauge: gauge, flow: flow, orbit: orbit, warp: warp, globe: globe, HALO: HALO,
     busy: function (b) { busy = !!b; }, cut: cut, shake: function (a) { shake = a || 1.2; }, flash: flash,
     tint: function (hex) { S.fog.color.set(hex || SKY); S.background.set(hex || SKY); },
+    /* the colour theme of the hour (Omid, Dec 20: a different look every few hours): sky, floor, dust and globe */
+    theme: function (t) {
+      if (!t) return; SKY = t.sky; S.background.set(SKY); S.fog.color.set(SKY);
+      if (t.halo) for (var k = 0; k < 5; k++) HALO[k] = t.halo[k];
+      for (var i = 0; i < DN; i++) { hc.set(HALO[i % 5]); dc[i * 3] = hc.r; dc[i * 3 + 1] = hc.g; dc[i * 3 + 2] = hc.b; } dg.attributes.color.needsUpdate = true;
+      S.remove(grid); grid.geometry.dispose(); grid.material.dispose(); grid = new T.GridHelper(600, 120, t.grid[0], t.grid[1]); grid.position.y = -0.01; S.add(grid);
+      TH.core = t.core; TH.sea = t.sea; TH.land = t.land;
+    },
     set: function () { return SETNAME; }, fps: 0
   };
   warp({});
