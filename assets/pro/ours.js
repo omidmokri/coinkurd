@@ -16,7 +16,7 @@
   var st = { list: 'wait', srv: 'wait' };   /* list: wait · ok · fail, what the dialog says while the list is away; srv: Omid's own server's list */
   /* the markets Omid's server can work out (the same rule as the server's own): any coin an exchange lists, Iran's market,
      forex. Since Dec 14 the server runs any of them the moment someone opens it, not only the ones on its list */
-  var SYMOK = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1|_IRT|_PERP)?|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6}|GM_[A-Z0-9]{2,16})$/, NOTE = {};   /* GM_: the site's own index files, run on his server too (Omid Dabbaghchi Mokri) */
+  var SYMOK = /^(?:[A-Z0-9]{1,12}(?:_[A-Z]{3}|_F1|_IRT|_PERP)?|IR_[A-Z0-9]{2,12}|FX_[A-Z]{6}|GM_[A-Z0-9]{2,16}|[A-Z0-9]{1,12}_BS)$/, NOTE = {};   /* GM_: the site's own index files; _BS: Bitstamp's USD markets; both run on his server too (Omid Dabbaghchi Mokri) */
   /* how often an open chart asks again: a 1-minute chart every 20 seconds, longer ones every minute */
   var TFU = { m: 60, h: 3600, d: 86400, w: 604800, M: 2592000 };
   function ttl(tf) { var m = /^(\d+)(m|h|d|w|M)$/.exec(tf || ''), sec = m ? +m[1] * TFU[m[2]] : 3600; return Math.max(15e3, Math.min(TTL, sec * 1000 / 3)); }
