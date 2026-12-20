@@ -15,7 +15,7 @@
 //   9. drawings made with force_overlay = true (labels, lines, boxes, …): the engine keeps them apart (__labels_overlay__
 //      and the like) and the runner read only the usual ones, so on a price-chart script they were lost; TradingView
 //      draws them on the price chart, so they are now read with the others
-export const CORE_VER = '2026-12-20c';   // a new one makes the server check the vault's failing scripts again
+export const CORE_VER = '2026-12-20d';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 9: drawings made with force_overlay = true are read too when the script itself sits on the price chart
   ["  const live = (k, max) => { const row = ctx.plots && ctx.plots[k] && ctx.plots[k].data; const all = []; for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) if (z && !z._deleted) all.push(z); return all.slice(-Math.max(1, Math.min(500, max | 0 || 50))); };",
@@ -32,7 +32,7 @@ export const CORE_FIXES = [
    + "  for (const z of live('__labels__', ind.max_labels_count)) {\n"
    + "    const t = tOf(z.xloc, z.x); if (t === null || (z.yloc === 'pr' && !fin(z.y))) { if (t === null) LD.nx++; else LD.ny++; if (LD.s.length < 12) LD.s.push([String(TX(z.text) || '').slice(0, 40), String(z.xloc), ldv(z.x), String(z.yloc), ldv(z.y)]); continue; }"],
   ["  if (L.length) scene.L = L; if (G.length) scene.G = G;",
-   "  if (L.length) scene.L = L; if (LD.all) scene.LD = LD; if (G.length) scene.G = G;"],
+   "  if (ctx.__lst) { LD.cr = ctx.__lst.cr; LD.lim = ctx.__lst.lim; LD.rb = ctx.__lst.rb; LD.dd = ctx.__lst.dd | 0; LD.lt = ctx.__lst.lt; LD.mx = ind.max_labels_count | 0 || 50; }\n  if (L.length) scene.L = L; if (LD.all || ctx.__lst) scene.LD = LD; if (G.length) scene.G = G;"],
   // 1 + 2: own functions only block a rename; v5 reserved names
   ["  const ren = (s, from, to) => own.has(from) ? s : s.replace(",
    "  const ownFn = new Set(); for (const m of s.matchAll(/^\\s*([A-Za-z_]\\w*)\\s*\\([^\\n]*?\\)\\s*=>/gm)) ownFn.add(m[1]);\n"
@@ -406,6 +406,20 @@ export const PINETS_FIXES = [
    (m, V, t, e, i) => 'BinaryExpression:' + V + '=function(' + t + ',' + e + '){if(' + t + '.type==="BinaryExpression"&&' + t + '.operator==="+"){'
      + e + '.write("((__pa,__pb)=>typeof __pa===\\"string\\"?__pa+(typeof __pb===\\"number\\"&&__pb!==__pb?\\"\\":__pb):typeof __pb===\\"string\\"&&typeof __pa===\\"number\\"&&__pa!==__pa?__pb:__pa+__pb)(");this[' + t + '.left.type](' + t + '.left,' + e + ');' + e + '.write(", ");this[' + t + '.right.type](' + t + '.right,' + e + ');' + e + '.write(")");return}'
      + 'const ' + i + '=' + t + '.operator==="in";'],
+  // j. a trace of the script's labels, kept as numbers in the scene's LD: how many it made, how many the engine removed
+  //    because the script holds more than its max_labels_count (oldest first, as on TradingView), and how many a re-run
+  //    of the open bar took back and how many the script deleted itself, with up to 12 different kinds of removed ones (their words, numbers shown as #). It changes no result; it only shows where
+  //    a label TradingView draws was lost. Omid Dabbaghchi Mokri
+  [/this\._labels\.push\((\w+)\),this\._enforceMaxCount\(\),\1\}_enforceMaxCount\(\)\{const (\w+)=this\.context\.indicator\?\.max_labels_count\?\?50,([\s\S]{0,160}?)(\w+)\._deleted\|\|\(\4\._deleted=!0,(\w+)\+\+\)/,
+   (m, g, e, mid, s2, n) => '(this.context.__lst=this.context.__lst||{cr:0,lim:0,rb:0,lt:[]}).cr++,this._labels.push(' + g + '),this._enforceMaxCount(),' + g
+     + '}_enforceMaxCount(){const ' + e + '=this.context.indicator?.max_labels_count??50,' + mid + s2 + '._deleted||(' + s2 + '._deleted=!0,' + n + '++,'
+     + '(this.context.__lst=this.context.__lst||{cr:0,lim:0,rb:0,lt:[]}).lim++,((__k)=>this.context.__lst.lt.length<12&&!this.context.__lst.lt.includes(__k)&&this.context.__lst.lt.push(__k))(typeof ' + s2 + '.text==="string"?' + s2 + '.text.replace(/[0-9.,]+/g,"#").slice(0,40):"?"))'],
+  [/rollbackFromBar\((\w+)\)\{this\._labels=this\._labels\.filter\((\w+)=>\2\._createdAtBar<\1\)/,
+   (m, e, i) => 'rollbackFromBar(' + e + '){const __n=this._labels.length;this._labels=this._labels.filter(' + i + '=>' + i + '._createdAtBar<' + e + ');'
+     + '(this.context.__lst=this.context.__lst||{cr:0,lim:0,rb:0,lt:[]}).rb+=__n-this._labels.length'],
+  [/delete\((\w+)\)\{\1&&\(\1\._deleted=!0\)\}get all\(\)\{return this\._labels/,
+   (m, e) => 'delete(' + e + '){' + e + '&&!' + e + '._deleted&&((this.context.__lst=this.context.__lst||{cr:0,lim:0,rb:0,lt:[]}).dd=(this.context.__lst.dd|0)+1);'
+     + e + '&&(' + e + '._deleted=!0)}get all(){return this._labels'],
 ];
 export function patchPinets(body) {
   const missed = [];
