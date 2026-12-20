@@ -401,7 +401,7 @@
     r.setProperty('--h1', t.h[0]); r.setProperty('--h2', t.h[1]); r.setProperty('--h3', t.h[2]); r.setProperty('--h4', t.h[3]); r.setProperty('--h5', t.h[4]);
     r.setProperty('--acc', t.h[0]); r.setProperty('--acc2', t.h[1]); r.setProperty('--h1l', t.h1l); r.setProperty('--h1r', hexRgb(t.h[0])); r.setProperty('--h2r', hexRgb(t.h[1]));
     r.setProperty('--lr', t.lr); r.setProperty('--bgr', t.bg); r.setProperty('--gr', t.gr);
-    var tv = d.getElementById('tv'); if (tv) tv.className = tv.className.replace(/\b(sg|mv)-[a-e]\b/g, '').trim() + ' sg-' + t.sg + ' mv-' + t.mv;
+    ['tv', 'tvPn'].forEach(function (id) { var e = d.getElementById(id); if (e) e.className = e.className.replace(/\b(sg|mv)-[a-e]\b/g, '').replace(/\s+/g, ' ').trim() + ' sg-' + t.sg + ' mv-' + t.mv; });   /* the phone panel gets the same look (Omid, Dec 20) */
     try { G.theme && G.theme({ sky: t.sky, grid: t.grid, core: t.core, sea: t.sea, land: t.land, halo: t.h.map(function (c) { return parseInt(c.slice(1), 16); }) }); } catch (e) { }
     try { SND.room && SND.room(i); } catch (e) { }
   }
@@ -496,7 +496,7 @@
   var PN = null;
   function pnInit() {
     if (!DUAL || PN) return;
-    var el = d.createElement('div'); el.id = 'tvPn'; el.className = 'pn'; el.setAttribute('aria-hidden', 'true');
+    var el = d.createElement('div'); el.id = 'tvPn'; el.className = 'pn' + (THI >= 0 ? ' sg-' + THEMES[THI].sg + ' mv-' + THEMES[THI].mv : ''); el.setAttribute('aria-hidden', 'true');
     el.innerHTML = '<i class="pn-au a1"></i><i class="pn-au a2"></i><div class="pn-top"><img src="/assets/logo-h.webp" alt=""><div class="pn-brand"><b>تلویزیون انتخاب</b><span class="pn-live"><i></i>زنده</span></div><span class="pn-clk" id="pnClk"></span></div>' +
       '<div class="pn-hd" id="pnHd"><span class="pn-k" id="pnK"></span><h1 class="pn-t" id="pnT"></h1></div>' +
       '<div class="pn-body i" id="pnBody"><iframe id="pnFrame" title="entekhab.net" scrolling="no" tabindex="-1"></iframe><div class="pn-cd tv-type on" id="pnCard"></div>' +
@@ -563,7 +563,8 @@
       w.scrollBy({ top: Math.round(w.innerHeight * 0.6), behavior: 'smooth' });
     }, Math.max(5000, Math.min(8000, dur * 1000 / 9)));
   }
-  function pnShow(m) { var b = $('pnBody'), was = b.className; b.className = 'pn-body ' + m; if (was !== b.className) { void b.offsetWidth; b.classList.add('sw'); } setTimeout(pnStrips, 400); }
+  var PNE = ['ia', 'ib', 'ic', 'id'], PNI = 0;   /* the phone's content arrives a different way each scene, like the big screen's */
+  function pnShow(m) { var b = $('pnBody'), was = b.className.replace(/\s*\b(sw|i[a-d])\b/g, ''); b.className = 'pn-body ' + m; if (was !== b.className) { void b.offsetWidth; b.classList.add('sw', PNE[PNI++ % PNE.length]); } setTimeout(pnStrips, 400); }
   function pnNoHead(on) { $('pnHd').classList.toggle('off', on); $('tvPn').classList.toggle('nohd', on); }
   function pnFrameHead(sc) {   /* a page that names itself in its own heading needs no second name above it */
     var f = $('pnFrame'), t = sc.title || ''; if (!t) return;
