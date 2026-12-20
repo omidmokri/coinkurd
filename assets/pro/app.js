@@ -1348,17 +1348,20 @@
     this.clearInds();
     var ch = this.chart, self = this, pane = 0, panes = [], paneOf = {};
     function newPane(x) { var k = x.pj && paneOf[x.pj] ? paneOf[x.pj] : ++pane; paneOf[x.u] = k; return k; }   /* «Move to → existing pane» (Omid Dabbaghchi Mokri) */
+    /* a script drawn by pine.js: in a pane of its own when its code says so, unless moved into the chart's pane, and the other
+       way round for one drawn on the price, as «Move to» does on TradingView (Omid Dabbaghchi Mokri) */
+    function pinePane(x, D, sc) { var osc = sc.d.ov === 0 || !!D.osc; return (osc ? x.pm !== 'main' : x.pm === 'pane') ? newPane(x) : 0; }
     this.cfg.inds.forEach(function (x) {
       var D = I.DEF[x.id]; if (!D || x.off) return;
       if (!visOn(x, self.cfg.tf)) { self.series[x.u] = { list: [], keys: [], def: D, x: x, pane: 0, hid: 1 }; return; }   /* Visibility: not drawn on this timeframe */
       if (D.pub && P.Pine && I.PUB) {          /* scripts that run in the visitor's browser (pubpine.js), drawn by pine.js as «our» ones are (Omid Dabbaghchi Mokri) */
         var bp = self.xform() ? self.disp : self.bars || [], scp = I.PUB.scene(x.id, self, bp, x.pn && x.pn.ov);
-        if (scp) { var prp = P.Pine.build(self, x, scp.d.ov === 0 ? newPane(x) : 0, scp); prp.pub = 1; if (prp.paneInfo) panes.push(prp.paneInfo); self.series[x.u] = prp; return; }
+        if (scp) { var prp = P.Pine.build(self, x, pinePane(x, D, scp), scp); prp.pub = 1; if (prp.paneInfo) panes.push(prp.paneInfo); self.series[x.u] = prp; return; }
       }
       if (D.ours && P.Pine && I.OURS && I.OURS.sceneOf) {          /* «our» indicators: everything the script's code drew, as TradingView draws it (pine.js) */
         var r = I.OURS.sceneOf(x.id, self.cfg.sym, self.cfg.tf, x.pn && x.pn.ov);
         if (r && r.sc) {
-          var pr = P.Pine.build(self, x, r.sc.d.ov === 0 || D.osc ? newPane(x) : 0, r.sc); pr.st = r.st; pr.spot = I.OURS.spot ? I.OURS.spot(self.cfg.sym) : '';
+          var pr = P.Pine.build(self, x, pinePane(x, D, r.sc), r.sc); pr.st = r.st; pr.spot = I.OURS.spot ? I.OURS.spot(self.cfg.sym) : '';
           if (pr.paneInfo) panes.push(pr.paneInfo);
           self.series[x.u] = pr; return;
         }
@@ -1733,11 +1736,11 @@
     function joinPane(dir) {                            /* «Existing pane above / below»: into that pane, beside what is there */
       var G = panes(), a = pk - 1, b2 = a + dir; if (a < 0 || b2 < -1 || b2 >= G.length) return;
       G[a] = G[a].filter(function (z) { return z !== x; });
-      if (b2 < 0) { delete x.pj; if (D.pane === true) x.pm = 'main'; else delete x.pm; cell.cfg.inds = cell.cfg.inds.filter(function (z) { return z !== x; }).concat([x]); return regroup(G); }   /* up into the chart's own pane, on a scale of its own */
+      if (b2 < 0) { delete x.pj; if (D.pane === true || D.ours || D.pub) x.pm = 'main'; else delete x.pm; cell.cfg.inds = cell.cfg.inds.filter(function (z) { return z !== x; }).concat([x]); return regroup(G); }   /* up into the chart's own pane, on a scale of its own */
       G[b2].push(x); regroup(G);
     }
     function fromMain(join) {                           /* from the chart's pane: «Existing pane below» or «New pane below» (Omid Dabbaghchi Mokri) */
-      var G = panes(); if (D.pane === true) delete x.pm; else x.pm = 'pane'; delete x.pin;
+      var G = panes(); if (D.pane === true && !D.ours && !D.pub) delete x.pm; else x.pm = 'pane'; delete x.pin;
       if (join && G[0]) G[0].push(x); else G.unshift([x]);
       regroup(G);
     }
@@ -1762,7 +1765,7 @@
         var main = st.look.pscale === 'left' ? 'l' : 'r', cur = x.pin || (x.pm === 'main' ? 'n' : main);
         return { label: T({ r: 'pinR', l: 'pinL', n: 'pinN' }[k]), on: cur === k, act: function () { x.pin = k === main && x.pm !== 'main' ? undefined : k; if (!x.pin) delete x.pin; cell.indsChanged(); cell.chart.applyOptions(allOpts(cell)); setTimeout(function () { cell.plgPos(); }, 120); } };
       }) } : null,
-      pk === 0 && !D.ours && !D.pub && D.pane !== 'vol' ? { label: T('mvTo'), icon: '-', sub: [
+      pk === 0 && D.pane !== 'vol' ? { label: T('mvTo'), icon: '-', sub: [
         { label: T('mvExUp'), disabled: true },
         { label: T('mvExDn'), disabled: np < 1, act: function () { fromMain(true); } },
         { label: T('mvUp'), disabled: true },
@@ -1772,7 +1775,7 @@
         return { label: T({ r: 'pinR', l: 'pinL', n: 'pinN' }[k]), on: cur === k, act: function () { x.pin = k === main ? undefined : k; if (!x.pin) delete x.pin; cell.indsChanged(); cell.chart.applyOptions(allOpts(cell)); setTimeout(function () { cell.plgPos(); }, 120); } };
       }) } : null,
       pk > 0 ? { label: T('mvTo'), icon: '-', sub: [
-        { label: T('mvExUp'), disabled: pk <= 1 && (D.ours || D.pub || D.pane === 'vol'), act: function () { joinPane(-1); } },
+        { label: T('mvExUp'), disabled: pk <= 1 && D.pane === 'vol', act: function () { joinPane(-1); } },
         { label: T('mvExDn'), disabled: pk >= np, act: function () { joinPane(1); } },
         { label: T('mvUp'), disabled: pk <= 1 && grp.length < 2, act: function () { mvPane(-1); } },
         { label: T('mvDn'), disabled: pk >= np && grp.length < 2, act: function () { mvPane(1); } }] } : null,
