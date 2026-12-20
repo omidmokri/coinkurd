@@ -2027,7 +2027,8 @@
     var st = (this.o.styleFor && this.o.styleFor(k)) || {};
     var s = { c: st.c || (k === 'measure' || k === 'prange' || k === 'drange' ? '#2962ff' : k === 'fib' || k === 'fibext' ? '#787b86' : DEF.c), w: st.w || DEF.w, d: st.d != null ? st.d : (k === 'fib' || k === 'fibext' ? 1 : 0) };
     /* the rest of a tool's saved default — fill, extensions, levels, text size, TradingView's options — comes along with it */
-    ['f', 'fo', 'l', 'r', 'lv', 'dv', 'rows', 'fs', 'tc', 'ml', 'mc', 'mw', 'md', 'fl', 'tl', 'lw', 'ld', 'rv', 'pr', 'lvs', 'lm', 'lh', 'lvv', 'bo', 'ti', 'tv', 'th', 'pfl', 'pex', 'ps', 'gp', 'gt', 'gll', 'glr', 'glt', 'glb', 'f2', 'fo2', 'gan', 'gac', 'gql', 'gqf', 'gqa', 'rr', 'pbr', 'gfl', 'gfb', 'po', 'fcs', 'fx2', 'fxa', 'bpa', 'et', 'eb', 'bd', 'bdc', 'bdw', 'lt', 'lfs', 'lb', 'lbc', 'fc', 'sts', 'gfo', 'avw', 'vpo', 'le', 're', 'pv', 'pvc', 'pvf', 'pvb', 'pvi'].forEach(function (x) { if (st[x] !== undefined) s[x] = st[x]; });
+    /* owner 2026-12-20: every saved setting comes along, whatever the tool (colour, width and line style are settled above) */
+    Object.keys(st).forEach(function (x) { if (x !== 'c' && x !== 'w' && x !== 'd' && x !== 'x' && x !== 'nm' && st[x] !== undefined) s[x] = JSON.parse(JSON.stringify(st[x])); });
     if (k === 'text') s.x = '';
     if (k === 'emoji') { s.x = (this.o.emoji && this.o.emoji()) || '\u2B50'; s.fs = 26; }
     if (k === 'barpat') s.c = st.c || '#2962ff'; if (k === 'table') s.tb = [['', '', ''], ['', '', ''], ['', '', '']];
