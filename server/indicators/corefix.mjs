@@ -15,7 +15,7 @@
 //   9. drawings made with force_overlay = true (labels, lines, boxes, …): the engine keeps them apart (__labels_overlay__
 //      and the like) and the runner read only the usual ones, so on a price-chart script they were lost; TradingView
 //      draws them on the price chart, so they are now read with the others
-export const CORE_VER = '2026-12-20g';   // a new one makes the server check the vault's failing scripts again
+export const CORE_VER = '2026-12-20h';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 9: drawings made with force_overlay = true are read too when the script itself sits on the price chart
   ["  const live = (k, max) => { const row = ctx.plots && ctx.plots[k] && ctx.plots[k].data; const all = []; for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) if (z && !z._deleted) all.push(z); return all.slice(-Math.max(1, Math.min(500, max | 0 || 50))); };",
@@ -413,7 +413,8 @@ export const PINETS_FIXES = [
   [/this\._labels\.push\((\w+)\),this\._enforceMaxCount\(\),\1\}_enforceMaxCount\(\)\{const (\w+)=this\.context\.indicator\?\.max_labels_count\?\?50,([\s\S]{0,160}?)(\w+)\._deleted\|\|\(\4\._deleted=!0,(\w+)\+\+\)/,
    (m, g, e, mid, s2, n) => '(this.context.__lst=this.context.__lst||{cr:0,lim:0,rb:0,lt:[]}).cr++,'
      + '((__k)=>{const L=this.context.__lst;L.ct=L.ct||[];L.ct.length<16&&!L.ct.includes(__k)&&L.ct.push(__k)})(typeof ' + g + '.text==="string"?' + g + '.text.replace(/[0-9.,]+/g,"#").slice(0,40):"?"),'
-     + '(this.context.idx===this.context.length-1&&((__k)=>{const L=this.context.__lst;L.ev=L.ev||[];const __t=L.ev[L.ev.length-1];if(__t&&__t.replace(/ x\\d+$/,"")===__k){const __m=/ x(\\d+)$/.exec(__t);L.ev[L.ev.length-1]=__k+" x"+((__m?+__m[1]:1)+1)}else L.ev.length<80&&L.ev.push(__k)})("N:"+(typeof ' + g + '.text==="string"?' + g + '.text.replace(/[0-9.,]+/g,"#").slice(0,30):"?"))),'
+     + '(this.context.idx===this.context.length-1&&((__k)=>{const L=this.context.__lst;L.ev=L.ev||[];const __t=L.ev[L.ev.length-1];if(__t&&__t.replace(/ x\\d+$/,"")===__k){const __m=/ x(\\d+)$/.exec(__t);L.ev[L.ev.length-1]=__k+" x"+((__m?+__m[1]:1)+1)}else L.ev.length<160&&L.ev.push(__k)})("N:"+(typeof ' + g + '.text==="string"?' + g + '.text.replace(/[0-9.,]+/g,"#").slice(0,30):"?"))),'
+     + '(this.context.__lst.q=(this.context.__lst.q|0)+1,' + g + '.__q=this.context.__lst.q),'
      + 'this._labels.push(' + g + '),this._enforceMaxCount(),' + g
      + '}_enforceMaxCount(){const ' + e + '=this.context.indicator?.max_labels_count??50,' + mid + s2 + '._deleted||(' + s2 + '._deleted=!0,' + n + '++,'
      + '(this.context.__lst=this.context.__lst||{cr:0,lim:0,rb:0,lt:[]}).lim++,((__k)=>this.context.__lst.lt.length<12&&!this.context.__lst.lt.includes(__k)&&this.context.__lst.lt.push(__k))(typeof ' + s2 + '.text==="string"?' + s2 + '.text.replace(/[0-9.,]+/g,"#").slice(0,40):"?"))'],
@@ -424,7 +425,7 @@ export const PINETS_FIXES = [
    (m, e) => 'delete(' + e + '){' + e + '&&!' + e + '._deleted&&((this.context.__lst=this.context.__lst||{cr:0,lim:0,rb:0,lt:[]}).dd=(this.context.__lst.dd|0)+1,'
      + '((__k)=>{const L=this.context.__lst;L.dt=L.dt||[];L.dt.length<12&&!L.dt.includes(__k)&&L.dt.push(__k)})((typeof ' + e + '.text==="string"?' + e + '.text.replace(/[0-9.,]+/g,"#").slice(0,40):"?")'
      + '+(this.context.idx===this.context.length-1?" @last":"")+(' + e + '._createdAtBar===this.context.idx?" @same":"")),'
-     + 'this.context.idx===this.context.length-1&&((__k)=>{const L=this.context.__lst;L.ev=L.ev||[];const __t=L.ev[L.ev.length-1];if(__t&&__t.replace(/ x\\d+$/,"")===__k){const __m=/ x(\\d+)$/.exec(__t);L.ev[L.ev.length-1]=__k+" x"+((__m?+__m[1]:1)+1)}else L.ev.length<80&&L.ev.push(__k)})((' + e + '._va?"D*:":"D:")+(typeof ' + e + '.text==="string"?' + e + '.text.replace(/[0-9.,]+/g,"#").slice(0,30):"?")));'
+     + 'this.context.idx===this.context.length-1&&((__k)=>{const L=this.context.__lst;L.ev=L.ev||[];const __t=L.ev[L.ev.length-1];if(__t&&__t.replace(/ x\\d+$/,"")===__k){const __m=/ x(\\d+)$/.exec(__t);L.ev[L.ev.length-1]=__k+" x"+((__m?+__m[1]:1)+1)}else L.ev.length<160&&L.ev.push(__k)})((' + e + '._va?"D*:":"D:")+(typeof ' + e + '.text==="string"?' + e + '.text.replace(/[0-9.,]+/g,"#").slice(0,30):"?")+" ~"+((this.context.__lst.q|0)-(' + e + '.__q|0))));'
      + e + '&&(' + e + '._deleted=!0)}get all(){return this._labels'],
   [/get all\(\)\{return this\._labels\.filter\((\w+)=>!\1\._deleted\)\}/,
    (m, x) => 'get all(){const __a=this._labels.filter(' + x + '=>!' + x + '._deleted);if(this.context.idx===this.context.length-1){'
@@ -440,7 +441,8 @@ export const PINETS_FIXES = [
   [/get isconfirmed\(\)\{return this\.context\.data\.closeTime\.data\[this\.context\.idx\]<=Date\.now\(\)\}/,
    () => 'get isconfirmed(){if(this.context.idx===this.context.length-1){const L=(this.context.__lst=this.context.__lst||{cr:0,lim:0,rb:0,lt:[]});L.bs=L.bs||{};L.bs.isconfirmed=(L.bs.isconfirmed|0)+1}return this.context.data.closeTime.data[this.context.idx]<=Date.now()}'],
   [/get islast\(\)\{return this\.context\.idx===this\.context\.length-1\}get isfirst\(\)\{return this\.context\.idx===0\}get ishistory\(\)\{return this\.context\.idx<this\.context\.length-1\}get isrealtime\(\)\{return this\.context\.idx===this\.context\.length-1\}/,
-   () => '__bsn(k){if(this.context.idx===this.context.length-1){const L=(this.context.__lst=this.context.__lst||{cr:0,lim:0,rb:0,lt:[]});L.bs=L.bs||{};L.bs[k]=(L.bs[k]|0)+1}}'
+   () => '__bsn(k){if(this.context.idx===this.context.length-1){const L=(this.context.__lst=this.context.__lst||{cr:0,lim:0,rb:0,lt:[]});L.bs=L.bs||{};L.bs[k]=(L.bs[k]|0)+1;'
+     + 'if(k==="isrealtime"||k==="islast"){L.ev=L.ev||[];const c=k==="isrealtime"?"R":"S",t=L.ev[L.ev.length-1];if(t&&t.replace(/ x\\d+$/,"")===c){const m=/ x(\\d+)$/.exec(t);L.ev[L.ev.length-1]=c+" x"+((m?+m[1]:1)+1)}else L.ev.length<160&&L.ev.push(c)}}}'
      + 'get islast(){this.__bsn("islast");return this.context.idx===this.context.length-1}get isfirst(){return this.context.idx===0}'
      + 'get ishistory(){this.__bsn("ishistory");return this.context.idx<this.context.length-1}get isrealtime(){this.__bsn("isrealtime");return this.context.idx===this.context.length-1}'],
 ];
