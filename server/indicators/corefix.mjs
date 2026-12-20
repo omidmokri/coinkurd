@@ -15,7 +15,7 @@
 //   9. drawings made with force_overlay = true (labels, lines, boxes, …): the engine keeps them apart (__labels_overlay__
 //      and the like) and the runner read only the usual ones, so on a price-chart script they were lost; TradingView
 //      draws them on the price chart, so they are now read with the others
-export const CORE_VER = '2026-12-20e';   // a new one makes the server check the vault's failing scripts again
+export const CORE_VER = '2026-12-20f';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 9: drawings made with force_overlay = true are read too when the script itself sits on the price chart
   ["  const live = (k, max) => { const row = ctx.plots && ctx.plots[k] && ctx.plots[k].data; const all = []; for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) if (z && !z._deleted) all.push(z); return all.slice(-Math.max(1, Math.min(500, max | 0 || 50))); };",
@@ -32,7 +32,7 @@ export const CORE_FIXES = [
    + "  for (const z of live('__labels__', ind.max_labels_count)) {\n"
    + "    const t = tOf(z.xloc, z.x); if (t === null || (z.yloc === 'pr' && !fin(z.y))) { if (t === null) LD.nx++; else LD.ny++; if (LD.s.length < 12) LD.s.push([String(TX(z.text) || '').slice(0, 40), String(z.xloc), ldv(z.x), String(z.yloc), ldv(z.y)]); continue; }"],
   ["  if (L.length) scene.L = L; if (G.length) scene.G = G;",
-   "  if (ctx.__lst) { LD.cr = ctx.__lst.cr; LD.lim = ctx.__lst.lim; LD.rb = ctx.__lst.rb; LD.dd = ctx.__lst.dd | 0; LD.dt = ctx.__lst.dt; LD.ct = ctx.__lst.ct; LD.lt = ctx.__lst.lt; LD.mx = ind.max_labels_count | 0 || 50; }\n  if (L.length) scene.L = L; if (LD.all || ctx.__lst) scene.LD = LD; if (G.length) scene.G = G;"],
+   "  if (ctx.__lst) { LD.cr = ctx.__lst.cr; LD.lim = ctx.__lst.lim; LD.rb = ctx.__lst.rb; LD.dd = ctx.__lst.dd | 0; LD.dt = ctx.__lst.dt; LD.ct = ctx.__lst.ct; LD.ev = ctx.__lst.ev; LD.lt = ctx.__lst.lt; LD.mx = ind.max_labels_count | 0 || 50; }\n  if (L.length) scene.L = L; if (LD.all || ctx.__lst) scene.LD = LD; if (G.length) scene.G = G;"],
   // 1 + 2: own functions only block a rename; v5 reserved names
   ["  const ren = (s, from, to) => own.has(from) ? s : s.replace(",
    "  const ownFn = new Set(); for (const m of s.matchAll(/^\\s*([A-Za-z_]\\w*)\\s*\\([^\\n]*?\\)\\s*=>/gm)) ownFn.add(m[1]);\n"
@@ -409,10 +409,11 @@ export const PINETS_FIXES = [
   // j. a trace of the script's labels, kept as numbers in the scene's LD: how many it made, how many the engine removed
   //    because the script holds more than its max_labels_count (oldest first, as on TradingView), and how many a re-run
   //    of the open bar took back and how many the script deleted itself (with up to 12 kinds of those, and whether they went on the last bar or on the bar that made them), with up to 12 different kinds of removed ones (their words, numbers shown as #). It changes no result; it only shows where
-  //    a label TradingView draws was lost. Also up to 16 kinds of the labels it made. Omid Dabbaghchi Mokri
+  //    a label TradingView draws was lost. Also up to 16 kinds of the labels it made, and on the last bar the order of makes (N), deletes (D, D* for one taken from label.all) and label.all reads (A). Omid Dabbaghchi Mokri
   [/this\._labels\.push\((\w+)\),this\._enforceMaxCount\(\),\1\}_enforceMaxCount\(\)\{const (\w+)=this\.context\.indicator\?\.max_labels_count\?\?50,([\s\S]{0,160}?)(\w+)\._deleted\|\|\(\4\._deleted=!0,(\w+)\+\+\)/,
    (m, g, e, mid, s2, n) => '(this.context.__lst=this.context.__lst||{cr:0,lim:0,rb:0,lt:[]}).cr++,'
      + '((__k)=>{const L=this.context.__lst;L.ct=L.ct||[];L.ct.length<16&&!L.ct.includes(__k)&&L.ct.push(__k)})(typeof ' + g + '.text==="string"?' + g + '.text.replace(/[0-9.,]+/g,"#").slice(0,40):"?"),'
+     + '(this.context.idx===this.context.length-1&&((__k)=>{const L=this.context.__lst;L.ev=L.ev||[];const __t=L.ev[L.ev.length-1];if(__t&&__t.replace(/ x\\d+$/,"")===__k){const __m=/ x(\\d+)$/.exec(__t);L.ev[L.ev.length-1]=__k+" x"+((__m?+__m[1]:1)+1)}else L.ev.length<80&&L.ev.push(__k)})("N:"+(typeof ' + g + '.text==="string"?' + g + '.text.replace(/[0-9.,]+/g,"#").slice(0,30):"?"))),'
      + 'this._labels.push(' + g + '),this._enforceMaxCount(),' + g
      + '}_enforceMaxCount(){const ' + e + '=this.context.indicator?.max_labels_count??50,' + mid + s2 + '._deleted||(' + s2 + '._deleted=!0,' + n + '++,'
      + '(this.context.__lst=this.context.__lst||{cr:0,lim:0,rb:0,lt:[]}).lim++,((__k)=>this.context.__lst.lt.length<12&&!this.context.__lst.lt.includes(__k)&&this.context.__lst.lt.push(__k))(typeof ' + s2 + '.text==="string"?' + s2 + '.text.replace(/[0-9.,]+/g,"#").slice(0,40):"?"))'],
@@ -422,8 +423,12 @@ export const PINETS_FIXES = [
   [/delete\((\w+)\)\{\1&&\(\1\._deleted=!0\)\}get all\(\)\{return this\._labels/,
    (m, e) => 'delete(' + e + '){' + e + '&&!' + e + '._deleted&&((this.context.__lst=this.context.__lst||{cr:0,lim:0,rb:0,lt:[]}).dd=(this.context.__lst.dd|0)+1,'
      + '((__k)=>{const L=this.context.__lst;L.dt=L.dt||[];L.dt.length<12&&!L.dt.includes(__k)&&L.dt.push(__k)})((typeof ' + e + '.text==="string"?' + e + '.text.replace(/[0-9.,]+/g,"#").slice(0,40):"?")'
-     + '+(this.context.idx===this.context.length-1?" @last":"")+(' + e + '._createdAtBar===this.context.idx?" @same":"")));'
+     + '+(this.context.idx===this.context.length-1?" @last":"")+(' + e + '._createdAtBar===this.context.idx?" @same":"")),'
+     + 'this.context.idx===this.context.length-1&&((__k)=>{const L=this.context.__lst;L.ev=L.ev||[];const __t=L.ev[L.ev.length-1];if(__t&&__t.replace(/ x\\d+$/,"")===__k){const __m=/ x(\\d+)$/.exec(__t);L.ev[L.ev.length-1]=__k+" x"+((__m?+__m[1]:1)+1)}else L.ev.length<80&&L.ev.push(__k)})((' + e + '._va?"D*:":"D:")+(typeof ' + e + '.text==="string"?' + e + '.text.replace(/[0-9.,]+/g,"#").slice(0,30):"?")));'
      + e + '&&(' + e + '._deleted=!0)}get all(){return this._labels'],
+  [/get all\(\)\{return this\._labels\.filter\((\w+)=>!\1\._deleted\)\}/,
+   (m, x) => 'get all(){const __a=this._labels.filter(' + x + '=>!' + x + '._deleted);if(this.context.idx===this.context.length-1){'
+     + 'const L=(this.context.__lst=this.context.__lst||{cr:0,lim:0,rb:0,lt:[]});L.ev=L.ev||[];L.ev.length<80&&L.ev.push("A"+__a.length);for(const z of __a)z._va=1}return __a}'],
 ];
 export function patchPinets(body) {
   const missed = [];
