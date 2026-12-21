@@ -1,4 +1,4 @@
-/* entekhab.net — the market map: liquidity (/liquidity/).
+/* entekhab.net — the market map: liquidity (/liquidity/). Author: Omid Dabbaghchi Mokri.
    1. Live order-book heatmap (Bookmap-style) of one coin: the Binance book is kept in the browser the way Binance
       documents it (a REST snapshot + the diff stream, checked by update ids; a gap re-syncs it). Every second the resting
       dollars are summed into price bands around the price and drawn as a column: bright bands are big resting orders.
@@ -147,6 +147,8 @@
       if (c.tb > 0) { x.fillStyle = MM.css([52, 211, 153], 0.75); x.beginPath(); x.arc(X, yy - 1, 1.5 + 9 * Math.sqrt(c.tb / tmax), 0, 6.283); x.fill(); }
       if (c.ts > 0) { x.fillStyle = MM.css([255, 90, 77], 0.75); x.beginPath(); x.arc(X, yy + 1, 1.5 + 9 * Math.sqrt(c.ts / tmax), 0, 6.283); x.fill(); }
     });
+    /* the large orders of all the exchanges (walls.js), as lines */
+    if (MM.walls && MM.walls.paint) MM.walls.paint(x, Y, plotW, H);
     /* price axis */
     x.fillStyle = '#0e0e10'; x.fillRect(plotW, 0, axisW, H);
     x.font = '500 10.5px "Space Grotesk",sans-serif'; x.fillStyle = '#9a9a94'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.direction = 'ltr';
@@ -249,8 +251,9 @@
     if (st.book) st.book.close();
     st.center = 0; st.err = null; lastDepth = 0;
     var live = !MM.saver() && 'WebSocket' in window;
-    st.book = Book(c.bn, function () { kick(); depth(); }, function () { kick(); depth(); }, null, function () { st && (st.err = 1); kick(); });
+    st.book = Book(c.bn, function () { kick(); depth(); }, function () { kick(); depth(); }, function (t) { if (MM.walls && MM.walls.trade) MM.walls.trade('bns', t); }, function () { st && (st.err = 1); kick(); });
     st.book.open(live);
+    if (MM.walls && MM.walls.pick) MM.walls.pick(c);
     var note = d.getElementById('mm-lmode'); if (note) note.textContent = T(live ? 'liveBook' : 'saverBook');
     kick();
   }
@@ -267,6 +270,7 @@
       '<section class="mm-card"><div class="mm-ch"><h3>' + esc(T('ltabT')) + '</h3></div><p class="mm-sub">' + esc(T('ltabSub')) + '</p><div id="mm-ltab"><div class="mm-wait">' + esc(T('loading')) + '</div></div></section>' +
       '<section class="mm-card mm-howto"><h3>' + esc(T('howT')) + '</h3><ul>' + ['lhow1', 'lhow2', 'lhow3', 'lhow4'].map(function (k) { return '<li>' + esc(T(k)) + '</li>'; }).join('') + '</ul></section></div>');
     stage.appendChild(st.box);
+    if (MM.walls && MM.walls.mount) MM.walls.mount(st.box.firstChild, { book: function () { return st && st.book; }, kick: kick });
     st.hbox = d.getElementById('mm-heat'); st.cv = st.hbox.querySelector('canvas'); st.cx = st.cv.getContext('2d', { alpha: false });
     sizeHeat();
     st.ro = new ResizeObserver(MM.debounce(function () { if (st) sizeHeat(); }, 80)); st.ro.observe(st.hbox);
@@ -296,6 +300,7 @@
   V.unmount = function () {
     if (!st) return;
     if (st.book) st.book.close(); liqStop(); clearTimeout(st.liqLater);
+    if (MM.walls && MM.walls.unmount) MM.walls.unmount();
     if (st.ro) st.ro.disconnect(); if (st.raf) cancelAnimationFrame(st.raf);
     d.removeEventListener('visibilitychange', st.onVis);
     st = null;
