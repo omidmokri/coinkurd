@@ -205,7 +205,7 @@
   };
   Object.keys(TYIC).forEach(function (k) { IC['ty_' + k] = TYIC[k]; });
   var XFORM = { renko: 1, lbreak: 1, kagi: 1, pnf: 1, range: 1 };          /* rebuilt from price alone (time only orders them) */
-  var TFS = { s: ['1s', '5s', '10s', '15s', '20s', '30s', '45s'], m: ['1m', '2m', '3m', '5m', '10m', '15m', '30m', '45m'], h: ['1h', '2h', '3h', '4h', '6h', '8h', '12h'], d: ['1d', '3d', '1w', '1M', '3M', '6M', '12M'] };   /* TradingView's list, plus the site's own extra ones */
+  var TFS = { T: ['1T', '10T', '100T', '1000T'], s: ['1s', '5s', '10s', '15s', '20s', '30s', '45s'], m: ['1m', '2m', '3m', '5m', '10m', '15m', '30m', '45m'], h: ['1h', '2h', '3h', '4h', '6h', '8h', '12h'], d: ['1d', '3d', '1w', '1M', '3M', '6M', '12M'] };   /* TradingView's list, plus the site's own extra ones */
   function hasLogo(s) { return P.hasLogo ? P.hasLogo(s) : (!P._logoSet || P._logoSet.has(s)); }      /* site rule: no coin without its own logo */
   function newChart(sym) { return { sym: sym || 'BTC', tf: '1d', type: 'candle', inds: [{ id: 'kvol', p: I.params('kvol', {}), u: P.uid() }], scale: { mode: 0, auto: 1 } }; }
   function homeSym() { var q = P.fx ? P.fx.cur() : 'IRT'; return q === 'IRT' || q === 'USD' ? 'BTC' : 'BTC_' + P.fx.sq(q); }
@@ -1024,6 +1024,7 @@
     this.chart.applyOptions({ timeScale: { secondsVisible: this.tfSec() < 60 } });
     this.msg(T('loading'));
     var I = P.inst ? P.inst(c.sym) : null, tfo = P.parseTF(c.tf);
+    if (tfo && tfo.tick && !(P.isBitstamp && P.isBitstamp(c.sym))) { c.tf = '1m'; tfo = P.parseTF(c.tf); toast(T('tickNo', { s: P.pair(c.sym) })); paintTop(); save(); }   /* owner 2026-12-21 (Omid Dabbaghchi Mokri) */
     if (I && tfo && tfo.sec < I.minSec) { c.tf = I.minSec >= 86400 ? '1d' : I.minSec >= 3600 ? '1h' : '5m'; toast(T('tfMin', { s: P.pair(c.sym), tf: tfLabel(c.tf) })); paintTop(); save(); }
     this.sub = P.feed(c.sym, c.tf, function (what, F, x) { self.onFeed(what, F, x); }, P.inst(c.sym) && P.inst(c.sym).kind === 'usdt' ? c.ex : null);
     if (!this.sub) { this.msg(T('badTf')); return; }
@@ -2490,13 +2491,14 @@
   /* TradingView's interval list (Omid Dabbaghchi Mokri): «custom interval» on top, then one foldable group per unit,
      one row per interval written out in full («5 minutes»), the star on the right puts it on the toolbar */
   function tfLong(tf) {
-    var m = /^(\d+)([smhdwM])$/.exec(tf); if (!m) return tf;
+    var m = /^(\d+)([smhdwMT])$/.exec(tf); if (!m) return tf;
     var n = +m[1], u = m[2] === 'M' ? 'mo' : m[2], L = (P.STR && P.STR[LANG]) || {};
     var k = n === 1 ? 'ul1_' : n >= 11 && L['ul11_' + u] ? 'ul11_' : 'uln_';
     return n + ' ' + T(k + u);
   }
   function tfMenu(anchor) {
-    var a = active(), items = [], std = [].concat(TFS.s, TFS.m, TFS.h, TFS.d), COL = S.get('ek_tfcol', {}) || {};
+    var a = active(), items = [], std = [].concat(TFS.T, TFS.s, TFS.m, TFS.h, TFS.d), COL = S.get('ek_tfcol', {}) || {};
+    var tk = !!(P.isBitstamp && P.isBitstamp(a.cfg.sym));      /* tick intervals: only where the site reads the market's own trades */
     /* the trader's own timeframes (typed above) get their own group, so their star can be taken off again */
     var own = st.fav.concat([a.cfg.tf]).filter(function (tf, i, L) { return std.indexOf(tf) < 0 && L.indexOf(tf) === i && P.parseTF(tf); })
       .sort(function (x, y) { return P.parseTF(x).sec - P.parseTF(y).sec; });
@@ -2513,7 +2515,7 @@
     pin.onclick = function () { var v = tfIn(); if (!v) return; if (st.fav.indexOf(v) < 0) favToggle(v); closeMenu(); applyTF(v); };
     f.onsubmit = function (e) { e.preventDefault(); var v = tfIn(); if (!v) return; closeMenu(); applyTF(v); };
     items.push({ head: T('customTf') }, { html: f }, { sep: 1 });
-    (own.length ? ['s', 'm', 'h', 'd', 'c'] : ['s', 'm', 'h', 'd']).forEach(function (g) {
+    (tk ? ['T'] : []).concat(own.length ? ['s', 'm', 'h', 'd', 'c'] : ['s', 'm', 'h', 'd']).forEach(function (g) {
       var hd = h('<button type="button" class="pm-tfh"><span></span><b class="pm-tfch" aria-hidden="true"></b></button>'), box = h('<div class="pm-tflist" role="group"></div>');
       $('span', hd).textContent = g === 'c' ? T('customTf').replace(/\s*[(（].*$/, '') : T('tfg_' + g);
       function fold(c) { box.hidden = c; hd.classList.toggle('fold', c); hd.setAttribute('aria-expanded', String(!c)); }
