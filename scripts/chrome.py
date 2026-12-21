@@ -253,6 +253,8 @@ NAV = [
          L("شمسی، میلادی و قمری، تعطیلات، سن و ساعت جهانی", "هەتاوی، زایینی و کۆچی، پشووەکان، تەمەن و کاتژمێری جیهانی", "Solar, Gregorian and lunar dates, holidays, age, world clock")),
         ("/safety/", "shield", L("بررسی امنیت توکن", "پشکنینی ئاسایشی تۆکن", "Token safety check"),
          L("هانی‌پات، مالیات معامله و نقدینگی", "هانی‌پۆت، باجی مامەڵە و نەختینە", "Honeypot, trading tax and liquidity")),
+        ("/chat/", "chat", L("چت انتخاب", "چاتی ئەنتخاب", "Entekhab Chat"),
+         L("گفت‌وگوی ناشناس بر اساس مکان؛ بدون حساب، شماره و سرور", "گفتوگۆی بێناو بەپێی شوێن؛ بێ هەژمار، ژمارە و سێرڤەر", "Anonymous chat by place; no account, no phone number, no server")),
         ("/me/", "user", L("فضای من", "بۆشاییی من", "My space"),
          L("واچ‌لیست، هشدارها و معاملهٔ آزمایشی", "لیستی چاودێری، ئاگادارکەرەوە و مامەڵەی تاقیکاری", "Watchlist, alerts and paper trading")),
         ("/developers/", "code", L("API توسعه‌دهندگان", "API بۆ گەشەپێدەران", "Developer API"),
@@ -579,16 +581,21 @@ CSP = ("default-src 'self'; "
        "worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; "
        "upgrade-insecure-requests")
 CSP_META = f'<meta http-equiv="Content-Security-Policy" content="{CSP}">' + UI2_TAG
+# /chat/ talks to public chat relays that the reader's area picks (any wss:// host), so a page whose <html> carries
+# data-csp="relays" gets the same policy with secure WebSockets open; plain ws:// and every other page stay as above.
+CSP_RELAYS = CSP.replace("connect-src 'self'", "connect-src 'self' wss:", 1)
+CSP_META_RELAYS = f'<meta http-equiv="Content-Security-Policy" content="{CSP_RELAYS}">' + UI2_TAG
 
 
 def with_csp(doc):
     """Put (or refresh) the CSP meta right after <meta charset>, before any script or stylesheet."""
     doc = re.sub(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">', "", doc)
     doc = re.sub(r'<script id="ek-ui">.*?</script>', "", doc, flags=re.S)       # the preview switch travels with it
+    meta = CSP_META_RELAYS if re.search(r'<html[^>]*\sdata-csp="relays"', doc[:600]) else CSP_META
     m = re.search(r'<meta charset="?utf-8"?\s*/?>', doc, re.I)
     if not m:
-        return doc.replace("<head>", "<head>" + CSP_META, 1)
-    return doc[:m.end()] + CSP_META + doc[m.end():]
+        return doc.replace("<head>", "<head>" + meta, 1)
+    return doc[:m.end()] + meta + doc[m.end():]
 
 
 def chrome_all(lang="fa"):
@@ -674,7 +681,7 @@ def inject_doc(doc, lang="fa", credits_from_footer=True):
     return with_csp(async_katex(async_css(doc)))
 
 
-STATIC = ["about", "battle", "developers", "dna", "indicators", "lab", "me", "safety", "status", "terminal", "tools", "unlocks",
+STATIC = ["about", "battle", "chat", "developers", "dna", "indicators", "lab", "me", "safety", "status", "terminal", "tools", "unlocks",
           "privacy", "terms", "trade-bot", "market", "heatmap", "bubbles", "money-flow", "liquidity", "etf", "bitcoin", "calendar",
           "world", "dex", "time"]   # /time/: scripts/build_time.py   # /dex/: scripts/build_dex.py   # /world/: scripts/build_world.py   # the market map: scripts/build_mm.py          # /app/ is built by scripts/build_apps.py
 

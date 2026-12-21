@@ -1,0 +1,83 @@
+name: Entekhab Chat (upstream sync)
+
+# Author: Omid Dabbaghchi Mokri
+# Keeps Entekhab Chat (/chat/) up to date with the open-source project it was built from, with no name of that
+# project reaching the site (this folder, .github/, is never published with the site).
+#   * Automatic: the public relay list and the relays' places, rebranded and checked (scripts/chat_relays.py), the
+#     chat's tests run, then committed; the next site build publishes it.
+#   * Flagged, not automatic: any change upstream to the protocol code (location channels, private messages,
+#     encryption, relays). It is listed in .github/chat-upstream.json under "to_port" for the next working session
+#     to port and test; nothing untested is published.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chat-sync
+  cancel-in-progress: false
+
+env:
+  UPSTREAM: permissionlesstech/bitchat
+  DROP: bitchat
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Relay list
+        run: |
+          curl -fsSL --max-time 30 "https://raw.githubusercontent.com/$UPSTREAM/main/relays/online_relays_gps.csv" -o /tmp/relays.csv
+          python -I scripts/chat_relays.py /tmp/relays.csv --drop "$DROP"
+          if grep -qi "$DROP" data/chat/relays.json; then echo "::error::upstream name in the relay list"; git checkout data/chat/relays.json; fi
+      - name: Chat tests
+        run: |
+          python -I scripts/chat_relays.py --check
+          node tests/test_chat.js
+      - name: Upstream protocol changes to port
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'EOF'
+          import json, os, urllib.request
+          up = os.environ["UPSTREAM"]
+          path = ".github/chat-upstream.json"
+          st = json.load(open(path)) if os.path.exists(path) else {}
+          def get(url):
+              rq = urllib.request.Request(url, headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"})
+              return json.load(urllib.request.urlopen(rq, timeout=30))
+          head = get(f"https://api.github.com/repos/{up}/commits/main")["sha"]
+          base = st.get("ported", "")
+          todo = set(st.get("to_port", []))
+          if base and base != head:
+              cmp = get(f"https://api.github.com/repos/{up}/compare/{base}...{head}")
+              for f in cmp.get("files", []):
+                  n = f["filename"]
+                  if any(k in n for k in ("/Nostr/", "Nostr", "Geohash", "LocationChannel", "NoiseEncryption", "relays/")) and not n.startswith("relays/online"):
+                      todo.add(n)
+          st.update({"head": head, "to_port": sorted(todo)})
+          st.setdefault("ported", head)
+          json.dump(st, open(path, "w"), indent=1, sort_keys=True)
+          print("upstream head", head[:10], "files to port:", len(todo))
+          EOF
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/chat/relays.json .github/chat-upstream.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: chat relay list $(date -u +'%Y-%m-%d')"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin main && git push && break
+            sleep $((i * 7))
+          done
