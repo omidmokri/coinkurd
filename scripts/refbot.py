@@ -199,16 +199,30 @@ def save_state(s):
 
 
 def push_state():
+    """save the state to the refbot-state branch. Other jobs (channel posts) push to the same branch, so a refused
+    push is put on top of theirs and sent again; before 2026-12-21 a refused push was simply dropped, the next round
+    started from an old state and posts went out again and again."""
     if not STATE_GIT:
         return
     try:
-        run = lambda *a: subprocess.run(["git", "-C", STATE_GIT, *a], capture_output=True, text=True, timeout=60)
+        run = lambda *a: subprocess.run(["git", "-C", STATE_GIT, *a], capture_output=True, text=True, timeout=90)
         run("add", "-A")
-        if run("diff", "--cached", "--quiet").returncode == 0:
-            return
-        run("commit", "-q", "-m", f"refbot state {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC")
-        r = run("push", "-q", "origin", "HEAD:refbot-state")
-        log.info("state pushed (%s)", "ok" if r.returncode == 0 else r.stderr.strip()[:200])
+        if run("diff", "--cached", "--quiet").returncode != 0:
+            run("commit", "-q", "-m", f"refbot state {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC")
+        r = None
+        for i in range(5):
+            r = run("push", "-q", "origin", "HEAD:refbot-state")
+            if r.returncode == 0:
+                log.info("state pushed (ok%s)", f", try {i + 1}" if i else "")
+                return
+            run("fetch", "-q", "origin", "refbot-state")
+            rb = run("rebase", "-q", "-X", "theirs", "FETCH_HEAD")   # theirs = our own commit: our files win
+            if rb.returncode != 0:
+                run("rebase", "--abort")
+                log.warning("state rebase failed: %s", (rb.stderr or rb.stdout).strip()[:200])
+                break
+            time.sleep(3 * (i + 1))
+        log.warning("state push refused: %s", (r.stderr.strip() if r else "")[:200])
     except Exception as ex:
         log.warning("push_state failed: %s", ex)
 
@@ -2249,6 +2263,7 @@ def main():
             last_push = time.time()
     AL.wait_idle(150)                       # an album being sent is allowed to finish and be recorded
     save_state(s)
+    push_state()                            # saved here, with a retry on top of other jobs' pushes
     log.info("done: %d updates handled", handled)
     return 0
 
