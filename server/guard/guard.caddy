@@ -1,0 +1,9 @@
+# entekhab.net scam checker (Author: Omid Dabbaghchi Mokri): its own name under the server's sslip.io name, with a free
+# Let's Encrypt certificate. Files up to 25 MB; everything else is small.
+guard.{$SITE_HOST} {
+	header -Server
+	request_body {
+		max_size 26MB
+	}
+	reverse_proxy guard:8095
+}

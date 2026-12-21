@@ -1,0 +1,29 @@
+# entekhab.net scam checker on Omid's own server (Author: Omid Dabbaghchi Mokri). One small Node service, no packages,
+# nothing stored. ClamAV runs on the server itself; this service only talks to its socket. Keys, if Omid adds them, are
+# files in /etc/entekhab/guard that only this service can read.
+services:
+  guard:
+    image: node:22-alpine
+    container_name: entekhab-guard
+    restart: unless-stopped
+    user: "10900:10900"
+    command: ["node", "/app/guard.mjs"]
+    environment:
+      PORT: "8095"
+      CLAMD: /run/clamav/clamd.ctl
+    volumes:
+      - ./guard.mjs:/app/guard.mjs:ro
+      - /var/run/clamav:/run/clamav:ro
+      - /etc/entekhab/guard:/run/secrets:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 384m
+    pids_limit: 64
+    networks: [entekhab]
+    logging:
+      driver: json-file
+      options: { max-size: "2m", max-file: "2" }
+networks:
+  entekhab:
+    external: true
