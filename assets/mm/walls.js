@@ -2,7 +2,7 @@
    Author: Omid Dabbaghchi Mokri.
    Only what the exchanges publish, read by this page while it is open; nothing is estimated or bought from a data vendor.
    1. Big resting orders: the public order books of Binance (spot, kept live by liq.js), Binance futures, Bybit futures,
-      OKX spot and Hyperliquid every 10 seconds, and Coinbase every 30 seconds. A price level whose orders are worth at
+      OKX spot and Hyperliquid every 10 seconds, and Coinbase every 60 seconds (its whole book, about 1 MB, so phones start with it off). A price level whose orders are worth at
       least the chosen size is a large order. Each one is shown with its exchange, side, price, size, distance from the
       price and how long this page has seen it.
    2. What became of the ones that went: "price reached it" when the exchange's own best price got to that level,
@@ -111,7 +111,7 @@
     byf: { every: 10, read: function (c) { return MM.getJSON('https://api.bybit.com/v5/market/orderbook?category=linear&symbol=' + c.bn + '&limit=500', 12000).then(function (j) { var r = j && j.retCode === 0 && j.result; return r && Array.isArray(r.b) ? { b: rows(r.b), a: rows(r.a) } : null; }); } },
     okx: { every: 10, read: function (c) { return MM.getJSON('https://www.okx.com/api/v5/market/books?instId=' + c.s + '-USDT&sz=400', 12000).then(function (j) { var r = j && j.code === '0' && Array.isArray(j.data) && j.data[0]; return r && Array.isArray(r.bids) ? { b: rows(r.bids), a: rows(r.asks) } : null; }); } },
     hl: { every: 10, read: function (c) { return post('https://api.hyperliquid.xyz/info', { type: 'l2Book', coin: c.s }, 12000).then(function (j) { var L = j && j.levels; return Array.isArray(L) && L.length === 2 ? { b: rows(L[0], 'px', 'sz'), a: rows(L[1], 'px', 'sz') } : null; }); } },
-    cb: { every: 30, read: function (c) { return MM.getJSON('https://api.exchange.coinbase.com/products/' + c.s + '-USD/book?level=2', 20000).then(function (j) { return j && Array.isArray(j.bids) ? { b: rows(j.bids), a: rows(j.asks) } : null; }); } }
+    cb: { every: 60, read: function (c) { return MM.getJSON('https://api.exchange.coinbase.com/products/' + c.s + '-USD/book?level=2', 20000).then(function (j) { return j && Array.isArray(j.bids) ? { b: rows(j.bids), a: rows(j.asks) } : null; }); } }
   };
   var VK = ['bns', 'bnf', 'byf', 'okx', 'hl', 'cb'];
   var OSZ = [5e4, 1e5, 2.5e5, 5e5, 1e6, 2e6, 5e6, 1e7], TSZ = [1e4, 2.5e4, 5e4, 1e5, 2.5e5, 5e5, 1e6];
@@ -157,7 +157,8 @@
   function cfgOf(s) {
     var all = MM.store.get('ek_mm_lw', {}) || {}, c = all[s] || {}, ven = all.ven || {};
     var o = { min: OSZ.indexOf(+c.min) >= 0 ? +c.min : defO(s), tr: TSZ.indexOf(+c.tr) >= 0 ? +c.tr : defT(s), ven: {} };
-    VK.forEach(function (v) { o.ven[v] = ven[v] !== false; });
+    /* Coinbase only publishes its whole book (about 1 MB a reading), so phones start with it off; a tap turns it on */
+    VK.forEach(function (v) { o.ven[v] = typeof ven[v] === 'boolean' ? ven[v] : v === 'cb' ? !(window.innerWidth < 700) : true; });
     return o;
   }
   function saveCfg() {
