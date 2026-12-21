@@ -85,7 +85,7 @@
   }
   setInterval(tick, 1000);
 
-  /* drawn like the large orders: a line across the chart with its label on the left, the price scale keeping the right edge */
+  /* drawn like the large orders: a line across the chart; its label sits at the right end, inside the plot, so the large-order labels on the left stay clear */
   (P.ovHooks = P.ovHooks || []).push(function (ctx, W, H, cell) {
     if (seen.indexOf(cell) < 0) seen.push(cell);
     if (!on(cell) || cell.blind || !cell.main) return;
@@ -99,8 +99,9 @@
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); ctx.setLineDash([]);
       var ly = y; while (used.some(function (u) { return Math.abs(u - ly) < 18; })) ly += 18; used.push(ly);
       var txt = T('gx_' + z[0]) + ' · GEX', tw = ctx.measureText(txt).width + 10;
-      ctx.fillStyle = 'rgba(' + z[1] + ',0.92)'; ctx.fillRect(6, ly - 9, tw, 18); ctx.fillStyle = '#ffffff';
-      ctx.direction = rtl ? 'rtl' : 'ltr'; ctx.textAlign = rtl ? 'right' : 'left'; ctx.fillText(txt, rtl ? 6 + tw - 5 : 11, ly + 0.5); ctx.direction = 'ltr'; ctx.textAlign = 'left';
+      var lx = W - tw - 8;   /* on the right end, so they never cover the large-order labels on the left */
+      ctx.fillStyle = 'rgba(' + z[1] + ',0.92)'; ctx.fillRect(lx, ly - 9, tw, 18); ctx.fillStyle = '#ffffff';
+      ctx.direction = rtl ? 'rtl' : 'ltr'; ctx.textAlign = rtl ? 'right' : 'left'; ctx.fillText(txt, rtl ? lx + tw - 5 : lx + 5, ly + 0.5); ctx.direction = 'ltr'; ctx.textAlign = 'left';
     });
     ctx.restore();
   });
