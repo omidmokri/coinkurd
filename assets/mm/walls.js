@@ -19,7 +19,7 @@
   /* ---------------------------------------------------------------- strings, in the market map's four languages */
   var STR = {
     en: {
-      lwT: 'Large orders on the exchanges', lwSub: 'Price levels holding at least the chosen size in the public order books of six exchanges, read while this page is open. They are drawn as lines on the heatmap above.',
+      lwT: 'Large orders on the exchanges', lwSub: 'Price levels within 10 % of the price holding at least the chosen size in the public order books of six exchanges, read while this page is open. They are drawn as lines on the heatmap above.',
       lwMin: 'Order size', lwTr: 'Trade size', lwVen: 'Exchanges',
       lwV_bns: 'Binance spot', lwV_bnf: 'Binance futures', lwV_byf: 'Bybit futures', lwV_okx: 'OKX spot', lwV_hl: 'Hyperliquid', lwV_cb: 'Coinbase',
       lwS_bnf: 'Binance F', lwS_bns: 'Binance S', lwS_byf: 'Bybit F', lwS_okx: 'OKX S', lwS_hl: 'Hyperliquid', lwS_cb: 'Coinbase',
@@ -36,7 +36,7 @@
       lwSaver: 'Data Saver is on: the books are read every 30 seconds and the trade streams are off.', lwStoodPre: 'stood at least {t}', lwDs: '{n}s', lwDm: '{n} min', lwDh: '{n} h'
     },
     fa: {
-      lwT: 'سفارش‌های بزرگ در صرافی‌ها', lwSub: 'سطح‌های قیمتی که در دفتر سفارش عمومی شش صرافی دست‌کم به اندازه‌ی انتخاب‌شده سفارش دارند؛ تا وقتی این صفحه باز است خوانده می‌شوند و روی نقشه‌ی حرارتی بالا به‌صورت خط کشیده می‌شوند.',
+      lwT: 'سفارش‌های بزرگ در صرافی‌ها', lwSub: 'سطح‌های قیمتی تا ۱۰٪ دورتر از قیمت که در دفتر سفارش عمومی شش صرافی دست‌کم به اندازه‌ی انتخاب‌شده سفارش دارند؛ تا وقتی این صفحه باز است خوانده می‌شوند و روی نقشه‌ی حرارتی بالا به‌صورت خط کشیده می‌شوند.',
       lwMin: 'اندازه‌ی سفارش', lwTr: 'اندازه‌ی معامله', lwVen: 'صرافی‌ها',
       lwV_bns: 'اسپات بایننس', lwV_bnf: 'فیوچرز بایننس', lwV_byf: 'فیوچرز بای‌بیت', lwV_okx: 'اسپات اوکی‌اکس', lwV_hl: 'هایپرلیکوئید', lwV_cb: 'کوین‌بیس',
       lwS_bnf: 'Binance F', lwS_bns: 'Binance S', lwS_byf: 'Bybit F', lwS_okx: 'OKX S', lwS_hl: 'Hyperliquid', lwS_cb: 'Coinbase',
@@ -53,7 +53,7 @@
       lwSaver: 'صرفه‌جویی داده روشن است: دفترها هر ۳۰ ثانیه خوانده می‌شوند و جریان معامله‌ها خاموش است.', lwStoodPre: 'دست‌کم {t} ماند', lwDs: '{n} ثانیه', lwDm: '{n} دقیقه', lwDh: '{n} ساعت'
     },
     ckb: {
-      lwT: 'داواکارییە گەورەکان لە ئاڵوگۆڕخانەکان', lwSub: 'ئەو ئاستانەی نرخ کە لە دەفتەری داواکاریی گشتیی شەش ئاڵوگۆڕخانەدا لانیکەم بە قەبارەی هەڵبژێردراو داواکارییان هەیە؛ تا ئەم پەڕەیە کراوە بێت دەخوێندرێنەوە و وەک هێڵ لەسەر نەخشەی گەرمیی سەرەوە دەکێشرێن.',
+      lwT: 'داواکارییە گەورەکان لە ئاڵوگۆڕخانەکان', lwSub: 'ئەو ئاستانەی نرخ تا ١٠٪ دوور لە نرخ کە لە دەفتەری داواکاریی گشتیی شەش ئاڵوگۆڕخانەدا لانیکەم بە قەبارەی هەڵبژێردراو داواکارییان هەیە؛ تا ئەم پەڕەیە کراوە بێت دەخوێندرێنەوە و وەک هێڵ لەسەر نەخشەی گەرمیی سەرەوە دەکێشرێن.',
       lwMin: 'قەبارەی داواکاری', lwTr: 'قەبارەی مامەڵە', lwVen: 'ئاڵوگۆڕخانەکان',
       lwV_bns: 'سپۆتی بایننس', lwV_bnf: 'فیوچەرزی بایننس', lwV_byf: 'فیوچەرزی بایبیت', lwV_okx: 'سپۆتی ئۆکەیئێکس', lwV_hl: 'هایپەرلیکوید', lwV_cb: 'کۆینبەیس',
       lwS_bnf: 'Binance F', lwS_bns: 'Binance S', lwS_byf: 'Bybit F', lwS_okx: 'OKX S', lwS_hl: 'Hyperliquid', lwS_cb: 'Coinbase',
@@ -70,7 +70,7 @@
       lwSaver: 'پاشەکەوتی داتا هەڵکراوە: دەفتەرەکان هەر ٣٠ چرکە جارێک دەخوێندرێنەوە و ڕەوتی مامەڵەکان کوژاوەیە.', lwStoodPre: 'لانیکەم {t} مایەوە', lwDs: '{n} چرکە', lwDm: '{n} خولەک', lwDh: '{n} کاتژمێر'
     },
     ar: {
-      lwT: 'الأوامر الكبيرة في المنصات', lwSub: 'مستويات سعرية تحمل أوامر بالحجم المختار على الأقل في دفاتر الأوامر العامة لست منصات، تُقرأ ما دامت هذه الصفحة مفتوحة، وتُرسم خطوطًا على الخريطة الحرارية أعلاه.',
+      lwT: 'الأوامر الكبيرة في المنصات', lwSub: 'مستويات سعرية ضمن 10٪ من السعر تحمل أوامر بالحجم المختار على الأقل في دفاتر الأوامر العامة لست منصات، تُقرأ ما دامت هذه الصفحة مفتوحة، وتُرسم خطوطًا على الخريطة الحرارية أعلاه.',
       lwMin: 'حجم الأمر', lwTr: 'حجم الصفقة', lwVen: 'المنصات',
       lwV_bns: 'بينانس الفوري', lwV_bnf: 'بينانس للعقود', lwV_byf: 'بايبت للعقود', lwV_okx: 'OKX الفوري', lwV_hl: 'هايبرليكويد', lwV_cb: 'كوينبيس',
       lwS_bnf: 'Binance F', lwS_bns: 'Binance S', lwS_byf: 'Bybit F', lwS_okx: 'OKX S', lwS_hl: 'Hyperliquid', lwS_cb: 'Coinbase',
@@ -126,9 +126,9 @@
     for (i = 0; i < B.b.length; i++) if (B.b[i][0] > bb) bb = B.b[i][0];
     for (i = 0; i < B.a.length; i++) if (B.a[i][0] < ba) ba = B.a[i][0];
     if (!(bb > 0 && ba > 0)) return null;
-    var mid = (bb + ba) / 2, lo = mid * 0.99, hi = mid * 1.01, b1 = 0, a1 = 0, minB = Infinity, maxA = -Infinity, big = [];
-    B.b.forEach(function (r) { var u = r[0] * r[1]; if (r[0] >= lo) b1 += u; if (r[0] < minB) minB = r[0]; if (u >= min) big.push({ s: 'b', p: r[0], u: u }); });
-    B.a.forEach(function (r) { var u = r[0] * r[1]; if (r[0] <= hi) a1 += u; if (r[0] > maxA) maxA = r[0]; if (u >= min) big.push({ s: 'a', p: r[0], u: u }); });
+    var mid = (bb + ba) / 2, lo = mid * 0.99, hi = mid * 1.01, far = 0.1 * mid, b1 = 0, a1 = 0, minB = Infinity, maxA = -Infinity, big = [];   /* large orders: within 10 % of the price */
+    B.b.forEach(function (r) { var u = r[0] * r[1]; if (r[0] >= lo) b1 += u; if (r[0] < minB) minB = r[0]; if (u >= min && mid - r[0] <= far) big.push({ s: 'b', p: r[0], u: u }); });
+    B.a.forEach(function (r) { var u = r[0] * r[1]; if (r[0] <= hi) a1 += u; if (r[0] > maxA) maxA = r[0]; if (u >= min && r[0] - mid <= far) big.push({ s: 'a', p: r[0], u: u }); });
     return { bb: bb, ba: ba, mid: mid, b1: b1, a1: a1, fullB: minB <= lo, fullA: maxA >= hi, big: big };
   }
   /* a new reading of venue v against what was seen before. A level that is gone was "reached" when this venue's best
