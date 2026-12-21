@@ -1,0 +1,858 @@
+{
+ "slug": "2026-12-21-dornbusch-overshooting-in-foreign-exchange-real-rate-spikes-and",
+ "date": "2026-12-21",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-21T23:19:33+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "DXY",
+  "EURUSD",
+  "USDJPY",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 106.29,
+   "chg_1d": 0.23,
+   "chg_1w": 0.74,
+   "chg_1m": 2.34,
+   "chg_1y": 8.05,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-18",
+   "close": 1.0704,
+   "chg_1d": -0.07,
+   "chg_1w": -1.07,
+   "chg_1m": -2.62,
+   "chg_1y": -9.18,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-18",
+   "close": 161.5,
+   "chg_1d": 0.19,
+   "chg_1w": 0.19,
+   "chg_1m": 0.96,
+   "chg_1y": 3.51,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-18",
+   "close": 4.979,
+   "chg_1d": 0.16,
+   "chg_1w": 1.97,
+   "chg_1m": -1.72,
+   "chg_1y": 19.95,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-18",
+   "close": 4.98,
+   "chg_1m": -0.09,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     5,
+     2,
+     6
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     6,
+     13
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     14,
+     11
+    ]
+   ],
+   [
+    [
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     5
+    ],
+    [
+     5
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     4,
+     7,
+     8
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     12
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [
+    2
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    2,
+    11
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    7,
+    8
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    12
+   ],
+   [
+    14,
+    9,
+    11
+   ]
+  ],
+  "terms": [
+   [
+    7
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ],
+   [
+    12
+   ],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [
+     {
+      "expr": "5.018 - 4.979",
+      "result": "0.039",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.86 - 4.25",
+      "result": "0.61",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "5.018 - 4.86",
+      "result": "0.158",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.86 - 4.25",
+      "result": "0.61",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1.0 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account equity (USD)": 100000.0,
+       "hypothetical risk limit (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1.0704 - 0.0070",
+      "result": "1.0634",
+      "given": {
+       "hypothetical stop distance (USD)": 0.007
+      }
+     },
+     {
+      "expr": "1000 ÷ 0.0070",
+      "result": "142857.14",
+      "given": {
+       "dollar risk budget (USD)": 1000.0,
+       "hypothetical stop distance (USD)": 0.007
+      }
+     }
+    ],
+    [
+     {
+      "expr": "0.0070 × 2",
+      "result": "0.0140",
+      "given": {
+       "hypothetical stop distance (USD)": 0.007,
+       "hypothetical reward-risk ratio": 2.0
+      }
+     },
+     {
+      "expr": "1.0704 + 0.0140",
+      "result": "1.0844",
+      "given": {
+       "hypothetical profit distance (USD)": 0.014
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Dornbusch Overshooting in Foreign Exchange: Real Rate Spikes and Currency Dynamics",
+   "dek": "Understand how sticky price adjustments drive currency mispricing after monetary shocks, and master quantitative frameworks to trade subsequent rate-driven realignments.",
+   "sections": [
+    {
+     "h": "Macro Backdrop: Hawkish Fed Re-pricing and the Dollar's Decisive Break",
+     "t": [
+      "United States sovereign bond markets are undergoing an aggressive hawkish repricing as trading opens for the week of 2026-12-21. On Monday morning, the yield on the 10-year United States Treasury note climbed more than 3 basis points to 5.018%, moving back above the 5% threshold after recording a daily close of 4.979% on 2026-12-18. Simultaneously, the 30-year Treasury bond yield advanced by 3 basis points to reach 5.403%.",
+      "Short-term interest rate expectations have surged even more decisively. The 2-year Treasury note yield rose by more than 4 basis points to 4.86%, placing it 0.61 percentage points above the 4.25% upper bound of the current 4.00% to 4.25% Federal Reserve benchmark target range. Prediction markets on Kalshi reflect this shift, pricing an 82.4% probability of a 25 basis point rate hike at the 2027-01-27 meeting, against a 15.1% probability of an unchanged rate and a 1.5% probability of an increase exceeding 25 basis points. For the 2027-03-17 meeting, Kalshi implies a 59.8% probability of another 25 basis point hike.",
+      "This yield expansion has propelled the US dollar index to a daily close of 106.29 on 2026-12-18, while driving the EUR/USD exchange rate down to a close of 1.0704. These currency dislocations follow a broader divergence across asset classes in 2026, during which rising inflation pressures and interest rate expectations pushed bond prices lower across the United States, the United Kingdom, and Europe. As of the close on December 17, the Bloomberg US Aggregate Bond Index had declined 0.58% for the year, while the S&P 500 gained 5.13%. Traders face heightened volatility ahead of a key inflation report on Wednesday during a holiday-shortened trading week ending at 2 p.m. Eastern Time on Thursday for Christmas Eve."
+     ]
+    },
+    {
+     "h": "The Theoretical Framework: Mechanics of the Dornbusch Overshooting Model",
+     "t": [
+      "A model of exchange rate movements demonstrates that an initial overshooting of exchange rates derives from the differential adjustment speed of markets under conditions of perfect capital mobility, a slow adjustment of goods markets relative to asset markets, and consistent expectations.",
+      "In macroeconomic theory, exchange rate movements develop under conditions of perfect capital mobility and a slow adjustment of goods markets relative to asset markets.",
+      "An exchange rate is the rate at which one currency will be exchanged for another currency, where currencies can be national or supra-national. Under the Fisher equation, the real interest rate is approximately the nominal interest rate minus the inflation rate."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Real Rate Differentials and Asset Price Overshooting",
+     "t": [
+      "Empirical research provides strong validation for the structural relationship between interest rate differentials and exchange rate determination. A 2023 study published in Heliyon investigated daily foreign exchange data from 2010 to 2017 using a nonlinear autoregressive distributed lag methodology. The authors found that interest rate differentials and the bid-ask spread represent primary determinants of exchange rate dynamics over both short-run and long-run horizons, confirming the presence of long-run asymmetry in the interest rate differential.",
+      "The empirical literature also demonstrates that overshooting impulses interact directly with foreign exchange volatility. A 2012 study in The Journal of Finance analyzed carry trade strategies that borrow in low-yielding currencies to invest in high-yielding currencies. The authors revealed that high interest rate currencies are negatively correlated with innovations in global foreign exchange volatility, suffering steep drawdowns during sudden volatility spikes, whereas low interest rate currencies serve as effective hedges. The study proved that volatility risk dominates liquidity risk when pricing currency excess returns.",
+      "A study documented that external balance sheets explain cross-sectional currency variations, as net debtor countries offer a currency risk premium to compensate investors willing to finance negative external imbalances because their currencies depreciate in bad times. In 2026, mounting inflation pressures and elevated rate expectations pushed sovereign yields higher and bond prices lower across the United States, the United Kingdom, and Europe."
+     ]
+    },
+    {
+     "h": "Structuring the Trade: Distinguishing Overshooting Impulses from Structural Trends",
+     "t": [
+      "On Kalshi, the implied probability of a January 2027 Fed hike stands at 82.4%, alongside an implied probability of 59.8% for a March 2027 hike.",
+      "A 2023 study established that the bid-ask spread and interest rate differential were key determinants of exchange rate dynamics in the long and short run, and that the bid-ask spread holds informative content to explain exchange rate dynamics."
+     ]
+    },
+    {
+     "h": "Worked Example: Practical EUR/USD Positioning on Today's Rates",
+     "t": [
+      "We begin by calculating the nominal yield slope and policy expectation gap using current market figures. On 2026-12-21, the 2-year Treasury yield is at 4.86%, the 10-year Treasury yield is at 5.018%, and the 30-year bond yield stands at 5.403%.",
+      "Next, evaluate the policy premium embedded in short rates. The Federal Reserve benchmark target range is 4.00% to 4.25%. With Kalshi pricing an 82.4% probability of a 25 basis point hike in January 2027 and a 59.8% probability of a hike in March 2027, the market has priced slightly more than two full 25 basis point hikes into the short end of the sovereign curve.",
+      "To design a position in EUR/USD following its decline to 1.0704 on 2026-12-18, a trader defines a strict risk budget. Assume a hypothetical account equity of 100,000 USD and a predetermined hypothetical risk limit of 1.0% per trade. Multiplying the 100,000 USD capital base by 1.0% yields an allowable risk capital allocation of exactly 1,000 USD.",
+      "To protect against ongoing overshooting while positioning for eventual mean-reversion, the trader sets a hypothetical stop-loss distance of 0.0070 USD below the reference price of 1.0704, which locates the invalidation level at 1.0634. Dividing the 1,000 USD risk allocation by the 0.0070 USD stop-loss distance establishes an exact position size of 142,857.14 EUR.",
+      "Finally, the trader defines a take-profit target using a 2-to-1 reward-to-risk ratio. Multiplying the 0.0070 USD risk distance by 2 yields a required profit margin of 0.0140 USD. Adding this 0.0140 USD margin to the 1.0704 entry reference establishes a target price of 1.0844 EUR/USD for the trade structure."
+     ]
+    },
+    {
+     "h": "Risk Management and Common Overshooting Misinterpretations",
+     "t": [
+      "A theoretical framework shows that along the path of monetary expansion, differential adjustment speeds of markets cause exchange rate movements, with slow adjustment of goods markets relative to asset markets. On 2026-12-18, the US dollar index closed at 106.29.",
+      "With the 10-year Treasury yield at 5.018% and the 30-year yield at 5.403%, investors face a key inflation reading on Wednesday amid a holiday-shortened trading week that ends at 2 p.m. ET on Thursday for Christmas Eve.",
+      "High-yield carry trades face severe tail risk during monetary repricing phases. Academic evidence demonstrates that high interest rate currencies suffer heavy losses during sudden shocks in foreign exchange volatility, whereas low-yielding currencies provide portfolio protection. Traders holding long positions in high-carry pairs without systematic volatility hedges risk sharp capital drawdowns during unexpected market turns."
+     ]
+    }
+   ],
+   "checklist": [
+    "Quantify market-implied central bank hike probabilities using prediction market data on Kalshi before entering currency positions.",
+    "Calculate the spread between the 2-year sovereign yield and the current fed funds policy target band to determine the volume of future rate adjustments priced into the curve.",
+    "Measure spot exchange rate departures against multi-day reference closing levels, such as EUR/USD at 1.0704 and the US dollar index at 106.29.",
+    "Monitor microstructure variables, including the bid-ask spread and order flow as liquidity determinants, ahead of early holiday market closures ending at 2 p.m. ET on Thursday.",
+    "Calculate position size strictly from a fixed capital risk budget divided by the price distance to the invalidation stop."
+   ],
+   "mistakes": [
+    "Assuming spot exchange rates will immediately adjust, ignoring the fact that slow adjustment of goods markets relative to asset markets causes exchange rate overshooting.",
+    "Ignoring holiday-shortened trading ending at 2 p.m. ET on Thursday, along with liquidity determinants such as the bid-ask spread.",
+    "Holding unhedged carry trade positions in high interest rate currencies during episodes of expanding global FX volatility.",
+    "Relying on meaningless technical indicators without evaluating interest rate differentials that act as key determinants of exchange rate dynamics."
+   ],
+   "terms": [
+    [
+     "Dornbusch Overshooting",
+     "A model establishing that because goods markets adjust slowly relative to asset markets, exchange rates undergo initial overshooting following a monetary expansion."
+    ],
+    [
+     "Real Interest Rate",
+     "The rate of return an investor or lender receives after adjusting for inflation, formally approximated by subtracting the inflation rate from the nominal interest rate under the Fisher equation."
+    ],
+    [
+     "Exchange Rate",
+     "In finance, the rate at which one currency will be exchanged for another currency, including national, sub-national, or supra-national currencies."
+    ],
+    [
+     "Carry Trade",
+     "An investment strategy that funds positions by borrowing in currencies with low interest rates to invest in assets denominated in currencies with higher interest rates, which remains exposed to global foreign exchange volatility shocks."
+    ],
+    [
+     "Bid-Ask Spread",
+     "A market microstructure variable that acts as a liquidity determinant and key determinant of exchange rate dynamics."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "اورشوتینگ دورنبوش در بازار ارز: جهش نرخ‌های واقعی و دینامیک‌های ارزی",
+   "dek": "درک کنید که چگونه تعدیلات چسبنده قیمت‌ها پس از شوک‌های پولی باعث بدقیمت‌گذاری ارز می‌شوند، و بر چارچوب‌های کمی برای معامله بر اساس تعدیل‌های مجدد ناشی از نرخ بهره تسلط یابید.",
+   "sections": [
+    {
+     "h": "پیش‌زمینه کلان: قیمت‌گذاری مجدد هاکیش Fed و شکست قاطع دلار",
+     "t": [
+      "بازارهای اوراق قرضه دولتی ایالات متحده هم‌زمان با آغاز معاملات هفته ۲۰۲۶-۱۲-۲۱ در حال تجربه یک قیمت‌گذاری مجدد شدیداً انقباضی (hawkish) هستند. در صبح روز دوشنبه، بازده اوراق ۱۰ ساله خزانه داری ایالات متحده با افزایشی بیش از ۳ نقطه پایه به ۵.۰۱۸٪ رسید و پس از ثبت قیمت پایانی روزانه ۴.۹۷۹٪ در تاریخ ۲۰۲۶-۱۲-۱۸، دوباره به بالای سطح ۵٪ بازگشت. هم‌زمان، بازده اوراق قرضه ۳۰ ساله خزانه‌داری با ۳ نقطه پایه افزایش به ۵.۴۰۳٪ رسید.",
+      "انتظارات نرخ بهره کوتاه‌مدت حتی قاطعانه تر جهش کرده‌اند. بازده اوراق ۲ ساله خزانه‌داری با بیش از ۴ نقطه پایه افزایش به ۴.۸۶٪ رسید که ۰.۶۱ واحد درصد بالاتر از سقف ۴.۲۵٪ محدوده هدف تعیین‌شده فعلی ۴.۰۰٪ تا ۴.۲۵٪ فدرال رزرو قرار دارد. بازارهای پیش‌بینی در Kalshi منعکس‌کننده این تغییر هستند و احتمال ۸۲.۴٪ را برای افزایش ۲۵ نقطه پایه‌ای نرخ بهره در نشست ۲۰۲۷-۰۱-۲۷ قیمت‌گذاری می‌کنند، در حالی که احتمال تثبیت نرخ ۱۵.۱٪ و احتمال افزایش بیش از ۲۵ نقطه پایه ۱.۵٪ است. برای نشست ۲۰۲۷-۰۳-۱۷، داده‌های Kalshi حاکی از احتمال ۵۹.۸٪ برای یک افزایش ۲۵ نقطه پایه‌ای دیگر است.",
+      "این رشد بازدهی، شاخص دلار آمریکا را در تاریخ ۲۰۲۶-۱۲-۱۹ به قیمت پایانی روزانه ۱۰۶.۲۹ رساند، در حالی که نرخ برابری EUR/USD را تا سطح پایانی ۱.۰۷۰۴ پایین کشید. این ناهماهنگی‌های ارزی به دنبال واگرایی گسترده‌تر در میان رده‌های مختلف دارایی در سال ۲۰۲۶ رخ می‌دهد؛ دوره‌ای که در آن فشارهای تورمی فزاینده و انتظارات نرخ بهره، قیمت اوراق قرضه را در سراسر ایالات متحده، بریتانیا و اروپا کاهش داد. تا پایان معاملات ۱۷ دسامبر، شاخص Bloomberg US Aggregate Bond حدود ۰.۵۸٪ در سال کاهش یافته بود، در حالی که S&P 500 حدود ۵.۱۳٪ رشد داشت. معامله‌گران در آستانه انتشار گزارش کلیدی تورم در روز چهارشنبه و در یک هفته معاملاتی کوتاه شده به مناسبت تعطیلات (که ساعت ۲ بعدازظهر به وقت شرقی روز پنجشنبه برای شب کریسمس به پایان می‌رسد) با نوسانات بالایی مواجه هستند."
+     ]
+    },
+    {
+     "h": "چارچوب نظری: مکانیسم‌های مدل اورشوتینگ دورنبوش",
+     "t": [
+      "مدل تغییرات نرخ ارز نشان می‌دهد که اورشوتینگ اولیه نرخ ارز از سرعت متفاوت تعدیل بازارها تحت شرایط تحرک کامل سرمایه، تعدیل کند بازار کالا نسبت به بازار دارایی، و انتظارات سازگار ناشی می‌شود.",
+      "در تئوری اقتصاد کلان، تغییرات نرخ ارز تحت شرایط تحرک کامل سرمایه و تعدیل کند بازار کالا نسبت به بازار دارایی شکل می‌گیرد.",
+      "نرخ ارز، نرخی است که با آن یک ارز با ارز دیگری مبادله می‌شود، که این ارزها می‌توانند ملی یا فراملی باشند. طبق معادله فیشر، نرخ بهره واقعی تقریبًا برابر است با نرخ بهره اسمی منهای نرخ تورم."
+     ]
+    },
+    {
+     "h": "شواهد تجربی: دیفرنسیل نرخ واقعی و اورشوتینگ قیمت دارایی‌ها",
+     "t": [
+      "تحقیقات تجربی صحه قوی بر رابطه ساختاری بین دیفرنسیل نرخ بهره و تعیین نرخ ارز می‌گذارند. در یک مطالعه منتشرشده در سال ۲۰۲۳ در مجله Heliyon، داده‌های روزانه بازار ارز از سال ۲۰۱۰ تا ۲۰۱۷ با استفاده از روش غیرخطی وقفه توزیعی خودرگرسیونی مورد بررسی قرار گرفت. نویسندگان دریافتند که دیفرنسیل نرخ بهره و اسپرد bid-ask تعیین‌کننده‌های اصلی دینامیک نرخ ارز در افق‌های کوتاه‌مدت و بلندمدت هستند، که این امر وجود نابرابری و تقارن‌نداشتن بلندمدت در دیفرنسیل نرخ بهره را تأیید می‌کند.",
+      "ادبیات تجربی همچنین نشان می‌دهد که تکانه‌های اورشوتینگ مستقیماً با نوسانات بازار ارز تعامل دارند. در یک مطالعه منتشرشده در سال ۲۰۱۲ در The Journal of Finance، استراتژی‌های carry trade مورد تحلیل قرار گرفت که در آن با وام‌گیری در ارزهای با بازده پایین، در ارزهای با بازده بالا سرمایه‌گذاری می‌شود. نویسندگان افشا کردند که ارزهای دارای نرخ بهره بالا همبستگی منفی با نوآوری‌ها در نوسانات جهانی بازار ارز دارند و در هنگام جهش‌های ناگهانی نوسانات، افت‌های شدید قیمت (drawdown) را تجربه می‌کنند، در حالی که ارزهای با نرخ بهره پایین به عنوان پوشش ریسک (hedge) مؤثر عمل می‌کنند. این مطالعه ثابت کرد که ریسک نوسان بر ریسک نقدشوندگی در قیمت‌گذاری بازده‌های اضافی ارز غلبه دارد.",
+      "یک مطالعه نشان داد که ترازنامه‌های خارجی، تغییرات مقطعی ارزها را توضیح می‌دهند؛ زیرا کشورهای بدهکار خالص، پریمیوم ریسک ارزی را برای جبران خسارت سرمایه‌گذارانی که حاضر به تأمین مالی عدم تعادل‌های خارجی منفی هستند پیشنهاد می‌کنند، چرا که ارزهای آن‌ها در شرایط بد تضعیف می‌شود. در سال ۲۰۲۶، افزایش فشارهای تورمی و انتظارات بالای نرخ بهره، بازدهی اوراق دولتی را بالا برد و قیمت اوراق قرضه را در سراسر ایالات متحده، بریتانیا و اروپا پایین کشید."
+     ]
+    },
+    {
+     "h": "ساختاردهی معامله: تمایز تکانه‌های اورشوتینگ از روندهای ساختاری",
+     "t": [
+      "در Kalshi، احتمال ضمنی افزایش نرخ فدرال رزرو در ژانویه ۲۰۲۷ در سطح ۸۲.۴٪ قرار دارد، در حالی که احتمال ضمنی افزایش نرخ در مارس ۲۰۲۷ برابر با ۵۹.۸٪ است.",
+      "یک مطالعه در سال ۲۰۲۳ ثابت کرد که اسپرد bid-ask و دیفرنسیل نرخ بهره، تعیین‌کننده‌های کلیدی دینامیک نرخ ارز در بلندمدت و کوتاه‌مدت هستند و اسپرد bid-ask حاوی محتوای اطلاعاتی برای توضیح رفتار نرخ ارز است."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: پوزیشن‌گیری عملی روی EUR/USD بر اساس نرخ‌های امروز",
+     "t": [
+      "ما کار خود را با محاسبه شیب بازده اسمی و شکاف انتظارات سیاستی با استفاده از ارقام فعلی بازار آغاز می‌کنیم. در تاریخ ۲۰۲۶-۱۲-۲۱، بازده اوراق ۲ ساله خزانه‌داری در سطح ۴.۸۶٪، بازده ۱۰ ساله در ۵.۰۱۸٪ و بازده اوراق ۳۰ ساله در ۵.۴۰۳٪ قرار دارد.",
+      "سپس، پریمیوم سیاستی نهفته در نرخ‌های کوتاه‌مدت را ارزیابی کنید. محدوده هدف نرخ بهره فدرال رزرو ۴.۰۰٪ تا ۴.۲۵٪ است. با قیمت‌گذاری احتمال ۸۲.۴٪ برای یک افزایش ۲۵ نقطه پایه‌ای در ژانویه ۲۰۲۷ و احتمال ۵۹.۸٪ برای افزایش در مارس ۲۰۲۷ در Kalshi، بازار اندکی بیش از دو افزایش کامل ۲۵ نقطه پایه‌ای را در سررسید کوتاه‌مدت منحنی اوراق دولتی لحاظ کرده است.",
+      "برای طراحی یک پوزیشن در EUR/USD پس از افت آن به ۱.۰۷۰۴ در تاریخ ۲۰۲۶-۱۲-۱۸، معامله‌گر یک بودجه ریسک دقیق تعریف می‌کند. یک سرمایه فرضی حساب برابر با ۱۰۰,۰۰۰ USD و حد ریسک فرضی مشخص ۱.۰٪ در هر معامله را در نظر بگیرید. ضرب کردن سرمایه ۱۰۰,۰۰۰ USD در ۱.۰٪، تخصیص سرمایه در معرض ریسک مجاز را دقیقاً برابر با ۱,۰۰۰ USD می‌دهد.",
+      "برای محافظت در برابر ادامه اورشوتینگ و هم‌زمان پوزیشن‌گیری برای بازگشت میانگین در نهایت، معامله‌گر حد زیان (stop-loss) فرضی را در فاصله ۰.۰۰۷۰ USD پایین‌تر از قیمت مرجع ۱.۰۷۰۴ تنظیم می‌کند، که سطح ابطال پوزیشن را در ۱.۰۶۳۴ قرار می‌دهد. تقسیم تخصیص ریسک ۱,۰۰۰ USD بر فاصله حد زیان ۰.۰۰۷۰ USD، حجم دقیق پوزیشن را برابر با ۱۴۲,۸۵۷.۱۴ EUR تعیین می‌کند.",
+      "در نهایت، معامله‌گر حد سود (take-profit) را با استفاده از نسبت سود به ریسک ۲ به ۱ تعیین می‌کند. ضرب کردن فاصله ریسک ۰.۰۰۷۰ USD در ۲، مارجین سود مورد نیاز ۰.۰۱۴۰ USD را به دست می‌دهد. افزودن این مارجین ۰.۰۱۴۰ USD به قیمت ورود ۱.۰۷۰۴، تارگت قیمتی ۱.۰۸۴۴ را برای این ساختار معاملاتی EUR/USD مشخص می‌سازد."
+     ]
+    },
+    {
+     "h": "مدیریت ریسک و برداشت‌های نادرست رایج از اورشوتینگ",
+     "t": [
+      "یک چارچوب نظری نشان می‌دهد که در مسیر انبساط پولی، سرعت‌های متفاوت تعدیل بازارها باعث تغییرات نرخ ارز می‌شود، که ناشی از تعدیل کند بازار کالا نسبت به بازار دارایی است. در تاریخ ۲۰۲۶-۱۲-۱۸، شاخص دلار آمریکا در ۱۰۶.۲۹ بسته شد.",
+      "با قرار داشتن بازده اوراق ۱۰ ساله در ۵.۰۱۸٪ و بازده ۳۰ ساله در ۵.۴۰۳٪، سرمایه‌گذاران در آستانه یک هفته معاملاتی کوتاه شده به مناسبت تعطیلات که ساعت ۲ بعدازظهر به وقت شرقی روز پنجشنبه برای شب کریسمس به پایان می‌رسد، با گزارش کلیدی تورم در روز چهارشنبه مواجه هستند.",
+      "معاملات carry trade با بازده بالا در طول فازهای قیمت‌گذاری مجدد پولی با ریسک دم (tail risk) شدیدی مواجه می‌شوند. شواهد آکادمیک نشان می‌دهد که ارزهای دارای نرخ بهره بالا در طول شوک‌های ناگهانی در نوسانات بازار ارز متحمل زیان‌های سنگینی می‌شوند، در حالی که ارزهای با بازده پایین، محافظت از پورتفوی را فراهم می‌کنند. معامله‌گرانی که پوزیشن‌های long روی جفت‌ارزهای با carry بالا بدون پوشش ریسک سیستماتیک نوسان دارند، در طول چرخش‌های غیرمنتظره بازار در معرض افت‌های شدید سرمایه قرار می‌گیرند."
+     ]
+    }
+   ],
+   "checklist": [
+    "احتمالات ضمنی افزایش نرخ بهره بانک مرکزی را با استفاده از داده‌های بازار پیش‌بینی Kalshi قبل از ورود به پوزیشن‌های ارزی کمی‌سازی کنید.",
+    "اسپرد بین بازده اوراق قرضه ۲ ساله و محدوده هدف فعلی نرخ بهره فدرال رزرو را محاسبه کنید تا حجم تعدیلات آتی نرخ که در منحنی قیمت‌گذاری شده را تعیین کنید.",
+    "انحرافات نرخ ارز اسپات را نسبت به سطوح قیمتی مرجع چندروزه، مانند EUR/USD در ۱.۰۷۰۴ و شاخص دلار در ۱۰۶.۲۹ اندازه‌گیری کنید.",
+    "متغیرهای ساختار خرد بازار، از جمله اسپرد bid-ask و جریان سفارشات (order flow) را به عنوان تعیین‌کننده‌های نقدشوندگی، پیش از بسته‌شدن زودهنگام بازارها در تعطیلات در ساعت ۲ بعدازظهر به وقت شرقی روز پنجشنبه زیر نظر بگیرید.",
+    "حجم پوزیشن را صرفاً بر اساس بودجه ریسک ثابت سرمایه تقسیم بر فاصله قیمتی تا حد زیان ابطال پوزیشن محاسبه کنید."
+   ],
+   "mistakes": [
+    "فرض این‌که نرخ‌های برابری اسپات بلافاصله تعدیل می‌شوند، بدون در نظر گرفتن این واقعیت که تعدیل کند بازار کالا نسبت به بازار دارایی باعث اورشوتینگ نرخ ارز می‌شود.",
+    "نادیده‌گرفتن پایان معاملات در ساعت ۲ بعدازظهر به وقت شرقی در روز پنجشنبه به دلیل تعطیلات، همراه با عوامل تعیین‌کننده نقدشوندگی مانند اسپرد bid-ask.",
+    "نگه‌داشتن پوزیشن‌های carry trade بدون پوشش ریسک در ارزهای با نرخ بهره بالا در طول دوره‌های افزایش نوسانات جهانی FX.",
+    "اتکا به اندیکاتورهای تکنیکال بی‌معنا بدون ارزیابی دیفرنسیل نرخ بهره که به عنوان عامل اصلی تعیین‌کننده دینامیک نرخ ارز عمل می‌کند."
+   ],
+   "terms": [
+    [
+     "Dornbusch Overshooting",
+     "مدلی که اثبات می‌کند به دلیل تعدیل کندتر بازار کالا نسبت به بازار دارایی، نرخ ارز پس از یک سیاست انبساط پولی دچار اورشوتینگ (فرارفتن از سطح تعادلی) اولیه می‌شود."
+    ],
+    [
+     "Real Interest Rate",
+     "نرخ بازدهی که سرمایه‌گذار یا وام‌دهنده پس از تعدیل تورم دریافت می‌کند، که طبق معادله فیشر رسماً با کسر نرخ تورم از نرخ بهره اسمی تقریب زده می‌شود."
+    ],
+    [
+     "Exchange Rate",
+     "در امور مالی، نرخی که با آن یک ارز با ارز دیگری مبادله می‌شود، شامل ارزهای ملی، منطقه‌ای یا فراملی."
+    ],
+    [
+     "Carry Trade",
+     "یک استراتژی سرمایه‌گذاری که پوزیشن‌ها را با وام‌گیری در ارزهای با نرخ بهره پایین برای سرمایه‌گذاری در دارایی‌های با نرخ بهره بالاتر تأمین مالی می‌کند، که در معرض شوک‌های نوسان جهانی FX باقی می‌ماند."
+    ],
+    [
+     "Bid-Ask Spread",
+     "یک متغیر ساختار خرد بازار که به عنوان تعیین‌کننده نقدشوندگی و عامل کلیدی در دینامیک نرخ ارز عمل می‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دەربازبوونی تێپەڕاندنی دۆرنبووش لە ئاڵوگۆڕی دراوی بیانی: بەرزبوونەوەی لەناكاوی ڕێژەی ڕاستەقینە و دینامیکی دراو",
+   "dek": "لە هاوسەنگبوونی خاوی نرخەکان تێبگە کە چۆن دەبێتە هۆی هەڵەسەنگاندنی هەڵەی دراوەکان دوای شۆکەکانی دراویی، و دەستبگرە بەسەر چوارچێوە چەندایەتییەکاندا بۆ بازرگانیکردن لەسەر ڕێکخستنەوەکانی دواتر کە بەهۆی ڕێژەی سوودەوە ئاڕاستە دەکرێن.",
+   "sections": [
+    {
+     "h": "پاشخانی ماکرۆ: سەرلەنوێ نرخاندنەوەی توندی Fed و بەزاندنی بڕیاربه‌خشی دۆلار",
+     "t": [
+      "بازاڕەکانی سەنەدی سیادی ویلایەتە یەکگرتووەکان ڕووبەڕووی سەرلەنوێ نرخاندنەوەیەکی توندی هۆکیش (سەختگیرانە) دەبنەوە لەگەڵ دەستپێکردنی بازرگانی بۆ هەفتەی 2026-12-21. بەیانی ڕۆژی دووشەممە، بەرئاوەردی (yield) سەنەدی 10 ساڵەی گەنجینەی ویلایەتە یەکگرتووەکان زیاتر لە 3 خاڵی بنەڕەتی زیادی کرد بۆ 5.018%، و گەڕایەوە سەرووی ئاستی 5% دوای تۆمارکردنی داخرانی ڕۆژانەی 4.979% لە 2026-12-18. لە هەمان کاتدا، بەرئاوەردی سەنەدی 30 ساڵەی گەنجینە بەپێی 3 خاڵی بنەڕەتی پێشڕەویی کرد و گەیشتە 5.403%.",
+      "پێشبینییەکانی ڕێژەی سوودی کورتخایەن بە شێوەیەکی یەکلاکەرەوەتر بەرزبوونەتەوە. بەرئاوەردی سەنەدی 2 ساڵەی گەنجینە زیاتر لە 4 خاڵی بنەڕەتی زیادی کرد بۆ 4.86%، کە ئەمەش 0.61 خاڵی سەدی دەخاتە سەرووی سنووری سەرەوەی 4.25% بۆ مەودای ئامانجی ئاماژەیی هەنووکەیی 4.00% تا 4.25%ی ئەنجومەنی یەدەگی فیدراڵی (Federal Reserve). بازاڕەکانی پێشبینیکردن لەسەر Kalshi ڕەنگدانەوەی ئەم گۆڕانکارییەن، بە نرخاندنی ئەگەری 82.4% بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 2027-01-27، لە بەرامبەر ئەگەری 15.1% بۆ نەگۆڕینی ڕێژەکە و ئەگەری 1.5% بۆ زیاتر بەرزکردنەوە لە 25 خاڵی بنەڕەتی. بۆ کۆبوونەوەی 2027-03-17، Kalshi ئاماژە بە ئەگەری 59.8% دەدات بۆ بەرزکردنەوەیەکی تری 25 خاڵی بنەڕەتی.",
+      "ئەم بەرفراوانبوونەی بەرئاوەرد (yield) شاخصی دۆلاری ئەمریکی بەرەو داخرانی ڕۆژانەی 106.29 پاڵپێوەنا لە 2026-12-18، لەکاتێکدا ڕێژەی ئاڵوگۆڕی EUR/USDی دابەزاند بۆ داخرانی 1.0704. ئەم تێکچوونانەی دراو دوای لێکجیاوبوونەوەیەکی بەرفراوانتر دێن لەنێوان پۆلی سەرمایەکان لە ساڵی 2026دا، کە تێیدا گوشارەکانی هەڵئاوسان و پێشبینییەکانی ڕێژەی سوود نرخی سەنەدەکانیان لە سەرانسەری ویلایەتە یەکگرتووەکان، بەریتانیا و ئەوروپا دابەزاند. تا داخرانی 17ی دێسەمبەر، شاخصی Bloomberg US Aggregate Bond بە ڕێژەی 0.58% بۆ ساڵەکە دابەزیبوو، لەکاتێکدا S&P 500 بە ڕێژەی 5.13% قازانجی کردبوو. بازرگانان ڕووبەڕووی بەرزیی فۆلاتلیتی (پەنوسان) دەبنەوە پێش ڕاپۆرتی سەرەکی هەڵئاوسان لە ڕۆژی چوارشەممەدا لە هەفتەیەکی بازرگانی کورتکراوە بەهۆی پشووەوە کە سەعات 2ی پاشنیوەڕۆ بە کاتی ڕۆژهەڵات لە ڕۆژی پێنجشەممە بۆ شەوی کریسمس کۆتایی پێدێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی تیۆری: میکانیزمی مۆدێلی تێپەڕاندنی دۆرنبووش",
+     "t": [
+      "مۆدێلێکی جوڵەکانی ڕێژەی ئاڵوگۆڕ دەریخستووە کە تێپەڕاندنی سەرەتایی (overshooting) ڕێژەی ئاڵوگۆڕ لە خێرایی جیاوازی ڕێکخستنەوەی بازاڕەکانەوە سەرچاوە دەگرێت لە ژێر مەرجەکانی جوڵەی تەواوی سەرمایە، ڕێکخستنی خاوی بازاڕەکانی کەلوپەل بە بەراورد بە بازاڕەکانی سەرمایە، و پێشبینییە نەگۆڕەکان.",
+      "لە تیۆری ئابووری کلیدیدا (macroeconomics)، جوڵەکانی ڕێژەی ئاڵوگۆڕ لە ژێر مەرجەکانی جوڵەی تەواوی سەرمایە و ڕێکخستنی خاوی بازاڕەکانی کەلوپەل بە بەراورد بە بازاڕەکانی سەرمایە گەشە دەکەن.",
+      "ڕێژەی ئاڵوگۆڕ بریتییە لەو ڕێژەیەی کە دراوێک بە دراوێکی تر ئاڵوگۆڕ دەکرێت، کە تێیدا دراوەکان دەکرێت نیشتمانی یان سەروو نیشتمانی بن. لە ژێر هاوکێشەی فیشەر (Fisher equation)، ڕێژەی سوودی ڕاستەقینە بە نزیکەیی بریتییە لە ڕێژەی سوودی نەمەنی (ناوی) منهای ڕێژەی هەڵئاوسان."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەزموونی: جیاوازی ڕێژەی ڕاستەقینە و تێپەڕاندنی نرخی سەرمایە",
+     "t": [
+      "توێژینەوە ئەزموونییەکان پشتڕاستکردنەوەیەکی بەهێز بۆ پەیوەندی پێکهاتەیی نێوان جیاوازی ڕێژەی سوود و دیاریکردنی ڕێژەی ئاڵوگۆڕ دابین دەکەن. توێژینەوەیەکی ساڵی 2023 کە لە Heliyon بڵاوکراوەتەوە پشکنینی بۆ داتاکانی ڕۆژانەی ئاڵوگۆڕی دراوی بیانی لە ساڵی 2010 تا 2017 کردووە بە بەکارهێنانی میتۆدۆلۆژیای دواکەوتنی دابەشکراوی ئۆتۆریگریسیڤی ناڕێکخراو (nonlinear ARDL). توێژەران بۆیان دەرکەوت کە جیاوازی ڕێژەی سوود و سپریدی bid-ask لە دیاریکەرە سەرەکییەکانی دینامیکی ڕێژەی ئاڵوگۆڕن لەسەر ئاستی کورتخایەن و درێژخایەن، کە ئەمەش هەبوونی ناهاوسەنگی درێژخایەن لە جیاوازی ڕێژەی سووددا پشترەست دەکاتەوە.",
+      "ئەدەبیاتی ئەزموونیش سەلماندوویەتی کە پاڵنەرەکانی تێپەڕاندن بە شێوەیەکی ڕاستەوخۆ تێکەڵ دەبن لەگەڵ فۆلاتلیتی ئاڵوگۆڕی دراوی بیانی. توێژینەوەیەکی ساڵی 2012 لە The Journal of Finance شیکاری بۆ ستراتیژییەکانی carry trade کرد کە تێیدا قەرز بە دراوە کەم-بەرئاوەردەکان (low-yielding) دەکرێت بۆ وەبەرهێنان لە دراوە بەرز-بەرئاوەردەکاندا (high-yielding). توێژەران ئاشکرایان کرد کە دراوە ڕێژە-سوود بەرزەکان پەیوەندییەکی پێچەوانەیان (negative correlation) هەیە لەگەڵ گۆڕانکارییە ناوبەناو لە فۆلاتلیتی جیهانی ئاڵوگۆڕی دراودا، و ڕووبەڕووی دابەزینی زۆر توند (drawdowns) دەبنەوە لە کاتی بەرزبوونەوەی ناگهانی فۆلاتلیتی، لەکاتێکدا دراوە ڕێژە-سوود نزمەکان وەک پەناگەی کارا (hedges) خزمەت دەکەن. توێژینەوەکە سەلماندی کە مەترسی فۆلاتلیتی زاڵە بەسەر مەترسی نەقدینەییدا (liquidity risk) لە کاتی نرخاندنی سەودای زیادەی دراودا.",
+      "توێژینەوەیەک بەڵگەداریکردووە کە ترازنامە دەرەکییەکان ڕوونکردنەوە دەدەن لەسەر گۆڕانکاریی دراوەکان، چونکە وڵاتانی قەرزاری نێت پاداشتی مەترسی دراو (currency risk premium) پێشکەش دەکەن بۆ قەرەبووکردنەوەی وەبەرهێنەرانێک کە ئامادەن ترازانی نەرێنی دەرەکی دابین بکەن چونکە دراوەکانیان لە کاتە خراپەکاندا بەهاکەیان دابەزێت. لە ساڵی 2026دا، زیادبوونی گوشارەکانی هەڵئاوسان و بەرزی پێشبینییەکانی ڕێژەی سوود بەرئاوەردی سیادییان بەرزکردەوە و نرخی سەنەدەکانیان دابەزاند لە سەرانسەری ویلایەتە یەکگرتووەکان، بەریتانیا، و ئەوروپادا."
+     ]
+    },
+    {
+     "h": "پێکهێنانی پۆزیشن: جیاکردنەوەی پاڵنەرەکانی تێپەڕاندن لە ئاڕاستە پێکهاتەیییەکان",
+     "t": [
+      "لە ڕێگەی Kalshi، ئەگەری ئاماژەپێکراو بۆ بەرزکردنەوەی ڕێژەی سوودی Fed لە کانوونی دووەمی 2027 لە ئاستی 82.4% وەستاوە، لەگەڵ ئەگەری ئاماژەپێکراوی 59.8% بۆ بەرزکردنەوەی مانگی ئازاری 2027.",
+      "توێژینەوەیەکی ساڵی 2023 جێگیریکرد کە سپریدی bid-ask و جیاوازی ڕێژەی سوود دیاریکەری سەرەکی دینامیکی ڕێژەی ئاڵوگۆڕ بوون لە کورتخایەن و درێژخایەندا، و سپریدی bid-ask ناوەڕۆکی زانیاریبەخشی تێدایە بۆ ڕوونکردنەوەی دینامیکی ڕێژەی ئاڵوگۆڕ."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسێسکراو: پۆزیشنگیری پراکتیکی EUR/USD لەسەر ڕێژەکانی ئه‌مڕۆ",
+     "t": [
+      "ئێمە دەستپێدەکەین بە هەژمارکردنی لاربوونەوەی بەرئاوەردی نەمەنی (nominal yield slope) و کەلێنی پێشبینی سیاسەت بە بەکارهێنانی ژمارەکانی هەنووکەیی بازاڕ. لە 2026-12-21، بەرئاوەردی سەنەدی 2 ساڵەی گەنجینە لە 4.86%یە، بەرئاوەردی 10 ساڵەی گەنجینە لە 5.018%یە، و بەرئاوەردی سەنەدی 30 ساڵە لە 5.403% وەستاوە.",
+      "دوای ئەوە، هەڵسەنگاندن بۆ پاداشتی سیاسەتی جێگیرکراو لە ڕێژە کورتخایەنەکاندا بکه. مەودای ئامانجی ئاماژەیی ئەنجومەنی یەدەگی فیدراڵی 4.00% تا 4.25%یە. لەگەڵ نرخاندنی Kalshi بۆ ئەگەری 82.4% بۆ بەرزکردنەوەی 25 خاڵی بنەڕەتی لە کانوونی دووەمی 2027 و ئەگەری 59.8% بۆ بەرزکردنەوەیەکی تری لە ئازاری 2027، بازاڕ کەمێک زیاتر لە دوو بەرزکردنەوەی تەواوی 25 خاڵی بنەڕەتی لە بەشی کورتخایەنی کەڤی سیادیدا نرخاندووە.",
+      "بۆ دیزاینکردنی پۆزیشنێک لە EUR/USD دوای دابەزینی بۆ 1.0704 لە 2026-12-18، بازرگانێک بودجەیەکی دیاریکراوی مەترسی دادەنێت. وا فەرز بکە سەرمایەی هەژمارێکی گریمانەیی 100,000 USD بێت و سنووری مەترسی گریمانەیی 1.0% بێت لە هەر پۆزیشنێکدا. کاتێک 100,000 USD سەرمایەی بنەڕەتی لێکدانی 1.0% دەکرێت، تەخشانکردنی سەرمایەی مەترسی ڕێگەپێدراو کەتوارانە دەبێتە 1,000 USD.",
+      "بۆ پاراستنی پۆزیشنەکە لە بەرامبەر تێپەڕاندنی بەردەوام لە هەمان کاتدا ئامادەکاری بۆ گەڕانەوەی کۆتایی بۆ ناوەند، بازرگانەکە دوورییەکی stop-lossی گریمانەیی 0.0070 USD لە خوار نرخی ئاماژەپێکراوی 1.0704 دادەنێت، کە ئاستی هەڵوەشاندنەوە دەخاتە 1.0634. دابەشکردنی 1,000 USD تەرخانکراو بۆ مەترسی بەسەر دووریی 0.0070 USDی stop-loss، قەبارەی ڕوونی پۆزیشنەکە دەستنیشان دەکات کە 142,857.14 EURیە.",
+      "لە کۆتاییدا، بازرگانەکە ئامانجی take-profit دیاری دەکات بە بەکارهێنانی ڕێژەی پاداشت-بۆ-مەترسی 2-بۆ-1. لێکدانی دووریی مەترسی 0.0070 USD بە 2 ئەنجامی دەبێتە قازانجی داواکراوی 0.0140 USD. زیادکردنی ئەم 0.0140 USDـە بۆ نرخی چوونەژوورەوەی 1.0704، نرخی ئامانج لە ئاستی 1.0844 EUR/USD بۆ پێکهاتەی ئەم پۆزیشنە دیاری دەکات."
+     ]
+    },
+    {
+     "h": "بەڕێوەبردنی مەترسی و تێگەیشتنە هەڵەباوەکان لەسەر تێپەڕاندن",
+     "t": [
+      "چوارچێوەیەکی تیۆری دەریخستووە کە لەسەر ڕێڕەوی فراوانبوونی دراوی، خێرایی جیاوازی ڕێکخستنەوەی بازاڕەکان دەبێتە هۆی جوڵەی ڕێژەی ئاڵوگۆڕ، لەگەڵ ڕێکخستنی خاوی بازاڕەکانی کەلوپەل بە بەراورد بە بازاڕەکانی سەرمایە. لە 2026-12-18دا، شاخصی دۆلاری ئەمریکی لە 106.29دا داخرا.",
+      "لەگەڵ بوونی بەرئاوەردی سەنەدی 10 ساڵەی گەنجینە لە 5.018% و بەرئاوەردی 30 ساڵە لە 5.403%، وەبەرهێنەران ڕووبەڕووی خویندنەوەیەکی سەرەکی هەڵئاوسان دەبنەوە لە ڕۆژی چوارشەممەدا لە ناوەڕاستی هەفتەیەکی بازرگانی کورتکراوە کە لە سەعات 2ی پاشنیوەڕۆ بە کاتی ڕۆژهەڵات لە ڕۆژی پێنجشەممە بۆ شەوی کریسمس کۆتایی پێدێت.",
+      "مامەڵەکانی carry tradeی بەرئاوەرد-بەرز ڕووبەڕووی مەترسی توندی بەشەکانی کۆتایی (tail risk) دەبنەوە لە کاتی قۆناغەکانی سەرلەنوێ نرخاندنەوەی دراویدا. بەڵگە ئەکادیمییەکان دەریانخستووە کە دراوە ڕێژە-سوود بەرزەکان تووشی زیانی گەورە دەبن لە کاتی شۆکە لەناکاواکانی فۆلاتلیتی ئاڵوگۆڕی دراو، لەکاتێکدا دراوە کەم-بەرئاوەردەکان پاراستنی پۆرتفۆلیۆ دابین دەکەن. ئەو بازرگانانەی پۆزیشنی longیان هەیە لە جووتە بەرئاوەرد-بەرزەکاندا بەبێ سیستەمی بەرگری لە فۆلاتلیتی (hedges)، مەترسی دابەزینی زۆر توندی سەرمایەیان لەسەرە لە کاتی وەرچەرخانی چاوەڕواننەکراوی بازاڕدا."
+     ]
+    }
+   ],
+   "checklist": [
+    "دیاریکردنی چەندایەتیی ئەگەرەکانی بەرزکردنەوەی ڕێژەی سوودی بانکە ناوەندییەکان لە ڕێگەی داتاکانی بازاڕی پێشبینیکردن لەسەر Kalshi پێش چوونەژوورەوە بۆ پۆزیشنەکانی دراو.",
+    "هەژمارکردنی سپریدی نێوان بەرئاوەردی سیادی 2 ساڵە و ئامانجی سیاسەتی هەنووکەیی Fed Funds بۆ دیاریکردنی قەبارەی ڕێکخستنەوەکانی ڕێژەی سوودی داهاتوو کە لە کەڤەکەدا نرخێنراون.",
+    "پێوانی دوورکەوتنەوەی ڕێژەی ئاڵوگۆڕی دەستبەجێ (spot) بە بەراورد بە ئاستەکانی داخرانی چەند ڕۆژەی سەرچاوە، وەک EUR/USD لە 1.0704 و شاخصی دۆلاری ئەمریکی لە 106.29.",
+    "چودێریکردنی گۆڕاوەکانی پێکهاتەی ورد، لەوانە سپریدی bid-ask و ڕەوتی داواکارییەکان وەک دیاریکەری نەقدینەیی، پێش داخرانی پێشوەختەی بازاڕ لە پشوودا کە لە سەعات 2ی پاشنیوەڕۆ بە کاتی ڕۆژهەڵات لە ڕۆژی پێنجشەممە کۆتایی پێدێت.",
+    "هەژمارکردنی قەبارەی پۆزیشنەکە بە توندی لەسەر بنەمای بودجەی دیاریکراوی مەترسی سەرمایە دابەش بەسەر دووریی نرخ تا ئاستی هەڵوەشاندنەوە یان stop-loss."
+   ],
+   "mistakes": [
+    "فەرزکردنی ئەوەی کە ڕێژەی ئاڵوگۆڕی دەستبەجێ (spot) ڕاستەوخۆ ڕێکدەبێتەوە، بە پشتگوێخستنی ئەو ڕاستییەی کە ڕێکخستنی خاوی بازاڕەکانی کەلوپەل بە بەراورد بە بازاڕەکانی سەرمایە دەبێتە هۆی تێپەڕاندنی (overshooting) ڕێژەی ئاڵوگۆڕ.",
+    "پشتگوێخستنی بازرگانی کورتکراوەی پشوو کە سەعات 2ی پاشنیوەڕۆ بە کاتی ڕۆژهەڵات لە ڕۆژی پێنجشەممە کۆتایی پێدێت، لەگەڵ دیاریکەرەکانی نەقدینەیی وەک سپریدی bid-ask.",
+    "ڕاگرتنی پۆزیشنەکانی carry trade بەبێ بەرگری (unhedged) لە دراوە ڕێژە-سوود بەرزەکاندا لە کاتی قۆناغەکانی بەرفراوانبوونی فۆلاتلیتی جیهانی ئاڵوگۆڕی دراو.",
+    "پشتبەستن بە ئاماژەدەرە تخنیکییە بێ بەهاکان بەبێ هەڵسەنگاندنی جیاوازی ڕێژەی سوود کە وەک دیاریکەری سەرەکی دینامیکی ڕێژەی ئاڵوگۆڕ ڕەفتار دەکات."
+   ],
+   "terms": [
+    [
+     "Dornbusch Overshooting",
+     "مۆدێلێکە جێگیری دەکات کە بەهۆی ئەوەی بازاڕەکانی کەلوپەل خاوتر ڕێکدەکەون بە بەراورد بە بازاڕەکانی سەرمایە، ڕێژەی ئاڵوگۆڕی دراو ڕووبەڕووی تێپەڕاندنی سەرەتایی (overshooting) دەبێتەوە دوای فراوانبوونی دراوی."
+    ],
+    [
+     "Real Interest Rate",
+     "ڕێژەی گەڕانەوە کە وەبەرهێنەرێک یان قەرزدەرێک وەری دەگرێت دوای ڕێکخستنی بۆ هەڵئاوسان، کە بە شێوەیەکی فەرمی بە کەمکردنەوەی ڕێژەی هەڵئاوسان لە ڕێژەی سوودی نەمەنی (ناوی) لە ژێر هاوکێشەی فیشەردا دەستنیشان دەکرێت."
+    ],
+    [
+     "Exchange Rate",
+     "لە داراییدا، بریتییە لەو ڕێژەیەی کە دراوێک بە دراوێکی تر ئاڵوگۆڕ دەکرێت، لەوانە دراوە نیشتمانییەکان، ژێر-نیشتمانییەکان، یان سەروو-نیشتمانییەکان."
+    ],
+    [
+     "Carry Trade",
+     "ستراتیژییەکی وەبەرهێنانە کە پۆزیشنەکان دابین دەکات لە ڕێگەی قەرزکردن بە دراوێک کە ڕێژەی سوودی نزمە بۆ وەبەرهێنان لە سەرمایەیەکدا کە دەربڕدراوە بە دراوێک لەگەڵ ڕێژەی سوودی بەرزتر، کە بە کراوەیی دەمێنێتەوە بەرامبەر شۆکەکانی فۆلاتلیتی ئاڵوگۆڕی دراوی بیانی جیهانی."
+    ],
+    [
+     "Bid-Ask Spread",
+     "گۆڕاوێکی پێکهاتەی وردی بازاڕە کە وەک دیاریکەری نەقدینەیی و دیاریکەری سەرەکی دینامیکی ڕێژەی ئاڵوگۆڕ ڕەفتار دەکات."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.979 on 2026-12-18; change over 1 day: 0.16%; change over 1 week: 1.97%; change over 1 month: -1.72%; change over 1 year: 19.95%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-21T23:06:30+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Treasury yields hold steady as holiday-shortened week begins",
+   "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-21",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-21T07:40: Treasury yields hold steady as holiday-shortened week begins. The article's own text: U.S. Treasury yields were higher again on Monday as investors looked ahead to a key inflation reading and a holiday-shortened trading week. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu U.S. Treasury yields were higher again on Monday, with the 10-year Treasury note yield moving back above 5%, as investors looked ahead to a key inflation reading on Wednesday amid a holiday-shortened trading week that ends at 2 p.m. ET on Thursday for Christmas Eve. The yield on the 10-year Treasury was up more than 3 basis points at 5.018%, and the 30-year bond yield gained 3 basis points to 5.403%. The 2-year Treasury note yield — closely tied to Federal Reserve interest rate expectations — added more than 4 basis points to 4.86% and is more than half a percentage point above the current benchmark fed funds rate of 4.00% to 4.25%. One basis point equals 0.01%, and yields and prices move in opposite directions. Investors have recently been moving out of bonds as the stock market has staged a comeback from steep losses in November and early December. Gains in technology stocks have spurred rebound in equities, which extended into a fourth day on Monday . New York Federal Reserve President John Williams told CNBC…",
+   "checked": {
+    "at": "2026-12-21T23:06:51+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-21",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 82.4, \"hold\": 15.1, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 59.8, \"hold\": 34.0, \"cut 25bp\": 3.3}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-21T23:06:50+00:00",
+    "status": 429
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.29 on 2026-12-18; change over 1 day: 0.23%; change over 1 week: 0.74%; change over 1 month: 2.34%; change over 1 year: 8.05%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-21T23:06:29+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-18",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.0704 on 2026-12-18; change over 1 day: -0.07%; change over 1 week: -1.07%; change over 1 month: -2.62%; change over 1 year: -9.18%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-21T23:06:30+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Investors are betting on a bond bounce in 2027. Here's why",
+   "url": "https://www.cnbc.com/2026/12/21/2027-bond-market-outlook.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-21",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-21T06:00: Investors are betting on a bond bounce in 2027. Here's why. The article's own text: Bond managers say higher yields could boost income in 2027. Two favor five- to seven-year bonds, and easing inflation could lift prices. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Bond managers see more opportunity in 2027 as higher yields offer more income and easing inflation could lift bond prices. Market pros say that if inflation continues to cool, bond prices could rise on top of the income investors already collect, while offering protection against the risk faced by equity markets from a potential AI spending slowdown or weaker economic growth. \"This is a moment where I think you can have a more constructive view as a fixed income investor than you have done for a long, long time,\" said Mark Dowding, chief investment officer for BlueBay Fixed Income at RBC BlueBay Asset Management. Inflation pressures and interest rate expectations climbed in 2026, driving yields higher and bond prices lower across the U.S., the U.K. and Europe. The Bloomberg U.S. Aggregate Bond Index is down 0.58% for the year as of Dec. 17's close, with longer-dated paper and junk bonds also lagging. By comparison, the broad-based S&P 500 is up 5.13%. But Keith Patton, head of global and unconstrained fixed income…",
+   "checked": {
+    "at": "2026-12-21T23:06:51+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Expectations and Exchange Rate Dynamics",
+   "url": "https://doi.org/10.1086/260506",
+   "publisher": "Journal of Political Economy",
+   "authors": [
+    "Rudiger W. Dornbusch"
+   ],
+   "date": "1976",
+   "cited_by": 5891,
+   "excerpt": "The paper develops a theory of exchange rate movements under perfect capital mobility, a slow adjustment of goods markets relative to asset markets, and consistent expectations. The perfect foresight path is derived and it is shown that along that along that path a monetary expansion causes the exchange rate to depreciate. An initial overshooting of exchange rates is shown to derive from differential adjustment speed of markets. The magnitude and persistence of the overshooting is developed in terms of the structural parameters of the model. To the extent that output responds to a monetary expansion in the short run, this acts a a dampening effect on exchange depreciation and may, in fact, lead to an increase in interest rates.",
+   "checked": {
+    "at": "2026-12-21T23:06:52+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Reset Price Inflation and the Impact of Monetary Policy Shocks",
+   "url": "https://doi.org/10.1257/aer.102.6.2798",
+   "publisher": "American Economic Review",
+   "authors": [
+    "Mark Bils",
+    "Peter J. Klenow",
+    "Benjamin A. Malin"
+   ],
+   "date": "2012",
+   "cited_by": 98,
+   "excerpt": "Many business cycle models use a flat short-run Phillips curve, due to time-dependent pricing and strategic complementarities, to explain fluctuations in real output. But, in doing so, these models predict unrealistically high persistence and stability of US inflation in recent decades. We calculate “reset price inflation”—based on new prices chosen by the subsample of price changers—to dissect this discrepancy. We find that the models generate too much persistence and stability both in reset price inflation and in the way reset price inflation is converted into actual inflation. Our findings present a challenge to existing explanations for business cycles. (JEL E31, E52)",
+   "checked": {
+    "at": "2026-12-21T23:06:52+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Real interest rate",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Real_interest_rate",
+   "date": "2026-11-29",
+   "excerpt": "The real interest rate is the rate of interest an investor, saver or lender receives after allowing for inflation. It can be described more formally by the Fisher equation, which states that the real interest rate is approximately the nominal interest rate minus the inflation rate.",
+   "checked": {
+    "at": "2026-12-21T23:06:51+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Exchange rate",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Exchange_rate",
+   "date": "2026-12-16",
+   "excerpt": "In finance, an exchange rate is the rate at which one currency will be exchanged for another currency. Currencies are most commonly national currencies, but may be sub-national as in the case of Hong Kong or supra-national as in the case of the euro.",
+   "checked": {
+    "at": "2026-12-21T23:06:51+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Unlocking the secrets of exchange rate determination in Malaysia: A Game-Changing hybrid model",
+   "url": "https://doi.org/10.1016/j.heliyon.2023.e19140",
+   "publisher": "Heliyon",
+   "authors": [
+    "Shamaila Butt",
+    "Muhammad Ramzan",
+    "Wing‐Keung Wong"
+   ],
+   "date": "2023",
+   "cited_by": 12,
+   "excerpt": "Nominal exchange rate determination is a puzzling phenomenon throughout the literature. Thus, the study aims to analyze the nominal exchange rate determination with a hybrid approach of macroeconomic and microstructure determinants, i.e., interest rate differential, oil price, order flow, and bid-ask spread over the long- and short-run horizons in the context of Malaysia. The dataset consists of high-frequency daily data from 2010 to 2017, employing a nonlinear ARDL approach. The results indicate that the bid-ask spread and interest rate differential were found to be key determinants of exchange rate dynamics in the long and short run. The findings show strong evidence of long-run asymmetry in the interest rate differential, while short-run asymmetry effects exist between microstructure determinants and the exchange rate. In addition, it indicates that the bid-ask spread holds informative content to explain the dynamics of the exchange rate in Malaysia. Additionally, the negative changes in the oil price could potentially act as macroeconomic news announcements and the bid-ask spread as liquidity determinants in Malaysia, which play a significant role in exchange rate determination. The study concluded that the prominent short-run asymmetry effects captured in cumulative order flow and bid-ask spread While a long-run asymmetry exists between the oil price and exchange rate in…",
+   "checked": {
+    "at": "2026-12-21T23:06:52+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Carry Trades and Global Foreign Exchange Volatility",
+   "url": "https://doi.org/10.1111/j.1540-6261.2012.01728.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Lukas Menkhoff",
+    "Lucio Sarno",
+    "Maik Schmeling"
+   ],
+   "date": "2012",
+   "cited_by": 1031,
+   "excerpt": "We investigate the relation between global foreign exchange (FX) volatility risk and the cross section of excess returns arising from popular strategies that borrow in low interest rate currencies and invest in high interest rate currencies, so‐called “carry trades.” We find that high interest rate currencies are negatively related to innovations in global FX volatility, and thus deliver low returns in times of unexpected high volatility, when low interest rate currencies provide a hedge by yielding positive returns. Furthermore, we show that volatility risk dominates liquidity risk and our volatility risk proxy also performs well for pricing returns of other portfolios.",
+   "checked": {
+    "at": "2026-12-21T23:06:52+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Currency Premia and Global Imbalances",
+   "url": "https://doi.org/10.1093/rfs/hhw038",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Pasquale Della Corte",
+    "Steven Riddiough",
+    "Lucio Sarno"
+   ],
+   "date": "2016",
+   "cited_by": 236,
+   "excerpt": "We show that a global imbalance risk factor that captures the spread in countries’ external imbalances and their propensity to issue external liabilities in foreign currency explains the cross-sectional variation in currency excess returns. The economic intuition is simple: net debtor countries offer a currency risk premium to compensate investors willing to finance negative external imbalances because their currencies depreciate in bad times. This mechanism is consistent with exchange rate theory based on capital flows in imperfect financial markets. We also find that the global imbalance factor is priced in cross-sections of other major asset markets. Received February 11, 2014; accepted January 25, 2016 by Editor Geert Bekaert.",
+   "checked": {
+    "at": "2026-12-21T23:06:52+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "news",
+   "title": "Ignore death crosses and other nonsense — signs of market resilience are everywhere",
+   "url": "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-20",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-20T23:45: Ignore death crosses and other nonsense — signs of market resilience are everywhere. The article's own text: There are meaningless technical indicators, and there are meaningful ones.",
+   "checked": {
+    "at": "2026-12-21T23:06:51+00:00",
+    "status": 200
+   },
+   "n": 14
+  }
+ ],
+ "words": 1389,
+ "read_min": 7,
+ "check": {
+  "supported": 17,
+  "partial": 16,
+  "unsupported": 4,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 4,
+  "gemini-3.8-flash": 3
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
