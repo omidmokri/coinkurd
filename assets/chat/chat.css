@@ -118,7 +118,7 @@ html[dir=rtl] .ch-send svg{transform:scaleX(-1)}
 .ch-mname{margin:2px 8px 6px;font-size:.8rem;color:#9a9da6;font-weight:700}
 .ch-menu button{display:block;width:100%;text-align:start;padding:8px 10px;border:0;border-radius:10px;background:none;color:#f4f3ef;font-size:.9rem;cursor:pointer}
 .ch-menu button:hover,.ch-menu button:focus-visible{background:rgba(247,147,26,.14)}
-.ch-toast{position:fixed;z-index:460;left:50%;bottom:88px;transform:translateX(-50%);max-width:min(92vw,520px);background:#1b2029;color:#f4f3ef;
+.ch-toast{position:fixed;z-index:480;left:50%;bottom:88px;transform:translateX(-50%);max-width:min(92vw,520px);background:#1b2029;color:#f4f3ef;
   border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 16px;font-size:.88rem;box-shadow:0 16px 40px rgba(0,0,0,.5);text-align:center}
 
 /* ---- how it works */
@@ -184,6 +184,7 @@ body.ch-noscroll{overflow:hidden}
 .ch-tok-h{display:flex;align-items:center;gap:8px;margin:0}.ch-tok-i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,var(--c-o2),var(--c-o));color:#1a1206;font-weight:800;font-size:.85rem}
 .ch-tok small{color:var(--c-mute);font-size:.78rem;direction:ltr;unicode-bidi:plaintext}
 .ch-tok .ch-btn{padding:4px 12px;font-size:.8rem}
+.ch-tok-a{color:var(--c-o2);font-weight:700}.ch-tok small.ch-tok-ok{color:var(--c-g);direction:inherit}
 
 /* ---- inside «فضای من» (/me/): the same chat, sized for a tab */
 .ch-embed{max-width:none;padding:0 0 8px;margin:0}

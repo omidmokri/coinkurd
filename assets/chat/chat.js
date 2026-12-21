@@ -419,7 +419,7 @@
       b.appendChild(nm);
       if (c.unread) { b.appendChild(el('span', 'ch-badge', num(c.unread))).setAttribute('aria-label', T('unread', num(c.unread))); }
       var lm = c.msgs[c.msgs.length - 1];
-      if (lm) { var pv = el('span', 'ch-dmpv', lm.text.slice(0, 60)); pv.dir = 'auto'; b.appendChild(pv); }
+      if (lm) { var pv = el('span', 'ch-dmpv', lm.text.replace(TOKEN_RE, '₿ ' + T('w_tok')).slice(0, 60)); pv.dir = 'auto'; b.appendChild(pv); }
       b.addEventListener('click', function () { openDm(p); });
       box.appendChild(b);
     });

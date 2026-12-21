@@ -73,7 +73,7 @@
     erased: ['کیف پول پاک شد.', 'جزدانەکە سڕایەوە.', 'The wallet was erased.'],
     card: ['توکن ecash', 'تۆکنی ecash', 'Ecash token'], card_from: ['از mint: {1}', 'لە mint: {1}', 'From mint: {1}'],
     card_get: ['دریافت در کیف', 'وەرگرتن لە جزدان', 'Receive to wallet'], card_on: ['برای دریافت، اول کیف پول را روشن کنید.', 'بۆ وەرگرتن، سەرەتا جزدانەکە هەڵبکە.', 'Switch the wallet on first to receive it.'],
-    card_mine: ['توکنی که خودتان فرستادید', 'ئەو تۆکنەی خۆت ناردت', 'A token you sent'],
+    card_mine: ['توکنی که خودتان فرستادید', 'ئەو تۆکنەی خۆت ناردت', 'A token you sent'], card_done: ['✓ دریافت شد', '✓ وەرگیرا', '✓ Received'],
     busy: ['صبر کنید…', 'چاوەڕێ بکە…', 'Please wait…'], net: ['mint پاسخ نداد. اتصال را بررسی کنید و دوباره امتحان کنید.', 'mint وەڵامی نەدایەوە. پەیوەندی بپشکنە و دووبارە هەوڵ بدە.', 'The mint did not answer. Check the connection and try again.'],
     close: ['بستن', 'داخستن', 'Close'], hist: ['تاریخچه', 'مێژوو', 'History'],
     h_in: ['دریافت', 'وەرگرتن', 'Received'], h_out: ['ارسال', 'ناردن', 'Sent'], h_lnin: ['واریز لایتنینگ', 'دانانی لایتنینگ', 'Lightning in'], h_lnout: ['پرداخت لایتنینگ', 'دانی لایتنینگ', 'Lightning out'], h_back: ['پس گرفته شد', 'وەرگیرایەوە', 'Taken back']
@@ -85,7 +85,7 @@
   function btn(cls, text, fn) { var b = el('button', 'ch-btn' + (cls ? ' ' + cls : ''), text); b.type = 'button'; if (fn) { b.addEventListener('click', fn); } return b; }
 
   /* ---------------- store ---------------- */
-  function blank() { return { on: false, mints: {}, sent: [], hist: [], quotes: [] }; }
+  function blank() { return { on: false, mints: {}, sent: [], hist: [], quotes: [], got: [] }; }
   function load() {
     var s = null; try { s = JSON.parse(win.localStorage.getItem(KEY) || 'null'); } catch (e) { s = null; }
     if (!s || typeof s !== 'object') { return blank(); }
@@ -93,6 +93,7 @@
     if (s.mints && typeof s.mints === 'object') { Object.keys(s.mints).forEach(function (u) { var m = mintUrl(u); if (m && Array.isArray(s.mints[u].proofs)) { o.mints[m] = { proofs: s.mints[u].proofs.filter(okProof), name: typeof s.mints[u].name === 'string' ? s.mints[u].name.slice(0, 60) : '' }; } }); }
     if (Array.isArray(s.sent)) { o.sent = s.sent.filter(function (x) { return x && typeof x.token === 'string' && mintUrl(x.mint); }).slice(-50); }
     if (Array.isArray(s.hist)) { o.hist = s.hist.filter(function (x) { return x && typeof x.k === 'string' && isFinite(x.a); }).slice(-100); }
+    if (Array.isArray(s.got)) { o.got = s.got.filter(function (k) { return typeof k === 'string' && k.length < 100; }).slice(-200); }
     if (Array.isArray(s.quotes)) { o.quotes = s.quotes.filter(function (q) { return q && typeof q.quote === 'string' && mintUrl(q.mint) && isFinite(q.amount); }).slice(-10); }
     return o;
   }
@@ -100,6 +101,7 @@
   var S = load();
   function save() { try { win.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
   function plain(p) { var o = { id: p.id, amount: Number(p.amount && p.amount.toString ? p.amount.toString() : p.amount), secret: p.secret, C: p.C }; if (p.dleq) { o.dleq = p.dleq; } if (p.witness) { o.witness = p.witness; } return o; }
+  function tkey(tok) { return tok.length + ':' + tok.slice(-48); }
   function sum(ps) { return ps.reduce(function (a, p) { return a + (+p.amount || 0); }, 0); }
   function total() { return Object.keys(S.mints).reduce(function (a, u) { return a + sum(S.mints[u].proofs); }, 0); }
   function hist(k, a, mint) { S.hist.push({ k: k, a: a, m: mint, t: Date.now() }); S.hist = S.hist.slice(-100); }
@@ -132,7 +134,7 @@
   }
 
   /* ---------------- dialog ---------------- */
-  var box = null, body = null, tab = 'home', poll = null;
+  var box = null, body = null, tab = 'home', poll = null, lastTok = '';
   function ensure() {
     if (box) { return; }
     box = el('div', 'ch-help ch-wal'); box.id = 'ch-wallet'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.hidden = true;
@@ -144,7 +146,7 @@
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { close(); } });
   }
   function open(t) { ensure(); tab = t || (S.on ? 'home' : 'intro'); box.hidden = false; doc.body.classList.add('ch-noscroll'); draw(); var x = box.querySelector('.ch-x'); if (x) { x.focus({ preventScroll: true }); } }
-  function close() { if (!box || box.hidden) { return; } box.hidden = true; doc.body.classList.remove('ch-noscroll'); stopPoll(); }
+  function close() { if (!box || box.hidden) { return; } box.hidden = true; lastTok = ''; doc.body.classList.remove('ch-noscroll'); stopPoll(); }
   function stopPoll() { if (poll) { clearInterval(poll); poll = null; } }
   function note(s, bad) { var n = body.querySelector('.ch-wnote'); if (n) { n.textContent = s; n.classList.toggle('bad', !!bad); } else { H.toast(s); } }
 
@@ -155,7 +157,7 @@
     var tabs = el('div', 'ch-wtabs'); tabs.setAttribute('role', 'tablist');
     [['home', 'tab_home'], ['recv', 'tab_recv'], ['send', 'tab_send'], ['bak', 'tab_bak']].forEach(function (t) {
       var b = el('button', 'ch-lev' + (tab === t[0] ? ' on' : ''), T(t[1])); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', tab === t[0]);
-      b.addEventListener('click', function () { tab = t[0]; stopPoll(); draw(); }); tabs.appendChild(b);
+      b.addEventListener('click', function () { tab = t[0]; lastTok = ''; stopPoll(); draw(); }); tabs.appendChild(b);
     });
     var top = el('div', 'ch-wbal'); top.appendChild(el('small', '', T('bal'))); top.appendChild(el('b', '', sats(total())));
     body.appendChild(top); body.appendChild(tabs);
@@ -171,7 +173,7 @@
   }
   function mintSelect() {
     var sel = el('select', 'ch-wsel'); sel.setAttribute('aria-label', T('pick_mint'));
-    Object.keys(S.mints).forEach(function (u) { var o = el('option', '', host(u) + ' · ' + sats(sum(S.mints[u].proofs))); o.value = u; sel.appendChild(o); });
+    Object.keys(S.mints).forEach(function (u) { var o = el('option', '', '\u2068' + host(u) + '\u2069 — \u2068' + sats(sum(S.mints[u].proofs)) + '\u2069'); o.value = u; sel.appendChild(o); });
     return sel;
   }
   function amountIn() { var i = el('input', 'ch-win'); i.type = 'number'; i.min = '1'; i.step = '1'; i.inputMode = 'numeric'; i.placeholder = T('amount'); i.setAttribute('aria-label', T('amount')); return i; }
@@ -275,10 +277,13 @@
       var a = sum(ps.map(plain)); addProofs(md.mint, ps);
       var mineIdx = -1; S.sent.forEach(function (x, i) { if (x.token === tok) { mineIdx = i; } });
       if (mineIdx >= 0) { S.sent.splice(mineIdx, 1); hist('back', a, md.mint); } else { hist('in', a, md.mint); }
+      S.got.push(tkey(tok)); S.got = S.got.slice(-200);
       save(); if (box && !box.hidden) { draw(); } H.toast(T(mineIdx >= 0 ? 'reclaimed' : 'got', sats(a))); H.refresh(); return true;
     }, function (e) {
       var msg = String(e && e.message || '');
-      (fromCard || !box || box.hidden ? H.toast : note)(/spent|already|11001|token already/i.test(msg) ? T('spent_tok') : T('net'), true); return false;
+      var spent = /spent|already|11001|token already/i.test(msg);
+      if (spent && fromCard) { S.got.push(tkey(tok)); S.got = S.got.slice(-200); save(); H.refresh(); }
+      (fromCard || !box || box.hidden ? H.toast : note)(spent ? T('spent_tok') : T('net'), true); return false;
     });
   }
 
@@ -294,11 +299,10 @@
         var used = S.mints[mint].proofs.slice(); dropProofs(mint, used); addProofs(mint, r.keep || []);
         var tok = X.getEncodedToken({ mint: mint, proofs: (r.send || []).map(plain), unit: UNIT }, { removeDleq: true });
         S.sent.push({ token: tok, mint: mint, a: n, t: Date.now() }); S.sent = S.sent.slice(-50); hist('out', n, mint); save();
-        note(''); showToken(out, tok);
-        var b = body.querySelector('.ch-wbal b'); if (b) { b.textContent = sats(total()); }
+        lastTok = tok; draw();
       }, function () { note(T('net'), true); });
     }));
-    s.appendChild(out);
+    s.appendChild(out); if (lastTok) { showToken(out, lastTok); }
     var l = sec(T('ln_out')), inv = el('textarea', 'ch-win ch-wta'); inv.rows = 2; inv.dir = 'ltr'; inv.placeholder = T('inv_ph'); inv.setAttribute('aria-label', T('ln_out')); inv.spellcheck = false;
     var sel2 = mintSelect(); l.appendChild(sel2); l.appendChild(inv);
     l.appendChild(btn('', T('quote_go'), function () { meltFlow(sel2.value, inv.value.trim().toLowerCase().replace(/^lightning:/, '')); }));
@@ -394,9 +398,10 @@
   /* ---------------- token cards inside messages ---------------- */
   function card(tok, mine) {
     var c = el('div', 'ch-tok'), md = meta(tok);
-    var t = el('p', 'ch-tok-h'); t.appendChild(el('span', 'ch-tok-i', '₿')); t.appendChild(el('b', '', T('card') + (md ? ' · ' + sats(md.amount) : ''))); c.appendChild(t);
-    if (md) { c.appendChild(el('small', '', T('card_from', host(md.mint)))); }
+    var t = el('p', 'ch-tok-h'); t.appendChild(el('span', 'ch-tok-i', '₿')); t.appendChild(el('b', '', T('card'))); if (md) { t.appendChild(el('span', 'ch-tok-a', sats(md.amount))); } c.appendChild(t);
+    if (md) { var f = el('small', '', T('card_from', '')); f.appendChild(el('bdi', '', host(md.mint))); c.appendChild(f); }
     if (mine) { c.appendChild(el('small', '', T('card_mine'))); }
+    else if (S.got.indexOf(tkey(tok)) >= 0) { c.appendChild(el('small', 'ch-tok-ok', T('card_done'))); }
     else { var b = btn('ch-pri', T('card_get'), function () { b.disabled = true; receive(tok, true).then(function (ok) { b.disabled = false; if (ok) { b.disabled = true; } }); }); c.appendChild(b); }
     return c;
   }
