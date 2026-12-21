@@ -16,7 +16,7 @@ import chrome   # the shared @font-face block (fonts served from this domain)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://entekhab.net"
-V = "52"           # asset version (bump with any change to assets/obs/*)
+V = "53"           # asset version (bump with any change to assets/obs/*)
 LANGS = ("fa", "ckb", "ar", "en")
 HUB_PATH = "charts"
 
@@ -777,7 +777,7 @@ T.update({
                        "تا امروز فقط چهار چرخهٔ کامل گذشته است؛ هیچ الگویی بر این تعداد کم، قانون آماری نیست.",
                        "تا ۲۰۱۷ فقط قیمت پایانی روز در دسترس است، پس سقف و کف آن سال‌ها کمی با بالاترین و پایین‌ترین قیمت روز فرق دارد.",
                        "روزهای چرخهٔ اول از بلاک پیدایش (ژانویهٔ ۲۰۰۹) شمرده می‌شود، اما نخستین قیمت از ژوئیهٔ ۲۰۱۰ است.",
-                       "منبع: دادهٔ همگانی Coin Metrics (مجوز CC BY-NC)، شمع‌های روزانهٔ Binance و mempool.space. ایدهٔ چیدمان از «Bitcoin Cycle Pattern» در objk.dev است؛ حالت روی هم، پنجره و سطح‌ها از نمودار چرخهٔ Alpha Factory، نمودارهای بیت‌کوین Tailwind Macro، BTC Cycle Lab و پروژهٔ متن‌باز bitcoin-cycles از Nick Norcross (مجوز MIT): <a href='https://github.com/nnorx/bitcoin-cycles' target='_blank' rel='noopener'>github.com/nnorx/bitcoin-cycles</a>. طراحی و کد مال خود این سایت است. توصیهٔ مالی نیست."])],
+                       "منبع: دادهٔ همگانی Coin Metrics (مجوز CC BY-NC)، شمع‌های روزانهٔ Binance و mempool.space. ایدهٔ چیدمان از «Bitcoin Cycle Pattern» در objk.dev است؛ حالت روی هم، پنجره و سطح‌ها از نمودار چرخهٔ Alpha Factory، نمودارهای بیت‌کوین Tailwind Macro، BTC Cycle Lab و پروژهٔ متن‌باز bitcoin-cycles از Nick Norcross (مجوز MIT): <a href='https://github.com/nnorx/bitcoin-cycles' target='_blank' rel='noopener'>github.com/nnorx/bitcoin-cycles</a>. پروژهٔ متن‌باز مرتبط دیگر: Flow Cycle Index (مجوز MIT): <a href='https://github.com/BadmonLano/flow-cycle' target='_blank' rel='noopener'>github.com/BadmonLano/flow-cycle</a>. طراحی و کد مال خود این سایت است. توصیهٔ مالی نیست."])],
             "ckb": [("ئەم پەڕەیە چی پیشان دەدات", [
                 "<b>هەر ڕیزێک خولێک:</b> نوێترین خول لە سەرەوەیە. زەمینەی سەوز قۆناغی هەستان و گەڕانەوەیە و زەمینەی سوور قۆناغی دابەزین؛ لەسەر هەر قۆناغێک ژمارەی ڕۆژەکان و لە خوارەوەی ڕێژەی گۆڕان نووسراوە.",
                 "<b>هاڤینگەکان:</b> لە هەر هاڤینگێکەوە تا هاڤینگی دواتر — هەستان تا لووتکە، دابەزین تا بنکە، و گەڕانەوە تا هاڤینگی دواتر.",
@@ -797,7 +797,7 @@ T.update({
                         "تا ئەمڕۆ تەنها چوار خولی تەواو تێپەڕیون؛ هیچ شێوازێک لەسەر ئەم ژمارە کەمە یاسایەکی ئاماری نییە.",
                         "تا ٢٠١٧ تەنها نرخی کۆتایی ڕۆژ هەیە، بۆیە لووتکە و بنکەی ئەو ساڵانە کەمێک جیاوازە لە بەرزترین و نزمترین نرخی ڕۆژ.",
                         "ڕۆژەکانی خولی یەکەم لە بلۆکی دەستپێکەوە (کانوونی دووەمی ٢٠٠٩) دەژمێردرێن، بەڵام یەکەم نرخ لە تەممووزی ٢٠١٠ـەوەیە.",
-                        "سەرچاوە: داتای گشتیی Coin Metrics (مۆڵەتی CC BY-NC)، مۆمە ڕۆژانەکانی Binance و mempool.space. بیرۆکەی ڕیزبەندی لە «Bitcoin Cycle Pattern»ـی objk.dev ـەوەیە؛ دۆخی لەسەر یەک، پەنجەرە و ئاستەکان لە نەخشەی خولی Alpha Factory، نەخشەکانی بیتکۆینی Tailwind Macro، BTC Cycle Lab و پڕۆژەی کراوەی bitcoin-cycles ـی Nick Norcross (مۆڵەتی MIT): <a href='https://github.com/nnorx/bitcoin-cycles' target='_blank' rel='noopener'>github.com/nnorx/bitcoin-cycles</a>. دیزاین و کۆد هی خودی ئەم ماڵپەڕەن. ئامۆژگاریی دارایی نییە."])],
+                        "سەرچاوە: داتای گشتیی Coin Metrics (مۆڵەتی CC BY-NC)، مۆمە ڕۆژانەکانی Binance و mempool.space. بیرۆکەی ڕیزبەندی لە «Bitcoin Cycle Pattern»ـی objk.dev ـەوەیە؛ دۆخی لەسەر یەک، پەنجەرە و ئاستەکان لە نەخشەی خولی Alpha Factory، نەخشەکانی بیتکۆینی Tailwind Macro، BTC Cycle Lab و پڕۆژەی کراوەی bitcoin-cycles ـی Nick Norcross (مۆڵەتی MIT): <a href='https://github.com/nnorx/bitcoin-cycles' target='_blank' rel='noopener'>github.com/nnorx/bitcoin-cycles</a>. پڕۆژەیەکی کراوەی پەیوەندیداری تر: Flow Cycle Index (مۆڵەتی MIT): <a href='https://github.com/BadmonLano/flow-cycle' target='_blank' rel='noopener'>github.com/BadmonLano/flow-cycle</a>. دیزاین و کۆد هی خودی ئەم ماڵپەڕەن. ئامۆژگاریی دارایی نییە."])],
             "ar": [("ماذا تُظهر هذه الصفحة", [
                 "<b>كل صف دورة:</b> الأحدث في الأعلى. الخلفية الخضراء مرحلة الصعود والتعافي، والحمراء مرحلة الهبوط؛ فوق كل مرحلة عدد أيامها وفي أسفلها نسبة التغيّر.",
                 "<b>التنصيفات:</b> من كل تنصيف إلى التالي — صعود إلى القمة، هبوط إلى القاع، وتعافٍ حتى التنصيف التالي.",
@@ -817,7 +817,7 @@ T.update({
                        "لم تكتمل حتى اليوم سوى أربع دورات؛ لا نمط على هذا العدد القليل قانونٌ إحصائي.",
                        "حتى ٢٠١٧ لا يتوفّر إلا سعر الإغلاق اليومي، فتختلف قمم تلك السنوات وقيعانها قليلًا عن أعلى سعر وأدناه في اليوم.",
                        "تُعدّ أيام الدورة الأولى من كتلة التكوين (يناير ٢٠٠٩)، لكن أول سعر من يوليو ٢٠١٠.",
-                       "المصدر: بيانات Coin Metrics العامة (رخصة CC BY-NC)، وشموع Binance اليومية وmempool.space. فكرة الترتيب من «Bitcoin Cycle Pattern» على objk.dev؛ والتراكب والنافذة والمستويات مستوحاة من رسم الدورات في Alpha Factory ورسوم Tailwind Macro وBTC Cycle Lab والمشروع المفتوح bitcoin-cycles لـNick Norcross (رخصة MIT): <a href='https://github.com/nnorx/bitcoin-cycles' target='_blank' rel='noopener'>github.com/nnorx/bitcoin-cycles</a>. الرسم والشيفرة من هذا الموقع نفسه. ليست نصيحة مالية."])],
+                       "المصدر: بيانات Coin Metrics العامة (رخصة CC BY-NC)، وشموع Binance اليومية وmempool.space. فكرة الترتيب من «Bitcoin Cycle Pattern» على objk.dev؛ والتراكب والنافذة والمستويات مستوحاة من رسم الدورات في Alpha Factory ورسوم Tailwind Macro وBTC Cycle Lab والمشروع المفتوح bitcoin-cycles لـNick Norcross (رخصة MIT): <a href='https://github.com/nnorx/bitcoin-cycles' target='_blank' rel='noopener'>github.com/nnorx/bitcoin-cycles</a>. ومشروع مفتوح آخر ذو صلة: Flow Cycle Index (رخصة MIT): <a href='https://github.com/BadmonLano/flow-cycle' target='_blank' rel='noopener'>github.com/BadmonLano/flow-cycle</a>. الرسم والشيفرة من هذا الموقع نفسه. ليست نصيحة مالية."])],
             "en": [("What the page shows", [
                 "<b>One row per cycle:</b> the newest on top. Green ground is the rise and the recovery, red ground the fall; every phase carries its days along the top and its change at the foot.",
                 "<b>Halvings:</b> from each halving to the next — up to the top, down to the bottom, and back up to the next halving.",
@@ -837,7 +837,7 @@ T.update({
                        "Only four full cycles have passed; no pattern on so few is a statistical law.",
                        "Before 2017 only the daily close is available, so those years’ tops and bottoms differ slightly from the day’s high and low.",
                        "The first cycle’s days are counted from the genesis block (January 2009), but the first price is from July 2010.",
-                       "Source: Coin Metrics community data (CC BY-NC licence), Binance daily candles and mempool.space. The layout idea is “Bitcoin Cycle Pattern” at objk.dev; the overlay, the window and the levels follow Alpha Factory’s cycle chart, Tailwind Macro’s Bitcoin charts, BTC Cycle Lab and Nick Norcross’s open-source bitcoin-cycles (MIT licence): <a href='https://github.com/nnorx/bitcoin-cycles' target='_blank' rel='noopener'>github.com/nnorx/bitcoin-cycles</a>. The drawing and the code are this site’s own. Not financial advice."])]},
+                       "Source: Coin Metrics community data (CC BY-NC licence), Binance daily candles and mempool.space. The layout idea is “Bitcoin Cycle Pattern” at objk.dev; the overlay, the window and the levels follow Alpha Factory’s cycle chart, Tailwind Macro’s Bitcoin charts, BTC Cycle Lab and Nick Norcross’s open-source bitcoin-cycles (MIT licence): <a href='https://github.com/nnorx/bitcoin-cycles' target='_blank' rel='noopener'>github.com/nnorx/bitcoin-cycles</a>. Also see the open-source Flow Cycle Index (MIT licence): <a href='https://github.com/BadmonLano/flow-cycle' target='_blank' rel='noopener'>github.com/BadmonLano/flow-cycle</a>. The drawing and the code are this site’s own. Not financial advice."])]},
     },
     "wave": {
         "title": "شاخص موج بلاکی: جایگاه در چرخهٔ هاوینگ | entekhab.net",
