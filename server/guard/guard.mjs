@@ -6,6 +6,7 @@
                                     and, when Omid has put a Gemini key on the server, a short reading by the model.
    POST /guard/file  (raw bytes)   a file up to 25 MB: ClamAV on this server, and VirusTotal by fingerprint when a key is set.
    GET  /guard/health
+   GET  /guard/prefix, /guard/hit?p=xxxxxxxx   list data for the browser extension's guard (4-byte hash prefixes only)
    Nothing a visitor sends is written to disk or kept after the answer. Lists are public and free; they refresh every
    6 hours in memory. Calls per address and per day are limited. Node only, no packages. */
 import http from 'node:http';
@@ -72,8 +73,25 @@ async function loadLists() {
   if (uh.body) for (const u of uh.body.split('\n')) if (/^https?:\/\//.test(u)) { url.add(u.trim()); try { addDom(dom, new URL(u.trim()).hostname, 'URLhaus'); } catch { } }
   const op = await get('https://openphish.com/feed.txt', { ms: 30000, json: false });
   if (op.body) for (const u of op.body.split('\n')) if (/^https?:\/\//.test(u)) { url.add(u.trim()); try { addDom(dom, new URL(u.trim()).hostname, 'OpenPhish'); } catch { } }
-  if (dom.size || addr.size) { L.dom = dom; L.url = url; L.addr = addr; L.allow = allow; L.fuzzy = fuzzy; L.at = Date.now(); L.n = { domains: dom.size, urls: url.size, addresses: addr.size }; }
+  if (dom.size || addr.size) { L.dom = dom; L.url = url; L.addr = addr; L.allow = allow; L.fuzzy = fuzzy; L.at = Date.now(); L.n = { domains: dom.size, urls: url.size, addresses: addr.size }; buildHashes(); }
   console.log('lists', JSON.stringify(L.n));
+}
+/* for the browser extension's guard: SHA-256 of every listed domain, sorted. The extension keeps only the first 4 bytes
+   of each and asks for the full hashes behind one 4-byte prefix when a visited site matches, so the server never learns
+   which site the reader opened (it only sees a prefix that thousands of names share). */
+function buildHashes() {
+  const hs = []; for (const d of L.dom.keys()) if (!OFFICIAL.has(d) && !L.allow.has(d)) hs.push(crypto.createHash('sha256').update(d).digest());
+  hs.sort(Buffer.compare); const all = Buffer.concat(hs), out = []; let last = null;
+  for (let i = 0; i < all.length; i += 32) { const h = all.subarray(i, i + 32); if (!last || !h.equals(last)) out.push(h); last = h; }
+  L.hb = Buffer.concat(out); const n = out.length, pre = Buffer.alloc(n * 4); let m = 0, prev = -1;
+  for (let i = 0; i < n; i++) { const p = L.hb.readUInt32BE(i * 32); if (p !== prev) { pre.writeUInt32BE(p, m * 4); m++; prev = p; } }
+  L.pre = pre.subarray(0, m * 4).toString('base64'); L.preN = m; L.preAt = Date.now();
+}
+function hashesFor(p) {   /* binary search on the sorted hashes for one 4-byte prefix */
+  const hb = L.hb; if (!hb) return []; const n = hb.length / 32; let lo = 0, hi = n;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (hb.readUInt32BE(mid * 32) < p) lo = mid + 1; else hi = mid; }
+  const out = []; for (let i = lo; i < n && hb.readUInt32BE(i * 32) === p && out.length < 64; i++) out.push(hb.subarray(i * 32, i * 32 + 32).toString('hex'));
+  return out;
 }
 function listed(host) { const p = host.split('.'); for (let i = 0; i < p.length - 1; i++) { const d = p.slice(i).join('.'); const s = L.dom.get(d); if (s) return s; } return ''; }
 
@@ -279,6 +297,13 @@ export function handle(req, res) {
   const path = (req.url || '').split('?')[0], kind = (/^\/guard\/(url|addr|text|file)$/.exec(path) || [])[1];
   if (req.method === 'OPTIONS') { res.writeHead(204, cors(o)); return res.end(); }
   if (path === '/guard/health' && req.method === 'GET') return send(200, { ok: true, lists: L.n, listsAt: L.at ? new Date(L.at).toISOString() : null, ai: !!GEMINI, vt: !!VT });
+  if (req.method === 'GET' && (path === '/guard/prefix' || path === '/guard/hit')) {   /* public list data for the extension: any origin */
+    const pub = (code, body, age) => { res.writeHead(code, { 'access-control-allow-origin': '*', 'content-type': 'application/json', 'cache-control': `public, max-age=${age}`, 'x-content-type-options': 'nosniff' }); res.end(JSON.stringify(body)); };
+    if (!L.pre) return pub(503, { error: 'lists not ready' }, 60);
+    if (path === '/guard/prefix') return pub(200, { v: L.preAt, n: L.preN, p: L.pre }, 3600);
+    const hx = (/[?&]p=([0-9a-f]{8})(?:&|$)/.exec(req.url || '') || [])[1]; if (!hx) return pub(400, { error: 'p' }, 60);
+    return pub(200, { h: hashesFor(parseInt(hx, 16)) }, 3600);
+  }
   if (!kind || req.method !== 'POST') return send(404, { error: 'not found' });
   if (!ORIGINS.includes(origin)) return send(403, { error: 'origin' });
   const today = new Date().toISOString().slice(0, 10); if (today !== day) { day = today; for (const k in dayN) dayN[k] = 0; hits.clear(); }
