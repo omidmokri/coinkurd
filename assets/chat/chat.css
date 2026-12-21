@@ -167,7 +167,7 @@ body.ch-noscroll{overflow:hidden}
 .ch-emb-more{margin:10px 2px 0!important;font-size:.84rem;text-align:center}
 
 @media (max-width:900px){
-  .ch-hl{display:none}.ch-helpbtn{padding:6px 8px}
+  .ch-hl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ch-helpbtn{padding:6px 8px}
   .ch-embed{padding:0 0 8px}
   .ch-embed .ch-app{height:calc(100dvh - 200px);min-height:400px}
   .ch-help{padding:8px;align-items:flex-end}.ch-hbox{max-height:92dvh}
