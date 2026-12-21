@@ -142,6 +142,17 @@
     }
     return out;
   }
+  /* tick bars (owner 2026-12-21, Omid Dabbaghchi Mokri): every n trades make one bar, as TradingView's 1T, 10T, 100T and
+     1000T. Bitstamp's day list gives whole seconds, so a bar takes the second of its first trade, or one second after
+     the bar before it when several start in the same second: time only orders them. Each bar carries its own trades, so
+     the footprint and the volume delta read who bought and sold in it */
+  function addTick(B, r, n) {
+    var cur = B[B.length - 1], isNew = !cur || cur.tr.length >= n;
+    if (isNew) { var t = Math.floor(r[0]), p = cur ? cur.t : -Infinity; cur = { t: t > p ? t : p + 1, o: r[1], h: r[1], l: r[1], c: r[1], v: 0, tb: 0, tr: [] }; B.push(cur); }
+    if (r[1] > cur.h) cur.h = r[1]; if (r[1] < cur.l) cur.l = r[1]; cur.c = r[1]; cur.v += r[2]; if (!r[3]) cur.tb += r[2];
+    cur.tr.push([r[1], r[2], r[3], r[0]]);
+    return { bar: cur, isNew: isNew };
+  }
   P.bsTrades = function (sym) { var m = RE.exec(String(sym || '')), T = m && TR[m[1]]; return T && T.ready ? { from: T.from, list: T.list } : null; };
 
   /* ---------------------------------------------------------------- the feed: one market + timeframe */
@@ -181,6 +192,7 @@
     var self = this, tf = this.tf;
     clearInterval(this.poller); this.poller = null;
     if (tf.base === '1s') return this.startSec();
+    if (tf.tick) return this.startTick();
     if (!IV[tf.base] || tf.sec < 60) return this.fail('tf');
     this.state = 'load'; this.tell('state');
     /* one page of the longest step the chart needs; deeper history is asked for only when the visitor scrolls back */
@@ -204,6 +216,28 @@
     var b = secBars(T.list); if (!b.length) return;
     this.base = b; this.src = HOST; this.err = null; this.at = Date.now();
     this.rebuild(); this.state = 'poll'; this.tell('reset'); this.tell('state');
+  };
+  Feed.prototype.startTick = function () {
+    var self = this; this.state = 'load'; this.full = true; this.tell('state');
+    if (!this.trs) this.trs = trades(this.I.base, function (r) { if (r) self.tickTrade(r); else self.fromTicks(); });
+    this.fromTicks();
+    clearTimeout(this.secT); this.secT = setTimeout(function () { if (!self.dead && !self.bars.length) self.fail('nodata'); }, 45000);
+  };
+  Feed.prototype.fromTicks = function () {
+    var T = TR[this.I.base]; if (this.dead || !T || !T.ready || !T.list.length) return;
+    var B = [], n = this.tf.tick; for (var i = 0; i < T.list.length; i++) addTick(B, T.list[i], n);
+    if (B.length > MAXBASE) B = B.slice(-MAXBASE);
+    this.pendK = null; this.base = B; this.bars = B; this.src = HOST; this.err = null; this.at = Date.now();
+    this.state = 'poll'; this.tell('reset'); this.tell('state');
+  };
+  /* trades as they happen: gathered for a quarter second, then each one goes on the last bar or opens the next */
+  Feed.prototype.tickTrade = function (r) {
+    if (this.dead || !this.bars.length) return;
+    (this.pendK = this.pendK || []).push(r); var self = this; if (this.pendT) return;
+    this.pendT = setTimeout(function () {
+      self.pendT = null; var L = self.pendK || []; self.pendK = null; if (self.dead || !self.bars.length) return;
+      L.forEach(function (x) { var res = addTick(self.bars, x, self.tf.tick); self.at = Date.now(); self.tell('tick', { bar: res.bar, isNew: res.isNew, closed: false }); });
+    }, 250);
   };
   Feed.prototype.tick = function (b) {
     if (this.dead || !ok(b)) return;
@@ -246,7 +280,7 @@
       self.base = merge(self.base, r); self.rebuild(); self.tell('more', self.bars.length - before); return true;
     }, function () { self.busy = false; return false; });
   };
-  Feed.prototype.catchup = function () { if (!this.dead && Date.now() - (this.at || 0) > 60000) { if (this.tf.base === '1s') this.fromTrades(); else this.start(); } };
+  Feed.prototype.catchup = function () { if (!this.dead && Date.now() - (this.at || 0) > 60000) { if (this.tf.base === '1s') this.fromTrades(); else if (this.tf.tick) this.fromTicks(); else this.start(); } };
   Feed.prototype.stop = function () { this.dead = true; clearInterval(this.poller); clearTimeout(this.retryT); clearTimeout(this.secT); clearTimeout(this.pendT); if (this.trs) { this.trs(); this.trs = null; } delete FEEDS[this.key]; };
 
   var feed0 = P.feed;
