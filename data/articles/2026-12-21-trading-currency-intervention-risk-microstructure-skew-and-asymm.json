@@ -1,0 +1,797 @@
+{
+ "slug": "2026-12-21-trading-currency-intervention-risk-microstructure-skew-and-asymm",
+ "date": "2026-12-21",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-21T16:48:33+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "USDJPY",
+  "DXY",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 106.29,
+   "chg_1d": 0.23,
+   "chg_1w": 0.74,
+   "chg_1m": 2.34,
+   "chg_1y": 8.05,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-18",
+   "close": 161.5,
+   "chg_1d": 0.19,
+   "chg_1w": 0.19,
+   "chg_1m": 0.96,
+   "chg_1y": 3.51,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-18",
+   "close": 4.979,
+   "chg_1d": 0.16,
+   "chg_1w": 1.97,
+   "chg_1m": -1.72,
+   "chg_1y": 19.95,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [],
+    [
+     6,
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     5,
+     4
+    ],
+    [],
+    [
+     4
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     2
+    ],
+    [
+     8
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     5,
+     4
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "warn"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    5,
+    4
+   ],
+   [
+    4
+   ],
+   [],
+   [
+    3,
+    4
+   ]
+  ],
+  "mistakes": [
+   [
+    11
+   ],
+   [
+    5,
+    4,
+    12
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "terms": [
+   [
+    6,
+    7
+   ],
+   [
+    8
+   ],
+   [],
+   [
+    12
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "100000 × 1.0 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical portfolio (USD)": 100000.0,
+       "risk per trade (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "161.5 + 1.615",
+      "result": "163.115",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "6 × 0.5",
+      "result": "3.0",
+      "given": {
+       "simulated order flow (billion USD)": 6.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "161.5 × (1 - 3.0 ÷ 100)",
+      "result": "156.655",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "161.5 - 156.655",
+      "result": "4.845",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading Currency Intervention Risk: Microstructure, Skew, and Asymmetric Setups",
+   "dek": "Learn how central bank market interventions alter liquidity microstructure, evaluate empirical evidence on execution channels, and structure asymmetric currency positions.",
+   "sections": [
+    {
+     "h": "Context: USD/JPY at 161.50 and the Holiday Liquidity Squeeze",
+     "t": [
+      "USD/JPY closed at 161.5 on December 18, 2026, while the US dollar index settled at 106.29 on December 18, 2026.",
+      "The US 10-year Treasury yield closed at 4.979% on December 18, 2026, and moved back above 5% on Monday, December 21, 2026, reaching 5.011%. At the same time, the 2-year Treasury yield rose to 4.852% and the 30-year bond yield reached 5.402%.",
+      "The Federal Reserve maintains its benchmark fed funds target range between 4.00% and 4.25%. Market pricing on Kalshi indicates an 82.4% probability of a 25 basis point rate hike at the January 27, 2027 meeting, alongside a 15.1% chance of an unchanged policy and a 1.5% chance of a larger increase. Expectations for the March 17, 2027 meeting reflect a 59.8% probability of another 25 basis point hike, while forecasts project the headline November personal consumption expenditures index at 3.7% year-over-year, above the Fed's 2% target.",
+      "The holiday-shortened trading week ends at 2 p.m. ET on Thursday for Christmas Eve."
+     ]
+    },
+    {
+     "h": "Mechanics of Intervention: Signaling, Portfolio Balance, and Order Flow Channels",
+     "t": [
+      "Central bank foreign exchange intervention occurs when official authorities transact in spot or forward currency markets to alter the exchange rate. Operations can be unsterilized, allowing domestic commercial bank reserves to expand or contract, or sterilized, where monetary authorities conduct simultaneous open-market operations in domestic bonds to neutralize the impact on the monetary base.",
+      "Economic literature identifies several distinct transmission channels through which intervention operates. Under the signaling channel, sterilized operations convey private information about future monetary policy trajectories. Academic research demonstrates that foreign exchange interventions help predict future monetary policy variables, indicating that purchases of domestic currency signal prospective monetary tightening.",
+      "An exchange rate model incorporating order flow from microstructure finance shows that order flow conveys information. A model of daily deutsche mark/dollar log changes produced an R2 statistic above 60 percent, finding that $1 billion of net dollar purchases increases the deutsche mark price of a dollar by 0.5 percent.",
+      "Official intervention can be effective by remedying a coordination failure in the foreign exchange market. Empirical reviews confirm that official intervention can be effective, especially as a signal of policy intentions and when publicly announced and concerted."
+     ]
+    },
+    {
+     "h": "What the Academic Literature Proves About Intervention Efficacy and Half-Life",
+     "t": [
+      "A study examining daily intervention data from 33 countries between 1995 and 2011 established a success rate in excess of 80 percent under some criteria. The policy works well in terms of smoothing the path of exchange rates and stabilizing the exchange rate in countries with narrow band regimes, while moving the level of the exchange rate in flexible regimes requires large volumes, public announcements, and explicit communication support.",
+      "An event study analyzing over 60,000 daily observations on intervention and exchange rates from the Bank of England between 1952 and 1972 found that the Bank was unsuccessful in managing a credible exchange rate over that period. Betting systematically against the Bank of England would have been a profitable trading strategy, and the Bank eventually manipulated the publication of its reserve figures to avoid a run on sterling.",
+      "A systematic study of liquidity in the foreign exchange market demonstrated significant variation in liquidity across exchange rates and strong commonality in liquidity across currencies and with equity and bond markets. Funding currencies offer insurance against liquidity risk while investment currencies offer exposure to liquidity risk, suggesting that liquidity risk is priced and that liquidity spirals may trigger these findings.",
+      "Technical analysis is widespread in the foreign exchange market and may be profitable. Arguments analyzed to explain this include that technical analysis may exploit the influence of official interventions and inform on non-fundamental influences."
+     ]
+    },
+    {
+     "h": "Diagnostic Toolkit: Monitoring Risk Reversals, Liquidity Depletion, and Rate Spreads",
+     "t": [
+      "The yield on the US 2-year Treasury note stands at 4.852% and the 10-year note at 5.011%, while Kalshi pricing shows an 82.4% probability of a Fed rate hike in January 2027.",
+      "A critical quantitative indicator is the options risk reversal skew. Risk reversals measure the implied volatility spread between out-of-the-money call options and put options at matching deltas. In a normal carry regime, upside calls command a premium; however, as official intervention risk escalates, institutional hedgers bid aggressively for out-of-the-money put options, driving downside implied volatility above call volatility and signaling elevated expectations of an abrupt downward spot revaluation.",
+      "The holiday-shortened trading week ends at 2 p.m. ET on Thursday for Christmas Eve.",
+      "Compare cumulative volume delta against prevailing price momentum to detect institutional order flow absorption. When spot prices make incremental highs while net institutional buying decelerates, large players are often distributing inventory ahead of anticipated policy operations."
+     ]
+    },
+    {
+     "h": "Worked Example: Constructing an Asymmetric USD/JPY Position on Current Figures",
+     "t": [
+      "To structure an asymmetric position around intervention risk, establish a strict risk allowance. Assume a hypothetical trading portfolio of $100,000 USD with a maximum defined capital risk of 1.0% on the trade, which establishes an exact risk budget of $1,000 USD.",
+      "With USD/JPY recorded at 161.5, establish an invalidation stop-loss above the psychological threshold.",
+      "Estimate the target displacement based on empirical microstructure findings where $1 billion of net dollar order flow impacts exchange rates by 0.5 percent. A simulated official intervention or institutional flow shock of $6 billion of net dollar selling generates an expected downward price displacement of 3.0 percent.",
+      "Applying this 3.0 percent downward adjustment to the current spot level of 161.5 produces a conservative downside target price of 156.655 JPY.",
+      "The total projected downside gain from the 161.5 entry price to the 156.655 target represents a decline of exactly 4.845 JPY."
+     ]
+    },
+    {
+     "h": "Risk Management Checklist and Mistakes in Front-Running Official Action",
+     "t": [
+      "A holiday-shortened trading week ends at 2 p.m. ET on Thursday.",
+      "The US benchmark rate stands at 4.00% to 4.25% and 2-year Treasury yields sit at 4.852%, while Kalshi probabilities assign an 82.4% chance to another Fed hike on January 27, 2027."
+     ]
+    }
+   ],
+   "checklist": [
+    "Verify the macroeconomic spread and rate expectations, noting the current fed funds target range of 4.00% to 4.25% and the 82.4% Kalshi probability of a January rate hike.",
+    "Review market depth on interdealer order books ahead of holiday trading halts, including the 2 p.m. ET early close on Thursday.",
+    "Determine exact position sizing based on fractional stop-loss distance to ensure total capital loss cannot exceed the defined portfolio limit.",
+    "Incorporate negative carry interest calculations into the net risk-reward assessment before initiating spot positions against wide interest rate differentials."
+   ],
+   "mistakes": [
+    "Initiating large short positions without an explicit invalidation stop, assuming central banks will prevent further spot appreciation.",
+    "Underestimating negative rollover costs when shorting high-yielding currencies against low-yielding funding currencies during prolonged consolidation.",
+    "Placing market orders during illiquid holiday hours, resulting in substantial slippage when official operations occur.",
+    "Failing to account for academic evidence showing that uncoordinated and unannounced interventions have low empirical success rates in moving price levels."
+   ],
+   "terms": [
+    [
+     "Sterilized Intervention",
+     "A foreign exchange operation where current monetary effects of the intervention are offset by central banks."
+    ],
+    [
+     "Order Flow",
+     "The net balance of buyer-initiated and seller-initiated transactions in an exchange market, which conveys dispersed information not captured by public macro aggregates."
+    ],
+    [
+     "Risk Reversal",
+     "An option market metric defined as the implied volatility difference between an out-of-the-money call option and an out-of-the-money put option at identical deltas."
+    ],
+    [
+     "Liquidity Commonality",
+     "The empirical co-movement of liquidity across currencies and with equity and bond markets, where funding currencies offer insurance against liquidity risk."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معامله‌گری بر اساس ریسک مداخله ارزی: ریزساختار، انحراف و موقعیت‌های نابرابر (آسیومتریک)",
+   "dek": "بیاموزید که چگونه مداخلات بازار بانک مرکزی ریزساختار نقدینگی را تغییر می‌دهد، شواهد تجربی کانال‌های اجرا را ارزیابی کنید و موقعیت‌های ارزی غیرهمسو را ساختاردهی نمایید.",
+   "sections": [
+    {
+     "h": "زمینه: USD/JPY در ۱۶۱.۵۰ و فشرده‌سازی نقدینگی ایام تعطیلات",
+     "t": [
+      "جفت‌ارز USD/JPY در ۱۸ دسامبر ۲۰۲۶ در سطح ۱۶۱.۵ بسته شد، در حالی که شاخص دلار آمریکا در ۱۸ دسامبر ۲۰۲۶ در ۱۰۶.۲۹ آرام گرفت.",
+      "بازدهی ۱۰ ساله اوراق قرضه خزانه‌داری آمریکا در ۱۸ دسامبر ۲۰۲۶ در ۴.۹۷۹% بسته شد و در روز دوشنبه ۲۱ دسامبر ۲۰۲۶ دوباره به بالای ۵% بازگشت و به ۵.۰۱۱% رسید. در همان زمان، بازدهی اوراق ۲ ساله خزانه‌داری به ۴.۸۵۲% افزایش یافت و بازدهی اوراق ۳۰ ساله به ۵.۴۰۲% رسید.",
+      "فدرال رزرو محدوده هدف نرخ بهره پایه خود را بین ۴.۰۰% و ۴.۲۵% حفظ کرده است. قیمت‌گذاری بازار در Kalshi نشان‌دهنده احتمال ۸۲.۴ درصدی برای افزایش ۲۵ نقطه پایه‌ای نرخ بهره در نشست ۲۷ ژانویه ۲۰۲۷ است، همراه با احتمال ۱۵.۱ درصدی برای عدم تغییر سیاست و احتمال ۱.۵ درصدی برای افزایش بزرگتر. انتظارات برای نشست ۱۷ مارس ۲۰۲۷ منعکس‌کننده احتمال ۵۹.۸ درصدی برای افزایش ۲۵ نقطه پایه‌ای دیگر است، در حالی که پیش‌بینی‌ها شاخص کل هزینه‌های مصرف شخصی نوامبر را ۳.۷% سالانه برآورد می‌کنند که بالاتر از هدف ۲ درصدی فد است.",
+      "هفته معاملاتی کوتاه شده به دلیل تعطیلات، ساعت ۲ بعد از ظهر به وقت شرقی روز پنجشنبه برای شب کریسمس به پایان می‌رسد."
+     ]
+    },
+    {
+     "h": "مکانیسم‌های مداخله: کانال‌های سیگنال‌دهی، توازن سبد دارایی و جریان سفارشات",
+     "t": [
+      "مداخله ارزی بانک مرکزی زمانی رخ می‌دهد که مقامات رسمی در بازارهای نقدی (spot) یا آتی (forward) ارز معامله می‌کنند تا نرخ ارز را تغییر دهند. عملیات می‌تواند خنثی‌نشده (unsterilized) باشد، که اجازه می‌دهد ذخایر بانک‌های تجاری داخلی افزایش یا کاهش یابد، یا خنثی‌شده (sterilized) باشد، که در آن مقامات پولی عملیات بازار باز همزمانی را روی اوراق قرضه داخلی انجام می‌دهند تا اثرات آن بر پایه پولی خنثی شود.",
+      "ادبیات اقتصادی چند کانال انتقال مجزا را شناسایی می‌کند که مداخله از طریق آن‌ها عمل می‌کند. تحت کانال سیگنال‌دهی، عملیات خنثی‌شده اطلاعات محرمانه‌ای را در مورد مسیرهای آینده سیاست پولی منتقل می‌کند. تحقیقات دانشگاهی نشان می‌دهد که مداخلات ارزی به پیش‌بینی متغیرهای سیاست پولی آینده کمک می‌کند، که نشان می‌دهد خرید ارز داخلی سیگنالی برای انقباض پولی آتی است.",
+      "یک مدل نرخ ارز که شامل جریان سفارشات (order flow) از ریزساختار مالی است، نشان می‌دهد که جریان سفارشات حاوی اطلاعات است. یک مدل از تغییرات لگاریتمی روزانه مارک آلمان/دلار آماری R2 بالای ۶۰ درصد تولید کرد و دریافت که ۱ میلیارد دلار خرید خالص دلار، قیمت مارک آلمان برای یک دلار را ۰.۵ درصد افزایش می‌دهد.",
+      "مداخله رسمی می‌تواند با رفع شکست هماهنگی در بازار ارز موثر واقع شود. بررسی‌های تجربی تأیید می‌کنند که مداخله رسمی می‌تواند موثر باشد، به ویژه به عنوان سیگنالی از نیات سیاستی و زمانی که به صورت عمومی و هماهنگ اعلام شود."
+     ]
+    },
+    {
+     "h": "آنچه ادبیات دانشگاهی درباره کارایی و نیمه‌عمر مداخله اثبات می‌کند",
+     "t": [
+      "مطالعه‌ای که داده‌های مداخله روزانه از ۳۳ کشور بین سال‌های ۱۹۹۵ تا ۲۰۱۱ را بررسی می‌کند، تحت برخی معیارها نرخ موفقیت بیش از ۸۰ درصد را ثبت کرده است. این سیاست از نظر هموار کردن مسیر نرخ ارز و تثبیت نرخ ارز در کشورهایی با رژیم‌های باند تنگ (narrow band) خوب عمل می‌کند، در حالی که جابجایی سطح نرخ ارز در رژیم‌های شناور به حجم‌های بزرگ، اعلامیه‌های عمومی و پشتیبانی ارتباطی صریح نیاز دارد.",
+      "یک مطالعه رویدادی که بیش از ۶۰,۰۰۰ مشاهدات روزانه درباره مداخله و نرخ ارز از بانک مرکزی انگلستان بین سال‌های ۱۹۵۲ تا ۱۹۷۲ را تحلیل کرده، نشان داد که این بانک در مدیریت یک نرخ ارز معتبر در آن دوره ناموفق بوده است. شرط‌بندی سیستماتیک علیه بانک مرکزی انگلستان یک استراتژی معاملاتی سودآور می‌بود، و بانک در نهایت انتشار آمار ذخایر خود را دستکاری کرد تا از هجوم به پوند استرلینگ جلوگیری کند.",
+      "یک مطالعه سیستماتیک نقدینگی در بازار ارز، تغییرات قابل توجهی را در نقدینگی میان نرخ‌های ارز مختلف و همبستگی قوی نقدینگی در میان ارزها و با بازارهای سهام و اوراق قرضه نشان داد. ارزهای تامین مالی (Funding currencies) پوششی در برابر ریسک نقدینگی ارائه می‌دهند در حالی که ارزهای سرمایه‌گذاری (Investment currencies) در معرض ریسک نقدینگی قرار دارند، که نشان می‌دهد ریسک نقدینگی قیمت‌گذاری می‌شود و مارپیچ‌های نقدینگی ممکن است این یافته‌ها را تحریک کنند.",
+      "تحلیل تکنیکال در بازار ارز گسترده است و ممکن است سودآور باشد. استدلال‌های تحلیل‌شده برای توضیح این موضوع شامل این است که تحلیل تکنیکال ممکن است از تاثیر مداخلات رسمی بهره‌برداری کند و درباره تاثیرات غیربنیادی اطلاع‌رسانی نماید."
+     ]
+    },
+    {
+     "h": "ابزار تشخیص: پایش Risk Reversals، تخلیه نقدینگی و اسپرد نرخ بهره",
+     "t": [
+      "بازده اوراق ۲ ساله خزانه‌داری آمریکا در ۴.۸۵۲% و اوراق ۱۰ ساله در ۵.۰۱۱% قرار دارد، در حالی که قیمت‌گذاری Kalshi احتمال ۸۲.۴ درصدی برای افزایش نرخ بهره فد در ژانویه ۲۰۲۷ را نشان می‌دهد.",
+      "یک شاخص کمی حیاتی، انحراف (skew) مربوط به اختیارات ریسک ریورسال (risk reversal) است. ریسک ریورسال‌ها اسپرد نوسان پذیری ضمنی (implied volatility) بین اختیار خریدهای خارج از سود (out-of-the-money call) و اختیار فروش‌ها (put) را در دلتاهای یکسان اندازه‌گیری می‌کنند. در یک رژیم کری (carry) نرمال، اختیارات خرید سقف قیمت بالاتری دارند؛ با این حال، با تشدید ریسک مداخله رسمی، پوشش‌دهندگان ریسک موسساتی به شدت برای اختیار فروش‌های خارج از سود قیمت پیشنهادی می‌دهند، که نوسان‌پذیری ضمنی سمت پایین را به بالای نوسان‌پذیری اختیار خرید سوق می‌دهد و نشان‌دهنده انتظارات بالا برای تجدید ارزیابی ناگهانی رو به پایین قیمت نقدی است.",
+      "هفته معاملاتی کوتاه شده به دلیل تعطیلات، ساعت ۲ بعد از ظهر به وقت شرقی روز پنجشنبه برای شب کریسمس به پایان می‌رسد.",
+      "دلتا حجم تراکمی را با مومنتوم قیمت غالب مقایسه کنید تا جذب جریان سفارشات موسساتی را شناسایی نمایید. زمانی که قیمت‌های نقدی سقف‌های جدید کم‌دامنه می‌سازند اما خرید خالص موسساتی کند می‌شود، بازیگران بزرگ اغلب در حال توزیع موجودی خود پیش از عملیات سیاستی پیش‌بینی‌شده هستند."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: ساخت یک موقعیت آسیومتریک USD/JPY بر اساس آمارهای فعلی",
+     "t": [
+      "برای ساختاردهی یک موقعیت نابرابر (آسیومتریک) حول ریسک مداخله، یک حد ریسک دقیق تعیین کنید. یک سبد معاملاتی فرض شده ۱۰۰,۰۰۰ دلاری با حداکثر ریسک سرمایه تعریف شده ۱.۰% در معامله را در نظر بگیرید، که یک بودجه ریسک دقیق ۱,۰۰۰ دلاری را تعیین می‌کند.",
+      "با ثبت USD/JPY در ۱۶۱.۵، یک حد زیان (stop-loss) بی‌اعتباری بالای آستانه روانی قرار دهید.",
+      "جابجایی هدف را بر اساس یافته‌های تجربی ریزساختار برآورد کنید، جایی که ۱ میلیارد دلار جریان سفارش خالص دلار، نرخ ارز را ۰.۵ درصد تحت تاثیر قرار می‌دهد. یک مداخله رسمی شبیه‌سازی‌شده یا شوک جریان موسساتی به میزان ۶ میلیارد دلار فروش خالص دلار، جابجایی قیمت رو به پایین ۳.۰ درصدی را انتظار می‌رود ایجاد کند.",
+      "اعمال این تعدیل رو به پایین ۳.۰ درصدی بر سطح قیمت نقدی فعلی ۱۶۱.۵، قیمت هدف محافظه‌کارانه ۵.۴۰۲ ین یا همان ۱۵۶.۶۵۵ JPY را ایجاد می‌کند.",
+      "کل سود پیش‌بینی‌شده رو به پایین از قیمت ورود ۱۶۱.۵ تا هدف ۱۵۶.۶۵۵ نشان‌دهنده افت دقیقاً ۴.۸۴۵ ین است."
+     ]
+    },
+    {
+     "h": "چک‌لیست مدیریت ریسک و اشتباهات در پیش‌دستی بر اقدام رسمی",
+     "t": [
+      "هفته معاملاتی کوتاه شده به دلیل تعطیلات ساعت ۲ بعد از ظهر به وقت شرقی روز پنجشنبه به پایان می‌رسد.",
+      "نرخ بهره پایه آمریکا در ۴.۰۰% تا ۴.۲۵% قرار دارد و بازده اوراق ۲ ساله خزانه‌داری در ۴.۸۵۲% است، در حالی که احتمالات Kalshi شانس ۸۲.۴ درصدی به افزایش دیگری توسط فد در ۲۷ ژانویه ۲۰۲۷ اختصاص می‌دهد."
+     ]
+    }
+   ],
+   "checklist": [
+    "اسپرد کلان اقتصادی و انتظارات نرخ بهره را بررسی کنید و به محدوده هدف فعلی نرخ بهره فدرال رزرو از ۴.۰۰% تا ۴.۲۵% و احتمال ۸۲.۴ درصدی Kalshi برای افزایش نرخ بهره در ژانویه توجه نمایید.",
+    "عمق بازار را در دفتر سفارشات بین کارگزاری پیش از توقف‌های معاملاتی تعطیلات، از جمله بسته شدن زودتر از موعد در ساعت ۲ بعد از ظهر به وقت شرقی در روز پنجشنبه بررسی کنید.",
+    "حجم دقیق موقعیت را بر اساس فاصله درصدی حد زیان تعیین کنید تا مطمئن شوید کل زیان سرمایه نمی‌تواند از حد تعریف‌شده سبد دارایی تجاوز کند.",
+    "محاسبات نرخ سوآپ یا کری منفی را قبل از ایجاد موقعیت‌های نقدی علیه دیفرانسیل‌های بزرگ نرخ بهره، در ارزیابی ریسک به ریوارد خالص لحاظ کنید."
+   ],
+   "mistakes": [
+    "ایجاد موقعیت‌های فروش (short) بزرگ بدون حد زیان بی‌اعتباری صریح، با این فرض که بانک‌های مرکزی مانع از رشد بیشتر قیمت نقدی خواهند شد.",
+    "دست‌کم گرفتن هزینه‌های تمدید (rollover) منفی هنگام فروش ارزهای با بازده بالا در برابر ارزهای تامین مالی با بازده پایین طی دوره‌های رنج زدن طولانی.",
+    "ثبت سفارشات بازار (market orders) در ساعات کم‌نقدینگی تعطیلات، که هنگام وقوع عملیات رسمی منجر به لغزش قیمت (slippage) قابل توجهی می‌شود.",
+    "عدم در نظر گرفتن شواهد دانشگاهی که نشان می‌دهد مداخلات ناهماهنگ و بدون اعلام قبلی دارای نرخ موفقیت تجربی پایینی در جابجایی سطح قیمت هستند."
+   ],
+   "terms": [
+    [
+     "Sterilized Intervention",
+     "یک عملیات ارزی که در آن اثرات پولی فعلی مداخله توسط بانک‌های مرکزی خنثی می‌شود."
+    ],
+    [
+     "Order Flow",
+     "خالص خالص معاملات آغازشده توسط خریدار و فروشنده در بازار ارز، که اطلاعات پراکنده‌ای را که توسط متغیرهای کلان عمومی جذب نشده منتقل می‌کند."
+    ],
+    [
+     "Risk Reversal",
+     "یک معیار بازار اختیار معامله که به عنوان تفاوت نوسان‌پذیری ضمنی بین یک اختیار خرید خارج از سود و یک اختیار فروش خارج از سود در دلتاهای یکسان تعریف می‌شود."
+    ],
+    [
+     "Liquidity Commonality",
+     "هم‌حرکتی تجربی نقدینگی در میان ارزها و با بازهای سهام و اوراق قرضه، که در آن ارزهای تامین مالی پوششی در برابر ریسک نقدینگی ارائه می‌دهند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "متمانەیکردنی مەترسی دەستوەردانی دراو: پێکهاتەی مایکرۆ، لاربەن، و ڕێکخستنە ناهاوجووتەکان",
+   "dek": "فێربە چۆن دەستوەردانی بازاڕ لەلایەن بانکە ناوەندییەکانەوە پێکهاتەی مایکرۆیی نەقدینەیی دەگۆڕێت، بەڵگە ئیمپیریکییەکان لەسەر کەناڵەکانی جێبەجێکردن هەڵسەنگێنە، و پۆزیشنە ناهاوجووتەکانی دراو ڕێكبخە.",
+   "sections": [
+    {
+     "h": "پاشخان: USD/JPY لە 161.50 و گوشاری نەقدینەیی پشووەکان",
+     "t": [
+      "جووتی دراوی USD/JPY لە 18ی دیسەمبەری 2026 لە 161.5 داخرایەوە، لە کاتێکدا پێوەرەکانی دۆلاری ئەمریکی لە 18ی دیسەمبەری 2026 لە 106.29 جێگیر بوو.",
+      "دایاتی 10 ساڵەی گەنجینەی ئەمریکا لە 18ی دیسەمبەری 2026 لە 4.979% داخرایەوە، و لە ڕۆژی دووشەممە، 21ی دیسەمبەری 2026 گەڕایەوە سەرووی 5%، و گەیشتە 5.011%. لە هەمان کاتدا، دایاتی 2 ساڵەی گەنجینە بەرزبۆوە بۆ 4.852% و دایاتی سەندەی 30 ساڵە گەیشتە 5.402%.",
+      "یەدەگی فیدراڵی مەودای ئامانجی تێکڕای بنەڕەتی فیدراڵی لە نێوان 4.00% و 4.25% دەهێڵێتەوە. نرخی بازاڕ لەسەر Kalshi ئاماژە بە ئەگەری 82.4% دەکات بۆ بەرزکردنەوەی تێکڕای سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027، لەگەڵ 15.1% ئەگەری نەگۆڕانی سیاسەتەکە و 1.5% ئەگەری بەرزبوونەوەی گەورەتر. پێشبینییەکان بۆ کۆبوونەوەی 17ی ئاداری 2027 ڕەنگدانەوەی ئەگەری 59.8%ن بۆ بەرزکردنەوەیەکی دیکەی 25 خاڵی بنەڕەتی، لە کاتێکدا پێشبینییەکان ئاماژە بە پێوەری تێچووی بەکاربردنی کەسی لە مانگی تشرینی دووەم دەکەن بە ڕێژەی 3.7% بەراورد بە ساڵی ڕابردوو، کە سەرووی ئامانجی 2%ی فیدراڵییە.",
+      "هەفتەی بازرگانی کورتکراوە بەهۆی پشووەکانەوە لە کاتژمێر 2ی پاشنیوەڕۆ بە کاتی ڕۆژهەڵات لە ڕۆژی پێنجشەممە بۆ شەوی کریسمس کۆتایی دێت."
+     ]
+    },
+    {
+     "h": "میکانیزمی دەستوەردان: ئاماژەدان، هاوسەنگی پۆرتفۆلیۆ، و کەناڵەکانی ڕەوتی داواکاری",
+     "t": [
+      "دەستوەردانی بانکی ناوەندی لە بازاڕی ئاڵوگۆڕی دراوی بیانی کاتێک ڕوودەدات کە دەسەڵاتدارە فەرمییەکان لە بازاڕەکانی سپۆت یاخود فۆروەرد مامەڵە دەکەن بۆ گۆڕینی تێکڕای ئاڵوگۆڕ. نەشتەرگەرییەکان دەکرێت ئەنجام نەدرێن (unsterilized)، کە ڕێگە دەدات بە یەدەگی بانکە بازرگانییە ناوخۆییەکان فراوان ببن یان بچووک ببنەوە، یان ئەنجام بپێورێن (sterilized)، کە تێیدا دەسەڵاتدارە نەقدییەکان مامەڵەی هاوئاست لە بازاڕی کراوەدا لەسەر سەندە ناوخۆییەکان ئەنجام دەدەن بۆ بێلایەنکردنی کاریگەری لەسەر بنکەی نەقدی.",
+      "ئەدەبیاتی ئابووری چەند کەناڵێکی جیاوازی گواستنەوە دیاری دەکات کە دەستوەردانی تێدا کار دەکات. لە ژێر کەناڵی ئاماژەداندا، نەشتەرگەرییە ئەنجامدراوەکان زانیاری تایبەت دەربارەی ئاراستەی سیاسەتی نەقدی داهاتوو دەگەیەنن. توێژینەوە ئەکادیمییەکان دەریانخستووە کە دەستوەردانەکانی ئاڵوگۆڕی دراو یارمەتیدەرن بۆ پێشبینیکردنی گۆڕاوەکانی سیاسەتی نەقدی داهاتوو، کە ئاماژەیە بۆ ئەوەی کڕینی دراوی ناوخۆیی ئاماژەیە بۆ توندکردنەوەی سیاسەتی نەقدی لە داهاتوودا.",
+      "مۆدێلێکی تێکڕای ئاڵوگۆڕ کە ڕەوتی داواکاری (order flow) لە دارایی مایکرۆستراکچەرەوە دەگرێتە خۆی دەریخستووە کە ڕەوتی داواکاری زانیاری دەگەیەنێت. مۆدێلێکی گۆڕانکاری لۆگاریزمی ڕۆژانەی مارکی ئەڵمانی/دۆلار ڕێژەی R2ی سەروو 60 لەسەدی بەرهەمهێناوە، کە دەریکردووە 1 ملیار دۆلار کڕینی پاکی دۆلار نرخی دۆلار بە مارکی ئەڵمانی بە ڕێژەی 0.5 لەسەد بەرز دەکاتەوە.",
+      "دەستوەردانی فەرمی دەکرێت کاریگەر بێت بە چاککردنی شکستی هەماهەنگی لە بازاڕی ئاڵوگۆڕی دراویدا. پێداچوونەوە ئیمپیریکییەکان پشتڕاستی دەکەنەوە کە دەستوەردانی فەرمی دەکرێت کاریگەر بێت، بە تایبەتی وەکو ئاماژەیەک بۆ مەبەستەکانی سیاسەت و کاتێک بە شێوەیەکی گشتی ڕادەگەیەنرێت و پێکەوە ئەنجام دەدرێت."
+     ]
+    },
+    {
+     "h": "ئەوەی ئەدەبیاتی ئەکادیمی دەیسەلمێنێت دەربارەی کاریگەری دەستوەردان و نیوە-تەمەن",
+     "t": [
+      "توێژینەوەیەک کە پشکنینی بۆ داتاکانی دەستوەردانی ڕۆژانەی 33 وڵات لە نێوان ساڵانی 1995 و 2011 کردووە، ڕێژەی سەرکەوتنی زیاتر لە 80 لەسەدی لە ژێر هەندێک پێوەردا چەسپاندووە. سیاسەتەکە بە باشی کار دەکات لە ڕووی نەرمکردنی ڕێڕەوی تێکڕای ئاڵوگۆڕ و سەقامگیرکردنی تێکڕای ئاڵوگۆڕ لەو وڵاتانەی ڕژێمی مەودای تەنگیان هەیە، لە کاتێکدا گۆڕینی ئاستی تێکڕای ئاڵوگۆڕ لە ڕژێمە نەرمەکاندا پێویستی بە قەبارەی گەورە، ڕاگەیاندنی گشتی، و پشتیوانی پەیوەندی ڕوون هەیە.",
+      "توێژینەوەیەکی ڕووداوەکان کە شیکاری بۆ زیاتر لە 60,000 تێبینی ڕۆژانەی دەستوەردان و تێکڕای ئاڵوگۆڕی بانکی ئینگلتەرا لە نێوان 1952 و 1972 کردووە، دەریخستووە کە بانکەکە سەرکەوتوو نەبووە لە بەڕێوەبردنی تێکڕای ئاڵوگۆڕی جێی متمانە لەو ماوەیەدا. گرەوکردن بە شێوەیەکی سیستماتیک دژی بانکی ئینگلتەرا ستراتیژییەکی بازرگانی قازانج بەخش دەبوو، و بانکەکە لە کۆتاییدا دەستکاری لە بڵاوکردنەوەی ژمارەکانی یەدەگی خۆیدا کرد بۆ دوورکەوتنەوە لە ڕاکردن بەرەو پاوەند.",
+      "توێژینەوەیەکی سیستماتیک بۆ نەقدینەیی لە بازاڕی ئاڵوگۆڕی دراویدا گۆڕانکاری بەرچاوی لە نەقدینەیی لە نێوان تێکڕاکانی ئاڵوگۆڕدا نیشاندا و هاوبەشی بەهێزی لە نەقدینەییدا لە نێوان دراوەکان و لەگەڵ بازاڕەکانی پشک و سەندەکاندا دەرخست. دراوەکانی دابینکردنی دارایی (funding currencies) دڵنیایی دژی مەترسی نەقدینەیی پێشکەش دەکەن لە کاتێکدا دراوەکانی وەبەرهێنان (investment currencies) بەربەرەکانێی مەترسی نەقدینەیی دەکەن، کە ئەمەش ئاماژەیە بۆ ئەوەی مەترسی نەقدینەیی نرخێنراوە و ڕەنگە سووڕانەوەکانی نەقدینەیی ببەخشێتە ئەم دۆزینەوانە.",
+      "شیکاری تخنیکی بە شێوەیەکی بەربڵاو لە بازاڕی ئاڵوگۆڕی دراویدا هەیە و دەکرێت قازانج بەخش بێت. ئەو بەڵگەنامانەی شیکارییان بۆ کراوە بۆ ڕوونکردنەوەی ئەمە ئەوە دەگرێتەوە کە شیکاری تخنیکی دەکرێت کەڵک لە کاریگەری دەستوەردانە فەرمییەکان وەربگرێت و زانیاری دەربارەی کاریگەرییە غیرە-بنەڕەتییەکان بدات."
+     ]
+    },
+    {
+     "h": "ئامرازی دەستنیشانکردن: چاودێریکردنی مەترسی ئینقیلابی، کەمبوونەوەی نەقدینەیی، و جیاوازی تێکڕای سوود",
+     "t": [
+      "دایاتی سەندەی 2 ساڵەی گەنجینەی ئەمریکا لە 4.852%ە و سەندەی 10 ساڵە لە 5.011%ە، لە کاتێکدا نرخاندنی Kalshi ئەگەری 82.4% بۆ بەرزکردنەوەی تێکڕای سوودی فیدراڵی لە کانوونی دووەمی 2027 نیشان دەدات.",
+      "پێوەرێکی چەندایەتی گرنگ بریتییە لە لاربەنی risk reversal لە ئۆپشنەکاندا. مەترسی ئینقیلابەکان (risk reversals) پێوەری جیاوازی دروستبووی نادیاری (implied volatility) نێوان ئۆپشنەکانی callی دەرەوەی ئۆپشن بە پارە (out-of-the-money) و ئۆپشنەکانی put لە دەلتا هاوشێوەکاندا دەکات. لە ڕژێمێکی ئاسایی کێشکردنی سوددا (carry regime)، ئۆپشنەکانی callی سەرەوە داوای پاداشت دەکەن؛ بەڵام، بە بەرزبوونەوەی مەترسی دەستوەردانی فەرمی، داپۆشەرە دامەزراوەییەکان (institutional hedgers) بە توندی داوای ئۆپشنەکانی putی دەرەوەی ئۆپشن بە پارە دەکەن، کە دەبێتە هۆی پاڵنانی نادیاری دروستبووی خوارەوە بۆ سەرووی نادیاری call و ئاماژە بە بەرزبوونەوەی چاوەڕوانییەکان دەکات بۆ دووبارە نرخاندنی تیژی خوارەوەی سپۆت.",
+      "هەفتەی بازرگانی کورتکراوە بەهۆی پشووەکانەوە لە کاتژمێر 2ی پاشنیوەڕۆ بە کاتی ڕۆژهەڵات لە ڕۆژی پێنجشەممە بۆ شەوی کریسمس کۆتایی دێت.",
+      "قەبارەی کەڵەکەبووی دەلتا بەراورد بکە بەرامبەر بە مۆمێنتۆمی نرخی زاڵ بۆ دۆزینەوەی هەڵمژینی ڕەوتی داواکاری دامەزراوەیی. کاتێک نرخەکانی سپۆت لووتکەی نوێ تۆمار دەکەن لە کاتێکدا کڕینی پاکی دامەزراوەیی خاو دەبێتەوە، یاریزانە گەورەکان زۆرجار سەرمایە دابەش دەکەن پێش نەشتەرگەرییە سیاسەتییە چاوەڕوانکراوەکان."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەکراو: دروستکردنی پۆزیشنی ناهاوجووتی USD/JPY لەسەر ژمارەکانی ئێستا",
+     "t": [
+      "بۆ ڕێکخستنی پۆزیشنێکی ناهاوجووت لە دەوری مەترسی دەستوەردان، ڕێگەپێدانی مەترسی توند دابنێ. فەرز بکە پۆرتفۆلیۆیەکی بازرگانی گریمانەیی بە بڕی $100,000 USD هەیە لەگەڵ دیاریکردنی زۆرترین مەترسی سەرمایە بە ڕێژەی 1.0% لەسەر مامەڵەکە، کە بودجەیەکی مەترسی دروست دیاری دەکات بە بڕی $1,000 USD.",
+      "لەگەڵ تۆمارکردنی USD/JPY لە 161.5، ڕاگرتنی زیان (stop-loss)ی بێبایەخکردن لە سەرووی ئاستی دەروونی دیاری بکە.",
+      "جابەجێبوونی ئامانج بەرئەنجام بکە بەپێی دۆزینەوە ئیمپیریکییەکانی مایکرۆستراکچەر کە تێیدا 1 ملیار دۆلار لە ڕەوتی داواکاری پاکی دۆلار کاریگەری لەسەر تێکڕای ئاڵوگۆڕ بە ڕێژەی 0.5 لەسەد دروست دەکات. دەستوەردانێکی فەرمی هاوشێوەکراو یان شۆکی ڕەوتی دامەزراوەیی بە بڕی 6 ملیار دۆلار فڕۆشتنی پاکی دۆلار جابەجێبوونی نرخی چاوەڕوانکراوی خوارەوە بە ڕێژەی 3.0 لەسەد دروست دەکات.",
+      "جێبەجێکردنی ئەم هەموارکردنەوەی 3.0 لەسەد بۆ خوارەوە لەسەر ئاستی سپۆتی ئێستای 161.5 نرخێکی ئامانجی پارێزکارانەی خوارەوە بە 156.655 JPY بەرهەم دەهێنێت.",
+      "کۆی قازانجی دیاریکراوی خوارەوە لە نرخی چوونه‌ژووره‌وه‌ی 161.5 بۆ ئامانجی 156.655 نوێنەرایەتی دابەزینی دروست بە بڕی 4.845 JPY دەکات."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی بەڕێوەبردنی مەترسی و هەڵەکان لە ئەنجامدانی پێشوەختەی کرداری فەرمی",
+     "t": [
+      "هەفتەی بازرگانی کورتکراوە بەهۆی پشووەکانەوە لە کاتژمێر 2ی پاشنیوەڕۆ بە کاتی ڕۆژهەڵات لە ڕۆژی پێنجشەممە کۆتایی دێت.",
+      "تێکڕای بنەڕەتی ئەمریکا لە 4.00% بۆ 4.25% وەستاوە و دایاتی 2 ساڵەی گەنجینە لە 4.852% دانیشتووە، لە کاتێکدا ئەگەرەکانی Kalshi شانسی 82.4% دەدەنە بەرزکردنەوەیەکی دیکەی فیدراڵی لە 27ی کانوونی دووەمی 2027."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشکنین بۆ جیاوازی ماکرۆئابووری و چاوەڕوانییەکانی تێکڕای سوود بکە، بە تێبینی کردنی مەودای ئامانجی ئێستای فیدراڵی کە 4.00% بۆ 4.25%ە و ئەگەری 82.4%ی Kalshi بۆ بەرزکردنەوەی سوود لە کانوونی دووەم.",
+    "پێداچوونەوە بۆ قووڵایی بازاڕ لە کتێبی داواکارییەکانی نێوان دەلالەکان بکە پێش ڕاگرتنی بازرگانی پشووەکان، لەوانە داخرانی پێشوەختەی کاتژمێر 2ی پاشنیوەڕۆ بە کاتی ڕۆژهەڵات لە ڕۆژی پێنجشەممە.",
+    "قەبارەی دروستی پۆزیشن دیاری بکە بەپێی دووری ڕاگرتنی زیانی بەشەکی (fractional stop-loss) بۆ دڵنیابوونەوە لەوەی کۆی زیانی سەرمایە ناتوانێت لە سنووری دیاریکراوی پۆرتفۆلیۆ تێپەڕێت.",
+    "ئەژمارکردنی سوودی carry نەرێنی داخل بکە بە ناو هەڵسەنگاندنی مەترسی-پاداشتی پاک پێش دەستپێکردنی پۆزیشنەکانی سپۆت بەرامبەر بە جیاوازییە بەربڵاوەکانی تێکڕای سوود."
+   ],
+   "mistakes": [
+    "دەستپێکردنی پۆزیشنی کورتی (short) گەورە بدون هەبوونی ڕاگرتنی زیانی (stop-loss) ئاشکرا، بەو فەرزەی کە بانکە ناوەندییەکان ڕێگری لە بەرزبوونەوەی زیاتری سپۆت دەکەن.",
+    "کەم نرخاندنی تێچووە نەرێنییەکانی ڕۆڵئۆڤەر (rollover) لە کاتی پۆزیشنی کورت (short) لەسەر دراوە سوود-بەرزەکان بەرامبەر دراوەکانی دابینکردنی سوود-کەم لە ماوەی جێگیربوونی درێژخایەندا.",
+    "دانانی داواکاری بازاڕ (market orders) لە کاتژمێرەکانی پشووی بێ-نەقدینەییدا، کە دەبێتە هۆی خزینی (slippage) بەرچاو کاتێک نەشتەرگەرییە فەرمییەکان ڕوودەدەن.",
+    "شکست لە بەرچاوگرتنی بەڵگە ئەکادیمییەکان کە دەریاخستووە دەستوەردانە بێ-هەماهەنگ و ڕانەگەیەندراوەکان ڕێژەی سەرکەوتنی ئیمپیریکی کەمیان هەیە لە گۆڕینی ئاستی نرخەکاندا."
+   ],
+   "terms": [
+    [
+     "Sterilized Intervention",
+     "نەشتەرگەرییەکی ئاڵوگۆڕی دراوی بیانی کە تێیدا کاریگەرییە نەقدییە ئێستاییەکانی دەستوەردانەکە لەلایەن بانکە ناوەندییەکانەوە وەڵام دەدرێتەوە (offset)."
+    ],
+    [
+     "Order Flow",
+     "هاوسەنگی پاکی مامەڵەکانی دەستپێکراو لەلایەن کڕیار و دەستپێکراو لەلایەن فروشراو لە بازاڕی ئاڵوگۆڕدا، کە زانیاری دابەشبوو دەگەیەنێت کە لە گشتییە ماکرۆییە گشتییەکاندا نەگیراوە."
+    ],
+    [
+     "Risk Reversal",
+     "پێوەرێکی بازاڕی ئۆپشن کە دیاریکراوە وەک جیاوازی نادیاری دروستبوو (implied volatility) لە نێوان ئۆپشنی callی دەرەوەی ئۆپشن بە پارە و ئۆپشنی putی دەرەوەی ئۆپشن بە پارە لە دەلتا هاوشێوەکاندا."
+    ],
+    [
+     "Liquidity Commonality",
+     "هاو-جووڵەی ئیمپیریکی نەقدینەیی لە نێوان دراوەکاندا و لەگەڵ بازاڕەکانی پشک و سەندەکاندا، کە تێیدا دراوەکانی دابینکردنی دارایی دڵنیایی dژی مەترسی نەقدینەیی پێشکەش دەکەن."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.29 on 2026-12-18; change over 1 day: 0.23%; change over 1 week: 0.74%; change over 1 month: 2.34%; change over 1 year: 8.05%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-21T16:39:38+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "USD/JPY — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-18",
+   "excerpt": "USD/JPY (JPY), source ECB reference rate · Frankfurter (close only): daily close 161.5 on 2026-12-18; change over 1 day: 0.19%; change over 1 week: 0.19%; change over 1 month: 0.96%; change over 1 year: 3.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-21T16:39:38+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.979 on 2026-12-18; change over 1 day: 0.16%; change over 1 week: 1.97%; change over 1 month: -1.72%; change over 1 year: 19.95%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-21T16:39:39+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Treasury yields hold steady as holiday-shortened week begins",
+   "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-21",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-21T07:40: Treasury yields hold steady as holiday-shortened week begins. The article's own text: U.S. Treasury yields were higher again on Monday as investors looked ahead to a key inflation reading and a holiday-shortened trading week. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu U.S. Treasury yields were higher again on Monday, with the 10-year Treasury note yield moving back above 5%, as investors looked ahead to a key inflation reading on Wednesday amid a holiday-shortened trading week that ends at 2 p.m. ET on Thursday for Christmas Eve. The yield on the 10-year Treasury was up more than 3 basis points at 5.011%, and the 30-year bond yield gained more than 2 basis points to 5.402%. The 2-year Treasury note yield — closely tied to Federal Reserve interest rate expectations — added more than 3 basis points to 4.852%. The current benchmark fed funds rate stands at 4.00% to 4.25%. One basis point equals 0.01%, and yields and prices move in opposite directions. The key economic event this week is the release of the November personal consumption expenditures index, the Fed's preferred inflation gauge, on Wednesday. Economists polled by Dow Jones are forecasting headline inflation to be unchanged from October, but 3.7% higher than the same time last year and far above the Fed's 2% inflation…",
+   "checked": {
+    "at": "2026-12-21T16:39:39+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-21",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 82.4, \"hold\": 15.1, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 59.8, \"hold\": 34.0, \"cut 25bp\": 3.3}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-21T16:39:39+00:00",
+    "status": 429
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Are Foreign Exchange Intervention and Monetary Policy Related, and Does It Really Matter?",
+   "url": "https://doi.org/10.1086/296660",
+   "publisher": "The Journal of Business",
+   "authors": [
+    "Karen Kay Lewis"
+   ],
+   "date": "1995",
+   "cited_by": 132,
+   "excerpt": "The relationship between foreign exchange intervention and monetary policy underlies the question of whether sterilized interventions can affect the exchange rate. In this article, I examine this relationship using data on U.S. foreign exchange interventions from 1985 to 1990, recently made publicly available. I examine whether interventions could be viewed as \"signaling\" changes in future monetary policy variables. I also consider whether changes in monetary policy may induce interventions in an effort by central bankers to \"lean against the wind\" of exchange rate movements. Interestingly, I find evidence both that interventions help predict monetary policy variables and that monetary variables help predict interventions.",
+   "checked": {
+    "at": "2026-12-21T16:39:39+00:00",
+    "status": 302
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Does foreign exchange intervention signal future monetary policy?",
+   "url": "https://doi.org/10.1016/s0304-3932(96)90038-0",
+   "publisher": "Journal of Monetary Economics",
+   "authors": [
+    "Graciela Laura Kaminsky",
+    "Karen Kay Lewis"
+   ],
+   "date": "1996",
+   "cited_by": 209,
+   "excerpt": "A frequently cited explanation for why foreign exchange interventions affect the exchange rate is that these interventions signal future monetary policy intentions. This explanation says that central banks signal a more contractionary monetary policy in the future by buying domestic currency today. Therefore, the expectations of future tighter monetary policy make the domestic currency appreciate, even though the current monetary effects of the intervention are typically offset by central banks. Of course, this explanation presumes that central banks in fact back up interventions with subsequent changes in monetary policy. In this paper, we empirically examine this presumption.",
+   "checked": {
+    "at": "2026-12-21T16:39:40+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Order Flow and Exchange Rate Dynamics",
+   "url": "https://doi.org/10.1086/324391",
+   "publisher": "Journal of Political Economy",
+   "authors": [
+    "Martin D.D. Evans",
+    "Richard K. Lyons"
+   ],
+   "date": "2002",
+   "cited_by": 1321,
+   "excerpt": "This paper presents an exchange rate model of a new kind. Instead of relying exclusively on macroeconomic determinants, the model includes a determinant from the field of microstructure finance—order flow. Order flow is a determinant because it conveys information. This is a radically different approach to exchange rates. It is also strikingly successful. Our model of daily deutsche mark/dollar log changes produces an R2 statistic above 60 percent. For the deutsche mark/dollar spot market as a whole, we find that $1 billion of net dollar purchases increases the deutsche mark price of a dollar by 0.5 percent.",
+   "checked": {
+    "at": "2026-12-21T16:39:40+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Official Intervention in the Foreign Exchange Market: Is It Effective and, If So, How Does It Work?",
+   "url": "https://doi.org/10.1257/jel.39.3.839",
+   "publisher": "Journal of Economic Literature",
+   "authors": [
+    "Lucio Sarno",
+    "Mark Taylor"
+   ],
+   "date": "2001",
+   "cited_by": 927,
+   "excerpt": "Our paper assesses progress made by the profession in understanding whether and how exchange rate intervention works. We review theory and evidence on official intervention, concentrating primarily on work published in the last decade or so. We conclude that, unlike the profession's consensus of the 1980s, official intervention can be effective, especially as a signal of policy intentions and when publicly announced and concerted. We note an apparent empirical puzzle concerning the secrecy of much intervention and suggest another way for intervention to be effective which has received little attention in the literature, namely by remedying a coordination failure in the foreign exchange market.",
+   "checked": {
+    "at": "2026-12-21T16:39:39+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "When Is Foreign Exchange Intervention Effective? Evidence from 33 Countries",
+   "url": "https://doi.org/10.1257/mac.20150317",
+   "publisher": "American Economic Journal: Macroeconomics",
+   "authors": [
+    "Marcel Fratzscher",
+    "Oliver Gloede",
+    "Lukas Menkhoff"
+   ],
+   "date": "2019",
+   "cited_by": 195,
+   "excerpt": "This paper examines foreign exchange intervention based on novel daily data covering 33 countries from 1995 to 2011. We find that intervention is widely used and an effective policy tool, with a success rate in excess of 80 percent under some criteria. The policy works well in terms of smoothing the path of exchange rates, and in stabilizing the exchange rate in countries with narrow band regimes. Moving the level of the exchange rate in flexible regimes requires that some conditions are met, including the use of large volumes and that intervention is made public and supported via communication. (JEL E52, E58, F31, F33, O19, O24)",
+   "checked": {
+    "at": "2026-12-21T16:39:40+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Dirty float or clean intervention? The Bank of England in the foreign exchange market",
+   "url": "https://doi.org/10.1093/ereh/heaa011",
+   "publisher": "European Review of Economic History",
+   "authors": [
+    "Alain Naef"
+   ],
+   "date": "2020",
+   "cited_by": 39,
+   "excerpt": "The effectiveness of central bank intervention is debated and despite literature showing mixed results, central banks regularly intervene in the foreign exchange market, both in developing and developed economies. Does foreign exchange intervention work? Using over 60,000 new daily observations on intervention and exchange rates, this paper is the first to study the Bank of England's foreign exchange intervention between 1952 and 1972. The main finding is that the Bank was unsuccessful in managing a credible exchange rate over that period. Running an event study, I demonstrate that betting systematically against the Bank of England would have been a profitable trading strategy. Pressures increased in the 1960s and the Bank eventually manipulated the publication of its reserve figures to avoid a run on sterling.",
+   "checked": {
+    "at": "2026-12-21T16:39:40+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Liquidity in the Foreign Exchange Market: Measurement, Commonality, and Risk Premiums",
+   "url": "https://doi.org/10.1111/jofi.12053",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Loriano Mancini",
+    "Angelo Ranaldo",
+    "Jan Wrampelmeyer"
+   ],
+   "date": "2013",
+   "cited_by": 400,
+   "excerpt": "We provide the first systematic study of liquidity in the foreign exchange market. We find significant variation in liquidity across exchange rates, substantial illiquidity costs, and strong commonality in liquidity across currencies and with equity and bond markets. Analyzing the impact of liquidity risk on carry trades, we show that funding (investment) currencies offer insurance against (exposure to) liquidity risk. A liquidity risk factor has a strong impact on carry trade returns from 2007 to 2009, suggesting that liquidity risk is priced. We present evidence that liquidity spirals may trigger these findings.",
+   "checked": {
+    "at": "2026-12-21T16:39:40+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "The Obstinate Passion of Foreign Exchange Professionals: Technical Analysis",
+   "url": "https://doi.org/10.1257/jel.45.4.936",
+   "publisher": "Journal of Economic Literature",
+   "authors": [
+    "Lukas Menkhoff",
+    "Mark Taylor"
+   ],
+   "date": "2007",
+   "cited_by": 500,
+   "excerpt": "Technical analysis involves the prediction of asset price movements from inductive analysis of past movements. We establish a number of stylized facts, including that technical analysis is widespread in the foreign exchange market and that it may be profitable. We then analyze four arguments that have been put forward to explain this: that the market may not be fully rational; that technical analysis may exploit the influence of official interventions; that it may be an efficient form of information processing; and that it may inform on nonfundamental influences. While each may have some validity, the latter is the most plausible. As for the foreign exchange, it is almost as romantic as young love, and quite as resistant to formulae.",
+   "checked": {
+    "at": "2026-12-21T16:39:40+00:00",
+    "status": 302
+   },
+   "n": 13
+  }
+ ],
+ "words": 1164,
+ "read_min": 6,
+ "check": {
+  "supported": 23,
+  "partial": 17,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 6
+ },
+ "models": {
+  "gemini-3.6-flash": 5,
+  "gemini-3.7-flash": 1,
+  "gemini-flash-latest": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
