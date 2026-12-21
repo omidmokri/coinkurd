@@ -571,7 +571,7 @@
     LOG.unshift({ t: now, id: a.id, sym: a.sym, msg: msg });
     saveAL();
     A.toast('🔔 ' + msg, 'long');
-    if (A.st().sound) beep();
+    if (A.st().sound && a.snd !== false) beep();
     if (window.Notification && Notification.permission === 'granted') { try { new Notification('entekhab.net · ' + a.sym, { body: msg, tag: 'ekpro-' + a.id, icon: '/assets/icon-192.png' }); } catch (e) { } }
     A.cells().forEach(function (c) { if (c.cfg.sym === a.sym) c.ovl.update(); });
   }

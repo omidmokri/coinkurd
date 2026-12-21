@@ -1,4 +1,5 @@
-/* entekhab.net — the live market's price and indicator alerts (ek_pro_alerts), checked on every page of the site, not
+/* entekhab.net — Author: Omid Dabbaghchi Mokri.
+   The live market's price and indicator alerts (ek_pro_alerts), checked on every page of the site, not
    only on /market: Binance's public price every 20 seconds while the page is in view, an indicator on each closed candle.
    /market checks them itself, so this stays out of its way there. A fired alert goes into the same history, switches
    itself off when it was set for once, and shows a toast (with a sound unless the alert was set silent). */
@@ -34,18 +35,21 @@
     t.style.cssText = 'position:fixed;z-index:400;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(92vw,520px);padding:12px 18px;border-radius:14px;background:#17181b;color:#fff;border:1px solid rgba(247,147,26,.6);box-shadow:0 16px 40px rgba(0,0,0,.5);font:600 .9rem/1.6 system-ui,sans-serif;text-align:center';
     document.body.appendChild(t); setTimeout(function () { t.style.transition = 'opacity .4s'; t.style.opacity = '0'; setTimeout(function () { t.remove(); }, 450); }, 9000);
   }
+  function tfMs(tf) { var m = /^(\d+)([mhdw])$/.exec(tf || ''); return m ? +m[1] * { m: 6e4, h: 36e5, d: 864e5, w: 6048e5 }[m[2]] : 36e5; }
   var ctx = null;
   function beep() { try { var C = window.AudioContext || window.webkitAudioContext; if (!C) return; ctx = ctx || new C(); [0, .18].forEach(function (dt, k) { var o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = k ? 1046 : 784; o.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(.0001, ctx.currentTime + dt); g.gain.exponentialRampToValueAtTime(.25, ctx.currentTime + dt + .02); g.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + dt + .16); o.start(ctx.currentTime + dt); o.stop(ctx.currentTime + dt + .18); }); } catch (e) { } }
   /* fire: read the list again first, so a change made meanwhile in another tab is not undone */
   function fire(id, msg, set) {
     var L = rd(K), a = null; for (var i = 0; i < L.length; i++) if (L[i] && L[i].id === id) a = L[i];
     if (!a || !a.on) return; var now = Date.now();
+    var keep = a.mode === 'every' || a.mode === 'bar' || a.mode === 'close';
     if (a.mode === 'every' && a.last && now - a.last < 60000) return;
+    if ((a.mode === 'bar' || a.mode === 'close') && a.k === 'price') { var bk = Math.floor(now / tfMs(a.btf || a.tf || '1h')); if (a.wb === bk) return; set.wb = bk; }
     for (var k in set) a[k] = set[k];
-    a.last = now; a.n = (a.n || 0) + 1; if (a.mode !== 'every') a.on = false;
+    a.last = now; a.n = (a.n || 0) + 1; if (!keep) a.on = false;
     var lg = rd(KL); lg.unshift({ t: now, id: a.id, sym: a.sym, msg: msg + (a.msg ? ' · ' + a.msg : '') });
     wr(K, L); wr(KL, lg.slice(0, 100));
-    toast(msg + (a.msg ? ' · ' + a.msg : '')); if (a.snd !== false) beep();
+    toast(msg + (a.msg ? ' · ' + a.msg : '')); if (a.snd !== false) { if (window.ekAlarm && ekAlarm.play) { try { ekAlarm.play(); } catch (e) { beep(); } } else beep(); }
     if (window.Notification && Notification.permission === 'granted') { try { new Notification('entekhab.net · ' + a.sym, { body: msg, tag: 'ekpro-' + a.id, icon: '/assets/icon-192.png' }); } catch (e) { } }
     try { window.dispatchEvent(new Event('ek-alerts')); } catch (e) { }
   }
