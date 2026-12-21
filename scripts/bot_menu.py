@@ -1,5 +1,6 @@
 """
 Navigation architecture of the Kurd Kurdistan Bot (redesign v3).
+Author: Omid Dabbaghchi Mokri.
 
 One source of truth for:
   * the 8-button home screen (no more 30-button wall),
@@ -206,6 +207,12 @@ S = {
                   "ar": "نظام السوق، ثلاثة سيناريوهات باحتمالات، والتقييم النهائي.",
                   "en": "Market regime, three scenarios with probabilities, and a final verdict."}),
     # ---------------------------------------------------------------- home level
+    "scam": ("🛡", {"fa": "بررسی کلاهبرداری", "ckb": "پشکنینی فێڵ", "kmr": "Kontrola xapandinê", "ar": "فحص الاحتيال", "en": "Scam check"},
+             {"fa": "لینک، توکن، آدرس کیف پول، پیام یا عکس و فایل را پیش از کلیک، واریز یا امضا بررسی کن.",
+              "ckb": "لینک، تۆکن، ناونیشانی جزدان، پەیام یان وێنە و فایل پێش کلیک، ناردن یان واژۆ بپشکنە.",
+              "kmr": "Girêdan, token, navnîşana cizdanê, peyam an wêne û pelê berî klîk, şandin an îmzeyê kontrol bike.",
+              "ar": "افحص الرابط والرمز وعنوان المحفظة والرسالة أو الصورة والملف قبل النقر أو الإيداع أو التوقيع.",
+              "en": "Check a link, token, wallet address, message or screenshot, and file before you click, pay or sign."}),
     "token": ("🔎", {"fa": "بررسی توکن (CA)", "ckb": "پشکنینی تۆکن (CA)", "kmr": "Kontrola tokenê (CA)", "ar": "فحص الرمز (CA)",
                     "en": "Token check (CA)"},
               {"fa": "قیمت، نقدینگی، هولدرها و امنیت قرارداد هر توکن با آدرس قرارداد.",
@@ -418,7 +425,7 @@ S = {
 }
 LAB_ITEMS = ["mc", "mem", "vol", "opt", "xex", "dev", "macro", "dna"]
 
-HOME_ITEMS = ["dl", "token", "pf", "center", "mkt", "g_analysis", "g_reality", "g_opps", "g_news", "g_more"]
+HOME_ITEMS = ["dl", "token", "scam", "pf", "center", "mkt", "g_analysis", "g_reality", "g_opps", "g_news", "g_more"]
 GROUPS = {
     "g_analysis": ["pro", "mmap", "obs", "world", "analysis", "coin", "tools", "cmp", "chain", "ind", "cycle", "deriv", "lab", "council", "brain", "flows", "battle", "studio"],
     "g_opps": ["opps", "movers", "dca", "follow", "score"],

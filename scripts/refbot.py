@@ -1,5 +1,6 @@
 """
 Coin_Kurd / Entekhab Telegram bot — runs inside GitHub Actions (no server).
+Author: Omid Dabbaghchi Mokri.
 
 Brings every section of entekhab.net into Telegram (market, brain, coin cards,
 scanner, score, news, narratives, calendar, AI council, derivatives, lab,
@@ -622,6 +623,7 @@ SECTIONS = {
     "mc": (D.sec_mc, "/lab/"), "mem": (D.sec_mem, "/lab/"), "vol": (D.sec_vol, "/lab/"),
     "opt": (D.sec_opt, "/lab/"), "xex": (D.sec_xex, "/lab/"), "dev": (D.sec_dev, "/lab/"),
     "macro": (D.sec_macro, "/lab/"), "dna": (D.sec_dna, "/dna/"),
+    "scam": (lambda lang: t("scam_text", lang), "/safety/"),        # scam & safety check: the five checks of /safety/ inside Telegram
     "battle": (lambda lang: t("battle_text", lang), "/battle/"),
     "studio": (lambda lang: t("studio_text", lang), "/studio/"),   # Pine Studio: what the page does; the button opens it   # «نبرد من»: what the page shows; the button opens it on the site
     "pro": (lambda lang: PRO.section(lang, D.load), "/market/"),     # the live market: multi-chart, replay, alerts, calendar
@@ -853,6 +855,11 @@ def _render(s, uid, key, page=0):
             kb["inline_keyboard"][0:1] = PRO.open_rows(lang)
         if key == "mmap":                               # the five pages inside Telegram, the heatmap in the browser
             kb["inline_keyboard"][0:1] = MMB.open_rows(lang)
+        if key == "scam":                               # each check of /safety/ inside Telegram (Web App); «more» opens it in the browser
+            wa = lambda k, tab: {"text": t(k, lang), "web_app": {"url": D.SITE + "/safety/?tab=" + tab}}
+            kb["inline_keyboard"][0:0] = [[wa("b_sc_url", "url"), wa("b_sc_tok", "tok")],
+                                          [wa("b_sc_addr", "addr"), wa("b_sc_text", "text")],
+                                          [wa("b_sc_file", "file")]]
         if key == "pages":                              # one Web App button per page, above the standard navigation
             kb["inline_keyboard"][0:0] = PGB.open_rows(lang)
         if key == "world":                              # the page with its post studio inside Telegram, and in the browser
