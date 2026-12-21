@@ -59,10 +59,10 @@ const GENERIC = new Set(['gate', 'ledger', 'blockchain', 'phantom', 'tether', 'e
 /* ---------- public lists (refresh every 6 h) ---------- */
 const L = { dom: new Map(), url: new Set(), addr: new Map(), allow: new Set(), fuzzy: [], at: 0, n: {} };
 function addDom(m, d, src) { d = String(d || '').trim().toLowerCase().replace(/^\*\./, '').replace(/^www\./, ''); if (!d || d.length > 253 || d.includes(' ')) return; const s = m.get(d); if (!s) m.set(d, src); else if (!s.includes(src)) m.set(d, s + ',' + src); }
-const SRC = {};   /* each source's last good download, so one failed download never shrinks the lists */
+const SRC = {}, SRCERR = {};   /* each source's last good download, so one failed download never shrinks the lists */
 async function fetchSrc(name, url, opt, parse) {
   const r = await get(url, opt); let v = null; try { v = r.body ? parse(r.body) : null; } catch { v = null; }
-  if (v && v.n) SRC[name] = { ...v, at: Date.now() }; else console.log('list', name, 'failed', r.status, SRC[name] ? '(kept the last one)' : '');
+  if (v && v.n) { SRC[name] = { ...v, at: Date.now() }; delete SRCERR[name]; } else { SRCERR[name] = r.status; console.log('list', name, 'failed', r.status, SRC[name] ? '(kept the last one)' : ''); }
   return SRC[name] || null;
 }
 const lines = t => t.split('\n').map(x => x.trim()).filter(x => x && x[0] !== '#');
@@ -251,7 +251,7 @@ async function gemini(t, img, lang) {
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', signal: c.signal,
         headers: { 'content-type': 'application/json', 'x-goog-api-key': GEMINI }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0.1, responseMimeType: 'application/json', maxOutputTokens: 1500 } }) });
-      if (!r.ok) { const e = await r.json().catch(() => ({})); AIERR = { at: new Date().toISOString(), model, status: r.status, why: String((e.error && (e.error.status || e.error.message)) || '').slice(0, 120) }; continue; }
+      if (!r.ok) { const e = await r.json().catch(() => ({})); AIERR = { at: new Date().toISOString(), model, status: r.status, why: String((e.error && [e.error.status, e.error.message].filter(Boolean).join(': ')) || '').replace(/AIza[0-9A-Za-z_-]+/g, '…').slice(0, 160) }; if (r.status === 400 && /API key|API_KEY/i.test(AIERR.why)) break; continue; }
       const j = await r.json(), s = j.candidates && j.candidates[0] && j.candidates[0].content && (j.candidates[0].content.parts || []).map(p => p.text || '').join('');
       const o = JSON.parse(String(s || '').replace(/^```(?:json)?|```$/g, '').trim()); const risk = Math.max(0, Math.min(100, +o.risk || 0));
       const clean = x => String(x || '').replace(/<[^>]*>/g, '').slice(0, 220);
@@ -306,7 +306,7 @@ export function handle(req, res) {
   const send = (code, body) => { if (res.headersSent) return; res.writeHead(code, cors(o)); res.end(JSON.stringify(body)); };
   const path = (req.url || '').split('?')[0], kind = (/^\/guard\/(url|addr|text|file)$/.exec(path) || [])[1];
   if (req.method === 'OPTIONS') { res.writeHead(204, cors(o)); return res.end(); }
-  if (path === '/guard/health' && req.method === 'GET') return send(200, { ok: true, v: 3, lists: L.n, src: L.src || {}, listsAt: L.at ? new Date(L.at).toISOString() : null, ai: !!GEMINI, aiErr: AIERR || null, vt: !!VT });
+  if (path === '/guard/health' && req.method === 'GET') return send(200, { ok: true, v: 4, lists: L.n, src: L.src || {}, srcErr: SRCERR, listsAt: L.at ? new Date(L.at).toISOString() : null, ai: !!GEMINI, aiErr: AIERR || null, vt: !!VT });
   if (req.method === 'GET' && (path === '/guard/prefix' || path === '/guard/hit')) {   /* public list data for the extension: any origin */
     const pub = (code, body, age) => { res.writeHead(code, { 'access-control-allow-origin': '*', 'content-type': 'application/json', 'cache-control': `public, max-age=${age}`, 'x-content-type-options': 'nosniff' }); res.end(JSON.stringify(body)); };
     if (!L.pre) return pub(503, { error: 'lists not ready' }, 60);
@@ -344,5 +344,6 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   srv.listen(PORT, '0.0.0.0', () => console.log('scam checker on', PORT, 'ai', !!GEMINI, 'vt', !!VT));
   const refresh = () => loadLists().catch(e => console.error('lists', e.message));
   refresh(); setInterval(refresh, 6 * 3600e3).unref();
+  setInterval(() => { if (Object.keys(SRCERR).length) refresh(); }, 20 * 60e3).unref();   /* a list that failed is tried again after 20 minutes, not 6 hours */
   setInterval(() => { const now = Date.now(); for (const [k, v] of hits) if (!v.some(t => now - t < 3600e3)) hits.delete(k); }, 600e3).unref();
 }
