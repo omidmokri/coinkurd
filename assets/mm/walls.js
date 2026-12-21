@@ -8,6 +8,7 @@
    2. What became of the ones that went: "price reached it" when the exchange's own best price got to that level,
       "pulled" when it vanished while the price was still away from it. Nothing is claimed about why.
    3. Large trades: Binance spot (from liq.js), Binance futures and Bybit futures trade streams, at or above the chosen size.
+   3b. Two markers: "refilled" (more traded at a standing level than it showed) and "brief, near the price" (pulled within a minute, within 0.3 % of the price).
    4. Spot vs futures CVD: dollars bought minus sold by aggressive trades (Binance spot; Binance and Bybit futures) since the page opened.
    5. Each exchange in one row: what it holds within ±1 % of its price on each side, its large orders, and how fresh it is.
    The big orders are drawn as lines on the live heatmap. History starts when the page opens. Not financial advice. */
@@ -34,7 +35,7 @@
       lwSumT: 'Each exchange', lwSumSub: 'Dollars resting within ±1 % of each exchange\'s own price. A "+" means its book does not reach that far, so the true figure is larger.',
       lwBids: 'Bids ±1 %', lwAsks: 'Asks ±1 %', lwImb: 'Balance', lwBig: 'Large orders', lwRead: 'Read', lwNo: 'not listed / not reachable',
       lwNote: 'An order can be pulled at any moment: a large order is what was there, not a promise. Ages start when this page opened. Hyperliquid publishes only the 20 nearest levels on each side, and Coinbase prices are in US dollars, not USDT.',
-      lwSaver: 'Data Saver is on: the books are read every 30 seconds and the trade streams are off.', lwStoodPre: 'stood at least {t}', lwCvdT: 'Spot vs futures CVD', lwCvdSub: 'Dollars bought minus dollars sold by aggressive trades since this page opened: Binance spot, and Binance and Bybit futures together. A gap between the two lines shows in which market the buying or selling is happening.', lwCvdS: 'Spot', lwCvdP: 'Futures', lwCvdWait: 'Waiting for the first trades…', lwCvdSpan: 'last {t}', lwDs: '{n}s', lwDm: '{n} min', lwDh: '{n} h'
+      lwSaver: 'Data Saver is on: the books are read every 30 seconds and the trade streams are off.', lwStoodPre: 'stood at least {t}', lwIce: 'refilled', lwFlash: 'brief, near the price', lwFlagSub: '"Refilled": more was traded at that level than it showed, and it is still there (Binance spot, Binance futures and Bybit, where trades are published); hidden size refilling it is one possible cause. "Brief, near the price": it stood under a minute and was pulled within 0.3 % of the price. Neither says who placed it or why.', lwCvdT: 'Spot vs futures CVD', lwCvdSub: 'Dollars bought minus dollars sold by aggressive trades since this page opened: Binance spot, and Binance and Bybit futures together. A gap between the two lines shows in which market the buying or selling is happening.', lwCvdS: 'Spot', lwCvdP: 'Futures', lwCvdWait: 'Waiting for the first trades…', lwCvdSpan: 'last {t}', lwDs: '{n}s', lwDm: '{n} min', lwDh: '{n} h'
     },
     fa: {
       lwT: 'سفارش‌های بزرگ در صرافی‌ها', lwSub: 'سطح‌های قیمتی تا ۱۰٪ دورتر از قیمت که در دفتر سفارش عمومی شش صرافی دست‌کم به اندازه‌ی انتخاب‌شده سفارش دارند؛ تا وقتی این صفحه باز است خوانده می‌شوند و روی نقشه‌ی حرارتی بالا به‌صورت خط کشیده می‌شوند.',
@@ -51,7 +52,7 @@
       lwSumT: 'هر صرافی', lwSumSub: 'دلارهای منتظر در ±۱٪ قیمت خود هر صرافی. «+» یعنی دفترش تا آنجا نمی‌رسد و رقم واقعی بیشتر است.',
       lwBids: 'خرید ±۱٪', lwAsks: 'فروش ±۱٪', lwImb: 'توازن', lwBig: 'سفارش بزرگ', lwRead: 'خوانده‌شده', lwNo: 'فهرست نشده / در دسترس نیست',
       lwNote: 'هر سفارش هر لحظه می‌تواند برداشته شود؛ سفارش بزرگ یعنی چیزی که آنجا بود، نه قول. مدت‌ها از باز شدن این صفحه شمرده می‌شوند. هایپرلیکوئید فقط ۲۰ سطح نزدیک هر سمت را منتشر می‌کند و قیمت کوین‌بیس به دلار آمریکاست، نه تتر.',
-      lwSaver: 'صرفه‌جویی داده روشن است: دفترها هر ۳۰ ثانیه خوانده می‌شوند و جریان معامله‌ها خاموش است.', lwStoodPre: 'دست‌کم {t} ماند', lwCvdT: 'CVD اسپات در برابر فیوچرز', lwCvdSub: 'دلارهای خرید منهای فروشِ معامله‌های تهاجمی از وقتی این صفحه باز شده: اسپات بایننس، و فیوچرز بایننس و بای‌بیت با هم. فاصله‌ی دو خط نشان می‌دهد خرید یا فروش در کدام بازار دارد اتفاق می‌افتد.', lwCvdS: 'اسپات', lwCvdP: 'فیوچرز', lwCvdWait: 'منتظر اولین معامله‌ها…', lwCvdSpan: '{t} اخیر', lwDs: '{n} ثانیه', lwDm: '{n} دقیقه', lwDh: '{n} ساعت'
+      lwSaver: 'صرفه‌جویی داده روشن است: دفترها هر ۳۰ ثانیه خوانده می‌شوند و جریان معامله‌ها خاموش است.', lwStoodPre: 'دست‌کم {t} ماند', lwIce: 'دوباره پر شد', lwFlash: 'کوتاه، نزدیک قیمت', lwFlagSub: '«دوباره پر شد»: در همان سطح بیشتر از اندازهٔ نمایش‌داده‌شده معامله شد و سفارش هنوز سر جایش است (اسپات بایننس، فیوچرز بایننس و بای‌بیت، که معامله‌هایشان منتشر می‌شود)؛ یکی از دلیل‌های ممکن، حجم پنهانی است که آن را پر می‌کند. «کوتاه، نزدیک قیمت»: کمتر از یک دقیقه ماند و در فاصلهٔ ۰٫۳٪ از قیمت برداشته شد. هیچ‌کدام نمی‌گوید چه کسی و چرا آن را گذاشت.', lwCvdT: 'CVD اسپات در برابر فیوچرز', lwCvdSub: 'دلارهای خرید منهای فروشِ معامله‌های تهاجمی از وقتی این صفحه باز شده: اسپات بایننس، و فیوچرز بایننس و بای‌بیت با هم. فاصله‌ی دو خط نشان می‌دهد خرید یا فروش در کدام بازار دارد اتفاق می‌افتد.', lwCvdS: 'اسپات', lwCvdP: 'فیوچرز', lwCvdWait: 'منتظر اولین معامله‌ها…', lwCvdSpan: '{t} اخیر', lwDs: '{n} ثانیه', lwDm: '{n} دقیقه', lwDh: '{n} ساعت'
     },
     ckb: {
       lwT: 'داواکارییە گەورەکان لە ئاڵوگۆڕخانەکان', lwSub: 'ئەو ئاستانەی نرخ تا ١٠٪ دوور لە نرخ کە لە دەفتەری داواکاریی گشتیی شەش ئاڵوگۆڕخانەدا لانیکەم بە قەبارەی هەڵبژێردراو داواکارییان هەیە؛ تا ئەم پەڕەیە کراوە بێت دەخوێندرێنەوە و وەک هێڵ لەسەر نەخشەی گەرمیی سەرەوە دەکێشرێن.',
@@ -68,7 +69,7 @@
       lwSumT: 'هەر ئاڵوگۆڕخانەیەک', lwSumSub: 'ئەو دۆلارانەی لە ±١٪ی نرخی خودی هەر ئاڵوگۆڕخانەیەک چاوەڕێن. «+» واتە دەفتەرەکەی ناگاتە ئەوێ و ژمارەی ڕاستی زیاترە.',
       lwBids: 'کڕین ±١٪', lwAsks: 'فرۆشتن ±١٪', lwImb: 'هاوسەنگی', lwBig: 'داواکاریی گەورە', lwRead: 'خوێندراوە', lwNo: 'لیست نەکراوە / بەردەست نییە',
       lwNote: 'هەر داواکارییەک هەر کاتێک دەتوانرێت هەڵبگیرێت؛ داواکاریی گەورە واتە ئەوەی لەوێ بوو، نەک بەڵێن. ماوەکان لە کرانەوەی ئەم پەڕەیەوە دەژمێردرێن. هایپەرلیکوید تەنها ٢٠ ئاستی نزیکی هەر لایەک بڵاو دەکاتەوە و نرخی کۆینبەیس بە دۆلاری ئەمریکییە، نەک تێتەر.',
-      lwSaver: 'پاشەکەوتی داتا هەڵکراوە: دەفتەرەکان هەر ٣٠ چرکە جارێک دەخوێندرێنەوە و ڕەوتی مامەڵەکان کوژاوەیە.', lwStoodPre: 'لانیکەم {t} مایەوە', lwCvdT: 'CVDی سپۆت بەرامبەر فیوچەرز', lwCvdSub: 'دۆلاری کڕین کەمکراو لە فرۆشتنی مامەڵە هێرشبەرەکان لەو کاتەوەی ئەم پەڕەیە کراوەتەوە: سپۆتی بایننس، و فیوچەرزی بایننس و بایبیت پێکەوە. دووریی نێوان دوو هێڵەکە پیشان دەدات کڕین یان فرۆشتن لە کام بازاڕدا ڕوودەدات.', lwCvdS: 'سپۆت', lwCvdP: 'فیوچەرز', lwCvdWait: 'چاوەڕێی یەکەم مامەڵەکانە…', lwCvdSpan: '{t}ی دوایی', lwDs: '{n} چرکە', lwDm: '{n} خولەک', lwDh: '{n} کاتژمێر'
+      lwSaver: 'پاشەکەوتی داتا هەڵکراوە: دەفتەرەکان هەر ٣٠ چرکە جارێک دەخوێندرێنەوە و ڕەوتی مامەڵەکان کوژاوەیە.', lwStoodPre: 'لانیکەم {t} مایەوە', lwIce: 'دووبارە پڕ بووەوە', lwFlash: 'کورت، نزیک نرخ', lwFlagSub: '«دووبارە پڕ بووەوە»: لە هەمان ئاستدا زیاتر لە قەبارەی پیشاندراو مامەڵە کرا و داواکارییەکە هێشتا لە شوێنی خۆیەتی (سپۆتی بایننس، فیوچەرزی بایننس و بایبیت، کە مامەڵەکانیان بڵاو دەکرێنەوە)؛ یەکێک لە هۆکارە ئەگەرییەکان قەبارەیەکی شاراوەیە کە پڕی دەکاتەوە. «کورت، نزیک نرخ»: کەمتر لە خولەکێک مایەوە و لە دووریی ٠٫٣٪ی نرخدا هەڵگیرا. هیچیان ناڵێت کێ و بۆچی دایناوە.', lwCvdT: 'CVDی سپۆت بەرامبەر فیوچەرز', lwCvdSub: 'دۆلاری کڕین کەمکراو لە فرۆشتنی مامەڵە هێرشبەرەکان لەو کاتەوەی ئەم پەڕەیە کراوەتەوە: سپۆتی بایننس، و فیوچەرزی بایننس و بایبیت پێکەوە. دووریی نێوان دوو هێڵەکە پیشان دەدات کڕین یان فرۆشتن لە کام بازاڕدا ڕوودەدات.', lwCvdS: 'سپۆت', lwCvdP: 'فیوچەرز', lwCvdWait: 'چاوەڕێی یەکەم مامەڵەکانە…', lwCvdSpan: '{t}ی دوایی', lwDs: '{n} چرکە', lwDm: '{n} خولەک', lwDh: '{n} کاتژمێر'
     },
     ar: {
       lwT: 'الأوامر الكبيرة في المنصات', lwSub: 'مستويات سعرية ضمن 10٪ من السعر تحمل أوامر بالحجم المختار على الأقل في دفاتر الأوامر العامة لست منصات، تُقرأ ما دامت هذه الصفحة مفتوحة، وتُرسم خطوطًا على الخريطة الحرارية أعلاه.',
@@ -85,7 +86,7 @@
       lwSumT: 'كل منصة', lwSumSub: 'الدولارات المعلّقة ضمن ±1٪ من سعر كل منصة. «+» تعني أن دفترها لا يصل إلى هناك، فالرقم الحقيقي أكبر.',
       lwBids: 'شراء ±1٪', lwAsks: 'بيع ±1٪', lwImb: 'التوازن', lwBig: 'أوامر كبيرة', lwRead: 'قُرئ', lwNo: 'غير مدرج / غير متاح',
       lwNote: 'يمكن سحب أي أمر في أي لحظة: الأمر الكبير هو ما كان هناك، لا وعدًا. تبدأ المدد من فتح هذه الصفحة. هايبرليكويد ينشر أقرب 20 مستوى فقط في كل جانب، وأسعار كوينبيس بالدولار الأمريكي لا بـ USDT.',
-      lwSaver: 'توفير البيانات مفعّل: تُقرأ الدفاتر كل 30 ثانية وتدفقات الصفقات متوقفة.', lwStoodPre: 'بقي {t} على الأقل', lwCvdT: 'CVD الفوري مقابل العقود', lwCvdSub: 'دولارات الشراء ناقص البيع للصفقات الهجومية منذ فتح هذه الصفحة: بينانس الفوري، وعقود بينانس وبايبت معًا. الفجوة بين الخطين تُظهر في أي سوق يجري الشراء أو البيع.', lwCvdS: 'الفوري', lwCvdP: 'العقود', lwCvdWait: 'بانتظار أولى الصفقات…', lwCvdSpan: 'آخر {t}', lwDs: '{n} ث', lwDm: '{n} د', lwDh: '{n} س'
+      lwSaver: 'توفير البيانات مفعّل: تُقرأ الدفاتر كل 30 ثانية وتدفقات الصفقات متوقفة.', lwStoodPre: 'بقي {t} على الأقل', lwIce: 'أُعيد ملؤه', lwFlash: 'قصير، قرب السعر', lwFlagSub: '«أُعيد ملؤه»: جرى تداول أكثر من الحجم المعروض عند ذلك المستوى وما زال الأمر قائمًا (بينانس الفوري وعقود بينانس وبايبت، حيث تُنشر الصفقات)؛ من الأسباب المحتملة حجم مخفي يعيد ملأه. «قصير، قرب السعر»: بقي أقل من دقيقة وسُحب على بعد ٠٫٣٪ من السعر. لا تقول أيٌّ منهما من وضعه أو لماذا.', lwCvdT: 'CVD الفوري مقابل العقود', lwCvdSub: 'دولارات الشراء ناقص البيع للصفقات الهجومية منذ فتح هذه الصفحة: بينانس الفوري، وعقود بينانس وبايبت معًا. الفجوة بين الخطين تُظهر في أي سوق يجري الشراء أو البيع.', lwCvdS: 'الفوري', lwCvdP: 'العقود', lwCvdWait: 'بانتظار أولى الصفقات…', lwCvdSpan: 'آخر {t}', lwDs: '{n} ث', lwDm: '{n} د', lwDh: '{n} س'
     }
   };
   if (MM.STRINGS) Object.keys(STR).forEach(function (l) { var o = MM.STRINGS[l] = MM.STRINGS[l] || {}; Object.keys(STR[l]).forEach(function (k) { if (o[k] == null) o[k] = STR[l][k]; }); });
@@ -138,14 +139,15 @@
     var seen = {}, gone = [];
     sc.big.forEach(function (x) {
       var k = v + '|' + x.s + '|' + x.p, o = M[k];
-      if (o) { o.u = x.u; o.last = now; if (x.u > o.peak) o.peak = x.u; }
+      if (o) { o.u = x.u; o.last = now; if (x.u > o.peak) o.peak = x.u; if (!o.ice && o.tq >= o.peak && o.u >= o.peak * .7) o.ice = true; }
       else M[k] = { k: k, v: v, s: x.s, p: x.p, u: x.u, peak: x.u, first: now, last: now, pre: !!first };
       seen[k] = 1;
     });
     Object.keys(M).forEach(function (k) {
       var o = M[k]; if (o.v !== v || seen[k]) return;
       var hit = o.s === 'b' ? sc.bb <= o.p : sc.ba >= o.p;
-      gone.push({ v: v, s: o.s, p: o.p, u: o.peak, first: o.first, t: now, pre: o.pre, why: hit ? 'hit' : 'pull' });
+      var mp = (sc.bb + sc.ba) / 2, near = isFinite(mp) && mp > 0 && Math.abs(o.p / mp - 1) <= .003;
+      gone.push({ v: v, s: o.s, p: o.p, u: o.peak, first: o.first, t: now, pre: o.pre, why: hit ? 'hit' : 'pull', ice: !!o.ice, flash: !hit && !o.pre && now - o.first < 60000 && near });
       delete M[k];
     });
     return gone;
@@ -200,6 +202,7 @@
   /* large trades: Binance futures and Bybit futures streams here; Binance spot comes from liq.js through W.trade */
   function addTrade(x) {
     if (!st || !x) return;
+    for (var key in st.M) { var o = st.M[key]; if (o.v === x.v && o.p === x.p && (o.s === 'b') === !x.b) o.tq = (o.tq || 0) + x.u; }   /* traded at a standing level: a sell hits bids, a buy lifts asks */
     if (st.cv) { var k = x.v === 'bns' ? 's' : 'p'; st.cv[k] += x.b ? x.u : -x.u; st.cv.n[k] = 1; }   /* every trade counts toward the CVD */
     if (x.u < st.cfg.tr) return;
     st.trades.unshift(x); if (st.trades.length > 60) st.trades.length = 60; paintSoon();
@@ -273,7 +276,7 @@
       var dist = isFinite(m) ? (o.p / m - 1) * 100 : NaN, isNew = Date.now() - o.first < 60000 && !o.pre;
       return '<tr class="' + (o.s === 'b' ? 'up' : 'dn') + '"><td>' + esc(T('lwV_' + o.v)) + '</td><td class="' + (o.s === 'b' ? 'up' : 'dn') + '">' + esc(T(o.s === 'b' ? 'lwBid' : 'lwAsk')) + '</td>' +
         '<td class="mm-n" dir="ltr">' + esc(MM.fmtP(o.p)) + '</td><td class="mm-n" dir="ltr"><b>' + esc(MM.fmtUsd(o.u)) + '</b></td><td class="mm-n" dir="ltr">' + esc(MM.fmtPct(dist)) + '</td>' +
-        '<td>' + esc(o.pre ? T('lwPre', { t: since(o.first) }) : since(o.first)) + '</td><td>' + (isNew ? '<span class="mm-chip mm-n up lw-new">' + esc(T('lwNew')) + '</span>' : esc(T('lwHeld'))) + '</td></tr>';
+        '<td>' + esc(o.pre ? T('lwPre', { t: since(o.first) }) : since(o.first)) + '</td><td>' + (isNew ? '<span class="mm-chip mm-n up lw-new">' + esc(T('lwNew')) + '</span>' : esc(T('lwHeld'))) + (o.ice ? '<span class="mm-chip lw-ice">' + esc(T('lwIce')) + '</span>' : '') + '</td></tr>';
     };
     var ob = st.box.querySelector('.lw-orders');
     if (!any) ob.innerHTML = '<div class="mm-wait">' + esc(T('lwWait')) + '</div>';
@@ -296,6 +299,7 @@
     var gb = st.box.querySelector('.lw-gone');
     gb.innerHTML = st.gone.length ? '<ol class="mm-trl">' + st.gone.slice(0, 14).map(function (g) {
       return '<li class="' + (g.s === 'b' ? 'up' : 'dn') + '"><span>' + esc(T(g.why === 'hit' ? 'lwHit' : 'lwPull')) + '</span><b>' + esc(T('lwS_' + g.v)) + '</b><b class="mm-n" dir="ltr">' + esc(MM.fmtUsd(g.u)) + ' @ ' + esc(MM.fmtP(g.p)) + '</b>' +
+        (g.ice ? '<span class="mm-chip lw-ice">' + esc(T('lwIce')) + '</span>' : '') + (g.flash ? '<span class="mm-chip lw-flash">' + esc(T('lwFlash')) + '</span>' : '') +
         '<small>' + esc(T(g.pre ? 'lwStoodPre' : 'lwStood', { t: dur(g.t - g.first) })) + '</small><small>' + esc(age(g.t)) + '</small></li>';
     }).join('') + '</ol>' : '<p class="mm-p-note">' + esc(T('lwGoneNone')) + '</p>';
     /* large trades */
@@ -321,11 +325,11 @@
   W.mount = function (host, opts) {
     W.unmount();
     st = { gen: 0, M: {}, gone: [], trades: [], stat: {}, timers: [], ws: [], getBook: opts && opts.book, kick: opts && opts.kick, c: null, cfg: null };
-    if (!d.getElementById('lw-css')) d.head.appendChild(h('<style id="lw-css">.lw-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.lw-ven{display:flex;flex-wrap:wrap;gap:6px}.lw-t tr.lw-mid td{text-align:center;color:#f7931a;font-weight:700;font-size:.74rem;background:rgba(247,147,26,.07)}.lw-t td.up{color:#34d399}.lw-t td.dn{color:#ff5a4d}.lw-new{padding:2px 8px;font-size:.7rem}.mm-liq .lw-card .mm-two{margin-top:12px}.lw-sum .up{color:#34d399}.lw-sum .dn{color:#ff5a4d}.lw-cvd{background:#0e0e10;border-radius:12px;padding:6px 4px;min-height:170px}.lw-cvd canvas{display:block}</style>'));
+    if (!d.getElementById('lw-css')) d.head.appendChild(h('<style id="lw-css">.lw-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.lw-ven{display:flex;flex-wrap:wrap;gap:6px}.lw-t tr.lw-mid td{text-align:center;color:#f7931a;font-weight:700;font-size:.74rem;background:rgba(247,147,26,.07)}.lw-t td.up{color:#34d399}.lw-t td.dn{color:#ff5a4d}.lw-new{padding:2px 8px;font-size:.7rem}.mm-liq .lw-card .mm-two{margin-top:12px}.lw-sum .up{color:#34d399}.lw-sum .dn{color:#ff5a4d}.lw-ice{background:rgba(56,189,248,.16);color:#7dd3fc;margin-inline-start:4px}.lw-flash{background:rgba(250,204,21,.14);color:#fde047;margin-inline-start:4px}.lw-cvd{background:#0e0e10;border-radius:12px;padding:6px 4px;min-height:170px}.lw-cvd canvas{display:block}</style>'));
     st.box = h('<section class="mm-card lw-card"><div class="mm-ch"><h3>' + esc(T('lwT')) + '</h3></div><p class="mm-sub">' + esc(T('lwSub')) + '</p>' +
       '<div class="lw-ctl"></div><div class="lw-orders"></div>' +
       '<h4>' + esc(T('lwSumT')) + '</h4><p class="mm-sub">' + esc(T('lwSumSub')) + '</p><div class="lw-sum"></div>' +
-      '<div class="mm-two"><div><h4>' + esc(T('lwGoneT')) + '</h4><p class="mm-sub">' + esc(T('lwGoneSub')) + '</p><div class="lw-gone"></div></div>' +
+      '<div class="mm-two"><div><h4>' + esc(T('lwGoneT')) + '</h4><p class="mm-sub">' + esc(T('lwGoneSub')) + ' ' + esc(T('lwFlagSub')) + '</p><div class="lw-gone"></div></div>' +
       '<div><h4>' + esc(T('lwTrT')) + '</h4><p class="mm-sub">' + esc(T('lwTrSub')) + '</p><div class="lw-trades"></div></div></div>' +
       '<h4>' + esc(T('lwCvdT')) + '</h4><p class="mm-sub">' + esc(T('lwCvdSub')) + '</p><div class="lw-cvd"><canvas role="img" aria-label="' + esc(T('lwCvdT')) + '"></canvas></div>' +
       '<p class="mm-p-note">' + esc(T('lwNote')) + '</p></section>');
