@@ -1,0 +1,802 @@
+{
+ "slug": "2026-12-21-etf-short-interest-dynamics-and-squeeze-risk-in-spot-crypto-mark",
+ "date": "2026-12-21",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-21T21:34:59+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-20",
+   "close": 46442.97,
+   "chg_1d": -1.35,
+   "chg_1w": -2.43,
+   "chg_1m": -21.22,
+   "chg_1y": -47.44,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-20",
+   "close": 1541.58,
+   "chg_1d": -1.43,
+   "chg_1w": 4.88,
+   "chg_1m": -5.02,
+   "chg_1y": -48.23,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4
+    ],
+    [
+     4,
+     5,
+     3
+    ]
+   ],
+   [
+    [
+     6,
+     7,
+     8
+    ],
+    [
+     9
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     7
+    ],
+    [
+     11
+    ],
+    [
+     4,
+     12
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     1,
+     5
+    ],
+    [
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [],
+    [],
+    [
+     1,
+     5
+    ],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     1,
+     4,
+     10
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     4,
+     10
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "warn"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    4
+   ],
+   [
+    4
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    5
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    1,
+    4,
+    10
+   ],
+   []
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    10
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    4
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "47380 - 43817",
+      "result": "3563",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "46442.97 - 43817",
+      "result": "2625.97",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2625.97 ÷ 46442.97 × 100",
+      "result": "5.65",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "50000 × 1 ÷ 100",
+      "result": "500",
+      "given": {
+       "hypothetical account capital (USD)": 50000.0,
+       "risk percentage (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "500 ÷ 2625.97",
+      "result": "0.1904",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "47380 - 46442.97",
+      "result": "937.03",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.1904 × 937.03",
+      "result": "178.41",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "937.03 ÷ 2625.97",
+      "result": "0.36",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "ETF Short Interest Dynamics and Squeeze Risk in Spot Crypto Markets",
+   "dek": "Understand how institutional exchange-traded fund shorting mechanics, options positioning, and authorized participant arbitrage create asymmetric squeeze risks for spot cryptocurrency traders.",
+   "sections": [
+    {
+     "h": "Record ETF Short Interest at Multi-Month Crypto Lows",
+     "t": [
+      "On December 20, 2026, Bitcoin recorded a daily close of 46442.97 on Binance, establishing a one-month decline of -21.22 percent and a one-year contraction of -47.44 percent. Selling continuation on December 21 drove spot quotations down to around $44,843 after the market had closed above $46,400 the previous day. Concurrently, Ethereum recorded a daily close of 1541.58 on December 20, marking a one-year decline of -48.23 percent.",
+      "As spot valuations deteriorated, institutional short exposure concentrated heavily in exchange-traded products. Short interest in BlackRock's flagship spot Bitcoin exchange-traded fund, the iShares Bitcoin Trust (IBIT), surged to a record 4.2 percent on December 21, 2026, nearly tripling over the span of three months. This level exceeded the previous peak of approximately 3.2 percent recorded in July 2024, an interval during which Bitcoin underwent a decline of roughly 25 percent. Furthermore, regulatory records from the Financial Industry Regulatory Authority documented 51,303,332 IBIT shares held short in the preceding month.",
+      "Defensive positioning has simultaneously expanded across derivative markets. The put-to-call open interest ratio on IBIT climbed to approximately 0.9, approaching historic peaks. In contrast, this ratio stood near 0.4 in October 2025, immediately preceding Bitcoin's advance toward its record high above $126,000. Broader cryptocurrency market capitalization dropped to $1.704T, while Bitcoin market dominance registered 53.05 percent, following a multi-week retreat from 58.56 percent recorded one month earlier."
+     ]
+    },
+    {
+     "h": "The Structural Mechanics of ETF Shorting: Authorized Participants and Operational Frictions",
+     "t": [
+      "An exchange-traded fund is an investment fund and exchange-traded product that trades on stock exchanges, holding financial assets such as stocks, commodities, and cryptocurrency. Authorized Participants correct price discrepancies between an ETF and its underlying assets by creating or redeeming ETF shares.",
+      "Research indicates that option introductions are associated with increased short-sale activities and negative abnormal returns in underlying stocks, consistent with the mitigation of short-sale constraints resulting from option introduction.",
+      "Exchange-traded funds trade on stock exchanges and hold assets such as cryptocurrency."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Failures-to-Deliver, Borrow Costs, and Squeeze Dynamics",
+     "t": [
+      "A short squeeze represents a rapid, violent upward price dislocation driven primarily by excessive short positioning rather than an improvement in fundamental asset values. A squeeze unfolds when market demand abruptly exceeds liquid supply because short sellers are forced to purchase the asset to cover their positions, hedge derivative exposure, or satisfy prime brokerage margin calls.",
+      "Academic research demonstrated that primary market creation and redemption activities in exchange-traded funds serve as signals of non-fundamental demand shocks. A portfolio that is short high-flow ETFs and long low-flow ETFs earns excess returns of 1.1–2.0% per month, consistent with non-fundamental demand distorting asset prices away from fundamental values.",
+      "Research examining squeeze conditions in multi-unit auction environments established that shorts employ more aggressive equilibrium bidding strategies. Most longs strategically choose to be passive.",
+      "Top-down macroeconomic research highlighted that waves of investor sentiment exert discernible effects on financial markets, particularly for assets subject to limits to arbitrage and valuation uncertainty."
+     ]
+    },
+    {
+     "h": "A Quantitative Framework: Tracking Utilization, NAV Basis, and Days-to-Cover",
+     "t": [
+      "Financial Industry Regulatory Authority data recorded 51,303,332 IBIT shares held short.",
+      "As of December 18, 2026, BlackRock's IBIT held 700,746 Bitcoin worth $31.84 billion. Authorized Participants correct violations of the law of one price between an ETF and its underlying assets by creating or redeeming ETF shares.",
+      "The put-to-call open interest ratio on IBIT climbed to approximately 0.9, approaching historic highs.",
+      "Exchange-traded funds trade on stock exchanges and hold assets such as cryptocurrency."
+     ]
+    },
+    {
+     "h": "Worked Example: Stress-Testing a Short-Covering Rebound on BTC at $46,442",
+     "t": [
+      "To illustrate how a quantitative trader structures risk around extreme ETF short interest, consider a scenario using current market data. On December 20, 2026, Bitcoin recorded a daily close of 46442.97 on Binance. Two days prior, on Friday, December 18, Bitcoin established a documented bounce from a swing low of 43817 to a swing high of 47380.",
+      "The first step measures the range of that previous rebound to assess local volatility boundaries. Subtracting the swing low of 43817 from the swing high of 47380 yields an absolute bounce range of 3563 dollars.",
+      "The second step evaluates the distance from the daily close of 46442.97 down to the support low of 43817 to establish a technical invalidation level. The difference between 46442.97 and 43817 is 2625.97 dollars.",
+      "Dividing this stop distance of 2625.97 dollars by the entry close of 46442.97 indicates that a trader must tolerate a downside distance of 5.65 percent to place an invalidation order below recent swing support.",
+      "The third step determines position sizing using strict capital risk rules. Assuming a hypothetical account capital of 50000 dollars and a risk limit of 1 percent per trade, the maximum acceptable loss is 500 dollars.",
+      "Dividing the 500 dollar risk allocation by the stop distance of 2625.97 dollars yields a maximum allowable position size of 0.1904 Bitcoin.",
+      "The fourth step measures upside targets against recent resistance. A recovery from the close of 46442.97 to the recent swing high of 47380 offers a potential gain of 937.03 dollars per coin.",
+      "Multiplying the position size of 0.1904 Bitcoin by the gain of 937.03 dollars produces a potential profit of 178.41 dollars.",
+      "Dividing the projected gain of 937.03 dollars by the stop distance of 2625.97 dollars results in a reward-to-risk ratio of 0.36.",
+      "Traders must identify setups with favorable skew where technical targets exceed the risk taken."
+     ]
+    },
+    {
+     "h": "Trader Checklist and Risk Management Rules to Avoid Squeeze Traps",
+     "t": [
+      "Executing short positions following extended market declines carries severe structural asymmetry. With IBIT short interest reaching a record 4.2 percent after a monthly price drop of -21.22 percent, short positions become highly crowded. While maximum profit on a short position is bounded by zero, potential losses are theoretically unbounded. When short sellers are forced to cover simultaneously, market liquidity vanishes, leading to catastrophic execution slippage.",
+      "Trading during overnight sessions introduces gap risk. On December 18, Bitcoin saw a bounce from $43,817 to $47,380.",
+      "IBIT's put-to-call open interest ratio climbed to 0.9. A short squeeze occurs when demand increases relative to supply because short sellers have to buy stock to cover their short positions."
+     ]
+    }
+   ],
+   "checklist": [
+    "BlackRock IBIT short interest reached 4.2%.",
+    "Monitor the IBIT put-to-call open interest ratio to detect when institutional hedging reaches historical extremes.",
+    "Track the Net Asset Value premium or discount to anticipate whether Authorized Participants will create or redeem ETF shares.",
+    "Identify key swing support levels and low-to-high reaction zones.",
+    "Size every position according to predefined dollar risk parameters rather than fixed contract amounts."
+   ],
+   "mistakes": [
+    "Shorting an asset after multi-week declines when ETF short interest is at record highs, which exposes the trade to violent short squeezes.",
+    "Entering mean-reversion trades with unfavorable reward-to-risk ratios below one-to-one, guaranteeing negative long-term expectancy."
+   ],
+   "terms": [
+    [
+     "Exchange-Traded Fund",
+     "An investment fund and exchange-traded product bought and sold on stock exchanges that holds underlying financial assets."
+    ],
+    [
+     "Short Squeeze",
+     "A rapid price increase in an asset caused primarily by excess short selling and forced short covering rather than fundamental factors."
+    ],
+    [
+     "Authorized Participant",
+     "A specialized arbitrageur that corrects violations of the law of one price between an exchange-traded fund and its underlying assets by creating or redeeming ETF shares."
+    ],
+    [
+     "Put-to-Call Ratio",
+     "An options positioning metric reflecting the balance between outstanding put and call options contracts."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "پویایی‌های Short Interest در ETFها و ریسک اسکوئیز در بازارهای اسپات کریپتو",
+   "dek": "درک کنید که چگونه مکانیزم‌های پوزیشن شورت نهادی در صندوق‌های قابل معامله (ETF)، پوزیشن‌گیری در بازار آپشن و آربیتراژ مشارکت‌کنندگان مجاز (AP)، ریسک‌های اسکوئیز نامتقارنی را برای معامله‌گران اسپات ارز دیجیتال ایجاد می‌کنند.",
+   "sections": [
+    {
+     "h": "سقف تاریخی Short Interest در ETFها همزمان با کف‌های چندماهه کریپتو",
+     "t": [
+      "در ۲۰ دسامبر ۲۰۲۶، بیت‌کوین قیمت بسته شدن روزانه 46442.97 را در صرافی Binance ثبت کرد که نشان‌دهنده افت یک‌ماهه -21.22 درصدی و افت یک‌ساله -47.44 درصدی بود. تداوم فشار فروش در ۲۱ دسامبر، پس از آنکه بازار روز قبل بالای $46,400 بسته شده بود، قیمت‌های اسپات را تا حدود $44,843 پایین کشید. هم‌زمان، اتریوم قیمت بسته شدن روزانه 1541.58 را در ۲۰ دسامبر ثبت کرد که بیانگر افت یک‌ساله -48.23 درصدی بود.",
+      "با افت ارزش در بازار اسپات، پوزیشن‌های شورت نهادی به شدت در محصولات قابل معامله در بورس (ETP) متمرکز شدند. میزان Short Interest در صندوق اسپات بیت‌کوین پرچمدار بلک‌راک، یعنی iShares Bitcoin Trust (IBIT)، در ۲۱ دسامبر ۲۰۲۶ به رکورد بی‌سابقه 4.2 درصد رسید و طی سه ماه تقریباً سه برابر شد. این میزان از سقف قبلی حدود 3.2 درصد که در ژوئیه ۲۰۲۴ ثبت شده بود (دوره زمانی که طی آن بیت‌کوین دچار افت حدود 25 درصدی شد) فراتر رفت. علاوه بر این، گزارش‌های نظارتی سازمان تنظیم مقررات صنعت مالی (FINRA) نشان داد که 51,303,332 سهم IBIT در ماه قبل به صورت شورت نگهداری می‌شده است.",
+      "پوزیشن‌گیری تدافعی به طور هم‌زمان در سراسر بازارهای مشتقات گسترش یافت. نسبت Open Interest پوت به کال (Put-to-Call) در IBIT به حدود 0.9 افزایش یافت و به سقف‌های تاریخی خود نزدیک شد. در مقابل، این نسبت در اکتبر ۲۰۲۵، درست پیش از صعود بیت‌کوین به سمت سقف تاریخی خود بالای $126,000، در نزدیک 0.4 قرار داشت. ارزش کل بازار ارزهای دیجیتال به $1.704T کاهش یافت، در حالی که دامیننس بیت‌کوین پس از عقب‌نشینی چند هفته‌ای از 58.56 درصد ثبت‌شده در یک ماه قبل، به 53.05 درصد رسید."
+     ]
+    },
+    {
+     "h": "مکانیزم‌های ساختاری فروش شورت در ETFها: مشارکت‌کنندگان مجاز و اصطکاک‌های عملیاتی",
+     "t": [
+      "صندوق قابل معامله در بورس (ETF) یک صندوق سرمایه‌گذاری و محصول قابل معامله در بورس است که در صرافی‌های سهام معامله می‌شود و دارایی‌های مالی مانند سهام، کالاها و ارزهای دیجیتال را نگهداری می‌کند. مشارکت‌کنندگان مجاز (Authorized Participants) با ایجاد یا ابطال واحدهای ETF، اختلاف قیمت بین ETF و دارایی‌های پایه آن را اصلاح می‌کنند.",
+      "پژوهش‌ها نشان می‌دهند که معرفی قراردادهای آپشن با افزایش فعالیت‌های فروش شورت و بازدهی‌های غیرعادی منفی در سهام پایه همراه است، که این امر با کاهش محدودیت‌های فروش شورت در نتیجه معرفی آپشن همخوانی دارد.",
+      "صندوق‌های قابل معامله در بورس در صرافی‌های سهام معامله می‌شوند و دارایی‌هایی مانند ارز دیجیتال را نگهداری می‌کنند."
+     ]
+    },
+    {
+     "h": "شواهد تجربی: عدم تحویل (Failures-to-Deliver)، هزینه‌های قرض‌گرفتن و پویایی‌های اسکوئیز",
+     "t": [
+      "یک شورت اسکوئیز (Short Squeeze) جابه‌جایی سریع و شدید قیمت به سمت بالا را نشان می‌دهد که عمدتاً ناشی از پوزیشن‌های شورت بیش از حد است تا بهبود در ارزش بنیادی دارایی. اسکوئیز زمانی رخ می‌دهد که تقاضای بازار به ناگاه از عرضه نقدشونده پیشی می‌گیرد، زیرا فروشندگان شورت مجبور می‌شوند برای تسویه پوزیشن‌های خود، پوشش ریسک مشتقات یا تأمین کال مارجین کارگزاری‌های اصلی (Prime Brokerage)، دارایی را خریداری کنند.",
+      "پژوهش‌های دانشگاهی نشان داده‌اند که فعالیت‌های ایجاد و ابطال در بازار اولیه صندوق‌های قابل معامله، به عنوان سیگنال‌هایی از شوک‌های تقاضای غیربنیادی عمل می‌کنند. سبدی که دارای پوزیشن شورت در ETFهای با جریان بالا و پوزیشن لانگ در ETFهای با جریان پایین است، بازدهی مازادی معادل 1.1–2.0% در ماه به دست می‌آورد که با انحراف قیمت دارایی‌ها از ارزش‌های بنیادی بر اثر تقاضای غیربنیادی همخوانی دارد.",
+      "تحقیقات بررسی‌کننده شرایط اسکوئیز در محیط‌های حراج چندواحدی نشان داد که فروشندگان شورت از استراتژی‌های مظنه‌زنی تعادلی تهاجمی‌تری استفاده می‌کنند. بیشتر دارندگان پوزیشن لانگ به طور استراتژیک رفتار منفعلانه را انتخاب می‌کنند.",
+      "پژوهش‌های اقتصاد کلان بالابه‌پایین برجسته کرده‌اند که موج‌های احساسات سرمایه‌گذاران تأثیرات قابل توجهی بر بازارهای مالی می‌گذارند، به ویژه برای دارایی‌هایی که در معرض محدودیت‌های آربیتراژ و عدم قطعیت در ارزش‌گذاری هستند."
+     ]
+    },
+    {
+     "h": "یک چارچوب کمی: tracking بهره‌برداری، NAV Basis و Days-to-Cover",
+     "t": [
+      "داده‌های سازمان تنظیم مقررات صنعت مالی (FINRA) تعداد 51,303,332 سهم IBIT نگهداری‌شده به صورت شورت را ثبت کرد.",
+      "تا ۱۸ دسامبر ۲۰۲۶، صندوق IBIT بلک‌راک دارنده 700,746 بیت‌کوین به ارزش $31.84 میلیارد بود. مشارکت‌کنندگان مجاز نقض قانون قیمت واحد بین یک ETF و دارایی‌های پایه آن را با ایجاد یا ابطال واحدهای ETF اصلاح می‌کنند.",
+      "نسبت Open Interest پوت به کال در IBIT به حدود 0.9 افزایش یافت و به سقف‌های تاریخی نزدیک شد.",
+      "صندوق‌های قابل معامله در بورس در صرافی‌های سهام معامله می‌شوند و دارایی‌هایی مانند ارز دیجیتال را نگهداری می‌کنند."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: استرس‌تست بازگشت ناشی از پوشش پوزیشن شورت در بیت‌کوین در قیمت $46,442",
+     "t": [
+      "برای تشریح اینکه چگونه یک معامله‌گر کمی (Quantitative Trader) ریسک را در اطراف Short Interest شدید ETFها ساختاردهی می‌کند، سناریویی را با استفاده از داده‌های فعلی بازار در نظر بگیرید. در ۲۰ دسامبر ۲۰۲۶، بیت‌کوین قیمت بسته شدن روزانه 46442.97 را در Binance ثبت کرد. دو روز قبل، در روز جمعه ۱۸ دسامبر، بیت‌کوین یک bounce ثبت‌شده از کف نوسانی (Swing Low) 43817 به سقف نوسانی (Swing High) 47380 ایجاد کرد.",
+      "گام نخست، بازه آن بازگشت قبلی را برای ارزیابی مرزهای نوسان محلی اندازه‌گیری می‌کند. کسر کردن کف نوسانی 43817 از سقف نوسانی 47380، بازه ریکاوری مطلق 3563 دلار را به دست می‌دهد.",
+      "گام دوم، فاصله‌ از قیمت بسته شدن روزانه 46442.97 تا کف حمایتی 43817 را ارزیابی می‌کند تا سطح ابطال فنی (Invalidation Level) را تعیین کند. اختلاف بین 46442.97 و 43817 برابر با 2625.97 دلار است.",
+      "تقسیم این حد حد ضرر (Stop Distance) 2625.97 دلاری بر قیمت بسته شدن ورود 46442.97 نشان می‌دهد که معامله‌گر باید فاصله نزولی 5.65 درصدی را تحمل کند تا سفارش ابطال را زیر حمایت نوسانی اخیر قرار دهد.",
+      "گام سوم، حجم پوزیشن را با استفاده از قوانین سخت‌گیرانه ریسک سرمایه تعیین می‌کند. با فرض سرمایه حساب فرضی 50000 دلار و حد ریسک 1 درصد در هر معامله، حداکثر زیان قابل قبول 500 دلار است.",
+      "تقسیم تخصیص ریسک 500 دلاری بر حد حد ضرر 2625.97 دلاری، حداکثر حجم پوزیشن مجاز 0.1904 بیت‌کوین را به دست می‌دهد.",
+      "گام چهارم، اهداف صعودی را در برابر مقاومت اخیر اندازه‌گیری می‌کند. ریکاوری از قیمت بسته شدن 46442.97 به سقف نوسانی اخیر 47380، سود محتمل 937.03 دلار به ازای هر کوین را ارائه می‌دهد.",
+      "ضرب کردن حجم پوزیشن 0.1904 بیت‌کوین در سود 937.03 دلاری، سود محتمل 178.41 دلار را ایجاد می‌کند.",
+      "تقسیم سود پیش‌بینی‌شده 937.03 دلاری بر حد حد ضرر 2625.97 دلاری، منجر به نسبت سود به ریسک (Reward-to-Risk) 0.36 می‌شود.",
+      "معامله‌گران باید موقعیت‌هایی با چولگی (Skew) مطلوب را شناسایی کنند که در آن‌ها اهداف فنی از ریسک متحمل‌شده بیشتر باشد."
+     ]
+    },
+    {
+     "h": "چک‌لیست معامله‌گر و قوانین مدیریت ریسک برای اجتناب از تله‌های اسکوئیز",
+     "t": [
+      "اجرای پوزیشن‌های شورت پس از افت‌های طولانی‌مدت بازار، عدم تقارن ساختاری شدیدی به همراه دارد. با رسیدن Short Interest صندوق IBIT به رکورد 4.2 درصد پس از افت قیمت ماهانه -21.22 درصدی، پوزیشن‌های شورت بسیار شلوغ (Crowded) می‌شوند. در حالی که حداکثر سود در یک پوزیشن شورت به صفر محدود است، زیان‌های محتمل تئوریک نامحدود هستند. زمانی که فروشندگان شورت مجبور به پوشش هم‌زمان پوزیشن‌های خود می‌شوند، نقدینگی بازار ناپدید شده و منجر به لغزش قیمتی (Slippage) فاجعه‌بار در اجرا می‌شود.",
+      "معامله در جلسات معاملاتی شبانه، ریسک گپ را معرفی می‌کند. در ۱۸ دسامبر، بیت‌کوین شاهد یک bounce از $43,817 به $47,380 بود.",
+      "نسبت Open Interest پوت به کال IBIT به 0.9 افزایش یافت. شورت اسکوئیز زمانی رخ می‌دهد که تقاضا نسبت به عرضه افزایش می‌یابد، زیرا فروشندگان شورت باید برای پوشش پوزیشن‌های شورت خود سهام بخرند."
+     ]
+    }
+   ],
+   "checklist": [
+    "میزان Short Interest در صندوق IBIT بلک‌راک به 4.2% رسید.",
+    "نسبت Open Interest پوت به کال IBIT را مانیتور کنید تا زمان رسیدن پوشش ریسک نهادی به سطوح افراطی تاریخی را تشخیص دهید.",
+    "پریمیوم یا دیسکانت ارزش خالص دارایی (NAV) را دنبال کنید تا ایجاد یا ابطال واحدهای ETF توسط مشارکت‌کنندگان مجاز را پیش‌بینی کنید.",
+    "سطوح کلیدی حمایت نوسانی و زون‌های واکنشی کف به سقف را شناسایی کنید.",
+    "حجم هر پوزیشن را بر اساس پارامترهای ریسک دلاری از پیش تعیین‌شده تعیین کنید، نه مقادیر ثابت قرارداد."
+   ],
+   "mistakes": [
+    "فروش شورت یک دارایی پس از افت‌های چندهفته‌ای در زمانی که Short Interest در ETFها در سقف‌های تاریخی است، که معامله را در معرض شورت اسکوئیزهای شدید قرار می‌دهد.",
+    "ورود به معاملات بازگشت به میانگین (Mean-Reversion) با نسبت‌های سود به ریسک نامطلوب زیر یک به یک، که امید ریاضی (Expectancy) منفی در بلندمدت را تضمین می‌کند."
+   ],
+   "terms": [
+    [
+     "Exchange-Traded Fund",
+     "یک صندوق سرمایه‌گذاری و محصول قابل معامله در بورس که در صرافی‌های سهام خرید و فروش می‌شود و دارایی‌های مالی پایه را نگهداری می‌کند."
+    ],
+    [
+     "Short Squeeze",
+     "افزایش سریع قیمت در یک دارایی که عمدتاً ناشی از فروش شورت بیش از حد و پوشش اجباری پوزیشن‌های شورت است تا عوامل بنیادی."
+    ],
+    [
+     "Authorized Participant",
+     "یک آربیتراژژور تخصصی که نقض قانون قیمت واحد بین یک صندوق قابل معامله در بورس و دارایی‌های پایه آن را با ایجاد یا ابطال واحدهای ETF اصلاح می‌کند."
+    ],
+    [
+     "Put-to-Call Ratio",
+     "معیاری برای سنجش پوزیشن‌گیری در بازار آپشن که توازن بین قراردادهای فعال پوت و کال را نشان می‌دهد."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دیینامیکی بەرژەوەندیی کورت لە ETF و مەترسیی شۆرت سکویز لە بازاڕەکانی سپۆتی کریپتۆدا",
+   "dek": "لە میپۆشینی هەڵوێستەکانی فرۆشتنی کورتی دامەزراوەیی لە ETF، پۆزێنەری ئۆپشنەکان، و ئەربیتراژی بەشداربووانی ڕێگەپێدراو تێبگە کە چۆن مەترسیی ناهاوسەنگی شۆرت سکویز بۆ بازرگانانی سپۆتی کریپتۆ دروست دەکەن.",
+   "sections": [
+    {
+     "h": "پێوانەی ڕیکۆردی بەرژەوەندیی کورت لە ETF لە نزیکترین نزمەکانی چەند مانگەی کریپتۆ",
+     "t": [
+      "لە 20ی کانوونی یەکەمی 2026، بیتکۆین داخرانی ڕۆژانەی 46442.97ی لە Binance تۆمارکرد، کە دابەزینی یەک مانگەی بە ڕێژەی -21.22 percent و گرژبوونی یەک ساڵەی بە ڕێژەی -47.44 percent چەسپاند. بەردەوامی فرۆشتن لە 21ی کانوونی یەکەم نرخی سپۆتی هێنایە خوارەوە بۆ نزیکەی $44,843 دوای ئەوەی بازاڕ لە سەرووی $46,400 لە ڕۆژی پێشووتردا داخرابوو. لە هەمان کاتدا، ئیتریۆم داخرانی ڕۆژانەی 1541.58ی لە 20ی کانوونی یەکەم تۆمارکرد، کە دابەزینی یەک ساڵەی بە ڕێژەی -48.23 percent نیشاندا.",
+      "لەگەڵ دابەزینی نرخەکانی سپۆت، بەرکەوتنی کورتی دامەزراوەیی زیاتر لە بەرهەمەکانی مامەڵەپێکراو لە بورسەدا (ETF) چڕبووەوە. بەرژەوەندیی کورت (short interest) لە سنوقی سەرەکیی سپۆتی بیتکۆینی BlackRock، واتە iShares Bitcoin Trust (IBIT)، بۆ ئاستی پێوانەیی 4.2 percent لە 21ی کانوونی یەکەمی 2026 بەرزبووەوە، کە نزیکەی سێ بەرامبەر بوو لە ماوەی سێ مانگدا. ئەم ئاستە لە لوتکەی پێشووی نزیکەی 3.2 percent لە تەممووزی 2024 تێپەڕی، کە ماوەیەک بوو تێیدا بیتکۆین تووشی دابەزینی نزیکەی 25 percent بووبووەوە. جگە لەوەش، تۆمارە ڕێکخراوەییەکانی Financial Industry Regulatory Authority نیشانیاندا کە 51,303,332 پشکی IBIT لە مانگی پێشووتردا بە کورتی (short) هەڵگیرابوون.",
+      "پۆزێشنگرتنی بەرگرییانە بە هەمان شێوە لە سەرانسەری بازاڕەکانی داتاشراودا (derivatives) فراوانتر بووە. ڕێژەی بەرژەوەندی کراوەی put-to-call لەسەر IBIT بۆ نزیکەی 0.9 بەرزبووەوە، کە نزیک دەبێتەوە لە لوتکە مێژووییەکان. بە پێچەوانەوە، ئەم ڕێژەیە لە نزیک 0.4 بوو لە تشرینی یەکەمی 2025، ڕاستەوخۆ پێش پێشڕەویی بیتکۆین بەرەو لوتکەی پێوانەیی خۆی لە سەرووی $126,000. بەهای گشتیی بازاڕی کریپتۆکۆرێنسی بۆ $1.704T دابەزی، لەکاتێکدا باڵادەستیی بازاڕی بیتکۆین 53.05 percentی تۆمارکرد، دوای پاشەکشەی چەند هەفتەیی لە 58.56 percent کە مانگێک پێشتر تۆمارکرابوو."
+     ]
+    },
+    {
+     "h": "میکانیزمی پێکهاتەییی فرۆشتنی کورتی ETF: بەشداربووانی ڕێگەپێدراو و لێکخشاندنە کارگێڕییەکان",
+     "t": [
+      "سنوقی مامەڵەپێکراو لە بورسەدا (ETF) سنوقێکی وەبەرهێنان و بەرهەمێکی مامەڵەپێکراوە لە بورسەدا کە لە بورسەکانی پشکدا مامەڵەی پێوە دەکرێت، و سەرمایەی دارایی وەک پشک، کەلوپەل، و کریپتۆکۆرێنسی هەڵدەگرێت. بەشداربووانی ڕێگەپێدراو (Authorized Participants) جیاوازییەکانی نرخ لە نێوان ETF و سەرمایە بنەڕەتییەکانیدا ڕاست دەکەنەوە بە دروستکردن یان کوژاندنەوەی پشکەکانی ETF.",
+      "توێژینەوەکان ئاماژە بەوە دەکەن کە ناساندنی ئۆپشنەکان پەیوەستە بە زیادبوونی چالاکییەکانی short-sale و گەڕانەوەی نائاسایی نەرێنی لە پشکە بنەڕەتییەکاندا، کە گونجاوە لەگەڵ کەمکردنەوەی ئاستەنگەکانی short-sale لە ئەنجامی ناساندنی ئۆپشنەکاندا.",
+      "سنوقەکانی مامەڵەپێکراو لە بورسەدا لە بورسەکانی پشکدا مامەڵەیان پێوە دەکرێت و سەرمایەی وەک کریپتۆکۆرێنسی هەڵدەگرن."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەزموونی: شکستی ڕادەستکردن، تێچووی قەرزکردن، و دینامیکی سکویز",
+     "t": [
+      "شۆرت سکویز (short squeeze) بریتییە لە بەرزبوونەوەی خێرا و توندی نرخ کە بە شێوەیەک لە شێوەکان بەهۆی پۆزێشنی زۆری شۆرتەوە ڕوودەدات نەک بەهۆی چاکبوونی بەهای بنەڕەتیی سەرمایەکە. سکویز کاتێک ڕوودەدات کە داواکاریی بازاڕ بە شێوەیەکی لەناکاوی تێپەڕێت لە خستنەڕووی نەقد، چونکە فرۆشیارانی شۆرت ناچار دەبن سەرمایەکە بکڕنەوە بۆ داپۆشینی پۆزێشنەکانیان، هێجکردنی بەرکەوتنی داتاشراوەکان، یان وەڵامدانەوەی margin callی پڕایم برۆکەرەکان.",
+      "توێژینەوە ئەکادیمییەکان نیشانیانداوە کە چالاکییەکانی دروستکردن و کوژاندنەوە لە بازاڕی سەرەتاییدا لە سنوقەکانی ETFدا وەک ئاماژەی شۆکی داواکاریی غیرە-بنەڕەتی کاردەکەن. پۆرتفۆلیۆیەک کە شۆرتی ETFەکانی بەرزی ڕۆیشتن (high-flow) و لۆنگی ETFەکانی نزمی ڕۆیشتن (low-flow) بێت، قازانجی زیادەی 1.1–2.0% لە مانگێکدا بەدەستدەهێنێت، کە گونجاوە لەگەڵ شێواندنی نرخەکانی سەرمایە لە بەها بنەڕەتییەکان بەهۆی داواکاریی غیرە-بنەڕەتییەوە.",
+      "توێژینەوەیەک کە پشکنینی بۆ دۆخی سکویز لە ژینگەکانی مەزادی چەند یەکەییدا کردووە چەسپاندوویەتی کە شۆرتەکان ستراتیژیی داواکاریی شەڕەنگێزتر لە هاوسەنگیدا بەکاردێنن. زۆربەی لۆنگەکان بە مەبەست هەڵدەبژێرن کە پاسیڤ بن.",
+      "توێژینەوەی ماکرۆئابووریی سەرەوە-بۆ-خوارەوە تیشکی خستووەتە سەر ئەوەی کە شەپۆلەکانی هەستی وەبەرهێنەران کاریگەریی بەرچاو لەسەر بازاڕە داراییەکان دادەنێن، بەتایبەتی بۆ ئەو سەرمایانەی کە کەوتوونەتە ژێر سنووردارکردنی ئەربیتراژ و ناڕوونی لە بەهاداناندا."
+     ]
+    },
+    {
+     "h": "چارچێوەیەکی چەندایەتی: بەدواداچوونی بەکارهێنان، بنەمای NAV، و ڕۆژان بۆ داپۆشین",
+     "t": [
+      "داتاکانی Financial Industry Regulatory Authority تۆماری 51,303,332 پشکی IBITی بە شۆرت هەڵگیراو کردووە.",
+      "لە 18ی کانوونی یەکەمی 2026دا، سنوقی IBITی BlackRock خاوەنی 700,746 بیتکۆین بوو بە بەهای $31.84 billion. بەشداربووانی ڕێگەپێدراو پێشێلکارییەکانی یاسای یەک نرخ لە نێوان ETF و سەرمایە بنەڕەتییەکانیدا ڕاست دەکەنەوە بە دروستکردن یان کوژاندنەوەی پشکەکانی ETF.",
+      "ڕێژەی بەرژەوەندی کراوەی put-to-call لەسەر IBIT بۆ نزیکەی 0.9 بەرزبووەوە، کە نزیک دەبێتەوە لە لوتکە مێژووییەکان.",
+      "سنوقەکانی مامەڵەپێکراو لە بورسەدا لە بورسەکانی پشکدا مامەڵەیان پێوە دەکرێت و سەرمایەی وەک کریپتۆکۆرێنسی هەڵدەگرن."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەسراو: تاقیکردنەوەی پەستان لەسەر هەڵبەزینەوەی داپۆشینی شۆرت لە BTC لە $46,442",
+     "t": [
+      "بۆ ڕوونکردنەوەی ئەوەی چۆن بازرگانێکی چەندایەتیی (quantitative trader) مەترسی لە دەوری بەرژەوەندیی کورتی زۆری ETF ڕێکدەخات، تێڕامان لە سناریۆیەک بکە بە بەکارهێنانی داتای ئێستای بازاڕ. لە 20ی کانوونی یەکەمی 2026، بیتکۆین داخرانی ڕۆژانەی 46442.97ی لە Binance تۆمارکرد. دوو ڕۆژ پێشتر، لە ڕۆژی هەینی 18ی کانوونی یەکەم، بیتکۆین هەڵبەزینەوەیەکی تۆمارکراوی لە نزمترین ئاستی جووڵە (swing low) لە 43817 بۆ بەرزترین ئاستی جووڵە (swing high) لە 47380 چەسپاند.",
+      "هەنگاوی یەکەم مەودای ئەو هەڵبەزینەوەی پێشوو دەپێوێت بۆ هەڵسەنگاندنی سنوورەکانی فۆلاتلیتی ناوخۆیی. دەرکردنی نزمترین ئاستی جووڵەی 43817 لە بەرزترین ئاستی جووڵەی 47380 مەودای هەڵبەزینەوەی ڕەهای 3563 دۆلار دەدات بە دەستەوە.",
+      "هەنگاوی دووەم دووریی داخرانی ڕۆژانەی 46442.97 بۆ خوارەوە تا نزمترین ئاستی پشتیوانیی 43817 هەڵدەسەنگێنێت بۆ دیاریکردنی ئاستی هەڵوەشاندنەوەی فەنی (technical invalidation level). جیاوازی نێوان 46442.97 و 43817 بریتییە لە 2625.97 دۆلار.",
+      "دابەشکردنی ئەم دووریی ستۆپەی 2625.97 دۆلار بەسەر داخرانی چوونەژوورەوەی 46442.97 ئاماژە بەوە دەکات کە بازرگان دەبێت بەرگەی دووریی دابەزینی 5.65 percent بگرێت بۆ دانانی فەرمانی هەڵوەشاندنەوە لە خوار پشتیوانیی جووڵەی دواییدا.",
+      "هەنگاوی سێیەم قەبارەی پۆزێشنەکە دیاری دەکات بە بەکارهێنانی یاسای توندی مەترسیی سەرمایە. بە فەرزکردنی سەرمایەی هەژماری گریمانەیی 50000 دۆلار و سنووری مەترسیی 1 percent بۆ هەر مامەڵەیەک، زۆرترین زیانی قبوڵکراو 500 دۆلارە.",
+      "دابەشکردنی تەرخانکردنی مەترسیی 500 دۆلار بەسەر دووریی ستۆپی 2625.97 دۆلار زۆرترین قەبارەی پۆزێشنی ڕێگەپێدراوی 0.1904 بیتکۆین دەدات بە دەستەوە.",
+      "هەنگاوی چوارەم ئامانجەکانی سەرەوە بەراورد بە بەرگریی دوایی دەپێوێت. چاکبوونەوە لە داخرانی 46442.97 بۆ بەرزترین ئاستی جووڵەی دوایی لە 47380 قازانجی ئەگەریی 937.03 دۆلار بۆ هەر کۆینێک پێشکەش دەکات.",
+      "سەربڕدنی قەبارەی پۆزێشنی 0.1904 بیتکۆین لە قازانجی 937.03 دۆلار قازانجی ئەگەریی 178.41 دۆلار بەررهەم دێنێت.",
+      "دابەشکردنی قازانجی خەمڵێندراوی 937.03 دۆلار بەسەر دووریی ستۆپی 2625.97 دۆلار دەبێتە هۆی ڕێژەی پاداشت-بۆ-مەترسیی 0.36.",
+      "بازرگانان دەبێت ڕێکخستنەکان (setups) بە لادانی لەبار بدۆزنەوە کاتێک ئامانجە فەنییەکان لە مەترسی وەرگیراو تێپەڕدەکەن."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی بازرگان و یاساکانی بەڕێوەبردنی مەترسی بۆ دوورکەوتنەوە لە تەڵەکانی سکویز",
+     "t": [
+      "ئەنجامدانی پۆزێشنی شۆرت دوای دابەزینی درێژخایەنی بازاڕ ناهاوسەنگیی پێکهاتەییی توند هەڵدەگرێت. لەگەڵ گەیشتنی بەرژەوەندیی کورتی IBIT بۆ ئاستی پێوانەیی 4.2 percent دوای دابەزینی نرخی مانگانەی -21.22 percent، پۆزێشنەکانی شۆرت زۆر قەرەباڵغ دەبن. لەکاتێکدا زۆرترین قازانج لە پۆزێشنی شۆرتدا بە سفر سنووردار کراوە، زیانە ئەگەرییەکان لە ڕووی تیۆرییەوە بێسنوورن. کاتێک فرۆشیارانی شۆرت ناچار دەبن لە یەک کاتدا بپۆشرێنەوە، نەقدینەی بازاڕ ون دەبێت، کە دەبێتە هۆی خلیسقانی ئاگادارکەرەوەی جێبەجێکردن (execution slippage).",
+      "مامەڵەکردن لە ماوەی دانیشتنەکانی شەوانەدا مەترسیی گەپ (gap risk) دروست دەکات. لە 18ی کانوونی یەکەم، بیتکۆین هەڵبەزینەوەی لە $43,817 بۆ $47,380 بەخۆیەوە بینی.",
+      "ڕێژەی بەرژەوەندی کراوەی put-to-callی IBIT بۆ 0.9 بەرزبووەوە. شۆرت سکویز کاتێک ڕوودەدات کە داواکاری بەراورد بە خستنەڕوو زیاد دەکات چونکە فرۆشیارانی شۆرت دەبێت پشک بکڕنەوە بۆ داپۆشینی پۆزێشنەکانی شۆرتیان."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەرژەوەندیی کورتی BlackRock IBIT گەیشتە 4.2%.",
+    "چاودێریی ڕێژەی بەرژەوەندی کراوەی put-to-callی IBIT بکە بۆ دەستنیشانکردنی کاتێک کە هێجکردنی دامەزراوەیی دەگاتە ئەقسای مێژوویی.",
+    "بەدواداچوون بۆ بەرزایی یان داشکاندنی بەهای پاکی سەرمایە (NAV) بکە بۆ پێشبینیکردنی ئەوەی ئایا بەشداربووانی ڕێگەپێدراو پشکەکانی ETF دروست دەکەن یان دەکوژێننەوە.",
+    "ئاستە سەرەکییەکانی پشتیوانیی جووڵە (swing support) و ناوچەکانی پەرچکرداری نزم-بۆ-بەرز دیاری بکە.",
+    "قەبارەی هەر پۆزێشنێک بەپێی پارامەتەرەکانی مەترسیی دۆلاری دیاریکراوی پێشوەختە ڕێکبخە نەک بڕی بەڵگەنامەی جێگیر."
+   ],
+   "mistakes": [
+    "شۆرتکردنی سەرمایەیەک دوای دابەزینی چەند هەفتەیی کاتێک بەرژەوەندیی کورتی ETF لە ئاستە پێوانەییە بەرزەکاندایە، کە مامەڵەکە دووچاری شۆرت سکویزی توند دەکاتەوە.",
+    "چوونەژوورەوە لە مامەڵەکانی گەڕانەوە بۆ ناوەند (mean-reversion) بە ڕێژەی پاداشت-بۆ-مەترسیی نەگونجاوی خوار یەک-بۆ-یەک، کە چاوەڕوانیی نەرێنیی درێژخایەن مسۆگەر دەکات."
+   ],
+   "terms": [
+    [
+     "Exchange-Traded Fund",
+     "سنوقێکی وەبەرهێنان و بەرهەمێکی مامەڵەپێکراوە لە بورسەدا کە لە بورسەکانی پشکدا دەکڕدرێت و دەفڕۆشرێت و سەرمایەی دارایی بنەڕەتی هەڵدەگرێت."
+    ],
+    [
+     "Short Squeeze",
+     "بەرزبوونەوەی خێرای نرخ لە سەرمایەیەکدا کە بە پلەی یەکەم بەهۆی فرۆشتنی کورتی زۆر و داپۆشینی زۆرەملێی شۆرتەوە ڕوودەدات نەک هۆکارە بنەڕەتییەکان."
+    ],
+    [
+     "Authorized Participant",
+     "ئەربیتراژکەرێکی تایبەتمەند کە پێشێلکارییەکانی یاسای یەک نرخ لە نێوان سنوقی مامەڵەپێکراو لە بورسەدا و سەرمایە بنەڕەتییەکانیدا ڕاست دەکاتەوە بە دروستکردن یان کوژاندنەوەی پشکەکانی ETF."
+    ],
+    [
+     "Put-to-Call Ratio",
+     "پێوەرێکی پۆزێشنگرتنی ئۆپشنەکانە کە ڕەنگدانەوەی هاوسەنگیی نێوان گرێبەستەکانی ئۆپشنی put و callی هەڵپەسێردراوە."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-20",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 46442.97 on 2026-12-20; change over 1 day: -1.35%; change over 1 week: -2.43%; change over 1 month: -21.22%; change over 1 year: -47.44%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-21T21:29:46+00:00",
+    "status": 202
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-20",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1541.58 on 2026-12-20; change over 1 day: -1.43%; change over 1 week: 4.88%; change over 1 month: -5.02%; change over 1 year: -48.23%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-21T21:29:46+00:00",
+    "status": 202
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin dominance hits 29-month low, but is altseason really here?",
+   "url": "https://crypto.news/bitcoin-dominance-altcoin-season-29-month-low/",
+   "publisher": "crypto.news",
+   "date": "2026-12-21",
+   "excerpt": "Headline published by crypto.news on 2026-12-21T20:26: Bitcoin dominance hits 29-month low, but is altseason really here?. The article's own text: Bitcoin dominance has hit a 29-month low as smaller altcoins gain market share, but stablecoin dominance and weak prices complicate the altseason outlook. Bitcoin dominance has recorded its lowest weekly close in 29 months as smaller cryptocurrencies have claimed their biggest share of the market in nearly two years, even as BTC slipped below $45,000 on Dec. 21. According to crypto trader Ash Crypto, writing on X on Dec. 21, the share of the cryptocurrency market held by Bitcoin has fallen to its lowest weekly closing level since July 2024, while altcoin dominance registered its highest weekly close in 21 months. Bitcoin dominance had its lowest weekly close in 29 months. Altcoin dominance had its highest weekly close in 21 months. Alts are holding exceptionally well compared to Bitcoin. pic.twitter.com/miJ3dY83vb Market data compiled by CoinPulseHQ put Bitcoin dominance at 54.04% on Monday afternoon, down from 55.35% a week earlier and 58.56% a month ago. At the same time, Bitcoin was struggling to hold onto gains made over the weekend. CoinGlass data showed that the flagship cryptocurrency fell to around $44,843 during Monday’s trading after closing above $46,400 the previous day. The latest retreat followed a weekly buy signal identified by market analyst Ali Martinez on Dec. 16, when Bitcoin was trading near $44,000. Bitcoin subsequently reached an intraday high of…",
+   "checked": {
+    "at": "2026-12-21T21:29:47+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Blackrock’s Bitcoin ETF Short Interest Hits Record High as Bears Pile In",
+   "url": "https://news.bitcoin.com/featured/blackrocks-bitcoin-etf-short-interest-hits-record-high-bears-pile-in/",
+   "publisher": "Bitcoin.com News",
+   "date": "2026-12-21",
+   "excerpt": "Headline published by Bitcoin.com News on 2026-12-21T20:00: Blackrock’s Bitcoin ETF Short Interest Hits Record High as Bears Pile In. The article's own text: Blackrock’s bitcoin ETF short interest hits a record 4.2% as institutional positioning turns defensive amid persistent fund outflows. Key Takeaways IBIT short interest reached 4.2% on Dec. 21, 2026, nearly tripling in three months. Blackrock’s IBIT held 700,746 BTC worth $31.84 billion as of Dec. 18. IBIT’s put-to-call open interest ratio climbed to 0.9, approaching an all-time high. Blackrock’s IBIT Short Interest Climbs to Unprecedented Levels On Monday, Dec. 21, 2026, The Kobeissi Letter reported that short interest in Blackrock’s flagship spot bitcoin exchange-traded fund (ETF) had reached an unprecedented level. The latest reading is more than double the average recorded between November 2024 and June 2026, surpassing the previous peak of approximately 3.2% established in July 2024, when bitcoin experienced a roughly 25% decline. Options positioning offers another indication of mounting pessimism. IBIT’s put-to-call open interest ratio has climbed to approximately 0.9, approaching historic highs. The same metric hovered around 0.4 in October 2025, shortly before bitcoin established its price peak above $126,000. The change reflects a substantially different balance between outstanding bullish and bearish options contracts , although individual positions may serve multiple purposes. Last month, Financial Industry Regulatory Authority (FINRA) data recorded 51,303,332 IBIT…",
+   "checked": {
+    "at": "2026-12-21T21:29:47+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Can Bitcoin bulls target $54K as BTC’s price retests KEY support levels?",
+   "url": "https://ambcrypto.com/can-bitcoin-bulls-target-54k-as-btcs-price-retests-key-support-levels/",
+   "publisher": "AMBCrypto",
+   "date": "2026-12-21",
+   "excerpt": "Headline published by AMBCrypto on 2026-12-21T21:00: Can Bitcoin bulls target $54K as BTC’s price retests KEY support levels?. The article's own text: A Bitcoin buy setup has materialized inside a longer-term downtrend, and a price bounce past $50k appeared viable. Market Cap: $1.704T Bitcoin Dominance: 53.05% 24h Market Cap Change: $-4.48 Can Bitcoin bulls target $54K as BTC’s price retests KEY support levels? Bitcoin has faced sellign pressure once again over the weekend, and has shed just over 3% in the past 24 hours. Written by Written by Akashnath S Reviewed by Reviewed by Jacob Thomas Updated 16:00 EST December 21, 2026 Share Share https://ambcrypto.com/can-bitcoin-bulls-target-54k-as-btcs-price-retests-key-support-levels/ Share https://ambcrypto.com/can-bitcoin-bulls-target-54k-as-btcs-price-retests-key-support-levels/ show = window.scrollY > 200) \" class=\"col-span-full w-full\"> Back to Top Bitcoin [BTC] was down 3.14% in the past 24 hours, continuing the price slump that began over the weekend. Towards the end of the previous week, on Friday, the 18th of December, Bitcoin saw an 8% bounce, measured from low to high. This bounce reached from $43,817 to $47,380. It brought some positive engagement on social media after the consistent selling pressure earlier this month. Was the current price dip a continuation of the higher timeframe downtrend? Here’s what this week of trading could bring for Bitcoin. On the 1-day timeframe, the Bitcoin swing structure is firmly bearish. The weekly structure was also bearish, after…",
+   "checked": {
+    "at": "2026-12-21T21:29:47+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "Exchange-traded fund",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Exchange-traded_fund",
+   "date": "2026-12-09",
+   "excerpt": "An exchange-traded fund (ETF) is a type of investment fund that is also an exchange-traded product; i.e., it is bought and sold on stock exchanges. ETFs own financial assets such as stocks, bonds, currencies, cryptocurrency, and futures contracts, as well as commodities such as gold bars. ETFs provide more diversification than owning an individual stock and more market liquidity than owning an individual bond.",
+   "checked": {
+    "at": "2026-12-21T21:29:47+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "ETF Arbitrage, Non-Fundamental Demand, and Return Predictability",
+   "url": "https://doi.org/10.1093/rof/rfaa027",
+   "publisher": "European Finance Review",
+   "authors": [
+    "David C. Brown",
+    "Shaun William Davies",
+    "Matthew C. Ringgenberg"
+   ],
+   "date": "2020",
+   "cited_by": 144,
+   "excerpt": "Non-fundamental demand shocks have significant effects on asset prices, but observing these shocks is challenging. We use the exchange-traded fund (ETF) primary market to study non-fundamental demand. Unique to the ETF market, specialized arbitrageurs called authorized participants correct violations of the law of one price between an ETF and its underlying assets by creating or redeeming ETF shares. We show theoretically and empirically that creation and redemption activities (ETF flows) provide signals of non-fundamental demand shocks. A portfolio that is short high-flow ETFs and long low-flow ETFs earns excess returns of 1.1–2.0% per month, consistent with non-fundamental demand distorting asset prices away from fundamental values. Moreover, we show non-fundamental demand imposes non-trivial costs on investors, leading to underperformance.",
+   "checked": {
+    "at": "2026-12-21T21:29:47+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Exchange-Traded Funds 101 for Economists",
+   "url": "https://doi.org/10.1257/jep.32.1.135",
+   "publisher": "The Journal of Economic Perspectives",
+   "authors": [
+    "Martin Lettau",
+    "Ananth N. Madhavan"
+   ],
+   "date": "2018",
+   "cited_by": 285,
+   "excerpt": "Exchange-traded funds (ETFs) represent one of the most important financial innovations in decades. An ETF is an investment vehicle, with a specific architecture that typically seeks to track the performance of a specific index. The first US-listed ETF, the SPDR, was launched by State Street in January 1993 and seeks to track the S&P 500 index. It is still today the largest ETF by far, with assets of $178 billion. Following the introduction of the SPDR, new ETFs were launched tracking broad domestic and international indices, and more specialized sector, region, or country indexes. In recent years, ETFs have grown substantially in assets, diversity, and market significance, including substantial increases in assets in bond ETFs and so-called “smart beta” funds that track certain investment strategies often used by actively traded mutual funds and hedge funds. In this paper, we begin by describing the structure and organization of exchange-traded funds, contrasting them with mutual funds, which are close relatives of exchange-traded funds, describing the differences in how ETFs operate and their potential advantages in terms of liquidity, lower expenses, tax efficiency, and transparency. We then turn to concerns over whether the rise in ETFs may raise unexpected risks for investors or greater instability in financial markets. While concerns over financial fragility are worth…",
+   "checked": {
+    "at": "2026-12-21T21:29:47+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Why Do Option Introductions Depress Stock Prices? A Study of Diminishing Short Sale Constraints",
+   "url": "https://doi.org/10.2307/2676220",
+   "publisher": "Journal of Financial and Quantitative Analysis",
+   "authors": [
+    "Bartley R. Danielsen",
+    "Sorin M. Sorescu"
+   ],
+   "date": "2001",
+   "cited_by": 365,
+   "excerpt": "Early studies find that option introductions tend to raise the price of underlying stocks. More recent research indicates post-1980 option introductions are associated with negative abnormal returns in underlying stocks. Other studies document increased short-sale activities following option listing. This paper provides evidence that the recently documented negative abnormal returns and increased short interest are consistent with the mitigation of short-sale constraints resulting from the option introduction. We further show that the stock price reaction and changes in short interest around options listing can be predicted using ex-ante characteristics of the underlying stock.",
+   "checked": {
+    "at": "2026-12-21T21:29:47+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Short squeeze",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Short_squeeze",
+   "date": "2026-11-19",
+   "excerpt": "In the stock market, a short squeeze is a rapid increase in the price of a stock owing primarily to an excess of short selling of a stock rather than underlying fundamentals. A short squeeze occurs when demand has increased relative to supply because short sellers have to buy stock to cover their short positions.",
+   "checked": {
+    "at": "2026-12-21T21:29:47+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Multiple Unit Auctions and Short Squeezes",
+   "url": "https://doi.org/10.1093/rfs/hhg038",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Kjell G. Nyborg",
+    "Ilya A. Strebulaev"
+   ],
+   "date": "2003",
+   "cited_by": 131,
+   "excerpt": "This article develops a theory of multiunit auctions where short squeezes can occur in the secondary market. Both uniform and discriminatory auctions are studied and bidders can submit multiple bids. We show that bidders with short and long preauction positions have different valuations in an otherwise common value setting. Discriminatory auctions lead to more short squeezing and higher revenue than uniform auctions, ceteris paribus. Asymptotically, as the auction size approaches infinity, the two formats lead to equivalent outcomes. Shorts employ more aggressive equilibrium bidding strategies. Most longs strategically choose to be passive. Free riding on a squeeze by small, long players has no impact on these results, but affects revenue in discriminatory auctions.",
+   "checked": {
+    "at": "2026-12-21T21:29:47+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Investor Sentiment in the Stock Market",
+   "url": "https://doi.org/10.3386/w13189",
+   "publisher": "The Journal of Economic Perspectives",
+   "authors": [
+    "Malcolm P. Baker",
+    "Jeffrey A. Wurgler"
+   ],
+   "date": "2007",
+   "cited_by": 4847,
+   "excerpt": "Investor sentiment, defined broadly, is a belief about future cash flows and investment risks that is not justified by the facts at hand. The question is no longer whether investor sentiment affects stock prices, but how to measure investor sentiment and quantify its effects. One approach is “bottom up,” using biases in individual investor psychology, such as overconfidence, representativeness, and conservatism, to explain how individual investors underreact or overreact to past returns or fundamentals The investor sentiment approach that we develop in this paper is, by contrast, distinctly “top down” and macroeconomic: we take the origin of investor sentiment as exogenous and focus on its empirical effects. We show that it is quite possible to measure investor sentiment and that waves of sentiment have clearly discernible, important, and regular effects on individual firms and on the stock market as a whole. The top-down approach builds on the two broader and more irrefutable assumptions of behavioral finance—sentiment and the limits to arbitrage—to explain which stocks are likely to be most affected by sentiment. In particular, stocks that are difficult to arbitrage or to value are most affected by sentiment.",
+   "checked": {
+    "at": "2026-12-21T21:29:47+00:00",
+    "status": 302
+   },
+   "n": 12
+  }
+ ],
+ "words": 1135,
+ "read_min": 5,
+ "check": {
+  "supported": 21,
+  "partial": 17,
+  "unsupported": 2,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.8-flash": 2,
+  "gemini-3.6-flash": 4
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
