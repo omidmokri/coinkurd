@@ -57,7 +57,6 @@ def tri(fa, ckb, en, tag="span", cls=""):
 def page():
     import chrome                       # here, not at the top: chrome.py imports page builders for its menu
     import build_swap as SW
-    import pro_langs
     title = "چت انتخاب: گفت‌وگوی ناشناس و رمزنگاری‌شده بر اساس مکان | entekhab.net"
     desc = ("چت انتخاب: با آدم‌های شهر و منطقهٔ خودتان گفت‌وگو کنید؛ بدون ثبت‌نام، بدون شماره تلفن و بدون سرور مرکزی. "
             "پیام خصوصی رمزنگاری‌شدهٔ سرتاسری، فارسی و کوردی.")
@@ -67,58 +66,8 @@ def page():
     own = "".join(f'<script src="/{j}{SW.ver(j)}" integrity="{SW.sri(j)}" defer></script>' for j in JS)
     scripts = own + "".join(f'<script src="/assets/{f}?v={vers[f]}" defer></script>' for f in SITE_SCRIPTS)
     css = f'<link rel="stylesheet" href="/{CSS}{SW.ver(CSS)}" integrity="{SW.sri(CSS)}">'
-    locs = {r[0]: ("ku" if r[0] == "kmr" else r[3]) for r in pro_langs.LANGS}
-    cities = [{"fa": a, "ckb": b, "en": c, "lat": la, "lon": lo} for a, b, c, la, lo in CITIES]
-    cfg = json.dumps({"loc": locs, "cities": cities}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    welcome = f"""<template id="ch-welcome-t"><div class="ch-welcome">
-<p class="ch-wh">{tri("کجا گفت‌وگو کنیم؟", "لە کوێ گفتوگۆ بکەین؟", "Where shall we talk?")}</p>
-<p>{tri("هر ناحیه یک کانال دارد. کانال ناحیهٔ خودتان را باز کنید یا یکی از شهرها را انتخاب کنید.",
-         "هەر ناوچەیەک کەناڵێکی هەیە. کەناڵی ناوچەی خۆت بکەرەوە یان یەکێک لە شارەکان هەڵبژێرە.",
-         "Every area has a channel. Open the channel of your own area, or pick one of the cities.")}</p>
-<div class="ch-wbtns"><button type="button" class="ch-btn ch-pri" data-act="locate">{tri("کانال ناحیهٔ من", "کەناڵی ناوچەکەم", "My area's channel")}</button>
-<button type="button" class="ch-btn" data-act="cities">{tri("انتخاب شهر", "هەڵبژاردنی شار", "Pick a city")}</button></div>
-<p class="ch-note">{tri("موقعیت دقیق شما هیچ‌جا فرستاده نمی‌شود: مرورگر فقط یک کد ناحیهٔ تقریبی می‌سازد.",
-                        "شوێنی وردت هیچ کوێیەک نانێردرێت: وێبگەڕەکە تەنها کۆدێکی نزیکەیی ناوچە دروست دەکات.",
-                        "Your exact position is never sent: the browser only makes a rough area code.")}</p>
-</div></template>"""
-    side = f"""<aside class="ch-side" id="ch-side" aria-label="channels">
-<div class="ch-sidehead"><b>{tri("کانال‌ها", "کەناڵەکان", "Channels")}</b><button type="button" class="ch-x" id="ch-side-close" aria-label="close">×</button></div>
-<section class="ch-sec"><h3>{tri("ناحیهٔ من", "ناوچەکەم", "My area")}</h3>
-<button type="button" class="ch-btn ch-pri ch-wide" id="ch-locate">{tri("پیدا کردن کانال ناحیهٔ من", "دۆزینەوەی کەناڵی ناوچەکەم", "Find my area's channel")}</button>
-<p class="ch-note" id="ch-locst" role="status" aria-live="polite"></p></section>
-<section class="ch-sec"><h3>{tri("شهرها", "شارەکان", "Cities")}</h3><div class="ch-cities" id="ch-cities"></div></section>
-<section class="ch-sec"><h3>{tri("رفتن با کد ناحیه", "چوون بە کۆدی ناوچە", "Go to an area code")}</h3>
-<form class="ch-row" id="ch-code-f" autocomplete="off"><input id="ch-code" type="text" maxlength="9" dir="ltr" spellcheck="false" autocapitalize="off" placeholder="#sv8" aria-label="area code">
-<button type="submit" class="ch-btn">{tri("برو", "بڕۆ", "Go")}</button></form></section>
-<section class="ch-sec"><h3>{tri("گفت‌وگوهای خصوصی", "گفتوگۆ تایبەتەکان", "Private conversations")}</h3><div class="ch-dms" id="ch-dms"></div></section>
-<section class="ch-sec"><h3>{tri("نام من", "ناوەکەم", "My name")}</h3>
-<form class="ch-row" id="ch-nick-f" autocomplete="off"><input id="ch-nick" type="text" maxlength="24" dir="auto" spellcheck="false" aria-label="nickname">
-<button type="submit" class="ch-btn">{tri("ذخیره", "پاشەکەوت", "Save")}</button></form>
-<p class="ch-note">{tri("در هر کانال یک کلید جدا دارید، پس کسی نمی‌تواند پیام‌های شما را در کانال‌های مختلف به هم ربط بدهد.",
-                        "لە هەر کەناڵێکدا کلیلێکی جیات هەیە، بۆیە کەس ناتوانێت نامەکانت لە کەناڵە جیاوازەکاندا پێکەوە گرێ بدات.",
-                        "You have a separate key in every channel, so nobody can link what you write in different channels.")}</p></section>
-<section class="ch-sec ch-danger"><p class="ch-note" id="ch-mutes"></p>
-<button type="button" class="ch-link" id="ch-unmute">{tri("برداشتن همهٔ بی‌صداها", "لابردنی هەموو بێدەنگەکان", "Unmute everyone")}</button>
-<button type="button" class="ch-btn ch-warn ch-wide" id="ch-wipe">{tri("پاک کردن همه‌چیز در این مرورگر", "سڕینەوەی هەموو شتێک لەم وێبگەڕەدا", "Erase everything in this browser")}</button></section>
-</aside>"""
-    chat = f"""<div class="ch-main">
-<header class="ch-bar">
-<button type="button" class="ch-ib ch-back" id="ch-back" hidden aria-label="back"><span aria-hidden="true">‹</span></button>
-<div class="ch-head"><h2 class="ch-title" id="ch-title"></h2><p class="ch-sub" id="ch-sub"></p></div>
-<button type="button" class="ch-btn ch-sidebtn" id="ch-side-btn" aria-controls="ch-side" aria-expanded="false">{tri("کانال‌ها", "کەناڵەکان", "Channels")}</button>
-</header>
-<div class="ch-levels" id="ch-levels" role="group" aria-label="channel size" hidden></div>
-<div class="ch-status" id="ch-status" role="status"></div>
-<div class="ch-list" id="ch-list" aria-live="polite"></div>
-<form class="ch-form" id="ch-form" autocomplete="off">
-<textarea id="ch-in" rows="1" maxlength="4000" dir="auto" aria-label="message" enterkeyhint="send"></textarea>
-<span class="ch-count" id="ch-count" aria-live="polite"></span>
-<button type="submit" class="ch-send" id="ch-send" aria-label="send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3Z"/></svg></button>
-</form>
-</div>"""
-    menu = """<div class="ch-menu" id="ch-menu" role="menu" hidden><p class="ch-mname" id="ch-m-name" translate="no" dir="auto"></p>
-<button type="button" role="menuitem" id="ch-m-dm"></button><button type="button" role="menuitem" id="ch-m-at"></button><button type="button" role="menuitem" id="ch-m-mute"></button></div>
-<div class="ch-toast" id="ch-toast" role="status" hidden></div>"""
+    P = parts()
+    cfg, chat, side, welcome, menu = P["cfg"], P["chat"], P["side"], P["welcome"], P["menu"]
     doc = f"""<!doctype html><html lang="fa" dir="rtl" class="ek-v2 ek-v3 ek-deep" data-csp="relays"><head><meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
@@ -140,8 +89,7 @@ def page():
                          "لەگەڵ خەڵکی شار و ناوچەکەی خۆت گفتوگۆ بکە؛ بێ تۆمارکردن، بێ ژمارەی تەلەفۆن و بێ سێرڤەری ناوەندی. نامە تایبەتەکان لە سەرەوە تا خوارەوە نهێنی دەکرێن.",
                          "Talk with people in your own city and area; no sign-up, no phone number and no central server. Private messages are end-to-end encrypted.")}</p>
 </div>
-<p class="ch-nojs" id="ch-nojs-t">{tri("چت انتخاب در مرورگر شما اجرا می‌شود و به جاوااسکریپت نیاز دارد.", "چاتی ئەنتخاب لە وێبگەڕەکەتدا کار دەکات و پێویستی بە جاڤاسکریپتە.", "Entekhab Chat runs in your browser and needs JavaScript.")}</p>
-<p class="ch-nojs" id="ch-nojs" hidden>{tri("این مرورگر از چیزهایی که چت لازم دارد پشتیبانی نمی‌کند. لطفاً نسخهٔ تازه‌تری از مرورگر را امتحان کنید.", "ئەم وێبگەڕە پشتگیریی ئەو شتانە ناکات کە چاتەکە پێویستی پێیانە. تکایە وەشانێکی نوێتری وێبگەڕ تاقی بکەرەوە.", "This browser does not support what the chat needs. Please try a newer browser.")}</p>
+{nojs()}
 <div class="ch-app" id="ch-app" hidden>
 {chat}
 {side}
@@ -178,12 +126,217 @@ def page():
     return doc
 
 
+GUIDE = [
+    ("💬", ("چت انتخاب چیست؟", "چاتی ئەنتخاب چییە؟", "What is Entekhab Chat?"), [
+        ("جایی برای گپ زدن با آدم‌های شهر و منطقهٔ خودتان، مثل یک میدان شهر آنلاین: سؤال بپرسید، خبر محل را بگویید، هم‌شهری پیدا کنید.",
+         "شوێنێک بۆ قسەکردن لەگەڵ خەڵکی شار و ناوچەکەت، وەک گۆڕەپانێکی ئۆنلاینی شار: پرسیار بکە، هەواڵی ناوچە بڵێ، هاوشاری بدۆزەرەوە.",
+         "A place to talk with people in your own city and area, like an online town square: ask questions, share local news, meet neighbours."),
+        ("هم کانال عمومی دارد و هم پیام خصوصی رمزنگاری‌شده.", "هەم کەناڵی گشتیی هەیە و هەم نامەی تایبەتی نهێنیکراو.", "It has public channels and encrypted private messages."),
+    ]),
+    ("🔑", ("چرا ثبت‌نام و شماره لازم نیست؟", "بۆچی تۆمارکردن و ژمارە پێویست نییە؟", "Why no account or phone number?"), [
+        ("مرورگر شما یک کلید مخفی برایتان می‌سازد و همان کلید هویت شماست. هیچ ایمیل، شماره یا رمزی از شما خواسته نمی‌شود.",
+         "وێبگەڕەکەت کلیلێکی نهێنیت بۆ دروست دەکات و هەر ئەو کلیلە ناسنامەتە. هیچ ئیمەیڵ، ژمارە یان وشەی نهێنییەکت لێ ناخوازرێت.",
+         "Your browser makes a secret key for you, and that key is your identity. Nobody asks for an email, a number or a password."),
+        ("پیام‌ها از راه رله‌های عمومی و رایگان شبکهٔ Nostr می‌روند؛ سرور مرکزی‌ای وجود ندارد که اطلاعات شما را جمع کند.",
+         "نامەکان بە ڕێگەی ڕیلە گشتی و بێبەرامبەرەکانی تۆڕی Nostr دەڕۆن؛ سێرڤەرێکی ناوەندی نییە زانیارییەکانت کۆ بکاتەوە.",
+         "Messages travel over public, free relays of the Nostr network; there is no central server collecting your data."),
+        ("کلید فقط در همین مرورگر است: در گوشی یا مرورگر دیگر، شما یک نفر تازه‌اید.",
+         "کلیلەکە تەنها لەم وێبگەڕەدایە: لە مۆبایل یان وێبگەڕێکی تر، تۆ کەسێکی نوێیت.",
+         "The key lives only in this browser: on another phone or browser you are a new person."),
+    ]),
+    ("📍", ("کانال‌های ناحیه چطور کار می‌کنند؟", "کەناڵەکانی ناوچە چۆن کار دەکەن؟", "How do area channels work?"), [
+        ("هر ناحیه یک کانال دارد و پنج اندازه هست: منطقه، استان، شهر، محله و چند خیابان. هرچه کوچک‌تر، آدم‌ها نزدیک‌تر.",
+         "هەر ناوچەیەک کەناڵێکی هەیە و پێنج قەبارە هەیە: هەرێم، پارێزگا، شار، گەڕەک و چەند شەقام. تا بچووکتر، خەڵکەکە نزیکتر.",
+         "Every area has a channel, in five sizes: region, province, city, neighbourhood and a few streets. The smaller, the closer the people."),
+        ("سه راه برای رفتن به کانال: «کانال ناحیهٔ من» (مرورگر یک بار جای تقریبی شما را می‌پرسد)، انتخاب یکی از شهرها، یا نوشتن کد ناحیه مثل #sv8.",
+         "سێ ڕێگا بۆ چوونە ناو کەناڵ: «کەناڵی ناوچەکەم» (وێبگەڕەکە جارێک شوێنی نزیکەییت دەپرسێت)، هەڵبژاردنی شارێک، یان نووسینی کۆدی ناوچە وەک #sv8.",
+         "Three ways in: “My area's channel” (the browser asks once for your rough place), pick one of the cities, or type an area code such as #sv8."),
+        ("با دکمه‌های بالای پیام‌ها اندازهٔ کانال را عوض کنید. اگر از جای دیگری به کانال شهری بیایید، کنار نامتان «از دور» دیده می‌شود.",
+         "بە دوگمەکانی سەرەوەی نامەکان قەبارەی کەناڵ بگۆڕە. ئەگەر لە شوێنێکی ترەوە بێیتە کەناڵی شارێک، لە تەنیشت ناوت «لە دوورەوە» دەردەکەوێت.",
+         "Change the channel size with the buttons above the messages. If you join a city's channel from elsewhere, people see “from afar” next to your name."),
+    ]),
+    ("🔒", ("پیام خصوصی", "نامەی تایبەت", "Private messages"), [
+        ("روی نام کسی در کانال بزنید و «پیام خصوصی» را انتخاب کنید. گفت‌وگوها در بخش «گفت‌وگوهای خصوصی» می‌مانند و پیام تازه با عدد نشان داده می‌شود.",
+         "لەسەر ناوی کەسێک لە کەناڵدا دابگرە و «نامەی تایبەت» هەڵبژێرە. گفتوگۆکان لە بەشی «گفتوگۆ تایبەتەکان» دەمێننەوە و نامەی نوێ بە ژمارە پیشان دەدرێت.",
+         "Tap someone's name in a channel and choose “Private message”. Conversations stay under “Private conversations”, with a count for new messages."),
+        ("پیام خصوصی سرتاسری رمزنگاری می‌شود: فقط شما دو نفر می‌توانید بخوانیدش، نه رله‌ها و نه ما. تیک ✓ یعنی پیام به رله رسید.",
+         "نامەی تایبەت سەرتاسەری نهێنی دەکرێت: تەنها ئێوە دوو کەس دەتوانن بیخوێننەوە، نە ڕیلەکان و نە ئێمە. نیشانەی ✓ واتە نامەکە گەیشتە ڕیلە.",
+         "Private messages are end-to-end encrypted: only the two of you can read them, not the relays and not us. A ✓ means the message reached a relay."),
+    ]),
+    ("🏷️", ("نام، منشن و بی‌صدا کردن", "ناو، ئاماژە و بێدەنگکردن", "Names, mentions and muting"), [
+        ("نامتان را در بخش «نام من» عوض کنید. عدد کوچک بعد از هر نام (مثل #746f) از کلید آن شخص می‌آید و جعل‌کردنش سخت است.",
+         "ناوەکەت لە بەشی «ناوەکەم» بگۆڕە. ژمارە بچووکەکەی دوای هەر ناوێک (وەک #746f) لە کلیلی ئەو کەسەوە دێت و ساختەکردنی سەختە.",
+         "Change your name under “My name”. The short code after each name (like #746f) comes from that person's key and is hard to fake."),
+        ("روی نام هر کس بزنید تا منشنش کنید یا بی‌صدایش کنید؛ پیام‌های کسی که بی‌صدا شده دیگر برایتان نمی‌آید.",
+         "لەسەر ناوی هەر کەسێک دابگرە بۆ ئاماژەپێکردن یان بێدەنگکردنی؛ نامەکانی کەسی بێدەنگکراو ئیتر بۆت نایەن.",
+         "Tap anyone's name to mention or mute them; a muted person's messages stop reaching you."),
+    ]),
+    ("👁️", ("چه چیزی خصوصی است و چه چیزی نه؟", "چی تایبەتە و چی نا؟", "What is private and what is not?"), [
+        ("پیام‌های کانال عمومی‌اند: هر کسی که همان موقع در کانال باشد آن‌ها را می‌بیند. چیزی ننویسید که نمی‌خواهید غریبه‌ها بخوانند.",
+         "نامەکانی کەناڵ گشتین: هەر کەسێک لەو کاتەدا لە کەناڵدا بێت دەیانبینێت. شتێک مەنووسە کە ناتەوێت نەناسراوان بیخوێننەوە.",
+         "Channel messages are public: anyone in the channel at the time sees them. Do not write what you would not want strangers to read."),
+        ("جای دقیق شما هرگز فرستاده نمی‌شود: فقط وقتی خودتان دکمه را بزنید، مرورگر یک کد ناحیهٔ تقریبی می‌سازد و مختصات را دور می‌ریزد.",
+         "شوێنی وردت هەرگیز نانێردرێت: تەنها کاتێک خۆت دوگمەکە دادەگریت، وێبگەڕەکە کۆدێکی نزیکەیی ناوچە دروست دەکات و هێڵەکانی شوێن فڕێ دەدات.",
+         "Your exact position is never sent: only when you press the button does the browser make a rough area code, and it throws the coordinates away."),
+        ("در هر کانال کلید جدایی دارید، پس کسی نمی‌تواند نوشته‌های شما در کانال‌های مختلف را به هم وصل کند. سایت هیچ ردیاب و کوکی‌ای برای چت ندارد.",
+         "لە هەر کەناڵێکدا کلیلێکی جیات هەیە، بۆیە کەس ناتوانێت نووسینەکانت لە کەناڵە جیاوازەکاندا پێکەوە گرێ بدات. ماڵپەڕەکە هیچ شوێنپێهەڵگر و کووکییەکی بۆ چات نییە.",
+         "You have a separate key in every channel, so nobody can link what you write in different channels. The site uses no trackers or cookies for the chat."),
+    ]),
+    ("🧹", ("«پاک کردن همه‌چیز»", "«سڕینەوەی هەموو شتێک»", "“Erase everything”"), [
+        ("این دکمه کلیدها، نام، فهرست بی‌صداها و گفت‌وگوهای خصوصی این مرورگر را پاک می‌کند و شما یک نفر تازه می‌شوید. برگشت ندارد.",
+         "ئەم دوگمەیە کلیلەکان، ناو، لیستی بێدەنگەکان و گفتوگۆ تایبەتەکانی ئەم وێبگەڕە دەسڕێتەوە و دەبیتە کەسێکی نوێ. گەڕانەوەی نییە.",
+         "This button erases the keys, your name, the mute list and the private conversations in this browser, and you become a new person. It cannot be undone."),
+        ("روی رایانهٔ مشترک یا کافی‌نت، بعد از کارتان از آن استفاده کنید.", "لەسەر کۆمپیوتەری هاوبەش یان کافێی ئینتەرنێت، دوای تەواوبوونی کارەکەت بەکاری بهێنە.",
+         "On a shared computer or in an internet café, use it when you are done."),
+    ]),
+    ("📡", ("بدون اینترنت و حریم خصوصی بیشتر", "بێ ئینتەرنێت و تایبەتمەندیی زیاتر", "Without internet, and more privacy"), [
+        ("این نسخهٔ سایت به اینترنت نیاز دارد. چت بدون اینترنت از راه بلوتوث گوشی‌های نزدیک، فقط در اپ انتخاب شدنی است و بعداً به اپ اضافه می‌شود.",
+         "ئەم وەشانەی ماڵپەڕ پێویستی بە ئینتەرنێتە. چاتی بێ ئینتەرنێت بە بلوتووسی مۆبایلە نزیکەکان، تەنها لە ئەپی ئەنتخابدا دەکرێت و دواتر زیاد دەکرێت بۆ ئەپەکە.",
+         "This website version needs the internet. Chat without internet, over Bluetooth between nearby phones, is only possible in the Entekhab app and will be added there later."),
+        ("برای پنهان‌تر ماندن نشانی اینترنتی‌تان از رله‌ها، می‌توانید چت را در مرورگر Tor باز کنید.",
+         "بۆ شاردنەوەی زیاتری ناونیشانی ئینتەرنێتەکەت لە ڕیلەکان، دەتوانیت چاتەکە لە وێبگەڕی Tor بکەیتەوە.",
+         "To hide your internet address from the relays, you can open the chat in Tor Browser."),
+    ]),
+    ("🛡️", ("نکته‌های امنیتی", "ئامۆژگارییە ئاسایشییەکان", "Safety tips"), [
+        ("هرگز عبارت بازیابی کیف پول، رمز، کد تأیید یا اطلاعات شخصی (آدرس خانه، شماره کارت) را ننویسید؛ نه در کانال و نه در پیام خصوصی.",
+         "هەرگیز ڕستەی گەڕاندنەوەی جزدان، وشەی نهێنی، کۆدی پشتڕاستکردنەوە یان زانیاریی کەسی (ناونیشانی ماڵ، ژمارەی کارت) مەنووسە؛ نە لە کەناڵ و نە لە نامەی تایبەت.",
+         "Never write a wallet recovery phrase, a password, a verification code or personal details (home address, card number), in a channel or a private message."),
+        ("هر کسی می‌تواند هر نامی بگذارد. کسی از طرف انتخاب در چت از شما پول، کلید یا رمز نمی‌خواهد.",
+         "هەر کەسێک دەتوانێت هەر ناوێک دابنێت. کەس لە جیاتی ئەنتخاب لە چاتدا پارە، کلیل یان وشەی نهێنیت لێ ناخوازێت.",
+         "Anyone can choose any name. Nobody from Entekhab will ask you for money, keys or passwords in the chat."),
+        ("به لینک‌های ناشناس و پیشنهاد سود تضمینی اعتماد نکنید و آزاردهنده‌ها را بی‌صدا کنید.",
+         "متمانە بە بەستەرە نەناسراوەکان و پێشنیاری قازانجی گەرەنتیکراو مەکە و ئازاردەران بێدەنگ بکە.",
+         "Do not trust unknown links or promises of guaranteed profit, and mute anyone who bothers you."),
+    ]),
+]
+
+
+def guide():
+    """the guide: short, one topic per fold, opened from the Help button, the welcome screen and the first-visit tip"""
+    items = []
+    for i, (ic, h, lines) in enumerate(GUIDE):
+        op = " open" if i == 0 else ""
+        lis = "".join(f"<li>{tri(*ln)}</li>" for ln in lines)
+        items.append(f'<details class="ch-g"{op}><summary><span class="ch-gi" aria-hidden="true">{ic}</span>{tri(*h)}</summary><ul>{lis}</ul></details>')
+    return (f'<div class="ch-help" id="ch-help" role="dialog" aria-modal="true" aria-labelledby="ch-help-h" hidden>'
+            f'<div class="ch-hbox"><div class="ch-hhead"><p class="ch-hh" id="ch-help-h">{tri("راهنمای چت انتخاب", "ڕێنمایی چاتی ئەنتخاب", "Entekhab Chat guide")}</p>'
+            f'<button type="button" class="ch-x" id="ch-help-x" aria-label="close">×</button></div>'
+            f'<div class="ch-hbody">{"".join(items)}</div>'
+            f'<div class="ch-hfoot"><button type="button" class="ch-btn ch-pri" id="ch-help-ok">{tri("فهمیدم، شروع کنیم", "تێگەیشتم، دەست پێ بکەین", "Got it, let's start")}</button></div>'
+            f'</div></div>')
+
+
+def parts():
+    """the chat's own blocks, shared by /chat/ and the chat tab of «فضای من» (/me/)"""
+    import pro_langs
+    locs = {r[0]: ("ku" if r[0] == "kmr" else r[3]) for r in pro_langs.LANGS}
+    cities = [{"fa": a, "ckb": b, "en": c, "lat": la, "lon": lo} for a, b, c, la, lo in CITIES]
+    cfg = json.dumps({"loc": locs, "cities": cities}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    welcome = f"""<template id="ch-welcome-t"><div class="ch-welcome">
+<p class="ch-wh">{tri("کجا گفت‌وگو کنیم؟", "لە کوێ گفتوگۆ بکەین؟", "Where shall we talk?")}</p>
+<p>{tri("هر ناحیه یک کانال دارد. کانال ناحیهٔ خودتان را باز کنید یا یکی از شهرها را انتخاب کنید.",
+         "هەر ناوچەیەک کەناڵێکی هەیە. کەناڵی ناوچەی خۆت بکەرەوە یان یەکێک لە شارەکان هەڵبژێرە.",
+         "Every area has a channel. Open the channel of your own area, or pick one of the cities.")}</p>
+<ul class="ch-wpts">
+<li>{tri("<b>بدون ثبت‌نام:</b> نه ایمیل، نه شماره تلفن. فقط یک نام بگذارید و بنویسید.", "<b>بێ تۆمارکردن:</b> نە ئیمەیڵ، نە ژمارەی تەلەفۆن. تەنها ناوێک دابنێ و بنووسە.", "<b>No sign-up:</b> no email, no phone number. Pick a name and write.")}</li>
+<li>{tri("<b>کانال عمومی:</b> هرچه در کانال بنویسید، همهٔ کسانی که آنجا هستند می‌بینند.", "<b>کەناڵی گشتی:</b> هەرچی لە کەناڵدا بنووسیت، هەموو ئەوانەی لەوێن دەیبینن.", "<b>Public channels:</b> everyone in a channel sees what you write there.")}</li>
+<li>{tri("<b>پیام خصوصی:</b> روی نام کسی بزنید؛ فقط شما دو نفر آن را می‌خوانید.", "<b>نامەی تایبەت:</b> لەسەر ناوی کەسێک دابگرە؛ تەنها ئێوە دوو کەس دەیخوێننەوە.", "<b>Private messages:</b> tap someone's name; only the two of you can read them.")}</li>
+</ul>
+<div class="ch-wbtns"><button type="button" class="ch-btn ch-pri" data-act="locate">{tri("کانال ناحیهٔ من", "کەناڵی ناوچەکەم", "My area's channel")}</button>
+<button type="button" class="ch-btn" data-act="cities">{tri("انتخاب شهر", "هەڵبژاردنی شار", "Pick a city")}</button>
+<button type="button" class="ch-btn" data-act="help">{tri("راهنمای کامل", "ڕێنمایی تەواو", "Full guide")}</button></div>
+<p class="ch-note">{tri("موقعیت دقیق شما هیچ‌جا فرستاده نمی‌شود: مرورگر فقط یک کد ناحیهٔ تقریبی می‌سازد.",
+                        "شوێنی وردت هیچ کوێیەک نانێردرێت: وێبگەڕەکە تەنها کۆدێکی نزیکەیی ناوچە دروست دەکات.",
+                        "Your exact position is never sent: the browser only makes a rough area code.")}</p>
+</div></template>"""
+    side = f"""<aside class="ch-side" id="ch-side" aria-label="channels">
+<div class="ch-sidehead"><b>{tri("کانال‌ها", "کەناڵەکان", "Channels")}</b><button type="button" class="ch-x" id="ch-side-close" aria-label="close">×</button></div>
+<section class="ch-sec"><h3>{tri("ناحیهٔ من", "ناوچەکەم", "My area")}</h3>
+<button type="button" class="ch-btn ch-pri ch-wide" id="ch-locate">{tri("پیدا کردن کانال ناحیهٔ من", "دۆزینەوەی کەناڵی ناوچەکەم", "Find my area's channel")}</button>
+<p class="ch-note" id="ch-locst" role="status" aria-live="polite"></p></section>
+<section class="ch-sec"><h3>{tri("شهرها", "شارەکان", "Cities")}</h3><div class="ch-cities" id="ch-cities"></div></section>
+<section class="ch-sec"><h3>{tri("رفتن با کد ناحیه", "چوون بە کۆدی ناوچە", "Go to an area code")}</h3>
+<form class="ch-row" id="ch-code-f" autocomplete="off"><input id="ch-code" type="text" maxlength="9" dir="ltr" spellcheck="false" autocapitalize="off" placeholder="#sv8" aria-label="area code">
+<button type="submit" class="ch-btn">{tri("برو", "بڕۆ", "Go")}</button></form></section>
+<section class="ch-sec"><h3>{tri("گفت‌وگوهای خصوصی", "گفتوگۆ تایبەتەکان", "Private conversations")}</h3><div class="ch-dms" id="ch-dms"></div></section>
+<section class="ch-sec"><h3>{tri("نام من", "ناوەکەم", "My name")}</h3>
+<form class="ch-row" id="ch-nick-f" autocomplete="off"><input id="ch-nick" type="text" maxlength="24" dir="auto" spellcheck="false" aria-label="nickname">
+<button type="submit" class="ch-btn">{tri("ذخیره", "پاشەکەوت", "Save")}</button></form>
+<p class="ch-note">{tri("در هر کانال یک کلید جدا دارید، پس کسی نمی‌تواند پیام‌های شما را در کانال‌های مختلف به هم ربط بدهد.",
+                        "لە هەر کەناڵێکدا کلیلێکی جیات هەیە، بۆیە کەس ناتوانێت نامەکانت لە کەناڵە جیاوازەکاندا پێکەوە گرێ بدات.",
+                        "You have a separate key in every channel, so nobody can link what you write in different channels.")}</p></section>
+<section class="ch-sec ch-danger"><p class="ch-note" id="ch-mutes"></p>
+<button type="button" class="ch-link" id="ch-unmute">{tri("برداشتن همهٔ بی‌صداها", "لابردنی هەموو بێدەنگەکان", "Unmute everyone")}</button>
+<button type="button" class="ch-btn ch-warn ch-wide" id="ch-wipe">{tri("پاک کردن همه‌چیز در این مرورگر", "سڕینەوەی هەموو شتێک لەم وێبگەڕەدا", "Erase everything in this browser")}</button></section>
+</aside>"""
+    chat = f"""<div class="ch-main">
+<header class="ch-bar">
+<button type="button" class="ch-ib ch-back" id="ch-back" hidden aria-label="back"><span aria-hidden="true">‹</span></button>
+<div class="ch-head"><h2 class="ch-title" id="ch-title"></h2><p class="ch-sub" id="ch-sub"></p></div>
+<button type="button" class="ch-btn ch-helpbtn" id="ch-help-btn" aria-controls="ch-help" aria-haspopup="dialog"><span class="ch-q" aria-hidden="true">؟</span>{tri("راهنما", "ڕێنمایی", "Help", cls="ch-hl")}</button>
+<button type="button" class="ch-btn ch-sidebtn" id="ch-side-btn" aria-controls="ch-side" aria-expanded="false">{tri("کانال‌ها", "کەناڵەکان", "Channels")}</button>
+</header>
+<div class="ch-levels" id="ch-levels" role="group" aria-label="channel size" hidden></div>
+<div class="ch-status" id="ch-status" role="status"></div>
+<div class="ch-tip" id="ch-tip" hidden><span>{tri("تازه آمده‌اید؟ راهنمای یک‌دقیقه‌ای چت را ببینید.", "تازە هاتوویت؟ ڕێنمایی یەک خولەکیی چاتەکە ببینە.", "New here? Read the one-minute guide to the chat.")}</span><button type="button" class="ch-btn ch-pri" data-act="help">{tri("دیدن راهنما", "بینینی ڕێنمایی", "Open the guide")}</button><button type="button" class="ch-x" id="ch-tip-x" aria-label="close">×</button></div>
+<div class="ch-list" id="ch-list" aria-live="polite"></div>
+<form class="ch-form" id="ch-form" autocomplete="off">
+<textarea id="ch-in" rows="1" maxlength="4000" dir="auto" aria-label="message" enterkeyhint="send"></textarea>
+<span class="ch-count" id="ch-count" aria-live="polite"></span>
+<button type="submit" class="ch-send" id="ch-send" aria-label="send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3Z"/></svg></button>
+</form>
+</div>"""
+    menu = """<div class="ch-menu" id="ch-menu" role="menu" hidden><p class="ch-mname" id="ch-m-name" translate="no" dir="auto"></p>
+<button type="button" role="menuitem" id="ch-m-dm"></button><button type="button" role="menuitem" id="ch-m-at"></button><button type="button" role="menuitem" id="ch-m-mute"></button></div>
+<div class="ch-toast" id="ch-toast" role="status" hidden></div>"""
+    help_ = guide()
+    return {"cfg": cfg, "chat": chat, "side": side, "welcome": welcome, "menu": menu + "\n" + help_}
+
+
+def nojs():
+    return (f'<p class="ch-nojs" id="ch-nojs-t">{tri("چت انتخاب در مرورگر شما اجرا می‌شود و به جاوااسکریپت نیاز دارد.", "چاتی ئەنتخاب لە وێبگەڕەکەتدا کار دەکات و پێویستی بە جاڤاسکریپتە.", "Entekhab Chat runs in your browser and needs JavaScript.")}</p>\n'
+            f'<p class="ch-nojs" id="ch-nojs" hidden>{tri("این مرورگر از چیزهایی که چت لازم دارد پشتیبانی نمی‌کند. لطفاً نسخهٔ تازه‌تری از مرورگر را امتحان کنید.", "ئەم وێبگەڕە پشتگیریی ئەو شتانە ناکات کە چاتەکە پێویستی پێیانە. تکایە وەشانێکی نوێتری وێبگەڕ تاقی بکەرەوە.", "This browser does not support what the chat needs. Please try a newer browser.")}</p>')
+
+
+ME = os.path.join(ROOT, "me", "index.html")
+ME_A, ME_B = "<!--ch:embed-->", "<!--/ch:embed-->"
+
+
+def embed():
+    """the chat inside «فضای من»: the same app, same keys, names and channels (one browser store); the page loads the
+    scripts only when the tab is opened (assets listed in #ch-assets with their integrity hashes)"""
+    import build_swap as SW
+    P = parts()
+    assets = [{"t": "css", "u": "/" + CSS + SW.ver(CSS), "i": SW.sri(CSS)}] + \
+             [{"t": "js", "u": "/" + j + SW.ver(j), "i": SW.sri(j)} for j in JS]
+    aj = json.dumps(assets, separators=(",", ":")).replace("<", "\\u003c")
+    return (f'{ME_A}<div class="ch-wrap ch-embed" id="ch-main" data-embed="1">\n'
+            f'<script type="application/json" id="ch-cfg">{P["cfg"]}</script><script type="application/json" id="ch-assets">{aj}</script>\n'
+            f'{nojs()}\n<div class="ch-app" id="ch-app" hidden>\n{P["chat"]}\n{P["side"]}\n<div class="ch-scrim" id="ch-scrim" aria-hidden="true"></div>\n</div>\n'
+            f'{P["welcome"]}\n{P["menu"]}\n'
+            f'<p class="ch-emb-more"><a href="/chat/">{tri("صفحهٔ کامل چت انتخاب و توضیح طرز کار", "پەڕەی تەواوی چاتی ئەنتخاب و ڕوونکردنەوەی کارکردنی", "The full Entekhab Chat page and how it works")}</a></p>\n'
+            f'</div>{ME_B}')
+
+
+def inject_me():
+    with open(ME, encoding="utf-8") as f:
+        doc = f.read()
+    a, b = doc.find(ME_A), doc.find(ME_B)
+    if a < 0 or b < a:
+        raise SystemExit("build_chat: the chat markers are missing in me/index.html")
+    doc = doc[:a] + embed() + doc[b + len(ME_B):]
+    with open(ME, "w", encoding="utf-8") as f:
+        f.write(doc)
+    print("build_chat: «فضای من» chat tab written")
+
+
 def main():
     import chrome
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(chrome.inject_doc(page()))
     print("build_chat: /chat/ written")
+    inject_me()
     return 0
 
 

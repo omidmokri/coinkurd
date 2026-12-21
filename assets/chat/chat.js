@@ -16,6 +16,9 @@
   var $ = function (id) { return doc.getElementById(id); };
   var app = $('ch-app');
   if (!app) { return; }
+  /* inside another page («فضای من»): that page owns the language switch, the address and the title, so the chat
+     follows <html lang>, touches only its own text and leaves the address (#…) alone */
+  var root = $('ch-main') || app, EMBED = root.getAttribute('data-embed') === '1';
   if (!C || !win.WebSocket || !win.crypto || !win.crypto.getRandomValues) { $('ch-nojs').hidden = false; $('ch-nojs-t').hidden = true; return; }
   var ls = {
     get: function (k) { try { return win.localStorage.getItem(k); } catch (e) { return null; } },
@@ -30,18 +33,22 @@
 
   /* ---------------- language (the same contract as the other tool pages) ---------------- */
   var lang = 'fa';
-  var l0 = ls.get('ck_lang'); if (l0 === 'ckb' || l0 === 'en') { lang = l0; }
+  var l0 = EMBED ? de.getAttribute('lang') : ls.get('ck_lang'); if (l0 === 'ckb' || l0 === 'en') { lang = l0; }
   function ap(l) {
     if (l !== 'fa' && l !== 'ckb' && l !== 'en') { return; }
-    lang = l; ls.set('ck_lang', l);
-    de.setAttribute('lang', l); de.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl');
-    var all = doc.querySelectorAll('[data-lang]');
+    lang = l;
+    if (!EMBED) { ls.set('ck_lang', l); de.setAttribute('lang', l); de.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl'); }
+    var all = (EMBED ? root : doc).querySelectorAll('[data-lang]');
     for (var i = 0; i < all.length; i++) { var id = all[i].id; if (id === 'ekh' || id === 'ekf' || id === 'ekb') { continue; } all[i].hidden = all[i].getAttribute('data-lang') !== l; }
-    try { win.dispatchEvent(new win.CustomEvent('ek-lang', { detail: l })); } catch (e) { }
+    if (!EMBED) { try { win.dispatchEvent(new win.CustomEvent('ek-lang', { detail: l })); } catch (e) { } }
     relabel();
   }
-  win.I18N = 1; win.EKSET = ap; win.EKL = function () { return lang; };
-  doc.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('#langs button[data-l],.ek-lang button[data-l]'); if (b) { ev.preventDefault(); ev.stopPropagation(); ap(b.getAttribute('data-l')); } }, true);
+  if (EMBED) {
+    try { new win.MutationObserver(function () { var l = de.getAttribute('lang'); ap(l === 'ckb' || l === 'en' ? l : 'fa'); }).observe(de, { attributes: true, attributeFilter: ['lang'] }); } catch (e) { }
+  } else {
+    win.I18N = 1; win.EKSET = ap; win.EKL = function () { return lang; };
+    doc.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('#langs button[data-l],.ek-lang button[data-l]'); if (b) { ev.preventDefault(); ev.stopPropagation(); ap(b.getAttribute('data-l')); } }, true);
+  }
   function loc() {
     if (lang !== 'en') { return lang; }
     if (ls.get('ek_ar') === '1') { return 'ar'; }
@@ -462,6 +469,22 @@
   function wireWelcome(root) {
     var a = root.querySelector('[data-act="locate"]'); if (a) { a.addEventListener('click', locate); }
     var b = root.querySelector('[data-act="cities"]'); if (b) { b.addEventListener('click', function () { openSide(); $('ch-cities').scrollIntoView({ block: 'nearest' }); }); }
+    var g = root.querySelector('[data-act="help"]'); if (g) { g.addEventListener('click', openHelp); }
+  }
+
+  /* ---------------- the guide (Help button, welcome screen, first-visit tip) ---------------- */
+  var helpFrom = null;
+  function openHelp() {
+    var h = $('ch-help'); if (!h.hidden) { return; }
+    helpFrom = doc.activeElement; closeMenu(); closeSide();
+    h.hidden = false; doc.body.classList.add('ch-noscroll');
+    ls.set('ek_chat_help', '1'); $('ch-tip').hidden = true;
+    $('ch-help-x').focus({ preventScroll: true });
+  }
+  function closeHelp() {
+    var h = $('ch-help'); if (h.hidden) { return; }
+    h.hidden = true; doc.body.classList.remove('ch-noscroll');
+    if (helpFrom && helpFrom.focus && doc.contains(helpFrom)) { helpFrom.focus({ preventScroll: true }); }
   }
 
   /* ---------------- composer ---------------- */
@@ -483,7 +506,13 @@
   $('ch-in').addEventListener('input', function () { grow(); counter(); });
   $('ch-list').addEventListener('click', function (e) { var b = e.target.closest('.ch-who'); if (b && !b.disabled) { e.stopPropagation(); openMenu(b); } });
   doc.addEventListener('click', function (e) { if (!$('ch-menu').hidden && !e.target.closest('#ch-menu')) { closeMenu(); } });
-  doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenu(); closeSide(); } });
+  doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!$('ch-help').hidden) { closeHelp(); return; } closeMenu(); closeSide(); } });
+  $('ch-help-btn').addEventListener('click', openHelp);
+  $('ch-help-x').addEventListener('click', closeHelp);
+  $('ch-help-ok').addEventListener('click', closeHelp);
+  $('ch-help').addEventListener('click', function (e) { if (e.target === this) { closeHelp(); } });
+  wireWelcome($('ch-tip'));
+  $('ch-tip-x').addEventListener('click', function () { $('ch-tip').hidden = true; ls.set('ek_chat_help', '1'); });
   $('ch-m-dm').addEventListener('click', function () { var p = menuFor; closeMenu(); openDm(p); });
   $('ch-m-at').addEventListener('click', function () {
     var p = menuFor; closeMenu();
@@ -517,7 +546,7 @@
   });
   $('ch-wipe').addEventListener('click', function () {
     if (!win.confirm(T('wipe_q'))) { return; }
-    ['ek_chat_seed', 'ek_chat_nick', 'ek_chat_muted', 'ek_chat_ids', 'ek_chat_last'].forEach(ls.del);
+    ['ek_chat_seed', 'ek_chat_nick', 'ek_chat_muted', 'ek_chat_ids', 'ek_chat_last', 'ek_chat_help'].forEach(ls.del);
     pool.close();
     toast(T('wiped'));
     setTimeout(function () { win.location.reload(); }, 600);
@@ -527,12 +556,13 @@
   /* ---------------- start ---------------- */
   $('ch-nojs-t').hidden = true;
   app.hidden = false;
+  if (!ls.get('ek_chat_help')) { $('ch-tip').hidden = false; }
   if (lang !== 'fa') { ap(lang); } else { relabel(); }
   loadRelays().then(function () {
     subInbox();
     var lastC = null;
     try { lastC = JSON.parse(ls.get('ek_chat_last') || 'null'); } catch (e) { }
-    var q = (win.location.hash || '').replace(/^#/, '').toLowerCase();
+    var q = EMBED ? '' : (win.location.hash || '').replace(/^#/, '').toLowerCase();
     if (C.ghValid(q) && q.length <= 8) { join(q, true, q, ''); }
     else if (lastC && C.ghValid(lastC.gh) && lastC.gh.length <= 8) {
       join(lastC.gh, lastC.tp, C.ghValid(lastC.base) ? lastC.base : lastC.gh, typeof lastC.name === 'string' ? cleanNick(lastC.name) : '');

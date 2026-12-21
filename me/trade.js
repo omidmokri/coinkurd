@@ -9,7 +9,7 @@
   var L3 = function () { return lang === 'ckb' || lang === 'en' ? lang : 'fa'; };
   var D = {
     fa: {
-      tabs: { today: 'امروز', trade: 'میز معامله', alerts: 'هشدارها', grow: 'پیشرفت و یادگیری' },
+      tabs: { today: 'امروز', trade: 'میز معامله', alerts: 'هشدارها', grow: 'پیشرفت و یادگیری', chat: 'چت انتخاب' },
       flow: [['💡', 'ایده و پلن', 'ورود، هدف، حد ضرر'], ['📈', 'پوزیشن باز', 'پیشرفت تا هدف'], ['📓', 'ژورنال', 'درس هر معامله'], ['💼', 'گزارش پورتفو', 'دارایی و سود']],
       kpi: { pos: 'پوزیشن باز', idea: 'ایدهٔ منتظر', win: 'نرخ برد', al: 'هشدار فعال', st: 'روز پیاپی' },
       iT: 'ایده‌ها و پلن ترید', iL: 'ایده را با قیمت ورود، هدف و حد ضرر بنویس. وقتی واردش شدی، یک دکمه آن را پوزیشن می‌کند و بعد از بستن به ژورنال می‌رود.',
@@ -36,7 +36,7 @@
       aOn: 'روشن', aOff: 'خاموش', aSince: 'روشن از', aFired: 'آخرین اجرا', aNever: 'هنوز اجرا نشده', aEmpty: 'هنوز هشداری نداری. با «هشدار دستی» همین‌جا یکی بساز، یا در بازار زنده و ODM؛ اینجا با تاریخش می‌آید.', aManage: 'مدیریت در بازار زنده', aLog: 'آخرین هشدارهای اجراشده', aCal: function (n) { return n === 'all' ? 'یادآوری همهٔ خبرهای مهم' : 'یادآوری ' + n + ' خبر'; }, aEvery: 'هر بار', aOnce: 'یک بار', aPlan: function (l, e, s) { return (l ? 'لانگ' : 'شورت') + ' از ' + e + ' · حد ضرر ' + s; }, aSw: 'روشن یا خاموش', aDel: 'حذف این هشدار', aAllOff: 'خاموش کردن همه', aAllOn: 'روشن کردن همه', aReset: 'ریست همه', aRstT: 'همهٔ هشدارها پاک شوند؟', aRstB: 'هشدارهای بازار زنده و ODM، هشدارهای فضای من، یادآورهای تقویم اقتصادی و تاریخچهٔ هشدارها پاک می‌شوند. پلن‌های معامله‌ات سر جایشان می‌مانند و فقط خاموش می‌شوند.', aRstY: 'بله، همه پاک شود', aNo: 'انصراف', aRstDone: 'همهٔ هشدارها پاک شد.', aOffDone: 'همهٔ هشدارها خاموش شد.', aOnDone: 'همهٔ هشدارها روشن شد.', aUndo: 'برگرداندن', aDelDone: 'هشدار حذف شد.', aPlanNote: 'پلن خودش صدا ندارد؛ خاموش کردنش فقط آن را از هشدارهای روشن بیرون می‌برد.'
     },
     ckb: {
-      tabs: { today: 'ئەمڕۆ', trade: 'مێزی مامەڵە', alerts: 'ئاگادارکەرەوەکان', grow: 'پێشکەوتن و فێربوون' },
+      tabs: { today: 'ئەمڕۆ', trade: 'مێزی مامەڵە', alerts: 'ئاگادارکەرەوەکان', grow: 'پێشکەوتن و فێربوون', chat: 'چاتی ئەنتخاب' },
       flow: [['💡', 'بیرۆکە و پلان', 'چوونەژوورەوە، ئامانج، ستۆپ'], ['📈', 'پۆزیشنی کراوە', 'پێشکەوتن بەرەو ئامانج'], ['📓', 'ژورناڵ', 'وانەی هەر مامەڵەیەک'], ['💼', 'ڕاپۆرتی پۆرتفۆلیۆ', 'سامان و قازانج']],
       kpi: { pos: 'پۆزیشنی کراوە', idea: 'بیرۆکەی چاوەڕوان', win: 'ڕێژەی بردنەوە', al: 'ئاگادارکەرەوەی چالاک', st: 'ڕۆژی یەک لە دوای یەک' },
       iT: 'بیرۆکە و پلانی مامەڵە', iL: 'بیرۆکەکە بە نرخی چوونەژوورەوە، ئامانج و ستۆپ بنووسە. کاتێک چوویتە ناوی، یەک دوگمە دەیکاتە پۆزیشن و دوای داخستن دەچێتە ژورناڵ.',
@@ -63,7 +63,7 @@
       aOn: 'چالاک', aOff: 'ناچالاک', aSince: 'چالاک لە', aFired: 'دوایین جار', aNever: 'هێشتا لێی نەداوە', aEmpty: 'هێشتا هیچ ئاگادارکەرەوەیەکت نییە. بە «ئاگادارکەرەوەی دەستی» لێرە یەکێک دروست بکە، یان لە بازاڕی زیندوو و ODM؛ لێرە بە بەروارەکەیەوە دێت.', aManage: 'بەڕێوەبردن لە بازاڕی زیندوو', aLog: 'دوایین ئاگادارکەرەوە لێدراوەکان', aCal: function (n) { return n === 'all' ? 'بیرخستنەوەی هەموو هەواڵە گرنگەکان' : 'بیرخستنەوەی ' + n + ' هەواڵ'; }, aEvery: 'هەموو جارێک', aOnce: 'یەک جار', aPlan: function (l, e, s) { return (l ? 'لۆنگ' : 'شۆرت') + ' لە ' + e + ' · ستۆپ ' + s; }, aSw: 'چالاک یان ناچالاک', aDel: 'سڕینەوەی ئەم ئاگادارکەرەوەیە', aAllOff: 'ناچالاککردنی هەموو', aAllOn: 'چالاککردنی هەموو', aReset: 'ڕیسێتی هەموو', aRstT: 'هەموو ئاگادارکەرەوەکان بسڕدرێنەوە؟', aRstB: 'ئاگادارکەرەوەکانی بازاڕی زیندوو و ODM، ئاگادارکەرەوەکانی بۆشاییی من، بیرخستنەوەکانی ڕۆژژمێری ئابووری و مێژووی ئاگادارکەرەوەکان دەسڕدرێنەوە. پلانەکانی مامەڵەت لە شوێنی خۆیان دەمێننەوە و تەنها ناچالاک دەکرێن.', aRstY: 'بەڵێ، هەمووی بسڕەوە', aNo: 'پاشگەزبوونەوە', aRstDone: 'هەموو ئاگادارکەرەوەکان سڕدرانەوە.', aOffDone: 'هەموو ئاگادارکەرەوەکان ناچالاک کران.', aOnDone: 'هەموو ئاگادارکەرەوەکان چالاک کران.', aUndo: 'گەڕاندنەوە', aDelDone: 'ئاگادارکەرەوەکە سڕایەوە.', aPlanNote: 'پلان خۆی دەنگی نییە؛ ناچالاککردنی تەنها لە ئاگادارکەرەوە چالاکەکان دەری دەکات.'
     },
     en: {
-      tabs: { today: 'Today', trade: 'Trading desk', alerts: 'Alerts', grow: 'Progress & learning' },
+      tabs: { today: 'Today', trade: 'Trading desk', alerts: 'Alerts', grow: 'Progress & learning', chat: 'Entekhab Chat' },
       flow: [['💡', 'Idea & plan', 'Entry, target, stop'], ['📈', 'Open position', 'Progress to target'], ['📓', 'Journal', 'The lesson of each trade'], ['💼', 'Portfolio report', 'Holdings and P&L']],
       kpi: { pos: 'Open positions', idea: 'Ideas waiting', win: 'Win rate', al: 'Active alerts', st: 'Day streak' },
       iT: 'Trade ideas & plans', iL: 'Write an idea with its entry, target and stop. When you take it, one button opens the position; once closed it goes to your journal.',
@@ -140,7 +140,22 @@
   }
 
   /* ---------------------------------------------------------------- tabs, flow, figures at the top */
-  var TABS = ['today', 'trade', 'alerts', 'grow'], tab = null;
+  var TABS = ['today', 'trade', 'alerts', 'grow', 'chat'], tab = null;
+  /* Entekhab Chat inside My space: the markup is in the page (scripts/build_chat.py writes it); its scripts and style
+     load only the first time the tab opens, each checked against the integrity hash the build wrote next to it */
+  var chatLoaded = false;
+  function loadChat() {
+    if (chatLoaded) return; chatLoaded = true;
+    var A = []; try { A = JSON.parse(($('#ch-assets') || {}).textContent || '[]'); } catch (x) { A = []; }
+    A.forEach(function (a) {
+      if (!a || typeof a.u !== 'string' || a.u.charAt(0) !== '/' || a.u.charAt(1) === '/' || typeof a.i !== 'string') return;
+      var n;
+      if (a.t === 'css') { n = document.createElement('link'); n.rel = 'stylesheet'; n.href = a.u; }
+      else if (a.t === 'js') { n = document.createElement('script'); n.src = a.u; n.async = false; }
+      else return;
+      n.integrity = a.i; document.head.appendChild(n);
+    });
+  }
   function panelOf(id) { var n = id && document.getElementById(id); var p = n && n.closest('[data-panel]'); return p ? p.dataset.panel : null; }
   function show(k, scrollTo) {
     if (TABS.indexOf(k) < 0) k = 'today'; tab = k;
@@ -149,6 +164,7 @@
     try { sessionStorage.setItem('ek_me_tab', k); } catch (x) { }
     if (scrollTo) { var n = document.getElementById(scrollTo); if (n) setTimeout(function () { n.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); }
     if (k === 'trade') drawCharts();
+    if (k === 'chat') loadChat();
   }
   function route() {
     var h = decodeURIComponent((location.hash || '').slice(1));
@@ -162,7 +178,7 @@
     $('#mxTabs').innerHTML = TABS.map(function (k) { return '<button type="button" role="tab" data-tab="' + k + '">' + e(T3.tabs[k]) + '</button>'; }).join('');
     $('#mxTabs').querySelectorAll('[data-tab]').forEach(function (b) {
       b.onclick = function () { show(b.dataset.tab); history.replaceState(null, '', '#' + b.dataset.tab); var tb = $('#mxTabs'), y = tb.getBoundingClientRect().top + scrollY - 70; if (scrollY > y) scrollTo({ top: y, behavior: 'smooth' }); };
-      b.onkeydown = function (ev) { var i = TABS.indexOf(b.dataset.tab), d = ev.key === 'ArrowLeft' ? 1 : ev.key === 'ArrowRight' ? -1 : 0; if (L3() === 'en') d = -d; if (!d) return; ev.preventDefault(); var n = TABS[(i + d + 4) % 4]; show(n); var nb = $('#mxTabs [data-tab="' + n + '"]'); if (nb) nb.focus(); };
+      b.onkeydown = function (ev) { var i = TABS.indexOf(b.dataset.tab), d = ev.key === 'ArrowLeft' ? 1 : ev.key === 'ArrowRight' ? -1 : 0; if (L3() === 'en') d = -d; if (!d) return; ev.preventDefault(); var n = TABS[(i + d + TABS.length) % TABS.length]; show(n); var nb = $('#mxTabs [data-tab="' + n + '"]'); if (nb) nb.focus(); };
     });
     var IDs = ideas(), P = paper(), LP = livePos(), PL = plans().filter(function (p) { return p.status === 'active'; }), J = arr('ek_journal');
     var cnt = [IDs.filter(function (x) { return x.st === 'idea'; }).length, (P ? P.pos.length : 0) + LP.length + PL.length, J.length, arr('ek_port').length];

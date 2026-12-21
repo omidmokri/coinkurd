@@ -126,7 +126,46 @@ html[dir=rtl] .ch-send svg{transform:scaleX(-1)}
 .ch-src{margin-top:8px!important;font-size:.82rem}
 
 /* ---- phone and tablet: the side panel becomes a drawer */
+/* ---- help button, first-visit tip, the guide */
+.ch-helpbtn{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
+.ch-q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(247,147,26,.18);color:var(--c-o2);font-weight:800;font-size:.8rem;line-height:1}
+.ch-tip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 14px 0;padding:8px 10px;border-radius:14px;border:1px solid rgba(247,147,26,.35);background:rgba(247,147,26,.08);font-size:.84rem}
+.ch-tip>span{flex:1 1 180px}
+.ch-tip .ch-btn{padding:4px 12px;font-size:.8rem}
+.ch-wpts{list-style:none;margin:12px auto 4px;padding:0;max-width:440px;text-align:start;display:grid;gap:6px;font-size:.88rem;color:#d6d7dc}
+.ch-wpts li{padding:7px 11px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--c-line)}
+.ch-wpts b{color:var(--c-o2)}
+body.ch-noscroll{overflow:hidden}
+.ch-help{position:fixed;inset:0;z-index:470;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+.ch-hbox{width:min(640px,100%);max-height:min(86dvh,760px);display:flex;flex-direction:column;border-radius:22px;background:linear-gradient(180deg,#161a23,#0e1116);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(247,147,26,.12);color:var(--c-ink,#f4f3ef);font-family:var(--ek-font,'Vazirmatn',system-ui,sans-serif);line-height:1.75}
+.ch-hhead{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ch-hh{flex:1;margin:0;font-weight:800;font-size:1.08rem;color:#ffb347}
+.ch-hbody{overflow-y:auto;padding:10px 12px;scrollbar-width:thin;overscroll-behavior:contain}
+.ch-g{border:1px solid rgba(255,255,255,.08);border-radius:14px;margin:6px 0;background:rgba(255,255,255,.025)}
+.ch-g[open]{border-color:rgba(247,147,26,.35)}
+.ch-g summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;font-weight:700;font-size:.95rem;list-style:none}
+.ch-g summary::-webkit-details-marker{display:none}
+.ch-g summary::after{content:"+";margin-inline-start:auto;color:#ffb347;font-weight:800}
+.ch-g[open] summary::after{content:"−"}
+.ch-gi{font-size:1.15rem;line-height:1}
+.ch-g ul{margin:0;padding:0 14px 12px;padding-inline-start:30px;font-size:.9rem;color:#d3d5da}
+.ch-g li{margin:5px 0}
+.ch-hfoot{padding:10px 16px 14px;border-top:1px solid rgba(255,255,255,.08);text-align:center}
+.ch-help [hidden]{display:none!important}
+.ch-help[hidden]{display:none!important}
+.ch-help *{box-sizing:border-box}
+.ch-help .ch-x,.ch-tip .ch-x{display:inline-grid}
+
+/* ---- inside «فضای من» (/me/): the same chat, sized for a tab */
+.ch-embed{max-width:none;padding:0 0 8px;margin:0}
+.ch-embed .ch-app{height:clamp(480px,calc(100dvh - 200px),780px)}
+.ch-emb-more{margin:10px 2px 0!important;font-size:.84rem;text-align:center}
+
 @media (max-width:900px){
+  .ch-hl{display:none}.ch-helpbtn{padding:6px 8px}
+  .ch-embed{padding:0 0 8px}
+  .ch-embed .ch-app{height:calc(100dvh - 200px);min-height:420px}
+  .ch-help{padding:8px;align-items:flex-end}.ch-hbox{max-height:92dvh}
   .ch-wrap{padding:10px 8px 56px}
   .ch-hero{margin:2px 0 10px}
   .ch-lead{display:none}
