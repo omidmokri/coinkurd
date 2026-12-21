@@ -1,0 +1,927 @@
+{
+ "slug": "2026-12-21-cross-asset-volatility-decoupling-and-hedging-regimes",
+ "date": "2026-12-21",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-21T20:09:58+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "BRENT",
+  "OIL",
+  "SPX",
+  "VIX",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 7301.33,
+   "chg_1d": 1.46,
+   "chg_1w": 3.33,
+   "chg_1m": -0.3,
+   "chg_1y": 8.63,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 17.39,
+   "chg_1d": -14.67,
+   "chg_1w": -25.2,
+   "chg_1m": -38.85,
+   "chg_1y": 23.51,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-18",
+   "close": 4.979,
+   "chg_1d": 0.16,
+   "chg_1w": 1.97,
+   "chg_1m": -1.72,
+   "chg_1y": 19.95,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-18",
+   "close": 81.25,
+   "chg_1d": -0.32,
+   "chg_1w": 5.25,
+   "chg_1m": -2.41,
+   "chg_1y": 45.24,
+   "source": "WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/"
+  },
+  {
+   "id": "BRENT",
+   "name": "Brent crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-18",
+   "close": 90.02,
+   "chg_1d": 0.4,
+   "chg_1w": 6.19,
+   "chg_1m": -2.1,
+   "chg_1y": 50.84,
+   "source": "Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI oil",
+   "group": "energy",
+   "unit": "USD/bbl",
+   "date": "2026-12-15",
+   "close": 77.73,
+   "chg_1m": -15.47,
+   "source": "FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7,
+     8
+    ],
+    [
+     9,
+     10,
+     8
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     11
+    ],
+    []
+   ],
+   [
+    [
+     12
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     16
+    ]
+   ],
+   [
+    [
+     6,
+     7,
+     2,
+     8
+    ],
+    [
+     14
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   [
+    [
+     6,
+     7
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     10,
+     8
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    7,
+    2
+   ],
+   [
+    8
+   ],
+   [
+    14
+   ],
+   [
+    7
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "mistakes": [
+   [
+    6,
+    7
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    10,
+    8
+   ],
+   [
+    14
+   ]
+  ],
+  "terms": [
+   [],
+   [
+    14,
+    12
+   ],
+   [
+    13
+   ],
+   [
+    16
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "1000000 ÷ 7301.33",
+      "result": "136.96",
+      "given": {
+       "hypothetical portfolio (USD)": 1000000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "6.19 - (-25.2)",
+      "result": "31.39",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "17.39 ÷ 90.02",
+      "result": "0.1932",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1000000 × (17.39 ÷ 16) ÷ 100",
+      "result": "10868.75",
+      "given": {
+       "hypothetical portfolio (USD)": 1000000.0,
+       "annual trading days square root": 16.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "5.016 - 4.25",
+      "result": "0.766",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "150000 ÷ 7301.33",
+      "result": "20.54",
+      "given": {
+       "hedged capital target (USD)": 150000.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Cross-Asset Volatility Decoupling and Hedging Regimes",
+   "dek": "Learn how volatility divergence between energy markets and equities alters cross-asset risk transmission, alongside structured methods for measuring tail risk and sizing defensive hedges.",
+   "sections": [
+    {
+     "h": "Context: Brent Spikes to $90 While Equity VIX Collapses",
+     "t": [
+      "Geopolitical disruption in the Middle East has triggered a sharp upward repricing across global crude oil benchmarks. Brent crude oil settled at 90.02 USD per barrel on 2026-12-18, while WTI crude oil closed at 81.25 USD per barrel. This physical supply tension follows official statements from the Islamic Revolutionary Guard Corps, which announced stricter enforcement against ship-to-ship crude oil transfers in the Strait of Hormuz near the port of Fujairah to counter the United States naval blockade.",
+      "Tensions escalated further as an Islamic Revolutionary Guard Corps spokesperson, Hossein Mohebi, stated that Iran would launch an operation to break the blockade, following reports that two commanders from Iraqi factions and two Iranian nationals were killed. Cryptocurrency markets immediately priced in regional risk, with Bitcoin declining toward 45000 USD to reach 45054 USD, bringing total cryptocurrency market capitalization down to 1.73 trillion USD.",
+      "In sharp contrast to commodity and digital asset weakness, equity markets have continued to advance. The S&P 500 closed at 7301.33 on 2026-12-18, extending a four-day advance into Monday led by gains in technology shares. Concurrently, the Volatility Index collapsed to 17.39 points, indicating that equity option pricing reflects subdued perceived uncertainty despite expanding geopolitical conflict.",
+      "Sovereign bond markets present an additional layer of macro stress. The 10-year United States Treasury yield closed at 4.979% on 2026-12-18 and advanced above 5% to 5.016% on Monday, while the 2-year yield reached 4.856% and the 30-year bond yield reached 5.401%. With the benchmark federal funds target range standing at 4.00% to 4.25%, prediction markets on Kalshi reflect an 82.4% probability of a 25 basis point rate hike on 2027-01-27, and a 59.8% probability of an additional 25 basis point hike on 2027-03-17. This creates an acute divergence between low equity volatility and elevated discount rates."
+     ]
+    },
+    {
+     "h": "The Concept: Cross-Asset Volatility Decoupling and Regime Shifts",
+     "t": [
+      "Cross-asset volatility decoupling describes a structural condition where the implied and realized volatility measures of interconnected asset classes diverge from their historical co-movements. In standard market regimes, equity volatility serves as the central hub of cross-market sentiment. When risk appetite expands, volatility measures across equities, corporate credit, and commodities tend to contract together. Conversely, when broad economic shocks occur, volatility indices typically spike simultaneously.",
+      "A decoupling occurs when localized physical constraints or geopolitical supply shocks hit commodities like crude oil, while equity index derivatives price in sustained calm. Because crude oil is a foundational input cost for transportation, manufacturing, and consumer goods, elevated energy prices generate an economic tax on corporate profit margins while feeding headline inflation. If equity markets disregard this pressure, an asymmetric tail-risk environment develops where downside equity vulnerability is underpriced.",
+      "Econometric literature demonstrates that stochastic volatility processes exhibit dual characteristics of short-term roughness and slowly decaying autocorrelations, as shown in continuous-time modeling based on Brownian semistationary processes.",
+      "Understanding this decoupling is essential for cross-asset portfolio managers. A compressed equity volatility reading does not guarantee systemic stability when fixed income yields and energy prices surge. Instead, it indicates that options-based portfolio protection is temporarily inexpensive relative to the fundamental risks developing in underlying supply chains and interest rate curves."
+     ]
+    },
+    {
+     "h": "Academic Evidence: Volatility Spillovers and Information Transmission Across Markets",
+     "t": [
+      "Empirical research shows that the direction and intensity of volatility spillovers are regime-dependent. A cross-asset study utilized a quantile-based approach across twelve implied volatility indices to examine spillover networks under normal and high volatility states. The findings established that the United States equity market is the central transmitter of volatility shocks during normal market regimes, while commodities act as volatility receivers.",
+      "However, the same study revealed that during high-volatility regimes, the network structure reverses: strategic commodities, specifically crude oil and gold, become major volatility transmitters to global equity markets after acting as receivers during normal periods. The authors also found that the United States default spread is a primary driver contributing to the total volatility spillover index, proving that credit and commodity pressures drive market contagion when volatility regimes shift.",
+      "These dynamics were further detailed where researchers applied an asymmetric Multiplicative Error Model extending Engle et al. (2012) to evaluate dynamic spillovers between crude oil, equities, and bonds. The study confirmed that while equities dominate net spillovers under calm conditions, the spillover balance varies dynamically during structural crises. Crucially, the authors demonstrated that asymmetric spillover effects are predominantly negative in stock and crude oil markets, meaning that negative return shocks generate significantly larger volatility spillovers than positive return shocks.",
+      "The transmission mechanism is also governed by market structure. An empirical paper examined information transmission across ten developed and eleven emerging markets, concluding that stock index futures provide a more efficient channel of information transmission than cash indices, generating larger return and volatility spillovers. Additionally, a study demonstrated via tri-variate GARCH-BEKK models that conditional variances rise sharply during turbulent episodes, even when static conditional correlations appear unchanged.",
+      "Sector-level connectedness reinforces this vulnerability. A study using the Tail-Event driven NETworks model showed that uncertainty in crude oil prices plays a critical role in driving tail-risk spillovers across energy firms. When oil volatility rises, tail risk spreads through intrasectoral linkages."
+     ]
+    },
+    {
+     "h": "How Traders Apply It: Identifying Energy-Driven Equity Vulnerabilities",
+     "t": [
+      "Traders identify actionable vulnerabilities by systematically tracking the divergence between energy implied volatility, equity index volatility, and the sovereign yield curve. When Brent crude trades at 90.02 USD per barrel while the 10-year Treasury yield moves to 5.016%, elevated discount rates directly compress equity valuation multiples. Because the S&P 500 closed at 7301.33 while the Volatility Index settled at 17.39, traders recognize that equity derivative markets are pricing near-term risk at a substantial discount to macroeconomic realities.",
+      "The first operational step is monitoring lead-lag signals in futures markets. Research shows that index futures reflect volatility spillovers more efficiently and with greater magnitude than underlying cash indices. Traders monitor trade volume and open interest in energy and equity index futures to detect early signs of institutional hedging before cash indices begin to react.",
+      "The second step involves evaluating the interest rate transmission mechanism. With Kalshi prediction markets showing an 82.4% probability of a Federal Reserve rate hike in January 2027 and a 59.8% probability of another hike in March 2027, higher crude prices threaten to solidify sticky inflation. Traders track whether energy gains are accompanied by rising yields across the 2-year note at 4.856% and the 10-year note at 5.016%, confirming that commodity price pressure is transmitting directly into monetary tightening expectations.",
+      "The third step is assessing regime-shift triggers. As documented in econometric literature, crude oil transitions from a passive volatility receiver to an active volatility transmitter during severe stress events. When this shift begins, low equity implied volatility indicates lower option pricing before the volatility spillover drives an upward repricing in equity options."
+     ]
+    },
+    {
+     "h": "Worked Example: Structuring a Cross-Asset Hedge Using Decoupled Implied Volatility",
+     "t": [
+      "Consider an institutional multi-asset portfolio with a hypothetical valuation of 1,000,000 USD invested in large-cap equities benchmarked to the S&P 500. With the S&P 500 closing at 7301.33 points, the portfolio holds an equivalent notional exposure of 136.96 index units.",
+      "The trader first measures the Decoupling Divergence Spread between the energy market and equity volatility over the past week. Brent crude oil recorded a weekly gain of 6.19%, while the equity Volatility Index recorded a weekly change of -25.2%. Subtracting the equity volatility change from the commodity gain reveals a net divergence spread of 31.39 percentage points, confirming an extreme decoupling.",
+      "Next, the trader calculates the current Volatility-to-Brent Ratio to assess the relative pricing of equity options against the energy benchmark. Dividing the Volatility Index level of 17.39 points by the Brent crude price of 90.02 USD per barrel yields a ratio of 0.1932.",
+      "To quantify standard portfolio risk, the trader computes the expected daily one-sigma dollar move implied by equity derivatives. Applying this daily percentage to the 1,000,000 USD portfolio produces an expected one-day standard fluctuation of 10868.75 USD.",
+      "To gauge interest rate risk pressure, the trader evaluates the yield premium between the 10-year Treasury yield and the benchmark policy ceiling. The 10-year Treasury yield stands at 5.016%, while the upper boundary of the current federal funds target range is 4.25%. Subtracting the target ceiling from the market yield produces a yield premium of 0.766 percentage points, indicating that long-term financing costs are significantly higher than the policy rate.",
+      "Based on this regime divergence, the trader structures a defensive hedge to protect a target of 150,000 USD, representing 15% of the total portfolio notional value. Dividing the 150,000 USD target notional by the S&P 500 index level of 7301.33 determines that the defensive hedge must cover 20.54 S&P 500 equivalent index units. Because the Volatility Index is compressed at 17.39 points, this downside protection can be acquired at historically favorable implied volatility levels."
+     ]
+    },
+    {
+     "h": "Risks and Common Pitfalls: Timing Volatility Spillovers and Over-Hedging",
+     "t": [
+      "A primary risk in trading cross-asset decoupling is premium decay caused by poor timing. When the equity Volatility Index drops by 25.2% in a single week, long options positions experience aggressive time decay. If a trader purchases short-dated put options immediately upon seeing a crude oil price spike, equity momentum can continue to rally for multiple sessions, eroding option premium before any volatility spillover occurs.",
+      "Another critical pitfall is assuming that commodity shocks transmit linearly to equity prices. Academic research demonstrates that crude oil primarily acts as a volatility receiver under normal conditions, transitioning to a volatility transmitter only when market stress crosses specific non-linear thresholds. Prematurely shorting equity indices without confirmation from credit spreads or rate expectations often results in significant drawdowns.",
+      "With the 10-year yield at 5.016% and Kalshi pricing an 82.4% probability of an upcoming rate hike, monitoring fixed income sensitivity is essential."
+     ]
+    }
+   ],
+   "checklist": [
+    "Measure the weekly percentage return divergence between crude oil benchmarks and the equity Volatility Index.",
+    "Verify whether the 10-year Treasury yield is breaking critical technical thresholds such as 5.00%.",
+    "Monitor index futures contracts for volatility transmission.",
+    "Calculate baseline daily dollar portfolio risk using the annualized Volatility Index divided by the annual trading day factor.",
+    "Structure equity downside hedges using defined-risk options strategies to limit premium decay during ongoing equity rallies."
+   ],
+   "mistakes": [
+    "Buying unhedged short-dated equity put options during an equity rally, which leads to heavy capital loss through rapid time decay while the Volatility Index is falling.",
+    "Assuming that crude oil price spikes immediately force equities lower, ignoring econometric evidence that crude oil acts as a volatility receiver until stress crosses specific thresholds.",
+    "Overlooking the sovereign bond market, failing to recognize elevated 10-year yields above 5% and central bank hike expectations.",
+    "Relying strictly on underlying cash index movements rather than monitoring index futures, which transmit volatility and return spillovers with greater efficiency and magnitude."
+   ],
+   "terms": [
+    [
+     "Volatility Decoupling",
+     "A market condition where the implied or realized volatility metrics of interconnected asset classes diverge from their historical correlation patterns."
+    ],
+    [
+     "Volatility Spillover",
+     "The transmission of price uncertainty and conditional variance from one financial asset or geographic market to another."
+    ],
+    [
+     "Multiplicative Error Model (MEM)",
+     "An econometric framework designed to model non-negative time series processes such as realized volatility and capture dynamic cross-asset transmission."
+    ],
+    [
+     "Tail-Event Driven Networks (TENET)",
+     "An advanced econometric risk model used to measure systemic interconnectedness and conditional tail-risk spillovers between individual firms and market sectors."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "واگرایی نوسان‌پذیری میان‌دارایی و رژیم‌های پوشش ریسک",
+   "dek": "بیاموزید چگونه واگرایی نوسان‌پذیری بین بازارهای انرژی و سهام، انتقال ریسک میان‌دارایی را تغییر می‌دهد، به همراه روش‌های ساختاریافته برای سنجش ریسک دم‌سنگین و تعیین اندازه پوشش‌های تدافعی.",
+   "sections": [
+    {
+     "h": "زمینه: جهش Brent به 90 دلار هم‌زمان با سقوط VIX سهام",
+     "t": [
+      "اختلالات ژئوپلیتیک در خاورمیانه منجر به بازقیمت‌گذاری صعودی و شدیدی در شاخص‌های مبنای نفت خام جهانی شده است. نفت خام Brent در تاریخ 2026-12-18 در قیمت 90.02 USD به ازای هر بشکه بسته شد، در حالی که نفت خام WTI در 81.25 USD به ازای هر بشکه به کار خود پایان داد. این تنش در عرضه فیزیکی پس از بیانیه‌های رسمی سپاه پاسداران انقلاب اسلامی رخ داد که برخورد شدیدتر با انتقال‌های کشتی‌به‌کشتی نفت خام در تنگه هرمز در نزدیکی بندر فجیره را برای مقابله با محاصره دریایی ایالات متحده اعلام کرد.",
+      "تنش‌ها پس از آنکه سخنگوی سپاه پاسداران انقلاب اسلامی، حسین محبی، اعلام کرد ایران عملیاتی را برای شکستن محاصره آغاز خواهد کرد—در پی گزارش‌هایی مبنی بر کشته شدن دو فرمانده گروه‌های عراقی و دو اتباع ایرانی—بیشتر بالا گرفت. بازارهای رمزارز بلافاصله ریسک منطقه‌ای را قیمت‌گذاری کردند؛ به‌طوری که Bitcoin با افت به سمت 45000 USD به 45054 USD رسید و ارزش کل بازار رمزارزها را به 1.73 تریلیون USD کاهش داد.",
+      "در تضادی شدید با ضعف کالاها و دارایی‌های دیجیتال، بازارهای سهام به پیشروی خود ادامه داده‌اند. شاخص S&P 500 در تاریخ 2026-12-18 در سطح 7301.33 بسته شد و پیشروی چهارروزه خود را تا دوشنبه، با هدایت رشد سهام فناوری، امتداد داد. هم‌زمان، شاخص نوسان‌پذیری (Volatility Index) به 17.39 واحد سقوط کرد که نشان می‌دهد قیمت‌گذاری اختیار معامله سهام، با وجود گسترش مناقشات ژئوپلیتیک، منعکس‌کننده عدم‌قطعیت ادراک‌شده اندکی است.",
+      "بازارهای اوراق قرضه دولتی لایه دیگری از فشار کلان اقتصادی را نشان می‌دهند. بازدهی اوراق 10-ساله خزانه داری ایالات متحده در 2026-12-18 در 4.979% بسته شد و روز دوشنبه به بالای 5% و سطح 5.016% رسید، در حالی که بازدهی اوراق 2-ساله به 4.856% و بازدهی اوراق 30-ساله به 5.401% رسید. با قرار داشتن محدوده هدف نرخ بهره وجوه فدرال در 4.00% تا 4.25%، بازارهای پیش‌بینی در Kalshi احتمال 82.4% را برای افزایش 25 نقطه پایه‌ای نرخ بهره در 2027-01-27 و احتمال 59.8% را برای یک افزایش 25 نقطه پایه‌ای دیگر در 2027-03-17 منعکس می‌کنند. این وضعیت، یک واگرایی حاد بین نوسان‌پذیری پایین سهام و نرخ‌های تنزیل بالا ایجاد می‌کند."
+     ]
+    },
+    {
+     "h": "مفهوم: واگرایی نوسان‌پذیری میان‌دارایی و تغییرات رژیم",
+     "t": [
+      "واگرایی نوسان‌پذیری میان‌دارایی، یک وضعیت ساختاری را توصیف می‌کند که در آن سنجه‌های نوسان‌پذیری ضمنی و تحقق‌یافته طبقات داراییِ مرتبط از همبستگی‌های تاریخی خود فاصله می‌گیرند. در رژیم‌های استاندارد بازار، نوسان‌پذیری سهام به عنوان کانون اصلی سنتیمنت میان‌بازاری عمل می‌کند. هنگامی که اشتهای ریسک گسترش می‌یابد، سنجه‌های نوسان‌پذیری در سهام، اعتبارات شرکتی و کالاها هم‌زمان کاهش می‌یابند. برعکس، هنگام وقوع شوک‌های اقتصادی گسترده، شاخص‌های نوسان‌پذیری معمولاً به طور هم‌زمان جهش می‌کنند.",
+      "واگرایی زمانی رخ می‌دهد که محدودیت‌های فیزیکی محلی یا شوک‌های عرضه ژئوپلیتیک به کالاهایی مانند نفت خام ضربه می‌زنند، در حالی که مشتقات شاخص سهام، آرامش پایدار را قیمت‌گذاری می‌کنند. از آنجا که نفت خام یک هزینه ورودی بنیادی برای حمل‌ونقل، تولید و کالاهای مصرفی است، افزایش قیمت انرژی مانند یک مالیات اقتصادی بر حاشیه سود شرکت‌ها عمل کرده و تورم عمومی را تغذیه می‌کند. اگر بازارهای سهام این فشار را نادیده بگیرند، محیطی با ریسک دم‌سنگینِ نامتقارن ایجاد می‌شود که در آن آسیب‌پذیری نزولی سهام کمتر از حد واقعی قیمت‌گذاری شده است.",
+      "ادبیات اقتصادسنجی نشان می‌دهد که فرآیندهای نوسان‌پذیری تصادفی دارای ویژگی‌های دوگانه ناهمواری کوتاه‌مدت و خودهمبستگی‌های به‌آرامی زوال‌یابنده هستند، همان‌طور که در مدل‌سازی زمان‌مستمر بر اساس فرآیندهای نیمه‌ایستا برونی (Brownian semistationary) نشان داده شده است.",
+      "درک این واگرایی برای مدیران سبد دارایی میان‌دارایی ضروری است. سطح فشرده‌شده نوسان‌پذیری سهام، هنگامی که بازدهی اوراق با درآمد ثابت و قیمت انرژی جهش می‌کنند، ثبات سیستماتیک را تضمین نمی‌کند. در عوض، این امر نشان می‌دهد که پوشش ریسک سبد دارایی بر پایه اختیار معامله موقتاً نسبت به ریسک‌های بنیادیِ در حال شکل‌گیری در زنجیره‌های تامین و منحنی‌های نرخ بهره ارزان است."
+     ]
+    },
+    {
+     "h": "شواهد دانشگاهی: سرایت نوسان‌پذیری و انتقال اطلاعات در میان بازارها",
+     "t": [
+      "تحقیقات تجربی نشان می‌دهد که جهت و شدت سرایت نوسان‌پذیری به رژیم بازار بستگی دارد. یک مطالعه میان‌دارایی از یک رویکرد مبتنی بر صدک (Quantile-based) در میان دوازده شاخص نوسان‌پذیری ضمنی برای بررسی شبکه سرایت در شرایط عادی و نوسان‌پذیری بالا استفاده کرد. یافته‌ها ثابت کرد که بازار سهام ایالات متحده منتقل‌کننده اصلی شوک‌های نوسان‌پذیری در رژیم‌های عادی بازار است، در حالی که کالاها دریافت‌کننده نوسان‌پذیری هستند.",
+      "با این حال، همان مطالعه نشان داد که در رژیم‌های نوسان‌پذیری بالا، ساختار شبکه معکوس می‌شود: کالاهای استراتژیک، به‌ویژه نفت خام و طلا، پس از آنکه در دوره‌های عادی به عنوان دریافت‌کننده عمل می‌کردند، به منتقل‌کنندگان اصلی نوسان‌پذیری به بازارهای جهانی سهام تبدیل می‌شوند. نویسندگان همچنین دریافتند که اسپرد نکول ایالات متحده محرک اصلی در شاخص کل سرایت نوسان‌پذیری است که ثابت می‌کند با تغییر رژیم‌های نوسان‌پذیری، فشارهای اعتباری و کالایی موجب سرایت در بازار می‌شوند.",
+      "این دینامیک‌ها در پژوهشی که در آن محققان از یک مدل خطای چندگانه‌شونده نامتقارن (MEM) با تعمیم مدل انگلم و همکاران (2012) برای ارزیابی سرایت‌های پویا بین نفت خام، سهام و اوراق قرضه استفاده کردند، با جزئیات بیشتری تشریح شد. این مطالعه تایید کرد که اگرچه سهام در شرایط آرام بر سرایت خالص تسلط دارد، اما توازن سرایت در طول بحران‌های ساختاری به طور پویا تغییر می‌کند. مهم‌تر از همه، نویسندگان نشان دادند که اثرات نامتقارن سرایت عمدتاً در بازارهای سهام و نفت خام منفی هستند، به این معنی که شوک‌های بازدهی منفی، سرایت نوسان‌پذیری به مراتب بزرگ‌تری نسبت به شوک‌های بازدهی مثبت ایجاد می‌کنند.",
+      "مکانیسم انتقال همچنین توسط ساختار بازار کنترل می‌شود. یک مقاله تجربی انتقال اطلاعات را در ۱۰ بازار توسعه‌یافته و ۱۱ بازار نوظهور بررسی کرد و به این نتیجه رسید که معاملات آتی شاخص سهام، کانال کارآمدتری را برای انتقال اطلاعات نسبت به شاخص‌های نقدی فراهم می‌کنند و سرایت‌های بازدهی و نوسان‌پذیری بزرگ‌تری ایجاد می‌کنند. علاوه بر این، مطالعه‌ای از طریق مدل‌های tri-variate GARCH-BEKK نشان داد که واریانس‌های شرطی در طول دوره‌های متلاطم به شدت افزایش می‌یابند، حتی زمانی که همبستگی‌های شرطی ایستا تغییرنکرده به نظر می‌رسند.",
+      "ارتباطات در سطح بخش‌ها این آسیب‌پذیری را تقویت می‌کند. مطالعه‌ای با استفاده از مدل شبکه‌های مبتنی بر رویدادهای دمی (TENET) نشان داد که عدم‌قطعیت در قیمت نفت خام نقش کلیدی در هدایت سرایت ریسک دم‌سنگین در میان شرکت‌های انرژی ایفا می‌کند. زمانی که نوسان‌پذیری نفت افزایش می‌یابد، ریسک دم‌سنگین از طریق پیوندهای درون‌بخشی گسترش می‌یابد."
+     ]
+    },
+    {
+     "h": "چگونه معامله‌گران آن را به کار می‌برند: شناسایی آسیب‌پذیری‌های سهام ناشی از انرژی",
+     "t": [
+      "معامله‌گران آسیب‌پذیری‌های قابل معامله را با رصد سیستماتیک واگرایی بین نوسان‌پذیری ضمنی انرژی، نوسان‌پذیری شاخص سهام و منحنی بازدهی اوراق قرضه دولتی شناسایی می‌کنند. زمانی که Brent در 90.02 USD به ازای هر بشکه معامله می‌شود در حالی که بازدهی اوراق 10-ساله خزانه داری به 5.016% حرکت می‌کند، نرخ‌های تنزیل بالا به طور مستقیم ضریب‌های ارزش‌گذاری سهام را فشرده می‌کنند. از آنجا که S&P 500 در 7301.33 بسته شده در حالی که Volatility Index در 17.39 آرام گرفته است، معامله‌گران درمی‌یابند که بازارهای مشتقات سهام، ریسک کوتاه‌مدت را با تخفیف قابل توجهی نسبت به واقعیت‌های کلان اقتصادی قیمت‌گذاری می‌کنند.",
+      "نخستین گام عملیاتی، رصد سیگنال‌های پیشرو و پسرو در بازارهای آتی (Futures) است. تحقیقات نشان می‌دهد که آتی شاخص‌ها، سرایت نوسان‌پذیری را کارآمدتر و با دامنه بزرگ‌تری نسبت به شاخص‌های نقدی زیرمجموعه منعکس می‌کنند. معامله‌گران حجم معاملات و موقعیت‌های باز (Open Interest) را در آتی‌های انرژی و شاخص سهام بررسی می‌کنند تا نشانه‌های اولیه پوشش ریسک نهادی را پیش از واکنش شاخص‌های نقدی کشف کنند.",
+      "گام دوم شامل ارزیابی مکانیسم انتقال نرخ بهره است. با نشان دادن احتمال 82.4% در بازارهای پیش‌بینی Kalshi برای افزایش نرخ بهره فدرال رزرو در ژانویه 2027 و احتمال 59.8% برای افزایشی دیگر در مارس 2027، قیمت‌های بالاتر نفت خام تهدیدی برای تثبیت تورم چسبنده محسوب می‌شوند. معامله‌گران بررسی می‌کنند که آیا رشد قیمت انرژی با افزایش بازدهی در اوراق 2-ساله در 4.856% و اوراق 10-ساله در 5.016% همراه است یا خیر، که تاییدکننده انتقال مستقیم فشار قیمت کالا به انتظارات انقباض پولی است.",
+      "گام سوم، ارزیابی محرک‌های تغییر رژیم است. همان‌طور که در ادبیات اقتصادسنجی ثبت شده است، نفت خام در طول رویدادهای تنش شدید از یک دریافت‌کننده منفعل نوسان‌پذیری به یک منتقل‌کننده فعال نوسان‌پذیری تغییر حالت می‌دهد. هنگامی که این تغییر آغاز می‌شود، نوسان‌پذیری ضمنی پایین سهام نشان‌دهنده قیمت‌گذاری پایین‌تر اختیار معامله پیش از آن است که سرایت نوسان‌پذیری موجب بازقیمت‌گذاری صعودی در اختیارات معامله سهام شود."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: ساختاردهی یک پوشش ریسک میان‌دارایی با استفاده از نوسان‌پذیری ضمنی واگرا شده",
+     "t": [
+      "یک سبد دارایی چندسرمایه‌ای نهادی با ارزش فرضی 1,000,000 USD را در نظر بگیرید که در سهام شرکت‌های بزرگ با شاخص مبنای S&P 500 سرمایه‌گذاری شده است. با بسته شدن S&P 500 در سطح 7301.33 واحد، این سبد دارای مواجهه اسمی معادل 136.96 واحد شاخص است.",
+      "معامله‌گر ابتدا اسپرد واگرایی نوسان‌پذیری را بین بازار انرژی و نوسان‌پذیری سهام طی هفته گذشته اندازه می‌گیرد. نفت خام Brent رشد هفتگی 6.19% را ثبت کرد، در حالی که Volatility Index سهام تغییر هفتگی -25.2% را به ثبت رساند. تفریق تغییر نوسان‌پذیری سهام از رشد کالا، اسپرد واگرایی خالص 31.39 نقطه درصدی را نشان می‌دهد که تاییدکننده یک واگرایی شدید است.",
+      "سپس، معامله‌گر نسبت نوسان‌پذیری به Brent را برای ارزیابی قیمت‌گذاری نسبی اختیارات معامله سهام در برابر شاخص انرژی محاسبه می‌کند. تقسیم سطح 17.39 واحدی Volatility Index بر قیمت 90.02 USD به ازای هر بشکه نفت Brent، نسبت 0.1932 را به دست می‌دهد.",
+      "برای کمی‌سازی ریسک استاندارد سبد دارایی، معامله‌گر حرکت دلاری انتظاررفته یک سیگمای روزانه را که توسط مشتقات سهام استنباط می‌شود محاسبه می‌کند. اعمال این درصد روزانه بر سبد 1,000,000 USD، نوسان استاندارد یک‌روزه انتظاررفته برابر با 10868.75 USD را تولید می‌کند.",
+      "برای سنجش فشار ریسک نرخ بهره، معامله‌گر پریمیوم بازدهی بین بازدهی اوراق 10-ساله خزانه داری و سقف سیاست مبنا را ارزیابی می‌کند. بازدهی اوراق 10-ساله خزانه داری در 5.016% قرار دارد، در حالی که مرز بالای محدوده هدف فعلی وجوه فدرال 4.25% است. تفریق سقف هدف از بازدهی بازار، پریمیوم بازدهی 0.766 نقطه درصدی را ایجاد می‌کند که نشان می‌دهد هزینه‌های تامین مالی بلندمدت به مراتب بالاتر از نرخ سیاست‌گذاری است.",
+      "بر اساس این واگرایی رژیم، معامله‌گر یک پوشش ریسک تدافعی را برای محافظت از هدف 150,000 USD ساختاردهی می‌کند که نشان‌دهنده 15% از کل ارزش اسمی سبد دارایی است. تقسیم ارزش اسمی هدف 150,000 USD بر سطح 7301.33 شاخص S&P 500 تعیین می‌کند که پوشش تدافعی باید 20.54 واحد شاخص معادل S&P 500 را پوشش دهد. از آنجا که Volatility Index در 17.39 واحد فشرده شده است، این حفاظت نزولی را می‌توان در سطوح نوسان‌پذیری ضمنی بسیار مناسب از نظر تاریخی خریداری کرد."
+     ]
+    },
+    {
+     "h": "ریسک‌ها و اشتباهات رایج: زمان‌بندی سرایت نوسان‌پذیری و پوشش ریسک افراطی",
+     "t": [
+      "ریسک اصلی در معامله واگرایی میان‌دارایی، زوال پریمیوم (Time Decay) ناشی از زمان‌بندی ضعیف است. هنگامی که Volatility Index سهام در یک هفته 25.2% افت می‌کند، موقعیت‌های خرید اختیار معامله (Long Options) زوال زمانی شدیدی را تجربه می‌کنند. اگر یک معامله‌گر بلافاصله پس از مشاهده جهش قیمت نفت خام، اقدام به خرید اختیار فروش (Put) کوتاه‌مدت کند، مومنتوم سهام می‌تواند برای چند جلسه به صعود خود ادامه دهد و پریمیوم اختیار معامله را پیش از وقوع هرگونه سرایت نوسان‌پذیری از بین ببرد.",
+      "اشتباه کلیدی دیگر این است که فرض شود شوک‌های کالایی به صورت خطی به قیمت سهام منتقل می‌شوند. تحقیقات دانشگاهی نشان می‌دهد که نفت خام در شرایط عادی عمدتاً به عنوان دریافت‌کننده نوسان‌پذیری عمل می‌کند و تنها زمانی به منتقل‌کننده نوسان‌پذیری تبدیل می‌شود که استرس بازار از آستانه‌های غیرخطی خاصی عبور کند. فروش استقراضی (Shorting) پیش‌از‌موعد شاخص‌های سهام بدون تایید از سوی اسپردهای اعتباری یا انتظارات نرخ بهره، اغلب منجر به افت‌های شدید حساب (Drawdowns) می‌شود.",
+      "با قرار داشتن بازدهی اوراق 10-ساله در 5.016% و قیمت‌گذاری احتمال 82.4% برای افزایش نرخ بهره آتی توسط Kalshi، رصد حساسیت اوراق با درآمد ثابت ضروری است."
+     ]
+    }
+   ],
+   "checklist": [
+    "بازده درصدی هفتگی واگرایی میان شاخص‌های نفت خام و شاخص نوسان‌پذیری سهام را اندازه بگیرید.",
+    "بررسی کنید که آیا بازدهی اوراق 10-ساله خزانه داری در حال شکستن آستانه‌های فنی بحرانی مانند 5.00% است یا خیر.",
+    "قراردادهای آتی شاخص را برای انتقال نوسان‌پذیری رصد کنید.",
+    "ریسک دلاری روزانه خط پایه سبد دارایی را با استفاده از شاخص نوسان‌پذیری سالانه تقسیم بر فاکتور روزهای معاملاتی سالانه محاسبه کنید.",
+    "پوشش‌های نزولی سهام را با استفاده از استراتژی‌های اختیار معامله با ریسک مشخص ساختاردهی کنید تا زوال پریمیوم در طول رالی‌های مداوم سهام محدود شود."
+   ],
+   "mistakes": [
+    "خرید اختیارات فروش (Put) کوتاه‌مدت و بدون پوشش سهام در طول رالی سهام، که منجر به زیان سنگین سرمایه از طریق زوال زمانی سریع در هنگام افت شاخص نوسان‌پذیری می‌شود.",
+    "فرض اینکه جهش‌های قیمت نفت خام بلافاصله سهام را به سمت پایین می‌راند، با نادیده گرفتن شواهد اقتصادسنجی مبنی بر اینکه نفت خام تا زمانی که استرس از آستانه‌های خاصی عبور نکند، به عنوان دریافت‌کننده نوسان‌پذیری عمل می‌کند.",
+    "غفلت از بازار اوراق قرضه دولتی و عدم شناسایی بازدهی‌های بالای 5% اوراق 10-ساله و انتظارات افزایش نرخ بهره توسط بانک مرکزی.",
+    "اتکای صرف به تحرکات شاخص نقدی زیرمجموعه به جای رصد آتی شاخص‌ها که سرایت‌های نوسان‌پذیری و بازدهی را با کارایی و دامنه بزرگ‌تری منتقل می‌کنند."
+   ],
+   "terms": [
+    [
+     "Volatility Decoupling",
+     "یک وضعیت بازار که در آن سنجه‌های نوسان‌پذیری ضمنی یا تحقق‌یافته طبقات داراییِ مرتبط، از الگوهای همبستگی تاریخی خود فاصله می‌گیرند."
+    ],
+    [
+     "Volatility Spillover",
+     "انتقال عدم‌قطعیت قیمت و واریانس شرطی از یک دارایی مالی یا بازار جغرافیایی به بازار دیگر."
+    ],
+    [
+     "Multiplicative Error Model (MEM)",
+     "یک چارچوب اقتصادسنجی طراحی‌شده برای مدل‌سازی فرآیندهای سری زمانی غیرمنفی مانند نوسان‌پذیری تحقق‌یافته و ثبت انتقال پویا میان دارایی‌ها."
+    ],
+    [
+     "Tail-Event Driven Networks (TENET)",
+     "یک مدل ریسک اقتصادسنجی پیشرفته که برای اندازه‌گیری ارتباطات سیستماتیک و سرایت‌های ریسک دم‌سنگین شرطی بین شرکت‌های فردی و بخش‌های بازار استفاده می‌شود."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "لێکجیابوونەوەی ڤۆلاتیلێتیی نێوان داراییەکان و ڕژێمەکانی ھێجکردن",
+   "dek": "فێربە کە چۆن جیاوازیی ڤۆلاتیلێتی لە نێوان بازاڕەکانی وزە و پشکەکاندا گواستنەوەی ڕیسکی نێوان داراییەکان دەگۆڕێت، لەگەڵ ڕێگە پێکهاتەیییەکان بۆ پێوانی ڕیسکی کلک (tail risk) و قەبارەدانان بۆ ھێجە بەرگریییەکان.",
+   "sections": [
+    {
+     "h": "زەمینە: بەرزبوونەوەی برێنت بۆ $90 لە کاتێکدا VIXی پشکەکان دادەڕمێت",
+     "t": [
+      "تێکچوونی جیۆپۆلیتیکی لە ڕۆژھەڵاتی ناوەڕاستدا بووەتە هۆی بەرزبوونەوەی بەرچاوی نرخ لە سەرانسەری پێوەرەکانی نەوتی خاوی جیهانیدا. نەوتی خاوی Brent لە مێژووی 2026-12-18دا لە 90.02 USD بۆ هەر بەرمیلێک جێگیر بوو، لە کاتێکدا نەوتی خاوی WTI لە 81.25 USD بۆ هەر بەرمیلێک داخرایەوە. ئەم گرژییەی خستنەڕووی فیزیکی لە دوای لێدوانە فەرمییەکانی سوپای پاسدارانی شۆڕشی ئیسلامییەوە هات، کە جێبەجێکردنی توندتری دژی گواستنەوەی نەوتی خاو لە کەشتییەوە بۆ کەشتی لە تەنگەی هورمز لە ننزیک بەندەری فوجەیرە ڕاگەیاند بۆ بەرەنگاربوونەوەی گەمارۆی دەریایی ویلایەتە یەکگرتووەکان.",
+      "گرژییەکان زیاتر پەرەیان سەند کاتێک وتەبێژی سوپای پاسدارانی شۆڕشی ئیسلامی، حسین محبی، ڕایگەیاند کە ئێران ئۆپەراسیۆنێک بۆ شکاندنی گەمارۆکە دەست پێدەکات، لە دوای ڕاپۆرتەکان لەسەر کوژرانی دوو فەرماندەی کوتلە عێراقییەکان و دوو هاووڵاتیی ئێرانی. بازاڕەکانی کریپتۆکەرەنسی دەستبەجێ ڕیسکی هەرێمییان لە نرخدا ڕەنگپێدایەوە، بە جۆرێک Bitcoin بەرەو 45000 USD دابەزی و گەیشتە 45054 USD، کە کۆی سەرمایەی بازاڕی کریپتۆکەرەنسی داگرت بۆ 1.73 تریلیۆن USD.",
+      "لە پێچەوانەیەکی تونددا بەرامبەر بێهێزیی کاڵاکان و داراییە دیجیتاڵییەکان، بازاڕەکانی پشک بەردەوام بوون لە بەرزبوونەوە. شاخصی S&P 500 لە 2026-12-18دا لە 7301.33 داخرایەوە، و بەرزبوونەوەی چوار ڕۆژەی درێژکردەوە بۆ ڕۆژی دووشەممە بە سەرکردایەتی قازانجی پشکەکانی تەکنەلۆجیا. لە هەمان کاتدا، شاخصی Volatility Index داڕما بۆ 17.39 خاڵ، کە ئەوە دەردەخات نرخاندنی ئۆپشنی پشکەکان ڕەنگدانەوەی نادڵنیاییەکی هەستپێکراوی کەمکراوەیە سەرەڕای فراوانبوونی ململانێ جیۆپۆلیتیکییەکان.",
+      "بازاڕەکانی سەندەکی دەوڵەتی توێژێکی تری فشاری ماکرۆ دەخەنە ڕوو. تێکڕای داهاتی 10-year United States Treasury لە 2026-12-18دا لە 4.979% داخرایەوە و لە ڕۆژی دووشەممەدا بەرزبووەوە بۆ سەرووی 5% بۆ 5.016%، لە کاتێکدا تێکڕای داهاتی 2-year گەیشتە 4.856% و تێکڕای داهاتی سندەکی 30-year گەیشتە 5.401%. لەگەڵ بوونی مەودای ئامانجی بنەڕەتیی نرخەکەی federal funds لە 4.00% بۆ 4.25%، بازاڕەکانی پێشبینی لەسەر Kalshi ڕەنگدانەوەی ئەگەری 82.4%ی بەرزکردنەوەی نرخی سوود بە بڕی 25 basis point لە 2027-01-27 دەکەن، و ئەگەری 59.8% بۆ بەرزکردنەوەیەکی تری 25 basis point لە 2027-03-17. ئەمەش جیاوازییەکی توند لە نێوان ڤۆلاتیلێتیی نزمی پشکەکان و نرخەکانی دابەزاندنی (discount rates) بەرزدا دروست دەکات."
+     ]
+    },
+    {
+     "h": "چەمکەکە: لێکجیابوونەوەی ڤۆلاتیلێتیی نێوان داراییەکان و گۆڕانی ڕژێمەکان",
+     "t": [
+      "لێکجیابوونەوەی ڤۆلاتیلێتیی نێوان داراییەکان (Cross-asset volatility decoupling) وەسفی بارودۆخێکی پێکهاتەیی دەکات کە تێیدا پێوەرەکانی ڤۆلاتیلێتیی جێبەجێکراو (realized) و شاراوە (implied) لە پۆلە داراییە بەستراوەکاندا لە جوڵە هاوبەشە مێژووییەکانیان لادەدەن. لە ڕژێمەکانی ئاسایی بازاڕدا، ڤۆلاتیلێتیی پشکەکان وەک چەقێکی سەرەکیی هەستی نێوان بازاڕەکان خزمەت دەکات. کاتێک ئارەزووی ڕیسک فراوان دەبێت، پێوەرەکانی ڤۆلاتیلێتی لە نێوان پشکەکان، کرێدیتی کۆمپانیاکان، و کاڵاکاندا مەیلیان هەیە پێکەوە دابەزن. بە پێچەوانەوە، کاتێک شوپۆلی ئابووریی بەرفراوان ڕوو دەدات، شاخصەکانی ڤۆلاتیلێتی بە شێوەیەکی ئاسایی بە یەکەوە بەرز دەبنەوە.",
+      "لێکجیابوونەوە کاتێک ڕوو دەدات کە کۆسپە فیزیکییە شوێنییەکان یان شوپۆلە جیۆپۆلیتیکییەکانی خستنەڕوو دەدەن لە کاڵاکانی وەک نەوتی خاو، لە کاتێکدا دەرھێنراوەکانی شاخصی پشک ئارامییەکی بەردەوام لە نرخدا ڕەنگ دەدەنەوە. لەبەر ئەوەی نەوتی خاو تێچوویەکی بنەڕەتیی تێخراوە بۆ گواستنەوە، پیشەسازی، و کەلوپەلی بەکاربەر، بەرزبوونەوەی نرخەکانی وزە باجێکی ئابووری لەسەر مەودای قازانجی کۆمپانیاکان دروست دەکات لە کاتێکدا هەڵئاوسانی سەرەکی تێر دەکات. ئەگەر بازاڕەکانی پشک چاوپۆشی لەم فشارە بکەن، ژینگەیەکی ناهاوتا لە ڕیسکی کلک (tail-risk) دروست دەبێت کە تێیدا مەترسیی دابەزینی پشکەکان لە خوار نرخی ڕاستەقینەی خۆیەوە دەنرخێندرێت.",
+      "ئەدەبیاتی ئابووریناسیی سەلمێنراو (Econometric) دەریخستووە کە پرۆسەکانی ڤۆلاتیلێتیی تەقدیری (stochastic) تایبەتمەندی دووانەییان هەیە لە زبریی کورتخایەن و گۆڕاوە خۆبەستراوەکان (autocorrelations) کە بە هێواشی شی دەبنەوە، وەک لە مۆدێلسازیی کاتی بەردەوامدا لەسەر بنەمای پرۆسەکانی نیمچە-جێگیری براونیان نیشان دراوە.",
+      "تێگەیشتن لەم لێکجیابوونەوەیە بۆ بەڕێوەبەرانی پۆرتفۆلیۆی نێوان داراییەکان بنەڕەتییە. خوێندنەوەیەکی پەستێوراو بۆ ڤۆلاتیلێتیی پشکەکان گەرەنتی سەقامگیریی سیستەمی ناکات کاتێک تێکڕای داهاتی داھاتی جێگیر و نرخەکانی وزە بەرز دەبنەوە. لەبری ئەوە، ئەوە دەسەلمێنێت کە پاراستنی پۆرتفۆلیۆ لەسەر بنەمای ئۆپشن بە شێوەیەکی کاتی هەرزانە بە بەراورد لەگەڵ ڕیسکە بنەڕەتییەکان کە لە زنجیرەکانی خستنەڕوو و کەوانەکانی نرخی سووددا گەشە دەکەن."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەکادیمی: ڕژانی ڤۆلاتیلێتی و گواستنەوەی زانیاری لە نێوان بازاڕەکاندا",
+     "t": [
+      "توێژینەوە ئیمپریقییەکان نیشانی دەدەن کە ئاڕاستە و توندیی ڕژانی ڤۆلاتیلێتی (volatility spillovers) بەپێی ڕژێمەکان دەگۆڕێت. توێژینەوەیەکی نێوان داراییەکان کەڵکی لە ڕێبازێکی لەسەر بنەمای کۆنتایل وەربەستووە لە سەرانسەری دوانزە شاخصی ڤۆلاتیلێتیی شاراوەدا بۆ پشکنینی تۆڕەکانی ڕژان لە ژێر بارودۆخەکانی ڤۆلاتیلێتیی ئاسایی و بەرزدا. دەستکەوتەکان ئەوەیان چەسپاند کە بازاڕی پشکی United States گوازەرەوەی سەرەکی شوپۆلەکانی ڤۆلاتیلێتییە لە کاتی ڕژێمە ئاساییەکانی بازاڕدا، لە کاتێکدا کاڵاکان وەک وەرگری ڤۆلاتیلێتی کار دەکەن.",
+      "بەڵام، هەمان توێژینەوە دەریخست کە لە کاتی ڕژێمەکانی ڤۆلاتیلێتیی بەرزدا، پێکهاتەی تۆڕەکە پێچەوانە دەبێتەوە: کاڵا ستراتیژییەکان، بەتایبەتی نەوتی خاو و زێڕ، دەبنە گوازەرەوەی سەرەکیی ڤۆلاتیلێتی بۆ بازاڕەکانی پشکی جیهانی لە دوای ئەوەی لە سەردەمە ئاساییەکاندا وەک وەرگر کاریان کردووە. نووسەران هەروەها بۆیان دەرکەوت کە مەودای لادانی شایستەیی دەوڵەتی United States هۆکاری سەرەکییە کە بەشداریی لە کۆی شاخصی ڕژانی ڤۆلاتیلێتیدا دەکات، کە ئەمەش دەیسەلمێنێت فشاری کرێدیت و کاڵاکان دەبنە هۆی تەشەنەکردنی بازاڕ کاتێک ڕژێمەکانی ڤۆلاتیلێتی دەگۆڕێن.",
+      "ئەم دینامیکییانە زیاتر روونکراونەتەوە کاتێک توێژەران مۆدێلی هۆکاری هەڵەی جارانەی ناهەوتایان (Multiplicative Error Model) بەکارهێنا کە درێژکراوەی Engle et al. (2012)یە بۆ هەڵسەنگاندنی ڕژانی دینامیکی لە نێوان نەوتی خاو، پشکەکان، و سەندەکەکاندا. توێژینەوەکە پشتیراستیکردەوە کە لە کاتی بارودۆخە ئارامەکاندا پشکەکان زاڵن بەسەر صافی ڕژاندا، هاوسەنگیی ڕژان بە شێوەیەکی دینامیکی دەگۆڕێت لە کاتی قەیرانە پێکهاتەیییەکاندا. بە شێوەیەکی یەکلاکەرەوە، نووسەران دەریانخست کە کاریگەرییە ناهەوتاکانی ڕژان بە زۆری نێگەتیڤن لە بازاڕەکانی پشک و نەوتی خاودا، بەو مانایەی شوپۆلی گەڕانەوەی نێگەتیڤ (negative return shocks) ڕژانی ڤۆلاتیلێتی زۆر گەورەتر لە شوپۆلی گەڕانەوەی پۆزەتیڤ دروست دەکات.",
+      "میکانیزمی گواستنەوە هەروەها بەپێی پێکهاتەی بازاڕ بەڕێوە دەچێت. پەڕەیەکی ئیمپریقی پشکنینی بۆ گواستنەوەی زانیاری لە سەرانسەری دە بازاڕی پێشکەوتوو و یازدە بازاڕی نوێبووەوەدا کرد، و گەیشتە ئەو دەرئەنجامەی کە داهاتووەکانی (futures) شاخصی پشک کەناڵێکی کاراتری گواستنەوەی زانیاری فەراهەم دەکەن لە شاخصە نەقدییەکان، کە گەڕانەوە و ڕژانی ڤۆلاتیلێتیی گەورەتر دروست دەکەن. سەرەڕای ئەوەش، توێژینەوەیەک لە ڕێگەی مۆدێلەکانی tri-variate GARCH-BEKK دەریخست کە جیاوازییە مەرجدارەکان (conditional variances) بە توندی بەرز دەبنەوە لە کاتی خولە ئاڵۆزەکاندا، تەنانەت کاتێک هاوبەستە مەرجدارە وەستاوەکان وەک خۆیان بە نەگۆڕی دەردەکەون.",
+      "پەیوەندی لەسەر ئاستی کەرتەکان ئەم مەترسییە بەهێزتر دەکات. توێژینەوەیەک بە بەکارهێنانی مۆدێلی Tail-Event driven NETworks نیشانی دا کە نادڵنیایی لە نرخەکانی نەوتی خاودا ڕۆڵێکی یەکلاکەرەوە دەگێڕێت لە لێخوڕینی ڕژانی ڕیسکی کلک (tail-risk spillovers) لە نێوان کۆمپانیاکانی وزەدا. کاتێک ڤۆلاتیلێتیی نەوت بەرز دەبێتەوە، ڕیسکی کلک لە ڕێگەی بەستەرەوەکانی ناو کەرتەکەوە بڵاو دەبێتەوە."
+     ]
+    },
+    {
+     "h": "چۆن بازرگانان جێبەجێی دەکەن: دەستنیشانکردنی مەترسییەکانی پشک بە هۆی وزەوە",
+     "t": [
+      "بازرگانان مەترسییە جێبەجێکراوەکان دەستنیشان دەکەن بە شێوەیەکی سیستەماتیک لە ڕێگەی بەدواداچوون بۆ لێکجیابوونەوەی نێوان ڤۆلاتیلێتیی شاراوەی وزە، ڤۆلاتیلێتیی شاخصی پشک، و کەوانەی تێکڕای داهاتی سەندەکی دەوڵەتی. کاتێک نەوتی خاوی Brent لە 90.02 USD بۆ هەر بەرمیلێک مامەڵەی پێوە دەکرێت لە کاتێکدا تێکڕای داهاتی 10-year Treasury دەجۆڵێت بۆ 5.016%، نرخەکانی دابەزاندنی (discount rates) بەرز بە ڕاستەوخۆ بەهای زۆرکراوی پشکەکان دەپەستێون. لەبەر ئەوەی S&P 500 لە 7301.33 داخرایەوە لە کاتێکدا Volatility Index لە 17.39 جێگیر بوو، بازرگانان درک بەوە دەکەن کە بازاڕەکانی دەرھێنراوی پشک ڕیسکی کورتخایەن بە دابەزاندنێکی بەرچاو بە بەراورد بە واقیعە ماکرۆئابوورییەکان دەبنرخێنن.",
+      "یەکەم هەنگاوی کارگێڕی چاودێریکردنی ئاماژەکانی پێشڕەو-پاشڕەوە (lead-lag signals) لە بازاڕەکانی داهاتوودا (futures). توێژینەوەکان نیشانی دەدەن کە داهاتووەکانی شاخص ڕەنگدانەوەی ڕژانی ڤۆلاتیلێتی بە کاراییەکی زیاتر و بە قەبارەیەکی گەورەتر لە شاخصە نەقدییە بنەڕەتییەکان دەکەن. بازرگانان چاودێری قەبارەی مامەڵە و بایەخی کراوە (open interest) لە داهاتووەکانی وزە و شاخصی پشکدا دەکەن بۆ دۆزینەوەی ئاماژە سەرەتاییەکانی ھێجکردنی دامەزراوەیی پێش ئەوەی شاخصە نەقدییەکان دەست بکەن بە کاریگەربوون.",
+      "هەنگاوی دووەم هەڵسەنگاندن بۆ میکانیزمی گواستنەوەی نرخی سوود دەگرێتەوە. لەگەڵ ئەوەی بازاڕەکانی پێشبینیی Kalshi ئەگەری 82.4% بۆ بەرزکردنەوەی نرخی سوود لەلایەن Federal Reserve لە کانوونی دووەمی 2027 و ئەگەری 59.8% بۆ بەرزکردنەوەیەکی تر لە ئاداری 2027 نیشان دەدەن، نرخە بەرزەکانی نەوتی خاو هەڕەشەی چەسپاندنی هەڵئاوسانی چەق بەستوو دەکەن. بازرگانان بەدواداچوون دەکەن ئایا قازانجەکانی وزە هاوڕێن لەگەڵ بەرزبوونەوەی تێکڕای داهات لە سەرانسەری تێبینیی 2-year لە 4.856% و تێبینیی 10-year لە 5.016%، کە ئەمەش پشتڕاستی دەکاتەوە فشاری نرخی کاڵاکان بە ڕاستەوخۆ دەگوازرێتەوە بۆ چاوەڕوانییەکانی توندکردنەوەی نەقدی.",
+      "هەنگاوی سێیەم هەڵسەنگاندنە بۆ هۆکارە لێکەرەوەکانی گۆڕانی ڕژێم. وەک لە ئەدەبیاتی ئابووریناسیدا بەڵگەدار کراوە، نەوتی خاو لە وەرگرێکی ناچالاکی ڤۆلاتیلێتییەوە دەگۆڕێت بۆ گوازەرەوەیەکی چالاکی ڤۆلاتیلێتی لە کاتی ڕووداوە توندەکانی فشاردا. کاتێک ئەم گۆڕانکارییە دەست پێدەکات، ڤۆلاتیلێتیی شاراوەی نزمی پشکەکان ئاماژەیە بۆ نرخاندنی نزمتر لە ئۆپشندا پێش ئەوەی ڕژانی ڤۆلاتیلێتی ببێتە هۆی بەرزبوونەوەی نرخەکان لە ئۆپشنەکانی پشکدا."
+     ]
+    },
+    {
+     "h": "نموونەی کارپێکراو: دارشتنی ھێجێکی نێوان داراییەکان بە بەکارهێنانی ڤۆلاتیلێتیی شاراوەی لێکجیاوبووەوە",
+     "t": [
+      "پۆرتفۆلیۆیەکی دامەزراوەیی فرە-دارایی لەبەرچاو بگرە بە بەهای گریمانەیی 1,000,000 USD کە وەبەرهێنانی تێدا کراوە لە پشکەکانی سەرمایەی گەورەدا بەرامبەر پێوەری S&P 500. لەگەڵ داخرانی S&P 500 لە 7301.33 خاڵ، پۆرتفۆلیۆکە بەها گوزارشتکراوەکەی (notional exposure) هاوتا بە 136.96 یەکەی شاخص هەڵدەگرێت.",
+      "بازرگانەکە لە سەرەتادا مەودای لادانی لێکجیابوونەوە (Decoupling Divergence Spread) لە نێوان بازاڕی وزە و ڤۆلاتیلێتیی پشکدا لە هەفتەی ڕابردوودا دەپێوێت. نەوتی خاوی Brent قازانجێکی هەفتانەی 6.19%ی تۆمار کرد، لە کاتێکدا Volatility Indexی پشکەکان گۆڕانکاریی هەفتانەی -25.2%ی تۆمار کرد. دەرکردنی گۆڕانکاریی ڤۆلاتیلێتیی پشک لە قازانجی کاڵاکە مەودای جیاوازیی صافی 31.39 خاڵی سەدی ئاشکرا دەکات، کە لێکجیابوونەوەیەکی لۆپەڕ پشتڕاست دەکاتەوە.",
+      "دواتر، بازرگانەکە ڕێژەی سەرەتایی Volatility-to-Brent دەژمێرێت بۆ هەڵسەنگاندنی نرخاندنی ڕێژەییی ئۆپشنەکانی پشک بەرامبەر پێوەری وزە. دابەشکردنی ئاستی Volatility Index کە 17.39 خاڵە بەسەر نرخ بەرمیلێکی نەوتی خاوی Brent کە 90.02 USDیە ڕێژەی 0.1932 دەست دەخات.",
+      "بۆ بەژمارەکردنی ڕیسکی ئاسایی پۆرتفۆلیۆ، بازرگانەکە جوڵەی دۆلاری ڕۆژانەی چاوەڕوانکراوی وان-سیگما (one-sigma) کە لە دەرھێنراوەکانی پشکەوە دەست دەکەوێت دەژمێرێت. جێبەجێکردنی ئەم ڕێژە سەدییە ڕۆژانەیە لەسەر پۆرتفۆلیۆیی 1,000,000 USD گۆڕانکاریی ئاسایی یەک ڕۆژەی چاوەڕوانکراو بە بڕی 10868.75 USD بەرهەم دەهێنێت.",
+      "بۆ پێوانی فشاری ڕیسکی نرخی سوود، بازرگانەکە هەڵسەنگاندن بۆ پاداشتی تێکڕای داهات لە نێوان تێکڕای داهاتی 10-year Treasury و بنمیچی سیاسەتی پێوەر دەکات. تێکڕای داهاتی 10-year Treasury لە 5.016% وەستاوە، لە کاتێکدا سنووری سەرەوەی مەودای ئامانجی ئێستای federal funds تەنها 4.25%یە. دەرکردنی بنمیچی ئامانجەکە لە تێکڕای داهاتی بازاڕ پاداشتی تێکڕای داهاتی 0.766 خاڵی سەدی دروست دەکات، کە ئەوە نیشان دەدات تێچووی دارایی درێژخایەن بە شێوەیەکی بەرچاو بەرزترە لە نرخی سیاسەتەکە.",
+      "لە سەر بنەمای ئەم لێکجیابوونەوەی ڕژێمە، بازرگانەکە ھێجێکی بەرگریی دادەڕێژێت بۆ پاراستنی ئامانجی 150,000 USD، کە نوێنەرایەتی 15%ی کۆی بەهای گوزارشتکراوی پۆرتفۆلیۆکە دەکات. دابەشکردنی ئامانجی گوزارشتکراوی 150,000 USD بەسەر ئاستی شاخصی S&P 500 کە 7301.33یە دیاری دەکات کە ھێجە بەرگرییەکە دەبێت پوشن بۆ 20.54 یەکەی شاخصی هاوتای S&P 500 بکات. لەبەر ئەوەی Volatility Index لە 17.39 خاڵدا پەستێوراوە، ئەم پاراستنی دابەزینە دەکرێت لە ئاستەکانی ڤۆلاتیلێتیی شاراوەی مێژوویی لەباردا بەدەست بەهێنرێت."
+     ]
+    },
+    {
+     "h": "ڕیسکەکان و هەڵە باوەکان: کاتدیاریکردنی ڕژانی ڤۆلاتیلێتی و زێدە-ھێجکردن",
+     "t": [
+      "ڕیسکێکی سەرەکی لە بازرگانیکردنی لێکجیابوونەوەی نێوان داراییەکان بریتییە لە ڕزینی پاداشت (premium decay) کە بە هۆی کاتدیاریکردنی خراپەوە ڕوو دەدات. کاتێک Volatility Indexی پشک بە ڕێژەی 25.2% لە یەک هەفتەدا دابەزیوێت، پۆستەکانی ئۆپشنی درێژخایەن ڕزینی کاتیی توند ئەزموون دەکەن. ئەگەر بازرگانێک ئۆپشنی فرۆشتنی (put options) کورتخایەن بکڕێت دەستبەجێ دوای بینینی بەرزبوونەوەی نرخی نەوتی خاو، مۆمێنتۆمی پشک دەکرێت بەردەوام بێت لە بەرزبوونەوە بۆ چەندین دانیشتن، کە دەبێتە هۆی سووراندنەوەی پاداشتی ئۆپشنەکە پێش ئەوەی هیچ ڕژانێکی ڤۆلاتیلێتی ڕوو بدات.",
+      "هەڵەیەکی تری یەکلاکەرەوە ئەوەیە کە گریمانە بکرێت شوپۆلەکانی کاڵاکان بە شێوەیەکی هێڵی دەگوازرێنەوە بۆ نرخەکانی پشک. توێژینەوە ئەکادیمییەکان دەریخستووە کە نەوتی خاو بە پلەی یەکەم وەک وەرگری ڤۆلاتیلێتی کار دەکات لە بارودۆخە ئاساییەکاندا، و دەگۆڕێت بۆ گوازەرەوەی ڤۆلاتیلێتی تەنها کاتێک فشاری بازاڕ لە سنوورە نا-هێڵییە دیاریکراوەکان تێدەپەڕێت. فرۆشتنی پێشوەختەی شاخصەکانی پشک (shorting) بە بێ پشتڕاستکردنەوە لە مەودای کرێدیت یان چاوەڕوانییەکانی نرخی سوودەوە زۆرجار دەبێتە هۆی دابەزینی بەرچاو (drawdowns).",
+      "لەگەڵ وەستانی تێکڕای داهاتی 10-year لە 5.016% و نرخاندنی ئەگەری 82.4% لەلایەن Kalshi بۆ بەرزکردنەوەی نرخی سوودی داهاتوو، چاودێریکردنی هەستیاریی داهاتی جێگیر بنەڕەتییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێوانی لێکجیابوونەوەی گەڕانەوەی ڕێژەی سەدیی هەفتانە لە نێوان پێوەرەکانی نەوتی خاو و Volatility Indexی پشکدا.",
+    "پشتڕاستکردنەوەی ئەوەی کە ئایا تێکڕای داهاتی 10-year Treasury سنوورە تەکنیکییە یەکلاکەرەوەکانی وەک 5.00% دەشکێنێت یان نا.",
+    "چاودێریکردنی گریبەستەکانی داهاتووی شاخص بۆ گواستنەوەی ڤۆلاتیلێتی.",
+    "ژمارەکردنی ڕیسکی دۆلاری ڕۆژانەی بنەڕەتیی پۆرتفۆلیۆ بە بەکارهێنانی Volatility Indexی ساڵانەکراو دابەش بەسەر فاکتەری ڕۆژی بازرگانیی ساڵانەدا.",
+    "داڕشتنی ھێجەکانی دابەزینی پشک بە بەکارهێنانی ستراتیژییەکانی ئۆپشنی ڕیسک-دیاریکراو بۆ سنووردارکردنی ڕزینی پاداشت لە کاتی بەرزبوونەوە بەردەوامەکانی پشکدا."
+   ],
+   "mistakes": [
+    "کڕینی ئۆپشنی فرۆشتنی (put options) کورتخایەنی بێ-ھێج کراو لە کاتی بەرزبوونەوەی پشکدا، کە دەبێتە هۆی لەدەستدانی سەرمایەی زۆر لە ڕێگەی ڕزینی خێرای کاتەوە لە کاتێکدا Volatility Index دادەبەزێت.",
+    "گریمانەکردنی ئەوەی بەرزبوونەوەی لەناکاوی نرخی نەوتی خاو دەستبەجێ پشکەکان بەرەو خوارەوە نچۆڕ دەکات، بە پشتگوێخستنی بەڵگە ئابوورییەکان کە نەوتی خاو وەک وەرگری ڤۆلاتیلێتی کار دەکات تاوەکو فشار لە سنوورە دیاریکراوەکان تێدەپەڕێت.",
+    "پشتگوێخستنی بازاڕی سەندەکی دەوڵەتی، و شکستهێنان لە درککردن بە بەرزبوونەوەی تێکڕای داهاتی 10-year لە سەرووی 5% و چاوەڕوانییەکانی بەرزکردنەوەی نرخ لەلایەن بانکی ناوەندییەوە.",
+    "پشتبەستنی توند تەنها لەسەر جوڵەی شاخصە نەقدییە بنەڕەتییەکان لەبری چاودێریکردنی داهاتووەکانی شاخص، کە ڕژانی ڤۆلاتیلێتی و گەڕانەوە بە کارایی و قەبارەی گەورەتر دەگوازنەوە."
+   ],
+   "terms": [
+    [
+     "Volatility Decoupling",
+     "بارودۆخێکی بازاڕ کە تێیدا پێوەرەکانی ڤۆلاتیلێتیی شاراوە یان جێبەجێکراوی پۆلە داراییە بەستراوەکان لە نموونە هاوبەستە مێژووییەکانیان لادەدەن."
+    ],
+    [
+     "Volatility Spillover",
+     "گواستنەوەی نادڵنیایی نرخ و جیاوازیی مەرجدار لە داراییەکی دارایی یان بازاڕێکی جوگرافییەوە بۆ یەکێکی تر."
+    ],
+    [
+     "Multiplicative Error Model (MEM)",
+     "چوارچێوەیەکی ئابووریناسی کە داڕێژراوە بۆ مۆدێلسازیی پرۆسەکانی زنجیرەی کاتیی نا-نێگەتیڤ وەک ڤۆلاتیلێتیی جێبەجێکراو و گرتنی گواستنەوەی دینامیکی نێوان داراییەکان."
+    ],
+    [
+     "Tail-Event Driven Networks (TENET)",
+     "مۆدێلێکی ڕیسکی ئابووریناسیی پێشکەوتوو کە بەکاردێت بۆ پێوانی پەیوەستبوونی سیستەمی و ڕژانی ڕیسکی کلکی مەرجدار لە نێوان کۆمپانیا تاکەکان و کەرتەکانی بازاڕدا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "WTI crude oil — WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "WTI crude oil (USD/bbl), source WTI crude oil · Yahoo Finance: daily close 81.25 on 2026-12-18; change over 1 day: -0.32%; change over 1 week: 5.25%; change over 1 month: -2.41%; change over 1 year: 45.24%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-21T19:58:05+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 90.02 on 2026-12-18; change over 1 day: 0.4%; change over 1 week: 6.19%; change over 1 month: -2.1%; change over 1 year: 50.84%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-21T19:58:05+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Iran targets ship-to-ship transfers – can it drive down Hormuz shipping?",
+   "url": "https://www.aljazeera.com/news/2026/12/19/iran-targets-ship-to-ship-transfers-can-it-drive-down-hormuz-shipping?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-19",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-19T13:29: Iran targets ship-to-ship transfers – can it drive down Hormuz shipping?. The article's own text: The IRGC says tankers swapping cargo at sea will be watched ‘with greater sensitivity and seriousness’. x whatsapp-stroke copylink google Add Al Jazeera on Google info Vessels in the Strait of Hormuz, as seen from Musandam, Oman, on December 18, 2026 [Reuters] By Heba Habib Published On 19 Dec 2026 19 Dec 2026 Iran’s Islamic Revolutionary Guard Corps (IRGC) says it is taking stronger action against ship-to-ship oil cargo transfers, a workaround that has kept Gulf energy exports moving through the Strait of Hormuz since the US-Israeli war began. After Iran closed the strait and threatened to attack ships it had not approved in early March, traffic through the route plummeted to record lows. However, as operators have found new ways to avoid detection and the US has mounted a corresponding naval blockade against Iran, shipping volumes have risen again. Iran’s warning that it will target ships using such workarounds comes at the end of what maritime security advisers describe as one of the worst weeks of attacks on shipping in the strait since the conflict started. Some strikes have reached anchorages off the United Arab Emirates port of Fujairah, where many ship-to-ship transfers of oil, gas and goods now take place. In statements carried by Iranian state media on Wednesday and Thursday, the IRGC Navy said tankers carrying out “unauthorised” ship-to-ship crude transfers in the…",
+   "checked": {
+    "at": "2026-12-21T19:58:27+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Iran war live: IRGC threatens to break US blockade ‘whenever we decide’",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/21/iran-war-live-araghchi-says-iranians-will-not-kneel-despite-us-sanctions?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-21",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-21T00:00: Iran war live: IRGC threatens to break US blockade ‘whenever we decide’. The article's own text: Two commanders from Iraqi factions and two Iranian nationals killed, Iraqi security source tells Al Jazeera.",
+   "checked": {
+    "at": "2026-12-21T19:58:26+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin falls toward $45K as Iran vows to break US naval blockade",
+   "url": "https://cointelegraph.com/news/bitcoin-falls-toward-45k-as-iran-vows-to-break-us-naval-blockade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "publisher": "Cointelegraph",
+   "date": "2026-12-21",
+   "excerpt": "Headline published by Cointelegraph on 2026-12-21T17:42: Bitcoin falls toward $45K as Iran vows to break US naval blockade. The article's own text: Bitcoin fell 3% as Iran threatened to break the US naval blockade, oil prices rose and US lawmakers consider tighter chip export restrictions on China. − 4.22% TRX $0.2795 − 0.86% LINK $7.65 − 3.74% ZEC $620.67 − 7.87% ADA $0.1252 − 6.46% XRP $0.7498 − 4.87% ETH $1,478.72 − 4.92% BTC $44,834.95 − 4.36% XMR $372.61 − 2.87% BNB $438.77 − 3.30% XLM $0.1112 − 5.63% SOL $57.21 − 5.18% HYPE $65.15 − 2.66% Written by Jona Jaupi , staff writer Edited by Ana Paula Pereira , staff editor Written by Jona Jaupi , staff writer Edited by Ana Paula Pereira , staff editor Bitcoin falls toward $45K as Iran vows to break US naval blockade Latest News Published Dec 21, 2026 Bitcoin fell toward $45,000 as tensions with Iran pushed oil prices higher, while investors price in another US interest rate hike in January. Bitcoin fell back toward $45,000 on Monday as Iran renewed its threat to break the US naval blockade of its ports, raising concerns over further disruptions to global oil supplies. Bitcoin (BTC) fell 3% on Monday to $45,054 as of 3:30 p.m. UTC, according to TradingView data. The broader crypto market also came under pressure, with total market capitalization falling 2.4% over 24 hours to $1.73 trillion. Hossein Mohebi, a spokesperson for Iran’s Islamic Revolutionary Guard Corps (IRGC), said on Monday that Iran would soon launch an operation to break the blockade, Iranian state…",
+   "checked": {
+    "at": "2026-12-21T19:58:28+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7301.33 on 2026-12-18; change over 1 day: 1.46%; change over 1 week: 3.33%; change over 1 month: -0.3%; change over 1 year: 8.63%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-21T19:58:04+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.39 on 2026-12-18; change over 1 day: -14.67%; change over 1 week: -25.2%; change over 1 month: -38.85%; change over 1 year: 23.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-21T19:58:04+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Treasury yields hold steady as holiday-shortened week begins",
+   "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-21",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-21T07:40: Treasury yields hold steady as holiday-shortened week begins. The article's own text: U.S. Treasury yields were higher again on Monday as investors looked ahead to a key inflation reading and a holiday-shortened trading week. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu U.S. Treasury yields were higher again on Monday, with the 10-year Treasury note yield moving back above 5%, as investors looked ahead to a key inflation reading on Wednesday amid a holiday-shortened trading week that ends at 2 p.m. ET on Thursday for Christmas Eve. The yield on the 10-year Treasury was up more than 3 basis points at 5.016%, and the 30-year bond yield gained more than 2 basis points to 5.401%. The 2-year Treasury note yield — closely tied to Federal Reserve interest rate expectations — added more than 3 basis points to 4.856% and is more than half a percentage point above the current benchmark fed funds rate of 4.00% to 4.25%. One basis point equals 0.01%, and yields and prices move in opposite directions. Investors have recently been moving out of bonds as the stock market has staged a comeback from steep losses in November and early December. Gains in technology stocks have spurred rebound in equities, which extended into a fourth day on Monday . New York Federal Reserve President John Williams…",
+   "checked": {
+    "at": "2026-12-21T19:58:28+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 4.979 on 2026-12-18; change over 1 day: 0.16%; change over 1 week: 1.97%; change over 1 month: -1.72%; change over 1 year: 19.95%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-21T19:58:05+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-21",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 82.4, \"hold\": 15.1, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 59.8, \"hold\": 34.0, \"cut 25bp\": 3.3}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-21T19:58:26+00:00",
+    "status": 429
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Decoupling the Short- and Long-Term Behavior of Stochastic Volatility",
+   "url": "https://doi.org/10.1093/jjfinec/nbaa049",
+   "publisher": "Journal of Financial Econometrics",
+   "authors": [
+    "Mikkel Bennedsen",
+    "Asger Lunde",
+    "and Mikko S Pakkanen"
+   ],
+   "date": "2021",
+   "cited_by": 221,
+   "excerpt": "We introduce a new class of continuous-time models of the stochastic volatility of asset prices. The models can simultaneously incorporate roughness and slowly decaying autocorrelations, including proper long memory, which are two stylized facts often found in volatility data. Our prime model is based on the so-called Brownian semistationary process and we derive a number of theoretical properties of this process, relevant to volatility modeling. Applying the models to realized volatility measures covering a vast panel of assets, we find evidence consistent with the hypothesis that time series of realized measures of volatility are both rough and very persistent. Lastly, we illustrate the utility of the models in an extensive forecasting study; we find that the models proposed in this article outperform a wide array of benchmarks considerably, indicating that it pays off to exploit both roughness and persistence in volatility forecasting.",
+   "checked": {
+    "at": "2026-12-21T19:58:29+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Volatility spillovers during normal and high volatility states and their driving factors: A cross‐country and cross‐asset analysis",
+   "url": "https://doi.org/10.1002/ijfe.2717",
+   "publisher": "International Journal of Finance & Economics",
+   "authors": [
+    "Najaf Iqbal",
+    "Elie I. Bouri",
+    "Guangrui Liu"
+   ],
+   "date": "2022",
+   "cited_by": 53,
+   "excerpt": "Understanding the transmission of volatility across markets is essential for managing risk and financial stability, especially under crisis periods during which an extreme event occurring in one market is easily transmitted to another market. To gain such an understanding and enrich the related literature, we examine in this article the system of volatility spillovers across various equity markets and asset classes using a quantile‐based approach, allowing us to capture spillovers under normal and high volatility states. The sample period is 16 March 2011–10 November 2020 and the employed dataset comprises 12 implied volatility indices representing a forward‐looking measure of uncertainty of global equities, strategic commodities and the US Treasury bond market. The results show that the identity of transmitters and receivers of volatility shocks differ between normal and high volatility states. The US stock market is at the centre of volatility spillovers in the normal volatility state. European and Chinese stock markets and strategic commodities (e.g. crude oil and gold) become major volatility transmitters in the high volatility state, after acting as volatility receivers during normal periods. Furthermore, we study the drivers of implied volatility spillovers using regression models and find that US Default spread contributes to the total volatility spillover index in…",
+   "checked": {
+    "at": "2026-12-21T19:58:29+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Asymmetric volatility spillover between crude oil and other asset markets",
+   "url": "https://doi.org/10.1016/j.eneco.2024.107305",
+   "publisher": "Energy Economics",
+   "authors": [
+    "Bo Guan",
+    "Khelifa Mazouz",
+    "Yongdeng Xu"
+   ],
+   "date": "2024",
+   "cited_by": 17,
+   "excerpt": "This study uses the Multiplicative Error Model (MEM) to explore asymmetric volatility spillovers between crude oil and other major asset markets. We have extended the MEM of Engle et al. (2012) to include asymmetric volatility spillovers and developed the spillover balance as well as asymmetric spillover indexes. We have then allowed these indexes to vary over time. Our results reveal that the stock market is the dominant contributor to volatility spillover, while the crude oil is mostly the volatility spillover recipient. The asymmetric spillover effects are predominantly negative in the stock and crude oil markets and positive in the bond market. We further show that the spillover indexes are dynamic and influenced by specific events, such as the global financial crisis and the COVID-19 pandemic, as well as varying economic conditions.",
+   "checked": {
+    "at": "2026-12-21T19:58:29+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Intra- and inter-regional return and volatility spillovers across emerging and developed markets: Evidence from stock indices and stock index futures",
+   "url": "https://doi.org/10.1016/j.irfa.2015.09.004",
+   "publisher": "International Review of Financial Analysis",
+   "authors": [
+    "Larisa Yarovaya",
+    "Janusz Brzeszczyński",
+    "Chi Keung Marco Lau"
+   ],
+   "date": "2015",
+   "cited_by": 264,
+   "excerpt": "We provide empirical evidence on the patterns of intra- and inter-regional transmission of information across 10 developed and 11 emerging markets in Asia , the Americas, Europe and Africa using both stock indices and stock index futures . The main transmission channels are examined in the period from 2005 to 2014 through the analysis of return and volatility spillovers around the most recent crises based on the generalized vector autoregressive framework. Our findings demonstrate that markets are more susceptible to domestic and region-specific volatility shocks than to inter-regional contagion. A novel result reported in our study is a difference in patterns of international signals transmission between models employing indices and futures data. We conclude that futures data provide more efficient channels of information transmission because the magnitude of return and volatility spillovers across futures is larger than across indices. Our findings are relevant to practitioners, such as stock market investors, as well as policy makers and can help enhance their understanding of financial markets interconnectedness.",
+   "checked": {
+    "at": "2026-12-21T19:58:28+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Volatility Spillovers and Contagion from Mature to Emerging Stock Markets",
+   "url": "https://doi.org/10.5089/9781451871449.001",
+   "publisher": "IMF Working Paper",
+   "authors": [
+    "Guglielmo Maria Caporale",
+    "Marianne Schulze‐Ghattas",
+    "John Beirne"
+   ],
+   "date": "2008",
+   "cited_by": 143,
+   "excerpt": "This paper examines volatility spillovers from mature to emerging stock markets and tests for changes in the transmission mechanism-contagion-during turbulences in mature markets. Tri-variate GARCH-BEKK models of returns in global (mature), regional, and local markets are estimated for 41 emerging market economies (EMEs), with a dummy capturing parameter shifts during turbulent episodes. LR tests suggest that mature markets influence conditional variances in many emerging markets. Moreover, spillover parameters change during turbulent episodes. Conditional variances in most EMEs rise during these episodes, but there is only limited evidence of shifts in conditional correlations between mature and emerging markets.",
+   "checked": {
+    "at": "2026-12-21T19:58:28+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Tail risk connectedness in clean energy and oil financial market",
+   "url": "https://doi.org/10.1007/s10479-022-04745-w",
+   "publisher": "Annals of Operations Research",
+   "authors": [
+    "Matteo Foglia",
+    "Eliana Angelini",
+    "Toan Luu Duc Huynh"
+   ],
+   "date": "2022",
+   "cited_by": 74,
+   "excerpt": "This research investigates the connectedness and the tail risk spillover between clean energy and oil firms, from January 2011 to October 2021. To this, we use the Tail-Event driven NETworks (TENET) risk model. This approach allows for a measurement of the dynamics of tail-risk spillover for each sector and firm. Hence, we can provide a detailed picture of the existing extreme relationships within these markets. We find that the total connection between the markets varies during the period analysed, showing how the uncertainty in oil price plays a critical role in the risk dynamics for oil companies. Also, we find that relationships between energy firms tend to be intrasectoral; that is, each sector receives (emits) risk from (to) itself. These results can have important practical implications for risk management and policymakers.",
+   "checked": {
+    "at": "2026-12-21T19:58:29+00:00",
+    "status": 302
+   },
+   "n": 16
+  }
+ ],
+ "words": 1807,
+ "read_min": 9,
+ "check": {
+  "supported": 30,
+  "partial": 10,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 6,
+  "gemini-3.8-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
