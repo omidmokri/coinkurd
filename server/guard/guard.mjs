@@ -75,9 +75,11 @@ async function loadLists() {
   if (ssd) ssd.d.forEach(d => addDom(dom, d, 'ScamSniffer'));
   const ssa = await fetchSrc('ScamSnifferAddr', 'https://raw.githubusercontent.com/scamsniffer/scam-database/main/blacklist/address.json', { ms: 45000 }, b => Array.isArray(b) ? { a: b.map(String), n: b.length } : null);
   if (ssa) ssa.a.forEach(a => addr.set(a.toLowerCase(), 'ScamSniffer'));
-  const pd = await fetchSrc('Phishing.Database', 'https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-ACTIVE.txt', { ms: 180000, json: false, max: 120e6 }, b => { const d = lines(b); return { d, n: d.length }; });
+  const pdParse = b => { const d = lines(b); return { d, n: d.length }; };   /* the project's own download address first, its GitHub copy second */
+  let pd = await fetchSrc('Phishing.Database', 'https://phish.co.za/latest/phishing-domains-ACTIVE.txt', { ms: 180000, json: false, max: 120e6 }, pdParse);
+  if (SRCERR['Phishing.Database']) pd = await fetchSrc('Phishing.Database', 'https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE.txt', { ms: 180000, json: false, max: 120e6 }, pdParse);
   if (pd) pd.d.forEach(d => addDom(dom, d, 'Phishing.Database'));
-  for (const [name, u] of [['URLhaus', 'https://urlhaus.abuse.ch/downloads/text_online/'], ['OpenPhish', 'https://openphish.com/feed.txt']]) {
+  for (const [name, u] of [['OpenPhish', 'https://openphish.com/feed.txt']]) {   /* URLhaus stopped free downloads (410 Gone) */
     const x = await fetchSrc(name, u, { ms: 45000, json: false }, b => { const d = lines(b).filter(v => /^https?:\/\//.test(v)); return { d, n: d.length }; });
     if (x) x.d.forEach(v => { url.add(v); try { addDom(dom, new URL(v).hostname, name); } catch { } });
   }
@@ -154,7 +156,7 @@ async function checkUrl(raw) {
   const [hit, gp, age, cert, page] = await Promise.all([
     Promise.resolve(listed(host)), goplusSite(x.href), net.isIP(host) ? null : rdapAge(dom), certOf(x.hostname), pageLook(x.href).catch(() => null)]);
   const urlHit = L.url.has(x.href) || L.url.has(x.href.replace(/\/$/, ''));
-  const srcs = new Set(String(hit || '').split(',').filter(Boolean)); if (urlHit) srcs.add('URLhaus/OpenPhish'); if (gp) srcs.add('GoPlus');
+  const srcs = new Set(String(hit || '').split(',').filter(Boolean)); if (urlHit) srcs.add('OpenPhish'); if (gp) srcs.add('GoPlus');
   if (srcs.size && !official) { score += 60 + 10 * (srcs.size - 1); add('lists', 'r', [...srcs].join('، ')); } else add('lists', 'g', '');
   if (net.isIP(host)) { score += 25; add('ip', 'r', host); }
   if (host.includes('xn--')) { score += 20; add('puny', 'a', host); }
@@ -306,7 +308,7 @@ export function handle(req, res) {
   const send = (code, body) => { if (res.headersSent) return; res.writeHead(code, cors(o)); res.end(JSON.stringify(body)); };
   const path = (req.url || '').split('?')[0], kind = (/^\/guard\/(url|addr|text|file)$/.exec(path) || [])[1];
   if (req.method === 'OPTIONS') { res.writeHead(204, cors(o)); return res.end(); }
-  if (path === '/guard/health' && req.method === 'GET') return send(200, { ok: true, v: 4, lists: L.n, src: L.src || {}, srcErr: SRCERR, listsAt: L.at ? new Date(L.at).toISOString() : null, ai: !!GEMINI, aiErr: AIERR || null, vt: !!VT });
+  if (path === '/guard/health' && req.method === 'GET') return send(200, { ok: true, v: 5, lists: L.n, src: L.src || {}, srcErr: SRCERR, listsAt: L.at ? new Date(L.at).toISOString() : null, ai: !!GEMINI, aiErr: AIERR || null, vt: !!VT });
   if (req.method === 'GET' && (path === '/guard/prefix' || path === '/guard/hit')) {   /* public list data for the extension: any origin */
     const pub = (code, body, age) => { res.writeHead(code, { 'access-control-allow-origin': '*', 'content-type': 'application/json', 'cache-control': `public, max-age=${age}`, 'x-content-type-options': 'nosniff' }); res.end(JSON.stringify(body)); };
     if (!L.pre) return pub(503, { error: 'lists not ready' }, 60);
@@ -344,6 +346,6 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   srv.listen(PORT, '0.0.0.0', () => console.log('scam checker on', PORT, 'ai', !!GEMINI, 'vt', !!VT));
   const refresh = () => loadLists().catch(e => console.error('lists', e.message));
   refresh(); setInterval(refresh, 6 * 3600e3).unref();
-  setInterval(() => { if (Object.keys(SRCERR).length) refresh(); }, 20 * 60e3).unref();   /* a list that failed is tried again after 20 minutes, not 6 hours */
+  let tries = 0; setInterval(() => { if (Object.keys(SRCERR).length && tries++ < 6) refresh(); else if (!Object.keys(SRCERR).length) tries = 0; }, 20 * 60e3).unref();   /* a list that failed is tried again after 20 minutes (6 times), not only every 6 hours */
   setInterval(() => { const now = Date.now(); for (const [k, v] of hits) if (!v.some(t => now - t < 3600e3)) hits.delete(k); }, 600e3).unref();
 }
