@@ -74,6 +74,7 @@
     card: ['توکن ecash', 'تۆکنی ecash', 'Ecash token'], card_from: ['از mint: {1}', 'لە mint: {1}', 'From mint: {1}'],
     card_get: ['دریافت در کیف', 'وەرگرتن لە جزدان', 'Receive to wallet'], card_on: ['برای دریافت، اول کیف پول را روشن کنید.', 'بۆ وەرگرتن، سەرەتا جزدانەکە هەڵبکە.', 'Switch the wallet on first to receive it.'],
     card_mine: ['توکنی که خودتان فرستادید', 'ئەو تۆکنەی خۆت ناردت', 'A token you sent'], card_done: ['✓ دریافت شد', '✓ وەرگیرا', '✓ Received'],
+    swept: ['بخشی از موجودی قبلاً جای دیگری خرج شده بود و از کیف برداشته شد؛ دوباره امتحان کنید.', 'بەشێک لە باڵانس پێشتر لە شوێنێکی تر خەرج کرابوو و لە جزدان لابرا؛ دووبارە هەوڵ بدە.', 'Part of the balance had already been spent elsewhere and was removed; try again.'],
     busy: ['صبر کنید…', 'چاوەڕێ بکە…', 'Please wait…'], net: ['mint پاسخ نداد. اتصال را بررسی کنید و دوباره امتحان کنید.', 'mint وەڵامی نەدایەوە. پەیوەندی بپشکنە و دووبارە هەوڵ بدە.', 'The mint did not answer. Check the connection and try again.'],
     close: ['بستن', 'داخستن', 'Close'], hist: ['تاریخچه', 'مێژوو', 'History'],
     h_in: ['دریافت', 'وەرگرتن', 'Received'], h_out: ['ارسال', 'ناردن', 'Sent'], h_lnin: ['واریز لایتنینگ', 'دانانی لایتنینگ', 'Lightning in'], h_lnout: ['پرداخت لایتنینگ', 'دانی لایتنینگ', 'Lightning out'], h_back: ['پس گرفته شد', 'وەرگیرایەوە', 'Taken back']
@@ -109,6 +110,14 @@
     if (!S.mints[mint]) { S.mints[mint] = { proofs: [], name: '' }; }
     var have = {}; S.mints[mint].proofs.forEach(function (p) { have[p.secret] = 1; });
     ps.map(plain).forEach(function (p) { if (okProof(p) && !have[p.secret]) { S.mints[mint].proofs.push(p); have[p.secret] = 1; } });
+  }
+  /* proofs this wallet still holds but the mint says were spent (another copy of a backup, an interrupted step) */
+  function sweep(mint) {
+    var ps = (S.mints[mint] || { proofs: [] }).proofs.slice(); if (!ps.length) { return Promise.resolve(0); }
+    return wal(mint).then(function (w) { return w.checkProofsStates(ps); }).then(function (st) {
+      var bad = ps.filter(function (p, i) { return st[i] && st[i].state === 'SPENT'; });
+      if (bad.length) { dropProofs(mint, bad); save(); } return sum(bad);
+    });
   }
   function dropProofs(mint, ps) { var gone = {}; ps.forEach(function (p) { gone[p.secret] = 1; }); S.mints[mint].proofs = S.mints[mint].proofs.filter(function (p) { return !gone[p.secret]; }); }
 
@@ -300,7 +309,10 @@
         var tok = X.getEncodedToken({ mint: mint, proofs: (r.send || []).map(plain), unit: UNIT }, { removeDleq: true });
         S.sent.push({ token: tok, mint: mint, a: n, t: Date.now() }); S.sent = S.sent.slice(-50); hist('out', n, mint); save();
         lastTok = tok; draw();
-      }, function () { note(T('net'), true); });
+      }, function (e) {
+        if (/spent|already/i.test(String(e && e.message || ''))) { sweep(mint).then(function () { draw(); note(T('swept'), true); }, function () { note(T('net'), true); }); return; }
+        note(T('net'), true);
+      });
     }));
     s.appendChild(out); if (lastTok) { showToken(out, lastTok); }
     var l = sec(T('ln_out')), inv = el('textarea', 'ch-win ch-wta'); inv.rows = 2; inv.dir = 'ltr'; inv.placeholder = T('inv_ph'); inv.setAttribute('aria-label', T('ln_out')); inv.spellcheck = false;
@@ -367,7 +379,10 @@
           });
         });
       });
-    }).catch(function () { note(T('net'), true); });
+    }).catch(function (e) {
+      if (/spent|already spent/i.test(String(e && e.message || ''))) { sweep(mint).then(function () { draw(); note(T('swept'), true); }, function () { note(T('net'), true); }); return; }
+      note(T('net'), true);
+    });
   }
 
   function drawBak() {
