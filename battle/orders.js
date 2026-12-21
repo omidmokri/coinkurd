@@ -44,7 +44,14 @@
         '<li><b>A futures sweep</b> (one market order that eats at least 4 levels and $100k): the <b>robot quick-reaction team</b> goes out.</li></ul>'
     }
   };
-  for (const l of ['fa', 'ckb', 'en']) { if (typeof I === 'undefined' || !I[l]) continue; Object.assign(I[l], G[l]); if (I[l].f) Object.assign(I[l].f, F[l]); }
+  /* the guide's "life on the front" line called the lorries, the radar and the patrol jet scenery only; now they also carry these events */
+  const LIFE = {
+    fa: ['فقط فضای جبهه‌اند و معنی بازاری ندارند؛ هیچ‌کدام شلیک نمی‌کنند.', 'در حالت عادی فقط فضای جبهه‌اند و شلیک نمی‌کنند؛ وقتی سفارش بزرگی در صرافی‌های دیگر پیدا یا برداشته می‌شود، همین‌ها خبرش را می‌آورند (بخش پایین‌تر).'],
+    ckb: ['تەنها کەشی بەرەکەن و واتای بازاڕییان نییە؛ هیچیان تەقە ناکەن.', 'لە بارودۆخی ئاساییدا تەنها کەشی بەرەکەن و تەقە ناکەن؛ کاتێک داواکارییەکی گەورە لە ئاڵوگۆڕەکانی تر دەردەکەوێت یان هەڵدەگیرێت، هەر ئەمانە هەواڵەکەی دەهێنن (بەشی خوارەوە).'],
+    en: ['are atmosphere only and stand for nothing in the market; none of them fires.', 'are atmosphere and never fire; when a large order appears or is pulled on another exchange, these are the ones that bring the news (see below).']
+  };
+  for (const l of ['fa', 'ckb', 'en']) { if (typeof I === 'undefined' || !I[l]) continue; Object.assign(I[l], G[l]); if (I[l].f) Object.assign(I[l].f, F[l]);
+    if (typeof I[l].pa === 'string') I[l].pa = I[l].pa.replace(LIFE[l][0], LIFE[l][1]); }
 
   /* ---------------- venues: each reads one book and returns [[price, qty], ...] for bids and asks ---------------- */
   const J = (u, o) => fetch(u, Object.assign({ cache: 'no-store' }, o)).then(r => r.ok ? r.json() : null).catch(() => null);
@@ -160,7 +167,7 @@
   }
   function boot() {
     if (typeof MKT === 'undefined' || typeof L === 'undefined') { setTimeout(boot, 1000); return; }
-    if (typeof T === 'function') document.querySelectorAll('[data-t="h2x"],[data-t="px"]').forEach(e => { const v = T(e.dataset.t); if (v) e.innerHTML = v; });   /* the page wrote its texts before these were added */
+    if (typeof T === 'function') document.querySelectorAll('[data-t="pa"],[data-t="h2x"],[data-t="px"]').forEach(e => { const v = T(e.dataset.t); if (v) e.innerHTML = v; });   /* the page wrote its texts before these were added */
     setInterval(() => { if (MKT !== st.mk) start(MKT); }, 1000);
     setInterval(drain, 333);
     window.EKXO = { state: () => ({ mk: st.mk && st.mk.k, W: st.W, cd: st.cd }), track, trade };   /* for the tests */

@@ -172,7 +172,7 @@
   function ic(n, cls) { return '<svg class="pm-ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || '') + '</svg>'; }
 
   /* Entekhab's own layers (outputs of the site's data; no indicator code ever reaches this page) */
-  var LAYERS = { posts: { src: '/data/impact.json' }, sigs: { src: '/data/signals.json' }, live: { src: '/data/live.json' }, news: { src: '/data/news.json' } };
+  var LAYERS = { posts: { src: '/data/impact.json' }, sigs: { src: '/data/signals.json' }, live: { src: '/data/live.json' }, news: { src: '/data/news.json' }, walls: { src: '' }, gex: { src: '' } };   /* walls: large orders, read and drawn by lworders.js; gex: options gamma levels, lwgex.js */
   var NEWSALIAS = { XAUT: 'GOLD', PAXG: 'GOLD' }, NEWSC = { regulation: '#a78bfa', security: '#ff5a4d', etf_institutional: '#38bdf8', onchain: '#2dd4bf', technical: '#9ca3af', news: '#f7931a' };
   function newsBase(sym) { var b = String(sym).replace(/_[A-Z]{3}$/, ''); return NEWSALIAS[b] || b; }
   function newsTitle(it) { var L = LANG; return (L === 'fa' && it.tfa) || (L === 'ckb' && it.tckb) || it.title; }
@@ -776,6 +776,7 @@
   var LCACHE = {};
   function layerData(id) {
     if (LCACHE[id]) return LCACHE[id];
+    if (!LAYERS[id].src) return Promise.resolve(null);   /* a layer that reads its own data (lworders.js) */
     return (LCACHE[id] = P.getJSON(LAYERS[id].src + '?v=' + Math.floor(Date.now() / 6e5)).catch(function () { delete LCACHE[id]; return null; }));
   }
 
@@ -2882,7 +2883,7 @@
       var mb0 = box.closest && box.closest('.pm-mbody'); if (mb0) mb0.scrollTop = 0;   /* a new search or group starts at the top of its list, as on TradingView */
       var q = inp.value.trim().toLowerCase(), all = I.ORDER_OVER.concat(I.ORDER_PANE, I.ORDER_COM, I.ORDER_CK, I.ORDER_PROF, I.ORDER_PAT, I.ORDER_SMC, Object.keys(LAYERS), I.ORDER_OURS || []);
       var mine = P.script ? P.script.list().map(function (x) { return x.id; }).filter(function (id) { return MYST.indexOf(id) < 0; }) : []; all = all.concat(mine);
-      var ids = q ? all : main === 'opt' ? [] : main === 'smc' ? I.ORDER_SMC : main === 'mine' ? mine : main === 'prof' ? I.ORDER_PROF : main === 'pat' ? I.ORDER_PAT : main === 'strat' ? [] : tab === 'over' ? I.ORDER_OVER : tab === 'pane' ? I.ORDER_PANE : tab === 'com' ? I.ORDER_COM : tab === 'ck' ? I.ORDER_CK : tab === 'ours' ? (I.ORDER_OURS || []) : Object.keys(LAYERS);
+      var ids = q ? all : main === 'opt' ? [] : main === 'smc' ? I.ORDER_SMC : main === 'mine' ? mine : main === 'prof' ? I.ORDER_PROF : main === 'pat' ? I.ORDER_PAT : main === 'strat' ? [] : tab === 'over' ? I.ORDER_OVER.concat(Object.keys(LAYERS).filter(function (k) { return !LAYERS[k].src; })) : tab === 'pane' ? I.ORDER_PANE : tab === 'com' ? I.ORDER_COM : tab === 'ck' ? I.ORDER_CK : tab === 'ours' ? (I.ORDER_OURS || []) : Object.keys(LAYERS);
       if (q) { var SC = {}; ids = ids.filter(function (id) { var v = fsScore(q, indIx(id)); if (v) SC[id] = v; return v > 0; }); ids = ids.map(function (id, i) { return [id, i]; }).sort(function (A, B) { return SC[B[0]] - SC[A[0]] || A[1] - B[1]; }).map(function (A) { return A[0]; }); }
       /* the community list (ind2.js) is long: a row of styles under its tab, each with how many it holds */
       var showSub = !q && main === 'ind' && tab === 'com' && !!I.COMCATS; subs.style.display = showSub ? '' : 'none';

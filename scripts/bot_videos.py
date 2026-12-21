@@ -29,6 +29,7 @@ import requests
 import bot_data as D
 import bot_feeds as F
 import bot_reel as R
+import sent_ledger as SL
 
 log = logging.getLogger("videos")
 
@@ -258,10 +259,16 @@ def post_draft(st, send_fn, admins):
     it = st["queue"][0]
     # our own card, never the source's advert picture; the text is the caption, so the draft is one whole post
     body = html.escape(_fit(it["fa"], CAP), quote=False) + "\n\n" + SIG
+    if SL.seen(DRAFTS_CHAT, "", body):          # already in the channel (a lost state save): never twice
+        log.info("draft %s already in the channel; not posted again", it.get("id"))
+        st["queue"].pop(0)
+        return True
     img = F.own_card(it)
     if not img:
         log.info("draft %s has no picture; posting it as text", it.get("id"))
     r = send_fn(DRAFTS_CHAT, body, photo=img)
+    if r.get("ok"):
+        SL.mark(DRAFTS_CHAT, "", body)
     if not r.get("ok"):
         it["tries"] = it.get("tries", 0) + 1
         log.warning("draft %s not posted (%s), try %s", it.get("id"), r.get("description"), it["tries"])

@@ -23,6 +23,7 @@ from bs4 import BeautifulSoup
 
 import ai
 import bot_iran as IR
+import sent_ledger as SL
 
 log = logging.getLogger("feeds")
 
@@ -515,8 +516,13 @@ def publish(s, f, topics, group_id, send_fn):
             for lang in langs:
                 th = topics.get(f"{kind}:{lang}") or topics.get(kind)
                 if it.get(lang) and th and lang not in it.get("sent", []):
+                    if SL.seen(group_id, th, it[lang]):     # already in this topic (a lost state save): never twice
+                        log.info("feed %s/%s already in topic %s; not posted again", it["id"], lang, th)
+                        it.setdefault("sent", []).append(lang)
+                        continue
                     r = send_fn(group_id, it[lang], None, message_thread_id=th, plain=True, photo=picture(it, lang))
                     if r.get("ok"):
+                        SL.mark(group_id, th, it[lang])
                         it.setdefault("sent", []).append(lang)
                         it.setdefault("msgs", []).append(r["result"]["message_id"])
                     else:

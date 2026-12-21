@@ -1,0 +1,754 @@
+{
+ "slug": "2026-12-21-trading-volatility-feedback-and-post-correction-index-rallies",
+ "date": "2026-12-21",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-21T09:17:24+00:00",
+ "cat": "indices",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 7301.33,
+   "chg_1d": 1.46,
+   "chg_1w": 3.33,
+   "chg_1m": -0.3,
+   "chg_1y": 8.63,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 27826.76,
+   "chg_1d": 1.53,
+   "chg_1w": 5.75,
+   "chg_1m": 2.62,
+   "chg_1y": 12.9,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-18",
+   "close": 17.39,
+   "chg_1d": -14.67,
+   "chg_1w": -25.2,
+   "chg_1m": -38.85,
+   "chg_1y": 23.51,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [
+     3,
+     6
+    ],
+    [
+     15
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [],
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    [
+     6,
+     7
+    ],
+    [
+     8
+    ],
+    [
+     10
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [
+    1
+   ],
+   [
+    8
+   ],
+   [
+    15
+   ]
+  ],
+  "mistakes": [
+   [
+    6,
+    7
+   ],
+   [
+    8
+   ]
+  ],
+  "terms": [
+   [
+    9,
+    10
+   ],
+   [
+    15
+   ],
+   [
+    3,
+    12
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [
+     {
+      "expr": "7301.33 ÷ (1 + 3.33 ÷ 100)",
+      "result": "7066.03",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading Volatility Feedback and Post Correction Index Rallies",
+   "dek": "Examine how falling market volatility drives aggressive equity rebounds and how quantitative traders position for rapid mean reversion using option pricing mechanics.",
+   "sections": [
+    {
+     "h": "Current market context: VIX collapse and the index breakout",
+     "t": [
+      "Market breadth and price action at the conclusion of the trading week ending December 18, 2026, demonstrated a decisive shift across major US equity benchmarks. The S&P 500 closed at 7301.33 points on 2026-12-18, registering a single day gain of 1.46 percent and a one week advance of 3.33 percent, offsetting minor monthly contraction of 0.3 percent while sustaining an impressive one year gain of 8.63 percent.",
+      "Concurrently, the Nasdaq 100 exhibited even stronger momentum, closing at 27826.76 points on 2026-12-18. This represented a 1.53 percent daily increase, a robust 5.75 percent weekly surge, a 2.62 percent monthly expansion, and a 12.9 percent annualized gain.",
+      "The primary catalyst underpinning this explosive equity rebound was a severe contraction in market fear gauges. The Volatility Index (VIX) collapsed to close at 17.39 points on 2026-12-18, plunging 14.67 percent in a single session and collapsing by 25.2 percent over the course of the week, alongside a 38.85 percent monthly drawdown, despite maintaining a 23.51 percent gain over the trailing one year period.",
+      "Financial media commentary captured the polarized sentiment surrounding this swift recovery. CNBC Markets reported that signs of market resilience are ubiquitous, urging participants to ignore technical distractions such as death crosses. Conversely, MarketWatch questioned whether stocks could pull off an unprecedented Christmas miracle not witnessed in eighteen years, while simultaneously highlighting that surging out of correction territory might present hidden dangers for bullish market participants and pointing to bond market indicators suggesting underlying selloff pressures remain active.",
+      "Against this backdrop, macroeconomic policy expectations reflected in prediction markets remain tightly bound to central bank rate trajectories. Market implied probabilities for the upcoming meeting on 2027-01-27 price an 82.4 percent chance for a 25 basis point hike, a 15.1 percent probability of a hold, and a 1.5 percent chance of a hike exceeding 25 basis points. Furthermore, for the 2027-03-17 meeting, market pricing indicates a 59.3 percent probability of a 25 basis point hike, a 34.8 percent chance of a hold, and a 3.9 percent probability of a 25 basis point cut."
+     ]
+    },
+    {
+     "h": "The volatility feedback effect: theory and mechanics",
+     "t": [
+      "Academic investigations into return variance and volatility forecasting have formalized these interactions. Research published in the Journal of Futures Markets in 2021 analyzing international stock indices demonstrated that forecasting accuracy improves significantly when heterogeneous autoregressive models incorporate implied volatility, overnight returns, and the leverage effect.",
+      "Furthermore, asymmetric volatility frameworks examined in empirical studies, such as research published in the International Journal of Business and Management in 2011 utilizing EGARCH and TGARCH models, establish that negative innovations and bad news exert a substantially greater impact on return volatility than positive innovations. This leverage asymmetry dictates that market panics generate extreme variance expansions, whereas recoveries experience steady volatility suppression.",
+      "When the VIX experiences a precipitous weekly collapse—such as the 25.2 percent reduction recorded on 2026-12-18—delta hedging desks and volatility managed funds are mechanically forced to unwind short equity or long volatility protection structures. This structural unwinding acts as fuel for aggressive index breakouts, trapping uninformed bearish participants."
+     ]
+    },
+    {
+     "h": "What academic research says on volatility dynamics",
+     "t": [
+      "Historical option pricing theory provides the foundational mathematics for understanding how volatility shocks transmit across derivatives and cash markets. In the landmark paper published in the Journal of Political Economy in 1973, Black and co-authors derived theoretical option valuation formulas, proving that absence of arbitrage across related securities governs the structural pricing of common stocks, corporate bonds, and warrants.",
+      "Expanding upon extreme market distress, research published in the Review of Financial Studies in 1990 analyzed daily stock return volatility from 1885 through 1988, documenting that the October 1987 crash generated unprecedented single day percentage shifts. The study confirmed through call option implied volatilities and futures estimates that while volatility spiked dramatically during the crash, it reverted to normal baseline levels much faster than historical precedent predicted.",
+      "Additional empirical research published in the Journal of Financial and Quantitative Analysis in 1999 investigated structural variance shifts across emerging equity markets using an iterated cumulative sums of squares algorithm, identifying both local economic events and global shocks that trigger sudden alterations in return variance.",
+      "Cross asset contagion has also been rigorously explored. Research published in Sustainability in 2020 analyzed volatility spillovers between equity and green bond markets, confirming that while green bond markets display asymmetric volatility properties, their sensitivity to positive return shocks differentiates them structurally from traditional equities."
+     ]
+    },
+    {
+     "h": "How to apply it this week: trading options skew and gamma squeezes",
+     "t": [
+      "Professional traders exploit post correction index recoveries by monitoring shifts in option implied volatility skews and dealer gamma positioning. When indices surge out of correction zones alongside a collapsing VIX, out-of-the-money put options suffer severe implied volatility crushing, rendering downside protection significantly cheaper to adjust or exit.",
+      "To navigate these rapid mean-reverting phases without exposing capital to unhedged directional risks, quantitative practitioners implement delta-neutral portfolio architectures. According to standard financial definitions, a delta-neutral portfolio contains related financial securities in which positive and negative delta components offset one another, ensuring the aggregate portfolio value remains relatively insensitive to minor fluctuations in the underlying asset.",
+      "Such environments feature the normalization of the volatility term structure following a VIX collapse."
+     ]
+    },
+    {
+     "h": "Worked example: calculating implied volatility drops on S&P 500 options",
+     "t": [
+      "To evaluate the practical impact of a VIX contraction on option pricing and risk parameters, traders compute baseline percentage adjustments from recent market data. On 2026-12-18, the VIX closed at 17.39 after experiencing a one week change of -25.2 percent.",
+      "We can determine the baseline risk allocation in fiat currency units before entering volatility-adjusted index positions.",
+      "Next, to evaluate the index recovery scale, we reference the S&P 500 daily close of 7301.33 on 2026-12-18 and its one week percentage change of 3.33 percent. We can compute the estimated prior week index reference level to measure the correction rebound magnitude.",
+      "Dividing the current S&P 500 close of 7301.33 by the growth factor derived from the one week percentage change of 3.33 percent yields the estimated prior reference index level."
+     ]
+    },
+    {
+     "h": "Risks, leverage traps, and common mistakes",
+     "t": [
+      "Trading post-correction index rallies driven by volatility feedback loops exposes market participants to severe traps, particularly when chasing superficial breakouts without contextual confirmation. MarketWatch emphasized that surging out of correction territory can generate misleading signals that trap aggressive bulls, while bond-market indicators suggest lingering selloff risks persist.",
+      "Furthermore, macroeconomic headwinds from anticipated interest rate paths can abruptly invalidate momentum rallies.",
+      "Ignoring the asymmetric nature of volatility—where negative return shocks trigger disproportionately violent variance expansions compared to positive innovations—frequently leads to catastrophic drawdowns when leveraged long positions encounter sudden trend reversals."
+     ]
+    }
+   ],
+   "checklist": [
+    "Track VIX daily and weekly percentage changes, such as the 25.2 percent weekly compression.",
+    "Verify index closing data like the S&P 500 close of 7301.33.",
+    "Monitor federal funds target range expectations and meeting probabilities from prediction markets.",
+    "A delta-neutral portfolio contains options and underlying securities such that positive and negative delta components offset, resulting in the portfolio's value being relatively insensitive to changes in the value of the underlying security."
+   ],
+   "mistakes": [
+    "Stocks just surged out of correction territory, while bond-market indicators suggest the selloff has further to go.",
+    "Disregarding macroeconomic rate hike probabilities, such as the expected fed funds target adjustments for early 2027."
+   ],
+   "terms": [
+    [
+     "Volatility feedback effect",
+     "The leverage effect implies that negative news has a greater impact on volatility than positive news."
+    ],
+    [
+     "Delta neutral",
+     "A portfolio state where positive and negative delta components offset, making the portfolio value insensitive to small price movements in the underlying asset."
+    ],
+    [
+     "Implied volatility",
+     "Implied volatilities derived from call option prices."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "بازخوردهای نوسان معاملاتی و جهش‌های شاخص پس از اصلاح",
+   "dek": "بررسی اینکه چگونه کاهش نوسانات بازار باعث بازبرگشت‌های تهاجمی سهام می‌شود و معامله‌گران کمی چگونه با استفاده از مکانیک قیمت‌گذاری اختیار معامله برای بازگشت سریع به میانگین موقعیت‌گیری می‌کنند.",
+   "sections": [
+    {
+     "h": "محیط کنونی بازار: فروپاشی VIX و شکست مقاومت شاخص",
+     "t": [
+      "پهنای بازار و پرایس اکشن در پایان هفته معاملاتی منتهی به ۱۸ دسامبر ۲۰۲۶، تغییر قاطعی را در سراسر بنچمارک‌های اصلی سهام ایالات متحده نشان داد. شاخص S&P 500 در تاریخ 2026-12-18 در سطح ۷۳۰۱.۳۳ واحد بسته شد و سود تک روزه ۱.۴۶ درصد و رشد یک هفته‌ای ۳.۳۳ درصد را ثبت کرد که افت جزئی ماهانه ۰.۳ درصد را جبران کرده و در عین حال سود چشمگیر یک ساله ۸.۶۳ درصد را حفظ نمود.",
+      "همزمان، شاخص Nasdaq 100 مومنتوم حتی قوی‌تری را به نمایش گذاشت و در تاریخ 2026-12-18 در سطح ۲۷۸۲۶.۷۶ واحد بسته شد. این نشان‌دهنده افزایش روزانه ۱.۵۳ درصد، جهش هفتگی قوی ۵.۷۵ درصد، گسترش ماهانه ۲.۶۲ درصد و سود سالانه ۱۲.۹ درصد بود.",
+      "کاتالیزور اصلی زیربنای این بازبرگشت انفجاری سهام، انقباض شدید در معیارهای ترس بازار بود. شاخص نوسان (VIX) سقوط کرد و در تاریخ 2026-12-18 در سطح ۱۷.۳۹ واحد بسته شد و ۱۴.۶۷ درصد در یک جلسه نزول کرد و در طول هفته ۲۵.۲ درصد سقوط نمود، در کنار افت ماهانه ۳۸.۸۵ درصد، علیرغم حفظ سود ۲۳.۵۱ درصدی نسبت به دوره یک ساله گذشته.",
+      "تفسیر رسانه‌های مالی احساسات دو قطبی پیرامون این بهبودی سریع را به تصویر کشید. CNBC Markets گزارش داد که نشانه‌های انعطاف‌پذیری بازار همه‌جا حاضر است و از فعالان خواست تا حواس‌پرتی‌های فنی مانند مرگ تقاطع‌ها (death crosses) را نادیده بگیرند. برعکس، MarketWatch زیر سوال برد که آیا سهام می‌تواند یک معجزه کریسمس بی‌سابقه که در هجده سال گذشته دیده نشده است را به سرانجام برساند، در حالی که همزمان تأکید کرد که جهش از قلمرو اصلاحی ممکن است خطرات پنهانی را برای فعالان صعودی بازار ایجاد کند و به شاخص‌های بازار اوراق قرضه اشاره کرد که نشان می‌دهد فشارهای فروش زیرen ماندگار فعال باقی می‌مانند.",
+      "در پس‌زمینه این شرایط، انتظارات سیاست کلان اقتصادی منعکس‌شده در بازارهای پیش‌بینی همچنان به شدت به مسیرهای نرخ بانک مرکزی گره خورده‌اند. احتمالات ضمنی بازار برای جلسه آتی در تاریخ 2027-01-27 قیمت‌گذاری ۸۲.۴ درصدی برای افزایش ۲۵ واحد پایه، احتمال ۱۵.۱ درصدی برای ثبات، و احتمال ۱.۵ درصدی برای افزایش بیش از ۲۵ واحد پایه را نشان می‌دهد. علاوه بر این، برای جلسه 2027-03-17، قیمت‌گذاری بازار نشان‌دهنده احتمال ۵۹.۳ درصدی برای افزایش ۲۵ واحد پایه، احتمال ۳۴.۸ درصدی برای ثبات، و احتمال ۳.۹ درصدی برای کاهش ۲۵ واحد پایه است."
+     ]
+    },
+    {
+     "h": "اثر بازخورد نوسان: نظریه و مکانیک",
+     "t": [
+      "بررسی‌های آکادمیک در مورد واریانس بازده و پیش‌بینی نوسانات، این تعاملات را فرموله کرده‌اند. تحقیقات منتشر شده در Journal of Futures Markets در سال ۲۰۲۱ که شاخص‌های سهام بین‌المللی را تحلیل می‌کند، نشان داد که دقت پیش‌بینی زمانی به طور قابل توجهی بهبود می‌یابد که مدل‌های خودرگرسیون ناهمگن شامل نوسان ضمنی، بازده شبانه و اثر اهرمی باشند.",
+      "علاوه بر این، چارچوب‌های نوسان نامتقارن بررسی‌شده در مطالعات تجربی، مانند تحقیقات منتشر شده در International Journal of Business and Management در سال ۲۰۱۱ با استفاده از مدل‌های EGARCH و TGARCH، اثبات می‌کنند که نوآوری‌های منفی و اخبار بد تأثیر به‌مراتب بیشتری بر نوسان بازده نسبت به نوآوری‌های مثبت دارند. این نامتقارنی اهرمی دیکته می‌کند که هراس‌های بازار انبساط واریانس شدیدی ایجاد می‌کنند، در حالی که بهبودها سرکوب نوسان پایدار را تجربه می‌کنند.",
+      "هنگامی که VIX فروپاشی هفتگی سریعی را تجربه می‌کند - مانند کاهش ۲۵.۲ درصدی ثبت‌شده در تاریخ 2026-12-18 - میزهای دلتا هجینگ و صندوق‌های مدیریت‌شده با نوسان به طور مکانیکی مجبور به باز کردن ساختارهای حفاظتی سهام شورت یا نوسان لانگ می‌شوند. این باز شدن ساختاری به عنوان سوختی برای شکست‌های تهاجمی شاخص عمل می‌کند و شرکت‌کنندگان نزولی ناآگاه را به دام می‌اندازد."
+     ]
+    },
+    {
+     "h": "تحقیقات آکادمیک درباره پویایی‌های نوسان چه می‌گویند",
+     "t": [
+      "نئوری قیمت‌گذاری اختیار معامله تاریخی، ریاضیات پایه‌ای را برای درک نحوه انتقال شوک‌های نوسانی در بازارهای مشتقات و نقدی فراهم می‌کند. در مقاله برجسته‌ای که در Journal of Political Economy در سال ۱۹۷۳ منتشر شد، بل و همکاران فرمول‌های نظری ارزش‌گذاری اختیار معامله را مشتق کردند و ثابت کردند که عدم آربیتراژ در اوراق بهادار مرتبط، قیمت‌گذاری ساختاری سهام عادی، اوراق مشارکت شرکتی و گواهی‌های اختیار خرید و فروش را هدایت می‌کند.",
+      "با گسترش موضوع بر روی تنش شدید بازار، تحقیقی که در Review of Financial Studies در سال ۱۹۹۰ منتشر شد، نوسان بازده روزانه سهام را از سال ۱۸۸۵ تا ۱۹۸۸ تحلیل کرد و مستند ساخت که سقوط اکتبر ۱۹۸۷ تغییرات درصدی تک روزه بی‌سابقه‌ای را ایجاد کرده است. این مطالعه از طریق نوسانات ضمنی اختیار خرید و برآوردهای معاملات آتی تأیید کرد که اگرچه نوسان در طول سقوط به شدت اوج گرفت، اما بسیار سریع‌تر از آنچه سابقه تاریخی پیش‌بینی کرده بود، به سطح پایه طبیعی بازگشت.",
+      "تحقیقات تجربی اضافی منتشر شده در Journal of Financial and Quantitative Analysis در سال ۱۹۹۹، تغییرات واریانس ساختاری را در بازارهای نوظهور سهام با استفاده از الگوریتم مجموعه‌های تکراری تجمعی مربعات بررسی کرد و هم رویدادهای اقتصادی محلی و هم شوک‌های جهانی را که باعث تغییرات ناگهانی در واریانس بازده می‌شوند، شناسایی کرد.",
+      "سرایت بین دارایی‌ها نیز به شدت مورد بررسی قرار گرفته است. تحقیقی که در Sustainability در سال ۲۰۲۰ منتشر شد، سرریزهای نوسان بین بازارهای سهام و اوراق قرضه سبز را تحلیل کرد و تأیید کرد که اگرچه بازارهای اوراق قرضه سبز ویژگی‌های نوسان نامتقارن را نشان می‌دهند، اما حساسیت آن‌ها به شوک‌های بازده مثبت، آنها را به طور ساختاری از سهام سنتی متمایز می‌کند."
+     ]
+    },
+    {
+     "h": "چگونه این هفته آن را اعمال کنیم: معامله اسکوی اختیار معامله و فشارهای گاما",
+     "t": [
+      "معامله‌گران حرفه‌ای با نظارت بر تغییرات در اسکوی نوسان ضمنی اختیار معامله و موقعیت‌گیری گامای بازارگردان، از بهبودهای شاخص پس از اصلاح بهره‌برداری می‌کنند. هنگامی که شاخص‌ها در کنار سقوط VIX از مناطق اصلاحی جهش می‌کنند، گزینه‌های فروش خارج از پول (out-of-the-money) متحمل خرد شدن شدید نوسان ضمنی می‌شوند و حفاظت در برابر نزول را به طور قابل توجهی ارزان‌تر می‌کنند تا تنظیم یا خارج شوند.",
+      "برای هدایت این فازهای سریع بازگشت به میانگین بدون قرار دادن سرمایه در معرض خطرات جهت‌دار بدون پوشش، فعالان کمی معماری‌های پورتفوی دلتا-نوتریل را پیاده‌سازی می‌کنند. طبق تعاریف استاندارد مالی، یک پورتفوی دلتا-نوتریل شامل اوراق بهادار مالی مرتبط است که در آن مؤلفه‌های دلتا مثبت و منفی یکدیگر را خنثی می‌کنند و تضمین می‌کنند که ارزش کل پورتفوی نسبت به نوسانات جزئی در دارایی پایه نسبتاً غیرحساس باقی بماند.",
+      "چنین محیط‌هایی ویژگی عادی‌سازی ساختار زمانی نوسان را به دنبال فروپاشی VIX به نمایش می‌گذارند."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: محاسبه افت نوسان ضمنی در اختیار معامله‌های S&P 500",
+     "t": [
+      "برای ارزیابی تأثیر عملی انقباض VIX بر قیمت‌گذاری اختیار معامله و پارامترهای ریسک، معامله‌گران تنظیمات درصدی پایه را از داده‌های اخیر بازار محاسبه می‌کنند. در تاریخ 2026-12-18، VIX پس از تجربه تغییر یک هفته‌ای -۲۵.۲ درصدی، در سطح ۱۷.۳۹ بسته شد.",
+      "ما می‌توانیم تخصیص ریسک پایه را در واحدهای ارز فیات قبل از ورود به موقعیت‌های شاخص تعدیل‌شده با نوسان تعیین کنیم.",
+      "در مرحله بعد، برای ارزیابی مقیاس بهبود شاخص، به بسته شدن روزانه S&P 500 در سطح ۷۳۰۱.۳۳ در تاریخ 2026-12-18 و تغییر درصدی یک هفته‌ای ۳.۳۳ درصدی آن استناد می‌کنیم. ما می‌توانیم سطح مرجع شاخص تخمینی هفته قبل را برای اندازه‌گیری بزرگی بازبرگشت اصلاحی محاسبه کنیم.",
+      "تقسیم کردن بسته شدن فعلی S&P 500 یعنی ۷۳۰۱.۳۳ بر عامل رشد مشتق شده از تغییر درصدی یک هفته‌ای ۳.۳۳ درصد، سطح مرجع تخمینی شاخص قبلی را به دست می‌دهد."
+     ]
+    },
+    {
+     "h": "خطرات، تله‌های اهرمی و اشتباهات رایج",
+     "t": [
+      "معامله جهش‌های شاخص پس از اصلاح که توسط حلقه‌های بازخورد نوسان هدایت می‌شوند، شرکت‌کنندگان در بازار را در معرض تله‌های شدیدی قرار می‌دهد، به‌ویژه هنگام تعقیب شکست‌های سطحی بدون تأیید زمینه‌ای. MarketWatch تأکید کرد که جهش از قلمرو اصلاحی می‌تواند سیگنال‌های گمراه کننده‌ای ایجاد کند که صعودی‌های تهاجمی را به دام بیندازد، در حالی که شاخص‌های بازار اوراق قرضه نشان می‌دهند که خطرات فروش باقی‌مانده پابرجاست.",
+      "علاوه بر این، بادهای مخالف کلان اقتصادی از مسیرهای نرخ بهره پیش‌بینی شده می‌تواند به طور ناگهانی رالی‌های مومنتوم را نامعتبر کند.",
+      "نادیده گرفتن ماهیت نامتقارن نوسان - جایی که شوک‌های بازده منفی باعث انبساط واریانس به طور نامتناسب خشنی در مقایسه با نوآوری‌های مثبت می‌شوند - اغلب هنگامی که موقعیت‌های لانگ اهرمی با معکوس شدن ناگهانی روند مواجه می‌شوند، به افت‌های فاجعه‌باری منجر می‌شود."
+     ]
+    }
+   ],
+   "checklist": [
+    "Track VIX daily and weekly percentage changes, such as the 25.2 percent weekly compression.",
+    "Verify index closing data like the S&P 500 close of 7301.33.",
+    "Monitor federal funds target range expectations and meeting probabilities from prediction markets.",
+    "A delta-neutral portfolio contains options and underlying securities such that positive and negative delta components offset, resulting in the portfolio's value being relatively insensitive to changes in the value of the underlying security."
+   ],
+   "mistakes": [
+    "Stocks just surged out of correction territory, while bond-market indicators suggest the selloff has further to go.",
+    "Disregarding macroeconomic rate hike probabilities, such as the expected fed funds target adjustments for early 2027."
+   ],
+   "terms": [
+    [
+     "Volatility feedback effect",
+     "اثر اهرمی دلالت بر این دارد که اخبار منفی تأثیر بیشتری بر نوسان نسبت به اخبار مثبت دارند."
+    ],
+    [
+     "Delta neutral",
+     "حالت پورتفویی که در آن مؤلفه‌های دلتا مثبت و منفی یکدیگر را خنثی می‌کنند و ارزش پورتفو را نسبت به حرکات قیمتی کوچک در دارایی پایه غیرحساس می‌سازند."
+    ],
+    [
+     "Implied volatility",
+     "نوسانات ضمنی مشتق شده از قیمت‌های اختیار خرید."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پەرەسەندنی پێدراکەی گۆڕاوەیی بازرگانی و بەرزبوونەوەی پێنوێنی دوای چاکسازی",
+   "dek": "لێکۆڵینەوە لەوەی کە چۆن دابەزینی گۆڕاوەیی بازاڕ دەبێتە هۆی گەڕانەوەی توندوتیژی پشکەکان و چۆن بازرگانە چەندایەتییەکان شوێن دەگرن بۆ گەڕانەوەی خێرای ناوەند بە بەکارهێنانی میکانیکەکانی نرخدان بە بژاردەکان.",
+   "sections": [
+    {
+     "h": "بارودۆخی ئێستای بازاڕ: داڕمانی VIX و تێپەڕاندنی پێنوێنەکە",
+     "t": [
+      "پانی بازاڕ و جووڵەی نرخ لە کۆتایی هەفتەی بازرگانی کە لە ١٨ی کانوونی یەکەمی ٢٠٢٦ کۆتایی هات، گۆڕانێکی یەکلاکەرەوەی لە سەرجەم پێوەرە سەرەکییەکانی پشکی ئەمریکیدا نیشان دا. پێنوێنی SPX لە ١٨ی کانوونی یەکەمی ٢٠٢٦ لەسەر ٧٣٠١.٣٣ خاڵ داخرا، کە قازانجێکی یەک ڕۆژی بە ڕێژەی ١.٤٦ سەددی و پێشکەوتنی یەک هەفتەی بە ڕێژەی ٣.٣٣ سەددی تۆمار کرد، و قەرەبووی کەمبوونەوەی مانگانەی بچووکی بە ڕێژەی ٠.٣ سەددی کردەوە لە هەمان کاتدا پارێزگاری لە قازانجێکی یەک ساڵەی سەرنجڕاکێشی ٨.٦٣ سەددی کرد.",
+      "لە هەمان کاتدا، Nasdaq 100 مۆمێنتۆمێکی بەهێزتر پیشان دا، و لە ١٨ی کانوونی یەکەمی ٢٠٢٦ لەسەر ٢٧٨٢٦.٧٦ خاڵ داخرا. ئەمە نوێنەرایەتی بەرزبوونەوەیەکی ڕۆژانەی بە ڕێژەی ١.٥٣ سەددی، بەرزبوونەوەیەکی هەفتانەی بەهێزی بە ڕێژەی ٥.٧٥ سەددی، فراوانبوونێکی مانگانەی بە ڕێژەی ٢.٦٢ سەددی، و قازانجێکی ساڵانەی بە ڕێژەی ١٢.٩ سەددی دەکرد.",
+      "هاندەری سەرەکی لە پشت ئەم گەڕانەوە تەقینەوەییەی پشکەکانەوە بریتی بوو لە گرژبوونێکی توند لە پێوەرەکانی ترس لە بازاڕدا. پێنوێنی گۆڕاوەیی (VIX) داڕما بۆ ئەوەی لە ١٨ی کانوونی یەکەمی ٢٠٢٦ لەسەر ١٧.٣٩ خاڵ داخەرێت، و لە یەک دانیشتندا ١٤.٦٧ سەددی دابەزی و لە ماوەی هەفتەکەدا بە ڕێژەی ٢٥.٢ سەددی داڕما، لە پاڵ دابەزینێکی مانگانە بە ڕێژەی ٣٨.٨٥ سەددی، سەرەڕای پارێزگاریکردن لە قازانجێکی ٢٣.٥١ سەددی لە ماوەی ماوەی پێشووی یەک ساڵدا.",
+      "لێدوانی دەزگاکانی راگەیاندنی دارایی هەستی جەمسەرگیری دەوروبەری ئەم چاکبوونەوە خێرایەیان گرتە خۆ. CNBC Markets ڕاگەیاند کە نیشانەکانی خۆڕاگری بازاڕ لە هەموو شوێنێکدا هەن، و داوا لە بەشداربووان دەکات سەیری سەرنجڕاکێشانە تەکنیکییەکان وەک خاچەکانی مردن نەکەن. لە بەرامبەردا، MarketWatch پرسیاری ئەوەی کرد کە ئایا پشکەکان دەتوانن معجیزەیەکی کریسمس پێشینە نەبینراو لە ماوەی هەژدە ساڵدا ئەنجام بدەن، لە هەمان کاتدا جەخت لەوە دەکاتەوە کە بەرزبوونەوە لە ناوچەی چاکسازی دەقەدەقە ڕەنگە مەترسی شاردراوە بۆ بەشداربووانی بازاڕی بەرزخواز دروست بکات و ئاماژە بە نیشانەکانی بازاڕی قەرز دەکات کە پێشنیاری ئەوە دەکەن گوشارەکانی فرۆشتن هێشتا چالاکن.",
+      "لە بەرامبەر ئەم پاشبنەمایەدا، چاوەڕوانییەی سیاسەتی ئابووری گەورە کە لە بازاڕەکانی پێشبینیدا ڕەنگدانەوەیان هەوە، بە توندی بە ڕێڕەوی سوودی بانکی مرکزییەوە بەستراونەتەوە. ئەگەرەکانی خەمڵێنراوی بازاڕ بۆ کۆبوونەوەی داهاتوو لە ٢٠٢٧-٠١-٢٧ ئەگەرێکی ٨٢.٤ سەددی بۆ بەرزکردنەوەی ٢٥ خاڵی بنەڕەتی، ئەگەرێکی ١٥.١ سەددی بۆ مانەوە لەسەر دۆخی ئێستا، و ئەگەرێکی ١.٥ سەددی بۆ بەرزکردنەوەیەک کە لە ٢٥ خاڵی بنەڕەتی تێپەڕێت دەخەنە روو. زیاتر لەوەش، بۆ کۆبوونەوەی ٢٠٢٧-٠٣-١٧، نرخنانی بازاڕ ئەگەرێکی ٥٩.٣ سەددی بۆ بەرزکردنەوەی ٢٥ خاڵی بنەڕەتی، ئەگەرێکی ٣٤.٨ سەددی بۆ مانەوە لەسەر دۆخی ئێستا، و ئەگەرێکی ٣.٩ سەددی بۆ کەمکردنەوەی ٢٥ خاڵی بنەڕەتی نیشان دەدات."
+     ]
+    },
+    {
+     "h": "کاریگەری پێدراکەی گۆڕاوەیی: تئۆری و میکانیک",
+     "t": [
+      "لێکۆڵینەوە ئەکادیمییەکان لەسەر گۆڕاوەیی گەڕانەوە و پێشبینیکردنی گۆڕاوەیی ئەم کارلێکانەیان ڕێکخستووە. توێژینەوەی بڵاوکراوە لە Journal of Futures Markets لە ساڵی ٢٠٢١ کە شیکاری بۆ پێنوێنەکانی پشکی نێودەوڵەتی کردووە نیشانی داوە کە ڕاستی پێشبینیکردن کاتێک بە شێوەیەکی بەرچاو باشتر دەبێت کە مۆدێلە ئۆتۆڕەگرەسێڤە هەمەجۆرەکان گۆڕاوەیی شاراوە، گەڕانەوەی شەوانە، و کاریگەری لێڤەرەج لەخۆ بگرن.",
+      "جگە لەوەش، چوارچێوەکانی گۆڕاوەیی لایەنگیرانەی کە لە توێژینەوە ئەزموونییەکاندا لێکۆڵینەوەیان لەسەر کراوە، وەک توێژینەوەی بڵاوکراوە لە International Journal of Business and Management لە ساڵی ٢٠١١ بە بەکارهێنانی مۆدێلەکانی EGARCH و TGARCH، دەسەلمێنن کە داهێنانە نەرێنییەکان و هەواڵە خراپەکان کاریگەرییەکی زۆر گەورەتر لەسەر گۆڕاوەیی گەڕانەوە دەخەنە سەر بەراورد بە داهێنانە ئەرێنییەکان. ئەم لایەنگرییە لێڤەرەجە فەرمان دەکات کە پەتای بازاڕ فراوانبوونی توندی بڕ دروست بکات، لە کاتێکدا چاکبوونەوەکان سەرکوتکردنی گۆڕاوەیی جێگیر ئەزموون دەکەن.",
+      "کاتێک VIX داڕمانێکی هەفتانەی تیژ ئەزموون دەکات - وەک کەمبوونەوەی ٢٥.٢ سەددی کە لە ١٨ی کانوونی یەکەمی ٢٠٢٦ تۆمار کراوە - دێسکەکانی دێڵتا هەدجینگ و سندوقە بەڕێوەبراوەکانی گۆڕاوەیی بە شێوەیەکی میکانیکی ناچار دەبن پێکهاتەکانی پاراستنی کورتی پشکی یان درێژی گۆڕاوەیی هەڵبوەشێننەوە. ئەم هەڵوەشاندنەوە پێکهاتەییە وەک سووتەمەنی بۆ دەرچوونی توندی پێنوێنەکە کار دەکات، و بەشداربووە بێئاگاکانی بەرەوژێر لە تەڵەدا دەهێڵێتەوە."
+     ]
+    },
+    {
+     "h": "توێژینەوەی ئەکادیمی چی لەسەر دینامیکی گۆڕاوەیی دەڵێت",
+     "t": [
+      "تئۆری نرخدانی بژاردەی مێژوویی ریاضیاتی بنەڕەتی بۆ تێگەیشتنی ئەوە دابین دەکات کە چۆن شۆکەکانی گۆڕاوەیی بەسەر بازاڕەکانی دەرهاتەکان و کاشدا بڵاو دەبنەوە. لە توێژینەوە مێژووییەکەدا کە لە Journal of Political Economy لە ساڵی ١٩٧٣ بڵاوکراوەتەوە، بلیک و هاونووسەرەکانی هاوکێشەکانی خەمڵاندنی بژاردەی تئۆرییان دەرکرد، و سەلماندیان کە نەبوونی ئەربیترات لە سەرجەم سەروەتە پەیوەندیدارەکاندا نرخدانی پێکهاتەیی پشکە هاوبەشەکان، قەرزە کۆمپانیاکان، و وەارانتییەکان ڕێکدەخات.",
+      "فراوانکردنی زیاتر لەسەر قەیرانی توندی بازاڕ، توێژینەوەی بڵاوکراوە لە Review of Financial Studies لە ساڵی ١٩٩٠ شیکاری بۆ گۆڕاوەیی گەڕانەوەی ڕۆژانەی پشکەکان کرد لە ساڵی ١٨٨٥ تاوەکو ١٩٨٨، و تۆماری کرد کە قەیرانی تشرینی یەکەمی ١٩٨٧ گۆڕانی ڕێژەیی یەک ڕۆژی پێشینە نەبینراوی دروست کرد. توێژینەوەکە لە ڕێگەی گۆڕاوەیی شاراوەی بژاردەی کڕین و خەمڵاندنەکانی داهاتووەوە سەلماندی کە سەرەڕای ئەوەی گۆڕاوەیی لە کاتی قەیرانەکەدا بە شێوەیەکی بەرچاو بەرزبووەوە، بەڵام زۆر خێراتر لەوەی مێژووی پێشینە پێشبینی دەکرد گەڕایەوە بۆ ئاستە بنەڕەتییە ئاساییەکان.",
+      "توێژینەوەی ئەزموونی تری بڵاوکراوە لە Journal of Financial and Quantitative Analysis لە ساڵی ١٩٩٩ لێکۆڵینەوەی لە گۆڕانی پێکهاتەیی بڕ لە سەرجەم بازاڕە تازەپێگەیشتووەکانی پشکدا کرد بە بەکارهێنانی ئەلگۆریتمی کۆکراوەکانی چوارگۆشەی دووبارەکراوە، و هەم ڕووداوە ئابوورییە ناوخۆییەکان و هەم شۆکە جیهانییەکان کە دەبنە هۆی گۆڕانی لەناکاو لە بڕی گەڕانەوەدا دەستنیشان کرد.",
+      "گوازراوەی نێوان سەروەتەکانیش بە توندی لێکۆڵینەوەی لەسەر کراوە. توێژینەوەی بڵاوکراوە لە Sustainability لە ساڵی ٢٠٢٠ شیکاری بۆ بڵاوبوونەوەی گۆڕاوەیی نێوان بازاڕەکانی پشک و قەرزە سەوزەکان کرد، و سەلماندی کە سەرەڕای ئەوەی بازاڕەکانی قەرزە سەوز تایبەتمەندی گۆڕاوەیی لایەنگیرانە نیشان دەدەن، هەستیارییان بەرامبەر شۆکەکانی گەڕانەوەی ئەرێنی ئەوان لە ڕووی پێکهاتەییەوە لە پشکە نەریتییەکان جیا دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چۆن ئەم هەفتەیە جێبەجێی بکەین: لایەنگری بژاردەکانی بازرگانی و گوشارەکانی گاما",
+     "t": [
+      "بازرگانە پیشەگەرەکان قازانج لە گەڕانەوەی پێنوێنی دوای چاکسازی دەبینن لە ڕێگەی چاودێریکردنی گۆڕانکارییەکان لە لایەنگری گۆڕاوەیی شاراوەی بژاردەکان و شوێنپێگرتنی گامای دیلەرەکان. کاتێک پێنوێنەکان لە ناوچەکانی چاکسازی بەرز دەبنەوە لە پاڵ VIX یەک کە داڕماوە، بژاردەکانی فرۆشتنی دەرەوەی پارە تووش دەبن بە شکانێکی گەورەی گۆڕاوەیی شاراوە، کە پاراستنی بەرەوژێر بە شێوەیەکی بەرچاو هەرزانتر دەکات بۆ ڕێکخستن یان دەرچوون.",
+      "بۆ تێپەڕاندنی ئەم قۆناغە خێرایانەی گەڕانەوەی ناوەند بێ ئەوەی سەرمایە تووشی مەترسییە ئاڕاستەییە بێ هەدجکراوەکان بکەن، پراکتیزەکارە چەندایەتییەکان پێکهاتەی پۆرتفۆلیۆی دێڵتا-بێلایەن جێبەجێ دەکەن. بە پێی پێناسە داراییە بنەڕەتییەکان، پۆرتفۆلیۆیەکی دێڵتا-بێلایەن سەروەتە داراییە پەیوەندیدارەکان لەخۆ دەگرێت کە تێیدا پێکهاتە دێڵتا ئەرێنی و نەرێنییەکان یەکدی قەرەبوو دەکەنەوە، و دڵنیایی دەدات کە کۆی گشتی بەهای پۆرتفۆلیۆکە بە ڕێژەیەکی کەم هەست بە نوسانە بچووکەکانی سەروەتی بنەڕەتی ناکات.",
+      "ئەم جۆرە ژینگەیانە ئاساییبوونەوەی پێکهاتەی ماوەی گۆڕاوەیی پاش داڕمانی VIX بەخۆوە دەبینن."
+     ]
+    },
+    {
+     "h": "نموونەی کارلێککراو: هەژمارکردنی دابەزینی گۆڕاوەیی شاراوە لەسەر بژاردەکانی S&P 500",
+     "t": [
+      "بۆ هەڵسەنگاندنی کاریگەری پراکتیکی داڕمانی VIX لەسەر نرخدانی بژاردە و پارامەتەرەکانی مەترسی، بازرگانەکان ڕێکخستنە ڕێژەییە بنەڕەتییەکان لە داتاکانی بازاڕی اخیر دەژمێرن. لە ١٨ی کانوونی یەکەمی ٢٠٢٦، VIX لەسەر ١٧.٣٩ داخرایە دوای ئەوەی گۆڕانکارییەکی هەفتەیی بە ڕێژەی -٢٥.٢ سەددی ئەزموون کرد.",
+      "دەتوانین دابەشکردنی مەترسی بنەڕەتی لە یەکەکانی دراوی فیاتدا دیاری بکەین پێش چوونە ناو پێگەکانی پێنوێنی گۆڕاوەیی-ڕێکخراو.",
+      "دواتر، بۆ هەڵسەنگاندنی قەبارەی چاکبوونەوەی پێنوێنەکە، ئێمە ئاماژە بە داخستنی ڕۆژانەی S&P 500 دەکەین کە ٧٣٠١.٣٣ بووە لە ١٨ی کانوونی یەکەمی ٢٠٢٦ و گۆڕانکاری ڕێژەیی هەفتانەی بە ڕێژەی ٣.٣٣ سەددی. دەتوانین ئاستی سەرچاوەی پێنوێنی هەفتەی پێشووی خەمڵێنراو بۆ پێوانەکردنی قەبارەی گەڕانەوەی چاکسازی ئەژمار بکەین.",
+      "دابەشکردنی داخستنی ئێستای S&P 500 کە ٧٣٠١.٣٣یە بەسەر فاکتەری گەشەپێدان کە لە گۆڕانکاری ڕێژەیی هەفتانەی ٣.٣٣ سەددی وەرگیراوە، ئاستی پێنوێنی سەرچاوەی پێشوو خەمڵێنراو بەرهەم دەهێنێت."
+     ]
+    },
+    {
+     "h": "مەترسییەکان، تەڵەکانی لێڤەرەج، و هەڵە باوەکان",
+     "t": [
+      "بازرگانیکردن لە بەرزبوونەوەی پێنوێنی دوای چاکسازی کە بەهۆی لۆپەکانی پێدراکەی گۆڕاوەییەوە بەڕێوە دەچن، بەشداربووانی بازاڕ تووشی تەڵەی توند دەکەن، بەتایبەت کاتێک بەدوای دەرچوونە ڕووکەشەکاندا دەگەڕێن بێ پشتڕاستکردنەوەی پاشبنەمایی. MarketWatch جەختی لەوە کردەوە کە بەرزبوونەوە لە ناوچەی چاکسازی دەتوانێت نیشانەی هەڵخەڵەتێنەر دروست بکات کە بەرزخوازە توندوتیژەکان لە تەڵەدا دەهێڵێتەوە، لە کاتێکدا نیشانەکانی بازاڕی قەرز پێشنیاری ئەوە دەکەن کە مەترسییەکانی فرۆشتنی بەردەوام دەمێننەوە.",
+      "جگە لەوەش، بەربەستە سەرەکییە ئابوورییەکان لە ڕێڕەوە چاوەڕوانکراوەکانی ڕێژەی سووددا دەتوانن لەناکاودا بەرزبوونەوەکانی مۆمێنتۆم هەڵوەشێننەوە.",
+      "پشتگوێخستنی سروشتی لایەنگیرانەی گۆڕاوەیی - کە تێیدا شۆکەکانی گەڕانەوەی نەرێنی فراوانبوونی بڕی بەڕادەیەک توندوتیژ بەراورد بە داهێنانە ئەرێنییەکان دەوروژێنن - زۆر جار دەبێتە هۆی دابەزینی کارەساتبار کاتێک پێگە درێژە لێڤەرەجکراوەکان تووشی پێچەوانەبوونی لەناکاوی ئاڕاستە دەبن."
+     ]
+    }
+   ],
+   "checklist": [
+    "چاودێریکردنی گۆڕانکارییە ڕێژەییە ڕۆژانە و هەفتانەکانی VIX، وەک گوشاری هەفتانەی ٢٥.٢ سەددی.",
+    "پشکنینی داتاکانی داخستنی پێنوێنەکە وەک داخستنی S&P 500 لەسەر ٧٣٠١.٣٣.",
+    "چاودێریکردنی چاوەڕوانییەکانی مەودای ئامانجی فیدڕاڵی و ئەگەرەکانی کۆبوونەوە لە بازاڕەکانی پێشبینیدا.",
+    "پۆرتفۆلیۆیەکی دێڵتا-بێلایەن بژاردەکان و سەروەتە بنەڕەتییەکان لەخۆ دەگرێت بە جۆرێک کە پێکهاتە دێڵتا ئەرێنی و نەرێنییەکان یەکدی قەرەبوو دەکەنەوە، کە دەبە ئەنجامی ئەوەی بەهای پۆرتفۆلیۆکە بە ڕێژەیەکی کەم هەست بە گۆڕانکارییەکانی بەهای سەروەتی بنەڕەتی نەکات."
+   ],
+   "mistakes": [
+    "پشکەکان هەر ئێستا لە ناوچەی چاکسازی بەرزبوونەوە، لە کاتێکدا نیشانەکانی بازاڕی قەرز پێشنیاری ئەوە دەکەن کە فرۆشتنەکە زیاتری ماوە.",
+    "پشتگوێخستنی ئەگەرەکانی بەرزکردنەوەی ڕێژەی سوودی ئابووری گەورە، وەک ڕێکخستنەکانی ئامانجی فیدفەس کە بۆ سەرەتای ٢٠٢٧ چاوەڕوان دەکرێن."
+   ],
+   "terms": [
+    [
+     "کاریگەری پێدراکەی گۆڕاوەیی",
+     "کاریگەری لێڤەرەج ئاماژە بەوە دەکات کە هەواڵی نەرێنی کاریگەرییەکی گەورەتری لەسەر گۆڕاوەیی هەیە بەراورد بە هەواڵی ئەرێنی."
+    ],
+    [
+     "دێڵتا بێلایەن",
+     "دۆخێکی پۆرتفۆلیۆ کە تێیدا پێکهاتە دێڵتا ئەرێنی و نەرێنییەکان یەکدی قەرەبوو دەکەنەوە، و بەهای پۆرتفۆلیۆکە هەست بە جووڵە بچووکەکانی نرخی سەروەتی بنەڕەتی ناکات."
+    ],
+    [
+     "گۆڕاوەیی شاراوە",
+     "گۆڕاوەیی شاراوە کە لە نرخەکانی بژاردەی کڕینەوە وەرگیراوە."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7301.33 on 2026-12-18; change over 1 day: 1.46%; change over 1 week: 3.33%; change over 1 month: -0.3%; change over 1 year: 8.63%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-21T08:57:21+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27826.76 on 2026-12-18; change over 1 day: 1.53%; change over 1 week: 5.75%; change over 1 month: 2.62%; change over 1 year: 12.9%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-21T08:57:22+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-18",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.39 on 2026-12-18; change over 1 day: -14.67%; change over 1 week: -25.2%; change over 1 month: -38.85%; change over 1 year: 23.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-21T08:57:22+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Ignore death crosses and other nonsense — signs of market resilience are everywhere",
+   "url": "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-20",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-20T23:45: Ignore death crosses and other nonsense — signs of market resilience are everywhere. The article's own text: There are meaningless technical indicators, and there are meaningful ones.",
+   "checked": {
+    "at": "2026-12-21T08:57:22+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Can stocks pull off a Christmas miracle like we haven’t seen in 18 years?",
+   "url": "https://www.marketwatch.com/story/can-stocks-pull-off-a-christmas-miracle-like-we-havent-seen-in-18-years-a3384e74?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-20",
+   "excerpt": "Headline published by MarketWatch on 2026-12-20T14:00: Can stocks pull off a Christmas miracle like we haven’t seen in 18 years?",
+   "checked": {
+    "at": "2026-12-21T08:57:22+00:00",
+    "status": 401
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Stocks just surged out of correction territory — why that’s actually bad news for the bulls",
+   "url": "https://www.marketwatch.com/story/stocks-just-surged-out-of-correction-territory-why-thats-actually-bad-news-for-the-bulls-fb09e4c4?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-20",
+   "excerpt": "Headline published by MarketWatch on 2026-12-20T13:00: Stocks just surged out of correction territory — why that’s actually bad news for the bulls",
+   "checked": {
+    "at": "2026-12-21T08:57:22+00:00",
+    "status": 401
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Why this bond-market indicator suggests the stock market’s selloff has further to go",
+   "url": "https://www.marketwatch.com/story/why-this-bond-market-indicator-suggests-the-stock-markets-selloff-has-further-to-go-bf9eb022?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-19",
+   "excerpt": "Headline published by MarketWatch on 2026-12-19T13:31: Why this bond-market indicator suggests the stock market’s selloff has further to go",
+   "checked": {
+    "at": "2026-12-21T08:57:22+00:00",
+    "status": 401
+   },
+   "n": 7
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-21",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 82.4, \"hold\": 15.1, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 59.3, \"hold\": 34.8, \"cut 25bp\": 3.9}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-21T08:57:22+00:00",
+    "status": 429
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Forecasting realized volatility: The role of implied volatility, leverage effect, overnight returns, and volatility of realized volatility",
+   "url": "https://doi.org/10.1002/fut.22241",
+   "publisher": "Journal of Futures Markets",
+   "authors": [
+    "Dimos S. Kambouroudis",
+    "David G. McMillan",
+    "Katerina Tsakou"
+   ],
+   "date": "2021",
+   "cited_by": 66,
+   "excerpt": "We forecast realized volatility extending the heterogeneous autoregressive model (HAR) to include implied volatility (IV), the leverage effect, overnight returns, and the volatility of realized volatility. We analyze 10 international stock indices finding that, although a simple HAR model augmented with IV (HAR‐IV) is more accurate than any HAR model excluding it, all markets support further extensions of the HAR‐IV model. More accurate forecasts are found using overnight returns in all markets except the UK, the volatility of realized volatility in the US, and the leverage effect in five markets. A value‐at‐risk exercise supports the economic significance of our findings.",
+   "checked": {
+    "at": "2026-12-21T08:57:23+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Modeling Asymmetric Volatility in the Indian Stock Market",
+   "url": "https://doi.org/10.5539/ijbm.v6n3p221",
+   "publisher": "International Journal of Business and Management",
+   "authors": [
+    "Hojatallah Goudarzi",
+    "C S Ramanarayanan"
+   ],
+   "date": "2011",
+   "cited_by": 88,
+   "excerpt": "This paper studied the effects of good and bad news on volatility in the Indian stock markets using asymmetricARCH models during the global financial crisis of 2008-09. The BSE500 stock index was used as a proxy to theIndian stock market to study the asymmetric volatility over 10 year’s period. Two commonly used asymmetricvolatility models i.e. EGARCH and TGARCH models were used. The BSE500 returns series found to react tothe good and bad news asymmetrically. The presence of the leverage effect would imply that the negativeinnovation (news) has a greater impact on volatility than a positive innovation (news). This stylized factindicates that the sign of the innovation has a significant influence on the volatility of returns and the arrival ofbad news in the market would result in the volatility to increase more than good news. Therefore, we concludethat, bad news in the Indian stock market increases volatility more than good news.",
+   "checked": {
+    "at": "2026-12-21T08:57:23+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Pricing of Options and Corporate Liabilities",
+   "url": "https://doi.org/10.1086/260062",
+   "publisher": "Journal of Political Economy",
+   "authors": [
+    "Fischer Black",
+    "Myron S. Scholes"
+   ],
+   "date": "1973",
+   "cited_by": 35584,
+   "excerpt": "If options are correctly priced in the market, it should not be possible to make sure profits by creating portfolios of long and short positions in options and their underlying stocks. Using this principle, a theoretical valuation formula for options is derived. Since almost all corporate liabilities can be viewed as combinations of options, the formula and the analysis that led to it are also applicable to corporate liabilities such as common stock, corporate bonds, and warrants. In particular, the formula can be used to derive the discount that should be applied to a corporate bond because of the possibility of default.",
+   "checked": {
+    "at": "2026-12-21T08:57:23+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Stock Volatility and the Crash of '87",
+   "url": "https://doi.org/10.3386/w2954",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "G. William Schwert"
+   ],
+   "date": "1990",
+   "cited_by": 1153,
+   "excerpt": "This article analyzes the behavior of stock return volatility using daily data from 1885 through 1988. The October 1987 stock market crash was unusual in many ways. October 19 was the largest percentage change in market value in over 29,000 days. Stock volatility jumped dramatically during and after the crash. Nevertheless, it returned to lower, more normal levels more quickly than past experience predicted. I use data on implied volatilities from call option prices and estimates of volatility from futures contracts on stock indexes to confirm this result.",
+   "checked": {
+    "at": "2026-12-21T08:57:23+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Volatility in Emerging Stock Markets",
+   "url": "https://doi.org/10.2307/2676245",
+   "publisher": "Journal of Financial and Quantitative Analysis",
+   "authors": [
+    "Reena Aggarwal",
+    "Carla Inclán",
+    "Ricardo Pereira Câmara Leal"
+   ],
+   "date": "1999",
+   "cited_by": 886,
+   "excerpt": "This study examines the kinds of events that cause large shifts in the volatility of emerging stock markets. We first determine when large changes in the volatility of emerging stock market returns occur and then examine global and local events (social, political, and economic) during the periods of increased volatility. An iterated cumulative sums of squares (ICSS) algorithm is used to identify the points of shocks/sudden changes in the variance of returns in each market and how long the shift lasts. Both increases and decreases in the variance are identified. We then identify events around the time period when shifts in volatility occur. Most events tend to be local and include the Mexican peso crisis, periods of hyperinflation in Latin America, the Marcos-Aquino conflict in the Philippines, and the stock market scandal in India. The October 1987 crash is the only global event during the period 1985-1995 that caused a significant jump in the volatility of several emerging stock markets.",
+   "checked": {
+    "at": "2026-12-21T08:57:23+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Volatility Spillovers between Equity and Green Bond Markets",
+   "url": "https://doi.org/10.3390/su12093722",
+   "publisher": "Sustainability",
+   "authors": [
+    "Daehyeon Park",
+    "Jiyeon Park",
+    "Doojin Ryu"
+   ],
+   "date": "2020",
+   "cited_by": 145,
+   "excerpt": "This study examines the market for green bonds, which have been in the spotlight as an eco-friendly investment product. We analyze the volatility dynamics and spillovers between the equity and green bond markets. As the return dynamics of financial products typically exhibit asymmetric volatility, we check whether green bonds also share this property. Our analyses confirm that although green bonds do exhibit the asymmetric volatility phenomenon, their volatility, unlike that of equity, is also sensitive to positive return shocks. An analysis of the association between the green bond and equity markets confirms that although the two markets have some volatility spillover effects, neither responds significantly to negative shocks in the other market.",
+   "checked": {
+    "at": "2026-12-21T08:57:23+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "ref",
+   "title": "Delta neutral",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Delta_neutral",
+   "date": "2024-11-13",
+   "excerpt": "In finance, delta neutral describes a portfolio of related financial securities, in which the portfolio value remains unchanged when small changes occur in the value of the underlying security. Such a portfolio typically contains options and their corresponding underlying securities such that positive and negative delta components offset, resulting in the portfolio's value being relatively insensitive to changes in the value of the underlying security.",
+   "checked": {
+    "at": "2026-12-21T08:57:23+00:00",
+    "status": 200
+   },
+   "n": 15
+  }
+ ],
+ "words": 1201,
+ "read_min": 6,
+ "check": {
+  "supported": 25,
+  "partial": 7,
+  "unsupported": 3,
+  "unchecked": 0,
+  "numbers": 4
+ },
+ "models": {
+  "gemini-3.5-flash-lite": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
