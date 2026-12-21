@@ -20,7 +20,7 @@ const PORT = +(process.env.PORT || 8095);
 const CLAMD = process.env.CLAMD || '/run/clamav/clamd.ctl';
 const ORIGINS = ['https://entekhab.net', 'https://www.entekhab.net'];
 const KEY = n => { try { return fs.readFileSync('/run/secrets/' + n, 'utf8').trim(); } catch { return ''; } };
-const GEMINI = KEY('gemini.key'), VT = KEY('virustotal.key');
+const GEMINI = KEY('gemini.key'), VT = KEY('virustotal.key'); let AIERR = null;
 const UA = 'entekhab-guard/1 (+https://entekhab.net/safety/)';
 
 /* ---------- helpers ---------- */
@@ -59,22 +59,30 @@ const GENERIC = new Set(['gate', 'ledger', 'blockchain', 'phantom', 'tether', 'e
 /* ---------- public lists (refresh every 6 h) ---------- */
 const L = { dom: new Map(), url: new Set(), addr: new Map(), allow: new Set(), fuzzy: [], at: 0, n: {} };
 function addDom(m, d, src) { d = String(d || '').trim().toLowerCase().replace(/^\*\./, '').replace(/^www\./, ''); if (!d || d.length > 253 || d.includes(' ')) return; const s = m.get(d); if (!s) m.set(d, src); else if (!s.includes(src)) m.set(d, s + ',' + src); }
+const SRC = {};   /* each source's last good download, so one failed download never shrinks the lists */
+async function fetchSrc(name, url, opt, parse) {
+  const r = await get(url, opt); let v = null; try { v = r.body ? parse(r.body) : null; } catch { v = null; }
+  if (v && v.n) SRC[name] = { ...v, at: Date.now() }; else console.log('list', name, 'failed', r.status, SRC[name] ? '(kept the last one)' : '');
+  return SRC[name] || null;
+}
+const lines = t => t.split('\n').map(x => x.trim()).filter(x => x && x[0] !== '#');
 async function loadLists() {
   const dom = new Map(), url = new Set(), addr = new Map(), allow = new Set(); let fuzzy = [];
-  const mm = await get('https://raw.githubusercontent.com/MetaMask/eth-phishing-detect/main/src/config.json', { ms: 30000 });
-  if (mm.body) { (mm.body.blacklist || []).forEach(d => addDom(dom, d, 'MetaMask')); (mm.body.whitelist || []).forEach(d => allow.add(String(d).toLowerCase())); fuzzy = (mm.body.fuzzylist || []).map(String); }
-  const ssd = await get('https://raw.githubusercontent.com/scamsniffer/scam-database/main/blacklist/domains.json', { ms: 30000 });
-  if (Array.isArray(ssd.body)) ssd.body.forEach(d => addDom(dom, d, 'ScamSniffer'));
-  const ssa = await get('https://raw.githubusercontent.com/scamsniffer/scam-database/main/blacklist/address.json', { ms: 30000 });
-  if (Array.isArray(ssa.body)) ssa.body.forEach(a => addr.set(String(a).toLowerCase(), 'ScamSniffer'));
-  const pd = await get('https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-ACTIVE.txt', { ms: 60000, json: false, max: 60e6 });
-  if (pd.body) for (const d of pd.body.split('\n')) if (d && d[0] !== '#') addDom(dom, d, 'Phishing.Database');
-  const uh = await get('https://urlhaus.abuse.ch/downloads/text_online/', { ms: 30000, json: false });
-  if (uh.body) for (const u of uh.body.split('\n')) if (/^https?:\/\//.test(u)) { url.add(u.trim()); try { addDom(dom, new URL(u.trim()).hostname, 'URLhaus'); } catch { } }
-  const op = await get('https://openphish.com/feed.txt', { ms: 30000, json: false });
-  if (op.body) for (const u of op.body.split('\n')) if (/^https?:\/\//.test(u)) { url.add(u.trim()); try { addDom(dom, new URL(u.trim()).hostname, 'OpenPhish'); } catch { } }
-  if (dom.size || addr.size) { L.dom = dom; L.url = url; L.addr = addr; L.allow = allow; L.fuzzy = fuzzy; L.at = Date.now(); L.n = { domains: dom.size, urls: url.size, addresses: addr.size }; buildHashes(); }
-  console.log('lists', JSON.stringify(L.n));
+  const mm = await fetchSrc('MetaMask', 'https://raw.githubusercontent.com/MetaMask/eth-phishing-detect/main/src/config.json', { ms: 45000 },
+    b => ({ d: (b.blacklist || []).map(String), w: (b.whitelist || []).map(String), f: (b.fuzzylist || []).map(String), n: (b.blacklist || []).length }));
+  if (mm) { mm.d.forEach(d => addDom(dom, d, 'MetaMask')); mm.w.forEach(d => allow.add(d.toLowerCase())); fuzzy = mm.f; }
+  const ssd = await fetchSrc('ScamSniffer', 'https://raw.githubusercontent.com/scamsniffer/scam-database/main/blacklist/domains.json', { ms: 45000 }, b => Array.isArray(b) ? { d: b.map(String), n: b.length } : null);
+  if (ssd) ssd.d.forEach(d => addDom(dom, d, 'ScamSniffer'));
+  const ssa = await fetchSrc('ScamSnifferAddr', 'https://raw.githubusercontent.com/scamsniffer/scam-database/main/blacklist/address.json', { ms: 45000 }, b => Array.isArray(b) ? { a: b.map(String), n: b.length } : null);
+  if (ssa) ssa.a.forEach(a => addr.set(a.toLowerCase(), 'ScamSniffer'));
+  const pd = await fetchSrc('Phishing.Database', 'https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-ACTIVE.txt', { ms: 180000, json: false, max: 120e6 }, b => { const d = lines(b); return { d, n: d.length }; });
+  if (pd) pd.d.forEach(d => addDom(dom, d, 'Phishing.Database'));
+  for (const [name, u] of [['URLhaus', 'https://urlhaus.abuse.ch/downloads/text_online/'], ['OpenPhish', 'https://openphish.com/feed.txt']]) {
+    const x = await fetchSrc(name, u, { ms: 45000, json: false }, b => { const d = lines(b).filter(v => /^https?:\/\//.test(v)); return { d, n: d.length }; });
+    if (x) x.d.forEach(v => { url.add(v); try { addDom(dom, new URL(v).hostname, name); } catch { } });
+  }
+  if (dom.size || addr.size) { L.dom = dom; L.url = url; L.addr = addr; L.allow = allow; L.fuzzy = fuzzy; L.at = Date.now(); L.n = { domains: dom.size, urls: url.size, addresses: addr.size }; L.src = Object.fromEntries(Object.entries(SRC).map(([k, v]) => [k, v.n])); buildHashes(); }
+  console.log('lists', JSON.stringify(L.n), JSON.stringify(L.src || {}));
 }
 /* for the browser extension's guard: SHA-256 of every listed domain, sorted. The extension keeps only the first 4 bytes
    of each and asks for the full hashes behind one 4-byte prefix when a visited site matches, so the server never learns
@@ -205,7 +213,7 @@ async function checkAddr(raw) {
 
 /* message rules in Persian, Sorani, English and Arabic: each is a known shape of crypto scam */
 const RULES = [
-  ['seed', 'r', 35, /(seed|recovery|secret)[\s-]*(phrase|words)|mnemonic|private[\s-]*key|۱۲\s*کلمه|12\s*کلمه|۲۴\s*کلمه|عبارت\s*(بازیابی|پشتیبان)|کلمات\s*(بازیابی|عبور\s*کیف)|کلید\s*خصوصی|ڕستەی\s*(گەڕاندنەوە|نهێنی)|کلیلی\s*تایبەت|عبارة\s*الاسترداد|المفتاح\s*الخاص/i],
+  ['seed', 'r', 60, /(seed|recovery|secret)[\s-]*(phrase|words)|mnemonic|private[\s-]*key|۱۲\s*کلمه|12\s*کلمه|۲۴\s*کلمه|عبارت\s*(بازیابی|پشتیبان)|کلمات\s*(بازیابی|عبور\s*کیف)|کلید\s*خصوصی|ڕستەی\s*(گەڕاندنەوە|نهێنی)|کلیلی\s*تایبەت|عبارة\s*الاسترداد|المفتاح\s*الخاص/i],
   ['double', 'r', 30, /(double|2x|x2|triple)\s*(your|the)?\s*(crypto|btc|usdt|eth|money)|send\s*\d+.{0,30}(receive|get\s*back)|دو\s*برابر|۲\s*برابر|سه\s*برابر|بفرست.{0,40}(برگرد|دریافت\s*کن)|دوو\s*هێندە|ضعف|مضاعف/i],
   ['profit', 'r', 25, /guaranteed\s*(profit|return)|risk[\s-]*free\s*(profit|return)|\d{1,3}\s*%\s*(daily|per\s*day|weekly|a\s*day)|سود\s*(تضمینی|قطعی|روزانه\s*\d)|بدون\s*ریسک|درآمد\s*(تضمینی|روزانه)|قازانجی\s*(گەرەنتی|مسۆگەر|ڕۆژانە)|بێ\s*مەترسی|ربح\s*(مضمون|يومي)/i],
   ['giveaway', 'a', 20, /airdrop|giveaway|claim\s*(your|now|free)|free\s*(btc|usdt|eth|crypto|tokens?)|ایردراپ|ایر\s*دراپ|هدیه\s*(رایگان|ارز)|جایزه\s*(ارز|تتر|بیت)|توکن\s*رایگان|دیاری\s*بێبەرامبەر|خەڵات|مجاناً|جائزة/i],
@@ -228,7 +236,8 @@ async function checkText(b) {
   if (GEMINI && (t.trim() || img)) {
     const ai = await gemini(t, img, lang).catch(() => null);
     if (ai) { R.ai = ai; if (ai.risk >= 70) score = Math.max(score, ai.risk); else if (ai.risk >= 40) score = Math.max(score, Math.min(score + 15, ai.risk)); }
-  } else if (img && !t.trim()) R.noai = true;
+  }
+  if (img && !R.ai) R.noai = true;
   R.score = Math.min(100, score); R.level = R.score >= 60 ? 'bad' : R.score >= 30 ? 'warn' : 'ok';
   return [200, R];
 }
@@ -237,17 +246,18 @@ async function gemini(t, img, lang) {
   const prompt = `You check messages and screenshots for crypto scams for ordinary people. Judge only what is shown. Reply in ${LN[lang]} only, as JSON: {"risk": 0-100, "kind": "<scam type in a few words, or empty>", "why": ["<short reason>", ...max 4], "do": "<one short sentence: what the reader should do>"}. Never repeat seed phrases, private keys, passwords or codes that appear in the input. Text: """${t.slice(0, 4000)}"""`;
   const parts = [{ text: prompt }];
   if (img) { const m = /^data:(image\/(png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/.exec(img); if (m && m[3].length < 4.5e6) parts.push({ inline_data: { mime_type: m[1], data: m[3] } }); }
-  for (const model of ['gemini-flash-lite-latest', 'gemini-flash-latest']) {
-    const c = new AbortController(), tm = setTimeout(() => c.abort(), 20000);
+  for (const model of ['gemini-flash-lite-latest', 'gemini-2.5-flash-lite', 'gemini-flash-latest', 'gemini-2.0-flash']) {
+    const c = new AbortController(), tm = setTimeout(() => c.abort(), 25000);
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', signal: c.signal,
-        headers: { 'content-type': 'application/json', 'x-goog-api-key': GEMINI }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0.1, responseMimeType: 'application/json', maxOutputTokens: 400 } }) });
-      if (!r.ok) continue;
-      const j = await r.json(), s = j.candidates && j.candidates[0] && j.candidates[0].content.parts.map(p => p.text || '').join('');
-      const o = JSON.parse(s); const risk = Math.max(0, Math.min(100, +o.risk || 0));
+        headers: { 'content-type': 'application/json', 'x-goog-api-key': GEMINI }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0.1, responseMimeType: 'application/json', maxOutputTokens: 1500 } }) });
+      if (!r.ok) { const e = await r.json().catch(() => ({})); AIERR = { at: new Date().toISOString(), model, status: r.status, why: String((e.error && (e.error.status || e.error.message)) || '').slice(0, 120) }; continue; }
+      const j = await r.json(), s = j.candidates && j.candidates[0] && j.candidates[0].content && (j.candidates[0].content.parts || []).map(p => p.text || '').join('');
+      const o = JSON.parse(String(s || '').replace(/^```(?:json)?|```$/g, '').trim()); const risk = Math.max(0, Math.min(100, +o.risk || 0));
       const clean = x => String(x || '').replace(/<[^>]*>/g, '').slice(0, 220);
+      AIERR = null;
       return { risk, kind: clean(o.kind), why: (Array.isArray(o.why) ? o.why : []).slice(0, 4).map(clean), do: clean(o.do) };
-    } catch { } finally { clearTimeout(tm); }
+    } catch (e) { AIERR = { at: new Date().toISOString(), model, status: 0, why: String(e && e.name || e).slice(0, 60) }; } finally { clearTimeout(tm); }
   }
   return null;
 }
@@ -296,7 +306,7 @@ export function handle(req, res) {
   const send = (code, body) => { if (res.headersSent) return; res.writeHead(code, cors(o)); res.end(JSON.stringify(body)); };
   const path = (req.url || '').split('?')[0], kind = (/^\/guard\/(url|addr|text|file)$/.exec(path) || [])[1];
   if (req.method === 'OPTIONS') { res.writeHead(204, cors(o)); return res.end(); }
-  if (path === '/guard/health' && req.method === 'GET') return send(200, { ok: true, lists: L.n, listsAt: L.at ? new Date(L.at).toISOString() : null, ai: !!GEMINI, vt: !!VT });
+  if (path === '/guard/health' && req.method === 'GET') return send(200, { ok: true, v: 3, lists: L.n, src: L.src || {}, listsAt: L.at ? new Date(L.at).toISOString() : null, ai: !!GEMINI, aiErr: AIERR || null, vt: !!VT });
   if (req.method === 'GET' && (path === '/guard/prefix' || path === '/guard/hit')) {   /* public list data for the extension: any origin */
     const pub = (code, body, age) => { res.writeHead(code, { 'access-control-allow-origin': '*', 'content-type': 'application/json', 'cache-control': `public, max-age=${age}`, 'x-content-type-options': 'nosniff' }); res.end(JSON.stringify(body)); };
     if (!L.pre) return pub(503, { error: 'lists not ready' }, 60);
