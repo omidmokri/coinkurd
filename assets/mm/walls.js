@@ -9,6 +9,7 @@
       "pulled" when it vanished while the price was still away from it. Nothing is claimed about why.
    3. Large trades: Binance spot (from liq.js), Binance futures and Bybit futures trade streams, at or above the chosen size.
    3b. Two markers: "refilled" (more traded at a standing level than it showed) and "brief, near the price" (pulled within a minute, within 0.3 % of the price).
+   3c. Order book ladder (Binance spot, live) and time & sales (every trade of $1K or more on the three trade streams).
    4. Spot vs futures CVD: dollars bought minus sold by aggressive trades (Binance spot; Binance and Bybit futures) since the page opened.
    5. Each exchange in one row: what it holds within ±1 % of its price on each side, its large orders, and how fresh it is.
    The big orders are drawn as lines on the live heatmap. History starts when the page opens. Not financial advice. */
@@ -35,7 +36,7 @@
       lwSumT: 'Each exchange', lwSumSub: 'Dollars resting within ±1 % of each exchange\'s own price. A "+" means its book does not reach that far, so the true figure is larger.',
       lwBids: 'Bids ±1 %', lwAsks: 'Asks ±1 %', lwImb: 'Balance', lwBig: 'Large orders', lwRead: 'Read', lwNo: 'not listed / not reachable',
       lwNote: 'An order can be pulled at any moment: a large order is what was there, not a promise. Ages start when this page opened. Hyperliquid publishes only the 20 nearest levels on each side, and Coinbase prices are in US dollars, not USDT.',
-      lwSaver: 'Data Saver is on: the books are read every 30 seconds and the trade streams are off.', lwStoodPre: 'stood at least {t}', lwIce: 'refilled', lwFlash: 'brief, near the price', lwFlagSub: '"Refilled": more was traded at that level than it showed, and it is still there (Binance spot, Binance futures and Bybit, where trades are published); hidden size refilling it is one possible cause. "Brief, near the price": it stood under a minute and was pulled within 0.3 % of the price. Neither says who placed it or why.', lwCvdT: 'Spot vs futures CVD', lwCvdSub: 'Dollars bought minus dollars sold by aggressive trades since this page opened: Binance spot, and Binance and Bybit futures together. A gap between the two lines shows in which market the buying or selling is happening.', lwCvdS: 'Spot', lwCvdP: 'Futures', lwCvdWait: 'Waiting for the first trades…', lwCvdSpan: 'last {t}', lwDs: '{n}s', lwDm: '{n} min', lwDh: '{n} h'
+      lwSaver: 'Data Saver is on: the books are read every 30 seconds and the trade streams are off.', lwStoodPre: 'stood at least {t}', lwDomT: 'Order book ladder and time & sales', lwDomSub: 'Binance spot book in steps of {s} around the price, refreshed every second; beside it every trade of $1K or more from Binance spot, Binance futures and Bybit futures, newest first (bold: at or above the trade size).', lwTsTime: 'Time', lwIce: 'refilled', lwFlash: 'brief, near the price', lwFlagSub: '"Refilled": more was traded at that level than it showed, and it is still there (Binance spot, Binance futures and Bybit, where trades are published); hidden size refilling it is one possible cause. "Brief, near the price": it stood under a minute and was pulled within 0.3 % of the price. Neither says who placed it or why.', lwCvdT: 'Spot vs futures CVD', lwCvdSub: 'Dollars bought minus dollars sold by aggressive trades since this page opened: Binance spot, and Binance and Bybit futures together. A gap between the two lines shows in which market the buying or selling is happening.', lwCvdS: 'Spot', lwCvdP: 'Futures', lwCvdWait: 'Waiting for the first trades…', lwCvdSpan: 'last {t}', lwDs: '{n}s', lwDm: '{n} min', lwDh: '{n} h'
     },
     fa: {
       lwT: 'سفارش‌های بزرگ در صرافی‌ها', lwSub: 'سطح‌های قیمتی تا ۱۰٪ دورتر از قیمت که در دفتر سفارش عمومی شش صرافی دست‌کم به اندازه‌ی انتخاب‌شده سفارش دارند؛ تا وقتی این صفحه باز است خوانده می‌شوند و روی نقشه‌ی حرارتی بالا به‌صورت خط کشیده می‌شوند.',
@@ -52,7 +53,7 @@
       lwSumT: 'هر صرافی', lwSumSub: 'دلارهای منتظر در ±۱٪ قیمت خود هر صرافی. «+» یعنی دفترش تا آنجا نمی‌رسد و رقم واقعی بیشتر است.',
       lwBids: 'خرید ±۱٪', lwAsks: 'فروش ±۱٪', lwImb: 'توازن', lwBig: 'سفارش بزرگ', lwRead: 'خوانده‌شده', lwNo: 'فهرست نشده / در دسترس نیست',
       lwNote: 'هر سفارش هر لحظه می‌تواند برداشته شود؛ سفارش بزرگ یعنی چیزی که آنجا بود، نه قول. مدت‌ها از باز شدن این صفحه شمرده می‌شوند. هایپرلیکوئید فقط ۲۰ سطح نزدیک هر سمت را منتشر می‌کند و قیمت کوین‌بیس به دلار آمریکاست، نه تتر.',
-      lwSaver: 'صرفه‌جویی داده روشن است: دفترها هر ۳۰ ثانیه خوانده می‌شوند و جریان معامله‌ها خاموش است.', lwStoodPre: 'دست‌کم {t} ماند', lwIce: 'دوباره پر شد', lwFlash: 'کوتاه، نزدیک قیمت', lwFlagSub: '«دوباره پر شد»: در همان سطح بیشتر از اندازهٔ نمایش‌داده‌شده معامله شد و سفارش هنوز سر جایش است (اسپات بایننس، فیوچرز بایننس و بای‌بیت، که معامله‌هایشان منتشر می‌شود)؛ یکی از دلیل‌های ممکن، حجم پنهانی است که آن را پر می‌کند. «کوتاه، نزدیک قیمت»: کمتر از یک دقیقه ماند و در فاصلهٔ ۰٫۳٪ از قیمت برداشته شد. هیچ‌کدام نمی‌گوید چه کسی و چرا آن را گذاشت.', lwCvdT: 'CVD اسپات در برابر فیوچرز', lwCvdSub: 'دلارهای خرید منهای فروشِ معامله‌های تهاجمی از وقتی این صفحه باز شده: اسپات بایننس، و فیوچرز بایننس و بای‌بیت با هم. فاصله‌ی دو خط نشان می‌دهد خرید یا فروش در کدام بازار دارد اتفاق می‌افتد.', lwCvdS: 'اسپات', lwCvdP: 'فیوچرز', lwCvdWait: 'منتظر اولین معامله‌ها…', lwCvdSpan: '{t} اخیر', lwDs: '{n} ثانیه', lwDm: '{n} دقیقه', lwDh: '{n} ساعت'
+      lwSaver: 'صرفه‌جویی داده روشن است: دفترها هر ۳۰ ثانیه خوانده می‌شوند و جریان معامله‌ها خاموش است.', lwStoodPre: 'دست‌کم {t} ماند', lwDomT: 'دفتر سفارش پله‌ای و نوار معاملات', lwDomSub: 'دفتر اسپات بایننس در پله‌های {s} دور قیمت، هر ثانیه تازه می‌شود؛ کنارش هر معاملهٔ ۱ هزار دلار به بالا از اسپات بایننس، فیوچرز بایننس و فیوچرز بای‌بیت، تازه‌ترین بالا (پررنگ: به اندازهٔ معاملهٔ انتخاب‌شده یا بیشتر).', lwTsTime: 'زمان', lwIce: 'دوباره پر شد', lwFlash: 'کوتاه، نزدیک قیمت', lwFlagSub: '«دوباره پر شد»: در همان سطح بیشتر از اندازهٔ نمایش‌داده‌شده معامله شد و سفارش هنوز سر جایش است (اسپات بایننس، فیوچرز بایننس و بای‌بیت، که معامله‌هایشان منتشر می‌شود)؛ یکی از دلیل‌های ممکن، حجم پنهانی است که آن را پر می‌کند. «کوتاه، نزدیک قیمت»: کمتر از یک دقیقه ماند و در فاصلهٔ ۰٫۳٪ از قیمت برداشته شد. هیچ‌کدام نمی‌گوید چه کسی و چرا آن را گذاشت.', lwCvdT: 'CVD اسپات در برابر فیوچرز', lwCvdSub: 'دلارهای خرید منهای فروشِ معامله‌های تهاجمی از وقتی این صفحه باز شده: اسپات بایننس، و فیوچرز بایننس و بای‌بیت با هم. فاصله‌ی دو خط نشان می‌دهد خرید یا فروش در کدام بازار دارد اتفاق می‌افتد.', lwCvdS: 'اسپات', lwCvdP: 'فیوچرز', lwCvdWait: 'منتظر اولین معامله‌ها…', lwCvdSpan: '{t} اخیر', lwDs: '{n} ثانیه', lwDm: '{n} دقیقه', lwDh: '{n} ساعت'
     },
     ckb: {
       lwT: 'داواکارییە گەورەکان لە ئاڵوگۆڕخانەکان', lwSub: 'ئەو ئاستانەی نرخ تا ١٠٪ دوور لە نرخ کە لە دەفتەری داواکاریی گشتیی شەش ئاڵوگۆڕخانەدا لانیکەم بە قەبارەی هەڵبژێردراو داواکارییان هەیە؛ تا ئەم پەڕەیە کراوە بێت دەخوێندرێنەوە و وەک هێڵ لەسەر نەخشەی گەرمیی سەرەوە دەکێشرێن.',
@@ -69,7 +70,7 @@
       lwSumT: 'هەر ئاڵوگۆڕخانەیەک', lwSumSub: 'ئەو دۆلارانەی لە ±١٪ی نرخی خودی هەر ئاڵوگۆڕخانەیەک چاوەڕێن. «+» واتە دەفتەرەکەی ناگاتە ئەوێ و ژمارەی ڕاستی زیاترە.',
       lwBids: 'کڕین ±١٪', lwAsks: 'فرۆشتن ±١٪', lwImb: 'هاوسەنگی', lwBig: 'داواکاریی گەورە', lwRead: 'خوێندراوە', lwNo: 'لیست نەکراوە / بەردەست نییە',
       lwNote: 'هەر داواکارییەک هەر کاتێک دەتوانرێت هەڵبگیرێت؛ داواکاریی گەورە واتە ئەوەی لەوێ بوو، نەک بەڵێن. ماوەکان لە کرانەوەی ئەم پەڕەیەوە دەژمێردرێن. هایپەرلیکوید تەنها ٢٠ ئاستی نزیکی هەر لایەک بڵاو دەکاتەوە و نرخی کۆینبەیس بە دۆلاری ئەمریکییە، نەک تێتەر.',
-      lwSaver: 'پاشەکەوتی داتا هەڵکراوە: دەفتەرەکان هەر ٣٠ چرکە جارێک دەخوێندرێنەوە و ڕەوتی مامەڵەکان کوژاوەیە.', lwStoodPre: 'لانیکەم {t} مایەوە', lwIce: 'دووبارە پڕ بووەوە', lwFlash: 'کورت، نزیک نرخ', lwFlagSub: '«دووبارە پڕ بووەوە»: لە هەمان ئاستدا زیاتر لە قەبارەی پیشاندراو مامەڵە کرا و داواکارییەکە هێشتا لە شوێنی خۆیەتی (سپۆتی بایننس، فیوچەرزی بایننس و بایبیت، کە مامەڵەکانیان بڵاو دەکرێنەوە)؛ یەکێک لە هۆکارە ئەگەرییەکان قەبارەیەکی شاراوەیە کە پڕی دەکاتەوە. «کورت، نزیک نرخ»: کەمتر لە خولەکێک مایەوە و لە دووریی ٠٫٣٪ی نرخدا هەڵگیرا. هیچیان ناڵێت کێ و بۆچی دایناوە.', lwCvdT: 'CVDی سپۆت بەرامبەر فیوچەرز', lwCvdSub: 'دۆلاری کڕین کەمکراو لە فرۆشتنی مامەڵە هێرشبەرەکان لەو کاتەوەی ئەم پەڕەیە کراوەتەوە: سپۆتی بایننس، و فیوچەرزی بایننس و بایبیت پێکەوە. دووریی نێوان دوو هێڵەکە پیشان دەدات کڕین یان فرۆشتن لە کام بازاڕدا ڕوودەدات.', lwCvdS: 'سپۆت', lwCvdP: 'فیوچەرز', lwCvdWait: 'چاوەڕێی یەکەم مامەڵەکانە…', lwCvdSpan: '{t}ی دوایی', lwDs: '{n} چرکە', lwDm: '{n} خولەک', lwDh: '{n} کاتژمێر'
+      lwSaver: 'پاشەکەوتی داتا هەڵکراوە: دەفتەرەکان هەر ٣٠ چرکە جارێک دەخوێندرێنەوە و ڕەوتی مامەڵەکان کوژاوەیە.', lwStoodPre: 'لانیکەم {t} مایەوە', lwDomT: 'دەفتەری داواکاریی پلەیی و نەواری مامەڵەکان', lwDomSub: 'دەفتەری سپۆتی بایننس بە پلەی {s} لە دەوری نرخ، هەموو چرکەیەک نوێ دەبێتەوە؛ لە تەنیشتی هەموو مامەڵەیەکی ١ هەزار دۆلار بەرەوسەر لە سپۆتی بایننس، فیوچەرزی بایننس و فیوچەرزی بایبیت، نوێترین لە سەرەوە (ئەستوور: بە قەبارەی مامەڵەی هەڵبژێردراو یان زیاتر).', lwTsTime: 'کات', lwIce: 'دووبارە پڕ بووەوە', lwFlash: 'کورت، نزیک نرخ', lwFlagSub: '«دووبارە پڕ بووەوە»: لە هەمان ئاستدا زیاتر لە قەبارەی پیشاندراو مامەڵە کرا و داواکارییەکە هێشتا لە شوێنی خۆیەتی (سپۆتی بایننس، فیوچەرزی بایننس و بایبیت، کە مامەڵەکانیان بڵاو دەکرێنەوە)؛ یەکێک لە هۆکارە ئەگەرییەکان قەبارەیەکی شاراوەیە کە پڕی دەکاتەوە. «کورت، نزیک نرخ»: کەمتر لە خولەکێک مایەوە و لە دووریی ٠٫٣٪ی نرخدا هەڵگیرا. هیچیان ناڵێت کێ و بۆچی دایناوە.', lwCvdT: 'CVDی سپۆت بەرامبەر فیوچەرز', lwCvdSub: 'دۆلاری کڕین کەمکراو لە فرۆشتنی مامەڵە هێرشبەرەکان لەو کاتەوەی ئەم پەڕەیە کراوەتەوە: سپۆتی بایننس، و فیوچەرزی بایننس و بایبیت پێکەوە. دووریی نێوان دوو هێڵەکە پیشان دەدات کڕین یان فرۆشتن لە کام بازاڕدا ڕوودەدات.', lwCvdS: 'سپۆت', lwCvdP: 'فیوچەرز', lwCvdWait: 'چاوەڕێی یەکەم مامەڵەکانە…', lwCvdSpan: '{t}ی دوایی', lwDs: '{n} چرکە', lwDm: '{n} خولەک', lwDh: '{n} کاتژمێر'
     },
     ar: {
       lwT: 'الأوامر الكبيرة في المنصات', lwSub: 'مستويات سعرية ضمن 10٪ من السعر تحمل أوامر بالحجم المختار على الأقل في دفاتر الأوامر العامة لست منصات، تُقرأ ما دامت هذه الصفحة مفتوحة، وتُرسم خطوطًا على الخريطة الحرارية أعلاه.',
@@ -86,7 +87,7 @@
       lwSumT: 'كل منصة', lwSumSub: 'الدولارات المعلّقة ضمن ±1٪ من سعر كل منصة. «+» تعني أن دفترها لا يصل إلى هناك، فالرقم الحقيقي أكبر.',
       lwBids: 'شراء ±1٪', lwAsks: 'بيع ±1٪', lwImb: 'التوازن', lwBig: 'أوامر كبيرة', lwRead: 'قُرئ', lwNo: 'غير مدرج / غير متاح',
       lwNote: 'يمكن سحب أي أمر في أي لحظة: الأمر الكبير هو ما كان هناك، لا وعدًا. تبدأ المدد من فتح هذه الصفحة. هايبرليكويد ينشر أقرب 20 مستوى فقط في كل جانب، وأسعار كوينبيس بالدولار الأمريكي لا بـ USDT.',
-      lwSaver: 'توفير البيانات مفعّل: تُقرأ الدفاتر كل 30 ثانية وتدفقات الصفقات متوقفة.', lwStoodPre: 'بقي {t} على الأقل', lwIce: 'أُعيد ملؤه', lwFlash: 'قصير، قرب السعر', lwFlagSub: '«أُعيد ملؤه»: جرى تداول أكثر من الحجم المعروض عند ذلك المستوى وما زال الأمر قائمًا (بينانس الفوري وعقود بينانس وبايبت، حيث تُنشر الصفقات)؛ من الأسباب المحتملة حجم مخفي يعيد ملأه. «قصير، قرب السعر»: بقي أقل من دقيقة وسُحب على بعد ٠٫٣٪ من السعر. لا تقول أيٌّ منهما من وضعه أو لماذا.', lwCvdT: 'CVD الفوري مقابل العقود', lwCvdSub: 'دولارات الشراء ناقص البيع للصفقات الهجومية منذ فتح هذه الصفحة: بينانس الفوري، وعقود بينانس وبايبت معًا. الفجوة بين الخطين تُظهر في أي سوق يجري الشراء أو البيع.', lwCvdS: 'الفوري', lwCvdP: 'العقود', lwCvdWait: 'بانتظار أولى الصفقات…', lwCvdSpan: 'آخر {t}', lwDs: '{n} ث', lwDm: '{n} د', lwDh: '{n} س'
+      lwSaver: 'توفير البيانات مفعّل: تُقرأ الدفاتر كل 30 ثانية وتدفقات الصفقات متوقفة.', lwStoodPre: 'بقي {t} على الأقل', lwDomT: 'سلّم دفتر الأوامر وشريط الصفقات', lwDomSub: 'دفتر بينانس الفوري بدرجات {s} حول السعر، يُحدَّث كل ثانية؛ وبجانبه كل صفقة بألف دولار فأكثر من بينانس الفوري وعقود بينانس وبايبت، الأحدث أولًا (عريض: بالحجم المختار أو أكبر).', lwTsTime: 'الوقت', lwIce: 'أُعيد ملؤه', lwFlash: 'قصير، قرب السعر', lwFlagSub: '«أُعيد ملؤه»: جرى تداول أكثر من الحجم المعروض عند ذلك المستوى وما زال الأمر قائمًا (بينانس الفوري وعقود بينانس وبايبت، حيث تُنشر الصفقات)؛ من الأسباب المحتملة حجم مخفي يعيد ملأه. «قصير، قرب السعر»: بقي أقل من دقيقة وسُحب على بعد ٠٫٣٪ من السعر. لا تقول أيٌّ منهما من وضعه أو لماذا.', lwCvdT: 'CVD الفوري مقابل العقود', lwCvdSub: 'دولارات الشراء ناقص البيع للصفقات الهجومية منذ فتح هذه الصفحة: بينانس الفوري، وعقود بينانس وبايبت معًا. الفجوة بين الخطين تُظهر في أي سوق يجري الشراء أو البيع.', lwCvdS: 'الفوري', lwCvdP: 'العقود', lwCvdWait: 'بانتظار أولى الصفقات…', lwCvdSpan: 'آخر {t}', lwDs: '{n} ث', lwDm: '{n} د', lwDh: '{n} س'
     }
   };
   if (MM.STRINGS) Object.keys(STR).forEach(function (l) { var o = MM.STRINGS[l] = MM.STRINGS[l] || {}; Object.keys(STR[l]).forEach(function (k) { if (o[k] == null) o[k] = STR[l][k]; }); });
@@ -202,6 +203,7 @@
   /* large trades: Binance futures and Bybit futures streams here; Binance spot comes from liq.js through W.trade */
   function addTrade(x) {
     if (!st || !x) return;
+    if (x.u >= 1000) { st.ts.unshift(x); if (st.ts.length > 40) st.ts.length = 40; }
     for (var key in st.M) { var o = st.M[key]; if (o.v === x.v && o.p === x.p && (o.s === 'b') === !x.b) o.tq = (o.tq || 0) + x.u; }   /* traded at a standing level: a sell hits bids, a buy lifts asks */
     if (st.cv) { var k = x.v === 'bns' ? 's' : 'p'; st.cv[k] += x.b ? x.u : -x.u; st.cv.n[k] = 1; }   /* every trade counts toward the CVD */
     if (x.u < st.cfg.tr) return;
@@ -318,20 +320,21 @@
   }
   function reset() {
     if (!st) return;
-    st.gen++; st.M = {}; st.gone = []; st.trades = []; st.stat = {}; st.cv = { s: 0, p: 0, n: {}, pts: [], t0: Date.now() };
+    st.gen++; st.M = {}; st.gone = []; st.trades = []; st.stat = {}; st.cv = { s: 0, p: 0, n: {}, pts: [], t0: Date.now() }; st.ts = [];
     controls(); paint(); kickHeat(); drawCvd();
     if (!d.hidden) { startPolls(); openWS(); }
   }
   W.mount = function (host, opts) {
     W.unmount();
-    st = { gen: 0, M: {}, gone: [], trades: [], stat: {}, timers: [], ws: [], getBook: opts && opts.book, kick: opts && opts.kick, c: null, cfg: null };
-    if (!d.getElementById('lw-css')) d.head.appendChild(h('<style id="lw-css">.lw-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.lw-ven{display:flex;flex-wrap:wrap;gap:6px}.lw-t tr.lw-mid td{text-align:center;color:#f7931a;font-weight:700;font-size:.74rem;background:rgba(247,147,26,.07)}.lw-t td.up{color:#34d399}.lw-t td.dn{color:#ff5a4d}.lw-new{padding:2px 8px;font-size:.7rem}.mm-liq .lw-card .mm-two{margin-top:12px}.lw-sum .up{color:#34d399}.lw-sum .dn{color:#ff5a4d}.lw-ice{background:rgba(56,189,248,.16);color:#7dd3fc;margin-inline-start:4px}.lw-flash{background:rgba(250,204,21,.14);color:#fde047;margin-inline-start:4px}.lw-cvd{background:#0e0e10;border-radius:12px;padding:6px 4px;min-height:170px}.lw-cvd canvas{display:block}</style>'));
+    st = { gen: 0, M: {}, gone: [], trades: [], ts: [], stat: {}, timers: [], ws: [], getBook: opts && opts.book, kick: opts && opts.kick, c: null, cfg: null };
+    if (!d.getElementById('lw-css')) d.head.appendChild(h('<style id="lw-css">.lw-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.lw-ven{display:flex;flex-wrap:wrap;gap:6px}.lw-t tr.lw-mid td{text-align:center;color:#f7931a;font-weight:700;font-size:.74rem;background:rgba(247,147,26,.07)}.lw-t td.up{color:#34d399}.lw-t td.dn{color:#ff5a4d}.lw-new{padding:2px 8px;font-size:.7rem}.mm-liq .lw-card .mm-two{margin-top:12px}.lw-sum .up{color:#34d399}.lw-sum .dn{color:#ff5a4d}.lw-ladder td,.lw-tape td{padding:3px 8px}.lw-ladder td:nth-child(2){text-align:center;color:#ecebe6}.lw-dq{position:relative;min-width:90px}.lw-dq i{position:absolute;inset-block:2px;inset-inline-end:0;opacity:.22;border-radius:3px}.lw-dq.up i{background:#26a69a}.lw-dq.dn i{background:#ef5350;inset-inline-end:auto;inset-inline-start:0}.lw-dq span{position:relative}.lw-tape .lw-big td{font-weight:700}.lw-ice{background:rgba(56,189,248,.16);color:#7dd3fc;margin-inline-start:4px}.lw-flash{background:rgba(250,204,21,.14);color:#fde047;margin-inline-start:4px}.lw-cvd{background:#0e0e10;border-radius:12px;padding:6px 4px;min-height:170px}.lw-cvd canvas{display:block}</style>'));
     st.box = h('<section class="mm-card lw-card"><div class="mm-ch"><h3>' + esc(T('lwT')) + '</h3></div><p class="mm-sub">' + esc(T('lwSub')) + '</p>' +
       '<div class="lw-ctl"></div><div class="lw-orders"></div>' +
       '<h4>' + esc(T('lwSumT')) + '</h4><p class="mm-sub">' + esc(T('lwSumSub')) + '</p><div class="lw-sum"></div>' +
       '<div class="mm-two"><div><h4>' + esc(T('lwGoneT')) + '</h4><p class="mm-sub">' + esc(T('lwGoneSub')) + ' ' + esc(T('lwFlagSub')) + '</p><div class="lw-gone"></div></div>' +
       '<div><h4>' + esc(T('lwTrT')) + '</h4><p class="mm-sub">' + esc(T('lwTrSub')) + '</p><div class="lw-trades"></div></div></div>' +
       '<h4>' + esc(T('lwCvdT')) + '</h4><p class="mm-sub">' + esc(T('lwCvdSub')) + '</p><div class="lw-cvd"><canvas role="img" aria-label="' + esc(T('lwCvdT')) + '"></canvas></div>' +
+      '<h4>' + esc(T('lwDomT')) + '</h4><p class="mm-sub lw-domsub"></p><div class="mm-two lw-domw"><div class="lw-dom"></div><div class="lw-ts"></div></div>' +
       '<p class="mm-p-note">' + esc(T('lwNote')) + '</p></section>');
     host.parentNode.insertBefore(st.box, host.nextSibling);
     st.box.addEventListener('change', function (e) {
@@ -349,12 +352,40 @@
     d.addEventListener('visibilitychange', st.onVis);
     st.ago = setInterval(paintSoon, 5000);
     /* one CVD point a second while a trade stream has spoken; half an hour kept */
+    st.domT = setInterval(paintDom, 1000);
     st.cvT = setInterval(function () {
       if (!st || !st.cv || d.hidden || (!st.cv.n.s && !st.cv.n.p)) return;
       st.cv.pts.push({ t: Date.now(), s: st.cv.n.s ? st.cv.s : null, p: st.cv.n.p ? st.cv.p : null }); if (st.cv.pts.length > 1800) st.cv.pts.shift();
       if (st.cv.pts.length % 2 === 0) drawCvd();
     }, 1000);
   };
+  /* the order book as a price ladder (Binance spot, live from liq.js) and the tape of every trade of $1K or more */
+  function nice(x) { var e = Math.pow(10, Math.floor(Math.log10(x))), f = x / e; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * e; }
+  function paintDom() {
+    if (!st || !st.box || d.hidden) return; var box = st.box.querySelector('.lw-dom'), tb = st.box.querySelector('.lw-ts'); if (!box || !tb) return;
+    Promise.resolve(st.getBook && st.getBook()).then(function (B) {
+      if (!st || !B || !B.ready) { box.innerHTML = '<div class="mm-wait">' + esc(T('lwWait')) + '</div>'; return; }
+      var sn = B.snap(), bids = sn.bids || [], asks = sn.asks || [], bb = -Infinity, ba = Infinity, i;
+      for (i = 0; i < bids.length; i++) if (bids[i][0] > bb) bb = bids[i][0];
+      for (i = 0; i < asks.length; i++) if (asks[i][0] < ba) ba = asks[i][0];
+      if (!(bb > 0 && ba > 0)) return;
+      var mid = (bb + ba) / 2, step = nice(mid * 1e-4), N = 12, bk = {}, ak = {};
+      bids.forEach(function (r) { var k = Math.floor(r[0] / step); if (k > Math.floor(bb / step) - N) bk[k] = (bk[k] || 0) + r[0] * r[1]; });
+      asks.forEach(function (r) { var k = Math.ceil(r[0] / step); if (k < Math.ceil(ba / step) + N) ak[k] = (ak[k] || 0) + r[0] * r[1]; });
+      var rows = [], top = 1, k0 = Math.ceil(ba / step), k1 = Math.floor(bb / step);
+      for (i = N - 1; i >= 0; i--) rows.push({ s: 'a', p: (k0 + i) * step, u: ak[k0 + i] || 0 });
+      for (i = 0; i < N; i++) rows.push({ s: 'b', p: (k1 - i) * step, u: bk[k1 - i] || 0 });
+      rows.forEach(function (r) { if (r.u > top) top = r.u; });
+      var cell = function (r, side) { if (r.s !== side) return '<td></td>'; var w = Math.max(1, Math.round(r.u / top * 100)); return '<td class="lw-dq ' + (side === 'b' ? 'up' : 'dn') + '"><i style="width:' + w + '%"></i><span class="mm-n" dir="ltr">' + (r.u ? esc(MM.fmtUsd(r.u)) : '') + '</span></td>'; };
+      st.box.querySelector('.lw-domsub').textContent = T('lwDomSub', { s: MM.fmtP(step) });
+      box.innerHTML = '<div class="mm-tw"><table class="mm-ft lw-ladder"><thead><tr><th>' + [T('lwBid'), T('lwPrice'), T('lwAsk')].map(esc).join('</th><th>') + '</th></tr></thead><tbody>' +
+        rows.map(function (r, j) { return (j === N ? '<tr class="lw-mid"><td colspan="3">' + esc(T('lwMid', { p: MM.fmtP(mid) })) + '</td></tr>' : '') + '<tr>' + cell(r, 'b') + '<td class="mm-n" dir="ltr">' + esc(MM.fmtP(r.p)) + '</td>' + cell(r, 'a') + '</tr>'; }).join('') + '</tbody></table></div>';
+      var big = st.cfg.tr, sh = { bns: 'Binance S', bnf: 'Binance F', byf: 'Bybit F' };
+      tb.innerHTML = st.ts.length ? '<div class="mm-tw"><table class="mm-ft lw-tape"><thead><tr><th>' + [T('lwTsTime'), T('lwEx'), T('lwPrice'), T('lwSize')].map(esc).join('</th><th>') + '</th></tr></thead><tbody>' +
+        st.ts.slice(0, 24).map(function (x) { var t = new Date(x.t); return '<tr class="' + (x.b ? 'up' : 'dn') + (x.u >= big ? ' lw-big' : '') + '"><td class="mm-n" dir="ltr">' + t.toLocaleTimeString('en-GB') + '</td><td>' + esc(sh[x.v] || x.v) + '</td><td class="mm-n ' + (x.b ? 'up' : 'dn') + '" dir="ltr">' + esc(MM.fmtP(x.p)) + '</td><td class="mm-n" dir="ltr">' + esc(MM.fmtUsd(x.u)) + '</td></tr>'; }).join('') + '</tbody></table></div>'
+        : '<div class="mm-wait">' + esc(T('lwCvdWait')) + '</div>';
+    });
+  }
   /* spot vs futures CVD: dollars bought minus sold by aggressive trades since the page opened */
   function drawCvd() {
     if (!st || !st.box) return;
@@ -392,7 +423,7 @@
   };
   W.unmount = function () {
     if (!st) return;
-    st.gen++; stopPolls(); closeWS(); clearInterval(st.ago); clearInterval(st.cvT); clearTimeout(pT); pT = 0;
+    st.gen++; stopPolls(); closeWS(); clearInterval(st.ago); clearInterval(st.cvT); clearInterval(st.domT); clearTimeout(pT); pT = 0;
     d.removeEventListener('visibilitychange', st.onVis);
     if (st.box && st.box.parentNode) st.box.parentNode.removeChild(st.box);
     st = null;
