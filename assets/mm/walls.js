@@ -1,0 +1,355 @@
+/* entekhab.net — the market map: large orders across exchanges (/liquidity/).
+   Author: Omid Dabbaghchi Mokri.
+   Only what the exchanges publish, read by this page while it is open; nothing is estimated or bought from a data vendor.
+   1. Big resting orders: the public order books of Binance (spot, kept live by liq.js), Binance futures, Bybit futures,
+      OKX spot and Hyperliquid every 10 seconds, and Coinbase every 30 seconds. A price level whose orders are worth at
+      least the chosen size is a large order. Each one is shown with its exchange, side, price, size, distance from the
+      price and how long this page has seen it.
+   2. What became of the ones that went: "price reached it" when the exchange's own best price got to that level,
+      "pulled" when it vanished while the price was still away from it. Nothing is claimed about why.
+   3. Large trades: Binance spot (from liq.js), Binance futures and Bybit futures trade streams, at or above the chosen size.
+   4. Each exchange in one row: what it holds within ±1 % of its price on each side, its large orders, and how fresh it is.
+   The big orders are drawn as lines on the live heatmap. History starts when the page opens. Not financial advice. */
+(function () {
+  'use strict';
+  var MM = window.MM; if (!MM) return;
+  var d = document, T = MM.T, esc = MM.esc, h = MM.h;
+  var W = MM.walls = {};
+
+  /* ---------------------------------------------------------------- strings, in the market map's four languages */
+  var STR = {
+    en: {
+      lwT: 'Large orders on the exchanges', lwSub: 'Price levels holding at least the chosen size in the public order books of six exchanges, read while this page is open. They are drawn as lines on the heatmap above.',
+      lwMin: 'Order size', lwTr: 'Trade size', lwVen: 'Exchanges',
+      lwV_bns: 'Binance spot', lwV_bnf: 'Binance futures', lwV_byf: 'Bybit futures', lwV_okx: 'OKX spot', lwV_hl: 'Hyperliquid', lwV_cb: 'Coinbase',
+      lwS_bnf: 'Binance F', lwS_bns: 'Binance S', lwS_byf: 'Bybit F', lwS_okx: 'OKX S', lwS_hl: 'Hyperliquid', lwS_cb: 'Coinbase',
+      lwEx: 'Exchange', lwSide: 'Side', lwPrice: 'Price', lwSize: 'Size', lwDist: 'From price', lwAge: 'Seen for', lwState: 'State',
+      lwBid: 'Buy', lwAsk: 'Sell', lwNew: 'new', lwHeld: 'standing', lwPre: 'at least {t}', lwMid: 'Price now {p}',
+      lwNone: 'No order of this size right now. A smaller size shows more.', lwWait: 'Reading the order books…',
+      lwGoneT: 'Large orders that went', lwGoneSub: '"Price reached it" means the exchange\'s best price got to that level; "pulled" means it vanished while the price was still away.',
+      lwHit: 'price reached it', lwPull: 'pulled', lwStood: 'stood {t}', lwGoneNone: 'None yet.',
+      lwTrT: 'Large trades', lwTrSub: 'Single trades at or above the trade size, from the Binance spot, Binance futures and Bybit futures trade streams.', lwTrNone: 'No trade of this size since the page opened.',
+      lwBuy: 'Buy', lwSell: 'Sell',
+      lwSumT: 'Each exchange', lwSumSub: 'Dollars resting within ±1 % of each exchange\'s own price. A "+" means its book does not reach that far, so the true figure is larger.',
+      lwBids: 'Bids ±1 %', lwAsks: 'Asks ±1 %', lwImb: 'Balance', lwBig: 'Large orders', lwRead: 'Read', lwNo: 'not listed / not reachable',
+      lwNote: 'An order can be pulled at any moment: a large order is what was there, not a promise. Ages start when this page opened. Hyperliquid publishes only the 20 nearest levels on each side, and Coinbase prices are in US dollars, not USDT.',
+      lwSaver: 'Data Saver is on: the books are read every 30 seconds and the trade streams are off.', lwStoodPre: 'stood at least {t}', lwDs: '{n}s', lwDm: '{n} min', lwDh: '{n} h'
+    },
+    fa: {
+      lwT: 'سفارش‌های بزرگ در صرافی‌ها', lwSub: 'سطح‌های قیمتی که در دفتر سفارش عمومی شش صرافی دست‌کم به اندازه‌ی انتخاب‌شده سفارش دارند؛ تا وقتی این صفحه باز است خوانده می‌شوند و روی نقشه‌ی حرارتی بالا به‌صورت خط کشیده می‌شوند.',
+      lwMin: 'اندازه‌ی سفارش', lwTr: 'اندازه‌ی معامله', lwVen: 'صرافی‌ها',
+      lwV_bns: 'اسپات بایننس', lwV_bnf: 'فیوچرز بایننس', lwV_byf: 'فیوچرز بای‌بیت', lwV_okx: 'اسپات اوکی‌اکس', lwV_hl: 'هایپرلیکوئید', lwV_cb: 'کوین‌بیس',
+      lwS_bnf: 'Binance F', lwS_bns: 'Binance S', lwS_byf: 'Bybit F', lwS_okx: 'OKX S', lwS_hl: 'Hyperliquid', lwS_cb: 'Coinbase',
+      lwEx: 'صرافی', lwSide: 'سمت', lwPrice: 'قیمت', lwSize: 'حجم', lwDist: 'فاصله تا قیمت', lwAge: 'مدت دیده‌شدن', lwState: 'وضعیت',
+      lwBid: 'خرید', lwAsk: 'فروش', lwNew: 'تازه', lwHeld: 'پابرجا', lwPre: 'دست‌کم {t}', lwMid: 'قیمت الان {p}',
+      lwNone: 'الان سفارشی به این اندازه نیست. اندازه‌ی کوچک‌تر، سفارش‌های بیشتری نشان می‌دهد.', lwWait: 'در حال خواندن دفترهای سفارش…',
+      lwGoneT: 'سفارش‌های بزرگی که رفتند', lwGoneSub: '«قیمت به آن رسید» یعنی بهترین قیمت همان صرافی به آن سطح رسید؛ «برداشته شد» یعنی وقتی قیمت هنوز از آن دور بود ناپدید شد.',
+      lwHit: 'قیمت به آن رسید', lwPull: 'برداشته شد', lwStood: '{t} ماند', lwGoneNone: 'هنوز هیچ.',
+      lwTrT: 'معامله‌های بزرگ', lwTrSub: 'تک‌معامله‌هایی به اندازه‌ی انتخاب‌شده یا بیشتر، از جریان معامله‌های اسپات بایننس، فیوچرز بایننس و فیوچرز بای‌بیت.', lwTrNone: 'از وقتی صفحه باز شده، معامله‌ای به این اندازه نبوده.',
+      lwBuy: 'خرید', lwSell: 'فروش',
+      lwSumT: 'هر صرافی', lwSumSub: 'دلارهای منتظر در ±۱٪ قیمت خود هر صرافی. «+» یعنی دفترش تا آنجا نمی‌رسد و رقم واقعی بیشتر است.',
+      lwBids: 'خرید ±۱٪', lwAsks: 'فروش ±۱٪', lwImb: 'توازن', lwBig: 'سفارش بزرگ', lwRead: 'خوانده‌شده', lwNo: 'فهرست نشده / در دسترس نیست',
+      lwNote: 'هر سفارش هر لحظه می‌تواند برداشته شود؛ سفارش بزرگ یعنی چیزی که آنجا بود، نه قول. مدت‌ها از باز شدن این صفحه شمرده می‌شوند. هایپرلیکوئید فقط ۲۰ سطح نزدیک هر سمت را منتشر می‌کند و قیمت کوین‌بیس به دلار آمریکاست، نه تتر.',
+      lwSaver: 'صرفه‌جویی داده روشن است: دفترها هر ۳۰ ثانیه خوانده می‌شوند و جریان معامله‌ها خاموش است.', lwStoodPre: 'دست‌کم {t} ماند', lwDs: '{n} ثانیه', lwDm: '{n} دقیقه', lwDh: '{n} ساعت'
+    },
+    ckb: {
+      lwT: 'داواکارییە گەورەکان لە ئاڵوگۆڕخانەکان', lwSub: 'ئەو ئاستانەی نرخ کە لە دەفتەری داواکاریی گشتیی شەش ئاڵوگۆڕخانەدا لانیکەم بە قەبارەی هەڵبژێردراو داواکارییان هەیە؛ تا ئەم پەڕەیە کراوە بێت دەخوێندرێنەوە و وەک هێڵ لەسەر نەخشەی گەرمیی سەرەوە دەکێشرێن.',
+      lwMin: 'قەبارەی داواکاری', lwTr: 'قەبارەی مامەڵە', lwVen: 'ئاڵوگۆڕخانەکان',
+      lwV_bns: 'سپۆتی بایننس', lwV_bnf: 'فیوچەرزی بایننس', lwV_byf: 'فیوچەرزی بایبیت', lwV_okx: 'سپۆتی ئۆکەیئێکس', lwV_hl: 'هایپەرلیکوید', lwV_cb: 'کۆینبەیس',
+      lwS_bnf: 'Binance F', lwS_bns: 'Binance S', lwS_byf: 'Bybit F', lwS_okx: 'OKX S', lwS_hl: 'Hyperliquid', lwS_cb: 'Coinbase',
+      lwEx: 'ئاڵوگۆڕخانە', lwSide: 'لا', lwPrice: 'نرخ', lwSize: 'قەبارە', lwDist: 'دووری لە نرخ', lwAge: 'ماوەی بینین', lwState: 'دۆخ',
+      lwBid: 'کڕین', lwAsk: 'فرۆشتن', lwNew: 'نوێ', lwHeld: 'ماوە', lwPre: 'لانیکەم {t}', lwMid: 'نرخی ئێستا {p}',
+      lwNone: 'ئێستا داواکارییەک بەم قەبارەیە نییە. قەبارەیەکی بچووکتر زیاتر پیشان دەدات.', lwWait: 'خەریکی خوێندنەوەی دەفتەرەکانی داواکارییە…',
+      lwGoneT: 'داواکارییە گەورەکانی ڕۆیشتن', lwGoneSub: '«نرخ گەیشتە سەری» واتە باشترین نرخی هەمان ئاڵوگۆڕخانە گەیشتە ئەو ئاستە؛ «هەڵگیرا» واتە کاتێک نرخ هێشتا لێی دوور بوو ون بوو.',
+      lwHit: 'نرخ گەیشتە سەری', lwPull: 'هەڵگیرا', lwStood: '{t} مایەوە', lwGoneNone: 'هێشتا هیچ.',
+      lwTrT: 'مامەڵە گەورەکان', lwTrSub: 'تاکە مامەڵەکان بە قەبارەی هەڵبژێردراو یان زیاتر، لە ڕەوتی مامەڵەکانی سپۆتی بایننس، فیوچەرزی بایننس و فیوچەرزی بایبیت.', lwTrNone: 'لەو کاتەوەی پەڕەکە کراوەتەوە، مامەڵەیەک بەم قەبارەیە نەبووە.',
+      lwBuy: 'کڕین', lwSell: 'فرۆشتن',
+      lwSumT: 'هەر ئاڵوگۆڕخانەیەک', lwSumSub: 'ئەو دۆلارانەی لە ±١٪ی نرخی خودی هەر ئاڵوگۆڕخانەیەک چاوەڕێن. «+» واتە دەفتەرەکەی ناگاتە ئەوێ و ژمارەی ڕاستی زیاترە.',
+      lwBids: 'کڕین ±١٪', lwAsks: 'فرۆشتن ±١٪', lwImb: 'هاوسەنگی', lwBig: 'داواکاریی گەورە', lwRead: 'خوێندراوە', lwNo: 'لیست نەکراوە / بەردەست نییە',
+      lwNote: 'هەر داواکارییەک هەر کاتێک دەتوانرێت هەڵبگیرێت؛ داواکاریی گەورە واتە ئەوەی لەوێ بوو، نەک بەڵێن. ماوەکان لە کرانەوەی ئەم پەڕەیەوە دەژمێردرێن. هایپەرلیکوید تەنها ٢٠ ئاستی نزیکی هەر لایەک بڵاو دەکاتەوە و نرخی کۆینبەیس بە دۆلاری ئەمریکییە، نەک تێتەر.',
+      lwSaver: 'پاشەکەوتی داتا هەڵکراوە: دەفتەرەکان هەر ٣٠ چرکە جارێک دەخوێندرێنەوە و ڕەوتی مامەڵەکان کوژاوەیە.', lwStoodPre: 'لانیکەم {t} مایەوە', lwDs: '{n} چرکە', lwDm: '{n} خولەک', lwDh: '{n} کاتژمێر'
+    },
+    ar: {
+      lwT: 'الأوامر الكبيرة في المنصات', lwSub: 'مستويات سعرية تحمل أوامر بالحجم المختار على الأقل في دفاتر الأوامر العامة لست منصات، تُقرأ ما دامت هذه الصفحة مفتوحة، وتُرسم خطوطًا على الخريطة الحرارية أعلاه.',
+      lwMin: 'حجم الأمر', lwTr: 'حجم الصفقة', lwVen: 'المنصات',
+      lwV_bns: 'بينانس الفوري', lwV_bnf: 'بينانس للعقود', lwV_byf: 'بايبت للعقود', lwV_okx: 'OKX الفوري', lwV_hl: 'هايبرليكويد', lwV_cb: 'كوينبيس',
+      lwS_bnf: 'Binance F', lwS_bns: 'Binance S', lwS_byf: 'Bybit F', lwS_okx: 'OKX S', lwS_hl: 'Hyperliquid', lwS_cb: 'Coinbase',
+      lwEx: 'المنصة', lwSide: 'الجانب', lwPrice: 'السعر', lwSize: 'الحجم', lwDist: 'البعد عن السعر', lwAge: 'مدة الظهور', lwState: 'الحالة',
+      lwBid: 'شراء', lwAsk: 'بيع', lwNew: 'جديد', lwHeld: 'قائم', lwPre: '{t} على الأقل', lwMid: 'السعر الآن {p}',
+      lwNone: 'لا يوجد أمر بهذا الحجم الآن. حجم أصغر يُظهر المزيد.', lwWait: 'جارٍ قراءة دفاتر الأوامر…',
+      lwGoneT: 'أوامر كبيرة اختفت', lwGoneSub: '«وصل إليه السعر» يعني أن أفضل سعر في المنصة نفسها بلغ ذلك المستوى؛ «سُحب» يعني أنه اختفى والسعر ما زال بعيدًا عنه.',
+      lwHit: 'وصل إليه السعر', lwPull: 'سُحب', lwStood: 'بقي {t}', lwGoneNone: 'لا شيء بعد.',
+      lwTrT: 'صفقات كبيرة', lwTrSub: 'صفقات منفردة بالحجم المختار أو أكبر، من تدفقات صفقات بينانس الفوري وبينانس للعقود وبايبت للعقود.', lwTrNone: 'لا صفقة بهذا الحجم منذ فتح الصفحة.',
+      lwBuy: 'شراء', lwSell: 'بيع',
+      lwSumT: 'كل منصة', lwSumSub: 'الدولارات المعلّقة ضمن ±1٪ من سعر كل منصة. «+» تعني أن دفترها لا يصل إلى هناك، فالرقم الحقيقي أكبر.',
+      lwBids: 'شراء ±1٪', lwAsks: 'بيع ±1٪', lwImb: 'التوازن', lwBig: 'أوامر كبيرة', lwRead: 'قُرئ', lwNo: 'غير مدرج / غير متاح',
+      lwNote: 'يمكن سحب أي أمر في أي لحظة: الأمر الكبير هو ما كان هناك، لا وعدًا. تبدأ المدد من فتح هذه الصفحة. هايبرليكويد ينشر أقرب 20 مستوى فقط في كل جانب، وأسعار كوينبيس بالدولار الأمريكي لا بـ USDT.',
+      lwSaver: 'توفير البيانات مفعّل: تُقرأ الدفاتر كل 30 ثانية وتدفقات الصفقات متوقفة.', lwStoodPre: 'بقي {t} على الأقل', lwDs: '{n} ث', lwDm: '{n} د', lwDh: '{n} س'
+    }
+  };
+  if (MM.STRINGS) Object.keys(STR).forEach(function (l) { var o = MM.STRINGS[l] = MM.STRINGS[l] || {}; Object.keys(STR[l]).forEach(function (k) { if (o[k] == null) o[k] = STR[l][k]; }); });
+
+  /* ---------------------------------------------------------------- the books, and turning each answer into [[price, qty]] */
+  function f(v) { v = +v; return isFinite(v) ? v : NaN; }
+  function rows(a, pk, qk) {
+    var o = []; if (!Array.isArray(a)) return o;
+    for (var i = 0; i < a.length && o.length < 6000; i++) {
+      var r = a[i]; if (!r) continue;
+      var p = f(pk != null ? r[pk] : r[0]), q = f(qk != null ? r[qk] : r[1]);
+      if (p > 0 && q > 0) o.push([p, q]);
+    }
+    return o;
+  }
+  function post(url, body, ms) {
+    var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); }, ms || 12000);
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: c ? c.signal : undefined })
+      .then(function (r) { clearTimeout(t); if (!r.ok) throw new Error('http ' + r.status); return r.json(); }, function (e) { clearTimeout(t); throw e; });
+  }
+  var VEN = {
+    bns: { every: 10 },                                                  /* read from liq.js's live Binance spot book */
+    bnf: { every: 10, read: function (c) { return MM.getJSON('https://fapi.binance.com/fapi/v1/depth?symbol=' + c.bn + '&limit=1000', 12000).then(function (j) { return j && Array.isArray(j.bids) ? { b: rows(j.bids), a: rows(j.asks) } : null; }); } },
+    byf: { every: 10, read: function (c) { return MM.getJSON('https://api.bybit.com/v5/market/orderbook?category=linear&symbol=' + c.bn + '&limit=500', 12000).then(function (j) { var r = j && j.retCode === 0 && j.result; return r && Array.isArray(r.b) ? { b: rows(r.b), a: rows(r.a) } : null; }); } },
+    okx: { every: 10, read: function (c) { return MM.getJSON('https://www.okx.com/api/v5/market/books?instId=' + c.s + '-USDT&sz=400', 12000).then(function (j) { var r = j && j.code === '0' && Array.isArray(j.data) && j.data[0]; return r && Array.isArray(r.bids) ? { b: rows(r.bids), a: rows(r.asks) } : null; }); } },
+    hl: { every: 10, read: function (c) { return post('https://api.hyperliquid.xyz/info', { type: 'l2Book', coin: c.s }, 12000).then(function (j) { var L = j && j.levels; return Array.isArray(L) && L.length === 2 ? { b: rows(L[0], 'px', 'sz'), a: rows(L[1], 'px', 'sz') } : null; }); } },
+    cb: { every: 30, read: function (c) { return MM.getJSON('https://api.exchange.coinbase.com/products/' + c.s + '-USD/book?level=2', 20000).then(function (j) { return j && Array.isArray(j.bids) ? { b: rows(j.bids), a: rows(j.asks) } : null; }); } }
+  };
+  var VK = ['bns', 'bnf', 'byf', 'okx', 'hl', 'cb'];
+  var OSZ = [5e4, 1e5, 2.5e5, 5e5, 1e6, 2e6, 5e6, 1e7], TSZ = [1e4, 2.5e4, 5e4, 1e5, 2.5e5, 5e5, 1e6];
+  function defO(s) { return s === 'BTC' ? 1e6 : s === 'ETH' ? 5e5 : 1e5; }
+  function defT(s) { return s === 'BTC' ? 2.5e5 : s === 'ETH' ? 1e5 : 2.5e4; }
+
+  /* ---------------------------------------------------------------- the pure part (also run by the tests) */
+  /* one book → its best prices, the levels at or above min dollars, and dollars within ±1 % of its own mid */
+  function scan(B, min) {
+    if (!B || !B.b.length || !B.a.length) return null;
+    var bb = -Infinity, ba = Infinity, i;
+    for (i = 0; i < B.b.length; i++) if (B.b[i][0] > bb) bb = B.b[i][0];
+    for (i = 0; i < B.a.length; i++) if (B.a[i][0] < ba) ba = B.a[i][0];
+    if (!(bb > 0 && ba > 0)) return null;
+    var mid = (bb + ba) / 2, lo = mid * 0.99, hi = mid * 1.01, b1 = 0, a1 = 0, minB = Infinity, maxA = -Infinity, big = [];
+    B.b.forEach(function (r) { var u = r[0] * r[1]; if (r[0] >= lo) b1 += u; if (r[0] < minB) minB = r[0]; if (u >= min) big.push({ s: 'b', p: r[0], u: u }); });
+    B.a.forEach(function (r) { var u = r[0] * r[1]; if (r[0] <= hi) a1 += u; if (r[0] > maxA) maxA = r[0]; if (u >= min) big.push({ s: 'a', p: r[0], u: u }); });
+    return { bb: bb, ba: ba, mid: mid, b1: b1, a1: a1, fullB: minB <= lo, fullA: maxA >= hi, big: big };
+  }
+  /* a new reading of venue v against what was seen before. A level that is gone was "reached" when this venue's best
+     price has got to it (a bid at or above the best bid, an ask at or below the best ask), otherwise it was "pulled". */
+  function track(M, v, sc, now, first) {
+    var seen = {}, gone = [];
+    sc.big.forEach(function (x) {
+      var k = v + '|' + x.s + '|' + x.p, o = M[k];
+      if (o) { o.u = x.u; o.last = now; if (x.u > o.peak) o.peak = x.u; }
+      else M[k] = { k: k, v: v, s: x.s, p: x.p, u: x.u, peak: x.u, first: now, last: now, pre: !!first };
+      seen[k] = 1;
+    });
+    Object.keys(M).forEach(function (k) {
+      var o = M[k]; if (o.v !== v || seen[k]) return;
+      var hit = o.s === 'b' ? sc.bb <= o.p : sc.ba >= o.p;
+      gone.push({ v: v, s: o.s, p: o.p, u: o.peak, first: o.first, t: now, pre: o.pre, why: hit ? 'hit' : 'pull' });
+      delete M[k];
+    });
+    return gone;
+  }
+  function tradeRow(v, p, q, buy, t) { p = f(p); q = f(q); return p > 0 && q > 0 ? { v: v, p: p, u: p * q, b: !!buy, t: f(t) || Date.now() } : null; }
+  W.scan = scan; W.track = track; W.tradeRow = tradeRow; W.VK = VK;
+
+  /* ---------------------------------------------------------------- in the page */
+  var st = null;
+  function cfgOf(s) {
+    var all = MM.store.get('ek_mm_lw', {}) || {}, c = all[s] || {}, ven = all.ven || {};
+    var o = { min: OSZ.indexOf(+c.min) >= 0 ? +c.min : defO(s), tr: TSZ.indexOf(+c.tr) >= 0 ? +c.tr : defT(s), ven: {} };
+    VK.forEach(function (v) { o.ven[v] = ven[v] !== false; });
+    return o;
+  }
+  function saveCfg() {
+    if (!st) return; var all = MM.store.get('ek_mm_lw', {}) || {};
+    all[st.c.s] = { min: st.cfg.min, tr: st.cfg.tr }; all.ven = st.cfg.ven; MM.store.set('ek_mm_lw', all);
+  }
+  function live() { return !MM.saver() && 'WebSocket' in window; }
+  function readVen(v) {
+    if (!st || !st.cfg.ven[v] || d.hidden) return;
+    var c = st.c, me = st.gen, S = st.stat[v] = st.stat[v] || {};
+    var got = v === 'bns'
+      ? Promise.resolve(st.getBook && st.getBook()).then(function (B) { if (!B || !B.ready) return null; var s = B.snap(); return { b: s.bids, a: s.asks }; })
+      : VEN[v].read(c);
+    got.then(function (B) {
+      if (!st || st.gen !== me) return;
+      var sc = scan(B, st.cfg.min);
+      if (!sc) {
+        if (v !== 'bns') { S.ok = false; S.t = Date.now(); }
+        else if (!S.had && (S.tries = (S.tries || 0) + 1) < 25) setTimeout(function () { if (st && st.gen === me) readVen('bns'); }, 1500);   /* the live book is still loading */
+        paintSoon(); return;
+      }
+      var first = !S.ok && !S.had;
+      S.ok = true; S.had = true; S.t = Date.now(); S.sc = sc;
+      var g = track(st.M, v, sc, S.t, first);
+      if (g.length) { st.gone = g.concat(st.gone).slice(0, 40); }
+      paintSoon(); kickHeat();
+    }, function () { if (!st || st.gen !== me) return; S.ok = false; S.t = Date.now(); paintSoon(); });
+  }
+  function startPolls() {
+    stopPolls(); if (!st) return;
+    VK.forEach(function (v) {
+      var ms = (live() ? VEN[v].every : Math.max(30, VEN[v].every)) * 1000;
+      readVen(v); st.timers.push(setInterval(function () { readVen(v); }, ms));
+    });
+  }
+  function stopPolls() { if (st) { st.timers.forEach(clearInterval); st.timers = []; } }
+
+  /* large trades: Binance futures and Bybit futures streams here; Binance spot comes from liq.js through W.trade */
+  function addTrade(x) {
+    if (!st || !x || x.u < st.cfg.tr) return;
+    st.trades.unshift(x); if (st.trades.length > 60) st.trades.length = 60; paintSoon();
+  }
+  W.trade = function (v, t) { if (st && t) addTrade({ v: v, p: t.p, u: t.u, b: t.b, t: t.T || Date.now() }); };
+  function openWS() {
+    closeWS(); if (!st || !live() || d.hidden) return;
+    var sym = st.c.bn, me = st.gen;
+    if (st.cfg.ven.bnf) {
+      try {
+        var b = new WebSocket('wss://fstream.binance.com/ws/' + sym.toLowerCase() + '@aggTrade');
+        b.onmessage = function (e) { if (!st || st.gen !== me) return; try { var x = JSON.parse(e.data); addTrade(tradeRow('bnf', x.p, x.q, !x.m, x.T)); } catch (er) { } };
+        st.ws.push(b);
+      } catch (e) { }
+    }
+    if (st.cfg.ven.byf) {
+      try {
+        var y = new WebSocket('wss://stream.bybit.com/v5/public/linear'), ping = 0;
+        y.onopen = function () { try { y.send(JSON.stringify({ op: 'subscribe', args: ['publicTrade.' + sym] })); } catch (e) { } ping = setInterval(function () { try { y.send('{"op":"ping"}'); } catch (e) { } }, 20000); };
+        y.onmessage = function (e) {
+          if (!st || st.gen !== me) return;
+          try { var j = JSON.parse(e.data); if (Array.isArray(j.data) && /^publicTrade\./.test(j.topic || '')) j.data.forEach(function (x) { addTrade(tradeRow('byf', x.p, x.v, x.S === 'Buy', x.T)); }); } catch (er) { }
+        };
+        y.onclose = function () { clearInterval(ping); };
+        st.ws.push(y);
+      } catch (e) { }
+    }
+  }
+  function closeWS() { if (st) { st.ws.forEach(function (w) { try { w.close(); } catch (e) { } }); st.ws = []; } }
+
+  /* ---------------------------------------------------------------- lines on the heatmap (called by liq.js while it draws) */
+  W.paint = function (x, Y, plotW, H) {
+    if (!st) return;
+    var act = Object.keys(st.M).map(function (k) { return st.M[k]; }).filter(function (o) { return st.cfg.ven[o.v]; })
+      .sort(function (a, b) { return b.u - a.u; }).slice(0, 12), used = [];
+    if (!act.length) return;
+    x.save(); x.font = '600 10.5px "Space Grotesk",Vazirmatn,sans-serif'; x.textBaseline = 'middle'; x.textAlign = 'left'; x.direction = 'ltr';
+    act.forEach(function (o) {
+      var y = Y(o.p); if (!(y > 2 && y < H - 2)) return;
+      var col = o.s === 'b' ? '52,211,153' : '255,90,77';
+      x.strokeStyle = 'rgba(' + col + ',.85)'; x.lineWidth = 1; x.setLineDash([5, 4]);
+      x.beginPath(); x.moveTo(0, Math.round(y) + 0.5); x.lineTo(plotW, Math.round(y) + 0.5); x.stroke(); x.setLineDash([]);
+      if (used.some(function (u) { return Math.abs(u - y) < 14; })) return; used.push(y);
+      var t = MM.fmtUsd(o.u) + ' · ' + T('lwS_' + o.v), tw = x.measureText(t).width + 10;
+      x.fillStyle = 'rgba(11,11,12,.86)'; x.fillRect(6, y - 8, tw, 16);
+      x.fillStyle = 'rgb(' + col + ')'; x.fillText(t, 11, y + 0.5);
+    });
+    x.restore();
+  };
+  function kickHeat() { if (st && st.kick) st.kick(); }
+
+  /* ---------------------------------------------------------------- the card */
+  var pT = 0;
+  function paintSoon() { if (!st || pT) return; pT = setTimeout(function () { pT = 0; paint(); }, 300); }
+  function age(t) { return MM.ago(t); }
+  function dur(ms) { var s = Math.max(1, Math.round(ms / 1000)); return s < 60 ? T('lwDs', { n: MM.loc(s) }) : s < 3600 ? T('lwDm', { n: MM.loc(Math.round(s / 60)) }) : T('lwDh', { n: MM.loc((s / 3600).toFixed(1)) }); }
+  function since(t0) { return dur(Date.now() - t0); }
+  function mid() {
+    var b = st.stat.bns && st.stat.bns.sc; if (b) return b.mid;
+    for (var i = 0; i < VK.length; i++) { var s = st.stat[VK[i]]; if (s && s.ok && s.sc) return s.sc.mid; }
+    return NaN;
+  }
+  function paint() {
+    if (!st || !st.box || !d.body.contains(st.box)) return;
+    var m = mid(), any = VK.some(function (v) { return st.stat[v] && st.stat[v].ok; });
+    /* large orders now */
+    var act = Object.keys(st.M).map(function (k) { return st.M[k]; }).filter(function (o) { return st.cfg.ven[o.v]; });
+    var asks = act.filter(function (o) { return o.s === 'a'; }).sort(function (a, b) { return b.u - a.u; }).slice(0, 12).sort(function (a, b) { return b.p - a.p; });
+    var bids = act.filter(function (o) { return o.s === 'b'; }).sort(function (a, b) { return b.u - a.u; }).slice(0, 12).sort(function (a, b) { return b.p - a.p; });
+    var row = function (o) {
+      var dist = isFinite(m) ? (o.p / m - 1) * 100 : NaN, isNew = Date.now() - o.first < 60000 && !o.pre;
+      return '<tr class="' + (o.s === 'b' ? 'up' : 'dn') + '"><td>' + esc(T('lwV_' + o.v)) + '</td><td class="' + (o.s === 'b' ? 'up' : 'dn') + '">' + esc(T(o.s === 'b' ? 'lwBid' : 'lwAsk')) + '</td>' +
+        '<td class="mm-n" dir="ltr">' + esc(MM.fmtP(o.p)) + '</td><td class="mm-n" dir="ltr"><b>' + esc(MM.fmtUsd(o.u)) + '</b></td><td class="mm-n" dir="ltr">' + esc(MM.fmtPct(dist)) + '</td>' +
+        '<td>' + esc(o.pre ? T('lwPre', { t: since(o.first) }) : since(o.first)) + '</td><td>' + (isNew ? '<span class="mm-chip mm-n up lw-new">' + esc(T('lwNew')) + '</span>' : esc(T('lwHeld'))) + '</td></tr>';
+    };
+    var ob = st.box.querySelector('.lw-orders');
+    if (!any) ob.innerHTML = '<div class="mm-wait">' + esc(T('lwWait')) + '</div>';
+    else if (!asks.length && !bids.length) ob.innerHTML = '<p class="mm-p-note">' + esc(T('lwNone')) + '</p>';
+    else ob.innerHTML = '<div class="mm-tw"><table class="mm-ft lw-t"><thead><tr><th>' + [T('lwEx'), T('lwSide'), T('lwPrice'), T('lwSize'), T('lwDist'), T('lwAge'), T('lwState')].map(esc).join('</th><th>') + '</th></tr></thead><tbody>' +
+      asks.map(row).join('') + '<tr class="lw-mid"><td colspan="7">' + esc(T('lwMid', { p: MM.fmtP(m) })) + '</td></tr>' + bids.map(row).join('') + '</tbody></table></div>';
+    /* each exchange */
+    var sb = st.box.querySelector('.lw-sum');
+    sb.innerHTML = '<div class="mm-tw"><table class="mm-ft"><thead><tr><th>' + [T('lwEx'), T('lwBids'), T('lwAsks'), T('lwImb'), T('lwBig'), T('lwRead')].map(esc).join('</th><th>') + '</th></tr></thead><tbody>' +
+      VK.filter(function (v) { return st.cfg.ven[v]; }).map(function (v) {
+        var S = st.stat[v], sc = S && S.ok && S.sc;
+        if (!S || (!sc && S.ok !== false)) return '<tr><td>' + esc(T('lwV_' + v)) + '</td><td colspan="5" class="mm-p-note">' + esc(T('lwWait')) + '</td></tr>';
+        if (!sc) return '<tr><td>' + esc(T('lwV_' + v)) + '</td><td colspan="5" class="mm-p-note">' + esc(T('lwNo')) + '</td></tr>';
+        var im = sc.fullB && sc.fullA && sc.b1 + sc.a1 ? (sc.b1 - sc.a1) / (sc.b1 + sc.a1) * 100 : NaN, nb = 0, na = 0;
+        act.forEach(function (o) { if (o.v === v) { if (o.s === 'b') nb++; else na++; } });
+        return '<tr><td>' + esc(T('lwV_' + v)) + '</td><td class="mm-n up" dir="ltr">' + esc(MM.fmtUsd(sc.b1)) + (sc.fullB ? '' : '+') + '</td><td class="mm-n dn" dir="ltr">' + esc(MM.fmtUsd(sc.a1)) + (sc.fullA ? '' : '+') + '</td>' +
+          '<td class="mm-n ' + MM.cls(im) + '" dir="ltr">' + esc(MM.fmtPct(im, 0)) + '</td><td class="mm-n" dir="ltr"><span class="up">' + MM.loc(nb) + '</span> / <span class="dn">' + MM.loc(na) + '</span></td><td>' + esc(age(S.t)) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+    /* what went */
+    var gb = st.box.querySelector('.lw-gone');
+    gb.innerHTML = st.gone.length ? '<ol class="mm-trl">' + st.gone.slice(0, 14).map(function (g) {
+      return '<li class="' + (g.s === 'b' ? 'up' : 'dn') + '"><span>' + esc(T(g.why === 'hit' ? 'lwHit' : 'lwPull')) + '</span><b>' + esc(T('lwS_' + g.v)) + '</b><b class="mm-n" dir="ltr">' + esc(MM.fmtUsd(g.u)) + ' @ ' + esc(MM.fmtP(g.p)) + '</b>' +
+        '<small>' + esc(T(g.pre ? 'lwStoodPre' : 'lwStood', { t: dur(g.t - g.first) })) + '</small><small>' + esc(age(g.t)) + '</small></li>';
+    }).join('') + '</ol>' : '<p class="mm-p-note">' + esc(T('lwGoneNone')) + '</p>';
+    /* large trades */
+    var tb = st.box.querySelector('.lw-trades');
+    tb.innerHTML = st.trades.length ? '<ol class="mm-trl">' + st.trades.slice(0, 16).map(function (x) {
+      return '<li class="' + (x.b ? 'up' : 'dn') + '"><span>' + esc(T(x.b ? 'lwBuy' : 'lwSell')) + '</span><b>' + esc(T('lwS_' + x.v)) + '</b><b class="mm-n" dir="ltr">' + esc(MM.fmtUsd(x.u)) + ' @ ' + esc(MM.fmtP(x.p)) + '</b><small></small><small>' + esc(age(x.t)) + '</small></li>';
+    }).join('') + '</ol>' : '<p class="mm-p-note">' + esc(T(live() ? 'lwTrNone' : 'lwSaver')) + '</p>';
+  }
+  function controls() {
+    var c = st.box.querySelector('.lw-ctl'), cfg = st.cfg;
+    var sel = function (cls, label, list, cur) {
+      return '<label class="mm-sel">' + esc(label) + '<select class="' + cls + '">' + list.map(function (v) { return '<option value="' + v + '"' + (v === cur ? ' selected' : '') + '>\u200e≥\u200e ' + esc(MM.fmtUsd(v)) + '</option>'; }).join('') + '</select></label>';
+    };
+    c.innerHTML = sel('lw-min', T('lwMin'), OSZ, cfg.min) + sel('lw-tr', T('lwTr'), TSZ, cfg.tr) +
+      '<span class="lw-ven">' + VK.map(function (v) { return '<button type="button" class="mm-chip' + (cfg.ven[v] ? ' on' : '') + '" data-lwv="' + v + '" aria-pressed="' + !!cfg.ven[v] + '">' + esc(T('lwV_' + v)) + '</button>'; }).join('') + '</span>';
+  }
+  function reset() {
+    if (!st) return;
+    st.gen++; st.M = {}; st.gone = []; st.trades = []; st.stat = {};
+    controls(); paint(); kickHeat();
+    if (!d.hidden) { startPolls(); openWS(); }
+  }
+  W.mount = function (host, opts) {
+    W.unmount();
+    st = { gen: 0, M: {}, gone: [], trades: [], stat: {}, timers: [], ws: [], getBook: opts && opts.book, kick: opts && opts.kick, c: null, cfg: null };
+    if (!d.getElementById('lw-css')) d.head.appendChild(h('<style id="lw-css">.lw-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.lw-ven{display:flex;flex-wrap:wrap;gap:6px}.lw-t tr.lw-mid td{text-align:center;color:#f7931a;font-weight:700;font-size:.74rem;background:rgba(247,147,26,.07)}.lw-t td.up{color:#34d399}.lw-t td.dn{color:#ff5a4d}.lw-new{padding:2px 8px;font-size:.7rem}.mm-liq .lw-card .mm-two{margin-top:12px}.lw-sum .up{color:#34d399}.lw-sum .dn{color:#ff5a4d}</style>'));
+    st.box = h('<section class="mm-card lw-card"><div class="mm-ch"><h3>' + esc(T('lwT')) + '</h3></div><p class="mm-sub">' + esc(T('lwSub')) + '</p>' +
+      '<div class="lw-ctl"></div><div class="lw-orders"></div>' +
+      '<h4>' + esc(T('lwSumT')) + '</h4><p class="mm-sub">' + esc(T('lwSumSub')) + '</p><div class="lw-sum"></div>' +
+      '<div class="mm-two"><div><h4>' + esc(T('lwGoneT')) + '</h4><p class="mm-sub">' + esc(T('lwGoneSub')) + '</p><div class="lw-gone"></div></div>' +
+      '<div><h4>' + esc(T('lwTrT')) + '</h4><p class="mm-sub">' + esc(T('lwTrSub')) + '</p><div class="lw-trades"></div></div></div>' +
+      '<p class="mm-p-note">' + esc(T('lwNote')) + '</p></section>');
+    host.parentNode.insertBefore(st.box, host.nextSibling);
+    st.box.addEventListener('change', function (e) {
+      if (!st) return; var t = e.target;
+      if (t.classList.contains('lw-min')) { st.cfg.min = +t.value; saveCfg(); reset(); }
+      else if (t.classList.contains('lw-tr')) { st.cfg.tr = +t.value; saveCfg(); st.trades = st.trades.filter(function (x) { return x.u >= st.cfg.tr; }); paint(); }
+    });
+    st.box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-lwv]'); if (!b || !st) return;
+      var v = b.getAttribute('data-lwv'); st.cfg.ven[v] = !st.cfg.ven[v];
+      if (!VK.some(function (k) { return st.cfg.ven[k]; })) st.cfg.ven[v] = true;
+      saveCfg(); reset();
+    });
+    st.onVis = function () { if (!st) return; if (d.hidden) { stopPolls(); closeWS(); } else { startPolls(); openWS(); } };
+    d.addEventListener('visibilitychange', st.onVis);
+    st.ago = setInterval(paintSoon, 5000);
+  };
+  W.pick = function (c) {
+    if (!st || !c || !c.bn) return;
+    st.c = c; st.cfg = cfgOf(c.s); reset();
+  };
+  W.unmount = function () {
+    if (!st) return;
+    st.gen++; stopPolls(); closeWS(); clearInterval(st.ago); clearTimeout(pT); pT = 0;
+    d.removeEventListener('visibilitychange', st.onVis);
+    if (st.box && st.box.parentNode) st.box.parentNode.removeChild(st.box);
+    st = null;
+  };
+  W.state = function () { return st ? { sym: st.c && st.c.s, cfg: st.cfg, M: st.M, gone: st.gone, trades: st.trades, stat: st.stat } : null; };   /* for the tests */
+})();
