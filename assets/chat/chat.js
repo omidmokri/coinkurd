@@ -22,6 +22,9 @@
     set: function (k, v) { try { win.localStorage.setItem(k, v); } catch (e) { } },
     del: function (k) { try { win.localStorage.removeItem(k); } catch (e) { } }
   };
+  /* the relay list, found next to this script (../../data/chat/relays.json from assets/chat/), so a copy of the page works anywhere */
+  var RELAYS_URL = '/data/chat/relays.json';
+  try { if (doc.currentScript && doc.currentScript.src) { RELAYS_URL = new URL('../../data/chat/relays.json', doc.currentScript.src).href; } } catch (e) { }
   var CFG = { loc: {}, cities: [] };
   try { CFG = JSON.parse($('ch-cfg').textContent) || CFG; } catch (e) { }
 
@@ -144,7 +147,7 @@
 
   /* ---------------- relays list (data/chat/relays.json, updated on the site by a scheduled job) ---------------- */
   function loadRelays() {
-    return fetch('/data/chat/relays.json', { credentials: 'omit', cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    return fetch(RELAYS_URL, { credentials: 'omit', cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (j && Array.isArray(j.geo)) {
         RELAYS.geo = j.geo.filter(function (a) { return Array.isArray(a) && a.length === 3 && typeof a[0] === 'string' && isFinite(a[1]) && isFinite(a[2]); }).slice(0, 3000);
       }
