@@ -71,7 +71,7 @@ def page():
     cities = [{"fa": a, "ckb": b, "en": c, "lat": la, "lon": lo} for a, b, c, la, lo in CITIES]
     cfg = json.dumps({"loc": locs, "cities": cities}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     welcome = f"""<template id="ch-welcome-t"><div class="ch-welcome">
-<h2>{tri("کجا گفت‌وگو کنیم؟", "لە کوێ گفتوگۆ بکەین؟", "Where shall we talk?")}</h2>
+<p class="ch-wh">{tri("کجا گفت‌وگو کنیم؟", "لە کوێ گفتوگۆ بکەین؟", "Where shall we talk?")}</p>
 <p>{tri("هر ناحیه یک کانال دارد. کانال ناحیهٔ خودتان را باز کنید یا یکی از شهرها را انتخاب کنید.",
          "هەر ناوچەیەک کەناڵێکی هەیە. کەناڵی ناوچەی خۆت بکەرەوە یان یەکێک لە شارەکان هەڵبژێرە.",
          "Every area has a channel. Open the channel of your own area, or pick one of the cities.")}</p>

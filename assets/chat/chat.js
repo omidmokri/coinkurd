@@ -113,7 +113,8 @@
   var seedHex = ls.get('ek_chat_seed');
   if (!seedHex || !/^[0-9a-f]{64}$/.test(seedHex)) { seedHex = C.hex(C.newSecret()); ls.set('ek_chat_seed', seedHex); }
   var seed = C.unhex(seedHex);
-  var nick = cleanNick(ls.get('ek_chat_nick')) || ('anon' + (1000 + Math.floor(Math.random() * 9000)));
+  var nick = cleanNick(ls.get('ek_chat_nick'));
+  if (!nick) { nick = 'anon' + (1000 + Math.floor(Math.random() * 9000)); ls.set('ek_chat_nick', nick); }
   var muted = {};
   try { (JSON.parse(ls.get('ek_chat_muted') || '[]') || []).forEach(function (p) { if (/^[0-9a-f]{64}$/.test(p)) { muted[p] = 1; } }); } catch (e) { }
   var known = [];          // geohashes whose identity may receive private messages (newest first, at most 12)
