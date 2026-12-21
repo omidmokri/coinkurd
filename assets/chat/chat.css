@@ -4,8 +4,10 @@
 .ch-wrap{--c-card:#11141a;--c-in:#181c24;--c-line:rgba(255,255,255,.09);--c-ink:#f4f3ef;--c-mute:#9a9da6;
   --c-o:#f7931a;--c-o2:#ffb347;--c-r:#f87171;--c-g:#4ade80;
   position:relative;max-width:1180px;margin:0 auto;padding:18px 14px 64px;color:var(--c-ink);line-height:1.75;font-size:16px}
+.ch-help,.ch-menu,.ch-toast{--c-card:#11141a;--c-in:#181c24;--c-line:rgba(255,255,255,.09);--c-ink:#f4f3ef;--c-mute:#9a9da6;
+  --c-o:#f7931a;--c-o2:#ffb347;--c-r:#f87171;--c-g:#4ade80}
 .ch-body{margin:0;background:#07080a}
-.ch-wrap,.ch-wrap button,.ch-wrap input,.ch-wrap textarea,.ch-menu,.ch-menu button,.ch-toast{font-family:var(--ek-font,'Vazirmatn',system-ui,sans-serif)}
+.ch-wrap,.ch-wrap button,.ch-wrap input,.ch-wrap textarea,.ch-menu,.ch-menu button,.ch-toast,.ch-help,.ch-help button{font-family:var(--ek-font,'Vazirmatn',system-ui,sans-serif)}
 .ch-wrap *,.ch-menu *{box-sizing:border-box}
 .ch-wrap [hidden],.ch-menu[hidden],.ch-toast[hidden],.ch-menu [hidden]{display:none!important}
 .ch-wrap a{color:var(--c-o2)}
@@ -154,7 +156,9 @@ body.ch-noscroll{overflow:hidden}
 .ch-help [hidden]{display:none!important}
 .ch-help[hidden]{display:none!important}
 .ch-help *{box-sizing:border-box}
-.ch-help .ch-x,.ch-tip .ch-x{display:inline-grid}
+.ch-help .ch-x,.ch-tip .ch-x{display:inline-grid;place-items:center;width:34px;height:34px;flex:0 0 auto;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:1.25rem;line-height:1;cursor:pointer;padding:0}
+.ch-tip .ch-x{width:28px;height:28px;font-size:1.05rem}
+.ch-help .ch-btn{font-family:inherit}
 
 /* ---- inside «فضای من» (/me/): the same chat, sized for a tab */
 .ch-embed{max-width:none;padding:0 0 8px;margin:0}

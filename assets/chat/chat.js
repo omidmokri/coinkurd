@@ -18,7 +18,10 @@
   if (!app) { return; }
   /* inside another page («فضای من»): that page owns the language switch, the address and the title, so the chat
      follows <html lang>, touches only its own text and leaves the address (#…) alone */
-  var root = $('ch-main') || app, EMBED = root.getAttribute('data-embed') === '1';
+  var root = $('ch-main') || app, EMBED = root.getAttribute('data-embed') === '1', scopes = [root];
+  /* the host page's panels can make position:fixed relative to themselves, so the guide, the name menu and the
+     toast move to <body> there */
+  if (EMBED) { ['ch-help', 'ch-menu', 'ch-toast'].forEach(function (id) { var n = $(id); if (n) { doc.body.appendChild(n); scopes.push(n); } }); }
   if (!C || !win.WebSocket || !win.crypto || !win.crypto.getRandomValues) { $('ch-nojs').hidden = false; $('ch-nojs-t').hidden = true; return; }
   var ls = {
     get: function (k) { try { return win.localStorage.getItem(k); } catch (e) { return null; } },
@@ -38,8 +41,10 @@
     if (l !== 'fa' && l !== 'ckb' && l !== 'en') { return; }
     lang = l;
     if (!EMBED) { ls.set('ck_lang', l); de.setAttribute('lang', l); de.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl'); }
-    var all = (EMBED ? root : doc).querySelectorAll('[data-lang]');
-    for (var i = 0; i < all.length; i++) { var id = all[i].id; if (id === 'ekh' || id === 'ekf' || id === 'ekb') { continue; } all[i].hidden = all[i].getAttribute('data-lang') !== l; }
+    (EMBED ? scopes : [doc]).forEach(function (sc) {
+      var all = sc.querySelectorAll('[data-lang]');
+      for (var i = 0; i < all.length; i++) { var id = all[i].id; if (id === 'ekh' || id === 'ekf' || id === 'ekb') { continue; } all[i].hidden = all[i].getAttribute('data-lang') !== l; }
+    });
     if (!EMBED) { try { win.dispatchEvent(new win.CustomEvent('ek-lang', { detail: l })); } catch (e) { } }
     relabel();
   }
