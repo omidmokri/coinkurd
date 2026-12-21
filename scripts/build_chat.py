@@ -133,7 +133,7 @@ def page():
 <script type="application/json" id="ch-cfg">{cfg}</script>
 </head><body class="ch-body">
 {chrome.header("fa")}
-<main class="ch-wrap" id="ek-main">
+<main class="ch-wrap" id="ch-main">
 <div class="ch-hero">
 <h1>{tri("چت انتخاب", "چاتی ئەنتخاب", "Entekhab Chat")}</h1>
 <p class="ch-lead">{tri("با آدم‌های شهر و منطقهٔ خودتان گفت‌وگو کنید؛ بدون ثبت‌نام، بدون شماره تلفن و بدون سرور مرکزی. پیام‌های خصوصی سرتاسری رمزنگاری می‌شوند.",
