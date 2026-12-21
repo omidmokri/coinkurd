@@ -399,7 +399,12 @@
         var d = JSON.parse(t); if (!d || d.kind !== 'entekhab-ecash-backup' || typeof d.mints !== 'object') { throw new Error('x'); }
         var n = 0; Object.keys(d.mints).forEach(function (u) { var m = mintUrl(u); if (m && d.mints[u] && Array.isArray(d.mints[u].proofs)) { var ps = d.mints[u].proofs.filter(okProof); n += sum(ps); addProofs(m, ps); if (!S.mints[m].name && typeof d.mints[u].name === 'string') { S.mints[m].name = H.clean(d.mints[u].name, 60); } } });
         if (Array.isArray(d.sent)) { d.sent.forEach(function (x) { if (x && typeof x.token === 'string' && mintUrl(x.mint) && !S.sent.some(function (y) { return y.token === x.token; })) { S.sent.push({ token: x.token, mint: mintUrl(x.mint), a: +x.a || 0, t: +x.t || Date.now() }); } }); }
-        S.on = true; save(); draw(); note(T('restored', sats(n)));
+        S.on = true; save(); note(T('busy'));
+        /* an old backup can hold proofs that were spent since: ask each mint and keep only the unspent */
+        var before = total();
+        return Promise.all(Object.keys(S.mints).map(function (m) { return sweep(m).catch(function () { return 0; }); })).then(function () {
+          draw(); note(T('restored', sats(Math.max(0, n - (before - total())))));
+        });
       }).catch(function () { note(T('bad_file'), true); });
     });
     var o = sec(T('off'));
