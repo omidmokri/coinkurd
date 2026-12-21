@@ -125,6 +125,68 @@
     return out.reverse();
   };
 
+
+  /* every cycle on one chart, laid over each other from the same kind of day (the pivot), as a multiple of the
+     pivot's price. al: top | bottom | halving
+       top      from each cycle top (its daily high) to the next top; the event is the bottom
+       bottom   from each cycle bottom (its daily low) to the next top; the event is that top
+       halving  from each halving (that day's close) to the next halving; the event is the cycle top
+     Only cycles 2–4 (the finished cycles that began at a halving) make the window and the levels; the first cycle
+     began before any halving and is drawn and matched, not counted.
+     match: how close the current path is to each past one over the days they share: 100 × e^(−mean |ln a − ln b|),
+     so 100% is the same path and 70% means the two paths sat about 1.4× apart on an average day. */
+  M.overlay = function (D, E, al) {
+    var C = D.C, H = D.H, L = D.L, last = D.last, S = [];
+    for (var i = 0; i < E.length; i++) {
+      var c = E[i], nx = E[i + 1] || null, p, base, end, ev = null, prov = false;
+      var nxTop = known(nx, last) ? nx.P : -1;                  /* the next top, once a bottom after it shows it was the top */
+      if (al === 'top') {
+        if (!known(c, last)) continue;
+        p = c.P; base = H[p];
+        end = nxTop > p ? nxTop : last;
+        if (c.L >= 0) ev = { day: c.L - p, r: L[c.L] / base, done: !c.cur };
+      } else if (al === 'bottom') {
+        if (c.L < 0) continue;
+        p = c.L; base = L[p]; prov = !!c.cur;
+        end = nxTop > p ? nxTop : last;
+        if (nxTop > p) ev = { day: nxTop - p, r: H[nxTop] / base, done: true };
+      } else {
+        if (c.h0 < 0 || c.h0 > last) continue;
+        p = c.h0; base = C[p];
+        end = Math.min(c.e, last);
+        if (known(c, last)) ev = { day: c.P - p, r: H[c.P] / base, done: true };
+      }
+      if (!(base > 0) || end <= p) continue;
+      var v = new Array(end - p + 1);
+      for (var j = p; j <= end; j++) v[j - p] = C[j] / base;
+      S.push({ k: c.k, cur: !!c.cur, p: p, base: base, n: end - p, end: end, v: v, ev: ev, prov: prov });
+    }
+    var cur = S.filter(function (s) { return s.cur; })[0] || null;
+    var past = S.filter(function (s) { return !s.cur && s.k >= 2 && s.ev && s.ev.done; });
+    var out = { al: al, series: S, cur: cur, win: null, levels: [], match: [], best: null, longer: 0, nPast: past.length };
+    if (past.length) {
+      var dd = past.map(function (s) { return s.ev.day; });
+      out.win = { a: Math.min.apply(null, dd), b: Math.max.apply(null, dd) };
+      if (cur && !(cur.ev && cur.ev.done && al !== 'top')) {
+        /* where this cycle would end up if it went as far as each past one (the bear: as deep; the others: as high) */
+        if (!(al === 'halving' && cur.ev)) out.levels = past.map(function (s) { return { k: s.k, r: s.ev.r, price: s.ev.r * cur.base }; });
+        out.longer = past.filter(function (s) { return s.ev.day < cur.n; }).length;
+      }
+    }
+    if (cur && cur.n >= 30) {
+      S.forEach(function (s) {
+        if (s.cur) return;
+        var m = Math.min(cur.n, s.n); if (m < 30) return;
+        var sum = 0, cnt = 0;
+        for (var t = 0; t <= m; t++) if (cur.v[t] > 0 && s.v[t] > 0) { sum += Math.abs(Math.log(cur.v[t] / s.v[t])); cnt++; }
+        if (cnt) out.match.push({ k: s.k, pct: Math.round(100 * Math.exp(-sum / cnt)), days: m });
+      });
+      out.match.forEach(function (x) { if (!out.best || x.pct > out.best.pct) out.best = x; });
+    }
+    return out;
+  };
+  function known(c, last) { return !!c && c.P >= 0 && c.P <= last && (!c.cur || c.L >= 0); }
+
   /* the simple moving average of the closes (the 200-day line) */
   M.sma = function (A, w) {
     var out = new Array(A.length), s = 0;

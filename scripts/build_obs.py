@@ -16,7 +16,7 @@ import chrome   # the shared @font-face block (fonts served from this domain)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://entekhab.net"
-V = "51"           # asset version (bump with any change to assets/obs/*)
+V = "52"           # asset version (bump with any change to assets/obs/*)
 LANGS = ("fa", "ckb", "ar", "en")
 HUB_PATH = "charts"
 
@@ -765,6 +765,8 @@ T.update({
                 "<b>گاوی بعدی:</b> از هر هاوینگ تا سقفِ پس از هاوینگ بعدی؛ کل یک چرخه و صعود بعدی‌اش در یک ردیف.",
                 "<b>خط طلایی:</b> قیمت تحقق‌یافته، یعنی میانگین قیمتی که هر کوین آخرین بار با آن جابه‌جا شده. هر جا قیمت زیر آن رفته نارنجی شده؛ کف چرخه‌های گذشته همان‌جا بوده.",
                 "<b>امروز:</b> خط نقطه‌چین و قیمت زندهٔ Binance؛ آنچه بعد از امروز است کم‌رنگ است.",
+                "<b>روی هم:</b> همهٔ چرخه‌ها روی یک نمودار، از سقف (خرس تا کف)، از کف (گاوی تا سقف بعدی) یا از هاوینگ؛ با درصد شباهت مسیر این چرخه به هر چرخهٔ گذشته، پنجرهٔ روزهایی که کف یا سقف چرخه‌های گذشته در آن افتاد، و سطح قیمتی که این خرس اگر به عمق هر خرس گذشته برسد به آن می‌رسد.",
+                "<b>میانگین‌ها:</b> میانگین ۱۲۸، ۲۰۰ و ۳۶۵ روزه و میانگین ۲۰۰ هفته‌ای روی ردیف‌ها، هر کدام جدا روشن و خاموش می‌شود.",
                 "<b>ابزارها:</b> مقیاس لگاریتمی یا خطی، هر ردیف تمام‌عرض یا همه به مقیاس روز، روشن و خاموش کردن هر لایه، تصویر ۴:۵ و ۱۶:۹ برای انتشار و لینک همین نما."]),
                    ("چرخه‌ها چطور بریده می‌شوند", [
                        "<b>سقف:</b> بالاترین قیمت روز در ۸۰۰ روز پس از هاوینگ همان چرخه (چرخهٔ اول: پیش از هاوینگ اول). همهٔ سقف‌ها تا امروز ۳۶۷ تا ۵۴۸ روز پس از هاوینگشان آمده‌اند.",
@@ -775,7 +777,7 @@ T.update({
                        "تا امروز فقط چهار چرخهٔ کامل گذشته است؛ هیچ الگویی بر این تعداد کم، قانون آماری نیست.",
                        "تا ۲۰۱۷ فقط قیمت پایانی روز در دسترس است، پس سقف و کف آن سال‌ها کمی با بالاترین و پایین‌ترین قیمت روز فرق دارد.",
                        "روزهای چرخهٔ اول از بلاک پیدایش (ژانویهٔ ۲۰۰۹) شمرده می‌شود، اما نخستین قیمت از ژوئیهٔ ۲۰۱۰ است.",
-                       "منبع: دادهٔ همگانی Coin Metrics (مجوز CC BY-NC)، شمع‌های روزانهٔ Binance و mempool.space. ایدهٔ چیدمان از «Bitcoin Cycle Pattern» در objk.dev است و طراحی و کد مال خود این سایت است. توصیهٔ مالی نیست."])],
+                       "منبع: دادهٔ همگانی Coin Metrics (مجوز CC BY-NC)، شمع‌های روزانهٔ Binance و mempool.space. ایدهٔ چیدمان از «Bitcoin Cycle Pattern» در objk.dev است؛ حالت روی هم، پنجره و سطح‌ها از نمودار چرخهٔ Alpha Factory، نمودارهای بیت‌کوین Tailwind Macro، BTC Cycle Lab و پروژهٔ متن‌باز bitcoin-cycles از Nick Norcross (مجوز MIT): <a href='https://github.com/nnorx/bitcoin-cycles' target='_blank' rel='noopener'>github.com/nnorx/bitcoin-cycles</a>. طراحی و کد مال خود این سایت است. توصیهٔ مالی نیست."])],
             "ckb": [("ئەم پەڕەیە چی پیشان دەدات", [
                 "<b>هەر ڕیزێک خولێک:</b> نوێترین خول لە سەرەوەیە. زەمینەی سەوز قۆناغی هەستان و گەڕانەوەیە و زەمینەی سوور قۆناغی دابەزین؛ لەسەر هەر قۆناغێک ژمارەی ڕۆژەکان و لە خوارەوەی ڕێژەی گۆڕان نووسراوە.",
                 "<b>هاڤینگەکان:</b> لە هەر هاڤینگێکەوە تا هاڤینگی دواتر — هەستان تا لووتکە، دابەزین تا بنکە، و گەڕانەوە تا هاڤینگی دواتر.",
@@ -783,6 +785,8 @@ T.update({
                 "<b>گای داهاتوو:</b> لە هەر هاڤینگێکەوە تا ئەو لووتکەیەی دوای هاڤینگی دواتر دێت؛ هەموو خولێک و هەستانی دواتری لە یەک ڕیزدا.",
                 "<b>هێڵی زێڕین:</b> نرخی بەدیهاتوو، واتە ناوەندی ئەو نرخەی هەر کۆینێک دوایین جار پێی گوازراوەتەوە. هەر شوێنێک نرخ کەوتبێتە ژێری پرتەقاڵی کراوە؛ بنکەی خولەکانی پێشوو لەوێ بووە.",
                 "<b>ئەمڕۆ:</b> هێڵی خاڵخاڵ و نرخی زیندووی Binance؛ ئەوەی دوای ئەمڕۆیە کاڵترە.",
+                "<b>لەسەر یەک:</b> هەموو خولەکان لەسەر یەک نەخشە، لە لووتکەوە (ورچ تا بنکە)، لە بنکەوە (گا تا لووتکەی دواتر) یان لە هاڤینگەوە؛ بە ڕێژەی لێکچوونی ڕێگای ئەم خولە لەگەڵ هەر خولێکی پێشوو، پەنجەرەی ئەو ڕۆژانەی بنکە یان لووتکەی خولەکانی پێشوو تێیدا کەوتن، و ئەو ئاستەی نرخ کە ئەم ورچە ئەگەر بە قووڵیی هەر ورچێکی پێشوو بگات پێی دەگات.",
+                "<b>ناوەندەکان:</b> ناوەندی ١٢٨، ٢٠٠ و ٣٦٥ ڕۆژە و ناوەندی ٢٠٠ هەفتەیی لەسەر ڕیزەکان، هەر یەکەیان جیا دادەگیرسێت و دەکوژێتەوە.",
                 "<b>ئامرازەکان:</b> پێوەری لۆگاریتمی یان هێڵی، هەر ڕیزێک بە پانیی تەواو یان هەموو بە پێوەری ڕۆژ، هەڵکردن و کوژاندنەوەی هەر چینێک، وێنەی ٤:٥ و ١٦:٩ بۆ بڵاوکردنەوە و لینکی ئەم دیمەنە."]),
                     ("خولەکان چۆن دەبڕدرێن", [
                         "<b>لووتکە:</b> بەرزترین نرخی ڕۆژ لە ٨٠٠ ڕۆژ دوای هاڤینگی هەمان خول (خولی یەکەم: پێش هاڤینگی یەکەم). هەموو لووتکەکان تا ئەمڕۆ ٣٦٧ تا ٥٤٨ ڕۆژ دوای هاڤینگەکەیان هاتوون.",
@@ -793,7 +797,7 @@ T.update({
                         "تا ئەمڕۆ تەنها چوار خولی تەواو تێپەڕیون؛ هیچ شێوازێک لەسەر ئەم ژمارە کەمە یاسایەکی ئاماری نییە.",
                         "تا ٢٠١٧ تەنها نرخی کۆتایی ڕۆژ هەیە، بۆیە لووتکە و بنکەی ئەو ساڵانە کەمێک جیاوازە لە بەرزترین و نزمترین نرخی ڕۆژ.",
                         "ڕۆژەکانی خولی یەکەم لە بلۆکی دەستپێکەوە (کانوونی دووەمی ٢٠٠٩) دەژمێردرێن، بەڵام یەکەم نرخ لە تەممووزی ٢٠١٠ـەوەیە.",
-                        "سەرچاوە: داتای گشتیی Coin Metrics (مۆڵەتی CC BY-NC)، مۆمە ڕۆژانەکانی Binance و mempool.space. بیرۆکەی ڕیزبەندی لە «Bitcoin Cycle Pattern»ـی objk.dev ـەوەیە و دیزاین و کۆد هی خودی ئەم ماڵپەڕەن. ئامۆژگاریی دارایی نییە."])],
+                        "سەرچاوە: داتای گشتیی Coin Metrics (مۆڵەتی CC BY-NC)، مۆمە ڕۆژانەکانی Binance و mempool.space. بیرۆکەی ڕیزبەندی لە «Bitcoin Cycle Pattern»ـی objk.dev ـەوەیە؛ دۆخی لەسەر یەک، پەنجەرە و ئاستەکان لە نەخشەی خولی Alpha Factory، نەخشەکانی بیتکۆینی Tailwind Macro، BTC Cycle Lab و پڕۆژەی کراوەی bitcoin-cycles ـی Nick Norcross (مۆڵەتی MIT): <a href='https://github.com/nnorx/bitcoin-cycles' target='_blank' rel='noopener'>github.com/nnorx/bitcoin-cycles</a>. دیزاین و کۆد هی خودی ئەم ماڵپەڕەن. ئامۆژگاریی دارایی نییە."])],
             "ar": [("ماذا تُظهر هذه الصفحة", [
                 "<b>كل صف دورة:</b> الأحدث في الأعلى. الخلفية الخضراء مرحلة الصعود والتعافي، والحمراء مرحلة الهبوط؛ فوق كل مرحلة عدد أيامها وفي أسفلها نسبة التغيّر.",
                 "<b>التنصيفات:</b> من كل تنصيف إلى التالي — صعود إلى القمة، هبوط إلى القاع، وتعافٍ حتى التنصيف التالي.",
@@ -801,6 +805,8 @@ T.update({
                 "<b>الصعود التالي:</b> من كل تنصيف إلى القمة التي تلي التنصيف التالي؛ دورة كاملة وصعودها التالي في صف واحد.",
                 "<b>الخط الذهبي:</b> السعر المحقّق، أي متوسط السعر الذي تحرّكت به كل عملة آخر مرة. حيث هبط السعر تحته صار برتقاليًّا؛ هناك كانت قيعان الدورات السابقة.",
                 "<b>اليوم:</b> خط منقّط وسعر Binance المباشر؛ وما بعد اليوم باهت.",
+                "<b>التراكب:</b> كل الدورات على رسم واحد، من القمة (الهبوط حتى القاع)، أو من القاع (الصعود حتى القمة التالية)، أو من التنصيف؛ مع نسبة تشابه مسار هذه الدورة بكل دورة سابقة، ونافذة الأيام التي وقعت فيها قيعان الدورات السابقة أو قممها، ومستوى السعر الذي يبلغه هذا الهبوط لو وصل إلى عمق كل هبوط سابق.",
+                "<b>المتوسطات:</b> متوسط ١٢٨ و٢٠٠ و٣٦٥ يومًا ومتوسط ٢٠٠ أسبوع على الصفوف، كل منها يُشغَّل ويُطفأ وحده.",
                 "<b>الأدوات:</b> مقياس لوغاريتمي أو خطي، كل صف بعرضه الكامل أو الجميع بمقياس الأيام، إظهار كل طبقة وإخفاؤها، صورة ٤:٥ و١٦:٩ للنشر ورابط هذا العرض."]),
                    ("كيف تُقسَم الدورات", [
                        "<b>القمة:</b> أعلى سعر يومي خلال ٨٠٠ يوم بعد تنصيف الدورة نفسها (الدورة الأولى: قبل التنصيف الأول). جاءت كل القمم حتى اليوم بعد ٣٦٧ إلى ٥٤٨ يومًا من تنصيفها.",
@@ -811,7 +817,7 @@ T.update({
                        "لم تكتمل حتى اليوم سوى أربع دورات؛ لا نمط على هذا العدد القليل قانونٌ إحصائي.",
                        "حتى ٢٠١٧ لا يتوفّر إلا سعر الإغلاق اليومي، فتختلف قمم تلك السنوات وقيعانها قليلًا عن أعلى سعر وأدناه في اليوم.",
                        "تُعدّ أيام الدورة الأولى من كتلة التكوين (يناير ٢٠٠٩)، لكن أول سعر من يوليو ٢٠١٠.",
-                       "المصدر: بيانات Coin Metrics العامة (رخصة CC BY-NC)، وشموع Binance اليومية وmempool.space. فكرة الترتيب من «Bitcoin Cycle Pattern» على objk.dev، والرسم والشيفرة من هذا الموقع نفسه. ليست نصيحة مالية."])],
+                       "المصدر: بيانات Coin Metrics العامة (رخصة CC BY-NC)، وشموع Binance اليومية وmempool.space. فكرة الترتيب من «Bitcoin Cycle Pattern» على objk.dev؛ والتراكب والنافذة والمستويات مستوحاة من رسم الدورات في Alpha Factory ورسوم Tailwind Macro وBTC Cycle Lab والمشروع المفتوح bitcoin-cycles لـNick Norcross (رخصة MIT): <a href='https://github.com/nnorx/bitcoin-cycles' target='_blank' rel='noopener'>github.com/nnorx/bitcoin-cycles</a>. الرسم والشيفرة من هذا الموقع نفسه. ليست نصيحة مالية."])],
             "en": [("What the page shows", [
                 "<b>One row per cycle:</b> the newest on top. Green ground is the rise and the recovery, red ground the fall; every phase carries its days along the top and its change at the foot.",
                 "<b>Halvings:</b> from each halving to the next — up to the top, down to the bottom, and back up to the next halving.",
@@ -819,6 +825,8 @@ T.update({
                 "<b>Next bull:</b> from each halving to the top after the next halving; a whole cycle and the rise after it in one row.",
                 "<b>The gold line:</b> the realized price, the average price at which every coin last moved. Where the price fell under it the gap is orange; that is where the past cycles bottomed.",
                 "<b>Today:</b> a dotted line and Binance’s live price; whatever lies after today is dimmed.",
+                "<b>Overlay:</b> every cycle on one chart, from the top (the bear, down to its bottom), from the bottom (the bull, up to the next top) or from the halving; with how alike this cycle’s path is to each past one, the window of days where the past bottoms or tops fell, and the price this bear would reach if it went as deep as each past one.",
+                "<b>Averages:</b> the 128, 200 and 365-day averages and the 200-week average on the rows, each switched on and off on its own.",
                 "<b>Tools:</b> log or linear scale, each row full width or all to the same scale of days, every layer on or off, 4:5 and 16:9 pictures ready to post, and a link to the view."]),
                    ("How the cycles are cut", [
                        "<b>Top:</b> the highest daily high within 800 days after the cycle’s halving (the first cycle: before the first halving). Every top so far came 367 to 548 days after its halving.",
@@ -829,7 +837,7 @@ T.update({
                        "Only four full cycles have passed; no pattern on so few is a statistical law.",
                        "Before 2017 only the daily close is available, so those years’ tops and bottoms differ slightly from the day’s high and low.",
                        "The first cycle’s days are counted from the genesis block (January 2009), but the first price is from July 2010.",
-                       "Source: Coin Metrics community data (CC BY-NC licence), Binance daily candles and mempool.space. The layout idea is “Bitcoin Cycle Pattern” at objk.dev; the drawing and the code are this site’s own. Not financial advice."])]},
+                       "Source: Coin Metrics community data (CC BY-NC licence), Binance daily candles and mempool.space. The layout idea is “Bitcoin Cycle Pattern” at objk.dev; the overlay, the window and the levels follow Alpha Factory’s cycle chart, Tailwind Macro’s Bitcoin charts, BTC Cycle Lab and Nick Norcross’s open-source bitcoin-cycles (MIT licence): <a href='https://github.com/nnorx/bitcoin-cycles' target='_blank' rel='noopener'>github.com/nnorx/bitcoin-cycles</a>. The drawing and the code are this site’s own. Not financial advice."])]},
     },
     "wave": {
         "title": "شاخص موج بلاکی: جایگاه در چرخهٔ هاوینگ | entekhab.net",

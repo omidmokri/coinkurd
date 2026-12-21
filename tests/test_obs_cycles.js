@@ -39,6 +39,17 @@ const lastT = D.d0 + D.last * 864e5;
 const D2 = EP.prep(raw, { t: lastT + 2 * 864e5, p: 50000, h: 51000, l: 49000 });
 check(D2.last === D.last + 2 && D2.C[D2.last] === 50000 && D2.H[D2.last] === 51000, 'live day appended');
 
+/* ---- the overlay: every cycle from the same kind of day */
+const OT = EP.overlay(D, E, 'top'), OBo = EP.overlay(D, E, 'bottom'), OH = EP.overlay(D, E, 'halving');
+check(OT.series.length === 5 && OT.cur && OT.cur.k === 5, 'overlay top: five cycles, the current one last');
+check(OT.series.every(s => Math.abs(s.v[0] * s.base - D.C[s.p]) < 1e-6 && s.v.length === s.n + 1), 'overlay top: paths start at the pivot');
+check(OT.win && OT.win.a === 363 && OT.win.b === 406, 'overlay top: bottom window 363–406 days (cycles 2–4)');
+check(OT.levels.length === 3 && OT.levels.every(l => l.price > 10000 && l.price < 40000), 'overlay top: three price levels from past depths');
+check(OT.best && OT.match.length === 4 && OT.match.every(m => m.pct > 0 && m.pct <= 100), 'overlay top: a match for every past cycle');
+check(OBo.win && OBo.win.a >= 1000 && OBo.win.b <= 1100 && OBo.cur && OBo.cur.prov, 'overlay bottom: top window ~1,050 days, current bottom provisional');
+check(OH.series.length === 4 && OH.series[0].k === 2 && OH.win.a === 371 && OH.win.b === 548 && OH.levels.length === 0, 'overlay halving: cycles 2–5, top window 371–548');
+OT.series.forEach(s => { if (!s.cur) check(s.ev && s.ev.done && s.ev.r < 1 && s.ev.r > 0, 'overlay top: cycle ' + s.k + ' bottom'); });
+
 /* ---- every view drawn on a stand-in canvas (no browser needed) */
 const store = {};
 const ctx = new Proxy({}, { get: (t, k) => k === 'measureText' ? (s => ({ width: String(s).length * 7 })) : k in t ? t[k] : (k === 'createLinearGradient' ? () => ({ addColorStop() { } }) : () => { }), set: (t, k, v) => { t[k] = v; return true; } });
@@ -57,8 +68,17 @@ for (const lang of ['fa', 'ckb', 'ar', 'en']) {
   require(path.join(ROOT, 'assets/obs/epochs.js'));
   const X = OB._ep;
   X.V.raw = raw;
+  for (const al of ['top', 'bottom', 'halving']) for (const log of [true, false]) for (const ox of ['near', 'all']) for (const off of ['', '134']) {
+    Object.assign(X.S, { mode: 'ov', al, log, ox, off, win: !!off, lvl: !!off, evd: !!off });
+    try {
+      X.compute();
+      for (const W of [360, 1280]) { const g = X.paintOv(ctx, W, 420, false); check(g && g.span > 0 && g.x1 > g.x0, 'overlay geometry'); }
+      X.paintOv(ctx, 1080, 1214, true);
+      ok++;
+    } catch (e) { fail++; console.log('FAIL overlay', lang, al, log, ox, off, e.stack.split('\n').slice(0, 3).join(' | ')); }
+  }
   for (const mode of ['halving', 'bear', 'next']) for (const log of [true, false]) for (const x of ['fit', 'days']) for (const all of [true, false]) {
-    Object.assign(X.S, { mode, log, x, days: all, big: all, dots: all, halv: all, today: all, next: all, rp: all, ma: all, years: all });
+    Object.assign(X.S, { mode, log, x, days: all, big: all, dots: all, halv: all, today: all, next: all, rp: all, ma: all, ma128: all, ma365: all, mw200: all, years: all });
     try {
       X.compute();
       for (const W of [360, 1280]) { const G = X.layout(W, 0, X.V.rows.length, false); X.paint(ctx, G, X.V.rows, false); }
