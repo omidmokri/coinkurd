@@ -390,7 +390,7 @@
     return Math.min(all, Math.round(near));
   }
   function ovLabel(r) {                                         /* a value on the chart: −68% from a top, ×8.2 from a bottom or a halving */
-    if (S.al === 'top') return L(EP.pct(r - 1));
+    if (S.al === 'top') return Math.abs(r - 1) < 1e-9 ? L('0%') : L(EP.pct(r - 1));
     return L('×' + (r >= 100 ? Math.round(r).toLocaleString('en-US') : r >= 10 ? r.toFixed(1).replace(/\.0$/, '') : r.toFixed(2).replace(/0$/, '')));
   }
   function niceTicks(lo, hi, log, al) {
@@ -416,7 +416,9 @@
     var x0 = padL, x1 = W - padR, y0 = padT, y1 = Hh - padB;
     /* the vertical range: every visible path within the days shown, and the levels and the window's marks */
     var lo = Infinity, hi = -Infinity;
-    vis.forEach(function (s) { for (var i = 0; i <= Math.min(s.n, span); i++) { var v = s.v[i]; if (v > 0) { if (v < lo) lo = v; if (v > hi) hi = v; } } });
+    /* from a bottom or a halving the first cycle rose hundreds of times over and would flatten the rest: it runs off the top */
+    var rng = vis.filter(function (s) { return S.al === 'top' || s.k > 1; }); if (!rng.length) rng = vis;
+    rng.forEach(function (s) { for (var i = 0; i <= Math.min(s.n, span); i++) { var v = s.v[i]; if (v > 0) { if (v < lo) lo = v; if (v > hi) hi = v; } } });
     if (S.lvl && S.al === 'top') O.levels.forEach(function (l) { if (l.r < lo) lo = l.r; });
     if (!(lo > 0)) { lo = .5; hi = 2; }
     var log = S.log;
@@ -457,12 +459,16 @@
     ctx.beginPath(); ctx.moveTo(Math.round(x0) + .5, y0); ctx.lineTo(Math.round(x0) + .5, y1); ctx.stroke();
 
     /* the levels: where this bear would end if it went as deep as each past one */
-    if (S.lvl && S.al === 'top' && O.cur) O.levels.forEach(function (l) {
-      var y = Y(l.r), xs = X(Math.min(O.cur.n, span));
-      ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = CYC[l.k]; ctx.globalAlpha = .75; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.moveTo(xs, y); ctx.lineTo(x1, y); ctx.stroke(); ctx.restore();
-      halo(ctx, L(EP.px(l.price)) + '  ' + L(EP.pct(l.r - 1)), x1 - 4, y - 4, 'right', CYC[l.k], fb);
-    });
+    if (S.lvl && S.al === 'top' && O.cur) {
+      var ly0 = -Infinity, gap = fs + 4;
+      O.levels.slice().sort(function (p, q) { return q.r - p.r; }).forEach(function (l) {   /* top to bottom, each label clear of the one above */
+        var y = Y(l.r), xs = X(Math.min(O.cur.n, span));
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = CYC[l.k]; ctx.globalAlpha = .75; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(xs, y); ctx.lineTo(x1, y); ctx.stroke(); ctx.restore();
+        var yl = Math.max(y - 4, ly0 + gap); ly0 = yl;
+        halo(ctx, L(EP.px(l.price)) + '  ' + L(EP.pct(l.r - 1)), x1 - 4, yl, 'right', CYC[l.k], fb);
+      });
+    }
     /* the paths: the past ones thin, this one thick */
     ctx.save(); ctx.beginPath(); ctx.rect(x0, y0 - 2, x1 - x0 + 2, y1 - y0 + 4); ctx.clip();
     vis.slice().sort(function (p, q) { return (p.cur ? 1 : 0) - (q.cur ? 1 : 0); }).forEach(function (s) {
