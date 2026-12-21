@@ -48,7 +48,8 @@
     var l = ls.get('ek_l') || (win.EKLP && win.EKLP.c) || '';
     return l && l !== 'fa' && l !== 'ckb' && CFG.loc[l] ? l : 'en';
   }
-  function locale() { var L = loc(); return L === 'fa' ? 'fa-IR' : L === 'ckb' ? 'ckb-IQ' : L === 'en' ? 'en-GB' : CFG.loc[L] || 'en-GB'; }
+  /* Sorani: browsers without ckb data fall back to Iraqi Arabic, which writes the same digits */
+  function locale() { var L = loc(); return L === 'fa' ? 'fa-IR' : L === 'ckb' ? ['ckb-IQ', 'ar-IQ'] : L === 'en' ? 'en-GB' : CFG.loc[L] || 'en-GB'; }
 
   var M = {
     region: ['منطقه', 'هەرێم', 'Region'], province: ['استان', 'پارێزگا', 'Province'], city: ['شهر', 'شار', 'City'],
@@ -89,7 +90,8 @@
   function num(n) { try { return new Intl.NumberFormat(locale()).format(n); } catch (e) { return String(n); } }
   var tf = null, tfL = '';
   function hhmm(t) {
-    if (tfL !== locale()) { tfL = locale(); try { tf = new Intl.DateTimeFormat(tfL, { hour: '2-digit', minute: '2-digit' }); } catch (e) { tf = null; } }
+    var L = String(locale());
+    if (tfL !== L) { tfL = L; try { tf = new Intl.DateTimeFormat(locale(), { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); } catch (e) { tf = null; } }
     var d = new Date(t * 1000);
     return tf ? tf.format(d) : (('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2));
   }
