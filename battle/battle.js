@@ -1,4 +1,5 @@
 /* entekhab.net — Bitcoin Battlefield 4.0 · engine
+   Author: Omid Dabbaghchi Mokri.
    Everything runs in the browser: public Binance / OKX / Bybit streams, three.js r128, Web Audio synthesis. No keys, no server, no files. */
 'use strict';
 /* ======================= config & helpers ======================= */
@@ -1433,9 +1434,14 @@ const HUD={depthT:0,ray:new THREE.Raycaster(),plane:new THREE.Plane(new THREE.Ve
 /* ======================= boot ======================= */
 S.pxHud=0;S.feedRP=[];
 function boot4(){try{$('#bf').classList.toggle('soft',!!(S.gpu&&S.gpu.soft));const n=$('#gpuN');if(n&&S.gpu&&S.gpu.soft&&!ls.get('ek_bf_gpu',0)){n.hidden=false;$('#gpuX').onclick=()=>{n.hidden=true;ls.set('ek_bf_gpu',1)}}const mb=$('#mixB');if(mb)mb.onclick=()=>{const st=$('#settings');if(st.hidden)$('#setB').click();setTimeout(()=>{const r=st.querySelector('input[type=range]');if(r){r.scrollIntoView({block:'center'});r.focus()}},80)}}catch(e){console.error(e)}}
+/* phones (760 px and narrower): the camera row sits under the control row, however many lines the controls take, and the
+   opening guide sits under both and closes with a tap, so nothing covers the price card, the buttons or the liquidity boxes (Omid Dabbaghchi Mokri) */
+function phoneLayout(){const q=s=>document.querySelector(s),c=q('.ctl'),m=q('#cams'),i=q('#intro');if(!c||!m)return;
+ const f=()=>{const ph=innerWidth<=760;m.style.top=ph?(c.offsetTop+c.offsetHeight+6)+'px':'';if(i){i.style.top=ph?(m.offsetTop+m.offsetHeight+8)+'px':'';i.style.transform=ph?'translateX(-50%)':''}};
+ f();addEventListener('resize',f);if(window.ResizeObserver)new ResizeObserver(f).observe(c);if(i)i.addEventListener('click',()=>{if(innerWidth<=760)i.hidden=true})}
 function boot(){const ld=(p,txt)=>{$('#ldP').textContent=p+'%';$('#ldB').style.width=p+'%';void txt};HUD.bind();
  if(hasGL()){try{ld(10);WORLD.init();ld(40);ARMY.init();ld(65);FX.init();if(window.GFX4)try{GFX4.boot()}catch(e){console.error(e)}if(window.GFX6)try{GFX6.boot()}catch(e){console.error(e)}if(window.NAV)try{NAV.bake();ARMY.navInit()}catch(e){console.error(e)}boot4();ld(85);DIRECTOR.init();WORLD.setQuality(PREF.quality==='auto'?WORLD.q0:PREF.quality);HUD.layers();requestAnimationFrame(loop);ld(100)}catch(e){console.error(e);R3=false;$('#nogl').hidden=false}}else $('#nogl').hidden=false;
- setTimeout(()=>{$('#loading').hidden=true},300);setTimeout(()=>{$('#intro').hidden=true},9000);
+ setTimeout(()=>{$('#loading').hidden=true},300);setTimeout(()=>{$('#intro').hidden=true},9000);try{phoneLayout()}catch(e){console.error(e)}
  uiLang(()=>HUD.lang());if(AUDIO.on)AUDIO.init();HUD.snd();{const un=()=>AUDIO.unlock(true);for(const k of ['pointerdown','keydown','touchend'])addEventListener(k,un,{capture:true,passive:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden)AUDIO.unlock(false)})}
  connect();loadRegime();setInterval(loadRegime,300000);setInterval(metrics,1000);setInterval(()=>HUD.live(),30000)}
 boot();
