@@ -136,7 +136,7 @@ for view, folder, scripts in B.PAGES:
             if not h.strip() or not items:
                 FAIL.append(f"build_obs {view}.about.{lg}: empty section")
     doc = open(os.path.join(ROOT, B.HUB_PATH, folder, "index.html"), encoding="utf-8").read()
-    for lg in B.LANGS:
+    for lg in ([] if view in getattr(B, "NO_ABOUT", ()) else B.LANGS):
         if f'<section class="ob-about" data-lang="{lg}"' not in doc:
             FAIL.append(f"/{B.HUB_PATH}/{folder}/: no about text in {lg} (run scripts/build_obs.py)")
     for s in scripts:
