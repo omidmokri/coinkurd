@@ -312,6 +312,31 @@
   function closeSheet() { if (!S || !S.classList.contains('open')) return; S.classList.remove('open'); d.body.style.overflow = ''; lastFocus && lastFocus.focus && lastFocus.focus(); }
   if (B) B.addEventListener('click', function (e) { if (e.target.closest('.ek-all')) { e.preventDefault(); openSheet(); } });
 
+  /* ---------- «Markets» tab (phone): two choices (owner approved the preview 2026-12-21; Omid Dabbaghchi Mokri) ----------
+     The tab used to open the smart dashboard only; now a small sheet offers the smart dashboard and the live market.
+     The link itself still points at /dashboard/, so without this script the tab works as before. */
+  var MK = B && B.querySelector('.ek-tab[href="/dashboard/"]'), M = null;
+  if (MK && /^\/(?:en\/|ckb\/|krd\/(?:kmr\/)?)?market\//.test(location.pathname)) { MK.classList.add('on'); MK.setAttribute('aria-current', 'page'); }
+  function buildMk() {
+    var icoM = '<svg class="ek-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M7 15l3-4 3 2 4-6"/><path d="M8 6v3M12 8v4M16 5v4" opacity=".6"/></svg>';
+    var icoD = MK.querySelector('svg') ? MK.querySelector('svg').outerHTML : '';
+    M = d.createElement('div'); M.id = 'ekm'; M.setAttribute('role', 'dialog'); M.setAttribute('aria-modal', 'true');
+    M.innerHTML = '<div class="ek-bd" data-x></div><div class="ek-msh">' + tri('بازار', 'بازاڕ', 'Markets', 'h6') +
+      '<a href="/dashboard/"><i>' + icoD + '</i><span>' + tri('داشبورد هوشمند بازار', 'داشبۆردی زیرەکی بازاڕ', 'Smart market dashboard', 'b') + tri('رژیم بازار، ترس و طمع، ریسک و نبض کل بازار', 'ڕژێمی بازاڕ، ترس و تەماع، مەترسی و لێدانی بازاڕ', 'Market regime, fear & greed, risk and breadth', 'small') + '</span></a>' +
+      '<a href="/market/"><i>' + icoM + '</i><span>' + tri('بازار زنده', 'بازاڕی زیندوو', 'Live market', 'b') + tri('چارت حرفه‌ای، اندیکاتورها، ابزار رسم و هشدار', 'چارتی پیشەیی، ئیندیکاتۆر، ئامرازی کێشان و ئاگادارکەرەوە', 'Pro chart, indicators, drawing tools and alerts', 'small') + '</span></a></div>';
+    d.body.appendChild(M);
+    M.addEventListener('click', function (e) { if (e.target.closest('[data-x]') || e.target.closest('a')) closeMk(); });
+    markActive(M, '.ek-msh a');
+    label(chromeLang || cur());
+  }
+  function openMk() { if (!M) buildMk(); M.setAttribute('dir', cur() === 'en' ? 'ltr' : 'rtl'); M.classList.add('open'); MK.setAttribute('aria-expanded', 'true'); de.classList.add('ek-mko'); setTimeout(function () { var a = M.querySelector('.ek-msh a'); a && a.focus(); }, 60); }
+  function closeMk() { if (!M || !M.classList.contains('open')) return; M.classList.remove('open'); MK.setAttribute('aria-expanded', 'false'); de.classList.remove('ek-mko'); }
+  if (MK) {
+    MK.setAttribute('aria-haspopup', 'dialog'); MK.setAttribute('aria-expanded', 'false');
+    MK.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (M && M.classList.contains('open')) closeMk(); else openMk(); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMk(); });
+  }
+
   /* ---------- search ---------- */
   function buildSearch() {
     Q = d.createElement('div'); Q.id = 'ekq'; Q.setAttribute('role', 'dialog'); Q.setAttribute('aria-modal', 'true');
