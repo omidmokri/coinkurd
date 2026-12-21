@@ -181,6 +181,29 @@
   var ROT = ['BTC', 'ETH', 'SOL', 'BNB', 'XRP', 'DOGE', 'XAUT', 'ADA', 'LINK', 'AVAX', 'TRX', 'LTC', 'DOT', 'NEAR', 'SUI', 'UNI'];
   var LAYOUTS = { '1': 1, '2v': 2, '2h': 2, '3': 3, '3v': 3, '4': 4, '6': 6, '8': 8, '9': 9, '12': 12, '16': 16 };
   var TYPES = ['candle', 'hollow', 'volcandle', 'heikin', 'bars', 'highlow', 'line', 'linemk', 'step', 'area', 'hlcarea', 'baseline', 'columns', 'renko', 'lbreak', 'kagi', 'pnf', 'range'];
+  /* owner 2026-12-21 (Omid Dabbaghchi Mokri): each chart type has its own icon, shown in the type list and on the
+     toolbar buttons of the starred types, as TradingView shows them */
+  var TYIC = {
+    candle: IC.candle,
+    hollow: '<path d="M7 3v4M7 16v5M17 3v3M17 13v8"/><rect x="4.5" y="7" width="5" height="9" rx="1"/><rect x="14.5" y="6" width="5" height="7" rx="1" fill="currentColor" fill-opacity=".85"/>',
+    volcandle: '<path d="M6 4v16M17 3v18"/><rect x="4.5" y="8" width="3" height="8" rx=".8"/><rect x="13" y="6" width="8" height="9" rx="1"/>',
+    heikin: '<path d="M7 4v16M17 3v16"/><rect x="4.5" y="9" width="5" height="8" rx="1"/><rect x="14.5" y="5" width="5" height="9" rx="1"/><path d="M9.5 9 14.5 5" stroke-dasharray="1.5 2"/>',
+    bars: '<path d="M8 3v18M5 7h3M8 16h3M16 5v14M13 9h3M16 13h3"/>',
+    highlow: '<rect x="4.5" y="5" width="5" height="12" rx="1"/><rect x="14.5" y="8" width="5" height="11" rx="1"/>',
+    line: '<path d="m3 17 5-6 4 3 5-7 4 3"/>',
+    linemk: '<path d="m3 17 5-6 4 3 5-7 4 3"/><circle cx="8" cy="11" r="1.6" fill="currentColor"/><circle cx="12" cy="14" r="1.6" fill="currentColor"/><circle cx="17" cy="7" r="1.6" fill="currentColor"/>',
+    step: '<path d="M3 18h4v-6h5v3h4V7h5"/>',
+    area: '<path d="m3 16 5-6 4 3 5-7 4 3"/><path d="m3 16 5-6 4 3 5-7 4 3v12H3z" fill="currentColor" fill-opacity=".25" stroke="none"/>',
+    hlcarea: '<path d="m3 11 5-5 4 2 5-4 4 2M3 18l5-4 4 2 5-5 4 2"/><path d="m3 11 5-5 4 2 5-4 4 2v7l-4-2-5 5-4-2-5 4z" fill="currentColor" fill-opacity=".22" stroke="none"/>',
+    baseline: '<path d="M3 12h18" stroke-dasharray="2 2"/><path d="m3 15 4-5 4 6 4-9 6 4"/>',
+    columns: '<path d="M4 20h16"/><rect x="5" y="12" width="3" height="8"/><rect x="10.5" y="7" width="3" height="13"/><rect x="16" y="10" width="3" height="10"/>',
+    renko: '<rect x="3" y="14" width="5" height="5"/><rect x="9.5" y="9" width="5" height="5"/><rect x="16" y="4" width="5" height="5" fill="currentColor" fill-opacity=".85"/>',
+    lbreak: '<rect x="3" y="12" width="5" height="8"/><rect x="9.5" y="6" width="5" height="8"/><rect x="16" y="9" width="5" height="10" fill="currentColor" fill-opacity=".85"/>',
+    kagi: '<path d="M4 19v-8h5v5h5V5h6v9" /><path d="M14 5v8" stroke-width="3"/>',
+    pnf: '<path d="m4 5 4 4M8 5 4 9M4 11l4 4M8 11l-4 4"/><circle cx="16" cy="8" r="2.4"/><circle cx="16" cy="15" r="2.4"/>',
+    range: '<rect x="3" y="13" width="4.5" height="6" rx=".8"/><rect x="9.75" y="9" width="4.5" height="6" rx=".8"/><rect x="16.5" y="5" width="4.5" height="6" rx=".8" fill="currentColor" fill-opacity=".85"/>'
+  };
+  Object.keys(TYIC).forEach(function (k) { IC['ty_' + k] = TYIC[k]; });
   var XFORM = { renko: 1, lbreak: 1, kagi: 1, pnf: 1, range: 1 };          /* rebuilt from price alone (time only orders them) */
   var TFS = { s: ['1s', '5s', '10s', '15s', '20s', '30s', '45s'], m: ['1m', '2m', '3m', '5m', '10m', '15m', '30m', '45m'], h: ['1h', '2h', '3h', '4h', '6h', '8h', '12h'], d: ['1d', '3d', '1w', '1M', '3M', '6M', '12M'] };   /* TradingView's list, plus the site's own extra ones */
   function hasLogo(s) { return P.hasLogo ? P.hasLogo(s) : (!P._logoSet || P._logoSet.has(s)); }      /* site rule: no coin without its own logo */
@@ -188,7 +211,7 @@
   function homeSym() { var q = P.fx ? P.fx.cur() : 'IRT'; return q === 'IRT' || q === 'USD' ? 'BTC' : 'BTC_' + P.fx.sq(q); }
   function defaults() {
     return { v: 1, layout: '1', active: 0, sync: { sym: false, tf: false, cross: true, time: false, range: false, ind: false }, charts: [newChart(homeSym())],
-      tz: 'local', cal: 'greg', side: null, fav: ['1d'], fv: 2,      /* owner 2026-12-13: like TradingView, the toolbar starts with the daily only; the trader stars the rest */
+      tz: 'local', cal: 'greg', side: null, fav: ['1d'], fv: 2, tyf: [],      /* owner 2026-12-13: like TradingView, the toolbar starts with the daily only; the trader stars the rest */
       /* owner 2026-12-05: the site opens on the Retro Trading look, and the events under the chart are the dollar's
          own red ones. Both stay the visitor's to change (settings → appearance, and the chips in the calendar panel);
          this is only where a chart starts for someone who has not set anything yet. */
@@ -229,6 +252,7 @@
     /* the side panel always starts folded, so the chart opens at full width */
     /* the old built-in set (saved before fv 2) goes back to the daily only; a set the trader changed is kept */
     if (Array.isArray(s.fav) && (s.fv === 2 || s.fav.join() !== '1s,5s,15s,1m,5m,15m,1h,4h,1d,1w')) { var f = s.fav.filter(function (x) { return typeof x === 'string' && P.parseTF(x); }).slice(0, 40); o.fav = f; }
+    if (Array.isArray(s.tyf)) o.tyf = s.tyf.filter(function (t, i, L) { return TYPES.indexOf(t) >= 0 && L.indexOf(t) === i; }).slice(0, TYPES.length);   /* starred chart types (Omid Dabbaghchi Mokri) */
     if (s.ev && typeof s.ev === 'object') { o.ev.on = s.ev.on ? 1 : 0; if (Array.isArray(s.ev.imp)) o.ev.imp = s.ev.imp.filter(function (x) { return /^[HMLX]$/.test(x); }); if (Array.isArray(s.ev.cur)) o.ev.cur = s.ev.cur.filter(function (x) { return /^[A-Z]{3}$/.test(x); }); }
     ['keep', 'sound'].forEach(function (k) { if (k in s) o[k] = s[k] ? 1 : 0; });
     /* owner 2026-12-18: the magnet starts off, as in TradingView. A magnet saved before this (mg0) is switched off once; one turned on after it stays on */
@@ -2446,7 +2470,12 @@
       eb.hidden = !usdt;
       if (usdt) { eb.textContent = P.exName(c.ex || 'binance'); eb.classList.toggle('on', !!c.ex); }
     }
-    if (ty) ty.innerHTML = ic('candle') + '<span>' + esc(typeLabel(c.type)) + '</span>';
+    if (ty) ty.innerHTML = ic('ty_' + c.type) + '<span>' + esc(typeLabel(c.type)) + '</span>';
+    var tyb = $('#pm-tyfav');
+    if (tyb) {
+      tyb.innerHTML = (st.tyf || []).map(function (t) { return '<button type="button" class="pm-tb pm-tyf' + (t === c.type ? ' on' : '') + '" data-ty="' + t + '" aria-pressed="' + (t === c.type) + '">' + ic('ty_' + t) + '</button>'; }).join('');
+      $$('[data-ty]', tyb).forEach(function (b) { var t = b.getAttribute('data-ty'); b.title = typeLabel(t); b.setAttribute('aria-label', typeLabel(t)); b.onclick = function () { applyType(t); }; });
+    }
     var lay = $('#pm-lay'); if (lay) lay.setAttribute('data-n', LAYOUTS[st.layout]);
     var sc = $('#pm-scale'); if (sc) { $$('button', sc).forEach(function (b) { var k = b.getAttribute('data-s'); b.classList.toggle('on', k === 'auto' ? !!c.scale.auto : k === 'log' ? c.scale.mode === 1 : c.scale.mode === 2); }); }
     var nm = $('#pm-name'); if (nm) nm.textContent = st.name || T('draft');
@@ -2501,14 +2530,27 @@
     var m = menu(anchor, items, { cls: 'pm-tvm' }); m.classList.add('pm-tfmenu');
     var cur = $('.pm-tfi.on', m); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });   /* the chart's own interval in view */
   }
+  function applyType(t) { var a = active(); if (st.sync.tf) cells.forEach(function (c) { c.setType(t); }); else a.setType(t); paintTop(); }
+  function tyFavToggle(t) {
+    st.tyf = st.tyf || []; var k = st.tyf.indexOf(t); if (k >= 0) st.tyf.splice(k, 1); else if (TYPES.indexOf(t) >= 0) st.tyf.push(t);
+    st.tyf.sort(function (x, y) { return TYPES.indexOf(x) - TYPES.indexOf(y); }); paintTop(); save();
+  }
+  /* owner 2026-12-21 (Omid Dabbaghchi Mokri): as in TradingView, each type has a star; a starred type stays on the
+     top toolbar as a one-click button, so candles or a line are one tap away without opening this list */
   function typeMenu(anchor) {
     var a = active(), items = [];
     TYPES.forEach(function (t) {
       if (t === 'renko') items.push({ head: T('ty_price') });
-      items.push({ label: typeLabel(t), on: a.cfg.type === t, act: function () { if (st.sync.tf) cells.forEach(function (c) { c.setType(t); }); else a.setType(t); paintTop(); } });
+      var on = a.cfg.type === t, fav = (st.tyf || []).indexOf(t) >= 0, b = h('<button type="button" role="menuitemradio" class="pm-tfi pm-tyi' + (on ? ' on' : '') + '" aria-checked="' + on + '"><span class="pm-tyl">' + ic('ty_' + t) + '<span></span></span><i class="pm-fav' + (fav ? ' on' : '') + '" role="button" tabindex="0"></i></button>');
+      $('.pm-tyl span', b).textContent = typeLabel(t); var star = $('i', b); star.textContent = '★'; star.title = T('favTf'); star.setAttribute('aria-label', T('favTf') + ' · ' + typeLabel(t)); star.setAttribute('aria-pressed', String(fav));
+      star.onclick = function (e) { e.stopPropagation(); tyFavToggle(t); var f2 = st.tyf.indexOf(t) >= 0; star.classList.toggle('on', f2); star.setAttribute('aria-pressed', String(f2)); };
+      star.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); star.onclick(e); } };
+      b.onclick = function () { closeMenu(); applyType(t); };
+      items.push({ html: b });
     });
     if (a.xform()) items.push({ sep: 1 }, { label: a.cfg.type === 'range' ? T('tp_range') + '…' : T('tyOpts'), icon: 'gear', act: function () { typeSettings(a); } });
-    var m = menu(anchor, items); m.classList.add('pm-tymenu');
+    var m = menu(anchor, items, { cls: 'pm-tvm' }); m.classList.add('pm-tymenu');
+    var cur = $('.pm-tyi.on', m); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
   }
   function typeSettings(cell) {
     var t = cell.cfg.type, tp = cell.cfg.tp || {}, f = h('<form class="pm-iset"></form>');
@@ -3379,7 +3421,7 @@
       confirmBox(T('sharedTitle'), T('sharedQ'), function () {
         var L = S.get('ek_pro_layouts', []); if (!Array.isArray(L)) L = [];
         L.unshift({ n: T('beforeShare') + ' ' + fmtD(Math.floor(Date.now() / 1000), 'date'), at: Date.now(), s: JSON.parse(JSON.stringify(st)) }); S.set('ek_pro_layouts', L);
-        var ns = sane({ layout: o.l, sync: o.y, charts: o.c }); ns.tz = st.tz; ns.side = st.side; ns.fav = st.fav; ns.rsym = st.rsym; st = ns;
+        var ns = sane({ layout: o.l, sync: o.y, charts: o.c }); ns.tz = st.tz; ns.side = st.side; ns.fav = st.fav; ns.tyf = st.tyf; ns.rsym = st.rsym; st = ns;
         Object.keys(o.d || {}).forEach(function (s) {
           if (!SYM_RE.test(s) || !Array.isArray(o.d[s])) return;
           var mine = DRAW[s] = DRAW[s] || [], have = {}; mine.forEach(function (x) { have[x.id] = 1; });
@@ -4625,6 +4667,7 @@
         '<button type="button" class="pm-exb" id="pm-ex" title="' + esc(T('exTitle')) + '" hidden></button>' +
         '<div class="pm-tfs" id="pm-tfs"></div>' +
         '<button type="button" class="pm-tb" id="pm-type"></button>' +
+        '<div class="pm-tyfav" id="pm-tyfav" role="group"></div>' +
         '<button type="button" class="pm-tb" id="pm-ind">' + ic('fx') + '<span>' + esc(T('indicators')) + '</span></button>' +
         /* owner 2026-12-13: ODM sits right after the indicators, in Bitcoin orange */
         '<button type="button" class="pm-tb pm-odtb" id="pm-odm" title="' + esc(T('odTitle')) + '">' + ic('layers') + '<span>' + esc(T('odBtn')) + '</span></button>' +
