@@ -34,6 +34,10 @@
      interval here) and takes the smaller candles that start inside it, so its edges are true to that finer candle. */
   var DECB = { s: '1s', m: '1m', h: '5m', d: '1h' };
   function parseTF(id) {
+    /* owner 2026-12-21 (Omid Dabbaghchi Mokri): TradingView's tick intervals, a bar every n trades (1T to 1000T). Only a
+       market whose own trades the site reads (Bitstamp) can draw them; time only orders these bars */
+    var mt = /^(\d{1,4})T$/.exec(String(id || ''));
+    if (mt) { var nt = +mt[1]; return nt >= 1 && nt <= 1000 ? { id: id, n: nt, u: 'T', sec: 1, base: '1T', ratio: 1, tick: nt } : null; }
     var md = /^(\d{1,3})\.(\d{1,6})(s|m|h|d)$/.exec(String(id || ''));
     if (md) {
       var nd = +(md[1] + '.' + md[2]), ud = md[3]; if (nd < 1 || nd > LIMIT[ud] || nd % 1 === 0) return null;
@@ -599,7 +603,7 @@
 
   /* subscribe(sym, tf, fn) -> unsubscribe function. fn(what, feed, x): what = reset | tick | more | state */
   P.feed = function (sym, tfId, fn, ex) {
-    var tf = parseTF(tfId); if (!tf) return null;
+    var tf = parseTF(tfId); if (!tf || tf.tick) return null;      /* tick bars come from a market's own trades (bits.js) */
     ex = EX[ex] && ex !== 'binance' ? ex : null;
     var key = sym + '|' + tf.id + (ex ? '|' + ex : ''), F = feeds[key];
     if (!F) { F = feeds[key] = new Feed(sym, tf, ex); F.start(); }
