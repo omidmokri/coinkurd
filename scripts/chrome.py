@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Author: Omid Dabbaghchi Mokri
 """
 Site chrome for entekhab.net — ONE header, ONE footer and ONE mobile tab bar for every page.
 
@@ -251,8 +252,8 @@ NAV = [
          L("Hyperliquid و CoW Swap با کیف پول خودتان", "Hyperliquid و CoW Swap بە جزدانی خۆت", "Hyperliquid and CoW Swap from your own wallet")),
         ("/time/", "calendar", L("تبدیل تاریخ و تقویم", "گۆڕینی ڕێکەوت و ڕۆژژمێر", "Date converter & calendar"),
          L("شمسی، میلادی و قمری، تعطیلات، سن و ساعت جهانی", "هەتاوی، زایینی و کۆچی، پشووەکان، تەمەن و کاتژمێری جیهانی", "Solar, Gregorian and lunar dates, holidays, age, world clock")),
-        ("/safety/", "shield", L("بررسی امنیت توکن", "پشکنینی ئاسایشی تۆکن", "Token safety check"),
-         L("هانی‌پات، مالیات معامله و نقدینگی", "هانی‌پۆت، باجی مامەڵە و نەختینە", "Honeypot, trading tax and liquidity")),
+        ("/safety/", "shield", L("بررسی کلاهبرداری و امنیت", "پشکنینی فێڵ و ئاسایش", "Scam & safety check"),
+         L("لینک، توکن، آدرس کیف پول، پیام و فایل", "لینک، تۆکن، ناونیشانی جزدان، نامە و فایل", "Links, tokens, wallet addresses, messages and files")),
         ("/chat/", "chat", L("چت انتخاب", "چاتی ئەنتخاب", "Entekhab Chat"),
          L("گفت‌وگوی ناشناس بر اساس مکان؛ بدون حساب، شماره و سرور", "گفتوگۆی بێناو بەپێی شوێن؛ بێ هەژمار، ژمارە و سێرڤەر", "Anonymous chat by place; no account, no phone number, no server")),
         ("/me/", "user", L("فضای من", "بۆشاییی من", "My space"),
@@ -575,6 +576,7 @@ CSP = ("default-src 'self'; "
        "https://api.entekhab.net "     # the optional account (sign-in + sync): cloudflare/account, switched on in assets/account/config.js
        "https://sig.entekhab.net "     # /market/ «Our indicators»: the published outputs of Coin_Kurd's private indicators (assets/pro/ours.js)
        "https://77-216-236-152.sslip.io "     # …and the same outputs from Omid's own server, every market and timeframe (server/indicators, read-only)
+       "https://guard.77-216-236-152.sslip.io "     # /safety/: the scam checker on Omid's own server (server/guard): links, addresses, messages, files
        
        "https://dashboard-api.tgju.org https://api.tgju.org https://call2.tgju.org https://call3.tgju.org https://call4.tgju.org; "
        "frame-src 'self' https://*.tradingview.com https://*.tradingview-widget.com https://www.youtube-nocookie.com https://www.youtube.com; "   # 'self': the games on /games/ (games/<name>/)
