@@ -1,7 +1,8 @@
 /* entekhab.net — Bitcoin Battlefield 3.0 · graphics kit
    Procedural textures, sky + image-based lighting, terrain, flora, soldiers, vehicles, aircraft and
    post-processing. Everything is generated in code (no downloaded models or textures), on three.js r128
-   (self-hosted). Colours are authored in sRGB and converted to linear; the renderer runs ACES + sRGB. */
+   (self-hosted). Colours are authored in sRGB and converted to linear; the renderer runs ACES + sRGB.
+   Author: Omid Dabbaghchi Mokri. */
 (function () {
 'use strict';
 const G = window.GFX = {};
@@ -886,6 +887,7 @@ G.post = function (ren, scene, cam, tier) {
   if (!cfg.post || !THREE.EffectComposer || !THREE.ShaderPass) return null;
   const C = new THREE.EffectComposer(ren);
   const rp = new THREE.RenderPass(scene, cam); C.addPass(rp);
+  let rc = null; if (G.rcPass && G.rcOK(tier)) { rc = G.rcPass(ren); C.addPass(rc); }   /* Radiance Cascades light (battle/rc.js) */
   let bloom = null;
   if (cfg.bloom && THREE.UnrealBloomPass) { const s = ren.getSize(new THREE.Vector2()); bloom = new THREE.UnrealBloomPass(new THREE.Vector2(s.x / 2, s.y / 2), .55, .55, .8); C.addPass(bloom); }
   const tiltH = THREE.HorizontalTiltShiftShader && tier !== 'low' ? new THREE.ShaderPass(THREE.HorizontalTiltShiftShader) : null;
@@ -895,14 +897,14 @@ G.post = function (ren, scene, cam, tier) {
   const gamma = new THREE.ShaderPass(THREE.GammaCorrectionShader); C.addPass(gamma);
   let fxaa = null; if (cfg.fxaa && THREE.FXAAShader) { fxaa = new THREE.ShaderPass(THREE.FXAAShader); C.addPass(fxaa); }
   const P = {
-    C, rp, bloom, grade, fxaa, tiltH, tiltV,
+    C, rp, rc, bloom, grade, fxaa, tiltH, tiltV,
     size(w, h) {
       C.setSize(w, h); const pr = ren.getPixelRatio();
       if (fxaa) fxaa.material.uniforms.resolution.value.set(1 / (w * pr), 1 / (h * pr));
       if (tiltH) { tiltH.uniforms.h.value = 1 / (w * pr) * 2.2; tiltV.uniforms.v.value = 1 / (h * pr) * 2.2; }
     },
     tilt(on, amt) { if (!tiltH) return; tiltH.enabled = tiltV.enabled = on; if (on) { const pr = ren.getPixelRatio(), s = ren.getSize(new THREE.Vector2()); tiltH.uniforms.h.value = amt / (s.x * pr); tiltV.uniforms.v.value = amt / (s.y * pr); } },
-    render(c, dt) { rp.camera = c; C.render(dt); }
+    render(c, dt) { rp.camera = c; if (rc && rc.enabled) rc.watch(); C.render(dt); }
   };
   return P;
 };
