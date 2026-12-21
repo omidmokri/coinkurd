@@ -161,6 +161,9 @@
     if (TABS.indexOf(k) < 0) k = 'today'; tab = k;
     document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== k; });
     document.querySelectorAll('#mxTabs [data-tab]').forEach(function (b) { var on = b.dataset.tab === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+    /* on a narrow screen the tab bar scrolls sideways: bring the chosen tab into view without moving the page */
+    var ob = document.querySelector('#mxTabs [data-tab="' + k + '"]'), tb0 = $('#mxTabs');
+    if (ob && tb0 && tb0.scrollWidth > tb0.clientWidth) { var br = ob.getBoundingClientRect(), tr = tb0.getBoundingClientRect(); if (br.left < tr.left || br.right > tr.right) tb0.scrollLeft += (br.left + br.width / 2) - (tr.left + tr.width / 2); }
     try { sessionStorage.setItem('ek_me_tab', k); } catch (x) { }
     if (scrollTo) { var n = document.getElementById(scrollTo); if (n) setTimeout(function () { n.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); }
     if (k === 'trade') drawCharts();
@@ -177,7 +180,12 @@
     var T3 = t(), dt = $('#mxDate'); if (dt) { try { dt.textContent = L3() === 'ckb' ? kd(Date.now(), { weekday: 1, year: 1 }) : new Date().toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch (x) { } }
     $('#mxTabs').innerHTML = TABS.map(function (k) { return '<button type="button" role="tab" data-tab="' + k + '">' + e(T3.tabs[k]) + '</button>'; }).join('');
     $('#mxTabs').querySelectorAll('[data-tab]').forEach(function (b) {
-      b.onclick = function () { show(b.dataset.tab); history.replaceState(null, '', '#' + b.dataset.tab); var tb = $('#mxTabs'), y = tb.getBoundingClientRect().top + scrollY - 70; if (scrollY > y) scrollTo({ top: y, behavior: 'smooth' }); };
+      b.onclick = function () {
+        show(b.dataset.tab); history.replaceState(null, '', '#' + b.dataset.tab); var tb = $('#mxTabs'), y = tb.getBoundingClientRect().top + scrollY - 70;
+        /* the chat fills the screen under the sticky tab bar, so it is brought up to sit just below it */
+        if (b.dataset.tab === 'chat') { var pn = document.querySelector('[data-panel="chat"]'); if (pn) { var st = parseFloat(getComputedStyle(tb).top) || 64; scrollTo({ top: pn.getBoundingClientRect().top + scrollY - st - tb.offsetHeight - 8, behavior: 'smooth' }); } return; }
+        if (scrollY > y) scrollTo({ top: y, behavior: 'smooth' });
+      };
       b.onkeydown = function (ev) { var i = TABS.indexOf(b.dataset.tab), d = ev.key === 'ArrowLeft' ? 1 : ev.key === 'ArrowRight' ? -1 : 0; if (L3() === 'en') d = -d; if (!d) return; ev.preventDefault(); var n = TABS[(i + d + TABS.length) % TABS.length]; show(n); var nb = $('#mxTabs [data-tab="' + n + '"]'); if (nb) nb.focus(); };
     });
     var IDs = ideas(), P = paper(), LP = livePos(), PL = plans().filter(function (p) { return p.status === 'active'; }), J = arr('ek_journal');

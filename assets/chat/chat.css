@@ -162,13 +162,14 @@ body.ch-noscroll{overflow:hidden}
 
 /* ---- inside «فضای من» (/me/): the same chat, sized for a tab */
 .ch-embed{max-width:none;padding:0 0 8px;margin:0}
-.ch-embed .ch-app{height:clamp(480px,calc(100dvh - 200px),780px)}
+.ch-embed .ch-app{height:clamp(460px,calc(100dvh - 150px),820px)}
+@media (max-width:1180px){.ch-embed .ch-app{height:clamp(440px,calc(100dvh - 215px),820px)}}
 .ch-emb-more{margin:10px 2px 0!important;font-size:.84rem;text-align:center}
 
 @media (max-width:900px){
   .ch-hl{display:none}.ch-helpbtn{padding:6px 8px}
   .ch-embed{padding:0 0 8px}
-  .ch-embed .ch-app{height:calc(100dvh - 200px);min-height:420px}
+  .ch-embed .ch-app{height:calc(100dvh - 200px);min-height:400px}
   .ch-help{padding:8px;align-items:flex-end}.ch-hbox{max-height:92dvh}
   .ch-wrap{padding:10px 8px 56px}
   .ch-hero{margin:2px 0 10px}
