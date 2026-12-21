@@ -1705,3 +1705,12 @@ html[dir=rtl] #pro .pm-tfh.fold .pm-tfch,#pro [dir=rtl] .pm-tfh.fold .pm-tfch{tr
 #pro .pm-favbar .pm-ftool{width:32px;height:30px;margin:0;border-radius:4px}
 #pro .pm-favbar .pm-ftool .pm-ic,#pro .pm-favbar .pm-ftool .pm-icoi{width:22px;height:22px;stroke-width:1.2}
 #pro .pm-favbar .pm-fgrip{width:10px;height:22px}
+/* owner 2026-12-21 (Omid Dabbaghchi Mokri): starred chart types on the toolbar and the star in the type list, as TradingView */
+#pro .pm-tyfav{display:flex;align-items:center;gap:1px;flex:0 0 auto}
+#pro .pm-tyfav:empty{display:none}
+#pro .pm-tyf{padding:5px 6px}
+#pro .pm-tyf.on{color:var(--acc);background:rgba(247,147,26,.12)}
+#pro .pm-tyl{display:flex;align-items:center;gap:10px}
+#pro .pm-tyi .pm-ic{width:20px;height:20px;flex:0 0 auto}
+#pro .pm-tyi.on .pm-ic{color:var(--acc)}
+@media (hover:none){#pro .pm-tfi .pm-fav{opacity:.45;padding:6px 8px;font-size:15px}#pro .pm-tfi .pm-fav.on{opacity:1}}
