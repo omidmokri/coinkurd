@@ -172,7 +172,7 @@
   function ic(n, cls) { return '<svg class="pm-ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || '') + '</svg>'; }
 
   /* Entekhab's own layers (outputs of the site's data; no indicator code ever reaches this page) */
-  var LAYERS = { posts: { src: '/data/impact.json' }, sigs: { src: '/data/signals.json' }, live: { src: '/data/live.json' }, news: { src: '/data/news.json' } };
+  var LAYERS = { posts: { src: '/data/impact.json' }, sigs: { src: '/data/signals.json' }, live: { src: '/data/live.json' }, news: { src: '/data/news.json' }, walls: { src: '' } };   /* walls: large orders, read and drawn by lworders.js */
   var NEWSALIAS = { XAUT: 'GOLD', PAXG: 'GOLD' }, NEWSC = { regulation: '#a78bfa', security: '#ff5a4d', etf_institutional: '#38bdf8', onchain: '#2dd4bf', technical: '#9ca3af', news: '#f7931a' };
   function newsBase(sym) { var b = String(sym).replace(/_[A-Z]{3}$/, ''); return NEWSALIAS[b] || b; }
   function newsTitle(it) { var L = LANG; return (L === 'fa' && it.tfa) || (L === 'ckb' && it.tckb) || it.title; }
@@ -776,6 +776,7 @@
   var LCACHE = {};
   function layerData(id) {
     if (LCACHE[id]) return LCACHE[id];
+    if (!LAYERS[id].src) return Promise.resolve(null);   /* a layer that reads its own data (lworders.js) */
     return (LCACHE[id] = P.getJSON(LAYERS[id].src + '?v=' + Math.floor(Date.now() / 6e5)).catch(function () { delete LCACHE[id]; return null; }));
   }
 
