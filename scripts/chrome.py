@@ -583,7 +583,7 @@ CSP = ("default-src 'self'; "
 CSP_META = f'<meta http-equiv="Content-Security-Policy" content="{CSP}">' + UI2_TAG
 # /chat/ talks to public chat relays that the reader's area picks (any wss:// host), so a page whose <html> carries
 # data-csp="relays" gets the same policy with secure WebSockets open; plain ws:// and every other page stay as above.
-CSP_RELAYS = CSP.replace("connect-src 'self'", "connect-src 'self' wss:", 1)
+CSP_RELAYS = CSP.replace("connect-src 'self'", "connect-src 'self' wss: https:", 1)   # https: the ecash mint the reader picks
 CSP_META_RELAYS = f'<meta http-equiv="Content-Security-Policy" content="{CSP_RELAYS}">' + UI2_TAG
 
 

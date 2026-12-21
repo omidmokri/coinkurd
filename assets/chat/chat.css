@@ -160,6 +160,31 @@ body.ch-noscroll{overflow:hidden}
 .ch-tip .ch-x{width:28px;height:28px;font-size:1.05rem}
 .ch-help .ch-btn{font-family:inherit}
 
+/* ---- the ecash wallet dialog and token cards */
+.ch-wal .ch-wbody{padding:12px 14px}
+.ch-wbal{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 12px;margin-bottom:10px;border-radius:14px;background:linear-gradient(135deg,rgba(247,147,26,.16),rgba(247,147,26,.04));border:1px solid rgba(247,147,26,.35)}
+.ch-wbal small{color:var(--c-mute)}.ch-wbal b{font-size:1.3rem;color:var(--c-o2)}
+.ch-wtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:6px}
+.ch-wsec{border:1px solid var(--c-line);border-radius:14px;padding:10px 12px;margin:8px 0;background:rgba(255,255,255,.02)}
+.ch-wsec h3{font-size:.9rem;margin:0 0 8px;font-weight:700;color:#d9dade}
+.ch-wsec .ch-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.ch-win,.ch-wsel{flex:1 1 140px;min-width:0;padding:8px 12px;border-radius:12px;border:1px solid var(--c-line);background:var(--c-in);color:var(--c-ink);font:inherit;font-size:.9rem}
+.ch-wta{display:block;width:100%;margin:6px 0;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem}
+.ch-wsec .ch-btn{margin:4px 0}
+.ch-wrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 0;border-top:1px solid var(--c-line);font-size:.86rem}
+.ch-wrow:first-of-type{border-top:0}.ch-wrow em{font-style:normal;color:var(--c-o2);margin-inline-start:auto}.ch-wrow em.neg{color:#cfd1d6}
+.ch-wrow small{color:var(--c-mute);direction:ltr;unicode-bidi:isolate}
+.ch-wm{display:flex;flex-direction:column;min-width:0}.ch-wm b{font-weight:700}
+.ch-link{background:none;border:0;color:var(--c-o2);cursor:pointer;font:inherit;font-size:.82rem;padding:2px 4px;text-decoration:underline}
+.ch-wcode{display:block;max-height:120px;overflow:auto;word-break:break-all;padding:8px 10px;margin:6px 0;border-radius:10px;background:#0a0c10;border:1px solid var(--c-line);font-size:.74rem;color:#e7e2d6;user-select:all}
+.ch-wnote{min-height:1.2em;margin:8px 2px 0;font-size:.84rem;color:var(--c-g)}.ch-wnote.bad{color:var(--c-r)}
+.ch-wintro .ch-wh2{font-weight:800;color:var(--c-o2);margin:0 0 8px}
+.ch-wwarn{margin:0 0 12px;padding-inline-start:20px;font-size:.9rem;color:#d3d5da}.ch-wwarn li{margin:6px 0}
+.ch-tok{margin-top:6px;padding:8px 10px;border-radius:12px;border:1px solid rgba(247,147,26,.4);background:rgba(247,147,26,.07);display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.ch-tok-h{display:flex;align-items:center;gap:8px;margin:0}.ch-tok-i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,var(--c-o2),var(--c-o));color:#1a1206;font-weight:800;font-size:.85rem}
+.ch-tok small{color:var(--c-mute);font-size:.78rem;direction:ltr;unicode-bidi:plaintext}
+.ch-tok .ch-btn{padding:4px 12px;font-size:.8rem}
+
 /* ---- inside «فضای من» (/me/): the same chat, sized for a tab */
 .ch-embed{max-width:none;padding:0 0 8px;margin:0}
 .ch-embed .ch-app{height:clamp(460px,calc(100dvh - 150px),820px)}

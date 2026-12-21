@@ -10,6 +10,7 @@ end-to-end encrypted (NIP-17 / NIP-44). Asked for by the owner on 2026-12-21.
   * assets/chat/core.js    the protocol: events, keys, encryption, relay pool (no DOM, reusable by the apps)
   * assets/chat/chat.js    the page; assets/chat/chat.css its look
   * data/chat/relays.json  the public relays and their places (scripts/chat_relays.py; refreshed by a scheduled job)
+  * assets/chat/cashu.js   the cashu-ts library (MIT), for the optional ecash wallet; assets/chat/wallet.js its screen
   * assets/chat/THIRD_PARTY.txt  licences
 Tests: node tests/test_chat.js        Build: python3 scripts/build_chat.py
 """
@@ -79,7 +80,7 @@ def page():
 <meta name="theme-color" content="#f7931a">{chrome.FONTS}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 {styles}{css}
-<script type="application/json" id="ch-cfg">{cfg}</script>
+<script type="application/json" id="ch-cfg">{cfg}</script>{wallet_assets()}
 </head><body class="ch-body">
 {chrome.header("fa")}
 <main class="ch-wrap" id="ch-main">
@@ -170,6 +171,20 @@ GUIDE = [
         ("روی نام هر کس بزنید تا منشنش کنید یا بی‌صدایش کنید؛ پیام‌های کسی که بی‌صدا شده دیگر برایتان نمی‌آید.",
          "لەسەر ناوی هەر کەسێک دابگرە بۆ ئاماژەپێکردن یان بێدەنگکردنی؛ نامەکانی کەسی بێدەنگکراو ئیتر بۆت نایەن.",
          "Tap anyone's name to mention or mute them; a muted person's messages stop reaching you."),
+    ]),
+    ("💰", ("کیف پول ecash (اختیاری)", "جزدانی ecash (ئارەزوومەندانە)", "The ecash wallet (optional)"), [
+        ("با کیف پول Cashu می‌توانید پول دیجیتال بر پایهٔ بیت‌کوین بگیرید، بفرستید و حتی داخل پیام بگذارید. تا خودتان روشنش نکنید خاموش است.",
+         "بە جزدانی Cashu دەتوانیت پارەی دیجیتاڵی لەسەر بنەمای بیتکۆین وەربگریت، بینێریت و تەنانەت لە ناو نامەدا دایبنێیت. تا خۆت هەڵی نەکەیت کوژاوەیە.",
+         "With the Cashu wallet you can receive and send bitcoin-backed digital cash, and even put it inside a message. It stays off until you switch it on."),
+        ("ارزش توکن نزد «mint» است و mint را خودتان انتخاب می‌کنید؛ اگر mint از کار بیفتد توکن‌ها بی‌ارزش می‌شوند. فقط مبلغ کم نگه دارید. انتخاب به پول شما دسترسی ندارد.",
+         "نرخی تۆکن لای «mint»ە و mint خۆت هەڵیدەبژێریت؛ ئەگەر mint لەکار بکەوێت تۆکنەکان بێنرخ دەبن. تەنها بڕی کەم هەڵبگرە. ئەنتخاب دەستی بە پارەکەت ناگات.",
+         "A token's value sits with its “mint”, which you choose yourself; if the mint fails, the tokens are worthless. Keep small amounts only. Entekhab has no access to your money."),
+        ("توکن مثل اسکناس است: هر کس متنش را داشته باشد صاحبش است. توکن را در پیام خصوصی بفرستید، نه در کانال عمومی. توکنی که هنوز دریافت نشده، در بخش «ارسال» پس گرفتنی است.",
+         "تۆکن وەک پارەی کاغەزییە: هەر کەسێک دەقەکەی هەبێت خاوەنیەتی. تۆکن لە نامەی تایبەتدا بنێرە، نەک لە کەناڵی گشتی. تۆکنێک کە هێشتا وەرنەگیراوە، لە بەشی «ناردن» دەگەڕێنرێتەوە.",
+         "A token is like a banknote: whoever has its text owns it. Send tokens in private messages, not public channels. A token nobody has received yet can be taken back under “Send”."),
+        ("ecash انتقال بیت‌کوین روی بلاک‌چین نیست؛ تبدیل با لایتنینگ و از راه mint انجام می‌شود. کیف فقط در همین مرورگر است، پس از بخش «پشتیبان» فایل پشتیبان بگیرید.",
+         "ecash گواستنەوەی بیتکۆین لەسەر بلاکچەین نییە؛ گۆڕین بە لایتنینگ و بە ڕێگەی mint دەکرێت. جزدانەکە تەنها لەم وێبگەڕەدایە، بۆیە لە بەشی «یەدەگ» فایلی یەدەگ وەربگرە.",
+         "Ecash is not an on-chain bitcoin transfer; conversion goes over Lightning through the mint. The wallet lives only in this browser, so download a backup under “Backup”."),
     ]),
     ("👁️", ("چه چیزی خصوصی است و چه چیزی نه؟", "چی تایبەتە و چی نا؟", "What is private and what is not?"), [
         ("پیام‌های کانال عمومی‌اند: هر کسی که همان موقع در کانال باشد آن‌ها را می‌بیند. چیزی ننویسید که نمی‌خواهید غریبه‌ها بخوانند.",
@@ -265,6 +280,7 @@ def parts():
 <p class="ch-note">{tri("در هر کانال یک کلید جدا دارید، پس کسی نمی‌تواند پیام‌های شما را در کانال‌های مختلف به هم ربط بدهد.",
                         "لە هەر کەناڵێکدا کلیلێکی جیات هەیە، بۆیە کەس ناتوانێت نامەکانت لە کەناڵە جیاوازەکاندا پێکەوە گرێ بدات.",
                         "You have a separate key in every channel, so nobody can link what you write in different channels.")}</p></section>
+<section class="ch-sec"><h3>{tri("کیف پول ecash (اختیاری)", "جزدانی ecash (ئارەزوومەندانە)", "Ecash wallet (optional)")}</h3><p class="ch-note">{tri("توکن Cashu بگیرید و بفرستید، حتی داخل پیام‌ها. فقط در همین مرورگر.", "تۆکنی Cashu وەربگرە و بینێرە، تەنانەت لە ناو نامەکاندا. تەنها لەم وێبگەڕەدا.", "Receive and send Cashu tokens, even inside messages. Only in this browser.")}</p><button type="button" class="ch-btn ch-wide" id="ch-wallet-btn">{tri("باز کردن کیف پول", "کردنەوەی جزدان", "Open the wallet")}</button></section>
 <section class="ch-sec ch-danger"><p class="ch-note" id="ch-mutes"></p>
 <button type="button" class="ch-link" id="ch-unmute">{tri("برداشتن همهٔ بی‌صداها", "لابردنی هەموو بێدەنگەکان", "Unmute everyone")}</button>
 <button type="button" class="ch-btn ch-warn ch-wide" id="ch-wipe">{tri("پاک کردن همه‌چیز در این مرورگر", "سڕینەوەی هەموو شتێک لەم وێبگەڕەدا", "Erase everything in this browser")}</button></section>
@@ -293,6 +309,16 @@ def parts():
     return {"cfg": cfg, "chat": chat, "side": side, "welcome": welcome, "menu": menu + "\n" + help_}
 
 
+WALLET = ("assets/chat/cashu.js", "assets/chat/wallet.js")
+
+
+def wallet_assets():
+    """the wallet's scripts, loaded by chat.js only on first use, each with its integrity hash"""
+    import build_swap as SW
+    aj = json.dumps([{"t": "js", "u": "/" + j + SW.ver(j), "i": SW.sri(j)} for j in WALLET], separators=(",", ":"))
+    return f'<script type="application/json" id="ch-wassets">{aj.replace("<", "\\u003c")}</script>'
+
+
 def nojs():
     return (f'<p class="ch-nojs" id="ch-nojs-t">{tri("چت انتخاب در مرورگر شما اجرا می‌شود و به جاوااسکریپت نیاز دارد.", "چاتی ئەنتخاب لە وێبگەڕەکەتدا کار دەکات و پێویستی بە جاڤاسکریپتە.", "Entekhab Chat runs in your browser and needs JavaScript.")}</p>\n'
             f'<p class="ch-nojs" id="ch-nojs" hidden>{tri("این مرورگر از چیزهایی که چت لازم دارد پشتیبانی نمی‌کند. لطفاً نسخهٔ تازه‌تری از مرورگر را امتحان کنید.", "ئەم وێبگەڕە پشتگیریی ئەو شتانە ناکات کە چاتەکە پێویستی پێیانە. تکایە وەشانێکی نوێتری وێبگەڕ تاقی بکەرەوە.", "This browser does not support what the chat needs. Please try a newer browser.")}</p>')
@@ -311,7 +337,7 @@ def embed():
              [{"t": "js", "u": "/" + j + SW.ver(j), "i": SW.sri(j)} for j in JS]
     aj = json.dumps(assets, separators=(",", ":")).replace("<", "\\u003c")
     return (f'{ME_A}<div class="ch-wrap ch-embed" id="ch-main" data-embed="1">\n'
-            f'<script type="application/json" id="ch-cfg">{P["cfg"]}</script><script type="application/json" id="ch-assets">{aj}</script>\n'
+            f'<script type="application/json" id="ch-cfg">{P["cfg"]}</script><script type="application/json" id="ch-assets">{aj}</script>{wallet_assets()}\n'
             f'{nojs()}\n<div class="ch-app" id="ch-app" hidden>\n{P["chat"]}\n{P["side"]}\n<div class="ch-scrim" id="ch-scrim" aria-hidden="true"></div>\n</div>\n'
             f'{P["welcome"]}\n{P["menu"]}\n'
             f'<p class="ch-emb-more"><a href="/chat/">{tri("صفحهٔ کامل چت انتخاب و توضیح طرز کار", "پەڕەی تەواوی چاتی ئەنتخاب و ڕوونکردنەوەی کارکردنی", "The full Entekhab Chat page and how it works")}</a></p>\n'

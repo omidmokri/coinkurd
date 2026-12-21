@@ -74,6 +74,7 @@
     dm_empty: ['شروع گفت‌وگوی خصوصی. فقط شما دو نفر این پیام‌ها را می‌توانید بخوانید.', 'دەستپێکی گفتوگۆی تایبەت. تەنها ئێوە دووان دەتوانن ئەم نامانە بخوێننەوە.', 'Start of a private conversation. Only the two of you can read these messages.'],
     dm_with: ['گفت‌وگوی خصوصی با', 'گفتوگۆی تایبەت لەگەڵ', 'Private conversation with'],
     from_far: ['از دور', 'لە دوورەوە', 'from afar'],
+    w_tok: ['توکن ecash', 'تۆکنی ecash', 'Ecash token'], w_fail: ['کیف پول بار نشد؛ دوباره امتحان کنید.', 'جزدانەکە بار نەبوو؛ دووبارە هەوڵ بدە.', 'The wallet did not load; try again.'],
     you: ['شما', 'تۆ', 'you'],
     sent: ['رسید', 'گەیشت', 'delivered'], failed: ['نرسید؛ دوباره بفرستید', 'نەگەیشت؛ دووبارە بینێرە', 'not delivered; send again'],
     slow: ['کمی آهسته‌تر؛ چند ثانیه صبر کنید.', 'کەمێک هێواشتر؛ چەند چرکەیەک چاوەڕێ بکە.', 'A little slower; wait a few seconds.'],
@@ -124,6 +125,8 @@
 
   /* ---------------- state ---------------- */
   var MAXLEN = 1000, KEEP = 300;
+  /* an ecash (Cashu) token inside a message: shown as a card the reader can take into the optional wallet */
+  var TOKEN_RE = /cashu[AB][A-Za-z0-9_\-+\/=]{20,1900}/g;
   var seedHex = ls.get('ek_chat_seed');
   if (!seedHex || !/^[0-9a-f]{64}$/.test(seedHex)) { seedHex = C.hex(C.newSecret()); ls.set('ek_chat_seed', seedHex); }
   var seed = C.unhex(seedHex);
@@ -289,7 +292,8 @@
   function send() {
     var box = $('ch-in'), raw = box.value, text = cleanText(raw, 100000).trim();
     if (!text) { return; }
-    if (Array.from(text).length > MAXLEN) { toast(T('toolong', num(MAXLEN))); return; }
+    var lim = TOKEN_RE.test(text) ? 1900 : MAXLEN; TOKEN_RE.lastIndex = 0;
+    if (Array.from(text).length > lim) { toast(T('toolong', num(lim))); return; }
     if (view === 'chan' && !cur) { toast(T('pick')); return; }
     if (!canSend()) { toast(T('slow')); return; }
     box.value = ''; grow(); counter();
@@ -395,8 +399,10 @@
       top.appendChild(el('time', 'ch-time', hhmm(m.at)));
       if (m.me && m.st === 1) { top.appendChild(el('span', 'ch-ok', '✓')).title = T('sent'); }
       if (m.me && m.st === 2) { top.appendChild(el('span', 'ch-bad', T('failed'))); }
-      var body = el('p', 'ch-text', m.text); body.dir = 'auto';
-      row.appendChild(top); row.appendChild(body);
+      row.appendChild(top);
+      var toks = m.text.match(TOKEN_RE), rest = toks ? m.text.replace(TOKEN_RE, '').trim() : m.text;
+      if (rest) { var body = el('p', 'ch-text', rest); body.dir = 'auto'; row.appendChild(body); }
+      if (toks) { toks.slice(0, 3).forEach(function (tk) { row.appendChild(tokenCard(tk, m.me)); }); }
       frag.appendChild(row);
     });
     list.appendChild(frag);
@@ -499,6 +505,34 @@
     c.textContent = n > MAXLEN - 200 ? num(MAXLEN - n) : '';
     c.classList.toggle('over', n > MAXLEN);
   }
+
+  /* ---------------- the optional ecash wallet (assets/chat/wallet.js + cashu.js, loaded on first use) ---------------- */
+  var wState = 0, wWait = [];
+  function loadWallet(cb) {
+    if (win.EKWALLET) { if (cb) { cb(); } return; }
+    if (cb) { wWait.push(cb); }
+    if (wState) { return; } wState = 1;
+    var A = []; try { A = JSON.parse(($('ch-wassets') || {}).textContent || '[]'); } catch (e) { A = []; }
+    A.forEach(function (a) {
+      if (!a || a.t !== 'js' || typeof a.u !== 'string' || a.u.charAt(0) !== '/' || a.u.charAt(1) === '/' || typeof a.i !== 'string') { return; }
+      var n = doc.createElement('script'); n.src = a.u; n.async = false; n.integrity = a.i;
+      n.onerror = function () { wState = 0; toast(T('w_fail')); }; doc.head.appendChild(n);
+    });
+  }
+  function tokenCard(tk, me) {
+    if (win.EKWALLET) { return win.EKWALLET.card(tk, me); }
+    loadWallet();
+    var c = el('div', 'ch-tok'), h = el('p', 'ch-tok-h'); h.appendChild(el('span', 'ch-tok-i', '₿')); h.appendChild(el('b', '', T('w_tok'))); c.appendChild(h);
+    return c;
+  }
+  win.EKCHAT = {
+    lang: function () { return lang; }, num: num, toast: toast, clean: function (s, n) { return cleanNick(String(s || '')).slice(0, n || 60); },
+    inDm: function () { return view === 'dm'; },
+    insert: function (t) { var b = $('ch-in'); b.value = (b.value ? b.value.replace(/\s+$/, '') + ' ' : '') + t; grow(); counter(); b.focus({ preventScroll: true }); },
+    refresh: function () { schedule(renderList); },
+    ready: function () { var w = wWait; wWait = []; w.forEach(function (f) { try { f(); } catch (e) { } }); schedule(renderList); }
+  };
+  $('ch-wallet-btn').addEventListener('click', function () { closeSide(); loadWallet(function () { win.EKWALLET.open(); }); });
 
   function relabel() {
     head(); renderList(); renderDms(); renderCities();
