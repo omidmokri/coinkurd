@@ -267,7 +267,7 @@
     c.unread = 0;
     view = 'dm'; dmPeer = peer;
     head(); schedule(renderList); schedule(renderDms); closeSide();
-    $('ch-in').focus();
+    $('ch-in').focus({ preventScroll: true });
   }
   function showChan() { view = 'chan'; dmPeer = null; head(); schedule(renderList); schedule(renderDms); }
 
@@ -431,7 +431,7 @@
     var x = Math.max(8, Math.min(win.innerWidth - w - 8, (de.dir === 'rtl' ? r.right - w : r.left)));
     var y = r.bottom + 6 + h > win.innerHeight ? r.top - h - 6 : r.bottom + 6;
     menu.style.left = x + 'px'; menu.style.top = Math.max(8, y) + 'px';
-    $('ch-m-dm').focus();
+    $('ch-m-dm').focus({ preventScroll: true });
   }
   function closeMenu() { $('ch-menu').hidden = true; menuFor = null; }
 
@@ -485,7 +485,7 @@
   $('ch-m-dm').addEventListener('click', function () { var p = menuFor; closeMenu(); openDm(p); });
   $('ch-m-at').addEventListener('click', function () {
     var p = menuFor; closeMenu();
-    var b = $('ch-in'); b.value = (b.value ? b.value + ' ' : '') + '@' + (nicks[p] || 'anon') + short(p) + ' '; b.focus(); grow(); counter();
+    var b = $('ch-in'); b.value = (b.value ? b.value + ' ' : '') + '@' + (nicks[p] || 'anon') + short(p) + ' '; b.focus({ preventScroll: true }); grow(); counter();
   });
   $('ch-m-mute').addEventListener('click', function () {
     var p = menuFor; closeMenu();

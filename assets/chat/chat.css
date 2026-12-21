@@ -34,6 +34,7 @@
 .ch-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .ch-tlab{font-weight:800}
 .ch-tcode{font-family:'Space Grotesk',var(--ek-font),monospace;font-size:.86rem;color:var(--c-o2);font-weight:600;direction:ltr;unicode-bidi:isolate}
+.ch-tnick,.ch-dmnick{direction:ltr;unicode-bidi:isolate}
 .ch-tnick{color:var(--c-o2)}
 .ch-sub{font-size:.8rem;color:var(--c-mute);min-height:0}
 .ch-far{display:inline-block;font-size:.72rem;padding:0 8px;border-radius:99px;background:rgba(255,179,71,.12);color:var(--c-o2);border:1px solid rgba(255,179,71,.25);line-height:1.6}
@@ -58,7 +59,7 @@ html[dir=rtl] .ch-back span{display:inline-block;transform:scaleX(-1)}
 .ch-msg{max-width:min(78%,640px);align-self:flex-start;background:var(--c-in);border:1px solid var(--c-line);border-radius:16px;border-start-start-radius:6px;padding:6px 12px 8px}
 .ch-msg.me{align-self:flex-end;background:linear-gradient(180deg,rgba(247,147,26,.16),rgba(247,147,26,.08));border-color:rgba(247,147,26,.3);border-start-start-radius:16px;border-start-end-radius:6px}
 .ch-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.76rem;color:var(--c-mute);margin-bottom:2px}
-.ch-who{all:unset;cursor:pointer;font-weight:700;color:var(--c-o2);font-size:.82rem;unicode-bidi:isolate}
+.ch-who{all:unset;cursor:pointer;font-weight:700;color:var(--c-o2);font-size:.82rem;direction:ltr;unicode-bidi:isolate}
 .ch-who:disabled{cursor:default}
 .ch-who:hover:not(:disabled){text-decoration:underline}
 .ch-who:focus-visible{outline:2px solid var(--c-o);outline-offset:2px;border-radius:6px}
