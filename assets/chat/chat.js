@@ -314,7 +314,7 @@
   function renderRooms() {
     var box = $('ch-rooms'); if (!box) { return; } box.textContent = '';
     C.ROOMS.forEach(function (r) {
-      var on = !!(cur && cur.room === r), b = el('button', 'ch-city ch-room' + (on ? ' on' : ''), T('r_' + r)); b.type = 'button';
+      var on = !!(view === 'chan' && cur && cur.room === r), b = el('button', 'ch-city ch-room' + (on ? ' on' : ''), T('r_' + r)); b.type = 'button';
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.addEventListener('click', function () { joinRoom(r); });
       box.appendChild(b);
@@ -383,7 +383,7 @@
   }
   function feedRepost(n) {
     var me = idFor('f:me'), b = F.reps[n.id] = F.reps[n.id] || {}; if (b[me.pub]) { return; }
-    if (F.repArm !== n.id) { F.repArm = n.id; toast(T('f_rep_q')); setTimeout(function () { if (F.repArm === n.id) { F.repArm = ''; } }, 6000); return; }
+    if (F.repArm !== n.id) { F.repArm = n.id; toast(T('f_rep_q')); setTimeout(function () { if (F.repArm === n.id) { F.repArm = ''; } }, 10000); return; }
     F.repArm = ''; b[me.pub] = 1; sendQ(C.feedRepost(n.e, me.sk, dmUrls()[0]), dmUrls()); toast(T('f_rep_ok')); schedule(renderList);
   }
   function feedFollow(pub) {
@@ -416,7 +416,12 @@
       if (n.me && n.st === 1) { top.appendChild(el('span', 'ch-ok', '✓')).title = T('sent'); }
       if (n.me && n.st === 3) { top.appendChild(el('span', 'ch-note', '⏳ ' + T('queued'))); }
       row.appendChild(top);
-      var body = el('p', 'ch-text', n.text); body.dir = 'auto'; row.appendChild(body);
+      var body = el('p', 'ch-text'); body.dir = 'auto';
+      n.text.split(/((?:^|\s)#[\p{L}\p{M}\p{N}_\u200c]{2,30})/u).forEach(function (part, k) {   /* hashtags keep their # on the right side in right-to-left text */
+        if (k % 2) { var sp = part.match(/^\s*/)[0]; if (sp) { body.appendChild(doc.createTextNode(sp)); } var h = el('bdi', 'ch-ht', part.slice(sp.length)); h.dir = 'ltr'; body.appendChild(h); }
+        else if (part) { body.appendChild(doc.createTextNode(part)); }
+      });
+      row.appendChild(body);
       var acts = el('div', 'ch-facts'), lk = F.likes[n.id] || {}, rp = F.reps[n.id] || {}, nl = Object.keys(lk).length, nr = Object.keys(rp).length;
       var bl = el('button', 'ch-fa' + (lk[me.pub] ? ' on' : ''), '❤ ' + (nl ? num(nl) : '')); bl.type = 'button'; bl.setAttribute('aria-label', T('f_like')); bl.setAttribute('aria-pressed', lk[me.pub] ? 'true' : 'false');
       bl.addEventListener('click', function () { feedLike(n); }); acts.appendChild(bl);
