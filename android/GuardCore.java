@@ -79,9 +79,9 @@ final class GuardCore {
     private static void t(String k, String fa, String ckb, String en) { T.put(k, new String[] { fa, ckb, en }); }
     static {
         t("title", "محافظ گوشی انتخاب", "پارێزەری مۆبایلی ئینتیخاب", "Entekhab phone guard");
-        t("intro", "برنامه‌های نصب‌شده و فایل‌های گوشی را حتی وقتی اپ بسته است بررسی می‌کند و برنامهٔ تازه‌نصب‌شده را در بررسی بعدی (حداکثر ۱۵ دقیقه) می‌بیند. فقط اثر انگشت (هش) فایل‌ها با فهرست بدافزارهای MalwareBazaar و VirusTotal مقایسه می‌شود؛ خود فایل و برنامه هیچ‌وقت از گوشی بیرون نمی‌رود.",
-                "بەرنامە دامەزراوەکان و فایلەکانی مۆبایل دەپشکنێت تەنانەت کاتێک ئەپەکە داخراوە، و بەرنامەی تازە دامەزراو لە پشکنینی داهاتوودا (زۆرترین ١٥ خولەک) دەبینێت. تەنها پەنجەمۆری (هاش) فایلەکان لەگەڵ لیستی نەرمەواڵە زیانبەخشەکانی MalwareBazaar و VirusTotal بەراورد دەکرێت؛ خودی فایل و بەرنامە هەرگیز لە مۆبایلەکە ناچێتە دەرەوە.",
-                "Checks the apps and files on this phone even when the app is closed, and sees a newly installed app at the next check (within 15 minutes). Only fingerprints (hashes) are compared with the MalwareBazaar and VirusTotal malware lists; your files and apps never leave the phone.");
+        t("intro", "برنامه‌ها و فایل‌های این گوشی را از نظر بدافزار و برنامهٔ جاسوس بررسی می‌کند.",
+                "بەرنامە و فایلەکانی ئەم مۆبایلە لە ڕووی نەرمەواڵە و بەرنامەی سیخوڕییەوە دەپشکنێت.",
+                "Checks the apps and files on this phone for malware and spy apps.");
         t("on", "محافظ روشن است", "پارێزەر چالاکە", "Guard is on");
         t("off", "محافظ خاموش است", "پارێزەر ناچالاکە", "Guard is off");
         t("turn_on", "روشن کردن محافظ", "چالاککردنی پارێزەر", "Turn the guard on");
@@ -131,7 +131,7 @@ final class GuardCore {
                 "فایلەکان هێشتا ناپشکنرێن، چونکە ڕێگەی فایل نەدراوە. ئێستا تەنها بەرنامەکان دەپشکنرێن.",
                 "Files are not checked yet because file access is not allowed. For now only apps are checked.");
         t("how_t", "چه چیزی و چطور بررسی می‌شود؟", "چی و چۆن دەپشکنرێت؟", "What is checked, and how?");
-        t("how1", "۱. همهٔ برنامه‌های نصب‌شده روی گوشی.", "١. هەموو ئەو بەرنامانەی لەسەر مۆبایلەکە دامەزراون.", "1. Every app installed on the phone.");
+        t("how1", "۱. همهٔ برنامه‌هایی که روی گوشی نصب شده‌اند (به‌جز برنامه‌های خود سیستم اندروید).", "١. هەموو ئەو بەرنامانەی لەسەر مۆبایلەکە دامەزراون (جگە لە بەرنامەکانی خودی سیستەمی ئەندرۆید).", "1. Every app installed on the phone (apart from Android's own system apps).");
         t("how2", "۲. فایل‌های خطرناک در حافظهٔ گوشی، دانلودها، تلگرام و واتساپ: فایل نصبی (APK)، برنامه و اسکریپت، فایل آفیس، PDF و فایل فشرده.",
                 "٢. فایلە مەترسیدارەکان لە بیرگەی مۆبایل، داگیراوەکان، تێلێگرام و واتسئەپ: فایلی دامەزراندن (APK)، بەرنامە و سکریپت، فایلی ئۆفیس، PDF و فایلی پەستێنراو.",
                 "2. Risky files in the phone's storage, downloads, Telegram and WhatsApp: installers (APK), programs and scripts, office files, PDFs and archives.");
