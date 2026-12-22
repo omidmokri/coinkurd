@@ -71,6 +71,8 @@ public class MeshService extends Service implements MeshCore.Host, MeshUpdate.Ow
     interface Listener { void onMeshEvent(String json); void onMeshState(); }
 
     static volatile MeshService live;
+    static boolean LOG = false;                                  // the CI test build turns this on
+    static void log(String m) { if (LOG) android.util.Log.d("EkMesh", m); }
     static volatile Listener listener;
 
     final MeshCore core = new MeshCore(this);
@@ -300,7 +302,7 @@ public class MeshService extends Service implements MeshCore.Host, MeshUpdate.Ow
         @Override public void onCharacteristicChanged(final BluetoothGatt g, BluetoothGattCharacteristic c) {
             byte[] v = c.getValue();
             final byte[] f = v == null ? null : v.clone();
-            h.post(new Runnable() { @Override public void run() { Peer p = client(g); if (p != null && p.ready && f != null) core.onFrame(p.link, f); } });
+            h.post(new Runnable() { @Override public void run() { Peer p = client(g); log("notified " + (f == null ? 0 : f.length) + "B ready=" + (p != null && p.ready)); if (p != null && p.ready && f != null) core.onFrame(p.link, f); } });
         }
     };
 
@@ -337,7 +339,7 @@ public class MeshService extends Service implements MeshCore.Host, MeshUpdate.Ow
             try { if (resp && server != null) server.sendResponse(d, req, ok ? BluetoothGatt.GATT_SUCCESS : 6 /* request not supported */, 0, null); } catch (Exception ignored) { }
             if (!ok || v == null) return;
             final byte[] f = v.clone();
-            h.post(new Runnable() { @Override public void run() { Peer p = servers.get(d.getAddress()); if (p != null && p.ready) core.onFrame(p.link, f); } });
+            h.post(new Runnable() { @Override public void run() { Peer p = servers.get(d.getAddress()); log("written " + f.length + "B ready=" + (p != null && p.ready)); if (p != null && p.ready) core.onFrame(p.link, f); } });
         }
         @Override public void onNotificationSent(final BluetoothDevice d, final int status) {
             h.post(new Runnable() { @Override public void run() {
@@ -352,6 +354,7 @@ public class MeshService extends Service implements MeshCore.Host, MeshUpdate.Ow
     // ───────────────────────────────────────── links
 
     private void up(Peer p) {
+        log("link up " + (p.gatt != null ? "client" : "server") + " mtu=" + p.mtu);
         p.link = nextLink++;
         p.ready = true;
         byLink.put(p.link, p);
@@ -397,11 +400,13 @@ public class MeshService extends Service implements MeshCore.Host, MeshUpdate.Ow
                 if (ok) serverBusy = true;
             }
         } catch (Exception e) { ok = false; }
+        log("send link=" + p.link + (p.gatt != null ? " write " : " notify ") + p.pending.length + "B type=" + (p.pending[2] & 0xFF) + " part=" + (((p.pending[12] & 0xFF) << 8) | (p.pending[13] & 0xFF)) + "/" + (((p.pending[14] & 0xFF) << 8) | (p.pending[15] & 0xFF)) + " ok=" + ok);
         if (ok) { p.busy = true; p.busyAt = System.currentTimeMillis(); }
         else { final Peer q = p; h.postDelayed(new Runnable() { @Override public void run() { pump(q); } }, 60); }
     }
 
     private void sent(Peer p, boolean ok) {
+        log("sent link=" + p.link + " ok=" + ok + " tries=" + p.tries);
         p.busy = false;
         if (ok || ++p.tries >= 3) { p.pending = null; p.tries = 0; }
         pump(p);
@@ -438,6 +443,7 @@ public class MeshService extends Service implements MeshCore.Host, MeshUpdate.Ow
     }
 
     @Override public void deliver(int type, byte[] data, int from) {
+        log("deliver type=" + type + " " + data.length + "B from=" + from);
         if (type != MeshCore.T_MSG) { upd.onData(type, data, from); return; }
         String json = new String(data, StandardCharsets.UTF_8);
         Listener l = listener;

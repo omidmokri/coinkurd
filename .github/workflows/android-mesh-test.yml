@@ -88,6 +88,8 @@ jobs:
           s = s.replace('static final String PUB = "";', 'static final String PUB = "%s";' % pub, 1)
           s = s.replace('"https://entekhab.net/offline/mesh/"', '"http://10.0.2.2:%s/offline/mesh/"' % ('8000' if v == 'a' else '9'), 1)
           assert pub in s; open(p, 'w').write(s)
+          p = d + '/MeshService.java'; s = open(p).read()
+          s = s.replace('static boolean LOG = false;', 'static boolean LOG = true;', 1); assert 'LOG = true' in s; open(p, 'w').write(s)
           PY
             (cd /tmp/src-$v && KEYSTORE=/tmp/test.p12 KS_PASS=testpass OUT=/tmp/b-$v timeout 300 bash build.sh 2>&1 | tail -5) && cp /tmp/b-$v/entekhab-v*.apk /tmp/test-$v.apk
           done

@@ -37,6 +37,7 @@ namespace Entekhab
         readonly Dictionary<int, List<string>> serve = new Dictionary<int, List<string>>();
         readonly Dictionary<int, long> serving = new Dictionary<int, long>();
         readonly HashSet<int> haveNewer = new HashSet<int>();
+        readonly HashSet<int> links = new HashSet<int>();
         readonly HashSet<string> checkedFiles = new HashSet<string>();
         public bool Online = true;                 // false in tests: never fetch from the site
         public event Action Changed;
@@ -133,13 +134,13 @@ namespace Entekhab
         }
 
         // ------------------------------------------------------------------- neighbours
-        public void LinkUp(int link) { long v = Version; if (v > 0) core.SendTo(link, MeshCore.T_HAVE, Encoding.UTF8.GetBytes("{\"v\":" + v + "}")); }
+        public void LinkUp(int link) { lock (gate) links.Add(link); long v = Version; if (v > 0) core.SendTo(link, MeshCore.T_HAVE, Encoding.UTF8.GetBytes("{\"v\":" + v + "}")); }
 
         public void LinkDown(int link)
         {
             lock (gate)
             {
-                serve.Remove(link); serving.Remove(link); haveNewer.Remove(link);
+                links.Remove(link); serve.Remove(link); serving.Remove(link); haveNewer.Remove(link);
                 if (link == wantFrom) { wantFrom = -1; getting = null; part = null; foreach (var l in haveNewer) { wantFrom = l; AskNext(); break; } }
             }
         }
@@ -225,6 +226,7 @@ namespace Entekhab
                 File.Copy(Path.Combine(dir, "m.json.new"), Path.Combine(dir, "m.json"), true);
                 File.Copy(Path.Combine(dir, "m.sig.new"), Path.Combine(dir, "m.sig"), true);
                 cur = x;
+                foreach (var l in links) core.SendTo(l, MeshCore.T_HAVE, Encoding.UTF8.GetBytes("{\"v\":" + x.V + "}"));   // tell the neighbours already here
                 foreach (var f in Directory.GetFiles(fdir, "*.gz")) if (!x.Files.ContainsKey(Path.GetFileNameWithoutExtension(f))) File.Delete(f);
                 Changed?.Invoke();
             }

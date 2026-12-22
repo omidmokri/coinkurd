@@ -70,6 +70,7 @@ final class MeshUpdate {
     private final Map<Integer, List<String>> serve = new HashMap<>();   // link -> hashes it asked for (or "m")
     private final Map<Integer, long[]> serving = new HashMap<>();       // link -> {offset} of the file being sent
     private final Set<Integer> haveNewer = new HashSet<>();
+    private final Set<Integer> links = new HashSet<>();
     private final Set<String> checked = new HashSet<>();               // own files proven whole before they are served
     private int badFrom;                                                // damaged files from the current neighbour
     private long fetchedAt;
@@ -204,10 +205,12 @@ final class MeshUpdate {
     // ───────────────────────────────────────── between neighbours
 
     synchronized void linkUp(int link) {
+        links.add(link);
         if (cur != null) core.sendTo(link, MeshCore.T_HAVE, ("{\"v\":" + cur.v + "}").getBytes(StandardCharsets.UTF_8));
     }
 
     synchronized void linkDown(int link) {
+        links.remove(link);
         serve.remove(link); serving.remove(link); haveNewer.remove(link);
         if (link == wantFrom) { wantFrom = -1; getting = null; part = null; for (int l : haveNewer) { wantFrom = l; askNext(); break; } }
     }
@@ -286,6 +289,7 @@ final class MeshUpdate {
             new File(dir, "m.json.new").renameTo(new File(dir, "m.json"));
             new File(dir, "m.sig.new").renameTo(new File(dir, "m.sig"));
             cur = x;
+            for (int l : links) core.sendTo(l, MeshCore.T_HAVE, ("{\"v\":" + x.v + "}").getBytes(StandardCharsets.UTF_8));   // tell the neighbours already here
             File[] all = fdir.listFiles();                                   // files no copy needs any more
             if (all != null) for (File f : all) { String n = f.getName(); if (n.endsWith(".gz") && !x.files.containsKey(n.substring(0, n.length() - 3))) f.delete(); }
             if (svc != null) svc.updChanged();

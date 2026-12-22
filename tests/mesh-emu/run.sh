@@ -27,7 +27,8 @@ for i in $(seq 1 60); do
 done
 echo "---- what the pages reported"; grep -o "GET /r?[^ ]*" "$LOG" | python3 -c "import sys,urllib.parse as u; [print(u.unquote(l.strip())) for l in sys.stdin]" | sort | uniq | tail -60
 for d in $A $B; do
-  echo "---- $d logcat (app)"; adb -s $d logcat -d | grep -iE "entekhab|MeshService|BluetoothGatt|AndroidRuntime" | tail -40
+  echo "---- $d logcat (mesh)"; adb -s $d logcat -d -s EkMesh:D AndroidRuntime:E | head -150
+  echo "---- $d logcat (Bluetooth)"; adb -s $d logcat -d | grep -iE "BluetoothGatt|notif" | tail -25
   timeout 20 adb -s $d exec-out screencap -p > /tmp/s.png && convert /tmp/s.png -resize 300x -quality 55 /tmp/s.jpg && echo "SHOT $d $(base64 -w0 /tmp/s.jpg)"
 done
 [ $ok = 1 ] && echo "MESH TEST PASSED" || { echo "MESH TEST FAILED"; exit 1; }
