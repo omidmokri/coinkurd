@@ -1,0 +1,60 @@
+name: Android phone guard test (emulator)
+
+# Author: Omid Dabbaghchi Mokri.
+# Builds the Android app with a throwaway test key (never the release key), runs it on two emulators (Android 7 and
+# Android 13), turns the phone guard on from its own screen, and checks: the EICAR antivirus test file is found as
+# harmful, a clean file is not, and an app installed from outside a store is fingerprinted. Screenshots and the
+# guard's saved results are kept as the run's artifact. Manual only.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [24, 33]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Build a test APK (debuggable, throwaway key)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q aapt apksigner zipalign dalvik-exchange android-sdk-platform-23
+          cd android
+          python3 - <<'PY'
+          p = 'AndroidManifest.xml'; s = open(p).read()
+          s = s.replace('android:allowBackup="false"', 'android:allowBackup="false" android:debuggable="true"', 1)
+          s = s.replace('android:name=".GuardActivity"\n            android:exported="false"', 'android:name=".GuardActivity"\n            android:exported="true"', 1)
+          assert 'debuggable' in s and 'GuardActivity"\n            android:exported="true"' in s
+          open(p, 'w').write(s)
+          PY
+          keytool -genkeypair -keystore /tmp/test.p12 -storetype PKCS12 -storepass testpass -keypass testpass -alias entekhab \
+            -keyalg RSA -keysize 2048 -validity 2 -dname "CN=entekhab test"
+          KEYSTORE=/tmp/test.p12 KS_PASS=testpass OUT=/tmp/b bash build.sh
+          cp /tmp/b/entekhab-v*.apk /tmp/test.apk
+          curl -fsSL -o /tmp/fdroid.apk https://f-droid.org/F-Droid.apk
+      - name: Run on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: ${{ matrix.api == 24 && 'default' || 'google_apis' }}
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash android/guard-test.sh /tmp/test.apk /tmp/fdroid.apk /tmp/out-${{ matrix.api }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guard-test-${{ matrix.api }}
+          path: /tmp/out-${{ matrix.api }}
+          retention-days: 7
