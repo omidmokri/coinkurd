@@ -1,0 +1,160 @@
+name: Web3 backup (IPFS copy of the site)
+
+# Author: Omid Dabbaghchi Mokri
+# Once a day: takes the site exactly as the last GitHub Pages build left it (already leak-guarded), trims build caches
+# (scripts/ipfs_exclude.txt), packs it as one IPFS CAR, opens it through a local IPFS gateway to check the pages work,
+# then pins it on Filebase and Pinata (free plans), moves the IPNS name to it, keeps the CAR as a GitHub Release and
+# records the address in data/ipfs.json. If GitHub Pages is ever down, entekhab.net still opens from IPFS.
+# Free only: no paid plan, no card. Keys live in repo secrets FILEBASE_KEY, FILEBASE_SECRET, PINATA_JWT.
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-4g6rz6"]   # test runs only: build and check, publish nothing
+    paths: ["scripts/ipfs_*", ".github/workflows/ipfs-backup.yml"]
+
+permissions:
+  contents: write    # the GitHub Release and data/ipfs.json
+  actions: read      # the Pages artifact
+
+concurrency:
+  group: ipfs-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      PUBLISH: ${{ github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts/ipfs_snapshot.py
+            scripts/ipfs_publish.py
+            scripts/ipfs_exclude.txt
+            data/ipfs.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+
+      - name: Take the last Pages build and trim it
+        id: snap
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          IPFS_REPORT: ${{ github.ref != 'refs/heads/main' && '1' || '' }}
+        run: python -I scripts/ipfs_snapshot.py site
+
+      - name: Install IPFS (Kubo, checked against its published SHA-512)
+        run: |
+          set -euo pipefail
+          # From Kubo's GitHub releases; the IPFS project's own dist.ipfs.tech is the fallback.
+          V=$(curl -fsSL --retry 3 https://api.github.com/repos/ipfs/kubo/releases/latest | python3 -c 'import json,sys;print(json.load(sys.stdin)["tag_name"])')
+          T=kubo_${V}_linux-amd64.tar.gz
+          mkdir -p /tmp/kubo && cd /tmp/kubo
+          for base in "https://github.com/ipfs/kubo/releases/download/$V" "https://dist.ipfs.tech/kubo/$V"; do
+            curl -fsSL --retry 3 --connect-timeout 20 -O "$base/$T" && curl -fsSL --retry 3 --connect-timeout 20 -O "$base/$T.sha512" && break
+          done
+          sha512sum -c "$T.sha512"
+          tar xzf "$T"
+          sudo install kubo/ipfs /usr/local/bin/ipfs
+          ipfs version
+
+      - name: Pack the site as one CAR
+        id: car
+        run: |
+          set -euo pipefail
+          ipfs init --profile=server,flatfs >/dev/null
+          CID=$(ipfs add -r --hidden --cid-version=1 --raw-leaves --quieter --pin=true site)
+          ipfs dag export "$CID" > site.car
+          echo "cid=$CID" >> "$GITHUB_OUTPUT"
+          echo "Root CID: $CID  ($(du -m site.car | cut -f1) MB CAR)"
+
+      - name: Open the copy through a local IPFS gateway (the way a public subdomain gateway serves it)
+        run: |
+          set -euo pipefail
+          CID=${{ steps.car.outputs.cid }}
+          ipfs daemon --offline >/tmp/ipfsd.log 2>&1 &
+          for i in $(seq 60); do curl -fs -o /dev/null http://127.0.0.1:5001/api/v0/version -X POST && break; sleep 1; done
+          fail=0
+          for p in / /market/ /krd/ /krd/kmr/ /ar/ /bitcoin/ /academy/ /encyclopedia/ /chat/ /me/ /swap/ /manifest.webmanifest /sw.js; do
+            code=$(curl -s -o /tmp/page -w '%{http_code}' -H "Host: $CID.ipfs.localhost:8080" "http://127.0.0.1:8080$p")
+            printf '%s  %s  %s bytes\n' "$code" "$p" "$(stat -c %s /tmp/page)"
+            [ "$code" = 200 ] || fail=1
+          done
+          python3 - "$CID" <<'PY'
+          # every same-site link and file a main page asks for must exist in the copy
+          import re, sys, urllib.request
+          cid = sys.argv[1]
+          def get(p):
+              r = urllib.request.Request("http://127.0.0.1:8080" + p, headers={"Host": cid + ".ipfs.localhost:8080"})
+              try:
+                  with urllib.request.urlopen(r, timeout=30) as x:
+                      return x.status, x.read()
+              except urllib.error.HTTPError as e:
+                  return e.code, b""
+          bad = set()
+          for page in ["/", "/market/", "/krd/", "/ar/", "/bitcoin/", "/academy/"]:
+              st, body = get(page)
+              refs = set(re.findall(r'(?:href|src)="(/[^/"][^"]*)"', body.decode("utf-8", "ignore")))
+              for ref in sorted(refs):
+                  ref = ref.split("#")[0].split("?")[0]
+                  if not ref or ref.startswith("/cdn-cgi/") or "${" in ref or "'" in ref or "+" in ref:  # script templates
+                      continue
+                  if get(ref)[0] != 200:
+                      bad.add(page + " -> " + ref)
+              print(page, len(refs), "links checked")
+          for b in sorted(bad):
+              print("::warning::missing in the IPFS copy:", b)
+          print(len(bad), "missing")
+          if len(bad) > 10:
+              sys.exit(1)
+          PY
+          if [ -e site/de ] || [ -e site/i18n/de ]; then echo "::error::left-out language folders are still in the copy"; fail=1; fi
+          [ $fail = 0 ] || { echo "::error::a main page did not open from the IPFS copy"; exit 1; }
+
+      - name: Pin on Filebase and Pinata, move the IPNS name, record data/ipfs.json
+        id: pub
+        if: env.PUBLISH == 'true'
+        env:
+          FILEBASE_KEY: ${{ secrets.FILEBASE_KEY }}
+          FILEBASE_SECRET: ${{ secrets.FILEBASE_SECRET }}
+          PINATA_JWT: ${{ secrets.PINATA_JWT }}
+          BUILT_AT: ${{ steps.snap.outputs.built_at }}
+        run: |
+          pip install --quiet boto3
+          python -I scripts/ipfs_publish.py site.car ${{ steps.car.outputs.cid }}
+
+      - name: Save data/ipfs.json on main
+        if: env.PUBLISH == 'true' && steps.pub.outputs.pinned == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in 1 2 3 4; do
+            SHA=$(gh api "repos/${{ github.repository }}/contents/data/ipfs.json?ref=main" --jq .sha 2>/dev/null || true)
+            if gh api -X PUT "repos/${{ github.repository }}/contents/data/ipfs.json" \
+                 -f message="web3: IPFS copy ${{ steps.car.outputs.cid }}" -f branch=main \
+                 -f content="$(base64 -w0 data/ipfs.json)" ${SHA:+-f sha=$SHA} >/dev/null; then
+              echo saved; exit 0; fi
+            sleep $((i * 10))
+          done
+          exit 1
+
+      - name: Keep the CAR as a GitHub Release too (last 2), so anyone can pin it again
+        if: env.PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG=web3-$(date -u +%Y%m%d-%H%M)
+          CID=${{ steps.car.outputs.cid }}
+          gh release create "$TAG" site.car --repo "${{ github.repository }}" --target main --latest=false \
+            --title "entekhab.net on IPFS $(date -u +%F)" \
+            --notes "IPFS copy of entekhab.net. CID: $CID — open: https://$CID.ipfs.dweb.link/ — Author: Omid Dabbaghchi Mokri"
+          gh release list --repo "${{ github.repository }}" --limit 100 --json tagName --jq '.[].tagName' \
+            | grep '^web3-' | sort -r | tail -n +3 | while read -r t; do
+              gh release delete "$t" --repo "${{ github.repository }}" --cleanup-tag --yes; done

@@ -1,0 +1,99 @@
+# Author: Omid Dabbaghchi Mokri
+# Left out of the IPFS (web3) copy of entekhab.net. One pattern per line:
+#   a path ending in / leaves out that whole folder; anything else is a file pattern (* and ? work).
+# Files over IPFS_MAX_FILE_MB (25 MB) are always left out.
+# Only build caches and big downloads the pages never load belong here: every page must still open.
+
+# Build-time translation caches (the built pages already carry their text)
+data/i18n/
+data/translations.json
+data/i18n_ar.json
+
+# Big downloads and source documents
+*.apk
+*.exe
+*.msi
+*.docx
+02.mp4
+
+# The 46 extra site languages (the copy keeps Persian, Kurdish, English and Arabic)
+i18n/
+!i18n/ar/         # Arabic's own dictionaries (assets/ar.js) stay
+
+# Short-timeframe candle and forex history (daily and weekly stay; /market loads the rest live)
+data/ohlc/*/1h/*
+data/ohlc/*/4h/*
+data/fxo/*/1h/*
+data/fxo/*/4h/*
+
+# Full-size JPEGs that also exist as WebP (the pages load the WebP)
+data/deepimg/*.jpg
+
+# Build code and tests, never loaded by a page
+scripts/
+tests/
+*.pyc
+
+# The same 46 languages' main pages at their own address (/de/, /pt/ …)
+am/
+az/
+bal/
+bg/
+bn/
+br/
+cat/
+cn/
+cz/
+da/
+de/
+es/
+et/
+fi/
+fil/
+fr/
+gr/
+gu/
+hi/
+hr/
+hu/
+hy/
+id/
+it/
+iw/
+jp/
+ka/
+kk/
+km/
+kn/
+kr/
+lt/
+lv/
+ml/
+mr/
+ms/
+my/
+ne/
+nl/
+no/
+pa/
+pl/
+ps/
+pt/
+ro/
+ru/
+se/
+si/
+sk/
+sl/
+sr/
+sw/
+ta/
+te/
+th/
+tk/
+tr/
+tw/
+uk/
+ur/
+uz/
+vi/
