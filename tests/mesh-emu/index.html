@@ -13,7 +13,7 @@
   say('load', /Entekhab(App|Win)\//.test(navigator.userAgent) ? 'app' : 'browser');
   Promise.all([fetch('ev-' + dev + '.json').then(function (r) { return r.ok ? r.text() : null; }), dev === 'a' ? fetch('dm-a.json').then(function (r) { return r.text(); }) : null]).then(function (x) { mine = x[0]; dm = x[1]; });
   M.on(function (o) {
-    if (o.t === 'port') { say('port', 'ok'); M.send({ t: 'on' }); return; }
+    if (o.t === 'port') { say('port', 'ok'); M.send({ t: 'on' }); M.send({ t: 'kept' }); return; }
     if (o.t === 'st') {
       say('st', JSON.stringify(o));
       if (o.run && o.n > 0 && mine && !sent) { sent = true; M.send({ t: 'pub', d: mine }); if (dm) { M.send({ t: 'pub', d: dm }); } say('sent', JSON.parse(mine).id); }
@@ -26,6 +26,6 @@
       say('got', e.kind + ' ' + e.id + ' ' + (e.kind === 1059 ? '(sealed)' : e.content));
     }
   });
-  setInterval(function () { M.send({ t: 'st' }); if (sent === false && mine) { M.send({ t: 'st' }); } }, 3000);
+  setInterval(function () { M.send({ t: 'st' }); M.send({ t: 'kept' }); }, 3000);   /* kept: what arrived before this page listened */
 })();
 </script></body></html>

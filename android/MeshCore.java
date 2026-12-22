@@ -67,8 +67,11 @@ public final class MeshCore {
     // ───────────────────────────────────────── links
 
     /** A neighbour connected; frame = the largest write this link takes (MTU - 3). Kept messages go to it first. */
+    /** largest frame: one ATT attribute value is at most 512 bytes, whatever the link's MTU */
+    public static final int MAX_FRAME = 512;
+
     public synchronized void linkUp(int id, int frame) {
-        Link L = new Link(id, Math.max(HDR + 4, frame));
+        Link L = new Link(id, Math.max(HDR + 4, Math.min(MAX_FRAME, frame)));
         links.put(id, L);
         prune();
         for (Msg m : store.values()) {
@@ -83,7 +86,7 @@ public final class MeshCore {
         while (it.hasNext()) if (it.next().getKey().startsWith(id + "/")) it.remove();
     }
 
-    public synchronized void linkFrame(int id, int frame) { Link L = links.get(id); if (L != null) L.frame = Math.max(HDR + 4, frame); }
+    public synchronized void linkFrame(int id, int frame) { Link L = links.get(id); if (L != null) L.frame = Math.max(HDR + 4, Math.min(MAX_FRAME, frame)); }
 
     public synchronized int linkCount() { return links.size(); }
 
@@ -138,18 +141,25 @@ public final class MeshCore {
 
     // ───────────────────────────────────────── receiving
 
-    /** A frame arrived from a neighbour. Anything malformed is dropped silently. */
-    public synchronized void onFrame(int linkId, byte[] f) {
+    /** A frame arrived from a neighbour. Anything malformed is dropped silently. The whole message is handed to the
+     *  device outside this object's lock, so the app may call back into it (no lock-order deadlock). */
+    public void onFrame(int linkId, byte[] f) {
+        Object[] got;
+        synchronized (this) { got = take(linkId, f); }
+        if (got != null) host.deliver((Integer) got[0], (byte[]) got[1], linkId);
+    }
+
+    private Object[] take(int linkId, byte[] f) {
         Link L = links.get(linkId);
-        if (L == null || f == null || f.length < HDR + 1 || (f[0] & 0xFF) != MAGIC || f[1] != VERSION) return;
+        if (L == null || f == null || f.length < HDR + 1 || (f[0] & 0xFF) != MAGIC || f[1] != VERSION) return null;
         int type = f[2] & 0xFF, ttl = Math.min(TTL, f[3] & 0xFF);
-        if (type < T_MSG || type > T_BUNDLE) return;
+        if (type < T_MSG || type > T_BUNDLE) return null;
         int idx = ((f[12] & 0xFF) << 8) | (f[13] & 0xFF), n = ((f[14] & 0xFF) << 8) | (f[15] & 0xFF);
-        if (n < 1 || n > MAX_PARTS || idx >= n) return;
+        if (n < 1 || n > MAX_PARTS || idx >= n) return null;
         byte[] id = new byte[8];
         System.arraycopy(f, 4, id, 0, 8);
         String k = hex(id);
-        if (type == T_MSG && seen.containsKey(k)) return;
+        if (type == T_MSG && seen.containsKey(k)) return null;
         byte[] part = new byte[f.length - HDR];
         System.arraycopy(f, HDR, part, 0, part.length);
         byte[] whole;
@@ -159,31 +169,31 @@ public final class MeshCore {
             Partial p = partials.get(pk);
             if (p == null) {
                 prunePartials();
-                if (partials.size() >= PARTIALS_MAX) return;
+                if (partials.size() >= PARTIALS_MAX) return null;
                 p = new Partial(type, ttl, n, host.now());
                 partials.put(pk, p);
             }
-            if (p.count != n || p.type != type || p.parts[idx] != null) return;
+            if (p.count != n || p.type != type || p.parts[idx] != null) return null;
             p.parts[idx] = part; p.got++; p.size += part.length;
-            if (p.size > MAX_MSG) { partials.remove(pk); return; }
-            if (p.got < n) return;
+            if (p.size > MAX_MSG) { partials.remove(pk); return null; }
+            if (p.got < n) return null;
             partials.remove(pk);
             whole = new byte[p.size];
             int o = 0;
             for (byte[] b : p.parts) { System.arraycopy(b, 0, whole, o, b.length); o += b.length; }
         }
-        if (whole.length > MAX_MSG || !eq8(idOf(whole), id)) return;   // changed or badly joined on the way
+        if (whole.length > MAX_MSG || !eq8(idOf(whole), id)) return null;   // changed or badly joined on the way
         long t = host.now();
         if (t - L.winAt > 60000) { L.winAt = t; L.winN = 0; }
-        if (++L.winN > PER_LINK_PER_MIN) return;                      // a neighbour flooding us
+        if (++L.winN > PER_LINK_PER_MIN) return null;                      // a neighbour flooding us
         if (type == T_MSG) {
-            if (seen.containsKey(k)) return;
+            if (seen.containsKey(k)) return null;
             seen.put(k, t);
-            if (!host.accept(type, whole)) return;
+            if (!host.accept(type, whole)) return null;
             keep(new Msg(type, ttl, id, whole, t));
             if (ttl > 0) for (Link o : links.values()) if (o.id != linkId) { queue(o, type, ttl - 1, id, whole); host.kick(o.id); }
         }
-        host.deliver(type, whole, linkId);
+        return new Object[] { type, whole };
     }
 
     // ───────────────────────────────────────── kept messages
