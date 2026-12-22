@@ -438,7 +438,8 @@
   }
   function dayKey(t) { var d = new Date(t * 1000); return d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate(); }
   function dayName(t) { var k = dayKey(t), n = C.now(); if (k === dayKey(n)) { return T('today'); } if (k === dayKey(n - 86400)) { return T('yday'); } return dday(t); }
-  function initial(nk) { var c = String(nk || '?').replace(/^anon/i, '').trim(); var ch = Array.from(c)[0] || '?'; return /\d/.test(ch) ? String(nk || '?').charAt(0).toUpperCase() : ch.toUpperCase(); }
+  /* the avatar letters: a chosen name gives its first letter; an automatic anonNNNN name gives the two letters of its #tag */
+  function initial(nk, pub) { var c = String(nk || '').trim(); if (!c || /^anon\d*$/i.test(c)) { return String(pub || '??').slice(-2).toUpperCase(); } return (Array.from(c)[0] || '?').toUpperCase(); }
   function dday(t) { try { return new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short' }).format(new Date(t * 1000)); } catch (e) { return ''; } }
   function addChan(m) {
     if (chan.seen[m.id]) { return; }
@@ -750,7 +751,7 @@
   }
   var stick = true;
   function renderList() {
-    if (view === 'feed') { var fl = $('ch-list'), fy = fl.scrollTop; fl.textContent = ''; renderFeed(fl); fl.scrollTop = fy; return; }
+    if (view === 'feed') { var fl = $('ch-list'), fy = fl.scrollTop; fl.textContent = ''; fl.classList.remove('ch-avs'); renderFeed(fl); fl.scrollTop = fy; return; }
     var list = $('ch-list'), msgs = view === 'dm' ? (dms[dmPeer] ? dms[dmPeer].msgs : []) : view === 'grp' ? (groups[grpId] ? groups[grpId].msgs : []) : chan.msgs;
     stick = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
     list.textContent = '';
@@ -771,7 +772,7 @@
       var cont = !!(prev && prev.pub === m.pub && !!prev.me === !!m.me && m.at - prev.at < 300);
       prev = m;
       var row = el('div', 'ch-msg' + (m.me ? ' me' : '') + (cont ? ' cont' : ''));
-      if (avs && !m.me) { var hu = parseInt(String(m.pub || '0').slice(0, 6), 16) % 360 || 0; row.style.setProperty('--hu', hu); if (!cont) { var av = el('span', 'ch-av', initial(m.nick)); av.setAttribute('aria-hidden', 'true'); row.appendChild(av); } }
+      if (avs && !m.me) { var hu = parseInt(String(m.pub || '0').slice(0, 6), 16) % 360 || 0; row.style.setProperty('--hu', hu); if (!cont) { var av = el('span', 'ch-av', initial(m.nick, m.pub)); av.setAttribute('aria-hidden', 'true'); row.appendChild(av); } }
       var top = el('div', 'ch-meta');
       var who = el('button', 'ch-who', m.me ? nick : m.nick);
       who.type = 'button'; who.setAttribute('translate', 'no'); who.dataset.pub = m.pub;
