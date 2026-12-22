@@ -37,9 +37,12 @@ namespace Entekhab
         }
 
         /// <summary>a path netsh can take safely: a full, existing .exe path with no quote, percent sign or line break</summary>
-        public static bool Usable(string exe) =>
-            !string.IsNullOrEmpty(exe) && Path.IsPathRooted(exe) && File.Exists(exe) &&
-            exe.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) && exe.IndexOfAny(new[] { '"', '%', '\r', '\n' }) < 0;
+        public static bool Usable(string exe)
+        {
+            if (string.IsNullOrEmpty(exe) || exe.IndexOfAny(new[] { '"', '%', '\r', '\n' }) >= 0) return false;
+            try { return Path.IsPathRooted(exe) && File.Exists(exe) && exe.EndsWith(".exe", StringComparison.OrdinalIgnoreCase); }
+            catch { return false; }   // .NET Framework throws on characters a path cannot hold
+        }
 
         /// <summary>names of the rules this app made, read from the Windows Firewall (whatever the Windows language)</summary>
         public static List<string> Blocked()
