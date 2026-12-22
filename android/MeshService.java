@@ -95,7 +95,7 @@ public class MeshService extends Service implements MeshCore.Host, MeshUpdate.Ow
 
     static final class Peer {
         int link; String addr; BluetoothDevice dev; BluetoothGatt gatt; BluetoothGattCharacteristic ch;
-        int mtu = 23; boolean ready, busy, dead; byte[] pending; int tries; long busyAt;
+        int mtu = 23; boolean ready, busy, dead, retry; byte[] pending; int tries, fails; long busyAt;
     }
     private final Map<Integer, Peer> byLink = new HashMap<>();
     private final Map<String, Peer> clients = new HashMap<>();   // we connected to them
@@ -401,8 +401,12 @@ public class MeshService extends Service implements MeshCore.Host, MeshUpdate.Ow
             }
         } catch (Exception e) { ok = false; }
         log("send link=" + p.link + (p.gatt != null ? " write " : " notify ") + p.pending.length + "B type=" + (p.pending[2] & 0xFF) + " part=" + (((p.pending[12] & 0xFF) << 8) | (p.pending[13] & 0xFF)) + "/" + (((p.pending[14] & 0xFF) << 8) | (p.pending[15] & 0xFF)) + " ok=" + ok);
-        if (ok) { p.busy = true; p.busyAt = System.currentTimeMillis(); }
-        else { final Peer q = p; h.postDelayed(new Runnable() { @Override public void run() { pump(q); } }, 60); }
+        if (ok) { p.busy = true; p.busyAt = System.currentTimeMillis(); p.fails = 0; return; }
+        if (++p.fails > 60) { log("link stuck, reconnecting"); drop(p); return; }    // the Bluetooth stack refuses for ~4 s: start the link again
+        if (p.retry) return;
+        p.retry = true;
+        final Peer q = p;
+        h.postDelayed(new Runnable() { @Override public void run() { q.retry = false; pump(q); } }, 60);
     }
 
     private void sent(Peer p, boolean ok) {
@@ -419,7 +423,7 @@ public class MeshService extends Service implements MeshCore.Host, MeshUpdate.Ow
         @Override public void run() {
             long t = System.currentTimeMillis();
             for (Peer p : new ArrayList<>(byLink.values())) {
-                if (p.busy && t - p.busyAt > 6000) { p.busy = false; if (p.gatt == null) serverBusy = false; if (++p.tries >= 3) drop(p); else pump(p); }
+                if (p.busy && t - p.busyAt > 6000) { log("no answer for 6 s, reconnecting"); if (p.gatt == null) serverBusy = false; drop(p); }   // a lost callback leaves the stack busy: start over
             }
             for (Peer p : new ArrayList<>(clients.values())) {        // a connection that never finished
                 if (!p.ready && p.gatt != null && cool.containsKey(p.addr) && t > cool.get(p.addr)) drop(p);

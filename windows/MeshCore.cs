@@ -19,6 +19,7 @@ namespace Entekhab
         public const int MAGIC = 0xEB, VERSION = 1, HDR = 16;
         public const int T_MSG = 1, T_HAVE = 2, T_WANT = 3, T_BUNDLE = 4, TTL = 7;
         public const int MAX_MSG = 96 * 1024, MAX_PARTS = 4096;
+        public const int MAX_FRAME = 512;        // one ATT attribute value is at most 512 bytes, whatever the MTU
         const int SEEN_MAX = 8000, STORE_MAX = 500, PARTIALS_MAX = 64, PER_LINK_PER_MIN = 240;
         const long STORE_BYTES = 8L << 20, STORE_AGE = 6L * 3600 * 1000, PARTIAL_AGE = 90 * 1000;
 
@@ -51,7 +52,7 @@ namespace Entekhab
             bool kick;
             lock (gate)
             {
-                var L = new Link { Id = id, Frame = Math.Max(HDR + 4, frame) };
+                var L = new Link { Id = id, Frame = Math.Max(HDR + 4, Math.Min(MAX_FRAME, frame)) };
                 links[id] = L;
                 Prune();
                 foreach (var m in store) if (m.Type == T_MSG && m.Ttl > 0) Queue(L, m.Type, m.Ttl - 1, m.Id, m.Data);
@@ -69,7 +70,7 @@ namespace Entekhab
             }
         }
 
-        public void LinkFrame(int id, int frame) { lock (gate) if (links.TryGetValue(id, out var L)) L.Frame = Math.Max(HDR + 4, frame); }
+        public void LinkFrame(int id, int frame) { lock (gate) if (links.TryGetValue(id, out var L)) L.Frame = Math.Max(HDR + 4, Math.Min(MAX_FRAME, frame)); }
         public int LinkCount { get { lock (gate) return links.Count; } }
 
         public byte[] Poll(int id)
