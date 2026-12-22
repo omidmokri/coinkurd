@@ -80,7 +80,7 @@ jobs:
           ipfs daemon --offline >/tmp/ipfsd.log 2>&1 &
           for i in $(seq 60); do curl -fs -o /dev/null http://127.0.0.1:5001/api/v0/version -X POST && break; sleep 1; done
           fail=0
-          for p in / /market/ /krd/ /de/ /bitcoin/ /chat/ /me/ /swap/ /manifest.webmanifest /sw.js; do
+          for p in / /market/ /krd/ /krd/kmr/ /ar/ /bitcoin/ /academy/ /encyclopedia/ /chat/ /me/ /swap/ /manifest.webmanifest /sw.js; do
             code=$(curl -s -o /tmp/page -w '%{http_code}' -H "Host: $CID.ipfs.localhost:8080" "http://127.0.0.1:8080$p")
             printf '%s  %s  %s bytes\n' "$code" "$p" "$(stat -c %s /tmp/page)"
             [ "$code" = 200 ] || fail=1
@@ -97,12 +97,12 @@ jobs:
               except urllib.error.HTTPError as e:
                   return e.code, b""
           bad = set()
-          for page in ["/", "/market/", "/krd/", "/de/", "/bitcoin/"]:
+          for page in ["/", "/market/", "/krd/", "/ar/", "/bitcoin/", "/academy/"]:
               st, body = get(page)
               refs = set(re.findall(r'(?:href|src)="(/[^/"][^"]*)"', body.decode("utf-8", "ignore")))
               for ref in sorted(refs):
                   ref = ref.split("#")[0].split("?")[0]
-                  if not ref or ref.startswith("/cdn-cgi/"):
+                  if not ref or ref.startswith("/cdn-cgi/") or "${" in ref or "'" in ref or "+" in ref:  # script templates
                       continue
                   if get(ref)[0] != 200:
                       bad.add(page + " -> " + ref)
@@ -113,6 +113,7 @@ jobs:
           if len(bad) > 10:
               sys.exit(1)
           PY
+          ls -d site/de site/i18n/de 2>/dev/null && echo "::warning::left-out language folders are still in the copy" || true
           [ $fail = 0 ] || { echo "::error::a main page did not open from the IPFS copy"; exit 1; }
 
       - name: Pin on Filebase and Pinata, move the IPNS name, record data/ipfs.json
