@@ -118,6 +118,32 @@ final class GuardCore {
         t("ch", "محافظ گوشی", "پارێزەری مۆبایل", "Phone guard");
         t("sources", "منبع: MalwareBazaar (abuse.ch) و VirusTotal", "سەرچاوە: MalwareBazaar (abuse.ch) و VirusTotal", "Sources: MalwareBazaar (abuse.ch) and VirusTotal");
         t("no_net", "اینترنت در دسترس نبود؛ بررسی بعدی دوباره امتحان می‌کند.", "ئینتەرنێت نەبوو؛ پشکنینی داهاتوو دووبارە هەوڵ دەداتەوە.", "No internet; the next check will try again.");
+        // 1.3.0: the screen says plainly what is checked and how (owner 2026-12-22: «اصلا معلوم نیست چطوری میخواد اسکن کنه»)
+        // Omid Dabbaghchi Mokri
+        t("start", "روشن کردن و بررسی همین حالا", "چالاککردن و ئێستا پشکنین", "Turn on and check now");
+        t("busy_t", "در حال بررسی برنامه‌ها و فایل‌ها… چند دقیقه طول می‌کشد و می‌توانید اپ را ببندید؛ نتیجه همین‌جا می‌آید.",
+                "بەرنامە و فایلەکان دەپشکنرێن… چەند خولەکێک دەخایەنێت و دەتوانیت ئەپەکە دابخەیت؛ ئەنجامەکە لێرە دێت.",
+                "Checking apps and files… it takes a few minutes and you can close the app; the result appears here.");
+        t("res_clean", "✓ %1$d برنامه و %2$d فایل بررسی شد؛ چیز خطرناکی پیدا نشد.", "✓ %1$d بەرنامە و %2$d فایل پشکنران؛ هیچ شتێکی مەترسیدار نەدۆزرایەوە.",
+                "✓ %1$d apps and %2$d files checked; nothing harmful found.");
+        t("res_found", "⚠ %1$d مورد پیدا شد؛ پایین‌تر ببینید و حذف کنید.", "⚠ %1$d شت دۆزرایەوە؛ لە خوارەوە ببینە و بیسڕەوە.", "⚠ %1$d found; see them below and remove them.");
+        t("no_files", "فایل‌ها هنوز بررسی نمی‌شوند، چون اجازهٔ فایل داده نشده. فعلاً فقط برنامه‌ها بررسی می‌شوند.",
+                "فایلەکان هێشتا ناپشکنرێن، چونکە ڕێگەی فایل نەدراوە. ئێستا تەنها بەرنامەکان دەپشکنرێن.",
+                "Files are not checked yet because file access is not allowed. For now only apps are checked.");
+        t("how_t", "چه چیزی و چطور بررسی می‌شود؟", "چی و چۆن دەپشکنرێت؟", "What is checked, and how?");
+        t("how1", "۱. همهٔ برنامه‌های نصب‌شده روی گوشی.", "١. هەموو ئەو بەرنامانەی لەسەر مۆبایلەکە دامەزراون.", "1. Every app installed on the phone.");
+        t("how2", "۲. فایل‌های خطرناک در حافظهٔ گوشی، دانلودها، تلگرام و واتساپ: فایل نصبی (APK)، برنامه و اسکریپت، فایل آفیس، PDF و فایل فشرده.",
+                "٢. فایلە مەترسیدارەکان لە بیرگەی مۆبایل، داگیراوەکان، تێلێگرام و واتسئەپ: فایلی دامەزراندن (APK)، بەرنامە و سکریپت، فایلی ئۆفیس، PDF و فایلی پەستێنراو.",
+                "2. Risky files in the phone's storage, downloads, Telegram and WhatsApp: installers (APK), programs and scripts, office files, PDFs and archives.");
+        t("how3", "۳. از هر کدام یک «اثر انگشت» (SHA-256) ساخته و با فهرست بدافزارهای شناخته‌شدهٔ MalwareBazaar و VirusTotal (بیش از ۷۰ آنتی‌ویروس) مقایسه می‌شود. خود برنامه‌ها و فایل‌ها هیچ‌وقت از گوشی بیرون نمی‌روند.",
+                "٣. لە هەر یەکێکیان «پەنجەمۆرێک» (SHA-256) دروست دەکرێت و لەگەڵ لیستی نەرمەواڵە ناسراوەکانی MalwareBazaar و VirusTotal (زیاتر لە ٧٠ دژەڤایرۆس) بەراورد دەکرێت. خودی بەرنامە و فایلەکان هەرگیز لە مۆبایلەکە ناچنە دەرەوە.",
+                "3. A fingerprint (SHA-256) of each is compared with the known-malware lists of MalwareBazaar and VirusTotal (70+ antivirus engines). The apps and files themselves never leave the phone.");
+        t("how4", "۴. برنامه‌ای که از بیرون فروشگاه نصب شده و به صفحه، پیامک و نمایش روی برنامه‌های دیگر دسترسی دارد، هشدار می‌گیرد.",
+                "٤. ئەو بەرنامەیەی لە دەرەوەی فرۆشگا دامەزراوە و دەستی بە شاشە، نامە و پیشاندان لەسەر بەرنامەکانی تر هەیە، ئاگاداری وەردەگرێت.",
+                "4. An app installed outside a store that can read the screen, text messages and draw over other apps gets a warning.");
+        t("how5", "۵. وقتی محافظ روشن است، هر ۱۵ دقیقه خودکار تکرار می‌شود، حتی وقتی اپ بسته است، و اگر چیزی پیدا شود اعلان می‌آید.",
+                "٥. کاتێک پارێزەر چالاکە، هەموو ١٥ خولەک خۆکارانە دووبارە دەبێتەوە، تەنانەت کاتێک ئەپەکە داخراوە، و ئەگەر شتێک بدۆزرێتەوە ئاگادارکردنەوە دێت.",
+                "5. While the guard is on it repeats every 15 minutes by itself, even with the app closed, and you get a notification if something is found.");
         // firewall (FwActivity, FwVpn) — Omid Dabbaghchi Mokri
         t("fw_title", "فایروال برنامه‌ها", "فایەروۆڵی بەرنامەکان", "App firewall");
         t("fw_intro", "اینترنت هر برنامه‌ای را که انتخاب کنید قطع می‌کند، بدون روت. اندروید این کار را با یک VPN محلی روی خود گوشی انجام می‌دهد: فقط برنامه‌های قطع‌شده به آن وصل می‌شوند و بستهٔ آن‌ها جایی فرستاده نمی‌شود؛ ترافیک بقیهٔ برنامه‌ها از این اپ نمی‌گذرد و چیزی ثبت نمی‌شود.",

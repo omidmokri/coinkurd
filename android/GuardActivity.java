@@ -72,18 +72,35 @@ public class GuardActivity extends Activity {
 
         text(s("title"), 22, INK, true);
         text(s("intro"), 14, MUTE, false);
-        button(s("fw_open"), false, new View.OnClickListener() {   // the firewall's own screen (Omid Dabbaghchi Mokri)
-            @Override public void onClick(View v) { open(new Intent(GuardActivity.this, FwActivity.class)); }
-        });
-        gap(10);
-        text(on ? "● " + s("on") : "○ " + s("off"), 16, on ? GREEN : MUTE, true);
-        button(on ? s("turn_off") : s("turn_on"), !on, new View.OnClickListener() {
-            @Override public void onClick(View v) { toggle(); }
-        });
+        gap(6);
+        // the status and the one button that matters first; how it works below (Omid Dabbaghchi Mokri, 1.3.0)
+        boolean busy = on && sp.getBoolean("busy", false);
+        text(on ? "● " + s("on") : "○ " + s("off"), 17, on ? GREEN : MUTE, true);
+        if (!on) {
+            button(s("start"), true, new View.OnClickListener() {
+                @Override public void onClick(View v) { toggle(); }
+            });
+        } else {
+            button(busy ? s("scanning") : s("scan"), !busy, busy ? null : new View.OnClickListener() {
+                @Override public void onClick(View v) { scanNow(); }
+            });
+        }
+        JSONObject apps = GuardJob.obj(sp.getString("apps", "{}")), files = GuardJob.obj(sp.getString("files", "{}"));
+        long at = sp.getLong("at", 0);
+        int found = GuardJob.count(apps, 1) + GuardJob.count(files, 1);
         if (on) {
+            gap(6);
+            if (busy) text(s("busy_t"), 14, AMBER, true);
+            else if (at != 0 && found == 0) text(String.format(java.util.Locale.ROOT, s("res_clean"), apps.length(), files.length()), 15, GREEN, true);
+            else if (found > 0) text(String.format(java.util.Locale.ROOT, s("res_found"), found), 15, RED, true);
+            int pend = pending(apps) + pending(files);
+            text(s("last") + ": " + (at == 0 ? s("never") : DateUtils.getRelativeTimeSpanString(at, System.currentTimeMillis(), 60000))
+                    + " · " + apps.length() + " " + s("apps") + " · " + files.length() + " " + s("files")
+                    + (pend > 0 ? " · " + pend + " " + s("waiting") : ""), 13, MUTE, false);
+            if (!sp.getBoolean("net", true)) text(s("no_net"), 13, AMBER, false);
             if (!GuardJob.filesAllowed(this)) {
                 gap(6);
-                text(s("files_why"), 13, MUTE, false);
+                text(s("no_files"), 13, AMBER, false);
                 button(s("files_perm"), false, new View.OnClickListener() {
                     @Override public void onClick(View v) { askFiles(); }
                 });
@@ -93,28 +110,33 @@ public class GuardActivity extends Activity {
                     @Override public void onClick(View v) { requestPermissions(new String[] { "android.permission.POST_NOTIFICATIONS" }, 2); }
                 });
             }
-            button(sp.getBoolean("busy", false) ? s("scanning") : s("scan"), false, new View.OnClickListener() {
-                @Override public void onClick(View v) { scanNow(); }
-            });
-            gap(10);
-            JSONObject apps = GuardJob.obj(sp.getString("apps", "{}")), files = GuardJob.obj(sp.getString("files", "{}"));
-            long at = sp.getLong("at", 0);
-            int pend = pending(apps) + pending(files);
-            text(s("last") + ": " + (at == 0 ? s("never") : DateUtils.getRelativeTimeSpanString(at, System.currentTimeMillis(), 60000))
-                    + " · " + apps.length() + " " + s("apps") + " · " + files.length() + " " + s("files")
-                    + (pend > 0 ? " · " + pend + " " + s("waiting") : ""), 13, MUTE, false);
-            if (!sp.getBoolean("net", true)) text(s("no_net"), 13, AMBER, false);
-            gap(8);
-            int found = GuardJob.count(apps, 1) + GuardJob.count(files, 1);
-            if (at != 0 && found == 0) text(s("clean"), 15, GREEN, true);
             if (found > 0) {
+                gap(8);
                 text(s("found"), 16, INK, true);
                 for (Iterator<String> it = apps.keys(); it.hasNext(); ) { String k = it.next(); item(k, apps.optJSONObject(k), true); }
                 for (Iterator<String> it = files.keys(); it.hasNext(); ) { String k = it.next(); item(k, files.optJSONObject(k), false); }
             }
-            gap(14);
-            text(s("sources"), 12, MUTE, false);
         }
+        gap(16);
+        text(s("how_t"), 16, INK, true);
+        text(s("how1"), 13, MUTE, false);
+        text(s("how2"), 13, MUTE, false);
+        text(s("how3"), 13, MUTE, false);
+        text(s("how4"), 13, MUTE, false);
+        text(s("how5"), 13, MUTE, false);
+        gap(10);
+        button(s("fw_open"), false, new View.OnClickListener() {   // the firewall's own screen (Omid Dabbaghchi Mokri)
+            @Override public void onClick(View v) { open(new Intent(GuardActivity.this, FwActivity.class)); }
+        });
+        if (on) {
+            gap(10);
+            button(s("turn_off"), false, new View.OnClickListener() {
+                @Override public void onClick(View v) { toggle(); }
+            });
+        }
+        gap(14);
+        text(s("sources"), 12, MUTE, false);
+        if (busy) refreshSoon();   // follow the check until its result is in
     }
 
     private int pending(JSONObject items) {
@@ -263,7 +285,7 @@ public class GuardActivity extends Activity {
         g.setCornerRadius(dp(12));
         if (!primary) g.setStroke(dp(1), 0x33FFFFFF);
         b.setBackground(g);
-        b.setOnClickListener(l);
+        if (l != null) b.setOnClickListener(l); else b.setEnabled(false);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48));
         lp.topMargin = dp(8);
         box.addView(b, lp);
