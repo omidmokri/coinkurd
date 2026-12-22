@@ -178,6 +178,19 @@
   }
   function geoPresence(gh, sk) { return sign({ kind: 20001, tags: [['g', gh]], content: '' }, sk); }
 
+  /* ---------------- market rooms ----------------
+     Seven fixed public rooms about the market. A room message is a NIP-28 public-chat message (kind 42) whose root
+     is the room's id: SHA-256 of "entekhab-market-room:" and the room's short name, the same everywhere. Relays keep
+     these, so a room shows the last day. Each room has its own key for the writer, made from the browser's seed, so
+     a name in a room cannot be linked to the writer's area channels, groups or other rooms. */
+  var ROOMS = ['btc', 'eth', 'alt', 'fut', 'ta', 'defi', 'qa'];
+  function roomId(r) { return hex(N.sha256(utf8('entekhab-market-room:' + r))); }
+  function roomMessage(text, r, sk, nick) {
+    var tags = [['e', roomId(r), '', 'root']];
+    if (nick) { tags.push(['n', nick]); }
+    return sign({ kind: 42, tags: tags, content: text }, sk);
+  }
+
   /* ---------------- private groups ----------------
      A group is one 32-byte secret. Whoever holds it can read and write; nobody else, relays included, can.
      * the group's address on the relays is a key pair made from the secret (HMAC "entekhab-chat-group-key");
@@ -379,7 +392,7 @@
     sign: sign, verify: verify, eventId: eventId, pubOf: pubOf, tag: tag,
     geoKey: geoKey, newSecret: newSecret, hex: hex, unhex: unhex,
     convKey: convKey, nip44Encrypt: nip44Encrypt, nip44Decrypt: nip44Decrypt, padLen: padLen,
-    dmWraps: dmWraps, dmOpen: dmOpen, geoMessage: geoMessage, geoPresence: geoPresence,
+    dmWraps: dmWraps, dmOpen: dmOpen, geoMessage: geoMessage, geoPresence: geoPresence, ROOMS: ROOMS, roomId: roomId, roomMessage: roomMessage,
     groupName: groupName, groupKeys: groupKeys, memberKey: memberKey, groupFromPassword: groupFromPassword,
     groupInvite: groupInvite, groupParse: groupParse, groupWrap: groupWrap, groupOpen: groupOpen,
     relayUrl: relayUrl, nearest: nearest, Pool: Pool

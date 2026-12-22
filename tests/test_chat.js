@@ -64,6 +64,14 @@ var pending = C.groupFromPassword('Kurd Coin', 'secret-pass-1').then(function (k
     });
   });
 });
+/* market rooms: a fixed id per room, NIP-28 message shape, signed by the room key */
+(function () {
+  ok(C.ROOMS.length === 7 && C.ROOMS.indexOf('btc') === 0, 'rooms: seven rooms');
+  var id1 = C.roomId('btc'), id2 = C.roomId('eth');
+  ok(/^[0-9a-f]{64}$/.test(id1) && id1 !== id2 && id1 === C.roomId('btc'), 'rooms: stable distinct ids');
+  var sk = C.geoKey(C.newSecret(), 'r:btc'), e = C.roomMessage('hello', 'btc', sk, 'omid');
+  ok(e.kind === 42 && e.tags[0][0] === 'e' && e.tags[0][1] === id1 && e.tags[0][3] === 'root' && C.tag(e, 'n') === 'omid' && C.verify(e), 'rooms: message shape and signature');
+})();
 /* relay urls */
 ok(C.relayUrl('nos.lol') === 'wss://nos.lol', 'url1');
 ok(C.relayUrl('ws://x.com') === null && C.relayUrl('wss://localhost') === null && C.relayUrl('wss://10.0.0.1') === null, 'url2');

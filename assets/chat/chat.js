@@ -71,6 +71,12 @@
     connecting: ['در حال وصل شدن…', 'پەیوەست دەبێت…', 'Connecting…'],
     pick: ['یک کانال انتخاب کنید', 'کەناڵێک هەڵبژێرە', 'Pick a channel'],
     empty: ['هنوز پیامی نیامده. پیام‌ها ذخیره نمی‌شوند: فقط چیزی را می‌بینید که از حالا نوشته شود.', 'هێشتا هیچ نامەیەک نەهاتووە. نامەکان پاشەکەوت ناکرێن: تەنها ئەوە دەبینیت کە لە ئێستاوە دەنووسرێت.', 'No messages yet. Nothing is stored: you see what is written from now on.'],
+    rooms: ['اتاق‌های بازار', 'ژوورەکانی بازاڕ', 'Market rooms'], room: ['اتاق', 'ژوور', 'Room'],
+    r_btc: ['بیت‌کوین', 'بیتکۆین', 'Bitcoin'], r_eth: ['اتریوم', 'ئیتریۆم', 'Ethereum'], r_alt: ['آلت‌کوین‌ها', 'ئاڵتکۆینەکان', 'Altcoins'],
+    r_fut: ['فیوچرز و مشتقات', 'فیوچەرز و دارێژراوەکان', 'Futures & derivatives'], r_ta: ['تحلیل تکنیکال', 'شیکاریی تەکنیکی', 'Technical analysis'],
+    r_defi: ['دیفای', 'دیفای', 'DeFi'], r_qa: ['پرسش و پاسخ', 'پرسیار و وەڵام', 'Questions & answers'],
+    r_empty: ['هنوز پیامی در این اتاق نیست. پیام‌های اتاق تا یک روز دیده می‌شوند؛ اولین نفر باش.', 'هێشتا هیچ نامەیەک لەم ژوورەدا نییە. نامەکانی ژوور تا ڕۆژێک دەبینرێن؛ یەکەم کەس بە.', 'No messages in this room yet. Room messages stay visible for a day; be the first.'],
+    r_ph: ['پیام در اتاق…', 'نامە لە ژوورەکەدا…', 'Message the room…'], r_note: ['عمومی؛ پیام‌ها تا یک روز می‌مانند', 'گشتی؛ نامەکان تا ڕۆژێک دەمێننەوە', 'Public; messages stay a day'],
     dm_empty: ['شروع گفت‌وگوی خصوصی. فقط شما دو نفر این پیام‌ها را می‌توانید بخوانید.', 'دەستپێکی گفتوگۆی تایبەت. تەنها ئێوە دووان دەتوانن ئەم نامانە بخوێننەوە.', 'Start of a private conversation. Only the two of you can read these messages.'],
     dm_with: ['گفت‌وگوی خصوصی با', 'گفتوگۆی تایبەت لەگەڵ', 'Private conversation with'],
     from_far: ['از دور', 'لە دوورەوە', 'from afar'],
@@ -231,7 +237,7 @@
 
   /* ---------------- channels ---------------- */
   function rememberId(gh) {
-    if (gh.slice(0, 2) === 'g:') { subInbox(); return; }
+    if (gh.slice(0, 2) === 'g:' || gh.slice(0, 2) === 'r:') { subInbox(); return; }
     var i = known.indexOf(gh); if (i >= 0) { known.splice(i, 1); }
     known.unshift(gh); known = known.slice(0, 12);
     ls.set('ek_chat_ids', JSON.stringify(known));
@@ -247,7 +253,7 @@
     var since = C.now() - 900;
     pool.sub('geo', geoUrls(gh), [{ kinds: [20000, 20001], '#g': [gh], since: since, limit: 200 }], onGeo);
     presence();
-    showChan();
+    showChan(); renderRooms();
     closeSide();
   }
   function onGeo(e) {
@@ -264,6 +270,44 @@
     if (!text.trim()) { return; }
     addChan({ id: e.id, pub: e.pubkey, nick: n, text: text, at: e.created_at, tp: C.tag(e, 't') === 'teleport', me: !!mine[e.pubkey] });
   }
+  /* ---------------- market rooms ---------------- */
+  function roomsUsed() { var u = []; try { u = JSON.parse(ls.get('ek_chat_rooms') || '[]') || []; } catch (e) { } return C.ROOMS.filter(function (r) { return u.indexOf(r) >= 0; }); }
+  function joinRoom(r) {
+    if (C.ROOMS.indexOf(r) < 0) { return; }
+    cur = { gh: 'r:' + r, room: r, tp: false, base: 'r:' + r, name: '' };
+    ls.set('ek_chat_last', JSON.stringify(cur));
+    chan = { msgs: [], seen: {}, people: {} };
+    var u = roomsUsed(); if (u.indexOf(r) < 0) { u.push(r); ls.set('ek_chat_rooms', JSON.stringify(u)); subInbox(); }
+    mine[idFor(cur.gh).pub] = cur.gh;
+    pool.sub('geo', dmUrls(), [{ kinds: [42], '#e': [C.roomId(r)], since: C.now() - 86400, limit: 200 }], onRoom);
+    clearTimeout(presT);
+    showChan(); renderRooms(); closeSide();
+  }
+  function onRoom(e) {
+    if (!cur || !cur.room || e.kind !== 42) { return; }
+    var rid = C.roomId(cur.room), hit = false;
+    for (var i = 0; i < e.tags.length; i++) { if (e.tags[i][0] === 'e' && e.tags[i][1] === rid) { hit = true; } }
+    if (!hit) { return; }
+    var t = C.now();
+    if (e.created_at > t + 300 || e.created_at < t - 86400) { return; }
+    if (muted[e.pubkey]) { return; }
+    chan.people[e.pubkey] = Math.max(chan.people[e.pubkey] || 0, e.created_at);
+    if (e.created_at > t - 120 && !allow(e.pubkey)) { return; }   /* the day's history arrives at once; only live messages are rate-limited */
+    var n = cleanNick(C.tag(e, 'n')) || 'anon';
+    nicks[e.pubkey] = n;
+    var text = cleanText(e.content, 2000);
+    if (!text.trim()) { return; }
+    addChan({ id: e.id, pub: e.pubkey, nick: n, text: text, at: e.created_at, tp: false, me: !!mine[e.pubkey] });
+  }
+  function renderRooms() {
+    var box = $('ch-rooms'); if (!box) { return; } box.textContent = '';
+    C.ROOMS.forEach(function (r) {
+      var on = !!(cur && cur.room === r), b = el('button', 'ch-city ch-room' + (on ? ' on' : ''), T('r_' + r)); b.type = 'button';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.addEventListener('click', function () { joinRoom(r); });
+      box.appendChild(b);
+    });
+  }
   function addChan(m) {
     if (chan.seen[m.id]) { return; }
     chan.seen[m.id] = 1;
@@ -277,7 +321,7 @@
   var presT = 0;
   function presence() {
     clearTimeout(presT);
-    if (!cur) { return; }
+    if (!cur || cur.room) { return; }
     if (!doc.hidden) { var id = idFor(cur.gh); pool.publish(C.geoPresence(cur.gh, id.sk), geoUrls(cur.gh)); chan.people[id.pub] = C.now(); }
     presT = setTimeout(presence, 150000);
   }
@@ -286,6 +330,7 @@
   function subInbox() {
     var pubs = known.map(function (g) { var id = idFor(g); mine[id.pub] = g; return id.pub; });
     Object.keys(groups).forEach(function (a) { var id = idFor('g:' + a); mine[id.pub] = 'g:' + a; pubs.push(id.pub); });
+    roomsUsed().forEach(function (r) { var id = idFor('r:' + r); mine[id.pub] = 'r:' + r; pubs.push(id.pub); });   /* private messages started from a room */
     if (!pubs.length) { return; }
     pool.sub('dm', dmUrls(), [{ kinds: [1059], '#p': pubs, since: C.now() - 3 * 24 * 3600, limit: 300 }], onWrap);
   }
@@ -443,10 +488,10 @@
       track(item, gw.wrap, dmUrls());
       schedule(renderGroups);
     } else {
-      var me = idFor(cur.gh), e = C.geoMessage(text, cur.gh, me.sk, nick, cur.tp);
+      var me = idFor(cur.gh), e = cur.room ? C.roomMessage(text, cur.room, me.sk, nick) : C.geoMessage(text, cur.gh, me.sk, nick, cur.tp);
       item = { id: e.id, pub: me.pub, nick: nick, text: text, at: e.created_at, tp: cur.tp, me: true, st: 0 };
       chan.seen[e.id] = 1; chan.msgs.push(item); chan.people[me.pub] = e.created_at;
-      track(item, e, geoUrls(cur.gh));
+      track(item, e, cur.room ? dmUrls() : geoUrls(cur.gh));
     }
     schedule(renderList);
   }
@@ -455,7 +500,7 @@
      the site's own saved pages may be cleared to make room, the outbox never is. Private and group messages wait up
      to a day (after that the reader's inbox window no longer covers them), public channel messages 15 minutes. */
   var OBX = 'ek_chat_outbox', outbox = [], pend = {};
-  function obxKeep(o) { return o && o.e && typeof o.e.id === 'string' && /^[0-9a-f]{64}$/.test(o.e.id) && Array.isArray(o.u) && Date.now() - o.t < (o.e.kind === 1059 ? 864e5 : 9e5); }
+  function obxKeep(o) { return o && o.e && typeof o.e.id === 'string' && /^[0-9a-f]{64}$/.test(o.e.id) && Array.isArray(o.u) && Date.now() - o.t < (o.e.kind === 1059 || o.e.kind === 42 ? 864e5 : 9e5); }
   try { outbox = (JSON.parse(ls.get(OBX) || '[]') || []).filter(obxKeep).slice(-100); } catch (e) { outbox = []; }
   function obxSave() { if (outbox.length) { ls.set(OBX, JSON.stringify(outbox)); } else { ls.del(OBX); } }
   function obxDone(id) {
@@ -514,6 +559,12 @@
       var gn = el('bdi', 'ch-tnick', g.name); gn.setAttribute('translate', 'no'); title.appendChild(gn);
       sub.appendChild(el('span', 'ch-far', '🔒' + (g.pw ? ' ' + T('g_pw') : '')));
       $('ch-in').placeholder = T('g_ph');
+    } else if (cur && cur.room) {
+      title.appendChild(el('span', 'ch-tlab', T('room')));
+      var rn = el('bdi', 'ch-tnick', T('r_' + cur.room)); title.appendChild(rn);
+      sub.appendChild(el('span', 'ch-far', T('r_note')));
+      $('ch-in').placeholder = T('r_ph');
+      $('ch-levels').textContent = '';
     } else if (cur) {
       var lev = levelOf(cur.gh.length);
       title.appendChild(el('span', 'ch-tlab', cur.name || T(lev)));
@@ -564,7 +615,7 @@
     stick = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
     list.textContent = '';
     if (!msgs.length) {
-      list.appendChild(el('p', 'ch-empty', view === 'dm' ? T('dm_empty') : view === 'grp' ? T('g_empty') : cur ? T('empty') : ''));
+      list.appendChild(el('p', 'ch-empty', view === 'dm' ? T('dm_empty') : view === 'grp' ? T('g_empty') : cur ? T(cur.room ? 'r_empty' : 'empty') : ''));
       if (view === 'chan' && !cur) {
         var w = $('ch-welcome-t').content.cloneNode(true), ws = w.querySelectorAll('[data-lang]');
         for (var i = 0; i < ws.length; i++) { ws[i].hidden = ws[i].getAttribute('data-lang') !== lang; }
@@ -668,6 +719,7 @@
   function wireWelcome(root) {
     var a = root.querySelector('[data-act="locate"]'); if (a) { a.addEventListener('click', locate); }
     var b = root.querySelector('[data-act="cities"]'); if (b) { b.addEventListener('click', function () { openSide(); $('ch-cities').scrollIntoView({ block: 'nearest' }); }); }
+    var r = root.querySelector('[data-act="rooms"]'); if (r) { r.addEventListener('click', function () { openSide(); $('ch-rooms').scrollIntoView({ block: 'nearest' }); }); }
     var g = root.querySelector('[data-act="help"]'); if (g) { g.addEventListener('click', openHelp); }
   }
 
@@ -723,7 +775,7 @@
   $('ch-wallet-btn').addEventListener('click', function () { closeSide(); loadWallet(function () { win.EKWALLET.open(); }); });
 
   function relabel() {
-    head(); renderList(); renderDms(); renderGroups(); renderCities();
+    head(); renderList(); renderDms(); renderGroups(); renderCities(); renderRooms();
     $('ch-nick').value = nick;
     $('ch-gnew-n').placeholder = T('g_name_ph'); $('ch-gnew-p').placeholder = T('g_pw_ph');
     $('ch-gjoin-n').placeholder = T('g_code_ph'); $('ch-gjoin-p').placeholder = T('g_pw2_ph');
@@ -827,7 +879,10 @@
     var lastC = null;
     try { lastC = JSON.parse(ls.get('ek_chat_last') || 'null'); } catch (e) { }
     var q = EMBED ? '' : (win.location.hash || '').replace(/^#/, '').toLowerCase();
-    if (C.ghValid(q) && q.length <= 8) { join(q, true, q, ''); }
+    var qr = /^room-([a-z]{2,4})$/.exec(q);
+    if (qr && C.ROOMS.indexOf(qr[1]) >= 0) { joinRoom(qr[1]); }
+    else if (C.ghValid(q) && q.length <= 8) { join(q, true, q, ''); }
+    else if (lastC && typeof lastC.room === 'string' && C.ROOMS.indexOf(lastC.room) >= 0) { joinRoom(lastC.room); }
     else if (lastC && C.ghValid(lastC.gh) && lastC.gh.length <= 8) {
       join(lastC.gh, lastC.tp, C.ghValid(lastC.base) ? lastC.base : lastC.gh, typeof lastC.name === 'string' ? cleanNick(lastC.name) : '');
     }
