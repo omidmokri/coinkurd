@@ -1,0 +1,830 @@
+{
+ "slug": "2026-12-22-volatility-targeting-risks-calibrating-leverage-when-volatility",
+ "date": "2026-12-22",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-22T19:22:04+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "VIX",
+  "SPX",
+  "US10Y",
+  "OIL",
+  "BTC"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.01,
+   "chg_1d": 0.62,
+   "chg_1w": 3.11,
+   "chg_1m": -0.83,
+   "chg_1y": 21.72,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-21",
+   "close": 81.94,
+   "chg_1d": 0.85,
+   "chg_1w": 5.7,
+   "chg_1m": -1.53,
+   "chg_1y": 45.93,
+   "source": "WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/"
+  },
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-21",
+   "close": 45047.52,
+   "chg_1d": -3.0,
+   "chg_1w": -1.51,
+   "chg_1m": -25.19,
+   "chg_1y": -49.19,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-18",
+   "close": 4.98,
+   "chg_1m": -0.09,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [],
+    [
+     4
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12,
+     13,
+     14,
+     15
+    ]
+   ],
+   [
+    [
+     12,
+     16,
+     13
+    ],
+    [],
+    [
+     16,
+     13
+    ],
+    [
+     2,
+     15
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn",
+    "tip"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [
+     {
+      "expr": "5.411 - 5.013",
+      "result": "0.398",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "15 ÷ 12",
+      "result": "1.25",
+      "given": {
+       "hypothetical portfolio value (USD)": 100000.0,
+       "target volatility (%)": 15.0,
+       "realized equity volatility (%)": 12.0
+      }
+     },
+     {
+      "expr": "100000 × 1.25",
+      "result": "125000",
+      "given": {
+       "hypothetical portfolio value (USD)": 100000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "15 ÷ 20",
+      "result": "0.75",
+      "given": {
+       "hypothetical portfolio value (USD)": 100000.0,
+       "target volatility (%)": 15.0,
+       "realized commodity volatility (%)": 20.0
+      }
+     },
+     {
+      "expr": "100000 × 0.75",
+      "result": "75000",
+      "given": {
+       "hypothetical portfolio value (USD)": 100000.0
+      }
+     },
+     {
+      "expr": "15 ÷ 50",
+      "result": "0.30",
+      "given": {
+       "hypothetical portfolio value (USD)": 100000.0,
+       "target volatility (%)": 15.0,
+       "realized crypto volatility (%)": 50.0
+      }
+     },
+     {
+      "expr": "100000 × 0.30",
+      "result": "30000",
+      "given": {
+       "hypothetical portfolio value (USD)": 100000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "172 ÷ 268 × 100",
+      "result": "64.18",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Volatility Targeting Risks: Calibrating Leverage When Volatility Drops Below Macro Reality",
+   "dek": "Learn how suppressed implied volatility deceptively scales portfolio leverage and discover dynamic sizing methods to protect capital during structural macroeconomic shifts.",
+   "sections": [
+    {
+     "h": "The Holiday Volatility Crush vs. High-Yield Macro Reality",
+     "t": [
+      "Implied market volatility has experienced a contraction, with the Cboe Volatility Index dropping to 17.0 points after a 1-week decline of -30.92%. However, structural macroeconomic indicators reveal ongoing tight conditions as the US 10-year Treasury yield holds at 5.01%.",
+      "Fixed income markets continue to reflect elevated yields, with the 30-year Treasury bond yield reaching 5.411% while the 10-year Treasury note yield rose to 5.013%. The resulting yield spread of 0.398 percentage points exists between 30-year and 10-year maturities.",
+      "Futures markets indicate an 85% probability of a quarter-percentage-point rate hike at the January Federal Reserve meeting, which would bring the target Fed funds range to 4.25% to 4.5%. Meanwhile, consensus expectations project November headline PCE inflation at 3.7% year-over-year, while US consumer confidence weakened to 92.2 in December from 102.4 in November."
+     ]
+    },
+    {
+     "h": "Mechanics of Volatility Targeting: Scale-Dependent Position Sizing Explained",
+     "t": [
+      "Volatility targeting is a quantitative portfolio management technique designed to maintain a stable risk profile over time. Rather than maintaining static capital allocations, a volatility-targeted portfolio dynamically scales position leverage inversely to trailing asset volatility. When realized or implied volatility drops below a defined baseline, the model automatically expands exposure to achieve its target volatility level.",
+      "Value at Risk estimates how much a set of investments might lose, given normal market conditions, in a set time period, used by firms and regulators to gauge the amount of assets needed to cover possible losses.",
+      "Target volatility options scale their terminal payoffs by the ratio of a fixed target volatility to the realized volatility of the underlying asset over the option contract life."
+     ]
+    },
+    {
+     "h": "What the Academic Research Says: Moreira-Muir Model vs. Tail-Risk Asymmetries",
+     "t": [
+      "Recent studies show that volatility-managed equity and credit portfolios achieve higher Sharpe ratios than portfolios with constant exposure. This performance gain is linked to the leverage effect for those assets, while the impact of volatility targeting on bonds and commodities remains negligible.",
+      "Conventional volatility targeting fails to consistently improve performance in global equity markets and can lead to markedly greater drawdowns. Researchers proposed conditional volatility targeting, which adjusts risk exposures only in the extremes during high- and low-volatility states.",
+      "Momentum strategies can experience severe crashes during market rebounds following high volatility regimes. Dynamic risk forecasting based on extreme value theory and expected shortfall models can provide downside protection against tail events."
+     ]
+    },
+    {
+     "h": "Diagnosing False Low-Risk Signals in Current Volatility Regimes",
+     "t": [
+      "Unexpected changes in fiscal volatility shocks can have a sizable adverse effect on economic activity, with an endogenous increase in markups being a key mechanism.",
+      "Opaque financial reports enable managers to hide bad news until reaching a tipping point that causes an abrupt decline in stock price. Financial reporting opacity is positively associated with perceived crash risk.",
+      "With the S&P 500 at 7349.16 points and Bitcoin trading near $45,000 (daily close at 45047.52 USDT), spot Bitcoin ETF December outflows approach $2 billion. Simultaneously, crypto market liquidations totaled $268 million, with long positions accounting for over $172 million of total liquidations."
+     ]
+    },
+    {
+     "h": "Worked Example: Dynamic Position Sizing Across SPX, WTI Oil, and Bitcoin Today",
+     "t": [
+      "Market prices recorded on December 21, 2026, show the S&P 500 index at 7349.16 points, WTI crude oil at 81.94 USD per barrel, and Bitcoin at 45047.52 USDT.",
+      "Applying this leverage factor to the $100,000 hypothetical capital base expands nominal equity position exposure to $125,000.",
+      "For WTI crude oil at 81.94 USD per barrel with an estimated annualized volatility of 20%, the targeting formula yields a position weight of 0.75, allocating $75,000 in notional capital. For Bitcoin at 45047.52 USDT with an annualized volatility of 50%, the formula calculates a weight of 0.30, allocating $30,000 in notional exposure.",
+      "To protect capital during elevated rate regimes, a risk manager overlays a conditional leverage cap when the 10-year Treasury yield is pinned at 5.01%. Data from crypto exchanges showed $172 million in long liquidations out of $268 million in total liquidations, meaning long positions accounted for 64.18% of total wiped leverage during recent volatility spikes."
+     ]
+    },
+    {
+     "h": "Execution Checklist and Critical Sizing Pitfalls to Avoid",
+     "t": [
+      "Traders operating in low-volatility holiday markets must decouple position sizing from unadjusted implied volatility metrics. Implementing conditional leverage caps prevents forced liquidations when macroeconomic surprises re-ignite market volatility.",
+      "Never expand nominal leverage solely because option volatility indices experience seasonal declines.",
+      "Always evaluate underlying market depth and order book liquidity before scaling contract sizes."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate realized volatility across multiple trailing windows to identify temporary volatility crushes.",
+    "Apply explicit leverage caps to position weights whenever 10-year Treasury yields remain elevated.",
+    "Monitor exchange liquidation statistics and ETF flows to assess real market leverage.",
+    "Implement conditional volatility rules that restrict position expansion during macro transition windows."
+   ],
+   "mistakes": [
+    "Scaling up position leverage during holiday trading sessions without checking market order book depth.",
+    "Assuming that a falling implied volatility index guarantees lower structural portfolio risk.",
+    "Ignoring long-term benchmark Treasury yields when setting dynamic leverage parameters."
+   ],
+   "terms": [
+    [
+     "Volatility Targeting",
+     "A portfolio risk management framework that dynamically scales position leverage inversely to asset volatility to maintain a target risk level."
+    ],
+    [
+     "Value at Risk (VaR)",
+     "A measure of risk that estimates how much a portfolio might lose over a set time period under normal market conditions."
+    ],
+    [
+     "Target Volatility Option (TVO)",
+     "A financial derivative contract whose payoff scales dynamically according to the ratio of a predetermined target volatility to realized underlying volatility."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "مخاطرات هدف‌گذاری نوسان: تنظیم اهرم مالی هنگام افت نوسان به زیر واقعیت‌های کلان اقتصادی",
+   "dek": "بیاموزید که چگونه نوسان ضمنیِ سرکوب‌شده به‌طور گمراه‌کننده‌ای اهرم پرتفوی را افزایش می‌دهد و روش‌های اندازه‌گیری پویای حجم موقعیت را برای حفظ سرمایه در دوران تغییرات ساختاری اقتصاد کلان کشف کنید.",
+   "sections": [
+    {
+     "h": "افت نوسانات ایام تعطیلات در برابر واقعیت کلانِ بازدهی‌های بالا",
+     "t": [
+      "نوسان ضمنی بازار با انقباض مواجه شده و شاخص نوسان Cboe پس از افت weekly ۳۰.۹۲٪- به ۱۷.۰ واحد رسیده است. با این حال، شاخص‌های ساختاری اقتصاد کلان نشان‌دهنده تداوم شرایط انقباضی هستند، به‌طوری که بازدهی اوراق ۱۰ ساله خزانه‌داری آمریکا در سطح ۵.۰۱٪ باقی مانده است.",
+      "بازارهای درآمد ثابت همچنان بازدهی‌های بالایی را منعکس می‌کنند؛ به‌طوری که بازدهی اوراق ۳۰ ساله خزانه‌داری به ۵.۴۱۱٪ رسیده و بازدهی اوراق ۱۰ ساله خزانه‌داری تا ۵.۰۱۳٪ افزایش یافته است. در نتیجه، اسپرد بازدهی بین اوراق ۳۰ ساله و ۱۰ ساله به ۰.۳۹۸ واحد درصد رسیده است.",
+      "بازارهای آتی احتمال ۸۵٪ را برای افزایش ۰.۲۵ واحد درصدی نرخ بهره در نشست ماه ژانویه فدرال رزرو پیش‌بینی می‌کنند که نرخ هدف فدرال رزرو را به محدوده ۴.۲۵٪ تا ۴.۵٪ می‌رساند. در همین حال، اجماع پیش‌بینی‌ها تورم نقطه به نقطه PCE ماه نوامبر را ۳.۷٪ برآورد می‌کند، در حالی که اعتماد مصرف‌کننده در آمریکا از ۱۰۲.۴ در ماه نوامبر به ۹۲.۲ در ماه دسامبر تضعیف شده است."
+     ]
+    },
+    {
+     "h": "مکانیسم هدف‌گذاری نوسان: توضیح تعیین حجم موقعیت بر اساس مقیاس نوسان",
+     "t": [
+      "هدف‌گذاری نوسان (Volatility targeting) یک تکنیک مدیریت کمی پرتفوی است که برای حفظ یک پروفایل ریسک پایدار در طول زمان طراحی شده است. پرتفوی مبتنی بر هدف‌گذاری نوسان به جای حفظ تخصیص سرمایه ایستا، اهرم موقعیت را به‌طور پویا و معکوس با نوسانات تاریخی دارایی تغییر می‌دهد. زمانی که نوسان تحقق‌یافته یا ضمنی به زیر یک سطح پایه تعریف‌شده افت کند، مدل به‌طور خودکار ریسک‌پذیری (Exposure) را افزایش می‌دهد تا به سطح نوسان هدف دست یابد.",
+      "ارزش در معرض ریسک (Value at Risk) میزان زیان احتمالی یک مجموعه از سرمایه‌گذاری‌ها را در شرایط عادی بازار و در یک بازه زمانی مشخص برآورد می‌کند و توسط نهادها و رگولاتورها برای سنجش میزان دارایی مورد نیاز جهت پوشش زیان‌های احتمالی استفاده می‌شود.",
+      "اختیارات معامله نوسان هدف (Target volatility options) بازده نهایی خود را بر اساس نسبت یک نوسان هدف ثابت به نوسان تحقق‌یافته دارایی پایه در طول دوره قرارداد اختیار معامله مقیاس‌بندی می‌کنند."
+     ]
+    },
+    {
+     "h": "یافته‌های پژوهش‌های آکادمیک: مدل Moreira-Muir در برابر عدم تقارن ریسک دم‌سنگین",
+     "t": [
+      "مطالعات اخیر نشان می‌دهد که پرتفوهای سهام و اعتبار با مدیریت نوسان، نسبت شارپ بالاتری نسبت به پرتفوهایی با ریسک‌پذیری ثابت کسب می‌کنند. این بهبود عملکرد با اثر اهرمی (Leverage effect) برای این دارایی‌ها مرتبط است، در حالی که تاثیر هدف‌گذاری نوسان بر اوراق قرضه و کالاها همچنان ناچیز است.",
+      "هدف‌گذاری نوسان سنتی نمی‌تواند به‌طور مداوم عملکرد را در بازارهای جهانی سهام بهبود بخشد و می‌تواند منجر به افت سرمایه (Drawdown) به مراتب بزرگتری شود. پژوهشگران هدف‌گذاری نوسان مشروط را پیشنهاد کرده‌اند که درگیری ریسک را تنها در سطوح افراطی نوسانات بالا و پایین تنظیم می‌کند.",
+      "استراتژی‌های مومنتوم می‌توانند در طول بازگشت‌های بازار پس از رژیم‌های نوسان بالا، دچار ریزش‌های شدید شوند. پیش‌بینی پویا از ریسک بر اساس نظریه مقادیر حدی (Extreme value theory) و مدل‌های کسری مورد انتظار (Expected shortfall) می‌تواند پوشش ریسک مناسبی در برابر رویدادهای دم‌سنگین (Tail events) ارائه دهد."
+     ]
+    },
+    {
+     "h": "تشخیص سیگنال‌های کاذب ریسک پایین در رژیم‌های نوسانی فعلی",
+     "t": [
+      "تغییرات غیرمنتظره در شوک‌های نوسان مالیاتی می‌تواند اثرات نامطلوب قابل توجهی بر فعالیت‌های اقتصادی داشته باشد که افزایش درون‌زای حاشیه سود (Markups) مکانیسم کلیدی آن است.",
+      "گزارش‌های مالی مبهم به مدیران این امکان را می‌دهد تا اخبار بد را تا رسیدن به نقطه عطف ریزش ناگهانی قیمت سهام پنهان کنند. عدم شفافیت گزارشگری مالی رابطه مثبتی با ریسک درک‌شده ریزش قیمت دارد.",
+      "با حضور S&P 500 در سطح ۷۳۴ logic۹.۱۶ واحد و معامله Bitcoin در نزدیکی ۴۵,۰۰۰ دلار (بسته شدن روزانه در ۴۵۰۴۷.۵۲ USDT)، خروج سرمایه از ETFهای اسپات Bitcoin در ماه دسامبر به ۲ میلیارد دلار نزدیک می‌شود. هم‌زمان، لیکوییدیشن‌های بازار کریپتو به ۲۶۸ میلیون دلار رسید که موقعیت‌های long بیش از ۱۷۲ میلیون دلار از کل این لیکوییدیشن‌ها را تشکیل دادند."
+     ]
+    },
+    {
+     "h": "نمونه عملی: تعیین حجم پویا برای SPX، نفت WTI و Bitcoin در شرایط فعلی",
+     "t": [
+      "قیمت‌های ثبت‌شده بازار در تاریخ ۲۱ دسامبر ۲۰۲۶، شاخص S&P 500 را در سطح ۷۳۴۹.۱۶ واحد، نفت خام WTI را در ۸۱.۹۴ دلار به ازای هر بشکه و Bitcoin را در ۴۵۰۴۷.۵۲ USDT نشان می‌دهند.",
+      "اعمال این ضریب اهرم بر پایه سرمایه فرضی ۱۰۰,۰۰۰ دلاری، ریسک‌پذیری اسمی موقعیت سهام را تا ۱۲۵,۰۰۰ دلار افزایش می‌دهد.",
+      "برای نفت خام WTI در قیمت ۸۱.۹۴ دلار به ازای هر بشکه با نوسان سالانه برآوردشده ۲۰٪، فرمول هدف‌گذاری ضریب موقعیت ۰.۷۵ را به دست می‌دهد که ۷۵,۰۰۰ دلار سرمایه اسمی اختصاص می‌دهد. برای Bitcoin در ۴۵۰۴۷.۵۲ USDT با نوسان سالانه ۵۰٪، فرمول ضریب ۰.۳۰ را محاسبه می‌کند که ۳۰,۰۰۰ دلار ریسک‌پذیری اسمی تخصیص می‌دهد.",
+      "برای حفظ سرمایه در طول رژیم‌های نرخ بهره بالا، مدیر ریسک هنگامی که بازده اوراق ۱۰ ساله خزانه‌داری در ۵.۰۱٪ تثبیت شده است، یک سقف اهرم مشروط اعمال می‌کند. داده‌های صرافی‌های کریپتو نشان داد که ۱۷۲ میلیون دلار موقعیت long از مجموع ۲۶۸ میلیون دلار لیکویید شده است، به این معنی که موقعیت‌های long سهم ۶۴.۱۸ درصدی از کل اهرم از بین رفته در طول جهش‌های اخیر نوسان داشته‌اند."
+     ]
+    },
+    {
+     "h": "چک‌لیست اجرایی و اشتباهات بحرانی حجم‌سنجی که باید از آنها اجتناب کرد",
+     "t": [
+      "معامله‌گرانی که در بازارهای کم‌نوسان ایام تعطیلات فعالیت می‌کنند، باید تعیین حجم موقعیت را از معیارهای تعدیل‌نشده نوسان ضمنی تفکیک کنند. پیاده‌سازی سقف‌های اهرم مشروط از لیکوییدیشن اجباری هنگام بروز سورپرایزهای کلان اقتصادی که مجدداً نوسان بازار را شعله‌ور می‌کنند، جلوگیری می‌کند.",
+      "هرگز اهرم اسمی را صرفاً به دلیل اینکه شاخص‌های نوسان اختیار معامله دچار افت فصلی شده‌اند، افزایش ندهید.",
+      "همواره عمق زیرین بازار و نقدینگی دفتر سفارشات (Order book) را قبل از بزرگ کردن حجم قراردادها ارزیابی کنید."
+     ]
+    }
+   ],
+   "checklist": [
+    "نوسان تحقق‌یافته را در بازه‌های زمانی متعدد محاسبه کنید تا افت‌های موقت نوسان را شناسایی نمایید.",
+    "هر زمان که بازده اوراق ۱۰ ساله خزانه‌داری بالا باقی ماند، سقف‌های صریح اهرم را بر ضرایب موقعیت اعمال کنید.",
+    "آمار لیکوییدیشن صرافی‌ها و جریان‌های مالی ETF را زیر نظر بگیرید تا اهرم واقعی بازار را ارزیابی کنید.",
+    "قواعد نوسان مشروطی را اجرا کنید که expansion موقعیت را در بازه‌های گذار کلان اقتصادی محدود می‌کند."
+   ],
+   "mistakes": [
+    "افزایش اهرم موقعیت در طول جلسات معاملاتی ایام تعطیلات بدون بررسی عمق دفتر سفارشات بازار.",
+    "فرض بر اینکه کاهش شاخص نوسان ضمنی، تضمین‌کننده ریسک ساختاری پایین‌تر پرتفوی است.",
+    "نادیفه‌گرفتن بازده اوراق قرضه بلندمدت خزانه‌داری هنگام تنظیم پارامترهای اهرم پویا."
+   ],
+   "terms": [
+    [
+     "Volatility Targeting",
+     "یک چارچوب مدیریت ریسک پرتفوی که اهرم موقعیت را به صورت پویا و معکوس با نوسان دارایی مقیاس‌بندی می‌کند تا سطح ریسک هدف را حفظ کند."
+    ],
+    [
+     "Value at Risk (VaR)",
+     "معیاری از ریسک که میزان زیان احتمالی یک پرتفوی را در یک بازه زمانی مشخص و تحت شرایط عادی بازار برآورد می‌کند."
+    ],
+    [
+     "Target Volatility Option (TVO)",
+     "یک قرارداد مشتقه مالی که بازده آن به صورت پویا بر اساس نسبت یک نوسان هدف از پیش تعیین‌شده به نوسان تحقق‌یافته دارایی پایه تغییر می‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مەترسییەکانی ئامانجگرتنی گۆڕانکاری (Volatility Targeting): ڕێکخستنی لیڤریج کاتێک گۆڕانکاری لە خوار واقیعی ماکرۆئابوورییەوە کەم دەکاتەوە",
+   "dek": "فێر ببە چۆن سەرکوتکردنی گۆڕانکاریی ئاماژەپێکراو (implied volatility) بە شێوەیەکی خەڵەتێنەر لیڤریجی پۆرتفۆلیۆ زیاد دەکات، و ڕێگاکانی قەبارەبەندیی داینامیکی بدۆزەرەوە بۆ پاراستنی سەرمایە لە کاتی گۆڕانکارییە پێکهاتەیییەکانی ماکرۆئابووری.",
+   "sections": [
+    {
+     "h": "داڕمانی گۆڕانکاریی وەرزی پشووەکان بەرامبەر واقیعی ماکرۆئابووریی بەرهەمی بەرز",
+     "t": [
+      "گۆڕانکاریی ئاماژەپێکراوی بازار دووچاری دابەزین بووەتەوە، بە شێوەیەک پێوەری Cboe Volatility Index دابەزیوە بۆ 17.0 خاڵ دوای دابەزینی -30.92% لە ماوەی 1 هەفتەدا. بەڵام ئاماژەدەرە پێکهاتەیییەکانی ماکرۆئابووری بەردەوامیی مەرجە توندەکان نیشان دەدەن لە کاتێکدا بەرهەمی 10 ساڵەی گەنجینەی ئەمریکا (US 10-year Treasury yield) لەسەر 5.01% جێگیر بووە.",
+      "بازاڕەکانی داهاتی جێگیر بەردەوامن لە ڕەنگدانەوەی بەرهەمە بەرزەکان، بە شێوەیەک بەرهەمی سندانی 30 ساڵەی گەنجینە گەیشتووەتە 5.411% لە کاتێکدا بەرهەمی پەڕەی 10 ساڵەی گەنجینە بەرزبووەتەوە بۆ 5.013%. جیاوازیی بەرهەمی (yield spread) ئەنجامدراو بە بڕی 0.398 خاڵی سەدی لە نێوان ماوەی گەیشتنی 30 ساڵە و 10 ساڵەدا بوونی هەیە.",
+      "بازاڕەکانی داهاتوو (Futures markets) ئاماژە بە ئەگەری 85% دەکەن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی چارەکە خاڵێک لە کۆبوونەوەی مانگی کانوونی دووەمی Federal Reserve، کە مەودای ئامانجی سوودی Fed دێنێتە 4.25% بۆ 4.5%. لە هەمان کاتدا، پێشبینییە گشتییەکان بۆ هەڵئاوسانی سەرەکیی PCE لە مانگی تشرینی دووەم بە 3.7% بەراورد بە ساڵی ڕابردوو دەخەمڵێنن، لە کاتێکدا متمانەی بەکاربەری ئەمریکی لاواز بووە بۆ 92.2 لە مانگی کانوونی یەکەمدا لە 102.4 لە مانگی تشرینی دووەمەوە."
+     ]
+    },
+    {
+     "h": "میکانیزمی ئامانجگرتنی گۆڕانکاری: ڕوونکردنەوەی قەبارەبەندیی پۆزشن لەسەر بنەمای پێوەر",
+     "t": [
+      "ئامانجگرتنی گۆڕانکاری (Volatility targeting) تەکنیکێکی چەندایەتیی بەڕێوەبردنی پۆرتفۆلیۆیە کە بۆ پاراستنی پرۆفایلی مەترسیی جێگیر لەگەڵ تێپەڕبوونی کاتدا داڕێژراوە. لە بەدەر لە پاراستنی تەرخانکردنی سەرمایەی نەگۆڕ، پۆرتفۆلیۆیەکی ئامانجگیراو بۆ گۆڕانکاری بە شێوەیەکی داینامیکی لیڤریجی پۆزشن بە پێچەوانەی گۆڕانکاریی ڕابردووی داراییەکە دەگۆڕێت. کاتێک گۆڕانکاریی ئەنجامدراو (realized) یاخود ئاماژەپێکراو (implied) دەکەوێتە خوار هێڵی بنەڕەتی دیاریکراو، مۆدێلەکە بە شێوەیەکی ئۆتۆماتیکی ئاشکرا بوون (exposure) فراوان دەکات بۆ گەیشتن بە ئاستی گۆڕانکاریی ئامانجکراو.",
+      "بەهای لە مەترسیدا (Value at Risk) خەمڵاندن بۆ ئەوە دەکات کە کۆمەڵێک وەبەرهێنان چەند دەدۆڕێنن، بە لەبەرچاوگرتنی مەرجەکانی ئاسایی بازاڕ، لە ماوەیەکی دیاریکراودا، کە لەلایەن کۆمپانیاکان و ڕێکخەرانەوە بەکاردێت بۆ پێوانەکردنی بڕی دارایی پێویست بۆ داپۆشینی زیانە ئەگەرییەکان.",
+      "ئۆپشنەکانی گۆڕانکاریی ئامانجکراو (Target volatility options) قازانجی کۆتاییان پێوەر دەکەن بەپێی ڕێژەی گۆڕانکاریی ئامانجکراوی جێگیر بۆ گۆڕانکاریی ئەنجامدراوی دارایی سەرەکی لە ماوەی گرێبەستی ئۆپشنەکەدا."
+     ]
+    },
+    {
+     "h": "توێژینەوە ئەکادیمییەکان چی دەڵێن: مۆدێلی Moreira-Muir بەرامبەر ناهاوسەنگییەکانی مەترسیی کەکڵە (Tail-Risk)",
+     "t": [
+      "توێژینەوە نوێیەکان نیشان دەدەن کە پۆرتفۆلیۆکانی پشک و قەرز کە بەپێی گۆڕانکاری بەڕێوە دەبرێن گەیشتوونەتە Sharpe ratioی بەرزتر بەراورد بە پۆرتفۆلیۆکان بە ئاشکرا بوونی نەگۆڕ. ئەم دەستکەوتەی ئەنجامدان پەیوەستە بە کاریگەریی لیڤریج (leverage effect) بۆ ئەو داراییانە، لە کاتێکدا کاریگەریی ئامانجگرتنی گۆڕانکاری لەسەر سندانەکان و کەلوپەلەکان (commodities) بە کەمی دەمێنێتەوە.",
+      "ئامانجگرتنی گۆڕانکاریی باو ناتوانێت بە شێوەیەکی بەردەوام ئەنجامدان لە بازاڕەکانی پشکی جیهانیدا باشتر بکات و دەکرێت ببێتە هۆی دابەزینی (drawdowns) بە بەرچاوی گەورەتر. توێژەران پێشنیاری ئامانجگرتنی گۆڕانکاریی مەرجداریان کرد، کە تەنها لە حاڵەتە پەڕگیرەکاندا لە کاتی بارودۆخەکانی گۆڕانکاریی بەرز و نزمدا بەرکەوتەکانی مەترسی ڕێکدەخات.",
+      "ستراتیژییەکانی سۆمەر (Momentum strategies) دەکرێت دووچاری داڕمانی توند ببنەوە لە کاتی بوژانەوەی بازاڕدا دوای ڕژێمەکانی گۆڕانکاریی بەرز. پێشبینیکردنی مەترسیی داینامیکی لەسەر بنەمای تیۆریی بەهای پەڕگیر و مۆدێلەکانی زیانی چاوەڕوانکراو (expected shortfall) دەکرێت پاراستنی لای خوارەوە دابین بکات بەرامبەر ڕووداوەکانی کەکڵە (tail events)."
+     ]
+    },
+    {
+     "h": "دەستنیشانکردنی ئاماژە ساختەکانی مەترسیی نزم لە ڕژێمەکانی گۆڕانکاریی ئێستادا",
+     "t": [
+      "گۆڕانکارییە چاوەڕواننەکراوەکان لە شوکەکانی گۆڕانکاریی دارایی دەکرێت کاریگەریی نەرێنی بەرچاویان هەبێت لەسەر چالاکیی ئابووری، کە زێدەبەهای (markups) ناوەکی میکانیزمێکی سەرەکییە.",
+      "ڕاپۆرتە داراییە ناڕوونەکان ڕێگە بە بەڕێوەبەران دەدەن هەواڵە خراپەکان بشارنەوە تا دەگەنە خاڵێکی وەرچەرخان کە دەبێتە هۆی دابەزینی لەناکاوی نرخ لە پشکەکاندا. ناڕوونیی ڕاپۆرتی دارایی بە شێوەیەکی ئەرێنی پەیوەستە بە مەترسیی هەستپێکراوی داڕمان.",
+      "لەگەڵ بوونی S&P 500 لە 7349.16 خاڵ و مامەڵەکردنی Bitcoin لە نزیک $45,000 (داخستنی ڕۆژانە لە 45047.52 USDT)، چوونەدەرەوەی پارە لە ETFی فۆریاوی Bitcoin لە مانگی کانوونی یەکەمدا نزیک دەبێتەوە لە $2 ملیار. لە هەمان کاتدا، نەهێشتنی فۆڕسی (liquidations) بازاڕی کریپتۆ کۆی گشتی $268 ملیۆن بووە، کە پۆزشنەکانی لۆنگ (long positions) زۆرتر لە $172 ملیۆنی کۆی لیکویدەیشنەکان پێکدەهێنن."
+     ]
+    },
+    {
+     "h": "نموونەی کارپێکراو: قەبارەبەندیی داینامیکی پۆزشن لە سەرانسەری SPX، نەوتی WTI، و Bitcoinی ئەمڕۆدا",
+     "t": [
+      "نرخەکانی بازاڕ کە لە 21ی کانوونی یەکەمی 2026دا تۆمارکراون، پێوەری S&P 500 لە 7349.16 خاڵ، نەوتی خاوی WTI لە 81.94 USD بۆ هەر بەرمیلێک، و Bitcoin لە 45047.52 USDT نیشان دەدەن.",
+      "جێبەجێکردنی ئەم هۆکارەی لیڤریج (leverage factor) لەسەر بنکەی سەرمایەی گریمانەیی $100,000 ئاشکرا بوونی پۆزشنی ناودێری پشکەکان (nominal equity position exposure) فراوان دەکات بۆ $125,000.",
+      "بۆ نەوتی خاوی WTI لە 81.94 USD بۆ هەر بەرمیلێک لەگەڵ گۆڕانکاریی ساڵانەی خەمڵێنراو بە 20%، فۆرمولەی ئامانجگرتن کێشی پۆزشنی 0.75 بەدەست دەهێنێت، کە $75,000 لە سەرمایەی ئاماژەپێکراو تەرخان دەکات. بۆ Bitcoin لە 45047.52 USDT لەگەڵ گۆڕانکاریی ساڵانەی 50%، فۆرمولەکە کێشی 0.30 ئەژمار دەکات، کە $30,000 لە ئاشکرا بوونی ناودێر (notional exposure) تەرخان دەکات.",
+      "بۆ پاراستنی سەرمایە لە کاتی ڕژێمەکانی ڕێژەی سوودی بەرزدا، بەڕێوەبەری مەترسی سەقفێکی لیڤریجی مەرجدار (conditional leverage cap) دادەنێت کاتێک بەرهەمی 10 ساڵەی گەنجینە لەسەر 5.01% جێگیر دەبێت. زانیارییەکانی بۆرسەکانی کریپتۆ نیشانیان داوە کە $172 ملیۆن لە پۆزشنەکانی لۆنگ نەهێڵدراونەتەوە (liquidations) لە کۆی $268 ملیۆن لیکویدەیشنی گشتی، واتە پۆزشنەکانی لۆنگ 64.18%ی کۆی لیڤریجی سڕدراوەیان پێکهێناوە لە کاتی بەرزبوونەوەکانی دوایی گۆڕانکاریدا."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی جێبەجێکردن و هەڵە کوشندەکانی قەبارەبەندی کە دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "مامەڵەکاران (Traders) لە بازاڕەکانی وەرزی پشووی گۆڕانکاریی نزمدا دەبێت قەبارەبەندیی پۆزشن لە پێوەرەکانی گۆڕانکاریی ئاماژەپێکراوی ڕێکنەخراو جیا بکەنەوە. جێبەجێکردنی سەقفی مەرجداری لیڤریج ڕێگری لە لیکویدەیشنی فۆڕسی دەکات کاتێک سوپرایزە ماکرۆئابوورییەکان دووبارە گۆڕانکاریی بازاڕ هەڵدەگیرسێننەوە.",
+      "هەرگیز لیڤریجی ناودێر (nominal leverage) بە تەنها لەبەر ئەوەی پێوەرەکانی گۆڕانکاریی ئۆپشن دووچاری دابەزینی وەرزی دەبنەوە فراوان مەکە.",
+      "هەمیشە قوڵایی بنەڕەتی بازاڕ و نەقدینەی پەڕەی داواکارییەکان (order book liquidity) هەڵسەنگێنە پێش ئەوەی قەبارەی گرێبەستەکان بەرز بکەیتەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەژمارکردنی گۆڕانکاریی ئەنجامدراو لە سەرانسەری چەندین پەنجەرەی ڕابردوودا بۆ دیاریکردنی داڕمانی کاتیی گۆڕانکاری.",
+    "جێبەجێکردنی سەقفی دیاریکراوی لیڤریج بۆ کێشی پۆزشنەکان هەر کاتێک بەرهەمی 10 ساڵەی گەنجینە بە بەرزیی بمێنێتەوە.",
+    "چاودێریکردنی ئامارەکانی لیکویدەیشنی بۆرسەکان و ڕەوتی ETFەکان بۆ هەڵسەنگاندنی لیڤریجی ڕاستەقینەی بازاڕ.",
+    "جێبەجێکردنی یاساکانی گۆڕانکاریی مەرجدار کە فراوانبوونی پۆزشن سنوردار دەکەن لە کاتی پەنجەرەکانی گواستنەوەی ماکرۆدا."
+   ],
+   "mistakes": [
+    "زیادکردنی لیڤریجی پۆزشن لە کاتی دانیشتنەکانی مامەڵەکردنی وەرزی پشوودا بێ پشکنینی قوڵایی پەڕەی داواکارییەکانی بازاڕ.",
+    "دانانی ئەو گریمانەیەی کە دابەزینی پێوەری گۆڕانکاریی ئاماژەپێکراو گرەنتی مەترسیی پێکهاتەییی کەمتری پۆرتفۆلیۆ دەکات.",
+    "پشتگوێخستنی بەرهەمی درێژخایەنی بنەڕەتیی گەنجینە کاتێک پارامێتەرەکانی لیڤریجی داینامیکی دیاری دەکرێن."
+   ],
+   "terms": [
+    [
+     "Volatility Targeting",
+     "چوارچێوەیەکی بەڕێوەبردنی مەترسیی پۆرتفۆلیۆیە کە بە شێوەیەکی داینامیکی لیڤریجی پۆزشن بە پێچەوانەی گۆڕانکاریی دارایی دەگۆڕێت بۆ پاراستنی ئاستی مەترسیی ئامانجکراو."
+    ],
+    [
+     "Value at Risk (VaR)",
+     "پێوەرێکی مەترسییە کە خەمڵاندن دەکات بۆ ئەوەی پۆرتفۆلیۆیەک چەند دەدۆڕێنێت لە ماوەیەکی دیاریکراودا لە ژێر مەرجەکانی ئاسایی بازاڕدا."
+    ],
+    [
+     "Target Volatility Option (TVO)",
+     "گرێبەستێکی داڕێژراوی داراییە (derivative) کە قازانجەکەی بە شێوەیەکی داینامیکی بەپێی ڕێژەی گۆڕانکاریی ئامانجکراوی پێشوەختە دیاریکراو بۆ گۆڕانکاریی ئەنجامدراوی دارایی سەرەکی دەگۆڕێت."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T19:13:02+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.01 on 2026-12-21; change over 1 day: 0.62%; change over 1 week: 3.11%; change over 1 month: -0.83%; change over 1 year: 21.72%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T19:13:02+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+   "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-22T08:42: 10-year yield remains above 5% as investors look ahead to a key inflation gauge. The article's own text: U.S. Treasury yields were little changed on Tuesday as investors looked ahead to a key inflation gauge amid a holiday-shortened trading week. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The 10-year Treasury note yield rose less than 1 basis point to 5.013%. The 30-year Treasury bond yield was up more than 1 basis point at 5.411%. The 2-year Treasury note yield was down more than 1 basis point to 4.839%. One basis point is equal to 0.01%, and yields and prices move in opposite directions. Wednesday will bring November's personal consumption expenditures index, the Federal Reserve's preferred inflation gauge, which investors will watch closely for clues on the central bank's future monetary policy. Economists polled by Dow Jones are expecting headline PCE to show a flat month-over-month reading but a year-over-year gain of 3.7%. The Fed is widely expected to hike rates with traders pricing in an 85% chance of a quarter-percentage-point hike in January, bringing the Fed funds target range to 4.25% to 4.5%, according to the CME FedWatch Tool . Investors assessed the latest consumer confidence reading on Tuesday, which showed a weakening to 92.2 in December from 102.4 in November, according to The…",
+   "checked": {
+    "at": "2026-12-22T19:13:43+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "ref",
+   "title": "Value at risk",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Value_at_risk",
+   "date": "2026-12-05",
+   "excerpt": "Value at risk (VaR) is a measure of the risk of loss of investment/capital. It estimates how much a set of investments might lose, given normal market conditions, in a set time period such as a day. VaR is typically used by firms and regulators in the financial industry to gauge the amount of assets needed to cover possible losses.",
+   "checked": {
+    "at": "2026-12-22T19:13:44+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "paper",
+   "title": "TARGET VOLATILITY OPTION PRICING",
+   "url": "https://doi.org/10.1142/s0219024911006474",
+   "publisher": "International Journal of Theoretical and Applied Finance",
+   "authors": [
+    "Giuseppe Di Graziano",
+    "Lorenzo Torricelli"
+   ],
+   "date": "2012",
+   "cited_by": 16,
+   "excerpt": "In this paper we present two methods for the pricing of Target Volatility Options (TVOs), a recent market innovation in the field of volatility derivative. TVOs allow investors to take a joint view on the future price of a given underlying (e.g. stocks, commodities, etc) and its realized volatility. For example, a target volatility call pays at maturity the terminal value of the asset minus the strike, floored at zero, scaled by the ratio of the target volatility (an arbitrary constant) and the realized volatility of the underlying over the life of the option. TVOs are popular with investors and hedgers because they are typically cheaper than their vanilla equivalent. We present two approaches for the pricing of TVOs: a power series expansion and a Laplace transform method. We also provide both model dependent and model independent solutions. The pricing methodologies have been tested numerically and results are provided.",
+   "checked": {
+    "at": "2026-12-22T19:13:44+00:00",
+    "status": 302
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "The Impact of Volatility Targeting",
+   "url": "https://doi.org/10.3905/jpm.2018.45.1.014",
+   "publisher": "The Journal of Portfolio Management",
+   "authors": [
+    "Campbell R. Harvey",
+    "Edward Hoyle",
+    "Russell Korgaonkar"
+   ],
+   "date": "2018",
+   "cited_by": 145,
+   "excerpt": "Recent studies show that volatility-managed equity portfolios realize higher Sharpe ratios than portfolios with a constant notional exposure. The authors show that this result only holds for risk assets, such as equity and credit, and they link this finding to the so-called leverage effect for those assets. In contrast, for bonds, currencies, and commodities, the impact of volatility targeting on the Sharpe ratio is negligible. However, the impact of volatility targeting goes beyond the Sharpe ratio: It reduces the likelihood of extreme returns across all asset classes. Particularly relevant for investors, left-tail events tend to be less severe because they typically occur at times of elevated volatility, when a target-volatility portfolio has a relatively small notional exposure. We also consider the popular 60–40 equity–bond balanced portfolio and an equity–bond–credit–commodity risk parity portfolio. Volatility scaling at both the asset and portfolio level improves Sharpe ratios and reduces the likelihood of tail events. TOPICS:Portfolio construction, tail risks, volatility measures",
+   "checked": {
+    "at": "2026-12-22T19:13:44+00:00",
+    "status": 302
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Conditional Volatility Targeting",
+   "url": "https://doi.org/10.1080/0015198x.2020.1790853",
+   "publisher": "Financial Analysts Journal",
+   "authors": [
+    "Dion Bongaerts",
+    "Xiaowei Kang",
+    "Mathijs A. van Dijk"
+   ],
+   "date": "2020",
+   "cited_by": 37,
+   "excerpt": "In analyzing the performance of volatility-targeting strategies, we found that conventional volatility targeting fails to consistently improve performance in global equity markets and can lead to markedly greater drawdowns. Motivated by return patterns in various volatility states, we propose a strategy of conditional volatility targeting that adjusts risk exposures only in the extremes during high- and low-volatility states. This strategy consistently enhances Sharpe ratios and reduces drawdowns and tail risks, with low turnover and leverage, when used in the major equity markets and for momentum factors across regions. Conditional volatility management can also be applied to tactical allocations among multiple assets or risk factors.",
+   "checked": {
+    "at": "2026-12-22T19:13:44+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Estimating portfolio risk for tail risk protection strategies",
+   "url": "https://doi.org/10.1111/eufm.12256",
+   "publisher": "European Financial Management",
+   "authors": [
+    "David Happersberger",
+    "Harald Lohre",
+    "Ingmar Nolte"
+   ],
+   "date": "2020",
+   "cited_by": 35,
+   "excerpt": "We forecast portfolio risk for managing dynamic tail risk protection strategies, based on extreme value theory, expectile regression, copula‐GARCH and dynamic generalized autoregressive score models. Utilizing a loss function that overcomes the lack of elicitability for expected shortfall, we propose a novel expected shortfall (and value‐at‐risk) forecast combination approach, which dominates simple and sophisticated standalone models as well as a simple average combination approach in modeling the tail of the portfolio return distribution. While the associated dynamic risk targeting or portfolio insurance strategies provide effective downside protection, the latter strategies suffer less from inferior risk forecasts, given the defensive portfolio insurance mechanics.",
+   "checked": {
+    "at": "2026-12-22T19:13:44+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Momentum crashes",
+   "url": "https://doi.org/10.1016/j.jfineco.2015.12.002",
+   "publisher": "Journal of Financial Economics",
+   "authors": [
+    "Kent Daniel",
+    "Tobias J. Moskowitz"
+   ],
+   "date": "2016",
+   "cited_by": 1283,
+   "excerpt": "Despite their strong positive average returns across numerous asset classes, momentum strategies can experience infrequent and persistent strings of negative returns. These momentum crashes are partly forecastable. They occur in panic states, following market declines and when market volatility is high, and are contemporaneous with market rebounds. The low ex ante expected returns in panic states are consistent with a conditionally high premium attached to the option like payoffs of past losers. An implementable dynamic momentum strategy based on forecasts of momentum’s mean and variance approximately doubles the alpha and Sharpe ratio of a static momentum strategy and is not explained by other factors. These results are robust across multiple time periods, international equity markets, and other asset classes.",
+   "checked": {
+    "at": "2026-12-22T19:13:44+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Fiscal Volatility Shocks and Economic Activity",
+   "url": "https://doi.org/10.1257/aer.20121236",
+   "publisher": "American Economic Review",
+   "authors": [
+    "Jesús Fernández‐Villaverde",
+    "Pablo A. Guerron-Quintana",
+    "Keith Kuester"
+   ],
+   "date": "2015",
+   "cited_by": 1032,
+   "excerpt": "We study how unexpected changes in uncertainty about fiscal policy affect economic activity. First, we estimate tax and spending processes for the United States with time-varying volatility to uncover evidence of time-varying volatility. Second, we estimate a VAR for the US economy using the time-varying volatility found in the previous step. Third, we feed the tax and spending processes into an otherwise standard New Keynesian model. Both in the VAR and in the model, we find that unexpected changes in fiscal volatility shocks can have a sizable adverse effect on economic activity. An endogenous increase in markups is a key mechanism. (JEL E12, E23, E32, E52, E62)",
+   "checked": {
+    "at": "2026-12-22T19:13:45+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Financial Reporting Opacity and Expected Crash Risk: Evidence from Implied Volatility Smirks",
+   "url": "https://doi.org/10.1111/1911-3846.12048",
+   "publisher": "Contemporary Accounting Research",
+   "authors": [
+    "Jeong‐Bon Kim",
+    "Liandong Zhang"
+   ],
+   "date": "2014",
+   "cited_by": 539,
+   "excerpt": "The recent financial crisis has stimulated a renewed interest in understanding the determinants of stock price crash risk (i.e., left tail risk). Recent research shows that opaque financial reports enable managers to hide and accumulate bad news for extended periods. When the accumulated bad news reaches a certain tipping point, it will be suddenly released to the market at once, resulting in an abrupt decline in stock price (i.e., a crash). This study extends this line of research by examining the impact of financial reporting opacity on perceived or expected crash risk. Prominent economists, such as Olivier Blanchard, argue that removing the perception of tail risks (in addition to realized tail risks) is crucial in restoring investor confidence and stabilizing the stock market. Using the steepness of option implied volatility skew as a proxy for perceived crash risk, we find that accrual management, the presence of financial statement restatements, and auditor‐attested internal control weakness are all positively and significantly associated with the level of perceived crash risk. Our results suggest that improving financial reporting transparency is an important mechanism for firms and policymakers to reduce the perception of tail risks and stabilize the stock market.",
+   "checked": {
+    "at": "2026-12-22T19:13:44+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T19:13:02+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-21",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 45047.52 on 2026-12-21; change over 1 day: -3.0%; change over 1 week: -1.51%; change over 1 month: -25.19%; change over 1 year: -49.19%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T19:13:03+00:00",
+    "status": 202
+   },
+   "n": 13
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data",
+   "url": "https://cointelegraph.com/news/bitcoin-holds-45k-chip-stocks-fall-investors-us-inflation-data?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "publisher": "Cointelegraph",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by Cointelegraph on 2026-12-22T17:15: Bitcoin holds near $45K as chip stocks fall, investors await US inflation data. The article's own text: Bitcoin trades near $45,000 as chip stocks tumble, December ETF withdrawals approach $2 billion and investors await fresh inflation data. − 0.21% TRX $0.2792 − 0.17% LINK $7.53 − 1.76% ZEC $599.15 − 3.43% ADA $0.1227 − 2.39% XRP $0.7421 − 1.14% ETH $1,471.47 − 0.54% BTC $45,183.61 + 0.80% XMR $370.87 − 1.10% BNB $442.34 + 0.76% XLM $0.1108 − 0.62% SOL $57.34 − 0.06% HYPE $64.60 − 0.77% Written by Jona Jaupi , staff writer Edited by Ana Paula Pereira , staff editor Written by Jona Jaupi , staff writer Edited by Ana Paula Pereira , staff editor Bitcoin holds near $45K as chip stocks fall, investors await US inflation data Latest News Published Dec 22, 2026 Bitcoin struggled to regain momentum as semiconductor stocks slid and December ETF outflows neared $2 billion. Bitcoin held near $45,000 on Tuesday as semiconductor stocks fell, outflows from spot Bitcoin exchange-traded funds (ETFs) continued and investors awaited fresh US inflation data. Bitcoin ( BTC ) was trading at $45,309 as of 4:23 p.m. UTC, flat on the day, according to TradingView. The cryptocurrency has had trouble gaining momentum since falling below $50,000 earlier this month. Meanwhile, the total crypto market capitalization was hovering at $1.67 trillion, unchanged on the day. Chipmakers’ stocks also came under pressure on Tuesday, with Nvidia (Nasdaq: NVDA) shares falling more than 5% to around $135 in early…",
+   "checked": {
+    "at": "2026-12-22T19:13:43+00:00",
+    "status": 200
+   },
+   "n": 14
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin Price Struggles Below $46K as Wintermute Warns of Potential Drop Under $40K",
+   "url": "https://news.bitcoin.com/market-updates/bitcoin-price-struggles-below-46k-wintermute-warns-potential-drop-under-40k/",
+   "publisher": "Bitcoin.com News",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by Bitcoin.com News on 2026-12-22T17:02: Bitcoin Price Struggles Below $46K as Wintermute Warns of Potential Drop Under $40K. The article's own text: Bitcoin struggles below $46,000 as crypto liquidations near $300 million and Wintermute warns of a potential drop below $40,000 amid thin holiday liquidity. Key Takeaways Bitcoin traded above $45,300 on Dec. 22 after failing to sustain its recovery. Coinglass data showed $268 million in crypto liquidations, with longs accounting for over $172 million. Wintermute warns of a drop below $40,000 if bitcoin closes the week below $45,000. Crypto Liquidations Approach $300 Million Bitcoin endured another volatile trading session Tuesday, Dec. 22, as the cryptocurrency struggled to sustain its recovery following renewed selling pressure Monday. According to Bitstamp data, bitcoin fluctuated between $44,700 and $45,400 for much of Monday afternoon before selling pressure intensified, pushing the cryptocurrency to a session low of $44,426 around 3:30 p.m. ET. Bitcoin subsequently staged a recovery, reclaiming the $45,000 threshold before climbing to approximately $45,850 around 11 p.m. ET Monday, a gain of about 3.2% from its session low. However, the rally proved short-lived as renewed selling pressure drove the top cryptocurrency back toward $44,600 shortly after midnight. The data shows that buyers returned around 3 a.m. ET, lifting bitcoin above $45,500, but repeated attempts to sustain momentum above that level failed. The cryptocurrency subsequently climbed past $45,300 as of…",
+   "checked": {
+    "at": "2026-12-22T19:13:43+00:00",
+    "status": 200
+   },
+   "n": 15
+  },
+  {
+   "kind": "data",
+   "title": "WTI crude oil — WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "WTI crude oil (USD/bbl), source WTI crude oil · Yahoo Finance: daily close 81.94 on 2026-12-21; change over 1 day: 0.85%; change over 1 week: 5.7%; change over 1 month: -1.53%; change over 1 year: 45.93%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T19:13:03+00:00",
+    "status": 200
+   },
+   "n": 16
+  }
+ ],
+ "words": 826,
+ "read_min": 4,
+ "check": {
+  "supported": 17,
+  "partial": 12,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 3
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
