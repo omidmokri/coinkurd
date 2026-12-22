@@ -356,26 +356,26 @@ html.ek-v3 #ekh .ek-brand img,html.ek-v3 #ekh.ek-sc .ek-brand img{height:44px;fi
 html[lang=en]{--ek-font:-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,Vazirmatn,sans-serif}
 html[lang=en] body,html[lang=en] body :not(:is(code,pre,kbd,samp,svg,svg *,.ek-brand span,.pm-emo,.pm-emob,.pm-ecat,.pm-cfm,.pm-pebox,.pm-pebox *,.pm-pecon,.pm-pecon *,.pm-sct,.pm-sct *,.pm-scerr,.pm-scref p,.pm-oxn,.pm-odn,[class*="cm-"],[class*="cm-"] *,[class*="mono"],[class*="emoji"])){font-family:-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,Vazirmatn,sans-serif!important}
 /* «Markets» tab sheet (phone) — Omid Dabbaghchi Mokri */
-#ekm{position:fixed;inset:0;z-index:290;visibility:hidden;font-family:var(--ek-font);color:var(--ek-ink)}
-#ekm.open{visibility:visible}
-#ekm *{box-sizing:border-box}
-#ekm .ek-bd{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .18s}
-#ekm.open .ek-bd{opacity:1}
-#ekm .ek-msh{position:absolute;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));background:rgba(18,19,24,.96);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:8px;
+#ekmk{position:fixed;inset:0;z-index:290;visibility:hidden;font-family:var(--ek-font);color:var(--ek-ink)}
+#ekmk.open{visibility:visible}
+#ekmk *{box-sizing:border-box}
+#ekmk .ek-bd{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .18s}
+#ekmk.open .ek-bd{opacity:1}
+#ekmk .ek-msh{position:absolute;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));background:rgba(18,19,24,.96);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:8px;
   box-shadow:0 18px 40px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transform:translateY(12px);opacity:0;transition:transform .18s,opacity .18s}
-#ekm.open .ek-msh{transform:none;opacity:1}
-#ekm h6{margin:4px 10px 8px;font-size:.72rem;color:#8d8c86;font-weight:700}
-#ekm a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;color:var(--ek-ink);text-decoration:none}
-#ekm a+a{margin-top:4px}
-#ekm a:hover,#ekm a.on{background:rgba(247,147,26,.10)}
-#ekm a:focus-visible{outline:2px solid var(--ek-acc);outline-offset:2px}
-#ekm i{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(247,147,26,.14);color:var(--ek-acc);font-style:normal}
-#ekm i svg{width:24px;height:24px}
-#ekm b{display:block;font-size:.92rem}
-#ekm small{display:block;font-size:.7rem;color:#9d9c96;margin-top:2px;line-height:1.5}
+#ekmk.open .ek-msh{transform:none;opacity:1}
+#ekmk h6{margin:4px 10px 8px;font-size:.72rem;color:#8d8c86;font-weight:700}
+#ekmk a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;color:var(--ek-ink);text-decoration:none}
+#ekmk a+a{margin-top:4px}
+#ekmk a:hover,#ekmk a.on{background:rgba(247,147,26,.10)}
+#ekmk a:focus-visible{outline:2px solid var(--ek-acc);outline-offset:2px}
+#ekmk i{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(247,147,26,.14);color:var(--ek-acc);font-style:normal}
+#ekmk i svg{width:24px;height:24px}
+#ekmk b{display:block;font-size:.92rem}
+#ekmk small{display:block;font-size:.7rem;color:#9d9c96;margin-top:2px;line-height:1.5}
 html.ek-mko #ask-fab{visibility:hidden}
-@media (min-width:1181px){#ekm{display:none}}
-@media (prefers-reduced-motion:reduce){#ekm .ek-msh,#ekm .ek-bd{transition:none}}
+@media (min-width:1181px){#ekmk{display:none}}
+@media (prefers-reduced-motion:reduce){#ekmk .ek-msh,#ekmk .ek-bd{transition:none}}
 /* rest on phones (assets/chrome.js, Omid Dabbaghchi Mokri, 2026-12-22): an endless decorative animation holds still while
    nobody touches the screen */
 [data-ekr],[data-ekr]::before,[data-ekr]::after{animation-play-state:paused!important}

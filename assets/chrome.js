@@ -324,7 +324,7 @@
   function buildMk() {
     var icoM = '<svg class="ek-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M7 15l3-4 3 2 4-6"/><path d="M8 6v3M12 8v4M16 5v4" opacity=".6"/></svg>';
     var icoD = MK.querySelector('svg') ? MK.querySelector('svg').outerHTML : '';
-    M = d.createElement('div'); M.id = 'ekm'; M.setAttribute('role', 'dialog'); M.setAttribute('aria-modal', 'true');
+    M = d.createElement('div'); M.id = 'ekmk';   /* its own id: #ekm is the site menu (assets/ui2.js); sharing it broke that menu (Omid Dabbaghchi Mokri, 2026-12-22) */ M.setAttribute('role', 'dialog'); M.setAttribute('aria-modal', 'true');
     M.innerHTML = '<div class="ek-bd" data-x></div><div class="ek-msh">' + tri('بازار', 'بازاڕ', 'Markets', 'h6') +
       '<a href="/dashboard/"><i>' + icoD + '</i><span>' + tri('داشبورد هوشمند بازار', 'داشبۆردی زیرەکی بازاڕ', 'Smart market dashboard', 'b') + tri('رژیم بازار، ترس و طمع، ریسک و نبض کل بازار', 'ڕژێمی بازاڕ، ترس و تەماع، مەترسی و لێدانی بازاڕ', 'Market regime, fear & greed, risk and breadth', 'small') + '</span></a>' +
       '<a href="/market/"><i>' + icoM + '</i><span>' + tri('بازار زنده', 'بازاڕی زیندوو', 'Live market', 'b') + tri('چارت حرفه‌ای، اندیکاتورها، ابزار رسم و هشدار', 'چارتی پیشەیی، ئیندیکاتۆر، ئامرازی کێشان و ئاگادارکەرەوە', 'Pro chart, indicators, drawing tools and alerts', 'small') + '</span></a></div>';
