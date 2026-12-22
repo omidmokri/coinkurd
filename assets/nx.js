@@ -1,4 +1,4 @@
-/* entekhab.net — interface v3 "Nexus": what every page gets on top of the v2 engine.
+/* entekhab.net — interface v3 "Nexus": what every page gets on top of the v2 engine. Author: Omid Dabbaghchi Mokri.
    The live Bitcoin price in the header (one Binance market-data socket through assets/live.js, with the site's own
    last recorded price shown until it connects — and labelled as such if it never does), and buttons that lean towards the pointer. */
 (function () {
@@ -147,6 +147,13 @@
     /* until the socket speaks, coins show the site's recorded price, and the title says when it was recorded */
     ticker().then(function () { seed(); show(false); }, function () { });
     run(); live();
+    /* back online after a drop (assets/offline.js): fresh recorded prices, then the live feed again */
+    w.addEventListener('ek-online', function () {
+      tickP = null;
+      fetch('/data/quotes.json?v=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.q) quotes = j.q; show(false); }, function () { });
+      ticker().then(function () { seed(); show(false); }, function () { });
+      live();
+    });
   }
   w.nxUI = { seed: seed, esc: esc, lang: lang, pick: pick, tri: tri, dg: dg, magnet: magnet, ticker: ticker, live: live, fmtUsd: fmtUsd, hhmm: hhmm, RM: RM, FINE: FINE };
   function init() { chip(); magnet(d.querySelector('#ekh .ek-appb'), .18); }
