@@ -1,11 +1,11 @@
 /* entekhab.net — Author: Omid Dabbaghchi Mokri.
    The live market's price and indicator alerts (ek_pro_alerts), checked on every page of the site, not
    only on /market: Binance's public price every 20 seconds while the page is in view, an indicator on each closed candle.
-   /market checks them itself, so this stays out of its way there. A fired alert goes into the same history, switches
+   /market checks them itself, so the checking stays out of its way there. A fired alert goes into the same history, switches
    itself off when it was set for once, and shows a toast (with a sound unless the alert was set silent). */
 (function () {
   'use strict';
-  if (/^\/(?:[a-z]{2,3}(?:-[a-z]+)?\/)?market(?:\/|$)/.test(location.pathname)) return;
+  var MARKET = /^\/(?:[a-z]{2,3}(?:-[a-z]+)?\/)?market(?:\/|$)/.test(location.pathname);
   var K = 'ek_pro_alerts', KL = 'ek_pro_alert_log', API = 'https://data-api.binance.vision/api/v3/', SYM = /^[A-Z0-9]{1,12}$/;
   var IND = { rsi: 1, ma: 1, xma: 1 }, prev = {}, kl = {}, busy = false;
   function rd(k) { try { var v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
@@ -54,7 +54,7 @@
     try { window.dispatchEvent(new Event('ek-alerts')); } catch (e) { }
   }
   function tick() {
-    if (busy || document.hidden) return; var now = Date.now(), A = rd(K).filter(function (a) { return live(a, now); }); if (!A.length) return;
+    if (MARKET || busy || document.hidden || pushLive()) return; var now = Date.now(), A = rd(K).filter(function (a) { return live(a, now); }); if (!A.length) return;
     busy = true;
     var syms = {}, pairs = {};
     A.forEach(function (a) { if (a.k === 'price') syms[a.sym] = 1; else pairs[a.sym + '|' + a.tf] = 1; });
@@ -86,4 +86,74 @@
   }
   setTimeout(tick, 3000); setInterval(tick, 20000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
+
+  /* ---- notifications even when the site is closed: the alerts are also checked on Omid's server, which wakes this
+     browser through its own free push service. On here, the page stops checking by itself (the server does it, so an
+     alert never fires twice), keeps the server's copy in step whenever the alerts change, and takes in what fired while
+     the site was closed. If the server cannot be reached for half a day, the page goes back to checking by itself. */
+  var PK = 'ek_push', SW = navigator.serviceWorker, applying = null;
+  var canPush = !!(SW && window.PushManager && window.Notification && window.MessageChannel && location.protocol === 'https:');
+  function pst() { try { var o = JSON.parse(localStorage.getItem(PK) || 'null'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+  function psv(o) { try { if (o) localStorage.setItem(PK, JSON.stringify(o)); else localStorage.removeItem(PK); } catch (e) { } }
+  function pushLive() { var s = pst(); return !!(s.on && canPush && Notification.permission === 'granted' && Date.now() - (+s.ok || 0) < 432e5); }
+  function plang() { var l = (document.documentElement.lang || 'fa').toLowerCase(); return l === 'ckb' || l === 'en' ? l : 'fa'; }
+  function hsh(t) { var h = 5381; for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return String(h); }
+  function swMsg(m) {
+    return SW.ready.then(function (reg) {
+      return new Promise(function (ok, no) {
+        var ch = new MessageChannel(), tm = setTimeout(function () { no(new Error('timeout')); }, 30000);
+        ch.port1.onmessage = function (ev) { clearTimeout(tm); var d = ev.data || {}; if (d.ok) ok(d); else no(new Error(d.error || 'failed')); };
+        (reg.active || SW.controller).postMessage(m, [ch.port2]);
+      });
+    });
+  }
+  /* what fired on the server: switch the alert as the server did, add it to the history, and say it if the page is in view */
+  function applyFired(evs, loud) {
+    var s = pst(), la = +s.la || 0, L = rd(K), lg = rd(KL), news = [];
+    (evs || []).forEach(function (v) {
+      if (!v || v.hello || !(+v.t > la) || typeof v.aid !== 'string') return;
+      for (var i = 0; i < L.length; i++) {
+        var a = L[i]; if (!a || a.id !== v.aid) continue;
+        if (!(+a.last >= +v.t)) { var st = v.set || {}; ['on', 'last', 'n', 'px', 'base', 'wb', 'bar'].forEach(function (k) { if (st[k] !== undefined && st[k] !== null) a[k] = st[k]; }); }
+      }
+      lg.unshift({ t: +v.t, id: v.aid, sym: String(v.sym || ''), msg: String(v.body || '').slice(0, 240) }); news.push(v);
+      if (+v.t > (+s.la || 0)) s.la = +v.t;
+    });
+    if (!news.length) return;
+    lg.sort(function (x, y) { return y.t - x.t; });
+    wr(K, L); wr(KL, lg.slice(0, 100)); s.h = hsh(JSON.stringify(rd(K))); psv(s);
+    if (loud && !document.hidden) { toast(news[0].body); beep(); }
+    try { window.dispatchEvent(new Event('ek-alerts')); } catch (e) { }
+  }
+  function catchUp() {
+    var s = pst(); if (!s.on || !canPush) return Promise.resolve();
+    return applying || (applying = swMsg({ t: 'push-fired', after: +s.la || 0 }).then(function (r) { applyFired(r.log, false); }, function () { }).then(function () { applying = null; }));
+  }
+  function sync(force) {
+    var s = pst(); if (!s.on || !canPush || Notification.permission !== 'granted') return Promise.resolve();
+    return catchUp().then(function () {
+      var A = rd(K), h = hsh(JSON.stringify(A)); s = pst();
+      if (!force && h === s.h && Date.now() - (+s.ok || 0) < 216e5) return;
+      return swMsg({ t: 'push-sync', lang: plang(), alerts: A }).then(function () { s = pst(); s.h = h; s.ok = Date.now(); psv(s); });
+    }).catch(function () { });
+  }
+  window.ekPush = {
+    ok: canPush, state: function () { var s = pst(); return { on: !!s.on, live: pushLive(), denied: canPush && Notification.permission === 'denied' }; },
+    on: function () {
+      if (!canPush) return Promise.reject(new Error('unsupported'));
+      return Promise.resolve(Notification.permission === 'granted' ? 'granted' : Notification.requestPermission()).then(function (p) {
+        if (p !== 'granted') throw new Error('denied');
+        var A = rd(K); return swMsg({ t: 'push-on', lang: plang(), alerts: A }).then(function () { psv({ on: 1, ok: Date.now(), h: hsh(JSON.stringify(A)), la: Date.now() }); });
+      });
+    },
+    off: function () { psv(null); return canPush ? swMsg({ t: 'push-off' }).catch(function () { }) : Promise.resolve(); }
+  };
+  if (canPush) {
+    SW.addEventListener('message', function (e) { if (e.data && e.data.t === 'push-fired' && pst().on) applyFired(e.data.evs, true); });
+    window.addEventListener('ek-alerts', function () { setTimeout(function () { sync(false); }, 400); });
+    window.addEventListener('storage', function (e) { if (e.key === K) sync(false); });
+    window.addEventListener('ek-online', function () { sync(false); });
+    setTimeout(function () { sync(false); }, 2500);
+    setInterval(function () { if (!document.hidden) sync(false); }, 60000);   /* picks up changes made by /market itself */
+  }
 })();

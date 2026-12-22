@@ -83,3 +83,68 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(STATIC).then(c => c.match(key).then(m => m || fetch(req).then(res => { if (res.ok && res.type === 'basic') c.put(key, res.clone()); return res; }))));
   }
 });
+
+/* ---------- alert notifications even when the site is closed (Omid Dabbaghchi Mokri) ----------
+   The page asks for this; the worker subscribes this browser to its own free push service (Chrome, Firefox, Edge,
+   Safari) and gives Omid's server the push address and the alerts. When an alert fires there, a push with no content
+   wakes this worker, which fetches the text and shows it. Pages talk to the server only through here. */
+const PUSH = 'https://push.77-216-236-152.sslip.io/push/', PUSH_KEY = '/__ek/push';
+const PT = {
+  fa: { hi: '✓ اعلان هشدارها روشن شد؛ حتی وقتی سایت بسته است خبرت می‌کنیم.', gen: 'یکی از هشدارهایت فعال شد؛ برای دیدن بزن.' },
+  ckb: { hi: '✓ ئاگادارکردنەوەی ئاگادارکەرەوەکان چالاک کرا؛ تەنانەت کاتێک ماڵپەڕ داخراوە ئاگادارت دەکەینەوە.', gen: 'یەکێک لە ئاگادارکەرەوەکانت کاری کرد؛ بۆ بینین دەستی لێ بدە.' },
+  en: { hi: '✓ Alert notifications are on; you will hear from us even when the site is closed.', gen: 'One of your alerts fired; tap to see it.' }
+};
+async function pget() { try { const r = await (await caches.open(META)).match(PUSH_KEY); return r ? await r.json() : {}; } catch (e) { return {}; } }
+async function pset(o) { const c = await caches.open(META); await c.put(PUSH_KEY, new Response(JSON.stringify(o), { headers: { 'content-type': 'application/json' } })); }
+async function pid(sub) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sub.endpoint)); return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 32); }
+const b64 = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); const r = atob(s + '='.repeat((4 - s.length % 4) % 4)); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+async function pj(path, body) {
+  const r = await fetch(PUSH + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'http ' + r.status); return j;
+}
+const lng = l => (l === 'ckb' || l === 'en' ? l : 'fa');
+async function pushOn(d) {
+  const st = await pget(), lang = lng(d.lang); await pset(Object.assign(st, { lang }));
+  let sub = await self.registration.pushManager.getSubscription();
+  if (!sub) { const k = await pj('key'); sub = await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(k.k) }); }
+  const j = await pj('sub', { ep: sub.endpoint, lang, alerts: Array.isArray(d.alerts) ? d.alerts.slice(0, 50) : [] });
+  return { ok: true, id: j.id, n: j.n };
+}
+async function pushOff() {
+  const sub = await self.registration.pushManager.getSubscription();
+  if (sub) { try { await pj('off', { ep: sub.endpoint }); } catch (e) { } try { await sub.unsubscribe(); } catch (e) { } }
+  return { ok: true };
+}
+async function pushFired(after) {
+  const sub = await self.registration.pushManager.getSubscription(); if (!sub) return { ok: false, gone: true };
+  const id = await pid(sub), r = await fetch(PUSH + 'fired?id=' + id + '&after=' + (+after || 0));
+  if (r.status === 404) return { ok: false, gone: true };
+  const j = await r.json(); return { ok: true, log: Array.isArray(j.log) ? j.log : [] };
+}
+self.addEventListener('message', e => {
+  const d = e.data, port = e.ports && e.ports[0]; if (!d || typeof d.t !== 'string' || d.t.indexOf('push-') !== 0) return;
+  const job = d.t === 'push-on' || d.t === 'push-sync' ? pushOn(d) : d.t === 'push-off' ? pushOff() : d.t === 'push-fired' ? pushFired(d.after) : Promise.resolve({ ok: false });
+  e.waitUntil(job.then(r => { if (port) port.postMessage(r); }, err => { if (port) port.postMessage({ ok: false, error: String(err && err.message || err) }); }));
+});
+self.addEventListener('push', e => {
+  e.waitUntil((async () => {
+    const st = await pget(), T = PT[lng(st.lang)];
+    let evs = [];
+    try { const sub = await self.registration.pushManager.getSubscription(); if (sub) { const r = await fetch(PUSH + 'pending?id=' + await pid(sub)); if (r.ok) evs = ((await r.json()).q || []).slice(-10); } } catch (x) { }
+    if (!evs.length) return self.registration.showNotification('entekhab.net', { body: T.gen, tag: 'ekpro', icon: '/assets/icon-192.png', data: { u: '/me/#alerts' } });
+    const cl = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    cl.forEach(c => c.postMessage({ t: 'push-fired', evs }));
+    for (const v of evs) {
+      if (v.hello) await self.registration.showNotification('entekhab.net', { body: T.hi, tag: 'ekpro-hello', icon: '/assets/icon-192.png', data: { u: '/me/#alerts' } });
+      else await self.registration.showNotification(String(v.title || 'entekhab.net').slice(0, 80), { body: String(v.body || '').slice(0, 240), tag: 'ekpro-' + String(v.aid || '').slice(0, 40), renotify: true, icon: '/assets/icon-192.png', data: { u: '/me/#alerts' } });
+    }
+  })());
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const u = new URL('/me/#alerts', location.origin).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cl => {
+    for (const c of cl) { if (new URL(c.url).pathname === '/me/' && 'focus' in c) { c.navigate(u).catch(() => { }); return c.focus(); } }
+    return self.clients.openWindow(u);
+  }));
+});

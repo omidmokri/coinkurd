@@ -544,8 +544,8 @@
   /* price and indicator alerts (ek_pro_alerts, also set by hand in «فضای من») are checked on every page, not only on
      /market (owner 2026-12-21). The watcher keeps out of /market's way itself and downloads nothing when no alert is on. */
   try {
-    if (/"on":true/.test(localStorage.getItem('ek_pro_alerts') || '') && !d.querySelector('script[src*="/assets/alert-watch.js"]')) {
-      var aw = d.createElement('script'); aw.src = '/assets/alert-watch.js?v=1'; aw.defer = true; d.body.appendChild(aw);
+    if ((/"on":true/.test(localStorage.getItem('ek_pro_alerts') || '') || localStorage.getItem('ek_push')) && !d.querySelector('script[src*="/assets/alert-watch.js"]')) {
+      var aw = d.createElement('script'); aw.src = '/assets/alert-watch.js?v=2'; aw.defer = true; d.body.appendChild(aw);
     }
   } catch (e) { /* storage blocked: no alerts to check */ }
 

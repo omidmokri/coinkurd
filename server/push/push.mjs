@@ -46,13 +46,14 @@ function vapid(aud) {
 }
 /* a push without a payload: the browser's worker wakes and asks /push/pending for the text */
 async function push(id) {
-  const s = db.subs[id]; if (!s) return;
+  const s = db.subs[id]; if (!s) return 0;
   const u = new URL(s.ep);
   try {
     const r = await fetch(s.ep, { method: 'POST', headers: { TTL: '86400', Urgency: 'high', 'Content-Length': '0', Authorization: 'vapid t=' + vapid(u.origin) + ', k=' + V.pub }, signal: AbortSignal.timeout(10000) });
     if (r.status === 404 || r.status === 410) { delete db.subs[id]; save(); }
     else if (r.status >= 400) console.error('push', u.host, r.status);
-  } catch (e) { console.error('push', u.host, e.message); }
+    return r.status;
+  } catch (e) { console.error('push', u.host, e.message); return 0; }
 }
 
 /* ---------- what an alert may hold (the same shape «فضای من» saves) ---------- */
@@ -62,7 +63,8 @@ const str = (v, n) => typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f\u2
 function clean(a) {
   if (!a || typeof a !== 'object' || typeof a.id !== 'string' || !/^[\w-]{1,40}$/.test(a.id) || !SYM.test(a.sym || '')) return null;
   const o = { id: a.id, sym: a.sym, on: !!a.on, k: a.k === 'ind' ? 'ind' : 'price', c: str(a.c, 8) || '', v: num(a.v), mode: ['once', 'every', 'bar', 'close'].includes(a.mode) ? a.mode : 'once',
-    tf: TF.test(a.tf || '') ? a.tf : undefined, btf: TF.test(a.btf || '') ? a.btf : undefined, base: num(a.base), px: num(a.px), exp: num(a.exp), from: num(a.from), at: num(a.at), msg: str(a.msg, 120) };
+    tf: TF.test(a.tf || '') ? a.tf : undefined, btf: TF.test(a.btf || '') ? a.btf : undefined, base: num(a.base), px: num(a.px), exp: num(a.exp), from: num(a.from), at: num(a.at), msg: str(a.msg, 120),
+    last: num(a.last), n: num(a.n), wb: num(a.wb), bar: num(a.bar) };
   if (o.k === 'ind') {
     const x = a.ind || {}; if (!['rsi', 'ma', 'xma'].includes(x.id) || !o.tf) return null;
     o.ind = { id: x.id, len: Math.min(500, Math.max(1, num(x.len) || 0)) || undefined, len2: Math.min(500, Math.max(1, num(x.len2) || 0)) || undefined, ma: x.ma === 'sma' ? 'sma' : 'ema' };
@@ -142,12 +144,14 @@ async function tick() {
   } catch (e) { console.error('tick', e.message); }
   busy = false;
 }
-setInterval(tick, TICK); setTimeout(tick, 5000);
+const START = process.env.NO_START !== '1';   /* the tests import this file without starting the service */
+if (START) { setInterval(tick, TICK); setTimeout(tick, 5000); }
 
 /* ---------- http ---------- */
 const hits = new Map();
-setInterval(() => hits.clear(), 600000);
-function limited(req) { const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim(); const n = (hits.get(ip) || 0) + 1; hits.set(ip, n); return n > 240; }
+if (START) setInterval(() => hits.clear(), 600000);
+const ipOf = req => String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+function limited(req) { const ip = ipOf(req); const n = (hits.get(ip) || 0) + 1; hits.set(ip, n); return n > 240; }
 function send(res, code, obj, origin) {
   const h = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' };
   if (ORIGINS.includes(origin)) { h['access-control-allow-origin'] = origin; h['vary'] = 'Origin'; }
@@ -157,7 +161,7 @@ function body(req) { return new Promise(ok => { let n = 0; const ch = []; req.on
 function epOK(ep) { try { const u = new URL(ep); return u.protocol === 'https:' && !u.username && !u.port && ep.length < 800 && PUSH_HOSTS.some(r => r.test(u.hostname)); } catch { return false; } }
 const idOf = ep => crypto.createHash('sha256').update(ep).digest('hex').slice(0, 32);
 const ID = /^[0-9a-f]{32}$/;
-http.createServer(async (req, res) => {
+const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin || '', u = new URL(req.url, 'http://x');
   if (req.method === 'OPTIONS') { res.writeHead(204, ORIGINS.includes(origin) ? { 'access-control-allow-origin': origin, 'access-control-allow-methods': 'GET, POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400', vary: 'Origin' } : {}); return res.end(); }
   if (limited(req)) return send(res, 429, { error: 'slow down' }, origin);
@@ -169,14 +173,24 @@ http.createServer(async (req, res) => {
     const id = idOf(b.ep);
     if (u.pathname === '/push/off') { delete db.subs[id]; save(); return send(res, 200, { ok: true }, origin); }
     if (!db.subs[id] && Object.keys(db.subs).length >= MAX_SUBS) return send(res, 503, { error: 'full' }, origin);
+    if (!db.subs[id]) { const ip = ipOf(req), k = 'new|' + ip, n = (hits.get(k) || 0) + 1; hits.set(k, n); if (n > 10) return send(res, 429, { error: 'slow down' }, origin); }
     const old = db.subs[id], keepState = {};
     if (old) for (const a of old.a) keepState[a.id] = a;
     const A = (Array.isArray(b.alerts) ? b.alerts : []).map(clean).filter(Boolean).slice(0, MAX_ALERTS).map(a => {
       const o = keepState[a.id];   /* the same alert: what this server already fired stays, unless the page knows more */
-      if (o) for (const k of ['last', 'n', 'wb', 'bar']) if (o[k] !== undefined && (a[k] === undefined || o[k] > a[k])) a[k] = o[k];
+      if (o) {
+        /* fired here after the page last heard: that firing (and a once-alert switching itself off) stands */
+        if (o.last && !(a.last >= o.last) && o.on === false) a.on = false;
+        for (const k of ['last', 'n', 'wb', 'bar']) if (o[k] !== undefined && (a[k] === undefined || o[k] > a[k])) a[k] = o[k];
+      }
       return a;
     });
     db.subs[id] = { ep: b.ep, lang: ['fa', 'ckb', 'en'].includes(b.lang) ? b.lang : 'fa', a: A, q: old ? old.q : [], log: old ? old.log : [], t: old ? old.t : Date.now(), s: Date.now() };
+    if (!old) {   /* first time: a hello notification, which also proves this push address is real */
+      db.subs[id].q.push({ t: Date.now(), hello: 1 });
+      const code = await push(id);
+      if (code === 400 || code === 401 || code === 403 || code === 404 || code === 410 || code === 0) { delete db.subs[id]; save(); return send(res, 400, { error: 'push address did not answer' }, origin); }
+    }
     save(); return send(res, 200, { ok: true, id, n: A.length }, origin);
   }
   if (req.method === 'GET' && (u.pathname === '/push/pending' || u.pathname === '/push/fired')) {
@@ -186,4 +200,6 @@ http.createServer(async (req, res) => {
     const after = +u.searchParams.get('after') || 0; return send(res, 200, { log: s.log.filter(e => e.t > after) }, origin);
   }
   send(res, 404, { error: 'not found' }, origin);
-}).listen(PORT, () => console.log('entekhab-push on', PORT, 'subs', Object.keys(db.subs).length));
+});
+if (START) server.listen(PORT, () => console.log('entekhab-push on', PORT, 'subs', Object.keys(db.subs).length));
+export { vapid, V, clean, hitInd, tick, db, server, idOf, epOK };

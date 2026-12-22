@@ -430,9 +430,28 @@
     ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8.5a6 6 0 0 1 12 0c0 4.2 1.4 6.4 2.3 7.5H3.7C4.6 14.9 6 12.7 6 8.5"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>',
     TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l.9 12.2a1.8 1.8 0 0 0 1.8 1.6h5.6a1.8 1.8 0 0 0 1.8-1.6L17.5 7"/><path d="M10 11v6M14 11v6"/></svg>';
   function aChg() { try { window.dispatchEvent(new Event('ek-alerts')); } catch (x) { } }   /* lets the rule list below redraw */
+  /* ---- notifications even when the site is closed (assets/alert-watch.js does the work; this is its switch) ---- */
+  var PU = {
+    fa: { t: 'اعلان حتی وقتی سایت بسته است', d: 'هشدارهایت روی سرور انتخاب هم بررسی می‌شوند و مثل پیام روی گوشی یا کامپیوترت می‌آیند؛ رایگان و بدون ثبت‌نام.', onS: 'روشن است؛ هشدارها حتی با سایت بسته می‌رسند.', wait: 'روشن است؛ در حال هماهنگ شدن با سرور…', den: 'اجازهٔ اعلان برای این سایت در مرورگر بسته است؛ از تنظیمات سایت در مرورگر اجازه بده و دوباره روشنش کن.', no: 'این مرورگر اعلان پس‌زمینه ندارد. در آیفون، اول سایت را به صفحهٔ اصلی اضافه کن و از همان‌جا باز کن.', okOn: 'روشن شد؛ یک اعلان آزمایشی هم برایت آمد.', okOff: 'خاموش شد؛ هشدارها دوباره فقط با سایت باز بررسی می‌شوند.', err: 'وصل شدن به سرور اعلان نشد؛ کمی بعد دوباره امتحان کن.', busy: 'لحظه‌ای صبر کن…', priv: 'فقط نشانی اعلان مرورگرت و خود هشدارها روی سرور می‌ماند؛ نه نام، نه ایمیل، نه شماره.' },
+    ckb: { t: 'ئاگادارکردنەوە تەنانەت کاتێک ماڵپەڕ داخراوە', d: 'ئاگادارکەرەوەکانت لەسەر سێرڤەری ئەنتخابیش پشکنینیان بۆ دەکرێت و وەک پەیام دێنە سەر مۆبایل یان کۆمپیوتەرەکەت؛ بێبەرامبەر و بێ تۆمارکردن.', onS: 'چالاکە؛ ئاگادارکەرەوەکان تەنانەت بە ماڵپەڕی داخراو دەگەن.', wait: 'چالاکە؛ خەریکی هاوکاتکردنە لەگەڵ سێرڤەر…', den: 'ڕێگەی ئاگادارکردنەوە بۆ ئەم ماڵپەڕە لە وێبگەڕدا داخراوە؛ لە ڕێکخستنەکانی ماڵپەڕ لە وێبگەڕدا ڕێگە بدە و دووبارە چالاکی بکە.', no: 'ئەم وێبگەڕە ئاگادارکردنەوەی پاشبنەمای نییە. لە ئایفۆن، سەرەتا ماڵپەڕەکە بخە سەر شاشەی سەرەکی و لەوێوە بیکەرەوە.', okOn: 'چالاک کرا؛ ئاگادارییەکی تاقیکاریش بۆت هات.', okOff: 'کوژایەوە؛ ئاگادارکەرەوەکان دووبارە تەنها بە ماڵپەڕی کراوە پشکنینیان بۆ دەکرێت.', err: 'پەیوەندی بە سێرڤەری ئاگادارکردنەوە نەکرا؛ کەمێکی تر دووبارە هەوڵ بدەوە.', busy: 'تۆزێک چاوەڕێ بکە…', priv: 'تەنها ناونیشانی ئاگادارکردنەوەی وێبگەڕەکەت و خودی ئاگادارکەرەوەکان لەسەر سێرڤەر دەمێننەوە؛ نە ناو، نە ئیمەیڵ، نە ژمارە.' },
+    en: { t: 'Notify me even when the site is closed', d: "Your alerts are also checked on Entekhab's server and arrive like a message on your phone or computer; free, no sign-up.", onS: 'On; alerts arrive even with the site closed.', wait: 'On; getting in step with the server…', den: 'Notifications for this site are blocked in your browser; allow them in the site settings and switch this on again.', no: 'This browser has no background notifications. On iPhone, add the site to your Home Screen first and open it from there.', okOn: 'On; a test notification was sent to you too.', okOff: 'Off; alerts are checked only while the site is open again.', err: 'Could not reach the notification server; try again in a little while.', busy: 'One moment…', priv: 'Only your browser’s notification address and the alerts themselves are kept on the server; no name, email or number.' }
+  }, puMsg = '', puBusy = false;
+  function pushBox() {
+    var P = PU[L3()], W = window.ekPush; if (!W) return '';
+    if (!W.ok) return '<div class="mn-push"><div><b>📲 ' + e(P.t) + '</b><small>' + e(P.no) + '</small></div></div>';
+    var st = W.state(), sub = puBusy ? P.busy : puMsg || (st.denied ? P.den : st.on ? (st.live ? P.onS : P.wait) : P.d);
+    return '<div class="mn-push' + (st.on ? ' on' : '') + '"><div><b>📲 ' + e(P.t) + '</b><small role="status">' + e(sub) + '</small><small class="mn-pp">' + e(P.priv) + '</small></div>' +
+      '<button type="button" class="mn-sw" role="switch" aria-checked="' + (st.on ? 'true' : 'false') + '" aria-label="' + e(P.t) + '"' + (puBusy ? ' disabled' : '') + ' data-apush><i></i></button></div>';
+  }
+  function pushClick() {
+    var W = window.ekPush, P = PU[L3()]; if (!W || puBusy) return; var on = !W.state().on;
+    puBusy = true; puMsg = ''; renderAlertC();
+    (on ? W.on() : W.off()).then(function () { puMsg = on ? P.okOn : P.okOff; }, function (x) { puMsg = x && x.message === 'denied' ? P.den : P.err; })
+      .then(function () { puBusy = false; renderAlertC(); var b = $('#mnA [data-apush]'); if (b) b.focus(); });
+  }
   function renderAlertC() {
     var T3 = t(), A = alertsAll(), anyOn = A.some(function (a) { return a.on; }),
-      h = '<div class="mn-h"><h3>🔔 ' + e(T3.aT) + '</h3><a class="mn-lk" href="/market/">' + e(T3.aManage) + ' ' + T('hArr') + '</a></div><p class="lead mn-sub">' + e(T3.aL) + '</p>';
+      h = '<div class="mn-h"><h3>🔔 ' + e(T3.aT) + '</h3><a class="mn-lk" href="/market/">' + e(T3.aManage) + ' ' + T('hArr') + '</a></div><p class="lead mn-sub">' + e(T3.aL) + '</p>' + pushBox();
     h += '<div class="mn-atb"><button type="button" class="mn-bt mn-bpr" data-amk aria-expanded="' + (MKF ? 'true' : 'false') + '">' + PLUS + '<span>' + e(T3.mk.add) + '</span></button>' + (A.length ? '<button type="button" class="mn-bt" data-aall="' + (anyOn ? 0 : 1) + '">' + (anyOn ? OFF : ON) + '<span>' + e(anyOn ? T3.aAllOff : T3.aAllOn) + '</span></button><button type="button" class="mn-bt mn-bdg" data-arst>' + RST + '<span>' + e(T3.aReset) + '</span></button>' : '') +
       (undoBk ? '<span class="mn-und" role="status">' + e(aMsg) + ' <button type="button" class="mn-lnk" data-aundo>' + e(T3.aUndo) + '</button></span>' : aMsg ? '<span class="mn-und mn-okm" role="status">✓ ' + e(aMsg) + '</span>' : '') + '</div>';
     if (!A.length) h += '<p class="disc">' + e(T3.aEmpty) + '</p>';
@@ -452,6 +471,7 @@
     box.querySelectorAll('[data-asw]').forEach(function (b) { b.onclick = function () { setOn(b.dataset.asw, b.dataset.aref, b.getAttribute('aria-checked') !== 'true'); aChg(); renderAlertC(); }; });
     box.querySelectorAll('[data-adl]').forEach(function (b) { b.onclick = function () { keepUndo(t().aDelDone); delOne(b.dataset.adl, b.dataset.aref); aChg(); renderAllTrade(); }; });
     var ab = box.querySelector('[data-aall]'); if (ab) ab.onclick = function () { allOnOff(ab.dataset.aall === '1'); aChg(); renderAllTrade(); };
+    var pb = box.querySelector('[data-apush]'); if (pb) pb.onclick = pushClick;
     var rb = box.querySelector('[data-arst]'); if (rb) rb.onclick = confirmReset;
     var ub = box.querySelector('[data-aundo]'); if (ub) ub.onclick = function () { undo(); aChg(); renderAllTrade(); };
     var mb = box.querySelector('[data-amk]'); if (mb) mb.onclick = function () { if (MKF && !mkS.id) { mkClose(); renderAlertC(); return; } aMsg = undoBk ? aMsg : ''; mkOpen(null); mb.setAttribute('aria-expanded', 'true'); };
