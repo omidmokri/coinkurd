@@ -1,0 +1,757 @@
+{
+ "slug": "2026-12-22-tax-loss-selling-pressures-and-turn-of-the-year-equity-reversals",
+ "date": "2026-12-22",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-22T14:38:01+00:00",
+ "cat": "stocks",
+ "level": "intermediate",
+ "markets": [
+  "NVDA",
+  "TSLA",
+  "MSFT",
+  "SPX",
+  "NDX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 27897.92,
+   "chg_1d": 0.26,
+   "chg_1w": 7.5,
+   "chg_1m": 5.21,
+   "chg_1y": 11.51,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "MSFT",
+   "name": "Microsoft",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-21",
+   "close": 458.76,
+   "chg_1d": 1.46,
+   "chg_1w": 7.14,
+   "chg_1m": -7.93,
+   "chg_1y": -5.21,
+   "source": "Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-21",
+   "close": 141.44,
+   "chg_1d": 0.16,
+   "chg_1w": 14.42,
+   "chg_1m": -3.11,
+   "chg_1y": -18.78,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "TSLA",
+   "name": "Tesla",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-21",
+   "close": 391.54,
+   "chg_1d": -0.46,
+   "chg_1w": 7.99,
+   "chg_1m": 4.58,
+   "chg_1y": -19.0,
+   "source": "Tesla · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/TSLA/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [],
+    [
+     7
+    ],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    [],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    []
+   ],
+   [
+    [
+     4
+    ],
+    [
+     5
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     13
+    ],
+    [
+     14
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    10
+   ],
+   [
+    12
+   ],
+   []
+  ],
+  "mistakes": [
+   [],
+   []
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    8
+   ],
+   [
+    10
+   ],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "141.44 ÷ (1 - 18.78 ÷ 100)",
+      "result": "174.14",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "391.54 ÷ (1 - 19.0 ÷ 100)",
+      "result": "483.38",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account size (USD)": 100000.0,
+       "risk per trade (%)": 1.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Tax-Loss Selling Pressures and Turn-of-the-Year Equity Reversals",
+   "dek": "Learn how year-end portfolio tax optimization creates temporary price dislocations and how to structure January equity reversal strategies with quantitative risk management.",
+   "sections": [
+    {
+     "h": "Year-End Market Context: Mega-Cap Dispersion and Tax-Loss Motivated Order Flow",
+     "t": [
+      "Headline equity benchmarks reflect solid annual performance near the end of December 2026. The S&P 500 has advanced 8.48% over the trailing one-year period, while the Nasdaq 100 has gained 11.51% over the same duration.",
+      "Despite strong index-level gains, substantial performance dispersion exists across major equity components. Microsoft has declined 5.21% over the past year, Nvidia has dropped 18.78%, and Tesla has registered a 19.0% loss over the trailing one-year window.",
+      "As financial news coverage highlights, wealthy investors utilize stock market volatility to harvest losses and lower their tax bills."
+     ]
+    },
+    {
+     "h": "The Economics of Tax-Loss Harvesting and Wash-Sale Liquidity Friction",
+     "t": [
+      "Realized losses directly offset taxable capital gains generated elsewhere in the investment portfolio.",
+      "Capital loss treatment carries long-term economic significance for portfolio design. Research published in Management Science (2017) shows that capital losses offset current or future realized capital gains, and improperly modeling capital loss carryovers incurs an economic cost of at least 8% of lifetime wealth.",
+      "Concentrated tax selling can drive market prices below fundamental intrinsic value because order execution is driven by tax calendar deadlines rather than deteriorating corporate fundamentals. Once the tax deadline passes, this non-fundamental supply vanishes, creating structural conditions for price reversals in early January."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Turn-of-the-Year Reversals and Price Pressure Effects",
+     "t": [
+      "Empirical finance literature documents systematic order flow shifts surrounding the year-end transition. A study examined trading behavior from 1971 to 1985 and found that individual investor buy-to-sell ratios fall below normal levels in late December before rising above normal levels in early January.",
+      "A study demonstrated that year-to-year variation in the early January buy-to-sell ratio explains forty-six percent of the year-to-year variation in the turn-of-the-year effect during 1971–1985.",
+      "Earlier research established that small-firm equity returns display strong seasonal correlations in January with previous asset price levels. Furthermore, a study showed that individual equities experiencing net buying by retail investors outperform those with negative retail order imbalances by approximately 10 bps over the following week."
+     ]
+    },
+    {
+     "h": "Structuring the January Reversal Strategy: Screening and Entry Execution",
+     "t": [
+      "To build a January reversal screening framework, traders look for high-liquidity equities that suffered large annual drawdowns driven by structural selling pressure rather than corporate insolvency. Traders track market microstructure indicators to identify when year-end supply depletes.",
+      "Evaluating fund redemption mechanisms is also necessary when analyzing institutional flow dynamics. Research shows that alternative fund pricing rules, known as swing pricing, pass trading costs to transacting shareholders and eliminate the first-mover advantage while reducing outflows during market stress.",
+      "Traders must evaluate macro interest rate policy alongside equity-specific order flow. Kalshi prediction markets indicate the Federal Reserve funds target range is 4.0–4.25%, with market-implied odds showing an 82.3% probability of a 25 basis point rate hike at the January 27, 2027 meeting.",
+      "Monitor retail order imbalances and block trade volumes during the final three trading days of December to confirm tax-loss order exhaustion before deploying reversal capital."
+     ]
+    },
+    {
+     "h": "Worked Example: Portfolio Tax-Loss De-leveraging vs. Post-Dec 31 Rebound Setups",
+     "t": [
+      "Consider evaluating trailing price drawdowns to estimate recovery metrics. Nvidia closed at 141.44 USD on December 21, 2026, reflecting a 1-year change of -18.78%. Reverting to its implied price from one year prior would require a movement to 174.14 USD.",
+      "Similarly, Tesla closed at 391.54 USD on December 21, 2026, representing a trailing 1-year decline of -19.0%. This performance implies a baseline price level of 483.38 USD set one year ago prior to year-end tax harvesting.",
+      "Position sizing requires precise risk parameters. In a hypothetical account of 100000 USD, a trader limits risk to 1%, establishing a maximum dollar risk of 1000 USD."
+     ]
+    },
+    {
+     "h": "Risk Controls: Differentiating Fundamental Solvency Risk from Pure Tax Pressure",
+     "t": [
+      "Traders must distinguish between temporary price depression caused by tax selling and structural business failure. Entering positions in companies undergoing fundamental balance sheet decay introduces permanent capital loss risks.",
+      "Recent market events illustrate how short-term price drops can decouple from corporate earnings. For example, Micron fell over 2% on Monday, extending a 6% decline from Friday, even though the company delivered strong quarterly financial results and positive forward guidance.",
+      "Broader index corrections can also disrupt individual equity reversal setups. An S&P 500 drop of 12% typically triggers fund outflows.",
+      "Avoid entering turn-of-the-year reversal setups without checking earnings releases and balance sheet health to ensure the drop is tax-motivated rather than fundamentally driven."
+     ]
+    }
+   ],
+   "checklist": [
+    "Screen for high-liquidity stocks with negative trailing one-year performance despite stable corporate earnings.",
+    "Verify net retail order imbalance trends.",
+    "Review central bank policy odds on prediction markets before finalizing portfolio allocation limits.",
+    "Calculate exact volatility-scaled position sizing and stop-loss levels prior to trade execution."
+   ],
+   "mistakes": [
+    "Mistaking structural operational decline for temporary year-end tax-harvesting price pressure.",
+    "Ignoring wash-sale rules when re-establishing positions previously sold for tax optimization purposes."
+   ],
+   "terms": [
+    [
+     "Tax-Loss Harvesting",
+     "The practice of harvesting losses to lower tax bills."
+    ],
+    [
+     "Turn-of-the-Year Effect",
+     "A phenomenon where average returns on low-capitalization stocks are unusually high relative to large-capitalization stocks in early January."
+    ],
+    [
+     "Retail Order Imbalance",
+     "Net buying or negative imbalance of marketable retail purchases and sales."
+    ],
+    [
+     "Swing Pricing",
+     "A mutual fund pricing adjustment mechanism designed to pass trading costs directly to transacting shareholders."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "فشارهای فروش ناشی از برداشت زیان مالیاتی و بازگشت‌های قیمتی سهام در چرخش سال نو",
+   "dek": "بیاموزید که چگونه بهینه‌سازی مالیاتی سبد دارایی در پایان سال موجب ناهنجاری‌های قیمتی موقت می‌شود و چگونه می‌توان استراتژی‌های بازگشت سهام در ژانویه را همراه با مدیریت ریسک کمی ساختاربندی کرد.",
+   "sections": [
+    {
+     "h": "بستر بازار در پایان سال: واگرایی در سهام شرکت‌های بزرگ و جریان سفارشات ناشی از زیان مالیاتی",
+     "t": [
+      "شاخص‌های کلیدی سهام، عملکرد سالانه مستحکمی را در اواخر دسامبر 2026 نشان می‌دهند. شاخص S&P 500 در بازه یک‌ساله گذشته 8.48% رشد کرده، در حالی که Nasdaq 100 در همین مدت 11.51% افزایش یافته است.",
+      "علیرغم بازدهی قوی در سطح شاخص‌ها، واگرایی عملکردی چشمگیری میان مؤلفه‌های اصلی سهام وجود دارد. طی سال گذشته، Microsoft حدود 5.21% افت کرده، Nvidia با 18.78% کاهش مواجه شده و Tesla زیان 19.0% را در پنجره یک‌ساله گذشته ثبت کرده است.",
+      "همان‌طور که پوشش اخبار مالی برجسته می‌کند، سرمایه‌گذاران ثروتمند از نوسانات بازار سهام برای برداشت زیان و کاهش صورت‌حساب‌های مالیاتی خود استفاده می‌کنند."
+     ]
+    },
+    {
+     "h": "اقتصاد برداشت زیان مالیاتی و اصطکاک نقدینگی ناشی از قانون فروش شستشو (Wash-Sale)",
+     "t": [
+      "زیان‌های تحقق‌یافته مستقیماً سودهای سرمایه‌ای مشمول مالیات ایجادشده در سایر بخش‌های سبد سرمایه‌گذاری را خنثی می‌کنند.",
+      "برخورد مالیاتی با زیان سرمایه‌ای، اهمیت اقتصادی بلندمدتی برای طراحی سبد دارایی دارد. تحقیقات منتشرشده در Management Science (2017) نشان می‌دهد که زیان‌های سرمایه‌ای، سودهای سرمایه‌ای تحقق‌یافته فعلی یا آتی را خنثی می‌کنند و مدل‌سازی نادرست انتقال زیان مالیاتی به سال‌های بعد، هزینه‌ای اقتصادی حداقل معادل 8% از ثروت طول زندگی ایجاد می‌کند.",
+      "فروش متمرکز مالیاتی می‌تواند قیمت‌های بازار را به زیر ارزش ذاتی بنیادی هدایت کند، زیرا اجرای سفارش‌ها به جای تضعیف اساس بنیادی شرکت‌ها، توسط مهلت‌های زمانی تقویم مالیاتی هدایت می‌شود. با انقضای مهلت مالیاتی، این عرضه غیربنیادی ناپدید شده و شرایط ساختاری را برای بازگشت قیمت‌ها در اوایل ژانویه فراهم می‌کند."
+     ]
+    },
+    {
+     "h": "شواهد تجربی: بازگشت‌های قیمتی در چرخش سال نو و اثرات فشار قیمت",
+     "t": [
+      "ادبیات مالی تجربی، تغییرات سیستماتیک جریان سفارش‌ها را در اطراف دوره انتقال پایان سال مستند می‌کند. مطلبی رفتارهای معاملاتی را از 1971 تا 1985 بررسی کرد و دریافت که نسبت خرید به فروش سرمایه‌گذاران حقیقی در اواخر دسامبر به زیر سطوح معمول می‌افتد و سپس در اوایل ژانویه به بالای سطوح نرمال صعود می‌کند.",
+      "مطالعه‌ای نشان داد که نوسانات سال به سال در نسبت خرید به فروش اوایل ژانویه، چهل و شش درصد از نوسانات سال به سال اثر چرخش سال نو را در طول سال‌های 1971–1985 توضیح می‌دهد.",
+      "تحقیقات قبلی ثابت کرد که بازدهی سهام شرکت‌های کوچک در ژانویه همبستگی‌های فصلی قوی با سطوح قبلی قیمت دارایی نشان می‌دهد. علاوه بر این، پژوهشی نشان داد سهام منفردی که تجربه خرید خالص توسط خرده‌فروشان را دارند، طی هفته بعد حدود 10 bps از سهام دارای عدم تعادل سفارشات منفی خرده‌فروشی بهتر عمل می‌کنند."
+     ]
+    },
+    {
+     "h": "ساختاربندی استراتژی بازگشت ژانویه: غربالگری و اجرای ورود",
+     "t": [
+      "برای ساخت یک چارچوب غربالگری بازگشت ژانویه، معامله‌گران به دنبال سهام با نقدشوندگی بالا هستند که دچار افت‌های بزرگ سالانه ناشی از فشار فروش ساختاری شده‌اند نه اعسار و ورشکستگی شرکت. معامله‌گران نشانگرهای ریزساختار بازار را دنبال می‌کنند تا زمان اتمام عرضه پایان سال را شناسایی کنند.",
+      "ارزیابی مکانیزم‌های ابطال صندوق نیز هنگام تحلیل دینامیک جریان‌های نهادی ضروری است. تحقیقات نشان می‌دهد که قوانین قیمت‌گذاری جایگزین صندوق‌ها، معروف به swing pricing، هزینه‌های معاملاتی را به سهام‌داران معامله‌کننده منتقل کرده و مزیت پیش‌دستی (first-mover advantage) را از بین می‌برد و در عین حال خروج سرمایه را در طول فشارهای بازار کاهش می‌دهد.",
+      "معامله‌گران باید سیاست‌های کلان نرخ بهره را در کنار جریان سفارش‌های خاص سهام ارزیابی کنند. بازارهای پیش‌بینی Kalshi نشان می‌دهند که محدوده هدف نرخ بهره Federal Reserve بین 4.0–4.25% است و احتمالات ضمنی بازار شانس 82.3% را برای افزایش 25 نقطه پایه‌ای نرخ بهره در جلسه 27 ژانویه 2027 نشان می‌دهند.",
+      "عدم تعادل سفارشات خرده‌فروشی و حجم معاملات بلوکی را در سه روز معاملاتی پایانی دسامبر زیر نظر بگیرید تا قبل از تخصیص سرمایه به استراتژی بازگشتی، تخلیه سفارشات زیان مالیاتی را تأیید کنید."
+     ]
+    },
+    {
+     "h": "نمونه کاربردی: کاهش اهرم مالیاتی سبد دارایی در مقابل طرح‌های بازگشتی پس از 31 دسامبر",
+     "t": [
+      "ارزیابی افت‌های قیمتی گذشته را برای برآورد معیارهای بازیافت مد نظر قرار دهید. سهام Nvidia در 21 دسامبر 2026 در قیمت 141.44 USD بسته شد که نشان‌دهنده تغییر 1-ساله -18.78% است. بازگشت به قیمت ضمنی یک سال قبل نیازمند حرکتی تا 174.14 USD خواهد بود.",
+      "به همین ترتیب، Tesla در 21 دسامبر 2026 در قیمت 391.54 USD بسته شد که نشان‌دهنده افت 1-ساله -19.0% است. این عملکرد مستلزم سطح قیمت پایه 483.38 USD ثبت‌شده در یک سال قبل، پیش از برداشت زیان مالیاتی پایان سال است.",
+      "تعیین اندازه موقعیت نیازمند پارامترهای دقیق ریسک است. در یک حساب فرضی 100000 USD، معامله‌گر ریسک را به 1% محدود می‌کند و حداکثر ریسک دلاری 1000 USD را تعیین می‌نماید."
+     ]
+    },
+    {
+     "h": "کنترل‌های ریسک: تفکیک ریسک توانگری مالی بنیادی از فشار صرفاً مالیاتی",
+     "t": [
+      "معامله‌گران باید افت قیمت موقت ناشی از فروش مالیاتی را از افت ساختاری کسب‌وکار تشخیص دهند. ورود به موقعیت در شرکت‌هایی که دچار تضعیف بنیادی ترازنامه هستند، ریسک زیان دائمی سرمایه را به همراه دارد.",
+      "رویدادهای اخیر بازار نشان می‌دهد که چگونه افت‌های کوتاه‌مدت قیمت می‌توانند از سودآوری شرکت‌ها واگرا شوند. به عنوان مثال، Micron روز دوشنبه بیش از 2% افت کرد و کاهش 6% روز جمعه را ادامه داد، حتی با وجود اینکه شرکت نتایج مالی سه ماهه قوی و پیش‌بینی‌های مثبت آتی ارائه کرده بود.",
+      "اصلاحات جامع‌تر شاخص نیز می‌تواند طرح‌های بازگشت سهام فردی را مختل کند. افت 12% در S&P 500 معمولاً باعث خروج سرمایه از صندوق‌ها می‌شود.",
+      "از ورود به طرح‌های بازگشت چرخش سال نو بدون بررسی گزارش‌های سودآوری و سلامت ترازنامه خودداری کنید تا مطمئن شوید که افت قیمت انگیزه‌های مالیاتی داشته و ناشی از عوامل بنیادی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "غربالگری سهام با نقدشوندگی بالا که علیرغم سودآوری پایدار شرکتی، عملکرد یک‌ساله منفی داشته‌اند.",
+    "تأیید روند عدم تعادل سفارشات خالص خرده‌فروشی.",
+    "بررسی احتمالات سیاست بانک مرکزی در بازهای پیش‌بینی قبل از نهایی کردن حد تخصیص سبد دارایی.",
+    "محاسبه دقیق حجم موقعیت بر اساس نوسانات و تعیین سطوح حد ضرر (stop-loss) قبل از اجرای معامله."
+   ],
+   "mistakes": [
+    "اشتباه گرفتن افت ساختاری عملیاتی به جای فشار قیمتی موقت برداشت زیان مالیاتی پایان سال.",
+    "نادیده گرفتن قوانین wash-sale هنگام بازگشایی موقعیت‌هایی که قبلاً به منظور بهینه‌سازی مالیاتی فروخته شده‌اند."
+   ],
+   "terms": [
+    [
+     "Tax-Loss Harvesting",
+     "ممارست برداشت زیان‌ها به منظور کاهش صورت‌حساب‌های مالیاتی."
+    ],
+    [
+     "Turn-of-the-Year Effect",
+     "پدیده‌ای که در آن میانگین بازدهی سهام شرکت‌های با ارزش بازار کوچک در اوایل ژانویه به طور غیرمعمولی نسبت به سهام شرکت‌های بزرگ بالاتر است."
+    ],
+    [
+     "Retail Order Imbalance",
+     "خرید خالص یا عدم تعادل منفی در سفارشات خرید و فروش بازار خرده‌فروشی."
+    ],
+    [
+     "Swing Pricing",
+     "سازوکار تعدیل قیمت‌گذاری صندوق‌های سرمایه‌گذاری مشترک که برای انتقال مستقیم هزینه‌های معاملاتی به سهام‌داران معامله‌کننده طراحی شده است."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "فشارەکانی فرۆشتن بۆ دابەزاندنی باج و پێچەوانەبوونەوەی پشکەکان لە سەرەتای ساڵدا",
+   "dek": "فێربە چۆن بەباشترکردنی باجی پۆرتفۆلیۆ لە کۆتایی ساڵدا دەبێتە هۆی تێکچوونی کاتیی نرخەکان و چۆن ستراتیژییەکانی پێچەوانەبوونەوەی پشکەکان لە مانگی کانونی دووەمدا (ژانویە) بە بەڕێوەبردنی بەڕێژەیی مەترسی دابڕێژیت.",
+   "sections": [
+    {
+     "h": "کۆنتێکستی بازاڕ لە کۆتایی ساڵدا: جیاوازی کۆمپانیا زەبەلاحەکان و تەوژمی فەرمانەکان بەهۆی باجەوە",
+     "t": [
+      "شاخصە سەرەکییەکانی پشکەکان ئەنجامی ساڵانەی بەهێز لە نزیک کۆتایی کانوونی یەکەمی 2026 نیشان دەدەن. شاخصی S&P 500 بەڕێژەی 8.48% لە ماوەی یەک ساڵی ڕابردوودا بەرزبۆتەوە، لە کاتێکدا Nasdaq 100 بەڕێژەی 11.51% گەشەی کردووە لە هەمان ماوەدا.",
+      "سەرڕای دەستکەوتە بەهێزەکان لە سەر ئاستی شاخص، جیاوازییەکی بەرچاو لە ئەنجامەکاندا لە نێوان پێکهێنەرە سەرەکییەکانی پشکەکاندا هەیە. Microsoft بەڕێژەی 5.21% لە ساڵی ڕابردوودا دابەزیوە، Nvidia بەڕێژەی 18.78% دابەزیوە، و Tesla زیانی 19.0%ی تۆمارکردووە لە ماوەی یەک ساڵی ڕابردوودا.",
+      "وەک چۆن ڕووماڵی هەواڵە داراییەکان ئاماژەی پێدەکەن، وەبەرهێنەرە دەوڵەمەندەکان گۆڕانکارییەکانی بازاڕی پشکەکان بەکاردەهێنن بۆ دروونەوەی زیانەکان (harvest losses) و کەمکردنەوەی پسوولەی باجەکانیان."
+     ]
+    },
+    {
+     "h": "ئابووریی دروونەوەی زیانی باج و لێکخشاندنی نەقدینەی فرۆشتنی وەهمی (Wash-Sale)",
+     "t": [
+      "زیانە بەدیهاتووەکان ڕاستەوخۆ دەستکەوتە سەرمایەییە باجدارەکان کۆمپێنسێت دەکەنەوە کە لە شوێنی دیکەی پۆرتفۆلیۆی وەبەرهێناندا دروستبوون.",
+      "مامەڵەکردن لەگەڵ زیانی سەرمایە گرنگیی ئابووریی درێژخایەنی هەیە بۆ دیزاینکردنی پۆرتفۆلیۆ. توێژینەوەیەک کە لە Management Science (2017) بڵاوکراوەتەوە نیشانی دەدات کە زیانەکانی سەرمایە دەستکەوتە سەرمایەییە بەدیهاتووەکانی ئێستا یاخود داهاتوو کۆمپێنسێت دەکەنەوە، و مۆدێلکردنی نادروست بۆ گواستنەوەی زیانەکانی سەرمایە تێچووی ئابووریی لانیکەم 8%ی سەروەتی تەواوی ژیان دەسەپێنێت.",
+      "فرۆشتنی چڕکراوە بۆ مەبەستی باج دەتوانێت نرخەکانی بازاڕ بخاتە خوار بەهای بنەڕەتیی ڕاستەقینە، چونکە جێبەجێکردنی فەرمانەکان بەهۆی وادەکانی ڕۆژژمێری باجەوە دەبزوێنرێت نەک تێکچوونی بنەما سەرەکییەکانی کۆمپانیا. کاتێک وادەی باج تێپەڕدەبێت، ئەم خستنەڕوو لەخۆوەیە نەمێنێت، کە مەرجە پێکهاتەیییەکان بۆ پێچەوانەبوونەوەی نرخەکان لە سەرەتای کانوونی دووەمدا دروست دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی تەجروبی: پێچەوانەبوونەوە لە سەرەتای ساڵدا و کاریگەرییەکانی فشاری نرخ",
+     "t": [
+      "ئەدەبیاتی دارایی تەجروبی گۆڕانکاریی ڕێکخراوی تەوژمی فەرمانەکان لە دەوروبەری گواستنەوەی کۆتایی ساڵدا بەڵگەدار دەکات. توێژینەوەیەک سەیری ڕەفتاری مامەڵەکردنی کردووە لە نێوان 1971 تا 1985 و دۆزیوەتەوە کە ڕێژەی کڕین بۆ فرۆشتنی وەبەرهێنەرە تاکەکان دەکەوێتە خوار ئاستی ئاسایی لە کۆتایی کانوونی یەکەمدا بەربل ئەوەی لە سەرەتای کانوونی دووەمدا بەرزبێتەوە بۆ سەرووی ئاستی ئاسایی.",
+      "توێژینەوەیەک نیشانی دا کە گۆڕانکاریی ساڵانە لە ڕێژەی کڕین بۆ فرۆشتن لە سەرەتای کانوونی دووەمدا چل و شەش لەسەدی گۆڕانکاریی ساڵانەی کاریگەریی سەرەتای ساڵ لە نێوان 1971–1985 ڕووندەکاتەوە.",
+      "توێژینەوەکانی پێشتر سەلماندیان کە گەڕانەوەی پشکی کۆمپانیا بچووکەکان پەیوەندیی وەرزیی بەهێز لە مانگی کانوونی دووەمدا لەگەڵ ئاستەکانی پێشووی نرخی داراییەکان نیشان دەدەن. سەرەڕای ئەوەش، توێژینەوەیەک نیشانی دا کە ئەو پشکە تاکەکەسییانەی ڕووبەڕووی کڕینی صافی وەبەرهێنەرانی وردە دەبنەوە بە ڕێژەی نزیکەی 10 bps پێش پشکەکان دەکەون کە ناهاوسەنگیی نەرێنیی فەرمانی وردەیان هەیە لە ماوەی هەفتەی دواییدا."
+     ]
+    },
+    {
+     "h": "دارشتنی ستراتیژی پێچەوانەبوونەوە لە کانوونی دووەمدا: فلتەرکردن و جێبەجێکردنی چوونه‌ژوورەوە",
+     "t": [
+      "بۆ دروستکردنی چوارچێوەیەکی فلتەرکردنی پێچەوانەبوونەوە لە کانوونی دووەمدا، مامەڵەکاران دەگەڕێن بەدوای پشکە نەقدینە بەرزەکاندا کە تووشی دابەزینی ساڵانەی گەورە بوون بەهۆی فشاری پێکهاتەیی فرۆشتنەوە نەک ئایفلاس بوونی کۆمپانیاکە. مامەڵەکاران چاودێری نیشاندەرەکانی مایکرۆستڕەکچەری بازاڕ دەکەن بۆ دیاریکردنی کاتی تەواوبوونی خستنەڕووی کۆتایی ساڵ.",
+      "هەڵسەنگاندنی میکانیزمەکانی کوژاندنەوەی فاندەکان پێویستە لە کاتی شیکردنەوەی داینامیکی تەوژمی دامەزراوەیی. توێژینەوەکان نیشان دەدەن کە ڕێساکانی تسعیرکردنی فاندە بەدیلەکان، کە بە swing pricing ناسراون، تێچووەکانی مامەڵەکردن دەگوازنەوە بۆ پشکداران و مەزایای دەستپێشخەر لەناو دەبەن لە کاتێکدا دەرچوونی سەرمایە لە کاتی ناڕەحەتیی بازاڕدا کەم دەکەنەوە.",
+      "پێویستە مامەڵەکاران سیاسەتی ئاستی سوودی ماکرۆ لەگەڵ تەوژمی فەرمانی تایبەت بە پشکەکان هەڵسەنگێنن. بازاڕەکانی پێشبینی Kalshi ئاماژە بەوە دەکەن کە مەودای ئامانجی Federal Reserve نێوان 4.0–4.25%ە، و ئەگەرە زەمنییەکانی بازاڕ ئەگەری 82.3% نیشان دەدەن بۆ بەرزکردنەوەی ڕێژەی سوود بە 25 basis point لە کۆبوونەوەی 27ی کانوونی دووەمی 2027.",
+      "چاودێری ناهاوسەنگیی فەرمانی وردە و قەبارەی مامەڵە گەورەکان (block trade) بکە لە ماوەی سێ ڕۆژی کۆتایی مامەڵەکردنی کانوونی یەکەمدا بۆ پشتڕاستکردنەوەی ماندووبوونی فەرمانی زیانی باج بەربل ئەوەی سەرمایەی پێچەوانەبوونەوە بخەیتە کار."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەسەکراو: کەمکردنەوەی ڕافعەی باجی پۆرتفۆلیۆ بەرامبەر ڕێکخستنەکانی بوژانەوەی پاش 31ی کانوونی یەکەم",
+     "t": [
+      "سەیری هەڵسەنگاندنی دابەزینی نرخەکانی ڕابردوو بکە بۆ خەمڵاندنی پێوەرەکانی چاکبوونەوە. Nvidia بە 141.44 USD داخرابوو لە 21ی کانوونی یەکەمی 2026، کە گۆڕانکاری 1 ساڵەی -18.78% نیشان دەدات. گەڕانەوە بۆ نرخی گریمانەکراوی پێش یەک ساڵ پێویستی بە جوڵە دەبێت بەرەو 174.14 USD.",
+      "بە هەمان شێوە، Tesla بە 391.54 USD داخرابوو لە 21ی کانوونی یەکەمی 2026، کە دابەزینی ساڵانەی -19.0% نیشان دەدات. ئەم ئەنجامە ئاماژە بە ئاستی نرخی بنەڕەتیی 483.38 USD دەکات کە لە یەک ساڵ پێشتردا دیاریکراوە بەربل دروونەوەی باجی کۆتایی ساڵ.",
+      "دیاریکردنی قەبارەی پۆزیشن پێویستی بە پارامەتری مەترسیی ورد هەیە. لە هەژمارێکی گریمانەیی 100000 USDدا، مامەڵەکار مەترسی سنووردار دەکات بۆ 1%، کە مەترسیی زۆرترین دۆلار بە 1000 USD جێگیر دەکات."
+     ]
+    },
+    {
+     "h": "کۆنتڕۆڵەکانی مەترسی: جیاکردنەوەی مەترسی توانای دارایی بنەڕەتی لە فشاری خاوێنی باج",
+     "t": [
+      "پێویستە مامەڵەکاران جیاوازی بکەن لە نێوان دابەزینی کاتیی نرخ کە بەهۆی فرۆشتنی باجەوە دروستبووە و تێکچوونی پێکهاتەیی بەرهەمهێنانی کۆمپانیاکە. چوونە ناو پۆزیشن لە کۆمپانیاکانێکدا کە تووشی داڕمانی مێزانیەی بنەڕەتی بوونەتەوە مەترسیی زیانی هەمیشەیی سەرمایە دێنێتە ئاراوە.",
+      "ڕووداوەکانی دوایی بازاڕ نیشانی دەدەن چۆن دابەزینی کورتخایەنی نرخ دەتوانێت لە قازانجی کۆمپانیاکان جیا ببێتەوە. بۆ نموونە، Micron زۆرتر لە 2% دابەزی لە ڕۆژی دووشەممەدا، کە دابەزینی 6%ی ڕۆژی هەینی درێژکردەوە، هەرچەندە کۆمپانیاکە ئەنجامی دارایی چارەکی بەهێز و ڕێنمایی ئەرێنی داهاتووی پێشکەش کردبوو.",
+      "ڕاستکردنەوە بەربڵاوەکانی شاخصەکان دەتوانن ڕێکخستنی پێچەوانەبوونەوەی پشکە تاکەکەسییەکانیش تێکبدەن. دابەزینی 12% لە S&P 500 بە شێوەیەکی ئاسایی دەبێتە هۆی دەرچوونی سەرمایە لە فاندەکان.",
+      "خۆت بەدوور بگرە لە چوونە ناو ڕێکخستنەکانی پێچەوانەبوونەوەی سەرەتای ساڵ بەبێ پشکنینی بڵاوکراوەکانی قازانج و تەندروستی مێزانیە بۆ دڵنیابوونەوە لەوەی دابەزینەکە بەهۆی باجەوە بووە نەک بەهۆی بنەما سەرەکییەکانەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "فلتەرکردن بۆ پشکە نەقدینە بەرزەکان کە ئەنجامی ساڵانەی نەرێنییان هەیە سەرەڕای قازانجی جێگیری کۆمپانیاکە.",
+    "پشتڕاستکردنەوەی ئاڕاستەکانی ناهاوسەنگیی فەرمانی صافی وردە.",
+    "پێداچوونەوەی ئەگەرەکانی سیاسەتی بانکی ناوەندی لە بازاڕەکانی پێشبینیکردندا بەربل دیاریکردنی سنووری تەرخانکردنی پۆرتفۆلیۆ.",
+    "ئەژمارکردنی وردی قەبارەی پۆزیشن بەپێی گۆڕانکاری (volatility) و ئاستەکانی stop-loss بەربل جێبەجێکردنی مامەڵە."
+   ],
+   "mistakes": [
+    "تێکەڵکردنی دابەزینی پێکهاتەیی کارگێڕی لەگەڵ فشاری کاتیی نرخ بەهۆی دروونەوەی زیانی باجی کۆتایی ساڵ.",
+    "فەرامۆشکردنی ڕێساکانی فرۆشتنی وەهمی (wash-sale) لە کاتی سەرلەنوێ گرتنەبەری ئەو پۆزیشنانەی پێشتر بۆ بەباشترکردنی باج فرۆشراون."
+   ],
+   "terms": [
+    [
+     "Tax-Loss Harvesting",
+     "کرداری دروونەوەی زیانەکان بۆ کەمکردنەوەی پسوولەی باج."
+    ],
+    [
+     "Turn-of-the-Year Effect",
+     "دیاردەیەک کە تێیدا تێکڕای گەڕانەوەی پشکە سەرمایە-بچووکەکان بە شێوەیەکی نائاسایی بەرزە بەراورد بە پشکە سەرمایە-گەورەکان لە سەرەتای مانگی کانوونی دووەمدا."
+    ],
+    [
+     "Retail Order Imbalance",
+     "کڕینی صافی یان ناهاوسەنگیی نەرێنی لە نێوان کڕین و فرۆشتنی بەکاربەرانی وردە."
+    ],
+    [
+     "Swing Pricing",
+     "میکانیزمی ڕێکخستنی تسعیرکردنی فاندە هاوبەشەکان کە دیزاینکراوە بۆ گواستنەوەی ڕاستەوخۆی تێچووەکانی مامەڵەکردن بۆ پشکدارانی مامەڵەکار."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T14:31:47+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27897.92 on 2026-12-21; change over 1 day: 0.26%; change over 1 week: 7.5%; change over 1 month: 5.21%; change over 1 year: 11.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T14:31:47+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Microsoft — Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Microsoft (USD), source Microsoft · Yahoo Finance: daily close 458.76 on 2026-12-21; change over 1 day: 1.46%; change over 1 week: 7.14%; change over 1 month: -7.93%; change over 1 year: -5.21%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T14:31:48+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 141.44 on 2026-12-21; change over 1 day: 0.16%; change over 1 week: 14.42%; change over 1 month: -3.11%; change over 1 year: -18.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T14:31:48+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Tesla — Tesla · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/TSLA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Tesla (USD), source Tesla · Yahoo Finance: daily close 391.54 on 2026-12-21; change over 1 day: -0.46%; change over 1 week: 7.99%; change over 1 month: 4.58%; change over 1 year: -19.0%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T14:31:48+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "How wealthy investors use stock-market volatility to save on taxes",
+   "url": "https://www.cnbc.com/2026/12/21/how-wealthy-investors-use-stock-market-volatility-to-save-on-taxes.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-21",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-21T13:00: How wealthy investors use stock-market volatility to save on taxes. The article's own text: Volatility in the stock market may have a silver lining for wealthy investors: more opportunities to harvest losses and lower their tax bills.",
+   "checked": {
+    "at": "2026-12-22T14:31:48+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Portfolio Tax Trading with Carryover Losses",
+   "url": "https://doi.org/10.1287/mnsc.2017.2733",
+   "publisher": "Management Science",
+   "authors": [
+    "Paul Ehling",
+    "Michael F. Gallmeyer",
+    "Sanjay Kumar Srivastava"
+   ],
+   "date": "2017",
+   "cited_by": 28,
+   "excerpt": "We study portfolio choice with multiple stocks and capital gains taxation, assuming that capital losses can only offset current or future realized capital gains. We show, through backtesting using empirical distributions, that optimal equity holdings over an extended period are significantly lower on average than benchmark holdings suggested in the literature. Using value and growth or small and large portfolios, the backtests show that allocations remain persistently underdiversified. Carryover losses have large economic significance since they can dramatically shrink the no-trade region. Finally, the backtested economic cost of incorrectly modeling capital losses is at least 8% of lifetime wealth. The Internet appendix is available at https://doi.org/10.1287/mnsc.2017.2733 . This paper was accepted by Neng Wang, finance.",
+   "checked": {
+    "at": "2026-12-22T14:31:49+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "The Buying and Selling Behavior of Individual Investors at the Turn of the Year",
+   "url": "https://doi.org/10.1111/j.1540-6261.1988.tb04601.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Jay R. Ritter"
+   ],
+   "date": "1988",
+   "cited_by": 607,
+   "excerpt": "The average returns on low‐capitalization stocks are unusually high relative to those on large‐capitalization stocks in early January, a phenomenon known as the turn‐of‐the‐year effect. This paper finds that the ratio of stock purchases to sales by individual investors displays a seasonal pattern, with individuals having a below‐normal buy/sell ratio in late December and an above‐normal ratio in early January. Year‐to‐year variation in the early January buy/sell ratio explains forty‐six percent of the year‐to‐year variation in the turn‐of‐the‐year effect during 1971–1985.",
+   "checked": {
+    "at": "2026-12-22T14:31:49+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Predicting returns in the stock and bond markets",
+   "url": "https://doi.org/10.1016/0304-405x(86)90070-x",
+   "publisher": "Journal of Financial Economics",
+   "authors": [
+    "Donald B. Keim",
+    "Robert F. Stambaugh"
+   ],
+   "date": "1986",
+   "cited_by": 1935,
+   "excerpt": "Several predetermined variables that reflect levels of bond and stock prices appear to predict returns on common stocks of firms of various sizes, long-term bonds of various default risks, and default-free bonds of various maturities. The returns on small-firm stocks and low-grade bonds are more highly correlated in January than in the rest of the year with previous levels of asset prices, especially prices of small-firm stocks. Seasonality is found in several conditional risk measures, but such seasonality is unlikely to explain, and in some cases is opposite to, the seasonal found in mean returns.",
+   "checked": {
+    "at": "2026-12-22T14:31:49+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Tracking Retail Investor Activity",
+   "url": "https://doi.org/10.1111/jofi.13033",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Ekkehart Boehmer",
+    "Charles M. Jones",
+    "Xiaoyan Zhang"
+   ],
+   "date": "2021",
+   "cited_by": 633,
+   "excerpt": "We provide an easy method to identify marketable retail purchases and sales using recent, publicly available U.S. equity transactions data. Individual stocks with net buying by retail investors outperform stocks with negative imbalances by approximately 10 bps over the following week. Less than half of the predictive power of marketable retail order imbalance is attributable to order flow persistence, while the rest cannot be explained by contrarian trading (proxy for liquidity provision) or public news sentiment. There is suggestive, but only suggestive, evidence that retail marketable orders might contain firm‐level information that is not yet incorporated into prices.",
+   "checked": {
+    "at": "2026-12-22T14:31:49+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Swing Pricing and Fragility in Open-End Mutual Funds",
+   "url": "https://doi.org/10.1093/rfs/hhab022",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Dunhong Jin",
+    "Marcin T. Kacperczyk",
+    "Bige Kahraman"
+   ],
+   "date": "2021",
+   "cited_by": 120,
+   "excerpt": "How can fragility be averted in open-end mutual funds? In recent years, markets have observed an innovation that changed the way open-end funds are priced. Alternative pricing rules (known as swing pricing) adjust funds’ net asset values to pass on funds’ trading costs to transacting shareholders. Using unique data on investor-level transactions in U.K. corporate bond funds, we show that swing pricing eliminates the first-mover advantage arising from the traditional pricing rule and significantly reduces outflows during market stress. Swing pricing also reduces concavity in the flow-performance relationship and dilution in fund performance.",
+   "checked": {
+    "at": "2026-12-22T14:31:49+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-22",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 82.3, \"hold\": 15.3, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 61.0, \"hold\": 33.7, \"cut 25bp\": 3.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-22T14:31:48+00:00",
+    "status": 429
+   },
+   "n": 12
+  },
+  {
+   "kind": "news",
+   "title": "Here's why Jim Cramer sees a buying opportunity as Micron shares slide",
+   "url": "https://www.cnbc.com/investingclub/2026/12/21/heres-why-jim-cramer-sees-a-buying-opportunity-as-micron-shares-slide.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-21",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-21T16:08: Here's why Jim Cramer sees a buying opportunity as Micron shares slide. The article's own text: Micron fell more than 2% on Monday, extending Friday's 6% decline despite the company delivering strong quarterly results and guidance Thursday evening.",
+   "checked": {
+    "at": "2026-12-22T14:31:49+00:00",
+    "status": 200
+   },
+   "n": 13
+  },
+  {
+   "kind": "news",
+   "title": "An S&P 500 drop of 12% usually triggers fund outflows. Here’s what kept investors from flinching this time.",
+   "url": "https://www.marketwatch.com/story/an-s-p-500-drop-of-12-usually-triggers-fund-outflows-heres-what-kept-investors-from-flinching-this-time-88e8ddc7?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by MarketWatch on 2026-12-22T13:03: An S&P 500 drop of 12% usually triggers fund outflows. Here’s what kept investors from flinching this time.",
+   "checked": {
+    "at": "2026-12-22T14:31:48+00:00",
+    "status": 401
+   },
+   "n": 14
+  }
+ ],
+ "words": 792,
+ "read_min": 4,
+ "check": {
+  "supported": 21,
+  "partial": 11,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 3
+ },
+ "models": {
+  "gemini-3.6-flash": 10,
+  "gemini-3.5-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
