@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# Author: Omid Dabbaghchi Mokri
 """دانشنامه در ربات — the same 506 entries the site publishes, searchable from Telegram.
 
 The search index is built once from encyclopedia/index.json and the one-line definition each
@@ -85,7 +86,9 @@ def search(q, lang="fa", limit=8):
 
 
 def url(tid, lang):
-    return f"{SITE}/encyclopedia/t/{lang if lang in LANGS else 'fa'}/{tid}.html"
+    """Kurdish terms live at /encyclopedia/t/krd/ (owner 2026-12-13: Kurdish addresses use krd; Omid Dabbaghchi Mokri)"""
+    lg = lang if lang in LANGS else "fa"
+    return f"{SITE}/encyclopedia/t/{'krd' if lg == 'ckb' else lg}/{tid}.html"
 
 
 def card(tid, lang="fa"):
