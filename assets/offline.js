@@ -9,14 +9,12 @@
   if (w.ekOffline) { return; }
   function lang() { var l = de.lang; return l === 'ckb' || l === 'fa' ? l : 'en'; }
   function L(fa, ckb, en) { var l = lang(); return l === 'fa' ? fa : l === 'ckb' ? ckb : en; }
+  /* the time in the page's own digits, 24-hour, with the date when it is from an earlier day */
+  function digits(x) { var l = lang(), z = l === 'fa' ? '۰۱۲۳۴۵۶۷۸۹' : l === 'ckb' ? '٠١٢٣٤٥٦٧٨٩' : ''; return z ? String(x).replace(/[0-9]/g, function (c) { return z[+c]; }) : String(x); }
   function when(t) {
-    var dt = new Date(t), loc = lang() === 'fa' ? 'fa-IR' : lang() === 'ckb' ? 'ckb-IQ' : 'en-GB', s = '';
-    try {
-      var o = { hour: '2-digit', minute: '2-digit' };
-      if (Date.now() - t > 20 * 3600 * 1000) { o.day = 'numeric'; o.month = 'short'; }
-      s = dt.toLocaleString(loc, o);
-    } catch (e) { s = ('0' + dt.getHours()).slice(-2) + ':' + ('0' + dt.getMinutes()).slice(-2); }
-    return s;
+    var dt = new Date(t), p = function (n) { return ('0' + n).slice(-2); }, s = p(dt.getHours()) + ':' + p(dt.getMinutes());
+    if (new Date().toDateString() !== dt.toDateString()) { s = dt.getFullYear() + '/' + p(dt.getMonth() + 1) + '/' + p(dt.getDate()) + ' ' + s; }
+    return digits(s);
   }
   function lastSync() {
     if (!w.caches) { return Promise.resolve(null); }

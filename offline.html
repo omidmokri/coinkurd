@@ -20,6 +20,6 @@ ks.forEach(function(r){var u=new URL(r.url);if(u.origin!==location.origin||seen[
 if(n){box.textContent="";box.appendChild(f)}}).catch(function(){});
 [].forEach.call(document.querySelectorAll("#sv a"),function(a){var p=a.getAttribute("href");if(N[p])a.textContent=N[p][k]});
 caches.match(location.origin+"/data/ticker.json").then(function(r){return r?r.json():null}).then(function(j){var t=j&&Date.parse(j.t);if(!(t>0))return;
-var loc=["fa-IR","ckb-IQ","en-GB"][k],s;try{s=new Date(t).toLocaleString(loc,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){s=new Date(t).toISOString().slice(0,16).replace("T"," ")}
+var d=new Date(t),q=function(n){return("0"+n).slice(-2)},s=d.getFullYear()+"/"+q(d.getMonth()+1)+"/"+q(d.getDate())+" "+q(d.getHours())+":"+q(d.getMinutes()),z=["۰۱۲۳۴۵۶۷۸۹","٠١٢٣٤٥٦٧٨٩",""][k];if(z)s=s.replace(/[0-9]/g,function(c){return z[+c]});
 document.getElementById("lp").textContent=["آخرین قیمت دریافت‌شده: ","دوایین نرخی وەرگیراو: ","Last prices received: "][k]+s}).catch(function(){});})();</script>
 <p style="margin-top:16px"><button onclick="location.reload()" style="background:#f7931a;color:#000;border:0;border-radius:99px;padding:8px 18px;font:inherit;font-weight:800;cursor:pointer">↻ تلاش دوباره</button></p></main><script src="/assets/i18n.js?v=8" defer></script></body></html>
