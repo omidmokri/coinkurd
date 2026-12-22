@@ -11,6 +11,7 @@ using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using System.Web.Script.Serialization;
 using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
@@ -20,7 +21,8 @@ namespace Entekhab
     /// <summary>
     /// The window: https://entekhab.net in Microsoft Edge WebView2, and nothing else inside it.
     ///  • Only entekhab.net (and its subdomains) opens in the window, over HTTPS; every other link — Telegram, YouTube,
-    ///    X, exchanges — opens in the person's own browser or app. No JavaScript bridge into Windows, no dev tools.
+    ///    X, exchanges — opens in the person's own browser or app. No dev tools. The only messages the page can send
+    ///    the app are the nearby (Bluetooth) chat's, and only from https://entekhab.net (see Mesh.cs).
     ///  • The site's data stays in %LOCALAPPDATA%\Entekhab (settings, alerts and progress survive updates).
     ///  • The tray icon shows the live bitcoin price in its tooltip; the app checks /app/windows.json for new versions.
     ///  • --selftest out.png: loads the site, checks the link rules, saves a picture and a report, exits (used in CI).
@@ -42,6 +44,7 @@ namespace Entekhab
         bool offlineShown, firstLoadDone, testing;
 
         public int ExitCode { get; private set; }
+        public string MeshTestRoot;
 
         public MainForm(string selftest, string start)
         {
@@ -126,7 +129,12 @@ namespace Entekhab
             c.NewWindowRequested += OnNewWindow;
             c.NavigationCompleted += OnNavigationCompleted;
             c.DocumentTitleChanged += (o, e) => { var t = c.DocumentTitle; if (!string.IsNullOrWhiteSpace(t) && !offlineShown) Text = t.Contains("entekhab") ? t : t + " — entekhab.net"; };
-            c.WebMessageReceived += (o, e) => { string m = null; try { m = e.TryGetWebMessageAsString(); } catch { } if (m == "retry") c.Navigate(lastSiteUrl ?? Site); };
+            c.WebMessageReceived += (o, e) =>
+            {
+                string m = null; try { m = e.TryGetWebMessageAsString(); } catch { }
+                if (m == "retry") { c.Navigate(lastSiteUrl ?? Site); return; }
+                if (m != null && m.StartsWith("{") && FromSite(e.Source)) MeshFromPage(m);   // nearby chat (Omid Dabbaghchi Mokri)
+            };
             c.ProcessFailed += (o, e) => { try { c.Reload(); } catch { } };
             c.PermissionRequested += (o, e) =>
             {
@@ -141,6 +149,7 @@ namespace Entekhab
                 }
             };
 
+            if (MeshTestRoot != null) { await MeshTest(c); return; }
             if (selftest != null)
             {
                 testing = true;
@@ -149,6 +158,7 @@ namespace Entekhab
                 guard.Start();
             }
             c.Navigate(start ?? Site + "?source=windows");
+            if (meshWanted && selftest == null) _ = MeshStart();   // the person left the nearby chat on
             ticker.Start();
             _ = RefreshPrice();
             if (selftest == null) { await Task.Delay(20_000); await CheckUpdate(false); }
@@ -380,6 +390,7 @@ namespace Entekhab
                 if (!File.Exists(SettingsFile)) return;
                 var kv = File.ReadAllLines(SettingsFile).Select(l => l.Split(new[] { '=' }, 2)).Where(p => p.Length == 2).ToDictionary(p => p[0], p => p[1]);
                 if (kv.TryGetValue("lang", out var l) && S.Known(l) != null) S.Lang = S.Known(l);
+                meshWanted = kv.TryGetValue("mesh", out var mw) && mw == "1";
                 if (kv.TryGetValue("bounds", out var b))
                 {
                     var n = b.Split(',').Select(int.Parse).ToArray();
@@ -397,9 +408,136 @@ namespace Entekhab
             try
             {
                 var r = WindowState == FormWindowState.Normal ? Bounds : RestoreBounds;
-                File.WriteAllLines(SettingsFile, new[] { "lang=" + S.Lang, $"bounds={r.X},{r.Y},{r.Width},{r.Height}", "max=" + (WindowState == FormWindowState.Maximized ? "1" : "0") });
+                File.WriteAllLines(SettingsFile, new[] { "lang=" + S.Lang, $"bounds={r.X},{r.Y},{r.Width},{r.Height}", "max=" + (WindowState == FormWindowState.Maximized ? "1" : "0"), "mesh=" + (meshWanted ? "1" : "0") });
             }
             catch { }
+        }
+
+        // ----------------------------------------------------------------------------------------------- nearby (Bluetooth) chat
+        // The page (https://entekhab.net only) and the app speak through chrome.webview: chat events and on/off, nothing
+        // else. The Bluetooth side is Mesh.cs, the same network as the Android app. — Omid Dabbaghchi Mokri
+        Mesh mesh;
+        MeshUpdate meshUpd;
+        bool meshWanted;
+        readonly HashSet<string> meshMine = new HashSet<string>();
+        DateTime meshNoteAt;
+        static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = 1 << 22 };
+
+        static bool FromSite(string src)
+        {
+            return Uri.TryCreate(src ?? "", UriKind.Absolute, out var u) && u.Scheme == Uri.UriSchemeHttps
+                   && u.Host.Equals("entekhab.net", StringComparison.OrdinalIgnoreCase);
+        }
+
+        void MeshFromPage(string m)
+        {
+            if (m.Length > 200_000) return;
+            Dictionary<string, object> o;
+            try { o = Json.Deserialize<Dictionary<string, object>>(m); } catch { return; }
+            if (o == null || !(o.TryGetValue("t", out var tv) && tv is string t)) return;
+            switch (t)
+            {
+                case "hello": ToPage("ekmesh1"); ToPage(MeshState()); break;
+                case "st": ToPage(MeshState()); break;
+                case "on": meshWanted = true; if (MeshTestRoot == null) SaveSettings(); _ = MeshStart(); break;
+                case "off":
+                    meshWanted = false; if (MeshTestRoot == null) SaveSettings();
+                    if (mesh != null) { mesh.Wanted = false; mesh.Stop(); }
+                    ToPage(MeshState()); break;
+                case "pub": if (mesh != null && mesh.Running && o.TryGetValue("d", out var d) && d is string ev && ev.Length < 100_000) mesh.Publish(ev); break;
+                case "kept":
+                    if (mesh != null) foreach (var b in mesh.Core.KeptMessages()) ToPage("{\"t\":\"ev\",\"d\":" + Json.Serialize(Encoding.UTF8.GetString(b)) + "}");
+                    break;
+                case "me":
+                    lock (meshMine)
+                    {
+                        meshMine.Clear();
+                        if (o.TryGetValue("p", out var pv) && pv is object[] arr)
+                            foreach (var x in arr.Take(64)) if (x is string k && Regex.IsMatch(k, "^[0-9a-f]{64}$")) meshMine.Add(k);
+                    }
+                    break;
+                case "settings":
+                    try { Process.Start(new ProcessStartInfo("ms-settings:bluetooth") { UseShellExecute = true }); } catch { }
+                    break;
+                default:
+                    if (t.StartsWith("u") && meshUpd != null) { var r = meshUpd.FromPage(o); if (r != null) ToPage(r); }
+                    break;
+            }
+        }
+
+        async Task MeshStart()
+        {
+            if (mesh == null)
+            {
+                mesh = new Mesh();
+                meshUpd = new MeshUpdate(mesh.Core, dataDir);
+                mesh.LinkUp += meshUpd.LinkUp; mesh.LinkDown += meshUpd.LinkDown; mesh.LinkIdle += meshUpd.Idle; mesh.DataIn += meshUpd.OnData;
+                meshUpd.Changed += () => ToPage(MeshState());
+                var upd = meshUpd;
+                _ = Task.Run(async () => { while (!IsDisposed) { await Task.Delay(3000); try { upd.Tick(); } catch { } } });
+                mesh.EventIn += json => { ToPage("{\"t\":\"ev\",\"d\":" + Json.Serialize(json) + "}"); MeshNote(json); };
+                mesh.StateChanged += () => ToPage(MeshState());
+            }
+            mesh.Wanted = true;
+            ToPage(MeshState());
+            await mesh.Start();
+            ToPage(MeshState());
+        }
+
+        string MeshState()
+        {
+            var m = mesh;
+            return "{\"t\":\"st\",\"v\":1,\"win\":1,\"want\":" + (meshWanted ? "true" : "false")
+                   + ",\"run\":" + (m != null && m.Running ? "true" : "false")
+                   + ",\"n\":" + (m == null ? 0 : m.Neighbours)
+                   + ",\"perm\":true,\"denied\":false,\"loc\":true"
+                   + ",\"hw\":" + (m == null || m.Hardware ? "true" : "false")
+                   + ",\"bt\":" + (m == null || m.RadioOn ? "true" : "false")
+                   + ",\"peri\":" + (m != null && m.Peripheral ? "true" : "false")
+                   + ",\"p\":" + Json.Serialize(m == null ? "" : m.Problem)
+                   + (meshUpd == null ? "" : "," + meshUpd.StateJson())
+                   + "}";
+        }
+
+        void ToPage(string json)
+        {
+            if (IsDisposed) return;
+            if (InvokeRequired) { try { BeginInvoke(new Action(() => ToPage(json))); } catch { } return; }
+            var c = web.CoreWebView2;
+            if (c == null || !FromSite(c.Source)) return;
+            try { c.PostWebMessageAsString(json); } catch { }
+        }
+
+        /// A private message to one of the page's own (public) keys while the window is not in front: one small notice.
+        void MeshNote(string json)
+        {
+            if (!json.Contains("\"kind\":1059")) return;
+            if (InvokeRequired) { try { BeginInvoke(new Action(() => MeshNote(json))); } catch { } return; }
+            if (ContainsFocus && WindowState != FormWindowState.Minimized) return;
+            if (DateTime.UtcNow - meshNoteAt < TimeSpan.FromSeconds(60)) return;
+            var e = MeshEvent.Check(Encoding.UTF8.GetBytes(json), DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+            if (e == null) return;
+            bool forMe;
+            lock (meshMine) forMe = e.Tags.Any(t => t.Count >= 2 && t[0] == "p" && meshMine.Contains(t[1]));
+            if (!forMe) return;
+            meshNoteAt = DateTime.UtcNow;
+            try { tray.ShowBalloonTip(6000, S.Get("meshMsg"), S.Get("meshMsgBody"), ToolTipIcon.Info); } catch { }
+        }
+
+        /// CI: the site folder is served as https://entekhab.net inside this window only; the test page turns the
+        /// nearby chat on through the same bridge as the chat and the report says what the page heard back.
+        async Task MeshTest(CoreWebView2 c)
+        {
+            testing = true;
+            c.SetVirtualHostNameToFolderMapping("entekhab.net", MeshTestRoot, CoreWebView2HostResourceAccessKind.Allow);
+            c.Navigate("https://entekhab.net/tests/mesh-emu/?dev=w");
+            await Task.Delay(25000);
+            string log = "";
+            try { log = Json.Deserialize<string>(await c.ExecuteScriptAsync("document.getElementById('log').textContent")) ?? ""; } catch { }
+            bool ok = log.Contains("load app") && log.Contains("port ok") && log.Contains("st {");
+            try { File.WriteAllText(selftest, Json.Serialize(new Dictionary<string, object> { ["ok"] = ok, ["log"] = log, ["state"] = MeshState() }), new UTF8Encoding(false)); } catch { }
+            ExitCode = ok ? 0 : 1;
+            Close();
         }
 
         // ----------------------------------------------------------------------------------------------- self-test (CI)
