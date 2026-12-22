@@ -754,13 +754,14 @@
     if (view === 'feed') { var fl = $('ch-list'), fy = fl.scrollTop; fl.textContent = ''; fl.classList.remove('ch-avs'); renderFeed(fl); fl.scrollTop = fy; return; }
     var list = $('ch-list'), msgs = view === 'dm' ? (dms[dmPeer] ? dms[dmPeer].msgs : []) : view === 'grp' ? (groups[grpId] ? groups[grpId].msgs : []) : chan.msgs;
     stick = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
+    var wasW = !!list.querySelector('.ch-welcome'), wy = list.scrollTop;
     list.textContent = '';
     if (!msgs.length) {
       list.appendChild(el('p', 'ch-empty', view === 'dm' ? T('dm_empty') : view === 'grp' ? T('g_empty') : cur ? T(cur.room ? 'r_empty' : 'empty') : ''));
       if (view === 'chan' && !cur) {
         var w = $('ch-welcome-t').content.cloneNode(true), ws = w.querySelectorAll('[data-lang]');
         for (var i = 0; i < ws.length; i++) { ws[i].hidden = ws[i].getAttribute('data-lang') !== lang; }
-        list.appendChild(w); wireWelcome(list);
+        list.appendChild(w); wireWelcome(list); list.scrollTop = wasW ? wy : 0; return;   /* the welcome reads from its top */
       }
     }
     var frag = doc.createDocumentFragment(), prev = null, avs = view !== 'dm';
