@@ -11,9 +11,9 @@ adb shell input keyevent 82
 adb shell wm size 720x1520; adb shell wm density 320; sleep 2   # a usual phone: 360 x 760 css pixels
 adb shell dumpsys webviewupdate | grep -i "current webview package" || true
 W=$(adb shell wm size | tail -1 | sed 's/.*: //;s/x.*//'); H=$(adb shell wm size | tail -1 | sed 's/.*x//' | tr -d '\r')
-shot() { adb exec-out screencap -p > /tmp/s.png; convert /tmp/s.png -resize 300x -quality 55 /tmp/s.jpg; echo "SHOT $1 $2 $(base64 -w0 /tmp/s.jpg)"; }
+shot() { timeout 20 adb exec-out screencap -p > /tmp/s.png; convert /tmp/s.png -resize 300x -quality 55 /tmp/s.jpg; echo "SHOT $1 $2 $(base64 -w0 /tmp/s.jpg)"; }
 tapText() {   # tap a node of the WebView whose text is $1; fall back to the given x,y
-  adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml > /tmp/u.xml 2>/dev/null
+  : > /tmp/u.xml; timeout 20 adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1 && timeout 10 adb shell cat /sdcard/u.xml > /tmp/u.xml 2>/dev/null
   local b; b=$(python3 - "$1" <<'PY'
 import re, sys
 t = sys.argv[1]; s = open('/tmp/u.xml', encoding='utf-8', errors='ignore').read()
@@ -32,7 +32,7 @@ PY
 for v in old new; do
   port=8001; [ $v = new ] && port=8000
   adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null
-  adb shell am start -W -a android.intent.action.VIEW -d "http://10.0.2.2:$port/" -n $PKG/.MainActivity >/dev/null
+  timeout 40 adb shell am start -W -a android.intent.action.VIEW -d "http://10.0.2.2:$port/" -n $PKG/.MainActivity >/dev/null
   sleep 25; shot $v home
   tapText "همه" $((W * 135 / 1000)) $((H - 96 - 84))
   sleep 0.4; shot $v menu-0.4s
@@ -41,7 +41,7 @@ for v in old new; do
   adb shell input swipe $((W / 2)) $((H * 6 / 10)) $((W / 2)) $((H * 4 / 10)) 300; sleep 1; shot $v menu-scrolled
   tapText "امنیت گوشی" $((W * 7 / 10)) $((H * 3 / 10)); sleep 1.5; shot $v menu-group
   adb shell input keyevent 4; sleep 2; shot $v menu-closed
-  adb shell am start -W -a android.intent.action.VIEW -d "http://10.0.2.2:$port/chat/" -n $PKG/.MainActivity >/dev/null
+  timeout 40 adb shell am start -W -a android.intent.action.VIEW -d "http://10.0.2.2:$port/chat/" -n $PKG/.MainActivity >/dev/null
   sleep 20; shot $v chat
 done
 adb logcat -d -s chromium:E | tail -40
