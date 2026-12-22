@@ -1128,7 +1128,7 @@
     var wasW = !!list.querySelector('.ch-welcome'), wy = list.scrollTop;
     list.textContent = '';
     if (!msgs.length) {
-      list.appendChild(el('p', 'ch-empty', view === 'dm' ? T('dm_empty') : view === 'grp' ? T('g_empty') : cur ? T(cur.room ? 'r_empty' : 'empty') : ''));
+      if (!(view === 'chan' && cur && cur.near)) { list.appendChild(el('p', 'ch-empty', view === 'dm' ? T('dm_empty') : view === 'grp' ? T('g_empty') : cur ? T(cur.room ? 'r_empty' : 'empty') : '')); }
       if (view === 'chan' && !cur) {
         var w = $('ch-welcome-t').content.cloneNode(true), ws = w.querySelectorAll('[data-lang]');
         for (var i = 0; i < ws.length; i++) { ws[i].hidden = ws[i].getAttribute('data-lang') !== lang; }
