@@ -13,10 +13,12 @@ img{height:120px;width:auto}h1{font-size:1.3rem;margin:18px 0 6px}p{color:#9a9a9
 (function(){var L=(function(){try{return localStorage.getItem("ck_lang")||"fa"}catch(e){return"fa"}})(),k=L==="ckb"?1:L==="en"?2:0;
 var N={"/":["خانه","سەرەکی","Home"],"/today/":["امروز در بازار","ئەمڕۆ لە بازاڕ","Today in the market"],"/me/":["فضای من","بۆشاییی من","My space"],"/indicators/":["اندیکاتورها","ئیندیکاتۆرەکان","Indicators"],"/encyclopedia/":["دانشنامه","زانستنامە","Encyclopedia"],"/glossary/":["واژه‌نامه","فەرهەنگ","Glossary"],"/coins/":["رمزارزها","دراوەکان","Coins"],"/chat/":["چت انتخاب","چاتی ئەنتخاب","Entekhab Chat"],"/market/":["بازار زنده","بازاڕی زیندوو","Live market"],"/terminal/":["ترمینال","تێرمیناڵ","Terminal"]};
 if(k){document.getElementById("sh").textContent=["","پەڕە پاشەکەوتکراوەکان کە ئێستا دەکرێنەوە","Saved pages you can open now"][k]}
+[].forEach.call(document.querySelectorAll("#sv a"),function(a){var p=a.getAttribute("href");if(N[p])a.textContent=N[p][k]});
 if(!window.caches)return;
 caches.open("ek-v1-pages").then(function(c){return c.keys()}).then(function(ks){var box=document.getElementById("sv"),seen={},n=0,f=document.createDocumentFragment();
 ks.forEach(function(r){var u=new URL(r.url);if(u.origin!==location.origin||seen[u.pathname]||!N[u.pathname])return;seen[u.pathname]=1;var a=document.createElement("a");a.href=u.pathname;a.textContent=N[u.pathname][k];f.appendChild(a);n++});
 if(n){box.textContent="";box.appendChild(f)}}).catch(function(){});
+[].forEach.call(document.querySelectorAll("#sv a"),function(a){var p=a.getAttribute("href");if(N[p])a.textContent=N[p][k]});
 caches.match(location.origin+"/data/ticker.json").then(function(r){return r?r.json():null}).then(function(j){var t=j&&Date.parse(j.t);if(!(t>0))return;
 var loc=["fa-IR","ckb-IQ","en-GB"][k],s;try{s=new Date(t).toLocaleString(loc,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){s=new Date(t).toISOString().slice(0,16).replace("T"," ")}
 document.getElementById("lp").textContent=["آخرین قیمت دریافت‌شده: ","دوایین نرخی وەرگیراو: ","Last prices received: "][k]+s}).catch(function(){});})();</script>
