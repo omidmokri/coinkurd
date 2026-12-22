@@ -467,9 +467,21 @@
     if (!obxQueued(e.id)) { outbox.push({ e: e, u: urls.slice(0, 12), t: Date.now() }); if (outbox.length > 100) { outbox.shift(); } obxSave(); }
     pool.publish(e, urls, function (u, ok) { if (ok) { obxDone(e.id); } });
   }
+  /* relays drop a public channel message (a short-lived kind) that is more than a minute old, so one that waited is
+     signed again with the time it really goes out; private and group messages are kept by relays and go as they are */
+  function tagOf(e, k) { for (var i = 0; i < e.tags.length; i++) { if (e.tags[i][0] === k) { return e.tags[i][1]; } } return null; }
+  function obxFresh(o) {
+    var e = o.e; if (e.kind !== 20000 || Date.now() / 1000 - e.created_at < 20) { return; }
+    var gh = tagOf(e, 'g'); if (!gh || !/^[0-9a-z]{1,12}$/.test(gh)) { return; }
+    var me = idFor(gh); if (me.pub !== e.pubkey) { return; }
+    var n = C.geoMessage(e.content, gh, me.sk, tagOf(e, 'n'), tagOf(e, 't') === 'teleport');
+    var it = pend[e.id]; if (it) { delete pend[e.id]; pend[n.id] = it; it.id = n.id; it.at = n.created_at; }
+    if (chan && chan.seen) { chan.seen[n.id] = 1; }
+    o.e = n;
+  }
   function obxFlush() {
-    outbox = outbox.filter(obxKeep); obxSave();
-    outbox.slice().forEach(function (o) { pool.publish(o.e, o.u, function (u, ok) { if (ok) { obxDone(o.e.id); } }); });
+    outbox = outbox.filter(obxKeep); outbox.forEach(obxFresh); obxSave();
+    outbox.slice().forEach(function (o) { var id = o.e.id; pool.publish(o.e, o.u, function (u, ok) { if (ok) { obxDone(id); } }); });
   }
   function track(item, e, urls) {
     pend[e.id] = item;
