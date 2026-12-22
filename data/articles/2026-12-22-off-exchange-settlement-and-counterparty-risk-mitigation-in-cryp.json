@@ -1,0 +1,718 @@
+{
+ "slug": "2026-12-22-off-exchange-settlement-and-counterparty-risk-mitigation-in-cryp",
+ "date": "2026-12-22",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-22T12:48:43+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH",
+  "SOL"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-21",
+   "close": 45047.52,
+   "chg_1d": -3.0,
+   "chg_1w": -1.51,
+   "chg_1m": -25.19,
+   "chg_1y": -49.19,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-21",
+   "close": 1487.46,
+   "chg_1d": -3.51,
+   "chg_1w": 7.43,
+   "chg_1m": -11.76,
+   "chg_1y": -50.45,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  },
+  {
+   "id": "SOL",
+   "name": "Solana",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-21",
+   "close": 58.03,
+   "chg_1d": -2.47,
+   "chg_1w": 3.85,
+   "chg_1m": -17.47,
+   "chg_1y": -53.96,
+   "source": "Binance SOLUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/SOL_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   [
+    [
+     3,
+     4
+    ],
+    [
+     3
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     6,
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     1
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     3
+    ],
+    [
+     13
+    ],
+    [
+     4
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "evidence",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    7
+   ],
+   [
+    3
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "45047.52 ÷ (1 - 25.19 ÷ 100)",
+      "result": "60215.91",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 80 ÷ 100",
+      "result": "80000",
+      "given": {
+       "hypothetical account balance (USD)": 100000.0,
+       "mirroring allocation limit (%)": 80.0
+      }
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Off-Exchange Settlement and Counterparty Risk Mitigation in Crypto Microstructure",
+   "dek": "Learn how off-exchange custody mitigates exchange credit risk, shapes order-book liquidity, and alters cross-venue arbitrage efficiency during severe market drawdowns.",
+   "sections": [
+    {
+     "h": "The Institutional Imperative: Eliminating Centralized Exchange Custody Risk",
+     "t": [
+      "Bitcoin closed at 45047.52 after experiencing a monthly drop of 25.19 percent.",
+      "For instance, exchange Bitget announced an omnibus custody integration with Copper. Under traditional exchange deposit models, traders must transfer full collateral to exchange wallets prior to execution. Off-exchange settlement structures reduce concentration risk by allowing a firm to trade on an exchange against eligible collateral held elsewhere."
+     ]
+    },
+    {
+     "h": "Architecture of Off-Exchange Settlement: Collateral Mirroring and Tri-Party Custody",
+     "t": [
+      "Off-exchange settlement allows institutional market participants to execute trades on a centralized exchange while storing their underlying collateral with an independent third-party custodian or within a designated collateral account. In institutional finance, a custodial account is defined as an account established for the benefit of a beneficiary and managed by a custodian who holds a fiduciary obligation.",
+      "The core operational mechanics of off-exchange settlement rely on collateral mirroring. The client deposits assets with an independent custodian and allocates a specific portion of those assets to back trading at a designated exchange. The exchange recognizes the eligible balance and records a corresponding trading limit. Although the exchange executes trades, the underlying collateral remains off-exchange until a separate process settles what the parties owe each other.",
+      "From a clearing perspective, distributed ledger technology utilizes peer-to-peer networking, cryptographic protocols, and distributed data storage to transform payment, clearing, and settlement processes across financial markets, changing how the storage, recordkeeping, and transfer of digital assets is done."
+     ]
+    },
+    {
+     "h": "Microstructure Effects: Order-Book Liquidity, Spreads, and Arbitrage Frictions",
+     "t": [
+      "Market microstructure research examines the ways in which the working processes of a market affect determinants of transaction costs, prices, quotes, volume, and trading behavior. Tax filings disclosed that Binance generated 3 billion dollars in pretax profit for 2025 through its Irish companies, with its Irish companies reporting 2.8 billion euros in profit before tax. Furthermore, in December 2025, Binance processed more than six dollars in spot volume for every dollar processed by Coinbase among top spot exchanges.",
+      "While blockchain-based settlement offers faster and more flexible settlement, block size and time constraints create friction through transaction fees, though net efficiency gains ranged from 1 to 4 basis points in asset markets.",
+      "Research on credit spreads showed that credit risk differentials and market frictions create persistent yield spreads between cross-currency swap rates and risk-free benchmarks."
+     ]
+    },
+    {
+     "h": "What the Research Says: Counterparty Risk Premia and Clearinghouse Stability",
+     "t": [
+      "A study analyzed central counterparty default resources, emphasizing that loss allocation mechanisms directly shape participant risk management incentives. The study highlighted that central clearing mechanisms must account for interconnectedness through common members when evaluating default waterfalls and loss allocation rules.",
+      "Authors reviewing systemic risk literature highlighted a persistent divide between granular microeconomic data analysis and broad market indicators.",
+      "Research on banking deregulation showed that removing restrictions on intrastate branching intensified bank competition and tightened the distribution of income by boosting incomes in the lower part of the income distribution."
+     ]
+    },
+    {
+     "h": "Worked Example: Evaluating Execution Drag and Capital Costs on BTC Off-Exchange Arbitrage",
+     "t": [
+      "To evaluate the financial impact of off-exchange settlement during market drawdowns, consider Bitcoin's price trajectory. Bitcoin's daily close reached 45047.52 after a monthly decline of 25.19 percent.",
+      "Assume an institutional trading desk manages a hypothetical account balance of 100000 USD stored with a tri-party custodian. The custodian enforces a mirroring allocation limit of 80 percent of total collateral to trade on the exchange order book. Multiplying 100000 USD by 80 percent yields an effective exchange trading line of 80000 USD.",
+      "If the spread on an exchange is narrower than the settlement friction cost, off-exchange execution drag will erode arbitrage profit margins."
+     ]
+    },
+    {
+     "h": "Key Execution Risks and Common Pitfalls in Custodial Segregation Setup",
+     "t": [
+      "While off-exchange settlement reduces exchange insolvency exposure, it introduces specialized operational and market risks that trading desks must actively manage.",
+      "Off-exchange credit limits rely on periodic settlement cycles where a client allocates assets with a custodian to back trading at a venue, and the exchange recognizes the eligible balance as a corresponding trading limit.",
+      "Infrastructure Wind-Down and Bridge Vulnerabilities: Infrastructure failures in connected layer-2 networks or bridging mechanisms can lock capital. For instance, the Eclipse Foundation announced a phased wind-down of the Eclipse Mainnet (an Ethereum layer-2 using the Solana Virtual Machine), requiring users to initiate Ether bridge withdrawals by February 15 before the network halts transaction processing on March 31. Relying on complex cross-chain bridges for off-exchange collateral transfers exposes desks to protocol termination risks.",
+      "Storing collateral with a custodian transfers counterparty risk from the exchange to the custodian, who holds a fiduciary obligation to the beneficiary.",
+      "Never assume off-exchange credit lines operate identically to direct exchange collateral. Always test custodial API integration during low-volatility periods to measure true mirror update latency before deploying capital into fast-moving order books."
+     ]
+    }
+   ],
+   "checklist": [
+    "Verify third-party custodian fiduciary terms and legal account segregation structures before allocating funds.",
+    "Monitor mirror credit line refresh rates during periods of heightened order-book volatility.",
+    "Calculate per-trade settlement drag in basis points and compare against cross-venue bid-ask spreads.",
+    "Maintain an emergency liquid collateral buffer outside tri-party mirroring accounts to meet margin calls.",
+    "Track protocol lifecycle announcements for layer-2 settlement networks and bridge infrastructure."
+   ],
+   "mistakes": [
+    "Treating mirrored credit limits as instant exchange balances, leading to unexpected liquidations during fast market drawdowns.",
+    "Overlooking tri-party settlement friction fees when running high-frequency cross-venue arbitrage strategies.",
+    "Neglecting custodian concentration risk by placing all off-exchange collateral with a single custodian entity.",
+    "Ignoring bridge deadlines and network wind-down timelines when moving collateral across layer-2 settlement rails."
+   ],
+   "terms": [
+    [
+     "Off-Exchange Settlement",
+     "A structure allowing a firm to trade on an exchange against eligible collateral it holds with a third-party custodian."
+    ],
+    [
+     "Custodial Account",
+     "A financial account set up for the benefit of a beneficiary, administered by a person with a fiduciary obligation."
+    ],
+    [
+     "Market Microstructure",
+     "The branch of finance concerned with the details of how exchange occurs in markets, including how working processes affect transaction costs, prices, quotes, volume, and trading behavior."
+    ],
+    [
+     "Collateral Mirroring",
+     "The process where an exchange recognizes an eligible off-exchange balance allocated by a client and records a corresponding trading limit."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "تسویه خارج از صرافی و کاهش ریسک طرف مقابل در ریزساختار کریپتو",
+   "dek": "بیاموزید که چگونه امانت‌داری (Custody) خارج از صرافی، ریسک اعتباری صرافی را کاهش داده، به نقدشوندگی دفتر سفارشات (Order Book) شکل می‌دهد و کارایی آربیتراژ بین‌صرافی را در هنگام افت‌های شدید بازار تغییر می‌دهد.",
+   "sections": [
+    {
+     "h": "ضرورت نهادی: حذف ریسک امانت‌داری در صرافی‌های متمرکز",
+     "t": [
+      "قیمت بسته شدن Bitcoin پس از تجربه افت ماهانه 25.19 درصدی، به 45047.52 رسید.",
+      "به عنوان مثال، صرافی Bitget ادغام امانت‌داری تجمیعی خود را با Copper اعلام کرد. تحت مدل‌های سنتی واریز به صرافی، معامله‌گران باید پیش از اجرا، تمام وثیقه خود را به کیف‌پول‌های صرافی منتقل کنند. ساختارهای تسویه خارج از صرافی با اجازه دادن به شرکت‌ها برای معامله در صرافی در برابر وثیقه واجد شرایطی که در جای دیگری نگهداری می‌شود، ریسک تمرکز را کاهش می‌دهند."
+     ]
+    },
+    {
+     "h": "معماری تسویه خارج از صرافی: آینه‌سازی وثیقه و امانت‌داری سه جانبه",
+     "t": [
+      "تسویه خارج از صرافی به فعالان نهادی بازار اجازه می‌دهد تا ضمن نگهداری دارایی‌های وثیقه‌ای خود نزد یک امین (Custodian) ثالث مستقل یا در یک حساب وثیقه مشخص، معاملات را در صرافی متمرکز اجرا کنند. در مالیه نهادی، حساب امانت‌داری (Custodial Account) به عنوان حسابی تعریف می‌شود که به نفع یک ذینفع ایجاد شده و توسط امینی مدیریت می‌شود که دارای تعهد فیدوسیاری (تعهد امانت‌داری قانونی) است.",
+      "مکانیسم عملیاتی اصلی تسویه خارج از صرافی بر آینه‌سازی وثیقه (Collateral Mirroring) متکی است. مشتری دارایی‌ها را نزد یک امین مستقل سپرده‌گذاری می‌کند و بخش مشخصی از آن دارایی‌ها را برای پشتیبانی از معامله در یک صرافی تعیین‌شده اختصاص می‌دهد. صرافی موجودی واجد شرایط را شناسایی کرده و سقف اعتباری معاملاتی معادلی را ثبت می‌کند. اگرچه صرافی معاملات را اجرا می‌کند، اما وثیقه اصلی تا زمانی که فرایند مجزایی تعهدات طرفین را تسویه کند، خارج از صرافی باقی می‌ماند.",
+      "از منظر پایاپای، فناوری دفتر کل توزیع‌شده با استفاده از شبکه‌های همتا‌به‌همتا، پروتکل‌های رمزنقاری و ذخیره‌سازی توزیع‌شده داده‌ها، فرایندهای پرداخت، پایاپای و تسویه را در سراسر بازارهای مالی تحول می‌بخشد و نحوه ذخیره‌سازی، ثبت و انتقال دارایی‌های دیجیتال را تغییر می‌دهد."
+     ]
+    },
+    {
+     "h": "تأثیرات ریزساختار: نقدشوندگی دفتر سفارشات، اسپردها و اصطکاک‌های آربیتراژ",
+     "t": [
+      "تحقیقات ریزساختار بازار (Market Microstructure) روش‌هایی را بررسی می‌کند که در آن فرایندهای اجرایی بازار بر تعیین‌کننده‌های هزینه‌های معاملاتی، قیمت‌ها، مظنه‌ها، حجم و رفتار معاملاتی تأثیر می‌گذارند. اظهارنامه‌های مالیاتی افشا کردند که Binance از طریق شرکت‌های ایرلندی خود 3 میلیارد دلار سود قبل از مالیات برای سال 2025 تولید کرده است، به طوری که شرکت‌های ایرلندی آن 2.8 میلیارد یورو سود قبل از مالیات گزارش کرده‌اند. علاوه بر این، در دسامبر 2025، Binance به ازای هر یک دلار حجم معامله‌شده در Coinbase میان صرافی‌های اسپات برتر، بیش از شش دلار حجم معاملات اسپات پردازش کرده است.",
+      "در حالی که تسویه مبتنی بر بلاکچین امکان تسویه سریع‌تر و انعطاف‌پذیرتر را فراهم می‌کند، محدودیت‌های اندازه و زمان بلاک باعث ایجاد اصطکاک از طریق کارمزدهای معاملاتی می‌شوند، اگرچه افزایش کارایی خالص در بازارهای دارایی بین 1 تا 4 نقطه پایه (Basis Points) بوده است.",
+      "تحقیقات بر روی اسپردهای اعتباری نشان داد که تفاوت‌های ریسک اعتباری و اصطکاک‌های بازار، اسپردهای بازدهی پایدار بین نرخ‌های سواپ ارزهای مختلف و شاخص‌های بدون ریسک ایجاد می‌کنند."
+     ]
+    },
+    {
+     "h": "آنچه تحقیقات می‌گوید: پریمیوم ریسک طرف مقابل و ثبات اتاق پایاپای",
+     "t": [
+      "یک مطالعه منابع نکول اتاق پایاپای مرکزی را تحلیل کرد و تأکید نمود که مکانیسم‌های تخصیص زیان مستقیماً انگیزه‌های مدیریت ریسک شرکت‌کنندگان را شکل می‌دهند. این مطالعه خاطرنشان کرد که مکانیسم‌های پایاپای مرکزی هنگام ارزیابی آبشارهای نکول (Default Waterfalls) و قواعد تخصیص زیان، باید وابستگی‌های متقابل از طریق اعضای مشترک را لحاظ کنند.",
+      "نویسندگانی که ادبیات ریسک سیستماتیک را مرور می‌کنند، بر شکاف مداوم بین تحلیل داده‌های ریزاقتصادی جزئی و شاخص‌های کلان بازار تأکید کردند.",
+      "تحقیقات در مورد مقررات‌زدایی بانکی نشان داد که رفع محدودیت‌های شعبه‌دهی درون‌ایالتی، رقابت بانکی را تشدید کرده و با افزایش درآمدها در بخش‌های پایین‌تر توزیع درآمد، توزیع درآمد را عادلانه‌تر کرده است."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: ارزیابی افت اجرا و هزینه‌های سرمایه‌ای در آربیتراژ خارج از صرافی BTC",
+     "t": [
+      "برای ارزیابی تأثیر مالی تسویه خارج از صرافی در طول افت‌های بازار، روند قیمت Bitcoin را در نظر بگیرید. قیمت بسته شدن روزانه Bitcoin پس از کاهش ماهانه 25.19 درصدی به 45047.52 رسید.",
+      "فرض کنید یک میز معاملاتی نهادی، موجودی حساب فرضاً 100000 USD را که نزد یک امین سه جانبه نگهداری می‌شود، مدیریت می‌کند. امین، سقف تخصیص آینه‌ای 80 درصد از کل وثیقه را برای معامله در دفتر سفارشات صرافی اعمال می‌کند. ضرب 100000 USD در 80 درصد، خط اعتباری معاملاتی موثر 80000 USD را در صرافی به دست می‌دهد.",
+      "اگر اسپرد در یک صرافی باریک‌تر از هزینه اصطکاک تسویه باشد، افت اجرای خارج از صرافی حاشیه سود آربیتراژ را از بین خواهد برد."
+     ]
+    },
+    {
+     "h": "ریسک‌های کلیدی اجرا و اشتباهات رایج در ساختار جداسازی امانت‌داری",
+     "t": [
+      "اگرچه تسویه خارج از صرافی میزان مواجهه با ورشکستگی صرافی را کاهش می‌دهد، اما ریسک‌های عملیاتی و بازاری تخصصی را معرفی می‌کند که میزهای معاملاتی باید به طور فعال آن‌ها را مدیریت کنند.",
+      "سقف‌های اعتباری خارج از صرافی بر دوره‌های تسویه دوره‌ای متکی هستند که در آن مشتری دارایی‌هایی را نزد یک امین برای پشتیبانی از معامله در یک پلتفرم اختصاص می‌دهد و صرافی موجودی واجد شرایط را به عنوان سقف اعتباری معاملاتی معادل شناسایی می‌کند.",
+      "توقف زیرساخت‌ها و آسیب‌پذیری‌های پل‌ها (Bridges): خرابی زیرساخت‌ها در شبکه‌های لایه-2 متصل یا مکانیسم‌های جابجایی (Bridge) می‌تواند سرمایه را قفل کند. به عنوان مثال، Eclipse Foundation توقف فازبندی‌شده شبکه اصلی Eclipse (یک لایه-2 Ethereum که از ماشین مجازی Solana استفاده می‌کند) را اعلام کرد و از کاربران خواست تا قبل از متوقف شدن پردازش تراکنش‌ها در 31 مارس، برداشت‌های پل Ether را تا 15 فوریه آغاز کنند. اتکا به پل‌های پیچیده بین‌زنجیره‌ای برای انتقال وثیقه خارج از صرافی، میزهای معاملاتی را در معرض ریسک‌های پایان فعالیت پروتکل قرار می‌دهد.",
+      "ذخیره وثیقه نزد یک امین، ریسک طرف مقابل را از صرافی به امین منتقل می‌کند که دارای تعهد فیدوسیاری نسبت به ذینفع است.",
+      "هرگز فرض نکنید خطوط اعتباری خارج از صرافی دقیقاً مانند وثیقه مستقیم صرافی عمل می‌کنند. همیشه اتصال API امانت‌داری را در دوره‌های نوسان پایین آزمایش کنید تا تاخیر واقعی به‌روزرسانی آینه‌ای را قبل از تخصیص سرمایه به دفاتر سفارشات سریع اندازه‌گیری کنید."
+     ]
+    }
+   ],
+   "checklist": [
+    "شرایط فیدوسیاری امین ثالث و ساختارهای قانونی جداسازی حساب را قبل از تخصیص منابع بررسی کنید.",
+    "نرخ به‌روزرسانی خط اعتباری آینه‌ای را در دوره‌های افزایش نوسان دفتر سفارشات پایش کنید.",
+    "افت تسویه به ازای هر معامله را بر حسب نقطه پایه محاسبه کرده و با اسپردهای پیشنهادی خرید و فروش (Bid-Ask Spreads) بین صرافی‌ها مقایسه کنید.",
+    "یک بافر وثیقه نقد اضطراری خارج از حساب‌های آینه‌ای سه‌جانبه برای پاسخگویی به فراخوان‌های مارجین (Margin Calls) حفظ کنید.",
+    "اطلاعیه‌های چرخه حیات پروتکل را برای شبکه‌های تسویه لایه-2 و زیرساخت‌های پل دنبال کنید."
+   ],
+   "mistakes": [
+    "در نظر گرفتن سقف‌های اعتباری آینه‌ای به عنوان موجودی لحظه‌ای صرافی، که منجر به کال مارجین و لیکویید شدن‌های غیرمنتظره در هنگام افت‌های سریع بازار می‌شود.",
+    "نادیده گرفتن هزینه‌های اصطکاک تسویه سه‌جانبه هنگام اجرای استراتژی‌های آربیتراژ فرکانس بالا بین صرافی‌ها.",
+    "غفلت از ریسک تمرکز امین با قرار دادن تمام وثیقه‌های خارج از صرافی نزد یک نهاد امین واحد.",
+    "بی‌توجهی به مهلت‌های زمانی پل‌ها و جدول‌های زمانی توقف شبکه هنگام جابجایی وثیقه در بسترهای تسویه لایه-2."
+   ],
+   "terms": [
+    [
+     "Off-Exchange Settlement",
+     "ساختاری که به یک شرکت اجازه می‌دهد در برابر وثیقه واجد شرایطی که نزد یک امین ثالث نگهداری می‌کند، در صرافی معامله کند."
+    ],
+    [
+     "Custodial Account",
+     "حساب مالی ایجاد شده به نفع یک ذینفع که توسط شخص دارای تعهد فیدوسیاری اداره می‌شود."
+    ],
+    [
+     "Market Microstructure",
+     "شاخه ای از دانش مالی که به جزئیات نحوه انجام مبادلات در بازارها می‌پردازد، از جمله اینکه چگونه فرایندهای اجرایی بر هزینه‌های معاملاتی، قیمت‌ها، مظنه‌ها، حجم و رفتار معاملاتی تأثیر می‌گذارند."
+    ],
+    [
+     "Collateral Mirroring",
+     "فرایندی که در آن صرافی موجودی واجد شرایط خارج از صرافی تخصیص‌یافته توسط مشتری را شناسایی کرده و سقف اعتباری معاملاتی معادلی را ثبت می‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "یەکلاییکردنەوەی دەرەوەی بۆرسە و کەمکردنەوەی مەترسیی لایەنی بەرامبەر لە مایکرۆستڕەکچەری کرپتۆدا",
+   "dek": "فێربە کە چۆن دڵنیاییی دەرەوەی بۆرسە مەترسیی ئیعتیباریی بۆرسە کەمدەکاتەوە، شێوە بە نەقدینەیی ئۆردەر بووک دەبەخشێت، و کاراییی ئاربی تڕاژی نێوان پلاتفۆڕمەکان لە کاتی دابەزینی توندی بازاردا دەگۆڕێت.",
+   "sections": [
+    {
+     "h": "پێویستیی دامەزراوەیی: نەهێشتنی مەترسیی دڵنیاییی بۆرسەی ناوەندی",
+     "t": [
+      "Bitcoin لە 45047.52 داخرا دوای ئەوەی تووشی دابەزینی مانگانەی 25.19 بەشە سەد بوو.",
+      "بۆ نموونە، بۆرسەی Bitget ئینتیگرەیشنی دڵنیاییی بەکۆمەڵی لەگەڵ Copper ڕاگەیاند. لەژێر مۆدێلە نەریتییەکانی سپاردنی بۆرسەدا، دەبێت بازرگانان پێش ئەنجامدان تەواوی کۆلاتێڕاڵ بۆ وەالێتەکانی بۆرسە بگواستنەوە. پێکهاتەکانی یەکلاییکردنەوەی دەرەوەی بۆرسە مەترسیی چڕبوونەوە کەمدەکەنەوە بە ڕێگەدان بە کۆمپانیایەک بۆ بازرگانیکردن لە بۆرسەیەکدا بەرامبەر کۆلاتێڕالی شایستە کە لە شوێنێکی تردا هەڵگیراوە."
+     ]
+    },
+    {
+     "h": "ئەندازیاریی یەکلاییکردنەوەی دەرەوەی بۆرسە: ئاوێنەکردنی کۆلاتێڕاڵ و دڵنیاییی سێیەمی سەربەخۆ",
+     "t": [
+      "یەکلاییکردنەوەی دەرەوەی بۆرسە ڕێگە بە بەشداربووانی دامەزراوەییی بازار دەدات بازرگانییەکان لە بۆرسەیەکی ناوەندیدا ئەنجام بدەن لە کاتێکدا کۆلاتێڕالی بنەڕەتییان لەلای دڵنیاکەرەوەیەکی سێیەمی سەربەخۆ یان لەناو هەژمارێکی دیاریکراوی کۆلاتێڕالدا دەپارێزن. لە داراییی دامەزراوەییدا، هەژماری دڵنیایی پێناسە دەکرێت وەکو هەژمارێک کە بۆ بەرژەوەندیی موستەفیدێک دامەزرێندراوە و لەلایەن دڵنیاکەرەوەیەکەوە بەڕێوەدەبرێت کە خاوەنی پابەندبوونی ئامانەتکارییە.",
+      "میوانیکی کارپێکردنی سەرەکیی یەکلاییکردنەوەی دەرەوەی بۆرسە پشت بە ئاوێنەکردنی کۆلاتێڕاڵ دەبەستێت. ڕاژەخواز دارایییەکان لەلای دڵنیاکەرەوەیەکی سەربەخۆ دەسپێرێت و بەشێکی دیاریکراو لەو دارایییانە تەرخان دەکات بۆ پشتیوانیکردنی بازرگانیکردن لە بۆرسەیەکی دیاریکراودا. بۆرسەکە هاوسەنگیی شایستە دەناسێت و سنووری بازرگانیی هاوتا تۆمار دەکات. ئەگەرچی بۆرسەکە بازرگانییەکان ئەنجام دەدات، کۆلاتێڕالی بنەڕەتی لە دەرەوەی بۆرسە دەمێنێتەوە تا پرۆسەیەکی سەربەخۆ ئەوەی لایەنەکان قەرزاری یەکن یەکلا دەکاتەوە.",
+      "لە ڕوانگەی پاشپڵکدنەوە (clearing)، تەکنیكی دەفتەری دابەشکراو تۆڕی هاوتەمەن بۆ هاوتەمەن، پرو تۆکۆڵە کرپتۆگرافییەکان، و کۆگای داتای دابەشکراو بەکاردێنێت بۆ گۆڕینی پرۆسەکانی پەردەخت، پاشپڵکدنەوە، و یەکلاییکردنەوە لە سەرانسەری بازارە دارایییەکاندا، کە چۆنیەتیی کۆگاکردن، تۆمارکردن، و گواستنەوەی دارایییە دیجیتاڵییەکان دەگۆڕێت."
+     ]
+    },
+    {
+     "h": "کاریگەرییەکانی مایکرۆستڕەکچەر: نەقدینەیی ئۆردەر بووک، سپڕێدەکان، و لێکخشتنی ئاربی تڕاژ",
+     "t": [
+      "توێژینەوەی مایکرۆستڕەکچەری بازار پشکنین بۆ ئەو ڕێگایانە دەکات کە پرۆسەکانی کارکردنی بازار کاریگەری لەسەر دیاریکەرەکانی تێچووی مامەڵە، نرخەکان، کوۆتەکان، قەبارە، و ڕەفتاری بازرگانیکردن دادەنێن. ڕاپۆرتە باجەیییەکان دەریانخست کە Binance بڕی 3 ملیار دۆلاری لە قازانجی پێش باج بۆ ساڵی 2025 لە ڕێگەی کۆمپانیا ئیرلەندییەکانییەوە پەیدا کردووە، کە کۆمپانیا ئیرلەندییەکانی 2.8 ملیار یۆرۆ قازانجی پێش باجیان ڕاگەیاندووە. سەرەڕای ئەوەش، لە دیسەمبەری 2025دا، Binance زیاتر لە شەش دۆلار لە قەبارەی سپۆتدا پرۆسەس کردووە بۆ هەر دۆلارێک کە لەلایەن Coinbase پرۆسەس کراوە لە نێوان بۆرسە سەرەکییەکانی سپۆتدا.",
+      "لە کاتێکدا یەکلاییکردنەوەی سەر بە بلۆکچێن یەکلاییکردنەوەی خێراتر و نەرمتر پێشکەش دەکات، ئاستەنگەکانی قەبارەی بلۆک و کات لێکخشتن لە ڕێگەی تێچووی مامەڵەکانەوە دروست دەکەن، ئەگەرچی دەستکەوتە پاکەکانی کارایی لە 1 تا 4 بەشە خاڵ بوون لە بازارەکانی دارایی دا.",
+      "توێژینەوە لەسەر سپڕێدەکانی ئیعتیبار دەریخست کە جیاوازییەکانی مەترسیی ئیعتیبار و لێکخشتنەکانی بازار سپڕێدی بەردەوامی تەسلیمکراو لە نێوان ڕێژەکانی سۆواپی فرە-دراو و پێوەرە بێ-مەترسییەکاندا دروست دەکەن."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەڵێن: پاداشتی مەترسیی لایەنی بەرامبەر و سەقامگیریی خانەی پاشپڵکدنەوە",
+     "t": [
+      "توێژینەوەیەک شیکاری بۆ سەرچاوەکانی ناپەرداختکردنی لایەنی بەرامبەری ناوەندی کرد، و جەختی لەوە کردەوە کە میوانیکەکانی دابەشکردنی زیان بە ڕاستەوخۆ هاندەرەکانی بەڕێوەبردنی مەترسیی بەشداربووان شێوە پێدەبخشن. توێژینەوەکە تیشکی خستە سەر ئەوەی کە میوانیکەکانی پاشپڵکدنەوەی ناوەندی دەبێت لە کاتی هەڵسەنگاندنی شەلالی ناپەرداختکردن و یاساکانی دابەشکردنی زیاندا ڕەچاوی بەستراوەییی متقابل لە ڕێگەی ئەندامە هاوبەشەکانەوە بکەن.",
+      "نووسەرانی پێداچوونەوەی ئەدەبیاتی مەترسیی سیستەمی تیشکیان خستە سەر جیاوازییەکی بەردەوام لە نێوان شیکاریی داتای مایکرۆئابووریی ورد و پێوەرە فراوانەکانی بازاردا.",
+      "توێژینەوە لەسەر نەهێشتنی ڕێگرییە یاساییەکانی بانکگەری دەریخست کە لادانی سنووردارکردنەکانی سەر لقی ناوخۆی پارێزگاکان کێبڕکێی بانکی چڕتر کردەوە و دابەشکردنی داهاتی توندتر کرد بە بەرزکردنەوەی داهاتەکان لە بەشە نزمەکەی دابەشکردنی داهاتدا."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەسکراو: هەڵسەنگاندنی هێواشبوونی ئەنجامدان و تێچووی سەرمایە لەسەر ئاربی تڕاژی BTCی دەرەوەی بۆرسە",
+     "t": [
+      "بۆ هەڵسەنگاندنی کاریگەریی داراییی یەکلاییکردنەوەی دەرەوەی بۆرسە لە کاتی دابەزینەکانی بازاردا، ئاڕاستەی نرخی Bitcoin بەرچاو بگرە. داخستنی ڕۆژانەی Bitcoin گەیشتە 45047.52 دوای دابەزینی مانگانەی 25.19 بەشە سەد.",
+      "وا دابنێ مێزی بازرگانیی دامەزراوەیی بەڕێوەبردنی هاوسەنگیی هەژمارێکی فەرزیی 100000 USD دەکات کە لەلای دڵنیاکەرەوەیەکی سێیەمی سەربەخۆ هەڵگیراوە. دڵنیاکەرەوەکە سنووری تەرخانکردنی ئاوێنەکردنی 80 بەشە سەدی کۆی کۆلاتێڕاڵ دەسەپێنێت بۆ بازرگانیکردن لە ئۆردەر بووکی بۆرسەدا. لێکدانی 100000 USD لەگەڵ 80 بەشە سەد هێڵی بازرگانیی کاریگەری بۆرسەی 80000 USD بەدەستەوە دەدات.",
+      "ئەگەر سپڕێدی سەر بۆرسەیەک تەسکتر بێت لە تێچووی لێکخشتنی یەکلاییکردنەوە، هێواشبوونی ئەنجامدانی دەرەوەی بۆرسە پەراوێزی قازانجی ئاربی تڕاژ دادەخۆرێت."
+     ]
+    },
+    {
+     "h": "مەترسییە سەرەکییەکانی ئەنجامدان و هەڵە باوەکان لە ڕێکخستنی جیاکردنەوەی دڵنیاییدا",
+     "t": [
+      "لە کاتی لەکە یەکلاییکردنەوەی دەرەوەی بۆرسە بەرکەوتنی ئیفلاسبوونی بۆرسە کەمدەکاتەوە، مەترسییە تایبەتمەندەکانی کارپێکردن و بازار دەناسێنێت کە دەبێت مێزەکانی بازرگانی بە چالاکی بەڕێوەیان ببەن.",
+      "سنوورەکانی ئیعتیباری دەرەوەی بۆرسە پشت بە خولەکانی یەکلاییکردنەوەی خولیی دەبەستن کە تێیدا ڕاژەخواز دارایییەکان لەلای دڵنیاکەرەوەیەک تەرخان دەکات بۆ پشتیوانیکردنی بازرگانیکردن لە پلاتفۆڕمێکدا، و بۆرسەکە هاوسەنگیی شایستە وەکو سنووری بازرگانیی هاوتا دەناسێت.",
+      "داخستنی ژێرخان و ئاسیپپەذیریی پردەکان: شکستی ژێرخان لە تۆڕەکانی ئاستی-2ی بەستراوەوە یان میوانیکەکانی پردکردن دەکرێت سەرمایە قفڵ بکەن. بۆ نموونە، ڕێکخراوی Eclipse Foundation داخستنی قۆناغ بە قۆناغی Eclipse Mainnetی ڕاگەیاند (کە ئاستی-2ی Ethereumە و Solana Virtual Machine بەکاردێنێت)، کە داوا لە بەکارهێنەران دەکات ڕاکێشانی پردی Ether تا 15ی فێبریوەری دەست پێبکەن پێش ئەوەی تۆڕەکە پرۆسەسکردنی مامەڵەکان لە 31ی مارچ ڕابگرێت. پشت بەستن بە پردە ئاڵۆزەکانی نێوان زنجیرەکان بۆ گواستنەوەی کۆلاتێڕالی دەرەوەی بۆرسە مێزەکان دەخاتە بەر مەترسییەکانی کۆتاییهاتنی پرو تۆکۆڵ.",
+      "کۆگاکردنی کۆلاتێڕاڵ لەلای دڵنیاکەرەوەیەک مەترسیی لایەنی بەرامبەر لە بۆرسەکەوە دەگوازێتەوە بۆ دڵنیاکەرەوەکە، کە خاوەنی پابەندبوونی ئامانەتکارییە بەرامبەر موستەفیدەکە.",
+      "هیچ کات وا دامنێ کە هێڵەکانی ئیعتیباری دەرەوەی بۆرسە بە هەمان شێوەی کۆلاتێڕالی ڕاستەوخۆی بۆرسە کار دەکەن. هەمیشە ئینتیگرەیشنی APIی دڵنیاکەرەوە لە کاتی سەردەمەکانی نزمبوونی فۆلاتیلێتی تاقیبکەرەوە بۆ پێوانی هێواشبوونی ڕاستەقینەی نوێبوونەوەی ئاوێنە پێش بەگەڕخستنی سەرمایە لەناو ئۆردەر بووکە خێرا باوڕەکاندا."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشکنین بۆ مەرجەکانی ئامانەتکاریی دڵنیاکەرەوەی سێیەمی سەربەخۆ و پێکهاتەکانی جیاکردنەوەی یاساییی هەژمار بکە پێش تەرخانکردنی سەرمایە.",
+    "چاودێریی ڕێژەکانی نوێبوونەوەی هێڵی ئیعتیباری ئاوێنە بکە لە کاتی سەردەمەکانی بەرزبوونەوەی فۆلاتیلێتی ئۆردەر بووکدا.",
+    "هێواشبوونی یەکلاییکردنەوە بۆ هەر بازرگانییەک بە بەشە خاڵ ئەژمار بکە و بەراوردی بکە بەرامبەر سپڕێدەکانی bid-askی نێوان پلاتفۆڕمەکان.",
+    "یەرەکی سەربەخۆی کۆلاتێڕالی نەقدینەی فریاگوزاری لە دەرەوەی هەژمارەکانی ئاوێنەکردنی سێیەمی سەربەخۆ ڕابگرە بۆ وەڵامدانەوەی داواکارییەکانی مارجین.",
+    "ڕاگەیەندراوەکانی خولی ژیانی پرو تۆکۆڵ بۆ تۆڕەکانی یەکلاییکردنەوەی ئاستی-2 و ژێرخانی پرد بەدواداچوون بکە."
+   ],
+   "mistakes": [
+    "مامەڵەکردن لەگەڵ سنوورەکانی ئیعتیباری ئاوێنەکراو وەکو هاوسەنگیی دەستبەجێی بۆرسە، کە دەبێتە هۆی لیکویدەیشنی نەخوازراو لە کاتی دابەزینی خێرای بازاردا.",
+    "فەرامۆشکردنی تێچووەکانی لێکخشتنی یەکلاییکردنەوەی سێیەمی سەربەخۆ لە کاتی بەڕێوەبردنی ستراتیجییەکانی ئاربی تڕاژی خێرا لە نێوان پلاتفۆڕمەکاندا.",
+    "پشتگوێخستنی مەترسیی چڕبوونەوەی دڵنیاکەرەوە بە دانانی تەواوی کۆلاتێڕالی دەرەوەی بۆرسە لەلای یەک قەوارەی دڵنیاکەرەوە.",
+    "پشتگوێخستنی مۆڵەتەکانی پرد و هێڵەکانی کاتی داخستنی تۆڕ لە کاتی جووڵاندنی کۆلاتێڕاڵ لە سەرانسەری هێڵەکانی یەکلاییکردنەوەی ئاستی-2دا."
+   ],
+   "terms": [
+    [
+     "Off-Exchange Settlement",
+     "پێکهاتەیەکە ڕێگە بە کۆمپانیایەک دەدات لە بۆرسەیەکدا بازرگانی بکات بەرامبەر کۆلاتێڕالی شایستە کە لەلای دڵنیاکەرەوەیەکی سێیەمی سەربەخۆدا هەڵگیراوە."
+    ],
+    [
+     "Custodial Account",
+     "هەژمارێکی دارایییە کە بۆ بەرژەوەندیی موستەفیدێک ڕێکخراوە، و لەلایەن کەسێکەوە بەڕێوەدەبرێت کە خاوەنی پابەندبوونی ئامانەتکارییە."
+    ],
+    [
+     "Market Microstructure",
+     "ئەو بەشەی دارایییە کە پەیوەندیدارە بە وردەکارییەکانی چۆنیەتیی ڕوودانی ئاڵوگۆڕ لە بازارەکاندا، بە بەشداربوونی چۆنیەتیی کاریگەریی پرۆسەکانی کارکردن لەسەر تێچووی مامەڵەکان، نرخەکان، کوۆتەکان، قەبارە، و ڕەفتاری بازرگانیکردن."
+    ],
+    [
+     "Collateral Mirroring",
+     "ئەو پرۆسەیەیە کە تێیدا بۆرسەیەک هاوسەنگیی شایستەی دەرەوەی بۆرسە ناسراو لەلایەن ڕاژەخوازەوە تەرخانکراو دەناسێت و سنووری بازرگانیی هاوتا تۆمار دەکات."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-21",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 45047.52 on 2026-12-21; change over 1 day: -3.0%; change over 1 week: -1.51%; change over 1 month: -25.19%; change over 1 year: -49.19%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T12:46:03+00:00",
+    "status": 202
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Bitget Launches Industry-First Omnibus Custody With Copper",
+   "url": "https://beincrypto.com/bitget-launches-industry-first-omnibus-custody-with-copper/",
+   "publisher": "BeInCrypto",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by BeInCrypto on 2026-12-22T10:11: Bitget Launches Industry-First Omnibus Custody With Copper",
+   "checked": {
+    "at": "2026-12-22T12:46:03+00:00",
+    "status": 403
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "How off-exchange settlement works in crypto",
+   "url": "https://crypto.news/how-off-exchange-settlement-works-in-crypto/",
+   "publisher": "crypto.news",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by crypto.news on 2026-12-22T10:03: How off-exchange settlement works in crypto. The article's own text: Discover how crypto off-exchange settlement works, including collateral mirroring, custody structures, settlement cycles and counterparty risks. Crypto firms can trade on an exchange without depositing collateral there, but where the assets sit is only one part of the arrangement. Off-exchange settlement, or OES, lets a firm trade on a crypto exchange against eligible collateral it holds elsewhere. That usually means holding assets with a third-party custodian or in a designated collateral account. The exchange executes the trades. The parties use a separate process to settle what they owe each other. In the usual deposit model, by contrast, a firm that keeps assets with a custodian transfers collateral to the exchange before it can trade. Trading desks may need an exchange for market access without wanting that venue to hold all the assets backing their trades. Keeping collateral elsewhere can reduce that concentration. It changes who can move the assets and when the desk receives its trading gains. Both depend on the terms of the custody and settlement agreements. A custodian holds assets on a client’s behalf . In a common off-exchange setup, the client allocates some of those assets to back trading at a particular venue. The exchange recognizes the eligible balance and records a corresponding trading limit. This is often called mirroring. The balance shown on the exchange…",
+   "checked": {
+    "at": "2026-12-22T12:46:03+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "ref",
+   "title": "Custodial account",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Custodial_account",
+   "date": "2026-04-24",
+   "excerpt": "A custodial account is a financial account set up for the benefit of a beneficiary, and administered by a responsible person, known as a legal guardian or custodian, who has a fiduciary obligation to the beneficiary.",
+   "checked": {
+    "at": "2026-12-22T12:46:04+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "paper",
+   "title": "Distributed Ledger Technology in Payments, Clearing, and Settlement",
+   "url": "https://doi.org/10.17016/feds.2016.095",
+   "publisher": "Finance and Economics Discussion Series",
+   "authors": [
+    "David C. Mills",
+    "Kathy Wang",
+    "Brendan Malone"
+   ],
+   "date": "2016",
+   "cited_by": 303,
+   "excerpt": "Digital innovations in finance, loosely known as fintech, have garnered a great deal of attention across the financial industry. Distributed ledger technology (DLT) is one such innovation that has been cited as a means of transforming payment, clearing, and settlement (PCS) processes, including how funds are transferred and how securities, commodities, and derivatives are cleared and settled. DLT is a term that has been used by the industry in a variety of ways and so does not have a single definition. Because there is a wide spectrum of possible deployments of DLT, this paper will refer to the technology as some combination of components including peer-to-peer networking, distributed data storage, and cryptography that, among other things, can potentially change the way in which the storage, recordkeeping, and transfer of a digital asset is done.",
+   "checked": {
+    "at": "2026-12-22T12:46:04+00:00",
+    "status": 302
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "New Filing Reveals $3 Billion in Binance Profit, Nearly Double Coinbase Earnings",
+   "url": "https://www.newsbtc.com/crypto-news/binance-profit-2025-irish-filing/",
+   "publisher": "NewsBTC",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by NewsBTC on 2026-12-22T10:14: New Filing Reveals $3 Billion in Binance Profit, Nearly Double Coinbase Earnings. The article's own text: A new tax filing reveals $3 billion in Binance profit for 2025, nearly double Coinbase’s earnings for the same year. Binance’s Irish companies reported almost twice Coinbase’s pretax profit for 2025. One penny per $100 traded shows how much fees can change the picture. Published Dec 22, 2026 · 10:14 UTC Updated Dec 22, 2026 · 10:14 UTC 5 min read Binance reported about $3 billion in pretax profit through its Irish companies in 2025, nearly double what Coinbase earned before tax that year. Reuters published the profit figures on December 22, citing an EU tax filing by Dublin based Binance (Services) Holdings Ltd. For anyone who tracks Binance spot trading volume , the surprise may be how small that gap looks. In December 2025, Binance handled more than six dollars in spot trades for every dollar Coinbase handled among the ten biggest centralized spot exchanges. It’s tempting to expect a sixfold lead in trading to show up in earnings. But one month of spot trades tells us little about a full year of profits. Even a full year’s volume can point the wrong way. Take Coinbase. Its retail customers traded $15 billion more in 2025 than in 2024. Yet its revenue from consumer transactions fell by about $107 million. The Irish companies reported €2.8 billion in profit before tax. The filing also lists €2.9 billion earned outside Ireland. Adding the two would risk counting the same money…",
+   "checked": {
+    "at": "2026-12-22T12:46:03+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Market microstructure",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Market_microstructure",
+   "date": "2026-09-19",
+   "excerpt": "Market microstructure is a branch of finance concerned with the details of how exchange occurs in markets. While the theory of market microstructure applies to the exchange of real or financial assets, more evidence is available on the microstructure in the financial field due to the availability of transactions data from them. The major thrust of market microstructure research examines the ways in which the working processes of a market affect determinants of transaction costs, prices, quotes, volume, and trading behavior. In the twenty-first century, innovations have allowed an expansion into the study of the impact of market microstructure on the incidence of market abuse, such as insider trading, market manipulation and broker-client conflict.",
+   "checked": {
+    "at": "2026-12-22T12:46:04+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Blockchain-Based Settlement for Asset Trading",
+   "url": "https://doi.org/10.1093/rfs/hhy122",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Jonathan Chiu",
+    "Thorsten V. Koeppl"
+   ],
+   "date": "2019",
+   "cited_by": 395,
+   "excerpt": "Can securities be settled on a blockchain, and, if so, what are the gains relative to existing settlement systems? The main benefit of a blockchain is faster and more flexible settlement, whereas settlement fails need to be ruled out where participants fork the chain to cancel trading losses. With a proof-of-work protocol, the blockchain needs to restrict settlement speed through block size and time in order to generate transaction fees, which finance costly mining. Despite mining being a deadweight cost, our estimates for the U.S. corporate debt market yield net gains from a blockchain in the range of 1–4 bps. Received May 31, 2017; editorial decision May 29, 2018 by Editor Itay Goldstein. Authors have furnished an Internet Appendix, which is available on the Oxford University Press Web site next to the link to the final published paper online.",
+   "checked": {
+    "at": "2026-12-22T12:46:04+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Local Currency Sovereign Risk",
+   "url": "https://doi.org/10.1111/jofi.12389",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Wenxin Du",
+    "Jesse Schreger"
+   ],
+   "date": "2016",
+   "cited_by": 356,
+   "excerpt": "We introduce a new measure of emerging market sovereign credit risk: the local currency credit spread, defined as the spread of local currency bonds over the synthetic local currency risk‐free rate constructed using cross‐currency swaps. We find that local currency credit spreads are positive and sizable. Compared with credit spreads on foreign‐currency‐denominated debt, local currency credit spreads have lower means, lower cross‐country correlations, and lower sensitivity to global risk factors. We discuss several major sources of credit spread differentials, including positively correlated credit and currency risk, selective default, capital controls, and various financial market frictions.",
+   "checked": {
+    "at": "2026-12-22T12:46:04+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The end of the waterfall: Default resources of central counterparties",
+   "url": "https://doi.org/10.69554/jzqp9267",
+   "publisher": "Journal of Risk Management in Financial Institutions",
+   "authors": [
+    "Rama Cont"
+   ],
+   "date": "2015",
+   "cited_by": 49,
+   "excerpt": "Central counterparties (CCPs) have become pillars of the new global financial architecture following the financial crisis of 2008. The key role of CCPs in mitigating counterparty risk and contagion has in turn cast them as systemically important financial institutions whose eventual failure may lead to potentially serious consequences for financial stability, and prompted discussions on CCP risk management standards and safeguards for recovery and resolutions of CCPs in case of failure. We contribute to the debate on CCP default resources by focusing on the incentives generated by the CCP loss allocation rules for the CCP and its members and discussing how the design of loss allocation rules may be used to align these incentives in favour of outcomes which benefit financial stability. After reviewing the ingredients of the CCP loss waterfall and various proposals for loss recovery provisions for CCPs, we examine the risk management incentives created by different ingredients in the loss waterfall and discuss possible approaches for validating the design of the waterfall. We emphasise the importance of CCP stress tests and argue that such stress tests need to account for the interconnectedness of CCPs through common members and cross-margin agreements. A key proposal is that capital charges on assets held against CCP default funds should depend on the quality of the risk…",
+   "checked": {
+    "at": "2026-12-22T12:46:04+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Where the Risks Lie: A Survey on Systemic Risk",
+   "url": "https://doi.org/10.1093/rof/rfw026",
+   "publisher": "European Finance Review",
+   "authors": [
+    "Sylvain Benoît",
+    "Jean-Édouard Colliard",
+    "Christophe Hurlin"
+   ],
+   "date": "2016",
+   "cited_by": 808,
+   "excerpt": "We review the extensive literature on systemic risk and connect it to the current regulatory debate. While we take stock of the achievements of this rapidly growing field, we identify a gap between two main approaches. The first one studies different sources of systemic risk in isolation, uses confidential data, and inspires targeted but complex regulatory tools. The second approach uses market data to produce global measures which are not directly connected to any particular theory, but could support a more efficient regulation. Bridging this gap will require encompassing theoretical models and improved data disclosure.",
+   "checked": {
+    "at": "2026-12-22T12:46:04+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Big Bad Banks? The Winners and Losers from Bank Deregulation in the United States",
+   "url": "https://doi.org/10.1111/j.1540-6261.2010.01589.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Thorsten Beck",
+    "Ross Eric Levine",
+    "Alexey Levkov"
+   ],
+   "date": "2010",
+   "cited_by": 3662,
+   "excerpt": "We assess the impact of bank deregulation on the distribution of income in the United States. From the 1970s through the 1990s, most states removed restrictions on intrastate branching, which intensified bank competition and improved bank performance. Exploiting the cross‐state, cross‐time variation in the timing of branch deregulation, we find that deregulation materially tightened the distribution of income by boosting incomes in the lower part of the income distribution while having little impact on incomes above the median. Bank deregulation tightened the distribution of income by increasing the relative wage rates and working hours of unskilled workers.",
+   "checked": {
+    "at": "2026-12-22T12:46:04+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "news",
+   "title": "Eclipse announces wind-down 2 years after mainnet launch",
+   "url": "https://cointelegraph.com/news/eclipse-wind-down-two-years-mainnet-launch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "publisher": "Cointelegraph",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by Cointelegraph on 2026-12-22T10:53: Eclipse announces wind-down 2 years after mainnet launch. The article's own text: Eclipse will shut down its Ethereum L2 on March 31, 2027, after Eclipse Labs raised $65 million in total funding. − 0.60% TRX $0.2787 + 0.01% LINK $7.60 − 1.38% ZEC $616.82 − 4.37% ADA $0.1241 − 2.25% XRP $0.7440 − 1.64% ETH $1,466.91 − 1.67% BTC $45,330.08 + 0.49% XMR $375.60 + 3.15% BNB $443.25 + 0.72% XLM $0.1108 − 1.03% SOL $57.37 − 0.65% HYPE $65.65 − 0.54% Written by Zoltan Vardai , staff writer Edited by Yohan Yun , staff editor Written by Zoltan Vardai , staff writer Edited by Yohan Yun , staff editor Eclipse announces wind-down 2 years after mainnet launch Latest News Published Dec 22, 2026 Eclipse users have until Feb. 15 to initiate ETH withdrawals through its bridge, ahead of the network’s March 31 shutdown. The Eclipse Foundation said it will wind down Eclipse Mainnet, an Ethereum layer-2 that uses the Solana Virtual Machine to execute transactions. Eclipse announced the phased wind-down in a Tuesday X post , urging users to move their funds off the network. Users have until noon UTC on Feb. 15 to initiate Ether ( ETH ) withdrawals through the Eclipse bridge and until noon on Feb. 28 to claim them. Deposits will close at noon UTC on Jan. 15, and transactions will stop processing at noon, March 31. The wind-down comes just over two years after Eclipse launched its Ethereum L2 in November 2024, following a $50 million Series A round in March that brought Eclipse…",
+   "checked": {
+    "at": "2026-12-22T12:46:03+00:00",
+    "status": 200
+   },
+   "n": 13
+  }
+ ],
+ "words": 936,
+ "read_min": 4,
+ "check": {
+  "supported": 16,
+  "partial": 17,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 3
+ },
+ "models": {
+  "gemini-3.5-flash": 1,
+  "gemini-3.6-flash": 5
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
