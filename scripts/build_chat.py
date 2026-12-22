@@ -204,6 +204,20 @@ GUIDE = [
          "دەرچوون لە گرووپ تەنها لەم وێبگەڕە لای دەبات؛ هەر کەسێک کۆد یان وشەی نهێنی هەبێت هێشتا لە گرووپدایە. بۆ دوورخستنەوەی کەسێک، گرووپێکی نوێ دروست بکە.",
          "Leaving a group only removes it from this browser; anyone with the code or password is still in. To leave someone out, make a new group."),
     ]),
+    ("📎", ("عکس، فایل و پیام صوتی", "وێنە، فایل و نامەی دەنگی", "Photos, files and voice messages"), [
+        ("در گفت‌وگوی خصوصی و گروه، دکمهٔ 📎 عکس یا فایل می‌فرستد و دکمهٔ 🎤 صدا. این‌ها هم مثل متن سرتاسری رمزنگاری می‌شوند. در کانال‌های عمومی این دو دکمه نیست.",
+         "لە گفتوگۆی تایبەت و گرووپدا، دوگمەی 📎 وێنە یان فایل دەنێرێت و دوگمەی 🎤 دەنگ. ئەمانەش وەک دەق سەرتاسەری نهێنی دەکرێن. لە کەناڵە گشتییەکاندا ئەم دوو دوگمەیە نییە.",
+         "In private conversations and groups, the 📎 button sends a photo or file and the 🎤 button sends your voice. They are end-to-end encrypted like text. Public channels don't have these buttons."),
+        ("برای پیام صوتی دکمهٔ 🎤 را نگه دارید و حرف بزنید (تا ۶۰ ثانیه)، رها کنید تا فرستاده شود؛ اگر انگشت را از دکمه دور کنید و رها کنید لغو می‌شود. با صفحه‌کلید: یک بار Enter برای شروع، یک بار برای فرستادن.",
+         "بۆ نامەی دەنگی دوگمەی 🎤 دابگرە و قسە بکە (تا ٦٠ چرکە)، بەری بدە تا بنێردرێت؛ ئەگەر پەنجە لە دوگمەکە دوور بخەیتەوە و بەری بدەیت هەڵدەوەشێتەوە. بە تەختەکلیل: جارێک Enter بۆ دەستپێکردن، جارێک بۆ ناردن.",
+         "For a voice message, hold 🎤 and talk (up to 60 seconds), then let go to send; slide your finger away before letting go to cancel. With a keyboard: Enter once to start, once more to send."),
+        ("اندازهٔ هر فایل تا ۲۰۰ کیلوبایت است. عکس‌ها پیش از فرستادن در همین مرورگر کوچک می‌شوند و اطلاعات پنهانشان مثل محل عکاسی پاک می‌شود.",
+         "قەبارەی هەر فایلێک تا ٢٠٠ کیلۆبایتە. وێنەکان پێش ناردن لەم وێبگەڕەدا بچووک دەکرێنەوە و زانیارییە شاراوەکانیان وەک شوێنی گرتنی وێنە دەسڕێتەوە.",
+         "Each file can be up to 200 KB. Photos are made smaller in this browser before sending, and their hidden details, such as where the photo was taken, are removed."),
+        ("فایل‌ها پس از رسیدن با اثر انگشت دیجیتالشان بررسی می‌شوند؛ فایل ناقص یا دست‌کاری‌شده نشان داده نمی‌شود. فایلی جز عکس و صدا را فقط از کسی که می‌شناسید باز کنید.",
+         "فایلەکان دوای گەیشتن بە پەنجەمۆری دیجیتاڵییان پشکنین دەکرێن؛ فایلی ناتەواو یان دەستکاریکراو پیشان نادرێت. فایلێک جگە لە وێنە و دەنگ تەنها لە کەسێکەوە بکەرەوە کە دەیناسیت.",
+         "Files are checked against their digital fingerprint when they arrive; a broken or altered file is not shown. Open a file other than a photo or voice clip only from someone you know."),
+    ]),
     ("🏷️", ("نام، منشن و بی‌صدا کردن", "ناو، ئاماژە و بێدەنگکردن", "Names, mentions and muting"), [
         ("نامتان را در بخش «نام من» عوض کنید. عدد کوچک بعد از هر نام (مثل #746f) از کلید آن شخص می‌آید و جعل‌کردنش سخت است.",
          "ناوەکەت لە بەشی «ناوەکەم» بگۆڕە. ژمارە بچووکەکەی دوای هەر ناوێک (وەک #746f) لە کلیلی ئەو کەسەوە دێت و ساختەکردنی سەختە.",
@@ -363,9 +377,13 @@ def parts():
 <div class="ch-status" id="ch-status" role="status"></div>
 <div class="ch-tip" id="ch-tip" hidden><span>{tri("تازه آمده‌اید؟ راهنمای یک‌دقیقه‌ای چت را ببینید.", "تازە هاتوویت؟ ڕێنمایی یەک خولەکیی چاتەکە ببینە.", "New here? Read the one-minute guide to the chat.")}</span><button type="button" class="ch-btn ch-pri" data-act="help">{tri("دیدن راهنما", "بینینی ڕێنمایی", "Open the guide")}</button><button type="button" class="ch-x" id="ch-tip-x" aria-label="close">×</button></div>
 <div class="ch-list" id="ch-list" aria-live="polite"></div>
+<div class="ch-rec" id="ch-rec" role="status" hidden></div>
 <form class="ch-form" id="ch-form" autocomplete="off">
+<button type="button" class="ch-tool" id="ch-att" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 6.5 8.4 14.6a2 2 0 0 0 2.8 2.8l8.1-8.1a4 4 0 0 0-5.7-5.7L5.5 11.7a6 6 0 0 0 8.5 8.5l6.5-6.5"/></svg></button>
+<input type="file" id="ch-file" hidden tabindex="-1">
 <textarea id="ch-in" rows="1" maxlength="4000" dir="auto" aria-label="message" enterkeyhint="send"></textarea>
 <span class="ch-count" id="ch-count" aria-live="polite"></span>
+<button type="button" class="ch-tool" id="ch-mic" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
 <button type="submit" class="ch-send" id="ch-send" aria-label="send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3Z"/></svg></button>
 </form>
 </div>"""
