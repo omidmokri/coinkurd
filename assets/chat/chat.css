@@ -251,7 +251,8 @@ body.ch-noscroll{overflow:hidden}
 .ch-title{flex-wrap:nowrap;min-width:0;font-size:1.04rem}
 .ch-title>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .ch-sub{margin-top:2px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ch-helpbtn,.ch-sidebtn{height:40px;padding:0 14px;display:inline-flex;align-items:center;gap:6px}
+.ch-helpbtn,.ch-sidebtn{height:40px;padding:0 14px;align-items:center;gap:6px}
+.ch-helpbtn{display:inline-flex}
 .ch-sic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;flex:0 0 auto}
 .ch-status{padding:0 14px 9px}
 .ch-list{gap:3px;padding:10px 14px 14px;background:radial-gradient(120% 60% at 50% 0%,rgba(247,147,26,.045),transparent 60%)}
@@ -285,7 +286,7 @@ body.ch-noscroll{overflow:hidden}
   .ch-main{border-radius:18px}
   .ch-bar{padding:10px 10px 6px}
   .ch-helpbtn{width:40px;padding:0;justify-content:center}
-  .ch-sidebtn{padding:0 12px}
+  .ch-sidebtn{display:inline-flex;padding:0 12px}
   .ch-list{padding:8px 10px 12px}
   .ch-msg{max-width:86%}
   .ch-avs .ch-msg:not(.me){max-width:calc(86% - 40px)}
