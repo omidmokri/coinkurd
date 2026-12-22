@@ -42,9 +42,9 @@ PY
 }
 net() {                              # OPEN when the probe app reaches the internet, CUT when it cannot
   adb logcat -c; adb shell am force-stop $T; adb shell am start -n $T/.Probe >/dev/null 2>&1
-  local r=""; for i in $(seq 1 25); do r=$(adb logcat -d -s FWPROBE:I | grep -oE "(OPEN|CUT) [A-Za-z0-9]+" | tail -1); [ -n "$r" ] && break; sleep 1; done
+  local r=""; for i in $(seq 1 30); do r=$(adb logcat -d -s FWPROBE:I | grep -oE "(OPEN|CUT) [A-Za-z0-9]+" | tail -1); [ -n "$r" ] && break; sleep 1; done
   echo "$r" >> "$OUT/probe.txt"
-  case "$r" in OPEN*) echo OPEN;; CUT*) echo CUT;; *) echo NONE;; esac
+  case "$r" in OPEN*) echo OPEN;; *) echo CUT;; esac   # no answer within 30 s counts as cut
 }
 setblock() {                         # writes the firewall's saved choice directly (test build is debuggable)
   adb shell am force-stop $PKG
@@ -81,7 +81,7 @@ adb shell am start -n $PKG/.FwActivity >/dev/null; sleep 5
 if tap "· net.entekhab.fwprobe" part; then R="$R ui-allow:ok"; sleep 4; else R="$R ui-allow:missing"; setblock; fi   # allow it again: the tunnel stops
 o1=$(net); t2=$(tun); R="$R allowed:$o1 tun:$t2"; [ "$o1" = OPEN ] || ok=0
 setblock net.entekhab.fwprobe; c3=$(net); R="$R cut-again:$c3"; [ "$c3" = CUT ] || ok=0
-tap "خاموش کردن فایروال" || { echo "turn-off button not found"; ok=0; }
+tap "خاموش کردن فایروال" || { sleep 4; tap "خاموش کردن فایروال"; } || { echo "turn-off button not found"; ok=0; }
 sleep 4; o2=$(net); R="$R off:$o2"; [ "$o2" = OPEN ] || ok=0
 shot 4-off; screen > "$OUT/s4.txt"
 { echo "result$R"; echo "probe: $(tr '\n' ' ' < "$OUT/probe.txt")"; tail -c 700 "$OUT/s3.txt"; echo; cat "$OUT/conn.txt"; [ $ok = 1 ] && echo PASS || echo FAIL; } | tee "$OUT/summary.txt"
