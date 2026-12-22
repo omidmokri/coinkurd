@@ -1,0 +1,57 @@
+name: Android phone guard screen test + unsigned release build
+
+# Author: Omid Dabbaghchi Mokri.
+# 1) Builds the release APK exactly from android/ but signed with a throwaway key, and prints its zip-aligned, unsigned
+#    form into the log (lines that start with UNS), so it can be signed with the release key outside GitHub. The
+#    release key is never here.
+# 2) Builds a debuggable test copy whose phone guard screen can be opened directly, runs it on an Android 13 emulator,
+#    taps «روشن کردن و بررسی همین حالا» and prints small screenshots of each step (lines that start with SHOT).
+# Manual only.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Build (release sources, unsigned copy into the log)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 imagemagick
+          keytool -genkeypair -keystore /tmp/test.p12 -storetype PKCS12 -storepass testpass -keypass testpass -alias entekhab \
+            -keyalg RSA -keysize 2048 -validity 2 -dname "CN=entekhab test"
+          cd android
+          KEYSTORE=/tmp/test.p12 KS_PASS=testpass OUT=/tmp/rel bash build.sh
+          base64 -w0 /tmp/rel/aligned.apk | fold -w 60000 | nl -w1 -s' ' | sed 's/^/UNS /'
+          echo "UNS-END $(sha256sum /tmp/rel/aligned.apk | cut -d' ' -f1)"
+      - name: Build a test copy with the guard screen opened directly
+        run: |
+          cd android
+          python3 - <<'PY'
+          p = 'AndroidManifest.xml'; s = open(p).read()
+          s = s.replace('android:allowBackup="false"', 'android:allowBackup="false" android:debuggable="true"', 1)
+          s = s.replace('android:name=".GuardActivity"\n            android:exported="false"', 'android:name=".GuardActivity"\n            android:exported="true"', 1)
+          assert 'debuggable' in s and 'GuardActivity"\n            android:exported="true"' in s
+          open(p, 'w').write(s)
+          PY
+          KEYSTORE=/tmp/test.p12 KS_PASS=testpass OUT=/tmp/b bash build.sh
+          cp /tmp/b/entekhab-v*.apk /tmp/test.apk
+      - name: Run the guard screen on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash android/guard-ui.sh /tmp/test.apk
