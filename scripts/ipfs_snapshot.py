@@ -133,7 +133,7 @@ def main():
     os.makedirs(out)
     kept = dropped = 0
     drop_by = {}
-    days = int(os.environ.get("IPFS_POST_DAYS", "45"))
+    days = int(os.environ.get("IPFS_POST_DAYS", "30"))
     with tarfile.open(os.path.join(work, "artifact.tar")) as t:
         old = old_post_ids(t, days)
         print("Posts older than %d days left out: %d" % (days, len(old)))
