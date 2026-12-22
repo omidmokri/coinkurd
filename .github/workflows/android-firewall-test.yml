@@ -2,8 +2,8 @@ name: Android app firewall test (emulator)
 
 # Author: Omid Dabbaghchi Mokri.
 # Builds the Android app with a throwaway test key (never the release key), runs it on two emulators (Android 7 and
-# Android 13), turns the app firewall on from its own screen, cuts the internet of Android's Shell app and checks that
-# its web requests fail while cut (also after 90 seconds in the background) and work again once allowed or the
+# Android 13), turns the app firewall on from its own screen, cuts the internet of a small test-only app (android/fwprobe) and
+# checks that its web requests fail while cut (also after 90 seconds in the background) and work again once allowed or the
 # firewall is off. Manual only.
 on:
   workflow_dispatch:
@@ -42,6 +42,7 @@ jobs:
             -keyalg RSA -keysize 2048 -validity 2 -dname "CN=entekhab test"
           KEYSTORE=/tmp/test.p12 KS_PASS=testpass OUT=/tmp/b bash build.sh
           cp /tmp/b/entekhab-v*.apk /tmp/test.apk
+          bash fwprobe/build-probe.sh /usr/lib/android-sdk/platforms/android-23/android.jar /tmp/test.p12 testpass /tmp/probe.apk
       - name: Run on the emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -50,7 +51,7 @@ jobs:
           target: ${{ matrix.api == 24 && 'default' || 'google_apis' }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash android/fw-test.sh /tmp/test.apk /tmp/out-${{ matrix.api }}
+          script: bash android/fw-test.sh /tmp/test.apk /tmp/out-${{ matrix.api }} /tmp/probe.apk
       - uses: actions/upload-artifact@v4
         if: always()
         with:
