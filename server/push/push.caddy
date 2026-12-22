@@ -1,0 +1,9 @@
+# entekhab.net alert notifications (Author: Omid Dabbaghchi Mokri): their own name under the server's sslip.io name,
+# with a free Let's Encrypt certificate. Requests are small.
+push.{$SITE_HOST} {
+	header -Server
+	request_body {
+		max_size 64KB
+	}
+	reverse_proxy push:8096
+}

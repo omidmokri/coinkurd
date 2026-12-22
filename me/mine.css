@@ -179,3 +179,10 @@
  .mn-mkg>.mn-mkc{grid-column:1/-1}.mn-mkb .mn-bt{flex:1;justify-content:center}.mn-atb .mn-bpr{flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){.mn-mk,.mn-al li.mn-new{animation:none}}
 @media (max-width:600px){.mn-al li{flex-wrap:wrap}.mn-al li>.mn-actl{flex-basis:100%;justify-content:flex-start;padding-inline-start:22px}}
+
+/* notifications even when the site is closed (Omid Dabbaghchi Mokri) */
+.mn-push{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(247,147,26,.06)}
+.mn-push.on{border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.07)}
+.mn-push>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mn-push b{font-size:.94rem}.mn-push small{font-size:.82rem;color:var(--mute);line-height:1.7}.mn-push .mn-pp{font-size:.74rem;opacity:.85}
+.mn-push .mn-sw[disabled]{opacity:.55;cursor:wait}

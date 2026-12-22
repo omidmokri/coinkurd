@@ -1,0 +1,27 @@
+# entekhab.net alert notifications on Omid's own server (Author: Omid Dabbaghchi Mokri). One small Node service, no
+# packages. It keeps only browser push addresses, the alerts set for them and their last firings, in /var/lib/entekhab/push.
+services:
+  push:
+    image: node:22-alpine
+    container_name: entekhab-push
+    restart: unless-stopped
+    user: "10900:10900"
+    command: ["node", "/app/push.mjs"]
+    environment:
+      PORT: "8096"
+      DATA: /data
+    volumes:
+      - ./push.mjs:/app/push.mjs:ro
+      - /var/lib/entekhab/push:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 64
+    networks: [entekhab]
+    logging:
+      driver: json-file
+      options: { max-size: "2m", max-file: "2" }
+networks:
+  entekhab:
+    external: true
