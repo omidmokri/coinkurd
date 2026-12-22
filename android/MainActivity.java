@@ -135,6 +135,7 @@ public class MainActivity extends Activity {
         boolean restored = saved != null && web.restoreState(saved) != null;
         if (!restored) {
             String deep = linkFrom(getIntent());
+            if (guardLink(deep)) { startActivity(new Intent(this, GuardActivity.class)); deep = null; }
             web.loadUrl(deep != null ? deep : HOME);
         }
         ui.postDelayed(revealTask, 8000);                 // never keep the splash forever
@@ -145,6 +146,7 @@ public class MainActivity extends Activity {
         super.onNewIntent(intent);
         setIntent(intent);
         String deep = linkFrom(intent);
+        if (guardLink(deep)) { startActivity(new Intent(this, GuardActivity.class)); return; }
         if (deep != null && web != null) {
             hideOffline();
             web.loadUrl(deep);
@@ -264,6 +266,13 @@ public class MainActivity extends Activity {
         if (u == null || u.getHost() == null) return false;
         String h = u.getHost().toLowerCase(Locale.ROOT);
         return h.equals("entekhab.net") || h.endsWith(".entekhab.net");
+    }
+
+    /** a link to entekhab.net/app/guard… opens the phone guard's own screen (Omid Dabbaghchi Mokri) */
+    private static boolean guardLink(String url) {
+        if (url == null) return false;
+        String p = Uri.parse(url).getPath();
+        return p != null && p.startsWith("/app/guard");
     }
 
     /** https://entekhab.net/… only — anything else from an incoming intent is ignored. */

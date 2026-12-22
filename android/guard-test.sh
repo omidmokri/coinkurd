@@ -58,12 +58,18 @@ def get(n):
     return json.loads(html.unescape(m.group(1))) if m else {}
 apps, files = get('apps'), get('files')
 print('on', 'name="on" value="true"' in x)
+m = re.search(r'<string name="err">(.*?)</string>', x); print('err', m.group(1) if m else '')
 print('apps', {k: (v.get('name'), v.get('v'), v.get('src'), v.get('heur')) for k, v in apps.items()})
 print('files', {k.rsplit('/', 1)[-1]: (v.get('v'), v.get('n'), v.get('src')) for k, v in files.items()})
 e = [v for k, v in files.items() if k.endswith('/eicar.com')]
 c = [v for k, v in files.items() if k.endswith('/clean.pdf')]
 ok = bool(e) and e[0].get('v') == 'bad' and bool(c) and c[0].get('v') in ('ok', 'unknown', 'pending') and bool(apps)
 print('PASS' if ok else 'FAIL')
+PY
+python3 - "$OUT/ui-result.xml" <<'PY' >> "$OUT/summary.txt"
+import re, sys, html
+x = open(sys.argv[1], encoding='utf-8').read()
+print('screen:', ' | '.join(html.unescape(t) for t in re.findall(r' text="([^"]+)"', x)))
 PY
 cat "$OUT/summary.txt"
 grep -q PASS "$OUT/summary.txt"
