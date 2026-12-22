@@ -1,3 +1,4 @@
+// Entekhab for Android — Author: Omid Dabbaghchi Mokri
 package net.entekhab.app;
 
 import android.annotation.SuppressLint;
@@ -276,6 +277,10 @@ public class MainActivity extends Activity {
     /** @return true when the WebView must NOT load the URL itself. */
     private boolean route(Uri u) {
         String sc = u.getScheme() == null ? "" : u.getScheme().toLowerCase(Locale.ROOT);
+        if (sc.equals("https") && inApp(u) && u.getPath() != null && u.getPath().startsWith("/app/guard")) {
+            startActivity(new Intent(this, GuardActivity.class));   // the phone guard's own screen (Omid Dabbaghchi Mokri)
+            return true;
+        }
         if (sc.equals("https") && inApp(u)) return false;
         if (sc.equals("http") && inApp(u)) {                       // upgrade, never load cleartext
             web.loadUrl(u.buildUpon().scheme("https").build().toString());
@@ -352,6 +357,14 @@ public class MainActivity extends Activity {
             if ("https".equals(u.getScheme()) && inApp(u)) {
                 lastUrl = url;
                 v.evaluateJavascript(HOOK, null);
+                // the phone guard speaks the language the reader chose on the site
+                v.evaluateJavascript("(function(){try{return localStorage.getItem('ek_ar')==='1'?'ar':(localStorage.getItem('ck_lang')||'')}catch(e){return ''}})()",
+                        new ValueCallback<String>() {
+                            @Override public void onReceiveValue(String r) {
+                                String l = r == null ? "" : r.replace("\"", "");
+                                if (l.matches("fa|ckb|kmr|ar|en")) getSharedPreferences(GuardJob.PREFS, 0).edit().putString("lang", l).apply();
+                            }
+                        });
             }
             if (offline.getVisibility() != View.VISIBLE) reveal();
         }
