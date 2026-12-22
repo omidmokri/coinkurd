@@ -45,6 +45,7 @@ jobs:
         id: snap
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          IPFS_REPORT: ${{ github.ref != 'refs/heads/main' && '1' || '' }}
         run: python -I scripts/ipfs_snapshot.py site
 
       - name: Install IPFS (Kubo, checked against its published SHA-512)

@@ -132,6 +132,24 @@ def main():
     for k, v in sorted(du(out).items(), key=lambda kv: -kv[1])[:30]:
         print("  %8.1f MB  %s" % (v / 1e6, k))
 
+    if os.environ.get("IPFS_REPORT"):
+        sub, ext = {}, {}
+        for dp, _, fs in os.walk(out):
+            for f in fs:
+                fp = os.path.join(dp, f)
+                sz = os.path.getsize(fp)
+                parts = os.path.relpath(fp, out).split(os.sep)
+                k = "/".join(parts[:2]) if len(parts) > 2 else parts[0]
+                sub[k] = sub.get(k, 0) + sz
+                e = os.path.splitext(f)[1].lower()
+                ext[e] = ext.get(e, 0) + sz
+        print("\nLargest second-level parts:")
+        for k, v in sorted(sub.items(), key=lambda kv: -kv[1])[:60]:
+            print("  %8.1f MB  %s" % (v / 1e6, k))
+        print("\nBy file type:")
+        for k, v in sorted(ext.items(), key=lambda kv: -kv[1])[:20]:
+            print("  %8.1f MB  %s" % (v / 1e6, k))
+
     # Warn when a page still asks for something that was left out (so the trim never breaks a page silently).
     dir_pats = [p for p in pats if p.endswith("/")]
     hits = {}
