@@ -1,0 +1,199 @@
+# Author: Omid Dabbaghchi Mokri
+# entekhab.net — web3 backup, step 2: pin the day's CAR on Filebase and Pinata (free plans), point the
+# IPNS name at it and record the result in data/ipfs.json.
+#
+# Usage: python -I scripts/ipfs_publish.py SITE.car ROOT_CID
+# Secrets (repo Actions secrets, read from the environment; a missing pair just skips that service):
+#   FILEBASE_KEY, FILEBASE_SECRET   Filebase access key pair (S3 API + IPNS names API)
+#   PINATA_JWT                      Pinata API key (JWT) with file write and delete rights
+# Free-plan limits (checked Dec 22, 2026 on filebase.com/docs/account/pricing and pinata.cloud):
+#   Filebase 5 GB storage, 10 GB traffic a month, 1 bucket, 1 IPNS name; Pinata 1 GB storage.
+#   So Filebase keeps the last 2 copies and Pinata only the newest.
+import base64
+import datetime
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+
+KEEP_FILEBASE = 2
+KEEP_PINATA = 1
+PREFIX = "entekhab-web3-"
+IPNS_LABEL = "entekhab"
+UA = "entekhab-web3-backup"
+
+
+def http(method, url, headers=None, body=None, timeout=120):
+    h = {"User-Agent": UA}
+    h.update(headers or {})
+    req = urllib.request.Request(url, data=body, method=method, headers=h)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, dict(r.headers), r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, dict(e.headers), e.read()
+
+
+# ---------------------------------------------------------------- Filebase
+def filebase(car, cid, stamp):
+    import boto3
+    from botocore.config import Config
+    key, secret = os.environ.get("FILEBASE_KEY"), os.environ.get("FILEBASE_SECRET")
+    if not key or not secret:
+        print("::warning::Filebase keys are not set (FILEBASE_KEY, FILEBASE_SECRET); Filebase skipped.")
+        return None
+    s3 = boto3.client("s3", endpoint_url="https://s3.filebase.com", region_name="us-east-1",
+                      aws_access_key_id=key, aws_secret_access_key=secret,
+                      config=Config(signature_version="s3v4", retries={"max_attempts": 5}))
+    # The free plan has one bucket: use the one there is, or make it.
+    buckets = [b["Name"] for b in s3.list_buckets().get("Buckets", [])]
+    bucket = os.environ.get("FILEBASE_BUCKET") or (buckets[0] if buckets else "entekhab-net-web3")
+    if bucket not in buckets:
+        s3.create_bucket(Bucket=bucket)
+        print("Filebase: made bucket", bucket)
+    obj = PREFIX + stamp + ".car"
+    s3.upload_file(car, bucket, obj, ExtraArgs={"Metadata": {"import": "car"}})
+    got = s3.head_object(Bucket=bucket, Key=obj)["Metadata"].get("cid")
+    if got != cid:
+        sys.exit("Filebase pinned %s, expected %s" % (got, cid))
+    print("Filebase: pinned", cid, "as", bucket + "/" + obj)
+
+    old = sorted(o["Key"] for o in s3.list_objects_v2(Bucket=bucket, Prefix=PREFIX).get("Contents", []))
+    for k in old[:-KEEP_FILEBASE]:
+        s3.delete_object(Bucket=bucket, Key=k)
+        print("Filebase: removed old copy", k)
+
+    # IPNS name: a fixed address (k51…) that always opens the newest copy; DNSLink points at it once.
+    tok = base64.b64encode(("%s:%s" % (key, secret)).encode()).decode()
+    hdr = {"Authorization": "Bearer " + tok, "Content-Type": "application/json"}
+    st, _, b = http("PUT", "https://api.filebase.io/v1/names/" + IPNS_LABEL, hdr, json.dumps({"cid": cid}).encode())
+    if st == 404:
+        st, _, b = http("POST", "https://api.filebase.io/v1/names", hdr,
+                        json.dumps({"label": IPNS_LABEL, "cid": cid}).encode())
+    if st >= 300:
+        print("::warning::Filebase IPNS name not updated (HTTP %s): %s" % (st, b[:300].decode("utf-8", "replace")))
+        return {"bucket": bucket, "object": obj, "ipns": None}
+    st, _, b = http("GET", "https://api.filebase.io/v1/names/" + IPNS_LABEL, hdr)
+    info = json.loads(b or b"{}") if st < 300 else {}
+    ipns = info.get("network_key")
+    print("Filebase: IPNS name", IPNS_LABEL, "->", ipns, "->", info.get("cid"))
+    return {"bucket": bucket, "object": obj, "ipns": ipns}
+
+
+# ---------------------------------------------------------------- Pinata
+def pinata(car, cid, stamp):
+    jwt = os.environ.get("PINATA_JWT")
+    if not jwt:
+        print("::warning::Pinata key is not set (PINATA_JWT); Pinata skipped.")
+        return None
+    auth = {"Authorization": "Bearer " + jwt}
+    size = os.path.getsize(car)
+    name = PREFIX + stamp + ".car"
+    meta = {"filename": name, "name": name, "filetype": "application/vnd.ipld.car", "network": "public", "car": "true"}
+    meta_h = ",".join("%s %s" % (k, base64.b64encode(v.encode()).decode()) for k, v in meta.items())
+    # Resumable (tus) upload: Pinata wants it for anything over 100 MB; chunks of at most 50 MiB.
+    st, h, b = http("POST", "https://uploads.pinata.cloud/v3/files", dict(auth, **{
+        "Tus-Resumable": "1.0.0", "Upload-Length": str(size), "Upload-Metadata": meta_h, "Content-Length": "0"}))
+    loc = h.get("Location") or h.get("location")
+    if st not in (200, 201) or not loc:
+        sys.exit("Pinata upload not started (HTTP %s): %s" % (st, b[:300].decode("utf-8", "replace")))
+    if loc.startswith("/"):
+        loc = "https://uploads.pinata.cloud" + loc
+    chunk = 48 * 1024 * 1024
+    off, last = 0, {}
+    with open(car, "rb") as f:
+        while off < size:
+            data = f.read(chunk)
+            for attempt in range(5):
+                st, h, b = http("PATCH", loc, dict(auth, **{
+                    "Tus-Resumable": "1.0.0", "Upload-Offset": str(off),
+                    "Content-Type": "application/offset+octet-stream"}), data, timeout=600)
+                if st in (200, 204):
+                    break
+                time.sleep(5 * (attempt + 1))
+            else:
+                sys.exit("Pinata chunk at %d failed (HTTP %s): %s" % (off, st, b[:300].decode("utf-8", "replace")))
+            off += len(data)
+            last = h
+    got = last.get("Upload-Cid") or last.get("upload-cid")
+    for _ in range(60):
+        if got:
+            break
+        time.sleep(10)
+        st, h, _ = http("HEAD", loc, dict(auth, **{"Tus-Resumable": "1.0.0"}))
+        got = h.get("Upload-Cid") or h.get("upload-cid")
+    if not got:
+        # fall back to the file list
+        st, _, b = http("GET", "https://api.pinata.cloud/v3/files/public?name=" + name, auth)
+        files = (json.loads(b or b"{}").get("data") or {}).get("files") or []
+        got = files[0]["cid"] if files else None
+    if got != cid:
+        sys.exit("Pinata pinned %s, expected %s" % (got, cid))
+    print("Pinata: pinned", cid, "as", name)
+
+    st, _, b = http("GET", "https://api.pinata.cloud/v3/files/public?limit=100", auth)
+    files = [x for x in ((json.loads(b or b"{}").get("data") or {}).get("files") or [])
+             if (x.get("name") or "").startswith(PREFIX)]
+    files.sort(key=lambda x: x.get("name") or "")
+    for x in files[:-KEEP_PINATA]:
+        if x.get("cid") == cid:
+            continue
+        st, _, _ = http("DELETE", "https://api.pinata.cloud/v3/files/public/" + x["id"], auth)
+        print("Pinata: removed old copy", x.get("name"), "HTTP", st)
+    return {"name": name}
+
+
+def main():
+    car, cid = sys.argv[1], sys.argv[2]
+    now = datetime.datetime.now(datetime.timezone.utc)
+    stamp = now.strftime("%Y%m%d-%H%M")
+    fb = pn = None
+    errors = []
+    try:
+        fb = filebase(car, cid, stamp)
+    except SystemExit as e:
+        errors.append(str(e))
+    except Exception as e:  # keep going so the other service still gets its copy
+        errors.append("Filebase: %s" % e)
+    try:
+        pn = pinata(car, cid, stamp)
+    except SystemExit as e:
+        errors.append(str(e))
+    except Exception as e:
+        errors.append("Pinata: %s" % e)
+
+    pinned = [n for n, r in (("filebase", fb), ("pinata", pn)) if r]
+    if pinned:
+        prev = {}
+        try:
+            prev = json.load(open("data/ipfs.json", encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
+        ipns = (fb or {}).get("ipns") or prev.get("ipns")
+        rec = {
+            "about": "Daily web3 (IPFS) copy of entekhab.net. Author: Omid Dabbaghchi Mokri",
+            "cid": cid,
+            "ipns": ipns,
+            "updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "built_at": os.environ.get("BUILT_AT", ""),
+            "size_mb": int(os.path.getsize(car) / 1e6),
+            "pinned_on": pinned,
+            "open": ["https://%s.ipfs.dweb.link/" % cid, "https://%s.ipfs.inbrowser.link/" % cid]
+                    + (["https://%s.ipns.dweb.link/" % ipns] if ipns else []),
+            "previous": ([prev["cid"]] + prev.get("previous", []))[:3] if prev.get("cid") and prev.get("cid") != cid
+                        else prev.get("previous", []),
+        }
+        os.makedirs("data", exist_ok=True)
+        with open("data/ipfs.json", "w", encoding="utf-8") as f:
+            json.dump(rec, f, ensure_ascii=False, indent=1)
+        print(json.dumps(rec, indent=1))
+    for e in errors:
+        print("::error::" + e)
+    if errors or not pinned:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

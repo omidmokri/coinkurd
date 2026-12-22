@@ -1,0 +1,161 @@
+# Author: Omid Dabbaghchi Mokri
+# entekhab.net — web3 backup, step 1: take the site exactly as GitHub Pages last built it and trim it for IPFS.
+#
+# The site that goes on IPFS is the very artifact the Pages build uploaded (it has already passed
+# scripts/leak_guard.py, which runs before every upload), so nothing private can reach IPFS.
+# The free pinning plans are small (Pinata: 1 GB in all, Filebase: 5 GB and 10 GB of traffic a month),
+# so build caches and very large files that the pages never load are left out (scripts/ipfs_exclude.txt).
+#
+# Usage: python -I scripts/ipfs_snapshot.py OUT_DIR
+# Needs GITHUB_TOKEN (actions: read) and GITHUB_REPOSITORY in the environment.
+import fnmatch
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tarfile
+import urllib.request
+import zipfile
+
+API = "https://api.github.com"
+HERE = os.path.dirname(os.path.abspath(__file__))
+TEXT_EXT = (".html", ".js", ".mjs", ".css", ".json", ".webmanifest", ".xml", ".txt")
+
+
+def gh(path):
+    req = urllib.request.Request(API + path, headers={
+        "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "entekhab-web3-backup",
+    })
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+
+def latest_pages_artifact(repo):
+    """Newest unexpired github-pages artifact built from main."""
+    arts = gh("/repos/%s/actions/artifacts?name=github-pages&per_page=30" % repo)["artifacts"]
+    arts = [a for a in arts if not a["expired"] and (a.get("workflow_run") or {}).get("head_branch") == "main"]
+    if not arts:
+        sys.exit("No unexpired github-pages artifact from main; nothing to back up.")
+    arts.sort(key=lambda a: a["created_at"], reverse=True)
+    return arts[0]
+
+
+def load_excludes():
+    pats = []
+    with open(os.path.join(HERE, "ipfs_exclude.txt"), encoding="utf-8") as f:
+        for line in f:
+            line = line.split("#", 1)[0].strip()
+            if line:
+                pats.append(line)
+    return pats
+
+
+def excluded(rel, size, pats, max_mb):
+    if size > max_mb * 1024 * 1024:
+        return "over %d MB" % max_mb
+    for p in pats:
+        if p.endswith("/"):
+            if rel.startswith(p):
+                return p
+        elif fnmatch.fnmatch(rel, p):
+            return p
+    return None
+
+
+def du(root):
+    tot = {}
+    for dp, _, fs in os.walk(root):
+        for f in fs:
+            fp = os.path.join(dp, f)
+            rel = os.path.relpath(fp, root)
+            parts = rel.split(os.sep)
+            key = parts[0] if parts[0] != "data" or len(parts) < 3 else "data/" + parts[1]
+            tot[key] = tot.get(key, 0) + os.path.getsize(fp)
+    return tot
+
+
+def main():
+    out = os.path.abspath(sys.argv[1])
+    repo = os.environ["GITHUB_REPOSITORY"]
+    max_mb = int(os.environ.get("IPFS_MAX_FILE_MB", "25"))
+    art = latest_pages_artifact(repo)
+    print("Pages artifact %s, built %s, run %s, %.0f MB zipped" % (
+        art["id"], art["created_at"], art["workflow_run"]["id"], art["size_in_bytes"] / 1e6))
+
+    work = os.path.abspath("ipfs-work")
+    shutil.rmtree(work, ignore_errors=True)
+    os.makedirs(work)
+    zpath = os.path.join(work, "pages.zip")
+    # curl follows the redirect to the blob store and streams to disk (the zip is ~1 GB)
+    subprocess.run(["curl", "-fsSL", "--retry", "4", "-o", zpath,
+                    "-H", "Authorization: Bearer " + os.environ["GITHUB_TOKEN"],
+                    API + "/repos/%s/actions/artifacts/%s/zip" % (repo, art["id"])], check=True)
+    with zipfile.ZipFile(zpath) as z:
+        z.extract("artifact.tar", work)
+    os.remove(zpath)
+
+    pats = load_excludes()
+    shutil.rmtree(out, ignore_errors=True)
+    os.makedirs(out)
+    kept = dropped = 0
+    drop_by = {}
+    with tarfile.open(os.path.join(work, "artifact.tar")) as t:
+        for m in t:
+            name = m.name[2:] if m.name.startswith("./") else m.name
+            if not name or name == ".":
+                continue
+            if m.issym() or m.islnk() or name.startswith("/") or ".." in name.split("/"):
+                continue  # nothing that could point outside the snapshot
+            if m.isdir():
+                os.makedirs(os.path.join(out, name), exist_ok=True)
+                continue
+            if not m.isfile():
+                continue
+            why = excluded(name, m.size, pats, max_mb)
+            if why:
+                dropped += m.size
+                drop_by[why] = drop_by.get(why, 0) + m.size
+                continue
+            m.name = name
+            t.extract(m, out, set_attrs=False, filter="data")
+            kept += m.size
+    shutil.rmtree(work, ignore_errors=True)
+
+    print("\nKept %.1f MB, left out %.1f MB" % (kept / 1e6, dropped / 1e6))
+    for k, v in sorted(drop_by.items(), key=lambda kv: -kv[1]):
+        print("  left out  %8.1f MB  %s" % (v / 1e6, k))
+    print("\nLargest parts kept:")
+    for k, v in sorted(du(out).items(), key=lambda kv: -kv[1])[:30]:
+        print("  %8.1f MB  %s" % (v / 1e6, k))
+
+    # Warn when a page still asks for something that was left out (so the trim never breaks a page silently).
+    dir_pats = [p for p in pats if p.endswith("/")]
+    hits = {}
+    for dp, _, fs in os.walk(out):
+        for f in fs:
+            if not f.endswith(TEXT_EXT) or os.path.getsize(os.path.join(dp, f)) > 3_000_000:
+                continue
+            try:
+                s = open(os.path.join(dp, f), encoding="utf-8", errors="ignore").read()
+            except OSError:
+                continue
+            for p in dir_pats:
+                if ("/" + p) in s:
+                    hits.setdefault(p, []).append(os.path.relpath(os.path.join(dp, f), out))
+    for p, files in hits.items():
+        print("::warning::%d kept files mention left-out /%s, e.g. %s" % (len(files), p, ", ".join(files[:4])))
+
+    limit = int(os.environ.get("IPFS_MAX_SITE_MB", "450"))
+    with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as o:
+        o.write("artifact_id=%s\nbuilt_at=%s\nsize_mb=%.0f\n" % (art["id"], art["created_at"], kept / 1e6))
+    if kept > limit * 1024 * 1024:
+        sys.exit("Snapshot is %.0f MB, over the %d MB that fits the free plans; trim scripts/ipfs_exclude.txt."
+                 % (kept / 1e6, limit))
+
+
+if __name__ == "__main__":
+    main()

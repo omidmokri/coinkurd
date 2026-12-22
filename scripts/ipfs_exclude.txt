@@ -1,0 +1,17 @@
+# Author: Omid Dabbaghchi Mokri
+# Left out of the IPFS (web3) copy of entekhab.net. One pattern per line:
+#   a path ending in / leaves out that whole folder; anything else is a file pattern (* and ? work).
+# Files over IPFS_MAX_FILE_MB (25 MB) are always left out.
+# Only build caches and big downloads the pages never load belong here: every page must still open.
+
+# Build-time translation caches (the built pages already carry their text)
+data/i18n/
+data/translations.json
+data/i18n_ar.json
+
+# Big downloads and source documents
+*.apk
+*.exe
+*.msi
+*.docx
+02.mp4
