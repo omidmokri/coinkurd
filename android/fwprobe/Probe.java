@@ -18,7 +18,7 @@ public class Probe extends Activity {
             @Override public void run() {
                 String r;
                 try {
-                    HttpURLConnection h = (HttpURLConnection) new URL("http://example.com/").openConnection();
+                    HttpURLConnection h = (HttpURLConnection) new URL("http://1.1.1.1/")   /* an address, so no name lookup can hang */.openConnection();
                     h.setConnectTimeout(8000);
                     h.setReadTimeout(8000);
                     r = "OPEN " + h.getResponseCode();
