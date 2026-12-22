@@ -149,8 +149,7 @@ def main():
             if m.issym() or m.islnk() or name.startswith("/") or ".." in name.split("/"):
                 continue  # nothing that could point outside the snapshot
             if m.isdir():
-                os.makedirs(os.path.join(out, name), exist_ok=True)
-                continue
+                continue  # folders come with their files, so a left-out folder leaves no empty listing behind
             if not m.isfile():
                 continue
             why = excluded(name, m.size, pats, max_mb, old)

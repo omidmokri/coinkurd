@@ -145,6 +145,10 @@ def pinata(car, cid, stamp):
 
 def main():
     car, cid = sys.argv[1], sys.argv[2]
+    if not (os.environ.get("FILEBASE_KEY") or os.environ.get("PINATA_JWT")):
+        print("::warning::No pinning keys yet (FILEBASE_KEY + FILEBASE_SECRET, PINATA_JWT): the copy was built "
+              "and checked but not pinned. The CAR still goes to GitHub Releases.")
+        return
     now = datetime.datetime.now(datetime.timezone.utc)
     stamp = now.strftime("%Y%m%d-%H%M")
     fb = pn = None
@@ -187,6 +191,8 @@ def main():
         with open("data/ipfs.json", "w", encoding="utf-8") as f:
             json.dump(rec, f, ensure_ascii=False, indent=1)
         print(json.dumps(rec, indent=1))
+        with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as o:
+            o.write("pinned=true\n")
     for e in errors:
         print("::error::" + e)
     if errors or not pinned:

@@ -113,10 +113,11 @@ jobs:
           if len(bad) > 10:
               sys.exit(1)
           PY
-          ls -d site/de site/i18n/de 2>/dev/null && echo "::warning::left-out language folders are still in the copy" || true
+          if [ -e site/de ] || [ -e site/i18n/de ]; then echo "::error::left-out language folders are still in the copy"; fail=1; fi
           [ $fail = 0 ] || { echo "::error::a main page did not open from the IPFS copy"; exit 1; }
 
       - name: Pin on Filebase and Pinata, move the IPNS name, record data/ipfs.json
+        id: pub
         if: env.PUBLISH == 'true'
         env:
           FILEBASE_KEY: ${{ secrets.FILEBASE_KEY }}
@@ -128,7 +129,7 @@ jobs:
           python -I scripts/ipfs_publish.py site.car ${{ steps.car.outputs.cid }}
 
       - name: Save data/ipfs.json on main
-        if: env.PUBLISH == 'true'
+        if: env.PUBLISH == 'true' && steps.pub.outputs.pinned == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
