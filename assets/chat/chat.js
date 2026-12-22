@@ -577,7 +577,8 @@
       return;
     }
     if (file.size > MMAX) { toast(T('m_big', fmtSize(MMAX))); return; }
-    file.arrayBuffer().then(function (ab) { sendMedia(new Uint8Array(ab), file.type === 'image/gif' ? 'i' : 'f', file.type === 'image/gif' ? 'image/gif' : (file.type || 'application/octet-stream').slice(0, 80), cleanName(file.name), 0); });
+    var ft = (file.type || '').toLowerCase();
+    file.arrayBuffer().then(function (ab) { sendMedia(new Uint8Array(ab), ft === 'image/gif' ? 'i' : AUD_T[ft] ? 'a' : 'f', file.type === 'image/gif' ? 'image/gif' : (file.type || 'application/octet-stream').slice(0, 80), cleanName(file.name), 0); });
   }
   /* voice: hold the microphone button to record (60 s at most), let go to send, slide off to cancel */
   var rec = null;
