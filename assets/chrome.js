@@ -100,7 +100,11 @@
     };
     N.ekInApp = true; w.Notification = N;
   }
-  function boot() { mount(d.getElementById('ekAlarmBox')); }
+  function boot() {
+    var b = d.getElementById('ekAlarmBox'); mount(b);
+    /* the page may set its language after this ran (a saved Kurdish choice): redraw the line in that language */
+    if (b && w.MutationObserver) new MutationObserver(function () { if (!b.querySelector('details[open]')) mount(b); }).observe(d.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 /* Broken images: an image whose source is gone (expired news CDN, missing archive file) is hidden instead of
@@ -545,7 +549,7 @@
      /market (owner 2026-12-21). The watcher keeps out of /market's way itself and downloads nothing when no alert is on. */
   try {
     if ((/"on":true/.test(localStorage.getItem('ek_pro_alerts') || '') || localStorage.getItem('ek_push')) && !d.querySelector('script[src*="/assets/alert-watch.js"]')) {
-      var aw = d.createElement('script'); aw.src = '/assets/alert-watch.js?v=2'; aw.defer = true; d.body.appendChild(aw);
+      var aw = d.createElement('script'); aw.src = '/assets/alert-watch.js?v=3'; aw.defer = true; d.body.appendChild(aw);
     }
   } catch (e) { /* storage blocked: no alerts to check */ }
 
