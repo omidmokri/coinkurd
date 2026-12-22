@@ -52,3 +52,29 @@ Test on emulators (Android 7 and 13, EICAR test file, a clean file, an app from 
 ## Licence
 
 GNU GPL v3 or later, with the author attribution kept as an additional term: see [LICENSE](LICENSE).
+
+## Nearby chat over Bluetooth (no internet) — Omid Dabbaghchi Mokri
+
+Off until the person presses «روشن کردن چت بلوتوثی» in the chat. Then the app keeps a small foreground service that is
+at once **seen** (advertises one Bluetooth LE service and runs a GATT server) and **looking** (scans for that service
+and connects to the phones and laptops it sees). Every device passes what it hears to its other neighbours (up to 7
+steps) and keeps it for 6 hours for devices that come near later, so a message crosses people who are never in range
+of each other at the same time. The Windows app speaks the same protocol, frame for frame.
+
+* What travels: the chat's own signed events, exactly as the site sends them to its relays. Private messages, groups,
+  photos, files and voice stay end-to-end encrypted; a phone in the middle cannot read or change them
+  (`MeshEvent.java` checks every event's id against its content before keeping or passing it on; the page checks the
+  signature before showing it).
+* One device with internet nearby carries what it hears to the relays and live relay messages to the devices around
+  (except the «نزدیک من» channel, which never leaves the room).
+* The signed copy of the site (pages, scripts, today's prices) also goes from phone to phone (`MeshUpdate.java`), only
+  when no message is waiting: a person's own messages always go first. A copy is taken only when its signature
+  matches the site's update key and every file matches its SHA-256.
+* The page and the app talk through one `WebMessagePort` given only to `https://entekhab.net`; there is still no
+  `addJavascriptInterface`.
+* Permissions: Android 12+ «Nearby devices» (`BLUETOOTH_SCAN` with `neverForLocation`, `BLUETOOTH_ADVERTISE`,
+  `BLUETOOTH_CONNECT`); Android 6–11 need Location for Bluetooth scanning (the position is never used or sent).
+
+Files: `MeshCore.java` (protocol), `MeshEvent.java` (event check), `MeshService.java` (Bluetooth), `MeshUpdate.java`
+(site copy). Tests: `MeshCoreTest.java`, `MeshEventTest.java`, `MeshUpdateTest.java`, the workflow
+`android-mesh-test.yml` (two emulators talking over the emulator's virtual Bluetooth).
