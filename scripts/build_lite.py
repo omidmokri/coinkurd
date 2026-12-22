@@ -433,7 +433,7 @@ class Site:
                          f'<span class="{cls}" data-c="{sym}" dir="ltr">{digits(f"{ch:+.1f}%", lang)}</span>')
         if f.get("v") is not None:
             parts.append(f'{w("fng", ui_lang(lang))} <span data-k="fng">{digits(str(f["v"]), lang)}</span>')
-        return '<span class="t" id="tk">' + " · ".join(parts) + "</span>" if parts else '<span class="t" id="tk"></span>'
+        return '<span class="t" id="tk" dir="ltr">' + " · ".join(parts) + "</span>" if parts else '<span class="t" id="tk"></span>'
 
     def frame(self, path, lang, dirn, title, desc, body, prefix, full_href, extra_head=""):
         ul = ui_lang(lang)
