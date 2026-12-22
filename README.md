@@ -33,7 +33,7 @@
 | `/liquidity/` | نقدینگی و دفتر سفارش زنده |
 | `/coins/` | پروفایل هر کوین با قیمت، تحلیل و تاریخچه |
 | `/etf/`، `/unlocks/`، `/calendar/` | جریان ETF، تقویم آنلاک توکن‌ها، تقویم اقتصادی و احتمالات فدرال رزرو |
-| `/safety/` | بررسی امنیت توکن: هانی‌پات، مالیات پنهان و اجازه‌های قرارداد |
+| `/safety/` | بررسی کلاهبرداری و امنیت: لینک، توکن، آدرس کیف پول، پیام یا عکس و فایل |
 | `/swap/`، `/dex/` | تبدیل رمزارز بین شبکه‌ها و معامله در صرافی غیرمتمرکز |
 | `/academy/`، `/encyclopedia/`، `/bitcoin/` | آموزش، دانشنامهٔ سه‌زبانه و درس‌نامهٔ بیت‌کوین |
 | `/indicators/`، `/studio/` | اندیکاتورهای اختصاصی و استودیو پاین (کدنویسی و بک‌تست) |
@@ -154,3 +154,19 @@ EOF
 ## English
 
 **entekhab.net** is the static site of the Telegram channel [Coin_Kurd](https://t.me/Coin_Kurd), served from GitHub Pages with no backend. Scheduled GitHub Actions fetch, compute and commit every dataset into `data/`, so each number is traceable in git history; live prices are read in the visitor's own browser straight from the exchange. The main piece is `/market/`, a full charting workspace (multi-chart, 900+ indicators, replay with a practice account, backtesting with an optimizer, alerts, derivatives desk, heatmap, ratio charts, seasonality) that needs no account and keeps every drawing and setting in the browser's own storage. Nothing here is financial advice.
+
+---
+
+## مجوز و ذکر منبع · مۆڵەت و ئاماژە بە سەرچاوە · Licence and credit
+
+**فارسی:** کد و محتوای این مخزن کار مهندس امید دباغچی مکری است. استفاده، انتشار و تغییر آن فقط با ذکر کامل منبع آزاد است و برای کسب درآمد مجاز نیست. هر جا از آن استفاده می‌کنید این سطر را با پیوند به فایل یا صفحهٔ اصلی بیاورید و بگویید چه چیزی را تغییر داده‌اید:
+«Omid Dabbaghchi Mokri — Entekhab (entekhab.net), source: https://github.com/omidmokri/coinkurd».
+کد زیر مجوز [PolyForm Noncommercial 1.0.0](LICENSE) است و محتوا (متن‌ها، مقاله‌ها، ترجمه‌ها، تصویرها و داده‌های گردآوری‌شده) زیر [CC BY-NC 4.0](LICENSE-CONTENT.txt). بخش‌هایی که دیگران ساخته‌اند مجوز و نام سازندهٔ خودشان را دارند؛ فهرستشان در [NOTICE](NOTICE) است.
+
+**کوردی:** کۆد و ناوەڕۆکی ئەم کۆگایە کاری ئەندازیار ئومێد دەباغچی مکرییە. بەکارهێنان، بڵاوکردنەوە و گۆڕینی تەنها بە ئاماژەدانی تەواو بە سەرچاوە ئازادە و بۆ داهات پەیداکردن ڕێگەپێدراو نییە. لە هەر شوێنێک بەکاری دەهێنیت ئەم دێڕە لەگەڵ بەستەر بۆ فایل یان پەڕەی ڕەسەن دابنێ و بڵێ چیت گۆڕیوە:
+«Omid Dabbaghchi Mokri — Entekhab (entekhab.net), source: https://github.com/omidmokri/coinkurd».
+کۆد لەژێر مۆڵەتی [PolyForm Noncommercial 1.0.0](LICENSE)ە و ناوەڕۆک (دەق، وتار، وەرگێڕان، وێنە و داتای کۆکراوە) لەژێر [CC BY-NC 4.0](LICENSE-CONTENT.txt). ئەو بەشانەی کەسانی تر دروستیان کردووە مۆڵەت و ناوی دروستکەری خۆیان هەیە؛ لیستەکەیان لە [NOTICE](NOTICE)دایە.
+
+**English:** The code and content in this repository are the work of Omid Dabbaghchi Mokri. You may use, share and change them only with full credit to the source, and never to earn money. Wherever you use them, show this line with a link to the original file or page, and say what you changed:
+"Omid Dabbaghchi Mokri — Entekhab (entekhab.net), source: https://github.com/omidmokri/coinkurd".
+Code is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE); content (texts, articles, translations, images and compiled data) under [CC BY-NC 4.0](LICENSE-CONTENT.txt). Parts made by others keep their own licences and credit; they are listed in [NOTICE](NOTICE).
