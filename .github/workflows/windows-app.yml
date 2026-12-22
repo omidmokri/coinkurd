@@ -1,7 +1,8 @@
 name: Windows app
 
 # Entekhab for Windows (64-bit): built, tested and published on a real Windows machine.
-#   build → the app's own self-test (loads entekhab.net, checks the link rules, saves a picture)
+#   build → the app's own self-test (loads entekhab.net, checks the link rules, saves a picture) → the firewall and
+#   file-check test (Omid Dabbaghchi Mokri)
 #   → installer (NSIS: Persian, Arabic, English) → silent install → the installed app's self-test → a screenshot of
 #   the window as a person sees it → silent uninstall (must leave nothing behind) → publish to /app/windows/.
 # Nothing is published unless every step passed. Pictures of each run go to the ci-windows branch for review.
@@ -60,6 +61,21 @@ jobs:
           if (-not $p.WaitForExit(170000)) { $p.Kill(); throw 'the self-test hung' }
           if (Test-Path ci\selftest-build.json) { Get-Content ci\selftest-build.json }
           if ($p.ExitCode -ne 0) { throw "the self-test failed (exit $($p.ExitCode))" }
+
+      - name: Firewall and file-check test (the built app)
+        # Author: Omid Dabbaghchi Mokri. Cuts the internet of a copy of curl.exe with the app's own firewall code, checks that
+        # it fails while cut and works again once allowed, and checks the EICAR test fingerprint is found as harmful.
+        shell: pwsh
+        run: |
+          $before = Get-NetFirewallProfile | Select-Object Name, Enabled
+          $before | Format-Table
+          Set-NetFirewallProfile -All -Enabled True
+          try {
+            $p = Start-Process windows/bin/Release/net48/Entekhab.exe -ArgumentList '--fwtest', "$PWD\ci\fwtest.json" -PassThru
+            if (-not $p.WaitForExit(300000)) { $p.Kill(); throw 'the firewall test hung' }
+            if (Test-Path ci\fwtest.json) { Get-Content ci\fwtest.json }
+            if ($p.ExitCode -ne 0) { throw "the firewall test failed (exit $($p.ExitCode))" }
+          } finally { foreach ($b in $before) { Set-NetFirewallProfile -Name $b.Name -Enabled $b.Enabled } }
 
       - name: Installer
         shell: pwsh
