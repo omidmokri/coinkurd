@@ -1,0 +1,785 @@
+{
+ "slug": "2026-12-22-trading-sovereign-yield-divergence-in-global-currency-markets",
+ "date": "2026-12-22",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-22T17:56:40+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY",
+  "USDJPY",
+  "SSEC"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-21",
+   "close": 161.623,
+   "chg_1d": 0.08,
+   "chg_1w": -0.15,
+   "chg_1m": 1.88,
+   "chg_1y": 3.63,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "SSEC",
+   "name": "Shanghai Composite",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 3624.26,
+   "chg_1d": 0.12,
+   "chg_1w": -0.23,
+   "chg_1m": 2.56,
+   "chg_1y": -7.14,
+   "source": "Shanghai Composite · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/000001.SS/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.01,
+   "chg_1d": 0.62,
+   "chg_1w": 3.11,
+   "chg_1m": -0.83,
+   "chg_1y": 21.72,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-18",
+   "close": 4.98,
+   "chg_1m": -0.09,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4
+    ],
+    [
+     5,
+     6,
+     7,
+     1,
+     4
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [
+     15
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     16
+    ]
+   ],
+   [
+    [],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     13
+    ],
+    [
+     2
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    [
+     {
+      "expr": "5.01 - 1.5",
+      "result": "3.51",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "5.01 - 1.5",
+      "result": "3.51",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 3.51 ÷ 100",
+      "result": "3510",
+      "given": {
+       "hypothetical capital (USD)": 100000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1000 ÷ (2.5 ÷ 100)",
+      "result": "40000",
+      "given": {
+       "hypothetical risk limit (USD)": 1000.0,
+       "stop-loss percentage": 2.5
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading Sovereign Yield Divergence in Global Currency Markets",
+   "dek": "Learn how widening sovereign bond yield spreads generate international capital flows and influence currency exchange rate dynamics.",
+   "sections": [
+    {
+     "h": "Market Context: US 10Y Yields at 5% Meets China's Stagnation Yield Floor",
+     "t": [
+      "The US 10-year Treasury yield closed at 5.01% on December 21, 2026, while the US 2-year yield stood at 4.841% and the 30-year bond yield reached 5.41%.",
+      "Investors are evaluating upcoming US macroeconomic data, specifically the November Personal Consumption Expenditures index where economists polled by Dow Jones expect headline PCE to show a year-over-year gain of 3.7%. Interest rate derivatives reflect tight monetary expectations, with CME FedWatch tools pricing an 85% probability of a 25 basis point rate hike in January 2027, and Kalshi market-implied odds indicating an 82.3% chance of a quarter-point hike to a 4.25% to 4.5% target range.",
+      "In contrast, China's benchmark 10-year government bond yield has fallen to record lows around 1.5%, with market forecasts pointing to a potential further decline to 1.2% in 2027. Rushabh Amin, senior portfolio manager at Allspring Global Investments, noted that investors are pricing in an extended period of subdued nominal growth, low inflation, and accommodative monetary conditions in China amid persistent household saving and a property sector slump.",
+      "The US Dollar Index stood at 106.16, the USD/JPY reference rate traded at 161.623, and the Shanghai Composite Index closed at 3624.26. Subtracting China's benchmark yield of 1.5% from the US 10-year yield of 5.01% yields a sovereign bond spread of 3.51 percentage points."
+     ]
+    },
+    {
+     "h": "Theoretical Framework: Real Interest Rate Parity and Cross-Border Capital Flows",
+     "t": [
+      "Empirical observations document the uncovered interest parity puzzle, where high interest rate countries tend to have high expected returns on short-term deposits.",
+      "In a rational expectations present-value model, exchange rates exhibit near-random walk behavior when economic fundamentals are integrated processes and discount factors approach unity, while exchange rates retain predictive power over future macro fundamentals.",
+      "Sovereign debt valuation depends on country economic scale and systemic insurance properties. Sovereign bonds issued in the currencies of larger economies command higher relative prices because they offer protection against shocks that affect global asset markets."
+     ]
+    },
+    {
+     "h": "Empirical Research: How Sovereign Bond Spreads Drive FX Volatility Regimes",
+     "t": [
+      "Empirical research provides strong evidence on how sovereign bond yields drive nominal exchange rate dynamics. Liquidity yields on government bonds, when combined with standard economic fundamentals, account for nominal exchange rate movements across G10 economies.",
+      "Monetary policy shifts affect broad financial conditions through term premia adjustments. High-frequency monetary policy surprises cause substantial changes in credit costs, driven primarily by the reaction of term premia and credit spreads.",
+      "In emerging and restricted capital markets, regulatory barriers alter yield transmission. China's capital controls remain substantially binding, maintaining persistent yield gaps between onshore and offshore renminbi rates and granting domestic authorities monetary autonomy despite exchange rate pegs.",
+      "Sovereign yield dynamics directly affect corporate sector financing costs. A 10% increase in sovereign credit risk raises corporate credit risk by an average of 1.1%, demonstrating how sovereign risk spillovers propagate through bank and government dependencies.",
+      "China's national wealth-to-income ratio expanded from 350% in 1978 to 700% in 2015, while the public share of national wealth dropped from 70% to 30%."
+     ]
+    },
+    {
+     "h": "Practical Application: Mapping Rate Differentials to Spot and Forward FX Positions",
+     "t": [
+      "Traders map sovereign yield divergence into currency execution by evaluating interest rate differentials against spot price momentum and forward points. The forward exchange rate is determined mathematically by multiplying the spot rate by the ratio of domestic and foreign interest rate factors over the contract period.",
+      "When trading high-yielding currencies against lower-yielding currencies, the forward exchange rate trades at a discount relative to the spot rate. Market participants must assess whether net yield carry income exceeds expected spot price movement over the trade horizon.",
+      "Risk management plans must account for divergence across asset classes during changing macro regimes. Fixed income asset values fluctuate when rate expectations shift, as seen when the Bloomberg US Aggregate Bond Index dropped 0.58% in 2026 as of December 17 while equity benchmarks like the S&P 500 rose 5.13%."
+     ]
+    },
+    {
+     "h": "Worked Example: Calculating Expected Currency Drift from US-China Yield Spreads",
+     "t": [
+      "Consider a macro trader sizing a position based on sovereign yield spreads.",
+      "First, calculate the nominal sovereign yield spread between the US and China. Using the US 10-year yield of 5.01% and China's 10-year yield of 1.5%, subtracting 1.5 from 5.01 yields a sovereign spread of 3.51 percentage points.",
+      "Second, calculate the annual gross carry income generated on a baseline hypothetical position of 100000 USD.",
+      "Third, calculate the maximum allowable trade position size based on the 1000 USD risk limit and a predefined stop-loss distance of 2.5%."
+     ]
+    },
+    {
+     "h": "Risk Management and Pitfalls: Policy Intervention and Capital Control Shocks",
+     "t": [
+      "Trading sovereign yield divergence involves exposure to policy-driven tail risks. Central banks in low-yield economies can intervene directly in foreign exchange markets to curb excessive currency weakness during structural yield widening.",
+      "Capital controls create persistent market frictions. While controls protect domestic monetary autonomy, cross-border flows have not been large enough to equalize onshore and offshore renminbi yields.",
+      "Macroeconomic data releases present immediate gap risk. If upcoming inflation data like the US PCE prints away from the expected 3.7% year-over-year target, Treasury yields can re-price rapidly."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the 10-year benchmark sovereign bond yield spread between target currency pairs.",
+    "Verify central bank policy trajectories using short-term interest rate futures and prediction market odds.",
+    "Check onshore-offshore yield gaps and regulatory capital controls before entering emerging market currency positions.",
+    "Determine maximum position sizes by scaling risk limits against stop-loss percentages and market volatility.",
+    "Monitor key macroeconomic releases including PCE inflation readings and central bank rate decision dates."
+   ],
+   "mistakes": [
+    "Assuming Uncovered Interest Parity holds consistently in short-term trading, leading to unhedged spot exposures.",
+    "Ignoring central bank currency intervention risks when low-yielding sovereign currencies reach record lows.",
+    "Over-leveraging carry trades without accounting for term premia shifts and sovereign credit risk spillovers.",
+    "Failing to factor capital control frictions into arbitrage models when trading restricted currency pairs."
+   ],
+   "terms": [
+    [
+     "Sovereign Yield Spread",
+     "The difference in interest rates between government bonds of two different nations with matching maturities."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معامله‌گری بر اساس واگرایی بازده اوراق قرضه دولتی در بازارهای جهانی ارز",
+   "dek": "بیاموزید که چگونه افزایش اسپرد بازده اوراق قرضه دولتی باعث ایجاد جریان‌های سرمایه بین‌المللی شده و بر دینامیک نرخ نرخ ارز تاثیر می‌گذارد.",
+   "sections": [
+    {
+     "h": "بستر بازار: رسیدن بازده ۱۰ ساله آمریکا به ۵٪ در کنار کف بازدهی ناشی از رکود چین",
+     "t": [
+      "بازده اوراق ۱۰ ساله خزانه داری آمریکا در ۲۱ دسامبر ۲۰۲۶ در سطح ۵.۰۱٪ بسته شد، در حالی که بازده اوراق ۲ ساله آمریکا در سطح ۴.۸۴۱٪ و بازده اوراق ۳۰ ساله به ۵.۴۱٪ رسید.",
+      "سرمایه‌گذاران در حال ارزیابی داده‌های اقتصاد کلان آتی آمریکا، به ویژه شاخص هزینه‌های مصرف شخصی (PCE) نوامبر هستند؛ جایی که اقتصاددانان شرکت‌کننده در نظرسنجی Dow Jones انتظار دارند PCE اصلی رشد سالانه ۳.۷٪ را نشان دهد. مشتقات نرخ بهره منعکس‌کننده انتشارات انقباضی پولی هستند؛ به‌طوری که ابزار CME FedWatch احتمال ۸۵٪ را برای افزایش ۲۵ نقطه پایه‌ای نرخ بهره در ژانویه ۲۰۲۷ قیمت‌گذاری کرده است و احتمال‌های ضمنی بازار Kalshi نشان‌دهنده شانس ۸۲.۳٪ برای افزایش ربع درصدی نرخ بهره به محدوده هدف ۴.۲۵٪ تا ۴.۵٪ است.",
+      "در مقابل، بازده اوراق قرضه ۱۰ ساله دولتی شاخص چین به سطوح پایینی بی‌سابقه‌ای در حدود ۱.۵٪ کاهش یافته است و پیش‌بینی‌های بازار به احتمال افت بیشتر آن به ۱.۲٪ در سال ۲۰۲۷ اشاره دارند. Rushabh Amin، مدیر ارشد سبد دارایی در Allspring Global Investments، اشاره کرد که سرمایه‌گذاران در میان پس‌انداز مداوم خانوارها و رکود بخش مسکن، دوره طولانی‌مدتی از رشد اسمی ضعیف، تورم پایین و شرایط پولی تسهیلی را در چین قیمت‌گذاری می‌کنند.",
+      "شاخص دلار آمریکا در سطح ۱۰۶.۱۶ قرار داشت، نرخ مرجع USD/JPY در سطح ۱۶۱.۶۲۳ معامله شد و شاخص Shanghai Composite در سطح ۳۶۲۴.۲۶ بسته شد. کسر کردن بازده شاخص ۱.۵٪ چین از بازده ۱۰ ساله ۵.۰۱٪ آمریکا، اسپرد اوراق قرضه دولتی ۳.۵۱ نقطه درصدی را به دست می‌دهد."
+     ]
+    },
+    {
+     "h": "چارچوب نظری: برابری نرخ بهره واقعی و جریان‌های سرمایه فرامرزی",
+     "t": [
+      "مشاهدات تجربی معما یا پازل برابری نرخ بهره پوشش‌نیافته (UIP) را مستند می‌کنند، جایی که کشورهایی با نرخ بهره بالا تمایل دارند بازدهی متوقع بالایی بر روی سپرده‌های کوتاه‌مدت داشته باشند.",
+      "در یک مدل ارزش فعلی با انتظارات عقلایی، زمانی که بنیان‌های اقتصادی فرآیندهای هم‌انباشته باشند و فاکتورهای تنزیل به یک نزدیک شوند، نرخ‌های ارز رفتاری نزدیک به گشت تصادفی از خود نشان می‌دهند، در حالی که نرخ‌های ارز قدرت پیش‌بینی خود را بر بنیان‌های کلان آتی حفظ می‌کنند.",
+      "ارزش‌گذاری بدهی‌های دولتی به مقیاس اقتصادی کشور و ویژگی‌های بیمه سیستمیک بستگی دارد. اوراق قرضه دولتی صادر شده با ارزهای اقتصادهای بزرگتر قیمت‌های نسبی بالاتری دارند زیرا در برابر شوک‌هایی که بازارهای دارایی جهانی را تحت تاثیر قرار می‌دهند، حفاظت ایجاد می‌کنند."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی: چگونه اسپردهای اوراق قرضه دولتی رژیم‌های نوسان بازار ارز را هدایت می‌کنند",
+     "t": [
+      "تحقیقات تجربی شواهد قوی در مورد نحوه هدایت دینامیک نرخ اسمی ارز توسط بازده اوراق قرضه دولتی ارائه می‌دهند. بازده نقدشوندگی اوراق قرضه دولتی، هنگامی که با بنیان‌های اقتصادی استاندارد ترکیب شود، تغییرات نرخ اسمی ارز را در اقتصادهای گروه G10 توضیح می‌دهد.",
+      "تغییرات سیاست پولی از طریق تعدیل صرف ترم (Term Premia) بر شرایط کلی مالی تاثیر می‌گذارد. غافلگیری‌های فرکانس بالا در سیاست‌های پولی باعث تغییرات قابل توجهی در هزینه‌های اعتباری می‌شوند که عمدتاً ناشی از واکنش صرف ترم و اسپردهای اعتباری است.",
+      "در بازارهای نوظهور و بازارهای با سرمایه محدود، موانع مقرراتی انتقال بازده را تغییر می‌دهند. کنترل‌های سرمایه‌ای چین همچنان به طور قابل توجهی الزام‌آور هستند، شکاف‌های بازدهی مداومی را بین نرخ‌های یوآن داخل کشور (Onshore) و خارج از کشور (Offshore) حفظ می‌کنند و با وجود تثبیت نرخ ارز، به مقامات داخلی استقلال پولی می‌دهند.",
+      "دینامیک بازده اوراق قرضه دولتی به طور مستقیم بر هزینه‌های تامین مالی بخش شرکتی تاثیر می‌گذارد. افزایش ۱۰٪ در ریسک اعتباری دولتی باعث افزایش متوسط ۱.۱٪ در ریسک اعتباری شرکتی می‌شود که نشان می‌دهد چگونه سرایت ریسک دولتی از طریق وابستگی‌های متقابل بانک و دولت انتشار می‌یابد.",
+      "نسبت ثروت ملی به درآمد چین از ۳۵۰٪ در سال ۱۹۷۸ به ۷۰۰٪ در سال ۲۰۱۵ افزایش یافت، در حالی که سهم عمومی از ثروت ملی از ۷۰٪ به ۳۰٪ کاهش یافت."
+     ]
+    },
+    {
+     "h": "کاربرد عملی: نگاشت دیفرانسیل‌های نرخ بهره به پوزیشن‌های نقدی (Spot) و آتی (Forward) ارز",
+     "t": [
+      "معامله‌گران واگرایی بازده اوراق قرضه دولتی را با ارزیابی دیفرانسیل‌های نرخ بهره در برابر مومنتوم قیمت اسپات و نقاط فاروارد، به اجرای معامله ارزی تبدیل می‌کنند. نرخ ارز فاروارد به صورت ریاضی از طریق ضرب نرخ اسپات در نسبت فاکتورهای نرخ بهره داخلی و خارجی در طول دوره قرارداد تعیین می‌شود.",
+      "هنگام معامله ارزهای با بازده بالا در برابر ارزهای با بازده پایین‌تر، نرخ ارز فاروارد با دیسکانت (تخفیف) نسبت به نرخ اسپات معامله می‌شود. فعالان بازار باید ارزیابی کنند که آیا درآمد خالص حاصل از کری (Carry) بازدهی از حرکت متوقع قیمت اسپات در افق معامله فراتر می‌رود یا خیر.",
+      "برنامه‌های مدیریت ریسک باید واگرایی در میان کلاس‌های مختلف دارایی را در طول تغییر رژیم‌های کلان لحاظ کنند. ارزش دارایی‌های درآمد ثابت با تغییر انتظارات نرخ بهره نوسان می‌کند، همانطور که با افت ۰.۵۸٪ شاخص Bloomberg US Aggregate Bond در سال ۲۰۲۶ تا ۱۷ دسامبر، همزمان با رشد ۵.۱۳٪ شاخص‌های مرجع سهام مانند S&P 500 مشاهده شد."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: محاسبه انحراف متوقع ارز از اسپردهای بازده آمریکا و چین",
+     "t": [
+      "یک معامله‌گر کلان را در نظر بگیرید که حجم پوزیشن خود را بر اساس اسپردهای بازده اوراق قرضه دولتی تعیین می‌کند.",
+      "ابتدا، اسپرد بازده اسمی اوراق قرضه دولتی بین آمریکا و چین را محاسبه کنید. با استفاده از بازده ۱۰ ساله آمریکا یعنی ۵.۰۱٪ و بازده ۱۰ ساله چین یعنی ۱.۵٪، کسر ۱.۵ از ۵.۰۱ اسپرد دولتی ۳.۵۱ نقطه درصدی را به دست می‌دهد.",
+      "دوم، درآمد ناخالص سالانه حاصل از کری (Carry) را برای یک پوزیشن فرضی پایه ۱۰۰۰۰۰ USD محاسبه کنید.",
+      "سوم، حداکثر حجم مجاز پوزیشن معامله را بر اساس حد ریسک ۱۰۰۰ USD و فاصله حد ضرر (Stop-Loss) تعیین‌شده ۲.۵٪ محاسبه کنید."
+     ]
+    },
+    {
+     "h": "مدیریت ریسک و چالش‌ها: مداخلات سیاستی و شوک‌های کنترل سرمایه",
+     "t": [
+      "معامله‌گری بر اساس واگرایی بازده اوراق قرضه دولتی شامل مواجهه با ریسک‌های دمی (Tail Risks) ناشی از سیاست‌گذاری‌هاست. بانک‌های مرکزی در اقتصادهای با بازده پایین می‌توانند به طور مستقیم در بازارهای ارز مداخله کنند تا از تضعیف بیش از حد ارز در طول تعریض ساختاری بازدهی جلوگیری نمایند.",
+      "کنترل‌های سرمایه‌ای اصطکاک‌های مداومی در بازار ایجاد می‌کنند. اگرچه کنترل‌ها از استقلال پولی داخلی محافظت می‌کنند، اما جریان‌های فرامرزی به اندازه کافی بزرگ نبوده‌اند تا بازدهی یوآن آنشور و آفشور را برابر سازند.",
+      "انتشار داده‌های اقتصاد کلان ریسک گپ (شکاف قیمتی) فوری ایجاد می‌کند. اگر داده‌های تورمی آتی مانند PCE آمریکا مغایر با هدف متوقع سالانه ۳.۷٪ منتشر شوند، بازده اوراق خزانه داری می‌تواند به سرعت تغییر قیمت دهد."
+     ]
+    }
+   ],
+   "checklist": [
+    "اسپرد بازده اوراق قرضه دولتی شاخص ۱۰ ساله را بین جفت‌ارزهای مورد نظر محاسبه کنید.",
+    "مسیر سیاست‌های بانک مرکزی را با استفاده از معاملات آتی نرخ بهره کوتاه‌مدت و احتمالات بازار پیش‌بینی تایید کنید.",
+    "پیش از ورود به پوزیشن‌های ارزی بازارهای نوظهور، شکاف‌های بازده آنشور-آفشور و کنترل‌های مقرراتی سرمایه را بررسی کنید.",
+    "حداکثر حجم پوزیشن را با تطبیق حدود ریسک در برابر درصدهای حد ضرر و نوسانات بازار تعیین کنید.",
+    "انتشار داده‌های کلیدی اقتصاد کلان از جمله آمار تورم PCE و تاریخ‌های تصمیم‌گیری نرخ بهره بانک مرکزی را رصد کنید."
+   ],
+   "mistakes": [
+    "فرض اینکه برابری نرخ بهره پوشش‌نیافته (UIP) به طور مداوم در معاملات کوتاه‌مدت برقرار است، که منجر به مواجهه پوشش‌نداده در بازار اسپات می‌شود.",
+    "نادیفه‌گرفتن ریسک‌های مداخله ارزی بانک مرکزی زمانی که ارزهای دولتی با بازده پایین به سطوح پایینی بی‌سابقه‌ای می‌رسند.",
+    "اهرم‌گیری بیش از حد در معاملات کری (Carry Trade) بدون در نظر گرفتن تغییرات صرف ترم و سرایت ریسک اعتباری دولتی.",
+    "عدم لحاظ اصطکاک‌های کنترل سرمایه در مدل‌های آربیتراژ هنگام معامله جفت‌ارزهای دارای محدودیت."
+   ],
+   "terms": [
+    [
+     "Sovereign Yield Spread",
+     "تفاوت در نرخ بهره بین اوراق قرضه دولتی دو کشور مختلف با سررسیدهای یکسان."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بازرگانیکردن بە جیاوازیی ڕواندۆزی سەروەری لە بازاڕەکانی دراوی جیهانیدا",
+   "dek": "فێربە کە چۆن فراوانبوونی جیاوازیی ڕواندۆزیی بەڵگەنامەکانی قەرزی سەروەری (بەرهەمی بۆندەکان) دەبێتە هۆی دروستبوونی لێشاوی سەرمایەی نێودەوڵەتی و کاریگەری لەسەر دینامیکی نرخی ئاڵوگۆڕی دراو دروست دەکات.",
+   "sections": [
+    {
+     "h": "کۆنتێکستی بازاڕ: ڕواندۆزیی 10 ساڵەی ئەمریکا لە 5% ئاستی کەمی بەرهەمی چەقبوونی چین دەبینێت",
+     "t": [
+      "ڕواندۆزیی 10 ساڵەی بەڵگەنامەکانی خەزێنەی ئەمریکا (US 10-year Treasury yield) لە 21ی کانوونی دەکەمی 2026 لەسەر 5.01% داخرابوو، لە کاتێکدا ڕواندۆزیی 2 ساڵەی ئەمریکا لەسەر 4.841% و ڕواندۆزیی بۆندی 30 ساڵەش گەیشتە 5.41%.",
+      "وەبەرهێنەران هەڵسەنگاندن بۆ داتاکانی ئابووریی کللیی داهاتووی ئەمریکا دەکەن، بەتایبەتی پێنوێنی خەرجییەکانی بەکاربردنی کەسی (PCE) بۆ مانگی تشرینی دووەم، کە ئابووریناسانی ڕاپرسییەکەی Dow Jones پێشبینی دەکەن ساڵانە گەشەی 3.7% تۆمار بکات. داڕێژراوە داراییەکانی نرخەکانی سوود ڕەنگدانەوەی پێشبینییە توندەکانی سیاسەتی نەقدین: ئامرازەکانی CME FedWatch ئەگەری 85% دادەنێن بۆ بەرزکردنەوەی نرخی سوود بە بڕی 25 خاڵی بنەڕەتی لە کانوونی دووەمی 2027، و ئەگەرە ناڕاستەوخۆکانی بازاڕی Kalshi ئاماژە بە ئەگەری 82.3% دەکەن بۆ بەرزکردنەوەی ڕێژەی چوارەک خاڵێک بۆ مەودای ئامانجی 4.25% تا 4.5%.",
+      "لە بەرامبەردا، بەرهەمی پێوەر بۆ بۆندی 10 ساڵەی حکومەتی چین دابەزیوە بۆ ئاستێکی پێوانەیی نزم کە دەوروبەری 1.5%ـە، و پێشبینییەکانی بازاڕ ئاماژە بە دابەزینی زیاتر دەکەن بۆ 1.2% لە ساڵی 2027دا. Rushabh Amin، بەڕێوەبەری باڵای پۆرتفۆلیۆ لە Allspring Global Investments، ئاماژەی بەوە دا کە وەبەرهێنەران نرخ بۆ سەردەمێکی درێژخایەنی گەشەی کەمی ناوەکی، هەڵئاوسانی نزم، و مەرجەکانی سیاسەتی نەقدی ئاسانکار لە چین دادەنێن لە نێوەندی بەردەوامی پاشەکەوتی ماڵان و سستبوونی کەرتی خانوبەرە.",
+      "پێنوێنی دۆلاری ئەمریکی لەسەر 106.16 ڕاوەستابوو، نرخی ئاماژەی USD/JPY لە 161.623 مامەڵەی پێوەکرا، و پێنوێنی Shanghai Composite لەسەر 3624.26 داخرابوو. دەرکردنی بەرهەمی پێوەری 1.5%ی چین لە بەرهەمی 10 ساڵەی ئەمریکا کە 5.01%ـە، جیاوازی بەرهەمی بۆندی سەروەریی 3.51 خاڵی سەدی بەدەستەوە دەدات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی تیۆری: هاوئاستیی نرخی سوودی ڕاستەقینە و لێشاوەکانی سەرمایەی بەپەڕینەوە لە سنور",
+     "t": [
+      "ملاحەزە ئەزموونییەکان بەڵگە لەسەر مەتەڵی هاوئاستیی نرخی سوودی دانەپۆشراو (uncovered interest parity puzzle) دەخەنە ڕوو، کە تێیدا وڵاتانی خاوەن نرخی سوودی بەرز مەیلیان هەیە بۆ هەبوونی گەڕانەوەی چاوەڕوانکراوی بەرز لەسەر سپاردە کورتخایەنەکان.",
+      "لە مۆدێلی بەهای ئێستای پێشبینییە عەقڵانییەکاندا، نرخەکانی ئاڵوگۆڕ ڕەفتارێکی نزیک لە پیاسەی هەڕەمەکی (random walk) نیشان دەدەن کاتێک بنەما ئابوورییەکان پرۆسەی تێکەڵکراون و فاکتەرەکانی دابەزاندن نزیکی یەکتر دەبنەوە، لە کاتێکدا نرخەکانی ئاڵوگۆڕ توانای پێشبینیکردنیان لەسەر بنەما ئابوورییە کلییەکان لە داهاتوودا دەهێڵنەوە.",
+      "بەهاکانی قەرزی سەروەری بەندە لەسەر قەبارەی ئابووریی وڵات و تایبەتمەندییەکانی دڵنیایی سیستەمی. ئەو بۆندە سەروەرییانەی بە دراوی ئابوورییە گەورەکان دەردەچن، نرخە ڕێژەیییە بەرزەکان دەستبەسەردا دەگرن چونکە پاراستن لە بەرامبەر ئەو شۆکانە دابین دەکەن کە کاریگەرییان لەسەر بازاڕی سەرمایە جیهانییەکان هەیە."
+     ]
+    },
+    {
+     "h": "توێژینەوەی ئەزموونی: چۆن جیاوازیی بۆندە سەروەرییەکان ڕژێمەکانی گۆڕانکاریی FX ئاراستە دەکەن",
+     "t": [
+      "توێژینەوە ئەزموونییەکان بەڵگەی بەهێز دابین دەکەن لەسەر ئەوەی چۆن بەرهەمی بۆندە سەروەرییەکان ئەنجامگیرییەکانی نرخی ئاڵوگۆڕی ناوەکی ئاراستە دەکەن. بەرهەمی نەقدینەیی لەسەر بۆندەکانی حکومەت، کاتێک لەگەڵ بنەما ئابوورییە ستانداردەکان تێکەڵ دەکرێت، بەرپرسە لە جوڵەکانی نرخی ئاڵوگۆڕی ناوەکی لە سەرانسەری ئابوورییەکانی G10دا.",
+      "گۆڕانکارییەکانی سیاسەتی نەقدی کاریگەری لەسەر بارودۆخی دارایی بەربڵاو دەکەن لە ڕێگەی ڕێکخستنی پاداشتی مەودا (term premia). سوپرایزەکانی سیاسەتی نەقدی خێرا (High-frequency) دەبنە هۆی گۆڕانکاریی بەرچاو لە تێچووی ئینتیماد (ڕەسید)، کە بە پلەی یەکەم لە ڕێگەی پەرچەکرداری پاداشتی مەودا و جیاوازییەکانی ئینتیمادەوە پاڵپشتی دەکرێن.",
+      "لە بازاڕەکانی سەرمایەی تازەپێگەیشتوو و سنووردارکراودا، بەربەستە ڕێکخراوەییەکان گواستنەوەی بەرهەم دەگۆڕن. کۆنتڕۆڵەکانی سەرمایەی چین بە شێوەیەکی بەرچاو بەستراوەیی دەمێننەوە، کە جیاوازیی بەردەوامی بەرهەم لە نێوان نرخەکانی ڕێنمیبی ناوخۆیی و دەرەکیدا دەهێڵنەوە و سەربەخۆیی نەقدی بە دەسەڵاتدارانی ناوخۆ دەبەخشن باوەڕیان بە بەستنەوەی نرخی ئاڵوگۆڕ هەبێت.",
+      "دینامیکی بەرهەمی سەروەری بە شێوەیەکی ڕاستەوخۆ کاریگەری لەسەر تێچووی دابینکردنی دارایی کەرتی کۆمپانیاکان دەبێت. بەرزبوونەوەی 10% لە مەترسیی ئینتیمادی سەروەری، مەترسیی ئینتیمادی کۆمپانیاکان بە تێکڕای 1.1% بەرز دەکاتەوە، کە ئەوە پیشان دەدات چۆن پەڕینەوەی مەترسیی سەروەری لە ڕێگەی پاشکۆیەتیی بانک و حکومەتەوە بڵاودەبێتەوە.",
+      "ڕێژەی سەروەت بۆ داهاتی نەتەوەیی چین لە 350% لە ساڵی 1978 بۆ 700% لە ساڵی 2015 فراوان بووە، لە کاتێکدا پشکی گشتیی سەروەتی نەتەوەیی لە 70%ـەوە بۆ 30% دابەزیوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی کرداری: نەخشەکێشانی جیاوازیی نرخەکان بۆ پۆزیشنەکانی نێودەست (Spot) و داهاتوو (Forward)",
+     "t": [
+      "بازرگانان جیاوازیی بەرهەمی سەروەری بۆ جێبەجێکردنی دراو نەخشە دەکەن لە ڕێگەی هەڵسەنگاندنی جیاوازییەکانی نرخی سوود لە بەرامبەر مۆمێنتۆمی نرخی دیاریکراوی کاتیی (spot price) و خاڵەکانی داهاتوو (forward points). نرخی ئاڵوگۆڕی داهاتوو لە ڕووی ماتماتیکییەوە بە لێکدانی نرخی کاتیی بە ڕێژەی فاکتەرەکانی نرخی سوودی ناوخۆیی و دەرەکی لە ماوەی گرێبەستەکەدا دیاری دەکرێت.",
+      "کاتی بازرگانیکردن بە دراوە خاوەن بەرهەمە بەرزەکان لە بەرامبەر دراوە خاوەن بەرهەمە نزمەکاندا، نرخی ئاڵوگۆڕی داهاتوو بە داشکاندن دەستکەوت دەبێت بە بەراورد بە نرخی کاتیی. بەشداربووانی بازاڕ دەبێت هەڵسەنگاندن بکەن ئایا داهاتی پاکی دەستکەوتی بەرهەم زیاترە لە جوڵەی چاوەڕوانکراوی نرخی کاتیی لە ماوەی ئاسۆی بازرگانییەکەدا.",
+      "پلانەکانی بەڕێوەبردنی مەترسی دەبێت ڕەچاوی جیاوازی لە سەرانسەری پۆلەکانی دارایی بکەن لە کاتی گۆڕانی ڕژێمە کلییە ئابوورییەکاندا. بەهای داراییە خاوەن داهاتە جێگیرەکان هەڵبەزودابەز دەکەن کاتێک پێشبینییەکانی نرخ دەگۆڕێن، وەک چۆن دیدرا کاتێک پێنوێنی Bloomberg US Aggregate Bond بە بڕی 0.58% لە ساڵی 2026دا تا 17ی کانوونی دووەم دابەزی لە کاتێکدا پێوەرەکانی ئاسۆیی وەک S&P 500 بە بڕی 5.13% بەرزبوونەوە."
+     ]
+    },
+    {
+     "h": "نموونەی ڕوونکراوە: هەژمارکردنی لادانی چاوەڕوانکراوی دراو لە جیاوازیی بەرهەمی ئەمریکا-چین",
+     "t": [
+      "لە بازرگانێکی ئابووریی کلیی بکۆڵەرەوە کە پۆزیشنێک دیاری دەکات لەسەر بنەمای جیاوازیی بەرهەمی سەروەری.",
+      "یەکەم، جیاوازیی بەرهەمی سەروەریی ناوەکی لە نێوان ئەمریکا و چین هەژمار بکه. بە بەکارهێنانی بەرهەمی 10 ساڵەی ئەمریکا کە 5.01%ـە و بەرهەمی 10 ساڵەی چین کە 1.5%ـە، دەرکردنی 1.5 لە 5.01 جیاوازیی سەروەریی 3.51 خاڵی سەدی دەدات بە دەستەوە.",
+      "دووەم، داهاتی گشتیی ساڵانەی کەڵەکەبوو (carry income) هەژمار بکه کە لەسەر پۆزیشنێکی تاقیکاریی گریمانەیی 100000 USD دروست دەبێت.",
+      "سێیەم، زۆرترین قەبارەی ڕێگەپێدراوی پۆزیشنی بازرگانی هەژمار بکه لەسەر بنەمای سنووری مەترسیی 1000 USD و دووریی دیاریکراوی گرتنی زیان (stop-loss) کە 2.5%ـە."
+     ]
+    },
+    {
+     "h": "بەڕێوەبردنی مەترسی و هەڵەکان: دەستوەردانی سیاسەت و شۆکەکانی کۆنتڕۆڵی سەرمایە",
+     "t": [
+      "بازرگانیکردن بە جیاوازیی بەرهەمی سەروەری بریتییە لە بەرکەوتن بە مەترسییە دوورەکان (tail risks) کە بەهۆی سیاسەتەکانەوە دروست دەبن. بانکە ناوەندییەکان لە ئابوورییە خاوەن بەرهەمە نزمەکاندا دەتوانن بە شێوەیەکی ڕاستەوخۆ دەستوەردان لە بازاڕەکانی ئاڵوگۆڕی دراودا بکەن بۆ ڕاگرتنی دابەزینی زۆری دراو لە کاتی فراوانبوونی پێکهاتەییی بەرهەمدا.",
+      "کۆنتڕۆڵەکانی سەرمایە لێکخشاندنی بەردەوام لە بازاڕدا دروست دەکەن. لە کاتێکدا کۆنتڕۆڵەکان بەرگری لە سەربەخۆیی نەقدیی ناوخۆیی دەکەن، لێشاوەکانی بەپەڕینەوە لە سنور ئەوەندە گەورە نەبوون تا بەرهەمەکانی ڕێنمیبی ناوخۆیی و دەرەکی یەکسان بکەنەوە.",
+      "دەرچوونی داتاکانی ئابووریی کلیی مەترسیی بۆشایی دەستبەجێ (gap risk) دەخەنە ڕوو. ئەگەر داتاکانی هەڵئاوسانی داهاتوو وەک PCEی ئەمریکا جیاواز بن لە ئامانجی چاوەڕوانکراوی 3.7%ی ساڵانە، بەرهەمەکانی خەزێنە دەتوانن بە خێرایی نرخەکانیان نوی ببنەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازیی بەرهەمی بۆندی سەروەریی پێوەری 10 ساڵە لە نێوان جووتە دراوە ئامانجدارەکاندا هەژمار بکه.",
+    "پشکنین بۆ ئاڕاستەی سیاسەتی بانکی ناوەندی بکه بە بەکارهێنانی گرێبەستەکانی داهاتووی نرخی سوودی کورتخایەن و ئەگەرەکانی بازاڕی پێشبینی.",
+    "کەلێنەکانی بەرهەمی ناوخۆیی-دەرەکی و کۆنتڕۆڵە ڕێکخراوەییەکانی سەرمایە بپشکنە پێش چوونە ناو پۆزیشنەکانی دراوی بازاڕی تازەپێگەیشتوو.",
+    "زۆرترین قەبارەی پۆزیشنەکان دیاری بکه بە پێوەرکردنی سنوورەکانی مەترسی لە بەرامبەر ڕێژەکانی گرتنی زیان (stop-loss) و توندوتیژیی بازاڕ.",
+    "چادێریی بڵاوکراوە سەرەکییەکانی ئابووریی کلیی بکه لەوانە خوێندنەوەکانی هەڵئاوسانی PCE و بەروارەکانی بڕیاردان لەسەر نرخی سوودی بانکی ناوەندی."
+   ],
+   "mistakes": [
+    "گریمانەکردنی ئەوەی هاوئاستیی نرخی سوودی دانەپۆشراو بە شێوەیەکی بەردەوام لە بازرگانیی کورتخایەندا کاردەکات، کە دەبێتە هۆی بەرکەوتنی نێودەست (spot) کە سیادە نەکراوە.",
+    "پشتگوێخستنی مەترسییەکانی دەستوەردانی بانکی ناوەندی لە دراودا کاتێک دراوە سەروەرییە خاوەن بەرهەمە نزمەکان دەگەنە ئاستە پێوانەیییە نزمییەکان.",
+    "بەکارهێنانی بەرزکەرەوەی زۆر (Over-leveraging) لە بازرگانییەکانی دەستکەوتدا (carry trades) بێ ڕەچاوکردنی گۆڕانکارییەکانی پاداشتی مەودا و پەڕینەوەی مەترسیی ئینتیمادی سەروەری.",
+    "فەرامۆشکردنی فاکتەرکردنی لێکخشاندنەکانی کۆنتڕۆڵی سەرمایە لە مۆدێلەکانی جیاوازیی نرخدا (arbitrage) کاتێک بازرگانی بە جووتە دراوە سنووردارکراوەکان دەکرێت."
+   ],
+   "terms": [
+    [
+     "جیاوازیی بەرهەمی سەروەری (Sovereign Yield Spread)",
+     "جیاوازیی نرخەکانی سوود لە نێوان بۆندەکانی حکومەتی دوو وڵاتی جیاواز کە خاوەن ماوەی گەیشتنی یەکسانن."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.01 on 2026-12-21; change over 1 day: 0.62%; change over 1 week: 3.11%; change over 1 month: -0.83%; change over 1 year: 21.72%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T17:40:46+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+   "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-22T08:42: 10-year yield remains above 5% as investors look ahead to a key inflation gauge. The article's own text: U.S. Treasury yields were little changed on Tuesday as investors looked ahead to a key inflation gauge amid a holiday-shortened trading week. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The 10-year Treasury note yield rose less than 1 basis point to 5.011%. The 30-year Treasury bond yield was up 1 basis point at 5.41%. The 2-year Treasury note yield was down more than 1 basis point to 4.841%. One basis point is equal to 0.01%, and yields and prices move in opposite directions. Wednesday will bring November's personal consumption expenditures index, the Federal Reserve's preferred inflation gauge, which investors will watch closely for clues on the central bank's future monetary policy. Economists polled by Dow Jones are expecting headline PCE to show a flat month-over-month reading but a year-over-year gain of 3.7%. The Fed is widely expected to hike rates with traders pricing in an 85% chance of a quarter-percentage-point hike in January, bringing the Fed funds target range to 4.25% to 4.5%, according to the CME FedWatch Tool . Investors assessed the latest consumer confidence reading on Tuesday, which showed a weakening to 92.2 in December from 102.4 in November, according to The Conference…",
+   "checked": {
+    "at": "2026-12-22T17:41:06+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-22",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 82.3, \"hold\": 15.3, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 60.4, \"hold\": 34.3, \"cut 25bp\": 3.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-22T17:41:06+00:00",
+    "status": 429
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
+   "url": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-22T02:48: China's record-low bond yields are stoking worries of a Japan-style stagnation. The article's own text: With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu China's relentless bond rally is flashing an ominous signal for the world's second-largest economy: the risk of a prolonged stagnation similar to the one that haunted Japan for decades. The yield on China's benchmark 10-year government bond has fallen to record lows of around 1.5%, with some market forecasts pointing to a further decline to 1.2% in 2027. Bond yields move inversely to prices. While policymakers elsewhere are grappling with stubborn inflation and economies staring at higher-for-longer interest rates, Beijing faces an almost opposite situation: households unwilling to spend, businesses reluctant to borrow and a protracted property slump that has eroded consumer confidence. \"Investors are increasingly pricing an extended period of subdued nominal growth, low inflation and accommodative monetary conditions,\" said Rushabh Amin, senior portfolio manager at Allspring Global Investments. China's bond market underscores a growing imbalance in its economy: while its export machine and…",
+   "checked": {
+    "at": "2026-12-22T17:41:07+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T17:40:45+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "USD/JPY — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-21",
+   "excerpt": "USD/JPY (JPY), source ECB reference rate · Frankfurter (close only): daily close 161.623 on 2026-12-21; change over 1 day: 0.08%; change over 1 week: -0.15%; change over 1 month: 1.88%; change over 1 year: 3.63%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T17:40:46+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "Shanghai Composite — Shanghai Composite · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/000001.SS/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Shanghai Composite (pts), source Shanghai Composite · Yahoo Finance: daily close 3624.26 on 2026-12-21; change over 1 day: 0.12%; change over 1 week: -0.23%; change over 1 month: 2.56%; change over 1 year: -7.14%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T17:40:46+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Exchange Rates, Interest Rates, and the Risk Premium",
+   "url": "https://doi.org/10.1257/aer.20121365",
+   "publisher": "American Economic Review",
+   "authors": [
+    "Charles Engel"
+   ],
+   "date": "2016",
+   "cited_by": 458,
+   "excerpt": "The uncovered interest parity puzzle concerns the empirical regularity that high interest rate countries tend to have high expected returns on short term deposits. A separate puzzle is that high real interest rate countries tend to have currencies that are stronger than can be accounted for by the path of expected real interest differentials under uncovered interest parity. These two findings have apparently contradictory implications for the relationship of the foreign-exchange risk premium and interest-rate differentials. We document these puzzles, and show that existing models appear unable to account for both. A model that might reconcile the findings is discussed. (JEL E43, F31, G15)",
+   "checked": {
+    "at": "2026-12-22T17:41:09+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Exchange Rates and Fundamentals",
+   "url": "https://doi.org/10.1086/429137",
+   "publisher": "Journal of Political Economy",
+   "authors": [
+    "Charles Engel",
+    "Kenneth D. West"
+   ],
+   "date": "2005",
+   "cited_by": 1176,
+   "excerpt": "We show analytically that in a rational expectations present‐value model, an asset price manifests near–random walk behavior if fundamentals are I(1) and the factor for discounting future fundamentals is near one. We argue that this result helps explain the well‐known puzzle that fundamental variables such as relative money supplies, outputs, inflation, and interest rates provide little help in predicting changes in floating exchange rates. As well, we show that the data do exhibit a related link suggested by standard models—that the exchange rate helps predict these fundamentals. The implication is that exchange rates and fundamentals are linked in a way that is broadly consistent with asset‐pricing models of the exchange rate.",
+   "checked": {
+    "at": "2026-12-22T17:41:08+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Country Size, Currency Unions, and International Asset Returns",
+   "url": "https://doi.org/10.1111/jofi.12081",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Tarek Alexander Hassan"
+   ],
+   "date": "2013",
+   "cited_by": 229,
+   "excerpt": "Differences in real interest rates across developed economies are puzzlingly large and persistent. I propose a simple explanation: bonds issued in the currencies of larger economies are expensive because they insure against shocks that affect a larger fraction of the world economy. I show that, indeed, differences in the size of economies explain a large fraction of the cross‐sectional variation in currency returns. The data also support additional implications of the model: the introduction of a currency union lowers interest rates in participating countries, and stocks in the nontraded sector of larger economies pay lower expected returns.",
+   "checked": {
+    "at": "2026-12-22T17:41:09+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Liquidity and Exchange Rates: An Empirical Investigation",
+   "url": "https://doi.org/10.1093/restud/rdac072",
+   "publisher": "The Review of Economic Studies",
+   "authors": [
+    "Charles Engel",
+    "Steve Pak Yeung Wu"
+   ],
+   "date": "2022",
+   "cited_by": 107,
+   "excerpt": "We find strong empirical evidence that the liquidity yield on government bonds in combination with standard economic fundamentals can well account for nominal exchange rate movements. We find impressive evidence that changes in the liquidity yield are significant in explaining exchange rate changes for all the G10 countries, and we stress that the US dollar is not special in this relationship. We show how these relationships arise out of a canonical two-country New Keynesian model with liquidity returns. Additionally, we find a role for sovereign default risk and currency swap market frictions.",
+   "checked": {
+    "at": "2026-12-22T17:41:08+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Monetary Policy Surprises, Credit Costs, and Economic Activity",
+   "url": "https://doi.org/10.1257/mac.20130329",
+   "publisher": "American Economic Journal: Macroeconomics",
+   "authors": [
+    "Mark L. Gertler",
+    "Péter Karádi"
+   ],
+   "date": "2015",
+   "cited_by": 2329,
+   "excerpt": "We provide evidence on the transmission of monetary policy shocks in a setting with both economic and financial variables. We first show that shocks identified using high frequency surprises around policy announcements as external instruments produce responses in output and inflation that are typical in monetary VAR analysis. We also find, however, that the resulting “modest” movements in short rates lead to “large” movements in credit costs, which are due mainly to the reaction of both term premia and credit spreads. Finally, we show that forward guidance is important to the overall strength of policy transmission. (JEL E31, E32, E43, E44, E52, G01)",
+   "checked": {
+    "at": "2026-12-22T17:41:08+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "EFFICACY OF CHINA'S CAPITAL CONTROLS: EVIDENCE FROM PRICE AND FLOW DATA",
+   "url": "https://doi.org/10.1111/j.1468-0106.2007.00392.x",
+   "publisher": "Pacific Economic Review",
+   "authors": [
+    "Guonan Ma",
+    "Robert Neil McCauley"
+   ],
+   "date": "2008",
+   "cited_by": 186,
+   "excerpt": "The paper argues that China's capital controls remain substantially binding. This has allowed the Chinese authorities to retain some degree of short‐term monetary autonomy, despite the fixed exchange rate to July 2005. Although the Chinese capital controls have not been watertight, we find sustained and significant gaps between onshore and offshore renminbi interest rates and persistent dollar/renminbi interest rate differentials during the period of a de facto dollar peg. While some cross‐border flows do respond to market expectations and relative yields, they have not been large enough to equalise onshore and offshore renminbi yields.",
+   "checked": {
+    "at": "2026-12-22T17:41:08+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Sovereign to Corporate Risk Spillovers",
+   "url": "https://doi.org/10.1111/jmcb.12497",
+   "publisher": "Journal of money, credit and banking",
+   "authors": [
+    "Patrick Augustin",
+    "Hamid Boustanifar",
+    "Johannes Breckenfelder"
+   ],
+   "date": "2018",
+   "cited_by": 112,
+   "excerpt": "The first Greek bailout on April 11, 2010 triggered a significant reevaluation of sovereign credit risk across Europe. We exploit this event to examine the transmission of sovereign to corporate credit risk. A 10% increase in sovereign credit risk raises corporate credit risk on average by 1.1% after the bailout. The evidence is suggestive of risk spillovers from sovereign to corporate credit risk through a financial and a fiscal channel, as the effects are more pronounced for firms that are bank or government dependent. We find no support for indirect risk transmission through a deterioration of macroeconomic fundamentals.",
+   "checked": {
+    "at": "2026-12-22T17:41:08+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Capital Accumulation, Private Property, and Rising Inequality in China, 1978–2015",
+   "url": "https://doi.org/10.1257/aer.20170973",
+   "publisher": "American Economic Review",
+   "authors": [
+    "Thomas Piketty",
+    "Li Yang",
+    "Gabriel Zucman"
+   ],
+   "date": "2019",
+   "cited_by": 586,
+   "excerpt": "We combine national accounts, surveys, and new tax data to study the accumulation and distribution of income and wealth in China from 1978 to 2015. The national wealth-income ratio increased from 350 percent in 1978 to 700 percent in 2015, while the share of public property in national wealth declined from 70 percent to 30 percent. We provide sharp upward revision of official inequality estimates. The top 10 percent income share rose from 27 percent to 41 percent between 1978 and 2015; the bottom 50 percent share dropped from 27 percent to 15 percent. China’s inequality levels used to be close to Nordic countries and are now approaching US levels. (JEL D31, E01, E23, O11, P24, P26, P36)",
+   "checked": {
+    "at": "2026-12-22T17:41:08+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "news",
+   "title": "Investors are betting on a bond bounce in 2027. Here's why",
+   "url": "https://www.cnbc.com/2026/12/21/2027-bond-market-outlook.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-21",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-21T06:00: Investors are betting on a bond bounce in 2027. Here's why. The article's own text: Bond managers say higher yields could boost income in 2027. Two favor five- to seven-year bonds, and easing inflation could lift prices. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Bond managers see more opportunity in 2027 as higher yields offer more income and easing inflation could lift bond prices. Market pros say that if inflation continues to cool, bond prices could rise on top of the income investors already collect, while offering protection against the risk faced by equity markets from a potential AI spending slowdown or weaker economic growth. \"This is a moment where I think you can have a more constructive view as a fixed income investor than you have done for a long, long time,\" said Mark Dowding, chief investment officer for BlueBay Fixed Income at RBC BlueBay Asset Management. Inflation pressures and interest rate expectations climbed in 2026, driving yields higher and bond prices lower across the U.S., the U.K. and Europe. The Bloomberg U.S. Aggregate Bond Index is down 0.58% for the year as of Dec. 17's close, with longer-dated paper and junk bonds also lagging. By comparison, the broad-based S&P 500 is up 5.13%. But Keith Patton, head of global and unconstrained fixed income…",
+   "checked": {
+    "at": "2026-12-22T17:41:07+00:00",
+    "status": 200
+   },
+   "n": 16
+  }
+ ],
+ "words": 914,
+ "read_min": 4,
+ "check": {
+  "supported": 20,
+  "partial": 13,
+  "unsupported": 4,
+  "unchecked": 0,
+  "numbers": 4
+ },
+ "models": {
+  "gemini-3.6-flash": 5,
+  "gemini-3.5-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
