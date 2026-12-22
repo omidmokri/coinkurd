@@ -678,6 +678,8 @@
   function head() {
     var title = $('ch-title'), sub = $('ch-sub');
     title.textContent = ''; sub.textContent = '';
+    /* what is open, for the round icon beside the title on wide screens */
+    $('ch-app').setAttribute('data-v', view === 'chan' ? (cur ? (cur.room ? 'room' : 'chan') : 'none') : view);
     $('ch-back').hidden = view === 'chan';
     $('ch-gbar').hidden = view !== 'grp';
     if (view !== 'grp') { $('ch-ginv').hidden = true; }
