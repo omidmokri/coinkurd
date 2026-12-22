@@ -51,11 +51,13 @@ jobs:
       - name: Install IPFS (Kubo, checked against its published SHA-512)
         run: |
           set -euo pipefail
-          V=$(curl -fsSL https://dist.ipfs.tech/kubo/versions | grep -v -- '-rc' | tail -1)
+          # From Kubo's GitHub releases; the IPFS project's own dist.ipfs.tech is the fallback.
+          V=$(curl -fsSL --retry 3 https://api.github.com/repos/ipfs/kubo/releases/latest | python3 -c 'import json,sys;print(json.load(sys.stdin)["tag_name"])')
           T=kubo_${V}_linux-amd64.tar.gz
           mkdir -p /tmp/kubo && cd /tmp/kubo
-          curl -fsSLO "https://dist.ipfs.tech/kubo/$V/$T"
-          curl -fsSLO "https://dist.ipfs.tech/kubo/$V/$T.sha512"
+          for base in "https://github.com/ipfs/kubo/releases/download/$V" "https://dist.ipfs.tech/kubo/$V"; do
+            curl -fsSL --retry 3 --connect-timeout 20 -O "$base/$T" && curl -fsSL --retry 3 --connect-timeout 20 -O "$base/$T.sha512" && break
+          done
           sha512sum -c "$T.sha512"
           tar xzf "$T"
           sudo install kubo/ipfs /usr/local/bin/ipfs

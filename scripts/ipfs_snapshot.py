@@ -83,11 +83,16 @@ def old_post_ids(t, days):
 def excluded(rel, size, pats, max_mb, old_posts=()):
     if size > max_mb * 1024 * 1024:
         return "over %d MB" % max_mb
+    for p in pats:
+        if p.startswith("!") and (rel.startswith(p[1:]) if p.endswith("/") else fnmatch.fnmatch(rel, p[1:])):
+            return None  # kept on purpose
     if old_posts:
         m = POST_RE.search(rel)
         if m and m.group(1) in old_posts:
             return "posts older than the kept days"
     for p in pats:
+        if p.startswith("!"):
+            continue
         if p.endswith("/"):
             if rel.startswith(p):
                 return p
@@ -184,7 +189,9 @@ def main():
             print("  %8.1f MB  %s" % (v / 1e6, k))
 
     # Warn when a page still asks for something that was left out (so the trim never breaks a page silently).
-    dir_pats = [p for p in pats if p.endswith("/")]
+    # (the extra languages are left out on purpose, so their switcher links are not reported)
+    dir_pats = [p for p in pats if p.endswith("/") and not p.startswith("!")
+                and not re.fullmatch(r"[a-z]{2,3}/|i18n/", p)]
     hits = {}
     for dp, _, fs in os.walk(out):
         for f in fs:
