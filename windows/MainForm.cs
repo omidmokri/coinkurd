@@ -206,6 +206,7 @@ namespace Entekhab
         async void OnNavigationCompleted(object sender, CoreWebView2NavigationCompletedEventArgs e)
         {
             var c = web.CoreWebView2;
+            if (MeshTestRoot != null) { HideSplash(); return; }       // the nearby-chat bridge test reads the page itself
             if (!e.IsSuccess && e.WebErrorStatus != CoreWebView2WebErrorStatus.OperationCanceled)
             {
                 ShowOffline();
@@ -530,7 +531,7 @@ namespace Entekhab
         {
             testing = true;
             c.SetVirtualHostNameToFolderMapping("entekhab.net", MeshTestRoot, CoreWebView2HostResourceAccessKind.Allow);
-            c.Navigate("https://entekhab.net/tests/mesh-emu/?dev=w");
+            c.Navigate("https://entekhab.net/tests/mesh-emu/index.html?dev=w");
             await Task.Delay(25000);
             string log = "";
             try { log = Json.Deserialize<string>(await c.ExecuteScriptAsync("document.getElementById('log').textContent")) ?? ""; } catch { }
