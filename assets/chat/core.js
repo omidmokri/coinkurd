@@ -178,6 +178,38 @@
   }
   function geoPresence(gh, sk) { return sign({ kind: 20001, tags: [['g', gh]], content: '' }, sk); }
 
+  /* ---------------- the analysis feed ----------------
+     Ordinary public Nostr notes (kind 1) marked #entekhab, so any Nostr app can read, follow, like and repost them,
+     and likes (kind 7), reposts (kind 6), the follow list (kind 3) and the profile name (kind 0) are the usual kinds.
+     The feed has one key per browser, kept apart from the chat keys; its public address (npub) can be shared. */
+  var B32 = 'qpzry9x8gf2tvdw0s3jn54khce6mua7l';
+  function b32poly(v) { var G = [0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3], c = 1; for (var i = 0; i < v.length; i++) { var t = c >> 25; c = ((c & 0x1ffffff) << 5) ^ v[i]; for (var j = 0; j < 5; j++) { if ((t >> j) & 1) { c ^= G[j]; } } } return c; }
+  function b32hrp(h) { var r = []; for (var i = 0; i < h.length; i++) { r.push(h.charCodeAt(i) >> 5); } r.push(0); for (i = 0; i < h.length; i++) { r.push(h.charCodeAt(i) & 31); } return r; }
+  function conv(data, from, to, pad) { var acc = 0, bits = 0, out = [], max = (1 << to) - 1; for (var i = 0; i < data.length; i++) { acc = (acc << from) | data[i]; bits += from; while (bits >= to) { bits -= to; out.push((acc >> bits) & max); } } if (pad && bits) { out.push((acc << (to - bits)) & max); } else if (!pad && (bits >= from || ((acc << (to - bits)) & max))) { return null; } return out; }
+  function bech32(hrp, bytes) {
+    var d = conv(bytes, 8, 5, true), v = b32hrp(hrp).concat(d, [0, 0, 0, 0, 0, 0]), m = b32poly(v) ^ 1, s = hrp + '1';
+    for (var i = 0; i < d.length; i++) { s += B32[d[i]]; } for (i = 0; i < 6; i++) { s += B32[(m >> (5 * (5 - i))) & 31]; } return s;
+  }
+  function unbech32(str) {
+    str = String(str || '').toLowerCase().trim(); var p = str.lastIndexOf('1'); if (p < 1 || str.length > 200) { return null; }
+    var hrp = str.slice(0, p), d = []; for (var i = p + 1; i < str.length; i++) { var c = B32.indexOf(str[i]); if (c < 0) { return null; } d.push(c); }
+    if (d.length < 7 || b32poly(b32hrp(hrp).concat(d)) !== 1) { return null; }
+    var by = conv(d.slice(0, -6), 5, 8, false); return by ? { hrp: hrp, bytes: new Uint8Array(by) } : null;
+  }
+  function npub(pubHex) { return bech32('npub', unhex(pubHex)); }
+  function npubHex(s) { var r = unbech32(s); return r && r.hrp === 'npub' && r.bytes.length === 32 ? hex(r.bytes) : (/^[0-9a-f]{64}$/.test(s) ? s : null); }
+  function nsec(sk) { return bech32('nsec', sk); }
+  function hashtags(text) { var t = {}, m, re = /(^|\s)#([\p{L}\p{M}\p{N}_\u200c]{2,30})/gu; while ((m = re.exec(text))) { t[m[2].toLowerCase()] = 1; } return Object.keys(t).slice(0, 8); }
+  function feedNote(text, sk) {
+    if (!/(^|\s)#entekhab(\s|$)/i.test(text)) { text = text.replace(/\s+$/, '') + '\n\n#entekhab'; }
+    var tags = hashtags(text).map(function (h) { return ['t', h]; }); if (!tags.some(function (x) { return x[1] === 'entekhab'; })) { tags.push(['t', 'entekhab']); }
+    return sign({ kind: 1, tags: tags, content: text }, sk);
+  }
+  function feedLike(e, sk) { return sign({ kind: 7, tags: [['e', e.id], ['p', e.pubkey], ['k', '1']], content: '+' }, sk); }
+  function feedRepost(e, sk, relay) { return sign({ kind: 6, tags: [['e', e.id, relay || ''], ['p', e.pubkey]], content: JSON.stringify(e) }, sk); }
+  function feedFollows(list, sk) { return sign({ kind: 3, tags: list.slice(0, 2000).map(function (p) { return ['p', p]; }), content: '' }, sk); }
+  function feedProfile(name, sk) { return sign({ kind: 0, tags: [], content: JSON.stringify({ name: name, about: 'entekhab.net' }) }, sk); }
+
   /* ---------------- market rooms ----------------
      Seven fixed public rooms about the market. A room message is a NIP-28 public-chat message (kind 42) whose root
      is the room's id: SHA-256 of "entekhab-market-room:" and the room's short name, the same everywhere. Relays keep
@@ -392,7 +424,7 @@
     sign: sign, verify: verify, eventId: eventId, pubOf: pubOf, tag: tag,
     geoKey: geoKey, newSecret: newSecret, hex: hex, unhex: unhex,
     convKey: convKey, nip44Encrypt: nip44Encrypt, nip44Decrypt: nip44Decrypt, padLen: padLen,
-    dmWraps: dmWraps, dmOpen: dmOpen, geoMessage: geoMessage, geoPresence: geoPresence, ROOMS: ROOMS, roomId: roomId, roomMessage: roomMessage,
+    dmWraps: dmWraps, dmOpen: dmOpen, geoMessage: geoMessage, geoPresence: geoPresence, ROOMS: ROOMS, roomId: roomId, roomMessage: roomMessage, npub: npub, npubHex: npubHex, nsec: nsec, hashtags: hashtags, feedNote: feedNote, feedLike: feedLike, feedRepost: feedRepost, feedFollows: feedFollows, feedProfile: feedProfile,
     groupName: groupName, groupKeys: groupKeys, memberKey: memberKey, groupFromPassword: groupFromPassword,
     groupInvite: groupInvite, groupParse: groupParse, groupWrap: groupWrap, groupOpen: groupOpen,
     relayUrl: relayUrl, nearest: nearest, Pool: Pool
