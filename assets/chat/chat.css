@@ -373,3 +373,7 @@ body.ch-noscroll{overflow:hidden}
   .ch-msg{max-width:72%}
   .ch-avs .ch-msg:not(.me){max-width:calc(72% - 40px)}
 }
+
+/* the floating help button never covers the chat's send button: it fades out while the chat window is on screen - Omid Dabbaghchi Mokri */
+#ask-fab{transition:opacity .2s,transform .2s,box-shadow .15s}
+html.ch-live #ask-fab{opacity:0;pointer-events:none;transform:scale(.85)}

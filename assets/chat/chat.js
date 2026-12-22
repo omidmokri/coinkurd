@@ -22,6 +22,11 @@
   /* the host page's panels can make position:fixed relative to themselves, so the guide, the name menu and the
      toast move to <body> there */
   if (EMBED) { ['ch-help', 'ch-menu', 'ch-toast'].forEach(function (id) { var n = $(id); if (n) { doc.body.appendChild(n); scopes.push(n); } }); }
+  /* the site's floating help button sits on the chat's send button, so it steps aside while the chat window is on
+     screen (on /me/ only while the chat tab is open) and comes back when the page is scrolled past it - Omid Dabbaghchi Mokri */
+  if (win.IntersectionObserver) {
+    new IntersectionObserver(function (es) { var e = es[es.length - 1]; de.classList.toggle('ch-live', e.isIntersecting && e.intersectionRatio > 0.15); }, { threshold: [0, 0.15, 0.5] }).observe(app);
+  }
   if (!C || !win.WebSocket || !win.crypto || !win.crypto.getRandomValues) { $('ch-nojs').hidden = false; $('ch-nojs-t').hidden = true; return; }
   var ls = {
     get: function (k) { try { return win.localStorage.getItem(k); } catch (e) { return null; } },
