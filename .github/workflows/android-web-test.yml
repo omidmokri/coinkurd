@@ -38,6 +38,9 @@ jobs:
       - name: Serve both versions of the site
         run: |
           for v in new old; do (cd $v && python3 scripts/chrome.py || echo "chrome refresh skipped in $v"); done
+          # the site asks browsers to fetch everything over https; the runner serves plain http, so only here that line goes
+          for v in new old; do grep -rlZ --include=*.html 'upgrade-insecure-requests' $v | xargs -0 -r sed -i 's/upgrade-insecure-requests;\? \?//g'; done
+          grep -c 'upgrade-insecure' new/index.html old/index.html || true
           (cd new && nohup python3 -m http.server 8000 --bind 0.0.0.0 >/tmp/new.log 2>&1 &)
           (cd old && nohup python3 -m http.server 8001 --bind 0.0.0.0 >/tmp/old.log 2>&1 &)
           sleep 2; curl -sI http://127.0.0.1:8000/ | head -1; curl -sI http://127.0.0.1:8001/ | head -1
