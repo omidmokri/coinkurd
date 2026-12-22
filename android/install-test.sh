@@ -3,7 +3,7 @@
 # Installs OLD, then NEW over it as an update, opens the app and the phone guard screen, and writes what happened to OUT.
 set -u
 OLD=$1; NEW=$2; OUT=$3; PKG=net.entekhab.app; mkdir -p "$OUT"; R="$OUT/result.txt"
-adb() { timeout 120 command adb "$@"; }  # a dead emulator must not hang the job
+ADB=$(command -v adb); adb() { timeout 120 "$ADB" "$@"; }  # a dead emulator must not hang the job
 adb install "$OLD" > "$OUT/install-old.txt" 2>&1; echo "old install: $(tail -1 "$OUT/install-old.txt")" >> "$R"
 adb shell dumpsys package $PKG | grep -m2 "versionName\|versionCode" >> "$R"
 timeout 40 adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 8
