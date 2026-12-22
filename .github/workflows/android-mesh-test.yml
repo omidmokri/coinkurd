@@ -62,9 +62,11 @@ jobs:
           nohup python3 -m http.server 8000 --bind 0.0.0.0 > /tmp/srv.log 2>&1 &
           sleep 2; curl -sI http://127.0.0.1:8000/tests/mesh-emu/ | head -1; curl -s http://127.0.0.1:8000/offline/mesh/m.json | head -c 200; echo
       - name: Build the two test apps
+        timeout-minutes: 15
         run: |
+          set -x
           sudo apt-get update -q
-          sudo apt-get install -y -q aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 android-framework-res imagemagick
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 android-framework-res imagemagick
           keytool -genkeypair -keystore /tmp/test.p12 -storetype PKCS12 -storepass testpass -keypass testpass -alias entekhab \
             -keyalg RSA -keysize 2048 -validity 2 -dname "CN=entekhab test"
           for v in a b; do
@@ -87,10 +89,11 @@ jobs:
           s = s.replace('"https://entekhab.net/offline/mesh/"', '"http://10.0.2.2:%s/offline/mesh/"' % ('8000' if v == 'a' else '9'), 1)
           assert pub in s; open(p, 'w').write(s)
           PY
-            (cd /tmp/src-$v && KEYSTORE=/tmp/test.p12 KS_PASS=testpass OUT=/tmp/b-$v bash build.sh >/dev/null) && cp /tmp/b-$v/entekhab-v*.apk /tmp/test-$v.apk
+            (cd /tmp/src-$v && KEYSTORE=/tmp/test.p12 KS_PASS=testpass OUT=/tmp/b-$v timeout 300 bash build.sh 2>&1 | tail -5) && cp /tmp/b-$v/entekhab-v*.apk /tmp/test-$v.apk
           done
           ls -la /tmp/test-*.apk
       - name: Two emulators
+        timeout-minutes: 25
         run: |
           SDK=$ANDROID_HOME; export PATH=$SDK/cmdline-tools/latest/bin:$SDK/platform-tools:$SDK/emulator:$PATH
           yes | sdkmanager --licenses >/dev/null
@@ -108,6 +111,7 @@ jobs:
           done
           grep -iE "bluetooth|netsim|rootcanal" /tmp/emu-a.log | head -10 || true
       - name: Bluetooth between the two apps
+        timeout-minutes: 15
         run: |
           export PATH=$ANDROID_HOME/platform-tools:$PATH
           bash tests/mesh-emu/run.sh /tmp/srv.log
