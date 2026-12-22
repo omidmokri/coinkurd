@@ -298,6 +298,7 @@
     if (!peer || peer === m.from && meFrom && !m.to) { return; }
     if (muted[peer]) { return; }
     if (!meFrom && !allow(peer)) { return; }
+    if (typeof m.text === 'string' && m.text.slice(0, 5) === 'ekm1:') { return; }   /* a photo, file or voice part from a newer version: not shown as text */
     var c = dms[peer] || (dms[peer] = { nick: nicks[peer] || 'anon', mine: meFrom ? mine[m.from] : gh, msgs: [], unread: 0, seen: {} });
     if (c.seen[m.id]) { return; }
     c.seen[m.id] = 1;
@@ -343,6 +344,7 @@
     if (!me && muted[e.pubkey]) { return; }
     /* history arrives in a burst, so only fresh messages count against the writer's rate */
     if (!me && e.created_at > t - 60 && !allow(e.pubkey)) { return; }
+    if (typeof e.content === 'string' && e.content.slice(0, 5) === 'ekm1:') { g.seen[e.id] = 1; return; }
     var text = cleanText(e.content, 4000);
     if (!text.trim()) { return; }
     g.seen[e.id] = 1;
