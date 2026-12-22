@@ -37,6 +37,14 @@ namespace Entekhab
                 ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12 | (SecurityProtocolType)12288;
                 return Sec.SelfTest(args[1]).GetAwaiter().GetResult();
             }
+            // --meshtest <site folder> <report.json>: the nearby-chat bridge between the page and the app, in CI (Omid Dabbaghchi Mokri)
+            if (args.Length == 3 && args[0] == "--meshtest")
+            {
+                Application.EnableVisualStyles();
+                var mf = new MainForm(args[2], null) { MeshTestRoot = args[1] };
+                Application.Run(mf);
+                return mf.ExitCode;
+            }
             for (int i = 0; i < args.Length; i++)
             {
                 if (args[i] == "--selftest" && i + 1 < args.Length) selftest = args[++i];

@@ -77,6 +77,22 @@ jobs:
             if ($p.ExitCode -ne 0) { throw "the firewall test failed (exit $($p.ExitCode))" }
           } finally { foreach ($b in $before) { Set-NetFirewallProfile -Name $b.Name -Enabled $b.Enabled } }
 
+      - name: Nearby chat tests (shared protocol, and the page bridge in the real window)
+        # Author: Omid Dabbaghchi Mokri. The mesh protocol that the Windows app shares with Android (same frames, byte for
+        # byte), then the real window: this checkout is served as https://entekhab.net inside it, the test page turns the
+        # nearby chat on through the chat's own bridge, and the app must answer (this runner has no Bluetooth, so the
+        # answer is "no Bluetooth here", without a crash).
+        shell: pwsh
+        run: |
+          pip install -q cryptography
+          dotnet run --project windows/meshtest -c Release -- tests/data
+          if ($LASTEXITCODE -ne 0) { throw 'mesh protocol tests failed' }
+          python tests/mesh-emu/mkbridge.py
+          $p = Start-Process windows/bin/Release/net48/Entekhab.exe -ArgumentList '--meshtest', "$PWD", "$PWD\ci\meshtest.json" -PassThru
+          if (-not $p.WaitForExit(120000)) { $p.Kill(); throw 'the mesh bridge test hung' }
+          if (Test-Path ci\meshtest.json) { Get-Content ci\meshtest.json }
+          if ($p.ExitCode -ne 0) { throw "the mesh bridge test failed (exit $($p.ExitCode))" }
+
       - name: Installer
         shell: pwsh
         run: |

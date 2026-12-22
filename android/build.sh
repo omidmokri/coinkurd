@@ -2,7 +2,7 @@
 # Author: Omid Dabbaghchi Mokri
 # Builds the Entekhab Android app (a hardened WebView shell for https://entekhab.net) without Gradle.
 #
-# Tools (Debian/Ubuntu: apt install aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 default-jdk):
+# Tools (Debian/Ubuntu: apt install aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 android-framework-res default-jdk):
 #   aapt · javac (JDK 8+) · dalvik-exchange (dx) · zipalign · apksigner
 #
 # Usage:
@@ -13,6 +13,10 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 SDK_JAR=${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}
+# the manifest uses attributes newer than API 23 (Bluetooth "neverForLocation", foreground service type): aapt reads
+# them from the Android 14 framework resources (Debian/Ubuntu package android-framework-res)
+RES_APK=${FRAMEWORK_RES:-/usr/share/android-framework-res/framework-res.apk}
+test -f "$RES_APK" || { echo "missing $RES_APK (apt install android-framework-res)"; exit 1; }
 OUT=${OUT:-build}
 KS=${KEYSTORE:?set KEYSTORE=/path/to/release.p12}
 : "${KS_PASS:?set KS_PASS (keystore password)}"
@@ -26,13 +30,14 @@ rm -rf "$OUT"; mkdir -p "$OUT/gen" "$OUT/stubs" "$OUT/obj" "$OUT/res"
 for f in res.*; do q=${f#res.}; dir=${q%%.*}; name=${q#*.}; mkdir -p "$OUT/res/$dir"; cp "$f" "$OUT/res/$dir/$name"; done
 
 # 1) resources + manifest → R.java and a resource-only APK
-aapt package -f -m -J "$OUT/gen" -M AndroidManifest.xml -S "$OUT/res" -I "$SDK_JAR" \
+aapt package -f -m -J "$OUT/gen" -M AndroidManifest.xml -S "$OUT/res" -I "$RES_APK" \
      -F "$OUT/res.apk" --min-sdk-version 21 --target-sdk-version 34
 
 # 2) Java → classes (the API-26 stub is compile-time only and never packaged)
 javac -nowarn -encoding UTF-8 -source 8 -target 8 -bootclasspath "$SDK_JAR" -d "$OUT/stubs" RenderProcessGoneDetail.java 2>/dev/null
 javac -nowarn -encoding UTF-8 -source 8 -target 8 -bootclasspath "$SDK_JAR" -classpath "$OUT/stubs" -d "$OUT/obj" \
-      "$OUT"/gen/net/entekhab/app/R.java MainActivity.java GuardCore.java GuardJob.java GuardActivity.java GuardBoot.java FwVpn.java FwActivity.java 2>&1 | grep -v "^warning: \[options\]" || true
+      "$OUT"/gen/net/entekhab/app/R.java MainActivity.java GuardCore.java GuardJob.java GuardActivity.java GuardBoot.java FwVpn.java FwActivity.java \
+      MeshCore.java MeshEvent.java MeshService.java MeshUpdate.java 2>&1 | grep -v "^warning: \[options\]" || true
 test -f "$OUT/obj/net/entekhab/app/MainActivity.class"
 
 # 3) classes → classes.dex

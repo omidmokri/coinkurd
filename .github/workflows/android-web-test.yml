@@ -47,7 +47,7 @@ jobs:
       - name: Build a test APK that loads the runner's site
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 imagemagick
+          sudo apt-get install -y -q aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 android-framework-res imagemagick
           cd old/android
           python3 - <<'PY'
           p = 'AndroidManifest.xml'; s = open(p).read()

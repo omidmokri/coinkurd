@@ -29,10 +29,14 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <!-- Windows Bluetooth LE (WinRT) for the nearby chat, from .NET Framework (Omid Dabbaghchi Mokri) -->
+    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.19041.1" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.Extensions" />
     <EmbeddedResource Include="logo.png" LogicalName="logo.png" />
     <EmbeddedResource Include="offline.html" LogicalName="offline.html" />
+    <Compile Remove="meshtest/**" />
   </ItemGroup>
 </Project>

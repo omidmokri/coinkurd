@@ -204,6 +204,20 @@ GUIDE = [
          "دەرچوون لە گرووپ تەنها لەم وێبگەڕە لای دەبات؛ هەر کەسێک کۆد یان وشەی نهێنی هەبێت هێشتا لە گرووپدایە. بۆ دوورخستنەوەی کەسێک، گرووپێکی نوێ دروست بکە.",
          "Leaving a group only removes it from this browser; anyone with the code or password is still in. To leave someone out, make a new group."),
     ]),
+    ("📶", ("چت بلوتوثی بدون اینترنت", "چاتی بلوتوسی بێ ئینتەرنێت", "Bluetooth chat with no internet"), [
+        ("در اپ انتخاب (اندروید و ویندوز)، کانال «نزدیک من» بدون اینترنت و بدون هیچ سروری کار می‌کند: گوشی‌ها و لپ‌تاپ‌ها با بلوتوث پیام‌ها را به هم می‌رسانند و هر دستگاه پیام را به نزدیکان خودش هم می‌دهد، پس پیام تا چند دستگاه آن‌طرف‌تر هم می‌رود.",
+         "لە ئەپی هەڵبژاردن (ئەندرۆید و ویندۆز)، کەناڵی «نزیکی من» بێ ئینتەرنێت و بێ هیچ سێرڤەرێک کار دەکات: مۆبایل و لاپتۆپەکان بە بلوتوس نامەکان بە یەک دەگەیەنن و هەر ئامێرێک نامەکە دەداتە نزیکەکانی خۆیشی، کەواتە نامەکە بۆ چەند ئامێر ئەولاتریش دەچێت.",
+         "In the Entekhab app (Android and Windows), the Nearby channel works with no internet and no server: phones and laptops pass messages to each other over Bluetooth, and each one hands them to its own neighbours, so a message travels several devices further."),
+        ("گفت‌وگوی خصوصی، گروه، عکس، فایل و پیام صوتی هم از همین راه می‌روند و همان رمزنگاری سرتاسری را دارند؛ دستگاه‌هایی که پیام را دست‌به‌دست می‌کنند نمی‌توانند آن را بخوانند یا تغییر دهند.",
+         "گفتوگۆی تایبەت، گرووپ، وێنە، فایل و نامەی دەنگیش بەم ڕێگەیەدا دەچن و هەمان نهێنیکاریی سەرتاسەرییان هەیە؛ ئەو ئامێرانەی نامەکە دەستاودەست دەکەن ناتوانن بیخوێننەوە یان بیگۆڕن.",
+         "Private conversations, groups, photos, files and voice messages travel the same way with the same end-to-end encryption; the devices that pass them on cannot read or change them."),
+        ("اگر یکی از دستگاه‌های نزدیک اینترنت داشته باشد، پیام‌های شما (جز کانال «نزدیک من») از طریق او به بقیهٔ دنیا هم می‌رسد. پیامی که وقتی کسی نزدیک نیست می‌فرستید نگه داشته می‌شود و به اولین دستگاهی که نزدیک شود می‌رسد (تا ۶ ساعت).",
+         "ئەگەر یەکێک لە ئامێرە نزیکەکان ئینتەرنێتی هەبێت، نامەکانت (جگە لە کەناڵی «نزیکی من») لە ڕێگەی ئەوەوە دەگەنە باقی جیهانیش. ئەو نامەیەی کاتێک کەس لە نزیک نییە دەینێریت هەڵدەگیرێت و دەگاتە یەکەم ئامێر کە نزیک بێتەوە (تا ٦ کاتژمێر).",
+         "If one device nearby is online, your messages (except the Nearby channel) reach the rest of the world through it. A message sent when nobody is near is kept and reaches the first device that comes near (up to 6 hours)."),
+        ("علامت 📶 کنار پیام یعنی به دستگاه‌های نزدیک رسیده؛ ✓ یعنی به سرورهای پیام اینترنتی هم رسیده. بلوتوث فقط وقتی روشن می‌شود که خودتان «روشن کردن چت بلوتوثی» را بزنید و هر وقت بخواهید از همان‌جا یا از اعلان گوشی خاموشش می‌کنید.",
+         "نیشانەی 📶 لە تەنیشت نامە واتە گەیشتووەتە ئامێرە نزیکەکان؛ ✓ واتە گەیشتووەتە سێرڤەرەکانی نامەی ئینتەرنێتیش. بلوتوس تەنها کاتێک هەڵدەکرێت کە خۆت «هەڵکردنی چاتی بلوتوسی» دابگریت و هەر کاتێک بتەوێت لە هەمان شوێن یان لە ئاگادارکردنەوەی مۆبایلەکەوە دەیکوژێنیتەوە.",
+         "📶 next to a message means it reached nearby devices; ✓ means it reached the internet message servers too. Bluetooth only turns on when you press “Turn on Bluetooth chat”, and you turn it off there or from the phone's notification whenever you like."),
+    ]),
     ("📎", ("عکس، فایل و پیام صوتی", "وێنە، فایل و نامەی دەنگی", "Photos, files and voice messages"), [
         ("در گفت‌وگوی خصوصی و گروه، دکمهٔ 📎 عکس یا فایل می‌فرستد و دکمهٔ 🎤 صدا. این‌ها هم مثل متن سرتاسری رمزنگاری می‌شوند. در کانال‌های عمومی این دو دکمه نیست.",
          "لە گفتوگۆی تایبەت و گرووپدا، دوگمەی 📎 وێنە یان فایل دەنێرێت و دوگمەی 🎤 دەنگ. ئەمانەش وەک دەق سەرتاسەری نهێنی دەکرێن. لە کەناڵە گشتییەکاندا ئەم دوو دوگمەیە نییە.",
@@ -315,6 +329,7 @@ def parts():
 <div class="ch-wbtns"><button type="button" class="ch-btn ch-pri" data-act="locate">{tri("کانال ناحیهٔ من", "کەناڵی ناوچەکەم", "My area's channel")}</button>
 <button type="button" class="ch-btn" data-act="cities">{tri("انتخاب شهر", "هەڵبژاردنی شار", "Pick a city")}</button>
 <button type="button" class="ch-btn" data-act="rooms">{tri("اتاق‌های بازار", "ژوورەکانی بازاڕ", "Market rooms")}</button>
+<button type="button" class="ch-btn" data-act="near">{tri("📶 نزدیک من (بلوتوث)", "📶 نزیکی من (بلوتوس)", "📶 Nearby (Bluetooth)")}</button>
 <button type="button" class="ch-btn" data-act="feed">{tri("فید تحلیل", "فیدی شیکاری", "Analysis feed")}</button>
 <button type="button" class="ch-btn" data-act="help">{tri("راهنمای کامل", "ڕێنمایی تەواو", "Full guide")}</button></div>
 <p class="ch-note">{tri("موقعیت دقیق شما هیچ‌جا فرستاده نمی‌شود: مرورگر فقط یک کد ناحیهٔ تقریبی می‌سازد.",
@@ -326,6 +341,7 @@ def parts():
 <section class="ch-sec"><h3>{tri("ناحیهٔ من", "ناوچەکەم", "My area")}</h3>
 <button type="button" class="ch-btn ch-pri ch-wide" id="ch-locate">{tri("پیدا کردن کانال ناحیهٔ من", "دۆزینەوەی کەناڵی ناوچەکەم", "Find my area's channel")}</button>
 <p class="ch-note" id="ch-locst" role="status" aria-live="polite"></p></section>
+<section class="ch-sec"><h3>{tri("نزدیک من · بدون اینترنت", "نزیکی من · بێ ئینتەرنێت", "Nearby · no internet")}</h3><p class="ch-note">{tri("با بلوتوث، بین گوشی‌ها و لپ‌تاپ‌هایی که اپ انتخاب دارند.", "بە بلوتوس، لە نێوان ئەو مۆبایل و لاپتۆپانەی ئەپی هەڵبژاردنیان هەیە.", "Over Bluetooth, between phones and laptops with the Entekhab app.")}</p><button type="button" class="ch-btn ch-wide" id="ch-near-btn">{tri("📶 ورود به کانال نزدیک", "📶 چوونە ناو کەناڵی نزیک", "📶 Open the Nearby channel")}</button></section>
 <section class="ch-sec"><h3>{tri("اتاق‌های بازار", "ژوورەکانی بازاڕ", "Market rooms")}</h3><div class="ch-cities" id="ch-rooms"></div></section>
 <section class="ch-sec"><h3>{tri("فید تحلیل", "فیدی شیکاری", "Analysis feed")}</h3><p class="ch-note">{tri("تحلیل بنویس، دنبال کن، بپسند و بازنشر کن؛ در همهٔ اپ‌های Nostr هم دیده می‌شود.", "شیکاری بنووسە، بەدوادا بچۆ، پەسەند بکە و دووبارە بڵاوی بکەرەوە؛ لە هەموو ئەپەکانی Nostrیش دەبینرێت.", "Write analyses, follow, like and repost; they show in every Nostr app too.")}</p><button type="button" class="ch-btn ch-wide" id="ch-feed-btn">{tri("باز کردن فید تحلیل", "کردنەوەی فیدی شیکاری", "Open the analysis feed")}</button></section>
 <section class="ch-sec"><h3>{tri("شهرها", "شارەکان", "Cities")}</h3><div class="ch-cities" id="ch-cities"></div></section>
