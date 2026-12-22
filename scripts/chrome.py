@@ -20,7 +20,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "49"  # bump to bust caches of chrome.css / chrome.js
+VER = "50"  # bump to bust caches of chrome.css / chrome.js
 LANGS = ("fa", "ckb", "en")
 # Arabic is a layer over the English page (assets/ar.js, scripts/i18n_ar.py). Its «ع» switch shows once the owner
 # turns it on (the file data/ar_on), after the dictionaries are filled and checked.
@@ -496,7 +496,7 @@ def footer(lang="fa"):
 # before it, so placed lower the interface's own stylesheet would start a second later.
 # The page-transition opt-in (@view-transition) is written inline too: Chrome reads it reliably only when it is
 # already known while <head> is parsed, not when it arrives with the stylesheet.
-UI2_VER = "16"
+UI2_VER = "17"
 NX_VER = "34"
 EARTH_VER = "1"   # assets/space/nx-earth.{js,css}: the homepage's real Earth in the place of the coin. Off since 2026-11-27 11:30: the owner asked for the old home back while he picks a new home concept; the files stay, unused
 # "Deep" — the depth layer of every page except the homepage (owner's request, 2026-11-13): a sky behind the page, surfaces
@@ -513,6 +513,9 @@ UI2_TAG = ('<script id="ek-ui">(function(){var v=\'3\',g=\'\',m=/[?&]ui=([123])(
            "if(v!=='2'&&v!=='3')return;try{var c=document.documentElement.classList,n=v==='3',"
            "h=/^\\/(index\\.html)?$/.test(location.pathname);"
            "addEventListener('pagereveal',function(e){var t=e.viewTransition;if(t)['ready','finished'].forEach(function(k){if(t[k]&&t[k].catch)t[k].catch(function(){})})});"
+           # phones get the light frame (chrome.css html.ek-lite) from the first paint (Omid Dabbaghchi Mokri, 2026-12-22:
+           # «نوار رنگی روی گوشی میپره ... منو همچنان سنگینه»)
+           "if(/EntekhabApp\\//.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches||navigator.deviceMemory<=4)c.add('ek-lite');"
            "c.add('ek-v2');if(n){c.add('ek-v3');if(/^sw:/.test(g))c.add('nx-lite')}"
            # a tap on «همه» before assets/ui2.js has started is kept (no jump to the footer) and opens the menu as soon
            # as it is ready (Omid Dabbaghchi Mokri, 2026-12-22: «منو هم خیلی بد لود میشه»)
