@@ -32,7 +32,7 @@ aapt package -f -m -J "$OUT/gen" -M AndroidManifest.xml -S "$OUT/res" -I "$SDK_J
 # 2) Java → classes (the API-26 stub is compile-time only and never packaged)
 javac -nowarn -encoding UTF-8 -source 8 -target 8 -bootclasspath "$SDK_JAR" -d "$OUT/stubs" RenderProcessGoneDetail.java 2>/dev/null
 javac -nowarn -encoding UTF-8 -source 8 -target 8 -bootclasspath "$SDK_JAR" -classpath "$OUT/stubs" -d "$OUT/obj" \
-      "$OUT"/gen/net/entekhab/app/R.java MainActivity.java GuardCore.java GuardJob.java GuardActivity.java GuardBoot.java 2>&1 | grep -v "^warning: \[options\]" || true
+      "$OUT"/gen/net/entekhab/app/R.java MainActivity.java GuardCore.java GuardJob.java GuardActivity.java GuardBoot.java FwVpn.java FwActivity.java 2>&1 | grep -v "^warning: \[options\]" || true
 test -f "$OUT/obj/net/entekhab/app/MainActivity.class"
 
 # 3) classes → classes.dex

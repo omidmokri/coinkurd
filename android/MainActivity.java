@@ -135,7 +135,7 @@ public class MainActivity extends Activity {
         boolean restored = saved != null && web.restoreState(saved) != null;
         if (!restored) {
             String deep = linkFrom(getIntent());
-            if (guardLink(deep)) { startActivity(new Intent(this, GuardActivity.class)); deep = null; }
+            if (guardLink(deep)) { startActivity(new Intent(this, screenFor(deep))); deep = null; }
             web.loadUrl(deep != null ? deep : HOME);
         }
         ui.postDelayed(revealTask, 8000);                 // never keep the splash forever
@@ -146,7 +146,7 @@ public class MainActivity extends Activity {
         super.onNewIntent(intent);
         setIntent(intent);
         String deep = linkFrom(intent);
-        if (guardLink(deep)) { startActivity(new Intent(this, GuardActivity.class)); return; }
+        if (guardLink(deep)) { startActivity(new Intent(this, screenFor(deep))); return; }
         if (deep != null && web != null) {
             hideOffline();
             web.loadUrl(deep);
@@ -268,11 +268,16 @@ public class MainActivity extends Activity {
         return h.equals("entekhab.net") || h.endsWith(".entekhab.net");
     }
 
-    /** a link to entekhab.net/app/guard… opens the phone guard's own screen (Omid Dabbaghchi Mokri) */
+    /** a link to entekhab.net/app/guard… or /app/firewall… opens that native screen (Omid Dabbaghchi Mokri) */
     private static boolean guardLink(String url) {
         if (url == null) return false;
         String p = Uri.parse(url).getPath();
-        return p != null && p.startsWith("/app/guard");
+        return p != null && (p.startsWith("/app/guard") || p.startsWith("/app/firewall"));
+    }
+
+    private static Class<?> screenFor(String url) {
+        String p = url == null ? null : Uri.parse(url).getPath();
+        return p != null && p.startsWith("/app/firewall") ? FwActivity.class : GuardActivity.class;
     }
 
     /** https://entekhab.net/… only — anything else from an incoming intent is ignored. */
@@ -286,8 +291,8 @@ public class MainActivity extends Activity {
     /** @return true when the WebView must NOT load the URL itself. */
     private boolean route(Uri u) {
         String sc = u.getScheme() == null ? "" : u.getScheme().toLowerCase(Locale.ROOT);
-        if (sc.equals("https") && inApp(u) && u.getPath() != null && u.getPath().startsWith("/app/guard")) {
-            startActivity(new Intent(this, GuardActivity.class));   // the phone guard's own screen (Omid Dabbaghchi Mokri)
+        if (sc.equals("https") && inApp(u) && guardLink(u.toString())) {
+            startActivity(new Intent(this, screenFor(u.toString())));   // phone guard / firewall screen (Omid Dabbaghchi Mokri)
             return true;
         }
         if (sc.equals("https") && inApp(u)) return false;
