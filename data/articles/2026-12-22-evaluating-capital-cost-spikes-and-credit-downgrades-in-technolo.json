@@ -1,0 +1,753 @@
+{
+ "slug": "2026-12-22-evaluating-capital-cost-spikes-and-credit-downgrades-in-technolo",
+ "date": "2026-12-22",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-22T20:56:14+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "NVDA",
+  "US10Y",
+  "MSFT",
+  "SPX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "MSFT",
+   "name": "Microsoft",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-21",
+   "close": 458.76,
+   "chg_1d": 1.46,
+   "chg_1w": 7.14,
+   "chg_1m": -7.93,
+   "chg_1y": -5.21,
+   "source": "Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-21",
+   "close": 141.44,
+   "chg_1d": 0.16,
+   "chg_1w": 14.42,
+   "chg_1m": -3.11,
+   "chg_1y": -18.78,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.01,
+   "chg_1d": 0.62,
+   "chg_1w": 3.11,
+   "chg_1m": -0.83,
+   "chg_1y": 21.72,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-18",
+   "close": 4.98,
+   "chg_1m": -0.09,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     8,
+     3
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    []
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     5,
+     6,
+     7
+    ]
+   ],
+   [
+    [],
+    [
+     14,
+     5
+    ],
+    [],
+    [
+     1,
+     4
+    ]
+   ],
+   [
+    [
+     2
+    ],
+    [
+     5
+    ],
+    [
+     8,
+     3
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    2
+   ],
+   [
+    6,
+    7
+   ],
+   [],
+   [
+    5
+   ]
+  ],
+  "mistakes": [
+   [
+    5,
+    11
+   ],
+   [
+    2,
+    9
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "terms": [
+   [
+    9
+   ],
+   [
+    10
+   ],
+   [
+    12
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "141.44 × 4.7 ÷ 100",
+      "result": "6.65",
+      "given": {
+       "Tuesday decline percentage (%)": 4.7
+      }
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1.5 ÷ 100",
+      "result": "1500",
+      "given": {
+       "hypothetical account balance (USD)": 100000.0,
+       "risk percentage limit (%)": 1.5
+      }
+     },
+     {
+      "expr": "1500 ÷ 6.65",
+      "result": "225.56",
+      "given": {
+       "total dollar risk budget (USD)": 1500.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "458.76 ÷ 7349.16",
+      "result": "0.0624",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Evaluating Capital Cost Spikes and Credit Downgrades in Technology Equities",
+   "dek": "Learn how macroeconomic yield shifts and credit rating actions alter corporate cost of capital, and master quantitative methods to measure valuation compression across market cycles.",
+   "sections": [
+    {
+     "h": "Context: The 5% Yield Regime and AI CapEx Credit Squeezes",
+     "t": [
+      "Macroeconomic conditions in late 2026 reflect persistent rate pressure across global bond markets. The benchmark US 10-year Treasury yield rose to 5.013%, while the 30-year Treasury bond yield reached 5.411%, maintaining elevated borrowing benchmarks across capital markets. This persistent high-yield environment coincides with weakening consumer sentiment, as US consumer confidence dropped to 92.2 in December from 102.4 in November. Concurrently, the broad US equity market reflected this tightening environment, with the S&P 500 index closing at 7349.16 on December 21, 2026, as investors reevaluated equity risk premia under 5% risk-free rates.",
+      "Regulatory actions and credit agency downgrades have intensified pressure on mega-cap hardware technology leaders. The US Congress passed the MATCH Act, enacting strict AI chip export restrictions following concerns over foreign trade diversions and national security compliance. Simultaneously, S&P Global Ratings lowered Nvidia's long-term credit rating by one notch from AA to AA- with a negative outlook, citing potential export-control violations, ongoing regulatory investigations, and deficiencies in executive oversight. Following these announcements, Nvidia equity fell 4.7% on Tuesday, while key enterprise peer Microsoft closed at 458.76 on December 21, 2026.",
+      "Monetary policy expectations reinforce the higher-for-longer rate backdrop. Financial derivative markets on Kalshi reflect an 82.3% probability of a 25 basis point rate hike at the Federal Reserve meeting on January 27, 2027, pushing the target range above its existing 4.0% to 4.25% bracket. Market participants are preparing for the upcoming Personal Consumption Expenditures inflation reading, where economists polled by Dow Jones expect headline annual inflation to remain elevated at 3.7%, further limiting prospects for short-term monetary easing."
+     ]
+    },
+    {
+     "h": "The ROIC-WACC Spread: How Cost of Capital Drives Equity Multiples",
+     "t": [
+      "The Weighted Average Cost of Capital, or WACC, represents the average minimum rate of return a company must pay to all its security holders, including debt investors and equity owners, to finance its asset base. Crucially, WACC is dictated by external financial market pricing rather than corporate management decisions, acting as the hurdle rate that existing corporate assets must clear to avoid value destruction.",
+      "Capital expenditure, or CapEx, involves funds allocated by an organization to purchase, maintain, or upgrade fixed assets such as data center infrastructure, specialized computing equipment, and physical facilities. When technology firms engage in large-scale capital expansion programs financed through debt or equity, elevated market interest rates directly increase WACC. If return on invested capital fails to expand at a faster rate than capital costs, the net spread between return and cost compresses, diminishing corporate economic value creation.",
+      "Equity multiple compression occurs through the mathematical discounting of projected future free cash flows. High-multiple growth stocks carry a large proportion of their intrinsic value in terminal cash flow expectations. When the cost of capital escalates due to rising risk-free yields and credit rating downgrades, the higher discount rate reduces the present value of distant cash flows, triggering rapid equity valuation adjustments across technology sectors."
+     ]
+    },
+    {
+     "h": "Academic Evidence: Credit Rating Micro-structure and Asset Returns",
+     "t": [
+      "Empirical research by Kisgen (2006) published in The Journal of Finance demonstrates that credit rating levels impose discrete economic costs and benefits that directly alter corporate capital structure choices. Kisgen shows that firms positioned near a credit rating downgrade or upgrade issue significantly less debt relative to equity compared to unconstrained firms. This empirical behavior confirms that credit rating agency designations introduce structural financing hurdles that force management teams to prioritize balance sheet preservation over leveraged capital spending.",
+      "Beyond raw default probabilities, credit ratings transmit essential information regarding systematic risk exposure across corporate asset classes. Research published in Management Science (2016) shows that credit ratings reflect a firm's exposure to common systematic default variation, termed failure beta, which cannot be diversified away. Empirical testing confirms that this systematic risk dimension directly drives credit default swap spreads and risk premia, explaining why single-notch rating downgrades induce broad asset repricing.",
+      "Macroeconomic research highlights the compounding effect of inflation uncertainty on corporate bond spreads and capital costs. A study published in The Journal of Finance (2015) establishes that corporate bond yields embed substantial risk premia driven by debt deflation fears. The authors demonstrate that a one standard deviation increase in inflation volatility or inflation-stock correlation expands corporate credit spreads by 14 basis points across developed markets, underscoring how persistent inflation pressures heighten borrowing costs for capital-intensive firms."
+     ]
+    },
+    {
+     "h": "Identifying Vulnerable Names: Debt Maturity Walls and Revenue Risk",
+     "t": [
+      "To systematically identify technology equities vulnerable to cost-of-capital shocks, traders must conduct multi-factor screening across debt structure, capital commitments, and regulatory exposure. Key screening parameters include the volume of debt maturing within twenty-four months, reliance on floating-rate credit facilities, and total capital expenditure commitments relative to annual operating cash flow generation.",
+      "Evaluating balance sheet resilience requires measuring the ratio of annual capital expenditures to operating cash flow alongside leverage metrics. Companies maintaining aggressive expansion plans while generating negative net free cash flow face immediate rollover risk when credit ratings decline. When external borrowing yields exceed projected returns on new physical assets, capital expenditure programs become dilutive to equity holders.",
+      "Monitor combined geopolitical regulatory shocks and credit rating changes. When legislation like the MATCH Act restricts product distribution into major overseas markets while rating downgrades elevate debt financing costs, equity analysts aggressively revise down long-term earnings and cash flow estimates."
+     ]
+    },
+    {
+     "h": "Practical Strategy: Hedging and Trading Factor Rotations This Week",
+     "t": [
+      "Executing factor rotations and risk hedges requires disciplined, volatility-scaled position sizing.",
+      "On December 21, 2026, Nvidia equity closed at 141.44 USD. Following S&P Global's credit rating cut to AA- and the passage of export controls, the stock experienced a 4.7% price drop on Tuesday. We calculate the absolute dollar magnitude of this downside move by multiplying the prior closing price of 141.44 USD by 4.7%, which yields a price movement distance of 6.65 USD per share.",
+      "To determine maximum trade sizing based on account risk rules, we compute the dollar risk budget by multiplying the hypothetical 100000 USD account balance by the 1.5% risk limit, resulting in 1500 USD. Dividing the 1500 USD risk budget by the per-share price volatility distance of 6.65 USD establishes a maximum position limit of 225.56 shares.",
+      "Traders also track relative valuation performance between mega-cap leaders and broader market benchmarks to identify factor rotation trends. On December 21, 2026, Microsoft closed at 458.76 USD while the S&P 500 benchmark index closed at 7349.16. Calculating the relative price ratio of Microsoft share price divided by the S&P 500 index level yields a ratio of 0.0624, serving as a baseline for monitoring mega-cap technology strength against the index."
+     ]
+    },
+    {
+     "h": "Risk Management: Managing Tail Risks in Event-Driven Credit Shocks",
+     "t": [
+      "Managing tail risk during high-yield environments requires continuous cross-asset risk tracking. With the US 10-year Treasury yield trading at 5.01%, risk-free rate floors remain elevated, narrowing the margin of error for capital-intensive companies seeking to refinance existing long-term obligations.",
+      "Beware of forced institutional selling triggered by credit rating threshold downgrades. When credit rating agencies cut long-term ratings or issue negative outlooks, institutional mandates often mandate portfolio rebalancing or bond divestments, generating sudden liquidity gaps and high volatility in both equity options and underlying shares.",
+      "Incorporate upcoming economic data announcements into risk models. The upcoming release of Personal Consumption Expenditures data, projected at a 3.7% year-over-year rate, carries significant policy implications, as elevated inflation prints reinforce market expectations for a Federal Reserve rate hike in early 2027 beyond current pricing."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the spread between 10-year Treasury yields and corporate borrowing rates to establish baseline hurdle rates.",
+    "Track regulatory export restriction announcements such as the MATCH Act to re-estimate geographic revenue risks.",
+    "Apply volatility-scaled position sizing using historical percentage declines to define dollar stop-loss limits per trade.",
+    "Monitor credit agency rating revisions and outlook designations for tier-one technology hardware suppliers."
+   ],
+   "mistakes": [
+    "Assuming high-cap technology firms are immune to credit rating downgrades and cost-of-capital increases.",
+    "10-year Treasury yields remain above 5%.",
+    "Export-restricted equities following legislative actions like the MATCH Act."
+   ],
+   "terms": [
+    [
+     "Weighted Average Cost of Capital (WACC)",
+     "The rate that a company is expected to pay on average to all its security holders to finance its assets."
+    ],
+    [
+     "Capital Expenditure (CapEx)",
+     "Funds spent by an organization to purchase, upgrade, or extend the useful life of physical fixed assets."
+    ],
+    [
+     "Failure Beta",
+     "A quantitative measure capturing corporate asset exposure to undiversifiable, systematic variation in default probability."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "ارزیابی جهش هزینه‌های سرمایه و تنزل رتبه اعتباری در سهام فناوری",
+   "dek": "بیاموزید چگونه تغییرات بازدهی اقتصاد کلان و اقدامات مربوط به رتبه‌بندی اعتباری، هزینه سرمایه شرکت‌ها را تغییر می‌دهند و بر روش‌های کمی برای اندازه‌گیری فشرده‌سازی ارزش‌گذاری در طول دوره‌های بازار مسلط شوید.",
+   "sections": [
+    {
+     "h": "زمینه: رژیم بازدهی 5% و فشار اعتباری بر هزینه سرمایه‌ای حوزه ذکاء مصنوعی (AI CapEx)",
+     "t": [
+      "شرایط اقتصاد کلان در اواخر 2026 نشان‌دهنده فشار مداوم نرخ بهره در سراسر بازارهای جهانی اوراق قرضه است. بازدهی اوراق قرضه 10-ساله خزانه ایالات متحده به 5.013% افزایش یافت، در حالی که بازدهی اوراق 30-ساله خزانه به 5.411% رسید و معیارهای استقراض را در بازارهای سرمایه مرتفع نگه داشت. این محیط مداوم بازدهی بالا با تضعیف امیال مصرف‌کننده همزمان شده است، چرا که اعتماد مصرف‌کنندگان ایالات متحده در ماه دسامبر از 102.4 در ماه نوامبر به 92.2 کاهش یافت. همزمان، بازار عمومی سهام ایالات متحده این محیط انقباضی را منعکس کرد؛ به طوری که شاخص S&P 500 در 21 دسامبر 2026 در 7349.16 بسته شد، زیرا سرمایه‌گذاران پریمیوم ریسک سهام را در ظل نرخ‌های بدون ریسک 5% دوباره ارزیابی کردند.",
+      "اقدامات نظارتی و تنزل رتبه‌بندی توسط آژانس‌های اعتباری، فشار بر پیشگامان سخت‌افزار فناوری با ارزش بازار فوق‌العاده بالا (mega-cap) را تشدید کرده است. کنگره ایالات متحده قانون MATCH Act را تصویب کرد که متعاقب نگرانی‌ها در مورد انحرافات تجارت خارجی و رعایت امنیت ملی، محدودیت‌های صادراتی شدیدی را بر تراشه‌های AI اعمال می‌کند. همزمان، موسسه S&P Global Ratings رتبه اعتباری بلندمدت Nvidia را یک پله از AA به AA- با چشم‌انداز منفی تنزل داد و به نقض احتمالی کنترل‌های صادراتی، تحقیقات نظارتی جاری و نقایص در نظارت مدیریتی اشاره کرد. پس از این اطلاعیه‌ها، سهام Nvidia روز سه‌شنبه 4.7% افت کرد، در حالی که همتای تجاری کلیدی آن Microsoft در 21 دسامبر 2026 در 458.76 بسته شد.",
+      "انتظارات سیاست پولی، چشم‌انداز نرخ‌های بالاتر برای مدت طولانی‌تر را تقویت می‌کند. بازارهای مشتقه مالی در Kalshi احتمال 82.3% را برای افزایش 25 نقطه پایه‌ای نرخ بهره در جلسه فدرال رزرو در 27 ژانویه 2027 منعکس می‌کنند که محدوده هدف را به بالاتر از بازه موجود 4.0% تا 4.25% سوق می‌دهد. فعالان بازار خود را برای آمار تورمی آتی هزینه‌های مصرف شخصی (PCE) آماده می‌کنند، جایی که اقتصاددانان نظرسنجی‌شده توسط Dow Jones انتظار دارند تورم سالانه شاخص در سطح بالا یعنی 3.7% باقی بماند، که این امر آفاق تسهیل پولی کوتاه‌مدت را محدودتر می‌سازد."
+     ]
+    },
+    {
+     "h": "اسپرد ROIC-WACC: چگونه هزینه سرمایه ضریب‌های قیمت سهام را هدایت می‌کند",
+     "t": [
+      "میانگین موزون هزینه سرمایه یا WACC، نشان‌دهنده حداقل نرخ بازدهی متوسطی است که یک شرکت باید به همه دارندگان اوراق بهادار خود، از جمله سرمایه‌گذاران بدهی و صاحبان سهام، برای تأمین مالی دارایی‌های خود پرداخت کند. نکته حیاتی این است که WACC به جای تصمیمات مدیریت شرکتی، توسط قیمت‌گذاری بازارهای مالی بیرونی تعیین می‌شود و به عنوان نرخ حد نصاب (hurdle rate) عمل می‌کند که دارایی‌های موجود شرکت باید از آن عبور کنند تا از نابودی ارزش جلوگیری شود.",
+      "مخارج سرمایه‌ای یا CapEx شامل وجوهی است که توسط یک سازمان برای خرید، نگهداری یا ارتقای دارایی‌های ثابت مانند زیرساخت‌های دیتاسنتر، تجهیزات پردازشی تخصصی و تأسیسات فیزیکی اختصاص می‌یابد. هنگامی که شرکت‌های فناوری در برنامه‌های توسعه سرمایه‌ای بزرگ‌مقیاس که از طریق بدهی یا سهام تأمین مالی می‌شوند مشارکت می‌کنند، افزایش نرخ‌های بهره بازار مستقیماً WACC را افزایش می‌دهد. اگر بازده سرمایه درگیر (ROIC) با نرخی سریع‌تر از هزینه‌های سرمایه گسترش نیابد، اسپرد خالص بین بازده و هزینه فشرده شده و خلق ارزش اقتصادی شرکت را کاهش می‌دهد.",
+      "فشرده‌سازی ضریب‌های ارزش‌گذاری سهام از طریق تنزیل ریاضی جریان‌های نقدی آزاد تنزیل‌شده آینده رخ می‌دهد. سهام رشدی با ضریب‌های بالا، بخش بزرگی از ارزش ذاتی خود را در انتظارات جریان نقدی آتی (terminal cash flows) حمل می‌کنند. هنگامی که هزینه سرمایه به دلیل افزایش بازدهی‌های بدون ریسک و تنزل رتبه اعتباری صعود می‌کند، نرخ تنزیل بالاتر ارزش فعلی جریان‌های نقدی دوردست را کاهش داده و باعث تعدیل سریع ارزش‌گذاری سهام در بخش‌های فناوری می‌شود."
+     ]
+    },
+    {
+     "h": "شواهد آکادمیک: ریزساختار رتبه اعتباری و بازده دارایی‌ها",
+     "t": [
+      "تحقیقات تجربی توسط Kisgen (2006) که در The Journal of Finance منتشر شده است نشان می‌دهد که سطوح رتبه‌بندی اعتباری هزینه‌ها و منافع اقتصادی گسسته‌ای را تحمیل می‌کنند که مستقیماً گزینه‌های ساختار سرمایه شرکتی را تغییر می‌دهند. Kisgen نشان می‌دهد شرکت‌هایی که در آستانه تنزل یا ارتقای رتبه اعتباری قرار دارند، در مقایسه با شرکت‌های بدون محدودیت، بدهی به‌مراتب کمتری نسبت به سهام منتشر می‌کنند. این رفتار تجربی تأیید می‌کند که تعیین‌های آژانس‌های رتبه‌بندی اعتباری، موانع ساختاری تأمین مالی ایجاد می‌کنند که تیم‌های مدیریتی را مجبور می‌سازد حفظ ترازنامه را بر مخارج سرمایه‌ای مبتنی بر اهرم ترجیح دهند.",
+      "فراتر از احتمالات خام نکول، رتبه‌های اعتباری اطلاعات اساسی در مورد مواجهه با ریسک سیستماتیک را در میان طبقات دارایی‌های شرکتی منتقل می‌کنند. تحقیقات منتشرشده در Management Science (2016) نشان می‌دهد که رتبه‌های اعتباری منعکس‌کننده میزان مواجهه یک شرکت با تغییرات سیستماتیک مشترک نکول است که بتا ناکامی (failure beta) نامیده می‌شود و قابل متنوع‌سازی نیست. آزمون‌های تجربی تأیید می‌کنند که این بعد ریسک سیستماتیک مستقیماً اسپرد سواپ‌های نکول اعتباری (CDS) و پریمیوم ریسک را هدایت می‌کند و توضیح می‌دهد چرا تنزل رتبه حتی به اندازه یک پله باعث قیمت‌گذاری مجدد گسترده دارایی‌ها می‌شود.",
+      "تحقیقات اقتصاد کلان اثر مرکب عدم قطعیت تورم بر اسپرد اوراق قرضه شرکتی و هزینه‌های سرمایه را برجسته می‌کند. مطالعه‌ای که در The Journal of Finance (2015) منتشر شده ثابت می‌کند که بازده اوراق قرضه شرکتی شامل پریمیوم ریسک قابل توجهی است که ناشی از ترس‌های افت تورمی بدهی (debt deflation) است. نویسندگان نشان می‌دهند که یک انحراف معیار افزایش در نوسانات تورم یا همبستگی تورم-سهام، اسپرد اعتباری شرکتی را به میزان 14 نقطه پایه در بازارهای توسعه‌یافته گسترش می‌دهد، که نشان می‌دهد چگونه فشارهای تورمی مداوم هزینه استقراض را برای شرکت‌های سرمایه‌بر افزایش می‌دهد."
+     ]
+    },
+    {
+     "h": "شناسایی نمادهای آسیب‌پذیر: دیوارهای سررسید بدهی و ریسک درآمدی",
+     "t": [
+      "برای شناسایی سیستماتیک سهام فناوری آسیب‌پذیر در برابر شوک‌های هزینه سرمایه، معامله‌گران باید غربالگری چندعاملی را در طول ساختار بدهی، تعهدات سرمایه‌ای و مواجهه با قوانین و مقررات انجام دهند. پارامترهای کلیدی غربالگری شامل حجم بدهی‌های سررسیدشونده ظرف بیست و چهار ماه، اتکا به تسهیلات اعتباری با نرخ شناور، و کل تعهدات مخارج سرمایه‌ای نسبت به جریان نقدی عملیاتی سالانه است.",
+      "ارزیابی تاب‌آوری ترازنامه مستلزم اندازه‌گیری نسبت مخارج سرمایه‌ای سالانه به جریان نقدی عملیاتی در کنار معیارهای اهرمی است. شرکت‌هایی که برنامه‌های توسعه تهاجمی را حفظ می‌کنند اما جریان نقدی آزاد خالص منفی تولید می‌کنند، هنگام افت رتبه‌های اعتباری با ریسک تمدید (rollover risk) فوری مواجه می‌شوند. زمانی که بازده استقراض خارجی از بازده پیش‌بینی‌شده دارایی‌های فیزیکی جدید فراتر رود، برنامه‌های مخارج سرمایه‌ای باعث رقیق شدن ارزش برای دارندگان سهام می‌شوند.",
+      "ترکیب شوک‌های نظارتی ژئوپلیتیک و تغییرات رتبه اعتباری را رصد کنید. هنگامی که قانون‌گذاری‌هایی مانند MATCH Act توزیع محصولات را به بازارهای عمده فرا مرزی محدود می‌کند و همزمان تنزل رتبه باعث افزایش هزینه‌های تأمین مالی بدهی می‌شود، تحلیلگران سهام با قاطعیت برآوردهای سودآوری و جریان نقدی بلندمدت را کاهش می‌دهند."
+     ]
+    },
+    {
+     "h": "استراتژی کاربردی: پوشش ریسک و معامله چرخش عوامل طی این هفته",
+     "t": [
+      "اجرای چرخش عوامل (factor rotations) و پوشش‌های ریسک مستلزم حجم‌دهی منضبط به موقعیت‌ها بر اساس نوسانات است.",
+      "در 21 دسامبر 2026، سهام Nvidia در قیمت 141.44 USD بسته شد. پس از افت رتبه اعتباری S&P Global به AA- و تصویب کنترل‌های صادراتی، این سهم کاهش قیمت 4.7% را در روز سه‌شنبه تجربه کرد. ما قدر مطلق دلاری این حرکت نزولی را با ضرب قیمت پایانی قبلی 141.44 USD در 4.7% محاسبه می‌کنیم که مسافت حرکت قیمتی 6.65 USD به ازای هر سهم را به دست می‌دهد.",
+      "برای تعیین حداکثر حجم معامله بر اساس قوانین ریسک حساب، بودجه ریسک دلاری را با ضرب موجودی حساب فرض‌شده 100000 USD در حد ریسک 1.5% محاسبه می‌کنیم که به 1500 USD می‌رسد. تقسیم بودجه ریسک 1500 USD بر مسافت نوسان قیمت هر سهم یعنی 6.65 USD، حد حداکثر موقعیت را 225.56 سهم تعیین می‌کند.",
+      "معامله‌گران همچنین عملکرد ارزش‌گذاری نسبی بین رهبران بازار (mega-caps) و شاخص‌های کلی بازار را دنبال می‌کنند تا روند چرخش عوامل را شناسایی کنند. در 21 دسامبر 2026، Microsoft در 458.76 USD بسته شد در حالی که شاخص مرجع S&P 500 در 7349.16 بسته شد. محاسبه نسبت قیمتی نسبی یعنی قیمت سهم Microsoft تقسیم بر سطح شاخص S&P 500 منجر به نسبت 0.0624 می‌شود که به عنوان خط مبنا برای نظارت بر قدرت فناوری‌های mega-cap در برابر شاخص عمل می‌کند."
+     ]
+    },
+    {
+     "h": "مدیریت ریسک: مدیریت ریسک‌های دم‌دراز در شوک‌های اعتباری رویدادمحور",
+     "t": [
+      "مدیریت ریسک دم‌دراز (tail risk) در محیط‌های با بازدهی بالا نیازمند ردیابی مستمر ریسک بین-دارایی‌ها است. با معامله بازدهی اوراق 10-ساله خزانه ایالات متحده در 5.01%، کف‌های نرخ بدون ریسک بالا باقی می‌مانند و حاشیه خطا را برای شرکت‌های سرمایه‌بر که به دنبال بازتأمین مالی تعهدات بلندمدت موجود هستند فشرده می‌کنند.",
+      "مراقب فروش اجباری نهادی ناشی از تنزل رتبه اعتباری از آستانه‌های خاص باشید. وقتی آژانس‌های رتبه‌بندی اعتباری رتبه‌های بلندمدت را کاهش می‌دهند یا چشم‌انداز منفی صادر می‌کنند، دستورالعمل‌های نهادی اغلب تجدید ارزیابی سبد یا واگذاری اوراق قرضه را الزامی می‌سازند که باعث ایجاد شکاف‌های نقدینگی ناگهانی و نوسانات بالا هم در اختیار معامله سهام و هم در سهام پایه می‌شود.",
+      "انتشارات داده‌های اقتصادی آتی را در مدل‌های ریسک بگنجانید. انتشار آتی داده‌های هزینه‌های مصرف شخصی (PCE) که نرخ سالانه 3.7% برای آن پیش‌بینی شده، پیامدهای سیاستی مهمی دارد، زیرا آمار تورم بالا، انتظارات بازار را برای افزایش نرخ بهره توسط فدرال رزرو در اوایل 2027 فراتر از قیمت‌گذاری فعلی تقویت می‌کند."
+     ]
+    }
+   ],
+   "checklist": [
+    "اسپرد بین بازدهی اوراق 10-ساله خزانه و نرخ‌های استقراض شرکتی را محاسبه کنید تا نرخ‌های حد نصاب مبنا مشخص شوند.",
+    "اطلاعیه‌های محدودیت صادراتی نظارتی مانند MATCH Act را دنبال کنید تا ریسک‌های درآمد جغرافیایی را دوباره برآورد نمایید.",
+    "حجم‌دهی به موقعیت مبتنی بر نوسانات را با استفاده از درصدهای افت تاریخی برای تعیین حد زیان‌های دلاری در هر معامله به کار بگیرید.",
+    "تجدید نظرهای رتبه آژانس‌های اعتباری و چشم‌اندازهای اعلام‌شده را برای تامین‌کنندگان تراز اول سخت‌افزار فناوری رصد کنید."
+   ],
+   "mistakes": [
+    "فرض بر اینکه شرکت‌های فناوری بزرگ در برابر تنزل رتبه اعتباری و افزایش هزینه سرمایه مصون هستند.",
+    "بازده اوراق 10-ساله خزانه بالای 5% باقی می‌ماند.",
+    "سهام دارای محدودیت صادراتی متعاقب اقدامات قانون‌گذاری مانند MATCH Act."
+   ],
+   "terms": [
+    [
+     "Weighted Average Cost of Capital (WACC)",
+     "نرخی که انتظار می‌رود یک شرکت به طور متوسط به همه دارندگان اوراق بهادار خود برای تأمین مالی دارایی‌هایش پرداخت کند."
+    ],
+    [
+     "Capital Expenditure (CapEx)",
+     "وجوه صرف‌شده توسط یک سازمان برای خرید، ارتقا یا افزایش عمر مفید دارایی‌های ثابت فیزیکی."
+    ],
+    [
+     "Failure Beta",
+     "یک معیار کمی که میزان مواجهه دارایی شرکتی را با تغییرات سیستماتیک و غیرقابل تنوع‌سازی در احتمال نکول اندازه‌گیری می‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "هەڵسەنگاندنی بەرزبوونەوەی تێچووی سەرمایە و دابەزینی پۆلێنکردنی دانوستاندن لە پشکەکانی تەکنەلۆجیادا",
+   "dek": "فێر ببە چۆن گۆڕانکارییەکانی بەرھەمی ماکرۆئابووری و کردەوەکانی پۆلێنکردنی دانوستاندن تێچووی سەرمایەی کۆمپانیاکان دەگۆڕن، و شارەزای ڕێگە چەندێتییەکان بە بۆ پێوانی داڕمانی بەھاداری لە خولەکانی بازاڕدا.",
+   "sections": [
+    {
+     "h": "زەمینە: ڕژێمی بەرھەمی 5% و گوشاری دانوستاندنی CapExی AI",
+     "t": [
+      "مەرجەکانی ماکرۆئابووری لە کۆتایی 2026دا ڕەنگدانەوەی گوشاری بەردەوامی ڕێژەی سوودن لە سەرانسەری بازاڕەکانی بەندەکانی جیھاندا. بەرھەمی پێوەر بۆ Treasuryی 10 ساڵەی US بەرزبووەوە بۆ 5.013%، لەکاتێکدا بەرھەمی بەندی Treasuryی 30 ساڵە گەیشتە 5.411%، کە پێوەرەکانی قەرزکردنی بەرز لە سەرانسەری بازاڕەکانی سەرمایەدا ھێشتەوە. ئەم ژینگەی بەرھەمە بەرزە بەردەوامە ھاوکاتە لەگەڵ لاوازبوونی ھەستی بەکاربەر، چونکە متمانەی بەکاربەری US لە تشرینی دووەمدا لە 102.4ەوە دابەزی بۆ 92.2 لە کانونی یەکەمدا. ھاوکات، بازاڕی بەرفراوانی پشکی US ڕەنگدانەوەی ئەم ژینگە توندەی کردەوە، بەجۆرێک کە پێنوێنی S&P 500 لە 21ی کانونی یەکەمی 2026دا لە 7349.16 داخرایەوە، لەکاتێکدا وەبەرھێنەران پاداشتی مەترسی پشکیان لەژێر ڕێژەکانی بێ مەترسی 5%دا سەرلەنوێ هەڵسەنگاندەوە.",
+      "کردەوە ڕێکخستنییەکان و دابەزاندنی پۆلێنکردن لەلایەن ئاژانسەکانی دانوستاندنەوە گوشاریان لەسەر ڕابەرانی تەکنەلۆجیای ڕەقەکاڵای سەرمایەی گەورە چڕتر کردۆتەوە. کۆنگرێسی US یاسای MATCH Actی پەسەند کرد، کە ڕێکارەکانی بەرتەسککردنەوەی ھەناردەی چیپی AI دەسەپێنێت دوای نیگەرانییەکان لەسەر لادانی بازرگانی دەرەکی و پابەندبوون بە ئاسایشی نەتەوەیی. لە ھەمان کاتدا، S&P Global Ratings پۆلێنکردنی دانوستاندنی درێژخایەنی Nvidiaی بە پلەیەک لە AAەوە بۆ AA- دابەزاند بە ڕوانگەیەکی نەرێنییەوە، بە هۆی پێشێلکارییە ئەگەرییەکانی کۆنتڕۆڵی ھەناردەکردن، لێکۆڵینەوە ڕێکخستنییە بەردەوامەکان، و کەموکوڕی لە چاودێری جێبەجێکاردا. دوای ئەم ڕاگەیاندنانە، پشکی Nvidia بە ڕێژەی 4.7% لە ڕۆژی سێشەممەدا دابەزی، لەکاتێکدا هاوبەشی سەرەکی Microsoft لە 21ی کانونی یەکەمی 2026دا لە 458.76 داخرایەوە.",
+      "چاودێرییەکانی سیاسەتی نەقدی زەمینەی ڕێژەی بەرزتر بۆ ماوەیەکی درێژتر بەهێزتر دەکەن. بازاڕەکانی داڕێژراوی دارایی لەسەر Kalshi ئەگەری 82.3% دەنوێنن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی Federal Reserve لە 27ی کانونی دووەمی 2027دا، کە مەودای ئامانج بەرز دەکاتەوە بۆ سەرووی مەودای 4.0% بۆ 4.25%ی ئێستای. بەشداربووانی بازاڕ خۆیان ئامادە دەکەن بۆ خوێندنەوەی هەڵئاوسانی Personal Consumption Expendituresی داهاتوو، کە ئابووریناسانی ڕاپرسییەکەی Dow Jones پێشبینی دەکەن هەڵئاوسانی ساڵانەی گشتی لە 3.7%دا بە بەرزی بمێنێتەوە، کە زیاتر دەرفەتەکانی ئاسانکاری نەقدی کورتخایەن بەرتەسک دەکاتەوە."
+     ]
+    },
+    {
+     "h": "مەودای ROIC-WACC: چۆن تێچووی سەرمایە هاوبەشەکانی پشک لێدەخوڕێت",
+     "t": [
+      "Tێچووی تێکڕای کێشراوی سەرمایە، یاخود WACC، نوێنەرایەتی تێکڕای کەمترین ڕێژەی گەڕانەوە دەکات کە کۆمپانیایەک دەبێت بیبات بۆ هەموو هەڵگرانی پەڕاوەکانی، بە وەبەرھێنەرانی قەرز و خاوەن پشکەکانیشەوە، بۆ دابینکردنی دارایی بنکەی داراییەکەی. بە شێوەیەکی یەکلاکەرەوە، WACC لەلایەن نرخاندنی بازاڕی دارایی دەرەکییەوە دیاری دەکرێت نەک بڕیارەکانی بەڕێوەبردنی کۆمپانیا، کە وەک ڕێژەی بەربەست ڕەفتار دەکات کە داراییەکانی ئێستای کۆمپانیا دەبێت تێپەڕی بکەن بۆ ڕێگریکردن لە تێکدانی بەھا.",
+      "خەرجییەکانی سەرمایە، یاخود CapEx، بریتییە لەو فەندانەی کە لەلایەن ڕێکخراوێکەوە تەرخان دەکرێن بۆ کڕین، ڕاگرتن، یان بەرزکردنەوەی داراییە جێگیرەکان وەک ژێرخانی سەنتەری داتا، کەلوپەلی کۆمپیوتەری پسپۆڕ، و دامەزراوە فیزیکییەکان. کاتێک کۆمپانیا تەکنەلۆجییەکان بەشدار دەبن لە بەرنامەکانی فراوانکردنی سەرمایەی گەورە کە لە ڕێگەی قەرز یان پشکەوە دارایی دەکرێن، ڕێژەکانی سوودی بەرزی بازاڕ بە شێوەیەکی ڕاستەوخۆ WACC بەرز دەکەنەوە. ئەگەر گەڕانەوەی سەرمایەی وەبەرھێنراو نەتوانێت بە ڕێژەیەکی خێراتر لە تێچووی سەرمایە فراوان بێت، مەودای پاکی نێوان گەڕانەوە و تێچوو بەرتەسک دەبێتەوە، کە دروستکردنی بەھای ئابووری کۆمپانیا کەم دەکاتەوە.",
+      "داڕمانی هاوبەشی پشک لە ڕێگەی داشکاندنی ماتماتیکیی تەوژمەکانی نەقدی ئازادی داهاتووی پڕۆژەکراوەوە ڕوو دەدات. پشکەکانی گەشەی فرە-هاوبەش بەشێکی گەورە لە بەھای بنەڕەتی خۆیان لە چاوەڕوانییەکانی تەوژمی نەقدی کۆتاییدا هەڵدەگرن. کاتێک تێچووی سەرمایە بەهۆی بەرزبوونی بەرھەمەکانی بێ مەترسی و دابەزینی پۆلێنکردنی دانوستاندن بەرز دەبێتەوە، ڕێژەی داشکاندنی بەرزتر بەھای ئێستای تەوژمەکانی نەقدی دوور کەم دەکاتەوە، کە دەبێتە هۆی ڕێکخستنی خێرای بەھاداری پشک لە سەرانسەری کەرەتەکانی تەکنەلۆجیادا."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەکادیمی: پێکهاتەی وردی پۆلێنکردنی دانوستاندن و گەڕانەوەی داراییەکان",
+     "t": [
+      "تۆیژینەوەی ئەزموونی لەلایەن Kisgen (2006) کە لە The Journal of Finance بڵاوکراوەتەوە دەریدەخات کە ئاستەکانی پۆلێنکردنی دانوستاندن تێچوو و دەستکەوتی ئابووری سەربەخۆ دەسەپێنن کە بە شێوەیەکی ڕاستەوخۆ هەڵبژاردنەکانی پێکهاتەی سەرمایەی کۆمپانیا دەگۆڕن. Kisgen دەریخستووە کە ئەو کۆمپانیایانەی لە نزیک دابەزین یان بەرزبوونەوەی پۆلێنکردنی دانوستاندن جێگیرن، بە ڕێژەیەکی بە بەرچاو کەمتری قەرز بە بەراورد بە پشک دەردەکەن لە بەراورد لەگەڵ کۆمپانیا بێ بەربەستەکاندا. ئەم ڕەفتارە ئەزموونییە پشتڕاستی دەکاتەوە کە دیاریکردنی ئاژانسەکانی پۆلێنکردنی دانوستاندن بەربەستی دارایی پێکهاتەیی دروست دەکەن کە تیمەکانی بەڕێوەبردن ناچار دەکەن پاراستنی باڵانس شەیت بکەنە لەپێشینە بەسەر خەرجکردنی سەرمایەی بەکارهێنراوی قەرزدا.",
+      "لە زێدەتر لە ئەگەری سادەی ناپابەندبوون، پۆلێنکردنی دانوستاندن زانیاری بنەڕەتی سەبارەت بە بەرکەوتنی مەترسی سیستەمی لە سەرانسەری چینەکانی دارایی کۆمپانیادا دەگوازێتەوە. توێژینەوەی بڵاوکراوە لە Management Science (2016) دەریخستووە کە پۆلێنکردنی دانوستاندن ڕەنگدانەوەی بەرکەوتنی کۆمپانیایەکە بۆ گۆڕانکاریی سیستەمی هاوبەشی ناپابەندبوون، کە پێی دەوترێت failure beta، کە ناتوانرێت ھەمەجۆر بکرێت. تاقیکردنەوەی ئەزموونی پشتڕاستی دەکاتەوە کە ئەم ڕەهەندەی مەترسی سیستەمی بە شێوەیەکی ڕاستەوخۆ مەوداکانی credit default swap و پاداشتی مەترسی لێدەخوڕێت، کە ڕوونکردنەوە دەدات لەسەر ئەوەی چرا دابەزینی پۆلێنکردنی تک-پلەیی دەبێتە هۆی نرخاندنەوەی بەرفراوانی داراییەکان.",
+      "توێژینەوەی ماکرۆئابووری تیشک دەخاتە سەر کاریگەری لێکدراوی نادیاری هەڵئاوسان لەسەر مەوداکانی بەندی کۆمپانیا و تێچووی سەرمایە. توێژینەوەیەک کە لە The Journal of Finance (2015) بڵاوکراوەتەوە دەیسەلمێنێت کە بەرھەمەکانی بەندی کۆمپانیا پاداشتی مەترسی بەرچاو دەگرنە خۆ کە بەهۆی ترسی داڕمانی نادیاری قەرزەوە لێدەخوڕرێن. نووسەران دەریدەخەن کە زیالدبوونی یەک لەستاندارد دێڤیەشنی گۆڕانکاری هەڵئاوسان یان پەیوەندی هەڵئاوسان-پشک مەوداکانی دانوستاندنی کۆمپانیا بە بڕی 14 خاڵی بنەڕەتی بەرفراوان دەکات لە سەرانسەری بازاڕە گەشەسەندوەکاندا، کە جەخت دەکاتەوە لەسەر ئەوەی چۆن گوشارەکانی هەڵئاوسانی بەردەوام تێچووی قەرزکردن بۆ کۆمپانیا سەرمایە-چڕەکان بەرز دەکەنەوە."
+     ]
+    },
+    {
+     "h": "دەستنیشانکردنی ناوە فەوتاوەکان: دیواری پێگەیشتنی قەرز و مەترسی داهات",
+     "t": [
+      "بۆ دەستنیشانکردنی سیستماتیکیی پشکەکانی تەکنەلۆجیا کە فەوتاون بەرامبەر شۆکەکانی تێچووی سەرمایە، بازرگانان دەبێت پشکنینی فرە-فاکتەر لە سەرانسەری پێکهاتەی قەرز، پابەندبوونی سەرمایە، و بەرکەوتنی ڕێکخستنی ئەنجام بدەن. پارامەترەکانی پشکنینی سەرەکی بریتین لە قەبارەی قەرزی پێگەیشتوو لە ماوەی بیست و چوار مانگدا، پشت بەستن بە ئاسانکارییەکانی دانوستاندنی ڕێژەی گۆڕاو، و کۆی پابەندبوونی خەرجییەکانی سەرمایە بە بەراورد بە دروستکردنی تەوژمی نەقدی کارگێڕیی ساڵانە.",
+      "هەڵسەنگاندنی بەرهەڵستکاری باڵانس شەیت پێویستی بە پێوانی ڕێژەی خەرجییەکانی سەرمایەی ساڵانە بۆ تەوژمی نەقدی کارگێڕی لەگەڵ پێوەرەکانی بەکارهێنانی قەرز هەیە. ئەو کۆمپانیایانەی پلانی فراوانکردنی دەستدرێژکارانە ڕادەگرن لەکاتێکدا تەوژمی نەقدی ئازادی پاکی نەرێنی دروست دەکەن، تووشی مەترسی تێپەڕاندنی خێرا دەبنەوە کاتێک پۆلێنکردنی دانوستاندن دابەزی. کاتێک بەرھەمەکانی قەرزکردنی دەرەکی تێپەڕی گەڕانەوەی پڕۆژەکراو دەکەن لەسەر داراییە فیزیکییە نوێیەکان، بەرنامەکانی خەرجکردنی سەرمایە دەبنە هۆی دابەزینی بەھا بۆ هەڵگرانی پشک.",
+      "چاودێری شۆکە ڕێکخستنییە جیۆپۆلیتیکییەکان و گۆڕانکارییەکانی پۆلێنکردنی دانوستاندن بکە بە تێکەڵاوی. کاتێک یاسادانانی وەک MATCH Act دابەشکردنی بەرهەم بەرتەسک دەکاتەوە بۆ بازاڕە سەرەکییەکانی دەرەوە لەکاتێکدا دابەزینی پۆلێنکردن تێچووی دارایی قەرز بەرز دەکاتەوە، شیکەرەوەکانی پشک بە توندی خەمڵاندنەکانی قازانج و تەوژمی نەقدی درێژخایەن بۆ خوارەوە دەستکاری دەکەن."
+     ]
+    },
+    {
+     "h": "ستراتیژی پراکتیکی: ھێجکردن و بازرگانیکردنی خولانەوەی فاکتەرەکان لەم هەفتەیەدا",
+     "t": [
+      "جێبەجێکردنی خولانەوەی فاکتەرەکان و ھێجکردنی مەترسی پێویستی بە دیاریکردنی قەبارەی پێگە هەیە کە خاوەن دیسپلین و پێوراو بێت بەپێی گۆڕانکاری.",
+      "لە 21ی کانونی یەکەمی 2026دا، پشکی Nvidia لە 141.44 USD داخرایەوە. دوای کەمکردنەوەی پۆلێنکردنی دانوستاندنی S&P Global بۆ AA- و پەسەندکردنی کۆنتڕۆڵەکانی ھەناردەکردن، پشکەکە تووشی دابەزینی نرخی 4.7% بووەوە لە ڕۆژی سێشەممەدا. ئێمە بڕی دۆلاری ڕەھای ئەم جووڵەی دابەزینە هەژمار دەکەین بە لێکدانی نرخی داخستنی پێشووی 141.44 USD بە 4.7%، کە مەودای جووڵەی نرخ بە بڕی 6.65 USD بۆ هر پشکێک بەدەست دەدات.",
+      "بۆ دیاریکردنی مەزنی قەبارەی بازرگانی بەپێی یاساکانی مەترسی ئەژمێر، ئێمە بودجەی مەترسی دۆلار هەژمار دەکەین بە لێکدانی باڵانسی ئەژمێری گریمانەیی 100000 USD بە سنووری مەترسی 1.5%، کە دەبێتە 1500 USD. دابەشکردنی بودجەی مەترسی 1500 USD بەسەر مەودای گۆڕانکاری نرخی هر پشکێک کە 6.65 USDە سنووری زۆرترین پێگە لە 225.56 پشکدا جێگیر دەکات.",
+      "بازرگانان هەروەها چاودێری ئەنجامدانی بەھاداری ڕێژەیی دەکەن لە نێوان ڕابەرانی سەرمایەی گەورە و پێوەرەکانی بازاڕی بەرفراوانتر بۆ دەستنیشانکردنی ڕەوتەکانی خولانەوەی فاکتەر. لە 21ی کانونی یەکەمی 2026دا، Microsoft لە 458.76 USD داخرایەوە لەکاتێکدا پێنوێنی پێوەری S&P 500 لە 7349.16 داخرایەوە. هەژمارکردنی ڕێژەی نرخی ڕێژەیی نرخی پشکی Microsoft دابەشکراو بەسەر ئاستی پێنوێنی S&P 500 ڕێژەی 0.0624 بەدەست دەدات، کە وەک بنەمایەک خزمەت دەکات بۆ چاودێریکردنی توانای تەکنەلۆجیای سەرمایەی گەورە بەرامبەر پێنوێنەکە."
+     ]
+    },
+    {
+     "h": "بەڕێوەبردنی مەترسی: بەڕێوەبردنی مەترسییەکانی کلک لە شۆکەکانی دانوستاندنی ڕووداو-لێخوڕراودا",
+     "t": [
+      "بەڕێوەبردنی مەترسی کلک لە کاتی ژینگەکانی بەرھەمی بەرزدا پێویستی بە چاودێریکردنی بەردەوامی مەترسی بەڕێوبەری فرە-دارایی دارد. لەگەڵ بازرگانیکردنی بەرھەمی Treasuryی 10 ساڵەی US لە 5.01%دا، زەمینەکانی ڕێژەی بێ مەترسی بە بەرزی دەمێننەوە، کە مەودای هەڵە بەرتەسک دەکەنەوە بۆ کۆمپانیا سەرمایە-چڕەکان کە هەوڵی داراییپێدانی دووبارەی پابەندبوونە درێژخایەنەکانی ئێستایان دەدەن.",
+      "ئاگاداری فرۆشتنی دامەزراوەیی ناچارکراو بە بەهۆی دابەزینی ئاستی پۆلێنکردنی دانوستاندنەوە. کاتێک ئاژانسەکانی پۆلێنکردنی دانوستاندن پۆلێنکردنی درێژخایەن کەم دەکەنەوە یان ڕوانگەی نەرێنی دەردەکەن، ڕێنماییەکانی دامەزراوەیی زۆرجار داوای هاوسەنگکردنەوەی پۆرتفۆلیۆ یان فرۆشتنی بەندەکان دەکەن، کە بۆشایی نەقدی لەپڕ و گۆڕانکاری بەرز لە هەردوو بژاردەکانی پشک و پشکە بنەڕەتییەکاندا دروست دەکات.",
+      "ڕاگەیاندنەکانی داتای ئابووری داهاتوو تێکەڵ بە مودێلەکانی مەترسی بکە. دەرچوونی داهاتووی داتای Personal Consumption Expenditures، کە بە ڕێژەی 3.7%ی ساڵانە پێشبینی کراوە، دەرئەنجامی سیاسەتی بەرچاوی هەیە، چونکە چاپی هەڵئاوسانی بەرز چاوەڕوانییەکانی بازاڕ بەهێزتر دەکات بۆ بەرزکردنەوەی ڕێژەی Federal Reserve لە سەرەتای 2027دا لە زێدەتر لە نرخاندنی ئێستا."
+     ]
+    }
+   ],
+   "checklist": [
+    "مەودای نێوان بەرھەمەکانی Treasuryی 10 ساڵە و ڕێژەکانی قەرزکردنی کۆمپانیا هەژمار بکە بۆ جێگیرکردنی ڕێژەکانی بەربەستی بنەڕەتی.",
+    "چاودێری ڕاگەیاندنەکانی بەرتەسککردنەوەی ڕێکخستنی ھەناردەکردن بکە وەک MATCH Act بۆ خەمڵاندنەوەی مەترسییەکانی داهاتی جوگرافی.",
+    "دیاریکردنی قەبارەی پێگەی پێوراو بەپێی گۆڕانکاری بەکاربهێنە بە بەکارهێنانی دابەزینەکانی ڕێژەی سەدی مێژوویی بۆ دیاریکردنی سنوورەکانی stop-lossی دۆلار بۆ هر بازرگانییەک.",
+    "چاودێری دەستکارییەکانی پۆلێنکردنی ئاژانسی دانوستاندن و دیاری کردنی ڕوانگەکان بکە بۆ دابینکەرانی ڕەقەکاڵای تەکنەلۆجیای پلە یەک."
+   ],
+   "mistakes": [
+    "دابینکردنی ئەوەی کۆمپانیا تەکنەلۆجییە سەرمایە-گەورەکان بەرگرییان هەیە بەرامبەر دابەزینی پۆلێنکردنی دانوستاندن و زیالدبوونی تێچووی سەرمایە.",
+    "بەرھەمەکانی Treasuryی 10 ساڵە لە سەرووی 5%دا دەمێننەوە.",
+    "پشکەکانی بەرتەسککراو لە ھەناردەکردندا دوای کردەوە یاسادانانییەکانی وەک MATCH Act."
+   ],
+   "terms": [
+    [
+     "Weighted Average Cost of Capital (WACC)",
+     "ڕێژەیەک کە چاودەڕوان دەکرێت کۆمپانیایەک بە تێکڕا بیبات بۆ هەموو هەڵگرانی پەڕاوەکانی بۆ دابینکردنی دارایی داراییەکانی."
+    ],
+    [
+     "Capital Expenditure (CapEx)",
+     "ئەو فەندانەی کە لەلایەن ڕێکخراوێکەوە خەرج دەکرێن بۆ کڕین، بەرزکردنەوە، یان درێژکردنەوەی تەمەنی بەکارهێنانی داراییە جێگیرە فیزیکییەکان."
+    ],
+    [
+     "Failure Beta",
+     "پێوەرێکی چەندێتی کە بەرکەوتنی دارایی کۆمپانیا دەگرێت بۆ گۆڕانکاریی سیستەمیی ناھەمەجۆرکراو لە ئەگەری ناپابەندبووندا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T20:44:02+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.01 on 2026-12-21; change over 1 day: 0.62%; change over 1 week: 3.11%; change over 1 month: -0.83%; change over 1 year: 21.72%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T20:44:03+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+   "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-22T08:42: 10-year yield remains above 5% as investors look ahead to a key inflation gauge. The article's own text: U.S. Treasury yields were little changed on Tuesday as investors looked ahead to a key inflation gauge amid a holiday-shortened trading week. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The 10-year Treasury note yield rose less than 1 basis point to 5.013%. The 30-year Treasury bond yield was up more than 1 basis point at 5.411%. The 2-year Treasury note yield was down more than 1 basis point to 4.839%. One basis point is equal to 0.01%, and yields and prices move in opposite directions. Wednesday will bring November's personal consumption expenditures index, the Federal Reserve's preferred inflation gauge, which investors will watch closely for clues on the central bank's future monetary policy. Economists polled by Dow Jones are expecting headline PCE to show a flat month-over-month reading but a year-over-year gain of 3.7%. The Fed is widely expected to hike rates with traders pricing in an 85% chance of a quarter-percentage-point hike in January, bringing the Fed funds target range to 4.25% to 4.5%, according to the CME FedWatch Tool . Investors assessed the latest consumer confidence reading on Tuesday, which showed a weakening to 92.2 in December from 102.4 in November, according to The…",
+   "checked": {
+    "at": "2026-12-22T20:44:24+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Microsoft — Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Microsoft (USD), source Microsoft · Yahoo Finance: daily close 458.76 on 2026-12-21; change over 1 day: 1.46%; change over 1 week: 7.14%; change over 1 month: -7.93%; change over 1 year: -5.21%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T20:44:02+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia credit rating cut by S&P Global due to ‘potential export-control violations’ and ‘executive oversight’",
+   "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-22T17:40: Nvidia credit rating cut by S&P Global due to ‘potential export-control violations’ and ‘executive oversight’. The article's own text: Nvidia's financial fundamentals remain strong but \"potential export-control violations and ongoing investigations pose downside credit risks,\" S&P said. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Nvidia's long-term credit rating was lowered by one notch to AA- from AA by S&P Global Ratings Tuesday, in a move that could have broad implications for the larger artificial intelligence credit market. \"NVIDIA's business and financial fundamentals remain strong but potential export-control violations and ongoing investigations pose downside credit risks,\" S&P said in the report. \"The negative outlook reflects the evolving nature of recent developments and the potential for a downgrade if further assessment, or findings from ongoing investigations and related disclosures, indicates that NVIDIA's reputation or business prospects have been materially impaired,\" the ratings agency added. The report also cited \"deficiencies in executive oversight\" for the chipmaker which recently reinstated scandal-plagued Jensen Huang to the CEO post. Nvidia shares, which were already lower before the credit change, were down 4.7% on Tuesday. The new rating still keeps the company in the high-end tier of…",
+   "checked": {
+    "at": "2026-12-22T20:44:23+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia and ASML stock fall after Congress passes the Match Act. Why Beijing may hold its fire.",
+   "url": "https://www.marketwatch.com/story/nvidia-and-asml-stock-fall-after-congress-passes-the-match-act-why-beijing-may-hold-its-fire-e17ea024?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by MarketWatch on 2026-12-22T10:57: Nvidia and ASML stock fall after Congress passes the Match Act. Why Beijing may hold its fire.",
+   "checked": {
+    "at": "2026-12-22T20:44:24+00:00",
+    "status": 401
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
+   "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
+   "publisher": "BBC Business",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by BBC Business on 2026-12-22T01:35: US Congress passes AI chip export restrictions in wake of Nvidia scandal. The article's own text: Beijing's Commerce Ministry has warned it will take countermeasures if the US presses ahead after passing new laws. BBC Homepage Skip to content Accessibility Help Your account Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds More menu More menu Search BBC Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds Close menu BBC News Menu Home Climate World US & Canada UK Business Tech Science Entertainment & Arts Health More In Pictures BBC Verify Newsbeat US & Canada China and EU criticise US move to restrict AI chip exports Image source, Getty Images Image caption, The legislation comes after Nvidia's Jensen Huang admitted having an affair with a suspected Chinese spy. China and the European Union have criticised new US laws that will restrict overseas sales of America's most advanced AI chips following the Nvidia scandal. The legislation, which also requires firms to track products to stop chips being smuggled to restricted countries, was passed after Republicans and Democrats both voted overwhelmingly in favour of more export controls. But it risks inflaming trade tensions with allies who could face problems importing US chips if they fail to comply with the new rules. US lawmakers are concerned chips are being illegally diverted to China after Nvidia boss, Jensen Huang, said revealed he had an affair with a…",
+   "checked": {
+    "at": "2026-12-22T20:44:24+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-22",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 82.3, \"hold\": 15.3, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 60.7, \"hold\": 34.5, \"cut 25bp\": 2.9}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-22T20:44:23+00:00",
+    "status": 429
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Weighted average cost of capital",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Weighted_average_cost_of_capital",
+   "date": "2026-11-29",
+   "excerpt": "The weighted average cost of capital (WACC) is the rate that a company is expected to pay on average to all its security holders to finance its assets. The WACC is commonly referred to as the firm's cost of capital. Importantly, it is dictated by the external market and not by management. The WACC represents the minimum return that a company must earn on an existing asset base to satisfy its creditors, owners, and other providers of capital, or they will invest elsewhere.",
+   "checked": {
+    "at": "2026-12-22T20:44:24+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Capital expenditure",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Capital_expenditure",
+   "date": "2026-12-01",
+   "excerpt": "Capital expenditure or capital expense is the money an organization or corporate entity spends to buy or improve its fixed assets, such as buildings, vehicles, equipment or land. It is considered a capital expenditure when funds are spent to purchase a new asset or to extend the useful life of existing assets, such as major structural repairs or upgrades.",
+   "checked": {
+    "at": "2026-12-22T20:44:24+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Credit Ratings and Capital Structure",
+   "url": "https://doi.org/10.1111/j.1540-6261.2006.00866.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Darren J. Kisgen"
+   ],
+   "date": "2006",
+   "cited_by": 1014,
+   "excerpt": "This paper examines to what extent credit ratings directly affect capital structure decisions. The paper outlines discrete costs (benefits) associated with firm credit rating level differences and tests whether concerns for these costs (benefits) directly affect debt and equity financing decisions. Firms near a credit rating upgrade or downgrade issue less debt relative to equity than firms not near a change in rating. This behavior is consistent with discrete costs (benefits) of rating changes but is not explained by traditional capital structure theories. The results persist within previous empirical tests of the pecking order and tradeoff capital structure theories.",
+   "checked": {
+    "at": "2026-12-22T20:44:24+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Credit Ratings and Credit Risk: Is One Measure Enough?",
+   "url": "https://doi.org/10.1287/mnsc.2016.2514",
+   "publisher": "Management Science",
+   "authors": [
+    "Jens Hilscher",
+    "Mungo Ivor Wilson"
+   ],
+   "date": "2016",
+   "cited_by": 247,
+   "excerpt": "This paper investigates the information in corporate credit ratings. If ratings are to be informative indicators of credit risk, they must reflect what a risk-averse investor cares about: both raw default probability and systematic risk. We find that ratings are relatively inaccurate measures of raw default probability—they are dominated as predictors of failure by a simple model based on publicly available financial information. However, ratings do contain relevant information since they are related to a measure of exposure to common (and undiversifiable) variation in default probability (“failure beta”). Systematic risk is shown to be related to joint default probabilities in the context of the Merton [Merton RC (1974) On the pricing of corporate debt: The risk structure of interest rates. J. Finance 29(2):449–470] model. Empirically, it is related to credit default swap spreads and risk premia. Given the multidimensional nature of credit risk, it is not possible for one measure to capture all the relevant information. This paper was accepted by Gustavo Manso, finance.",
+   "checked": {
+    "at": "2026-12-22T20:44:25+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Inflation Risk in Corporate Bonds",
+   "url": "https://doi.org/10.1111/jofi.12195",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Johnny Kang",
+    "Carolin E. Pflueger"
+   ],
+   "date": "2015",
+   "cited_by": 146,
+   "excerpt": "We argue that corporate bond yields reflect fears of debt deflation. When debt is nominal, unexpectedly low inflation increases real liabilities and default risk. In a real business cycle model with optimal but infrequent capital structure choice, more uncertain or procyclical inflation leads to quantitatively important increases in corporate log yields in excess of default‐free log yields. A panel of credit spread indexes from six developed countries shows that credit spreads rise by 14 basis points if inflation volatility or the inflation‐stock correlation increases by one standard deviation.",
+   "checked": {
+    "at": "2026-12-22T20:44:25+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 141.44 on 2026-12-21; change over 1 day: 0.16%; change over 1 week: 14.42%; change over 1 month: -3.11%; change over 1 year: -18.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T20:44:03+00:00",
+    "status": 200
+   },
+   "n": 14
+  }
+ ],
+ "words": 1317,
+ "read_min": 6,
+ "check": {
+  "supported": 28,
+  "partial": 2,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 5,
+  "gemini-3.5-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}
