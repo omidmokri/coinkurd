@@ -1,0 +1,73 @@
+name: Android app site test (real WebView, emulator)
+
+# Author: Omid Dabbaghchi Mokri.
+# Opens the site inside the real Android app (its own WebView settings) on emulators, taps «همه», waits through the phone
+# rest time, opens a menu group, then /chat/, and prints a small screenshot of each step into the log (lines that start
+# with SHOT). It compares two versions of the site served from this runner: the branch to test (port 8000) and main
+# (port 8001), so a fix is seen in the real app before it goes live. The test APK uses a throwaway key and is changed
+# only to load the runner's address over http; the release app is untouched. Manual only.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "branch with the site change to test"
+        required: true
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [33, 34]
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.ref }}", path: new }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: old }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Serve both versions of the site
+        run: |
+          for v in new old; do (cd $v && python3 scripts/chrome.py || echo "chrome refresh skipped in $v"); done
+          (cd new && nohup python3 -m http.server 8000 --bind 0.0.0.0 >/tmp/new.log 2>&1 &)
+          (cd old && nohup python3 -m http.server 8001 --bind 0.0.0.0 >/tmp/old.log 2>&1 &)
+          sleep 2; curl -sI http://127.0.0.1:8000/ | head -1; curl -sI http://127.0.0.1:8001/ | head -1
+      - name: Build a test APK that loads the runner's site
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 imagemagick
+          cd old/android
+          python3 - <<'PY'
+          p = 'AndroidManifest.xml'; s = open(p).read()
+          s = s.replace('android:usesCleartextTraffic="false"', 'android:usesCleartextTraffic="true"', 1)
+          assert 'usesCleartextTraffic="true"' in s; open(p, 'w').write(s)
+          p = 'MainActivity.java'; s = open(p).read()
+          s = s.replace('HOME = "https://entekhab.net/"', 'HOME = "http://10.0.2.2:8000/"', 1)
+          s = s.replace('return h.equals("entekhab.net") ||', 'return h.equals("10.0.2.2") || h.equals("entekhab.net") ||', 1)
+          s = s.replace('!"https".equalsIgnoreCase(u.getScheme())', '!("https".equalsIgnoreCase(u.getScheme()) || "http".equalsIgnoreCase(u.getScheme()))', 1)
+          s = s.replace('if (sc.equals("https") && inApp(u)) return false;', 'if ((sc.equals("https") || sc.equals("http")) && inApp(u)) return false;', 1)
+          assert s.count('10.0.2.2') == 2 and '"http".equalsIgnoreCase' in s and 'sc.equals("http")) && inApp' in s
+          open(p, 'w').write(s)
+          PY
+          keytool -genkeypair -keystore /tmp/test.p12 -storetype PKCS12 -storepass testpass -keypass testpass -alias entekhab \
+            -keyalg RSA -keysize 2048 -validity 2 -dname "CN=entekhab test"
+          KEYSTORE=/tmp/test.p12 KS_PASS=testpass OUT=/tmp/b bash build.sh
+          cp /tmp/b/entekhab-v*.apk /tmp/test.apk
+      - name: Run in the app on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash old/android/web-test.sh /tmp/test.apk
