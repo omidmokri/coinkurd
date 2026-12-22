@@ -478,6 +478,8 @@
     setTimeout(function () { if (item.st !== 1) { item.st = obxQueued(e.id) ? 3 : 2; schedule(renderList); } }, 12000);
   }
   win.addEventListener('online', function () { pool.kick(); obxFlush(); schedule(statusLine); });
+  /* anything still waiting is offered again every 45 seconds while online (a relay that answered late, a slow start) */
+  setInterval(function () { if (outbox.length && navigator.onLine !== false) { obxFlush(); } }, 45000);
   win.addEventListener('offline', function () { schedule(statusLine); });
 
   /* ---------------- rendering ---------------- */

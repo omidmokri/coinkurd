@@ -271,7 +271,7 @@
     ws.onerror = function () { };
     return R;
   };
-  Pool.prototype._wanted = function (url) { for (var id in this.subs) { if (this.subs[id].urls[url]) { return true; } } return !!(this.relays[url] && this.relays[url].keep); };
+  Pool.prototype._wanted = function (url) { for (var id in this.subs) { if (this.subs[id].urls[url]) { return true; } } var R = this.relays[url]; return !!(R && (R.keep || R.hold > Date.now())); };
   Pool.prototype._retry = function (R) {
     var self = this, wait = Math.min(60000, 1500 * Math.pow(2, Math.min(R.tries++, 6))) * (0.75 + Math.random() * 0.5);
     R.timer = setTimeout(function () { R.timer = 0; if (self._wanted(R.url)) { self._ensure(R.url); } }, wait);
@@ -356,6 +356,7 @@
     if (cb) { this._ok = this._ok || {}; this._ok[e.id] = cb; var o = this._ok; setTimeout(function () { delete o[e.id]; }, 15000); }
     for (var i = 0; i < urls.length; i++) {
       var R = this.relays[urls[i]] || this._ensure(urls[i]);
+      R.hold = Date.now() + 30000;   /* keep this relay (and retry it) until the message has had time to go out */
       this._send(R, ['EVENT', e]);
     }
   };
