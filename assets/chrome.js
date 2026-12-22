@@ -608,3 +608,54 @@
 /* offline mode: a bar when the connection drops, with the time of the last prices received, and the saved pages
    refreshed when it returns (assets/offline.js). Author: Omid Dabbaghchi Mokri. */
 (function () { try { if (document.querySelector('script[data-ek-off]')) return; var s = document.createElement('script'); s.src = '/assets/offline.js?v=2'; s.async = true; s.setAttribute('data-ek-off', '1'); (document.head || document.documentElement).appendChild(s); } catch (e) { } })();
+/* Rest on phones (owner 2026-12-22: «برنامه اندرویدی خیلی سنگینه و کلی هنگ داره باید سبکترش کرد»). Omid Dabbaghchi Mokri.
+   The decorative loops (the breathing light round the frames and its clouds, the homepage coin and its galaxy, small
+   pulses and floating badges) ran for as long as a page stayed open. On a phone that kept the processor busy most of the
+   time even while nobody touched the screen (measured on a slowed-down phone profile: 5 of every 6 seconds on the home
+   page and in My space), which is what made the app stutter, heat up and drain the battery. Now, after 8 seconds with no
+   touch, scroll or key, they stop where they are, and the first touch, scroll or key starts them again, so the design is
+   the same whenever someone is looking at it. Spinners and progress keep moving. Computers with a mouse are unchanged.
+   How: the element of each endless decorative animation gets data-ekr while resting (one rule in chrome.css pauses it,
+   so the page's own play/pause rules still apply once it is gone), and window.ekRest + the ek:rest / ek:wake events
+   tell the canvas animations (assets/nx-coin.js, assets/nx-cosmos.js) to hold still. */
+(function () {
+  'use strict';
+  var w = window, d = document, nav = w.navigator || {};
+  var phone = /EntekhabApp\//.test(nav.userAgent || '') || !!(w.matchMedia && matchMedia('(pointer:coarse)').matches) ||
+    (nav.deviceMemory && nav.deviceMemory <= 4);
+  if (!phone) return;
+  var IDLE = 8000, timer = 0, held = [], KEEP = /spin|load|wait|busy|prog|skel|shim|pend|sync|send|rec/i;
+  w.ekRest = false;
+  function rest() {
+    timer = 0;
+    if (w.ekRest || d.hidden) return;
+    w.ekRest = true;
+    if (d.getAnimations) {
+      var seen = [];
+      d.getAnimations().forEach(function (a) {
+        try {
+          var ef = a.effect, t = ef && ef.target, tm = ef && ef.getTiming();
+          if (!t || !tm || tm.iterations !== Infinity || a.playState !== 'running') return;
+          if (KEEP.test(a.animationName || '') || KEEP.test(typeof t.className === 'string' ? t.className : '')) return;
+          if (t.hasAttribute && !t.hasAttribute('data-ekr') && seen.indexOf(t) < 0) seen.push(t);
+        } catch (e) { }
+      });
+      seen.forEach(function (t) { t.setAttribute('data-ekr', ''); });
+      held = seen;
+    }
+    try { d.dispatchEvent(new Event('ek:rest')); } catch (e) { }
+  }
+  function wake() {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(rest, IDLE);
+    if (!w.ekRest) return;
+    w.ekRest = false;
+    var h = held; held = [];
+    h.forEach(function (t) { t.removeAttribute('data-ekr'); });
+    try { d.dispatchEvent(new Event('ek:wake')); } catch (e) { }
+  }
+  ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'].forEach(function (k) { w.addEventListener(k, wake, { capture: true, passive: true }); });
+  d.addEventListener('visibilitychange', function () { if (!d.hidden) wake(); });
+  w.ekRestNow = rest; w.ekWakeNow = wake;   /* for tests */
+  timer = setTimeout(rest, IDLE);
+})();
