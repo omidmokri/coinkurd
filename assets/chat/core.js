@@ -359,6 +359,13 @@
       this._send(R, ['EVENT', e]);
     }
   };
+  /* the connection came back: reconnect every wanted relay now instead of waiting out its back-off */
+  Pool.prototype.kick = function () {
+    for (var u in this.relays) {
+      var R = this.relays[u];
+      if (!R.ws && this._wanted(u)) { clearTimeout(R.timer); R.timer = 0; R.tries = 0; this._ensure(u); }
+    }
+  };
   Pool.prototype.status = function () {
     var n = 0, up = 0;
     for (var u in this.relays) { n++; if (this.relays[u].open) { up++; } }

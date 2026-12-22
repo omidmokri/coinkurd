@@ -59,7 +59,29 @@
     });
     de.classList.add('ek-offline');
   }
-  function warm() { try { var c = nav.serviceWorker && nav.serviceWorker.controller; if (c) { c.postMessage({ t: 'warm' }); } } catch (e) { } }
+  /* the sections of the site in this page's language, read from its own menu and footer, so the whole site keeps
+     opening without internet, not only the pages already visited */
+  function sections() {
+    var seen = {}, out = [];
+    [].forEach.call(d.querySelectorAll('#ekh a[href], #ekf a[href], #eks a[href], #ekb a[href]'), function (a) {
+      var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+      if (u.origin !== location.origin || !/^\/[a-z0-9\/_-]*\/$/i.test(u.pathname) || seen[u.pathname]) { return; }
+      seen[u.pathname] = 1; out.push(u.pathname);
+    });
+    return out.slice(0, 80);
+  }
+  function warm() { try { var c = nav.serviceWorker && nav.serviceWorker.controller; if (c) { c.postMessage({ t: 'warm', pages: sections() }); } } catch (e) { } }
+  /* ask the browser to keep this site's storage (what the visitor wrote and sent first, then the saved site) instead of
+     clearing it when the device runs low; most browsers decide quietly, at most once a day */
+  function persist() {
+    try {
+      if (!nav.storage || !nav.storage.persist) { return; }
+      var k = 'ek_persist_ask', last = +localStorage.getItem(k) || 0;
+      if (Date.now() - last < 864e5) { return; }
+      localStorage.setItem(k, String(Date.now()));
+      nav.storage.persisted().then(function (p) { if (!p) { return nav.storage.persist(); } }).catch(function () { });
+    } catch (e) { }
+  }
   function online() {
     de.classList.remove('ek-offline');
     if (wasOff && bar) {
@@ -79,6 +101,7 @@
       nav.serviceWorker.register('/sw.js').catch(function () { });
       /* refresh the saved pages a little after load, when the page has done its own work (sw.js limits how often) */
       setTimeout(function () { if (nav.onLine !== false) { warm(); } }, 8000);
+      persist();
     }
   }
   w.ekOffline = { lastSync: lastSync };

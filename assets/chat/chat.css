@@ -226,3 +226,8 @@ body.ch-noscroll{overflow:hidden}
 .ch-ginv{margin:8px 14px 0;padding:10px 12px;border-radius:14px;border:1px solid rgba(247,147,26,.4);background:rgba(247,147,26,.06)}
 .ch-ginv .ch-row input{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem}
 .ch-ginvc .ch-tok-i{font-size:.8rem}
+/* a message waiting for the connection (author: Omid Dabbaghchi Mokri) */
+.ch-meta .ch-note{margin:0!important;font-size:.74rem}
+/* the site's round help button sits over the bottom corner on phones and tablets: the composer leaves it room,
+   so the send button is never under it */
+@media (max-width:1180px){body:has(#ask-fab) .ch-form{padding-inline-end:68px}}

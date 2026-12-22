@@ -76,7 +76,7 @@
     from_far: ['از دور', 'لە دوورەوە', 'from afar'],
     w_tok: ['توکن ecash', 'تۆکنی ecash', 'Ecash token'], w_fail: ['کیف پول بار نشد؛ دوباره امتحان کنید.', 'جزدانەکە بار نەبوو؛ دووبارە هەوڵ بدە.', 'The wallet did not load; try again.'],
     you: ['شما', 'تۆ', 'you'],
-    sent: ['رسید', 'گەیشت', 'delivered'], failed: ['نرسید؛ دوباره بفرستید', 'نەگەیشت؛ دووبارە بینێرە', 'not delivered; send again'],
+    sent: ['رسید', 'گەیشت', 'delivered'], queued: ['در صف؛ با برگشتن اینترنت فرستاده می‌شود', 'لە ڕیزدایە؛ کە ئینتەرنێت گەڕایەوە دەنێردرێت', 'waiting; it goes out when you are back online'], failed: ['نرسید؛ دوباره بفرستید', 'نەگەیشت؛ دووبارە بینێرە', 'not delivered; send again'],
     slow: ['کمی آهسته‌تر؛ چند ثانیه صبر کنید.', 'کەمێک هێواشتر؛ چەند چرکەیەک چاوەڕێ بکە.', 'A little slower; wait a few seconds.'],
     toolong: ['پیام بیش از {1} نویسه است.', 'نامەکە لە {1} پیت زیاترە.', 'The message is longer than {1} characters.'],
     locating: ['در حال پیدا کردن ناحیه…', 'ناوچەکە دەدۆزرێتەوە…', 'Finding your area…'],
@@ -433,7 +433,7 @@
       item = { id: r.rumor.id, pub: id.pub, nick: nick, text: text, at: r.rumor.created_at, me: true, st: 0 };
       c.seen[item.id] = 1; c.msgs.push(item);
       track(item, r.wraps[0], dmUrls());
-      pool.publish(r.wraps[1], dmUrls());
+      sendQ(r.wraps[1], dmUrls());
     } else if (view === 'grp') {
       var g = groups[grpId], gm = idFor('g:' + g.pub), gw = C.groupWrap(text, g.pub, gm.sk, nick);
       item = { id: gw.inner.id, pub: gm.pub, nick: nick, text: text, at: gw.inner.created_at, me: true, st: 0 };
@@ -448,10 +448,35 @@
     }
     schedule(renderList);
   }
-  function track(item, e, urls) {
-    pool.publish(e, urls, function (u, ok) { if (ok && item.st !== 1) { item.st = 1; schedule(renderList); } });
-    setTimeout(function () { if (item.st !== 1) { item.st = 2; schedule(renderList); } }, 12000);
+  /* what you send is kept in this browser until a relay accepts it (the outbox), so a message written without internet,
+     or a page closed before it went out, is sent as soon as the connection is back. It comes before anything else:
+     the site's own saved pages may be cleared to make room, the outbox never is. Private and group messages wait up
+     to a day (after that the reader's inbox window no longer covers them), public channel messages 15 minutes. */
+  var OBX = 'ek_chat_outbox', outbox = [], pend = {};
+  function obxKeep(o) { return o && o.e && typeof o.e.id === 'string' && /^[0-9a-f]{64}$/.test(o.e.id) && Array.isArray(o.u) && Date.now() - o.t < (o.e.kind === 1059 ? 864e5 : 9e5); }
+  try { outbox = (JSON.parse(ls.get(OBX) || '[]') || []).filter(obxKeep).slice(-100); } catch (e) { outbox = []; }
+  function obxSave() { if (outbox.length) { ls.set(OBX, JSON.stringify(outbox)); } else { ls.del(OBX); } }
+  function obxDone(id) {
+    var n = outbox.length; outbox = outbox.filter(function (o) { return o.e.id !== id; }); if (outbox.length !== n) { obxSave(); }
+    var it = pend[id]; if (it) { delete pend[id]; if (it.st !== 1) { it.st = 1; schedule(renderList); } }
   }
+  function obxQueued(id) { for (var i = 0; i < outbox.length; i++) { if (outbox[i].e.id === id) { return true; } } return false; }
+  function sendQ(e, urls) {
+    if (!obxQueued(e.id)) { outbox.push({ e: e, u: urls.slice(0, 12), t: Date.now() }); if (outbox.length > 100) { outbox.shift(); } obxSave(); }
+    pool.publish(e, urls, function (u, ok) { if (ok) { obxDone(e.id); } });
+  }
+  function obxFlush() {
+    outbox = outbox.filter(obxKeep); obxSave();
+    outbox.slice().forEach(function (o) { pool.publish(o.e, o.u, function (u, ok) { if (ok) { obxDone(o.e.id); } }); });
+  }
+  function track(item, e, urls) {
+    pend[e.id] = item;
+    sendQ(e, urls);
+    if (navigator.onLine === false) { item.st = 3; }
+    setTimeout(function () { if (item.st !== 1) { item.st = obxQueued(e.id) ? 3 : 2; schedule(renderList); } }, 12000);
+  }
+  win.addEventListener('online', function () { pool.kick(); obxFlush(); schedule(statusLine); });
+  win.addEventListener('offline', function () { schedule(statusLine); });
 
   /* ---------------- rendering ---------------- */
   function head() {
@@ -543,6 +568,7 @@
       top.appendChild(el('time', 'ch-time', hhmm(m.at)));
       if (m.me && m.st === 1) { top.appendChild(el('span', 'ch-ok', '✓')).title = T('sent'); }
       if (m.me && m.st === 2) { top.appendChild(el('span', 'ch-bad', T('failed'))); }
+      if (m.me && m.st === 3) { top.appendChild(el('span', 'ch-note', '⏳ ' + T('queued'))); }
       row.appendChild(top);
       var toks = m.text.match(TOKEN_RE), invs = m.text.match(GINV_RE), rest = m.text;
       if (toks) { rest = rest.replace(TOKEN_RE, ''); } if (invs) { rest = rest.replace(GINV_RE, ''); } rest = rest.trim();
@@ -733,7 +759,7 @@
   });
   $('ch-wipe').addEventListener('click', function () {
     if (!win.confirm(T('wipe_q'))) { return; }
-    ['ek_chat_seed', 'ek_chat_nick', 'ek_chat_muted', 'ek_chat_ids', 'ek_chat_last', 'ek_chat_help', 'ek_chat_groups'].forEach(ls.del);
+    ['ek_chat_seed', 'ek_chat_nick', 'ek_chat_muted', 'ek_chat_ids', 'ek_chat_last', 'ek_chat_help', 'ek_chat_groups', 'ek_chat_outbox'].forEach(ls.del); outbox = [];
     pool.close();
     toast(T('wiped'));
     setTimeout(function () { win.location.reload(); }, 600);
@@ -781,7 +807,7 @@
   if (!ls.get('ek_chat_help')) { $('ch-tip').hidden = false; }
   if (lang !== 'fa') { ap(lang); } else { relabel(); }
   loadRelays().then(function () {
-    subInbox(); subGroups();
+    subInbox(); subGroups(); obxFlush();
     var lastC = null;
     try { lastC = JSON.parse(ls.get('ek_chat_last') || 'null'); } catch (e) { }
     var q = EMBED ? '' : (win.location.hash || '').replace(/^#/, '').toLowerCase();

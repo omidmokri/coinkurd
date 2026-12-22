@@ -22,14 +22,27 @@ async function meta(patch) {
   return m;
 }
 let warming = null;
-async function warm(force) {
+/* room on the device: the visitor's own things (what they wrote, sent or keep in My space) live outside these caches and
+   are never touched here; when space runs short, the oldest saved site pages and files go first */
+async function roomy() {
+  try {
+    const est = self.navigator.storage && await self.navigator.storage.estimate();
+    if (!est || !est.quota) return true;
+    if (est.usage / est.quota < 0.8) return true;
+    await trim(PAGES, 60); await trim(STATIC, 100);
+    return false;
+  } catch (e) { return true; }
+}
+async function warm(force, extra) {
   if (warming) return warming;
   const sd = self.navigator && self.navigator.connection && self.navigator.connection.saveData;
   const m = await meta();
   if (sd || (!force && m.w && Date.now() - m.w < 30 * 60 * 1000)) return;
+  const list = WARM_PAGES.concat((extra || []).filter(u => typeof u === 'string' && /^\/[a-z0-9\/_-]{0,80}\/$/i.test(u) && !u.includes('//'))).filter((u, i, a) => a.indexOf(u) === i).slice(0, 90);
   warming = (async () => {
     const pages = await caches.open(PAGES), data = await caches.open(DATA), stat = await caches.open(STATIC), subs = new Set();
-    for (const u of WARM_PAGES) {
+    for (const u of list) {
+      if (!(await roomy())) break;
       try {
         const res = await fetch(u, { cache: 'no-cache' });
         if (!res.ok || res.type !== 'basic') continue;
@@ -45,7 +58,7 @@ async function warm(force) {
   })().finally(() => { warming = null; });
   return warming;
 }
-self.addEventListener('message', e => { if (e.data && e.data.t === 'warm') e.waitUntil(warm(false)); });
+self.addEventListener('message', e => { if (e.data && e.data.t === 'warm') e.waitUntil(warm(false, Array.isArray(e.data.pages) ? e.data.pages : [])); });
 async function trim(name, max) { const c = await caches.open(name), ks = await c.keys(); for (let i = 0; i < ks.length - max; i++) await c.delete(ks[i]); }
 async function netFirst(req, name, key, max) {
   try {
@@ -63,7 +76,7 @@ self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const u = new URL(req.url); if (u.origin !== location.origin) return;
   const key = u.origin + u.pathname;                       // ignore ?v= cache-busters so the store stays small
-  if (req.mode === 'navigate') { e.respondWith(netFirst(req, PAGES, key, 80)); return; }
+  if (req.mode === 'navigate') { e.respondWith(netFirst(req, PAGES, key, 160)); return; }
   if (u.pathname.startsWith('/data/') && u.pathname.endsWith('.json')) { e.respondWith(netFirst(req, DATA, key, 60)); return; }
   if (/\.(js|css|webmanifest)$/.test(u.pathname)) { e.respondWith(netFirst(req, STATIC, key, 120)); return; }
   if (/\.(webp|png|jpg|jpeg|svg|ico|woff2?)$/.test(u.pathname)) {
