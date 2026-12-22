@@ -380,3 +380,27 @@ html.ek-mko #ask-fab{visibility:hidden}
    nobody touches the screen */
 [data-ekr],[data-ekr]::before,[data-ekr]::after{animation-play-state:paused!important}
 #ekb .ek-all.ek-wait{opacity:.55}
+
+/* ---- light frame on phones (Omid Dabbaghchi Mokri, 2026-12-22: «نوار رنگی روی گوشی میپره نباید اینجوری باشه منو همچنان سنگینه»).
+   html.ek-lite is set from the first paint on touch phones, inside the Android app and on small-memory devices.
+   There the coloured edge of every frame stands still (the same colours, no turning glint, nothing to pause or restart,
+   so it can never jump), the drifting clouds and the blurred halo go, the bars behind the page are solid instead of a
+   live blur, and the menu opens with a short fade instead of a full-screen circle, sliding rows and moving shine. */
+html.ek-lite .br::after{animation:none!important;opacity:.62;
+  background:linear-gradient(90deg,#5ef2d6,#7cc8ff 20%,#9b7bff 40%,#ff6fb5 60%,#ffcf6b 80%,#5ef2d6)!important;background-size:100% 100%!important}
+html.ek-lite .br-neb{display:none!important}
+html.ek-lite .ekg::before{display:none!important}
+html.ek-lite .ekg::after{animation:none!important;background:linear-gradient(90deg,#8b5cf6,#22d3ee,#34d399,#fbbf24,#f472b6)!important}
+html.ek-lite #ekh,html.ek-lite #ekh .ek-w,html.ek-lite #ekh.ek-sc .ek-w,html.ek-lite #ekb,html.ek-lite .ekm-top,html.ek-lite .ek-rd{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.ek-lite.ek-v2 #ekh .ek-w,html.ek-lite.ek-v2 #ekh.ek-sc .ek-w{background:rgba(13,14,17,.97)!important;box-shadow:0 6px 18px rgba(0,0,0,.35)!important}
+html.ek-lite.ek-v2 #ekb{background:rgba(13,14,17,.97)!important;box-shadow:0 6px 18px rgba(0,0,0,.4)!important}
+html.ek-lite .ekm-top{background:#07080a!important;-webkit-mask-image:none!important;mask-image:none!important}
+html.ek-lite #ekh .ek-appb::after,html.ek-lite .ekm-bg::before,html.ek-lite .ekm-cat.on .ekm-ct,
+html.ek-lite .ekm-pane.on .ek-it,html.ek-lite .ekm-pane.on .ekm-sq{animation:none!important}
+html.ek-lite .ekm-bg{clip-path:none!important;opacity:0;transition:opacity .18s!important}
+html.ek-lite #ekm.open .ekm-bg{opacity:1}
+html.ek-lite #ekm.closing .ekm-bg{opacity:0;transition-duration:.14s!important}
+html.ek-lite .ekm-in,html.ek-lite #ekm.open .ekm-in{transition:opacity .16s!important}
+html.ek-lite .ekm-cat,html.ek-lite #ekm.open .ekm-cat,html.ek-lite .ekm-pane{transition:none!important}
+html.ek-lite .hero .blob,html.ek-lite #ekf::before{animation:none!important}

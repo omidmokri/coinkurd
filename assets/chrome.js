@@ -663,3 +663,74 @@
   w.ekRestNow = rest; w.ekWakeNow = wake;   /* for tests */
   timer = setTimeout(rest, IDLE);
 })();
+/* Security in the site menu (owner 2026-12-22: «لینک آنتی ویروس کجا اپلیکیشن است؟» and «روی منو سایت هم امنیت رو اضافه کن»).
+   Omid Dabbaghchi Mokri. A group «امنیت» in the menu for every visitor: the scam check, the antivirus apps, the browser
+   extension and the firewall. Inside the Android app (user agent EntekhabApp/x.y.z) it is the menu's first group and opens
+   the app's own screens: the phone guard (antivirus) at /app/guard/ and, from app 1.2.0, the app firewall at /app/firewall/;
+   /app/ there also gets a card with the same two ways in. Elsewhere it stands before «بیشتر». */
+(function () {
+  'use strict';
+  var d = document, H = d.getElementById('ekh');
+  if (!H || H.querySelector('.ek-mi[data-k="sec"]')) return;
+  var m = /EntekhabApp\/(\d+)\.(\d+)/.exec(navigator.userAgent || ''), app = !!m;
+  var fw = app && (+m[1] > 1 || (+m[1] === 1 && +m[2] >= 2));
+  var lang = function () { var l = d.documentElement.lang || 'fa'; return l === 'ckb' || l === 'kmr' ? 1 : l === 'fa' ? 0 : 2; };
+  var TX = {
+    grp: ['امنیت', 'ئاسایش', 'Security'],
+    gT: ['محافظ گوشی (آنتی‌ویروس)', 'پارێزەری مۆبایل (دژەڤایرۆس)', 'Phone guard (antivirus)'],
+    gD: ['برنامه‌ها و فایل‌های گوشی را حتی وقتی اپ بسته است بررسی می‌کند', 'ئەپ و فایلەکانی مۆبایل دەپشکنێت تەنانەت کاتێک ئەپەکە داخراوە', 'Checks the phone\'s apps and files even when the app is closed'],
+    fT: ['فایروال برنامه‌ها', 'فایەروۆڵی بەرنامەکان', 'App firewall'],
+    fD: ['اینترنت هر برنامه‌ای را که بخواهید قطع می‌کند', 'ئینتەرنێتی هەر بەرنامەیەک کە بتەوێت دەبڕێت', 'Cuts the internet of any app you choose'],
+    fU: ['برای فایروال، نسخهٔ ۱.۲.۰ اپ را نصب کنید', 'بۆ فایەروۆڵ، وەشانی ١.٢.٠ی ئەپەکە دابمەزرێنە', 'Install app version 1.2.0 for the firewall'],
+    sT: ['بررسی کلاهبرداری', 'پشکنینی فێڵبازی', 'Scam check'],
+    sD: ['لینک، توکن، آدرس کیف پول، پیام و فایل', 'بەستەر، تۆکن، ناونیشانی جزدان، نامە و فایل', 'Link, token, wallet address, message and file'],
+    aT: ['آنتی‌ویروس گوشی و ویندوز', 'دژەڤایرۆسی مۆبایل و ویندۆز', 'Antivirus for phone and Windows'],
+    aD: ['اپ اندروید و ویندوز با محافظ و فایروال', 'ئەپی ئەندرۆید و ویندۆز بە پارێزەر و فایەروۆڵ', 'Android and Windows apps with guard and firewall'],
+    eT: ['افزونهٔ محافظ مرورگر', 'پێوەکراوی پارێزەری وێبگەڕ', 'Browser guard extension'],
+    eD: ['هشدار سایت‌های فیشینگ و فهرست مسدود خودتان', 'ئاگادارکردنەوە لە ماڵپەڕی فیشینگ و لیستی بلۆکی خۆت', 'Phishing site warnings and your own block list'],
+    wT: ['فایروال', 'فایەروۆڵ', 'Firewall'],
+    wD: ['قطع اینترنت برنامه‌ها و سایت‌هایی که می‌خواهید', 'بڕینی ئینتەرنێتی ئەو بەرنامە و ماڵپەڕانەی دەتەوێت', 'Cut the internet of the apps and sites you choose'],
+    card: ['🛡 امنیت همین گوشی، داخل همین اپ:', '🛡 ئاسایشی ئەم مۆبایلە، لە ناو ئەم ئەپەدا:', '🛡 Security for this phone, inside this app:']
+  };
+  var esc = function (t) { return t.replace(/"/g, '&quot;'); };
+  var attrs = function (k) { var t = TX[k]; return ' data-fa="' + esc(t[0]) + '" data-ckb="' + esc(t[1]) + '" data-en="' + esc(t[2]) + '"'; };
+  var now = function (k) { return TX[k][lang()]; };
+  var svg = function (p) { return '<svg class="ek-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + p + '</svg>'; };
+  var IC = {
+    shield: svg('<path d="M12 3 4.5 6v6c0 4.9 3.2 8.2 7.5 9 4.3-.8 7.5-4.1 7.5-9V6Z"/><path d="M12 8v5M12 16h.01"/>'),
+    wall: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M3 15h18M9 5v5M15 10v5M9 15v4"/>'),
+    look: svg('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4M8.5 11l1.8 1.8 3.2-3.3"/>'),
+    plug: svg('<path d="M9 3h6v4a2 2 0 1 0 0 4v4h-4a2 2 0 1 1-4 0H3V9h4a2 2 0 1 0 0-4Z" transform="translate(2 3)"/>')
+  };
+  var item = function (href, ic, t, ds) {
+    return '<a class="ek-it" href="' + href + '"><span class="ek-ic">' + IC[ic] + '</span><span class="ek-tx"><b class="ek-i ek-tt"' + attrs(t) + '>' + now(t) +
+      '</b><small class="ek-i ek-ds"' + attrs(ds) + '>' + now(ds) + '</small></span></a>';
+  };
+  var fwHref = fw ? '/app/firewall/' : '/app/';
+  var its = app
+    ? item('/app/guard/', 'shield', 'gT', 'gD') + item(fwHref, 'wall', 'fT', fw ? 'fD' : 'fU') + item('/safety/', 'look', 'sT', 'sD')
+    : item('/safety/', 'look', 'sT', 'sD') + item('/app/', 'shield', 'aT', 'aD') + item('/extension/', 'plug', 'eT', 'eD') + item('/safety/#fw', 'wall', 'wT', 'wD');
+  var g = d.createElement('div'); g.className = 'ek-mi'; g.setAttribute('data-k', 'sec');
+  g.innerHTML = '<button class="ek-mt" type="button" aria-expanded="false" aria-haspopup="true"><span class="ek-i"' + attrs('grp') + '>' + now('grp') + '</span>' +
+    '<svg class="ek-svg ek-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>' +
+    '<div class="ek-mp"><div class="ek-mg">' + its + '</div></div>';
+  var first = H.querySelector('.ek-mi'), more = H.querySelector('.ek-mi[data-k="more"]'), at = app ? first : (more || null);
+  if (at) at.parentNode.insertBefore(g, at); else if (first) first.parentNode.appendChild(g); else return;
+  /* /app/ inside the app: a card at the top, since the page is about installing what is already here */
+  if (app && /^\/(?:(?:krd|ckb|en|ar)\/)?app\/?$/.test(location.pathname)) {
+    var main = d.querySelector('main') || d.body, c = d.createElement('div');
+    c.className = 'ek-phsec';
+    c.innerHTML = '<p class="ek-i"' + attrs('card') + '>' + now('card') + '</p><div>' +
+      '<a href="/app/guard/"><span class="ek-i"' + attrs('gT') + '>' + now('gT') + '</span></a>' +
+      '<a href="' + fwHref + '"><span class="ek-i"' + attrs('fT') + '>' + now('fT') + '</span></a></div>';
+    var st = d.createElement('style');
+    st.textContent = '.ek-phsec{margin:12px 0 16px;padding:14px;border:1px solid rgba(247,147,26,.5);border-radius:16px;background:rgba(247,147,26,.07);font-family:var(--ek-font,inherit)}' +
+      '.ek-phsec p{margin:0 0 10px;font-weight:700;line-height:1.8}.ek-phsec div{display:flex;flex-wrap:wrap;gap:8px}' +
+      '.ek-phsec a{flex:1 1 140px;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 12px;border-radius:12px;background:#f7931a;color:#111;font-weight:800;text-decoration:none;text-align:center}' +
+      '.ek-phsec a+a{background:rgba(255,255,255,.08);color:inherit;border:1px solid rgba(255,255,255,.18)}';
+    d.head.appendChild(st);
+    main.insertBefore(c, main.firstChild);
+  }
+})();
+/* the light frame for phones (chrome.css html.ek-lite), for pages without the early tag. Omid Dabbaghchi Mokri. */
+(function () { try { var n = navigator; if (/EntekhabApp\//.test(n.userAgent) || matchMedia('(pointer:coarse)').matches || n.deviceMemory <= 4) document.documentElement.classList.add('ek-lite'); } catch (e) { } })();
