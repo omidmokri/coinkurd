@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Entekhab app firewall: emulator test (run by .github/workflows/android-firewall-test.yml). Author: Omid Dabbaghchi Mokri.
-# Cuts the internet of Android's "Shell" app (the uid adb commands run as) from the firewall's own screen, checks that
-# a web request from that uid fails while it is cut, still fails after the app has been in the background for a while,
-# and works again once it is allowed and once the firewall is off.  $1 test APK (debuggable, throwaway key)  $2 results
+# Cuts the internet of a small test-only app (android/fwprobe: one web request, its result in the log) from the
+# firewall's own screen, checks that its request fails while it is cut, still fails after the firewall has been in the
+# background for 90 seconds, and works again once it is allowed and once the firewall is off.
+# $1 test APK (debuggable, throwaway key)  $2 results  $3 the probe app
 set -u
-APK=$1; OUT=$2; PKG=net.entekhab.app
+APK=$1; OUT=$2; PROBE=$3; PKG=net.entekhab.app; T=net.entekhab.fwprobe
 mkdir -p "$OUT"
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1; }
@@ -39,11 +40,11 @@ x = open(sys.argv[1], encoding='utf-8').read()
 print('screen:', ' | '.join(html.unescape(t) for t in re.findall(r' text="([^"]+)"', x))[:900])
 PY
 }
-net() {                              # OPEN when the Shell uid reaches the internet, CUT when it cannot
-  r=$(adb shell "printf 'HEAD / HTTP/1.0\r\nHost: example.com\r\n\r\n' | nc -w 8 example.com 80 2>/dev/null | head -1" | tr -d '\r')
-  case "$r" in HTTP*) echo OPEN; return;; esac
-  r=$(adb shell "ping -c 1 -W 3 example.com 2>&1 | head -1" | tr -d '\r')   # the name lookup alone also goes through the tunnel
-  case "$r" in PING*) echo OPEN;; *) echo CUT;; esac
+net() {                              # OPEN when the probe app reaches the internet, CUT when it cannot
+  adb logcat -c; adb shell am force-stop $T; adb shell am start -n $T/.Probe >/dev/null 2>&1
+  local r=""; for i in $(seq 1 25); do r=$(adb logcat -d -s FWPROBE:I | grep -oE "(OPEN|CUT) [A-Za-z0-9]+" | tail -1); [ -n "$r" ] && break; sleep 1; done
+  echo "$r" >> "$OUT/probe.txt"
+  case "$r" in OPEN*) echo OPEN;; CUT*) echo CUT;; *) echo NONE;; esac
 }
 setblock() {                         # writes the firewall's saved choice directly (test build is debuggable)
   adb shell am force-stop $PKG
@@ -56,20 +57,18 @@ setblock() {                         # writes the firewall's saved choice direct
 tun() { adb shell "ip addr 2>/dev/null | grep -c 10.111.222.1" | tr -d '\r'; }
 
 adb install -r -g "$APK" || exit 1
+adb install -r "$PROBE" || exit 1
 adb shell appops set $PKG ACTIVATE_VPN allow || echo "no appops ACTIVATE_VPN"
 R=""; ok=1
-adb shell "printf 'HEAD / HTTP/1.0\r\nHost: example.com\r\n\r\n' | nc -w 8 example.com 80 2>&1 | head -2; ping -c 1 -W 3 example.com 2>&1 | head -2" > "$OUT/probe.txt" 2>&1; cat "$OUT/probe.txt"
 b0=$(net); R="$R before:$b0"; [ "$b0" = OPEN ] || { echo "no internet on the emulator at the start"; ok=0; }
 
 adb shell am start -n $PKG/.FwActivity; sleep 5; shot 1-off; screen > "$OUT/s1.txt"
 tap "روشن کردن فایروال" || { echo "turn-on button not found"; ok=0; }
 sleep 3; shot 2-on; screen > "$OUT/s2.txt"
-tap "برنامه‌های سیستمی را هم نشان بده" || echo "system checkbox not found"
-sleep 2
-tap_edit && { sleep 1; adb shell input text com.android.shell; sleep 2; }
+tap_edit && { sleep 1; adb shell input text fwprobe; sleep 2; }
 adb shell input keyevent 111 2>/dev/null   # hide the keyboard
 sleep 1
-if tap "· com.android.shell" part; then R="$R ui-row:ok"; else R="$R ui-row:missing"; echo "Shell row not found; setting the choice directly"; setblock com.android.shell; fi
+if tap "· net.entekhab.fwprobe" part; then R="$R ui-row:ok"; else R="$R ui-row:missing"; echo "probe row not found; setting the choice directly"; setblock net.entekhab.fwprobe; fi
 sleep 4; shot 3-cut; screen > "$OUT/s3.txt"
 c1=$(net); t1=$(tun); R="$R cut:$c1 tun:$t1"; [ "$c1" = CUT ] || ok=0
 
@@ -79,11 +78,11 @@ c2=$(net); R="$R after90s:$c2"; [ "$c2" = CUT ] || ok=0
 adb shell dumpsys connectivity 2>/dev/null | grep -iE "VPN|tun" | head -8 > "$OUT/conn.txt"
 
 adb shell am start -n $PKG/.FwActivity >/dev/null; sleep 5
-if tap "· com.android.shell" part; then R="$R ui-allow:ok"; sleep 4; else R="$R ui-allow:missing"; setblock; fi   # allow it again: the tunnel stops
+if tap "· net.entekhab.fwprobe" part; then R="$R ui-allow:ok"; sleep 4; else R="$R ui-allow:missing"; setblock; fi   # allow it again: the tunnel stops
 o1=$(net); t2=$(tun); R="$R allowed:$o1 tun:$t2"; [ "$o1" = OPEN ] || ok=0
-setblock com.android.shell; c3=$(net); R="$R cut-again:$c3"; [ "$c3" = CUT ] || ok=0
+setblock net.entekhab.fwprobe; c3=$(net); R="$R cut-again:$c3"; [ "$c3" = CUT ] || ok=0
 tap "خاموش کردن فایروال" || { echo "turn-off button not found"; ok=0; }
 sleep 4; o2=$(net); R="$R off:$o2"; [ "$o2" = OPEN ] || ok=0
 shot 4-off; screen > "$OUT/s4.txt"
-{ echo "result$R"; tail -c 700 "$OUT/s3.txt"; echo; cat "$OUT/conn.txt"; [ $ok = 1 ] && echo PASS || echo FAIL; } | tee "$OUT/summary.txt"
+{ echo "result$R"; echo "probe: $(tr '\n' ' ' < "$OUT/probe.txt")"; tail -c 700 "$OUT/s3.txt"; echo; cat "$OUT/conn.txt"; [ $ok = 1 ] && echo PASS || echo FAIL; } | tee "$OUT/summary.txt"
 grep -q PASS "$OUT/summary.txt"
