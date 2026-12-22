@@ -1,3 +1,4 @@
+/* .mx-panel: fill "backwards", not "both" - a finished animation must leave no transform, or the chat drawer (position:fixed) gets trapped inside the panel and widens the page on phones (Omid Dabbaghchi Mokri, 2026-12-22) */
 /* «فضای من» — the personal desk. Black glass like the rest of the site, one warm light (Bitcoin orange), green and red
    only where money moved. Motion is short and stops for visitors who asked for less. */
 .mx{--o:#f7931a;--up:#22c55e;--dn:#ef4444;--g1:rgba(255,255,255,.035);--g2:rgba(255,255,255,.06)}
@@ -25,7 +26,7 @@
 .mx-tabs button{flex:1 0 auto;min-height:44px;padding:8px 14px;border:0;border-radius:13px;background:transparent;color:var(--mute);font:inherit;font-size:.92rem;cursor:pointer;transition:background .2s,color .2s}
 .mx-tabs button:hover{color:var(--ink)}.mx-tabs button.on{background:linear-gradient(135deg,#ffb347,var(--o));color:#1b0d00;font-weight:700;box-shadow:0 6px 18px rgba(247,147,26,.25)}
 .mx-tabs button:focus-visible,.mx-k:focus-visible,.mx-st:focus-visible,.mn-ib:focus-visible{outline:2px solid var(--o);outline-offset:2px}
-.mx-panel{animation:mxin .28s ease both}@keyframes mxin{from{opacity:0;transform:translateY(6px)}}
+.mx-panel{animation:mxin .28s ease backwards}@keyframes mxin{from{opacity:0;transform:translateY(6px)}}
 .mx-panel>section{margin-top:0}
 .mx-2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin:14px 0}.mx-2e{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);margin:0;align-items:start}
 .mn-c{padding:18px}.mn-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.mn-h h3{margin:0;font-size:1.12rem}.mn-sub{margin:6px 0 12px;font-size:.86rem}
