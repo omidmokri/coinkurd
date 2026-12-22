@@ -20,7 +20,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "46"  # bump to bust caches of chrome.css / chrome.js
+VER = "47"  # bump to bust caches of chrome.css / chrome.js
 LANGS = ("fa", "ckb", "en")
 # Arabic is a layer over the English page (assets/ar.js, scripts/i18n_ar.py). Its «ع» switch shows once the owner
 # turns it on (the file data/ar_on), after the dictionaries are filled and checked.
@@ -496,8 +496,8 @@ def footer(lang="fa"):
 # before it, so placed lower the interface's own stylesheet would start a second later.
 # The page-transition opt-in (@view-transition) is written inline too: Chrome reads it reliably only when it is
 # already known while <head> is parsed, not when it arrives with the stylesheet.
-UI2_VER = "15"
-NX_VER = "33"
+UI2_VER = "16"
+NX_VER = "34"
 EARTH_VER = "1"   # assets/space/nx-earth.{js,css}: the homepage's real Earth in the place of the coin. Off since 2026-11-27 11:30: the owner asked for the old home back while he picks a new home concept; the files stay, unused
 # "Deep" — the depth layer of every page except the homepage (owner's request, 2026-11-13): a sky behind the page, surfaces
 # that catch the light, a reading-progress line, a rail of sections and search-as-you-type (assets/deep.{css,js}). It rides
@@ -514,6 +514,10 @@ UI2_TAG = ('<script id="ek-ui">(function(){var v=\'3\',g=\'\',m=/[?&]ui=([123])(
            "h=/^\\/(index\\.html)?$/.test(location.pathname);"
            "addEventListener('pagereveal',function(e){var t=e.viewTransition;if(t)['ready','finished'].forEach(function(k){if(t[k]&&t[k].catch)t[k].catch(function(){})})});"
            "c.add('ek-v2');if(n){c.add('ek-v3');if(/^sw:/.test(g))c.add('nx-lite')}"
+           # a tap on «همه» before assets/ui2.js has started is kept (no jump to the footer) and opens the menu as soon
+           # as it is ready (Omid Dabbaghchi Mokri, 2026-12-22: «منو هم خیلی بد لود میشه»)
+           "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#ekb .ek-all');"
+           "if(a&&!window.ekUI2){e.preventDefault();window.__ekMW=1;a.classList.add('ek-wait')}});"
            f"var dp=n&&!h&&!/^\\/(?:{DEEP_OFF})(?:\\/|$)/.test(location.pathname);if(dp)c.add('ek-deep');"
            "if(h){c.add('ek-deck');addEventListener('DOMContentLoaded',function(){setTimeout(function(){"
            "if(!window.ekUI2)c.remove('ek-deck');if(n&&!window.ekNX)c.remove('ek-v3')},80)})}"
