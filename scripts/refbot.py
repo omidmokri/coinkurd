@@ -1,6 +1,5 @@
 """
 Coin_Kurd / Entekhab Telegram bot — runs inside GitHub Actions (no server).
-Author: Omid Dabbaghchi Mokri.
 
 Brings every section of entekhab.net into Telegram (market, brain, coin cards,
 scanner, score, news, narratives, calendar, AI council, derivatives, lab,
@@ -65,6 +64,7 @@ import bot_outage as OU  # noqa: E402
 import bot_token as TK  # noqa: E402
 import bot_dl as DL  # noqa: E402  (social downloader: a link in, the media file out)
 import bot_watch as W  # noqa: E402
+import bot_ialert as IA  # noqa: E402  (indicator alerts: RSI, SMA/EMA, EMA cross, as in My space on the site)
 import bot_learn as LN  # noqa: E402
 import bot_academy as AK  # noqa: E402
 import bot_psych as PY_  # noqa: E402
@@ -547,6 +547,8 @@ def alert_label(a, lang):
 
 def alert_spec(a, lang):
     """'≥ 80,000' or '±5% (77,000)' for the alert list"""
+    if a.get("k") == "ind":
+        return IA.spec(a)
     if a.get("op") == "±":
         return f"±{a['pct']:g}% ({fmt_alert_price(a, a['ref'])})"
     return f"{'≥' if a['op'] == '>' else '≤'} {fmt_alert_price(a, a['price'])}"
@@ -1005,6 +1007,8 @@ def parse_alert(args, s, uid, crypto=False):
             x["alerts"].pop(i)
             return t("alert_del", lang)
         return t("alert_none", lang)
+    if len(parts) in (2, 3) and IA.is_spec(parts[1]):      # indicator alert: /alert BTC rsi<30 4h
+        return add_ind_alert(s, uid, parts[0], parts[1], parts[2] if len(parts) == 3 else "1h")
     if len(parts) != 2:
         return t("alert_usage", lang)
     sym, val = parts
@@ -1037,6 +1041,24 @@ def parse_alert(args, s, uid, crypto=False):
     op = ">" if price > now else "<"
     x["alerts"].append({"coin": c["coin"], "price": price, "op": op, "at": int(time.time())})
     return t("alert_set", lang, coin=c["coin"], op="≥" if op == ">" else "≤", price=D.fp(price), now=D.fp(now))
+
+
+def add_ind_alert(s, uid, sym, spec, tf):
+    """RSI / SMA / EMA / EMA-cross alert on a Binance coin, checked on closed candles (bot_ialert)"""
+    lang = lang_of(s, uid)
+    x = user(s, uid)
+    if MAX_ALERTS and len(x["alerts"]) >= MAX_ALERTS:
+        return t("alert_max", lang)
+    c = D.find_coin(sym)
+    if not c:
+        return t("unknown_coin", lang) + D.e(sym.upper())
+    a, err = IA.make(c["coin"], spec, tf)
+    if not a:
+        return IA.L("bad_tf", lang) if err == "bad_tf" else t("no_data", lang) if err == "no_data" else t("alert_usage", lang)
+    now = a.pop("now")
+    x["alerts"].append(a)
+    return IA.L("set", lang, coin=a["coin"], what=IA.what(a), tf=a["tf"],
+                now=f"{now:.1f}" if a["ind"] == "rsi" else D.fp(now))
 
 
 def add_odm_alerts(s, uid, coin, prices):
@@ -1099,6 +1121,11 @@ def check_alerts(s):
     if not any(x.get("alerts") for x in s["users"].values()):
         return False
     px = D.live_prices()
+    try:
+        ind_hit = {id(a): p for a, p in IA.check([a for x in s["users"].values() for a in x.get("alerts", []) if a.get("k") == "ind"])}
+    except Exception:
+        log.exception("indicator alerts")
+        ind_hit = {}
     need_ir = any(a.get("iran") for x in s["users"].values() for a in x.get("alerts", []))
     snap = IR.snapshot() if need_ir else {}
     changed = False
@@ -1106,6 +1133,14 @@ def check_alerts(s):
         keep = []
         lang = x.get("lang", "fa")
         for a in x.get("alerts", []):
+            if a.get("k") == "ind":
+                if id(a) in ind_hit:
+                    send(int(uid), IA.L("hit", lang, coin=a["coin"], what=IA.what(a), tf=a["tf"], price=D.fp(ind_hit[id(a)])),
+                         {"inline_keyboard": [[btn("🪙 " + a["coin"], f"c:{a['coin']}")]]})
+                    changed = True
+                else:
+                    keep.append(a)
+                continue
             if a.get("iran"):
                 now = IR.asset_price(a["coin"], snap)
             else:

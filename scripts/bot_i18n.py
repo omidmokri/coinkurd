@@ -284,17 +284,20 @@ T = {
                "<code>/alert دلار 270000</code> دلار تهران\n<code>/alert سکه 270000000</code> سکه امامی\n"
                "<code>/alert یورو 310000</code> · <code>/alert طلا 26000000</code>\n\n"
                "حذف: <code>/alert del 2</code> یا دکمهٔ 🗑 · لیست: /alerts\n"
-               "🚨 هشدار جهش/سقوط ناگهانی تتر (±۱٪ در ۱۵ دقیقه): /watch"),
+               "🚨 هشدار جهش/سقوط ناگهانی تتر (±۱٪ در ۱۵ دقیقه): /watch"
+               "\n\n📈 <b>هشدار اندیکاتور</b> (روی کندل بسته‌شده): <code>/alert BTC rsi&lt;30 4h</code> · <code>/alert ETH ema50 1h</code> · <code>/alert SOL sma200 1d</code> · <code>/alert BTC ema9/21 4h</code>"),
         "ckb": ("🔔 <b>ئاگاداری نرخ</b> — تا ١٠ ئاگاداری بۆ هەر دراوێک؛ کاتێک نرخ گەیشتە ژمارەکەت یەکسەر پەیام وەردەگریت.\n\n<b>نموونە:</b>\n"
                 "<code>/alert BTC 80000</code>\n<code>/alert ETH 2000</code>\n<code>/alert PEPE 0.00001</code>\n"
                 "<code>/alert تتر 280000</code> تەتەر بە تمەن\n<code>/alert دلار 270000</code> دۆلاری تاران\n"
                 "<code>/alert سکه 270000000</code>\n\nسڕینەوە: <code>/alert del 2</code> · لیست: /alerts\n"
-                "🚨 ئاگاداری بازدان/کەوتنی لەناکاوی تەتەر (±١٪ لە ١٥ خولەک): /watch"),
+                "🚨 ئاگاداری بازدان/کەوتنی لەناکاوی تەتەر (±١٪ لە ١٥ خولەک): /watch"
+                "\n\n📈 <b>ئاگاداریی ئیندیکاتۆر</b> (لەسەر مۆمی داخراو): <code>/alert BTC rsi&lt;30 4h</code> · <code>/alert ETH ema50 1h</code> · <code>/alert SOL sma200 1d</code> · <code>/alert BTC ema9/21 4h</code>"),
         "en": ("🔔 <b>Price alerts</b> — up to 10 alerts on any asset; you get a message the moment price crosses your level.\n\n<b>Examples:</b>\n"
                "<code>/alert BTC 80000</code>\n<code>/alert ETH 2000</code>\n<code>/alert PEPE 0.00001</code> any Binance coin\n"
                "<code>/alert USDT 280000</code> tether in toman\n<code>/alert USD 270000</code> Tehran dollar\n"
                "<code>/alert سکه 270000000</code> Emami gold coin\n\nDelete: <code>/alert del 2</code> · list: /alerts\n"
-               "🚨 Sudden tether pump/dump alert (±1% in 15 min): /watch")},
+               "🚨 Sudden tether pump/dump alert (±1% in 15 min): /watch"
+               "\n\n📈 <b>Indicator alerts</b> (on closed candles): <code>/alert BTC rsi&lt;30 4h</code> · <code>/alert ETH ema50 1h</code> · <code>/alert SOL sma200 1d</code> · <code>/alert BTC ema9/21 4h</code>")},
     "alert_set": {"fa": "🔔 هشدار ثبت شد: {coin} {op} {price}  (قیمت فعلی {now})",
                   "ckb": "🔔 ئاگاداری تۆمارکرا: {coin} {op} {price}  (نرخی ئێستا {now})",
                   "en": "🔔 Alert set: {coin} {op} {price}  (now {now})"},
