@@ -390,6 +390,8 @@ T = {
              "هیچ بابەتێکی ئەم ماڵپەڕە ئامۆژگاریی دارایی نییە؛ مامەڵە لە بازاڕی کریپتۆدا ڕیسکی زۆرە.",
              "Nothing on this site is financial advice; crypto trading carries high risk."),
     "sitemap": L("نقشهٔ سایت", "نەخشەی ماڵپەڕ", "Sitemap"),
+    # the very light copy of the site for a weak connection (scripts/build_lite.py, Omid Dabbaghchi Mokri, 2026-12-22)
+    "lite": L("نسخهٔ سبک (اینترنت ضعیف)", "وەشانی سووک (ئینتەرنێتی لاواز)", "Lite version (weak internet)"),
     "autopilot": L("گزارش کار خودکار", "ڕاپۆرتی کاری خۆکار", "Autopilot log"),
     "skip": L("پرش به محتوا", "بازدان بۆ ناوەڕۆک", "Skip to content"),
 }
@@ -480,7 +482,8 @@ def footer(lang="fa"):
     apps = (f'<a class="ek-badge" href="/app/"><i class="ek-si b-android"></i><span>{tri(T["dl"], lang, "ek-i", "small")}{tri(T["andr"], lang, "ek-i", "b")}</span></a>'
             f'<a class="ek-badge" href="/app/#web">{icon("globe")}<span>{tri(T["anyd"], lang, "ek-i", "small")}{tri(T["pwa"], lang, "ek-i", "b")}</span></a>')
     legal = (f'<a class="ekf-all" href="#ekh">{icon("grid")}{tri(T["allsec"], lang)}</a><a href="/privacy/">{tri(by["/privacy/"][1], lang)}</a><a href="/terms/">{tri(by["/terms/"][1], lang)}</a>'
-             f'<a href="/autopilot/">{tri(T["autopilot"], lang)}</a><a href="/sitemap.xml">{tri(T["sitemap"], lang)}</a><a href="/feed.xml">RSS</a>')
+             f'<a href="/autopilot/">{tri(T["autopilot"], lang)}</a><a href="/sitemap.xml">{tri(T["sitemap"], lang)}</a><a href="/feed.xml">RSS</a>'
+             f'<a class="ekf-lite" href="/lite/?lite=1" onclick="this.href=\'/lite\'+location.pathname+\'?lite=1\'">{tri(T["lite"], lang)}</a>')
     return (f'<!--ek:footer--><div class="ekf" id="ekf" role="contentinfo" data-lang="{lang}"><div class="ek-w">'
             f'<div class="ekf-quick">{quick}</div>'
             f'<div class="ekf-cols">{"".join(cols)}</div>'

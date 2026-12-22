@@ -630,6 +630,12 @@ jobs:
       - name: Kurdish addresses at /krd/ (old /ckb/ and /kmr/ addresses forward there)
         timeout-minutes: 5
         run: python scripts/krd_paths.py
+      # the very light copy of every page for a weak connection, at /lite/… (owner, 2026-12-22); last, on the finished
+      # site, so every page and language is in it. A failure here never holds up the deploy of the full site.
+      - name: Lite version of the whole site (/lite/)
+        continue-on-error: true
+        timeout-minutes: 6
+        run: python scripts/build_lite.py
       - name: Leak guard (no indicator source may ever reach the public repo or site)
         run: python scripts/leak_guard.py
       - uses: actions/configure-pages@v5

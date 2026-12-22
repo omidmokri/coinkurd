@@ -701,6 +701,13 @@ LINKS = [("📢", "https://t.me/Coin_Kurd", {"fa": "کانال", "ckb": "کەن�
                                                          "en": "Instagram"})]
 
 
+# the site's very light copy for a weak connection (scripts/build_lite.py), opened in the reader's language
+# (Omid Dabbaghchi Mokri, 2026-12-22: «یک نسخه خیلی خیلی سبک رو هم برای کل سایت باید بسازی که با حداقل اینترنت کار کنه»)
+LITE = {"fa": "نسخهٔ سبک سایت", "ckb": "وەشانی سووکی ماڵپەڕ", "kmr": "Malpera sivik", "ar": "الموقع الخفيف", "en": "Lite site"}
+LITE_HOME = {"fa": "/lite/", "ckb": "/lite/krd/", "kmr": "/lite/krd/kmr/", "ar": "/lite/ar/", "en": "/lite/en/"}
+
+
 def links_rows(lang):
     b = [{"text": f"{ic} {L(nm, lang)}", "url": url} for ic, url, nm in LINKS]
+    b.append({"text": f"🪶 {L(LITE, lang)}", "url": "https://entekhab.net" + LITE_HOME.get(lang, "/lite/") + "?lite=1"})
     return [b[:3], b[3:]]
