@@ -141,7 +141,9 @@
     ok: canPush, state: function () { var s = pst(); return { on: !!s.on, live: pushLive(), denied: canPush && Notification.permission === 'denied' }; },
     on: function () {
       if (!canPush) return Promise.reject(new Error('unsupported'));
-      return Promise.resolve(Notification.permission === 'granted' ? 'granted' : Notification.requestPermission()).then(function (p) {
+      /* a permission box left unanswered (or hidden by the browser's quiet mode) must not hold the switch forever */
+      var ask = Notification.permission === 'granted' ? 'granted' : new Promise(function (ok, no) { var tm = setTimeout(function () { no(new Error('noanswer')); }, 45000); Promise.resolve(Notification.requestPermission()).then(function (p) { clearTimeout(tm); ok(p); }, function (x) { clearTimeout(tm); no(x); }); });
+      return Promise.resolve(ask).then(function (p) {
         if (p !== 'granted') throw new Error('denied');
         var A = rd(K); return swMsg({ t: 'push-on', lang: plang(), alerts: A }).then(function () { psv({ on: 1, ok: Date.now(), h: hsh(JSON.stringify(A)), la: Date.now() }); });
       });
