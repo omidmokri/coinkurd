@@ -5,6 +5,9 @@
    POST /guard/text  {t, img, lang} a message or a screenshot: fixed scam rules, every link and address found in it,
                                     and, when Omid has put a Gemini key on the server, a short reading by the model.
    POST /guard/file  (raw bytes)   a file up to 25 MB: ClamAV on this server, and VirusTotal by fingerprint when a key is set.
+   POST /guard/hashes {h:[{s,k}]}   the Entekhab Android app's phone guard: SHA-256 fingerprints of installed apps and
+                                    files (never the files): MalwareBazaar's public list and VirusTotal, cached, within
+                                    VirusTotal's free limits. Any origin (the app sends none).
    GET  /guard/health
    GET  /guard/prefix, /guard/hit?p=xxxxxxxx   list data for the browser extension's guard (4-byte hash prefixes only)
    Nothing a visitor sends is written to disk or kept after the answer. Lists are public and free; they refresh every
@@ -83,6 +86,9 @@ async function loadLists() {
     const x = await fetchSrc(name, u, { ms: 45000, json: false }, b => { const d = lines(b).filter(v => /^https?:\/\//.test(v)); return { d, n: d.length }; });
     if (x) x.d.forEach(v => { url.add(v); try { addDom(dom, new URL(v).hostname, name); } catch { } });
   }
+  const mbs = await fetchSrc('MalwareBazaar', 'https://bazaar.abuse.ch/export/txt/sha256/recent/', { ms: 60000, json: false, max: 30e6 },
+    b => { const d = lines(b).map(x => x.toLowerCase()).filter(x => /^[0-9a-f]{64}$/.test(x)); return { d, n: d.length }; });
+  if (mbs) MB = new Set(mbs.d);
   if (dom.size || addr.size) { L.dom = dom; L.url = url; L.addr = addr; L.allow = allow; L.fuzzy = fuzzy; L.at = Date.now(); L.n = { domains: dom.size, urls: url.size, addresses: addr.size }; L.src = Object.fromEntries(Object.entries(SRC).map(([k, v]) => [k, v.n])); buildHashes(); }
   console.log('lists', JSON.stringify(L.n), JSON.stringify(L.src || {}));
 }
@@ -299,16 +305,53 @@ async function checkFile(buf, name) {
   return [200, R];
 }
 
+/* ---------- phone guard (v6): fingerprints from the Android app ---------- */
+let MB = new Set();                                   /* MalwareBazaar: recent malware SHA-256 */
+const HC = new Map(), HQ = [], HQS = new Set();       /* cache of answers, queue for VirusTotal */
+let vtDay = '', vtN = 0, vtWait = 0;
+const VT_DAY = 480;                                   /* the free key allows 500 a day and 4 a minute */
+const TTL = { bad: 3650 * 864e5, sus: 7 * 864e5, ok: 30 * 864e5, unknown: 864e5 };
+function verdict(s) {
+  if (MB.has(s)) return { v: 'bad', src: 'MalwareBazaar' };
+  const c = HC.get(s); if (c && Date.now() - c.at < (TTL[c.v] || 864e5)) return { v: c.v, n: c.n, src: c.src };
+  return null;
+}
+function checkHashes(b) {
+  const list = Array.isArray(b && b.h) ? b.h.slice(0, 100) : null; if (!list) return [400, { error: 'h' }];
+  const r = {};
+  for (const it of list) {
+    const s = String(it && it.s || '').toLowerCase(); if (!/^[0-9a-f]{64}$/.test(s)) continue;
+    const v = verdict(s); if (v) { r[s] = v; continue; }
+    if (!VT) { r[s] = { v: 'nocheck' }; continue; }
+    if (!HQS.has(s) && HQ.length < 5000) { HQ.push(s); HQS.add(s); }
+    r[s] = { v: 'pending' };
+  }
+  return [200, { r, q: HQ.length }];
+}
+async function vtStep() {
+  const today = new Date().toISOString().slice(0, 10); if (today !== vtDay) { vtDay = today; vtN = 0; }
+  if (!VT || !HQ.length || vtN >= VT_DAY || Date.now() < vtWait) return;
+  const s = HQ.shift(); HQS.delete(s); vtN++;
+  const r = await get('https://www.virustotal.com/api/v3/files/' + s, { ms: 12000, headers: { 'x-apikey': VT } });
+  if (r.status === 429 || r.status === 0) { HQ.unshift(s); HQS.add(s); vtWait = Date.now() + 120e3; return; }
+  let v = 'unknown', n = 0;
+  const st = r.body && r.body.data && r.body.data.attributes && r.body.data.attributes.last_analysis_stats;
+  if (st) { const bad = st.malicious || 0, sus = st.suspicious || 0; n = bad; v = bad >= 3 ? 'bad' : bad + sus >= 1 ? 'sus' : 'ok'; if (v === 'sus') n = bad + sus; }
+  else if (r.status !== 404) { v = 'unknown'; }
+  HC.set(s, { v, n, src: 'VirusTotal', at: Date.now() });
+  if (HC.size > 200000) HC.delete(HC.keys().next().value);
+}
+
 /* ---------- server ---------- */
-const LIM = { url: [60, 4000], addr: [60, 4000], text: [20, 1500], file: [10, 600] };
+const LIM = { url: [60, 4000], addr: [60, 4000], text: [20, 1500], file: [10, 600], hashes: [120, 40000] };
 const hits = new Map(), dayN = {}; let day = '';
 function cors(o) { return { 'access-control-allow-origin': o, 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type, x-name', 'access-control-max-age': '86400', vary: 'Origin', 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }; }
 export function handle(req, res) {
   const origin = String(req.headers.origin || ''), o = ORIGINS.includes(origin) ? origin : ORIGINS[0];
   const send = (code, body) => { if (res.headersSent) return; res.writeHead(code, cors(o)); res.end(JSON.stringify(body)); };
-  const path = (req.url || '').split('?')[0], kind = (/^\/guard\/(url|addr|text|file)$/.exec(path) || [])[1];
+  const path = (req.url || '').split('?')[0], kind = (/^\/guard\/(url|addr|text|file|hashes)$/.exec(path) || [])[1];
   if (req.method === 'OPTIONS') { res.writeHead(204, cors(o)); return res.end(); }
-  if (path === '/guard/health' && req.method === 'GET') return send(200, { ok: true, v: 5, lists: L.n, src: L.src || {}, srcErr: SRCERR, listsAt: L.at ? new Date(L.at).toISOString() : null, ai: !!GEMINI, aiErr: AIERR || null, vt: !!VT });
+  if (path === '/guard/health' && req.method === 'GET') return send(200, { ok: true, v: 6, lists: L.n, mb: MB.size, hq: HQ.length, vtToday: vtN, src: L.src || {}, srcErr: SRCERR, listsAt: L.at ? new Date(L.at).toISOString() : null, ai: !!GEMINI, aiErr: AIERR || null, vt: !!VT });
   if (req.method === 'GET' && (path === '/guard/prefix' || path === '/guard/hit')) {   /* public list data for the extension: any origin */
     const pub = (code, body, age) => { res.writeHead(code, { 'access-control-allow-origin': '*', 'content-type': 'application/json', 'cache-control': `public, max-age=${age}`, 'x-content-type-options': 'nosniff' }); res.end(JSON.stringify(body)); };
     if (!L.pre) return pub(503, { error: 'lists not ready' }, 60);
@@ -317,14 +360,14 @@ export function handle(req, res) {
     return pub(200, { h: hashesFor(parseInt(hx, 16)) }, 3600);
   }
   if (!kind || req.method !== 'POST') return send(404, { error: 'not found' });
-  if (!ORIGINS.includes(origin)) return send(403, { error: 'origin' });
+  if (kind !== 'hashes' && !ORIGINS.includes(origin)) return send(403, { error: 'origin' });
   const today = new Date().toISOString().slice(0, 10); if (today !== day) { day = today; for (const k in dayN) dayN[k] = 0; hits.clear(); }
   if ((dayN[kind] || 0) >= LIM[kind][1]) return send(503, { error: 'busy' });
   const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '?').split(',')[0].trim().slice(0, 64), key = kind + '|' + ip;
   const now = Date.now(), h = (hits.get(key) || []).filter(t => now - t < 3600e3);
   if (h.length >= LIM[kind][0]) return send(429, { error: 'slow down' });
   h.push(now); hits.set(key, h); dayN[kind] = (dayN[kind] || 0) + 1;
-  const MAX = kind === 'file' ? 25 * 1048576 : kind === 'text' ? 6.5e6 : 8000;
+  const MAX = kind === 'file' ? 25 * 1048576 : kind === 'text' ? 6.5e6 : kind === 'hashes' ? 20000 : 8000;
   let size = 0, chunks = [], gone = false;
   req.on('data', c => { size += c.length; if (size > MAX) { gone = true; send(413, { error: 'too big' }); req.destroy(); } else chunks.push(c); });
   req.on('end', async () => {
@@ -333,12 +376,12 @@ export function handle(req, res) {
       let out;
       if (kind === 'file') { if (!buf.length) return send(400, { error: 'empty' }); out = await checkFile(buf, decodeURIComponent(String(req.headers['x-name'] || ''))); }
       else { let b; try { b = JSON.parse(buf.toString('utf8')); if (!b || typeof b !== 'object') throw 0; } catch { return send(400, { error: 'bad body' }); }
-        out = kind === 'url' ? await checkUrl(b.u) : kind === 'addr' ? await checkAddr(b.a) : await checkText(b); }
+        out = kind === 'url' ? await checkUrl(b.u) : kind === 'addr' ? await checkAddr(b.a) : kind === 'hashes' ? checkHashes(b) : await checkText(b); }
       send(out[0], out[1]);
     } catch (e) { console.error(kind, String(e && e.message || e).slice(0, 200)); send(503, { error: 'check' }); }
   });
 }
-export const _t = { checkUrl, checkAddr, checkText, checkFile, regDomain, lev, L, loadLists, RULES };
+export const _t = { checkUrl, checkAddr, checkText, checkFile, regDomain, lev, L, loadLists, RULES, checkHashes, vtStep, HC, HQ, setMB: x => { MB = x; } };
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
   const srv = http.createServer(handle);
@@ -347,5 +390,6 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   const refresh = () => loadLists().catch(e => console.error('lists', e.message));
   refresh(); setInterval(refresh, 6 * 3600e3).unref();
   let tries = 0; setInterval(() => { if (Object.keys(SRCERR).length && tries++ < 6) refresh(); else if (!Object.keys(SRCERR).length) tries = 0; }, 20 * 60e3).unref();   /* a list that failed is tried again after 20 minutes (6 times), not only every 6 hours */
+  setInterval(() => vtStep().catch(e => console.error('vt', e.message)), 16e3).unref();   /* one VirusTotal look-up every 16 s: under 4 a minute */
   setInterval(() => { const now = Date.now(); for (const [k, v] of hits) if (!v.some(t => now - t < 3600e3)) hits.delete(k); }, 600e3).unref();
 }

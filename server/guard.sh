@@ -5,7 +5,7 @@
 # Run again any time: it only replaces what changed. Keys (Gemini, VirusTotal) are optional and typed later with
 #   entekhab-guard key gemini      /   entekhab-guard key virustotal
 set -euo pipefail
-COMMIT="029bb9911531a4e996b4a90340ee8e66e6e14134"
+COMMIT="d00be337580782552da12fa94b62c336df8049eb"
 DIR=/opt/entekhab/guard; IND=/opt/entekhab/indicators; SEC=/etc/entekhab/guard; RUID=10900
 say(){ echo; echo "== $*"; }; ok(){ echo "[ok] $*"; }; die(){ echo "[!!] $*"; exit 1; }
 exec 9>/run/entekhab-guard.lock; flock -n 9 || { echo "[..] another install is running; waiting"; flock 9; }
@@ -29,7 +29,7 @@ say "2/5 files"
 getent passwd "$RUID" >/dev/null || useradd -r -u "$RUID" -U -M -d /nonexistent -s /usr/sbin/nologin entekhab-runner
 mkdir -p "$DIR" "$SEC"; chown "$RUID:$RUID" "$SEC"; chmod 700 "$SEC"; cd "$DIR"
 get(){ curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/guard/$1" -o "$1.new"; echo "$2  $1.new" | sha256sum -c --quiet || die "$1 did not match its checksum"; mv "$1.new" "$1"; }
-get guard.mjs b8137be82289d967aae999f8869c53b53a5980870c3a1c4e48295c38137b785d
+get guard.mjs 7bd5ce0f1339beb24f9191910b1534a20d90e6fe990c222941e3c354c2d78066
 get docker-compose.yml 08c9bf580d793b9f951aa9d403b781dc19a2e261c59fe25f79d5a410a2c7275d
 get guard.caddy 45ae8592351ab83fdef90baae1f3aef3ad0341b04593e1e79f049d36a21beaa4
 chmod 644 guard.mjs docker-compose.yml guard.caddy
