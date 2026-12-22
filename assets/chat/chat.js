@@ -113,6 +113,15 @@
     g_name_ph: ['نام گروه', 'ناوی گرووپ', 'Group name'], g_pw_ph: ['رمز (اختیاری)', 'وشەی نهێنی (ئارەزوومەندانە)', 'Password (optional)'],
     g_code_ph: ['کد دعوت یا نام گروه', 'کۆدی بانگهێشت یان ناوی گرووپ', 'Invitation code or group name'], g_pw2_ph: ['رمز گروه رمزدار', 'وشەی نهێنیی گرووپ', 'Group password'],
     g_inv_pub: ['کد دعوت گروه را در کانال عمومی نفرستید؛ هر کس آن را ببیند وارد گروه می‌شود. در پیام خصوصی بفرستید.', 'کۆدی بانگهێشتی گرووپ لە کەناڵی گشتیدا مەنێرە؛ هەر کەسێک بیبینێت دەچێتە ناو گرووپەکە. لە نامەی تایبەتدا بینێرە.', 'Do not post a group invitation in a public channel: anyone who sees it gets in. Send it in a private message.'],
+    m_photo: ['عکس', 'وێنە', 'Photo'], m_voice: ['پیام صوتی', 'نامەی دەنگی', 'Voice message'], m_file: ['فایل', 'فایل', 'File'],
+    m_wait: ['در حال دریافت…', 'وەردەگیرێت…', 'Receiving…'], m_getting: ['در حال دریافت {1} از {2}', 'وەرگرتنی {1} لە {2}', 'Receiving {1} of {2}'],
+    m_sent: ['فرستاده شد', 'نێردرا', 'sent'], m_bad: ['این فایل ناقص یا دست‌کاری‌شده رسید و نشان داده نمی‌شود.', 'ئەم فایلە ناتەواو یان دەستکاریکراو گەیشت و پیشان نادرێت.', 'This file arrived broken or altered and is not shown.'],
+    m_sec: ['ثانیه', 'چرکە', 's'], m_big: ['حداکثر اندازه {1} است.', 'زۆرترین قەبارە {1}ـە.', 'The limit is {1}.'],
+    m_warn: ['فایل را فقط اگر فرستنده را می‌شناسید باز کنید.', 'فایلەکە تەنها ئەگەر نێرەرەکە دەناسیت بیکەرەوە.', 'Open the file only if you know the sender.'],
+    m_prep: ['آماده کردن عکس…', 'ئامادەکردنی وێنە…', 'Preparing the photo…'], m_imgfail: ['این عکس باز نشد.', 'ئەم وێنەیە نەکرایەوە.', 'This picture could not be opened.'],
+    m_nomic: ['میکروفون در دسترس نیست یا اجازه داده نشد.', 'مایکرۆفۆن بەردەست نییە یان ڕێگەی پێ نەدرا.', 'The microphone is not available or was not allowed.'],
+    m_cancel: ['ضبط لغو شد.', 'تۆمارکردن هەڵوەشێنرایەوە.', 'Recording cancelled.'],
+    m_att: ['فرستادن عکس یا فایل', 'ناردنی وێنە یان فایل', 'Send a photo or file'], m_mic: ['برای ضبط صدا نگه دارید', 'بۆ تۆمارکردنی دەنگ دایگرە', 'Hold to record a voice message'],
     no_dm: ['هنوز گفت‌وگوی خصوصی ندارید. روی نام کسی بزنید تا به او پیام خصوصی بدهید.', 'هێشتا گفتوگۆی تایبەتت نییە. لەسەر ناوی کەسێک دابگرە بۆ ناردنی نامەی تایبەت.', 'No private conversations yet. Tap someone\'s name to message them privately.']
   };
   function T(k, a, b) {
@@ -297,13 +306,16 @@
     var meFrom = !!mine[m.from], peer = meFrom ? m.to : m.from;
     if (!peer || peer === m.from && meFrom && !m.to) { return; }
     if (muted[peer]) { return; }
-    if (!meFrom && !allow(peer)) { return; }
+    if (!meFrom && !isPart(m.text) && !allow(peer)) { return; }
+    var mi = isMedia(m.text) ? mediaIn(m.text, m.from) : null;
+    if (mi === 'part') { return; }
+    if (isMedia(m.text) && !mi) { return; }
     var c = dms[peer] || (dms[peer] = { nick: nicks[peer] || 'anon', mine: meFrom ? mine[m.from] : gh, msgs: [], unread: 0, seen: {} });
     if (c.seen[m.id]) { return; }
     c.seen[m.id] = 1;
-    var text = cleanText(m.text, 4000);
-    if (!text.trim()) { return; }
-    var a = c.msgs, i = a.length, item = { id: m.id, pub: m.from, nick: meFrom ? nick : (nicks[peer] || c.nick), text: text, at: m.at, me: meFrom };
+    var text = mi ? '' : cleanText(m.text, 4000);
+    if (!mi && !text.trim()) { return; }
+    var a = c.msgs, i = a.length, item = { id: m.id, pub: m.from, nick: meFrom ? nick : (nicks[peer] || c.nick), text: text, media: mi ? mi.media : null, at: m.at, me: meFrom };
     while (i > 0 && a[i - 1].at > m.at) { i--; }
     a.splice(i, 0, item);
     if (a.length > KEEP) { a.splice(0, a.length - KEEP); }
@@ -342,13 +354,16 @@
     var me = e.pubkey === idFor('g:' + g.pub).pub;
     if (!me && muted[e.pubkey]) { return; }
     /* history arrives in a burst, so only fresh messages count against the writer's rate */
-    if (!me && e.created_at > t - 60 && !allow(e.pubkey)) { return; }
-    var text = cleanText(e.content, 4000);
-    if (!text.trim()) { return; }
+    if (!isPart(e.content) && !me && e.created_at > t - 60 && !allow(e.pubkey)) { return; }
+    var mi = isMedia(e.content) ? mediaIn(e.content, e.pubkey) : null;
+    if (mi === 'part') { g.seen[e.id] = 1; return; }
+    if (isMedia(e.content) && !mi) { return; }
+    var text = mi ? '' : cleanText(e.content, 4000);
+    if (!mi && !text.trim()) { return; }
     g.seen[e.id] = 1;
     var n = cleanNick(C.tag(e, 'n')) || 'anon';
     if (!me) { nicks[e.pubkey] = n; }
-    var a = g.msgs, i = a.length, item = { id: e.id, pub: e.pubkey, nick: me ? nick : n, text: text, at: e.created_at, me: me };
+    var a = g.msgs, i = a.length, item = { id: e.id, pub: e.pubkey, nick: me ? nick : n, text: text, media: mi ? mi.media : null, at: e.created_at, me: me };
     while (i > 0 && a[i - 1].at > e.created_at) { i--; }
     a.splice(i, 0, item);
     if (a.length > KEEP) { a.splice(0, a.length - KEEP); }
@@ -395,7 +410,7 @@
       var nm = el('bdi', 'ch-dmnick', '👥 ' + g.name); nm.setAttribute('translate', 'no'); b.appendChild(nm);
       if (g.unread) { b.appendChild(el('span', 'ch-badge', num(g.unread))).setAttribute('aria-label', T('unread', num(g.unread))); }
       var lm = g.msgs[g.msgs.length - 1];
-      if (lm) { var pv = el('span', 'ch-dmpv', preview(lm.text)); pv.dir = 'auto'; b.appendChild(pv); }
+      if (lm) { var pv = el('span', 'ch-dmpv', itemPreview(lm)); pv.dir = 'auto'; b.appendChild(pv); }
       b.addEventListener('click', function () { openGroup(k); });
       box.appendChild(b);
     });
@@ -414,6 +429,193 @@
       c.appendChild(b);
     }
     return c;
+  }
+
+  /* ---------------- photos, files and voice clips (private conversations and groups only) ----------------
+     A file travels inside the same end-to-end encrypted messages as text: one small "manifest" message
+     ({k:'m', id, f: i|a|f, t: type, nm: name, sz: bytes, n: parts, h: sha256}) and then the bytes in parts of
+     16 000 bytes ({k:'c', id, i, d: base64}). The reader puts the parts back together, checks the size and the
+     SHA-256 against the manifest, and only then shows it. Nothing is uploaded anywhere else.
+     Safety: a part is taken only from the writer who sent its manifest; pictures are redrawn in this browser
+     (so their hidden location data is dropped) before sending; only ordinary picture and sound types are
+     shown inside the page, every other file is a download with a plain type and a cleaned name. */
+  var MPFX = 'ekm1:', CHUNK = 16000, MMAX = 200 * 1024, MPARTS = 16;
+  var IMG_T = { 'image/webp': 1, 'image/jpeg': 1, 'image/png': 1, 'image/gif': 1 };
+  var AUD_T = { 'audio/webm': 1, 'audio/ogg': 1, 'audio/mp4': 1, 'audio/mpeg': 1 };
+  var media = {}, mediaOrder = [];
+  function isMedia(t) { return typeof t === 'string' && t.slice(0, 5) === MPFX; }
+  function isPart(t) { return isMedia(t) && t.slice(5, 14) === '{"k":"c",'; }
+  function looseCount() { var n = 0; for (var k in media) { if (!media[k].meta) { n++; } } return n; }
+  function mEntry(id, from) {
+    var e = media[id];
+    if (!e) {
+      if (looseCount() > 24) { return null; }
+      e = media[id] = { from: from, meta: null, parts: {}, got: 0, url: '', bad: false };
+      mediaOrder.push(id);
+      while (mediaOrder.length > 80) { var o = media[mediaOrder.shift()]; if (o && o.url) { try { URL.revokeObjectURL(o.url); } catch (x) { } } }
+    }
+    return e.from === from ? e : null;
+  }
+  function cleanName(s) { return Array.from(String(s || '').replace(BAD, '').replace(/[\\/:*?"<>|\n\t]/g, '_').trim()).slice(0, 80).join('') || 'file'; }
+  /* -> {media: id} for a manifest, 'part' for a part, null for anything broken */
+  function mediaIn(text, from) {
+    var o; try { o = JSON.parse(text.slice(5)); } catch (x) { return null; }
+    if (!o || typeof o !== 'object' || typeof o.id !== 'string' || !/^[0-9a-f]{16}$/.test(o.id)) { return null; }
+    var e = mEntry(o.id, from); if (!e) { return null; }
+    if (o.k === 'm') {
+      var n = o.n, sz = o.sz;
+      if (e.meta || (o.f !== 'i' && o.f !== 'a' && o.f !== 'f') || typeof o.t !== 'string' || o.t.length > 80 || !/^[0-9a-f]{64}$/.test(o.h)) { return e.meta ? { media: o.id } : null; }
+      if ((n | 0) !== n || n < 1 || n > MPARTS || (sz | 0) !== sz || sz < 1 || sz > MMAX || Math.ceil(sz / CHUNK) !== n) { return null; }
+      var t = o.t.toLowerCase().split(';')[0].trim();
+      e.meta = { f: o.f === 'i' && !IMG_T[t] ? 'f' : o.f === 'a' && !AUD_T[t] ? 'f' : o.f, t: t, nm: cleanName(o.nm), sz: sz, n: n, h: o.h, dur: typeof o.dur === 'number' && o.dur > 0 && o.dur < 600 ? Math.round(o.dur) : 0 };
+      assemble(o.id);
+      return { media: o.id };
+    }
+    if (o.k === 'c') {
+      if (e.url || e.bad) { return 'part'; }
+      if ((o.i | 0) !== o.i || o.i < 0 || o.i >= MPARTS || typeof o.d !== 'string' || o.d.length > 22000 || e.parts[o.i] !== undefined) { return 'part'; }
+      e.parts[o.i] = o.d; e.got++;
+      assemble(o.id);
+      return 'part';
+    }
+    return null;
+  }
+  function assemble(id) {
+    var e = media[id];
+    if (!e || !e.meta || e.url || e.bad || e.got < e.meta.n) { return; }
+    try {
+      var bufs = [], len = 0;
+      for (var i = 0; i < e.meta.n; i++) { var b = b64dec(e.parts[i]); bufs.push(b); len += b.length; }
+      var all = new Uint8Array(len), p = 0; bufs.forEach(function (b) { all.set(b, p); p += b.length; });
+      if (len !== e.meta.sz || C.hex(win.EKN.sha256(all)) !== e.meta.h) { e.bad = true; schedule(renderList); return; }
+      var type = e.meta.f === 'i' || e.meta.f === 'a' ? e.meta.t : 'application/octet-stream';
+      e.url = URL.createObjectURL(new Blob([all], { type: type }));
+      e.parts = {};
+    } catch (x) { e.bad = true; }
+    schedule(renderList);
+  }
+  function b64enc(u8) { var s = ''; for (var i = 0; i < u8.length; i += 0x8000) { s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); } return btoa(s); }
+  function b64dec(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) { u[i] = b.charCodeAt(i); } return u; }
+  function fmtSize(n) { return n < 1024 ? num(n) + ' B' : num(Math.round(n / 102.4) / 10) + ' KB'; }
+  function mediaLabel(f) { return f === 'i' ? '📷 ' + T('m_photo') : f === 'a' ? '🎤 ' + T('m_voice') : '📎 ' + T('m_file'); }
+  function mediaCard(id, me) {
+    var e = media[id], c = el('div', 'ch-media');
+    if (!e || !e.meta) { c.appendChild(el('span', 'ch-note', T('m_wait'))); return c; }
+    var m = e.meta;
+    if (e.bad) { c.appendChild(el('span', 'ch-bad', T('m_bad'))); return c; }
+    if (!e.url) { c.appendChild(el('span', 'ch-note', me && !e.got ? mediaLabel(m.f) + ' · ' + T('m_sent') : mediaLabel(m.f) + ' · ' + T('m_getting', num(e.got), num(m.n)))); return c; }
+    if (m.f === 'i') {
+      var a = el('a', 'ch-mimg'); a.href = e.url; a.target = '_blank'; a.rel = 'noopener';
+      var im = el('img'); im.src = e.url; im.alt = T('m_photo'); im.loading = 'lazy'; a.appendChild(im); c.appendChild(a);
+    } else if (m.f === 'a') {
+      var au = el('audio'); au.controls = true; au.preload = 'metadata'; au.src = e.url; c.appendChild(au);
+      if (m.dur) { c.appendChild(el('small', 'ch-note', '🎤 ' + num(m.dur) + ' ' + T('m_sec'))); }
+    } else {
+      var d = el('a', 'ch-mfile'); d.href = e.url; d.download = m.nm;
+      d.appendChild(el('span', 'ch-tok-i', '📎')); var nm = el('bdi', '', m.nm); nm.dir = 'auto'; d.appendChild(nm); d.appendChild(el('small', '', fmtSize(m.sz)));
+      c.appendChild(d);
+      if (!me) { c.appendChild(el('small', 'ch-note', T('m_warn'))); }
+    }
+    return c;
+  }
+  function itemPreview(m) { return m.media && media[m.media] && media[m.media].meta ? mediaLabel(media[m.media].meta.f) : preview(m.text); }
+  /* sending: the manifest goes like any message (with a copy for my other sessions); the parts go to the reader only */
+  function newMid() { return C.hex(win.EKN.randomBytes(8)); }
+  function sendMedia(bytes, f, type, name, dur) {
+    if (view !== 'dm' && view !== 'grp') { return; }
+    if (bytes.length > MMAX) { toast(T('m_big', fmtSize(MMAX))); return; }
+    if (!canSend()) { toast(T('slow')); return; }
+    var id = newMid(), n = Math.ceil(bytes.length / CHUNK), from;
+    var man = MPFX + JSON.stringify({ k: 'm', id: id, f: f, t: type, nm: name, sz: bytes.length, n: n, h: C.hex(win.EKN.sha256(bytes)), dur: dur || 0 });
+    var dest = view === 'dm' ? { dm: dmPeer } : { grp: grpId }, item;
+    if (dest.dm) {
+      var c = dms[dest.dm], id1 = idFor(c.mine), r = C.dmWraps(man, id1.sk, dest.dm); from = id1.pub;
+      item = { id: r.rumor.id, pub: id1.pub, nick: nick, text: '', media: id, at: r.rumor.created_at, me: true, st: 0 };
+      c.seen[item.id] = 1; c.msgs.push(item); track(item, r.wraps[0], dmUrls()); pool.publish(r.wraps[1], dmUrls());
+    } else {
+      var g = groups[dest.grp], gm = idFor('g:' + g.pub), gw = C.groupWrap(man, g.pub, gm.sk, nick); from = gm.pub;
+      item = { id: gw.inner.id, pub: gm.pub, nick: nick, text: '', media: id, at: gw.inner.created_at, me: true, st: 0 };
+      g.seen[item.id] = 1; g.msgs.push(item); track(item, gw.wrap, dmUrls());
+    }
+    var e = mEntry(id, from);
+    e.meta = { f: f, t: type, nm: name, sz: bytes.length, n: n, h: '', dur: dur || 0 };
+    e.url = URL.createObjectURL(new Blob([bytes], { type: f === 'f' ? 'application/octet-stream' : type }));
+    schedule(renderList); schedule(renderDms); schedule(renderGroups);
+    for (var i = 0; i < n; i++) {
+      (function (i) {
+        setTimeout(function () {
+          var part = MPFX + JSON.stringify({ k: 'c', id: id, i: i, d: b64enc(bytes.subarray(i * CHUNK, (i + 1) * CHUNK)) });
+          if (dest.dm) { var cc = dms[dest.dm]; if (cc) { pool.publish(C.dmWraps(part, idFor(cc.mine).sk, dest.dm).wraps[0], dmUrls()); } }
+          else { var gg = groups[dest.grp]; if (gg) { pool.publish(C.groupWrap(part, gg.pub, idFor('g:' + gg.pub).sk, nick).wrap, dmUrls()); } }
+        }, 300 + i * 250);
+      })(i);
+    }
+  }
+  /* pictures: redrawn and shrunk here (which also drops their hidden location data) */
+  function shrinkImage(file) {
+    return win.createImageBitmap(file).then(function (bm) {
+      var side = 1280, q = 0.82;
+      function round() {
+        var s = Math.min(1, side / Math.max(bm.width, bm.height)), w = Math.max(1, Math.round(bm.width * s)), h = Math.max(1, Math.round(bm.height * s));
+        var cv = doc.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(bm, 0, 0, w, h);
+        return new Promise(function (res) { cv.toBlob(res, 'image/webp', q); }).then(function (b) {
+          if (!b) { throw new Error('img'); }
+          if (b.size <= MMAX - 4096 || side < 360) { return b; }
+          if (q > 0.5) { q -= 0.12; } else { side = Math.round(side * 0.8); }
+          return round();
+        });
+      }
+      return round();
+    });
+  }
+  function pickFile(file) {
+    if (!file) { return; }
+    var isImg = /^image\/(png|jpe?g|webp|gif|heic|heif|bmp|avif)$/i.test(file.type) && file.type !== 'image/gif';
+    if (isImg) {
+      toast(T('m_prep'));
+      shrinkImage(file).then(function (b) { return b.arrayBuffer().then(function (ab) { sendMedia(new Uint8Array(ab), 'i', b.type || 'image/webp', 'photo', 0); }); }, function () { toast(T('m_imgfail')); });
+      return;
+    }
+    if (file.size > MMAX) { toast(T('m_big', fmtSize(MMAX))); return; }
+    file.arrayBuffer().then(function (ab) { sendMedia(new Uint8Array(ab), file.type === 'image/gif' ? 'i' : 'f', file.type === 'image/gif' ? 'image/gif' : (file.type || 'application/octet-stream').slice(0, 80), cleanName(file.name), 0); });
+  }
+  /* voice: hold the microphone button to record (60 s at most), let go to send, slide off to cancel */
+  var rec = null;
+  function recType() {
+    var a = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4', 'audio/webm'];
+    for (var i = 0; i < a.length; i++) { try { if (win.MediaRecorder && MediaRecorder.isTypeSupported(a[i])) { return a[i]; } } catch (x) { } }
+    return '';
+  }
+  function recStart() {
+    if (rec || (view !== 'dm' && view !== 'grp')) { return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !win.MediaRecorder) { toast(T('m_nomic')); return; }
+    rec = { chunks: [], t0: 0, cancel: false, mr: null, stream: null, timer: 0 };
+    var r = rec;
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(function (st) {
+      r.stream = st;
+      if (rec !== r) { st.getTracks().forEach(function (t) { t.stop(); }); return; }
+      var type = recType(), opt = { audioBitsPerSecond: 16000 }; if (type) { opt.mimeType = type; }
+      var mr = r.mr = new MediaRecorder(st, opt);
+      mr.ondataavailable = function (ev) { if (ev.data && ev.data.size) { r.chunks.push(ev.data); } };
+      mr.onstop = function () {
+        st.getTracks().forEach(function (t) { t.stop(); });
+        var dur = (Date.now() - r.t0) / 1000;
+        if (r.cancel || dur < 0.7) { return; }
+        var b = new Blob(r.chunks, { type: (mr.mimeType || type || 'audio/webm').split(';')[0] });
+        b.arrayBuffer().then(function (ab) { sendMedia(new Uint8Array(ab), 'a', b.type, 'voice', dur); });
+      };
+      r.t0 = Date.now(); mr.start(500);
+      $('ch-mic').classList.add('rec'); $('ch-rec').hidden = false;
+      var tick = function () { if (rec !== r) { return; } var s = Math.floor((Date.now() - r.t0) / 1000); $('ch-rec').textContent = '● ' + num(s) + ' / ' + num(60) + ' ' + T('m_sec'); if (s >= 60) { recStop(false); return; } r.timer = setTimeout(tick, 250); };
+      tick();
+    }, function () { rec = null; toast(T('m_nomic')); });
+  }
+  function recStop(cancel) {
+    var r = rec; if (!r) { return; }
+    rec = null; r.cancel = cancel; clearTimeout(r.timer);
+    $('ch-mic').classList.remove('rec'); $('ch-rec').hidden = true;
+    if (r.mr && r.mr.state !== 'inactive') { r.mr.stop(); } else { r.cancel = true; if (r.stream) { r.stream.getTracks().forEach(function (t) { t.stop(); }); } }
+    if (cancel) { toast(T('m_cancel')); }
   }
 
   /* ---------------- sending ---------------- */
@@ -459,6 +661,8 @@
     title.textContent = ''; sub.textContent = '';
     $('ch-back').hidden = view === 'chan';
     $('ch-gbar').hidden = view !== 'grp';
+    $('ch-att').hidden = $('ch-mic').hidden = view === 'chan';
+    if (view === 'chan') { recStop(true); }
     if (view !== 'grp') { $('ch-ginv').hidden = true; }
     $('ch-levels').hidden = view !== 'chan' || !cur;
     if (view === 'dm') {
@@ -549,6 +753,7 @@
       if (rest) { var body = el('p', 'ch-text', rest); body.dir = 'auto'; row.appendChild(body); }
       if (toks) { toks.slice(0, 3).forEach(function (tk) { row.appendChild(tokenCard(tk, m.me)); }); }
       if (invs && view !== 'chan') { invs.slice(0, 2).forEach(function (iv) { row.appendChild(inviteCard(iv)); }); }
+      if (m.media) { row.appendChild(mediaCard(m.media, m.me)); }
       frag.appendChild(row);
     });
     list.appendChild(frag);
@@ -565,7 +770,7 @@
       b.appendChild(nm);
       if (c.unread) { b.appendChild(el('span', 'ch-badge', num(c.unread))).setAttribute('aria-label', T('unread', num(c.unread))); }
       var lm = c.msgs[c.msgs.length - 1];
-      if (lm) { var pv = el('span', 'ch-dmpv', preview(lm.text)); pv.dir = 'auto'; b.appendChild(pv); }
+      if (lm) { var pv = el('span', 'ch-dmpv', itemPreview(lm)); pv.dir = 'auto'; b.appendChild(pv); }
       b.addEventListener('click', function () { openDm(p); });
       box.appendChild(b);
     });
@@ -685,6 +890,7 @@
     $('ch-nick').value = nick;
     $('ch-gnew-n').placeholder = T('g_name_ph'); $('ch-gnew-p').placeholder = T('g_pw_ph');
     $('ch-gjoin-n').placeholder = T('g_code_ph'); $('ch-gjoin-p').placeholder = T('g_pw2_ph');
+    $('ch-att').setAttribute('aria-label', T('m_att')); $('ch-att').title = T('m_att'); $('ch-mic').setAttribute('aria-label', T('m_mic')); $('ch-mic').title = T('m_mic');
   }
 
   /* ---------------- wiring ---------------- */
@@ -738,6 +944,20 @@
     toast(T('wiped'));
     setTimeout(function () { win.location.reload(); }, 600);
   });
+  /* photos, files, voice */
+  $('ch-att').addEventListener('click', function () { $('ch-file').value = ''; $('ch-file').click(); });
+  $('ch-file').addEventListener('change', function () { var f = this.files && this.files[0]; this.value = ''; pickFile(f); });
+  var mic = $('ch-mic'), micDown = false;
+  mic.addEventListener('pointerdown', function (e) { e.preventDefault(); micDown = true; try { mic.setPointerCapture(e.pointerId); } catch (x) { } recStart(); });
+  mic.addEventListener('pointerup', function (e) {
+    if (!micDown) { return; } micDown = false;
+    var r = mic.getBoundingClientRect(), off = e.clientX < r.left - 30 || e.clientX > r.right + 30 || e.clientY < r.top - 60 || e.clientY > r.bottom + 30;
+    recStop(off);
+  });
+  mic.addEventListener('pointercancel', function () { if (micDown) { micDown = false; recStop(true); } });
+  mic.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  mic.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); if (rec) { recStop(false); } else { recStart(); } } });
+
   /* groups: make, join, invite, leave */
   var gBusy = false;
   $('ch-gnew-f').addEventListener('submit', function (e) {
