@@ -80,7 +80,7 @@
     r_ph: ['پیام در اتاق…', 'نامە لە ژوورەکەدا…', 'Message the room…'], r_note: ['عمومی؛ پیام‌ها تا یک روز می‌مانند', 'گشتی؛ نامەکان تا ڕۆژێک دەمێننەوە', 'Public; messages stay a day'],
     feed: ['فید تحلیل', 'فیدی شیکاری', 'Analysis feed'], feed_open: ['باز کردن فید تحلیل', 'کردنەوەی فیدی شیکاری', 'Open the analysis feed'],
     feed_note: ['عمومی؛ در همهٔ اپ‌های Nostr دیده می‌شود', 'گشتی؛ لە هەموو ئەپەکانی Nostr دەبینرێت', 'Public; seen in every Nostr app'],
-    feed_ph: ['تحلیلت را بنویس… با هشتگ مثل #btc', 'شیکارییەکەت بنووسە… بە هاشتاگ وەک #btc', 'Write your analysis… with hashtags like #btc'],
+    feed_ph: ['تحلیلت را بنویس… #btc', 'شیکارییەکەت بنووسە… #btc', 'Write your analysis… #btc'],
     f_all: ['همه', 'هەموو', 'All'], f_fol: ['دنبال‌شده‌ها', 'بەدواداچووەکان', 'Following'],
     f_empty: ['هنوز تحلیلی در هفتهٔ اخیر نیست؛ اولین تحلیل را بنویس.', 'لە هەفتەی ڕابردوودا هێشتا هیچ شیکارییەک نییە؛ یەکەم شیکاری بنووسە.', 'No analyses this week yet; write the first one.'],
     f_empty_fol: ['هنوز کسی را دنبال نمی‌کنی یا آن‌ها در هفتهٔ اخیر چیزی ننوشته‌اند. زیر هر تحلیل «دنبال کن» هست.', 'هێشتا بەدوای کەسدا ناچیت یان لە هەفتەی ڕابردوودا هیچیان نەنووسیوە. لە ژێر هەر شیکارییەک «بەدوادا چوون» هەیە.', 'You follow nobody yet, or they wrote nothing this week. Every analysis has a Follow button.'],

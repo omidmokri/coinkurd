@@ -299,3 +299,11 @@ body.ch-noscroll{overflow:hidden}
   .ch-sidebtn [data-lang]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .ch-msg{max-width:90%}
 }
+.ch-far{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.ch-sec p+.ch-btn,.ch-sec .ch-note+.ch-btn{margin-top:10px}
+.ch-form textarea{scrollbar-width:none}
+.ch-form textarea::-webkit-scrollbar{display:none}
+.ch-form textarea::placeholder{color:#7d808a;opacity:1}
+.ch-fbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -2px 10px;padding:6px 2px}
+.ch-fbar::-webkit-scrollbar{display:none}
+.ch-fbar>*{flex:0 0 auto;white-space:nowrap}
