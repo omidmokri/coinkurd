@@ -546,9 +546,11 @@ def main():
         for vid in vids:
             f = os.path.join(cdir, f"{vid}.json")
             old = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else None
-            if old is not None and (old.get("frames") == "own" or not os.path.isdir(FR)
-                                    or not any(x.startswith(vid + "_") for x in os.listdir(FR))):
+            own = os.path.isdir(FR) and any(x.startswith(vid + "_") for x in os.listdir(FR))
+            if old is not None and (old.get("frames") == "own" or not own):
                 continue
+            if old is None and os.path.isdir(FR) and not own:
+                continue                     # its frames are still being taken: written once they are there
             if out_of_time() or (a.limit and made >= a.limit):
                 break
             try:
