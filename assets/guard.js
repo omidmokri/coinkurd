@@ -6,6 +6,8 @@
 'use strict';
 const API = 'https://guard.77-216-236-152.sslip.io/guard/';
 Object.assign(I.fa, {
+  phApp: '🛡 <b>محافظ گوشی (آنتی‌ویروس)</b>: برنامه‌ها و فایل‌های گوشی را حتی وقتی اپ بسته است بررسی می‌کند؛ فقط اثر انگشت فایل‌ها فرستاده می‌شود.', phOpen: 'باز کردن محافظ گوشی',
+  phWeb: '🛡 <b>آنتی‌ویروس گوشی</b> در اپ اندروید انتخاب: برنامه‌ها و فایل‌های گوشی را حتی وقتی اپ بسته است بررسی می‌کند.', phGet: 'دریافت اپ اندروید',
   gH1: 'بررسی <em>کلاهبرداری و امنیت</em> کریپتو', gLead: 'پیش از کلیک، واریز یا وصل کردن کیف پول، لینک، توکن، آدرس، پیام یا فایل را اینجا بررسی کنید. رایگان و بدون ثبت‌نام.',
   tUrl: 'لینک و سایت', tTok: 'توکن', tAddr: 'آدرس کیف پول', tText: 'پیام یا عکس', tFile: 'فایل', go: 'بررسی کن',
   phUrl: 'لینک یا نام سایت، مثلاً example.com', phAddr: 'آدرس کیف پول (0x… ، T… ، bc1…)', phText: 'متن پیام را اینجا بچسبانید…', pick: 'انتخاب عکس', pickF: 'انتخاب فایل (تا ۲۵ مگابایت)', drop: 'یا فایل را اینجا بکشید',
@@ -18,7 +20,7 @@ Object.assign(I.fa, {
   dA: { bad: 'به این آدرس پول نفرستید و اگر کسی آن را داده، با او ادامه ندهید.', warn: 'پیش از هر انتقالی، آدرس را از منبع رسمی دوباره بگیرید.', ok: 'نبودن گزارش یعنی امن بودن قطعی نیست؛ اول مبلغ کم بفرستید.' },
   dT: { bad: 'جواب ندهید، روی لینک‌ها کلیک نکنید و چیزی نفرستید. پشتیبانی واقعی هیچ‌وقت عبارت بازیابی یا واریز نمی‌خواهد.', warn: 'پیش از هر کاری، از راه رسمی خود صرافی یا پروژه موضوع را بپرسید.', ok: 'اگر کسی پول یا عبارت بازیابی خواست، دوباره همین‌جا بررسی کنید.' },
   dF: { bad: 'فایل را باز نکنید و پاکش کنید. اگر باز کرده‌اید، کیف پول‌ها را روی دستگاه دیگری جابه‌جا کنید.', warn: 'فقط اگر فرستنده را می‌شناسید و منتظرش بودید باز کنید.', ok: 'ضدویروس چیزی نیافت، ولی فایل‌های اجرایی از ناشناس را باز نکنید.' },
-  src: 'منابع: GoPlus، MetaMask، ScamSniffer، Phishing.Database، URLhaus، OpenPhish، ClamAV',
+  src: 'منابع: GoPlus، MetaMask، ScamSniffer، Phishing.Database، OpenPhish، ClamAV، VirusTotal، MalwareBazaar',
   lists: ['فهرست‌های کلاهبرداری', 'در هیچ فهرستی نیست', 'گزارش‌شده در '], ip: ['نشانی سایت', 'به‌جای نام، عدد IP است'], puny: ['حروف شبیه‌سازی‌شده', 'نام با حروف غیرلاتین ساخته شده'],
   like: ['شباهت به یک برند', 'شبیه '], official: ['دامنهٔ رسمی', ''], age: ['سن دامنه', ' روز', 'معلوم نیست'], cert: ['گواهی امنیتی (SSL)', 'ندارد', 'نامعتبر', 'صادرشده ', ' روز پیش', 'معتبر، از '],
   redir: ['انتقال', 'می‌رود به '], page: ['محتوای صفحه', 'کد تخلیهٔ کیف پول', 'درخواست عبارت بازیابی یا کلید خصوصی', 'اتصال کیف پول برای جایزه', 'دکمهٔ اتصال کیف پول', 'چیز مشکوکی دیده نشد', 'صفحه باز نشد'],
@@ -30,6 +32,8 @@ Object.assign(I.fa, {
   type: ['نوع فایل', 'اجرایی '], hidden: ['محتوای فایل', 'فایل اجرایی با پسوند دیگر'], macro: ['ماکرو', 'سند دارای ماکرو'],
 });
 Object.assign(I.ckb, {
+  phApp: '🛡 <b>پارێزەری مۆبایل (دژەڤایرۆس)</b>: بەرنامە و فایلەکانی مۆبایل دەپشکنێت تەنانەت کاتێک ئەپەکە داخراوە؛ تەنها پەنجەمۆری فایلەکان دەنێردرێت.', phOpen: 'کردنەوەی پارێزەری مۆبایل',
+  phWeb: '🛡 <b>دژەڤایرۆسی مۆبایل</b> لە ئەپی ئەندرۆیدی ئینتیخاب: بەرنامە و فایلەکانی مۆبایل دەپشکنێت تەنانەت کاتێک ئەپەکە داخراوە.', phGet: 'وەرگرتنی ئەپی ئەندرۆید',
   gH1: 'پشکنینی <em>فێڵ و ئاسایش</em>ی کریپتۆ', gLead: 'پێش کلیک، ناردن یان بەستنی جزدان، لینک، تۆکن، ناونیشان، نامە یان فایل لێرە بپشکنە. بێبەرامبەر و بێ تۆمارکردن.',
   tUrl: 'لینک و ماڵپەڕ', tTok: 'تۆکن', tAddr: 'ناونیشانی جزدان', tText: 'نامە یان وێنە', tFile: 'فایل', go: 'بپشکنە',
   phUrl: 'لینک یان ناوی ماڵپەڕ، بۆ نموونە example.com', phAddr: 'ناونیشانی جزدان (0x… ، T… ، bc1…)', phText: 'دەقی نامەکە لێرە دابنێ…', pick: 'هەڵبژاردنی وێنە', pickF: 'هەڵبژاردنی فایل (تا ٢٥ مێگابایت)', drop: 'یان فایلەکە بۆ ئێرە ڕابکێشە',
@@ -42,7 +46,7 @@ Object.assign(I.ckb, {
   dA: { bad: 'پارە بۆ ئەم ناونیشانە مەنێرە و لەگەڵ ئەو کەسەی پێی داویت بەردەوام مەبە.', warn: 'پێش هەر گواستنەوەیەک، ناونیشانەکە لە سەرچاوەی فەرمی وەربگرەوە.', ok: 'نەبوونی ڕاپۆرت مانای سەلامەتیی تەواو نییە؛ سەرەتا بڕێکی کەم بنێرە.' },
   dT: { bad: 'وەڵام مەدەرەوە، کلیک لە لینکەکان مەکە و هیچ مەنێرە. پشتگیریی ڕاستەقینە هەرگیز ڕستەی گەڕاندنەوە یان ناردنی پارە داوا ناکات.', warn: 'پێش هەر کارێک، لە ڕێگەی فەرمیی ئاڵوگۆڕگە یان پڕۆژەکەوە پرسیار بکە.', ok: 'ئەگەر کەسێک پارە یان ڕستەی گەڕاندنەوەی داوا کرد، دووبارە لێرە بیپشکنە.' },
   dF: { bad: 'فایلەکە مەکەرەوە و بیسڕەوە. ئەگەر کردتەوە، جزدانەکان لە ئامێرێکی ترەوە بگوازەرەوە.', warn: 'تەنها ئەگەر نێرەر دەناسیت و چاوەڕێی بوویت بیکەرەوە.', ok: 'دژەڤایرۆس هیچی نەدۆزییەوە، بەڵام فایلی جێبەجێکراو لە نەناسراو مەکەرەوە.' },
-  src: 'سەرچاوەکان: GoPlus، MetaMask، ScamSniffer، Phishing.Database، URLhaus، OpenPhish، ClamAV',
+  src: 'سەرچاوەکان: GoPlus، MetaMask، ScamSniffer، Phishing.Database، OpenPhish، ClamAV، VirusTotal، MalwareBazaar',
   lists: ['لیستەکانی فێڵ', 'لە هیچ لیستێکدا نییە', 'ڕاپۆرتکراوە لە '], ip: ['ناونیشانی ماڵپەڕ', 'لەجیاتی ناو ژمارەی IPیە'], puny: ['پیتی لاسایی‌کراوە', 'ناو بە پیتی نالاتینی دروستکراوە'],
   like: ['لێکچوون لەگەڵ براندێک', 'وەک '], official: ['دۆمەینی فەرمی', ''], age: ['تەمەنی دۆمەین', ' ڕۆژ', 'دیار نییە'], cert: ['بڕوانامەی ئاسایش (SSL)', 'نییە', 'نادروست', 'دەرچووە ', ' ڕۆژ لەمەوبەر', 'دروستە، لە '],
   redir: ['گواستنەوە', 'دەچێت بۆ '], page: ['ناوەڕۆکی پەڕە', 'کۆدی بەتاڵکردنی جزدان', 'داوای ڕستەی گەڕاندنەوە یان کلیلی تایبەت', 'بەستنی جزدان بۆ خەڵات', 'دوگمەی بەستنی جزدان', 'هیچی گوماناوی نەبینرا', 'پەڕەکە نەکرایەوە'],
@@ -54,6 +58,8 @@ Object.assign(I.ckb, {
   type: ['جۆری فایل', 'جێبەجێکراو '], hidden: ['ناوەڕۆکی فایل', 'فایلی جێبەجێکراو بە پاشگری تر'], macro: ['ماکرۆ', 'بەڵگەنامەی خاوەن ماکرۆ'],
 });
 Object.assign(I.en, {
+  phApp: '🛡 <b>Phone guard (antivirus)</b>: checks the apps and files on this phone even when the app is closed; only fingerprints are sent.', phOpen: 'Open the phone guard',
+  phWeb: '🛡 <b>Phone antivirus</b> in the Entekhab Android app: checks the apps and files on your phone even when the app is closed.', phGet: 'Get the Android app',
   gH1: 'Crypto <em>scam &amp; safety</em> check', gLead: 'Before you click, send or connect a wallet, check the link, token, address, message or file here. Free, no sign-up.',
   tUrl: 'Link or site', tTok: 'Token', tAddr: 'Wallet address', tText: 'Message or photo', tFile: 'File', go: 'Check',
   phUrl: 'A link or site name, e.g. example.com', phAddr: 'Wallet address (0x… , T… , bc1…)', phText: 'Paste the message here…', pick: 'Choose a photo', pickF: 'Choose a file (up to 25 MB)', drop: 'or drop the file here',
@@ -66,7 +72,7 @@ Object.assign(I.en, {
   dA: { bad: 'Do not send money here, and stop dealing with whoever gave it to you.', warn: 'Get the address again from the official source before sending.', ok: 'No reports does not prove it is safe; send a small amount first.' },
   dT: { bad: 'Do not reply, click its links or send anything. Real support never asks for your recovery phrase or a deposit.', warn: 'Before doing anything, ask through the exchange’s or project’s official channel.', ok: 'If someone asks for money or your recovery phrase, check again here.' },
   dF: { bad: 'Do not open it; delete it. If you opened it, move your wallets from another device.', warn: 'Open it only if you know the sender and expected it.', ok: 'The antivirus found nothing, but do not run programs from strangers.' },
-  src: 'Sources: GoPlus, MetaMask, ScamSniffer, Phishing.Database, URLhaus, OpenPhish, ClamAV',
+  src: 'Sources: GoPlus, MetaMask, ScamSniffer, Phishing.Database, OpenPhish, ClamAV, VirusTotal, MalwareBazaar',
   lists: ['Scam lists', 'On no list', 'Listed by: '], ip: ['Site address', 'A raw IP instead of a name'], puny: ['Look-alike letters', 'Name built from non-Latin letters'],
   like: ['Looks like a brand', 'Looks like '], official: ['Official domain', ''], age: ['Domain age', ' days', 'Unknown'], cert: ['Security certificate (SSL)', 'None', 'Invalid', 'Issued ', ' days ago', 'Valid, from '],
   redir: ['Redirect', 'Goes to '], page: ['Page content', 'Wallet-draining code', 'Asks for a recovery phrase or private key', 'Connect a wallet for a reward', 'Connect-wallet button', 'Nothing suspicious seen', 'The page did not open'],
@@ -96,7 +102,8 @@ const css = `.gd-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:4px;background
 .gd-list span{flex:1}.gd-list b{font-weight:600;font-size:.82rem;text-align:end;unicode-bidi:plaintext}
 .gd-do{margin-top:14px;background:rgba(var(--c),.08);border:1px solid rgba(var(--c),.28);border-radius:12px;padding:12px 14px}.gd-do h4{margin:0 0 4px;font-size:.9rem}.gd-do p{margin:0;font-size:.85rem;line-height:1.9}
 .gd-ai{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.84rem;line-height:1.9}.gd-ai ul{margin:4px 0 0;padding-inline-start:18px}
-.gd-src{font-size:.72rem;color:var(--mute);margin-top:10px}`;
+.gd-src{font-size:.72rem;color:var(--mute);margin-top:10px}
+.gd-phone{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-color:rgba(247,147,26,.45)}.gd-phone p{flex:1 1 240px;margin:0;font-size:.88rem;line-height:1.9}`;
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
 /* the page: tab bar, the page's own token card becomes the Token tab, four new panes */
@@ -106,6 +113,13 @@ const TABS = [['url', 'tUrl'], ['tok', 'tTok'], ['addr', 'tAddr'], ['text', 'tTe
 const bar = document.createElement('nav'); bar.className = 'gd-tabs'; bar.setAttribute('role', 'tablist');
 bar.innerHTML = TABS.map(([k, t]) => `<button type="button" role="tab" data-k="${k}" data-t="${t}"></button>`).join('');
 hero.after(bar);
+/* the phone guard (antivirus) lives in the Android app: open it from here inside the app, or get the app on Android */
+const UAg = navigator.userAgent || '', inApp = /EntekhabApp\//.test(UAg), onAndroid = /Android/i.test(UAg);
+if (inApp || onAndroid) {
+  const ph = document.createElement('section'); ph.className = 'card gd-phone';
+  ph.innerHTML = `<p data-t="${inApp ? 'phApp' : 'phWeb'}"></p><a class="btn p" href="${inApp ? '/app/guard/' : '/app/'}" data-t="${inApp ? 'phOpen' : 'phGet'}"></a>`;
+  bar.before(ph);
+}
 const mk = (k, html) => { const s = document.createElement('section'); s.className = 'card gd-pane'; s.dataset.k = k; s.innerHTML = html; return s; };
 const P = {
   url: mk('url', `<form class="gd-in"><input id="gdU" autocomplete="off" spellcheck="false" inputmode="url" dir="ltr"><button class="btn p" data-t="go"></button></form><p class="gd-note" data-t="keep"></p><div class="gd-out"></div>`),
@@ -117,7 +131,7 @@ tok.classList.add('gd-pane'); tok.dataset.k = 'tok';
 const honest = tok.nextElementSibling; if (honest && honest.querySelector('.honest')) { honest.classList.add('gd-pane'); honest.dataset.k = 'tok'; }
 tok.before(P.url); (honest && honest.dataset.k === 'tok' ? honest : tok).after(P.addr); P.addr.after(P.text); P.text.after(P.file);
 const ph = () => { $('#gdU').placeholder = T('phUrl'); $('#gdA').placeholder = T('phAddr'); $('#gdT').placeholder = T('phText'); };
-const mine = () => { document.querySelectorAll('.gd-tabs [data-t],.gd-pane [data-t],.hero [data-t]').forEach(e => { const v = T(e.dataset.t); if (v !== undefined) e.innerHTML = v; }); ph(); for (const k in last) if (last[k]) show(k, last[k]); };
+const mine = () => { document.querySelectorAll('.gd-tabs [data-t],.gd-pane [data-t],.hero [data-t],.gd-phone [data-t]').forEach(e => { const v = T(e.dataset.t); if (v !== undefined) e.innerHTML = v; }); ph(); for (const k in last) if (last[k]) show(k, last[k]); };
 function tab(k) {
   document.querySelectorAll('.gd-tabs button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
   document.querySelectorAll('.gd-pane').forEach(p => { p.hidden = p.dataset.k !== k; });
