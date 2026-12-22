@@ -671,9 +671,10 @@
 (function () {
   'use strict';
   var d = document, H = d.getElementById('ekh');
-  if (!H || H.querySelector('.ek-mi[data-k="sec"]')) return;
+  if (!H || H.getAttribute('data-sec')) return;
+  H.setAttribute('data-sec', '1');
   var m = /EntekhabApp\/(\d+)\.(\d+)/.exec(navigator.userAgent || ''), app = !!m;
-  var fw = app && (+m[1] > 1 || (+m[1] === 1 && +m[2] >= 2));
+  var ver = app ? +m[1] * 1000 + +m[2] : 0, guard = ver >= 1001, fw = ver >= 1002;   /* phone guard from app 1.1, firewall from 1.2 */
   var lang = function () { var l = d.documentElement.lang || 'fa'; return l === 'ckb' || l === 'kmr' ? 1 : l === 'fa' ? 0 : 2; };
   var TX = {
     grp: ['امنیت', 'ئاسایش', 'Security'],
@@ -681,7 +682,9 @@
     gD: ['برنامه‌ها و فایل‌های گوشی را حتی وقتی اپ بسته است بررسی می‌کند', 'ئەپ و فایلەکانی مۆبایل دەپشکنێت تەنانەت کاتێک ئەپەکە داخراوە', 'Checks the phone\'s apps and files even when the app is closed'],
     fT: ['فایروال برنامه‌ها', 'فایەروۆڵی بەرنامەکان', 'App firewall'],
     fD: ['اینترنت هر برنامه‌ای را که بخواهید قطع می‌کند', 'ئینتەرنێتی هەر بەرنامەیەک کە بتەوێت دەبڕێت', 'Cuts the internet of any app you choose'],
-    fU: ['برای فایروال، نسخهٔ ۱.۲.۰ اپ را نصب کنید', 'بۆ فایەروۆڵ، وەشانی ١.٢.٠ی ئەپەکە دابمەزرێنە', 'Install app version 1.2.0 for the firewall'],
+    fU: ['برای فایروال، نسخهٔ تازهٔ اپ را از صفحهٔ اپلیکیشن‌ها نصب کنید', 'بۆ فایەروۆڵ، وەشانی نوێی ئەپەکە لە پەڕەی ئەپەکان دابمەزرێنە', 'For the firewall, install the new app version from the Apps page'],
+    gU: ['برای آنتی‌ویروس، نسخهٔ تازهٔ اپ را از صفحهٔ اپلیکیشن‌ها نصب کنید', 'بۆ دژەڤایرۆس، وەشانی نوێی ئەپەکە لە پەڕەی ئەپەکان دابمەزرێنە', 'For the antivirus, install the new app version from the Apps page'],
+    old: ['🛡 این نسخهٔ اپ هنوز آنتی‌ویروس و فایروال ندارد. نسخهٔ تازه را از همین صفحه نصب کنید؛ اطلاعاتتان می‌ماند.', '🛡 ئەم وەشانەی ئەپ هێشتا دژەڤایرۆس و فایەروۆڵی نییە. وەشانی نوێ لەم پەڕەیە دابمەزرێنە؛ زانیارییەکانت دەمێنن.', '🛡 This app version has no antivirus or firewall yet. Install the new version from this page; your data stays.'],
     sT: ['بررسی کلاهبرداری', 'پشکنینی فێڵبازی', 'Scam check'],
     sD: ['لینک، توکن، آدرس کیف پول، پیام و فایل', 'بەستەر، تۆکن، ناونیشانی جزدان، نامە و فایل', 'Link, token, wallet address, message and file'],
     aT: ['آنتی‌ویروس گوشی و ویندوز', 'دژەڤایرۆسی مۆبایل و ویندۆز', 'Antivirus for phone and Windows'],
@@ -708,21 +711,28 @@
   };
   var fwHref = fw ? '/app/firewall/' : '/app/';
   var its = app
-    ? item('/app/guard/', 'shield', 'gT', 'gD') + item(fwHref, 'wall', 'fT', fw ? 'fD' : 'fU') + item('/safety/', 'look', 'sT', 'sD')
+    ? item(guard ? '/app/guard/' : '/app/', 'shield', 'gT', guard ? 'gD' : 'gU') + item(fwHref, 'wall', 'fT', fw ? 'fD' : 'fU') + item('/safety/', 'look', 'sT', 'sD')
     : item('/safety/', 'look', 'sT', 'sD') + item('/app/', 'shield', 'aT', 'aD') + item('/extension/', 'plug', 'eT', 'eD') + item('/safety/#fw', 'wall', 'wT', 'wD');
-  var g = d.createElement('div'); g.className = 'ek-mi'; g.setAttribute('data-k', 'sec');
-  g.innerHTML = '<button class="ek-mt" type="button" aria-expanded="false" aria-haspopup="true"><span class="ek-i"' + attrs('grp') + '>' + now('grp') + '</span>' +
-    '<svg class="ek-svg ek-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>' +
-    '<div class="ek-mp"><div class="ek-mg">' + its + '</div></div>';
-  var first = H.querySelector('.ek-mi'), more = H.querySelector('.ek-mi[data-k="more"]'), at = app ? first : (more || null);
-  if (at) at.parentNode.insertBefore(g, at); else if (first) first.parentNode.appendChild(g); else return;
+  /* the group is in the page's own header (scripts/chrome.py NAV, «امنیت»); a page built before that gets it here */
+  var g = H.querySelector('.ek-mi[data-k="sec"]'), first = H.querySelector('.ek-mi'), more = H.querySelector('.ek-mi[data-k="more"]');
+  if (!g) {
+    g = d.createElement('div'); g.className = 'ek-mi'; g.setAttribute('data-k', 'sec');
+    g.innerHTML = '<button class="ek-mt" type="button" aria-expanded="false" aria-haspopup="true"><span class="ek-i"' + attrs('grp') + '>' + now('grp') + '</span>' +
+      '<svg class="ek-svg ek-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>' +
+      '<div class="ek-mp"><div class="ek-mg">' + its + '</div></div>';
+    if (more) more.parentNode.insertBefore(g, more); else if (first) first.parentNode.appendChild(g); else return;
+    /* and the copy of /safety/ that older pages still list under Tools goes, so it shows once */
+    var dup = H.querySelector('.ek-mi[data-k="tools"] a.ek-it[href="/safety/"]'); if (dup) dup.parentNode.removeChild(dup);
+  } else if (app) g.querySelector('.ek-mg').innerHTML = its;
+  if (app && first && first !== g) first.parentNode.insertBefore(g, first);   /* inside the app it is the first group */
   /* /app/ inside the app: a card at the top, since the page is about installing what is already here */
   if (app && /^\/(?:(?:krd|ckb|en|ar)\/)?app\/?$/.test(location.pathname)) {
     var main = d.querySelector('main') || d.body, c = d.createElement('div');
     c.className = 'ek-phsec';
-    c.innerHTML = '<p class="ek-i"' + attrs('card') + '>' + now('card') + '</p><div>' +
+    c.innerHTML = guard ? '<p class="ek-i"' + attrs('card') + '>' + now('card') + '</p><div>' +
       '<a href="/app/guard/"><span class="ek-i"' + attrs('gT') + '>' + now('gT') + '</span></a>' +
-      '<a href="' + fwHref + '"><span class="ek-i"' + attrs('fT') + '>' + now('fT') + '</span></a></div>';
+      '<a href="' + fwHref + '"><span class="ek-i"' + attrs('fT') + '>' + now('fT') + '</span></a></div>'
+      : '<p class="ek-i"' + attrs('old') + '>' + now('old') + '</p>';
     var st = d.createElement('style');
     st.textContent = '.ek-phsec{margin:12px 0 16px;padding:14px;border:1px solid rgba(247,147,26,.5);border-radius:16px;background:rgba(247,147,26,.07);font-family:var(--ek-font,inherit)}' +
       '.ek-phsec p{margin:0 0 10px;font-weight:700;line-height:1.8}.ek-phsec div{display:flex;flex-wrap:wrap;gap:8px}' +
