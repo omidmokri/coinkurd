@@ -211,6 +211,12 @@
     }, true);
     /* «همه» tapped while the page was still loading (scripts/chrome.py keeps that tap): open the menu now */
     if (B && w.__ekMW) { w.__ekMW = 0; var wa = B.querySelector('.ek-all'); if (wa) { wa.classList.remove('ek-wait'); setTimeout(function () { openMenu(null, wa); }, 0); } }
+    /* phones: the menu is built ahead, in a quiet moment after the page has loaded, so the first tap on «همه» only has
+       to show it (Omid Dabbaghchi Mokri, 2026-12-22: «منو همچنان سنگینه»). assets/chrome.js adds its groups before then. */
+    if (de.classList.contains('ek-lite')) {
+      var pre = function () { (w.requestIdleCallback || function (f) { return setTimeout(f, 1) })(function () { if (!M) { try { buildMenu(); syncLang(); } catch (e) { } } }, { timeout: 4000 }); };
+      if (d.readyState === 'complete') setTimeout(pre, 600); else w.addEventListener('load', function () { setTimeout(pre, 600); });
+    }
   }
 
 
