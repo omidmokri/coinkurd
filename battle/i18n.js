@@ -1,5 +1,5 @@
 /* entekhab.net — «نبرد من» strings (fa / ckb / en) */
-Object.assign(I.fa,{noLiq:'این بازار قرارداد آتی ندارد',liqOff:'فعلاً به منبع لیکوئید وصل نیست',liqLastM:'آخرین لیکوئید {n} دقیقه پیش',liqLastH:'آخرین لیکوئید {n} ساعت پیش',grpc:'ارز دیجیتال',grpm:'فلزها',grpe:'انرژی',grpi:'شاخص‌ها',grpq:'سهام',grpx:'ارزها (فارکس)',quiet:'بازار آرام',bearWin:'خرس‌ها می‌برند در',
+Object.assign(I.fa,{uiClean:'نمای تمیز: پنهان یا نمایان کردن همه‌ی پنل‌ها',uiFold:'جمع کردن پنل پایین',uiOpen:'باز کردن پنل پایین',noLiq:'این بازار قرارداد آتی ندارد',liqOff:'فعلاً به منبع لیکوئید وصل نیست',liqLastM:'آخرین لیکوئید {n} دقیقه پیش',liqLastH:'آخرین لیکوئید {n} ساعت پیش',grpc:'ارز دیجیتال',grpm:'فلزها',grpe:'انرژی',grpi:'شاخص‌ها',grpq:'سهام',grpx:'ارزها (فارکس)',quiet:'بازار آرام',bearWin:'خرس‌ها می‌برند در',
  bullWin:'گاوها می‌برند در',
  bidLiq:'نقدینگی خرید',
  askLiq:'نقدینگی فروش',
@@ -72,7 +72,7 @@ Object.assign(I.fa,{noLiq:'این بازار قرارداد آتی ندارد',l
  uMbt:'تانک ≈',
  intelF:'فقط عددهای زندهٔ اوردربوک، معاملات و لیکوئید شدن‌ها؛ توصیهٔ معاملاتی نیست.',
  intel:{byBull:'گزارش ماهوارهٔ گاوها',byBear:'گزارش ماهوارهٔ خرس‌ها',ask:'سنگر فروش',bid:'سنگر خرید',near:'نقدینگی تا ۰٫۵٪',flow:'معاملات ۶۰ ثانیه',liq:'لیکوئید ۱۰ دقیقه',big:'بزرگ‌ترین معامله',vol:'نوسان ۵ دقیقه',buy:'خرید',sell:'فروش',min:'دقیقه',sec:'ثانیه',long:'لانگ',short:'شورت'}});
-Object.assign(I.ckb,{noLiq:'ئەم بازاڕە گرێبەستی داهاتووی نییە',liqOff:'ئێستا پەیوەندی بە سەرچاوەی لیکویدەوە نییە',liqLastM:'دوایین لیکوید {n} خولەک لەمەوبەر',liqLastH:'دوایین لیکوید {n} کاتژمێر لەمەوبەر',grpc:'دراوی دیجیتاڵ',grpm:'کانزاکان',grpe:'وزە',grpi:'پێوەرەکان',grpq:'پشکەکان',grpx:'دراوەکان (فۆرێکس)',quiet:'بازاڕ هێمنە',bearWin:'ورچەکان دەبەنەوە لە',
+Object.assign(I.ckb,{uiClean:'دیمەنی پاک: شاردنەوە یان پیشاندانی هەموو پانێڵەکان',uiFold:'کۆکردنەوەی پانێڵی خوارەوە',uiOpen:'کردنەوەی پانێڵی خوارەوە',noLiq:'ئەم بازاڕە گرێبەستی داهاتووی نییە',liqOff:'ئێستا پەیوەندی بە سەرچاوەی لیکویدەوە نییە',liqLastM:'دوایین لیکوید {n} خولەک لەمەوبەر',liqLastH:'دوایین لیکوید {n} کاتژمێر لەمەوبەر',grpc:'دراوی دیجیتاڵ',grpm:'کانزاکان',grpe:'وزە',grpi:'پێوەرەکان',grpq:'پشکەکان',grpx:'دراوەکان (فۆرێکس)',quiet:'بازاڕ هێمنە',bearWin:'ورچەکان دەبەنەوە لە',
  bullWin:'گاکان دەبەنەوە لە',
  bidLiq:'نەختینەی کڕین',
  askLiq:'نەختینەی فرۆشتن',
@@ -145,7 +145,7 @@ Object.assign(I.ckb,{noLiq:'ئەم بازاڕە گرێبەستی داهاتوو�
  uMbt:'تانک ≈',
  intelF:'تەنها ژمارە زیندووەکانی ئۆردەربووک، مامەڵەکان و لیکویدبوونەکان؛ ئامۆژگاریی مامەڵە نییە.',
  intel:{byBull:'ڕاپۆرتی مانگی دەستکردی گاکان',byBear:'ڕاپۆرتی مانگی دەستکردی ورچەکان',ask:'سەنگەری فرۆشتن',bid:'سەنگەری کڕین',near:'نەختینەیی تا ٠٫٥٪',flow:'مامەڵەی ٦٠ چرکە',liq:'لیکویدی ١٠ خولەک',big:'گەورەترین مامەڵە',vol:'جووڵەی ٥ خولەک',buy:'کڕین',sell:'فرۆشتن',min:'خولەک',sec:'چرکە',long:'لۆنگ',short:'شۆرت'}});
-Object.assign(I.en,{noLiq:'no futures market',liqOff:'No liquidation feed reachable right now',liqLastM:'Last liquidation {n} min ago',liqLastH:'Last liquidation {n} h ago',grpc:'Crypto',grpm:'Metals',grpe:'Energy',grpi:'Indices',grpq:'Shares',grpx:'Currencies (FX)',quiet:'quiet market',bearWin:'Bears win at',
+Object.assign(I.en,{uiClean:'Clean view: hide or show all panels',uiFold:'Fold the bottom panel',uiOpen:'Open the bottom panel',noLiq:'no futures market',liqOff:'No liquidation feed reachable right now',liqLastM:'Last liquidation {n} min ago',liqLastH:'Last liquidation {n} h ago',grpc:'Crypto',grpm:'Metals',grpe:'Energy',grpi:'Indices',grpq:'Shares',grpx:'Currencies (FX)',quiet:'quiet market',bearWin:'Bears win at',
  bullWin:'Bulls win at',
  bidLiq:'Bid liquidity',
  askLiq:'Ask liquidity',

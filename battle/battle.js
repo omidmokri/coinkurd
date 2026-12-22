@@ -177,7 +177,7 @@ function metrics(){const M=L,t=Date.now();if(M.price){S.samples.push(M.price);if
  S.I=clamp(.5*S.sigma/.4+.3*S.vol60/(3*Math.max(med,1))+.2*liq10/1e7,0,1);
  if(VIEW===L){HUD.stats(L);WORLD.weather();AUDIO.intensity(S.I)}
  const silent=M.price&&t-S.src.price.t>8000;if(silent&&!S.disc){S.disc=true;evt(L,{k:'disc'});DIRECTOR.scenario('disc')}else if(!silent&&S.disc&&S.src.price.t){S.disc=false;evt(L,{k:'recon'});DIRECTOR.scenario('recon')}
- if(VIEW===L&&L.round&&R3&&!document.hidden&&t-(S.intelT||(S.intelT=t-9e4))>(S.intelGap||(S.intelGap=15e4+Math.random()*6e4))){S.intelGap=0;DIRECTOR.scenario('intel')}
+ if(VIEW===L&&L.round&&R3&&!document.hidden&&t-(S.intelT||(S.intelT=t-9e4))>(S.intelGap||(S.intelGap=15e4+Math.random()*6e4))){S.intelGap=0;$('#intel').classList.remove('ask');DIRECTOR.scenario('intel')}
  HUD.status();REC.snapshot()}
 /* ======================= recorder (last 15 minutes, memory only) ======================= */
 const REC={ev:[],snaps:[],last:0,add(e,t){e.t=t||e.t||Date.now();this.ev.push(e);if(this.ev.length>40000)this.ev.splice(0,5000);this.prune()},
@@ -1407,7 +1407,7 @@ const HUD={depthT:0,ray:new THREE.Raycaster(),plane:new THREE.Plane(new THREE.Ve
    <div class="r"><span>${I.liq}</span><span><b class="rd">${I.long} ${fmtU(rep.liqL)}</b> <i>·</i> <b class="g">${I.short} ${fmtU(rep.liqS)}</b></span></div>
    <div class="r"><span>${I.big}</span><span>${rep.big?`<b class="${rep.big.sell?'rd':'g'}">${rep.big.sell?I.sell:I.buy} ${fmtU(rep.big.usd)}</b> <i>@ ${fmtP(rep.big.p)}</i>`:'—'}</span></div>
    <div class="r"><span>${I.vol}</span><span><b>${ltr('σ '+rep.sigma.toFixed(2)+'%')}</b> <i>· ${T('intensity')} ${ltr(Math.round(rep.I*100)+'%')}</i></span></div>`);
-  p.hidden=false;p.classList.remove('scan');void p.offsetWidth;p.classList.add('scan');clearTimeout(this.intT);this.intT=setTimeout(()=>{if(!p.matches(':hover'))p.hidden=true},22000)},
+  p.hidden=false;clearTimeout(S.intelHT);if(innerWidth<=760&&!p.classList.contains('ask'))S.intelHT=setTimeout(()=>{p.hidden=true},15000);p.classList.remove('scan');void p.offsetWidth;p.classList.add('scan');clearTimeout(this.intT);this.intT=setTimeout(()=>{if(!p.matches(':hover'))p.hidden=true},22000)},
  cams(){const C=T('cams');$('#cams').innerHTML=Object.keys(C).map((k,i)=>`<button data-cam="${k}" class="${DIRECTOR.mode===k?'on':''}" title="${i+1}">${C[k]}</button>`).join('')},
  settings(){const p=$('#settings'),V=T('vols'),SO=T('skyOpts'),QO=T('qOpts'),LY=T('layers');const sel=(id,opts,cur)=>`<select id="${id}">${Object.keys(opts).map(k=>`<option value="${k}"${cur===k?' selected':''}>${opts[k]}</option>`).join('')}</select>`;
   p.innerHTML=`<h5>${T('setT')}</h5><label><span>${T('sky')}</span>${sel('skySel',SO,PREF.sky)}</label><label><span>${T('quality')}</span>${sel('qSel',QO,PREF.quality)}</label><label><span>${T('motion')}</span><input type="checkbox" id="motC" ${PREF.motion==='reduced'?'checked':''}></label><label><span>${T('musicT')}</span><input type="checkbox" id="musC" ${PREF.music?'checked':''}></label>
@@ -1434,10 +1434,20 @@ const HUD={depthT:0,ray:new THREE.Raycaster(),plane:new THREE.Plane(new THREE.Ve
   $('#cams').onclick=e=>{const b=e.target.closest('button');if(b)DIRECTOR.setMode(b.dataset.cam)};$('#fchips').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.chip=b.dataset.c;this.chips();this.feed()};
   $('#feed').onclick=e=>{const it=e.target.closest('.it');if(!it)return;const t=+it.dataset.t;if(!t)return;if(!REPLAY.on)REPLAY.enter();if(REPLAY.on){REPLAY.seek(t-3000);REPLAY.playing=true;this.replay(true)}};
   $('#sndB').onclick=()=>{AUDIO.toggle();this.snd()};{const ax=$('#auxPan'),axB=$('#auxB'),setAux=m=>{ax.classList.toggle('min',m);axB.setAttribute('aria-expanded',String(!m))};setAux(!!ls.get('ek_bf_aux_min',false));axB.onclick=()=>{const m=!ax.classList.contains('min');setAux(m);ls.set('ek_bf_aux_min',m)}}$('#fsB').onclick=()=>{const b=$('#bf');if(document.fullscreenElement){document.exitFullscreen()}else if(b.requestFullscreen){b.requestFullscreen().catch(()=>b.classList.toggle('fs'))}else b.classList.toggle('fs');setTimeout(()=>WORLD.resize(),300)};
-  $('#helpB').onclick=()=>{const i=$('#intro');i.hidden=!i.hidden};$('#intelX').onclick=()=>{$('#intel').hidden=true};$('#intB').onclick=()=>{if(!VIEW.round)return;if(Date.now()-(S.intelT||0)<12000){$('#intel').hidden=false;return}DIRECTOR.scenario('intel')};$('#setB').onclick=()=>{const s=$('#settings');s.hidden=!s.hidden;$('#setB').classList.toggle('on',!s.hidden)};$('#layB').onclick=()=>{$('#settings').hidden=false;$('#setB').classList.add('on');const h=[...$('#settings').querySelectorAll('h5')].pop();h&&h.scrollIntoView({block:'nearest'})};
+  $('#helpB').onclick=()=>{const i=$('#intro');i.hidden=!i.hidden};$('#intelX').onclick=()=>{$('#intel').hidden=true;$('#intel').classList.remove('ask')};$('#intB').onclick=()=>{if(!VIEW.round)return;$('#intel').classList.add('ask');if(Date.now()-(S.intelT||0)<12000){$('#intel').hidden=false;return}DIRECTOR.scenario('intel')};$('#setB').onclick=()=>{const s=$('#settings');s.hidden=!s.hidden;$('#setB').classList.toggle('on',!s.hidden)};$('#layB').onclick=()=>{$('#settings').hidden=false;$('#setB').classList.add('on');const h=[...$('#settings').querySelectorAll('h5')].pop();h&&h.scrollIntoView({block:'nearest'})};
   $('#rpB').onclick=()=>{if(REPLAY.on)REPLAY.exit();else REPLAY.enter()};$('#rpExit').onclick=()=>REPLAY.exit();$('#rpPlay').onclick=()=>{REPLAY.playing=!REPLAY.playing;this.replay(true)};$('#rpSpd').onclick=()=>{REPLAY.speed=REPLAY.speed>=8?1:REPLAY.speed*2;this.replay(true)};
   $('#rpPos').oninput=e=>{const sp=REC.span();if(!sp)return;REPLAY.seek(sp[0]+(sp[1]-sp[0])*(+e.target.value/1000))};
-  $('#tabs2').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#bf').dataset.tab=b.dataset.tab;$('#tabs2').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
+  /* phone panels fold away, each one on its own, and the choice stays on this device (Omid Dabbaghchi Mokri) */
+  {const bf=$('#bf'),lowB=$('#lowB'),uiB=$('#uiB'),tp=$('#topPan'),lq=[...document.querySelectorAll('.liq')],ph=()=>innerWidth<=760,
+   setLow=m=>{bf.classList.toggle('lowmin',m);lowB.textContent=m?'▴':'▾';lowB.setAttribute('aria-expanded',String(!m));lowB.setAttribute('aria-label',T(m?'uiOpen':'uiFold'))},
+   setClean=m=>{bf.classList.toggle('clean',m);uiB.classList.toggle('on',m);uiB.setAttribute('aria-pressed',String(m));uiB.setAttribute('aria-label',T('uiClean'));uiB.title=T('uiClean')},
+   setTop=m=>tp.classList.toggle('min',m),setLq=m=>lq.forEach(x=>x.classList.toggle('min',m));
+   setLow(!!ls.get('ek_bf_low_min',false));setClean(!!ls.get('ek_bf_clean',false));setTop(!!ls.get('ek_bf_top_min',false));setLq(!!ls.get('ek_bf_liq_min',false));
+   $('#tabs2').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b===lowB){const m=!bf.classList.contains('lowmin');setLow(m);ls.set('ek_bf_low_min',m);return}
+    bf.dataset.tab=b.dataset.tab;$('#tabs2').querySelectorAll('button[data-tab]').forEach(x=>x.classList.toggle('on',x===b));if(bf.classList.contains('lowmin')){setLow(false);ls.set('ek_bf_low_min',false)}};
+   uiB.onclick=()=>{const m=!bf.classList.contains('clean');setClean(m);ls.set('ek_bf_clean',m)};
+   tp.addEventListener('click',()=>{if(!ph())return;if(bf.classList.contains('clean')){setClean(false);ls.set('ek_bf_clean',false);return}const m=!tp.classList.contains('min');setTop(m);ls.set('ek_bf_top_min',m)});
+   lq.forEach(x=>x.addEventListener('click',()=>{if(!ph())return;const m=!x.classList.contains('min');setLq(m);ls.set('ek_bf_liq_min',m)}))}
   document.addEventListener('fullscreenchange',()=>setTimeout(()=>WORLD.resize(),200));
   addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;const k=e.key.toLowerCase();const cams=['orbit','follow','cine','tactical','naval','space'];if('123456'.includes(e.key)&&e.key)DIRECTOR.setMode(cams[+e.key-1]);else if(k==='i')$('#intB').click();else if(k==='m'){AUDIO.toggle();this.snd()}else if(k==='f')$('#fsB').click();else if(k==='r')$('#rpB').click();else if(k===' '&&REPLAY.on){e.preventDefault();$('#rpPlay').click()}else if(k==='escape'){$('#settings').hidden=true;$('#setB').classList.remove('on')}});
   this.layers()}};
@@ -1447,8 +1457,8 @@ function boot4(){try{$('#bf').classList.toggle('soft',!!(S.gpu&&S.gpu.soft));con
 /* phones (760 px and narrower): the camera row sits under the control row, however many lines the controls take, and the
    opening guide sits under both and closes with a tap, so nothing covers the price card, the buttons or the liquidity boxes (Omid Dabbaghchi Mokri) */
 function phoneLayout(){const q=s=>document.querySelector(s),c=q('.ctl'),m=q('#cams'),i=q('#intro');if(!c||!m)return;
- const f=()=>{const ph=innerWidth<=760;m.style.top=ph?(c.offsetTop+c.offsetHeight+6)+'px':'';if(i){i.style.top=ph?(m.offsetTop+m.offsetHeight+8)+'px':'';i.style.transform=ph?'translateX(-50%)':''}};
- f();addEventListener('resize',f);if(window.ResizeObserver)new ResizeObserver(f).observe(c);if(i)i.addEventListener('click',()=>{if(innerWidth<=760)i.hidden=true})}
+ const tp=q('#topPan'),f=()=>{const ph=innerWidth<=760;c.style.top=ph&&tp?(tp.offsetTop+tp.offsetHeight+6)+'px':'';m.style.top=ph?(c.offsetTop+c.offsetHeight+6)+'px':'';if(i){i.style.top=ph?(m.offsetTop+m.offsetHeight+8)+'px':'';i.style.transform=ph?'translateX(-50%)':''}};
+ f();addEventListener('resize',f);if(window.ResizeObserver){const ro=new ResizeObserver(f);ro.observe(c);if(tp)ro.observe(tp)}if(i)i.addEventListener('click',()=>{if(innerWidth<=760)i.hidden=true})}
 function boot(){const ld=(p,txt)=>{$('#ldP').textContent=p+'%';$('#ldB').style.width=p+'%';void txt};HUD.bind();
  if(hasGL()){try{ld(10);WORLD.init();ld(40);ARMY.init();ld(65);FX.init();if(window.GFX4)try{GFX4.boot()}catch(e){console.error(e)}if(window.GFX6)try{GFX6.boot()}catch(e){console.error(e)}if(window.NAV)try{NAV.bake();ARMY.navInit()}catch(e){console.error(e)}boot4();ld(85);DIRECTOR.init();WORLD.setQuality(PREF.quality==='auto'?WORLD.q0:PREF.quality);HUD.layers();requestAnimationFrame(loop);ld(100)}catch(e){console.error(e);R3=false;$('#nogl').hidden=false}}else $('#nogl').hidden=false;
  setTimeout(()=>{$('#loading').hidden=true},300);setTimeout(()=>{$('#intro').hidden=true},9000);try{phoneLayout()}catch(e){console.error(e)}
