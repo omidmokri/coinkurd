@@ -1,5 +1,6 @@
 """
 Coin_Kurd / Entekhab Telegram bot — runs inside GitHub Actions (no server).
+Author: Omid Dabbaghchi Mokri.
 
 Brings every section of entekhab.net into Telegram (market, brain, coin cards,
 scanner, score, news, narratives, calendar, AI council, derivatives, lab,
@@ -861,7 +862,8 @@ def _render(s, uid, key, page=0):
             wa = lambda k, tab: {"text": t(k, lang), "web_app": {"url": D.SITE + "/safety/?tab=" + tab}}
             kb["inline_keyboard"][0:0] = [[wa("b_sc_url", "url"), wa("b_sc_tok", "tok")],
                                           [wa("b_sc_addr", "addr"), wa("b_sc_text", "text")],
-                                          [wa("b_sc_file", "file")]]
+                                          [wa("b_sc_file", "file"),   # + the firewall of the apps (Omid Dabbaghchi Mokri, 2026-12-22)
+                                           {"text": t("b_sc_fw", lang), "web_app": {"url": D.SITE + "/safety/#fw"}}]]
         if key == "pages":                              # one Web App button per page, above the standard navigation
             kb["inline_keyboard"][0:0] = PGB.open_rows(lang)
         if key == "world":                              # the page with its post studio inside Telegram, and in the browser

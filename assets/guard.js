@@ -8,6 +8,7 @@ const API = 'https://guard.77-216-236-152.sslip.io/guard/';
 Object.assign(I.fa, {
   phApp: '🛡 <b>محافظ گوشی (آنتی‌ویروس)</b>: برنامه‌ها و فایل‌های گوشی را حتی وقتی اپ بسته است بررسی می‌کند؛ فقط اثر انگشت فایل‌ها فرستاده می‌شود.', phOpen: 'باز کردن محافظ گوشی',
   phWeb: '🛡 <b>آنتی‌ویروس گوشی</b> در اپ اندروید انتخاب: برنامه‌ها و فایل‌های گوشی را حتی وقتی اپ بسته است بررسی می‌کند.', phGet: 'دریافت اپ اندروید',
+  fwH: '🧱 فایروال: قطع اینترنت برنامه‌ها و سایت‌ها', fwA: '<b>اندروید</b>: در اپ انتخاب (نسخهٔ ۱.۲.۰ به بعد) اینترنت هر برنامه‌ای را که انتخاب کنید قطع می‌کند، بدون روت، با یک VPN محلی روی خود گوشی.', fwW: '<b>ویندوز</b>: برنامهٔ انتخاب (نسخهٔ ۱.۱.۰ به بعد) اینترنت هر برنامه را در فایروال خود ویندوز قطع می‌کند و فایل‌ها را هم با اثر انگشت بررسی می‌کند (منوی آیکون کنار ساعت).', fwE: '<b>مرورگر</b>: در افزونهٔ انتخاب (نسخهٔ ۱.۱۰.۰ به بعد) سایت‌هایی را که خودتان مسدود می‌کنید دیگر در آن مرورگر باز نمی‌شوند.', fwNote: 'یک سایت نمی‌تواند خودش فایروال گوشی یا رایانهٔ شما باشد؛ این کار فقط از برنامه‌ها برمی‌آید و هر تغییر با اجازهٔ خود شماست.', fwOpenA: 'باز کردن فایروال', fwGetA: 'اپ اندروید', fwGetW: 'برنامهٔ ویندوز', fwGetE: 'افزونهٔ مرورگر',
   gH1: 'بررسی <em>کلاهبرداری و امنیت</em> کریپتو', gLead: 'پیش از کلیک، واریز یا وصل کردن کیف پول، لینک، توکن، آدرس، پیام یا فایل را اینجا بررسی کنید. رایگان و بدون ثبت‌نام.',
   tUrl: 'لینک و سایت', tTok: 'توکن', tAddr: 'آدرس کیف پول', tText: 'پیام یا عکس', tFile: 'فایل', go: 'بررسی کن',
   phUrl: 'لینک یا نام سایت، مثلاً example.com', phAddr: 'آدرس کیف پول (0x… ، T… ، bc1…)', phText: 'متن پیام را اینجا بچسبانید…', pick: 'انتخاب عکس', pickF: 'انتخاب فایل (تا ۲۵ مگابایت)', drop: 'یا فایل را اینجا بکشید',
@@ -34,6 +35,7 @@ Object.assign(I.fa, {
 Object.assign(I.ckb, {
   phApp: '🛡 <b>پارێزەری مۆبایل (دژەڤایرۆس)</b>: بەرنامە و فایلەکانی مۆبایل دەپشکنێت تەنانەت کاتێک ئەپەکە داخراوە؛ تەنها پەنجەمۆری فایلەکان دەنێردرێت.', phOpen: 'کردنەوەی پارێزەری مۆبایل',
   phWeb: '🛡 <b>دژەڤایرۆسی مۆبایل</b> لە ئەپی ئەندرۆیدی ئینتیخاب: بەرنامە و فایلەکانی مۆبایل دەپشکنێت تەنانەت کاتێک ئەپەکە داخراوە.', phGet: 'وەرگرتنی ئەپی ئەندرۆید',
+  fwH: '🧱 فایەروۆڵ: بڕینی ئینتەرنێتی بەرنامە و ماڵپەڕەکان', fwA: '<b>ئەندرۆید</b>: لە ئەپی ئینتیخاب (وەشانی ١.٢.٠ بەولاوە) ئینتەرنێتی هەر بەرنامەیەک کە هەڵیبژێریت دەبڕێت، بێ ڕووت، بە VPNێکی ناوخۆیی لەسەر خودی مۆبایلەکە.', fwW: '<b>ویندۆز</b>: بەرنامەی ئینتیخاب (وەشانی ١.١.٠ بەولاوە) ئینتەرنێتی هەر بەرنامەیەک لە فایەروۆڵی خودی ویندۆزدا دەبڕێت و فایلەکانیش بە پەنجەمۆر دەپشکنێت (مێنیوی ئایکۆنی تەنیشت کاتژمێر).', fwE: '<b>وێبگەڕ</b>: لە پێوەکراوی ئینتیخاب (وەشانی ١.١٠.٠ بەولاوە) ئەو ماڵپەڕانەی خۆت دایاندەخەیت لەو وێبگەڕەدا ناکرێنەوە.', fwNote: 'ماڵپەڕێک ناتوانێت خۆی فایەروۆڵی مۆبایل یان کۆمپیوتەرەکەت بێت؛ ئەمە تەنها لە بەرنامەکانەوە دەکرێت و هەر گۆڕانکارییەک بە ڕێگەی خۆتە.', fwOpenA: 'کردنەوەی فایەروۆڵ', fwGetA: 'ئەپی ئەندرۆید', fwGetW: 'بەرنامەی ویندۆز', fwGetE: 'پێوەکراوی وێبگەڕ',
   gH1: 'پشکنینی <em>فێڵ و ئاسایش</em>ی کریپتۆ', gLead: 'پێش کلیک، ناردن یان بەستنی جزدان، لینک، تۆکن، ناونیشان، نامە یان فایل لێرە بپشکنە. بێبەرامبەر و بێ تۆمارکردن.',
   tUrl: 'لینک و ماڵپەڕ', tTok: 'تۆکن', tAddr: 'ناونیشانی جزدان', tText: 'نامە یان وێنە', tFile: 'فایل', go: 'بپشکنە',
   phUrl: 'لینک یان ناوی ماڵپەڕ، بۆ نموونە example.com', phAddr: 'ناونیشانی جزدان (0x… ، T… ، bc1…)', phText: 'دەقی نامەکە لێرە دابنێ…', pick: 'هەڵبژاردنی وێنە', pickF: 'هەڵبژاردنی فایل (تا ٢٥ مێگابایت)', drop: 'یان فایلەکە بۆ ئێرە ڕابکێشە',
@@ -60,6 +62,7 @@ Object.assign(I.ckb, {
 Object.assign(I.en, {
   phApp: '🛡 <b>Phone guard (antivirus)</b>: checks the apps and files on this phone even when the app is closed; only fingerprints are sent.', phOpen: 'Open the phone guard',
   phWeb: '🛡 <b>Phone antivirus</b> in the Entekhab Android app: checks the apps and files on your phone even when the app is closed.', phGet: 'Get the Android app',
+  fwH: '🧱 Firewall: cut the internet of apps and sites', fwA: '<b>Android</b>: the Entekhab app (version 1.2.0 and later) cuts the internet of any app you choose, without root, with a local VPN on the phone itself.', fwW: '<b>Windows</b>: the Entekhab program (version 1.1.0 and later) cuts any program\'s internet in Windows\' own firewall and checks files by their fingerprint (tray icon menu).', fwE: '<b>Browser</b>: in the Entekhab extension (version 1.10.0 and later) the sites you block yourself no longer open in that browser.', fwNote: 'A website cannot be your phone\'s or computer\'s firewall by itself; only the apps can do this, and every change waits for your own consent.', fwOpenA: 'Open the firewall', fwGetA: 'Android app', fwGetW: 'Windows program', fwGetE: 'Browser extension',
   gH1: 'Crypto <em>scam &amp; safety</em> check', gLead: 'Before you click, send or connect a wallet, check the link, token, address, message or file here. Free, no sign-up.',
   tUrl: 'Link or site', tTok: 'Token', tAddr: 'Wallet address', tText: 'Message or photo', tFile: 'File', go: 'Check',
   phUrl: 'A link or site name, e.g. example.com', phAddr: 'Wallet address (0x… , T… , bc1…)', phText: 'Paste the message here…', pick: 'Choose a photo', pickF: 'Choose a file (up to 25 MB)', drop: 'or drop the file here',
@@ -103,6 +106,7 @@ const css = `.gd-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:4px;background
 .gd-do{margin-top:14px;background:rgba(var(--c),.08);border:1px solid rgba(var(--c),.28);border-radius:12px;padding:12px 14px}.gd-do h4{margin:0 0 4px;font-size:.9rem}.gd-do p{margin:0;font-size:.85rem;line-height:1.9}
 .gd-ai{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.84rem;line-height:1.9}.gd-ai ul{margin:4px 0 0;padding-inline-start:18px}
 .gd-src{font-size:.72rem;color:var(--mute);margin-top:10px}
+.gd-fw ul{list-style:none;margin:10px 0 0;padding:0}.gd-fw li{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}.gd-fw li p{flex:1 1 240px;margin:0;font-size:.86rem;line-height:1.9}.gd-fw h3{margin:0;font-size:1rem}
 .gd-phone{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-color:rgba(247,147,26,.45)}.gd-phone p{flex:1 1 240px;margin:0;font-size:.88rem;line-height:1.9}`;
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -120,6 +124,11 @@ if (inApp || onAndroid) {
   ph.innerHTML = `<p data-t="${inApp ? 'phApp' : 'phWeb'}"></p><a class="btn p" href="${inApp ? '/app/guard/' : '/app/'}" data-t="${inApp ? 'phOpen' : 'phGet'}"></a>`;
   bar.before(ph);
 }
+/* firewall in every app (owner 2026-12-22, Omid Dabbaghchi Mokri): where each one lives; a site cannot firewall a device */
+const appV = (/EntekhabApp\/(\d+)\.(\d+)/.exec(UAg) || []).slice(1).map(Number), fwInApp = inApp && (appV[0] > 1 || (appV[0] === 1 && appV[1] >= 2));
+const fw = document.createElement('section'); fw.className = 'card gd-fw'; fw.id = 'fw';
+fw.innerHTML = `<h3 data-t="fwH"></h3><ul><li><p data-t="fwA"></p><a class="btn${onAndroid ? ' p' : ''}" href="${fwInApp ? '/app/firewall/' : '/app/'}" data-t="${fwInApp ? 'fwOpenA' : 'fwGetA'}"></a></li>` +
+  `<li><p data-t="fwW"></p><a class="btn" href="/app/" data-t="fwGetW"></a></li><li><p data-t="fwE"></p><a class="btn" href="/extension/" data-t="fwGetE"></a></li></ul><p class="gd-src" data-t="fwNote"></p>`;
 const mk = (k, html) => { const s = document.createElement('section'); s.className = 'card gd-pane'; s.dataset.k = k; s.innerHTML = html; return s; };
 const P = {
   url: mk('url', `<form class="gd-in"><input id="gdU" autocomplete="off" spellcheck="false" inputmode="url" dir="ltr"><button class="btn p" data-t="go"></button></form><p class="gd-note" data-t="keep"></p><div class="gd-out"></div>`),
@@ -129,9 +138,9 @@ const P = {
 };
 tok.classList.add('gd-pane'); tok.dataset.k = 'tok';
 const honest = tok.nextElementSibling; if (honest && honest.querySelector('.honest')) { honest.classList.add('gd-pane'); honest.dataset.k = 'tok'; }
-tok.before(P.url); (honest && honest.dataset.k === 'tok' ? honest : tok).after(P.addr); P.addr.after(P.text); P.text.after(P.file);
+tok.before(P.url); (honest && honest.dataset.k === 'tok' ? honest : tok).after(P.addr); P.addr.after(P.text); P.text.after(P.file); P.file.after(fw);
 const ph = () => { $('#gdU').placeholder = T('phUrl'); $('#gdA').placeholder = T('phAddr'); $('#gdT').placeholder = T('phText'); };
-const mine = () => { document.querySelectorAll('.gd-tabs [data-t],.gd-pane [data-t],.hero [data-t],.gd-phone [data-t]').forEach(e => { const v = T(e.dataset.t); if (v !== undefined) e.innerHTML = v; }); ph(); for (const k in last) if (last[k]) show(k, last[k]); };
+const mine = () => { document.querySelectorAll('.gd-tabs [data-t],.gd-pane [data-t],.hero [data-t],.gd-phone [data-t],.gd-fw [data-t]').forEach(e => { const v = T(e.dataset.t); if (v !== undefined) e.innerHTML = v; }); ph(); for (const k in last) if (last[k]) show(k, last[k]); };
 function tab(k) {
   document.querySelectorAll('.gd-tabs button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
   document.querySelectorAll('.gd-pane').forEach(p => { p.hidden = p.dataset.k !== k; });
