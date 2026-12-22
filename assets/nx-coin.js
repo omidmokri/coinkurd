@@ -189,6 +189,7 @@
     }
     function step(now) {
       raf = 0; if (!alive) return;
+      if (window.ekRest && !drag) { running = false; return; }   /* phone at rest: the coin holds still (assets/chrome.js, Omid Dabbaghchi Mokri) */
       var gap = now - last, dt = Math.min(.05, gap / 1000 || .016); last = now;
       /* a device that cannot keep ~22 frames a second first gets a lighter picture, then the still coin */
       if (wstage < 3 && gap < 400 && !window.NX_FORCE_GL) {
@@ -233,6 +234,7 @@
     hit.addEventListener('pointerup', up); hit.addEventListener('pointercancel', up);
     cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); alive = false; halt(); if (o.onlost) o.onlost(); });
     document.addEventListener('visibilitychange', function () { if (document.hidden) halt(); else kick(); });
+    document.addEventListener('ek:wake', kick);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) kick(); else halt(); }).observe(cv);
     window.addEventListener('resize', function () { dirty = true; if (!running && ready && alive && !paused) { draw(performance.now()); } });
 

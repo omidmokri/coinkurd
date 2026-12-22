@@ -1,3 +1,4 @@
+// Author: Omid Dabbaghchi Mokri
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -249,6 +250,7 @@ namespace Entekhab
             // the person is on to their own browser, where their wallet lives.
             menu.Items.Add(S.Get("inBrowser"), null, (o, e) => OpenExternal(web.CoreWebView2?.Source ?? Site));
             menu.Items.Add(new ToolStripSeparator());
+            menu.Items.Add(S.Get("secMenu"), null, (o, e) => OpenSecurity());   // firewall + file check (Omid Dabbaghchi Mokri)
             menu.Items.Add(S.Get("update"), null, async (o, e) => await CheckUpdate(true));
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(S.Get("exit"), null, (o, e) => Close());
@@ -260,6 +262,13 @@ namespace Entekhab
             tray.Visible = true;
             tray.MouseClick -= TrayClick; tray.MouseClick += TrayClick;
             tray.BalloonTipClicked -= BalloonClick; tray.BalloonTipClicked += BalloonClick;
+        }
+
+        SecurityForm sec;
+        void OpenSecurity()
+        {
+            if (sec == null || sec.IsDisposed) { sec = new SecurityForm(); sec.Show(); }
+            else { if (sec.WindowState == FormWindowState.Minimized) sec.WindowState = FormWindowState.Normal; sec.Activate(); }
         }
 
         void TrayClick(object o, MouseEventArgs e) { if (e.Button == MouseButtons.Left) BringBack(); }

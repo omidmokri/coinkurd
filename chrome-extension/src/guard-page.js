@@ -7,6 +7,14 @@ const TX = {
   en: ['This site is on scam lists', 'This address is on public lists of crypto phishing and scam sites. Such sites usually steal recovery phrases or empty a wallet with a single signature.', 'Back to safety', 'I understand, open it anyway', 'Source: MetaMask, ScamSniffer, Phishing.Database and OpenPhish. The sites you open are not sent anywhere.', 'ltr'],
 };
 const url = decodeURIComponent(location.hash.slice(1)); let host = ''; try { const u = new URL(url); if (!/^https?:$/.test(u.protocol)) throw 0; host = u.hostname.replace(/^www\./, ''); } catch (e) { }
+/* the reader's own block list (site firewall): another title, no "open anyway" (Omid Dabbaghchi Mokri) */
+const MINE = location.search === '?b';
+const TB = {
+  fa: ['این سایت را خودتان مسدود کرده‌اید', 'این نشانی در فهرست سایت‌های مسدود افزونهٔ انتخاب است. برای باز کردن دوباره، آن را در تنظیمات افزونه از فهرست بردارید.', 'برای این سایت فهرست خودتان، نه فهرست‌های عمومی، استفاده شده است.'],
+  ckb: ['خۆت ئەم ماڵپەڕەت داخستووە', 'ئەم ناونیشانە لە لیستی ماڵپەڕە داخراوەکانی پێوەکراوی ئینتیخابدایە. بۆ کردنەوەی دووبارە، لە ڕێکخستنەکانی پێوەکراوەکەدا لە لیستەکە لایبە.', 'بۆ ئەم ماڵپەڕە لیستی خۆت بەکارهاتووە، نەک لیستە گشتییەکان.'],
+  ar: ['لقد حظرتَ هذا الموقع بنفسك', 'هذا العنوان في قائمة المواقع المحظورة في إضافة انتخاب. لفتحه مجددًا، أزِله من القائمة في إعدادات الإضافة.', 'استُخدمت قائمتك أنت لهذا الموقع، لا القوائم العامة.'],
+  en: ['You blocked this site', 'This address is on the Entekhab extension\'s list of blocked sites. To open it again, remove it from the list in the extension\'s settings.', 'Your own list was used for this site, not the public lists.'],
+};
 chrome.storage.local.get('lang').then(({ lang }) => {
   const t = TX[lang] || TX.fa, $ = id => document.getElementById(id);
   document.documentElement.lang = lang || 'fa'; document.documentElement.dir = t[5];
@@ -14,4 +22,5 @@ chrome.storage.local.get('lang').then(({ lang }) => {
   $('back').onclick = () => { history.back(); setTimeout(() => location.replace('https://entekhab.net/safety/'), 400); };
   $('go').onclick = () => { if (!host) return; chrome.runtime.sendMessage({ guard: 'allow', host }, () => location.replace(url)); };
   if (!host) $('go').hidden = true;
+  if (MINE) { const b = TB[lang] || TB.fa; $('h').textContent = b[0]; $('p').textContent = b[1]; $('s').textContent = b[2]; $('go').hidden = true; }
 });

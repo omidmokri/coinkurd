@@ -1,3 +1,4 @@
+// Author: Omid Dabbaghchi Mokri
 using System;
 using System.Diagnostics;
 using System.Net;
@@ -30,6 +31,12 @@ namespace Entekhab
         static int Main(string[] args)
         {
             string selftest = null, start = null;
+            // --fwtest report.json: the firewall and file-check test, run in CI on a real Windows machine (Omid Dabbaghchi Mokri)
+            if (args.Length == 2 && args[0] == "--fwtest")
+            {
+                ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12 | (SecurityProtocolType)12288;
+                return Sec.SelfTest(args[1]).GetAwaiter().GetResult();
+            }
             for (int i = 0; i < args.Length; i++)
             {
                 if (args[i] == "--selftest" && i + 1 < args.Length) selftest = args[++i];

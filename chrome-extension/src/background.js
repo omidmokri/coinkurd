@@ -176,9 +176,16 @@ async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new Text
 function gHas(p) { let lo = 0, hi = GP.length; while (lo < hi) { const m = (lo + hi) >> 1; if (GP[m] < p) lo = m + 1; else hi = m; } return lo < GP.length && GP[lo] === p; }
 async function guardNav(d) {
   if (d.frameId !== 0 || !/^https?:/.test(d.url)) return;
-  const { guardOn } = await chrome.storage.local.get('guardOn'); if (!guardOn) return;
+  const { guardOn, blockList = [] } = await chrome.storage.local.get(['guardOn', 'blockList']); if (!guardOn && !blockList.length) return;
   let host; try { host = new URL(d.url).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) { return; }
   if (host === 'entekhab.net' || host.endsWith('.entekhab.net')) return;
+  /* site firewall (owner 2026-12-22, Omid Dabbaghchi Mokri): the sites the reader blocked themselves, with their
+     subdomains, never open; the list stays in this browser and is changed only in the extension's settings */
+  if (blockList.length) {
+    const hp = host.split('.');
+    for (let i = 0; i < hp.length - 1; i++) if (blockList.includes(hp.slice(i).join('.'))) { chrome.tabs.update(d.tabId, { url: chrome.runtime.getURL('guard.html') + '?b#' + encodeURIComponent(d.url) }); return; }
+  }
+  if (!guardOn) return;
   const ses = chrome.storage.session ? await chrome.storage.session.get('gAllow') : {}; if ((ses.gAllow || []).includes(host)) return;
   if (!GP) await guardLoad(false); if (!GP || !GP.length) return;
   const parts = host.split('.'), cands = []; for (let i = 0; i < parts.length - 1; i++) cands.push(parts.slice(i).join('.'));

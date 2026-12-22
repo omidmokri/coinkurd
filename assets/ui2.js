@@ -47,7 +47,9 @@
     });
   }
   function lock(on) {
-    if (on && !de.classList.contains('ek-lock')) { var sb = w.innerWidth - de.clientWidth; de.style.setProperty('--u-sb', (sb > 0 ? sb : 0) + 'px'); }
+    /* the scrollbar's width goes on <html> only when it changed: a custom property on the root restyles the whole page,
+       which on a phone (no scrollbar, always 0) cost most of the menu's opening time (Omid Dabbaghchi Mokri, 2026-12-22) */
+    if (on && !de.classList.contains('ek-lock')) { var sb = w.innerWidth - de.clientWidth, v = (sb > 0 ? sb : 0) + 'px'; if (de.style.getPropertyValue('--u-sb') !== v && !(sb <= 0 && !de.style.getPropertyValue('--u-sb'))) de.style.setProperty('--u-sb', v); }
     de.classList.toggle('ek-lock', !!on);
   }
   function trap(box, e) {   /* browsers without `inert`: keep Tab inside the layer */
@@ -207,6 +209,8 @@
       var a = e.target.closest && e.target.closest('.ek-all'); if (!a) return;
       e.preventDefault(); e.stopPropagation(); openMenu(null, a);
     }, true);
+    /* «همه» tapped while the page was still loading (scripts/chrome.py keeps that tap): open the menu now */
+    if (B && w.__ekMW) { w.__ekMW = 0; var wa = B.querySelector('.ek-all'); if (wa) { wa.classList.remove('ek-wait'); setTimeout(function () { openMenu(null, wa); }, 0); } }
   }
 
 
@@ -483,7 +487,17 @@
     layout(); syncLang(); M._clearQ();
     activate(k || (DESK.matches ? firstK() : (H.querySelector('.ek-mi.on') ? firstK() : null)));
     M.classList.remove('closing'); void M.offsetWidth; M.classList.add('open');
-    lock(true); de.classList.add('ek-mopen'); setInert(M, true);
+    /* the menu is drawn first; the page under it is locked and taken out of keyboard/screen-reader reach just after the
+       first frame. Doing it in the same frame restyled every element of the page before the menu could show, about two
+       thirds of a second on a slow phone (Omid Dabbaghchi Mokri, 2026-12-22: «منو هم خیلی بد لود میشه») */
+    clearTimeout(M._inT);
+    (w.requestAnimationFrame || setTimeout)(function () {
+      M._inT = setTimeout(function () {
+        if (!M.classList.contains('open')) return;
+        lock(true); de.classList.add('ek-mopen');
+        M._inT = setTimeout(function () { if (M.classList.contains('open')) setInert(M, true); }, RM ? 0 : 360);
+      }, 0);
+    });
     var mb = H.querySelector('.ek-menu'); if (mb) mb.setAttribute('aria-expanded', 'true');
     try { history.pushState({ ek: 'menu' }, ''); } catch (e) { }
     setTimeout(function () {
@@ -493,7 +507,7 @@
   }
   function closeMenu(cb, fromHistory) {
     if (!M || !M.classList.contains('open')) { if (cb) cb(); return; }
-    M.classList.remove('open'); M.classList.add('closing');
+    clearTimeout(M._inT); M.classList.remove('open'); M.classList.add('closing');
     de.classList.remove('ek-mopen'); lock(d.getElementById('ekp') && d.getElementById('ekp').classList.contains('open')); setInert(M, false);
     setTimeout(function () { M.classList.remove('closing'); }, RM ? 0 : 440);
     var mb = H.querySelector('.ek-menu'); if (mb) mb.setAttribute('aria-expanded', 'false');

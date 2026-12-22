@@ -229,7 +229,7 @@
       if (first) { first = false; if (o.onready) o.onready(); }
     }
     function step(now) {
-      rafId = 0; if (!alive || paused || !visible) return;
+      rafId = 0; if (!alive || paused || !visible || w.ekRest) return;   /* w.ekRest: a phone at rest (assets/chrome.js, Omid Dabbaghchi Mokri) */
       if (Q.fps < 60 && now - lastDraw < 1000 / Q.fps - 4) { rafId = raf(step); return; }
       var gap = now - lastDraw, dt = Math.min(.1, gap / 1000 || .016); lastDraw = now;
       draw(now, dt);
@@ -261,6 +261,7 @@
       o.area.addEventListener('pointerleave', function () { pin = false; });
     }
     d.addEventListener('visibilitychange', function () { if (d.hidden) halt(); else kick(); });
+    d.addEventListener('ek:wake', kick);
     if ('IntersectionObserver' in w) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) kick(); else halt(); }).observe(cv);
     var rt = 0; w.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (layout() && tex && (RM || !rafId)) draw(performance.now(), .016); }, 120); });
     return {
@@ -295,6 +296,7 @@
     function put() { el.style.transform = 'translate(-50%,-50%) perspective(1400px) rotateX(' + (-st.tilt).toFixed(4) + 'rad) rotateY(' + (st.yaw + st.bias).toFixed(4) + 'rad)'; }
     function step(now) {
       rafId = 0; if (!alive) return;
+      if (w.ekRest && !drag) return;
       var dt = Math.min(.1, (now - last) / 1000 || .016); last = now;
       if (!drag) {
         if (st.facing) { var tgt = Math.round(st.yaw / TAU) * TAU; st.vel += ((tgt - st.yaw) * 14 - st.vel * 7) * Math.min(dt, .05); }
@@ -325,6 +327,7 @@
       hit.addEventListener('pointerup', up); hit.addEventListener('pointercancel', up);
     }
     d.addEventListener('visibilitychange', function () { if (d.hidden) halt(); else kick(); });
+    d.addEventListener('ek:wake', kick);
     if ('IntersectionObserver' in w) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) kick(); else halt(); }).observe(box);
     put(); kick();
     return {
