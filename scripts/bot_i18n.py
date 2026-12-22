@@ -1,4 +1,5 @@
 """UI strings for the Coin_Kurd / Entekhab Telegram bot (fa · ckb · kmr · ar · en)."""
+# Author: Omid Dabbaghchi Mokri
 
 from bot_ar import AR
 from bot_kmr import KMR
@@ -159,35 +160,35 @@ T = {
     },
     "apps_text": {
         "fa": ("📲 <b>اپلیکیشن‌های انتخاب</b>\nانتخاب روی هر صفحه‌ای — رایگان، بدون تبلیغ و بدون ردیابی:\n\n"
-               "🤖 <b>اندروید</b> — اپ سبک و امن، دانلود مستقیم (بدون گوگل‌پلی)\n"
+               "🤖 <b>اندروید</b> — اپ سبک و امن، دانلود مستقیم (بدون گوگل‌پلی)؛ با آنتی‌ویروس که برنامه‌ها و فایل‌های گوشی را حتی وقتی اپ بسته است بررسی می‌کند\n"
                "📱 <b>آیفون و آیپد</b> — از سافاری نصب می‌شود؛ تمام‌صفحه و همیشه به‌روز\n"
                "💻 <b>ویندوز ۶۴ بیتی</b> — برنامهٔ دسکتاپ با قیمت زندهٔ بیت‌کوین روی آیکون سینی\n"
                "🧩 <b>افزونهٔ مرورگر</b> — کروم، اج، بریو، اپرا و فایرفاکس؛ با محافظی که پیش از باز شدن سایت کلاهبرداری هشدار می‌دهد\n"
                "✈️ <b>همین ربات</b> — قیمت، هشدار و گزارش روزانه داخل تلگرام\n\n"
                "نصب هر کدام را از دکمه‌های زیر شروع کنید."),
         "ckb": ("📲 <b>ئەپەکانی ئینتیخاب</b>\nئینتیخاب لەسەر هەر شاشەیەک — بێبەرامبەر، بێ ڕیکلام و بێ شوێنکەوتن:\n\n"
-                "🤖 <b>ئەندرۆید</b> — ئەپێکی سووک و سەلامەت، داگرتنی ڕاستەوخۆ (بێ گووگڵ پلەی)\n"
+                "🤖 <b>ئەندرۆید</b> — ئەپێکی سووک و سەلامەت، داگرتنی ڕاستەوخۆ (بێ گووگڵ پلەی)؛ لەگەڵ دژەڤایرۆسێک کە ئەپ و فایلەکانی مۆبایل دەپشکنێت تەنانەت کاتێک ئەپەکە داخراوە\n"
                 "📱 <b>ئایفۆن و ئایپاد</b> — لە سافارییەوە دادەمەزرێت؛ پڕشاشە و هەمیشە نوێ\n"
                 "💻 <b>ویندۆزی ٦٤ بیت</b> — بەرنامەی دێسکتۆپ بە نرخی زیندووی بیتکۆین لەسەر ئایکۆنی سینی\n"
                 "🧩 <b>پێوەکراوی وێبگەڕ</b> — کرۆم، ئێج، بڕەیڤ، ئۆپێرا و فایەرفۆکس؛ لەگەڵ پارێزەرێک کە پێش کرانەوەی ماڵپەڕی فێڵ ئاگادارت دەکاتەوە\n"
                 "✈️ <b>هەر ئەم بۆتە</b> — نرخ، ئاگاداری و ڕاپۆرتی ڕۆژانە لە ناو تێلێگرامدا\n\n"
                 "دامەزراندنی هەر یەکێک لە دوگمەکانی خوارەوە دەست پێبکە."),
         "kmr": ("📲 <b>Sepanên Entekhab</b>\nEntekhab li ser her ekranê — belaş, bê reklam û bê şopandin:\n\n"
-                "🤖 <b>Android</b> — sepaneke sivik û ewle, daxistina rasterast (bê Google Play)\n"
+                "🤖 <b>Android</b> — sepaneke sivik û ewle, daxistina rasterast (bê Google Play), bi antîvîrûsekê ku sepan û pelên telefonê kontrol dike, heta dema ku sepan girtî be\n"
                 "📱 <b>iPhone û iPad</b> — ji Safariyê tê sazkirin; ekrana tijî û her dem nû\n"
                 "💻 <b>Windows 64-bit</b> — bernameya sermaseyê bi bihayê zindî yê bitcoinê li ser îkona tepsiyê\n"
                 "🧩 <b>Pêveka gerokê</b> — Chrome, Edge, Brave, Opera û Firefox, bi parêzvanekî ku berî vebûna malpera xapandinê hişyar dike\n"
                 "✈️ <b>Ev bot</b> — biha, hişyarî û rapora rojane di nav Telegramê de\n\n"
                 "Sazkirina her yekê ji bişkokên jêrîn dest pê bike."),
         "ar": ("📲 <b>تطبيقات انتخاب</b>\nانتخاب على كل شاشة — مجانًا، بلا إعلانات وبلا تتبّع:\n\n"
-               "🤖 <b>أندرويد</b> — تطبيق خفيف وآمن، تنزيل مباشر (دون Google Play)\n"
+               "🤖 <b>أندرويد</b> — تطبيق خفيف وآمن، تنزيل مباشر (دون Google Play)، مع مضاد فيروسات يفحص تطبيقات الهاتف وملفاته حتى والتطبيق مغلق\n"
                "📱 <b>آيفون وآيباد</b> — يُثبَّت من Safari؛ بملء الشاشة ومحدَّث دائمًا\n"
                "💻 <b>ويندوز 64 بت</b> — برنامج سطح مكتب مع سعر البيتكوين المباشر على أيقونة شريط المهام\n"
                "🧩 <b>إضافة المتصفح</b> — كروم وإيدج وبريف وأوبرا وفايرفوكس، مع حارس ينبّهك قبل فتح موقع احتيالي\n"
                "✈️ <b>هذا البوت</b> — الأسعار والتنبيهات والتقرير اليومي داخل تيليجرام\n\n"
                "ابدأ تثبيت أيٍّ منها من الأزرار أدناه."),
         "en": ("📲 <b>The Entekhab apps</b>\nEntekhab on every screen — free, no ads, no tracking:\n\n"
-               "🤖 <b>Android</b> — a light, locked-down app, direct download (no Google Play)\n"
+               "🤖 <b>Android</b> — a light, locked-down app, direct download (no Google Play), with an antivirus that checks the phone's apps and files even while the app is closed\n"
                "📱 <b>iPhone & iPad</b> — installs from Safari; full screen and always up to date\n"
                "💻 <b>Windows 64-bit</b> — a desktop app with the live bitcoin price on its tray icon\n"
                "🧩 <b>Browser extension</b> — Chrome, Edge, Brave, Opera and Firefox, with a guard that warns before a scam site opens\n"

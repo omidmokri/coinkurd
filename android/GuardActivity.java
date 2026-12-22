@@ -72,6 +72,9 @@ public class GuardActivity extends Activity {
 
         text(s("title"), 22, INK, true);
         text(s("intro"), 14, MUTE, false);
+        button(s("fw_open"), false, new View.OnClickListener() {   // the firewall's own screen (Omid Dabbaghchi Mokri)
+            @Override public void onClick(View v) { open(new Intent(GuardActivity.this, FwActivity.class)); }
+        });
         gap(10);
         text(on ? "● " + s("on") : "○ " + s("off"), 16, on ? GREEN : MUTE, true);
         button(on ? s("turn_off") : s("turn_on"), !on, new View.OnClickListener() {

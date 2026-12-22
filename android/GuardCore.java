@@ -118,6 +118,26 @@ final class GuardCore {
         t("ch", "محافظ گوشی", "پارێزەری مۆبایل", "Phone guard");
         t("sources", "منبع: MalwareBazaar (abuse.ch) و VirusTotal", "سەرچاوە: MalwareBazaar (abuse.ch) و VirusTotal", "Sources: MalwareBazaar (abuse.ch) and VirusTotal");
         t("no_net", "اینترنت در دسترس نبود؛ بررسی بعدی دوباره امتحان می‌کند.", "ئینتەرنێت نەبوو؛ پشکنینی داهاتوو دووبارە هەوڵ دەداتەوە.", "No internet; the next check will try again.");
+        // firewall (FwActivity, FwVpn) — Omid Dabbaghchi Mokri
+        t("fw_title", "فایروال برنامه‌ها", "فایەروۆڵی بەرنامەکان", "App firewall");
+        t("fw_intro", "اینترنت هر برنامه‌ای را که انتخاب کنید قطع می‌کند، بدون روت. اندروید این کار را با یک VPN محلی روی خود گوشی انجام می‌دهد: فقط برنامه‌های قطع‌شده به آن وصل می‌شوند و بستهٔ آن‌ها جایی فرستاده نمی‌شود؛ ترافیک بقیهٔ برنامه‌ها از این اپ نمی‌گذرد و چیزی ثبت نمی‌شود.",
+                "ئینتەرنێتی هەر بەرنامەیەک کە هەڵیبژێریت دەبڕێت، بێ ڕووت. ئەندرۆید ئەمە بە VPNێکی ناوخۆیی لەسەر خودی مۆبایلەکە دەکات: تەنها بەرنامە بڕاوەکان پێیەوە دەبەسترێن و پاکێتەکانیان بۆ هیچ شوێنێک نانێردرێن؛ هاتوچۆی بەرنامەکانی تر بەم ئەپەدا تێناپەڕێت و هیچ شتێک تۆمار ناکرێت.",
+                "Cuts the internet of any app you choose, without root. Android does this with a local VPN on the phone itself: only the cut apps are routed into it and their packets go nowhere; other apps' traffic never passes through this app and nothing is logged.");
+        t("fw_on", "فایروال روشن است", "فایەروۆڵ چالاکە", "Firewall is on");
+        t("fw_on_none", "فایروال روشن است؛ هنوز برنامه‌ای قطع نشده", "فایەروۆڵ چالاکە؛ هێشتا هیچ بەرنامەیەک نەبڕاوە", "Firewall is on; no app is cut yet");
+        t("fw_off", "فایروال خاموش است", "فایەروۆڵ ناچالاکە", "Firewall is off");
+        t("fw_revoked", "فایروال خاموش شد (از تنظیمات اندروید یا با روشن شدن VPN دیگری)", "فایەروۆڵ ناچالاک بوو (لە ڕێکخستنەکانی ئەندرۆیدەوە یان بە چالاکبوونی VPNێکی تر)", "The firewall was turned off (in Android's settings, or another VPN started)");
+        t("fw_turn_on", "روشن کردن فایروال", "چالاککردنی فایەروۆڵ", "Turn the firewall on");
+        t("fw_turn_off", "خاموش کردن فایروال", "ناچالاککردنی فایەروۆڵ", "Turn the firewall off");
+        t("fw_blocked_n", "برنامه قطع است", "بەرنامە بڕاوە", "apps cut");
+        t("fw_vpn_note", "اندروید فقط یک VPN را هم‌زمان روشن نگه می‌دارد: اگر فیلترشکن یا VPN دیگری روشن است، روشن کردن فایروال آن را قطع می‌کند.",
+                "ئەندرۆید تەنها یەک VPN لە یەک کاتدا چالاک دەهێڵێتەوە: ئەگەر فلتەرشکێن یان VPNێکی تر چالاکە، چالاککردنی فایەروۆڵ ئەوە دەبڕێت.",
+                "Android keeps only one VPN on at a time: if a filter-breaker or another VPN is on, turning the firewall on stops it.");
+        t("fw_search", "جستجوی برنامه", "گەڕان بۆ بەرنامە", "Search apps");
+        t("fw_system", "برنامه‌های سیستمی را هم نشان بده", "بەرنامەکانی سیستەمیش پیشان بدە", "Show system apps too");
+        t("fw_cut", "اینترنت قطع", "ئینتەرنێت بڕاوە", "Internet cut");
+        t("fw_free", "اینترنت آزاد", "ئینتەرنێت ئازاد", "Internet allowed");
+        t("fw_open", "فایروال برنامه‌ها (قطع اینترنت هر برنامه)", "فایەروۆڵی بەرنامەکان (بڕینی ئینتەرنێتی هەر بەرنامەیەک)", "App firewall (cut any app's internet)");
     }
 
     static String s(String key, String lang) {

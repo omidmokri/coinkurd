@@ -1,4 +1,5 @@
 /* entekhab.net — «نبرد من» kit (three.js r128; loaded after gfx4.js and before battle.js)
+   Author: Omid Dabbaghchi Mokri.
    Infantry: one detailed soldier (rifleman, machine-gunner, anti-tank gunner, squad leader) posed per soldier on the CPU
    (two-bone arm IK, smooth blending between stances) and drawn instanced.
    Theatre: a northern coast and sea, a destroyer, a frigate and a submarine per army, harbour, radar stations.
@@ -854,6 +855,7 @@ function envTick(dt, t) {
   }
   for (const mk of E.marks) { if (!mk.until) continue; const r = mk.until - t; if (r <= 0) { mk.until = 0; mk.ring.visible = mk.pole.visible = false; if (mk.lbl) mk.lbl.visible = false; continue; }
     const a = Math.min(1, r / 1.5) * Math.min(1, (mk.life - r) * 3); mk.ring.material.opacity = a * (.55 + .3 * Math.sin(t * 5)); mk.ring.scale.setScalar(1 + .12 * Math.sin(t * 3)); if (mk.lbl) mk.lbl.material.opacity = a; if (typeof cam !== 'undefined') mk.pole.quaternion.copy(cam.quaternion); }
+  if (typeof cam !== 'undefined') K.lblLayout(E);
   for (const d of E.fpv) { if (!d.on) continue; const f = (t - d.t0) / d.dur;
     if (f >= 1) { d.on = false; d.m.visible = false; if (typeof FX !== 'undefined') FX.explode(d.x1, d.z1, .75, 0xffc070); continue; }
     const e = f * f * (3 - 2 * f), w = (1 - f) * 2.2, x = mix(d.x0, d.x1, e) + Math.sin(t * 5 + d.ph) * w * .4, z = mix(d.z0, d.z1, e) + Math.sin(t * 3.3 + d.ph * 2) * w, gy = typeof ARMY !== 'undefined' ? ARMY.gy(x, z) : 0;
@@ -897,10 +899,36 @@ K.scan = function (side, targets, done, onTarget) {
   E.scan = { side, t0: E.t, dur: 7.5, x0: -78 * dir, x1: 78 * dir, targets: (targets || []).map(t => Object.assign({}, t)), done, onTarget };
   return true;
 };
+const _lp = new THREE.Vector3(), _lq = new THREE.Vector3(), _lr = new THREE.Vector3();
+/* marker labels, laid out on screen every frame (Omid, Dec 22: «نوشته‌ها مشخص نیست»، «کوچک‌تر بنویس»): a little smaller on a
+   narrow (phone) view, slid inward so the whole pill stays on screen, and a label that would cover another moves up above it */
+const _lu = new THREE.Vector3();
+K.lblLayout = function (E) {
+  const L = [], f = Math.min(1, Math.max(.75, cam.aspect / 1.2)); _lr.setFromMatrixColumn(cam.matrixWorld, 0); _lu.setFromMatrixColumn(cam.matrixWorld, 1);
+  for (const m of E.marks) { const sp = m.lbl; if (!m.until || !sp || !sp.visible || !m.base) continue;
+    const sz = (sp.userData.sz || 2.2) * f; sp.scale.set(sz * 8, sz, 1); sp.position.copy(m.base);
+    _lp.copy(m.base).project(cam); if (_lp.z > 1) continue;
+    const hw = sz * 8 * (sp.userData.cv.wf || .5) / 2, hh = sz * .4;
+    _lq.copy(m.base).addScaledVector(_lr, hw).project(cam); const hn = Math.abs(_lq.x - _lp.x);
+    _lq.copy(m.base).addScaledVector(_lu, hh).project(cam); const vn = Math.abs(_lq.y - _lp.y);
+    if (hn < 1e-4 || vn < 1e-4 || hn > .95) continue;
+    let x = _lp.x; const lim = .98 - hn; if (x > lim) x = lim; else if (x < -lim) x = -lim;
+    L.push({ sp, x, y: _lp.y, y0: _lp.y, hn, vn, kx: hw / hn, ky: hh / vn, x0: _lp.x });
+  }
+  L.sort((a, b) => a.y - b.y);
+  for (let i = 0; i < L.length; i++) { const c = L[i];
+    for (let n = 0; n < 8; n++) { let moved = false;
+      for (let j = 0; j < i; j++) { const p = L[j]; if (Math.abs(p.x - c.x) < p.hn + c.hn + .01 && Math.abs(p.y - c.y) < p.vn + c.vn + .008) { c.y = p.y + p.vn + c.vn + .02; moved = true; } }
+      if (!moved) break; }
+    c.sp.position.addScaledVector(_lr, (c.x - c.x0) * c.kx).addScaledVector(_lu, (c.y - c.y0) * c.ky);
+  }
+};
 K.mark = function (x, z, col, txt) {
   const E = K.env; if (!E) return; const mk = E.marks.find(m => !m.until) || E.marks[0], y = (typeof ARMY !== 'undefined' ? ARMY.gy(x, z) : 0);
   mk.life = 15; mk.until = E.t + mk.life; mk.ring.visible = mk.pole.visible = true; mk.ring.position.set(x, y + .5, z); mk.ring.material.color.set(col); mk.pole.material = mk.ring.material; mk.pole.position.set(x, y + 4.5, z);
-  if (typeof makeLabel === 'function') { if (!mk.lbl) { mk.lbl = makeLabel(txt, '#ffffff', 3.4); E.scene.add(mk.lbl); } else relabel(mk.lbl, txt, '#ffffff'); mk.lbl.visible = true; mk.lbl.position.set(x, y + 10.2, z); mk.lbl.renderOrder = 11; }
+  if (typeof makeLabel === 'function') {
+    if (!mk.lbl) { mk.lbl = makeLabel(txt, '#ffffff', 2.2, null, 1); E.scene.add(mk.lbl); } else relabel(mk.lbl, txt, '#ffffff'); mk.lbl.visible = true;
+    mk.base = (mk.base || new THREE.Vector3()).set(x, y + 9.6, z); mk.lbl.userData.sz = 2.2; mk.lbl.position.copy(mk.base); mk.lbl.renderOrder = 11; }
 };
 /* a small attack drone flies in low from its army's rear and dives on the point */
 K.fpv = function (att, tx, tz) {
