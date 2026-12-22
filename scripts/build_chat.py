@@ -352,7 +352,7 @@ def parts():
 <button type="button" class="ch-ib ch-back" id="ch-back" hidden aria-label="back"><span aria-hidden="true">‹</span></button>
 <div class="ch-head"><h2 class="ch-title" id="ch-title"></h2><p class="ch-sub" id="ch-sub"></p></div>
 <button type="button" class="ch-btn ch-helpbtn" id="ch-help-btn" aria-controls="ch-help" aria-haspopup="dialog"><span class="ch-q" aria-hidden="true">؟</span>{tri("راهنما", "ڕێنمایی", "Help", cls="ch-hl")}</button>
-<button type="button" class="ch-btn ch-sidebtn" id="ch-side-btn" aria-controls="ch-side" aria-expanded="false">{tri("کانال‌ها", "کەناڵەکان", "Channels")}</button>
+<button type="button" class="ch-btn ch-sidebtn" id="ch-side-btn" aria-controls="ch-side" aria-expanded="false"><svg class="ch-sic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h10"/></svg>{tri("کانال‌ها", "کەناڵەکان", "Channels")}</button>
 </header>
 <div class="ch-gbar" id="ch-gbar" hidden><button type="button" class="ch-btn" id="ch-g-inv">{tri("کد دعوت", "کۆدی بانگهێشت", "Invitation code")}</button><button type="button" class="ch-btn ch-warn" id="ch-g-leave">{tri("خروج از گروه", "دەرچوون لە گرووپ", "Leave the group")}</button></div>
 <div class="ch-ginv" id="ch-ginv" hidden><p class="ch-note">{tri("هر کس این کد را داشته باشد می‌تواند پیام‌های گروه را بخواند و بنویسد. فقط به آدم‌های مطمئن و در پیام خصوصی بدهید.",

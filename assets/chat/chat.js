@@ -66,6 +66,7 @@
   var M = {
     region: ['منطقه', 'هەرێم', 'Region'], province: ['استان', 'پارێزگا', 'Province'], city: ['شهر', 'شار', 'City'],
     neighborhood: ['محله', 'گەڕەک', 'Neighbourhood'], block: ['چند خیابان', 'چەند شەقام', 'A few streets'],
+    today: ['امروز', 'ئەمڕۆ', 'Today'], yday: ['دیروز', 'دوێنێ', 'Yesterday'],
     people: ['{1} نفر', '{1} کەس', '{1} people'], people1: ['۱ نفر', '١ کەس', '1 person'],
     relays: ['{1} از {2} رله وصل', '{1} لە {2} ڕیلەی پەیوەست', '{1} of {2} relays connected'],
     connecting: ['در حال وصل شدن…', 'پەیوەست دەبێت…', 'Connecting…'],
@@ -435,6 +436,9 @@
     });
     list.appendChild(frag);
   }
+  function dayKey(t) { var d = new Date(t * 1000); return d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate(); }
+  function dayName(t) { var k = dayKey(t), n = C.now(); if (k === dayKey(n)) { return T('today'); } if (k === dayKey(n - 86400)) { return T('yday'); } return dday(t); }
+  function initial(nk) { var c = String(nk || '?').replace(/^anon/i, '').trim(); var ch = Array.from(c)[0] || '?'; return /\d/.test(ch) ? String(nk || '?').charAt(0).toUpperCase() : ch.toUpperCase(); }
   function dday(t) { try { return new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short' }).format(new Date(t * 1000)); } catch (e) { return ''; } }
   function addChan(m) {
     if (chan.seen[m.id]) { return; }
@@ -758,9 +762,16 @@
         list.appendChild(w); wireWelcome(list);
       }
     }
-    var frag = doc.createDocumentFragment();
+    var frag = doc.createDocumentFragment(), prev = null, avs = view !== 'dm';
+    list.classList.toggle('ch-avs', avs);
     msgs.forEach(function (m) {
-      var row = el('div', 'ch-msg' + (m.me ? ' me' : ''));
+      /* a day line where the day changes; a run of messages from one person within five minutes reads as one block */
+      var dk = dayKey(m.at);
+      if (!prev || dayKey(prev.at) !== dk) { frag.appendChild(el('div', 'ch-day', dayName(m.at))).setAttribute('role', 'separator'); prev = null; }
+      var cont = !!(prev && prev.pub === m.pub && !!prev.me === !!m.me && m.at - prev.at < 300);
+      prev = m;
+      var row = el('div', 'ch-msg' + (m.me ? ' me' : '') + (cont ? ' cont' : ''));
+      if (avs && !m.me) { var hu = parseInt(String(m.pub || '0').slice(0, 6), 16) % 360 || 0; row.style.setProperty('--hu', hu); if (!cont) { var av = el('span', 'ch-av', initial(m.nick)); av.setAttribute('aria-hidden', 'true'); row.appendChild(av); } }
       var top = el('div', 'ch-meta');
       var who = el('button', 'ch-who', m.me ? nick : m.nick);
       who.type = 'button'; who.setAttribute('translate', 'no'); who.dataset.pub = m.pub;

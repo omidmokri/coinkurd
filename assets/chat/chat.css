@@ -242,3 +242,60 @@ body.ch-noscroll{overflow:hidden}
 .ch-fa.on{border-color:rgba(247,147,26,.7);background:rgba(247,147,26,.14);color:#ffb45c}
 .ch-ff.on{border-color:rgba(34,197,94,.6);background:rgba(34,197,94,.12);color:#86efac}
 .ch-ht{color:#ffb45c}
+
+/* ---- messenger finish (Omid Dabbaghchi Mokri, 2026-12-22: «یک UI و UX فوق حرفه‌ای»): grouped bubbles with avatars and
+   day lines, a calmer header, thumb-sized controls, and on phones a full-height chat that never runs past the screen */
+.ch-app,.ch-main,.ch-list,.ch-form{max-width:100%}
+.ch-main{background:linear-gradient(180deg,#131720,#0c0f14)}
+.ch-bar{gap:8px;padding:12px 14px 8px}
+.ch-title{flex-wrap:nowrap;min-width:0;font-size:1.04rem}
+.ch-title>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ch-sub{margin-top:2px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-helpbtn,.ch-sidebtn{height:40px;padding:0 14px;display:inline-flex;align-items:center;gap:6px}
+.ch-sic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;flex:0 0 auto}
+.ch-status{padding:0 14px 9px}
+.ch-list{gap:3px;padding:10px 14px 14px;background:radial-gradient(120% 60% at 50% 0%,rgba(247,147,26,.045),transparent 60%)}
+.ch-day{align-self:center;margin:10px 0 6px;padding:2px 12px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--c-line);font-size:.72rem;color:#c3c5cb;line-height:1.8}
+.ch-msg{position:relative;margin-top:6px;border-radius:18px;border-start-start-radius:6px;background:#1a1f29;border-color:rgba(255,255,255,.07);box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 6px 16px -12px rgba(0,0,0,.8)}
+.ch-msg.me{background:linear-gradient(180deg,rgba(247,147,26,.22),rgba(247,147,26,.12));border-color:rgba(247,147,26,.34);border-start-start-radius:18px;border-start-end-radius:6px}
+.ch-msg.cont{margin-top:0;border-start-start-radius:18px}
+.ch-msg.me.cont{border-start-end-radius:18px}
+.ch-msg.cont>.ch-meta{display:none}
+.ch-msg.cont{padding-top:6px}
+.ch-avs .ch-msg:not(.me){margin-inline-start:40px}
+.ch-av{position:absolute;top:0;inset-inline-start:-40px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:.86rem;font-weight:800;color:#fff;
+  background:linear-gradient(160deg,hsl(var(--hu,30) 62% 52%),hsl(var(--hu,30) 58% 36%));box-shadow:0 0 0 2px #0e1116;line-height:1;font-family:'Space Grotesk',var(--ek-font),sans-serif}
+.ch-msg:not(.me) .ch-who{color:hsl(var(--hu,30) 80% 70%)}
+.ch-meta{gap:6px}
+.ch-time{margin-inline-start:auto;opacity:.85}
+.ch-msg.me .ch-meta{justify-content:flex-end}
+.ch-msg.me .ch-time{margin-inline-start:0}
+.ch-form{padding:10px 12px 12px;background:rgba(10,12,16,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ch-form textarea{background:#171b23}
+.ch-send{box-shadow:0 8px 20px -8px rgba(247,147,26,.7)}
+.ch-send:active:not(:disabled){transform:scale(.94)}
+.ch-sec h3{font-size:.8rem;letter-spacing:.01em;color:#aeb1b8}
+.ch-city,.ch-room,.ch-lev{min-height:34px;display:inline-flex;align-items:center}
+.ch-dmrow{padding:10px 12px}
+@media (max-width:900px){
+  .ch-wrap{padding:4px 6px 0}
+  .ch-hero{margin:0 0 6px}
+  .ch-hero h1{font-size:1.2rem}
+  .ch-app{height:calc(100dvh - 196px - env(safe-area-inset-bottom,0px));min-height:380px}
+  .ch-main{border-radius:18px}
+  .ch-bar{padding:10px 10px 6px}
+  .ch-helpbtn{width:40px;padding:0;justify-content:center}
+  .ch-sidebtn{padding:0 12px}
+  .ch-list{padding:8px 10px 12px}
+  .ch-msg{max-width:86%}
+  .ch-avs .ch-msg:not(.me){max-width:calc(86% - 40px)}
+  .ch-form{padding:8px 8px 10px}
+  .ch-side{width:min(92vw,380px);padding-inline:14px}
+  .ch-sidehead{position:sticky;top:0;z-index:2;margin:-14px -14px 12px;padding:14px;background:#11151c;border-bottom:1px solid var(--c-line);font-weight:800}
+  .ch-about{margin-top:14px}
+}
+@media (max-width:380px){
+  .ch-sidebtn{width:40px;padding:0;justify-content:center}
+  .ch-sidebtn [data-lang]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .ch-msg{max-width:90%}
+}
