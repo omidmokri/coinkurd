@@ -769,9 +769,9 @@
   });
   $('ch-g-leave').addEventListener('click', function () {
     var b = this;
-    if (leaveArm && Date.now() - leaveArm < 5000) { leaveArm = 0; b.classList.remove('arm'); leaveGroup(); return; }
+    if (leaveArm && Date.now() - leaveArm < 8000) { leaveArm = 0; b.classList.remove('arm'); leaveGroup(); return; }
     leaveArm = Date.now(); b.classList.add('arm'); toast(T('g_leave_q'));
-    setTimeout(function () { b.classList.remove('arm'); }, 5000);
+    setTimeout(function () { b.classList.remove('arm'); }, 8000);
   });
   setInterval(function () { if (!doc.hidden) { statusLine(); } }, 30000);
 
