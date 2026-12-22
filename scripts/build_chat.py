@@ -23,7 +23,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "chat", "index.html")
 CSS = "assets/chat/chat.css"
 JS = ("assets/chat/noble.js", "assets/chat/core.js", "assets/chat/chat.js")
-SITE_SCRIPTS = ("ui2.js", "nx.js", "deep.js", "chrome.js")
+# ui2.js, nx.js and deep.js (and their CSS) are written by chrome.UI2_TAG, which sits in the CSP meta of the head;
+# listing them here too loaded them twice: two menu buttons and a header wider than a phone (Omid Dabbaghchi Mokri, 2026-12-22)
+SITE_SCRIPTS = ("chrome.js",)
 
 # preset channels: places most of the site's readers know (city-sized channels, written as "from afar")
 CITIES = [
@@ -61,15 +63,14 @@ def page():
     title = "چت انتخاب: گفت‌وگوی ناشناس و رمزنگاری‌شده بر اساس مکان | entekhab.net"
     desc = ("چت انتخاب: با آدم‌های شهر و منطقهٔ خودتان گفت‌وگو کنید؛ بدون ثبت‌نام، بدون شماره تلفن و بدون سرور مرکزی. "
             "پیام خصوصی رمزنگاری‌شدهٔ سرتاسری، فارسی و کوردی.")
-    styles = "".join(f'<link rel="stylesheet" href="/assets/{f}?v={v}">' for f, v in (
-        ("chrome.css", chrome.VER), ("ui2.css", chrome.UI2_VER), ("nx.css", chrome.NX_VER), ("deep.css", chrome.DEEP_VER)))
+    styles = f'<link rel="stylesheet" href="/assets/chrome.css?v={chrome.VER}">'
     vers = {"ui2.js": chrome.UI2_VER, "nx.js": chrome.NX_VER, "deep.js": chrome.DEEP_VER, "chrome.js": chrome.VER}
     own = "".join(f'<script src="/{j}{SW.ver(j)}" integrity="{SW.sri(j)}" defer></script>' for j in JS)
     scripts = own + "".join(f'<script src="/assets/{f}?v={vers[f]}" defer></script>' for f in SITE_SCRIPTS)
     css = f'<link rel="stylesheet" href="/{CSS}{SW.ver(CSS)}" integrity="{SW.sri(CSS)}">'
     P = parts()
     cfg, chat, side, welcome, menu = P["cfg"], P["chat"], P["side"], P["welcome"], P["menu"]
-    doc = f"""<!doctype html><html lang="fa" dir="rtl" class="ek-v2 ek-v3 ek-deep" data-csp="relays"><head><meta charset="utf-8">
+    doc = f"""<!doctype html><html lang="fa" dir="rtl" data-csp="relays"><head><meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>{title}</title>
