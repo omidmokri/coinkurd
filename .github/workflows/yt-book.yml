@@ -80,6 +80,9 @@ jobs:
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
+      # the still frames taken from the videos themselves (charts and analyses), kept on their own branch
+      - uses: actions/checkout@v4
+        with: { ref: yt-frames, path: .yt-frames }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q requests python-docx pillow

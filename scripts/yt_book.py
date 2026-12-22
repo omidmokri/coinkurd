@@ -120,8 +120,16 @@ def unbar(path):
         print(f"  {os.path.basename(path)}: {e}")
 
 
+FR = os.path.join(ROOT, ".yt-frames")           # the yt-frames branch: still frames taken from the videos themselves
+
+
 def frames(vid):
-    """the four pictures YouTube serves for every video, fetched once per run"""
+    """pictures for one video: the still frames taken from the video itself (the yt-frames branch, named
+    <id>_<second>.jpg), or, for a video that has none yet, the four small pictures YouTube serves"""
+    if os.path.isdir(FR):
+        own = sorted(f for f in os.listdir(FR) if f.startswith(vid + "_") and f.endswith(".jpg"))
+        if own:
+            return [(n, os.path.join(FR, f)) for n, f in enumerate(own)]
     got = []
     os.makedirs(os.path.join(IMG, vid), exist_ok=True)
     for n, name in enumerate(FRAMES):
@@ -144,10 +152,16 @@ def frames(vid):
     return got
 
 
+def pic_time(path):
+    """the second of the video a frame was taken at, from its name (<id>_<second>.jpg), or None"""
+    m = re.search(r"_(\d{5})\.jpg$", path)
+    return int(m.group(1)) if m else None
+
+
 def chapter_prompt(lang, title, text):
     L = LANG[lang]
     return f"""You are writing one chapter of a printed study booklet (جزوه) for the Coin_Kurd crypto-education channel by {L['author']}.
-The chapter is built ONLY from one video of the channel: its title, its subtitles below (with times) and the pictures attached (picture 0 is the video's thumbnail, pictures 1-3 are still frames from the video).
+The chapter is built ONLY from one video of the channel: its title, its subtitles below (with times) and the pictures attached: still frames taken from the video itself, each marked with the time in the video it was taken at (mostly the charts and analyses the teacher draws and explains).
 
 Write in {L['name']}, as clean written teaching text for students: not a transcript, not chat. Turn the spoken lesson into well-ordered headings and paragraphs, keep every real teaching point, example, number, rule and warning the video gives, drop filler, greetings, repetition and channel housekeeping. Never add facts, advice, prices or claims the video does not make. No financial advice of your own.
 
@@ -162,7 +176,7 @@ Return JSON only:
  "terms": [{{"term": "...", "meaning": "one-sentence meaning as the video uses it"}}],
  "pictures": [{{"n": 0, "use": true, "after_section": 0, "caption": "what the picture shows, tied to the lesson, in {L['name']}"}}]
 }}
-Give every picture 0-3 an entry. The booklet is illustrated, so keep every picture that shows anything of the lesson (a chart, a slide, a screen, the thumbnail); set "use" false only for a picture that is blank, unreadable, or the same as another. "after_section" is the index of the section the picture belongs after.
+Give every attached picture an entry. This is a teaching book, so the pictures of the analyses matter most: keep every picture that shows a chart, an analysis, a drawing on the chart, an indicator, a slide or a screen the lesson uses, and write its caption as a teaching caption: what the chart shows (symbol and timeframe when visible, the levels, lines, zones, patterns or signals drawn) and what the teacher explains about it at that time in the video, from the subtitles around that time only. Set "use" false only for a picture that is blank, unreadable, shows only a face or an intro or end screen, or nearly repeats another kept picture. "after_section" is the index of the section the picture belongs after: the section whose time covers the picture's time.
 Sections: as many as the lesson needs (a short video may have 2, a two-hour class 10-20), each with 1-5 paragraphs.
 
 Video title: {title}
@@ -180,7 +194,8 @@ def make_chapter(lang, vid, title):
     parts = [{"text": chapter_prompt(lang, title, text)}]
     pics = frames(vid)
     for n, p in pics:
-        parts.append({"text": f"Picture {n}:"})
+        t = pic_time(p)
+        parts.append({"text": f"Picture {n}" + (f" (at {stamp(t)} in the video):" if t is not None else ":")})
         parts.append({"inlineData": {"mimeType": "image/jpeg", "data": base64.b64encode(open(p, "rb").read()).decode()}})
     data = call(parts, max_tokens=24000)
     if not isinstance(data, dict) or not data.get("sections"):
@@ -188,7 +203,54 @@ def make_chapter(lang, vid, title):
     have = {n for n, _ in pics}
     data["pictures"] = [x for x in data.get("pictures") or [] if isinstance(x, dict) and x.get("n") in have]
     data["vid"] = vid
+    if pics and pics[0][1].startswith(FR):
+        data["frames"] = "own"
     return data
+
+
+def pictures_prompt(lang, ch, near):
+    L = LANG[lang]
+    secs = "\n".join(f"{k}. [{s.get('start', '')}] {s.get('heading', '')}" for k, s in enumerate(ch.get("sections") or []))
+    return f"""This is one chapter of a printed teaching book for the Coin_Kurd crypto-education channel by {L['author']}, written from one video. The attached pictures are still frames taken from that video, each marked with its time in the video, mostly the charts and analyses the teacher draws and explains.
+
+Choose and caption the pictures for the chapter, in {L['name']}. Keep every picture that shows a chart, an analysis, a drawing on the chart, an indicator, a slide or a screen the lesson uses, and write a teaching caption for it: what the chart shows (symbol and timeframe when visible, the levels, lines, zones, patterns or signals drawn) and what the teacher explains about it at that time, from the subtitles given for that picture only. Never add facts, prices or advice the video does not give. Set "use" false only for a picture that is blank, unreadable, shows only a face or an intro or end screen, or nearly repeats another kept picture. "after_section" is the index of the chapter section whose time covers the picture's time.
+
+{RULES}
+Chapter: {ch.get('title', '')}
+Sections (index. [start time] heading):
+{secs}
+
+What the teacher says around each picture's time:
+{near}
+
+Return JSON only: {{"pictures": [{{"n": 0, "use": true, "after_section": 0, "caption": "..."}}]}} with one entry for every attached picture.
+"""
+
+
+def make_pictures(lang, vid, ch):
+    """the pictures of a chapter written before the video's own frames existed: only the pictures are chosen and
+    captioned again, from the frames and the subtitles around each, so the chapter text is not paid for twice"""
+    pics = frames(vid)
+    if not pics or not pics[0][1].startswith(FR):
+        return None
+    lines = srt_lines(os.path.join(SUBS, vid, f"{lang}.srt"))
+    near, parts = [], []
+    for n, p in pics:
+        t = pic_time(p) or 0
+        said = " ".join(x for s, x in lines if t - 45 <= s <= t + 45)
+        near.append(f"Picture {n} (at {stamp(t)}): {said[:900]}")
+    parts.append({"text": pictures_prompt(lang, ch, "\n".join(near))})
+    for n, p in pics:
+        parts.append({"text": f"Picture {n} (at {stamp(pic_time(p) or 0)} in the video):"})
+        parts.append({"inlineData": {"mimeType": "image/jpeg", "data": base64.b64encode(open(p, "rb").read()).decode()}})
+    data = call(parts, max_tokens=8000)
+    got = data.get("pictures") if isinstance(data, dict) else data if isinstance(data, list) else None
+    if not isinstance(got, list):
+        raise ValueError("no pictures in the answer")
+    have = {n for n, _ in pics}
+    ch["pictures"] = [x for x in got if isinstance(x, dict) and x.get("n") in have]
+    ch["frames"] = "own"
+    return ch
 
 
 def plan_prompt(lang, chapters):
@@ -323,7 +385,17 @@ def build(lang, chapters, plan, titles):
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.space_before = Pt(6)
-        p.add_run().add_picture(path, width=Cm(12))
+        if path.startswith(FR):
+            # a chart frame goes in the width of the page so the analysis can be read; kept as a 1280 px
+            # JPEG of moderate quality so a book of several hundred figures stays a size Word opens easily
+            from PIL import Image
+            small = os.path.join(IMG, "_doc", os.path.basename(path))
+            if not os.path.exists(small):
+                os.makedirs(os.path.dirname(small), exist_ok=True)
+                Image.open(path).convert("RGB").save(small, "JPEG", quality=78, optimize=True)
+            p.add_run().add_picture(small, width=Cm(16))
+        else:
+            p.add_run().add_picture(path, width=Cm(12))
         c = para(f"{L['fig']} {N(n)}: {caption}", 9, color=GREY, center=True, after=10)
         return c
 
@@ -406,8 +478,8 @@ def build(lang, chapters, plan, titles):
                 if s.get("points"):
                     bullets(s["points"])
                 for x in pics.get(k, []):
-                    path = os.path.join(IMG, vid, FRAMES[x["n"]] + ".jpg")
-                    if os.path.exists(path):
+                    path = dict(frames(vid)).get(x["n"])
+                    if path and os.path.exists(path):
                         fig += 1
                         picture(path, x["caption"], fig)
             if c.get("key_points"):
@@ -473,12 +545,16 @@ def main():
     if not a.build:
         for vid in vids:
             f = os.path.join(cdir, f"{vid}.json")
-            if os.path.exists(f):
+            old = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else None
+            if old is not None and (old.get("frames") == "own" or not os.path.isdir(FR)
+                                    or not any(x.startswith(vid + "_") for x in os.listdir(FR))):
                 continue
             if out_of_time() or (a.limit and made >= a.limit):
                 break
             try:
-                ch = make_chapter(lang, vid, titles.get(vid, vid))
+                ch = make_pictures(lang, vid, old) if old is not None else make_chapter(lang, vid, titles.get(vid, vid))
+                if ch is None:
+                    continue
             except ai.QuotaError as e:
                 print(f"quota: {e}")
                 break
