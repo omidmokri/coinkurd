@@ -1,0 +1,50 @@
+name: Android release install test (emulator)
+
+# Author: Omid Dabbaghchi Mokri.
+# Installs the published release APKs on Android 7 and Android 13 emulators the way a user updates: the previous
+# version first, then the newest one over it (same signing key, data kept). Checks the newest version opens and that its
+# phone guard screen starts. The results go to a branch of their own, ci-install-<run>, never to main. Manual only.
+on:
+  workflow_dispatch:
+    inputs:
+      old:
+        description: "previous APK in app/"
+        default: "entekhab-v1.2.0.apk"
+      new:
+        description: "new APK in app/"
+        default: "entekhab-v1.3.0.apk"
+
+permissions:
+  contents: write
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [24, 33]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Update over the previous version
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: ${{ matrix.api == 24 && 'default' || 'google_apis' }}
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash android/install-test.sh app/${{ inputs.old }} app/${{ inputs.new }} /tmp/out-${{ matrix.api }}
+      - name: Keep the results on a branch of their own
+        if: always()
+        run: |
+          mkdir -p /tmp/out-${{ matrix.api }} && cd /tmp/out-${{ matrix.api }} && ls -la
+          git init -q -b ci-install-${{ github.run_id }}-${{ matrix.api }} . && git add -A
+          git -c user.name="entekhab-ci" -c user.email="ci@entekhab.net" commit -q --allow-empty -m "install test ${{ github.run_id }} api ${{ matrix.api }} - Omid Dabbaghchi Mokri"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/ci-install-${{ github.run_id }}-${{ matrix.api }}
