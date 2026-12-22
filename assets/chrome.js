@@ -607,4 +607,4 @@
 (function () { try { if (localStorage.getItem('ek_motion') === 'off') document.documentElement.classList.add('ek-still'); } catch (e) { } })();
 /* offline mode: a bar when the connection drops, with the time of the last prices received, and the saved pages
    refreshed when it returns (assets/offline.js). Author: Omid Dabbaghchi Mokri. */
-(function () { try { if (document.querySelector('script[data-ek-off]')) return; var s = document.createElement('script'); s.src = '/assets/offline.js?v=1'; s.async = true; s.setAttribute('data-ek-off', '1'); (document.head || document.documentElement).appendChild(s); } catch (e) { } })();
+(function () { try { if (document.querySelector('script[data-ek-off]')) return; var s = document.createElement('script'); s.src = '/assets/offline.js?v=2'; s.async = true; s.setAttribute('data-ek-off', '1'); (document.head || document.documentElement).appendChild(s); } catch (e) { } })();

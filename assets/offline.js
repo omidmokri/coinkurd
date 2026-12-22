@@ -31,7 +31,7 @@
     s.textContent = '.ek-off{position:fixed;inset-inline:0;bottom:0;z-index:450;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;' +
       'padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:#2a1d06;color:#ffd79a;border-top:1px solid #f7931a66;font:600 .86rem/1.6 Vazirmatn,Tahoma,system-ui,sans-serif;text-align:center;box-shadow:0 -8px 24px #0008}' +
       '.ek-off b{color:#fff}.ek-off i{font-style:normal;opacity:.8;font-weight:400}.ek-off.ok{background:#0d2a17;color:#9be3b4;border-top-color:#2ecc7166}' +
-      '.ek-off.over{padding-bottom:9px}';
+      '.ek-off.over{padding-bottom:9px}.ek-off[hidden]{display:none!important}';
     d.head.appendChild(s);
   }
   /* sit just above the phone tab bar when it is on screen */
