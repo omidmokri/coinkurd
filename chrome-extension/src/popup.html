@@ -67,6 +67,11 @@
     <label class="row"><span data-t="notifyPosts">اعلان پست‌های تازهٔ Coin_Kurd</span><input type="checkbox" id="notifyPosts"></label>
     <label class="row"><span data-t="guardOn">محافظ مرورگر: هشدار پیش از باز شدن سایت‌های کلاهبرداری</span><input type="checkbox" id="guardOn"></label>
     <p class="note" data-t="guardNote">فهرست‌های عمومی کلاهبرداری روی همین مرورگر بررسی می‌شود و سایت‌هایی که باز می‌کنید به جایی فرستاده نمی‌شود. با روشن کردن، مرورگر یک اجازهٔ تازه می‌خواهد.</p>
+    <!-- site firewall: the reader's own block list (Omid Dabbaghchi Mokri) -->
+    <h4 data-t="fwHead">فایروال سایت‌ها</h4>
+    <p class="note" data-t="fwNote">سایتی را که می‌خواهید هرگز در این مرورگر باز نشود اضافه کنید (زیردامنه‌هایش هم بسته می‌شوند). فهرست فقط روی همین مرورگر می‌ماند.</p>
+    <form id="bf" class="af" style="grid-template-columns:1fr auto"><input id="bHost" type="text" dir="ltr" autocomplete="off" spellcheck="false" maxlength="253" placeholder="example.com" required><button type="submit" data-t="fwAdd">مسدود کن</button></form>
+    <div id="blocks" class="list"></div>
     <p class="note" data-t="privacy">همهٔ تنظیمات فقط روی همین مرورگر ذخیره می‌شود و هیچ اطلاعاتی از شما ارسال نمی‌شود.</p>
   </section>
   <section data-pane="pages">
