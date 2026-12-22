@@ -178,6 +178,53 @@
   }
   function geoPresence(gh, sk) { return sign({ kind: 20001, tags: [['g', gh]], content: '' }, sk); }
 
+  /* ---------------- private groups ----------------
+     A group is one 32-byte secret. Whoever holds it can read and write; nobody else, relays included, can.
+     * the group's address on the relays is a key pair made from the secret (HMAC "entekhab-chat-group-key");
+     * a message is a Nostr event (kind 9, tag h = the group's address) signed by the writer's own key for this group,
+       sealed with NIP-44 to the group's address under a throw-away key, and posted as a gift wrap (kind 1059);
+     * a writer's key for a group comes from the browser's seed and the group's address, so the same person is
+       one name inside the group but cannot be linked to their channel keys or to their other groups;
+     * a group with a password: the secret is PBKDF2-SHA-256 (310 000 rounds) of the password, salted with the
+       group's name, so anyone who knows both names the same group, and a weak password can be guessed;
+     * an invitation code carries the secret and the name: "ekg1-" + base64url(secret) + "." + base64url(name). */
+  var LABEL_GRP = utf8('entekhab-chat-group-key'), LABEL_MEM = utf8('entekhab-chat-grp:');
+  function okKey(k) { for (var i = 0; i < 8; i++) { if (N.secp256k1.utils.isValidPrivateKey(k)) { return k; } k = N.sha256(k); } throw new Error('key'); }
+  function groupName(s) { return String(s || '').normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function groupKeys(secret) { var sk = okKey(N.hmac(N.sha256, secret, LABEL_GRP)); return { sk: sk, pub: pubOf(sk) }; }
+  function memberKey(seed, gpub) { return okKey(N.hmac(N.sha256, seed, N.concatBytes(LABEL_MEM, utf8(gpub)))); }
+  function groupFromPassword(name, pass) {
+    var S = root.crypto && root.crypto.subtle;
+    if (!S) { return Promise.reject(new Error('subtle')); }
+    return S.importKey('raw', utf8(String(pass).normalize('NFC')), 'PBKDF2', false, ['deriveBits']).then(function (k) {
+      return S.deriveBits({ name: 'PBKDF2', salt: utf8('entekhab-chat-group-v1:' + groupName(name)), iterations: 310000, hash: 'SHA-256' }, k, 256);
+    }).then(function (b) { return new Uint8Array(b); });
+  }
+  function b64u(u8) { return b64e(u8).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function b64ud(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) { s += '='; } return b64d(s); }
+  var INVITE_RE = /^ekg1-([A-Za-z0-9_-]{43})\.([A-Za-z0-9_-]{1,160})$/;
+  function groupInvite(secret, name) { return 'ekg1-' + b64u(secret) + '.' + b64u(utf8(String(name).slice(0, 60))); }
+  function groupParse(code) {
+    var m = INVITE_RE.exec(String(code || '').trim());
+    if (!m) { return null; }
+    try { var k = b64ud(m[1]), n = dec.decode(b64ud(m[2])); return k.length === 32 && n ? { secret: k, name: n } : null; } catch (x) { return null; }
+  }
+  function groupWrap(text, gpub, memberSk, nick) {
+    var tags = [['h', gpub]];
+    if (nick) { tags.push(['n', nick]); }
+    var inner = sign({ kind: 9, tags: tags, content: text }, memberSk);
+    var eph = N.secp256k1.utils.randomPrivateKey();
+    return { inner: inner, wrap: sign({ kind: 1059, tags: [['p', gpub]], created_at: randPast(), content: nip44Encrypt(JSON.stringify(inner), convKey(eph, gpub)) }, eph) };
+  }
+  function groupOpen(wrap, g) {
+    try {
+      if (wrap.kind !== 1059 || tag(wrap, 'p') !== g.pub) { return null; }
+      var inner = JSON.parse(nip44Decrypt(wrap.content, convKey(g.sk, wrap.pubkey)));
+      if (!inner || inner.kind !== 9 || !verify(inner) || tag(inner, 'h') !== g.pub || typeof inner.content !== 'string') { return null; }
+      return inner;
+    } catch (x) { return null; }
+  }
+
   /* ---------------- relays ---------------- */
   var MAX_FRAME = 256 * 1024;         // a relay frame larger than this is dropped unread
   function relayUrl(u) {
@@ -325,6 +372,8 @@
     geoKey: geoKey, newSecret: newSecret, hex: hex, unhex: unhex,
     convKey: convKey, nip44Encrypt: nip44Encrypt, nip44Decrypt: nip44Decrypt, padLen: padLen,
     dmWraps: dmWraps, dmOpen: dmOpen, geoMessage: geoMessage, geoPresence: geoPresence,
+    groupName: groupName, groupKeys: groupKeys, memberKey: memberKey, groupFromPassword: groupFromPassword,
+    groupInvite: groupInvite, groupParse: groupParse, groupWrap: groupWrap, groupOpen: groupOpen,
     relayUrl: relayUrl, nearest: nearest, Pool: Pool
   };
 })(typeof window !== 'undefined' ? window : globalThis);

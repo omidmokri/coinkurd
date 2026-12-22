@@ -164,6 +164,20 @@ GUIDE = [
          "نامەی تایبەت سەرتاسەری نهێنی دەکرێت: تەنها ئێوە دوو کەس دەتوانن بیخوێننەوە، نە ڕیلەکان و نە ئێمە. نیشانەی ✓ واتە نامەکە گەیشتە ڕیلە.",
          "Private messages are end-to-end encrypted: only the two of you can read them, not the relays and not us. A ✓ means the message reached a relay."),
     ]),
+    ("👥", ("گروه‌های خصوصی", "گرووپە تایبەتەکان", "Private groups"), [
+        ("از «کانال‌ها» ← «گروه‌های خصوصی» یک گروه بسازید. همهٔ پیام‌های گروه رمزنگاری می‌شوند و فقط اعضا آن‌ها را می‌خوانند؛ پیام‌های ۷ روز اخیر برای اعضا می‌ماند.",
+         "لە «کەناڵەکان» ← «گرووپە تایبەتەکان» گرووپێک دروست بکە. هەموو نامەکانی گرووپ نهێنی دەکرێن و تەنها ئەندامان دەیانخوێننەوە؛ نامەکانی ٧ ڕۆژی ڕابردوو بۆ ئەندامان دەمێنێتەوە.",
+         "Make a group under “Channels” → “Private groups”. Every group message is encrypted and only members can read it; the last 7 days stay for members."),
+        ("گروه بدون رمز: دکمهٔ «کد دعوت» را بزنید و کد را در پیام خصوصی برای دوستتان بفرستید؛ در پیام، کد به شکل دکمهٔ «پیوستن» دیده می‌شود. هر کس کد را داشته باشد عضو است، پس آن را در کانال عمومی نگذارید.",
+         "گرووپی بێ وشەی نهێنی: دوگمەی «کۆدی بانگهێشت» دابگرە و کۆدەکە لە نامەی تایبەتدا بۆ هاوڕێکەت بنێرە؛ لە نامەدا کۆدەکە وەک دوگمەی «چوونە ناو گرووپ» دەردەکەوێت. هەر کەسێک کۆدەکەی هەبێت ئەندامە، بۆیە لە کەناڵی گشتیدا دایمەنێ.",
+         "A group without a password: press “Invitation code” and send it to your friend in a private message; there it shows as a “Join the group” button. Whoever has the code is a member, so never post it in a public channel."),
+        ("گروه رمزدار: هر کس نام گروه و رمز را بداند وارد می‌شود، مثل یک اتاق قفل‌دار. رمز را سخت و دست‌کم ۸ نویسه بگذارید؛ رمز ساده را می‌شود حدس زد.",
+         "گرووپی وشەی نهێنیدار: هەر کەسێک ناوی گرووپ و وشەی نهێنی بزانێت دەچێتە ژوورەوە، وەک ژوورێکی قوفڵدار. وشەی نهێنی قورس و لانیکەم ٨ پیت بێت؛ وشەی نهێنیی ئاسان دەکرێت بزانرێت.",
+         "A password group: anyone who knows the group name and the password gets in, like a locked room. Use a hard password of at least 8 characters; an easy one can be guessed."),
+        ("خروج از گروه فقط آن را از این مرورگر برمی‌دارد؛ هر کس کد یا رمز را داشته باشد همچنان در گروه است. برای کنار گذاشتن کسی، یک گروه تازه بسازید.",
+         "دەرچوون لە گرووپ تەنها لەم وێبگەڕە لای دەبات؛ هەر کەسێک کۆد یان وشەی نهێنی هەبێت هێشتا لە گرووپدایە. بۆ دوورخستنەوەی کەسێک، گرووپێکی نوێ دروست بکە.",
+         "Leaving a group only removes it from this browser; anyone with the code or password is still in. To leave someone out, make a new group."),
+    ]),
     ("🏷️", ("نام، منشن و بی‌صدا کردن", "ناو، ئاماژە و بێدەنگکردن", "Names, mentions and muting"), [
         ("نامتان را در بخش «نام من» عوض کنید. عدد کوچک بعد از هر نام (مثل #746f) از کلید آن شخص می‌آید و جعل‌کردنش سخت است.",
          "ناوەکەت لە بەشی «ناوەکەم» بگۆڕە. ژمارە بچووکەکەی دوای هەر ناوێک (وەک #746f) لە کلیلی ئەو کەسەوە دێت و ساختەکردنی سەختە.",
@@ -274,6 +288,23 @@ def parts():
 <form class="ch-row" id="ch-code-f" autocomplete="off"><input id="ch-code" type="text" maxlength="9" dir="ltr" spellcheck="false" autocapitalize="off" placeholder="#sv8" aria-label="area code">
 <button type="submit" class="ch-btn">{tri("برو", "بڕۆ", "Go")}</button></form></section>
 <section class="ch-sec"><h3>{tri("گفت‌وگوهای خصوصی", "گفتوگۆ تایبەتەکان", "Private conversations")}</h3><div class="ch-dms" id="ch-dms"></div></section>
+<section class="ch-sec"><h3>{tri("گروه‌های خصوصی", "گرووپە تایبەتەکان", "Private groups")}</h3><div class="ch-dms" id="ch-grps"></div>
+<details class="ch-gform"><summary>{tri("+ ساخت گروه تازه", "+ دروستکردنی گرووپی نوێ", "+ Make a new group")}</summary>
+<form id="ch-gnew-f" autocomplete="off">
+<input id="ch-gnew-n" type="text" maxlength="40" dir="auto" spellcheck="false" aria-label="group name">
+<input id="ch-gnew-p" type="password" maxlength="200" autocomplete="new-password" aria-label="group password">
+<p class="ch-note">{tri("اول نام گروه، بعد رمز (اختیاری). بدون رمز، فقط کسی که کد دعوت را از شما بگیرد وارد می‌شود. با رمز، هر کس نام و رمز را بداند وارد می‌شود؛ رمز دست‌کم ۸ نویسه و سخت باشد.",
+"سەرەتا ناوی گرووپ، پاشان وشەی نهێنی (ئارەزوومەندانە). بێ وشەی نهێنی، تەنها ئەو کەسەی کۆدی بانگهێشتت لێ وەردەگرێت دەچێتە ژوورەوە. بە وشەی نهێنی، هەر کەسێک ناو و وشەی نهێنی بزانێت دەچێتە ژوورەوە؛ وشەی نهێنی لانیکەم ٨ پیت و قورس بێت.",
+"First the group name, then a password (optional). Without a password, only someone you give the invitation code to can join. With one, anyone who knows the name and the password can; use at least 8 characters and make it hard to guess.")}</p>
+<button type="submit" class="ch-btn ch-pri ch-wide">{tri("ساخت گروه", "دروستکردنی گرووپ", "Make the group")}</button></form></details>
+<details class="ch-gform"><summary>{tri("پیوستن به گروه", "چوونە ناو گرووپ", "Join a group")}</summary>
+<form id="ch-gjoin-f" autocomplete="off">
+<input id="ch-gjoin-n" type="text" maxlength="400" dir="auto" spellcheck="false" aria-label="invitation code or group name">
+<input id="ch-gjoin-p" type="password" maxlength="200" autocomplete="off" aria-label="group password">
+<p class="ch-note">{tri("کد دعوتی که گرفته‌اید را در خانهٔ اول بگذارید و رمز را خالی بگذارید؛ یا نام گروه رمزدار را بنویسید و رمزش را.",
+"ئەو کۆدی بانگهێشتەی وەرتگرتووە لە خانەی یەکەمدا دابنێ و وشەی نهێنی بەتاڵ بهێڵە؛ یان ناوی گرووپی وشەی نهێنیدار و وشەی نهێنییەکەی بنووسە.",
+"Paste the invitation code you were given in the first box and leave the password empty, or write the name of a password group and its password.")}</p>
+<button type="submit" class="ch-btn ch-wide">{tri("پیوستن", "چوونە ژوورەوە", "Join")}</button></form></details></section>
 <section class="ch-sec"><h3>{tri("نام من", "ناوەکەم", "My name")}</h3>
 <form class="ch-row" id="ch-nick-f" autocomplete="off"><input id="ch-nick" type="text" maxlength="24" dir="auto" spellcheck="false" aria-label="nickname">
 <button type="submit" class="ch-btn">{tri("ذخیره", "پاشەکەوت", "Save")}</button></form>
@@ -292,6 +323,11 @@ def parts():
 <button type="button" class="ch-btn ch-helpbtn" id="ch-help-btn" aria-controls="ch-help" aria-haspopup="dialog"><span class="ch-q" aria-hidden="true">؟</span>{tri("راهنما", "ڕێنمایی", "Help", cls="ch-hl")}</button>
 <button type="button" class="ch-btn ch-sidebtn" id="ch-side-btn" aria-controls="ch-side" aria-expanded="false">{tri("کانال‌ها", "کەناڵەکان", "Channels")}</button>
 </header>
+<div class="ch-gbar" id="ch-gbar" hidden><button type="button" class="ch-btn" id="ch-g-inv">{tri("کد دعوت", "کۆدی بانگهێشت", "Invitation code")}</button><button type="button" class="ch-btn ch-warn" id="ch-g-leave">{tri("خروج از گروه", "دەرچوون لە گرووپ", "Leave the group")}</button></div>
+<div class="ch-ginv" id="ch-ginv" hidden><p class="ch-note">{tri("هر کس این کد را داشته باشد می‌تواند پیام‌های گروه را بخواند و بنویسد. فقط به آدم‌های مطمئن و در پیام خصوصی بدهید.",
+"هەر کەسێک ئەم کۆدەی هەبێت دەتوانێت نامەکانی گرووپ بخوێنێتەوە و بنووسێت. تەنها بیدە بە کەسانی متمانەپێکراو و لە نامەی تایبەتدا.",
+"Anyone with this code can read and write in the group. Give it only to people you trust, in a private message.")}</p>
+<div class="ch-row"><input id="ch-ginv-code" type="text" readonly dir="ltr" spellcheck="false" aria-label="invitation code"><button type="button" class="ch-btn ch-pri" id="ch-ginv-copy">{tri("کپی", "کۆپی", "Copy")}</button></div></div>
 <div class="ch-levels" id="ch-levels" role="group" aria-label="channel size" hidden></div>
 <div class="ch-status" id="ch-status" role="status"></div>
 <div class="ch-tip" id="ch-tip" hidden><span>{tri("تازه آمده‌اید؟ راهنمای یک‌دقیقه‌ای چت را ببینید.", "تازە هاتوویت؟ ڕێنمایی یەک خولەکیی چاتەکە ببینە.", "New here? Read the one-minute guide to the chat.")}</span><button type="button" class="ch-btn ch-pri" data-act="help">{tri("دیدن راهنما", "بینینی ڕێنمایی", "Open the guide")}</button><button type="button" class="ch-x" id="ch-tip-x" aria-label="close">×</button></div>

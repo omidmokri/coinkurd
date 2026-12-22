@@ -1,6 +1,6 @@
 /* Author: Omid Dabbaghchi Mokri.
    entekhab.net /chat/ — Entekhab Chat, the page. The protocol is assets/chat/core.js (window.EKCN); this file is the
-   screen: channels by place, the message list, private conversations, the nickname, mute and wipe.
+   screen: channels by place, the message list, private conversations, private groups, the nickname, mute and wipe.
 
    Safety rules kept everywhere in this file:
    * nothing anyone writes is ever put in as HTML: every text goes in through textContent;
@@ -93,6 +93,26 @@
     flood: ['پیام‌های زیادی از {1} نیامد (بیش از حد سریع).', 'نامە زۆرەکانی {1} پیشان نەدران (زۆر خێرا).', 'Too many messages from {1} were held back (too fast).'],
     placeholder: ['پیام…', 'نامە…', 'Message…'], placeholder_dm: ['پیام خصوصی…', 'نامەی تایبەت…', 'Private message…'],
     unread: ['{1} پیام تازه', '{1} نامەی نوێ', '{1} new'],
+    g_label: ['گروه', 'گرووپ', 'Group'], g_pw: ['رمزدار', 'وشەی نهێنیدار', 'password'],
+    g_empty: ['گروه رمزنگاری‌شده. فقط کسانی که کد دعوت یا رمز گروه را دارند این پیام‌ها را می‌خوانند. پیام‌های ۷ روز اخیر نشان داده می‌شوند.', 'گرووپی نهێنیکراو. تەنها ئەوانەی کۆدی بانگهێشت یان وشەی نهێنیی گرووپیان هەیە ئەم نامانە دەخوێننەوە. نامەکانی ٧ ڕۆژی ڕابردوو پیشان دەدرێن.', 'Encrypted group. Only people with the invitation code or the group password can read these messages. The last 7 days are shown.'],
+    g_none: ['هنوز عضو گروهی نیستید. یک گروه بسازید یا با کد دعوت وارد شوید.', 'هێشتا ئەندامی هیچ گرووپێک نیت. گرووپێک دروست بکە یان بە کۆدی بانگهێشت بچۆ ژوورەوە.', 'You are not in any group yet. Make one or join with an invitation code.'],
+    g_ph: ['پیام به گروه…', 'نامە بۆ گرووپ…', 'Message the group…'],
+    g_name_need: ['یک نام برای گروه بنویسید.', 'ناوێک بۆ گرووپەکە بنووسە.', 'Write a name for the group.'],
+    g_pw_short: ['رمز باید دست‌کم ۸ نویسه باشد.', 'وشەی نهێنی دەبێت لانیکەم ٨ پیت بێت.', 'The password must be at least 8 characters.'],
+    g_join_need: ['کد دعوت را بگذارید، یا نام گروه و رمزش را بنویسید.', 'کۆدی بانگهێشت دابنێ، یان ناوی گرووپ و وشەی نهێنییەکەی بنووسە.', 'Paste the invitation code, or write the group name and its password.'],
+    g_made: ['گروه «{1}» ساخته شد. کد دعوت را فقط به آدم‌های مطمئن بدهید.', 'گرووپی «{1}» دروست کرا. کۆدی بانگهێشت تەنها بدە بە کەسانی متمانەپێکراو.', 'Group “{1}” is ready. Give the invitation code only to people you trust.'],
+    g_joined: ['به گروه «{1}» پیوستید.', 'چوویتە ناو گرووپی «{1}».', 'You joined “{1}”.'],
+    g_already: ['شما عضو این گروه هستید.', 'تۆ ئەندامی ئەم گرووپەیت.', 'You are already in this group.'],
+    g_max: ['حداکثر ۲۰ گروه؛ اول از یکی خارج شوید.', 'زۆرترین ٢٠ گرووپ؛ سەرەتا لە یەکێکیان بچۆ دەرەوە.', 'At most 20 groups; leave one first.'],
+    g_wait: ['کمی صبر کنید…', 'کەمێک چاوەڕێ بکە…', 'One moment…'],
+    g_left: ['از گروه «{1}» خارج شدید.', 'لە گرووپی «{1}» هاتیتە دەرەوە.', 'You left “{1}”.'],
+    g_leave_q: ['برای خروج دوباره بزنید', 'بۆ دەرچوون دووبارە دابگرە', 'Press again to leave'],
+    g_copied: ['کد دعوت کپی شد.', 'کۆدی بانگهێشت کۆپی کرا.', 'Invitation code copied.'],
+    g_copy_fail: ['کپی نشد؛ کد را خودتان انتخاب و کپی کنید.', 'کۆپی نەکرا؛ کۆدەکە خۆت هەڵبژێرە و کۆپی بکە.', 'Could not copy; select the code and copy it yourself.'],
+    g_inv: ['دعوت به گروه', 'بانگهێشت بۆ گرووپ', 'Group invitation'], g_inv_join: ['پیوستن به گروه', 'چوونە ناو گرووپ', 'Join the group'], g_inv_in: ['✓ عضو هستید', '✓ ئەندامیت', '✓ You are in it'],
+    g_name_ph: ['نام گروه', 'ناوی گرووپ', 'Group name'], g_pw_ph: ['رمز (اختیاری)', 'وشەی نهێنی (ئارەزوومەندانە)', 'Password (optional)'],
+    g_code_ph: ['کد دعوت یا نام گروه', 'کۆدی بانگهێشت یان ناوی گرووپ', 'Invitation code or group name'], g_pw2_ph: ['رمز گروه رمزدار', 'وشەی نهێنیی گرووپ', 'Group password'],
+    g_inv_pub: ['کد دعوت گروه را در کانال عمومی نفرستید؛ هر کس آن را ببیند وارد گروه می‌شود. در پیام خصوصی بفرستید.', 'کۆدی بانگهێشتی گرووپ لە کەناڵی گشتیدا مەنێرە؛ هەر کەسێک بیبینێت دەچێتە ناو گرووپەکە. لە نامەی تایبەتدا بینێرە.', 'Do not post a group invitation in a public channel: anyone who sees it gets in. Send it in a private message.'],
     no_dm: ['هنوز گفت‌وگوی خصوصی ندارید. روی نام کسی بزنید تا به او پیام خصوصی بدهید.', 'هێشتا گفتوگۆی تایبەتت نییە. لەسەر ناوی کەسێک دابگرە بۆ ناردنی نامەی تایبەت.', 'No private conversations yet. Tap someone\'s name to message them privately.']
   };
   function T(k, a, b) {
@@ -137,15 +157,28 @@
   var known = [];          // geohashes whose identity may receive private messages (newest first, at most 12)
   try { (JSON.parse(ls.get('ek_chat_ids') || '[]') || []).forEach(function (g) { if (C.ghValid(g) && known.indexOf(g) < 0) { known.push(g); } }); } catch (e) { }
   var RELAYS = { geo: [], dm: ['relay.damus.io', 'nos.lol', 'relay.primal.net', 'offchain.pub'] };
-  var keys = {};            // geohash -> {sk, pub}
+  var keys = {};            // geohash, or 'g:' + a group's address -> {sk, pub}
   function idFor(gh) {
-    if (!keys[gh]) { var sk = C.geoKey(seed, gh); keys[gh] = { sk: sk, pub: C.pubOf(sk) }; }
+    if (!keys[gh]) { var sk = gh.slice(0, 2) === 'g:' ? C.memberKey(seed, gh.slice(2)) : C.geoKey(seed, gh); keys[gh] = { sk: sk, pub: C.pubOf(sk) }; }
     return keys[gh];
   }
   var mine = {};            // my pubkeys this session -> geohash
   var cur = null;           // {gh, tp (teleported), base (longest code known), name}
-  var view = 'chan';        // 'chan' | 'dm'
+  var view = 'chan';        // 'chan' | 'dm' | 'grp'
   var dmPeer = null;        // pubkey of the open private conversation
+  var grpId = null;         // address of the open group
+  /* private groups: address -> {secret, sk, pub (the group's key pair), name, pw, msgs, seen, unread} */
+  var groups = {}, GMAX = 20;
+  var GINV_RE = /ekg1-[A-Za-z0-9_-]{43}\.[A-Za-z0-9_-]{1,160}/g;
+  function saveGroups() { ls.set('ek_chat_groups', JSON.stringify(Object.keys(groups).map(function (k) { var g = groups[k]; return { k: C.hex(g.secret), n: g.name, p: g.pw ? 1 : 0 }; }))); }
+  function addGroup(secret, name, pw) {
+    var gk = C.groupKeys(secret);
+    if (groups[gk.pub]) { return groups[gk.pub]; }
+    var g = { secret: secret, sk: gk.sk, pub: gk.pub, name: cleanNick(name).slice(0, 40) || 'group', pw: !!pw, msgs: [], seen: {}, unread: 0 };
+    groups[gk.pub] = g; mine[idFor('g:' + gk.pub).pub] = 'g:' + gk.pub;
+    return g;
+  }
+  try { (JSON.parse(ls.get('ek_chat_groups') || '[]') || []).slice(0, GMAX).forEach(function (r) { if (r && /^[0-9a-f]{64}$/.test(r.k) && typeof r.n === 'string') { addGroup(C.unhex(r.k), r.n, r.p); } }); } catch (e) { }
   var chan = { msgs: [], seen: {}, people: {} };
   var dms = {};             // peer pubkey -> {nick, mine (my geohash identity), msgs:[], unread, seen:{}}
   var nicks = {};           // pubkey -> last nickname seen
@@ -198,6 +231,7 @@
 
   /* ---------------- channels ---------------- */
   function rememberId(gh) {
+    if (gh.slice(0, 2) === 'g:') { subInbox(); return; }
     var i = known.indexOf(gh); if (i >= 0) { known.splice(i, 1); }
     known.unshift(gh); known = known.slice(0, 12);
     ls.set('ek_chat_ids', JSON.stringify(known));
@@ -251,6 +285,7 @@
   /* ---------------- private messages ---------------- */
   function subInbox() {
     var pubs = known.map(function (g) { var id = idFor(g); mine[id.pub] = g; return id.pub; });
+    Object.keys(groups).forEach(function (a) { var id = idFor('g:' + a); mine[id.pub] = 'g:' + a; pubs.push(id.pub); });
     if (!pubs.length) { return; }
     pool.sub('dm', dmUrls(), [{ kinds: [1059], '#p': pubs, since: C.now() - 3 * 24 * 3600, limit: 300 }], onWrap);
   }
@@ -282,11 +317,104 @@
     if (!c.mine) { return; }
     rememberId(c.mine);
     c.unread = 0;
-    view = 'dm'; dmPeer = peer;
-    head(); schedule(renderList); schedule(renderDms); closeSide();
+    view = 'dm'; dmPeer = peer; grpId = null;
+    head(); schedule(renderList); schedule(renderDms); schedule(renderGroups); closeSide();
     $('ch-in').focus({ preventScroll: true });
   }
-  function showChan() { view = 'chan'; dmPeer = null; head(); schedule(renderList); schedule(renderDms); }
+  function showChan() { view = 'chan'; dmPeer = null; grpId = null; head(); schedule(renderList); schedule(renderDms); schedule(renderGroups); }
+
+  /* ---------------- private groups ---------------- */
+  var HIST = 7 * 24 * 3600;
+  function subGroups() {
+    var a = Object.keys(groups);
+    if (!a.length) { pool.unsub('grp'); return; }
+    /* the outer wrap's time is moved up to two days into the past, so look two days further back */
+    pool.sub('grp', dmUrls(), [{ kinds: [1059], '#p': a, since: C.now() - HIST - 2 * 24 * 3600, limit: 500 }], onGrp);
+  }
+  function onGrp(w) {
+    var g = groups[C.tag(w, 'p')];
+    if (!g) { return; }
+    var e = C.groupOpen(w, g);
+    if (!e) { return; }
+    var t = C.now();
+    if (e.created_at > t + 300 || e.created_at < t - HIST) { return; }
+    if (g.seen[e.id]) { return; }
+    var me = e.pubkey === idFor('g:' + g.pub).pub;
+    if (!me && muted[e.pubkey]) { return; }
+    /* history arrives in a burst, so only fresh messages count against the writer's rate */
+    if (!me && e.created_at > t - 60 && !allow(e.pubkey)) { return; }
+    var text = cleanText(e.content, 4000);
+    if (!text.trim()) { return; }
+    g.seen[e.id] = 1;
+    var n = cleanNick(C.tag(e, 'n')) || 'anon';
+    if (!me) { nicks[e.pubkey] = n; }
+    var a = g.msgs, i = a.length, item = { id: e.id, pub: e.pubkey, nick: me ? nick : n, text: text, at: e.created_at, me: me };
+    while (i > 0 && a[i - 1].at > e.created_at) { i--; }
+    a.splice(i, 0, item);
+    if (a.length > KEEP) { a.splice(0, a.length - KEEP); }
+    if (!me && !(view === 'grp' && grpId === g.pub && !doc.hidden) && e.created_at > t - 120) { g.unread++; bump(); }
+    if (view === 'grp' && grpId === g.pub) { schedule(renderList); }
+    schedule(renderGroups);
+  }
+  function openGroup(a) {
+    var g = groups[a]; if (!g) { return; }
+    g.unread = 0; view = 'grp'; grpId = a; dmPeer = null;
+    $('ch-ginv').hidden = true; leaveArm = 0;
+    head(); schedule(renderList); schedule(renderGroups); schedule(renderDms); closeSide();
+    $('ch-in').focus({ preventScroll: true });
+  }
+  function joinGroup(secret, name, pw, made) {
+    var gk = C.groupKeys(secret);
+    if (groups[gk.pub]) { toast(T('g_already')); openGroup(gk.pub); return; }
+    if (Object.keys(groups).length >= GMAX) { toast(T('g_max')); return; }
+    var g = addGroup(secret, name, pw);
+    saveGroups(); subGroups(); subInbox();
+    toast(T(made ? 'g_made' : 'g_joined', g.name));
+    openGroup(g.pub);
+    if (made) { showInvite(); }
+  }
+  function leaveGroup() {
+    var g = groups[grpId]; if (!g) { return; }
+    delete groups[grpId]; delete mine[idFor('g:' + g.pub).pub];
+    saveGroups(); subGroups(); subInbox();
+    toast(T('g_left', g.name)); showChan();
+  }
+  var leaveArm = 0;
+  function showInvite() {
+    var g = groups[grpId]; if (!g) { return; }
+    $('ch-ginv-code').value = C.groupInvite(g.secret, g.name);
+    $('ch-ginv').hidden = false;
+  }
+  function renderGroups() {
+    var box = $('ch-grps'); box.textContent = '';
+    var a = Object.keys(groups).sort(function (x, y) { return last(groups[y]) - last(groups[x]); });
+    if (!a.length) { box.appendChild(el('p', 'ch-note', T('g_none'))); return; }
+    a.forEach(function (k) {
+      var g = groups[k], b = el('button', 'ch-dmrow' + (view === 'grp' && grpId === k ? ' on' : ''));
+      b.type = 'button';
+      var nm = el('bdi', 'ch-dmnick', '👥 ' + g.name); nm.setAttribute('translate', 'no'); b.appendChild(nm);
+      if (g.unread) { b.appendChild(el('span', 'ch-badge', num(g.unread))).setAttribute('aria-label', T('unread', num(g.unread))); }
+      var lm = g.msgs[g.msgs.length - 1];
+      if (lm) { var pv = el('span', 'ch-dmpv', preview(lm.text)); pv.dir = 'auto'; b.appendChild(pv); }
+      b.addEventListener('click', function () { openGroup(k); });
+      box.appendChild(b);
+    });
+  }
+  function preview(t) { return t.replace(TOKEN_RE, '₿ ' + T('w_tok')).replace(GINV_RE, '👥 ' + T('g_inv')).slice(0, 60); }
+  function inviteCard(code) {
+    var p = C.groupParse(code), c = el('div', 'ch-tok ch-ginvc');
+    if (!p) { return c; }
+    var h = el('p', 'ch-tok-h'); h.appendChild(el('span', 'ch-tok-i', '👥')); h.appendChild(el('b', '', T('g_inv')));
+    var nm = el('bdi', 'ch-tok-a', cleanNick(p.name).slice(0, 40)); nm.setAttribute('translate', 'no'); h.appendChild(nm);
+    c.appendChild(h);
+    if (groups[C.groupKeys(p.secret).pub]) { c.appendChild(el('small', 'ch-tok-ok', T('g_inv_in'))); }
+    else {
+      var b = el('button', 'ch-btn ch-pri', T('g_inv_join')); b.type = 'button';
+      b.addEventListener('click', function () { joinGroup(p.secret, p.name, false, false); });
+      c.appendChild(b);
+    }
+    return c;
+  }
 
   /* ---------------- sending ---------------- */
   function send() {
@@ -295,6 +423,8 @@
     var lim = TOKEN_RE.test(text) ? 1900 : MAXLEN; TOKEN_RE.lastIndex = 0;
     if (Array.from(text).length > lim) { toast(T('toolong', num(lim))); return; }
     if (view === 'chan' && !cur) { toast(T('pick')); return; }
+    if (view === 'chan' && GINV_RE.test(text)) { GINV_RE.lastIndex = 0; toast(T('g_inv_pub')); return; }
+    GINV_RE.lastIndex = 0;
     if (!canSend()) { toast(T('slow')); return; }
     box.value = ''; grow(); counter();
     var item;
@@ -304,6 +434,12 @@
       c.seen[item.id] = 1; c.msgs.push(item);
       track(item, r.wraps[0], dmUrls());
       pool.publish(r.wraps[1], dmUrls());
+    } else if (view === 'grp') {
+      var g = groups[grpId], gm = idFor('g:' + g.pub), gw = C.groupWrap(text, g.pub, gm.sk, nick);
+      item = { id: gw.inner.id, pub: gm.pub, nick: nick, text: text, at: gw.inner.created_at, me: true, st: 0 };
+      g.seen[item.id] = 1; g.msgs.push(item);
+      track(item, gw.wrap, dmUrls());
+      schedule(renderGroups);
     } else {
       var me = idFor(cur.gh), e = C.geoMessage(text, cur.gh, me.sk, nick, cur.tp);
       item = { id: e.id, pub: me.pub, nick: nick, text: text, at: e.created_at, tp: cur.tp, me: true, st: 0 };
@@ -321,7 +457,9 @@
   function head() {
     var title = $('ch-title'), sub = $('ch-sub');
     title.textContent = ''; sub.textContent = '';
-    $('ch-back').hidden = view !== 'dm';
+    $('ch-back').hidden = view === 'chan';
+    $('ch-gbar').hidden = view !== 'grp';
+    if (view !== 'grp') { $('ch-ginv').hidden = true; }
     $('ch-levels').hidden = view !== 'chan' || !cur;
     if (view === 'dm') {
       var c = dms[dmPeer];
@@ -329,6 +467,12 @@
       var nm = el('bdi', 'ch-tnick', (nicks[dmPeer] || c.nick) + short(dmPeer)); nm.setAttribute('translate', 'no');
       title.appendChild(nm);
       $('ch-in').placeholder = T('placeholder_dm');
+    } else if (view === 'grp') {
+      var g = groups[grpId];
+      title.appendChild(el('span', 'ch-tlab', T('g_label')));
+      var gn = el('bdi', 'ch-tnick', g.name); gn.setAttribute('translate', 'no'); title.appendChild(gn);
+      sub.appendChild(el('span', 'ch-far', '🔒' + (g.pw ? ' ' + T('g_pw') : '')));
+      $('ch-in').placeholder = T('g_ph');
     } else if (cur) {
       var lev = levelOf(cur.gh.length);
       title.appendChild(el('span', 'ch-tlab', cur.name || T(lev)));
@@ -375,11 +519,11 @@
   }
   var stick = true;
   function renderList() {
-    var list = $('ch-list'), msgs = view === 'dm' ? (dms[dmPeer] ? dms[dmPeer].msgs : []) : chan.msgs;
+    var list = $('ch-list'), msgs = view === 'dm' ? (dms[dmPeer] ? dms[dmPeer].msgs : []) : view === 'grp' ? (groups[grpId] ? groups[grpId].msgs : []) : chan.msgs;
     stick = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
     list.textContent = '';
     if (!msgs.length) {
-      list.appendChild(el('p', 'ch-empty', view === 'dm' ? T('dm_empty') : cur ? T('empty') : ''));
+      list.appendChild(el('p', 'ch-empty', view === 'dm' ? T('dm_empty') : view === 'grp' ? T('g_empty') : cur ? T('empty') : ''));
       if (view === 'chan' && !cur) {
         var w = $('ch-welcome-t').content.cloneNode(true), ws = w.querySelectorAll('[data-lang]');
         for (var i = 0; i < ws.length; i++) { ws[i].hidden = ws[i].getAttribute('data-lang') !== lang; }
@@ -400,9 +544,11 @@
       if (m.me && m.st === 1) { top.appendChild(el('span', 'ch-ok', '✓')).title = T('sent'); }
       if (m.me && m.st === 2) { top.appendChild(el('span', 'ch-bad', T('failed'))); }
       row.appendChild(top);
-      var toks = m.text.match(TOKEN_RE), rest = toks ? m.text.replace(TOKEN_RE, '').trim() : m.text;
+      var toks = m.text.match(TOKEN_RE), invs = m.text.match(GINV_RE), rest = m.text;
+      if (toks) { rest = rest.replace(TOKEN_RE, ''); } if (invs) { rest = rest.replace(GINV_RE, ''); } rest = rest.trim();
       if (rest) { var body = el('p', 'ch-text', rest); body.dir = 'auto'; row.appendChild(body); }
       if (toks) { toks.slice(0, 3).forEach(function (tk) { row.appendChild(tokenCard(tk, m.me)); }); }
+      if (invs && view !== 'chan') { invs.slice(0, 2).forEach(function (iv) { row.appendChild(inviteCard(iv)); }); }
       frag.appendChild(row);
     });
     list.appendChild(frag);
@@ -419,7 +565,7 @@
       b.appendChild(nm);
       if (c.unread) { b.appendChild(el('span', 'ch-badge', num(c.unread))).setAttribute('aria-label', T('unread', num(c.unread))); }
       var lm = c.msgs[c.msgs.length - 1];
-      if (lm) { var pv = el('span', 'ch-dmpv', lm.text.replace(TOKEN_RE, '₿ ' + T('w_tok')).slice(0, 60)); pv.dir = 'auto'; b.appendChild(pv); }
+      if (lm) { var pv = el('span', 'ch-dmpv', preview(lm.text)); pv.dir = 'auto'; b.appendChild(pv); }
       b.addEventListener('click', function () { openDm(p); });
       box.appendChild(b);
     });
@@ -432,7 +578,7 @@
   }
   var baseTitle = doc.title;
   doc.addEventListener('visibilitychange', function () {
-    if (!doc.hidden) { hiddenNew = 0; doc.title = baseTitle; if (view === 'dm' && dms[dmPeer]) { dms[dmPeer].unread = 0; schedule(renderDms); } presence(); }
+    if (!doc.hidden) { hiddenNew = 0; doc.title = baseTitle; if (view === 'dm' && dms[dmPeer]) { dms[dmPeer].unread = 0; schedule(renderDms); } if (view === 'grp' && groups[grpId]) { groups[grpId].unread = 0; schedule(renderGroups); } presence(); }
   });
 
   /* ---------------- the name menu ---------------- */
@@ -445,7 +591,7 @@
     $('ch-m-mute').textContent = muted[pub] ? T('unmute') : T('mute');
     $('ch-m-dm').textContent = T('dm');
     $('ch-m-at').textContent = T('mention');
-    $('ch-m-at').hidden = view !== 'chan';
+    $('ch-m-at').hidden = view === 'dm';
     menu.hidden = false;
     var r = btn.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
     var x = Math.max(8, Math.min(win.innerWidth - w - 8, (de.dir === 'rtl' ? r.right - w : r.left)));
@@ -527,7 +673,7 @@
   }
   win.EKCHAT = {
     lang: function () { return lang; }, num: num, toast: toast, clean: function (s, n) { return cleanNick(String(s || '')).slice(0, n || 60); },
-    inDm: function () { return view === 'dm'; },
+    inDm: function () { return view === 'dm' || view === 'grp'; },
     insert: function (t) { var b = $('ch-in'); b.value = (b.value ? b.value.replace(/\s+$/, '') + ' ' : '') + t; grow(); counter(); b.focus({ preventScroll: true }); },
     refresh: function () { schedule(renderList); },
     ready: function () { var w = wWait; wWait = []; w.forEach(function (f) { try { f(); } catch (e) { } }); schedule(renderList); }
@@ -535,8 +681,10 @@
   $('ch-wallet-btn').addEventListener('click', function () { closeSide(); loadWallet(function () { win.EKWALLET.open(); }); });
 
   function relabel() {
-    head(); renderList(); renderDms(); renderCities();
+    head(); renderList(); renderDms(); renderGroups(); renderCities();
     $('ch-nick').value = nick;
+    $('ch-gnew-n').placeholder = T('g_name_ph'); $('ch-gnew-p').placeholder = T('g_pw_ph');
+    $('ch-gjoin-n').placeholder = T('g_code_ph'); $('ch-gjoin-p').placeholder = T('g_pw2_ph');
   }
 
   /* ---------------- wiring ---------------- */
@@ -552,14 +700,14 @@
   $('ch-help').addEventListener('click', function (e) { if (e.target === this) { closeHelp(); } });
   wireWelcome($('ch-tip'));
   $('ch-tip-x').addEventListener('click', function () { $('ch-tip').hidden = true; ls.set('ek_chat_help', '1'); });
-  $('ch-m-dm').addEventListener('click', function () { var p = menuFor; closeMenu(); openDm(p); });
+  $('ch-m-dm').addEventListener('click', function () { var p = menuFor; closeMenu(); openDm(p, view === 'grp' && grpId ? 'g:' + grpId : undefined); });
   $('ch-m-at').addEventListener('click', function () {
     var p = menuFor; closeMenu();
     var b = $('ch-in'); b.value = (b.value ? b.value + ' ' : '') + '@' + (nicks[p] || 'anon') + short(p) + ' '; b.focus({ preventScroll: true }); grow(); counter();
   });
   $('ch-m-mute').addEventListener('click', function () {
     var p = menuFor; closeMenu();
-    if (muted[p]) { delete muted[p]; } else { muted[p] = 1; chan.msgs = chan.msgs.filter(function (m) { return m.pub !== p; }); if (dmPeer === p) { showChan(); } }
+    if (muted[p]) { delete muted[p]; } else { muted[p] = 1; chan.msgs = chan.msgs.filter(function (m) { return m.pub !== p; }); Object.keys(groups).forEach(function (k) { groups[k].msgs = groups[k].msgs.filter(function (m) { return m.pub !== p; }); }); if (dmPeer === p) { showChan(); } }
     ls.set('ek_chat_muted', JSON.stringify(Object.keys(muted).slice(0, 500)));
     schedule(renderList); schedule(renderDms); statusLine();
   });
@@ -585,10 +733,45 @@
   });
   $('ch-wipe').addEventListener('click', function () {
     if (!win.confirm(T('wipe_q'))) { return; }
-    ['ek_chat_seed', 'ek_chat_nick', 'ek_chat_muted', 'ek_chat_ids', 'ek_chat_last', 'ek_chat_help'].forEach(ls.del);
+    ['ek_chat_seed', 'ek_chat_nick', 'ek_chat_muted', 'ek_chat_ids', 'ek_chat_last', 'ek_chat_help', 'ek_chat_groups'].forEach(ls.del);
     pool.close();
     toast(T('wiped'));
     setTimeout(function () { win.location.reload(); }, 600);
+  });
+  /* groups: make, join, invite, leave */
+  var gBusy = false;
+  $('ch-gnew-f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (gBusy) { return; }
+    var name = cleanNick($('ch-gnew-n').value).slice(0, 40), pass = $('ch-gnew-p').value;
+    if (!name) { toast(T('g_name_need')); return; }
+    if (pass && pass.length < 8) { toast(T('g_pw_short')); return; }
+    if (!pass) { $('ch-gnew-n').value = ''; joinGroup(C.newSecret(), name, false, true); return; }
+    gBusy = true; toast(T('g_wait'));
+    C.groupFromPassword(name, pass).then(function (k) { gBusy = false; $('ch-gnew-n').value = ''; $('ch-gnew-p').value = ''; joinGroup(k, name, true, true); }, function () { gBusy = false; toast(T('loc_fail')); });
+  });
+  $('ch-gjoin-f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (gBusy) { return; }
+    var v = $('ch-gjoin-n').value.trim(), pass = $('ch-gjoin-p').value, inv = C.groupParse(v.replace(/\s+/g, ''));
+    if (inv) { $('ch-gjoin-n').value = ''; joinGroup(inv.secret, inv.name, false, false); return; }
+    var name = cleanNick(v).slice(0, 40);
+    if (!name || !pass) { toast(T('g_join_need')); return; }
+    if (pass.length < 8) { toast(T('g_pw_short')); return; }
+    gBusy = true; toast(T('g_wait'));
+    C.groupFromPassword(name, pass).then(function (k) { gBusy = false; $('ch-gjoin-n').value = ''; $('ch-gjoin-p').value = ''; joinGroup(k, name, true, false); }, function () { gBusy = false; toast(T('loc_fail')); });
+  });
+  $('ch-g-inv').addEventListener('click', function () { if ($('ch-ginv').hidden) { showInvite(); } else { $('ch-ginv').hidden = true; } });
+  $('ch-ginv-copy').addEventListener('click', function () {
+    var box = $('ch-ginv-code'), v = box.value;
+    function fallback() { box.focus(); box.select(); try { if (doc.execCommand('copy')) { toast(T('g_copied')); return; } } catch (x) { } toast(T('g_copy_fail')); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(v).then(function () { toast(T('g_copied')); }, fallback); } else { fallback(); }
+  });
+  $('ch-g-leave').addEventListener('click', function () {
+    var b = this;
+    if (leaveArm && Date.now() - leaveArm < 5000) { leaveArm = 0; b.classList.remove('arm'); leaveGroup(); return; }
+    leaveArm = Date.now(); b.classList.add('arm'); toast(T('g_leave_q'));
+    setTimeout(function () { b.classList.remove('arm'); }, 5000);
   });
   setInterval(function () { if (!doc.hidden) { statusLine(); } }, 30000);
 
@@ -598,7 +781,7 @@
   if (!ls.get('ek_chat_help')) { $('ch-tip').hidden = false; }
   if (lang !== 'fa') { ap(lang); } else { relabel(); }
   loadRelays().then(function () {
-    subInbox();
+    subInbox(); subGroups();
     var lastC = null;
     try { lastC = JSON.parse(ls.get('ek_chat_last') || 'null'); } catch (e) { }
     var q = EMBED ? '' : (win.location.hash || '').replace(/^#/, '').toLowerCase();

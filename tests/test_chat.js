@@ -42,11 +42,32 @@ ok(r.wraps[0].pubkey !== C.pubOf(a), 'wrap key is random');
 var got = C.dmOpen(r.wraps[0], b); ok(got && got.text === 'یک پیام خصوصی' && got.from === C.pubOf(a) && got.to === C.pubOf(b), 'open');
 var self = C.dmOpen(r.wraps[1], a); ok(self && self.text === 'یک پیام خصوصی' && self.to === C.pubOf(b), 'self copy');
 ok(C.dmOpen(r.wraps[0], a) === null, 'wrong reader');
+/* private groups */
+var gs = C.newSecret(), g = C.groupKeys(gs), g2 = C.groupKeys(C.newSecret());
+ok(/^[0-9a-f]{64}$/.test(g.pub) && g.pub !== g2.pub, 'group keys');
+var ma = C.memberKey(seed, g.pub), mb = C.memberKey(C.newSecret(), g.pub);
+ok(C.hex(ma) !== C.hex(C.memberKey(seed, g2.pub)) && C.hex(ma) !== C.hex(a), 'member key per group');
+var gw = C.groupWrap('سلام گروه', g.pub, ma, 'omid');
+ok(C.verify(gw.wrap) && gw.wrap.kind === 1059 && C.tag(gw.wrap, 'p') === g.pub && gw.wrap.pubkey !== C.pubOf(ma), 'group wrap');
+var gi = C.groupOpen(gw.wrap, g); ok(gi && gi.content === 'سلام گروه' && gi.pubkey === C.pubOf(ma) && C.tag(gi, 'n') === 'omid', 'group open');
+ok(C.groupOpen(gw.wrap, g2) === null, 'other group cannot read');
+var gbad = JSON.parse(JSON.stringify(gw.wrap)); gbad.tags = [['p', g2.pub]]; ok(C.groupOpen(gbad, g) === null, 'retagged wrap');
+var inv = C.groupInvite(gs, 'دوستان سنه'), gp = C.groupParse(inv);
+ok(/^ekg1-[A-Za-z0-9_-]{43}\.[A-Za-z0-9_-]+$/.test(inv) && gp && C.hex(gp.secret) === C.hex(gs) && gp.name === 'دوستان سنه', 'invite');
+ok(C.groupParse('ekg1-abc.def') === null && C.groupParse('x') === null && C.groupParse('ekg1-' + 'A'.repeat(43) + '.') === null, 'bad invite');
+ok(C.groupName('  Kurd   Coin ') === 'kurd coin', 'group name');
+var pending = C.groupFromPassword('Kurd Coin', 'secret-pass-1').then(function (k1) {
+  return C.groupFromPassword(' kurd  coin', 'secret-pass-1').then(function (k2) {
+    return C.groupFromPassword('kurd coin', 'secret-pass-2').then(function (k3) {
+      ok(k1.length === 32 && C.hex(k1) === C.hex(k2), 'password group: same name and password -> same group');
+      ok(C.hex(k1) !== C.hex(k3), 'password group: other password -> other group');
+    });
+  });
+});
 /* relay urls */
 ok(C.relayUrl('nos.lol') === 'wss://nos.lol', 'url1');
 ok(C.relayUrl('ws://x.com') === null && C.relayUrl('wss://localhost') === null && C.relayUrl('wss://10.0.0.1') === null, 'url2');
 ok(C.relayUrl('wss://relay.example.com/inbox') === 'wss://relay.example.com/inbox', 'url3');
 var near = C.nearest([['a.com', 35.5, 45.4], ['b.com', 52.5, 13.4], ['c.com', 40.7, -74]], C.ghEncode(35.56, 45.43, 5), 2);
 ok(near[0] === 'wss://a.com' && near[1] === 'wss://b.com', 'nearest');
-console.log((n - fails) + '/' + n + ' passed');
-process.exit(fails ? 1 : 0);
+pending.then(function () { console.log((n - fails) + '/' + n + ' passed'); process.exit(fails ? 1 : 0); }, function (x) { console.log('FAIL password', x); process.exit(1); });
