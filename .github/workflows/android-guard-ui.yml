@@ -1,17 +1,16 @@
 name: Android phone guard screen test + unsigned release build
 
 # Author: Omid Dabbaghchi Mokri.
-# 1) Builds the release APK exactly from android/ but signed with a throwaway key, and prints its zip-aligned, unsigned
-#    form into the log (lines that start with UNS), so it can be signed with the release key outside GitHub. The
-#    release key is never here.
+# 1) Builds the release APK exactly from android/ but signed with a throwaway key, and keeps its zip-aligned, unsigned
+#    form, so it can be signed with the release key outside GitHub. The release key is never here.
 # 2) Builds a debuggable test copy whose phone guard screen can be opened directly, runs it on an Android 13 emulator,
-#    taps «روشن کردن و بررسی همین حالا» and prints small screenshots of each step (lines that start with SHOT).
-# Manual only.
+#    taps «روشن کردن و بررسی همین حالا» and takes small screenshots of each step.
+# Both land on a branch of their own, ci-guard-<run>, never on main. Manual only.
 on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   guard-ui:
@@ -30,10 +29,10 @@ jobs:
           sudo apt-get install -y -q aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 imagemagick
           keytool -genkeypair -keystore /tmp/test.p12 -storetype PKCS12 -storepass testpass -keypass testpass -alias entekhab \
             -keyalg RSA -keysize 2048 -validity 2 -dname "CN=entekhab test"
-          cd android
-          KEYSTORE=/tmp/test.p12 KS_PASS=testpass OUT=/tmp/rel bash build.sh
-          base64 -w0 /tmp/rel/aligned.apk | fold -w 60000 | nl -w1 -s' ' | sed 's/^/UNS /'
-          echo "UNS-END $(sha256sum /tmp/rel/aligned.apk | cut -d' ' -f1)"
+          mkdir -p /tmp/out && cd android
+          set -o pipefail
+          KEYSTORE=/tmp/test.p12 KS_PASS=testpass OUT=/tmp/rel bash build.sh 2>&1 | tee /tmp/out/build.txt
+          cp /tmp/rel/aligned.apk /tmp/out/unsigned.apk && sha256sum /tmp/out/unsigned.apk | tee -a /tmp/out/build.txt
       - name: Build a test copy with the guard screen opened directly
         run: |
           cd android
@@ -54,4 +53,11 @@ jobs:
           target: google_apis
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash android/guard-ui.sh /tmp/test.apk
+          script: bash android/guard-ui.sh /tmp/test.apk /tmp/out
+      - name: Keep the results on a branch of their own
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cd /tmp/out && ls -la
+          git init -q -b ci-guard-${{ github.run_id }} . && git add -A
+          git -c user.name="entekhab-ci" -c user.email="ci@entekhab.net" commit -q -m "guard screen test ${{ github.run_id }} - Omid Dabbaghchi Mokri"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/ci-guard-${{ github.run_id }}
