@@ -156,6 +156,17 @@ GUIDE = [
          "بە دوگمەکانی سەرەوەی نامەکان قەبارەی کەناڵ بگۆڕە. ئەگەر لە شوێنێکی ترەوە بێیتە کەناڵی شارێک، لە تەنیشت ناوت «لە دوورەوە» دەردەکەوێت.",
          "Change the channel size with the buttons above the messages. If you join a city's channel from elsewhere, people see “from afar” next to your name."),
     ]),
+    ("📈", ("اتاق‌های بازار", "ژوورەکانی بازاڕ", "Market rooms"), [
+        ("هفت اتاق عمومی برای همه، هر جا که باشند: بیت‌کوین، اتریوم، آلت‌کوین‌ها، فیوچرز و مشتقات، تحلیل تکنیکال، دیفای و پرسش و پاسخ. از «کانال‌ها» یا صفحهٔ اول چت بازشان کنید.",
+         "حەوت ژووری گشتی بۆ هەمووان، لە هەر کوێیەک بن: بیتکۆین، ئیتریۆم، ئاڵتکۆینەکان، فیوچەرز و دارێژراوەکان، شیکاریی تەکنیکی، دیفای و پرسیار و وەڵام. لە «کەناڵەکان» یان پەڕەی یەکەمی چاتەکە بیانکەرەوە.",
+         "Seven public rooms for everyone, wherever they are: Bitcoin, Ethereum, altcoins, futures and derivatives, technical analysis, DeFi, and Q&A. Open them from “Channels” or the chat's first screen."),
+        ("برخلاف کانال‌های ناحیه، پیام‌های اتاق تا یک روز روی رله‌ها می‌مانند؛ کسی که دیرتر بیاید گفت‌وگوی امروز را می‌بیند.",
+         "بە پێچەوانەی کەناڵەکانی ناوچە، نامەکانی ژوور تا ڕۆژێک لەسەر ڕیلەکان دەمێننەوە؛ ئەوەی درەنگتر بێت گفتوگۆی ئەمڕۆ دەبینێت.",
+         "Unlike area channels, room messages stay on the relays for a day; whoever comes later sees today's conversation."),
+        ("در هر اتاق نام و کلیدتان جداست، پس کسی نمی‌تواند پیام‌هایتان در اتاق‌ها و کانال‌ها را به هم وصل کند. توصیهٔ خرید و فروش و وعدهٔ سود را باور نکنید.",
+         "لە هەر ژوورێکدا ناو و کلیلەکەت جیایە، بۆیە کەس ناتوانێت نامەکانت لە ژوور و کەناڵەکاندا پێکەوە گرێ بدات. باوەڕ بە ئامۆژگاریی کڕین و فرۆشتن و بەڵێنی قازانج مەکە.",
+         "Each room gives you a separate name and key, so nobody can link your messages across rooms and channels. Don't trust buy or sell tips or promises of profit."),
+    ]),
     ("🔒", ("پیام خصوصی", "نامەی تایبەت", "Private messages"), [
         ("روی نام کسی در کانال بزنید و «پیام خصوصی» را انتخاب کنید. گفت‌وگوها در بخش «گفت‌وگوهای خصوصی» می‌مانند و پیام تازه با عدد نشان داده می‌شود.",
          "لەسەر ناوی کەسێک لە کەناڵدا دابگرە و «نامەی تایبەت» هەڵبژێرە. گفتوگۆکان لە بەشی «گفتوگۆ تایبەتەکان» دەمێننەوە و نامەی نوێ بە ژمارە پیشان دەدرێت.",
@@ -272,10 +283,12 @@ def parts():
 <ul class="ch-wpts">
 <li>{tri("<b>بدون ثبت‌نام:</b> نه ایمیل، نه شماره تلفن. فقط یک نام بگذارید و بنویسید.", "<b>بێ تۆمارکردن:</b> نە ئیمەیڵ، نە ژمارەی تەلەفۆن. تەنها ناوێک دابنێ و بنووسە.", "<b>No sign-up:</b> no email, no phone number. Pick a name and write.")}</li>
 <li>{tri("<b>کانال عمومی:</b> هرچه در کانال بنویسید، همهٔ کسانی که آنجا هستند می‌بینند.", "<b>کەناڵی گشتی:</b> هەرچی لە کەناڵدا بنووسیت، هەموو ئەوانەی لەوێن دەیبینن.", "<b>Public channels:</b> everyone in a channel sees what you write there.")}</li>
+<li>{tri("<b>اتاق‌های بازار:</b> بیت‌کوین، اتریوم، آلت‌کوین‌ها، فیوچرز، تحلیل تکنیکال، دیفای و پرسش و پاسخ؛ پیام‌ها تا یک روز می‌مانند.", "<b>ژوورەکانی بازاڕ:</b> بیتکۆین، ئیتریۆم، ئاڵتکۆینەکان، فیوچەرز، شیکاریی تەکنیکی، دیفای و پرسیار و وەڵام؛ نامەکان تا ڕۆژێک دەمێننەوە.", "<b>Market rooms:</b> Bitcoin, Ethereum, altcoins, futures, technical analysis, DeFi and Q&amp;A; messages stay a day.")}</li>
 <li>{tri("<b>پیام خصوصی:</b> روی نام کسی بزنید؛ فقط شما دو نفر آن را می‌خوانید.", "<b>نامەی تایبەت:</b> لەسەر ناوی کەسێک دابگرە؛ تەنها ئێوە دوو کەس دەیخوێننەوە.", "<b>Private messages:</b> tap someone's name; only the two of you can read them.")}</li>
 </ul>
 <div class="ch-wbtns"><button type="button" class="ch-btn ch-pri" data-act="locate">{tri("کانال ناحیهٔ من", "کەناڵی ناوچەکەم", "My area's channel")}</button>
 <button type="button" class="ch-btn" data-act="cities">{tri("انتخاب شهر", "هەڵبژاردنی شار", "Pick a city")}</button>
+<button type="button" class="ch-btn" data-act="rooms">{tri("اتاق‌های بازار", "ژوورەکانی بازاڕ", "Market rooms")}</button>
 <button type="button" class="ch-btn" data-act="help">{tri("راهنمای کامل", "ڕێنمایی تەواو", "Full guide")}</button></div>
 <p class="ch-note">{tri("موقعیت دقیق شما هیچ‌جا فرستاده نمی‌شود: مرورگر فقط یک کد ناحیهٔ تقریبی می‌سازد.",
                         "شوێنی وردت هیچ کوێیەک نانێردرێت: وێبگەڕەکە تەنها کۆدێکی نزیکەیی ناوچە دروست دەکات.",
@@ -286,6 +299,7 @@ def parts():
 <section class="ch-sec"><h3>{tri("ناحیهٔ من", "ناوچەکەم", "My area")}</h3>
 <button type="button" class="ch-btn ch-pri ch-wide" id="ch-locate">{tri("پیدا کردن کانال ناحیهٔ من", "دۆزینەوەی کەناڵی ناوچەکەم", "Find my area's channel")}</button>
 <p class="ch-note" id="ch-locst" role="status" aria-live="polite"></p></section>
+<section class="ch-sec"><h3>{tri("اتاق‌های بازار", "ژوورەکانی بازاڕ", "Market rooms")}</h3><div class="ch-cities" id="ch-rooms"></div></section>
 <section class="ch-sec"><h3>{tri("شهرها", "شارەکان", "Cities")}</h3><div class="ch-cities" id="ch-cities"></div></section>
 <section class="ch-sec"><h3>{tri("رفتن با کد ناحیه", "چوون بە کۆدی ناوچە", "Go to an area code")}</h3>
 <form class="ch-row" id="ch-code-f" autocomplete="off"><input id="ch-code" type="text" maxlength="9" dir="ltr" spellcheck="false" autocapitalize="off" placeholder="#sv8" aria-label="area code">
