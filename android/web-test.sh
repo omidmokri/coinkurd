@@ -28,17 +28,17 @@ PY
   echo "ui dump: $(wc -c < /tmp/u.xml) bytes, $(grep -o '<node' /tmp/u.xml | wc -l) nodes"
   if [ -n "$b" ]; then echo "tap '$1' at $b"; adb shell input tap $b; else echo "tap '$1' by fallback $2 $3"; adb shell input tap $2 $3; fi
 }
-for v in old new; do
+for v in new old; do
   port=8001; [ $v = new ] && port=8000
   adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null
   timeout 40 adb shell am start -W -a android.intent.action.VIEW -d "http://10.0.2.2:$port/" -n $PKG/.MainActivity >/dev/null
   sleep 25; shot $v home
-  tapText "همه" $((W * 135 / 1000)) $((H - 236))
+  tapText "همه" $((W * 135 / 1000)) $((H - 48 - 42))
   sleep 0.4; shot $v menu-0.4s
   sleep 1.6; shot $v menu-2s
   sleep 10; shot $v menu-after-rest
   adb shell input swipe $((W / 2)) $((H * 6 / 10)) $((W / 2)) $((H * 4 / 10)) 300; sleep 1; shot $v menu-scrolled
-  tapText "امنیت گوشی" $((W * 7 / 10)) $((H * 3 / 10)); sleep 1.5; shot $v menu-group
+  tapText "امنیت گوشی" $((W * 8 / 10)) $((H * 22 / 100)); sleep 1.5; shot $v menu-group
   adb shell input keyevent 4; sleep 2; shot $v menu-closed
   timeout 40 adb shell am start -W -a android.intent.action.VIEW -d "http://10.0.2.2:$port/chat/" -n $PKG/.MainActivity >/dev/null
   sleep 20; shot $v chat
