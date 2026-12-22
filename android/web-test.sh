@@ -8,6 +8,7 @@ APK=$1; PKG=net.entekhab.app
 adb install -r "$APK" >/dev/null 2>&1 || adb install -r "$APK"
 adb shell settings put system screen_off_timeout 1800000
 adb shell input keyevent 82
+adb shell wm size 720x1520; adb shell wm density 320; sleep 2   # a usual phone: 360 x 760 css pixels
 adb shell dumpsys webviewupdate | grep -i "current webview package" || true
 W=$(adb shell wm size | tail -1 | sed 's/.*: //;s/x.*//'); H=$(adb shell wm size | tail -1 | sed 's/.*x//' | tr -d '\r')
 shot() { adb exec-out screencap -p > /tmp/s.png; convert /tmp/s.png -resize 300x -quality 55 /tmp/s.jpg; echo "SHOT $1 $2 $(base64 -w0 /tmp/s.jpg)"; }
@@ -25,6 +26,7 @@ for m in re.finditer(r'<node [^>]*>', s):
             x1, y1, x2, y2 = map(int, b.groups()); print((x1 + x2) // 2, (y1 + y2) // 2); break
 PY
 )
+  echo "ui dump: $(wc -c < /tmp/u.xml) bytes, $(grep -o '<node' /tmp/u.xml | wc -l) nodes"
   if [ -n "$b" ]; then echo "tap '$1' at $b"; adb shell input tap $b; else echo "tap '$1' by fallback $2 $3"; adb shell input tap $2 $3; fi
 }
 for v in old new; do
@@ -32,7 +34,7 @@ for v in old new; do
   adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null
   adb shell am start -W -a android.intent.action.VIEW -d "http://10.0.2.2:$port/" -n $PKG/.MainActivity >/dev/null
   sleep 25; shot $v home
-  tapText "همه" $((W * 135 / 1000)) $((H - H * 75 / 1000))
+  tapText "همه" $((W * 135 / 1000)) $((H - 96 - 84))
   sleep 0.4; shot $v menu-0.4s
   sleep 1.6; shot $v menu-2s
   sleep 10; shot $v menu-after-rest
