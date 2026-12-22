@@ -58,6 +58,7 @@ import bot_pages as PGB  # noqa: E402  (every page of the site, from the site me
 import bot_world as WLB  # noqa: E402  (/world/: live world counters and the post studio)  (the market map: /heatmap/, /bubbles/, /money-flow/, /liquidity/, /etf/)
 import bot_obs as OBS  # noqa: E402  (the Observatory: /charts/ — liquidation heatmap and map)
 import bot_clips as CL  # noqa: E402
+import post_unit as PU  # noqa: E402  (channel posts: one picture + its full text, always together)
 import bot_digest as DG  # noqa: E402  (the morning news list and the economic calendar in the channel)
 import bot_proxy as PX  # noqa: E402
 import bot_proxy2 as PX2  # noqa: E402
@@ -1200,10 +1201,46 @@ def _image_bytes(url):
     return None
 
 
-def group_send(chat_id, text, kb=None, plain=False, photo=None, video=None, photos=None, **kw):
+def _one_unit(chat_id, body, img, kb=None, image_path=None, **kw):
+    """one message with the picture AND the whole text (owner's rule, 2026-12-22; scripts/post_unit.py):
+    a caption when the text fits, else the text with the picture put online and shown above it.
+    -> Telegram's answer, or ok False "held: ..." when the picture could not be put online (nothing was sent)"""
+    kw.pop("link_preview_options", None)
+    if PU.fits_caption(body):
+        data = {"chat_id": chat_id, "caption": body, "parse_mode": "HTML"}
+        data.update({k: v for k, v in kw.items() if v is not None})
+        if kb:
+            data["reply_markup"] = json.dumps(kb)
+        return _with_emoji(chat_id, "caption", data,
+                           lambda d: _post_with_retry("sendPhoto", d, files={"photo": ("coin_kurd.jpg", img)}))
+    url, path = PU.host(img, image_path, DP.push_files, MAIN_WT)
+    if not url:
+        log.warning("post held: its picture could not be put online")
+        return {"ok": False, "description": "held: the picture could not be put online"}
+    data = {"chat_id": chat_id, "text": body, "parse_mode": "HTML",
+            "link_preview_options": {"url": url, "prefer_large_media": True, "show_above_text": True}}
+    data.update({k: v for k, v in kw.items() if v is not None})
+    if kb:
+        data["reply_markup"] = kb
+    r = _with_emoji(chat_id, "text", data, lambda d: _post_with_retry("sendMessage", d))
+    if r.get("ok"):
+        r["hosted"] = path
+    return r
+
+
+def group_send(chat_id, text, kb=None, plain=False, photo=None, video=None, photos=None, image=None, image_path=None,
+               **kw):
     """post to the group; with a picture the summary becomes its caption (summaries are ≤1024 chars, the caption limit).
-    The picture is downloaded and uploaded by the bot, because Telegram cannot fetch t.me CDN links itself."""
+    The picture is downloaded and uploaded by the bot, because Telegram cannot fetch t.me CDN links itself.
+    image: the post's own picture (bytes), sent with the whole text as one message (_one_unit).
+    In the channel and the VIP channel (PU.strict) nothing goes out as text alone: a post without a picture gets one
+    drawn from its text, and one whose picture cannot be made or put online is held (ok False) for a later try."""
     body = fix_amp(D.e(text) if plain else text)
+    strict = PU.strict(chat_id)
+    if strict:
+        body = PU.tidy(body)
+    if image:
+        return _one_unit(chat_id, body, image, kb, image_path, **kw)
     if video:                                    # bytes of an mp4 made by the bot (bot_reel)
         data = {"chat_id": chat_id, "caption": body, "parse_mode": "HTML", "supports_streaming": "true"}
         data.update({k: v for k, v in kw.items() if v is not None})
@@ -1238,7 +1275,16 @@ def group_send(chat_id, text, kb=None, plain=False, photo=None, video=None, phot
                             lambda d: _post_with_retry("sendPhoto", d, files={"photo": ("chart.jpg", img)}))
             if r.get("ok"):
                 return r
-        log.info("picture unavailable for this post; sending text only")
+            if strict:                           # e.g. a caption over 1024: the same picture, the text above it
+                return _one_unit(chat_id, body, img, kb, image_path, **kw)
+        if not strict:
+            log.info("picture unavailable for this post; sending text only")
+    if strict and not ((kw.get("link_preview_options") or {}).get("url")):
+        img = PU.auto_card(body)
+        if not img:
+            log.warning("channel post held: no picture could be drawn for it")
+            return {"ok": False, "description": "held: no picture could be drawn"}
+        return _one_unit(chat_id, body, img, kb, image_path, **kw)
     data = {"chat_id": chat_id, "text": body, "parse_mode": "HTML", "link_preview_options": {"is_disabled": True}}
     data.update({k: v for k, v in kw.items() if v is not None})
     if kb:
@@ -2257,8 +2303,11 @@ def main():
     # workflow as well (it also copies the "too big" videos the server never saw); here only with AI_CHANNEL_POSTS=bot
     if os.environ.get("AI_CHANNEL_POSTS", "actions") == "bot":
         CL.start(s, group_send, CHANNEL)
-    DG.start(s, group_send, CHANNEL, D.load,
-             lambda p: DP.ai.generate(p, temperature=0.2, max_tokens=3500))   # 07:00 news list, 08:00 calendar (Tehran)
+    # the news list and the calendar must go out with their picture (owner's rule, 2026-12-22), drawn where the card
+    # fonts and the keys are: so since then the channel-ai workflow sends them; here only with AI_CHANNEL_POSTS=bot
+    if os.environ.get("AI_CHANNEL_POSTS", "actions") == "bot":
+        DG.start(s, group_send, CHANNEL, D.load,
+                 lambda p: DP.ai.generate(p, temperature=0.2, max_tokens=3500))   # 07:00 news list, 08:00 calendar
     AL.start(s, API, CHANNEL, sorted(ADMIN_IDS), V.SIG, lambda: (save_state(s), push_state()),
              DP.push_files, MAIN_WT)          # picture report: 07:30 and 19:30 Tehran
     # Owner's rule (Dec 4): a channel post is sent once, complete, and is never deleted or deleted-and-sent-again.

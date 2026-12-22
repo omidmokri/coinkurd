@@ -1,0 +1,32 @@
+name: Post check
+
+# By hand only: checks that channel posts get their picture (scripts/post_check.py). Sends nothing to Telegram.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          pip install requests beautifulsoup4 pillow arabic-reshaper python-bidi fonttools playwright
+          python scripts/infocard.py --check
+      - name: Check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CARD_STYLES: "on"
+          CHROME: /usr/bin/google-chrome
+        run: python scripts/post_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cards
+          path: /tmp/card_*.jpg
+          retention-days: 3

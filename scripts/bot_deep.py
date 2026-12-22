@@ -326,9 +326,10 @@ def push_files(worktree, files, msg):
     """files: {repo_path: bytes|str} -> True when on origin/main"""
     if not worktree:
         return False
-    git = lambda *a: subprocess.run(["git", "-C", worktree, *a], capture_output=True, text=True, timeout=120)
+    # --depth=1: a full fetch of main took over 120 s on 2026-12-22 and cost the 06:15 analysis its card
+    git = lambda *a: subprocess.run(["git", "-C", worktree, *a], capture_output=True, text=True, timeout=300)
     try:
-        git("fetch", "-q", "origin", "main")
+        git("fetch", "-q", "--depth=1", "origin", "main")
         git("reset", "-q", "--hard", "origin/main")
         for p, data in files.items():
             full = os.path.join(worktree, p)
@@ -339,7 +340,7 @@ def push_files(worktree, files, msg):
         for _ in range(4):
             if git("push", "-q", "origin", "HEAD:main").returncode == 0:
                 return True
-            git("fetch", "-q", "origin", "main")
+            git("fetch", "-q", "--depth=1", "origin", "main")
             git("rebase", "-q", "-X", "theirs", "origin/main")
     except Exception:
         log.exception("push failed")
@@ -351,21 +352,20 @@ def publish(st, post, notes, g, send_fn, channel, admins, worktree):
     img = card(post, hist=st.setdefault("visual", {}))
     img_path = f"data/deepimg/{pid}.jpg"
     body = post + "\n\n" + SIG
+    # one message with the card and the whole text (owner's rule, 2026-12-22); a picture that cannot be put online
+    # holds the post, so it is tried a few times before the slot gives up — never text alone, never a lone card
     r = {"ok": False}
-    if img and push_files(worktree, {img_path: img}, "chore: dossier card"):
-        time.sleep(5)
-        r = send_fn(channel, body, link_preview_options={
-            "url": RAW + img_path, "prefer_large_media": True, "show_above_text": True})
-    if not r.get("ok") and img:                  # fallback: card as photo, text below
-        r = send_fn(channel, "🧠", photo=img)
-        if r.get("ok"):
-            r = send_fn(channel, body)
-    if not r.get("ok") and not img:              # no valid picture: text only, never a broken image
-        r = send_fn(channel, body, link_preview_options={"is_disabled": True})
+    for attempt in range(4):
+        r = send_fn(channel, body, image=img, image_path=img_path if attempt == 0 else None)
+        if r.get("ok") or not str(r.get("description") or "").startswith("held"):
+            break
+        time.sleep(60)
     if not r.get("ok"):
         log.warning("dossier not posted: %s", r.get("description"))
         return False
-    item = {"id": pid, "at": datetime.now(timezone.utc).isoformat(), "fa": post, "img": "/" + img_path if img else "",
+    if r.get("hosted"):
+        img_path = r["hosted"]
+    item = {"id": pid, "at": datetime.now(timezone.utc).isoformat(), "fa": post, "img": "/" + img_path if r.get("hosted") else "",
             "msg_id": (r.get("result") or {}).get("message_id"),
             "outlets": sorted({i["src"] for i in g})}
     st.setdefault("posts", []).insert(0, item)

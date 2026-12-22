@@ -289,23 +289,43 @@ def _due(now, hm):
     return 0 <= now - slot <= WINDOW, d.strftime("%Y-%m-%d")
 
 
+def _held(st, kind, day, now, r):
+    """a post held for its picture (post_unit) is tried again 10 minutes later, at most 5 times a day"""
+    if (r or {}).get("ok") or not str((r or {}).get("description") or "").startswith("held"):
+        return False
+    tries = st.setdefault("tries", {})
+    key = f"{kind}:{day}"
+    tries[key] = tries.get(key, 0) + 1
+    for k in list(tries):
+        if not k.endswith(day):
+            del tries[k]
+    if tries[key] >= 5:
+        log.warning("%s post for %s given up after %d held tries", kind, day, tries[key])
+        return False
+    st[kind] = None
+    st["next_" + kind] = now + 600
+    return True
+
+
 def tick(s, now, load, send_fn, channel, generate=None):
     st = s.setdefault(KEY, {})
     sent = []
     due, day = _due(now, NEWS_AT)
-    if due and st.get("news") != day:
+    if due and st.get("news") != day and now >= st.get("next_news", 0):
         st["news"] = day                               # claimed first: a failure is not retried in a loop
         lines = shorten(pick_news(load("news"), now), generate)
         if len(lines) >= 20:
             body, n = news_post(lines, now)
             r = send_fn(channel, body)
-            log.info("news list: %d lines, %d chars -> %s", n, len(body), (r or {}).get("ok"))
-            sent.append("news")
+            log.info("news list: %d lines, %d chars -> %s %s", n, len(body), (r or {}).get("ok"),
+                     (r or {}).get("description") or "")
+            if not _held(st, "news", day, now, r):
+                sent.append("news")
         else:
             log.info("news list skipped: only %d stories in 24 h", len(lines))
     due, day = _due(now, CAL_AT)
     wd = datetime.fromtimestamp(now, TEHRAN).weekday()
-    if due and st.get("cal") != day and wd <= 4:
+    if due and st.get("cal") != day and wd <= 4 and now >= st.get("next_cal", 0):
         cal = load("ecocal") or {}
         events = cal.get("events") or []
         body = week_post(events, now) if wd == 0 else today_post(events, now)
@@ -317,7 +337,8 @@ def tick(s, now, load, send_fn, channel, generate=None):
             r = send_fn(channel, body)
             log.info("calendar post (%s), %d chars -> %s %s", "week" if wd == 0 else "today", len(body),
                      (r or {}).get("ok"), (r or {}).get("description") or "")
-            sent.append("cal")
+            if not _held(st, "cal", day, now, r):
+                sent.append("cal")
     return sent
 
 

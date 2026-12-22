@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import refbot as R  # noqa: E402  (group_send: the same sending, custom emoji and retries as the bot)
 
-DP, OA, V, CL = R.DP, R.OA, R.V, R.CL
+DP, OA, V, CL, DG = R.DP, R.OA, R.V, R.CL, R.DG
 log = logging.getLogger("channel_ai")
 
 STATE = os.environ.get("CH_STATE", "state/channel_ai.json")
@@ -98,6 +98,10 @@ def main():
     DP.start(s, R.group_send, R.CHANNEL, admins, MAIN_WT)
     OA.start(s, R.group_send, R.CHANNEL, admins, MAIN_WT, DP.push_files, V.SIG)
     CL.start(s, R.group_send, R.CHANNEL)        # @bitcoin video clips (2026-12-20)
+    # the morning news list and the economic calendar, each with its picture (2026-12-22); the first start keeps the
+    # dry-run mark set, so it never sends a list for review; today's slots have passed, so nothing goes out twice
+    s.setdefault(DG.KEY, {}).setdefault("dry", int(time.time()))
+    DG.start(s, R.group_send, R.CHANNEL, R.D.load, lambda p: DP.ai.generate(p, temperature=0.2, max_tokens=3500))
     deadline = time.time() + RUN_SECONDS
     last = time.time()
     while time.time() < deadline:

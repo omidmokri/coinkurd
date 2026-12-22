@@ -369,20 +369,21 @@ def publish(s, send_fn, channel, admins, worktree, push_files, sig=""):
     img = card(snap, text, hist=s.setdefault("visual", {}))
     img_path = f"data/analysis/{pid}.jpg"
     body = text + ("\n\n" + sig if sig else "")
+    # one message with the card and the whole text (owner's rule, 2026-12-22); held -> a few more tries, never text alone
     r = {"ok": False}
-    if img and push_files(worktree, {img_path: img}, "chore: market analysis card"):
+    for attempt in range(4):
+        r = send_fn(channel, body, image=img, image_path=img_path if attempt == 0 else None)
+        if r.get("ok") or not str(r.get("description") or "").startswith("held"):
+            break
         import time as _t
-        _t.sleep(5)
-        raw = "https://raw.githubusercontent.com/omidmokri/coinkurd/main/" + img_path
-        r = send_fn(channel, body, link_preview_options={"url": raw, "prefer_large_media": True,
-                                                         "show_above_text": True})
-    if not r.get("ok"):
-        r = send_fn(channel, body, link_preview_options={"is_disabled": True})
+        _t.sleep(60)
     if not r.get("ok"):
         log.warning("analysis not posted: %s", r.get("description"))
         return False
+    if r.get("hosted"):
+        img_path = r["hosted"]
     item = {"id": pid, "at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "fa": text,
-            "img": "/" + img_path if img else "", "msg_id": (r.get("result") or {}).get("message_id"),
+            "img": "/" + img_path if r.get("hosted") else "", "msg_id": (r.get("result") or {}).get("message_id"),
             "snapshot": {k: snap[k] for k in ("btc", "global", "fng", "deriv", "corr_btc_spx_30d") if k in snap},
             "missing": snap.get("missing", []), "stamps": snap.get("stamps", {})}
     st["items"].insert(0, item)

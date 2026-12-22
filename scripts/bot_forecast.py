@@ -430,17 +430,20 @@ def publish(post, send_fn, chat, push_files=None, worktree="", pct=None):
     body = post + "\n\n" + SIG
     th = {"message_thread_id": TOPIC} if TOPIC else {}
     img = card(post, pct)
+    if not img:
+        import post_unit as PU
+        img = PU.auto_card(body)
+    if not img:
+        log.warning("forecast held: no picture could be drawn")
+        return {"ok": False, "description": "held: no picture could be drawn"}
+    path = "data/forecastimg/" + datetime.now(timezone.utc).strftime("%Y%m%d%H%M") + ".jpg"
+    # one message with the card and the whole text (owner's rule, 2026-12-22); held -> a few more tries
     r = {"ok": False}
-    if img and push_files and worktree:
-        path = "data/forecastimg/" + datetime.now(timezone.utc).strftime("%Y%m%d%H%M") + ".jpg"
-        if push_files(worktree, {path: img}, "chore: forecast card"):
-            time.sleep(8)
-            r = send_fn(chat, body, link_preview_options={
-                "url": RAW + path, "prefer_large_media": True, "show_above_text": True}, **th)
-    if not r.get("ok"):
-        if r.get("description"):
-            log.info("with the card: %s", r.get("description"))
-        r = send_fn(chat, body, link_preview_options={"is_disabled": True}, **th)
+    for attempt in range(4):
+        r = send_fn(chat, body, image=img, image_path=path if attempt == 0 else None, **th)
+        if r.get("ok") or not str(r.get("description") or "").startswith("held"):
+            break
+        time.sleep(60)
     return r
 
 
