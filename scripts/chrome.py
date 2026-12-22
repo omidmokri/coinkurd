@@ -20,7 +20,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "51"  # bump to bust caches of chrome.css / chrome.js
+VER = "52"  # bump to bust caches of chrome.css / chrome.js
 LANGS = ("fa", "ckb", "en")
 # Arabic is a layer over the English page (assets/ar.js, scripts/i18n_ar.py). Its «ع» switch shows once the owner
 # turns it on (the file data/ar_on), after the dictionaries are filled and checked.
@@ -252,8 +252,6 @@ NAV = [
          L("Hyperliquid و CoW Swap با کیف پول خودتان", "Hyperliquid و CoW Swap بە جزدانی خۆت", "Hyperliquid and CoW Swap from your own wallet")),
         ("/time/", "calendar", L("تبدیل تاریخ و تقویم", "گۆڕینی ڕێکەوت و ڕۆژژمێر", "Date converter & calendar"),
          L("شمسی، میلادی و قمری، تعطیلات، سن و ساعت جهانی", "هەتاوی، زایینی و کۆچی، پشووەکان، تەمەن و کاتژمێری جیهانی", "Solar, Gregorian and lunar dates, holidays, age, world clock")),
-        ("/safety/", "shield", L("بررسی کلاهبرداری و امنیت", "پشکنینی فێڵ و ئاسایش", "Scam & safety check"),
-         L("لینک، توکن، آدرس کیف پول، پیام و فایل", "لینک، تۆکن، ناونیشانی جزدان، نامە و فایل", "Links, tokens, wallet addresses, messages and files")),
         ("/chat/", "chat", L("چت انتخاب", "چاتی ئەنتخاب", "Entekhab Chat"),
          L("گفت‌وگوی ناشناس بر اساس مکان؛ بدون حساب، شماره و سرور", "گفتوگۆی بێناو بەپێی شوێن؛ بێ هەژمار، ژمارە و سێرڤەر", "Anonymous chat by place; no account, no phone number, no server")),
         ("/me/", "user", L("فضای من", "بۆشاییی من", "My space"),
@@ -307,6 +305,19 @@ NAV = [
         ("/feed.xml", "rss", L("خوراک RSS", "فیدی RSS", "RSS feed"),
          L("دریافت خودکار مطالب تازه", "وەرگرتنی ئۆتۆماتیکی بابەتی نوێ", "New posts, automatically")),
     ]},
+    # owner 2026-12-22 («روی منو سایت هم امنیت رو اضافه کن»): security has its own group; the scam check left Tools for it.
+    # Inside the Android app, assets/chrome.js turns this group into the app's own screens (phone guard, app firewall).
+    # Omid Dabbaghchi Mokri.
+    {"k": "sec", "t": L("امنیت", "ئاسایش", "Security"), "items": [
+        ("/safety/", "shield", L("بررسی کلاهبرداری", "پشکنینی فێڵبازی", "Scam check"),
+         L("لینک، توکن، آدرس کیف پول، پیام و فایل", "بەستەر، تۆکن، ناونیشانی جزدان، نامە و فایل", "Link, token, wallet address, message and file")),
+        ("/app/", "phone", L("آنتی‌ویروس گوشی و ویندوز", "دژەڤایرۆسی مۆبایل و ویندۆز", "Antivirus for phone and Windows"),
+         L("اپ اندروید و ویندوز با محافظ و فایروال", "ئەپی ئەندرۆید و ویندۆز بە پارێزەر و فایەروۆڵ", "Android and Windows apps with guard and firewall")),
+        ("/extension/", "globe", L("افزونهٔ محافظ مرورگر", "پێوەکراوی پارێزەری وێبگەڕ", "Browser guard extension"),
+         L("هشدار سایت‌های فیشینگ و فهرست مسدود خودتان", "ئاگادارکردنەوە لە ماڵپەڕی فیشینگ و لیستی بلۆکی خۆت", "Phishing site warnings and your own block list")),
+        ("/safety/#fw", "lock", L("فایروال", "فایەروۆڵ", "Firewall"),
+         L("قطع اینترنت برنامه‌ها و سایت‌هایی که می‌خواهید", "بڕینی ئینتەرنێتی ئەو بەرنامە و ماڵپەڕانەی دەتەوێت", "Cut the internet of the apps and sites you choose")),
+    ]},
     {"k": "more", "t": L("بیشتر", "زیاتر", "More"), "items": [
         ("/station/", "globe", L("جهان انتخاب: ایستگاه مداری", "جیهانی Entekhab: وێستگەی خولگە", "Entekhab world: the orbital station"),
          L("بازی سه‌بعدی بالای زمین واقعی: فضانوردت را بساز و از هشت دروازه به بخش‌های سایت برو",
@@ -339,7 +350,7 @@ except Exception:  # noqa: BLE001
     pass
 BATTLE = ("/battle/", "swords", L("نبرد من", "شەڕی من", "My Battle"))
 # the order of the top bar: Markets, Analysis, Tools, Learn, Archive, Battlefield (direct), More
-TOP_ORDER = ["mkt", "ana", "reality", "tools", "learn", "arc", "BATTLE", "more"]
+TOP_ORDER = ["mkt", "ana", "reality", "tools", "learn", "arc", "BATTLE", "sec", "more"]
 
 SOCIAL = [  # (key, url, icon file, label)  — links taken from the footer of every Coin_Kurd channel post
     ("tg", "https://t.me/Coin_Kurd", "telegram", L("کانال تلگرام", "کەناڵی تێلێگرام", "Telegram channel")),
