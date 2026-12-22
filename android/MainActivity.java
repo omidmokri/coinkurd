@@ -1,3 +1,4 @@
+// Entekhab for Android — Author: Omid Dabbaghchi Mokri
 package net.entekhab.app;
 
 import android.annotation.SuppressLint;
@@ -134,6 +135,7 @@ public class MainActivity extends Activity {
         boolean restored = saved != null && web.restoreState(saved) != null;
         if (!restored) {
             String deep = linkFrom(getIntent());
+            if (guardLink(deep)) { startActivity(new Intent(this, screenFor(deep))); deep = null; }
             web.loadUrl(deep != null ? deep : HOME);
         }
         ui.postDelayed(revealTask, 8000);                 // never keep the splash forever
@@ -144,6 +146,7 @@ public class MainActivity extends Activity {
         super.onNewIntent(intent);
         setIntent(intent);
         String deep = linkFrom(intent);
+        if (guardLink(deep)) { startActivity(new Intent(this, screenFor(deep))); return; }
         if (deep != null && web != null) {
             hideOffline();
             web.loadUrl(deep);
@@ -265,6 +268,18 @@ public class MainActivity extends Activity {
         return h.equals("entekhab.net") || h.endsWith(".entekhab.net");
     }
 
+    /** a link to entekhab.net/app/guard… or /app/firewall… opens that native screen (Omid Dabbaghchi Mokri) */
+    private static boolean guardLink(String url) {
+        if (url == null) return false;
+        String p = Uri.parse(url).getPath();
+        return p != null && (p.startsWith("/app/guard") || p.startsWith("/app/firewall"));
+    }
+
+    private static Class<?> screenFor(String url) {
+        String p = url == null ? null : Uri.parse(url).getPath();
+        return p != null && p.startsWith("/app/firewall") ? FwActivity.class : GuardActivity.class;
+    }
+
     /** https://entekhab.net/… only — anything else from an incoming intent is ignored. */
     private static String linkFrom(Intent i) {
         if (i == null || !Intent.ACTION_VIEW.equals(i.getAction())) return null;
@@ -276,6 +291,10 @@ public class MainActivity extends Activity {
     /** @return true when the WebView must NOT load the URL itself. */
     private boolean route(Uri u) {
         String sc = u.getScheme() == null ? "" : u.getScheme().toLowerCase(Locale.ROOT);
+        if (sc.equals("https") && inApp(u) && guardLink(u.toString())) {
+            startActivity(new Intent(this, screenFor(u.toString())));   // phone guard / firewall screen (Omid Dabbaghchi Mokri)
+            return true;
+        }
         if (sc.equals("https") && inApp(u)) return false;
         if (sc.equals("http") && inApp(u)) {                       // upgrade, never load cleartext
             web.loadUrl(u.buildUpon().scheme("https").build().toString());
@@ -352,6 +371,14 @@ public class MainActivity extends Activity {
             if ("https".equals(u.getScheme()) && inApp(u)) {
                 lastUrl = url;
                 v.evaluateJavascript(HOOK, null);
+                // the phone guard speaks the language the reader chose on the site
+                v.evaluateJavascript("(function(){try{return localStorage.getItem('ek_ar')==='1'?'ar':(localStorage.getItem('ck_lang')||'')}catch(e){return ''}})()",
+                        new ValueCallback<String>() {
+                            @Override public void onReceiveValue(String r) {
+                                String l = r == null ? "" : r.replace("\"", "");
+                                if (l.matches("fa|ckb|kmr|ar|en")) getSharedPreferences(GuardJob.PREFS, 0).edit().putString("lang", l).apply();
+                            }
+                        });
             }
             if (offline.getVisibility() != View.VISIBLE) reveal();
         }

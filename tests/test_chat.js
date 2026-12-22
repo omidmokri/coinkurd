@@ -70,4 +70,19 @@ ok(C.relayUrl('ws://x.com') === null && C.relayUrl('wss://localhost') === null &
 ok(C.relayUrl('wss://relay.example.com/inbox') === 'wss://relay.example.com/inbox', 'url3');
 var near = C.nearest([['a.com', 35.5, 45.4], ['b.com', 52.5, 13.4], ['c.com', 40.7, -74]], C.ghEncode(35.56, 45.43, 5), 2);
 ok(near[0] === 'wss://a.com' && near[1] === 'wss://b.com', 'nearest');
+/* a relay that only carries an outgoing message is kept (not closed by clean-up) until the message has had time to go out */
+(function () {
+  var made = [], G = ctx; var old = G.WebSocket;
+  G.WebSocket = function (u) { this.url = u; this.sent = []; made.push(this); };
+  G.WebSocket.prototype.send = function (d) { this.sent.push(d); };
+  G.WebSocket.prototype.close = function () { this.closed = true; };
+  var P = new C.Pool(function () { });
+  P.sub('a', ['wss://a.example'], [{ kinds: [1] }], function () { });
+  P.publish({ id: 'f'.repeat(64), kind: 20000 }, ['wss://b.example'], function () { });
+  P._gc();
+  ok(!!P.relays['wss://b.example'] && !made[1].closed, 'outbox: relay with a message waiting survives clean-up');
+  P.relays['wss://b.example'].hold = Date.now() - 1; P._gc();
+  ok(!P.relays['wss://b.example'] && made[1].closed, 'outbox: relay closed once its wait is over');
+  G.WebSocket = old;
+})();
 pending.then(function () { console.log((n - fails) + '/' + n + ' passed'); process.exit(fails ? 1 : 0); }, function (x) { console.log('FAIL password', x); process.exit(1); });

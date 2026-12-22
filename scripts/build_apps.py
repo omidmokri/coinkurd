@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Author: Omid Dabbaghchi Mokri
 """
 /app/ — every way to have Entekhab: Android, iPhone & iPad, Windows (64-bit), the browser extension, the Telegram bot
 and the trading bot, on one page in Persian, Sorani Kurdish and English (Arabic through assets/ar.js).
@@ -107,7 +108,7 @@ T = {
 
 CARDS = {
     "android": (L("اندروید", "ئەندرۆید", "Android"),
-                L("اپ سبک و امن با همهٔ بخش‌های سایت؛ بدون نیاز به گوگل‌پلی.", "ئەپێکی سووک و سەلامەت بە هەموو بەشەکانی ماڵپەڕ؛ بێ پێویستی بە گووگڵ پلەی.", "A light, locked-down app with every part of the site; no Google Play needed."),
+                L("اپ سبک و امن با همهٔ بخش‌های سایت و محافظ گوشی (آنتی‌ویروس)؛ بدون نیاز به گوگل‌پلی.", "ئەپێکی سووک و سەلامەت بە هەموو بەشەکانی ماڵپەڕ و پارێزەری مۆبایل (دژەڤایرۆس)؛ بێ پێویستی بە گووگڵ پلەی.", "A light, locked-down app with every part of the site and a phone guard (antivirus); no Google Play needed."),
                 L("دانلود APK", "داگرتنی APK", "Download APK")),
     "iphone": (L("آیفون و آیپد", "ئایفۆن و ئایپاد", "iPhone & iPad"),
                L("از خود سافاری نصب می‌شود: تمام‌صفحه، با آیکون خودش و همیشه به‌روز.", "لە خودی سافارییەوە دادەمەزرێت: پڕشاشە، بە ئایکۆنی خۆی و هەمیشە نوێ.", "Installs straight from Safari: full screen, its own icon, always up to date."),
@@ -135,9 +136,9 @@ SEC = {
         "steps": L(["فایل APK را دانلود کنید ({size}).", "فایل را باز کنید. اگر گوشی اجازه خواست، برای مرورگر یا مدیر فایل «نصب از منابع ناشناس» را روشن کنید.", "«نصب» را بزنید و انتخاب را از صفحهٔ اصلی گوشی باز کنید.", "نسخهٔ ۱.۰.۰ را دارید؟ اول آن را از گوشی حذف کنید، بعد نسخهٔ تازه را نصب کنید؛ نسخهٔ تازه امضای جدیدی دارد و روی نسخهٔ قدیمی نصب نمی‌شود."],
                    ["فایلی APK دابگرە ({size}).", "فایلەکە بکەرەوە. ئەگەر مۆبایلەکە مۆڵەتی خواست، بۆ وێبگەڕ یان بەڕێوەبەری فایل «دامەزراندن لە سەرچاوەی نەناسراو» هەڵبکە.", "«دامەزراندن» دابگرە و ئینتیخاب لە شاشەی سەرەکی بکەرەوە.", "وەشانی ١.٠.٠ت هەیە؟ سەرەتا لە مۆبایلەکە بیسڕەوە، پاشان وەشانە نوێیەکە دابمەزرێنە؛ وەشانە نوێیەکە واژۆیەکی نوێی هەیە و لەسەر وەشانە کۆنەکە دانامەزرێت."],
                    ["Download the APK ({size}).", "Open it. If the phone asks, allow “install unknown apps” for your browser or file manager.", "Tap “Install” and open Entekhab from your home screen.", "Have version 1.0.0? Remove it from the phone first, then install the new one: the new version has a new signature and will not install over the old one."]),
-        "pts": L(["فقط entekhab.net داخل اپ باز می‌شود؛ تلگرام، یوتیوب و سایت‌های دیگر در اپ یا مرورگر خودشان.", "تنها دسترسی: اینترنت — بدون موقعیت، دوربین، میکروفون یا مخاطبین.", "وقتی نسخهٔ تازه منتشر شود، خود اپ خبر می‌دهد."],
-                 ["تەنها entekhab.net لە ناو ئەپەکەدا دەکرێتەوە؛ تێلێگرام، یوتیوب و ماڵپەڕەکانی تر لە ئەپ یان وێبگەڕی خۆیاندا.", "تاکە دەسەڵات: ئینتەرنێت — بێ شوێن، کامێرا، مایکرۆفۆن یان ناوەکان.", "کاتێک وەشانێکی نوێ بڵاو بکرێتەوە، ئەپەکە خۆی ئاگادارت دەکاتەوە."],
-                 ["Only entekhab.net opens inside the app; Telegram, YouTube and other sites open in their own app or browser.", "One permission only: the internet — no location, camera, microphone or contacts.", "The app tells you itself when a newer version is published."]),
+        "pts": L(["فقط entekhab.net داخل اپ باز می‌شود؛ تلگرام، یوتیوب و سایت‌های دیگر در اپ یا مرورگر خودشان.", "محافظ گوشی (آنتی‌ویروس، خاموش تا خودتان روشنش کنید): برنامه‌ها و فایل‌های گوشی را حتی وقتی اپ بسته است بررسی می‌کند؛ فقط اثر انگشت فایل‌ها با MalwareBazaar و VirusTotal مقایسه می‌شود و خود فایل از گوشی بیرون نمی‌رود.", "بدون موقعیت، دوربین، میکروفون یا مخاطبین؛ دسترسی به فایل‌ها فقط برای محافظ و فقط با اجازهٔ شما.", "وقتی نسخهٔ تازه منتشر شود، خود اپ خبر می‌دهد."],
+                 ["تەنها entekhab.net لە ناو ئەپەکەدا دەکرێتەوە؛ تێلێگرام، یوتیوب و ماڵپەڕەکانی تر لە ئەپ یان وێبگەڕی خۆیاندا.", "پارێزەری مۆبایل (دژەڤایرۆس، ناچالاکە تا خۆت چالاکی دەکەیت): بەرنامە و فایلەکانی مۆبایل دەپشکنێت تەنانەت کاتێک ئەپەکە داخراوە؛ تەنها پەنجەمۆری فایلەکان لەگەڵ MalwareBazaar و VirusTotal بەراورد دەکرێت و خودی فایل لە مۆبایلەکە ناچێتە دەرەوە.", "بێ شوێن، کامێرا، مایکرۆفۆن یان ناوەکان؛ دەستگەیشتن بە فایلەکان تەنها بۆ پارێزەر و تەنها بە ڕێگەپێدانی تۆ.", "کاتێک وەشانێکی نوێ بڵاو بکرێتەوە، ئەپەکە خۆی ئاگادارت دەکاتەوە."],
+                 ["Only entekhab.net opens inside the app; Telegram, YouTube and other sites open in their own app or browser.", "Phone guard (antivirus, off until you turn it on): checks the apps and files on the phone even when the app is closed; only fingerprints are compared with MalwareBazaar and VirusTotal, and your files never leave the phone.", "No location, camera, microphone or contacts; file access only for the guard and only with your permission.", "The app tells you itself when a newer version is published."]),
     },
     "iphone": {
         "h": L("آیفون و آیپد — نصب از سافاری", "ئایفۆن و ئایپاد — دامەزراندن لە سافارییەوە", "iPhone & iPad — install from Safari"),
