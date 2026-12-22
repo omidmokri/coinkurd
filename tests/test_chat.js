@@ -72,6 +72,19 @@ var pending = C.groupFromPassword('Kurd Coin', 'secret-pass-1').then(function (k
   var sk = C.geoKey(C.newSecret(), 'r:btc'), e = C.roomMessage('hello', 'btc', sk, 'omid');
   ok(e.kind === 42 && e.tags[0][0] === 'e' && e.tags[0][1] === id1 && e.tags[0][3] === 'root' && C.tag(e, 'n') === 'omid' && C.verify(e), 'rooms: message shape and signature');
 })();
+/* the analysis feed: NIP-19 addresses, hashtags, the usual Nostr kinds */
+(function () {
+  var hx = '3bf0c63fcb93463407af97a5e5ee64fa883d107ef9e558472c4eb9aaaefa459d', np = 'npub180cvv07tjdrrgpa0j7j7tmnyl2yr6yr7l8j4s3evf6u64th6gkwsyjh6w6';
+  ok(C.npub(hx) === np && C.npubHex(np) === hx && C.npubHex('npub1xyz') === null, 'feed: npub matches the NIP-19 example');
+  ok(JSON.stringify(C.hashtags('a #بیت‌کوین b #BTC #btc')) === '["بیت‌کوین","btc"]', 'feed: hashtags with ZWNJ, case folded');
+  var sk = C.geoKey(C.newSecret(), 'f:me'), n = C.feedNote('تحلیل #eth', sk);
+  ok(n.kind === 1 && /#entekhab$/.test(n.content) && n.tags.some(function (t) { return t[1] === 'entekhab'; }) && n.tags.some(function (t) { return t[1] === 'eth'; }) && C.verify(n), 'feed: note carries #entekhab and its hashtags');
+  var l = C.feedLike(n, sk), r = C.feedRepost(n, sk, 'wss://nos.lol'), f = C.feedFollows([hx], sk), pr = C.feedProfile('omid', sk);
+  ok(l.kind === 7 && l.content === '+' && C.tag(l, 'e') === n.id && C.tag(l, 'p') === n.pubkey, 'feed: like (kind 7)');
+  ok(r.kind === 6 && JSON.parse(r.content).id === n.id && C.tag(r, 'e') === n.id, 'feed: repost (kind 6)');
+  ok(f.kind === 3 && C.tag(f, 'p') === hx && pr.kind === 0 && JSON.parse(pr.content).name === 'omid', 'feed: follow list and profile');
+  ok(/^nsec1[02-9ac-hj-np-z]{58}$/.test(C.nsec(sk)), 'feed: nsec export format');
+})();
 /* relay urls */
 ok(C.relayUrl('nos.lol') === 'wss://nos.lol', 'url1');
 ok(C.relayUrl('ws://x.com') === null && C.relayUrl('wss://localhost') === null && C.relayUrl('wss://10.0.0.1') === null, 'url2');

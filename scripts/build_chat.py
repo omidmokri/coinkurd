@@ -167,6 +167,17 @@ GUIDE = [
          "لە هەر ژوورێکدا ناو و کلیلەکەت جیایە، بۆیە کەس ناتوانێت نامەکانت لە ژوور و کەناڵەکاندا پێکەوە گرێ بدات. باوەڕ بە ئامۆژگاریی کڕین و فرۆشتن و بەڵێنی قازانج مەکە.",
          "Each room gives you a separate name and key, so nobody can link your messages across rooms and channels. Don't trust buy or sell tips or promises of profit."),
     ]),
+    ("📰", ("فید تحلیل", "فیدی شیکاری", "Analysis feed"), [
+        ("تحلیلت را بنویس و با هشتگ‌هایی مثل #btc بفرست. هر تحلیل یک یادداشت عمومی Nostr با #entekhab است، پس در اپ‌های دیگر Nostr مثل Damus، Primal یا Amethyst هم دیده می‌شود.",
+         "شیکارییەکەت بنووسە و بە هاشتاگی وەک #btc بینێرە. هەر شیکارییەک تێبینییەکی گشتیی Nostrە بە #entekhab، بۆیە لە ئەپەکانی تری Nostr وەک Damus، Primal یان Amethystیش دەبینرێت.",
+         "Write your analysis and send it with hashtags such as #btc. Each one is a public Nostr note marked #entekhab, so it shows in other Nostr apps such as Damus, Primal or Amethyst too."),
+        ("زیر هر تحلیل: ❤ پسندیدن، 🔁 بازنشر (دو بار بزن) و «دنبال کن». در بخش «دنبال‌شده‌ها» فقط تحلیل کسانی را می‌بینی که دنبال می‌کنی.",
+         "لە ژێر هەر شیکارییەک: ❤ پەسەندکردن، 🔁 دووبارە بڵاوکردنەوە (دوو جار دابگرە) و «بەدوادا چوون». لە بەشی «بەدواداچووەکان» تەنها شیکاریی ئەوانە دەبینیت کە بەدوایاندا دەچیت.",
+         "Under each analysis: ❤ like, 🔁 repost (tap twice) and Follow. “Following” shows only the people you follow."),
+        ("فید یک کلید جدا دارد. «نشانی من در Nostr» را به دیگران بده تا دنبالت کنند. «کلید خصوصی» فقط برای وارد شدن به اپ Nostr خودت است؛ آن را به هیچ‌کس نده.",
+         "فید کلیلێکی جیای هەیە. «ناونیشانم لە Nostr» بدە بە کەسانی تر بۆ ئەوەی بەدواتدا بێن. «کلیلی تایبەت» تەنها بۆ چوونە ناو ئەپی Nostrی خۆتە؛ بە کەسی مەدە.",
+         "The feed has its own key. Share “My Nostr address” so people can follow you. The “Private key” is only for signing in to your own Nostr app; never give it to anyone."),
+    ]),
     ("🔒", ("پیام خصوصی", "نامەی تایبەت", "Private messages"), [
         ("روی نام کسی در کانال بزنید و «پیام خصوصی» را انتخاب کنید. گفت‌وگوها در بخش «گفت‌وگوهای خصوصی» می‌مانند و پیام تازه با عدد نشان داده می‌شود.",
          "لەسەر ناوی کەسێک لە کەناڵدا دابگرە و «نامەی تایبەت» هەڵبژێرە. گفتوگۆکان لە بەشی «گفتوگۆ تایبەتەکان» دەمێننەوە و نامەی نوێ بە ژمارە پیشان دەدرێت.",
@@ -289,6 +300,7 @@ def parts():
 <div class="ch-wbtns"><button type="button" class="ch-btn ch-pri" data-act="locate">{tri("کانال ناحیهٔ من", "کەناڵی ناوچەکەم", "My area's channel")}</button>
 <button type="button" class="ch-btn" data-act="cities">{tri("انتخاب شهر", "هەڵبژاردنی شار", "Pick a city")}</button>
 <button type="button" class="ch-btn" data-act="rooms">{tri("اتاق‌های بازار", "ژوورەکانی بازاڕ", "Market rooms")}</button>
+<button type="button" class="ch-btn" data-act="feed">{tri("فید تحلیل", "فیدی شیکاری", "Analysis feed")}</button>
 <button type="button" class="ch-btn" data-act="help">{tri("راهنمای کامل", "ڕێنمایی تەواو", "Full guide")}</button></div>
 <p class="ch-note">{tri("موقعیت دقیق شما هیچ‌جا فرستاده نمی‌شود: مرورگر فقط یک کد ناحیهٔ تقریبی می‌سازد.",
                         "شوێنی وردت هیچ کوێیەک نانێردرێت: وێبگەڕەکە تەنها کۆدێکی نزیکەیی ناوچە دروست دەکات.",
@@ -300,6 +312,7 @@ def parts():
 <button type="button" class="ch-btn ch-pri ch-wide" id="ch-locate">{tri("پیدا کردن کانال ناحیهٔ من", "دۆزینەوەی کەناڵی ناوچەکەم", "Find my area's channel")}</button>
 <p class="ch-note" id="ch-locst" role="status" aria-live="polite"></p></section>
 <section class="ch-sec"><h3>{tri("اتاق‌های بازار", "ژوورەکانی بازاڕ", "Market rooms")}</h3><div class="ch-cities" id="ch-rooms"></div></section>
+<section class="ch-sec"><h3>{tri("فید تحلیل", "فیدی شیکاری", "Analysis feed")}</h3><p class="ch-note">{tri("تحلیل بنویس، دنبال کن، بپسند و بازنشر کن؛ در همهٔ اپ‌های Nostr هم دیده می‌شود.", "شیکاری بنووسە، بەدوادا بچۆ، پەسەند بکە و دووبارە بڵاوی بکەرەوە؛ لە هەموو ئەپەکانی Nostrیش دەبینرێت.", "Write analyses, follow, like and repost; they show in every Nostr app too.")}</p><button type="button" class="ch-btn ch-wide" id="ch-feed-btn">{tri("باز کردن فید تحلیل", "کردنەوەی فیدی شیکاری", "Open the analysis feed")}</button></section>
 <section class="ch-sec"><h3>{tri("شهرها", "شارەکان", "Cities")}</h3><div class="ch-cities" id="ch-cities"></div></section>
 <section class="ch-sec"><h3>{tri("رفتن با کد ناحیه", "چوون بە کۆدی ناوچە", "Go to an area code")}</h3>
 <form class="ch-row" id="ch-code-f" autocomplete="off"><input id="ch-code" type="text" maxlength="9" dir="ltr" spellcheck="false" autocapitalize="off" placeholder="#sv8" aria-label="area code">

@@ -232,3 +232,12 @@ body.ch-noscroll{overflow:hidden}
    so the send button is never under it */
 @media (max-width:1180px){body:has(#ask-fab) .ch-form{padding-inline-end:68px}}
 .ch-room.on{border-color:rgba(247,147,26,.7);background:rgba(247,147,26,.14);color:#fff}
+/* analysis feed (Omid Dabbaghchi Mokri) */
+.ch-fbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;position:sticky;top:0;z-index:2;padding:6px 0;background:linear-gradient(var(--c-bg,#0f1115) 70%,transparent)}
+.ch-fme{margin-inline-start:auto}.ch-fme+.ch-fme{margin-inline-start:0}
+.ch-note1{max-width:100%!important}
+.ch-facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ch-fa{padding:4px 10px;border-radius:99px;border:1px solid var(--c-line);background:rgba(255,255,255,.03);color:#cfd2d8;font-size:.8rem;cursor:pointer;min-width:44px}
+.ch-fa:hover{border-color:rgba(247,147,26,.45);color:#fff}
+.ch-fa.on{border-color:rgba(247,147,26,.7);background:rgba(247,147,26,.14);color:#ffb45c}
+.ch-ff.on{border-color:rgba(34,197,94,.6);background:rgba(34,197,94,.12);color:#86efac}

@@ -77,6 +77,18 @@
     r_defi: ['دیفای', 'دیفای', 'DeFi'], r_qa: ['پرسش و پاسخ', 'پرسیار و وەڵام', 'Questions & answers'],
     r_empty: ['هنوز پیامی در این اتاق نیست. پیام‌های اتاق تا یک روز دیده می‌شوند؛ اولین نفر باش.', 'هێشتا هیچ نامەیەک لەم ژوورەدا نییە. نامەکانی ژوور تا ڕۆژێک دەبینرێن؛ یەکەم کەس بە.', 'No messages in this room yet. Room messages stay visible for a day; be the first.'],
     r_ph: ['پیام در اتاق…', 'نامە لە ژوورەکەدا…', 'Message the room…'], r_note: ['عمومی؛ پیام‌ها تا یک روز می‌مانند', 'گشتی؛ نامەکان تا ڕۆژێک دەمێننەوە', 'Public; messages stay a day'],
+    feed: ['فید تحلیل', 'فیدی شیکاری', 'Analysis feed'], feed_open: ['باز کردن فید تحلیل', 'کردنەوەی فیدی شیکاری', 'Open the analysis feed'],
+    feed_note: ['عمومی؛ در همهٔ اپ‌های Nostr دیده می‌شود', 'گشتی؛ لە هەموو ئەپەکانی Nostr دەبینرێت', 'Public; seen in every Nostr app'],
+    feed_ph: ['تحلیلت را بنویس… با هشتگ مثل #btc', 'شیکارییەکەت بنووسە… بە هاشتاگ وەک #btc', 'Write your analysis… with hashtags like #btc'],
+    f_all: ['همه', 'هەموو', 'All'], f_fol: ['دنبال‌شده‌ها', 'بەدواداچووەکان', 'Following'],
+    f_empty: ['هنوز تحلیلی در هفتهٔ اخیر نیست؛ اولین تحلیل را بنویس.', 'لە هەفتەی ڕابردوودا هێشتا هیچ شیکارییەک نییە؛ یەکەم شیکاری بنووسە.', 'No analyses this week yet; write the first one.'],
+    f_empty_fol: ['هنوز کسی را دنبال نمی‌کنی یا آن‌ها در هفتهٔ اخیر چیزی ننوشته‌اند. زیر هر تحلیل «دنبال کن» هست.', 'هێشتا بەدوای کەسدا ناچیت یان لە هەفتەی ڕابردوودا هیچیان نەنووسیوە. لە ژێر هەر شیکارییەک «بەدوادا چوون» هەیە.', 'You follow nobody yet, or they wrote nothing this week. Every analysis has a Follow button.'],
+    f_like: ['پسندیدن', 'پەسەندکردن', 'Like'], f_rep: ['بازنشر', 'دووبارە بڵاوکردنەوە', 'Repost'], f_fol_b: ['دنبال کن', 'بەدوادا چوون', 'Follow'], f_unfol: ['دنبال می‌کنی', 'بەدوادا دەچیت', 'Following'],
+    f_rep_ok: ['بازنشر شد', 'دووبارە بڵاو کرایەوە', 'Reposted'], f_rep_q: ['برای بازنشر دوباره بزن', 'بۆ دووبارە بڵاوکردنەوە جارێکی تر دابگرە', 'Tap again to repost'],
+    f_wait: ['فهرست دنبال‌شده‌هایت هنوز از رله‌ها نرسیده؛ چند ثانیهٔ دیگر.', 'لیستی بەدواداچووەکانت هێشتا لە ڕیلەکانەوە نەگەیشتووە؛ چەند چرکەیەکی تر.', 'Your follow list has not arrived from the relays yet; a few seconds more.'],
+    f_me: ['نشانی من در Nostr (کپی)', 'ناونیشانم لە Nostr (کۆپی)', 'My Nostr address (copy)'], f_copied: ['کپی شد', 'کۆپی کرا', 'Copied'],
+    f_key: ['کلید خصوصی برای اپ‌های دیگر', 'کلیلی تایبەت بۆ ئەپەکانی تر', 'Private key for other apps'],
+    f_key_q: ['این کلید مثل رمز است: هر کس داشته باشد به نام تو می‌نویسد. فقط در اپ Nostr خودت واردش کن. برای کپی دوباره بزن.', 'ئەم کلیلە وەک وشەی نهێنییە: هەر کەسێک هەیبێت بە ناوی تۆوە دەنووسێت. تەنها لە ئەپی Nostrی خۆتدا بینووسە. بۆ کۆپی جارێکی تر دابگرە.', 'This key is like a password: whoever has it writes in your name. Only put it into your own Nostr app. Tap again to copy.'],
     dm_empty: ['شروع گفت‌وگوی خصوصی. فقط شما دو نفر این پیام‌ها را می‌توانید بخوانید.', 'دەستپێکی گفتوگۆی تایبەت. تەنها ئێوە دووان دەتوانن ئەم نامانە بخوێننەوە.', 'Start of a private conversation. Only the two of you can read these messages.'],
     dm_with: ['گفت‌وگوی خصوصی با', 'گفتوگۆی تایبەت لەگەڵ', 'Private conversation with'],
     from_far: ['از دور', 'لە دوورەوە', 'from afar'],
@@ -237,7 +249,7 @@
 
   /* ---------------- channels ---------------- */
   function rememberId(gh) {
-    if (gh.slice(0, 2) === 'g:' || gh.slice(0, 2) === 'r:') { subInbox(); return; }
+    if (gh.slice(0, 2) === 'g:' || gh.slice(0, 2) === 'r:' || gh === 'f:me') { subInbox(); return; }
     var i = known.indexOf(gh); if (i >= 0) { known.splice(i, 1); }
     known.unshift(gh); known = known.slice(0, 12);
     ls.set('ek_chat_ids', JSON.stringify(known));
@@ -308,6 +320,117 @@
       box.appendChild(b);
     });
   }
+  /* ---------------- the analysis feed (public Nostr notes marked #entekhab) ---------------- */
+  var F = { mode: 'all', notes: [], seen: {}, likes: {}, reps: {}, names: {}, follows: [], folOk: false, prof: false, repArm: '', keyArm: 0, xT: 0 };
+  function openFeed() {
+    if (!ls.get('ek_chat_feed')) { ls.set('ek_chat_feed', '1'); subInbox(); }
+    var me = idFor('f:me'); mine[me.pub] = 'f:me';
+    view = 'feed'; dmPeer = null; grpId = null; clearTimeout(presT);
+    if (!F.folOk) {
+      try { F.follows = (JSON.parse(ls.get('ek_chat_follows') || '[]') || []).filter(function (p) { return /^[0-9a-f]{64}$/.test(p); }); } catch (e) { }
+      pool.sub('feedme', dmUrls(), [{ kinds: [3], authors: [me.pub], limit: 1 }], function (e) {
+        if (e.kind !== 3 || e.pubkey !== me.pub || (F.folAt && F.folAt >= e.created_at)) { return; }
+        F.folAt = e.created_at; F.follows = e.tags.filter(function (t) { return t[0] === 'p' && /^[0-9a-f]{64}$/.test(t[1]); }).map(function (t) { return t[1]; });
+        ls.set('ek_chat_follows', JSON.stringify(F.follows)); schedule(renderList);
+      }, function () { setTimeout(function () { F.folOk = true; }, 2500); });   /* a moment for the slower relays' newer list */
+      setTimeout(function () { F.folOk = true; }, 8000);
+    }
+    feedSub(); head(); schedule(renderList); renderDms(); renderGroups(); renderRooms(); closeSide();
+  }
+  function feedSub() {
+    F.notes = []; F.seen = {};
+    var since = C.now() - 7 * 86400, f = F.mode === 'fol' ? (F.follows.length ? [{ kinds: [1], authors: F.follows.slice(0, 300), since: since, limit: 150 }] : null) : [{ kinds: [1], '#t': ['entekhab'], since: since, limit: 150 }];
+    if (f) { pool.sub('feed', dmUrls(), f, onNote); } else { pool.unsub('feed'); }
+  }
+  function onNote(e) {
+    if (view !== 'feed' || e.kind !== 1 || F.seen[e.id] || muted[e.pubkey]) { return; }
+    var t = C.now(); if (e.created_at > t + 300 || e.created_at < t - 7 * 86400) { return; }
+    var text = cleanText(e.content, 3000); if (!text.trim()) { return; }
+    F.seen[e.id] = 1;
+    F.notes.push({ id: e.id, pub: e.pubkey, text: text, at: e.created_at, e: e, me: !!mine[e.pubkey] });
+    F.notes.sort(function (a, b) { return b.at - a.at; }); if (F.notes.length > 200) { F.notes.length = 200; }
+    schedule(renderList); feedExtra();
+  }
+  /* likes, reposts and names for the notes on screen, asked again a moment after new notes arrive */
+  function feedExtra() {
+    clearTimeout(F.xT);
+    F.xT = setTimeout(function () {
+      var ids = F.notes.slice(0, 150).map(function (n) { return n.id; }), au = {}; F.notes.slice(0, 150).forEach(function (n) { au[n.pub] = 1; });
+      if (!ids.length) { return; }
+      pool.sub('feedx', dmUrls(), [{ kinds: [7, 6], '#e': ids, since: C.now() - 8 * 86400, limit: 1500 }], onReact);
+      pool.sub('feedp', dmUrls(), [{ kinds: [0], authors: Object.keys(au).slice(0, 150), limit: 150 }], onProf);
+    }, 700);
+  }
+  function onReact(e) {
+    var id = null; for (var i = 0; i < e.tags.length; i++) { if (e.tags[i][0] === 'e' && /^[0-9a-f]{64}$/.test(e.tags[i][1])) { id = e.tags[i][1]; } }
+    if (!id || !F.seen[id]) { return; }
+    if (e.kind === 7 && e.content === '-') { return; }
+    var box = e.kind === 7 ? F.likes : F.reps; (box[id] = box[id] || {})[e.pubkey] = 1;
+    schedule(renderList);
+  }
+  function onProf(e) {
+    if (e.kind !== 0) { return; } var j = null; try { j = JSON.parse(e.content); } catch (x) { return; }
+    var n = j && cleanNick(String(j.display_name || j.name || '')); if (n) { F.names[e.pubkey] = n; nicks[e.pubkey] = nicks[e.pubkey] || n; schedule(renderList); }
+  }
+  function feedPost(text) {
+    var me = idFor('f:me'), e = C.feedNote(text, me.sk), item = { id: e.id, pub: me.pub, text: cleanText(e.content, 3000), at: e.created_at, e: e, me: true, st: 0 };
+    F.seen[e.id] = 1; F.notes.unshift(item); track(item, e, dmUrls());
+    if (!F.prof && nick) { F.prof = true; pool.publish(C.feedProfile(nick, me.sk), dmUrls()); }   /* the name other Nostr apps show */
+  }
+  function feedLike(n) {
+    var me = idFor('f:me'), b = F.likes[n.id] = F.likes[n.id] || {}; if (b[me.pub]) { return; }
+    b[me.pub] = 1; sendQ(C.feedLike(n.e, me.sk), dmUrls()); schedule(renderList);
+  }
+  function feedRepost(n) {
+    var me = idFor('f:me'), b = F.reps[n.id] = F.reps[n.id] || {}; if (b[me.pub]) { return; }
+    if (F.repArm !== n.id) { F.repArm = n.id; toast(T('f_rep_q')); setTimeout(function () { if (F.repArm === n.id) { F.repArm = ''; } }, 6000); return; }
+    F.repArm = ''; b[me.pub] = 1; sendQ(C.feedRepost(n.e, me.sk, dmUrls()[0]), dmUrls()); toast(T('f_rep_ok')); schedule(renderList);
+  }
+  function feedFollow(pub) {
+    if (!F.folOk) { toast(T('f_wait')); return; }
+    var i = F.follows.indexOf(pub); if (i >= 0) { F.follows.splice(i, 1); } else { F.follows.push(pub); }
+    ls.set('ek_chat_follows', JSON.stringify(F.follows));
+    var me = idFor('f:me'), e = C.feedFollows(F.follows, me.sk); F.folAt = e.created_at; sendQ(e, dmUrls());
+    schedule(renderList);
+  }
+  function copyText(t, ok) { try { navigator.clipboard.writeText(t).then(function () { toast(ok); }, function () { toast(t); }); } catch (x) { toast(t); } }
+  function renderFeed(list) {
+    var me = idFor('f:me'), bar = el('div', 'ch-fbar');
+    [['all', 'f_all'], ['fol', 'f_fol']].forEach(function (m) {
+      var b = el('button', 'ch-city ch-room' + (F.mode === m[0] ? ' on' : ''), T(m[1])); b.type = 'button'; b.setAttribute('aria-pressed', F.mode === m[0] ? 'true' : 'false');
+      b.addEventListener('click', function () { if (F.mode !== m[0]) { F.mode = m[0]; feedSub(); schedule(renderList); } }); bar.appendChild(b);
+    });
+    var np = el('button', 'ch-city ch-fme', T('f_me')); np.type = 'button'; np.title = C.npub(me.pub);
+    np.addEventListener('click', function () { copyText(C.npub(me.pub), T('f_copied')); }); bar.appendChild(np);
+    var ks = el('button', 'ch-city ch-fme', '🔑 ' + T('f_key')); ks.type = 'button';
+    ks.addEventListener('click', function () { if (Date.now() - F.keyArm > 8000) { F.keyArm = Date.now(); toast(T('f_key_q')); return; } F.keyArm = 0; copyText(C.nsec(me.sk), T('f_copied')); });
+    bar.appendChild(ks); list.appendChild(bar);
+    var notes = F.notes.filter(function (n) { return !muted[n.pub]; });
+    if (!notes.length) { list.appendChild(el('p', 'ch-empty', T(F.mode === 'fol' ? 'f_empty_fol' : 'f_empty'))); return; }
+    var frag = doc.createDocumentFragment();
+    notes.forEach(function (n) {
+      var row = el('article', 'ch-msg ch-note1' + (n.me ? ' me' : '')), top = el('div', 'ch-meta');
+      var who = el('button', 'ch-who', n.me ? nick : (F.names[n.pub] || nicks[n.pub] || 'anon')); who.type = 'button'; who.setAttribute('translate', 'no'); who.dataset.pub = n.pub;
+      who.appendChild(el('span', 'ch-tag', short(n.pub))); if (n.me) { who.disabled = true; } top.appendChild(who);
+      top.appendChild(el('time', 'ch-time', (C.now() - n.at > 72000 ? dday(n.at) + ' ' : '') + hhmm(n.at)));
+      if (n.me && n.st === 1) { top.appendChild(el('span', 'ch-ok', '✓')).title = T('sent'); }
+      if (n.me && n.st === 3) { top.appendChild(el('span', 'ch-note', '⏳ ' + T('queued'))); }
+      row.appendChild(top);
+      var body = el('p', 'ch-text', n.text); body.dir = 'auto'; row.appendChild(body);
+      var acts = el('div', 'ch-facts'), lk = F.likes[n.id] || {}, rp = F.reps[n.id] || {}, nl = Object.keys(lk).length, nr = Object.keys(rp).length;
+      var bl = el('button', 'ch-fa' + (lk[me.pub] ? ' on' : ''), '❤ ' + (nl ? num(nl) : '')); bl.type = 'button'; bl.setAttribute('aria-label', T('f_like')); bl.setAttribute('aria-pressed', lk[me.pub] ? 'true' : 'false');
+      bl.addEventListener('click', function () { feedLike(n); }); acts.appendChild(bl);
+      var br = el('button', 'ch-fa' + (rp[me.pub] ? ' on' : ''), '🔁 ' + (nr ? num(nr) : '')); br.type = 'button'; br.setAttribute('aria-label', T('f_rep')); br.setAttribute('aria-pressed', rp[me.pub] ? 'true' : 'false');
+      br.addEventListener('click', function () { feedRepost(n); }); acts.appendChild(br);
+      if (!n.me) {
+        var fo = F.follows.indexOf(n.pub) >= 0, bf = el('button', 'ch-fa ch-ff' + (fo ? ' on' : ''), fo ? '✓ ' + T('f_unfol') : '+ ' + T('f_fol_b')); bf.type = 'button'; bf.setAttribute('aria-pressed', fo ? 'true' : 'false');
+        bf.addEventListener('click', function () { feedFollow(n.pub); }); acts.appendChild(bf);
+      }
+      row.appendChild(acts); frag.appendChild(row);
+    });
+    list.appendChild(frag);
+  }
+  function dday(t) { try { return new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short' }).format(new Date(t * 1000)); } catch (e) { return ''; } }
   function addChan(m) {
     if (chan.seen[m.id]) { return; }
     chan.seen[m.id] = 1;
@@ -331,6 +454,7 @@
     var pubs = known.map(function (g) { var id = idFor(g); mine[id.pub] = g; return id.pub; });
     Object.keys(groups).forEach(function (a) { var id = idFor('g:' + a); mine[id.pub] = 'g:' + a; pubs.push(id.pub); });
     roomsUsed().forEach(function (r) { var id = idFor('r:' + r); mine[id.pub] = 'r:' + r; pubs.push(id.pub); });   /* private messages started from a room */
+    if (ls.get('ek_chat_feed')) { var fid = idFor('f:me'); mine[fid.pub] = 'f:me'; pubs.push(fid.pub); }   /* and from the feed */
     if (!pubs.length) { return; }
     pool.sub('dm', dmUrls(), [{ kinds: [1059], '#p': pubs, since: C.now() - 3 * 24 * 3600, limit: 300 }], onWrap);
   }
@@ -367,7 +491,7 @@
     head(); schedule(renderList); schedule(renderDms); schedule(renderGroups); closeSide();
     $('ch-in').focus({ preventScroll: true });
   }
-  function showChan() { view = 'chan'; dmPeer = null; grpId = null; head(); schedule(renderList); schedule(renderDms); schedule(renderGroups); }
+  function showChan() { if (view === 'feed') { pool.unsub('feed'); pool.unsub('feedx'); pool.unsub('feedp'); } view = 'chan'; dmPeer = null; grpId = null; head(); schedule(renderList); schedule(renderDms); schedule(renderGroups); }
 
   /* ---------------- private groups ---------------- */
   var HIST = 7 * 24 * 3600;
@@ -475,6 +599,7 @@
     if (!canSend()) { toast(T('slow')); return; }
     box.value = ''; grow(); counter();
     var item;
+    if (view === 'feed') { feedPost(text); schedule(renderList); return; }
     if (view === 'dm') {
       var c = dms[dmPeer], id = idFor(c.mine), r = C.dmWraps(text, id.sk, dmPeer);
       item = { id: r.rumor.id, pub: id.pub, nick: nick, text: text, at: r.rumor.created_at, me: true, st: 0 };
@@ -500,7 +625,7 @@
      the site's own saved pages may be cleared to make room, the outbox never is. Private and group messages wait up
      to a day (after that the reader's inbox window no longer covers them), public channel messages 15 minutes. */
   var OBX = 'ek_chat_outbox', outbox = [], pend = {};
-  function obxKeep(o) { return o && o.e && typeof o.e.id === 'string' && /^[0-9a-f]{64}$/.test(o.e.id) && Array.isArray(o.u) && Date.now() - o.t < (o.e.kind === 1059 || o.e.kind === 42 ? 864e5 : 9e5); }
+  function obxKeep(o) { return o && o.e && typeof o.e.id === 'string' && /^[0-9a-f]{64}$/.test(o.e.id) && Array.isArray(o.u) && Date.now() - o.t < (o.e.kind === 20000 ? 9e5 : 864e5); }
   try { outbox = (JSON.parse(ls.get(OBX) || '[]') || []).filter(obxKeep).slice(-100); } catch (e) { outbox = []; }
   function obxSave() { if (outbox.length) { ls.set(OBX, JSON.stringify(outbox)); } else { ls.del(OBX); } }
   function obxDone(id) {
@@ -547,7 +672,12 @@
     $('ch-gbar').hidden = view !== 'grp';
     if (view !== 'grp') { $('ch-ginv').hidden = true; }
     $('ch-levels').hidden = view !== 'chan' || !cur;
-    if (view === 'dm') {
+    if (view === 'feed') {
+      title.appendChild(el('span', 'ch-tlab', '📰'));
+      title.appendChild(el('bdi', 'ch-tnick', T('feed')));
+      sub.appendChild(el('span', 'ch-far', T('feed_note')));
+      $('ch-in').placeholder = T('feed_ph');
+    } else if (view === 'dm') {
       var c = dms[dmPeer];
       title.appendChild(el('span', 'ch-tlab', T('dm_with')));
       var nm = el('bdi', 'ch-tnick', (nicks[dmPeer] || c.nick) + short(dmPeer)); nm.setAttribute('translate', 'no');
@@ -611,6 +741,7 @@
   }
   var stick = true;
   function renderList() {
+    if (view === 'feed') { var fl = $('ch-list'), fy = fl.scrollTop; fl.textContent = ''; renderFeed(fl); fl.scrollTop = fy; return; }
     var list = $('ch-list'), msgs = view === 'dm' ? (dms[dmPeer] ? dms[dmPeer].msgs : []) : view === 'grp' ? (groups[grpId] ? groups[grpId].msgs : []) : chan.msgs;
     stick = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
     list.textContent = '';
@@ -720,6 +851,7 @@
     var a = root.querySelector('[data-act="locate"]'); if (a) { a.addEventListener('click', locate); }
     var b = root.querySelector('[data-act="cities"]'); if (b) { b.addEventListener('click', function () { openSide(); $('ch-cities').scrollIntoView({ block: 'nearest' }); }); }
     var r = root.querySelector('[data-act="rooms"]'); if (r) { r.addEventListener('click', function () { openSide(); $('ch-rooms').scrollIntoView({ block: 'nearest' }); }); }
+    var fb = root.querySelector('[data-act="feed"]'); if (fb) { fb.addEventListener('click', openFeed); }
     var g = root.querySelector('[data-act="help"]'); if (g) { g.addEventListener('click', openHelp); }
   }
 
@@ -785,6 +917,7 @@
   $('ch-form').addEventListener('submit', function (e) { e.preventDefault(); send(); });
   $('ch-in').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } });
   $('ch-in').addEventListener('input', function () { grow(); counter(); });
+  $('ch-feed-btn').addEventListener('click', openFeed);
   $('ch-list').addEventListener('click', function (e) { var b = e.target.closest('.ch-who'); if (b && !b.disabled) { e.stopPropagation(); openMenu(b); } });
   doc.addEventListener('click', function (e) { if (!$('ch-menu').hidden && !e.target.closest('#ch-menu')) { closeMenu(); } });
   doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!$('ch-help').hidden) { closeHelp(); return; } closeMenu(); closeSide(); } });
@@ -794,7 +927,7 @@
   $('ch-help').addEventListener('click', function (e) { if (e.target === this) { closeHelp(); } });
   wireWelcome($('ch-tip'));
   $('ch-tip-x').addEventListener('click', function () { $('ch-tip').hidden = true; ls.set('ek_chat_help', '1'); });
-  $('ch-m-dm').addEventListener('click', function () { var p = menuFor; closeMenu(); openDm(p, view === 'grp' && grpId ? 'g:' + grpId : undefined); });
+  $('ch-m-dm').addEventListener('click', function () { var p = menuFor; closeMenu(); openDm(p, view === 'grp' && grpId ? 'g:' + grpId : view === 'feed' ? 'f:me' : undefined); });
   $('ch-m-at').addEventListener('click', function () {
     var p = menuFor; closeMenu();
     var b = $('ch-in'); b.value = (b.value ? b.value + ' ' : '') + '@' + (nicks[p] || 'anon') + short(p) + ' '; b.focus({ preventScroll: true }); grow(); counter();
