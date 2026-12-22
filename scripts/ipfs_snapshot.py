@@ -8,9 +8,11 @@
 #
 # Usage: python -I scripts/ipfs_snapshot.py OUT_DIR
 # Needs GITHUB_TOKEN (actions: read) and GITHUB_REPOSITORY in the environment.
+import datetime
 import fnmatch
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -54,9 +56,37 @@ def load_excludes():
     return pats
 
 
-def excluded(rel, size, pats, max_mb):
+POST_RE = re.compile(r"(?:^|/)p/(\d+)/")
+
+
+def old_post_ids(t, days):
+    """Ids of channel posts older than `days` (their pages, in every language, stay on GitHub Pages only)."""
+    try:
+        m = t.getmember("./data/posts.json")
+    except KeyError:
+        try:
+            m = t.getmember("data/posts.json")
+        except KeyError:
+            return set()
+    posts = json.load(t.extractfile(m))
+    cut = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days)
+    old = set()
+    for p in posts:
+        try:
+            if datetime.datetime.fromisoformat(str(p["date"])) < cut:
+                old.add(str(p["id"]))
+        except (KeyError, ValueError, TypeError):
+            pass
+    return old
+
+
+def excluded(rel, size, pats, max_mb, old_posts=()):
     if size > max_mb * 1024 * 1024:
         return "over %d MB" % max_mb
+    if old_posts:
+        m = POST_RE.search(rel)
+        if m and m.group(1) in old_posts:
+            return "posts older than the kept days"
     for p in pats:
         if p.endswith("/"):
             if rel.startswith(p):
@@ -103,8 +133,11 @@ def main():
     os.makedirs(out)
     kept = dropped = 0
     drop_by = {}
+    days = int(os.environ.get("IPFS_POST_DAYS", "45"))
     with tarfile.open(os.path.join(work, "artifact.tar")) as t:
-        for m in t:
+        old = old_post_ids(t, days)
+        print("Posts older than %d days left out: %d" % (days, len(old)))
+        for m in t.getmembers():
             name = m.name[2:] if m.name.startswith("./") else m.name
             if not name or name == ".":
                 continue
@@ -115,7 +148,7 @@ def main():
                 continue
             if not m.isfile():
                 continue
-            why = excluded(name, m.size, pats, max_mb)
+            why = excluded(name, m.size, pats, max_mb, old)
             if why:
                 dropped += m.size
                 drop_by[why] = drop_by.get(why, 0) + m.size
@@ -167,11 +200,11 @@ def main():
     for p, files in hits.items():
         print("::warning::%d kept files mention left-out /%s, e.g. %s" % (len(files), p, ", ".join(files[:4])))
 
-    limit = int(os.environ.get("IPFS_MAX_SITE_MB", "450"))
+    limit = int(os.environ.get("IPFS_MAX_SITE_MB", "920"))
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as o:
         o.write("artifact_id=%s\nbuilt_at=%s\nsize_mb=%.0f\n" % (art["id"], art["created_at"], kept / 1e6))
     if kept > limit * 1024 * 1024:
-        sys.exit("Snapshot is %.0f MB, over the %d MB that fits the free plans; trim scripts/ipfs_exclude.txt."
+        sys.exit("Snapshot is %.0f MB, over the %d MB that fits Pinata's free 1 GB; trim scripts/ipfs_exclude.txt."
                  % (kept / 1e6, limit))
 
 

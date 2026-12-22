@@ -15,3 +15,20 @@ data/i18n_ar.json
 *.msi
 *.docx
 02.mp4
+
+# The 46 extra site languages (the copy keeps Persian, Kurdish, English and Arabic)
+i18n/
+
+# Short-timeframe candle and forex history (daily and weekly stay; /market loads the rest live)
+data/ohlc/*/1h/*
+data/ohlc/*/4h/*
+data/fxo/*/1h/*
+data/fxo/*/4h/*
+
+# Full-size JPEGs that also exist as WebP (the pages load the WebP)
+data/deepimg/*.jpg
+
+# Build code and tests, never loaded by a page
+scripts/
+tests/
+*.pyc

@@ -8,7 +8,7 @@
 #   PINATA_JWT                      Pinata API key (JWT) with file write and delete rights
 # Free-plan limits (checked Dec 22, 2026 on filebase.com/docs/account/pricing and pinata.cloud):
 #   Filebase 5 GB storage, 10 GB traffic a month, 1 bucket, 1 IPNS name; Pinata 1 GB storage.
-#   So Filebase keeps the last 2 copies and Pinata only the newest.
+#   So Filebase keeps the last 2 copies and Pinata only the newest (the copy is kept under ~920 MB).
 import base64
 import datetime
 import json
@@ -19,7 +19,6 @@ import urllib.error
 import urllib.request
 
 KEEP_FILEBASE = 2
-KEEP_PINATA = 1
 PREFIX = "entekhab-web3-"
 IPNS_LABEL = "entekhab"
 UA = "entekhab-web3-backup"
@@ -89,6 +88,14 @@ def pinata(car, cid, stamp):
         print("::warning::Pinata key is not set (PINATA_JWT); Pinata skipped.")
         return None
     auth = {"Authorization": "Bearer " + jwt}
+    # Pinata's free 1 GB holds one copy, so the old one goes first (Filebase still holds the last two meanwhile).
+    st, _, b = http("GET", "https://api.pinata.cloud/v3/files/public?limit=100", auth)
+    if st >= 300:
+        sys.exit("Pinata key refused (HTTP %s): %s" % (st, b[:300].decode("utf-8", "replace")))
+    for x in ((json.loads(b or b"{}").get("data") or {}).get("files") or []):
+        if (x.get("name") or "").startswith(PREFIX) and x.get("cid") != cid:
+            st, _, _ = http("DELETE", "https://api.pinata.cloud/v3/files/public/" + x["id"], auth)
+            print("Pinata: removed old copy", x.get("name"), "HTTP", st)
     size = os.path.getsize(car)
     name = PREFIX + stamp + ".car"
     meta = {"filename": name, "name": name, "filetype": "application/vnd.ipld.car", "network": "public", "car": "true"}
@@ -133,15 +140,6 @@ def pinata(car, cid, stamp):
         sys.exit("Pinata pinned %s, expected %s" % (got, cid))
     print("Pinata: pinned", cid, "as", name)
 
-    st, _, b = http("GET", "https://api.pinata.cloud/v3/files/public?limit=100", auth)
-    files = [x for x in ((json.loads(b or b"{}").get("data") or {}).get("files") or [])
-             if (x.get("name") or "").startswith(PREFIX)]
-    files.sort(key=lambda x: x.get("name") or "")
-    for x in files[:-KEEP_PINATA]:
-        if x.get("cid") == cid:
-            continue
-        st, _, _ = http("DELETE", "https://api.pinata.cloud/v3/files/public/" + x["id"], auth)
-        print("Pinata: removed old copy", x.get("name"), "HTTP", st)
     return {"name": name}
 
 
