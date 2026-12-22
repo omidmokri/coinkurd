@@ -249,9 +249,19 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)disconnect(
 let R3=false,scene,cam,ren,U={t:0};const V3=THREE.Vector3;
 function noise2(x,z){return Math.sin(x*.11)*Math.cos(z*.17)+.5*Math.sin(x*.31+1.3)*Math.sin(z*.23)+.25*Math.sin(x*.7)*Math.cos(z*.9+2)+.12*Math.sin(x*1.9+.4)*Math.cos(z*2.3)}
 function hasGL(){try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}}
-function makeLabel(txt,col,size,font){const cv=document.createElement('canvas');cv.width=256;cv.height=64;const x=cv.getContext('2d');x.font=font||'700 36px "Space Grotesk",monospace';x.textAlign='center';x.textBaseline='middle';x.shadowColor='#000';x.shadowBlur=8;x.fillStyle=col;x.fillText(txt,128,32);
- const tx=new THREE.CanvasTexture(cv);tx.minFilter=THREE.LinearFilter;tx.encoding=THREE.sRGBEncoding;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthTest:false,toneMapped:false}));sp.scale.set(size*4,size,1);sp.userData.cv=cv;sp.userData.tx=tx;sp.userData.font=x.font;return sp}
-function relabel(sp,txt,col){const cv=sp.userData.cv,x=cv.getContext('2d');x.clearRect(0,0,256,64);x.font=sp.userData.font;x.textAlign='center';x.textBaseline='middle';x.shadowColor='#000';x.shadowBlur=8;x.fillStyle=col;x.fillText(txt,128,32);sp.userData.tx.needsUpdate=true}
+/* text over the scene (Omid Dabbaghchi Mokri, Dec 22: «نوشته‌ها مشخص نیست»، «کوچک‌تر بنویس»): drawn at twice the old
+   resolution on a wider canvas (same text height for short and long names; only a very long one is shrunk, never cut), and, for the labels that float over the field, set on a dark
+   pill so they read on any background */
+function drawLabel(cv,font,txt,col,pill){const x=cv.getContext('2d'),W=cv.width,H=cv.height;x.clearRect(0,0,W,H);
+ let px=parseFloat((/(\d+(?:\.\d+)?)px/.exec(font)||[0,36])[1])*2;const f=n=>font.replace(/\d+(?:\.\d+)?px/,n+'px');
+ x.font=f(px);let w=x.measureText(txt).width;const room=W-(pill?44:16);if(w>room){px=Math.max(18,Math.floor(px*room/w));x.font=f(px);w=x.measureText(txt).width}
+ x.textAlign='center';x.textBaseline='middle';cv.wf=(w+16)/W;
+ if(pill){const bw=Math.min(W-4,w+34),bh=Math.min(H-4,px*1.5),bx=(W-bw)/2,by=(H-bh)/2,r=bh/2;x.beginPath();x.moveTo(bx+r,by);x.arcTo(bx+bw,by,bx+bw,by+bh,r);x.arcTo(bx+bw,by+bh,bx,by+bh,r);x.arcTo(bx,by+bh,bx,by,r);x.arcTo(bx,by,bx+bw,by,r);x.closePath();cv.wf=bw/W;
+  x.fillStyle='rgba(6,10,18,.74)';x.fill();x.lineWidth=2;x.strokeStyle='rgba(255,255,255,.22)';x.stroke()}
+ x.shadowColor='#000';x.shadowBlur=pill?4:8;x.fillStyle=col;x.fillText(txt,W/2,H/2+1)}
+function makeLabel(txt,col,size,font,pill){const cv=document.createElement('canvas');cv.width=1024;cv.height=128;font=font||'700 36px "Space Grotesk",monospace';drawLabel(cv,font,txt,col,pill);
+ const tx=new THREE.CanvasTexture(cv);tx.minFilter=THREE.LinearFilter;tx.encoding=THREE.sRGBEncoding;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthTest:false,toneMapped:false}));sp.scale.set(size*8,size,1);sp.userData.cv=cv;sp.userData.tx=tx;sp.userData.font=font;sp.userData.pill=!!pill;return sp}
+function relabel(sp,txt,col){drawLabel(sp.userData.cv,sp.userData.font,txt,col,sp.userData.pill);sp.userData.tx.needsUpdate=true}
 function softTex(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);const t=new THREE.CanvasTexture(c);return t}
 const PRESET={
  day:{top:0x3d7bcc,hor:0xc4daee,bot:0x55644f,sun:0xfff0d4,si:2.3,hsky:0xbcd5ef,hgnd:0x4a5a38,hi:.3,fog:0xb9cfe3,fn:150,ff:560,el:42,az:-38,stars:0,cloud:.38,exp:.88,sat:1.08,tint:0xfff6ea},
@@ -319,7 +329,7 @@ const WORLD={cur:null,tgt:null,sunDir:new V3(),U:{uTime:{value:0},uWind:{value:0
   this.front=new THREE.Group();const cur=new THREE.Mesh(new THREE.PlaneGeometry(88,7,1,1),m);cur.rotation.y=Math.PI/2;cur.position.y=3.5;cur.renderOrder=4;this.front.add(cur);scene.add(this.front);
   if(this.soft){const c=document.createElement('canvas');c.width=64;c.height=4;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,64,0);g.addColorStop(0,'rgba(255,150,40,0)');g.addColorStop(.5,'rgba(255,170,60,.95)');g.addColorStop(1,'rgba(255,150,40,0)');x.fillStyle=g;x.fillRect(0,0,64,4);
    const st=new THREE.Mesh(new THREE.PlaneGeometry(2.4,88),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));st.rotation.x=-Math.PI/2;st.position.y=.42;st.renderOrder=3;this.front.add(st)}
-  this.frontLbl=makeLabel('—','#ffd59a',4.5);this.frontLbl.position.set(0,10.4,0);scene.add(this.frontLbl);this.markersG=null},
+  this.frontLbl=makeLabel('—','#ffd59a',3.4,null,1);this.frontLbl.position.set(0,10.4,0);scene.add(this.frontLbl);this.markersG=null},
  markers(){if(!scene||!VIEW.round)return;if(this.markersG){scene.remove(this.markersG);this.markersG.traverse(o=>{if(o.material&&o.material.map)o.material.map.dispose()})}const G2=new THREE.Group(),r=VIEW.round,pts=[],st=VIEW.step;
   const k0=Math.ceil(r.low/st),k1=Math.floor(r.high/st);for(let k=k0;k<=k1;k++){const p=k*st,x=X(p);for(let z=-42;z<42;z+=3)pts.push(x,this.hgtBase(x,z)+.09,z,x,this.hgtBase(x,z+3)+.09,z+3);const lb=makeLabel(p.toLocaleString('en-US',{maximumFractionDigits:st<1?Math.max(0,-Math.floor(Math.log10(st))):0}),Math.abs(p-r.low)<1e-9?'#f87171':Math.abs(p-r.high)<1e-9?'#4ade80':'#e8e4d8',2.4);lb.position.set(x,1.5,45);G2.add(lb)}
   const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));G2.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.16})));
