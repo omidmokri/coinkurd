@@ -101,6 +101,13 @@ jobs:
       - name: Kurdish addresses at /krd/ (old /ckb/ and /kmr/ addresses forward there)
         timeout-minutes: 5
         run: python scripts/krd_paths.py
+      - name: The signed site copy that phones and laptops pass to each other over Bluetooth (Omid Dabbaghchi Mokri)
+        # only when the site's update key is set (secret MESH_SIGN_KEY); without it nothing is written
+        env:
+          MESH_SIGN_KEY: ${{ secrets.MESH_SIGN_KEY }}
+        run: |
+          if [ -n "$MESH_SIGN_KEY" ]; then pip install -q cryptography; fi
+          python scripts/mesh_bundle.py .
       - name: Leak guard (no indicator source may ever reach the public repo or site)
         run: python scripts/leak_guard.py
       - uses: actions/configure-pages@v5
