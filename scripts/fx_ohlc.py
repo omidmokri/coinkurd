@@ -266,31 +266,50 @@ def store(pair, rows, d, tf="1h"):
 
 
 def fill15(pair, f):
-    """the 15-minute candles of whole past days, from Dukascopy's daily minute candles, one day after another from
-    START15 to the last whole day the 1-hour store has read (the hours after it come from the tick files, below)"""
+    """the 15-minute candles of whole past days, from Dukascopy's daily minute candles: the newest days first (so a chart
+    has its recent weeks at once), then back to START15. f["qr"] is the run of days already read, [first, last];
+    f["q"] (older stores) the days read forward from START15. The hours after the last whole day come from the tick files"""
     d = f.get("pt")
     if pair not in M15 or not d or not f.get("d"):
         return False
     last = datetime.date.fromisoformat(f["d"])
-    q = f.get("q")
-    day = datetime.date.fromisoformat(q) + datetime.timedelta(days=1) if q else START15
+    one = datetime.timedelta(days=1)
+    qr = f.get("qr") or [last.isoformat(), (last - one).isoformat()]
+    floor = datetime.date.fromisoformat(f["q"]) + one if f.get("q") else START15
     changed = False
-    while day <= last:
-        if day.weekday() != 5:                           # Saturday: the market is shut
-            try:
-                raw = get(f"{FEED}{pair}/{day.year:04d}/{day.month - 1:02d}/{day.day:02d}/BID_candles_min_1.bi5")
-            except Failed:
-                return changed                           # asked again on the next run
-            if raw:
-                t0 = int(datetime.datetime(day.year, day.month, day.day, tzinfo=UTC).timestamp())
-                rows = to_q(candles(raw, t0, 0))
-                if rows:
-                    store(pair, rows, d, "15m")
-                    changed = True
-        f["q"] = day.isoformat()
-        day += datetime.timedelta(days=1)
-    return changed
 
+    def read(day):
+        nonlocal changed
+        if day.weekday() == 5:                           # Saturday: the market is shut
+            return True
+        try:
+            raw = get(f"{FEED}{pair}/{day.year:04d}/{day.month - 1:02d}/{day.day:02d}/BID_candles_min_1.bi5")
+        except Failed:
+            return False                                 # asked again on the next run
+        if raw:
+            t0 = int(datetime.datetime(day.year, day.month, day.day, tzinfo=UTC).timestamp())
+            rows = to_q(candles(raw, t0, 0))
+            if rows:
+                store(pair, rows, d, "15m")
+                changed = True
+        return True
+
+    try:
+        day = datetime.date.fromisoformat(qr[1]) + one   # 1. the days that ended since the last run
+        while day <= last:
+            if not read(day):
+                return changed
+            qr[1] = day.isoformat()
+            day += one
+        day = datetime.date.fromisoformat(qr[0]) - one   # 2. back towards START15
+        while day >= floor:
+            if not read(day):
+                return changed
+            qr[0] = day.isoformat()
+            day -= one
+    finally:
+        f["qr"] = qr
+    return changed
 
 def read_day(pair, day, f):
     """one whole past day as 1-hour candles from its minute candles; a day that fails is kept in f["miss"]
