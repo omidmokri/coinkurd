@@ -141,10 +141,10 @@ export function fuse(list, pal) {
   const g = new T.BufferGeometry(); [['position', P, 3], ['normal', N, 3], ['uv', U, 2], ['color', K, 3], ['aM', M, 4]].forEach(([k, a, s]) => g.setAttribute(k, new T.Float32BufferAttribute(a, s))); g.setIndex(I); g.computeBoundingSphere(); return g;
 }
 let wearT = null;
-/* the material that reads them; o = {glow, cap (snow on top), wear, u, fp, col, em} */
+/* the material that reads them; o = {glow, cap (snow on top), wear, local (wear moves with the part), u, vp, v, fp, col, em} */
 export function partMat(o = {}) {
   wearT = wearT || bake('vec2 w=vec2(fb(u*5.,5.,4),fb(u*5.+3.,5.,4))-.5;float a=fb(u*7.+w,7.,6),b=fb(u*40.,40.,3),s=1.-smoothstep(.0,.05,abs(fb(u*9.+w*2.,9.,5)-.5));col=vec4(a,b,s,a*.5+b*.5);', 512, { normal: 0 }).map;
-  return hook(new T.MeshStandardMaterial({ vertexColors: true }), { u: Object.assign({ tW: { value: wearT }, uGl: { value: o.glow == null ? 1 : o.glow }, uCp: { value: o.cap || 0 } }, o.u || {}), vp: 'attribute vec4 aM;varying vec4 vM;varying vec3 vOP,vWP,vWN;', v: 'vM=aM;vOP=position;',
+  return hook(new T.MeshStandardMaterial({ vertexColors: true }), { u: Object.assign({ tW: { value: wearT }, uGl: { value: o.glow == null ? 1 : o.glow }, uCp: { value: o.cap || 0 } }, o.u || {}), vp: 'attribute vec4 aM;varying vec4 vM;varying vec3 vOP,vWP,vWN;' + (o.vp || ''), v: 'vM=aM;vOP=position;' + (o.v || ''),
     w: 'vec4 wpq=vec4(transformed,1.);vec3 wnq=objectNormal;\n#ifdef USE_INSTANCING\nwpq=instanceMatrix*wpq;wnq=mat3(instanceMatrix)*wnq;\n#endif\nvWP=(modelMatrix*wpq).xyz;vWN=normalize(mat3(modelMatrix)*wnq);',
     fp: 'varying vec4 vM;varying vec3 vOP,vWP,vWN;uniform sampler2D tW;uniform float uGl,uCp,uTime;float gC;' + (o.fp || ''),
     col: `vec3 aN=abs(vWN);vec2 wu=aN.y>.6?vWP.xz:aN.x>aN.z?vWP.zy:vWP.xy;vec4 wr=texture2D(tW,(${o.local ? 'vOP.zy+vOP.x' : 'wu'})*${(o.wear || .35).toFixed(3)});diffuseColor.rgb*=(.72+.5*wr.r)*(1.-.35*wr.b*(1.-vM.z));gC=uCp*smoothstep(.55,.8,vWN.y+(wr.a-.5)*.7);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.86,.95),gC);` + (o.col || ''), rough: 'roughnessFactor=mix(clamp(vM.y+(wr.g-.5)*.28,.05,1.),.92,gC);', metal: 'metalnessFactor=vM.x*(1.-gC);', em: (o.em || 'float gw=vM.z;') + 'totalEmissiveRadiance+=vColor.rgb*gw*uGl;' });
