@@ -31,6 +31,8 @@ concurrency:
 
 jobs:
   post:
+    # after a site build only when it finished (a cancelled build changed nothing on the site)
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
