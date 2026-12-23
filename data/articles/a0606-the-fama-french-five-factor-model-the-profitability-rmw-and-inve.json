@@ -1,0 +1,2109 @@
+{
+ "slug": "a0606-the-fama-french-five-factor-model-the-profitability-rmw-and-inve",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:22:09+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "RUT",
+  "NDX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "RUT",
+   "name": "Russell 2000",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 2695.66,
+   "chg_1d": 0.32,
+   "chg_1w": 2.87,
+   "chg_1m": 1.53,
+   "chg_1y": 7.49,
+   "source": "Russell 2000 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ERUT/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 27897.92,
+   "chg_1d": 0.26,
+   "chg_1w": 7.5,
+   "chg_1m": 5.21,
+   "chg_1y": 11.51,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     5,
+     6
+    ],
+    [
+     4,
+     1,
+     3,
+     2
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     7
+    ],
+    []
+   ],
+   [
+    [
+     8,
+     9
+    ],
+    [
+     7
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     6
+    ],
+    [],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    7
+   ],
+   [
+    7
+   ],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "500 - 300 - 80 - 20",
+      "result": "100",
+      "given": {
+       "hypothetical revenue": 500,
+       "hypothetical COGS A": 300,
+       "hypothetical SG&A A": 80,
+       "hypothetical interest A": 20,
+       "hypothetical book equity A": 400
+      }
+     },
+     {
+      "expr": "100 ÷ 400 × 100",
+      "result": "25",
+      "given": {}
+     },
+     {
+      "expr": "500 - 380 - 90 - 15",
+      "result": "15",
+      "given": {
+       "hypothetical COGS B": 380,
+       "hypothetical SG&A B": 90,
+       "hypothetical interest B": 15,
+       "hypothetical book equity B": 300
+      }
+     },
+     {
+      "expr": "15 ÷ 300 × 100",
+      "result": "5",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(1040 - 1000) ÷ 1000 × 100",
+      "result": "4",
+      "given": {
+       "hypothetical assets t-1": 1000,
+       "hypothetical assets conservative t": 1040,
+       "hypothetical assets aggressive t": 1350
+      }
+     },
+     {
+      "expr": "(1350 - 1000) ÷ 1000 × 100",
+      "result": "35",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(805 ÷ 765 - 1) × 100",
+      "result": "5.23",
+      "given": {}
+     },
+     {
+      "expr": "1.1 × 1000",
+      "result": "1100",
+      "given": {
+       "billion per trillion": 1000
+      }
+     },
+     {
+      "expr": "(1100 ÷ 805 - 1) × 100",
+      "result": "36.65",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.3 × 0.25",
+      "result": "0.075",
+      "given": {
+       "hypothetical RMW loading": 0.3,
+       "hypothetical CMA loading": -0.5,
+       "hypothetical RMW premium (%/month)": 0.25,
+       "hypothetical CMA premium (%/month)": 0.3,
+       "hypothetical CMA loading (absolute)": 0.5
+      }
+     },
+     {
+      "expr": "-0.5 × 0.30",
+      "result": "-0.15",
+      "given": {}
+     },
+     {
+      "expr": "0.075 - 0.15",
+      "result": "-0.075",
+      "given": {}
+     },
+     {
+      "expr": "-0.075 × 12",
+      "result": "-0.9",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(1 - 17.0 ÷ 17.9) × 100",
+      "result": "5.03",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "مدل پنج‌عاملی فاما-فرنچ: فاکتورهای سودآوری (RMW) و سرمایه‌گذاری (CMA) در عمل",
+   "dek": "راهنمای نظری و عملی دو فاکتور سودآوری (RMW) و سرمایه‌گذاری (CMA) در مدل پنج‌عاملی فاما-فرنچ؛ از تعریف و شواهد پژوهشی تا محاسبهٔ گام‌به‌گام سودآوری عملیاتی، رشد دارایی و سهم این دو فاکتور در بازده یک سبد فرضی در فضای امروز بازار.",
+   "sections": [
+    {
+     "h": "بستر موضوع: موج هزینهٔ سرمایه‌ای هوش مصنوعی و بازگشت ارزش",
+     "t": [
+      "سال 2026 برای سرمایه‌گذاری شرکتی سالی استثنایی بود. به گزارش Bloomberg، در فصل سوم برای نخستین بار از 2021 هزینهٔ سرمایه‌ای (Capex) شرکت‌ها از مجموع سود تقسیمی و بازخرید سهام بیشتر شد، هرچند بازخرید تکمیل‌شده در شرکت‌های S&P 500 در سه فصل نخست به رکورد 825.4 میلیارد دلار رسید. پیش‌تر در همین سال برآورد شده بود پنج غول ابری آمریکا در 2026 نزدیک 805 میلیارد دلار هزینهٔ سرمایه‌ای داشته باشند؛ تقریباً دو برابر 2025.",
+      "هم‌زمان، طبق نمودارهای AAII، شاخص ارزشی راسل 1000 بیش از 28 واحد درصد از شاخص رشدی جلوتر است و نسبت قیمت به سود آن در پایان نوامبر 17.0 در برابر 17.9 برای شاخص رشدی بود. طبق داده‌های سایت، S&P 500 در 21 دسامبر روی 7349.16 واحد با بازده یک‌سالهٔ 8.48 درصد، نزدک 100 با 11.51 درصد و راسل 2000 با 7.49 درصد بسته شدند."
+     ]
+    },
+    {
+     "h": "مفهوم: RMW و CMA در کنار بازار، اندازه و ارزش",
+     "t": [
+      "مدل پنج‌عاملی فاما و فرنچ (2015) بازده مازاد یک سهم یا سبد را با پنج فاکتور توضیح می‌دهد: صرف بازار، اندازه (SMB)، ارزش (HML)، سودآوری (RMW) و سرمایه‌گذاری (CMA). هدف مدل، به گفتهٔ خود نویسندگان، پوشش الگوهای اندازه، ارزش، سودآوری و سرمایه‌گذاری در میانگین بازده سهام است.",
+      "فاکتور RMW (Robust Minus Weak) بازده سبد شرکت‌های با سودآوری عملیاتی قوی منهای ضعیف است. سودآوری عملیاتی معمولاً چنین تعریف می‌شود: درآمد منهای بهای تمام‌شده، هزینه‌های عمومی و اداری و هزینهٔ بهره، تقسیم بر ارزش دفتری حقوق صاحبان سهام. فاکتور CMA (Conservative Minus Aggressive) بازده شرکت‌های محافظه‌کار در سرمایه‌گذاری، یعنی با رشد دارایی کم، منهای شرکت‌های پرسرمایه‌گذار است.",
+      "منطق اقتصادی هر دو فاکتور از مدل ارزش‌گذاری تنزیل سود می‌آید: با ثابت بودن قیمت، سودآوری بیشتر یعنی بازده مورد انتظار بالاتر و سرمایه‌گذاری بیشتر (که سود قابل توزیع را کم می‌کند) یعنی بازده مورد انتظار پایین‌تر."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: از سودآوری ناخالص تا زائد شدن HML",
+     "t": [
+      "Novy-Marx (2013) نشان داد سودآوری، با معیار سود ناخالص به دارایی، تقریباً هم‌وزن نسبت ارزش دفتری به بازار قدرت توضیح بازده دارد و شرکت‌های سودآور به‌طور معناداری بازده بیشتری از شرکت‌های کم‌سود دارند. Cooper، Gulen و Schill (2008) نیز دریافتند نرخ رشد سالانهٔ دارایی پیش‌بینی‌کنندهٔ قوی بازده غیرعادی آتی است، حتی در سهام بزرگ.",
+      "فاما و فرنچ (2015) با افزودن این دو بعد نشان دادند مدل پنج‌عاملی بهتر از مدل سه‌عاملی 1993 عمل می‌کند و با ورود فاکتورهای سودآوری و سرمایه‌گذاری، فاکتور ارزش در نمونهٔ آن‌ها زائد می‌شود. مهم‌ترین ضعف مدل، ناتوانی در توضیح بازده پایین سهام کوچکی است که مانند شرکت‌های پرسرمایه‌گذار و کم‌سود رفتار می‌کنند.",
+      "Asness، Frazzini و Pedersen (2019) بعد کیفیت را گسترده‌تر تعریف کردند: سبد «کیفیت منهای ناکیفیت» در نمونهٔ بلندمدت آمریکا بازده غیرعادی ماهانهٔ 39، 51 و 60 واحد پایه در مدل‌های CAPM، سه‌عاملی و چهارعاملی داشت و در بحران‌ها از «فرار به سمت کیفیت» سود برد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: خواندن ضرایب RMW و CMA یک سبد",
+     "t": [
+      "بازده ماهانهٔ مازاد سبد را روی پنج فاکتور رگرس کنید؛ ضریب مثبت RMW یعنی سبد به شرکت‌های سودآور متمایل است و ضریب منفی CMA یعنی به شرکت‌های پرسرمایه‌گذار.",
+      "آلفای باقی‌مانده را فقط پس از کنترل این دو فاکتور تفسیر کنید؛ بخش بزرگی از آنچه «مهارت انتخاب سهم» به نظر می‌رسد، می‌تواند صرف سودآوری یا سرمایه‌گذاری محافظه‌کارانه باشد.",
+      "در دوره‌های جهش هزینهٔ سرمایه‌ای، مثل موج فعلی هوش مصنوعی، سبدهای متمرکز بر شرکت‌های پرسرمایه‌گذار ضریب CMA منفی پیدا می‌کنند و از منظر مدل، بازده مورد انتظار کمتری دارند؛ این یک گرایش آماری است، نه حکم قطعی دربارهٔ یک شرکت.",
+      "در سهام کوچک احتیاط کنید؛ ضعف شناخته‌شدهٔ مدل همین‌جاست و راسل 2000 بیشتر از S&P 500 در معرض آن است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: سودآوری، رشد دارایی و سهم فاکتورها",
+     "t": [
+      "گام 1، سودآوری عملیاتی دو شرکت فرضی: شرکت الف با درآمد 500، بهای تمام‌شده 300، هزینهٔ اداری 80، بهرهٔ 20 و حقوق صاحبان سهام 400 (همه میلیون دلار فرضی)، سود عملیاتی 100 و سودآوری عملیاتی 25 درصد دارد. شرکت ب با درآمد 500، بهای تمام‌شده 380، هزینهٔ اداری 90، بهرهٔ 15 و حقوق صاحبان سهام 300، سود 15 و سودآوری 5 درصد دارد؛ الف در سمت Robust و ب در سمت Weak قرار می‌گیرد.",
+      "گام 2، رشد دارایی: شرکت محافظه‌کار فرضی دارایی‌اش را از 1000 به 1040 و شرکت پرسرمایه‌گذار از 1000 به 1350 رسانده است؛ رشد دارایی 4 درصد در برابر 35 درصد.",
+      "گام 3، شدت سرمایه‌گذاری امروز: برآورد هزینهٔ سرمایه‌ای غول‌های ابری از 765 به 805 میلیارد دلار، یعنی 5.23 درصد، بالا رفت و پیش‌بینی سال بعد 1.1 تریلیون (1100 میلیارد) دلار است؛ یعنی 36.65 درصد رشد دیگر نسبت به 805. از دید CMA، این شرکت‌ها در سمت Aggressive قرار می‌گیرند.",
+      "گام 4، سهم فاکتورها در بازده یک سبد فرضی: اگر ضریب RMW سبد 0.3 و ضریب CMA آن منفی 0.5 باشد و صرف ماهانهٔ RMW را 0.25 و CMA را 0.30 درصد فرض کنیم، سهم RMW برابر 0.075 و سهم CMA برابر 0.15- درصد در ماه است؛ مجموع 0.075- درصد در ماه یا حدود 0.9- درصد در سال. یعنی تمایل به سرمایه‌گذاری تهاجمی، مزیت سودآوری را بیش از جبران خنثی کرده است.",
+      "گام 5، ارزش‌گذاری: نسبت قیمت به سود 17.0 شاخص ارزشی در برابر 17.9 شاخص رشدی یعنی حدود 5.03 درصد ارزان‌تر؛ فاصله‌ای کوچک که نشان می‌دهد پس از جهش ارزشی، تمایز سبدها بیشتر از سودآوری و سرمایه‌گذاری می‌آید تا از نسبت‌های قیمتی."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "صرف فاکتورها میانگین‌های بلندمدت‌اند و در دوره‌های کوتاه می‌توانند منفی شوند؛ ضرایب برآوردشده هم با پنجرهٔ زمانی و تعریف متغیرها تغییر می‌کنند. فاما و فرنچ خود هشدار داده‌اند که زائد شدن HML به «نمونه‌ای که بررسی کرده‌ایم» محدود است.",
+      "دادهٔ حسابداری با تأخیر منتشر می‌شود و استفادهٔ زودهنگام از آن سوگیری نگاه به آینده ایجاد می‌کند؛ هزینهٔ معامله و جابه‌جایی سبد نیز بخشی از صرف کاغذی را می‌بلعد. هیچ‌یک از اعداد فرضی این مثال برآورد واقعی صرف فاکتورها نیست. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "سودآوری عملیاتی را با تعریف یکسان و دادهٔ حسابداری منتشرشده محاسبه کرده‌ام.",
+    "رشد دارایی را از ترازنامه‌های متوالی و بدون نگاه به آینده سنجیده‌ام.",
+    "بازده سبد را روی هر پنج فاکتور رگرس کرده‌ام، نه فقط بازار.",
+    "آلفا را پس از کنترل RMW و CMA تفسیر کرده‌ام.",
+    "حساسیت نتایج را به پنجرهٔ زمانی و تعریف فاکتورها آزموده‌ام."
+   ],
+   "mistakes": [
+    "یکی گرفتن سودآوری با رشد سود یا رشد درآمد.",
+    "تفسیر ضریب منفی CMA به‌عنوان پیش‌بینی زیان یک شرکت خاص.",
+    "نادیده گرفتن ضعف مدل در سهام کوچک پرسرمایه‌گذار و کم‌سود.",
+    "استفاده از دادهٔ حسابداری پیش از تاریخ انتشار آن."
+   ],
+   "terms": [
+    [
+     "RMW (Robust Minus Weak)",
+     "فاکتور سودآوری: بازده شرکت‌های با سودآوری عملیاتی قوی منهای ضعیف."
+    ],
+    [
+     "CMA (Conservative Minus Aggressive)",
+     "فاکتور سرمایه‌گذاری: بازده شرکت‌های با رشد دارایی کم منهای شرکت‌های پرسرمایه‌گذار."
+    ],
+    [
+     "Operating Profitability",
+     "درآمد منهای بهای تمام‌شده، هزینه‌های اداری و بهره، تقسیم بر ارزش دفتری حقوق صاحبان سهام."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Russell 2000 — Russell 2000 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ERUT/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Russell 2000 (pts), source Russell 2000 · Yahoo Finance: daily close 2695.66 on 2026-12-21; change over 1 day: 0.32%; change over 1 week: 2.87%; change over 1 month: 1.53%; change over 1 year: 7.49%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27897.92 on 2026-12-21; change over 1 day: 0.26%; change over 1 week: 7.5%; change over 1 month: 5.21%; change over 1 year: 11.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "December Charts of Interest: Value Makes a Comeback",
+   "url": "https://www.aaii.com/investingideas/article/582998-december-charts-of-interest-value-makes-a-comeback",
+   "publisher": "AAII",
+   "date": "2026-12-17",
+   "excerpt": "The Russell 1000 Value index is leading the Russell 1000 Growth index by more than 28 percentage points ... The Russell 1000 Value ended November with a price-earnings (P/E) ratio of 17.0. ... This was just 5.0% below the Russell 1000 Growth's price-earnings ratio of 17.9.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Stock Buybacks Soar To Records Even As Cash Heads To AI Spending (Bloomberg News)",
+   "url": "https://www.fa-mag.com/news/stock-buybacks-soar-to-records-even-as-cash-heads-to-ai-spending-89434.html?section=152",
+   "publisher": "Financial Advisor (Bloomberg News)",
+   "date": "2026-12-03",
+   "excerpt": "Completed buybacks in S&P 500 companies reached $825.4 billion in the first three quarters of 2026 ... US companies announced a record $1.59 trillion in buybacks this year through Nov. 30, 22% higher ... in the overall S&P 500 Information Technology Index, completed repurchases climbed to $255.2 billion ... In the third quarter, capex topped shareholder cash returns via dividends and buybacks for the first time since 2021 ... The bank is accounting for a 0.5 percentage-point contribution to EPS growth from net buybacks in 2027 ... As of Dec. 1, 93% of the S&P 500 companies by weight were outside their earnings blackout window",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Hyperscalers' free cash flow dips (Yahoo Finance, republished from BeInCrypto)",
+   "url": "https://finance.yahoo.com/sectors/technology/articles/hyperscalers-free-cash-flow-dips-083314165.html",
+   "publisher": "Yahoo Finance",
+   "date": "2026-05-08",
+   "excerpt": "[Amazon, Alphabet, Meta, Microsoft and Oracle] could spend nearly $805 billion this year, up from an earlier projection of $765 billion. Forecasts for next year have also been raised sharply to $1.1 trillion. ... The expected ~$800bn for 2026 is nearly double the 2025 levels and about three times what was spent in 2024 ... [combined free cash flow] could drop to around $4 billion in the third quarter. This marks a dip from the quarterly average of $45 billion since the COVID-19 pandemic. ... Visible Alpha estimates point to a roughly $10 billion cash burn. ... Over the past six months, the firm has issued $55 billion in debt and halted share buybacks.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "A five-factor asset pricing model",
+   "url": "https://ideas.repec.org/a/eee/jfinec/v116y2015i1p1-22.html",
+   "publisher": "Elsevier",
+   "date": "2015-04-01",
+   "excerpt": "A five-factor model directed at capturing the size, value, profitability, and investment patterns in average stock returns performs better than the three-factor model of Fama and French (FF, 1993). The model's main problem is its failure to capture the low average returns on small stocks whose returns behave like those of firms that invest a lot despite low profitability. The model's performance is not sensitive to the way its factors are defined. With the addition of profitability and investment factors, the value factor of the FF three-factor model becomes redundant for describing average returns in the sample we examine.",
+   "authors": "Eugene F. Fama, Kenneth R. French",
+   "venue": "Journal of Financial Economics 116(1), 1-22; DOI 10.1016/j.jfineco.2014.10.010",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "The other side of value: The gross profitability premium",
+   "url": "https://doi.org/10.1016/j.jfineco.2013.01.003",
+   "publisher": "Elsevier",
+   "date": "2013-04-01",
+   "excerpt": "Profitability, measured by gross profits-to-assets, has roughly the same power as book-to-market … Profitable firms generate significantly higher returns than unprofitable firms … These results are difficult to reconcile with popular explanations of the value premium",
+   "authors": "Robert Novy-Marx",
+   "venue": "Journal of Financial Economics 108(1), 1-28",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Asset Growth and the Cross-Section of Stock Returns",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v63y2008i4p1609-1651.html",
+   "publisher": "Wiley",
+   "date": "2008-08-01",
+   "excerpt": "Asset growth rates are strong predictors of future abnormal returns. Asset growth retains its forecasting ability even on large capitalization stocks. When we compare asset growth rates with the previously documented determinants of the cross-section of returns (i.e., book-to-market ratios, firm capitalization, lagged returns, accruals, and other growth measures), we find that a firm's annual asset growth rate emerges as an economically and statistically significant predictor of the cross-section of U.S. stock returns.",
+   "authors": "Michael J. Cooper, Huseyin Gulen, Michael J. Schill",
+   "venue": "Journal of Finance 63(4), 1609-1651",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Quality minus junk",
+   "url": "https://doi.org/10.1007/s11142-018-9470-2",
+   "publisher": "Springer",
+   "date": "2019-03-01",
+   "excerpt": "We define quality as characteristics that investors should be willing to pay a higher price for. Theoretically, we provide a tractable valuation model that shows how stock prices should increase in their quality characteristics: profitability, growth, and safety. Empirically, we find that high-quality stocks do have higher prices on average but not by a large margin. Perhaps because of this puzzlingly modest impact of quality on price, high-quality stocks have high risk-adjusted returns. Indeed, a quality-minus-junk (QMJ) factor that goes long high-quality stocks and shorts low-quality stocks earns significant risk-adjusted returns in the United States and across 24 countries. The price of quality varies over time, reaching a low during the internet bubble, and a low price of quality predicts a high future return of QMJ. … Our sample consists of 54,616 stocks covering 24 countries between June 1957 and December 2016. … In our U.S. long sample, a QMJ portfolio that is long high-quality stocks and short junk stocks delivers CAPM, three-, and four-factor abnormal returns of 39, 51, and 60 basis points per month (with corresponding t-statistics of 5.43, 8.90, and 9.95). Similarly, in our global broad sample, the QMJ factor earns abnormal returns of 51, 61 and 61 basis points per month (with corresponding t-statistics of 5.76, 8.75, and 8.07). … QMJ returns are high during market downturns, presenting a challenge to risk-based explanations … Rather than exhibiting crash risk, if anything, QMJ exhibits a mild positive convexity, … it benefits from flight to quality during crises. … quality appears to hedge (as opposed being correlated to) periods of market distress.",
+   "authors": "Clifford S. Asness, Andrea Frazzini, Lasse Heje Pedersen",
+   "venue": "Review of Accounting Studies 24, 34-112",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  }
+ ],
+ "words": 1089,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 606,
+ "queue_by": "editor",
+ "publish_at": "2027-01-24T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "RUT",
+    "name": "Russell 2000",
+    "unit": "pts",
+    "source": "Russell 2000 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ERUT/",
+    "pts": [
+     [
+      "2026-06-24",
+      2986.63
+     ],
+     [
+      "2026-06-25",
+      3007.86
+     ],
+     [
+      "2026-06-26",
+      3010.08
+     ],
+     [
+      "2026-06-29",
+      3010.42
+     ],
+     [
+      "2026-06-30",
+      3024.37
+     ],
+     [
+      "2026-07-01",
+      3012.59
+     ],
+     [
+      "2026-07-02",
+      2996.11
+     ],
+     [
+      "2026-07-06",
+      3009.54
+     ],
+     [
+      "2026-07-07",
+      2982.49
+     ],
+     [
+      "2026-07-08",
+      2956.39
+     ],
+     [
+      "2026-07-09",
+      2992.54
+     ],
+     [
+      "2026-07-10",
+      2977.81
+     ],
+     [
+      "2026-07-13",
+      2953.17
+     ],
+     [
+      "2026-07-14",
+      2964.76
+     ],
+     [
+      "2026-07-15",
+      2976.26
+     ],
+     [
+      "2026-07-16",
+      2974.57
+     ],
+     [
+      "2026-07-17",
+      2962.22
+     ],
+     [
+      "2026-07-20",
+      2942.43
+     ],
+     [
+      "2026-07-21",
+      2987.4
+     ],
+     [
+      "2026-07-22",
+      2959.94
+     ],
+     [
+      "2026-07-23",
+      2940.16
+     ],
+     [
+      "2026-07-24",
+      2930.0
+     ],
+     [
+      "2026-07-27",
+      2948.04
+     ],
+     [
+      "2026-07-28",
+      2953.8
+     ],
+     [
+      "2026-07-29",
+      2906.31
+     ],
+     [
+      "2026-07-30",
+      2946.1
+     ],
+     [
+      "2026-07-31",
+      2931.34
+     ],
+     [
+      "2026-08-03",
+      2981.91
+     ],
+     [
+      "2026-08-04",
+      3036.98
+     ],
+     [
+      "2026-08-05",
+      3019.19
+     ],
+     [
+      "2026-08-06",
+      3001.55
+     ],
+     [
+      "2026-08-07",
+      3034.49
+     ],
+     [
+      "2026-08-10",
+      3017.4
+     ],
+     [
+      "2026-08-11",
+      3027.12
+     ],
+     [
+      "2026-08-12",
+      3045.48
+     ],
+     [
+      "2026-08-13",
+      3052.85
+     ],
+     [
+      "2026-08-14",
+      3068.42
+     ],
+     [
+      "2026-08-17",
+      3057.54
+     ],
+     [
+      "2026-08-18",
+      3017.89
+     ],
+     [
+      "2026-08-19",
+      3032.94
+     ],
+     [
+      "2026-08-20",
+      2992.43
+     ],
+     [
+      "2026-08-21",
+      3017.87
+     ],
+     [
+      "2026-08-24",
+      2995.08
+     ],
+     [
+      "2026-08-25",
+      3010.02
+     ],
+     [
+      "2026-08-26",
+      3005.9
+     ],
+     [
+      "2026-08-27",
+      3014.34
+     ],
+     [
+      "2026-08-28",
+      2972.37
+     ],
+     [
+      "2026-08-31",
+      2956.45
+     ],
+     [
+      "2026-09-01",
+      2920.13
+     ],
+     [
+      "2026-09-02",
+      2953.17
+     ],
+     [
+      "2026-09-03",
+      2968.27
+     ],
+     [
+      "2026-09-04",
+      2975.65
+     ],
+     [
+      "2026-09-08",
+      2960.2
+     ],
+     [
+      "2026-09-09",
+      2921.24
+     ],
+     [
+      "2026-09-10",
+      2890.95
+     ],
+     [
+      "2026-09-11",
+      2903.94
+     ],
+     [
+      "2026-09-14",
+      2892.24
+     ],
+     [
+      "2026-09-15",
+      2870.29
+     ],
+     [
+      "2026-09-16",
+      2858.81
+     ],
+     [
+      "2026-09-17",
+      2874.63
+     ],
+     [
+      "2026-09-18",
+      2860.4
+     ],
+     [
+      "2026-09-21",
+      2875.36
+     ],
+     [
+      "2026-09-22",
+      2889.92
+     ],
+     [
+      "2026-09-23",
+      2838.66
+     ],
+     [
+      "2026-09-24",
+      2835.57
+     ],
+     [
+      "2026-09-25",
+      2837.55
+     ],
+     [
+      "2026-09-28",
+      2817.91
+     ],
+     [
+      "2026-09-29",
+      2807.92
+     ],
+     [
+      "2026-09-30",
+      2796.86
+     ],
+     [
+      "2026-10-01",
+      2806.63
+     ],
+     [
+      "2026-10-02",
+      2832.9
+     ],
+     [
+      "2026-10-05",
+      2847.14
+     ],
+     [
+      "2026-10-06",
+      2830.3
+     ],
+     [
+      "2026-10-07",
+      2793.2
+     ],
+     [
+      "2026-10-08",
+      2794.13
+     ],
+     [
+      "2026-10-09",
+      2806.98
+     ],
+     [
+      "2026-10-12",
+      2794.48
+     ],
+     [
+      "2026-10-13",
+      2783.37
+     ],
+     [
+      "2026-10-14",
+      2729.53
+     ],
+     [
+      "2026-10-15",
+      2767.27
+     ],
+     [
+      "2026-10-16",
+      2721.37
+     ],
+     [
+      "2026-10-19",
+      2728.3
+     ],
+     [
+      "2026-10-20",
+      2773.42
+     ],
+     [
+      "2026-10-21",
+      2781.02
+     ],
+     [
+      "2026-10-22",
+      2784.03
+     ],
+     [
+      "2026-10-23",
+      2775.9
+     ],
+     [
+      "2026-10-26",
+      2786.42
+     ],
+     [
+      "2026-10-27",
+      2818.87
+     ],
+     [
+      "2026-10-28",
+      2830.51
+     ],
+     [
+      "2026-10-29",
+      2859.22
+     ],
+     [
+      "2026-10-30",
+      2811.84
+     ],
+     [
+      "2026-11-02",
+      2805.88
+     ],
+     [
+      "2026-11-03",
+      2812.45
+     ],
+     [
+      "2026-11-04",
+      2856.95
+     ],
+     [
+      "2026-11-05",
+      2729.89
+     ],
+     [
+      "2026-11-06",
+      2754.11
+     ],
+     [
+      "2026-11-09",
+      2840.81
+     ],
+     [
+      "2026-11-10",
+      2821.38
+     ],
+     [
+      "2026-11-11",
+      2846.26
+     ],
+     [
+      "2026-11-12",
+      2799.06
+     ],
+     [
+      "2026-11-13",
+      2790.49
+     ],
+     [
+      "2026-11-16",
+      2742.94
+     ],
+     [
+      "2026-11-17",
+      2701.87
+     ],
+     [
+      "2026-11-18",
+      2714.31
+     ],
+     [
+      "2026-11-19",
+      2655.11
+     ],
+     [
+      "2026-11-20",
+      2581.79
+     ],
+     [
+      "2026-11-23",
+      2669.66
+     ],
+     [
+      "2026-11-24",
+      2684.94
+     ],
+     [
+      "2026-11-25",
+      2704.06
+     ],
+     [
+      "2026-11-27",
+      2750.3
+     ],
+     [
+      "2026-11-30",
+      2751.26
+     ],
+     [
+      "2026-12-01",
+      2766.06
+     ],
+     [
+      "2026-12-02",
+      2781.24
+     ],
+     [
+      "2026-12-03",
+      2778.7
+     ],
+     [
+      "2026-12-04",
+      2772.91
+     ],
+     [
+      "2026-12-07",
+      2725.26
+     ],
+     [
+      "2026-12-08",
+      2716.49
+     ],
+     [
+      "2026-12-09",
+      2734.86
+     ],
+     [
+      "2026-12-10",
+      2653.03
+     ],
+     [
+      "2026-12-11",
+      2646.16
+     ],
+     [
+      "2026-12-14",
+      2620.58
+     ],
+     [
+      "2026-12-15",
+      2585.55
+     ],
+     [
+      "2026-12-16",
+      2606.77
+     ],
+     [
+      "2026-12-17",
+      2667.86
+     ],
+     [
+      "2026-12-18",
+      2687.17
+     ],
+     [
+      "2026-12-21",
+      2695.66
+     ]
+    ]
+   },
+   {
+    "id": "NDX",
+    "name": "Nasdaq 100",
+    "unit": "pts",
+    "source": "Nasdaq 100 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ENDX/",
+    "pts": [
+     [
+      "2026-06-24",
+      29220.06
+     ],
+     [
+      "2026-06-25",
+      29440.32
+     ],
+     [
+      "2026-06-26",
+      29118.24
+     ],
+     [
+      "2026-06-29",
+      29774.75
+     ],
+     [
+      "2026-06-30",
+      30276.35
+     ],
+     [
+      "2026-07-01",
+      29809.13
+     ],
+     [
+      "2026-07-02",
+      29329.21
+     ],
+     [
+      "2026-07-06",
+      29697.87
+     ],
+     [
+      "2026-07-07",
+      29173.02
+     ],
+     [
+      "2026-07-08",
+      29252.56
+     ],
+     [
+      "2026-07-09",
+      29727.1
+     ],
+     [
+      "2026-07-10",
+      29825.11
+     ],
+     [
+      "2026-07-13",
+      29264.1
+     ],
+     [
+      "2026-07-14",
+      29586.29
+     ],
+     [
+      "2026-07-15",
+      29502.6
+     ],
+     [
+      "2026-07-16",
+      29025.77
+     ],
+     [
+      "2026-07-17",
+      28592.66
+     ],
+     [
+      "2026-07-20",
+      28604.23
+     ],
+     [
+      "2026-07-21",
+      29155.18
+     ],
+     [
+      "2026-07-22",
+      28998.1
+     ],
+     [
+      "2026-07-23",
+      28454.81
+     ],
+     [
+      "2026-07-24",
+      28128.34
+     ],
+     [
+      "2026-07-27",
+      28039.21
+     ],
+     [
+      "2026-07-28",
+      27763.13
+     ],
+     [
+      "2026-07-29",
+      27192.31
+     ],
+     [
+      "2026-07-30",
+      28106.35
+     ],
+     [
+      "2026-07-31",
+      28274.2
+     ],
+     [
+      "2026-08-03",
+      28776.8
+     ],
+     [
+      "2026-08-04",
+      29733.16
+     ],
+     [
+      "2026-08-05",
+      29487.79
+     ],
+     [
+      "2026-08-06",
+      29373.33
+     ],
+     [
+      "2026-08-07",
+      29722.3
+     ],
+     [
+      "2026-08-10",
+      29621.8
+     ],
+     [
+      "2026-08-11",
+      29525.48
+     ],
+     [
+      "2026-08-12",
+      29742.6
+     ],
+     [
+      "2026-08-13",
+      30084.5
+     ],
+     [
+      "2026-08-14",
+      30046.14
+     ],
+     [
+      "2026-08-17",
+      29995.38
+     ],
+     [
+      "2026-08-18",
+      29490.96
+     ],
+     [
+      "2026-08-19",
+      29426.02
+     ],
+     [
+      "2026-08-20",
+      29213.16
+     ],
+     [
+      "2026-08-21",
+      29308.86
+     ],
+     [
+      "2026-08-24",
+      29023.18
+     ],
+     [
+      "2026-08-25",
+      29209.23
+     ],
+     [
+      "2026-08-26",
+      29224.52
+     ],
+     [
+      "2026-08-27",
+      29641.56
+     ],
+     [
+      "2026-08-28",
+      29433.43
+     ],
+     [
+      "2026-08-31",
+      29456.97
+     ],
+     [
+      "2026-09-01",
+      29077.22
+     ],
+     [
+      "2026-09-02",
+      29143.33
+     ],
+     [
+      "2026-09-03",
+      29482.32
+     ],
+     [
+      "2026-09-04",
+      29544.15
+     ],
+     [
+      "2026-09-08",
+      29507.7
+     ],
+     [
+      "2026-09-09",
+      29421.55
+     ],
+     [
+      "2026-09-10",
+      29103.51
+     ],
+     [
+      "2026-09-11",
+      29368.44
+     ],
+     [
+      "2026-09-14",
+      29127.16
+     ],
+     [
+      "2026-09-15",
+      28937.84
+     ],
+     [
+      "2026-09-16",
+      28945.06
+     ],
+     [
+      "2026-09-17",
+      29446.98
+     ],
+     [
+      "2026-09-18",
+      29644.17
+     ],
+     [
+      "2026-09-21",
+      30482.35
+     ],
+     [
+      "2026-09-22",
+      30732.4
+     ],
+     [
+      "2026-09-23",
+      30470.29
+     ],
+     [
+      "2026-09-24",
+      30478.86
+     ],
+     [
+      "2026-09-25",
+      30608.13
+     ],
+     [
+      "2026-09-28",
+      30276.81
+     ],
+     [
+      "2026-09-29",
+      30339.33
+     ],
+     [
+      "2026-09-30",
+      30408.5
+     ],
+     [
+      "2026-10-01",
+      30501.56
+     ],
+     [
+      "2026-10-02",
+      30807.93
+     ],
+     [
+      "2026-10-05",
+      31076.44
+     ],
+     [
+      "2026-10-06",
+      31224.47
+     ],
+     [
+      "2026-10-07",
+      31160.08
+     ],
+     [
+      "2026-10-08",
+      30725.81
+     ],
+     [
+      "2026-10-09",
+      30883.15
+     ],
+     [
+      "2026-10-12",
+      30664.7
+     ],
+     [
+      "2026-10-13",
+      30569.48
+     ],
+     [
+      "2026-10-14",
+      29950.82
+     ],
+     [
+      "2026-10-15",
+      29935.6
+     ],
+     [
+      "2026-10-16",
+      29187.55
+     ],
+     [
+      "2026-10-19",
+      29529.35
+     ],
+     [
+      "2026-10-20",
+      29490.28
+     ],
+     [
+      "2026-10-21",
+      29822.52
+     ],
+     [
+      "2026-10-22",
+      28958.69
+     ],
+     [
+      "2026-10-23",
+      28957.53
+     ],
+     [
+      "2026-10-26",
+      29273.4
+     ],
+     [
+      "2026-10-27",
+      29651.44
+     ],
+     [
+      "2026-10-28",
+      29813.16
+     ],
+     [
+      "2026-10-29",
+      29402.51
+     ],
+     [
+      "2026-10-30",
+      28384.85
+     ],
+     [
+      "2026-11-02",
+      27989.82
+     ],
+     [
+      "2026-11-03",
+      28180.26
+     ],
+     [
+      "2026-11-04",
+      28437.17
+     ],
+     [
+      "2026-11-05",
+      26629.81
+     ],
+     [
+      "2026-11-06",
+      26989.99
+     ],
+     [
+      "2026-11-09",
+      27907.63
+     ],
+     [
+      "2026-11-10",
+      27740.79
+     ],
+     [
+      "2026-11-11",
+      28374.25
+     ],
+     [
+      "2026-11-12",
+      28289.19
+     ],
+     [
+      "2026-11-13",
+      27943.74
+     ],
+     [
+      "2026-11-16",
+      27197.15
+     ],
+     [
+      "2026-11-17",
+      27001.78
+     ],
+     [
+      "2026-11-18",
+      27116.26
+     ],
+     [
+      "2026-11-19",
+      26517.05
+     ],
+     [
+      "2026-11-20",
+      25028.98
+     ],
+     [
+      "2026-11-23",
+      26746.1
+     ],
+     [
+      "2026-11-24",
+      26214.17
+     ],
+     [
+      "2026-11-25",
+      26046.9
+     ],
+     [
+      "2026-11-27",
+      26726.39
+     ],
+     [
+      "2026-11-30",
+      27065.43
+     ],
+     [
+      "2026-12-01",
+      27523.77
+     ],
+     [
+      "2026-12-02",
+      27367.56
+     ],
+     [
+      "2026-12-03",
+      27610.99
+     ],
+     [
+      "2026-12-04",
+      26895.39
+     ],
+     [
+      "2026-12-07",
+      26454.18
+     ],
+     [
+      "2026-12-08",
+      26691.38
+     ],
+     [
+      "2026-12-09",
+      26852.44
+     ],
+     [
+      "2026-12-10",
+      25980.12
+     ],
+     [
+      "2026-12-11",
+      26312.85
+     ],
+     [
+      "2026-12-14",
+      25951.63
+     ],
+     [
+      "2026-12-15",
+      25728.48
+     ],
+     [
+      "2026-12-16",
+      26252.68
+     ],
+     [
+      "2026-12-17",
+      27406.29
+     ],
+     [
+      "2026-12-18",
+      27826.76
+     ],
+     [
+      "2026-12-21",
+      27897.92
+     ]
+    ]
+   }
+  ]
+ }
+}

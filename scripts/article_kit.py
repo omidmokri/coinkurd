@@ -194,6 +194,8 @@ def check(path, queue=None, today=None):
             err.append(f"ref {rid}: url must be https")
         if len(str(r.get("excerpt", ""))) < 40:
             err.append(f"ref {rid}: excerpt (the supporting passage, copied) is missing or too short")
+        if re.search(r"\[[^\]]*\d[^\]]*\]", str(r.get("excerpt", ""))):
+            warn.append(f"ref {rid}: the excerpt has a bracketed part with a number; it must be the page's own words or a labelled table/abstract reading, never your own addition")
         if not r.get("title") or not r.get("checked"):
             err.append(f"ref {rid}: title and checked date are required")
         if r.get("kind") == "paper" and not re.search(r"doi\.org|jstor|sciencedirect|springer|wiley|oup|cambridge|tandfonline|"

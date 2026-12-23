@@ -1,0 +1,2228 @@
+{
+ "slug": "a0282-interest-rate-hedging-strategies-for-multi-asset-portfolios",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:21:29+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "SPX",
+  "GOLD"
+ ],
+ "snapshot": [
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-22",
+   "close": 3607.3,
+   "chg_1d": -0.79,
+   "chg_1w": -3.5,
+   "chg_1m": 2.61,
+   "chg_1y": -17.78,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     4,
+     1
+    ],
+    [
+     6,
+     5,
+     2
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     10,
+     11
+    ],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     13
+    ],
+    [
+     9
+    ],
+    [
+     14,
+     3
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [],
+    [
+     5,
+     6
+    ],
+    [],
+    [
+     8,
+     13
+    ]
+   ],
+   [
+    [],
+    [
+     9
+    ],
+    [
+     8,
+     13
+    ],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [
+    12
+   ],
+   [
+    13
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    10
+   ],
+   [
+    9
+   ],
+   [
+    8
+   ],
+   [
+    14
+   ]
+  ],
+  "terms": [
+   [
+    12
+   ],
+   [
+    10
+   ],
+   [
+    12
+   ],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [
+     {
+      "expr": "2.90 + 2.11",
+      "result": "5.01",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     {
+      "expr": "100 - 89.5",
+      "result": "10.5",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "1000000 × 50 ÷ 100",
+      "result": "500000",
+      "given": {
+       "hypothetical portfolio (USD)": 1000000,
+       "hypothetical bond weight (%)": 50,
+       "hypothetical equity weight (%)": 40,
+       "hypothetical bond modified duration": 6,
+       "hypothetical equity rate duration": 4
+      }
+     },
+     {
+      "expr": "1000000 × 40 ÷ 100",
+      "result": "400000",
+      "given": {}
+     },
+     {
+      "expr": "500000 × 6 ÷ (100 × 100)",
+      "result": "300",
+      "given": {}
+     },
+     {
+      "expr": "400000 × 4 ÷ (100 × 100)",
+      "result": "160",
+      "given": {}
+     },
+     {
+      "expr": "300 + 160",
+      "result": "460",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "460 × 10",
+      "result": "4600",
+      "given": {}
+     },
+     {
+      "expr": "460 × 13",
+      "result": "5980",
+      "given": {}
+     },
+     {
+      "expr": "4.64 - 4.14",
+      "result": "0.50",
+      "given": {}
+     },
+     {
+      "expr": "0.50 × 100",
+      "result": "50",
+      "given": {}
+     },
+     {
+      "expr": "460 × 50",
+      "result": "23000",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "460 × 75 ÷ 100",
+      "result": "345",
+      "given": {
+       "hypothetical hedge ratio (%)": 75,
+       "hypothetical futures DV01 (USD)": 65
+      }
+     },
+     {
+      "expr": "345 ÷ 65",
+      "result": "5.31",
+      "given": {}
+     },
+     {
+      "expr": "460 - 5 × 65",
+      "result": "135",
+      "given": {}
+     },
+     {
+      "expr": "135 × 10",
+      "result": "1350",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "400000 × (-2) ÷ (100 × 100)",
+      "result": "-80",
+      "given": {
+       "hypothetical equity rate duration in growth regime": -2
+      }
+     },
+     {
+      "expr": "300 + (-80)",
+      "result": "220",
+      "given": {}
+     },
+     {
+      "expr": "220 - 5 × 65",
+      "result": "-105",
+      "given": {
+       "hypothetical futures DV01 (USD)": 65
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "استراتژی‌های هجینگ نرخ بهره برای پرتفوی‌های چنددارایی",
+   "dek": "راهنمای نظری و عملی هجینگ نرخ بهره در سطح کل پرتفوی: بیاموزید که چگونه حساسیت اوراق و سهام به نرخ را در یک عدد واحد (DV01 پرتفوی) جمع کنید، تعداد قرارداد آتی لازم را محاسبه کنید و چرا تغییر رژیم همبستگی سهام و اوراق می‌تواند یک هج درست را به یک موقعیت بیش‌ازحد پوشش‌داده تبدیل کند.",
+   "sections": [
+    {
+     "h": "بستر موضوع: بازده 10 ساله نزدیک 5 درصد و انتظار افزایش بیشتر نرخ",
+     "t": [
+      "فدرال رزرو روز 9 دسامبر 2026 دامنهٔ هدف نرخ وجوه فدرال را یک‌چهارم واحد درصد بالا برد و به 4 تا 4-1/4 درصد رساند و در بیانیه‌اش تأکید کرد که تورم همچنان بالاست. بازده اوراق 10 سالهٔ خزانه در 21 دسامبر، طبق دادهٔ FRED، در 5.02 درصد بسته شد.",
+      "مسیر کوتاه‌مدت پرنوسان بوده است: در هفتهٔ منتهی به 11 دسامبر بازده 10 ساله 13 واحد پایه افت کرد و به 4.88 درصد رسید، در حالی که قراردادهای آتی میانگین نرخ 4.64 درصد را تا ژوئن 2027 در برابر 4.14 درصد فعلی قیمت‌گذاری می‌کردند. هفتهٔ بعد، بازده در یک روز 10 واحد پایه جهش کرد و جمعه در 4.98 درصد بسته شد و S&P 500 در همان هفته حدود 3.3 درصد بالا رفت.",
+      "بازده واقعی 10 ساله (TIPS) به 2.90 درصد رسیده و نرخ تورم سربه‌سر 2.11 درصد است؛ جمع این دو تقریباً همان بازده اسمی 5.01 درصدی است که Tipswatch گزارش کرده. برای پرتفوی چنددارایی، این ترکیب یعنی ریسک نرخ هم از کانال اوراق و هم از کانال ارزش‌گذاری سهام و طلا وارد می‌شود."
+     ]
+    },
+    {
+     "h": "مفهوم: DV01 پرتفوی و دیرش مؤثر سهام",
+     "t": [
+      "DV01 مقدار دلاری تغییر ارزش یک دارایی به ازای یک واحد پایه تغییر بازده است و برای اوراق تقریباً برابر ارزش ضرب در دیرش تعدیل‌شده تقسیم بر ده‌هزار است (هر واحد پایه یک‌صدم درصد است). مزیت DV01 این است که جمع‌پذیر است: DV01 کل پرتفوی جمع DV01 اجزای آن است. CFA Institute یادآوری می‌کند که دیرش‌های نرخ کلیدی (key rate duration) وزنی اوراق یک پرتفوی جمعاً دیرش مؤثر پرتفوی را می‌سازند؛ یعنی می‌توان ریسک را در سررسیدهای مختلف تفکیک کرد.",
+      "سهام هم دیرش دارد. Dechow، Sloan و Soliman «دیرش ضمنی سهام» را معرفی کردند و نشان دادند نوسان قیمت و بتای سهام با دیرش آن همبستگی مثبت دارد. Weber نیز دریافت سهام با دیرش جریان نقدی بالا ماهانه 1.10 درصد بازده کمتری از سهام کم‌دیرش دارند. بنابراین بخش سهام پرتفوی می‌تواند DV01 داشته باشد، اما علامت و اندازهٔ آن ثابت نیست.",
+      "هجینگ نرخ بهره در سطح پرتفوی یعنی تعیین DV01 هدف و پوشش تفاوت DV01 جاری با آن، معمولاً با فروش قرارداد آتی اوراق خزانه یا سوآپ نرخ بهره. تعداد قرارداد لازم برابر DV01 مازاد تقسیم بر DV01 هر قرارداد است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: همبستگی سهام–اوراق رژیمی است و حرکت منحنی موازی نیست",
+     "t": [
+      "Baele، Bekaert و Inghelbrecht با یک مدل عاملی پویا منابع اقتصادی هم‌حرکتی بازده سهام و اوراق را بررسی کردند و دریافتند بنیادهای کلان اقتصادی سهم اندکی در توضیح همبستگی سهام و اوراق دارند و مدل عاملی به‌ویژه در برازش کوواریانس‌ها ناکام می‌ماند. پیام عملی: همبستگی سهام–اوراق را نمی‌توان با چند متغیر کلان پیش‌بینی کرد و باید آن را به‌طور مستمر پایش کرد.",
+      "T. Rowe Price در چشم‌انداز 2027 خود یادآوری می‌کند که همبستگی سهام و اوراق در سال‌های اخیر به‌طور محسوسی بالا رفته و در بیشتر دورهٔ پیش از اوایل دههٔ 2000 نیز مثبت بوده است؛ این همبستگی تا حدی به این بستگی دارد که بازار به تغییر انتظار رشد واکنش نشان می‌دهد یا تورم. وقتی تورم غالب است، سهام و اوراق با هم افت می‌کنند و هج نرخ بهره اهمیت بیشتری پیدا می‌کند.",
+      "دربارهٔ شکل منحنی، Bliss مرور می‌کند که سه عامل بیشتر حرکت نرخ‌ها را توضیح می‌دهند و عامل نخست (سطح) به‌طور میانگین 89.5 درصد تغییرات را توضیح داده است؛ بنابراین حدود 10.5 درصد به شیب و انحنا مربوط است و هجی که بر فرض جابه‌جایی موازی بنا شود، این بخش را پوشش نمی‌دهد. به گفتهٔ او هج سه‌عاملی عملکرد بهتری از دیرش مکالی دارد.",
+      "طلا نیز در این معادله جای دارد: Baur و Lucey نشان دادند طلا به‌طور میانگین پوشش ریسک سهام و در شرایط حدی پناهگاه امن است، اما این خاصیت کوتاه‌مدت است. طلا در یک سال گذشته -17.78 درصد تغییر کرده است؛ یعنی در دورهٔ افزایش بازده واقعی، طلا الزاماً جبران‌کنندهٔ زیان نرخ نبوده است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: پنج گام هجینگ نرخ در سطح پرتفوی",
+     "t": [
+      "DV01 هر جزء را محاسبه کنید: برای اوراق از دیرش تعدیل‌شده و برای سهام از حساسیت برآوردشدهٔ بازده سهام به تغییر بازده 10 ساله روی پنجرهٔ غلتان استفاده کنید.",
+      "DV01 هدف را تعیین کنید: نسبت پوشش را بر اساس تحمل ریسک و نه پیش‌بینی جهت نرخ انتخاب کنید.",
+      "ابزار را با سررسید ریسک تطبیق دهید: اگر ریسک در بخش بلندمدت منحنی متمرکز است، از دیرش‌های نرخ کلیدی برای انتخاب قرارداد 10 ساله یا سی‌ساله استفاده کنید.",
+      "سناریوی رژیم همبستگی بسازید: DV01 بخش سهام را یک بار با علامت مثبت (رژیم تورمی) و یک بار با علامت منفی (رژیم رشد) محاسبه کنید.",
+      "بازبینی دوره‌ای: چون همبستگی سهام–اوراق با بنیادهای کلان به‌خوبی توضیح داده نمی‌شود، نسبت پوشش را در فواصل منظم دوباره بسنجید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: DV01 یک پرتفوی 1 میلیون دلاری و تعداد قرارداد آتی",
+     "t": [
+      "گام 1: پرتفوی فرضی 1000000 دلاری شامل 50 درصد اوراق با دیرش تعدیل‌شدهٔ فرضی 6، و 40 درصد سهام با حساسیت فرضی معادل دیرش 4 است (10 درصد باقی‌مانده طلاست که در این مثال حساسیت مستقیم نرخ برایش در نظر نمی‌گیریم). ارزش اوراق 500000 و سهام 400000 دلار است؛ DV01 اوراق 300 و DV01 سهام 160 دلار به ازای هر واحد پایه است و DV01 کل 460 دلار می‌شود.",
+      "گام 2، اثر حرکت‌های اخیر: جهش یک‌روزهٔ 10 واحد پایه بازده 10 ساله برای این پرتفوی حدود 4600 دلار زیان تقریبی ایجاد می‌کرد و افت 13 واحد پایه‌ای هفتهٔ منتهی به 11 دسامبر حدود 5980 دلار سود تقریبی. انتظار 0.50 واحد درصدی افزایش نرخ تا ژوئن 2027 که در قراردادهای آتی قیمت‌گذاری شده، معادل 50 واحد پایه است؛ اگر کل این انتظار به بازده 10 ساله منتقل شود، اثر تقریبی 23000 دلار خواهد بود.",
+      "گام 3، محاسبهٔ هج: با نسبت پوشش فرضی 75 درصد، DV01 هدفِ پوشش 345 دلار است. اگر DV01 هر قرارداد آتی 10 سالهٔ خزانه به‌طور فرضی 65 دلار باشد، 5.31 قرارداد لازم است که به 5 قرارداد گرد می‌شود. DV01 باقی‌مانده 135 دلار است و همان جهش 10 واحد پایه‌ای اکنون حدود 1350 دلار اثر دارد.",
+      "گام 4، تغییر رژیم همبستگی: اگر بازار از رژیم تورمی به رژیم رشد برود و حساسیت سهام به‌طور فرضی به -2 تغییر کند، DV01 سهام -80 دلار و DV01 کل پرتفوی 220 دلار می‌شود. با همان 5 قرارداد، DV01 خالص -105 دلار است؛ یعنی پرتفوی اکنون بیش‌ازحد پوشش داده شده و با کاهش بازده زیان می‌کند. هج ثابت در رژیم متغیر، خودش منبع ریسک است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "ریسک پایه (basis): قرارداد آتی خزانه با اوراق پرتفوی و با سهام دقیقاً هم‌حرکت نیست؛ DV01 قرارداد با ارزان‌ترین اوراق قابل تحویل تغییر می‌کند.",
+      "ریسک شیب و انحنا: هجی که فقط بر سطح نرخ بنا شود، حدود 10.5 درصد از تغییرات منحنی را که به شیب و انحنا مربوط است پوشش نمی‌دهد.",
+      "برآورد ناپایدار دیرش سهام: حساسیت سهام به نرخ با رژیم تغییر می‌کند و ممکن است علامتش عوض شود؛ آن را عدد ثابت فرض نکنید.",
+      "ریسک وجه تضمین: قرارداد آتی تسویهٔ روزانه دارد؛ در حرکت مخالف، نقدینگی لازم برای وجه تضمین را از قبل کنار بگذارید.",
+      "ورودی‌های مثال فرضی‌اند و هیچ پیش‌بینی جهتی برای نرخ بهره در این متن نیست. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "DV01 همهٔ اجزای پرتفوی، از جمله سهام، به یک واحد مشترک (دلار به ازای هر واحد پایه) تبدیل شده است؟",
+    "نسبت پوشش بر اساس تحمل ریسک تعیین شده، نه پیش‌بینی جهت نرخ؟",
+    "ریسک بخش‌های مختلف منحنی با دیرش‌های نرخ کلیدی تفکیک شده است؟",
+    "سناریوی تغییر علامت همبستگی سهام–اوراق را آزموده‌اید؟",
+    "نقدینگی وجه تضمین قراردادهای آتی پیش‌بینی شده است؟"
+   ],
+   "mistakes": [
+    "هج کردن فقط بخش اوراق و نادیده گرفتن دیرش ضمنی سهام.",
+    "فرض جابه‌جایی موازی منحنی در همهٔ سررسیدها.",
+    "ثابت نگه داشتن تعداد قرارداد پس از تغییر رژیم همبستگی.",
+    "فرض این‌که طلا همیشه زیان نرخ را جبران می‌کند."
+   ],
+   "terms": [
+    [
+     "DV01",
+     "تغییر دلاری ارزش دارایی به ازای یک واحد پایه تغییر بازده؛ برای کل پرتفوی جمع‌پذیر است."
+    ],
+    [
+     "Implied Equity Duration",
+     "سنجهٔ Dechow و همکاران برای فاصلهٔ زمانی جریان‌های نقدی مورد انتظار سهام که حساسیت آن به نرخ تنزیل را نشان می‌دهد."
+    ],
+    [
+     "Key Rate Duration",
+     "حساسیت ارزش اوراق به تغییر بازده در یک سررسید مشخص منحنی، با ثابت ماندن سایر سررسیدها."
+    ],
+    [
+     "Stock-Bond Correlation Regime",
+     "حالتی از بازار که در آن همبستگی بازده سهام و اوراق مثبت یا منفی است و اثر هج نرخ بهره را تغییر می‌دهد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3607.3 on 2026-12-22; change over 1 day: -0.79%; change over 1 week: -3.5%; change over 1 month: 2.61%; change over 1 year: -17.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Federal Reserve issues FOMC statement",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2026-12-09",
+   "excerpt": "December 09, 2026 ... The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent ... Inflation remains elevated. ... approved the following statement for release by a 12-0 vote",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "The Weekly Bond Spread: AI Rebound Hits Treasuries As Dollar Extends Win Streak To Eight Weeks",
+   "url": "https://stocktwits.com/news-articles/markets/equity/the-weekly-bond-spread-ai-rebound-hits-treasuries-as-dollar-extends-win-streak-to-eight-weeks/cNdIO9RRa5u",
+   "publisher": "Stocktwits",
+   "date": "2026-12-18",
+   "excerpt": "Benchmark 10-year yield jumped 10 basis points to close at 4.98% on Friday. ... up six basis points for the week ending December 18. ... The S&P 500 gained about 3.3%, the Nasdaq 100 rallied 5.8% and the Dow Jones Index rose about 1.2%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Treasury Rate Regime After the Fed's Hike: Yields Fall on the Week as Futures Price Two More Increases",
+   "url": "https://leprivatebanker.com/2026/12/11/treasury-rate-regime-after-the-feds-hike-yields-fall-on-the-week-as-futures-price-two-more-increases/",
+   "publisher": "The Private Banker",
+   "date": "2026-12-11",
+   "excerpt": "The Federal Reserve raised its policy rate by a quarter point, to 4.00–4.25%, on Wednesday ... the 10-year yield fell 13 basis points to 4.88%, the 2-year fell 5 basis points to 4.74% ... stands at 87.6, the 75th percentile of the past year, from 90.8 and the 78th percentile a week ago ... retail sales on Dec. 16 typically move the 2-year and 10-year yields by about 3 basis points each ... Those contracts imply an average rate of 4.64% by June 2027, against 4.14% now",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Real yields continue a relentless climb higher",
+   "url": "https://tipswatch.com/2026/12/06/real-yields-continue-a-relentless-climb-higher/",
+   "publisher": "Tipswatch",
+   "date": "2026-12-07",
+   "excerpt": "The 10-year real yield, for example, has increased 28 basis points since November 1. ... currently at 2.90% for a 10-year TIPS, versus 5.01% nominal for a 10-year T-note. The inflation-breakeven rate, which equates to inflation expectations, is 2.11%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "The Determinants of Stock and Bond Return Comovements",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:23:y:2010:i:6:p:2374-2428",
+   "publisher": "Oxford University Press / EconPapers",
+   "date": "2010-06-01",
+   "excerpt": "We study the economic sources of stock-bond return comovements and their time variation using a dynamic factor model. ... We find that macroeconomic fundamentals contribute little to explaining stock and bond return correlations ... However, the factor model primarily fails in fitting covariances.",
+   "authors": "Lieven Baele, Geert Bekaert, Koen Inghelbrecht",
+   "venue": "The Review of Financial Studies, 23(6), 2374-2428",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Movements in the Term Structure of Interest Rates",
+   "url": "https://www.atlantafed.org/-/media/documents/research/publications/economic-review/1997/04/bliss.pdf",
+   "publisher": "Federal Reserve Bank of Atlanta",
+   "date": "1997",
+   "excerpt": "They [Litterman and Scheinkman] determined that three factors explain the majority of movements in interest rates for various maturities. ... the first one accounted for an average of 89.5 percent of the observed variation in yield changes ... hedging based on three factors will improve hedge performance relative to Macaulay duration. ... Macaulay duration is predicated on the assumption that interest rates for all maturities move up and down in parallel. Clearly, they do not do so. ... Factor 3 may be interpreted as a \"hump\" or \"curvature\" factor.",
+   "authors": "Robert R. Bliss",
+   "venue": "Federal Reserve Bank of Atlanta Economic Review, 1997 Q4",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Implied Equity Duration: A New Measure of Equity Risk",
+   "url": "https://ideas.repec.org/a/spr/reaccs/v9y2004i2d10.1023_brast.0000028186.44328.3f.html",
+   "publisher": "Springer",
+   "date": "2004-06-01",
+   "excerpt": "We show that stock price volatility and stock beta are both positively correlated with equity duration. ... Additional analysis shows that the book-to-market ratio provides a crude measure of equity duration and that our more refined measure of equity duration subsumes the Fama and French (1993) book-to-market factor in stock returns.",
+   "authors": "Patricia M. Dechow, Richard G. Sloan, Mark T. Soliman",
+   "venue": "Review of Accounting Studies, 9(2)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Cash flow duration and the term structure of equity returns",
+   "url": "https://ideas.repec.org/a/eee/jfinec/v128y2018i3p486-503.html",
+   "publisher": "Elsevier",
+   "date": "2018-06-01",
+   "excerpt": "stocks with high cash flow duration earn 1.10% per month lower returns than short-duration stocks in the cross-section. Factor models can explain only 50% of the return differential ... the difference in returns is three times larger after periods of high investor sentiment",
+   "authors": "Michael Weber",
+   "venue": "Journal of Financial Economics, 128(3)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Curve-Based and Empirical Fixed-Income Risk Measures (2026 refresher reading)",
+   "url": "https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/curve-based-and-empirical-fixed-income-risk-measures",
+   "publisher": "CFA Institute",
+   "date": "2026",
+   "excerpt": "A key rate (or partial) duration is a measure of a bond's sensitivity to a change in the benchmark yield ... at a specific maturity. [The reading also notes that the weighted key rate durations of the bonds in a portfolio sum to the portfolio's effective duration.]",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "web",
+   "title": "Resetting expectations for diversification — 2027 Global Market Outlook",
+   "url": "https://www.troweprice.com/en/us/insights/resetting-expectations-for-diversification-twenty-twenty-seven-global-market-outlook",
+   "publisher": "T. Rowe Price",
+   "date": "2026-11-01",
+   "excerpt": "Stock‑bond correlations have risen markedly in recent years. ... For much of the period before the early 2000s, stock‑bond correlations were also positive. ... Stock‑bond correlations partly reflect whether markets are responding primarily to changes in growth or inflation expectations. ... With U.S. core inflation at 2.6% in September, inflation is near a range ... This suggests that relatively modest changes in inflation could influence whether the two asset classes move together ... Higher stock‑bond correlations do not mean diversification is unachievable.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Is Gold a Hedge or a Safe Haven? An Analysis of Stocks, Bonds and Gold",
+   "url": "https://doi.org/10.1111/j.1540-6288.2010.00244.x",
+   "publisher": "Wiley",
+   "date": "2010-05-01",
+   "excerpt": "constant and time-varying relationships between gold returns and stock and bond returns ... gold is a hedge against stocks on average and a safe haven in extreme stock market conditions ... the safe haven property is short-lived.",
+   "authors": "Dirk G. Baur, Brian M. Lucey",
+   "venue": "The Financial Review, 45(2)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  }
+ ],
+ "words": 1343,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 282,
+ "queue_by": "omid",
+ "publish_at": "2027-01-26T04:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "GOLD",
+    "name": "Gold (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX gold futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/GC%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      4047.6
+     ],
+     [
+      "2026-06-25",
+      4096.3
+     ],
+     [
+      "2026-06-28",
+      4038.9
+     ],
+     [
+      "2026-06-29",
+      4038.5
+     ],
+     [
+      "2026-06-30",
+      4082.4
+     ],
+     [
+      "2026-07-01",
+      4125.7
+     ],
+     [
+      "2026-07-05",
+      4167.5
+     ],
+     [
+      "2026-07-06",
+      4157.4
+     ],
+     [
+      "2026-07-07",
+      4082.4
+     ],
+     [
+      "2026-07-08",
+      4140.8
+     ],
+     [
+      "2026-07-09",
+      4113.7
+     ],
+     [
+      "2026-07-12",
+      4005.7
+     ],
+     [
+      "2026-07-13",
+      4069.7
+     ],
+     [
+      "2026-07-14",
+      4051.8
+     ],
+     [
+      "2026-07-15",
+      3992.1
+     ],
+     [
+      "2026-07-16",
+      4018.8
+     ],
+     [
+      "2026-07-19",
+      4015.9
+     ],
+     [
+      "2026-07-20",
+      4076.4
+     ],
+     [
+      "2026-07-21",
+      4151.9
+     ],
+     [
+      "2026-07-22",
+      4050.2
+     ],
+     [
+      "2026-07-23",
+      4070.8
+     ],
+     [
+      "2026-07-26",
+      4077.0
+     ],
+     [
+      "2026-07-27",
+      4038.7
+     ],
+     [
+      "2026-07-28",
+      4036.3
+     ],
+     [
+      "2026-07-29",
+      4100.1
+     ],
+     [
+      "2026-07-30",
+      4107.0
+     ],
+     [
+      "2026-08-02",
+      4090.5
+     ],
+     [
+      "2026-08-03",
+      4152.6
+     ],
+     [
+      "2026-08-04",
+      4305.2
+     ],
+     [
+      "2026-08-05",
+      4299.6
+     ],
+     [
+      "2026-08-06",
+      4399.7
+     ],
+     [
+      "2026-08-09",
+      4419.7
+     ],
+     [
+      "2026-08-10",
+      4441.1
+     ],
+     [
+      "2026-08-11",
+      4467.5
+     ],
+     [
+      "2026-08-12",
+      4420.4
+     ],
+     [
+      "2026-08-13",
+      4437.3
+     ],
+     [
+      "2026-08-16",
+      4473.7
+     ],
+     [
+      "2026-08-17",
+      4420.6
+     ],
+     [
+      "2026-08-18",
+      4545.3
+     ],
+     [
+      "2026-08-19",
+      4571.4
+     ],
+     [
+      "2026-08-20",
+      4680.6
+     ],
+     [
+      "2026-08-23",
+      4697.8
+     ],
+     [
+      "2026-08-24",
+      4694.5
+     ],
+     [
+      "2026-08-25",
+      4653.3
+     ],
+     [
+      "2026-08-26",
+      4664.0
+     ],
+     [
+      "2026-08-27",
+      4529.9
+     ],
+     [
+      "2026-08-30",
+      4481.5
+     ],
+     [
+      "2026-08-31",
+      4396.4
+     ],
+     [
+      "2026-09-01",
+      4414.6
+     ],
+     [
+      "2026-09-02",
+      4539.9
+     ],
+     [
+      "2026-09-03",
+      4476.6
+     ],
+     [
+      "2026-09-07",
+      4439.0
+     ],
+     [
+      "2026-09-08",
+      4460.7
+     ],
+     [
+      "2026-09-09",
+      4407.3
+     ],
+     [
+      "2026-09-10",
+      4408.9
+     ],
+     [
+      "2026-09-13",
+      4351.9
+     ],
+     [
+      "2026-09-14",
+      4332.8
+     ],
+     [
+      "2026-09-15",
+      4387.5
+     ],
+     [
+      "2026-09-16",
+      4399.7
+     ],
+     [
+      "2026-09-17",
+      4424.9
+     ],
+     [
+      "2026-09-20",
+      4383.9
+     ],
+     [
+      "2026-09-21",
+      4376.4
+     ],
+     [
+      "2026-09-22",
+      4318.4
+     ],
+     [
+      "2026-09-23",
+      4298.0
+     ],
+     [
+      "2026-09-24",
+      4321.2
+     ],
+     [
+      "2026-09-27",
+      4168.4
+     ],
+     [
+      "2026-09-28",
+      4179.7
+     ],
+     [
+      "2026-09-29",
+      4186.7
+     ],
+     [
+      "2026-09-30",
+      4202.3
+     ],
+     [
+      "2026-10-01",
+      4162.3
+     ],
+     [
+      "2026-10-04",
+      4156.8
+     ],
+     [
+      "2026-10-05",
+      4187.1
+     ],
+     [
+      "2026-10-06",
+      4140.7
+     ],
+     [
+      "2026-10-07",
+      4157.0
+     ],
+     [
+      "2026-10-08",
+      4216.3
+     ],
+     [
+      "2026-10-11",
+      4190.6
+     ],
+     [
+      "2026-10-12",
+      4177.3
+     ],
+     [
+      "2026-10-13",
+      4107.9
+     ],
+     [
+      "2026-10-14",
+      4170.1
+     ],
+     [
+      "2026-10-15",
+      4181.1
+     ],
+     [
+      "2026-10-18",
+      4160.1
+     ],
+     [
+      "2026-10-19",
+      4142.6
+     ],
+     [
+      "2026-10-20",
+      4150.0
+     ],
+     [
+      "2026-10-21",
+      4060.4
+     ],
+     [
+      "2026-10-22",
+      4007.9
+     ],
+     [
+      "2026-10-25",
+      4038.4
+     ],
+     [
+      "2026-10-26",
+      4074.6
+     ],
+     [
+      "2026-10-27",
+      4051.6
+     ],
+     [
+      "2026-10-28",
+      4031.4
+     ],
+     [
+      "2026-10-29",
+      3898.9
+     ],
+     [
+      "2026-11-02",
+      3969.6
+     ],
+     [
+      "2026-11-03",
+      3940.4
+     ],
+     [
+      "2026-11-04",
+      4073.0
+     ],
+     [
+      "2026-11-05",
+      4113.5
+     ],
+     [
+      "2026-11-06",
+      4074.9
+     ],
+     [
+      "2026-11-09",
+      4114.5
+     ],
+     [
+      "2026-11-10",
+      4030.2
+     ],
+     [
+      "2026-11-11",
+      4000.5
+     ],
+     [
+      "2026-11-12",
+      3885.3
+     ],
+     [
+      "2026-11-13",
+      3886.3
+     ],
+     [
+      "2026-11-16",
+      3853.0
+     ],
+     [
+      "2026-11-17",
+      3864.2
+     ],
+     [
+      "2026-11-18",
+      3741.9
+     ],
+     [
+      "2026-11-19",
+      3685.5
+     ],
+     [
+      "2026-11-20",
+      3515.4
+     ],
+     [
+      "2026-11-23",
+      3651.4
+     ],
+     [
+      "2026-11-24",
+      3561.9
+     ],
+     [
+      "2026-11-25",
+      3535.8
+     ],
+     [
+      "2026-11-27",
+      3639.6
+     ],
+     [
+      "2026-11-30",
+      3665.8
+     ],
+     [
+      "2026-12-01",
+      3627.7
+     ],
+     [
+      "2026-12-02",
+      3679.5
+     ],
+     [
+      "2026-12-03",
+      3770.9
+     ],
+     [
+      "2026-12-04",
+      3783.3
+     ],
+     [
+      "2026-12-07",
+      3784.8
+     ],
+     [
+      "2026-12-08",
+      3797.1
+     ],
+     [
+      "2026-12-09",
+      3801.8
+     ],
+     [
+      "2026-12-10",
+      3745.8
+     ],
+     [
+      "2026-12-11",
+      3743.7
+     ],
+     [
+      "2026-12-14",
+      3689.6
+     ],
+     [
+      "2026-12-15",
+      3738.1
+     ],
+     [
+      "2026-12-16",
+      3638.8
+     ],
+     [
+      "2026-12-17",
+      3734.6
+     ],
+     [
+      "2026-12-18",
+      3677.9
+     ],
+     [
+      "2026-12-21",
+      3635.9
+     ],
+     [
+      "2026-12-22",
+      3607.3
+     ]
+    ]
+   }
+  ]
+ }
+}

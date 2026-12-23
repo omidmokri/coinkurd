@@ -1,0 +1,1639 @@
+{
+ "slug": "a0014-how-verbal-intervention-shapes-the-usd-jpy-order-book",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:21:09+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "USDJPY",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-22",
+   "close": 161.684,
+   "chg_1d": 0.04,
+   "chg_1w": -0.22,
+   "chg_1m": 1.64,
+   "chg_1y": 3.41,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5,
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     8
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     10
+    ],
+    [
+     11,
+     13
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     7
+    ],
+    [
+     6
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     1,
+     4
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     5
+    ],
+    [
+     1,
+     3,
+     11,
+     12,
+     13
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     13
+    ],
+    [
+     10,
+     6
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [
+    12
+   ],
+   [
+    7
+   ],
+   [
+    6
+   ]
+  ],
+  "mistakes": [
+   [
+    8
+   ],
+   [
+    11
+   ],
+   [
+    13
+   ],
+   [
+    10
+   ]
+  ],
+  "terms": [
+   [
+    9
+   ],
+   [
+    11
+   ],
+   [
+    13
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "163 - 161.684",
+      "result": "1.316",
+      "given": {}
+     },
+     {
+      "expr": "1.316 ÷ 161.684 × 100",
+      "result": "0.81",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "163 - 155",
+      "result": "8",
+      "given": {}
+     },
+     {
+      "expr": "8 ÷ 163 × 100",
+      "result": "4.91",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "7975.6 ÷ 15399.3 × 100",
+      "result": "51.8",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "161.40 - 160.916",
+      "result": "0.484",
+      "given": {}
+     },
+     {
+      "expr": "0.484 ÷ 160.916 × 100",
+      "result": "0.30",
+      "given": {}
+     },
+     {
+      "expr": "8 ÷ 0.484",
+      "result": "16.5",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "161.684 - 160",
+      "result": "1.684",
+      "given": {}
+     },
+     {
+      "expr": "1.684 ÷ 161.684 × 100",
+      "result": "1.04",
+      "given": {}
+     },
+     {
+      "expr": "2 × 0.5",
+      "result": "1",
+      "given": {
+       "فرضی: جریان فروش خالص (میلیارد دلار)": 2
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "تأثیر مداخلات کلامی (Verbal Intervention) بر ساختار دفتر سفارشات USD/JPY",
+   "dek": "درک کنید که هشدارهای کلامی مقام‌های ژاپنی چگونه بدون خرید و فروش واقعی، از کانال انتظارات و انباشت سفارش‌های حد ضرر، ساختار دفتر سفارشات دلار/ین را تغییر می‌دهند؛ با داده‌های هفتهٔ افزایش نرخ بانک ژاپن و محاسبهٔ گام‌به‌گام فاصله تا ناحیهٔ مداخله.",
+   "sections": [
+    {
+     "h": "بستر موضوع: دلار/ین در محدودهٔ ۱۶۱ و هشدارهای پی‌درپی توکیو",
+     "t": [
+      "در 9 دسامبر 2026 جفت‌ارز دلار/ین (USD/JPY) نزدیک 161 معامله می‌شد و مقام‌های ژاپنی اعلام کردند حرکت ارز را «با حس فوریت بالا» زیر نظر دارند، اما از اظهار نظر دربارهٔ سطح مشخص خودداری کردند. یادآوری مهم آن گزارش این بود که توکیو در سال 2024 درست پس از عبور جفت‌ارز از 160 وارد بازار شده بود.",
+      "یک هفته بعد، در 16 دسامبر، ین به زیر 162 در برابر دلار رسید؛ یعنی نزدیک سطحی که در ژوئیه با سقوط ین به زیر 163 به مداخلهٔ هماهنگ ژاپن و آمریکا و خرید بیش از 15 تریلیون ین (حدود 96 میلیارد دلار) انجامیده بود.",
+      "در 18 دسامبر بانک مرکزی ژاپن نرخ سیاستی را با رأی 7 به 2 به میزان 25 واحد پایه به 1.50% رساند که بالاترین سطح از 1995 است؛ با این حال دلار/ین پس از لمس حدود 160.916 دوباره به حوالی 161.40 برگشت. بر پایهٔ داده‌های سایت، این جفت‌ارز در 22 دسامبر در 161.684 بسته شد و در یک ماه 1.64% بالا رفت، در حالی که شاخص دلار در همین مدت 2.18% رشد کرد."
+     ]
+    },
+    {
+     "h": "مفهوم: مداخلهٔ کلامی و کانال‌های اثر آن بر دفتر سفارشات",
+     "t": [
+      "مداخلهٔ کلامی (Verbal Intervention یا Jawboning) یعنی مقام پولی یا وزارت دارایی، بدون خرید و فروش واقعی ارز، با سخن گفتن انتظارات بازار را جابه‌جا کند. سارنو و تیلور در مرور خود نتیجه گرفتند که مداخلهٔ رسمی به‌ویژه وقتی «علامتی از نیت سیاستی» باشد و علنی و هماهنگ اعلام شود، می‌تواند مؤثر باشد؛ آن‌ها کانال دیگری را هم مطرح کردند: رفع «شکست هماهنگی» میان معامله‌گران.",
+      "دومینگز و فرانکل دو اثر را جدا کردند: اثر پرتفوی که از تغییر واقعی عرضهٔ دارایی‌ها می‌آید، و اثر انتظارات که از دانستن عمومی دربارهٔ مداخله می‌آید. هشدار کلامی تنها از کانال دوم کار می‌کند و به همین دلیل اعتبار آن به سابقهٔ مداخلهٔ واقعی وابسته است.",
+      "پیوند با دفتر سفارشات (Order Book) از ریزساختار بازار ارز می‌آید. اوانز و لاینز نشان دادند جریان سفارش (Order Flow) تعیین‌کنندهٔ نرخ ارز است چون اطلاعات حمل می‌کند. اوسلر نشان داد سفارش‌های برداشت سود (Take-Profit) به‌شدت روی اعداد رند و سفارش‌های حد ضرر (Stop-Loss) درست پس از اعداد رند انباشته می‌شوند. هشدار کلامی همین نقشهٔ سفارش‌ها را تغییر می‌دهد: خریداران دلار حد ضرر خود را نزدیک‌تر می‌گذارند و نقدینگی‌دهندگان در سطوح حساس عقب می‌کشند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: اثر علنی بودن، اندازه و آبشار سفارش‌ها",
+     "t": [
+      "برآورد اولیهٔ دومینگز و فرانکل برای مارک آلمان نشان داد مداخلهٔ «پنهان» 100 میلیون دلاری کمتر از 0.1% بر نرخ اثر دارد، اما انتشار خبر مداخله می‌تواند تا 4% اثر افزوده داشته باشد. این شکاف، منطق اقتصادی هشدار کلامی را توضیح می‌دهد: بخش بزرگ اثر از اطلاعات است، نه از حجم.",
+      "فتوم و هاچیسون با آزمون علامت و نمونهٔ جورشده روی داده‌های روزانهٔ ژاپن شواهد قوی یافتند که مداخلهٔ استریل‌شده در کوتاه‌مدت (کمتر از یک ماه) نرخ را جابه‌جا می‌کند؛ بیشترین نرخ موفقیت متعلق به مداخله‌های بزرگ‌تر از 1 میلیارد دلار و هماهنگ میان بانک ژاپن و فدرال رزرو بود.",
+      "در مدل روزانهٔ اوانز و لاینز، ضریب تعیین بالای 60 درصد بود و 1 میلیارد دلار خرید خالص دلار نرخ را حدود 0.5% بالا می‌برد. اوسلر نیز نشان داد روندها وقتی نرخ به سطوح انباشت حد ضرر می‌رسد غیرعادی سریع می‌شوند، پاسخ به حد ضرر بزرگ‌تر و ماندگارتر از پاسخ به برداشت سود است و این اثر برای چند ساعت معنادار است نه چند روز."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: نقشهٔ سطوح حساس و اعتبار هشدار",
+     "t": [
+      "چارچوب پیشنهادی سه لایه دارد. لایهٔ اول، سطح مرجع مداخله: آخرین نقاطی که مداخلهٔ واقعی در آن‌ها رخ داده است. لایهٔ دوم، انباشت سفارش‌ها: اعداد رند نزدیک قیمت که طبق یافته‌های اوسلر محل تجمع حد ضررها هستند. لایهٔ سوم، اعتبار: آیا هشدار با سابقهٔ اجرای واقعی پشتیبانی می‌شود یا خیر.",
+      "اعتبار را با دادهٔ رسمی بسنجید: گزارش فصلی وزارت دارایی ژاپن نشان می‌دهد از ژوئیه تا سپتامبر 2026 در مجموع 15,399.3 میلیارد ین مداخله انجام شده که 7,975.6 میلیارد ین آن فقط در 30 ژوئیه بوده است.",
+      "عامل بنیادی مقابل را کنار نگذارید: به نوشتهٔ LSEG، شکاف نرخ سیاستی حدود 250 تا 275 واحد پایه همچنان تقاضا برای دارایی‌های دلاری را پشتیبانی می‌کند؛ هشدار کلامی بدون تغییر این شکاف معمولاً اثری موقت دارد.",
+      "تفاوت لحن را ثبت کنید. عبارت‌هایی مانند «آمادگی برای اقدام» و «حس فوریت بالا» در مقایسه با «زیر نظر داشتن» درجهٔ بالاتری از هشدار است. این درجه‌بندی کیفی است و باید با واکنش واقعی قیمت پس از هر هشدار سنجیده شود."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: فاصله تا ناحیهٔ مداخله و برآورد اثر",
+     "t": [
+      "گام 1: فاصلهٔ قیمت بستهٔ 22 دسامبر تا سطح 163 (ناحیهٔ مداخلهٔ ژوئیه) برابر 1.316 ین یا 0.81% است؛ یعنی بازار در فاصلهٔ کمتر از یک درصدی از نقطهٔ واکنش قبلی قرار دارد.",
+      "گام 2: اثر مداخلهٔ واقعی ژوئیه را بسنجید. سقوط از 163 به 155 برابر 8 ین یا 4.91% بود؛ رقمی که از نظر بزرگی با اثر 4 درصدی انتشار خبر در برآورد دومینگز و فرانکل هم‌خوان است.",
+      "گام 3: سهم روز نخست از کل مداخلهٔ فصل سوم 51.8% بود؛ یعنی بیش از نیمی از حجم در یک روز اجرا شد، الگویی که با یافتهٔ فتوم و هاچیسون دربارهٔ موفقیت بیشتر مداخله‌های بزرگ سازگار است.",
+      "گام 4: واکنش به افزایش نرخ را مقایسه کنید. حرکت از 160.916 به 161.40 پس از تصمیم بانک ژاپن 0.484 ین یا 0.30% بود؛ اثر مداخلهٔ واقعی ژوئیه حدود 16.5 برابر این حرکت بود.",
+      "گام 5: نقشهٔ حد ضرر را بسازید. اگر طبق الگوی اوسلر حد ضرر خریداران دلار درست زیر عدد رند 160 انباشته باشد، فاصلهٔ آن از قیمت فعلی 1.684 ین یا 1.04% است. با ضریب اوانز و لاینز، جریان فروش خالص فرضی 2 میلیارد دلاری از نظر مکانیکی حدود 1% حرکت می‌سازد که تقریباً به همین ناحیه می‌رسد و می‌تواند آبشار حد ضرر را فعال کند. این ضریب از دادهٔ مارک/دلار دههٔ 1990 آمده و فقط مرتبهٔ بزرگی را نشان می‌دهد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "هشدار کلامی رویدادی دوحالته است: یا بی‌اثر می‌ماند یا به مداخلهٔ واقعی ختم می‌شود که در ژوئیه 8 ین حرکت ساخت. موقعیتی که فقط بر بی‌اثری هشدار بنا شده، با ریسک دُم چپ بزرگی روبه‌روست.",
+      "یافته‌های اوسلر نشان می‌دهد حد ضررهای نزدیک اعداد رند در زمان شوک به لغزش قیمت و آبشار سفارش منجر می‌شوند؛ پس حد ضرر را نباید بدون درنظرگرفتن این تجمع روی همان اعداد رند گذاشت.",
+      "اثر مداخله در شواهد فتوم و هاچیسون کوتاه‌مدت است و شکاف بهره‌ای که LSEG توصیف می‌کند می‌تواند پس از چند هفته روند قبلی را بازگرداند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "آخرین سطح مداخلهٔ واقعی و فاصلهٔ درصدی قیمت فعلی تا آن را محاسبه کنید.",
+    "لحن هشدار رسمی را با هشدارهای قبلی مقایسه و درجه‌بندی کنید.",
+    "اعداد رند نزدیک قیمت را به‌عنوان محل احتمالی انباشت حد ضرر علامت بزنید.",
+    "گزارش رسمی مداخلات وزارت دارایی ژاپن را برای سنجش اعتبار هشدارها بخوانید.",
+    "شکاف نرخ بهرهٔ آمریکا و ژاپن را هم‌زمان با هشدارها دنبال کنید."
+   ],
+   "mistakes": [
+    "یکسان دانستن هشدار کلامی با مداخلهٔ واقعی و نادیده گرفتن تفاوت کانال انتظارات و پرتفوی.",
+    "تعمیم ضریب جریان سفارش یک دورهٔ تاریخی به حجم‌های بسیار بزرگ امروز به‌صورت خطی.",
+    "گذاشتن حد ضرر دقیقاً پشت عدد رند، جایی که بیشترین تجمع سفارش‌ها وجود دارد.",
+    "انتظار اثر ماندگار از هشدار، در حالی که شواهد اثر را کوتاه‌مدت نشان می‌دهد."
+   ],
+   "terms": [
+    [
+     "Verbal Intervention",
+     "اظهارات رسمی مقام پولی یا مالی برای اثرگذاری بر نرخ ارز بدون معاملهٔ واقعی؛ از کانال انتظارات عمل می‌کند."
+    ],
+    [
+     "Order Flow",
+     "تفاوت سفارش‌های خرید و فروش آغازشده در بازار که به گفتهٔ اوانز و لاینز اطلاعات حمل می‌کند و نرخ ارز را جابه‌جا می‌کند."
+    ],
+    [
+     "Stop-Loss Cascade",
+     "زنجیره‌ای از فعال شدن حد ضررها که هر کدام قیمت را به سطح حد ضرر بعدی می‌برد و روند را تشدید می‌کند."
+    ],
+    [
+     "Sterilized Intervention",
+     "مداخلهٔ ارزی که اثر آن بر پایهٔ پولی خنثی می‌شود و بنابراین بیشتر از کانال علامت‌دهی اثر می‌گذارد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "USD/JPY — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "USD/JPY (JPY), source ECB reference rate · Frankfurter (close only): daily close 161.684 on 2026-12-22; change over 1 day: 0.04%; change over 1 week: -0.22%; change over 1 month: 1.64%; change over 1 year: 3.41%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Japan steps up yen warnings with USD/JPY near 161, inside the 2024 intervention zone",
+   "url": "https://investinglive.com/central-banks/japan-steps-up-yen-warnings-with-usd-jpy-near-161-inside-the-2024-intervention-zone/",
+   "publisher": "investingLive",
+   "date": "2026-12-09",
+   "excerpt": "USD/JPY hovered near 161 and the yen continued to lose ground through the Asian session. ... Tokyo is watching currency moves with a high sense of urgency ... [Kihara] declined to comment on specific levels. ... [Japan intervened] as the pair pushed above 160 [in 2024]. ... The BOJ has raised its policy rate twice this year, to 1.25%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Japan's yen continues slide, nearing low that triggered intervention",
+   "url": "https://www.aljazeera.com/economy/2026/12/16/japans-yen-continues-slide-nearing-low-that-triggered-intervention",
+   "publisher": "Al Jazeera",
+   "date": "2026-12-16",
+   "excerpt": "the yen fell to below 162 per dollar on Wednesday ... the yen sank below 163 per dollar in July ... Japan and the US coordinated the purchase of more than 15 trillion yen (worth about $96bn)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Tokyo's rate hike barely moved yen or stocks",
+   "url": "https://nai500.com/blog/2026/12/tokyo-s-rate-hike-barely-moved-yen-or-stocks/",
+   "publisher": "nai500",
+   "date": "2026-12-18",
+   "excerpt": "The Bank of Japan lifted its policy rate by 25 basis points to 1.50%, the highest since 1995, after a 7-2 vote. USD/JPY had earlier touched about 160.916 before the yen pared gains to around 161.40 after the announcement. the 10-year JGB yield rose 3.41 basis points to 2.6939% as of 12:22 p.m. KST on Dec. 18.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "web",
+   "title": "Why rate differentials remain dominant despite Japan's intervention",
+   "url": "https://www.lseg.com/en/insights/data-analytics/why-rate-differentials-remain-dominant-despite-japans-intervention",
+   "publisher": "LSEG Insights (Erwan Jacob)",
+   "date": "2026-09-07",
+   "excerpt": "USD/JPY weakened beyond ¥163 per dollar in July 2026, approaching a four-decade low. The immediate effect was substantial, with USD/JPY falling from above ¥163 towards ¥155. A policy-rate gap of around 250–275 basis points continues to support demand for US dollar-denominated assets.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Foreign Exchange Intervention Operations (July – September 2026)",
+   "url": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/quarter/2026_3Qe.html",
+   "publisher": "Ministry of Finance, Japan",
+   "excerpt": "Total amount of foreign exchange intervention operations for the period from July through September 2026: ¥ 15,399.3 billion. July 30, 2026: ¥7,975.6 billion, sold US dollars, bought Japanese yen; July 31, 2026: ¥5,552.3 billion; August 3, 2026: ¥1,871.4 billion.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Does Foreign-Exchange Intervention Matter? The Portfolio Effect",
+   "url": "https://econpapers.repec.org/RePEc:aea:aecrev:v:83:y:1993:i:5:p:1356-69",
+   "publisher": "American Economic Association",
+   "date": "1993-12-01",
+   "excerpt": "We attempt to isolate two distinct effects: the portfolio effect ... and the additional expectations effect, whereby intervention that is publically known may alter investors expectations of the future exchange rate ... We use relatively new data sources: actual daily data on intervention by the Bundesbank, newspaper stories on known intervention, and survey data on investors' expectations. We find evidence of both an expectations effect and a portfolio effect. ... Our (still preliminary) estimates suggest that a typical $100 million of \"secret\" intervention has an effect of less than 0.1 per cent on the exchange rate, but that the effect of news reports of intervention can be as large as an additional 4 per cent. (Abstract of NBER WP 3299, the working-paper version.)",
+   "authors": "Kathryn M. Dominguez; Jeffrey A. Frankel",
+   "venue": "American Economic Review",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Official Intervention in the Foreign Exchange Market: Is It Effective and, If So, How Does It Work?",
+   "url": "https://econpapers.repec.org/RePEc:aea:jeclit:v:39:y:2001:i:3:p:839-868",
+   "publisher": "American Economic Association",
+   "date": "2001-09-01",
+   "excerpt": "We conclude that, unlike the profession's consensus of the 1980s, official intervention can be effective, especially as a signal of policy intentions and when publicly announced and concerted. We note an apparent empirical puzzle concerning the secrecy of much intervention and suggest another way for intervention to be effective which has received little attention in the literature, namely by remedying a coordination failure in the foreign exchange market.",
+   "authors": "Lucio Sarno; Mark P. Taylor",
+   "venue": "Journal of Economic Literature",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Effectiveness of Official Daily Foreign Exchange Market Intervention Operations in Japan",
+   "url": "https://www.nber.org/papers/w9648",
+   "publisher": "NBER",
+   "date": "2006-03-01",
+   "excerpt": "Using the non-parametric sign test and matched-sample test, we find strong evidence that sterilized intervention systemically affects the exchange rate in the short-run (less than one month). This result holds even when intervention is not associated with (simultaneous) interest rate changes ... Large-scale (amounts over $1 billion) intervention, coordinated with the Bank of Japan and the Federal Reserve working in unison, give the highest success rate",
+   "authors": "Rasmus Fatum; Michael M. Hutchison",
+   "venue": "NBER Working Paper 9648",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Order Flow and Exchange Rate Dynamics",
+   "url": "https://econpapers.repec.org/RePEc:ucp:jpolec:v:110:y:2002:i:1:p:170-180",
+   "publisher": "University of Chicago Press",
+   "date": "2002-02-01",
+   "excerpt": "Order flow is a determinant because it conveys information. Our model of daily deutsche mark/dollar log changes produces an R2 statistic above 60 percent. $1 billion of net dollar purchases increases the deutsche mark price of a dollar by 0.5 percent.",
+   "authors": "Martin D. D. Evans; Richard K. Lyons",
+   "venue": "Journal of Political Economy",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Currency Orders and Exchange Rate Dynamics: An Explanation for the Predictive Success of Technical Analysis",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v58y2003i5p1791-1819.html",
+   "publisher": "American Finance Association / Wiley",
+   "date": "2003-10-01",
+   "excerpt": "Take‐profit orders cluster particularly strongly at round numbers ... Stop‐loss orders cluster strongly just beyond round numbers [Abstract, as summarized on the page: the paper uses the first available data on individual currency stop-loss and take-profit orders; the clustering may explain two technical analysis patterns: trends reversing at support and resistance levels, and faster price movement after rates break through those levels.]",
+   "authors": "Carol L. Osler",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Stop-loss orders and price cascades in currency markets",
+   "url": "https://ideas.repec.org/p/fip/fednsr/150.html",
+   "publisher": "Federal Reserve Bank of New York; Journal of International Money and Finance",
+   "date": "2005-03-01",
+   "excerpt": "Exchange rate trends are unusually rapid when rates reach exchange rate levels at which stop-loss order have been documented to cluster. ... The response to stop-loss orders is larger than the response to take-profit orders ... The response to stop-loss orders lasts longer than the response to take-profit orders. ... Most results are statistically significant for hours, although not for days. ... Together, these results indicate that stop-loss orders propagate trends ... are sometimes triggered in waves, contributing to price cascades.",
+   "authors": "Carol L. Osler",
+   "venue": "Journal of International Money and Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1271,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 14,
+ "queue_by": "omid",
+ "publish_at": "2027-01-25T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "USDJPY",
+    "name": "USD/JPY",
+    "unit": "JPY",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      162.436
+     ],
+     [
+      "2026-07-01",
+      162.708
+     ],
+     [
+      "2026-07-02",
+      161.584
+     ],
+     [
+      "2026-07-03",
+      161.146
+     ],
+     [
+      "2026-07-06",
+      162.339
+     ],
+     [
+      "2026-07-07",
+      161.891
+     ],
+     [
+      "2026-07-08",
+      162.487
+     ],
+     [
+      "2026-07-09",
+      162.414
+     ],
+     [
+      "2026-07-10",
+      161.872
+     ],
+     [
+      "2026-07-13",
+      162.141
+     ],
+     [
+      "2026-07-14",
+      162.218
+     ],
+     [
+      "2026-07-15",
+      162.388
+     ],
+     [
+      "2026-07-16",
+      162.196
+     ],
+     [
+      "2026-07-17",
+      162.352
+     ],
+     [
+      "2026-07-20",
+      162.384
+     ],
+     [
+      "2026-07-21",
+      162.743
+     ],
+     [
+      "2026-07-22",
+      163.07
+     ],
+     [
+      "2026-07-23",
+      163.474
+     ],
+     [
+      "2026-07-24",
+      163.822
+     ],
+     [
+      "2026-07-27",
+      163.64
+     ],
+     [
+      "2026-07-28",
+      163.913
+     ],
+     [
+      "2026-07-29",
+      163.682
+     ],
+     [
+      "2026-07-30",
+      162.94
+     ],
+     [
+      "2026-07-31",
+      160.235
+     ],
+     [
+      "2026-08-03",
+      156.68
+     ],
+     [
+      "2026-08-04",
+      157.412
+     ],
+     [
+      "2026-08-05",
+      157.59
+     ],
+     [
+      "2026-08-06",
+      157.832
+     ],
+     [
+      "2026-08-07",
+      158.336
+     ],
+     [
+      "2026-08-10",
+      158.641
+     ],
+     [
+      "2026-08-11",
+      159.203
+     ],
+     [
+      "2026-08-12",
+      159.091
+     ],
+     [
+      "2026-08-13",
+      159.329
+     ],
+     [
+      "2026-08-14",
+      159.013
+     ],
+     [
+      "2026-08-17",
+      159.225
+     ],
+     [
+      "2026-08-18",
+      159.701
+     ],
+     [
+      "2026-08-19",
+      159.087
+     ],
+     [
+      "2026-08-20",
+      158.762
+     ],
+     [
+      "2026-08-21",
+      158.697
+     ],
+     [
+      "2026-08-24",
+      159.122
+     ],
+     [
+      "2026-08-25",
+      159.235
+     ],
+     [
+      "2026-08-26",
+      159.071
+     ],
+     [
+      "2026-08-27",
+      159.39
+     ],
+     [
+      "2026-08-28",
+      159.684
+     ],
+     [
+      "2026-08-31",
+      159.727
+     ],
+     [
+      "2026-09-01",
+      160.164
+     ],
+     [
+      "2026-09-02",
+      159.596
+     ],
+     [
+      "2026-09-03",
+      156.014
+     ],
+     [
+      "2026-09-04",
+      156.247
+     ],
+     [
+      "2026-09-07",
+      154.75
+     ],
+     [
+      "2026-09-08",
+      154.297
+     ],
+     [
+      "2026-09-09",
+      153.27
+     ],
+     [
+      "2026-09-10",
+      154.175
+     ],
+     [
+      "2026-09-11",
+      154.037
+     ],
+     [
+      "2026-09-14",
+      154.549
+     ],
+     [
+      "2026-09-15",
+      155.005
+     ],
+     [
+      "2026-09-16",
+      155.049
+     ],
+     [
+      "2026-09-17",
+      155.692
+     ],
+     [
+      "2026-09-18",
+      157.888
+     ],
+     [
+      "2026-09-21",
+      157.267
+     ],
+     [
+      "2026-09-22",
+      157.175
+     ],
+     [
+      "2026-09-23",
+      157.918
+     ],
+     [
+      "2026-09-24",
+      158.855
+     ],
+     [
+      "2026-09-25",
+      157.59
+     ],
+     [
+      "2026-09-28",
+      156.882
+     ],
+     [
+      "2026-09-29",
+      157.12
+     ],
+     [
+      "2026-09-30",
+      156.997
+     ],
+     [
+      "2026-10-01",
+      157.984
+     ],
+     [
+      "2026-10-02",
+      157.675
+     ],
+     [
+      "2026-10-05",
+      158.229
+     ],
+     [
+      "2026-10-06",
+      158.089
+     ],
+     [
+      "2026-10-07",
+      158.227
+     ],
+     [
+      "2026-10-08",
+      158.278
+     ],
+     [
+      "2026-10-09",
+      158.255
+     ],
+     [
+      "2026-10-12",
+      158.599
+     ],
+     [
+      "2026-10-13",
+      158.125
+     ],
+     [
+      "2026-10-14",
+      158.455
+     ],
+     [
+      "2026-10-15",
+      157.976
+     ],
+     [
+      "2026-10-16",
+      158.02
+     ],
+     [
+      "2026-10-19",
+      158.245
+     ],
+     [
+      "2026-10-20",
+      158.128
+     ],
+     [
+      "2026-10-21",
+      157.878
+     ],
+     [
+      "2026-10-22",
+      157.046
+     ],
+     [
+      "2026-10-23",
+      156.803
+     ],
+     [
+      "2026-10-26",
+      157.445
+     ],
+     [
+      "2026-10-27",
+      157.821
+     ],
+     [
+      "2026-10-28",
+      157.963
+     ],
+     [
+      "2026-10-29",
+      158.059
+     ],
+     [
+      "2026-10-30",
+      157.25
+     ],
+     [
+      "2026-11-02",
+      157.899
+     ],
+     [
+      "2026-11-03",
+      158.288
+     ],
+     [
+      "2026-11-04",
+      158.25
+     ],
+     [
+      "2026-11-05",
+      158.455
+     ],
+     [
+      "2026-11-06",
+      158.325
+     ],
+     [
+      "2026-11-09",
+      157.947
+     ],
+     [
+      "2026-11-10",
+      158.177
+     ],
+     [
+      "2026-11-11",
+      159.234
+     ],
+     [
+      "2026-11-12",
+      159.697
+     ],
+     [
+      "2026-11-13",
+      159.998
+     ],
+     [
+      "2026-11-16",
+      159.597
+     ],
+     [
+      "2026-11-17",
+      159.296
+     ],
+     [
+      "2026-11-18",
+      159.418
+     ],
+     [
+      "2026-11-19",
+      159.971
+     ],
+     [
+      "2026-11-20",
+      158.644
+     ],
+     [
+      "2026-11-23",
+      159.073
+     ],
+     [
+      "2026-11-24",
+      159.071
+     ],
+     [
+      "2026-11-25",
+      159.323
+     ],
+     [
+      "2026-11-26",
+      159.262
+     ],
+     [
+      "2026-11-27",
+      159.542
+     ],
+     [
+      "2026-11-30",
+      159.638
+     ],
+     [
+      "2026-12-01",
+      159.87
+     ],
+     [
+      "2026-12-02",
+      161.358
+     ],
+     [
+      "2026-12-03",
+      160.349
+     ],
+     [
+      "2026-12-04",
+      161.05
+     ],
+     [
+      "2026-12-07",
+      160.433
+     ],
+     [
+      "2026-12-08",
+      160.658
+     ],
+     [
+      "2026-12-09",
+      161.195
+     ],
+     [
+      "2026-12-10",
+      161.198
+     ],
+     [
+      "2026-12-11",
+      161.201
+     ],
+     [
+      "2026-12-14",
+      161.865
+     ],
+     [
+      "2026-12-15",
+      162.042
+     ],
+     [
+      "2026-12-16",
+      162.014
+     ],
+     [
+      "2026-12-17",
+      161.189
+     ],
+     [
+      "2026-12-18",
+      161.5
+     ],
+     [
+      "2026-12-21",
+      161.623
+     ],
+     [
+      "2026-12-22",
+      161.684
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,2156 @@
+{
+ "slug": "a0106-measuring-volatility-spillover-from-big-tech-stocks-to-the-whole",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:21:16+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "NDX",
+  "NVDA",
+  "MSFT"
+ ],
+ "snapshot": [
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 27897.92,
+   "chg_1d": 0.26,
+   "chg_1w": 7.5,
+   "chg_1m": 5.21,
+   "chg_1y": 11.51,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-21",
+   "close": 141.44,
+   "chg_1d": 0.16,
+   "chg_1w": 14.42,
+   "chg_1m": -3.11,
+   "chg_1y": -18.78,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "MSFT",
+   "name": "Microsoft",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-21",
+   "close": 458.76,
+   "chg_1d": 1.46,
+   "chg_1w": 7.14,
+   "chg_1m": -7.93,
+   "chg_1y": -5.21,
+   "source": "Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     9,
+     7,
+     8
+    ],
+    [
+     10,
+     4
+    ]
+   ],
+   [
+    [
+     6,
+     5
+    ],
+    [],
+    [
+     11,
+     12
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     15
+    ],
+    [
+     13,
+     14
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     12
+    ],
+    []
+   ],
+   [
+    [
+     1,
+     2,
+     3,
+     5
+    ],
+    [
+     5
+    ],
+    [
+     5
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   [
+    [
+     10,
+     4,
+     13
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "tip"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    11
+   ],
+   [],
+   [
+    15
+   ],
+   [
+    14
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "12.17 + 8.36 + 7.94 + 7.24",
+      "result": "35.71",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "14.42 × 7.94 ÷ 7.5",
+      "result": "15.27",
+      "given": {}
+     },
+     {
+      "expr": "7.14 × 8.36 ÷ 7.5",
+      "result": "7.96",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "15.27 + 7.96",
+      "result": "23.23",
+      "given": {}
+     },
+     {
+      "expr": "7.94 + 8.36",
+      "result": "16.3",
+      "given": {}
+     },
+     {
+      "expr": "23.23 ÷ 16.3",
+      "result": "1.43",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.8 × 50 ÷ 25",
+      "result": "1.6",
+      "given": {
+       "hypothetical NVDA annual volatility (%)": 50,
+       "hypothetical NDX annual volatility (%)": 25,
+       "hypothetical correlation": 0.8
+      }
+     },
+     {
+      "expr": "7.94 × 1.6",
+      "result": "12.70",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100 - 40",
+      "result": "60",
+      "given": {
+       "hypothetical own-shock share of NDX forecast-error variance (%)": 40
+      }
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "expr": "(17.0 - 26) ÷ 26 × 100",
+      "result": "-34.62",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "اندازه‌گیری سرایت نوسان از سهام بزرگ فناوری به کل شاخص نزدک",
+   "dek": "بیاموزید که چگونه سهم چند غول فناوری از نوسان کل شاخص نزدک ۱۰۰ را با وزن، بتا و تجزیهٔ واریانس خطای پیش‌بینی اندازه بگیرید و چرا همبستگی‌های دوره‌های پرنوسان را نباید بی‌تعدیل خواند.",
+   "sections": [
+    {
+     "h": "بستر موضوع: هفته‌ای که چهار سهم، جهت شاخص را تعیین کردند",
+     "t": [
+      "در هفتهٔ منتهی به 21 دسامبر 2026 شاخص نزدک ۱۰۰ (NDX) با 7.5 درصد رشد روی 27897.92 واحد بسته شد؛ در همین هفته انویدیا 14.42 درصد و مایکروسافت 7.14 درصد بالا رفتند. یک ماه پیش از آن تصویر برعکس بود: بازده یک‌ماههٔ مایکروسافت -7.93 درصد و انویدیا -3.11 درصد است.",
+      "فشار پیش از این بازگشت از زنجیرهٔ نیمه‌هادی‌ها آغاز شد. شاخص نیمه‌هادی فیلادلفیا در نوامبر 17.1 درصد افت کرد و بدهی حساب‌های اعتباری (Margin Debt) در همان ماه 87.6 میلیارد دلار کاهش یافت. در 17 دسامبر نیز سهم مایکرون با وجود درآمد فصلی 63.61 میلیارد دلاری، پس از بازار 4.3 درصد افت کرد و سهام SanDisk و SK hynix پیش از گشایش بیش از 5 درصد عقب نشستند.",
+      "شاخص ترس VIX در 10 دسامبر حدود 26 بود و اکنون روی 17.0 قرار دارد. پرسش این مقاله همین است: چه بخشی از این بالا و پایین‌ها از چند سهم بزرگ به کل شاخص «سرایت» می‌کند و چگونه می‌توان آن را عددی کرد؟"
+     ]
+    },
+    {
+     "h": "مفهوم: تمرکز وزنی، بتا و سرایت جهت‌دار",
+     "t": [
+      "شاخص نزدک ۱۰۰ وزنی بر پایهٔ ارزش بازار است و قواعد آن سقف می‌گذارد: وزن هیچ شرکتی نباید از 24 درصد بیشتر شود و جمع وزن شرکت‌هایی که هر کدام بیش از 4.5 درصد وزن دارند، نباید از 48 درصد بگذرد. با این حال تمرکز بالا می‌ماند: اپل 12.17، مایکروسافت 8.36، انویدیا 7.94 و آمازون 7.24 درصد وزن دارند؛ یعنی چهار نام 35.71 درصد شاخص‌اند.",
+      "سهم واقعی یک سهم از ریسک شاخص فقط وزن آن نیست؛ حاصل‌ضرب وزن در بتای آن نسبت به شاخص است (مشارکت مؤلفه‌ای در واریانس یا Component Contribution). سهمی با وزن کم اما بتای بالا می‌تواند بیش از وزن خود نوسان بسازد.",
+      "سرایت نوسان (Volatility Spillover) یک گام جلوتر است: می‌پرسد شوک امروز در نوسان سهم الف، چه سهمی از خطای پیش‌بینی نوسان شاخص در روزهای آینده را توضیح می‌دهد. دیبولد و ییلماز این سنجه را از تجزیهٔ واریانس خطای پیش‌بینی در یک مدل VAR ساختند و در نسخهٔ 2012 آن را به‌گونه‌ای تعمیم دادند که به ترتیب متغیرها حساس نباشد و سرایت «جهت‌دار» (از کدام به کدام) را هم بدهد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: سرایت نوسان جهش‌وار است، نه روندی",
+     "t": [
+      "دیبولد و ییلماز (2009) در 19 بازار سهام جهان نشان دادند سرایت بازده روندی آرام و صعودی دارد، اما سرایت نوسان روند ندارد و به‌صورت جهش‌های آشکار ظاهر می‌شود. پیام عملی: سرایت را باید در پنجره‌های غلتان اندازه گرفت، نه با یک عدد ثابت.",
+      "گابایکس (2011) نشان داد وقتی توزیع اندازهٔ شرکت‌ها دم‌پهن باشد، شوک‌های خاص شرکت‌ها در تجمیع خنثی نمی‌شوند؛ حرکات خاص 100 شرکت بزرگ آمریکا حدود یک‌سوم نوسان رشد تولید را توضیح می‌دهد. همین منطق «دانه‌ای» (Granular) در شاخصی با وزن‌های متمرکز، شوک خاص یک سهم را به ریسک سیستماتیک شاخص تبدیل می‌کند.",
+      "فوربس و ریگوبون (2002) هشدار دادند که ناهمسانی واریانس، آزمون‌های سرایت مبتنی بر ضریب همبستگی را اریب می‌کند؛ پس از تعدیل، افزایش همبستگی در بحران‌ها تقریباً از بین رفت و آن را «وابستگی متقابل» نامیدند. برای همبستگی متغیر در زمان، مدل DCC انگل (2002) انعطاف GARCH تک‌متغیره را با مدل ساده‌ای برای همبستگی‌ها ترکیب می‌کند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سه لایه سنجش، از ساده تا مدل‌محور",
+     "t": [
+      "لایهٔ اول، تجزیهٔ بازده: سهم هر نام از حرکت هفتگی شاخص را با حاصل‌ضرب وزن در بازده تقریب بزنید و با وزن آن مقایسه کنید.",
+      "لایهٔ دوم، مشارکت در واریانس: بتای غلتان هر سهم را بسازید و وزن × بتا را به‌عنوان سهم آن از ریسک شاخص گزارش کنید.",
+      "لایهٔ سوم، سرایت جهت‌دار: روی نوسان روزانهٔ سهم‌های بزرگ و شاخص، مدل VAR برازش دهید و با تجزیهٔ واریانس تعمیم‌یافته، سهم «دریافتی از دیگران» و «ارسالی به دیگران» را در پنجرهٔ غلتان دنبال کنید.",
+      "هر سه لایه را در کنار هم بخوانید: اگر سهم بازدهی یک نام از وزن آن بیشتر است و سرایت ارسالی آن هم جهش کرده، شاخص در عمل به آن نام «اهرمی» شده است؛ این حالت در هفته‌های گزارش سود یا اخبار زنجیرهٔ تأمین تراشه شایع‌تر است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: سهم انویدیا و مایکروسافت از رشد 7.5 درصدی",
+     "t": [
+      "۱) مشارکت تقریبی انویدیا در بازده هفتگی شاخص برابر بازده آن ضرب در وزن است؛ تقسیم آن بر رشد شاخص، سهم انویدیا را 15.27 درصد از کل حرکت می‌دهد. برای مایکروسافت همین محاسبه 7.96 درصد است.",
+      "۲) این دو سهم روی‌هم 23.23 درصد حرکت شاخص را ساخته‌اند، در حالی که وزن مشترکشان 16.3 درصد است؛ یعنی نسبت سهم از حرکت به وزن 1.43 است.",
+      "۳) لایهٔ واریانس با ورودی‌های فرضی: اگر نوسان سالانهٔ انویدیا 50 درصد، نوسان شاخص 25 درصد و همبستگی آن‌ها 0.8 باشد، بتای انویدیا 1.6 و مشارکت آن در واریانس شاخص 12.7 درصد می‌شود؛ تقریباً 1.6 برابر وزنش.",
+      "۴) لایهٔ سرایت با عدد فرضی: اگر در تجزیهٔ واریانس 10 روزه، 40 درصد خطای پیش‌بینی نوسان شاخص از شوک‌های خود آن باشد، 60 درصد «دریافتی از دیگران» است. توجه کنید که وزن‌ها مربوط به 23 دسامبر و بازده‌ها مربوط به هفتهٔ منتهی به 21 دسامبر است؛ پس اعداد بند ۱ و ۲ تقریبی‌اند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "همبستگی‌های دورهٔ پرنوسان را بی‌تعدیل نخوانید. VIX از حدود 26 در 10 دسامبر به 17.0 رسیده، یعنی تغییری -34.62 درصدی؛ همبستگی‌هایی که در اوج ترس برآورد شده‌اند، به دلیل همان اریب ناهمسانی واریانس، احتمالاً سرایت را بیش از واقع نشان می‌دهند.",
+      "سرایت نوسان جهش‌وار است؛ عددی که امروز پایین است ممکن است در هفتهٔ گزارش سود بعدی چند برابر شود. نتیجه‌گیری از یک پنجرهٔ ثابت، تصویری آرام‌تر از واقعیت می‌دهد. وزن‌ها نیز با بازسازی سالانه جابه‌جا می‌شوند؛ ورود سهم‌های تازه در بازسازی دسامبر، ماتریس سرایت را تغییر می‌دهد و باید مدل را با ترکیب جدید دوباره برازش داد.",
+      "تجزیهٔ واریانس تعمیم‌یافته جمع سطرها را دقیقاً یک نمی‌دهد و باید نرمال‌سازی شود؛ بدون آن، مقایسهٔ سرایت در زمان‌های مختلف گمراه‌کننده است. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "وزن‌های روز شاخص را از منبع به‌روز بگیرید و تاریخ آن را با تاریخ بازده‌ها تطبیق دهید.",
+    "سهم هر نام از حرکت شاخص را با وزن آن مقایسه کنید.",
+    "بتای غلتان و مشارکت وزن × بتا را برای نام‌های بزرگ بسازید.",
+    "سرایت جهت‌دار را در پنجرهٔ غلتان و نه یک پنجرهٔ ثابت بسنجید.",
+    "همبستگی‌های دورهٔ بحران را برای ناهمسانی واریانس تعدیل کنید."
+   ],
+   "mistakes": [
+    "یکی دانستن وزن یک سهم با سهم آن از ریسک شاخص.",
+    "تفسیر افزایش همبستگی در اوج ترس به‌عنوان سرایت واقعی.",
+    "استفاده از تجزیهٔ واریانس حساس به ترتیب متغیرها بدون آزمون ترتیب‌های دیگر.",
+    "نادیده گرفتن تغییر ترکیب شاخص پس از بازسازی سالانه."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "سهمی از واریانس خطای پیش‌بینی نوسان یک دارایی که از شوک‌های دارایی‌های دیگر می‌آید."
+    ],
+    [
+     "Component Contribution",
+     "حاصل‌ضرب وزن در بتای یک جزء؛ سهم آن از واریانس کل سبد یا شاخص."
+    ],
+    [
+     "Granular Hypothesis",
+     "فرضیه‌ای که شوک‌های خاص شرکت‌های بسیار بزرگ را منبع بخشی از نوسان کل می‌داند."
+    ],
+    [
+     "Dynamic Conditional Correlation",
+     "مدلی که همبستگی میان دارایی‌ها را در هر دوره بر پایهٔ نوسان شرطی به‌روز می‌کند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27897.92 on 2026-12-21; change over 1 day: 0.26%; change over 1 week: 7.5%; change over 1 month: 5.21%; change over 1 year: 11.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 141.44 on 2026-12-21; change over 1 day: 0.16%; change over 1 week: 14.42%; change over 1 month: -3.11%; change over 1 year: -18.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Microsoft — Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Microsoft (USD), source Microsoft · Yahoo Finance: daily close 458.76 on 2026-12-21; change over 1 day: 1.46%; change over 1 week: 7.14%; change over 1 month: -7.93%; change over 1 year: -5.21%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "web",
+   "title": "Nasdaq 100 Companies by Weight",
+   "url": "https://www.slickcharts.com/nasdaq100",
+   "publisher": "Slickcharts",
+   "date": "2026-12-23",
+   "excerpt": "1 Apple Inc. AAPL 12.17%; 2 Microsoft Corp MSFT 8.36%; 3 Nvidia Corp NVDA 7.94%; 4 Amazon.Com Inc AMZN 7.24%; 5 Space Exploration Technologies Corp. Class A SPCX 5.01%; 6 Meta Platforms, Inc. Class A META 4.59%; 7 Broadcom Inc. AVGO 4.55%; 8 Anthropic, PBC Class A ANT 4.52%; 9 Alphabet Inc. Class A GOOGL 4.49%; 10 Alphabet Inc. Class C GOOG 4.20%; 11 Tesla, Inc. TSLA 3.80%; 12 Walmart Inc. WMT 2.39% ... 101 symbols because some companies have two share classes.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "Nasdaq-100 Index Methodology",
+   "url": "https://indexes.nasdaqomx.com/docs/methodology_NDX.pdf",
+   "publisher": "Nasdaq, Inc.",
+   "date": "2026",
+   "excerpt": "If any company's initial weight exceeds 24% ... no company's weight exceeds 20% ... Any resulting weights exceeding 4.5% are added together ... their sum is 48% or greater ... adjusted down to 40% ... the process is repeated until the weights satisfy both constraints. ... No company's weight may exceed 24%. The aggregate weight of the companies whose weights exceed 4.5% may not exceed 48%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Micron revenue grows 366% to $63.6B and guides to $68B, shares fall after hours",
+   "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/",
+   "publisher": "Stock Analysis",
+   "date": "2026-12-17",
+   "excerpt": "Thursday, December 17, 2026; quarter ended December 3, 2026 (fiscal Q1 FY2027). Revenue: $63.61B actual vs. $62.16B expected (S&P Global Market Intelligence). Revenue rose 366% from $13.64B a year earlier. Adjusted EPS of $39.93 vs. $38.44 expected, a beat of $1.49. Guidance (fiscal Q2): Revenue $68.0B, plus or minus $1.5B, vs. $67.38B expected; Adjusted EPS: $43.50, plus or minus $1.00, vs. $42.25 expected. Micron shares fell 4.3% in after-hours trading, after closing 7.6% higher in the regular session.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "US semiconductor shares decline as Micron revenue outlook overshadows first-quarter earnings beat",
+   "url": "https://finviz.com/news/435149/us-semiconductor-shares-decline-as-micron-revenue-outlook-overshadows-first-quarter-earnings-beat",
+   "publisher": "Finviz",
+   "date": "2026-12-18",
+   "excerpt": "For fiscal Q2, Micron expects revenue of approximately $68 billion and earnings per share of $43.15 ... above analyst estimates ... but the guidance fell short of some higher market expectations. Micron, SanDisk, and SK hynix declined more than 5% ahead of the market opening. Intel, Marvell, and AMD recorded declines of between 2% and 3%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "US Margin Debt Drops $119 Billion, Topping 2008, as Hedge Funds Flee AI Stocks",
+   "url": "https://beincrypto.com/us-margin-debt-drop-tops-2008/",
+   "publisher": "BeInCrypto",
+   "date": "2026-12-14",
+   "excerpt": "Americans borrowed a record $1.50 trillion from their brokers this year to buy stocks. In two months, that debt shrank by $119.3 billion ... This time, about 8% is gone, and hedge funds have already turned against tech stocks. November alone wiped out $87.6 billion, the largest one-month dollar drop in FINRA's records. ... The decline edges past the $118 billion slide in late 2008, FINRA data shows. ... Investors cut margin balances by $87.6 billion in November to $1.36 trillion, per FINRA data going back to 1997 ... the PHLX Semiconductor Index fell 17.1% ... November's $1.36 trillion balance is still higher than any month on record before May 2026.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "VIX Today: What Wall Street's Fear Gauge Is Telling Investors This Morning",
+   "url": "https://247wallst.com/investing/2026/12/11/vix-today-what-wall-streets-fear-gauge-is-telling-investors-this-morning/",
+   "publisher": "24/7 Wall St.",
+   "date": "2026-12-11",
+   "excerpt": "closed at about 26 on December 10, up 26.5% from the prior session, as fears about AI funding hit tech stocks. ... The recent peak was almost 36 on November 20. ... The 5.5-point jump pushed the VIX into the 25 to 30 zone, which historically signals high fear. ... Thursday's close ranks in the 93.8 percentile of the past year, well above the 12-month average of about 18.5.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Measuring Financial Asset Return and Volatility Spillovers, with Application to Global Equity Markets",
+   "url": "https://ideas.repec.org/a/wly/econjl/v119y2009i534p158-171.html",
+   "publisher": "Royal Economic Society / Wiley",
+   "date": "2009-01-01",
+   "excerpt": "[Abstract summary as read on the page: a simple measure of interdependence of asset returns and/or volatilities, with separate return and volatility spillover measures, applied to 19 global equity markets from the early 1990s onward.] ... return spillovers display a gently increasing trend but no bursts ... volatility spillovers display no trend but clear bursts.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Better to give than to receive: Predictive directional measurement of volatility spillovers",
+   "url": "https://econpapers.repec.org/RePEc:eee:intfor:v:28:y:2012:i:1:p:57-66",
+   "publisher": "Elsevier",
+   "date": "2012-01-01",
+   "excerpt": "generalized vector autoregressive framework in which forecast-error variance decompositions are invariant to the variable ordering ... measures of both the total and directional volatility spillovers ... daily volatility spillovers across US stock, bond, foreign exchange and commodities markets, from January 1999 to January 2010.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "No Contagion, Only Interdependence: Measuring Stock Market Comovements",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:57:y:2002:i:5:p:2223-2261",
+   "publisher": "Wiley / American Finance Association",
+   "date": "2002-10-01",
+   "excerpt": "Heteroskedasticity biases tests for contagion based on correlation coefficients. ... there was virtually no increase in unconditional correlation coefficients (i.e., no contagion) ... which we call interdependence.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Dynamic Conditional Correlation: A Simple Class of Multivariate Generalized Autoregressive Conditional Heteroskedasticity Models",
+   "url": "https://ideas.repec.org/a/bes/jnlbes/v20y2002i3p339-50.html",
+   "publisher": "American Statistical Association",
+   "date": "2002-07-01",
+   "excerpt": "A new class of multivariate models called dynamic conditional correlation models is proposed. These have the flexibility of univariate GARCH models coupled with parsimonious parametric models for the correlations. They are not linear but can often be estimated very simply with univariate or two-step methods.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "The Granular Origins of Aggregate Fluctuations",
+   "url": "https://econometricsociety.org/publications/econometrica/2011/05/01/granular-origins-aggregate-fluctuations",
+   "publisher": "The Econometric Society",
+   "date": "2011-05-01",
+   "excerpt": "This paper proposes that idiosyncratic firm‐level shocks can explain an important part of aggregate movements ... arguing that individual firm shocks average out in the aggregate. I show that this argument breaks down if the distribution of firm sizes is fat‐tailed, as documented empirically. The idiosyncratic movements of the largest 100 firms in the United States appear to explain about one‐third of variations in output growth.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 15
+  }
+ ],
+ "words": 1115,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 106,
+ "queue_by": "omid",
+ "publish_at": "2027-02-01T00:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "NDX",
+    "name": "Nasdaq 100",
+    "unit": "pts",
+    "source": "Nasdaq 100 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ENDX/",
+    "pts": [
+     [
+      "2026-06-24",
+      29220.06
+     ],
+     [
+      "2026-06-25",
+      29440.32
+     ],
+     [
+      "2026-06-26",
+      29118.24
+     ],
+     [
+      "2026-06-29",
+      29774.75
+     ],
+     [
+      "2026-06-30",
+      30276.35
+     ],
+     [
+      "2026-07-01",
+      29809.13
+     ],
+     [
+      "2026-07-02",
+      29329.21
+     ],
+     [
+      "2026-07-06",
+      29697.87
+     ],
+     [
+      "2026-07-07",
+      29173.02
+     ],
+     [
+      "2026-07-08",
+      29252.56
+     ],
+     [
+      "2026-07-09",
+      29727.1
+     ],
+     [
+      "2026-07-10",
+      29825.11
+     ],
+     [
+      "2026-07-13",
+      29264.1
+     ],
+     [
+      "2026-07-14",
+      29586.29
+     ],
+     [
+      "2026-07-15",
+      29502.6
+     ],
+     [
+      "2026-07-16",
+      29025.77
+     ],
+     [
+      "2026-07-17",
+      28592.66
+     ],
+     [
+      "2026-07-20",
+      28604.23
+     ],
+     [
+      "2026-07-21",
+      29155.18
+     ],
+     [
+      "2026-07-22",
+      28998.1
+     ],
+     [
+      "2026-07-23",
+      28454.81
+     ],
+     [
+      "2026-07-24",
+      28128.34
+     ],
+     [
+      "2026-07-27",
+      28039.21
+     ],
+     [
+      "2026-07-28",
+      27763.13
+     ],
+     [
+      "2026-07-29",
+      27192.31
+     ],
+     [
+      "2026-07-30",
+      28106.35
+     ],
+     [
+      "2026-07-31",
+      28274.2
+     ],
+     [
+      "2026-08-03",
+      28776.8
+     ],
+     [
+      "2026-08-04",
+      29733.16
+     ],
+     [
+      "2026-08-05",
+      29487.79
+     ],
+     [
+      "2026-08-06",
+      29373.33
+     ],
+     [
+      "2026-08-07",
+      29722.3
+     ],
+     [
+      "2026-08-10",
+      29621.8
+     ],
+     [
+      "2026-08-11",
+      29525.48
+     ],
+     [
+      "2026-08-12",
+      29742.6
+     ],
+     [
+      "2026-08-13",
+      30084.5
+     ],
+     [
+      "2026-08-14",
+      30046.14
+     ],
+     [
+      "2026-08-17",
+      29995.38
+     ],
+     [
+      "2026-08-18",
+      29490.96
+     ],
+     [
+      "2026-08-19",
+      29426.02
+     ],
+     [
+      "2026-08-20",
+      29213.16
+     ],
+     [
+      "2026-08-21",
+      29308.86
+     ],
+     [
+      "2026-08-24",
+      29023.18
+     ],
+     [
+      "2026-08-25",
+      29209.23
+     ],
+     [
+      "2026-08-26",
+      29224.52
+     ],
+     [
+      "2026-08-27",
+      29641.56
+     ],
+     [
+      "2026-08-28",
+      29433.43
+     ],
+     [
+      "2026-08-31",
+      29456.97
+     ],
+     [
+      "2026-09-01",
+      29077.22
+     ],
+     [
+      "2026-09-02",
+      29143.33
+     ],
+     [
+      "2026-09-03",
+      29482.32
+     ],
+     [
+      "2026-09-04",
+      29544.15
+     ],
+     [
+      "2026-09-08",
+      29507.7
+     ],
+     [
+      "2026-09-09",
+      29421.55
+     ],
+     [
+      "2026-09-10",
+      29103.51
+     ],
+     [
+      "2026-09-11",
+      29368.44
+     ],
+     [
+      "2026-09-14",
+      29127.16
+     ],
+     [
+      "2026-09-15",
+      28937.84
+     ],
+     [
+      "2026-09-16",
+      28945.06
+     ],
+     [
+      "2026-09-17",
+      29446.98
+     ],
+     [
+      "2026-09-18",
+      29644.17
+     ],
+     [
+      "2026-09-21",
+      30482.35
+     ],
+     [
+      "2026-09-22",
+      30732.4
+     ],
+     [
+      "2026-09-23",
+      30470.29
+     ],
+     [
+      "2026-09-24",
+      30478.86
+     ],
+     [
+      "2026-09-25",
+      30608.13
+     ],
+     [
+      "2026-09-28",
+      30276.81
+     ],
+     [
+      "2026-09-29",
+      30339.33
+     ],
+     [
+      "2026-09-30",
+      30408.5
+     ],
+     [
+      "2026-10-01",
+      30501.56
+     ],
+     [
+      "2026-10-02",
+      30807.93
+     ],
+     [
+      "2026-10-05",
+      31076.44
+     ],
+     [
+      "2026-10-06",
+      31224.47
+     ],
+     [
+      "2026-10-07",
+      31160.08
+     ],
+     [
+      "2026-10-08",
+      30725.81
+     ],
+     [
+      "2026-10-09",
+      30883.15
+     ],
+     [
+      "2026-10-12",
+      30664.7
+     ],
+     [
+      "2026-10-13",
+      30569.48
+     ],
+     [
+      "2026-10-14",
+      29950.82
+     ],
+     [
+      "2026-10-15",
+      29935.6
+     ],
+     [
+      "2026-10-16",
+      29187.55
+     ],
+     [
+      "2026-10-19",
+      29529.35
+     ],
+     [
+      "2026-10-20",
+      29490.28
+     ],
+     [
+      "2026-10-21",
+      29822.52
+     ],
+     [
+      "2026-10-22",
+      28958.69
+     ],
+     [
+      "2026-10-23",
+      28957.53
+     ],
+     [
+      "2026-10-26",
+      29273.4
+     ],
+     [
+      "2026-10-27",
+      29651.44
+     ],
+     [
+      "2026-10-28",
+      29813.16
+     ],
+     [
+      "2026-10-29",
+      29402.51
+     ],
+     [
+      "2026-10-30",
+      28384.85
+     ],
+     [
+      "2026-11-02",
+      27989.82
+     ],
+     [
+      "2026-11-03",
+      28180.26
+     ],
+     [
+      "2026-11-04",
+      28437.17
+     ],
+     [
+      "2026-11-05",
+      26629.81
+     ],
+     [
+      "2026-11-06",
+      26989.99
+     ],
+     [
+      "2026-11-09",
+      27907.63
+     ],
+     [
+      "2026-11-10",
+      27740.79
+     ],
+     [
+      "2026-11-11",
+      28374.25
+     ],
+     [
+      "2026-11-12",
+      28289.19
+     ],
+     [
+      "2026-11-13",
+      27943.74
+     ],
+     [
+      "2026-11-16",
+      27197.15
+     ],
+     [
+      "2026-11-17",
+      27001.78
+     ],
+     [
+      "2026-11-18",
+      27116.26
+     ],
+     [
+      "2026-11-19",
+      26517.05
+     ],
+     [
+      "2026-11-20",
+      25028.98
+     ],
+     [
+      "2026-11-23",
+      26746.1
+     ],
+     [
+      "2026-11-24",
+      26214.17
+     ],
+     [
+      "2026-11-25",
+      26046.9
+     ],
+     [
+      "2026-11-27",
+      26726.39
+     ],
+     [
+      "2026-11-30",
+      27065.43
+     ],
+     [
+      "2026-12-01",
+      27523.77
+     ],
+     [
+      "2026-12-02",
+      27367.56
+     ],
+     [
+      "2026-12-03",
+      27610.99
+     ],
+     [
+      "2026-12-04",
+      26895.39
+     ],
+     [
+      "2026-12-07",
+      26454.18
+     ],
+     [
+      "2026-12-08",
+      26691.38
+     ],
+     [
+      "2026-12-09",
+      26852.44
+     ],
+     [
+      "2026-12-10",
+      25980.12
+     ],
+     [
+      "2026-12-11",
+      26312.85
+     ],
+     [
+      "2026-12-14",
+      25951.63
+     ],
+     [
+      "2026-12-15",
+      25728.48
+     ],
+     [
+      "2026-12-16",
+      26252.68
+     ],
+     [
+      "2026-12-17",
+      27406.29
+     ],
+     [
+      "2026-12-18",
+      27826.76
+     ],
+     [
+      "2026-12-21",
+      27897.92
+     ]
+    ]
+   },
+   {
+    "id": "NVDA",
+    "name": "Nvidia",
+    "unit": "USD",
+    "source": "Nvidia · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/NVDA/",
+    "pts": [
+     [
+      "2026-06-24",
+      199.0
+     ],
+     [
+      "2026-06-25",
+      195.74
+     ],
+     [
+      "2026-06-26",
+      192.53
+     ],
+     [
+      "2026-06-29",
+      194.97
+     ],
+     [
+      "2026-06-30",
+      200.09
+     ],
+     [
+      "2026-07-01",
+      197.58
+     ],
+     [
+      "2026-07-02",
+      194.83
+     ],
+     [
+      "2026-07-06",
+      195.55
+     ],
+     [
+      "2026-07-07",
+      196.93
+     ],
+     [
+      "2026-07-08",
+      204.12
+     ],
+     [
+      "2026-07-09",
+      202.78
+     ],
+     [
+      "2026-07-10",
+      210.96
+     ],
+     [
+      "2026-07-13",
+      203.53
+     ],
+     [
+      "2026-07-14",
+      211.8
+     ],
+     [
+      "2026-07-15",
+      212.5
+     ],
+     [
+      "2026-07-16",
+      207.4
+     ],
+     [
+      "2026-07-17",
+      202.81
+     ],
+     [
+      "2026-07-20",
+      203.28
+     ],
+     [
+      "2026-07-21",
+      207.29
+     ],
+     [
+      "2026-07-22",
+      212.06
+     ],
+     [
+      "2026-07-23",
+      208.76
+     ],
+     [
+      "2026-07-24",
+      206.84
+     ],
+     [
+      "2026-07-27",
+      196.51
+     ],
+     [
+      "2026-07-28",
+      197.01
+     ],
+     [
+      "2026-07-29",
+      190.01
+     ],
+     [
+      "2026-07-30",
+      195.04
+     ],
+     [
+      "2026-07-31",
+      200.75
+     ],
+     [
+      "2026-08-03",
+      206.64
+     ],
+     [
+      "2026-08-04",
+      211.94
+     ],
+     [
+      "2026-08-05",
+      219.22
+     ],
+     [
+      "2026-08-06",
+      218.99
+     ],
+     [
+      "2026-08-07",
+      223.96
+     ],
+     [
+      "2026-08-10",
+      217.55
+     ],
+     [
+      "2026-08-11",
+      217.5
+     ],
+     [
+      "2026-08-12",
+      224.09
+     ],
+     [
+      "2026-08-13",
+      225.3
+     ],
+     [
+      "2026-08-14",
+      225.16
+     ],
+     [
+      "2026-08-17",
+      225.01
+     ],
+     [
+      "2026-08-18",
+      219.74
+     ],
+     [
+      "2026-08-19",
+      217.56
+     ],
+     [
+      "2026-08-20",
+      216.85
+     ],
+     [
+      "2026-08-21",
+      214.72
+     ],
+     [
+      "2026-08-24",
+      208.48
+     ],
+     [
+      "2026-08-25",
+      213.05
+     ],
+     [
+      "2026-08-26",
+      209.66
+     ],
+     [
+      "2026-08-27",
+      227.98
+     ],
+     [
+      "2026-08-28",
+      217.55
+     ],
+     [
+      "2026-08-31",
+      220.78
+     ],
+     [
+      "2026-09-01",
+      217.44
+     ],
+     [
+      "2026-09-02",
+      224.41
+     ],
+     [
+      "2026-09-03",
+      228.45
+     ],
+     [
+      "2026-09-04",
+      230.36
+     ],
+     [
+      "2026-09-08",
+      225.73
+     ],
+     [
+      "2026-09-09",
+      223.67
+     ],
+     [
+      "2026-09-10",
+      218.36
+     ],
+     [
+      "2026-09-11",
+      218.29
+     ],
+     [
+      "2026-09-14",
+      210.96
+     ],
+     [
+      "2026-09-15",
+      212.17
+     ],
+     [
+      "2026-09-16",
+      213.9
+     ],
+     [
+      "2026-09-17",
+      219.34
+     ],
+     [
+      "2026-09-18",
+      222.27
+     ],
+     [
+      "2026-09-21",
+      227.38
+     ],
+     [
+      "2026-09-22",
+      228.87
+     ],
+     [
+      "2026-09-23",
+      225.51
+     ],
+     [
+      "2026-09-24",
+      224.58
+     ],
+     [
+      "2026-09-25",
+      225.07
+     ],
+     [
+      "2026-09-28",
+      228.86
+     ],
+     [
+      "2026-09-29",
+      227.21
+     ],
+     [
+      "2026-09-30",
+      228.38
+     ],
+     [
+      "2026-10-01",
+      230.86
+     ],
+     [
+      "2026-10-02",
+      233.95
+     ],
+     [
+      "2026-10-05",
+      238.9
+     ],
+     [
+      "2026-10-06",
+      239.24
+     ],
+     [
+      "2026-10-07",
+      237.47
+     ],
+     [
+      "2026-10-08",
+      230.48
+     ],
+     [
+      "2026-10-09",
+      229.28
+     ],
+     [
+      "2026-10-12",
+      226.32
+     ],
+     [
+      "2026-10-13",
+      228.52
+     ],
+     [
+      "2026-10-14",
+      221.3
+     ],
+     [
+      "2026-10-15",
+      217.23
+     ],
+     [
+      "2026-10-16",
+      214.13
+     ],
+     [
+      "2026-10-19",
+      217.09
+     ],
+     [
+      "2026-10-20",
+      216.47
+     ],
+     [
+      "2026-10-21",
+      221.97
+     ],
+     [
+      "2026-10-22",
+      212.21
+     ],
+     [
+      "2026-10-23",
+      210.96
+     ],
+     [
+      "2026-10-26",
+      216.0
+     ],
+     [
+      "2026-10-27",
+      217.94
+     ],
+     [
+      "2026-10-28",
+      215.38
+     ],
+     [
+      "2026-10-29",
+      213.66
+     ],
+     [
+      "2026-10-30",
+      204.64
+     ],
+     [
+      "2026-11-02",
+      202.06
+     ],
+     [
+      "2026-11-03",
+      206.69
+     ],
+     [
+      "2026-11-04",
+      200.13
+     ],
+     [
+      "2026-11-05",
+      181.6
+     ],
+     [
+      "2026-11-06",
+      186.64
+     ],
+     [
+      "2026-11-09",
+      178.67
+     ],
+     [
+      "2026-11-10",
+      168.89
+     ],
+     [
+      "2026-11-11",
+      173.73
+     ],
+     [
+      "2026-11-12",
+      166.19
+     ],
+     [
+      "2026-11-13",
+      162.85
+     ],
+     [
+      "2026-11-16",
+      156.14
+     ],
+     [
+      "2026-11-17",
+      155.46
+     ],
+     [
+      "2026-11-18",
+      150.96
+     ],
+     [
+      "2026-11-19",
+      145.98
+     ],
+     [
+      "2026-11-20",
+      125.53
+     ],
+     [
+      "2026-11-23",
+      165.05
+     ],
+     [
+      "2026-11-24",
+      155.38
+     ],
+     [
+      "2026-11-25",
+      149.3
+     ],
+     [
+      "2026-11-27",
+      150.49
+     ],
+     [
+      "2026-11-30",
+      152.55
+     ],
+     [
+      "2026-12-01",
+      156.67
+     ],
+     [
+      "2026-12-02",
+      151.72
+     ],
+     [
+      "2026-12-03",
+      150.57
+     ],
+     [
+      "2026-12-04",
+      138.81
+     ],
+     [
+      "2026-12-07",
+      130.87
+     ],
+     [
+      "2026-12-08",
+      129.86
+     ],
+     [
+      "2026-12-09",
+      132.82
+     ],
+     [
+      "2026-12-10",
+      125.57
+     ],
+     [
+      "2026-12-11",
+      127.53
+     ],
+     [
+      "2026-12-14",
+      123.62
+     ],
+     [
+      "2026-12-15",
+      119.22
+     ],
+     [
+      "2026-12-16",
+      123.28
+     ],
+     [
+      "2026-12-17",
+      137.77
+     ],
+     [
+      "2026-12-18",
+      141.22
+     ],
+     [
+      "2026-12-21",
+      141.44
+     ]
+    ]
+   },
+   {
+    "id": "MSFT",
+    "name": "Microsoft",
+    "unit": "USD",
+    "source": "Microsoft · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/MSFT/",
+    "pts": [
+     [
+      "2026-06-24",
+      365.46
+     ],
+     [
+      "2026-06-25",
+      352.83
+     ],
+     [
+      "2026-06-26",
+      372.97
+     ],
+     [
+      "2026-06-29",
+      368.57
+     ],
+     [
+      "2026-06-30",
+      373.02
+     ],
+     [
+      "2026-07-01",
+      384.28
+     ],
+     [
+      "2026-07-02",
+      390.49
+     ],
+     [
+      "2026-07-06",
+      386.74
+     ],
+     [
+      "2026-07-07",
+      388.84
+     ],
+     [
+      "2026-07-08",
+      383.34
+     ],
+     [
+      "2026-07-09",
+      384.36
+     ],
+     [
+      "2026-07-10",
+      385.1
+     ],
+     [
+      "2026-07-13",
+      390.99
+     ],
+     [
+      "2026-07-14",
+      384.93
+     ],
+     [
+      "2026-07-15",
+      395.63
+     ],
+     [
+      "2026-07-16",
+      401.1
+     ],
+     [
+      "2026-07-17",
+      393.82
+     ],
+     [
+      "2026-07-20",
+      402.29
+     ],
+     [
+      "2026-07-21",
+      397.75
+     ],
+     [
+      "2026-07-22",
+      390.34
+     ],
+     [
+      "2026-07-23",
+      381.58
+     ],
+     [
+      "2026-07-24",
+      381.7
+     ],
+     [
+      "2026-07-27",
+      389.1
+     ],
+     [
+      "2026-07-28",
+      393.35
+     ],
+     [
+      "2026-07-29",
+      390.54
+     ],
+     [
+      "2026-07-30",
+      451.1
+     ],
+     [
+      "2026-07-31",
+      464.72
+     ],
+     [
+      "2026-08-03",
+      487.65
+     ],
+     [
+      "2026-08-04",
+      492.81
+     ],
+     [
+      "2026-08-05",
+      487.46
+     ],
+     [
+      "2026-08-06",
+      499.86
+     ],
+     [
+      "2026-08-07",
+      499.99
+     ],
+     [
+      "2026-08-10",
+      506.06
+     ],
+     [
+      "2026-08-11",
+      503.81
+     ],
+     [
+      "2026-08-12",
+      492.43
+     ],
+     [
+      "2026-08-13",
+      496.88
+     ],
+     [
+      "2026-08-14",
+      495.4
+     ],
+     [
+      "2026-08-17",
+      480.35
+     ],
+     [
+      "2026-08-18",
+      481.63
+     ],
+     [
+      "2026-08-19",
+      484.31
+     ],
+     [
+      "2026-08-20",
+      481.15
+     ],
+     [
+      "2026-08-21",
+      483.24
+     ],
+     [
+      "2026-08-24",
+      487.31
+     ],
+     [
+      "2026-08-25",
+      491.71
+     ],
+     [
+      "2026-08-26",
+      496.37
+     ],
+     [
+      "2026-08-27",
+      505.06
+     ],
+     [
+      "2026-08-28",
+      513.53
+     ],
+     [
+      "2026-08-31",
+      507.29
+     ],
+     [
+      "2026-09-01",
+      501.02
+     ],
+     [
+      "2026-09-02",
+      496.82
+     ],
+     [
+      "2026-09-03",
+      510.12
+     ],
+     [
+      "2026-09-04",
+      499.7
+     ],
+     [
+      "2026-09-08",
+      493.95
+     ],
+     [
+      "2026-09-09",
+      491.65
+     ],
+     [
+      "2026-09-10",
+      492.44
+     ],
+     [
+      "2026-09-11",
+      495.63
+     ],
+     [
+      "2026-09-14",
+      505.41
+     ],
+     [
+      "2026-09-15",
+      497.12
+     ],
+     [
+      "2026-09-16",
+      490.3
+     ],
+     [
+      "2026-09-17",
+      497.75
+     ],
+     [
+      "2026-09-18",
+      493.78
+     ],
+     [
+      "2026-09-21",
+      501.61
+     ],
+     [
+      "2026-09-22",
+      498.0
+     ],
+     [
+      "2026-09-23",
+      500.59
+     ],
+     [
+      "2026-09-24",
+      497.93
+     ],
+     [
+      "2026-09-25",
+      516.17
+     ],
+     [
+      "2026-09-28",
+      509.22
+     ],
+     [
+      "2026-09-29",
+      508.96
+     ],
+     [
+      "2026-09-30",
+      512.9
+     ],
+     [
+      "2026-10-01",
+      512.8
+     ],
+     [
+      "2026-10-02",
+      517.53
+     ],
+     [
+      "2026-10-05",
+      525.18
+     ],
+     [
+      "2026-10-06",
+      529.3
+     ],
+     [
+      "2026-10-07",
+      529.76
+     ],
+     [
+      "2026-10-08",
+      522.61
+     ],
+     [
+      "2026-10-09",
+      535.07
+     ],
+     [
+      "2026-10-12",
+      541.15
+     ],
+     [
+      "2026-10-13",
+      543.45
+     ],
+     [
+      "2026-10-14",
+      533.69
+     ],
+     [
+      "2026-10-15",
+      539.44
+     ],
+     [
+      "2026-10-16",
+      529.05
+     ],
+     [
+      "2026-10-19",
+      533.52
+     ],
+     [
+      "2026-10-20",
+      531.87
+     ],
+     [
+      "2026-10-21",
+      532.95
+     ],
+     [
+      "2026-10-22",
+      521.08
+     ],
+     [
+      "2026-10-23",
+      524.51
+     ],
+     [
+      "2026-10-26",
+      532.6
+     ],
+     [
+      "2026-10-27",
+      531.33
+     ],
+     [
+      "2026-10-28",
+      531.01
+     ],
+     [
+      "2026-10-29",
+      530.14
+     ],
+     [
+      "2026-10-30",
+      521.91
+     ],
+     [
+      "2026-11-02",
+      507.12
+     ],
+     [
+      "2026-11-03",
+      520.99
+     ],
+     [
+      "2026-11-04",
+      555.8
+     ],
+     [
+      "2026-11-05",
+      535.93
+     ],
+     [
+      "2026-11-06",
+      530.61
+     ],
+     [
+      "2026-11-09",
+      545.18
+     ],
+     [
+      "2026-11-10",
+      533.16
+     ],
+     [
+      "2026-11-11",
+      521.13
+     ],
+     [
+      "2026-11-12",
+      523.0
+     ],
+     [
+      "2026-11-13",
+      523.88
+     ],
+     [
+      "2026-11-16",
+      517.99
+     ],
+     [
+      "2026-11-17",
+      506.24
+     ],
+     [
+      "2026-11-18",
+      508.29
+     ],
+     [
+      "2026-11-19",
+      498.3
+     ],
+     [
+      "2026-11-20",
+      484.52
+     ],
+     [
+      "2026-11-23",
+      492.5
+     ],
+     [
+      "2026-11-24",
+      496.13
+     ],
+     [
+      "2026-11-25",
+      489.93
+     ],
+     [
+      "2026-11-27",
+      492.85
+     ],
+     [
+      "2026-11-30",
+      487.2
+     ],
+     [
+      "2026-12-01",
+      475.46
+     ],
+     [
+      "2026-12-02",
+      476.54
+     ],
+     [
+      "2026-12-03",
+      467.11
+     ],
+     [
+      "2026-12-04",
+      450.0
+     ],
+     [
+      "2026-12-07",
+      458.57
+     ],
+     [
+      "2026-12-08",
+      476.88
+     ],
+     [
+      "2026-12-09",
+      457.89
+     ],
+     [
+      "2026-12-10",
+      441.6
+     ],
+     [
+      "2026-12-11",
+      439.91
+     ],
+     [
+      "2026-12-14",
+      428.19
+     ],
+     [
+      "2026-12-15",
+      422.28
+     ],
+     [
+      "2026-12-16",
+      422.29
+     ],
+     [
+      "2026-12-17",
+      439.2
+     ],
+     [
+      "2026-12-18",
+      452.15
+     ],
+     [
+      "2026-12-21",
+      458.76
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1579 @@
+{
+ "slug": "a0519-profitability-of-technical-rules-in-forex-reviewing-menkhoff-and",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:22:02+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "EURUSD",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.069,
+   "chg_1d": -0.16,
+   "chg_1w": -0.4,
+   "chg_1m": -2.28,
+   "chg_1y": -9.14,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [],
+    [
+     5
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     6
+    ],
+    [
+     7,
+     8,
+     9,
+     10
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     9
+    ],
+    [
+     6
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     6
+    ],
+    [
+     9
+    ],
+    [
+     1,
+     8
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     4
+    ],
+    [
+     9
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    6
+   ],
+   [
+    9
+   ],
+   [
+    6
+   ],
+   [
+    7
+   ],
+   [
+    9
+   ]
+  ],
+  "mistakes": [
+   [
+    6
+   ],
+   [
+    9
+   ],
+   [
+    4
+   ],
+   [
+    7
+   ]
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    9
+   ],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "1.069 ÷ (1 + -2.28 ÷ 100)",
+      "result": "1.0939",
+      "given": {}
+     },
+     {
+      "expr": "1.069 ÷ (1 + -9.14 ÷ 100)",
+      "result": "1.1765",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1.1765 - 1.069",
+      "result": "0.1075",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "20 × 0.02",
+      "result": "0.4",
+      "given": {
+       "hypothetical round trips per year": 20,
+       "hypothetical cost per round trip (%)": 0.02
+      }
+     },
+     {
+      "expr": "5 - 0.4",
+      "result": "4.6",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1 - 5 ÷ 100",
+      "result": "0.95",
+      "given": {}
+     },
+     {
+      "expr": "1 - 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95 × 0.95",
+      "result": "0.7365",
+      "given": {}
+     },
+     {
+      "expr": "0.7365 × 100",
+      "result": "73.65",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1.07 - 1.069",
+      "result": "0.001",
+      "given": {
+       "nearest round level (hypothetical)": 1.07
+      }
+     },
+     {
+      "expr": "0.001 × 10000",
+      "result": "10",
+      "given": {
+       "pips per 1.0 for EUR/USD": 10000
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "سودآوری قواعد تکنیکال در فارکس: مرور شواهد Menkhoff و Taylor درباره میانگین‌های متحرک",
+   "dek": "درک کنید که مرور Menkhoff و Taylor دربارهٔ تحلیل تکنیکال در بازار ارز چه می‌گوید: چرا تقریباً همهٔ معامله‌گران حرفه‌ای ارز از آن استفاده می‌کنند، سود قواعد میانگین متحرک چگونه در طول دهه‌ها کاهش یافت و چگونه می‌توان سود ناخالص یک قاعده را پس از هزینه و تورش جست‌وجوی داده سنجید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: یورو در کف سالانه و دلار پرقدرت",
+     "t": [
+      "قرارداد آتی یورو (Euro FX) در 10 دسامبر تا 1.0750 پایین آمد و در 1.0755 تسویه شد؛ پایین‌ترین سطح از مارس 2025. یورو از اوایل نوامبر حدود 4.5 درصد افت کرده و شاخص نوسان ضمنی CVOL هم‌زمان بالا رفته است.",
+      "طبق داده‌های سایت، EUR/USD در 2026-12-22 روی 1.069 بسته شد؛ با تغییر یک‌ماههٔ -2.28 درصد و یک‌سالهٔ -9.14 درصد. شاخص دلار (DXY) نیز در یک سال 7.85 درصد رشد کرده است.",
+      "بازار برای 27 ژانویه 80 درصد احتمال افزایش 25 واحد پایه‌ای نرخ بهرهٔ فدرال رزرو را قیمت‌گذاری کرده است. در چنین روندهای پایداری، این پرسش قدیمی دوباره مطرح می‌شود: آیا قواعد ساده‌ای مثل میانگین متحرک در فارکس واقعاً سودآورند؟"
+     ]
+    },
+    {
+     "h": "مفهوم: قاعدهٔ میانگین متحرک و منطق روندپیروی",
+     "t": [
+      "قاعدهٔ تقاطع میانگین متحرک (Moving Average Crossover) وقتی قیمت یا میانگین کوتاه‌مدت بالای میانگین بلندمدت باشد پوزیشن خرید و در غیر این صورت پوزیشن فروش می‌گیرد. قاعدهٔ فیلتر (Filter Rule) نیز پس از حرکتی به اندازهٔ درصد معین از آخرین کف یا سقف، وارد روند می‌شود.",
+      "Menkhoff و Taylor (2007) چهار توضیح برای ماندگاری این ابزارها برمی‌شمارند: غیرعقلانی بودن بازار، بهره‌برداری از مداخله‌های بانک‌های مرکزی، پردازش کارای اطلاعات، و حساسیت نرخ ارز به عوامل غیربنیادی؛ و نتیجه می‌گیرند که هرچند هرکدام بخشی از واقعیت است، توضیح آخر محتمل‌ترین است.",
+      "در سطح ریزساختار، تجمع سفارش‌های حد سود روی اعداد رند و تجمع حد ضررها درست پس از آن‌ها می‌تواند توضیح دهد چرا روندها پس از شکست سطوح حمایت و مقاومت شتاب می‌گیرند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: استفادهٔ فراگیر، سود ناپایدار",
+     "t": [
+      "طبق نظرسنجی‌هایی که Menkhoff و Taylor مرور کرده‌اند، حدود 90 درصد یا بیشتر از معامله‌گران حرفه‌ای ارز در افقی از تحلیل تکنیکال استفاده می‌کنند و وزن آن در تصمیم‌ها از حدود 30 درصد تا کمی بیش از 50 درصد است.",
+      "دربارهٔ سودآوری، مرور آن‌ها نشان می‌دهد اجرای پایدار برخی قواعد می‌تواند بازده مازاد مثبت و معنادار بدهد؛ برای نمونه قاعدهٔ میانگین متحرک LeBaron بازدهی بیش از 5 درصد در سال داشته است. اما قواعد میانگین متحرکی که در دههٔ 1970 سودآور بودند، در دههٔ 1990 سود بسیار کمتری داشتند و عملکرد این قواعد در طول زمان بسیار ناپایدار است؛ کاهشی که حتی با لحاظ کاهش هزینه‌های معاملاتی پابرجا می‌ماند.",
+      "Osler نشان داد روندهای نرخ ارز هنگام رسیدن به سطوح تجمع حد ضرر به‌طور غیرعادی سریع‌اند و پاسخ به حد ضرر بزرگ‌تر و ماندگارتر از پاسخ به حد سود است. در مقابل، Sullivan، Timmermann و White با روش Reality Check نشان دادند ارزیابی قواعد تکنیکال بدون کنترل تورش جست‌وجوی داده (Data Snooping) گمراه‌کننده است؛ آزمونی که روی همان 26 قاعدهٔ مطالعهٔ Brock و همکاران و جهان گسترده‌تری از قواعد انجام شد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سنجش یک قاعده پیش از استفاده",
+     "t": [
+      "سود ناخالص را از هزینهٔ رفت‌وبرگشت (اسپرد و کارمزد) و هزینهٔ نگهداری پوزیشن (تفاوت نرخ بهره یا سواپ) جدا کنید.",
+      "تعداد قواعد و پارامترهایی را که آزموده‌اید بشمارید و احتمال کشف دست‌کم یک نتیجهٔ تصادفی معنادار را محاسبه کنید.",
+      "عملکرد را در زیردوره‌های جدا (مثلاً دهه به دهه) بسنجید؛ شواهد نشان می‌دهد سود این قواعد در طول زمان ناپایدار است.",
+      "فاصلهٔ قیمت از اعداد رند را پایش کنید؛ عبور از این سطوح می‌تواند حرکت را به‌دلیل فعال شدن حد ضررها تشدید کند."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: سیگنال روند و بودجهٔ هزینه برای EUR/USD",
+     "t": [
+      "گام 1، بازسازی سطوح گذشته: با بستهٔ 1.069 و تغییر یک‌ماههٔ -2.28 درصد، نرخ یک ماه پیش حدود 1.0939 بوده است؛ با تغییر یک‌سالهٔ -9.14 درصد نیز نرخ یک سال پیش حدود 1.1765 بوده است.",
+      "گام 2، سیگنال روند ساده: چون نرخ فعلی هم زیر سطح یک ماه پیش و هم زیر سطح یک سال پیش است، یک قاعدهٔ روندپیرو مبتنی بر مقایسهٔ قیمت با سطوح گذشته (نسخهٔ ساده‌شدهٔ قاعدهٔ میانگین متحرک) در وضعیت فروش قرار دارد. فاصلهٔ نرخ فعلی تا سطح یک سال پیش 0.1075 است.",
+      "گام 3، اثر هزینه: فرض کنید قاعده‌ای بازده ناخالص 5 درصد در سال (هم‌اندازهٔ عدد LeBaron) دارد، 20 معاملهٔ رفت‌وبرگشت در سال (فرضی) انجام می‌دهد و هر رفت‌وبرگشت 0.02 درصد (فرضی) هزینه دارد. هزینهٔ سالانه 0.4 درصد و بازده خالص 4.6 درصد است.",
+      "گام 4، تورش جست‌وجوی داده: اگر 26 قاعدهٔ مستقل با آستانهٔ معناداری 5 درصد آزموده شوند، احتمال درست‌بودن هر آزمون 0.95 و احتمال آنکه دست‌کم یکی صرفاً به‌طور تصادفی معنادار شود 0.7365 است؛ یعنی حدود 73.65 درصد.",
+      "گام 5، سطح رند: فاصلهٔ نرخ 1.069 تا عدد رند 1.07 (فرضی به‌عنوان نزدیک‌ترین سطح رند) تنها 0.001 یعنی 10 پیپ است؛ طبق یافته‌های Osler، عبور از چنین سطحی می‌تواند با فعال شدن حد ضررها حرکت را سریع‌تر کند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "سود تاریخی قواعد میانگین متحرک در فارکس در طول زمان کاهش یافته است؛ عددی مانند 5 درصد در سال را نباید انتظار آینده دانست.",
+      "مثال بالا از سطوح بازسازی‌شده استفاده می‌کند، نه از یک میانگین متحرک کامل روزانه؛ برای آزمون واقعی به سری کامل قیمت و اسپرد تاریخی نیاز است. در ضمن تفاوت نرخ بهره در دوره‌های افزایش نرخ، هزینهٔ نگهداری پوزیشن را تغییر می‌دهد.",
+      "بهینه‌سازی پارامترها روی همان داده‌ای که برای ارزیابی به کار می‌رود، نتیجهٔ آزمون را بی‌اعتبار می‌کند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "هزینهٔ رفت‌وبرگشت و هزینهٔ نگهداری پوزیشن از بازده ناخالص کسر شده است.",
+    "تعداد کل قواعد و پارامترهای آزموده‌شده ثبت شده است.",
+    "عملکرد قاعده در چند زیردورهٔ جدا بررسی شده است.",
+    "سطوح رند نزدیک قیمت و احتمال تجمع حد ضرر مشخص شده است.",
+    "نتیجه روی دادهٔ خارج از نمونه آزموده شده است."
+   ],
+   "mistakes": [
+    "تعمیم سود قواعد دههٔ 1970 به بازار امروز.",
+    "انتخاب بهترین پارامتر از میان ده‌ها حالت و گزارش آن به‌عنوان نتیجهٔ نهایی.",
+    "نادیده گرفتن سواپ و تفاوت نرخ بهره در پوزیشن‌های چندهفته‌ای.",
+    "قرار دادن حد ضرر دقیقاً پشت عدد رند، جایی که حد ضررها متمرکزند."
+   ],
+   "terms": [
+    [
+     "Moving Average Rule",
+     "قاعدهٔ میانگین متحرک؛ قاعدهٔ روندپیرویی که جهت پوزیشن را با مقایسهٔ قیمت یا میانگین کوتاه‌مدت با میانگین بلندمدت تعیین می‌کند."
+    ],
+    [
+     "Data Snooping",
+     "تورش جست‌وجوی داده؛ معنادار شدن تصادفی یک قاعده به‌دلیل آزمودن قواعد متعدد روی یک مجموعه‌داده."
+    ],
+    [
+     "Stop-loss Cascade",
+     "آبشار حد ضرر؛ تشدید حرکت قیمت هنگامی که فعال شدن پیاپی حد ضررها سفارش‌های بازار جدید ایجاد می‌کند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.069 on 2026-12-22; change over 1 day: -0.16%; change over 1 week: -0.4%; change over 1 month: -2.28%; change over 1 year: -9.14%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Euro FX futures drop to 1.0750 as U.S. dollar strengthens on CPI",
+   "url": "https://www.cmegroup.com/videos/2026/12/10/euro-fx-futures-drop-to-1-0750-as-u-s-dollar-strengthens-on-cpi.html",
+   "publisher": "CME Group",
+   "date": "2026-12-10",
+   "excerpt": "Euro FX futures declined to an intraday low of 1.0750 before settling at 1.0755, marking a new year-to-date low and the lowest level since March 2025. ... The euro has fallen roughly 4.5% since early November ... as a strengthening U.S. dollar gained further momentum following a persistent CPI print ... implied volatility measured by the CME Group CVOL Index moved higher alongside the currency's retreat.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "FX Daily Snapshot – 21 December 2026",
+   "url": "https://mufgresearch.com/fx/fx-daily-snapshot-21-december-2026",
+   "publisher": "MUFG Research",
+   "date": "2026-12-21",
+   "excerpt": "The market is 80% priced for a 25bp rate hike on 27th January ... and then at a little over 50% for another hike in March ... the 10-year yield trading close to the 5.00% level ... while the MoM core PCE is set to moderate from 0.3% to 0.2%, the annual rate is set to remain at 3.3%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "paper",
+   "title": "The Obstinate Passion of Foreign Exchange Professionals: Technical Analysis",
+   "url": "https://econpapers.repec.org/RePEc:aea:jeclit:v:45:y:2007:i:4:p:936-972",
+   "publisher": "American Economic Association",
+   "date": "2007-12-01",
+   "excerpt": "[Abstract: the paper reviews the use of technical analysis in foreign exchange markets and weighs four explanations: market irrationality, exploitation of official interventions, efficient information processing, and sensitivity to nonfundamental influences.] \"While each may have some validity, the latter is the most plausible.\"",
+   "authors": "Lukas Menkhoff, Mark P. Taylor",
+   "venue": "Journal of Economic Literature, Vol. 45, No. 4, pp. 936-972",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "The Obstinate Passion of Foreign Exchange Professionals: Technical Analysis (Warwick Economic Research Papers No. 769)",
+   "url": "https://ageconsearch.umn.edu/record/269739/files/twerp_769.pdf",
+   "publisher": "University of Warwick, Department of Economics",
+   "date": "2006-01-01",
+   "excerpt": "\"Almost all foreign exchange professionals use technical analysis as a tool in decision making at least to some degree.\" [on survey respondents asked whether they used technical analysis at some horizon:] \"around 90% or more did so\" ... the average weight given to technical analysis \"ranges from around 30 percent to a little over 50 percent.\" ... \"applying certain technical trading rules over a sustained period may lead to significant positive excess returns\" ... [LeBaron's moving average rule generated returns] \"of the order of more than 5% per year\" ... \"the application of traditional moving average rules, that was shown to be profitable for the 1970s ... became much less profitable in the 1990s\" ... \"The performance of technical trading rules are highly unstable over time.\" ... \"even after allowing for a reduction in transactions costs over time\" ... \"does not necessarily eliminate the profitability of technical currency analysis\"",
+   "authors": "Lukas Menkhoff, Mark P. Taylor",
+   "venue": "Working paper version of the Journal of Economic Literature article",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Currency Orders and Exchange Rate Dynamics: An Explanation for the Predictive Success of Technical Analysis",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v58y2003i5p1791-1819.html",
+   "publisher": "American Finance Association / Wiley",
+   "date": "2003-10-01",
+   "excerpt": "Take‐profit orders cluster particularly strongly at round numbers ... Stop‐loss orders cluster strongly just beyond round numbers [Abstract, as summarized on the page: the paper uses the first available data on individual currency stop-loss and take-profit orders; the clustering may explain two technical analysis patterns: trends reversing at support and resistance levels, and faster price movement after rates break through those levels.]",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Stop-loss orders and price cascades in currency markets",
+   "url": "https://ideas.repec.org/p/fip/fednsr/150.html",
+   "publisher": "Federal Reserve Bank of New York; Journal of International Money and Finance",
+   "date": "2005-03-01",
+   "excerpt": "Exchange rate trends are unusually rapid when rates reach exchange rate levels at which stop-loss order have been documented to cluster. ... The response to stop-loss orders is larger than the response to take-profit orders ... The response to stop-loss orders lasts longer than the response to take-profit orders. ... Most results are statistically significant for hours, although not for days. ... Together, these results indicate that stop-loss orders propagate trends ... are sometimes triggered in waves, contributing to price cascades.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Data-Snooping, Technical Trading Rule Performance, and the Bootstrap",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:54:y:1999:i:5:p:1647-1691",
+   "publisher": "Wiley / American Finance Association",
+   "date": "1999-10-01",
+   "excerpt": "utilize White's Reality Check bootstrap methodology to evaluate simple technical trading rules while quantifying the data-snooping bias ... expand their universe of 26 trading rules ... apply the rules to 100 years of daily data on the Dow Jones Industrial Average",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Simple Technical Trading Rules and the Stochastic Properties of Stock Returns",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:47:y:1992:i:5:p:1731-64",
+   "publisher": "Wiley / American Finance Association",
+   "date": "1992-12-01",
+   "excerpt": "This paper tests two of the simplest and most popular trading rules--moving average and trading range break--by utilizing the Dow Jones Index from 1897 to 1986. Standard statistical analysis is extended through the use of bootstrap techniques. Overall, their results provide strong support for the technical strategies. ... Buy signals consistently generate higher returns than sell signals, and further, the returns following buy signals are less volatile than returns following sell signals. Moreover, returns following sell signals are negative, which is not easily explained by any of the currently existing equilibrium models.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  }
+ ],
+ "words": 986,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 519,
+ "queue_by": "editor",
+ "publish_at": "2027-01-31T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "EURUSD",
+    "name": "EUR/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.1394
+     ],
+     [
+      "2026-07-01",
+      1.1383
+     ],
+     [
+      "2026-07-02",
+      1.1399
+     ],
+     [
+      "2026-07-03",
+      1.1448
+     ],
+     [
+      "2026-07-06",
+      1.1415
+     ],
+     [
+      "2026-07-07",
+      1.1433
+     ],
+     [
+      "2026-07-08",
+      1.1404
+     ],
+     [
+      "2026-07-09",
+      1.1435
+     ],
+     [
+      "2026-07-10",
+      1.143
+     ],
+     [
+      "2026-07-13",
+      1.1424
+     ],
+     [
+      "2026-07-14",
+      1.1405
+     ],
+     [
+      "2026-07-15",
+      1.1406
+     ],
+     [
+      "2026-07-16",
+      1.1467
+     ],
+     [
+      "2026-07-17",
+      1.1435
+     ],
+     [
+      "2026-07-20",
+      1.1426
+     ],
+     [
+      "2026-07-21",
+      1.1418
+     ],
+     [
+      "2026-07-22",
+      1.1408
+     ],
+     [
+      "2026-07-23",
+      1.1392
+     ],
+     [
+      "2026-07-24",
+      1.1377
+     ],
+     [
+      "2026-07-27",
+      1.1389
+     ],
+     [
+      "2026-07-28",
+      1.1367
+     ],
+     [
+      "2026-07-29",
+      1.138
+     ],
+     [
+      "2026-07-30",
+      1.1476
+     ],
+     [
+      "2026-07-31",
+      1.1485
+     ],
+     [
+      "2026-08-03",
+      1.1535
+     ],
+     [
+      "2026-08-04",
+      1.1515
+     ],
+     [
+      "2026-08-05",
+      1.1554
+     ],
+     [
+      "2026-08-06",
+      1.1542
+     ],
+     [
+      "2026-08-07",
+      1.1535
+     ],
+     [
+      "2026-08-10",
+      1.1555
+     ],
+     [
+      "2026-08-11",
+      1.154
+     ],
+     [
+      "2026-08-12",
+      1.1545
+     ],
+     [
+      "2026-08-13",
+      1.1534
+     ],
+     [
+      "2026-08-14",
+      1.1567
+     ],
+     [
+      "2026-08-17",
+      1.1593
+     ],
+     [
+      "2026-08-18",
+      1.1576
+     ],
+     [
+      "2026-08-19",
+      1.1605
+     ],
+     [
+      "2026-08-20",
+      1.1681
+     ],
+     [
+      "2026-08-21",
+      1.1699
+     ],
+     [
+      "2026-08-24",
+      1.1664
+     ],
+     [
+      "2026-08-25",
+      1.1662
+     ],
+     [
+      "2026-08-26",
+      1.1669
+     ],
+     [
+      "2026-08-27",
+      1.1645
+     ],
+     [
+      "2026-08-28",
+      1.1643
+     ],
+     [
+      "2026-08-31",
+      1.1596
+     ],
+     [
+      "2026-09-01",
+      1.159
+     ],
+     [
+      "2026-09-02",
+      1.1578
+     ],
+     [
+      "2026-09-03",
+      1.1615
+     ],
+     [
+      "2026-09-04",
+      1.1622
+     ],
+     [
+      "2026-09-07",
+      1.1622
+     ],
+     [
+      "2026-09-08",
+      1.1614
+     ],
+     [
+      "2026-09-09",
+      1.1652
+     ],
+     [
+      "2026-09-10",
+      1.1616
+     ],
+     [
+      "2026-09-11",
+      1.1592
+     ],
+     [
+      "2026-09-14",
+      1.1551
+     ],
+     [
+      "2026-09-15",
+      1.1539
+     ],
+     [
+      "2026-09-16",
+      1.1537
+     ],
+     [
+      "2026-09-17",
+      1.1481
+     ],
+     [
+      "2026-09-18",
+      1.146
+     ],
+     [
+      "2026-09-21",
+      1.149
+     ],
+     [
+      "2026-09-22",
+      1.1463
+     ],
+     [
+      "2026-09-23",
+      1.1411
+     ],
+     [
+      "2026-09-24",
+      1.1367
+     ],
+     [
+      "2026-09-25",
+      1.1403
+     ],
+     [
+      "2026-09-28",
+      1.1378
+     ],
+     [
+      "2026-09-29",
+      1.1355
+     ],
+     [
+      "2026-09-30",
+      1.1355
+     ],
+     [
+      "2026-10-01",
+      1.1298
+     ],
+     [
+      "2026-10-02",
+      1.1225
+     ],
+     [
+      "2026-10-05",
+      1.1204
+     ],
+     [
+      "2026-10-06",
+      1.1269
+     ],
+     [
+      "2026-10-07",
+      1.1177
+     ],
+     [
+      "2026-10-08",
+      1.1186
+     ],
+     [
+      "2026-10-09",
+      1.1206
+     ],
+     [
+      "2026-10-12",
+      1.1181
+     ],
+     [
+      "2026-10-13",
+      1.1188
+     ],
+     [
+      "2026-10-14",
+      1.1195
+     ],
+     [
+      "2026-10-15",
+      1.1208
+     ],
+     [
+      "2026-10-16",
+      1.1253
+     ],
+     [
+      "2026-10-19",
+      1.1225
+     ],
+     [
+      "2026-10-20",
+      1.1215
+     ],
+     [
+      "2026-10-21",
+      1.1234
+     ],
+     [
+      "2026-10-22",
+      1.1205
+     ],
+     [
+      "2026-10-23",
+      1.1193
+     ],
+     [
+      "2026-10-26",
+      1.1188
+     ],
+     [
+      "2026-10-27",
+      1.115
+     ],
+     [
+      "2026-10-28",
+      1.1133
+     ],
+     [
+      "2026-10-29",
+      1.113
+     ],
+     [
+      "2026-10-30",
+      1.1172
+     ],
+     [
+      "2026-11-02",
+      1.1216
+     ],
+     [
+      "2026-11-03",
+      1.1179
+     ],
+     [
+      "2026-11-04",
+      1.1267
+     ],
+     [
+      "2026-11-05",
+      1.1224
+     ],
+     [
+      "2026-11-06",
+      1.1165
+     ],
+     [
+      "2026-11-09",
+      1.1193
+     ],
+     [
+      "2026-11-10",
+      1.1214
+     ],
+     [
+      "2026-11-11",
+      1.1127
+     ],
+     [
+      "2026-11-12",
+      1.1081
+     ],
+     [
+      "2026-11-13",
+      1.1052
+     ],
+     [
+      "2026-11-16",
+      1.1014
+     ],
+     [
+      "2026-11-17",
+      1.0989
+     ],
+     [
+      "2026-11-18",
+      1.0968
+     ],
+     [
+      "2026-11-19",
+      1.0992
+     ],
+     [
+      "2026-11-20",
+      1.099
+     ],
+     [
+      "2026-11-23",
+      1.0939
+     ],
+     [
+      "2026-11-24",
+      1.0963
+     ],
+     [
+      "2026-11-25",
+      1.0935
+     ],
+     [
+      "2026-11-26",
+      1.0975
+     ],
+     [
+      "2026-11-27",
+      1.0957
+     ],
+     [
+      "2026-11-30",
+      1.0894
+     ],
+     [
+      "2026-12-01",
+      1.0907
+     ],
+     [
+      "2026-12-02",
+      1.0856
+     ],
+     [
+      "2026-12-03",
+      1.0827
+     ],
+     [
+      "2026-12-04",
+      1.0801
+     ],
+     [
+      "2026-12-07",
+      1.0865
+     ],
+     [
+      "2026-12-08",
+      1.0846
+     ],
+     [
+      "2026-12-09",
+      1.088
+     ],
+     [
+      "2026-12-10",
+      1.0855
+     ],
+     [
+      "2026-12-11",
+      1.082
+     ],
+     [
+      "2026-12-14",
+      1.0754
+     ],
+     [
+      "2026-12-15",
+      1.0733
+     ],
+     [
+      "2026-12-16",
+      1.0704
+     ],
+     [
+      "2026-12-17",
+      1.0711
+     ],
+     [
+      "2026-12-18",
+      1.0704
+     ],
+     [
+      "2026-12-21",
+      1.0707
+     ],
+     [
+      "2026-12-22",
+      1.069
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1627 @@
+{
+ "slug": "a0216-quantifying-the-effect-of-gold-etf-flows-on-the-physical-market",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:21:23+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "GOLD",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-22",
+   "close": 3607.3,
+   "chg_1d": -0.79,
+   "chg_1w": -3.5,
+   "chg_1m": 2.61,
+   "chg_1y": -17.78,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     1,
+     2,
+     7
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     10,
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13,
+     14
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     9
+    ],
+    [
+     3
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     9
+    ],
+    [
+     4
+    ],
+    [
+     6
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     12
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    10
+   ],
+   [
+    14
+   ],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "3703.83 - 3674.73",
+      "result": "29.10",
+      "given": {}
+     },
+     {
+      "expr": "29.10 ÷ 3674.73 × 100",
+      "result": "0.79",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1 - 0.79",
+      "result": "0.21",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "8.5 ÷ 144 × 100",
+      "result": "5.90",
+      "given": {}
+     },
+     {
+      "expr": "144 - 8.5",
+      "result": "135.5",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "211 ÷ 479 × 100",
+      "result": "44.05",
+      "given": {}
+     },
+     {
+      "expr": "211 ÷ (4256 - 211) × 100",
+      "result": "5.22",
+      "given": {}
+     },
+     {
+      "expr": "44.05 ÷ 5.90",
+      "result": "7.47",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100 × 100 × 100 ÷ 31.1034768",
+      "result": "32150.75",
+      "given": {}
+     },
+     {
+      "expr": "32150.75 × 29.10",
+      "result": "935587",
+      "given": {}
+     },
+     {
+      "expr": "0.79 - 0.5",
+      "result": "0.29",
+      "given": {
+       "hypothetical shipping, insurance and financing cost (%)": 0.5
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "کمی‌سازی اثر جریان‌های ETF طلا بر پریمیوم بازار فیزیکی",
+   "dek": "آموزش کمی‌سازی رابطهٔ جریان ورود و خروج صندوق‌های قابل معامله طلا با پریمیوم بازار فیزیکی شانگهای نسبت به قیمت جهانی؛ از تعریف دقیق پریمیوم و آستانه‌های آربیتراژ تا محاسبهٔ گام‌به‌گام روی داده‌های نوامبر و دسامبر 2026.",
+   "sections": [
+    {
+     "h": "بستر موضوع: خروج از ETFهای چینی هم‌زمان با تقاضای فیزیکی قوی",
+     "t": [
+      "شورای جهانی طلا گزارش داد صندوق‌های قابل معاملهٔ (ETF) طلای چین در نوامبر 8.5 تن طلا از دست دادند و روند چهارماههٔ ورود سرمایه متوقف شد؛ با این حال برداشت فیزیکی از بورس طلای شانگهای (SGE) با 144 تن، 53 درصد نسبت به ماه قبل و 71 درصد نسبت به سال قبل رشد کرد و پریمیوم مثبت قیمت داخلی در بیشتر روزهای ماه واردات را بالا برد.",
+      "بر اساس همین گزارش‌ها، دارایی‌های ETFهای چینی به 302 تن رسید و ارزش دارایی تحت مدیریت 11 درصد کم شد؛ بانک مرکزی چین نیز در نوامبر 20 تن طلا افزود و ماه 25 متوالی خرید را ثبت کرد.",
+      "در سطح جهانی، قیمت آتی طلای COMEX در 22 دسامبر روی 3607.3 دلار بسته شد که نسبت به یک سال پیش -17.78 درصد تغییر است، در حالی که شاخص دلار 7.85 درصد بالا رفته است. شورای جهانی طلا قیمت LBMA PM را در جمعهٔ پیش از گزارش 14 دسامبر 3692 دلار و افت از ابتدای سال را 15.5 درصد گزارش کرد."
+     ]
+    },
+    {
+     "h": "مفهوم: پریمیوم فیزیکی، آستانهٔ آربیتراژ و جایگاه جریان ETF",
+     "t": [
+      "پریمیوم (یا دیسکانت) بازار چین طبق روش شورای جهانی طلا برابر است با قیمت معیار طلای شانگهای تبدیل‌شده به دلار در هر اونس منهای قیمت LBMA؛ واردات طلا به چین تعرفه و مالیات ندارد و قیمت محلی را عرضه و تقاضای محلی تعیین می‌کند.",
+      "پریمیوم مثبت، ارسال شمش به چین را سودآور می‌کند و دیسکانت ناخوشایند می‌تواند طلا را به بازار جهانی برگرداند. LBMA آستانهٔ «رویداد» را پریمیوم دست‌کم 1 درصد یا دیسکانت دست‌کم 0.2 درصد تعریف کرده که هر کدام یک انحراف معیار از میانگین است.",
+      "جریان ETF یکی از اجزای تقاضای سرمایه‌گذاری است: ورود سرمایه شمش را در خزانهٔ صندوق قفل می‌کند و خروج آن را به بازار برمی‌گرداند. بنابراین اثر جریان ETF بر پریمیوم را باید نسبت به کل تقاضای فیزیکی همان بازار سنجید، نه به‌تنهایی."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: کشف قیمت، انتقال جریان‌ها و تئوری انبارداری",
+     "t": [
+      "در بازار طلای چین، کشف قیمت عمدتاً در بازار آتی رخ می‌دهد: سهم اطلاعاتی بازار نقد در کل نمونه 31.90 درصد و بازار آتی 68.10 درصد است و در جلسهٔ شبانه به 19.40 و 80.60 درصد می‌رسد. در مقیاس جهانی نیز قراردادهای آتی نیویورک، با وجود حجمی کمتر از یک‌دهم بازار نقد لندن، سهم بیشتری در کشف قیمت دارند.",
+      "بن‌دیوید، فرانتزونی و موساوی (2018) نشان دادند مالکیت بالاتر ETF با نوسان بیشتر و خودهمبستگی منفی قوی‌تر قیمت همراه است؛ یعنی شوک‌های غیربنیادی جریان صندوق‌ها به قیمت دارایی پایه منتقل و سپس تا حدی برگشت می‌خورند. پیام برای طلا: پریمیوم ناشی از جریان، موقتی‌تر از پریمیوم ناشی از تقاضای مصرفی است.",
+      "فاما و فرنچ (1987) با تئوری انبارداری توضیح دادند اختلاف قیمت آتی و نقد با نرخ بهره و بازده رفاهی (Convenience Yield) تغییر می‌کند؛ پژوهش دیگری نشان داد بازده رفاهی طلا با نرخ اجاره (Lease Rate) بهتر تقریب زده می‌شود و نرخ اجاره با موجودی‌ها رابطهٔ منفی دارد. وقتی ETFها شمش جذب می‌کنند، موجودی آزاد کم و نرخ اجاره و پریمیوم فیزیکی بالا می‌رود."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: نسبت فشار جریان و فاصله تا آستانه",
+     "t": [
+      "۱) پریمیوم را با قیمت‌های هم‌زمان بسازید: هر حراج شانگهای باید با قیمت جهانی همان دقیقه و نرخ ارز همان حراج مقایسه شود و درصد آن بر پایهٔ قیمت جهانی محاسبه شود.",
+      "۲) «نسبت فشار جریان» را تعریف کنید: جریان خالص ETF تقسیم بر برداشت فیزیکی یا تقاضای سرمایه‌گذاری همان دوره. نسبت کوچک یعنی پریمیوم را تقاضای فیزیکی تعیین می‌کند، نه صندوق‌ها.",
+      "۳) پریمیوم را با آستانه‌های رویداد LBMA مقایسه کنید تا معلوم شود فاصله تا جریان آربیتراژ چقدر است.",
+      "۴) ارزش پریمیوم را به دلار به ازای هر تن تبدیل کنید تا با هزینهٔ فرضی حمل، بیمه و تأمین مالی مقایسه شود.",
+      "۵) نشانه‌های کشف قیمت را از بازار آتی بگیرید، چون پریمیوم نقد معمولاً از آتی عقب است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: پریمیوم 18 دسامبر و جریان‌های نوامبر",
+     "t": [
+      "۱) پریمیوم حراج عصر شانگهای در 18 دسامبر: قیمت تبدیل‌شده 3703.83 دلار منهای قیمت جهانی 3674.73 دلار برابر 29.10 دلار در هر اونس است، یعنی 0.79 درصد. حراج صبح فقط 0.06 درصد پریمیوم داشت.",
+      "۲) فاصله تا آستانهٔ رویداد 1 درصدی LBMA برابر 0.21 واحد درصد است؛ پس پریمیوم با وجود مثبت بودن هنوز در محدودهٔ یک انحراف معیار قرار دارد.",
+      "۳) نسبت فشار جریان در چین: خروج 8.5 تنی ETF تنها 5.90 درصد برداشت 144 تنی SGE است و تقاضای فیزیکی خالص پس از کسر آن 135.5 تن می‌ماند. پس پریمیوم مثبت نوامبر را تقاضای فیزیکی ساخته و خروج ETF فقط آن را اندکی کاهش داده است.",
+      "۴) مقایسه با بازار جهانی در فصل سوم: ورود 211 تنی ETFها 44.05 درصد تقاضای سرمایه‌گذاری 479 تنی بود و موجودی صندوق‌ها را 5.22 درصد نسبت به سطح پیشین به رکورد 4256 تن رساند؛ نسبتی هشت برابر بزرگ‌تر از نسبت چین که نشان می‌دهد در بازار لندن جریان ETF عامل غالب‌تری است.",
+      "۵) ارزش پریمیوم به ازای هر تن: یک تن برابر 32150.75 اونس تروی است (یک میلیون گرم تقسیم بر 31.1034768)؛ ضرب در 29.10 دلار، حدود 935587 دلار برای هر تن می‌شود. اگر هزینهٔ حمل، بیمه و تأمین مالی فرضاً 0.5 درصد قیمت باشد، حاشیهٔ خالص آربیتراژ 0.29 درصد است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "پریمیوم به نرخ ارز حراج وابسته است: در نوامبر قیمت LBMA به دلار 6.6 درصد و قیمت شانگهای به یوان 8.2 درصد افت کرد؛ بخشی از تغییر پریمیوم از یوان می‌آید، نه از جریان طلا.",
+      "نسبت 7.47 برابری در مثال، دو دورهٔ متفاوت (یک ماه و یک فصل) و دو بازار متفاوت را مقایسه می‌کند؛ برای استنتاج علّی باید جریان و پریمیوم را در فرکانس یکسان و با کنترل خرید بانک مرکزی سنجید.",
+      "پریمیوم ناشی از جریان صندوق‌ها می‌تواند با معکوس شدن جریان سریع ناپدید شود و هزینه‌های واقعی آربیتراژ از عدد فرضی بیشتر باشد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "پریمیوم را با قیمت‌های هم‌دقیقه و نرخ ارز همان حراج محاسبه کنید.",
+    "جریان خالص ETF را بر تقاضای فیزیکی همان بازار و همان دوره تقسیم کنید.",
+    "فاصلهٔ پریمیوم تا آستانه‌های رویداد را بسنجید.",
+    "ارزش پریمیوم به ازای هر تن را با هزینهٔ کامل آربیتراژ مقایسه کنید.",
+    "خرید بانک مرکزی و اثر نرخ ارز را جداگانه کنترل کنید."
+   ],
+   "mistakes": [
+    "مقایسهٔ قیمت شانگهای با قیمت جهانی در زمان‌های متفاوت.",
+    "نسبت دادن کل پریمیوم به جریان ETF بدون سنجش تقاضای فیزیکی.",
+    "نادیده گرفتن اثر یوان در پریمیوم دلاری.",
+    "فرض اینکه هر پریمیوم مثبت فوراً با آربیتراژ بسته می‌شود."
+   ],
+   "terms": [
+    [
+     "Physical Premium",
+     "پریمیوم فیزیکی: اختلاف قیمت محلی طلا با قیمت معیار جهانی، به دلار در هر اونس یا درصد."
+    ],
+    [
+     "Price Discovery",
+     "کشف قیمت: سهم هر بازار در جذب اطلاعات جدید در قیمت."
+    ],
+    [
+     "Lease Rate",
+     "نرخ اجارهٔ طلا: هزینهٔ قرض گرفتن شمش که با موجودی آزاد رابطهٔ منفی دارد."
+    ],
+    [
+     "Flow Pressure Ratio",
+     "نسبت فشار جریان: جریان خالص ETF تقسیم بر تقاضای فیزیکی همان بازار و دوره."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3607.3 on 2026-12-22; change over 1 day: -0.79%; change over 1 week: -3.5%; change over 1 month: 2.61%; change over 1 year: -17.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "web",
+   "title": "Shanghai gold premium on 2026-12-18",
+   "url": "https://meltvalue.com/shanghai-gold-premium-on/2026-12-18",
+   "publisher": "meltvalue.com",
+   "date": "2026-12-18",
+   "excerpt": "SHAU afternoon auction converted to USD/oz: $3,703.83; world spot: $3,674.73; premium +$29.10 per troy ounce, or +0.79% of spot. Morning auction spread: +$2.07 (+0.06%). Each auction is matched with the international spot price at the same minute; the Shanghai benchmark is converted to dollars per troy ounce using 31.1034768 grams per troy ounce; the dollar prices reflect the auction exchange rates; a negative result is a discount and the percentage uses spot as its base.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "China gold market update: strong wholesale demand in November",
+   "url": "https://www.gold.org/goldhub/gold-focus/2026/12/china-gold-market-update-strong-wholesale-demand-november",
+   "publisher": "World Gold Council",
+   "date": "2026-12-14",
+   "excerpt": "Gold withdrawals from the Shanghai Gold Exchange (SGE) reached 144t in November, up 53% m/m and surging 71% y/y … China's net gold imports continued to rise in October, reaching 149t; 16% higher m/m and the strongest since June … a positive local gold price premium during most of the month drove imports up … Chinese gold ETFs shed 8.5t (RMB6.6bn, US$984mn) in November, snapping their four-month inflow streak … The PBoC reported a 20t gold addition in November, extending its gold accumulation streak to 25 consecutive months … The LBMA Gold Price PM in USD declined 6.6% while the SHAUPM in RMB fell 8.2%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "China's gold ETFs snap four-month inflow streak, but jewelry sales and imports surge on price dip – World Gold Council",
+   "url": "https://www.kitco.com/news/article/2026-12-15/chinas-gold-etfs-snap-four-month-inflow-streak-jewelry-sales-and-imports",
+   "publisher": "Kitco News",
+   "date": "2026-12-15",
+   "excerpt": "physical withdrawals from the Shanghai Gold Exchange set their strongest November in five years … The decline left collective holdings at 302t and total assets under management (AUM) down 11% … Between January and November reported gold purchases from the PBoC totalled 149t, the strongest since 2023.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Gold Demand Trends Q3 2026: Investment — Healthy ETF demand contrasts with weaker bar and coin buying",
+   "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/investment",
+   "publisher": "World Gold Council",
+   "date": "2026-11-03",
+   "excerpt": "Investment demand (excl. OTC) reached 479t in Q3, 14% below the exceptionally strong level recorded in Q3’25 … Global gold ETFs attracted 211t of inflows, taking holdings to a record 4,256t … Bar and coin demand fell to 268t as retail investors awaited a clear price trend. … expectations that US interest rates would remain higher for longer … higher interest rates raised the opportunity cost of holding gold",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Weekly Markets Monitor, 14 December 2026",
+   "url": "https://www.gold.org/download/file/21479/WMM_14_Dec_2026_False_claims.pdf",
+   "publisher": "World Gold Council",
+   "date": "2026-12-14",
+   "excerpt": "The LBMA Gold Price PM fell 0.9% w/w, closing last Friday at US$3,692/oz, bringing its y-t-d loss to 15.5%. ... COMEX gold futures net longs rose and option traders turned more bearish in the short term. ... Money manager net long: 317t ... Total net long: 487t",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Chinese premium/discount methodology",
+   "url": "https://www.gold.org/sites/default/files/downloads/2019-01/Chinese-premium-discount-methodology.pdf",
+   "publisher": "World Gold Council",
+   "date": "2019-01-01",
+   "excerpt": "Shanghai Gold Benchmark PM … LBMA Gold Price AM (US$/oz) … Premium/Discount (US$/oz) = Shanghai Gold Benchmark PM (US$/kg) ×31.1035oz/kg- LBMA Gold Price AM (US$/oz). Importing gold does not incur any import tariffs or taxes. Local gold prices are determined by local demand and supply dynamics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Links between the Chinese and international gold prices",
+   "url": "https://www.lbma.org.uk/alchemist/issue-83/links-between-the-chinese-and-international-gold-prices",
+   "publisher": "LBMA, The Alchemist issue 83",
+   "date": "2026-01-01",
+   "excerpt": "a high premium today can trigger increased shipments of bullion to China over the next few days … if there's an uncomfortable discount on the SGE … some gold may even find its way out onto the world market … event thresholds: a premium of at least 1% or a discount of at least 0.2%. The two thresholds were chosen as they represent one standard deviation from the mean.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Price Discovery in the Chinese Gold Market",
+   "url": "https://hull-repository.worktribe.com/OutputFile/1389564",
+   "publisher": "Journal of Futures Markets, Wiley (University of Hull repository copy)",
+   "date": "2018-10-01",
+   "excerpt": "Our results indicate that Chinese gold market price discovery occurs predominantly in the futures market. The result is robust to numerous different measures of price discovery … the dominance of the futures market occurs consistently in all trading sessions … price discovery of both markets occurs more in the night trading session. (Table 5, full sample: information share spot 31.90%, futures 68.10%; night session 19.40% spot and 80.60% futures.)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Who Sets the Price of Gold? London or New York",
+   "url": "https://ideas.repec.org/a/wly/jfutmk/v36y2016i6p564-586.html",
+   "publisher": "Journal of Futures Markets, John Wiley & Sons",
+   "date": "2016-06-01",
+   "excerpt": "we find that although both markets contribute to price discovery, the New York futures play a larger role on average. This is striking given the volume of gold traded in New York is less than a tenth of the London spot volume … a major upgrade in the New York trading platform reduces the relative amount of noise in New York futures prices",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Do ETFs Increase Volatility?",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:73:y:2018:i:6:p:2471-2535",
+   "publisher": "Journal of Finance",
+   "date": "2018-12-01",
+   "excerpt": "stocks with higher ETF ownership display significantly higher volatility. ... ETF ownership increases the negative autocorrelation in stock prices. ... stocks with high ETF ownership earn a significant risk premium of up to 56 basis points monthly",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Commodity Futures Prices: Some Evidence on Forecast Power, Premiums, and the Theory of Storage",
+   "url": "https://ideas.repec.org/a/ucp/jnlbus/v60y1987i1p55-73.html",
+   "publisher": "Journal of Business",
+   "date": "1987-01-01",
+   "excerpt": "We examine two models of commodity futures prices. The theory of storage explains the difference between contemporaneous futures and spot prices (the basis) ... We find evidence of variation in the basis in response to both interest rates and seasonals in convenience yields. ... We find evidence of forecast power for 10 of 21 commodities and time-varying expected premiums for five commodities.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "On the lease rate, convenience yield and speculative effects in the gold futures market",
+   "url": "https://inderscience.com/offers.php?id=58766",
+   "publisher": "Inderscience",
+   "date": "2014-10-21",
+   "excerpt": "we conclude that the convenience yield of gold is better approximated by the lease rate than the interest adjusted spread ... lease rates are negatively related to inventories",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  }
+ ],
+ "words": 1108,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 216,
+ "queue_by": "omid",
+ "publish_at": "2027-01-30T12:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "GOLD",
+    "name": "Gold (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX gold futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/GC%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      4047.6
+     ],
+     [
+      "2026-06-25",
+      4096.3
+     ],
+     [
+      "2026-06-28",
+      4038.9
+     ],
+     [
+      "2026-06-29",
+      4038.5
+     ],
+     [
+      "2026-06-30",
+      4082.4
+     ],
+     [
+      "2026-07-01",
+      4125.7
+     ],
+     [
+      "2026-07-05",
+      4167.5
+     ],
+     [
+      "2026-07-06",
+      4157.4
+     ],
+     [
+      "2026-07-07",
+      4082.4
+     ],
+     [
+      "2026-07-08",
+      4140.8
+     ],
+     [
+      "2026-07-09",
+      4113.7
+     ],
+     [
+      "2026-07-12",
+      4005.7
+     ],
+     [
+      "2026-07-13",
+      4069.7
+     ],
+     [
+      "2026-07-14",
+      4051.8
+     ],
+     [
+      "2026-07-15",
+      3992.1
+     ],
+     [
+      "2026-07-16",
+      4018.8
+     ],
+     [
+      "2026-07-19",
+      4015.9
+     ],
+     [
+      "2026-07-20",
+      4076.4
+     ],
+     [
+      "2026-07-21",
+      4151.9
+     ],
+     [
+      "2026-07-22",
+      4050.2
+     ],
+     [
+      "2026-07-23",
+      4070.8
+     ],
+     [
+      "2026-07-26",
+      4077.0
+     ],
+     [
+      "2026-07-27",
+      4038.7
+     ],
+     [
+      "2026-07-28",
+      4036.3
+     ],
+     [
+      "2026-07-29",
+      4100.1
+     ],
+     [
+      "2026-07-30",
+      4107.0
+     ],
+     [
+      "2026-08-02",
+      4090.5
+     ],
+     [
+      "2026-08-03",
+      4152.6
+     ],
+     [
+      "2026-08-04",
+      4305.2
+     ],
+     [
+      "2026-08-05",
+      4299.6
+     ],
+     [
+      "2026-08-06",
+      4399.7
+     ],
+     [
+      "2026-08-09",
+      4419.7
+     ],
+     [
+      "2026-08-10",
+      4441.1
+     ],
+     [
+      "2026-08-11",
+      4467.5
+     ],
+     [
+      "2026-08-12",
+      4420.4
+     ],
+     [
+      "2026-08-13",
+      4437.3
+     ],
+     [
+      "2026-08-16",
+      4473.7
+     ],
+     [
+      "2026-08-17",
+      4420.6
+     ],
+     [
+      "2026-08-18",
+      4545.3
+     ],
+     [
+      "2026-08-19",
+      4571.4
+     ],
+     [
+      "2026-08-20",
+      4680.6
+     ],
+     [
+      "2026-08-23",
+      4697.8
+     ],
+     [
+      "2026-08-24",
+      4694.5
+     ],
+     [
+      "2026-08-25",
+      4653.3
+     ],
+     [
+      "2026-08-26",
+      4664.0
+     ],
+     [
+      "2026-08-27",
+      4529.9
+     ],
+     [
+      "2026-08-30",
+      4481.5
+     ],
+     [
+      "2026-08-31",
+      4396.4
+     ],
+     [
+      "2026-09-01",
+      4414.6
+     ],
+     [
+      "2026-09-02",
+      4539.9
+     ],
+     [
+      "2026-09-03",
+      4476.6
+     ],
+     [
+      "2026-09-07",
+      4439.0
+     ],
+     [
+      "2026-09-08",
+      4460.7
+     ],
+     [
+      "2026-09-09",
+      4407.3
+     ],
+     [
+      "2026-09-10",
+      4408.9
+     ],
+     [
+      "2026-09-13",
+      4351.9
+     ],
+     [
+      "2026-09-14",
+      4332.8
+     ],
+     [
+      "2026-09-15",
+      4387.5
+     ],
+     [
+      "2026-09-16",
+      4399.7
+     ],
+     [
+      "2026-09-17",
+      4424.9
+     ],
+     [
+      "2026-09-20",
+      4383.9
+     ],
+     [
+      "2026-09-21",
+      4376.4
+     ],
+     [
+      "2026-09-22",
+      4318.4
+     ],
+     [
+      "2026-09-23",
+      4298.0
+     ],
+     [
+      "2026-09-24",
+      4321.2
+     ],
+     [
+      "2026-09-27",
+      4168.4
+     ],
+     [
+      "2026-09-28",
+      4179.7
+     ],
+     [
+      "2026-09-29",
+      4186.7
+     ],
+     [
+      "2026-09-30",
+      4202.3
+     ],
+     [
+      "2026-10-01",
+      4162.3
+     ],
+     [
+      "2026-10-04",
+      4156.8
+     ],
+     [
+      "2026-10-05",
+      4187.1
+     ],
+     [
+      "2026-10-06",
+      4140.7
+     ],
+     [
+      "2026-10-07",
+      4157.0
+     ],
+     [
+      "2026-10-08",
+      4216.3
+     ],
+     [
+      "2026-10-11",
+      4190.6
+     ],
+     [
+      "2026-10-12",
+      4177.3
+     ],
+     [
+      "2026-10-13",
+      4107.9
+     ],
+     [
+      "2026-10-14",
+      4170.1
+     ],
+     [
+      "2026-10-15",
+      4181.1
+     ],
+     [
+      "2026-10-18",
+      4160.1
+     ],
+     [
+      "2026-10-19",
+      4142.6
+     ],
+     [
+      "2026-10-20",
+      4150.0
+     ],
+     [
+      "2026-10-21",
+      4060.4
+     ],
+     [
+      "2026-10-22",
+      4007.9
+     ],
+     [
+      "2026-10-25",
+      4038.4
+     ],
+     [
+      "2026-10-26",
+      4074.6
+     ],
+     [
+      "2026-10-27",
+      4051.6
+     ],
+     [
+      "2026-10-28",
+      4031.4
+     ],
+     [
+      "2026-10-29",
+      3898.9
+     ],
+     [
+      "2026-11-02",
+      3969.6
+     ],
+     [
+      "2026-11-03",
+      3940.4
+     ],
+     [
+      "2026-11-04",
+      4073.0
+     ],
+     [
+      "2026-11-05",
+      4113.5
+     ],
+     [
+      "2026-11-06",
+      4074.9
+     ],
+     [
+      "2026-11-09",
+      4114.5
+     ],
+     [
+      "2026-11-10",
+      4030.2
+     ],
+     [
+      "2026-11-11",
+      4000.5
+     ],
+     [
+      "2026-11-12",
+      3885.3
+     ],
+     [
+      "2026-11-13",
+      3886.3
+     ],
+     [
+      "2026-11-16",
+      3853.0
+     ],
+     [
+      "2026-11-17",
+      3864.2
+     ],
+     [
+      "2026-11-18",
+      3741.9
+     ],
+     [
+      "2026-11-19",
+      3685.5
+     ],
+     [
+      "2026-11-20",
+      3515.4
+     ],
+     [
+      "2026-11-23",
+      3651.4
+     ],
+     [
+      "2026-11-24",
+      3561.9
+     ],
+     [
+      "2026-11-25",
+      3535.8
+     ],
+     [
+      "2026-11-27",
+      3639.6
+     ],
+     [
+      "2026-11-30",
+      3665.8
+     ],
+     [
+      "2026-12-01",
+      3627.7
+     ],
+     [
+      "2026-12-02",
+      3679.5
+     ],
+     [
+      "2026-12-03",
+      3770.9
+     ],
+     [
+      "2026-12-04",
+      3783.3
+     ],
+     [
+      "2026-12-07",
+      3784.8
+     ],
+     [
+      "2026-12-08",
+      3797.1
+     ],
+     [
+      "2026-12-09",
+      3801.8
+     ],
+     [
+      "2026-12-10",
+      3745.8
+     ],
+     [
+      "2026-12-11",
+      3743.7
+     ],
+     [
+      "2026-12-14",
+      3689.6
+     ],
+     [
+      "2026-12-15",
+      3738.1
+     ],
+     [
+      "2026-12-16",
+      3638.8
+     ],
+     [
+      "2026-12-17",
+      3734.6
+     ],
+     [
+      "2026-12-18",
+      3677.9
+     ],
+     [
+      "2026-12-21",
+      3635.9
+     ],
+     [
+      "2026-12-22",
+      3607.3
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

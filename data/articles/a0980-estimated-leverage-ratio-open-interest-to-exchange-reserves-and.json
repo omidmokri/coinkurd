@@ -1,0 +1,1580 @@
+{
+ "slug": "a0980-estimated-leverage-ratio-open-interest-to-exchange-reserves-and",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:22:51+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 1546.79,
+   "chg_1d": 3.99,
+   "chg_1w": 11.99,
+   "chg_1m": -10.3,
+   "chg_1y": -48.6,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     5,
+     4
+    ],
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     6
+    ],
+    [
+     10
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     11
+    ],
+    [
+     7
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [
+    6
+   ],
+   [
+    10
+   ],
+   [],
+   [
+    7
+   ]
+  ],
+  "mistakes": [
+   [
+    3
+   ],
+   [],
+   [
+    11
+   ],
+   [
+    8
+   ]
+  ],
+  "terms": [
+   [
+    3
+   ],
+   [],
+   [
+    8
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "337788 ÷ 0.259",
+      "result": "1304201",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(0.281 - 0.259) ÷ 0.281 × 100",
+      "result": "7.83",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1304201 - 28000",
+      "result": "1276201",
+      "given": {}
+     },
+     {
+      "expr": "337788 ÷ 1276201",
+      "result": "0.2647",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "48033.77 - 48033.77 ÷ 10",
+      "result": "43230.393",
+      "given": {
+       "hypothetical position size (BTC)": 1,
+       "hypothetical leverage (x)": 10
+      }
+     },
+     {
+      "expr": "43230.393 ÷ (1 - 0.5 ÷ 100)",
+      "result": "43447.63",
+      "given": {}
+     },
+     {
+      "expr": "(1 - 43447.63 ÷ 48033.77) × 100",
+      "result": "9.55",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "337788 × 9 ÷ 100",
+      "result": "30400.92",
+      "given": {}
+     },
+     {
+      "expr": "(337788 - 30400.92) ÷ 1276201",
+      "result": "0.2409",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "نسبت اهرم برآوردی: بهره باز به ذخایر صرافی و ریسک تسویه زنجیره‌ای",
+   "dek": "آموزش کمی‌سازی نسبت اهرم برآوردی (ELR) بیت‌کوین؛ بیاموزید که چگونه نسبت بهرهٔ باز به ذخایر صرافی‌ها، فاصلهٔ قیمت تا تسویه و احتمال آبشار تسویه را با دادهٔ دسامبر امسال گام‌به‌گام بسنجید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: اهرمی که پس از پاک‌سازی دوباره ساخته شد",
+     "t": [
+      "فصل چهارم امسال دومین حجم تسویهٔ موقعیت‌های خرید در تاریخ بیت‌کوین را ثبت کرد: 9.97 میلیارد دلار از ابتدای فصل، بیش از سه برابر 3.09 میلیارد دلار در فاصلهٔ ژوئیه تا سپتامبر. با این حال، بهرهٔ باز پس از آخرین ریزش 9 درصد افزایش یافت. در اوایل دسامبر، بهرهٔ باز قراردادهای آتی بیت‌کوین در صرافی‌های اصلی میان 40.74 و 42.59 میلیارد دلار بود و تسویهٔ بیش از 3.4 میلیارد دلار موقعیت خرید، بیش از 9 درصد کل بهرهٔ باز را پاک کرده بود.",
+      "بیت‌کوین در 22 دسامبر در 48,033.77 دلار بسته شد با تغییر یک‌ماههٔ −21.6 درصد، و اتریوم در 1,546.79 دلار با تغییر یک‌ماههٔ −10.3 درصد. در همین فضا، شاخص اهرم برآوردی در 3 دسامبر به 0.281 رسید که بالاترین مقدار از نوامبر 2022 بود و تا 8 دسامبر به 0.259 کاهش یافت."
+     ]
+    },
+    {
+     "h": "مفهوم: نسبت بهرهٔ باز به ذخیرهٔ صرافی",
+     "t": [
+      "نسبت اهرم برآوردی (Estimated Leverage Ratio) معیاری است از اینکه معامله‌گران نسبت به ذخایر صرافی‌ها چه میزان مواجههٔ قرضی حمل می‌کنند. صورت کسر بهرهٔ باز (Open Interest) قراردادهای آتی است و مخرج آن موجودی بیت‌کوین در کیف‌پول‌های صرافی‌ها. وقتی هر دو بر حسب بیت‌کوین سنجیده شوند، اثر تغییر قیمت دلاری از نسبت حذف می‌شود.",
+      "این تمایز مهم است: بهرهٔ باز بیت‌کوین از 21 اکتبر بر حسب بیت‌کوین 5 درصد بالا رفته اما بر حسب دلار 41 درصد افت کرده و اکنون 337,788 بیت‌کوین است. پس افت دلاری بهرهٔ باز لزوماً به معنای کاهش اهرم نیست.",
+      "ELR شاخصی تجمیعی و برآوردی است؛ بالا بودن آن یعنی سهم بیشتری از بازار به وثیقه‌ای وابسته است که با یک حرکت تند قیمت می‌تواند به فروش اجباری تبدیل شود."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: تسویهٔ اجباری، فروش شکارگرانه و شکنندگی سیستمی",
+     "t": [
+      "یک مطالعهٔ تجربی روی قراردادهای دائمی بیت‌کوین در BitMEX با نظریهٔ ارزش فرین نشان داد تسویه‌های اجباری روزانه نسبت به قراردادهای باز برای موقعیت خرید و فروش به‌ترتیب 3.51 و 1.89 درصد است، افرادی که تسویه شده‌اند با اهرم میانگین 60 برابر معامله می‌کردند و برای رساندن احتمال روزانهٔ کال مارجین به 1 درصد، وجه تضمین موقعیت خرید باید به 33 درصد (اهرم 3 برابر) برسد. نویسندگان تأکید می‌کنند فرض نرمال بودن بازده، وجه تضمین بهینه را به‌طور معنادار کم برآورد می‌کند.",
+      "Brunnermeier و Pedersen نشان دادند وقتی یک معامله‌گر ناچار به فروش است، دیگران نیز می‌فروشند و بعد دوباره می‌خرند؛ نتیجه، فراجهش قیمت و کاهش ارزش تسویهٔ فرد در تنگناست. به بیان آن‌ها بازار درست هنگامی بی‌نقد می‌شود که نقدینگی بیشترین نیاز را دارد و بحران می‌تواند میان معامله‌گران و بازارها سرریز کند.",
+      "پژوهش BIS روی تسویهٔ وثیقه‌ها در دو پلتفرم وام‌دهی غیرمتمرکز، اثر قیمتی پرتکرار این معاملات نقدینگی را در نه صرافی غیرمتمرکز مستند کرد و بر شکنندگی سیستمی بازارهای غیرمتمرکز تأکید کرد؛ سازوکاری که در بازار مشتقه هم با زنجیرهٔ تسویه‌ها تکرار می‌شود."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سه لایهٔ سنجش ریسک تسویه",
+     "t": [
+      "لایهٔ اول، سطح اهرم: ELR را در کنار بهرهٔ باز بر حسب بیت‌کوین دنبال کنید، نه فقط ارزش دلاری آن.",
+      "لایهٔ دوم، مخرج کسر: خروج بیت‌کوین از صرافی‌ها با ثابت ماندن بهرهٔ باز، نسبت را بالا می‌برد؛ پس جریان ذخایر را جداگانه ببینید.",
+      "لایهٔ سوم، فاصلهٔ تسویه: با فرمول صرافی، قیمت تسویهٔ اهرم‌های رایج را حساب کنید تا بدانید تراکم تسویه در چه فاصله‌ای از قیمت فعلی است.",
+      "هشدار ترکیبی زمانی جدی‌تر است که ELR بالا، ذخایر رو به کاهش و فاصلهٔ تسویهٔ اهرم‌های رایج کم باشد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: از ELR تا قیمت تسویه",
+     "t": [
+      "گام 1: از رابطهٔ ELR برابر بهرهٔ باز تقسیم بر ذخیره، ذخیرهٔ ضمنی در همان پوشش داده را از بهرهٔ باز 337,788 بیت‌کوین و نسبت 0.259 به دست می‌آوریم؛ حدود 1,304,201 بیت‌کوین.",
+      "گام 2: کاهش نسبت از اوج 0.281 به 0.259 حدود 7.83 درصد است؛ اهرم کمی کم شده اما هنوز نزدیک بالاترین سطح از نوامبر 2022 است.",
+      "گام 3: اگر خروج خالص حدود 28,000 بیت‌کوین از صرافی‌ها با بهرهٔ باز ثابت از ذخیرهٔ ضمنی کم شود، نسبت به حدود 0.2647 بالا می‌رود؛ یعنی کاهش مخرج به‌تنهایی اهرم سنجیده‌شده را افزایش می‌دهد.",
+      "گام 4: برای یک موقعیت خرید فرضی 1 بیت‌کوینی با اهرم 10 برابر در قیمت 48,033.77 دلار و نرخ وجه تضمین نگه‌داری 0.5 درصد، با فرمول بایبیت و بدون وثیقهٔ اضافه، قیمت تسویه حدود 43,447.63 دلار است؛ فاصله‌ای 9.55 درصدی.",
+      "گام 5: اگر موجی مشابه تسویه‌ای که بیش از 9 درصد بهرهٔ باز را پاک کرد تکرار شود، در مقیاس بیت‌کوین حدود 30,400.92 بیت‌کوین بهرهٔ باز حذف می‌شود و با ذخیرهٔ گام 3، نسبت به حدود 0.2409 برمی‌گردد. این همان پاک‌سازی اهرم از راه فروش اجباری است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "ELR برآوردی است و پوشش صرافی‌ها در صورت و مخرج کسر باید یکسان باشد؛ ذخیرهٔ ضمنی گام 1 فقط در همان پوشش داده معنا دارد و با آمار ذخایر دیگر ارائه‌دهندگان قابل‌جمع نیست.",
+      "نقشه‌های تراکم تسویه از بهرهٔ باز و اهرم‌های رایج برآورد می‌شوند، نه از سفارش‌های واقعی، و تغییر روند، اخبار و نقدینگی را لحاظ نمی‌کنند.",
+      "بالا بودن ELR زمان آبشار را پیش‌بینی نمی‌کند؛ فقط شکنندگی را نشان می‌دهد. فرض نرمال بودن بازده هم ریسک دم را کم برآورد می‌کند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "ELR را همراه با بهرهٔ باز بر حسب بیت‌کوین و نه فقط دلار دنبال کنید.",
+    "جریان خالص ورود و خروج صرافی‌ها را به‌عنوان مخرج کسر جداگانه بسنجید.",
+    "قیمت تسویهٔ اهرم‌های رایج را با فرمول رسمی صرافی محاسبه کنید.",
+    "یکسان بودن پوشش داده در صورت و مخرج را پیش از مقایسه بررسی کنید.",
+    "برای ریسک دم، توزیع‌های دم‌پهن را به‌جای فرض نرمال به کار ببرید."
+   ],
+   "mistakes": [
+    "برداشت افت دلاری بهرهٔ باز به‌عنوان کاهش اهرم، در حالی که بر حسب بیت‌کوین افزایش یافته است.",
+    "تفسیر ELR بالا به‌عنوان سیگنال زمان‌بندی جهت قیمت.",
+    "یکی گرفتن نقشهٔ حرارتی تسویه با سفارش‌های واقعی در دفتر سفارش.",
+    "نادیده گرفتن اثر فروش شکارگرانه که قیمت را فراتر از سطح تعادلی هل می‌دهد."
+   ],
+   "terms": [
+    [
+     "Estimated Leverage Ratio",
+     "نسبت بهرهٔ باز قراردادهای آتی به ذخایر صرافی‌ها؛ برآوردی از مواجههٔ قرضی بازار."
+    ],
+    [
+     "Open Interest",
+     "بهرهٔ باز؛ مجموع قراردادهای آتی باز که هنوز بسته یا تسویه نشده‌اند."
+    ],
+    [
+     "Liquidation Cascade",
+     "آبشار تسویه؛ زنجیره‌ای که در آن فروش اجباری قیمت را پایین می‌برد و تسویه‌های بعدی را فعال می‌کند."
+    ],
+    [
+     "Maintenance Margin",
+     "وجه تضمین نگه‌داری؛ حداقل وثیقه‌ای که برای باز ماندن موقعیت لازم است."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1546.79 on 2026-12-22; change over 1 day: 3.99%; change over 1 week: 11.99%; change over 1 month: -10.3%; change over 1 year: -48.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin open interest rose 5% in BTC terms while dollar value fell 41%, Maartunn says",
+   "url": "https://cryptobriefing.com/bitcoin-open-interest-btc-terms-leverage-high/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-09",
+   "excerpt": "Bitcoin open interest has climbed 5% in BTC terms since Oct. 21 ... Measured in US dollars, the same open interest has fallen 41% over that stretch. ... In coin terms, the figure now stands at 337,788 BTC. ... Open interest on major platforms fell between 32% and 42% over the past 30 days ... Estimated leverage, a measure of how much borrowed exposure traders carry relative to exchange reserves ... peaked at 0.281 on Dec. 3. ... That was the highest reading since November 2022. ... By Dec. 8, the ratio had eased to 0.259.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin futures open interest climbs back toward highs as traders reload leverage",
+   "url": "https://cryptobriefing.com/?p=426116",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-04",
+   "excerpt": "Bitcoin futures open interest sat between $40.74 billion and $42.59 billion across major venues in early December ... long liquidations exceeded $3.4 billion and erased more than 9% of total Bitcoin futures open interest.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin leverage rebounds despite historic liquidations",
+   "url": "https://cointribune.com/en/bitcoin-leverage-rebounds-despite-historic-liquidations",
+   "publisher": "Cointribune",
+   "date": "2026-12-11",
+   "excerpt": "Nearly 10 billion dollars of long positions on bitcoin have been liquidated since October ... The fourth quarter of 2026 shows the second highest amount of long liquidations in Bitcoin history. Despite this historic purge, open interest increased by 9% after the last crash. ... have reached $9.97 billion since the start of the fourth quarter. This amount is more than triple the $3.09 billion recorded between July and September.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin exchanges see net outflow of about 28,000 BTC since December 5 low, Glassnode says",
+   "url": "https://cryptobriefing.com/bitcoin-exchange-net-outflow-28000-btc",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-11",
+   "excerpt": "Long-term holders moved nearly 99,000 BTC onto exchanges between December 3 and December 5 ... exchanges have sent out about 28,000 more BTC than they took in",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Liquidation, Leverage and Optimal Margin in Bitcoin Futures Markets",
+   "url": "https://arxiv.org/abs/2102.04591",
+   "publisher": "arXiv",
+   "date": "2021-02-09",
+   "excerpt": "Using the generalized extreme value theory to characterize tail distributions, we address liquidation, leverage, and optimal margins for bitcoin long and short futures positions. The empirical analysis of perpetual bitcoin futures on BitMEX shows that (1) daily forced liquidations to out- standing futures are substantial at 3.51%, and 1.89% for long and short; (2) investors got forced liquidation do trade aggressively with average leverage of 60X; and (3) exchanges should elevate current 1% margin requirement to 33% (3X leverage) for long and 20% (5X leverage) for short to reduce the daily margin call probability to 1%. Our results further suggest normality assumption on return significantly underestimates optimal margins.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Predatory Trading",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:60:y:2005:i:4:p:1825-1863",
+   "publisher": "Wiley (RePEc listing)",
+   "date": "2005-08-01",
+   "excerpt": "This paper studies predatory trading, trading that induces and/or exploits the need of other investors to reduce their positions. We show that if one trader needs to sell, others also sell and subsequently buy back the asset. This leads to price overshooting and a reduced liquidation value for the distressed trader. Hence, the market is illiquid when liquidity is most needed. Further, a trader profits from triggering another trader's crisis, and the crisis can spill over across traders and across markets.",
+   "authors": "Markus K. Brunnermeier, Lasse Heje Pedersen",
+   "venue": "Journal of Finance 60(4), 1825-1863",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Systemic fragility in decentralised markets",
+   "url": "https://www.bis.org/publ/work1062.htm",
+   "publisher": "Bank for International Settlements",
+   "date": "2022-12-16",
+   "excerpt": "We analyze a unique data set of collateral liquidations on two Decentralized Finance lending platforms ... Such liquidations require arbitrageurs to repay the loan in return for the discounted collateral. ... We document the high frequency price impact of such liquidity trades on nine different decentralized exchanges. ... Our work highlights the systemic fragility of decentralized markets.",
+   "authors": null,
+   "venue": "BIS Working Papers No 1062",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Unified Trading Risk Management — Liquidation Process",
+   "url": "https://www.bybit.com/en/help-center/article/UTA-Trading-Rules-Liquidation-Process",
+   "publisher": "Bybit Help Center",
+   "date": "2026-12-22",
+   "excerpt": "Liquidation Price (Long) = [(Entry Price × Position Size) − (Entry Price × Position Size ÷ Leverage) − (Extra Margin Added ÷ ( 1 − Taker Fee Rate)) − MM Deduction] ÷ [Position Size − (Position Size × MM Rate)] ... Liquidation Price (Short) = [(Entry Price × Position Size) + (Entry Price × Position Size ÷ Leverage) + (Extra Margin Added ÷ ( 1 + Taker Fee Rate)) + MM Deduction] ÷ [Position Size + (Position Size × MM Rate)] ... Trader A initially placed a long entry of 1 BTC at 40,000 USDT with 50x leverage. Subsequently, he manually added 3,000 USDT more to his position margin. Assuming the maintenance margin rate is 0.5% and the taker fee rate is 0.0550%. ... Fee to Close = 1 x 40,000 × (1 − 1 ÷ 50) × 0.055% = 21.56 USDT ... Maintenance Margin = (40,000 x 0.5%) − 0 + 21.56 = 221.56 USDT ... Liquidation Price = [(40,000 × 1) − (40,000 × 1 ÷ 50) − (3,000 ÷ ( 1 − 0.0550%)) − 0] ÷ [1 − (1 × 0.5%)] = 36,380.25 USDT",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "web",
+   "title": "BTC Liquidation Heatmap (model description)",
+   "url": "https://www.coinglass.com/liquidation-heatmap-model3",
+   "publisher": "CoinGlass",
+   "excerpt": "Liquidation prices and leverage are estimated from each exchange’s open interest (OI) and common leverage settings … the brightness and liquidation leverage on the chart are estimates … The chart is estimated from open positions and common leverage, not real resting orders … it does not account for changes in trend, news or liquidity",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1010,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 980,
+ "queue_by": "editor",
+ "publish_at": "2027-02-03T00:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "ETH",
+    "name": "Ethereum",
+    "unit": "USDT",
+    "source": "Binance ETHUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/ETH_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      2252.8
+     ],
+     [
+      "2026-08-20",
+      2326.82
+     ],
+     [
+      "2026-08-21",
+      2516.3
+     ],
+     [
+      "2026-08-22",
+      2422.6
+     ],
+     [
+      "2026-08-23",
+      2463.41
+     ],
+     [
+      "2026-08-24",
+      2482.31
+     ],
+     [
+      "2026-08-25",
+      2442.64
+     ],
+     [
+      "2026-08-26",
+      2506.78
+     ],
+     [
+      "2026-08-27",
+      2510.94
+     ],
+     [
+      "2026-08-28",
+      2442.8
+     ],
+     [
+      "2026-08-29",
+      2457.67
+     ],
+     [
+      "2026-08-30",
+      2416.88
+     ],
+     [
+      "2026-08-31",
+      2467.65
+     ],
+     [
+      "2026-09-01",
+      2418.57
+     ],
+     [
+      "2026-09-02",
+      2391.92
+     ],
+     [
+      "2026-09-03",
+      2507.51
+     ],
+     [
+      "2026-09-04",
+      2455.85
+     ],
+     [
+      "2026-09-05",
+      2480.34
+     ],
+     [
+      "2026-09-06",
+      2514.48
+     ],
+     [
+      "2026-09-07",
+      2490.16
+     ],
+     [
+      "2026-09-08",
+      2485.06
+     ],
+     [
+      "2026-09-09",
+      2468.13
+     ],
+     [
+      "2026-09-10",
+      2438.27
+     ],
+     [
+      "2026-09-11",
+      2516.43
+     ],
+     [
+      "2026-09-12",
+      2525.93
+     ],
+     [
+      "2026-09-13",
+      2477.1
+     ],
+     [
+      "2026-09-14",
+      2515.75
+     ],
+     [
+      "2026-09-15",
+      2398.26
+     ],
+     [
+      "2026-09-16",
+      2418.26
+     ],
+     [
+      "2026-09-17",
+      2447.28
+     ],
+     [
+      "2026-09-18",
+      2612.14
+     ],
+     [
+      "2026-09-19",
+      2632.69
+     ],
+     [
+      "2026-09-20",
+      2645.21
+     ],
+     [
+      "2026-09-21",
+      2776.19
+     ],
+     [
+      "2026-09-22",
+      2753.63
+     ],
+     [
+      "2026-09-23",
+      2684.71
+     ],
+     [
+      "2026-09-24",
+      2688.05
+     ],
+     [
+      "2026-09-25",
+      2691.61
+     ],
+     [
+      "2026-09-26",
+      2696.33
+     ],
+     [
+      "2026-09-27",
+      2688.65
+     ],
+     [
+      "2026-09-28",
+      2688.71
+     ],
+     [
+      "2026-09-29",
+      2677.98
+     ],
+     [
+      "2026-09-30",
+      2686.01
+     ],
+     [
+      "2026-10-01",
+      2706.42
+     ],
+     [
+      "2026-10-02",
+      2668.59
+     ],
+     [
+      "2026-10-03",
+      2687.23
+     ],
+     [
+      "2026-10-04",
+      2726.94
+     ],
+     [
+      "2026-10-05",
+      2709.98
+     ],
+     [
+      "2026-10-06",
+      2697.49
+     ],
+     [
+      "2026-10-07",
+      2574.14
+     ],
+     [
+      "2026-10-08",
+      2474.8
+     ],
+     [
+      "2026-10-09",
+      2487.7
+     ],
+     [
+      "2026-10-10",
+      2506.52
+     ],
+     [
+      "2026-10-11",
+      2536.94
+     ],
+     [
+      "2026-10-12",
+      2447.17
+     ],
+     [
+      "2026-10-13",
+      2497.95
+     ],
+     [
+      "2026-10-14",
+      2421.6
+     ],
+     [
+      "2026-10-15",
+      2442.08
+     ],
+     [
+      "2026-10-16",
+      2423.54
+     ],
+     [
+      "2026-10-17",
+      2402.82
+     ],
+     [
+      "2026-10-18",
+      2410.31
+     ],
+     [
+      "2026-10-19",
+      2408.01
+     ],
+     [
+      "2026-10-20",
+      2449.2
+     ],
+     [
+      "2026-10-21",
+      2473.76
+     ],
+     [
+      "2026-10-22",
+      2389.14
+     ],
+     [
+      "2026-10-23",
+      2387.6
+     ],
+     [
+      "2026-10-24",
+      2358.82
+     ],
+     [
+      "2026-10-25",
+      2329.87
+     ],
+     [
+      "2026-10-26",
+      2324.55
+     ],
+     [
+      "2026-10-27",
+      2350.36
+     ],
+     [
+      "2026-10-28",
+      2359.68
+     ],
+     [
+      "2026-10-29",
+      2253.13
+     ],
+     [
+      "2026-10-30",
+      2245.54
+     ],
+     [
+      "2026-10-31",
+      2255.66
+     ],
+     [
+      "2026-11-01",
+      2275.31
+     ],
+     [
+      "2026-11-02",
+      2253.29
+     ],
+     [
+      "2026-11-03",
+      2274.77
+     ],
+     [
+      "2026-11-04",
+      2424.61
+     ],
+     [
+      "2026-11-05",
+      2238.01
+     ],
+     [
+      "2026-11-06",
+      2238.67
+     ],
+     [
+      "2026-11-07",
+      2240.24
+     ],
+     [
+      "2026-11-08",
+      2127.46
+     ],
+     [
+      "2026-11-09",
+      2135.24
+     ],
+     [
+      "2026-11-10",
+      2053.21
+     ],
+     [
+      "2026-11-11",
+      2056.36
+     ],
+     [
+      "2026-11-12",
+      2019.74
+     ],
+     [
+      "2026-11-13",
+      1929.88
+     ],
+     [
+      "2026-11-14",
+      1769.2
+     ],
+     [
+      "2026-11-15",
+      1835.35
+     ],
+     [
+      "2026-11-16",
+      1820.67
+     ],
+     [
+      "2026-11-17",
+      1824.88
+     ],
+     [
+      "2026-11-18",
+      1777.19
+     ],
+     [
+      "2026-11-19",
+      1757.32
+     ],
+     [
+      "2026-11-20",
+      1623.09
+     ],
+     [
+      "2026-11-21",
+      1685.63
+     ],
+     [
+      "2026-11-22",
+      1724.33
+     ],
+     [
+      "2026-11-23",
+      1710.65
+     ],
+     [
+      "2026-11-24",
+      1680.11
+     ],
+     [
+      "2026-11-25",
+      1692.65
+     ],
+     [
+      "2026-11-26",
+      1689.85
+     ],
+     [
+      "2026-11-27",
+      1662.48
+     ],
+     [
+      "2026-11-28",
+      1647.4
+     ],
+     [
+      "2026-11-29",
+      1656.21
+     ],
+     [
+      "2026-11-30",
+      1665.49
+     ],
+     [
+      "2026-12-01",
+      1663.52
+     ],
+     [
+      "2026-12-02",
+      1647.16
+     ],
+     [
+      "2026-12-03",
+      1614.46
+     ],
+     [
+      "2026-12-04",
+      1414.43
+     ],
+     [
+      "2026-12-05",
+      1329.78
+     ],
+     [
+      "2026-12-06",
+      1431.96
+     ],
+     [
+      "2026-12-07",
+      1442.96
+     ],
+     [
+      "2026-12-08",
+      1429.18
+     ],
+     [
+      "2026-12-09",
+      1510.15
+     ],
+     [
+      "2026-12-10",
+      1449.36
+     ],
+     [
+      "2026-12-11",
+      1449.66
+     ],
+     [
+      "2026-12-12",
+      1458.35
+     ],
+     [
+      "2026-12-13",
+      1469.86
+     ],
+     [
+      "2026-12-14",
+      1384.6
+     ],
+     [
+      "2026-12-15",
+      1381.24
+     ],
+     [
+      "2026-12-16",
+      1360.46
+     ],
+     [
+      "2026-12-17",
+      1437.69
+     ],
+     [
+      "2026-12-18",
+      1515.79
+     ],
+     [
+      "2026-12-19",
+      1564.01
+     ],
+     [
+      "2026-12-20",
+      1541.58
+     ],
+     [
+      "2026-12-21",
+      1487.46
+     ],
+     [
+      "2026-12-22",
+      1546.79
+     ]
+    ]
+   }
+  ]
+ }
+}

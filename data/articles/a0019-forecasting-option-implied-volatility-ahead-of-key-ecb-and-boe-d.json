@@ -1,0 +1,1590 @@
+{
+ "slug": "a0019-forecasting-option-implied-volatility-ahead-of-key-ecb-and-boe-d",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:21:11+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "EURUSD",
+  "GBPUSD"
+ ],
+ "snapshot": [
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.069,
+   "chg_1d": -0.16,
+   "chg_1w": -0.4,
+   "chg_1m": -2.28,
+   "chg_1y": -9.14,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "GBPUSD",
+   "name": "GBP/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.2786,
+   "chg_1d": 0.0,
+   "chg_1w": -0.3,
+   "chg_1m": -2.2,
+   "chg_1y": -5.18,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     9
+    ],
+    [
+     6
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [],
+    [
+     7
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     7,
+     11
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     4
+    ],
+    [
+     6
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    5
+   ],
+   [
+    9
+   ],
+   [],
+   [
+    11
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    9
+   ],
+   [],
+   [
+    8
+   ],
+   [
+    6
+   ]
+  ],
+  "terms": [
+   [
+    9
+   ],
+   [
+    7
+   ],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "6.35 × 6.35 × 63 ÷ 252",
+      "result": "10.0806",
+      "given": {
+       "trading days in 3 months (assumption)": 63,
+       "trading days per year (assumption)": 252
+      }
+     },
+     {
+      "expr": "6.05 × 6.05 × 63 ÷ 252",
+      "result": "9.1506",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10.0806 - 9.1506",
+      "result": "0.93",
+      "given": {}
+     },
+     {
+      "expr": "0.93 ÷ 2",
+      "result": "0.465",
+      "given": {
+       "hypothetical number of key events": 2
+      }
+     },
+     {
+      "expr": "0.68 × 0.68",
+      "result": "0.4624",
+      "given": {
+       "trial square root of 0.465 (%)": 0.68
+      }
+     }
+    ],
+    [
+     {
+      "expr": "6.05 ÷ 15.87",
+      "result": "0.3812",
+      "given": {
+       "square root of 252 (approx.)": 15.87,
+       "trading days per year (assumption)": 252
+      }
+     },
+     {
+      "expr": "0.68 ÷ 0.3812",
+      "result": "1.78",
+      "given": {
+       "implied event move from step 2 (%)": 0.68
+      }
+     }
+    ],
+    [
+     {
+      "expr": "(1.0723 - 1.0684) ÷ 1.0709 × 100",
+      "result": "0.364",
+      "given": {
+       "implied event move from step 2 (%)": 0.68
+      }
+     },
+     {
+      "expr": "(1.2800 - 1.2714) ÷ 1.2800 × 100",
+      "result": "0.672",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "مدل‌های پیش‌بینی نوسان ضمنی اختیار معامله قبل از تصمیمات کلیدی ECB و BoE",
+   "dek": "راهنمای نظری و عملی تفکیک «واریانس رویداد» از نوسان عادی در ساختار زمانی نوسان ضمنی EUR/USD و GBP/USD؛ با داده‌های واقعی اختیار معامله و واکنش بازار به نشست‌های دسامبر ECB و BoE.",
+   "sections": [
+    {
+     "h": "بستر موضوع: یک افزایش نرخ و یک غافلگیری",
+     "t": [
+      "بانک مرکزی اروپا در 17 دسامبر سه نرخ کلیدی خود را 25 واحد پایه بالا برد و نرخ تسهیلات سپرده از 2.50 به 2.75 درصد رسید. EUR/USD پیش از تصمیم حدود 1.0709 بود، پس از اعلام تا 1.0723 بالا رفت، پس از کنفرانس خبری لاگارد تا حدود 1.0684 پایین آمد و تا ساعت 11 به وقت نیویورک دوباره نزدیک 1.0706 برگشت.",
+      "در همان روز، کمیتهٔ سیاست پولی بانک انگلستان با رأی 5 به 4 نرخ بهره را در 4 درصد نگه داشت، در حالی که بازار حدود 80 درصد احتمال افزایش نرخ را قیمت‌گذاری کرده بود. GBP/USD پس از اعلام از حدود 1.2800 تا کف 1.2714 سقوط کرد اما روز را حدود 0.30 درصد بالاتر بست. تصمیم بعدی BoE در 4 فوریهٔ 2027 اعلام می‌شود و بانک گفته است افزایش دیگری از همان فوریه ممکن است.",
+      "تا 22 دسامبر، EUR/USD در 1.069 و GBP/USD در 1.2786 بسته شده‌اند. پرسش این مقاله این است که بازار اختیار معامله پیش از نشست‌های بعدی چه اندازه حرکتی را «قیمت» می‌کند و چگونه می‌توان آن را از نوسان عادی جدا کرد."
+     ]
+    },
+    {
+     "h": "مفهوم: واریانس رویداد در ساختار زمانی نوسان ضمنی",
+     "t": [
+      "نوسان ضمنی (Implied Volatility) هر سررسید، میانگین ریسک همهٔ روزهای تا سررسید است. اگر در پنجرهٔ یک سررسید رویدادی برنامه‌ریزی‌شده مانند نشست بانک مرکزی باشد، واریانس کل آن سررسید از دو جزء تشکیل می‌شود: واریانس روزهای عادی و واریانس جهش روز رویداد. مدل‌های کاهش‌یافتهٔ Dubinsky و همکاران دقیقاً همین تفکیک عدم‌قطعیت قیمت در روز اعلام از نوسان روزبه‌روز را با قیمت اختیار معامله برآورد می‌کنند.",
+      "پیامد عملی این است که نوسان ضمنی پیش از رویداد بالا می‌رود و پس از آن فرو می‌ریزد. Patell و Wolfson در مطالعهٔ کلاسیک خود تغییرات نظام‌مند نرخ واریانس ضمنی مدل بلک‌شولز را در روزهای منتهی به اعلام و پس از آن مستند کردند. در بازار ارز، شاخص چولگی ریسک ریورسال 25 دلتا (Risk Reversal) نیز نشان می‌دهد کدام سمت حرکت گران‌تر قیمت‌گذاری شده است.",
+      "رابطهٔ پایه: واریانس کل برابر است با مجذور نوسان ضمنی ضرب در کسر سال. تفاضل واریانس کل یک سررسید شامل رویداد با واریانس پایهٔ همان مدت، برآوردی از واریانس رویداد است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: جهش، عدم‌تقارن و ارزش اطلاعاتی اختیار معامله",
+     "t": [
+      "Dubinsky و همکاران نشان دادند عدم‌قطعیت قیمتی پیش‌بینی‌شده در روز اعلام از نظر کمی بزرگ است، در طول زمان تغییر می‌کند و دربارهٔ نوسان بازده آینده اطلاعات دارد؛ یعنی واریانس رویداد مستخرج از اختیار معامله صرفاً نویز نیست.",
+      "Andersen، Bollerslev، Diebold و Vega با شش سال دادهٔ لحظه‌ای نرخ ارز نشان دادند غافلگیری اعلام‌ها در دلار در برابر مارک، پوند، ین، فرانک و یورو جهش در میانگین شرطی ایجاد می‌کند و واکنش نامتقارن است: خبر بد اثری بزرگ‌تر از خبر خوب دارد.",
+      "شواهد Patell و Wolfson نیز نشان می‌دهد سرمایه‌گذاران اثر انتشار آتی اطلاعات بر قیمت را پیش‌بینی می‌کنند و این انتظار در قیمت اختیار معامله منعکس می‌شود؛ مبنای نظری استخراج «حرکت مورد انتظار» از نوسان ضمنی همین است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار گام پیش از هر نشست",
+     "t": [
+      "دو سررسید انتخاب کنید که یکی رویداد را در بر بگیرد و دیگری نه، یا دوره‌ای که نوسان پایه را بهتر نمایندگی می‌کند.",
+      "واریانس کل هر سررسید را با مجذور نوسان و تعداد روزهای معاملاتی حساب و تفاضل را به تعداد رویدادهای کلیدی پنجره تقسیم کنید.",
+      "حرکت ضمنی روز رویداد را با حرکت روز عادی مقایسه کنید و نتیجه را با احتمال‌های قیمت‌گذاری‌شده در بازار نرخ بهره کنار هم بگذارید.",
+      "پس از رویداد، حرکت تحقق‌یافته را با حرکت ضمنی مقایسه کنید تا بدانید بازار ریسک را بیش یا کم برآورد کرده بود."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: واریانس رویداد EUR/USD از جدول نوسان",
+     "t": [
+      "گام 1: در جدول 22 دسامبر، نوسان ضمنی اتم EUR/USD برای یک ماه 6.05 و برای سه ماه 6.35 است. با فرض 63 روز معاملاتی در سه ماه و 252 روز در سال، واریانس کل سه‌ماهه و واریانس پایه با نوسان یک‌ماهه چنین است.",
+      "گام 2: تفاضل، واریانس مازاد پنجرهٔ سه‌ماهه است. اگر فرض کنیم این مازاد به دو رویداد کلیدی تعلق دارد، سهم هر رویداد 0.465 است و حرکت ضمنی روز رویداد حدود 0.68 درصد می‌شود، چون مجذور 0.68 برابر 0.4624 است.",
+      "گام 3: حرکت یک روز عادی با نوسان یک‌ماهه 6.05 و جذر 252 که حدود 15.87 است، 0.3812 درصد می‌شود؛ پس روز رویداد حدود 1.78 برابر یک روز عادی قیمت‌گذاری شده است.",
+      "گام 4، مقایسه با واقعیت: دامنهٔ EUR/USD در روز تصمیم ECB از 1.0723 تا 1.0684، نسبت به سطح پیش از تصمیم، 0.364 درصد بود؛ اما سقوط GBP/USD از 1.2800 تا 1.2714 پس از غافلگیری BoE به 0.672 درصد رسید، نزدیک به حرکت ضمنی 0.68 درصدی گام 2.",
+      "ریسک ریورسال یک‌ماههٔ EUR/USD در همان جدول −0.87 است؛ یعنی اختیار فروش یورو گران‌تر از اختیار خرید هم‌فاصله قیمت‌گذاری شده و بازار ریسک افت را سنگین‌تر می‌بیند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "تفاضل واریانس سه‌ماهه و یک‌ماهه فقط از رویدادها نمی‌آید؛ شیب عادی ساختار زمانی، صرف ریسک نوسان و رویدادهای دیگر هم در آن هست. تعداد رویدادهای فرضی گام 2 نتیجه را مستقیماً تغییر می‌دهد.",
+      "حرکت ضمنی اندازه را برآورد می‌کند، نه جهت را؛ واکنش EUR/USD در روز ECB بالا رفت، پایین آمد و تقریباً به نقطهٔ شروع بازگشت.",
+      "غافلگیری‌هایی مانند رأی 5 به 4 بانک انگلستان، برخلاف احتمال 80 درصدی بازار، نشان می‌دهد توزیع واقعی دم‌پهن‌تر از تصور است و برآورد نقطه‌ای کافی نیست. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "تاریخ دقیق نشست‌ها را با سررسیدهای اختیار معامله تطبیق دهید.",
+    "واریانس، نه نوسان، را میان سررسیدها تفریق کنید.",
+    "فرض تعداد رویدادهای پنجره را صریح بنویسید و حساسیت نتیجه را بسنجید.",
+    "ریسک ریورسال را برای سنجش سمت گران‌تر ریسک کنار نوسان اتم ببینید.",
+    "پس از هر نشست، حرکت تحقق‌یافته را با حرکت ضمنی ثبت و مقایسه کنید."
+   ],
+   "mistakes": [
+    "تفریق مستقیم نوسان‌ها به‌جای واریانس‌ها.",
+    "برداشت حرکت ضمنی به‌عنوان پیش‌بینی جهت قیمت.",
+    "نادیده گرفتن ریزش نوسان ضمنی پس از رویداد در محاسبهٔ سود و زیان اختیار معامله.",
+    "اتکا به احتمال قیمت‌گذاری‌شدهٔ بازار نرخ بهره به‌عنوان قطعیت."
+   ],
+   "terms": [
+    [
+     "Event Variance",
+     "واریانس رویداد؛ بخشی از واریانس کل سررسید که به جهش قیمت در روز اعلام نسبت داده می‌شود."
+    ],
+    [
+     "ATM Implied Volatility",
+     "نوسان ضمنی اختیار معاملهٔ در قیمت؛ معیار استاندارد بازار ارز برای سطح نوسان مورد انتظار."
+    ],
+    [
+     "25-Delta Risk Reversal",
+     "تفاوت نوسان ضمنی اختیار خرید و فروش 25 دلتا؛ مقدار منفی یعنی اختیار فروش گران‌تر است."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.069 on 2026-12-22; change over 1 day: -0.16%; change over 1 week: -0.4%; change over 1 month: -2.28%; change over 1 year: -9.14%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "GBP/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "GBP/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.2786 on 2026-12-22; change over 1 day: 0.0%; change over 1 week: -0.3%; change over 1 month: -2.2%; change over 1 year: -5.18%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "ECB raises rates (December 2026)",
+   "url": "https://stockanalysis.com/news/ecb-raises-rates-december-2026/",
+   "publisher": "StockAnalysis",
+   "date": "2026-12-17",
+   "excerpt": "The European Central Bank lifted its key interest rate by 0.25% on Thursday, from 2.50% to 2.75%, ... The new 2.75% level is the deposit rate's highest since March 2025. ... Banks will pay 2.90% for weekly loans from the ECB and 3.15% for overnight loans, starting December 23.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "ECB rate decision December 2026: rate hike, Lagarde",
+   "url": "https://www.babypips.com/news/headline-ecb-rate-decision-december-2026-rate-hike-lagarde",
+   "publisher": "BabyPips",
+   "date": "2026-12-17",
+   "excerpt": "raised its three key interest rates by 25 basis points on Thursday, Dec. 17 ... [the deposit facility rate rose] to 2.75% from 2.50% ... EUR/USD: about 1.0706 at 11:00 a.m. ET, little changed from about 1.0709 just before the decision ... EUR/USD briefly popped to about 1.0723 after the decision ... then slipped to around 1.0684 shortly after Lagarde's press conference ended ... The pair drifted back near 1.0706 by 11:00 a.m. ET, almost where it started. ... EUR/USD popped, dipped and drifted back within a few hours of the hike.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bank Rate maintained at 4% - December 2026 Monetary Policy Summary and Minutes",
+   "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+   "publisher": "Bank of England",
+   "date": "2026-12-17",
+   "excerpt": "ending on 16 December 2026 ... voted by a majority of 5-4 to maintain Bank Rate at 4%. ... a further increase as soon as February is possible. ... will be published on 4 February 2027. ... A large majority of respondents expected an increase at one of the December or February meetings. ... implied a peak of 4.5%, up from 4.25% in November.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Bailey's swing vote and the pound's wild Thursday",
+   "url": "https://www.babypips.com/news/headline-baileys-swing-vote-and-the-pounds-wild-thursday-2026-12-18",
+   "publisher": "BabyPips",
+   "date": "2026-12-18",
+   "excerpt": "Markets had priced in an 80% chance of a rate hike, but the Bank of England (BOE) had other plans. ... catching traders who had largely expected a 25 bps hike off guard. ... the Monetary Policy Committee voted 5 to 4 to keep its benchmark interest rate at 4.00% ... five voted to hold rates steady, while four wanted to raise them to 4.25%. ... once the announcement hit at noon London time, the pound took a hit across the board. ... GBP/USD tumbled from around 1.2800 to a session low near 1.2714 ... helped GBP/USD erase its losses and finish roughly 0.30% higher on the day.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "web",
+   "title": "FX options: ATM volatilities and 25-delta risk reversals (22 Dec 2026, 0700 GMT)",
+   "url": "https://fxowebtools.saxobank.com/otc.html",
+   "publisher": "Saxo Bank FX Options web tools",
+   "date": "2026-12-22",
+   "excerpt": "22 Dec 2026, 0700 GMT … ATM Volatilities: Pair | Spot | 1w | 1m | 3m | 6m | 9m | 1y … EURUSD | 1.0679 (-0.05%) | 5.25 (-0.73) | 6.05 (-0.24) | 6.35 (-0.22) | 6.6 (-0.07) | 6.56 (-0.05) | 6.58 (-0.02) … USDJPY | 161.58 (-0.18%) | 4 (-0.75) | 5.89 (-0.36) | 7.06 (-0.25) | 7.48 (-0.14) | 7.72 (-0.13) | 7.93 (-0.07) … 25-Delta Risk Reversal: Pair | Spot | 1w | 1m | 3m | 6m | 9m | 1y … EURUSD | 1.0679 (-0.05%) | -0.68 (+0.06) | -0.87 (-0.02) | -0.91 (+0.01) | -0.95 (+0) | -0.89 (-0.01) | -0.87 (-0.02) … USDJPY | 161.58 (-0.18%) | -1.32 (+0.23) | -1.59 (+0.03) | -1.53 (+0.02) | -1.11 (+0.02) | -0.77 (+0.01) | -0.54 (-0.01)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Anticipated Information Releases Reflected in Call Option Prices",
+   "url": "https://www.gsb.stanford.edu/faculty-research/publications/anticipated-information-releases-reflected-call-option-prices",
+   "publisher": "Elsevier",
+   "date": "1979-08-01",
+   "excerpt": "captures the ex ante information content of a financial reporting event … call option prices on dates leading up to and passing through the disclosure date … investors anticipate that the future release of annual earnings numbers will affect security prices … systematic changes in variance rates implied by the Black-Scholes option pricing model",
+   "authors": "James M. Patell, Mark A. Wolfson",
+   "venue": "Journal of Accounting and Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Option Pricing of Earnings Announcement Risks",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v32y2019i2p646-687..html",
+   "publisher": "Oxford University Press (RePEc record)",
+   "date": "2019-02-01",
+   "excerpt": "This paper uses option prices to learn about the equity price uncertainty surrounding information released on earnings announcement dates. To do this, we introduce reduced-form models and estimators to separate price uncertainty about earnings announcements from normal day-to-day volatility. Empirically, we find strong support for the importance of earnings announcements. We find that the anticipated price uncertainty is quantitatively large, varies across time, and is informative about the future return volatility.",
+   "authors": "Andrew Dubinsky, Michael Johannes, Andreas Kaeck, Norman J. Seeger",
+   "venue": "Review of Financial Studies 32(2), 646-687",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Micro Effects of Macro Announcements: Real-Time Price Discovery in Foreign Exchange",
+   "url": "https://www.nber.org/papers/w8959",
+   "publisher": "American Economic Association / NBER",
+   "date": "2003-03-01",
+   "excerpt": "Using a new dataset consisting of six years of real-time exchange rate quotations, macroeconomic expectations, and macroeconomic realizations (announcements), we characterize the conditional means of U.S. dollar spot exchange rates versus German Mark, British Pound, Japanese Yen, Swiss Franc, and the Euro. In particular, we find that announcement surprises (that is, divergences between expectations and realizations, or 'news') produce conditional mean jumps; hence high-frequency exchange rate dynamics are linked to fundamentals. ... The sign effect refers to the fact that the market reacts to news in an asymmetric fashion: bad news has greater impact than good news",
+   "authors": "Torben G. Andersen, Tim Bollerslev, Francis X. Diebold, Clara Vega",
+   "venue": "American Economic Review 93(1), 38-62",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Risk reversal",
+   "url": "https://en.wikipedia.org/wiki/Risk_reversal",
+   "publisher": "Wikipedia",
+   "date": "2026-09-04",
+   "excerpt": "the 25 risk reversal is the vol of the 25 delta call less the vol of the 25 delta put … The 25 delta put is the put whose strike has been chosen such that the delta is -25% … A positive risk reversal means the implied volatility of calls is greater than the implied volatility of similar puts",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1021,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 19,
+ "queue_by": "omid",
+ "publish_at": "2027-02-03T04:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "EURUSD",
+    "name": "EUR/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.1394
+     ],
+     [
+      "2026-07-01",
+      1.1383
+     ],
+     [
+      "2026-07-02",
+      1.1399
+     ],
+     [
+      "2026-07-03",
+      1.1448
+     ],
+     [
+      "2026-07-06",
+      1.1415
+     ],
+     [
+      "2026-07-07",
+      1.1433
+     ],
+     [
+      "2026-07-08",
+      1.1404
+     ],
+     [
+      "2026-07-09",
+      1.1435
+     ],
+     [
+      "2026-07-10",
+      1.143
+     ],
+     [
+      "2026-07-13",
+      1.1424
+     ],
+     [
+      "2026-07-14",
+      1.1405
+     ],
+     [
+      "2026-07-15",
+      1.1406
+     ],
+     [
+      "2026-07-16",
+      1.1467
+     ],
+     [
+      "2026-07-17",
+      1.1435
+     ],
+     [
+      "2026-07-20",
+      1.1426
+     ],
+     [
+      "2026-07-21",
+      1.1418
+     ],
+     [
+      "2026-07-22",
+      1.1408
+     ],
+     [
+      "2026-07-23",
+      1.1392
+     ],
+     [
+      "2026-07-24",
+      1.1377
+     ],
+     [
+      "2026-07-27",
+      1.1389
+     ],
+     [
+      "2026-07-28",
+      1.1367
+     ],
+     [
+      "2026-07-29",
+      1.138
+     ],
+     [
+      "2026-07-30",
+      1.1476
+     ],
+     [
+      "2026-07-31",
+      1.1485
+     ],
+     [
+      "2026-08-03",
+      1.1535
+     ],
+     [
+      "2026-08-04",
+      1.1515
+     ],
+     [
+      "2026-08-05",
+      1.1554
+     ],
+     [
+      "2026-08-06",
+      1.1542
+     ],
+     [
+      "2026-08-07",
+      1.1535
+     ],
+     [
+      "2026-08-10",
+      1.1555
+     ],
+     [
+      "2026-08-11",
+      1.154
+     ],
+     [
+      "2026-08-12",
+      1.1545
+     ],
+     [
+      "2026-08-13",
+      1.1534
+     ],
+     [
+      "2026-08-14",
+      1.1567
+     ],
+     [
+      "2026-08-17",
+      1.1593
+     ],
+     [
+      "2026-08-18",
+      1.1576
+     ],
+     [
+      "2026-08-19",
+      1.1605
+     ],
+     [
+      "2026-08-20",
+      1.1681
+     ],
+     [
+      "2026-08-21",
+      1.1699
+     ],
+     [
+      "2026-08-24",
+      1.1664
+     ],
+     [
+      "2026-08-25",
+      1.1662
+     ],
+     [
+      "2026-08-26",
+      1.1669
+     ],
+     [
+      "2026-08-27",
+      1.1645
+     ],
+     [
+      "2026-08-28",
+      1.1643
+     ],
+     [
+      "2026-08-31",
+      1.1596
+     ],
+     [
+      "2026-09-01",
+      1.159
+     ],
+     [
+      "2026-09-02",
+      1.1578
+     ],
+     [
+      "2026-09-03",
+      1.1615
+     ],
+     [
+      "2026-09-04",
+      1.1622
+     ],
+     [
+      "2026-09-07",
+      1.1622
+     ],
+     [
+      "2026-09-08",
+      1.1614
+     ],
+     [
+      "2026-09-09",
+      1.1652
+     ],
+     [
+      "2026-09-10",
+      1.1616
+     ],
+     [
+      "2026-09-11",
+      1.1592
+     ],
+     [
+      "2026-09-14",
+      1.1551
+     ],
+     [
+      "2026-09-15",
+      1.1539
+     ],
+     [
+      "2026-09-16",
+      1.1537
+     ],
+     [
+      "2026-09-17",
+      1.1481
+     ],
+     [
+      "2026-09-18",
+      1.146
+     ],
+     [
+      "2026-09-21",
+      1.149
+     ],
+     [
+      "2026-09-22",
+      1.1463
+     ],
+     [
+      "2026-09-23",
+      1.1411
+     ],
+     [
+      "2026-09-24",
+      1.1367
+     ],
+     [
+      "2026-09-25",
+      1.1403
+     ],
+     [
+      "2026-09-28",
+      1.1378
+     ],
+     [
+      "2026-09-29",
+      1.1355
+     ],
+     [
+      "2026-09-30",
+      1.1355
+     ],
+     [
+      "2026-10-01",
+      1.1298
+     ],
+     [
+      "2026-10-02",
+      1.1225
+     ],
+     [
+      "2026-10-05",
+      1.1204
+     ],
+     [
+      "2026-10-06",
+      1.1269
+     ],
+     [
+      "2026-10-07",
+      1.1177
+     ],
+     [
+      "2026-10-08",
+      1.1186
+     ],
+     [
+      "2026-10-09",
+      1.1206
+     ],
+     [
+      "2026-10-12",
+      1.1181
+     ],
+     [
+      "2026-10-13",
+      1.1188
+     ],
+     [
+      "2026-10-14",
+      1.1195
+     ],
+     [
+      "2026-10-15",
+      1.1208
+     ],
+     [
+      "2026-10-16",
+      1.1253
+     ],
+     [
+      "2026-10-19",
+      1.1225
+     ],
+     [
+      "2026-10-20",
+      1.1215
+     ],
+     [
+      "2026-10-21",
+      1.1234
+     ],
+     [
+      "2026-10-22",
+      1.1205
+     ],
+     [
+      "2026-10-23",
+      1.1193
+     ],
+     [
+      "2026-10-26",
+      1.1188
+     ],
+     [
+      "2026-10-27",
+      1.115
+     ],
+     [
+      "2026-10-28",
+      1.1133
+     ],
+     [
+      "2026-10-29",
+      1.113
+     ],
+     [
+      "2026-10-30",
+      1.1172
+     ],
+     [
+      "2026-11-02",
+      1.1216
+     ],
+     [
+      "2026-11-03",
+      1.1179
+     ],
+     [
+      "2026-11-04",
+      1.1267
+     ],
+     [
+      "2026-11-05",
+      1.1224
+     ],
+     [
+      "2026-11-06",
+      1.1165
+     ],
+     [
+      "2026-11-09",
+      1.1193
+     ],
+     [
+      "2026-11-10",
+      1.1214
+     ],
+     [
+      "2026-11-11",
+      1.1127
+     ],
+     [
+      "2026-11-12",
+      1.1081
+     ],
+     [
+      "2026-11-13",
+      1.1052
+     ],
+     [
+      "2026-11-16",
+      1.1014
+     ],
+     [
+      "2026-11-17",
+      1.0989
+     ],
+     [
+      "2026-11-18",
+      1.0968
+     ],
+     [
+      "2026-11-19",
+      1.0992
+     ],
+     [
+      "2026-11-20",
+      1.099
+     ],
+     [
+      "2026-11-23",
+      1.0939
+     ],
+     [
+      "2026-11-24",
+      1.0963
+     ],
+     [
+      "2026-11-25",
+      1.0935
+     ],
+     [
+      "2026-11-26",
+      1.0975
+     ],
+     [
+      "2026-11-27",
+      1.0957
+     ],
+     [
+      "2026-11-30",
+      1.0894
+     ],
+     [
+      "2026-12-01",
+      1.0907
+     ],
+     [
+      "2026-12-02",
+      1.0856
+     ],
+     [
+      "2026-12-03",
+      1.0827
+     ],
+     [
+      "2026-12-04",
+      1.0801
+     ],
+     [
+      "2026-12-07",
+      1.0865
+     ],
+     [
+      "2026-12-08",
+      1.0846
+     ],
+     [
+      "2026-12-09",
+      1.088
+     ],
+     [
+      "2026-12-10",
+      1.0855
+     ],
+     [
+      "2026-12-11",
+      1.082
+     ],
+     [
+      "2026-12-14",
+      1.0754
+     ],
+     [
+      "2026-12-15",
+      1.0733
+     ],
+     [
+      "2026-12-16",
+      1.0704
+     ],
+     [
+      "2026-12-17",
+      1.0711
+     ],
+     [
+      "2026-12-18",
+      1.0704
+     ],
+     [
+      "2026-12-21",
+      1.0707
+     ],
+     [
+      "2026-12-22",
+      1.069
+     ]
+    ]
+   },
+   {
+    "id": "GBPUSD",
+    "name": "GBP/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.3221
+     ],
+     [
+      "2026-07-01",
+      1.324
+     ],
+     [
+      "2026-07-02",
+      1.3306
+     ],
+     [
+      "2026-07-03",
+      1.3355
+     ],
+     [
+      "2026-07-06",
+      1.3345
+     ],
+     [
+      "2026-07-07",
+      1.3386
+     ],
+     [
+      "2026-07-08",
+      1.3348
+     ],
+     [
+      "2026-07-09",
+      1.3396
+     ],
+     [
+      "2026-07-10",
+      1.3423
+     ],
+     [
+      "2026-07-13",
+      1.3388
+     ],
+     [
+      "2026-07-14",
+      1.3384
+     ],
+     [
+      "2026-07-15",
+      1.3404
+     ],
+     [
+      "2026-07-16",
+      1.3511
+     ],
+     [
+      "2026-07-17",
+      1.3437
+     ],
+     [
+      "2026-07-20",
+      1.346
+     ],
+     [
+      "2026-07-21",
+      1.3401
+     ],
+     [
+      "2026-07-22",
+      1.3368
+     ],
+     [
+      "2026-07-23",
+      1.3352
+     ],
+     [
+      "2026-07-24",
+      1.3324
+     ],
+     [
+      "2026-07-27",
+      1.3317
+     ],
+     [
+      "2026-07-28",
+      1.3287
+     ],
+     [
+      "2026-07-29",
+      1.3289
+     ],
+     [
+      "2026-07-30",
+      1.3389
+     ],
+     [
+      "2026-07-31",
+      1.3421
+     ],
+     [
+      "2026-08-03",
+      1.347
+     ],
+     [
+      "2026-08-04",
+      1.3446
+     ],
+     [
+      "2026-08-05",
+      1.3479
+     ],
+     [
+      "2026-08-06",
+      1.3467
+     ],
+     [
+      "2026-08-07",
+      1.345
+     ],
+     [
+      "2026-08-10",
+      1.3504
+     ],
+     [
+      "2026-08-11",
+      1.35
+     ],
+     [
+      "2026-08-12",
+      1.3525
+     ],
+     [
+      "2026-08-13",
+      1.3492
+     ],
+     [
+      "2026-08-14",
+      1.3537
+     ],
+     [
+      "2026-08-17",
+      1.3559
+     ],
+     [
+      "2026-08-18",
+      1.3526
+     ],
+     [
+      "2026-08-19",
+      1.3556
+     ],
+     [
+      "2026-08-20",
+      1.3626
+     ],
+     [
+      "2026-08-21",
+      1.3656
+     ],
+     [
+      "2026-08-24",
+      1.3634
+     ],
+     [
+      "2026-08-25",
+      1.3632
+     ],
+     [
+      "2026-08-26",
+      1.363
+     ],
+     [
+      "2026-08-27",
+      1.3582
+     ],
+     [
+      "2026-08-28",
+      1.3583
+     ],
+     [
+      "2026-08-31",
+      1.3539
+     ],
+     [
+      "2026-09-01",
+      1.3531
+     ],
+     [
+      "2026-09-02",
+      1.3483
+     ],
+     [
+      "2026-09-03",
+      1.3497
+     ],
+     [
+      "2026-09-04",
+      1.353
+     ],
+     [
+      "2026-09-07",
+      1.3531
+     ],
+     [
+      "2026-09-08",
+      1.3546
+     ],
+     [
+      "2026-09-09",
+      1.3565
+     ],
+     [
+      "2026-09-10",
+      1.352
+     ],
+     [
+      "2026-09-11",
+      1.3508
+     ],
+     [
+      "2026-09-14",
+      1.3494
+     ],
+     [
+      "2026-09-15",
+      1.3483
+     ],
+     [
+      "2026-09-16",
+      1.3456
+     ],
+     [
+      "2026-09-17",
+      1.3376
+     ],
+     [
+      "2026-09-18",
+      1.3344
+     ],
+     [
+      "2026-09-21",
+      1.3395
+     ],
+     [
+      "2026-09-22",
+      1.3363
+     ],
+     [
+      "2026-09-23",
+      1.3276
+     ],
+     [
+      "2026-09-24",
+      1.322
+     ],
+     [
+      "2026-09-25",
+      1.3252
+     ],
+     [
+      "2026-09-28",
+      1.3263
+     ],
+     [
+      "2026-09-29",
+      1.3247
+     ],
+     [
+      "2026-09-30",
+      1.3286
+     ],
+     [
+      "2026-10-01",
+      1.3234
+     ],
+     [
+      "2026-10-02",
+      1.3201
+     ],
+     [
+      "2026-10-05",
+      1.3225
+     ],
+     [
+      "2026-10-06",
+      1.3276
+     ],
+     [
+      "2026-10-07",
+      1.3205
+     ],
+     [
+      "2026-10-08",
+      1.3207
+     ],
+     [
+      "2026-10-09",
+      1.322
+     ],
+     [
+      "2026-10-12",
+      1.3235
+     ],
+     [
+      "2026-10-13",
+      1.3247
+     ],
+     [
+      "2026-10-14",
+      1.3267
+     ],
+     [
+      "2026-10-15",
+      1.3247
+     ],
+     [
+      "2026-10-16",
+      1.3335
+     ],
+     [
+      "2026-10-19",
+      1.3331
+     ],
+     [
+      "2026-10-20",
+      1.3347
+     ],
+     [
+      "2026-10-21",
+      1.3402
+     ],
+     [
+      "2026-10-22",
+      1.3376
+     ],
+     [
+      "2026-10-23",
+      1.3368
+     ],
+     [
+      "2026-10-26",
+      1.3348
+     ],
+     [
+      "2026-10-27",
+      1.3328
+     ],
+     [
+      "2026-10-28",
+      1.3288
+     ],
+     [
+      "2026-10-29",
+      1.3317
+     ],
+     [
+      "2026-10-30",
+      1.3399
+     ],
+     [
+      "2026-11-02",
+      1.3419
+     ],
+     [
+      "2026-11-03",
+      1.3411
+     ],
+     [
+      "2026-11-04",
+      1.35
+     ],
+     [
+      "2026-11-05",
+      1.3459
+     ],
+     [
+      "2026-11-06",
+      1.3385
+     ],
+     [
+      "2026-11-09",
+      1.3416
+     ],
+     [
+      "2026-11-10",
+      1.3423
+     ],
+     [
+      "2026-11-11",
+      1.3307
+     ],
+     [
+      "2026-11-12",
+      1.3256
+     ],
+     [
+      "2026-11-13",
+      1.3227
+     ],
+     [
+      "2026-11-16",
+      1.3198
+     ],
+     [
+      "2026-11-17",
+      1.3191
+     ],
+     [
+      "2026-11-18",
+      1.3168
+     ],
+     [
+      "2026-11-19",
+      1.3151
+     ],
+     [
+      "2026-11-20",
+      1.3125
+     ],
+     [
+      "2026-11-23",
+      1.3074
+     ],
+     [
+      "2026-11-24",
+      1.3098
+     ],
+     [
+      "2026-11-25",
+      1.306
+     ],
+     [
+      "2026-11-26",
+      1.3104
+     ],
+     [
+      "2026-11-27",
+      1.3122
+     ],
+     [
+      "2026-11-30",
+      1.3048
+     ],
+     [
+      "2026-12-01",
+      1.3056
+     ],
+     [
+      "2026-12-02",
+      1.3019
+     ],
+     [
+      "2026-12-03",
+      1.2982
+     ],
+     [
+      "2026-12-04",
+      1.2949
+     ],
+     [
+      "2026-12-07",
+      1.2986
+     ],
+     [
+      "2026-12-08",
+      1.2991
+     ],
+     [
+      "2026-12-09",
+      1.3047
+     ],
+     [
+      "2026-12-10",
+      1.3013
+     ],
+     [
+      "2026-12-11",
+      1.2957
+     ],
+     [
+      "2026-12-14",
+      1.2873
+     ],
+     [
+      "2026-12-15",
+      1.2825
+     ],
+     [
+      "2026-12-16",
+      1.276
+     ],
+     [
+      "2026-12-17",
+      1.2774
+     ],
+     [
+      "2026-12-18",
+      1.2796
+     ],
+     [
+      "2026-12-21",
+      1.2786
+     ],
+     [
+      "2026-12-22",
+      1.2786
+     ]
+    ]
+   }
+  ]
+ }
+}

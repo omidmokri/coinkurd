@@ -1,0 +1,1645 @@
+{
+ "slug": "a0214-modelling-event-risk-around-opec-meetings-and-its-effect-on-vola",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:21:22+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "BRENT",
+  "OIL"
+ ],
+ "snapshot": [
+  {
+   "id": "BRENT",
+   "name": "Brent crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-22",
+   "close": 93.9,
+   "chg_1d": 3.63,
+   "chg_1w": 12.9,
+   "chg_1m": 1.44,
+   "chg_1y": 55.28,
+   "source": "Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI oil",
+   "group": "energy",
+   "unit": "USD/bbl",
+   "date": "2026-12-15",
+   "close": 77.73,
+   "chg_1m": -15.47,
+   "source": "FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     11
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     1
+    ],
+    [
+     3
+    ],
+    []
+   ],
+   [
+    [
+     3
+    ],
+    [
+     5
+    ],
+    [
+     12,
+     8
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    5
+   ],
+   [],
+   [
+    11
+   ],
+   [
+    8
+   ],
+   []
+  ],
+  "mistakes": [
+   [],
+   [
+    7,
+    8
+   ],
+   [
+    12
+   ],
+   [
+    3
+   ]
+  ],
+  "terms": [
+   [
+    11
+   ],
+   [
+    7
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "10 × 2.12 × 2.12",
+      "result": "44.94",
+      "given": {
+       "فرضی: روزهای معاملاتی تا سررسید": 10,
+       "فرضی: نوسان ضمنی متوسط روزانه (%)": 2.12,
+       "فرضی: نوسان عادی روزانه (%)": 2
+      }
+     },
+     {
+      "expr": "9 × 2 × 2",
+      "result": "36",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "44.94 - 36",
+      "result": "8.94",
+      "given": {}
+     },
+     {
+      "expr": "3 × 3",
+      "result": "9",
+      "given": {}
+     },
+     {
+      "expr": "3 ÷ 2",
+      "result": "1.5",
+      "given": {}
+     },
+     {
+      "expr": "8.94 ÷ 44.94 × 100",
+      "result": "19.9",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "93.9 × 3 ÷ 100",
+      "result": "2.817",
+      "given": {}
+     },
+     {
+      "expr": "93.9 - 2.817",
+      "result": "91.08",
+      "given": {}
+     },
+     {
+      "expr": "93.9 + 2.817",
+      "result": "96.72",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "90.02 - 82.61",
+      "result": "7.41",
+      "given": {}
+     },
+     {
+      "expr": "7.41 ÷ 82.61 × 100",
+      "result": "8.97",
+      "given": {}
+     },
+     {
+      "expr": "8.97 ÷ 3",
+      "result": "2.99",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10000 × 1 ÷ 100",
+      "result": "100",
+      "given": {
+       "فرضی: اندازهٔ حساب (دلار)": 10000,
+       "فرضی: ریسک هر معامله (%)": 1
+      }
+     },
+     {
+      "expr": "2 × 2",
+      "result": "4",
+      "given": {}
+     },
+     {
+      "expr": "100 ÷ 4 × 100",
+      "result": "2500",
+      "given": {}
+     },
+     {
+      "expr": "2 × 3",
+      "result": "6",
+      "given": {}
+     },
+     {
+      "expr": "100 ÷ 6 × 100",
+      "result": "1666.67",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "مدل‌سازی ریسک رویداد در اطراف نشست‌های اوپک و تأثیر آن بر نوسان",
+   "dek": "آموزش کمی‌سازی ریسک رویداد در اطراف نشست‌های اوپک‌پلاس با تفکیک واریانس روز نشست از واریانس روزهای عادی؛ بر پایهٔ تعویق تصمیم سهمیه‌های 2027، جهش برنت در هفتهٔ حمله به نفتکش‌ها و محاسبهٔ گام‌به‌گام حرکت ضمنی روز رویداد.",
+   "sections": [
+    {
+     "h": "بستر موضوع: تعویق تصمیم اوپک‌پلاس و جهش برنت در هفتهٔ حمله به نفتکش‌ها",
+     "t": [
+      "چهل‌ودومین نشست وزیران اوپک و غیراوپک در 29 نوامبر به‌صورت مجازی برگزار شد و تصمیم دربارهٔ سهمیه‌های تولید 2027 را به تعویق انداخت؛ تصمیم مهم بعدی به ژوئن 2027 یا زودتر «اگر شرایط بازار ایجاب کند» موکول شد و ارزیابی ظرفیت پایدار تولید قرار است تا پایان مارس 2027 کامل شود.",
+      "یک ماه پیش از آن، زیرگروه هفت‌کشوری به رهبری عربستان و روسیه سهمیه‌های دسامبر را ثابت نگه داشته بود، در حالی که قیمت آتی نفت در لندن در هفتهٔ قبل از آن تا 118 دلار در هر بشکه بالا رفته بود.",
+      "اکنون ریسک رویداد از نشست برنامه‌ریزی‌شده به شوک‌های برنامه‌ریزی‌نشده منتقل شده است: برنت پس از لمس کف چهارماهه 82.61 دلار در 15 دسامبر، در هفتهٔ منتهی به 18 دسامبر با رشد 6.2% در 90.02 دلار بسته شد؛ در همان دوره ایران در یک بازهٔ 24 ساعته دست‌کم هشت نفتکش را هدف گرفت. بر پایهٔ داده‌های سایت، برنت در 22 دسامبر در 93.9 دلار بسته شد؛ رشد یک‌روزه 3.63%، یک‌هفته‌ای 12.9% و یک‌ساله 55.28%.",
+      "در مقابل، نفت WTI در دادهٔ سایت تا 15 دسامبر در 77.73 دلار بسته شده و تغییر یک‌ماههٔ آن -15.47% بوده است؛ برنت نیز از ابتدای سال 49% رشد کرده و آژانس بین‌المللی انرژی تولید جهانی 2027 را 106.9 میلیون بشکه در روز پیش‌بینی می‌کند. چنین واگرایی‌ای نشان می‌دهد عرضهٔ پایه کافی است، اما ریسک اختلال حمل‌ونقل در قیمت وارد شده است."
+     ]
+    },
+    {
+     "h": "مفهوم: ریسک رویداد به‌عنوان جهش واریانس در یک روز مشخص",
+     "t": [
+      "ریسک رویداد (Event Risk) یعنی بخشی از عدم‌قطعیت قیمت که نه به‌تدریج، بلکه در یک لحظهٔ مشخص آزاد می‌شود. برای نفت، نشست اوپک‌پلاس نمونهٔ کلاسیک است. کانزیگ با استفاده از ویژگی‌های نهادی اوپک و دادهٔ پرتکرار، «شوک خبری عرضهٔ نفت» را شناسایی کرد: خبر منفی فوراً قیمت را بالا می‌برد، تولید را به‌تدریج کاهش می‌دهد و موجودی‌ها را افزایش می‌دهد.",
+      "کیلیان یادآوری می‌کند که همهٔ شوک‌های نفتی یکسان نیستند: شوک عرضه، شوک تقاضای کل کالاهای صنعتی و شوک تقاضای خاص بازار نفت اثرهای متفاوتی دارند. بنابراین مدل ریسک رویداد اوپک باید فقط مؤلفهٔ «خبر عرضه» را جدا کند، نه هر جهش قیمت را.",
+      "در قالب کمّی، واریانس کل تا سررسید یک اختیار معامله برابر است با واریانس روزهای عادی به‌اضافهٔ واریانس روز رویداد. دوبینسکی و همکاران دقیقاً همین تفکیک را برای اعلام سود شرکت‌ها انجام دادند: جدا کردن عدم‌قطعیت روز اعلام از نوسان روزمره با استفاده از قیمت اختیارها."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: نوسان ضمنی پیش و پس از رویدادهای برنامه‌ریزی‌شده",
+     "t": [
+      "پاتل و وولفسون نشان دادند قیمت اختیارهای خرید در روزهای منتهی به انتشار اطلاعات و پس از آن تغییرات نظام‌مندی در واریانس ضمنی مدل بلک‌شولز نشان می‌دهد؛ یعنی بازار رویداد را پیش از وقوع در قیمت ریسک لحاظ می‌کند.",
+      "دوبینسکی و همکاران دریافتند عدم‌قطعیت پیش‌بینی‌شدهٔ روز اعلام از نظر کمّی بزرگ است، در طول زمان تغییر می‌کند و دربارهٔ نوسان آتی اطلاعات دارد. گائو، شینگ و ژانگ نیز نشان دادند استرادل‌های در پول از 3 روز پیش از اعلام سود به‌طور میانگین بازده بسیار معنادار 3.34% دارند، در حالی که استرادل‌ها در حالت عادی بازده منفی دارند؛ تفسیر آن‌ها این است که سرمایه‌گذاران بزرگی عدم‌قطعیت حول رویداد را دست‌کم می‌گیرند.",
+      "مک‌کینلی چارچوب مطالعهٔ رویداد را این‌گونه صورت‌بندی می‌کند: اگر بازار عقلانی باشد، اثر رویداد بی‌درنگ در قیمت‌ها منعکس می‌شود و می‌توان آن را با بررسی قیمت‌ها در اطراف رویداد اندازه گرفت. برای نفت، این یعنی مقایسهٔ بازده روز نشست با بازده مورد انتظار روزهای عادی."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: تفکیک واریانس روز نشست از واریانس روزهای عادی",
+     "t": [
+      "نوسان روزانهٔ عادی را از دوره‌ای بدون نشست برآورد کنید (σ عادی).",
+      "نوسان ضمنی متوسط روزانهٔ اختیارهایی را که سررسیدشان بعد از نشست است بخوانید (σ ضمنی) و تعداد روزهای معاملاتی تا سررسید (N) را بشمارید.",
+      "واریانس روز نشست برابر است با N × σ ضمنی به توان دو منهای (N − 1) × σ عادی به توان دو؛ ریشهٔ دوم آن «حرکت مورد انتظار روز رویداد» است، همان منطق تفکیکی که دوبینسکی و همکاران به کار بردند.",
+      "در دوره‌هایی که اوپک‌پلاس تصمیم را به تعویق انداخته، مانند وضعیت فعلی تا ژوئن 2027، وزن ریسک رویداد برنامه‌ریزی‌شده کمتر و وزن شوک‌های ژئوپلیتیک بیشتر است؛ مدل را با همین واقعیت تنظیم کنید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: حرکت ضمنی روز رویداد روی برنت",
+     "t": [
+      "گام 1: ورودی‌های فرضی: N برابر 10 روز معاملاتی، نوسان ضمنی متوسط روزانه 2.12% و نوسان عادی روزانه 2%. واریانس کل 44.94 و واریانس 9 روز عادی 36 است.",
+      "گام 2: واریانس روز رویداد 8.94 است که ریشهٔ دوم آن تقریباً 3% است (چون 3 × 3 برابر 9 است). یعنی حرکت مورد انتظار روز نشست 1.5 برابر یک روز عادی است و سهم آن از واریانس کل 19.9% است.",
+      "گام 3: این حرکت را روی برنت 93.9 دلاری پیاده کنید: یک انحراف معیار روز رویداد 2.817 دلار است و بازهٔ یک‌انحراف‌معیاری از 91.08 تا 96.72 دلار امتداد می‌یابد.",
+      "گام 4: با واقعیت مقایسه کنید. بازگشت برنت از 82.61 به 90.02 دلار در هفتهٔ حمله به نفتکش‌ها 7.41 دلار یا 8.97% بود؛ تقریباً سه برابر حرکت یک‌انحراف‌معیاری مدل. این شکاف نشان می‌دهد ریسک رویداد ژئوپلیتیک در این مدل فرضی کم برآورد شده است.",
+      "گام 5: اندازهٔ موقعیت فرضی: با حساب 10,000 دلاری و ریسک 1%، سقف زیان 100 دلار است. اگر حد ضرر دو برابر نوسان عادی (4%) باشد، ارزش اسمی 2,500 دلار است؛ اگر دو برابر حرکت روز رویداد (6%) باشد، به 1,666.67 دلار کاهش می‌یابد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "مدل تفکیک واریانس فقط ریسک رویدادهای برنامه‌ریزی‌شده را می‌سنجد. شوکی مانند حمله به نفتکش‌ها در هیچ تقویمی نیست و، همان‌طور که مثال نشان داد، می‌تواند چند برابر برآورد مدل حرکت بسازد.",
+      "تعویق تصمیم اوپک‌پلاس به معنای حذف ریسک نیست؛ بند «یا زودتر اگر شرایط بازار ایجاب کند» یعنی نشست اضطراری همیشه ممکن است.",
+      "یافتهٔ گائو و همکاران دربارهٔ استرادل‌ها از بازار سهام آمده است و انتقال آن به نفت آزمون مستقل لازم دارد؛ ترکیب شوک‌های عرضه و تقاضا نیز، به گفتهٔ کیلیان، رابطه‌ها را ناپایدار می‌کند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "تاریخ نشست بعدی اوپک‌پلاس و امکان نشست اضطراری را در تقویم ثبت کنید.",
+    "نوسان عادی روزانه را از دوره‌ای بدون رویداد برآورد کنید.",
+    "واریانس روز رویداد را از نوسان ضمنی سررسیدهای بعد از نشست استخراج کنید.",
+    "نوع شوک (عرضه، تقاضای کل یا تقاضای خاص نفت) را پیش از تفسیر حرکت قیمت تشخیص دهید.",
+    "اندازهٔ موقعیت را با حرکت مورد انتظار روز رویداد، نه نوسان عادی، تنظیم کنید."
+   ],
+   "mistakes": [
+    "استفاده از نوسان تاریخی ساده که جهش روز نشست را در میانگین روزهای عادی حل می‌کند.",
+    "یکی دانستن هر جهش قیمت نفت با خبر عرضهٔ اوپک.",
+    "فرض این‌که بازار همیشه ریسک رویداد را کامل قیمت‌گذاری می‌کند، در حالی که شواهد استرادل خلاف آن را نشان می‌دهد.",
+    "نادیده گرفتن ریسک‌های ژئوپلیتیک برنامه‌ریزی‌نشده در دوره‌ای که سیاست تولید ثابت است."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "بخشی از عدم‌قطعیت قیمت که در زمان مشخص یک رویداد، مانند نشست اوپک، به‌صورت جهشی آزاد می‌شود."
+    ],
+    [
+     "Oil Supply News Shock",
+     "تغییر انتظارات بازار دربارهٔ عرضهٔ آیندهٔ نفت که کانزیگ با دادهٔ پرتکرار اعلامیه‌های اوپک شناسایی کرد."
+    ],
+    [
+     "Event Study",
+     "روشی برای اندازه‌گیری اثر یک رویداد از طریق مقایسهٔ بازده اطراف آن با بازده مورد انتظار."
+    ],
+    [
+     "Implied Volatility",
+     "نوسانی که از قیمت اختیار معامله استخراج می‌شود و انتظار بازار از عدم‌قطعیت آینده را نشان می‌دهد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 93.9 on 2026-12-22; change over 1 day: 3.63%; change over 1 week: 12.9%; change over 1 month: 1.44%; change over 1 year: 55.28%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "WTI oil — FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-15",
+   "excerpt": "WTI oil (USD/bbl), source FRED DCOILWTICO: daily close 77.73 on 2026-12-15; change over 1 month: -15.47%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Brent rises 6.2% in week to Dec 18 after tanker attacks",
+   "url": "https://nationthailand.com/news/world/40074805",
+   "publisher": "Nation Thailand",
+   "date": "2026-12-18",
+   "excerpt": "Brent crude gained 6.2% over the week ending December 18 to settle at US$90.02 a barrel. ... Brent had touched a four-month low of US$82.61 a barrel on December 15. ... West Texas Intermediate for January delivery fell 26 US cents, or 0.32%, to US$81.25 a barrel. ... Iran struck at least eight tankers—six carrying crude—in a single 24-hour period.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Brent rises 0.6% on Dec 21 as Iran steps up tanker attacks",
+   "url": "https://nationthailand.com/news/world/40074861",
+   "publisher": "Nation Thailand",
+   "date": "2026-12-21",
+   "excerpt": "US West Texas Intermediate (WTI) for January delivery gained 0.4% to US$81.58 a barrel. The more actively traded February WTI contract climbed 0.5% to US$81.09 a barrel. ... a 6.2% gain in the week to December 18, when the international benchmark closed at US$90.02 a barrel. ... Brent crude is up 49% since the start of the year ... the IEA forecast global oil production of 106.9 million barrels a day in 2027",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "OPEC+ keeps oil production policy unchanged, defers decision on 2027 targets to June",
+   "url": "https://newsonair.gov.in/opec-keeps-oil-production-policy-unchanged-defers-decision-on-2027-targets-to-june/",
+   "publisher": "All India Radio News (newsonair.gov.in)",
+   "date": "2026-11-30",
+   "excerpt": "The decision was taken at the 42nd OPEC and non-OPEC Ministerial Meeting held virtually on Sunday, November 29. The group has also decided to postpone a decision on 2027 production targets for the member countries. ... the next major decision has been left until June 2027, or earlier if market conditions require it. ... These discussions are expected to be completed by the end of March 2027. ... The production targets for the next period will be decided at the group's next ministerial meeting in June.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "OPEC+ subgroup keeps oil production quotas unchanged for December",
+   "url": "https://www.worldoil.com/news/2026/11/1/opec-subgroup-keeps-oil-production-quotas-unchanged-for-december/",
+   "publisher": "World Oil",
+   "date": "2026-11-01",
+   "excerpt": "A subgroup of seven countries led by Saudi Arabia and Russia will maintain current targets. ... Oil futures rallied to $118 a barrel in London last week. ... they would pause quota hikes through the end of this year. ... Policy for next year will be settled at a full ministerial meeting on Nov. 29.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "The Macroeconomic Effects of Oil Supply News: Evidence from OPEC Announcements",
+   "url": "https://www.aeaweb.org/doi/10.1257/aer.20190964",
+   "publisher": "American Economic Association",
+   "date": "2021-04-01",
+   "excerpt": "This paper studies how changes in oil supply expectations affect the oil price and the macroeconomy. Using a novel identification design, exploiting institutional features of OPEC and high-frequency data, I identify an oil supply news shock. These shocks have statistically and economically significant effects. Negative news leads to an immediate increase in oil prices, a gradual fall in oil production, and an increase in inventories. This has consequences for the US economy: activity falls, prices and inflation expectations rise, and the dollar depreciates, providing evidence for a strong channel operating through supply expectations.",
+   "authors": "Diego R. Känzig",
+   "venue": "American Economic Review",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Not All Oil Price Shocks Are Alike: Disentangling Demand and Supply Shocks in the Crude Oil Market",
+   "url": "https://ideas.repec.org/a/aea/aecrev/v99y2009i3p1053-69.html",
+   "publisher": "IDEAS/RePEc",
+   "date": "2009-06-01",
+   "excerpt": "Shocks to the real price of oil may reflect oil supply shocks, shocks to the global demand for all industrial commodities, or demand shocks that are specific to the crude oil market. Each shock has different effects on the real price of oil and on US macroeconomic aggregates. Changes in the composition of shocks help explain why regressions of macroeconomic aggregates on oil prices tend to be unstable.",
+   "authors": "Lutz Kilian",
+   "venue": "American Economic Review",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Event Studies in Economics and Finance",
+   "url": "https://ideas.repec.org/a/aea/jeclit/v35y1997i1p13-39.html",
+   "publisher": "American Economic Association (RePEc record)",
+   "date": "1997-03-01",
+   "excerpt": "The event study is an important research tool in economics and finance. The goal of an event study is to measure the effects of an economic event on the value of firms. Event study methods exploit the fact that, given rationality in the marketplace, the effects of an event will be reflected immediately in security prices. Thus the impact can be measured by examining security prices surrounding the event.",
+   "authors": "A. Craig MacKinlay",
+   "venue": "Journal of Economic Literature",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Anticipated Information Releases Reflected in Call Option Prices",
+   "url": "https://www.gsb.stanford.edu/faculty-research/publications/anticipated-information-releases-reflected-call-option-prices",
+   "publisher": "Elsevier",
+   "date": "1979-08-01",
+   "excerpt": "captures the ex ante information content of a financial reporting event … call option prices on dates leading up to and passing through the disclosure date … investors anticipate that the future release of annual earnings numbers will affect security prices … systematic changes in variance rates implied by the Black-Scholes option pricing model",
+   "authors": "James M. Patell; Mark A. Wolfson",
+   "venue": "Journal of Accounting and Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Option Pricing of Earnings Announcement Risks",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v32y2019i2p646-687..html",
+   "publisher": "Oxford University Press (RePEc record)",
+   "date": "2019-02-01",
+   "excerpt": "This paper uses option prices to learn about the equity price uncertainty surrounding information released on earnings announcement dates. To do this, we introduce reduced-form models and estimators to separate price uncertainty about earnings announcements from normal day-to-day volatility. Empirically, we find strong support for the importance of earnings announcements. We find that the anticipated price uncertainty is quantitatively large, varies across time, and is informative about the future return volatility.",
+   "authors": "Andrew Dubinsky; Michael Johannes; Andreas Kaeck; Norman J. Seeger",
+   "venue": "Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Anticipating Uncertainty: Straddles around Earnings Announcements",
+   "url": "https://ideas.repec.org/a/cup/jfinqa/v53y2018i06p2587-2617_00.html",
+   "publisher": "Cambridge University Press",
+   "date": "2018-12-01",
+   "excerpt": "Straddles on individual stocks generally earn negative and significant returns. … average at-the-money straddles from 3 days before an earnings announcement … yield a highly significant 3.34% return … investors underestimate the magnitude of uncertainty around earnings announcements",
+   "authors": "Can Gao; Yuhang Xing; Xiaoyan Zhang",
+   "venue": "Journal of Financial and Quantitative Analysis",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1176,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 214,
+ "queue_by": "omid",
+ "publish_at": "2027-01-26T00:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BRENT",
+    "name": "Brent crude oil",
+    "unit": "USD/bbl",
+    "source": "Brent crude oil · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      75.26
+     ],
+     [
+      "2026-06-25",
+      71.99
+     ],
+     [
+      "2026-06-28",
+      73.15
+     ],
+     [
+      "2026-06-29",
+      72.92
+     ],
+     [
+      "2026-06-30",
+      71.57
+     ],
+     [
+      "2026-07-01",
+      71.8
+     ],
+     [
+      "2026-07-05",
+      71.99
+     ],
+     [
+      "2026-07-06",
+      74.16
+     ],
+     [
+      "2026-07-07",
+      78.02
+     ],
+     [
+      "2026-07-08",
+      76.3
+     ],
+     [
+      "2026-07-09",
+      76.01
+     ],
+     [
+      "2026-07-12",
+      83.3
+     ],
+     [
+      "2026-07-13",
+      84.73
+     ],
+     [
+      "2026-07-14",
+      84.95
+     ],
+     [
+      "2026-07-15",
+      84.23
+     ],
+     [
+      "2026-07-16",
+      88.1
+     ],
+     [
+      "2026-07-19",
+      89.22
+     ],
+     [
+      "2026-07-20",
+      91.01
+     ],
+     [
+      "2026-07-21",
+      94.07
+     ],
+     [
+      "2026-07-22",
+      100.69
+     ],
+     [
+      "2026-07-23",
+      96.78
+     ],
+     [
+      "2026-07-26",
+      88.36
+     ],
+     [
+      "2026-07-27",
+      84.09
+     ],
+     [
+      "2026-07-28",
+      90.74
+     ],
+     [
+      "2026-07-29",
+      89.03
+     ],
+     [
+      "2026-07-30",
+      90.12
+     ],
+     [
+      "2026-08-02",
+      83.77
+     ],
+     [
+      "2026-08-03",
+      79.36
+     ],
+     [
+      "2026-08-04",
+      79.45
+     ],
+     [
+      "2026-08-05",
+      82.49
+     ],
+     [
+      "2026-08-06",
+      83.55
+     ],
+     [
+      "2026-08-09",
+      87.72
+     ],
+     [
+      "2026-08-10",
+      88.91
+     ],
+     [
+      "2026-08-11",
+      88.98
+     ],
+     [
+      "2026-08-12",
+      87.07
+     ],
+     [
+      "2026-08-13",
+      88.52
+     ],
+     [
+      "2026-08-16",
+      90.87
+     ],
+     [
+      "2026-08-17",
+      91.02
+     ],
+     [
+      "2026-08-18",
+      91.62
+     ],
+     [
+      "2026-08-19",
+      93.78
+     ],
+     [
+      "2026-08-20",
+      94.39
+     ],
+     [
+      "2026-08-23",
+      92.17
+     ],
+     [
+      "2026-08-24",
+      88.58
+     ],
+     [
+      "2026-08-25",
+      87.84
+     ],
+     [
+      "2026-08-26",
+      89.7
+     ],
+     [
+      "2026-08-27",
+      89.31
+     ],
+     [
+      "2026-08-30",
+      90.49
+     ],
+     [
+      "2026-08-31",
+      94.65
+     ],
+     [
+      "2026-09-01",
+      95.63
+     ],
+     [
+      "2026-09-02",
+      95.52
+     ],
+     [
+      "2026-09-03",
+      96.28
+     ],
+     [
+      "2026-09-07",
+      97.92
+     ],
+     [
+      "2026-09-08",
+      101.21
+     ],
+     [
+      "2026-09-09",
+      107.63
+     ],
+     [
+      "2026-09-10",
+      104.61
+     ],
+     [
+      "2026-09-13",
+      105.68
+     ],
+     [
+      "2026-09-14",
+      108.75
+     ],
+     [
+      "2026-09-15",
+      105.83
+     ],
+     [
+      "2026-09-16",
+      104.82
+     ],
+     [
+      "2026-09-17",
+      103.87
+     ],
+     [
+      "2026-09-20",
+      100.34
+     ],
+     [
+      "2026-09-21",
+      99.25
+     ],
+     [
+      "2026-09-22",
+      103.08
+     ],
+     [
+      "2026-09-23",
+      106.6
+     ],
+     [
+      "2026-09-24",
+      104.32
+     ],
+     [
+      "2026-09-27",
+      105.28
+     ],
+     [
+      "2026-09-28",
+      102.59
+     ],
+     [
+      "2026-09-29",
+      103.53
+     ],
+     [
+      "2026-09-30",
+      102.31
+     ],
+     [
+      "2026-10-01",
+      102.25
+     ],
+     [
+      "2026-10-04",
+      100.32
+     ],
+     [
+      "2026-10-05",
+      100.58
+     ],
+     [
+      "2026-10-06",
+      100.2
+     ],
+     [
+      "2026-10-07",
+      104.28
+     ],
+     [
+      "2026-10-08",
+      104.72
+     ],
+     [
+      "2026-10-11",
+      106.65
+     ],
+     [
+      "2026-10-12",
+      105.69
+     ],
+     [
+      "2026-10-13",
+      106.06
+     ],
+     [
+      "2026-10-14",
+      105.92
+     ],
+     [
+      "2026-10-15",
+      109.86
+     ],
+     [
+      "2026-10-18",
+      109.55
+     ],
+     [
+      "2026-10-19",
+      108.79
+     ],
+     [
+      "2026-10-20",
+      108.82
+     ],
+     [
+      "2026-10-21",
+      113.17
+     ],
+     [
+      "2026-10-22",
+      116.72
+     ],
+     [
+      "2026-10-25",
+      115.81
+     ],
+     [
+      "2026-10-26",
+      113.88
+     ],
+     [
+      "2026-10-27",
+      115.32
+     ],
+     [
+      "2026-10-28",
+      114.88
+     ],
+     [
+      "2026-10-29",
+      117.64
+     ],
+     [
+      "2026-11-02",
+      104.77
+     ],
+     [
+      "2026-11-03",
+      103.6
+     ],
+     [
+      "2026-11-04",
+      94.62
+     ],
+     [
+      "2026-11-05",
+      98.29
+     ],
+     [
+      "2026-11-06",
+      98.32
+     ],
+     [
+      "2026-11-09",
+      92.57
+     ],
+     [
+      "2026-11-10",
+      91.49
+     ],
+     [
+      "2026-11-11",
+      92.76
+     ],
+     [
+      "2026-11-12",
+      95.82
+     ],
+     [
+      "2026-11-13",
+      95.84
+     ],
+     [
+      "2026-11-16",
+      92.44
+     ],
+     [
+      "2026-11-17",
+      93.14
+     ],
+     [
+      "2026-11-18",
+      91.95
+     ],
+     [
+      "2026-11-19",
+      91.98
+     ],
+     [
+      "2026-11-20",
+      92.57
+     ],
+     [
+      "2026-11-23",
+      89.37
+     ],
+     [
+      "2026-11-24",
+      91.4
+     ],
+     [
+      "2026-11-25",
+      94.61
+     ],
+     [
+      "2026-11-27",
+      95.44
+     ],
+     [
+      "2026-11-30",
+      95.66
+     ],
+     [
+      "2026-12-01",
+      94.79
+     ],
+     [
+      "2026-12-02",
+      95.33
+     ],
+     [
+      "2026-12-03",
+      92.94
+     ],
+     [
+      "2026-12-04",
+      91.63
+     ],
+     [
+      "2026-12-07",
+      89.89
+     ],
+     [
+      "2026-12-08",
+      90.75
+     ],
+     [
+      "2026-12-09",
+      89.7
+     ],
+     [
+      "2026-12-10",
+      90.18
+     ],
+     [
+      "2026-12-11",
+      84.77
+     ],
+     [
+      "2026-12-14",
+      84.78
+     ],
+     [
+      "2026-12-15",
+      83.17
+     ],
+     [
+      "2026-12-16",
+      86.18
+     ],
+     [
+      "2026-12-17",
+      89.66
+     ],
+     [
+      "2026-12-18",
+      90.02
+     ],
+     [
+      "2026-12-21",
+      90.61
+     ],
+     [
+      "2026-12-22",
+      93.9
+     ]
+    ]
+   },
+   {
+    "id": "OIL",
+    "name": "WTI oil",
+    "unit": "USD/bbl",
+    "source": "FRED DCOILWTICO",
+    "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+    "pts": [
+     [
+      "2026-06-24",
+      71.92
+     ],
+     [
+      "2026-06-25",
+      69.23
+     ],
+     [
+      "2026-06-28",
+      70.75
+     ],
+     [
+      "2026-06-29",
+      69.5
+     ],
+     [
+      "2026-06-30",
+      68.58
+     ],
+     [
+      "2026-07-01",
+      68.69
+     ],
+     [
+      "2026-07-05",
+      68.55
+     ],
+     [
+      "2026-07-06",
+      70.44
+     ],
+     [
+      "2026-07-07",
+      73.52
+     ],
+     [
+      "2026-07-08",
+      72.08
+     ],
+     [
+      "2026-07-09",
+      71.41
+     ],
+     [
+      "2026-07-12",
+      78.14
+     ],
+     [
+      "2026-07-13",
+      79.34
+     ],
+     [
+      "2026-07-14",
+      79.6
+     ],
+     [
+      "2026-07-15",
+      78.95
+     ],
+     [
+      "2026-07-16",
+      82.49
+     ],
+     [
+      "2026-07-19",
+      83.23
+     ],
+     [
+      "2026-07-20",
+      84.91
+     ],
+     [
+      "2026-07-21",
+      86.83
+     ],
+     [
+      "2026-07-22",
+      92.19
+     ],
+     [
+      "2026-07-23",
+      89.31
+     ],
+     [
+      "2026-07-26",
+      82.61
+     ],
+     [
+      "2026-07-27",
+      79.26
+     ],
+     [
+      "2026-07-28",
+      84.46
+     ],
+     [
+      "2026-07-29",
+      83.59
+     ],
+     [
+      "2026-07-30",
+      84.67
+     ],
+     [
+      "2026-08-02",
+      80.34
+     ],
+     [
+      "2026-08-03",
+      75.77
+     ],
+     [
+      "2026-08-04",
+      75.22
+     ],
+     [
+      "2026-08-05",
+      77.29
+     ],
+     [
+      "2026-08-06",
+      78.18
+     ],
+     [
+      "2026-08-09",
+      82.13
+     ],
+     [
+      "2026-08-10",
+      83.2
+     ],
+     [
+      "2026-08-11",
+      83.27
+     ],
+     [
+      "2026-08-12",
+      81.25
+     ],
+     [
+      "2026-08-13",
+      82.4
+     ],
+     [
+      "2026-08-16",
+      84.5
+     ],
+     [
+      "2026-08-17",
+      84.94
+     ],
+     [
+      "2026-08-18",
+      85.83
+     ],
+     [
+      "2026-08-19",
+      87.83
+     ],
+     [
+      "2026-08-20",
+      87.06
+     ],
+     [
+      "2026-08-23",
+      85.01
+     ],
+     [
+      "2026-08-24",
+      82.36
+     ],
+     [
+      "2026-08-25",
+      82.23
+     ],
+     [
+      "2026-08-26",
+      83.53
+     ],
+     [
+      "2026-08-27",
+      83.4
+     ],
+     [
+      "2026-08-30",
+      85.76
+     ],
+     [
+      "2026-08-31",
+      90.22
+     ],
+     [
+      "2026-09-01",
+      91.01
+     ],
+     [
+      "2026-09-02",
+      91.3
+     ],
+     [
+      "2026-09-03",
+      91.48
+     ],
+     [
+      "2026-09-07",
+      93.03
+     ],
+     [
+      "2026-09-08",
+      96.05
+     ],
+     [
+      "2026-09-09",
+      102.48
+     ],
+     [
+      "2026-09-10",
+      100.05
+     ],
+     [
+      "2026-09-13",
+      101.39
+     ],
+     [
+      "2026-09-14",
+      105.83
+     ],
+     [
+      "2026-09-15",
+      102.43
+     ],
+     [
+      "2026-09-16",
+      101.91
+     ],
+     [
+      "2026-09-17",
+      100.3
+     ],
+     [
+      "2026-09-20",
+      95.78
+     ],
+     [
+      "2026-09-21",
+      94.59
+     ],
+     [
+      "2026-09-22",
+      92.16
+     ],
+     [
+      "2026-09-23",
+      94.61
+     ],
+     [
+      "2026-09-24",
+      92.41
+     ],
+     [
+      "2026-09-27",
+      92.6
+     ],
+     [
+      "2026-09-28",
+      89.38
+     ],
+     [
+      "2026-09-29",
+      90.42
+     ],
+     [
+      "2026-09-30",
+      92.87
+     ],
+     [
+      "2026-10-01",
+      91.11
+     ],
+     [
+      "2026-10-04",
+      89.43
+     ],
+     [
+      "2026-10-05",
+      89.44
+     ],
+     [
+      "2026-10-06",
+      88.28
+     ],
+     [
+      "2026-10-07",
+      91.49
+     ],
+     [
+      "2026-10-08",
+      91.85
+     ],
+     [
+      "2026-10-11",
+      93.74
+     ],
+     [
+      "2026-10-12",
+      94.14
+     ],
+     [
+      "2026-10-13",
+      95.09
+     ],
+     [
+      "2026-10-14",
+      97.97
+     ],
+     [
+      "2026-10-15",
+      101.41
+     ],
+     [
+      "2026-10-18",
+      103.66
+     ],
+     [
+      "2026-10-19",
+      101.79
+     ],
+     [
+      "2026-10-20",
+      97.15
+     ],
+     [
+      "2026-10-21",
+      99.47
+     ],
+     [
+      "2026-10-22",
+      103.27
+     ],
+     [
+      "2026-10-25",
+      101.76
+     ],
+     [
+      "2026-10-26",
+      99.9
+     ],
+     [
+      "2026-10-27",
+      102.78
+     ],
+     [
+      "2026-10-28",
+      102.0
+     ],
+     [
+      "2026-10-29",
+      104.12
+     ],
+     [
+      "2026-11-02",
+      96.46
+     ],
+     [
+      "2026-11-03",
+      96.09
+     ],
+     [
+      "2026-11-04",
+      88.12
+     ],
+     [
+      "2026-11-05",
+      90.52
+     ],
+     [
+      "2026-11-06",
+      90.83
+     ],
+     [
+      "2026-11-09",
+      86.85
+     ],
+     [
+      "2026-11-10",
+      86.04
+     ],
+     [
+      "2026-11-11",
+      86.53
+     ],
+     [
+      "2026-11-12",
+      88.74
+     ],
+     [
+      "2026-11-13",
+      88.56
+     ],
+     [
+      "2026-11-16",
+      85.72
+     ],
+     [
+      "2026-11-17",
+      86.01
+     ],
+     [
+      "2026-11-18",
+      83.26
+     ],
+     [
+      "2026-11-19",
+      83.21
+     ],
+     [
+      "2026-11-20",
+      83.98
+     ],
+     [
+      "2026-11-23",
+      80.17
+     ],
+     [
+      "2026-11-24",
+      82.05
+     ],
+     [
+      "2026-11-25",
+      83.68
+     ],
+     [
+      "2026-11-27",
+      83.08
+     ],
+     [
+      "2026-11-30",
+      82.4
+     ],
+     [
+      "2026-12-01",
+      86.41
+     ],
+     [
+      "2026-12-02",
+      86.99
+     ],
+     [
+      "2026-12-03",
+      84.36
+     ],
+     [
+      "2026-12-04",
+      83.15
+     ],
+     [
+      "2026-12-07",
+      81.59
+     ],
+     [
+      "2026-12-08",
+      82.29
+     ],
+     [
+      "2026-12-09",
+      82.01
+     ],
+     [
+      "2026-12-10",
+      81.91
+     ],
+     [
+      "2026-12-11",
+      77.2
+     ],
+     [
+      "2026-12-14",
+      77.52
+     ],
+     [
+      "2026-12-15",
+      76.08
+     ],
+     [
+      "2026-12-16",
+      78.34
+     ],
+     [
+      "2026-12-17",
+      81.51
+     ],
+     [
+      "2026-12-18",
+      81.25
+     ],
+     [
+      "2026-12-21",
+      81.94
+     ],
+     [
+      "2026-12-22",
+      84.34
+     ]
+    ]
+   }
+  ]
+ }
+}

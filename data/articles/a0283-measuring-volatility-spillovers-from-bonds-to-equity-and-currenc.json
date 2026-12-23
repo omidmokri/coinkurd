@@ -1,0 +1,2178 @@
+{
+ "slug": "a0283-measuring-volatility-spillovers-from-bonds-to-equity-and-currenc",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:21:30+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "VIX",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     5
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     7,
+     3,
+     6,
+     2
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     14,
+     11
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     10
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     4,
+     1
+    ],
+    [],
+    [],
+    [
+     6,
+     2
+    ]
+   ],
+   [
+    [],
+    [
+     8
+    ],
+    [
+     14
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    10
+   ],
+   [],
+   [
+    14
+   ],
+   [
+    11
+   ]
+  ],
+  "mistakes": [
+   [
+    11
+   ],
+   [
+    10
+   ],
+   [
+    9
+   ],
+   [
+    12
+   ]
+  ],
+  "terms": [
+   [
+    9
+   ],
+   [
+    10
+   ],
+   [
+    10
+   ],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(5.02 - 4.98) × 100",
+      "result": "4",
+      "given": {}
+     },
+     {
+      "expr": "10 ÷ 6",
+      "result": "1.67",
+      "given": {
+       "hypothetical daily yield vol (bp)": 6
+      }
+     }
+    ],
+    [
+     {
+      "expr": "18 + 12 + 25 + 10 + 20 + 10",
+      "result": "95",
+      "given": {
+       "bond own": 70,
+       "b-s": 18,
+       "b-f": 12,
+       "s-b": 25,
+       "stock own": 65,
+       "s-f": 10,
+       "f-b": 20,
+       "f-s": 10,
+       "fx own": 70
+      }
+     },
+     {
+      "expr": "95 ÷ 300 × 100",
+      "result": "31.67",
+      "given": {
+       "sum of three rows": 300
+      }
+     }
+    ],
+    [
+     {
+      "expr": "25 + 20",
+      "result": "45",
+      "given": {
+       "s-b": 25,
+       "f-b": 20,
+       "b-s": 18,
+       "b-f": 12,
+       "s-f": 10,
+       "f-s": 10
+      }
+     },
+     {
+      "expr": "18 + 12",
+      "result": "30",
+      "given": {}
+     },
+     {
+      "expr": "45 - 30",
+      "result": "15",
+      "given": {}
+     },
+     {
+      "expr": "18 + 10",
+      "result": "28",
+      "given": {}
+     },
+     {
+      "expr": "25 + 10",
+      "result": "35",
+      "given": {}
+     },
+     {
+      "expr": "28 - 35",
+      "result": "-7",
+      "given": {}
+     },
+     {
+      "expr": "12 + 10",
+      "result": "22",
+      "given": {}
+     },
+     {
+      "expr": "22 - 30",
+      "result": "-8",
+      "given": {}
+     },
+     {
+      "expr": "15 - 7 - 8",
+      "result": "0",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(17 - 26) ÷ 26 × 100",
+      "result": "-34.62",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "اندازه‌گیری سرایت نوسان از بازار اوراق به بازارهای سهام و ارز",
+   "dek": "آموزش کمی‌سازی سرریز جهت‌دار نوسان از اوراق خزانهٔ آمریکا به سهام و ارز با چارچوب تجزیهٔ واریانس خطای پیش‌بینی دیبولد و ییلماز، و تشخیص اینکه در هر دوره بازار اوراق «فرستندهٔ خالص» شوک است یا «گیرندهٔ خالص».",
+   "sections": [
+    {
+     "h": "بستر موضوع: بازده 10 ساله نزدیک 5 درصد و شوک‌هایی که به سهام و دلار رسید",
+     "t": [
+      "پس از افزایش نرخ فدرال به 4.00 تا 4.25 درصد، بازده اوراق 10 ساله در هفتهٔ منتهی به 11 دسامبر 13 واحد پایه افت کرد و به 4.88 درصد رسید و بازده 2 ساله 5 واحد پایه کاهش یافت و 4.74 درصد شد. قراردادهای آتی میانگین نرخ 4.64 درصد را تا ژوئن 2027 در برابر 4.14 درصد فعلی قیمت‌گذاری می‌کردند.",
+      "یک هفته بعد جهت عوض شد: بازده 10 ساله روز جمعه 10 واحد پایه جهش کرد و در 4.98 درصد بسته شد، در حالی که S&P 500 حدود 3.3 درصد و نزدک 100 حدود 5.8 درصد بالا رفتند. داده‌های سایت بازده 10 ساله را در 2026-12-21 در 5.02 درصد نشان می‌دهد.",
+      "در بازار ارز، شاخص دلار بالای 106.6 رفت و در مسیر هشتمین هفتهٔ متوالی افزایش بود؛ سطح ثبت‌شدهٔ آن در 2026-12-21 برابر 106.16 با تغییر یک‌ماههٔ 2.18 درصد است. VIX که در 10 دسامبر حدود 26 بسته شده بود، در 2026-12-21 به 17.0 رسید. پرسش این است: چه سهمی از این نوسان‌ها از بازار اوراق «صادر» شده است؟"
+     ]
+    },
+    {
+     "h": "مفهوم: سرریز کل، سرریز جهت‌دار و فرستندهٔ خالص",
+     "t": [
+      "دیبولد و ییلماز (2009) سنجه‌ای ساده برای وابستگی متقابل بازده‌ها و نوسان‌ها پیشنهاد کردند که از تجزیهٔ واریانس خطای پیش‌بینی در یک مدل VAR ساخته می‌شود: سهمی از واریانس خطای پیش‌بینی هر بازار که از شوک‌های بازارهای دیگر می‌آید، «سرریز» نام دارد.",
+      "نسخهٔ 2012 این چارچوب از VAR تعمیم‌یافته استفاده می‌کند که تجزیهٔ واریانس آن به ترتیب متغیرها حساس نیست و علاوه بر سرریز کل، سرریز جهت‌دار را هم می‌سنجد: «به دیگران» (آنچه یک بازار صادر می‌کند) و «از دیگران» (آنچه دریافت می‌کند). تفاضل این دو، سرریز خالص است. خود این مقاله سرریز روزانهٔ نوسان میان سهام، اوراق، ارز و کالاهای آمریکا را از ژانویهٔ 1999 تا ژانویهٔ 2010 بررسی کرد.",
+      "برای بازار اوراق، دادهٔ نوسان مستقیم معمولاً شاخص MOVE است که «VIX اوراق» خوانده می‌شود و نوسان ضمنی بازده را از اختیارهای یک‌ماههٔ اوراق 2، 5، 10 و 30 ساله اندازه می‌گیرد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: بازده‌ها روند دارند، نوسان‌ها جهش",
+     "t": [
+      "دیبولد و ییلماز در 19 بازار سهام جهانی نشان دادند سرریز بازده روندی آرام و صعودی بدون جهش دارد، اما سرریز نوسان روند ندارد و جهش‌های آشکار نشان می‌دهد؛ یعنی سرایت نوسان پدیده‌ای دوره‌ای و بحران‌محور است.",
+      "سازوکار انتقال از اوراق به دارایی‌های دیگر در ادبیات سیاست پولی مستند است. میراندا‌آگریپینو و ری نشان دادند انقباض پولی آمریکا هم‌حرکتی متغیرهای مالی بین‌المللی را القا می‌کند، به کاهش اهرم واسطه‌های مالی جهانی می‌انجامد و کشورهای با نرخ ارز شناور هم از سرریز مشابه مصون نیستند. بکارت، هورووا و لو دوکا نیز نشان دادند VIX به‌شدت با موضع سیاست پولی هم‌حرکت است و سیاست انبساطی هم ریسک‌گریزی و هم عدم‌قطعیت را کاهش می‌دهد.",
+      "گورکایناک، ساک و سوانسون نشان دادند نرخ‌های آتی بلندمدت به بخش غیرمنتظرهٔ بسیاری از داده‌های کلان واکنش معنادار دارند؛ پس بازار اوراق کانال اصلی ورود خبر کلان به سایر بازارهاست. هشدار فوربز و ریگوبون هم یادآوری می‌کند که همبستگی مشروط به نوسان است و افزایش آن در روزهای پرنوسان را نباید بی‌درنگ سرایت دانست."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: جدول سرریز سه‌بازاری و پایش غلتان",
+     "t": [
+      "گام‌های عملی: (الف) سری نوسان روزانهٔ سه بازار را بسازید: تغییر روزانهٔ بازده 10 ساله یا MOVE برای اوراق، VIX یا نوسان دامنه‌ای برای سهام، و نوسان دامنه‌ای شاخص دلار برای ارز. (ب) یک VAR روی سری‌های لگاریتمی برآورد و تجزیهٔ واریانس تعمیم‌یافته را برای افق چندروزه محاسبه کنید. (ج) جدول سرریز را بسازید.",
+      "در این جدول هر سطر سهم منابع شوک در واریانس خطای پیش‌بینی یک بازار است و هر سطر به 100 نرمال می‌شود. مجموع عناصر خارج از قطر تقسیم بر مجموع کل، شاخص سرریز کل است؛ جمع ستونی خارج از قطر «به دیگران» و جمع سطری خارج از قطر «از دیگران» است.",
+      "برآورد را در پنجرهٔ غلتان تکرار کنید تا جهش‌ها دیده شوند. اگر سرریز خالص اوراق مثبت و رو به افزایش باشد، شوک‌های نرخ بهره در حال «صادر شدن» به سهام و دلارند و پوشش ریسک باید روی نرخ بهره متمرکز شود، نه روی نشانه‌های ثانویه."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: از جهش 10 واحد پایه تا سرریز خالص",
+     "t": [
+      "گام 1، اندازهٔ شوک: جهش روز جمعه 10 واحد پایه بود و بازده از 4.98 به 5.02 درصد در 2026-12-21 رسید، یعنی (5.02 − 4.98) × 100 = 4 واحد پایهٔ دیگر. با نوسان روزانهٔ فرضی 6 واحد پایه، شوک جمعه 10 / 6 = 1.67 انحراف معیار بود.",
+      "گام 2، جدول فرضی تجزیهٔ واریانس (درصد، هر سطر 100): اوراق [70، 18، 12]، سهام [25، 65، 10]، ارز [20، 10، 70] به ترتیب ستون‌های اوراق، سهام و ارز. مجموع عناصر خارج از قطر 18 + 12 + 25 + 10 + 20 + 10 = 95 و شاخص سرریز کل 95 / 300 × 100 = 31.67 درصد است.",
+      "گام 3، سرریز جهت‌دار اوراق: به دیگران 25 + 20 = 45 و از دیگران 18 + 12 = 30، پس سرریز خالص 45 − 30 = 15 و اوراق فرستندهٔ خالص است. سهام: به دیگران 18 + 10 = 28 و از دیگران 25 + 10 = 35، خالص −7. ارز: به دیگران 12 + 10 = 22، از دیگران 30، خالص −8. جمع خالص‌ها 15 − 7 − 8 = 0 است که درستی جدول را تأیید می‌کند.",
+      "گام 4، دمای کنونی سهام: VIX از حدود 26 در 10 دسامبر به 17.0 رسید، یعنی (17 − 26) / 26 × 100 = −34.62 درصد؛ داده‌های سایت تغییر یک‌هفته‌ای −30.92 درصد را ثبت کرده است. هم‌زمانی آرام شدن VIX با بالا ماندن بازده نزدیک 5 درصد نشان می‌دهد شوک‌های اخیر اوراق فعلاً به جهش نوسان سهام نینجامیده‌اند؛ تأیید این برداشت فقط با برآورد غلتان روی دادهٔ واقعی ممکن است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "نتایج به طول پنجره، افق پیش‌بینی و تعداد وقفه‌های VAR حساس‌اند؛ همیشه آزمون حساسیت با چند انتخاب انجام دهید. جدول گام 2 فرضی است و فقط روش محاسبه را نشان می‌دهد.",
+      "رابطهٔ MOVE و VIX ناقص است و به گفتهٔ منبع، بهتر است یکی از چند ورودی باشد، نه سیگنال مستقل معاملاتی؛ دامنهٔ MOVE از حدود 55 در اواخر 2025 تا 115 در اوایل 2026 نشان می‌دهد سطح مطلق آن بدون زمینه گمراه‌کننده است.",
+      "سرریز آماری به معنای علیت اقتصادی نیست و یک شوک مشترک (مثل خبر تورم) می‌تواند هر سه بازار را هم‌زمان جابه‌جا کند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "سری نوسان هر بازار را با تعریف یکسان و فرکانس یکسان بسازید.",
+    "از تجزیهٔ واریانس تعمیم‌یافته استفاده کنید تا نتیجه به ترتیب متغیرها وابسته نباشد.",
+    "جمع سرریزهای خالص را برای کنترل خطای محاسبه صفر بگیرید.",
+    "روزهای انتشار داده‌های کلان و نشست‌های فدرال را جداگانه علامت بزنید.",
+    "جهش سرریز را همراه با سطح نوسان تفسیر کنید."
+   ],
+   "mistakes": [
+    "تفسیر هر افزایش همبستگی در روزهای پرنوسان به‌عنوان سرایت.",
+    "استفاده از تجزیهٔ چولسکی بدون آزمون ترتیب متغیرها.",
+    "انتظار روند پایدار در سرریز نوسان؛ شواهد جهش‌های دوره‌ای را نشان می‌دهد.",
+    "نادیده گرفتن کانال اهرم واسطه‌های مالی در انتقال شوک پولی به ارز."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "سهمی از واریانس خطای پیش‌بینی نوسان یک بازار که از شوک‌های بازارهای دیگر ناشی می‌شود."
+    ],
+    [
+     "Net Directional Spillover",
+     "تفاضل سرریزی که یک بازار به دیگران می‌دهد و سرریزی که از آن‌ها می‌گیرد."
+    ],
+    [
+     "Generalized FEVD",
+     "تجزیهٔ واریانس خطای پیش‌بینی که به ترتیب متغیرها در VAR حساس نیست."
+    ],
+    [
+     "MOVE Index",
+     "شاخص نوسان ضمنی بازده اوراق خزانهٔ آمریکا، موسوم به VIX اوراق."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "The Weekly Bond Spread: AI Rebound Hits Treasuries As Dollar Extends Win Streak To Eight Weeks",
+   "url": "https://stocktwits.com/news-articles/markets/equity/the-weekly-bond-spread-ai-rebound-hits-treasuries-as-dollar-extends-win-streak-to-eight-weeks/cNdIO9RRa5u",
+   "publisher": "Stocktwits",
+   "date": "2026-12-18",
+   "excerpt": "Benchmark 10-year yield jumped 10 basis points to close at 4.98% on Friday. ... up six basis points for the week ending December 18. ... The S&P 500 gained about 3.3%, the Nasdaq 100 rallied 5.8% and the Dow Jones Index rose about 1.2%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Treasury Rate Regime After the Fed's Hike: Yields Fall on the Week as Futures Price Two More Increases",
+   "url": "https://leprivatebanker.com/2026/12/11/treasury-rate-regime-after-the-feds-hike-yields-fall-on-the-week-as-futures-price-two-more-increases/",
+   "publisher": "The Private Banker",
+   "date": "2026-12-11",
+   "excerpt": "The Federal Reserve raised its policy rate by a quarter point, to 4.00–4.25%, on Wednesday ... the 10-year yield fell 13 basis points to 4.88%, the 2-year fell 5 basis points to 4.74% ... stands at 87.6, the 75th percentile of the past year, from 90.8 and the 78th percentile a week ago ... retail sales on Dec. 16 typically move the 2-year and 10-year yields by about 3 basis points each ... Those contracts imply an average rate of 4.64% by June 2027, against 4.14% now",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "VIX Today: What Wall Street's Fear Gauge Is Telling Investors This Morning",
+   "url": "https://247wallst.com/investing/2026/12/11/vix-today-what-wall-streets-fear-gauge-is-telling-investors-this-morning/",
+   "publisher": "24/7 Wall St.",
+   "date": "2026-12-11",
+   "excerpt": "closed at about 26 on December 10, up 26.5% from the prior session, as fears about AI funding hit tech stocks. ... The recent peak was almost 36 on November 20. ... The 5.5-point jump pushed the VIX into the 25 to 30 zone, which historically signals high fear. ... Thursday's close ranks in the 93.8 percentile of the past year, well above the 12-month average of about 18.5.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Dollar nears longest rally in 2 years, drawing dot-com parallels",
+   "url": "https://aa.com.tr/en/economy/dollar-nears-longest-rally-in-2-years-drawing-dot-com-parallels/4162629",
+   "publisher": "Anadolu Agency",
+   "date": "2026-12-17",
+   "excerpt": "The US dollar is heading for its eighth consecutive weekly gain ... The US dollar index, which measures the greenback against a basket of six major currencies, climbed above 106.6 this week after gaining 0.58% last week to close at 105.51. ... The dollar also strengthened against the euro, reaching levels last seen in March 2025.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "What's the MOVE Index and Why It Might Matter?",
+   "url": "https://advisorservices.schwab.com/story/whats-move-index-and-why-it-might-matter",
+   "publisher": "Charles Schwab Advisor Services",
+   "date": "2026-09-09",
+   "excerpt": "It's sometimes called the \"VIX for bonds,\" according to the Intercontinental Exchange (ICE). ... the MOVE measures the implied yield volatility of a basket of one-month, over-the-counter options on 2-year, 5-year, 10-year, and 30-year Treasuries. It's updated at the end of each trading day. ... from around 55 in late 2025 to 115 in early 2026 ... The MOVE/VIX correlation is imperfect and best used as one input among several, not a standalone trading signal.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Measuring Financial Asset Return and Volatility Spillovers, with Application to Global Equity Markets",
+   "url": "https://ideas.repec.org/a/wly/econjl/v119y2009i534p158-171.html",
+   "publisher": "Royal Economic Society / Wiley",
+   "date": "2009-01-01",
+   "excerpt": "[Abstract summary as read on the page: a simple measure of interdependence of asset returns and/or volatilities, with separate return and volatility spillover measures, applied to 19 global equity markets from the early 1990s onward.] ... return spillovers display a gently increasing trend but no bursts ... volatility spillovers display no trend but clear bursts.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Better to give than to receive: Predictive directional measurement of volatility spillovers",
+   "url": "https://econpapers.repec.org/RePEc:eee:intfor:v:28:y:2012:i:1:p:57-66",
+   "publisher": "Elsevier",
+   "date": "2012-01-01",
+   "excerpt": "generalized vector autoregressive framework in which forecast-error variance decompositions are invariant to the variable ordering ... measures of both the total and directional volatility spillovers ... daily volatility spillovers across US stock, bond, foreign exchange and commodities markets, from January 1999 to January 2010.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "No Contagion, Only Interdependence: Measuring Stock Market Comovements",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v57y2002i5p2223-2261.html",
+   "publisher": "Journal of Finance",
+   "date": "2002",
+   "excerpt": "Heteroskedasticity biases tests for contagion based on correlation coefficients. When contagion is defined as a significant increase in market comovement after a shock to one country, previous work suggests contagion occurred during recent crises. This paper shows that correlation coefficients are conditional on market volatility. Under certain assumptions, it is possible to adjust for this bias. Using this adjustment, there was virtually no increase in unconditional correlation coefficients (i.e., no contagion) during the 1997 Asian crisis, 1994 Mexican devaluation, and 1987 U.S. market crash. There is a high level of market comovement in all periods, however, which we call interdependence.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "U.S. Monetary Policy and the Global Financial Cycle",
+   "url": "https://econpapers.repec.org/RePEc:oup:restud:v:87:y:2020:i:6:p:2754-2776.",
+   "publisher": "The Review of Economic Studies",
+   "date": "2020-11-01",
+   "excerpt": "induce comovements in the international financial variables ... decreases significantly after a U.S. monetary tightening ... Monetary contractions in the US lead to significant deleveraging of global financial intermediaries ... Countries with floating exchange rate regimes are subject to similar financial spillovers.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Risk, uncertainty and monetary policy",
+   "url": "https://econpapers.repec.org/RePEc:eee:moneco:v:60:y:2013:i:7:p:771-788",
+   "publisher": "Elsevier",
+   "date": "2013",
+   "excerpt": "The VIX, the stock market option-based implied volatility, strongly co-moves with measures of the monetary policy stance. When decomposing the VIX into two components, a proxy for risk aversion and expected stock market volatility (“uncertainty”), we find that a lax monetary policy decreases both risk aversion and uncertainty, with the former effect being stronger. The result holds in a structural vector autoregressive framework, controlling for business cycle movements ... The effect of monetary policy on risk aversion is also apparent in regressions using high frequency data.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "The Sensitivity of Long-Term Interest Rates to Economic News: Evidence and Implications for Macroeconomic Models",
+   "url": "https://ideas.repec.org/a/aea/aecrev/v95y2005i1p425-436.html",
+   "publisher": "American Economic Association",
+   "date": "2005-03-01",
+   "excerpt": "long-term forward rates ... move significantly in response to the unexpected components of many macroeconomic data releases ... the long-run expectations of economic agents are precise and time-invariant ... private agents' views of long-run inflation are not strongly anchored",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  }
+ ],
+ "words": 1198,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 283,
+ "queue_by": "omid",
+ "publish_at": "2027-01-28T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

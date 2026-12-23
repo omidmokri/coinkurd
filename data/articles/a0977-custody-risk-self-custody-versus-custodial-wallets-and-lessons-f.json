@@ -1,0 +1,1577 @@
+{
+ "slug": "a0977-custody-risk-self-custody-versus-custodial-wallets-and-lessons-f",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:22:50+00:00",
+ "cat": "crypto",
+ "level": "intermediate",
+ "markets": [
+  "BTC",
+  "ETH"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 1546.79,
+   "chg_1d": 3.99,
+   "chg_1w": 11.99,
+   "chg_1m": -10.3,
+   "chg_1y": -48.6,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     10,
+     11
+    ]
+   ],
+   [
+    [
+     7,
+     8
+    ],
+    [],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    [
+     7,
+     8
+    ],
+    [],
+    [],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     6,
+     9
+    ],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    6,
+    9
+   ],
+   [
+    8
+   ],
+   [],
+   [
+    5
+   ]
+  ],
+  "mistakes": [
+   [
+    9
+   ],
+   [
+    7
+   ],
+   [
+    10
+   ],
+   []
+  ],
+  "terms": [
+   [
+    9
+   ],
+   [
+    6
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "0.5 × 48033.77 + 10 × 1546.79",
+      "result": "39484.79",
+      "given": {
+       "hypothetical BTC held": 0.5,
+       "hypothetical ETH held": 10
+      }
+     }
+    ],
+    [
+     {
+      "expr": "18 ÷ 40 × 100",
+      "result": "45",
+      "given": {}
+     },
+     {
+      "expr": "38 ÷ 80 × 100",
+      "result": "47.5",
+      "given": {}
+     },
+     {
+      "expr": "15 ÷ 25 × 100",
+      "result": "60",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "39484.79 × 0.03 × 0.5",
+      "result": "592.27",
+      "given": {
+       "hypothetical annual default probability": 0.03,
+       "hypothetical loss given default": 0.5,
+       "hypothetical loss given default (%)": 50
+      }
+     },
+     {
+      "expr": "0.03 × 0.5 × 100",
+      "result": "1.5",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "150 + 50 + 39484.79 × 0.002",
+      "result": "278.97",
+      "given": {
+       "hypothetical hardware wallet (USD)": 150,
+       "hypothetical transfer fees (USD)": 50,
+       "hypothetical operational loss probability": 0.002,
+       "hypothetical operational loss (%)": 0.2
+      }
+     },
+     {
+      "expr": "278.97 ÷ (39484.79 × 0.5) × 100",
+      "result": "1.41",
+      "given": {
+       "hypothetical loss given default": 0.5
+      }
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "ریسک نگهداری: کیف پول شخصی در برابر امانی و درس‌های ورشکستگی صرافی‌ها",
+   "dek": "درک کنید که نگهداری رمزارز نزد صرافی یک ادعای حقوقی بر ترازنامهٔ واسطه است، نه مالکیت مستقیم دارایی، و بیاموزید که ریسک نکول واسطه را با داده‌های تجربی ورشکستگی صرافی‌ها کمی کنید و با ریسک‌های عملیاتی کیف پول شخصی بسنجید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: خروج بیت‌کوین از صرافی‌ها و قواعد تازهٔ امانت‌داری",
+     "t": [
+      "در هفته‌های اخیر جابه‌جایی میان صرافی‌ها و کیف‌های شخصی دوباره پررنگ شده است. خالص جریان بیت‌کوین کوین‌بیس در هفت روز منتهی به 8 دسامبر به‌طور میانگین روزانه −5,251 بیت‌کوین بود؛ تنها در 5 دسامبر −30.6 هزار بیت‌کوین ثبت شد و خالص خروج هفت‌روزه حدود 36.8 هزار بیت‌کوین بود. در همان دوره میانگین خالص جریان بایننس +2,307 و کل صرافی‌ها +2,990 بیت‌کوین در روز بود.",
+      "به گزارش گلس‌نود، از کف 5 دسامبر تاکنون صرافی‌ها حدود 28,000 بیت‌کوین بیشتر از آنچه دریافت کرده‌اند خارج کرده‌اند، در حالی که دارندگان بلندمدت بین 3 تا 5 دسامبر نزدیک 99,000 بیت‌کوین به صرافی‌ها منتقل کرده بودند.",
+      "در سطح مقررات، کمیسیون بورس آمریکا (SEC) در 1 اکتبر 2026 قواعد تازهٔ امانت‌داری دارایی‌های رمزنگاری را پیشنهاد کرد و مهلت نظرخواهی آن 7 دسامبر 2026 به پایان رسید. هم‌زمان صرافی MEXC در 16 دسامبر گزارش اثبات ذخایر (Proof of Reserves) خود را با نسبت ذخیرهٔ 411 درصد برای بیت‌کوین و 111 درصد برای اتریوم منتشر کرد."
+     ]
+    },
+    {
+     "h": "مفهوم: مالکیت مستقیم در برابر ادعا بر ترازنامهٔ واسطه",
+     "t": [
+      "در «نگهداری امانی» (Custodial) کلید خصوصی دست صرافی است و آنچه کاربر در حساب می‌بیند، بدهی صرافی به اوست. دگر و همکاران همین را صریح گفته‌اند: صرافی‌های بیت‌کوین مانند بانک عمل می‌کنند و چند صرافی زیان‌های فاجعه‌باری داشته‌اند که مشتریان پس‌اندازشان را برای همیشه از دست داده‌اند.",
+      "در «نگهداری شخصی» (Self-custody) دارایی روی زنجیره مستقیماً تحت کنترل کلید کاربر است. ریسک نکول واسطه حذف می‌شود، اما ریسک عملیاتی (گم‌شدن عبارت بازیابی، خطای ارسال، سرقت فیزیکی یا بدافزار) کاملاً به خود کاربر منتقل می‌شود. پس مقایسهٔ درست، مقایسهٔ دو نوع ریسک است، نه مقایسهٔ ریسک با بی‌ریسکی.",
+      "یک تمایز کلیدی دیگر، فرق «اثبات ذخایر» با «اثبات توانایی پرداخت» (Proof of Solvency) است. به تعریف دگر و همکاران، اثبات توانایی پرداخت نشان می‌دهد صرافی ذخایر کافی برای تسویهٔ حساب تک‌تک مشتریان را کنترل می‌کند؛ یعنی دارایی‌ها باید در کنار کل بدهی‌ها سنجیده شوند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: نرخ تعطیلی صرافی‌ها و عوامل آن",
+     "t": [
+      "مور و کریستین در نخستین مطالعهٔ نظام‌مند، 40 صرافی بیت‌کوین را بررسی کردند و نشان دادند 18 صرافی تعطیل شده‌اند و موجودی حساب مشتریان اغلب از بین رفته است؛ نرخ شکست صرافی‌ها 45 درصد بود و پنج صرافی زیان مشتریان را جبران نکردند. حجم معاملات پیش‌بینی‌کنندهٔ تعطیلی بود: صرافی‌های کم‌حجم‌تر بیشتر تعطیل می‌شدند، اما صرافی‌های پرطرفدار بیشتر هدف نفوذ امنیتی بودند.",
+      "نسخهٔ گسترش‌یافتهٔ همین پژوهش روی 80 صرافی تأسیس‌شده بین 2010 و 2015 نشان داد نزدیک به نیمی (38 صرافی) تعطیل شده‌اند. 25 صرافی دچار نفوذ امنیتی شدند که 15 مورد از آن‌ها بعداً تعطیل شد؛ تجربهٔ نفوذ با احتمال (odds) 13 برابری تعطیلی در همان فصل همراه بود و هر دو برابر شدن حجم معاملات با 12 درصد کاهش در احتمال تعطیلی ارتباط داشت.",
+      "دو رویداد بزرگ این یافته‌ها را تأیید کرد. Mt. Gox که در اوایل 2014 بیش از 70 درصد معاملات جهانی بیت‌کوین را انجام می‌داد، در 28 فوریهٔ 2014 در توکیو درخواست حمایت ورشکستگی داد؛ رقم بیت‌کوین‌های مفقود ابتدا 850,000 اعلام شد که 200,000 عدد از آن‌ها بعداً «پیدا» شد. FTX و بیش از 100 شرکت وابسته در 11 نوامبر 2022 اعلام ورشکستگی کردند؛ حفره‌ای 8 میلیارد دلاری در حساب‌ها آشکار شد و پیش از آن 6 میلیارد دلار برداشت مشتریان رخ داده بود."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سنجش زیان مورد انتظار نگهداری امانی",
+     "t": [
+      "زیان مورد انتظار سالانهٔ نگهداری امانی را می‌توان به‌صورت حاصل‌ضرب سه جزء نوشت: احتمال نکول سالانهٔ واسطه، نسبت زیان در صورت نکول (یک منهای نرخ بازپرداخت) و ارزش دارایی در معرض. شواهد بالا نشان می‌دهد هر دو جزء نخست به حجم معاملات، سابقهٔ نفوذ امنیتی و شفافیت ذخایر وابسته‌اند.",
+      "در طرف مقابل، هزینهٔ نگهداری شخصی شامل هزینهٔ ثابت تجهیزات، کارمزد انتقال و یک احتمال کوچک خطای عملیاتی است. قاعدهٔ عملی این است: سرمایه‌ای که برای معامله فعال لازم است در صرافی، و ذخیرهٔ بلندمدت در کیف شخصی با پشتیبان‌گیری آزموده‌شده نگهداری شود.",
+      "نکتهٔ ظریف در ورشکستگی‌ها، واحد ادعاست. در FTX بازپرداخت 118 تا 142 درصدی بر پایهٔ ارزش ادعا در «تاریخ درخواست ورشکستگی» محاسبه شد، نه بر حسب تعداد سکه؛ بنابراین دارندهٔ رمزارز در دورهٔ صعودی بعدی، با وجود بازپرداخت بیش از 100 درصد اسمی، بخشی از رشد قیمت را از دست می‌دهد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: زیان مورد انتظار یک سبد فرضی",
+     "t": [
+      "گام 1، ارزش سبد: سبد فرضی شامل 0.5 بیت‌کوین و 10 اتریوم است. با قیمت بسته‌شدن 48033.77 برای بیت‌کوین و 1546.79 برای اتریوم در 2026-12-22، ارزش سبد 0.5 × 48033.77 + 10 × 1546.79 = 39484.79 دلار است.",
+      "گام 2، نرخ‌های تجربی: در نمونهٔ نخست 18 / 40 × 100 = 45 درصد و در نمونهٔ دوم 38 / 80 × 100 = 47.5 درصد صرافی‌ها تعطیل شدند؛ نسبت تعطیلی پس از نفوذ امنیتی 15 / 25 × 100 = 60 درصد بود. این نرخ‌ها مربوط به کل عمر نمونه‌اند، نه یک سال.",
+      "گام 3، زیان مورد انتظار امانی: با احتمال نکول سالانهٔ فرضی 3 درصد برای یک صرافی بزرگ و نسبت زیان فرضی 50 درصد، زیان مورد انتظار سالانه 39484.79 × 0.03 × 0.5 = 592.27 دلار، یعنی 1.5 درصد ارزش سبد است.",
+      "گام 4، هزینهٔ نگهداری شخصی: با هزینهٔ فرضی 150 دلار برای کیف سخت‌افزاری و 50 دلار کارمزد انتقال در سال و احتمال فرضی 0.2 درصد برای خطای عملیاتی کامل، هزینهٔ مورد انتظار 150 + 50 + 39484.79 × 0.002 = 278.97 دلار است. نقطهٔ سربه‌سر احتمال نکول صرافی: 278.97 / (39484.79 × 0.5) × 100 = 1.41 درصد.",
+      "گام 5، تفسیر: اگر برآورد شما از احتمال نکول سالانهٔ صرافی بیش از حدود 1.41 درصد باشد، با این فرض‌ها نگهداری شخصی برای این سبد کم‌هزینه‌تر است. سهم بزرگ یک روز در خروج کوین‌بیس نیز گویاست: حدود 83 درصد از خالص خروج هفت‌روزه در 5 دسامبر رخ داد؛ جریان‌ها توده‌ای‌اند و از یک داده نباید روند ساخت."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "گزارش اثبات ذخایر به‌تنهایی توانایی پرداخت را ثابت نمی‌کند؛ نسبت 411 درصدی بیت‌کوین در گزارش MEXC یک گزارش تبلیغاتی حمایت‌شده است و بدون مقایسهٔ کل دارایی‌ها با کل بدهی‌ها و بدهی‌های خارج از زنجیره، تصویر کاملی از ترازنامه نمی‌دهد.",
+      "در نگهداری شخصی، بیشترین زیان از خطای کاربر می‌آید: عبارت بازیابی را هرگز دیجیتالی ذخیره نکنید، بازیابی را پیش از انتقال مبلغ اصلی با مبلغ کوچک آزمایش کنید و نشانی مقصد را کاراکتر به کاراکتر بررسی کنید.",
+      "احتمال‌های به‌کاررفته در مثال فرضی‌اند و برای هر صرافی و هر حوزهٔ قضایی متفاوت‌اند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "مشخص کنید چه بخشی از دارایی برای معامله فعال لازم است و فقط همان را در صرافی نگه دارید.",
+    "در گزارش اثبات ذخایر، پوشش بدهی‌ها و امکان تأیید درج موجودی خودتان را بررسی کنید، نه فقط نسبت دارایی.",
+    "سابقهٔ نفوذ امنیتی و حجم معاملات صرافی را بسنجید؛ هر دو با احتمال تعطیلی رابطه دارند.",
+    "پشتیبان عبارت بازیابی را در دو مکان فیزیکی جدا نگه دارید و فرایند بازیابی را آزمایش کنید.",
+    "وضعیت مقررات امانت‌داری در حوزهٔ قضایی صرافی را دنبال کنید."
+   ],
+   "mistakes": [
+    "یکسان دانستن موجودی حساب صرافی با مالکیت روی زنجیره؛ این موجودی بدهی صرافی به شماست.",
+    "اعتماد به اندازه و شهرت صرافی به‌تنهایی؛ صرافی‌های پرطرفدار بیشتر هدف نفوذ امنیتی بوده‌اند.",
+    "فرض اینکه بازپرداخت بیش از 100 درصد در ورشکستگی یعنی زیان نکردن؛ واحد ادعا دلار در تاریخ ورشکستگی است.",
+    "انتقال همهٔ دارایی به کیف شخصی بدون آزمون بازیابی و بدون پشتیبان امن."
+   ],
+   "terms": [
+    [
+     "Custodial Wallet",
+     "کیفی که کلید خصوصی آن نزد واسطه است و موجودی کاربر ادعایی بر ترازنامهٔ واسطه محسوب می‌شود."
+    ],
+    [
+     "Proof of Reserves",
+     "گزارشی که دارایی‌های تحت کنترل صرافی را نشان می‌دهد و به‌تنهایی کفایت آن در برابر کل بدهی‌ها را ثابت نمی‌کند."
+    ],
+    [
+     "Proof of Solvency",
+     "اثباتی که نشان می‌دهد صرافی ذخایر کافی برای تسویهٔ حساب همهٔ مشتریان را کنترل می‌کند."
+    ],
+    [
+     "Petition Date Valuation",
+     "ارزش‌گذاری ادعای طلبکاران بر پایهٔ قیمت روز درخواست ورشکستگی، نه تعداد سکه."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1546.79 on 2026-12-22; change over 1 day: 3.99%; change over 1 week: 11.99%; change over 1 month: -10.3%; change over 1 year: -48.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Coinbase Bitcoin Netflow Falls to Its Lowest 7-Day Average Since Nov 2022",
+   "url": "https://cryptoquant.com/insights/quicktake/6b19bc721ce50b24c6cf90f9-Coinbase-Bitcoin-Netflow-Falls-to-Its-Lowest-7-Day-Average-Since-Nov-2022-While-",
+   "publisher": "CryptoQuant",
+   "date": "2026-12-09",
+   "excerpt": "Coinbase Bitcoin netflow, deposits minus withdrawals, averaged -5,251 BTC per day over the seven days ending Dec 8, 2026. ... On Dec 5, Coinbase recorded -30.6K BTC in one day. ... BTC's data close on Dec 8 was $47,288 ... Dec 5 accounts for about 83% of the net seven-day outflow of roughly 36.8K BTC. The other six days averaged about -1,033 BTC per day. ... Binance's seven-day average netflow was +2,307 BTC per day, so deposits exceeded withdrawals. The all-exchange average was +2,990. ... There were 9 earlier episodes at or below this level. BTC was higher 30 days later in 5 of them.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin exchanges see net outflow of about 28,000 BTC since December 5 low, Glassnode says",
+   "url": "https://cryptobriefing.com/bitcoin-exchange-net-outflow-28000-btc",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-11",
+   "excerpt": "Long-term holders moved nearly 99,000 BTC onto exchanges between December 3 and December 5 ... exchanges have sent out about 28,000 more BTC than they took in",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "SEC and CFTC advance crypto rules for 2027 after Congress stalls on market structure",
+   "url": "https://cryptobriefing.com/sec-cftc-advance-crypto-rules-2027",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-11",
+   "excerpt": "On September 15, 2026, the Senate rejected cloture on the bill by a 49-50 vote. ... The SEC proposed new crypto-asset custody rules on October 1, 2026, with public comments due by December 7, 2026. ... The CFTC issued Staff Letter 26-25 on September 17, 2026, on leveraged crypto trading. ... The FDIC finalized its stablecoin rules under the GENIUS Act on December 10, 2026. [effective January 18, 2027] ... specific attention to Bitcoin and Ethereum",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "MEXC releases December 2026 Proof of Reserves, confirming solid backing for user assets",
+   "url": "https://cryptobriefing.com/mexc-releases-december-2026-proof-of-reserves-confirming-solid-backing-for-user-assets/",
+   "publisher": "Crypto Briefing (sponsored press release)",
+   "date": "2026-12-16",
+   "excerpt": "reserve ratios stand at 411% for BTC, 134% for USDC, 130% for USDT and 111% for ETH. ... reserve ratios above 100% across BTC, ETH, USDT and USDC ... [Hacken independently audited the report; users can check through the PoR page that their balances are included in liabilities.]",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Beware the Middleman: Empirical Analysis of Bitcoin-Exchange Risk",
+   "url": "https://www.andrew.cmu.edu/user/nicolasc/publications/MC-FC13.pdf",
+   "publisher": "Springer (LNCS 7859)",
+   "date": "2013",
+   "excerpt": "We study the risk investors face from Bitcoin exchanges, which convert between Bitcoins and hard currency. We examine the track record of 40 Bitcoin exchanges established over the past three years and find that 18 have since closed, with customer account balances often wiped out. Using a proportional hazards model, we find that an exchange's transaction volume indicates whether or not it is likely to close. Less popular exchanges are more likely to be shut than popular ones. We also present a logistic regression showing that popular exchanges are more likely to suffer a security breach. ... the failure rate of Bitcoin exchanges is 45% ... Five exchanges have not reimbursed affected customers.",
+   "authors": "Tyler Moore, Nicolas Christin",
+   "venue": "Financial Cryptography and Data Security 2013, LNCS 7859, pp. 25-33",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Revisiting the Risks of Bitcoin Currency Exchange Closure",
+   "url": "https://janos.szurdi.com/content/academicpapers/toit18.pdf",
+   "publisher": "ACM",
+   "date": "2018",
+   "excerpt": "We examine the track record of 80 Bitcoin exchanges established between 2010 and 2015. We find that nearly half (38) have since closed, with customer account balances sometimes wiped out. Fraudsters are sometimes to blame, but not always. 25 exchanges suffered security breaches, 15 of which subsequently closed. ... We find that experiencing a breach is correlated with a 13-times greater odds that an exchange will close in that same quarter. We find that higher-volume exchanges are less likely to close (each doubling in trade volume corresponds to a 12 percent decrease in the odds of closure). ... Six exchanges have not reimbursed affected customers, while five have fully refunded customers ... five more have partially done so.",
+   "authors": "Tyler Moore, Nicolas Christin, Janos Szurdi",
+   "venue": "ACM Transactions on Internet Technology",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Provisions: Privacy-preserving proofs of solvency for Bitcoin exchanges",
+   "url": "https://eprint.iacr.org/2015/1008",
+   "publisher": "IACR Cryptology ePrint Archive / ACM CCS",
+   "date": "2015",
+   "excerpt": "Bitcoin exchanges function like banks, securely holding their customers' bitcoins on their behalf. Several exchanges have suffered catastrophic losses with customers permanently losing their savings. A proof of solvency demonstrates that the exchange controls sufficient reserves to settle each customer's account. We introduce Provisions, a privacy-preserving proof of solvency whereby an exchange does not have to disclose its Bitcoin addresses; total holdings or liabilities; or any information about its customers. We also propose an extension which prevents exchanges from colluding to cover for each other's losses.",
+   "authors": "Gaby G. Dagher, Benedikt Buenz, Joseph Bonneau, Jeremy Clark, Dan Boneh",
+   "venue": "ACM Conference on Computer and Communications Security (CCS) 2015",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Bankruptcy of FTX",
+   "url": "https://en.wikipedia.org/wiki/Bankruptcy_of_FTX",
+   "publisher": "Wikipedia",
+   "date": "2026-11-30",
+   "excerpt": "On 11 November, FTX, FTX US, Alameda Research, and more than 100 affiliates filed for [bankruptcy] ... exposed an $8 billion hole in FTX's accounts ... $6 billion of customer withdrawals from FTX [within 72 hours] ... customers and digital asset loan creditors will recover between 118% and 142% of their Petition Date claim values",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Mt. Gox",
+   "url": "https://en.wikipedia.org/wiki/Mt._Gox",
+   "publisher": "Wikipedia",
+   "date": "2026-11-30",
+   "excerpt": "it was handling over 70% of all bitcoin transactions worldwide by early 2014 ... [missing bitcoins revised] from 850,000 [to 650,000] ... worth around $473 million near the time of the filing ... Although 200,000 bitcoins have since been 'found' ... On 28 February 2014, Mt. Gox filed in Tokyo for a form of bankruptcy protection ... the new promised end date is October 31, 2024",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1257,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 977,
+ "queue_by": "editor",
+ "publish_at": "2027-01-27T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "ETH",
+    "name": "Ethereum",
+    "unit": "USDT",
+    "source": "Binance ETHUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/ETH_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      2252.8
+     ],
+     [
+      "2026-08-20",
+      2326.82
+     ],
+     [
+      "2026-08-21",
+      2516.3
+     ],
+     [
+      "2026-08-22",
+      2422.6
+     ],
+     [
+      "2026-08-23",
+      2463.41
+     ],
+     [
+      "2026-08-24",
+      2482.31
+     ],
+     [
+      "2026-08-25",
+      2442.64
+     ],
+     [
+      "2026-08-26",
+      2506.78
+     ],
+     [
+      "2026-08-27",
+      2510.94
+     ],
+     [
+      "2026-08-28",
+      2442.8
+     ],
+     [
+      "2026-08-29",
+      2457.67
+     ],
+     [
+      "2026-08-30",
+      2416.88
+     ],
+     [
+      "2026-08-31",
+      2467.65
+     ],
+     [
+      "2026-09-01",
+      2418.57
+     ],
+     [
+      "2026-09-02",
+      2391.92
+     ],
+     [
+      "2026-09-03",
+      2507.51
+     ],
+     [
+      "2026-09-04",
+      2455.85
+     ],
+     [
+      "2026-09-05",
+      2480.34
+     ],
+     [
+      "2026-09-06",
+      2514.48
+     ],
+     [
+      "2026-09-07",
+      2490.16
+     ],
+     [
+      "2026-09-08",
+      2485.06
+     ],
+     [
+      "2026-09-09",
+      2468.13
+     ],
+     [
+      "2026-09-10",
+      2438.27
+     ],
+     [
+      "2026-09-11",
+      2516.43
+     ],
+     [
+      "2026-09-12",
+      2525.93
+     ],
+     [
+      "2026-09-13",
+      2477.1
+     ],
+     [
+      "2026-09-14",
+      2515.75
+     ],
+     [
+      "2026-09-15",
+      2398.26
+     ],
+     [
+      "2026-09-16",
+      2418.26
+     ],
+     [
+      "2026-09-17",
+      2447.28
+     ],
+     [
+      "2026-09-18",
+      2612.14
+     ],
+     [
+      "2026-09-19",
+      2632.69
+     ],
+     [
+      "2026-09-20",
+      2645.21
+     ],
+     [
+      "2026-09-21",
+      2776.19
+     ],
+     [
+      "2026-09-22",
+      2753.63
+     ],
+     [
+      "2026-09-23",
+      2684.71
+     ],
+     [
+      "2026-09-24",
+      2688.05
+     ],
+     [
+      "2026-09-25",
+      2691.61
+     ],
+     [
+      "2026-09-26",
+      2696.33
+     ],
+     [
+      "2026-09-27",
+      2688.65
+     ],
+     [
+      "2026-09-28",
+      2688.71
+     ],
+     [
+      "2026-09-29",
+      2677.98
+     ],
+     [
+      "2026-09-30",
+      2686.01
+     ],
+     [
+      "2026-10-01",
+      2706.42
+     ],
+     [
+      "2026-10-02",
+      2668.59
+     ],
+     [
+      "2026-10-03",
+      2687.23
+     ],
+     [
+      "2026-10-04",
+      2726.94
+     ],
+     [
+      "2026-10-05",
+      2709.98
+     ],
+     [
+      "2026-10-06",
+      2697.49
+     ],
+     [
+      "2026-10-07",
+      2574.14
+     ],
+     [
+      "2026-10-08",
+      2474.8
+     ],
+     [
+      "2026-10-09",
+      2487.7
+     ],
+     [
+      "2026-10-10",
+      2506.52
+     ],
+     [
+      "2026-10-11",
+      2536.94
+     ],
+     [
+      "2026-10-12",
+      2447.17
+     ],
+     [
+      "2026-10-13",
+      2497.95
+     ],
+     [
+      "2026-10-14",
+      2421.6
+     ],
+     [
+      "2026-10-15",
+      2442.08
+     ],
+     [
+      "2026-10-16",
+      2423.54
+     ],
+     [
+      "2026-10-17",
+      2402.82
+     ],
+     [
+      "2026-10-18",
+      2410.31
+     ],
+     [
+      "2026-10-19",
+      2408.01
+     ],
+     [
+      "2026-10-20",
+      2449.2
+     ],
+     [
+      "2026-10-21",
+      2473.76
+     ],
+     [
+      "2026-10-22",
+      2389.14
+     ],
+     [
+      "2026-10-23",
+      2387.6
+     ],
+     [
+      "2026-10-24",
+      2358.82
+     ],
+     [
+      "2026-10-25",
+      2329.87
+     ],
+     [
+      "2026-10-26",
+      2324.55
+     ],
+     [
+      "2026-10-27",
+      2350.36
+     ],
+     [
+      "2026-10-28",
+      2359.68
+     ],
+     [
+      "2026-10-29",
+      2253.13
+     ],
+     [
+      "2026-10-30",
+      2245.54
+     ],
+     [
+      "2026-10-31",
+      2255.66
+     ],
+     [
+      "2026-11-01",
+      2275.31
+     ],
+     [
+      "2026-11-02",
+      2253.29
+     ],
+     [
+      "2026-11-03",
+      2274.77
+     ],
+     [
+      "2026-11-04",
+      2424.61
+     ],
+     [
+      "2026-11-05",
+      2238.01
+     ],
+     [
+      "2026-11-06",
+      2238.67
+     ],
+     [
+      "2026-11-07",
+      2240.24
+     ],
+     [
+      "2026-11-08",
+      2127.46
+     ],
+     [
+      "2026-11-09",
+      2135.24
+     ],
+     [
+      "2026-11-10",
+      2053.21
+     ],
+     [
+      "2026-11-11",
+      2056.36
+     ],
+     [
+      "2026-11-12",
+      2019.74
+     ],
+     [
+      "2026-11-13",
+      1929.88
+     ],
+     [
+      "2026-11-14",
+      1769.2
+     ],
+     [
+      "2026-11-15",
+      1835.35
+     ],
+     [
+      "2026-11-16",
+      1820.67
+     ],
+     [
+      "2026-11-17",
+      1824.88
+     ],
+     [
+      "2026-11-18",
+      1777.19
+     ],
+     [
+      "2026-11-19",
+      1757.32
+     ],
+     [
+      "2026-11-20",
+      1623.09
+     ],
+     [
+      "2026-11-21",
+      1685.63
+     ],
+     [
+      "2026-11-22",
+      1724.33
+     ],
+     [
+      "2026-11-23",
+      1710.65
+     ],
+     [
+      "2026-11-24",
+      1680.11
+     ],
+     [
+      "2026-11-25",
+      1692.65
+     ],
+     [
+      "2026-11-26",
+      1689.85
+     ],
+     [
+      "2026-11-27",
+      1662.48
+     ],
+     [
+      "2026-11-28",
+      1647.4
+     ],
+     [
+      "2026-11-29",
+      1656.21
+     ],
+     [
+      "2026-11-30",
+      1665.49
+     ],
+     [
+      "2026-12-01",
+      1663.52
+     ],
+     [
+      "2026-12-02",
+      1647.16
+     ],
+     [
+      "2026-12-03",
+      1614.46
+     ],
+     [
+      "2026-12-04",
+      1414.43
+     ],
+     [
+      "2026-12-05",
+      1329.78
+     ],
+     [
+      "2026-12-06",
+      1431.96
+     ],
+     [
+      "2026-12-07",
+      1442.96
+     ],
+     [
+      "2026-12-08",
+      1429.18
+     ],
+     [
+      "2026-12-09",
+      1510.15
+     ],
+     [
+      "2026-12-10",
+      1449.36
+     ],
+     [
+      "2026-12-11",
+      1449.66
+     ],
+     [
+      "2026-12-12",
+      1458.35
+     ],
+     [
+      "2026-12-13",
+      1469.86
+     ],
+     [
+      "2026-12-14",
+      1384.6
+     ],
+     [
+      "2026-12-15",
+      1381.24
+     ],
+     [
+      "2026-12-16",
+      1360.46
+     ],
+     [
+      "2026-12-17",
+      1437.69
+     ],
+     [
+      "2026-12-18",
+      1515.79
+     ],
+     [
+      "2026-12-19",
+      1564.01
+     ],
+     [
+      "2026-12-20",
+      1541.58
+     ],
+     [
+      "2026-12-21",
+      1487.46
+     ],
+     [
+      "2026-12-22",
+      1546.79
+     ]
+    ]
+   }
+  ]
+ }
+}

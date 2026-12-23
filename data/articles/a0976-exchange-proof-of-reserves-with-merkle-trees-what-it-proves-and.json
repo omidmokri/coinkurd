@@ -1,0 +1,1600 @@
+{
+ "slug": "a0976-exchange-proof-of-reserves-with-merkle-trees-what-it-proves-and",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:22:50+00:00",
+ "cat": "crypto",
+ "level": "intermediate",
+ "markets": [
+  "BTC",
+  "ETH"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 1546.79,
+   "chg_1d": 3.99,
+   "chg_1w": 11.99,
+   "chg_1m": -10.3,
+   "chg_1y": -48.6,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     4,
+     1,
+     2
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     8
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     6
+    ],
+    [
+     6
+    ],
+    [
+     10
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     6
+    ],
+    [
+     8
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    6
+   ],
+   [
+    6
+   ],
+   [
+    4
+   ],
+   [],
+   [
+    5
+   ]
+  ],
+  "mistakes": [
+   [
+    6
+   ],
+   [
+    4
+   ],
+   [
+    6
+   ],
+   [
+    4
+   ]
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    6
+   ],
+   [
+    7
+   ],
+   [
+    3
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "668693 + 7246",
+      "result": "675939",
+      "given": {}
+     },
+     {
+      "expr": "675939 - 1037",
+      "result": "674902",
+      "given": {}
+     },
+     {
+      "expr": "675939 ÷ 674902 × 100",
+      "result": "100.15",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1037 ÷ 674902 × 100",
+      "result": "0.154",
+      "given": {}
+     },
+     {
+      "expr": "1037 × 48033.77 ÷ 100 ÷ 100 ÷ 100",
+      "result": "49.81",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "675939 × 1 ÷ 100",
+      "result": "6759.39",
+      "given": {
+       "فرضی: سهم دارایی قرضی (%)": 1
+      }
+     },
+     {
+      "expr": "(675939 - 6759.39) ÷ 674902 × 100",
+      "result": "99.15",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "20 × 32",
+      "result": "640",
+      "given": {
+       "فرضی: تعداد حساب‌ها": 1048576,
+       "فرضی: عمق درخت": 20,
+       "اندازهٔ هش SHA-256 (بایت)": 32
+      }
+     },
+     {
+      "expr": "1048576 × 32 ÷ 100 ÷ 100 ÷ 100",
+      "result": "33.55",
+      "given": {}
+     },
+     {
+      "expr": "1048576 × 32 ÷ 640",
+      "result": "52428.8",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "191.45 - 183.50",
+      "result": "7.95",
+      "given": {}
+     },
+     {
+      "expr": "191.45 ÷ 183.50 × 100",
+      "result": "104.33",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "اثبات ذخایر صرافی‌ها (Proof of Reserves) با درخت مرکل: آنچه ثابت می‌کند و نمی‌کند",
+   "dek": "درک کنید که اثبات ذخایر مبتنی بر درخت مرکل دقیقاً چه چیزی را قابل‌راستی‌آزمایی می‌کند و چه چیزی را نه؛ با بازسازی گام‌به‌گام نسبت ذخیرهٔ بیت‌کوین بایننس در گزارش دسامبر 2026، آزمون حساسیت دارایی قرضی و محاسبهٔ اندازهٔ اثبات گنجاندن.",
+   "sections": [
+    {
+     "h": "بستر موضوع: گزارش‌های ذخایر دسامبر در دل بازار نزولی",
+     "t": [
+      "بایننس در گزارش ذخایر خود نسبت ذخیرهٔ بیت‌کوین را در 1 دسامبر 100.15% اعلام کرد که از 100.05% در 12 نوامبر کمی بالاتر است. در همین فاصله موجودی بیت‌کوین مشتریان حدود 13,010 بیت‌کوین یا 1.89% کاهش یافت. نسبت ذخیرهٔ اتریوم 100.58% و USDT برابر 102.80% گزارش شد.",
+      "در 16 دسامبر، بیانیهٔ مطبوعاتی صرافی MEXC به نقل از حسابرسی Hacken نسبت‌های 411% برای بیت‌کوین، 130% برای USDT و 111% برای اتریوم را اعلام کرد. این گزارش‌ها در بازاری منتشر می‌شوند که بیت‌کوین بر پایهٔ داده‌های سایت در 22 دسامبر در 48033.77 دلار بسته شد و تغییر یک‌ساله‌اش -45.8% است؛ اتریوم نیز -48.6% در یک سال ثبت کرده است.",
+      "پرسش اصلی این است که این درصدهای بالای 100 دقیقاً چه چیزی را ثابت می‌کنند. یادآوری تلخ آن فروپاشی FTX در 2022 با کسری حدود 8 میلیارد دلاری است که موج گستردهٔ انتشار اثبات ذخایر را به راه انداخت."
+     ]
+    },
+    {
+     "h": "مفهوم: درخت مرکل و اثبات گنجاندن موجودی",
+     "t": [
+      "اثبات ذخایر (Proof of Reserves) دو نیمه دارد: نیمهٔ دارایی، که نشان می‌دهد صرافی کلید آدرس‌هایی با موجودی مشخص را در اختیار دارد، و نیمهٔ بدهی، که نشان می‌دهد مجموع موجودی کاربران چقدر است. طبق گزارش پژوهشی The Block، اثبات بدهی‌ها بر ابزارهای رمزنگاری مانند درخت مرکل و اغلب اثبات‌های دانش صفر تکیه دارد و به هر کاربر امکان می‌دهد ببیند موجودی‌اش در مجموع لحاظ شده، بدون دیدن موجودی دیگران.",
+      "درخت مرکل (Merkle Tree) ساختاری است که در آن هش هر حساب یک برگ است و هش هر دو گره به گره بالاتر می‌رود تا به یک «ریشه» برسد. مرکل در مقالهٔ مرجع خود نشان داد اندازهٔ امضا در این ساختار به‌صورت لگاریتمی با تعداد پیام‌ها رشد می‌کند؛ به همین دلیل اثبات گنجاندن (Inclusion Proof) یک حساب، حتی برای میلیون‌ها کاربر، فقط چند ده هش است.",
+      "داغر، بونتس، بونو، کلارک و بونه اثبات توانگری (Proof of Solvency) را این‌گونه تعریف کردند: نشان دادن این‌که صرافی ذخایر کافی برای تسویهٔ حساب هر مشتری را کنترل می‌کند. پروتکل Provisions آن‌ها این کار را بدون افشای آدرس‌ها، کل دارایی یا بدهی و اطلاعات مشتریان انجام می‌دهد و نسخهٔ گسترش‌یافته‌اش از تبانی صرافی‌ها برای پوشاندن زیان یکدیگر جلوگیری می‌کند."
+     ]
+    },
+    {
+     "h": "شواهد و ادبیات: آنچه اثبات ذخایر نمی‌تواند نشان دهد",
+     "t": [
+      "به نوشتهٔ کوین‌تلگراف، اثبات ذخایر وجود دارایی‌های قابل‌راستی‌آزمایی را در یک لحظه نشان می‌دهد، اما توانگری، نقدشوندگی یا وجود کنترل‌های مانع ریسک پنهان را تأیید نمی‌کند. بدون تصویر معتبر از بدهی‌ها، توانگری اثبات‌پذیر نیست و فهرست بدهی ممکن است وام‌ها، تعهدات مشتقه، دعاوی حقوقی یا بدهی‌های خارج از زنجیره را نداشته باشد.",
+      "سه شکاف دیگر نیز ثبت شده است: دارایی‌ها می‌توانند برای بهتر شدن عکس لحظه‌ای موقتاً قرض گرفته شوند؛ اثبات ذخایر دارایی‌های فیات و خارج از زنجیره را پوشش نمی‌دهد؛ و انحصار کنترل کیف‌پول‌ها را ثابت نمی‌کند، زیرا کلیدها در اصل قابل تکثیر یا اشتراک‌اند.",
+      "اهمیت این شکاف‌ها در پویایی هجوم برداشت است. لیو، ماکاروف و شوار در تحلیل فروپاشی ترا نشان دادند این اکوسیستم در سه روز فرو ریخت و 50 میلیارد دلار ارزش را از بین برد؛ پس از آن‌که چند دارندهٔ بزرگ موقعیت خود را تغییر دادند، معامله‌گران بزرگ دیگر نیز دنباله‌روی کردند. عکس لحظه‌ای ذخایر چیزی دربارهٔ تاب‌آوری در چنین روزهایی نمی‌گوید."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: خواندن یک گزارش اثبات ذخایر",
+     "t": [
+      "نسبت ذخیره را دارایی به دارایی بخوانید، نه کل؛ نسبت 411% برای یک دارایی چیزی دربارهٔ بدهی‌های دیگر نمی‌گوید.",
+      "اثبات گنجاندن حساب خود را با ریشهٔ منتشرشده تطبیق دهید؛ این تنها بخشی است که هر کاربر مستقیماً می‌تواند بیازماید.",
+      "حاشیهٔ اضافه را به‌صورت مطلق بسنجید و آن را با مقدار دارایی‌ای که ممکن است موقتاً قرض گرفته شده باشد مقایسه کنید.",
+      "گزارش دارای بدهی کامل را از اثبات ذخایر صرف جدا کنید. برای نمونه، گواهی فصل سوم تتر دارایی 191.45 میلیارد دلاری را در برابر بدهی 183.50 میلیارد دلاری گزارش کرده است.",
+      "تناوب و تاریخ عکس لحظه‌ای را بررسی کنید؛ یک گواهی منفرد نشان نمی‌دهد ترازنامه هفتهٔ قبل چگونه بوده است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: بازسازی نسبت ذخیرهٔ بیت‌کوین بایننس",
+     "t": [
+      "گام 1: دارایی کل برابر 675,939 بیت‌کوین است (کیف‌پول‌های تحت کنترل به‌اضافهٔ امانت‌داران ثالث). با کسر حاشیهٔ 1,037 بیت‌کوینی، بدهی به مشتریان 674,902 بیت‌کوین می‌شود و نسبت 100.15% دقیقاً بازتولید می‌شود.",
+      "گام 2: حاشیهٔ اضافه فقط 0.154% بدهی است. با قیمت بستهٔ 22 دسامبر، ارزش آن حدود 49.81 میلیون دلار است.",
+      "گام 3: آزمون حساسیت فرضی: اگر تنها 1% دارایی‌ها برای روز عکس لحظه‌ای قرض گرفته شده باشد، یعنی 6,759.39 بیت‌کوین، نسبت واقعی به 99.15% می‌رسد؛ کسری‌ای که هیچ عددی در گزارش آن را آشکار نمی‌کرد.",
+      "گام 4: اندازهٔ اثبات گنجاندن: با 1,048,576 حساب فرضی (2 به توان 20)، عمق درخت 20 است و با هش 32 بایتی، اثبات هر کاربر 640 بایت است؛ در حالی که انتشار همهٔ برگ‌ها 33.55 میلیون بایت حجم می‌داشت، یعنی 52,428.8 برابر بزرگ‌تر. این همان رشد لگاریتمی است که مرکل توصیف کرد.",
+      "گام 5: مقایسه با گزارش دارای بدهی: حاشیهٔ تتر 7.95 میلیارد دلار و نسبت دارایی به بدهی آن 104.33% است. تفاوت اصلی در این است که سمت بدهی در گواهی حسابرس (طبق استاندارد ISAE 3000) آمده، نه فقط در درخت مرکل."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "نسبت بالای 100% برای یک دارایی، بدهی‌های خارج از زنجیره، وام‌ها و تعهدات مشتقه را نمی‌سنجد؛ پس معادل توانگری نیست.",
+      "حاشیهٔ نازک، مانند 0.154% در مثال بالا، در برابر دارایی قرضی یا جابه‌جایی پس از روز عکس لحظه‌ای حساس است؛ مثال فرضی نشان داد 1% دارایی قرضی کافی است تا نسبت زیر 100% برود.",
+      "بیانیه‌های مطبوعاتی سفارشی، مانند گزارش MEXC، باید با گزارش اصلی حسابرس تطبیق داده شوند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "تاریخ عکس لحظه‌ای گزارش و تناوب انتشار آن را بررسی کنید.",
+    "اثبات گنجاندن حساب خود را با ریشهٔ منتشرشدهٔ درخت مرکل تطبیق دهید.",
+    "نسبت ذخیره را برای هر دارایی جداگانه بخوانید.",
+    "حاشیهٔ اضافه را به‌صورت مطلق و درصدی از بدهی محاسبه کنید.",
+    "بررسی کنید آیا بدهی‌های خارج از زنجیره و فیات در گزارش آمده است یا نه."
+   ],
+   "mistakes": [
+    "برابر دانستن اثبات ذخایر با اثبات توانگری.",
+    "اعتماد به نسبت کلی بدون دیدن نسبت هر دارایی.",
+    "نادیده گرفتن امکان قرض گرفتن موقت دارایی برای روز عکس لحظه‌ای.",
+    "اکتفا به خلاصهٔ بیانیهٔ مطبوعاتی به جای گزارش اصلی حسابرس."
+   ],
+   "terms": [
+    [
+     "Merkle Tree",
+     "درختی از هش‌ها که در آن هر گره هش دو فرزند خود است و ریشه تمام برگ‌ها را خلاصه می‌کند؛ اندازهٔ اثبات با تعداد برگ‌ها لگاریتمی رشد می‌کند."
+    ],
+    [
+     "Inclusion Proof",
+     "مسیر هش‌هایی که نشان می‌دهد یک برگ مشخص، مانند موجودی یک کاربر، در ریشهٔ منتشرشده لحاظ شده است."
+    ],
+    [
+     "Proof of Solvency",
+     "اثبات این‌که دارایی‌های تحت کنترل صرافی برای تسویهٔ حساب همهٔ مشتریان کافی است؛ هدفی فراتر از اثبات ذخایر."
+    ],
+    [
+     "Reserve Ratio",
+     "نسبت دارایی نگهداری‌شدهٔ صرافی به مجموع موجودی مشتریان در همان دارایی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1546.79 on 2026-12-22; change over 1 day: 3.99%; change over 1 week: 11.99%; change over 1 month: -10.3%; change over 1 year: -48.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Binance reports 100.15% Bitcoin reserve ratio, maintains full asset backing in December",
+   "url": "https://en.coin-turk.com/binance-reports-100-15yuzde-bitcoin-reserve-ratio-maintains-full-asset-backing-in-december/",
+   "publisher": "CoinTurk News",
+   "date": "2026-12-12",
+   "excerpt": "On December 1, Binance recorded a Bitcoin reserve ratio of 100.15%, up slightly from 100.05% observed on November 12. This ratio measures the amount of Bitcoin held by the exchange compared to the total customer balances. ... Customer Bitcoin balances declined by roughly 13,010 BTC, or 1.89%, between the two reporting dates. ... The data reveals that Binance-controlled wallets store approximately 668,693 BTC, with an additional 7,246 BTC held through third-party custodians. The difference translates to a reserve surplus of about 1,037 BTC, valued at around $48.6 million based on a Bitcoin price of $46,900. ... Ethereum reserves are at 100.58%, while BNB and USDC reserves stand at 100.23% and 100.16%, respectively. ... Tether's USDT posts a higher reserve ratio of 102.80%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "MEXC releases December 2026 Proof of Reserves, confirming solid backing for user assets (sponsored press release)",
+   "url": "https://cryptobriefing.com/mexc-releases-december-2026-proof-of-reserves-confirming-solid-backing-for-user-assets/",
+   "publisher": "Crypto Briefing (press release)",
+   "date": "2026-12-16",
+   "excerpt": "reserve ratios stand at 411% for BTC, 134% for USDC, 130% for USDT and 111% for ETH. ... The latest snapshot shows reserve ratios above 100% across BTC, ETH, USDT and USDC. ... [audited by] Hacken",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "web",
+   "title": "Proof of Reserves: What It Means for Exchange Trust",
+   "url": "https://www.theblock.co/research/institutional/proof-of-reserves-what-it-means-for-exchange-trust-409524",
+   "publisher": "The Block Research (Eden Au; research commissioned by Binance)",
+   "date": "2026-11-16",
+   "excerpt": "Proving liabilities relies on cryptographic tools such as Merkle trees and often zero-knowledge proofs ... allow each user to verify that their own balance was counted in the total without seeing anyone else's. ... A PoR is a snapshot that only verifies covered onchain assets at a single moment in time. ... doesn't capture fiat or offchain holdings ... [cannot] prove exclusive control of those wallets, whose keys could in theory be duplicated or shared. ... a shortfall of roughly $8 billion [FTX, 2022] ... at or above 100%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "web",
+   "title": "Why proof-of-reserves alone doesn't build real trust",
+   "url": "https://cointelegraph.com/news/why-proof-of-reserves-alone-doesn-t-build-real-trust",
+   "publisher": "Cointelegraph",
+   "excerpt": "It shows whether verifiable assets exist on a platform at a single point in time ... but it does not confirm that the platform is solvent, liquid or governed by controls that prevent hidden risk. ... Without a credible view of liabilities, PoR cannot prove solvency. ... missing items such as loans, derivatives exposure, legal claims or offchain payables. ... a single attestation does not reveal what the balance sheet looked like last week ... assets can be temporarily borrowed to improve the snapshot ... can then confirm that their balance is included using an inclusion proof.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Provisions: Privacy-preserving Proofs of Solvency for Bitcoin Exchanges",
+   "url": "https://eprint.iacr.org/2015/1008",
+   "publisher": "ACM CCS 2015 (IACR ePrint 2015/1008)",
+   "date": "2015",
+   "excerpt": "Bitcoin exchanges function like banks, securely holding their customers' bitcoins on their behalf. Several exchanges have suffered catastrophic losses with customers permanently losing their savings. A proof of solvency demonstrates that the exchange controls sufficient reserves to settle each customer's account. We introduce Provisions, a privacy-preserving proof of solvency whereby an exchange does not have to disclose its Bitcoin addresses; total holdings or liabilities; or any information about its customers. We also propose an extension which prevents exchanges from colluding to cover for each other's losses. We have implemented Provisions and it offers practical computation times and proof sizes even for a large Bitcoin exchange with millions of customers.",
+   "authors": "Gaby G. Dagher; Benedikt Bünz; Joseph Bonneau; Jeremy Clark; Dan Boneh",
+   "venue": "Proceedings of the 22nd ACM Conference on Computer and Communications Security (CCS 2015), pp. 720-731",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "A Digital Signature Based on a Conventional Encryption Function",
+   "url": "https://doi.org/10.1007/3-540-48184-2_32",
+   "publisher": "Springer (Advances in Cryptology — CRYPTO '87, LNCS 293)",
+   "date": "1988",
+   "excerpt": "A new digital signature based only on a conventional encryption function (such as DES) is described which is as secure as the underlying encryption function ... The signature system can sign an unlimited number of messages and the signature size increases logarithmically as a function of the number of messages signed.",
+   "authors": "Ralph C. Merkle",
+   "venue": "Advances in Cryptology — CRYPTO '87, Lecture Notes in Computer Science vol. 293",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Anatomy of a Run: The Terra Luna Crash",
+   "url": "https://www.nber.org/papers/w31160",
+   "publisher": "National Bureau of Economic Research",
+   "date": "2023-04-01",
+   "excerpt": "Terra, the third largest cryptocurrency ecosystem after Bitcoin and Ethereum, collapsed in three days in May 2022 and wiped out $50 billion in valuation. ... Once a few large holders of UST adjusted their positions on May 7th, 2022, other large traders followed.",
+   "authors": "Jiageng Liu; Igor Makarov; Antoinette Schoar",
+   "venue": "NBER Working Paper 31160",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "Tether reports $1.5B Q3 profit as excess reserves nearly double to $8B",
+   "url": "https://www.cryptobriefing.com/tether-q3-2026-profit-reserve-buffer/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-10-30",
+   "excerpt": "Tether held $191.45 billion in assets against $183.50 billion in liabilities as of September 30 ... leaving approximately $7.95 billion in excess reserves ... USDT issuance remained broadly stable at approximately $184 billion throughout the first three quarters ... Tether reported $132.4 billion in direct and indirect US Treasury bill holdings at the end of September ... The reserve breakdown included $122.84 billion in directly held US Treasury bills ... $9.52 billion in overnight reverse repurchase agreements ... $7.18 billion in term reverse repurchase agreements ... Tether held approximately $19.08 billion in precious metals ... $8.37 billion in Bitcoin and $4.18 billion in publicly traded equities ... Its reserves also included $14.18 billion in secured loans and approximately $6 billion in other investments. ... with the latest quarter matching the $1.5 billion generated in Q2 ... The latest attestation was prepared by BDO Advisory Services under the International Standard on Assurance Engagements 3000",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  }
+ ],
+ "words": 1083,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 976,
+ "queue_by": "editor",
+ "publish_at": "2027-01-25T12:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "ETH",
+    "name": "Ethereum",
+    "unit": "USDT",
+    "source": "Binance ETHUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/ETH_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      2252.8
+     ],
+     [
+      "2026-08-20",
+      2326.82
+     ],
+     [
+      "2026-08-21",
+      2516.3
+     ],
+     [
+      "2026-08-22",
+      2422.6
+     ],
+     [
+      "2026-08-23",
+      2463.41
+     ],
+     [
+      "2026-08-24",
+      2482.31
+     ],
+     [
+      "2026-08-25",
+      2442.64
+     ],
+     [
+      "2026-08-26",
+      2506.78
+     ],
+     [
+      "2026-08-27",
+      2510.94
+     ],
+     [
+      "2026-08-28",
+      2442.8
+     ],
+     [
+      "2026-08-29",
+      2457.67
+     ],
+     [
+      "2026-08-30",
+      2416.88
+     ],
+     [
+      "2026-08-31",
+      2467.65
+     ],
+     [
+      "2026-09-01",
+      2418.57
+     ],
+     [
+      "2026-09-02",
+      2391.92
+     ],
+     [
+      "2026-09-03",
+      2507.51
+     ],
+     [
+      "2026-09-04",
+      2455.85
+     ],
+     [
+      "2026-09-05",
+      2480.34
+     ],
+     [
+      "2026-09-06",
+      2514.48
+     ],
+     [
+      "2026-09-07",
+      2490.16
+     ],
+     [
+      "2026-09-08",
+      2485.06
+     ],
+     [
+      "2026-09-09",
+      2468.13
+     ],
+     [
+      "2026-09-10",
+      2438.27
+     ],
+     [
+      "2026-09-11",
+      2516.43
+     ],
+     [
+      "2026-09-12",
+      2525.93
+     ],
+     [
+      "2026-09-13",
+      2477.1
+     ],
+     [
+      "2026-09-14",
+      2515.75
+     ],
+     [
+      "2026-09-15",
+      2398.26
+     ],
+     [
+      "2026-09-16",
+      2418.26
+     ],
+     [
+      "2026-09-17",
+      2447.28
+     ],
+     [
+      "2026-09-18",
+      2612.14
+     ],
+     [
+      "2026-09-19",
+      2632.69
+     ],
+     [
+      "2026-09-20",
+      2645.21
+     ],
+     [
+      "2026-09-21",
+      2776.19
+     ],
+     [
+      "2026-09-22",
+      2753.63
+     ],
+     [
+      "2026-09-23",
+      2684.71
+     ],
+     [
+      "2026-09-24",
+      2688.05
+     ],
+     [
+      "2026-09-25",
+      2691.61
+     ],
+     [
+      "2026-09-26",
+      2696.33
+     ],
+     [
+      "2026-09-27",
+      2688.65
+     ],
+     [
+      "2026-09-28",
+      2688.71
+     ],
+     [
+      "2026-09-29",
+      2677.98
+     ],
+     [
+      "2026-09-30",
+      2686.01
+     ],
+     [
+      "2026-10-01",
+      2706.42
+     ],
+     [
+      "2026-10-02",
+      2668.59
+     ],
+     [
+      "2026-10-03",
+      2687.23
+     ],
+     [
+      "2026-10-04",
+      2726.94
+     ],
+     [
+      "2026-10-05",
+      2709.98
+     ],
+     [
+      "2026-10-06",
+      2697.49
+     ],
+     [
+      "2026-10-07",
+      2574.14
+     ],
+     [
+      "2026-10-08",
+      2474.8
+     ],
+     [
+      "2026-10-09",
+      2487.7
+     ],
+     [
+      "2026-10-10",
+      2506.52
+     ],
+     [
+      "2026-10-11",
+      2536.94
+     ],
+     [
+      "2026-10-12",
+      2447.17
+     ],
+     [
+      "2026-10-13",
+      2497.95
+     ],
+     [
+      "2026-10-14",
+      2421.6
+     ],
+     [
+      "2026-10-15",
+      2442.08
+     ],
+     [
+      "2026-10-16",
+      2423.54
+     ],
+     [
+      "2026-10-17",
+      2402.82
+     ],
+     [
+      "2026-10-18",
+      2410.31
+     ],
+     [
+      "2026-10-19",
+      2408.01
+     ],
+     [
+      "2026-10-20",
+      2449.2
+     ],
+     [
+      "2026-10-21",
+      2473.76
+     ],
+     [
+      "2026-10-22",
+      2389.14
+     ],
+     [
+      "2026-10-23",
+      2387.6
+     ],
+     [
+      "2026-10-24",
+      2358.82
+     ],
+     [
+      "2026-10-25",
+      2329.87
+     ],
+     [
+      "2026-10-26",
+      2324.55
+     ],
+     [
+      "2026-10-27",
+      2350.36
+     ],
+     [
+      "2026-10-28",
+      2359.68
+     ],
+     [
+      "2026-10-29",
+      2253.13
+     ],
+     [
+      "2026-10-30",
+      2245.54
+     ],
+     [
+      "2026-10-31",
+      2255.66
+     ],
+     [
+      "2026-11-01",
+      2275.31
+     ],
+     [
+      "2026-11-02",
+      2253.29
+     ],
+     [
+      "2026-11-03",
+      2274.77
+     ],
+     [
+      "2026-11-04",
+      2424.61
+     ],
+     [
+      "2026-11-05",
+      2238.01
+     ],
+     [
+      "2026-11-06",
+      2238.67
+     ],
+     [
+      "2026-11-07",
+      2240.24
+     ],
+     [
+      "2026-11-08",
+      2127.46
+     ],
+     [
+      "2026-11-09",
+      2135.24
+     ],
+     [
+      "2026-11-10",
+      2053.21
+     ],
+     [
+      "2026-11-11",
+      2056.36
+     ],
+     [
+      "2026-11-12",
+      2019.74
+     ],
+     [
+      "2026-11-13",
+      1929.88
+     ],
+     [
+      "2026-11-14",
+      1769.2
+     ],
+     [
+      "2026-11-15",
+      1835.35
+     ],
+     [
+      "2026-11-16",
+      1820.67
+     ],
+     [
+      "2026-11-17",
+      1824.88
+     ],
+     [
+      "2026-11-18",
+      1777.19
+     ],
+     [
+      "2026-11-19",
+      1757.32
+     ],
+     [
+      "2026-11-20",
+      1623.09
+     ],
+     [
+      "2026-11-21",
+      1685.63
+     ],
+     [
+      "2026-11-22",
+      1724.33
+     ],
+     [
+      "2026-11-23",
+      1710.65
+     ],
+     [
+      "2026-11-24",
+      1680.11
+     ],
+     [
+      "2026-11-25",
+      1692.65
+     ],
+     [
+      "2026-11-26",
+      1689.85
+     ],
+     [
+      "2026-11-27",
+      1662.48
+     ],
+     [
+      "2026-11-28",
+      1647.4
+     ],
+     [
+      "2026-11-29",
+      1656.21
+     ],
+     [
+      "2026-11-30",
+      1665.49
+     ],
+     [
+      "2026-12-01",
+      1663.52
+     ],
+     [
+      "2026-12-02",
+      1647.16
+     ],
+     [
+      "2026-12-03",
+      1614.46
+     ],
+     [
+      "2026-12-04",
+      1414.43
+     ],
+     [
+      "2026-12-05",
+      1329.78
+     ],
+     [
+      "2026-12-06",
+      1431.96
+     ],
+     [
+      "2026-12-07",
+      1442.96
+     ],
+     [
+      "2026-12-08",
+      1429.18
+     ],
+     [
+      "2026-12-09",
+      1510.15
+     ],
+     [
+      "2026-12-10",
+      1449.36
+     ],
+     [
+      "2026-12-11",
+      1449.66
+     ],
+     [
+      "2026-12-12",
+      1458.35
+     ],
+     [
+      "2026-12-13",
+      1469.86
+     ],
+     [
+      "2026-12-14",
+      1384.6
+     ],
+     [
+      "2026-12-15",
+      1381.24
+     ],
+     [
+      "2026-12-16",
+      1360.46
+     ],
+     [
+      "2026-12-17",
+      1437.69
+     ],
+     [
+      "2026-12-18",
+      1515.79
+     ],
+     [
+      "2026-12-19",
+      1564.01
+     ],
+     [
+      "2026-12-20",
+      1541.58
+     ],
+     [
+      "2026-12-21",
+      1487.46
+     ],
+     [
+      "2026-12-22",
+      1546.79
+     ]
+    ]
+   }
+  ]
+ }
+}
